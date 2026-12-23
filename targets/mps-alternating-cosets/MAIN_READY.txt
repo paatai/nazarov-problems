@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+N138, slug mps-alternating-cosets. Tue Dec 22 11:56:01 AM PST 2026
+Claim 1 (Theorem 1): at length 1 the inequality int_I |sum a_j e(lambda_j t)| dt >= c(Q,kappa) sum |a_j|/j holds for all complex a_j and all
+1-separated Lambda with lambda_j - lambda_1 <= Q j that are unions of consecutive lattice runs in ARBITRARY cosets of Z with starting ranks
+r_{i+1} >= (1+kappa) r_i (i >= 2). No dependence on the number of runs.
+Claim 2 (Corollary 2): absolute constant for all dyadic chains U_i (theta_i + {2^i,...,2^{i+1}-2}), theta_i in [0,1) arbitrary; in particular for
+the alternation 0, 1/2 (the simplest open case on the sheet; Question 9.2 of paper/mps-inequality).
+md5 of constructor_A.md: 9ac9fb24d2abaa06c857befd21e2b698

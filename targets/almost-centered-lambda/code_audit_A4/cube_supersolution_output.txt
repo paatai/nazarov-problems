@@ -1,0 +1,18 @@
+cube, n=3: min over (e,s) of avg log|e+sw| / min(1,s^2) = 0.1487 at (array([0.577, 0.577, 0.577]), 0.6)   (> 0: |x|^{-beta} in S_K for small beta)
+beta=0.05: max (G-1)/min(1,s^2) = -0.00694 at e=[0.577 0.577 0.577] s=0.6  -> in S_K (numerically), p_0(cube) <= 60.00
+beta=0.10: max (G-1)/min(1,s^2) = -0.01286 at e=[0.577 0.577 0.577] s=0.6  -> in S_K (numerically), p_0(cube) <= 30.00
+beta=0.20: max (G-1)/min(1,s^2) = -0.02152 at e=[0.577 0.577 0.577] s=0.6  -> in S_K (numerically), p_0(cube) <= 15.00
+beta=0.30: max (G-1)/min(1,s^2) = -0.02572 at e=[0.577 0.577 0.577] s=0.6  -> in S_K (numerically), p_0(cube) <= 10.00
+beta=0.40: max (G-1)/min(1,s^2) = -0.02512 at e=[0.577 0.577 0.577] s=0.6  -> in S_K (numerically), p_0(cube) <= 7.50
+beta=0.50: max (G-1)/min(1,s^2) = -0.01929 at e=[0.577 0.577 0.577] s=0.6  -> in S_K (numerically), p_0(cube) <= 6.00
+beta=0.60: max (G-1)/min(1,s^2) = -0.00771 at e=[0.577 0.577 0.577] s=0.6  -> in S_K (numerically), p_0(cube) <= 5.00
+beta=0.70: max (G-1)/min(1,s^2) = +0.01126 at e=[0.577 0.577 0.577] s=0.7  -> NOT in S_K
+beta=0.80: max (G-1)/min(1,s^2) = +0.03828 at e=[0.577 0.577 0.577] s=0.7  -> NOT in S_K
+beta=0.85: max (G-1)/min(1,s^2) = +0.05514 at e=[0.577 0.577 0.577] s=0.7  -> NOT in S_K
+beta=0.90: max (G-1)/min(1,s^2) = +0.07449 at e=[0.577 0.577 0.577] s=0.7  -> NOT in S_K
+beta=0.95: max (G-1)/min(1,s^2) = +0.09653 at e=[0.577 0.577 0.577] s=0.7  -> NOT in S_K
+beta=1.00: max (G-1)/min(1,s^2) = +0.12151 at e=[0.577 0.577 0.577] s=0.7  -> NOT in S_K
+
+real	0m5.184s
+user	0m1.130s
+sys	0m0.056s

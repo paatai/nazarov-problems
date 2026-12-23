@@ -1,0 +1,7 @@
+Pi: 0 Pi(u_eps): 0
+1: -1 | y^2: -(3*eta**2 - xi**2)/2 | z^2-y^2: 2*(eta - xi)*(eta + xi) | z: 2*eta | y: 0
+S0/Pi: sqrt(2)*(3*eta**2 + 7*xi**2)/(4*xi)   S2/Pi: -16*sqrt(2)*xi
+div: 48*xi*(3*eta**2 - xi**2)**2
+integrand: 0
+d(Pi^2)/dxi: 3*xi*(eta - xi)*(eta + xi)*(3*eta**2 - xi**2) ; 3 sqrt2 Pi (xi^2-eta^2): 0
+div N^2(-eta,xi): 16*eta*xi*(3*eta**2 - xi**2) ; d N^2/dxi: -4*xi*(3*eta**2 - xi**2)

@@ -1,0 +1,23 @@
+all dimensions: min(s,d-s) <= 13
+   all real s settled for d <= 51;  first open half-integers s at d=52: ['39/2', '41/2', '43/2', '45/2', '47/2', '49/2', '51/2', '53/2', '55/2', '57/2', '59/2', '61/2', '63/2', '65/2']
+   all integers settled for d <= 53; first open integers at d=54: [20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34]
+all dimensions: min(s,d-s) <= 14
+   all real s settled for d <= 51;  first open half-integers s at d=52: ['39/2', '41/2', '43/2', '45/2', '47/2', '49/2', '51/2', '53/2', '55/2', '57/2', '59/2', '61/2', '63/2', '65/2']
+   all integers settled for d <= 53; first open integers at d=54: [20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34]
+integers n: largest d0 such that (n,d) is settled for all d <= d0 (before / now)
+   n=13: all / all ;   codimension 13: d <= all / all
+   n=14: 115 / all ;   codimension 14: d <= 115 / all
+   n=15: 76 / 76 ;   codimension 15: d <= 76 / 76
+   n=16: 65 / 65 ;   codimension 16: d <= 65 / 65
+   n=17: 56 / 56 ;   codimension 17: d <= 56 / 56
+   n=18: 55 / 55 ;   codimension 18: d <= 55 / 55
+   n=19: 56 / 56 ;   codimension 19: d <= 56 / 56
+   n=20: 53 / 53 ;   codimension 20: d <= 53 / 53
+   n=21: 53 / 53 ;   codimension 21: d <= 53 / 53
+s=13.5: before d <= 113  codimension 13.5 (s=d-13.5): before d <= 113
+
+Range on the sheets before Theorem 12: the 14 pairs of [A], their duals, and min(s,d-s) <= 13 (no pairs of [A3], no duality for real s)
+   integer n=14: d <= 57 ;  n=d-14: d <= 57
+   s=53/4: d-s <= 163/4 ;  d-s=53/4: s <= 167/4
+   s=27/2: d-s <= 81/2 ;  d-s=27/2: s <= 83/2
+   s=55/4: d-s <= 161/4 ;  d-s=55/4: s <= 165/4

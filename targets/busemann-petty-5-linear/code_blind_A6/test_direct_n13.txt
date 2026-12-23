@@ -1,0 +1,1 @@
+n = 13: certificates 193, parameter triples 6069, points 364140, largest value of the integrand -3.092e-03, values >=0: 0

@@ -1,0 +1,13 @@
+ok   Riesz-Thorin exponent 1-theta = 1/(p-1)
+ok   right side of (4.4): 1/p+(p-3)/p+2/p = 1
+ok   J1: (p-2)/p+1/p+1/p = 1
+ok   (T5) duality: 2/q+(q-2)/q = 1
+ok   (T5) q<=2: q(2-q)/2+q^2/2 = q
+ok   (1/2 Lap - d_tau) u^q = q(q-1)/2 u^(q-2)|grad u|^2
+ok   (d_tau - 1/2 Lap) u^2 = -|grad u|^2
+ok   (T3): (exp(2h^2/t - h^2/t))^(1/2) = exp(h^2/(2t))
+ok   (4.2) constant 2 and the constant 4e of R
+ok   choice of eps: l*eps-C*eps^2 = l^2/(4C) at eps=l/(2C)
+ok   reverse Doob: M0^p - p/(p-1) M0^p = -M0^p/(p-1)
+ok   sup of the multiplier / min(rho,rho^-2) bounded: 3.279
+ALL OK

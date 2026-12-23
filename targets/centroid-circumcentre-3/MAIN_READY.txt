@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+N121, third target. PART 1 (complete proofs, not yet audited).
+Theorem 1: boundary centroid b against an incentre i, every d >= 2: |<b-i,v>| < ((d-1)/d) w_K(v), |b-i| < ((d-1)/d) diam K, |b-i| < (2(d-1)/d) R, |b-i| < ((d-1)/(d gamma_d)) (mean width); all four constants optimal. This settles the pair for all four sizes.
+Theorem 2: |s(K)-x| < (mean width)/(2 gamma_d) for every x in K, every d >= 2; optimal for x = incentre.
+Theorem 3: Steiner point: (a) plane, incentre: 1/2 (directional width), 1/2 (diameter), 1 (R), all optimal; (b) plane, circumcentre: 1/2 (directional width, optimal), diam/(2 pi) <= R/pi with equality for the half-disc; (c) d >= 3, circumcentre: the trivial constant 1 for the directional width is optimal.
+Proposition 4 (centroid and circumcentre relative to the DIAMETER, d >= 3): NOT settled. Delta_d = sup |g-o|/diam K tends to 1/sqrt 2, and Delta_d > c_d/2 for every d >= 5. The exact value of Delta_d is open for every d >= 3.
+Computation: only Proposition 4 (iii), ball arithmetic, one second (code_A/diameter.py).
+Time: Tue Dec 22 09:42:55 AM PST 2026
+md5 of constructor_A.md: 7314ff625bcba3144b23208711109015
+md5 of blind_statements_A.md: 410f471e235b7939943288f428500994
+md5 of blind_hints_A.md: 24afa21387d8a3362f01e8f22123eb62
+md5 of code_A/diameter.py: 37573f6d157467ac5d8584229a4811ad
+(constructor_A.md is frozen; further results go to constructor_A2.md.)

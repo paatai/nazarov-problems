@@ -1,0 +1,6 @@
+s= 1.5: I / int|.| =   2.0e-06 ; control, sin^(s-1):   0.723
+s= 2.0: I / int|.| =   3.5e-07 ; control, sin^(s-1):   0.541
+s= 2.5: I / int|.| =   2.7e-07 ; control, sin^(s-1):   0.431
+s= 4.0: I / int|.| =   1.6e-07 ; control, sin^(s-1):   0.271
+s= 7.3: I / int|.| =   9.4e-08 ; control, sin^(s-1):   0.155
+s=13.0: I / int|.| =   5.8e-08 ; control, sin^(s-1):   0.094

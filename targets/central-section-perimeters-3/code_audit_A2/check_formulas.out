@@ -1,0 +1,5 @@
+(1) half perimeter of the cut parallelogram: polygon minus formula <= 5.4e-09; largest value over c in [0,50]: 3.125586 at c=0.10 (pi=3.141593)
+(2) min of P/(m^2+z^2) over the region: 0.0273 at m=-0.400 z=0.592 (rho=1.211)
+(3) int (R rho) b = 25.2801816922, 4 pi (2+avg x^2) = 25.2801816922;  int b = 5.2000000000, 4 avg p = 5.2000000000
+    (6.1): int (per-R rho) b = 0.0651300702, local - nonlocal = 0.0651300702
+(4) 1500 random polars of zonotopes, 237 of them with 0.56<=rho<=M0 after normalization of the mean perimeter: min of (1+D/2-avg(1/rho))/D = 0.117 in this range (largest D there 0.216), 0.065 for all

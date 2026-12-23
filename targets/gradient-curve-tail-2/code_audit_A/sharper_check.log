@@ -1,0 +1,5 @@
+(a) max relative error of H=|f|^4 J/2: 4.4e-03; H(0)=-0.113125, formula -0.113125
+(b) t=1e-01: P=0.2889 <= 2.2494; t=1e-02: P=0.0586 <= 1.2649; t=1e-03: P=0.0090 <= 0.7113; t=1e-04: P=0.0012 <= 0.4000; t=1e-05: P=0.0002 <= 0.2249; t=1e-06: P=0.0000 <= 0.1265
+(c) 40 samples, s=1/80: max of H^1(Sigma)/bound = 0.025
+(d) max of longest arc/(H^1(Sigma)+4 pi s) = 0.323
+(e) extremal growth per degree for a segment of length s in D(0,2s): 13.30 <= 16

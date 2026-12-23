@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+A  order random      max log I_1 / log(D/Delta) = -0.332 (q=13)
+A  order alternating max log I_1 / log(D/Delta) =  0.084 (q=18)
+A  order vdc         max log I_1 / log(D/Delta) =  0.219 (q=41)
+A  order far-first   max log I_1 / log(D/Delta) = -0.242 (q=13)
+B  bent segment               n=  32  Lambda_n =    10.09  log Lambda_n/log n = 0.667   max_k A_{n,k}/log n = -0.048
+B  bent segment               n=  64  Lambda_n =    24.64  log Lambda_n/log n = 0.770   max_k A_{n,k}/log n = -0.051
+B  bent segment               n= 128  Lambda_n =    37.39  log Lambda_n/log n = 0.746   max_k A_{n,k}/log n = 0.006
+B  bent segment               n= 256  Lambda_n =    45.99  log Lambda_n/log n = 0.690   max_k A_{n,k}/log n = -0.092
+B  Cantor sets on both sides  n=  32  Lambda_n =    12.08  log Lambda_n/log n = 0.719   max_k A_{n,k}/log n = 0.124
+B  Cantor sets on both sides  n=  64  Lambda_n =    13.62  log Lambda_n/log n = 0.628   max_k A_{n,k}/log n = -0.239
+B  Cantor sets on both sides  n= 128  Lambda_n =    11.82  log Lambda_n/log n = 0.509   max_k A_{n,k}/log n = -0.289
+B  Cantor sets on both sides  n= 256  Lambda_n =    20.36  log Lambda_n/log n = 0.543   max_k A_{n,k}/log n = 0.067

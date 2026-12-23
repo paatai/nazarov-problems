@@ -1,0 +1,5 @@
+f = logistic function of a lacunary series with J active frequencies: totals over all scales
+  J= 2: sum_j |int f U_j n_j| = 0.1106   sum_j int f U_j^2 = 0.0822   (absolute value inside: 0.2007)
+  J= 4: sum_j |int f U_j n_j| = 0.1013   sum_j int f U_j^2 = 0.0851   (absolute value inside: 0.2360)
+  J= 8: sum_j |int f U_j n_j| = 0.0932   sum_j int f U_j^2 = 0.0895   (absolute value inside: 0.3206)
+  J=16: sum_j |int f U_j n_j| = 0.0868   sum_j int f U_j^2 = 0.0869   (absolute value inside: 0.4027)

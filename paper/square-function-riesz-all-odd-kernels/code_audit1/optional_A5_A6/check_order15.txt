@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+Output of check_order15.py (exact arithmetic)
+(C1), (C2): OK; 95 terms, K = 11
+(i) n = 0,...,12: OK
+(ii) n = 13,...,321: OK
+(iii) n >= 322: OK with the exponent 31; 4446 coefficients
+ORDER 14 CONFIRMED

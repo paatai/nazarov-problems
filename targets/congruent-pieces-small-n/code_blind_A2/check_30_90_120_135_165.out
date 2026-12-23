@@ -1,0 +1,22 @@
+Curated by Paata Ivanisvili
+  NRSVU  s>r2*p3                                  violations 0 of 3000
+  NRSUV  s>p3+0.8t                                violations 0 of 3000
+  NRVSU  s,t>p2; s>p3                             violations 0 of 3000
+  NRUSV  s>p1,p2; t<p1 => t<p3                    violations 0 of 3000
+  NRUVS  s1>s2,s4; s5>s4,s2                       violations 0 of 3000
+  NRVUS  s1>s2,s4; s5>s4,s2                       violations 0 of 3000
+  NSRVU  s>r2 p3; p2=p3 => t>1.5p3; s>t if p1<=p3=p2 violations 0 of 3000
+  NSVRU  s>p1, t>1.7p1                            violations 0 of 3000
+  NSRUV  not (t=p3 and s<=p3): s+0.5t...          violations 0 of 3000
+  NSURV  s>p1                                     violations 0 of 3000
+  linear relations, largest error:
+   NRSVU t=2p1+p2+2sin15p3: 2.7755575615628914e-16
+   NRSUV t=2p1+p2-2sin15p3: 4.440892098500626e-16
+   NRVSU s=r3p1+1.9319p2+r2p3, t=2p1+2sin75p2+2sin15p3: 3.3306690738754696e-16 4.440892098500626e-16
+   NRUSV s=r3p1+1.9319p2+0.5176p3, t=2p1+r2p2-2sin15p3: 2.220446049250313e-16 3.3306690738754696e-16
+   NRUVS s5=2s2+r2s3+s4, s1=r3s2+1.9319s3+r3s4: 3.3306690738754696e-16 3.3306690738754696e-16
+   NRVUS s5=2s2+1.9319s3+s4, s1=r3s2+1.9319s3+r3s4: 4.440892098500626e-16 3.3306690738754696e-16
+   NSRVU s=p1+r3p2+r2p3, t=r3p1+p2+2sin15p3: 5.551115123125783e-16 4.440892098500626e-16
+   NSVRU s=p1+r2p2+r2p3, t=r3p1+2sin75p2+2sin15p3: 6.661338147750939e-16 4.440892098500626e-16
+   NSRUV s=p1+r3p2+2sin15p3, t=r3p1+p2-2sin15p3: 6.661338147750939e-16 6.661338147750939e-16
+   NSURV s=p1+2sin75p2+2sin15p3, t=r3p1+2sin75p2-2sin15p3: 5.551115123125783e-16 5.551115123125783e-16

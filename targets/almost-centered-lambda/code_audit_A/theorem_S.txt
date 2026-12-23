@@ -1,0 +1,22 @@
+/agent/repos/nazarov-problems/targets/almost-centered-lambda/code_audit_A/theorem_S.py:32: RuntimeWarning: invalid value encountered in divide
+  A = s1/M; mD = D1/M; se = np.sqrt((D2/M-mD**2)/M); ok = (A[1:] > 0) & (se > 0); zs.append(np.max((mD/np.maximum(se, 1e-300))[ok])); dec.append(np.min((mD/A[:-1])[ok]))
+(1) max over random sets of |grad N|^2 / ((n-2)/n N) at 0 (must be <= 1 up to the discretization of the directions; = 1 for a ball touching 0)
+  n=3: max 1.0172, median 0.408
+  n=4: max 1.0312, median 0.338
+  n=5: max 1.0260, median 0.261
+(2) n=3: t^3 V(t), V(t)=|{f>t}|, 24 levels: largest increase A(t2)-A(t1), t1<t2 consecutive, in units of its standard error (all others are negative)
+  example 0 k = 8 softened : t^3V/(4pi/3) = [2308.65 2311.15 2315.12 2288.06  349.45  196.18]  (sum a)^3 = 2313.69  sum a^3 = 188.36
+  example 1 k = 5 point charges : t^3V/(4pi/3) = [665.71 664.81 665.74 666.45 442.97 163.33]  (sum a)^3 = 664.19  sum a^3 = 117.72
+  example 2 k = 4 softened : t^3V/(4pi/3) = [2852.46 2855.73 2859.91 2808.01 1265.59  984.53]  (sum a)^3 = 2851.9  sum a^3 = 953.24
+  example 3 k = 3 point charges : t^3V/(4pi/3) = [127.97 126.93 127.47 127.21 100.54  30.51]  (sum a)^3 = 127.67  sum a^3 = 23.09
+  largest z-scores in the 12 examples: [1.1 1.5 1.5 2.7 1.6 1.5 1.5 1.1 2.2 1.2 1.6 2.2]
+(3) ellipsoids: (int dS/|d_nu u|) / (n/(n-2)|Omega|) = (n-2)/2 bbar int_0^inf prod(1+b_i t)^(-1/2) dt >= 1
+  n=3: minimum over 300 random ellipsoids 1.01283
+  n=4: minimum over 300 random ellipsoids 1.06408
+  n=5: minimum over 300 random ellipsoids 1.03626
+  n=6: minimum over 300 random ellipsoids 1.10547
+  two far balls, n=3, radii 1 and 0.2: area^2/(3 cap vol) = 0.8942 (< 1), while (S1)/3|Omega| = 1.0000
+
+real	7m57.546s
+user	0m58.861s
+sys	0m45.129s

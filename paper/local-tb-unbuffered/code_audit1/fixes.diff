@@ -1,0 +1,74 @@
+--- a/main.tex
++++ b/main.tex
+@@ -110,7 +110,7 @@
+ \end{equation}
+ such that $T$ has a $(p,q')$-accretive system and $T^*$ has a $(q,p')$-accretive system, both with constant $C$, but $\|T\|_{L^2\to L^2}\ge M$.
+ 
+-If $p,q<2$, then the functions $b^1_Q$ and $b^2_Q$ with these properties can be given for \emph{every} cube $Q\subset\R^d$, not only for the dyadic ones.
++If $p,q<2$, then the functions $b^1_Q$ and $b^2_Q$ with these properties can be given for \emph{every} cube $Q\subset\R^d$, not only for the dyadic ones. For $d=3$ the hypothesis implies that $p,q<2$.
+ \end{theorem}
+ 
+ By \eqref{eq:kernel}, $K$ satisfies \eqref{eq:smooth} for every $\alpha\in(0,1]$, with a constant that depends only on $d,p,q$. The two theorems answer the question.
+@@ -144,7 +144,7 @@
+ \begin{equation}\label{eq:MMT}
+ p,q\in(1,2],\qquad\frac1p+\frac1q<1+\frac1{d\max\{p,q\}},
+ \end{equation}
+-and a local $Tb$ theorem in this range for antisymmetric kernels, where $p=q$ \cite[Theorems~3.1 and~4.6]{MMT}. In an unrefereed preprint Merlo, Mourgoglou and Puliatti \cite[Corollary~1.5]{MMP} removed the antisymmetry. In both papers the Lebesgue measure is replaced by more general measures with growth of degree $n$, with $n$ instead of $d$ in \eqref{eq:MMT}, and the testing conditions are assumed for all truncations $T_\eps$ with the same test functions. For $d=1$ the range \eqref{eq:MMT} consists of all $p,q\in(1,2]$. For $d\ge2$ it is a proper part of the range in Theorem~\ref{thm:pos}, because $\frac1{d\max\{p,q\}}<\frac1{d-1}$. In \cite[p.~10]{MMP} the authors say that they do not know whether the theorem without buffer holds in their generality in the full range of exponents. A preprint that claimed boundedness for $(s,s)$-accretive systems, $1<s<\infty$, was withdrawn by its authors \cite{LV}; by Theorem~\ref{thm:ss} there is no such theorem for $s<2$.
++and a local $Tb$ theorem in this range for antisymmetric kernels, where $p=q$ \cite[Theorems~3.1 and~4.6]{MMT}. In an unrefereed preprint Merlo, Mourgoglou and Puliatti \cite[Corollary~1.5]{MMP} removed the antisymmetry. In both papers the Lebesgue measure is replaced by more general measures with growth of degree $n$, with $n$ instead of $d$ in \eqref{eq:MMT}, and the testing conditions are assumed for all truncations $T_\eps$ with the same test functions. For $d=1$ the range \eqref{eq:MMT} consists of all $p,q\in(1,2]$. For $d\ge2$ it is a proper part of the range in Theorem~\ref{thm:pos}, because $\frac1{d\max\{p,q\}}<\frac1{d-1}$. In \cite[p.~10]{MMP} the authors say that they do not know whether the theorem without buffer holds in their generality in the full range of exponents. A preprint that claimed boundedness for $(s,s)$-accretive systems, $1<s<\infty$, was withdrawn \cite{LV}; by Theorem~\ref{thm:ss} there is no such theorem for $s<2$.
+ 
+ As far as we know, Theorems~\ref{thm:pos}, \ref{thm:neg} and~\ref{thm:ss} are new. The proof of Theorem~\ref{thm:pos} is short, because we use the two theorems of Hyt\"onen and Nazarov.
+ 
+@@ -166,7 +166,7 @@
+ \begin{enumerate}
+ \item[(i)] The testing conditions hold for all truncations $T_\eps$, uniformly in $\eps$ and with the same test functions, as in \cite{MMT,MMP}. In our examples this is not so, see Section~\ref{ss:trunc}.
+ \item[(ii)] The kernel is antisymmetric.
+-\item[(iii)] $\max\{p,q\}\ge2$, and the test functions are given on all cubes.
++\item[(iii)] $\max\{p,q\}\ge2$, and the test functions are given on all cubes. This case occurs only for $d\ge4$.
+ \end{enumerate}
+ The positive result covers (i)--(iii) in the range \eqref{eq:range}. We do not treat measures other than the Lebesgue measure.
+ 
+@@ -288,7 +288,7 @@
+ \end{remark}
+ 
+ \begin{remark}
+-The kernel has to be bounded, or truncated, because we use Fubini's theorem. If $K$ is unbounded and $\frac1p+\frac1q>1$, the identity $\int\beta\,Tf=\int f\,T^*\beta$ can fail for $f\in L^p$ and $\beta\in L^q$, even if both integrals converge absolutely. An example is the Hilbert transform $Hf(x)=\frac1\pi\,\mathrm{p.v.}\!\int_{-1}^1\frac{f(y)}{x-y}\,dy$ on $(-1,1)$ with $f(x)=(\frac{1+x}{1-x})^{1/2}$ and $\beta(x)=(1-x^2)^{-1/2}$: here $Hf=-1$ and $H\beta=0$ on $(-1,1)$.
++The kernel has to be bounded, or truncated, because we use Fubini's theorem. If $K$ is unbounded and $\frac1p+\frac1q>1$, the identity $\int\beta\,Tf=\int f\,T^*\beta$ can fail for $f\in L^p$ and $\beta\in L^q$, even if both integrals converge absolutely. An example with $p,q<2$ is the Hilbert transform $Hf(x)=\frac1\pi\,\mathrm{p.v.}\!\int_{-1}^1\frac{f(y)}{x-y}\,dy$ on $(-1,1)$ with $f(x)=(\frac{1+x}{1-x})^{1/2}$ and $\beta(x)=(1-x^2)^{-1/2}$: here $Hf=-1$ and $H\beta=0$ on $(-1,1)$.
+ \end{remark}
+ 
+ \section{A stopped random walk}\label{s:walk}
+@@ -865,7 +865,7 @@
+ 
+ \section{All exponents}\label{s:all}
+ 
+-Let $d\ge3$, $p,q\in(1,\infty)$ and $\frac1p+\frac1q>\frac d{d-1}$. Then one of the exponents is smaller than $2$. If both are, the first part of Theorem~\ref{thm:neg} is proved. We can exchange $T$ and $T^*$, so let now $p<2\le q$. The constants $C$ depend on $d,p,q$ only. We describe what has to be changed in Sections~\ref{s:walk}--\ref{s:small}.
++Let $d\ge3$, $p,q\in(1,\infty)$ and $\frac1p+\frac1q>\frac d{d-1}$. Then one of the exponents is smaller than $2$. If both are, as is always the case for $d=3$, the first part of Theorem~\ref{thm:neg} is proved. We can exchange $T$ and $T^*$, so let now $p<2\le q$. The constants $C$ depend on $d,p,q$ only. We describe what has to be changed in Sections~\ref{s:walk}--\ref{s:small}.
+ 
+ The operator $\aS$ will not be symmetric, and there will be two different companion pairs, $(g,A)$ for $\aS$ and $(h,B)$ for $\aS^*$. The second pair has to be bounded in $L^q$ with $q\ge2$. For this purpose the walk gets additional moves (Section~\ref{ss:reset}). Then the test functions $b^1_Q$ and $b^2_Q$ have different coefficients, and the compatibility condition at the exits fails. We repair it by an exchange between the chains of different cells (Section~\ref{ss:exchange}).
+ 
+@@ -875,7 +875,7 @@
+ k_1(1-p)+k_2(2-p)>\frac p2,\qquad k_1+k_2(2-q)>\frac q2 .
+ \end{equation}
+ 
+-The visits of a path are numbered $1,2,3,\dots$. A visit is called \emph{plain} if its number is congruent to one of $1,\dots,2k_2$ modulo $k_1+2k_2$; otherwise it is called a \emph{reset visit}. A plain visit is a visit as in Section~\ref{s:walk}. A reset visit begins, at its entrance, with $\Lambda^2$ additional moves, the \emph{reset moves}; here $\Lambda=2^{N-n}$ as in Section~\ref{ss:visit}. In a reset move the position does not change, and a random number $z\in[-1,1]$ is drawn, independently of the past. The law of $z$ is that of $\cos(2\pi Y)$, where $Y$ is uniformly distributed on $\{(i-\frac12)/M_1:1\le i\le M_1\}$ and $M_1\ge4$ is an even number which may depend on the number of the move. So $\E z=0$. After the reset moves the visit goes on as in Section~\ref{s:walk}. The number of the visit and the number of the remaining reset moves belong to the state. The walk stops after at most $k_*=(N+2)(L^2+L+2)$ moves.
++The visits of a path are numbered $1,2,3,\dots$. A visit is called \emph{plain} if its number is congruent to one of $1,\dots,2k_2$ modulo $k_1+2k_2$; otherwise it is called a \emph{reset visit}. A plain visit is a visit as in Section~\ref{s:walk}. A reset visit begins, at its entrance, with $\Lambda^2$ additional moves, the \emph{reset moves}; here $\Lambda=2^{N-n}$ as in Section~\ref{ss:visit}. In a reset move the position does not change, and a random number $z\in[-1,1]$ is drawn, independently of the past. The law of $z$ is that of $\cos(2\pi\Theta)$, where $\Theta$ is uniformly distributed on $\{(i-\frac12)/M_1:1\le i\le M_1\}$ and $M_1\ge4$ is an even number which may depend on the number of the move. So $\E z=0$. After the reset moves the visit goes on as in Section~\ref{s:walk}. The number of the visit and the number of the remaining reset moves belong to the state. The walk stops after at most $k_*=(N+2)(L^2+L+2)$ moves.
+ 
+ Both pairs $(g,A)$ and $(h,B)$ follow the rules of Table~\ref{tab:moves} in the runs and at the coin tosses. In a reset move, let $t$ be the number of the remaining reset moves, this one included; then
+ \begin{equation}\label{eq:resetmove}
+@@ -965,7 +965,7 @@
+ \[
+ \aS_l^*h(x)=(\aS_l^{P_1})^*\Bigl(h(P_1)+e\sum_{P'}z_{P'}\one_{P'}\Bigr)(x_{P_2})+O(G2^{m_l-n_l}).
+ \]
+-If $P_2$ is living, this is $\frac12e+O(G2^{m_l-n_l})$ by \eqref{eq:Evalues}, because $|z_{P'}-\cos(2\pi2^{m_l}y_1)|\le C2^{m_l-n_l}$ for $y\in P'$. Lemma~\ref{lem:first} remains true, since the first visit is plain.
++If $P_2$ is living, this is $\frac12e+O(G2^{m_l-n_l})$ by \eqref{eq:Evalues}, because $|z_{P'}-\cos(2\pi2^{m_l}y_1)|\le C2^{m_l-n_l}$ for $y\in P'$. Lemma~\ref{lem:first} remains true, since the first visit is plain. In its proof the walk stops during this visit; on these paths there are no reset moves, so the proof of Lemma~\ref{lem:coarse}(b) applies to them.
+ 
+ This gives functions with all properties except \eqref{eq:flux0}. Let $\alpha_Q=|Q|^{-1}\int_Q(g_QB_Q-h_QA_Q)$. Since $\int h_Q\,\aS g_Q=\int g_Q\,\aS^*h_Q$, we have $|\alpha_Q|\le C\av{|g_Q|+|h_Q|}Q\le C$. We replace $A_Q$ by $A_Q+\alpha_Q$. Then all other properties remain true, and \eqref{eq:flux0} holds because $\int_Qh_Q=|Q|$.
+ \end{proof}
+@@ -1222,7 +1222,7 @@
+ \begin{equation}\label{eq:Zcubes}
+ \aZ f_Q^1=-A_Q^*+O(1)\ \text{ on }Q\setminus X_Q,\qquad|\aZ f_Q^1|\le CG\ \text{ on }X_Q .
+ \end{equation}
+-Let $I$ be a regular cell, and suppose that all cells which meet $2I$ are regular. By (r3) they lie in the same cube of $\cD_{n_*}$ as $I$. So they lie in the same cube $P\in\mathcal P_Q$, and $F_Q$ and $A_Q^*$ have on them the same values $(g,A)=V_{\iota(P)}(I)$ as on $I$. Thus $f_Q^1$ is a function as in Lemma~\ref{lem:cut} with $c=c(I,Q)$. By \eqref{eq:leave} the ball $B^I_{c+2}$ does not meet $Q$. Hence $\aZ_If_Q^1=-A_Q^*(I)\chi_I+o(1)$ on $Q$. If $I$ is regular and some cell that meets $2I$ is irregular, then only the values of $f_Q^1$ on $2I\setminus I$ are different, and only the link $K_0^I$ sees them. So on $Q$ the function $\aZ_If_Q^1$ is still supported in $2I$, up to $o(1)$, and it is at most $CG$, since $\int_{2I}|f_Q^1|\le CG|I|+o(1)$. If $I$ is an irregular cell, or a cell that does not meet $Q$, then $f_Q^1$ is constant on $I\setminus\cN$, at most $G$ in modulus there, and zero on the balls $B_i^I$ with $i>J$. Then the zone kernels give zero, and the other kernels of $\aZ_I$ live on $2I\times2I$. So $\aZ_If_Q^1$ is supported in $2I$ and at most $CG$. Since every point belongs to at most $C$ of the sets $2I$, this proves the second relation in \eqref{eq:Zcubes}. Let $x\in Q\setminus X_Q$. If a cell $I$ satisfies $x\in2I$, then $I\cap Q\ne\emptyset$, and $I$ and all cells which meet $2I$ are regular, because otherwise $x\in X_Q$. If $x\in Q_0$, it follows that $\aZ f_Q^1(x)=-A_Q^*(x)\sum_I\chi_I(x)+o(1)=-A_Q^*(x)+o(1)$. If $x\notin Q_0$, there is no such cell by (r3), and $\aZ f_Q^1(x)=o(1)$. This proves \eqref{eq:Zcubes}.
++Let $I$ be a regular cell, and suppose that all cells which meet $2I$ are regular. By (r3) they lie in the same cube of $\cD_{n_*}$ as $I$. So they lie in the same cube $P\in\mathcal P_Q$, and $F_Q$ and $A_Q^*$ have on them the same values $(g,A)=V_{\iota(P)}(I)$ as on $I$. Thus $f_Q^1$ is a function as in Lemma~\ref{lem:cut} with $c=c(I,Q)$. By \eqref{eq:leave} the ball $B^I_{c+2}$ does not meet $Q$. Hence $\aZ_If_Q^1=-A_Q^*(I)\chi_I+o(1)$ on $Q$. If $I$ is regular and some cell that meets $2I$ is irregular, then only the values of $f_Q^1$ on $2I\setminus I$ are different, and only the link $K_0^I$ sees them. So on $Q$ the function $\aZ_If_Q^1$ is still supported in $2I$, up to $o(1)$, and it is at most $CG$, since $\int_{2I}|f_Q^1|\le CG|I|+o(1)$. If $I$ is an irregular cell, or a cell that does not meet $Q$, then $f_Q^1$ is constant on $I\setminus\cN$, at most $G$ in modulus there, and zero on the balls $B_i^I$ with $i>J$. Then the zone kernels and the connecting kernels between two zones give zero, and the other kernels of $\aZ_I$ live on $2I\times2I$. So $\aZ_If_Q^1$ is supported in $2I$ and at most $CG$. Since every point belongs to at most $C$ of the sets $2I$, this proves the second relation in \eqref{eq:Zcubes}. Let $x\in Q\setminus X_Q$. If a cell $I$ satisfies $x\in2I$, then $I\cap Q\ne\emptyset$, and $I$ and all cells which meet $2I$ are regular, because otherwise $x\in X_Q$. If $x\in Q_0$, it follows that $\aZ f_Q^1(x)=-A_Q^*(x)\sum_I\chi_I(x)+o(1)=-A_Q^*(x)+o(1)$. If $x\notin Q_0$, there is no such cell by (r3), and $\aZ f_Q^1(x)=o(1)$. This proves \eqref{eq:Zcubes}.
+ 
+ Altogether $|Tf_Q^1|\le C$ on $Q\setminus X_Q$ and $|Tf_Q^1|\le CG$ on $X_Q$, hence
+ \[

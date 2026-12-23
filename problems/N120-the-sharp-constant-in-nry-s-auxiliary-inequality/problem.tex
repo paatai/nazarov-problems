@@ -1,3 +1,4 @@
+% Curated by Paata Ivanisvili
 % Template for one problem of the Nazarov problem collection.
 % Copy to problems/<id>-<slug>/problem.tex and fill in every section.
 % Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
@@ -34,9 +35,11 @@
 \textbf{Source:} F.~Nazarov, D.~Ryabogin, V.~Yaskin, \emph{On the maximal distance between the centers of mass of a planar
 convex body and its boundary}, Discrete Comput. Geom. \textbf{73} (2025), no.~4, 1016--1036, DOI
 10.1007/s00454-024-00650-0, arXiv:2305.15646; section ``Outline of the proof of the upper bound'', remark after
-inequalities (**) and (***), p.~4 of the arXiv version \cite{NRY25}.\\
+inequalities (1) and (2), p.~4 of the arXiv version \cite{NRY25}; here they are called (**) and (***).\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); solved; paper final (passed two independent paper audits) --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- solved: the best constant in $(**)$ is $\kappa=0.0902865829\ldots$, the positive root of an explicit
+irreducible polynomial of degree~$6$; it is not attained. So the constant $\frac16$ can be improved, but the value $\frac1{12}$ that the authors suspected is too small. The
+proof uses a computation in exact rational arithmetic --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -84,8 +87,8 @@ The value $\frac1{12}$ is approached by the triangles with vertices $(-1,0)$, $(
 \item \textbf{Upper bound.} $\kappa\le\frac16$ \cite[Part~1]{NRY25}. Inequality (***) and the sharp main theorem of
 \cite{NRY25} (constant $\frac16$ for the width, $\frac16$ for the diameter, $\frac1{12}$ for the perimeter) follow from
 (**); the value of $\kappa$ does not affect their sharpness.
-\item \textbf{The guess $\frac1{12}$ is false} (computations of the project's openness check, not published; the explicit
-instance below was re-verified by us):
+\item \textbf{The guess $\frac1{12}$ is false} (our computations, not published; the explicit
+instance below was re-verified):
 \begin{itemize}
 \item Trapezoid with vertical sides of lengths $a$ (at $x=-1$) and $b$ (at $x=0$), centred on the $x$-axis, with
 $a/b=2/\sqrt3-1$ and $b\to\infty$: $c_p-c_a\to(2-\sqrt3)/3\approx0.0893164>\frac1{12}$.
@@ -95,15 +98,15 @@ $c_p=-0.2977715\ldots$, so $c_p-c_a=0.0901877\ldots>\frac1{12}$.
 \item A sheared family of such pentagons in the limit $\ell\to\infty$ gives $0.0902866$; numerical searches over polygons
 with up to $8$ interior nodes and free shear found nothing larger.
 \end{itemize}
-Hence $0.0902865\le\kappa\le\frac16$.
+Hence, by these computations, $0.0902865\le\kappa\le\frac16$.
 \item \textbf{Higher dimensions.} Myroshnychenko--Ryabogin--Tatarko--Yaskin \cite{MRTY26} extend the main theorem of
 \cite{NRY25} to all dimensions; they do not revisit (**).
 \item \textbf{Most recent confirmation of openness:} the only statement in the literature is the authors' remark quoted
-above; the project's openness check (December 2026) found no discussion of (**) in the four works citing \cite{NRY25}.
+above; our search (December 2026) found no discussion of (**) in the four works citing \cite{NRY25}.
 \end{itemize}
 
 \section{Our progress}
-verified (passed hostile audit and blind reconstruction)
+verified (passed hostile audit and blind reconstruction) --- solved.
 
 \begin{quote}
 \textbf{Theorem.} The best constant in the auxiliary inequality $(**)$ is
@@ -120,7 +123,10 @@ slope of the parallel support lines), a Markov--Krein moment reduction leaves a 
 certified by a branch-and-bound computation in exact rational arithmetic (two independent certificates by different methods were run
 during the audit).
 
-Audit record: \texttt{targets/nry-constant/AUDIT.md}. Paper: Curated by Paata Ivanisvili, \emph{The best constant in an auxiliary inequality of
+\smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
+
+\smallskip\noindent Audit record: \texttt{targets/nry-constant/AUDIT.md}. Paper: Curated by Paata Ivanisvili, \emph{The best constant in an auxiliary inequality of
 Nazarov, Ryabogin and Yaskin on centers of mass} (\texttt{paper/nry-constant/main.pdf}, 14~pp.; paper final, passed two independent paper audits).
 
 \begin{thebibliography}{MRTY26}

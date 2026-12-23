@@ -1,0 +1,4 @@
+M=1 L=8 n=8 samples=1500: mean 0.3925 >= 0.3436; variance 3.740e-04 <= bound 6.173e-03 (crude bound 2.500e-01)
+M=1 L=11 n=63 samples=1500: mean 0.8409 >= 0.8386; variance 4.413e-06 <= bound 1.221e-04 (crude bound 2.500e-01)
+M=3 L=9 n=16 samples=1000: mean 1.7406 >= 1.6783; variance 3.417e-04 <= bound 5.190e-03 (crude bound 7.500e-01)
+M=6 L=8 n=8 samples=1000: mean 2.3538 >= 2.0617; variance 2.253e-03 <= bound 3.704e-02 (crude bound 1.500e+00)

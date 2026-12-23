@@ -1,0 +1,1 @@
+(i) sum_k>=3 P(k in J_s) / (4N|F|) <= 0.3341; (ii) P(outer hole) / (4|N(X) cap A|/w) <= 1.0000; (iii) tested 226 configurations with |N(X) cap A| <= w/16; violations 0

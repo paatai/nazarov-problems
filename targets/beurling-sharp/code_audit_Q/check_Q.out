@@ -1,0 +1,8 @@
+# Curated by Paata Ivanisvili
+beta 0.020 n 1e+03 2e+03 5e+03 4e+04 1e+05: ok True | A rho 3.4e-02 m/2rho 3.96 log-ratio 0.39; - rho 2.1e-02 m/2rho 3.74 log-ratio 0.48; - rho 4.6e-03 m/2rho 3.64 log-ratio 0.63; - rho 1.2e-10 m/2rho 3.64 log-ratio 0.91; - rho 1.1e-23 m/2rho 3.64 log-ratio 0.96
+beta 0.050 n 480 960 1e+05: ok True | A rho 1.6e-02 m/2rho 4.11 log-ratio 0.49; - rho 4.8e-03 m/2rho 4.04 log-ratio 0.61; - rho 1.4e-110 m/2rho 4.03 log-ratio 0.99
+beta 0.300 n 480 1e+03: ok True | A rho 4.0e-05 m/2rho 4.03 log-ratio 0.79; - rho 1.6e-08 m/2rho 4.03 log-ratio 0.88
+beta 1.000 n 480 960 3e+03: ok True | A rho 2.0e-12 m/2rho 4.03 log-ratio 0.92; - rho 7.6e-23 m/2rho 4.03 log-ratio 0.96; - rho 3.8e-67 m/2rho 4.03 log-ratio 0.99
+beta 0.010 n 480 1.5e+03 4e+03 9e+03 1e+05: ok True | A rho 4.1e-02 m/2rho 4.79 log-ratio 0.29; - rho 2.4e-02 m/2rho 4.22 log-ratio 0.43; - rho 6.6e-03 m/2rho 4.04 log-ratio 0.58; - rho 4.9e-04 m/2rho 4.03 log-ratio 0.73; - rho 1.3e-24 m/2rho 4.03 log-ratio 0.96
+beta 2.000 n 480 1e+03: ok True | A rho 7.6e-23 m/2rho 4.03 log-ratio 0.96; - rho 2.0e-45 m/2rho 4.03 log-ratio 0.98
+400 random sequences (0.005<=beta<=2): all bounds hold: True ; active steps 448 , inactive 950 ; smallest log(1/m_j)/log(1/rho_j) of the example: 0.27

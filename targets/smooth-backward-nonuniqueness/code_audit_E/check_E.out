@@ -1,0 +1,64 @@
+Curated by Paata Ivanisvili
+A. EQUATION (1): u_t, u_x, u_xx, b' by 6th order central differences, 120 digits, t_*=1/2
+   rel  = |u_t-(b d)^2 u-c u| / (|u_t|+|(b d)^2 u|),  no_c = the same with c omitted,
+   r/cu = |u_t-(b d)^2 u-c u| / |c u|;  tau = 0.05, 0.1, 0.2, 0.4, 0.5;  'ends' = end points of S and S+pi
+   kappa=0.2: |u(0,0)|=2.23e-529, relative deviation from the closed formula 0.0
+     S         max rel 7.62e-79,  no_c from 7.64e-72 to 1.48e-6,  max r/cu 9.79e-8
+     S+pi      max rel 7.62e-79,  no_c from 5.57e-73 to 1.89e-6,  max r/cu 1.34e-6
+     elsewhere max rel 7.84e-79
+     ends      max rel 7.62e-79
+     zeros of u: min of |u|/(|U|+|U^sharp|) over 600 points of the circle, 3 values of tau: 0.256
+   kappa=0.5: |u(0,0)|=3.48e-85, relative deviation from the closed formula 0.0
+     S         max rel 1.44e-83,  no_c from 1.08e-72 to 2.86e-6,  max r/cu 1.19e-11
+     S+pi      max rel 1.44e-83,  no_c from 8.11e-74 to 3.42e-6,  max r/cu 1.58e-10
+     elsewhere max rel 1.71e-83
+     ends      max rel 1.44e-83
+     zeros of u: min of |u|/(|U|+|U^sharp|) over 600 points of the circle, 3 values of tau: 0.536
+   kappa=0.9: |u(0,0)|=1.09e-26, relative deviation from the closed formula 0.0
+     S         max rel 8.29e-86,  no_c from 2.01e-76 to 2.46e-6,  max r/cu 7.28e-11
+     S+pi      max rel 7.79e-86,  no_c from 1.51e-77 to 2.7e-6,  max r/cu 1.32e-9
+     elsewhere max rel 7.74e-86
+     ends      max rel 1.19e-85
+     zeros of u: min of |u|/(|U|+|U^sharp|) over 600 points of the circle, 3 values of tau: 0.726
+   [CPU 3.0 s]
+B. BOUND (5), THE DISC ESTIMATE BEFORE (7), AND THE BOUNDS FOR b (30 digits)
+   -4 pi^2/3 = -13.159473, omega = 2 pi^2/27 = 0.731082
+   kappa=0.01   max Re g on S = -16.449541 (margin 3.29), formula error 2.4e-25, K=4134.3, rho=0.00159
+                max of tau*Re(g/(4 tau')) on the discs = -3.29252 <= -omega;  min Re b^2=1.0, max|1-b^2|/(2 kappa)=0.999913, max|b b'|/kappa=1.0
+   kappa=0.2    max Re g on S = -16.529341 (margin 3.37), formula error 7.9e-28, K=208.63, rho=0.0297
+                max of tau*Re(g/(4 tau')) on the discs = -3.35176 <= -omega;  min Re b^2=0.888, max|1-b^2|/(2 kappa)=0.966334, max|b b'|/kappa=1.0
+   kappa=0.5    max Re g on S = -16.949341 (margin 3.79), formula error 1.6e-28, K=87.498, rho=0.0654
+                max of tau*Re(g/(4 tau')) on the discs = -3.48241 <= -omega;  min Re b^2=0.48, max|1-b^2|/(2 kappa)=0.824621, max|b b'|/kappa=1.0
+   kappa=0.9    max Re g on S = -18.069341 (margin 4.91), formula error 4.7e-29, K=54.602, rho=0.0971
+                max of tau*Re(g/(4 tau')) on the discs = -3.75033 <= -omega;  min Re b^2=0.058, max|1-b^2|/(2 kappa)=0.605848, max|b b'|/kappa=1.0
+   kappa=0.999  max Re g on S = -18.445343 (margin 5.29), formula error 4.4e-29, K=51.004, rho=0.103
+                max of tau*Re(g/(4 tau')) on the discs = -3.83684 <= -omega;  min Re b^2=0.000501, max|1-b^2|/(2 kappa)=0.559464, max|b b'|/kappa=1.0
+   [CPU 0.5 s]
+C. BOUND (7) FOR n=0 AND GEVREY ORDER 2: t-derivatives of c by finite differences on the real axis
+   kappa=0.5, 0.0125<=tau<=0.5, 8 points of S, m<=14:
+   max of |d_t^m c| / (m! (rho tau)^-m max_disc |c|) = 0.308 (Cauchy: <= 1)
+   (sup|d_t^m c|/(m!)^2)^(1/m), m=1..14: 0.12 1.38 2.37 2.69 2.65 2.48 2.43 2.38 2.29 2.28 2.28 2.24 2.19 2.16
+   [CPU 1.9 s]
+D. SMALLNESS OF c IN C^2, cut-off for t<0 included (kappa=0.5, grid on S, |t|<t_*)
+   t_*=0.1    max over the grid, derivatives of order 0, 1, 2: 3.51e-12, 1.6e-9, 7.6e-7
+   t_*=0.05   max over the grid, derivatives of order 0, 1, 2: 1.33e-23, 2.03e-20, 3.26e-17
+   t_*=0.025  max over the grid, derivatives of order 0, 1, 2: 7.93e-46, 4.63e-42, 2.91e-38
+   [CPU 1.8 s]
+E. SECTION 4: <(Ae)',phi> = -<e,phi> + <P(t)e,phi> in H^1, trapezoidal rule with 1400 nodes, t_*=1/2
+   Pairings are taken without the real part: Re is the identity for phi, Im the one for i phi.
+   left = |<(Ae)',phi>| / max_x|e(t,x)|,  rel = |left side-right side| / (sum of |.| of the three terms),
+   no_c = the same with c omitted
+   kappa=0.5 tau=0.5   phi=1                            left 3.14e-5   rel 4.25e-14  no_c 0.0812
+   kappa=0.5 tau=0.5   phi=e^{ix}                       left 5.69e-5   rel 9.75e-14  no_c 0.0381
+   kappa=0.5 tau=0.5   phi=(2-i)e^{3ix}+i e^{-5ix}+1/2  left 0.0121    rel 4.4e-16   no_c 0.000462
+   kappa=0.5 tau=0.5   phi=e^{20ix}+(1+i)e^{-19ix}      left 324.0     rel 1.6e-20   no_c 4.36e-8
+   kappa=0.5 tau=0.2   phi=1                            left 1.71e-15  rel 1.19e-11  no_c 0.0583
+   kappa=0.5 tau=0.2   phi=e^{ix}                       left 7.81e-16  rel 2.09e-11  no_c 2.43
+   kappa=0.5 tau=0.2   phi=(2-i)e^{3ix}+i e^{-5ix}+1/2  left 9.2e-13   rel 2.14e-14  no_c 0.00235
+   kappa=0.5 tau=0.2   phi=e^{20ix}+(1+i)e^{-19ix}      left 4.61e-5   rel 4.75e-22  no_c 7.14e-11
+   kappa=0.9 tau=0.35  phi=1                            left 0.0778    rel 1.6e-20   no_c 4.69e-8
+   kappa=0.9 tau=0.35  phi=e^{ix}                       left 0.0864    rel 7.06e-20  no_c 7.04e-9
+   kappa=0.9 tau=0.35  phi=(2-i)e^{3ix}+i e^{-5ix}+1/2  left 3.59      rel 1.68e-21  no_c 1.51e-9
+   kappa=0.9 tau=0.35  phi=e^{20ix}+(1+i)e^{-19ix}      left 113.0     rel 3.55e-23  no_c 3.98e-11
+   [CPU 9.9 s]
+total: CPU 17.2 s, elapsed 100.7 s

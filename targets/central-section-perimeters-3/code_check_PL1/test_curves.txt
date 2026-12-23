@@ -1,0 +1,11 @@
+# Curated by Paata Ivanisvili
+# output of test_curves.cpp (600 random starts for each interval of rho0); bound = L56(rho0) - 0.10 + slack of the cell of (rho0, R(S), r*(S))
+# (a) pl_check before the two changes of Section 4 of the report, width 0.01 in rho0
+rho0 in [1.13,1.14]: curves 573, in an empty cell 0, below the bound 0; a(S) - bound: min 0.00693, 1% 0.0108, 10% 0.0291, median 0.1121
+rho0 in [0.95,0.96]: curves 469, in an empty cell 0, below the bound 0; a(S) - bound: min 0.02526, 1% 0.0304, 10% 0.0413, median 0.1310
+rho0 in [0.70,0.71]: curves 412, in an empty cell 0, below the bound 0; a(S) - bound: min 0.03475, 1% 0.0383, 10% 0.0506, median 0.0874
+# (b) final pl_check, width 0.0025 in rho0
+rho0 in [1.14,1.145]: curves 570, in an empty cell 0, below the bound 0; a(S) - bound: min 0.00465, 1% 0.0182, 10% 0.0349, median 0.0785
+rho0 in [1.05,1.06]: curves 571, in an empty cell 0, below the bound 0; a(S) - bound: min 0.00319, 1% 0.0040, 10% 0.0058, median 0.0405
+rho0 in [0.86,0.87]: curves 460, in an empty cell 0, below the bound 0; a(S) - bound: min 0.02206, 1% 0.0235, 10% 0.0491, median 0.1178
+rho0 in [1.00,1.01]: curves 566, in an empty cell 0, below the bound 0; a(S) - bound: min 0.00158, 1% 0.0016, 10% 0.0044, median 0.0681

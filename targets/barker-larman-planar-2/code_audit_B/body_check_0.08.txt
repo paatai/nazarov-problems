@@ -1,0 +1,27 @@
+Curated by Paata Ivanisvili
+delta=0.08 stages used: 5; first window at 21.75, last correction below position 71.75
+(1) side +1 departing branch: largest relative deviation inside the corrections 1.67e-16, after them 1.05e-100
+(1) side -1 departing branch: largest relative deviation inside the corrections 1.14e-19, after them 5.05e-101
+(2) side +1 nodes   24: mean of rho 8.14e-35, sup 1.97e-33
+(2) side +1 nodes   96: mean of rho 1.47e-35, sup 3.12e-33
+(2) side -1 nodes   24: mean of rho 2.93e-38, sup 1.08e-36
+(2) side -1 nodes   96: mean of rho 1.05e-38, sup 1.51e-36
+(3) v=0.95320746  l_K(v)=2.001907121095  |l_K(v+pi/2)-l_K(v)|=3.94e-98   R(v)-R(v+pi/2)=1.509e-01   [generic] 49s
+(3) v=1.12559113  l_K(v)=2.001287828673  |l_K(v+pi/2)-l_K(v)|=4.44e-81   R(v)-R(v+pi/2)=1.244e-01   [generic] 92s
+(3) v=1.20303067  l_K(v)=2.000957683861  |l_K(v+pi/2)-l_K(v)|=2.00e-89   R(v)-R(v+pi/2)=1.075e-01   [generic] 134s
+(3) v=0.01184379  l_K(v)=2.000001186674  |l_K(v+pi/2)-l_K(v)|=3.34e-85   R(v)-R(v+pi/2)=3.802e-03   [right of P, inside correction 1] 178s
+(3) v=0.00239660  l_K(v)=2.000000048598  |l_K(v+pi/2)-l_K(v)|=6.96e-85   R(v)-R(v+pi/2)=7.694e-04   [right of P, inside correction 2] 223s
+(3) v=0.00048474  l_K(v)=2.000000001988  |l_K(v+pi/2)-l_K(v)|=8.01e-85   R(v)-R(v+pi/2)=1.556e-04   [right of P, inside correction 3] 266s
+(3) v=0.00009804  l_K(v)=2.000000000081  |l_K(v+pi/2)-l_K(v)|=8.24e-85   R(v)-R(v+pi/2)=3.147e-05   [right of P, inside correction 4] 311s
+(3) v=0.00001983  l_K(v)=2.000000000003  |l_K(v+pi/2)-l_K(v)|=8.29e-85   R(v)-R(v+pi/2)=6.365e-06   [right of P, inside correction 5] 350s
+(3) v=1.55893764  l_K(v)=2.000001189661  |l_K(v+pi/2)-l_K(v)|=1.87e-84   R(v)-R(v+pi/2)=3.807e-03   [left of P, inside correction 1] 388s
+(3) v=1.56839912  l_K(v)=2.000000048622  |l_K(v+pi/2)-l_K(v)|=9.86e-85   R(v)-R(v+pi/2)=7.696e-04   [left of P, inside correction 2] 421s
+(3) v=1.57031156  l_K(v)=2.000000001988  |l_K(v+pi/2)-l_K(v)|=8.60e-85   R(v)-R(v+pi/2)=1.556e-04   [left of P, inside correction 3] 482s
+(3) v=1.57069829  l_K(v)=2.000000000081  |l_K(v+pi/2)-l_K(v)|=8.36e-85   R(v)-R(v+pi/2)=3.147e-05   [left of P, inside correction 4] 592s
+(3) v=1.57077650  l_K(v)=2.000000000003  |l_K(v+pi/2)-l_K(v)|=8.32e-85   R(v)-R(v+pi/2)=6.365e-06   [left of P, inside correction 5] 636s
+(3) v=0.00000871  l_K(v)=2.000000000001  |l_K(v+pi/2)-l_K(v)|=1.20e-31   R(v)-R(v+pi/2)=2.795e-06   [right of P, where the last window is glued to the stable curve] 655s
+(3) v=0.00000836  l_K(v)=2.000000000001  |l_K(v+pi/2)-l_K(v)|=6.39e-32   R(v)-R(v+pi/2)=2.685e-06   [right of P, where the last window is glued to the stable curve] 675s
+(3) v=0.00000804  l_K(v)=2.000000000001  |l_K(v+pi/2)-l_K(v)|=9.16e-32   R(v)-R(v+pi/2)=2.580e-06   [right of P, where the last window is glued to the stable curve] 693s
+(3) v=1.57078762  l_K(v)=2.000000000001  |l_K(v+pi/2)-l_K(v)|=1.53e-28   R(v)-R(v+pi/2)=2.795e-06   [left of P, where the last window is glued to the stable curve] 707s
+(3) v=1.57078796  l_K(v)=2.000000000001  |l_K(v+pi/2)-l_K(v)|=7.06e-29   R(v)-R(v+pi/2)=2.685e-06   [left of P, where the last window is glued to the stable curve] 718s
+(3) v=1.57078829  l_K(v)=2.000000000001  |l_K(v+pi/2)-l_K(v)|=7.06e-30   R(v)-R(v+pi/2)=2.580e-06   [left of P, where the last window is glued to the stable curve] 730s

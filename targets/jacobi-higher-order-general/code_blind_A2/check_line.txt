@@ -1,0 +1,26 @@
+Curated by Paata Ivanisvili
+A = (x-0.7)^4: H_A(G(alpha)) = 1.111654908824, H_{W_A}(alpha)/2 = 1.111654908824
+A = (x-0.7)^4: H_A(G(alpha)) = 0.458066127935, H_{W_A}(alpha)/2 = 0.458066127935
+A = (x-1)^4 (x+1/2)^2: H_A(G(alpha)) = 1.345186701934, H_{W_A}(alpha)/2 = 1.345186701934
+A = (x-1)^4 (x+1/2)^2: H_A(G(alpha)) = 0.811593388454, H_{W_A}(alpha)/2 = 0.811593388454
+A = (x+0.3)^2 (x^2+1): H_A(G(alpha)) = 1.085892093056, H_{W_A}(alpha)/2 = 1.085892093056
+A = (x+0.3)^2 (x^2+1): H_A(G(alpha)) = 1.174777514933, H_{W_A}(alpha)/2 = 1.174777514933
+second-order part of G on two waves against B(xi): max error 2.0e-08 (max |B| = 3.98)
+slow scale L =  5: <g_2(alpha),r>/sum bump^3 = -1.65e-01 (the size without cancellation is about 1; the proof gives O(L^-3))
+slow scale L = 10: <g_2(alpha),r>/sum bump^3 = -1.40e-02 (the size without cancellation is about 1; the proof gives O(L^-3))
+slow scale L = 20: <g_2(alpha),r>/sum bump^3 = -9.31e-04 (the size without cancellation is about 1; the proof gives O(L^-3))
+slow scale L = 40: <g_2(alpha),r>/sum bump^3 = -4.65e-05 (the size without cancellation is about 1; the proof gives O(L^-3))
+omega = 0.900, xi = 0.6 j^-0.18 cos(omega j), dj = xi + 1*B(xi): H_A of the truncations 1.2762 1.2143 1.2683 1.2364 1.2185
+    Corollary 2: partial sums of the squares of the fourth-order expression 0.4690 0.5089 0.5466 0.5823 0.6161
+omega = 0.900, xi = 0.6 j^-0.18 cos(omega j), dj = xi + 0*B(xi): H_A of the truncations 1.8816 1.9953 2.2607 2.4789 2.7672
+    Corollary 2: partial sums of the squares of the fourth-order expression 1.3454 1.6879 2.1037 2.6088 3.2221
+omega = 2.094, xi = 0.6 j^-0.18 cos(omega j), dj = xi + 1*B(xi): H_A of the truncations 0.8887 0.8784 0.8705 0.8643 0.8596
+    Corollary 2: partial sums of the squares of the fourth-order expression 0.0875 0.0940 0.1002 0.1060 0.1115
+omega = 2.094, xi = 0.6 j^-0.18 cos(omega j), dj = xi + 0*B(xi): H_A of the truncations 1.6260 1.7927 1.9992 2.2529 2.5632
+    Corollary 2: partial sums of the squares of the fourth-order expression 1.3853 1.7342 2.1580 2.6726 3.2975
+two zeros, multiplicities 4 (omega = 0.9, j^-0.18) and 2 (omega = 2.0, j^-0.27), correction type 1 (1: B(xi), 2: without cross terms, 0: none): 2.7650 2.8044 2.9133 2.8698 2.8764
+two zeros, multiplicities 4 (omega = 0.9, j^-0.18) and 2 (omega = 2.0, j^-0.27), correction type 2 (1: B(xi), 2: without cross terms, 0: none): 4.2229 4.3520 4.5583 4.6166 4.7339
+two zeros, multiplicities 4 (omega = 0.9, j^-0.18) and 2 (omega = 2.0, j^-0.27), correction type 0 (1: B(xi), 2: without cross terms, 0: none): 4.4363 4.7062 5.0659 5.2894 5.5958
+two zeros of multiplicity 4 (omega = 0.9 and 1.7, both j^-0.18), correction type 1: 12.5777 12.8673 12.9978 12.6326 12.6314
+two zeros of multiplicity 4 (omega = 0.9 and 1.7, both j^-0.18), correction type 2: 24.1372 26.6531 29.4287 32.2858 36.2132
+two zeros of multiplicity 4 (omega = 0.9 and 1.7, both j^-0.18), correction type 0: 33.2203 38.4343 44.5251 51.2911 60.0302

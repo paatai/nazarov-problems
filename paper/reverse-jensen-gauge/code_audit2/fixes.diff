@@ -1,0 +1,85 @@
+--- a/main.tex	2026-12-22 02:06:59.220859687 +0000
++++ b/main.tex	2026-12-22 02:06:59.220859687 +0000
+@@ -33,7 +33,7 @@
+ \keywords{Conditional gauge, Feynman--Kac functional, Doob transform, conditioned Brownian motion, stable process, Khas'minskii's lemma, supermartingale, quasi-metric kernel, Green function}
+ 
+ \begin{abstract}
+-Let $X$ be Brownian motion in a domain, conditioned to hit a point $y$ before it leaves the domain, and let $q\ge0$. Frazier, Nazarov and Verbitsky proved that the expectation of $\exp\int q(X_t)\,dt$ is at most the exponential of a constant times the expectation of $\int q(X_t)\,dt$, if the Green function $G$ is quasi-metrically modifiable and the integral operator with kernel $G$ has norm less than $1$ on $L^2(q\,dx)$. Their proof is analytic, and they asked for a probabilistic one. We write down an explicit supermartingale of the conditioned process that ends at $\exp\int q(X_t)\,dt$ and starts at a value not larger than the right side of the inequality. The proof is a form of Khas'minskii's lemma with a scale. It also applies to isotropic $\alpha$-stable processes, $0<\alpha<2$, and to conditioned right processes with a symmetric, quasi-metrically modifiable Green function. It needs neither symmetry nor a lower bound for the potential kernel, and it gives a variant for the functional up to the exit time from an arbitrary open set. A family of finite symmetric Markov chains shows that the quasi-metric hypothesis cannot simply be dropped: symmetry and a norm less than $1$ alone do not give the inequality with a constant that depends only on the norm.
++Let $X$ be Brownian motion in a domain, conditioned to hit a point $y$ before it leaves the domain, and let $q\ge0$. Frazier, Nazarov and Verbitsky proved that the expectation of $\exp\int q(X_t)\,dt$ is at most the exponential of a constant times the expectation of $\int q(X_t)\,dt$, if the Green function $G$ is quasi-metrically modifiable and the integral operator with kernel $G$ has norm less than $1$ on $L^2(q\,dx)$. Their proof is analytic, and they asked for a probabilistic one. We write down an explicit supermartingale of the conditioned process that ends at $\exp\int q(X_t)\,dt$ and starts at a value not larger than the right side of the inequality. The proof is a form of Khas'minskii's lemma with a scale. It also applies to isotropic $\alpha$-stable processes, $0<\alpha<2$, and to conditioned right processes with a symmetric, quasi-metrically modifiable Green function. Its general form needs neither symmetry nor a lower bound for the potential kernel, and it gives a variant for the functional up to the exit time from an arbitrary open set. A family of finite symmetric Markov chains shows that the quasi-metric hypothesis cannot simply be dropped: symmetry and a norm less than $1$ alone do not give the inequality with a constant that depends only on the norm.
+ \end{abstract}
+ 
+ \maketitle
+@@ -152,7 +152,7 @@
+ So for no $\rho\in(0,1)$ does (1.10) hold for all symmetric Markov processes with $\|T\|=\rho$ with a constant that depends only on $\rho$. On a finite set every Green function with values in $(0,\infty)$ satisfies \eqref{eq:modif} with $m=1$ and some $\kappa<\infty$. By Theorem~\ref{thm:general} the best $\kappa$ is unbounded in these examples, and the dependence of $C$ on $\kappa$ cannot be removed.
+ 
+ \subsection{What was known}\label{ss:known}
+-\emph{The inequality.} The upper bound in \eqref{eq:FNV}, and hence (1.10), is due to Frazier, Nazarov and Verbitsky. They prove it for quasi-metric kernels on $\sigma$-finite measure spaces \cite[Theorem~1.1]{FNV} and extend it to quasi-metrically modifiable kernels \cite[Corollary~3.3]{FNV}. In the proof each iterated kernel is estimated. A chain of integration points is split at the places where the future minimum of the ratio $D(x,\cdot)/D(y,\cdot)$ jumps, and one sums over all positions of the jumps and over the length of the chain. The case of Theorem~\ref{thm:onesided} in which $d$ is symmetric and equality holds in \eqref{eq:upper} is Theorem~3.1 of \cite{FNV}, by Kac's moment formula; see \cite{FP} and the proof of Lemma~\ref{lem:blocks}(a). The argument of \cite{FNV} can be adapted to give the inequality \eqref{eq:onesided} in general. Later work on the same circle of questions uses the analytic method: Grigor'yan and Verbitsky \cite{GV}, Frazier and Verbitsky \cite{FV17,FV20}. In \cite{FV20} the two-sided exponential bound is obtained also for Brownian motion conditioned to leave a bounded uniform domain at a given boundary point. The authors note that the conditional gauge need not be bounded even if it is finite and $\|T\|<1$, so that ``the so-called Conditional Gauge Theorem fails in this setup''.
++\emph{The inequality.} Quasi-metric kernels were studied before by Kalton and Verbitsky \cite{KV}. The upper bound in \eqref{eq:FNV}, and hence (1.10), is due to Frazier, Nazarov and Verbitsky. They prove it for quasi-metric kernels on $\sigma$-finite measure spaces \cite[Theorem~1.1]{FNV} and extend it to quasi-metrically modifiable kernels \cite[Corollary~3.3]{FNV}. In the proof each iterated kernel is estimated. A chain of integration points is split at the places where the future minimum of the ratio $D(x,\cdot)/D(y,\cdot)$ jumps, and one sums over all positions of the jumps and over the length of the chain. The case of Theorem~\ref{thm:onesided} in which $d$ is symmetric and equality holds in \eqref{eq:upper} is Theorem~3.1 of \cite{FNV}, by Kac's moment formula; see \cite{FP} and the proof of Lemma~\ref{lem:blocks}(a). The argument of \cite{FNV} can be adapted to give the inequality \eqref{eq:onesided} in general. Later work on the same circle of questions uses the analytic method: Grigor'yan and Verbitsky \cite{GV}, Frazier and Verbitsky \cite{FV17,FV20,FV21}, the last one for $0<\alpha<2$; see also the survey \cite{F24}. In \cite{FV20} the two-sided exponential bound is obtained also for Brownian motion conditioned to leave a bounded uniform domain at a given boundary point. The authors note that the conditional gauge need not be bounded even if it is finite and $\|T\|<1$, so that ``the so-called Conditional Gauge Theorem fails in this setup''.
+ 
+ \emph{Khas'minskii's lemma} \cite{Kh} says that $\sup_w\E_w[e^{A_\zeta}]\le(1-\eta)^{-1}$ if $\eta=\sup_w\E_w[A_\zeta]<1$. Stummer and Sturm \cite{SS} gave necessary and sufficient conditions for the finiteness of exponential moments, uniformly in the starting point. These results do not apply directly here, since $\E_{x,y}[A_\zeta]$ may be unbounded in $(x,y)$.
+ 
+@@ -282,7 +282,7 @@
+ If $\xi=0$, $\lambda=\delta=0$ and $\psi=(1-\eta)^{-1}$ with $\eta=\sup_w\E_w[A_\zeta]<1$, then \eqref{eq:H1} is void and $\Psi=\psi$; this is Khas'minskii's lemma. The point $x$ is treated separately, because in the application $\xi(x)=-\infty$.
+ 
+ \begin{remark}\label{rem:kernels}
+-In Proposition~\ref{prop:scale} the process enters only through Lemma~\ref{lem:super}. If $U(w,dz)$ is an arbitrary nonnegative kernel on $E$ that satisfies the hypotheses, the proof gives $1+U\Psi\le\Psi$. By iteration $\sum_{k\le n}U^k1\le\Psi$ for all $n$, hence $\sum_{k\ge0}U^k1(x)\le1+U\Psi(x)\le\exp(\int_{E_0}\psi\,d\pi)$. So Theorem~\ref{thm:onesided} holds for kernels, with $\sum_{k\ge0}U^k1(x)$ in place of $\E_x[e^{A_\zeta}]$. For a quasi-metrically modifiable Borel kernel $\mathcal K$ on a Lusin space, the kernel $U(w,dz)=\frac{\mathcal K(w,z)\mathcal K(z,y)}{\mathcal K(w,y)}\,\omega(dz)$ on $\{\mathcal K(\cdot,y)<\infty\}$ and Lemma~\ref{lem:ptolemy} give in this way an analytic proof of the upper bound in \cite[Corollary~3.3]{FNV}. (If $\mathcal K(x,y)=\infty$ or $\omega\{\mathcal K(\cdot,y)=\infty\}>0$, there is nothing to prove; in the second case $\int\mathcal K(x,z)\mathcal K(z,y)\,\omega(dz)=\infty$.) This applies also to the Riesz kernels $|u-w|^{\alpha-n}$ with $2<\alpha<n$. They violate the maximum principle and are not Green functions of Markov processes, so (1.10) has no meaning for them.
++In Proposition~\ref{prop:scale} the process enters only through Lemma~\ref{lem:super}. If $U(w,dz)$ is an arbitrary nonnegative kernel on $E$ that satisfies the hypotheses, the proof gives $1+U\Psi\le\Psi$. By iteration $\sum_{k\le n}U^k1\le\Psi$ for all $n$, hence $\sum_{k\ge0}U^k1(x)\le1+U\Psi(x)\le\exp(\int_{E_0}\psi\,d\pi)$. So Theorem~\ref{thm:onesided} holds for kernels, with $\sum_{k\ge0}U^k1(x)$ in place of $\E_x[e^{A_\zeta}]$. Let $\mathcal K$ be a symmetric, quasi-metrically modifiable Borel kernel with values in $(0,\infty]$ and $\omega$ a $\sigma$-finite measure on a Lusin space. Then the kernel $U(w,dz)=\frac{\mathcal K(w,z)\mathcal K(z,y)}{\mathcal K(w,y)}\,\omega(dz)$ on $\{\mathcal K(\cdot,y)<\infty\}$ and Lemma~\ref{lem:ptolemy} give in this way an analytic proof of the upper bound in \cite[Corollary~3.3]{FNV}. (If $\mathcal K(x,y)=\infty$ or $\omega\{\mathcal K(\cdot,y)=\infty\}>0$, there is nothing to prove; in the second case $\int\mathcal K(x,z)\mathcal K(z,y)\,\omega(dz)=\infty$.) This applies also to the Riesz kernels $|u-w|^{\alpha-n}$ with $2<\alpha<n$. They violate the maximum principle and are not Green functions of Markov processes, so (1.10) has no meaning for them.
+ \end{remark}
+ 
+ \section{The one-sided form}\label{s:onesided}
+@@ -366,7 +366,7 @@
+ \end{equation}
+ 
+ \subsection{The quasi-metric}
+-The next lemma contains Ptolemy's inequality for quasi-metrics \cite[Lemma~2.2]{FNV}.
++The next lemma says that $h$ is itself a modifier of $G$ on $E_h$. For $h=G(\cdot,y)$ this is due to Hansen and Netuka \cite[Proposition~8.1 and Corollary~8.2]{HN}; see also the end of \cite[Section~3]{FNV} and \cite[Lemma~3.4]{FV17}. The proof uses Ptolemy's inequality for quasi-metrics \cite[Lemma~2.2]{FNV}, which we prove again.
+ 
+ \begin{lemma}\label{lem:ptolemy}
+ Let \eqref{eq:modif} hold on $E$ with a constant $\kappa\ge1$, and let $h$ be as in Theorem~\ref{thm:general}. Then the function $d$ in \eqref{eq:Uh} satisfies $d(u,w)\le4\kappa^2\max\{d(u,v),d(v,w)\}$ for all $u,v,w\in E_h$.
+@@ -416,7 +416,7 @@
+ \section{The example}\label{s:example}
+ 
+ \begin{proof}[Proof of Theorem~\ref{thm:example}]
+-Let $L\ge1$ be an integer and $b>0$. The states are $x,v_0,\dots,v_L,y$. The jump rates are the same in both directions: the rate is $1$ between $x$ and $v_0$, it is $2^{i+1}$ between $v_i$ and $v_{i+1}$ for $0\le i<L$, it is $2^L$ between $v_L$ and $y$, and it is $L$ between $x$ and $y$. There are no other jumps. The chain is killed at $y$ with the rate $\Lambda=2^{L+1}L$ and nowhere else. It is symmetric with respect to the counting measure $\fm$. Its Green function $G$ is the inverse of the symmetric matrix $\mathsf B$ given by $\mathsf Bg(u)=\sum_vr(u,v)(g(u)-g(v))+\Lambda\one_{\{u=y\}}g(u)$, where $r(u,v)$ are the rates. Let $q(v_i)=b\,2^i$ and $q(x)=q(y)=0$.
++Let $L\ge1$ be an integer and $b>0$. The states are $x,v_0,\dots,v_L,y$. The jump rates are the same in both directions: the rate is $1$ between $x$ and $v_0$, it is $2^{i+1}$ between $v_i$ and $v_{i+1}$ for $0\le i<L$, it is $2^L$ between $v_L$ and $y$, and it is $L$ between $x$ and $y$. There are no other jumps. The chain is killed at $y$ with the rate $\Lambda=2^{L+1}L$ and nowhere else. It is symmetric with respect to the counting measure $\fm$. Its Green function $G$ is the inverse of the symmetric matrix $\mathsf B$ given by $\mathsf Bg(u)=\sum_va(u,v)(g(u)-g(v))+\Lambda\one_{\{u=y\}}g(u)$, where $a(u,v)$ are the rates. Let $q(v_i)=b\,2^i$ and $q(x)=q(y)=0$.
+ 
+ \emph{The conditioning is trivial.} We have $\mathsf B(\Lambda^{-1}\one)=\one_{\{y\}}$, so $G(\cdot,y)=\Lambda^{-1}$ is constant. By \eqref{eq:doob}, $\Pb_{x,y}$ is the law $\Pb_x$ of the chain itself, started at $x$.
+ 
+@@ -539,6 +539,9 @@
+ \bibitem{FP}
+ P.~J.~Fitzsimmons and J.~Pitman, \emph{Kac's moment formula and the Feynman--Kac formula for additive functionals of a Markov process}, Stochastic Process. Appl. \textbf{79} (1999), no.~1, 117--134.
+ 
++\bibitem{F24}
++M.~W.~Frazier, \emph{Positive solutions and estimates for the Poisson and Martin kernels for the time-independent Schr\"odinger equation}, La Matematica \textbf{3} (2024), no.~4, 1565--1587.
++
+ \bibitem{FNV}
+ M.~Frazier, F.~Nazarov and I.~Verbitsky, \emph{Global estimates for kernels of Neumann series and Green's functions}, J. Lond. Math. Soc. (2) \textbf{90} (2014), no.~3, 903--918; arXiv:1403.3945.
+ 
+@@ -546,7 +549,10 @@
+ M.~W.~Frazier and I.~E.~Verbitsky, \emph{Positive solutions to Schr\"odinger's equation and the exponential integrability of the balayage}, Ann. Inst. Fourier (Grenoble) \textbf{67} (2017), no.~4, 1393--1425; arXiv:1509.09005.
+ 
+ \bibitem{FV20}
+-M.~W.~Frazier and I.~E.~Verbitsky, \emph{Positive solutions and harmonic measure for Schr\"odinger operators in uniform domains}, arXiv:2011.04083 (2020).
++M.~W.~Frazier and I.~E.~Verbitsky, \emph{Positive solutions and harmonic measure for Schr\"odinger operators in uniform domains}, Pure Appl. Funct. Anal. \textbf{7} (2022), no.~3, 993--1024; arXiv:2011.04083.
++
++\bibitem{FV21}
++M.~W.~Frazier and I.~E.~Verbitsky, \emph{Existence of the gauge for fractional Laplacian Schr\"odinger operators}, J. Geom. Anal. \textbf{31} (2021), no.~9, 9016--9044; arXiv:1802.07173.
+ 
+ \bibitem{Fr}
+ A.~H.~Frink, \emph{Distance functions and the metrization problem}, Bull. Amer. Math. Soc. \textbf{43} (1937), no.~2, 133--142.
+@@ -557,9 +563,15 @@
+ \bibitem{GV}
+ A.~Grigor'yan and I.~Verbitsky, \emph{Pointwise estimates of solutions to semilinear elliptic equations and inequalities}, J. Anal. Math. \textbf{137} (2019), no.~2, 559--601; arXiv:1511.03188.
+ 
++\bibitem{HN}
++W.~Hansen and I.~Netuka, \emph{On the Picard principle for $\Delta+\mu$}, Math. Z. \textbf{270} (2012), no.~3--4, 783--807.
++
+ \bibitem{Hei}
+ J.~Heinonen, \emph{Lectures on Analysis on Metric Spaces}, Universitext, Springer, New York, 2001.
+ 
++\bibitem{KV}
++N.~J.~Kalton and I.~E.~Verbitsky, \emph{Nonlinear equations and weighted norm inequalities}, Trans. Amer. Math. Soc. \textbf{351} (1999), no.~9, 3441--3497.
++
+ \bibitem{Ke}
+ A.~S.~Kechris, \emph{Classical Descriptive Set Theory}, Graduate Texts in Mathematics, vol.~156, Springer, New York, 1995.
+ 

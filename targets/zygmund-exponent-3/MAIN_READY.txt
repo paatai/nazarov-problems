@@ -1,0 +1,15 @@
+Curated by Paata Ivanisvili
+
+zygmund-exponent-3 (N133), constructor A. First version ready: 22 December 2026, 06:03 PT. Final version: 06:16 PT.
+Status: OBSTRUCTION with a complete reduction (PARTIAL). beta* is not determined; no claim beta* < 2, = 1 or > 1.
+
+Claims:
+1. Growth lemma: a finite union of arcs without theta-thin gaps can be enlarged by the factor 1 + theta/16 in measure at the cost exp(C R/|G|) (a doubling lemma for all such sets).
+2. Reduction: beta* is the optimal exponent in one inequality: filling the theta-thin gaps (repeatedly, the theta-closure) of finite unions of arcs F at a cost exp(A_R |F|^{-beta}). So thin gaps at many scales are the only obstruction.
+3. Dense form: it suffices to fill thin gaps of total measure at most eps|F|, for any fixed eps > 0.
+   Also: the factor log 2K in the bound for unions of K arcs can be dropped for all K iff the thin-gap inequality holds with exponent 1.
+4. Corollary: the thin-gap inequality holds with exponent 2, and with exponent 1 and a factor log 2K for K arcs.
+Heuristics and small numerics (not claims) favour beta* = 1.
+
+Files: constructor_A.md (report), blind_statements_A.md, blind_hints_A.md, SKETCH.md, code_A/ (numerics on small B_2 sets; machine checks of the closure, of the stages and of the growth step on random arc-sets).
+md5 constructor_A.md: f2ae08215dd116bb0e21ab52291aaee9

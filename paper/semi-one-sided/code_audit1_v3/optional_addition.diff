@@ -1,0 +1,13 @@
+--- a/main.tex
++++ b/main.tex
+@@ -958,2 +958,10 @@
+ 
++\begin{remark}[a few violations of the condition]\label{rem:violations}
++Theorem~G(ii) extends to every head, if $J_\nu$ is replaced by $J_\nu+r$, where $r$ is the number of indices $j<n$ with $D_j\mid k_j$. So the inequality of (L$^*$) holds, with constants that depend only on $r$, for all heads for which \eqref{eq:gcd} fails at no more than $r$ indices. Indeed, Step~1 and \eqref{eq:energies} hold for every head, because $D_{j-1}=\gcd(k_j,D_j)$ always divides $D_j$, and the lower bound in Step~2 uses \eqref{eq:gcd} only for the index $j$ to which it is applied. Call an index $j<n$ exceptional also if $D_j\mid k_j$. Then there are at most $J_\nu+r$ exceptional indices, \eqref{eq:small} holds for all other indices, and Steps~4 and~5 remain valid with $J_\nu+r$ in place of $J_\nu$.
++\end{remark}
++
++\begin{remark}[Privalov spectra]\label{rem:privalov}
++The first step of the proof also gives examples for the question of Kozma and Olevskii quoted in Section~\ref{sec:known}. Let $1\le k_1<k_2<\cdots$ be integers such that, for all large $j$, the number $D_j=\gcd(k_{j+1},k_{j+2},\dots)$ does not divide $k_j$; for instance $k_1\mid k_2\mid\cdots$. Then $\{-k_j:j\ge1\}\cup\Z^+$ is a Privalov spectrum. For the proof let $\sum_mc(m)e(mx)$ be a series with this spectrum that converges to $0$ at every point of a set $A$ of positive measure. For large $j$, $D_{j-1}=\gcd(k_j,D_j)$ is a proper divisor of $D_j$, so $D_j\to\infty$. Let $j$ be so large that $A\cap(A-t)$ has positive measure for $t=1/D_j$. On this set the series $\sum_mc(m)(e(mt)-1)e(mx)$ converges to $0$, and its coefficients at $-k_i$, $i>j$, vanish, so it has only finitely many negative frequencies. After multiplication by $e(k_jx)$ it is a power series in $e(x)$; by Abel's theorem and Privalov's uniqueness theorem all its coefficients vanish. Since $k_jt\notin\Z$, this gives $c(-k_j)=0$. So $c(-k_j)=0$ for all large $j$, and Privalov's theorem, applied to the original series multiplied by a suitable $e(kx)$, gives $c\equiv0$. For $k_j=2^j$ this is the example in \cite{KO}.
++\end{remark}
++
+ \section{Summary and open questions}\label{sec:open}

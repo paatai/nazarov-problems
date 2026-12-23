@@ -1,0 +1,2 @@
+A. solved 298 of 300, violations 0, largest log of (left side/right side) for i>=1: -2.02e-02
+B. comparisons 600, violations 0

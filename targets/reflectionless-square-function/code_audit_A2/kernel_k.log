@@ -1,0 +1,9 @@
+k=2: harmonics of degree <= 1: kernel dimension 10 of 30; equals {rho const}+{h affine}: False; expected without degree 3: 10; gap 7.4e-01 / 5.2e-15
+k=2: harmonics of degree <= 2: kernel dimension 10 of 30; equals {rho const}+{h affine}: False; expected without degree 3: 10; gap 2.3e+00 / 1.1e-14
+k=2: harmonics of degree <= 3: kernel dimension 4 of 30; equals {rho const}+{h affine}: True; expected without degree 3: 10; gap 2.4e+00 / 1.0e-14
+k=3: harmonics of degree <= 1: kernel dimension 26 of 70; equals {rho const}+{h affine}: False; expected without degree 3: 26; gap 3.8e-01 / 2.6e-14
+k=3: harmonics of degree <= 2: kernel dimension 26 of 70; equals {rho const}+{h affine}: False; expected without degree 3: 26; gap 1.8e+00 / 1.3e-13
+k=3: harmonics of degree <= 3: kernel dimension 5 of 70; equals {rho const}+{h affine}: True; expected without degree 3: 26; gap 1.8e+00 / 1.1e-13
+k=4: harmonics of degree <= 1: kernel dimension 56 of 140; equals {rho const}+{h affine}: False; expected without degree 3: 56; gap 1.6e-01 / 1.5e-14
+k=4: harmonics of degree <= 2: kernel dimension 56 of 140; equals {rho const}+{h affine}: False; expected without degree 3: 56; gap 1.5e+00 / 1.2e-13
+k=4: harmonics of degree <= 3: kernel dimension 6 of 140; equals {rho const}+{h affine}: True; expected without degree 3: 56; gap 1.3e+00 / 1.2e-13

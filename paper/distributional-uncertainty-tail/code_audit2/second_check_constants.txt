@@ -1,0 +1,10 @@
+1. identity, max error      : 3.6e-15
+   0 <= h_b <= 1            : True
+   |g - (2/3)t^(3/2)|/|t|^(5/2) <= 0.281 for |t| <= 1/2
+   h_b/|xi/b|^(1/2)         <= 0.707 for |xi| <= b/2
+2. margin in Step 4         : 0.0983 (must be >= 0)
+3. p(i tau)/((tau-1)/9)     >= 2.122 (must be >= 1);  p(i tau)/T <= 1.761 (upper bound: 1.763)
+4. pi^2/2 = 4.9348 > 4.9;  (2 pi/3)(3/2)^(3/2) = 3.8476 < 3.9;  1 + log 2 = 1.6931 < 2
+   (3/2)b - 4 - b - 1/4 >= b/3 for b >= 25.5
+   Re(-w^2)^(3/2) = -Im w^3, max error: 4.3e-14
+   Im sqrt(xi) |xi|^(1/2)/|y| >= 0.500 (must be >= 1/2)

@@ -4,6 +4,7 @@
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdfauthor={Curated by Paata Ivanisvili}}
 \usepackage{xcolor}
+\newtheorem{theorem}{Theorem}
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
@@ -20,19 +21,18 @@
 
 \begin{document}
 \maketitle
+\sloppy
 
 \noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (Bernoulli factories; constrained polynomial approximation; Besov spaces).\\
 \textbf{Source:} O.~Holtz, F.~Nazarov, Y.~Peres, \emph{New coins from old, smoothly}, Constr.\ Approx.\ \textbf{33} (2011), no.~3, 331--363; arXiv:0808.1936, DOI 10.1007/s00365-010-9108-5 \cite{HNP}. Section~7 ``Further questions and remarks'', last paragraph (p.~28 of arXiv v3).\\
-\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- for the uniform version (U), in the model of
-\cite{HNP}, the Besov-type condition $\sum_kk^{2\alpha-1}E_k(f)<\infty$ on best polynomial approximation is sufficient (a routine consequence of a
-construction of Taylor) but not necessary: a sum of small separated bumps admits a factory with $\sup_p\E_pN^\alpha<\infty$ although $E_k(f)$ decays
-only like $k^{-2\alpha}$; for $0<\alpha<1$ the cusp $\frac12+c|x-\frac12|^{2\alpha}$ has approximation numbers of the same order but admits no such
-factory, so no condition on the approximation numbers alone characterizes (U), and the characterization must be local (new as far as we can tell);
-paper final. Second pass (December 2026): an elementary tilt inequality for Bernoulli factories shows that for $0<\alpha<1$ the cusp fails even the
-pointwise version (P) and that the ``only if'' half of the conjectured local characterization holds on compact subintervals; these consequences are
-anticipated, in stronger forms, by the claims of an AI-generated unrefereed preprint \cite{Lon}, which also claims the remaining questions ---
-see the section \emph{Our progress} below.
+\textbf{Literature status:} PARTIALLY SOLVED (unrefereed preprint; see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- solved: for every $\alpha>0$ a necessary and sufficient condition on
+$f:[0,1]\to(0,1)$ for a factory with $\sup_p\E_pN^\alpha<\infty$, and one for a factory with $\E_pN^\alpha<\infty$ at every $p$. The condition uses only
+the errors of approximation of $f$ by polynomials of a fixed degree on the intervals $[p-\Delta_n(p),p+\Delta_n(p)]$, with the step $\Delta_n$ of the
+source, and the behaviour of $f$ at $0$ and $1$. It contains a free ranking of the scales. The source suspects a Besov condition. In the usual sense this
+is not right: with the step $\Delta_n$, the condition of $B^{2\alpha}_{\infty,1}$ is sufficient and not necessary, and the condition of
+$B^{2\alpha}_{\infty,\infty}$ is necessary and not sufficient. Open: a criterion without a free choice, for example a formula for the best ranking --- see
+Section~\ref{sec:our}.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -76,150 +76,381 @@ and
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
 \item \textbf{What the source gives.} By \cite[Theorem~8]{HNP}, if $f\in C^\beta[0,1]$ with $\beta\notin\N$ and $f$ takes values in $(0,1)$, then $\P_p(N>n)=O(\Delta_n(p)^\beta)$ uniformly on $[0,1]$, i.e.\ $O(n^{-\beta/2})$ for interior $p$ and $O(n^{-\beta})$ at $p\in\{0,1\}$. Since $\Delta_n\le n^{-1/2}$, this gives $\sup_p\E_p(N^\alpha)<\infty$ as soon as $\beta>2\alpha$. Nothing sharper is proved there, and the necessity half of Theorem~8 gives no sharp moment criterion.
-\item \textbf{Uniform version, two-sided bounds (AI-assisted unrefereed preprint).} J.~Taylor \cite{Tay}, Theorem~1.1: for continuous $f:[0,1]\to(0,1)$ and $q>0$, some factory has $\sup_p\P_p(N>n)=O(n^{-q})$ iff $E_k(f)=O(k^{-2q})$, where $E_k(f)$ is the error of best uniform approximation of $f$ by polynomials of degree $\le k$. Combined with Markov's inequality, this shows that the class of $f$ with $\sup_p\E_pN^\alpha<\infty$
+\item \textbf{Uniform version, two-sided bounds (unrefereed preprint).} J.~Taylor \cite{Tay}, Theorem~1.1: for continuous $f:[0,1]\to(0,1)$ and $q>0$, some factory has $\sup_p\P_p(N>n)=O(n^{-q})$ iff $E_k(f)=O(k^{-2q})$, where $E_k(f)$ is the error of best uniform approximation of $f$ by polynomials of degree $\le k$. Combined with Markov's inequality, this shows that the class of $f$ with $\sup_p\E_pN^\alpha<\infty$
 \begin{itemize}
 \item contains every $f$ with $E_k(f)=O(k^{-2q})$ for some $q>\alpha$;
 \item is contained in $\{f: E_k(f)=O(k^{-2\alpha})\}$, because $\sup_p\E_pN^\alpha<\infty$ implies $\sup_p\P_p(N>n)\le Cn^{-\alpha}$.
 \end{itemize}
-Taylor's $N$ counts tosses of the input coin only, whereas \cite{HNP} count rounds containing one input toss and one fair-coin toss. The preprint discloses that AI tools were used ``for mathematical exploration, proof development, literature review, and manuscript editing'' (the author takes responsibility), so under the project's policy these two-sided bounds are not counted as established literature; the refereed basis remains \cite[Theorem~8]{HNP}.
-\item \textbf{Earlier related question.} S.~Nacu and Y.~Peres \cite{NP} (before \cite{HNP}): their Proposition~22 relates uniformly bounded $k$-th moments with uniform tails to $C^k$ smoothness, and their Question~3 asks whether this is an equivalence.
-\item \emph{Claimed solution (why UNCLEAR).} C.~D.~Long \cite{Lon} (Hexagon preprint, 12~December 2026), written in response to our manuscript of 8~December 2026 (Section~\emph{Our progress}), claims a characterization of the moment budgets attainable by adaptive factories ``through inequalities on finitely many target values''. Among its claims: a pointwise necessary condition for every $\alpha>0$, by which the cusp $\frac12+c|x-\frac12|^{2\alpha}$ fails (P) for every non-integer $\alpha$; the ``only if'' half of the local characterization conjectured in Section~\emph{Our progress} for $0<\alpha<1$, on all of $[0,1]$; and counterexamples showing that this half fails for $\alpha\ge1$ and that the ``if'' half fails for every $\alpha>0$. The record of \cite{Lon} declares the text primarily AI-generated, with independent review of the proofs pending; it is unrefereed. Under our literature policy the problem is therefore UNCLEAR.
-\item \emph{Lean archive (automated, unrefereed).} The archive \cite{TT} (October 2026) states, for adaptive factories with auxiliary randomness, that a one-sided power singularity of non-integer order $\beta$ at an interior point $p_0$ forces $\E_{p_0}N^{\beta/2}=\infty$. If correct, this gives the failure of (P) for the cusp whenever $2\alpha\notin\N$. We did not compile it.
-\item \emph{Nonadaptive variant (AI-generated, unrefereed).} The manuscript \cite{Edge} (25~November 2026) proves that if the number of tosses is drawn in advance, independently of the tosses, then an exact factory with $\E(1+N)^r<\infty$ exists if and only if $\sum_j2^{2rj}E_{2^j}(f)<\infty$; for $r=\alpha$ this is condition (B) of Section~\emph{Our progress}. By item~(2) there, this is not the answer for adaptive factories, which the source asks about.
-\item \textbf{Most recent confirmation of openness (before the claims above).} No paper restates the moment question after \cite{HNP}; Taylor \cite{Tay} (Oct 2026) characterizes only power-law uniform tails. Searches of the literature citing \cite{HNP} (citation indices, arXiv and zbMATH, early December 2026) found no work on moments of $N$.
-\item \textbf{What remained open before December 2026.} (U): the exact criterion between the sufficient condition $E_k(f)=O(k^{-2q})$, $q>\alpha$, and the necessary condition $E_k(f)=O(k^{-2\alpha})$; the expected answer is a Besov-type (summability) condition. (P): only the sufficient condition from \cite[Theorem~8]{HNP} is known. The difficulty is that $\sup_p$ and $\sum_n$ do not commute, so moment bounds do not translate directly into approximation rates.
+Taylor's $N$ counts tosses of the input coin only, whereas \cite{HNP} count rounds containing one input toss and one fair-coin toss. The preprint is
+unrefereed (automated assistance disclosed by the author), so under the project's policy these two-sided bounds are not counted as established literature;
+the refereed basis remains \cite[Theorem~8]{HNP}.
+\item \textbf{Earlier related question.} S.~Nacu and Y.~Peres \cite{NP} (before \cite{HNP}): their Proposition~22 relates uniformly bounded $k$-th moments with uniform tails to $C^k$ smoothness, and their Question~3 asks whether, ``possibly subject to some technical conditions'', a uniformly bounded $k$-th moment is possible if and only if $f$ has $k$ continuous derivatives. The answer is no: by Corollary~D in Section~\ref{sec:our} with $\alpha=k$, a uniformly bounded $k$-th moment forces $f^{(2k-1)}$ to be locally Lipschitz in $(0,1)$, so $k$ continuous derivatives are not sufficient. This also follows from \cite[Theorem~2.1]{Lon}.
+\item \textbf{Sequential analysis, 1955--1990.} A factory is a (randomized) sequential test with power function $f$, and $\E_pN$ is its expected sample size. Known in this language:
+\begin{itemize}
+\item \emph{A dual characterization.} Let $b:[0,1]\to[0,\infty)$, and let $D_b$ be the set of randomized stopping rules with output $Y\in\{0,1\}$ and $\E_pN^\alpha\le b(p)$ for all $p$. Then $f$ has a factory in $D_b$ if and only if
+\[
+\min_{D_b}\sum_i\bigl[u_i\P_{p_i}(Y=1)+v_i\P_{p_i}(Y=0)\bigr]\le\sum_i\bigl[u_if(p_i)+v_i(1-f(p_i))\bigr]
+\]
+for all finite families of points $p_i\in[0,1]$ and weights $u_i,v_i\ge0$. Constant $b$ gives (U), finite-valued $b$ gives (P). This is an application of the compactness and minimax theorems of Le Cam \cite[Theorem~2, Lemmas~3 and~4]{LeC} for sequential decision rules: $D_b$ is convex and compact, and $\P_p(N>n)\le b(p)n^{-\alpha}$ makes $\P_p(Y=1)$ continuous on it. Like the reformulation above, it is not a condition on the smoothness of $f$.
+\item \emph{$\alpha=1$.} Hoeffding's lower bound for the expected sample size \cite{Hoe} (inequality~(1.4) in \cite{Sim}) says for coins that $|f(p_2)-f(p_1)|\le|p_2-p_1|\,\min_{p_1\le p\le p_2}\E_pN$ for every factory; the Lipschitz bound of \cite[Proposition~23]{NP} is a weaker form. By a theorem of Abraham (1969), published in \cite[Proposition~1]{Berk}, $f$ is differentiable at every $p\in(0,1)$ with $\E_pN<\infty$. So for $\alpha=1$ differentiability is necessary in (P).
+\item \emph{Iterated logarithm.} Let $f=\frac14$ on $[0,p_0)$ and $f=\frac34$ on $(p_0,1]$. A factory that is exact for $p\ne p_0$ has $\P_{p_0}(N=\infty)\ge\frac12$, and then $|p-p_0|^2\E_pN\to\infty$ as $p\to p_0$, by a theorem of Farrell \cite[Theorem~1]{Far} on one-sided tests; the smallest possible order is $|p-p_0|^{-2}\log\log(1/|p-p_0|)$ (simpler proof in \cite[Section~5]{RS}). Sums of local approximation errors, as in condition (L) of Section~\ref{sec:our}, are only of order $|p-p_0|^{-2}$ here ($\alpha=1$), so they do not give the exact size of $\E_pN$.
+\item \emph{Caution.} Bhandari and Bose \cite[Theorem~2, Remark~(3)]{BB} state that $\E_pN^k<\infty$ for all $p$ implies $f\in C^k$. The proof uses Dini's theorem without the continuity of the limit, and the statement is false: \cite[Proposition~1.2]{Lon} gives a factory with $\E_pN^k<\infty$ for all $k$ and $p$ whose $f$ is not H\"older continuous of any order (checked by us). The authors published a correction \cite{BB}, which we have not seen.
+\end{itemize}
+\item \textbf{The preprint of C.~D.~Long (why PARTIALLY SOLVED).} \cite{Lon}, 12~December 2026, unrefereed, automated assistance disclosed by the author;
+its Section~1 treats the question of \cite{HNP}, its Section~2 the conjecture and the questions of our manuscript of 8~December 2026. Two complete independent readings in this project found no gap in its proofs. Below $n$ runs
+through the powers of two, $q+1>2\alpha$, and $E_q(f;I)$ is the error of best uniform approximation of $f$ on the interval $I$ by polynomials of degree at
+most $q$. The preprint proves:
+\begin{itemize}
+\item \emph{Theorem~1.1.} Let $b:[0,1]\to[0,\infty)$. A factory with $\E_pN^\alpha\le b(p)$ for all $p$ exists if and only if certain linear inequalities
+between finitely many values of $f$ hold. This is the dual characterization above, in a form with truncated rules and an explicit recursion; its constants
+are values of optimal stopping problems. It is not a condition on the smoothness of $f$: the preprint says itself that it ``does not give a
+characterization by intrinsic smoothness''. (An earlier version of this sheet said that the preprint claims a full solution. This was not correct.)
+\item \emph{Theorem~2.1.} If $\E_pN^\alpha<\infty$ at one point $p\in(0,1)$, then $\sum_nn^\alpha E_q(f;[p-H\Delta_n(p),p+H\Delta_n(p)])<\infty$ for every
+$H>0$ (without the finitely many $n$ for which the interval is not contained in $[0,1]$). So the cusp $\frac12+c|x-\frac12|^{2\alpha}$, $c\ne0$, fails (P)
+for every $\alpha>0$ that is not an integer.
+\item \emph{Proposition~2.4, Theorem~2.2.} Under (U) the local sums, with the weighted errors $e_n(f;p)$ of Section~\ref{sec:our} and over the scales with
+$np(1-p)\ge1$, are bounded uniformly in $p$; for $\alpha<1$ this holds for the complete sums, up to the end points. For $\alpha\ge1$ it does not.
+\item \emph{Theorem~2.5, Proposition~2.7.} For every $\alpha>0$ the uniform boundedness of these local sums implies neither (U) nor (P).
+\item \emph{Propositions~1.2, 2.3, 2.8.} There is an $f$ that has (P) for all $\alpha$, with one and the same factory, and (U) for no $\alpha$. If some
+factory has $\sum_nn^{\alpha-1}\sup_p\P_p(N>n)<\infty$ (sum over all $n\ge1$), then $\sum_kk^{2\alpha-1}E_k(f)<\infty$. For every $\alpha>0$ there are
+$f_0$, $f_1$ with $E_k(f_0)\le E_k(f_1)$ for all $k$ and $E_k(f_0)\asymp E_k(f_1)\asymp k^{-2\alpha}$ such that $f_1$ has (U) and $f_0$ fails (P).
+\end{itemize}
+So the preprint has a sharp necessary condition of smoothness type and excludes two natural criteria. It has no criterion on the smoothness of $f$, which
+is what the source asks for.
+\item \emph{Formalization archive (unrefereed).} The archive \cite{TT} (October 2026) states that a one-sided power singularity of non-integer order $\beta$ at an interior point $p_0$ forces $\E_{p_0}N^{\beta/2}=\infty$ for adaptive factories with auxiliary randomness. If correct, this gives the failure of (P) for the cusp whenever $2\alpha\notin\N$. We did not compile it.
+\item \emph{Nonadaptive variant (unrefereed).} The manuscript \cite{Edge} (25~November 2026) proves that if the number of tosses is drawn in advance, independently of the tosses, then an exact factory with $\E(1+N)^r<\infty$ exists if and only if $\sum_j2^{2rj}E_{2^j}(f)<\infty$; for $r=\alpha$ this is condition (B) of Section~\ref{sec:our}. By item~(2) there, this is not the answer for adaptive factories, which the source asks about.
+\item \textbf{Most recent confirmation of openness.} Online notes on Bernoulli factories, in their version of 16~December 2026, list the question as open
+\cite{Occ}. Taylor \cite{Tay} characterizes only power-law uniform tails. Searches of the literature citing \cite{HNP} (citation indices, arXiv and zbMATH,
+early December and 22~December 2026) found no other work on moments of $N$ for general $f$.
+\item \textbf{What was open before December 2026.} (U): the exact criterion between the sufficient condition $E_k(f)=O(k^{-2q})$, $q>\alpha$, and the
+necessary condition $E_k(f)=O(k^{-2\alpha})$. (P): only the sufficient condition from \cite[Theorem~8]{HNP} was known. The difficulty is that $\sup_p$ and
+$\sum_n$ do not commute, so moment bounds do not translate directly into approximation rates. Section~\ref{sec:our} answers both questions.
 \end{itemize}
 
-\section{Our progress}
-verified (passed hostile audit and blind reconstruction) --- partial result.
+\section{Our progress}\label{sec:our}
+verified (passed hostile audit and blind reconstruction) --- solved: a necessary and sufficient condition on $f$ for (U), and one for (P), for every
+$\alpha>0$. The condition contains a free ranking of the scales.
 
-\begin{quote}
-\textbf{Answer (partial), for the uniform version (U): the Besov-type condition is sufficient but not necessary, and for $0<\alpha<1$ no condition
-on the approximation numbers $E_k(f)$ alone characterizes (U); the characterization, which must be local, remains open.} Throughout, $N$ counts
-rounds as in the Setting above, $f:[0,1]\to(0,1)$ is continuous, $E_k(f)$ is the error of best uniform approximation of $f$ by polynomials of degree
-at most $k$, and
+\subsection*{Solution}
+\emph{Factories.} A factory for $f:[0,1]\to(0,1)$ may use auxiliary randomness that is independent of the tosses. $N$ is the number of tosses of the
+$p$-coin, a stopping time that is finite almost surely for every $p\in[0,1]$, and the output is $1$ with probability $f(p)$ for every $p\in[0,1]$.
+The model of the Setting, with one fair toss in each round and no other randomness, gives the same functions in (P) and in (U): one rounds the
+probabilities of the decisions, and $\P_p(N>n)$ grows by at most $2^{1-n}$ (\cite[Section~1.1]{Lon}; see the Reformulation above). If $f$ has a
+factory, then $f$ is continuous, because $f$ and $1-f$ are sums of nonnegative polynomials and hence lower semicontinuous.
+
+\emph{Notation.} Let $\mathbb D=\{1,2,4,8,\dots\}$, $v(p)=p(1-p)$, $\vartheta(p)=\arcsin\sqrt p$ and
+$I_n(p)=[0,1]\cap[p-\Delta_n(p),p+\Delta_n(p)]$, with the step $\Delta_n(p)=\max\{\sqrt{v(p)/n},1/n\}$ of \cite{HNP}. Fix an integer $q\ge0$ and let
 \[
-\text{(B)}\qquad\sum_{k\ge1}k^{2\alpha-1}E_k(f)<\infty .
+b_n(f;p)=\min_{\deg P\le q}\ \max_{x\in I_n(p)}|f(x)-P(x)|
 \]
-By the direct and converse theorems of Ditzian and Totik \cite{DT}, (B) says that $f$ lies in the Besov space $B^{2\alpha}_{\infty,1}$ defined with
-the modulus of smoothness $\omega^r_\varphi$, $\varphi(x)=\sqrt{x(1-x)}$, $r>2\alpha$, whose step is adapted to the boundary; it is the natural
-formalization of the criterion suggested in the source.
+be the error of best approximation of $f$ on $I_n(p)$ by polynomials of degree at most $q$. Let
+$\mathcal Q=\{(n,p):n\in\mathbb D,\ 0<p<1,\ nv(p)\ge1\}$. For $e\in\{0,1\}$ let $\omega_e(\delta)=\sup\{|f(x)-f(e)|:x\in[0,1],\,|x-e|\le\delta\}$. The
+\emph{condition at the end points} is, for $e=0$ and $e=1$,
+\[
+\text{(E)}\qquad\sum_{n\in\mathbb D}n^\alpha\,\omega_e(1/n)<\infty\ \text{ if }\alpha<1,\qquad
+\sup_{0<\delta\le1}\omega_e(\delta)/\delta<\infty\ \text{ if }\alpha\ge1 .
+\]
+A \emph{ranking of the scales} for $(m,y)\in\mathcal Q$ is a one-to-one map $\pi_{m,y}$ of the set $\{n\in\mathbb D:1/v(y)\le n\le m\}$ into
+$\{1,2,3,\dots\}$. If a ranking is chosen for every $(m,y)\in\mathcal Q$, put for $(n,p)\in\mathcal Q$
+\[
+U_n(p)=\sup\Bigl\{b_m(f;y):\ (m,y)\in\mathcal Q,\ m\ge n,\ nv(y)\ge1,\
+|\vartheta(y)-\vartheta(p)|\le\Bigl(\frac{\log(4+\pi_{m,y}(n))}n\Bigr)^{1/2}\Bigr\}.
+\]
+
+\begin{theorem}[characterization]\label{t:main}
+Let $\alpha>0$, let $q\ge0$ be an integer with $q+1>2\alpha$, and let $f:[0,1]\to(0,1)$ be continuous.
+\begin{itemize}
+\item[(i)] $f$ has a factory with $\sup_{p\in[0,1]}\E_pN^\alpha<\infty$ if and only if $f$ satisfies \textup{(E)} and there are rankings $\pi_{m,y}$,
+one for each $(m,y)\in\mathcal Q$, with
+\[
+\sup_{0<p<1}\ \sum_{n\in\mathbb D,\ nv(p)\ge1}n^\alpha\,U_n(p)<\infty .
+\]
+\item[(ii)] $f$ has a factory with $\E_pN^\alpha<\infty$ for every $p\in[0,1]$ if and only if $f$ satisfies \textup{(E)} and there are rankings
+$\pi_{m,y}$, one for each $(m,y)\in\mathcal Q$, with
+\[
+\sum_{n\in\mathbb D,\ nv(p)\ge1}n^\alpha\,U_n(p)<\infty\qquad\text{for every }p\in(0,1).
+\]
+\end{itemize}
+The same is true if the bound for $|\vartheta(y)-\vartheta(p)|$ in $U_n(p)$ is multiplied by a fixed number $c>0$.
+\end{theorem}
+
+In words: each pair $(m,y)$ puts the scales $n$ that are coarser than $m$ in an order. At the scale of rank $k$ the error $b_m(f;y)$ counts at all
+points $p$ whose distance from $y$, in the metric $|\vartheta(y)-\vartheta(p)|$, is at most $(\log(4+k)/n)^{1/2}$. The order is the only freedom. No
+coin and no algorithm occurs in the condition.
+
+\begin{theorem}[equivalent forms]\label{t:forms}
+Let $\alpha$, $q$, $f$ be as in Theorem~\ref{t:main}, and let $c>0$. The following are equivalent.
+\begin{itemize}
+\item[(1)] $f$ has a factory with $\sup_{p\in[0,1]}\E_pN^\alpha<\infty$.
+\item[(2)] \textup{(E)} holds, and there are a stopping time $T$ (which may use auxiliary randomness) and constants $\gamma,c_1,C>0$ such that
+$T<\infty$ $\P_p$-almost surely for $0<p<1$, the numbers $M_n(p)=\P_p(T>n)$ satisfy $M_1\ge c_1$ and $M_n\le2^\gamma M_{2n}$ on $[0,1]$ for
+$n\in\mathbb D$, and for every $A\ge1$ there is $C_A$ with $M_n(x)\le C_AM_n(p)$ whenever $n\in\mathbb D$, $x,p\in[0,1]$, $|x-p|\le A\Delta_n(p)$; moreover
+$b_n(f;p)\le CM_n(p)$ for all $(n,p)\in\mathcal Q$, and $\sup_{0<p<1}\sum_{n\in\mathbb D,\,nv(p)\ge1}n^\alpha M_n(p)<\infty$.
+\item[(3)] \textup{(E)} holds, and there are positive numbers $s_{m,y}(n)$, for $(m,y)\in\mathcal Q$ and $n\in\mathbb D$ with $1/v(y)\le n\le m$, such
+that $\sum_n\exp(-s_{m,y}(n)^2)\le\frac14$ for every $(m,y)\in\mathcal Q$ and $\sup_{0<p<1}\sum_{n\in\mathbb D,\,nv(p)\ge1}n^\alpha W_n(p)<\infty$, where
+$W_n(p)$ is defined as $U_n(p)$, but with the condition $|\vartheta(y)-\vartheta(p)|\le c\,s_{m,y}(n)\,n^{-1/2}$.
+\end{itemize}
+The same is true with ``$\E_pN^\alpha<\infty$ for every $p\in[0,1]$'' in \textup{(1)} and with sums that are finite for every $p\in(0,1)$ in
+\textup{(2)} and \textup{(3)}.
+\end{theorem}
+
+Form (2) explains the rankings. If the bias is $y$, a factory has to keep tossing up to the time $m$ with a probability at least of the order of
+$b_m(f;y)$. At every earlier scale $n$ there is a small probability that the observed frequency of heads is far from $y$. The sum of these probabilities
+stays bounded only if the tolerated distance, in units of $n^{-1/2}$, grows with the rank of the scale.
+
+If one drops the ranking and uses windows of the size $n^{-1/2}$, the condition is still necessary (Corollary~C below), but it is not sufficient. The
+next theorem says more.
+
+\begin{theorem}[bounded sums with tails of order $2\alpha$ do not suffice]\label{t:tree}
+Let $\alpha>0$, let $\psi\in C^\infty(\R)$ with $0\le\psi\le1$, $\psi(0)=1$, $\operatorname{supp}\psi\subset(-1,1)$, and let
+$\omega:[0,\infty)\to[1,\infty)$ be nondecreasing with $\omega(u)=o(u^\alpha)$ as $u\to\infty$, for example $\omega=1$. There are
+$x_i\in[\frac14,\frac34]$ and $w_i>0$ such that the functions $\psi((x-x_i)/w_i)$ have pairwise disjoint supports,
+$f(x)=\frac12+\sum_iw_i^{2\alpha}\psi((x-x_i)/w_i)$ is continuous with values in $[\frac12,\frac34]$, and
+\[
+\sup_{x\in[0,1]}\ \sum_iD_i(x)^{-2\alpha}\,\omega\bigl(\log(1+\log D_i(x))\bigr)<\infty,\qquad D_i(x)=1+\frac{|x-x_i|}{w_i},
+\]
+but $f$ has no factory with $\E_pN^\alpha<\infty$ for every $p\in[0,1]$.
+\end{theorem}
+
+\subsection*{Corollaries}
+Let $q+1>2\alpha$, and let all functions be continuous on $[0,1]$ with values in $(0,1)$.
+\begin{itemize}
+\item[\textbf{A.}] \emph{Only the numbers $b_n(f;p)$ and the end points matter.} Let $b_n(f_1;p)\le C\,b_n(f_2;p)$ for all $(n,p)\in\mathcal Q$, and let
+$f_1$ satisfy (E). If $f_2$ has (U), then $f_1$ has (U). If $f_2$ has (P), then $f_1$ has (P).
+\item[\textbf{B.}] \emph{An explicit sufficient condition.} Let $f$ satisfy (E), and let for some $c>0$
+\begin{multline}\label{e:B}
+\sup_{0<p<1}\ \sum_{n\in\mathbb D,\ nv(p)\ge1}n^\alpha\sup\Bigl\{b_m(f;y):\ (m,y)\in\mathcal Q,\ m\ge n,\ nv(y)\ge1,\\
+|\vartheta(y)-\vartheta(p)|\le c\,\Bigl(\frac{\log(5+\log_2(m/n))}n\Bigr)^{1/2}\Bigr\}<\infty .
+\end{multline}
+Then $f$ has (U). If the sum is finite for every $p\in(0,1)$, then $f$ has (P).
+\item[\textbf{C.}] \emph{An explicit necessary condition.} If $f$ has (U), then for every $H\ge1$
+\begin{equation}\label{e:C}
+\sup_{0<p<1}\ \sum_{n\in\mathbb D,\ nv(p)\ge1}n^\alpha\sup\bigl\{b_m(f;y):\ (m,y)\in\mathcal Q,\ m\ge n,\
+|\vartheta(y)-\vartheta(p)|\le Hn^{-1/2}\bigr\}<\infty .
+\end{equation}
+If $f$ has (P), the sum is finite for every $p\in(0,1)$. The functions of Theorem~\ref{t:tree} satisfy \eqref{e:C} for every $H\ge1$, but they do not
+have (P).
+\item[\textbf{D.}] \emph{Derivatives.} If $f$ has (P), then for every $p\in(0,1)$ there is a polynomial $P_p$ of degree at most $2\alpha$ with
+$f(x)=P_p(x)+o(|x-p|^{2\alpha})$ as $x\to p$. If $f$ has (U) and $d=2\alpha$ is an integer, then $f\in C^{d-1}(0,1)$ and $f^{(d-1)}$ is locally
+Lipschitz in $(0,1)$. It does not follow that $f\in C^d(0,1)$: the functions $f_\varepsilon$ of item (2) below have (U) for small $\varepsilon>0$, and
+$f_\varepsilon^{(d)}(\xi_j+2^{-j}t)=\varepsilon\psi^{(d)}(t)$ for all $j$, while $f_\varepsilon=\frac12$ on $[0,\frac12]$; so $f_\varepsilon^{(d)}$ is not
+continuous at $\frac12$. In particular, for $\alpha=1$ a uniformly bounded expectation of $N$ forces $f'$ to be locally Lipschitz in $(0,1)$, but not
+$f\in C^2(0,1)$.
+\item[\textbf{E.}] \emph{Sums of atoms.} Let $\delta>0$. For $Q$ in a countable index set let $n(Q)\ge1$, let $a_Q\in C^{q+1}(\R)$ be supported in
+$[x_Q-n(Q)^{-1/2},x_Q+n(Q)^{-1/2}]\subset[\delta,1-\delta]$ with $|a_Q^{(j)}|\le n(Q)^{j/2}$ for $0\le j\le q+1$, and let $f=c_0+\sum_Qc_Qa_Q$ converge
+uniformly. Put $D_Q(p)=1+\sqrt{n(Q)}\,|p-x_Q|$. If
+\begin{equation}\label{e:atoms}
+\sup_{0<p<1}\ \sum_Qn(Q)^\alpha\,|c_Q|\,D_Q(p)^{-2\alpha}\bigl(\log(5+\log_2D_Q(p))\bigr)^\alpha<\infty,
+\end{equation}
+then $f$ has (U). If the sum is finite for every $p\in(0,1)$, then $f$ has (P). By Theorem~\ref{t:tree} the exponent $\alpha$ of the iterated logarithm
+cannot be lowered.
+\item[\textbf{F.}] \emph{One sequence of bumps.} Let $2\le r_0<r_1<\dots$ be integers, $d_k=2^{-r_k}$, $K_k\ge8$, $w_k=d_k/K_k$,
+$0<\varepsilon\le\frac14$, $\psi$ as in Theorem~\ref{t:tree}, and
+$f(x)=\frac12+\varepsilon\sum_{k\ge0}w_k^{2\alpha}\psi\bigl((x-\frac12-d_k)/w_k\bigr)$.
+ \begin{itemize}
+ \item[(a)] If $\sum_kK_k^{-2\alpha}=\infty$, then $f$ does not have (P).
+ \item[(b)] If $\sum_kK_k^{-2\alpha}<\infty$, then $f$ has (U). (A second, direct proof: annex of \texttt{catalog/recheck/forward\_audit\_11.md}.)
+ \item[(c)] Let $K_k$ be nondecreasing. If \eqref{e:B} holds for some $c>0$, or if \eqref{e:atoms} holds with the bumps as atoms, then
+ $\sum_kK_k^{-2\alpha}(\log(5+\log K_k))^\alpha<\infty$.
+ \item[(d)] Let $r_{k+1}\ge r_k+\log_2K_k$ for all $k$. If
+ $\sup_p\sum_{n\in\mathbb D}n^\alpha\sup_{0\le y\le1}b_n(f;y)(1+\sqrt n\,|\vartheta(p)-\vartheta(y)|)^{-2\alpha}<\infty$, then
+ $\sum_kK_k^{-2\alpha}\log K_k<\infty$.
+ \end{itemize}
+For $K_k^{2\alpha}$ of the order $k\log k\,(\log\log k)^{1+\alpha/2}$ the series in (b) converges, and the series in (c) and (d) diverge. So, by (b), the
+sufficient conditions \eqref{e:B} and \eqref{e:atoms} are not necessary, and the ranking has to be adapted to $f$.
+\end{itemize}
+
+\subsection*{Is this the criterion that the source expects?}
+The source asks ``which functions $f$ can be simulated with a finite $\alpha$ moment''. Theorem~\ref{t:main} answers this for all
+$f:[0,1]\to(0,1)$, for every $\alpha>0$ and in both readings, by a condition on $f$ alone. As the source suspects, the condition is made of the
+quantities that define Besov spaces, namely errors of local polynomial approximation with the step $\Delta_n$, and it has a separate part for the end
+points. But it is not a Besov condition in the usual sense, and it contains a choice. Let $E_k(f)$ be the error of best uniform approximation of $f$ on
+$[0,1]$ by polynomials of degree at most $k$.
+\begin{itemize}
+\item $\sum_kk^{2\alpha-1}E_k(f)<\infty$ (the space $B^{2\alpha}_{\infty,1}$, with the step $\Delta_n$) is sufficient for (U), but not necessary: items (1)
+and (2) below.
+\item $E_k(f)=O(k^{-2\alpha})$ (the space $B^{2\alpha}_{\infty,\infty}$) is necessary for (U), by \cite[Theorem~1.1]{Tay} (unrefereed) and Markov's inequality. It is not
+sufficient, not even for (P) \cite[Proposition~2.8]{Lon}. For example, let $f(x)=\frac12+c_0(x-\frac12)_+^{2\alpha}$ with a small $c_0>0$. Then
+$E_k(f)=O(k^{-2\alpha})$ by Jackson's theorem, and $n^\alpha b_n(f;\frac12)$ is the same positive number for all $n\in\mathbb D$, $n\ge4$, so (P) fails by Corollary~C.
+\item $\sup_{0<p<1}\sum_{n\in\mathbb D,\,nv(p)\ge1}n^\alpha b_n(f;p)<\infty$ is necessary for (U), but not sufficient, not even for (P) (Corollary~C). The
+condition with averages over $p$ in place of the supremum, which is of the type of the Triebel--Lizorkin space $F^{2\alpha}_{\infty,1}$, is weaker, so it is
+not sufficient either.
+\end{itemize}
+The choice of the rankings matters only within an iterated logarithm in the size of the windows, by Corollaries~B and~C.
+
+\subsection*{Main ideas of the proof}
+Complete proofs are in Sections~3--9 of the paper named at the end of this section.
+
+\emph{(1) implies (2).} Let $N$ be the time and $Y$ the output of a factory. The function $x\mapsto\P_x(n<N\le2n,\,Y=1)$ is a polynomial with
+nonnegative Bernstein coefficients that is at most $\P_x(N>n)$; so it is smooth at the scale $\Delta_n$. Multiply $N$ by an independent random power of two
+and mix the result with a simple rule that waits until both symbols have occurred. This gives a stopping time $T$ that satisfies the regularity
+conditions in (2), and Taylor's formula gives $b_n(f;p)\le C\P_p(T>n)$. At the end points, comparison with the sequence without heads gives
+$|f(x)-f(0)|\le\E_0\min\{1,xN\}$, and this implies (E).
+
+\emph{(2) implies (3).} Fix $(m,y)$ and let $u=M_m(y)$. If $M_n(p)$ is much smaller than $u$ at a point $p$ at the distance $sn^{-1/2}$ from $y$, then
+with a probability of about $e^{-Cs^2}$ the first $n$ tosses of the coin with bias $y$ look like tosses of the coin with bias $p$, and undecided mass at
+$y$ is lost near the time $n$. The total loss is limited, because $M_m(y)=u$. So such distances can be small only at few scales, and this is the
+condition $\sum_n\exp(-s_{m,y}(n)^2)\le\frac14$. (A second proof bounds the number of these scales by a second moment estimate for an average of
+likelihood ratios.) Rankings and widths are the same up to the constant $c$: if the widths are put in increasing order, the $k$-th one is at least
+$(\log4k)^{1/2}$.
+
+\emph{(3) implies (1).} The widths define a stopping time $T$: stop at time $n$ if the observed frequency of heads is outside of all windows with a large
+value of $b_m(f;y)$. By $\sum_n\exp(-s_{m,y}(n)^2)\le\frac14$ a run with bias $y$ stays in the windows of $(m,y)$ up to time $m$ with probability at least
+$\frac12$, and therefore $b_n(f;p)\le C\P_p(T>n)$. It remains to find a random variable $Z$ with values in $[0,1]$ and $\E_pZ=f(p)$ that is known
+after $N_Z$ tosses, where $\P_p(N_Z>Cn)\le C\P_p(T>n)$; then one tosses a coin with bias $Z$. For this $f$ is expanded into corrections of the sizes $B^{-i}$, $i=0,1,2,\dots$. The $i$-th
+correction is a Bernstein estimator of high order, computed when $\P_x(T>n)$, at the observed frequency $x$, falls below a small multiple of $B^{-i}$, and what is left after
+this step is smooth at the right scale and at most of the size $B^{-i-1}$. One correction is chosen at random with probability proportional to $B^{-i}$.
+(A second proof writes $f=\sum_j\P_p(H^j<T\le H^{j+1})\,\sigma_j(p)$ with bounded polynomials $\sigma_j$, chosen one after the other so that the
+remainder divided by $\P_p(T>H^j)$ stays bounded.) Near $0$ and $1$ one first waits, up to a random time, until both symbols have occurred; (E) is what is
+needed for this.
+
+\emph{Theorem~\ref{t:tree}.} The bumps form an infinite tree. A bump of width $w$ has $L$ children, the $j$-th one at a distance of about
+$2^jw\,(\theta^2\log L)^{1/2}$, where $\theta\to0$ slowly as $L$ grows along the tree. By $\sum_n\exp(-s_{m,y}(n)^2)\le\frac14$ fewer than $L^{1/2}$ of the
+children lie outside of the window of their parent at the scale that belongs to their distance. So for every choice of widths there is an infinite path
+on which each bump counts at the position of the next one. At the limit point of this path the sum in (3) diverges.
+
+\emph{Corollaries.} A: the numbers $W_n$ of $f_1$ are at most $C$ times those of $f_2$, for the same widths. B: this is the ranking
+$\pi_{m,y}(n)=1+\log_2(m/n)$. C: $b_m(f;y)\le CM_m(y)\le CM_n(y)\le C_HM_n(p)$ with $M_n$ from (2). D: best polynomials at consecutive scales differ by at
+most $2b_n(f;p)$, and their coefficients converge. E follows from B. F: for (a), (c) and (d) take $p=\frac12$; for (b) rank the scales of $(m,y)$ by
+their distance to $\min\{m,|y-\frac12|^{-2}\}$.
+
+\subsection*{Credit}
+Theorems~\ref{t:main} and~\ref{t:forms} and Corollaries~A, B and~F are new as far as we can tell (searches up to 22~December 2026). Corollary~C is, up to
+its form, due to Long \cite[Theorem~2.1, Proposition~2.4]{Lon}, and D follows from it. Theorem~\ref{t:tree} with $\omega=1$ is due to Long in substance
+\cite[Theorem~2.5, Proposition~2.7]{Lon}; the tree is a variant of his. New are, in the statement on (P), the disjoint supports of the bumps and the size of
+the factor $\omega$, and a short proof. (In his Theorem~2.5, on (U), the supports are disjoint too, and the size of the factor for (U) follows from his
+proof.) The proof of necessity in Theorem~\ref{t:forms} uses ideas of \cite{Lon}. The step from (1) to (2) follows his proofs of Theorem~2.1 and
+Proposition~2.4 (likelihood ratios with the Cauchy--Schwarz inequality and absorption; Cauchy's estimate on a disc of radius $4\Delta_n(p)$). The main
+point of the step from (2) to (3), that undecided mass cannot disappear unnoticed, was suggested by his Lemma~2.6, which is an averaged form of it for one
+bump, with a different proof. The inequality $|f(x)-f(0)|\le\E_0\min\{1,xN\}$, which gives (E), is contained in the proof of his Proposition~1.2. New in
+the necessity are the regular majorants of $\P_p(N>n)$ and the condition on the widths, that is, the rankings. Corollary~E for bumps of small total height is contained in our first paper (Proposition~7.9 there). The iterated logarithm is the effect found by Farrell \cite{Far} for one-sided sequential tests. The ingredients of the
+construction are known: a coin from an unbiased estimator with values in $[0,1]$ \cite[Lemma~2.1]{LKPR}; an expansion into corrections, one of which is
+chosen at random \cite{McL,RG}, for Bernoulli factories \cite[Proposition~3.3]{Tay}, \cite{KKLS}; the operators $I-(I-B_n)^\nu$ with the Bernstein operator
+$B_n$ \cite{Mic}. New is their combination with stopping times that depend on the results of the tosses.
+
+\subsection*{What remains open}
+A criterion without a free choice, for example a formula for the best ranking. By Corollaries~B and~C only an iterated logarithm in the size of the
+windows is at stake. (In the uniform case the choice can be removed in a formal way, by a compactness argument, see Proposition~10.1 of the paper; this is
+not part of the results recorded here.) Functions that take the value $0$ or $1$ are not covered; the source does not ask about them.
+
+\subsection*{Earlier results of this project}
+Verified in the same way (first pass 8~December, second pass 20~December 2026), before the characterization was known. (B) denotes the condition
+$\sum_{k\ge1}k^{2\alpha-1}E_k(f)<\infty$. By the direct and converse theorems of Ditzian and Totik \cite{DT} it says that $f$ lies in the Besov space
+$B^{2\alpha}_{\infty,1}$ defined with the modulus of smoothness $\omega^r_\varphi$, $\varphi(x)=\sqrt{x(1-x)}$, $r>2\alpha$, whose step is adapted to the
+boundary. It is the natural formalization of the criterion suggested in the source.
 \begin{itemize}
 \item[(1)] \emph{(B) is sufficient.} If $f$ satisfies (B), then $f$ has a factory with $\sup_p\E_pN^\alpha<\infty$, with an explicit uniform bound
 for the tails $\P_p(N>n)$. The same construction gives $\sup_p\P_p(N>n)=O(n^{-\gamma})$ whenever $E_k(f)=O(k^{-2\gamma})$, $\gamma>0$: the
 sufficiency half of Taylor's theorem \cite[Theorem~1.1]{Tay}, with the fair tosses counted.
-\item[(2)] \emph{(B) is not necessary.} Let $\psi\in C^\infty(\R)$ with $\operatorname{supp}\psi\subset(-1,1)$, $0\le\psi\le1$ and $\psi(0)=1$, and
-put
+\item[(2)] \emph{(B) is not necessary.} Let $\psi$ be as in Theorem~\ref{t:tree}, and put
 \[
 f_\varepsilon(x)=\tfrac12+\varepsilon\sum_{j\ge j_0}2^{-2\alpha j}\,\psi\bigl(2^j(x-\xi_j)\bigr),\qquad\xi_j=\tfrac12+\tfrac14\,2^{-j/2},
 \]
 with $j_0\ge10$ large enough depending on $\alpha$; the bumps have disjoint supports and $\frac12\le f_\varepsilon\le\frac12+\varepsilon$. (a) For all
 sufficiently small $\varepsilon>0$, $f_\varepsilon$ has a factory with $\sup_p\E_pN^\alpha<\infty$. (b) For every $\varepsilon>0$,
 $E_k(f_\varepsilon)\asymp k^{-2\alpha}$ for $k\ge1$, so (B) fails. This holds for every $\alpha>0$.
-\item[(3)] \emph{The cusp.} Let $0<\alpha<1$, $0<c<2^{2\alpha-1}$ and $f_0(x)=\frac12+c|x-\frac12|^{2\alpha}$. (a) $E_k(f_0)\asymp k^{-2\alpha}$
-for $k\ge1$. (b) If a factory for $f_0$ satisfies $\P_p(N>n)\le Mn^{-\alpha}$ for all $n\ge1$ and $p\in[0,1]$ (such factories exist, by (1)), then
-$\P_{1/2}(N>2^J)\ge c'\,2^{-J\alpha}$ for all $J\ge0$, with $c'=c'(\alpha,c,M)>0$; hence $\E_{1/2}N^\alpha=\infty$. (c) Consequently $f_0$ fails (U).
-\item[(4)] \emph{No characterization by approximation numbers.} For $0<\alpha<1$ there are $f_1$ satisfying (U) and $f_0$ failing (U) with
-$E_k(f_0)\le E_k(f_1)$ for every $k\ge0$ and $E_k(f_0)\asymp E_k(f_1)\asymp k^{-2\alpha}$ (take $f_1$ from (2) and $f_0$ from (3) with $c$ small). So
-(U) is not characterized by any condition on $(E_k(f))_k$ that is preserved under termwise decrease, such as a Besov- or Lorentz-type sequence
-condition, nor by any condition invariant under $\asymp$.
+\item[(3)] \emph{The cusp, $0<\alpha<1$.} Let $0<c<2^{2\alpha-1}$ and $f_0(x)=\frac12+c|x-\frac12|^{2\alpha}$. Then $E_k(f_0)\asymp k^{-2\alpha}$ for
+$k\ge1$. If a factory for $f_0$ satisfies $\P_p(N>n)\le Mn^{-\alpha}$ for all $n\ge1$ and $p\in[0,1]$ (such factories exist, by (1)), then
+$\P_{1/2}(N>2^J)\ge c'\,2^{-J\alpha}$ for all $J\ge0$, with $c'=c'(\alpha,c,M)>0$. In particular $f_0$ fails (U). (By Corollary~C, and before by
+\cite[Theorem~2.1]{Lon}, the cusp fails (P) for every $\alpha>0$ that is not an integer.)
+\item[(4)] \emph{No characterization by approximation numbers.} There are $f_1$ satisfying (U) and $f_0$ failing (U) with $E_k(f_0)\le E_k(f_1)$ for every
+$k\ge0$ and $E_k(f_0)\asymp E_k(f_1)\asymp k^{-2\alpha}$: for $0<\alpha<1$ take $f_1$ from (2) and $f_0$ from (3) with $c$ small; for all $\alpha>0$ this is
+\cite[Proposition~2.8]{Lon}. So (U) is not characterized by any condition on $(E_k(f))_k$ that is preserved under termwise decrease, or under $\asymp$.
 \end{itemize}
-Together with Taylor's necessary condition (Section~\ref{sec:prev}): (B) $\Rightarrow$ (U) $\Rightarrow$ $E_k(f)=O(k^{-2\alpha})$, and neither
-implication can be reversed, the second one for $0<\alpha<1$.
 
-\emph{Conjecture (local characterization; conjectural).} Fix an integer $q\ge1$ with $q+1>2\alpha$, put $M=2q+2$ and
+\emph{A local condition; it does not characterize (U).} Fix an integer $q\ge1$ with $q+1>2\alpha$ and put
 \[
-e_n(f;p)=\min_{\deg P\le q}\ \sup_{y\in[0,1]}|f(y)-P(y)|\Bigl(1+\frac{|y-p|}{\Delta_n(p)}\Bigr)^{-M}.
+e_n(f;p)=\min_{\deg P\le q}\ \sup_{y\in[0,1]}|f(y)-P(y)|\Bigl(1+\frac{|y-p|}{\Delta_n(p)}\Bigr)^{-(2q+2)},\qquad
+\text{(L)}\quad\sup_{p\in[0,1]}\ \sum_{\ell\ge0}2^{\ell\alpha}e_{2^\ell}(f;p)<\infty .
 \]
-Then (U) holds if and only if $\sup_{p\in[0,1]}\sum_{\ell\ge0}2^{\ell\alpha}e_{2^\ell}(f;p)<\infty$. This condition is implied by (B), holds for the
-functions of (2) and fails for $\frac12+c|x-\frac12|^{2\alpha}$ whenever $2\alpha\notin2\N$, so the conjecture is consistent with (1)--(4).
-\cite{Lon} claims that the conjecture is false: the ``only if'' half for $\alpha\ge1$, and the ``if'' half for every $\alpha>0$.
+In the first version of our first paper we conjectured that (U) and (L) are equivalent. This is false in both directions
+\cite[Theorems~2.2 and~2.5]{Lon}. (i) \emph{(U) does not imply (L) if $\alpha\ge1$,} because of the end point $0$. Let $\alpha=d+\beta$ with an integer
+$d\ge1$ and $0<\beta<1$. Toss $d$ coins and output $0$ unless all are heads; then toss on, output $1$ at the first head, and at the $j$-th tail stop with
+output $0$ with probability $\beta/j$. The output is $1$ with probability $p^\alpha$, and $\P_p(N>d+n)\le Cp^d(1-p)^nn^{-\beta}$ gives
+$\sup_p\E_pN^\alpha<\infty$; but $e_n(x^\alpha;0)\ge c\,n^{-\alpha}$ with $c>0$, so the sum in (L) is infinite at $p=0$. (Replace $x^\alpha$ by
+$\frac14+\frac12x^\alpha$ to have values in $(0,1)$; for integers $\alpha$ there is a similar example.) So the scales with $nv(p)<1$ have to be
+treated separately, as in (E). (ii) \emph{(L) does not imply (U), and not even (P) \cite[Proposition~2.7]{Lon}, for any $\alpha>0$,} also inside $(0,1)$;
+compare Theorem~\ref{t:tree}. What remains true: (U) implies the boundedness of the sums in (L) over the scales with $2^\ell v(p)\ge1$, for every $\alpha>0$, and
+(L) itself for $\alpha<1$ \cite[Proposition~2.4]{Lon}.
 
-\emph{Proof in brief.} (1): consistent sandwiches $g_n\le f\le h_n$ as in the Reformulation are built at the dyadic degrees with barriers of the size
-of the worst local polynomial approximation error at scale $\Delta_n(x)$, which is controlled by the errors $E_{2^i}(f)$ with $2^i\le\sqrt n$; the
-barrier costs are summable exactly under (B). (2)(a): each bump of width $w$ and centre $\xi$ gets its own localized sandwich, whose contribution to
-$\sum_nn^{\alpha-1}(h_n-g_n)(p)$ is $O(\varepsilon\min\{1,(w/|p-\xi|)^\alpha\})$. The supremum over $p$ is outside the sum, and the centres are
-separated at the scales $2^{-j/2}$, so every $p$ is close to at most one bump and the contributions of the others form a convergent geometric
-series. (2)(b) and (3)(a): Jackson's theorem, and a Stechkin-type lower bound from second differences at the centres, resp.\ at $\frac12$. (3)(b): the
-differences $h_{2^i}-h_{2^{i+1}}$ of the upper sandwich polynomials have nonnegative Bernstein coefficients and are $O(2^{-i\alpha})$; Lorentz's
-theorem on polynomials with positive coefficients \cite[Result~11]{HNP} bounds their second derivatives near $\frac12$ by $O(2^{i(1-\alpha)})$, and
-summing over $i<J$ (a geometric sum dominated by its last term, since $\alpha<1$) gives $|h_{2^J}''|=O(2^{J(1-\alpha)})$ near $\frac12$. Since
-$h_{2^J}\ge f_0$ and $f_0$ has a cusp of order $2\alpha<2$ at $\frac12$, this forces $\P_{1/2}(N>2^J)\ge h_{2^J}(\frac12)-f_0(\frac12)\gtrsim2^{-J\alpha}$.
-
-\emph{Credit.} (1) is not new in substance: in both counting conventions it is a routine consequence of Taylor's mixture construction
-\cite[Proposition~3.3]{Tay} with budgets $E_{2^j}(f)$; the explicit statement in the model of \cite{HNP} and the sandwich proof are ours. (2), (3)(b),
-(3)(c) and (4) are new as far as we can tell; their approximation-theoretic parts, (2)(b) and (3)(a), are standard, and the tool behind (3)(b),
-Lorentz's theorem combined with positivity, is the one used for necessity in \cite{HNP} and \cite{Tay}.
-
-\noindent\emph{Left open by the first pass:} the conjecture above; whether the cusp $\frac12+c|x-\frac12|^{2\alpha}$ fails (U) for $\alpha\ge1$,
-$2\alpha\notin2\N$ (the argument of (3) breaks down there); and the pointwise version (P), even for the cusp with $0<\alpha<1$, since the proof of (3)
-uses a tail bound that is uniform in $p$. For (P) the sufficient H\"older thresholds that follow from \cite[Theorem~8]{HNP} are $\beta>\alpha$ at the
-endpoints and $\beta>2\alpha$ in the interior.
-\end{quote}
-
-\noindent\emph{Second pass (20 December 2026): a tilt inequality.} Verified (passed hostile audit and blind reconstruction). Here a factory may
-use auxiliary randomness independent of the coins, and $N$ is the number of tosses of the $p$-coin, a stopping time; the model of the Setting is a
-special case. For $x_0\in(0,1)$ and $v\in\R$ let $x_v=x_0e^v/(x_0e^v+1-x_0)$ be the logistic shift of $x_0$, and put
+\emph{A tilt inequality.} For $x_0\in(0,1)$ and $v\in\R$ let $x_v=x_0e^v/(x_0e^v+1-x_0)$ be the logistic shift of $x_0$, and put
 $\Phi(\theta)=f\bigl(e^\theta/(1+e^\theta)\bigr)$.
-\begin{quote}
 \begin{itemize}
-\item[(5)] \emph{Tilt inequality.} For every factory for $f$, every $x_0\in(0,1)$, every $n\ge0$ and every probability measure $\mu$ on $\R$ with
-mean $0$ and variance $\sigma^2$,
+\item[(5)] For every factory for $f$, every $x_0\in(0,1)$, every $n\ge0$ and every probability measure $\mu$ on $\R$ with mean $0$ and variance
+$\sigma^2$,
 \[
 \Bigl|\int f(x_v)\,d\mu(v)-f(x_0)\Bigr|\le\P_{x_0}(N>n)+\frac{\sigma^2}{8}\,\E_{x_0}[N;\,N\le n].
 \]
 Consequently the local error $e(f;x_0;\sigma)=\inf_{a\in\R}\sup_{v\in\R}|f(x_v)-f(x_0)-av|\,(1+v^2/\sigma^2)^{-1}$ is at most $6$ times the
 right-hand side.
-\item[(6)] \emph{Consequences for $0<\alpha<1$.} (a) $\sum_{j\ge0}2^{j\alpha}e(f;x_0;2^{-j/2})\le C_\alpha(1+\E_{x_0}N^\alpha)$ for every factory
-and every $x_0\in(0,1)$. (b) If $c\ne0$ and, near $x_0$, $f(x)=A+c|x-x_0|^{2\alpha}$, or $f(x)=A+c|x-x_0|^{2\alpha}\operatorname{sgn}(x-x_0)$
-with $2\alpha\ne1$, then every factory for $f$ has $\E_{x_0}N^\alpha=\infty$. In particular the cusp of (3) fails (P); and the kink
-$\frac12+c|x-\frac12|$, $0<c<1$, which for each $\gamma<\frac12$ has a factory with $\sup_p\E_pN^\gamma<\infty$ by \cite[Theorem~8]{HNP}, has
-$\E_{1/2}N^{1/2}=\infty$ for every factory. (c) Item (4) holds with (P) in place of (U). (d) The ``only if'' half of the conjecture holds on compact
-subintervals: if some factory has $\sup_p\E_pN^\alpha<\infty$, then $\sup_{\delta\le p\le1-\delta}\sum_\ell2^{\ell\alpha}e_{2^\ell}(f;p)<\infty$
-for every $\delta\in(0,\frac12)$; and if $\E_{x_0}N^\alpha<\infty$, then $\sum_\ell2^{\ell\alpha}e_{2^\ell}(f;x_0)<\infty$.
+\item[(6)] For $0<\alpha<1$, $\sum_{j\ge0}2^{j\alpha}e(f;x_0;2^{-j/2})\le C_\alpha(1+\E_{x_0}N^\alpha)$ for every factory and every $x_0\in(0,1)$, with a
+constant that does not depend on $x_0$. (The consequences that we had drawn from this, the failure of (P) for cusps and kinks and the necessity of (L) on
+compact subintervals for $\alpha<1$, are contained in Corollary~C and in \cite{Lon}.)
 \item[(7)] \emph{$\alpha=1$.} For every factory and all $\theta,v\in\R$, $|\Phi(\theta+v)+\Phi(\theta-v)-2\Phi(\theta)|\le\frac{v^2}{4}\E_xN$,
-where $x=e^\theta/(1+e^\theta)$. Hence $\sup_p\E_pN=K<\infty$ implies $\Phi\in C^{1,1}(\R)$ with $\operatorname{Lip}(\Phi')\le K/4$.
+where $x=e^\theta/(1+e^\theta)$. Hence $\sup_p\E_pN=K<\infty$ implies $\Phi\in C^{1,1}(\R)$ with $\operatorname{Lip}(\Phi')\le K/4$. By Corollary~D,
+$C^{1,1}$ cannot be replaced by $C^2$ here.
 \end{itemize}
 
-\emph{Proof in brief.} Conditioning on the tosses shows that $\P_p(N=m,Y=b)$, where $Y$ is the output, is a combination of $p^k(1-p)^{m-k}$ with
-nonnegative coefficients. In the logistic coordinate $p^k(1-p)^{m-k}$ at $p=x_v$ equals $x_0^k(1-x_0)^{m-k}\exp\bigl(v(k-mx_0)-mR(v)\bigr)$ with
-$0\le R(v)\le v^2/8$, so Jensen's inequality gives $\int\P_{x_v}(N=m,Y=b)\,d\mu(v)\ge(1-m\sigma^2/8)\,\P_{x_0}(N=m,Y=b)$. Summing over $m\le n$
-for $b=0$ and for $b=1$, and using $\P_p(N\le n,Y=b)\le\P_p(Y=b)$, gives (5); two-point measures give the bound for $e(f;x_0;\sigma)$. (6)(a) is
-(5) with $n=2^j$, $\sigma^2=2^{-j}$, summed with weights $2^{j\alpha}$; (6)(b) holds because the cusps have $e(f;x_0;\sigma)\gtrsim\sigma^{2\alpha}$;
-(6)(c) follows from (6)(b) and item (2); (6)(d) compares the best logistic-linear approximations at consecutive dyadic scales and tests the
-polynomial $f(p)+a(y-p)/(p(1-p))$. (7): let $n\to\infty$ in (5) with $\mu=\frac12(\delta_v+\delta_{-v})$; the $C^{1,1}$ bound follows by mollifying
-$\Phi$.
+\emph{Proof in brief.} (1): consistent sandwiches $g_n\le f\le h_n$ as in the Reformulation are built at the dyadic degrees with barriers of the size
+of the worst local polynomial approximation error at scale $\Delta_n(x)$, which is controlled by the errors $E_{2^i}(f)$ with $2^i\le\sqrt n$; the
+barrier costs are summable exactly under (B). (2)(a): each bump of width $w$ and centre $\xi$ gets its own localized sandwich, whose contribution to
+$\sum_nn^{\alpha-1}(h_n-g_n)(p)$ is $O(\varepsilon\min\{1,(w/|p-\xi|)^\alpha\})$; every $p$ is close to at most one bump, and the contributions of the
+others form a convergent geometric series. (2)(b) and the first statement of (3): Jackson's theorem, and a lower bound from second differences at the
+centres, resp.\ at $\frac12$. (3): the differences $h_{2^i}-h_{2^{i+1}}$ of the upper sandwich polynomials have nonnegative Bernstein coefficients and are
+$O(2^{-i\alpha})$; Lorentz's theorem on polynomials with positive coefficients \cite[Result~11]{HNP} bounds their second derivatives near $\frac12$ by
+$O(2^{i(1-\alpha)})$, so $|h_{2^J}''|=O(2^{J(1-\alpha)})$ near $\frac12$, and since $h_{2^J}\ge f_0$ has to stay above the cusp, this forces
+$h_{2^J}(\frac12)-f_0(\frac12)\gtrsim2^{-J\alpha}$. (5): in the logistic coordinate $p^k(1-p)^{m-k}$ at $p=x_v$ equals
+$x_0^k(1-x_0)^{m-k}\exp\bigl(v(k-mx_0)-mR(v)\bigr)$ with $0\le R(v)\le v^2/8$; apply Jensen's inequality to $\P_{x_v}(N=m,Y=b)$ and sum over $m\le n$ and
+$b\in\{0,1\}$. (6) is (5) with $n=2^j$, $\sigma^2=2^{-j}$, summed with the weights $2^{j\alpha}$. (7): let $n\to\infty$ in (5) with
+$\mu=\frac12(\delta_v+\delta_{-v})$; the $C^{1,1}$ bound follows by mollifying $\Phi$.
 
-\emph{Credit.} The tilt inequality (5) and the explicit inequality in (7) are new as far as we can tell; their mechanism, the log-convexity of
-exponential families, is classical. The consequences (6) and the qualitative part of (7) are anticipated, in stronger forms (all orders, the
-endpoints for $\alpha<1$, and $C^2$ instead of $C^{1,1}$), by the claims of \cite{Lon} (12~December 2026), and (6)(b) for $2\alpha\ne1$ by the
-claims of \cite{TT}. Both are AI-generated and unrefereed; our proofs are independent of them.
+\emph{Credit for the earlier results.} (1) is not new in substance: in both counting conventions it is a routine consequence of Taylor's mixture
+construction \cite[Proposition~3.3]{Tay} with budgets $E_{2^j}(f)$. (2), the tail bound in (3), and (4) for $0<\alpha<1$ were new as far as we can tell;
+functions with the properties in (2) and in (4), for every $\alpha>0$, are also in the later preprint \cite[Proposition~2.8]{Lon}. The tilt inequality (5)
+and the explicit inequalities in (6) and (7) are new as far as we can tell; their mechanism, the log-convexity of exponential families, is classical.
+The finiteness of the sums in (6), for all orders $\alpha$, is contained in \cite[Theorem~2.1]{Lon}, and the qualitative part of (7) follows from
+\cite[Proposition~2.4]{Lon}. The failure of (P) for one-sided power singularities of non-integer order is also claimed in \cite{TT}. For $\alpha=1$,
+differentiability of $f$ at a point where $\E_pN<\infty$ is the theorem of Abraham quoted in Section~\ref{sec:prev}.
 
-\noindent\emph{Still open in refereed or human-written work:} a characterization of (P) and of (U); the cusp for $\alpha\ge1$ with
-$2\alpha\notin2\N$; the endpoints in (6)(d); and the conjecture above. All of these are claimed in \cite{Lon} (the conjecture as false), and the
-cusp for $2\alpha\notin\N$ also in \cite{TT}.
-\end{quote}
+\medskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
 
-The proofs in this section were generated using Grok Bot using Grok Build.
-
-{\raggedright
-Audit record: \texttt{targets/factory-moments/AUDIT.md} (first pass, 8~December 2026; second pass, 20~December 2026).\\
-Paper: Curated by Paata Ivanisvili, \emph{Finite moments of the number of tosses in Bernoulli factories: the Besov condition is sufficient but not
-necessary} (\texttt{paper/factory-moments/main.pdf}, 18~pp.; paper final, passed two independent paper audits; it covers items (1)--(4)).\par}
+{\raggedright\noindent
+Audit records: \texttt{targets/bernoulli-factory-moments-2/AUDIT.md} (Theorems~\ref{t:main}--\ref{t:tree} and the corollaries, with the check of each
+item), \texttt{targets/factory-moments/AUDIT.md} (earlier results).\\
+Paper with complete proofs of the solution: Curated by Paata Ivanisvili, \emph{Bernoulli factories with a finite moment: a characterization by local
+polynomial approximation} (\texttt{paper/factory-moments-characterization/main.pdf}, 25~pp.; paper final, passed two independent paper audits).\\
+Paper on the earlier results: Curated by Paata Ivanisvili, \emph{Finite moments of the number of tosses in Bernoulli factories: the Besov condition is
+sufficient but not necessary} (\texttt{paper/factory-moments/main.pdf}, version~2.1, 25~pp.; paper final, passed two independent paper audits; it covers
+items (1)--(4), a part of (6), and the two counterexamples to (L); its remarks that a characterization is open are superseded).\par}
 
 \begin{thebibliography}{99}
 \bibitem{HNP} O.~Holtz, F.~Nazarov, Y.~Peres, \emph{New coins from old, smoothly}, Constr.\ Approx.\ \textbf{33} (2011), no.~3, 331--363; arXiv:0808.1936.
 \bibitem{NP} S.~Nacu, Y.~Peres, \emph{Fast simulation of new coins from old}, Ann.\ Appl.\ Probab.\ \textbf{15} (2005), no.~1A, 93--115; arXiv:math/0309222.
 \bibitem{DL} R.~A.~DeVore, G.~G.~Lorentz, \emph{Constructive Approximation}, Grundlehren Math.\ Wiss.\ 303, Springer, Berlin, 1993.
 \bibitem{DT} Z.~Ditzian, V.~Totik, \emph{Moduli of Smoothness}, Springer Series in Computational Mathematics~9, Springer, New York, 1987.
-\bibitem{Tay} J.~Taylor, \emph{Dice enterprises and polynomial approximation: uniform query tails}, arXiv:2610.38964 (28 Oct 2026), unrefereed preprint; AI assistance disclosed.
+\bibitem{Tay} J.~Taylor, \emph{Dice enterprises and polynomial approximation: uniform query tails}, arXiv:2610.38964 (28 Oct 2026), unrefereed preprint; automated assistance disclosed by the author.
+\bibitem{LeC} L.~Le Cam, \emph{An extension of Wald's theory of statistical decision functions}, Ann.\ Math.\ Statist.\ \textbf{26} (1955), no.~1, 69--81.
+\bibitem{Hoe} W.~Hoeffding, \emph{Lower bounds for the expected sample size and the average risk of a sequential procedure}, Ann.\ Math.\ Statist.\ \textbf{31} (1960), no.~2, 352--368.
+\bibitem{Sim} G.~Simons, \emph{Lower bounds for average sample number of sequential multihypothesis tests}, Ann.\ Math.\ Statist.\ \textbf{38} (1967), no.~5, 1343--1364.
+\bibitem{Far} R.~H.~Farrell, \emph{Asymptotic behavior of expected sample size in certain one sided tests}, Ann.\ Math.\ Statist.\ \textbf{35} (1964), no.~1, 36--72.
+\bibitem{RS} H.~Robbins, D.~Siegmund, \emph{The expected sample size of some tests of power one}, Ann.\ Statist.\ \textbf{2} (1974), no.~3, 415--436.
+\bibitem{Berk} R.~H.~Berk, \emph{Locally most powerful sequential tests}, Ann.\ Statist.\ \textbf{3} (1975), no.~2, 373--381.
+\bibitem{BB} S.~K.~Bhandari, A.~Bose, \emph{Existence of unbiased estimates in sequential binomial experiments}, Sankhy\=a Ser.~A \textbf{52} (1990), no.~1, 127--130; corrigenda, ibid.\ \textbf{55} (1993), 327.
 \bibitem{Lon} C.~D.~Long, \emph{Stopping-time moments of Bernoulli factories}, Hexagon preprint 2612.01357v1 (12 Dec 2026),
-\url{https://hexagonmath.org/abs/2612.01357v1}; primarily AI-generated text, independent review of the proofs pending, unrefereed.
+\url{https://hexagonmath.org/abs/2612.01357v1}; unrefereed; automated assistance disclosed by the author.
+\bibitem{Occ} P.~Occil, \emph{Open questions on the Bernoulli factory problem}, online notes, version of 16~December 2026,
+\url{https://peteroupc.github.io/bernreq.html}.
+\bibitem{LKPR} K.~{\L}atuszy\'nski, I.~Kosmidis, O.~Papaspiliopoulos, G.~O.~Roberts, \emph{Simulating events of unknown probabilities via reverse time martingales}, Random Structures Algorithms \textbf{38} (2011), no.~4, 441--452.
+\bibitem{KKLS} J.~Koskela, T.~Karvonen, K.~{\L}atuszy\'nski, D.~Span\`o, \emph{A debiased Bernoulli factory and unbiased estimation of a probability}, arXiv:2510.01941 (2025), unrefereed preprint.
+\bibitem{McL} D.~McLeish, \emph{A general method for debiasing a Monte Carlo estimator}, Monte Carlo Methods Appl.\ \textbf{17} (2011), no.~4, 301--315.
+\bibitem{RG} C.-H.~Rhee, P.~W.~Glynn, \emph{Unbiased estimation with square root convergence for SDE models}, Oper.\ Res.\ \textbf{63} (2015), no.~5, 1026--1043.
+\bibitem{Mic} C.~A.~Micchelli, \emph{The saturation class and iterates of the Bernstein polynomials}, J.~Approx.\ Theory \textbf{8} (1973), no.~1, 1--18.
 \bibitem{TT} Public Lean source archive \texttt{trureturing}, files \texttt{BernoulliCommonEndpointCharge.lean} and
 \texttt{NativeBernoulliFactoryCriticalMoment.lean} (first committed 12 Oct 2026), \url{https://github.com/the-omega-institute/trureturing};
 automated, unrefereed.
 \bibitem{Edge} \emph{Finite moments of nonadaptive Bernoulli factories: an exact approximation criterion}, research manuscript (25 Nov 2026),
-\url{https://github.com/LUOLINGc325/EDGE-Public/blob/main/papers/nonadaptive-bernoulli-moment-characterization/paper.en.md}; output of a
-multi-model research system, unrefereed.
+\url{https://github.com/LUOLINGc325/EDGE-Public/blob/main/papers/nonadaptive-bernoulli-moment-characterization/paper.en.md}; automated,
+unrefereed.
 \end{thebibliography}
 \end{document}

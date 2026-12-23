@@ -1,0 +1,46 @@
+Curated by Paata Ivanisvili
+
+== check_lemmas.py
+f_0: zero of order exactly 3 at 0, B_2 spectrum, A-norm 20
+Lemma 1(c): Gamma-function formula and the bound 2(M+1/4)/(k+1/2) <= 2M checked for M < 40, all k
+Lemma 1(a),(b),(c): ok on all families; max |l_n(0)|/(2M) = 0.375
+Lemma 3: union is B_2 in all 510 random cases (extremal D/p included)
+   without the shift D+1 the property fails in 132 of 144 cases (so the shift matters)
+Theorem 3: r_k < Q/(4s) and the B_s property ok for s = 2, 3, 4
+ALL OK
+== check_lemma2.py
+Lemma 2: (i), (ii) exact, (iii) hold in 120 random cases, Q = 2D included; largest quotients: (i) 0.013, (iii) 0.018
+Theorem 3, s = 3, P = 29, M = 7, Q = 121104: one step ok; M^(s-1)/Q = 4.05e-04
+Theorem 3, s = 3, P = 53, M = 13, Q = 404496: one step ok; M^(s-1)/Q = 4.18e-04
+Theorem 3, s = 4, P = 29, M = 7, Q = 99897344: one step ok; M^(s-1)/Q = 3.43e-06
+ALL OK
+== check_explicit_primes.py
+i=1, p1 = 1e+06: (A2) left side 0.1002 < 0.25;  D0*S1 = 2.672e-05 < p1^(-1/5) = 6.310e-02
+i=1, p1 = 1e+07: (A2) left side 0.0144 < 0.25;  D0*S1 = 3.018e-06 < p1^(-1/5) = 3.981e-02
+i=1, p1 = 1e+09: (A2) left side 0.0003 < 0.25;  D0*S1 = 3.708e-08 < p1^(-1/5) = 1.585e-02
+i=1, p1 = 1e+20: (A2) left side 0.0000 < 0.25;  D0*S1 = 7.508e-19 < p1^(-1/5) = 1.000e-04
+i>=2, P = 1e+06: all inequalities hold; log slack 3.107e+06
+i>=2, P = 1e+07: all inequalities hold; log slack 3.107e+07
+i>=2, P = 1e+09: all inequalities hold; log slack 3.107e+09
+i>=2, P = 1e+12: all inequalities hold; log slack 3.107e+12
+e^7 = 1096.6331584284585 > 630
+== remark_one_sided.py
+M =   7: max|l_n(0)| two-sided 0.687,  one-sided 7.125e+02  (log / (2M) = 0.469)
+M =  14: max|l_n(0)| two-sided 0.671,  one-sided 5.900e+06  (log / (2M) = 0.557)
+M =  28: max|l_n(0)| two-sided 0.660,  one-sided 7.326e+14  (log / (2M) = 0.611)
+M =  56: max|l_n(0)| two-sided 0.652,  one-sided 2.590e+31  (log / (2M) = 0.646)
+== remark_general_p.py
+p = 2.5  Q / M^((p-2)/2) for M = 1e2..1e5: ['1.265', '1.423', '1.600', '1.462']
+p = 3.0  Q / M^((p-2)/2) for M = 1e2..1e5: ['1.600', '1.644', '1.640', '1.632']
+p = 3.7  Q / M^((p-2)/2) for M = 1e2..1e5: ['1.836', '1.826', '1.830', '1.830']
+p = 4.0  Q / M^((p-2)/2) for M = 1e2..1e5: ['1.920', '1.922', '1.922', '1.922']
+p = 5.0  Q / M^((p-2)/2) for M = 1e2..1e5: ['2.262', '2.263', '2.263', '2.263']
+p = 7.3  Q / M^((p-2)/2) for M = 1e2..1e5: ['3.294', '3.294', '3.294', '3.294']
+== check_two_steps.py
+p1 31 M1 8 D1 1875 p2 7507 M2 1877 #Lambda_2 3774
+A-norm of g1: 2.486e-05;  A-norm of g2: 1.236e-41  (2^-3 e^-M1 = 4.193e-05)
+bound of Lemma 2(i) for g2: 6.115e-09
+J1 max log|f2| on the grid = -29.9987,  -M = -8  bound log(21(2M+1)) - 2M = -10.122
+J2 max log|f2| on the grid = -3937.7057,  -M = -1877  bound log(21(2M+1)) - 2M = -3742.725
+f2^(0) = 5.0
+time 43.5 s

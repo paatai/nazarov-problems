@@ -1,0 +1,2 @@
+(1) smallest relative value of log h(mid) - log M_eta over 260 needles (none skipped): -1.1e-14 (>= 0 up to rounding)
+(2) 31200 pairs (A,D) tested; smallest m(A) - phi: -2.22e-16 at (n, kappa, delta*, sets) = (1, 1.0, 0.435, 'DAAA.A.AA.AAA.A...A.AA..'); grid step 2.1e-03

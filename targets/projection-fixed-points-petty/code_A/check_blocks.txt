@@ -1,0 +1,11 @@
+(1) h_{Pi K}(x) = area of K|x^perp: 15.98853906294347 15.988539062943468
+(2) h_{Pi^2K}=(8/3) sum over pairings: 1252.5436755867229 1252.543675586722  (3) sum|q_i| = 3|K|h_K: 502.3033708541796 502.30337085418023  (4) Hlawka identity, max error 5.551115123125783e-16
+(5) 8|K|h_K - h_{Pi^2K} = (16/3) int m: 86.93198002442432 86.93198002442206
+(6) 4 V_2(int sections) ~ 1254.972891365577  vs  1252.5436755867229
+(7) min over w of G_0(w)/(Z Phi(w)), parallelogram: 1.0000
+(7) min over w of G_0(w)/(Z Phi(w)), hexagon: 1.3333
+(7) min over w of G_0(w)/(Z Phi(w)), irregular hexagon: 1.0797
+(7) min over w of G_0(w)/(Z Phi(w)), 24-gon: 1.4462
+(8) first moment under the mixing map, parallelogram: [1. 1. 1. 1. 1. 1. 1.]
+(8) first moment under the mixing map, hexagon: [1.    1.141 1.287 1.451 1.639 1.859 2.115]
+(8) first moment under the mixing map, irregular hexagon: [1.    1.127 1.258 1.388 1.526 1.675 1.839]

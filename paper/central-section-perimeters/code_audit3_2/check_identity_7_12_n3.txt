@@ -1,0 +1,4 @@
+(7.12), n=3: left 0.318483967200  right 0.318483967200  difference 9.8e-14;  int g per_K = 0.317634, so Q = -0.000850; max|grad z| = 0.326
+Lemma 7.5(b), ellipsoid (1, 1.2, 1.5): max|grad z|=0.42, quotient 0.418 <= 12, largest eigenvalue of Hess z = 0.555 <= 1+G^2 = 1.173
+Lemma 7.5(b), ellipsoid (1, 1.6, 1.9): max|grad z|=0.69, quotient 0.631 <= 12, largest eigenvalue of Hess z = 0.736 <= 1+G^2 = 1.471
+Lemma 7.5(b), ellipsoid (1, 1.05, 2.2): max|grad z|=0.87, quotient 1.360 <= 12, largest eigenvalue of Hess z = 0.880 <= 1+G^2 = 1.762

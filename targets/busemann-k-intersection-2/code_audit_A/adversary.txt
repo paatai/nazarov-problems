@@ -1,0 +1,11 @@
+plane k=0.25 beta=1.5 bodies: ascents end at max 0.999999999, all [1. 1. 1. 1. 1. 1.]
+plane k=0.25 beta=1.5 signed f: ascents end at max 1.000000000, all [1. 1. 1. 1. 1. 1.]
+plane k=0.5 beta=1.0 bodies: ascents end at max 1.000000000, all [1. 1. 1. 1. 1. 1.]
+plane k=0.5 beta=1.0 signed f: ascents end at max 1.000000000, all [1. 1. 1. 1. 1. 1.]
+plane k=0.75 beta=0.5 bodies: ascents end at max 1.000000000, all [1. 1. 1. 1. 1. 1.]
+plane k=0.75 beta=0.5 signed f: ascents end at max 1.000000000, all [1. 1. 1. 1. 1. 1.]
+zonal (5,2) bodies: ascents end at max 1.000000000, all [1.       1.       1.       1.       0.999985 0.999879]
+zonal (5,2) signed f: ascents end at max 1.000000000, all [1. 1. 1. 1. 1. 1.]
+zonal (7,3) bodies: ascents end at max 0.999999994, all [1.       1.       0.999979 0.999975 0.999974 0.999969]
+zonal (7,3) signed f: ascents end at max 1.000000000, all [1. 1. 1. 1. 1. 1.]
+max over n=2..40, 0<k<n/2, 1<=j<200 of gamma_(2j) m_j^2 = 0.999995 (<1: A3 follows from the sharp Sobolev/HLS inequality on S^(n-1))

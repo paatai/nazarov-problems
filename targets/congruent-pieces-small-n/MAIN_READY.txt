@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+
+N230, congruent convex pieces. Report complete and frozen: constructor_A.md (later remarks go to constructor_A2.md).
+
+Claim 1. For every prime p >= 5 an equilateral triangle cannot be divided into p congruent convex polygons (reflections allowed, not edge to edge). So 7, 11, 13, 17, 19 are impossible with convex pieces.
+Claim 2. For every n >= 2: congruent convex pieces have at most 5 sides, and their angles belong to an explicit list (k = 3: two families and 3 sets; k = 4: {60,120,t,180-t} and 9 sets; k = 5: {60,120,x,y,z}, x+y+z = 360, and 2 sets).
+Claim 3. For n = 7 (and n = 5) a complete enumeration of the combinatorial types with exact linear algebra gives a second proof of the impossibility.
+
+Not claimed: non-convex or disconnected pieces; composite n.
+Known part: triangles (Beeson); n = 5 (He, unrefereed).
+
+Time: 07:29 PT, 22 December 2026
+md5 of constructor_A.md: c4c5ce80d097a78f03227f585fcfa7e2

@@ -34,6 +34,7 @@
 
 \title[Sharpness of Lerner's lower bound]{Sharpness of Lerner's lower bound for uncentered maximal functions in all dimensions}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Version 1.1, 22 December 2026}
 \subjclass[2020]{Primary 42B25; Secondary 47A30}
 \keywords{Uncentered maximal function, strong maximal function, lower bounds, sharp constants, rising sun lemma}
 
@@ -561,11 +562,11 @@ which tends to $\frac{p}{p-1}$ for $K=m^2$ and $m\to\infty$. The functions $\one
 \section{Open problems}\label{sec:open}
 
 \begin{problem}[Attainment]\label{prob:attain}
-Is the infimum in \eqref{eq:cn} attained? We do not address this question here. By Lemma~\ref{lem:slice} and Tonelli's theorem, if $\|M_Sf\|_p^p=\frac{p}{p-1}\|f\|_p^p$ for some $0\le f\ne0$, then almost every slice $f(\cdot,x')$ is an extremizer for $n=1$ (or vanishes); hence, if the infimum is not attained for $n=1$, it is not attained for any $n$. For $n=1$, by Lemmas~\ref{lem:maxLR} and~\ref{lem:lerner}, an extremizer would have to satisfy $Mf=M_Rf=M_Lf$ almost everywhere and $\int f(M_Rf)^{p-1}=\int f^p$, i.e., $M_Rf=f$ almost everywhere on $\{f>0\}$.
+Is the infimum in \eqref{eq:cn} attained? We do not address this question here. By Lemma~\ref{lem:slice} and Tonelli's theorem, if $\|M_Sf\|_p^p=\frac{p}{p-1}\|f\|_p^p$ for some $0\le f\ne0$, then almost every slice $f(\cdot,x')$ is an extremizer for $n=1$ (or vanishes); hence, if the infimum is not attained for $n=1$, it is not attained for any $n$. For $n=1$, by Lemmas~\ref{lem:maxLR} and~\ref{lem:lerner}, an extremizer would have to satisfy $Mf=M_Rf=M_Lf$ almost everywhere and $\int f(M_Rf)^{p-1}=\int f^p$, i.e., $M_Rf=f$ almost everywhere on $\{f>0\}$. (Note added in version~1.1, December 2026: the answer is no, for every $n$. For $n=1$ the infimum is not attained \cite[item~(ix)]{N029}; by the reduction above it is then not attained for any $n$.)
 \end{problem}
 
 \begin{problem}[Cubes and other convex bodies]\label{prob:cubes}
-Let $n\ge2$, let $\mathcal K\subset\R^n$ be a centrally symmetric convex body, let $M_{\mathcal K}$ be the uncentered maximal operator over translates and dilates of $\mathcal K$, and let $c_{\mathcal K}(p)$ be defined as in \eqref{eq:cn} with $M_{\mathcal K}$ in place of $M_S$. By \cite[Theorem~1]{IJN}, $c_{\mathcal K}(p)>1$. If $\mathcal K$ is an axis-parallel cube, then $M_{\mathcal K}f\le M_Sf$, so Theorem~\ref{thm:main} gives $c_{\mathcal K}(p)\le\frac{p}{p-1}$. Is $c_{\mathcal K}(p)=\frac{p}{p-1}$ for cubes? What is $c_{\mathcal K}(p)$ for the Euclidean ball? For the ball we do not even know whether $c_{\mathcal K}(p)\le\frac{p}{p-1}$.
+Let $n\ge2$, let $\mathcal K\subset\R^n$ be a centrally symmetric convex body, let $M_{\mathcal K}$ be the uncentered maximal operator over translates and dilates of $\mathcal K$, and let $c_{\mathcal K}(p)$ be defined as in \eqref{eq:cn} with $M_{\mathcal K}$ in place of $M_S$. By \cite[Theorem~1]{IJN}, $c_{\mathcal K}(p)>1$. If $\mathcal K$ is an axis-parallel cube, then $M_{\mathcal K}f\le M_Sf$, so Theorem~\ref{thm:main} gives $c_{\mathcal K}(p)\le\frac{p}{p-1}$. Is $c_{\mathcal K}(p)=\frac{p}{p-1}$ for cubes? What is $c_{\mathcal K}(p)$ for the Euclidean ball? (Note added in version~1.1, December 2026: for the Euclidean ball $c_{\mathcal K}(p)=\frac{p}{p-1}$ in every dimension, and $c_{\mathcal K}(p)\le\frac{p}{p-1}$ for every $\mathcal K$ as above \cite[item~(ix)]{N029}. For cubes the question is still open.)
 \end{problem}
 
 \begin{problem}[Rates]\label{prob:rates}
@@ -573,7 +574,7 @@ Let $\eps_p(N)=\inf\big\{\frac{p-1}{p}\|M\one_E\|_p^p/|E|-1\big\}$, where the in
 \end{problem}
 
 \subsection*{Acknowledgments}
-This work was done with Grok Bot and Cursor agents.
+The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \begin{thebibliography}{IJNP}
 
@@ -594,6 +595,9 @@ A.~K.~Lerner, \emph{On an improved restricted reverse weak-type bound for the ma
 
 \bibitem[MNS]{MNS}
 A.~D.~Melas, E.~N.~Nikolidakis and Th.~Stavropoulos, \emph{Sharp local lower $L^p$-bounds for dyadic-like maximal operators}, Proc. Amer. Math. Soc. \textbf{141} (2013), no.~9, 3171--3181, \href{https://doi.org/10.1090/S0002-9939-2013-11789-2}{doi:10.1090/S0002-9939-2013-11789-2}.
+
+\bibitem[N029]{N029}
+Curated by Paata Ivanisvili, \emph{The true dependence of $A(n,p,\lambda)-1$ on the dimension $n$ and on $\lambda$}, problem sheet N029 (with proof) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
 
 \bibitem[PD]{PD}
 W.-Y.~Pan and X.-H.~Dong, \emph{Lower bounds for uncentered maximal functions on metric measure space}, preprint (2022), arXiv:2210.00526.

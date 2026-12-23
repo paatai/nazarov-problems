@@ -1,0 +1,14 @@
+Curated by Paata Ivanisvili
+d=5 k=3 m=2: F(s) >= 0.0425 for all s in (0,1]: True   (268 subintervals, tail bound 0.0849, one copy 0.0849)
+d=5 k=3 m=3: F(s) >= 0.0425 for all s in (0,1]: True   (373 subintervals, tail bound 0.0849, one copy 0.0849)
+d=8 k=4 m=2: F(s) >= 0.1178 for all s in (0,1]: True   (324 subintervals, tail bound 0.2354, one copy 0.2356)
+d=8 k=4 m=3: F(s) >= 0.1178 for all s in (0,1]: True   (478 subintervals, tail bound 0.2356, one copy 0.2356)
+d=9 k=4 m=2: F(s) >= 0.0459 for all s in (0,1]: True   (777 subintervals, tail bound 0.0915, one copy 0.0917)
+d=9 k=4 m=3: F(s) >= 0.0459 for all s in (0,1]: True   (1352 subintervals, tail bound 0.0917, one copy 0.0917)
+d=11 k=5 m=2: F(s) >= 0.1911 for all s in (0,1]: True   (393 subintervals, tail bound 0.3817, one copy 0.3821)
+d=11 k=5 m=3: F(s) >= 0.1911 for all s in (0,1]: True   (570 subintervals, tail bound 0.3821, one copy 0.3821)
+d=12 k=5 m=2: F(s) >= 0.1353 for all s in (0,1]: True   (616 subintervals, tail bound 0.2701, one copy 0.2706)
+d=12 k=5 m=3: F(s) >= 0.1353 for all s in (0,1]: True   (974 subintervals, tail bound 0.2706, one copy 0.2706)
+d=13 k=5 m=2: F(s) >= 0.0795 for all s in (0,1]: True   (1071 subintervals, tail bound 0.1585, one copy 0.1590)
+d=13 k=5 m=3: F(s) >= 0.0795 for all s in (0,1]: True   (1747 subintervals, tail bound 0.1590, one copy 0.1590)
+RESULT: verified

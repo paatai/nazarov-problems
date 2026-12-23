@@ -1,0 +1,6 @@
+n=3 f=sqrt(1+s)        Laplacian by differences 1.770702827, formula 1.770702827, difference 1.9e-11
+n=3 f=1+s/2-sqrt(1+s)  Laplacian by differences 0.031522899, formula 0.031522899, difference -3.3e-11
+n=4 f=sqrt(1+s)        Laplacian by differences -3.819596527, formula -3.819596532, difference 5.0e-09
+n=4 f=1+s/2-sqrt(1+s)  Laplacian by differences -0.021777909, formula -0.021777909, difference -2.0e-11
+n=5 f=sqrt(1+s)        Laplacian by differences 1.885584715, formula 1.885584330, difference 3.9e-07
+n=5 f=1+s/2-sqrt(1+s)  Laplacian by differences -0.194170331, formula -0.194169947, difference -3.8e-07

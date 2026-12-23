@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+Output of verify_order14.py (exact rational arithmetic)
+(1), (2): vertex sum = 28 p_15 and structure (K2) with K = 3: OK; number of coefficients beta: 79
+(3) Pi has degree 13 in x and 8 in e, 75 terms
+(4) P_n(e) > 0 for n = 0,...,12 and e > 0, with positive numerators on [0,infinity): OK (1 s)
+(5) Pi(x_n,e) > 0 for n = 13,...,321 and e >= 0: OK (2 s)
+(6) all 6975 coefficients of the product with exponent k = 40 are non-negative; so Pi(x,e) > 0 for real x >= 160, e >= 0: OK (2 s)
+ALL CHECKS PASSED

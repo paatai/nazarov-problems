@@ -1,0 +1,46 @@
+# Curated by Paata Ivanisvili
+# The multipliers of Section 4: each line is "name integer", the coefficient is integer/2^22.  Names: t0 (the number 2^-9 in (6.3)), c2,
+# hm_k and hmj_k (coefficient of T^k in h_m and h_{mj}), F_k, nud_k and nuq_k (nu_d, nu_q), phij_k and thj_k (Phi_j, Theta_j).  All other coefficients are 0.
+t0 8192
+c2 5944296
+h1_0 7586784
+h3_0 -3266973
+h3_1 -1374395
+h3_2 1961344
+h3_3 -199116
+h01_0 1538076
+h02_0 -837730
+h02_1 -835872
+h02_2 191305
+h11_0 -5694293
+h12_0 2159297
+h31_0 4900120
+h31_1 1246467
+h31_2 -3592818
+h32_0 -2743840
+h32_1 2688780
+F_1 1853438
+F_3 -24485
+nud_0 3071095
+nud_1 -6367125
+nud_2 67821
+nuq_0 1488263
+nuq_1 3320040
+phi1_0 2513579
+phi1_1 -1730653
+phi1_2 -1072158
+phi2_0 146736
+phi2_1 598744
+phi2_2 1930805
+phi3_0 -5700446
+phi3_1 4236484
+th1_0 -804380
+th1_1 4196718
+th1_2 -3192871
+th1_3 -6453830
+th2_0 -420758
+th2_1 1352815
+th2_2 4187683
+th2_3 1967263
+th3_0 986615
+th3_1 -8812830

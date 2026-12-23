@@ -1,0 +1,5 @@
+(1) max over samples of g_nu(E), nu^2=s+2p : 1.4135615311503829  sqrt(2p) = 1.4142135623730951
+(2) L, E_L, decay rate: [(1, -0.207796, 1.098998), (2, -0.668511, 1.291709), (4, -0.888956, 1.374393), (8, -0.967469, 1.402665), (16, -0.991161, 1.411085)]  limit sqrt(2p) = 1.4142135623730951
+(3) relative error in (5.1), 20 random complex step potentials: 3.604663136096266e-15
+(4) max error of (2.2) at the grid points: 8.170942667994003e-12  int f psi_j / size of psi_j: [4.21016491e-18 1.11915111e-17]
+(5) localized eigenfunctions found: 53  largest decay rate: 1.3016582116876605  bound sqrt(2) = 1.4142135623730951

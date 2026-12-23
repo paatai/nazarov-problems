@@ -1,3 +1,4 @@
+% Curated by Paata Ivanisvili
 % Template for one problem of the Nazarov problem collection.
 % Copy to problems/<id>-<slug>/problem.tex and fill in every section.
 % Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
@@ -32,7 +33,7 @@
 \noindent\textbf{Area:} Weighted inequalities, Bellman functions and dyadic analysis.\\
 \textbf{Source:} F.~Nazarov, S.~Treil and A.~Volberg, \emph{Bellman functions and two weight inequalities for Haar multipliers}, J. Amer.\ Math.\ Soc.\ \textbf{12} (1999), no.~4, 909--928; DOI 10.1090/S0894-0347-99-00310-0; arXiv:math/9711209. Location: \S10 ``Concluding remarks'', item~2), p.~35 of the arXiv PDF; the conditions are (1.1)--(1.3) in \S1 and the two conditions of Theorem~0.3.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); answer: no, the five conditions are not independent; paper final (passed two independent paper audits) --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- disproved for Haar multipliers with coefficients $\pm1$, the case of the arXiv version, from which the question is quoted: the five conditions are \emph{not} independent. In the published version a sequence of coefficients $a_I>0$ is fixed, and there the answer depends on the sequence: the five conditions are not independent if $0<\inf a_I\le\sup a_I<\infty$, but for some bounded sequences they are independent (see the end of the section \emph{Our progress}). The joint $A_2$ condition (1.1) and the testing condition (T0-1) together imply (1.2), and in the same way (1.1) and (T0-2) imply (1.3). So the list reduces to the three conditions (1.1), (T0-1), (T0-2), and these are mutually independent; in particular (1.1) does not follow from the other four. Open for coefficients $\pm1$: whether (T0-1) follows from the other four conditions, and the same for (T0-2). Paper final (passed two independent paper audits) --- see the section \emph{Our progress} below. (The conditions are listed in Section~1.)
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -56,24 +57,28 @@ The five conditions are, for all $J\in\mathcal D$:
 \end{align*}
 By Theorems 0.2 and 0.3 of \cite{NTV}, the five together are equivalent to $\sup_\sigma\|T_\sigma\|_{L^2(w^{-1})\to L^2(v)}<\infty$ for the Haar multipliers $T_\sigma f=\sum_I\sigma_I(f,h_I)h_I$, $\sigma_I=\pm1$; (T0-1) and (T0-2) characterize the boundedness $L^2(w^{-1})\to L^2(v)$ of the positive operator $T_0f=\sum_I|I|^{-1}\langle f\rangle_I\chi_I\alpha_I$.
 \begin{problem*}
-For each of the five conditions, find weights $v,w$ satisfying the other four but not this one (or prove that it follows from the other four).
+Are the five conditions independent, that is, is there for each of them a pair of weights $v,w$ that satisfies the other four but not this one?
 \end{problem*}
 \noindent\emph{Interpretation note.} \S1 of the arXiv version displays only (1.1)--(1.3); reading ``the 5 conditions'' as (1.1)--(1.3) together with (T0-1), (T0-2) is the natural reading (it matches the five-condition characterization of Theorems 0.2--0.3), but it is an interpretation.
+
+\noindent\emph{The published version} (\S5, p.~926) repeats the question: ``We do not know whether these five conditions are independent. We strongly believe they are.'' There the operators are
+$\sum_I\sigma_Ia_I(f,h_I)h_I$ with a fixed sequence $a_I>0$, and the five conditions contain the numbers $a_I$: (1.1) is $a_I^2\langle v\rangle_I\langle w\rangle_I\le C$, the terms of the sums in (1.2) and (1.3) have the additional factor $a_I^2$, and
+$\alpha_I$ has the additional factor $a_I$. The problem above is the case $a_I=1$. For $0<\inf a_I\le\sup a_I<\infty$ the five conditions are equivalent to those for $a_I=1$, because the left sides are monotone in every $a_I$.
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
 \item \emph{Known non-implications.} Nazarov's counterexample to Sarason's problem \cite{N96} shows that (1.1) implies neither (1.2) nor (1.3) (as stated in \cite{NTV}, \S1 and \S10).
 \item \emph{One-weight case.} If $v=w^{-1}$, then (1.1) is the Muckenhoupt $A_2$ condition and implies (1.2) and (1.3) (nontrivially; see \cite{FKP} or \cite{Bu}, as cited in \cite{NTV}, \S1).
-\item \emph{Later literature.} No later work on the independence question was found (all 273 citing works of \cite{NTV} recorded in a bibliographic citation index were scanned in the openness check). The remaining non-implications are open.
-\item \emph{Most recent confirmation of openness:} \cite{NTV} itself (1999): ``This is most probably so, but the proof should be quite involved.''
-\item \emph{Unverified heuristic from the project's openness check} (not literature, not checked in detail): $v=w=\log(e+|x|)$ may satisfy (1.2), (1.3), (T0-1) and (T0-2), while $\langle v\rangle_J\langle w\rangle_J\approx\log^2|J|\to\infty$; this would show that (1.1) is not implied by the other four.
+\item \emph{Later literature.} No later work on the independence question was found (all 273 citing works of \cite{NTV} recorded in a bibliographic citation index were scanned in the openness check). So before the work described in the section \emph{Our progress} only the first item of this list was known about general pairs of weights.
+\item \emph{Most recent confirmation of openness:} the published version of \cite{NTV} (1999), p.~926: ``We do not know whether these five conditions are independent. We strongly believe they are.''
+\item \emph{A heuristic from the project's openness check} (not literature): $v=w=\log(e+|x|)$ may satisfy (1.2), (1.3), (T0-1) and (T0-2), while $\langle v\rangle_J\langle w\rangle_J\approx\log^2|J|\to\infty$; this would show that (1.1) is not implied by the other four. A dyadic version of this example is proved in the section \emph{Our progress}.
 \end{itemize}
 
 \section{Our progress}
 verified (passed hostile audit and blind reconstruction)
 
 \begin{quote}
-\textbf{Answer: no.} (Theorem A) If (1.1) holds with constant $Q$ and (T0-1) holds with constant $T$, then (1.2) holds with constant
+\textbf{Answer for coefficients $\pm1$: no.} (Theorem A) If (1.1) holds with constant $Q$ and (T0-1) holds with constant $T$, then (1.2) holds with constant
 $\frac{16}{3}Q+3T$. Symmetrically, (1.1) with constant $Q$ and (T0-2) with constant $T'$ imply (1.3) with constant $\frac{16}{3}Q+3T'$.
 The answer is the same whether the sums run over $I\subseteq J$ or over $I\subsetneq J$, and if (T0-1), (T0-2) are replaced by the
 boundedness of $T_0$. Hence the five conditions are equivalent to the three conditions (1.1), (T0-1), (T0-2), and these three are
@@ -85,16 +90,30 @@ remain undecided.
 
 \noindent\emph{Open} (problem (N3) of the record): does (T0-1) follow from the other four conditions? By Theorem A this is the same
 as asking whether (1.1), (1.2) and (T0-2) imply (T0-1); by the symmetry $v\leftrightarrow w$ the question for (T0-2) is equivalent.
+
+\noindent\emph{Arbitrary coefficients} (the setting of the published version, see Section~1). Here the answer depends on the sequence $(a_I)$. If $0<\inf a_I\le\sup a_I<\infty$, then Theorem~A holds with other constants, and the five conditions are not independent. But there is a bounded
+sequence $a_I>0$ for which they are independent: for each of the five conditions there are weights $v$, $w$ that satisfy the other four but not this one.
+
+\noindent\emph{The sequence.} Let $I_k=[0,2^{-k})$, $k\ge0$, and let $v_1$, $w_1$ be constant on each $I_k\setminus I_{k+1}$, with $\int_{I_k}v_1=e^{-\sqrt k}$ and $\int_{I_k}w_1=\frac1{k+1}$. For the dyadic $I\subseteq[0,1)$ put $a_{I+1}=\langle w_1\rangle_I^{-1/2}$, $a_{I_k+2}=2^{-k}e^{\sqrt k/2}$, and
+$a_{I+2}=(\langle v_1\rangle_I\langle w_1\rangle_I)^{-1/2}$ if $I$ is not one of the $I_k$. For all other $I$ let $a_I=1$. The weights below are $1$ where nothing else is said; their averages over all unit intervals are $1$, so the intervals $I$ with $|I|>1$ do not contribute to (1.2), (1.3), (T0-1), (T0-2).
+
+\noindent\emph{The weights.} (1.1) fails alone for $v=w=\frac12W$ on $[0,1)$. (1.2) fails alone for $v=1$ and $w(x)=w_1(x-1)$ on $[1,2)$: the left sides of (1.3), (T0-1), (T0-2) are $0$, but for $J=[1,2)$ the left side of (1.2) is $4\sum_kk^2(k+1)^{-1}(k+2)^{-2}=\infty$. (T0-1) fails alone for
+$v(x)=v_1(x-2)$, $w(x)=w_1(x-2)$ on $[2,3)$. Indeed, (1.1) holds by the choice of $a_I$, and only the intervals $I_k+2$ contribute to the other conditions. Let $J=I_m+2$ and $S_m=\sum_{k\ge m}e^{-\sqrt k/2}$; then $S_m\le13\sqrt{m+1}\,e^{-\sqrt m/2}$. The left sides of (1.2), (1.3), (T0-2), multiplied by $|J|$, are at most $4\sum_{k\ge m}(k+1)^{-2}\le8\int_Jw$,
+$\frac4{m+1}e^{-\sqrt m/2}S_m\le52\int_Jv$ and $\frac{16}{m+1}S_m^2\le2704\int_Jv$. But for $m\ge1$ the sum in (T0-1) is at least $c\sum_{k=m}^je^{\sqrt k/2}/(k+1)$ on $(I_j\setminus I_{j+1})+2$, $j\ge m$. The parts $2m\le j<4m$ of the integral give together at least $c'm^{-1/2}$, while $\int_Jw=\frac1{m+1}$; so the
+constant is at least $c'\sqrt m$. For (1.3) and (T0-2) exchange $v$ and $w$.
 \end{quote}
 Mechanism: Theorem A uses an explicit Bellman function of three variables, $B(a,b,K)=ab^2-\frac12bK+K^2/(4a)$, evaluated at
 $a=\langle v\rangle_J$, $b=\langle w\rangle_J$ and the potential
 $K_J=|J|^{-1}\sum_{I\subseteq J}|\langle v\rangle_{I_-}-\langle v\rangle_{I_+}|\,|\langle w\rangle_{I_-}-\langle w\rangle_{I_+}|\,|I|$
 of \cite{NTV}. Its one-step inequality is an exact identity with a nonnegative remainder, and summing it along the dyadic tree gives
-the bound. The independence examples are explicit weights (the dyadic logarithm above and ``spine'' blocks) glued along the line.
+the bound. The independence examples are explicit weights (the dyadic logarithm above and ``spine'' blocks) glued along the line. The complete proofs are in the paper.
+
+\smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
 
 Audit record: \texttt{targets/five-conditions/AUDIT.md}. Paper: Curated by Paata Ivanisvili, \emph{The five conditions of Nazarov,
-Treil and Volberg for two-weight Haar multipliers are not independent} (\texttt{paper/five-conditions/main.pdf}, 15~pp.; paper final, passed
-two independent paper audits).
+Treil and Volberg for two-weight Haar multipliers with coefficients $\pm1$ are not independent} (\texttt{paper/five-conditions/main.pdf}, 17~pp.; paper final, passed
+two independent paper audits; Section~8, on arbitrary coefficients, was added on 22~December 2026, after these audits).
 
 \begin{thebibliography}{99}
 \bibitem{NTV} F.~Nazarov, S.~Treil and A.~Volberg, \emph{Bellman functions and two weight inequalities for Haar multipliers}, J. Amer.\ Math.\ Soc.\ \textbf{12} (1999), no.~4, 909--928; DOI 10.1090/S0894-0347-99-00310-0; arXiv:math/9711209.

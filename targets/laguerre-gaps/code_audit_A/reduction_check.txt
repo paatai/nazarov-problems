@@ -1,0 +1,3 @@
+(3.1): exact for 300 random (J,k,a)
+(3.2): exact as an identity of polynomials for 1<=n<=m<=9
+norm of f -> f(a) on span{L_j : j in S}: norm^2 <= |S| for 400 random (S,a), equality exactly for S={0..n-1} (57 cases); largest norm^2/|S| otherwise 0.9957

@@ -1,0 +1,28 @@
+# Curated by Paata Ivanisvili
+d=3 rule: 8.9e-17 2.6e-05
+d=3, 6000 bodies: largest quotient (left side)/(bound) for width, diameter, mean width, R
+  g,b  0.9016 0.8934 0.7989 0.8866
+  g,i  0.7589 0.7291 0.6582 0.7251
+  b,i  0.9827 0.9727 0.8781 0.9673
+  i,o  0.9882 0.9735 0.9807 0.9914
+  g,o  0.9359 0.8109   --   0.9932
+  b,o  0.8771   --     --     --  
+  s,g  0.7609   --     --     --  
+  s,b  0.6634   --     --     --  
+  s,i  0.9306   --   0.9774   --  
+  s,o  0.5668   --     --     --  
+  Theorem 5(a): largest (left - right)/diam = 7.74e-16 (must be <= 0);  Theorem 5(b): largest quotient 0.9999;  2d<b,u> - (2d-1)h_+ + h_- over the width: -0.0006 (< 0)
+d=4 rule: 2.0e-16 1.1e-03
+d=4, 2500 bodies: largest quotient (left side)/(bound) for width, diameter, mean width, R
+  g,b  0.5259 0.5206 0.4619 0.5157
+  g,i  0.6565 0.5209 0.4656 0.5169
+  b,i  0.7163 0.6522 0.5821 0.6462
+  i,o  0.9907 0.9117 0.9803 0.9955
+  g,o  0.9212 0.7742 0.9857 0.9793
+  b,o  0.8784   --     --     --  
+  s,g  0.7820   --     --     --  
+  s,b  0.7068   --     --     --  
+  s,i  0.9020   --   0.9787   --  
+  s,o  0.5818   --     --     --  
+  Theorem 5(a): largest (left - right)/diam = -2.53e-12 (must be <= 0);  Theorem 5(b): largest quotient 0.9998;  2d<b,u> - (2d-1)h_+ + h_- over the width: -0.0022 (< 0)
+finished

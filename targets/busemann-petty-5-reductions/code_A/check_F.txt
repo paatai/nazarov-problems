@@ -1,0 +1,7 @@
+ellipsoid                              int_K h_PiT = 1.00000   |K| = 4.09862
+cube                                   int_K h_PiT = 0.96534   |K| = 8.04814
+octahedron                             int_K h_PiT = 0.95895   |K| = 1.33822
+K_0 of Theorem C                       int_K h_PiT = 0.99060   |K| = 15.10214
+l_4 ball                               int_K h_PiT = 0.98960   |K| = 6.48199
+random polytope, 9 pairs of facets     int_K h_PiT = 0.96536   |K| = 2.09512
+cylinder                               int_K h_PiT = 0.96717   |K| = 6.24250

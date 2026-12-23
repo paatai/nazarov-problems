@@ -1,0 +1,22 @@
+start (-1-1j)
+n=   8 M_n=0.82 max_{m<=n}M_m=1.93 max_k A=-0.85 (running max 1.04 at n=3, k=2, x_k=1.0000-1.0000i)
+n=  16 M_n=0.94 max_{m<=n}M_m=2.57 max_k A=-1.39 (running max 1.04 at n=3, k=2, x_k=1.0000-1.0000i)
+n=  32 M_n=1.14 max_{m<=n}M_m=3.17 max_k A=-1.86 (running max 1.04 at n=27, k=23, x_k=1.0000-0.3255i)
+n=  64 M_n=1.43 max_{m<=n}M_m=3.42 max_k A=-1.71 (running max 1.04 at n=27, k=23, x_k=1.0000-0.3255i)
+n= 128 M_n=2.09 max_{m<=n}M_m=3.67 max_k A=-1.11 (running max 1.20 at n=105, k=90, x_k=0.9320+1.0000i)
+n= 256 M_n=3.09 max_{m<=n}M_m=3.90 max_k A=0.33 (running max 1.20 at n=105, k=90, x_k=0.9320+1.0000i)
+n= 512 M_n=3.60 max_{m<=n}M_m=4.43 max_k A=0.71 (running max 1.33 at n=379, k=372, x_k=-1.0000-0.6432i)
+n=1000 M_n=3.57 max_{m<=n}M_m=4.76 max_k A=-0.16 (running max 1.33 at n=379, k=372, x_k=-1.0000-0.6432i)
+start (0.009111108293288872-1j)
+n=   8 M_n=0.83 max_{m<=n}M_m=1.83 max_k A=-0.84 (running max 0.81 at n=1, k=0, x_k=0.0091-1.0000i)
+n=  16 M_n=0.94 max_{m<=n}M_m=2.56 max_k A=-1.39 (running max 0.85 at n=11, k=10, x_k=-1.0000+0.6663i)
+n=  32 M_n=1.14 max_{m<=n}M_m=3.19 max_k A=-1.88 (running max 1.00 at n=27, k=23, x_k=-0.3207-1.0000i)
+n=  64 M_n=1.42 max_{m<=n}M_m=3.39 max_k A=-1.69 (running max 1.19 at n=57, k=24, x_k=-0.3273+1.0000i)
+n= 128 M_n=2.07 max_{m<=n}M_m=3.48 max_k A=-1.08 (running max 1.19 at n=57, k=24, x_k=-0.3273+1.0000i)
+n= 256 M_n=3.04 max_{m<=n}M_m=3.96 max_k A=-0.09 (running max 1.19 at n=57, k=24, x_k=-0.3273+1.0000i)
+n= 512 M_n=3.74 max_{m<=n}M_m=4.61 max_k A=0.79 (running max 1.19 at n=57, k=24, x_k=-0.3273+1.0000i)
+n=1000 M_n=4.08 max_{m<=n}M_m=4.82 max_k A=0.78 (running max 1.23 at n=994, k=985, x_k=1.0000+0.8322i)
+
+real	0m1.647s
+user	0m0.524s
+sys	0m0.008s

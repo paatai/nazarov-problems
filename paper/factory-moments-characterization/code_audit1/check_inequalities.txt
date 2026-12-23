@@ -1,0 +1,18 @@
+(2.1) lower                                                violations 0 
+(2.1) upper                                                violations 0 
+(2.1) |p-y|<=sigma                                         violations 0 
+(a) |y-p|<=(2s+s^2)Delta                                   violations 0 
+(b) sigma<=3A n^-1/2                                       violations 0 
+(c) |y-p|<=0.27 v                                          violations 0 tested 203805
+(c) |sqrt v - sqrt v|<=sigma                               violations 0 
+(2.2) sigma^2<=D                                           violations 0 
+(2.2) D<=(p-y)^2/v(y)                                      violations 0 
+L2.1(a) K(t)<=9 t D                                        violations 0 max ratio K/(tD) 2.952
+L2.1(a) D>=t l^2 v/(2e)                                    violations 0 
+L2.1(b) |z-p|<=3|h|                                        violations 0 
+L2.1(b) z in [0,1]                                         violations 0 
+L2.2 s^N<=e^64                                             violations 0 
+L2.2 ||z|/s-p|<=3rho                                       violations 0 max N log s 8.00
+L3.4 L<=36D                                                violations 0 max L/D 5.16
+L7.1(b) 1-3p/4<=sqrt(1-p)                                  violations 0 
+sum_{k>=1}(4+k)^-2 = 0.22132295573711525

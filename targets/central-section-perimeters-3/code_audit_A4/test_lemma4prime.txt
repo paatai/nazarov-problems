@@ -1,0 +1,4 @@
+(i) derivative formulas along the line (first: lam(1-cos e)-L sin e J1; second: lam sin^2 e/L + d_z L sin e J2, d = outward direction): largest error 3.7e-06
+   gain by small admissible moves 3.05e-02;    other interior vertex: i=1 of 3, V=(0.5545,0.9219), P=(0.2575,0.8667), P on next edge: True, lam*cos a*tan((a+b)/2)=0.0034, tan a sin(a+b)=0.0006, flat 3.4e-03, message: Optimization terminated successfully
+   gain by small admissible moves 3.21e-02;    other interior vertex: i=3 of 3, V=(0.5862,0.9273), P=(0.2575,0.8667), P on next edge: False, lam*cos a*tan((a+b)/2)=2.4032, tan a sin(a+b)=0.1691, flat 9.9e-01, message: Optimization terminated successfully
+(ii) converged runs: 2258 ; interior vertices of type (E): 6 ; other interior vertices at which small moves increase the value (not a local maximum): 2 ; other interior vertices without such a move: 0

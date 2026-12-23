@@ -1,0 +1,32 @@
+# Curated by Paata Ivanisvili
+lambda [1.010000, 1.010600]: end of the covering - (1+m_0) = 7.81e-17 (Ntop - (1+m_0) = 7.81e-17); margin of the certificate 4.373e-5 
+lambda [1.010600, 1.011500]: end of the covering - (1+m_0) = -6.77e-17 (Ntop - (1+m_0) = -6.77e-17); margin of the certificate 4.747e-5 <-- negative; covering complete because margin > 6.8e-17: True
+lambda [1.011500, 1.012850]: end of the covering - (1+m_0) = -5.64e-17 (Ntop - (1+m_0) = -5.64e-17); margin of the certificate 5.295e-5 <-- negative; covering complete because margin > 5.6e-17: True
+lambda [1.012850, 1.014875]: end of the covering - (1+m_0) = -4.34e-17 (Ntop - (1+m_0) = -4.34e-17); margin of the certificate 6.123e-5 <-- negative; covering complete because margin > 4.3e-17: True
+lambda [1.014875, 1.017912]: end of the covering - (1+m_0) = 2.86e-17 (Ntop - (1+m_0) = 2.86e-17); margin of the certificate 7.362e-5 
+lambda [1.017912, 1.022469]: end of the covering - (1+m_0) = -2.43e-17 (Ntop - (1+m_0) = -2.43e-17); margin of the certificate 9.214e-5 <-- negative; covering complete because margin > 2.4e-17: True
+lambda [1.022469, 1.029303]: end of the covering - (1+m_0) = -2.78e-17 (Ntop - (1+m_0) = -2.78e-17); margin of the certificate 0.0001198 <-- negative; covering complete because margin > 2.8e-17: True
+lambda [1.029303, 1.039555]: end of the covering - (1+m_0) = -1.39e-17 (Ntop - (1+m_0) = -1.39e-17); margin of the certificate 0.0001609 <-- negative; covering complete because margin > 1.4e-17: True
+lambda [1.039555, 1.054932]: end of the covering - (1+m_0) = -2.08e-17 (Ntop - (1+m_0) = -2.08e-17); margin of the certificate 0.0002217 <-- negative; covering complete because margin > 2.1e-17: True
+lambda [1.054932, 1.077998]: end of the covering - (1+m_0) = 1.04e-16 (Ntop - (1+m_0) = 1.04e-16); margin of the certificate 0.000311 
+lambda [1.077998, 1.112597]: end of the covering - (1+m_0) = 5.55e-17 (Ntop - (1+m_0) = 5.55e-17); margin of the certificate 0.000443 
+lambda [1.112597, 1.162597]: end of the covering - (1+m_0) = -8.33e-17 (Ntop - (1+m_0) = -8.33e-17); margin of the certificate 0.000625 <-- negative; covering complete because margin > 8.3e-17: True
+lambda [1.162597, 1.212597]: end of the covering - (1+m_0) = -2.78e-17 (Ntop - (1+m_0) = -2.78e-17); margin of the certificate 0.0007943 <-- negative; covering complete because margin > 2.8e-17: True
+lambda [1.212597, 1.262597]: end of the covering - (1+m_0) = 5.55e-17 (Ntop - (1+m_0) = 5.55e-17); margin of the certificate 0.0009542 
+lambda [1.262597, 1.312597]: end of the covering - (1+m_0) = -9.71e-17 (Ntop - (1+m_0) = -9.71e-17); margin of the certificate 0.001104 <-- negative; covering complete because margin > 9.7e-17: True
+lambda [1.312597, 1.362597]: end of the covering - (1+m_0) = 5.55e-17 (Ntop - (1+m_0) = 5.55e-17); margin of the certificate 0.001243 
+lambda [1.362597, 1.412597]: end of the covering - (1+m_0) = 0.00e+00 (Ntop - (1+m_0) = 0.00e+00); margin of the certificate 0.001373 
+lambda [1.412597, 1.462597]: end of the covering - (1+m_0) = -2.78e-17 (Ntop - (1+m_0) = -2.78e-17); margin of the certificate 0.001491 <-- negative; covering complete because margin > 2.8e-17: True
+lambda [1.462597, 1.512597]: end of the covering - (1+m_0) = -1.11e-16 (Ntop - (1+m_0) = -1.11e-16); margin of the certificate 0.001599 <-- negative; covering complete because margin > 1.1e-16: True
+lambda [1.512597, 1.562597]: end of the covering - (1+m_0) = -8.33e-17 (Ntop - (1+m_0) = -8.33e-17); margin of the certificate 0.001697 <-- negative; covering complete because margin > 8.3e-17: True
+lambda [1.562597, 1.612597]: end of the covering - (1+m_0) = 8.33e-17 (Ntop - (1+m_0) = 8.33e-17); margin of the certificate 0.001782 
+lambda [1.612597, 1.662597]: end of the covering - (1+m_0) = 8.33e-17 (Ntop - (1+m_0) = 8.33e-17); margin of the certificate 0.001857 
+lambda [1.662597, 1.712597]: end of the covering - (1+m_0) = 8.33e-17 (Ntop - (1+m_0) = 8.33e-17); margin of the certificate 0.001921 
+lambda [1.712597, 1.762597]: end of the covering - (1+m_0) = 2.78e-17 (Ntop - (1+m_0) = 2.78e-17); margin of the certificate 0.001973 
+lambda [1.762597, 1.812597]: end of the covering - (1+m_0) = -8.33e-17 (Ntop - (1+m_0) = -8.33e-17); margin of the certificate 0.002003 <-- negative; covering complete because margin > 8.3e-17: True
+lambda [1.812597, 1.862597]: end of the covering - (1+m_0) = -2.78e-17 (Ntop - (1+m_0) = -2.78e-17); margin of the certificate 0.00203 <-- negative; covering complete because margin > 2.8e-17: True
+lambda [1.862597, 1.912597]: end of the covering - (1+m_0) = 2.78e-17 (Ntop - (1+m_0) = 2.78e-17); margin of the certificate 0.002036 
+lambda [1.912597, 1.962597]: end of the covering - (1+m_0) = 8.33e-17 (Ntop - (1+m_0) = 8.33e-17); margin of the certificate 0.002011 
+lambda [1.962597, 2.012597]: end of the covering - (1+m_0) = 0.00e+00 (Ntop - (1+m_0) = 0.00e+00); margin of the certificate 0.00199 
+lambda [2.012597, 2.062597]: end of the covering - (1+m_0) = -5.55e-17 (Ntop - (1+m_0) = -5.55e-17); margin of the certificate 0.00193 <-- negative; covering complete because margin > 5.6e-17: True
+lambda [2.062597, 2.112597]: end of the covering - (1+m_0) = 5.55e-17 (Ntop - (1+m_0) = 5.55e-17); margin of the certificate 0.001805 

@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+Output of verify_words.py (exact rational arithmetic)
+grid 5120 x 640, s from 2093/5000 to 8251/2000, x from 17/50 to 33/50; deleted cells: 1696 (0.0518 %)
+every cell of L is covered by closed boxes, each mapped into L by a nonempty word
+boxes with words: 28900, longest word: 17, subdivision inside a cell: at most 5 times
+every row of cells contains a cell of L; smallest number of cells of L in a row: 616 of 640
+S_NU/S_0 = 9.855471 > max(1/a,1/b) = 3.538570
+the row(s) containing s = 1 (rows [1948]) are complete: L contains {1} x [17/50, 33/50]
+a > 1/4, b > 1/4, tau(a) tau(b) = 353721/360884 = 0.980152 < 1
+ALL CHECKS PASSED

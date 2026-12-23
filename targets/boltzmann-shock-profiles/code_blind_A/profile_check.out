@@ -1,0 +1,4 @@
+d=1 Mach 1.5: steps 6000, residual 1e-06, flux variation 9e-05, max increase of H 0e+00, H: -3.687 -> -3.790
+      min rho a/j = 1.1481, max |T_xi-u(a-u)| = 5e-03, max T/(a^2/4) = 0.9335, T_+/(a^2/4) = 0.9334, min T/T_- = 1.0000, max rho/rho_+ = 0.9998
+d=1 Mach 3.0: steps 6000, residual 7e-06, flux variation 2e-04, max increase of H 0e+00, H: -7.370 -> -9.453
+      min rho a/j = 1.0371, max |T_xi-u(a-u)| = 3e-02, max T/(a^2/4) = 0.9955, T_+/(a^2/4) = 0.9949, min T/T_- = 1.0063, max rho/rho_+ = 0.9992

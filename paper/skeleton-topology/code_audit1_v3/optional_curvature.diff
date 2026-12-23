@@ -1,0 +1,74 @@
+--- a/main.tex	2026-12-22 10:20:32.989633863 +0000
++++ b/main.tex	2026-12-22 10:20:33.045634185 +0000
+@@ -150,7 +150,7 @@
+ 
+ The theorem is close to the hot spots conjecture of J.~Rauch \cite{BB99,BW99,JM20}, in particular to its version for mixed boundary conditions with a small Dirichlet part \cite{Hat25}. A strong form of this conjecture, the absence of interior critical points for the first nonconstant Neumann eigenfunctions, has been proved recently for bounded simply connected planar H\"older domains (\cite{Li26} and the references given there) and, in the case of Lipschitz domains, also in the hyperbolic plane \cite{DJYZ26}, on complete surfaces of nonpositive curvature \cite{DJY26} and, under two additional conditions, on the sphere \cite{DJYZ26}; all these are unrefereed preprints. Formally, the absence of critical points in Theorem~\ref{thm:sink} is a limit case: if $D$ is joined at the sink to a very large domain by a very thin channel, then on $D$ the first eigenfunction is close to a constant multiple of $1+\frac\mu2V$, where $\mu$ is its small eigenvalue. The idea to work with the conformal coordinate is taken from the proofs of these results. For a point sink it leads to an elementary identity: the derivative of $v$ at $0$ in the direction of the sink is $-\sum_{m\ge1}(m-\frac12)|b_m-b_{m-1}|^2$, where $b_m=s_0^m\Phi^{(m)}(0)/m!$ for $m\ge1$ and $b_0=0$ (Proposition~\ref{prop:identity}).
+ 
+-Theorem~\ref{thm:sink} needs all its hypotheses. It fails for two sinks, for general positive densities in place of the constant $2$, for large domains on the unit sphere (Proposition~\ref{prop:limits}), and for multiply connected domains (Remark~\ref{rem:holes}). It extends to simply connected domains of finite area in the hyperbolic plane and to minimal disks (Remark~\ref{rem:metrics}). For simply connected domains on the sphere there is still no critical point if the area of the domain is at most one half of the area of the sphere \cite{Iva3}.
++Theorem~\ref{thm:sink} needs all its hypotheses. It fails for two sinks, for general positive densities in place of the constant $2$, for large domains on the unit sphere (Proposition~\ref{prop:limits}), and for multiply connected domains (Remark~\ref{rem:holes}). It extends to simply connected domains of finite area in the hyperbolic plane and to minimal disks (Remark~\ref{rem:metrics}), and more generally to all metrics of nonpositive curvature on the disk (Proposition~\ref{prop:curv}). For simply connected domains on the sphere there is still no critical point if the area of the domain is at most one half of the area of the sphere \cite{Iva3}.
+ 
+ \subsection{The restriction, and what is not excluded}
+ If the bulb of a loop saddle contains no zero of $f$, then the restriction of $U$ to the bulb solves the problem of Theorem~\ref{thm:sink}. This leads to our main result on the skeleton.
+@@ -291,7 +291,7 @@
+ The partition into basins is \cite[Theorem~1.2]{NSV07}. That vertices of large degree should occur was suggested in \cite[\S12.3]{NSV07}, where the authors expect that a lower bound for the tail of the number of basins meeting at a local maximum ``can be extracted from the analysis of perturbations of the polynomial $z^n-1$''; our wheel is such a perturbation. Loops of $K$ and double edges of its dual graph occur with positive probability by \cite[Theorem~B]{Iva1}. That a vertex of degree one forces a loop saddle was observed in \cite[Remark~12.3]{Iva1}. The skeleton is the analogue in the plane of what is called the Weinstein skeleton of the complement of the zeros of a holomorphic section in symplectic geometry \cite{Tyu23}. As far as we can tell, Theorem~\ref{thm:sink} and the remaining results of this paper are new.
+ 
+ \subsection{Organisation}
+-Section~\ref{sec:sink} contains the proof of Theorem~\ref{thm:sink}, its classical form and the examples that show its limits; it does not depend on the rest of the paper. Section~\ref{sec:prelim} collects facts on the gradient flow and defines the almost sure set $\cP_1$. Theorems~\ref{thm:structure} and~\ref{thm:degree} are proved in Section~\ref{sec:structure}, and Theorem~\ref{thm:isthmus} in Section~\ref{sec:isthmus}. Section~\ref{sec:config} discusses configurations and completes the proof of Theorem~\ref{thm:degree}. Theorem~\ref{thm:soft} is proved in Section~\ref{sec:soft} and Theorem~\ref{thm:families} in Section~\ref{sec:families}. Section~\ref{sec:loops} concerns loop counts and contains the computer-assisted proof of Theorem~\ref{thm:theta}. In Section~\ref{sec:subgraphs} we prove Theorem~\ref{thm:sub}. Section~\ref{sec:numerics} contains numerical evidence and Section~\ref{sec:open} open problems.
++Section~\ref{sec:sink} contains the proof of Theorem~\ref{thm:sink}, its classical form, the examples that show its limits and the extension to metrics of nonpositive curvature; it does not depend on the rest of the paper. Section~\ref{sec:prelim} collects facts on the gradient flow and defines the almost sure set $\cP_1$. Theorems~\ref{thm:structure} and~\ref{thm:degree} are proved in Section~\ref{sec:structure}, and Theorem~\ref{thm:isthmus} in Section~\ref{sec:isthmus}. Section~\ref{sec:config} discusses configurations and completes the proof of Theorem~\ref{thm:degree}. Theorem~\ref{thm:soft} is proved in Section~\ref{sec:soft} and Theorem~\ref{thm:families} in Section~\ref{sec:families}. Section~\ref{sec:loops} concerns loop counts and contains the computer-assisted proof of Theorem~\ref{thm:theta}. In Section~\ref{sec:subgraphs} we prove Theorem~\ref{thm:sub}. Section~\ref{sec:numerics} contains numerical evidence and Section~\ref{sec:open} open problems.
+ 
+ \section{The Neumann problem with one sink}\label{sec:sink}
+ 
+@@ -485,6 +485,44 @@
+ The first term is at most $3\epsilon^2(1+\frac1{2\epsilon})$. The second one tends to $0$ as $r\to1$, because $c_m\to0$ and $(1-r)^2\sum_mmr^{2m-2}\le1$. So the quotient above is as close to $\frac12$ as we like if first $\beta$ is chosen close to $1$ and then $r$ close to $1$.
+ \end{remark}
+ 
++\subsection{Metrics of nonpositive curvature}\label{sec:curvature}
++Theorem~\ref{thm:sink}(b) remains true for all metrics of nonpositive curvature on the disk. For the first nonconstant Neumann eigenfunctions the corresponding theorem is in the unrefereed preprint \cite{DJY26}; for a point sink there is a short direct proof. It does not use Taylor coefficients, and for $p=|\Phi'|^2$ it is a second proof of Theorem~\ref{thm:sink}(b).
++
++\begin{proposition}\label{prop:curv}
++Let $p\ge0$ be a function on $\DD$ with $0<\int_\DD p\,dA<\infty$ such that $|\zeta-s_0|^4p(\zeta)$ is subharmonic in $\DD$. This holds if $\log p$ is subharmonic, that is, for smooth positive $p$, if the metric $p\,|d\zeta|^2$ has nonpositive curvature. Let $v$ be the solution of \eqref{eq:weak} with $p$ in place of $|\Phi'|^2$ and $\int_\DD p\,dA$ in place of $|D|$. Then $v$ is strictly decreasing along every geodesic of $\DD$ that ends at $s_0$, and $|\nabla v(\zeta)|\ge\frac12(1-|\zeta|^2)p(\zeta)$ for all $\zeta\in\DD$.
++\end{proposition}
++
++\begin{proof}
++If $\log p$ is subharmonic, then so are $4\log|\zeta-s_0|+\log p$ and its exponential. Subharmonic functions are locally bounded above, so $p$ is locally bounded. Hence the solution $v$, which is given by \eqref{eq:v} as before, is of class $C^1$ in $\DD$, and \eqref{eq:grad0} holds with $p$ in place of $|\Phi'|^2$.
++
++\emph{Reduction.} Let $\mathbb H=\{\omega=x+iy:x>0\}$. In the coordinate $\omega=(s_0+\zeta)/(s_0-\zeta)\in\mathbb H$, for which the sink is at infinity, the metric is $q\,|d\omega|^2$ with $q=\frac14|\zeta-s_0|^4p$. So $q$ is subharmonic in $\mathbb H$ and $\int_{\mathbb H}q\,dA=\int_\DD p\,dA<\infty$. If $T$ is an automorphism of $\DD$, then $v\circ T$ is the solution for the density $(p\circ T)|T'|^2$ and the point $T^{-1}(s_0)$; the corresponding density on $\mathbb H$ is $a^2q(a\omega+ib)$ with some $a>0$ and $b\in\R$, which is subharmonic as well. So, as in the proof of Theorem~\ref{thm:sink}(b), it suffices to show that $-\frac d{dt}v(ts_0)|_{t=0}>\frac12p(0)$, and we may assume that $s_0=1$. The point $\zeta=0$ corresponds to $\omega=1$, and $p(0)=4q(1)$. Put $g(\omega)=\log\bigl|\frac{\omega+1}{\omega-1}\bigr|$. For $w=\frac{\omega-1}{\omega+1}$ we have $\frac1w+w-2=\frac2{\omega-1}-\frac2{\omega+1}$, so \eqref{eq:grad0} gives
++\[
++-\frac d{dt}v(t)\Big|_{t=0}=\frac1\pi\int_\DD\Re\Bigl(2-\frac1w-\bar w\Bigr)p(w)\,dA(w)=\frac1\pi\int_{\mathbb H}2\,\partial_xg\;q\,dA .
++\]
++Thus we have to prove that
++\begin{equation}\label{eq:curvclaim}
++\int_{\mathbb H}2\,\partial_xg\;q\,dA>2\pi q(1).
++\end{equation}
++
++\emph{Proof of \eqref{eq:curvclaim}.} The function $g$ is positive and, off the point $1$, harmonic in $\mathbb H$, so $\Delta(xg)=2\,\partial_xg$ off $1$. Since $|\omega+1|^2-|\omega-1|^2=4x$, we have $0<g\le2x|\omega-1|^{-2}$; moreover $|\nabla g|=2|\omega^2-1|^{-1}$ and $|\omega+1|\ge\max(1,|\omega|)$. Hence there is an absolute constant $C$ such that
++\begin{equation}\label{eq:curvbounds}
++xg\le C\min(x^2,1),\qquad|\nabla(xg)|\le C\min\bigl(x,|\omega|^{-1}\bigr)\qquad\text{for }|\omega-1|\ge\tfrac12 .
++\end{equation}
++Let $0<\eps<\frac18$ and $R>4$, and let $\chi_1,\chi_2:[0,\infty)\to[0,1]$ be smooth with $\chi_1=0$ on $[0,1]$, $\chi_1=1$ on $[2,\infty)$ and $\chi_2=1-\chi_1$. Put $\eta=\chi_1(x/\eps)\chi_2(|\omega|/R)\,xg$. This function is nonnegative, has compact support in $\mathbb H$ and is smooth off $1$, and near $1$ it is equal to $xg$. By \eqref{eq:curvbounds}, off the point $1$
++\begin{equation}\label{eq:curveta}
++\bigl|\Delta\eta-2\chi_1(x/\eps)\chi_2(|\omega|/R)\,\partial_xg\bigr|\le C\bigl(\mathbf 1_{\{x\le2\eps\}}+R^{-2}\bigr).
++\end{equation}
++Let $k$ be a smooth radial probability density with support in the unit disk, and for small $\tau>0$ let $q_\tau$ be the convolution of $q$ with $\tau^{-2}k(\cdot/\tau)$. In a neighbourhood of the support of $\eta$ the function $q_\tau$ is smooth and subharmonic, and $q_\tau$ decreases to $q$ as $\tau\to0$. Let $\theta\in C_c^\infty(\mathbb H)$ with $0\le\theta<xg$, and let $\eps$ be so small and $R$ so large that $\theta\le\eta$. Since $\eta(\omega)=-\log|\omega-1|+O(1)$ near $1$, Green's formula gives
++\[
++\int\Delta\eta\;q_\tau\,dA-2\pi q_\tau(1)=\int\eta\,\Delta q_\tau\,dA\ge\int\theta\,\Delta q_\tau\,dA=\int\Delta\theta\;q_\tau\,dA ,
++\]
++where $\Delta\eta$ is the Laplacian off $1$, an integrable function. We let first $\tau\to0$ and then $\eps\to0$ and $R\to\infty$. By \eqref{eq:curveta}, and because $q$ is integrable, $q$ is bounded near $1$ and $|\partial_xg|\le2|\omega-1|^{-1}$, we obtain
++\[
++\int_{\mathbb H}2\,\partial_xg\;q\,dA-2\pi q(1)\ge\int_{\mathbb H}\Delta\theta\;q\,dA\ge0 .
++\]
++If the left-hand side were zero, then $\int\Delta\theta\,q\,dA=0$ for all these functions $\theta$, and $q$ would be harmonic. A nonnegative harmonic function on $\mathbb H$ is the sum of $cx$ with $c\ge0$ and of the Poisson integral of a positive measure on the boundary; since the integral of the Poisson kernel $\frac1\pi\frac x{x^2+y^2}$ over every vertical line is $1$, such a function is not integrable over $\mathbb H$ unless it vanishes. This contradicts $\int_\DD p\,dA>0$.
++\end{proof}
++
+ \section{Preliminaries}\label{sec:prelim}
+ 
+ \subsection{The potential and its gradient curves}\label{sec:potential}
+@@ -1468,7 +1506,7 @@
+ \begin{itemize}
+ \item[(1)] \emph{Which configurations occur?} By Theorem~\ref{thm:degree} an admissible configuration that occurs with positive probability has no vertex of degree one. Does every admissible configuration without a vertex of degree one occur with positive probability? We know no counterexample. By Theorem~\ref{thm:soft} it would suffice to realise the configuration in a structurally stable way by some entire function, but we do not know a general construction. A simple open case is the configuration in Figure~\ref{fig:configs}(d), which has a cut edge; by Lemma~\ref{lem:cut} this edge would correspond to an isthmus of $K$. Remark~\ref{rem:onezero} gives a bulb with exactly one zero, and by Theorem~\ref{thm:degree} the part of $K$ in such a bulb is a cycle around the zero and a path from it to the saddle; but we do not control the boundary of the basin that surrounds it. Theorem~\ref{thm:sub} does not help here, because in its proof the vertices have a large degree in $K$ and the bounded faces contain many zeros. Nor does it apply to finite induced subgraphs of $K$, that is, to finite sets of vertices with all edges of $K$ between them; we do not know whether there is a restriction for these.
+ \item[(2)] \emph{Frequencies.} What are the expected numbers per unit area of loop saddles, of vertices of degree two and of thetas? The proofs in this paper give positive lower bounds, which are extremely small.
+-\item[(3)] \emph{Other surfaces.} Theorem~\ref{thm:sink} holds for the flat and for the hyperbolic metric, and it fails for large domains on the sphere. For which metrics on the disk does it hold? Is nonpositive curvature sufficient? For the first nonconstant Neumann eigenfunctions the corresponding statement is proved in the unrefereed preprint \cite{DJY26}.
++\item[(3)] \emph{Other surfaces.} Theorem~\ref{thm:sink}(b) holds for all metrics of nonpositive curvature on the disk (Proposition~\ref{prop:curv}), and it fails for large domains on the sphere. For which metrics on the disk does it hold?
+ \item[(4)] \emph{The sphere.} \cite[Question~12.6]{NSV07} asks for a description of all skeletons that occur with positive probability for the gradient flow on the Riemann sphere of $V(z)=\sum_i\log|z-a_i|-\frac N2\log(1+|z|^2)$, where $a_1,\dots,a_N$ are independent and uniformly distributed on the sphere. There is an analogue of Theorem~\ref{thm:degree} for this finite model \cite{Iva3}. Although Theorem~\ref{thm:sink} fails for large domains on the sphere, its last statement remains true for the problem $\Delta V=-2$ on simply connected domains of area at most $2\pi$ on the unit sphere, and this suffices: for $N\ge2$ the basins have area $4\pi/N\le2\pi$, and a bulb without points $a_i$ is contained in the closure of one basin. So for every configuration of $N\ge2$ points without degenerate critical points and without saddle connections every vertex of the skeleton has degree at least two; for $N=3$ there are no isthmuses either. For general $N$ no description of all skeletons is known.
+ \end{itemize}
+ 

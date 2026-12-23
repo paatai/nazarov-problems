@@ -1,0 +1,6 @@
+random w, deg 10, d=0.300: left 15.3454503065  int int e^2 b 2.1911285084  2 int(per-2pi)b 13.1543217981  defect 7.1e-15
+random w, deg 10, d=0.050: left -1.3307018677  int int e^2 b -0.0220796281  2 int(per-2pi)b -1.3086222396  defect -6.0e-15
+random w, deg 10, d=0.005: left 0.0044048842  int int e^2 b 0.0000070458  2 int(per-2pi)b 0.0043978383  defect 2.2e-16
+concentrated w, d=0.02000 (slope at the cone point 0.205), lam=0.20: left/lam^2 = -2.503741, nonlocal/lam^2 = -0.017316, perimeter term/lam^2 = -2.486425, defect -2.1e-14
+concentrated w, d=0.00500 (slope at the cone point 0.101), lam=0.10: left/lam^2 = -2.633367, nonlocal/lam^2 = -0.004556, perimeter term/lam^2 = -2.628811, defect -1.8e-13
+concentrated w, d=0.00125 (slope at the cone point 0.050), lam=0.05: left/lam^2 = -2.666358, nonlocal/lam^2 = -0.001154, perimeter term/lam^2 = -2.665204, defect 8.5e-13

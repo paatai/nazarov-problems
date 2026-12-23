@@ -1,0 +1,6 @@
+$ python3 pairs_test.py 0.04 0.01 24 38 1 1
+n=24: 96 eigenvalues, 90 in 45 pairs; splitting inside pairs: median 1.6e-06, 90% quantile 3.6e-03; distance between pairs: median 1.8e-02, min 3.8e-03; mean spacing of pairs 4.4e-02
+parameter: predicted sqrt(lam(t+dt)) = sqrt(lam) exp(-dt <f>), dt=1e-03: shift up to 2.5e-02, error median 2.3e-05, max 8.4e-03
+$ python3 pairs_test.py 0.04 0.01 40 58 0.8 1
+n=40: 124 eigenvalues, 118 in 59 pairs; splitting inside pairs: median 5.5e-08, 90% quantile 2.5e-03; distance between pairs: median 1.1e-02, min 1.1e-03; mean spacing of pairs 2.7e-02
+parameter: predicted sqrt(lam(t+dt)) = sqrt(lam) exp(-dt <f>), dt=1e-03: shift up to 4.2e-02, error median 4.2e-05, max 8.4e-03

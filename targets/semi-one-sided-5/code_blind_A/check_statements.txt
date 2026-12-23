@@ -1,0 +1,7 @@
+(a) relative error of det B[K]/det B[K-1] = cost^2: 4.1e-08
+(b) max of sum_{i<40} log cost(K+i)^2 - 2M|K|: -0.028 (must be <= 0); largest quotient 0.975
+(c) derivative, central difference against the formula: 6.3e-07
+Theorem 2: minimizer for {1..n} against (1/delta)_{<=n}: 6.9e-14; max of cost^2/D^2 - 1 and of |coefficient|/E_q - 1: 9.9e-14
+   y_n' = 2(Psi_n(y_n)-y_n): n=1 M=0.3  1.0e-12
+   y_n' = 2(Psi_n(y_n)-y_n): n=3 M=1.0  1.1e-10
+   y_n' = 2(Psi_n(y_n)-y_n): n=5 M=4.0  1.5e-11

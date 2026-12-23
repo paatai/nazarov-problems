@@ -1,0 +1,9 @@
+alpha=0.5 plateau  max ratio for 12,24,48 scales: 2.78 3.22 2.39   largest sum in (1.4): 0.029 0.029 0.029
+alpha=0.5 steps    max ratio for 12,24,48 scales: 1.60 2.40 2.42   largest sum in (1.4): 0.015 0.015 0.015
+alpha=0.5 mixed    max ratio for 12,24,48 scales: 2.62 2.52 2.57   largest sum in (1.4): 0.022 0.021 0.015
+alpha=1.0 plateau  max ratio for 12,24,48 scales: 9.26 15.55 8.49   largest sum in (1.4): 0.029 0.029 0.029
+alpha=1.0 steps    max ratio for 12,24,48 scales: 3.58 8.27 7.32   largest sum in (1.4): 0.018 0.018 0.018
+alpha=1.0 mixed    max ratio for 12,24,48 scales: 6.31 8.90 8.57   largest sum in (1.4): 0.024 0.020 0.021
+alpha=2.0 plateau  max ratio for 12,24,48 scales: 296.27 411.57 177.80   largest sum in (1.4): 0.029 0.029 0.028
+alpha=2.0 steps    max ratio for 12,24,48 scales: 16.66 168.46 105.28   largest sum in (1.4): 0.026 0.026 0.026
+alpha=2.0 mixed    max ratio for 12,24,48 scales: 70.17 152.99 185.91   largest sum in (1.4): 0.027 0.028 0.026

@@ -1,0 +1,3 @@
+dissections 147 with direct and reversed pieces 103 with l != 0 and P != 0 0 largest |P l + R conj l| 0
+values of (|P|,|R|) with l != 0, P != 0: []
+clusters 646 with l, P, R all non-zero 212 largest error 1.4210854715202004e-14

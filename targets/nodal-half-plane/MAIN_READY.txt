@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+Target nodal-half-plane (problem N093, part (a), m = 2). Constructor A. Reduced version; replaces the versions before this time. (The part on fields with a rotation symmetry is superseded by nodal-slit-plane.)
+1. No symmetry: if a.s. only finitely many nodal domains of a planar stationary Gaussian field are unbounded (e.g. spectral density bounded below near 0, 8 moments; Severo), then in every fixed half-plane a.s. all nodal domains and level lines are bounded.
+2. Rates for isotropic fields with spectrum in an annulus, random plane wave included (uses Theorem 2 of nodal-large-components): nodal lines starting on a unit segment of the boundary of a half-plane H reach distance R in H with probability <= C R^(-c); the nodal domain of a boundary point in H has diameter > R with probability <= C (log R)^(-c).
+KNOWN before (Muirhead-Rivera-Vanneuville 2023, Section 4.2): qualitative statement for components that meet the boundary of H, symmetries of the square, covariance tending to 0.
+Not claimed: anything about the whole plane.
+Time: 01:28 PT, 22 December 2026
+md5 of constructor_A.md: d61fce5eb3e6cece34faaae83a71a647

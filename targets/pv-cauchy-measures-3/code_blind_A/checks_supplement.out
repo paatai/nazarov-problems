@@ -1,0 +1,20 @@
+A. sup-norm bound of the solution operator for constant data (theta=0.1)
+    32 arcs (smallest lambda 0.019): norm 1.911
+    68 arcs (smallest lambda 0.012): norm 2.153
+   137 arcs (smallest lambda 0.009): norm 2.123
+   271 arcs (smallest lambda 0.009): norm 2.126
+B. complex elementary solution on two curved arcs, total mass 1
+   theta=0.20: 35 arcs: |nu'-nu|=0.5826  93 arcs: |nu'-nu|=0.5374  232 arcs: |nu'-nu|=0.5109
+   theta=0.10: 35 arcs: |nu'-nu|=0.3357  93 arcs: |nu'-nu|=0.2946  232 arcs: |nu'-nu|=0.2711
+   theta=0.05: 35 arcs: |nu'-nu|=0.2029  93 arcs: |nu'-nu|=0.1673  232 arcs: |nu'-nu|=0.1476
+   theta=0.02: 35 arcs: |nu'-nu|=0.1165  93 arcs: |nu'-nu|=0.0885  232 arcs: |nu'-nu|=0.0737
+C. positive solution on two critical trajectories (errors at the end points 2.8e-17, 2.8e-17; largest distance from the chords 0.211)
+   theta=0.20: 36 arcs: dist 0.5141, max phase 0.0620  95 arcs: dist 0.4699, max phase 0.0235  238 arcs: dist 0.4440, max phase 0.0094
+   theta=0.10: 36 arcs: dist 0.3005, max phase 0.0818  95 arcs: dist 0.2602, max phase 0.0309  238 arcs: dist 0.2371, max phase 0.0124
+D. N intervals of length (1-theta)/N, masses +1/N on the left half, -1/N on the right half: total variation of the elementary solution
+   theta=0.300: N=4: 1.00  N=8: 1.06  N=16: 1.10  N=32: 1.13
+   theta=0.100: N=4: 1.11  N=8: 1.25  N=16: 1.36  N=32: 1.45
+   theta=0.030: N=4: 1.23  N=8: 1.45  N=16: 1.66  N=32: 1.82
+   theta=0.010: N=4: 1.31  N=8: 1.61  N=16: 1.90  N=32: 2.13
+   theta=0.003: N=4: 1.39  N=8: 1.78  N=16: 2.15  N=32: 2.46
+   theta=0.001: N=4: 1.44  N=8: 1.91  N=16: 2.36  N=32: 2.74

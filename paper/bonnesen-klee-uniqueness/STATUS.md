@@ -1,3 +1,15 @@
+## Version 1.1, one reference updated (04:55 PT, 22 December 2026); the paper stays FINAL
+
+The companion paper `paper/bonnesen-counterexample` is final and has a new title. Only the entry [BQ] of the bibliography changed; the numbers that are cited from it (Theorems 1 and 2, Section 1.4) are the same. `main.tex` md5 `7149d44e35441fc9b539800573f48d48`, `main.pdf` md5 `b9eed533bc6773872cfd5f1a6f984bbd`, 16 pages, no warnings.
+
+## Version 1.1 (03:27 PT, 22 December 2026): the question is answered in a companion paper; the paper stays FINAL
+
+Bonnesen's question has a negative answer in every odd dimension (sheet N109; `targets/constant-sections-projections/AUDIT.md`; `paper/bonnesen-counterexample`, at that time draft 1). The abstract, a dated note in Section 1.1, Sections 1.3 to 1.5 and Sections 6 and 7 say so now. Lemma U and Lemma U$_m$ are marked as false. One reference added ([BQ]). The acknowledgment is the sentence prescribed for new versions, and the version line is printed on the first page.
+What stays right: Theorems A, B and D, Corollary C, Proposition E, Remark 6.3 and case (a) of the conditional Proposition 6.1. Case (b) of Proposition 6.1 is void.
+No theorem, proof, number or label changed. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.1".
+16 pages. `main.tex` md5 `32bca46edada5e2fe81374f9f0c687d7`, `main.pdf` md5 `12ccbcf0f34c919d8529a8ef19eaad00`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+Version 1 (revision 1), the text before: `main.tex` md5 `4131ea2519c36036bb48df451ad5ba76`, `main.pdf` md5 `68760f41230fdc450ed38a993d5412a6`; its record follows. The paper stays FINAL.
+
 # STATUS — `paper/bonnesen-klee-uniqueness/` (N109)
 
 **FINAL (version 1; 2026-12-09 08:45 PT). Version 1, revision 1 passed both paper audits: audit 1 (`AUDIT_paper_1.md`) PASS WITH FIXES → confirmation PASS; audit 2 (`AUDIT_paper_2.md`) PASS → confirmation PASS. `main.tex` md5 4131ea2519c36036bb48df451ad5ba76, `main.pdf` md5 68760f41230fdc450ed38a993d5412a6, 15 pp. History: Version 1: draft (awaiting two paper audits)**

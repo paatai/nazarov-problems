@@ -50,6 +50,11 @@ def main():
         "and `catalog/attributed/*.md`. Paper list: `data/master_list.json` (zbMATH author `nazarov.fedor-l`, arXiv, OpenAlex,",
         "archived MSU publication page). Problem IDs are `<paper id>-Q<k>`; openness verdicts are in [OPEN_STATUS.md](OPEN_STATUS.md).",
         "",
+        "The assessments and notes under each problem were mostly written when it was catalogued (December 2026) and are in general not "
+        "updated when a problem is solved; for the current status see [README.md](README.md) and [OPEN_STATUS.md](OPEN_STATUS.md).",
+        "",
+        "All assessments, checks and readings of this project were made by automated readers (Grok Bot using Grok Build), not by human referees.",
+        "",
         f"Papers listed: {len(items)}. Papers catalogued: {sum(1 for r in rows if '| catalogued |' in r or 'NOT ACCESSED' in r)}. "
         f"Problems extracted from papers: {total}. Attributed-problem files: {len(att)}.",
         "",

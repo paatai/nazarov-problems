@@ -1,0 +1,17 @@
+item 1: max of V_x (x^2+400) (claim <= -0.25), max of V_y sgn y + |y| (claim <= 0.01)
+  Y      -0.9986  0.0000
+  bend+  -0.9986  0.0000
+  bend-  -0.9986  0.0000
+  leaf   -0.9986  0.0000
+item 2: max of V_eta sgn eta on |eta|=3/4 outside int Tr (claim <= -0.1); item 3: min over pts of max-violations; axis
+  Y      th=+1.047 side -0.415 | xi<=50 violation -0.307 (<=0 ok) | xi>=50: V_xi(xi^2+400) -0.309 (<=-0.1), lateral 0.0003 (<=0.01) | axis max V_xi -3.48e-01
+  Y      th=-1.047 side -0.415 | xi<=50 violation -0.307 (<=0 ok) | xi>=50: V_xi(xi^2+400) -0.309 (<=-0.1), lateral 0.0003 (<=0.01) | axis max V_xi -3.48e-01
+  bend+  th=+0.524 side -0.734 | xi<=50 violation -0.374 (<=0 ok) | xi>=50: V_xi(xi^2+400) -0.662 (<=-0.1), lateral 0.0001 (<=0.01) | axis max V_xi -6.02e-01
+  bend-  th=-0.524 side -0.734 | xi<=50 violation -0.374 (<=0 ok) | xi>=50: V_xi(xi^2+400) -0.662 (<=-0.1), lateral 0.0001 (<=0.01) | axis max V_xi -6.02e-01
+item 4: root, max |grad V + z| for xi<=50: 0.0025 (<=0.01); axis V_xi<0: True
+        root xi>=50: V_xi(xi^2+400) max -1.000
+  total drop on outgoing edge Y: 3599.3
+  total drop on outgoing edge Y: 3599.3
+  total drop on outgoing edge bend+: 3599.3
+  total drop on outgoing edge bend-: 3599.3
+  total drop on outgoing edge root: 3598.4

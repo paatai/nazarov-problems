@@ -1,6 +1,6 @@
 # Optimal positivity volume of harmonic functions in higher dimensions (Nazarov–Polterovich–Sodin)
 
-**Status: CLAIMED SOLVED** in an unrefereed single-author preprint (Zhehui Wang, arXiv:2609.11444, September 2026). Not independently verified.
+**Status: SOLVED (preprint) for harmonic functions** (updated 2026-12-22; see sheets N084 and N227): Zhehui Wang, arXiv:2609.11444v2, 22 September 2026, unrefereed; the complete proof was read by two readers of this project. For eigenfunctions the question is open for metrics that are smooth but not real-analytic. The sections below describe the state before this check.
 
 ## Origin
 F. Nazarov, L. Polterovich, M. Sodin, *Sign and area in nodal geometry of Laplace eigenfunctions*, Amer. J. Math. 127 (2005). arXiv:math/0402412.
@@ -35,4 +35,4 @@ For harmonic polynomials of degree \(N\) the doubling index on comparable balls 
 ## Assessment
 - **Precision:** precise.
 - **Difficulty:** hard. In dimension two it rests on quasiconformal and complex-analytic tools that are unavailable for \(n\ge3\).
-- **Status:** if Wang's argument holds, the question is closed. Check the proof, or later citations, before treating it as solved.
+- **Status:** closed for harmonic functions; the proof was checked on 22 December 2026 (`catalog/recheck/deep_check_N227_A.md`, `catalog/recheck/deep_check_N227_B.md`).

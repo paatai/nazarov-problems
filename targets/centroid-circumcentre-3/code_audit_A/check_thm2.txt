@@ -1,0 +1,11 @@
+d=  2 lambda=0.7854 G(0)=2.854e-01 (claimed (pi/2-1)/d = 2.854e-01) G'(0)=4.8e-17  min of G off pi/2: 1.1e-03
+d=  3 lambda=0.6667 G(0)=1.903e-01 (claimed (pi/2-1)/d = 1.903e-01) G'(0)=2.3e-17  min of G off pi/2: 8.9e-04
+d=  4 lambda=0.5890 G(0)=1.427e-01 (claimed (pi/2-1)/d = 1.427e-01) G'(0)=9.5e-18  min of G off pi/2: 7.8e-04
+d=  7 lambda=0.4571 G(0)=8.154e-02 (claimed (pi/2-1)/d = 8.154e-02) G'(0)=1.6e-17  min of G off pi/2: 6.0e-04
+d= 15 lambda=0.3183 G(0)=3.805e-02 (claimed (pi/2-1)/d = 3.805e-02) G'(0)=8.5e-18  min of G off pi/2: 4.1e-04
+d= 40 lambda=0.1969 G(0)=1.427e-02 (claimed (pi/2-1)/d = 1.427e-02) G'(0)=5.8e-18  min of G off pi/2: 2.4e-04
+d=100 lambda=0.1250 G(0)=5.708e-03 (claimed (pi/2-1)/d = 5.708e-03) G'(0)=-3.8e-17  min of G off pi/2: 1.4e-04
+d=3: largest |s-x| 2 gamma_d/wbar found: 1.0002 (claimed < 1; quadrature error about 1e-3, see below)
+d=4: largest |s-x| 2 gamma_d/wbar found: 0.9992 (claimed < 1; quadrature error about 1e-3, see below)
+quadrature value for the segment itself (exact value 1): 0.99965
+d=3, exact formulas: 1 - (largest value found) = 5.25e-12

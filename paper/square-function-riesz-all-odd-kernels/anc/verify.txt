@@ -1,0 +1,15 @@
+Curated by Paata Ivanisvili
+Output of verify.py (exact arithmetic)
+positive kernel, s = 15, d = 60: 95 terms, K = 11: VERIFIED
+positive kernel, s = 17, d = 60: 77 terms, K = 11: VERIFIED
+positive kernel, s = 19, d = 60: 86 terms, K = 12: VERIFIED
+positive kernel, s = 21, d = 60: 95 terms, K = 13: VERIFIED
+positive kernel, s = 23, d = 60: 106 terms, K = 14: VERIFIED
+positive kernel, s = 25, d = 60: 117 terms, K = 15: VERIFIED
+positive kernel, s = 27, d = 60: 127 terms, K = 16: VERIFIED
+positive kernel, s = 31, d = 60: 152 terms, K = 18: VERIFIED
+kernel for order 14, s = 15: 95 terms, K = 11; (i) n = 0,...,12; (ii) n = 13,...,321 and xi >= 168: VERIFIED
+example, s = 15, d = 56: 26 terms, K = 8: VERIFIED
+dual certificate, (s,d) = (31,91), d-s = 60: 27 terms, K = 29, l0 = 160: VERIFIED
+dual certificate, (s,d) = (61,97), d-s = 36: 19 terms, K = 17, l0 = 280: VERIFIED
+ALL CERTIFICATES VERIFIED

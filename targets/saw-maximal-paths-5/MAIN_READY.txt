@@ -1,0 +1,4 @@
+2d772d50e5c75bb44c006a1423897fdb  constructor_A.md
+9c979db191e9ee3b9a474bb28b3ffc32  blind_statements_A.md
+5120e4b393f5360fc008d409551b9456  blind_hints_A.md
+cf72c9a19b7c979ec22ab7dfc1733fd7  code_A/room_check.py

@@ -1,0 +1,12 @@
+half         s=4 k= 8 log-ratio Lemma 9.4: [ -2.80,  9.54]  pieces=2  2^(k/2)||T||: max  2.82e+04 (other coset  2.82e+04)  sum|E|   1.2e+04  tail const    0.0348
+half         s=4 k= 9 log-ratio Lemma 9.4: [ -2.83,  9.76]  pieces=1  2^(k/2)||T||: max  3.24e+04 (other coset  3.24e+04)  sum|E|  1.36e+04  tail const      6.06
+random       s=4 k= 8 log-ratio Lemma 9.4: [ -0.62,  6.99]  pieces=1  2^(k/2)||T||: max       103 (other coset       103)  sum|E|      47.5  tail const     0.677
+random       s=4 k= 9 log-ratio Lemma 9.4: [ -0.61,  6.89]  pieces=1  2^(k/2)||T||: max      83.2 (other coset      83.2)  sum|E|      37.9  tail const     0.281
+half         s=7 k= 8 log-ratio Lemma 9.4: [ -3.41,  9.78]  pieces=2  2^(k/2)||T||: max  5.18e+04 (other coset  5.18e+04)  sum|E|  2.22e+04  tail const     0.161
+half         s=7 k= 9 log-ratio Lemma 9.4: [ -3.44, 10.25]  pieces=1  2^(k/2)||T||: max  1.09e+05 (other coset  1.09e+05)  sum|E|  4.61e+04  tail const      0.27
+random       s=7 k= 8 log-ratio Lemma 9.4: [ -3.14,  8.86]  pieces=1  2^(k/2)||T||: max  6.29e+03 (other coset  6.29e+03)  sum|E|  2.63e+03  tail const      0.89
+random       s=7 k= 9 log-ratio Lemma 9.4: [ -3.15,  9.14]  pieces=1  2^(k/2)||T||: max  9.03e+03 (other coset  9.03e+03)  sum|E|  3.73e+03  tail const     0.626
+half         s=10 k= 8 log-ratio Lemma 9.4: [ -3.64,  9.81]  pieces=2  2^(k/2)||T||: max  5.59e+04 (other coset  5.59e+04)  sum|E|   2.4e+04  tail const     0.127
+half         s=10 k= 9 log-ratio Lemma 9.4: [ -3.65, 10.31]  pieces=1  2^(k/2)||T||: max  1.27e+05 (other coset  1.27e+05)  sum|E|  5.36e+04  tail const     0.164
+random       s=10 k= 8 log-ratio Lemma 9.4: [ -3.51,  8.15]  pieces=1  2^(k/2)||T||: max  2.27e+03 (other coset  2.27e+03)  sum|E|  1.05e+03  tail const    0.0688
+random       s=10 k= 9 log-ratio Lemma 9.4: [ -3.51,  9.28]  pieces=2  2^(k/2)||T||: max  3.98e+04 (other coset  3.98e+04)  sum|E|  1.66e+04  tail const      1.73

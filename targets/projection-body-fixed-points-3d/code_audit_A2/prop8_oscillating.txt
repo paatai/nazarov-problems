@@ -1,0 +1,16 @@
+single degree
+  k =   4: eta = 0.11069, S_N density between 0.000 and 1.830, |grad h| = 0.5882, r = 0.1852
+  k =   8: eta = 0.02847, S_N density between 0.000 and 1.825, |grad h| = 0.2088, r = 0.0972
+  k =  16: eta = 0.00738, S_N density between 0.000 and 1.818, |grad h| = 0.0755, r = 0.0501
+  k =  32: eta = 0.00189, S_N density between 0.000 and 1.820, |grad h| = 0.0271, r = 0.0255
+  k =  64: eta = 0.00048, S_N density between 0.000 and 1.821, |grad h| = 0.0097, r = 0.0129
+  k = 128: eta = 0.00012, S_N density between 0.000 and 1.820, |grad h| = 0.0034, r = 0.0065
+  k = 256: eta = 0.00003, S_N density between 0.000 and 1.820, |grad h| = 0.0012, r = 0.0032
+random degrees k..2k
+  k =   4: eta = 0.09280, S_N density between 0.001 and 6.715, |grad h| = 0.3419, r = 0.2429
+  k =   8: eta = 0.01595, S_N density between 0.000 and 1.735, |grad h| = 0.1271, r = 0.0660
+  k =  16: eta = 0.00230, S_N density between 0.001 and 2.044, |grad h| = 0.0650, r = 0.0240
+  k =  32: eta = 0.00081, S_N density between 0.001 and 2.064, |grad h| = 0.0185, r = 0.0187
+  k =  64: eta = 0.00051, S_N density between 0.000 and 2.307, |grad h| = 0.0093, r = 0.0176
+  k = 128: eta = 0.00010, S_N density between 0.001 and 2.388, |grad h| = 0.0027, r = 0.0077
+  k = 256: eta = 0.00002, S_N density between 0.001 and 4.891, |grad h| = 0.0012, r = 0.0021

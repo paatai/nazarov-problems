@@ -1,0 +1,3 @@
+p = 1: verified for 2.25 <= Q <= 1e+06, 4508 boxes
+p = 2: verified for 1.23457 <= Q <= 1e+06, 3265 boxes
+ALL VERIFIED

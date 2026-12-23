@@ -1,0 +1,24 @@
+(W3) largest value of I(P) over random polynomials, by coefficient size
+  D=2 size=   1e+00  max I =     6.130   ((D-1)^2 = 1)
+  D=2 size=   1e+01  max I =     3.441   ((D-1)^2 = 1)
+  D=2 size=   1e+02  max I =     3.583   ((D-1)^2 = 1)
+  D=2 size=   1e+03  max I =     6.840   ((D-1)^2 = 1)
+  D=3 size=   1e+00  max I =     9.178   ((D-1)^2 = 4)
+  D=3 size=   1e+01  max I =     9.368   ((D-1)^2 = 4)
+  D=3 size=   1e+02  max I =     6.264   ((D-1)^2 = 4)
+  D=3 size=   1e+03  max I =    10.393   ((D-1)^2 = 4)
+  D=5 size=   1e+00  max I =     9.447   ((D-1)^2 = 16)
+  D=5 size=   1e+01  max I =    13.116   ((D-1)^2 = 16)
+  D=5 size=   1e+02  max I =    12.992   ((D-1)^2 = 16)
+  D=5 size=   1e+03  max I =    11.760   ((D-1)^2 = 16)
+(W3) valleys P = S*(y - q x^2)^2 + small
+  S=  1e+00  I =    6.589 +- 0.003
+  S=  1e+01  I =    6.143 +- 0.010
+  S=  1e+02  I =    6.126 +- 0.031
+  S=  1e+03  I =    6.055 +- 0.097
+  S=  1e+04  I =    5.878 +- 0.288
+(W4) max over b of (1+|b|)^p * integral, n=1,p=2 (value) and n=2,p=3 (gradient), gamma=2.5, c=0.2
+  bb= 3: value   11.243   gradient    80.134
+  bb= 6: value   11.466   gradient   103.866
+  bb=10: value   11.468   gradient   105.414
+  bb=16: value   11.468   gradient   105.439

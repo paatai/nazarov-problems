@@ -1,0 +1,16 @@
+Curated by Paata Ivanisvili
+MAIN READY: central-section-perimeters-3 (N114, local question, constructor A)
+Time: 22 December 2026, 06:19 PT
+constructor_A.md md5 77900d5167c947e8f8303915b5237be0
+blind_statements_A.md md5 d791bd025abfea352dae9de446c05834
+blind_hints_A.md md5 11ba88740021d417b8d6de570cc63cf5 (only if the statements alone are not enough)
+The file constructor_A.md is frozen; corrections and further results go into constructor_A2.md.
+
+Claims
+1. N114, local question (Gardner, Problem 7.6; Alfonseca-Nazarov-Ryabogin-Yaskin 2023, Section 7, Problem 3, "even in a small neighborhood of the unit ball"):
+   there is an absolute eps_0 > 0 such that every origin-symmetric CONVEX body K in R^3 with (1-eps_0)rB in K in (1+eps_0)rB and constant perimeter of all central sections is a ball.
+   No smoothness assumed (Hausdorff neighbourhood). [proved]
+2. Two bodies (N115, local): rho_1 is C^2-close to 1, K_2 convex and only Hausdorff-close to B, E = per_2 - per_1 small in C^4: ||rho_2-rho_1||_2 <= C ||E||_{H^{1/2}}; so equal perimeters imply K_1 = K_2. [proved]
+3. In R^n, n >= 3: constant perimeter of all two-dimensional central sections and closeness to the ball imply ball. [proved, corollary]
+Global question: open, nothing claimed.
+Weakest steps to attack: Lemma 5.2 (kernel of the inverse cosine transform, decay lambda^2 r^{-4}), (7.6) (the nonlocal term is o(lambda^2)), Lemma 6.1 Step 1, Section 9.2.

@@ -1,0 +1,12 @@
+points 78468, total mass 16.0003 (r0^2 = 16.0000)
+critical points in the discs D(v,.95 rho) and in the strips |y| < .75 eta: 10
+  maximum -0.7979 -0.7979  |w| 0.001  (distance 0.0030 to v3)
+  maximum -0.7979 0.7978  |w| 0.001  (distance 0.0031 to v2)
+  maximum 0.7978 -0.7979  |w| 0.001  (distance 0.0030 to v4)
+  maximum 0.7992 0.7997  |w| 0.015  (distance 0.0008 to v1)
+  maximum 1.7483 2.0858  |w| 0.016  (distance 0.0023 to v5)
+  saddle  -0.8003 0.0000  |w| 1.468  ascending separatrices end at: v3 (max distance to the edges 0.0017) v2 (max distance to the edges 0.0017)
+  saddle  -0.0000 -0.8003  |w| 1.468  ascending separatrices end at: v3 (max distance to the edges 0.0017) v4 (max distance to the edges 0.0017)
+  saddle  -0.0003 0.8003  |w| 1.468  ascending separatrices end at: v2 (max distance to the edges 0.0018) v1 (max distance to the edges 0.0006)
+  saddle  0.8003 -0.0003  |w| 1.468  ascending separatrices end at: v1 (max distance to the edges 0.0009) v4 (max distance to the edges 0.0018)
+  saddle  1.2751 1.4442  |w| 1.467  ascending separatrices end at: v1 (max distance to the edges 0.0004) v5 (max distance to the edges 0.0001)

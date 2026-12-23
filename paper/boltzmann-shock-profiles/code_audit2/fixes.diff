@@ -1,0 +1,158 @@
+--- a/main.tex	2026-12-22 14:39:20.339194541 +0000
++++ b/main.tex	2026-12-22 14:43:05.259422870 +0000
+@@ -52,7 +52,7 @@
+ \keywords{Boltzmann equation, shock profile, travelling wave, hard spheres, cut-off potentials, entropy production, Rankine--Hugoniot conditions, discrete velocity models}
+ 
+ \begin{abstract}
+-We prove that the Boltzmann equation for hard spheres has a shock profile at every Mach number larger than one. That is, for every pair of Maxwellians that satisfies the Rankine--Hugoniot relations and the entropy condition there is a positive travelling wave that joins them. So far this was known only for weak shocks. The profile has constant fluxes, finite entropy production and moments of every order, and the bounds of the moments, in natural units, do not depend on the Mach number. We also show that its density is bounded, that it has Gaussian tails in velocity, and that it is continuous in space and converges to the two Maxwellians in $L^1$ with a Gaussian weight. The existence result extends to the kernels $|v-v_*|^\gamma\,b(\cos\theta)$ with $0\le\gamma\le1$ and bounded $b\ge0$, $b\not\equiv0$, that is, to hard potentials with angular cut-off and to Maxwell molecules with cut-off. The proof does not continue from weak shocks. We approximate the equation by finite systems with exact collisions, for which a topological argument gives an orbit between the two equilibria; we prove bounds for these orbits that depend only on the fluxes; and we pass to the limit by means of the entropy production.
++We prove that the Boltzmann equation for hard spheres has a shock profile at every Mach number larger than one. That is, for every pair of Maxwellians that satisfies the Rankine--Hugoniot relations and the entropy condition there is a positive travelling wave that joins them. So far this was known only for weak shocks. The profile has constant fluxes, finite entropy production and moments of every order, and the bounds of the moments, in natural units, do not depend on the Mach number. We also show that its density is bounded, that it has Gaussian tails in velocity, and that it is continuous in space and converges to the two Maxwellians in $L^1$ with a Gaussian weight. The existence result extends to the kernels $|v-v_*|^\gamma\,b(\cos\theta)$ with $0\le\gamma\le1$ and bounded $b\ge0$, $b\not\equiv0$, that is, to hard potentials and to Maxwell molecules with Grad's angular cut-off and a bounded angular factor. The proof does not continue from weak shocks. We approximate the equation by finite systems with exact collisions, for which a topological argument gives an orbit between the two equilibria; we prove bounds for these orbits that depend only on the fluxes; and we pass to the limit by means of the entropy production.
+ \end{abstract}
+ 
+ \maketitle
+@@ -84,7 +84,7 @@
+ \end{equation}
+ which means that the Mach number $\mathcal M=u_-(\frac53T_-)^{-1/2}$ of the state in front of the shock is larger than one. For given $\rho_-,u_-,T_-$ the conditions \eqref{eq:RH} have then exactly one other solution $(\rho_+,u_+,T_+)$ with $\rho_+,T_+>0$. The question is whether \eqref{eq:B} has a solution $f\ge0$ with $f(x,\cdot)\to M_-$ as $x\to-\infty$ and $f(x,\cdot)\to M_+$ as $x\to+\infty$. Such a solution is called a \emph{shock profile}.
+ 
+-Up to now the answer was known for weak shocks only, that is, for $\mathcal M$ close to $1$. Pogan and Zumbrun \cite[Section~1.3]{PZ1} call the existence and structure of shocks of large amplitude ``one of the fundamental open problems in the theory'', and Nazarov and Zumbrun \cite[Section~5]{NZ} write that the ``[e]xistence of large Boltzmann shocks [\dots] is a major open problem''. For hard spheres the question is entry~378 of the recent list \cite{AIM}.
++Up to now the answer was known for weak shocks only, that is, for $\mathcal M$ close to $1$. Pogan and Zumbrun \cite[Section~1.3]{PZ1} call the existence and structure of shocks of large amplitude ``one of the fundamental open problems in the theory'', and Nazarov and Zumbrun \cite[Section~5]{NZ} write that the ``[e]xistence of large Boltzmann shocks [\dots] is a major open problem''. For hard spheres the question is entry~378 of the recent list \cite{AIM}; for the Boltzmann equation in general, travelling waves of large amplitude are asked for in \cite[Problem~4.3]{AIMPL} (D.~Wynter).
+ 
+ \subsection{Results}\label{ss:results}
+ A \emph{mild solution} of \eqref{eq:B} is a measurable function $f\ge0$ on $\R\times\R^3$ such that, for almost every $v$, the gain term and the loss term of $Q(f,f)(\cdot,v)$ are in $L^1_{\loc}(\R)$, the function $f(\cdot,v)$ is, after a change on a null set, locally absolutely continuous, and \eqref{eq:B} holds for almost every $x$. We call a function or a measure on $\R^3$ \emph{symmetric} if it is invariant under rotations about the axis $\R\ax$. Put
+@@ -103,7 +103,7 @@
+ \item[(a)] For almost every $x$, $f(x,\cdot)$ is symmetric and $\int\xi\,(1,\xi,|v|^2)f(x,v)\,dv=(j,P,E)$.
+ \item[(b)] For every $s\ge2$ there is a constant $C_s$, depending only on $s$, such that $\int|v|^sf(x,v)\,dv\le C_sPa^{s-2}$ for almost every $x$.
+ \item[(c)] $j^2/P\le\rho(x)<\infty$ for almost every $x$, $\rho\in L^1_{\loc}(\R)$, and $\int_\R D(f(x,\cdot))\,dx<\infty$.
+-\item[(d)] $f$ tends to $M_-$ as $x\to-\infty$ and to $M_+$ as $x\to+\infty$ in the following sense: $\int\psi f(x,v)\,dv\to\int\psi M_\pm\,dv$ for every continuous $\psi$ with compact support in $\{\xi\ne0\}$, and for every $\eps>0$ the measure of $\{x\in[y,y+1]:\|f(x,\cdot)-M_\pm\|_{L^1(\R^3)}>\eps\}$ tends to $0$ as $y\to\pm\infty$.
++\item[(d)] $f$ tends to $M_-$ as $x\to-\infty$ and to $M_+$ as $x\to+\infty$ in the following sense, where we use the continuous representative of $f(\cdot,v)$: $\int\psi f(x,v)\,dv\to\int\psi M_\pm\,dv$ for every continuous $\psi$ with compact support in $\{\xi\ne0\}$, and for every $\eps>0$ the measure of $\{x\in[y,y+1]:\|f(x,\cdot)-M_\pm\|_{L^1(\R^3)}>\eps\}$ tends to $0$ as $y\to\pm\infty$.
+ \end{enumerate}
+ \end{theorem}
+ 
+@@ -142,7 +142,7 @@
+ 
+ For the Boltzmann equation itself existence was known for weak shocks. Nicolaenko and Thurber \cite{NT} proved it for hard spheres, by bifurcation from the constant state, and Caflisch and Nicolaenko \cite{CN} for hard potentials with cut-off. Liu and Yu \cite{LY1} proved that weak profiles are positive, and constructed invariant manifolds for the stationary equation in \cite{LY2}. M\'etivier and Zumbrun \cite{MZ} gave another construction with sharp localization in velocity; Pogan and Zumbrun \cite{PZ2} obtained weak profiles from a centre manifold. More recent papers treat weak shocks for the Landau equation \cite{ABN}, for kernels without cut-off \cite{Wy}, and for cut-off kernels with $-3<\gamma\le1$, also for mixtures \cite{DLZ}. In \cite{PZ1,NZ} it is shown for hard spheres that solutions on a half-line that stay close to a Maxwellian $M$ in $L^2$ with the weight $M^{-1}$ decay exponentially and are smooth; no smallness of the shock is needed there, but the existence of the profile and its closeness to $M_\pm$ in this space are assumed (see Section~\ref{ss:upstream}).
+ 
+-Profiles of every amplitude were known for simpler models: for the Broadwell model, where they are explicit \cite{Br,Ca}, and for kinetic models of scalar conservation laws \cite{Go,CS}. For general discrete velocity models the known results are for weak shocks, by Bose, Illner and Ukai \cite{BIU} and by Bernhoff and Bobylev \cite{BB}; shock waves in a model with coplanar velocities were studied by Gatignol \cite{Ga}.
++Profiles of every amplitude were known for simpler models: for the Broadwell model, where they are explicit \cite{Br,Ca}, and for kinetic models of scalar conservation laws \cite{Go,CS}. For general discrete velocity models the known results are for weak shocks, by Bose, Illner and Ukai \cite{BIU} and by Bernhoff and Bobylev \cite{BB}; shock waves in a model with coplanar velocities were studied by Gatignol \cite{Ga}. Models with velocities on a regular grid in $\R^3$ were used to approximate the Boltzmann equation, see \cite{PSB} for the consistency of the collision term and \cite{Mi} for the convergence of solutions. The lattice in the variables $(\xi,|v|^2)$ in Section~\ref{s:systems} is adapted to the symmetry of the profile.
+ 
+ For large data the stationary Boltzmann equation has been solved in a bounded slab. Arkeryd, Cercignani and Illner \cite{ACI} found measure solutions. Arkeryd and Nouri \cite{AN1,AN2} proved the existence of $L^1$ solutions for Maxwellian, hard and soft forces, with given ingoing data or diffuse reflection and a prescribed weighted mass. In \cite{AN2} they use the space variable $y$ with $dy=\rho\,dx$, which goes back to Krook \cite{Kr}, and they obtain compactness from the entropy production. We use both of these tools. On the whole line there are no boundary data; the bounds have to be derived from the fluxes, and one has to exclude that the transition between the two states is lost in the limit.
+ 
+@@ -158,7 +158,7 @@
+ \emph{Other kernels.} For $\gamma<1$ fast particles have long free paths, and the argument for the energy and for the moments breaks down. In Section~\ref{s:kernels} we give different a priori bounds. They are proved separately for each dyadic shell $\{4^l\le|v|<4^{l+1}\}$ of speeds, on windows whose length is the free path of the shell, and then summed over all fast shells.
+ 
+ \subsection{What remains open}\label{ss:open}
+-We do not know whether the profile is unique up to translations, whether it is stable, whether $\rho$, $u$ and $T$ are monotone or how wide it is. We do not prove pointwise bounds, smoothness or a rate of convergence as $x\to\pm\infty$ for strong shocks. We do not know whether the profile converges to $M_+$ in the weighted $L^2$ space that is used in \cite{PZ1,NZ}. At the other end the corresponding statement is false for $\mathcal M>1.94$: then the profile is not in $L^2(M_-^{-1}dv)$ at any position (Proposition~\ref{p:upstream}). Kernels without angular cut-off, soft potentials and the limit $\mathcal M\to\infty$ are not treated.
++We do not know whether the profile is unique up to translations, whether it is stable, whether $\rho$, $u$ and $T$ are monotone or how wide it is. We do not prove pointwise bounds, smoothness or a rate of convergence as $x\to\pm\infty$ for strong shocks. We do not know whether the profile converges to $M_+$ in the weighted $L^2$ space that is used in \cite{PZ1,NZ}. At the other end the corresponding statement is false for $\mathcal M>1.94$: then the profile is not in $L^2(M_-^{-1}dv)$ at any position (Proposition~\ref{p:upstream}). Kernels with unbounded $b$, in particular kernels without angular cut-off, soft potentials and the limit $\mathcal M\to\infty$ are not treated.
+ 
+ \subsection*{Acknowledgments}
+ The proofs in this paper were generated using Grok Bot using Grok Build.
+@@ -250,7 +250,7 @@
+ \end{equation}
+ 
+ \begin{lemma}\label{l:allowed}
+-There is an absolute $n_0$ such that for $n\ge n_0$, $\lambda\in(0,1]$ and all $v,v_*$ with $z(v),z(v_*)\in\mathcal D_n$: if $\min(|v|,|v_*|)\le\lambda N$ or $\min(|v|,|v_*|)\le\lambda\max(|v|,|v_*|)$, then
++There is an absolute $n_0$ such that for $n\ge n_0$, $\lambda\in(0,1]$ and all $v,v_*$ with $z(v),z(v_*)\in\mathcal D_n$ and $z(v)+z(v_*)\in h\Z\times h\Z$ (as in the experiment above; we assume this wherever $\cA$ occurs): if $\min(|v|,|v_*|)\le\lambda N$ or $\min(|v|,|v_*|)\le\lambda\max(|v|,|v_*|)$, then
+ \[
+ \Pb_\sigma(\cA^c)\le\frac{8\eta}r+\frac2{N^2}+2\lambda^2 .
+ \]
+@@ -648,7 +648,7 @@
+ \subsection{Choice of the piece}\label{ss:piece}
+ Let $n$ be large and let $B^n$ be the closed set of all $x$ with $d(f^n(x,\cdot),M_-)\ge\vartheta$ and $d(f^n(x,\cdot),M_+)\ge\vartheta$. Take a maximal set of points $x_1,\dots,x_q\in B^n$ with mutual distances at least $2$. By Lemma~\ref{l:bad} and \eqref{eq:totalD} $q\le H/\epsilon(\vartheta)$. The set $B^n$ is contained in the union of the intervals $[x_i-2,x_i+2]$, and the complement of this union consists of at most $q+1$ open intervals. On each of them $f^n(x,\cdot)$ has distance less than $\vartheta$ from exactly one of $M_-$ and $M_+$, and by continuity it is always the same one; we say that the interval has type $-$ or $+$. By Proposition~\ref{p:rest} the interval that reaches to $-\infty$ has type $-$ and the one that reaches to $+\infty$ has type $+$, if $n$ is large.
+ 
+-Pass to a subsequence for which the number of these intervals is constant and the length of each of them converges in $[0,\infty]$. Consider only those whose length tends to $\infty$, in their order on the line. The first one has type $-$ and the last one has type $+$. So there are two consecutive ones among them, $I_n'$ of type $-$ and $I_n''$ of type $+$. The distance between the right end $b_n$ of $I_n'$ and the left end of $I_n''$ is bounded, say by $L_1$, because between them there are only finitely many intervals of bounded length. Apply Proposition~\ref{p:compact} with $x_n=b_n$. By (i) the limit $f$ satisfies
++Pass to a subsequence for which the number and the types of these intervals are constant and the length of each of them converges in $[0,\infty]$. Consider only those whose length tends to $\infty$, in their order on the line. The first one has type $-$ and the last one has type $+$. So there are two consecutive ones among them, $I_n'$ of type $-$ and $I_n''$ of type $+$. The distance between the right end $b_n$ of $I_n'$ and the left end of $I_n''$ is bounded, say by $L_1$, because between them there are only finitely many intervals of bounded length. Apply Proposition~\ref{p:compact} with $x_n=b_n$. By (i) the limit $f$ satisfies
+ \begin{equation}\label{eq:sides}
+ d(f(x,\cdot),M_-)\le\vartheta\quad\text{for all }x<0,\qquad d(f(x,\cdot),M_+)\le\vartheta\quad\text{for all }x>L_1 .
+ \end{equation}
+@@ -657,12 +657,12 @@
+ \subsection{The limits, first part}\label{ss:limits1}
+ \emph{$d(f(x,\cdot),M_-)\to0$ as $x\to-\infty$ and $d(f(x,\cdot),M_+)\to0$ as $x\to+\infty$.} If the first statement is false, there are $0<\vartheta_1<\vartheta$ and points $y_k\to-\infty$ with mutual distances at least $2$ and $d(f(y_k,\cdot),M_-)\ge\vartheta_1$. Let $q\in\mathbb N$. For $n$ large we have for $k=1,\dots,q$, by Proposition~\ref{p:compact}(i) and \eqref{eq:sides}, $d(f^n(b_n+y_k,\cdot),M_-)\ge\frac12\vartheta_1$ and $d(f^n(b_n+y_k,\cdot),M_+)\ge4\vartheta-2\vartheta\ge\frac12\vartheta_1$. By Lemma~\ref{l:bad} $\int_\R\cD(F^n)\,dx\ge q\,\epsilon(\vartheta_1/2)$. For large $q$ this contradicts \eqref{eq:totalD}. The proof of the second statement is the same.
+ 
+-Since $\int_{|\xi|\ge\eta_0}f(x,dv)\le P/\eta_0^2$, it follows that $\int\psi f(x,dv)\to\int\psi M_\pm\,dv$ for all symmetric $\psi\in C_c(\cO)$, and for all $\psi\in C_c(\cO)$ by averaging over the rotations about $\R\ax$. This is the first part of (d).
++Since $\int_{|\xi|\ge\eta_0}f(x,dv)\le P/\eta_0^2$, it follows that $\int\psi f(x,dv)\to\int\psi M_\pm\,dv$ for all symmetric $\psi\in C_c(\cO)$, and for all $\psi\in C_c(\cO)$ by averaging over the rotations about $\R\ax$. For every $x$ the measure $f(x,dv)$ has on $\cO$ the density given by the continuous representatives of the functions $f(\cdot,v)$: integrated against $\psi\in C_c(\cO)$ both are continuous in $x$, because $\partial_xf\in L^1_{\loc}(\R\times\cO)$, and they agree for almost every $x$. This is the first part of (d).
+ 
+ \subsection{The limits, second part}\label{ss:limits2}
+ Consider $x\to+\infty$; the other case is the same. If the assertion is false, there are $\eps,\eps_1>0$ and $y_k\to\infty$ such that $\|f(x,\cdot)-M_+\|_{L^1}>\eps$ for all $x$ in a set $X_k\subset[y_k,y_k+1]$ of measure at least $\eps_1$. We have $\int_{y_k}^{y_k+1}D(f(x,\cdot))\,dx\to0$, and $\int_{y_k}^{y_k+1}\rho\,dx$ is bounded, by \eqref{eq:rlogr} and Fatou's lemma. So there are points $x_k\in X_k$ such that $G_k=f(x_k,\cdot)$ satisfies $D(G_k)\to0$ and $\int G_k\,dv\le C$ and has the fluxes $J$ and the moment bounds of Theorem~\ref{thm:main}(b).
+ 
+-\emph{$G_k\,dv\to M_+\,dv$ narrowly.} Let $\mu$ be a narrow limit of a subsequence. By the first part $\mu=M_+\,dv$ on $\cO$. As in Step 2 of the proof of Proposition~\ref{p:compact} $\cJ(\Pi_\mu,\Pi_\mu')\le\liminf4D(G_k)=0$, so by Lemma~\ref{l:dirac} $\mu$ is absolutely continuous. Hence $\mu=M_+\,dv$.
++\emph{$G_k\,dv\to M_+\,dv$ narrowly.} Let $\mu$ be a narrow limit of a subsequence. By the first part $\mu=M_+\,dv$ on $\cO$. As in Step 2 of the proof of Proposition~\ref{p:compact} $\cJ(\Pi_\mu,\Pi_\mu')\le\liminf4D(G_k)=0$, so by Lemma~\ref{l:dirac} $\mu$ is absolutely continuous; it is not a multiple of a Dirac measure, because $\mu=M_+\,dv$ on $\cO$. Hence $\mu=M_+\,dv$.
+ 
+ \emph{$Q^+(G_k,G_k)-\nu(G_k)G_k\to0$ in $L^1(\R^3)$}, where $\nu(G)(v)=\int|v-v_*|G(v_*)\,dv_*$. From $(\sqrt A-\sqrt B)^2\le\frac14\jj(A,B)$ we get $|A-B|\le\jj(A,B)^{1/2}(A+B)^{1/2}$. So by the Cauchy--Schwarz inequality the $L^1$ norm is at most $(4D(G_k))^{1/2}\bigl(2\iint gG_kG_{k*}\,dv\,dv_*\bigr)^{1/2}\to0$.
+ 
+@@ -690,7 +690,7 @@
+ \]
+ and the last factor is bounded by Proposition~\ref{p:moments}. So $\sum|v_i-u\ax|F_i\ge4c_5$. Since $\rho\,|w-u\ax|=|\sum F_i\int(w-v)\varkappa_i(dv)|$, the left side of \eqref{eq:notcold} is at least $\frac12\sum|v_i-u\ax|F_i$.
+ 
+-($\alpha$) \emph{Let $|v_i|<\frac12\delta_1$.} Consider only the partners with $\delta_1<|v_{i_*}|\le N/51$. For them $g\ge\frac12|v_{i_*}|-h$, $r\ge\frac15\delta_1$ and $\Pb_\sigma(\cA)\ge\frac12$. So $L_i\ge\frac14\sum_{|v_{i_*}|>\delta_1}|v_{i_*}|F_{i_*}-o(1)\ge c$, as in the proof of Proposition~\ref{p:dense}.
++($\alpha$) \emph{Let $|v_i|<\frac12\delta_1$.} Consider only the partners with $\delta_1<|v_{i_*}|\le N/51$. For them $g\ge\frac12|v_{i_*}|-nh$ (on the ring of $i$ the number $|v|$ differs from $|v_i|\ge\eta$ by at most $nh$), $r\ge\frac15\delta_1$ and $\Pb_\sigma(\cA)\ge\frac12$. So $L_i\ge\frac14\sum_{|v_{i_*}|>\delta_1}|v_{i_*}|F_{i_*}-o(1)\ge c$, as in the proof of Proposition~\ref{p:dense}.
+ 
+ ($\beta$) \emph{Let $i\in\cV$.} By \eqref{eq:loss}, and because $\sum_{\cV_f}F_{i_*}(N+|v_{i_*}|)=o(1)$ by the bounds of the moments,
+ \[
+@@ -771,7 +771,7 @@
+ \[
+ \Ex_\sigma\bigl[\widehat{\mathsf e}_q(|v'|^2)+\widehat{\mathsf e}_q(|v_*'|^2)\bigr]-\widehat{\mathsf e}_q(z)-\widehat{\mathsf e}_q(z_*)\le-\tfrac13\bigl(\widehat{\mathsf e}_q(z)+\widehat{\mathsf e}_q(z_*)\bigr)+\tfrac23\mathsf e_q(z)\mathsf e_q(z_*).
+ \]
+-We use \eqref{eq:weak} with $\psi_i=\widehat{\mathsf e}_q(e_i)$. As $g\le|v|+|v_*|$, the last term contributes at most $\frac23\mathsf I\,\mathsf E\le\frac1{24}\rho\mathsf I$. By Jensen's inequality $\sum_{i_*}F_{i_*}\Ex_{ii_*}g\ge\rho(|v_i|-a)-h\rho\ge\rho(\frac12|v_i|-a\one_{\{|v_i|<2a\}})-h\rho$. The event $\cA^c$ contributes at most $\sum_iF_i\widehat{\mathsf e}_q(e_i)\sum_{i_*}F_{i_*}\Ex_{ii_*}[g\Pb_\sigma(\cA^c)]$, and by Lemma~\ref{l:allowed} with $\lambda=\min(|v|,|v_*|)/N$ we have $g\,\Pb_\sigma(\cA^c)\le16\eta+C(1+\min(z,z_*))/N$; so this is at most $o(1)\rho\mathsf E$. The errors from the replacement of lattice values and from $\kappa$ are negligible, because $\widehat{\mathsf e}_q$ and $\widehat{\mathsf e}_q'$ are bounded by $b(1+N^2)e^{b_0N^2}$ on $[0,N^2]$ and $h,\kappa\le e^{-n^3}$; we include them in the term $o(1)bPa\rho$. Finally $\widehat{\mathsf e}_q(t)\le Cbt$ for $t\le4a^2$, $|v|\widehat{\mathsf e}_q(z)=|v|\mathsf e_q(z)-b|v|^3$, $m_3\le CPa$, and $\mathsf E\le\mathsf I/a+CbP$. If we divide by $\rho$, we get
++We use \eqref{eq:weak} with $\psi_i=\widehat{\mathsf e}_q(e_i)$. As $g\le|v|+|v_*|$, the last term contributes at most $\frac23\mathsf I\,\mathsf E\le\frac1{24}\rho\mathsf I$. By Jensen's inequality $\sum_{i_*}F_{i_*}\Ex_{ii_*}g\ge\rho(|v_i|-a)-nh\rho\ge\rho(\frac12|v_i|-a\one_{\{|v_i|<2a\}})-nh\rho$. The event $\cA^c$ contributes at most $\sum_iF_i\widehat{\mathsf e}_q(e_i)\sum_{i_*}F_{i_*}\Ex_{ii_*}[g\Pb_\sigma(\cA^c)]$, and by Lemma~\ref{l:allowed} with $\lambda=\min(|v|,|v_*|)/N$ we have $g\,\Pb_\sigma(\cA^c)\le16\eta+C(1+\min(z,z_*))/N$; so this is at most $o(1)\rho\mathsf E$. The errors from the replacement of lattice values and from $\kappa$ are negligible, because $\widehat{\mathsf e}_q$ and $\widehat{\mathsf e}_q'$ are bounded by $b(1+N^2)e^{b_0N^2}$ on $[0,N^2]$ and $h,\kappa\le e^{-n^3}$; we include them in the term $o(1)bPa\rho$. Finally $\widehat{\mathsf e}_q(t)\le Cbt$ for $t\le4a^2$, $|v|\widehat{\mathsf e}_q(z)=|v|\mathsf e_q(z)-b|v|^3$, $m_3\le CPa$, and $\mathsf E\le\mathsf I/a+CbP$. If we divide by $\rho$, we get
+ \[
+ \frac{d\mathsf K}{dy}\le-\tfrac1{12}\,\mathsf I+CbPa .
+ \]
+@@ -781,7 +781,7 @@
+ \[
+ g\,\Ex_\sigma\Bigl[\frac{\mathsf e_q(|v'|^2)}{|\xi'|}e^{-\tau|v'|/(2|\xi'|)}\Bigr]\le CK(\tau)\,\mathsf e_q(S),\qquad \mathsf e_q(z+z_*)\le(1+\mathsf e_q(z))(1+\mathsf e_q(z_*))-1 .
+ \]
+-So, as for \eqref{eq:gain}, $\sum_i\mathsf e_q(e_i)|\xi_i|^{-1}e^{-\tau|v_i|/|\xi_i|}\cG_i\le CK(\tau)(2\rho\mathsf E+\mathsf E^2+bP\rho)\le CK(\tau)\rho(\mathsf E+bP)$. The points with $|v_i|<4a$ contribute at most $CbP$ to $\mathsf E$. With Duhamel's formula
++The passage from $z(v')$ to the lattice point costs at most a factor $2$, uniformly in $q$ and $b$: for $\eta^2\le t\le N^2$ and $n\ge n_0$ we have $\mathsf e_q(t+h)\le\mathsf e_q(t)+hb\,e^{b_0(N^2+1)}\le2\mathsf e_q(t)$, because $\mathsf e_q(t)\ge bt$. So, as for \eqref{eq:gain}, $\sum_i\mathsf e_q(e_i)|\xi_i|^{-1}e^{-\tau|v_i|/|\xi_i|}\cG_i\le CK(\tau)(2\rho\mathsf E+\mathsf E^2+bP\rho)\le CK(\tau)\rho(\mathsf E+bP)$. The points with $|v_i|<4a$ contribute at most $CbP$ to $\mathsf E$. With Duhamel's formula
+ \[
+ \mathsf E(y)\le CbP+C\int_\R K(c|y-y'|)\,\mathsf E(y')\,dy' ,
+ \]
+@@ -995,7 +995,7 @@
+ 
+ \emph{Lemma~\ref{l:carry}.} The terms with $|v_i|\le\delta$ contribute at most $2\sum_{|v_i|\le\delta}|v_i|(e_i+u^2)F_i\le C\delta P$, because $\sum_{|v_i|\le\delta}|v_i|^3F_i\le\sum_{4^m\le\delta}4^{m+1}X_m\le C\delta P$ and $\rho u^2\le P$.
+ 
+-\emph{Proposition~\ref{p:dense}.} By \eqref{eq:kbounds} $m_2\le C(1+\log_+\rho)$, since the points with $e_i\le1/\rho$ contribute at most $1$ and there are at most $C(1+\log_+\rho)$ shells between $\rho^{-1/2}$ and $a$. So $\lambda=2(m_2/\rho)^{1/2}\le C\rho^{-1/4}$ for large $\rho$. Let $\ell=\sum_{|v_i|>\delta_1}|v_i|^\gamma F_i$; again $\ell\ge c$ by H\"older's inequality. Take $\kappa_0=c'\delta_1$ with a structural constant $c'$ so small that $\Pb_\sigma^b(|v'|<2\kappa_0)\le16b_1\kappa_0^2/r^2\le\frac18$ for $r\ge\frac15\delta_1$, and the same for $v_*'$. The first sum is at least $c\rho$ as before. In the second sum, $|v_*'|\ge|v_*|-g$; so for $g\le\frac12\kappa_0$ and large $\rho$ the event $|v_*'|\le2\lambda$ does not occur, and for $g>\frac12\kappa_0$ we have $g^\gamma\Pb_\sigma^b(|v_*'|\le2\lambda)\le16b_1\lambda^2g^\gamma/r^2\le C\lambda^2$. So the second sum is at most $C\lambda^2(m_3/\kappa_0^3)^2\le C\rho^{-1/2}$, and the rest of the proof is unchanged.
++\emph{Proposition~\ref{p:dense}.} By \eqref{eq:kbounds} $m_2\le C(1+\log_+\rho)$, since the points with $e_i\le1/\rho$ contribute at most $1$ and there are at most $C(1+\log_+\rho)$ shells between $\rho^{-1/2}$ and $a$. So $\lambda=2(m_2/\rho)^{1/2}\le C\rho^{-1/4}$ for large $\rho$. Let $\ell=\sum_{|v_i|>\delta_1}|v_i|^\gamma F_i$; again $\ell\ge c$ by H\"older's inequality. Take $\kappa_0=c'\delta_1$ with a structural constant $c'$ so small that $\Pb_\sigma^b(|v'|<2\kappa_0)\le16b_1\kappa_0^2/r^2\le\frac18$ for $r\ge\frac15\delta_1$, and the same for $v_*'$. For large $\rho$ we also have $\lambda\le\delta_1/(8b_1^{1/2})$; then $\Pb_\sigma^b(\cA^c)\le\frac18+o(1)$ for the pairs in the first sum by Lemma~\ref{l:allowed}, and the first sum is at least $c\rho$ as before. In the second sum, $|v_*'|\ge|v_*|-g$; so for $g\le\frac12\kappa_0$ and large $\rho$ the event $|v_*'|\le2\lambda$ does not occur, and for $g>\frac12\kappa_0$ we have $g^\gamma\Pb_\sigma^b(|v_*'|\le2\lambda)\le16b_1\lambda^2g^\gamma/r^2\le C\lambda^2$. So the second sum is at most $C\lambda^2(m_3/\kappa_0^3)^2\le C\rho^{-1/2}$, and the rest of the proof is unchanged.
+ 
+ \emph{Proposition~\ref{p:rest}} is unchanged; the mass of $\{|v_i|>R\}$ is at most $m_3/R^3$.
+ 
+@@ -1021,7 +1021,7 @@
+ \subsection{Two proofs of the energy bound}
+ For hard spheres the energy bound can be proved without Lemma~\ref{l:xi}, by a supremum argument as in Section~\ref{ss:shells}. Let $m_2=\int|v|^2f\,dv$. Particles with $|\xi|\ge\alpha|v|$ have energy at most $P/\alpha^2$. Particles with $|\xi|<\alpha|v|$ are absorbed in the variable $y$ after a distance of order $|\xi|/|v|<\alpha$, so they were created near their position; by Lemma~\ref{l:coll}(iii) they receive at most the part $C\alpha$ of the energy of the colliding particles. Hence $\sup m_2\le P/\alpha^2+C\alpha\sup m_2$, which gives $\sup m_2\le CP$ for small $\alpha$, if the supremum is finite. For the approximating systems the proof in Section~\ref{s:apriori} is shorter. The supremum argument is the one that extends to $\gamma<1$.
+ 
+-One can also work without a lattice. Let the Boltzmann equation be restricted to the velocities with $|v|\le n$ and $|\xi|\ge\frac1n$, with the collisions that lead out of this set removed, and add a small relaxation term $\kappa_n(M[f]-f)$. For fixed $n$ this equation can be approximated by finite systems, in which the conservation laws hold only after a small correction of the relaxation term, and the argument of Section~\ref{s:orbit} applies. One has to show that the restriction $|v|\le n$ does not switch off the absorption of fast particles; this follows from the fluxes of momentum and energy. The limit $n\to\infty$ is then carried out as in Sections~\ref{s:compact} and~\ref{s:proof}. In this way one gets a second proof of Theorem~\ref{thm:main}. It needs two limits instead of one, but no collision rule on a lattice.
++One can also work without a lattice. Let the Boltzmann equation be restricted to the velocities with $|v|\le n$ and $|\xi|\ge\frac1n$, with the collisions that lead out of this set removed, and add a small relaxation term $\kappa_n(M[f]-f)$. For fixed $n$ this equation can be approximated by finite systems, in which the conservation laws hold only after a small correction of the relaxation term, and the argument of Section~\ref{s:orbit} applies. One has to show that the restriction $|v|\le n$ does not switch off the absorption of fast particles; this follows from the fluxes of momentum and energy. The limit $n\to\infty$ is then carried out as in Sections~\ref{s:compact} and~\ref{s:proof}. In this way one gets a second proof of the existence of the profile, with the properties (a), (c), (d) of Theorem~\ref{thm:main} and with (b) for $s=2$. It needs two limits instead of one, but no collision rule on a lattice.
+ 
+ \subsection{Dependence on the Mach number}
+ The constants $C_s$ in Theorem~\ref{thm:main}(b) and the constants $c_0$ and $C$ in Theorem~\ref{thm:structure}(b) do not depend on the Mach number. The bounds of the density and the compactness do: if $\rho_-$ and $u_-$ are fixed and $T_-\to0$, then the number $\Delta$ in \eqref{eq:c0} tends to $0$ and the total entropy production $H_\infty$ in \eqref{eq:Hinf} tends to $\infty$. In this limit $M_-$ becomes a Dirac measure. Grad's question about the profile at infinite Mach number, see \cite{CFG}, is not covered.
+@@ -1061,8 +1061,11 @@
+ \bibitem{AIM}
+ S.~Brunton, M.~Colbrook, M.~de~Hoop, G.~Stepaniants, A.~Townsend and R.~Ward, \emph{AIM --- Open Applied Problems}, online problem collection, 2026, entry~378 (version of 15 October 2026).
+ 
++\bibitem{AIMPL}
++American Institute of Mathematics, \emph{Problem list: Integro-differential equations in many-particle interacting systems}, \url{http://aimpl.org/manyparticle/}.
++
+ \bibitem{ABN}
+-D.~Albritton, J.~Bedrossian and M.~Novack, \emph{Kinetic shock profiles for the Landau equation}, preprint, 2024, arXiv:\allowbreak2402.01581.
++D.~Albritton, J.~Bedrossian and M.~Novack, \emph{Kinetic shock profiles for the Landau equation}, Ars Inven. Anal. (2026), Paper No.~1, 87~pp., doi:\allowbreak10.15781/5z5b3583; arXiv:\allowbreak2402.01581.
+ 
+ \bibitem{ACI}
+ L.~Arkeryd, C.~Cercignani and R.~Illner, \emph{Measure solutions of the steady Boltzmann equation in a slab}, Comm. Math. Phys. \textbf{142} (1991), no.~2, 285--296.
+@@ -1136,6 +1139,9 @@
+ \bibitem{MZ}
+ G.~M\'etivier and K.~Zumbrun, \emph{Existence and sharp localization in velocity of small-amplitude Boltzmann shocks}, Kinet. Relat. Models \textbf{2} (2009), no.~4, 667--705.
+ 
++\bibitem{Mi}
++S.~Mischler, \emph{Convergence of discrete-velocity schemes for the Boltzmann equation}, Arch. Rational Mech. Anal. \textbf{140} (1997), no.~1, 53--77.
++
+ \bibitem{MS}
+ H.~M. Mott-Smith, \emph{The solution of the Boltzmann equation for a shock wave}, Phys. Rev. \textbf{82} (1951), no.~6, 885--892.
+ 
+@@ -1148,6 +1154,9 @@
+ \bibitem{Oh}
+ T.~Ohwada, \emph{Structure of normal shock waves: direct numerical analysis of the Boltzmann equation for hard-sphere molecules}, Phys. Fluids A \textbf{5} (1993), no.~1, 217--234.
+ 
++\bibitem{PSB}
++A.~Palczewski, J.~Schneider and A.~V. Bobylev, \emph{A consistency result for a discrete-velocity model of the Boltzmann equation}, SIAM J. Numer. Anal. \textbf{34} (1997), no.~5, 1865--1883.
++
+ \bibitem{PZ1}
+ A.~Pogan and K.~Zumbrun, \emph{Stable manifolds for a class of singular evolution equations and exponential decay of kinetic shocks}, Kinet. Relat. Models \textbf{12} (2019), no.~1, 1--36; arXiv:1607.03028.
+ 

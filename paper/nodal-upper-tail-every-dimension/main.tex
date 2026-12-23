@@ -1,0 +1,1043 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={The upper tail of the number of nodal components of analytic Gaussian fields in every dimension},
+  pdfauthor={Curated by Paata Ivanisvili},
+  pdfcreator={},
+  pdfproducer={}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+\allowdisplaybreaks
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Pst}{\mathbb P^{*}}
+\newcommand{\Est}{\mathbb E^{*}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\pk}{\mathfrak P}
+\newcommand{\Ball}{\mathbb B}
+\newcommand{\BC}{B_{\C}}
+\newcommand{\en}{\mathsf e}
+\newcommand{\cut}{\mathsf b}
+\newcommand{\dg}{\mathsf d}
+\newcommand{\Dn}{\mathsf D}
+\newcommand{\Jac}{\mathsf J}
+\newcommand{\nuBF}{\nu_{\mathrm{BF}}}
+\newcommand{\tr}{{\mathsf T}}
+\newcommand{\nm}[2]{\lVert#1\rVert_{(#2)}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\rka}{rk^{\mathrm a}}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\aff}{aff}
+\DeclareMathOperator{\linspan}{span}
+\DeclareMathOperator{\sinc}{sinc}
+\DeclareMathOperator{\Cov}{Cov}
+
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 3pt}
+\setlength{\abovedisplayshortskip}{2pt plus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt minus 2pt}
+
+\title[The upper tail of the number of nodal components]{The upper tail of the number of nodal components of analytic Gaussian fields in every dimension}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\subjclass[2020]{Primary 60G60; Secondary 60G15, 60F10, 41A05}
+\keywords{Nodal components, Gaussian random fields, Bargmann--Fock field, Kostlan polynomials, random trigonometric polynomials, large deviations, Kac--Rice formula, multivariate Vandermonde matrices}
+
+\begin{abstract}
+Nazarov and Sodin proved that the number of nodal domains of a random spherical harmonic concentrates exponentially around its mean, and left the same question open for Gaussian functions that are not Laplace eigenfunctions, where small components may accumulate. We prove exponential concentration at the natural speed, which is the order of the number of components, in every dimension $m\ge2$ and at every level, for the following functions: stationary fields on $\R^m$ whose spectral density lies between two Gaussians, such as the Bargmann--Fock field, or is bounded, compactly supported and bounded below on a ball; white noise convolved with a kernel that is holomorphic in a tube and has a Fourier transform that is not too small; Kostlan's random polynomials; random trigonometric polynomials; and random band-limited functions on the sphere. For $m\ge3$ the upper tail was known only at the speed of the square of the size. For those stationary fields in this list that are not band-limited we also show that at least $\kappa$ components lie in a given bounded open set with probability $\exp(-\kappa^{1+1/m+o(1)})$. In the proof the extrema enclosed by the components are sorted by the distance of their values from the level. The main new tool compares the evaluation of polynomials of two different degrees at the points of a finite set: if at most $k$ singular values of the evaluation map on polynomials of degree $t$ are at least $\sigma$, then at most $C(1+\log t)^mk$ singular values on polynomials of degree $\frac32t$ are at least $Ct^C\sigma^2$. No separation of the points is assumed.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+For a continuous real function $u$ let $Z(u)$ be its zero set; \emph{component} means connected component. Nazarov and Sodin \cite[Theorem~1.1]{NS09} proved that the number $N(f_n)$ of components of $Z(f_n)$, where $f_n$ is the random spherical harmonic of degree $n$ on $\Sph^2$, concentrates exponentially: there is $a>0$ with
+\[
+\Prob\{|N(f_n)/n^2-a|>\eps\}\le C(\eps)e^{-c(\eps)n}\qquad(\eps>0).
+\]
+In \cite{NS16} they proved laws of large numbers for the number of nodal components of stationary Gaussian fields on $\R^m$ and of a large class of Gaussian ensembles on manifolds. In \S1.6.3 of that paper they recall the concentration for spherical harmonics and Rozenshein's theorem for arithmetic random waves \cite{Roz17}, and continue:
+\begin{quote}
+We were unable to prove the exponential concentration for other ensembles considered here. The difficulty is caused by the small components, which do not exist when $f_L$ is an eigenfunction of the Laplacian.
+\end{quote}
+Sodin asks in \cite[Question~7]{Sod16} whether exponential concentration extends to random functions that do not solve the Helmholtz equation.
+
+The exponent that one expects is the order of the number of essentially independent variables. This is also the order of the number of components: $R^m$ for components in a domain of size $R$ in $\R^m$, and $L^m$ for functions on a compact manifold of dimension $m$ that oscillate on the scale $1/L$. We call it the \emph{natural speed}. The companion papers \cite{Plane,Ens} prove exponential concentration at the natural speed for several classes of analytic fields and ensembles in dimension two. In dimension $m\ge3$ they contain the lower tail at the natural speed, but the upper tail only at the speeds $R^2$ and $L^2$. Here we prove the upper tail at the natural speed in every dimension.
+
+\subsection{The random functions}\label{sec:functions}
+Let $m\ge2$ and $\N=\{1,2,\dots\}$. All Gaussian variables are centred.
+
+\emph{Stationary fields.} Let $F$ be a stationary Gaussian field on $\R^m$ with continuous sample functions and a spectral density $p$, that is,
+\[
+\E F(x)F(y)=\int_{\R^m}e^{i\xi\cdot(x-y)}p(\xi)\,d\xi,\qquad p\ge0,\quad p(-\xi)=p(\xi),\quad p\in L^1(\R^m).
+\]
+We consider three classes.
+\begin{itemize}
+\item[(A)] There are $\alpha\ge\beta>0$ and $C_0\ge c_0>0$ with $c_0e^{-\alpha|\xi|^2}\le p(\xi)\le C_0e^{-\beta|\xi|^2}$ for almost every $\xi$.
+\item[(B)] $F=q*W$, where $W$ is white noise on $\R^m$ and $q:\R^m\to\R$, $q\not\equiv0$, extends holomorphically to the tube $\{z\in\C^m:|\Im z|<\tau\}$ for some $\tau>0$, with $|q(z)|\le A_0(1+|\Re z|)^{-\gamma}$ there for some $A_0<\infty$ and $\gamma>m$; and, with $\hat q(\xi)=\int q(x)e^{-i\xi\cdot x}dx$,
+\begin{equation}\label{eq:L}
+\int_{\R^m}e^{-b|\xi|}\,|\hat q(\xi)|^{-2}\,d\xi<\infty\qquad\text{for some }b<\infty .
+\end{equation}
+\item[(C)] $p$ is bounded, has compact support, and is bounded below by a positive constant almost everywhere on some ball.
+\end{itemize}
+The Bargmann--Fock field, with covariance $e^{-|x-y|^2/2}$, satisfies (A). The kernels $q(x)=(1+|x|^2)^{-\gamma'}$, $\gamma'>\frac m2$, and $q(x)=\prod_j(\cosh x_j)^{-1}$ satisfy (B) \cite[Lemma~2.1]{Plane}. Examples for (C) are the fields whose spectral measure is the normalized Lebesgue measure on a ball or on an annulus.
+
+\emph{Ensembles on compact manifolds.} Let $\T^m=\R^m/2\pi\Z^m$, let $\Sph^m\subset\R^{m+1}$ be the unit sphere, and let $\vol$ be the Riemannian volume. The ensembles depend on a parameter $L\ge1$.
+\begin{itemize}
+\item[(K)] \emph{Kostlan's ensemble} on $X=\Sph^m$: $F=F_n$ is the Gaussian homogeneous polynomial of degree $n$ in $m+1$ variables with $\E F_n(x)F_n(y)=(x\cdot y)^n$, and $L=\sqrt n$.
+\item[(T)] \emph{Trigonometric ensembles} on $X=\T^m$: $F=\sum_{k\in\Z^m}c_ke^{ik\cdot x}$, where $c_{-k}=\bar c_k$, the $c_k$ are independent up to this relation and circular for $k\ne0$, $\E|c_k|^2\le g_+L^{-m}$, $c_k=0$ for $|k|>\Lambda_0L$, and $\E|c_k|^2\ge g_-L^{-m}$ for all $k$ in some ball of radius $\delta_0L$, whose centre may depend on $L$.
+\item[(S)] \emph{Band-limited ensembles} on $X=\Sph^m$: $F=\sum_{j\le L}\sum_kc_{j,k}Y_{j,k}$, where $(Y_{j,k})_k$ is a real orthonormal basis of the spherical harmonics of degree $j$, the $c_{j,k}$ are independent, $\E c_{j,k}^2=\sigma_j^2$ does not depend on $k$, $\sigma_j^2\le g_+L^{-m}$ for all $j$, and $\sigma_j^2\ge g_-L^{-m}$ for every integer $j\in[\alpha_1L,\alpha_2L]$, of either parity.
+\end{itemize}
+Here $\Lambda_0,g_+<\infty$, $g_-,\delta_0>0$ and $0\le\alpha_1<\alpha_2\le1$ are fixed; we call them the constants of the ensemble. The lower bounds for $\E|c_k|^2$ and $\sigma_j^2$ need to hold only for $L\ge L_0$, where $L_0$ is a further constant of the ensemble; for bounded $L$ our statements are trivial, see Section~\ref{sec:conventions}. These are the ensembles of \cite{Ens}, where (T) and (S) are written with $T$ in place of $L$. Examples are \emph{flat} coefficients: $\E|c_k|^2=1/\#(\Z^m\cap L\mathsf Q)$ for $k\in L\mathsf Q$ and $0$ otherwise, where $\mathsf Q$ is the cube $[-1,1]^m$, the closed unit ball, or the annulus $\{\alpha_0\le|\xi|\le1\}$, $0<\alpha_0<1$; and in (S), $\sigma_j^2$ equal to a constant $\asymp L^{-m}$ for $\alpha_0^2L^2\le j(j+m-1)\le L^2$ and $0$ otherwise, $0\le\alpha_0<1$.
+
+\subsection{Results}\label{sec:results}
+For $\ell\in\R$ and an open set $U$ let $N(F-\ell;U)$ be the number of components of the level set $\{F=\ell\}$ that are contained in $U$. For the stationary fields put
+\begin{equation}\label{eq:nu}
+\nu(\ell)=\lim_{t\to\infty}t^{-m}\,\E N(F-\ell;(0,t)^m).
+\end{equation}
+The limit exists and is finite (Section~\ref{sec:bulkR}); $\nu(0)$ is the constant of \cite[Theorem~1]{NS16}. Let $S\subset\R^m$ be a bounded open convex set with $0\in S$, and $RS=\{Rx:x\in S\}$.
+
+\begin{theorem}[Exponential concentration for stationary fields]\label{thm:fields}
+Let $m\ge2$, let $F$ satisfy \textup{(A)}, \textup{(B)} or \textup{(C)}, and let $\ell\in\R$. For every $\eps>0$ there are $c>0$ and $C,R_0<\infty$ such that
+\[
+\Prob\Bigl\{\Bigl|\frac{N(F-\ell;RS)}{\vol(RS)}-\nu(\ell)\Bigr|>\eps\Bigr\}\le Ce^{-cR^m}\qquad(R\ge R_0).
+\]
+\end{theorem}
+
+The new part is the upper tail for $m\ge3$ and, for (C), also for $m=2$ at the levels $\ell\ne0$. For (A) and (B) the theorem was known for $m=2$ \cite[Theorem~1.1]{Plane}, and in every dimension the lower tail \cite[Proposition~1.3]{Plane} and the upper tail at the speed $R^2$ \cite[Theorem~1.2]{Plane}. For (C) the lower tail and, at the level $0$ and for cubes, the upper tail at the speed $R^2$ are recorded in \cite[items (16), (28)]{N095}; we give complete proofs. For (A) and (B) the speed $R^m$ of the upper tail cannot be improved, since $\Prob\{N(F-\ell;RS)\ge\Lambda\vol(RS)\}\ge\frac14e^{-CR^m}$ for every $\Lambda<\infty$ and large $R$ \cite[Proposition~1.4]{Plane}. For the Bargmann--Fock field the speed of the lower tail cannot be improved either: its covariance is positive, so the field is positively associated \cite{Pit82}, and $\Prob\{N(F-\ell;RS)=0\}\ge\Prob\{F>\ell\text{ on }RS\}\ge p_0^{CR^m}$ with $p_0=\Prob\{\min_{[0,1]^m}F>\ell\}>0$.
+
+\begin{theorem}[Exponential concentration for ensembles]\label{thm:ensembles}
+Let $m\ge2$, let $F$ be one of the ensembles \textup{(K)}, \textup{(T)}, \textup{(S)}, let $\ell\in\R$, and $N(F-\ell)=N(F-\ell;X)$. For every $\eps>0$ there are $c,C>0$, depending only on $\eps$, $\ell$, $m$ and the constants of the ensemble, such that
+\[
+\Prob\{|N(F-\ell)-\E N(F-\ell)|\ge\eps L^m\}\le Ce^{-cL^m}\qquad(L\ge1).
+\]
+\end{theorem}
+
+The new part is again the upper tail for $m\ge3$; the lower tail and the case $m=2$ are in \cite[Theorems~1.1, 1.2]{Ens}. We do not keep track of the dependence of $c$ on $\eps$ in the two theorems. For random spherical harmonics on $\Sph^2$ the optimal power of $\eps$ in the exponent is $1$, up to a logarithm \cite{Exponent}. For Kostlan's ensemble the speed $L^m=n^{m/2}$ of the upper tail cannot be improved \cite[Proposition~1.5]{Ens}. With the known asymptotics of the means we obtain the following form. Let $\nuBF(\ell)$ be the number \eqref{eq:nu} for the Bargmann--Fock field.
+
+\begin{corollary}\label{cor:limits}
+Let $m\ge2$ and $\eps>0$.
+
+\textup{(a)} For Kostlan's ensemble and $\ell\in\R$ there are $c,C>0$ such that for all $n\ge1$
+\[
+\Prob\{|n^{-m/2}N(F_n-\ell)-\nuBF(\ell)\vol(\Sph^m)|>\eps\}\le Ce^{-cn^{m/2}} .
+\]
+
+\textup{(b)} Let $F$ be the trigonometric ensemble on $\T^m$ with flat coefficients on the cube, the ball or the annulus, or the band-limited ensemble on $\Sph^m$ with the flat band $\alpha_0^2L^2\le j(j+m-1)\le L^2$. Let $\nu$ be the number $\nu(0)$ of the stationary field whose spectral measure is the normalized Lebesgue measure on the cube, the ball or the annulus $\{\alpha_0\le|\xi|\le1\}$, respectively. There are $c,C>0$ such that
+\[
+\Prob\{|L^{-m}N(F)-\nu\vol(X)|>\eps\}\le Ce^{-cL^m}
+\]
+for all $L\ge1$ for which the set of frequencies is not empty.
+\end{corollary}
+
+The number of components of $X\setminus\{F=\ell\}$ differs from $N(F-\ell)$ almost surely by at most $m$ \cite[Lemma~7.4]{Ens}. So Theorem~\ref{thm:ensembles} and the corollary hold for the number of nodal domains as well.
+
+The obstacle to the natural speed is that a large number of components may lie in a small part of the domain. The next theorem describes the probability of this event for a fixed set.
+
+\begin{theorem}[The cost of $\kappa$ components in a bounded set]\label{thm:cost}
+Let $m\ge2$, let $F$ satisfy \textup{(A)} or \textup{(B)}, let $\ell\in\R$, and let $U\subset\R^m$ be bounded, open and non-empty. There are $c,C>0$ such that for all integers $\kappa\ge2$
+\[
+\exp\bigl(-C\kappa^{1+1/m}\log\kappa\bigr)\le\Prob\{N(F-\ell;U)\ge\kappa\}\le C\exp\bigl(-c\,\kappa^{1+1/m}(1+\log\kappa)^{-C}\bigr).
+\]
+The upper bound holds also if $F$ satisfies \textup{(C)}.
+\end{theorem}
+
+The upper bounds in \cite{Plane} had $\kappa^{2/m}$ in the exponent, and for $m\ge3$ a sublinear exponent does not suffice for the natural speed. By Theorem~\ref{thm:cost} the exponent is larger than one in every dimension.
+
+The central step is a bound for the number of components in crowded places, in terms of peaks. A \emph{peak} of $F-\ell$ is a point that is enclosed by a component and at which $|F-\ell|$ is maximal in the adjacent nodal domain. The precise definition is this. Let $F$ be one of the stationary fields. Almost surely $\nabla F\ne0$ on $\{F=\ell\}$. Every bounded component $\Gamma$ of $\{F=\ell\}$ is a compact hypersurface; let $D_\Gamma$ be the bounded component of $\R^m\setminus\Gamma$, and $\Omega_\Gamma$ the component of $\{F\ne\ell\}$ in $D_\Gamma$ whose closure meets $\Gamma$. The peak $x_\Gamma$ is a point of $\overline{\Omega_\Gamma}$ at which $|F-\ell|$ is maximal, for definiteness the lexicographically smallest one. By \cite[Lemma~3.1]{Plane} the sets $\Omega_\Gamma$ are pairwise different, $x_\Gamma\in\Omega_\Gamma$, and $x_\Gamma\in E$ for every convex set $E\supset\Gamma$. For the ensembles we choose a point of maximum of $|F-\ell|$ in every component of $X\setminus\{F=\ell\}$. Let $\pk$ be the set of peaks. $\Pst$ is outer probability, so that no measurability of the choice is needed.
+
+For the ensembles we measure distances in \emph{natural units}: $d$ is $L$ times the geodesic distance on $X$ for (T) and (S), and $d(x,y)$ is $L$ times the smaller one of the distances of $y$ from $x$ and from $-x$ for (K); recall that $F_n(-x)=(-1)^nF_n(x)$. On $\R^m$ let $d$ be the Euclidean distance. Let $\Ball(x,r)=\{y\in X:d(x,y)\le r\}$, where $X=\R^m$ for the stationary fields.
+
+\begin{theorem}[Core estimate]\label{thm:core}
+\textup{(i)} Let $F$ satisfy \textup{(A)}, \textup{(B)} or \textup{(C)}, and let $R_1\ge1$, $k_0\in\N$ and $\eta>0$. There are $M,C<\infty$ and $c>0$ such that for every finite non-empty set $\cC\subset\R^m$ with at most $k_0$ points in every ball of radius $1$ the numbers $\kappa_a=\#(\pk\cap\Ball(a,R_1))$ satisfy
+\[
+\Pst\Bigl\{\sum_{a\in\cC:\ \kappa_a\ge M}\kappa_a\ge\eta|\cC|\Bigr\}\le Ce^{-c|\cC|}.
+\]
+\textup{(ii)} Let $F$ be one of the ensembles \textup{(K)}, \textup{(T)}, \textup{(S)}, and let $\eta>0$. There are $M,C<\infty$ and $c>0$, depending only on $\eta$, $\ell$, $m$ and the constants of the ensemble, such that for all $L\ge1$, every maximal set $\cC\subset X$ with $d(a,a')\ge1$ for $a\ne a'$, and $\kappa_a=\#(\pk\cap\Ball(a,1))$
+\[
+\Pst\Bigl\{\sum_{a\in\cC:\ \kappa_a\ge M}\kappa_a\ge\eta L^m\Bigr\}\le Ce^{-cL^m}.
+\]
+\end{theorem}
+
+\subsection{Known results and credit}\label{sec:known}
+(Theorems, sections and formulas are cited with the numbering of the arXiv versions, where the bibliography gives one.) For $m\ge2$ exponential concentration of nodal counts was known in the literature for Laplace eigenfunctions only: random spherical harmonics \cite{NS09}, arithmetic random waves \cite[Theorem~1.3]{Roz17}, planar monochromatic waves, and spherical harmonics on growing geodesic balls (Lakshmi Priya \cite[Theorems~1.6 and~1.9]{LP26}). For other stationary fields there are bounds for the lower tail by Rivera and Vanneuville on $\R^2$ \cite[Theorem~1.4]{RV19} and by Beliaev, Muirhead and Rivera on $\R^m$ \cite[Corollary~1.6]{BMR20}, and McAuley proved bounds $O(R^{-N})$ for every $N$ in both directions, for covariances that decay faster than every power \cite[Corollary~2.5]{McA26}; for $m\ge3$ he has an additional hypothesis on the decay of connection probabilities, which excludes the level $0$ of the Bargmann--Fock field, since its critical level is positive \cite{DRRV23}. Rivera and Vanneuville write, before the proof of \cite[Theorem~1.4]{RV19}, that upper concentration ``seems to require some control of the tail of the density of nodal components''. For Kostlan's ensemble \cite[Corollary~2.18]{BMR20} gives the lower tail at the speed $n^{m/(m+2)}$, and Diatta and Lerario \cite[Theorem~8]{DL22} prove $\Prob\{b(Z(F_n))\ge\alpha n^m\}\le\gamma_1e^{-\gamma_2n}$ for the total Betti number $b$; this concerns counts of the maximal order $n^m$, as do the results of \cite{GW11,Anc24}. In dimension one see \cite{BDFZ20} for stationary processes, \cite{NZ24} for random trigonometric polynomials and \cite{ANW25} for Kostlan's ensemble. The moments of the number of zeros and of critical points in a bounded set are finite \cite{GS24,AL25}, without a rate of growth in the order. For $m=1$ and spectral measures that are Gaussian, or compactly supported with a nontrivial absolutely continuous part, the probability of at least $\kappa$ zeros in a fixed interval is $\exp(-\kappa^2\log\kappa)$ up to constants in the exponent (Lakshmi Priya \cite[Theorem~1.1]{LP23}). For the zeros of the Gaussian entire function in a fixed disc this probability is $\exp(-(\frac12+o(1))\kappa^2\log\kappa)$ (Krishnapur \cite[Theorem~1]{Kri06}). Theorem~\ref{thm:cost} is the analogue for nodal components and $m\ge2$, up to a power of the logarithm.
+
+For the functions of this paper, the upper tail at the speeds $R^2$ and $L^2$ and the lower tail at the natural speed are in \cite{Plane,Ens}, except for class (C), for which they are recorded in \cite{N095} as described after Theorem~\ref{thm:fields}. For stationary fields whose spectral density is bounded and comparable to $|\xi|^{-2s}$ at infinity, $s>\frac m2+2$, the upper tail at the speed $R^m$ in every dimension is recorded in \cite[item (29)]{N095}; the method there is different, and analytic fields are not covered. As far as we know, the upper tails in Theorems~\ref{thm:fields} and~\ref{thm:ensembles} for $m\ge3$, the one for (C) with $m=2$ and $\ell\ne0$, and Theorem~\ref{thm:cost} for every $m\ge2$ are new.
+
+Several parts of the proof are not new. The bulk of the count is treated by Gaussian isoperimetry and the stability of nodal components, as in \cite{NS09,Plane,Ens}. The reduction to peaks, the Kac--Rice bound for selected peaks, and the local description of the ensembles are taken from \cite{Plane,Ens}. That a function close to a polynomial of low degree has few nodal domains is the mechanism of the rarefaction results \cite{DL22,Anc24}. The Lagrange functions of Lemma~\ref{lem:lagrange} are the Bezoutians of classical elimination theory \cite{BCRS96}. New, as far as we know, are Lemma~\ref{lem:squares}, the passage from peaks to well-conditioned interpolation nodes in Section~\ref{sec:nodes}, and the sorting of the peaks by height. The literature on multivariate Vandermonde matrices gives lower bounds for the smallest singular value in terms of the geometry of the nodes \cite{KN20,FY26}, and the size of all singular values for well separated clusters \cite{DB26}. Lemma~\ref{lem:squares} concerns the number of large singular values at two degrees, and there is no condition on the nodes.
+
+\subsection{The idea of the proof}\label{sec:idea}
+Let $f=F-\ell$. We call $h=\log(1/|f(x)|)$ the \emph{height} of the peak $x$. On a ball of radius $1$ the function $f$ is within $e^{-2h}$ of a polynomial of degree $Ch$, outside an event of negligible probability, and therefore at most $Ch^m$ peaks in this ball have height at most $h$. So a ball with $\kappa$ peaks contains mainly peaks of height at least $c\kappa^{1/m}$. At a peak of height $h$ we have $\nabla f=0$ and $|f|=e^{-h}$, and by the Kac--Rice formula one expects that $k$ such peaks have probability about $e^{-kh}$, \emph{if the joint density of the values and gradients of $F$ at these points is at most $e^{\eps kh}$}. This density is large if the points are close to each other. In \cite{Plane,Ens} the loss was $e^{Ck^2}$, and only $k\asymp\kappa^{1/m}$ of the $\kappa$ peaks could be used, which leads to $e^{-c\kappa^{2/m}}$. If a fixed proportion of the peaks can be used, then the exponent is $\kappa\cdot\kappa^{1/m}$.
+
+To bound the density at the points $x_1,\dots,x_k$ it suffices to find functions $G$ in the Cameron--Martin space of $F$ with norm at most $e^{\eps h}$ which have prescribed values and gradients at these points. We take $G=w\lambda^2$ times a linear function, with a window $w$ and a polynomial $\lambda$ of degree at most $\eps h$ and size at most $e^{\eps h}$ such that $\lambda(x_1)=1$ and $\lambda(x_i)=0$ for $i\ne1$. So the question is how many of the peaks impose independent conditions on polynomials of degree $\eps h$, in a quantitative sense.
+
+\emph{Step 1: degree $Ch$.} The field itself provides Lagrange functions. Let $\varphi=\cut f$, where $\cut$ is a quadratic polynomial that vanishes on the boundary of the ball. If $\nabla\varphi(x)=\nabla\varphi(x')$, then the averaged Hessian $\int_0^1D^2\varphi(x+s(x'-x))ds$ annihilates $x'-x$. So $\det\int_0^1D^2\varphi(x+s(z-x))ds$, divided by $\det D^2\varphi(x)$, is a function of $z$ that is $1$ at $x$ and $0$ at all other such points $x'$. It is analytic and at most $e^{Ch}$, provided that $|\det D^2\varphi(x)|\ge e^{-Ch}$, and is therefore close to a polynomial of degree $Ch$. At the peaks themselves the Hessian may be almost degenerate. We replace each peak by a point of the same nodal domain at which $\nabla\varphi$ has a prescribed value $\xi$, $|\xi|\le ce^{-2h}$. For a random $\xi$ the area formula shows that the Hessian is good at most of these points.
+
+\emph{Step 2: from degree $Ch$ to degree $\eps h$.} For exact ranks this is easy: if evaluations at the points of $Y$ are independent on polynomials of degree $T$, then their rank on polynomials of degree $\frac23T$ is at least $2^{-m}|Y|$ (Remark~\ref{rem:weyl}). Lemma~\ref{lem:squares} is a version for singular values. In terms of $A=\log(1/\sigma)$ it says that, when the degree is reduced by the factor $\frac23$, the number of the singular values that are at least $e^{-A}$ is reduced at most by a power of the logarithm of the degree, while $A$ is replaced by $\frac12A$ up to a logarithmic term. After a bounded number of rounds the degree and $A$ are at most $\eps h$, and a proportion $(\log h)^{-C}$ of the points is left. The reason is that a product of two functions which are of size $\sigma$ on $Y$ is of size $\sigma^2$ there.
+
+\emph{Step 3: sorting by height.} For peaks with heights in $[h,2h]$ this is done in balls of a radius $\rho_h$ that depends on $h$ and on the class of $F$. It is chosen such that polynomials of the required degree, multiplied by a window, have norm at most $e^{\eps h}$ in the Cameron--Martin space; for the Bargmann--Fock field $\rho_h\asymp h^{1/2}$. The bounds for different balls multiply, since the test functions decay fast. So the peaks of the class $[h,2h]$ cost $h/(\log h)^C$ each. The classes $h=2^jh_0$ with the densities $\eta h^{-1/2}$ have a total density at most $\eta$, and an excess in one of them has probability at most $\exp(-h^{1/4}|\cC|)$. This proves Theorem~\ref{thm:core}(i). On compact manifolds, windows exist only for balls that are small compared to the manifold. Peaks whose height is not small compared to the degree of $F$ are treated separately, using that $F$ is a polynomial (Section~\ref{sec:verylow}).
+
+The paper is organized as follows. Section~\ref{sec:eval} contains the comparison of two degrees, and Section~\ref{sec:nodes} the construction of interpolation nodes. Section~\ref{sec:local} describes the properties of $F$ that are used, Section~\ref{sec:oneclass} treats peaks of one height class, and Sections~\ref{sec:allheights} and~\ref{sec:verylow} prove Theorem~\ref{thm:core}. Theorems~\ref{thm:fields} and~\ref{thm:ensembles} and the corollary are derived in Section~\ref{sec:bulk}, and Theorem~\ref{thm:cost} in Section~\ref{sec:cost}.
+
+\section{Evaluation of polynomials at a finite set}\label{sec:eval}
+
+In this section constants $C$ depend only on $m$. The number of elements of a finite set $Y$ is $|Y|$, and $\C^Y$ carries the norm $|c|=(\sum_{y\in Y}|c_y|^2)^{1/2}$.
+
+\subsection{Trigonometric polynomials}
+We use normalized Lebesgue measure on $\T^m$. Let $e_\beta(\theta)=e^{i\beta\cdot\theta}$ and $|\beta|_\infty=\max_j|\beta_j|$ for $\beta\in\Z^m$, and for $t\in\N$ let
+\[
+\cT_t=\linspan\{e_\beta:|\beta|_\infty\le t\}
+\]
+with the norm $\lVert\cdot\rVert$ of $L^2(\T^m)$. For a finite set $Y\subset\T^m$ and $\sigma>0$ let $\rk_Y(t,\sigma)$ be the number of singular values, with multiplicity, of the evaluation map $\cT_t\to\C^Y$, $g\mapsto(g(y))_{y\in Y}$, that are at least $\sigma$. It is non-increasing in $\sigma$.
+
+\begin{lemma}\label{lem:squares}
+Let $t\ge2$ be even and $\sigma>0$. Then
+\[
+\rk_Y\bigl(\tfrac32t,\ \sqrt2\,(t+1)^{m/2}\sigma^2\bigr)\le4\,(3+2\log t)^m\,\rk_Y(t,\sigma).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $k=\rk_Y(t,\sigma)$. The right singular vectors with singular values less than $\sigma$, together with the kernel, span a subspace $I\subset\cT_t$ of codimension $k$ with $\sum_Y|g(y)|^2\le\sigma^2\lVert g\rVert^2$ for $g\in I$. Let $I'=I\cap\cT_{t/2}$, and let $R$ and $R'$ be the orthogonal complements of $I$ in $\cT_t$ and of $I'$ in $\cT_{t/2}$. Then $\dim R=k$ and $\dim R'\le k$.
+
+For $c\in\C^Y$ put $\phi_c(g)=\sum_yc_yg(y)$ and consider the bilinear form $(g,g')\mapsto\phi_c(gg')$ on $\cT_{t/2}\times\cT_t$. The sum of the squares of the moduli of its matrix elements does not depend on the choice of the two orthonormal bases. In the bases $(e_\beta)$ and $(e_{\beta'})$ it is
+\[
+\sum_{|\beta|_\infty\le t/2}\ \sum_{|\beta'|_\infty\le t}|\phi_c(e_{\beta+\beta'})|^2=\lVert c\rVert_w^2:=\sum_{|\mu|_\infty\le3t/2}w(\mu)\,|\phi_c(e_\mu)|^2,
+\]
+where $w(\mu)=\prod_{j=1}^m\min\bigl(t+1,\tfrac32t+1-|\mu_j|\bigr)\ge1$ is the number of representations $\mu=\beta+\beta'$. With orthonormal bases adapted to $\cT_{t/2}=I'\oplus R'$ and $\cT_t=I\oplus R$ we get
+\begin{equation}\label{eq:S123}
+\lVert c\rVert_w^2\le S_1(c)+S_2(c)+S_3(c),
+\end{equation}
+where $S_1$ is the sum over the pairs of basis elements from $I'$ and $I$, $S_2$ is the sum over an orthonormal basis of $R'$ and the basis $(e_{\beta'})$ of $\cT_t$, and $S_3$ is the sum over the basis $(e_\beta)$ of $\cT_{t/2}$ and an orthonormal basis of $R$.
+
+\emph{The sum $S_1$.} For $g\in I'$ and $g'\in I$ we have $|\phi_c(gg')|\le|c|\,(\sum_Y|g|^2)^{1/2}(\sum_Y|g'|^2)^{1/2}\le\sigma^2|c|\,\lVert g\rVert\,\lVert g'\rVert$. So for fixed $g$ of norm one the sum over the basis of $I$ is at most $\sigma^4|c|^2$, and
+\[
+S_1(c)\le\dim(I')\,\sigma^4|c|^2\le(t+1)^m\sigma^4|c|^2 .
+\]
+
+\emph{The sums $S_2$ and $S_3$.} Let $\sigma'=\sqrt2(t+1)^{m/2}\sigma^2$ and $k'=\rk_Y(\frac32t,\sigma')$. The number $\sum_{|\mu|_\infty\le3t/2}|\phi_c(e_\mu)|^2$ is the square of the norm of the functional $\phi_c$ on $\cT_{3t/2}$. Taking the complex conjugates of left singular vectors we obtain a subspace $\Phi\subset\C^Y$ of dimension $k'$ on which this number is at least $\sigma'^2|c|^2$, hence
+\begin{equation}\label{eq:wlarge}
+\lVert c\rVert_w\ge\sigma'|c|\qquad(c\in\Phi).
+\end{equation}
+Let $c^{(1)},\dots,c^{(k')}$ be a basis of $\Phi$ that is orthonormal for $\lVert\cdot\rVert_w$, and let $g=\sum_\mu\hat g(\mu)e_\mu\in\cT_{3t/2}$. The sum $\sum_i|\phi_{c^{(i)}}(g)|^2$ is the square of the norm of the functional $c\mapsto\phi_c(g)=\sum_\mu\hat g(\mu)\phi_c(e_\mu)$ on $(\Phi,\lVert\cdot\rVert_w)$. By the Cauchy--Schwarz inequality,
+\begin{equation}\label{eq:bessel}
+\sum_i|\phi_{c^{(i)}}(g)|^2\le\sum_\mu\frac{|\hat g(\mu)|^2}{w(\mu)} .
+\end{equation}
+Let $g_0\in R'$ with $\lVert g_0\rVert=1$. We apply \eqref{eq:bessel} to $g=g_0e_{\beta'}\in\cT_{3t/2}$ and sum over $|\beta'|_\infty\le t$:
+\[
+\sum_{\beta'}\sum_i|\phi_{c^{(i)}}(g_0e_{\beta'})|^2\le\sum_{|\beta|_\infty\le t/2}|\hat g_0(\beta)|^2\sum_{|\beta'|_\infty\le t}\frac1{w(\beta+\beta')}\le(3+2\log t)^m .
+\]
+Indeed, the inner sum is a product over the coordinates; the $j$-th coordinates of $\beta+\beta'$ are distinct integers in $[-\frac32t,\frac32t]$, and
+\[
+\sum_{|a|\le3t/2}\frac1{\min(t+1,\frac32t+1-|a|)}\le1+2\sum_{i=1}^t\frac1i\le3+2\log t .
+\]
+Summing over an orthonormal basis of $R'$ we get $\sum_iS_2(c^{(i)})\le k(3+2\log t)^m$. The same argument, with $g_0\in R$ and the roles of $\beta$ and $\beta'$ exchanged, gives $\sum_iS_3(c^{(i)})\le k(3+2\log t)^m$.
+
+\emph{Conclusion.} By \eqref{eq:wlarge}, $|c^{(i)}|\le1/\sigma'$, so $\sum_iS_1(c^{(i)})\le k'(t+1)^m\sigma^4/\sigma'^2=k'/2$. Summing \eqref{eq:S123} over $i$ we obtain $k'\le\frac{k'}2+2k(3+2\log t)^m$.
+\end{proof}
+
+\begin{remark}\label{rem:weyl}
+The point of the lemma is the square of $\sigma$ on the left side. A bound without it is simpler: $\rk_Y(\frac32t,2^{m/2}\sigma)\le2^m\rk_Y(t,\sigma)$. Indeed, the frequencies of $\cT_{3t/2}$ are covered by the $2^m$ translates $\beta_0+[-t,t]^m$, $\beta_0\in\{\pm\frac t2\}^m$. If $E_t$ is the evaluation map on $\cT_t$, then $E_{3t/2}E_{3t/2}^*\le\sum_{\beta_0}U_{\beta_0}E_tE_t^*U_{\beta_0}^*$ with the unitary diagonal matrices $U_{\beta_0}$ with the entries $e_{\beta_0}(y)$, and the claim follows from Weyl's inequality. For $\sigma\to0$ this is the corresponding bound for exact ranks.
+\end{remark}
+
+\subsection{Algebraic polynomials}\label{sec:algebraic}
+Let $\cP_t$ be the space of complex polynomials on $\R^m$ of degree at most $t$ in each variable, with the norm
+\[
+\lVert P\rVert=\lVert P(\cos\theta_1,\dots,\cos\theta_m)\rVert_{L^2(\T^m)} .
+\]
+For a finite set $X\subset(-1,1)^m$ let $\rka_X(t,\sigma)$ be the number of singular values at least $\sigma$ of the map $\cP_t\to\C^X$, $P\mapsto(P(x))_{x\in X}$.
+
+\begin{lemma}\label{lem:algsquares}
+For even $t\ge2$ and $\sigma>0$, $\ \rka_X\bigl(\tfrac32t,\,2^{2m+1}t^{5m/2}\sigma^2\bigr)\le2^{m+2}(3+2\log t)^m\,\rka_X(t,\sigma)$.
+\end{lemma}
+
+\begin{proof}
+Let $Y=\{\theta\in\T^m:(\cos\theta_1,\dots,\cos\theta_m)\in X\}$, a set of $2^m|X|$ points. The reflections $\theta_j\mapsto-\theta_j$ act on $\cT_t$ and on $\C^Y$. For $A\subset\{1,\dots,m\}$ let $\cT_t^A$ be the space of the $g\in\cT_t$ that are odd in $\theta_j$ for $j\in A$ and even in the other variables. $\cT_t$ is the orthogonal sum of these spaces, $\C^Y$ is the orthogonal sum of the corresponding spaces, and the evaluation map respects the decompositions. So $\rk_Y(t,\sigma)=\sum_A\rk^A(t,\sigma)$, where $\rk^A(t,\sigma)$ is the number of singular values at least $\sigma$ of $\cT_t^A\to\C^Y$.
+
+We have $\cT_t^\varnothing=\{P(\cos\theta):P\in\cP_t\}$ and $\sum_{\theta\in Y}|P(\cos\theta)|^2=2^m\sum_{x\in X}|P(x)|^2$; hence $\rk^\varnothing(t,2^{m/2}\sigma)=\rka_X(t,\sigma)$. An element of $\cT_t^A$ is $g=\prod_{j\in A}\sin\theta_j\cdot P(\cos\theta)$ with $P\in\cP_t$. In one variable, if $g=\sum_{i=1}^ta_i\sin i\theta$, then $g/\sin\theta=\sum_ia_iU_{i-1}(\cos\theta)$ with the Chebyshev polynomials $U_{i-1}$ of the second kind. Since $U_{i-1}(\cos\theta)=\sum_{l=0}^{i-1}e^{i\theta(i-1-2l)}$ has norm $\sqrt i$ and $\lVert g\rVert^2=\frac12\sum|a_i|^2$, we get $\lVert g/\sin\theta\rVert\le(\sum|a_i|^2)^{1/2}(\sum_{i\le t}i)^{1/2}\le\sqrt2\,t\,\lVert g\rVert$. Applying this in the variables $\theta_j$, $j\in A$, we find $\lVert P(\cos\theta)\rVert\le(\sqrt2t)^m\lVert g\rVert$. If $\sum_Y|g|^2\ge\sigma^2\lVert g\rVert^2$, then
+\[
+\sum_{\theta\in Y}|P(\cos\theta)|^2\ge\sum_Y|g|^2\ge\sigma^2(\sqrt2t)^{-2m}\lVert P(\cos\theta)\rVert^2 .
+\]
+Hence $\rk^A(t,\sigma)\le\rk^\varnothing(t,(\sqrt2t)^{-m}\sigma)$, and $\rk^\varnothing(t,\sigma)\le\rk_Y(t,\sigma)\le2^m\rk^\varnothing(t,(\sqrt2t)^{-m}\sigma)$.
+
+Let $\sigma_1=(2t)^m\sigma$, so that $(\sqrt2t)^{-m}\sigma_1=2^{m/2}\sigma$. By Lemma~\ref{lem:squares},
+\[
+\rk_Y\bigl(\tfrac32t,\sqrt2(t+1)^{m/2}\sigma_1^2\bigr)\le4(3+2\log t)^m\rk_Y(t,\sigma_1)\le2^{m+2}(3+2\log t)^m\rka_X(t,\sigma).
+\]
+The left side is at least $\rka_X(\frac32t,2^{-m/2}\sqrt2(t+1)^{m/2}(2t)^{2m}\sigma^2)$, and $2^{-m/2}\sqrt2(t+1)^{m/2}(2t)^{2m}\le2^{2m+1}t^{5m/2}$.
+\end{proof}
+
+\begin{corollary}\label{cor:rounds}
+Let $r,s\in\N$, $t=2^rs$, $T=3^rs$ and $A\ge0$. If all $|X|$ singular values of $\cP_T\to\C^X$ are at least $e^{-A}$, then
+\[
+\rka_X(t,e^{-A'})\ge\frac{|X|}{\bigl[2^{m+2}(3+2\log T)^m\bigr]^r},\qquad A'=2^{-r}A+\tfrac{5m}2\log T+2m+1 .
+\]
+\end{corollary}
+
+\begin{proof}
+Let $B=\frac{5m}2\log T+2m+1$, $t_i=(\frac32)^it$ for $0\le i\le r$ (an even integer for $i<r$), $A_0=A'$ and $A_{i+1}=2A_i-B$. Since $2^{2m+1}t_i^{5m/2}\le e^B$, Lemma~\ref{lem:algsquares} gives $\rka_X(t_{i+1},e^{-A_{i+1}})\le2^{m+2}(3+2\log T)^m\rka_X(t_i,e^{-A_i})$ for $i<r$. Moreover $A_r=2^r(A'-B)+B\ge A$, so $\rka_X(t_r,e^{-A_r})=|X|$.
+\end{proof}
+
+So, passing from the degree $T$ to the degree $(\frac23)^rT$, one keeps a proportion $(\log T)^{-Cr}$ of the conditions, and the loss $A$ per condition is divided by $2^r$.
+
+\begin{lemma}\label{lem:approxlagrange}
+Let $X\subset(-1,1)^m$ be finite and let $P_x\in\cP_T$, $x\in X$, satisfy $\lVert P_x\rVert\le\mathsf M$ and $|P_x(x')-\delta_{xx'}|\le\frac1{2|X|}$ for $x,x'\in X$. Then all $|X|$ singular values of $\cP_T\to\C^X$ are at least $(2|X|^{1/2}\mathsf M)^{-1}$.
+\end{lemma}
+
+\begin{proof}
+Let $E$ be the evaluation map, $0\ne c\in\C^X$ and $P=\sum_xc_xP_x$. Then $|EP-c|\le|X|^{1/2}\max_{x'}\sum_x\frac{|c_x|}{2|X|}\le\frac12|c|$ and $\lVert P\rVert\le\mathsf M|X|^{1/2}|c|$. So $\frac12|c|^2\le|\langle EP,c\rangle|\le\lVert P\rVert\,\lVert E^*c\rVert\le\mathsf M|X|^{1/2}|c|\,\lVert E^*c\rVert$.
+\end{proof}
+
+\begin{lemma}\label{lem:select}
+If $\rka_X(t,\sigma)\ge k\ge1$, then there are $X'\subset X$ with $|X'|=k$ and $\lambda_x\in\cP_t$, $x\in X'$, with $\lambda_x(x')=\delta_{xx'}$ for $x,x'\in X'$ and $\lVert\lambda_x\rVert\le|X|^{1/2}/\sigma$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal S\subset\cP_t$ be spanned by $k$ right singular vectors with singular values at least $\sigma$; so $\sum_X|P|^2\ge\sigma^2\lVert P\rVert^2$ for $P\in\mathcal S$. Let $P_1,\dots,P_k$ be a basis of $\mathcal S$, and choose $X'\subset X$ with $|X'|=k$ such that $|\det(P_i(x))_{i\le k,\,x\in X'}|$ is maximal. It is not zero, since $\mathcal S\to\C^X$ is injective. Let $\lambda_x\in\mathcal S$, $x\in X'$, be the Lagrange functions of $X'$. For $y\in X$ the number $\lambda_x(y)$ is the quotient of two such determinants, that for $X'$ with $x$ replaced by $y$ and that for $X'$; so $|\lambda_x(y)|\le1$. Hence $\sigma^2\lVert\lambda_x\rVert^2\le\sum_X|\lambda_x|^2\le|X|$.
+\end{proof}
+
+\begin{lemma}\label{lem:size}
+Let $P\in\cP_t$. \textup{(i)} On $[-1,1]^m$, $|P|\le(2t+2)^{m/2}\lVert P\rVert$, and $|\partial_jP(x)|\le2t(2t+2)^{m/2}\lVert P\rVert$ if $|x|_\infty\le\frac12$. \textup{(ii)} For $z\in\C^m$, $|P(z)|\le(2t+2)^{m/2}\lVert P\rVert\prod_{j=1}^m\mathsf B_t(z_j)$, where $\mathsf B_t(\zeta)=(1+2|\zeta|)^t$ for $\zeta\in\C$; for those $j$ with $|\Re z_j|\le\frac34$ the factor $\mathsf B_t(z_j)$ may be replaced by $e^{2t|\Im z_j|}$.
+\end{lemma}
+
+\begin{proof}
+Let $T_i$ be the Chebyshev polynomials. The functions $\prod_j\eps_{\beta_j}T_{\beta_j}(x_j)$, $0\le\beta_j\le t$, with $\eps_0=1$ and $\eps_i=\sqrt2$ for $i\ge1$, form an orthonormal basis of $\cP_t$. So the claims follow from the Cauchy--Schwarz inequality and the following bounds for $0\le i\le t$. First, $|T_i|\le1$ on $[-1,1]$, and $|T_i'(x)|=i|U_{i-1}(x)|\le i(1-x^2)^{-1/2}\le2i$ for $|x|\le\frac12$. Second, $|T_i(\zeta)|\le(|\zeta|+(1+|\zeta|^2)^{1/2})^i\le(1+2|\zeta|)^i$. Third, let $|\Re\zeta|\le\frac34$ and $\zeta=\cos\vartheta$ with $\vartheta\in\C$, and put $v=|\Im\vartheta|$. Then $|\cos\Re\vartheta|\cosh v\le\frac34$, so $|\sin\Re\vartheta|\ge\frac12$, and $|\Im\zeta|=|\sin\Re\vartheta|\sinh v\ge\frac12v$. Therefore $|T_i(\zeta)|=|\cos(i\vartheta)|\le e^{iv}\le e^{2i|\Im\zeta|}$, where $i$ is the index of $T_i$.
+\end{proof}
+
+For a polynomial $Q$ on $\R^m$ and $\rho>0$ we write $\nm Q\rho=\lVert Q(4\rho\,\cdot)\rVert$. If $Q\in\cP_D$, then by Lemma~\ref{lem:size}, for $s\in\C^m$,
+\begin{equation}\label{eq:Qsize}
+|Q(s)|\le(2D+2)^{m/2}\,\nm Q\rho\,\prod_{j=1}^m\mathsf B_D\Bigl(\frac{s_j}{4\rho}\Bigr).
+\end{equation}
+
+\section{From peaks to interpolation nodes}\label{sec:nodes}
+
+This section is deterministic. For $\rho>0$ let $B(\rho)$ and $\bar B(\rho)$ be the open and closed balls of radius $\rho$ about $0$ in $\R^m$, and let
+\[
+\cut(z)=4\rho^2-z\cdot z,\qquad z\cdot z=\sum_{j=1}^mz_j^2\qquad(z\in\C^m).
+\]
+The volume of a set $E\subset\R^m$ is denoted by $|E|$.
+
+\begin{lemma}[Points with a prescribed gradient]\label{lem:grad}
+Let $\rho,\tau>0$ and $\Gamma\ge1$, and let $u$ be a real $C^\infty$ function on a neighbourhood of $\bar B(2\rho)$. Let $W_1,\dots,W_K\subset B(2\rho)$ be pairwise disjoint connected open sets and $y_i\in W_i\cap\bar B(\rho)$ such that $u\ne0$ in $W_i$, $u=0$ on $\partial W_i\cap B(2\rho)$, $|u(y_i)|\ge\tau$, and $|u|\le\Gamma|u(y_i)|$ in $W_i$. Put $\varphi=\cut u$, $\delta=\frac38\rho\tau$ and $\Jac_0=\frac14(\delta/2\rho)^m$. There is a Borel set $\Xi\subset\bar B(\delta)$ with $|\Xi|\ge\frac12|\bar B(\delta)|$ such that for every $\xi\in\Xi$ at least $K/2$ of the sets $W_i$ contain a point $x_i$ with
+\[
+\nabla\varphi(x_i)=\xi,\qquad|\det D^2\varphi(x_i)|\ge\Jac_0,\qquad\cut(x_i)\ge\frac{3\rho^2}{2\Gamma}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $W=W_i$, $y=y_i$, let $\varsigma$ be the sign of $u$ in $W$, and $\xi\in\bar B(\delta)$. We have $\varphi=0$ on $\partial W$. Let $g(x)=\varsigma\varphi(x)-\varsigma\xi\cdot(x-y)$ on $\overline W$. As $\cut(y)\ge3\rho^2$, $g(y)\ge3\rho^2|u(y)|\ge3\rho^2\tau$, while $g\le4\rho\delta=\frac32\rho^2\tau$ on $\partial W$. So $g$ attains its maximum over $\overline W$ at a point $x\in W$, and $\nabla\varphi(x)=\xi$. Moreover
+\[
+\cut(x)|u(x)|=\varsigma\varphi(x)\ge g(x)-4\rho\delta\ge g(y)-\tfrac32\rho^2\tau\ge\tfrac32\rho^2|u(y)|\ge\frac{3\rho^2}{2\Gamma}|u(x)|,
+\]
+and $u(x)\ne0$. This proves the first and the last property for every $\xi\in\bar B(\delta)$.
+
+Let $\Xi_i$ be the image of $\{x\in W_i:|\det D^2\varphi(x)|<\Jac_0\}$ under $\nabla\varphi$, intersected with $\bar B(\delta)$. It is a Borel set, since an open subset of $\R^m$ is a countable union of compact sets. By the area formula $|\Xi_i|\le\Jac_0|W_i|\le\Jac_0|B(2\rho)|=\frac14|\bar B(\delta)|$. If $\xi\notin\Xi_i$, then the point found in $W_i$ satisfies $|\det D^2\varphi|\ge\Jac_0$. Let $\Xi$ be the set of the $\xi\in\bar B(\delta)$ that lie in at most $K/2$ of the sets $\Xi_i$. The integral of $\#\{i:\xi\in\Xi_i\}$ over $\bar B(\delta)$ is at most $\frac K4|\bar B(\delta)|$, so $|\bar B(\delta)\setminus\Xi|\le\frac12|\bar B(\delta)|$.
+\end{proof}
+
+At the points $y_i$ themselves $D^2\varphi$ may be almost degenerate. The random choice of $\xi$ removes this difficulty.
+
+\begin{lemma}[Lagrange functions]\label{lem:lagrange}
+Let $\cD\subset\C^m$ be open and convex, let $\varphi$ be holomorphic in $\cD$, and let $x,x'\in\cD$ satisfy $x\ne x'$, $\nabla\varphi(x)=\nabla\varphi(x')$ and $\det D^2\varphi(x)\ne0$. The holomorphic function
+\[
+\cL_x(z)=\frac{\det\int_0^1D^2\varphi(x+s(z-x))\,ds}{\det D^2\varphi(x)}\qquad(z\in\cD)
+\]
+satisfies $\cL_x(x)=1$ and $\cL_x(x')=0$. If $\varphi$ is a polynomial of degree at most $n$ in each variable, then $\cL_x$ is a polynomial of degree at most $mn$ in each variable.
+\end{lemma}
+
+\begin{proof}
+Let $\mathsf A(z)$ be the integral in the numerator. Then $\mathsf A(z)(z-x)=\nabla\varphi(z)-\nabla\varphi(x)$. So $\mathsf A(x')$ annihilates the vector $x'-x\ne0$. The other claims are clear.
+\end{proof}
+
+\begin{proposition}[Selection of nodes]\label{prop:nodes}
+Let $C_g\ge1$. There is $C_*<\infty$, depending only on $m$ and $C_g$, and for every $r\in\N$ there are $h_*<\infty$ and $c_*>0$, depending only on $m$, $C_g$ and $r$, such that the following holds for all $h\ge h_*$. Let $h^{-1}\le b\le\rho\le h$ and $\rho\ge1$, let $u$ be holomorphic in
+\[
+\cD=\{z\in\C^m:|\Re z|_\infty<5\rho,\ |\Im z|_\infty<b\},
+\]
+real on $\cD\cap\R^m$, and $|u|\le e^{C_gh}$ in $\cD$. Let $1\le K\le h^{C_g}$, and let $W_i$, $y_i$, $1\le i\le K$, be as in Lemma~\textup{\ref{lem:grad}} with $\tau=e^{-2h}$, $\Gamma=1$, and with $|u(y_i)|\le e^{-h}$. Let $\varphi=\cut u$, $\delta=\frac38\rho e^{-2h}$ and $k=\lceil c_*K(1+\log h)^{-mr}\rceil$. Then for all $\xi$ in a Borel set $\Xi\subset\bar B(\delta)$ with $|\Xi|\ge\frac12|\bar B(\delta)|$ there are distinct points $x_1,\dots,x_k\in B(2\rho)$ and polynomials $\lambda_1,\dots,\lambda_k\in\cP_t$ with
+\begin{itemize}
+\item[(i)] $\nabla\varphi(x_i)=\xi$, $\det D^2\varphi(x_i)\ne0$, $\cut(x_i)\ge\frac32\rho^2$ and $|u(x_i)|\le e^{-h}$;
+\item[(ii)] $\lambda_i(x_{i'}/4\rho)=\delta_{ii'}$ and $\lVert\lambda_i\rVert\le e^\Lambda$, where $1\le t\le C_*(\frac23)^rh\rho/b$ and $\Lambda\le C_*2^{-r}h+C_*\log h$.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+Let $\Xi$ be the set of Lemma~\ref{lem:grad}, $\xi\in\Xi$, and let $X_0$ be a set that contains one point as in that lemma from each of at least $K/2$ of the sets $W_i$. These points have the properties (i). We have $\log(1/\Jac_0)=2mh+C$. In the convex set $\cD'=\{|\Re z|_\infty<\frac92\rho,|\Im z|_\infty<\frac b2\}$ Cauchy's estimates give $|D^2\varphi|\le C(\rho/b)^2e^{C_gh}$. Since $\rho/b\le h^2$, the functions $\cL_x$ of Lemma~\ref{lem:lagrange}, $x\in X_0$, satisfy $|\cL_x|\le e^{C_g'h}$ in $\cD'$ for $h\ge h_*$, with $C_g'$ depending only on $m$ and $C_g$, and $\cL_x(x')=\delta_{xx'}$ for $x,x'\in X_0$.
+
+\emph{Approximation by polynomials.} Let $\varrho=1+\frac b{16\rho}$. The function $\theta\mapsto\cL_x(4\rho\cos\theta_1,\dots,4\rho\cos\theta_m)$ is even and $2\pi$-periodic in each variable. It is holomorphic and at most $e^{C_g'h}$ for $|\Im\theta_j|<\log\varrho$, because there $|\Re\cos\theta_j|\le\frac12(\varrho+\varrho^{-1})\le1+\frac12(\varrho-1)^2<\frac98$ and $|\Im\cos\theta_j|\le\frac12(\varrho-\varrho^{-1})\le\varrho-1=\frac b{16\rho}$. So its Fourier coefficients are at most $e^{C_g'h}\varrho^{-|\beta_1|-\dots-|\beta_m|}$. For $T\in\N$ let $P_x\in\cP_T$ be the polynomial such that $P_x(\cos\theta)$ is the partial sum of the Fourier series over $|\beta|_\infty\le T$. Then $\lVert P_x\rVert\le e^{C_g'h}$, and at real points of $[-1,1]^m$
+\[
+|P_x(\zeta)-\cL_x(4\rho\zeta)|\le e^{C_g'h}\,m\Bigl(\frac2{1-\varrho^{-1}}\Bigr)^m\varrho^{-T}\le h^Ce^{C_g'h-bT/(32\rho)},
+\]
+as $\log\varrho\ge\frac b{32\rho}$ and $\rho/b\le h^2$. If $T\ge C_g''h\rho/b$ with $C_g''=C_g''(m,C_g)\ge1$ and $h\ge h_*$, this is at most $\frac1{2|X_0|}$. By Lemma~\ref{lem:approxlagrange}, applied to the set $\frac1{4\rho}X_0\subset(-\frac12,\frac12)^m$, all singular values of $\cP_T\to\C^{X_0/4\rho}$ are at least $e^{-2C_g'h}$.
+
+\emph{Reduction of the degree.} Let $s=\lceil C_g''h\rho/(3^rb)\rceil$, $T=3^rs$ and $t=2^rs$. For $h\ge3^r$ we have $T\le2C_g''h\rho/b$, hence $t\le2C_g''(\frac23)^rh\rho/b$ and $\log T\le C\log h$. By Corollary~\ref{cor:rounds}, $\rka_{X_0/4\rho}(t,e^{-A'})\ge c_*K(1+\log h)^{-mr}$ with $A'\le2^{1-r}C_g'h+C\log h$. This number is an integer, so it is at least $k$. Now apply Lemma~\ref{lem:select}.
+\end{proof}
+
+\section{Local properties of the random functions}\label{sec:local}
+
+\subsection{Conventions}\label{sec:conventions}
+From now on $F$ is one of the random functions of Section~\ref{sec:functions}, $X$ is its domain ($X=\R^m$ in the cases (A), (B), (C)), $\ell\in\R$ is fixed, and $f=F-\ell$. The letters $c,C$ denote positive constants whose value may change from line to line; numbered constants are fixed. All these constants depend only on $m$, $\ell$ and the law of $F$ in the cases (A)--(C), and only on $m$, $\ell$ and the constants of the ensemble in the cases (K), (T), (S). We call such constants \emph{absolute}. For the ensembles all statements are meant for large $L$, that is, for $L\ge L_0$, where $L_0$ depends on absolute constants and on the parameters that are displayed. For bounded $L$ the numbers of peaks and of components of $\{F=\ell\}$ are bounded by a constant \cite[Section~2.1]{Ens}, and the bounds in our theorems are trivial if $C$ is large. We put $\dg=n$ for (K) and $\dg=L$ for (T) and (S); so $F$ is a polynomial or trigonometric polynomial of degree at most $C\dg$.
+
+$H$ is the Cameron--Martin space of $F$, and $H_\C=H\oplus iH$ with the Hermitian norm $\lVert\cdot\rVert_H$. For the stationary fields $H_\C$ consists of the functions $g(x)=\int\hat g(\xi)e^{i\xi\cdot x}d\xi$ with $\lVert g\rVert_H^2=\int|\hat g(\xi)|^2p(\xi)^{-1}d\xi<\infty$, where $\hat g=0$ if $p=0$. For the ensembles $H$ is finite-dimensional and described in \cite[Section~2.1]{Ens}. If the continuous linear functionals $\mathsf u,\mathsf u'$ on $H$ (values and derivatives at points) are represented by $v,v'\in H$, then $\E\,\mathsf u(F)\mathsf u'(F)=\langle v,v'\rangle_H$.
+
+\emph{Charts.} For $o\in X$ let $\chi_o(s)=o+s$ if $X=\R^m$, and let $\varrho=\infty$ in this case. For the ensembles let $\varrho=c_1L$, and let $\chi_o$ be the chart of \cite[Section~2.2, (P1)]{Ens}, an injective holomorphic map from $\{s\in\C^m:|s|<\varrho\}$ to the complexification of $X$ which is real on real points, with $\chi_o(0)=o$. In all cases $\frac12|s-s'|\le d(\chi_o(s),\chi_o(s'))\le2|s-s'|$ for $s,s'\in B(\varrho)$, and for $2r<\varrho$
+\begin{equation}\label{eq:charts}
+\Ball(o,r)\subset\chi_o(\bar B(2r)),\qquad\text{in the case (K)}\quad\Ball(o,r)\subset\chi_o(\bar B(2r))\cup\chi_{-o}(\bar B(2r)).
+\end{equation}
+
+\emph{Packing.} If a set has at most $k_0$ points in every ball of radius $1$, then it has at most $Ck_0t^m$ points in every ball of radius $t\ge1$. If its points have mutual distances at least $2t_0$, then it has at most $C(t/t_0)^m$ points in every ball of radius $t\ge t_0$.
+
+\subsection{Local energies}
+Let $b_0=1$ in all cases except (B), and $b_0=m^{-1/2}\min(1,\frac\tau8)$ in the case (B). With an absolute constant $A\ge1$ let
+\[
+\omega(y)=\begin{cases}e^{A|y|^2}&\text{(A), (K)},\\ e^{A|y|}&\text{(C), (T), (S)},\\ 1\text{ if }|y|\le\sqrt m\,b_0,\ \ \infty\text{ otherwise}&\text{(B)}\end{cases}\qquad(y\in\R^m).
+\]
+
+\begin{lemma}\label{lem:energy}
+There are non-negative Hermitian forms $\en_o$, $o\in X$, on $H_\C$ such that
+\begin{itemize}
+\item[(a)] $|g(\chi_o(s))|\le(1+|s|)^m\,\omega(\Im s)\,\en_o(g)^{1/2}$ for $|s|<\varrho-1$, for all $g\in H_\C$ and almost surely for $g=F$ and all $o\in X$;
+\item[(b)] $\sum_{o\in\cC}\en_o(g)\le C_1k_0\lVert g\rVert_H^2$ for all $g\in H_\C$ and every set $\cC\subset X$ with at most $k_0$ points in every ball of radius $1$;
+\item[(c)] $\E\exp\bigl(\frac{\theta_0}{k_0}\sum_{o\in\cC}\en_o(F)\bigr)\le e^{C|\cC|}$ for every finite set $\cC$ as in \textup{(b)}, with an absolute $\theta_0>0$.
+\end{itemize}
+In the case \textup{(K)}, $\en_{-o}=\en_o$.
+\end{lemma}
+
+\begin{proof}
+\emph{Properties (a), (b), and $\E\,\en_o(F)\le C$.} For the ensembles this is property (P2) of \cite[Section~2.2]{Ens}, verified in Section~3 there. In the cases (A)--(C) let, with a large constant $C'$,
+\[
+\en_o(g)=C'\int_{\C^m}|g(z)|^2\,\varpi(\Im z)\,(1+|\Re z-o|)^{-m-1}dz,\qquad\varpi(y)=\begin{cases}e^{-2|y|^2/\beta}&\text{(A)},\\\one\{|y|<\frac\tau4\}&\text{(B)},\\e^{-(2\Lambda_0+1)|y|}&\text{(C)},\end{cases}
+\]
+where $dz$ is Lebesgue measure on $\C^m\cong\R^{2m}$, and in the case (C) $p=0$ outside $\{|\xi|\le\Lambda_0\}$. The function $\xi\mapsto p(\xi)\int e^{-2\xi\cdot y}\varpi(y)dy$ is bounded and integrable: in the case (A) the integral is $Ce^{\beta|\xi|^2/2}$; in the case (B) it is at most $Ce^{\tau|\xi|/2}$, and $p(\xi)\le Ce^{-\tau|\xi|}$ by \cite[Lemma~2.2]{Plane}; and in the case (C) it is at most $C$ for $|\xi|\le\Lambda_0$. In particular the functions in $H_\C$, and almost surely $F$, extend to holomorphic functions on $\C^m$, in the case (B) on $\{|\Im z|<\frac\tau2\}$, compare \cite[Section~2.3]{Plane}. By Plancherel's theorem
+\[
+\int_{\C^m}|g(z)|^2\varpi(\Im z)\,dz=(2\pi)^m\int|\hat g(\xi)|^2\int e^{-2\xi\cdot y}\varpi(y)\,dy\,d\xi\le C\lVert g\rVert_H^2 ,
+\]
+and $\E|F(x+iy)|^2=\int e^{-2\xi\cdot y}p(\xi)d\xi$. Since $\sum_{o\in\cC}(1+|x-o|)^{-m-1}\le Ck_0$, this gives (b) and $\E\,\en_o(F)\le C$. For (a) let $z_0=o+s$ and $r_0=1$, in the case (B) $r_0=\min(1,\frac\tau8)$ and $|\Im s|\le r_0$. By the mean value inequality $|g(z_0)|^2\le C\int_{|z-z_0|<r_0}|g(z)|^2dz$. On the domain of integration $\varpi(\Im z)^{-1}\le C\omega(\Im s)^2$ if $A$ is large, and $1+|\Re z-o|\le2+|s|$. So $|g(z_0)|^2\le\frac C{C'}(2+|s|)^{m+1}\omega(\Im s)^2\en_o(g)$, and $m+1\le2m$.
+
+\emph{Property (c).} The quadratic form $\sum_{o\in\cC}\en_o$ on $H$ is bounded by $C_1k_0$, and its trace is $\E\sum_{o\in\cC}\en_o(F)\le C|\cC|$. If $\beta_i$ are its eigenvalues, then $\sum_{\cC}\en_o(F)$ has the law of $\sum_i\beta_i\xi_i^2$ with independent standard normal $\xi_i$. For $\theta\le1/(4C_1k_0)$ we have $\E e^{\theta\sum\beta_i\xi_i^2}=\prod_i(1-2\theta\beta_i)^{-1/2}\le e^{2\theta\sum\beta_i}$.
+\end{proof}
+
+\subsection{Windows}\label{sec:windows}
+Let $\eps_1=\frac1{64(m+1)}$. Let $\rho>0$, $h\ge1$, $D\in\N$, let $I$ be a finite set, and for $i\in I$ let $\chi_i$ be a smooth map from a neighbourhood of $\bar B(2\rho)$ to $X$. We say that the family $(\chi_i)_{i\in I}$ \emph{has windows of degree $D$ at the height $h$ on $B(2\rho)$} if there are smooth complex functions $w_i$ on $B(2\rho)$ and linear maps $\cW_i:\cP_D\to H_\C$ with $\cW_i[Q]\circ\chi_i=w_iQ$ on $B(2\rho)$, such that for all $i\in I$ and $Q\in\cP_D$
+\begin{itemize}
+\item[(W1)] $|w_i|\ge e^{-\eps_1h/16}$ and $|\nabla w_i|\le e^{\eps_1h/16}$ on $B(2\rho)$;
+\item[(W2)] $\lVert\cW_i[Q]\rVert_H\le e^{\eps_1h/16}\,\nm Q\rho$;
+\item[(W3)] for $j\in I\setminus\{i\}$ the function $g=\cW_i[Q]\circ\chi_j$ satisfies $|g|+|\nabla g|\le e^{-2h}d_{ij}\,\nm Q\rho$ on $B(2\rho)$, with numbers $d_{ij}\ge0$ such that $\sum_{j\ne i}d_{ij}\le1$.
+\end{itemize}
+Here $\nm Q\rho$ is the norm in \eqref{eq:Qsize}. For $h\ge1$ and a number $\eta_1\in(0,1]$ let
+\begin{equation}\label{eq:radii}
+\begin{aligned}
+\text{(A), (K)}\quad&\rho_h=b_h=(\eta_1 h)^{1/2};\\
+\text{(C), (T), (S)}\quad&\rho_h=b_h=\eta_1 h;\\
+\text{(B)}\quad&\rho_h=h,\quad b_h=b_0 .
+\end{aligned}
+\end{equation}
+
+\begin{proposition}\label{prop:windows}
+There are absolute constants $\eta_1,\delta_1\in(0,1]$, $L_1,h_1<\infty$ and, for the ensembles, $c_2>0$ with the following property. Let $h_{\max}=\infty$ in the cases \textup{(A)--(C)} and $h_{\max}=c_2\dg$ for the ensembles. For $h_1\le h\le h_{\max}$ we have $h^{-1}\le b_h\le\rho_h\le h$, $\rho_h\ge1$ and $6\sqrt m\rho_h<\varrho-1$, and if $(o_i)_{i\in I}$ is a finite family in $X$ with $d(o_i,o_j)\ge L_1\rho_h$ for $i\ne j$, then the charts $(\chi_{o_i})_{i\in I}$ have windows of degree $\lfloor\delta_1h\rho_h/b_h\rfloor$ at the height $h$ on $B(2\rho_h)$.
+\end{proposition}
+
+\begin{proof}
+The first claims are clear if $h_1$ is large and $c_2$ is small. Let $\rho=\rho_h$ and $D=\lfloor\delta_1h\rho_h/b_h\rfloor$, so $D\le h^3$ for $h\ge h_1$. It suffices to find for every $o\in X$ a function $w$ on $B(2\rho)$ and a linear map $\cW:\cP_D\to H_\C$ with $\cW[Q]\circ\chi_o=wQ$, with (W1), (W2), and such that for $o'\in X$ with $d':=d(o,o')\ge L_1\rho$
+\begin{equation}\label{eq:decay}
+|\cW[Q](\chi_{o'}(s))|\le e^{-3h}d'^{-2m}\,\nm Q\rho\qquad(|\Re s|\le2\rho+1,\ |\Im s|\le b_0).
+\end{equation}
+Then (W3) follows by Cauchy's estimates, with $d_{ij}=d(o_i,o_j)^{-2m}$; the sum of these numbers is at most $1$ by packing, if $h\ge h_1$. We choose $\eta_1$ first, then $\delta_1$, then $L_1$, and then $h_1$. Let $\nm Q\rho=1$. We denote by $h^C$ factors that are bounded by a fixed power of $h$.
+
+\emph{Case (A).} Let $\cW[Q](z)=e^{-(z-o)\cdot(z-o)/(4\alpha)}Q(z-o)$, so $w(s)=e^{-s\cdot s/(4\alpha)}$. (W1): on $B(2\rho)$, $w\ge e^{-\eta_1 h/\alpha}$ and $|\nabla w|\le\rho/\alpha$. Take $\eta_1\le\eps_1\alpha/16$. (W2): since $\int e^{-2\xi\cdot y-|y|^2/\alpha}dy=Ce^{\alpha|\xi|^2}$, Plancherel's theorem and the lower bound for $p$ give for $g=\cW[Q]$
+\[
+\lVert g\rVert_H^2\le C\int|\hat g(\xi)|^2e^{\alpha|\xi|^2}d\xi=C\int_{\C^m}|g(z)|^2e^{-|\Im z|^2/\alpha}dz=C\int_{\C^m}|Q(s)|^2e^{-|s|^2/(2\alpha)}ds,
+\]
+because $|e^{-s\cdot s/(4\alpha)}|^2=e^{-(|\Re s|^2-|\Im s|^2)/(2\alpha)}$. By \eqref{eq:Qsize} and $2\log(1+v)\le1+v^2$,
+\[
+|Q(s)|^2\le h^C\prod_j\Bigl(1+\frac{|s_j|}{2\rho}\Bigr)^{2D}\le h^C\exp\Bigl(mD+\frac{D|s|^2}{4\rho^2}\Bigr)\le h^C\exp\Bigl(m\delta_1h+\frac{\delta_1|s|^2}{4\eta_1}\Bigr).
+\]
+If $\delta_1\le\eta_1/\alpha$ and $m\delta_1\le\eps_1/16$, then $\lVert g\rVert_H\le h^Ce^{m\delta_1h/2}\le e^{\eps_1h/16}$ for $h\ge h_1$. \eqref{eq:decay}: let $L_1\ge8$ and $z=o'-o+s$. Then $|\Re z|\ge\frac{d'}2$ and $|z|\le2d'$, so $|w(z)|\le Ce^{-d'^2/(16\alpha)}$ and $|Q(z)|\le h^C(1+\frac{d'}\rho)^{mD}$. As $\log(1+v)\le v\le v^2/L_1$ for $v\ge L_1$,
+\[
+(1+d'/\rho)^{mD}\le\exp\Bigl(\frac{m\delta_1h\,d'^2}{L_1\eta_1 h}\Bigr)\le e^{d'^2/(32\alpha)}\qquad\text{if }L_1\ge32m .
+\]
+So the left side of \eqref{eq:decay} is at most $h^Ce^{-d'^2/(32\alpha)}$. Here $e^{-d'^2/(64\alpha)}\le e^{-L_1^2\eta_1 h/(64\alpha)}\le e^{-4h}$ if $L_1$ is large, and $e^{-d'^2/(64\alpha)}\le Cd'^{-2m}$.
+
+\emph{Case (C).} Let $p\ge c_0$ almost everywhere on the ball of radius $\delta_0\le1$ about $\xi_0$, let $c_*=\frac{\delta_0}{2\sqrt m}$, $N=\lceil\eta_1 h\rceil$, $\sinc v=\frac{\sin v}v=\int_0^1\cos(vt)dt$, and
+\[
+\cW[Q](z)=w(z-o)Q(z-o),\qquad w(s)=e^{i\xi_0\cdot s}\prod_{j=1}^m\sinc\Bigl(\frac{c_*s_j}{2N}\Bigr)^{2N}.
+\]
+For large $h$ we have $\rho\le N\le2\rho$. (W1): on $B(2\rho)$ the arguments of $\sinc$ are at most $c_*\le\frac12$ in modulus, so $|w|\ge(1-\frac{c_*^2}6)^{2Nm}\ge e^{-mN}\ge e^{-\eps_1h/16}$ if $\eta_1\le\frac{\eps_1}{32m}$ and $h\ge h_1$. As $|\sinc|,|\sinc'|\le1$ on $\R$, $|\nabla w|\le|\xi_0|+1$. (W2): the Fourier transform of $w$ is supported in $\xi_0+[-c_*,c_*]^m$, and multiplication by a polynomial does not enlarge the support. On $\R^m$ we have $|w(s)|\le\prod_j\min(1,\frac{2N}{c_*|s_j|})^{2N}$. We take $\delta_1\le\frac{\eta_1}{2m}$, so $mD\le\frac N2$. Then $wQ\in L^2(\R^m)$, and since $p\ge c_0$ on the support of its Fourier transform,
+\[
+\lVert\cW[Q]\rVert_H^2\le C\int_{\R^m}|w(s)Q(s)|^2ds\le h^C\biggl(\int_\R\min\Bigl(1,\frac{2N}{c_*|v|}\Bigr)^{4N}\Bigl(1+\frac{|v|}{2\rho}\Bigr)^{2D}dv\biggr)^m .
+\]
+The part $|v|\le4\rho/c_*$ of the last integral is at most $\frac{8\rho}{c_*}(1+\frac2{c_*})^{2D}$. In the rest substitute $|v|=4\rho v'/c_*$, $v'\ge1$; since $\frac{2N}{c_*|v|}\le\frac1{v'}$ and $1+\frac{2v'}{c_*}\le v'(1+\frac2{c_*})$, it is at most $\frac{8\rho}{c_*}(1+\frac2{c_*})^{2D}\int_1^\infty v'^{2D-4N}dv'$. Altogether $\lVert\cW[Q]\rVert_H\le h^C(1+\frac2{c_*})^{m\delta_1h}\le e^{\eps_1h/16}$ if $\delta_1$ is small. \eqref{eq:decay}: let $L_1\ge8$ and $z=o'-o+s$. Some coordinate satisfies $|\Re z_l|\ge\frac{d'}{2\sqrt m}$, and $|z|\le2d'$. We use $|\sinc v|\le e^{|\Im v|}\min(1,|\Re v|^{-1})$. The exponential factors contribute at most a constant, so
+\[
+|w(z)Q(z)|\le C\Bigl(\frac{8\sqrt m\rho}{c_*d'}\Bigr)^{2N}h^C\Bigl(1+\frac{d'}\rho\Bigr)^{mD}\le h^C\Bigl(\frac{C_2\rho}{d'}\Bigr)^N\le h^C\Bigl(\frac{C_2\rho}{d'}\Bigr)^{2m}\Bigl(\frac{C_2}{L_1}\Bigr)^{N-2m},
+\]
+with $C_2=C_2(c_*,m)\le L_1$ and $N\ge2m$; we used $(1+\frac{d'}\rho)^{mD}\le(\frac{2d'}\rho)^N$. If $L_1\ge C_2e^{5/\eta_1}$, the last factor is at most $Ce^{-5h}$.
+
+\emph{Case (B).} Here $\rho=h$ and $D=\lfloor\delta_1h^2/b_0\rfloor$. Assume $b>0$ in \eqref{eq:L}, and note that $p=(2\pi)^{-m}|\hat q|^2$. If $g$ is entire and $|g(x+iy)|\le C(g)e^{-|x|}$ for $|y|\le b$, with a constant $C(g)$, then
+\begin{equation}\label{eq:normB}
+\lVert g\rVert_H\le C\sup_{|y|\le b/2}\int_{\R^m}|g(x+iy)|\,dx .
+\end{equation}
+Indeed, shifting the contour of integration we get $|\hat g(\xi)|\le(2\pi)^{-m}e^{\xi\cdot y}\int|g(x+iy)|dx$; put $y=-\frac b2\xi/|\xi|$ and use \eqref{eq:L}. Let
+\[
+\cW[Q](z)=w(z-o)Q(z-o),\qquad w(s)=\prod_{j=1}^m\psi(s_j),\qquad\psi(\zeta)=\pi^{-1/2}\int_{-5\rho/2}^{5\rho/2}e^{-(\zeta-v)^2}dv .
+\]
+(W1): for real $\zeta$ with $|\zeta|\le2\rho$ we have $\psi(\zeta)\ge1-e^{-\rho^2/4}\ge\frac12$, and $|\psi|\le1$, $|\psi'|\le2$ on $\R$. So $2^{-m}\le w$ and $|\nabla w|\le2m$ on $B(2\rho)$. (W2): let $\zeta=x+iy$, $|y|\le b$, and $v=(|x|-\frac52\rho)_+$. Then $|\psi(\zeta)|\le e^{b^2}e^{-v^2}$. We claim that, with the function $\mathsf B_D$ of Lemma~\ref{lem:size} and the alternative stated there for $|x|\le3\rho$,
+\begin{equation}\label{eq:psiB}
+|\psi(\zeta)|\,\mathsf B_D\Bigl(\frac\zeta{4\rho}\Bigr)\le Ce^{\delta_1hb/b_0}\,e^{-v^2/2}\qquad(|y|\le b).
+\end{equation}
+For $|x|\le3\rho$ this is clear, since then the second factor may be taken to be $e^{2D|y|/(4\rho)}$. Let $|x|>3\rho$. Then $v>\frac\rho2$, and for $\rho\ge2b$ we have $1+\frac{|\zeta|}{2\rho}\le1+\frac{v+\frac52\rho+b}{2\rho}\le\frac52+\frac v{2\rho}\le\frac{6v}\rho$, so that
+\[
+\mathsf B_D\Bigl(\frac\zeta{4\rho}\Bigr)\le\Bigl(\frac{6v}\rho\Bigr)^D\le\exp\Bigl(\frac{6Dv}\rho\Bigr)\le\exp\Bigl(\frac{6\delta_1hv}{b_0}\Bigr)\le\exp\Bigl(\frac{12\delta_1v^2}{b_0}\Bigr)\le e^{v^2/2}
+\]
+if $\delta_1\le\frac{b_0}{24}$, because $h=\rho\le2v$. This proves \eqref{eq:psiB}. By \eqref{eq:Qsize} and \eqref{eq:psiB} the function $\cW[Q]$ decays as required for \eqref{eq:normB}, and $\int|\cW[Q](x+iy)|dx\le h^Ce^{m\delta_1hb/b_0}$ for $|y|\le b$. So (W2) holds if $\delta_1$ is small. \eqref{eq:decay}: we may assume $b_0\le b$, since \eqref{eq:L} remains true if $b$ is increased. Let $L_1\ge20\sqrt m$ and $z=o'-o+s$. Some coordinate satisfies $|\Re z_l|\ge\frac{d'}{2\sqrt m}\ge10\rho$, so the corresponding $v$ is at least $\frac{d'}{4\sqrt m}$, and by \eqref{eq:Qsize} and \eqref{eq:psiB} $|\cW[Q](o'+s)|\le h^Ce^{Ch}e^{-d'^2/(32m)}$. This is at most $e^{-3h}d'^{-2m}$ for $h\ge h_1$, because $d'\ge L_1h$.
+
+\emph{The ensembles.} Let $q_*=2$ for (K) and $q_*=1$ for (T), (S), so $\rho^{q_*}=\eta_1 h$. Property (P3) in \cite[Section~2.2]{Ens} provides for $1\le r\le c_0'L$ a linear map $\cW_{o,r}$ from the polynomials $Q$ of total degree at most $3r^{q_*}$ to $H_\C$ and a holomorphic function $w_{o,r}$ with $\cW_{o,r}[Q]\circ\chi_o=w_{o,r}Q$ such that, with $|Q|_r=\sup\{|Q(s)|:s\in\C^m,|s|<r\}$,
+\begin{gather*}
+|w_{o,r}(s)|\ge e^{-C_3r^{q_*}}\quad(s\in\C^m,\ |s|<12r),\qquad\lVert\cW_{o,r}[Q]\rVert_H\le e^{C_3r^{q_*}}|Q|_r,\\
+|\cW_{o,r}[Q](\chi_{o'}(s))|\le e^{(C_3-\vartheta)r^{q_*}}d(o,o')^{-2m}|Q|_r\quad(s\in\C^m,\ |s|<12r,\ d(o,o')\ge2\gamma(\vartheta)r)
+\end{gather*}
+for every $\vartheta\ge1$, with a finite number $\gamma(\vartheta)$. We apply this with $r=\rho$; this is possible for $h\le h_{\max}$ if $c_2$ is small. Let $\delta_1\le\frac{\eta_1}m$. Then $Q\in\cP_D$ has total degree at most $mD\le\eta_1 h$, and $|Q|_\rho\le h^C(\frac32)^{mD}$ by \eqref{eq:Qsize}. So (W2) holds if $\eta_1$ and $\delta_1$ are small. The first part of (W1) holds if $C_3\eta_1\le\eps_1/16$. By Lemma~\ref{lem:energy}(a), (b) for $g=\cW_{o,\rho}[1]$ we have $|w_{o,\rho}(s)|\le h^Ce^{C_3\eta_1 h}$ for $|\Re s|\le2\rho+1$, $|\Im s|\le1$, and the second part follows from Cauchy's estimates if $\eta_1$ is small. Finally we take $\vartheta=C_3+\frac5{\eta_1}$ and $L_1\ge2\gamma(\vartheta)$; then the left side of \eqref{eq:decay} is at most $e^{-5h}d'^{-2m}h^C(\frac32)^{mD}\le e^{-3h}d'^{-2m}$.
+\end{proof}
+
+From now on $\eta_1,\delta_1,L_1,c_2$ and $h_{\max}$ are fixed as in the proposition.
+
+\subsection{Peaks of small height}
+The \emph{height} of a peak $x\in\pk$ is $\log(1/|f(x)|)$. By definition different peaks lie in different components of $\{F\ne\ell\}$, and $|f|\le|f(x)|$ in the component that contains the peak $x$.
+
+\begin{lemma}\label{lem:tall}
+Almost surely, for all $o\in X$, $h\ge1$ and $\rho\ge1$ with $\rho+2<\varrho-1$, the set $\chi_o(\bar B(\rho))$ contains at most
+\[
+C\rho^m\bigl(h+\log(1+\rho)+\log^+\en_o(F)\bigr)^m
+\]
+peaks of height at most $2h$.
+\end{lemma}
+
+\begin{proof}
+We cover $\bar B(\rho)$ by at most $C\rho^m$ balls $B'=\{s\in\R^m:|s-s_0|<\frac{b_0}4\}$ with $s_0\in\bar B(\rho)$. Let $u=f\circ\chi_o$. By Lemma~\ref{lem:energy}(a), $|u|\le V:=|\ell|+C(1+\rho)^m\en_o(F)^{1/2}$ on $\{s\in\C^m:|s-s_0|<b_0\}$. Let $P$ be the Taylor polynomial of $u$ at $s_0$ of degree $D$. By Cauchy's estimates on complex lines through $s_0$, $|u-P|\le V4^{-D}$ on $B'$. We choose $D\le C(h+\log(1+\rho)+\log^+\en_o(F))$ such that this is less than $\tau=\frac12e^{-2h}$. Let $y_1,\dots,y_N\in B'$ be different points that $\chi_o$ maps to peaks of height at most $2h$ with $f>0$. Then $u(y_i)\ge2\tau$, so $P(y_i)>\tau$, and the component of $\{s\in B':P(s)>\tau\}$ that contains $y_i$ lies in $\{u>0\}$. So these components are different for different $i$. By \cite[Lemma~4.1(i)]{Ens} there are at most $(D+1)^m$ of them. The same holds for the peaks with $f<0$.
+\end{proof}
+
+\section{Peaks of one height class}\label{sec:oneclass}
+
+\subsection{The joint density}
+
+\begin{lemma}\label{lem:density}
+For every $C_4\ge1$ there is $h_2<\infty$, depending only on $m$ and $C_4$, with the following property. Let $h\ge h_2$ and $h^{-1}\le\rho\le h$, and let $(\chi_i)_{i\in I}$ be a finite family that has windows of degree $D\le h^{C_4}$ at the height $h$ on $B(2\rho)$. For $i\in I$ let $x_{i,1},\dots,x_{i,k_i}\in B(2\rho)$ be distinct points, $1\le k_i\le h^{C_4}$, and suppose that there are $t\in\N$ with $2t+1\le D$ and $\lambda_{i,1},\dots,\lambda_{i,k_i}\in\cP_t$ with
+\[
+\lambda_{i,b}(x_{i,b'}/4\rho)=\delta_{bb'},\qquad\lVert\lambda_{i,b}\rVert\le e^{\eps_1h/16}.
+\]
+Then, with $F_i=F\circ\chi_i$, the Gaussian vector $(F_i(x_{i,b}),\nabla F_i(x_{i,b}))_{i\in I,\,b\le k_i}$ has a density, and the density is everywhere at most $\prod_{i\in I}e^{k_ih/32}$.
+\end{lemma}
+
+\begin{proof}
+\emph{Test functions.} Fix $i,b$, let $x=x_{i,b}$, $w=w_i$, $\lambda(s)=\lambda_{i,b}(s/4\rho)$, and
+\[
+Q_0(s)=\frac{\lambda(s)^2}{w(x)}\bigl(1-v\cdot(s-x)\bigr),\quad v=\frac{\nabla w(x)}{w(x)}+2\nabla\lambda(x),\qquad Q_\nu(s)=\frac{\lambda(s)^2}{w(x)}(s-x)_\nu\quad(1\le\nu\le m).
+\]
+These polynomials have degree at most $2t+1\le D$ in each variable. Let $G_{i,b,\nu}=\cW_i[Q_\nu]\in H_\C$ for $0\le\nu\le m$. Since $G_{i,b,\nu}\circ\chi_i=wQ_\nu$, $\lambda(x)=1$, and $\lambda$ vanishes at the points $x_{i,b'}$, $b'\ne b$, the values and gradients of $G_{i,b,\nu}\circ\chi_i$ at the points $x_{i,b'}$, $b'\ne b$, are zero. At $x$ the value and the gradient are $1$ and $0$ for $\nu=0$, and $0$ and the $\nu$-th unit vector for $\nu\ge1$.
+
+\emph{Norms.} By Lemma~\ref{lem:size}(i), $|\lambda|\le h^Ce^{\eps_1h/16}$ on the cube $\{|s|_\infty\le4\rho\}$ and $|\nabla\lambda(x)|\le h^Ce^{\eps_1h/16}$; the constants $C$ in this proof depend only on $m$ and $C_4$. With (W1), $|v|\le h^Ce^{\eps_1h/8}$, and $|Q_\nu|\le h^Ce^{5\eps_1h/16}$ on this cube. The norm $\nm{Q_\nu}\rho$ is at most the maximum over the cube. By (W2) and (W3), for $h\ge h_2$,
+\begin{equation}\label{eq:testnorm}
+\lVert G_{i,b,\nu}\rVert_H\le e^{\eps_1h/2},\qquad|G_{i,b,\nu}\circ\chi_j|+|\nabla(G_{i,b,\nu}\circ\chi_j)|\le e^{-h}d_{ij}\ \text{ on }B(2\rho)\quad(j\ne i).
+\end{equation}
+
+\emph{Determinant.} Let $\mathsf u_\mu$, where $\mu$ runs through $\mathsf N=(m+1)\sum_ik_i$ indices, be the functionals on $H$ which give the values and the first partial derivatives of $g\circ\chi_i$ at the points $x_{i,b}$, and let $v_\mu\in H$ represent $\mathsf u_\mu$. The matrix $(\mathsf u_\mu(G_{\mu'}))_{\mu,\mu'}$ is $\mathrm{Id}+\mathsf E$, where $\mathsf E$ has zero blocks for $i=j$. By \eqref{eq:testnorm} the sum of the moduli of the entries in each column of $\mathsf E$ is at most $\sum_{j\ne i}(m+1)k_je^{-h}d_{ij}\le\frac12$ for $h\ge h_2$. So the eigenvalues of $\mathrm{Id}+\mathsf E$ have modulus at least $\frac12$. By the Cauchy--Schwarz inequality in the exterior power and Hadamard's inequality,
+\[
+4^{-\mathsf N}\le|\det(\langle G_{\mu'},v_\mu\rangle_H)|^2\le\det(\langle v_\mu,v_{\mu'}\rangle_H)\prod_\mu\lVert G_\mu\rVert_H^2\le\det(\langle v_\mu,v_{\mu'}\rangle_H)\,e^{\eps_1h\mathsf N}.
+\]
+The matrix $(\langle v_\mu,v_{\mu'}\rangle_H)$ is the covariance matrix of our Gaussian vector. So its density is at most $2^{\mathsf N}e^{\eps_1h\mathsf N/2}\le\prod_ie^{k_ih/32}$ for $h\ge h_2$, as $(m+1)\eps_1=\frac1{64}$.
+\end{proof}
+
+\subsection{A Kac--Rice inequality}
+
+\begin{lemma}\label{lem:KR}
+Let $I$ be a finite set, $\rho,\delta,\sigma,\theta_*,\Jac>0$, $k_i\in\N$ for $i\in I$, and $K=\sum_ik_i$. Let $\chi_i$ be smooth maps from a neighbourhood of $\bar B(2\rho)$ to $X$, $F_i=F\circ\chi_i$, let $\Phi_i$ be real smooth functions on $B(2\rho)\times\R$, and $\varphi_i(x)=\Phi_i(x,F_i(x))$. Let $\cU$ be an open set of tuples $\mathbf x=(x_{i,b})_{i\in I,b\le k_i}$ of points of $B(2\rho)$ with $x_{i,b}\ne x_{i,b'}$ for $b\ne b'$, and let $\mathsf p(\mathbf x)$ be the supremum of the density of $(F_i(x_{i,b}),\nabla F_i(x_{i,b}))_{i,b}$. Suppose that on an event $\cE$ there are Borel sets $\Xi_i\subset\bar B(\delta)$ with $|\Xi_i|\ge\frac12|\bar B(\delta)|$ such that for all $(\xi_i)\in\prod_i\Xi_i$ there is $\mathbf x\in\cU$ with
+\begin{equation}\label{eq:KRconditions}
+\begin{gathered}
+\nabla\varphi_i(x_{i,b})=\xi_i,\qquad|F_i(x_{i,b})-\ell|<\sigma,\qquad|\partial_\tau\Phi_i(x_{i,b},F_i(x_{i,b}))|>\theta_*\qquad(i\in I,\ b\le k_i),\\
+0<\prod_{i,b}|\det D^2\varphi_i(x_{i,b})|<\Jac .
+\end{gathered}
+\end{equation}
+Then $\Pst(\cE)\le2^{|I|}\,\Jac\,(2\sigma\theta_*^{-m})^K\int_\cU\mathsf p(\mathbf x)\,d\mathbf x$.
+\end{lemma}
+
+\begin{proof}
+For $\boldsymbol\xi=(\xi_i)_{i\in I}$ let $\Psi_{\boldsymbol\xi}(\mathbf x)=(\nabla\varphi_i(x_{i,b})-\xi_i)_{i,b}\in\R^{mK}$, so $|\det D\Psi_{\boldsymbol\xi}(\mathbf x)|=\prod|\det D^2\varphi_i(x_{i,b})|$. Let $\mathsf B_\epsilon$ be the ball of radius $\epsilon$ about $0$ in $\R^{mK}$, and
+\[
+\mathcal Z_\epsilon(\boldsymbol\xi)=\frac1{|\mathsf B_\epsilon|}\int_\cU\one\{|\Psi_{\boldsymbol\xi}(\mathbf x)|<\epsilon\ \text{and \eqref{eq:KRconditions} holds except for the first equation}\}\,|\det D\Psi_{\boldsymbol\xi}(\mathbf x)|\,d\mathbf x .
+\]
+If some $\mathbf x\in\cU$ satisfies \eqref{eq:KRconditions}, then $\Psi_{\boldsymbol\xi}$ maps a neighbourhood of $\mathbf x$, on which the open conditions persist, diffeomorphically onto a neighbourhood of $0$, and $\mathcal Z_\epsilon(\boldsymbol\xi)\ge1$ for all small $\epsilon$. Let the $\xi_i$ be independent, uniformly distributed in $\bar B(\delta)$, and independent of $F$. Then on $\cE$ the conditional expectation given $F$ of $\liminf\mathcal Z_\epsilon(\boldsymbol\xi)$, taken over $\epsilon=1/j$, $j\to\infty$, is at least $2^{-|I|}$. By Markov's inequality and Fatou's lemma
+\[
+\Pst(\cE)\le2^{|I|}\sup_{\boldsymbol\xi}\liminf_{\epsilon\to0}\E\,\mathcal Z_\epsilon(\boldsymbol\xi).
+\]
+We have $\nabla\varphi_i(x)=\partial_x\Phi_i(x,F_i(x))+\partial_\tau\Phi_i(x,F_i(x))\nabla F_i(x)$. For fixed $\mathbf x$ and given values $F_i(x_{i,b})$, $\Psi_{\boldsymbol\xi}(\mathbf x)$ is an affine function of the gradients $\nabla F_i(x_{i,b})$ with the Jacobian $\prod_{i,b}|\partial_\tau\Phi_i|^m\ge\theta_*^{mK}$ on the set in question. So the probability of the event in the definition of $\mathcal Z_\epsilon$ is at most $\mathsf p(\mathbf x)(2\sigma)^K\theta_*^{-mK}|\mathsf B_\epsilon|$, and $\E\mathcal Z_\epsilon(\boldsymbol\xi)\le\Jac\int_\cU\mathsf p(\mathbf x)(2\sigma)^K\theta_*^{-mK}d\mathbf x$.
+\end{proof}
+
+\subsection{Many peaks of one class in separated balls}
+Let $\eps_0=\frac1{8m}$.
+
+\begin{proposition}\label{prop:oneclass}
+There are absolute constants $h_3,C_5<\infty$ and $c_3>0$ such that the following holds for $h_3\le h\le h_{\max}$. Let $(o_i)_{i\in I}$ be a finite non-empty family in $X$ with $d(o_i,o_j)\ge L_1\rho_h$ for $i\ne j$, and let $K_i\in\N$. Let $\cE$ be the event that for every $i\in I$ we have $\en_{o_i}(F)\le e^{2\eps_0h}$ and $\Ball(o_i,\frac12\rho_h)$ contains at least $K_i$ peaks with height in $[h,2h]$. Then
+\[
+\Pst(\cE)\le\prod_{i\in I}\exp\Bigl(-\frac{c_3h}{(1+\log h)^{C_5}}\,K_i\Bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+Let $\rho=\rho_h$, $b=b_h$, and let $h_3$ be sufficiently large at every step.
+
+\emph{Step 1: constants.} Let $\en_o(F)\le e^{2\eps_0h}$. By Lemma~\ref{lem:energy}(a) and \eqref{eq:radii} we have $|f\circ\chi_o|\le e^{C_gh}$ on the set $\cD$ of Proposition~\ref{prop:nodes}, with an absolute constant $C_g\ge2m+1$, because $\omega(\Im s)\le e^{Amh}$ there. Moreover
+\begin{equation}\label{eq:smallgrowth}
+|f\circ\chi_o(s)|\le h^Ce^{\eps_0h}\qquad(|\Re s|\le2\rho+1,\ |\Im s|\le b_0).
+\end{equation}
+Let $C_*$ be the constant of Proposition~\ref{prop:nodes} for this $C_g$. We fix $r\in\N$ with $3C_*(\frac23)^r\le\frac{\delta_1}2$ and $C_*2^{-r}\le\frac{\eps_1}{32}$, and put $C_5=mr$.
+
+\emph{Step 2: nodes.} In the case (K) at least half of the peaks in $\Ball(o_i,\frac12\rho)$ lie in one of the two sets $\chi_{\pm o_i}(\bar B(\rho))$, by \eqref{eq:charts}. So $\cE$ is the union of $2^{|I|}$ events $\cE'$, in which the signs are fixed. The points $-o_i$ have the same energies and the same mutual distances as the $o_i$. Replacing $o_i$ by $-o_i$ if necessary we may assume that on $\cE'$ every set $\chi_{o_i}(\bar B(\rho))$ contains at least $K_i'=\lceil K_i/2\rceil$ of the peaks. In the other cases this holds on $\cE'=\cE$. By Lemma~\ref{lem:tall} $\cE'$ is empty (up to a null set) if $K_i'>h^{2m+1}$ for some $i$. So let $K_i'\le h^{2m+1}\le h^{C_g}$. Put $F_i=F\circ\chi_{o_i}$, $\varphi_i=\cut\cdot(F_i-\ell)$, $\delta=\frac38\rho e^{-2h}$ and $k_i=\lceil c_*K_i'(1+\log h)^{-mr}\rceil$.
+
+On $\cE'$ we apply Proposition~\ref{prop:nodes} to $u=F_i-\ell$ and to $K_i'$ of the points $y$ that $\chi_{o_i}$ maps to the peaks; the sets $W$ are the components of $\{s\in B(2\rho):F_i(s)\ne\ell\}$ that contain them. We obtain Borel sets $\Xi_i\subset\bar B(\delta)$, which depend on $F$, with $|\Xi_i|\ge\frac12|\bar B(\delta)|$, such that for $\xi_i\in\Xi_i$ there are $k_i$ points $x_{i,b}$ and polynomials $\lambda_{i,b}\in\cP_t$ with the properties (i), (ii) of the proposition for the gradient $\xi_i$. By the choice of $r$ we have $2t+1\le3t\le\frac12\delta_1h\rho/b\le\lfloor\delta_1h\rho/b\rfloor$ and $\Lambda\le\eps_1h/16$. By Proposition~\ref{prop:windows} and Lemma~\ref{lem:density}, the supremum $\mathsf p(\mathbf x)$ of the density of $(F_i(x_{i,b}),\nabla F_i(x_{i,b}))_{i,b}$ satisfies $\mathsf p(\mathbf x)\le\prod_ie^{k_ih/32}$ for every tuple $\mathbf x$ that is obtained in this way.
+
+\emph{Step 3: Kac--Rice.} Let $K=\sum_ik_i$. We apply Lemma~\ref{lem:KR} to $\cE'$ with $\Phi_i(x,\tau)=\cut(x)(\tau-\ell)$, $\sigma=2e^{-h}$, $\theta_*=1$, the open set $\cU$ of all tuples with $x_{i,b}\in B(2\rho)$, $x_{i,b}\ne x_{i,b'}$ for $b\ne b'$, $\cut(x_{i,b})>1$, and $\mathsf p(\mathbf x)<2\prod_ie^{k_ih/32}$, and
+\[
+\Jac=2\bigl(h^Ce^{\eps_0h}\bigr)^{mK}.
+\]
+$\cU$ is open, since $\mathsf p$ is a negative power of a determinant that depends continuously on $\mathbf x$. By \eqref{eq:smallgrowth} and Cauchy's estimates $|\det D^2\varphi_i|\le(h^Ce^{\eps_0h})^m$ on $B(2\rho)$, and $\partial_\tau\Phi_i=\cut\ge\frac32\rho^2>1$ at the selected points. So the hypotheses hold by Step 2. The lemma gives
+\[
+\Pst(\cE')\le2^{|I|}\cdot2\bigl(h^Ce^{\eps_0h}\bigr)^{mK}(4e^{-h})^K|B(2\rho)|^K\cdot2\prod_ie^{k_ih/32}\le4\cdot2^{|I|}\prod_{i\in I}e^{-k_ih/2},
+\]
+since $m\eps_0=\frac18$ and $h^C\le e^{h/8}$. Hence $\Pst(\cE)\le4\cdot4^{|I|}\prod_ie^{-k_ih/2}\le\prod_ie^{-k_ih/4}$, and $k_i\ge\frac{c_*}2K_i(1+\log h)^{-C_5}$.
+\end{proof}
+
+\section{All height classes}\label{sec:allheights}
+
+\begin{proposition}\label{prop:low}
+Let $R_1\ge1$, $k_0\in\N$ and $\eta\in(0,1]$. There are $h_0,C<\infty$, depending on $R_1$, $k_0$, $\eta$ and absolute constants, such that for every finite non-empty set $\cC\subset X$ with at most $k_0$ points in every ball of radius $1$
+\[
+\Pst\Bigl\{\#\Bigl\{x\in\pk\cap\bigcup_{a\in\cC}\Ball(a,R_1):\ h_0\le\log\frac1{|f(x)|}\le h_{\max}\Bigr\}>\eta|\cC|\Bigr\}\le Ce^{-|\cC|}.
+\]
+\end{proposition}
+
+\begin{proof}
+Let $h_j=2^jh_0$ for those $j\ge0$ with $h_j\le h_{\max}$. The height of every peak in question lies in $[h_j,2h_j]$ for one of these $j$. Let $\eta_h=\eta h^{-1/2}$. If $h_0\ge49$, then $\sum_j2\eta_{h_j}\le2\eta h_0^{-1/2}(1-2^{-1/2})^{-1}\le\eta$. We show that for large $h_0$ and for every $h=h_j$ the number of the peaks in $\bigcup_{\cC}\Ball(a,R_1)$ with height in $[h,2h]$ is at most $2\eta_h|\cC|$ outside an event of outer probability at most $Ce^{-h^{1/4}|\cC|}+e^{-h|\cC|}$. Summation over $j$ gives the claim.
+
+Let $\rho=\rho_h\ge6R_1$, and let $\cC_h\subset\cC$ be a maximal subset with mutual distances at least $\frac13\rho$. For $a\in\cC$ there is $o\in\cC_h$ with $d(a,o)<\frac13\rho$, and then $\Ball(a,R_1)\subset\Ball(o,\frac12\rho)$. Assign every peak with height in $[h,2h]$ in $\bigcup_\cC\Ball(a,R_1)$ to one point $o\in\cC_h$ whose ball $\Ball(o,\frac12\rho)$ contains it, and let $n_o$ be the number of the peaks assigned to $o$.
+
+\emph{Large energies.} By \eqref{eq:charts} and Lemma~\ref{lem:tall}, $n_o\le h^C(1+\log^+\en_o(F))^m$. If $\en_o(F)>e^{2\eps_0h}$, this is at most $\en_o(F)^{1/2}\le e^{-\eps_0h}\en_o(F)$ for $h\ge h_0$. We may assume $\frac13\rho>2$, so that a ball of radius $1$ contains at most one point of $\cC_h$. By Lemma~\ref{lem:energy}(c)
+\[
+\Pst\Bigl\{\sum_{o\in\cC_h:\,\en_o(F)>e^{2\eps_0h}}n_o\ge\eta_h|\cC|\Bigr\}\le\Prob\Bigl\{\sum_{o\in\cC_h}\en_o(F)\ge e^{\eps_0h}\eta_h|\cC|\Bigr\}\le e^{-\theta_0e^{\eps_0h}\eta_h|\cC|+C|\cC|}\le e^{-h|\cC|}
+\]
+for $h\ge h_0(\eta)$.
+
+\emph{Moderate energies.} Let $n_o'=n_o$ if $\en_o(F)\le e^{2\eps_0h}$, and $n_o'=0$ otherwise. By packing, every ball of radius $L_1\rho$ contains at most $P$ points of $\cC_h$, with an absolute $P$. So $\cC_h$ is the union of $P$ disjoint sets $\cC_h^{(i)}$ in each of which the mutual distances are at least $L_1\rho$. Let $\theta=\frac12c_3h(1+\log h)^{-C_5}$; we may assume $\theta\ge1$. For $\cB\subset\cC_h^{(i)}$ and integers $K_o\ge1$ Proposition~\ref{prop:oneclass} gives $\Pst\{n_o'\ge K_o\ \forall o\in\cB\}\le\prod_{o\in\cB}e^{-2\theta K_o}$. For an integer $n\ge0$ we have $e^{\theta n}\le1+\sum_{K\ge1}\one\{n\ge K\}e^{\theta K}$. Expanding the product and using that the outer expectation is subadditive we obtain
+\[
+\Est\exp\Bigl(\theta\sum_{o\in\cC_h^{(i)}}n_o'\Bigr)\le\sum_{\cB\subset\cC_h^{(i)}}\ \prod_{o\in\cB}\ \sum_{K\ge1}e^{\theta K-2\theta K}\le\bigl(1+2e^{-\theta}\bigr)^{|\cC|}\le e^{2e^{-\theta}|\cC|}.
+\]
+By Markov's inequality $\Pst\{\sum_{\cC_h^{(i)}}n_o'\ge\eta_h|\cC|/P\}\le\exp\bigl(-(\theta\eta_h/P-2e^{-\theta})|\cC|\bigr)$. Here $\theta\eta_h=\frac12c_3\eta h^{1/2}(1+\log h)^{-C_5}$, so for $h\ge h_0(\eta)$ the right side is at most $e^{-h^{1/4}|\cC|}$. Sum over $i\le P$.
+\end{proof}
+
+Here the size of the exponent in Proposition~\ref{prop:oneclass} is used. One peak of height $h$ costs almost $h$; so even for the small density $\eta h^{-1/2}$ of the class an excess costs much more than $|\cC|$.
+
+\begin{proposition}\label{prop:lowtocore}
+Let $R_1$, $k_0$, $\eta$ be as in Proposition~\textup{\ref{prop:low}}. There are $M,C<\infty$, depending on $R_1$, $k_0$, $\eta$ and absolute constants, such that for every finite non-empty set $\cC\subset X$ with at most $k_0$ points in every ball of radius $1$, with $\kappa_a=\#(\pk\cap\Ball(a,R_1))$, the inequality
+\[
+\sum_{a\in\cC:\ \kappa_a\ge M}\kappa_a\le\eta|\cC|+C\,\#\bigl\{x\in\pk:\ |f(x)|<e^{-h_{\max}}\bigr\}
+\]
+holds outside an event of outer probability at most $Ce^{-|\cC|}$. In the cases \textup{(A)--(C)} the last term is zero.
+\end{proposition}
+
+\begin{proof}
+By packing, every point of $X$ lies in at most $C_6=C_6(R_1,k_0)$ of the balls $\Ball(a,R_1)$, $a\in\cC$. Let $h_0\ge1$ be the constant of Proposition~\ref{prop:low} for $\eta/(4C_6)$ in place of $\eta$; it may be enlarged. Let $\kappa_a'$ and $\kappa_a''$ be the numbers of the peaks in $\Ball(a,R_1)$ with height less than $h_0$ and at least $h_0$. By \eqref{eq:charts} and Lemma~\ref{lem:tall} with $\rho=2R_1$, $\kappa_a'\le C_7(h_0+\log^+\en_a(F))^m$ with $C_7=C_7(R_1)$. Let $M\ge2C_7(3h_0)^m$ and suppose that $\kappa_a\ge M$. If $\kappa_a>2\kappa_a''$, then $\kappa_a<2\kappa_a'$, hence $(h_0+\log^+\en_a(F))^m>(3h_0)^m$, that is, $\log\en_a(F)>2h_0$, and $\kappa_a\le2C_7(2\log\en_a(F))^m\le\en_a(F)^{1/2}\le e^{-h_0}\en_a(F)$ if $h_0$ is large. Therefore
+\[
+\sum_{\kappa_a\ge M}\kappa_a\le2\sum_{a\in\cC}\kappa_a''+e^{-h_0}\sum_{a\in\cC}\en_a(F).
+\]
+The first sum on the right is at most $C_6$ times the number of the peaks in $\bigcup_\cC\Ball(a,R_1)$ with height at least $h_0$. By Proposition~\ref{prop:low} those with height at most $h_{\max}$ contribute at most $2C_6\cdot\frac{\eta}{4C_6}|\cC|=\frac\eta2|\cC|$, outside an event of outer probability at most $Ce^{-|\cC|}$. By Lemma~\ref{lem:energy}(c) the second term exceeds $\frac\eta2|\cC|$ with probability at most $\exp(-\frac{\theta_0\eta}{2k_0}e^{h_0}|\cC|+C|\cC|)\le e^{-|\cC|}$, if $h_0$ is large.
+\end{proof}
+
+For the stationary fields this gives Theorem~\ref{thm:core}(i); there we may assume $\eta\le1$, and we apply the proposition with $\frac\eta2$ in place of $\eta$.
+
+\section{Very low peaks on compact manifolds}\label{sec:verylow}
+
+In this section $F$ is one of the ensembles (K), (T), (S).
+
+\begin{proposition}\label{prop:verylow}
+For every $\eta\in(0,1]$ and $L\ge L_0(\eta)$, $\ \Pst\bigl\{\#\{x\in\pk:|f(x)|\le e^{-h_{\max}}\}>\eta L^m\bigr\}\le Ce^{-L^m}$.
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:core}(ii)} from Proposition~\textup{\ref{prop:verylow}}]
+Let $\cC$ be as in the theorem. By packing, $cL^m\le|\cC|\le CL^m$, and $k_0$ in Proposition~\ref{prop:lowtocore} is absolute. Combine that proposition, for $R_1=1$ and a small multiple of $\eta$ in place of $\eta$, with Proposition~\ref{prop:verylow} for a small multiple of $\eta$.
+\end{proof}
+
+The windows of Section~\ref{sec:windows} exist only for balls that are small compared to the manifold. For the peaks in Proposition~\ref{prop:verylow} we use one chart of fixed size in which $F$ is a polynomial.
+
+\subsection{Rational charts}\label{sec:rational}
+For $o\in\Sph^m$ let $O_o:\R^m\to o^\perp$ be a linear isometry and $O_o^\tr:\R^{m+1}\to\R^m$ its transpose. For $o\in X$ and $x\in\R^m$ let
+\[
+\psi_o(x)=\begin{cases}\dfrac{o+O_ox}{(1+|x|^2)^{1/2}}&\text{(K)},\\[2.5ex]\dfrac{(1-|x|^2)o+2O_ox}{1+|x|^2}&\text{(S)},\\[2ex]o+2(\arctan x_j)_{j\le m}&\text{(T)},\end{cases}\qquad\Dn(x)=\begin{cases}1+|x|^2&\text{(K), (S)},\\[0.5ex]\prod_{j=1}^m(1+x_j^2)&\text{(T)}.\end{cases}
+\]
+$\psi_o$ is a diffeomorphism of $\R^m$ onto an open subset of $X$. Let $\bar F=F\circ\psi_o$, and
+\begin{equation}\label{eq:vdef}
+u=\begin{cases}\Dn^{n/2}\,\bar F&\text{(K), }\ell=0,\\\Dn^n(\bar F^2-\ell^2)&\text{(K), }\ell\ne0,\\\Dn^{n'}(\bar F-\ell)&\text{(S), }n'=\lfloor L\rfloor,\text{ and (T), }n'=\lfloor\Lambda_0L\rfloor.\end{cases}
+\end{equation}
+\emph{The function $u$ is a real polynomial of degree at most $C\dg$ in each variable.} In the case (K), $\Dn^{n/2}\bar F=F(o+O_ox)$. In the case (S), $F$ is the restriction of a sum of homogeneous polynomials $P_j$ of degrees $j\le L$, and $\Dn^jP_j\circ\psi_o=P_j((1-|x|^2)o+2O_ox)$. In the case (T) use $e^{2i\arctan x_j}=(1+ix_j)^2/(1+x_j^2)$. We write $u=\omega_o\cdot(\bar F-\ell)$ with $\omega_o=\Dn^{n/2}$, $\Dn^n(\bar F+\ell)$, $\Dn^{n'}$, respectively.
+
+\subsection{Choice of the region}
+Let $\eps_2=\frac{\eps_1}{64m}$. On the cube $\{|x|_\infty\le2\rho_1\}$ we have $1\le\Dn\le e^{4m\rho_1^2}$. We fix an absolute $\rho_1\in(0,\frac18]$ so small that all powers of $\Dn$ that occur in \eqref{eq:vdef} are at most $e^{\eps_2h_{\max}}$ on this cube, and so that (W1) below holds. By compactness and homogeneity $X$ is the union of the sets $\psi_o(\bar B(\rho_1))$, $o\in\mathcal O$, where the number $|\mathcal O|$ does not depend on $L$. Let $\mathcal N\subset X$ be a maximal set of points with mutual distances at least $1$; so $|\mathcal N|\le CL^m$. We recall that $\#\pk\le C\dg^m$ \cite[Section~2.2, (P4)]{Ens}.
+
+\begin{lemma}\label{lem:windowsK}
+There is an absolute $\delta_2>0$ such that for $h\ge h_{\max}$ and every $o\in X$ the single map $\psi_o$ has windows of degree $\lfloor\delta_2\dg\rfloor$ at the height $h$ on $B(2\rho_1)$.
+\end{lemma}
+
+\begin{proof}
+Let $D=\lfloor\delta_2\dg\rfloor$, $Q\in\cP_D$, and $g=mD$. We may assume that $g\le n$ in the case (K). Let $y\in X$ and put
+\begin{align*}
+\text{(K)}\quad&\cW[Q](y)=(o\cdot y)^n\,Q\Bigl(\frac{O_o^\tr y}{o\cdot y}\Bigr);\\
+\text{(S)}\quad&\cW[Q](y)=(o\cdot y+io^\sharp\cdot y)^{j_0}\Bigl(\frac{1+o\cdot y}2\Bigr)^gQ\Bigl(\frac{O_o^\tr y}{1+o\cdot y}\Bigr),\qquad j_0=\Bigl\lfloor\frac{\alpha_1+\alpha_2}2L\Bigr\rfloor;\\
+\text{(T)}\quad&\cW[Q](y)=e^{ik_L\cdot(y-o)}\prod_{j=1}^m\cos^{2g}\Bigl(\frac{y_j-o_j}2\Bigr)\;Q\Bigl(\Bigl(\tan\frac{y_j-o_j}2\Bigr)_{j\le m}\Bigr).
+\end{align*}
+Here $o^\sharp$ is a unit vector orthogonal to $o$, and $k_L\in\Z^m$ is a point at distance at most $\sqrt m$ from the centre of the ball of frequencies on which $\E|c_k|^2\ge g_-L^{-m}$. For $y=\psi_o(x)$ the argument of $Q$ is $x$ in all three cases; so $\cW[Q]\circ\psi_o=wQ$ with
+\[
+w=\Dn^{-n/2},\qquad w=\Bigl(\frac{1-|x|^2+2iO_o^\tr o^\sharp\cdot x}{1+|x|^2}\Bigr)^{j_0}\Dn^{-g},\qquad w=e^{ik_L\cdot(\psi_o(x)-o)}\,\Dn^{-g},
+\]
+respectively.
+
+\emph{These functions belong to $H_\C$ if $\delta_2$ is small.} (K): $\cW[Q]$ is a homogeneous polynomial of degree $n$. (S): the last two factors form a polynomial in $y$ of degree at most $g$, and the first factor is a harmonic homogeneous polynomial of degree $j_0$. So the restriction to $\Sph^m$ has components only in the degrees between $j_0-g$ and $j_0+g$ \cite[Section~3.4]{Ens}, and $\sigma_j^2\ge g_-L^{-m}$ for these $j$. (T): since $Q$ has degree at most $2g$ in each variable, the last two factors form a trigonometric polynomial whose frequencies have modulus at most $g$ in each coordinate, and $\E|c_k|^2\ge g_-L^{-m}$ for $|k-k_L|\le\sqrt mg$.
+
+(W1): On $B(2\rho_1)$ we have $|1-|x|^2+2iO_o^\tr o^\sharp\cdot x|\ge1-4\rho_1^2$. So $|w|\ge e^{-C\rho_1^2\dg}$ and $|\nabla w|\le C\dg$. As $\dg\le h/c_2$, (W1) holds if $\rho_1$ is small, and $L$ is large.
+
+(W2): \emph{In the cases (S) and (T)}, $\lVert\cW[Q]\rVert_H^2\le CL^m\sup_X|\cW[Q]|^2$ by \cite[(2.3)]{Ens}. The first factor is at most $1$ in modulus on $X$, so $\sup_X|\cW[Q]|\le\sup_{x\in\R^m}\Dn(x)^{-g}|Q(x)|$. By \eqref{eq:Qsize} and $1+\frac{|x_j|}{2\rho_1}\le\rho_1^{-1}(1+x_j^2)^{1/2}$,
+\[
+|Q(x)|\le(2D+2)^{m/2}\,\rho_1^{-mD}\prod_{j=1}^m(1+x_j^2)^{D/2}\,\nm Q{\rho_1}\le(2D+2)^{m/2}\rho_1^{-mD}\,\Dn(x)^g\,\nm Q{\rho_1}.
+\]
+\emph{In the case (K)} let $Q=\sum_\gamma Q_\gamma x^\gamma$. The functions $\bigl(\frac{n!}{(n-|\gamma|)!\,\gamma!}\bigr)^{1/2}(o\cdot y)^{n-|\gamma|}(O_o^\tr y)^\gamma$, $|\gamma|\le n$, form an orthonormal basis of $H$ \cite[Section~3.5]{Ens}. Hence $\lVert\cW[Q]\rVert_H^2\le\sum_\gamma|Q_\gamma|^2$. By Cauchy's estimates on the polydisc of radius $1$ and \eqref{eq:Qsize}, $|Q_\gamma|\le(2D+2)^{m/2}(1+\frac1{2\rho_1})^{mD}\nm Q{\rho_1}$. In all cases $\lVert\cW[Q]\rVert_H\le L^C\rho_1^{-mD}\nm Q{\rho_1}$, and $D\le\delta_2h/c_2$. So (W2) holds if $\delta_2$ is small and $L$ is large. There is no condition (W3) for a single map.
+\end{proof}
+
+\subsection{One class in one region}
+Let $h\ge h_{\max}$, $o\in\mathcal O$ and $K\in\N$. Let $\cE$ be the event that $\en_a(F)\le e^{2\eps_0h}$ for all $a\in\mathcal N$ and that $\psi_o(\bar B(\rho_1))$ contains at least $K$ peaks with height in $[h,2h]$. We claim that, with absolute constants $c_4>0$ and $C_8$,
+\begin{equation}\label{eq:region}
+\Pst(\cE)\le\exp\Bigl(-\frac{c_4h}{(1+\log h)^{C_8}}K\Bigr).
+\end{equation}
+We may assume $K\le C\dg^m$, since otherwise $\cE$ is empty. Constants called $C$ in the following proof are absolute; note that $L^C\le h^C$ and $\dg\le Ch$, and that $h$ is large if $L$ is large.
+
+\emph{The points $y_i$.} On $\cE$ let $y_1,\dots,y_K\in\bar B(\rho_1)$ be points that $\psi_o$ maps to peaks with height in $[h,2h]$, and let $W_i$ be the component of $\{x\in B(2\rho_1):\bar F(x)\ne\ell\}$ that contains $y_i$. These sets are pairwise disjoint, and in $W_i$ we have $|\bar F-\ell|\le|\bar F(y_i)-\ell|\le e^{-h}$. If $\ell\ne0$, then $e^{-h}\le\frac{|\ell|}2$ for large $L$, so in the case (K) $|\ell|\le|\bar F+\ell|\le3|\ell|$ in $W_i$. By the choice of $\rho_1$, in all cases
+\begin{equation}\label{eq:omega}
+C_9^{-1}\le|\omega_o|\le C_9e^{\eps_2h}\quad\text{in }W_i,\qquad C_9=C_9(\ell).
+\end{equation}
+Since $u=\omega_o\cdot(\bar F-\ell)$, it follows from \eqref{eq:omega} that $u\ne0$ in $W_i$, $u=0$ on $\partial W_i\cap B(2\rho_1)$, $|u(y_i)|\ge\tau:=C_9^{-1}e^{-2h}$, and $|u|\le\Gamma|u(y_i)|$ in $W_i$ with $\Gamma=C_9^2e^{\eps_2h}$.
+
+\emph{Nodes.} Let $\varphi=\cut u$ with $\cut(x)=4\rho_1^2-|x|^2$. By Lemma~\ref{lem:grad} with $\rho=\rho_1$ there is a Borel set $\Xi\subset\bar B(\delta)$, $\delta=\frac38\rho_1\tau$, $|\Xi|\ge\frac12|\bar B(\delta)|$, such that for every $\xi\in\Xi$ there is a set $X_0\subset\bigcup_iW_i$ of at least $K/2$ points with
+\[
+\nabla\varphi=\xi,\qquad|\det D^2\varphi|\ge\Jac_0\ge ce^{-2mh},\qquad\cut\ge\frac{3\rho_1^2}{2\Gamma}\qquad\text{on }X_0 .
+\]
+On $\cE$ we have $\sup_X|F|\le Ce^{\eps_0h}$ by Lemma~\ref{lem:energy}(a). So $|u|\le Ce^{C\dg+2\eps_0h}\le e^{Ch}$ on the cube $\{|x|_\infty\le4\rho_1\}$. By Markov's inequality for the derivatives of polynomials the first and second derivatives of $\varphi$ are at most $e^{Ch}$ on this cube. Let $\cL_x$, $x\in X_0$, be the functions of Lemma~\ref{lem:lagrange}. They are polynomials of degree at most $C\dg$ in each variable, they are at most $e^{Ch}$ on the cube, and $\cL_x(x')=\delta_{xx'}$ for $x,x'\in X_0$. By Lemma~\ref{lem:approxlagrange} there is a constant $C$ such that all singular values of the evaluation maps $\cP_T\to\C^{X_0/4\rho_1}$, $T\ge C\dg$, are at least $e^{-Ch}$.
+
+Let $r\in\N$ be a constant, chosen below. We take $T=3^rs$ and $t=2^rs$ with $C\dg\le T\le2C\dg$. By Corollary~\ref{cor:rounds} and Lemma~\ref{lem:select} there are $k=\lceil cK(1+\log h)^{-mr}\rceil$ points $x_1,\dots,x_k\in X_0$ and $\lambda_1,\dots,\lambda_k\in\cP_t$, where $t\le C(\frac23)^r\dg$, with
+\[
+\lambda_b(x_{b'}/4\rho_1)=\delta_{bb'},\qquad\lVert\lambda_b\rVert\le\exp(C2^{-r}h+C\log h).
+\]
+We fix $r$ so large that $2t+1\le\lfloor\delta_2\dg\rfloor$ and $\lVert\lambda_b\rVert\le e^{\eps_1h/16}$ for large $L$. By Lemmas~\ref{lem:windowsK} and~\ref{lem:density}, applied to the single map $\psi_o$, the density of $(\bar F(x_b),\nabla\bar F(x_b))_{b\le k}$ is at most $e^{kh/32}$.
+
+\emph{Kac--Rice.} We apply Lemma~\ref{lem:KR} with one map, $\varphi(x)=\Phi(x,\bar F(x))$, where $\Phi(x,\tau)$ is $\cut(x)$ times $\Dn^{n/2}\tau$, $\Dn^n(\tau^2-\ell^2)$ or $\Dn^{n'}(\tau-\ell)$. At the points $x_b$ we have $|\bar F-\ell|\le e^{-h}$, and $|\partial_\tau\Phi|\ge c\,\cut\ge2\theta_*$ with $\theta_*=ce^{-\eps_2h}$; in the case (K) with $\ell\ne0$ this holds because $|2\bar F|\ge|\ell|$. On the cube $\{|x|_\infty\le2\rho_1\}$ we have $|u|\le Ce^{(\eps_2+2\eps_0)h}$, and by Markov's inequality $|\det D^2\varphi|\le(h^Ce^{(\eps_2+2\eps_0)h})^m$. So we can take $\sigma=2e^{-h}$, $\Jac=2(h^Ce^{(\eps_2+2\eps_0)h})^{mk}$, and for $\cU$ the open set of all $k$-tuples of distinct points of $B(2\rho_1)$ at which the density is less than $2e^{kh/32}$. Since $|B(2\rho_1)|\le1$, we obtain
+\[
+\Pst(\cE)\le2\Jac\,(4e^{-h}\theta_*^{-m})^k\,2e^{kh/32}\le8\Bigl(h^C\exp\Bigl(\frac h{32}+2m\eps_2h+2m\eps_0h-h\Bigr)\Bigr)^k\le e^{-kh/4},
+\]
+because $2m\eps_0=\frac14$ and $2m\eps_2<\frac1{32}$. This proves \eqref{eq:region}.
+
+\subsection{Proof of Proposition~\ref{prop:verylow}}
+Let $h_j=2^jh_{\max}$ and $\eta_j=\frac\eta2(1+j)^{-2}$ for $j\ge0$; so $\sum_j\eta_j\le\eta$. If more than $\eta L^m$ peaks have height at least $h_{\max}$, then for some $j$ more than $\eta_jL^m$ peaks have height in $[h_j,2h_j]$, and for some $o\in\mathcal O$ at least $K_j=\lceil\eta_jL^m/|\mathcal O|\rceil$ of them lie in $\psi_o(\bar B(\rho_1))$. By \eqref{eq:region} and Lemma~\ref{lem:energy}(c) for single points, the outer probability in question is at most
+\[
+\sum_{j\ge0}\Bigl[|\mathcal O|\exp\Bigl(-\frac{c_4\,h_j\,\eta_jL^m}{|\mathcal O|(1+\log h_j)^{C_8}}\Bigr)+CL^m\exp\bigl(C-\theta_0e^{2\eps_0h_j}\bigr)\Bigr].
+\]
+Since $h_j\ge c2^j\dg$ and $\dg\ge L$, the $j$-th term is at most $e^{-(j+1)L^m}$ for $L\ge L_0(\eta)$. \qed
+
+\section{From the core estimate to concentration}\label{sec:bulk}
+
+\subsection{Stationary fields}\label{sec:bulkR}
+Let $F$ satisfy (A), (B) or (C). For (A) and (B) the arguments of this subsection are those of \cite[Sections~8.3--8.5]{Plane}. We repeat them in order to include the class (C) and to show where Theorem~\ref{thm:core} enters. In this subsection constants may also depend on $\eps$ and $S$, but not on $R$. We use the following facts.
+
+\emph{Regularity.} A coordinate plane is a set $\Pi=v+\linspan(e_i)_{i\in I}$ with $v\in\Z^m$ and $\varnothing\ne I\subset\{1,\dots,m\}$, where $(e_i)$ is the standard basis. Almost surely $f\ne0$ on $\Z^m$, and for every coordinate plane $\Pi$ there is no $x\in\Pi$ with $f(x)=0$ and $\nabla_\Pi f(x)=0$, and $\det D^2_\Pi F(x)\ne0$ at every $x\in\Pi$ with $\nabla_\Pi F(x)=0$. For (A) and (B) this is \cite[Lemma~2.4]{Plane}. The proof there uses only that $F$ is smooth and that the vector $(F(x),\nabla F(x))$ is non-degenerate. The latter is true if $p>0$ on a set of positive measure, since the variance of $a_0F(x)+\sum_ja_j\partial_jF(x)$ is $\int|a_0+i\sum_ja_j\xi_j|^2p(\xi)d\xi$. So the statement holds for (C) as well.
+
+\emph{Means.} Let $Q$ be a unit cube in a coordinate plane $\Pi$ of dimension $k$. By the area formula and Fatou's lemma the mean number of critical points of $F|_\Pi$ in $Q$ is at most
+\[
+\liminf_{\epsilon\to0}\frac{C}{\epsilon^k}\int_Q\E\bigl[\one\{|\nabla_\Pi F(x)|<\epsilon\}\,|\det D^2_\Pi F(x)|\bigr]dx\le C,
+\]
+because $\nabla F(x)$ and $D^2F(x)$ are independent ($p$ is even). In the same way the mean number of zeros of $f$ in $Q$ is at most $C$ if $k=1$. For $k\ge2$ the number of components of $Z(f|_\Pi)$ in a bounded convex set $E\subset\Pi$ is at most the number of critical points of $F|_\Pi$ in $E$, by \cite[Lemma~3.1]{Plane}. Hence $\mathsf m(t)=\E N(f;(0,t)^m)\le C(1+t)^m$. If $t\ge t'>0$, then $(0,t)^m$ contains $\lfloor t/t'\rfloor^m$ disjoint translates of $(0,t')^m$, so $\mathsf m(t)\ge\lfloor t/t'\rfloor^m\mathsf m(t')$. Therefore the limit $\nu(\ell)$ in \eqref{eq:nu} exists, is finite, and equals $\sup_{t>0}t^{-m}\mathsf m(t)$.
+
+\emph{The Cameron--Martin space.} By Lemma~\ref{lem:energy}(a), (b) and Cauchy's estimates
+\begin{equation}\label{eq:PP}
+\sum_{u\in\Z^m}\ \sup_{u+[0,1]^m}\bigl(|g|+|\nabla g|\bigr)^2\le C_{10}\lVert g\rVert_H^2\qquad(g\in H).
+\end{equation}
+\emph{Isoperimetry} \cite{SC78}, \cite[Theorem~3.1]{Bor75}: if $\cA\subset C^2(\R^m)$ is measurable, $\Prob\{f\in\cA\}\ge q_0>0$ and $t\ge t(q_0)$, then outside an event of outer probability at most $e^{-t^2/8}$ we have $f=g+h$ with $g\in\cA$, $h\in H$ and $\lVert h\rVert_H\le t$.
+
+\emph{Stability} \cite[Lemma~8.1]{Plane}: let $u\in C^2(\R^k)$, $g\in C(\R^k)$, $\mu>0$, let $\Gamma$ be a compact component of $Z(u)$ and $W_\Gamma=\{\dist(\cdot,\Gamma)<1\}$. If $\max(|u|,|\nabla u|)>\mu$ and $|g|<\mu$ on $W_\Gamma$, then $Z(u-g)$ has a component $\Gamma^g\subset W_\Gamma$, and different such $\Gamma$ give different $\Gamma^g$.
+
+\emph{Tiles.} Let $s\ge6$ be an integer. For $j\in\Z^m$ let $Q_{(j)}=sj+[0,s)^m$, with closure $\overline Q_{(j)}$ and interior $Q^\circ_{(j)}$, and $Q^1_{(j)}=\{\dist(\cdot,\overline Q_{(j)})<1\}$. For a face $\varsigma$ of $\overline Q_{(j)}$ with $1\le\dim\varsigma\le m-1$ let $\varsigma^\circ$ be its relative interior and $\varsigma^1=\{x\in\aff\varsigma:\dist(x,\varsigma)<1\}$. For a function $g$ on $\R^m$ put
+\[
+\begin{aligned}
+a_j(g)&=N(g;Q_{(j)}^\circ),&a_j^1(g)&=N(g;Q_{(j)}^1),\\
+b_j(g)&=1+\sum_\varsigma N(g|_{\aff\varsigma};\varsigma^\circ),&b_j^1(g)&=1+\sum_\varsigma N(g|_{\aff\varsigma};\varsigma^1),
+\end{aligned}
+\]
+where $\varsigma$ runs through these faces; in dimension one $N$ counts zeros. By the bounds for the means, $\E\,b_0^1(f)\le C_{11}s^{m-1}$. Let $N^*(E)=\#(\pk\cap E)$. By \cite[Lemma~8.2]{Plane}, whose proof uses of $F$ only the regularity stated above, almost surely for every bounded open convex set $S'$ and every $M\ge1$
+\begin{equation}\label{eq:decomp}
+N(f;S')\le\sum_{j:\,\overline Q_{(j)}\cap S'\ne\varnothing}\Bigl[\min(a_j(f),M)+\min(b_j(f),M)+\bigl(N^*(Q_{(j)})-M\bigr)_+\Bigr].
+\end{equation}
+For $\mu>0$ we call $g\in C^2(\R^m)$ \emph{$\mu$-good at $j$} if $\max(|g|,|\nabla g|)>2\mu$ on the closure of $Q^1_{(j)}$, and if for every face $\varsigma$ as above the restriction of $g$ to $\aff\varsigma$ and its gradient satisfy the same inequality on the closure of $\varsigma^1$. By regularity and compactness $\Prob\{f\text{ is not $\mu$-good at }0\}\to0$ as $\mu\to0$. Let $g$ be $\mu$-good at $j$, and let $|h|+|\nabla h|<\mu$ on the closure of $Q^1_{(j)}$. The stability statement, applied to $u=g+h$ and the perturbation $h$, gives
+\begin{equation}\label{eq:compare}
+a_j(g+h)\le a_j^1(g),\qquad b_j(g+h)\le b_j^1(g),
+\end{equation}
+and applied to $u=g$ and the perturbation $-h$ it gives $N(g;sj+(1,s-1)^m)\le a_j(g+h)$. The counts of components in open sets are lower semicontinuous functions of $g$ on the set of the $g\in C^2$ with $|g|+|\nabla g|>0$ \cite[Section~8.1]{Plane}; so all events below are measurable.
+
+\begin{proof}[Proof of the upper tail in Theorem~\textup{\ref{thm:fields}}]
+We may assume $\eps\le1$. Let $\nu=\nu(\ell)$, $\eta=\frac\eps{10}$ and $q_1=\frac\eta{4(\nu+2\eta)}$. We choose, in this order,
+\begin{itemize}
+\item[(1)] an integer $s\ge6$ with $\nu(s+2)^m\le(\nu+\eta)s^m$ and $C_{11}s^{m-1}\le q_1\eta s^m$;
+\item[(2)] the constant $M_\eta$, which is the number $M$ of Theorem~\ref{thm:core}(i) for $R_1=\sqrt m$, $k_0=3^m$ and $\eta$; then $M=s^mM_\eta$ and $\delta=\frac{\eta s^m}{4M}$;
+\item[(3)] $\mu>0$ with $\Prob\{f\text{ is not }\mu\text{-good at }0\}\le q_1\delta$.
+\end{itemize}
+Let $J=\{j:\overline Q_{(j)}\cap RS\ne\varnothing\}$. If $B(d_S)\subset S$, then $\bigcup_J\overline Q_{(j)}\subset RS+B(\sqrt ms+1)\subset\bigl(R+\frac{\sqrt ms+1}{d_S}\bigr)S$, because $S$ is convex. So $\vol(RS)\le s^m|J|\le(1+o(1))\vol(RS)$ as $R\to\infty$.
+
+Let $\cA$ be the set of the $g\in C^2(\R^m)$ such that $g$ and its restrictions to the coordinate planes have no point where the function and its gradient vanish together, and
+\begin{gather*}
+\sum_{j\in J}\min(a_j^1(g),M)\le(\nu+2\eta)s^m|J|,\qquad\sum_{j\in J}b_j^1(g)\le\eta s^m|J|,\\
+\#\{j\in J:g\text{ is not $\mu$-good at }j\}\le\delta|J| .
+\end{gather*}
+By (1), $\E\,a_j^1(f)\le\nu(s+2)^m\le(\nu+\eta)s^m$. So by Markov's inequality $f$ violates the first condition with probability at most $\frac{\nu+\eta}{\nu+2\eta}=1-4q_1$, and each of the other two with probability at most $q_1$. Hence $\Prob\{f\in\cA\}\ge2q_1$.
+
+Let $t^2=\delta\mu^2|J|/(2^mC_{10})$. For large $R$, outside an event of outer probability at most $e^{-t^2/8}\le e^{-cR^m}$ we have $f=g+h$ with $g\in\cA$ and $\lVert h\rVert_H\le t$. Let $J_1$ be the set of the $j\in J$ for which $|h|+|\nabla h|\ge\mu$ at some point of the closure of $Q^1_{(j)}$. This point lies in a cube $u+[0,1]^m$, $u\in\Z^m$, and each cube occurs for at most $2^m$ indices $j$. By \eqref{eq:PP}, $\mu^2|J_1|\le2^mC_{10}t^2$, so $|J_1|\le\delta|J|$. For all but at most $2\delta|J|$ indices $j\in J$ the function $g$ is $\mu$-good at $j$ and \eqref{eq:compare} holds. Therefore
+\[
+\sum_{j\in J}\bigl[\min(a_j(f),M)+\min(b_j(f),M)\bigr]\le(\nu+3\eta)s^m|J|+4\delta M|J|=(\nu+4\eta)s^m|J| .
+\]
+
+It remains to bound the last term in \eqref{eq:decomp}, and this is the only place where the core estimate is used. Let $\cC=\Z^m\cap\bigcup_JQ_{(j)}$, so $|\cC|=s^m|J|$, and $\kappa_u=\#(\pk\cap\Ball(u,\sqrt m))$ for $u\in\cC$. The tile $Q_{(j)}$ is the disjoint union of the cubes $u+[0,1)^m\subset\Ball(u,\sqrt m)$, $u\in\Z^m\cap Q_{(j)}$, and $M=s^mM_\eta$. So
+\[
+\sum_{j\in J}\bigl(N^*(Q_{(j)})-M\bigr)_+\le\sum_{u\in\cC}(\kappa_u-M_\eta)_+\le\sum_{u\in\cC:\ \kappa_u\ge M_\eta}\kappa_u<\eta s^m|J|
+\]
+outside an event of outer probability at most $Ce^{-cs^m|J|}\le Ce^{-cR^m}$, by Theorem~\ref{thm:core}(i). Outside the two exceptional events \eqref{eq:decomp} with $S'=RS$ gives $N(f;RS)\le(\nu+5\eta)s^m|J|\le(\nu+6\eta)\vol(RS)<(\nu+\eps)\vol(RS)$ for large $R$.
+\end{proof}
+
+\begin{proof}[Proof of the lower tail in Theorem~\textup{\ref{thm:fields}}]
+We may assume $\eps<\nu=\nu(\ell)$. Let $\eta=\frac\eps8$ and $a_j^-(g)=N(g;sj+(1,s-1)^m)$. Choose $s\ge6$ with $\E a_0^-(f)\ge(\nu-\eta)s^m$, then $M\ge\eta s^m$ with $\E\min(a_0^-(f),M)\ge(\nu-2\eta)s^m$, put $\delta=\frac{\eta s^m}{2M}$, and let $\mu>0$ be such that $\Prob\{f\text{ is not $\mu$-good at }0\}\le\frac{\delta^2}2$. Let $J=\{j:\overline Q_{(j)}\subset RS\}$; then $s^m|J|/\vol(RS)\to1$ as $R\to\infty$. Let $\cA$ be the set of the $g\in C^2(\R^m)$ with $|g|+|\nabla g|>0$ and
+\[
+\sum_{j\in J}\min(a_j^-(g),M)\ge(\nu-3\eta)s^m|J|,\qquad\#\{j\in J:g\text{ is not $\mu$-good at }j\}\le\delta|J| .
+\]
+For $g=f$ the sum is at most $M|J|$, and its mean is at least $(\nu-2\eta)s^m|J|$. So $f$ satisfies the first condition with probability at least $\frac{\eta s^m}M=2\delta$, and it violates the second one with probability at most $\frac\delta2$. Hence $\Prob\{f\in\cA\}\ge\delta$. As in the proof of the upper tail, for large $R$ and outside an event of outer probability at most $e^{-cR^m}$ we have $f=g+h$ with $g\in\cA$, such that for all but $2\delta|J|$ indices $j\in J$ the function $g$ is $\mu$-good at $j$ and $|h|+|\nabla h|<\mu$ on the closure of $Q^1_{(j)}$, and hence $a_j^-(g)\le a_j(f)$. The sets $Q^\circ_{(j)}$, $j\in J$, are disjoint subsets of $RS$. So
+\[
+N(f;RS)\ge\sum_{j\in J}a_j(f)\ge\sum_{j\in J}\min(a_j^-(g),M)-2\delta M|J|\ge(\nu-4\eta)s^m|J|\ge(\nu-\eps)\vol(RS)
+\]
+for large $R$.
+\end{proof}
+
+\subsection{Ensembles}
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:ensembles}}]
+The lower tail is \cite[Theorem~1.2]{Ens}. For the upper tail we use the proof of \cite[Theorem~1.1]{Ens} in Section~7.4 there, in which the core estimate enters once. It runs as follows. Let $V=L^m\vol(X)$, $\eta\in(0,1]$, and let $\cC$ be as in Theorem~\ref{thm:core}(ii). The manifold is covered by tiles with disjoint interiors whose diameters, in natural units, are comparable to a large constant $s=s(\eta)$. Every peak is assigned to one tile that contains it; let $n_j$ be the number of peaks assigned to the $j$-th tile and $\Omega=\sum_jn_j$, the number of components of $X\setminus\{F=\ell\}$. For every $C_0<\infty$ there is an integer $M=M(s,C_0)$ such that, with an absolute constant $C_{12}$,
+\begin{equation}\label{eq:tilesum}
+\sum_j(n_j-M)_+\le C_{12}\sum_{a\in\cC:\ \kappa_a\ge C_0}\kappa_a ,
+\end{equation}
+and by Gaussian isoperimetry and the stability of components there is $\epsilon>0$, depending on $\eta$ and $C_0$, such that
+\begin{equation}\label{eq:bulkE}
+\Omega\le\E N(F-\ell)+4\eta V+\sum_j(n_j-M)_+
+\end{equation}
+outside an event of probability at most $e^{-\epsilon V}$, for large $L$. No estimate for the numbers $\kappa_a$ is used in the proofs of \eqref{eq:tilesum} and \eqref{eq:bulkE}. In \cite{Ens} the right side of \eqref{eq:tilesum} is estimated by Proposition~6.2 there, which has the form of Theorem~\ref{thm:core}(ii) with the bound $Ce^{-cL^2}$. We use Theorem~\ref{thm:core}(ii) instead: let $C_0$ be the number $M$ of that theorem for a small multiple of $\eta$ in place of $\eta$. Then the last sum in \eqref{eq:bulkE} is at most $\eta V$ outside an event of outer probability at most $Ce^{-cL^m}$. Since $N(F-\ell)\le\Omega+m-1$ almost surely \cite[Lemma~7.4]{Ens}, we get $N(F-\ell)\le\E N(F-\ell)+6\eta V$ for large $L$, outside an event of probability at most $Ce^{-cL^m}$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\textup{\ref{cor:limits}}]
+In the situation of (a), $\E N(F_n-\ell)=(\nuBF(\ell)+o(1))\vol(\Sph^m)n^{m/2}$ as $n\to\infty$ \cite[Lemma~8.1]{Ens}. In the situation of (b), $\E N(F)=(\nu+o(1))\vol(X)L^m$ as $L\to\infty$; this follows from \cite[Theorem~3]{NS16}, see \cite[Section~8.1]{Ens}. So the corollary follows from Theorem~\ref{thm:ensembles}. For bounded $n$ and $L$ enlarge $C$.
+\end{proof}
+
+\section{The number of components in a bounded set}\label{sec:cost}
+
+In this section we prove Theorem~\ref{thm:cost}. Constants may also depend on $U$.
+
+\subsection{The upper bound}
+Let $F$ satisfy (A), (B) or (C), let $U\subset B(R_1)$ with $R_1\ge1$, and let $\kappa$ be large; for bounded $\kappa$ enlarge $C$. If a component $\Gamma$ of $\{F=\ell\}$ is contained in $U$, then its peak lies in the convex set $B(R_1)$, and different components have different peaks. By Lemma~\ref{lem:tall} for $o=0$ and $\rho=R_1$ there is $c_5>0$ such that, with $h=c_5\kappa^{1/m}$, at most $\kappa/2$ peaks in $B(R_1)$ have height at most $2h$, unless $\en_0(F)>e^h$. Suppose that $N(F-\ell;U)\ge\kappa$ and $\en_0(F)\le e^h$, and let $h_j=2^{j+1}h$. Then at least $\kappa/2$ peaks in $B(R_1)$ have height greater than $h_0=2h$. Since $\sum_{j\ge0}2^{-j/2}<4$, for some $j\ge0$ at least $K_j=\lceil2^{-j/2}\kappa/8\rceil$ of them have height in $[h_j,2h_j]$. For large $\kappa$ we have $B(R_1)\subset\Ball(0,\frac12\rho_{h_j})$. By Proposition~\ref{prop:oneclass} with the single ball $\Ball(0,\frac12\rho_{h_j})$
+\[
+\Prob\{N(F-\ell;U)\ge\kappa\}\le\Prob\{\en_0(F)>e^h\}+\sum_{j\ge0}\Bigl[\Prob\{\en_0(F)>e^{2\eps_0h_j}\}+\exp\Bigl(-\frac{c_3h_jK_j}{(1+\log h_j)^{C_5}}\Bigr)\Bigr].
+\]
+Here $h_jK_j\ge\frac{c_5}4\,2^{j/2}\kappa^{1+1/m}$, so the sum of the exponentials is at most $C\exp(-c\kappa^{1+1/m}(1+\log\kappa)^{-C_5})$. By Lemma~\ref{lem:energy}(c) the other terms are together at most $C\exp(-ce^{c\kappa^{1/m}})$.
+
+\subsection{The lower bound: reduction}
+Let $F$ satisfy (A) or (B). By stationarity we may assume that $B_0:=B(r_0)\subset U$ for some $r_0\in(0,1]$. We claim that for every sufficiently large integer $d$, which in the case (A) we take even, there are $\sigma\in(0,1)$, a continuous function $P$ on $\overline{B_0}$ and $g\in H$ such that
+\begin{itemize}
+\item[(a)] $|g-\ell-\sigma P|\le\frac\sigma8$ on $B_0$, and $N(G;B_0)\ge c_6d^m$ for every $G\in C^1(B_0)$ which has $0$ as a regular value and satisfies $|G-P|<\frac12$ on $B_0$;
+\item[(b)] $\lVert g\rVert_H^2\le Cd^m$;
+\item[(c)] $\Prob\{\sup_{B_0}|F|\le\frac\sigma8\}\ge\exp(-Cd^{m+1}\log d)$.
+\end{itemize}
+This implies the lower bound. Let $\hat g$ be the Gaussian variable of variance $\lVert g\rVert_H^2$ that corresponds to $g$, and $\cE=\{\sup_{B_0}|F|\le\frac\sigma8\}$, a symmetric event. By the Cameron--Martin formula
+\[
+\Prob\{\sup_{B_0}|F-g|\le\tfrac\sigma8\}=e^{-\lVert g\rVert_H^2/2}\,\E[\one_\cE e^{-\hat g}]=e^{-\lVert g\rVert_H^2/2}\,\E[\one_\cE\cosh\hat g]\ge e^{-\lVert g\rVert_H^2/2}\,\Prob(\cE).
+\]
+On the event on the left, $|\sigma^{-1}(F-\ell)-P|\le\frac14$ on $B_0$, so almost surely $N(F-\ell;U)\ge c_6d^m$. Hence $\Prob\{N(F-\ell;U)\ge c_6d^m\}\ge\exp(-Cd^{m+1}\log d)$. For given $\kappa$ take the smallest admissible $d$ with $c_6d^m\ge\kappa$; then $d\le C\kappa^{1/m}$.
+
+\subsection{The lower bound: construction}
+Let $C_{13}$ be a large constant, and put
+\[
+\begin{aligned}
+\text{(A)}\quad&P(x)=\sum_{j=1}^mT_d\Bigl(\frac{\sqrt m\,x_j}{r_0}\Bigr)-\bigl(m-\tfrac12\bigr),&\sigma&=C_{13}^{-d}(d!)^{-1/2};\\
+\text{(B)}\quad&P(x)=\sum_{j=1}^m\cos(dx_j)-\bigl(m-\tfrac12\bigr),&\sigma&=e^{-C_{13}d},
+\end{aligned}
+\]
+where $T_d$ is the Chebyshev polynomial of degree $d$. In the case (B) let $\alpha=\frac14$. In both cases let
+\[
+g=\mathsf g\cdot(\ell+\sigma P),\qquad\mathsf g(z)=e^{-z\cdot z/(4\alpha)}\sum_{i=0}^{2d}\frac1{i!}\Bigl(\frac{z\cdot z}{4\alpha}\Bigr)^i .
+\]
+
+\emph{Property (a).} Suppose that disjoint open boxes, whose closures lie in $B_0$, are given such that $P=\frac12$ at the centre and $P\le-\frac12$ on the boundary of each box. If $|G-P|<\frac12$, then $G>0$ at the centre and $G<0$ on the boundary; so the component of $\{G>0\}$ that contains the centre has its closure in the box, and the box contains a component of $Z(G)$. In the case (A), $T_d=1$ at the points $\cos(2\pi i/d)$, and $T_d$ vanishes at the end points of the interval $J_i$ between the two adjacent zeros. For $1\le i\le\frac d2-1$ the intervals $\overline{J_i}$ lie in $(-1,1)$, and the $J_i$ are disjoint. The boxes $\frac{r_0}{\sqrt m}(J_{i_1}\times\dots\times J_{i_m})$ have the required property, with centre replaced by the point where all $T_d$ are $1$: on the boundary one of the values $T_d$ is $0$ and the others are at most $1$, so $P\le(m-1)-(m-\frac12)$. Their number is $(\frac d2-1)^m$. In the case (B) take the cubes of side $\pi/d$ about the points of $\frac{2\pi}d\Z^m$ that lie in $B_0$ with their closure; their number is at least $cd^m$. Moreover, for $x\in B_0$ and $v=\frac{|x|^2}{4\alpha}\le\frac1{4\alpha}$,
+\[
+0\le1-\mathsf g(x)=e^{-v}\sum_{i>2d}\frac{v^i}{i!}\le\frac{v^{2d+1}}{(2d+1)!}\le\frac{C^d}{(2d)!},
+\]
+and $|P|\le C^d$ on $B_0$. So $|g-\ell-\sigma P|=|1-\mathsf g|\,|\ell+\sigma P|\le\frac{C^d}{(2d)!}\le\frac\sigma8$ for $d\ge d_0(C_{13})$.
+
+\emph{Property (b), case (A).} In the proof of Proposition~\ref{prop:windows}, case (A), we have seen that for a polynomial $Q=\sum_\gamma Q_\gamma z^\gamma$
+\[
+\bigl\lVert e^{-z\cdot z/(4\alpha)}Q\bigr\rVert_H^2\le C\int_{\C^m}|Q(z)|^2e^{-|z|^2/(2\alpha)}dz=C\sum_\gamma|Q_\gamma|^2(2\alpha)^{|\gamma|}\gamma!\,.
+\]
+We have $\sum_{i\le2d}\frac1{i!}(\frac{z\cdot z}{4\alpha})^i=\sum_{|\mu|\le2d}\frac{z^{2\mu}}{(4\alpha)^{|\mu|}\mu!}$, with $\mu\in\Z_{\ge0}^m$. So $\lVert\mathsf g\rVert_H^2\le C\sum_{|\mu|\le2d}4^{-|\mu|}\frac{(2\mu)!}{(\mu!)^2}\le C(2d+1)^m$. The polynomial $P$ has degree $d$, and its coefficients are at most $C^d$. Since $(\gamma+2\mu)!\le2^{|\gamma|+2|\mu|}\gamma!(2\mu)!$, for $|\gamma|\le d$ and $|\mu|\le2d$ the function $e^{-z\cdot z/(4\alpha)}z^{\gamma+2\mu}/((4\alpha)^{|\mu|}\mu!)$ has norm at most $C^d(d!)^{1/2}$. By the triangle inequality $\lVert\mathsf gP\rVert_H\le C^d(d!)^{1/2}\le\sigma^{-1}$ if $C_{13}$ is large. This gives (b).
+
+\emph{Property (b), case (B).} Let $z=x+iy$ with $|y|\le\frac b2$, and $v=|x|^2+|y|^2\ge|z\cdot z|$. Then $|\mathsf g(z)|\le e^{-|x|^2+|y|^2}\sum_{i\le2d}\frac{v^i}{i!}=e^{2|y|^2}e^{-v}\sum_{i\le2d}\frac{v^i}{i!}$. This is at most $e^{2|y|^2}$. If $v\ge16d$, then the largest term of the sum is the last one, and $\frac{v^{2d}}{(2d)!}\le(\frac{ev}{2d})^{2d}\le e^{v/2}$; so $|\mathsf g(z)|\le e^{2|y|^2}(2d+1)e^{-v/2}$. Therefore $\int|\mathsf g(x+iy)|dx\le Cd^{m/2}$. Also $|\ell+\sigma P(z)|\le|\ell|+2m\sigma e^{db/2}\le C$ if $C_{13}\ge b$. By \eqref{eq:normB}, $\lVert g\rVert_H\le Cd^{m/2}$.
+
+\subsection{The small ball estimate (c)}
+Let $r_d=d^{1/2}$ in the case (A) and $r_d=b_0$ in the case (B). There are points $z_1,\dots,z_{n_0}\in B_0$, $n_0\le C$, such that the balls of radius $\min(1,\frac{r_d}4)$ about them cover $B_0$. Let $\mathsf M$ be the maximum of $|F(z_i+s)|$ over $i\le n_0$ and $s\in\C^m$, $|s|\le r_d$. By Lemma~\ref{lem:energy}(a), (c) there is a constant $C_{14}$ with $\Prob\{\mathsf M\le e^{C_{14}d}\}\ge\frac12$, and $\E|F(z_i+s)|^2\le e^{Cd}$ for $|s|\le r_d$. Let $F(z_i+s)=\sum_\gamma\xi_{i,\gamma}s^\gamma$. The coefficients $\xi_{i,\gamma}$ are real Gaussian variables. By Cauchy's estimates on complex lines the part of degree $j$ of this series is at most $\mathsf M(|s|/r_d)^j$. Let $D=C_{15}d$, $C_{15}\in\N$. If $\mathsf M\le e^{C_{14}d}$ and $|s|\le\min(1,\frac{r_d}4)$, then the terms with $|\gamma|>D$ add up to at most $2e^{C_{14}d}d^{-D/2}$ in the case (A), and to at most $2e^{C_{14}d}4^{-D}$ in the case (B). In both cases this is at most $\frac\sigma{16}$ for a suitable constant $C_{15}$ and all large $d$. If moreover $|\xi_{i,\gamma}|\le\sigma':=\frac\sigma{16(D+1)^m}$ for all $i$ and all $|\gamma|\le D$, then $\sup_{B_0}|F|\le\frac\sigma8$. By Cauchy's formula on a polydisc of radius $r_d/\sqrt m$ the variance of $\xi_{i,\gamma}$, $|\gamma|\le D$, is at most $e^{Cd}$. So each of these at most $Cd^m$ conditions has probability at least $c\,\sigma'e^{-Cd}\ge\exp(-Cd\log d)$. By \v{S}id\'ak's inequality \cite{Sid67}, a symmetric convex set $E$ and a symmetric slab $E'$ satisfy $\gamma(E\cap E')\ge\gamma(E)\gamma(E')$ for every centred Gaussian measure $\gamma$. We apply it repeatedly, starting with the symmetric convex set $\{\mathsf M\le e^{C_{14}d}\}$, and get
+\[
+\Prob\Bigl\{\sup_{B_0}|F|\le\frac\sigma8\Bigr\}\ge\tfrac12\exp(-Cd\log d\cdot Cd^m).
+\]
+This is (c), and the proof of Theorem~\ref{thm:cost} is complete. In the case (B) we have $\sigma'\ge e^{-Cd}$, and the lower bound in the theorem holds without the factor $\log\kappa$. \qed
+
+\section{Open problems}\label{sec:open}
+\begin{itemize}
+\item[(1)] \emph{Analytic fields without a lower bound for the spectral density.} Let $F=q*W$, where $q$ satisfies the first condition in (B) but not \eqref{eq:L}. Then the upper tail is known only at the speed $R$ \cite[item (12)]{N095}. We use \eqref{eq:L} in the construction of the test functions.
+\item[(2)] \emph{Fields that are not analytic.} Does the upper tail hold at the speed $R^m$ for fields of finite range with a $C^\infty$ kernel? For fields of finite smoothness see \cite[item (29)]{N095}.
+\item[(3)] \emph{Other manifolds.} For random real sections of the powers $\mathcal L^d$ of a positive line bundle over a real projective manifold of dimension $m$ the upper tail is known at the speed $\sqrt d$ \cite[item (22)]{N095}, and the natural speed is $d^{m/2}$. It should be possible to use the present method, with windows made from peak sections; we have not done this. For band-limited functions on other closed Riemannian manifolds, and for ensembles (S) in which only degrees of one parity occur, see \cite[Section~9]{Ens}.
+\item[(4)] \emph{Lower bounds for the upper tail} in the cases (C), (T) and (S).
+\item[(5)] \emph{Exact orders.} What is the order of $-\log\Prob\{N(F-\ell;U)\ge\kappa\}$ in Theorem~\ref{thm:cost}? For the Bargmann--Fock field one may expect $\kappa^{1+1/m}\log\kappa$. Does $R^{-m}\log\Prob\{N(F-\ell;RS)>(\nu(\ell)+\eps)\vol(RS)\}$ have a limit as $R\to\infty$?
+\end{itemize}
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{DRRV23}
+
+\bibitem[AL25]{AL25}
+M.~Ancona and T.~Letendre, \emph{Multijet bundles and application to the finiteness of moments for zeros of Gaussian fields}, Anal. PDE \textbf{18} (2025), no.~6, 1433--1476; arXiv:2307.10659.
+
+\bibitem[Anc24]{Anc24}
+M.~Ancona, \emph{Exponential rarefaction of maximal real algebraic hypersurfaces}, J. Eur. Math. Soc. (JEMS) \textbf{26} (2024), no.~4, 1423--1444; arXiv:2009.11951.
+
+\bibitem[ANW25]{ANW25}
+A.~Aguirre, H.~H. Nguyen, and J.~Wang, \emph{Concentration of the number of real roots of random polynomials}, Electron. J. Probab. \textbf{30} (2025), 1--43; arXiv:2402.08773.
+
+\bibitem[BCRS96]{BCRS96}
+E.~Becker, J.~P. Cardinal, M.-F. Roy, and Z.~Szafraniec, \emph{Multivariate Bezoutians, Kronecker symbol and Eisenbud--Levine formula}, in: Algorithms in Algebraic Geometry and Applications (Santander, 1994), Progr. Math. \textbf{143}, Birkh\"auser, Basel, 1996, 79--104.
+
+\bibitem[BDFZ20]{BDFZ20}
+R.~Basu, A.~Dembo, N.~Feldheim, and O.~Zeitouni, \emph{Exponential concentration for zeroes of stationary Gaussian processes}, Int. Math. Res. Not. IMRN \textbf{2020}, no.~23, 9769--9796; arXiv:1709.06760.
+
+\bibitem[BMR20]{BMR20}
+D.~Beliaev, S.~Muirhead, and A.~Rivera, \emph{A covariance formula for topological events of smooth Gaussian fields}, Ann. Probab. \textbf{48} (2020), no.~6, 2845--2893; arXiv:1811.08169.
+
+\bibitem[Bor75]{Bor75}
+C.~Borell, \emph{The Brunn--Minkowski inequality in Gauss space}, Invent. Math. \textbf{30} (1975), no.~2, 207--216.
+
+\bibitem[DB26]{DB26}
+N.~Diab and D.~Batenkov, \emph{Spectra of multivariate Vandermonde matrices and min-max error bounds for the high-dimensional super-resolution problem}, arXiv:2610.24670, 2026.
+
+\bibitem[DL22]{DL22}
+D.~N. Diatta and A.~Lerario, \emph{Low-degree approximation of random polynomials}, Found. Comput. Math. \textbf{22} (2022), no.~1, 77--97; arXiv:1812.10137.
+
+\bibitem[DRRV23]{DRRV23}
+H.~Duminil-Copin, A.~Rivera, P.-F. Rodriguez, and H.~Vanneuville, \emph{Existence of an unbounded nodal hypersurface for smooth Gaussian fields in dimension $d\ge3$}, Ann. Probab. \textbf{51} (2023), no.~1, 228--276; Erratum, \textbf{52} (2024), no.~1, 381--385; arXiv:2108.08008.
+
+\bibitem[FY26]{FY26}
+O.~Friedland and Y.~Yomdin, \emph{Geometry-driven conditioning of multivariate Vandermonde matrices in high-degree regimes}, arXiv:2601.13915, 2026.
+
+\bibitem[GS24]{GS24}
+L.~Gass and M.~Stecconi, \emph{The number of critical points of a Gaussian field: finiteness of moments}, Probab. Theory Related Fields \textbf{190} (2024), no.~3--4, 1167--1197; arXiv:2305.17586.
+
+\bibitem[GW11]{GW11}
+D.~Gayet and J.-Y. Welschinger, \emph{Exponential rarefaction of real curves with many components}, Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{113} (2011), 69--96; arXiv:1005.3228.
+
+\bibitem[Iva26a]{Plane}
+Curated by Paata Ivanisvili, \emph{Exponential concentration of the number of nodal components of planar Gaussian fields}, preprint, 2026.
+
+\bibitem[Iva26b]{Ens}
+Curated by Paata Ivanisvili, \emph{Exponential concentration of the number of nodal components for Kostlan's ensemble and for band-limited ensembles}, preprint, 2026.
+
+\bibitem[Iva26c]{Exponent}
+Curated by Paata Ivanisvili, \emph{The optimal exponent in the exponential concentration of the number of nodal domains of random spherical harmonics}, preprint, 2026.
+
+\bibitem[KN20]{KN20}
+S.~Kunis and D.~Nagel, \emph{On the smallest singular value of multivariate Vandermonde matrices with clustered nodes}, Linear Algebra Appl. \textbf{604} (2020), 1--20; arXiv:1907.07119.
+
+\bibitem[Kri06]{Kri06}
+M.~Krishnapur, \emph{Overcrowding estimates for zeroes of planar and hyperbolic Gaussian analytic functions}, J. Stat. Phys. \textbf{124} (2006), no.~6, 1399--1423; arXiv:math/0510588.
+
+\bibitem[LP23]{LP23}
+M.~E. Lakshmi Priya, \emph{Overcrowding estimates for the nodal volume of stationary Gaussian processes}, Int. Math. Res. Not. IMRN \textbf{2023}, no.~7, 6132--6163; arXiv:2012.10857.
+
+\bibitem[LP26]{LP26}
+M.~E. Lakshmi Priya, \emph{Concentration for the nodal component count of Gaussian Laplace eigenfunctions}, Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{62} (2026), no.~3, 1926--1968; arXiv:2012.10302.
+
+\bibitem[McA26]{McA26}
+M.~McAuley, \emph{Limit theorems for non-local functionals of smooth Gaussian fields via quasi-as\-so\-ci\-a\-tion}, unpublished preprint, arXiv:2601.04002, 2026.
+
+\bibitem[N095]{N095}
+Curated by Paata Ivanisvili, \emph{Exponential concentration of the number of nodal components}, problem sheet N095 of a collection of open problems found in the papers of F.~Nazarov, 2026.
+
+\bibitem[NS09]{NS09}
+F.~Nazarov and M.~Sodin, \emph{On the number of nodal domains of random spherical harmonics}, Amer. J. Math. \textbf{131} (2009), no.~5, 1337--1357; arXiv:0706.2409.
+
+\bibitem[NS16]{NS16}
+F.~Nazarov and M.~Sodin, \emph{Asymptotic laws for the spatial distribution and the number of connected components of zero sets of Gaussian random functions}, J. Math. Phys. Anal. Geom. \textbf{12} (2016), no.~3, 205--278; arXiv:1507.02017.
+
+\bibitem[NZ24]{NZ24}
+H.~H. Nguyen and O.~Zeitouni, \emph{Exponential concentration for the number of roots of random trigonometric polynomials}, Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{60} (2024), no.~2, 1077--1089; arXiv:1912.12051.
+
+\bibitem[Pit82]{Pit82}
+L.~D. Pitt, \emph{Positively correlated normal variables are associated}, Ann. Probab. \textbf{10} (1982), no.~2, 496--499.
+
+\bibitem[Roz17]{Roz17}
+Y.~Rozenshein, \emph{The number of nodal components of arithmetic random waves}, Int. Math. Res. Not. IMRN \textbf{2017}, no.~22, 6990--7027; arXiv:1604.00638.
+
+\bibitem[RV19]{RV19}
+A.~Rivera and H.~Vanneuville, \emph{Quasi-independence for nodal lines}, Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{55} (2019), no.~3, 1679--1711; arXiv:1711.05009.
+
+\bibitem[SC78]{SC78}
+V.~N. Sudakov and B.~S. Tsirel'son, \emph{Extremal properties of half-spaces for spherically invariant measures}, J. Soviet Math. \textbf{9} (1978), no.~1, 9--18.
+
+\bibitem[Sid67]{Sid67}
+Z.~\v{S}id\'ak, \emph{Rectangular confidence regions for the means of multivariate normal distributions}, J. Amer. Statist. Assoc. \textbf{62} (1967), no.~318, 626--633.
+
+\bibitem[Sod16]{Sod16}
+M.~Sodin, \emph{Lectures on random nodal portraits}, in: Probability and Statistical Physics in St.~Petersburg, Proc. Sympos. Pure Math. \textbf{91}, Amer. Math. Soc., Providence, RI, 2016, 395--422; cited with the numbering of the version on the author's web page.
+
+\end{thebibliography}
+
+\end{document}

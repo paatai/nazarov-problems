@@ -1,0 +1,20 @@
+PG(2,2) V 14 E 21 A 3.000 R1 1 R2 1 disjoint True
+   (a) smallest R'+2K found: 3 >= A: True
+   (b) min over greedy maps: 2 >= A-1: True;  2 >= A/2: True
+   (c) J=2 R(G)=3 exceptional vertices 0 <= 4: True
+   (c) J=3 R(G)=4 exceptional vertices 0 <= 9: True
+PG(2,3) V 26 E 52 A 4.000 R1 1 R2 1 disjoint True
+   (a) smallest R'+2K found: 4 >= A: True
+   (b) min over greedy maps: 3 >= A-1: True;  3 >= A/2: True
+   (c) J=2 R(G)=4 exceptional vertices 0 <= 4: True
+   (c) J=3 R(G)=5 exceptional vertices 0 <= 9: True
+PG(2,5) V 62 E 186 A 6.000 R1 1 R2 1 disjoint True
+   (a) smallest R'+2K found: 6 >= A: True
+   (b) min over greedy maps: 6 >= A-1: True;  4 >= A/2: True
+   (c) J=2 R(G)=7 exceptional vertices 0 <= 4: True
+   (c) J=3 R(G)=5 exceptional vertices 0 <= 9: True
+random C4-free V 24 E 51 A 4.250 R1 1 R2 1 disjoint True
+   (a) smallest R'+2K found: 7 >= A: True
+   (b) min over greedy maps: 4 >= A-1: True;  3 >= A/2: True
+   (c) J=2 R(G)=4 exceptional vertices 0 <= 4: True
+   (c) J=3 R(G)=4 exceptional vertices 0 <= 9: True

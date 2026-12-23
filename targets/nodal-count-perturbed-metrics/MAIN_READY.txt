@@ -1,0 +1,18 @@
+Curated by Paata Ivanisvili
+
+READY: targets/nodal-count-perturbed-metrics (N092, reading (ii) for metrics)
+Time: Tuesday 22 December 2026, 04:15 PT
+Claims:
+(1) For every delta there are an even polynomial f and eps_0 such that for almost every eps in (0,eps_0) at least a (1-delta)-portion of the eigenvalues lambda of the
+    metric exp(2 eps f) g_0 on S^2 have only eigenfunctions with at most delta*lambda nodal domains.
+(2) There is an open set W of smooth metrics, with the round metric in its closure, such that the same holds for exp(2tf)g for every g in W and almost every small t,
+    and along a sequence of energies for all g in a dense G_delta subset of W. So reading (ii) is false for generic metrics in W.
+(3) Secondary: f = d1 x1^2 + d2 x2^2 + d3 x3^2 + s x1^4 with d1<d2<d3 and small s: a positive portion, for almost every eps.
+(4) Secondary: for the metrics in (1) and for exp(2tf)g in (2), almost every t, most eigenfunctions live each on one pair T, -T of invariant tori (full mass).
+constructor_A.md      md5 cb55cab0305840545ac8634b094e274d   (frozen; later remarks go to constructor_A2.md)
+blind_statements_A.md md5 8874dcb0e9b0b6bec55b9613664c3ae7   (level 1)
+blind_hints_A.md      md5 59409f45d995a1136c1f75f0d64503f0   (level 2)
+Read line by line by two helper readers: no error in the proofs; about 17 minor or cosmetic remarks, all included. Theorem 5, Corollary 7, Remarks 1, 2 and the numerical test: Remarks 1, 2 were
+seen by a reader; Theorem 5 and Corollary 7 were written after the reading.
+Hardest steps: Lemma 3.2, Proposition 4.6 (C2)-(C4), Proposition 6.1, Proposition 7.1.
+Quoted without proof: KAM theorem for one torus (Salamon 2004, Theorems 2, 4, Lemma 6), quantization of a family of tori (Hitrik-Sjostrand 2004, Theorem 1.4, in the smooth case).

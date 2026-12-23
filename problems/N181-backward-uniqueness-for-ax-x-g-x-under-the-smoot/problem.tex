@@ -1,3 +1,4 @@
+% Curated by Paata Ivanisvili
 % Nazarov problem collection -- N181
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
@@ -15,7 +16,12 @@
 \newcommand{\E}{\mathbb{E}}
 \renewcommand{\P}{\mathbb{P}}
 \newcommand{\cG}{\mathcal{G}}
+\newcommand{\cV}{\mathcal{V}}
 \newcommand{\bH}{\mathbb{H}}
+\newcommand{\T}{\mathbb{T}}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\re}{Re}
 
 \title{N181. Backward uniqueness for $(Ax)'=-x+\mathcal G(x)$ under the smoothness condition (1.2)}
 \author{Curated by Paata Ivanisvili}
@@ -23,15 +29,17 @@
 
 \begin{document}
 \maketitle
+\sloppy
 
 \noindent\textbf{Area:} Operator theory and partial differential equations.\\
 \textbf{Source:} F.~Nazarov, K.~Zumbrun, \emph{Instantaneous smoothing and exponential decay of solutions for a degenerate evolution equation with application to Boltzmann's equation}, Kinet.\ Relat.\ Models \textbf{15} (2022), no.~4, 729--752; arXiv:2203.14862, DOI 10.3934/krm.2022012 \cite{NZ}. Location: \S5 ``Discussion and open problems'', second paragraph, p.~18 of arXiv v1.\\
-\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial: backward uniqueness for real-analytic $\cG$
-and every bounded self-adjoint $A$, including NZ's bilinear model for small solutions; second pass (verified): backward uniqueness also for
-nonlinearities in quasi-analytic Denjoy--Carleman classes $C\{M\}$ with $(M_l/l!)$ log-convex, for instance $M_l=l!\,(\log(l+e))^l$ (a class
-strictly larger than the analytic one), via regularity in time of bounded solutions in the class of the nonlinearity; the general smooth case
-and general log-convex quasi-analytic classes are open; paper version~2 final (passed two independent paper audits). See the section
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}): no answer for $C^\infty$ nonlinearities was found in the literature.\\
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- disproved: under the condition (1.2) backward uniqueness fails in general, so the answer to the question is
+\emph{no}. For every $\gamma\in(0,\frac14]$ and every $s>1$ there are a compact, injective, positive self-adjoint operator $A$ and a map $\cG$ satisfying (1.2), with $\sup\|D\cG\|\le\gamma$ and
+of Gevrey order $s$, for which (1.1) has two bounded $C^\infty$ solutions that coincide for $t\ge t_*$ and differ at every time $t<t_*$. The same failure for the linear equation
+$\frac{d}{dt}(Ae)=-(I-P(t))e$ with a small $C^\infty$ coupling $P(t)$ answers Problem~3.4 of Lions and Malgrange (1960) in the negative. A short explicit example is given with proof. Backward uniqueness
+does hold for analytic nonlinearities with uniform Cauchy estimates and for many quasi-analytic ones, in particular for small solutions of the bilinear model of \cite{NZ} (older results, kept below; paper final).
+Open: solutions of the bilinear model, and so of Boltzmann's equation, that are not small --- see the section
 \emph{Our progress} below.
 
 \section{Statement}
@@ -52,94 +60,192 @@ Assume (1.2). Let $x_1,x_2\in L^\infty((0,\infty);\bH)$ be weak $L^2_{loc}$ solu
 \item \emph{Regularity} \cite[Theorem~1.3]{NZ}: under (1.2), both solutions are $C^\infty$ on $(0,\infty)$, with $|(d/dt)^kx(t)|\le Ct^{-k}$ for $0<t<1$ and exponential decay with all derivatives as $t\to\infty$.
 \item \emph{Forward uniqueness} of small $L^\infty(0,\infty)$ solutions holds for $\cG$ Lipschitz with small Lipschitz norm \cite[\S5]{NZ} (by step~1 of the proof of Theorem~1.3 applied to $e=x_1-x_2$), extending forward uniqueness of $H^1(0,\infty)$ solutions from the stable-manifold results of Pogan--Zumbrun \cite{PZ1}.
 \item \emph{Linear case} $\cG=0$: for Cauchy data in the stable (resp.\ unstable) spectral subspace $\Sigma_s$ (resp.\ $\Sigma_u$) of $A$, solutions are unique in both the forward and backward directions \cite[Remark~3.6]{NZ}.
-\item \emph{Difficulty} (catalog analysis). The difference $e=x_1-x_2$ solves $Ae'=-e+M(t)e$ with $M(t)=\int_0^1D_x\cG(x_2+se)\,ds$, $\|M(t)\|\le\frac14$, $M$ smooth in $t>0$. Since the perturbation is of the same order as the principal part ($e'=-A^{-1}e+A^{-1}Me$), standard log-convexity arguments of Agmon--Nirenberg type do not apply directly.
-\item \emph{Related.} The Lipschitz version (can backward uniqueness fail for Lipschitz $\cG$ with small Lipschitz constant?) is problem N182.
-\item \emph{Most recent confirmation of openness.} Only \cite{NZ} itself; the paper has no citing works in OpenAlex and nothing later was found (openness check of 2026-12-06).
+\item \emph{The equation for the difference.} The difference $e=x_1-x_2$ of two bounded solutions satisfies $\frac{d}{dt}(Ae)=-(I-M(t))e$ with $M(t)=\int_0^1D\cG(x_2+\sigma e)\,d\sigma$. By the first item $M$ is $C^\infty$ in $t>0$, and $\|M(t)\|\le\frac14$. If $A\ge0$ is injective, $v=Ae$ solves the parabolic equation $v'=-(I-M(t))A^{-1}v$. The classical theorems on backward uniqueness \cite{LM,AN2,BT} do not apply to it directly: they need a symmetric principal part, and here the non-symmetric part has the same order as the principal part.
+\item \emph{The problem of Lions and Malgrange.} Let $V\subset H$ be Hilbert spaces and $a(t;u,v)$ sesquilinear forms on $V$ that define operators $A(t)$ in $H$. Backward uniqueness for $u'+A(t)u=0$ holds if the form is $C^1$ in $t$ and, up to terms bounded by $C\|u\|_V|v|_H$, Hermitian and coercive \cite[Theorem~1.1]{LM}. Lions and Malgrange asked whether it is enough that the form is sufficiently regular in $t$ and satisfies $\re a(t;v,v)+\lambda|v|_H^2\ge\alpha\|v\|_V^2$ with some $\alpha>0$ \cite[Problem~3.4, p.~285]{LM}. For forms that do not depend on $t$ the answer is yes \cite[Remark~11]{Jo}. It is also yes for forms that are analytic in $t$ \cite{KT} and, more generally, for forms of a quasi-analytic Denjoy--Carleman class $C\{M\}$ with $(M_l/l!)$ log-convex and $M_{j+l}\le C^{j+l}M_jM_l$, because then the solutions are of the same class in $t$ \cite[Theorem~3.3]{Ta}. For forms that are only $C^\infty$ in $t$ we found no answer in the literature; backward uniqueness for $u'=A(t)u$ with sectorial $A(t)$ is also posed as Problem~27 in the list \cite{Op}.
+\item \emph{Coefficients that are not smooth in time.} For parabolic equations with symmetric principal part, backward uniqueness can fail if the leading coefficients are only H\"older continuous in $t$ (Miller \cite{Mi}). A modulus of continuity in $t$ that satisfies the Osgood condition is sufficient, and no other modulus is (Del~Santo and Prizzi \cite{DP}).
+\item \emph{Elliptic equations.} For the Cauchy problem of elliptic equations with multiple characteristics, non-uniqueness with smooth coefficients is classical. Pli\'s constructed elliptic first order systems in two variables with lower order coefficients of class $C^m$, for every finite $m$ \cite{P60}, and elliptic operators with $C^\infty$ coefficients \cite{P61} (we could not consult this paper; see \cite{Al}). In the example of \cite{P60} only positive frequencies occur; therefore it contains, after a change of notation, solutions of the linear equation of Theorem~2 below with a coupling of class $C^m$. This is not stated there.
+\item \emph{Related.} The question whether backward uniqueness can fail for Lipschitz $\cG$ with small Lipschitz constant (problem N182) was answered earlier in this collection: it can \cite{Iv}.
+\item \emph{Openness.} No paper that cites \cite{NZ} was found in the citation indexes (searches of 6 and 21 December 2026), and no later paper of its authors treats the question.
 \end{itemize}
 
 \section{Our progress}
-verified (passed hostile audit and blind reconstruction) --- partial result, strengthened in a second pass.
+verified (passed hostile audit and blind reconstruction) --- disproved: under the condition (1.2) backward uniqueness fails in general.
 
-\begin{quote}
-\textbf{Partial answer.} Let $A$ be any bounded self-adjoint operator on $\bH$ (no sign, injectivity or compactness is assumed), let
-$\cG$ satisfy (1.2), and put $\gamma=\sup_x\|D_x\cG\|\le\frac14$, $K=\frac{1+\gamma}{1-\gamma}$.
+\subsection*{The answer to the question}
+\noindent\textbf{Theorem 1.} \emph{For every $\gamma\in(0,\frac14]$ and every $s>1$ there are a compact, injective, positive self-adjoint operator $A$ on $\ell^2$ and a map $\cG\in C^\infty(\ell^2;\ell^2)$ with
+\[
+\cG(0)=0,\qquad\sup_x\|D\cG(x)\|\le\gamma,\qquad\|D^m\cG(x)\|\le C^{m+1}(m!)^s\quad(x\in\ell^2,\ m\ge1),
+\]
+such that (1.1) has two solutions $x_1,x_2\in C^\infty([0,\infty);\ell^2)$, exponentially decaying together with all their derivatives, with $x_1(t)=x_2(t)$ for $t\ge t_*$ and $x_1(t)\ne x_2(t)$ for
+$0\le t<t_*$, for some $t_*>0$.}
+
+\smallskip\noindent So $\cG$ satisfies (1.2), and the answer to the question is no. If $\cG$ is replaced by $\varepsilon\cG(\cdot/\varepsilon)$, the solutions are multiplied by $\varepsilon$ and $\sup\|D\cG\|$ does not change; so the two
+solutions can be as small as one likes (the bounds for the higher derivatives of $\cG$ then grow).
+
+\medskip\noindent\textbf{Theorem 2 (the linear equation).} \emph{For every $\gamma>0$ and every $s>1$ there are an operator $A$ as in Theorem~1, a map $P\in C^\infty(\R;\mathcal L(\ell^2))$, constant outside a compact
+interval, with $\sup_t\|P(t)\|\le\gamma$ and $\|P^{(m)}(t)\|\le C^{m+1}(m!)^s$ for all $t$ and $m$, and a function $e\in C^\infty([0,\infty);\ell^2)$, bounded with all its derivatives, such that
+\[
+\tfrac{d}{dt}(Ae)=-(I-P(t))e\ \text{ on }[0,\infty),\qquad e(t)\ne0\ \ (0\le t<t_*),\qquad e(t)=0\ \ (t\ge t_*).
+\]}
+
+\noindent\textbf{Corollary 3 (Problem 3.4 of Lions and Malgrange).} \emph{For all $\gamma\in(0,1)$ and $s>1$ there are Hilbert spaces $V\subset H$ with dense and compact embedding, sesquilinear forms $a(t;\cdot,\cdot)$ on $V$ that
+are of Gevrey order $s$ in $t$ and satisfy $|a(t;v,\psi)-\langle v,\psi\rangle_V|\le\gamma\|v\|_V\|\psi\|_V$, and a solution $w\in C^\infty([0,\infty);V)$ of $w'+A(t)w=0$, where $A(t)$ is the operator in $H$ defined by the form, with
+$w(t)\ne0$ for $0\le t<t_*$ and $w(t)=0$ for $t\ge t_*$.} So the theorem of \cite{LM} does not extend to forms that are $C^\infty$ in $t$ and coercive but not Hermitian in their principal part. (Take $V=\operatorname{Ran}A^{1/2}$ and $w=A^{1/2}e$ in Theorem~2.)
+
+\subsection*{An explicit example, with proof}
+The following example contains Theorems~1 and~2 and Corollary~3 for the Gevrey order $s=2$, and in particular the answer to the question.
+
+\medskip\noindent\textbf{Theorem 4.} \emph{Let $0<\kappa<1$, $\T=\R/2\pi\Z$ and $b(x)=(1+i\kappa\sin x)^{-1}$. For every small $t_*>0$ there are $c\in C^\infty(\R\times\T)$ with $c=0$ for $|t|\ge t_*$, whose supremum tends to $0$ as $t_*\to0$,
+and $u\in C^\infty([0,\infty)\times\T)$ such that}
+\[
+u_t=(b\,\partial_x)^2u+c(t,x)u,\qquad u(t,0)\ne0\ \ (0\le t<t_*),\qquad u(t,\cdot)=0\ \ (t\ge t_*).
+\]
+So backward uniqueness fails for a scalar parabolic equation: $\re b^2=\frac{1-\kappa^2\sin^2x}{(1+\kappa^2\sin^2x)^2}>0$. The coefficient $b$ is analytic, does not depend on $t$, and is as close to $1$ as one likes. With $V=H^1(\T)$, $H=L^2(\T)$ and
+$a(t;v,\varphi)=\int(b^2v_x\bar\varphi_x+bb'v_x\bar\varphi-c\,v\bar\varphi)\,dx$ this is an explicit example for Problem~3.4 of \cite{LM}.
+
+\medskip\noindent\textbf{Proof.} For $|x|\le\pi$ let $y(x)=x+i\kappa(1-\cos x)$. Then $y'=1/b$, so $b\,\partial_x[h(y(x))]=h'(y(x))$ for every entire function $h$. Let
+\[
+a=\pi^2/\kappa,\qquad W(\tau,y)=\tau^{-1/2}\exp\frac{(y+ia)^2}{4\tau}\quad(\tau>0),\qquad\tau=t_*-t,\qquad w(t,x)=W(t_*-t,y(x)).
+\]
+Since $W_\tau=-W_{yy}$ and $W_y=\frac{y+ia}{2\tau}W$, we have $w_t=(b\partial_x)^2w$ and $b\partial_xw=\frac{y(x)+ia}{2\tau}w$ for $t<t_*$, $|x|\le\pi$. Moreover $|w|=\tau^{-1/2}\exp\bigl(\frac1{4\tau}[x^2-(a+\kappa(1-\cos x))^2]\bigr)$ and $a>\pi$, so $w$ and all its
+derivatives tend to $0$ uniformly as $\tau\to0$. But $w$ is not periodic in $x$. Let $\zeta\in C^\infty(\R)$ be even, $0\le\zeta\le1$, $\zeta=1$ for $|x|\le\frac{2\pi}3$ and $\zeta=0$ for $|x|\ge\frac{5\pi}6$, let $U$ be the $2\pi$-periodic function with $U=\zeta w$ for $|x|\le\pi$, and put
+\[
+u=U+U^\sharp,\qquad\text{where}\quad f^\sharp(t,x)=\overline{f(t,x-\pi)} .
+\]
+As $b(x-\pi)=\overline{b(x)}$, the map $f\mapsto f^\sharp$ commutes with $(b\partial_x)^2$. Hence $u_t-(b\partial_x)^2u=F+F^\sharp$ with
+\[
+F=U_t-(b\partial_x)^2U=-\Bigl[(b\partial_x)^2\zeta+\frac{b\,\zeta'\,(y+ia)}\tau\Bigr]w ,
+\]
+which vanishes outside $S=\{\frac{2\pi}3\le|x|\le\frac{5\pi}6\}$. For $x\in S$ let $x_0=x-\pi\sgn x$. Then $\frac\pi6\le|x_0|\le\frac\pi3$, so $\zeta(x_0)=1$ and $U^\sharp(t,x)=\overline{w(t,x_0)}$. Therefore $w=EU^\sharp$ on $S$ with $E=e^{g(x)/(4\tau)}$, $g(x)=(y(x)+ia)^2-\overline{(y(x_0)+ia)^2}$ and
+\[
+\re g=x^2-x_0^2-(a+\kappa-\kappa\cos x)^2+(a+\kappa+\kappa\cos x)^2=\pi(2|x|-\pi)+4\kappa(a+\kappa)\cos x\le\tfrac{2\pi^2}3-2\kappa a=-\tfrac{4\pi^2}3 ,
+\]
+because $\cos x\le-\frac12$ on $S$. So $|E|\le e^{-\pi^2/(3\tau)}$: where the error $F$ lives, the first copy $U$ is exponentially small compared with the second copy $U^\sharp$. In particular $u=(1+\zeta E)U^\sharp$ has no zeros on $S$, and
+\[
+c:=\frac Fu=-\Bigl[(b\partial_x)^2\zeta+\frac{b\,\zeta'\,(y+ia)}\tau\Bigr]\frac E{1+\zeta E}\qquad(x\in S)
+\]
+is smooth and tends to $0$ with all its derivatives, like $e^{-\pi^2/(3\tau)}$ times powers of $1/\tau$, as $\tau\to0$. Put $c=c^\sharp$ on $S+\pi$ (which is disjoint from $S$), and $c=0$ for all other $x$ and for $t\ge t_*$. Since $u=u^\sharp$, we get $cu=F+F^\sharp$, that is, the equation for $t<t_*$; for
+$t\ge t_*$ both sides are $0$. For $t<0$ we multiply $c$ by a smooth function of $t$ that is $1$ for $t\ge0$ and $0$ for $t\le-t_*$. Finally $u(t,0)=w(t,0)=\tau^{-1/2}e^{-a^2/(4\tau)}\ne0$, because $\zeta(0)=1$ and $\zeta(\pi)=0$. $\square$
+
+\medskip\noindent\textbf{From Theorem 4 to the question.} Let $\cV=H^1(\T;\C)$ as a real Hilbert space with $\langle v,\varphi\rangle_\cV=\re\int(v_x\bar\varphi_x+v\bar\varphi)\,dx$, and let $A=(1-\partial_x^2)^{-1}$, so that
+$\langle Av,\varphi\rangle_\cV=\re\int v\bar\varphi\,dx$. This operator is compact, injective and positive. For $e(t)=e^{-t}u(t,\cdot)$ an integration by parts gives
+\[
+\tfrac{d}{dt}(Ae)=-(I-P(t))e,\qquad\langle P(t)v,\varphi\rangle_\cV=\re\int\bigl((1-b^2)v_x\bar\varphi_x-bb'v_x\bar\varphi+c(t,\cdot)v\bar\varphi\bigr)dx .
+\]
+Since $|1-b^2|\le2\kappa$ and $|bb'|\le\kappa$, we have $\|P(t)\|\le3\kappa+\sup|c|$. The map $P$ is $C^\infty$, and it has the same constant value $P_\infty$ for $t\ge t_*$ and for $t\le-t_*$. On $\bH=\R\oplus\cV$ let
+\[
+\mathbf A(\eta,v)=(\eta,Av),\qquad\cG(\eta,v)=\bigl(0,\Psi(\eta)\vartheta(v)\bigr),\qquad\vartheta(v)=\beta(\|v\|^2/r^2)\,v,
+\]
+where $\Psi(\eta)=P(-\log\eta)$ for $\eta>0$, $\Psi(\eta)=P_\infty$ for $\eta\le0$, and $\beta\in C^\infty(\R)$, $0\le\beta\le1$, $\beta=1$ on $(-\infty,1]$, $\beta=0$ on $[4,\infty)$. Then $\cG\in C^\infty$, $\cG(0)=0$, all derivatives of $\cG$ are bounded, and $\|D\cG\|\le2r\sup\|\Psi'\|+\Lambda\sup\|P\|$, where
+$\Lambda=\sup\|D\vartheta\|$ does not depend on $r$. We first choose $\kappa$ and $t_*$ so small that $\Lambda\sup\|P\|\le\frac\gamma2$, and then $r$ so small that $2r\sup\|\Psi'\|\le\frac\gamma2$. If $\delta>0$ and $\delta\sup_t\|e(t)\|\le r$, then
+\[
+x_1(t)=(e^{-t},\delta e(t)),\qquad x_2(t)=(e^{-t},0)
+\]
+are solutions of $\frac{d}{dt}(\mathbf Ax)=-x+\cG(x)$, because $\Psi(e^{-t})=P(t)$ and $\vartheta(\delta e)=\delta e$. They coincide for $t\ge t_*$ and at no time $t\in[0,t_*)$. $\square$
+
+\smallskip\noindent The first component $e^{-t}$ is a clock that makes the coefficient $P(t)$ autonomous. As the second component of $x_1$ vanishes for $t\ge t_*$, one can change $\Psi(\eta)$ for $\eta<e^{-t_*}$ so that $\cG=0$ in a neighbourhood of the origin.
+On $S$ the function $c$ is holomorphic in $\tau$ near the positive axis, and Cauchy's estimate gives $|\partial_t^mc|\le C^{m+1}(m!)^2$; so $P$ and $\cG$ are of Gevrey order~$2$ if the cut-offs are.
+
+\medskip\noindent\textbf{On the proof of Theorems 1 and 2 for every $s>1$.} The passage from Theorem~2 to Theorem~1 is the one just described. For Theorem~2 let $\mu_k=q^k$ with $q>1$ close to $1$, let $d_k\approx\mu_k^\alpha$ with $\alpha=\frac2{1+s}$, $A=\bigoplus_k\mu_k^{-1}I_{d_k}$ and $P(t)=c_0S+R(t)$, where $c_0>0$
+is small, $S$ is the direct sum of the nilpotent shifts of the blocks $\R^{d_k}$, and $R$ is a small correction. If $\Phi$ is a centred Gaussian of variance $64d$, the vector with the components $e^{-\mu t}\Phi^{(d-j)}(c_0\mu t)$, $1\le j\le d$, solves the equation with $P=c_0S$ in a block of dimension $d$ up to a relative error
+$(3/4)^d$, and its rate of decay increases from about $\mu(1-\frac{c_0}2)$ to about $\mu(1+\frac{c_0}2)$ in a time of order $d/\mu$. (For a constant symmetric coupling the rate cannot increase.) So at the end of this time the state in block $k$ decays faster than the state in block $k+1$ does at its beginning, although
+$\mu_{k+1}>\mu_k$, and the solution can be passed from block $k$ to block $k+1$ by terms of rank one, of norm at most $Ce^{-d_k/4}$, that vary on the time scale $d_k/\mu_k$. As $\sum_kd_k/\mu_k<\infty$, infinitely many steps take a finite time; as $e^{-d_k/4}$ is smaller than every power of $d_k/\mu_k$, the coupling is $C^\infty$ up to
+the time $t_*$, and Cauchy's estimate gives the order $s$. In a second, independent proof the blocks are tensor powers $(\R^2)^{\otimes n_k}$, and the state is a tensor power of a solution of a $2\times2$ system that moves slowly along an ellipse.
+
+\medskip\noindent\textbf{How these statements were checked.} Theorems~1 and~2 and Corollary~3 were proved twice, independently, for every $s>1$. Theorem~4 was found when the result was recorded, and it gives a third proof for $s=2$. Its proof is complete above. It was checked by its finder and, independently, by a second reader who did not know the other proofs; both also tested the equation numerically.
+
+\subsection*{Sharper statements}
+The following statements have complete proofs; each of them passed a hostile audit and a blind reconstruction. Let $M=(M_l)_{l\ge0}$ be positive numbers with $M_0=1$ and $(M_l/l!)$ log-convex. We say that $\cG$ is of class $C\{M\}$ if there is $C$ with $\|D^l\cG(x)\|\le C^{l+1}M_l$ for all $x\in\bH$ and $l\ge1$.
 \begin{itemize}
-\item[(A)] \emph{Analyticity in time} (Theorem~A). Let $x\in L^\infty((0,\infty);\bH)$ be a weak $L^2_{loc}$ solution of (1.1),
+\item[(a)] \emph{Classes.} If $\sum_lM_{l-1}/M_l<\infty$, Theorems~1 and~2 hold with $C\{M\}$ in place of the Gevrey class. So, by (E) below, backward uniqueness holds for all bounded self-adjoint $A$ and all $\cG$ of class $C\{M\}$ satisfying (1.2) if and only if $C\{M\}$ is quasi-analytic. In the same sense quasi-analyticity in $t$ is
+the exact condition for coercive forms in the problem of Lions and Malgrange; there the positive half is known for the classes named in Section~\ref{sec:prev} \cite{Ta}.
+\item[(b)] \emph{Operators.} For a given $A$ the answer depends on the spectrum near $0$. Let $N_k$ be the dimension of the spectral subspace of $A$ for the interval $[2^{-k}/11,\,11\cdot2^{-k}]$. There is an absolute constant $C$ such that backward uniqueness holds for all $\cG$ satisfying (1.2) if
+$\sum_ke^{-CN_k}=\infty$, for example for $A=\diag(2^{-n})$. It fails for some $\cG$ satisfying (1.2), with $\sup\|D\cG\|$ as small as one likes, if for every $q>1$ the dimension of the spectral subspace for $(q^{-k-1},q^{-k}]$, divided by $\log k$, tends to infinity. Examples are $A=\diag(n^{-a})$, $a>0$, and the multiplication
+by $\xi_1(1+|\xi|^2)^{-1/2}$, which occurs in \cite{NZ} for the Boltzmann equation; the nonlinearity $\cG$ is constructed for this purpose and is not the collision operator.
+\item[(c)] \emph{Symmetry.} If $A\ge0$ and $D\cG(x)$ is self-adjoint for every $x$, backward uniqueness holds under (1.2); for injective $A$ this is \cite[Corollary~6.7]{Iv}. So a counterexample with $A\ge0$ needs a coupling that is not self-adjoint.
+\end{itemize}
+
+\medskip\noindent\textbf{Novelty and credit.} We found no earlier answer to the question of \cite{NZ}, no negative answer to Problem~3.4 of \cite{LM}, and no example of backward non-uniqueness for a parabolic equation whose coefficients are $C^\infty$ in all variables. As far as we can tell, Theorems~1--4 and (a), (b) are new, except for the positive half of (a) for forms, which for most sequences $M$ follows from a theorem of Tanabe \cite{Ta}.
+The mechanism of the first proof is not new. In the example of Pli\'s \cite{P60} the solution also decays in each nilpotent block first slowly and then fast, and it is passed to faster and faster blocks by exponentially small terms, infinitely often in finite time; a version of Theorem~2 with a coupling of class $C^m$, $m<\infty$, can be read off from
+his paper. As \cite{P61} contains elliptic operators with $C^\infty$ coefficients, a $C^\infty$ version of Theorem~2 may be implicit there. That the coefficient of a linear equation can be made autonomous by an additional unknown is standard; compare \cite{Me,EKZ}. The building block of Theorem~4 is the heat kernel at a complex point. The positive part of (b)
+uses the resolvent method of Lyubi\v{c} \cite{Ly} and of Agmon and Nirenberg \cite{AN}.
+
+\medskip\noindent\textbf{What remains open.} (1) \emph{Analytic nonlinearities.} The nonlinearities of Theorem~1 are constructed for the purpose, and they are not analytic. For analytic $\cG$ backward uniqueness is known if Cauchy estimates hold uniformly on balls that contain the solutions, see (B); for the bilinear model $\cG(x)=B(x,x)$, and so for the
+Boltzmann equation, it is known only for solutions that are small, or for the times at which they are small, see (C). For large solutions it is open. (2) \emph{Quasi-analytic classes} $C\{M\}$ with a log-convex sequence $M$ for which $(M_l/l!)$ is not log-convex. (3) \emph{The exact condition on $A$}: there is a gap between the two conditions in (b), for
+instance if $N_k$ is comparable to $\log k$, or if the spectrum is irregular. (4) \emph{Indefinite $A$ and self-adjoint $D\cG(x)$}: neither (c) nor the counterexamples apply.
+
+\subsection*{Older results: analytic and quasi-analytic nonlinearities}
+The following results were obtained before Theorems~1--4. Together with Theorem~1 they show that in the scale of Gevrey classes the border lies exactly between the analytic case and the orders $s>1$. Let $A$ be any bounded self-adjoint operator on $\bH$ (no sign, injectivity or
+compactness is assumed), let $\cG$ satisfy (1.2), and put $\gamma=\sup_x\|D_x\cG\|\le\frac14$, $K=\frac{1+\gamma}{1-\gamma}$.
+\begin{itemize}
+\item[(A)] \emph{Analyticity in time.} Let $x\in L^\infty((0,\infty);\bH)$ be a weak $L^2_{loc}$ solution of (1.1),
 $\varepsilon=\|x\|_{L^\infty}$, and suppose that $\|D^l\cG(z)\|\le C_\cG\,l!\,\rho^{-l}$ for all $l\ge2$ and all $z$ in a closed ball
 containing the values of $x$. Then for all $t>0$ and $k\ge1$
 \[
 \|x^{(k)}(t)\|\le\sqrt2\,\varepsilon K\,k!\,Q^{k-\frac12}k^{-\frac32}\,t^{-k},\qquad
-Q=40+12800\,\zeta(\tfrac32)^2K^2\Bigl(\frac\varepsilon\rho\Bigr)^2\Bigl(1+\frac{C_\cG}\rho\Bigr)^2,
+Q=40+12800\,\zeta(\tfrac32)^2K^2\Bigl(\frac\varepsilon\rho\Bigr)^2\Bigl(1+\frac{C_\cG}\rho\Bigr)^2 .
 \]
-so $x$ is real-analytic on $(0,\infty)$, and its Taylor series at $t$ converges to $x(t+h)$ for $|h|\le t/(4Q)$. The constant $Q$
-does not depend on $A$, and the bounds are optimal up to a factor $C^kk^{O(1)}$, already for $\cG=0$.
-\item[(B)] \emph{Backward uniqueness for analytic nonlinearities} (Corollaries~B,~B$'$). Let two bounded weak solutions agree on
+So $x$ is real-analytic on $(0,\infty)$, and its Taylor series at $t$ converges to $x(t+h)$ for $|h|\le t/(4Q)$. The constant $Q$ does not depend on $A$.
+\item[(B)] \emph{Backward uniqueness for analytic nonlinearities.} Let two bounded weak solutions agree on
 $(t',\infty)$, and let $\cG$ satisfy such Cauchy estimates on closed balls containing the values of each of them. Then they agree on
 $(0,\infty)$. If the estimates hold only on $\{\|z\|\le r\}$, the solutions agree after the first time from which both stay in this ball.
-\item[(C)] \emph{The abstract bilinear model of NZ} (Corollary~C). For $\cG(x)=B(x,x)$ with $B$ a bounded bilinear map, not necessarily
-symmetric (so $D\cG$ need not be self-adjoint), backward uniqueness holds for weak $L^2_{loc}$ solutions with
-$\operatorname{ess\,sup}_t\|x_i(t)\|<1/(48\|B\|)$, and holds on $(T,\infty)$ for solutions that are this small only for $t>T$. NZ's
-reduction of the Boltzmann equation to this model is used as stated there, not re-examined.
-\item[(D)] \emph{Regularity in time in Denjoy--Carleman classes} (second pass, verified; Theorem~A$_M$ of the paper). Let $M=(M_l)_{l\ge0}$
-satisfy $M_0=M_1=1$, with $(M_l/l!)$ log-convex. Let $x$ and $\varepsilon$ be as in (A), and suppose that
+\item[(C)] \emph{The bilinear model of \cite{NZ}.} For $\cG(x)=B(x,x)$ with $B$ a bounded bilinear map, not necessarily
+symmetric, backward uniqueness holds for weak $L^2_{loc}$ solutions with
+$\operatorname{ess\,sup}_t\|x_i(t)\|<1/(48\|B\|)$, and it holds on $(T,\infty)$ for solutions that are this small only for $t>T$. The
+reduction of the Boltzmann equation to this model in \cite{NZ} is used as stated there.
+\item[(D)] \emph{Regularity in time in Denjoy--Carleman classes.} Let $M_0=M_1=1$ and let $(M_l/l!)$ be log-convex. Let $x$ and $\varepsilon$ be as in (A), and suppose that
 $\|D^l\cG(z)\|\le C_\cG\,M_l\,\rho^{-l}$ for all $l\ge2$ and all $z$ in a closed ball containing the values of $x$. Then for all $t>0$ and
 $k\ge1$
 \begin{gather*}
 \|x^{(k)}(t)\|\le\frac{\sqrt2\,\varepsilon K\,Q_M^{k-\frac12}}{k(k+1)}\,(M_kM_{k+1})^{1/2}\,t^{-k},\\
 Q_M=40+6400\,\zeta(\tfrac32)^2K^2M_2\Bigl(\frac\varepsilon\rho\Bigr)^2\Bigl(1+\frac{C_\cG}\rho\Bigr)^2 .
 \end{gather*}
-Again $Q_M$ does not depend on $A$. Quasi-analyticity is not used, and $M_l=l!$ gives the bounds of (A).
-\item[(E)] \emph{Backward uniqueness for quasi-analytic nonlinearities} (second pass, verified; Corollary~B$_M$). Let $M_0=1$, let
+For $M_l=l!$ these are the bounds of (A).
+\item[(E)] \emph{Backward uniqueness for quasi-analytic nonlinearities.} Let $M_0=1$, let
 $(M_l/l!)$ be log-convex, and let $\sum_{l\ge1}M_{l-1}/M_l=\infty$, so that the Denjoy--Carleman class $C\{M\}$ is quasi-analytic. Then (B)
 holds with the Cauchy estimates replaced by $\|D^l\cG(z)\|\le C_\cG\,M_l\,\rho^{-l}$ ($l\ge2$) on closed balls containing the values of each
-solution. This applies, for instance, to $M_l=l!\,(\log(l+e))^l$, for which $C\{M\}$ is quasi-analytic and these bounds are strictly
-weaker than the Cauchy estimates of (A): some $\cG$ satisfying (1.2) satisfies them on all of $\bH$ but satisfies the Cauchy estimates on
-no ball containing $0$.
+solution. An example is $M_l=l!\,(\log(l+e))^l$; these bounds are strictly weaker than the Cauchy estimates.
 \end{itemize}
-Checked by the hostile audit only (not by a blind reconstruction): the local versions of (E), Corollaries~7.8 and 7.9 of the paper
-(the analogues of the local statement in (B) and of the local result behind (C)); the Gevrey bounds
-$\|x^{(k)}(t)\|\le\varepsilon K(2^{s/2}Q_M/t)^k(k!)^s$ for $M_l=(l!)^s$, $s>1$, which follow from (D); the extension of (E) to Denjoy's
-sequences $l!\prod_{i=1}^p(\log_i(l+c_i))^l$ with $p\ge2$ ($\log_i$ the $i$-fold iterated logarithm, $c_1=e$, $c_{i+1}=e^{c_i}$) and to
-sequences dominated by a sequence as in (E); and an explicit log-convex sequence $M^\sharp$ with quasi-analytic class that is dominated
-by no such sequence, so that (E) does not apply to it.
+For linear $\cG=L$ with $\|L\|<1$ backward uniqueness holds for every bounded self-adjoint $A$ and all weak $L^2_{loc}$ solutions, by the
+Fourier--Laplace transform method of \cite{Ly} and \cite{AN}; for injective $A$ it follows from their theorems, and the cases $L=0$, $A$ with closed range, $A\le0$, and $A\ge0$ injective were known
+\cite{NZ,Iv}. Local versions of (E), and extensions to further classes, are in the paper named below.
 
-The linear case $\cG=L$ with $\|L\|<1$ also holds, for every bounded self-adjoint $A$ and all weak $L^2_{loc}$ solutions, by the
-Fourier--Laplace transform method of Lyubi\v{c} \cite{Ly} and Agmon--Nirenberg \cite{AN}. For injective $A$ it follows from their theorem,
-and the cases $L=0$, $A$ with closed range, $A\le0$, and $A\ge0$ injective were known \cite{NZ,Iv}; the result is new, if at all, only in
-this generality.
+\smallskip\noindent\emph{Proofs in brief.} The energy estimates of \cite{NZ} never use the sign of $A$. They are run here for all derivatives, with Fa\`a di Bruno's formula and weighted Taylor coefficients. The operator $A$ is never inverted: the
+differentiated equation and $\frac{d}{dt}\langle Ax^{(k)},x^{(k)}\rangle=2\langle Ax^{(k+1)},x^{(k)}\rangle$ give the coercive term
+$-2(1-\gamma)\|x^{(k)}\|^2$. Backward uniqueness then follows from the identity theorem for analytic functions, and in (E) from the Denjoy--Carleman theorem after the substitution $t=e^\sigma$. For (C) a cut-off makes $B(x,x)$ satisfy (1.2)
+without changing it near the values of the solutions.
 
-\textbf{Open:} the Question for general $\cG$ satisfying (1.2), and whether (E) holds for every log-convex $M$ with $M_0=1$ and $C\{M\}$
-quasi-analytic (our uniqueness results do not apply to $M^\sharp$). In a counterexample with extinction time $t_*$, the difference
-$x_1-x_2$ would vanish to infinite order at $t_*$, and $\cG$ would satisfy Cauchy estimates on no closed ball centred at $0$ whose
-radius exceeds $\sup_{t\ge t_*}\|x_1(t)\|$ (nor, by Proposition~7.10 of the paper, checked by the hostile audit only, bounds as in (E)).
-The Question would follow from backward uniqueness for the linear equation
-$\frac{d}{dt}(Ae)=-(I-P(t))e$ with a $C^\infty$, not necessarily self-adjoint coupling, $\|P(t)\|\le\frac14$; this linear problem is
-also open.
-\end{quote}
-\noindent\emph{Proofs in brief.} The energy estimates of NZ never use the sign of $A$, and they are run here for all derivatives with
-factorial bookkeeping (Fa\`a di Bruno's formula, weighted Taylor coefficients). The operator $A$ is never inverted: the identity
-$\frac{d}{dt}\langle Ax^{(k)},x^{(k)}\rangle=2\langle Ax^{(k+1)},x^{(k)}\rangle$ and the differentiated equation give a coercive term
-$-2(1-\gamma)\|x^{(k)}\|^2$, which also controls the components in $\ker A$; so $Q$ does not depend on $A$. Backward uniqueness then
-follows from the identity theorem for real-analytic functions, and (C) from a cut-off that makes $B(x,x)$ satisfy (1.2) globally without
-changing it near the values of the solutions. For (D) the same scheme is run with $x^{(j)}/M_j$ in place of the Taylor coefficients
-$x^{(j)}/j!$. The Fa\`a di Bruno sums are then controlled by a weighted inequality for compositions (Lemma~7.2 of the paper), which refines the inequality
-behind the classical composition theorem for Denjoy--Carleman classes \cite{RS1}; its loss is geometric in the number of factors and is
-absorbed by powers of $Q_M$, which is why $Q_M$ depends on $M_2$. For (E), the substitution $t=e^s$ turns the scale-invariant bounds of (D)
-into bounds on all of $\R$, to which the Denjoy--Carleman theorem applies.
+\smallskip\noindent\emph{Credit.} The log-convexity of $(M_l/l!)$ is the classical sufficient condition for the stability of Denjoy--Carleman classes under composition \cite{RS1}. The identity theorem used for (E) is known in substance \cite[Theorem~3.6 and
+Remark~3.1]{Ra}. For $A=I$, where (1.1) is an ordinary differential equation, backward uniqueness is classical. As far as we can tell, (A)--(E) are new.
 
-\noindent\emph{Credit.} The log-convexity of $(M_l/l!)$ (strong log-convexity, in the terminology of \cite[\S2.2]{Ra}) is the classical
-sufficient condition for the stability of Denjoy--Carleman classes under composition \cite{RS1}. The identity theorem used for (E) is known in substance (a local Denjoy--Carleman theorem, \cite[Theorem~3.6 and
-Remark~3.1]{Ra}), and for $A=I$, where (1.1) is an ordinary differential equation, backward uniqueness is classical. As far as we can tell,
-(A)--(E) are new; no work citing \cite{NZ} was found.
+\smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
 
-\noindent Audit record: \texttt{targets/smooth-backward-uniqueness/AUDIT.md} (first pass, and ``Second pass'').\\
-Paper: Curated by Paata Ivanisvili, \emph{Analyticity in time and backward uniqueness for a degenerate evolution equation}
-(\texttt{paper/smooth-backward-uniqueness/main.pdf}, version 2, 26~pp.; paper final, passed two independent paper audits, both for version 1 and for version 2).
+\smallskip\noindent Audit records: \texttt{targets/smooth-backward-nonuniqueness/AUDIT.md} (Theorems~1--4 and (a)--(c); full proofs in \texttt{constructor\_A.md}, \texttt{constructor\_A2.md}, \texttt{blind\_reconstruction\_A.md} and \texttt{explicit\_example.md} in the same folder);
+\texttt{targets/smooth-backward-uniqueness/AUDIT.md} ((A)--(E) and linear $\cG$).\\
+Paper: Curated by Paata Ivanisvili, \emph{Smooth counterexamples to backward uniqueness for a degenerate evolution equation and for parabolic equations}
+(\texttt{paper/\allowbreak smooth-\allowbreak backward-\allowbreak nonuniqueness/\allowbreak main.pdf}, 21~pp.; paper final, passed two independent paper audits). It contains complete proofs of Theorems~1--4 and of (a) and~(b); for~(E), which is used in~(a), it refers to the older paper.\\
+Paper on the older results: Curated by Paata Ivanisvili, \emph{Analyticity in time and backward uniqueness for a degenerate evolution equation}
+(\texttt{paper/smooth-backward-uniqueness/main.pdf}, 26~pp.; paper final, version 2, revision 2; versions 1 and 2 passed two independent paper audits each, and revision 2 changes only the statements on the status of the question). Theorems~1--4 are not in the paper.
 
 \small
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{NZ} F.~Nazarov, K.~Zumbrun, \emph{Instantaneous smoothing and exponential decay of solutions for a degenerate evolution equation with application to Boltzmann's equation}, Kinet.\ Relat.\ Models \textbf{15} (2022), 729--752; arXiv:2203.14862.
 \bibitem{PZ1} A.~Pogan, K.~Zumbrun, \emph{Stable manifolds for a class of singular evolution equations and exponential decay of kinetic shocks}, Kinet.\ Relat.\ Models \textbf{12} (2019), 1--36.
+\bibitem{LM} J.-L.~Lions, B.~Malgrange, \emph{Sur l'unicit\'e r\'etrograde dans les probl\`emes mixtes paraboliques}, Math.\ Scand.\ \textbf{8} (1960), 277--286.
+\bibitem{Jo} J.~Johnsen, \emph{Isomorphic well-posedness of the final value problem for the heat equation with the homogeneous Neumann condition}, Integral Equations Operator Theory \textbf{92} (2020), no.~5, art.~43; arXiv:1912.09372.
+\bibitem{KT} T.~Kato, H.~Tanabe, \emph{On the analyticity of solution of evolution equations}, Osaka J.\ Math.\ \textbf{4} (1967), 1--4.
+\bibitem{Ta} H.~Tanabe, \emph{On regularity of solutions of abstract differential equations of parabolic type in Banach space}, J.\ Math.\ Soc.\ Japan \textbf{19} (1967), 521--542.
+\bibitem{Op} \emph{Open problems in one-parameter operator semigroups theory}, arXiv:2410.00416.
+\bibitem{AN2} S.~Agmon, L.~Nirenberg, \emph{Lower bounds and uniqueness theorems for solutions of differential equations in a Hilbert space}, Comm.\ Pure Appl.\ Math.\ \textbf{20} (1967), 207--229.
+\bibitem{BT} C.~Bardos, L.~Tartar, \emph{Sur l'unicit\'e r\'etrograde des \'equations paraboliques et quelques questions voisines}, Arch.\ Rational Mech.\ Anal.\ \textbf{50} (1973), 10--25.
+\bibitem{Mi} K.~Miller, \emph{Nonunique continuation for uniformly parabolic and elliptic equations in self-adjoint divergence form with H\"older continuous coefficients}, Arch.\ Rational Mech.\ Anal.\ \textbf{54} (1974), 105--117.
+\bibitem{DP} D.~Del~Santo, M.~Prizzi, \emph{Backward uniqueness for parabolic operators whose coefficients are non-Lipschitz continuous in time}, J.\ Math.\ Pures Appl.\ (9) \textbf{84} (2005), no.~4, 471--491; arXiv:math/0402138.
+\bibitem{P60} A.~Pli\'s, \emph{Non-uniqueness in Cauchy's problem for differential equations of elliptic type}, J.\ Math.\ Mech.\ \textbf{9} (1960), 557--562.
+\bibitem{P61} A.~Pli\'s, \emph{A smooth linear elliptic differential equation without any solution in a sphere}, Comm.\ Pure Appl.\ Math.\ \textbf{14} (1961), 599--617.
+\bibitem{Al} S.~Alinhac, \emph{Op\'erateurs elliptiques et probl\`eme de Cauchy}, Journ\'ees \'Equations aux d\'eriv\'ees partielles (1981), exp.~7, 1--5.
+\bibitem{Me} G.~M\'etivier, \emph{Counterexamples to H\"olmgren's uniqueness for analytic nonlinear Cauchy problems}, Invent.\ Math.\ \textbf{112} (1993), 217--222.
+\bibitem{EKZ} A.~Eden, S.~V.~Zelik, V.~K.~Kalantarov, \emph{Counterexamples to regularity of Ma\~n\'e projections in the theory of attractors}, Russian Math.\ Surveys \textbf{68} (2013), no.~2, 199--226; arXiv:1108.0217.
 \bibitem{Ly} Yu.~I.~Lyubi\v{c}, \emph{Conditions for the uniqueness of the solution to Cauchy's abstract problem}, Dokl.\ Akad.\ Nauk SSSR \textbf{130} (1960), no.~5, 969--972 (Russian); English transl., Soviet Math.\ Dokl.\ \textbf{1} (1960), 110--113.
 \bibitem{AN} S.~Agmon, L.~Nirenberg, \emph{Properties of solutions of ordinary differential equations in Banach space}, Comm.\ Pure Appl.\ Math.\ \textbf{16} (1963), 121--239.
 \bibitem{Iv} Curated by Paata Ivanisvili, \emph{Backward uniqueness and non-uniqueness for a degenerate evolution equation}, companion preprint (2026), \texttt{paper/backward-uniqueness/main.pdf}.

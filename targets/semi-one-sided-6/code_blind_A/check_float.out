@@ -1,0 +1,21 @@
+seed 1
+Statement 6: 1495 random cases hold, largest quotient 1.0000; Lemma 7: 3683 cases, largest quotient 0.9846
+Statements 5 and 7: exact extremal value below both bounds in 267 cases, 156 of them with a positive exponent in Statement 5; the largest quotients:
+   value/bound 0.761: nu=0.90 rho=2.5e-02 L=0 s=1 w=0 value 5.6494e-02 bound 7.4227e-02
+   value/bound 0.649: nu=0.90 rho=2.5e-03 L=0 s=1 w=0 value 7.6161e-03 bound 1.1736e-02
+   value/bound 0.642: nu=0.97 rho=1.2e-01 L=0 s=1 w=0 value 1.2622e-01 bound 1.9652e-01
+   value/bound 0.626: nu=0.97 rho=3.8e-02 L=0 s=1 w=0 value 4.1088e-02 bound 6.5673e-02
+seed 2
+Statement 6: 1498 random cases hold, largest quotient 1.0000; Lemma 7: 3757 cases, largest quotient 0.9930
+Statements 5 and 7: exact extremal value below both bounds in 289 cases, 180 of them with a positive exponent in Statement 5; the largest quotients:
+   value/bound 0.681: nu=0.97 rho=2.6e-01 L=0 s=1 w=1 value 2.8211e-01 bound 4.1424e-01
+   value/bound 0.675: nu=0.80 rho=1.4e-01 L=0 s=1 w=1 value 4.3149e-01 bound 6.3943e-01
+   value/bound 0.626: nu=0.97 rho=2.7e-01 L=0 s=2 w=1 value 2.8805e-01 bound 4.6040e-01
+   value/bound 0.615: nu=0.60 rho=6.2e-02 L=0 s=1 w=0 value 4.9799e-01 bound 8.0967e-01
+seed 3
+Statement 6: 1497 random cases hold, largest quotient 1.0000; Lemma 7: 3747 cases, largest quotient 0.9988
+Statements 5 and 7: exact extremal value below both bounds in 272 cases, 186 of them with a positive exponent in Statement 5; the largest quotients:
+   value/bound 0.671: nu=0.97 rho=1.9e-01 L=0 s=1 w=1 value 2.1213e-01 bound 3.1594e-01
+   value/bound 0.661: nu=0.90 rho=2.2e-02 L=0 s=2 w=0 value 6.5120e-02 bound 9.8447e-02
+   value/bound 0.655: nu=0.97 rho=1.6e-01 L=0 s=2 w=0 value 1.7304e-01 bound 2.6403e-01
+   value/bound 0.629: nu=0.80 rho=6.1e-02 L=0 s=1 w=0 value 1.6694e-01 bound 2.6533e-01

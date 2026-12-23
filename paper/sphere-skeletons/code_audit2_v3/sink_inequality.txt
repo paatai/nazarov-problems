@@ -1,0 +1,18 @@
+(1) 60 random psi with int rho <= pi/2: largest error in (8.3), (8.4): 2.2e-14;
+    min of 2 lambda - |M| - delta(P): 1.119e-02 (must be >= 0);  max |M|/(2 lambda): 0.9060 (< 1)
+(2) caps Phi = c zeta: zeros of dV/dzeta in the open disc
+    area 1.3333 pi: zeros [];  grid minimum of the equation 0.0187
+    area 2.0000 pi: zeros [];  grid minimum of the equation 0.0150
+    area 2.6667 pi: zeros [];  grid minimum of the equation 0.0076
+    area 2.9744 pi: zeros [];  grid minimum of the equation 0.0009
+    area 3.0244 pi: zeros [-0.9524];  grid minimum of the equation 0.0000
+    area 3.2000 pi: zeros [-0.6667];  grid minimum of the equation 0.0008
+    area 3.6000 pi: zeros [-0.25];  grid minimum of the equation 0.0000
+(3) example of Section 13
+    |poles|: [3.8965  3.8965  0.94092]
+    |critical points|: [15.8495  2.9648  1.1275  1.1275]
+    number of preimages in the disc of 400 random values: [1]
+    grid 400x4096: area = 2.96378 pi,  |int (1/w + conj w) rho| / (2 int rho) = 1.000016
+    grid 800x8192: area = 2.96378 pi,  |int (1/w + conj w) rho| / (2 int rho) = 1.000016
+    series, 8192 nodes: area = 2.9637778 pi,  M = 1.4819125-1.7e-16i,  |M|/(2 lambda) - 1 = 1.5890e-05,  tail 6e-17, sum ||f_n||^2 - 1 = -2e-16
+    series, 32768 nodes: area = 2.9637778 pi,  M = 1.4819125-1.6e-16i,  |M|/(2 lambda) - 1 = 1.5890e-05,  tail 1e-16, sum ||f_n||^2 - 1 = 0e+00

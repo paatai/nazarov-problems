@@ -1,0 +1,7 @@
+A  raising map: 1232 cases (d=2, n=7; d=3, n=5): new maximal paths = old ones that contain S, |S|<=(n-M_n)/c_T, first maximal path unchanged: OK (for another choice of the path it changes in 822 cases)
+B  exact probabilities: 264 inequalities P(near-saturated, few) <= sum C(n,j) p_1^-k P(saturated, few), no factor 2^u: OK (smallest quotient for n=3: 1.00)
+C  low maximum: 289 boundaries Gamma_j (d=2, 3; up to 10 in one configuration): closed, disjoint, *-connected, |Gamma_j| >= |ball(j-1)|^((d-1)/d) >= j^(d-1)/d! (smallest quotient 3.07); M_n<=n-m => every path has >=m closed sites (113 cases with m>=2): OK
+D  d=3: e 3^d q_0 <= e^-3: yes; sum_b b e^(-2b) = 0.181 < 1; losses (k ln(en/k)+k ln(1/p_1))/(c n^((d-1)/d)) <= 0.4 for c_T=0.1 and n >= 10^12, value at 10^79: 2.0e-30 -> 0
+D  d=4: e 3^d q_0 <= e^-3: yes; sum_b b e^(-2b) = 0.181 < 1; losses (k ln(en/k)+k ln(1/p_1))/(c n^((d-1)/d)) <= 0.4 for c_T=0.1 and n >= 10^10, value at 10^79: 3.1e-39 -> 0
+D  d=5: e 3^d q_0 <= e^-3: yes; sum_b b e^(-2b) = 0.181 < 1; losses (k ln(en/k)+k ln(1/p_1))/(c n^((d-1)/d)) <= 0.4 for c_T=0.1 and n >= 10^10, value at 10^79: 5.6e-45 -> 0
+ALL CHECKS PASSED

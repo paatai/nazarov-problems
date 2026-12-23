@@ -367,3 +367,131 @@ It is also compatible with an obstruction below the levels reached.
 - The author line (`\author`, l. 50, and `pdfauthor`, l. 6) and the acknowledgment (l. 543) are unchanged. A search of
   `main.tex`, the PDF text, this file and `STATUS.md` for company, lab and product names and for e-mail addresses finds
   only the required acknowledgment line.
+
+## Version 1.1 (01:03 PT, 22 December 2026): the exact counterexample in dimension 4 is cited; the paper stays FINAL
+
+Reason: message of the coordinator of 22 December 2026, item 3; `catalog/recheck/sheet_update_geometry.md`, sheet N116.
+
+1. Section 1.1, after the quotation. Old: "The problem is open: Fish, Ryabogin, Sun and Yaskin write" New: "When the first version of this paper was written (8~December 2026) the problem was open: Fish, Ryabogin, Sun and Yaskin write"
+2. Section 1.1, same paragraph, end. Inserted: "A preprint of Haddad \cite{Had26b} of 19~December 2026 gives a negative answer in dimension~$4$ (see the last item of Section~\ref{subsec:previous})."
+3. Section 1.2, item "Higher dimensions". Inserted: "In a later unrefereed preprint \cite[Theorem~1.1]{Had26b} he gives, with a computer-assisted proof, an exact counterexample to this version in $\R^4$: a symmetric convex body of revolution that is not a ball and whose sections by hyperplanes tangent to $B^4$ all have the same volume."
+4. Section 2, item (R2) (layout only: one more line on page 5). Old: "$f$ has a periodic point if and only if" New: "$f$ has a periodic point if\enlargethispage{\baselineskip} and only if"
+5. Bibliography, new entry [Had26b]. Old: "\bibitem[Ham82]{Ham82}" New: "\bibitem[Had26b]{Had26b} J.~Haddad, \emph{A convex counterexample to the Barker--Larman problem in dimension~$4$}, preprint, arXiv:2612.32525 (2026).
+\bibitem[Ham82]{Ham82}"
+6. Acknowledgments. Old: "This work was done with ..." New: "The proofs in this paper were generated using Grok Bot using Grok Build."
+7. Version line "Version 1.1, 22 December 2026" on the first page.
+
+No theorem, proof or number changed.
+
+md5: `main.tex` 20c5612a575655a631b4902b1f6a4963, `main.pdf` 171196f54647aaf1c095bf7fba371f9c. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Version 1.2 (01:31 PT, 22 December 2026): the planar question is answered in a companion paper; status sentences only; the paper stays FINAL
+
+Reason: the planar conjecture of Barker and Larman is disproved (sheet N116, `targets/barker-larman-planar-2/AUDIT.md`; paper `paper/barker-larman-counterexample`). The sentences of this paper that call the question open are outdated. The general statement (every disc rB, r ≥ 1) was checked in both audits of the companion paper.
+
+1. Version line. Old: "\date{Version 1.1, 22 December 2026}" New: "\date{Version 1.2, 22 December 2026}"
+2. Abstract, second sentence. Old: "The question is open, even for bodies close to a disc. We study it through" New: "When this paper was written the question was open, even for bodies close to a disc; a companion paper now answers it in the negative, near every disc. We study it through"
+3. Abstract, last two sentences. Old: "We explain what is missing for an exact counterexample. The question itself remains open." New: "We explain what is missing for an exact counterexample near these bodies."
+4. Section 1.1, after the sentence on dimension 4. Old: "gives a negative answer in dimension~$4$ (see the last item of Section~\ref{subsec:previous})." New: "gives a negative answer in dimension~$4$ (see the last item of Section~\ref{subsec:previous}). The planar question is answered in the negative in the companion paper \cite{Iv2}: every $C^k$-neighbourhood of every disc $rB$, $r\ge1$, contains two different bodies with equal tangent chords. The results below are not affected."
+5. Section 1.4, after Theorem B. Old: "The bound in (b) says nothing about uniqueness in a full neighbourhood of the disc, which remains open (Section~\ref{sec:open})." New: "The bound in (b) says nothing about uniqueness in a full neighbourhood of the disc. There uniqueness fails \cite{Iv2}."
+6. Section 7, first paragraph. Old: "but we do not know whether an exact solution exists near them." New: "but we do not know whether an exact solution exists near them; those of \cite{Iv2} are close to discs."
+7. Section 8, item (1). Old: "\item The question of Barker and Larman, quoted in Section~\ref{subsec:question}, remains open, also in a small neighbourhood of the disc." New: "\item The question of Barker and Larman, quoted in Section~\ref{subsec:question}, has a negative answer near every disc \cite{Iv2}. Are there two different bodies with real-analytic boundaries and equal tangent chords? Describe all pairs."
+8. Section 8, item (3). Old: "but discs with even denominators come arbitrarily close (Remark~\ref{rem:evenclose})." New: "but discs with even denominators come arbitrarily close (Remark~\ref{rem:evenclose}). \emph{Answer:} no, for every $k$ \cite{Iv2}."
+9. Section 8, item (4). Old: "but it has no bounded inverse in general." New: "but it has no bounded inverse in general. \emph{Answer:} no, for every $k$ \cite{Iv2}."
+10. Section 8, item (5). Old: "Certify such bodies, and decide whether exact solutions exist." New: "Certify such bodies, and decide whether exact solutions exist near them; close to this disc they exist \cite{Iv2}."
+11. Bibliography, new entry. Old: "\bibitem[Joh17]{Joh17}" New: "\bibitem[Iv2]{Iv2} Curated by Paata Ivanisvili, \emph{Planar convex bodies are not determined by the lengths of their chords tangent to a disc}, companion preprint, 2026.
+\bibitem[Joh17]{Joh17}"
+
+No theorem, proof or number changed. Items (2) and (6) of Section 8, Problems L*₁ and L*₂ and the remarks of Section 7 are unchanged: they concern analytic bodies near those of Theorem D, about which the companion paper says nothing. The new sentences were not read by the paper auditors.
+
+md5: `main.tex` bc20bfc69ac3612ada62d9b01348b3b8, `main.pdf` 3c45ddccb26b85d28b0509c8dda08d10. 15 pages (three references moved to a new page). Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+
+## Version 1.3 (17:15 PT, 22 December 2026): credits added; the paper stays FINAL
+
+Reason: A. Vázquez Velasco (17 and 18 December 2026) and A. Kravatskiy (7 December 2026, 21:03 PT); all texts are public drafts, not refereed. Checked by us: only the planar example with two ellipses, by hand and numerically.
+
+1. Version line
+   - Old:
+```
+\date{Version 1.2, 22 December 2026}
+```
+   - New:
+```
+\date{Version 1.3, 22 December 2026}
+```
+2. Section 1.2, new item before "Many distances"
+   - Old:
+```
+\item \emph{Many distances.}
+```
+   - New:
+```
+\item \emph{Other inner bodies.} Barker and Larman posed the question for every convex body in place of the disc \cite[Conjecture~2]{BL01}. For suitable other inner bodies the answer is negative in every dimension $n\ge2$: in an unrefereed text of 17~December 2026 V\'azquez Velasco \cite{Vaz26a} gives a ball and an ellipsoid and a real-analytic inner body, not a ball, whose supporting hyperplanes cut sections of equal volume from both; \cite{Vaz26b} treats finitely many nested inner bodies. The disc is not settled there. We have checked only the planar example in \cite{Vaz26a}.
+\item \emph{Many distances.}
+```
+3. Section 1.5, first paragraph
+   - Old:
+```
+and that its points alternate between $K_1\setminus K_2$ and $K_2\setminus K_1$.
+```
+   - New:
+```
+and that its points alternate between $K_1\setminus K_2$ and $K_2\setminus K_1$. By the same conservation of area the equality of the rotation numbers and the parity of their denominator were proved by Kravatskiy \cite{Kra26}, 16~hours before our proof of 8~December 2026, and again by V\'azquez Velasco \cite{Vaz26c}; both texts are unrefereed, and we have not checked them.
+```
+4. Bibliography, new entry
+   - Old:
+```
+\bibitem[Mat26]{Mat26}
+```
+   - New:
+```
+\bibitem[Kra26]{Kra26} A.~Kravatskiy, \emph{Even-period reduction for the planar Barker--Larman problem}, note (not refereed; automated assistance disclosed by the author), dated 8~December 2026, posted 7~December 2026, 21:03~PT, \url{https://github.com/alexlegeartis/MathNotSlop/blob/b85eef11a2/results/geometry/barker-larman-even-period/solution.md}.
+\bibitem[Mat26]{Mat26}
+```
+5. Bibliography, three new entries
+   - Old:
+```
+\bibitem[Yas11]{Yas11}
+```
+   - New:
+```
+\bibitem[Vaz26a]{Vaz26a} A.~V\'azquez Velasco, \emph{Equal-volume ellipsoid counterexamples to Barker--Larman with a general inner body}, research draft (not refereed; automated assistance disclosed by the author), 17~December 2026, 12:11~PT, \url{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/fa1c026113/research/major-open-problems-2026-12-16/geometry/barker-larman-ellipsoid-general-inner.md}.
+\bibitem[Vaz26b]{Vaz26b} A.~V\'azquez Velasco, \emph{Arbitrarily many nested inner bodies do not determine an outer body}, research draft (not refereed; automated assistance disclosed by the author), 18~December 2026, 15:56~PT, \url{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/0bd248d11e/research/major-open-problems-2026-12-16/geometry/yaskin-zhang-many-nested-tangent-section-counterexamples.md}.
+\bibitem[Vaz26c]{Vaz26c} A.~V\'azquez Velasco, \emph{Planar Barker--Larman uniqueness outside even Poncelet resonances}, research draft (not refereed; automated assistance disclosed by the author), 17~December 2026, 12:05~PT, \url{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/16ceb71f92/research/major-open-problems-2026-12-16/geometry/barker-larman-poncelet-parity.md}.
+\bibitem[Yas11]{Yas11}
+```
+
+No theorem, proof or number changed. md5: `main.tex` d1c136c4618aa0715fd1e4622f1a1cc9, `main.pdf` 80e194fc7f2c6fec6aa5e38faf708b61. 15 pages.
+
+## Version 1.4 (19:35 PT, 22 December 2026): two open problems of Section 8 are answered; the paper stays FINAL
+
+1. `main.tex`, line 51
+   - Old:
+```
+\date{Version 1.3, 22 December 2026}
+```
+   - New:
+```
+\date{Version 1.4, 22 December 2026}
+```
+2. `main.tex`, line 536
+   - Old:
+```
+… real-analytic boundaries and equal tangent chords? Describe all pairs.
+```
+   - New:
+```
+… real-analytic boundaries and equal tangent chords? \emph{Answer:} yes, near every disc $rB$ with $r\ge1$ \cite[Theorem~3 and the text after it]{Iv2}. Describe all pairs.
+```
+3. `main.tex`, line 541
+   - Old:
+```
+… with moderate constants, but not this one.
+```
+   - New:
+```
+… with moderate constants, but not this one. \emph{Answer:} no, if the class contains the centrally symmetric bodies $K_\eps$ of \cite[Theorem~3]{Iv2} for $N=4$ and $p=1$, whose radial functions are holomorphic in a fixed strip and tend to $\sqrt2$ as $\eps\to0$, and their images under the rotation by $\pi/2$: each $K_\eps$ is different from its image and has the same tangent chords. For smaller classes the question is open.
+```
+
+No theorem, proof or number of a statement changed. `main.tex` md5 `8ad1e0d37737f441b01a6869fa586c8f`, `main.pdf` md5 `b6359ea2c85320c43063b4e8d565166b`, 15 pages.

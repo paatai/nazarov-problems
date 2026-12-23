@@ -1,0 +1,4 @@
+F                 lam=0.1 |x| in 0.993..1.007, smallest radius of curvature 0.942 | (P-A)(q) 0.000115  int V/s^2 0.000057  quotient 0.4999 | -a_tt/n 0.999..1.000 | t 0.000..0.005
+F                 lam=0.9 |x| in 0.944..1.080, smallest radius of curvature 0.293 | (P-A)(q) 0.009514  int V/s^2 0.004632  quotient 0.4868 | -a_tt/n 0.967..1.033 | t 0.000..0.045
+4F^3-3F           lam=0.9 |x| in 0.974..1.035, smallest radius of curvature 0.111 | (P-A)(q) 0.004306  int V/s^2 0.001227  quotient 0.2849 | -a_tt/n 0.947..1.013 | t -0.031..-0.000
+tanh(3F)/tanh(3)  lam=0.9 |x| in 0.931..1.116, smallest radius of curvature 0.283 | (P-A)(q) 0.018174  int V/s^2 0.008341  quotient 0.4589 | -a_tt/n 0.932..1.062 | t 0.001..0.058

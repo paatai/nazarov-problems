@@ -1,0 +1,15 @@
+nodes: rho 179  X 254  Xtop 2.5207  cells 21887  concavity defect of U_table in t: 5.00e-02  setup 1.1s
+  rho 0.620  minima so far  [5.35977 0.04401 0.49555]  1s
+  rho 0.687  minima so far  [0.02461 0.00333 0.32373]  3s
+  rho 0.753  minima so far  [0.01286 0.00256 0.2322 ]  5s
+  rho 0.820  minima so far  [0.01278 0.00138 0.17076]  9s
+  rho 0.887  minima so far  [0.00883 0.00138 0.11677]  14s
+  rho 0.953  minima so far  [0.00823 0.00138 0.0546 ]  23s
+  rho 1.020  minima so far  [0.00823 0.00138 0.01934]  33s
+  rho 1.087  minima so far  [0.00823 0.00138 0.00477]  48s
+  rho 1.153  minima so far  [0.00718 0.00138 0.00477]  64s
+cells 21887  largest error term 0.00249
+Q0 (t) lower bound 0.003502 at (1.16, 2.511, 'error term 0.00097')
+Q1 lower bound 0.001384 at (0.8, 0.677, 'error term 0.00036')
+Q2 lower bound 0.004774 at (1.0767, 0.0, 'error term 0.00022')
+VERIFIED   time 77s

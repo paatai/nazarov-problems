@@ -1,0 +1,13 @@
+lines                  k=  16  sum sqrt(n)/(k^2 log k)=1.002   duality lhs/rhs=106.99  ok
+dyadic (Balister)      k=  16  sum sqrt(n)/(k^2 log k)=0.775   duality lhs/rhs=187.36  ok
+uniform forest         k=  16  sum sqrt(n)/(k^2 log k)=0.756   duality lhs/rhs=141.74  ok
+lines                  k=  64  sum sqrt(n)/(k^2 log k)=1.297   duality lhs/rhs=92.28  ok
+dyadic (Balister)      k=  64  sum sqrt(n)/(k^2 log k)=0.666   duality lhs/rhs=351.38  ok
+uniform forest         k=  64  sum sqrt(n)/(k^2 log k)=0.909   duality lhs/rhs=221.71  ok
+lines                  k= 256  sum sqrt(n)/(k^2 log k)=1.929   duality lhs/rhs=82.58  ok
+dyadic (Balister)      k= 256  sum sqrt(n)/(k^2 log k)=0.612   duality lhs/rhs=793.20  ok
+uniform forest         k= 256  sum sqrt(n)/(k^2 log k)=1.178   duality lhs/rhs=786.54  ok
+lines                  k= 512  sum sqrt(n)/(k^2 log k)=2.422   duality lhs/rhs=77.36  ok
+dyadic (Balister)      k= 512  sum sqrt(n)/(k^2 log k)=0.594   duality lhs/rhs=1264.37  ok
+uniform forest         k= 512  sum sqrt(n)/(k^2 log k)=1.157   duality lhs/rhs=843.44  ok
+ALL OK

@@ -1,0 +1,9 @@
+# Curated by Paata Ivanisvili
+n =  3, (a_2,a_3) = (1,-1): zeta = 1/1024, N = 2, theta = (n-1) zeta + zeta^2/4: (S) True, (P') proved on N with delta = 2^-25
+n =  3, (a_2,a_3) = (-2,6): zeta = 1/1024, N = 2, theta = (n-1) zeta + zeta^2/4: (S) True, (P') proved on N with delta = 2^-25
+n =  4, (a_2,a_3) = (-3,9): zeta = 1/256, N = 2, theta = (n-1) zeta + zeta^2/4: (S) True, (P') proved on N with delta = 2^-21
+n =  5, (a_2,a_3) = (-3,12): zeta = 1/128, N = 2, theta = (n-1) zeta + zeta^2/4: (S) True, (P') proved on N with delta = 2^-20
+n =  6, (a_2,a_3) = (1,2): zeta = 1/128, N = 2, theta = (n-1) zeta + zeta^2/4: (S) True, (P') proved on N with delta = 2^-19
+n =  9, (a_2,a_3) = (-7,22): zeta = 1/64, N = 2, theta = (n-1) zeta + zeta^2/4: (S) True, (P') proved on N with delta = 2^-22
+n = 13, (a_2,a_3) = (6,21): zeta = 1/64, N = 2, theta = (n-1) zeta + zeta^2/4: (S) True, (P') proved on N with delta = 2^-23
+n = 30, (a_2,a_3) = (3,-4): zeta = 1/1, N = 2, theta = (n-1) zeta + zeta^2/4: (S) True, (P') proved on N with delta = 2^-22

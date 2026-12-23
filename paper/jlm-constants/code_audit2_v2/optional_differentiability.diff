@@ -1,0 +1,111 @@
+--- a/main.tex
++++ b/main.tex
+@@ -181,3 +181,13 @@
+ 
+-The bound comes from laws under which the coefficients $\zeta_k$ are still independent and Gaussian, but have the variances $s((k-r^2)/r)$. It is sharp to leading order as $\delta\to\infty$, but not as $\delta\to0$.
++The bound comes from laws under which the coefficients $\zeta_k$ are still independent and Gaussian, but have the variances $s((k-r^2)/r)$. It is sharp to leading order as $\delta\to\infty$, but not as $\delta\to0$. The last theorem concerns the regularity of $p$.
++
++\begin{theorem}[differentiability]\label{thm:diff}
++\textup{(a)} The function $p$ is continuously differentiable on $\R$. Hence $I$ and $J$ are strictly convex, and $e(Q)=p'(\theta)$ for every $Q$ at which the maximum in Theorem~\textup{\ref{thm:var}(b)} is attained.
++
++\textup{(b)} For every $\Theta\ge1$ there is a constant $K(\Theta)$ such that
++\[
++\Bigl|p(\theta)-\frac1T\log\E e^{\theta\nu_T}\Bigr|\le\frac{K(\Theta)}T\qquad(|\theta|\le\Theta,\ T\in\N),
++\]
++and the same holds with $\Phi(T)$ in place of $\nu_T$.
++\end{theorem}
+ 
+@@ -228,3 +238,3 @@
+ \subsection{What stays open}
+-We do not know a closed formula for $p$ or $J$, nor whether $p$ is differentiable. We do not expect the exponent $\frac18$ in Theorem~\ref{thm:var}(c) to be optimal.
++We do not know a closed formula for $p$ or $J$, nor whether $p$ is real-analytic. The exponent $\frac18$ in Theorem~\ref{thm:var}(c) is not optimal for bounded $\theta$, by Theorem~\ref{thm:diff}(b). The bound in Theorem~\ref{thm:var}(c) has the advantage that its dependence on $\theta$ is explicit.
+ 
+@@ -441,3 +451,3 @@
+ \subsection{Large deviations by approximation}
+-We use the theorem of G\"artner and Ellis \cite[Theorem~2.3.6]{DZ98} in the following form. Let $a_t\to\infty$ and let $V_t$ be real random variables such that $\Lambda(\theta)=\lim_ta_t^{-1}\log\E e^{\theta a_tV_t}$ exists and is finite for every $\theta\in\R$. Then the upper bound of the large deviation principle holds with speed $a_t$ and the function $\Lambda^*(x)=\sup_\theta(\theta x-\Lambda(\theta))$, whose sublevel sets are compact. If $\Lambda$ is differentiable on $\R$, then the lower bound holds too. In \cite{DZ98} the theorem is stated for sequences and with the speed $n$; the proof is the same for every speed that tends to infinity, and one applies it along arbitrary sequences $t_i\to\infty$. We do not know whether the function $p$ in Theorem~\ref{thm:critical} is differentiable. This is why we need the next lemma.
++We use the theorem of G\"artner and Ellis \cite[Theorem~2.3.6]{DZ98} in the following form. Let $a_t\to\infty$ and let $V_t$ be real random variables such that $\Lambda(\theta)=\lim_ta_t^{-1}\log\E e^{\theta a_tV_t}$ exists and is finite for every $\theta\in\R$. Then the upper bound of the large deviation principle holds with speed $a_t$ and the function $\Lambda^*(x)=\sup_\theta(\theta x-\Lambda(\theta))$, whose sublevel sets are compact. If $\Lambda$ is differentiable on $\R$, then the lower bound holds too. In \cite{DZ98} the theorem is stated for sequences and with the speed $n$; the proof is the same for every speed that tends to infinity, and one applies it along arbitrary sequences $t_i\to\infty$. That the function $p$ in Theorem~\ref{thm:critical} is differentiable will be shown only in Section~\ref{ss:diff}. This is why we need the next lemma.
+ 
+@@ -898,2 +908,83 @@
+ 
++\subsection{Proof of Theorem~\ref{thm:diff}}\label{ss:diff}
++The exponent $\frac18$ in \eqref{eq:rate} comes from the entropy inequality \eqref{eq:ent}, which does not use that the error $\Delta_{m,n}$ of one cut depends mainly on the noise near the cut. We use this now. For $m,n,D\in\N$ let $D'=\min(m,D)$, $D''=\min(n,D)$ and $\Delta^{(D)}_{m,n}=\Delta_{D',D''}\circ\sigma^{m-D'}$. By \eqref{eq:shiftPhi} this is the error of the same cut if one takes only the noise in the $D'$ strips before the cut and in the $D''$ strips after it. If $D\ge\max(m,n)$, then $\Delta^{(D)}_{m,n}=\Delta_{m,n}$.
++
++\begin{lemma}\label{lem:loc}
++$\Prob\bigl\{|\Delta_{m,n}-\Delta^{(D)}_{m,n}|>Ce^{-cD^2}\bigr\}\le Ce^{-cD^2}$ for all $m,n,D\in\N$.
++\end{lemma}
++\begin{proof}
++The proof of Lemma~\ref{lem:leak} contains the following estimate for one arc. Let $S'\subset S$ be Borel sets, and let $\beta$ be an arc of length at most $1$ whose points are adjacent to $S'$. If the midpoint of $\beta$ has distance at least $d\ge0$ from $S\setminus S'$, then $|\Phi_{F_S}(\beta)-\Phi_{F_{S'}}(\beta)|\le e^{-d^2/16}$ outside an event of probability at most $Ce^{-d^2/32}$.
++
++By \eqref{eq:shiftPhi} we may move the cut to $0$. For $-\infty\le u<v<\infty$ let $F_{u,v}$ be the function $F_S$ for $S=\{u<\re w<v\}$. For $1\le j\le m$ the interval $\beta=[-j,-j+1]$ contributes $\Phi_{F_{-m,n}}(\beta)-\Phi_{F_{-m,0}}(\beta)$ to $\Delta_{m,n}$ and, if $j\le D'$, $\Phi_{F_{-D',D''}}(\beta)-\Phi_{F_{-D',0}}(\beta)$ to $\Delta^{(D)}_{m,n}$. If $j>\frac D2$, we apply the estimate to each of these two differences; the noise that is left out lies in $\{\re w>0\}$ and has distance at least $j-\frac12$ from the midpoint. If $j\le\frac D2$, then $j\le D'$, and we compare $F_{-m,n}$ with $F_{-D',D''}$ and $F_{-m,0}$ with $F_{-D',0}$; the noise that is left out lies in $\{|\re w|\ge D\}$ and has distance at least $\frac D2$ from the midpoint. The intervals $[j-1,j]$ with $1\le j\le n$ are treated in the same way. So $\Delta_{m,n}-\Delta_{m,n}^{(D)}$ is a sum with at most four terms for each $j\ge1$, and the estimate holds for each of them with $d=\max(j,\frac D2)-\frac12$. The sums of $e^{-d^2/16}$ and of $e^{-d^2/32}$ over $j\ge1$ are at most $Ce^{-cD^2}$.
++\end{proof}
++
++Fix $\Theta\ge1$, let $q=8\Theta$ and $|\theta|\le\Theta$. In this subsection $C_\Theta$ denotes constants that depend only on $\Theta$. For $n\in\N$ let $Z_n=\E e^{\theta\Phi(n)}$, and let $\varrho_n$ be the law on $\cX^n$ with density $e^{\theta\Phi(n)}/Z_n$ with respect to $P_n$. As $\E\Phi(n)=0$, we have $Z_n\ge1$. We regard $\Delta_{m,n}$ as a function on $\cX^{m+n}=\cX^m\times\cX^n$ and put
++\[
++\gamma(m,n)=\int e^{q|\Delta_{m,n}|}\,d(\varrho_m\otimes\varrho_n)\quad(m,n\ge1),\qquad\gamma(0,n)=\gamma(n,0)=1\quad(n\ge0).
++\]
++These numbers are finite, because $\Delta_{m,n}$ and $\Phi(n)$ have finite exponential moments of all orders. Since $\Phi(m+n)=\Phi(m)+\Phi(n)\circ\sigma^m+\Delta_{m,n}$,
++\begin{equation}\label{eq:Zmn}
++\frac{d\varrho_{m+n}}{d(\varrho_m\otimes\varrho_n)}=\frac{Z_mZ_n}{Z_{m+n}}\,e^{\theta\Delta_{m,n}},\qquad\gamma(m,n)^{-1/8}\le\frac{Z_{m+n}}{Z_mZ_n}=\int e^{\theta\Delta_{m,n}}\,d(\varrho_m\otimes\varrho_n)\le\gamma(m,n)^{1/8};
++\end{equation}
++the bounds follow from Jensen's inequality, because $|\theta|\le q/8$.
++
++\begin{lemma}[the error of one cut under the tilted laws]\label{lem:tilted}
++There is a constant $A=A(\Theta)$ such that $\gamma(m,n)\le A$ for all $m,n\in\N$ and all $|\theta|\le\Theta$.
++\end{lemma}
++\begin{proof}
++Let $m,n\ge1$, and let $G\ge1$ be the maximum of $\gamma(k,l)$ over all $k,l\ge0$ with $k+l<m+n$.
++
++\emph{Functions of the noise near the cut.} Let $D\in\N$, and let $D'$ and $D''$ be as above. Let $\chi\ge0$ be a function on $\cX^m\times\cX^n$ that depends only on the last $D'$ coordinates in $\cX^m$ and on the first $D''$ coordinates in $\cX^n$. We claim that
++\begin{equation}\label{eq:near}
++\int\chi\,d(\varrho_m\otimes\varrho_n)\le G^{1/2}\,e^{C_\Theta D}\,\bigl(\E\chi^4\bigr)^{1/4}.
++\end{equation}
++Let $\varrho'=\varrho_{m-D'}\otimes\varrho_{D'}\otimes\varrho_{D''}\otimes\varrho_{n-D''}$, where factors with index $0$ are omitted. By \eqref{eq:Zmn} for the pairs $(m-D',D')$ and $(D'',n-D'')$ the density of $\varrho_m\otimes\varrho_n$ with respect to $\varrho'$ is at most $G^{1/4}e^{\Theta|\Delta'|+\Theta|\Delta''|}$, where $\Delta'$ and $\Delta''$ are the errors of these two cuts. Under $\varrho'$ they are independent, and $\int e^{2\Theta|\Delta'|}\,d\varrho'\le G^{1/4}$ by Jensen's inequality, since $2\Theta=q/4$; the same holds for $\Delta''$. So by the Cauchy--Schwarz inequality the left side of \eqref{eq:near} is at most $G^{1/4}\cdot G^{1/4}\,(\int\chi^2\,d\varrho')^{1/2}$. Since $Z_{D'},Z_{D''}\ge1$, we have $\int\chi^2\,d\varrho'\le(\E e^{2\theta\Phi(D')}\,\E e^{2\theta\Phi(D'')}\,\E\chi^4)^{1/2}$, and \eqref{eq:near} follows from Lemma~\ref{lem:add}(i).
++
++\emph{Decomposition of $\Delta_{m,n}$.} For $k\ge0$ let $\delta_k=\Delta^{(2^{k+1})}_{m,n}-\Delta^{(2^k)}_{m,n}$ and $s_k=4(k+1)^2$. Then $\Delta_{m,n}=\Delta_{m,n}^{(1)}+\sum_k\delta_k$, where only finitely many terms are not zero, and $\sum_k1/s_k=\pi^2/24<\frac12$. By H\"older's inequality
++\[
++\gamma(m,n)\le\Bigl(\int e^{2q|\Delta^{(1)}_{m,n}|}\,d(\varrho_m\otimes\varrho_n)\Bigr)^{1/2}\prod_{k\ge0}\Bigl(\int e^{s_kq|\delta_k|}\,d(\varrho_m\otimes\varrho_n)\Bigr)^{1/s_k}.
++\]
++By \eqref{eq:near} with $D=1$ and Lemma~\ref{lem:add}(ii) the first integral is at most $C_\Theta G^{1/2}$. By Lemma~\ref{lem:loc} there are numbers $\eta_k=Ce^{-c4^k}$ with $\Prob\{|\delta_k|>\eta_k\}\le Ce^{-c4^k}$. We have $e^{s_kq|\delta_k|}\le e^{s_kq\eta_k}+\chi_k$ with $\chi_k=\one_{\{|\delta_k|>\eta_k\}}e^{s_kq|\delta_k|}$. By the Cauchy--Schwarz inequality and Lemma~\ref{lem:add}(ii)
++\[
++\E\chi_k^4\le\bigl(\Prob\{|\delta_k|>\eta_k\}\,\E e^{8s_kq|\delta_k|}\bigr)^{1/2}\le\exp\bigl(C_\Theta(k+1)^{16}-c4^k\bigr).
++\]
++The function $\chi_k$ depends only on the noise in $2^{k+1}$ strips on each side of the cut. So \eqref{eq:near} with $D=2^{k+1}$ gives
++\[
++\int e^{s_kq|\delta_k|}\,d(\varrho_m\otimes\varrho_n)\le G^{1/2}\bigl(e^{s_kq\eta_k}+x_k\bigr)\le G^{1/2}e^{s_kq\eta_k+x_k},\qquad x_k=\exp\bigl(C_\Theta(k+1)^{16}+C_\Theta2^k-c4^k\bigr).
++\]
++The sums $\sum_k\eta_k$ and $\sum_kx_k$ are at most $C_\Theta$. Therefore
++\[
++\gamma(m,n)\le C_\Theta\,G^{\frac12(\frac12+\sum_k1/s_k)}\exp\Bigl(\sum_k(q\eta_k+x_k)\Bigr)\le C_4\,G^{1/2},
++\]
++where $C_4\ge1$ depends only on $\Theta$. By induction on $m+n$ we get $\gamma(m,n)\le C_4^2$ for all $m,n\ge0$.
++\end{proof}
++
++\begin{proof}[Proof of Theorem~\ref{thm:diff}\textup{(b)}]
++Let $K=\frac18\log A(\Theta)$. By \eqref{eq:Zmn} and Lemma~\ref{lem:tilted}, $|\log Z_{m+n}-\log Z_m-\log Z_n|\le K$ for $|\theta|\le\Theta$. So $|\log Z_{NT}-N\log Z_T|\le NK$. We divide by $NT$ and let $N\to\infty$. By \eqref{eq:pp} this gives
++\begin{equation}\label{eq:rateK}
++\Bigl|p(\theta)-\frac{\log Z_T}T\Bigr|\le\frac KT\qquad(|\theta|\le\Theta,\ T\in\N).
++\end{equation}
++For $\nu_T$ let $\Prob_T$ be the law with density $e^{\theta\Phi(T)}/Z_T$ with respect to $\Prob$, and let $\E_T$ be its expectation. Under $\Prob_T$ the noise in the strip $\{0<\re w<T\}$ has the law $\varrho_T$; it is independent of the other noise, whose law is not changed. Let $X=\nu_T-\Phi(T)$. Then $\E e^{\theta\nu_T}=Z_T\,\E_Te^{\theta X}$, and $|\log\E_Te^{\theta X}|\le\log\E_Te^{\Theta|X|}$ by Jensen's inequality. So it is enough to show that $\E_Te^{\Theta|X|}\le C_\Theta$. We write $X=X'+X''$ with $X'=\Phi_{F_{-\infty,T}}([0,T])-\Phi(T)$ and $X''=\nu_T-\Phi_{F_{-\infty,T}}([0,T])$; these are the errors of a cut at $0$ and of a cut at $T$. For $D\in\N$ let $D'=\min(T,D)$ and
++\[
++X'_D=\bigl(\Phi_{F_{-D,D'}}-\Phi_{F_{0,D'}}\bigr)([0,D']),\qquad X''_D=\bigl(\Phi_{F_{T-D,T+D}}-\Phi_{F_{T-D,T}}\bigr)([T-D',T]).
++\]
++As in Lemma~\ref{lem:loc}, $\Prob\{|X'-X'_D|>Ce^{-cD^2}\}\le Ce^{-cD^2}$, and by Lemma~\ref{lem:leak}, $\E e^{s|X'_D|}\le e^{C(1+s)^8}$ for $s\ge0$. The same holds for $X''$ and $X''_D$. Let $\chi\ge0$ be a function of the noise outside the strip $\{0<\re w<T\}$ and of the first $D'$, or the last $D'$, of the coordinates $\xi_0,\dots,\xi_{T-1}$. Then $\E_T\chi\le C_\Theta e^{C_\Theta D}(\E\chi^4)^{1/4}$. This is proved like \eqref{eq:near}, with \eqref{eq:Zmn} for the pair $(D',T-D')$, or $(T-D',D')$, and with $A$ in place of $G$. Now the decomposition in the proof of Lemma~\ref{lem:tilted}, applied to $X'$ and to $X''$, gives $\E_Te^{2\Theta|X'|}\le C_\Theta$ and $\E_Te^{2\Theta|X''|}\le C_\Theta$. (The sum over $k$ is now infinite; it converges almost surely by the Borel--Cantelli lemma.) The Cauchy--Schwarz inequality completes the proof.
++\end{proof}
++
++\begin{proof}[Proof of Theorem~\ref{thm:diff}\textup{(a)}]
++Let $\theta_0\in\R$ and $\Theta=|\theta_0|+1$, let $K$ be as in \eqref{eq:rateK}, and let $x_1\le x_2$ be the left and the right derivative of the convex function $p$ at $\theta_0$. Suppose that $x_1<x_2$. Let $\varrho_T$ be the laws above for $\theta=\theta_0$, and let $U_T=\Phi(T)/T$. For $M>0$ and $T\ge M$ the integral $\int e^{\pm MU_T}\,d\varrho_T$ is the quotient of the values of $Z_T$ for $\theta=\theta_0\pm M/T$ and for $\theta=\theta_0$. So by \eqref{eq:rateK} its logarithm differs from $T(p(\theta_0\pm M/T)-p(\theta_0))$ by at most $2K$. As $T\to\infty$ this expression tends to $Mx_2$ and to $-Mx_1$, respectively. Hence the laws of $U_T$ under $\varrho_T$ are tight, and for every $M$ the variables $e^{\pm MU_T}$ are uniformly integrable. Let $\mu$ be a weak limit of these laws along a sequence of numbers $T$. Then for all $M>0$
++\[
++e^{-2K}\le\int e^{M(u-x_2)}\,d\mu(u)\le e^{2K},\qquad e^{-2K}\le\int e^{-M(u-x_1)}\,d\mu(u)\le e^{2K}.
++\]
++For $M\to\infty$ the upper bounds show that $\mu$ is concentrated on $[x_1,x_2]$, and then the lower bounds show that $\mu(\{x_2\})\ge e^{-2K}$ and $\mu(\{x_1\})\ge e^{-2K}$. This is true for every weak limit. So for every $\eps>0$ and $i\in\{1,2\}$ we have $\varrho_T\{|U_T-x_i|<\eps\}\ge\frac12e^{-2K}$ for all large $T$.
++
++Fix $\mu$, and let $0<\lambda<1$, $m=\lfloor\lambda T\rfloor$ and $n=T-m$. Choose $b$, depending only on $\Theta$, such that $A(\Theta)e^{-qb}\le\frac18e^{-4K}$. Let $E$ be the event that $|\Phi(m)/m-x_1|<\eps$, $|\Phi(n)\circ\sigma^m/n-x_2|<\eps$ and $|\Delta_{m,n}|\le b$. By Lemma~\ref{lem:tilted} and Chebyshev's inequality $(\varrho_m\otimes\varrho_n)(E)\ge\frac14e^{-4K}-\frac18e^{-4K}$ for large $T$. So by \eqref{eq:Zmn}
++\[
++\varrho_T(E)\ge e^{-K-\Theta b}\,(\varrho_m\otimes\varrho_n)(E)\ge c_0:=\tfrac18e^{-5K-\Theta b}.
++\]
++On $E$ we have $|U_T-\lambda x_1-(1-\lambda)x_2|\le2\eps$ for large $T$. Since $c_0$ does not depend on $\eps$ and $\lambda$, it follows that $\mu(\{\lambda x_1+(1-\lambda)x_2\})\ge c_0$ for every $\lambda\in(0,1)$. This is impossible for a probability measure. So $x_1=x_2$. Hence $p$ is differentiable, and a differentiable convex function on $\R$ is continuously differentiable.
++
++\emph{Consequences.} If $I$ were not strictly convex, it would be affine on an interval of positive length, with a slope $\theta_0$. Then all points of this interval would be subgradients of $p$ at $\theta_0$, a contradiction. So $I$ and $J$ are strictly convex. If $\theta e(Q)-h(Q)=p(\theta)$, then by Theorem~\ref{thm:var}(b), $p(\theta')\ge\theta'e(Q)-h(Q)=p(\theta)+(\theta'-\theta)e(Q)$ for all $\theta'\in\R$, and so $e(Q)=p'(\theta)$.
++\end{proof}
++
+ \section{The explicit bound: proof of Theorem~\ref{thm:JG}}\label{sec:JG}

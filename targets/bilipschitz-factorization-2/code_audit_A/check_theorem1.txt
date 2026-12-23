@@ -1,0 +1,21 @@
+aliasing of S:  0.001277767486581869
+aliasing of phi': 0.0006388057640589174
+a = 0.50, Lambda = 0.50, layers [8, 128, 2048]
+sup (1-|z|^2)|grad P|/P = 0.5633  (claimed <= 2.50)
+sup (1-|z|^2)|S'|       = 0.1889  (claimed <= 1.00)
+sup (1-|z|^2)|z phi''/phi'| = 0.0944  (claimed <= 0.5)
+fint sqrt(mu) = 0.9509  (claimed <= 0.9630)
+winding numbers of phi(|z|=0.9999) around 400 random points: [0, 1]  max|phi| = 1.010
+zeta-plane finite differences: max |(f psi_z - Theta_zz) phi'^2 + 1/(2z^2)| = 4.24e-05; max |f psi_z phi'^2| = 18.04
+left side of (1): 0.5736 = 1.1472 * Lambda
+right side of (1): ||Lap Theta|| = 6.177 + 6.283 (boundary), ||f psi_z - Theta_zz|| = 2.204 + 1.610 (boundary layer)
+many separated layers (Monte Carlo, 20000 samples): Lambda * int mu e^{-mu} dtheta
+  a = 0.50, n =    40: 3.21e-01   (bound of the text: 1.90e+00)
+  a = 0.50, n =   160: 2.73e-02   (bound of the text: 4.20e-01)
+  a = 0.50, n =   400: 4.10e-04   (bound of the text: 2.05e-02)
+  a = 0.25, n =   160: 6.99e-01   (bound of the text: 3.81e+00)
+  a = 0.25, n =   640: 6.55e-02   (bound of the text: 8.48e-01)
+  a = 0.25, n =  1600: 9.73e-04   (bound of the text: 4.20e-02)
+  a = 0.10, n =   999: 1.77e+00   (bound of the text: 9.53e+00)
+  a = 0.10, n =  3999: 1.72e-01   (bound of the text: 2.13e+00)
+  a = 0.10, n =  9999: 3.67e-03   (bound of the text: 1.06e-01)

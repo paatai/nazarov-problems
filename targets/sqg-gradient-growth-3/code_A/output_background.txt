@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+s=0.05: mu=1.08786, residual=1.0e-13, |phi|_inf=0.0379, strain at O=0.6504, at O'=0.6504, min of -V0/sin on the axis=0.6495, identity error=1.1e-16
+s=0.02: mu=1.03349, residual=1.1e-13, |phi|_inf=0.0138, strain at O=0.7643, at O'=0.7643, min of -V0/sin on the axis=0.7647, identity error=1.8e-15
+s=0.01: mu=1.01648, residual=9.8e-14, |phi|_inf=0.0067, strain at O=0.8307, at O'=0.8307, min of -V0/sin on the axis=0.8299, identity error=1.3e-15

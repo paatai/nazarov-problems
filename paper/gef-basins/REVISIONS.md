@@ -200,3 +200,49 @@ Audit 2 items 1, 3, 4 and 5 are the same as audit 1 items 1, 2, 5 and 6 above.
 
 ## Author line (owner's instruction, 2026-12-06)
 - The author line (`\author`) and the PDF author metadata now read exactly "Curated by Paata Ivanisvili" (no affiliation, address or e-mail); citations of the project's companion papers use the same form. Earlier mentions of the author in this file describe the state at that time. No mathematics or other text changed.
+
+## Version 1.1 (00:20 PT, 22 December 2026): three questions of the last section have been answered
+
+Reason: loop saddles occur with positive probability, and almost surely every local maximum has degree at least two (sheet N068; `targets/skeleton-topology-2/`); the question on $\deg(m)-M(m)$ is answered negatively in `paper/skeleton-topology`, Corollary 1.12; bounds for the tails of $N_z$ and $M$ are proved in `paper/basin-tails` and on the sheets N066 and N067. Places of `main.tex` that differ from version 1:
+
+1. §1, after (L) and (D).
+   - Old: "We do not know whether (L) does (Section~\ref{sec:open})."
+   - New: "We do not know whether (L) does (it does, as has been proved since; see the note in Section~\ref{sec:open})."
+2. Section "Open problems", loop saddles: added "(Note added in version~1.1: the answer is yes \cite{N068}.)"
+3. The deficits: added "(Note added in version~1.1: the answer is no; with positive probability $\deg(m)-M(m)$ is larger than the number of bridges at $m$ for some local maximum $m$, by a computer-assisted proof \cite[Corollary~1.12]{Iva1}.)"
+4. Tails: added "(Note added in version~1.1: it has been proved since that $\exp(-\frac12n^2\log n-4n^2)\le\P(N_0\ge n)\le Ce^{-cn}$ for $n\ge100$; see \cite{Iva2} for the lower bound and \cite{N066} for the upper bound. The order of decay is still open.)" and, after the sentence on $M$, "(Note added in version~1.1: it has been proved since that $e^{-Cm\log m}\le\P^0_\cM(M\ge m)\le Ce^{-cm}$ for $m\ge2$, where $\P^0_\cM$ is the Palm probability \cite{N067}.)" (Amended at 00:25 PT, after the new bounds had been recorded on the sheets N066 and N067; for five minutes version 1.1 had the earlier upper bound $C\exp(-c\sqrt n(\log n)^{3/2})$ from [Iva2].)
+5. The skeleton: added "(Note added in version~1.1: loop saddles occur with positive probability; nevertheless, almost surely every local maximum has degree at least $2$ \cite{N068}.)"
+6. Bibliography: new entries [Iva1], [Iva2], [N066], [N067], [N068].
+7. Acknowledgments: the sentence prescribed for new versions (`targets/ROLES.md`, lines 7–9) replaces the earlier one.
+
+No theorem, proof or number changed.
+Build: four pdflatex passes in a scratch directory, `TZ=America/Los_Angeles`; no warnings, no overfull or underfull boxes, no undefined references. 23 pages, metadata unchanged.
+md5: `main.tex` 7690eac9d0654f6b1f5bc9f6790182ca, `main.pdf` 8afa5cfddd284916940b37579f52f8e8.
+
+## Version 1.2 (19:35 PT, 22 December 2026): sharper tail bounds; the paper stays FINAL
+
+1. `main.tex`, line 907
+   - Old:
+```
+… no lower bound. (Note added in version~1.1: it has been proved since that $\exp(-\frac12n^2\log n-4n^2)\le\P(N_0\ge n)\le Ce^{-cn}$ for $n\ge100$; see \cite{Iva2} for the lower bound and \cite{N066} for the upper bound. The order of decay is still open.) For $M$, Nazarov, Sodin …
+```
+   - New:
+```
+… no lower bound. (Note added in version~1.1 and revised in version~1.2: it has been proved since that $e^{-Cn^{7/5}}\le\P(N_0\ge n)\le Ce^{-cn}$ for $n\ge1$ \cite[Theorem~2]{Iva3}. An explicit lower bound, weaker for large $n$, is $\exp(-\frac12n^2\log n-4n^2)$ for $n\ge100$ \cite{Iva2}. The order of decay is still open; see also \cite{N066}.) For $M$, Nazarov, Sodin …
+```
+2. `main.tex`, line 907
+   - Old:
+```
+… that of $N$. (Note added in version~1.1: it has been proved since that $e^{-Cm\log m}\le\P^0_\cM(M\ge m)\le Ce^{-cm}$ for $m\ge2$, where $\P^0_\cM$ is the Palm probability \cite{N067}.)
+```
+   - New:
+```
+… that of $N$. (Note added in version~1.1 and revised in version~1.2: it has been proved since that $e^{-Cm}\le\P^0_\cM(M\ge m)\le Ce^{-cm}$ for $m\ge1$, where $\P^0_\cM$ is the Palm probability \cite[Theorem~1]{Iva3}; see also \cite{N067}.)
+```
+3. `main.tex`, line 965 (inserted)
+```
+\bibitem[Iva3]{Iva3}
+Curated by Paata Ivanisvili, \emph{Tail estimates for the basins of the gradient flow of a Gaussian entire function}, companion paper, 2026.
+```
+
+No theorem, proof or number of a statement changed. `main.tex` md5 `93dc7ec9f0318aa5f22d61be7c6e0f90`, `main.pdf` md5 `85aa04fcbd2c70879f19fe913d6a4c90`, 23 pages.

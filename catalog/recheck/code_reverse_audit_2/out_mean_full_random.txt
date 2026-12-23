@@ -1,0 +1,6 @@
+random polytope 0        Q = 1.1893   Q(K_s)/Q(K), s = 1.0: min 0.9164  mean 0.9375  max 0.9672
+random polytope 1        Q = 1.2097   Q(K_s)/Q(K), s = 1.0: min 0.9360  mean 0.9599  max 0.9834
+random polytope 2        Q = 1.2576   Q(K_s)/Q(K), s = 1.0: min 0.8994  mean 0.9247  max 0.9685
+random polytope 3        Q = 1.2224   Q(K_s)/Q(K), s = 1.0: min 0.9084  mean 0.9283  max 0.9715
+random polytope 4        Q = 1.2530   Q(K_s)/Q(K), s = 1.0: min 0.8801  mean 0.9226  max 0.9654
+random polytope 5        Q = 1.2207   Q(K_s)/Q(K), s = 1.0: min 0.9168  mean 0.9398  max 0.9687

@@ -1,0 +1,5 @@
+k=10^1: (a) alpha gap/pred = 1.04666, alpha' gap/pred = 1.27e-01;   (b) alpha gap/pred = 1.02460, alpha'' gap/pred = 4.65e-02
+k=10^2: (a) alpha gap/pred = 1.00834, alpha' gap/pred = 3.87e-02;   (b) alpha gap/pred = 1.00846, alpha'' gap/pred = 1.07e-02
+k=10^3: (a) alpha gap/pred = 1.00166, alpha' gap/pred = 9.95e-03;   (b) alpha gap/pred = 1.00373, alpha'' gap/pred = 3.61e-03
+k=10^4: (a) alpha gap/pred = 1.00045, alpha' gap/pred = 2.43e-03;   (b) alpha gap/pred = 1.00196, alpha'' gap/pred = 1.69e-03
+k=10^5: (a) alpha gap/pred = 1.00016, alpha' gap/pred = 6.25e-04;   (b) alpha gap/pred = 1.00110, alpha'' gap/pred = 9.04e-04

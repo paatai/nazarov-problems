@@ -1,0 +1,4 @@
+K = [1, 2, 4, 8]  grid 16 : sets 39203 , number of bad indices -> count [33007, 6196] , good shifts exist: True
+K = [2, 6, 12]  grid 12 : sets 2510 , number of bad indices -> count [2118, 392] , good shifts exist: True
+K = [1, 3, 6, 12]  grid 12 : sets 2510 , number of bad indices -> count [1370, 1140] , good shifts exist: True
+K = [3, 9, 18]  grid 18 : sets 155382 , number of bad indices -> count [151186, 4196] , good shifts exist: True

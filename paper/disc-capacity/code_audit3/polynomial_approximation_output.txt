@@ -1,0 +1,4 @@
+eps 0.05 delta 0.5 c 0.5: a 0.6587 m 0.2058 theta 0.0125 s 0.0073; sandwich reached: True with tau 0.005, n = 2000; range of v-u: -0.0052 -0.0018
+eps 0.01 delta 0.5 c 0.4: a 0.7636 m 0.1340 theta 0.0100 s 0.0016; sandwich reached: True with tau 0.005, n = 500; range of v-u: -0.0083 -0.0002
+eps 0.10 delta 1.0 c 0.3: a 0.3670 m 0.4630 theta 0.0150 s 0.0144; sandwich reached: True with tau 0.010, n = 2000; range of v-u: -0.0051 -0.0009
+eps 0.02 delta 0.2 c 0.6: a 0.8567 m 0.0772 theta 0.0060 s 0.0029; sandwich reached: True with tau 0.002, n = 2000; range of v-u: -0.0022 -0.0006

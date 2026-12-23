@@ -1,0 +1,7 @@
+4/(8-e) = 0.757329
+S =   4: theta_S without jumps 0.45512, with jumps 0.72135
+S =   8: theta_S without jumps 0.48940, with jumps 0.75468
+S =  16: theta_S without jumps 0.49738, with jumps 0.75674
+S =  32: theta_S without jumps 0.49935, with jumps 0.75721
+S =  64: theta_S without jumps 0.49984, with jumps 0.75730
+S = 128: theta_S without jumps 0.49972, with jumps 0.75591

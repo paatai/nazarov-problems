@@ -1,0 +1,3 @@
+n = 2: largest |sum - 1| = 2.59e-13
+n = 3: largest |sum - 1| = 1.55e-15
+cone description against the definition of Omega_z: 11996 directions, 0 mismatches

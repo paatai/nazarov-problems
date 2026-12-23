@@ -1,0 +1,126 @@
+--- a/main.tex
++++ b/main.tex
+@@ -48,7 +48,7 @@
+ \keywords{directed polymers, Brownian polymer, random field correlated in time, factorization formula, local limit theorem, cluster expansion, weak disorder}
+ 
+ \begin{abstract}
+-For directed polymers on the lattice in dimension $d\ge3$, in an independent environment and at high temperature, Hurth, Khanin, Navarro Lameda and Nazarov proved that the point-to-point partition function, divided by its mean, is the product of a forward and a backward limit, up to an error that is small in $L^1$, for all end points $x,y$ with $\|x-y\|<(t-s)^\sigma$, $\sigma<1$. They expect a similar formula in continuous space and time if the correlations of the random field decay sufficiently fast. We prove such a formula, for small coupling, for the Brownian polymer in a stationary random field $\xi(t,x)$ that is correlated in time. We treat three classes of fields: fields with a finite range of dependence in time, Gaussian fields, and functionals of a space-time noise; in the last two classes the dependence decays exponentially in time. In space it has to decay faster than $|x|^{-2}$. The mean of the partition function takes the place of the heat kernel, and the end points are close to a line with a drift, which vanishes if the law of the field is symmetric in space or in time. The error decays polynomially, and it tends to zero in the whole sub-ballistic range. We also prove a local limit theorem for the mean and a factorization with tilted limits for all velocities close to the drift. In the last section we show that for Gaussian noise that is white in time the formula is false in $L^1$ if the coupling lies strictly between the $L^2$ threshold and the critical value of weak disorder.
++For directed polymers on the lattice in dimension $d\ge3$, in an independent environment and at high temperature, Hurth, Khanin, Navarro Lameda and Nazarov proved that the point-to-point partition function, divided by its mean, is the product of a forward and a backward limit, up to an error that is small in $L^1$, for all end points $x,y$ with $\|x-y\|<(t-s)^\sigma$, $\sigma<1$. They expect a similar formula in continuous space and time if the correlations of the random field decay sufficiently fast. We prove such a formula, for small coupling, for the Brownian polymer in a stationary random field $\xi(t,x)$ that is correlated in time. We treat three classes of fields: fields with a finite range of dependence in time, Gaussian fields, and functionals of a space-time noise; in the last two classes the dependence decays exponentially in time. In space it has to decay faster than $|x|^{-2}$. The mean of the partition function takes the place of the heat kernel, and the end points are close to a line with a drift, which vanishes if the law of the field is symmetric in space or in time. The error decays polynomially, and it tends to zero in the whole sub-ballistic range about this line; this range cannot be enlarged. We also prove a local limit theorem for the mean and a factorization with tilted limits for all velocities close to the drift. In the last section we show that for Gaussian noise that is white in time the formula is false in $L^1$ if the coupling lies strictly between the $L^2$ threshold and the critical value of weak disorder.
+ \end{abstract}
+ 
+ \maketitle
+@@ -135,6 +135,8 @@
+ \end{itemize}
+ \end{theorem}
+ 
++The proof of Theorem~\ref{thm:mean} uses neither $d\ge3$ nor the decay of the correlations in space.
++
+ \begin{theorem}[The limits]\label{thm:limits}
+ Let $|\beta|\le\beta_1$ and $|\theta|\le\tau_1$. The limits $Z^{\infty,(\theta)}_{x,s}$ and $Z^{y,t,(\theta)}_{-\infty}$ exist in $L^2$ and have mean $1$. For $T\ge1$ the $L^2$ norms of $Z^{T,(\theta)}_{x,s}-Z^{\infty,(\theta)}_{x,s}$ and $\hat Z^{T,(\theta)}_{y,t}-Z^{y,t,(\theta)}_{-\infty}$ are at most $CT^{-\gamma/2}$, and the $L^2$ norms of $Z^{\infty,(\theta)}_{x,s}-Z^\infty_{x,s}$ and $Z^{y,t,(\theta)}_{-\infty}-Z^{y,t}_{-\infty}$ are at most $C|\theta|^\vartheta$.
+ \end{theorem}
+@@ -152,13 +154,19 @@
+ and $\la|\delta^{y,t}_{x,s}|\ra\to0$ as $t-s\to\infty$, uniformly in every range $|y-x-m(t-s)|=o(t-s)$.
+ \end{theorem}
+ 
++The limits in Theorem~\ref{thm:limits} are positive almost surely (Proposition~\ref{prop:pos}; for $\theta=0$ and the fields in \cite{DGRZ} this is part of the statement of \cite[Theorem~1.1]{DGRZ}). Their laws do not depend on the end points. So the last statement of Theorem~\ref{thm:fact} implies that
++\[
++\ln Z^{y,t}_{x,s}-\ln\la Z^{y,t}_{x,s}\ra-\ln Z^\infty_{x,s}-\ln Z^{y,t}_{-\infty}\to0\qquad\text{in probability}
++\]
++as $t-s\to\infty$, uniformly in every range $|y-x-m(t-s)|=o(t-s)$.
++
+ For instance, the theorems hold for every stationary field that has an exponential moment and a finite range of dependence in space and time; then $q$ is arbitrary (Proposition~\ref{prop:F}(a)). If $q>d\ne4$, we can take $\gamma=\frac{d-2}2$. Then the exponent in \eqref{eq:main} is $\frac12\min\{\frac12,1-\sigma\}$ for $d=3$ and $\min\{\frac12,1-\sigma\}$ for $d\ge5$. We did not try to find the best exponents.
+ 
+-Theorem~\ref{thm:fact} differs from \eqref{eq:hknn} in two points.
++Theorem~\ref{thm:fact} differs from \eqref{eq:hknn} in two points, and in general both changes are necessary.
+ 
+-(i) \emph{The mean.} In general this change is necessary. For fields correlated in time $\la Z^{y,t}_{x,s}\ra$ is in general not a multiple of the heat kernel, not even asymptotically and for $|y-x|=O(\sqrt{t-s})$, and for $|y-x|\gg(t-s)^{3/4}$ it is not close to any Gaussian kernel. The Gaussian field with covariance $e^{-|t|}e^{-|x|^2/2}$ is an example (Proposition~\ref{prop:nec}(b), (c)).
++(i) \emph{The mean.} For fields correlated in time $\la Z^{y,t}_{x,s}\ra$ is in general not a multiple of the heat kernel, not even asymptotically and for $|y-x|=O(\sqrt{t-s})$, and for $|y-x|\gg(t-s)^{3/4}$ it is not close to any Gaussian kernel. The Gaussian field with covariance $e^{-|t|}e^{-|x|^2/2}$ is an example (Proposition~\ref{prop:nec}(b), (c)).
+ 
+-(ii) \emph{The drift.} In general $m\ne0$ (Proposition~\ref{prop:nec}(a)). As $m\to0$ for $\beta\to0$, part (a) of the theorem covers all end points with $|y-x|\le c_1(t-s)/2$ if $\beta$ is small. So for $m\ne0$ and $|y-x|\le(t-s)^\sigma$ the formula holds with the two limits tilted by $\theta(v)$, $v=(y-x)/(t-s)$. We do not prove here that the tilts cannot be omitted.
++(ii) \emph{The drift.} In general $m\ne0$ (Proposition~\ref{prop:nec}(a)). As $m\to0$ for $\beta\to0$, part (a) of the theorem covers all end points with $|y-x|\le c_1(t-s)/2$ if $\beta$ is small. So for $m\ne0$ and $|y-x|\le(t-s)^\sigma$ the formula holds with the two limits tilted by $\theta(v)$, $v=(y-x)/(t-s)$. The tilts cannot be omitted: if $\beta\ne0$ and the field is not constant, then for $|y-x-m(t-s)|\le c_1(t-s)$ the formula with the limits for $\theta=0$ holds only if $|y-x-m(t-s)|=o(t-s)$, even if $\la Z^{y,t}_{x,s}\ra$ is replaced by other numbers (Proposition~\ref{prop:range}). So the range in Theorem~\ref{thm:fact} is optimal.
+ 
+ The condition $q>2$ is natural. For Gaussian noise that is white in time, with a non-negative spatial covariance of exact order $|x|^{-q}$, weak disorder holds for small $\beta$ if $d\ge3$ and $q>2$, but for no $\beta\ne0$ if $q<2$ (Lacoin \cite[Theorem~1.2]{Lac11}).
+ 
+@@ -199,10 +207,10 @@
+ \emph{Factorization.} Let $X=Z^{y,t}_{x,s}/\la Z^{y,t}_{x,s}\ra$, and let $Y$ be the product of the two point-to-line functions, tilted by $\theta(v)$, on the first and on the last third of the time interval. We expand $\la(X-Y)^2\ra$. Interactions far from both ends contribute $O(T^{-\gamma})$. In all other terms there is a long gap in the middle in which the two paths do not interact. The factors of a path of $X$ and of a path of $Y$ in this gap are nearly equal by the local limit theorem, and the expansion contains the product of two such differences, one for each path. This gives $\la(X-Y)^2\ra\le CT^{-\vartheta}$. The tilt takes the place of the shear invariance: it changes the weight of a path by a function of its end points only. A similar computation removes the tilt.
+ 
+ \subsection{What remains open}
+-For fields correlated in time we do not treat: all $\beta$ in the $L^2$ region, or weak disorder with factors on finite time windows; fields that are not Gaussian, have an infinite range in time and satisfy only a mixing condition; decay in time like a power. We do not discuss whether the limits in Theorem~\ref{thm:limits} are positive almost surely; for $\theta=0$ and the fields in \cite{DGRZ} positivity is part of the statement of \cite[Theorem~1.1]{DGRZ}. For the model \eqref{eq:white} the case $\beta=\bL$ is open.
++For fields correlated in time we do not treat: all $\beta$ in the $L^2$ region, or weak disorder with factors on finite time windows; fields that are not Gaussian, have an infinite range in time and satisfy only a mixing condition; decay in time like a power. For the model \eqref{eq:white} the case $\beta=\bL$ is open.
+ 
+ \subsection*{Organization}
+-Section~\ref{sec:prelim} contains preliminaries and Section~\ref{sec:exp} the expansion in time. Theorem~\ref{thm:mean} is proved in Section~\ref{sec:one}. Sums over interacting clusters are estimated in Section~\ref{sec:two}. Theorem~\ref{thm:limits} is proved in Sections~\ref{sec:lim} and~\ref{sec:tilt}, and Theorem~\ref{thm:fact} in Sections~\ref{sec:fact} and~\ref{sec:tilt}. Section~\ref{sec:ex} contains the examples, and Section~\ref{sec:fail} the proof of Theorem~\ref{thm:fail}.
++Section~\ref{sec:prelim} contains preliminaries and Section~\ref{sec:exp} the expansion in time. Theorem~\ref{thm:mean} is proved in Section~\ref{sec:one}. Sums over interacting clusters are estimated in Section~\ref{sec:two}. Theorem~\ref{thm:limits} is proved in Sections~\ref{sec:lim} and~\ref{sec:tilt}, and Theorem~\ref{thm:fact} in Sections~\ref{sec:fact} and~\ref{sec:tilt}. At the end of Section~\ref{sec:tilt} we show that the range in Theorem~\ref{thm:fact} is optimal. Section~\ref{sec:ex} contains the examples, and Section~\ref{sec:fail} the proof of Theorem~\ref{thm:fail}.
+ 
+ \section{Preliminaries}\label{sec:prelim}
+ 
+@@ -544,6 +552,32 @@
+ \end{equation}
+ The function $\hat Z^{T,(\theta)}_{y,t}$ is $Z^{T,(-\theta)}_{y,-t}$ for the field $\xi(-t,x)$. The assumptions of the three classes are symmetric in time, so this field belongs to the same class. This gives the statements for $\hat Z^{T,(\theta)}_{y,t}$. The last statement of Theorem~\ref{thm:limits} is proved in Section~\ref{sec:tilt}.
+ 
++By \eqref{eq:tail} $Z^{2^k,(\theta)}_{y,s}$ converges almost surely as $k\to\infty$, for all $y$, $s$. From now on $Z^{\infty,(\theta)}_{y,s}$ is this limit where it exists, and $0$ elsewhere; it is jointly measurable in $y$ and the random parameter.
++
++\begin{proposition}\label{prop:pos}
++Let $|\beta|\le\beta_1$ and $|\theta|\le\tau_1$.
++\begin{itemize}
++\item[(a)] $\Cov\bigl(Z^{\infty,(\theta)}_{x,s},Z^{\infty,(\theta)}_{x',s}\bigr)\to0$ as $|x-x'|\to\infty$.
++\item[(b)] For $0<r\le1$ almost surely
++\begin{equation}\label{eq:markov}
++Z^{\infty,(\theta)}_{x,s}=e^{-\lambda(\theta)r}\int e^{\theta\cdot(y-x)}\,Z^{y,s+r}_{x,s}\,Z^{\infty,(\theta)}_{y,s+r}\,dy .
++\end{equation}
++\item[(c)] $Z^{\infty,(\theta)}_{x,s}$ and $Z^{y,t,(\theta)}_{-\infty}$ are positive almost surely.
++\end{itemize}
++\end{proposition}
++
++\begin{proof}
++(a) Let $T=Nh_0$. As in the proof of Lemma~\ref{lem:cauchy}, but with two paths that start at $x$ and at $x'$, $\la Z^{T,(\theta)}_{x,s}Z^{T,(\theta)}_{x',s}\ra-1$ is the sum over the terms with at least one cluster in \eqref{eq:id2}. We estimate them as in the proof of Lemma~\ref{lem:chains}. Only the first gap is different. If it has $g$ blocks, it gives the factor $\mathsf m_g(x-x')$ in place of $C(1+g)^{-1-\gamma}$. Here $\mathsf m_0(x_0)=(1+|x_0|)^{-\bq}$, and for $g\ge1$ $\mathsf m_g(x_0)$ is the integral in Lemma~\ref{lem:overlap}(a), for the margins $\infty$ and $0$, without the exponential factor. By that lemma $\mathsf m_g(x_0)\le C(1+g)^{-1-\gamma}$, and by \eqref{eq:llt2} and dominated convergence $\mathsf m_g(x_0)\to0$ as $|x_0|\to\infty$, for every $g$. After the last cluster the kernels have integrals at most $C$. So $|\la Z^{T,(\theta)}_{x,s}Z^{T,(\theta)}_{x',s}\ra-1|\le\eps\sum_{g\ge0}\mathsf m_g(x-x')$. The right side does not depend on $N$, and it tends to $0$ as $|x-x'|\to\infty$. Let $N\to\infty$.
++
++(b) By the Markov property of Brownian motion and Tonelli's theorem, for $S=2^k$ almost surely
++\[
++F_\theta(r+S)\,Z^{r+S,(\theta)}_{x,s}=F_\theta(S)\int e^{\theta\cdot(y-x)}\,Z^{y,s+r}_{x,s}\,Z^{S,(\theta)}_{y,s+r}\,dy .
++\]
++By \eqref{eq:mom} $\|Z^{y,s+r}_{x,s}\|_2\le Cp_r(y-x)$. So by \eqref{eq:tail} and the Cauchy--Schwarz inequality the integral converges in $L^1$ as $k\to\infty$ to the integral with $Z^{\infty,(\theta)}_{y,s+r}$ in place of $Z^{S,(\theta)}_{y,s+r}$, and $F_\theta(r+S)/F_\theta(S)\to e^{\lambda(\theta)r}$ by \eqref{eq:transform}.
++
++(c) By time reversal it is enough to consider $Z^{\infty,(\theta)}_{x,s}$. Almost surely $\int_s^{s+1}|\xi(r,B_r)|\,dr<\infty$ for almost all paths, so $Z^{y,s+1}_{x,s}>0$ for almost all $y$. By (b) with $r=1$, on the event $\{Z^{\infty,(\theta)}_{x,s}=0\}$ we have $Z^{\infty,(\theta)}_{y,s+1}=0$ for almost all $y$, and then the average of $Z^{\infty,(\theta)}_{y,s+1}$ over the ball $|y|\le\varrho$ is $0$ for every $\varrho$. But this average has mean $1$, and by (a) its variance tends to $0$ as $\varrho\to\infty$. So the event has probability $0$.
++\end{proof}
++
+ \section{Factorization with tilted limits}\label{sec:fact}
+ 
+ In this section we prove Theorem~\ref{thm:fact}(a). Let $\theta=\theta(v)$; then $v_\theta=v$ and $y-x=vT$. For bounded $T$ the left side of the inequality is at most $1+\|Z^{\infty,(\theta)}_{x,s}\|_2\|Z^{y,t,(\theta)}_{-\infty}\|_2\le C$. So let $T=t-s=Nh$ be large, with $N=\lfloor T/h_0\rfloor$. Let
+@@ -640,6 +674,36 @@
+ If $|y-x-mT|\le T^\sigma$ and $T^{\sigma-1}\le c_1$, then $|v-m|\le T^{\sigma-1}\le c_1$, and \eqref{eq:main} follows. The other $T\ge1$ are bounded, and for them $\la|\delta^{y,t}_{x,s}|\ra\le1+\|Z^\infty_{x,s}\|_2\|Z^{y,t}_{-\infty}\|_2\le C$. The last statement is clear.
+ \end{proof}
+ 
++The next proposition shows that the range in the last statement of Theorem~\ref{thm:fact} cannot be enlarged, and that for $m\ne0$ the tilts in part (a) cannot be omitted even for $y=x$.
++
++\begin{proposition}\label{prop:range}
++Let $0<|\beta|\le\beta_1$, and suppose that $\xi(0,0)$ is not almost surely constant. Let $T_k\to\infty$ and $|y_k-mT_k|\le c_1T_k$, and suppose that there are numbers $c_k>0$ such that
++\[
++\bigl\la\bigl|Z^{y_k,T_k}_{0,0}/c_k-Z^\infty_{0,0}\,Z^{y_k,T_k}_{-\infty}\bigr|\bigr\ra\to0\qquad(k\to\infty).
++\]
++Then $y_k-mT_k=o(T_k)$.
++\end{proposition}
++
++\begin{proof}
++Otherwise we may assume, after passing to a subsequence, that $y_k/T_k\to v$ with $v\ne m$, $|v-m|\le c_1$. Let $\theta=\theta(v)$ and $\theta_k=\theta(y_k/T_k)$. Then $\theta_k\to\theta$, and $\theta\ne0$, because $\nabla\lambda(\theta)=v\ne m=\nabla\lambda(0)$.
++
++\emph{Step 1: $Z^{\infty,(\theta)}_{0,0}=Z^\infty_{0,0}$ almost surely.} We use that the field is mixing: \emph{let $U,V\in L^2$ be functions of the field in a bounded time interval, and let $V_k$ be obtained from $V$ if the field is translated by $(T_k,y_k)$; then $\la UV_k\ra\to\la U\ra\la V\ra$.} In class (F) $U$ and $V_k$ are independent for large $k$ by (F1). In class (M) the same is true for functions of finitely many of the fields $\xi_i$ in a bounded time interval, by (M1), and $U$ and $V$ can be approximated in $L^2$ by such functions. In class (G) $U$ and $V$ can be approximated in $L^2$ by bounded continuous functions of finitely many values of the field, and for such functions the claim holds because $\sC(t+T_k,x+y_k)\to0$ for all $t$, $x$.
++
++Let $\tau\ge1$, $U_0=Z^\tau_{0,0}$, $U_1=Z^{\tau,(\theta)}_{0,0}$, $V_{0,k}=\hat Z^\tau_{y_k,T_k}$, $V_{1,k}=\hat Z^{\tau,(\theta)}_{y_k,T_k}$, and let $\chi$ be the sign of $U_1-U_0$. As $\la V_{0,k}\ra=\la V_{1,k}\ra=1$,
++\begin{equation}\label{eq:mix}
++\la U_0V_{0,k}\ra\to1,\qquad\la|U_1V_{1,k}-U_0V_{0,k}|\ra\ge\la\chi U_1V_{1,k}\ra-\la\chi U_0V_{0,k}\ra\to\la\chi U_1\ra-\la\chi U_0\ra=\la|U_1-U_0|\ra .
++\end{equation}
++Let $\mathsf P_k=Z^\infty_{0,0}Z^{y_k,T_k}_{-\infty}$ and $\mathsf P'_k=Z^{\infty,(\theta_k)}_{0,0}Z^{y_k,T_k,(\theta_k)}_{-\infty}$. By Theorem~\ref{thm:limits} $\la|\mathsf P_k-U_0V_{0,k}|\ra\le C\tau^{-\gamma/2}$, and $\mathsf P'_k$ differs in $L^1$ from $Z^{\tau,(\theta_k)}_{0,0}\hat Z^{\tau,(\theta_k)}_{y_k,T_k}$ by at most $C\tau^{-\gamma/2}$. By Minkowski's inequality and the last statement of Lemma~\ref{lem:crude}, $Z^{\tau,(\theta_k)}_{0,0}-U_1$ and $\hat Z^{\tau,(\theta_k)}_{y_k,T_k}-V_{1,k}$ tend to $0$ in $L^2$ for fixed $\tau$. So $\limsup_k\la|\mathsf P'_k-U_1V_{1,k}|\ra\le C\tau^{-\gamma/2}$. With \eqref{eq:mix} we get $\limsup_k|\la\mathsf P_k\ra-1|\le C\tau^{-\gamma/2}$ for every $\tau$, so $\la\mathsf P_k\ra\to1$, and by our assumption $\la Z^{y_k,T_k}_{0,0}\ra/c_k\to1$. Now Theorem~\ref{thm:fact}(a) shows that $\la|\mathsf P_k-\mathsf P'_k|\ra\to0$. So $\la|U_1-U_0|\ra\le C\tau^{-\gamma/2}$ by \eqref{eq:mix}. Let $\tau\to\infty$.
++
++\emph{Step 2: $Z^\infty_{0,0}=1$ almost surely.} Let $z_s(x)=Z^\infty_{x,s}$. By Step~1 and stationarity $Z^{\infty,(\theta)}_{x,s}=z_s(x)$ almost surely for all $x$, $s$. For $0<r\le1$ let $g_r(u)=(e^{\theta\cdot u-\lambda(\theta)r}-e^{-\lambda(0)r})\,p_r(u)$. We take the difference of \eqref{eq:markov} for the tilt $\theta$ and for the tilt $0$. By \eqref{eq:mom} $\|Z^{y,s+r}_{x,s}-p_r(y-x)\|_2\le Cr\,p_r(y-x)$, and $\int|g_r|\le C\sqrt r$. So $\la|\int g_r(y-x)z_{s+r}(y)\,dy|\ra\le Cr^{3/2}$, and by stationarity in time the same holds for $z_s$. Let $\psi\in C_c^\infty(\R^d)$. We multiply by $\psi(x)$ and integrate over $x$. As
++\[
++\int g_r(u)\,\psi(y-u)\,du=e^{(|\theta|^2/2-\lambda(\theta))r}(p_r*\psi)(y-r\theta)-e^{-\lambda(0)r}(p_r*\psi)(y),
++\]
++this function divided by $r$ converges in $L^1(dy)$ to $-\theta\cdot\nabla\psi+\kappa\psi$ as $r\to0$, where $\kappa=\frac12|\theta|^2-\lambda(\theta)+\lambda(0)$. Hence $\int z_s(y)(-\theta\cdot\nabla\psi+\kappa\psi)(y)\,dy=0$ almost surely. The mean of this integral is $\kappa\int\psi$, so $\kappa=0$. Let $\psi_a(y)=\psi(y-a\theta)$. By integration over $a$ we see that $\int z_s\psi_a=\int z_s\psi$ almost surely for every $a\in\R$. So the variance of $\int z_s\psi$ is equal to $\Cov(\int z_s\psi,\int z_s\psi_a)$, and this tends to $0$ as $a\to\infty$ by Proposition~\ref{prop:pos}(a), because $\theta\ne0$. Therefore $\int z_s\psi=\int\psi$ almost surely for every $\psi$. So almost surely $z_s=1$ almost everywhere, and by stationarity $z_s(x)=1$ almost surely for every $x$.
++
++\emph{Step 3: conclusion.} Let $B$ be a Brownian motion with $B_0=0$, and $V_r=\int_0^r\xi(u,B_u)\,du$. By \eqref{eq:markov} with the tilt $0$ and by Step~2, $\sE\,e^{\beta V_r}=\int Z^{y,r}_{0,0}\,dy=e^{\lambda(0)r}$ almost surely for $0<r\le1$. As in the proof of \eqref{eq:mom}, $\|\sE\,e^{\beta V_r}-1-\beta\,\sE V_r\|_2\le Cr^2$. So the variance of $r^{-1}\sE V_r$ tends to $0$ as $r\to0$. But $\xi$ is continuous in $L^2$: the map $z\mapsto\xi(z)$ from $\R\times\R^d$ to $L^2$ is measurable and bounded, so $\int_{|z|\le1}\|\xi(z+z')-\xi(z)\|_2\,dz\to0$ as $z'\to0$, and by stationarity the integrand does not depend on $z$. Hence $r^{-1}\sE V_r\to\xi(0,0)$ in $L^2$, and the variance of $\xi(0,0)$ is $0$. This is a contradiction.
++\end{proof}
++
+ \section{Examples}\label{sec:ex}
+ 
+ \subsection{Sufficient conditions}

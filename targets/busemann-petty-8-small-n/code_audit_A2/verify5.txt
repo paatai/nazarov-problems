@@ -1,0 +1,4 @@
+c_p: 0.92376 1.18769 1.5 2.7 5.4 26.0357 894.682 1.50943e+07; M_5 = 1.539600718, Y_5 = 0.814680124, phi_B = 0.354341693; Lemma 6: chi up to 4.582576, phi/phi_B up to 1.539601
+region I, lambda <= 1.01: B_Q 0.01109, B_y 0.001477, B_sigma 0.001477 (ok); v (ok); (4.1) with C' = 5.5787 (ok); Lambda >= 160.6, kappa_f <= 0.00952, theta >= 0.99622; range [0.65465,1.74069]; (F-(x-1)^2/4)''/2 >= 0.625 near 1, F > (x-1)^2/4 elsewhere (ok), far (ok)
+235 of 235 entries proved (68 with F, 96 with D1 > D_T, 39 empty); smallest E F: 8.85e-06; coverage of 1 <= lambda <= 7/3 (up to 2.3333333333333335) and of N: complete; 74468 intervals in x, 7911010 in a
+ALL PROVED

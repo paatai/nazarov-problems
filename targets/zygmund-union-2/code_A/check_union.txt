@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+Output of check_union.py (evidence only), 22 December 2026, 05:04 PT
+Lemma 4.1: min over 60 trials of (lowest form value on V-perp) - (J m' - J + 1 - J eta) = 0.0342 (must be >= 0)
+Prop 3, J=2: max |Gram - I| = 4.9e-16; max |f| on [1/J,1) = 1.6e-15, on [0,1/J) = 11.96
+Prop 3, J=3: max |Gram - I| = 3.7e-16; max |f| on [1/J,1) = 4.4e-15, on [0,1/J) = 17.83
+Prop 3, J=4: max |Gram - I| = 7.2e-16; max |f| on [1/J,1) = 4.9e-15, on [0,1/J) = 27.56
+Prop 3, J=5: max |Gram - I| = 7.1e-16; max |f| on [1/J,1) = 8.6e-15, on [0,1/J) = 38.06

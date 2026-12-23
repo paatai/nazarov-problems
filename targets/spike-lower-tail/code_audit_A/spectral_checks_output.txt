@@ -1,0 +1,31 @@
+(a) S(c), m = 2: min over r in [1e-12, 1/(2e)] of [max_k mass(B(k e1, r))] / [pi (2e)^(eps-2) r^eps]  (>= 1 expected)
+    eps = 0.5: 5.7162
+    eps = 1.0: 2.4912
+    eps = 1.5: 1.3937
+(b) Lemma 9.1, nu_gamma ~ |sin theta|^(-gamma):  delta, omega, omega*, ball mass at r = delta/2, [omega <= omega* <= 2 omega], [ball >= omega*]; fitted exponent of omega (expected 1 - gamma)
+    gamma = 0.0: exponent 1.000
+      1e-04 0.00002 0.00002 0.00002 True True
+      1e-03 0.00016 0.00016 0.00016 True True
+      1e-02 0.00159 0.00159 0.00159 True True
+      1e-01 0.01592 0.01592 0.01592 True True
+    gamma = 0.5: exponent 0.500
+      1e-04 0.00270 0.00270 0.00270 True True
+      1e-03 0.00853 0.00853 0.00853 True True
+      1e-02 0.02697 0.02697 0.02697 True True
+      1e-01 0.08528 0.08528 0.08529 True True
+    gamma = 0.8: exponent 0.200
+      1e-04 0.06093 0.06093 0.06093 True True
+      1e-03 0.09656 0.09656 0.09656 True True
+      1e-02 0.15304 0.15304 0.15304 True True
+      1e-01 0.24256 0.24256 0.24256 True True
+(c) S(e) Step 1: min of h^2 + (d_f2 h)^2 over r|x| <= 1/20, |angle(f2, lam0)| <= 0.05 (>= 0.8 needed; the proof uses |lam0| >= 1)
+    |lam0| = 0.3, r = 0.01: 0.0943  < 0.8
+    |lam0| = 0.3, r = 0.001: 0.0897  < 0.8
+    |lam0| = 0.6, r = 0.01: 0.3589  < 0.8
+    |lam0| = 0.6, r = 0.001: 0.3589  < 0.8
+    |lam0| = 1.0, r = 0.01: 0.9969  >= 0.8
+    |lam0| = 1.0, r = 0.001: 0.9969  >= 0.8
+    |lam0| = 2.0, r = 0.01: 0.9994  >= 0.8
+    |lam0| = 2.0, r = 0.001: 0.9994  >= 0.8
+    |lam0| = 5.0, r = 0.01: 0.9994  >= 0.8
+    |lam0| = 5.0, r = 0.001: 0.9994  >= 0.8

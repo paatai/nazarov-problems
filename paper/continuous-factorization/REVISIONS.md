@@ -1,3 +1,5 @@
+Curated by Paata Ivanisvili
+
 # Revisions — paper/continuous-factorization
 
 ## Revision 1
@@ -185,3 +187,172 @@ and $FG=\sum_nI_n(\sum_{k+m=n}g_k\otimes h_m)$ in $L^2(Q)$. Indeed, the partial 
   - So the numbering of every theorem, proposition, lemma, corollary, remark, problem, equation and section is unchanged.
 - A name scan of `main.tex`, `STATUS.md`, `REVISIONS.md` and `code/` finds no company, product or AI-lab name, apart from the
   required acknowledgment line in `main.tex`.
+
+## Version 1.1 (00:22 PT, 22 December 2026): one credit and status sentences
+
+Reason: credit and results recorded on the problem sheet N215; see `catalog/recheck/paper_credit_updates_C.md`.
+
+1. Abstract, last sentence.
+   - Old: `and the annealed point-to-point kernel must replace the heat kernel, non-Gaussian fields, and weak disorder beyond the $L^2$ region remain open.`
+   - New: `and the annealed point-to-point kernel must replace the heat kernel, non-Gaussian fields (see the note in Section~\ref{sec:open}), and weak disorder beyond the $L^2$ region are not treated.`
+2. Section 1.3, scope.
+   - Old: `\emph{Fields correlated in time, non-Gaussian fields, and the part of the weak-disorder region outside the $L^2$ region are not treated here and remain open} (Section~\ref{sec:open}).`
+   - New: `\emph{Fields correlated in time, non-Gaussian fields, and the part of the weak-disorder region outside the $L^2$ region are not treated here} (Section~\ref{sec:open}); for the Poisson environment see the note after Problem~\ref{prob:nonG}.`
+3. Section 1.5, credit to Vargas.
+   - Old: `Vargas \cite[Theorem~2.9]{Va06} proved a local limit theorem at the diffusive scale, without a rate, in the whole $L^2$ region, for the Brownian polymer in a Poisson environment.`
+   - New: `Vargas \cite[Theorem~2.9]{Va06} proved a local limit theorem in the whole $L^2$ region for the Brownian polymer in a Poisson environment, $d\ge3$: the factorization for $|y-x|\le A\sqrt{t-s}$, for every $A>0$, without a rate. Together with the shear invariance of the Poisson environment \cite[(4.1.3)--(4.1.5)]{CC18} and the Cameron--Martin formula this gives in a few lines, still without a rate and in the $L^2$ region, the tilted factorization for all endpoints and the untilted one for $|y-x|=o(t-s)$.`
+4. Section 1.5, what is new.
+   - Old: `its analogue for the Poisson environment, without a rate, is in \cite{Sh26}.`
+   - New: `its analogue for the Poisson environment, without a rate, follows in the same way from the theorem of Vargas quoted above (see also \cite{Sh26}).`
+5. Section 7, first paragraph.
+   - Old: `in the whole open $L^2$ region and for $d\ge3$. The following cases are open.`
+   - New: `in the whole open $L^2$ region and for $d\ge3$. The following cases are not covered.`
+6. Note after Problem 7.2. Inserted: `\emph{Note added in version 1.1 (December 2026).} For the Poisson environment of \cite{Va06,CC18}, with unit intensity and balls of volume one, this has been written out \cite{N215}, and the answer is positive for $d\ge3$ in the whole $L^2$ region. For $t-s\ge1$ the tilted factorization holds for all endpoints with $L^1$ error at most $C(t-s)^{-(d-2)/(d+2)}$. The untilted one holds for $|y-x|\le t-s$ with $L^1$ error at most $C(t-s)^{-(d-2)/(d+2)}+C(|y-x|/(t-s))^{(d-2)/d}$, and for $\beta\ne0$ it fails along every ballistic ray. Other non-Gaussian environments are not treated there.`
+7. Acknowledgment.
+   - Old: the earlier acknowledgment line
+   - New: `The proofs in this paper were generated using Grok Bot using Grok Build.`
+8. Reference [N215]. Inserted: `\bibitem[N215]{N215} Curated by Paata Ivanisvili, \emph{Factorization formula in the fully continuous setting}, problem sheet N215 (with proof) of a collection of open problems found in the papers of F.~Nazarov, December 2026.`
+9. Version line "Version 1.1, 22 December 2026" on the first page.
+
+md5: `main.tex` 5c16ff2e15ba917f5043f457f3422e22, `main.pdf` 3b4d706f64bcc3b8a58fa290681c9dbd. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Version 1.2 (02:25 PT, 22 December 2026): a note on the region beyond L²; the paper stays FINAL
+
+Reason: order of the coordinator of 22 December 2026, 02:09 PT (papers that mention newly recorded results); `targets/polymer-uniqueness-weak-disorder/AUDIT.md`, by-product; sheets N214 and N215.
+
+1. Version line on the first page.
+   - Old: `\date{Version 1.1, 22 December 2026}`
+   - New: `\date{Version 1.2, 22 December 2026}`
+2. Section 7, dated note after the problem "Beyond the L^2 region".
+   - Old: `in $L^1$ or $L^p$ with $1<p<2$, in the spirit of the discrete results \cite{Ju25,JL26}.
+\end{problem}`
+   - New: `in $L^1$ or $L^p$ with $1<p<2$, in the spirit of the discrete results \cite{Ju25,JL26}.
+\end{problem}
+
+\emph{Note added in version 1.2 (December 2026).} Below the critical value this has been answered for our model, with factors on disjoint windows \cite{N215}. Let $\beta_c$ be the supremum of all $\beta\ge0$ for which the variables $Z^T_{0,0}$, $T\ge0$, are uniformly integrable; so $\beta_c\ge\bL$. For $0\le\beta<\beta_c$ there are $\theta\in(0,1]$ and $C$ such that for all $x,y,a\in\R^d$ and all $s<t$ with $T=t-s\ge16$ and $\tau=\sqrt T$
+\[
+\Bigl\la\Bigl|\cZ^{y,t}_{x,s}-Z^{s+\tau,(a)}_{x,s}Z^{y,t,(a)}_{t-\tau}\Bigr|\Bigr\ra\le C\Bigl(T^{-\theta}+\Bigl|a-\frac{y-x}T\Bigr|^\theta\Bigr).
+\]
+With $a=0$ it follows that $\delta^{y,t}_{x,s}\to0$ in probability as $t-s\to\infty$, uniformly for $|x-y|\le(t-s)^\sigma$, for every $\sigma<1$; convergence in $L^1$ is not claimed outside the $L^2$ region. The case $\beta=\beta_c$ is open.`
+3. Acknowledgments: standard acknowledgment sentence, `The proofs in this paper were generated using Grok Bot using Grok Build.`
+
+No theorem, proof or number of a statement changed.
+
+md5: `main.tex` f612d548cea9772bd5fafb291e35e277, `main.pdf` 579d7b9ed7808157bebfd74ee91130af. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Version 1.3 (04:17 PT, 22 December 2026): fields correlated in time; the paper stays FINAL
+
+Reason: sheet N215, `targets/factorization-coloured-noise/AUDIT.md` (22 December 2026): the question for fields that are correlated in time (Problem 7.1) is answered for small β; for white-in-time noise the formula is false in L¹ between the two thresholds (`targets/polymer-uniqueness-weak-disorder/remark_L1_failure.md`, `second_check_remark_L1.md`).
+
+1. Version line on the first page.
+   - Old: `\date{Version 1.2, 22 December 2026}`
+   - New: `\date{Version 1.3, 22 December 2026}`
+2. Abstract, last sentence.
+   - Old: `non-Gaussian fields (see the note in Section~\ref{sec:open}), and weak disorder beyond the $L^2$ region are not treated.`
+   - New: `non-Gaussian fields, and weak disorder beyond the $L^2$ region are not treated here. Since this paper was written, the formula has been proved for small $\beta$ for fields that are correlated in time, and there are results in the other two cases; see the notes in Section~\ref{sec:open}.`
+3. Section 1.3 (scope), last sentence.
+   - Old: `are not treated here} (Section~\ref{sec:open}); for the Poisson environment see the note after Problem~\ref{prob:nonG}.`
+   - New: `are not treated here} (Section~\ref{sec:open}). There are later results in all three cases, in the first one for small $\beta$; see the dated notes after Problems~\ref{prob:time}, \ref{prob:nonG} and~\ref{prob:wd}.`
+4. Section 7 (open problems), first paragraph.
+   - Old: `The following cases are not covered.`
+   - New: `The following cases are not covered; dated notes say what has been proved since.`
+5. Section 7, dated note after the problem "Fields correlated in time".
+   - Old: `together with the continuity in $v$ of the normalized limits.
+\end{problem}`
+   - New: `together with the continuity in $v$ of the normalized limits.
+\end{problem}
+
+\emph{Note added in version 1.3 (December 2026).} For small $\beta$ this has been answered \cite{N215}: the factorization holds, in general for end points with $y-x$ near $m(t-s)$, where $m$ is a drift vector. Suppose that $|C(r,z)|\le C_0e^{-c_0|r|}(1+|z|)^{-q}$ with some $q>2$ and $c_0>0$, and let $\hat Z^\infty_{x,s}$ and $\hat Z^{y,t}_{-\infty}$ be the $L^2$ limits of the forward and backward point-to-line functions divided by their means. If $|\beta|$ is small enough, there is $m\in\R^d$ such that for every $\sigma<1$ there are $\theta>0$ and $C_\sigma$ with
+\[
+\la|\delta^{y,t}_{x,s}|\ra\le C_\sigma(t-s)^{-\theta}\qquad\text{for all }t-s\ge1\text{ and }|y-x-m(t-s)|\le(t-s)^\sigma;
+\]
+moreover $\la|\delta^{y,t}_{x,s}|\ra\to0$ uniformly for $|y-x-m(t-s)|=o(t-s)$. If $C(r,-z)=C(r,z)$, then $m=0$, and the answer is yes as the question stands. In general $m\ne0$; then a tilted form of the factorization covers the end points with $|x-y|\le(t-s)^\sigma$. There are similar theorems for fields that are not Gaussian: for fields that have a finite range of dependence in time and an exponential moment, if the dependence decays fast enough in space, and for certain functionals of a space-time noise. The proof, of which \cite{N215} describes the idea, does not use shears; it uses tilts $e^{\theta\cdot(y-x)}$, which depend on the end points only. For fields correlated in time the case of all $\beta$ in the $L^2$ region is open, and so is decay in time like a power.`
+6. Section 7, dated note after the problem "Beyond the $L^2$ region", beginning.
+   - Old: `\emph{Note added in version 1.2 (December 2026).} Below the critical value`
+   - New: `\emph{Note added in versions 1.2 and 1.3 (December 2026).} Below the critical value`
+7. Section 7, the same note, end.
+   - Old: `for every $\sigma<1$; convergence in $L^1$ is not claimed outside the $L^2$ region. The case $\beta=\beta_c$ is open.`
+   - New: `for every $\sigma<1$. In $L^1$ this is false for $\bL<\beta<\beta_c$: then $\la|\delta^{y,t}_{x,s}|\ra\to\infty$ as $t-s\to\infty$, already for $y=x$ \cite{N215}. (That $\bL<\beta_c$ is known for polymers on $\Z^d$ and expected for our model.) The case $\beta=\beta_c$ is open.`
+8. Acknowledgments: standard acknowledgment sentence, `The proofs in this paper were generated using Grok Bot using Grok Build.`
+
+No theorem, proof or number of a statement changed.
+
+md5: `main.tex` 4b742d05d1cfae74d302b3421038d34f, `main.pdf` 90c2963a7ce110d149b58afdc0d71403. Build: pdfTeX (TeX Live), three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Version 1.4 (19:35 PT, 22 December 2026): two credits and exact references; the paper stays FINAL
+
+1. `main.tex`, line 33
+   - Old:
+```
+\date{Version 1.3, 22 December 2026}
+```
+   - New:
+```
+\date{Version 1.4, 22 December 2026}
+```
+2. `main.tex`, line 122
+   - Old:
+```
+… tends to zero only if $|y-x|=o((t-s)^{3/4})$. Shear invariance of white-in-time …
+```
+   - New:
+```
+… tends to zero only if $|y-x|=o((t-s)^{3/4})$. For noise that is white in time, with a smooth spatial covariance that decays exactly like $|x|^{-\kappa}$, $2<\kappa<d$, Gerolla, Hairer and Li \cite[Theorem~1.5]{GHL26} proved the factorization with the two infinite limits in every $L^p$, $p<\infty$, if $\beta$ is small depending on $p$, with a polynomial rate for $|y-x|\le(t-s)^\sigma$, $\sigma<1-\frac1\kappa$. Shear invariance of white-in-time …
+```
+3. `main.tex`, line 124
+   - Old:
+```
+… the polynomial rates of Theorem~\ref{thm:hkln}(a) for $3/4\le\sigma<1$; a proof of the …
+```
+   - New:
+```
+… the polynomial rates of Theorem~\ref{thm:hkln}(a) for $3/4\le\sigma<1$ (for covariances of exact order $|x|^{-\kappa}$, $4<\kappa<d$, and small $\beta$ the rates of \cite[Theorem~1.5]{GHL26} cover a part of this range); a proof of the …
+```
+4. `main.tex`, line 405
+   - Old:
+```
+\emph{Note added in version 1.3 (December 2026).} For small $\beta$ this has been answered \cite{N215}: the factorization holds, in …
+```
+   - New:
+```
+\emph{Note added in versions 1.3 and 1.4 (December 2026).} For small $\beta$ this has been answered \cite[Theorem~3]{CNF26}: the factorization holds, in …
+```
+5. `main.tex`, line 409
+   - Old:
+```
+… functionals of a space-time noise. The proof, of which \cite{N215} describes the idea, does not use shears; …
+```
+   - New:
+```
+… functionals of a space-time noise. The proof does not use shears; …
+```
+6. `main.tex`, line 421
+   - Old:
+```
+\emph{Note added in versions 1.2 and 1.3 (December 2026).} Below the …
+```
+   - New:
+```
+\emph{Note added in versions 1.2, 1.3 and 1.4 (December 2026).} Below the …
+```
+7. `main.tex`, line 425
+   - Old:
+```
+… $\la|\delta^{y,t}_{x,s}|\ra\to\infty$ as $t-s\to\infty$, already for $y=x$ \cite{N215}. (That $\bL<\beta_c$ is known …
+```
+   - New:
+```
+… $\la|\delta^{y,t}_{x,s}|\ra\to\infty$ as $t-s\to\infty$, already for $y=x$ \cite[Theorem~4]{CNF26}. (That $\bL<\beta_c$ is known …
+```
+8. `main.tex`, line 442 (inserted)
+```
+\bibitem[CNF26]{CNF26}
+Curated by Paata Ivanisvili, \emph{The factorization formula for Brownian polymers in random fields correlated in time}, companion preprint, 2026.
+```
+9. `main.tex`, line 448 (inserted)
+```
+\bibitem[GHL26]{GHL26}
+L.~Gerolla, M.~Hairer and X.-M.~Li, \emph{Scaling limit of the KPZ equation with non-integrable spatial correlations}, Nonlinearity \textbf{39} (2026), no.~11, Paper No.~115016; arXiv:2407.13215.
+```
+
+No theorem, proof or number of a statement changed. `main.tex` md5 `5818b74034e7e7122e2d0110cedb529a`, `main.pdf` md5 `cc3a56a56a3e5659ff1576a9c592ef9e`, 12 pages.

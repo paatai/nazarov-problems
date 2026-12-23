@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+
+N076, alpha = 1 (critical scale of the Jancovici-Lebowitz-Manificat law).
+Claims: (n(r)-r^2)/r satisfies a large deviation principle with speed r and rate J(x) = 2 pi I(x/(2 pi)), where I is the (convex, even, finite, continuous, strictly increasing on [0,oo)) rate function of the flux of grad U/(2 pi) through a segment of length T at speed T; so L(1,delta) = -2 pi I(delta/(2 pi)) for every delta > 0, one-sided versions included.
+J(delta) ~ delta^2/(2 c_1) as delta -> 0 and J(delta) = (2/3) delta^3 + O(delta log delta) as delta -> oo.
+Time: Tue Dec 22 01:09:32 AM PST 2026
+md5 constructor_A.md: b0cc41b67fbfa517b70432cca1d2078a
+md5 blind_statements_A.md: 569cb5cca4b1ff1e409e16ab0fcfe666

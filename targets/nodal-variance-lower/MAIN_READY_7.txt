@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+Seventh file of this target (regular Gaussian ensembles on the sphere): constructor_A7.md, statements in blind_statements_G.md.
+Theorem I: for every regular ensemble (f_L) on the sphere of radius L in the sense of Nazarov and Sodin (2020), and for every ensemble with f_L(-x) = +-f_L(x) and the same decay up to the antipodal symmetry, Var N(f_L) >= c L^2/(1+Q_L), where Q_L is the integral of K_L(x_0,y)^2 over the sphere.
+With decay exponent gamma: >= c L^(2 gamma) for gamma < 1, >= c L^2/log L for gamma = 1, >= c L^2 for gamma > 1.
+This is goal (b) of the sheet N096 for every regular ensemble (Nazarov and Sodin have L^sigma with an unquantified sigma > 0). For spherical harmonics it gives c n again (Theorem G of constructor_A5.md).
+Uses Lemmas 4.1, 5.1, 6.1, 6.2 of constructor_A5.md.
+Not claimed: optimality, upper bounds, levels other than 0.
+Time: Tuesday 22 December 2026, 02:08 PT
+md5 constructor_A7.md: c0f4d687f03090871bb2ba1853310fc5
+md5 blind_statements_G.md: dcf69b4cbc6eaae49cc2517856cd4594

@@ -1,11 +1,4 @@
-% Template for one problem of the Nazarov problem collection.
-% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
-% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
-%   verified (passed hostile audit and blind reconstruction)
-%   claimed, audit pending
-%   conditional on X
-%   gap found
-%   No progress yet.
+% Curated by Paata Ivanisvili
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
@@ -15,6 +8,7 @@
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
+\newtheorem*{theorem*}{Theorem}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -28,11 +22,17 @@
 
 \begin{document}
 \maketitle
+\sloppy
 
 \noindent\textbf{Area:} Weighted inequalities, Bellman functions and dyadic analysis.\\
-\textbf{Source:} Paata Ivanisvili, B.~Jaye and F.~Nazarov, \emph{Lerner's inequality in arbitrary dimension}, poster, Michigan State University and Kent State University, 2013, \url{https://users.math.msu.edu/users/ivanisvi/PaataPoster.pdf} (no arXiv id or DOI; the research was published as \cite{IJN17}). Location: panel ``Conclusions and Questions'', first bullet; compare panel ``Maximal function operators and main results'', Remark~1 (the poster has no page numbers).\\
-\textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); a complement outside the asked range (failure at the endpoint $p=n/(n-2)$ for balls); the question itself remains open; paper final (passed two independent paper audits) --- see the section \emph{Our progress} below.
+\textbf{Source:} Paata Ivanisvili, B.~Jaye and F.~Nazarov, \emph{Lerner's inequality in arbitrary dimension}, undated poster (the PDF file is dated April 2015), Michigan State University and Kent State University, \url{https://users.math.msu.edu/users/ivanisvi/PaataPoster.pdf} (no longer online; an archived copy is linked in \cite{IJN13}; no arXiv id or DOI; the research was published as \cite{IJN17}). Location: panel ``Conclusions and Questions'', first bullet; compare panel ``Maximal function operators and main results'', Remark~1 (the poster has no page numbers).\\
+\textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}): $n=1$ and $n=2$; for $n\ge3$ only exponents close to $1$.\\
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- solved: the answer to all three parts of the question is yes. For $n\ge3$ and
+$1<p<\frac n{n-2}$ there is a constant $C=C(n,p)$ with $\|f\|_p\le C\,\|M_0f-f\|_p$ for all $0\le f\in L^p(\R^n)$, for balls and for every centrally symmetric convex body $K$; the
+constant does not depend on $K$. Hence $\|M_0f\|_p\ge A\|f\|_p$ with $A=A(n,p)>1$. The same proof gives this for $n=1,2$ and all $1<p<\infty$, where the inequality was known (for $n=2$ with
+constants depending on $K$). For balls and $n\ge3$ the range is sharp: the inequality fails for $p>\frac n{n-2}$ (known) and for $p=\frac n{n-2}$ (an earlier remark of this project,
+paper final). For general $K$ and $n\ge3$ let $p_0(K)$ be the supremum of the exponents for which the inequality holds, and $q_0(K)$ the infimum of the exponents $p$ for which $M_0$ has a non-zero fixed point in $L^p(\R^n)$, two quantities
+introduced by Zbarsky. We prove $1+\frac2nq_0(K)\le p_0(K)\le q_0(K)$, and $p_0(K)<q_0(K)$ for the product of a ball and an interval in high dimension --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -55,30 +55,146 @@ Does Lerner's inequality hold for $M_0$ when $n=1$ and $n=2$ (all $1<p<\infty$),
 \end{question*}
 
 \section{Previous results}\label{sec:prev}
+The numbers of theorems and sections in \cite{IJN17,IZ,MS,PL,Zb} are those of the arXiv versions.
 \begin{itemize}
-\item \emph{In the source and \cite{IJN17}.} The inequality holds for the uncentered and the almost centered operators (Theorem~1), and fails for balls when $n\ge3$, $p>n/(n-2)$ (Remark~1). For the uncentered operator $M_u$, $\|M_uf\|_p\ge(1+\frac1{(p-1)B(n)})^{1/p}\|f\|_p$, $B(n)$ the Besicovitch constant \cite{IJN17}.
-\item \emph{Fixed points.} Korry \cite{Ko}: the centered ball operator has non-zero fixed points in $L^p$ if and only if $n\ge3$ and $p>n/(n-2)$. Absence of fixed points does not imply the inequality.
+\item \emph{In the source and \cite{IJN17}.} For the uncentered operator on the line the inequality is due to Lerner \cite{Le10}. The inequality holds for the uncentered and the almost centered operators (Theorem~1), and fails for balls when $n\ge3$, $p>n/(n-2)$ (Remark~1). For the uncentered operator $M_u$, $\|M_uf\|_p\ge(1+\frac1{(p-1)B(n)})^{1/p}\|f\|_p$, $B(n)$ the Besicovitch constant \cite{IJN17}.
+\item \emph{Fixed points.} Korry \cite{Ko}: the centered ball operator has non-constant fixed points in $L^p$ if and only if $n\ge3$ and $p>n/(n-2)$; for $n\le2$ this was observed before by Fiorenza \cite{Fi} (see \cite[Remark~2.3]{KM}). Mart\'in and Soria \cite{MS}: a rearrangement invariant space contains such a fixed point if and only if $n\ge3$ and it contains $L^{n/(n-2),\infty}\cap L^\infty$. Absence of fixed points does not imply the inequality; the exponent $p=n/(n-2)$ is an example, see the next section.
 \item \emph{$n=1$.} Paata Ivanisvili and Zbarsky \cite{IZ}, Theorem~1: $\|M_0f\|_p\ge(\frac{p}{2(p-1)})^{1/p}\|f\|_p$ on $\R$ (non-trivial for $1<p<2$). P\'erez L\'azaro \cite{PL}: all $1<p<\infty$, with an explicit $\varepsilon_p>0$ in $\|M_0f\|_p\ge(1+\varepsilon_p)\|f\|_p$.
-\item \emph{$n=1,2$: solved.} Zbarsky \cite{Zb}: for $d=1,2$, all $1<p<\infty$ and every centrally symmetric convex $K$ there is $\epsilon(K,p)>0$ with $\|M_0f\|_p\ge(1+\epsilon)\|f\|_p$. For $d\ge3$ he shows only that there are no fixed points for $p\le d/(d-2)$, and for generic $K$ none for $p\le q$ with some $q>d/(d-2)$.
-\item \emph{$n\ge3$, $p$ near $1$.} For balls $M_0f\ge2^{-n}M_uf$, so the bound of \cite{IJN17} gives the inequality for $1<p<p_1(n)$, where $p_1(n)$ solves $1+\frac1{(p-1)B(n)}=2^{np}$; $p_1(n)-1$ is exponentially small (noted qualitatively in \cite{IZ,Zb}).
-\item \emph{What remains (why PARTIALLY SOLVED).} $n=1,2$ are settled. For $n\ge3$ and balls, the range $p_1(n)\le p<n/(n-2)$ is open; the endpoint $p=n/(n-2)$ is not settled in the literature either (there are no fixed points there). For general $K$ in $n\ge3$ the range above $p_1$ is open.
-\item \emph{Most recent confirmation of openness:} Zbarsky \cite{Zb} (arXiv 2019, J. Geom.\ Anal.\ 2021): ``It is natural to ask what is the maximal $p_{0}(K)$ for which if $1<p<p_{0}(K)$ then [Lerner's inequality] holds.'' No work citing \cite{Zb} or \cite{IZ} treats $d\ge3$ (openness check, 2026-12-06).
+\item \emph{$n=1,2$: solved.} Zbarsky \cite{Zb}: for $d=1,2$, all $1<p<\infty$ and every centrally symmetric convex $K$ there is $\epsilon(K,p)>0$ with $\|M_0f\|_p\ge(1+\epsilon)\|f\|_p$. For $d\ge3$ he shows only that there are no fixed points for $p\le d/(d-2)$, and for generic $K$, for example for the cube, none for $p\le q$ with some $q>d/(d-2)$.
+\item \emph{$n\ge3$, $p$ near $1$.} For every $K$ one has $M_0f\ge2^{-n}M_uf$, so the bound of \cite{IJN17} gives the inequality for $1<p<p_1(n)$, where $p_1(n)$ solves $1+\frac1{(p-1)B(n)}=2^{np}$; $p_1(n)-1$ is exponentially small (noted qualitatively in \cite{IZ,Zb}).
+\item \emph{Related lower bounds.} Dyadic maximal operators: Melas, Nikolidakis and Stavropoulos \cite{MNS} (sharp). Uncentered operators on metric measure spaces: Pan and Dong \cite{PD}. A restricted reverse weak-type bound for the uncentered operator: Lerner \cite{Le26}.
+\item \emph{Open in the literature (why PARTIALLY SOLVED).} For $n\ge3$ the range $p_1(n)\le p<n/(n-2)$, for balls and for all other bodies. In \cite{IZ} ``the full characterization of the pairs $(p,n)$'' for which the inequality holds for balls is called unknown, and Zbarsky \cite{Zb} writes: ``It is natural to ask what is the maximal $p_{0}(K)$ for which if $1<p<p_{0}(K)$ then [Lerner's inequality] holds.'' No later paper that cites \cite{Zb} or \cite{IZ} treats this range (searches of 6 and 21 December 2026). It is settled in the next section.
 \end{itemize}
 
 \section{Our progress}
-verified (passed hostile audit and blind reconstruction) --- a complement (outside the asked range).
+verified (passed hostile audit and blind reconstruction) --- solved: the answer to the Question is yes, for $n=1$, for $n=2$, and for $n\ge3$ and $1<p<n/(n-2)$.
 
-For balls in $\mathbb R^n$, $n\ge3$, the Lerner-type inequality $\|M_0f\|_p\ge A\|f\|_p$ with some $A>1$ for the centered maximal operator fails at
-the endpoint $p=n/(n-2)$ (truncated Newtonian potentials give ratios $1+O(1/\log R)$), complementing the known failure for $p>n/(n-2)$. The
-question asked (dimensions $1,2$ and the range $1<p<n/(n-2)$ for $n\ge3$) is unaffected by this remark.
+\begin{theorem*}
+Let $K\subset\R^n$ be a centrally symmetric convex body, and let $M_0$ be its centered maximal operator. Suppose that $n\ge3$ and $1<p<\frac n{n-2}$, or that $n\in\{1,2\}$ and $1<p<\infty$.
+Then there is a constant $C=C(n,p)$, which does not depend on $K$, such that
+\[
+\|f\|_{L^p(\R^n)}\le C\,\|M_0f-f\|_{L^p(\R^n)}\qquad\text{for all }0\le f\in L^p(\R^n),
+\]
+and therefore $\|M_0f\|_p\ge(1+C^{-p})^{1/p}\,\|f\|_p$ for all $0\le f\in L^p(\R^n)$. If $K$ is a ball, $n\ge3$ and $\frac n{n-2}\le p<\infty$, both inequalities fail for every $C<\infty$.
+\end{theorem*}
 
-Audit record: \texttt{targets/mini-observations/AUDIT.md}. Paper: Curated by Paata Ivanisvili, \emph{Four remarks on questions of F.~Nazarov and
-coauthors} (\texttt{paper/mini-observations/main.pdf}, 9~pp.; paper final, passed two independent paper audits).
+\noindent So for balls Lerner's inequality holds if and only if $n\le2$ or $p<\frac n{n-2}$; this is the characterization of the pairs $(p,n)$ that was asked for in \cite{IZ}. The same is true for ellipsoids, because all statements are invariant under linear maps.
+
+\medskip\noindent\textbf{Proof for balls and $n\ge3$.} The letters $c,C>0$ denote constants that depend only on $n$. We use that $M_0$ is monotone, sublinear and bounded on $L^p(\R^n)$, and that $h\le M_0h$ a.e.\ for
+$h\ge0$; so the iterates $M_0^Nh$ increase with $N$ almost everywhere.
+
+\emph{Step 1 (one ball).} \emph{For $0<\delta\le1$ there is an integer $J=J(n,\delta)$ such that $M_0^J\mathbf 1_E\ge c\,\delta^{(n-2)/n}$ a.e.\ on $B$ for every ball $B$ and every measurable set $E$ with $|E\cap B|\ge\delta|B|$.}
+By monotonicity we may assume that $E\subset B$ and $|E|=\delta|B|$. Let $\rho$ be the radius of $B$, $t=|E|^{2/n}$, $m=\lceil\rho^2/t\rceil$, $J=2m$, let $G_s(x)=(4\pi s)^{-n/2}e^{-|x|^2/(4s)}$ be the heat kernel, and
+\[
+S_i=\mathbf 1_E+\sum_{j=1}^iG_{jt}*\mathbf 1_E,\qquad 0\le i\le J.
+\]
+The function $G_t$ is an average of the functions $|B(0,r)|^{-1}\mathbf 1_{B(0,r)}$, $r>0$; hence $G_t*h\le M_0h$ for all $h\ge0$. Since $G_{jt}*\mathbf 1_E\le(4\pi jt)^{-n/2}|E|=(4\pi j)^{-n/2}$ and $n\ge3$, we have $S_J\le2$.
+By induction, $S_i\le2M_0^i\mathbf 1_E$ a.e.\ for $0\le i\le J$: on $E$ we have $S_i\le2$ and $M_0^i\mathbf 1_E=1$ a.e., and outside $E$ we have $S_{i+1}=G_t*S_i\le2G_t*M_0^i\mathbf 1_E\le2M_0^{i+1}\mathbf 1_E$.
+(In probabilistic terms: the expected number of visits of a random walk to $E$, divided by a bound for this number that holds for all starting points, is a lower bound for the probability that the walk hits $E$.) If $x\in B$, $y\in E$ and $j\ge m$, then $|x-y|^2\le4\rho^2\le4jt$, so
+$G_{jt}*\mathbf 1_E(x)\ge e^{-1}(4\pi j)^{-n/2}$. We sum over $m<j\le2m$ and get $2M_0^J\mathbf 1_E\ge S_J\ge c\,m^{1-n/2}\ge c\,\delta^{(n-2)/n}$ a.e.\ on $B$, because $m\le C\delta^{-2/n}$.
+
+\emph{Step 2 (all scales).} \emph{For every $M\ge1$ there is $N=N(n,M)$ with $|\{M_0^N\mathbf 1_E\ge c\,M^{-(n-2)/n}\}|\ge c\,M|E|$ for all measurable $E\subset\R^n$ with $0<|E|<\infty$.} Let $\delta=\frac1{2M}$ and $N=J(n,\delta)$. For almost
+every $x\in E$ there is a largest ball with centre $x$ in which $E$ has density at least $\delta$. By a covering argument of Vitali type there are finitely many disjoint balls $B_i$ of this kind such that the balls $3B_i$ cover at least half
+of $E$. The density of $E$ in $3B_i$ is less than $\delta$, so $\frac12|E|\le\sum_i|E\cap3B_i|\le3^n\delta\sum_i|B_i|$, that is, $\sum_i|B_i|\ge3^{-n}M|E|$. By Step~1, $M_0^N\mathbf 1_E\ge c\,\delta^{(n-2)/n}$ a.e.\ on each $B_i$.
+
+\emph{Step 3 (from sets to functions).} Let $0\le f\in L^p(\R^n)$. As $M_0^Nf\ge\lambda M_0^N\mathbf 1_{\{f>\lambda\}}$, Step~2 gives $|\{M_0^Nf\ge c\,M^{-(n-2)/n}\lambda\}|\ge c\,M|\{f>\lambda\}|$ for all $\lambda>0$. We multiply by
+$p\lambda^{p-1}$ and integrate:
+\[
+\|M_0^Nf\|_p^p\ge c^{\,p+1}\,M^{1-p(n-2)/n}\,\|f\|_p^p .
+\]
+The exponent of $M$ is positive because $p<\frac n{n-2}$. So we can fix $M$, and with it $N$, depending only on $n$ and $p$, such that $\|M_0^Nf\|_p\ge2\|f\|_p$ for all $0\le f\in L^p(\R^n)$.
+
+\emph{Step 4 (from the iterates to $M_0$, as in \cite{IZ,Zb}).} Let $g=M_0f-f\ge0$. By sublinearity and induction $M_0^Nf\le f+\sum_{i=0}^{N-1}M_0^ig$. Hence $2\|f\|_p\le\|f\|_p+C(n,p)\|g\|_p$ with
+$C(n,p)=\sum_{i=0}^{N-1}\|M_0\|_{L^p\to L^p}^i$, which is the first inequality of the theorem. The second one follows, because $(a+b)^p\ge a^p+b^p$ for $a,b\ge0$ gives
+$\|M_0f\|_p^p=\|f+g\|_p^p\ge\|f\|_p^p+\|g\|_p^p$. $\square$
+
+\medskip\noindent\textbf{Changes for other bodies and for $n\le2$.} By linear invariance we may assume that the covariance matrix $|K|^{-1}\int_Kxx^{\mathsf T}dx$ is the identity matrix $I$. In Step~1 let $B=z+\rho K$, and replace $G_t$ by the uniform density $\psi$ of $rK$ with $r=\delta^{1/n}\rho$; then
+$\psi*h\le M_0h$ and $|E|=|rK|$. We need, for the convolution powers of $\varphi=|K|^{-1}\mathbf 1_K$,
+\[
+\varphi^{*j}\le C\,j^{-n/2}\ \text{ on }\R^n,\qquad\varphi^{*j}(x)\ge c\,j^{-n/2}\ \text{ for }|x|\le c\sqrt j,\qquad K\subset\{|x|\le C\},
+\]
+with constants that depend only on $n$. The probability density $h=\varphi^{*j}$ is even, its covariance matrix is $jI$, and it is log-concave by the Brunn--Minkowski inequality. Hence $h\le h(0)$, and $L=\{h\ge h(0)/e\}$ is a symmetric convex body. Let
+$\|\cdot\|_L$ be the norm with unit ball $L$. By log-concavity $h(x)\le h(0)e^{1-\|x\|_L}$, and clearly $h(0)|L|\le e$. So, if $|\langle x,\theta\rangle|\le w$ on $L$ for a unit vector $\theta$, then $j=\int\langle x,\theta\rangle^2h(x)\,dx\le Cw^2$. Hence $L$
+contains the ball $\{|x|<c\sqrt j\}$, and therefore $h(0)\le Cj^{-n/2}$; and $h(0)\ge c\,j^{-n/2}$ by Chebyshev's inequality. This gives the first two bounds. The third one follows from the case $j=1$: $K$ contains a ball of radius $c$, and $|K|\le C$. For $n\ge3$ Step~1 is now
+proved as before, with $m$ of order $\delta^{-2/n}$ and with a constant $C$ in place of the bound $2$ for $S_J$. For $n\le2$ the series $\sum j^{-n/2}$ diverges. Here $S_J\le1+C\sum_{j\le J}j^{-n/2}$ everywhere and $S_J\ge c\sum_{m\le j\le J}j^{-n/2}$ on $B$, so for a large $J=J(n,\delta)$ we get $M_0^J\mathbf 1_E\ge c$ a.e.\ on $B$. Steps~2--4
+do not change, except that for $n\le2$ the exponent $\frac{n-2}n$ is replaced by $0$; the covering argument and the bound of $M_0$ on $L^p$ hold for every norm on $\R^n$ with constants that depend only on $n$ and $p$. $\square$
+
+\medskip\noindent\textbf{Failure for balls, $n\ge3$, $p\ge\frac n{n-2}$.} The function $u(x)=\min(|x|^{2-n},1)$ is superharmonic, so $M_0u=u$; if $p>\frac n{n-2}$, then $u\in L^p(\R^n)$, and both inequalities fail for $f=u$ \cite[Remark~1]{IJN13}. Let $p=\frac n{n-2}$ and $f_R=u\,\mathbf 1_{B(0,R)}$, $R\ge2$. Since $M_0f_R\le u$,
+we have $M_0f_R=f_R$ a.e.\ in $B(0,R)$; moreover $M_0f_R(x)\le CR^2|x|^{-n}$ for $|x|\ge2R$. Therefore
+\[
+\|M_0f_R-f_R\|_p^p\le\int_{R\le|x|\le2R}\frac{dx}{|x|^n}+CR^{2p}\int_{|x|\ge2R}\frac{dx}{|x|^{np}}\le C,\qquad\|f_R\|_p^p\ge c\log R ,
+\]
+because $2p+n-np=0$. For $R\to\infty$ we see that both inequalities fail for every $C$. $\square$
+
+\subsection*{Other convex bodies: two critical exponents}
+Let $n\ge3$. For a centrally symmetric convex body $K\subset\R^n$ let $p_0(K)$ be the supremum of all $p\in(1,\infty)$ for which Lerner's inequality holds for $M_0$ in $L^p(\R^n)$, and let $q_0(K)$ be the infimum of all $p\in(1,\infty)$ for which $M_0$ has a
+non-zero fixed point in $L^p(\R^n)$, that is, a function $0\le f\in L^p(\R^n)$, $f\ne0$, with $M_0f=f$ a.e.\ ($q_0(K)=\infty$ if there is no such $p$). These exponents were introduced by Zbarsky \cite[Section~1]{Zb}, and they do not change if $K$ is replaced by a linear image. For
+ellipsoids both are equal to $\frac n{n-2}$. Zbarsky \cite[Theorem~3]{Zb} proved that $q_0(K)\ge\frac n{n-2}$ for all $K$, with strict inequality for generic $K$, for example for the cube and the cross-polytope.
+
+\begin{theorem*}
+Let $n\ge3$.
+\begin{itemize}
+\item[(a)] For every centrally symmetric convex body $K\subset\R^n$ Lerner's inequality holds if and only if $1<p<p_0(K)$, and
+\[
+1+\tfrac2n\,q_0(K)\ \le\ p_0(K)\ \le\ q_0(K).
+\]
+In particular $p_0(K)>\frac n{n-2}$ if and only if $q_0(K)>\frac n{n-2}$.
+\item[(b)] Let $K_1\subset\R^d$ and $K_2\subset\R^m$ be centrally symmetric convex bodies, $d,m\ge1$, and $1<p<\infty$. If Lerner's inequality fails for $K_1$ and $p$, then it fails for $K_1\times K_2\subset\R^{d+m}$ and $p$.
+\item[(c)] Let $n\ge20000$ and $K=B^{n-1}\times[-1,1]\subset\R^n$, where $B^{n-1}$ is the Euclidean unit ball of $\R^{n-1}$. Then
+\[
+p_0(K)\ \le\ \frac{n-1}{n-3}\ <\ q_0(K).
+\]
+\end{itemize}
+\end{theorem*}
+
+\noindent By (a), for the cube and the cross-polytope the inequality holds in a range that is strictly larger than $(1,\frac n{n-2})$. By (c), for the cylinder and $\frac{n-1}{n-3}\le p<q_0(K)$ there is no non-zero fixed point in $L^p(\R^n)$, but Lerner's
+inequality fails; for balls this happens for one exponent only, $p=\frac n{n-2}$. The number $20000$ is not optimized; according to numerical evidence $n\ge13$ is enough in (c).
+
+\medskip\noindent\textbf{Main ideas of the proof.} (a) A fixed point $f\ne0$ in $L^p$ contradicts the inequality for $p$, and Jensen's inequality, applied to powers of $f$, shows that the inequality for $p$ implies the inequality for all smaller exponents. So $p_0(K)\le q_0(K)$. The set of all
+exponents for which the inequality holds is open: for $p$ in this set $\inf_E\|M_0^N\mathbf 1_E\|_p^p/|E|$ grows exponentially with $N$; values of $M_0^N\mathbf 1_E$ below $e^{-CN}$ do not matter for this, so the growth persists for slightly larger $p$, and it implies the inequality. The limit
+$v=\lim_NM_0^N\mathbf 1_K$ is a fixed point, and every non-zero fixed point is at least $cv$ for some $c>0$ (Zbarsky \cite[Section~2]{Zb}). Its minimum over $RK$ is supermultiplicative in $R$, so it is $R^{-\alpha+o(1)}$ with some $\alpha=\alpha(K)\in[0,n-2]$. A Harnack inequality, $v(x)\le C\min_{2\|x\|_KK}v$ for
+$\|x\|_K\ge2$, shows that $v(x)=|x|^{-\alpha+o(1)}$ in all directions, and hence $q_0(K)=\frac n\alpha$. It has to be proved by the methods of Krylov and Safonov for equations with measurable coefficients, because there is no control of the radius $r$ for which the average of $v$ over $x+rK$ is close to $v(x)$. The lower
+bound for $p_0(K)$ follows as in Steps~2--4 above from an improved Step~1: for every $\gamma>\frac\alpha{\alpha+2}$ one has $M_0^J\mathbf 1_E\ge c\,\delta^\gamma$ a.e.\ on $B$ if $E$ has density at least $\delta$ in $B$. If $E$ is spread out in $B$, this follows from a random walk with a suitable step; otherwise a
+large part of $E$ lies in a small copy of $K$, and one uses that $v$ does not decay faster than $|x|^{-\alpha-\varepsilon}$. This gives the inequality for all $p<1+\frac2\alpha=1+\frac2nq_0(K)$.
+
+(b) Let $\|M_0f\|_p\le(1+\varepsilon)\|f\|_p$ for the body $K_1$, and let $f_T(y,t)=f(y)\mathbf 1_{TK_2}(t)$. Averages of $f_T$ over translates of $r(K_1\times K_2)$ factor. If $\|t\|_{K_2}\le T$, then $M_0f_T(y,t)\le M_0f(y)$. If $\|t\|_{K_2}=(1+\sigma)T$ with $\sigma>0$, then only the radii $r\ge\sigma T$ contribute, and by
+dominated convergence the part $\|t\|_{K_2}>T$ contributes only $o(T^m)$ to $\|M_0f_T\|_p^p$ as $T\to\infty$, while $\|f_T\|_p^p=|K_2|\,T^m\|f\|_p^p$.
+
+(c) The first inequality follows from (b) with $K_1=B^{n-1}$, because the inequality fails for this ball and all $p\ge\frac{n-1}{n-3}$. For the second one we replace $K$ by its isotropic linear image. Then $v$ is superharmonic and $v\ge c|x|^{2-n}$. At all points $x$ with
+$1.1\le\sqrt{n-2}\,|x_n|/|x|\le1.5$ one of the averages of $|\cdot|^{2-n}$ over the sets $x+rK$ is at least $1.2\,|x|^{2-n}$. The maximum principle carries this gain to all directions: with $\Gamma=20n\sqrt{n-1}$ the minimum of (a mollification of) $v$ over the sphere $|x|=\Gamma R$ is at
+least $1.01\,\Gamma^{2-n}$ times the minimum over $|x|=R$. So $v$ is at least $c|x|^{-\beta}$ with $\beta=n-2-\frac{\log1.01}{\log\Gamma}$, and $q_0(K)\ge\frac n\beta$. The second inequality needs only $\beta<n-2-\frac2{n-1}$, and this holds for $n\ge20000$.
+
+\subsection*{Credit, novelty, open questions}
+\noindent\textbf{Credit and novelty.} The cases $n=1$ \cite{PL,Zb}, $n=2$ \cite{Zb}, and $n\ge3$ with $p$ close to $1$ \cite{IZ,Zb}, and the failure for $p>\frac n{n-2}$ \cite{IJN13,Ko}, were known. New as far as we can tell: the first theorem for $n\ge3$ in the whole range $1<p<\frac n{n-2}$ (only
+exponents close to $1$ were known), and the second theorem. For $n=2$ Zbarsky's constant depends on $K$. He writes \cite[Remark~2]{Zb} that a constant independent of $K$ ``seems likely'', ``but it is not clear how to show this''. The first theorem gives such a constant, but it also follows from his
+theorem by compactness: if $K_0\subset K\subset(1+\eta)K_0$, then the operators $M_0$ of $K_0$ and of $K$ differ by factors between $(1+\eta)^{-n}$ and $(1+\eta)^n$, so the best constant in Lerner's inequality is a continuous function of $K$; it does not change under linear maps, and modulo linear maps the
+centrally symmetric convex bodies in $\R^2$ form a compact space. (For $n=1$ there is only one body up to scaling.) The failure at $p=\frac n{n-2}$ is an earlier remark of this project, also new as far as we can tell; it follows from the failure for all larger $p$, too, because the set of exponents in (a) is open.
+Step~4 is taken from \cite{IZ,Zb}, and level sets and sets with a prescribed average are used in \cite{IJN17,Zb}. For balls the iterates of $M_0$ increase to the least superharmonic majorant (Kinnunen and Martio \cite[Theorem~2.5]{KM}, who attribute a version for continuous functions in the plane to Koosis
+\cite{Koo}; for $n\le2$ the limit is the constant $\|f\|_\infty$, see also Wang and Yan \cite{WY}); Steps~1 and~2 are a quantitative version of this for indicator functions, with a number of iterates that does not depend on the set.
+
+\medskip\noindent\textbf{What remains open.} For $n\ge3$ we do not know $p_0(K)$ for any $K$ with $q_0(K)>\frac n{n-2}$, for example for the cube, and we do not know whether $p_0(K)=q_0(K)$ for the cube or for all $K\subset\R^3$. Zbarsky \cite[Question~4]{Zb} asks whether $q_0(K)=\frac n{n-2}$ only for ellipsoids;
+by (a) this is the same as the question whether $p_0(K)=\frac n{n-2}$ only for ellipsoids.
+
+\smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
+
+{\raggedright\smallskip\noindent Two independent complete proofs of the second theorem are written down in the files \texttt{constructor\_A2.md} and \texttt{blind\_reconstruction\_A2.md} of the folder \texttt{targets/centered-lerner-inequality}. Audit records: \texttt{AUDIT.md} in the same folder; for the exponent $p=\frac n{n-2}$ also \texttt{targets/mini-observations/AUDIT.md}. Paper (only this exponent): Curated by Paata Ivanisvili, \emph{Four remarks on questions of F.~Nazarov and
+coauthors}, Proposition~3.1 (\texttt{paper/mini-observations/main.pdf}, version~2.2, 10~pp.; paper final, passed two independent paper audits). Paper (with weaker forms of parts~(a)
+and~(c) of the second theorem): Curated by Paata Ivanisvili, \emph{Lerner's inequality for the centered maximal function} (\texttt{paper/centered-lerner-inequality/main.pdf}, 13~pp.; paper final, passed two independent paper audits).\par}
 
 \begin{thebibliography}{99}
-\bibitem{IJN13} Paata Ivanisvili, B.~Jaye and F.~Nazarov, \emph{Lerner's inequality in arbitrary dimension}, poster, Michigan State University and Kent State University, 2013.
+\bibitem{IJN13} Paata Ivanisvili, B.~Jaye and F.~Nazarov, \emph{Lerner's inequality in arbitrary dimension}, undated poster (PDF dated April 2015), Michigan State University and Kent State University; archived copy of 11 August 2015: \url{http://web.archive.org/web/20150811005626/http://users.math.msu.edu/users/ivanisvi/PaataPoster.pdf}.
 \bibitem{IJN17} Paata Ivanisvili, B.~Jaye and F.~Nazarov, \emph{Lower bounds for uncentered maximal functions in any dimension}, Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2017}, no.~8, 2464--2479; DOI 10.1093/imrn/rnw106; arXiv:1602.05895.
+\bibitem{Le10} A.~K.~Lerner, \emph{Some remarks on the Fefferman--Stein inequality}, J. Anal.\ Math.\ \textbf{112} (2010), 329--349.
+\bibitem{Le26} A.~K.~Lerner, \emph{On an improved restricted reverse weak-type bound for the maximal operator}, Bull.\ Lond.\ Math.\ Soc.\ \textbf{58} (2026), no.~6, e70419; arXiv:2601.19272.
+\bibitem{MNS} A.~D.~Melas, E.~N.~Nikolidakis and Th.~Stavropoulos, \emph{Sharp local lower $L^p$-bounds for dyadic-like maximal operators}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{141} (2013), no.~9, 3171--3181.
+\bibitem{PD} W.-Y.~Pan and X.-H.~Dong, \emph{Lower bounds for uncentered maximal functions on metric measure space}, preprint, 2022, arXiv:2210.00526.
+\bibitem{Fi} A.~Fiorenza, \emph{A note on the spherical maximal function}, Rend.\ Accad.\ Sci.\ Fis.\ Mat.\ Napoli (4) \textbf{54} (1987), 77--83 (cited after \cite{KM}).
 \bibitem{Ko} S.~Korry, \emph{Fixed points of the Hardy--Littlewood maximal operator}, Collect.\ Math.\ \textbf{52} (2001), no.~3, 289--294.
+\bibitem{MS} J.~Mart\'in and J.~Soria, \emph{Characterization of rearrangement invariant spaces with fixed points for the Hardy--Littlewood maximal operator}, Ann.\ Acad.\ Sci.\ Fenn.\ Math.\ \textbf{31} (2006), no.~1, 39--46; arXiv:math/0409017.
+\bibitem{KM} J.~Kinnunen and O.~Martio, \emph{Maximal operator and superharmonicity}, in: Function Spaces, Differential Operators and Nonlinear Analysis (Pudasj\"arvi, 1999), Acad.\ Sci.\ Czech Repub., Prague, 2000, pp.~157--169.
+\bibitem{Koo} P.~Koosis, \emph{La plus petite majorante surharmonique et son rapport avec l'existence des fonctions enti\`eres de type exponentiel jouant le r\^ole de multiplicateurs}, Ann.\ Inst.\ Fourier (Grenoble) \textbf{33} (1983), no.~1, 67--107.
+\bibitem{WY} Z.~Wang and D.~Yan, \emph{Iterated Hardy--Littlewood maximal function}, J. Univ.\ Chinese Acad.\ Sci.\ \textbf{35} (2018), no.~4, 433--437; DOI 10.7523/j.issn.2095-6134.2018.04.001.
 \bibitem{IZ} Paata Ivanisvili and S.~Zbarsky, \emph{Centered Hardy--Littlewood maximal operator on the real line: lower bounds}, C. R. Math.\ Acad.\ Sci.\ Paris \textbf{357} (2019), no.~4, 339--344; DOI 10.1016/j.crma.2019.03.003; arXiv:1807.04399.
 \bibitem{PL} F.~J. P\'erez L\'azaro, \emph{Lower bounds for the centered Hardy--Littlewood maximal operator on the real line}, J. Math.\ Anal.\ Appl.\ \textbf{486} (2020), 123928; DOI 10.1016/j.jmaa.2020.123928; arXiv:1908.08425.
 \bibitem{Zb} S.~Zbarsky, \emph{Lower bounds and fixed points for the centered Hardy--Littlewood maximal operator}, J. Geom.\ Anal.\ \textbf{31} (2021), 817--824; DOI 10.1007/s12220-019-00301-4; arXiv:1908.08487.

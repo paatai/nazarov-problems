@@ -1,0 +1,45 @@
+--- a/main.tex
++++ b/main.tex
+@@ -123,13 +123,13 @@
+ \end{remark}
+ 
+ \subsection{What was known}\label{ss:known}
+-\emph{Single letters.} For $k=1$ the bound in (c) contains the superfluous factor $(\log n)^{-2/3}$; the bounds in \cite{NP17,DOS19} are stronger and sharp. They are proved with polynomials that have coefficients $-1,0,1$ and are small on an arc of the unit circle.
++\emph{Single letters.} For $k=1$ the bound in (c) contains the superfluous factor $(\log n)^{-2/3}$; the bounds in \cite{NP17,DOS19} are stronger and sharp. They are proved with polynomials that have coefficients $-1,0,1$ and are small in a neighbourhood of the point $1$.
+ 
+ \emph{Consecutive letters.} For fixed $k\ge2$ and consecutive letters the bound of \cite{CDLS24} is stronger than Theorem~\ref{thm:main}. Cheng, Grigorescu, Li, Sudan and Zhu \cite[Theorem~2]{CGLSZ} proved a similar bound for algorithms that are based on smoothed counts of the subwords of at most $n^{1/5}$ consecutive letters of $x$. For $k$ letters at arbitrary places it was known that the tolerance must be at most $C_qkn^{-1/2}$, because a change of the letter in the middle of a word changes the expectations at most by this amount \cite[Claim~24]{CDLS24}.
+ 
+ \emph{Unrestricted estimators.} By Hoeffding's inequality, $C_k\tau^{-2}\log n$ traces are enough to answer all statistical queries of a fixed size $k$ with tolerance $\tau$, with probability close to one. So the lower bound in \eqref{eq:Tn} implies that the tolerance must be below $n^{-c\log\log n}$ for fixed $k$. For $k=2$ this already contains the statement quoted above. Theorem~\ref{thm:main} gives a much smaller tolerance, and its proof does not use \cite{QLB}.
+ 
+-\emph{The upper bound in \eqref{eq:Tn}.} In \cite{UQT} the additional factor has the form $(1+\log\mathsf X)^6$, and it enters only in (4.23). The preceding bounds for $(1+R)E_h$ and $(1+R)4^hA_0$ contain $Y^{t+\alpha-1}$ and $Y^{1+\alpha}$, where $t=\log_27.98$ and $\alpha=0.001$. These exponents are smaller than $2$, and this absorbs the factors $1+\log Y$ there. So in \cite[Theorem~2.2]{UQT} one can replace $B(n,p)$ by $p^{-1}(\log n)\mathsf X(n,p)^2\le C_q(\log n)^3$. This theorem, with the evaluation at a second word as moment functional, separates any two words by the mean of a product of letters of the trace, with an accuracy $\exp(-C_q(\log n)^3)$, and \eqref{eq:Tn} follows. See also \cite[Section~2]{N203}.
++\emph{The upper bound in \eqref{eq:Tn}.} We use the notation of \cite{UQT}. The additional factor has there the form $(1+\log\mathsf X)^6$, and it enters only in (4.23). The preceding bounds for $(1+R)E_h$ and $(1+R)4^hA_0$ contain $Y^{t+\alpha-1}$ and $Y^{1+\alpha}$, where $\mathsf X\le Y\le2\mathsf X$, $t=\log_27.98$ and $\alpha=0.001$. These exponents are smaller than $2$, and this absorbs the factors $1+\log Y$ there. So in \cite[Theorem~2.2]{UQT} one can replace $B(n,p)$ by $p^{-1}(\log n)\mathsf X(n,p)^2\le C_q(\log n)^3$. This theorem, with the evaluation at a second word as moment functional, separates any two words by the mean of a product of letters of the trace, with an accuracy $\exp(-C_q(\log n)^3)$, and \eqref{eq:Tn} follows. See also \cite[Section~2]{N203}.
+ 
+ \emph{The method.} Our words are modelled on \cite{QLB}: there, too, sign patterns with vanishing moments are used on $b$ nested scales, and only products of at least $2^b$ factors see the difference between the two words; there the factors are likelihood ratios of shorter words. In \cite{QLB} special parts of the words produce the random shifts that are needed. Here the deletions themselves produce them. Theorem~\ref{thm:main} for $k\ge2$ and its corollaries are new as far as we know.
+ 
+@@ -211,7 +211,7 @@
+ \[
+ \sum_{i=0}^r\binom ri\|\Delta_S^i\nu_{m_2}\|_1\,\|\Delta_S^{r-i}\nu_{m_1}\|_1,
+ \]
+-where only the term $i=0$ occurs if $i_+=k$. By Lemma~\ref{lem:nu} each product is at most $(C_qS\sqrt{r/m_0})^r$.
++where only the term $i=0$ occurs if $i_+=k$. For the exponent $0$ the norm is $1$. So by Lemma~\ref{lem:nu} each product is at most $(C_qS\sqrt{r/m_0})^r$.
+ \end{proof}
+ 
+ \subsection{Sign patterns with vanishing moments}
+@@ -359,7 +359,7 @@
+ \[
+ \sum_{\bbb\in\Lambda}\varphi(\bbb)\sum_{c=0}^{L-1}\sigma_c\,\mu(\bbb+cS\one_J).
+ \]
+-By Lemma~\ref{lem:sigma}(b) with $H(c)=\mu(\bbb+cS\one_J)$ the inner sum is equal to $\sum_{l=0}^{L-1-r}\beta_l\,(D_J^r\mu)(\bbb+lS\one_J)$, where $|\beta_l|\le\binom Lr$. We sum over all $\bbb\in\Z^k$ and apply Lemma~\ref{lem:group}. Its hypotheses hold by \eqref{eq:isolated}, since $0\notin J$ and $r<L\le m_0$. So the contribution of the vectors that are not exceptional is at most
++By Lemma~\ref{lem:sigma}(b) with $H(c)=\mu(\bbb+cS\one_J)$ the inner sum is equal to $\sum_{l=0}^{L-1-r}\beta_l\,(D_J^r\mu)(\bbb+lS\one_J)$, where $|\beta_l|\le\binom Lr$. If $\Lambda$ is empty, there is nothing to prove; otherwise $0\notin J$ by (iii). We sum over all $\bbb\in\Z^k$ and apply Lemma~\ref{lem:group}. Its hypotheses hold by \eqref{eq:isolated} and $r<L\le m_0$. So the contribution of the vectors that are not exceptional is at most
+ \[
+ 2L\binom Lr\Bigl(2C_qS\sqrt{r/m_0}\Bigr)^r=2L\binom Lr\Bigl(\frac{40C_q^2kr}{pK}\Bigr)^{r/2}.
+ \]
+@@ -440,7 +440,7 @@
+ \end{equation}
+ where $\mu$ is the function \eqref{eq:mu} for the $h+1$ places $s_1<\dots<s_h<s_{h+1}=m+1$. The same is true for $y$.
+ 
+-\emph{The main estimate with one fixed place.} We claim that Lemma~\ref{lem:few}, for these $h+1$ places, remains true if all sums are restricted to the vectors $\ba$ with $a_{h+1}=n$, provided that $U\subset\{0,\dots,n-1\}$. The proof is the same. All sets that occur in the induction lie in $U$. In part (iii) of Section~\ref{ss:move} the places $a_i$, $i\in J$, lie in $U$. So $h+1\notin J$, and the motion does not change $a_{h+1}$. In parts (ii) and (iv) the sums over the restricted set are at most the sums over all vectors. The number $h+1$ of places is at most $k+1$, and by Section~\ref{sec:proof} the hypothesis $pK\ge10(k+1)L$ and the bound $\eta\le(L+1)e^{-r}$ hold also with $k+1$ in place of $k$.
++\emph{The main estimate with one fixed place.} We claim that Lemma~\ref{lem:few}, for these $h+1$ places, remains true if all sums are restricted to the vectors $\ba$ with $a_{h+1}=n$, provided that $U\subset\{0,\dots,n-1\}$. The proof is the same. All sets that occur in the induction lie in $U$. In part (iii) of Section~\ref{ss:move} the places $a_i$, $i\in J$, lie in $U$. So $h+1\notin J$, and the motion does not change $a_{h+1}$. In parts (ii) and (iv) the sums over the restricted set are at most the sums over all vectors. The number $h+1$ of places is at most $k+1$, and by Section~\ref{sec:proof} the hypothesis $pK\ge10(k+1)L$ and the bound $\eta\le(L+1)e^{-r}$ hold also with $k+1$ in place of $k$. The hypothesis $k<2^b$ of Proposition~\ref{prop:main} is not used in the proof of Lemma~\ref{lem:few}, so it does not matter that $h+1$ may be equal to $2^b$.
+ 
+ We apply this to $U=\{0,\dots,S_b-1\}$. For all $\ba$ with $a_{h+1}=n$ we have $|I_U(\ba)|\le h<2^b$. So the difference of the sums in \eqref{eq:extra} for $x$ and for $y$ is at most $2(k+1)^2(2L^2)^b(L+1)e^{-r}$. We sum over the at most $2^k$ functions and over $0\le m\le n$, and get
+ \[

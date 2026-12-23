@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+N210, second attack, PART 4 (file constructor_A_part4.md; statements in blind_statements_A4.md; hints of level 2 in blind_hints_A4.md). Complete and re-read once as a hostile referee: 12:28 PT, 22 December 2026. Not yet audited.
+Claim I: d = 2, finite law with P(max) = p_c^site(Z^2): P(N_n <= 2^{delta n}) <= e^{-delta n} for all large n (N_n = number of maximal self-avoiding paths with n sites).
+Claim J: with parts 1 and 3: the conjecture of Duminil-Copin, Kesten, Nazarov, Peres and Sidoravicius for non-directed paths holds in the plane for EVERY law with finite support.
+Claim K: Lemma 4.1 (exact surgery) and Lemma 5.1 (entrances at a touching site), deterministic.
+Method: replace a short segment of the path by a longer corridor without contact to the rest of the path, with one symmetric room; competitors use it completely or not at all; multi-valued map in boxes, constant independent of the box size; free space exists because sites on long open paths have density 0 at p_c.
+Not covered: d >= 3.
+md5 of constructor_A_part4.md: 87353f72cd738fde4072f773f58c72aa
+md5 of blind_statements_A4.md: ae934ca3aadabe81c3573c6e60f6fbd4
+md5 of blind_hints_A4.md: 476023cf7d2bbb17b2a95891cd0467e9

@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+
+N078, t comparable to r (critical scale of smooth linear statistics of zeros of the Gaussian entire function).
+Claims: for every kappa > 0, lim r^{-2} log P{r nbar(r,h) > kappa r} = -sup_{0 <= theta < 4/A_+} (theta kappa - int p(theta Delta h/(2 pi)) dA), A_+ = max(-Delta h), and similarly for the other sign; p(s) = lim L^{-2} log E exp(s int_{[0,L]^2} (U - E U) dA) exists, finite for s > -2/pi, infinite for s < -2/pi.
+The rate is linear with slope 4/A_+ beyond kappa_c in (0,oo]; it is the minimum of a spread cost plus (4/A_+) times the part carried by one well (Theorem 3).
+Time: Tue Dec 22 01:34:30 AM PST 2026
+md5 constructor_A.md: 91471e32b6acddfadcff3301fc7eecf7
+md5 blind_statements_A.md: e32d750f1f4e257ad8708544da53fba8
+Level 2 hints: blind_hints_A.md

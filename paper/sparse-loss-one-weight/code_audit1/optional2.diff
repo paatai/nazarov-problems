@@ -1,0 +1,143 @@
+--- a/main.tex
++++ b/main.tex
+@@ -77,7 +77,7 @@
+ \begin{quote}
+ We do not know the analogue of Theorem~6 for $p\ne2$.
+ \end{quote}
+-In this paper we answer the second question, and the first one for homogeneous singular integrals with smooth kernels, with a small exception described after Corollary~\ref{c:main}. We consider finite families of such operators, because in this generality the answer has a simple form: the loss takes one of two values, and it is the Hardy space $H^1(\R^n)$ that decides between them.
++In this paper we answer the second question, and the first one for homogeneous singular integrals with smooth kernels, with a small exception described after Corollary~\ref{c:main}. We consider finite families of such operators, because in this generality the answer has a simple form: if the kernels have no common zero, then the loss takes one of two values, and it is the Hardy space $H^1(\R^n)$ that decides between them.
+ 
+ \subsection{Definitions}\label{ss:def}
+ Cubes are half-open and have sides parallel to the axes; $\ell_Q$ is the side of $Q$, and $tQ$ is the concentric cube of side $t\ell_Q$. Dyadic lattices are understood as in \cite[Definition~2.1]{LN}. Let $\Lambda\ge1$. A family $\cS$ of cubes of a dyadic lattice $\cD$ is \emph{$\Lambda$-Carleson} if
+@@ -158,7 +158,7 @@
+ \end{enumerate}
+ \end{corollary}
+ 
+-The first sentence of (b) and statement (d) are due to Janson \cite[Corollary~4 and the remark after it]{Jan77}; he considers real multipliers in place of real kernels, and the argument is the same. For $p=2$ the loss is $[w]_{A_2}^{1/2}$ for one Riesz transform in dimension $n\ge2$, and $[w]_{A_2}^{1/4}$ for $H$ and for all Riesz transforms together. By (a) and (b) the best exponent of $[w]_{A_p}$ is known for every single operator with \ND, unless $n=2$ and the kernel is complex. For such kernels both cases of the dichotomy occur. The operator $R_1+iR_2$ satisfies \tEE{} and \tJ, so Theorem~\ref{t:up}(c) applies to it. The Beurling--Ahlfors transform, with the kernel $-\frac1{\pi z^2}$, satisfies \tEE, but its kernel is even and \tJ{} fails. If \ND{} and \tJ{} hold but \tEE{} does not, as for $\Omega(u)=u_1^2(u_1+iu_2)$, then we do not know the best exponent; see Sections~\ref{s:char} and~\ref{s:open}.
++The first sentence of (b) and statement (d) are due to Janson \cite[Corollary~4 and the remark after it]{Jan77}; he considers real multipliers in place of real kernels, and the argument is the same. For $p=2$ the loss is $[w]_{A_2}^{1/2}$ for one Riesz transform in dimension $n\ge2$, and $[w]_{A_2}^{1/4}$ for $H$ and for all Riesz transforms together. By (a) and (b) the best exponent of $[w]_{A_p}$ is known for every single operator with \ND, unless $n=2$ and the kernel is complex. For such kernels both cases of the dichotomy occur. The operator $R_1+iR_2$ satisfies \tEE{} and \tJ, so Theorem~\ref{t:up}(c) applies to it. The Beurling--Ahlfors transform, with the kernel $-\frac1{\pi z^2}$, satisfies \tEE, but its kernel is even and \tJ{} fails. If \ND{} and \tJ{} hold but \tEE{} does not, then the best exponent is at least $\mu_p=\max(\frac1{p+1},\frac1{2p-1})$, by Proposition~\ref{p:noE}; here $\lambda_p<\mu_p<\theta_p$. For $\Omega(u)=u_1^2(u_1+iu_2)$ it is equal to $\mu_p$, up to a logarithm (Remark~\ref{r:third}). We do not know whether this is so for all these families; see Section~\ref{s:open}.
+ 
+ The kernel of one Riesz transform vanishes on a hyperplane, so Theorem~\ref{t:up}(b) does not apply to it. The next results concern such operators.
+ 
+@@ -197,7 +197,7 @@
+ 
+ \emph{Related questions of a different kind.} Cen \cite{Cen26} found the exact logarithmic loss between the norms of Calder\'on--Zygmund operators, also of $H$ or of one Riesz transform alone, and certain mixed characteristics of the weight. (This is an unrefereed preprint.)
+ 
+-As far as we know, Theorems~\ref{t:up}, \ref{t:sharp}, \ref{t:char}(b), (c) and~\ref{t:riesz} are new, except for the case \eqref{e:SIL} and for Theorem~\ref{t:up}(b) in the case of one operator. The latter is contained in a theorem of Nieraeth, which we discuss now; our proof is different.
++As far as we know, Theorems~\ref{t:up}, \ref{t:sharp}, \ref{t:char}(b), (c) and~\ref{t:riesz} and Proposition~\ref{p:noE} are new, except for the case \eqref{e:SIL} and for Theorem~\ref{t:up}(b) in the case of one operator. The latter is contained in a theorem of Nieraeth, which we discuss now; our proof is different.
+ 
+ \subsection{On a theorem of Nieraeth}\label{ss:nie}
+ Nieraeth \cite{Nie} studies singular integrals on Banach function spaces $X$ over $\R^d$. We refer to the third version of the preprint (15~September 2025), including its page numbers; we have not seen the text of the journal version. In \cite{Nie} an operator $T$ is called non-degenerate if there is a constant $c>0$ such that for all $\ell>0$ there is $x_\ell\in\R^d$ with $|Tf|\ge c\,\av fQ$ on $(Q+x_\ell)\cup(Q-x_\ell)$ for all cubes $Q$ of side $\ell$ and all $0\le f\in L^1(Q)$. A single operator with \ND{} has this property. Theorem~A of \cite{Nie} says that, on an order-continuous space $X$ with the Fatou property, the boundedness of one non-degenerate linear operator $T$ is equivalent to the uniform boundedness of all sparse operators (and to further conditions). It continues as follows (p.~4):
+@@ -945,7 +945,7 @@
+ 
+ \section{The characteristic against the norm}\label{s:char}
+ 
+-Theorem~\ref{t:char}(a) was proved in Section~\ref{s:ND}. In this section $p=2$, so $\sigma=w^{-1}$.
++Theorem~\ref{t:char}(a) was proved in Section~\ref{s:ND}. In this section $p=2$, so $\sigma=w^{-1}$, except in Section~\ref{ss:noE}.
+ 
+ \subsection{Proof of Theorem~\ref{t:char}(b)}
+ If $n=1$, then \tEE{} holds; so $n\ge2$. Rotations change the $A_2$ characteristic at most by a factor $C_n$. So we may assume that $u=e_n$. We write $x=(x',x_n)$ with $x'\in\R^{n-1}$. Let
+@@ -1024,6 +1024,80 @@
+ and the norm of $\one_{D_i}T\one_{D_k}$ is at most $C(r_i/r_k)^{1/2}$. For fixed $i$ the sums of these numbers over $k$ are at most $C\delta^{-1/2}$, and so are the sums over $i$ for fixed $k$. By Schur's test for matrices $\|T\|_{L^2(v)}\le C\delta^{-1/2}$.
+ \end{remark}
+ 
++\subsection{Sparse operators for families without \tEE}\label{ss:noE}
++In this subsection $1<p<\infty$ is arbitrary again. Let
++\[
++\mu_p=\max\Bigl(\frac1{p+1},\frac1{2p-1}\Bigr).
++\]
++So $\lambda_p<\mu_p<\theta_p$, and $\mu_2=\frac13$. The following proposition shows that both inequalities in Theorem~\ref{t:up}(c) are false for every family without \tEE.
++
++\begin{proposition}\label{p:noE}
++Let $\cT$ be a family of singular integrals that does not satisfy \tEE, and let $1<p<\infty$. There are $c=c(n,p,\cT)>0$, weights $w_i\in A_p$ with $[w_i]_{A_p}\to\infty$, and $\frac43$-Carleson families $\cS_i$ such that
++\[
++\|\cA_{\cS_i}\|_{L^p(w_i)}\ge c\,[w_i]_{A_p}^{\mu_p}\,\nT{w_i}\qquad\text{and}\qquad\|\cA_{\cS_i}\|_{L^p(w_i)}\ge c\,\nT{w_i}^2 .
++\]
++\end{proposition}
++
++\begin{proof}
++For $n=1$ every family satisfies \tEE; so $n\ge2$. Let $u$ be a unit vector with $\Omega_j(u)=0$ for all $j$. First let $p=q\le2$. Let $N\ge2$ be an integer, $\eps=\frac1N$ and $\delta=N^{-q}\le\frac12$. The constants $C$, $c$ do not depend on $N$. For $k\in\Z$ let $z_k=2^ku$ and
++\[
++A_k=\{2^{k-1/2}\le|x|<2^{k+1/2}\},\qquad B_k=\{|x-z_k|<2^{k-3}\}\subset A_k .
++\]
++Let $\omega(y)=\min(1,\delta+|y|)$ for $y\in\R^n$, and let
++\[
++w(x)=|x|^{(n-\eps)(q-1)}\,\omega\bigl(2^{3-k}(x-z_k)\bigr)^{-n-1}\quad(x\in A_k,\ k\in\Z),\qquad\sigma=w^{1-q'} .
++\]
++So $w$ is a power weight outside the balls $B_k$, and $w(2x)=2^{(n-\eps)(q-1)}w(x)$. We have
++\begin{equation}\label{e:bump}
++c\,\delta^{-1}\le\int_{|y|<1}\omega(y)^{-n-1}\,dy\le C\,\delta^{-1},\qquad\int_{|y|<1}|y|^q\,\omega(y)^{-n-1}\,dy\le C .
++\end{equation}
++Since $(n-\eps)(q-1)+n=q(n-\frac\eps{q'})$ and $\sigma(x)\le|x|^{-n+\eps}$, this gives
++\begin{equation}\label{e:bumpmass}
++w(A_k)\le C\,2^{kq(n-\eps/q')}\,\delta^{-1},\qquad w(A_k\setminus B_k)\le C\,2^{kq(n-\eps/q')},\qquad\sigma(A_k)\le C\,2^{k\eps} .
++\end{equation}
++
++\emph{Step 1: $[w]_{A_q}\le CN^{2q-1}$.} Let $Q$ be a cube of side $\ell$. If $|x|\le100\sqrt n\,\ell$ for some $x\in Q$, then $|x|\le101\sqrt n\,\ell$ on $Q$. We sum \eqref{e:bumpmass} over all $k$ with $2^k\le C\ell$ and get
++\[
++\av wQ\av\sigma Q^{q-1}\le C\,\ell^{-n+q(n-\eps/q')}\,\delta^{-1}\,\Bigl(\ell^{-n}\,\frac{\ell^\eps}\eps\Bigr)^{q-1}=C\,\delta^{-1}\eps^{1-q}=CN^{2q-1} .
++\]
++Otherwise $|x|$ is comparable to a constant on $Q$, and $Q$ meets at most one of the balls $B_k$. If it meets none of them, then $w$ is comparable to a constant on $Q$. Let $Q$ meet $B_k$, let $Q'=2^{3-k}(Q-z_k)$, and let $s=2^{3-k}\ell$ be the side of $Q'$; so $s<1$. Then $\av wQ\av\sigma Q^{q-1}$ is comparable to $\av{\omega^{-n-1}}{Q'}\,\av{\omega^{(n+1)(q'-1)}}{Q'}^{q-1}$. If $s\le\delta$ or $\dist(0,Q')\ge s$, then $\omega$ is comparable to a constant on $Q'$. Otherwise $\omega\le Cs$ on $Q'$, and by \eqref{e:bump} the product is at most $Cs^{-n}\delta^{-1}s^{n+1}\le C\delta^{-1}=CN^q$.
++
++\emph{Step 2: a sparse operator.} Let $Q_0$ be the product of $n$ intervals, where the $i$-th one is $[0,2)$ if the $i$-th coordinate of $u$ is nonnegative, and $[-2,0)$ otherwise. Let $Q_k=2^kQ_0$ for $k\le0$. These cubes belong to a dyadic lattice, and $\cS=\{Q_k:k\le0\}$ is $\frac43$-Carleson, since $n\ge2$. If $x\in B_k$ and $x-z_k$ lies in the same open orthant as the interior of $Q_0$, then $x\in Q_k$. So \eqref{e:bump} gives $w(Q_k\cap B_k)\ge c\,2^{kq(n-\eps/q')}\,\delta^{-1}$. Moreover $\sigma(Q_k)\ge c\sum_{j\le k}2^{j\eps}\ge c\,2^{k\eps}/\eps$, since $\sigma(x)=|x|^{-n+\eps}$ on $A_j\setminus B_j$. In particular $\av w{Q_0}\av\sigma{Q_0}^{q-1}\ge c\,\delta^{-1}\eps^{1-q}=cN^{2q-1}$. Let $f=\sigma\one_{Q_0}$. Then $\int f^qw=\sigma(Q_0)\le C/\eps$ by \eqref{e:bumpmass}, and $\cA_\cS f\ge\av\sigma{Q_k}\ge c\,2^{-k(n-\eps)}/\eps$ on $Q_k$. Hence
++\[
++\int(\cA_\cS f)^qw\ge c\sum_{k\le0}2^{-kq(n-\eps)}\,\eps^{-q}\,2^{kq(n-\eps/q')}\,\delta^{-1}=c\,\eps^{-q}\delta^{-1}\sum_{k\le0}2^{k\eps}\ge c\,\eps^{-q-1}\delta^{-1},
++\]
++and $\|\cA_\cS\|_{L^q(w)}\ge c\,(\eps^{-q}\delta^{-1})^{1/q}=cN^2$.
++
++\emph{Step 3: $\|\cT\|_{L^q(w)}\le CN$.} Let $T=T_j$ and $K=K_j$. Since $T$ commutes with dilations and $w(2x)=2^{(n-\eps)(q-1)}w(x)$, the norm $\alpha_m$ of the operator $f\mapsto\one_{A_k}T(f\one_{A_{k-m}})$ on $L^q(w)$ does not depend on $k$. By Minkowski's inequality in $\ell^q$ we have $\|T\|_{L^q(w)}\le\sum_{m\in\Z}\alpha_m$. Let $l=k-m$, and let $f=0$ outside $A_l$ and $\|f\|_{L^q(w)}=1$. By H\"older's inequality $\int|f|\le\sigma(A_l)^{1/q'}\le C\,2^{l\eps/q'}$.
++
++Let $m\le-3$. Then $|x-y|\ge c\,2^l$ for $x\in A_k$ and $y\in A_l$. So $|Tf|\le C\,2^{-ln+l\eps/q'}$ on $A_k$, and \eqref{e:bumpmass} gives
++\[
++\alpha_m\le C\,2^{-l(n-\eps/q')}\,2^{k(n-\eps/q')}\,\delta^{-1/q}\le CN\,2^{-|m|} .
++\]
++
++Let $m\ge3$. Then $|x-y|\ge c\,2^k$ for $x\in A_k$ and $y\in A_l$. So $|Tf|\le C\,2^{-kn+l\eps/q'}$ on $A_k\setminus B_k$. On $B_k$ we use that $\Omega_j$ is smooth and $\Omega_j(u)=0$. For $z\ne0$ we have $\bigl|\frac z{|z|}-u\bigr|\le2\cdot2^{-k}|z-z_k|$, and so $|K(z)|\le C|z|^{-n}\,2^{-k}|z-z_k|$. For $z=x-y$ with $x\in B_k$ and $y\in A_l$ this gives $|K(x-y)|\le C\,2^{-kn}(2^{-k}|x-z_k|+2^{-m})$. By \eqref{e:bump}
++\[
++\int_{B_k}|Tf|^qw\le C\,2^{-knq+lq\eps/q'}\int_{B_k}\bigl(2^{-k}|x-z_k|+2^{-m}\bigr)^qw(x)\,dx\le C\,2^{-mq\eps/q'}\bigl(1+2^{-mq}\delta^{-1}\bigr) .
++\]
++By \eqref{e:bumpmass} the integral over $A_k\setminus B_k$ is at most $C\,2^{-mq\eps/q'}$. So $\alpha_m\le C\,2^{-m\eps/q'}(1+2^{-m}N)$, and the sum over $m\ge3$ is at most $C/\eps+CN\le CN$.
++
++Let $|m|\le2$. We may take $k=0$. Let $\rho(x)=|x-u|$. Then
++\begin{equation}\label{e:bumploc}
++w\le C(\delta+\rho)^{-n-1}\ \text{ on }B_0,\qquad w\ge c(\delta+\rho)^{-n-1}\ \text{ and }\ w\ge c\ \text{ on }A_l .
++\end{equation}
++Since $T$ is bounded on $L^q(\R^n)$ and $w\le C$ on $A_0\setminus B_0$, we have $\int_{A_0\setminus B_0}|Tf|^qw\le C\int|f|^q\,dx\le C$. Let $E_0=\{x\in B_0:\rho(x)\le\delta\}$ and $E_i=\{x\in B_0:2^{i-1}\delta<\rho(x)\le2^i\delta\}$ for $i\ge1$. For each $i$ let $f=f_i'+f_i''$, where $f_i'=f$ on the set $\{\rho\le2^{i+1}\delta\}$ and $f_i'=0$ outside it. By \eqref{e:bumploc}
++\[
++\sum_i\int_{E_i}|Tf_i'|^qw\le C\sum_i(2^i\delta)^{-n-1}\int_{\{\rho\le2^{i+1}\delta\}}|f|^q\,dx\le C\int|f|^q(\delta+\rho)^{-n-1}\,dx\le C .
++\]
++If $x\in E_i$ and $\rho(y)>2^{i+1}\delta$, then $|x-y|\ge\frac12\rho(y)$. By \eqref{e:bumploc} $\sigma\le C\rho^{(n+1)(q'-1)}$ on $A_l\cap\{\rho>2\delta\}$. So H\"older's inequality gives for $x\in E_i$
++\[
++|Tf_i''(x)|\le C\int_{\{\rho>2\delta\}}\rho^{-n}|f|\,dy\le C\Bigl(\int_{A_l\cap\{\rho>2\delta\}}\rho^{-nq'}\sigma\,dy\Bigr)^{1/q'}\le C\Bigl(\int_{A_l}\rho^{q'-1-n}\,dy\Bigr)^{1/q'}\le C .
++\]
++Hence $\sum_i\int_{E_i}|Tf_i''|^qw\le C\,w(B_0)\le C\,\delta^{-1}=CN^q$. This proves $\alpha_m\le CN$ for $|m|\le2$, and Step~3 is complete.
++
++\emph{Step 4: conclusion.} The number $[w]_{A_q}$ is comparable to $N^{2q-1}$, and $\|\cA_\cS\|_{L^q(w)}\ge cN^2$, $\|\cT\|_{L^q(w)}\le CN$. This is the assertion for $p=q\le2$, because $\mu_q=\frac1{2q-1}$. Let $p>2$ and $q=p'$. The family $\cT^t$ does not satisfy \tEE{} either. We take the weight $w$ for the exponent $q$ and the family $\cT^t$, and let $\widetilde w=w^{1-q'}=w^{1-p}$. By \eqref{e:dual} the norms of $\cA_\cS$ and $\cT$ on $L^p(\widetilde w)$ are equal to those of $\cA_\cS$ and $\cT^t$ on $L^q(w)$, and $[\widetilde w]_{A_p}=[w]_{A_q}^{p-1}$ is comparable to $N^{(2q-1)(p-1)}=N^{p+1}$. Since $\mu_p=\frac1{p+1}$, both inequalities follow as before.
++\end{proof}
++
+ \section{One Riesz transform}\label{s:riesz}
+ 
+ In this section we prove Theorem~\ref{t:riesz}. We may assume that $n\ge2$ and $R=R_1$, with the kernel $K(x)=c_nx_1|x|^{-n-1}$, $c_n>0$. We write $N=\|R_1\|_{L^p(w)}$, and $R$ denotes cubes from now on. The constants $C$, $c$ depend only on $n$ and $p$, unless other parameters are indicated.
+@@ -1166,10 +1240,22 @@
+ This follows from the proof of Theorem~A in \cite{Nie}, if the last step is replaced by our bounds for $p=2$. By Grothendieck's theorem each $T_j$ is bounded on $X[\ell^2]$ with norm at most $CN_X$. So condition (i) of \cite[Theorem~3.26]{Nie}, which is a theorem of Kalton, Lorist and Weis, holds for $\Gamma=\{T_1,\dots,T_M\}$ with a constant $C_1\le CN_X$. Let $\cS$ be finite and $0\le f\in X$. By \cite[Proposition~3.4]{Nie}, applied to the operator with \ND, the operators $f\mapsto\av fQ\one_Q$ are bounded on $X$; so $\cA_\cS f\in X$. By \cite[Theorem~3.26]{Nie} there is a weight $v$ such that $\|T_j\|_{L^2(v^2)}\le CN_X$ for all $j$, $\|f\|_{L^2(v^2)}\le C\|f\|_X$ and $\|\cA_\cS f\|_X\le C\|\cA_\cS f\|_{L^2(v^2)}$. Again by \cite[Proposition~3.4]{Nie} we have $v^2\in A_2$. So $\|\cA_\cS f\|_X\le C\|\cA_\cS\|_{L^2(v^2)}\|f\|_X$, and we use Theorems~\ref{t:up} and~\ref{t:char}(a), or Remark~\ref{r:log}, for $p=2$ and the weight $v^2$. For infinite families $\cS$ we use the Fatou property.
+ \end{remark}
+ 
++\begin{remark}[families with \tJ{} and without \tEE]\label{r:third}
++(a) Theorem~\ref{t:riesz} also holds for operators with complex kernels, if $\mathrm{Re}\,\Omega(u)\,u_1>0$ for $u_1\ne0$, and for all rotations of such operators. Indeed, the lower bounds for $|R_1g|$, $g\ge0$, in the proof come from the sign and the size of the kernel; here one uses the real part of the kernel.
++
++(b) Let $\cT$ satisfy \tJ, and let one of the operators $T_j$ be of the kind described in~(a). Let $\mu_p$ be as in Section~\ref{ss:noE}. Then for all $w\in A_p$ and all $\Lambda$-Carleson families $\cS$
++\[
++\|\cA_\cS\|_{L^p(w)}\le C\,\bigl([w]_{A_p}\log(e+[w]_{A_p})\bigr)^{\mu_p}\,\nT w .
++\]
++By duality it is enough to consider $p\ge2$. Let $N=\nT w$. By~(a) we have $\|\cA_\cS\|_{L^p(w)}\le CN^2\log(e+N)$, and by Lemma~\ref{l:good} and \eqref{e:Jmix} $\|\cA_\cS\|_{L^p(w)}\le C[w]_{A_p}^{1/p}N^{1/p'}$. We multiply the power $\frac1{p+1}$ of the first bound by the power $\frac p{p+1}$ of the second one and get $\|\cA_\cS\|_{L^p(w)}\le C([w]_{A_p}\log(e+N))^{1/(p+1)}N$. Finally $N\le C[w]_{A_p}$ by \eqref{e:mixedCZ}.
++
++So if $\cT$ moreover does not satisfy \tEE, then by Proposition~\ref{p:noE} the best exponent of $[w]_{A_p}$ is $\mu_p$, up to a logarithm. Examples are the family with $\Omega_1=u_1^3$, $\Omega_2=u_1^2u_2$ and the single operator with $\Omega=u_1^2(u_1+\sqrt{-1}\,u_2)$ from the proof of Theorem~\ref{t:char}(c).
++\end{remark}
++
+ \section{Open questions}\label{s:open}
+ 
+ \begin{enumerate}
+-\item[1.] \emph{Families with \tJ{} and \ND{} but without \tEE.} The best exponent of $[w]_{A_p}$ is not known for them. Let $p=2$. By \eqref{e:Jmix}, Lemma~\ref{l:good} and Theorem~\ref{t:char}(a) we have $\|\cA_\cS\|\le C[w]_{A_2}^{1/2}\|\cT\|^{1/2}\le C[w]_{A_2}^{3/8}\|\cT\|$ on $L^2(w)$. So by Theorem~\ref{t:sharp}(b) the best exponent lies in $[\frac14,\frac38]$. By Theorem~\ref{t:char}(c) the first inequality in Theorem~\ref{t:up}(c) is false for all these families.
++\item[1.] \emph{Families with \tJ{} and \ND{} but without \tEE.} The best exponent of $[w]_{A_p}$ is at least $\mu_p$, by Proposition~\ref{p:noE}, and it is $\mu_p$ for some of these families, up to a logarithm, by Remark~\ref{r:third}. Is this so for all of them? Let $p=2$. By \eqref{e:Jmix}, Lemma~\ref{l:good} and Theorem~\ref{t:char}(a) we have $\|\cA_\cS\|\le C[w]_{A_2}^{1/2}\|\cT\|^{1/2}\le C[w]_{A_2}^{3/8}\|\cT\|$ on $L^2(w)$. So the best exponent lies in $[\frac13,\frac38]$.
+ \item[2.] \emph{The logarithm.} Can the logarithm in Theorem~\ref{t:riesz} be omitted? By Remark~\ref{r:bfs} it is enough to consider $p=2$; a positive answer for $p=2$ would give the exponent $2$ in Theorem~A of \cite{Nie} for one Riesz transform on all spaces $X$.
+ \item[3.] \emph{Other operators with zeros.} For other single operators $T$ with \ND{} but without \tEE, Theorems~\ref{t:up}(a) and~\ref{t:char}(a) give $\|\cA_\cS\|_{L^2(w)}\le C\|T\|_{L^2(w)}^3$. The exponent cannot be smaller than $2$, by Theorem~\ref{t:char}(c). We do not know the best one, except for the operators in Remark~\ref{r:sign}.
+ \item[4.] \emph{Other operators.} We have used that the kernels are smooth and homogeneous. For general Calder\'on--Zygmund operators we do not know what takes the place of condition \tJ. For degenerate operators the loss can be larger; for one-sided operators on the line the norms of the sparse operators are not bounded by any nondecreasing function of $\|T\|_{L^2(w)}$ alone \cite[Remark~9.4]{SIL}.

@@ -1,0 +1,1 @@
+200000 random configurations: min of mean gain/(delta^2 w/2) = 1.0000 (>= 1 is proved)

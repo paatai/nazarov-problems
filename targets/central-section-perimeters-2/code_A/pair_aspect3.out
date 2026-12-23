@@ -1,0 +1,22 @@
+Curated by Paata Ivanisvili
+lowest eigenvalue of the mode-4 block (degree <= 90) at a=.12,.15,.2,.25: [-0.013383, -0.00207, 0.017168, 0.036308]
+a_0 = 0.15542059 ; two smallest singular values 4.8e-15, 0.091
+setup 41s, unknowns 156, directions 456
+condition number of the bordered matrix 1.0e+05
+it 0  max|per_2-per_1| at collocation 3.58e-04  projected residual 9.08e-05  a=0.15542059
+it 1  max|per_2-per_1| at collocation 1.05e-06  projected residual 2.29e-07  a=0.15557783
+it 2  max|per_2-per_1| at collocation 2.47e-08  projected residual 8.68e-10  a=0.15557836
+it 3  max|per_2-per_1| at collocation 2.47e-08  projected residual 8.54e-12  a=0.15557837
+it 4  max|per_2-per_1| at collocation 2.47e-08  projected residual 6.95e-14  a=0.15557837
+max|h| 0.0032 ; mode maxima: {0: 6e-05, 4: 0.003, 8: 8.94e-05, 12: 5.61e-06, 16: 5.63e-07, 20: 6.93e-08}
+min curvature numerator, K_2: 0.0336
+independent directions u: per(K_1), per(K_2)-per(K_1), per(K_1 with first-order kernel only)-per(K_1)
+   [-0.511 -0.845 -0.158]  12.1567419573  -4.08e-09  +2.21e-05
+   [0.346 0.934 0.09 ]  12.5457171060  -1.50e-09  +3.73e-06
+   [-0.454 -0.645  0.615]  9.2395501671  -4.10e-09  +2.47e-04
+   [ 0.791  0.132 -0.597]  9.3518121910  +2.18e-09  +2.30e-04
+   [-0.511  0.853  0.108]  12.4533506609  +3.89e-09  +1.82e-05
+   [-0.83  -0.04  -0.557]  9.5988127892  -3.33e-09  +1.83e-04
+   [-0.589 -0.456 -0.667]  8.9125661550  +8.85e-10  +2.94e-04
+   [ 0.682 -0.078 -0.727]  8.5284479701  -4.60e-09  +3.41e-04
+55s

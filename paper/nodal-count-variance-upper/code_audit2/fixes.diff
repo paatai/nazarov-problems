@@ -1,0 +1,89 @@
+--- a/main.tex
++++ b/main.tex
+@@ -63,7 +63,7 @@
+ \begin{quote}
+ ``A beautiful Bogomolny-Schmit heuristics \cite{BS02} suggests that, for any $\eps>0$ and $n$ large enough, $n^{2-\eps}<\Var[N(f_n)]<n^{2+\eps}$. However, the rigorous bounds we are aware of are much weaker: $n^\sigma\lesssim\Var[N(f_n)]\lesssim n^{4-\sigma}$ with some $\sigma>0$.''
+ \end{quote}
+-The upper bound holds with $\sigma=\frac2{15}$ \cite[Remark~1.2]{NS09}. The heuristics even predict that $\Var N(f_n)\sim bn^2$ with some $b>0$, and that the fluctuations of $N(f_n)$ are Gaussian \cite{BS02,NS09,NS10}.
++The upper bound holds with $\sigma=\frac2{15}$; this follows from the exponential concentration \cite[Remark~1.2]{NS09}, see \cite[Section~1]{NS20}. The heuristics even predict that $\Var N(f_n)\sim bn^2$ with some $b>0$, and that the fluctuations of $N(f_n)$ are Gaussian \cite{BS02,NS09,NS10}.
+ 
+ On the scale $1/n$ the functions $f_n$ converge to the random plane wave $g$, the centred Gaussian function on $\R^2$ with covariance $\E g(x)g(y)=J_0(|x-y|)$. We fix a non-empty bounded convex open set $\Omega\subset\R^2$. For $\ell\in\R$ and $R>0$ let $N_\LS(R,\ell)$ be the number of connected components of the level set $\{g=\ell\}$, and $N_\ES(R,\ell)$ the number of connected components of the excursion set $\{g\ge\ell\}$, that are contained in $R\Omega$. We write $N(R)=N_\LS(R,0)$ for the number of nodal components. The best upper bound in the literature is $\Var N_\star(R,\ell)\le CR^{7/2}$, $\star\in\{\LS,\ES\}$, for squares and all $\ell$ \cite[Corollary~2]{BMM25}. (Statements in papers that are on arXiv are quoted with the numbers of the arXiv versions.) On the other hand $\Var N_\star(R,\ell)\ge cR^3$ at many levels $\ell\ne0$ \cite{BMM22}. Beliaev, McAuley and Muirhead conjecture \cite[Conjecture~2.22]{BMM22} that outside a finite, possibly empty set of levels $\Var N_\star(R,\ell)$ is asymptotic to a positive constant times $R^3$, and that it is $o(R^3)$ at the levels of this set. They ask whether the constant is proportional to the square of $\ell$ times the derivative of the mean density of components \cite[Question~2.24]{BMM22}, whether the fluctuations are Gaussian \cite[Question~2.25]{BMM22}, and what the order of the variance is at $\ell=0$ \cite[Question~2.26]{BMM22}.
+ 
+@@ -131,7 +131,7 @@
+ \end{enumerate}
+ \end{theorem}
+ 
+-Theorem~\ref{t:level} proves \cite[Conjecture~2.22]{BMM22} for the random plane wave, with the exceptional set $\{0\}\cup\{\nu_\star'=0\}$, up to two points: we do not show that this set is finite, and the constant depends on the shape of $\Omega$ and not only on its area. It answers \cite[Question~2.24]{BMM22} (yes) and, outside the exceptional set, \cite[Question~2.25]{BMM22} (yes). By \cite[Proposition~2.20]{BMM20} the set $\{\nu_\star'=0\}$ is disjoint from $(-\infty,0)\cup(0,0.87]\cup[1,\infty)$ if $\star=\ES$ and from $\{|\ell|\ge1\}$ if $\star=\LS$. By (d) the fluctuations of order $R^{3/2}$ at all levels come from a single random variable, the energy $\int_{R\Omega}g^2$. The proof gives the bound $CR^{5/2}(\log R)^2$, $R\ge2$, for the expectation in (b) (Proposition~\ref{p:plane}).
++Theorem~\ref{t:level} proves \cite[Conjecture~2.22]{BMM22} for the random plane wave, with the exceptional set $\{0\}\cup\{\nu_\star'=0\}$, up to two points: we do not show that this set is finite, and the constant depends on the shape of $\Omega$ and not only on its area. For the random plane wave it answers \cite[Question~2.24]{BMM22} (yes) and, outside the exceptional set, \cite[Question~2.25]{BMM22} (yes). By \cite[Proposition~2.20]{BMM20} the set $\{\nu_\star'=0\}$ is disjoint from $(-\infty,0)\cup(0,0.87]\cup[1,\infty)$ if $\star=\ES$ and from $\{|\ell|\ge1\}$ if $\star=\LS$. By (d) the fluctuations of order $R^{3/2}$ at all levels come from a single random variable, the energy $\int_{R\Omega}g^2$. The proof gives the bound $CR^{5/2}(\log R)^2$, $R\ge2$, for the expectation in (b) (Proposition~\ref{p:plane}).
+ 
+ \subsection{Idea of the proofs}
+ We measure lengths in the unit $1/n$. Let $N_L$ be the number of nodal components of diameter about $L$, $L=1,2,4,\dots$. It is the integral over the sphere of a local functional $\psi^L_x$, which depends only on $f_n$ in the disc of radius $3L$ about $x$.
+@@ -153,9 +153,9 @@
+ 
+ \emph{Lower bounds.} $\Var N(f_n)\ge n^\sigma$ with an unquantified $\sigma>0$ is the theorem of \cite{NS20}. In the companion paper \cite{IvC} it is improved to $cn$, and to $cR$ for the random plane wave in the disc of radius $R$.
+ 
+-\emph{Bounded diameter.} The asymptotics $\E h_n^2\sim576\,n^2\log n$ and the central limit theorem for $h_n$ are due to Marinucci and Wigman \cite{MW14}. That a geometric functional of $f_n$ is asymptotically a multiple of $h_n$ was known for the length of the nodal set \cite{Wig10,MRW20} and for the number of critical points \cite{CW17,CM22}; see \cite{Gas25} for general functionals of finitely many derivatives at a point. Theorem~\ref{t:small} is the analogue for a number of components, which is not of this kind. The formula for the variance of the part of order $q$ in terms of the spectral density at $0$, and its use to prove positivity, are taken from \cite{Gas25}.
++\emph{Bounded diameter.} The asymptotics $\E h_n^2\sim576\,n^2\log n$ and the central limit theorem for $h_n$ are due to Marinucci and Wigman \cite{MW14}. That a geometric functional of $f_n$ is asymptotically a multiple of $h_n$ was known for the length of the nodal set \cite{Wig10,MRW20} and for the number of critical points \cite{CW17,CM22}; see \cite{Gas25} for general functionals of finitely many derivatives at a point. For the nodal length of the random plane wave in a convex domain, Nourdin, Peccati and Rossi \cite{NPR19} showed that the part of order $4$ dominates, and proved a central limit theorem. Theorem~\ref{t:small} is the analogue for a number of components, which is not of this kind. The formula for the variance of the part of order $q$ in terms of the spectral density at $0$, and its use to prove positivity, are taken from \cite{Gas25}.
+ 
+-\emph{Levels $\ell\ne0$.} The lower bound $cR^3$ under a condition on the derivative of $\nu_\star$ is \cite[Theorem~2.15]{BMM22}. Part (a) of Theorem~\ref{t:level} also follows from \cite[Theorem~2.11]{BMM20} and the theorem of Muirhead, Rivera and Vanneuville that the level lines at levels $\ell\neq0$ are bounded \cite[Theorem~1.3]{MRV23}; our proof does not use percolation. That the part of order $2$ dominates and is given by the derivative in the direction of scaling is well known for local functionals, for instance for the Euler characteristic of the excursion sets \cite{DST}, and in \cite{MM25} for clusters of the lattice Gaussian free field. For planar fields with rapidly decaying correlations the variance has the order of the area, and a central limit theorem is known \cite{BMM24,McA26}.
++\emph{Levels $\ell\ne0$.} The lower bound $cR^3$ under a condition on the derivative of $\nu_\star$ is \cite[Theorem~2.15]{BMM22}. Part (a) of Theorem~\ref{t:level} also follows, by a short argument, from \cite[Theorem~2.11]{BMM20} and the theorem of Muirhead, Rivera and Vanneuville that the level lines at levels $\ell\neq0$ are bounded \cite[Theorem~1.3]{MRV23}; our proof does not use percolation. That the part of order $2$ dominates and is given by the derivative in the direction of scaling is well known for local functionals, for instance for the Euler characteristic of the excursion sets \cite{DST}, and in \cite{MM25} for clusters of the lattice Gaussian free field. For the random plane wave and $\ell\ne0$, Gass, Peccati and Stecconi \cite[Proposition~2.4.3]{GPS26} proved that the area of the excursion set, the length of the level set, and the numbers of critical points and of local maxima above the level have the same scaling limit as the energy, a fractional Gaussian field; for the area see also \cite{BH26}. Numbers of components are not treated in these papers. For planar fields with rapidly decaying correlations the variance has the order of the area, and a central limit theorem is known \cite{BMM24,McA26}.
+ 
+ As far as we know, the following is new: Theorems~\ref{t:upper}, \ref{t:reduction} and~\ref{t:small}, parts (b)--(d) of Theorem~\ref{t:level}, the decomposition by size, and the estimate of the correlations in Lemma~\ref{l:corr}.
+ 
+@@ -315,7 +315,7 @@
+ 
+ In this section $n\in[2,\infty]$, and $\ell\in\R$ is a level. The constants may depend on $\ell$, but they are bounded for $\ell$ in bounded sets.
+ 
+-A \emph{level curve} of a $C^2$ function $u$ is a connected component $\gamma$ of $\{u=\ell\}$ that is a Jordan curve with $\nabla u\neq0$ on $\gamma$. Almost surely there is no $z$ with $f(z)=\ell$, $\nabla f(z)=0$ (Bulinskaya's lemma); then every compact component of $\{f=\ell\}$ is a level curve. If $\diam\gamma\le\nb/10$, let $\inter\gamma$ be the component of $X\setminus\gamma$ that lies in the closed discs of radius $\diam\gamma$ about the points of $\gamma$; for $n=\infty$ this is the bounded component. Let $\Lambda(E)$ be the length of $\{f=\ell\}\cap E$.
++A \emph{level curve} of a $C^2$ function $u$ is a connected component $\gamma$ of $\{u=\ell\}$ that is a Jordan curve with $\nabla u\neq0$ on $\gamma$. Almost surely there is no $z$ with $f(z)=\ell$, $\nabla f(z)=0$ (Bulinskaya's lemma); then every compact component of $\{f=\ell\}$ is a level curve. If $\diam\gamma\le\nb/2$, let $\inter\gamma$ be the component of $X\setminus\gamma$ that lies in the closed discs of radius $\diam\gamma$ about the points of $\gamma$; for $n=\infty$ this is the bounded component. Let $\Lambda(E)$ be the length of $\{f=\ell\}\cap E$.
+ 
+ \begin{lemma}\label{l:length}
+ For $p<\infty$ there is $C_p$ with $\|\Lambda(B(z,s))\|_p\le C_ps$ for all $z\in X$, $0<s\le1$. So $\|\Lambda(E)\|_p\le C_pM$ if $E$ is covered by $M$ discs of radius $1$.
+@@ -810,7 +810,7 @@
+ \section{Remarks}\label{s:remarks}
+ 
+ \subsection{The sign of \texorpdfstring{$b_\rho$}{b(rho)}}
+-We counted components of diameter at most $\rho$ of the zero set of $g(y)+T\cos(y_1+\varphi)$ for six values of $T\in[0,1]$ in windows of total area $2\cdot10^8$, and fitted $\nu_\rho(T)-\nu_\rho(0)$ by a combination of $T^4,T^6,T^8$. The result is $10^3b_\rho=-1.4(2),\,-3.1(2),\,-4.1(3),\,-4.5(3)$ for $\rho=5.5,\,6,\,7,\,12$, with the standard error of the last digit in parentheses. On the sphere, for $n=20,40,80$, the numbers $\E N_\rho(f_n)h_n/n^2$ grow with $\log n$ at the rate $576\,b_\rho$ within the errors for $\rho\ge6$, as they should by \eqref{eq:mixed}. The programs and their outputs are in the folder \texttt{code} of this paper. This is evidence only. The coefficient $576\,b_\rho^2$ is at most about $0.012$ for these $\rho$, while $\Var N_\rho(f_n)/n^2$ is about $0.1$ for $\rho\ge6$ and $n\le80$; so the logarithm is hardly visible in simulations of the variance.
++We counted components of diameter at most $\rho$ of the zero set of $g(y)+T\cos(y_1+\varphi)$ for six values of $T\in[0,1]$ in windows of total area $2\cdot10^8$, and fitted $\nu_\rho(T)-\nu_\rho(0)$ by a combination of $T^4,T^6,T^8$. The result is $10^3b_\rho=-1.4(2),\,-3.1(2),\,-4.1(3),\,-4.5(3)$ for $\rho=5.5,\,6,\,7,\,12$, with the standard error of the last digit in parentheses. On the sphere, for $n=20,40,80$, the numbers $\E N_\rho(f_n)h_n/n^2$ change with $\log n$ at the rate $576\,b_\rho$ within the errors for $\rho\ge6$, as they should by \eqref{eq:mixed}; for $\rho=5.5$ the rate found is $-0.44(12)$, while $576\,b_\rho=-0.79(8)$. The programs and their outputs are in the folder \texttt{code} of this paper. This is evidence only. The coefficient $576\,b_\rho^2$ is at most about $0.012$ for these $\rho$, while $\Var N_\rho(f_n)/n^2$ is about $0.1$ for $\rho\ge6$ and $n\le80$; so the logarithm is hardly visible in simulations of the variance.
+ 
+ \subsection{Random spherical harmonics at levels different from zero}
+ The method of Section~\ref{s:plane} also works on the sphere, where it is simpler because there is no boundary.
+@@ -834,10 +834,12 @@
+ In a simulation at $\ell=2$ (program \texttt{sphere\_level.cpp} in the folder \texttt{code}; evidence only) the multiple of $|f|^2-(2n+1)$ accounts for $87$ per cent of $\Var N(f_n;\ell)$ if $n=20$ and for $93$ per cent if $n=40$, and its coefficient agrees with $-\ell\,\frac{d}{d\ell}\E N(f_n;\ell)/(2(2n+1))$ within the errors, as it must by scaling.
+ 
+ \subsection{On the exponent \texorpdfstring{$\frac52$}{5/2}}
+-In our proof only the components of diameter $n^{-1/2+o(1)}$ contribute the order $n^{5/2}$, and for these we use only the bound $\mm_n(L)\le CL$, that is, the length of the nodal set. The estimate of the correlations seems to be sharp for general functionals. Consider families $F_x$ as in Lemma~\ref{l:sum} on the sphere that belong to the chaos of order $4$. The supremum of $\|\int_XF_x\dd x\|^2/(|X|\,\|F_x\|^2)$ over all such families is the largest eigenvalue of an explicit matrix, because the projection onto the invariant tensors is explicit. For $n=40,80,160,320$ and $3\le K\le\sqrt n$ it is between $4.9$ and $6.7$ times $K^3(1+\log\frac n{K^2})$ (program \texttt{check\_order4.py} in the folder \texttt{code}; evidence only). So with no other information about the functionals $\psi_x^L$ than their norm one should not expect a better exponent; one needs more information about the number of the components of diameter about $n^{-1/2}$, as in Theorem~\ref{t:reduction}.
++In our proof only the components of diameter $n^{-1/2+o(1)}$ contribute the order $n^{5/2}$, and for these we use only the bound $\mm_n(L)\le CL$, that is, the length of the nodal set. The estimate of the correlations seems to be sharp for general functionals. Consider families $F_x$ as in Lemma~\ref{l:sum} on the sphere that belong to the chaos of order $4$. The supremum of $\|\int_XF_x\dd x\|^2/(|X|\,\|F_x\|^2)$ over all such families is the largest eigenvalue of an explicit matrix, because the projection onto the invariant tensors is explicit. For $n=40,80,160,320$ and $3\le K\le\sqrt n$ it is between $5.0$ and $6.8$ times $K^3(1+\log\frac n{K^2})$ (program \texttt{check\_order4.py} in the folder \texttt{code}; evidence only). So with no other information about the functionals $\psi_x^L$ than their norm one should not expect a better exponent; one needs more information about the number of the components of diameter about $n^{-1/2}$, as in Theorem~\ref{t:reduction}.
+ 
+ \begin{thebibliography}{GMPPS25}
+ 
++\bibitem[BH26]{BH26} D.~Beliaev and A.~Hegde, \emph{Excursion fluctuations and spectral universality in Gaussian fields}, unrefereed preprint, arXiv:2606.15630 (2026).
++
+ \bibitem[BMM20]{BMM20} D.~Beliaev, M.~McAuley and S.~Muirhead, \emph{Smoothness and monotonicity of the excursion set density of planar Gaussian fields}, Electron. J. Probab. \textbf{25} (2020), no.~93, 1--37; arXiv:1905.09759.
+ 
+ \bibitem[BMM22]{BMM22} D.~Beliaev, M.~McAuley and S.~Muirhead, \emph{Fluctuations of the number of excursion sets of planar Gaussian fields}, Probab. Math. Phys. \textbf{3} (2022), no.~1, 105--144; arXiv:1908.10708.
+@@ -852,12 +854,14 @@
+ 
+ \bibitem[CW17]{CW17} V.~Cammarota and I.~Wigman, \emph{Fluctuations of the total number of critical points of random spherical harmonics}, Stochastic Process. Appl. \textbf{127} (2017), no.~12, 3825--3869; arXiv:1510.00339.
+ 
+-\bibitem[DST26]{DST} E.~Di Bernardino, R.~Shevchenko and A.~P.~Todino, \emph{On the Euler--Poincar\'e characteristic of the planar Berry's random wave: fluctuations and a perturbation study}, ALEA Lat. Am. J. Probab. Math. Stat. \textbf{23} (2026); arXiv:2406.01725.
++\bibitem[DST26]{DST} E.~Di Bernardino, R.~Shevchenko and A.~P.~Todino, \emph{On the Euler--Poincar\'e characteristic of the planar Berry's random wave: fluctuations and a perturbation study}, ALEA Lat. Am. J. Probab. Math. Stat. \textbf{23} (2026), 275--299; arXiv:2406.01725.
+ 
+ \bibitem[Gas25]{Gas25} L.~Gass, \emph{Spectral criteria for the asymptotics of local functionals of Gaussian fields and their application to nodal volumes and critical points}, unrefereed preprint, arXiv:2501.07356 (2025).
+ 
+ \bibitem[GMPPS25]{GMPPS25} L.~Gass, D.~Marinucci, G.~Peccati, F.~Pistolato and M.~Stecconi, \emph{Universal cancellations in uniform random waves}, unrefereed preprint, arXiv:2512.17076 (2025).
+ 
++\bibitem[GPS26]{GPS26} L.~Gass, G.~Peccati and M.~Stecconi, \emph{Scars in random waves and the $\mathrm{FGF}(\frac12)$ universality class}, unrefereed preprint, arXiv:2606.07842 (2026).
++
+ \bibitem[Iv1]{IvA} Curated by Paata Ivanisvili, \emph{An $n^{7/2}$ bound for the variance of the number of nodal domains of random spherical harmonics}, companion preprint, 2026.
+ 
+ \bibitem[Iv2]{IvB} Curated by Paata Ivanisvili, \emph{Exponential concentration of the number of nodal domains of random spherical harmonics: from $\varepsilon^{15}$ to $\varepsilon^{3+\gamma}$}, companion preprint, 2026.
+@@ -884,6 +888,8 @@
+ 
+ \bibitem[NP09]{NP09} I.~Nourdin and G.~Peccati, \emph{Stein's method on Wiener chaos}, Probab. Theory Related Fields \textbf{145} (2009), no.~1--2, 75--118; arXiv:0712.2940.
+ 
++\bibitem[NPR19]{NPR19} I.~Nourdin, G.~Peccati and M.~Rossi, \emph{Nodal statistics of planar random waves}, Comm. Math. Phys. \textbf{369} (2019), no.~1, 99--151; arXiv:1708.02281.
++
+ \bibitem[NS09]{NS09} F.~Nazarov and M.~Sodin, \emph{On the number of nodal domains of random spherical harmonics}, Amer. J. Math. \textbf{131} (2009), no.~5, 1337--1357; arXiv:0706.2409.
+ 
+ \bibitem[NS10]{NS10} F.~Nazarov and M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the International Congress of Mathematicians (Hyderabad, 2010), Vol.~III, New Delhi, 2010, 1450--1484; arXiv:1003.4237.

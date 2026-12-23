@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+
+N122 (Blaschke-Lebesgue problem in high dimensions). Main proof complete, re-read twice as a hostile referee. 03:18 PT, 22 December 2026
+
+Claims (r_n = smallest effective radius of a body of constant width 2 in R^n):
+1. The limit r_inf = lim r_n exists; r_{kn} <= (8n)^{1/n} r_n for all n, k. (First half of Schramm's Problem 2, 1988.)
+2. r_inf >= 14 sqrt2/25 = 0.7919... > sqrt3 - 1. (First improvement of Schramm's lower bound in high dimensions.)
+3. On the sphere the limit of sigma_n(w) exists for every width w in (0, pi).
+4. Formula: r_inf = inf over all n and all K in R^n of (n/(2 pi e))^{1/2} inf_t (int exp(t(4-F_K^2)))^{1/n}.
+Known upper bound: r_inf <= 0.89072. Not claimed: the value of the limit, monotonicity of r_n, anything about minimizers for fixed n.
+
+md5 constructor_A.md        6171a1211f8afe644d5ad52917021be9
+md5 blind_statements_A.md   fc6892efe72d44c8ce29aa08f2d057f9

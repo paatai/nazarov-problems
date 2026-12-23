@@ -1,0 +1,106 @@
+--- a/main.tex
++++ b/main.tex
+@@ -39,7 +39,7 @@
+ \keywords{martingale transform, Haar multiplier, weak-type inequality, $A_1$ weight, Bellman function, differential subordination, separately concave function, maximum principle}
+ 
+ \begin{abstract}
+-For $Q\ge1$ we consider the best constant in the weighted weak-type $(1,1)$ inequality for dyadic martingale transforms, taken over all dyadic $A_1$ weights with characteristic at most $Q$. We show that this constant is the same for transforms by signs $\varepsilon_J=\pm1$ and for transforms by arbitrary multipliers $|\varepsilon_J|\le1$. This answers a question of Nazarov, Reznikov, Vasyunin and Volberg. The result holds for the inequality that they consider, with the level sets $\{T_\varepsilon\varphi>\lambda\}$, and also for the quasi-norm of $L^{1,\infty}(w)$, that is, for the level sets $\{|T_\varepsilon\varphi|>\lambda\}$. In both cases the Bellman functions of the two classes coincide. We prove more: a step function together with a step weight and multipliers in $[-1,1]$ can be replaced, with an arbitrarily small loss, by a step function with signs and with a rearranged weight that has the same distributions on dyadic intervals as the given one. An example shows that in general the weight has to be rearranged. No formula for the Bellman functions is used. For one-sided level sets the proof is based on homogeneity. For two-sided level sets we show that the value functions for signs satisfy a maximum principle with respect to affine functions, and that this excludes any gain from multipliers in $(-1,1)$.
++For $Q\ge1$ we consider the best constant in the weighted weak-type $(1,1)$ inequality for dyadic martingale transforms, taken over all dyadic $A_1$ weights with characteristic at most $Q$. We show that this constant is the same for transforms by signs $\varepsilon_J=\pm1$ and for transforms by arbitrary multipliers $|\varepsilon_J|\le1$. This answers a question of Nazarov, Reznikov, Vasyunin and Volberg. The result holds for the inequality that they consider, with the level sets $\{T_\varepsilon\varphi>\lambda\}$, and also for the quasi-norm of $L^{1,\infty}(w)$, that is, for the level sets $\{|T_\varepsilon\varphi|>\lambda\}$. In both cases the Bellman functions of the two classes coincide. We prove more: a step function, a step weight and multipliers in $[-1,1]$ can be replaced, with an arbitrarily small loss, by another step function, signs, and a rearranged weight that has the same distributions on dyadic intervals as the given one. An example shows that in general the weight has to be rearranged. No formula for the Bellman functions is used. For one-sided level sets the proof is based on homogeneity. For two-sided level sets we show that the value functions for signs satisfy a maximum principle with respect to affine functions, and that this excludes any gain from multipliers in $(-1,1)$.
+ \end{abstract}
+ 
+ \maketitle
+@@ -112,18 +112,18 @@
+ \begin{equation}\label{eq:data}
+ \av\varphi_I=x_1,\qquad\av\psi_I=x_2,\qquad\av{|\varphi|w}_I=x_3,\qquad\av w_I=x_4,\qquad\essinf_Iw=x_5 .
+ \end{equation}
+-This does not depend on $I$. For $G_0=[0,\infty)$ and $\cE=[-1,1]$ it is the Bellman function \cite[(3.1)]{NRVV18}.
++This does not depend on $I$. For $G_0=[0,\infty)$ and $\cE=[-1,1]$ it is the Bellman function \cite[(3.1)]{NRVV18}, where all sums are finite as well. The boundary points $x_3=|x_1|x_5$, which are admitted there, are not considered here.
+ 
+ \begin{theorem}\label{thm:bellman}
+ We have $\bB_{[-1,1]}(x)=\bB_{\{-1,1\}}(x)$ for all $x$ with \eqref{eq:domain}, for $G_0=[0,\infty)$ and for $G_0=\R\setminus(-1,1)$.
+ \end{theorem}
+ 
+ \subsection{What was known}
+-\emph{Comparison of the two classes.} Every $\eps\in[-1,1]$ is a sum $\sum_{k\ge1}2^{-k}\eps_k$ with $\eps_k\in\{-1,1\}$. So every transform with multipliers in $[-1,1]$ is an average of transforms by signs, and in an estimate with a norm on the left side both classes have the same constant. But $L^{1,\infty}(w)$ carries only a quasi-norm. A lemma of Stein and Weiss \cite{SW} on sums in $L^{1,\infty}$ gives $C^*_{[-1,1]}(Q)\le4(1+\log2)\,C^*_\pm(Q)$; see \cite[Section~2.6]{NRVV18}, where this is written for the Lebesgue measure. The lemma holds for every measure, and it can also be applied to the positive parts of the functions $T^I_{\eps_k}\varphi$. This gives $C_{[-1,1]}(Q)\le4(1+\log2)\,C_\pm(Q)$. Here $4(1+\log2)<6.8$.
++\emph{Comparison of the two classes.} Every $\eps\in[-1,1]$ is a sum $\sum_{k\ge1}2^{-k}\eps_k$ with $\eps_k\in\{-1,1\}$. So every transform with multipliers in $[-1,1]$ is an average of transforms by signs, and in an estimate with a norm on the left side both classes have the same constant. But $L^{1,\infty}(w)$ carries only a quasi-norm. A lemma of Stein and Weiss \cite[Lemma~2.3]{SW} on sums in $L^{1,\infty}$ gives $C^*_{[-1,1]}(Q)\le4(1+\log2)\,C^*_\pm(Q)$; see \cite[Section~2.6]{NRVV18}, where this is written for the Lebesgue measure. The lemma holds for every measure, and it can also be applied to the positive parts of the functions $T^I_{\eps_k}\varphi$. This gives $C_{[-1,1]}(Q)\le4(1+\log2)\,C_\pm(Q)$. Here $4(1+\log2)<6.8$.
+ 
+-\emph{No weight.} For $Q=1$ the weight is constant, and equality is known. All four constants are equal to $2$: the upper bound is contained in a theorem of Burkholder \cite[Theorem~1.3]{Bu84} on transforms by predictable sequences with values in $[-1,1]$, and the constant $2$ is best possible for signs, also for dyadic martingales and for one-sided level sets (\cite[Section~10]{Bu84}, \cite[Section~2]{NRVV18}). The Bellman functions of the two classes for one-sided level sets coincide by \cite[Section~2 and Corollary~2.7]{NRVV18}; see also Reznikov and Volberg \cite{RV}. These proofs use the explicit formula for the Bellman function, and the authors of \cite{NRVV18} stress that ``the fact of this coincidence is absolutely not evident''. For two-sided level sets and signs the exact function was found by \Osek{} \cite{Os14}. For $Q>1$ no formula is known to us.
++\emph{No weight.} For $Q=1$ the weight is constant, and equality is known. All four constants are equal to $2$: the upper bound is a theorem of Burkholder \cite{Bu79} on transforms by predictable sequences with values in $[-1,1]$ (see also \cite[Theorem~1.3]{Bu84}), and the constant $2$ is best possible for signs, also for dyadic martingales and for one-sided level sets (\cite[Section~10]{Bu84}, \cite[Section~2]{NRVV18}). The Bellman functions of the two classes for one-sided level sets coincide by \cite[Theorem~2.4 and Corollary~2.7]{NRVV18}; see also Reznikov and Volberg \cite{RV}. These proofs use the explicit formula for the Bellman function, and the authors of \cite{NRVV18} stress that ``the fact of this coincidence is absolutely not evident''. For two-sided level sets and signs the exact function was found by \Osek{} \cite{Os14}. For $Q>1$ no formula is known to us.
+ 
+-\emph{Size of the constants.} Lerner, Ombrosi and P\'erez \cite{LOP} proved an upper bound of the order $Q\log Q$ (see \cite[Theorem~1.2]{NRVV18}). \Osek{} \cite[Theorem~5.3]{Os17} proved such a bound for all multipliers in $[-1,1]$ with explicit Bellman functions. Lower bounds of the form $cQ(\log Q)^s$ were obtained with $s<1/5$ for signs and with $s=2/7$ for multipliers in $[-1,1]$ in \cite[Theorem~3.8 and Section~3.4]{NRVV15}, with $s=1/3$ for multipliers in $[-1,1]$ in \cite[Theorem~1.1]{NRVV18}, with $s=1$ for the multipliers $-1$ and $0$ in the unrefereed preprint \cite[Theorem~3.2]{IV}, and with $s=1$ for signs by \Osek{} \cite[Theorem~1.1]{Os21}. By Theorem~\ref{thm:const} every lower bound that is proved for multipliers in $[-1,1]$ holds for signs with the same constant.
++\emph{Size of the constants.} Lerner, Ombrosi and P\'erez \cite{LOP} proved an upper bound of the order $Q\log(e+Q)$ (see \cite[Theorem~1.2]{NRVV18}). \Osek{} \cite[Theorem~5.3]{Os17} proved such a bound for all multipliers in $[-1,1]$ with explicit Bellman functions. Lower bounds of the form $cQ(\log Q)^s$ were obtained for multipliers in $[-1,1]$ with $s<1/5$ and with $s=2/7$ in \cite[Theorem~3.8 and Section~3.4]{NRVV15} and with $s=1/3$ in \cite[Theorem~1.1]{NRVV18}. (By the first sentence of Section~3.4 there, the first of these bounds is meant for signs. But its proof uses \cite[Theorem~3.2]{NRVV15}, which needs steps with $\eps_J=0$.) The sharp order $Q\log Q$ was found by Lerner, Nazarov and Ombrosi \cite{LNO} for the Hilbert transform. Their construction was adapted to martingale transforms with the multipliers $-1$ and $0$ in the unrefereed preprint \cite[Theorem~3.2]{IV}. For signs the lower bound with $s=1$ is due to \Osek{} \cite[Theorem~1.1]{Os21}. By Theorem~\ref{thm:const} every lower bound that is proved for multipliers in $[-1,1]$ holds for signs with the same constant.
+ 
+ As far as we know, Theorems~\ref{thm:main}, \ref{thm:const} and~\ref{thm:bellman} are new for weights that are not constant. For constant weights and one-sided level sets Theorem~\ref{thm:bellman} is the known coincidence mentioned above; our proof does not use the formula for the Bellman function.
+ 
+@@ -301,19 +301,19 @@
+ \end{lemma}
+ 
+ \begin{proof}
+-Let $P=(p,q)$ and $P_\pm=(p_\pm,q_\pm)$. The roles of $J_+$ and $J_-$ in the assertion can be exchanged. So we may assume that $p_+\le p_-$ and $q_+\ge q_-$. By Lemma~\ref{lem:cost}(a) and since $m_J\le m_{J_\pm}$,
++Let $P=(p,q)$ and $P_\pm=(p_\pm,q_\pm)$. If the pair is axis-parallel, the assertion is Lemma~\ref{lem:cost}(b). Otherwise we may assume that $p_+<p_-$ and $q_+>q_-$, since the roles of $J_+$ and $J_-$ in the assertion can be exchanged. By Lemma~\ref{lem:cost}(a) and since $m_J\le m_{J_\pm}$,
+ \begin{equation}\label{eq:outside}
+ g_J(P_\pm)=m_J|\xi(P_\pm)|\le g_{J_\pm}(P_\pm)\qquad\text{if }P_\pm\in R .
+ \end{equation}
+ 
+-\emph{Case 1: $P_+,P_-\in S$.} All four coordinates are positive. If $P_+=P_-$, the assertion is Lemma~\ref{lem:cost}(b). Let $P_+\ne P_-$. We put
++\emph{Case 1: $P_+,P_-\in S$.} All four coordinates are positive. We put
+ \[
+ A=\frac12\Bigl(\frac{P_+}{q_+}+\frac{P_-}{q_-}\Bigr),\qquad B=\frac12\Bigl(\frac{P_+}{p_+}+\frac{P_-}{p_-}\Bigr),\qquad D=\frac1{q_-p_+}-\frac1{q_+p_-},
+ \]
+ \[
+-\alpha=\frac1D\Bigl(\frac1{p_+}-\frac1{p_-}\Bigr)\ge0,\qquad\beta=\frac1D\Bigl(\frac1{q_-}-\frac1{q_+}\Bigr)\ge0 .
++\alpha=\frac1D\Bigl(\frac1{p_+}-\frac1{p_-}\Bigr)>0,\qquad\beta=\frac1D\Bigl(\frac1{q_-}-\frac1{q_+}\Bigr)>0 .
+ \]
+-Here $D>0$, since $1/q_-\ge1/q_+$, $1/p_+\ge1/p_-$ and at least one of these inequalities is strict. A direct computation gives
++Here $D>0$, since $1/q_->1/q_+$ and $1/p_+>1/p_-$. A direct computation gives
+ \begin{equation}\label{eq:alphabeta}
+ \frac\alpha{q_+}+\frac\beta{p_+}=1,\qquad\frac\alpha{q_-}+\frac\beta{p_-}=1,\qquad\text{hence}\qquad\alpha A+\beta B=\tfrac12(P_++P_-)=P .
+ \end{equation}
+@@ -323,15 +323,15 @@
+ &\le\frac12\Bigl(\frac\alpha{q_+}+\frac\beta{p_+}\Bigr)g_{J_+}(P_+)+\frac12\Bigl(\frac\alpha{q_-}+\frac\beta{p_-}\Bigr)g_{J_-}(P_-)=\frac12\bigl(g_{J_+}(P_+)+g_{J_-}(P_-)\bigr).
+ \end{align*}
+ 
+-\emph{Case 2: exactly one of $P_+$, $P_-$ lies in $R$.} Let first $P_+\in R$ and $P_-\in S$. Then $q_+\ge q_->0$, so $p_+\le0$. With $A$ as in Case~1 we have
++\emph{Case 2: exactly one of $P_+$, $P_-$ lies in $R$.} Let first $P_+\in R$ and $P_-\in S$. Then $q_+>q_->0$, so $p_+\le0$. With $A$ as in Case~1 we have
+ \[
+-P=q_-A+\frac12\Bigl(1-\frac{q_-}{q_+}\Bigr)P_+,\qquad 1-\frac{q_-}{q_+}\ge0,
++P=q_-A+\frac12\Bigl(1-\frac{q_-}{q_+}\Bigr)P_+,\qquad 1-\frac{q_-}{q_+}>0,
+ \]
+ and $A$, $P_+$ lie in $\{q>0\}$. By Lemma~\ref{lem:onesided}(c), (a), Lemma~\ref{lem:cost}(b) and \eqref{eq:outside},
+ \[
+ g_J(P)\le\frac{q_-}2\Bigl(\frac{g_{J_+}(P_+)}{q_+}+\frac{g_{J_-}(P_-)}{q_-}\Bigr)+\frac12\Bigl(1-\frac{q_-}{q_+}\Bigr)g_{J_+}(P_+)=\frac12\bigl(g_{J_+}(P_+)+g_{J_-}(P_-)\bigr).
+ \]
+-If $P_-\in R$ and $P_+\in S$, then $p_-\ge p_+>0$, so $q_-\le0$, and the same argument applies to $P=p_+B+\frac12(1-p_+/p_-)P_-$ in $\{p>0\}$.
++If $P_-\in R$ and $P_+\in S$, then $p_->p_+>0$, so $q_-\le0$, and the same argument applies to $P=p_+B+\frac12(1-p_+/p_-)P_-$ in $\{p>0\}$.
+ 
+ \emph{Case 3: $P_+,P_-\in R$.} By \eqref{eq:outside} it is enough to show that $g_J(P)\le\frac12m_J(|\xi(P_+)|+|\xi(P_-)|)$. If $P\in R$, this follows from $g_J(P)=m_J|\xi(P)|$. Let $P\in S$. Then $p,q>0$ gives $p_->0$ and $q_+>0$. Since $P_+,P_-\in R$, we get $p_+\le0$ and $q_-\le0$. By Lemma~\ref{lem:onesided}(b)
+ \[
+@@ -662,7 +662,7 @@
+ B(s)&=\tfrac12\bigl(-\tfrac7{12}-\tfrac{19}{12}s\bigr)+\bigl(\tfrac7{12}-s\bigr)\Bigl(\frac1{1-s}-2\Bigr)=\frac34-\frac{1}{24}\Bigl(29t+\frac{10}t\Bigr)\\
+ &\le\frac34-\frac{\sqrt{290}}{12}<\frac34-\frac{17}{12}=-\frac23 .
+ \end{align*}
+-The maximum of the last expression over $t>0$ is attained at $t=\sqrt{10/29}\in(\frac12,1)$. This gives a critical point of the concave function $B$ in $(0,\frac12)$. So $B<-\frac23$ on $\R$.
++Over $t>0$ the expression $\frac34-\frac1{24}(29t+\frac{10}t)$ is maximal at $t=\sqrt{10/29}\in(\frac12,1)$. So the concave function $B$ has a critical point in $(0,\frac12)$. It attains its maximum there, and $B<-\frac23$ on $\R$.
+ 
+ \emph{Proof of} (ii). The points $(x,y)=(\frac{13}{24},\frac{11}{24})$ and $(\frac1{24},\frac18)$ have the midpoint $(\frac7{24},\frac7{24})$, and their difference is $(\frac12,\frac13)$. So we can use the multiplier $\frac23$ for the interval $I$, start on $I_-$ from the first point and on $I_+$ from the second point, and continue on both halves with multipliers in $\{-1,1\}$. In the coordinates $(u,v)$ the two points are $(1,\frac1{12})$ and $(\frac16,-\frac1{12})$. By the definition of $U$ the values of $\Pi$ that we obtain are arbitrarily close to
+ \[
+@@ -683,6 +683,9 @@
+ \bibitem[Bu66]{Bu66}
+ D.~L.~Burkholder, \emph{Martingale transforms}, Ann. Math. Statist. \textbf{37} (1966), no.~6, 1494--1504.
+ 
++\bibitem[Bu79]{Bu79}
++D.~L.~Burkholder, \emph{A sharp inequality for martingale transforms}, Ann. Probab. \textbf{7} (1979), no.~5, 858--863.
++
+ \bibitem[Bu84]{Bu84}
+ D.~L.~Burkholder, \emph{Boundary value problems and sharp inequalities for martingale transforms}, Ann. Probab. \textbf{12} (1984), no.~3, 647--702.
+ 
+@@ -692,6 +695,9 @@
+ \bibitem[IV]{IV}
+ P.~Ivanisvili and A.~Volberg, \emph{Martingale transform and square function: some weak and restricted weak sharp weighted estimates}, preprint (2017), arXiv:1711.10578.
+ 
++\bibitem[LNO]{LNO}
++A.~K.~Lerner, F.~Nazarov and S.~Ombrosi, \emph{On the sharp upper bound related to the weak Muckenhoupt--Wheeden conjecture}, Anal. PDE \textbf{13} (2020), no.~6, 1939--1954; arXiv:1710.07700.
++
+ \bibitem[LOP]{LOP}
+ A.~K.~Lerner, S.~Ombrosi and C.~P\'erez, \emph{$A_1$ bounds for Calder\'on--Zygmund operators related to a problem of Muckenhoupt and Wheeden}, Math. Res. Lett. \textbf{16} (2009), no.~1, 149--156.
+ 

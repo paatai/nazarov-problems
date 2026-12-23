@@ -1,0 +1,5 @@
+(1) eta() with 53-bit conversions: 20000 of 20000 random points are not enclosed; largest defect 4.15e-17
+(2) eta() with exact conversions: 0 of 2000 not enclosed
+    whole program with mp.prec=200: RESULT: verified | same output as entropy_curve.out: True
+(3) derivative formula against symmetric difference quotients: largest difference 1.8e-25
+    ball contains both end points: True True

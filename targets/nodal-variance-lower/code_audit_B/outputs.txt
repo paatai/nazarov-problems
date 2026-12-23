@@ -1,0 +1,164 @@
+Curated by Paata Ivanisvili
+
+== signs_topology.py 24 0.035 8 8 201 4.5 / 25 0.035 8 8 202 4.5 / 40 0.012 6 6 101 / 61 0.008 5 6 102
+f_1 #1: N=36, #T=10 (pairs 5), private pairs 2, c_u=24, parity rule True, beta(-p) rule True, sign vectors 32, additive True private loop lengths [157.5, 36.9]
+f_1 #2: N=36, #T=12 (pairs 6), private pairs 4, c_u=28, parity rule True, beta(-p) rule True, sign vectors 64, additive True private loop lengths [15.3, 16.0, 249.8, 17.7]
+f_1 #3: N=42, #T=10 (pairs 5), private pairs 5, c_u=32, parity rule True, beta(-p) rule True, sign vectors 32, additive True private loop lengths [99.7, 28.7, 16.6, 139.4, 112.0]
+f_1 #4: N=42, #T=18 (pairs 9), private pairs 7, c_u=24, parity rule True, beta(-p) rule True, sign vectors 512, additive True private loop lengths [17.1, 15.6, 16.0, 16.0, 19.2, 32.1, 55.5]
+  f_1 not used: ends
+f_1 #6: N=32, #T=8 (pairs 4), private pairs 4, c_u=26, parity rule True, beta(-p) rule True, sign vectors 16, additive True private loop lengths [15.5, 16.3, 98.9, 195.9]
+f_1 #7: N=42, #T=22 (pairs 11), private pairs 6, c_u=32, parity rule True, beta(-p) rule True, sign vectors 2048, additive True private loop lengths [49.8, 16.1, 15.9, 16.5, 31.9, 31.9]
+f_1 #8: N=46, #T=10 (pairs 5), private pairs 4, c_u=36, parity rule True, beta(-p) rule True, sign vectors 32, additive True private loop lengths [16.3, 18.8, 16.7, 15.4]
+n=24 eps1=0.035 delta=0.007778 h=0.45: agree 56, disagree 0, skipped 0; private/T = 64/90; additivity True; sgn c_p(1)=sgn(alpha u+delta v) True; time 363 s
+   (N(f)-N(f_1), number of changed signs): [(-2, 2), (0, 0), (0, 0), (-2, 2), (-2, 2), (-2, 2), (-4, 4), (0, 0), (2, 2), (0, 0), (2, 2), (0, 0), (2, 2), (2, 2), (2, 2), (0, 0), (-2, 2), (0, 0), (0, 0), (2, 2), (-2, 2), (0, 0), (-2, 2), (-2, 2), (-2, 6), (-4, 4), (0, 4), (-4, 4), (0, 0), (-2, 2), (-2, 2), (-2, 2), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (-2, 2), (2, 6), (-2, 2), (6, 6), (-2, 6), (-2, 2), (0, 0), (-4, 4), (0, 0), (-2, 2), (-2, 2), (0, 0), (-2, 2), (0, 0), (-2, 2), (-4, 4)]
+f_1 #1: N=25, #T=22 (pairs 11), private pairs 4, c_u=18, parity rule True, beta(-p) rule True, sign vectors 2048, additive True private loop lengths [16.2, 29.5, 16.6, 15.9]
+f_1 #2: N=45, #T=22 (pairs 11), private pairs 7, c_u=34, parity rule True, beta(-p) rule True, sign vectors 2048, additive True private loop lengths [31.4, 164.6, 16.0, 15.9, 15.3, 16.4, 47.4]
+   skipped: count ok True other saddles keep sign False
+f_1 #3: N=43, #T=12 (pairs 6), private pairs 5, c_u=36, parity rule True, beta(-p) rule True, sign vectors 64, additive True private loop lengths [15.4, 15.5, 16.6, 17.7, 101.4]
+  f_1 not used: ends
+f_1 #5: N=43, #T=22 (pairs 11), private pairs 8, c_u=30, parity rule True, beta(-p) rule True, sign vectors 2048, additive True private loop lengths [16.8, 46.3, 17.2, 17.4, 16.6, 16.5, 37.1, 71.4]
+  f_1 not used: ends
+  f_1 not used: ends
+f_1 #8: N=23, #T=16 (pairs 8), private pairs 5, c_u=14, parity rule True, beta(-p) rule True, sign vectors 256, additive True private loop lengths [111.8, 51.6, 16.0, 15.5, 28.4]
+   skipped: count ok True other saddles keep sign False
+   skipped: count ok True other saddles keep sign False
+   skipped: count ok True other saddles keep sign False
+n=25 eps1=0.035 delta=0.007778 h=0.45: agree 36, disagree 0, skipped 4; private/T = 58/94; additivity True; sgn c_p(1)=sgn(alpha u+delta v) False; time 313 s
+   (N(f)-N(f_1), number of changed signs): [(4, 4), (2, 2), (0, 4), (0, 0), (4, 4), (2, 2), (2, 2), (4, 4), (2, 2), (0, 0), (0, 0), (0, 0), (0, 0), (0, 4), (0, 0), (2, 2), (0, 0), (0, 0), (0, 0), (-2, 2), (0, 0), (-2, 2), (0, 0), (0, 0), (-2, 2), (0, 0), (0, 0), (0, 4), (0, 0), (0, 0), (0, 0), (2, 2), (0, 0), (2, 2), (0, 0), (0, 0)]
+f_1 #1: N=102, #T=16 (pairs 8), private pairs 7, c_u=86, parity rule True, beta(-p) rule True, sign vectors 256, additive True private loop lengths [63.6, 31.3, 16.3, 51.8, 33.5, 15.6, 19.0]
+f_1 #2: N=96, #T=22 (pairs 11), private pairs 6, c_u=78, parity rule True, beta(-p) rule True, sign vectors 2048, additive True private loop lengths [157.9, 15.8, 112.7, 81.8, 30.3, 18.6]
+   skipped: count ok True other saddles keep sign False
+   skipped: count ok True other saddles keep sign False
+f_1 #3: N=114, #T=22 (pairs 11), private pairs 10, c_u=100, parity rule True, beta(-p) rule True, sign vectors 2048, additive True private loop lengths [392.2, 16.3, 15.8, 15.7, 108.1, 15.6, 218.5, 16.6, 102.9, 16.4]
+f_1 #4: N=118, #T=14 (pairs 7), private pairs 6, c_u=108, parity rule True, beta(-p) rule True, sign vectors 128, additive True private loop lengths [31.2, 52.6, 160.7, 15.9, 41.6, 33.5]
+f_1 #5: N=92, #T=26 (pairs 13), private pairs 13, c_u=66, parity rule True, beta(-p) rule True, sign vectors 3000, additive True private loop lengths [64.0, 17.7, 15.6, 15.5, 16.4, 38.2, 28.8, 41.1, 15.8, 15.8, 86.9, 17.0, 15.7]
+f_1 #6: N=106, #T=10 (pairs 5), private pairs 3, c_u=96, parity rule True, beta(-p) rule True, sign vectors 32, additive True private loop lengths [15.4, 16.9, 18.0]
+n=40 eps1=0.012 delta=0.003429 h=0.45: agree 34, disagree 0, skipped 2; private/T = 90/110; additivity True; sgn c_p(1)=sgn(alpha u+delta v) True; time 1022 s
+   (N(f)-N(f_1), number of changed signs): [(0, 0), (-2, 2), (-2, 2), (-2, 2), (2, 2), (-4, 4), (-4, 4), (0, 0), (-2, 2), (0, 0), (-2, 6), (0, 4), (0, 4), (0, 4), (0, 4), (0, 0), (-4, 4), (0, 0), (2, 2), (-4, 4), (2, 2), (-2, 2), (0, 4), (2, 2), (2, 6), (4, 4), (0, 0), (-2, 6), (2, 2), (0, 4), (-2, 2), (-2, 2), (0, 4), (-2, 2)]
+f_1 #1: N=213, #T=28 (pairs 14), private pairs 13, c_u=194, parity rule True, beta(-p) rule True, sign vectors 3000, additive True private loop lengths [71.5, 28.6, 49.8, 16.3, 15.8, 16.7, 75.5, 29.3, 171.7, 31.1, 16.0, 33.2, 16.0]
+f_1 #2: N=229, #T=18 (pairs 9), private pairs 9, c_u=208, parity rule True, beta(-p) rule True, sign vectors 512, additive True private loop lengths [17.4, 39.4, 115.6, 39.7, 102.7, 19.7, 16.0, 56.0, 15.8]
+f_1 #3: N=219, #T=20 (pairs 10), private pairs 9, c_u=204, parity rule True, beta(-p) rule True, sign vectors 1024, additive True private loop lengths [432.7, 30.6, 158.5, 15.9, 27.6, 53.9, 16.5, 16.3, 16.0]
+   skipped: count ok True other saddles keep sign False
+f_1 #4: N=245, #T=24 (pairs 12), private pairs 9, c_u=240, parity rule True, beta(-p) rule True, sign vectors 3000, additive True private loop lengths [54.1, 155.7, 15.8, 40.0, 15.8, 184.4, 49.0, 49.4, 339.4]
+f_1 #5: N=207, #T=20 (pairs 10), private pairs 8, c_u=190, parity rule True, beta(-p) rule True, sign vectors 1024, additive True private loop lengths [15.7, 267.1, 47.2, 16.1, 15.8, 20.9, 52.3, 16.4]
+n=61 eps1=0.008 delta=0.002286 h=0.45: agree 29, disagree 0, skipped 1; private/T = 96/110; additivity True; sgn c_p(1)=sgn(alpha u+delta v) True; time 2771 s
+   (N(f)-N(f_1), number of changed signs): [(-8, 8), (-4, 4), (-6, 6), (2, 2), (-2, 6), (-4, 4), (-2, 2), (2, 2), (0, 0), (0, 0), (-2, 2), (-2, 2), (-2, 2), (2, 2), (2, 2), (2, 2), (4, 4), (0, 0), (0, 0), (2, 6), (2, 2), (4, 4), (2, 2), (2, 2), (2, 2), (0, 0), (2, 2), (0, 0), (0, 0)]
+Traceback (most recent call last):
+  File "/agent/repos/nazarov-problems/targets/nodal-variance-lower/code_audit_B/signs_topology.py", line 234, in <module>
+    main(n, eps, n1, n2, seed, fac=float(sys.argv[6]) if len(sys.argv) > 6 else 3.5)
+  File "/agent/repos/nazarov-problems/targets/nodal-variance-lower/code_audit_B/signs_topology.py", line 168, in main
+    D = setup(At, z, eps, h)
+        ^^^^^^^^^^^^^^^^^^^^
+  File "/agent/repos/nazarov-problems/targets/nodal-variance-lower/code_audit_B/signs_topology.py", line 124, in setup
+    N, ok, d = Q.count(detail=True)
+               ^^^^^^^^^^^^^^^^^^^^
+  File "/agent/repos/nazarov-problems/targets/nodal-variance-lower/code_audit_B/charts.py", line 205, in count
+    cr = self.crit(sp, extra)
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/agent/repos/nazarov-problems/targets/nodal-variance-lower/code_audit_B/charts.py", line 132, in crit
+    v, g1, g2, a, b, c, e1, e2 = self.ev(x[act], 2)
+                                 ^^^^^^^^^^^^^^^^^^
+  File "/agent/repos/nazarov-problems/targets/nodal-variance-lower/code_audit_B/charts.py", line 112, in ev
+    ftt = s.ev(th, ph, dx=2); ftp = s.ev(th, ph, dx=1, dy=1); fpp = s.ev(th, ph, dy=2)
+                                                                    ^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/scipy/interpolate/_fitpack2.py", line 1663, in ev
+    return self.__call__(xi, yi, dx=dx, dy=dy, grid=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/scipy/interpolate/_fitpack2.py", line 1455, in __call__
+    z, ier = _fitpack.pardeu(tx, ty, c, kx, ky, dx, dy, x, y)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+
+== two_point.py
+plane wave: det/min(rho,1)^10
+  min 6.606e-07  max 5.856e-02  at rho->0 8.477e-07
+n=3: min 2.026e-07 at rho=1.000, max 2.289e-02, rho->0: 2.453e-07; max |K| for bar d>=1: 0.7644
+n=5: min 4.398e-07 at rho=1.000, max 3.606e-02, rho->0: 5.514e-07; max |K| for bar d>=1: 0.7649
+n=10: min 5.949e-07 at rho=1.000, max 4.795e-02, rho->0: 7.585e-07; max |K| for bar d>=1: 0.7651
+n=30: min 6.526e-07 at rho=1.000, max 5.738e-02, rho->0: 8.368e-07; max |K| for bar d>=1: 0.7652
+n=100: min 6.599e-07 at rho=1.000, max 6.093e-02, rho->0: 8.467e-07; max |K| for bar d>=1: 0.7652
+n=400: min 6.606e-07 at rho=1.000, max 6.208e-02, rho->0: 8.476e-07; max |K| for bar d>=1: 0.7652
+conditional second moments (4.2), plane wave: eps, rho/eps^(1/3), (s,s'), E|det det|, max|cond mean|, max cond var
+  1e-01 1.0 (+1e-01,-1e-01)  911.6995  5.545  0.002
+  1e-01 1.0 (+1e-01,+1e-01)  0.0000  0.100  0.002
+  1e-01 1.5 (+1e-01,-1e-01)  33.2341  2.451  0.004
+  1e-01 1.5 (+1e-01,+1e-01)  0.0000  0.099  0.004
+  1e-01 3.0 (+1e-01,-1e-01)  0.0963  0.595  0.015
+  1e-01 3.0 (+1e-01,+1e-01)  0.0007  0.098  0.015
+  1e-02 1.0 (+1e-02,-1e-02)  44.1628  2.583  0.000
+  1e-02 1.0 (+1e-02,+1e-02)  0.0000  0.010  0.000
+  1e-02 1.5 (+1e-02,-1e-02)  1.7002  1.147  0.001
+  1e-02 1.5 (+1e-02,+1e-02)  0.0000  0.010  0.001
+  1e-02 3.0 (+1e-02,-1e-02)  0.0067  0.285  0.003
+  1e-02 3.0 (+1e-02,+1e-02)  0.0000  0.010  0.003
+  1e-04 1.0 (+1e-04,-1e-04)  0.0962  0.557  0.000
+  1e-04 1.0 (+1e-04,+1e-04)  0.0000  0.000  0.000
+  1e-04 1.5 (+1e-04,-1e-04)  0.0038  0.248  0.000
+  1e-04 1.5 (+1e-04,+1e-04)  0.0000  0.000  0.000
+  1e-04 3.0 (+1e-04,-1e-04)  0.0000  0.062  0.000
+  1e-04 3.0 (+1e-04,+1e-04)  0.0000  0.000  0.000
+  1e-06 1.0 (+1e-06,-1e-06)  0.0002  0.120  0.000
+  1e-06 1.0 (+1e-06,+1e-06)  0.0000  0.000  0.000
+  1e-06 1.5 (+1e-06,-1e-06)  0.0000  0.053  0.000
+  1e-06 1.5 (+1e-06,+1e-06)  0.0000  0.000  0.000
+  1e-06 3.0 (+1e-06,-1e-06)  0.0000  0.013  0.000
+  1e-06 3.0 (+1e-06,+1e-06)  0.0000  0.000  0.000
+
+== gauss_lemmas.py
+Lemma 6.1: smallest eigenvalue of S - (1-Q)/2 and tr Q against 4 E
+  n=20 m=8: E=1.55, dim B=1, min eig 6.27e-02, max trQ/(4E)=0.161
+  n=20 m=20: E=7.84, dim B=6, min eig 1.20e-01, max trQ/(4E)=0.191
+  n=20 m=45: E=63.52, dim B=23, min eig -1.13e-13, max trQ/(4E)=0.087
+  n=20 m=80: E=188.53, dim B=49, min eig -3.49e-10, max trQ/(4E)=0.053
+  n=60 m=8: E=0.35, dim B=0, min eig 1.54e-01, max trQ/(4E)=0.000
+  n=60 m=20: E=5.28, dim B=2, min eig 7.93e-02, max trQ/(4E)=0.095
+  n=60 m=45: E=33.57, dim B=16, min eig 4.99e-03, max trQ/(4E)=0.119
+  n=60 m=80: E=81.32, dim B=34, min eig 2.58e-03, max trQ/(4E)=0.105
+Lemma 6.2: smallest variance found over signs, lower bound by the smallest eigenvalue, c2 #I* - 2 trQ
+  m=40 trQ=1 spread        min var 5.20  (eig bound 3.22)  sum of parts of order>=2: 3.42   c2#I*-2trQ = 0.04
+  m=40 trQ=1 concentrated  min var 6.50  (eig bound 3.47)  sum of parts of order>=2: 3.50   c2#I*-2trQ = 0.04
+  m=40 trQ=3 spread        min var 4.78  (eig bound 3.13)  sum of parts of order>=2: 3.48   c2#I*-2trQ = -3.96
+  m=40 trQ=3 concentrated  min var 5.85  (eig bound 3.04)  sum of parts of order>=2: 3.48   c2#I*-2trQ = -3.96
+  m=40 trQ=6 spread        min var 4.19  (eig bound 3.07)  sum of parts of order>=2: 3.42   c2#I*-2trQ = -9.96
+  m=40 trQ=6 concentrated  min var 4.94  (eig bound 1.25)  sum of parts of order>=2: 3.00   c2#I*-2trQ = -10.22
+  m=40 trQ=10 spread        min var 3.96  (eig bound 2.55)  sum of parts of order>=2: 3.33   c2#I*-2trQ = -18.01
+  m=40 trQ=10 concentrated  min var 4.34  (eig bound 1.43)  sum of parts of order>=2: 2.69   c2#I*-2trQ = -18.37
+  m=40 trQ=15 spread        min var 3.62  (eig bound 2.43)  sum of parts of order>=2: 2.95   c2#I*-2trQ = -28.17
+  m=40 trQ=15 concentrated  min var 3.59  (eig bound 0.28)  sum of parts of order>=2: 2.29   c2#I*-2trQ = -28.63
+  m=80 trQ=1 spread        min var 10.90  (eig bound 6.80)  sum of parts of order>=2: 7.00   c2#I*-2trQ = 2.07
+  m=80 trQ=1 concentrated  min var 12.45  (eig bound 6.75)  sum of parts of order>=2: 6.94   c2#I*-2trQ = 2.07
+  m=80 trQ=3 spread        min var 10.08  (eig bound 6.58)  sum of parts of order>=2: 6.96   c2#I*-2trQ = -1.93
+  m=80 trQ=3 concentrated  min var 12.06  (eig bound 5.66)  sum of parts of order>=2: 6.94   c2#I*-2trQ = -1.93
+  m=80 trQ=6 spread        min var 9.37  (eig bound 6.46)  sum of parts of order>=2: 6.98   c2#I*-2trQ = -7.93
+  m=80 trQ=6 concentrated  min var 11.43  (eig bound 6.27)  sum of parts of order>=2: 6.87   c2#I*-2trQ = -7.98
+  m=80 trQ=10 spread        min var 8.60  (eig bound 6.11)  sum of parts of order>=2: 6.85   c2#I*-2trQ = -15.93
+  m=80 trQ=10 concentrated  min var 10.61  (eig bound 5.29)  sum of parts of order>=2: 6.74   c2#I*-2trQ = -16.03
+  m=80 trQ=15 spread        min var 8.49  (eig bound 6.01)  sum of parts of order>=2: 6.89   c2#I*-2trQ = -25.93
+  m=80 trQ=15 concentrated  min var 9.29  (eig bound 4.88)  sum of parts of order>=2: 6.07   c2#I*-2trQ = -26.38
+c2(3 sqrt 2) = Phi(6)Phi(-6)-phi(6)^2 = 9.866e-10
+one constraint, b=0, equal signs: Var/m = 0.0908; 1/4 - 1/(2 pi) = 0.0908
+
+== density.py, small_n.py
+n=20, 40 samples, saddles/n^2 = 0.600
+  eps=0.200: E#T_+ =    34.6, #T_+/(eps n^2) = 0.4322, E(eps) =    28.40, E/(eps^2 n^3) = 0.0888 (pairs at distance >=1: 0.0884), m(m-1)/(2n+1) =    29.08, smallest distance (median) 1.696, eps^(1/3) = 0.585
+  eps=0.100: E#T_+ =    18.0, #T_+/(eps n^2) = 0.4500, E(eps) =     7.78, E/(eps^2 n^3) = 0.0972 (pairs at distance >=1: 0.0968), m(m-1)/(2n+1) =     7.82, smallest distance (median) 2.561, eps^(1/3) = 0.464
+  eps=0.050: E#T_+ =     9.7, #T_+/(eps n^2) = 0.4838, E(eps) =     2.23, E/(eps^2 n^3) = 0.1117 (pairs at distance >=1: 0.1100), m(m-1)/(2n+1) =     2.27, smallest distance (median) 4.408, eps^(1/3) = 0.368
+  eps=0.025: E#T_+ =     4.8, #T_+/(eps n^2) = 0.4825, E(eps) =     0.58, E/(eps^2 n^3) = 0.1168 (pairs at distance >=1: 0.1098), m(m-1)/(2n+1) =     0.57, smallest distance (median) 6.486, eps^(1/3) = 0.292
+n=40, 16 samples, saddles/n^2 = 0.591
+  eps=0.200: E#T_+ =   132.3, #T_+/(eps n^2) = 0.4135, E(eps) =   217.30, E/(eps^2 n^3) = 0.0849 (pairs at distance >=1: 0.0847), m(m-1)/(2n+1) =   217.49, smallest distance (median) 1.374, eps^(1/3) = 0.585
+  eps=0.100: E#T_+ =    67.1, #T_+/(eps n^2) = 0.4195, E(eps) =    56.36, E/(eps^2 n^3) = 0.0881 (pairs at distance >=1: 0.0879), m(m-1)/(2n+1) =    56.20, smallest distance (median) 1.714, eps^(1/3) = 0.464
+  eps=0.050: E#T_+ =    34.2, #T_+/(eps n^2) = 0.4273, E(eps) =    14.56, E/(eps^2 n^3) = 0.0910 (pairs at distance >=1: 0.0904), m(m-1)/(2n+1) =    14.52, smallest distance (median) 2.870, eps^(1/3) = 0.368
+  eps=0.025: E#T_+ =    17.0, #T_+/(eps n^2) = 0.4250, E(eps) =     3.52, E/(eps^2 n^3) = 0.0881 (pairs at distance >=1: 0.0881), m(m-1)/(2n+1) =     3.54, smallest distance (median) 4.460, eps^(1/3) = 0.292
+n=80, 6 samples, saddles/n^2 = 0.585
+  eps=0.200: E#T_+ =   532.5, #T_+/(eps n^2) = 0.4160, E(eps) =  1757.46, E/(eps^2 n^3) = 0.0858 (pairs at distance >=1: 0.0858), m(m-1)/(2n+1) =  1759.35, smallest distance (median) 0.951, eps^(1/3) = 0.585
+  eps=0.100: E#T_+ =   268.8, #T_+/(eps n^2) = 0.4201, E(eps) =   449.24, E/(eps^2 n^3) = 0.0877 (pairs at distance >=1: 0.0877), m(m-1)/(2n+1) =   447.64, smallest distance (median) 1.266, eps^(1/3) = 0.464
+  eps=0.050: E#T_+ =   133.7, #T_+/(eps n^2) = 0.4177, E(eps) =   111.84, E/(eps^2 n^3) = 0.0874 (pairs at distance >=1: 0.0871), m(m-1)/(2n+1) =   110.55, smallest distance (median) 1.266, eps^(1/3) = 0.368
+  eps=0.025: E#T_+ =    66.0, #T_+/(eps n^2) = 0.4125, E(eps) =    27.39, E/(eps^2 n^3) = 0.0856 (pairs at distance >=1: 0.0850), m(m-1)/(2n+1) =    26.90, smallest distance (median) 1.855, eps^(1/3) = 0.292
+n=1: mean 1.00 (1.0000 n^2), var 0.000 (0.0000 n^2), parity ok True, not ok 0, values [(1, 20)]
+n=2: mean 2.00 (0.5000 n^2), var 0.000 (0.0000 n^2), parity ok True, not ok 0, values [(2, 60)]
+n=3: mean 2.35 (0.2607 n^2), var 0.880 (0.0978 n^2), parity ok True, not ok 0, values [(1, 49), (3, 101)]
+n=4: mean 3.40 (0.2125 n^2), var 1.213 (0.0758 n^2), parity ok True, not ok 0, values [(2, 52), (4, 91), (6, 7)]
+n=5: mean 3.56 (0.1424 n^2), var 2.646 (0.1059 n^2), parity ok True, not ok 0, values [(1, 16), (3, 47), (5, 30), (7, 7)]
+n=6: mean 4.92 (0.1367 n^2), var 4.194 (0.1165 n^2), parity ok True, not ok 0, values [(2, 16), (4, 41), (6, 29), (8, 9), (10, 5)]
+n=8: mean 6.20 (0.0969 n^2), var 8.093 (0.1265 n^2), parity ok True, not ok 0, values [(2, 4), (4, 18), (6, 22), (8, 8), (10, 3), (12, 3), (14, 1), (16, 1)]
+n=11: mean 9.95 (0.0822 n^2), var 14.998 (0.1239 n^2), parity ok True, not ok 0, values [(1, 1), (5, 8), (7, 2), (9, 9), (11, 8), (13, 7), (15, 1), (17, 4)]

@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+Output of bodies.py (evidence only)
+cube         Phi = 1.8231, V = 0.01558, all links of the chain hold: True
+octahedron   Phi = 1.5775, V = 0.01217, all links of the chain hold: True
+icosahedron  Phi = 1.2009, V = 0.00204, all links of the chain hold: True
+cylinder     Phi = 1.4663, V = 0.00958, all links of the chain hold: True
+double cone  Phi = 1.2843, V = 0.00687, all links of the chain hold: True
+150 random polytopes: min Phi = 1.2402, min (Phi-1)/V = 41.10, all links of the chain hold: True
+Remark 3.7: (4/9) J_3^4/J_4^3 = 0.771734

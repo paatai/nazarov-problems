@@ -1,0 +1,8 @@
+samples 500  seed 7
+R=  10  mean N/R^2=0.00596  Var N/R^2=0.0052  Var N/R^3=0.000523  (discs per sample 180)
+R=  20  mean N/R^2=0.00928  Var N/R^2=0.0084  Var N/R^3=0.000422  (discs per sample 32)
+R=  40  mean N/R^2=0.01157  Var N/R^2=0.0111  Var N/R^3=0.000276  (discs per sample 4)
+R=  80  mean N/R^2=0.01304  Var N/R^2=0.0119  Var N/R^3=0.000149  (discs per sample 2)
+R= 160  mean N/R^2=0.01386  Var N/R^2=0.0145  Var N/R^3=0.000091  (discs per sample 1)
+m(L): L=8: 5.89  L=16: 7.32  L=32: 15.56  L=48: 19.03
+number of components of size in (L/2,L] in the disc of radius 160, mean and variance: L=4: 0.00, 0.00  L=8: 246.32, 359.47  L=16: 58.94, 56.59  L=32: 35.94, 34.15  L=64: 10.93, 10.29  L=128: 2.37, 2.24

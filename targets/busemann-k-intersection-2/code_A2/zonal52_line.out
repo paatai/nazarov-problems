@@ -1,0 +1,75 @@
+discretized ratio of the ellipsoid: exp(0.63511940)
+start  0 kind 0 (0 near ellipsoid, 1 random >=0, 2 random signed): start -2.00e-01, end log(R/R_ell)=+3.997e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.5e-03 [3s]
+start  1 kind 1 (0 near ellipsoid, 1 random >=0, 2 random signed): start -1.09e-01, end log(R/R_ell)=+3.858e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.6e-03 [5s]
+start  2 kind 2 (0 near ellipsoid, 1 random >=0, 2 random signed): start -1.19e-01, end log(R/R_ell)=+3.846e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.6e-03 [8s]
+start  3 kind 0 (0 near ellipsoid, 1 random >=0, 2 random signed): start -1.61e-02, end log(R/R_ell)=+4.001e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.5e-03 [12s]
+start  4 kind 1 (0 near ellipsoid, 1 random >=0, 2 random signed): start -3.17e-01, end log(R/R_ell)=+3.943e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.5e-03 [16s]
+start  5 kind 2 (0 near ellipsoid, 1 random >=0, 2 random signed): start -3.07e-01, end log(R/R_ell)=+3.832e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.6e-03 [19s]
+start  6 kind 0 (0 near ellipsoid, 1 random >=0, 2 random signed): start -2.95e-01, end log(R/R_ell)=+4.001e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.5e-03 [23s]
+start  7 kind 1 (0 near ellipsoid, 1 random >=0, 2 random signed): start -3.02e-02, end log(R/R_ell)=+3.965e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.5e-03 [27s]
+start  8 kind 2 (0 near ellipsoid, 1 random >=0, 2 random signed): start -3.52e-01, end log(R/R_ell)=+3.994e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.5e-03 [30s]
+start  9 kind 0 (0 near ellipsoid, 1 random >=0, 2 random signed): start -4.84e-01, end log(R/R_ell)=+3.990e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.5e-03 [33s]
+start 10 kind 1 (0 near ellipsoid, 1 random >=0, 2 random signed): start -1.88e-01, end log(R/R_ell)=+3.827e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.6e-03 [37s]
+start 11 kind 2 (0 near ellipsoid, 1 random >=0, 2 random signed): start -3.76e-01, end log(R/R_ell)=+3.865e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.6e-03 [41s]
+start 12 kind 0 (0 near ellipsoid, 1 random >=0, 2 random signed): start -1.45e-02, end log(R/R_ell)=+4.001e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.5e-03 [44s]
+start 13 kind 1 (0 near ellipsoid, 1 random >=0, 2 random signed): start -4.41e-01, end log(R/R_ell)=+3.948e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.5e-03 [47s]
+start 14 kind 2 (0 near ellipsoid, 1 random >=0, 2 random signed): start -3.03e-01, end log(R/R_ell)=+3.894e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.5e-03 [50s]
+start 15 kind 0 (0 near ellipsoid, 1 random >=0, 2 random signed): start -5.34e-02, end log(R/R_ell)=+4.001e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.5e-03 [54s]
+start 16 kind 1 (0 near ellipsoid, 1 random >=0, 2 random signed): start -3.79e-01, end log(R/R_ell)=+3.943e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.5e-03 [57s]
+start 17 kind 2 (0 near ellipsoid, 1 random >=0, 2 random signed): start -2.57e-01, end log(R/R_ell)=+4.000e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.5e-03 [61s]
+start 18 kind 0 (0 near ellipsoid, 1 random >=0, 2 random signed): start -4.66e-02, end log(R/R_ell)=+4.001e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.5e-03 [63s]
+start 19 kind 1 (0 near ellipsoid, 1 random >=0, 2 random signed): start -1.23e-01, end log(R/R_ell)=+3.987e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.5e-03 [68s]
+start 20 kind 2 (0 near ellipsoid, 1 random >=0, 2 random signed): start -8.39e-02, end log(R/R_ell)=+3.994e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.5e-03 [72s]
+start 21 kind 0 (0 near ellipsoid, 1 random >=0, 2 random signed): start -3.81e-02, end log(R/R_ell)=+4.001e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.5e-03 [76s]
+start 22 kind 1 (0 near ellipsoid, 1 random >=0, 2 random signed): start -1.55e-01, end log(R/R_ell)=+3.798e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.6e-03 [80s]
+start 23 kind 2 (0 near ellipsoid, 1 random >=0, 2 random signed): start -1.45e-01, end log(R/R_ell)=+3.872e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.6e-03 [84s]
+start 24 kind 0 (0 near ellipsoid, 1 random >=0, 2 random signed): start -1.90e-02, end log(R/R_ell)=+4.001e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.5e-03 [88s]
+start 25 kind 1 (0 near ellipsoid, 1 random >=0, 2 random signed): start -9.38e-02, end log(R/R_ell)=+3.833e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.6e-03 [91s]
+start 26 kind 2 (0 near ellipsoid, 1 random >=0, 2 random signed): start -1.38e-02, end log(R/R_ell)=+3.938e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.5e-03 [95s]
+start 27 kind 0 (0 near ellipsoid, 1 random >=0, 2 random signed): start -2.64e-02, end log(R/R_ell)=+4.001e-06 after 1164 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.5e-03 [96s]
+start 28 kind 1 (0 near ellipsoid, 1 random >=0, 2 random signed): start -4.97e-01, end log(R/R_ell)=+3.825e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.6e-03 [98s]
+start 29 kind 2 (0 near ellipsoid, 1 random >=0, 2 random signed): start -1.66e-01, end log(R/R_ell)=+3.857e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.6e-03 [101s]
+start 30 kind 0 (0 near ellipsoid, 1 random >=0, 2 random signed): start -1.03e-01, end log(R/R_ell)=+4.001e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.5e-03 [104s]
+start 31 kind 1 (0 near ellipsoid, 1 random >=0, 2 random signed): start -4.08e-01, end log(R/R_ell)=+3.840e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.5e-03 [108s]
+start 32 kind 2 (0 near ellipsoid, 1 random >=0, 2 random signed): start -1.29e-01, end log(R/R_ell)=+3.962e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.5e-03 [111s]
+start 33 kind 0 (0 near ellipsoid, 1 random >=0, 2 random signed): start -3.90e-01, end log(R/R_ell)=+4.001e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.5e-03 [115s]
+start 34 kind 1 (0 near ellipsoid, 1 random >=0, 2 random signed): start -4.97e-01, end log(R/R_ell)=+3.992e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.5e-03 [118s]
+start 35 kind 2 (0 near ellipsoid, 1 random >=0, 2 random signed): start -1.47e-01, end log(R/R_ell)=+3.876e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.6e-03 [121s]
+start 36 kind 0 (0 near ellipsoid, 1 random >=0, 2 random signed): start -1.61e-02, end log(R/R_ell)=+4.001e-06 after  930 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.5e-03 [122s]
+start 37 kind 1 (0 near ellipsoid, 1 random >=0, 2 random signed): start -1.23e-01, end log(R/R_ell)=+4.001e-06 after 2828 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.5e-03 [125s]
+start 38 kind 2 (0 near ellipsoid, 1 random >=0, 2 random signed): start -2.89e-01, end log(R/R_ell)=+3.868e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.6e-03 [129s]
+start 39 kind 0 (0 near ellipsoid, 1 random >=0, 2 random signed): start -1.53e-01, end log(R/R_ell)=+4.001e-06 after 2607 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.5e-03 [131s]
+start 40 kind 1 (0 near ellipsoid, 1 random >=0, 2 random signed): start -8.44e-02, end log(R/R_ell)=+3.941e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.5e-03 [133s]
+start 41 kind 2 (0 near ellipsoid, 1 random >=0, 2 random signed): start -3.66e-01, end log(R/R_ell)=+3.792e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.6e-03 [135s]
+start 42 kind 0 (0 near ellipsoid, 1 random >=0, 2 random signed): start -2.21e-02, end log(R/R_ell)=+4.001e-06 after 2405 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.5e-03 [138s]
+start 43 kind 1 (0 near ellipsoid, 1 random >=0, 2 random signed): start -5.64e-01, end log(R/R_ell)=+3.797e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.6e-03 [141s]
+start 44 kind 2 (0 near ellipsoid, 1 random >=0, 2 random signed): start -4.12e-02, end log(R/R_ell)=+3.794e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.6e-03 [145s]
+start 45 kind 0 (0 near ellipsoid, 1 random >=0, 2 random signed): start -1.37e-01, end log(R/R_ell)=+4.001e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.5e-03 [149s]
+start 46 kind 1 (0 near ellipsoid, 1 random >=0, 2 random signed): start -1.44e-02, end log(R/R_ell)=+3.966e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.5e-03 [152s]
+start 47 kind 2 (0 near ellipsoid, 1 random >=0, 2 random signed): start -7.86e-02, end log(R/R_ell)=+3.810e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.6e-03 [156s]
+start 48 kind 0 (0 near ellipsoid, 1 random >=0, 2 random signed): start -7.48e-02, end log(R/R_ell)=+4.001e-06 after 2796 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.5e-03 [160s]
+start 49 kind 1 (0 near ellipsoid, 1 random >=0, 2 random signed): start -1.31e-01, end log(R/R_ell)=+3.871e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.6e-03 [163s]
+start 50 kind 2 (0 near ellipsoid, 1 random >=0, 2 random signed): start -1.17e-01, end log(R/R_ell)=+3.802e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.6e-03 [166s]
+start 51 kind 0 (0 near ellipsoid, 1 random >=0, 2 random signed): start -4.08e-01, end log(R/R_ell)=+4.001e-06 after 2735 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.5e-03 [168s]
+start 52 kind 1 (0 near ellipsoid, 1 random >=0, 2 random signed): start -1.98e-01, end log(R/R_ell)=+3.877e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.6e-03 [171s]
+start 53 kind 2 (0 near ellipsoid, 1 random >=0, 2 random signed): start -1.93e-01, end log(R/R_ell)=+3.867e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.6e-03 [174s]
+start 54 kind 0 (0 near ellipsoid, 1 random >=0, 2 random signed): start -8.46e-02, end log(R/R_ell)=+4.001e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.5e-03 [178s]
+start 55 kind 1 (0 near ellipsoid, 1 random >=0, 2 random signed): start -1.51e-02, end log(R/R_ell)=+3.974e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.5e-03 [181s]
+start 56 kind 2 (0 near ellipsoid, 1 random >=0, 2 random signed): start -7.85e-02, end log(R/R_ell)=+3.806e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.6e-03 [185s]
+start 57 kind 0 (0 near ellipsoid, 1 random >=0, 2 random signed): start -2.61e-01, end log(R/R_ell)=+4.001e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.5e-03 [188s]
+start 58 kind 1 (0 near ellipsoid, 1 random >=0, 2 random signed): start -4.01e-01, end log(R/R_ell)=+3.820e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.5e-03 [191s]
+start 59 kind 2 (0 near ellipsoid, 1 random >=0, 2 random signed): start -2.78e-01, end log(R/R_ell)=+3.848e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.5e-03 [195s]
+largest log(R/R_ellipsoid) = +4.001e-06
+discretized ratio of the ellipsoid: exp(0.63493757)
+h=0.100 excess over discretized ellipsoid ratio: 3.62e-06 -8.24e-06 -9.02e-06   R0=0.63493757
+discretized ratio of the ellipsoid: exp(0.63511940)
+h=0.050 excess over discretized ellipsoid ratio: 3.75e-06 -5.08e-06 -5.87e-06   R0=0.63511940
+discretized ratio of the ellipsoid: exp(0.63518072)
+h=0.025 excess over discretized ellipsoid ratio: 4.19e-06 -1.85e-06 -8.30e-06   R0=0.63518072
+exact log-ratio of the ellipsoid on the whole line: 0.63561077
+discretized ratio of the ellipsoid: exp(0.63511940)
+L=16 h=0.05: discretized ellipsoid 0.63511940, best found 0.63512315, best minus exact -4.88e-04
+discretized ratio of the ellipsoid: exp(0.63550611)
+L=24 h=0.05: discretized ellipsoid 0.63550611, best found 0.63550616, best minus exact -1.05e-04
+discretized ratio of the ellipsoid: exp(0.63551325)
+L=32 h=0.05: discretized ellipsoid 0.63551325, best found 0.63551330, best minus exact -9.75e-05

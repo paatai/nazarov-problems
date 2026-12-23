@@ -84,6 +84,9 @@ the majorant argument). **Hostile only:** Theorem B4 (the rate) and Lemma U as a
 bound). Credit: the upper half of B2, and all of B2 for h ≥ 0, follow from Krishnapur's Theorem 3 (whose upper-half proof is omitted in the arXiv
 text); B3's large-c asymptotics follow from Ghosh–Nishry (2019); new as far as we can tell: the uniform theorem B1 with a complete proof (including the
 uniform overcrowding bound), the two-circle event for signed h, the rate B4.
+
+*Update (22 December 2026, 23:18 PT):* Theorem B4 and Lemma U have been checked since then. They are Theorem 6.4 and Lemma 6.9 of version 2 of `paper/gef-deviations` (8 December 2026); both audits of that version derived them again in full. There is no separate blind reconstruction.
+
 **N078 stays PARTIAL**, now stronger: the huge-deviation regime t ≫ r³ (λ ≫ r²) is settled at the level of log-asymptotics, uniformly in r; still
 open: the exact rate function for t ≍ r and the fixed-c limit at t = cr³. Next: version 2 of `paper/gef-deviations/` (new section), then two v2 paper
 audits.

@@ -1,0 +1,869 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The factorization formula for Brownian polymers in random fields correlated in time},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\sE}{\mathsf{E}}
+\newcommand{\sC}{\mathsf{C}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\gG}{\mathfrak{g}}
+\newcommand{\bq}{\bar q}
+\newcommand{\bL}{\beta_{L^2}}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Id}{Id}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\midd}{mid}
+
+\begin{document}
+
+\title[Factorization in fields correlated in time]{The factorization formula for Brownian polymers\\ in random fields correlated in time}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 60K37; Secondary 82D60, 60G60, 60H15}
+\keywords{directed polymers, Brownian polymer, random field correlated in time, factorization formula, local limit theorem, cluster expansion, weak disorder}
+
+\begin{abstract}
+For directed polymers on the lattice in dimension $d\ge3$, in an independent environment and at high temperature, Hurth, Khanin, Navarro Lameda and Nazarov proved that the point-to-point partition function, divided by the transition probability of the walk, is the product of a forward and a backward limit, up to an error that is small in $L^1$, for all end points $x,y$ with $\|x-y\|<(t-s)^\sigma$, $\sigma<1$. They expect a similar formula in continuous space and time if the correlations of the random field decay sufficiently fast. We prove such a formula, for small coupling, for the Brownian polymer in a stationary random field $\xi(t,x)$ that is correlated in time. We treat three classes of fields: fields with a finite range of dependence in time, Gaussian fields, and functionals of a space-time noise; in the last two classes the dependence decays exponentially in time. In space it has to decay faster than $|x|^{-2}$. The mean of the partition function takes the place of the transition probability, and the end points are close to a line with a drift, which vanishes if the law of the field is symmetric in space or in time. The error decays polynomially, and it tends to zero in the whole sub-ballistic range. We also prove a local limit theorem for the mean and a factorization with tilted limits for all velocities close to the drift. In the last section we show that for Gaussian noise that is white in time the formula is false in $L^1$ if the coupling lies strictly between the $L^2$ threshold and the critical value of weak disorder.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+Let $S=(S_n)$ be the simple random walk on $\Z^d$, $d\ge3$, with $n$-step transition probabilities $\pi_n(z)$, and let $\xi(z,n)$, $(z,n)\in\Z^d\times\Z$, be independent, identically distributed random variables with $\kappa(\beta)=\la e^{\beta\xi(0,0)}\ra<\infty$, where $\la\cdot\ra$ is the expectation over the field $\xi$. The point-to-point partition function of the directed polymer is
+\begin{equation}\label{eq:lattice}
+Z^{y,t}_{x,s}=\kappa(\beta)^{-(t-s+1)}\,\pi_{t-s}(y-x)\,\sE^{y,t}_{x,s}\exp\Bigl(\beta\sum_{n=s}^t\xi(S_n,n)\Bigr),
+\end{equation}
+where $\sE^{y,t}_{x,s}$ is the expectation for the walk with $S_s=x$, conditioned on $S_t=y$. Its mean is $\pi_{t-s}(y-x)$. Let $Z^\infty_{x,s}$ and $Z^{y,t}_{-\infty}$ be the limits of the point-to-line functions $\sum_yZ^{y,t}_{x,s}$ as $t\to\infty$ and $\sum_xZ^{y,t}_{x,s}$ as $s\to-\infty$. Put $\alpha_d=\sum_{n\ge1}\sum_z\pi_n(z)^2$ and $\lambda_\beta=\kappa(2\beta)\kappa(\beta)^{-2}-1$. Hurth, Khanin, Navarro Lameda and Nazarov \cite[Theorem~2.3]{HKNN} proved that if $\alpha_d\lambda_\beta<1$, then for every $\sigma\in(0,1)$ there is $\vartheta>0$ such that
+\begin{equation}\label{eq:hknn}
+Z^{y,t}_{x,s}=\pi_{t-s}(y-x)\bigl(Z^\infty_{x,s}Z^{y,t}_{-\infty}+\delta^{y,t}_{x,s}\bigr),\qquad\lim_{t-s\to\infty}(t-s)^\vartheta\sup_{\|x-y\|<(t-s)^\sigma}\la|\delta^{y,t}_{x,s}|\ra=0 .
+\end{equation}
+For $\|x-y\|=O(\sqrt{t-s})$ such a formula is due to Sinai \cite{Sin}. In \cite[Section~1]{HKNN} the authors write:
+\begin{quote}
+We believe that a similar factorization formula can be proved in the fully continuous case. For this, one would need to assume that the correlations of the disorder field $\{\xi(x,t): x\in \R^d, t \in \R\}$ are decaying sufficiently fast.
+\end{quote}
+In this paper we prove such a formula for small $\beta$ and for three classes of fields that are correlated in time. For fields that are independent in time see Section~\ref{ss:known}.
+
+\subsection{The setting}\label{ss:setting}
+Let $d\ge3$, and let $\xi=(\xi(t,x))$, $(t,x)\in\R\times\R^d$, be a real random field on a probability space with expectation $\la\cdot\ra$. We always assume that $\xi$ is jointly measurable in $(t,x)$ and the random parameter and that its law is invariant under all translations of $\R\times\R^d$. Let $p_r(z)=(2\pi r)^{-d/2}e^{-|z|^2/(2r)}$, and let $\sE^{y,t}_{x,s}$ be the expectation for the Brownian bridge $B$ with $B_s=x$, $B_t=y$. For $\beta\in\R$ and $s<t$ let
+\begin{equation}\label{eq:Z}
+Z^{y,t}_{x,s}=p_{t-s}(y-x)\,\sE^{y,t}_{x,s}\exp\Bigl(\beta\int_s^t\xi(r,B_r)\,dr\Bigr).
+\end{equation}
+Under the assumptions below and for small $\beta$ this is finite almost surely for every fixed pair of end points. We do not assume that $\xi$ is continuous, and all statements below are for fixed end points.
+
+We say that two continuous paths $\omega,\omega'$ on a time interval are \emph{separated by a slab of width $\ell$} if there are a unit vector $e\in\R^d$ and $c\in\R$ with $e\cdot\omega_r\le c$ and $e\cdot\omega'_r\ge c+\ell$ for all $r$. We consider three classes of fields. In each of them $q$ is a number larger than $2$.
+
+\smallskip
+\noindent\textbf{Class (F): finite range in time.}
+\begin{itemize}
+\item[(F1)] There is $r_0<\infty$ such that for every $a\in\R$ the families $(\xi(t,\cdot))_{t\le a}$ and $(\xi(t,\cdot))_{t\ge a+r_0}$ are independent.
+\item[(F2)] $\la e^{\beta_0|\xi(0,0)|}\ra<\infty$ for some $\beta_0>0$.
+\item[(F3)] There are $C_0<\infty$ and $\beta_2>0$ such that
+\[
+\Bigl|\Cov\Bigl(e^{\beta\int_S\xi(r,\omega_r)\,dr},\,e^{\beta\int_{S'}\xi(r,\omega'_r)\,dr}\Bigr)\Bigr|\le C_0^{\,n}\,\ell^{-q}
+\]
+for all $|\beta|\le\beta_2$, $n\in\N$, $\ell\ge1$, all Borel sets $S,S'\subset[0,n]$ and all continuous paths $\omega,\omega'$ on $[0,n]$ that are separated by a slab of width $\ell$.
+\end{itemize}
+
+\noindent\textbf{Class (G): Gaussian fields.} $\xi$ is a centred Gaussian field, and $\sC(t,x)=\la\xi(0,0)\xi(t,x)\ra$ satisfies $|\sC(t,x)|\le C_0e^{-c_0|t|}(1+|x|)^{-q}$ with some $C_0<\infty$ and $c_0>0$. (A constant mean would only multiply $Z^{y,t}_{x,s}$ by a deterministic factor.)
+
+\smallskip
+\noindent\textbf{Class (M): functionals of a noise.} A \emph{noise} is a family of complete $\sigma$-fields $\cW(Q)$, $Q\subset\R\times\R^d$ Borel, such that $\cW(Q_1),\dots,\cW(Q_n)$ are independent if $Q_1,\dots,Q_n$ are pairwise disjoint, and $\cW(Q\cup Q')$ is generated by $\cW(Q)$ and $\cW(Q')$ up to null sets. (Examples are the $\sigma$-fields of a Gaussian white noise or of a Poisson process.) The field is a sum $\xi=\sum_{i\ge0}\xi_i$ of jointly measurable fields, the law of the sequence $(\xi_i)_{i\ge0}$ is invariant under translations, and there are $\beta_0,c_0>0$ such that for all $i\ge0$, $\ell\ge1$ and $(t,x)$:
+\begin{itemize}
+\item[(M1)] $\xi_i(t,x)$ is $\cW([t-i-1,t+i+1]\times\R^d)$-measurable;
+\item[(M2)] $\la\exp(\beta_0e^{c_0i}|\xi_i(t,x)|)\ra\le2$;
+\item[(M3)] there is a jointly measurable field $\xi_i^\ell$ such that $\xi_i^\ell(t,x)$ is measurable with respect to $\cW([t-i-1,t+i+1]\times\{w:|w-x|<\ell/2\})$ and $\la\exp(\beta_0e^{c_0i}\ell^q|\xi_i(t,x)-\xi_i^\ell(t,x)|)\ra\le2$.
+\end{itemize}
+
+\smallskip
+Condition (F3) follows from (F1) and (F2) if the range of dependence is finite in space, too, and also under a mixing condition in space, or for shot noise with a kernel that has compact support in time and decays fast in space (Proposition~\ref{prop:F}). Class (M) contains the moving averages $\int g(t-t',x-x')\,\hat W(dt',dx')$ of a Gaussian white noise or a compensated Poisson measure $\hat W$ if $|g(t,x)|\le Ce^{-c|t|}(1+|x|)^{-p}$ with $p>2+\frac d2$, and all Lipschitz functions of such fields (Proposition~\ref{prop:M}).
+
+For $\theta\in\R^d$ and $T>0$ we define the \emph{tilted} point-to-line functions
+\begin{equation}\label{eq:ptl}
+Z^{T,(\theta)}_{x,s}=\frac{\int e^{\theta\cdot(y-x)}Z^{y,s+T}_{x,s}\,dy}{\bigl\la\int e^{\theta\cdot(y-x)}Z^{y,s+T}_{x,s}\,dy\bigr\ra},\qquad
+\hat Z^{T,(\theta)}_{y,t}=\frac{\int e^{\theta\cdot(y-x)}Z^{y,t}_{x,t-T}\,dx}{\bigl\la\int e^{\theta\cdot(y-x)}Z^{y,t}_{x,t-T}\,dx\bigr\ra} .
+\end{equation}
+They are non-negative and have mean $1$. Their limits as $T\to\infty$ are denoted by $Z^{\infty,(\theta)}_{x,s}$ and $Z^{y,t,(\theta)}_{-\infty}$. For $\theta=0$ the superscript $(\theta)$ is omitted.
+
+\subsection{Results}\label{ss:results}
+Let $\xi$ belong to one of the classes (F), (G), (M). We fix a number $\gamma$ with
+\begin{equation}\label{eq:gamma}
+0<\gamma<\frac{q-2}2,\qquad\gamma\le\frac{d-2}2,\qquad\gamma\ne1,\qquad\text{and put}\quad\vartheta=\min\{\gamma,1\}.
+\end{equation}
+In the following theorems $\beta_1,\tau_1,c_1,c>0$ and $C<\infty$ and the constants in $O(\cdot)$ depend only on $d$, $\gamma$ and the law of $\xi$. We write $\gG_M$ for the centred Gaussian density with covariance matrix $M$.
+
+\begin{theorem}[The mean]\label{thm:mean}
+Let $|\beta|\le\beta_1$.
+\begin{itemize}
+\item[(a)] There are real-analytic functions $\lambda$ and $a>0$ on $\{\theta\in\R^d:|\theta|<\tau_1\}$ such that
+\begin{equation}\label{eq:transform}
+\Bigl\la\int e^{\theta\cdot y}Z^{y,T}_{0,0}\,dy\Bigr\ra=a(\theta)\,e^{T\lambda(\theta)}\bigl(1+O(e^{-cT})\bigr)\qquad(T\ge1),
+\end{equation}
+and the matrices $\nabla^2\lambda(\theta)$ are positive definite. As $\beta\to0$, $\lambda(\theta)\to\frac12|\theta|^2$ and $a(\theta)\to1$ uniformly, together with all derivatives.
+\item[(b)] Let $m=\nabla\lambda(0)$. If $|v-m|\le c_1$, there is exactly one $\theta(v)$ with $|\theta(v)|<\tau_1$ and $\nabla\lambda(\theta(v))=v$, and $|\theta(v)|\le2|v-m|$. Let $\lambda^*(v)=\theta(v)\cdot v-\lambda(\theta(v))$. If $T=t-s\ge1$ and $v=(y-x)/T$ satisfies $|v-m|\le c_1$, then
+\begin{equation}\label{eq:llt}
+\la Z^{y,t}_{x,s}\ra=\frac{a(\theta(v))\,e^{-T\lambda^*(v)}}{(2\pi T)^{d/2}\bigl(\det\nabla^2\lambda(\theta(v))\bigr)^{1/2}}\bigl(1+O(T^{-1/2})\bigr).
+\end{equation}
+\item[(c)] Let $\Sigma=\nabla^2\lambda(0)$. Then $\la Z^{y,t}_{x,s}\ra=(1+o(1))\,a(0)\,e^{\lambda(0)T}\,\gG_{T\Sigma}(y-x-mT)$ as $T=t-s\to\infty$, uniformly in every range $|y-x-mT|=o(T^{2/3})$.
+\item[(d)] If the law of $\xi$ is invariant under $(t,x)\mapsto(t,-x)$ or under $(t,x)\mapsto(-t,x)$, then $\lambda$ is even, $m=0$, and $T^{2/3}$ in \textup{(c)} can be replaced by $T^{3/4}$.
+\end{itemize}
+\end{theorem}
+
+\begin{theorem}[The limits]\label{thm:limits}
+Let $|\beta|\le\beta_1$ and $|\theta|\le\tau_1$. The limits $Z^{\infty,(\theta)}_{x,s}$ and $Z^{y,t,(\theta)}_{-\infty}$ exist in $L^2$ and have mean $1$. For $T\ge1$ the $L^2$ norms of $Z^{T,(\theta)}_{x,s}-Z^{\infty,(\theta)}_{x,s}$ and $\hat Z^{T,(\theta)}_{y,t}-Z^{y,t,(\theta)}_{-\infty}$ are at most $CT^{-\gamma/2}$, and the $L^2$ norms of $Z^{\infty,(\theta)}_{x,s}-Z^\infty_{x,s}$ and $Z^{y,t,(\theta)}_{-\infty}-Z^{y,t}_{-\infty}$ are at most $C|\theta|^\vartheta$.
+\end{theorem}
+
+\begin{theorem}[Factorization]\label{thm:fact}
+Let $|\beta|\le\beta_1$, $T=t-s\ge1$, $v=(y-x)/T$ and $|v-m|\le c_1$, where $m$ and $\theta(v)$ are as in Theorem~\textup{\ref{thm:mean}}.
+\begin{itemize}
+\item[(a)] $\displaystyle\Bigl\la\Bigl|\frac{Z^{y,t}_{x,s}}{\la Z^{y,t}_{x,s}\ra}-Z^{\infty,(\theta(v))}_{x,s}\,Z^{y,t,(\theta(v))}_{-\infty}\Bigr|\Bigr\ra\le C\,T^{-\vartheta/2}.$
+\item[(b)] Define $\delta^{y,t}_{x,s}$ by $Z^{y,t}_{x,s}=\la Z^{y,t}_{x,s}\ra\bigl(Z^\infty_{x,s}Z^{y,t}_{-\infty}+\delta^{y,t}_{x,s}\bigr)$. Then $\la|\delta^{y,t}_{x,s}|\ra\le C\bigl(T^{-1/2}+|v-m|\bigr)^\vartheta$.
+\end{itemize}
+So for every $\sigma<1$ there is $C_\sigma$ with
+\begin{equation}\label{eq:main}
+\la|\delta^{y,t}_{x,s}|\ra\le C_\sigma(t-s)^{-\vartheta\min\{\frac12,1-\sigma\}}\qquad\text{if }t-s\ge1\text{ and }|y-x-m(t-s)|\le(t-s)^\sigma,
+\end{equation}
+and $\la|\delta^{y,t}_{x,s}|\ra\to0$ as $t-s\to\infty$, uniformly in every range $|y-x-m(t-s)|=o(t-s)$.
+\end{theorem}
+
+For instance, the theorems hold for every stationary field that has an exponential moment and a finite range of dependence in space and time; then $q$ is arbitrary (Proposition~\ref{prop:F}(a)). If $q>d\ne4$, we can take $\gamma=\frac{d-2}2$. Then the exponent in \eqref{eq:main} is $\frac12\min\{\frac12,1-\sigma\}$ for $d=3$ and $\min\{\frac12,1-\sigma\}$ for $d\ge5$. We did not try to find the best exponents.
+
+Theorem~\ref{thm:fact} differs from \eqref{eq:hknn} in two points. In general the first change is necessary; for the second one we show only that in general the drift is not $0$.
+
+(i) \emph{The mean.} For fields correlated in time $\la Z^{y,t}_{x,s}\ra$ is in general not a multiple of the heat kernel, not even asymptotically and for $|y-x|=O(\sqrt{t-s})$, and for $|y-x|\gg(t-s)^{3/4}$ it is not close to any Gaussian kernel. The Gaussian field with covariance $e^{-|t|}e^{-|x|^2/2}$ is an example (Proposition~\ref{prop:nec}(b), (c)). In the range $|y-x-mT|=o(T^{2/3})$, $T=t-s$, one can replace $\la Z^{y,t}_{x,s}\ra$ by the Gaussian kernel $a(0)\,e^{\lambda(0)T}\,\gG_{T\Sigma}(y-x-mT)$ of Theorem~\ref{thm:mean}(c), and the error still tends to $0$ in $L^1$.
+
+(ii) \emph{The drift.} In general $m\ne0$ (Proposition~\ref{prop:nec}(a)). As $m\to0$ for $\beta\to0$, part (a) of the theorem covers all end points with $|y-x|\le c_1(t-s)/2$ if $\beta$ is small. So for $m\ne0$ and $|y-x|\le(t-s)^\sigma$ the formula holds with the two limits tilted by $\theta(v)$, $v=(y-x)/(t-s)$.
+
+The condition $q>2$ is natural. For Gaussian noise that is white in time, with a non-negative spatial covariance of exact order $|x|^{-q}$, weak disorder holds for small $\beta$ if $d\ge3$ and $q>2$, but for no $\beta\ne0$ if $q<2$ (Lacoin \cite[Theorem~1.2]{Lac11}).
+
+\emph{Beyond the $L^2$ region.} Theorem~\ref{thm:fact} is for small $\beta$, and the condition $\alpha_d\lambda_\beta<1$ in \eqref{eq:hknn} describes the $L^2$ region of the lattice model. Our last result shows that an $L^1$ formula with the two infinite limits cannot hold between the $L^2$ threshold and the critical value of weak disorder. We consider the Gaussian model of Mukherjee, Shamov and Zeitouni \cite{MSZ16}, see also \cite{CNN22}. Let $W$ be a Gaussian white noise on $\R\times\R^d$, let $\phi\ge0$ be bounded and measurable on $\R^d$, with compact support and not almost everywhere $0$, and let $\xi(r,x)=\int\phi(x-w)\,W(r,dw)$. This field is white in time. The partition function
+\begin{equation}\label{eq:white}
+Z^{y,t}_{x,s}=p_{t-s}(y-x)\,\sE^{y,t}_{x,s}\exp\Bigl(\beta\int_s^t\!\!\int\phi(B_r-w)\,W(dr,dw)-\frac{\beta^2}2(t-s)\int\phi^2\Bigr)
+\end{equation}
+has the mean $p_{t-s}(y-x)$. Let $Z^T_{x,s}=\int Z^{y,s+T}_{x,s}\,dy$ and $\hat Z^T_{y,t}=\int Z^{y,t}_{x,t-T}\,dx$. These are non-negative martingales in $T$ with mean $1$; let $Z^\infty_{x,s}$ and $Z^{y,t}_{-\infty}$ be their almost sure limits. Let $\bL$ be the supremum of all $\beta\ge0$ with $\sup_T\la(Z^T_{0,0})^2\ra<\infty$, and let $\beta_c$ be the supremum of all $\beta\ge0$ for which the family $(Z^T_{0,0})_{T>0}$ is uniformly integrable. Then $0<\bL\le\beta_c$. For smooth and even $\phi$ the number $\beta_c$ was introduced in \cite[Corollary~2.3]{MSZ16}, where it is shown that $\beta_c<\infty$ and that $Z^\infty_{x,s}>0$ almost surely for $\beta<\beta_c$.
+
+\begin{theorem}[Failure in $L^1$]\label{thm:fail}
+Let $\bL<\beta<\beta_c$ in the model \eqref{eq:white}. There are $\lambda_1>0$ and $c>0$ such that for all $x,y\in\R^d$ and all $s<t$ with $T=t-s\ge1$
+\begin{equation}\label{eq:fail}
+\bigl\la Z^\infty_{x,s}\,Z^{y,t}_{-\infty}\bigr\ra\ge c\,T^{-d/2}\exp\Bigl(\lambda_1T-\frac{(|y-x|+1)^2}T\Bigr).
+\end{equation}
+Hence, if $\delta^{y,t}_{x,s}=Z^{y,t}_{x,s}/p_{t-s}(y-x)-Z^\infty_{x,s}Z^{y,t}_{-\infty}$, then for every $b<\sqrt{\lambda_1}$ the mean $\la|\delta^{y,t}_{x,s}|\ra$ tends to $\infty$ exponentially fast as $t-s\to\infty$, uniformly for $|y-x|\le b(t-s)$.
+\end{theorem}
+
+For $\beta<\bL$ the formula holds in $L^1$ with a polynomial rate \cite{CNN22,CF26}. For all $\beta<\beta_c$ it holds, with a polynomial rate in $L^1$, if the two infinite limits are replaced by the functions $Z^{\sqrt T}_{x,s}$ and $\hat Z^{\sqrt T}_{y,t}$, $T=t-s$ \cite[Theorem~3]{GS26}; so $\delta^{y,t}_{x,s}\to0$ in probability for $|y-x|\le(t-s)^\sigma$, $\sigma<1$. The reason for the failure in $L^1$ is that both infinite limits depend on the noise in the whole time interval $(s,t)$. Remark~\ref{rem:lattice} contains the same statement for the lattice model \eqref{eq:lattice}. So $\alpha_d\lambda_\beta<1$ in \eqref{eq:hknn} cannot be replaced by weak disorder. For the lattice model it is known that the $L^2$ threshold is strictly smaller than the critical value (Birkner and Sun \cite{BS10} for $d\ge4$, Berger and Toninelli \cite{BT10} for $d=3$; see \cite[Theorem~B]{JL24}). For the model \eqref{eq:white} this is expected \cite[Section~1.2]{CNN22}; we do not prove it.
+
+\subsection{What was known}\label{ss:known}
+\emph{Independent environments.} For the lattice model see the beginning of this introduction; beyond the $L^2$ region the factorization, with factors on disjoint time windows, was first proved by Junk \cite[Corollary~1.6]{Jun25}, for $\|x-y\|\le(t-s)^\sigma$, $\sigma<\frac34$, if the point-to-line functions are bounded in $L^p$ for some $p>1+\frac2d$. For $\|x-y\|=O(\sqrt{t-s})$ and all $\beta$ in the weak disorder region, including the critical value, it is due to Junk and Lacoin \cite{JL26}. For continuous time and discrete space, and noise that is white in time, Hurth, Khanin and Navarro Lameda \cite[Theorem~2.4]{HKN26b} proved the formula for every $\sigma<1$ and small $\beta$. In the fully continuous setting Kifer \cite[Theorem~6.1]{Kif} treated the diffusive scale for noise that is independent on disjoint time intervals. For the model \eqref{eq:white} Comets, Cosco and Mukherjee \cite[Lemma~2.3]{CCM20} proved the factorization at the diffusive scale, and Cosco, Nakajima and Nakashima \cite[Theorem~B.1]{CNN22} proved it with a polynomial rate for $\sigma<\frac34$, both in the whole $L^2$ region. In \cite[Remark~B.2]{CNN22} the range $|y-x|=o(t-s)$ is stated; this range, with rates for every $\sigma<1$, is treated in \cite{CF26}. For noise that is white in time, with a smooth spatial covariance that decays exactly like $|x|^{-\kappa}$, $2<\kappa<d$, Gerolla, Hairer and Li \cite[Theorem~1.5]{GHL26} proved the formula with the two infinite limits in every $L^p$, $p<\infty$, if $\beta$ is small depending on $p$. Their error is at most of order $T^{-\mu}(1+T^{-1/2}|y-x|)$ with $T=t-s\ge1$ and $\mu=\frac12-\frac1\kappa$; so it tends to $0$ with a polynomial rate for $|y-x|\le T^\sigma$, $\sigma<1-\frac1\kappa$. For Brownian polymers in a Poisson environment Vargas \cite[Theorem~2.9]{Var06} proved the factorization at the diffusive scale in the $L^2$ region; with factors on disjoint time windows, the unrefereed preprint \cite[Theorem~1.3]{Sh26} states it for $|y-x|=o(t-s)$ in the whole region of weak disorder. In all these models $\la Z^{y,t}_{x,s}\ra$ is the transition kernel of the free path. In \cite{CF26} the noise is invariant in law under the shears $(r,w)\mapsto(r,w+ru)$, so that every end point can be moved to $y=x$. For fields that are correlated in time both properties fail in general.
+
+\emph{Fields correlated in time.} For polymers on $\Z^d$ in an environment with Markov dependence in time, $d\ge3$ and small randomness, Boldrighini, Minlos and Pellegrinotti \cite{BMP02} proved an almost sure central limit theorem (we know only the abstract). For lattice polymers in Markov random fields whose dependence decays exponentially in space and time, $d\ge3$, the unrefereed preprint \cite[Theorems~2.4 and~2.5]{Che24} states that the quenched and the annealed free energy exist and are equal for small $\beta$. For Gaussian fields that are smooth and have a finite range in space and time, $d\ge3$ and small $\beta$, Gu, Ryzhik and Zeitouni \cite{GRZ} and Dunlap, Gu, Ryzhik and Zeitouni \cite{DGRZ} studied solutions of the stochastic heat equation with initial data that vary on the macroscopic scale. The solution with constant initial data, divided by its mean, converges in $L^2$ to a stationary solution, with an error of order $T^{-(d-2)/4}$ \cite[Theorem~1.1]{DGRZ}. This is the part of Theorem~\ref{thm:limits} about $Z^{y,t}_{-\infty}$, $\theta=0$, for such fields. With macroscopic initial data the solution at a given point is close in $L^2$ to the product of the solution of a deterministic heat equation and of the solution with constant initial data \cite[Theorem~1.3]{DGRZ}; this corresponds to a factorization that is averaged over the starting point $x$ on the scale $\sqrt{t-s}$, so that only the factor of the end point remains. In the Gaussian case, central limit theorems for the probability measure on paths with a density proportional to $\la\exp(\beta\int\xi(r,B_r)\,dr)\ra$ were proved by Betz and Spohn \cite{BS05}, in \cite{GRZ} and by Mukherjee \cite{Muk22}. Hurth, Khanin and Navarro Lameda \cite[remark~3 after Theorem~3]{HKN26} write about their results on the semi-discrete model that ``the independence in $x$ and the white behavior in $t$ are purely technical conditions that simplify our proofs; they can be relaxed by considering weakly dependent potentials''; they give no statement.
+
+\emph{Methods.} The scheme of the proof, second moments of two paths and removal of the middle part of the time interval, is that of Sinai \cite{Sin} and Vargas \cite{Var06}. Renewal structures for averaged weights together with second moments of two paths were used by Ioffe and Velenik \cite{IV12} for stretched polymers; a renewal approach to path measures as in \cite{BS05} is due to Mukherjee and Varadhan \cite{MV20}, and it was developed further by Betz and Polzer \cite{BP22} and by Polzer \cite{Pol23}. Expansions in clusters are standard in statistical mechanics.
+
+\emph{Failure in $L^1$.} Comets and Cosco \cite[Conjecture~4.3.2]{CC18} state, as a long-standing conjecture for the Brownian polymer in a Poisson environment, that the formula of Vargas, with the two infinite limits and an error that tends to $0$ in $L^1$, holds in the whole region of weak disorder. By Theorem~\ref{thm:fail} the analogous statement for the model \eqref{eq:white} is false strictly between the two thresholds. For the Poisson environment itself the unrefereed preprint \cite[Theorem~1.5]{Sh26} states that the $L^1$ form fails for special parameters outside the $L^2$ region; it uses the same formula for the mean of the product. For the lattice model Junk and Lacoin note that without a restriction on the overlap of the two time windows there is no guarantee that the product of the factors stays bounded in $L^p$ \cite[Remark~2]{JL26}.
+
+To the best of our knowledge Theorems~\ref{thm:mean}, \ref{thm:fact} and~\ref{thm:fail} are new, and so is Theorem~\ref{thm:limits} in this generality.
+
+\subsection{Idea of the proof}\label{ss:idea}
+We cut time into blocks of length about $1$ and write the weight of a path in each block as $1+\eta$, where $\eta$ is of order $\beta$ in every $L^p$.
+
+\emph{One path.} The mean of the product over all blocks is a sum over families of disjoint intervals of blocks (clusters). A cluster of $n$ blocks has a weight at most $\eps(\beta)e^{-cn}$, where $\eps(\beta)\to0$ as $\beta\to0$. Here the finite range or the exponential decay in time is used. So the mean weights have a renewal structure, also after a tilt $e^{\theta\cdot(y-x)}$. Their generating function has one simple pole near $1$, which defines $\lambda(\theta)$, and Fourier inversion gives Theorem~\ref{thm:mean}.
+
+\emph{Two paths.} We compare the mean of the product of the weights of two paths with the product of the means. The difference is a sum over clusters in which the two paths interact. Such a cluster has a weight at most $\eps(\beta)e^{-cn}(1+\varrho)^{-\bq}$ if the paths have the distance $\varrho$ there; between these clusters one has exactly the product of the mean weights of the two paths. By the local limit theorem two paths that start close to each other are spread over a ball of radius $\sqrt g$ after the time $g$. So an interaction after a gap $g$ costs $Cg^{-\min\{\bq,d\}/2}=Cg^{-1-\gamma}$, which is summable. Hence second moments are bounded, and interactions at a distance at least $\tau$ from the end points contribute $O(\tau^{-\gamma})$.
+
+\emph{Factorization.} Let $X=Z^{y,t}_{x,s}/\la Z^{y,t}_{x,s}\ra$, and let $Y$ be the product of the two point-to-line functions, tilted by $\theta(v)$, on the first and on the last third of the time interval. We expand $\la(X-Y)^2\ra$. Interactions far from both ends contribute $O(T^{-\gamma})$. In all other terms there is a long gap in the middle in which the two paths do not interact. The factors of a path of $X$ and of a path of $Y$ in this gap are nearly equal by the local limit theorem, and the expansion contains the product of two such differences, one for each path. This gives $\la(X-Y)^2\ra\le CT^{-\vartheta}$. The tilt takes the place of the shear invariance: it changes the weight of a path by a function of its end points only. A similar computation removes the tilt.
+
+\subsection{What remains open}
+For fields correlated in time we do not treat: all $\beta$ in the $L^2$ region, or weak disorder with factors on finite time windows; fields that are not Gaussian, have an infinite range in time and satisfy only a mixing condition; decay in time like a power. We do not discuss whether the limits in Theorem~\ref{thm:limits} are positive almost surely; for $\theta=0$ and the fields in \cite{DGRZ} positivity is part of the statement of \cite[Theorem~1.1]{DGRZ}. For the model \eqref{eq:white} we do not treat the case $\beta=\bL$.
+
+\subsection*{Organization}
+Section~\ref{sec:prelim} contains preliminaries and Section~\ref{sec:exp} the expansion in time. Theorem~\ref{thm:mean} is proved in Section~\ref{sec:one}. Sums over interacting clusters are estimated in Section~\ref{sec:two}. Theorem~\ref{thm:limits} is proved in Sections~\ref{sec:lim} and~\ref{sec:tilt}, and Theorem~\ref{thm:fact} in Sections~\ref{sec:fact} and~\ref{sec:tilt}. Section~\ref{sec:ex} contains the examples, and Section~\ref{sec:fail} the proof of Theorem~\ref{thm:fail}.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Conventions}
+$C$ and $c>0$ are constants that depend only on $d$, $\gamma$ and the law of $\xi$; they may change from line to line. We write $\eps$ for numbers $\eps(\beta)\ge0$ that depend on the same data and on $\beta$, with $\eps(\beta)\to0$ as $\beta\to0$; also $\eps$ may change from line to line. ``For small $\beta$'' means for $|\beta|\le\beta_1$, where $\beta_1$ is decreased finitely many times. $\|\cdot\|_p$ is the norm of $L^p$ of the probability space of $\xi$. We fix a number $\bq\in(2,q)$, $\bq\ne d$, with
+\begin{equation}\label{eq:qbar}
+1+\gamma=\tfrac12\min\{\bq,d\}:
+\end{equation}
+if $\gamma<\frac{d-2}2$, then $\bq=2+2\gamma$; if $\gamma=\frac{d-2}2$, then $q>d$ by \eqref{eq:gamma}, and $\bq$ is any number in $(d,q)$. In the classes (G) and (M) we assume $c_0\le1$.
+
+\emph{Blocks.} Let $h_0=\max\{1,r_0\}$ in class (F) and $h_0=1$ in the classes (G) and (M). All blocks have the same length $h\in[h_0,2h_0]$, and \emph{all estimates are uniform in $h$}. For $T\ge h_0$ we shall use $N=\lfloor T/h_0\rfloor$ and $h=T/N$. For a starting time $s$ and $k\in\Z$ let $\Delta_k=[s+(k-1)h,s+kh)$. An \emph{interval} is a set of consecutive integers; $|J|$ is the number of its elements. For a finite set $I\subset\Z$ a \emph{path on $I$} is a function $\omega$ on the closure of $\bigcup_{k\in I}\Delta_k$ with values in $\R^d$ that is continuous on every component of this set. Let
+\[
+X_k(\omega)=\int_{\Delta_k}\xi(r,\omega_r)\,dr,\qquad W_I(\omega)=\exp\Bigl(\beta\sum_{k\in I}X_k(\omega)\Bigr).
+\]
+For paths over $n$ consecutive blocks from $b$ to $b'$ we write $\int\dots d\omega$ for the integral with respect to $p_{nh}(b'-b)$ times the law of the Brownian bridge; if the end point is free, we also integrate over $b'$. So $\la Z^{y,t}_{x,s}\ra=\int\la W_{\{1,\dots,N\}}(\omega)\ra\,d\omega$ over the paths from $x$ to $y$ if $t-s=Nh$.
+
+\subsection{Measurability and moments}
+Let $\omega$ be a path and $S$ a bounded Borel set of times at which it is defined, and let $V=\int_S\xi(r,\omega_r)\,dr$.
+
+(i) \emph{If $\cG$ is a complete $\sigma$-field and $\xi(r,\omega_r)$ is $\cG$-measurable for all $r\in S$, then $V$ is $\cG$-measurable.} Indeed, for bounded random variables $Y$ we have $\la YV\ra=\int_S\la\la Y|\cG\ra\,\xi(r,\omega_r)\ra\,dr=\la\la Y|\cG\ra\,V\ra=\la Y\,\la V|\cG\ra\ra$, where $\la\,\cdot\,|\cG\ra$ is the conditional expectation; so $V=\la V|\cG\ra$ almost surely. In the same way, in class (G) $V$ belongs to the closed linear span $H$ of the variables $\xi(t,x)$ in $L^2$, since $\la YV\ra=\int_S\la Y\xi(r,\omega_r)\ra\,dr=0$ for all $Y\in L^2$ with $Y\perp H$. So $V$ is Gaussian, and its variance is the double integral of the covariance.
+
+(ii) \emph{There is $b_0>0$ with $\la e^{b_0|\xi(0,0)|}\ra<\infty$.} This is clear in the classes (F) and (G). In class (M) let $P_i=Pe^{c_0i/2}$, where $P$ is such that $\sum_{i\ge0}P_i^{-1}=1$. By H\"older's inequality and (M2) $\la\exp(b\sum_i|\xi_i|)\ra\le\prod_i\la\exp(bP_i|\xi_i|)\ra^{1/P_i}\le2$ if $bP\le\beta_0$.
+
+(iii) \emph{For $p\ge1$ there are $b_p>0$ and $C_p$ such that for all $|\beta|\le b_p$, all paths, and all $S$ that are contained in an interval of length $2h_0$}
+\begin{equation}\label{eq:mom}
+\|e^{\beta V}-1\|_p\le C_p\,|\beta|\,|S| .
+\end{equation}
+Indeed, $\|V\|_{2p}\le|S|\,\|\xi(0,0)\|_{2p}$ by Minkowski's inequality. If $4ph_0|\beta|\le b_0$, then Jensen's inequality gives $\la e^{2p|\beta V|}\ra\le\la e^{b_0|\xi(0,0)|}\ra\le C$. Now use $|e^u-1|\le|u|e^{|u|}$ and the Cauchy--Schwarz inequality.
+
+\section{Expansion in time}\label{sec:exp}
+
+\subsection{Factors and covers}
+\emph{Classes} (F) \emph{and} (M). We write $W_I(\omega)=\prod_{\alpha\in\cA(I)}(1+\eta_\alpha(\omega))$, where the factor $\eta_\alpha(\omega)$ depends on $\omega$ in one block $k(\alpha)\in I$, and we attach to $\alpha$ an interval $c(\alpha)\ni k(\alpha)$, its \emph{cover}.
+\begin{itemize}
+\item In class (F) $\alpha=k\in I$, $\eta_k=e^{\beta X_k(\omega)}-1$ and $c(k)=\{k,k+1\}$.
+\item In class (M) $\alpha=(k,i)$ with $k\in I$, $i\ge0$, $\eta_{k,i}=\exp\bigl(\beta\int_{\Delta_k}\xi_i(r,\omega_r)\,dr\bigr)-1$ and $c(k,i)=\{k-i-1,\dots,k+i+1\}$.
+\end{itemize}
+\emph{If $A_1,\dots,A_n$ are finite sets of factors, possibly of different paths, and if the covers of the factors in $A_1,\dots,A_n$ lie in disjoint intervals $J_1<\dots<J_n$, then the families $(\eta_\alpha)_{\alpha\in A_1},\dots,(\eta_\alpha)_{\alpha\in A_n}$ are independent.} In class (F) the blocks of the factors in $A_i$ lie in $J_i\setminus\{\max J_i\}$. So between the blocks that belong to $A_1\cup\dots\cup A_i$ and those that belong to $A_{i+1}$ there is the whole block $\max J_i$, whose length is at least $r_0$, and (F1) can be applied successively. In class (M) $\eta_{k,i}$ is measurable with respect to $\cW\bigl(\bigcup_{l\in c(k,i)}\Delta_l\times\R^d\bigr)$, because $h\ge1$ and the $\Delta_l$ are half open; so the claim follows from the independence of the noise in disjoint sets.
+
+A finite non-empty family of intervals is \emph{connected with union $J$} if $J$ is its union and if it cannot be divided into two non-empty subfamilies with disjoint unions; then $J$ is an interval. Every finite family of intervals is divided in exactly one way into connected subfamilies with pairwise disjoint unions. We call these unions its \emph{clusters}.
+
+For an interval $G\subset\Z$, finite or infinite, and a path $\omega$ on $I$ let
+\begin{equation}\label{eq:AG}
+A[G;\omega]=\sum_A\Bigl\la\prod_{\alpha\in A}\eta_\alpha(\omega)\Bigr\ra,
+\end{equation}
+the sum over all finite sets $A\subset\cA(I)$ with $c(\alpha)\subset G$ for all $\alpha\in A$; the empty set gives $1$. So $A[\Z;\omega]=\la W_I(\omega)\ra$. For a finite interval $J$ let $\varphi_J(\omega)$ be the sum of $\la\prod_{\alpha\in A}\eta_\alpha(\omega)\ra$ over all $A\subset\cA(I)$ whose covers are connected with union $J$. For a path $\omega$ on $I$ and a path $\omega'$ on $I'$ let
+\begin{equation}\label{eq:CJ}
+C_J(\omega,\omega')=\sum_{A,A'}\Cov\Bigl(\prod_{\alpha\in A}\eta_\alpha(\omega),\prod_{\alpha\in A'}\eta_\alpha(\omega')\Bigr),
+\end{equation}
+the sum over all non-empty finite $A\subset\cA(I)$, $A'\subset\cA(I')$ for which the covers of $A$ and of $A'$ together are connected with union $J$. In class (F) all sums are finite; for class (M) the absolute convergence is shown in Section~\ref{ss:M}.
+
+\emph{Class} (G). A \emph{bond of $\omega$} is a pair $b=(i,j)$ with $i\le j$, $i,j\in I$. Its cover is $\{i,\dots,j\}$, and
+\[
+f_b=e^{V_b}-1,\qquad V_b=\kappa_b\,\beta^2\int_{\Delta_i}\int_{\Delta_j}\sC(r-r',\omega_r-\omega_{r'})\,dr'\,dr,\qquad\kappa_b=1\text{ if }i<j,\quad\kappa_b=\tfrac12\text{ if }i=j .
+\]
+Bonds of $\omega'$ are defined in the same way. A \emph{cross-bond} is a pair $b=(i,j)\in I\times I'$; its cover is the interval between $i$ and $j$, and $V_b=\beta^2\int_{\Delta_i}\int_{\Delta_j}\sC(r-r',\omega_r-\omega'_{r'})\,dr'\,dr$. By (i) in Section~\ref{sec:prelim} and since $\sC(-t,-x)=\sC(t,x)$,
+\[
+\la W_I(\omega)\ra=\prod_b(1+f_b),\qquad\la W_I(\omega)W_{I'}(\omega')\ra=\prod_b(1+f_b),
+\]
+where the first product is over the bonds of $\omega$ and the second one over all bonds of $\omega$, all bonds of $\omega'$ and all cross-bonds. In this class let $A[G;\omega]$ be the product of $1+f_b$ over all bonds of $\omega$ with cover in $G$, let $\varphi_J(\omega)$ be the sum of $\prod_{b\in A}f_b$ over all sets $A$ of bonds of $\omega$ whose covers are connected with union $J$, and let $C_J(\omega,\omega')$ be the same sum over all sets of bonds of the three kinds whose covers are connected with union $J$ and that contain at least one cross-bond.
+
+\begin{lemma}\label{lem:id}
+In all three classes
+\begin{align}
+A[G;\omega]&=\sum_{n\ge0}\ \sum_{J_1<\dots<J_n,\ J_i\subset G}\ \prod_{i=1}^n\varphi_{J_i}(\omega),\label{eq:id1}\\
+\la W_I(\omega)W_{I'}(\omega')\ra&=\sum_{n\ge0}\ \sum_{J_1<\dots<J_n}\ \prod_{i=1}^nC_{J_i}(\omega,\omega')\ \prod_{i=0}^nA[G_i;\omega]\,A[G_i;\omega'] .\label{eq:id2}
+\end{align}
+The sums are over families of disjoint finite intervals; adjacent intervals are allowed. In \eqref{eq:id2} $G_0=(-\infty,\min J_1-1]$, $G_i=[\max J_i+1,\min J_{i+1}-1]$ for $1\le i<n$ \textup{(}possibly empty\textup{)} and $G_n=[\max J_n+1,\infty)$ are the \emph{gaps}, and $G_0=\Z$ if $n=0$.
+\end{lemma}
+
+\begin{proof}
+\emph{Classes} (F), (M). Divide the covers of $A$ in \eqref{eq:AG} into clusters. By the independence stated above the mean of the product is the product of the means over the clusters. This is \eqref{eq:id1}. To prove \eqref{eq:id2} expand both $W_I(\omega)$ and $W_{I'}(\omega')$. For given $A$, $A'$ let $K_1<\dots<K_l$ be the clusters of all covers. The mean of the product of all factors is $\prod_{i=1}^l(m_im'_i+\Cov_i)$, where $m_i$ and $m'_i$ are the means of the products of the factors of $\omega$ and of $\omega'$ with covers in $K_i$, and $\Cov_i$ is the covariance of these two products (it is $0$ if one of them is empty). Expand this product, and let $J_1<\dots<J_n$ be the clusters for which $\Cov_i$ is chosen. For fixed $J_1,\dots,J_n$ the sum over the factors with covers in $J_i$ gives $C_{J_i}$. The cover of every other factor does not meet $\bigcup J_i$, so it lies in one of the gaps. By independence the product of the $m_im'_i$ of the other clusters is the mean of all these factors of $\omega$ times the mean of all these factors of $\omega'$, and the sum over them is $\prod_iA[G_i;\omega]A[G_i;\omega']$.
+
+\emph{Class} (G). Expand the products of the $1+f_b$ and divide the covers of the chosen bonds into clusters. In \eqref{eq:id2} let $J_1<\dots<J_n$ be the clusters that contain a cross-bond.
+\end{proof}
+
+\subsection{Bounds}
+For an interval $J$ and paths $\omega$ on $I$, $\omega'$ on $I'\subset I$, let $r_1$ be a time in the closure of a block of $J\cap I'$. We put $\varrho=|\omega_{r_1}-\omega'_{r_1}|$, and $\osc_J$ is the sum of $\sup|\omega_r-\omega_{r_1}|$ and $\sup|\omega'_r-\omega'_{r_1}|$ over the times in the blocks of $J$ at which the paths are defined.
+
+\begin{lemma}\label{lem:bounds}
+There is $c_2\in(0,1]$ such that for small $\beta$, for all finite $I$, all $I'\subset I$, all paths and all finite intervals $J$
+\begin{gather}
+|\varphi_J(\omega)|\le\eps\,e^{-c_2|J|},\label{eq:phi}\\
+|C_J(\omega,\omega')|\le\eps\,e^{-c_2|J|}\min\Bigl\{1,\Bigl(\frac{1+\osc_J}{1+\varrho}\Bigr)^{\bq}\Bigr\}.\label{eq:C}
+\end{gather}
+Moreover $\varphi_J=0$ if $J\cap I=\varnothing$, and $C_J=0$ if $J\cap I'=\varnothing$. The functions $\varphi_J$, $C_J$ depend only on the paths in the blocks of $J$. They do not change if all paths are translated by the same vector or if everything is shifted by a number of blocks. For $I=I'$, $C_J(\omega,\omega')=C_J(\omega',\omega)$.
+\end{lemma}
+
+The statements after \eqref{eq:C} are clear from the definitions and the invariance of the law of $\xi$.
+
+\begin{proof}[Proof for class \textup{(F)}]
+If the covers of $A\subset I$ are connected with union $J=\{k,\dots,l\}$, then $A=\{k,\dots,l-1\}$ and $|J|\ge2$. The factors $\eta_j$ with even $j$ are independent, and so are those with odd $j$. By the Cauchy--Schwarz inequality and \eqref{eq:mom} $|\varphi_J|\le\prod_{j\in A}\|\eta_j\|_2\le(C|\beta|)^{|J|-1}$. This gives \eqref{eq:phi} with $c_2=1$. In \eqref{eq:CJ} $A\cup A'=\{k,\dots,l-1\}$. In the same way, with $L^4$ norms, every covariance is at most $2(C|\beta|)^{|A|+|A'|}\le2(C|\beta|)^{|J|-1}$. As there are at most $3^{|J|}$ pairs $(A,A')$, this proves the first bound in \eqref{eq:C}.
+
+Suppose now that $\varrho\ge2$ and $\osc_J\le\varrho/4$. Let $e=(\omega'_{r_1}-\omega_{r_1})/\varrho$. Then $e\cdot\omega_r\le e\cdot\omega_{r_1}+\frac\varrho4$ and $e\cdot\omega'_r\ge e\cdot\omega_{r_1}+\frac{3\varrho}4$ on $J$, so the two paths are separated by a slab of width $\ell=\varrho/2\ge1$. We extend both paths to a time interval of integer length at most $2h_0|J|+1$, by constants at the ends and by linear interpolation between components. As half-spaces are convex, the extended paths are still separated by this slab. Since $\prod_{j\in A}\eta_j=\sum_{B\subset A}(-1)^{|A\setminus B|}\exp(\beta\sum_{j\in B}X_j)$, (F3) shows that every covariance in \eqref{eq:CJ} is at most $C^{|J|}\ell^{-q}$. With $\kappa=\bq/q\in(0,1)$ we get, using $\min\{u,v\}\le u^{1-\kappa}v^\kappa$, the bound $C^{|J|}|\beta|^{(1-\kappa)(|J|-1)}\ell^{-\bq}$. The sum over $(A,A')$ gives the second bound in \eqref{eq:C}, because $|J|\ge2$ and $1+\varrho\le3\ell$. If $\varrho<2$ or $\osc_J>\varrho/4$, then $1+\varrho\le4(1+\osc_J)$, and the second bound follows from the first one.
+\end{proof}
+
+\begin{proof}[Proof for class \textup{(G)}]
+Let $c_2=c_0/3$. As $|r-r'|\ge(|i-j|-1)h$ for $r\in\Delta_i$, $r'\in\Delta_j$ and $1\le h\le2$, we have $|V_b|\le C\beta^2e^{-3c_2|b|}$ and $|f_b|\le C\beta^2e^{-3c_2|b|}$, where $|b|=|i-j|$. If the covers of a set of bonds are connected with union $J$, then every pair $k,k+1$ in $J$ is contained in one of the covers. So $\sum_b|b|\ge|J|-1$. For given $i,j$ there are at most four bonds. Hence the sum of $\prod|f_b|$ over all these sets of bonds is at most
+\[
+e^{-2c_2(|J|-1)}\Bigl[\prod_b\bigl(1+C\beta^2e^{-c_2|b|}\bigr)-1\Bigr]\le e^{-2c_2(|J|-1)}\bigl(e^{C\beta^2|J|}-1\bigr)\le C\beta^2e^{-c_2|J|},
+\]
+where the product is over all bonds with cover in $J$. This proves \eqref{eq:phi} and the first bound in \eqref{eq:C}. If $b$ is a cross-bond, then $1+\varrho\le1+|\omega_r-\omega'_{r'}|+\osc_J\le(1+|\omega_r-\omega'_{r'}|)(1+\osc_J)$, so we have in addition the factor $((1+\osc_J)/(1+\varrho))^q$ in the bound for $|f_b|$. We use it for one cross-bond of each set. This gives \eqref{eq:C} with $q$ in place of $\bq$, which is stronger.
+\end{proof}
+
+\subsection{Class (M)}\label{ss:M}
+We use an inequality of Finner \cite{Fin92} and give its short proof.
+
+\begin{lemma}\label{lem:finner}
+Let $(\cW_l)_{l\in\Z}$ be independent $\sigma$-fields and let $f_1,\dots,f_n\ge0$ be random variables, $f_a$ measurable with respect to the $\sigma$-field generated by the $\cW_l$ with $l\in c_a$, where the sets $c_a$ are finite. Let $p_a\ge1$ and $\sum_{a:\,l\in c_a}p_a^{-1}\le1$ for every $l$. Then $\la\prod_af_a\ra\le\prod_a\|f_a\|_{p_a}$.
+\end{lemma}
+
+\begin{proof}
+Fix $l$, and let $\cG$ be generated by all $\cW_{l'}$ with $l'\ne l$. By the conditional H\"older inequality $\la\prod_{a:\,l\in c_a}f_a|\cG\ra\le\prod_{a:\,l\in c_a}\tilde f_a$ with $\tilde f_a=\la f_a^{p_a}|\cG\ra^{1/p_a}$. By independence $\tilde f_a$ is measurable with respect to the $\sigma$-field generated by the $\cW_{l'}$, $l'\in c_a\setminus\{l\}$, and $\|\tilde f_a\|_{p_a}=\|f_a\|_{p_a}$. So we can remove $l$ from all sets $c_a$. Repeat this for all $l$.
+\end{proof}
+
+Here $h_0=1$, so $1\le h\le2$. Let $\cW_l=\cW(\Delta_l\times\R^d)$, and let $p_i=Pe^{c_0i/2}$ with $P\ge1$ so large that $2\sum_{i\ge0}(2i+3)p_i^{-1}\le1$. A block $l$ belongs to the cover of $(k,i)$ for $2i+3$ values of $k$. So Lemma~\ref{lem:finner}, with the exponent $p_i$ for $\eta_{k,i}$, can be applied to every product of factors $\eta_{k,i}$ of two paths, in which every factor occurs at most once for each path.
+
+\emph{Moments of the factors.} Let $Y=e^{c_0i}\bigl|\int_{\Delta_k}\xi_i(r,\omega_r)\,dr\bigr|$. By Jensen's inequality and (M2) $\la e^{\beta_0Y/2}\ra\le2$, so $\|Y\|_p\le Cp$ for $p\ge1$. If $\beta$ is small, then $2p_i|\beta|e^{-c_0i}\le\frac{\beta_0}2$ for all $i$, and
+\begin{equation}\label{eq:Mfactor}
+\|\eta_{k,i}\|_{p_i}\le|\beta|e^{-c_0i}\,\|Y\|_{2p_i}\,\bigl\|e^{|\beta|e^{-c_0i}Y}\bigr\|_{2p_i}\le C|\beta|e^{-c_0i}p_i\le\delta_i:=C_1|\beta|e^{-c_0i/2} .
+\end{equation}
+In particular the mean of the product of $1+|\eta_{k,i}|$ over all factors of two paths is at most $\prod_{k\in I}\prod_i(1+\delta_i)^2<\infty$. This proves the absolute convergence of all expansions above. (We have $\sum_i\int_{\Delta_k}|\xi_i(r,\omega_r)|\,dr<\infty$ almost surely by (M2).)
+
+\begin{proof}[Proof of Lemma~\textup{\ref{lem:bounds}} for class \textup{(M)}]
+By Lemma~\ref{lem:finner} the mean of a product of factors is at most the product of the numbers $\delta_i$, and so is the product of the means of two such products. If covers are connected with union $J$, then the sum of the numbers $2i+3$ is at least $|J|$. Let $c_2=c_0/16$. Then $\delta_i\le C|\beta|e^{-c_0i/4}e^{-2c_2(2i+3)}$. If $c(k,i)\subset J$, then $k\in J$. So the sum of $\prod\delta_i$ over all non-empty sets of factors of two paths, whose covers are connected with union $J$, is at most
+\begin{equation}\label{eq:Msum}
+e^{-2c_2|J|}\Bigl[\prod_{k\in J}\prod_{i\ge0}\bigl(1+C|\beta|e^{-c_0i/4}\bigr)^2-1\Bigr]\le e^{-2c_2|J|}\bigl(e^{C|\beta||J|}-1\bigr)\le C|\beta|e^{-c_2|J|} .
+\end{equation}
+This proves \eqref{eq:phi} and the first bound in \eqref{eq:C}.
+
+For the second one let $\ell$ be the infimum of $|\omega_r-\omega'_{r'}|$ over all times $r,r'$ in the blocks of $J$ at which the paths are defined. As $1+\varrho\le1+|\omega_r-\omega'_{r'}|+\osc_J$ for all $r,r'$, we have $1+\varrho\le1+\ell+\osc_J\le(1+\ell)(1+\osc_J)$. If $\ell<1$, the first bound is sufficient. Let $\ell\ge1$, and let $\eta^\ell_{k,i}$ be defined as $\eta_{k,i}$ with $\xi_i^\ell$ in place of $\xi_i$. By (M2), (M3) and the Cauchy--Schwarz inequality $\la\exp(\frac12\beta_0e^{c_0i}|\xi_i^\ell|)\ra\le2$. As in \eqref{eq:Mfactor}, now with $|e^u-e^v|\le|u-v|e^{|u|+|v|}$, we get
+\[
+\|\eta^\ell_{k,i}\|_{p_i}\le\delta_i,\qquad\|\eta_{k,i}-\eta^\ell_{k,i}\|_{p_i}\le\delta_i\,\ell^{-q},
+\]
+if $C_1$ is large enough. For the path $\omega$ the factors $\eta^\ell_{k,i}$ with covers in $J$ are measurable with respect to $\cW(Q)$, where $Q$ is the product of $\bigcup_{l\in J}\Delta_l$ and the union of the open balls of radius $\ell/2$ about the points $\omega_r$; see (i) in Section~\ref{sec:prelim}. For $\omega'$ they are measurable with respect to $\cW(Q')$, where $Q'$ is defined in the same way with $\omega'$. As $Q\cap Q'=\varnothing$, the covariance of a product of factors $\eta^\ell_{k,i}(\omega)$ and a product of factors $\eta^\ell_{k,i}(\omega')$ is $0$. We replace the factors one after the other and use Lemma~\ref{lem:finner}. So each covariance in \eqref{eq:CJ} is at most $2(|A|+|A'|)\ell^{-q}\prod\delta_i$. As $|A|+|A'|\le2^{|A|+|A'|}$, the sum over $A$, $A'$ is at most $\eps\,e^{-c_2|J|}\ell^{-q}$, by \eqref{eq:Msum} with $2C_1$ in place of $C_1$. Finally $\ell^{-q}\le2^q(1+\ell)^{-q}\le2^q\bigl((1+\osc_J)/(1+\varrho)\bigr)^q$, and $q>\bq$.
+\end{proof}
+
+\subsection{Crude bounds}
+\begin{lemma}\label{lem:crude}
+For small $\beta$, all finite $I$ and $I'\subset I$, all paths, all intervals $G$ and all $L\ge0$
+\begin{gather}
+|A[G;\omega]|\le e^{\eps|I|},\label{eq:crudeA}\\
+\sum_{J_1<\dots<J_n,\ \sum|J_i|\ge L}\ \prod_{i=1}^n|C_{J_i}(\omega,\omega')|\prod_{i=0}^n\bigl|A[G_i;\omega]A[G_i;\omega']\bigr|\le e^{\eps|I|-c_2L/2} .\label{eq:crudeC}
+\end{gather}
+For every $p\ge1$, $\la W_I(\omega)^p\ra\le e^{\eps|I|}$ if $\beta$ is small \textup{(}depending on $p$\textup{)}.
+\end{lemma}
+
+\begin{proof}
+For given $k\in I$ the sum of $|\varphi_J|$ over all $J$ with $\min(J\cap I)=k$ is at most $\eps$, as $J\ni k$ and $\sum_nn\,e^{-c_2n}<\infty$. Disjoint intervals $J$ with $J\cap I\ne\varnothing$ have different values of $\min(J\cap I)$. So \eqref{eq:id1} gives $|A[G;\omega]|\le(1+\eps)^{|I|}$. More precisely $|A[G;\omega]|\le(1+\eps)^{|I\cap G|}$, so $\prod_i|A[G_i;\omega]|\le e^{\eps|I|}$. In \eqref{eq:crudeC} we use $\prod|C_{J_i}|\le e^{-c_2L/2}\prod\eps e^{-c_2|J_i|/2}$ and sum in the same way. Finally $W_I(\omega)^p$ is $W_I(\omega)$ with $p\beta$ in place of $\beta$, and its mean is $A[\Z;\omega]$ for this value.
+\end{proof}
+
+By \eqref{eq:mom}, Lemma~\ref{lem:crude} and the Cauchy--Schwarz inequality, for small $\beta$
+\begin{equation}\label{eq:cont}
+\sup_\omega\|W_{[s,s+T']}(\omega)-W_{[s,s+T]}(\omega)\|_2\le C_T|T'-T|\qquad(1\le T\le T'\le T+1),
+\end{equation}
+where $W_{[s,s+T]}(\omega)=\exp(\beta\int_s^{s+T}\xi(r,\omega_r)\,dr)$. In particular all partition functions in Section~\ref{sec:intro} are finite almost surely, and all integrals over paths below converge absolutely.
+
+\section{One path: proof of Theorem~\ref{thm:mean}}\label{sec:one}
+
+\subsection{Kernels}
+Let $I=\{1,\dots,n\}$, $n\ge1$. For $g,g'\in\{0,1,2,\dots\}\cup\{\infty\}$, which we call \emph{margins}, let
+\begin{equation}\label{eq:An}
+A_n^{g,g'}(z)=\int A\bigl[[1-g,n+g'];\omega\bigr]\,d\omega
+\end{equation}
+be the integral over the paths on $I$ from $0$ to $z$. By invariance we can use this for any $n$ consecutive blocks. We have $A_n^{\infty,\infty}(z)=\la Z^{z,nh}_{0,0}\ra$. In \eqref{eq:id1}, with $G=[1-g,n+g']$, only intervals $J$ with $J\cap I\ne\varnothing$ contribute. We group them according to $J\cap I$. If $J\cap I$ contains neither $1$ nor $n$, it is equal to $J$. In the other cases we sum over all $J\subset G$ with the same $J\cap I$; by \eqref{eq:phi} these sums converge geometrically. By the Markov property of the bridge $A_n^{g,g'}$ is a sum over all decompositions of $I$ into consecutive intervals of convolutions of kernels. An interval with one block has the kernel $p_h+K_1$, where $p_h$ stands for a block that is in no $J$; an interval with $j\ge2$ blocks has the kernel $K_j$. All these kernels satisfy
+\begin{equation}\label{eq:Kj}
+|K_j(z)|\le\eps\,e^{-c_2j}\,p_{jh}(z).
+\end{equation}
+For the intervals that do not contain $1$ or $n$ the kernel is $K_j(z)=\int\varphi_{\{1,\dots,j\}}(\omega)\,d\omega$. For the first and the last interval the kernels $K_j^-$, $K_j^+$ depend on the margins, and if there is only one interval, there is a further kernel. For the margin $0$ the kernels $K^-_j$, $K^+_j$ are equal to $K_j$. If a margin $g$ is replaced by $\infty$, the kernels change by at most $\eps e^{-c_2(j+g)}p_{jh}(z)$.
+
+\begin{lemma}\label{lem:gen}
+There are $\tau_2>0$ and functions $\lambda,a_0,a_-,a_+$, analytic in the ball $\mathbb B=\{\theta\in\C^d:|\theta|<\tau_2\}$ and real for real $\theta$, with $\lambda(\theta)=\frac12\sum_i\theta_i^2+O(\eps)$ and $a_0,a_-,a_+=1+O(\eps)$ uniformly in $\mathbb B$, such that for all $n\ge1$, $\theta\in\mathbb B$ and all margins
+\begin{equation}\label{eq:gen}
+\int e^{\theta\cdot z}A_n^{g,g'}(z)\,dz=a_0(\theta)\,a_-^{(g)}(\theta)\,a_+^{(g')}(\theta)\,e^{\lambda(\theta)nh}\bigl(1+O(e^{-cn})\bigr).
+\end{equation}
+Here $a_\pm^{(0)}=1$, $a_\pm^{(\infty)}=a_\pm$, and $a_\pm^{(g)}$ are analytic functions with $|a_\pm^{(g)}-a_\pm|\le\eps e^{-cg}$ in $\mathbb B$. The functions $\lambda$ and $a=a_0a_-a_+$ do not depend on $h$.
+\end{lemma}
+
+\begin{proof}
+Let $\tau_2$ be so small that $h_0\tau_2^2\le c_2/16$, and let $\theta\in\mathbb B$. We write $\theta^2=\sum_i\theta_i^2$. Let $b=e^{h\theta^2/2}$ and $k_j=\int e^{\theta\cdot z}K_j(z)\,dz$. As $h\le2h_0$, $|b|$ is between $e^{-c_2/16}$ and $e^{c_2/16}$, and \eqref{eq:Kj} gives $|k_j|\le\eps e^{-c_2j+jh|\theta|^2/2}\le\eps e^{-15c_2j/16}$.
+
+\emph{Margins $0$.} The transforms $\hat A_n$ of $A_n^{0,0}$, with $\hat A_0=1$, have the generating function
+\[
+\sum_{n\ge0}\hat A_nw^n=\frac1{D(w)},\qquad D(w)=1-bw-\sum_{j\ge1}k_jw^j .
+\]
+Let $R=e^{c_2/2}$. For $|w|\le R$ the last sum is $O(\eps)$, and on $|w|=R$ we have $|1-bw|\ge e^{7c_2/16}-1$. By Rouch\'e's theorem $D$ has exactly one zero $w_0=w_0(\theta)$ in $|w|<R$ if $\beta$ is small. It is simple, depends analytically on $\theta$, and is real for real $\theta$. From $|1-bw_0|\le\eps$ we get $w_0=b^{-1}+O(\eps)$, so $|w_0|\le e^{c_2/8}$. By the residue theorem
+\[
+\hat A_n=a_0w_0^{-n}+O(R^{-n}),\qquad a_0=-\frac1{w_0D'(w_0)}=1+O(\eps).
+\]
+The error is relatively $O(e^{-cn})$, because $|w_0|/R\le e^{-3c_2/8}$.
+
+\emph{Other margins.} Let $\kappa_i^-$ and $\kappa_j^+$ be the transforms of the kernels of a first interval with $i$ blocks and of a last interval with $j$ blocks; so $\kappa^\pm_1$ contains the term $b$. The transform of $A_n^{g,g'}$ is $\kappa_n^\circ+\sum_{i,j\ge1,\,i+j\le n}\kappa_i^-\kappa_j^+\hat A_{n-i-j}$, where $\kappa_n^\circ$ belongs to a single interval. We have $|\kappa^\circ_i|,|\kappa^\pm_i|\le Ce^{-15c_2i/16}$. We insert the formula for $\hat A_{n-i-j}$. As $\sum_i|\kappa_i^\pm|R^i<\infty$ and $|w_0|\le e^{c_2/8}$, the result is $a_0a_-^{(g)}a_+^{(g')}w_0^{-n}$ with $a_-^{(g)}=\sum_i\kappa_i^-w_0^i$ and $a_+^{(g')}=\sum_j\kappa_j^+w_0^j$, up to an error that is relatively $O(e^{-cn})$. For the margin $0$ we get $bw_0+\sum_jk_jw_0^j=1$, because $D(w_0)=0$. The other statements on $a^{(g)}_\pm$ follow from \eqref{eq:Kj} and the last remark before the lemma. Let $\lambda=-h^{-1}\log w_0$ with the principal branch.
+
+\emph{Independence of $h$.} For real $\theta\in\mathbb B$ let
+\begin{equation}\label{eq:F}
+F_\theta(T)=\int e^{\theta\cdot z}\la Z^{z,T}_{0,0}\ra\,dz=\sE\bigl[e^{\theta\cdot B_T}\la W_{[0,T]}(B)\ra\bigr],
+\end{equation}
+where $B$ is a Brownian motion with $B_0=0$. By \eqref{eq:cont} $F_\theta$ is continuous on $[1,\infty)$, and $F_\theta(nh)=a_h(\theta)e^{\lambda_h(\theta)nh}(1+O(e^{-cn}))$, where the subscript $h$ shows the possible dependence on $h$. So $\lambda_h=\lim_n(nh)^{-1}\log F_\theta(nh)$ and $a_h=\lim_nF_\theta(nh)e^{-\lambda_hnh}$ uniformly in $h\in[h_0,2h_0]$, and hence $\lambda_h$ and $a_h$ are continuous in $h$. If $h/\tilde h$ is rational, then $nh=\tilde n\tilde h$ for infinitely many $n$, so $\lambda_h=\lambda_{\tilde h}$ and $a_h=a_{\tilde h}$. By density both functions are constant in $h$. For complex $\theta$ use the identity theorem.
+\end{proof}
+
+\subsection{Local limit theorem}
+Let $\theta$ be real. We put $v_\theta=\nabla\lambda(\theta)$, $\Sigma_\theta=\nabla^2\lambda(\theta)$ and
+\[
+\tilde A_n(z)=\tilde A_n^{g,g'}(z)=e^{\theta\cdot z-\lambda(\theta)nh}A_n^{g,g'}(z),\qquad\zeta=z-v_\theta nh .
+\]
+By Cauchy's estimates $\nabla^2\lambda=\Id+O(\eps)$ for $|\theta|\le\tau_2/2$. We fix $\tau_1=\tau_2/8$.
+
+\begin{lemma}\label{lem:llt}
+Uniformly in $z\in\R^d$, $n\ge1$ and the margins, with $t_n=nh$,
+\begin{equation}\label{eq:llt1}
+\tilde A_n^{g,g'}(z)=\frac1{(2\pi t_n)^{d/2}(\det\Sigma_\theta)^{1/2}}\Bigl[a_0a_-^{(g)}a_+^{(g')}(\theta)\,\exp\Bigl(-\frac{\zeta\cdot\Sigma_\theta^{-1}\zeta}{2t_n}\Bigr)+O(t_n^{-1/2})\Bigr]\qquad\bigl(|\theta|\le\tfrac{\tau_2}4\bigr),
+\end{equation}
+\begin{equation}\label{eq:llt2}
+|\tilde A_n^{g,g'}(z)|\le Ct_n^{-d/2}\exp\Bigl(-c\min\Bigl\{\frac{|\zeta|^2}{t_n},|\zeta|\Bigr\}\Bigr)\qquad(|\theta|\le\tau_1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\cN_n$ be the sum of those convolutions in $A_n^{g,g'}$ in which no factor $p_h$ occurs. By \eqref{eq:Kj} $|\cN_n(z)|\le\eps(1+\eps)^ne^{-c_2n}p_{nh}(z)$. As $e^{\theta\cdot z}p_{nh}(z)\le e^{|\theta|^2nh/2}$ and $\lambda(\theta)=\frac12|\theta|^2+O(\eps)$, we get $e^{\theta\cdot z-\lambda(\theta)nh}|\cN_n(z)|\le Ce^{-cn}$. We split the other terms at the first factor $p_h$. After this block the margin on the left is $0$, so
+\begin{equation}\label{eq:split}
+A_n^{g,g'}-\cN_n=\sum_{i=0}^{n-1}\cN_i^-*p_h*A_{n-1-i}^{0,g'},
+\end{equation}
+where $\cN_i^-$ is the sum of the convolutions without a factor $p_h$ over $i$ blocks with the left margin $g$, and $\cN_0^-=A_0^{0,g'}=\delta_0$. The transform of \eqref{eq:split} at $\theta+i\eta$, $\eta\in\R^d$, contains the factor $b(\theta+i\eta)$ with $|b(\theta+i\eta)|=e^{h(|\theta|^2-|\eta|^2)/2}$, so Fourier inversion is allowed. Let $\tau_3=\tau_2/4$.
+
+\emph{High frequencies $|\eta|>\tau_3$.} Put $\chi=e^{-h|\theta|^2/2+h\tau_3^2/4}$. Then $|b(\theta+i\eta)|\chi\le e^{-h\tau_3^2/4}$. The transforms of the kernels $K_j$, $K_j^+$ at $\theta+i\eta$ are at most $\eps e^{-c_2j+jh|\theta|^2/2}$ in modulus; multiplied by $\chi^j$ they are at most $\eps e^{-c_2j/2}$. So for small $\beta$ the sum over $n$ of $\chi^n$ times the modulus of the transform of $A_n^{0,g'}$ at $\theta+i\eta$ converges and is at most $C$, by comparison with a geometric series. Hence this transform is at most $C\chi^{-n}\le Ce^{\lambda(\theta)nh-cn}$. With the bound for $\cN_i^-$ it follows that the transform of \eqref{eq:split} is at most $Cn\,e^{\lambda(\theta)nh-cn}e^{-h|\eta|^2/2}$. The contribution of these $\eta$ to $\tilde A_n$ is $O(e^{-cn})$.
+
+\emph{Low frequencies $|\eta|\le\tau_3$.} Here $\theta+i\eta\in\mathbb B$. The function $\lambda(\theta)-\frac12\theta^2$ is analytic, $O(\eps)$ in $\mathbb B$, and real for real $\theta$. So its first order Taylor term in $i\eta$ is imaginary, and
+\[
+\re\bigl(\lambda(\theta+i\eta)-\lambda(\theta)\bigr)\le-\tfrac14|\eta|^2,\qquad\bigl|\lambda(\theta+i\eta)-\lambda(\theta)-i\eta\cdot v_\theta+\tfrac12\eta\cdot\Sigma_\theta\eta\bigr|\le C|\eta|^3 .
+\]
+With Lemma~\ref{lem:gen} and the bound for $\cN_n$ we get
+\[
+\tilde A_n(z)=\frac1{(2\pi)^d}\int_{|\eta|\le\tau_3}e^{-i\eta\cdot z}\,\bigl(a_0a_-^{(g)}a_+^{(g')}\bigr)(\theta+i\eta)\,e^{t_n(\lambda(\theta+i\eta)-\lambda(\theta))}\,d\eta+O(e^{-cn}).
+\]
+If we replace $a_0a_-^{(g)}a_+^{(g')}$ by its value at $\theta$ and the exponent by its part of order at most $2$, the error is at most $C\int(|\eta|+t_n|\eta|^3)e^{-t_n|\eta|^2/4}\,d\eta\le Ct_n^{-(d+1)/2}$. Then the integral can be extended to $\R^d$ at a cost of $O(e^{-ct_n})$. This proves \eqref{eq:llt1}.
+
+In particular $|\tilde A_n|\le Ct_n^{-d/2}$ for $|\theta|\le\tau_2/4$. Let now $|\theta|\le\tau_1$, $\zeta\ne0$, $e=\zeta/|\zeta|$ and $0\le\sigma\le\tau_1$. We use this bound with $\theta+\sigma e$ in place of $\theta$. As $\nabla^2\lambda\le2$, $\lambda(\theta+\sigma e)-\lambda(\theta)\le\sigma e\cdot v_\theta+\sigma^2$, and so
+\[
+|\tilde A_n(z)|=e^{-\sigma e\cdot z+(\lambda(\theta+\sigma e)-\lambda(\theta))t_n}\,\bigl|e^{(\theta+\sigma e)\cdot z-\lambda(\theta+\sigma e)t_n}A_n^{g,g'}(z)\bigr|\le Ct_n^{-d/2}e^{-\sigma|\zeta|+\sigma^2t_n} .
+\]
+With $\sigma=\min\{|\zeta|/(2t_n),\tau_1\}$ this is \eqref{eq:llt2}.
+\end{proof}
+
+\subsection{End of the proof}
+(a) For $T\ge h_0$ let $N=\lfloor T/h_0\rfloor$, $h=T/N$. Then \eqref{eq:transform} is \eqref{eq:gen} with $n=N$ and margins $\infty$. For $1\le T\le h_0$ and real $\theta$ both sides of \eqref{eq:transform} are bounded from above and from below by positive constants. As $\beta\to0$, $\lambda-\frac12\theta^2$ and $a-1$ tend to $0$ uniformly in $\mathbb B$, hence with all derivatives on $|\theta|\le\tau_1$. In particular $\nabla^2\lambda$ is positive definite there.
+
+(b) Let $c_1=\tau_1/4$ and $|v-m|\le c_1$. The function $\Phi(\theta)=v-m-(\nabla\lambda(\theta)-m-\theta)$ is Lipschitz with a constant $\eps\le\frac12$ on $|\theta|\le\tau_1$, and $\Phi(0)=v-m$. So it maps the ball $|\theta|\le2|v-m|$ into itself and has a fixed point $\theta(v)$ there. As $\nabla^2\lambda$ is positive definite, $\nabla\lambda$ is injective on $|\theta|<\tau_1$. This proves the statements on $\theta(v)$. To prove \eqref{eq:llt} let $T\ge h_0$ and use \eqref{eq:llt1} with $n=N$, the margins $\infty$, $\theta=\theta(v)$ and $z=y-x=vT$. Then $\zeta=0$ and $\theta\cdot z-\lambda(\theta)T=T\lambda^*(v)$. For bounded $T$ both sides of \eqref{eq:llt} are comparable to $1$.
+
+(c) The function $\lambda^*$ is analytic near $m$, $\lambda^*(m)=-\lambda(0)$, $\nabla\lambda^*(v)=\theta(v)$ and $\nabla^2\lambda^*(m)=\Sigma^{-1}$. So with $w=y-x-mT$
+\begin{equation}\label{eq:rate}
+T\lambda^*\Bigl(\frac{y-x}T\Bigr)=-T\lambda(0)+\frac{w\cdot\Sigma^{-1}w}{2T}+O\Bigl(\frac{|w|^3}{T^2}\Bigr),
+\end{equation}
+and the error tends to $0$ if $|w|=o(T^{2/3})$. The factors $a(\theta(v))$ and $\det\nabla^2\lambda(\theta(v))$ tend to $a(0)$ and $\det\Sigma$.
+
+(d) If the law of $\xi$ is invariant under $x\mapsto-x$, then $\la W_{[0,T]}(-\omega)\ra=\la W_{[0,T]}(\omega)\ra$, so $F_{-\theta}(T)=F_\theta(T)$. If it is invariant under $t\mapsto-t$, then, by stationarity, $\la W_{[0,T]}(\omega)\ra$ does not change if $\omega_r$ is replaced by $\omega_{T-r}$. So $\la Z^{z,T}_{0,0}\ra=\la Z^{0,T}_{z,0}\ra=\la Z^{-z,T}_{0,0}\ra$ and again $F_{-\theta}=F_\theta$. In both cases $\lambda$ is even, $m=0$, $\lambda^*$ is even, and the error in \eqref{eq:rate} is $O(|w|^4/T^3)$. \qed
+
+\section{Two paths: sums over clusters}\label{sec:two}
+
+In this section $\theta$ is real, $|\theta|\le\tau_1$, and $v=v_\theta=\nabla\lambda(\theta)$. \emph{Normalized} weights are used: a path that goes from $b$ to $b'$ in $n$ blocks gets the additional factor $e^{\theta\cdot(b'-b)-\lambda(\theta)nh}$. So the kernels of gaps are the kernels $\tilde A_g$ of Lemma~\ref{lem:llt}. For such a piece of a path let $\zeta=b'-b-vnh$ be its \emph{deviation}. We fix a small number $s_0>0$ and a large number $S_0\ge1$ that depend only on $c_2$, on $d$, $h_0$ and on the constant $c$ in \eqref{eq:llt2}.
+
+\begin{lemma}\label{lem:overlap}
+\textup{(a)} For $g\ge1$, all $x_0\in\R^d$ and all margins
+\[
+\iint|\tilde A_g(z)|\,|\tilde A_g(z')|\,(1+|x_0+z-z'|)^{-\bq}\,\exp\Bigl(\frac{2(|\zeta|+|\zeta'|)}{\sqrt{gh+S_0}}\Bigr)\,dz\,dz'\le Cg^{-1-\gamma},
+\]
+and with the factor $|\zeta|^4+|\zeta'|^4$ in place of the exponential the integral is at most $Cg^{1-\gamma}$.
+
+\textup{(b)} Let $J$ be an interval such that $J\cap I$ and $J\cap I'$ are intervals with the same first block. Fix the positions $b,b'$ of the paths $\omega,\omega'$ at the beginning of this block, and integrate $|C_J(\omega,\omega')|$, multiplied by $e^{s_0(|\zeta|+|\zeta'|)}$ and by the normalized weights, over the paths on $J\cap I$ and on $J\cap I'$ with free end points. The result is at most $\eps\,e^{-c_2|J|/2}(1+|b-b'|)^{-\bq}$. The same holds backwards in time, if $J\cap I$ and $J\cap I'$ have the same last block and the positions at its end are fixed.
+\end{lemma}
+
+\begin{proof}
+(a) If $S_0$ is large, then $2|\zeta|/\sqrt{t+S_0}\le\frac c2\min\{|\zeta|^2/t,|\zeta|\}+C$ for all $t\ge1$, with the constant $c$ of \eqref{eq:llt2}: for $|\zeta|\le t$ use $2|\zeta|/\sqrt t\le\frac c2|\zeta|^2/t+C$, and for $|\zeta|>t$ use $2/\sqrt{S_0}\le\frac c2$. So \eqref{eq:llt2} remains true with other constants if $\tilde A_g$ is multiplied by the exponential. Hence it is enough to consider two kernels that are bounded by $Cg^{-d/2}$ and have integrals at most $C$. For every $x\in\R^d$ the integral of such a kernel times $(1+|z-x|)^{-\bq}$ is at most
+\[
+Cg^{-d/2}\int_{|z|\le\sqrt g}(1+|z|)^{-\bq}\,dz+Cg^{-\bq/2}\le Cg^{-\min\{\bq,d\}/2}=Cg^{-1-\gamma},
+\]
+because $\bq\ne d$. Integrate over the other variable. For the last claim note that $|\zeta|^4\exp(-c\min\{|\zeta|^2/t,|\zeta|\})\le Ct^2\exp(-\frac c2\min\{|\zeta|^2/t,|\zeta|\})$ for $t\ge1$.
+
+(b) The measure $e^{\theta\cdot(b_1-b)-\lambda(\theta)nh}d\omega$ on the paths over $n$ blocks that start at $b$ and end at a free point $b_1$ is $e^{(|\theta|^2/2-\lambda(\theta))nh}\le e^{\eps n}$ times the law of a Brownian motion with drift $\theta$. For this law, and $n\le|J|$, the mean of $(1+\osc)^{2\bq}$ is at most $C(1+|J|)^{2\bq}$, and the mean of $e^{2s_0|\zeta|}$ is at most $Ce^{C(s_0^2+\eps)|J|}$, because $v-\theta=O(\eps)$. Use \eqref{eq:C} with $r_1$ the first time and the Cauchy--Schwarz inequality, and let $s_0$ and $\beta$ be small. The backward statement is proved in the same way.
+\end{proof}
+
+\emph{Left sums.} Consider two paths $\omega,\omega'$ that start at the point $x$ at time $s$, the beginning of block $1$. For $u\ge1$ let $\mu_u$ be the signed measure on $\R^d\times\R^d$ that describes the positions $(b,b')$ of the two paths at the end of block $u$ in the terms of \eqref{eq:id2} whose last cluster ends there. This means that $\mu_u$ has the density
+\[
+\sum_{n\ge1}\ \sum_{J_1<\dots<J_n,\ \max J_n=u}\ \int\!\!\int\ \prod_{i=1}^nC_{J_i}(\omega,\omega')\prod_{i=0}^{n-1}A[G_i;\omega]\,A[G_i;\omega']\ d\omega\,d\omega'
+\]
+with respect to $db\,db'$, where the integrals are over the paths on $\{1,\dots,u\}$ from $x$ to $b$ and from $x$ to $b'$, with normalized weights, and the sum is over intervals $J_i$ that meet $\{1,2,\dots\}$; $J_1$ may contain numbers $\le0$. By the Markov property this is a sum of compositions of kernels of clusters and of gaps. Let $|\mu|_u$ be the measure that we get if $C_{J_i}$ is replaced by $|C_{J_i}|$ and the kernel of every gap by its modulus. We write $|\mu|_u^{(n)}$ for the part that comes from exactly $n$ clusters.
+
+\begin{lemma}\label{lem:chains}
+For $U\ge1$ and $n\ge1$
+\begin{gather}
+\sum_{u\ge U}|\mu|_u^{(n)}(\R^{2d})\le n^{1+\gamma}(C\eps)^n\,U^{-\gamma},\qquad\sum_{u\ge U}|\mu|_u(\R^{2d})\le\eps\,U^{-\gamma},\label{eq:ch1}\\
+\sum_{u\le U}\int\bigl(u^2+|b-x-vuh|^4+|b'-x-vuh|^4\bigr)\,d|\mu|_u(b,b')\le\eps\,U^{2-\vartheta},\label{eq:ch2}
+\end{gather}
+and \eqref{eq:ch1} remains true if $d|\mu|_u(b,b')$ is multiplied by
+\begin{equation}\label{eq:ch3}
+\exp\Bigl(\frac{2(|b-x-vuh|+|b'-x-vuh|)}{\sqrt{uh+S_0}}\Bigr).
+\end{equation}
+These bounds also hold if in the last cluster $J_n$ one or both paths are defined only on an initial part of $J_n\cap\{1,2,\dots\}$; then $b,b'$ are the last positions of the paths, and $uh$ is replaced by the durations of the paths in the deviations and in \eqref{eq:ch3}.
+\end{lemma}
+
+\begin{proof}
+Let $g_i$ be the number of blocks $\ge1$ in the gap $G_i$, $0\le i\le n-1$, and $j_i=|J_i|$. Integrate over the positions from the right to the left. The cluster $J_n$ gives at most $\eps e^{-c_2j_n/2}(1+|b_n-b_n'|)^{-\bq}$, where $b_n,b_n'$ are the positions at its beginning. The gap before it gives at most $C(1+g_{n-1})^{-1-\gamma}$, uniformly in the positions at the end of $J_{n-1}$; for $g_{n-1}=0$ this is clear. Then comes $J_{n-1}$, and so on. At the start the two positions are equal. So the total mass for given $g_i,j_i$ is at most
+\begin{equation}\label{eq:prod}
+\prod_{i=1}^nC\eps\,(1+g_{i-1})^{-1-\gamma}e^{-c_2j_i/4}.
+\end{equation}
+Here we used that for $g_0=0$ and given $j_1$ there are at most $j_1$ positions of $J_1$. Let $m_i=g_{i-1}+j_i$. As $\sum_{g+j=m}(1+g)^{-1-\gamma}e^{-c_2j/4}\le Cm^{-1-\gamma}$ and $\sum_im_i\ge u$, one of the $m_i$ is at least $U/n$ if $u\ge U$. This gives the bound $n\,(C\eps)^n(U/n)^{-\gamma}$, that is, \eqref{eq:ch1}.
+
+For \eqref{eq:ch2} note that $b-x-vuh$ is the sum of the deviations of at most $2n$ pieces of the path, so its fourth power is at most $(2n)^3$ times the sum of the fourth powers. For one gap we get by Lemma~\ref{lem:overlap}(a) a factor $C(1+g)^{1-\gamma}$ in place of $C(1+g)^{-1-\gamma}$, with $g\le U$, and for a cluster Lemma~\ref{lem:overlap}(b) gives the same bound as before. As $\sum_{g\le U}(1+g)^{1-\gamma}\le CU^{2-\vartheta}$, the terms with the fourth powers satisfy \eqref{eq:ch2}. Moreover
+\[
+\sum_{u\le U}u^2|\mu|_u(\R^{2d})\le\sum_{k\le U}2k\sum_{u\ge k}|\mu|_u(\R^{2d})\le\eps\sum_{k\le U}k^{1-\gamma}\le\eps\,U^{2-\vartheta}.
+\]
+The exponent in \eqref{eq:ch3} is at most the sum of $2|\zeta_P|/\sqrt{t_P+S_0}$ over all pieces $P$ of both paths, where $\zeta_P$ is the deviation and $t_P\le uh$ the duration of $P$. For clusters it is at most $s_0|\zeta_P|$ if $S_0\ge4s_0^{-2}$. So Lemma~\ref{lem:overlap} gives the last claims in the same way.
+\end{proof}
+
+\emph{Right sums.} In the same way let both paths end at the point $y$ at the time $t$, the end of block $N$. For $u'\ge1$ let $\mu'_{u'}$ be the measure that describes the positions $(b,b')$ of the paths at the beginning of the block $N-u'+1$ in the sums over $J_1<\dots<J_n$ with $\min J_1=N-u'+1$, with all clusters and all gaps after the first cluster. Lemma~\ref{lem:chains} holds for $\mu'_{u'}$ with $y-b-vu'h$ in place of $b-x-vuh$. It is convenient to let $\mu_0$ and $\mu'_0$ be the unit masses at $(x,x)$ and $(y,y)$.
+
+\section{The limits of the point-to-line functions}\label{sec:lim}
+
+\begin{lemma}\label{lem:cauchy}
+Let $T=Nh$ and $T_1=N_1h$ with $1\le N_1\le N$, and let $|\theta|\le\tau_1$. Then $\|Z^{T,(\theta)}_{x,s}-Z^{T_1,(\theta)}_{x,s}\|_2\le CT_1^{-\gamma/2}$.
+\end{lemma}
+
+\begin{proof}
+The mean $\la Z^{T,(\theta)}_{x,s}Z^{T_1,(\theta)}_{x,s}\ra$ is the integral of $\la W_I(\omega)W_{I'}(\omega')\ra$, $I=\{1,\dots,N\}$, $I'=\{1,\dots,N_1\}$, over two paths that start at $x$ and have free end points $b$ and $b'$, with the weights $e^{\theta\cdot(b-x)}/F_\theta(T)$ and $e^{\theta\cdot(b'-x)}/F_\theta(T_1)$. We insert \eqref{eq:id2}. The term without clusters is equal to $1$. In the other terms let $u=\max J_n$. By Lemma~\ref{lem:bounds} $J_n$ meets $I'$, so the paths are as in the last statement of Lemma~\ref{lem:chains}.
+
+If $u\le N_1/2$, the two paths have after $J_n$ only a gap with the margins $0$ and $\infty$. By Lemma~\ref{lem:gen} the integral over the rest of each path, divided by $F_\theta(T)$ or $F_\theta(T_1)$ with the corresponding normalization, is $(a_0a_+/a)(\theta)(1+O(e^{-cN_1}))=a_-(\theta)^{-1}(1+O(e^{-cN_1}))$. So these terms give $a_-(\theta)^{-2}\mu_u(\R^{2d})(1+O(e^{-cN_1}))$. If $u>N_1/2$, we replace $C_{J_i}$ and the kernels of the gaps by their moduli. After $J_n$ these kernels have integrals at most $C$. By \eqref{eq:ch1} all these terms together are at most $\eps N_1^{-\gamma}$. Hence
+\begin{equation}\label{eq:sec}
+\la Z^{T,(\theta)}_{x,s}Z^{T_1,(\theta)}_{x,s}\ra=1+a_-(\theta)^{-2}\sum_{u\le N_1/2}\mu_u(\R^{2d})+O(N_1^{-\gamma}).
+\end{equation}
+The same formula, with the same sum over $u\le N_1/2$, holds for $\la(Z^{T,(\theta)}_{x,s})^2\ra$ and $\la(Z^{T_1,(\theta)}_{x,s})^2\ra$. The lemma follows.
+\end{proof}
+
+\emph{Existence of the limits.} In particular $\|Z^{T,(\theta)}_{x,s}\|_2\le C$ for all $T\ge1$ (for $T\le h_0$ this follows from \eqref{eq:mom}). By Lemma~\ref{lem:cauchy} $(Z^{2^kT,(\theta)}_{x,s})_{k\ge0}$ is a Cauchy sequence in $L^2$ for every $T\ge h_0$. Let $Y_T$ be its limit; then $\|Z^{T,(\theta)}_{x,s}-Y_T\|_2\le CT^{-\gamma/2}$. If $T'/T$ is rational, then for large $k$ both $2^kT$ and $2^kT'$ are multiples of one number $h\in[h_0,2h_0]$, and Lemma~\ref{lem:cauchy} gives $Y_T=Y_{T'}$. For arbitrary $T'$ let $T''\to T'$ with $T''/T$ rational. For every $k$
+\[
+\|Y_{T''}-Y_{T'}\|_2\le\|Z^{2^kT'',(\theta)}_{x,s}-Z^{2^kT',(\theta)}_{x,s}\|_2+C2^{-k\gamma/2},
+\]
+and the first term tends to $0$ as $T''\to T'$, because $T\mapsto Z^{T,(\theta)}_{x,s}$ is continuous in $L^2$ by \eqref{eq:cont} and Minkowski's inequality. Let then $k\to\infty$. So $Y_T$ does not depend on $T$. Hence $Z^{\infty,(\theta)}_{x,s}$ exists in $L^2$, has mean $1$, and
+\begin{equation}\label{eq:tail}
+\|Z^{T,(\theta)}_{x,s}-Z^{\infty,(\theta)}_{x,s}\|_2\le CT^{-\gamma/2}\qquad(T\ge1,\ |\theta|\le\tau_1).
+\end{equation}
+The function $\hat Z^{T,(\theta)}_{y,t}$ is $Z^{T,(-\theta)}_{y,-t}$ for the field $\xi(-t,x)$. The assumptions of the three classes are symmetric in time, so this field belongs to the same class. This gives the statements for $\hat Z^{T,(\theta)}_{y,t}$. The last statement of Theorem~\ref{thm:limits} is proved in Section~\ref{sec:tilt}.
+
+\section{Factorization with tilted limits}\label{sec:fact}
+
+In this section we prove Theorem~\ref{thm:fact}(a). Let $\theta=\theta(v)$; then $v_\theta=v$ and $y-x=vT$. For bounded $T$ the left side of the inequality is at most $1+\|Z^{\infty,(\theta)}_{x,s}\|_2\|Z^{y,t,(\theta)}_{-\infty}\|_2\le C$. So let $T=t-s=Nh$ be large, with $N=\lfloor T/h_0\rfloor$. Let
+\[
+N_1=\lfloor N/3\rfloor,\quad\tau=N_1h,\quad I_L=\{1,\dots,N_1\},\quad I_R=\{N-N_1+1,\dots,N\},
+\]
+\[
+X=\frac{Z^{y,t}_{x,s}}{\la Z^{y,t}_{x,s}\ra},\qquad Y=Z^{\tau,(\theta)}_{x,s}\,\hat Z^{\tau,(\theta)}_{y,t}.
+\]
+
+\begin{proposition}\label{prop:XY}
+$\|X-Y\|_2\le CT^{-\vartheta/2}$.
+\end{proposition}
+
+\begin{proof}
+$X$ is the integral of $W_I(\omega)$, $I=\{1,\dots,N\}$, over the paths from $(x,s)$ to $(y,t)$, divided by $\la Z^{y,t}_{x,s}\ra$; we call these paths \emph{full}. $Y$ is the integral of $W_{I_L\cup I_R}(\omega)$ over \emph{broken} paths. A broken path consists of a path on $I_L$ that starts at $x$ and has a free end point $b_1$, with the weight $e^{\theta\cdot(b_1-x)}/F_\theta(\tau)$, and a path on $I_R$ that has a free starting point $b_2$ and ends at $y$, with the weight $e^{\theta\cdot(y-b_2)}/F_\theta(\tau)$. So $\la X^2\ra$, $\la XY\ra$ and $\la Y^2\ra$ are integrals of $\la W_I(\omega)W_{I'}(\omega')\ra$ with full or broken paths $\omega$ and $\omega'$, where $I'\subset I$ if we take for $\omega$ the full path in $\la XY\ra$. We insert \eqref{eq:id2}.
+
+We use normalized weights. As $\la Z^{y,t}_{x,s}\ra=e^{-\theta\cdot(y-x)+\lambda(\theta)T}\tilde A_N^{\infty,\infty}(y-x)$, the weights of a full path are divided by $\tilde A_N^{\infty,\infty}(y-x)$. By \eqref{eq:llt1} with $\zeta=0$ this number is between $cT^{-d/2}$ and $CT^{-d/2}$. For a broken path we divide by $(F_\theta(\tau)e^{-\lambda(\theta)\tau})^2$, which is between $c$ and $C$. The total masses of the measures on full and on broken paths are at most $Ce^{\eps N}$; for full paths this follows from $p_T(y-x)\le(2\pi T)^{-d/2}e^{-\theta\cdot(y-x)+|\theta|^2T/2}$ and the lower bound for $\tilde A_N^{\infty,\infty}(y-x)$.
+
+\emph{Good families.} We say that a family $J_1<\dots<J_n$ is \emph{good} if there is $i\in\{0,\dots,n\}$ with
+\[
+u:=\max J_i\le N/8\quad(u:=0\text{ if }i=0),\qquad u':=N+1-\min J_{i+1}\le N/8\quad(u':=0\text{ if }i=n).
+\]
+Then $i$ is unique. The families $J_1,\dots,J_i$ and $J_{i+1},\dots,J_n$ are those in the definitions of $\mu_u$ and of $\mu'_{u'}$ (they are empty for $u=0$ and for $u'=0$), and every pair of such families gives a good family. The gap $G_i$ contains the blocks $u+1,\dots,N-u'$. Its margin on the left is $g=0$ if $u>0$ and $g=\infty$ if $u=0$, and its margin on the right is $g'=0$ if $u'>0$ and $g'=\infty$ if $u'=0$. Let $Q_{\mathrm f}(b,b_*)$ and $Q_{\mathrm{br}}(b,b_*)$ be the contributions of this gap for a full and for a broken path with the position $b$ at the end of block $u$ and the position $b_*$ at the beginning of block $N-u'+1$, including the normalizing denominators. All other factors are the same for full and for broken paths, because $u,u'\le N/8<N_1$. The measures $\mu_u$ and $\mu'_{u'}$ do not change if the two paths are exchanged. So the good families contribute to $\la(X-Y)^2\ra=\la X^2\ra-2\la XY\ra+\la Y^2\ra$ exactly
+\begin{equation}\label{eq:good}
+\sum_{0\le u,u'\le N/8}\iint(Q_{\mathrm f}-Q_{\mathrm{br}})(b,b_*)\,(Q_{\mathrm f}-Q_{\mathrm{br}})(b',b'_*)\ d\mu_u(b,b')\,d\mu'_{u'}(b_*,b'_*).
+\end{equation}
+We claim that
+\begin{equation}\label{eq:Q}
+|(Q_{\mathrm f}-Q_{\mathrm{br}})(b,b_*)|\le C\Bigl(\frac{u+u'}N+\frac{|b-x-vuh|^2+|y-b_*-vu'h|^2}T+T^{-1/2}\Bigr).
+\end{equation}
+Let $\kappa=a_-(\theta)^{-1}$ if $u>0$ and $\kappa=1$ if $u=0$, and $\kappa'=a_+(\theta)^{-1}$ if $u'>0$ and $\kappa'=1$ if $u'=0$. It is enough to show that $Q_{\mathrm f}$ and $Q_{\mathrm{br}}$ differ from $\kappa\kappa'$ by at most the right side of \eqref{eq:Q}.
+
+\emph{Full paths.} With $n_0=N-u-u'\ge\frac34N$ we have $Q_{\mathrm f}=\tilde A_{n_0}^{g,g'}(b_*-b)/\tilde A_N^{\infty,\infty}(y-x)$. The deviation in the numerator is
+\[
+\zeta=b_*-b-vn_0h=-(b-x-vuh)-(y-b_*-vu'h),
+\]
+and in the denominator it is $0$. By \eqref{eq:llt1}
+\[
+Q_{\mathrm f}=\Bigl(\frac N{n_0}\Bigr)^{d/2}\,\frac{\kappa\kappa'\exp\bigl(-\zeta\cdot\Sigma_\theta^{-1}\zeta/(2n_0h)\bigr)+O(T^{-1/2})}{1+O(T^{-1/2})},
+\]
+because $a_0a_-^{(g)}a_+^{(g')}/a=\kappa\kappa'$. This gives the claim for $Q_{\mathrm f}$.
+
+\emph{Broken paths.} Let $\midd=\lfloor N/2\rfloor$. We expand $A[G_i;\omega]$ by \eqref{eq:id1}. An interval $J$ with $\varphi_J(\omega)\ne0$ that contains $\midd$ and $\midd+1$ meets $I_L\cup I_R$, so it has at least $N/7$ blocks. As in Lemma~\ref{lem:crude} the terms with such an interval are at most $e^{\eps N-cN}$. The sum of the other terms is the product of $A[G_i\cap(-\infty,\midd];\omega]$, which depends on the path on $I_L$, and $A[G_i\cap[\midd+1,\infty);\omega]$, which depends on the path on $I_R$. The first factor has the margins $g$ and $\midd-N_1\ge N/7$. By Lemma~\ref{lem:gen} its normalized integral over the free end point $b_1$, divided by $F_\theta(\tau)e^{-\lambda(\theta)\tau}$, is $\kappa(1+O(e^{-cN}))$. In the same way the second factor gives $\kappa'(1+O(e^{-cN}))$. So $Q_{\mathrm{br}}=\kappa\kappa'+O(e^{-cN})$, and \eqref{eq:Q} is proved.
+
+The product of two numbers is at most the sum of their squares. So by \eqref{eq:Q}, \eqref{eq:ch1} and \eqref{eq:ch2} the sum \eqref{eq:good} is at most $C(N^{-2}N^{2-\vartheta}+T^{-1})\le CT^{-\vartheta}$.
+
+\emph{Other families.} We show that the families that are not good contribute $O(T^{-\gamma})$ to each of $\la X^2\ra$, $\la XY\ra$, $\la Y^2\ra$. As in the definition of $|\mu|_u$ we replace $C_{J_i}$ by $|C_{J_i}|$ and the kernels of the gaps by their moduli.
+
+(1) The families with $\sum|J_i|\ge N/24$ contribute $O(e^{-cN})$, by \eqref{eq:crudeC} and the bound $Ce^{\eps N}$ for the masses.
+
+(2) Let both paths be full and $\sum|J_i|<N/24$. The longest gap $G_i$ contains $n_0\ge N/(2(n+1))$ blocks of $I$. By \eqref{eq:llt2} the two kernels in this gap are at most $C((n+1)/T)^{d/2}$ each, and the two denominators give at most $CT^d$. If we use these bounds, the clusters before $G_i$ and the clusters after $G_i$ are no longer coupled. They give $|\mu|_u^{(i)}(\R^{2d})$ and $|\mu'|_{u'}^{(n-i)}(\R^{2d})$ with $u=\max J_i$, $u'=N+1-\min J_{i+1}$ (and $u=0$, $u'=0$, with the factor $1$, if there are no such clusters). As the family is not good, $u>N/8$ or $u'>N/8$. By \eqref{eq:ch1} these families contribute at most $\sum_{n\ge1}\sum_{i\le n}C(n+1)^{d+2+2\gamma}(C\eps)^nN^{-\gamma}\le CN^{-\gamma}$.
+
+(3) Let one or both paths be broken and $\sum|J_i|<N/24$. By Lemma~\ref{lem:bounds} every $J_i$ meets $I_L\cup I_R$. It does not meet both parts, because there are at least $N/3$ blocks between them. Let $J_1,\dots,J_i$ be those that meet $I_L$. Then $G_i$ contains at least $N/4$ of the blocks between $I_L$ and $I_R$. The kernel of a full path in $G_i$ is at most $CT^{-d/2}$, and this is compensated by the denominator. For a broken path $A[G_i;\omega]$ is, up to an error $O(e^{-cN})$, the product of a function of the path on $I_L$ and a function of the path on $I_R$; this is shown as above, but with a cut in the middle of the blocks of $G_i$ between $I_L$ and $I_R$ instead of the cut at $\midd$. The first one gives a kernel from the position after $J_i$ to the free end point $b_1$, whose integral is at most $C$, and the second one is similar. If the free end point of a broken path lies in the blocks of $J_i$, the path is defined only on an initial part of $J_i\cap I$, and we use the last statement of Lemma~\ref{lem:chains}; for $J_{i+1}$ the same holds backwards in time. The family is not good, so $\max J_i>N/8$ or $N+1-\min J_{i+1}>N/8$, and Lemma~\ref{lem:chains} shows that these families contribute at most $CN^{-\gamma}$.
+
+Altogether $\la(X-Y)^2\ra\le C(T^{-\vartheta}+T^{-\gamma})\le CT^{-\vartheta}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:fact}(a)}]
+By \eqref{eq:tail}, its analogue for the backward functions and the Cauchy--Schwarz inequality
+\[
+\bigl\la\bigl|Y-Z^{\infty,(\theta)}_{x,s}Z^{y,t,(\theta)}_{-\infty}\bigr|\bigr\ra\le\|Z^{\tau,(\theta)}_{x,s}-Z^{\infty,(\theta)}_{x,s}\|_2\|\hat Z^{\tau,(\theta)}_{y,t}\|_2+\|Z^{\infty,(\theta)}_{x,s}\|_2\|\hat Z^{\tau,(\theta)}_{y,t}-Z^{y,t,(\theta)}_{-\infty}\|_2\le CT^{-\gamma/2}.
+\]
+With Proposition~\ref{prop:XY} and $\vartheta\le\gamma$ this proves the claim.
+\end{proof}
+
+\section{Removal of the tilt}\label{sec:tilt}
+
+\begin{proof}[Proof of the last statement of Theorem~\textup{\ref{thm:limits}}]
+By time reversal it is enough to treat $Z^{\infty,(\theta)}_{x,s}$. We may assume that $|\theta|>0$ is small. Let $T=|\theta|^{-2}=Nh$ with $N=\lfloor T/h_0\rfloor$. We may assume that $T\ge S_0$. In this proof $v=m=\nabla\lambda(0)$, and the weights are normalized with $\theta=0$. The mean $\la(Z^{T,(\theta)}_{x,s}-Z^T_{x,s})^2\ra$ is the integral of $\la W_I(\omega)W_I(\omega')\ra\,\mathcal D(\omega)\mathcal D(\omega')$, $I=\{1,\dots,N\}$, over two paths that start at $x$, where
+\[
+\mathcal D(\omega)=\frac{e^{\theta\cdot(\omega_{s+T}-x)}}{F_\theta(T)}-\frac1{F_0(T)} .
+\]
+We insert \eqref{eq:id2}. The term without clusters is $\bigl(\int\la W_I(\omega)\ra\mathcal D(\omega)\,d\omega\bigr)^2=(1-1)^2=0$. In the other terms let $u$ be the last element of the last cluster, $t_u=\min\{u,N\}h$, $n=N-\min\{u,N\}$, and let $b$ be the position of $\omega$ at the time $s+t_u$. The integration over the rest of $\omega$ gives the factor
+\[
+\Phi(1)-\Phi(0),\qquad\Phi(\sigma)=\frac{e^{\sigma\theta\cdot(b-x)}f_n(\sigma\theta)}{F_{\sigma\theta}(T)},\qquad f_n(\theta)=\int e^{\theta\cdot z}A_n^{0,\infty}(z)\,dz,\quad f_0=1 .
+\]
+By Lemma~\ref{lem:gen} $\Phi(\sigma)=e^{\sigma\theta\cdot(b-x)-\lambda(\sigma\theta)t_u}\psi_n(\sigma\theta)$, where the functions $\psi_n$ are analytic and bounded in $\mathbb B$, uniformly in $n$ and $N$. So $|\nabla\psi_n|\le C$ on $|\theta|\le\tau_1$. Let $\zeta=b-x-mt_u$. We have $|\theta|^2t_u\le1$, $|\nabla\lambda(\sigma\theta)-m|\le2|\theta|$ and $|\lambda(\sigma\theta)-\lambda(0)-\sigma\theta\cdot m|\le|\theta|^2$ for $0\le\sigma\le1$. Hence
+\[
+|\Phi'(\sigma)|\le Ce^{-\lambda(0)t_u+|\theta||\zeta|}\bigl(|\theta||\zeta|+|\theta|^2t_u+|\theta|\bigr)\le C|\theta|\,\sqrt{t_u+S_0}\ e^{-\lambda(0)t_u}\exp\Bigl(\frac{2|\zeta|}{\sqrt{t_u+S_0}}\Bigr),
+\]
+because $|\theta|\sqrt{t_u+S_0}\le\sqrt2$. The factor $\Phi(1)-\Phi(0)$ has the same bound, and so has the corresponding factor of the path $\omega'$. Let $\bar\mu_u$ be the total mass of $|\mu|_u$ for $\theta=0$, multiplied by \eqref{eq:ch3}, for paths that end at the end of block $N$ if $u>N$. By Lemma~\ref{lem:chains} $\sum_{u\ge k}\bar\mu_u\le\eps k^{-\gamma}$ for $k\ge1$. Therefore
+\[
+\la(Z^{T,(\theta)}_{x,s}-Z^T_{x,s})^2\ra\le C|\theta|^2\sum_{u\ge1}(t_u+S_0)\bar\mu_u\le C|\theta|^2\Bigl(1+\sum_{k=1}^N\sum_{u\ge k}\bar\mu_u\Bigr)\le C|\theta|^2\Bigl(1+\sum_{k=1}^Nk^{-\gamma}\Bigr).
+\]
+As $\gamma\ne1$ and $N\le|\theta|^{-2}$, this is at most $C|\theta|^2N^{1-\vartheta}\le C|\theta|^{2\vartheta}$. By \eqref{eq:tail} the $L^2$ distances of $Z^{T,(\theta)}_{x,s}$ and $Z^T_{x,s}$ to their limits are at most $CT^{-\gamma/2}=C|\theta|^\gamma$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:fact}(b)}]
+By part (a), the last statement of Theorem~\ref{thm:limits}, the Cauchy--Schwarz inequality and $|\theta(v)|\le2|v-m|$,
+\[
+\la|\delta^{y,t}_{x,s}|\ra\le C\bigl(T^{-\vartheta/2}+|v-m|^\vartheta\bigr)\le2C\bigl(T^{-1/2}+|v-m|\bigr)^\vartheta .
+\]
+If $|y-x-mT|\le T^\sigma$ and $T^{\sigma-1}\le c_1$, then $|v-m|\le T^{\sigma-1}\le c_1$, and \eqref{eq:main} follows. The other $T\ge1$ are bounded, and for them $\la|\delta^{y,t}_{x,s}|\ra\le1+\|Z^\infty_{x,s}\|_2\|Z^{y,t}_{-\infty}\|_2\le C$. The last statement is clear.
+\end{proof}
+
+\section{Examples}\label{sec:ex}
+
+\subsection{Sufficient conditions}
+
+\begin{proposition}\label{prop:F}
+Let \textup{(F1)} and \textup{(F2)} hold. Then \textup{(F3)} holds in each of the following cases.
+\begin{itemize}
+\item[(a)] There is $\ell_0$ such that the restrictions of $\xi$ to $\R\times H$ and to $\R\times H'$ are independent for all disjoint half-spaces $H,H'\subset\R^d$ with parallel boundaries and distance at least $\ell_0$. Here $q$ is arbitrary.
+\item[(b)] There are $q_0>2$ and $C$ such that for all $n\in\N$ and all disjoint half-spaces $H$, $H'$ at distance $\ell\ge1$ the strong mixing coefficient of the $\sigma$-fields generated by $\xi$ on $[0,n]\times H$ and on $[0,n]\times H'$ is at most $C^n\ell^{-q_0}$. Here $q\in(2,q_0)$ is arbitrary.
+\item[(c)] There are $q>2$, $b>0$ and $C$ such that for every $\ell\ge1$ there is a jointly measurable field $\xi^\ell$ on the same probability space that satisfies \textup{(F1)} with the same $r_0$, $\sup_{t,x}\la e^{b|\xi^\ell(t,x)|}\ra\le C$ and $\sup_{t,x}\|\xi(t,x)-\xi^\ell(t,x)\|_4\le C\ell^{-q}$, and whose restrictions to $\R\times H$ and $\R\times H'$ are independent for all disjoint half-spaces $H,H'$ at distance $\ell$. This holds with $q=p-\frac d2$ for the shot noise $\xi(t,x)=\sum_ig(t-t_i,x-x_i)$ over the points $(t_i,x_i)$ of a Poisson process with constant intensity, if $g$ is bounded and measurable, $g(t,x)=0$ for $|t|>\frac12$, and $|g(t,x)|\le C(1+|x|)^{-p}$ with $p>\max\{d,2+\frac d2\}$.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+Let $\omega,\omega'$ be separated by a slab of width $\ell$, $V=\exp(\beta\int_S\xi(r,\omega_r)\,dr)$ and $V'=\exp(\beta\int_{S'}\xi(r,\omega'_r)\,dr)$. First, \emph{for every $p\ge1$ and small $\beta$ the $L^p$ norms of $V$ and $V'$ are at most $C_p^n$.} Cut $[0,n]$ into unit intervals and divide them into $K=\lceil r_0\rceil+1$ classes, according to their numbers modulo $K$. The contributions of the intervals of one class are independent by (F1). Use H\"older's inequality for the $K$ classes and \eqref{eq:mom}. By (i) in Section~\ref{sec:prelim} $V$ and $V'$ are measurable with respect to the completed $\sigma$-fields generated by $\xi$ on $[0,n]\times H$ and on $[0,n]\times H'$, where $H=\{e\cdot z\le c\}$ and $H'=\{e\cdot z\ge c+\ell\}$.
+
+(a) The covariance is $0$ if $\ell\ge\ell_0$, and it is at most $C^n\le C^n\ell_0^q\ell^{-q}$ for $\ell<\ell_0$.
+
+(b) Let $\alpha$ be the mixing coefficient and $p>2$. We may assume $\|V\|_p=\|V'\|_p=1$. Let $M=\alpha^{-1/p}$. The covariance of $V\one_{\{V\le M\}}$ and $V'\one_{\{V'\le M\}}$ is at most $4\alpha M^2$. As $\la V\one_{\{V>M\}}\ra\le M^{1-p}$ and $\|V\one_{\{V>M\}}\|_2^2\le M^{2-p}$, the other three covariances are at most $2M^{2-p}$ each. Both $\alpha M^2$ and $M^{2-p}$ are equal to $\alpha^{1-2/p}$. So in general $|\Cov(V,V')|\le10\,\alpha^{1-2/p}\|V\|_p\|V'\|_p$. Take $p$ so large that $q_0(1-\frac2p)\ge q$.
+
+(c) Let $V_\ell$ and $V'_\ell$ be defined with $\xi^\ell$; they are independent. As $|e^u-e^{u'}|\le|u-u'|(e^u+e^{u'})$, H\"older's inequality gives $\|V-V_\ell\|_2\le|\beta|\,Cn\,\ell^{-q}\,C^n\le C^n\ell^{-q}$, and the same for $V'$. So $|\Cov(V,V')|=|\Cov(V,V')-\Cov(V_\ell,V'_\ell)|\le C^n\ell^{-q}$. For the shot noise (F1) holds with $r_0=1$, and (F2) holds because $g$ is bounded and integrable. Let $\xi^\ell$ be the sum with $g\one_{\{|x|<\ell/2\}}$, plus the constant that makes the means equal. Then $\xi-\xi^\ell$ is the integral of $g_\ell=g\one_{\{|x|\ge\ell/2\}}$ with respect to a compensated Poisson measure. Its fourth moment is $3c^2(\int g_\ell^2)^2+c\int g_\ell^4$, where $c$ is the intensity. So its $L^4$ norm is at most $C\ell^{d/2-p}$.
+\end{proof}
+
+\begin{proposition}\label{prop:M}
+Let $\hat W$ be a Gaussian white noise or a compensated Poisson random measure on $\R\times\R^d$, with Lebesgue measure as intensity. Let $g$ be measurable with $|g(t,x)|\le Ce^{-c|t|}(1+|x|)^{-p}$, $p>2+\frac d2$. Then the field $\eta(t,x)=\int g(t-t',x-x')\,\hat W(dt',dx')$ belongs to class \textup{(M)} with $q=p-\frac d2$. If $F:\R\to\R$ is Lipschitz, then $F(\eta)$ belongs to class \textup{(M)} with every $q\in(2,p-\frac d2)$.
+\end{proposition}
+
+\begin{proof}
+Let $\cW(Q)$ be the completed $\sigma$-field generated by $\hat W(Q_1)$, $Q_1\subset Q$ bounded. This is a noise. Let $g_i=g\one_{\{i\le|t|<i+1\}}$ and $\eta_i(t,x)=\int g_i(t-t',x-x')\,\hat W(dt',dx')$; these fields are continuous in $L^2$, so they have jointly measurable versions. (M1) is clear.
+
+\emph{A moment bound.} Let $f\in L^2(\R\times\R^d)$, $b>0$, $b\|f\|_\infty\le1$ and $b\|f\|_2\le1$. Then $\la e^{\pm b\int f\,d\hat W}\ra\le e^{b^2\|f\|_2^2}\le e$; in the Poisson case the mean is $\exp\int(e^{\pm bf}-1\mp bf)$, and $e^u-1-u\le u^2$ for $|u|\le1$. So $\la e^{b|\int f\,d\hat W|}\ra\le2e$, and $\la e^{\frac b3|\int f\,d\hat W|}\ra\le(2e)^{1/3}<2$.
+
+As $\|g_i\|_2+\|g_i\|_\infty\le Ce^{-ci}$, (M2) holds with $c_0=c$ and a small $\beta_0$. Let $\eta_i^\ell$ be defined with $g_i\one_{\{|x|<\ell/2\}}$. Then $\eta_i-\eta_i^\ell$ has the kernel $f=g_i\one_{\{|x|\ge\ell/2\}}$, and
+\[
+\|f\|_2\le Ce^{-ci}\Bigl(\int_{|x|\ge\ell/2}(1+|x|)^{-2p}\,dx\Bigr)^{1/2}\le Ce^{-ci}\ell^{-(p-\frac d2)},\qquad\|f\|_\infty\le Ce^{-ci}\ell^{-p}.
+\]
+So (M3) holds with $q=p-\frac d2$.
+
+Let $F$ have the Lipschitz constant $L$. Let $S_i=\eta_0+\dots+\eta_i$ and $S_i^\ell=\eta_0^\ell+\dots+\eta_i^\ell$. Put $\xi_0=F(S_0)$ and $\xi_i=F(S_i)-F(S_{i-1})$ for $i\ge1$, and define $\xi_i^\ell$ in the same way with $S^\ell$. Then $\sum_i\xi_i=F(\eta)$ almost surely, and (M1) holds. (M2) follows from $|\xi_0|\le|F(0)|+L|S_0|$ and $|\xi_i|\le L|\eta_i|$, $i\ge1$. For $i\ge1$ we have
+\[
+|\xi_i-\xi_i^\ell|\le L\bigl(|S_i-S_i^\ell|+|S_{i-1}-S_{i-1}^\ell|\bigr)=:\ell^{-(p-\frac d2)}U_1,\qquad|\xi_i-\xi_i^\ell|\le L\bigl(|\eta_i|+|\eta_i^\ell|\bigr)=:e^{-ci}U_2 .
+\]
+By the moment bound $U_1$ and $U_2$ have exponential moments that are bounded uniformly in $i$, $\ell$ and $(t,x)$. For $\kappa\in(0,1)$ we get $|\xi_i-\xi_i^\ell|\le\ell^{-\kappa(p-\frac d2)}e^{-(1-\kappa)ci}(U_1+U_2)$. So (M3) holds with $q=\kappa(p-\frac d2)$ and with $(1-\kappa)c$ in place of $c_0$. For $i=0$ the first estimate is sufficient. The law of $(\xi_i)$ is invariant under translations, because the law of $\hat W$ is.
+\end{proof}
+
+\subsection{The mean is not a heat kernel, and the drift}\label{ss:nec}
+Let $\xi$ be the centred Gaussian field with covariance $\sC(t,x)=e^{-|t|}e^{-|x|^2/2}$, and for $w\in\R^d$ let $\xi_w(t,x)=\xi(t,x-tw)$. Let
+\begin{equation}\label{eq:Psi}
+\Psi(\theta)=\int_0^\infty e^{-r}\,\sE\,e^{-|B_r+r\theta|^2/2}\,dr=\int_0^\infty\frac{e^{-r}}{(1+r)^{d/2}}\exp\Bigl(-\frac{r^2|\theta|^2}{2(1+r)}\Bigr)\,dr\qquad(B_0=0).
+\end{equation}
+
+\begin{proposition}\label{prop:nec}
+\textup{(a)} For $|w|\le1$ the field $\xi_w$ belongs to class \textup{(G)}, with constants that do not depend on $w$. The function $\lambda$ for this field is
+\[
+\lambda_w(\theta)=\tfrac12|\theta|^2+\beta^2\Psi(\theta-w)+O(\beta^4)
+\]
+near $\theta=0$, together with all derivatives. In particular its drift is $m=-\beta^2\nabla\Psi(w)+O(\beta^4)$, which is not $0$ if $0<|w|\le1$ and $\beta\ne0$ is small, depending on $w$.
+
+In \textup{(b)} and \textup{(c)} let $w=0$ and let $\beta\ne0$ be small. Then $m=0$.
+
+\textup{(b)} There are no numbers $c_T>0$ such that $\bigl\la\bigl|Z^{y,T}_{0,0}/(c_Tp_T(y))-Z^\infty_{0,0}Z^{y,T}_{-\infty}\bigr|\bigr\ra\to0$ as $T\to\infty$, both for $y=0$ and for some $y=y_T$ with $|y_T|=\sqrt T$.
+
+\textup{(c)} Let $\sigma>\frac34$. There are no numbers $c_T>0$ and positive definite matrices $M_T$ such that $\la Z^{y,T}_{0,0}\ra=(1+o(1))\,c_T\,\gG_{M_T}(y)$ as $T\to\infty$, uniformly for $|y|\le T^\sigma$.
+\end{proposition}
+
+\begin{proof}
+(a) $\xi_w$ is stationary with the covariance $\sC(t,x-tw)$. As $1+|x|\le(1+|x-tw|)(1+|t|)$, it is in class (G) with every $q$ and with uniform constants. In the proofs of Lemma~\ref{lem:bounds} for class (G) and of Lemma~\ref{lem:gen} only bounds for $|\beta^2|$ are used. So $\beta^2$ can be replaced by a complex number $\mathsf b$ with $|\mathsf b|\le\mathsf b_1$, and then $\lambda$ and $a$ are analytic functions of $(\theta,\mathsf b)$, and $T^{-1}\log F_\theta(T)\to\lambda(\theta,\mathsf b)$ as $T\to\infty$, uniformly. By Cauchy's formula the derivatives with respect to $\mathsf b$ at $\mathsf b=0$ converge as well. For $\mathsf b=0$ the mean $\la W_{[0,T]}\ra$ is $1$, and $e^{\theta\cdot B_T}$ changes the law of $B$ into that of a Brownian motion with drift $\theta$. So the derivative of $\lambda$ at $\mathsf b=0$ is
+\[
+\lim_{T\to\infty}\frac1T\,\sE\int_0^T\!\!\int_0^r\sC\bigl(r-r',B_r-B_{r'}+(r-r')(\theta-w)\bigr)\,dr'\,dr=\int_0^\infty\sE\,\sC\bigl(r,B_r+r(\theta-w)\bigr)\,dr=\Psi(\theta-w).
+\]
+The remainder is $O(|\mathsf b|^2)$ uniformly for $\theta$ in a complex ball, hence also for the derivatives. As $\Psi$ is even, $m=\nabla\lambda_w(0)=-\beta^2\nabla\Psi(w)+O(\beta^4)$, and by \eqref{eq:Psi} $\nabla\Psi(w)$ is a negative multiple of $w$ if $w\ne0$.
+
+(b) By Theorem~\ref{thm:mean}(d) $m=0$. By \eqref{eq:Psi} $\nabla^2\Psi(0)=-\kappa\Id$ with $\kappa=\int_0^\infty e^{-r}r^2(1+r)^{-1-d/2}\,dr>0$. By symmetry $\Sigma=\nabla^2\lambda(0)$ is a multiple of $\Id$, so $\Sigma=\varsigma\Id$ with $\varsigma=1-\kappa\beta^2+O(\beta^4)\ne1$. By Theorem~\ref{thm:fact}(b) $\la Z^\infty_{0,0}Z^{y,T}_{-\infty}\ra=1-\la\delta^{y,T}_{0,0}\ra\to1$ for $|y|\le\sqrt T$. If the statement were false for some numbers $c_T$, then $\la Z^{y,T}_{0,0}\ra/(c_Tp_T(y))\to1$ for $y=0$ and for $y=y_T$. By Theorem~\ref{thm:mean}(c) the quotient of these two numbers tends to $\exp(\frac12-\frac1{2\varsigma})\ne1$, a contradiction.
+
+(c) We may assume $\sigma<\frac56$. The function $\lambda$ is even. Let $\Lambda_4$ be its homogeneous part of degree $4$ at $0$. By (a), \eqref{eq:Psi} and Cauchy's estimates
+\[
+\Lambda_4(\theta)=\beta^2\,\frac{|\theta|^4}8\int_0^\infty\frac{e^{-r}\,r^4}{(1+r)^{2+d/2}}\,dr+O(\beta^4)|\theta|^4,
+\]
+so $\Lambda_4(\theta)>0$ for $\theta\ne0$ if $\beta\ne0$ is small. For the Legendre transform we get $\lambda^*(v)=-\lambda(0)+\frac12v\cdot\Sigma^{-1}v-\Lambda_4(\Sigma^{-1}v)+O(|v|^6)$. Suppose that the statement is false. Divide the asserted asymptotic formula by its value at $y=0$ and insert \eqref{eq:llt}. As $T|y/T|^6\to0$ for $|y|\le T^\sigma$, we get
+\[
+\tfrac12\,y\cdot\bigl(M_T^{-1}-T^{-1}\Sigma^{-1}\bigr)y+T^{-3}\Lambda_4(\Sigma^{-1}y)\to0\qquad\text{uniformly for }|y|\le T^\sigma .
+\]
+Let $e$ be a unit vector, let $\mathsf A_T$ and $\mathsf B_T=T^{4\sigma-3}\Lambda_4(\Sigma^{-1}e)$ be the two terms for $y=T^\sigma e$. For $y=\frac12T^\sigma e$ the two terms are $\frac14\mathsf A_T$ and $\frac1{16}\mathsf B_T$. So $\mathsf A_T+\mathsf B_T\to0$ and $\frac14\mathsf A_T+\frac1{16}\mathsf B_T\to0$, hence $\mathsf B_T\to0$. But $\mathsf B_T\to\infty$, a contradiction.
+\end{proof}
+
+\section{Failure in \texorpdfstring{$L^1$}{L1} beyond the \texorpdfstring{$L^2$}{L2} region}\label{sec:fail}
+
+In this section we consider the model \eqref{eq:white} with $\beta\ge0$. Let $R(x)=\int\phi(x+w)\phi(w)\,dw$; this is a bounded continuous function with compact support, $R\ge0$ and $R(0)>0$. For the law $P$ of a continuous random path $X$ on a bounded time interval $I$, independent of $W$, let
+\[
+\cZ(P)=\int\exp\Bigl(\beta\int_I\!\int\phi(X_r-w)\,W(dr,dw)-\frac{\beta^2}2|I|R(0)\Bigr)\,dP(X).
+\]
+For fixed paths $X,X'$ the exponents are Gaussian variables with the covariance $\beta^2\int_IR(X_r-X'_r)\,dr$. So $\la\cZ(P)\ra=1$, and for two laws $P,P'$ on the same time interval
+\begin{equation}\label{eq:second}
+\la\cZ(P)\cZ(P')\ra=\iint\exp\Bigl(\beta^2\int_IR(X_r-X'_r)\,dr\Bigr)\,dP(X)\,dP'(X').
+\end{equation}
+Here $Z^{y,t}_{x,s}/p_{t-s}(y-x)$, $Z^T_{x,s}$ and $\hat Z^T_{y,t}$ are the variables $\cZ(P)$ for the Brownian bridge from $(x,s)$ to $(y,t)$, for the Brownian motion on $[s,s+T]$ that starts at $x$, and for the Brownian motion on $[t-T,t]$ that is run backwards from $y$. The last two are martingales in $T$. By \eqref{eq:second}
+\begin{equation}\label{eq:ZT2}
+\la(Z^T_{0,0})^2\ra=\sE_0\exp\Bigl(\beta^2\int_0^TR(D_r)\,dr\Bigr),
+\end{equation}
+where $D$ is a Brownian motion with covariance matrix $2\Id$, $D_0=0$. As $d\ge3$, $\sup_x\sE_x\int_0^\infty R(D_r)\,dr<\infty$, so \eqref{eq:ZT2} is bounded in $T$ for small $\beta$, and $\bL>0$. Martingales that are bounded in $L^2$ are uniformly integrable, so $\bL\le\beta_c$. The set of all $\beta\ge0$ for which $(Z^T_{0,0})_T$ is uniformly integrable is an interval \cite[proof of Corollary~2.3]{MSZ16}: let $\beta=\beta'\cos\varphi$, and let $\tilde W$ be an independent copy of $W$; then $Z^T_{0,0}$ for $\beta$ and $W$ is the conditional mean, given $W$, of $Z^T_{0,0}$ for $\beta'$ and $W\cos\varphi+\tilde W\sin\varphi$. So $\la\Phi(Z^T_{0,0})\ra$ does not decrease in $\beta$ for convex $\Phi$, and one can use the criterion of de la Vall\'ee-Poussin. Hence for every $\beta<\beta_c$ the martingales $Z^T_{x,s}$ and $\hat Z^T_{y,t}$ converge in $L^1$.
+
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:fail}}]
+We may assume $x=0$, $s=0$, so $T=t$. Let $\gamma=\beta^2$; in this proof $\gamma$ has only this meaning.
+
+\emph{Step 1: reduction to the noise in $(0,t)$.} Let $\cG$ be the $\sigma$-field generated by the noise in $(0,t)\times\R^d$. The variable $Z^\infty_{0,0}$ depends on the noise in $(0,\infty)$, and $Z^{y,t}_{-\infty}$ on the noise in $(-\infty,t)$. So they are conditionally independent, given $\cG$. As the martingales converge in $L^1$, the conditional means are $Z^t_{0,0}$ and $\hat Z^t_{y,t}$. All variables are non-negative, so by \eqref{eq:second}
+\begin{equation}\label{eq:prodmean}
+\la Z^\infty_{0,0}Z^{y,t}_{-\infty}\ra=\la Z^t_{0,0}\hat Z^t_{y,t}\ra=\sE\exp\Bigl(\gamma\int_0^tR(X_r-Y_r)\,dr\Bigr),
+\end{equation}
+where $X$ and $Y$ are independent, $X$ is a Brownian motion with $X_0=0$, and $Y$ is a Brownian motion that is run backwards from $Y_t=y$.
+
+\emph{Step 2: a formula for \eqref{eq:prodmean}.} Let $\mathsf H=\Delta+\gamma R$ on $L^2(\R^d)$, and let $q_t(z,z')$ be the kernel of $e^{t\mathsf H}$. By the Feynman--Kac formula $q_t(z,z')$ is $p_{2t}(z'-z)$ times the mean of $\exp(\gamma\int_0^tR(D_r)\,dr)$ for the Brownian bridge $D$ from $z$ to $z'$ with covariance matrix $2\Id$. We fix $Y_0=-z$ and $X_t=y+z'$. Then $X-Y$ is such a bridge from $z$ to $z'$. The density of $(Y_0,X_t)$ at this point is
+\[
+p_t(y+z)\,p_t(y+z')=p_{2t}(z'-z)\,p_{t/2}\Bigl(y+\frac{z+z'}2\Bigr).
+\]
+Therefore
+\begin{equation}\label{eq:qt}
+\la Z^\infty_{0,0}Z^{y,t}_{-\infty}\ra=\iint p_{t/2}\Bigl(y+\frac{z+z'}2\Bigr)\,q_t(z,z')\,dz\,dz' .
+\end{equation}
+
+\emph{Step 3: $\mathsf H$ has a positive eigenvalue.} Let $\lambda_1$ be the supremum of the spectrum of $\mathsf H$. We claim that $\lambda_1>0$. Suppose that $\lambda_1\le0$. Then
+\begin{equation}\label{eq:hardy}
+\gamma\int R|f|^2\le\int|\nabla f|^2
+\end{equation}
+for all $f\in C_c^\infty(\R^d)$. As $d\ge3$, both sides are continuous with respect to the norm $\|\nabla f\|_2$ by Sobolev's inequality, so \eqref{eq:hardy} holds in the completion of $C^\infty_c(\R^d)$. Let $g(z)=c_d|z|^{2-d}$ be the kernel of $\mathsf G=(-\Delta)^{-1}$, and let $\mathsf K=\sqrt R\,\mathsf G\sqrt R$; this is a bounded symmetric operator on $L^2(\R^d)$. For $u\in L^2(\R^d)$ and $f=\mathsf G\sqrt R\,u$ we have $\int|\nabla f|^2=\la u,\mathsf Ku\ra_{L^2}$ and $\sqrt R\,f=\mathsf Ku$. So \eqref{eq:hardy} gives $\gamma\|\mathsf Ku\|^2\le\|u\|\,\|\mathsf Ku\|$, that is, $\|\mathsf K\|\le1/\gamma$.
+
+As $\beta>\bL$ we can choose $\gamma'$ with $\bL^2<\gamma'<\gamma$. By Tonelli's theorem and the Markov property
+\begin{equation}\label{eq:series}
+\sE_0\exp\Bigl(\gamma'\int_0^\infty R(D_r)\,dr\Bigr)=1+\sum_{k\ge1}\gamma'^k\bigl((\mathsf GR)^k1\bigr)(0),\qquad\bigl((\mathsf GR)^k1\bigr)(0)=\int\sqrt R\,g\cdot\mathsf K^{k-1}\sqrt R .
+\end{equation}
+All kernels are non-negative. The function $\sqrt R\,g$ is in $L^p$ for $p<\frac d{d-2}$. If $\mathsf G$ is applied to a function in $L^p$ with compact support, $p<\frac d2$, the result is locally in $L^{p'}$ with $\frac1{p'}=\frac1p-\frac2d$, and for $p>\frac d2$ it is locally bounded. So there is $k_0$ with $\mathsf K^{k_0}(\sqrt R\,g)\in L^2(\R^d)$. By Tonelli's theorem, for $k>k_0$
+\[
+\bigl((\mathsf GR)^k1\bigr)(0)=\int\mathsf K^{k_0}(\sqrt R\,g)\cdot\mathsf K^{k-1-k_0}\sqrt R\le C\,\|\mathsf K\|^{k}\le C\gamma^{-k},
+\]
+and the terms with $k\le k_0$ are finite, because $\mathsf GR1$ is bounded. As $\gamma'<\gamma$, the series in \eqref{eq:series} converges. By \eqref{eq:ZT2} $(Z^T_{0,0})_T$ is then bounded in $L^2$ for $\sqrt{\gamma'}>\bL$ in place of $\beta$. This contradicts the definition of $\bL$. So $\lambda_1>0$.
+
+As $R$ is bounded and has compact support, the essential spectrum of $\mathsf H$ is $(-\infty,0]$, and $\lambda_1$ is an eigenvalue. As $q_t(z,z')>0$ for all $z,z'$, there is an eigenfunction $\psi$ with $\|\psi\|_2=1$ and $\psi>0$ almost everywhere.
+
+\emph{Step 4: conclusion.} Let $f$ be the indicator function of the unit ball. By the spectral theorem $\la f,e^{t\mathsf H}f\ra_{L^2}\ge e^{\lambda_1t}\la f,\psi\ra_{L^2}^2$. For $|z|,|z'|\le1$ we have $p_{t/2}(y+\frac{z+z'}2)\ge(\pi t)^{-d/2}e^{-(|y|+1)^2/t}$. We restrict the integral in \eqref{eq:qt} to these $z$, $z'$ and get
+\[
+\la Z^\infty_{0,0}Z^{y,t}_{-\infty}\ra\ge(\pi t)^{-d/2}\,\la f,\psi\ra_{L^2}^2\,\exp\Bigl(\lambda_1t-\frac{(|y|+1)^2}t\Bigr).
+\]
+This is \eqref{eq:fail}. As $\la Z^{y,t}_{x,s}\ra=p_{t-s}(y-x)$, we have $\la|\delta^{y,t}_{x,s}|\ra\ge\la Z^\infty_{x,s}Z^{y,t}_{-\infty}\ra-1$. If $|y-x|\le bT$ with $b<\sqrt{\lambda_1}$, the exponent in \eqref{eq:fail} is at least $(\lambda_1-b^2)T-2b-1$.
+\end{proof}
+
+The proof uses only that $\beta>\bL$ and that the family $(Z^T_{0,0})_{T>0}$ is uniformly integrable.
+
+\begin{remark}[the lattice model]\label{rem:lattice}
+Consider \eqref{eq:lattice} with $\alpha_d\lambda_\beta>1$, and suppose that the point-to-line functions are uniformly integrable. \emph{Then $\la|\delta^{x,s+2n}_{x,s}|\ra\to\infty$ exponentially fast as $n\to\infty$.} As in Step~1, $\la Z^\infty_{x,s}Z^{y,t}_{-\infty}\ra$ is the mean of the product of $\sum_zZ^{z,t}_{x,s}$ and $\sum_zZ^{y,t}_{z,s}$. Both sums are at least $Z^{y,t}_{x,s}$, so $\la Z^\infty_{x,s}Z^{y,t}_{-\infty}\ra\ge\mathsf a_{t-s}(y-x)$ with $\mathsf a_n(z)=\la(Z^{x+z,s+n}_{x,s})^2\ra$. For two independent walks $S,S'$ with $S_0=S'_0=0$
+\[
+\mathsf a_n(z)=\sE\bigl[(1+\lambda_\beta)^{\#\{0\le j\le n:\,S_j=S'_j\}}\,\one_{\{S_n=S'_n=z\}}\bigr].
+\]
+Let $K(j)$ be the probability that $S$ and $S'$ meet at time $j$ for the first time after time $0$. As $\sum_{j\ge1}\P(S_j=S'_j)=\alpha_d$, we have $\sum_jK(j)=\alpha_d/(1+\alpha_d)$, and so $(1+\lambda_\beta)\sum_jK(j)>1$. The numbers $\sum_z\mathsf a_n(z)$ are $1+\lambda_\beta$ times the renewal sequence of $(1+\lambda_\beta)K$, and $K(1)>0$. Hence $\sum_z\mathsf a_n(z)\ge c\rho^n$ with some $\rho>1$. If both walks are at $z$ at time $n$ and at $0$ at time $2n$, we get, by symmetry and the Cauchy--Schwarz inequality,
+\[
+\mathsf a_{2n}(0)\ge\frac1{1+\lambda_\beta}\sum_z\mathsf a_n(z)^2\ge\frac{\bigl(\sum_z\mathsf a_n(z)\bigr)^2}{(1+\lambda_\beta)(2n+1)^d}\ge c\,n^{-d}\rho^{2n}.
+\]
+As the mean of $Z^{x,s+2n}_{x,s}/\pi_{2n}(0)$ is $1$, the claim follows.
+\end{remark}
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{HKNN23}
+
+\bibitem[BT10]{BT10} Q.~Berger, F.~L.~Toninelli, \emph{On the critical point of the random walk pinning model in dimension $d=3$}, Electron.\ J.\ Probab.\ \textbf{15} (2010), no.~21, 654--683.
+
+\bibitem[BP22]{BP22} V.~Betz, S.~Polzer, \emph{A functional central limit theorem for polaron path measures}, Comm.\ Pure Appl.\ Math.\ \textbf{75} (2022), no.~11, 2345--2392.
+
+\bibitem[BS05]{BS05} V.~Betz, H.~Spohn, \emph{A central limit theorem for Gibbs measures relative to Brownian motion}, Probab.\ Theory Related Fields \textbf{131} (2005), no.~3, 459--478.
+
+\bibitem[BS10]{BS10} M.~Birkner, R.~Sun, \emph{Annealed vs quenched critical points for a random walk pinning model}, Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{46} (2010), no.~2, 414--441.
+
+\bibitem[BMP02]{BMP02} C.~Boldrighini, R.~A.~Minlos, A.~Pellegrinotti, \emph{Directed polymers in Markov random media}, Markov Process.\ Related Fields \textbf{8} (2002), no.~1, 81--105.
+
+\bibitem[Che24]{Che24} J.~Chen, \emph{On the localization regime of high-dimensional directed polymers in time-correlated random field}, unrefereed preprint, arXiv:2412.14712, 2024.
+
+\bibitem[CC18]{CC18} F.~Comets, C.~Cosco, \emph{Brownian polymers in Poissonian environment: a survey}, preprint, arXiv:1805.10899, 2018.
+
+\bibitem[CCM20]{CCM20} F.~Comets, C.~Cosco, C.~Mukherjee, \emph{Renormalizing the Kardar--Parisi--Zhang equation in $d\ge3$ in weak disorder}, J.\ Stat.\ Phys.\ \textbf{179} (2020), no.~3, 713--728. The number of the lemma is that of arXiv:1902.04104.
+
+\bibitem[CNN22]{CNN22} C.~Cosco, S.~Nakajima, M.~Nakashima, \emph{Law of large numbers and fluctuations in the sub-critical and $L^2$ regions for SHE and KPZ equation in dimension $d\ge3$}, Stochastic Process.\ Appl.\ \textbf{151} (2022), 127--173.
+
+\bibitem[CF26]{CF26} Curated by Paata Ivanisvili, \emph{The factorization formula for continuum Brownian polymers in the sub-ballistic range}, companion preprint, 2026.
+
+\bibitem[GS26]{GS26} Curated by Paata Ivanisvili, \emph{One force, one solution in weak disorder: global solutions of the random Hamilton--Jacobi equation in dimensions three and higher}, companion preprint, 2026.
+
+\bibitem[DGRZ21]{DGRZ} A.~Dunlap, Y.~Gu, L.~Ryzhik, O.~Zeitouni, \emph{The random heat equation in dimensions three and higher: the homogenization viewpoint}, Arch.\ Ration.\ Mech.\ Anal.\ \textbf{242} (2021), no.~2, 827--873.
+
+\bibitem[Fin92]{Fin92} H.~Finner, \emph{A generalization of H\"older's inequality and some probability inequalities}, Ann.\ Probab.\ \textbf{20} (1992), no.~4, 1893--1901.
+
+\bibitem[GHL26]{GHL26} L.~Gerolla, M.~Hairer, X.-M.~Li, \emph{Scaling limit of the KPZ equation with non-integrable spatial correlations}, Nonlinearity \textbf{39} (2026), no.~11, Paper No.~115016. The number of the theorem is that of arXiv:2407.13215.
+
+\bibitem[GRZ18]{GRZ} Y.~Gu, L.~Ryzhik, O.~Zeitouni, \emph{The Edwards--Wilkinson limit of the random heat equation in dimensions three and higher}, Comm.\ Math.\ Phys.\ \textbf{363} (2018), no.~2, 351--388.
+
+\bibitem[HKN26a]{HKN26b} T.~Hurth, K.~Khanin, B.~Navarro Lameda, \emph{A factorization formula for the partition function in the semi-discrete parabolic Anderson model}, unrefereed preprint, arXiv:2605.09377, 2026.
+
+\bibitem[HKN26b]{HKN26} T.~Hurth, K.~Khanin, B.~Navarro Lameda, \emph{On global solutions to the semidiscrete stochastic heat equation}, unrefereed preprint, arXiv:2605.23222, 2026.
+
+\bibitem[HKNN23]{HKNN} T.~Hurth, K.~Khanin, B.~Navarro Lameda, F.~Nazarov, \emph{On a factorization formula for the partition function of directed polymers}, J.\ Stat.\ Phys.\ \textbf{190} (2023), no.~10, Paper No.~165.
+
+\bibitem[IV12]{IV12} D.~Ioffe, Y.~Velenik, \emph{Crossing random walks and stretched polymers at weak disorder}, Ann.\ Probab.\ \textbf{40} (2012), no.~2, 714--742.
+
+\bibitem[Jun25]{Jun25} S.~Junk, \emph{Local limit theorem for directed polymers beyond the $L^2$-phase}, J.\ Eur.\ Math.\ Soc.\ (2025), published online, DOI 10.4171/JEMS/1650. The number of the corollary is that of arXiv:2307.05097.
+
+\bibitem[JL26a]{JL24} S.~Junk, H.~Lacoin, \emph{Strong disorder and very strong disorder are equivalent for directed polymers}, Ann.\ Sci.\ \'Ec.\ Norm.\ Sup\'er.\ (4) \textbf{59} (2026), no.~4, 827--865. The theorem number is that of arXiv:2402.02562.
+
+\bibitem[JL26b]{JL26} S.~Junk, H.~Lacoin, \emph{Local limit theorem for directed polymers in a random environment in the full weak disorder regime}, unrefereed preprint, arXiv:2611.02998, 2026.
+
+\bibitem[Kif97]{Kif} Yu.~Kifer, \emph{The Burgers equation with a random force and a general model for directed polymers in random environments}, Probab.\ Theory Related Fields \textbf{108} (1997), no.~1, 29--65.
+
+\bibitem[Lac11]{Lac11} H.~Lacoin, \emph{Influence of spatial correlation for directed polymers}, Ann.\ Probab.\ \textbf{39} (2011), no.~1, 139--175.
+
+\bibitem[Muk22]{Muk22} C.~Mukherjee, \emph{Central limit theorem for Gibbs measures on path spaces including long range and singular interactions and homogenization of the stochastic heat equation}, Ann.\ Appl.\ Probab.\ \textbf{32} (2022), no.~3, 2028--2062.
+
+\bibitem[MSZ16]{MSZ16} C.~Mukherjee, A.~Shamov, O.~Zeitouni, \emph{Weak and strong disorder for the stochastic heat equation and continuous directed polymers in $d\ge3$}, Electron.\ Commun.\ Probab.\ \textbf{21} (2016), Paper No.~61, 12~pp.
+
+\bibitem[MV20]{MV20} C.~Mukherjee, S.~R.~S.~Varadhan, \emph{Identification of the polaron measure I: fixed coupling regime and the central limit theorem for large times}, Comm.\ Pure Appl.\ Math.\ \textbf{73} (2020), no.~2, 350--383; corrigendum and addendum, \textbf{75} (2022), no.~7, 1642--1653.
+
+\bibitem[Pol23]{Pol23} S.~Polzer, \emph{Renewal approach for the energy-momentum relation of the Fr\"ohlich polaron}, Lett.\ Math.\ Phys.\ \textbf{113} (2023), no.~4, Paper No.~90.
+
+\bibitem[Sh26]{Sh26} Y.~Shmalo, \emph{Directional half moments for the Brownian polymer in a Poisson environment}, unrefereed preprint, 2026, DOI 10.5281/zenodo.24847035.
+
+\bibitem[Sin95]{Sin} Ya.~G.~Sinai, \emph{A remark concerning random walks with random potentials}, Fund.\ Math.\ \textbf{147} (1995), no.~2, 173--180.
+
+\bibitem[Var06]{Var06} V.~Vargas, \emph{A local limit theorem for directed polymers in random media: the continuous and the discrete case}, Ann.\ Inst.\ H.\ Poincar\'e Probab.\ Statist.\ \textbf{42} (2006), no.~5, 521--534.
+
+\end{thebibliography}
+
+\end{document}

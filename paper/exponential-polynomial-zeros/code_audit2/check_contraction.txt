@@ -1,0 +1,7 @@
+sin z, 2 zeros                           n=2 N=2  min S = 51.921   at M=1.417 rho=0.6144
+sin z, 5 zeros                           n=2 N=5  min S = 309.47   at M=1.05 rho=0.15
+(e^{iz}-1)^2 e^{-iz}, 3 double zeros     n=3 N=6  min S = 457.2    at M=1.05 rho=0.15
+z^2 j_1(z), triple zero and next zero    n=4 N=4  min S = 855.32   at M=1.417 rho=0.983
+z^2 j_1(z), 7 zeros                      n=4 N=7  min S = 601.5    at M=1.417 rho=0.15
+e^z+e^{wz}+e^{w^2 z}, 3 zeros            n=3 N=3  min S = 74.281   at M=1.417 rho=0.983
+e^z+e^{wz}+e^{w^2 z}, 6 zeros            n=3 N=6  min S = 338.7    at M=1.05 rho=0.983

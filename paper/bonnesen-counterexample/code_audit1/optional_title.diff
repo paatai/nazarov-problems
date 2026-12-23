@@ -1,0 +1,29 @@
+--- a/main.tex
++++ b/main.tex
+@@ -3,7 +3,7 @@
+ \usepackage[margin=1in]{geometry}
+ \usepackage{tikz}
+ \PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks,hypertexnames=false]{hyperref}
+-\hypersetup{pdftitle={A negative answer to Bonnesen's question on maximal sections and projections},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
++\hypersetup{pdftitle={A negative answer to Bonnesen's uniqueness question for maximal sections and projections},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+ \ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+ 
+ \newtheorem{theorem}{Theorem}
+@@ -43,7 +43,7 @@
+ 
+ \begin{document}
+ 
+-\title[Bonnesen's question on maximal sections and projections]{A negative answer to Bonnesen's question\\ on maximal sections and projections}
++\title[Bonnesen's uniqueness question for sections and projections]{A negative answer to Bonnesen's uniqueness question\\ for maximal sections and projections}
+ \author{\NoCaseChange{Curated by Paata Ivanisvili}}
+ 
+ \subjclass[2020]{Primary 52A20; Secondary 52A38, 39B22, 58C15}
+@@ -88,7 +88,7 @@
+ As far as we know, the theorem is new for all odd $d$. For even $d\ge4$, $d=4$ included, Theorem~2 of \cite{NRZ13} gives more: there the central section functions $A_K(u)=\vol_{d-1}(K\cap u^\perp)$ are equal as well. In the language of \cite{Gar06}, the bodies $K_1$ and $K_2$ have the same projection body and the same cross-section body. If $h_{K_1}$ is a polynomial as in the theorem, then the boundary of $K_1$ is real-analytic. The boundaries of the bodies $K_2(c)$ are not, because $h_{K_2(c)}$ is equal to $h_{K_1}$ near the equator $\{\ip ve=0\}$ of the sphere, but not everywhere.
+ 
+ \begin{corollary}\label{c:all}
+-In no dimension $d\ge2$ is every convex body $K\subset\R^d$ determined up to congruence by the functions $M_K$ and $P_K$. In particular, Bonnesen's question has a negative answer.
++In no dimension $d\ge2$ is every convex body $K\subset\R^d$ determined up to congruence by the functions $M_K$ and $P_K$. In particular, Bonnesen's uniqueness question has a negative answer.
+ \end{corollary}
+ 
+ \begin{proof}

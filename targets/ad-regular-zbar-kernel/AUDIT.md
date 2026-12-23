@@ -73,3 +73,5 @@ paper audits. NEW AS FAR AS WE CAN TELL: Thms E, F, C under OSC, C-GD, "bounded 
 separated finitely-patterned Moran sets; random Moran sets); open: non-uniform separation (Huovinen-type sets with unbounded pattern sizes), and the whole span on
 Moran sets (missing twist averaging for non-stationary sets). Paper: version 2 of `paper/ad-regular-zbar-kernel/`.
 
+## Fourth pass (22 December 2026)
+See `targets/ad-regular-zbar-kernel-2/AUDIT.md`. The open item "Huovinen-type sets with unbounded pattern sizes" above is settled for Huovinen's own set and for all AD-regular sets whose blow-up limits are piecewise C¹: T_K is unbounded unless the set is uniformly rectifiable. N053 stays partial.

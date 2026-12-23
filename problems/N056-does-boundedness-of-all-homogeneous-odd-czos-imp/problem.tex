@@ -32,8 +32,8 @@
 
 \noindent\textbf{Area:} Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability.\\
 \textbf{Source:} B.~Jaye, F.~Nazarov, \emph{On the boundedness of non-integer dimension Calder\'on--Zygmund operators with antisymmetric kernels}, preprint, arXiv:1604.02014 (2016); \S1 Introduction, p.~3 \cite{JN16}.\\
-\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}); a search on 22~December 2026 found no earlier proof.\\
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- solved: \textbf{the answer is yes for every $d$ and every non-integer $s\in(1,d)$.} Even finitely many homogeneous kernels, depending only on $d$ and $s$, suffice, and no uniformity over the kernels is needed (Theorem~1). If $d\le57$, $s\le14$ or $d-s\le14$, the $s$-Riesz transform alone suffices (Theorem~2). See Section~\ref{sec:prog}.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -52,21 +52,81 @@ Let $d\ge3$, $s\in(1,d-1)\setminus\Z$, and let $\mu$ be a non-atomic locally fin
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
-\item \emph{All smooth odd kernels:} Jaye--Nazarov \cite[Theorem~1.1]{JN16}: for $s\notin\Z$ and non-atomic $\mu$, all $s$-dimensional CZOs are bounded in $L^2(\mu)$ if and only if $\mathcal W_2(\mu,Q)\le C\mu(Q)$ for all cubes $Q$. Sufficiency is essentially due to Mateu--Prat--Verdera \cite{MPV05} (see also \cite{ENV10}). The proof of necessity uses non-homogeneous, scale-localized kernels, so it does not answer the homogeneous question; with homogeneous kernels only, blow-up limits are measures reflectionless for every odd homogeneous kernel, and these would have to be classified.
-\item \emph{The Riesz kernel alone:} boundedness of the $s$-Riesz transform implies the Wolff energy bound for $s\in(0,1)$ (Mateu--Prat--Verdera \cite{MPV05}) and for $s\in(d-1,d)$ (Jaye--Nazarov--Reguera--Tolsa \cite{JNRT20}). This is open for $s\in(1,d-1)\setminus\Z$ (problem N041).
-\item \emph{Another intermediate class:} Jaye--Nazarov--Tolsa \cite[Theorem~1.3]{JNT18}: for $s\notin\Z$, boundedness of all singular integrals with Mattila--Preiss kernels $K(x)=\frac{x}{|x|^{s+1}}\psi(|x|)$, $|\psi^{(k)}(t)|\le C_kt^{-k}$, already implies the Wolff energy bound. This class meets the homogeneous class only in the Riesz kernel.
-\item \emph{Most recent confirmation of openness:} the source \cite{JN16}; the only work citing it in OpenAlex, Hoffman--Jaye \cite{HJ25}, does not address the question (openness check, 2026-12-06).
+\item \emph{All smooth odd kernels:} Jaye--Nazarov \cite[Theorem~1.1]{JN16}: for $s\notin\Z$ and non-atomic $\mu$, all $s$-dimensional CZOs are bounded in $L^2(\mu)$ if and only if $\mathcal W_2(\mu,Q)\le C\mu(Q)$ for all cubes $Q$. Sufficiency is essentially due to Mateu--Prat--Verdera \cite{MPV05} (see also \cite{ENV10}). The proof of necessity uses non-homogeneous, scale-localized kernels, so it does not answer the homogeneous question; with homogeneous kernels only, blow-up limits are measures reflectionless for every odd homogeneous kernel, and these would have to be classified. (The proof in Section~\ref{sec:prog} avoids this.)
+\item \emph{The Riesz kernel alone:} boundedness of the $s$-Riesz transform implies the Wolff energy bound for $s\in(0,1)$ (Mateu--Prat--Verdera \cite{MPV05}) and for $s\in(d-1,d)$ (Jaye--Nazarov--Reguera--Tolsa \cite{JNRT20}). In the literature this is open for $s\in(1,d-1)\setminus\Z$ (the Mateu--Prat--Verdera conjecture); for the pairs in Theorem~2 below it is proved in this project (problem N041).
+\item \emph{Another intermediate class:} Jaye--Nazarov--Tolsa \cite[Theorem~1.3]{JNT18}: for $s\notin\Z$, boundedness of all singular integrals with Mattila--Preiss kernels $K(x)=\frac{x}{|x|^{s+1}}\psi(|x|)$, $|\psi^{(k)}(t)|\le C_kt^{-k}$, already implies the Wolff energy bound. This class meets the homogeneous class only in the Riesz kernel. The same paper contains the step from a square function to the Wolff energy for every non-integer $s$ \cite[Theorem~3.1]{JNT18}; it is used below.
+\item \emph{Density differences:} for non-integer $s$ the Wolff energy is comparable with a square function of the differences $\frac{\mu(B(x,r))}{r^s}-\frac{\mu(B(x,2r))}{(2r)^s}$ (Chousionis--Prat--Tolsa \cite[Theorem~1.1]{CPT16}); no singular integrals occur in this theorem.
+\item \emph{Other single homogeneous kernels:} we know of results only for $s\le1$, where the symmetrization over three points can be non-negative; for example $x_i^{2n-1}|x|^{1-2n-s}$, $i=1,2$, in the plane, $0<s<1$ (Chousionis--Prat \cite[Theorem~1.1]{CP16}, in terms of capacities).
+\item \emph{Most recent confirmation of openness:} the source \cite{JN16}; the only work citing it in OpenAlex, Hoffman--Jaye \cite{HJ25}, does not address the question (openness check, 2026-12-06). A further search on 22~December 2026, also among the works that cite \cite{MPV05,JNRT20,JNT18,CPT16}, found no proof and no later discussion of the question.
 \end{itemize}
 
-\section{Our progress}
-No progress yet.
+\section{Our progress}\label{sec:prog}
+\textbf{The answer is yes for every $d$ and every non-integer $s\in(1,d)$.} A kernel is called \emph{normalized} if it satisfies the two inequalities in the definition of a smooth $s$-dimensional CZ kernel. An operator is bounded on $L^2(\mu)$ with norm at most $N$ if its truncations satisfy the bound in Section~1 with the constant $N^2$.
+\begin{quote}
+\textbf{Theorem 1.} Let $d\ge2$, let $s\in(1,d)$ be not an integer, and let $\mu$ be a non-atomic locally finite Borel measure on $\R^d$.\\
+(a) If all operators with normalized homogeneous kernels are bounded on $L^2(\mu)$ with norms at most $N$, then $\mathcal W_2(\mu,Q)\le C\,N^2\mu(Q)$ for every cube $Q$, where $C$ depends only on $d$ and $s$.\\
+(b) There is an integer $D$, depending only on $d$ and $s$, such that in (a) it suffices to consider the finitely many kernels $Y(x/|x|)\,|x|^{-s}$, where $Y$ runs through an orthonormal basis of the spherical harmonics of odd degree at most $D$.
+\end{quote}
+By (b) it is enough that every homogeneous operator is bounded with its own constant. The converse is known \cite{MPV05,JN16}. So for non-integer $s\in(1,d)$ and non-atomic $\mu$ the following are equivalent: the finitely many operators in (b) are bounded on $L^2(\mu)$; all $s$-dimensional operators with smooth odd kernels are bounded on $L^2(\mu)$; the Wolff energy condition holds. If in addition $\mathcal H^s(\operatorname{supp}\mu)<\infty$, then boundedness implies $\mu=0$ (finite Wolff energy gives $\mu(B(x,r))=o(r^s)$ for $\mu$-almost every $x$; then one uses a density theorem, as for problem N045).
+
+\smallskip\noindent\emph{Proof in brief.} If $s<3$, Theorem~2 below applies. Let $s>3$, so $d\ge4$. Let $\nu$ be a finite measure with compact support and $\nu(B(x,r))\le\Lambda r^s$ for all balls, and let $\delta>0$. For three points $x,y,z$ let $p=|x-y|$, $q=|x-z|$, $r=|y-z|$; $\theta_x,\theta_y,\theta_z$ are the angles and $a=pq\sin\theta_x=pr\sin\theta_y=qr\sin\theta_z$ is twice the area of the triangle. Collinear triples are a null set for $\nu\times\nu\times\nu$, because $s>1$.
+
+\emph{Step 1 (a positive kernel).} Let
+\[B_x(y,z)=\frac{4\,a^{3-s}}{(pqr)^2}\,\cos\theta_x\cos(\theta_y-\theta_z).\]
+The area is symmetric in the three points. So the sum over the three vertices is known from the case $s=3$:
+\[B_x(y,z)+B_y(x,z)+B_z(x,y)=4\Bigl[\frac{g(\cos\theta_x)}{(pq)^s}+\frac{g(\cos\theta_y)}{(pr)^s}+\frac{g(\cos\theta_z)}{(qr)^s}\Bigr],\qquad g(c)=c\,(1-c^2)^{-\frac{s-3}2}.\tag{1}\]
+Without the factor $a^{3-s}$ the quadratic form of $B_x$ for a fixed $x$ is diagonal in the Mellin transform in $|y-x|$ and in spherical harmonics, with the multipliers
+\[b_l(\tau)=\tfrac14\pi^{\frac d2-1}\Gamma(\tfrac d2)\,\tau^2\bigl(\tau^2+l(l+d-2)+1\bigr)\Bigl|\frac{\Gamma(\frac{l-1+i\tau}2)}{\Gamma(\frac{l+d+1+i\tau}2)}\Bigr|^2\]
+(problem N041, step~3($\alpha$), for the order $3$), which are positive for $\tau\ne0$. The factor is $a^{3-s}=(pq)^{3-s}(1-\cos^2\theta_x)^{-\frac{s-3}2}$, a power series in $\cos^2\theta_x$ with non-negative coefficients and first coefficient $1$. By Schur's product theorem
+\[\iint_{p,q>\delta}B_x(y,z)\,d\nu(y)\,d\nu(z)\ge\sum_{l,m}\int_\R b_l(\tau)\Bigl|\int_{|y-x|>\delta}|y-x|^{-s-i\tau}\,Y_{lm}\bigl(\tfrac{y-x}{|y-x|}\bigr)d\nu(y)\Bigr|^2d\tau,\tag{2}\]
+where $(Y_{lm})_m$ is an orthonormal basis of the spherical harmonics of degree $l$. (The left side converges absolutely, because $s-3<s-1$ and $\nu$ has little mass near lines.)
+
+\emph{Step 2 (Wolff energy).} Let $W_\delta(\nu)=\int\!\int_\delta^\infty\bigl(\nu(B(x,t))\,t^{-s}\bigr)^2\frac{dt}t\,d\nu(x)$. By Plancherel's theorem in $\log|y-x|$ the terms with $l=1$ in (2) control, up to $C\Lambda^2$, the square function of \cite{JNT18}, $\int_\delta^\infty\bigl|\int\frac{x-y}{t^{s+1}}\varphi(\frac{|x-y|}t)\,d\nu(y)\bigr|^2\frac{dt}t$, where $\varphi$ is a smooth cut-off. For every non-integer $s$, without any condition on the pair $(s,d)$, this square function controls the Wolff energy \cite[Theorem~3.1]{JNT18} (there by compactness; an elementary proof is given for problem N058, Theorem~4). So, with $C=C(d,s)$,
+\[W_\delta(\nu)\le C\Bigl(\iiint_{p,q>\delta}B_x(y,z)\,d\nu^3+\Lambda^2\nu(\R^d)\Bigr).\tag{3}\]
+This is the only step that fails for integers $s$ (for $s$-planes).
+
+\emph{Step 3 (polynomials instead of $g$).} For an odd function $f$ on $(-1,1)$ let $F(\theta)=f(\cos\theta)$ and $\|f\|=\sup_\theta\bigl(|F(\theta)|(\sin\theta)^{s-2}+|F'(\theta)|(\sin\theta)^{s-1}\bigr)$. If $p$ is the shortest side, then
+\[\Bigl|\frac{f(\cos\theta_x)}{(pq)^s}+\frac{f(\cos\theta_y)}{(pr)^s}+\frac{f(\cos\theta_z)}{(qr)^s}\Bigr|\le C\,\|f\|\,(pq)^{-s}\,\frac pq\,(\sin\theta_x)^{-(s-2)}.\tag{4}\]
+Indeed $f(\cos\theta_y)=-F(\theta_x+\theta_z)$ and $\theta_z\le C\frac pq\sin\theta_x$; so the first two terms almost cancel, and the third one is small. Let $P_n$ be the partial sums of the power series of $g$; they are odd polynomials. All coefficients are positive, so $g-P_n$ and its derivative are dominated by $g$ and $g'$, which are smaller than the weights in the norm by a factor $\sin\theta$ near $\theta=0,\pi$. Hence $\|g-P_n\|\to0$.
+
+\emph{Step 4 (thin triangles).} We have
+\[\iiint_{p,q>\delta}(pq)^{-s}\min\Bigl(\frac pq,\frac qp\Bigr)(\sin\theta_x)^{-(s-2)}\,d\nu^3\le C\bigl(W_\delta(\nu)+\Lambda^2\nu(\R^d)\bigr).\tag{5}\]
+To see this, consider for dyadic $p\sim2^i$, $q\sim2^k$ the triples with $\sin\theta_x\le\vartheta$. For fixed $x$ cover the two shells by cubes of side $\vartheta2^i$ and $\vartheta2^k$; a cube of one family has at most $C/\vartheta$ partners in the other one in almost the same or the opposite direction. By the Cauchy--Schwarz inequality the measure of this set of triples is at most $C\vartheta^{s-1}2^{(i+k)s}(E_iE_k)^{1/2}$, $E_i=\int\Theta(y,C\vartheta2^i)\,\Theta(y,C2^i)\,d\nu(y)$, $\Theta(y,t)=\nu(B(y,t))\,t^{-s}$, and $\sum_iE_i\le C\bigl(W_\delta(\nu)+(1+\log\frac1\vartheta)\Lambda^2\nu(\R^d)\bigr)$ if $i$ runs through the scales $2^i\ge\delta$. The gain $\vartheta^{s-1}$ is larger than the loss $\vartheta^{-(s-2)}$, so the sum over dyadic $\vartheta$ converges.
+
+\emph{Step 5 (conclusion).} The triples with $r\le\delta<p,q$ contribute at most $C\Lambda^2\nu(\R^d)$ to all integrals (for $P_n$ with $C$ depending on $n$). On the symmetric set $\{p,q,r>\delta\}$ we may replace $B_x$ by a third of (1). By (4) for $f=g-P_n$ and (5)
+\[\iiint_{p,q>\delta}B_x\,d\nu^3\le4\iiint_{p,q>\delta}\frac{P_n(\cos\theta_x)}{(pq)^s}\,d\nu^3+C\|g-P_n\|\,W_\delta(\nu)+C_n\Lambda^2\nu(\R^d).\]
+By the addition theorem for spherical harmonics the integral with $P_n$ is a finite combination of the numbers $\int|T_{lm,\delta}\nu|^2d\nu$ with odd $l$, where $T_{lm}$ has the kernel $Y_{lm}(x/|x|)|x|^{-s}$. Fix $n$, depending only on $d$ and $s$, so large that in (3) the term with $W_\delta(\nu)$ on the right side is at most $\frac12W_\delta(\nu)$, and let $D=2n+1$ be the degree of $P_n$. For $\nu=\mathbf 1_Q\mu$ we get $W_\delta(\nu)\le\frac12W_\delta(\nu)+C(N^2+\Lambda^2)\mu(Q)$, and $\Lambda\le CN$ by the boundedness of the operators with $l=1$. Since $W_\delta(\nu)<\infty$, the theorem follows as $\delta\to0$. $\square$
+
+\smallskip\noindent\emph{Two proofs.} Theorem~1 was proved twice, independently; the steps above follow the shorter proof. In the other one $g$ is replaced by a smooth cut-off function. Then the difference of the sums over the vertices can be positive only for triangles with one short side and for some nearly collinear ones, and one uses that $\nu\ge0$.
+
+\smallskip\noindent\emph{Remark (why the other kernels help).} For the Riesz transform alone, if $s$ and $d-s$ are large, the only positive semi-definite kernel of three points with the right sum over the vertices is the trivial one, the product of the two Riesz kernels (problem N041, \emph{What remains}). The obstruction is a function $\Phi(|x-y|,|x-z|,|y-z|)\not\equiv0$ of the following kind: a finite combination of products of negative powers of the three sides, homogeneous of degree $-2(d-s)$ (each side with an exponent larger than $s-d$), symmetric in the three points, positive semi-definite about every point, and orthogonal, for the integral over the shapes and positions of the triangles modulo dilations, to the form $(pq)^{-s}\cos\theta_x$ of the Riesz transform. For the class of all homogeneous kernels there is no obstruction of this kind: for all $1<s<d$, if such a function is orthogonal to the forms $(pq)^{-s}G_l(\cos\theta_x)$ for all odd $l$, where $G_l$ are the Gegenbauer polynomials for $\R^d$, then it is zero.
+
+\subsection*{The Riesz transform alone}
+\begin{quote}
+\textbf{Theorem 2.} Let $(s,d)$ be one of the pairs settled in problem N041; in particular let $1<s<d$, $s\notin\Z$, and $d\le57$ or $s\le14$ or $d-s\le14$. If $\mu$ is non-atomic and the operators with the $d$ kernels $x_j/|x|^{s+1}$ are bounded on $L^2(\mu)$, then $\mathcal W_2(\mu,Q)\le C\mu(Q)$ for every cube $Q$, with $C$ depending on $d$, $s$ and the operator norms.
+\end{quote}
+The kernels $x_j/|x|^{s+1}$ are, up to a constant factor, normalized homogeneous kernels. This is the Mateu--Prat--Verdera conjecture for these pairs; the proof is described in the sheet of problem N041. Theorem~2 is not contained in Theorem~1, because its hypothesis is weaker. (For balanced measures on Cantor-type sets in which every cell has many well-spread children the Riesz kernels alone suffice for every $s\in(0,d)$; see the end of the sheet of problem N041.)
+
+\smallskip\noindent\emph{Novelty and credit.} The question is from \cite{JN16}. The converse, that the Wolff energy condition is sufficient, is essentially due to Mateu, Prat and Verdera \cite{MPV05}; see \cite[Theorem~1.1]{JN16}. Known before were the cases $0<s<1$ \cite{MPV05} and $d-1<s<d$ \cite{JNRT20}, already for the Riesz transform alone. The step from the square function to the Wolff energy is due to Jaye, Nazarov and Tolsa \cite{JNT18}; a related square function is in \cite{CPT16}. Symmetrization over triples goes back to Melnikov and Verdera. New as far as we can tell: Theorem~1, the kernel $B_x$ with its power of the area, and the inequalities (4) and (5); for $1<s<d-1$ also Theorem~2.
+
+\smallskip\noindent\emph{What remains.} The question of \cite{JN16} is answered completely. Not settled, and not part of it: whether the Riesz transform alone suffices for the other pairs, all of which satisfy $d\ge58$, $s>14$ and $d-s>14$ (problem N041; Theorem~1 does not decide this); the size of $D(d,s)$, and whether fewer homogeneous kernels suffice. For integers $s$ the statement is false: on an $s$-plane all these operators are bounded and the Wolff energy is infinite.
+
+{\raggedright\noindent Complete proofs and audit records: \texttt{targets/\allowbreak homogeneous-kernels-all-pairs/AUDIT.md} (Theorem~1); for Theorem~2 \texttt{targets/riesz-square-function/AUDIT.md}, \texttt{targets/\allowbreak riesz-null-forms-integer/AUDIT.md} and \texttt{targets/\allowbreak square-function-sio-direct/AUDIT.md} (Part~3).\par}
+{\raggedright\smallskip\noindent Paper with the complete proof of Theorem~1: Curated by Paata Ivanisvili, \emph{Homogeneous Calder\'on--Zygmund operators of non-integer dimension and the Wolff energy} (\texttt{paper/\allowbreak homogeneous-kernels-wolff-energy/\allowbreak main.pdf}, 17~pp.; paper final, passed two independent paper audits). There the case $s<3$ does not use Theorem~2: the bound for $W_\delta(\nu)$ that Steps~1--5 give for $s>3$ is applied to $s+2$, $\R^{d+2}$ and the product of $\nu$ with Lebesgue measure on a large square. The paper also contains a complete proof of the bound for the Wolff energy in Step~2, for all non-integer $s$, and for $s>3$ the proof of the last statement of the remark above.\par}
+\noindent Paper with the complete proof of Theorem~2 for all $s$ if $d\le11$, and for $\min(s,d-s)\le3$ in every dimension: Curated by Paata Ivanisvili, \emph{Riesz transforms of measures as sums of square functions} (\texttt{paper/\allowbreak riesz-square-function/\allowbreak main.pdf}, 23~pp.; paper final, passed two independent paper audits).
+
+\smallskip
+\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
 
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{JN16} B.~Jaye, F.~Nazarov, \emph{On the boundedness of non-integer dimension Calder\'on--Zygmund operators with antisymmetric kernels}, preprint, arXiv:1604.02014 (2016).
-\bibitem{JNRT20} B.~Jaye, F.~Nazarov, M.~C.~Reguera, X.~Tolsa, \emph{The Riesz transform of codimension smaller than one and the Wolff energy}, Mem.\ Amer.\ Math.\ Soc.\ \textbf{266} (2020), no.~1293.
+\bibitem{JNRT20} B.~Jaye, F.~Nazarov, M.~C.~Reguera, X.~Tolsa, \emph{The Riesz transform of codimension smaller than one and the Wolff energy}, Mem.\ Amer.\ Math.\ Soc.\ \textbf{266} (2020), no.~1293; arXiv:1602.02821.
 \bibitem{MPV05} J.~Mateu, L.~Prat, J.~Verdera, \emph{The capacity associated to signed Riesz kernels, and Wolff potentials}, J.\ Reine Angew.\ Math.\ \textbf{578} (2005), 201--223.
 \bibitem{ENV10} V.~Eiderman, F.~Nazarov, A.~Volberg, \emph{Vector-valued Riesz potentials: Cartan-type estimates and related capacities}, Proc.\ London Math.\ Soc.\ (3) \textbf{101} (2010), no.~3, 727--758; arXiv:0801.1855.
 \bibitem{JNT18} B.~Jaye, F.~Nazarov, X.~Tolsa, \emph{The measures with an associated square function operator bounded in $L^2$}, Adv.\ Math.\ \textbf{339} (2018), 60--112; arXiv:1612.04754.
+\bibitem{CPT16} V.~Chousionis, L.~Prat, X.~Tolsa, \emph{Square functions of fractional homogeneity and Wolff potentials}, Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2016}, no.~8, 2295--2319. DOI~10.1093/imrn/rnv202; arXiv:1410.5272.
+\bibitem{CP16} V.~Chousionis, L.~Prat, \emph{Some Calder\'on--Zygmund kernels and their relations to Wolff capacities and rectifiability}, Math.\ Z.\ \textbf{282} (2016), 435--460. DOI~10.1007/s00209-015-1547-z; arXiv:1401.6863.
 \bibitem{HJ25} J.~Hoffman, B.~Jaye, \emph{On singular integrals and quantitative rectifiability in parabolic space and the Heisenberg group}, arXiv:2510.26934 (2025, revised 2026).
 \end{thebibliography}
 \end{document}

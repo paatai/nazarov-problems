@@ -1,0 +1,56 @@
+--- a/main.tex	2026-12-22 21:47:31.410638453 +0000
++++ b/main.tex	2026-12-22 21:47:31.426638483 +0000
+@@ -65,7 +65,7 @@
+ \keywords{Convex body, maximal section, inner section function, projection function, constant brightness, Bonnesen's question, body of revolution, Nash--Moser theorem, isoparametric hypersurface, Cartan's cubic}
+ 
+ \begin{abstract}
+-For a convex body $K\subset\R^d$ and a unit vector $u$ let $P_K(u)$ be the volume of the orthogonal projection of $K$ to $u^\perp$, and let $M_K(u)$ be the largest volume of a section of $K$ by a hyperplane orthogonal to $u$. Bonnesen asked whether $K$ must be a ball if both functions are constant. This question is open in every dimension $d\ge3$, also for bodies close to a ball, and we do not answer it. We prove two results around it. First, for every $d\ge3$ there are smooth convex bodies of revolution, arbitrarily close to the unit ball but not balls, for which $P_K$ is constant and $M_K$ is equal to a smaller constant for all directions outside a set of arbitrarily small measure. The same holds for sections and projections of every dimension $k\ge2$. Second, let $K$ be invariant under a closed subgroup of $O(d)$ that has an orbit of codimension at most one in the sphere, and let $P_K$ and $M_K$ be constant. Then $K$ is a ball if $d\notin\{5,8,14,26\}$, and in these four dimensions $K$ is a ball if it is close to the unit ball in the Hausdorff metric. %R8
++For a convex body $K\subset\R^d$ and a unit vector $u$ let $P_K(u)$ be the volume of the orthogonal projection of $K$ to $u^\perp$, and let $M_K(u)$ be the largest volume of a section of $K$ by a hyperplane orthogonal to $u$. Bonnesen asked whether $K$ must be a ball if both functions are constant. This question is open in every dimension $d\ge3$, also for bodies close to a ball, and we do not answer it. We prove two results around it. First, for every $d\ge3$ there are smooth convex bodies of revolution, arbitrarily close to the unit ball but not balls, for which $P_K$ is constant and $M_K$ is equal to a smaller constant for all directions outside a set of positive but arbitrarily small measure. The same holds for sections and projections of every dimension $k\ge2$. Second, let $K$ be invariant under a closed subgroup of $O(d)$ that has an orbit of codimension at most one in the sphere, and let $P_K$ and $M_K$ be constant. Then $K$ is a ball if $d\notin\{5,8,14,26\}$, and in these four dimensions $K$ is a ball if it is close to the unit ball in the Hausdorff metric. %R8
+ In dimension $8$ the condition of closeness is not needed. %R8
+ The four dimensions belong to the groups that act transitively on the level sets of Cartan's cubic.
+ \end{abstract}
+@@ -147,7 +147,7 @@
+ 
+ Near the ball Bonnesen's question is decided at second order, because $M_K$ and $P_K$ determine only the even part of the first-order term of $h_K$. If $h_K=1+\eps\varphi+O(\eps^2)$ and $\varphi$ is odd, then the coefficient of $\eps^2$ in $P_K-M_K$ is, up to a constant factor, the variance $V_\varphi(u)$ of the derivative $\partial_u\varphi$ on $\bS^{d-1}\cap u^\perp$; see \cite[Theorem~B]{CS} for $d=3$. It is not known whether $V_\varphi$ can be constant for an odd function $\varphi\in C^\infty(\bS^{d-1})$ that is not linear; for polynomials on $\bS^2$ this is impossible \cite[Theorem~C]{CS}. In the class of Section~\ref{s:cartan} it is impossible as well (Proposition~\ref{p:second}).
+ 
+-The update of Gardner's book from September 2026 says about the parts (ii) and (iii) of its Problem~8.9 that they ``appear to be open'' \cite[p.~37]{Gar26}; part~(ii) is the question of this paper \cite[p.~278]{GRYZ12}. The report \cite{BIRS26} of a workshop in 2026 mentions ``the Klee and Bonnesen problems'' among the problems that have been resolved, without a statement or a reference; we understand this as a reference to \cite{NRZ13,NRZ14}. As far as we know, the theorems of this paper are new.
++The update of Gardner's book from September 2026 says about the parts (ii) and (iii) of its Problem~8.9 that they ``appear to be open'' \cite[p.~37]{Gar26}; part~(ii) is the question of this paper \cite[Section~4]{GRYZ12}. The report \cite{BIRS26} of a workshop in 2026 mentions ``the Klee and Bonnesen problems'' among the problems that have been resolved, without a statement or a reference; we understand this as a reference to \cite{NRZ13,NRZ14}. As far as we know, the theorems of this paper are new.
+ 
+ \subsection{Ideas of the proofs}\label{ss:ideas}
+ \emph{Theorem~\ref{t:most}.} For a body of revolution let $p(y)$ be the radius of curvature in the directions of the parallels, as a function of the latitude $y=\ip ve$ of the outer normal $v$. The function $P_K$ is constant if $p(y)^{d-1}+p(-y)^{d-1}=2$. This leaves one free function $w$ on $[0,1]$: we take $p(\pm y)^{d-1}=1\pm\eps w(y)$. Then $M_K=\kappa_{d-1}+\eps^2\Psi(\eps,w)$, where $\Psi$ is smooth up to $\eps=0$, and the leading term is a variance:
+@@ -158,7 +158,7 @@
+ \begin{equation}\label{e:intro}
+ \iint G(S\alpha)\big(G(S)-G(S\beta)\big)\KK(\alpha,\beta)\dd\alpha\dd\beta=f(S),\qquad G(S)=Sg'(S),
+ \end{equation}
+-where $f\ge0$ is given. This is a Volterra equation with a maximum principle, and it has a solution $G>0$ on the whole interval. In particular $g(S)-\E g(St)>0$.
++where $f\ge0$ is given. This is a Volterra equation with a maximum principle. For a suitable start near $0$ it has a solution $G\ge0$, $G\not\equiv0$, up to the right end of the interval. In particular $g(S)-\E g(St)>0$ on the interval.
+ 
+ This inequality is what we need for the exact equation. The maximal section orthogonal to $u$ has two ends in the plane of $e$ and $u$. The latitudes of the normals at the two ends are $y_+$ and $-y_-$, and $y_--y_+=2\eps(1-S^2)\big(g(S)-\E g(St)\big)+O(\eps^2)$. The linearization of the equation $\Psi(\eps,w)=\mathrm{const}$ compares the values of a fractional integral of the unknown function at $y_-$ and at $y_+$. So it is a difference equation with a step of order $\eps$, and the step has a fixed direction. In a norm with an exponential weight the step is a contraction with the factor $1-c\eps$, while the right side has the factor $\eps$. Hence there is a right inverse with bounds that do not depend on $\eps$. A Nash--Moser theorem with constants that are uniform in $\eps$ gives exact solutions for all small $\eps>0$.
+ 
+@@ -519,7 +519,7 @@
+ \[
+ k_\pm(S,t)=\frac{\Gamma(\nu+1)}{(d-1)p_H(\pm t)^{d-2}t^2}\int_0^1(1-\lambda)^{\nu-1}\Big[Q_\pm(S,\tau,y)^{\nu-1}(p_Hq_H)(\pm y)\,y\Big]_{y=t+\lambda(y_\pm-t)}\dd\lambda .
+ \]
+-The functions $k_\pm$ are smooth and positive for $S\in[S_*,S^*]$, $t\in[y_1,1]$. Lemma~\ref{l:frac} with $\varrho=\nu+1$ gives $J_+=\cJ_\eps E$ with $a(\eps;S)=k_+(S,y_+)$ and $\kp(\eps;S,t)=\kp[k_+](S,y_+,t)$. The reflection $y\mapsto-y$ changes $\eps$ into $-\eps$ and $k_-,y_-$ into $k_+,y_+$. So $J_-=\cJ_{-\eps}E$. By \eqref{e:Psi} we have to divide by $\eps^2$.
++The functions $k_\pm$ are smooth and positive for $S\in[S_*,S^*]$ and $t\in[\frac12S_*,1]$, and $y_\pm>\frac12S_*$ if $\eps_1$ is small. As $\eta$ and $E$ vanish on $[0,y_1]$, Lemma~\ref{l:frac} with $\varrho=\nu+1$ and $J=[\frac12S_*,1]$ gives $J_+=\cJ_\eps E$ with $a(\eps;S)=k_+(S,y_+)$ and $\kp(\eps;S,t)=\kp[k_+](S,y_+,t)$. The reflection $y\mapsto-y$ changes $\eps$ into $-\eps$ and $k_-,y_-$ into $k_+,y_+$. So $J_-=\cJ_{-\eps}E$. By \eqref{e:Psi} we have to divide by $\eps^2$.
+ \end{proof}
+ 
+ \subsection{A difference equation}
+@@ -883,7 +883,7 @@
+ -a_u''(t)\ge(1-o(1))\int_{C_u}\mathrm{II}(y',y')\dd v-o(1).
+ \end{equation}
+ 
+-\emph{The integrand.} Let $0<\kappa<\frac1{10}$ be fixed; $o_\kappa(1)$ is like $o(1)$, but it may depend on $\kappa$. Let $v\in C_u$ with $\kappa\le\theta(v)\le\frac\pi3-\kappa$, and let $\alpha=\alpha(v)=\ip{\nabla\theta(v)}u^2$. We regard $h=h_K|_{\bS^n}$ as a function of $\theta$. The principal radii of curvature at $y$ are the eigenvalues of $\nabla^2h+h$ at $N$. By (C3) these are $r_0=h''+h$ in the direction $\nabla\theta(N)$, and $h+h'\cot(\theta-\frac{k\pi}3)$ in the orthogonal directions, all at $\theta=\theta(N)$. Since $\ip yN=h$ and $|y|^2=h^2+h'^2$, we have $h'=o(1)$, and the other radii are $1+o_\kappa(1)$. As $\nabla\theta(N)=\nabla\theta(v)+o_\kappa(1)$ and $y'=u+o(1)$, for small $\eps$ and $t_0$ (depending on $\kappa$)
++\emph{The integrand.} Let $0<\kappa<\frac1{10}$ be fixed (this number has nothing to do with the volumes $\kappa_j$); $o_\kappa(1)$ is like $o(1)$, but it may depend on $\kappa$. Let $v\in C_u$ with $\kappa\le\theta(v)\le\frac\pi3-\kappa$, and let $\alpha=\alpha(v)=\ip{\nabla\theta(v)}u^2$. We regard $h=h_K|_{\bS^n}$ as a function of $\theta$. The principal radii of curvature at $y$ are the eigenvalues of $\nabla^2h+h$ at $N$. By (C3) these are $r_0=h''+h$ in the direction $\nabla\theta(N)$, and $h+h'\cot(\theta-\frac{k\pi}3)$ in the orthogonal directions, all at $\theta=\theta(N)$. Since $\ip yN=h$ and $|y|^2=h^2+h'^2$, we have $h'=o(1)$, and the other radii are $1+o_\kappa(1)$. As $\nabla\theta(N)=\nabla\theta(v)+o_\kappa(1)$ and $y'=u+o(1)$, for small $\eps$ and $t_0$ (depending on $\kappa$)
+ \begin{equation}\label{e:IIlow}
+ \mathrm{II}(y',y')\ge\frac{(\alpha-\kappa)_+}{r_0}+1-\alpha-\kappa .
+ \end{equation}
+@@ -957,7 +957,7 @@
+ \end{remark}
+ 
+ \subsection{Proof of Theorem \ref{t:coh}}
+-Let $\Gamma_0$ be the identity component of $\Gamma$. It has finite index in $\Gamma$, so it has an orbit of codimension at most one, too. If an orbit of $\Gamma_0$ is open in $\bS^{d-1}$, then $\Gamma_0$ is transitive on the sphere and $K$ is a ball. Otherwise the orbits of codimension one are compact connected hypersurfaces of $\bS^{d-1}$ with constant principal curvatures. By the theorems of M\"unzner \cite{Mun80,Mun81} the number $g$ of the different principal curvatures is $1$, $2$, $3$, $4$ or $6$, there is a homogeneous polynomial $F_\Gamma$ of degree $g$ on $\R^d$ such that the hypersurface and its parallel hypersurfaces are level sets of $F_\Gamma$ in the sphere, and all level sets are connected. So the orbits of $\Gamma_0$ are the level sets of $F_\Gamma$, and the radial function of $K$ is a function of $F_\Gamma$.
++Let $\Gamma_0$ be the identity component of $\Gamma$. It has finite index in $\Gamma$, so it has an orbit of codimension at most one, too. If an orbit of $\Gamma_0$ is open in $\bS^{d-1}$, then $\Gamma_0$ is transitive on the sphere and $K$ is a ball. Otherwise the orbits of codimension one are compact connected hypersurfaces of $\bS^{d-1}$ with constant principal curvatures. By the theorems of M\"unzner \cite{Mun80,Mun81} the number $g$ of the different principal curvatures is $1$, $2$, $3$, $4$ or $6$, there is a homogeneous polynomial $F_\Gamma$ of degree $g$ on $\R^d$ such that the hypersurface and its parallel hypersurfaces are level sets of $F_\Gamma$ in the sphere, and all level sets are connected. So the orbits of $\Gamma_0$ in the spheres with the centre $0$ are the level sets of $F_\Gamma$ in these spheres, and $K$ is a union of such sets.
+ 
+ \emph{$g$ is even.} Then $F_\Gamma(-v)=F_\Gamma(v)$, so $K=-K$. As $P_K$ is constant, $K$ is a ball by Aleksandrov's projection theorem \cite[Theorem~3.3.6]{Gar06}.
+ 

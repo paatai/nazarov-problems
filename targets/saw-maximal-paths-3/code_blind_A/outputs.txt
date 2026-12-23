@@ -1,0 +1,38 @@
+# python3 s1s2.py s1
+d=2: S1 checked for m=3..59, flow too small for m in [3]
+d=3: S1 checked for m=3..40, flow too small for m in [3, 4, 5, 6, 7]
+d=4: S1 checked for m=3..18, flow too small for m in [3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+d=5: S1 checked for m=3..11, flow too small for m in [3, 4, 5, 6, 7, 8, 9, 10, 11]
+
+# python3 s1s2.py loads
+d=2 m=10: |E|=4, |L_m|=40, largest load outside E = 0.9375
+d=2 m=50: |E|=4, |L_m|=200, largest load outside E = 0.9375
+d=2 m=200: |E|=4, |L_m|=800, largest load outside E = 0.9375
+d=3 m=10: |E|=76, |L_m|=402, largest load outside E = 1.1343
+d=3 m=20: |E|=156, |L_m|=1602, largest load outside E = 1.0470
+d=3 m=40: |E|=316, |L_m|=6402, largest load outside E = 1.0096
+d=3 m=80: |E|=636, |L_m|=25602, largest load outside E = 0.9906
+d=3 m=160: |E|=1276, |L_m|=102402, largest load outside E = 0.9814
+d=4 m=10: |E|=728, |L_m|=2720, largest load outside E = 2.1937
+d=4 m=20: |E|=3048, |L_m|=21440, largest load outside E = 1.1338
+d=4 m=40: |E|=12488, |L_m|=170880, largest load outside E = 1.0523
+d=5 m=10: |E|=4712, |L_m|=14002, largest load outside E = 4.2850
+d=5 m=20: |E|=39832, |L_m|=216002, largest load outside E = 1.4667
+
+# python3 s1s2.py s2 1
+d=2 M=60: 60 runs correct; max ports 240, kept 96, rounds 6, levels used 18, |A| 1620
+d=2 M=120: 40 runs correct; max ports 480, kept 192, rounds 6, levels used 18, |A| 3884
+d=2 M=300: 10 runs correct; max ports 1200, kept 120, rounds 7, levels used 21, |A| 10548
+d=3 M=64: 6 runs correct; max ports 16385, kept 6554, rounds 15, levels used 45, |A| 107876
+d=3 M=80: 3 runs correct; max ports 13825, kept 10240, rounds 13, levels used 39, |A| 139797
+total 119
+
+# python3 s1s2.py s2 2
+d=2 M=60: 60 runs correct; max ports 240, kept 96, rounds 6, levels used 18, |A| 1634
+d=2 M=120: 40 runs correct; max ports 480, kept 192, rounds 6, levels used 18, |A| 4366
+d=2 M=300: 10 runs correct; max ports 1200, kept 480, rounds 7, levels used 21, |A| 10724
+d=3 M=64: 6 runs correct; max ports 9832, kept 6554, rounds 13, levels used 39, |A| 88370
+d=3 M=80: 3 runs correct; max ports 15362, kept 10240, rounds 13, levels used 39, |A| 145119
+total 119
+
+# Earlier runs with d=3, M=48 stopped, because all levels were used up (M is too small there); the failed checks were S1 at m=7 and D meeting the last layers.

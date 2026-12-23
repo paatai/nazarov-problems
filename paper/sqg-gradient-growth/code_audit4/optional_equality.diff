@@ -1,0 +1,204 @@
+--- a/main.tex	2026-12-22 11:02:27.269546026 +0000
++++ b/main.tex	2026-12-22 11:02:27.281546016 +0000
+@@ -37,7 +37,7 @@
+ \keywords{Surface quasi-geostrophic equation, critical dissipation, Lipschitz norm, gradient growth, winding, stable shear flow}
+ 
+ \begin{abstract}
+-For the critical dissipative surface quasi-geostrophic equation $\theta_t+u\cdot\nabla\theta+(-\Delta)^{1/2}\theta=0$, $u=\nabla^\perp(-\Delta)^{-1/2}\theta$, let $G(M)$ be the supremum of the ratio $\|\nabla\theta(t)\|_\infty/\|\nabla\theta(0)\|_\infty$ over all times $t\ge0$ and all smooth data with $\|\theta(0)\|_\infty\le M$. Kiselev, Nazarov and Volberg proved that $G(M)\le C\exp\exp(CM)$ and wrote that they did not know how sharp this bound is. It is known that a single exponential suffices. We prove that $G(M)\ge c\,(M/\log M)^{1/2}$ for all large $M$, on the torus and on the plane. So $G$ grows at least like a power of $M$. On the torus the data are the multiples of one fixed function, a shear flow cut by two thin slits. The proof makes a mechanism of Drivas, Elgindi and Jeong for the inviscid equation, the winding of fluid particles around a fixed point of the flow, quantitative in the presence of critical dissipation. For the plane we show that $G$ on the torus at amplitude $M$ is at most $G$ on the plane at amplitude $2M$. We also show that $G(M)=1$ for small $M$ and $G(M)>1$ for $M>32/3$. The true order of growth of $G$ remains open.
++For the critical dissipative surface quasi-geostrophic equation $\theta_t+u\cdot\nabla\theta+(-\Delta)^{1/2}\theta=0$, $u=\nabla^\perp(-\Delta)^{-1/2}\theta$, let $G(M)$ be the supremum of the ratio $\|\nabla\theta(t)\|_\infty/\|\nabla\theta(0)\|_\infty$ over all times $t\ge0$ and all smooth data with $\|\theta(0)\|_\infty\le M$. Kiselev, Nazarov and Volberg proved that $G(M)\le C\exp\exp(CM)$ and wrote that they did not know how sharp this bound is. It is known that a single exponential suffices. We prove that $G(M)\ge c\,(M/\log M)^{1/2}$ for all large $M$, on the torus and on the plane. So $G$ grows at least like a power of $M$. On the torus the data are the multiples of one fixed function, a shear flow cut by two thin slits. The proof makes a mechanism of Drivas, Elgindi and Jeong for the inviscid equation, the winding of fluid particles around a fixed point of the flow, quantitative in the presence of critical dissipation. We also show that $G$ is the same function on the torus and on the plane, that $G(M)=1$ for small $M$, and that $G(M)>1$ for $M>32/3$. The true order of growth of $G$ remains open.
+ \end{abstract}
+ 
+ \maketitle
+@@ -83,14 +83,10 @@
+ \]
+ \end{theorem}
+ 
+-So the double exponential in (1) is not sharp, and $G$ grows at least like $M^a$ for every $a<\frac12$. The upper bounds are known. The lower bounds are new as far as we know; the mechanism of their proof is due to Drivas, Elgindi and Jeong \cite{DEJ}, who used it for the inviscid equation. Section~\ref{ss:known} gives the details. On the torus we prove more: there is one function $\Theta_0\in C^\infty(\T^2)$ such that the datum $M\Theta_0$ gives the lower bound for every large $M$ (Proposition~\ref{prop:torus}). For the plane we use the following comparison.
++So the double exponential in (1) is not sharp, and $G$ grows at least like $M^a$ for every $a<\frac12$. The upper bounds are known. The lower bounds are new as far as we know; the mechanism of their proof is due to Drivas, Elgindi and Jeong \cite{DEJ}, who used it for the inviscid equation. Section~\ref{ss:known} gives the details. On the torus we prove more: there is one function $\Theta_0\in C^\infty(\T^2)$ such that the datum $M\Theta_0$ gives the lower bound for every large $M$ (Proposition~\ref{prop:torus}). The plane then needs no separate treatment.
+ 
+ \begin{theorem}\label{thm:compare}
+-Let $\theta_0\in C^\infty(\T^2)$ be a non-zero function with mean zero and $\|\theta_0\|_\infty\le M$. Then the solution $\theta$ of \eqref{eq:sqg} on $\T^2$ satisfies
+-\[
+-\sup_{t\ge0}\|\nabla\theta(t)\|_\infty\le G_\R(M)\,\|\nabla\theta_0\|_\infty .
+-\]
+-Consequently $G_\T(M)\le G_\R(2M)$ for every $M>0$.
++$G_\T(M)=G_\R(M)$ for every $M>0$.
+ \end{theorem}
+ 
+ For small and moderate $M$ we have the following elementary statements.
+@@ -115,17 +111,17 @@
+ 
+ \emph{The inviscid equation.} Kiselev and Nazarov \cite{KN} showed that high Sobolev norms can grow by arbitrarily large factors near a shear flow. He and Kiselev \cite{HK} gave examples in which $\|\nabla^2\theta\|_\infty$ grows exponentially in time, unless the solution becomes singular. Drivas, Elgindi and Jeong \cite[Theorem~3.10]{DEJ} stated that for suitable data close to $\sin x_2$ in $L^2$ the inviscid solution becomes singular or satisfies $\|\nabla\theta(t)\|_{L^1}\ge ct$ as $t\to\infty$. The published proof uses \cite[Theorem~2.5]{DEJ}. In a correction appended to the arXiv version \cite[v3, Appendix~A]{DEJ}, which is unrefereed, the authors show by a counterexample that Theorems~1.1 and 2.5 of \cite{DEJ} are not true as stated, they leave open whether Theorem~2.2 is, they replace these theorems by other statements, and they give a new proof of the growth near $\sin x_2$ \cite[v3, Theorems~A.8 and A.9]{DEJ}. We do not use any of these theorems.
+ 
+-\emph{Credit.} The mechanism of our proof is that of \cite[v3, Theorem~A.9]{DEJ}: a datum that is close to a stable shear flow and vanishes near two vertical lines, points that are fixed by symmetry, the total winding around such a point, computed from the stream function, and a line that is crossed alternately by the image of a curve on which the datum is zero and by the image of a curve on which it is large. The authors of \cite{DEJ} trace the mechanism to the work of Nadirashvili \cite{Na} on the Euler equations. The stability of the shear flow follows, as in \cite{KN} and \cite[Lemma~3.9]{DEJ}, from two quadratic functionals, which are conserved in the inviscid case. What we add is the treatment of the critical dissipation: the stability for viscosity $\kappa>0$ (Section~\ref{ss:stab}), the estimate of $\theta$ along the trajectories (Lemma~\ref{lem:transport}), and the choice of the time scale. We also use the winding identity \cite[v3, Theorem~A.8]{DEJ} in a form for the strip itself, without a change of variables (Lemma~\ref{lem:winding}), we count the crossings in full detail (Section~\ref{ss:cross}), and we pass from the torus to the plane (Theorem~\ref{thm:compare}).
++\emph{Credit.} The mechanism of our proof is that of \cite[v3, Theorem~A.9]{DEJ}: a datum that is close to a stable shear flow and vanishes near two vertical lines, points that are fixed by symmetry, the total winding around such a point, computed from the stream function, and a line that is crossed alternately by the image of a curve on which the datum is zero and by the image of a curve on which it is large. The authors of \cite{DEJ} trace the mechanism to the work of Nadirashvili \cite{Na} on the Euler equations. The stability of the shear flow follows, as in \cite{KN} and \cite[Lemma~3.9]{DEJ}, from two quadratic functionals, which are conserved in the inviscid case. What we add is the treatment of the critical dissipation: the stability for viscosity $\kappa>0$ (Section~\ref{ss:stab}), the estimate of $\theta$ along the trajectories (Lemma~\ref{lem:transport}), and the choice of the time scale. We also use the winding identity \cite[v3, Theorem~A.8]{DEJ} in a form for the strip itself, without a change of variables (Lemma~\ref{lem:winding}), we count the crossings in full detail (Section~\ref{ss:cross}), and we compare the torus with the plane (Theorem~\ref{thm:compare}).
+ 
+ \subsection{The idea of the proof}
+ Put $\kappa=1/M$ and $\theta(x,t)=M\Theta(x,Mt)$. Then $\Theta$ solves the equation with viscosity $\kappa$, and $\|\Theta(0)\|_\infty\le1$. We take $\Theta(0)=\cos x_2$, multiplied by a function of $x_1$ that vanishes near $x_1=0$ and $x_1=\pi$ and equals $1$ away from these two slits. In a symmetry class that is preserved by the equation, $\cos x_2$ is up to multiples the only eigenfunction of $\Lambda$ with the lowest eigenvalue. Two quadratic functionals then keep $\Theta(t)$ close in $L^2$ to a multiple of $\cos x_2$, as long as $\kappa t$ is small. The symmetries also fix the origin $O$, which lies in one of the slits. The winding angle around $O$ up to the time $T$, counted clockwise and integrated over all fluid particles in a strip, equals $2\pi$ times the time integral of the stream function at $O$, and this is at least $cT$. So one of the two regions between the slits, in which the datum is larger than a positive constant, is wound about $T$ times around $O$. The slits, on which the datum is zero, lie between the windings. If $\Theta$ is almost constant along the trajectories, then on the vertical segment through $O$ it alternates about $T$ times between values close to zero and values larger than a positive constant, and $\|\nabla\Theta(T)\|_\infty\ge cT$.
+ 
+ The dissipation changes $\Theta$ along a trajectory by at most $\kappa T\sup\|\Lambda\Theta\|_\infty$. If the gradient stays below $T$, this is at most $C\kappa T\cdot T\log T$. It is small if $T=c\,(M/\log M)^{1/2}$. This gives the theorem on the torus.
+ 
+-On the plane a cut-off $\chi(x/R)\theta_0(x)$ of the periodic datum is a natural choice, but $\chi(x/R)$ times the periodic solution is not an approximate solution, because the equation is nonlinear in the amplitude. Instead we use, near the point $x$, the periodic solution whose datum is $\chi(x/R)\theta_0$, with the number $\chi(x/R)$ frozen. With a logarithmic cut-off the error tends to zero in $L^2(\R^2)$.
++To pass to the plane, a cut-off $\chi(x/R)\theta_0(x)$ of a periodic datum of mean zero is a natural choice, but $\chi(x/R)$ times the periodic solution is not an approximate solution, because the equation is nonlinear in the amplitude. Instead we use, near the point $x$, the periodic solution whose datum is $\chi(x/R)\theta_0$, with the number $\chi(x/R)$ frozen. With a logarithmic cut-off the error tends to zero in $L^2(\R^2)$. A mean value is cut off separately, at a much larger radius. In the other direction, a solution on the plane is cut off and repeated with a large period.
+ 
+ \subsection{What remains open}
+-The true order of growth of $G$ is open. Is $G(M)$ bounded by a power of $M$? The exponent $\frac12$ in Theorem~\ref{thm:main} is what linear winding gives: at the time $T$ the filaments have width about $1/T$, and they are dissipated at the rate $\kappa T$, so $\kappa T^2$ cannot be large. We do not suggest that this is the true order. The value of $\inf\{M:G_\T(M)>1\}$, which is positive and at most $\frac{32}3$ by Theorem~\ref{thm:small}, is not known either.
++The true order of growth of $G$ is open. Is $G(M)$ bounded by a power of $M$? The exponent $\frac12$ in Theorem~\ref{thm:main} is what linear winding gives: at the time $T$ the filaments have width about $1/T$, and they are dissipated at the rate $\kappa T$, so $\kappa T^2$ cannot be large. We do not suggest that this is the true order. The value of $\inf\{M:G_\T(M)>1\}=\inf\{M:G_\R(M)>1\}$, which is positive and at most $\frac{32}3$ by Theorem~\ref{thm:small}, is not known either.
+ 
+ \section{Preliminaries}\label{sec:prelim}
+ 
+@@ -374,28 +370,40 @@
+ (3) The logarithm in Theorem~\ref{thm:main} comes only from the bound $\|\Lambda f\|_\infty\le C\|\nabla f\|_\infty\log(1/\delta)$ in the proof of Lemma~\ref{lem:transport}.
+ \end{remark}
+ 
+-\section{From the torus to the plane}\label{sec:plane}
++\section{The torus and the plane}\label{sec:plane}
+ 
+-\begin{proof}[Proof of Theorem~\ref{thm:compare}]
+-The second statement follows from the first. Indeed, let $\theta_0\in C^\infty(\T^2)$ be non-constant with $\|\theta_0\|_\infty\le M$ and mean value $b$. Then $\theta-b$ is the solution with the datum $\theta_0-b$, which has mean zero, and $\|\theta_0-b\|_\infty\le2M$.
++In this section we prove Theorem~\ref{thm:compare}. Fix $M,t_0>0$. We write $u[f]=\nabla^\perp\Lambda^{-1}f$. All times are in $[0,t_0]$. The constants $C'$ depend only on the datum and on $t_0$ (and on $n$ in Step~1); $C'$ may change from line to line. For $L>0$ let $\T_L^2=\R^2/L\Z^2$. Formula \eqref{eq:Lambda} holds for smooth functions on $\T_L^2$, with the same proof. We use that $G_\T$ does not depend on the period.
+ 
+-Let $\theta_0\ne0$ have mean zero, $\|\theta_0\|_\infty\le M$, and fix $t_0>0$. In this proof $C'$ denotes constants that depend only on $\theta_0$ and $t_0$ (and on $n$ in Step~1); $C'$ may change from line to line. All times are in $[0,t_0]$. We write $u[f]=\nabla^\perp\Lambda^{-1}f$.
++\begin{lemma}\label{lem:comp}
++Let $X=\R^2$ or $X=\T_L^2$, and let $\vartheta$ be the solution of \eqref{eq:sqg} on $X$ with a datum in $C_c^\infty(\R^2)$ or $C^\infty(\T_L^2)$. Let $a\in C^1([0,t_0];L^2(X))$, $a(\cdot,0)=\vartheta(\cdot,0)$, and let $a(\cdot,t)\in H^1(X)$ be Lipschitz continuous. Suppose that $\|\nabla a(t)\|_\infty\le A$ and that $F=\partial_ta+u[a]\cdot\nabla a+\Lambda a$ satisfies $\|F(t)\|_{L^2(X)}\le\eps$. Then $\|\vartheta(t)-a(t)\|_{L^2(X)}\le\eps t_0e^{At_0}$.
++\end{lemma}
+ 
+-\emph{Step 1: a family of periodic solutions.} For $\sigma\in[0,1]$ let $\theta^\sigma$ be the periodic solution of \eqref{eq:sqg} with the datum $\sigma\theta_0$. We claim that for every integer $n\ge3$ and all $\sigma,\sigma'\in[0,1]$
++\begin{proof}
++The function $w=\vartheta-a$ satisfies $w(0)=0$ and $\partial_tw+u[\vartheta]\cdot\nabla w+u[w]\cdot\nabla a+\Lambda w=-F$. We multiply by $w$ and integrate over $X$. The field $u[\vartheta]$ is smooth, bounded and divergence free, so the second term gives $0$. Moreover $\int w\Lambda w\ge0$ and $\|u[w]\|_{L^2(X)}\le\|w\|_{L^2(X)}$. Hence
++\[
++\frac12\frac d{dt}\|w\|_{L^2(X)}^2\le A\|w\|_{L^2(X)}^2+\eps\|w\|_{L^2(X)},
++\]
++and Gronwall's lemma gives the claim.
++\end{proof}
++
++\begin{proof}[Proof of $G_\T(M)\le G_\R(M)$]
++Let $\theta_0\in C^\infty(\T^2)$ be non-constant with $\|\theta_0\|_\infty\le M$. Let $b$ be its mean value and $\vartheta_0=\theta_0-b$. Then $|b|\le M$, and the solution with the datum $\theta_0$ is $\theta=b+\vartheta$, where $\vartheta$ is the solution with the datum $\vartheta_0$.
++
++\emph{Step 1: a family of periodic solutions.} For $\sigma\in[0,1]$ let $\vartheta^\sigma$ be the periodic solution of \eqref{eq:sqg} with the datum $\sigma\vartheta_0$. We claim that for every integer $n\ge3$ and all $\sigma,\sigma'\in[0,1]$
+ \begin{equation}\label{eq:family}
+-\|\theta^\sigma(t)\|_{H^n(\T^2)}\le C',\qquad\|\theta^\sigma(t)-\theta^{\sigma'}(t)\|_{H^n(\T^2)}\le C'|\sigma-\sigma'| .
++\|\vartheta^\sigma(t)\|_{H^n(\T^2)}\le C',\qquad\|\vartheta^\sigma(t)-\vartheta^{\sigma'}(t)\|_{H^n(\T^2)}\le C'|\sigma-\sigma'| .
+ \end{equation}
+-The difference $w=\theta^{\sigma'}-\theta^\sigma$ satisfies
++The difference $w=\vartheta^{\sigma'}-\vartheta^\sigma$ satisfies
+ \[
+-\partial_tw+\bigl(u[\theta^\sigma]+u[w]\bigr)\cdot\nabla w+u[w]\cdot\nabla\theta^\sigma+\Lambda w=0 .
++\partial_tw+\bigl(u[\vartheta^\sigma]+u[w]\bigr)\cdot\nabla w+u[w]\cdot\nabla\vartheta^\sigma+\Lambda w=0 .
+ \]
+ We apply $\partial^\beta$, $|\beta|\le n$, multiply by $\partial^\beta w$ and integrate. Since the velocities are divergence free, the terms with $n+1$ derivatives of $w$ vanish. By Leibniz' rule, the embeddings $H^2\subset L^\infty$ and $H^1\subset L^4$ and $\|u[w]\|_{H^n}\le\|w\|_{H^n}$, we get for $n\ge3$
+ \begin{equation}\label{eq:Hn}
+-\frac d{dt}\|w\|_{H^n}\le C_n\bigl(\|\theta^\sigma\|_{H^{n+1}}+\|w\|_{H^n}\bigr)\|w\|_{H^n},\qquad\|w(0)\|_{H^n}=|\sigma-\sigma'|\,\|\theta_0\|_{H^n}.
++\frac d{dt}\|w\|_{H^n}\le C_n\bigl(\|\vartheta^\sigma\|_{H^{n+1}}+\|w\|_{H^n}\bigr)\|w\|_{H^n},\qquad\|w(0)\|_{H^n}=|\sigma-\sigma'|\,\|\vartheta_0\|_{H^n}.
+ \end{equation}
+-For fixed $\sigma$ the norm $\|\theta^\sigma(t)\|_{H^{n+1}}$ is bounded on $[0,t_0]$. So by \eqref{eq:Hn} there is $\eta>0$, which depends on $\sigma$, such that $\|w(t)\|_{H^n}\le1$ on $[0,t_0]$ if $|\sigma'-\sigma|\le\eta$. Thus the first bound in \eqref{eq:family} holds locally uniformly in $\sigma$, and by the compactness of $[0,1]$ it holds uniformly. Now the first factor in \eqref{eq:Hn} is at most $C'$ for all $\sigma,\sigma'$, and Gronwall's lemma gives the second bound.
++For fixed $\sigma$ the norm $\|\vartheta^\sigma(t)\|_{H^{n+1}}$ is bounded on $[0,t_0]$. So by \eqref{eq:Hn} there is $\eta>0$, which depends on $\sigma$, such that $\|w(t)\|_{H^n}\le1$ on $[0,t_0]$ if $|\sigma'-\sigma|\le\eta$. Thus the first bound in \eqref{eq:family} holds locally uniformly in $\sigma$, and by the compactness of $[0,1]$ it holds uniformly. Now the first factor in \eqref{eq:Hn} is at most $C'$ for all $\sigma,\sigma'$, and Gronwall's lemma gives the second bound.
+ 
+-All $\theta^\sigma(t)$ have mean zero. Let $c_k(t,\sigma)$, $k\in\Z^2\setminus\{0\}$, be their Fourier coefficients, so that $\theta^\sigma(x,t)=\sum_kc_k(t,\sigma)e^{ik\cdot x}$. By \eqref{eq:family} with $n=4$
++All $\vartheta^\sigma(t)$ have mean zero. Let $c_k(t,\sigma)$, $k\in\Z^2\setminus\{0\}$, be their Fourier coefficients, so that $\vartheta^\sigma(x,t)=\sum_kc_k(t,\sigma)e^{ik\cdot x}$. By \eqref{eq:family} with $n=4$
+ \begin{equation}\label{eq:ck}
+ |c_k(t,\sigma)-c_k(t,\sigma')|\le C'(1+|k|)^{-4}|\sigma-\sigma'|,\qquad c_k(t,0)=0 .
+ \end{equation}
+@@ -404,44 +412,79 @@
+ \begin{equation}\label{eq:cut}
+ \|\nabla\chi_R\|_\infty\le\frac C{R\log R},\qquad\|\nabla\chi_R\|_{L^2(\R^2)}^2\le\frac C{(\log R)^2}\int_R^{R^2}\frac{dr}r=\frac C{\log R}.
+ \end{equation}
++Moreover
++\begin{equation}\label{eq:uchi}
++|u[\chi_R](x)|\le\frac{C|x|}{R\log R}\qquad\text{for }|x|\le\tfrac12R .
++\end{equation}
++Indeed, $(2\pi|x|)^{-1}$ has the Fourier transform $|\xi|^{-1}$, so $u[\chi_R](x)=\frac1{2\pi}\int|x-y|^{-1}\nabla^\perp\chi_R(y)\dd y$. Since $\nabla^\perp\chi_R$ is odd, we may subtract $|y|^{-1}$ from the kernel. For $|y|\ge R\ge2|x|$ we have $\bigl||x-y|^{-1}-|y|^{-1}\bigr|\le2|x||y|^{-2}$, and $\int_{|y|\ge R}|y|^{-3}\dd y=2\pi/R$.
+ 
+ \emph{Step 3: an approximate solution.} On $\R^2$ let
+ \[
+-a(x,t)=\theta^{\chi_R(x)}(x,t)=\sum_kg_k(x,t)e^{ik\cdot x},\qquad g_k(x,t)=c_k(t,\chi_R(x)).
++a_1(x,t)=\vartheta^{\chi_R(x)}(x,t)=\sum_kg_k(x,t)e^{ik\cdot x},\qquad g_k(x,t)=c_k(t,\chi_R(x)).
+ \]
+-By \eqref{eq:ck} the functions $g_k(\cdot,t)$ are Lipschitz continuous with compact support, and $|\nabla g_k|\le C'(1+|k|)^{-4}|\nabla\chi_R|$ almost everywhere. Let $m$ be a symbol with
++By \eqref{eq:ck} the functions $g_k(\cdot,t)$ are Lipschitz continuous and vanish for $|x|\ge R^2$, and $|\nabla g_k|\le C'(1+|k|)^{-4}|\nabla\chi_R|$ almost everywhere. Let $m$ be a symbol with
+ \begin{equation}\label{eq:symbol}
+ |m(\xi+k)-m(k)|\le2|\xi|\qquad(\xi\in\R^2,\ k\in\Z^2\setminus\{0\}).
+ \end{equation}
+ By Plancherel's theorem $m(D)(g_ke^{ik\cdot x})=m(k)g_ke^{ik\cdot x}+r_k$ with $\|r_k\|_{L^2(\R^2)}\le2\|\nabla g_k\|_{L^2(\R^2)}$. Condition \eqref{eq:symbol} holds for $m(\xi)=|\xi|$, and for $m(\xi)=i\xi^\perp/|\xi|$, $m(0)=0$, because $\bigl|\frac v{|v|}-\frac k{|k|}\bigr|\le\frac{2|v-k|}{|k|}$ for $v\ne0$ and $|k|\ge1$. Summing over $k$ we get
+ \begin{equation}\label{eq:approx}
+-\Lambda a=(\Lambda\theta^\sigma)(x,t)+r_1,\qquad u[a]=u[\theta^\sigma](x,t)+r_2,\qquad\nabla a=(\nabla\theta^\sigma)(x,t)+r_3,\qquad\text{all at }\sigma=\chi_R(x),
++\Lambda a_1=(\Lambda\vartheta^\sigma)(x,t)+r_1,\qquad u[a_1]=u[\vartheta^\sigma](x,t)+r_2,\qquad\nabla a_1=(\nabla\vartheta^\sigma)(x,t)+r_3,\qquad\text{all at }\sigma=\chi_R(x),
+ \end{equation}
+-where $r_3=\sum_k(\nabla g_k)e^{ik\cdot x}$ and $\|r_i(t)\|_{L^2(\R^2)}\le C'\|\nabla\chi_R\|_{L^2(\R^2)}$ for $i=1,2,3$. For fixed $x$ the number $\chi_R(x)$ does not depend on $t$. So $\partial_ta=-u[\theta^\sigma]\cdot\nabla\theta^\sigma-\Lambda\theta^\sigma$ at $\sigma=\chi_R(x)$, and
++where $r_3=\sum_k(\nabla g_k)e^{ik\cdot x}$ and $\|r_i(t)\|_{L^2(\R^2)}\le C'\|\nabla\chi_R\|_{L^2(\R^2)}$ for $i=1,2,3$. For fixed $x$ the number $\chi_R(x)$ does not depend on $t$. So $\partial_ta_1=-u[\vartheta^\sigma]\cdot\nabla\vartheta^\sigma-\Lambda\vartheta^\sigma$ at $\sigma=\chi_R(x)$, and
+ \[
+-F:=\partial_ta+u[a]\cdot\nabla a+\Lambda a=r_2\cdot\nabla a+u[\theta^\sigma]\big|_{\sigma=\chi_R(x)}\cdot r_3+r_1 .
++F_1:=\partial_ta_1+u[a_1]\cdot\nabla a_1+\Lambda a_1=r_2\cdot\nabla a_1+u[\vartheta^\sigma]\big|_{\sigma=\chi_R(x)}\cdot r_3+r_1 .
+ \]
+-The functions $\nabla a$ and $u[\theta^\sigma]$ are bounded by $C'$, by \eqref{eq:family}, \eqref{eq:ck} and \eqref{eq:cut}. Hence $\|F(t)\|_{L^2(\R^2)}\le C'\|\nabla\chi_R\|_{L^2(\R^2)}$.
++The functions $a_1$, $\nabla a_1$ and $u[\vartheta^\sigma]$ are bounded by $C'$, by \eqref{eq:family}, \eqref{eq:ck} and \eqref{eq:cut}. Hence $\|F_1(t)\|_{L^2(\R^2)}\le C'\|\nabla\chi_R\|_{L^2(\R^2)}\le C'(\log R)^{-1/2}$. Since $a_1=0$ for $|x|\ge R^2$, the norms of $a_1$ and $\nabla a_1$ in $L^2(\R^2)$ are at most $C'R^2$.
+ 
+-\emph{Step 4: comparison.} Let $\theta_R$ be the solution of \eqref{eq:sqg} on $\R^2$ with the datum $\chi_R\theta_0\in C_c^\infty(\R^2)$. Since $a(\cdot,0)=\chi_R\theta_0$, the function $w=\theta_R-a$ satisfies $w(0)=0$ and
++For the mean value we use the larger radius $S=R^4$. Let $a=b\chi_S+a_1$. The function $\Lambda^{-1}\chi_S$ is radial, so $u[\chi_S]\cdot\nabla\chi_S=0$ and
+ \[
+-\partial_tw+u[\theta_R]\cdot\nabla w+u[w]\cdot\nabla a+\Lambda w=-F .
++F:=\partial_ta+u[a]\cdot\nabla a+\Lambda a=F_1+b\,u[\chi_S]\cdot\nabla a_1+b\,u[a_1]\cdot\nabla\chi_S+b\Lambda\chi_S .
+ \]
+-Here $w\in C^1([0,t_0];L^2(\R^2))$ and $w(t)\in H^1(\R^2)$. We multiply by $w$ and integrate over $\R^2$. The field $u[\theta_R]$ is smooth, bounded and divergence free, so the second term gives $0$. Moreover $\int w\Lambda w\ge0$ and $\|u[w]\|_{L^2(\R^2)}\le\|w\|_{L^2(\R^2)}$. Hence
++By \eqref{eq:uchi} and \eqref{eq:cut} for the radius $S$, the last three terms have norms in $L^2(\R^2)$ of at most
+ \[
+-\frac12\frac d{dt}\|w\|_{L^2(\R^2)}^2\le\|\nabla a\|_\infty\|w\|_{L^2(\R^2)}^2+\|F\|_{L^2(\R^2)}\|w\|_{L^2(\R^2)},
++\frac{C'R^2}{S\log S}\,\|\nabla a_1\|_{L^2(\R^2)}\le\frac{C'}{\log R},\qquad\frac{C'}{S\log S}\,\|a_1\|_{L^2(\R^2)}\le\frac{C'}{\log R},\qquad M\|\nabla\chi_S\|_{L^2(\R^2)}\le\frac{C'}{(\log R)^{1/2}} .
+ \]
+-and Gronwall's lemma gives $\|w(t)\|_{L^2(\R^2)}\le C'\|\nabla\chi_R\|_{L^2(\R^2)}$ on $[0,t_0]$. By \eqref{eq:cut} this tends to $0$ as $R\to\infty$.
++So $\|F(t)\|_{L^2(\R^2)}\le C'(\log R)^{-1/2}$, and $\|\nabla a\|_\infty\le C'$.
+ 
+-\emph{Step 5: conclusion.} For $|x|\le R$ we have $\chi_R(x)=1$ and $a(x,t)=\theta(x,t)$. So $\theta_R(\cdot,t_0)\to\theta(\cdot,t_0)$ in $L^2$ of the disc $\{|x|<10\}$, and almost everywhere for a sequence $R_j\to\infty$. Since $\|\chi_R\theta_0\|_\infty\le M$, the function $\theta_R(\cdot,t_0)$ has the Lipschitz constant
++\emph{Step 4: conclusion.} Let $\theta_R$ be the solution of \eqref{eq:sqg} on $\R^2$ with the datum $a(\cdot,0)=b\chi_S+\chi_R\vartheta_0\in C_c^\infty(\R^2)$. For $|x|\le R^2$ this datum equals $(1-\chi_R)b+\chi_R\theta_0$, and for $|x|\ge R^2$ it equals $b\chi_S$. So its modulus is at most $M$. By Lemma~\ref{lem:comp} $\theta_R(\cdot,t_0)-a(\cdot,t_0)\to0$ in $L^2(\R^2)$ as $R\to\infty$. For $|x|\le R$ we have $a(x,t)=b+\vartheta(x,t)=\theta(x,t)$. So $\theta_R(\cdot,t_0)\to\theta(\cdot,t_0)$ in $L^2$ of the disc $\{|x|<10\}$, and almost everywhere for a sequence $R_j\to\infty$. The function $\theta_R(\cdot,t_0)$ has the Lipschitz constant
+ \[
+-G_\R(M)\,\|\nabla(\chi_R\theta_0)\|_\infty\le G_\R(M)\bigl(\|\nabla\theta_0\|_\infty+M\|\nabla\chi_R\|_\infty\bigr).
++G_\R(M)\,\|\nabla\theta_R(\cdot,0)\|_\infty\le G_\R(M)\bigl(\|\nabla\theta_0\|_\infty+2M\|\nabla\chi_R\|_\infty+M\|\nabla\chi_S\|_\infty\bigr).
+ \]
+ Letting $R=R_j\to\infty$ we see that $\theta(\cdot,t_0)$ has the Lipschitz constant $G_\R(M)\|\nabla\theta_0\|_\infty$ on the disc $\{|x|<10\}$. This disc contains the square $[-\pi,\pi]^2$. So $\|\nabla\theta(t_0)\|_\infty\le G_\R(M)\|\nabla\theta_0\|_\infty$, and $t_0>0$ was arbitrary.
+ \end{proof}
+ 
++\begin{proof}[Proof of $G_\R(M)\le G_\T(M)$]
++Let $\theta$ be the solution of \eqref{eq:sqg} on $\R^2$ with a non-zero datum $\theta_0\in\cS(\R^2)$, $\|\theta_0\|_\infty\le M$. For $R\ge3$ and $L\ge4R^2$ let
++\[
++f(x,t)=\chi_R(x)\theta(x,t),\qquad f_L(x,t)=\sum_{n\in\Z^2}f(x+Ln,t),\qquad Q_L=(-\tfrac L2,\tfrac L2)^2 .
++\]
++Here $\chi_R$ is as in \eqref{eq:cut}. So $f=0$ for $|x|\ge R^2$, $f_L$ is a function on $\T_L^2$, and $f_L=f$ in $Q_L$. We have $\partial_tf=-\chi_R(u[\theta]\cdot\nabla\theta+\Lambda\theta)$. Hence $F_L=\partial_tf_L+u[f_L]\cdot\nabla f_L+\Lambda f_L$ equals $E_1+E_2$ in $Q_L$, where
++\[
++E_1=u[f]\cdot\nabla f-\chi_Ru[\theta]\cdot\nabla\theta+\Lambda f-\chi_R\Lambda\theta,\qquad E_2=(u[f_L]-u[f])\cdot\nabla f+\Lambda f_L-\Lambda f .
++\]
++The functions $u[f_L]$ and $\Lambda f_L$ are taken on $\T_L^2$, and $u[f]$, $\Lambda f$ on $\R^2$.
++
++\emph{As $R\to\infty$, $\|E_1(t)\|_{L^2(\R^2)}\to0$ uniformly in $t$.} The multiplications by $\chi_R$, $R\ge3$, are uniformly bounded in $H^3(\R^2)$ and in $L^2(\R^2)$ and converge strongly to the identity. So they converge uniformly on compact subsets. As $\theta\in C([0,t_0];H^4(\R^2))$, it follows that $f\to\theta$ in $H^3(\R^2)$, $\chi_R\Lambda\theta\to\Lambda\theta$ and $\chi_Ru[\theta]\cdot\nabla\theta\to u[\theta]\cdot\nabla\theta$ in $L^2(\R^2)$, uniformly in $t$. The claim follows, because $\|u[g]\cdot\nabla h\|_{L^2(\R^2)}\le C\|g\|_{H^2(\R^2)}\|h\|_{H^1(\R^2)}$.
++
++\emph{For fixed $R$, $\|E_2(t)\|_{L^2(Q_L)}\to0$ as $L\to\infty$, uniformly in $t$.} Let $x\in Q_L$, $n\in\Z^2\setminus\{0\}$ and $|n|_\infty=\max(|n_1|,|n_2|)$. Then $|x+Ln|\ge\frac12L|n|_\infty$, and $R^2\le\frac14L$. So $f(x+z+Ln,t)\ne0$ implies $|z|\ge\frac14L|n|_\infty$. In particular $h=f_L-f$ vanishes near $x$, and \eqref{eq:Lambda} gives
++\[
++|\Lambda f_L(x)-\Lambda f(x)|=\frac1{2\pi}\Bigl|\int_{\R^2}\frac{h(x+z)}{|z|^3}\dd z\Bigr|\le\sum_{n\ne0}\frac{C\|f\|_{L^1(\R^2)}}{(L|n|_\infty)^3}\le\frac{C\|f\|_{L^1(\R^2)}}{L^3}\qquad(x\in Q_L).
++\]
++Therefore $\|\Lambda f_L-\Lambda f\|_{L^2(Q_L)}\le C\|f\|_{L^1(\R^2)}L^{-2}\to0$. The Fourier coefficients of $f_L$ are $L^{-2}\hat f(k)$, $k\in\frac{2\pi}L\Z^2$. So
++\[
++u[f_L](x)=\frac1{L^2}\sum_{k\in\frac{2\pi}L\Z^2\setminus\{0\}}\frac{ik^\perp}{|k|}\hat f(k)e^{ik\cdot x}
++\]
++is a Riemann sum of the integral $(2\pi)^{-2}\int i\xi^\perp|\xi|^{-1}\hat f(\xi)e^{i\xi\cdot x}\dd\xi=u[f](x)$. Since $f$ vanishes for $|x|\ge R^2$ and is bounded in $H^3(\R^2)$ uniformly in $t$, the functions $(1+|\xi|)^3|\hat f(\xi,t)|$ and $|\nabla_\xi\hat f(\xi,t)|$ are bounded uniformly in $\xi$ and $t$. So the Riemann sums converge uniformly for $|x|\le R^2$ and $t\in[0,t_0]$, and $\|(u[f_L]-u[f])\cdot\nabla f\|_{L^2(Q_L)}\to0$.
++
++\emph{Conclusion.} By these two statements we can choose $L=L(R)\ge4R^2$ such that $\sup_t\|F_L(t)\|_{L^2(\T_L^2)}\to0$ as $R\to\infty$. Moreover $\|\nabla f_L\|_\infty\le\|\nabla\theta\|_\infty+\|\theta\|_\infty\|\nabla\chi_R\|_\infty\le C'$. Let $\theta_R$ be the solution of \eqref{eq:sqg} on $\T_L^2$ with the datum $f_L(\cdot,0)$. By Lemma~\ref{lem:comp} $\|\theta_R(t_0)-f_L(t_0)\|_{L^2(Q_L)}\to0$ as $R\to\infty$. For every $r>0$ and $R\ge r$ we have $f_L=\theta$ in the disc $\{|x|<r\}$. So $\theta_R(\cdot,t_0)\to\theta(\cdot,t_0)$ in $L^2$ of this disc, and almost everywhere for a sequence $R_j\to\infty$. Since $\|f_L(\cdot,0)\|_\infty\le M$, the function $\theta_R(\cdot,t_0)$ has the Lipschitz constant
++\[
++G_\T(M)\,\|\nabla f_L(\cdot,0)\|_\infty\le G_\T(M)\bigl(\|\nabla\theta_0\|_\infty+M\|\nabla\chi_R\|_\infty\bigr).
++\]
++Letting $R=R_j\to\infty$ we see that $\theta(\cdot,t_0)$ has the Lipschitz constant $G_\T(M)\|\nabla\theta_0\|_\infty$ in the disc $\{|x|<r\}$. Here $r>0$ and $t_0>0$ are arbitrary.
++\end{proof}
++
+ \begin{proof}[Proof of Theorem~\ref{thm:main}]
+-The lower bound for $G_\T$ is Proposition~\ref{prop:torus}. The data $M\Theta_0$ in that proposition have mean zero and satisfy $\|M\Theta_0\|_\infty\le M$. So Theorem~\ref{thm:compare} gives the same lower bound for $G_\R$. The upper bound for $G_\R$ is \eqref{eq:MX} with $\alpha=\nu=1$, and $G_\T(M)\le G_\R(2M)\le Ce^{2CM}$ by Theorem~\ref{thm:compare}.
++The data $M\Theta_0$ in Proposition~\ref{prop:torus} satisfy $\|M\Theta_0\|_\infty\le M$. So this proposition gives the lower bound for $G_\T$. The upper bound for $G_\R$ is \eqref{eq:MX} with $\alpha=\nu=1$. By Theorem~\ref{thm:compare} both bounds hold for both functions.
+ \end{proof}
+ 
+ \section{Small and moderate amplitudes}\label{sec:small}
+@@ -507,7 +550,7 @@
+ \[
+ \tfrac12\partial_t|\nabla\theta|^2(\bar x,0)=-2g_{0,1}g_{0,2}\,\tfrac M8-\tfrac43|g_0|^2=\Bigl(\frac M8-\frac43\Bigr)|g_0|^2>0 .
+ \]
+-So $\|\nabla\theta(t)\|_\infty\ge|\nabla\theta(\bar x,t)|>|g_0|=\|\nabla\theta_0\|_\infty$ for small $t>0$, and $G_\T(M)>1$. Since $\theta_0$ has mean zero, Theorem~\ref{thm:compare} gives $G_\R(M)>1$.
++So $\|\nabla\theta(t)\|_\infty\ge|\nabla\theta(\bar x,t)|>|g_0|=\|\nabla\theta_0\|_\infty$ for small $t>0$, and $G_\T(M)>1$. By Theorem~\ref{thm:compare} $G_\R(M)>1$.
+ \end{proof}
+ 
+ \subsection*{Acknowledgments}

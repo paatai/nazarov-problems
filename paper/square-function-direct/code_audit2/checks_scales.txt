@@ -1,0 +1,20 @@
+(2) int_0^oo eta = -2.0e-16  H(8) = 4.1e-16  max|H| = 0.532
+    int N dv (u = 0.8, 1.3): 6.1e-13 -4.9e-14   int N du (v = -3, 0.4, 5): 2.0e-10 3.0e-10 -3.4e-11
+    int_0^oo N_e dr: 1.7e-13 8.1e-14   int_0^oo N_e dq: 2.5e-10 -8.5e-11 1.6e-11
+    sup |D - N_e - N_o gamma|/(1-gamma^2) = 2.512
+    cos(theta) - (q - r gamma)/p : 5.4e-14
+(1) alpha^+_{-4} = -8.3e-14   max |alpha_i|, |alpha_i^+|: 0.332 0.664
+    sum_i Gamma_i(u, 2^i v) - Gamma(u, v): 1.1e-16   int Gamma_i dv: 4.1e-13
+    int alpha_i du: 6.3e-11
+(3) n=1 m=4: W = 1.701447754992e+00  antisymmetrized = 1.701447754992e+00
+(3) n=1 m=5: W = 0.000000000000e+00  antisymmetrized = 0.000000000000e+00
+(3) n=3 m=4: W = -4.975958291410e-01  antisymmetrized = -4.975958291410e-01
+(3) n=3 m=5: W = 0.000000000000e+00  antisymmetrized = 0.000000000000e+00
+(3) n=5 m=4: W = 8.470405616951e-02  antisymmetrized = 8.470405616951e-02
+(3) n=5 m=5: W = 0.000000000000e+00  antisymmetrized = 0.000000000000e+00
+(3) n=1: sup |Psi - e - o gamma| 2^m / sin^2, m = 4..8: 0.998 1.095 1.120 1.114 1.120
+(3) n=3: sup |Psi - e - o gamma| 2^m / sin^2, m = 4..8: 3.905 3.930 4.064 3.924 4.044
+(3) n=5: sup |Psi - e - o gamma| 2^m / sin^2, m = 4..8: 9.412 8.829 9.215 9.060 9.034
+(3) n=9: sup |Psi - e - o gamma| 2^m / sin^2, m = 4..8: 25.187 25.588 23.549 22.993 25.030
+(4) C^2 norm of Gamma_m / (eps^2 (1+m)^2) for eps = .2, .05 and m = 0, 3, 12: 1.52 3.23 4.59 1.52 3.24 4.94
+    phi at 32 delta, 33 delta, 127 delta, 128 delta, 500 delta: 0.0000 0.0000 1.0000 1.0000 1.0000

@@ -1,0 +1,107 @@
+Curated by Paata Ivanisvili
+
+Outputs of the scripts of this folder (22 December 2026, Pacific time).
+
+===== exact_identities.py =====
+(T) (3.3): True  k_n: True  (2.2): True  (3.4): True  l_{n-2}+l_{n-1}: True  Y_n: True  P^: True
+(T) expansion of X_j on the circle (4.3)/(4.4): True
+(J) entries of K = J^2 - 2 as stated: True
+(J) tr Phi(J) = tr(K^3/6 + K^2/2 - K - 8/3): True
+(J) functional = sum 1/2(X^2+Y^2+Z^2) + cubic + g(l), exactly: True
+(J) 4a_{n-1} = X_n + Y_n - 4 delta_n, 2b_n = p_{n+2}(y_{n+1}+y_{n+2}), 2(b_n+b_{n+1}) = -Y_{n+2}: True
+   time 0.1 s
+(C) entries of K = C + C^* as stated: True
+(C) 8*functional = sum X^2+Y^2+|Z|^2 + cubic + 2g(l), exactly: True
+   time 1.4 s
+
+===== leading_terms.py =====
+Jacobi, A = x^4:
+  order eps^0 vanishes mod total derivatives: True
+  order eps^1 vanishes mod total derivatives: True
+  order eps^2 vanishes mod total derivatives: True
+  order eps^3 vanishes mod total derivatives: True
+  order eps^4 = (8c-1)^2 s^4/2 mod total derivatives: True
+  order eps^5 vanishes for c = 1/8: True
+  order eps^6 = |z''|^2/2 + |z|^2|z'|^2 + Re(zbar^2 z'^2)/4 + |z|^6/16
+       + (8u - s s')^2/2 + (4v + 2 r s')^2/2,  z = 2r + i s: True
+  time 0.7 s
+Circle, W = (1-cos)^2(1+cos), complex coefficients, 8*functional, h = eps^{1/2}:
+  orders below h^12 with a nonzero density: [10]
+  order h^10 = 16|G'|^2 mod total derivatives: True
+  order h^12 = eps^6: 4(|B''|^2 + 8|B|^2|B'|^2 + 2Re(Bbar^2 B'^2) + 2|B|^6)
+       + 16|G|^4  mod total derivatives: True
+  time 0.4 s
+
+===== spectral_side.py =====
+(1) Jacobi sum rule, A = x^4: spectral side vs trace side
+   n= 4  #eigenvalues outside=0  spectral 0.057366922  trace 0.057366922  diff -1.7e-16
+   n= 7  #eigenvalues outside=2  spectral 6.358992470  trace 6.358992470  diff 5.3e-15
+   n= 7  #eigenvalues outside=1  spectral 3.958941104  trace 3.958941104  diff 9.3e-15
+   n= 7  #eigenvalues outside=3  spectral 74.988852916  trace 74.988852916  diff -3.4e-13
+   n=10  #eigenvalues outside=2  spectral 0.503324720  trace 0.503324720  diff 1.2e-11
+   n= 5  #eigenvalues outside=1  spectral 0.219790494  trace 0.219790494  diff 5.6e-16
+   n= 9  #eigenvalues outside=2  spectral 25.573120374  trace 25.573120374  diff 0.0e+00
+   n= 5  #eigenvalues outside=2  spectral 28.631939020  trace 28.631939020  diff -3.9e-14
+   largest difference 1.2e-11
+(2) circle sum rule: -8 int W log w vs two-sided functional Q (complex alpha)
+   n=   5 amp=0.3  -8 int W log w =     0.633879   Q =     0.506815   difference 0.1271
+   n=   5 amp=0.7  -8 int W log w =     3.419596   Q =     2.721342   difference 0.6983
+   n=  20 amp=0.3  -8 int W log w =     1.900538   Q =     1.963387   difference -0.0628
+   n=  20 amp=0.7  -8 int W log w =    11.584438   Q =    13.416567   difference -1.8321
+   n=  80 amp=0.3  -8 int W log w =     6.424462   Q =     6.426474   difference -0.0020
+   n=  80 amp=0.7  -8 int W log w =    65.203169   Q =    66.182184   difference -0.9790
+   n= 320 amp=0.3  -8 int W log w =    44.621684   Q =    44.668641   difference -0.0470
+   n= 320 amp=0.7  -8 int W log w =   215.796980   Q =   215.542504   difference 0.2545
+(3) int W log w^{[n]} >= int W log w - max W   (max W = 32/27)
+   min over 200 random sequences and all n of the difference: -0.0913 (bound -1.1852)
+
+===== refute_search.py a =====
+(a) Lambda^Z / N2  (Jacobi, A = x^4)
+   support   8, sup norm <= 0.200 :  inf ratio 0.39418   sup ratio 2.7815
+   support  16, sup norm <= 0.200 :  inf ratio 0.37010   sup ratio 2.8020
+   support  40, sup norm <= 0.200 :  inf ratio 0.36857   sup ratio 4.9114
+   support  40, sup norm <= 0.100 :  inf ratio 0.41555   sup ratio 2.3656
+   support  80, sup norm <= 0.100 :  inf ratio 0.39703   sup ratio 5.1520
+   support 120, sup norm <= 0.050 :  inf ratio 0.43237   sup ratio 2.1745
+
+===== refute_search.py b =====
+(b) Q / N3  (circle, complex coefficients)
+   support   8, sup norm <= 0.200 :  inf ratio 0.87993   sup ratio 1.8328
+   support  16, sup norm <= 0.200 :  inf ratio 0.86752   sup ratio 3.7491
+   support  40, sup norm <= 0.200 :  inf ratio 0.86481   sup ratio 8.6335
+   support  40, sup norm <= 0.100 :  inf ratio 0.95686   sup ratio 5.0569
+   support  80, sup norm <= 0.100 :  inf ratio 0.95563   sup ratio 8.6702
+   support 120, sup norm <= 0.050 :  inf ratio 0.98723   sup ratio 7.4728
+
+===== refute_search.py c =====
+(c) explicit examples (two-sided functional of the truncations to n <= N)
+   q=(-1)^n (n+5)^{-1/5}/2, p-1 = -(c/4) q^2, c=0.5 :    0.14482    0.13569    0.13218    0.13085
+   q=(-1)^n (n+5)^{-1/5}/2, p-1 = -(c/4) q^2, c=0.4 :    0.16308    0.16856    0.18815    0.22341
+   q=(-1)^n (n+5)^{-1/5}/2, p-1 = -(c/4) q^2, c=0.6 :    0.15841    0.16371    0.18319    0.21837
+   q=(-1)^n (n+5)^{-1/5}/2, p-1 = -(c/4) q^2, c=0.0 :    0.55816    0.91305    1.48656    2.39941
+   q=0, p-1 = 0.4(-1)^n (n+5)^{-0.14} :   0.634565   0.720742   0.894213   1.169075   sum of 4 P^6: 0.174979 0.312496 0.511570 0.799364
+   q=0, p-1 = 0.4(-1)^n (n+5)^{-0.16} :   0.510717   0.520961   0.558955   0.612707   sum of 4 P^6: 0.101548 0.153537 0.210646 0.273275
+   q=0, p-1 = 0.4(-1)^n (n+5)^{-0.18} :   0.428424   0.414691   0.417117   0.424853   sum of 4 P^6: 0.060871 0.080650 0.097137 0.110854
+   q=0, p-1 = 0.4(-1)^n (n+5)^{-0.20} :   0.370289   0.351191   0.345732   0.344765   sum of 4 P^6: 0.037679 0.045252 0.050042 0.053065
+   rotating mode, |z| = 0.4 (n+5)^{-0.14} :   0.152367   0.143757   0.141509   0.143053   sum |z|^6/16: 0.002734 0.004883 0.007993 0.012490
+   rotating mode, |z| = 0.4 (n+5)^{-0.18} :   0.122974   0.115976   0.113113   0.111922   sum |z|^6/16: 0.000951 0.001260 0.001518 0.001732
+
+===== refute_search.py d =====
+(d) long flat-top profiles, sup norm delta; predicted limits of F/N2: 1/16 = 0.0625 (pure q), 4 (pure p);
+    of Q/N3: 8 (slowly varying alpha), 1 (alternating alpha: Q = 16 eta^4, N3 = (2 eta)^4 + eta^6)
+   delta=0.20 L=   200 : pure q 0.06761   pure p 4.08670   circle slow 8.13737   circle alternating 0.98452
+   delta=0.20 L=  2000 : pure q 0.06270   pure p 4.02091   circle slow 8.04179   circle alternating 0.98481
+   delta=0.20 L= 20000 : pure q 0.06265   pure p 4.02023   circle slow 8.04045   circle alternating 0.98482
+   delta=0.20 L=200000 : pure q 0.06265   pure p 4.02022   circle slow 8.04044   circle alternating 0.98482
+   delta=0.10 L=   200 : pure q 0.08902   pure p 4.23728   circle slow 7.95687   circle alternating 0.99588
+   delta=0.10 L=  2000 : pure q 0.06271   pure p 4.00773   circle slow 8.01538   circle alternating 0.99618
+   delta=0.10 L= 20000 : pure q 0.06254   pure p 4.00496   circle slow 8.00992   circle alternating 0.99618
+   delta=0.10 L=200000 : pure q 0.06254   pure p 4.00493   circle slow 8.00987   circle alternating 0.99618
+   delta=0.05 L=   200 : pure q 0.22686   pure p 4.31378   circle slow 4.84122   circle alternating 0.99878
+   delta=0.05 L=  2000 : pure q 0.06322   pure p 4.01239   circle slow 8.02391   circle alternating 0.99904
+   delta=0.05 L= 20000 : pure q 0.06252   pure p 4.00134   circle slow 8.00268   circle alternating 0.99904
+   delta=0.05 L=200000 : pure q 0.06251   pure p 4.00123   circle slow 8.00245   circle alternating 0.99904
+   optimisation started from flat-top pure-q profiles (support L, delta = 0.3):
+      L=  60  start 0.12247  -> optimised infimum 0.08120
+      L= 120  start 0.07375  -> optimised infimum 0.06651
+      L= 200  start 0.06633  -> optimised infimum 0.06411

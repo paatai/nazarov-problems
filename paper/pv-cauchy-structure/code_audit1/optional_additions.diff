@@ -1,0 +1,48 @@
+--- a/main.tex
++++ b/main.tex
+@@ -125,10 +125,10 @@
+ Let $\mu$ be a positive measure with compact support and finite logarithmic energy, and let $P$ be a compact polar set. For $h\in C^1(\C)$ with $h|_P=0$ let $\mu^t$ be the image of $\mu$ under $z\mapsto z+th(z)$. The measure $\mu$ is \emph{$P$-critical} if the derivative of the energy $\iint\log\frac1{|z-w|}\,d\mu^t(z)\,d\mu^t(w)$ at $t=0$ vanishes for all such $h$. Mart\'inez-Finkelshtein and Rakhmanov conjectured that every positive solution of finite energy is critical with respect to a polar set \cite[Conjecture~5.13]{MFR}. In \cite[Problem~5.1]{VA} they ask this for compact polar sets.
+ 
+ \begin{corollary}\label{cor:critical}
+-Let $E\subset\R$ be a compact set of positive length that contains no interval. The measure $\nu_E$ of Theorem~\ref{thm:sets}\textup{(a)} is a positive solution with compact support and finite logarithmic energy, and it is not $P$-critical for any compact polar set $P$.
++Let $E\subset\R$ be a bounded Borel set of positive length, and let $\partial_eE$ be the set of all $x\in\R$ such that every open interval around $x$ meets both $E$ and $\R\setminus E$ in sets of positive length. The measure $\nu_E$ of Theorem~\ref{thm:sets}\textup{(a)} is a positive solution with compact support and finite logarithmic energy. It is $P$-critical for a compact polar set $P$ if and only if $\partial_eE\subset P$. In particular, it is not $P$-critical for any compact polar set $P$ if $E$ is a compact set of positive length that contains no interval.
+ \end{corollary}
+ 
+-An unrefereed preprint \cite{Ko} announced a positive solution with this property before; its support is an interval, and the construction is different.
++An unrefereed preprint \cite{Ko} announced a positive solution that is not critical with respect to any compact polar set before; its support is an interval, and the construction is different. According to its abstract, the first variation of the energy is represented by a signed measure there as well. In \cite[Problem~5.1]{VA} it is also asked whether a positive solution that is absolutely continuous with respect to arc length on finitely many analytic arcs is critical with respect to a finite set. The set $\partial_eE$ is finite only if $E$ is a finite union of intervals, up to a set of length zero. So Corollary~\ref{cor:critical} gives a negative answer. An affirmative answer is stated after \cite[Conjecture~5.13]{MFR} as a consequence of \cite[Proposition~5.23]{MFR}; that proposition contains the additional hypothesis that $(\cC\mu)^2$ is a rational function.
+ 
+ \subsection{Earlier work}
+ \emph{Positive measures.} Mattila \cite{Ma1} proved that a positive measure $\mu$ is carried by countably many rectifiable curves if $C(\mu)$ exists and $\liminf_{r\to0}\mu(B(z,r))/r>0$ $\mu$-almost everywhere. Tolsa \cite{To1,To2} removed the density assumption. His theorem \cite[Theorem~1.1]{To2} is Theorem~\ref{thm:structure} for positive measures and for the set of points at which $C_*\mu<\infty$; it says moreover that $\mu^\circ$ is a countable sum of measures of finite Menger curvature (see Remark~\ref{rem:curvature}). In \cite[Theorem~1.3]{To2} the condition $C_*\mu<\infty$ is replaced by $C_r\mu(z)=o(\mu(B(z,r))/r)$.
+@@ -658,13 +658,21 @@
+ 
+ \subsection{Critical measures}
+ \begin{proof}[Proof of Corollary~\ref{cor:critical}]
+-Let $\mu$ be a positive measure with compact support and finite logarithmic energy. For $h\in C_c^\infty(\C)$ the derivative at $t=0$ of the energy of $\mu^t$ is $-\re\iint\frac{h(z)-h(w)}{z-w}\,d\mu(z)\,d\mu(w)$, and
++Let $\mu$ be a positive measure with compact support and finite logarithmic energy. In the definition of a $P$-critical measure only the values of $h$ near $\supp\mu$ matter, so we may assume that $h$ has compact support. For $h\in C_c^1(\C)$ the derivative at $t=0$ of the energy of $\mu^t$ is $-\re\iint\frac{h(z)-h(w)}{z-w}\,d\mu(z)\,d\mu(w)$, and
+ \begin{equation}\label{eq:stress}
+ \iint\frac{h(z)-h(w)}{z-w}\,d\mu(z)\,d\mu(w)=-\frac1\pi\int(\cC\mu)^2\,\dbar h\,dA .
+ \end{equation}
+ Indeed, $\dbar_\zeta\bigl[(\zeta-z)^{-1}(\zeta-w)^{-1}\bigr]=\pi(\delta_z-\delta_w)/(z-w)$ for $z\ne w$, and Fubini's theorem applies since $\int_{B(0,R)}|\zeta-z|^{-1}|\zeta-w|^{-1}dA(\zeta)\le C_R(1+\log^+|z-w|^{-1})$. In particular $(\cC\mu)^2$ is locally integrable.
+ 
+-Now let $\mu=\nu_E$ with $E$ as in the corollary, and $\Psi=\cC\nu_E=2\sinh(b/2)$. The density of $\nu_E$ belongs to $L^p(\R)$ for $1<p<2$, so the energy is finite, and $\nu_E$ is a solution by Theorem~\ref{thm:sets}(a). Suppose that $\nu_E$ is $P$-critical for a compact polar set $P$. For $h\in C_c^\infty(\C\setminus P)$ we use $h$ and $ih$ in \eqref{eq:stress} and get $\dbar(\Psi^2)=0$ in $\C\setminus P$. So $\Psi^2$ agrees almost everywhere with a holomorphic function $Q$ on $\C\setminus P$, and $Q\not\equiv0$. As $P$ is polar, $P\cap\R$ has length zero. Hence there is a point $x_0\in E\setminus P$ with $Q(x_0)\ne0$ such that every interval around $x_0$ meets $E$ in a set of positive length. Let $D$ be an open disc around $x_0$ that does not meet $P$ and on which $Q$ has no zeros, and let $q$ be a holomorphic function on $D$ with $q^2=Q$. The set $E\cap D$ is a relatively closed subset without interior points of a diameter of $D$. So $D\setminus E$ is connected, and $\Psi=q$ on $D\setminus E$ or $\Psi=-q$ on $D\setminus E$. Then $\Psi(x+i0)=\Psi(x-i0)$ for $x\in E\cap D$. But for almost every $x\in E$ the difference is $-2\pi i$ times the density of $\nu_E$ at $x$, which is not $0$. This is a contradiction.
++Now let $\mu=\nu_E$ and $\Psi=\cC\nu_E=2\sinh(b/2)$. The density of $\nu_E$ belongs to $L^p(\R)$ for $1<p<2$, so the energy is finite, and $\nu_E$ is a solution by Theorem~\ref{thm:sets}(a). In $\C_+$ the imaginary part of $b$ lies in $(-\pi,0)$, so $e^b-1$ and $1-e^{-b}$ have negative imaginary parts there. At infinity both functions are $|E|/z+O(|z|^{-2})$. As in the proof of Theorem~\ref{thm:sets}(a) there are positive measures $\rho_1,\rho_2$ on $\R$ of mass $|E|$ with $e^b-1=\cC\rho_1$ and $1-e^{-b}=\cC\rho_2$. Let $\rho=\rho_1-\rho_2$. Then $\Psi^2=e^b+e^{-b}-2=\cC\rho$. By \eqref{eq:stress} and the formula $h(t)=-\frac1\pi\int(\zeta-t)^{-1}\dbar h(\zeta)\,dA(\zeta)$,
++\[
++\iint\frac{h(z)-h(w)}{z-w}\,d\nu_E(z)\,d\nu_E(w)=\int h\,d\rho\qquad\bigl(h\in C_c^1(\C)\bigr).
++\]
++We use this for $h$ and for $ih$. So $\nu_E$ is $P$-critical if and only if $\int h\,d\rho=0$ for all $h\in C_c^1(\C)$ with $h|_P=0$, that is, if and only if $\supp\rho\subset P$.
++
++It remains to show that $\supp\rho=\partial_eE$. Since $\dbar(\Psi^2)=\pi\rho$, a point is outside $\supp\rho$ if and only if $\Psi^2$ agrees almost everywhere near this point with a holomorphic function. Let $x\in\R\setminus\partial_eE$. There is an interval $I=(\alpha,\beta)$ around $x$ with $|E\cap I|=0$ or $|I\setminus E|=0$. In the first case $b$ is holomorphic near $x$. In the second case $e^{b(z)}=\frac{z-\alpha}{z-\beta}\exp\int_{E\setminus I}\frac{dt}{z-t}$ is holomorphic near $x$ and has no zero there. So $x\notin\supp\rho$. Conversely, let $\Psi^2$ agree almost everywhere in a disc $D$ around $x\in\R$ with a holomorphic function $Q$. By the boundary values of $\Psi$ in the proof of Theorem~\ref{thm:sets}(a), $Q\le-4$ almost everywhere on $D\cap E$, and $Q\ge0$ almost everywhere on $(D\cap\R)\setminus E$. As $Q$ is continuous, one of these two sets has length zero near $x$. So $x\notin\partial_eE$.
++
++Finally, let $E$ be compact, of positive length and without intervals. Then every interval around a point of $E$ meets $\R\setminus E$ in a non-empty open set, so almost every point of $E$ belongs to $\partial_eE$. Hence $\partial_eE$ has positive length, and it is not contained in a polar set.
+ \end{proof}
+ 
+ \section{Remarks and open questions}\label{s:remarks}
+@@ -696,7 +704,7 @@
+ \end{remark}
+ 
+ \subsection*{Open questions}
+-We do not have a description of the weights $g$ for a given countably $1$-rectifiable set $E$ when $E$ is not contained in a line; Theorem~\ref{thm:criterion} only reformulates the condition. We also do not know which rectifiable sets carry positive solutions. By Theorem~\ref{thm:criterion}, for a positive solution $g\,\cH|_E$ the approximate limit $q$ of $(\cC\nu)^2$ satisfies $q(x)\tau(x)^2<0$ at almost every $x\in E$. If $(\cC\nu)^2$ is a rational function, then $E$ is contained, up to a set of length zero, in trajectories of a quadratic differential \cite{MFR}; for sets like those in Corollary~\ref{cor:critical} the function $(\cC\nu)^2$ is not holomorphic near $E$.
++We do not have a description of the weights $g$ for a given countably $1$-rectifiable set $E$ when $E$ is not contained in a line; Theorem~\ref{thm:criterion} only reformulates the condition. We also do not know which rectifiable sets carry positive solutions. By Theorem~\ref{thm:criterion}, for a positive solution $g\,\cH|_E$ the approximate limit $q$ of $(\cC\nu)^2$ satisfies $q(x)\tau(x)^2<0$ at almost every $x\in E$. If $(\cC\nu)^2$ is a rational function, then $E$ is contained, up to a set of length zero, in trajectories of a quadratic differential \cite{MFR}; for the measures $\nu_E$ of Theorem~\ref{thm:sets}(a) the proof of Corollary~\ref{cor:critical} shows that $(\cC\nu_E)^2$ is not holomorphic near the points of $\partial_eE$.
+ 
+ \subsection*{Acknowledgments}
+ The proofs in this paper were generated using Grok Bot using Grok Build.

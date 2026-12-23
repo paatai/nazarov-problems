@@ -1,3 +1,13 @@
+Curated by Paata Ivanisvili
+
+## Version 2.1 (04:17 PT, 22 December 2026): the preprint of Wang has been read; the paper stays FINAL
+
+One sentence in Section 1.6 said that we have not refereed this preprint. It now says that it is not refereed and that two readers of this project have read the proofs of the theorem. New: the version line and one entry of the bibliography ([N227]).
+No theorem, proof or number of a statement changed. The author line is unchanged, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 2.1".
+Acknowledgments: standard acknowledgment sentence.
+28 pages. `main.tex` md5 `03c5fc439e4421b90dccf1164032de45`, `main.pdf` md5 `74f4ef0976e3d3ede9b3ad4e2373dc47`. Build: pdfTeX (TeX Live), three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+The version before: `main.tex` md5 `1c7e74e15e1a04de7d245d38cd6a8b14`, `main.pdf` md5 `3ec073d470800b949d4a1bc3f1b25ad2`; its record follows.
+
 # Status — paper/quasisymmetry-scale
 
 - Target: quasisymmetry-scale (P034-Q3; problem N083).
@@ -477,3 +487,12 @@ system clock; the writer performed no git operations).
 
 (History) Version 2: awaiting two independent paper audits (version 2 finished 13:34 UTC); audit 1 returned PASS, audit 2 PASS
 WITH FIXES. Items 1–10 above were flagged for the auditors.
+
+## Note added on 21 December 2026 (16:22 PT)
+
+Two notes were added to the final version (end of Section 1.2 on the scope, and Section "Open questions"), together with one reference: the companion paper `paper/local-asymmetry-sharp` answers Question (a) and the first two open problems. No theorem or proof changed.
+Current files: `main.tex` md5 a9fb7b963573b7f8c5defd9e828ae815, `main.pdf` md5 3cd40d038d58112da77def1dbbcfa260, 28 pages. The paper stays FINAL.
+
+**18:02 PT.** The last sentence of the abstract still called this question open. It now says that it has been answered since and points to the note in the section "Scope" (found by the third reader of `paper/local-asymmetry-sharp`). Nothing else was changed. `main.tex` md5 d5bdb1b51141e565d8f4ade525a01876, `main.pdf` md5 e048aaecab9f45341fbd3cf2bbf0e315, 28 pages.
+
+**Acknowledgments (22 December 2026, 00:26 PT).** The earlier acknowledgment sentence is replaced by the standard one, "The proofs in this paper were generated using Grok Bot using Grok Build." Nothing else changed. `main.tex` md5 1c7e74e15e1a04de7d245d38cd6a8b14, `main.pdf` 28 pages, md5 3ec073d470800b949d4a1bc3f1b25ad2; four runs, clean log. The paper stays FINAL.

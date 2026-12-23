@@ -1,0 +1,14 @@
+Lemma 3.1: largest log E L^2 / (5 ||B||_HS^2) = 0.4669 (must be <= 1)
+Lemma 5.3: R=  3 M=  9: ||B||_HS^2 = 0.0523, (2M+1) mean(beta^2) = 0.0588, bound 9R sup^2 = 0.1301; sup error of F'-F_a' (L2, order<=2) = 1.95e-03, R^-4 = 1.2e-02
+Lemma 5.3: R=  6 M= 18: ||B||_HS^2 = 0.1080, (2M+1) mean(beta^2) = 0.1145, bound 9R sup^2 = 0.2602; sup error of F'-F_a' (L2, order<=2) = 3.34e-05, R^-4 = 7.7e-04
+Lemma 5.3: R= 12 M= 36: ||B||_HS^2 = 0.2193, (2M+1) mean(beta^2) = 0.2258, bound 9R sup^2 = 0.5204; sup error of F'-F_a' (L2, order<=2) = 2.31e-07, R^-4 = 4.8e-05
+Lemma 5.3: R= 24 M= 72: ||B||_HS^2 = 0.4421, (2M+1) mean(beta^2) = 0.4486, bound 9R sup^2 = 1.0408; sup error of F'-F_a' (L2, order<=2) = 5.41e-11, R^-4 = 3.0e-06
+Theorem F: R= 8 L= 3: (R/2) sup_x ||h^lam_x-(1+B)h_x|| = 1.8994, r_L = 2.0168, ||B||_HS^2 = 10.5
+Theorem F: R= 8 L=10: (R/2) sup_x ||h^lam_x-(1+B)h_x|| = 1.4499, r_L = 1.1839, ||B||_HS^2 = 184.0
+Theorem F: R= 8 L=30: (R/2) sup_x ||h^lam_x-(1+B)h_x|| = 1.0021, r_L = 0.5762, ||B||_HS^2 = 756.6
+Theorem F: R=16 L= 3: (R/2) sup_x ||h^lam_x-(1+B)h_x|| = 1.9576, r_L = 2.0179, ||B||_HS^2 = 10.5
+Theorem F: R=16 L=10: (R/2) sup_x ||h^lam_x-(1+B)h_x|| = 1.3147, r_L = 1.1822, ||B||_HS^2 = 184.8
+Theorem F: R=16 L=30: (R/2) sup_x ||h^lam_x-(1+B)h_x|| = 0.7719, r_L = 0.5746, ||B||_HS^2 = 759.8
+Theorem F: R=32 L= 3: (R/2) sup_x ||h^lam_x-(1+B)h_x|| = 1.9870, r_L = 2.0175, ||B||_HS^2 = 10.5
+Theorem F: R=32 L=10: (R/2) sup_x ||h^lam_x-(1+B)h_x|| = 1.2456, r_L = 1.1818, ||B||_HS^2 = 185.0
+Theorem F: R=32 L=30: (R/2) sup_x ||h^lam_x-(1+B)h_x|| = 0.6613, r_L = 0.5741, ||B||_HS^2 = 760.6

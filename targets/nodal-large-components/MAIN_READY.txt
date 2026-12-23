@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+Target nodal-large-components (N091). Main proof complete and re-read once as a hostile referee: 23:51 PT, 21 December 2026.
+Claims:
+T1. Random spherical harmonics, every level u, all 1<=R<=pi n: (E N_R^2)^(1/2) <= C n^2 R^(-1-c), N_R = number of level components of diameter >= R/n; so M_alpha(n) <= C n^(1+alpha-c(1-alpha)).
+T2. Isotropic planar Gaussian fields with spectral measure in an annulus (random plane wave included), every level: E M_R^2 <= C R^(2-2c), M_R = max number of non-overlapping level arcs of span R starting in the disc of radius R.
+C3. Density of components of diameter >= R is <= C R^(-1-c); P(an arc of span R and length <= A starts in the unit disc) <= C A R^(-1-c); unbounded level lines, if any, have superlinear length.
+P4. Dichotomy: mean number of nodal components with diameter in [r,2r'] >= c0 r'^(-2) (1 - 2 pi_+(r,r')).
+md5 of constructor_A.md: efbfffb5bbfb4a27d8b4d9835ca02b25

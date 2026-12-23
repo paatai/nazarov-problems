@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+w1: 23 conditions, residual 8e-12
+sup|w1| = 26.2, eta = 7.6e-03, step = 3.3e-03
+critical value < 0: joined; critical value > 0: closed off by one curve: 20 of 20 perturbations

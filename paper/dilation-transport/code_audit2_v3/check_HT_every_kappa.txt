@@ -1,0 +1,11 @@
+uniform (kappa=1)      delta=0.50 k= 8 eps=1e-04: 1-mu(C)=1.00e-04  (1-mu(A))/(1-mu(C))=0.8999 (limit 0.8999)  max(|B cap [x,T x]|-delta|x-T x|)/eps=-5.0e-07
+exponential (kappa=0)  delta=0.50 k= 8 eps=1e-04: 1-mu(C)=5.00e-05  (1-mu(A))/(1-mu(C))=0.8999 (limit 0.8999)  max(|B cap [x,T x]|-delta|x-T x|)/eps=-2.5e-07
+tail (1+x)^-1, k=-1    delta=0.50 k= 8 eps=1e-04: 1-mu(C)=2.50e-05  (1-mu(A))/(1-mu(C))=0.8999 (limit 0.8999)  max(|B cap [x,T x]|-delta|x-T x|)/eps=-1.3e-07
+tail (1-x/2)^2, k=1/2  delta=0.50 k= 8 eps=1e-04: 1-mu(C)=1.41e-04  (1-mu(A))/(1-mu(C))=0.8999 (limit 0.8999)  max(|B cap [x,T x]|-delta|x-T x|)/eps=-3.5e-07
+uniform (kappa=1)      delta=0.10 k=40 eps=1e-04: 1-mu(C)=1.00e-04  (1-mu(A))/(1-mu(C))=0.8715 (limit 0.8715)  max(|B cap [x,T x]|-delta|x-T x|)/eps=-1.0e-07
+exponential (kappa=0)  delta=0.10 k=40 eps=1e-04: 1-mu(C)=5.00e-05  (1-mu(A))/(1-mu(C))=0.8715 (limit 0.8715)  max(|B cap [x,T x]|-delta|x-T x|)/eps=-5.0e-08
+tail (1+x)^-1, k=-1    delta=0.10 k=40 eps=1e-04: 1-mu(C)=2.50e-05  (1-mu(A))/(1-mu(C))=0.8715 (limit 0.8715)  max(|B cap [x,T x]|-delta|x-T x|)/eps=-2.5e-08
+tail (1-x/2)^2, k=1/2  delta=0.10 k=40 eps=1e-04: 1-mu(C)=1.41e-04  (1-mu(A))/(1-mu(C))=0.8715 (limit 0.8715)  max(|B cap [x,T x]|-delta|x-T x|)/eps=-7.1e-08
+two gaps, uniform: delta=0.5 s=0.50  (1-mu(A))/(delta(1-s)) = 1.1667 = 1+(1-delta)b = 1.1667 ; max(|B cap|-delta|x-T|) = -5.6e-17
+two gaps, uniform: delta=0.5 s=0.99  (1-mu(A))/(delta(1-s)) = 1.4925 = 1+(1-delta)b = 1.4925 ; max(|B cap|-delta|x-T|) = -1.1e-16
+two gaps, uniform: delta=0.1 s=0.90  (1-mu(A))/(delta(1-s)) = 1.7364 = 1+(1-delta)b = 1.7364 ; max(|B cap|-delta|x-T|) = 0.0e+00

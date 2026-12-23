@@ -1,0 +1,20 @@
+Curated by Paata Ivanisvili
+(1) sigma_0 = 3.805408, F_1^0(0,0) = -2.0839 < 0
+    eps=0.01000  C=-0.43068  sigma=3.80416   C/eps=-43.068  (sigma-sigma_0)/eps=-0.125
+    eps=0.00500  C=-0.21924  sigma=3.80509   C/eps=-43.849  (sigma-sigma_0)/eps=-0.063
+    eps=0.00250  C=-0.11059  sigma=3.80533   C/eps=-44.236  (sigma-sigma_0)/eps=-0.031
+    eps=0.00125  C=-0.05554  sigma=3.80539   C/eps=-44.428  (sigma-sigma_0)/eps=-0.016
+(2) control: (c_2-M_K)/(c_2-kappa_3 r^3) at five directions of the range
+    solution     1.00000 1.00000 1.00000 1.00000 1.00000
+    sigma + 0.5  1.08912 1.10353 1.12363 1.14938 1.17924
+    C + 0.5      1.07817 1.07057 1.06053 1.04855 1.03577
+(3) all translations
+    |<u,e>|=0.72  max on the grid 4.18786928 <= M_K 4.18847605: True   second differences of A^(1/3) all negative: True
+    |<u,e>|=0.85  max on the grid 4.18802324 <= M_K 4.18847605: True   second differences of A^(1/3) all negative: True
+    |<u,e>|=0.30  max on the grid 4.18857722 <= M_K 4.18872938: True   second differences of A^(1/3) all negative: True
+    |<u,e>|=0.97  max on the grid 4.18870654 <= M_K 4.18872322: True   second differences of A^(1/3) all negative: True
+(4) limit profile b_0: (1-S^2) Var over t in [0,1] of G(S t), G = f'(phi)/sin(phi), cos phi = S t
+    S=0.20  2.00000000
+    S=0.50  2.00000000
+    S=0.80  2.00000000
+    S=0.95  2.00000000

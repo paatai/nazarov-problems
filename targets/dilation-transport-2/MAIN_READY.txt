@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+Claims (N105, n >= 2): the delta-property on all initial pieces of all transport segments of the Knothe map (uniform measure on a cube) or of the Brenier map (uniform measure on a disc, or a disc times a cube) from mu_C to mu does not imply the sharp dilation inequality, for every n >= 2, delta in (0,1), kappa <= 1; even the first-order term at mu(C) -> 1 is lost. This answers in the negative two open problems of the project's paper on N105. (For the plan optimal for |x-y| the same information suffices in every dimension: recalled from the second pass.)
+Time: Mon Dec 21 11:44:24 PM PST 2026
+md5 of constructor_A.md: 329c37156c1a0f1fa22194b15d56dd92
+md5 of blind_statements_A.md: 8ea2fa037bff82d0787fbe42c11758b4

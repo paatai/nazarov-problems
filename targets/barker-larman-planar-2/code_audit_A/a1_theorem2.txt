@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+min curvature                          0.6728511612215152
+x(u+pi) = -x(u), max error             1.7235296186091125e-15
+lines with a number of roots != 2      0
+endpoint s>0 equals R(v), error        2.220446049250313e-16
+endpoint s<0 equals -R(theta), error   9.992007221626409e-16
+body of R(.-pi/2) = Rot K, error       2.220446049250313e-15
+largest |ell(v+pi/2)-ell(v)| in sample 0.0004844495843105978
+formula of Theorem 2, largest error    1.5543122344752192e-15

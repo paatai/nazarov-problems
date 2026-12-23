@@ -1,0 +1,12 @@
+# Curated by Paata Ivanisvili
+n=3: eta=0.29673 (E1)=0.63177 max(E2)=0.991560 at k=22; (5.5) margin=0.000438; 1/(90n^2)<=eps: True
+n=4: eta=0.58017 (E1)=0.46118 max(E2)=0.995958 at k=10; (5.5) margin=0.000178; 1/(90n^2)<=eps: True
+n=5: eta=0.89873 (E1)=0.36847 max(E2)=0.992285 at k=6; (5.5) margin=0.000371; 1/(90n^2)<=eps: True
+n=6: eta=1.00000 (E1)=0.30829 max(E2)=0.996675 at k=6; (5.5) margin=0.000641; 1/(90n^2)<=eps: True
+7<=n<=300: all conditions hold; largest (4.1): 0.994940 at n=7; largest (E1): 0.2661 at n=7; smallest n*(margin in (5.5)): 0.0039 at n=7
+n=     301: R=1.02181 (text <=1.022), factor 1.00330 (text <=1.004), (4.1)=0.6736 (text <0.68), (E1)=0.1082 (text <0.12), n*left(5.5)=12.711 (text >=12), n*right=0.3849 (text <=0.4)
+n=     302: R=1.02176 (text <=1.022), factor 1.00329 (text <=1.004), (4.1)=0.6735 (text <0.68), (E1)=0.1082 (text <0.12), n*left(5.5)=12.725 (text >=12), n*right=0.3849 (text <=0.4)
+n=     500: R=1.01512 (text <=1.022), factor 1.00199 (text <=1.004), (4.1)=0.6638 (text <0.68), (E1)=0.1080 (text <0.12), n*left(5.5)=14.781 (text >=12), n*right=0.3837 (text <=0.4)
+n=    1000: R=1.00892 (text <=1.022), factor 1.00100 (text <=1.004), (4.1)=0.6550 (text <0.68), (E1)=0.1077 (text <0.12), n*left(5.5)=17.608 (text >=12), n*right=0.3829 (text <=0.4)
+n=   10000: R=1.00135 (text <=1.022), factor 1.00010 (text <=1.004), (4.1)=0.6447 (text <0.68), (E1)=0.1072 (text <0.12), n*left(5.5)=26.924 (text >=12), n*right=0.3821 (text <=0.4)
+n= 1000000: R=1.00002 (text <=1.022), factor 1.00000 (text <=1.004), (4.1)=0.6429 (text <0.68), (E1)=0.1071 (text <0.12), n*left(5.5)=45.378 (text >=12), n*right=0.3820 (text <=0.4)

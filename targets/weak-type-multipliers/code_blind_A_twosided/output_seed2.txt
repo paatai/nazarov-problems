@@ -1,0 +1,30 @@
+seed 2
+1. constant weight 1: error of the closed form (C <= 2: 1-C/2+(C/2)(x2^2-x1^2))
+   C=0.5  3.3e-16
+   C=1.0  4.4e-16
+   C=2.0  7.8e-16
+2. inequality (5.1) of Lemma 5.1 on random trees, all lattice moves of the cone, N=24
+   60 trees: largest (f(x+y)+f(x-y))/2-f(x) = 7.1e-15, largest (f_+(x+y)+f_-(x-y))/2-f(x) = 0.0e+00
+   largest defect of convexity in x2 on the same trees: 6.9e-02
+3. value iteration: signs versus [-1,1], N=16
+   max|signs-[-1,1]| = 0.0e+00, max|signs-envelope computation| = 5.9e-12
+4. no strict touching: largest t (radius 0.2), 60 points for each tree, N = 20, 40, 80
+   C=3.0  -0.0e+00  -0.0e+00  -1.5e-01
+   C=4.0  -5.5e-01  -1.3e-01  -1.1e-01
+   C=2.5  -1.3e+00  -1.8e+00  -1.6e+00
+   C=3.0  -0.0e+00  -6.6e-01  -2.1e+00
+   C=1.0  -5.0e-01  -5.0e-01  -5.0e-01
+   C=3.0  -1.5e+00  -1.5e+00  -1.5e+00
+5. convexity in x2 fails: weight (1,1,1,2), C=4, defect for N = 40, 80, 160, 320
+   6.250e-03  6.313e-03  6.313e-03  6.314e-03
+   the same for the constant weight 1: 0.0e+00  0.0e+00  0.0e+00
+6. Theorem 5 from the definitions: data with multipliers in [-1,1] and explicit sign data
+   180 cases, 2310 moves with |eps| < 1; distribution, A_1 data and mean of phi: exact
+   largest payoff(multipliers)-payoff(signs): -3.6e-02;  U_J-payoff(signs): max 2.9e-03;  U_J-payoff(multipliers): min 3.6e-02, median 7.5e-01
+7. the weight has to change: w = (1,2), C = 5, x = (1/4,-5/12), w~ = w (the first move is a split); exact arithmetic
+   closed form for the constant weight, C=4: max error on the lattice 8.9e-16
+   closed form for the constant weight, C=5: max error on the lattice 8.9e-16
+   closed form for the constant weight, C=8: max error on the lattice 1.8e-15
+   signs: moves in u: max -0.76327 (bound -34/45 = -0.75556), moves in v: max -3/4
+   multiplier -3/5, y = (5/24,-1/8): -107/144
+time 110 s

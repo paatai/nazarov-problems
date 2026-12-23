@@ -1,0 +1,7 @@
+K=[2, 3] M=1: (m(M+h)-m(M-h))/2h = 271.75746, 2 e^{2M} max|v|^2 = 271.49154
+   log m(1) = 4.15715, 2 int_0^1 U dt (trapezoid, 20 steps) = 4.16221
+K=[2, 3, 5] M=1: (m(M+h)-m(M-h))/2h = 612.80503, 2 e^{2M} max|v|^2 = 612.16335
+   log m(1) = 4.93260, 2 int_0^1 U dt (trapezoid, 20 steps) = 4.93044
+K=[1, 4, 6] M=1: (m(M+h)-m(M-h))/2h = 271.75746, 2 e^{2M} max|v|^2 = 271.49156
+   log m(1) = 4.15715, 2 int_0^1 U dt (trapezoid, 20 steps) = 4.15950
+done

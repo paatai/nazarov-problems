@@ -1,0 +1,54 @@
+Curated by Paata Ivanisvili
+
+== t1_recursion_zeros.py
+Lemma 1 case (i): max of e^k phi_0(h_{k-1}), upper sums: 1.0000 at (1, 0, 1.23)
+Lemma 1 case (ii): max of e^k phi_0(h_{k-1}), upper sums: 0.9971 at (2, 4, 100.0)
+  N=1, case (i), grid 10^5: 1.0
+Theorem 1 for x^N, A = N: violations 0
+Theorem 1 for random polynomials with a zero of order N at 0: max of e^k |f| on the flat interval: 0.9990
+Theorem 2: max S_A(l,N)/((1+d)e) = 0.6065 (< 1);  max N/(2 n_f) = 0.5000 (<= 1), max N/n_f = 1.0000, 1500 cases
+
+== t2_calculus.py
+Theorem 5(d), H = 1: max |(bf/(2h))^(k)| / (lambda^k M_k) = 0.5000 (<= 1)
+Theorem 5(a): max |(f/h)^(k)| / (Q_b 2^k M_k) = 1.02e-01 (<= 1)
+  ||f|| / ||f/h|| max = 1.0000 (<= 1)
+  5(c) t=0.30: max j/(5 t A'(j)) = 0.308 (<= 1 claimed); Bang degree of q_t in the greedy class >= 3286; bound exp(e/(5t)-1)-1 = 1.3
+  5(c) t=0.10: max j/(5 t A'(j)) = 0.308 (<= 1 claimed); Bang degree of q_t in the greedy class >= 4000; bound exp(e/(5t)-1)-1 = 83.5
+  5(c) t=0.05: max j/(5 t A'(j)) = 0.308 (<= 1 claimed); Bang degree of q_t in the greedy class >= 4000; bound exp(e/(5t)-1)-1 = 19400.9
+Theorem 6(a): min ||f|| e^l = 13.270 (>= 1);  6(b): max (degree - bound) = 0 (<= 0)
+Theorem 11, m=2: min of (min ||g||)/(bound of the proof) = 308 (>= 1); slope of log min||g|| against log||W|| = 0.77
+Theorem 11, m=3: min of (min ||g||)/(bound of the proof) = 9.48e+09 (>= 1); slope of log min||g|| against log||W|| = 0.70
+  f1 = 1, f2 = d^2 sin(x/d): ||W|| = 0.1, min||g|| about 0.0099
+  f1 = 1, f2 = d^2 sin(x/d): ||W|| = 0.03, min||g|| about 0.000899
+  f1 = 1, f2 = d^2 sin(x/d): ||W|| = 0.01, min||g|| about 0.0001
+Theorem 3 (Remez extremal polynomials): max log(||f||/||f||_E) / (2(n_f+1) log(4e|I|/|E|)) = 0.157
+Theorem 4 (products of these with their reflections): max log(1/||fh||)/(n_f+n_h+1) = 1.099
+
+== t3_compositions.py
+Theorem 8, 2nd part: class membership True ; min of derivative / ((kappa/e)^j M_j) = 2.7183 (>= 1)
+  Lemma 6, j=20: (M'_j/M_j)^(1/j) >=  A(j)=1j: 1.720, A(j)=3j: 1.602, A(j)=10j: 1.584, A(j)=30j: 1.582  (kappa = 1.582, kappa/e = 0.582)
+  Lemma 6, j=60: (M'_j/M_j)^(1/j) >=  A(j)=1j: 1.727, A(j)=3j: 1.603, A(j)=10j: 1.584, A(j)=30j: 1.582  (kappa = 1.582, kappa/e = 0.582)
+Lemma 6, Step 1: max(lhs - rhs) = -2.275 (<= 0)
+Lemma 7: max of (lhs - rhs)/remainder over random weights = -0.0650 (<= 0)
+Theorem 10(a), admissibility, R=3, s=1, m=1.2, blocks (alpha, L, N, A_i) = [(1, 11, 33, 11), (35937, 395340, 1186020, 395340)]
+   max over j <= 1186020 of log( bound (8.1) / M'_j ) = -1.851 (<= 0)
+   (M_k/k!)^(1/k) at k = 2N_1: 16.6, N_1^(1/2)/2 = 2.9
+Theorem 10(a), admissibility, R=2, s=0.5, m=0.6, blocks (alpha, L, N, A_i) = [(1, 10, 20, 5), (8000, 80020, 160040, 40010)]
+   max over j <= 160040 of log( bound (8.1) / M'_j ) = -2.015 (<= 0)
+   (M_k/k!)^(1/k) at k = 2N_1: 8.5, N_1^(1/2)/2 = 2.2
+Theorem 10(b): need lambda in (0.352, 0.472)
+   K/k =    30: min log(M'_j/(kappa_2^j M_j)) = 0.00e+00;  max N_A'/(N_A+1) = 19.84;  for A' = kappa_2 A: 10.7
+   K/k =   300: min log(M'_j/(kappa_2^j M_j)) = 0.00e+00;  max N_A'/(N_A+1) = 19.84;  for A' = kappa_2 A: 98.0
+Theorem 10(b), regular weight, g = 6: need lambda in (0.429, 0.472)
+   K/k =    30: min log(M'_j/(kappa_2^j M_j)) = 0.00e+00;  max N_A'/(N_A+1) = 19.84;  for A' = kappa_2 A: 7.9
+   K/k =   300: min log(M'_j/(kappa_2^j M_j)) = 0.00e+00;  max N_A'/(N_A+1) = 19.84;  for A' = kappa_2 A: 64.8
+Theorem 10(b), regular weight, g = 4.2: need lambda in (0.480, 0.472)
+   K/k =    30: min log(M'_j/(kappa_2^j M_j)) = 0.00e+00;  max N_A'/(N_A+1) = 19.84;  for A' = kappa_2 A: 6.8
+   K/k =   300: min log(M'_j/(kappa_2^j M_j)) = 0.00e+00;  max N_A'/(N_A+1) = 19.84;  for A' = kappa_2 A: 51.2
+
+== t4_additions.py
+A1: max ||f_1^(j)|| / (||f^(N+j)|| j!/(N+j)!) = 1.0000 (<= 1)
+A3: max log((8.1)/M'_j) = 0.00e+00 (<= 0)
+A4: min |(1/(1-u))^(k)(0)| / lower bound = 1.729 (>= 1)
+C3: f1 = x/2, f2 = -x/2 + eps x^2: eps=0.3: ||W||=0.15, nu=0.0343; eps=0.1: ||W||=0.05, nu=0.00949; eps=0.03: ||W||=0.015, nu=0.00275; eps=0.01: ||W||=0.005, nu=0.001
+E: after 39 blocks sum 1/A = 78.0 (grows by 2 per block), sum 1/A^uparrow <= 1.453 (converges)

@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+== multiplier_exact.py (F(x)=x^2 e^{-x} on x>0; f=(F^ O)^v; contour integrals; f must vanish for x<-a)
+a=1 b=4   |f(-1.5)|=1.5e-10  |f(-1.1)|=9.2e-09 (quadrature error)   f(1)=0.366839+0.0066i  F(1)=0.367879   |O(-b-1)|=e^{-L}  |O(-b+1)|=1
+a=2 b=12  |f(-2.5)|=1.6e-11  |f(-2.1)|=3.3e-09 (quadrature error)   f(1)=0.367509+0.0048i  F(1)=0.367879   |O(-b-1)|=e^{-L}  |O(-b+1)|=1
+== finite_scale_jensen.py (same example, x_0=2, y=1/b): omega*M against the right side of (3.4); 2 pi = 6.28319
+a=5 b=20    omega*M=4.51773   right side=6.28521
+a=10 b=40   omega*M=5.24583   right side=6.28338
+a=20 b=60   omega*M=5.71581   right side=6.28303
+a=40 b=120  omega*M=5.98510   right side=6.28287
+== semi_one_sided_example.py (Section 7 of the audit; F=(sin pi x/(pi x))^2, f=F H e^{-2 pi i b x})
+a=12 b=1  max |f^| on xi<-b-1: 5e-17   ||f-F||=0.0228 (||F||=0.8165)   mass outside (-a/2,a/2) = e^{-118.4}*1.2e-05
+a=24 b=2  max |f^| on xi<-b-1: 9e-17   ||f-F||=0.0156                  mass outside (-a/2,a/2) = e^{-473.7}*1.5e-06
+a=48 b=3  max |f^| on xi<-b-1: 3e-16   ||f-F||=0.0094                  mass outside (-a/2,a/2) = e^{-1421.2}*1.9e-07

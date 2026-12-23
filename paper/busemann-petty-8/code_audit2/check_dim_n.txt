@@ -1,0 +1,4 @@
+3 cube: 1.823 cross-polytope: 1.579 random 7: 1.408 random 6: 1.469 random 10: 1.304 random 8: 1.423 random 11: 1.201 random 5: 1.659
+4 cube: 3.101 cross-polytope: 2.056 random 6: 1.862 random 12: 1.691 random 5: 1.983 random 8: 1.807 random 5: 1.952 random 5: 1.942
+5 cube: 5.817 cross-polytope: 2.660 random 14: 1.986 random 10: 2.397 random 13: 2.051 random 8: 2.521 random 8: 2.402 random 10: 2.264
+6 cube: 11.945 cross-polytope: 3.531 random 23: 2.257 random 17: 2.763 random 19: 2.351 random 20: 2.578 random 9: 2.987 random 11: 2.981

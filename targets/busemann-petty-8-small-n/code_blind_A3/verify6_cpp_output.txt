@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+python3 to_text6.py certificate6.json > cert6.txt; ./verify6 < cert6.txt
+intervals of lambda 44, [1,8/3] covered: yes
+records 25, failed 0, boxes 137630
+records 50, failed 0, boxes 239730
+records 75, failed 0, boxes 318532
+records 100, failed 0, boxes 402540
+records 105, failed 0; covering of (lambda,N): complete
+moment constants checked: 85, boxes 435943
+ALL VERIFIED

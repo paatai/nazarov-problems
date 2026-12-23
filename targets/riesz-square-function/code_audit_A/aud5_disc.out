@@ -1,0 +1,6 @@
+delta=0.50000  direct 17.72741414   spectral 17.72741448   rel.diff 1.9e-08
+delta=0.25000  direct 35.13644997   spectral 35.13645032   rel.diff 9.8e-09
+delta=0.12500  direct 45.65648600   spectral 45.65648635   rel.diff 7.7e-09
+delta=0.06250  direct 51.36758567   spectral 51.36758606   rel.diff 7.6e-09
+delta=0.00391  direct 56.99777625   spectral 56.99777418   rel.diff 3.6e-08
+limit delta->0: spectral (L=60) 57.382482, exact 16 pi^2-32 pi = 57.382706 ; bounded, as Theorem 2' requires for a plane

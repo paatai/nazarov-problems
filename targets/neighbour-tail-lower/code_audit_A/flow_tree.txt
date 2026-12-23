@@ -1,0 +1,54 @@
+G=3.00 mu=22.0  L=22.00 27.09 55.35  D=84.0 191.8 406.2  T1=7.424 T2=15.060
+zero a at 1.119e-40 +0.000e+00 i
+iteration  0: Y-ytilde = 8.802e-13 9.488e-05 -9.488e-05
+iteration  1: Y-ytilde = -3.458e-13 -4.524e-05 4.524e-05
+iteration  2: Y-ytilde = -7.971e-30 1.645e-14 -1.645e-14
+iteration  3: Y-ytilde = 1.233e-29 4.005e-24 -4.005e-24
+iteration  4: Y-ytilde = -9.526e-30 -1.267e-28 -2.225e-29
+lambda_0 = -1.504714492046e-13
+lambda_1 = -1.529685972858e-05
+lambda_2 = 1.529685972858e-05
+---- relative perturbation 0e+00
+saddle 0 at 48.867131 +0.000000 i, box coordinate 1.4252 +0.0000 i
+   lower separatrix: time 13.743, ends at the zero 0.00000000 +0.00000000 i, |zero - a| = 2.110e-32
+   upper separatrix: time 0.110, ends at the zero 48.94336968 +0.00000000 i, |zero - a| = 4.894e+01
+saddle 1 at 55.345759 +21.097055 i, box coordinate 1.4228 +0.0000 i
+   lower separatrix: time 20.349, ends at the zero 0.00000000 -0.00000000 i, |zero - a| = 2.230e-32, smallest distance to saddle 0: 1.45e-07
+   upper separatrix: time 0.129, ends at the zero 55.34575942 +21.17951785 i, |zero - a| = 5.926e+01
+saddle 2 at 55.345759 -21.097055 i, box coordinate 1.4228 -0.0000 i
+   lower separatrix: time 20.314, ends at the zero 0.00000000 +0.00000000 i, |zero - a| = 1.297e-32, smallest distance to saddle 0: 1.47e-07
+   upper separatrix: time 0.129, ends at the zero 55.34575942 -21.17951785 i, |zero - a| = 5.926e+01
+---- relative perturbation 1e-24
+     largest |H/F| on the crests: 8.92e-24
+saddle 0 at 48.867131 +0.000000 i, box coordinate 1.4252 +0.0000 i
+   lower separatrix: time 13.743, ends at the zero -0.00000000 -0.00000000 i, |zero - a| = 3.898e-57
+   upper separatrix: time 0.110, ends at the zero 48.94336968 +0.00000000 i, |zero - a| = 4.894e+01
+saddle 1 at 55.345759 +21.097055 i, box coordinate 1.4228 +0.0000 i
+   lower separatrix: time 20.349, ends at the zero -0.00000000 -0.00000000 i, |zero - a| = 3.924e-57, smallest distance to saddle 0: 1.45e-07
+   upper separatrix: time 0.129, ends at the zero 55.34575942 +21.17951785 i, |zero - a| = 5.926e+01
+saddle 2 at 55.345759 -21.097055 i, box coordinate 1.4228 -0.0000 i
+   lower separatrix: time 20.314, ends at the zero -0.00000000 -0.00000000 i, |zero - a| = 7.930e-57, smallest distance to saddle 0: 1.47e-07
+   upper separatrix: time 0.129, ends at the zero 55.34575942 -21.17951785 i, |zero - a| = 5.926e+01
+---- relative perturbation 1e-15
+     largest |H/F| on the crests: 8.92e-15
+saddle 0 at 48.867131 +0.000000 i, box coordinate 1.4252 +0.0000 i
+   lower separatrix: time 13.742, ends at the zero -0.00000000 -0.00000000 i, |zero - a| = 7.993e-48
+   upper separatrix: time 0.110, ends at the zero 48.94336968 +0.00000000 i, |zero - a| = 4.894e+01
+saddle 1 at 55.345759 +21.097055 i, box coordinate 1.4228 +0.0000 i
+   lower separatrix: time 6.641, ends at the zero 48.94336968 +0.00000000 i, |zero - a| = 4.894e+01, smallest distance to saddle 0: 1.68e-06
+   upper separatrix: time 0.129, ends at the zero 55.34575942 +21.17951785 i, |zero - a| = 5.926e+01
+saddle 2 at 55.345759 -21.097055 i, box coordinate 1.4228 -0.0000 i
+   lower separatrix: time 19.711, ends at the zero 2.60076534 -6.75212735 i, |zero - a| = 7.236e+00, smallest distance to saddle 0: 1.09e-06
+   upper separatrix: time 0.129, ends at the zero 55.34575942 -21.17951785 i, |zero - a| = 5.926e+01
+---- relative perturbation 1e-09
+     largest |H/F| on the crests: 8.92e-09
+saddle 0 at 48.867131 -0.000000 i, box coordinate 1.4252 -0.0000 i
+   lower separatrix: time 12.266, ends at the zero 5.94153387 -5.73034671 i, |zero - a| = 8.255e+00
+   upper separatrix: time 0.110, ends at the zero 48.94336968 -0.00000000 i, |zero - a| = 4.894e+01
+saddle 1 at 55.345759 +21.097055 i, box coordinate 1.4228 +0.0000 i
+   lower separatrix: time 6.563, ends at the zero 48.94336968 -0.00000000 i, |zero - a| = 4.894e+01, smallest distance to saddle 0: 1.57e-03
+   upper separatrix: time 0.129, ends at the zero 55.34575942 +21.17951785 i, |zero - a| = 5.926e+01
+saddle 2 at 55.345759 -21.097055 i, box coordinate 1.4228 -0.0000 i
+   lower separatrix: time 12.426, ends at the zero 28.08784335 -3.38066002 i, |zero - a| = 2.829e+01, smallest distance to saddle 0: 1.03e-03
+   upper separatrix: time 0.129, ends at the zero 55.34575942 -21.17951785 i, |zero - a| = 5.926e+01
+evaluations 1270353

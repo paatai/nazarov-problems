@@ -1,0 +1,50 @@
+T3. max of |K||Gamma_p K|/(|B||Gamma_p B|)
+   n=3 p=-0.97: max 0.999820, centred ellipsoid 1.000000000, shifted ball 0.913648
+   n=3 p=-0.60: max 0.999178, centred ellipsoid 1.000000000, shifted ball 0.900445
+   n=3 p=-0.25: max 0.999127, centred ellipsoid 1.000000000, shifted ball 0.888748
+   n=3 p= 0.00: max 0.999827, centred ellipsoid 1.000000000, shifted ball 0.880860
+   n=3 p= 0.40: max 0.998892, centred ellipsoid 1.000000000, shifted ball 0.869028
+   n=3 p= 1.00: max 0.999662, centred ellipsoid 1.000000000, shifted ball 0.853012
+   n=3 p= 1.60: max 0.995516, centred ellipsoid 1.000000000, shifted ball 0.838904
+   n=3 p= 1.97: max 0.998280, centred ellipsoid 1.000000000, shifted ball 0.831064
+   n=4 p=-0.97: max 0.998315, centred ellipsoid 1.000000000, shifted ball 0.878142
+   n=4 p=-0.60: max 0.999240, centred ellipsoid 1.000000000, shifted ball 0.866738
+   n=4 p=-0.25: max 0.999534, centred ellipsoid 1.000000000, shifted ball 0.856649
+   n=4 p= 0.00: max 0.998644, centred ellipsoid 1.000000000, shifted ball 0.849843
+   n=4 p= 0.40: max 0.998064, centred ellipsoid 1.000000000, shifted ball 0.839613
+   n=4 p= 1.00: max 0.998062, centred ellipsoid 1.000000000, shifted ball 0.825690
+   n=4 p= 1.60: max 0.998172, centred ellipsoid 1.000000000, shifted ball 0.813310
+   n=4 p= 1.97: max 0.998652, centred ellipsoid 1.000000000, shifted ball 0.806365
+   n=7 p=-0.97: max 0.996530, centred ellipsoid 1.000000000, shifted ball 0.793230
+   n=7 p=-0.60: max 0.997065, centred ellipsoid 1.000000000, shifted ball 0.785651
+   n=7 p=-0.25: max 0.996956, centred ellipsoid 1.000000000, shifted ball 0.778889
+   n=7 p= 0.00: max 0.997535, centred ellipsoid 1.000000000, shifted ball 0.774287
+   n=7 p= 0.40: max 0.991238, centred ellipsoid 1.000000000, shifted ball 0.767296
+   n=7 p= 1.00: max 0.998119, centred ellipsoid 1.000000000, shifted ball 0.757600
+   n=7 p= 1.60: max 0.998128, centred ellipsoid 1.000000000, shifted ball 0.748760
+   n=7 p= 1.97: max 0.998594, centred ellipsoid 1.000000000, shifted ball 0.743693
+C4a. n = 2, unions of unit squares
+   p=0.3 ratio to the disc: square 0.9685, domino 0.9685, L 0.8849, [formula (i) at one angle: 20.247144 = 20.247111], two far squares 0.3861, 5 squares 0.3073
+   p=0.7 ratio to the disc: square 0.9726, domino 0.9726, L 0.9015, [formula (i) at one angle: 5.363987 = 5.363982], two far squares 0.4923, 5 squares 0.3801
+   p=1.0 ratio to the disc: square 0.9767, domino 0.9767, L 0.9172, [formula (i) at one angle: 2.688771 = 2.688771], two far squares 0.6016, 5 squares 0.4664
+C4b. n = 2, mixtures of Gaussians
+   p=0.3: max of 15 mixtures 0.989963, chi_0 as a mixture 0.999993
+   p=0.7: max of 15 mixtures 0.964037, chi_0 as a mixture 0.999981
+   p=1.0: max of 15 mixtures 0.964834, chi_0 as a mixture 0.999969
+C5. quotient of the two sides with the stated constant
+   d=1 k=0.2: max of 15 complex mixtures 0.983711, shifted extremizer 1.000000
+   d=1 k=0.5: max of 15 complex mixtures 0.975936, shifted extremizer 0.999999
+   d=1 k=0.8: max of 15 complex mixtures 0.974780, shifted extremizer 0.999998
+   d=2 k=0.4: max of 15 complex mixtures 0.970026, shifted extremizer 0.999857
+   d=2 k=1.0: max of 15 complex mixtures 0.935725, shifted extremizer 0.999566
+   d=2 k=1.3: max of 15 complex mixtures 0.952603, shifted extremizer 0.999446
+T2. n = 2: -log(V_k(K)/V_k(B_K))/d(K)^2, d(K) minimized over centred ellipses of any area
+   k=0.3: max ratio 0.998716, min -log ratio/d^2 0.478; crosses of two long ellipses [0.9494 0.536  0.2291 0.1554] (limit 2^((2k-n)/k) = 0.0394); disc with a needle (ratio, d) [(0.98237, 0.0938), (0.95753, 0.0684), (0.96124, 0.0345)]
+   k=0.5: max ratio 0.999995, min -log ratio/d^2 0.263; crosses of two long ellipses [0.9639 0.6562 0.4075 0.3436] (limit 2^((2k-n)/k) = 0.2500); disc with a needle (ratio, d) [(0.98691, 0.0938), (0.96718, 0.0684), (0.96962, 0.0345)]
+   k=0.8: max ratio 0.999988, min -log ratio/d^2 0.118; crosses of two long ellipses [0.9859 0.8625 0.7607 0.7356] (limit 2^((2k-n)/k) = 0.7071); disc with a needle (ratio, d) [(0.99445, 0.0938), (0.9845, 0.0684), (0.98407, 0.0345)]
+T2n. zonal bodies: -log(V_k(K)/V_k(B_K))/d^2, d minimized over zonal centred ellipsoids (an upper bound for d(K), so the quotient is a lower bound)
+   n=3 k=1.0: max quotient 0.998558, min -log(quotient)/d^2 0.2273; ellipsoid 1.000000000; union of a long and a flat ellipsoid [0.8912, 0.6797, 0.5658], limit 2^((2k-n)/k) = 0.5000 (error for each ellipsoid alone <= 4e-09)
+   n=5 k=2.0: max quotient 0.999986, min -log(quotient)/d^2 0.1875; ellipsoid 1.000000000; union of a long and a flat ellipsoid [0.9108, 0.79, 0.7362], limit 2^((2k-n)/k) = 0.7071 (error for each ellipsoid alone <= 5e-08)
+   n=5 k=1.3: max quotient 0.999839, min -log(quotient)/d^2 0.3603; ellipsoid 1.000000000; union of a long and a flat ellipsoid [0.784, 0.4811, 0.3562], limit 2^((2k-n)/k) = 0.2781 (error for each ellipsoid alone <= 6e-08)
+   n=8 k=3.0: max quotient 1.000000, min -log(quotient)/d^2 0.2353; ellipsoid 1.000000000; union of a long and a flat ellipsoid [0.8735, 0.7276, 0.6649], limit 2^((2k-n)/k) = 0.6300 (error for each ellipsoid alone <= 7e-07)
+   n=8 k=3.7: max quotient 1.000000, min -log(quotient)/d^2 0.0797; ellipsoid 1.000000000; union of a long and a flat ellipsoid [0.964, 0.9226, 0.9037], limit 2^((2k-n)/k) = 0.8937 (error for each ellipsoid alone <= 5e-07)

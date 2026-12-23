@@ -1,3 +1,4 @@
+% Curated by Paata Ivanisvili
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage[T2A,T1]{fontenc}
@@ -10,6 +11,7 @@
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
+\newtheorem*{theorem*}{Theorem}
 \newcommand{\R}{\mathbb{R}}
 % the T2A font encoding (Cyrillic quotes) predefines \C
 \renewcommand{\C}{\mathbb{C}}
@@ -29,13 +31,15 @@
 \noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: zeros of exponential polynomials, Tur\'an-type lemmas).\\
 \textbf{Source:} (1) F.~L.~Nazarov, \emph{On the theorems of Tur\'an, Amrein--Berthier, and Zygmund}, Zap.\ Nauchn.\ Sem.\ POMI \textbf{201} (1992), 117--123 (Russian); English transl.\ J.\ Math.\ Sci.\ (N.Y.) \textbf{78} (1996), no.~2, 195--198, DOI 10.1007/BF02366034; no arXiv version \cite{N92}. Problem~1 (``\foreignlanguage{russian}{ПРОБЛЕМА}~1''), p.~120 of the Russian original, motivated at the end of p.~119.
 (2) F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717; no arXiv version \cite{N93}. Chapter~4, \S4.1, proof sketch of Proposition~4.1, paragraph just before Lemma~4.3 (quoted from the author's archived English draft, which has no page numbers).\\
-\textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result: every open disc of radius $0.26$
-contains at most $n-1$ zeros (the case $l=1$ with $\delta=0.26$; Hayman had $0.025$, and Voorhoeve $1/8$ for $n>4$); every disc of radius $r$
-contains at most $(1+\varepsilon)(n-1)+C(\varepsilon)r$ zeros, so the answer is positive for $l\ge\varepsilon n$ (this follows from an inequality of
-Tijdeman of 1971, which we had overlooked); a zero of order $n-1$ has no other zero
-within distance $n/40$ ($n\ge117$); near a tight cluster of $n-1$ zeros the bound holds with $\delta=0.1535$; Problem~1 itself remains
-open; paper final (passed two independent paper audits) --- see the section \emph{Our progress} below.
+\textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}): known were the case $l=1$ (Hayman 1973), the range $l\ge\varepsilon n$
+with $\delta$ depending on $\varepsilon$ (Tijdeman 1971), and frequencies on a curve of bounded length (Khovanskii and Yakovenko 1996).\\
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- solved: the answer is yes. There is an absolute constant $C$
+such that every nonzero sum $p(z)=\sum_{k=1}^nc_ke^{i\lambda_kz}$ with $\lambda_k\in\C$, $|\lambda_k|\le1$, has at most $(n-1)+Cr$ zeros in every
+disc of radius $r$, for all $n$ and all $r$. So Problem~1 holds for all $n,l\in\N$ with one absolute constant $\delta>0$, and so does the inequality
+$|z-z_j|\ge\gamma\frac{j-(n-1)}{n-1}$ of the paper of 1993. The theorem also answers a question of Khovanskii and Yakovenko (1996): the excess of the number of zeros
+over $n-1$ in a fixed bounded set is bounded independently of $n$. The proof is elementary and is given in full in the section \emph{Our progress}
+below. New as far as we can tell. Earlier results of this project, with explicit constants (for example, at most $n-1$ zeros in every
+open disc of radius $0.26$), are listed at the end of that section.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -73,64 +77,137 @@ Is there an absolute constant $\delta>0$ such that $N_p(D)\le l+n-2$ for all $n,
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
-\item \textbf{In the sources.} Tur\'an's lemma with Jensen's inequality gives at most $A(l+n-1)$ zeros in every disc of radius $l$ \cite[p.~120]{N92}; \cite[Lemma~4.2]{N93} gives $4(n-1)+7\lambda r$ for discs of radius $r$. The motivating inequality $(*)$ was later proved in \cite{N93} (Theorem~I, Proposition~4.1) by another route (Lemma~4.3, a lower bound for a product over the zeros with indices $n,\dots,11(n-1)$), so the problem survives as an independent question about zeros.
-\item \textbf{The case $l=1$ was settled before the question was asked.} Hayman \cite[Theorem~7]{Hay}: an exponential polynomial of order $n$ whose frequencies satisfy $\max|\omega_\nu|=\Delta$ ``has at most $n-1$ zeros in $|z-z_0|<\Delta^{-1}\max\{0.025,\,0.15n^{-1/2}\}$''. Hence $\delta=0.025$ works for $l=1$. Van der Poorten's survey \cite[p.~29]{vdP} reports that Voorhoeve showed, using an idea of Hayman, that for $n>4$ there are at most $n-1$ zeros in discs of radius $1/(8\Delta)$, i.e.\ $\delta=1/8$ for $l=1$ and $n>4$ (we read this from a poor scan and could not see Voorhoeve's original).
-\item \textbf{Large $l$.} Tijdeman \cite[Theorem~1, (2.2)]{Tij}: for all real $s>1$ and $t>0$, every disc of radius $R$ contains at most $\frac1{\log s}\bigl\{(n-1)\log\frac{st+s+t}{t}+(st+s+2t)R\Delta+\frac1s\bigr\}$ zeros, $\Delta=\max|\lambda_k|$ (restated by Waldschmidt \cite{Wal}). The case quoted by Hayman \cite{Hay} is $3(n-1)+4R\Delta$. Taking $s=t$ large gives, for every $\varepsilon>0$, at most $(1+\varepsilon)(n-1)+C(\varepsilon)R\Delta$ zeros, so the problem has a positive answer for $l\ge\varepsilon n$, with $\delta(\varepsilon)>0$ in place of $\delta$ (observed in the literature re-check of December 2026; the openness check of 6 December had only derived $l\ge Cn$ from the quoted case).
-\item \textbf{Spectra of bounded path length.} Khovanskii--Yakovenko \cite[Theorem~2]{KY}: in a bounded convex domain $U$, a quasipolynomial of degree $d$ with spectrum $\Lambda$ has at most $d-1+\frac1\pi\ell(\Lambda)\operatorname{diam}U$ isolated zeros, where $\ell(\Lambda)$ is the length of the shortest polygonal line through $\Lambda$, and this is $<d-1+2(\sqrt{\#\Lambda}+1)\operatorname{diam}\Lambda\cdot\operatorname{diam}U$. For a disc of radius $r$ this gives $N_p\le(n-1)+\frac{2r}{\pi}\ell(\Lambda)$, and $\frac{2r}\pi\ell(\Lambda)<8(\sqrt n+1)r$ when $|\lambda_k|\le1$. Consequences (openness-check remarks): the problem has a positive answer with an absolute $\delta$ whenever $\ell(\Lambda)=O(1)$ (for instance real frequencies, or frequencies on a curve of bounded length); in general it holds with $\delta\asymp n^{-1/2}$ in place of an absolute constant. The method goes back to Voorhoeve's index \cite{Voo}.
-\item \textbf{Best known bounds now and what remains open.} For every $\varepsilon>0$ a disc of radius $r$ contains at most $\min\{(1+\varepsilon)(n-1)+C(\varepsilon)r,\;(n-1)+\frac{2r}\pi\ell(\Lambda)\}$ zeros of $p\in\mathcal E_n$, and at most $n-1$ if $r\le0.025$ (or $r<1/8$ and $n>4$, as reported in \cite{vdP}). Open: the range $2\le l<\varepsilon n$ when the frequencies are spread over the unit disc ($\ell(\Lambda)\gg1$). The coefficient $1$ in front of $n-1$ must survive with a constant in front of $r$ independent of $n$; Tijdeman's bound gives $1+\varepsilon$ with $C(\varepsilon)\to\infty$, the Khovanskii--Yakovenko bound loses a factor $\asymp\sqrt n$ in front of $r$.
-\item \textbf{Most recent confirmation of openness.} No paper restating the problem was found (openness check of 6 December 2026). The Khovanskii--Yakovenko bound (1996) is the latest general zero count found, and none of its 36 citing works listed by OpenAlex addresses the question.
+\item \textbf{In the sources.} Tur\'an's lemma with Jensen's inequality gives at most $A(l+n-1)$ zeros in every disc of radius $l$ \cite[p.~120]{N92}; \cite[Lemma~4.2]{N93} gives $4(n-1)+7\lambda r$ for discs of radius $r$. The motivating inequality $(*)$ was later proved in \cite{N93} (Theorem~I, Proposition~4.1) by another route (Lemma~4.3, a lower bound for a product over the zeros with indices $n,\dots,11(n-1)$), so the problem remained as an independent question about zeros.
+\item \textbf{The case $l=1$ was settled before the question was asked.} Hayman \cite[Theorem~7]{Hay}: an exponential polynomial of order $n$ whose frequencies satisfy $\max|\omega_\nu|=\Delta$ ``has at most $n-1$ zeros in $|z-z_0|<\Delta^{-1}\max\{0.025,\,0.15n^{-1/2}\}$''. Hence $\delta=0.025$ works for $l=1$. Van der Poorten's survey \cite[p.~28]{vdP} reports that Voorhoeve showed, using an idea of Hayman, that for $n\ge4$ there are at most $n-1$ zeros in discs of radius at most $1/(8\Delta)$, i.e.\ $\delta=1/8$ for $l=1$ and $n\ge4$ (we could not see Voorhoeve's original).
+\item \textbf{Large $l$.} Tijdeman \cite[Theorem~1, (2.2)]{Tij}: for all real $s>1$ and $t>0$, every disc of radius $R$ contains at most $\frac1{\log s}\bigl\{(n-1)\log\frac{st+s+t}{t}+(st+s+2t)R\Delta+\frac1s\bigr\}$ zeros, $\Delta=\max|\lambda_k|$ (restated by Waldschmidt \cite{Wal}). The case quoted by Hayman \cite{Hay} is $3(n-1)+4R\Delta$. Taking $s=t$ large gives, for every $\varepsilon>0$, at most $(1+\varepsilon)(n-1)+C(\varepsilon)R\Delta$ zeros, so the problem has a positive answer for $l\ge\varepsilon n$, with $\delta(\varepsilon)>0$ in place of $\delta$. Waldschmidt obtained $2(n-1)+5R\Delta$ (quoted in \cite[p.~28]{vdP}), and Voorhoeve \cite{Voo} obtained $2(n-1)+\frac4\pi R\Delta$ by a different argument, an analogue of Rolle's theorem; in all these bounds the coefficient of $n-1$ is larger than $1$.
+\item \textbf{Spectra of bounded path length.} Khovanskii--Yakovenko \cite[Theorem~2]{KY}: in a bounded convex domain $U$, a quasipolynomial of degree $d$ with spectrum $\Lambda$ has at most $d-1+\frac1\pi\ell(\Lambda)\operatorname{diam}U$ isolated zeros, where $\ell(\Lambda)$ is the length of the shortest polygonal line through $\Lambda$, and this is at most $d-1+\frac2\pi(\sqrt{\#\Lambda}+1)\operatorname{diam}\Lambda\cdot\operatorname{diam}U$. For a disc of radius $r$ this gives $N_p\le(n-1)+\frac{2r}{\pi}\ell(\Lambda)$, and $\frac{2r}\pi\ell(\Lambda)\le\frac8\pi(\sqrt n+1)r$ when $|\lambda_k|\le1$. Consequently the problem has a positive answer with an absolute $\delta$ whenever $\ell(\Lambda)=O(1)$ (for instance real frequencies, or frequencies on a curve of bounded length); in general it holds with $\delta\asymp n^{-1/2}$ in place of an absolute constant. The method goes back to Voorhoeve \cite{Voo}. The authors call the excess over $d-1$ the Chebyshev excess and write \cite[\S3.4]{KY}: ``It is not clear for the moment whether the Chebyshev excess indeed increases to infinity as $\#\Lambda\to\infty$.'' The theorem in the section \emph{Our progress} shows that it does not, for bounded sets of frequencies and of points.
+\item \textbf{A stronger hypothesis on matrix integrals.} Consider the following statement (H), called the stable non-vanishing hypothesis by Novak \cite{Nov}: there is $\varepsilon>0$ such that for all $n$ the integral $\int_{U(n)}\exp(zn\operatorname{Tr}AUBU^{-1})\,dU$ does not vanish if $|z|\le\varepsilon$ and $A,B$ are complex diagonal $n\times n$ matrices with entries of modulus at most $1$. By the criterion (v) at the end of the section \emph{Our progress}, (H) says that no $p\in\mathcal E_n$ has $n$ zeros in a closed disc of radius $\varepsilon n$. It would also imply a positive answer to Problem~1, for every $\delta<\varepsilon/(2+4\varepsilon)$, because
+\[
+N_p(D(z_0,r))\le(n-1)+\Bigl(4+\frac2\varepsilon\Bigr)r\qquad\text{for all }r>0 :
+\]
+for $r\le\varepsilon n$ there are at most $n-1$ zeros, and for $r>\varepsilon n$ this follows from Tijdeman's bound $3(n-1)+4r$. Novak's preprint \cite[Theorem~1.2]{Nov} states (H) as a theorem. Its proof is reduced there to estimates for the Taylor coefficients in $z$ of order $d\le tn^2$. They are proved for $d\le n$ (Theorem~4.9); for $n<d\le tn^2$ the text (\S4.7) describes a mechanism and carries it out only for $d=n+1$ without external fields ($m=0$ there). We could not complete this step, and we know of no published version. So (H) is not counted as proved. The solution of Problem~1 below does not use (H) and does not imply it.
+\item \textbf{Two clusters of frequencies.} Claeys and Wielonsky \cite[Theorem~1.1]{CW}, on rational interpolants of $e^z$: let $c>0$ and $0<\alpha\le1$; if polynomials $P,Q$ of degree at most $m$, not both zero, are such that $P(z)e^{-z/2}+Q(z)e^{z/2}$ vanishes at $2m+1$ points of modulus at most $cm^{1-\alpha}$, then for $m\ge m_0(c,\alpha)$ this function is a zero-free factor times $\prod_j(z-z_j)$ on every fixed compact set. After a translation this shows that such a sum, whose order is $n=2m+2$, has at most $n-1$ zeros in every disc of radius $cm^{1-\alpha}$, for large $m$. The authors conjecture their theorem for points of modulus at most $cm$ with a small constant $c$ (after their Remark~1.3); this would be the case of two multiple frequencies in (H).
+\item \textbf{Summary of what was known.} For every $\varepsilon>0$ a disc of radius $r$ contains at most $\min\{(1+\varepsilon)(n-1)+C(\varepsilon)r,\;(n-1)+\frac{2r}\pi\ell(\Lambda)\}$ zeros of $p\in\mathcal E_n$, and at most $n-1$ if $r\le0.025$ (or $r\le1/8$ and $n\ge4$, as reported in \cite{vdP}). Open was the range $2\le l<\varepsilon n$ when the frequencies are spread over the unit disc ($\ell(\Lambda)\gg1$): Tijdeman's bound gives the coefficient $1+\varepsilon$ with $C(\varepsilon)\to\infty$ as $\varepsilon\to0$, and the Khovanskii--Yakovenko bound loses a factor of order $\sqrt n$ in front of $r$.
+\item \textbf{Searches.} No paper on Problem~1, and no bound $(n-1)+O(r)$ for general complex frequencies, was found (searches of 6 and 22 December 2026 in arXiv, zbMATH and other databases, including the works that cite \cite{Tij,Hay,Voo,KY} and \cite{N92}). We could not see Voorhoeve's thesis (\emph{Zeros of exponential polynomials}, Leiden 1977); the survey \cite{vdP} and the later paper \cite{KY} report only the bound with $2(n-1)$ from his work on discs of arbitrary radius.
 \end{itemize}
 
 \section{Our progress}
-verified (passed hostile audit and blind reconstruction) --- partial result.
+verified (passed hostile audit and blind reconstruction) --- solved: the answer is yes.
 
-\begin{quote}
-\textbf{Partial result; Problem~1 remains open.} For a multiset $x=(x_1,\dots,x_m)$ of points of $\C$ let $\bar x$ be its centroid and
-$s(x)=\bigl(\frac1m\sum_j|x_j-\bar x|^2\bigr)^{1/2}$ its root-mean-square spread; $p$ \emph{vanishes on} $x$ if every point $y$ is a zero of
-$p$ of order at least $\#\{j:x_j=y\}$. Let $n\ge2$ and $p\in\mathcal E_n$.
+\begin{theorem*}
+There is an absolute constant $C$ with the following property. Let $n\ge1$, let $\mu_1,\dots,\mu_n\in\C$ lie in a closed disc of radius $\Delta\ge0$, and let
+$p(z)=\sum_{k=1}^nc_ke^{\mu_kz}\not\equiv0$. Then every closed disc of radius $r>0$ contains at most
+\[
+(n-1)+C\Delta r
+\]
+zeros of $p$, counted with multiplicity. The same holds for every nonzero solution of $Q(\frac d{dz})p=0$, where $Q$ is a polynomial of degree $n$ all of whose
+roots lie in a closed disc of radius $\Delta$. The value $C=3500$ is admissible.
+\end{theorem*}
+
+\noindent\emph{Consequences.}
 \begin{itemize}
-\item[(i)] \emph{The case $l=1$} (Theorem~A of the paper; Theorem~5.3 and Corollary~5.4). If $p$ vanishes on a multiset $x$ of $n$ points,
-then $s(x)>0.26$. In particular every open disc of radius $0.26$ contains at most $n-1$ zeros of $p$: the case $l=1$ of the problem holds with
-$\delta=0.26$, compared with $0.025$ from \cite[Theorem~7]{Hay} and $1/8$ for $n>4$, attributed to Voorhoeve in \cite[p.~29]{vdP}. A refinement of the argument (Theorem~5.8; not in the target's verified
-list, re-derived independently in a paper audit) gives $0.3358$ in place of $0.26$.
-\item[(ii)] \emph{Large $l$} (Theorem~D; Theorem~3.3 and Corollary~3.4). For every $\varepsilon>0$ there is $C(\varepsilon)$ such that
-$N_p(D(z_0,r))\le(1+\varepsilon)(n-1)+C(\varepsilon)r$ for all $n$, $p\in\mathcal E_n$, $z_0\in\C$ and $r>0$. Hence the problem has a positive
-answer for all $l\ge\varepsilon n$, with a constant $\delta(\varepsilon)>0$ in place of $\delta$. This is not new: it follows from Tijdeman's
-inequality \cite[Theorem~1, (2.2)]{Tij} with $s=t$ large, which we had overlooked. Our proof re-optimizes the intermediate inequality in
-Nazarov's proof of \cite[Lemma~4.2]{N93}.
-\item[(iii)] \emph{A zero of order $n-1$} (Theorem~B; Theorems~6.1, 6.3 and Remark~6.2). If $p$ has a zero of order at least $n-1$ at $a$,
-then the order is exactly $n-1$, $N_p(D(a,R))\le(n-1)+eR$ for every $R>0$, $p$ has no zero other than $a$ in $D(a,0.29\sqrt n)$, and, if
-$n\ge117$, none in $D(a,n/40)$. For even $n$ the radius in the last statement cannot exceed $n/2+O(n^{1/3})$, so its order $n$ is sharp.
-For $2\le n\le63$ the radius $0.29\sqrt n$ rests on Remark~6.2(1), which was re-derived independently in a paper audit.
-\item[(iv)] \emph{A tight cluster} (Theorem~C; Theorem~7.1 and Corollary~7.2). If $p$ vanishes on a multiset $a$ of $n-1$ points with
-centroid $\bar a$ and $s(a)\le0.1$, then $N_p(D(\bar a,R))\le(n-1)+eR+0.28$ for every $R>0$. Consequently $N_p(D(z_0,r))\le(n-1)+r/\delta$
-with $\delta=0.1535$ for all discs with $|z_0-\bar a|\le r$.
-\item[(v)] \emph{Two terms and the size of $\delta$} (Proposition~2.3 and Example~2.5; known and elementary). For $n=2$ every disc of radius
-$r$ contains at most $\lceil2r/\pi\rceil$ zeros, with equality for $\sin z$, so the problem has a positive answer for $n=2$ if and only if
-$\delta\le\pi/2$. For every $n\ge2$ the sum $e^{-iz}(e^{2iz/(n-1)}-1)^{n-1}$ shows that $\delta\le\pi/2$ is necessary.
-\item[(vi)] \emph{A criterion for common zeros} (Theorem~E; Theorem~4.3). Let $\lambda_1,\dots,\lambda_n\in\C$ be distinct,
-$\Lambda=\mathrm{diag}(\lambda_1,\dots,\lambda_n)$, let $U$ be a Haar-distributed random unitary $n\times n$ matrix and $d_j=(U\Lambda U^*)_{jj}$.
-Some nonzero sum $\sum_kc_ke^{i\lambda_kz}$ vanishes on a multiset $(x_1,\dots,x_n)$ if and only if $\E\exp\bigl(i\sum_jx_jd_j\bigr)=0$.
-This is a direct consequence of the Harish-Chandra--Itzykson--Zuber formula and is new only as a stated tool.
+\item[(1)] \emph{Problem~1.} Let $0<\delta<1/C$. A disc of radius $\delta l$, open or closed, contains at most $(n-1)+C\delta l<(n-1)+l$ zeros of $p\in\mathcal E_n$. So the
+answer to Problem~1 is positive, for all $n,l\in\N=\{1,2,\dots\}$.
+\item[(2)] \emph{The question of \cite[\S4.1]{N93}.} Let $n\ge2$ and $|\tilde\lambda_k|\le n-1$. The closed disc of radius $|z-z_j|$ about $z$ contains at least $j$ zeros of $\tilde p$
+(if $z=z_j$, then $j\le n-1$, because a zero has order at most $n-1$). Hence
+$|z-z_j|\ge\gamma\,(j-(n-1))/(n-1)$ with $\gamma=1/C$, for all $z\in\C$ and for all zeros of $\tilde p$, not only for those of the polynomial factor.
+\item[(3)] \emph{The Chebyshev excess \cite[\S3.4]{KY}.} If the frequencies lie in a set of diameter $d'$, then a set of diameter $d$ contains at most
+$(n-1)+Cdd'$ zeros. So for bounded sets the excess over $n-1$ is bounded independently of the number of frequencies.
 \end{itemize}
 
-\noindent\emph{Open:} Problem~1 itself. After (i) and (ii) the open range is $2\le l<\varepsilon n$. Already a bound, uniform in $n$, $p$ and
-$z_0$, for the excess $N_p(D(z_0,1))-(n-1)$ in discs of radius $1$ is unknown; this is the case of discs in the question of Khovanskii and
-Yakovenko on the Chebyshev excess \cite[\S3.4]{KY} (Section~8 of the paper).
+\noindent\emph{Proof of the theorem.} If $\Delta=0$, then $p$ is an exponential times a polynomial of degree at most $n-1$. Let $\Delta>0$; by scaling we may assume $\Delta=1$.
+Suppose that $p$ has $N=n+q$ zeros $z_1,\dots,z_N$, $q\ge0$, in a closed disc of radius $r$. We replace $p(z)$ by $e^{-\bar\mu z}p(z+\bar z)$, where $\bar\mu$ and $\bar z$
+are the arithmetic means of the $\mu_k$ and of the $z_j$. So we may assume
+\begin{equation}\label{eq:norm}
+\sum_k\mu_k=0,\quad|\mu_k|\le2,\qquad\sum_jz_j=0,\quad|z_j|\le2r .
+\end{equation}
+Put $Q(x)=\prod_{k=1}^n(x-\mu_k)=\sum_{j=0}^n\kappa_jx^j$, $B(z)=\prod_{j=1}^N(z-z_j)$ and $p=Bh$; the function $h$ is entire.
+
+\emph{Step 1 (an identity).} Let $\Sigma$ be the simplex $\{t_0,\dots,t_N\ge0,\ t_0+\dots+t_N=1\}$ with the measure $dt=dt_1\cdots dt_N$, whose mass is $1/N!$. Since $p$ vanishes
+at the points $z_j$, Newton's interpolation formula and the Hermite--Genocchi formula give
+\[
+h(w)=p[z_1,\dots,z_N,w]=\int_\Sigma p^{(N)}\Bigl(t_0w+\sum_{j\ge1}t_jz_j\Bigr)dt .
+\]
+If $p$ is replaced by $e^{xz}$, the right side becomes $G_w(x)=x^N\int_\Sigma e^{x(t_0w+\sum t_jz_j)}dt$. Let $F_w(x)=\sum_{k=0}^{n-1}F_k(w)x^k$ be the
+polynomial of degree less than $n$ for which $(G_w-F_w)/Q$ is entire. Since $p$ is a linear combination of the functions $e^{\mu_kz}$ (of $z^ie^{\mu z}=\partial_x^ie^{xz}|_{x=\mu}$ if
+$\mu$ is a multiple root), we may replace $G_w$ by $F_w$, and since $x^k=\partial_z^ke^{xz}|_{z=0}$, we obtain
+\begin{equation}\label{eq:id}
+h(w)=\sum_{k=0}^{n-1}F_k(w)\,p^{(k)}(0),\qquad w\in\C .
+\end{equation}
+
+\emph{Step 2 (a contraction).} Let $M>\max_k|\mu_k|$ and $\rho>0$. Let $Q^+$ and $Q^-$ be the maximum and the minimum of $|Q|$ on the circle $|\zeta|=M$, let $B^+$ be the maximum
+of $|B|$ on $|z|=\rho$, and let $\Phi$ be the maximum of $N!\int_\Sigma\exp(\operatorname{Re}\zeta(t_0w+\sum t_jz_j))\,dt$ over $|\zeta|=M$, $|w|=\rho$. From
+\[
+F_k(w)=\frac1{2\pi i}\oint_{|\zeta|=M}\frac{G_w(\zeta)}{Q(\zeta)}\sum_{j=k+1}^n\kappa_j\zeta^{j-1-k}\,d\zeta
+\]
+the bound $|G_w(\zeta)|\le M^N\Phi/N!$ for $|\zeta|=M$, $|w|=\rho$, and Cauchy's estimates $|\kappa_j|\le Q^+M^{-j}$ and $|p^{(k)}(0)|\le k!\,\rho^{-k}B^+\max_{|z|=\rho}|h|$ we get from \eqref{eq:id} the inequality
+$\max_{|w|=\rho}|h|\le S\max_{|z|=\rho}|h|$ with
+\begin{equation}\label{eq:S}
+S=\frac{Q^+}{Q^-}\cdot\frac{B^+}{\rho^N}\cdot\Phi\cdot\sum_{k=0}^{n-1}(n-k)(M\rho)^{N-k}\,\frac{k!}{N!}\,.
+\end{equation}
+Since $h\not\equiv0$, it follows that $S\ge1$.
+
+\emph{Step 3 (the four factors).} Let $M\ge2\max_k|\mu_k|$ and $\rho\ge2\max_j|z_j|$. We use $|\log(1-u)+u|\le|u|^2$ for $|u|\le\frac12$. By \eqref{eq:norm} the linear
+terms cancel, so
+\[
+\frac{Q^+}{Q^-}\le\exp\Bigl(\frac2{M^2}\sum_k|\mu_k|^2\Bigr)\le e^{8n/M^2},\qquad \frac{B^+}{\rho^N}\le\exp\Bigl(\frac1{\rho^2}\sum_j|z_j|^2\Bigr)\le e^{4Nr^2/\rho^2} .
+\]
+For real $b_j<N+1$ we have $N!\int_\Sigma e^{\sum t_jb_j}dt\le\prod_{j=0}^N(1-\frac{b_j}{N+1})^{-1}$: if $t$ is uniformly distributed on $\Sigma$ and $T$ is an independent variable with density $s^Ne^{-s}/N!$, then the
+$Tt_j$ are independent exponential variables, the mean of $T$ is $N+1$, and Jensen's inequality for the average over $T$ applies. With $b_0=\operatorname{Re}\zeta w$ and $b_j=\operatorname{Re}\zeta z_j$, where $\sum_{j\ge1}b_j=0$, we get, if
+all $|b_j|\le\frac12(N+1)$,
+\[
+\log\Phi\le\frac{M\rho}{N+1}+\frac{(M\rho)^2}{(N+1)^2}+\frac{4M^2r^2N}{(N+1)^2} .
+\]
+Finally, if $M\rho=\beta n$ with $0<\beta\le\frac1{2e}$, then the sum in \eqref{eq:S} is at most $4e\beta^{q+1}$. Indeed, let $k=n-1-j$. Since $N!\ge(n-1)!\,n^{q+1}$ and $\frac{(n-1)!}{(n-1-j)!}\ge(\frac{n-1}e)^j$,
+the term with this $k$ is at most $e\beta^{q+1}(j+1)(e\beta)^j$.
+
+\emph{Step 4 ($r\le n/960$).} Let $\beta=\frac1{60}$, $M^2=\beta n/r$ and $\rho^2=\beta nr$. Then $M\rho=\beta n$, $M\ge4$ and $\rho\ge4r$. The four factors in \eqref{eq:S} are at most
+$e^{480r}$, $e^{240r+q/4}$, $e^{0.02+r}$ and $0.182\cdot60^{-q}$, so $S\le0.19\,e^{721r-3.8q}$. This is less than $1$ if $q\ge190r$, and also if $q=0$ and $r\le\frac1{450}$. By Step~2 the
+disc contains at most $n-1+\lceil190r\rceil$ zeros, and at most $n-1$ zeros if $r\le\frac1{450}$; in both cases at most $(n-1)+640r$.
+
+\emph{Step 5 ($r>n/960$).} Suppose that $N>\max\{2n,64e^4r\}$. Let $M=4$ and $\rho=8r$. The first three factors in \eqref{eq:S} are at most $e^{n/2}$, $e^{N/16}$ and $e^{3/4+r}$. In the sum let $m=N-k$;
+then $m>N/2\ge32r$ and $k!/N!\le1/m!$, so $(32r)^mk!/N!\le(32er/m)^m\le(64er/N)^{N/2}\le e^{-3N/2}$, and the sum is at most $n^2e^{-3N/2}\le e^{n-3N/2}\le e^{-N}$. Since $r\le N/3000$, we get
+$\log S\le(\frac14+\frac1{16}+\frac1{3000}-1)N+\frac34<0$, a contradiction. So there are at most $\max\{2n,64e^4r\}\le(n-1)+3500r$ zeros. \hfill$\square$
+
+\smallskip\noindent\emph{Why two circles.} The estimates in Step~3 lose the factors $e^{O(n/M^2)}$ and $e^{O(Nr^2/\rho^2)}$, and the factorials help only if $M\rho$ is a small multiple of $n$. With $M\rho=\beta n$ the choice of Step~4 makes
+both losses $e^{O(r)}$, uniformly in $n$, and $O(r)$ additional zeros pay for them. If only one circle is used, for the zeros, as in the applications of Tur\'an's lemma and Jensen's formula, the loss is $e^{cn}$.
+
+\smallskip\noindent\emph{Sharpness.} The coefficient of $n-1$ cannot be smaller than $1$, because $(e^{iz/(n-1)}-1)^{n-1}$ has a zero of order $n-1$. The constant $C$ must be at least $1$, so $\delta\le1$ is necessary in Problem~1: if the
+frequencies are the $n$-th roots of unity, then, as $r\to\infty$, the disc $|z|\le r$ contains $\frac n\pi\sin\frac\pi n\cdot r+O(1)$ zeros (they are close to the $n$ rays on which two neighbouring exponentials have equal modulus, with the spacing $\pi/\sin\frac\pi n$), and
+$\frac n\pi\sin\frac\pi n\to1$ as $n\to\infty$.
+
+\smallskip\noindent\emph{Credits and novelty.} The question is Nazarov's. Newton interpolation, the Hermite--Genocchi formula and the reduction modulo the characteristic polynomial are classical tools. The theorem and its consequences are new as far as we can tell.
+
+\smallskip\noindent\emph{What remains open.} Problem~1 is solved completely. Open are the best value of $\delta$ and the stronger hypothesis (H): are there at most $n-1$ zeros in every disc of radius $\varepsilon n$, with an absolute $\varepsilon>0$? For discs of radius $\varepsilon n$ the theorem gives at most $(n-1)+C\varepsilon n$ zeros.
+
+\begin{quote}
+\textbf{Earlier results of this project} (verified in the same way; proofs in the paper named below). They were obtained before the theorem and are of interest because of their constants or because of (H). For a multiset
+$x=(x_1,\dots,x_m)$ of points of $\C$ let $\bar x$ be its centroid and $s(x)=\bigl(\frac1m\sum_j|x_j-\bar x|^2\bigr)^{1/2}$; $p$ \emph{vanishes on} $x$ if every point $y$ is a zero of
+$p$ of order at least $\#\{j:x_j=y\}$. Let $n\ge2$ and $p\in\mathcal E_n$.
+\begin{itemize}
+\item[(i)] \emph{The case $l=1$} (Theorem~A of the paper). If $p$ vanishes on a multiset $x$ of $n$ points, then $s(x)>0.26$. In particular every open disc of radius $0.26$ contains at most $n-1$ zeros of $p$, so $\delta=0.26$ is
+admissible for $l=1$, compared with $0.025$ from \cite[Theorem~7]{Hay} and $1/8$ for $n\ge4$, attributed to Voorhoeve in \cite[p.~28]{vdP}. A refinement (Theorem~5.8 of the paper; checked once, independently, in an audit of the paper) gives $0.3358$ in place of $0.26$.
+\item[(ii)] \emph{A zero of order $n-1$} (Theorem~B). If $p$ has a zero of order at least $n-1$ at $a$, then the order is exactly $n-1$, $N_p(D(a,R))\le(n-1)+eR$ for every $R>0$, $p$ has no zero other than $a$ in $D(a,0.29\sqrt n)$, and, if
+$n\ge117$, none in $D(a,n/40)$. For even $n$ the radius in the last statement cannot exceed $n/2+O(n^{1/3})$, so its order $n$ is sharp. For $2\le n\le63$ the radius $0.29\sqrt n$ rests on Remark~6.2(1) of the paper, which was checked once, independently, in an audit of the paper.
+\item[(iii)] \emph{A tight cluster} (Theorem~C). If $p$ vanishes on a multiset $a$ of $n-1$ points with centroid $\bar a$ and $s(a)\le0.1$, then $N_p(D(\bar a,R))\le(n-1)+eR+0.28$ for every $R>0$. Consequently $N_p(D(z_0,r))\le(n-1)+r/\delta$
+with $\delta=0.1535$ for all discs with $|z_0-\bar a|\le r$.
+\item[(iv)] \emph{Two terms} (Proposition~2.3; known and elementary). For $n=2$ every disc of radius $r$ contains at most $\lceil2r/\pi\rceil$ zeros, with equality for $\sin z$; so for $n=2$ the best value is $\delta=\pi/2$.
+\item[(v)] \emph{A criterion for common zeros} (Theorem~E). Let $\lambda_1,\dots,\lambda_n\in\C$ be distinct, $\Lambda=\mathrm{diag}(\lambda_1,\dots,\lambda_n)$, let $U$ be a Haar-distributed random unitary $n\times n$ matrix and $d_j=(U\Lambda U^*)_{jj}$.
+Some nonzero sum $\sum_kc_ke^{i\lambda_kz}$ vanishes on a multiset $(x_1,\dots,x_n)$ if and only if $\E\exp\bigl(i\sum_jx_jd_j\bigr)=0$. This is a direct consequence of the Harish-Chandra--Itzykson--Zuber formula and is new only as a stated tool. Together with
+concentration of measure on the unitary group it gives (i) and (iii).
+\end{itemize}
 \end{quote}
-Mechanism: by (vi), $n$ given points are common zeros of an exponential sum with the given frequencies if and only if an average over the
-unitary group vanishes. After centring, the exponent $\sum_jx_jd_j$ is a smooth function on the unitary group whose size and Lipschitz
-constant are controlled by the spread of the points, so concentration of measure on the unitary group keeps the average away from $0$ when
-the points are concentrated; this gives (i) and (iv). In (iii), $p(a+u)=Cu^{n-1}\varphi(u)$ with $\varphi(u)=\E e^{iu\langle t,\lambda\rangle}$
-and $t$ uniformly distributed on the standard simplex (Hermite--Genocchi formula); Jensen's formula, a contour-integral estimate and, for
-the radius $n/40$, a saddle-point estimate control the zeros of $\varphi$. Item (ii) optimizes the ratio of the two radii in the argument of
-\cite[Lemma~4.2]{N93}, which combines Tur\'an's lemma on segments with a Blaschke-product estimate.
 
 The proofs in this section were generated using Grok Bot using Grok Build.
+All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
 
-Audit record: \texttt{targets/exp-sum-zeros/AUDIT.md}.\\
-Paper: Curated by Paata Ivanisvili, \emph{Zeros of exponential sums in discs: partial results on a problem of Nazarov}
-(\texttt{paper/exp-sum-zeros/main.pdf}, 15~pp.; paper final, passed two independent paper audits).
+Audit records:\\
+\texttt{targets/exponential-sum-zeros-2/AUDIT.md} (the theorem),\\
+\texttt{targets/exp-sum-zeros/AUDIT.md} (the earlier results).\\
+Papers: (1) Curated by Paata Ivanisvili, \emph{The number of zeros of an exponential polynomial in a disc}
+(\texttt{paper/exponential-polynomial-zeros/main.pdf}, 9~pp.; paper final, passed two independent paper audits): the theorem, its consequences, the case of real frequencies, and examples with $n$ zeros in discs of radius less than $\frac\pi2(n-1)$.
+(2) Curated by Paata Ivanisvili, \emph{Zeros of exponential sums in discs: partial results on a problem of Nazarov}
+(\texttt{paper/exp-sum-zeros/main.pdf}, 15~pp.; paper final, passed two independent paper audits; with a note of 22 December 2026 on the theorem): the earlier results.
 
 \begin{thebibliography}{99}
 \bibitem{N92} F.~L.~Nazarov, \emph{On the theorems of Tur\'an, Amrein--Berthier, and Zygmund}, Zap.\ Nauchn.\ Sem.\ POMI \textbf{201} (1992), 117--123 (Russian); English transl.\ J.\ Math.\ Sci.\ (N.Y.) \textbf{78} (1996), no.~2, 195--198, DOI 10.1007/BF02366034.
@@ -140,6 +217,8 @@ Paper: Curated by Paata Ivanisvili, \emph{Zeros of exponential sums in discs: pa
 \bibitem{KY} A.~Khovanskii, S.~Yakovenko, \emph{Generalized Rolle theorem in $\mathbb R^n$ and $\mathbb C$}, J.\ Dynam.\ Control Systems \textbf{2} (1996), no.~1, 103--123, DOI 10.1007/BF02259625.
 \bibitem{Wal} M.~Waldschmidt, \emph{R\'epartition des valeurs d'une somme de fonctions exponentielles}, S\'eminaire de Th\'eorie des Nombres de Bordeaux 1970--1971, expos\'e no.~4 (Numdam STNB\_1971\_\_\_\_A4\_0).
 \bibitem{vdP} A.~J.~van der Poorten, \emph{On the number of zeros of functions}, Enseign.\ Math.\ (2) \textbf{23} (1977), article starting on p.~19, DOI 10.5169/seals-48918.
+\bibitem{Nov} J.~Novak, \emph{Topological expansion of oscillatory BGW and HCIZ integrals at strong coupling}, arXiv:2203.10746v1 (2022).
+\bibitem{CW} T.~Claeys, F.~Wielonsky, \emph{On sequences of rational interpolants of the exponential function with unbounded interpolation points}, J.\ Approx.\ Theory \textbf{171} (2013), 1--32, DOI 10.1016/j.jat.2013.03.007, arXiv:1112.2887.
 \bibitem{Voo} M.~Voorhoeve, \emph{On the oscillation of exponential polynomials}, Math.\ Z.\ \textbf{151} (1976), no.~3, 277--294, DOI 10.1007/BF01214940.
 \end{thebibliography}
 \end{document}

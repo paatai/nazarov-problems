@@ -72,3 +72,6 @@ The uniform bound asked by Nazarov remains open.
 ## Conclusion (all round-3 items), 2026-12-06 04:26 PT
 C1, C2 (incl. C2′), C3 (with F1), C4(a)–(d), C5, C6, ML-T: hostile + blind VALID ⇒ **verified (passed hostile audit and blind
 reconstruction)**. The paper must incorporate F1, E1, E3, E4, E6, E7 and the blind's missing steps above. The uniform bound remains open.
+
+## Update (22 December 2026)
+The uniform bound that is called open above is proved in the second pass, with an absolute constant: `targets/energy-chain-2/AUDIT.md`. The explicit bounds of this target stay valid and stay on the sheet N235.

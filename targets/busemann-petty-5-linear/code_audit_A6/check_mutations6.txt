@@ -1,0 +1,15 @@
+# Curated by Paata Ivanisvili
+1. changed certificates, numbers [126, 138, 150, 162, 174, 186, 198, 210, 222, 234] (all with terms (i,t,q))
+   unchanged                accepted 10, rejected by (S) 0, by (P) 0
+   no terms (i,t,q)         accepted 0, rejected by (S) 10, by (P) 0
+   q times 3/2              accepted 0, rejected by (S) 10, by (P) 0
+   t replaced by -t+0.2     accepted 0, rejected by (S) 10, by (P) 0
+   m3 = m5 = k0 = 0         accepted 9, rejected by (S) 0, by (P) 1
+   k0 larger by 0.01        accepted 3, rejected by (S) 0, by (P) 7
+   k0 smaller by 0.01       accepted 10, rejected by (S) 0, by (P) 0
+   R larger by 5%           accepted 0, rejected by (S) 0, by (P) 10
+   r smaller by 5%          accepted 0, rejected by (S) 0, by (P) 10
+   sign of tau              accepted 0, rejected by (S) 10, by (P) 0
+2. covering
+   without the certificates near the ball: not covered
+   without the 111 certificates with terms (i,t,q): not covered

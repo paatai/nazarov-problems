@@ -1,0 +1,5 @@
+c = 5.0: determinant of the pole conditions at w = 0.3, 1.0: +0.00037 -0.00202; zero at w = 0.40085
+   direct discretization nb=24: multipliers at 0.3, 1.0: -3.425e-02 +4.642e-01; singular at w = 0.40024 (smallest singular value there 1.1e-04)
+   direct discretization nb=40: multipliers at 0.3, 1.0: -3.442e-02 +4.645e-01; singular at w = 0.40068 (smallest singular value there 4.2e-05)
+   direct discretization nb=60: multipliers at 0.3, 1.0: -3.442e-02 +4.645e-01; singular at w = 0.40083 (smallest singular value there 3.2e-05)
+   direct discretization nb=90: multipliers at 0.3, 1.0: -3.443e-02 +4.646e-01; singular at w = 0.40084 (smallest singular value there 1.2e-05)

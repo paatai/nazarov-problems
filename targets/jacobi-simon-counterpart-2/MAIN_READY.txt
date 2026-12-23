@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+Target jacobi-simon-counterpart-2 (N149), constructor A. Time: Mon Dec 21 11:33:51 PM PST 2026
+Claims (blind_statements_A.md, all proved in constructor_A.md; (+) = added by the constructor):
+1 differences in l^2, every weight: Lambda_A(J) < oo iff 2(p_n-1)+q_n in l^{mu_+ +2} and 2(p_n-1)-q_n in l^{mu_- +2}; Cor. 1: A = (4-x^2)^{2k}, exponent 2k+2.
+2 no exponent r if A(0)=A(2)=A(-2)=0 and mu_0 differs from min(mu_+,mu_-).  3 A = x^4, q = 0, spectrum [-2,2]: (r2) and dj in l^6 suffice.
+4 (+) coefficients of bounded variation modulo a period N, every weight: exact criterion through the gaps of the local periodic matrices.
+5 (+) A vanishing at all 2cos(pi l/N): no exponent if the multiplicities differ; exponent mu+2 in the class of 4 if they are equal.
+md5 of constructor_A.md: 2669600b730d0cdb0784d2b82c5e7e5b

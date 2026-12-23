@@ -1,0 +1,911 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={The eighth Busemann-Petty problem in dimensions five and six},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=2em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sph}{S^{n-1}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\hb}{\bar h}
+\newcommand{\sg}{\sigma}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\tr}{tr}
+
+\begin{document}
+
+\title[The eighth Busemann--Petty problem]{The eighth Busemann--Petty problem\\ in dimensions five and six}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 52A20, 52A40; Secondary 52A15, 52A38, 44A12}
+\keywords{Busemann--Petty problems, characterization of ellipsoids, central sections, surface area measure, isotropic position, isoperimetric inequality, Blaschke--Santal\'o inequality, linear programming, computer-assisted proof}
+
+\begin{abstract}
+In 1956 Busemann and Petty asked whether an origin-symmetric convex body $K\subset\R^n$, $n\ge3$, must be an ellipsoid if the Gauss curvature of its boundary at the points with outer unit normal $u$ is proportional to $|K\cap u^\perp|^{-(n+1)}$ (Problem~8). We prove that the answer is positive for $n=5$ and for $n=6$. No smoothness of $K$ is assumed; the condition is understood as a condition on the surface area measure. For $n=3$, for $n=4$ and for all sufficiently large $n$ the answer is also positive, by two companion papers. So the problem remains open only for $7\le n<n_0$, where $n_0$ is an absolute constant that is not known explicitly. For the proof we combine an inequality for all solutions, which contains free functions and follows from the Blaschke--Santal\'o and the isoperimetric inequality, with estimates for bodies in isotropic position. The two together would be contradictory for a solution in isotropic position that is not a ball. This is shown by finitely many linear programs for the distribution of the radial function, whose dual certificates are verified in interval arithmetic. For every $n\ge3$ we also give an explicit neighbourhood of the ellipsoids that contains no other solution.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The problem and the result}\label{ss:problem}
+A \emph{convex body} is a compact convex set with nonempty interior, and $|A|$ is the volume of a set $A$ in the dimension that is clear from the context. In 1956 Busemann and Petty \cite{BP56} posed ten problems on the central sections of symmetric convex bodies. For an origin-symmetric convex body $K\subset\R^n$ and a unit vector $u$ let $H(u)=u^\perp$ and $A(u)=|K\cap u^\perp|$. The eighth problem is \cite[p.~92]{BP56}:
+\begin{quote}
+\textsc{Problem 8.} Are the ellipsoids characterized by the fact that the Gauss curvature at a point of contact with a tangent plane parallel to $H(u)$ is proportional to $A(u)^{-(n+1)}$?
+\end{quote}
+In the language of normed spaces the question is: ``is the geometry euclidean if the Minkowski spheres have constant curvature?'' \cite[p.~92]{BP56}.
+
+Let $du$ be the Lebesgue measure on the unit sphere $\sph$, let $S_K$ be the surface area measure of $K$, and write $A_K(u)=|K\cap u^\perp|$. If the boundary of $K$ is of class $C^2$ with positive Gauss curvature, then the reciprocal of the curvature, as a function of the outer unit normal, is the density of $S_K$ with respect to $du$. So the condition in Problem~8 is
+\begin{equation}\label{P8}\tag{P8}
+dS_K(u)=C_0\,A_K(u)^{n+1}\,du\qquad\text{with a constant }C_0>0 .
+\end{equation}
+As in \cite{ANRY21} we understand \eqref{P8} in the most general sense: $S_K$ is absolutely continuous with respect to $du$, and its density is equal to $C_0A_K^{n+1}$ almost everywhere. No other smoothness is assumed. All ellipsoids with centre at the origin satisfy \eqref{P8}.
+
+\begin{theorem}\label{thm:main}
+Let $n\in\{5,6\}$, and let $K\subset\R^n$ be an origin-symmetric convex body that satisfies \eqref{P8}. Then $K$ is an ellipsoid.
+\end{theorem}
+
+The proof is computer-assisted: it is reduced to a finite list of inequalities between explicit functions of one real variable, and these are verified in interval arithmetic. The list, the programs and their output accompany this paper; Section~\ref{s:comp} describes precisely what is verified and how. For $n=6$ we also give a second proof with an independent computation (Section~\ref{ss:second}).
+
+For the other dimensions we prove an explicit local result. Let $B$ be the closed unit ball in $\R^n$, and let $d_{BM}(K,B)$ be the Banach--Mazur distance of $K$ and $B$, that is, the smallest number $\tau\ge1$ such that $B\subset TK\subset\tau B$ for some $T\in\GL(n)$. Let $\rho_K$ be the radial function of $K$, $\rho_K(w)=\max\{t\ge0:tw\in K\}$ for $w\in\sph$.
+
+\begin{theorem}\label{thm:local}
+Let $n\ge3$, and let $K\subset\R^n$ be an origin-symmetric convex body that satisfies \eqref{P8}.
+\begin{enumerate}
+\item[(a)] Suppose that $\int_{\sph}\rho_K(w)^{n-1}\la w,u\ra^2dw$ does not depend on $u\in\sph$ and that
+\[
+\frac{\max\rho_K}{\min\rho_K}\le1+\eta_n,\qquad\eta_n=\min\Bigl\{\frac1{7n},\ \frac{8\log n}{5\,n^2}\Bigr\}.
+\]
+Then $K$ is a ball.
+\item[(b)] If
+\[
+d_{BM}(K,B)\le1+\eps_n,\qquad\eps_n=\min\Bigl\{\frac1{4n(n+6)},\ \frac{53\log n}{20\,n^3}\Bigr\},
+\]
+then $K$ is an ellipsoid.
+\end{enumerate}
+\end{theorem}
+
+The proof of Theorem~\ref{thm:local} is short and does not use a computer (Section~\ref{s:local}).
+
+\subsection{Other dimensions, and what was known}\label{ss:known}
+In the plane only the ellipses satisfy \eqref{P8}. This is stated without proof in \cite[p.~279]{Pet55} and in \cite[p.~92]{BP56}; a proof was given by Balestro, Martini and Shonoda \cite[Theorem~6.2]{BMS19}. For $n\ge3$, Alfonseca, Nazarov, Ryabogin and Yaskin \cite{ANRY21} proved that a solution of \eqref{P8} is an ellipsoid if it is sufficiently close to the Euclidean ball in the Banach--Mazur distance; they give no explicit bound for the distance. Solutions that are bodies of revolution, or more generally invariant under $O(p)\times O(q)$ with $p+q=n$, are ellipsoids \cite[Theorem~1]{Iv3}.
+
+For general bodies far from the ball the following is known. For $n=3$ and $n=4$ every solution is an ellipsoid \cite[Theorem~1]{Iv1}. There is an absolute constant $n_0$ such that the same is true for all $n\ge n_0$ \cite[Theorem~2]{Iv2}; the proof is asymptotic and gives no explicit value of $n_0$. With Theorem~\ref{thm:main} the problem remains open for $7\le n<n_0$, except for the bodies in Theorem~\ref{thm:local} and for bodies with the symmetries mentioned above. For all large $n$, and for bodies with symmetries, positive answers had been stated before, with proposed proofs, in texts of V\'azquez \cite{Vaz1,Vaz2} of 14~December 2026; they are unrefereed, and we have not checked them. We do not know of any other result on \eqref{P8} for $n\ge3$, and as far as we know Theorem~\ref{thm:main}, the explicit bounds in Theorem~\ref{thm:local} and Proposition~\ref{prop:master} are new. The papers \cite{Iv1}, \cite{Iv2} and \cite{Iv3} are unrefereed preprints. The proof of Theorem~\ref{thm:main} does not depend on them.
+
+\subsection{The idea of the proof of Theorem~\ref{thm:main}}\label{ss:idea}
+Let $\rho$ be the radial function of $K$, normalized such that the mean of $\rho^{n-1}$ over the sphere is $1$, and let $a=A_K/\kappa_{n-1}$, where $\kappa_{n-1}$ is the volume of the unit ball in $\R^{n-1}$. Then $a$ is the spherical Radon transform of $\rho^{n-1}$, and its mean is $1$. If $K$ satisfies \eqref{P8}, then $S_K$ is known up to a constant in terms of $a$. Testing $S_K$ with the support function gives the volume, and together with the Blaschke--Santal\'o inequality we get an upper bound for the isoperimetric deficit of $K$ by a multiple of the variance of $a$ (Section~\ref{s:master}). On the other hand, the isoperimetric deficit is bounded from below by the Dirichlet energy of a function of $\rho$. The Radon transform multiplies the spherical harmonics of degree $k=4,6,\dots$ by at most $\frac3{(n-1)(n+1)}$ in absolute value, and in the energy these harmonics have the weight $k(k+n-2)\ge4(n+2)$. So without harmonics of degree $2$ the energy is much larger than the variance of $a$. The degree $2$ belongs to the ellipsoids. It is controlled by the \emph{isotropic position}, in which $\rho^{n+2}$ has no harmonics of degree $2$; this was used in \cite{ANRY21} for bodies near the ball. (That the harmonics of degree $2$ can be removed by a linear map, up to terms of higher order, was used before in \cite[Section~2]{FNRZ11}.) Such a comparison is also the basis of the proof for $n=3$ and $n=4$ in \cite{Iv1}. In higher dimensions it is not sufficient, because in isotropic position the quotient of the maximum and the minimum of $\rho$ is bounded only by $\bigl(\frac{(n+1)(n+2)}6\bigr)^{1/2}$ (Lemma~\ref{lem:iso}(b)), and rare large values of $\rho$ spoil the estimates. We use four additional facts.
+\begin{enumerate}
+\item[(1)] The inequality for the solutions contains two free functions: a function $P$ of the support function and a majorant $e$, for which we take functions of $a$ and of the support function (Proposition~\ref{prop:master}). They make use of the points where the boundary is steep, that is, where the support function is much smaller than $\rho$, and of the points where the support function is large.
+\item[(2)] In isotropic position a large central section $K\cap u^\perp$ forces a large value of the support function at $u$ (Lemma~\ref{lem:iso}(e)). This reduces the constant in front of the variance of $a$ considerably.
+\item[(3)] If $\rho$ is large on a small set, then the support function is large on a much larger set, by L\'evy's isoperimetric inequality on the sphere (Lemma~\ref{lem:broad}).
+\item[(4)] The harmonics of degree $2$ of a function with rare large values can be bounded linearly, and not quadratically, in terms of these values (Lemma~\ref{lem:deg2}).
+\end{enumerate}
+After these estimates only the distribution of the values of $\rho$ matters. Its moments satisfy a list of linear inequalities, by comparison of the marginals of $K$ with explicit densities. So for given values of two parameters, the volume of $K$ and the quotient $\lambda$ of the means of $\rho^{n+2}$ and $\rho^n$, a contradiction is the infeasibility of a linear program for a probability measure on an interval, and it is proved by a dual certificate, that is, by a pointwise inequality between functions of one variable (Section~\ref{s:cells}). The range of the two parameters is divided into finitely many cells. For $\lambda$ close to $1$ the body is close to the ball, and there a separate argument is needed (Section~\ref{s:near}).
+
+\subsection{What remains open}\label{ss:open}
+All lemmas in Sections~\ref{s:master}--\ref{s:cells} hold for every $n\ge3$, and Section~\ref{s:near} for $n\ge4$; only the final computation is done for a fixed dimension. In floating point experiments the linear programs of Section~\ref{s:cells}, as they stand, were not sufficient for $n=7$. We do not know whether Problem~8 has a positive answer for $7\le n<n_0$. By Theorem~\ref{thm:local} the Banach--Mazur distance from the ball would be larger than $1+\eps_n$ for every solution that is not an ellipsoid.
+
+\section{An inequality for the solutions}\label{s:master}
+
+\subsection{Notation and standard facts}\label{ss:notation}
+From now on, a \emph{body} is an origin-symmetric convex body $K=-K\subset\R^n$, $n\ge3$. Let $\rho=\rho_K$ be its radial function, $\rho(u)=\max\{t\ge0:tu\in K\}$, and $h=h_K$ its support function, $h(u)=\max_{x\in K}\la x,u\ra$, both on $\sph$. Then $\rho\le h$ and $\min\rho=\min h$. Let $\kappa_n=|B|$, and let $\sg$ be the uniform probability measure on $\sph$, so $du=n\kappa_n\,d\sg$. We write $\E f=\int f\,d\sg$ and $\|f\|=(\E f^2)^{1/2}$ for functions $f$ on $\sph$. Let $\cR f(u)$ be the mean of $f$ over the great sphere $\sph\cap u^\perp$. In polar coordinates
+\begin{equation}\label{eq:vol}
+|K|=\kappa_n\,\E\rho^n=\frac1n\int_{\sph}h\,dS_K,\qquad|K^\circ|=\kappa_n\,\E h^{-n},\qquad A_K=\kappa_{n-1}\,\cR(\rho^{n-1}),
+\end{equation}
+where $K^\circ$ is the polar body.
+
+Let $\cH_k$ be the space of the spherical harmonics of degree $k$, and let $f_k$ be the orthogonal projection of $f\in L^2(\sph)$ to $\cH_k$. If $f$ is even, then $f_k=0$ for odd $k$. On $\cH_k$ the Laplace--Beltrami operator is the multiplication by $-k(k+n-2)$; this number is $-2n$ for $k=2$ and at most $-4(n+2)$ for $k\ge4$. So for every even Lipschitz function $f$
+\begin{equation}\label{eq:gap}
+\E|\nabla f|^2\ \ge\ 4(n+2)\bigl(\E f^2-(\E f)^2\bigr)-(2n+8)\,\|f_2\|^2 .
+\end{equation}
+By the Funk--Hecke formula $\cR$ acts on $\cH_k$, $k$ even, as the multiplication by a number of absolute value $\nu_k$, where
+\begin{equation}\label{eq:nu}
+\nu_2=\frac1{n-1},\qquad\nu_k\le\nu_4=\frac3{(n-1)(n+1)}\quad(k\ge4),
+\end{equation}
+see \cite[Lemma~3.4.7]{Gro96}. The space $\cH_2$ consists of the functions $u\mapsto\la Mu,u\ra$ with a symmetric matrix $M$ of trace $0$, and $d_2=\dim\cH_2=\frac{(n-1)(n+2)}2$. The orthogonal projection to $\cH_2$ has a kernel $Z(\la w,w'\ra)$ with $|Z|\le Z(1)=d_2$. In particular
+\begin{equation}\label{eq:H2}
+|f|\le d_2^{1/2}\|f\|\quad\text{on }\sph\ \text{ for }f\in\cH_2,\qquad\|f_2\|^2\le d_2\,(\E|f|)^2\quad\text{for }f\in L^2(\sph).
+\end{equation}
+
+\emph{The boundary.} The function $\rho$ is Lipschitz. At almost every $w\in\sph$ it is differentiable, and $K$ has a unique outer unit normal $\nu(w)$ at the point $\rho(w)w$. Put $z(w)=(1+|\nabla\rho(w)|^2/\rho(w)^2)^{1/2}\ge1$. For $w'$ near $w$ we have $\rho(w')\la w',\nu(w)\ra\le h(\nu(w))$, with equality for $w'=w$. So the gradient of $\log\rho(w')+\log\la w',\nu(w)\ra$ vanishes at $w'=w$, and this gives
+\begin{equation}\label{eq:z}
+z(w)=\frac1{\la w,\nu(w)\ra}=\frac{\rho(w)}{h(\nu(w))} .
+\end{equation}
+The map $w\mapsto\rho(w)w$ is a bi-Lipschitz map of $\sph$ onto the boundary of $K$ with the Jacobian $\rho^{n-2}(\rho^2+|\nabla\rho|^2)^{1/2}=\rho^{n-1}z$. The measure $S_K$ is the image of the surface measure of the boundary under the Gauss map, so for every bounded Borel function $f$ on $\sph$
+\begin{equation}\label{eq:gauss}
+\int_{\sph}f\,dS_K=n\kappa_n\,\E\bigl[f(\nu)\,\rho^{n-1}z\bigr].
+\end{equation}
+
+\subsection{The inequality}\label{ss:master}
+Dilations of $K$ do not change the validity of \eqref{P8}. So we can normalize $K$ by
+\begin{equation}\label{eq:norm}
+\E\rho^{n-1}=1 .
+\end{equation}
+Put
+\[
+N=\frac{|K|}{\kappa_n}=\E\rho^n,\qquad\ell=N^{1/n},\qquad V=\frac{S_K(\sph)}{n\kappa_n}=\E\bigl[\rho^{n-1}z\bigr],\qquad a=\frac{A_K}{\kappa_{n-1}}=\cR(\rho^{n-1}),\qquad\hb=\frac h\ell .
+\]
+So $\ell$ is the radius of the ball with the volume $|K|$, and $\E a=1$. By H\"older's inequality $N\ge1$. For the unit ball all these quantities are equal to $1$.
+
+\begin{proposition}\label{prop:master}
+Let $n\ge3$, and let $K$ be a body with \eqref{P8} and \eqref{eq:norm}. Let $P\ge0$ be a Borel function on $(0,\infty)$ that is bounded on compact intervals, and let $e$ be an integrable function on $\sph$ such that
+\begin{equation}\label{eq:H}
+a^{n+1}\bigl(1-\hb+P(\hb)\bigr)+\tfrac1n\bigl(1-\hb^{-n}\bigr)\le e\qquad\text{almost everywhere on }\sph .
+\end{equation}
+Then
+\begin{equation}\label{eq:master}
+1+\E\Psi\le\ell^{n-1}(1+\E e),\qquad\text{where}\quad\Psi=\rho^{n-1}(z-1)+\rho^{n-1}z\,P\Bigl(\frac\rho{\ell z}\Bigr)\ge0 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $\bar A=\E a^{n+1}$. By \eqref{P8} the density of $S_K$ with respect to $n\kappa_n\sg$ is $Va^{n+1}/\bar A$. So by \eqref{eq:vol} $N=V\,\E[ha^{n+1}]/\bar A$, that is,
+\[
+X:=\E[\hb\,a^{n+1}]=\frac{\ell^{n-1}}V\,\bar A .
+\]
+By the Blaschke--Santal\'o inequality $|K|\,|K^\circ|\le\kappa_n^2$ \cite[Section~10.7]{Sch14} we have $\E h^{-n}\le\frac1N$, and hence $\E\hb^{-n}\le1$.
+
+(i) $X\ge1$. By the inequality of the arithmetic and the geometric mean $a^{n+1}\hb+\frac1n\hb^{-n}\ge\frac{n+1}na^n$. So $X\ge\frac{n+1}n\E a^n-\frac1n\ge1$, because $\E a^n\ge(\E a)^n=1$.
+
+(ii) $X\le\bar A$, because $V\ge\ell^{n-1}$ by the isoperimetric inequality.
+
+Let $\pi=\E[a^{n+1}P(\hb)]/\bar A\ge0$. The mean of \eqref{eq:H} is $\bar A-X+\pi\bar A+\frac1n(1-\E\hb^{-n})\le\E e$. So $e_0:=\bar A(1+\pi)-X\le\E e$, and $e_0\ge0$ by (ii). By (i)
+\[
+\frac{V(1+\pi)}{\ell^{n-1}}=\frac{\bar A(1+\pi)}X=1+\frac{e_0}X\le1+e_0\le1+\E e .
+\]
+Finally, by \eqref{eq:z} and \eqref{eq:gauss}
+\[
+V\pi=\frac1{n\kappa_n}\int_{\sph}P(h/\ell)\,dS_K=\E\Bigl[\rho^{n-1}z\,P\Bigl(\frac\rho{\ell z}\Bigr)\Bigr],
+\]
+and with $V=\E[\rho^{n-1}z]$ and \eqref{eq:norm} we get $V(1+\pi)=1+\E\Psi$.
+\end{proof}
+
+\begin{remark}\label{rem:special}
+(a) For $P=0$ the left side of \eqref{eq:master} is $V$, and the proposition is an upper bound for the isoperimetric quotient $V/\ell^{n-1}$ of a solution.
+
+(b) Let $P(x)=\frac{(1-x)^2}{2x}$. Then $1-x+P(x)=\frac12(\frac1x-x)$ and $1+P(x)=\frac12(\frac1x+x)$, so $\rho^{n-1}z(1+P(\frac\rho{\ell z}))=\frac12(\ell\rho^{n-2}z^2+\ell^{-1}\rho^n)$. If we take for $e$ the left side of \eqref{eq:H}, then \eqref{eq:master} becomes
+\[
+\ell^{-(n-2)}\,\E\Bigl[\rho^{n-2}+\frac4{(n-2)^2}\bigl|\nabla\rho^{(n-2)/2}\bigr|^2\Bigr]\ \le\ 1+\E\Bigl[a^{n+1}\Bigl(\frac1\hb-\hb\Bigr)+\frac2n\bigl(1-\hb^{-n}\bigr)\Bigr]
+\]
+for every solution. Here the left side is exactly a Dirichlet energy, so nothing is lost at the points where the boundary is steep. This special case is used in Section~\ref{ss:second}.
+\end{remark}
+
+\subsection{Isotropic position}\label{ss:position}
+A body $K$ is \emph{isotropic} if $\int_K\la x,u\ra^2dx$ does not depend on $u\in\sph$. For every body $K$ there is $T\in\GL(n)$ such that $TK$ is isotropic; for example, $T=(\int_Kx\otimes x\,dx)^{-1/2}$. If $K$ satisfies \eqref{P8} with the constant $C_0$, then $TK$ satisfies \eqref{P8} with the constant $C_0|\det T|^{1-n}$ \cite[Section~2]{ANRY21}. For completeness we repeat the proof. Extend $A_K$ to $\R^n\setminus\{0\}$ as a homogeneous function of degree $-1$. Then $A_{TK}(u)=|\det T|\,A_K(T^*u)$, where $T^*$ is the transposed matrix. If $L$ is a convex body, then $h_{T^{-1}L}(v)=h_L((T^*)^{-1}v)$, and the invariance of mixed volumes gives
+\[
+\int_{\sph}h_L\,dS_{TK}=|\det T|\int_{\sph}h_L\bigl((T^*)^{-1}v\bigr)\,dS_K(v)=C_0\,|\det T|\int_{\sph}h_L\bigl((T^*)^{-1}v\bigr)A_K(v)^{n+1}dv .
+\]
+The last integrand is homogeneous of degree $-n$ in $v$. So the substitution $v=T^*u$ shows that the integral is equal to $|\det T|\int h_L(u)A_K(T^*u)^{n+1}du=|\det T|^{-n}\int h_L\,A_{TK}^{n+1}du$. Since the differences of support functions are dense in $C(\sph)$, the claim follows. So Theorem~\ref{thm:main} follows from the following statement.
+\begin{equation}\label{eq:claim}
+\textit{Let $n\in\{5,6\}$. Every isotropic body $K\subset\R^n$ with \eqref{P8} and \eqref{eq:norm} is the unit ball.}
+\end{equation}
+
+\section{Bodies in isotropic position}\label{s:iso}
+
+In this section $K\subset\R^n$, $n\ge3$, is an isotropic body with \eqref{eq:norm}. Equation \eqref{P8} is not used. Put
+\[
+\lambda=\frac{\E\rho^{n+2}}{\E\rho^n},\qquad q=\Bigl(\frac\lambda{n+2}\Bigr)^{1/2},\qquad s=\frac{\sqrt\lambda}N,\qquad r(\lambda)=\Bigl(\frac{3\lambda}{n+2}\Bigr)^{1/2},\qquad R(\lambda)=\Bigl(\frac{(n+1)\lambda}2\Bigr)^{1/2},
+\]
+\[
+\varphi_n=\frac{\kappa_{n-1}}{\kappa_n(n+2)^{1/2}},\qquad Y_n=\frac1{\sqrt{12}\,\varphi_n},\qquad M_n=\frac n{(2(n+1)(n+2))^{1/2}\varphi_n},
+\]
+and $y(x)=x^{n-1}-1$, $Q(x)=x^{n+2}-1$ for $x>0$, $t=a-1$. For $u\in\sph$ let
+\[
+f_u(\tau)=\frac{|K\cap\{x:\la x,u\ra=\tau\}|}{|K|}\qquad(\tau\in\R).
+\]
+This is an even probability density. By the Brunn--Minkowski theorem $f_u^{1/(n-1)}$ is concave on $[-h(u),h(u)]$, and $f_u=0$ outside. So $f_u$ is nonincreasing on $[0,\infty)$. Since $K$ is isotropic, the second moment of $f_u$ is
+\begin{equation}\label{eq:second}
+\int\tau^2f_u(\tau)\,d\tau=\frac1{n|K|}\int_K|x|^2dx=\frac1n\cdot\frac n{n+2}\cdot\frac{\E\rho^{n+2}}{\E\rho^n}=q^2 ,
+\end{equation}
+and
+\begin{equation}\label{eq:f0}
+f_u(0)\,q=\frac{\kappa_{n-1}a(u)}{\kappa_nN}\,q=\varphi_n\,s\,a(u).
+\end{equation}
+
+We compare $f_u$ with explicit densities by the following elementary principle. Let $f$ and $g$ be even probability densities on $\R$ with the same finite second moment. If there is $\tau_0\ge0$ such that $f-g$ has one sign (in the weak sense) on $(0,\tau_0)$ and the opposite sign on $(\tau_0,\infty)$, then $f=g$ almost everywhere. Indeed $\int_0^\infty(\tau^2-\tau_0^2)(f-g)\,d\tau=0$, and the integrand has one sign. We say in this case that \emph{$f-g$ changes sign at most once}. Bounds of the type (d) in the following lemma are classical, see Hensley \cite{Hen80} and Fradelizi \cite{Fra99}; the bounds in (b) are proved in the same way.
+
+\begin{lemma}\label{lem:iso}
+Let $K$ be an isotropic body with \eqref{eq:norm}.
+\begin{enumerate}
+\item[(a)] $\E y(\rho)=0$ and $(Q(\rho))_2=0$.
+\item[(b)] $r(\lambda)\le h\le R(\lambda)$ and $r(\lambda)\le\rho\le R(\lambda)$ on $\sph$.
+\item[(c)] $1\le N\le\sqrt\lambda$ and $1\le\lambda\le\frac{n+2}3$. In particular $s\ge1$.
+\item[(d)] $Y_n\le s\,a\le M_n$ on $\sph$.
+\item[(e)] For $0\le\theta\le1$ and $j\in\{0,2\}$ let $I_j(\theta)=\int_0^1x^j(1-\theta x)^{n-1}dx$, and put
+\begin{equation}\label{eq:phichi}
+\varphi(\theta)=\frac{(I_2(\theta)/I_0(\theta))^{1/2}}{2I_0(\theta)},\qquad\chi(\theta)=\Bigl(\frac{I_0(\theta)}{I_2(\theta)}\Bigr)^{1/2}.
+\end{equation}
+If $\varphi_n\,s\,a(u)\ge\varphi(\theta)$, then $h(u)\ge\chi(\theta)\,q$.
+\item[(f)] $\E t^2\le\nu_4^2\,\E y(\rho)^2+(\nu_2^2-\nu_4^2)\,\|(y(\rho))_2\|^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The first claim is \eqref{eq:norm}. In polar coordinates $\int_K\la x,u\ra^2dx=\frac{n\kappa_n}{n+2}\E_w[\rho(w)^{n+2}\la w,u\ra^2]$. If this does not depend on $u$, then $\rho^{n+2}$ is orthogonal to all functions $w\mapsto\la Mw,w\ra$ with $\tr M=0$, that is, to $\cH_2$.
+
+(b) Let $g$ be the density of the uniform distribution on $[-\sqrt3q,\sqrt3q]$; its second moment is $q^2$. Suppose that $h(u)<\sqrt3q$. On $(0,h(u))$ the function $f_u-g$ is nonincreasing, and on $(h(u),\sqrt3q)$ it is negative. So it changes sign at most once and $f_u=g$, a contradiction. Hence $h(u)\ge\sqrt3q=r(\lambda)$.
+
+Now let $b=\bigl(\frac{(n+1)(n+2)}2\bigr)^{1/2}q=R(\lambda)$, and let
+\begin{equation}\label{eq:cone}
+g(\tau)=\frac n{2b}\Bigl(1-\frac{|\tau|}b\Bigr)^{n-1}\quad(|\tau|\le b),\qquad g(\tau)=0\quad(|\tau|>b).
+\end{equation}
+The second moment of $g$ is $nb^2\int_0^1x^2(1-x)^{n-1}dx=\frac{2b^2}{(n+1)(n+2)}=q^2$. Suppose that $h(u)>b$. On $[0,b]$ the function $f_u^{1/(n-1)}-g^{1/(n-1)}$ is concave, and it is positive at $b$. So it is positive on $(0,b]$, or there is $\tau_0\in(0,b)$ such that it is negative on $[0,\tau_0)$ and positive on $(\tau_0,b]$. On $(b,h(u))$ we have $f_u>0=g$. So $f_u-g$ changes sign at most once and $f_u=g$, a contradiction. Hence $h\le R(\lambda)$. The bounds for $\rho$ follow from $\rho\le h$ and $\min\rho=\min h$.
+
+(c) $N\ge1$ is H\"older's inequality. Let $\mu$ be the probability measure $\rho^{n-1}\sg$. Then $\int\rho\,d\mu=N$ and $\int\rho^3d\mu=\E\rho^{n+2}=\lambda N$. So $N^3\le\lambda N$, that is, $N\le\sqrt\lambda$. By \eqref{eq:norm} $\min\rho\le1$, so $r(\lambda)\le1$ by (b), and this is $\lambda\le\frac{n+2}3$.
+
+(d) Let $g$ be the uniform density from (b). If $f_u(0)<g(0)$, then $f_u<g$ on $[0,\sqrt3q)$ and $f_u\ge g$ on $(\sqrt3q,\infty)$, so $f_u=g$, a contradiction. So $f_u(0)q\ge g(0)q=\frac1{\sqrt{12}}$, and by \eqref{eq:f0} $s\,a(u)\ge Y_n$. Now let $g$ be the density \eqref{eq:cone}, and suppose that $f_u(0)>g(0)$. By (b) $h(u)\le b$. On $[0,h(u)]$ the function $f_u^{1/(n-1)}-g^{1/(n-1)}$ is concave and positive at $0$, and on $(h(u),b)$ we have $f_u=0<g$. So $f_u-g$ changes sign at most once, a contradiction. Hence $f_u(0)q\le\frac{nq}{2b}=n(2(n+1)(n+2))^{-1/2}$, that is, $s\,a(u)\le M_n$.
+
+(e) Let $b=\chi(\theta)q$, and let $g(\tau)=\frac1{2bI_0(\theta)}\bigl(1-\frac{\theta|\tau|}b\bigr)^{n-1}$ for $|\tau|\le b$, $g=0$ otherwise. This is a probability density with the second moment $b^2I_2(\theta)/I_0(\theta)=q^2$, and $g(0)q=\varphi(\theta)$. So $f_u(0)\ge g(0)$ by \eqref{eq:f0}. Suppose that $h(u)<b$. On $[0,h(u)]$ the function $f_u^{1/(n-1)}-g^{1/(n-1)}$ is concave and nonnegative at $0$, and on $(h(u),b)$ we have $f_u=0<g$. So $f_u-g$ changes sign at most once and $f_u=g$, a contradiction.
+
+(f) Since $\cR1=1$ and $\E y(\rho)=0$, $t=\cR(y(\rho))$ is the sum of $\cR(y(\rho))_k$ over the even $k\ge2$. By \eqref{eq:nu} $\E t^2\le\nu_2^2\|(y(\rho))_2\|^2+\nu_4^2\sum_{k\ge4}\|(y(\rho))_k\|^2$, and $\sum_{k\ge4}\|(y(\rho))_k\|^2=\E y(\rho)^2-\|(y(\rho))_2\|^2$.
+\end{proof}
+
+We use Lemma~\ref{lem:iso}(e) in the following form. Let $0=\theta_0<\theta_1<\dots<\theta_m\le1$ be fixed numbers, and for $v\ge0$ let $\chi_*(v)$ be the maximum of $\sqrt3$ and of all $\chi(\theta_i)$ with $\varphi(\theta_i)\le\varphi_nv$. Then $\chi_*$ is a nondecreasing step function, and by (b) and (e)
+\begin{equation}\label{eq:chistar}
+h(u)\ge\chi_*(s\,a(u))\,q\qquad(u\in\sph).
+\end{equation}
+
+\emph{Moments.} For $p>0$ let $e_p=\E|\la w,u\ra|^p=\frac{\Gamma(\frac{p+1}2)\Gamma(\frac n2)}{\sqrt\pi\,\Gamma(\frac{n+p}2)}$; this does not depend on $u\in\sph$. For $0\le\beta\le1$ let $k_\beta(x)=\min\bigl(1,\frac{1-x}{1-\beta}\bigr)$ on $[0,1]$, $k_1=1$, and put
+\[
+I_p^\beta=\int_0^1x^pk_\beta(x)^{n-1}dx,\qquad\Phi(\beta)=\frac{(I_2^\beta/I_0^\beta)^{1/2}}{2I_0^\beta},\qquad C_p(\beta)=\frac{n+p}{n\,e_p\,(n+2)^{p/2}}\cdot\frac{I_p^\beta}{I_0^\beta}\Bigl(\frac{I_0^\beta}{I_2^\beta}\Bigr)^{p/2}.
+\]
+For $\beta=0$ and an integer $p\ge1$ these are Beta integrals, and
+\begin{equation}\label{eq:cp}
+c_p:=C_p(0)=\frac{n+p}{n\,e_p}\cdot\frac{p!\,n!}{(n+p)!}\Bigl(\frac{n+1}2\Bigr)^{p/2}.
+\end{equation}
+
+\begin{lemma}\label{lem:moments}
+Let $K$ be an isotropic body with \eqref{eq:norm}.
+\begin{enumerate}
+\item[(a)] For every $p>2$, $\E\rho^{n+p}\le C_p(0)\,\lambda^{p/2}N$. Moreover $\E\rho^{n+1}\ge c_1\,\lambda^{1/2}N$.
+\item[(b)] Let $p>2$ and $A,l\in\R$ be such that $C_p(\beta)\le A+l\,\Phi(\beta)/\varphi_n$ for all $\beta\in[0,1]$. Then $\E\rho^{n+p}\le(A+l\,s)\,\lambda^{p/2}N$. If $C_1(\beta)\ge A-l\,\Phi(\beta)/\varphi_n$ for all $\beta\in[0,1]$, then $\E\rho^{n+1}\ge(A-l\,s)\,\lambda^{1/2}N$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $p>0$. By Fubini's theorem and polar coordinates
+\begin{equation}\label{eq:pmoment}
+\E_u\int|\tau|^pf_u(\tau)\,d\tau=\frac1{|K|}\int_K\E_u|\la x,u\ra|^pdx=\frac{e_p}{|K|}\int_K|x|^pdx=\frac{n\,e_p}{n+p}\cdot\frac{\E\rho^{n+p}}N .
+\end{equation}
+Fix $u$ and $\beta\in[0,1]$. Let $b=(I_0^\beta/I_2^\beta)^{1/2}q$ and $g(\tau)=\frac1{2bI_0^\beta}k_\beta(|\tau|/b)^{n-1}$ for $|\tau|\le b$, $g=0$ otherwise. This is a probability density with the second moment $q^2$, with $g(0)q=\Phi(\beta)$ and
+\begin{equation}\label{eq:gp}
+\int|\tau|^pg(\tau)\,d\tau=b^p\,\frac{I_p^\beta}{I_0^\beta}=q^p(n+2)^{p/2}\,\frac{n\,e_p}{n+p}\,C_p(\beta).
+\end{equation}
+
+\emph{Claim.} If $g(0)\ge f_u(0)$, then $\int|\tau|^pf_u\,d\tau\le\int|\tau|^pg\,d\tau$ for $p>2$, and the opposite inequality holds for $0<p<2$.
+
+There are $0\le\tau_1\le\tau_2\le\infty$ such that $f_u-g$ is $\le0$ on $(0,\tau_1)$, $\ge0$ on $(\tau_1,\tau_2)$ and $\le0$ on $(\tau_2,\infty)$. To see this, note first that $f_u\le f_u(0)\le g(0)=g$ on $[0,\beta b]$. If $\beta=1$, then $g=0\le f_u$ on $(b,\infty)$, and we can take $\tau_1=b$, $\tau_2=\infty$. Let $\beta<1$. On $[\beta b,b]\cap[0,h(u)]$ the function $f_u^{1/(n-1)}-g^{1/(n-1)}$ is concave, and it is $\le0$ at $\beta b$ (if $\beta b\le h(u)$; otherwise there is nothing to show). So the set where it is positive is an interval. If $h(u)\le b$, then $f_u\le g$ on $(h(u),\infty)$, and we are done. If $h(u)>b$, then the function is positive at $b$, so this interval ends at $b$, and $f_u\ge0=g$ on $(b,\infty)$; so we can take $\tau_2=\infty$.
+
+If $\tau_1=0$ or $\tau_1=\tau_2$ or $\tau_2=\infty$, then $f_u-g$ changes sign at most once, so $f_u=g$. Otherwise let $L$ be the affine function with $L(\tau_1^2)=\tau_1^p$ and $L(\tau_2^2)=\tau_2^p$. For $p>2$ the function $x\mapsto x^{p/2}$ is convex. So $|\tau|^p-L(\tau^2)$ is $\le0$ for $\tau_1\le|\tau|\le\tau_2$ and $\ge0$ otherwise, and $(|\tau|^p-L(\tau^2))(f_u-g)\le0$. Since $\int L(\tau^2)(f_u-g)\,d\tau=0$, the claim follows. For $0<p<2$ all signs are reversed.
+
+(a) Let $\beta=0$. Then $g$ is the density \eqref{eq:cone}, and $g(0)\ge f_u(0)$ for every $u$ by Lemma~\ref{lem:iso}(d). Combine the claim with \eqref{eq:pmoment}, \eqref{eq:gp} and $q^p(n+2)^{p/2}=\lambda^{p/2}$.
+
+(b) $\Phi$ is continuous, $\Phi(1)=\frac1{\sqrt{12}}=\varphi_nY_n$ and $\Phi(0)=\varphi_nM_n$. So by Lemma~\ref{lem:iso}(d) for every $u$ there is $\beta_u\in[0,1]$ with $\Phi(\beta_u)=\varphi_n\,s\,a(u)=f_u(0)q$; let $\beta_u$ be the smallest one, which is a Borel function of $u$. The claim with $\beta=\beta_u$ gives for $p>2$
+\[
+\E\rho^{n+p}\le\lambda^{p/2}N\,\E_uC_p(\beta_u)\le\lambda^{p/2}N\,\E_u\bigl[A+l\,s\,a(u)\bigr]=(A+l\,s)\,\lambda^{p/2}N ,
+\]
+because $\E a=1$. The case $p=1$ is the same with reversed inequalities.
+\end{proof}
+
+\section{Three estimates}\label{s:tools}
+
+\subsection{Energy}\label{ss:energy}
+
+\begin{lemma}\label{lem:energy}
+Let $K$ be a body with \eqref{eq:norm}. Let $P\ge0$ be a nonincreasing function on $(0,\infty)$, and let $\Psi$ be as in \eqref{eq:master}. Let $0<s_a\le\ell$, $0<r_0\le\min h$ and $r_1>0$. Put $k(x)=\frac{r_1}{r_1+x}$ for $x>0$, let $\omega$ be the function on $(0,\infty)$ with
+\begin{equation}\label{eq:omega}
+\omega(1)=0,\qquad\omega'(x)=\bigl(k(x)\,x^{n-3}\bigr)^{1/2},
+\end{equation}
+and let $g$ be a Borel function on $(0,\infty)$ with
+\begin{equation}\label{eq:g}
+g(x)\le v-1-k(x)(v^2-1)+v\,P\Bigl(\frac x{s_av}\Bigr)\qquad\text{for }1\le v\le\max\bigl(1,\tfrac x{r_0}\bigr).
+\end{equation}
+Then $\Psi\ge|\nabla\omega(\rho)|^2+\rho^{n-1}g(\rho)$ almost everywhere. If $P=0$ and $r_1\le r_0$, then $g=0$ satisfies \eqref{eq:g}.
+\end{lemma}
+
+\begin{proof}
+We have $|\nabla\omega(\rho)|^2=k(\rho)\rho^{n-3}|\nabla\rho|^2=k(\rho)\rho^{n-1}(z^2-1)$. By \eqref{eq:z} $1\le z=\rho/h(\nu)\le\rho/r_0$. Since $P$ is nonincreasing and $\ell\ge s_a$, $P(\frac\rho{\ell z})\ge P(\frac\rho{s_az})$. So
+\[
+\Psi-|\nabla\omega(\rho)|^2\ge\rho^{n-1}\Bigl[z-1-k(\rho)(z^2-1)+zP\Bigl(\frac\rho{s_az}\Bigr)\Bigr]\ge\rho^{n-1}g(\rho).
+\]
+Let $P=0$, $r_1\le r_0$ and $1\le v\le\max(1,\frac x{r_0})$. If $v>1$, then $k(x)(v+1)\le\frac{r_1}{r_1+x}\bigl(\frac x{r_1}+1\bigr)=1$. So $v-1-k(x)(v^2-1)=(v-1)(1-k(x)(v+1))\ge0$.
+\end{proof}
+
+For $n=5$ and for $n=6$ the function $\omega$ is, up to an additive constant,
+\begin{gather}
+\sqrt{r_1}\,\Bigl[\tfrac23(x+r_1)^{3/2}-2r_1(x+r_1)^{1/2}\Bigr]\qquad(n=5),\label{eq:om5}\\
+\sqrt{r_1}\,\Bigl[\sqrt{x(x+r_1)}\,\Bigl(\frac x2-\frac{3r_1}4\Bigr)+\frac{3r_1^2}4\log\frac{\sqrt x+\sqrt{x+r_1}}{\sqrt{r_1}}\Bigr]\qquad(n=6).\label{eq:om6}
+\end{gather}
+
+\subsection{Harmonics of degree two}\label{ss:deg2}
+
+\begin{lemma}\label{lem:deg2}
+Let $f\in L^2(\sph)$ and $\|f_2\|\le S\le\infty$. Put $F=d_2^{1/2}S$, and
+\begin{equation}\label{eq:LS}
+L_S(z)=z^2\quad\text{for }|z|\le F,\qquad L_S(z)=2F|z|-F^2\quad\text{for }|z|>F .
+\end{equation}
+Then $\|f_2\|^2\le\E L_S(f)$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:H2} $|f_2|\le F$. For all real $z$ and all $b\in[-F,F]$ we have $2zb-b^2\le L_S(z)$, because $L_S(z)$ is the maximum of the left side over $b\in[-F,F]$. So $\|f_2\|^2=\E[2ff_2-f_2^2]\le\E L_S(f)$.
+\end{proof}
+
+If $K$ is isotropic, then by Lemma~\ref{lem:iso}(a) the functions $\omega(\rho)$ and $\omega(\rho)-cQ(\rho)-k$ have the same part of degree $2$, for all real numbers $c$ and $k$. The same is true for $y(\rho)$. So the lemma can be applied to $\omega(\rho)-cQ(\rho)-k$ and to $y(\rho)-c'Q(\rho)-k'$, and $c,k,c',k'$ are free parameters. A bound $S$ is obtained from the lemma itself, first with $S=\infty$, and can be improved by iteration.
+
+\subsection{Large values of the radial function}\label{ss:broad}
+A \emph{cap} of radius $\beta\in[0,\pi]$ is a geodesic ball in $\sph$ of this radius. For $0<\mu\le1$ let $\beta(\mu)$ be the radius of the caps of measure $\mu$, and for $0\le\theta\le\pi$ let $\Lambda(\mu,\theta)$ be the measure of a cap of the radius $\min(\pi,\beta(\mu)+\theta)$.
+
+\begin{lemma}\label{lem:broad}
+Let $K$ be a body, let $0<y<X$, $\theta=\arccos\frac yX$, and suppose that $\sg\{\rho>X\}\le\bar\mu$ with $0<\bar\mu\le1$. Then
+\[
+\sg\{h\ge y\}\ \ge\ \frac{\Lambda(\bar\mu,\theta)}{\bar\mu}\,\sg\{\rho>X\}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $D=\{\rho>X\}$ and $\mu=\sg(D)$. We may assume $\mu>0$. If $w\in D$ and if the angle between $u$ and $w$ is at most $\theta$, then $h(u)\ge\rho(w)\la w,u\ra\ge X\cos\theta=y$. So $\{h\ge y\}$ contains the set of all points with geodesic distance at most $\theta$ from $D$. By L\'evy's isoperimetric inequality on the sphere \cite{FLM77} its measure is at least $\Lambda(\mu,\theta)$. As long as $\beta=\beta(\mu)<\pi-\theta$ we have
+\[
+\frac{\partial\Lambda}{\partial\mu}(\mu,\theta)=\Bigl(\frac{\sin(\beta+\theta)}{\sin\beta}\Bigr)^{n-2}=\bigl(\cos\theta+\cot\beta\,\sin\theta\bigr)^{n-2},
+\]
+which is positive and nonincreasing in $\mu$; for larger $\mu$, $\Lambda(\mu,\theta)=1$. So $\Lambda(\cdot,\theta)$ is concave on $(0,1]$ and nonnegative, and $\Lambda(\mu,\theta)/\mu$ is nonincreasing. Hence $\Lambda(\mu,\theta)\ge\frac\mu{\bar\mu}\Lambda(\bar\mu,\theta)$.
+\end{proof}
+
+We use the lemma as follows. Let $\gamma=\gamma_0+\sum_i\delta_i\one_{[y_i,\infty)}$ be a step function on $(0,\infty)$ with $\delta_i\ge0$ and $y_i>0$, and let $s_b\ge\ell$. Let $X_1,X_2,\dots$ be finitely many levels and $\sg\{\rho>X_j\}\le\bar\mu_j$ with $0<\bar\mu_j\le1$. For each $i$ let $w_{ij}\ge0$, $j=0,1,2,\dots$, be weights with $\sum_{j\ge0}w_{ij}\le\delta_i$, and $w_{ij}=0$ if $j\ge1$ and $X_j\le s_by_i$. Put $\Lambda_{ij}=\Lambda(\bar\mu_j,\arccos\frac{s_by_i}{X_j})$ if $X_j>s_by_i$. By $\{h\ge\ell y_i\}\supset\{h\ge s_by_i\}\supset\{\rho\ge s_by_i\}$ and Lemma~\ref{lem:broad}
+\begin{equation}\label{eq:broad}
+\E\gamma(h/\ell)\ \ge\ \gamma_0+\E\,\mathrm{Br}(\rho),\qquad\mathrm{Br}(x)=\sum_iw_{i0}\one_{\{x\ge s_by_i\}}+\sum_i\sum_{j\ge1}\frac{w_{ij}\Lambda_{ij}}{\bar\mu_j}\one_{\{x>X_j\}} .
+\end{equation}
+
+\section{Bodies that are not close to the ball}\label{s:cells}
+
+\subsection{Cells and certificates}\label{ss:cert}
+Let $1\le\lambda_a<\lambda_b$ and $1\le N_a<N_b$. The \emph{cell} $\mathcal C=(\lambda_a,\lambda_b,N_a,N_b)$ is the set of all isotropic bodies $K\subset\R^n$ with \eqref{P8}, \eqref{eq:norm}, $\lambda\in[\lambda_a,\lambda_b]$ and $N\in[N_a,N_b]$. Put
+\[
+s_a=N_a^{1/n},\quad s_b=N_b^{1/n},\quad r_0=r(\lambda_a),\quad R_0=R(\lambda_b),\quad s_{\min}=\max\Bigl(1,\frac{\sqrt{\lambda_a}}{N_b}\Bigr),\quad s_{\max}=\frac{\sqrt{\lambda_b}}{N_a},
+\]
+$J=[r_0,R_0]$, and
+\begin{equation}\label{eq:hhat}
+\hat h(v)=\Bigl(\frac{\lambda_a}{n+2}\Bigr)^{1/2}\frac{\chi_*(s_{\min}v)}{s_b}\quad(v>0).
+\end{equation}
+By Lemma~\ref{lem:iso} and \eqref{eq:chistar} we have for every $K\in\mathcal C$
+\begin{equation}\label{eq:inC}
+s_a\le\ell\le s_b,\qquad\rho,h\in J,\qquad s_{\min}\le s\le s_{\max},\qquad\hb\ge\hat h(a)\qquad\text{on }\sph .
+\end{equation}
+Let $\mathcal L$ be the set of the following functions $H$ of $x\in J$:
+\begin{equation}\label{eq:list}
+\begin{gathered}
+x^{n+2}-\lambda_bx^n,\qquad\lambda_ax^n-x^{n+2},\qquad x^n-N_b,\qquad N_a-x^n,\\
+x^{n+p}-c_p\lambda_b^{p/2}x^n\quad(p\in\{3,4,6,8,12,20,40\}),\qquad c_1\lambda_a^{1/2}x^n-x^{n+1},\\
+x^{n+p}-(A_p+l_ps_{\max})\lambda_b^{p/2}x^n\quad(p\in\{3,4,6,8,12\}),\qquad(A_1-l_1s_{\max})\lambda_a^{1/2}x^n-x^{n+1}.
+\end{gathered}
+\end{equation}
+Here $l_p\ge0$, and $A_p$, $l_p$ are numbers as in Lemma~\ref{lem:moments}(b), which may depend on the cell. (If $\mathcal C\ne\emptyset$, then $s_{\max}\ge1$, and $A_p+l_ps_{\max}>0$ for $p>2$, because $\Phi/\varphi_n$ takes the value $1$ on $[0,1]$ and $C_p>0$.) By the definition of $\lambda$ and $N$ and by Lemma~\ref{lem:moments}
+\begin{equation}\label{eq:moments}
+\E y(\rho)=0\quad\text{and}\quad\E H(\rho)\le0\quad(H\in\mathcal L)\qquad\text{for every }K\in\mathcal C .
+\end{equation}
+
+Let $f$ be a bounded Borel function on $J$. A \emph{certificate} for the inequality $\E f(\rho)\le m_0$ consists of a real number $m_1$ and numbers $\eta_H\ge0$ $(H\in\mathcal L)$ such that
+\begin{equation}\label{eq:certificate}
+f(x)\le m_0+m_1\,y(x)+\sum_{H\in\mathcal L}\eta_HH(x)\qquad(x\in J).
+\end{equation}
+By \eqref{eq:moments} it implies $\E f(\rho)\le m_0$ for every $K\in\mathcal C$. (Certificates are the feasible points of the dual of the linear program ``maximize $\int f\,d\mu$ over all probability measures $\mu$ on $J$ with $\int y\,d\mu=0$ and $\int H\,d\mu\le0$ for $H\in\mathcal L$''. This explains how they can be found, but it is not needed for the proof.) A certificate for $f=0$ with $m_0<0$ shows that $\mathcal C$ is empty.
+
+\subsection{The criterion}\label{ss:criterion}
+
+\begin{proposition}\label{prop:cell}
+Let $n\ge3$, and let $\mathcal C$ be a cell. Let $N_1\le N_b$ be a number with $N\le N_1$ for all $K\in\mathcal C$, and put
+\begin{equation}\label{eq:I}
+I=\Bigl[\frac{Y_n}{s_{\max}},\ M_n\min\Bigl(1,\frac{N_1}{\sqrt{\lambda_a}}\Bigr)\Bigr].
+\end{equation}
+Let $r_1>0$, let $P\ge0$ be a bounded nonincreasing function on $(0,\infty)$, let $\gamma$ be a bounded nondecreasing function on $(0,\infty)$, and let $M(v)=\delta+\beta(v-1)+C(v-1)^2$ with $\delta,\beta\in\R$ and $C\ge0$, such that
+\begin{equation}\label{eq:Hcell}
+v^{n+1}\bigl(1-x+P(x)\bigr)+\tfrac1n\bigl(1-x^{-n}\bigr)\le M(v)-\gamma(x)\qquad\Bigl(v\in I,\ x\ge\hat h(v),\ \frac{r_0}{s_b}\le x\le\frac{R_0}{s_a}\Bigr).
+\end{equation}
+Let $\omega$ and $g$ be as in Lemma~\ref{lem:energy}. Let $b,b'\ge0$ and $S_\omega,S_y\in[0,\infty]$ be numbers, and let $\gamma_-$ be a bounded Borel function on $J$, such that for all $K\in\mathcal C$
+\begin{equation}\label{eq:numbers}
+b'\le-\E\omega(\rho)\le b,\quad\|(\omega(\rho))_2\|\le S_\omega,\quad\|(y(\rho))_2\|\le S_y,\quad\E\gamma(\hb)\ge\E\gamma_-(\rho).
+\end{equation}
+Let $c,k,c',k'\in\R$, and define on $J$
+\begin{align*}
+W&=4(n+2)\bigl(\omega^2+(b+b')\omega+bb'\bigr)-(2n+8)\,L_{S_\omega}(\omega-cQ-k)+x^{n-1}g ,\\
+U&=\delta+C\bigl[\nu_4^2\,y^2+(\nu_2^2-\nu_4^2)\,L_{S_y}(y-c'Q-k')\bigr]-\gamma_- .
+\end{align*}
+Let $K\in\mathcal C$ and $D=\E\Psi$, where $\Psi$ is the function in \eqref{eq:master}. Then the following holds.
+\begin{enumerate}
+\item[(a)] $D\ge\E W(\rho)$, $1+\E U(\rho)>0$, and $\log(1+D)\le\frac{n-1}n\log N+\log(1+\E U(\rho))$.
+\item[(b)] If $\E W(\rho)\ge D_1$ and $\E U(\rho)\le T$, then $D_1\le D\le D_T:=N_1^{(n-1)/n}(1+T)-1$.
+\item[(c)] Let $D_1,D_T$ be as in \textup{(b)}, and let $\vartheta\ge0$, $\alpha_0$, $N_0>0$ and $w_0>-1$ be numbers such that $\log(1+x)\ge\alpha_0+\vartheta x$ for $x=\max(D_1,0)$ and for $x=D_T$. Then $\E F(\rho)\le0$, where
+\begin{equation}\label{eq:F}
+F=\alpha_0+\vartheta W-\frac{n-1}n\Bigl(\log N_0-1+\frac{x^n}{N_0}\Bigr)-\log(1+w_0)-\frac{U-w_0}{1+w_0} .
+\end{equation}
+\end{enumerate}
+In \textup{(c)} the numbers $c,k,c',k'$ and the function $\gamma_-$ may be different from those in \textup{(b)}.
+\end{proposition}
+
+\begin{proof}
+(a) By Lemma~\ref{lem:iso}(d) $Y_n/s\le a\le M_n/s$, and $1/s=N/\sqrt\lambda\le\min(1,N_1/\sqrt{\lambda_a})$. So $a\in I$ on $\sph$, and by \eqref{eq:inC} we can put $v=a(u)$ and $x=\hb(u)$ in \eqref{eq:Hcell}. So \eqref{eq:H} holds with $e=M(a)-\gamma(\hb)$. Since $\E t=0$, the linear term of $M$ has mean zero, and by Lemma~\ref{lem:iso}(f), Lemma~\ref{lem:deg2} and the remark after it
+\[
+\E e=\delta+C\,\E t^2-\E\gamma(\hb)\le\E U(\rho).
+\]
+So Proposition~\ref{prop:master} gives $1+D\le\ell^{n-1}(1+\E U(\rho))$. The left side is at least $1$, and $\ell^{n-1}=N^{(n-1)/n}$. This is the second and the third claim. For the first one, let $m=-\E\omega(\rho)$. Since $b'\le m\le b$, we have $(m-b)(m-b')\le0$, that is, $-(\E\omega(\rho))^2\ge(b+b')\E\omega(\rho)+bb'$. By Lemma~\ref{lem:energy}, \eqref{eq:gap} for the function $\omega(\rho)$, and Lemma~\ref{lem:deg2}
+\[
+D\ge\E|\nabla\omega(\rho)|^2+\E[\rho^{n-1}g(\rho)]\ge4(n+2)\bigl(\E\omega(\rho)^2-(\E\omega(\rho))^2\bigr)-(2n+8)\|(\omega(\rho))_2\|^2+\E[\rho^{n-1}g(\rho)]\ge\E W(\rho).
+\]
+
+(b) is an immediate consequence of (a) and $N\le N_1$.
+
+(c) Since $\Psi\ge0$, $D$ lies between $\max(D_1,0)$ and $D_T$. The logarithm is concave, so $\log(1+D)\ge\alpha_0+\vartheta D\ge\alpha_0+\vartheta\,\E W(\rho)$. Moreover $\log N\le\log N_0-1+\frac N{N_0}$ and $\log(1+w)\le\log(1+w_0)+\frac{w-w_0}{1+w_0}$ for $w=\E U(\rho)$. Insert this in (a) and use $N=\E\rho^n$.
+\end{proof}
+
+\subsection{How the criterion is used}\label{ss:use}
+All numbers in Proposition~\ref{prop:cell} are obtained by certificates. The number $N_1$ comes from a certificate for $f=x^n$, and $b$, $b'$ from certificates for $\mp\omega$. By Lemma~\ref{lem:deg2} with $S=\infty$ a certificate for $f=(\omega-cQ-k)^2$ gives a first bound $S_\omega$, and certificates for $L_{S_\omega}(\omega-cQ-k)$ improve it; the same is done for $S_y$. For $\gamma_-$ we use one of the following two functions.
+\begin{itemize}
+\item \emph{Plain.} $\gamma_-(x)=\gamma(x/s_b)$. This is allowed because $\hb\ge\rho/s_b$ and $\gamma$ is nondecreasing.
+\item \emph{Broad.} $\gamma_-=\gamma_0+\mathrm{Br}$ as in \eqref{eq:broad}, if $\gamma$ is a step function. The numbers $\bar\mu_j$ are obtained by certificates for the indicator functions of $(X_j,\infty)$.
+\end{itemize}
+We say that the cell $\mathcal C$ is \emph{excluded} in each of the following cases.
+\begin{itemize}
+\item[(E1)] There is a certificate for $f=0$ with $m_0<0$.
+\item[(E2)] There are certificates for $-W$ and for $U$ that give numbers $D_1$ and $T$ with $D_1>D_T$.
+\item[(E3)] There are certificates for $-W$ and for $U$ that give numbers $D_1\le D_T$, and for a function $F$ as in Proposition~\ref{prop:cell}(c) there is a certificate for $-F$ with $m_0<0$.
+\end{itemize}
+In each case $\mathcal C=\emptyset$ by \eqref{eq:moments} and Proposition~\ref{prop:cell}; in the case (E3) the reason is that $\E F(\rho)\ge-m_0>0$ for every $K\in\mathcal C$. In a certificate also the functions $f-m_0$ can be used in the place of $H\in\mathcal L$, if the inequality $\E f(\rho)\le m_0$ has already been proved.
+
+\section{Bodies close to the ball}\label{s:near}
+
+A cell that contains the unit ball is not empty, and here the conclusion must be that the unit ball is the only body in the cell. In this section we give a criterion for the cell
+\begin{equation}\label{eq:cellball}
+\mathcal C_1=(1,\lambda_1,1,\sqrt{\lambda_1}),\qquad1<\lambda_1\le\tfrac{n+2}3 .
+\end{equation}
+By Lemma~\ref{lem:iso}(c) it contains all isotropic bodies with \eqref{P8}, \eqref{eq:norm} and $\lambda\le\lambda_1$. We use the notation of Section~\ref{ss:cert} for this cell. So $r_0=r(1)<1$, $R_0=R(\lambda_1)$, $s_a=1$, $s_b=\lambda_1^{1/(2n)}$, $s_{\min}=1$, $s_{\max}=\sqrt{\lambda_1}$, and we put $I=[Y_n/\sqrt{\lambda_1},M_n]$; by Lemma~\ref{lem:iso}(c),(d) $a\in I$ on $\sph$ for every $K\in\mathcal C_1$. We take $P=0$ and $r_1=r_0$, so that $g=0$ in Lemma~\ref{lem:energy}, and $\omega$ is the function \eqref{eq:omega} with $r_1=r_0$. The values of $\rho$ above a level $x_0>1$ are treated separately. For $f\in\{y,Q,\omega\}$ let
+\[
+\hat f(x)=f(\min(x,x_0)),\qquad\tilde f(x)=f(x)-\hat f(x)\ge0\qquad(x\in J).
+\]
+We need two more facts.
+
+\begin{lemma}\label{lem:FK}
+Let $n\ge4$, let $f\ge0$ be a Lipschitz function on $\sph$ that vanishes outside an open set of measure at most $B_\sigma\in(0,1)$, and let $\beta_\sigma$ be the radius of the caps of measure $B_\sigma$. Let $j$ be the first positive zero of the Bessel function $J_{(n-3)/2}$. Then
+\[
+\E|\nabla f|^2\ge\Bigl(\frac{j^2}{\beta_\sigma^2}-\frac{(n-1)(n-2)}6\Bigr)\E f^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+By spherical symmetrization \cite{Spe73} we may assume that $f(w)=u(\theta)$ depends only on the geodesic distance $\theta$ of $w$ from a fixed point and that $u$ is a Lipschitz function on $[0,\beta_\sigma]$ with $u(\beta_\sigma)=0$. Put $p=\frac{n-2}2\ge1$ and $v=u\sin^p\theta$. All integrals are over $(0,\beta_\sigma)$. Integration by parts gives
+\[
+\int u'^2\sin^{2p}\theta\,d\theta=\int(v'-pv\cot\theta)^2d\theta=\int v'^2d\theta+p(p-1)\int\frac{v^2}{\sin^2\theta}\,d\theta-p^2\int v^2d\theta .
+\]
+Since $\frac1{\sin^2\theta}\ge\frac1{\theta^2}+\frac13$ on $(0,\pi)$ and $\frac{p(p-1)}3-p^2=-\frac{(n-1)(n-2)}6$, it remains to show that $\int v'^2+p(p-1)\int\theta^{-2}v^2\ge(j/\beta_\sigma)^2\int v^2$. Let $v=\theta^p\tilde u$. The same integration by parts shows that the left side is $\int\tilde u'^2\theta^{2p}d\theta$, and $\int v^2=\int\tilde u^2\theta^{2p}d\theta$. Since $2p=n-2$, the claim is the inequality of Rayleigh and Ritz for the radial function $\tilde u(|x|)$ in the ball of radius $\beta_\sigma$ in $\R^{n-1}$, whose first Dirichlet eigenvalue is $(j/\beta_\sigma)^2$.
+\end{proof}
+
+\begin{lemma}\label{lem:kernel}
+Let $f$ be a Borel function on $\sph$ with $0\le f\le m$ and $\E f\le B$. Put $J_n=\int_0^\pi\sin^{n-2}\theta\,d\theta$. Then for every $\beta_0\in(0,\frac\pi2]$
+\[
+\E(\cR f)^2\le\kappa\,\E f,\qquad\kappa=\frac{J_n}{J_{n-1}}\Bigl[\frac B{\sin\beta_0}+\frac{2m}{J_n}\int_0^{\beta_0}\Bigl(\frac1{\sin\theta}-\frac1{\sin\beta_0}\Bigr)\sin^{n-2}\theta\,d\theta\Bigr].
+\]
+\end{lemma}
+
+\begin{proof}
+Let $w\in\sph$. If $u$ is uniformly distributed on $\sph\cap w^\perp$ and $w'$ is uniformly distributed on $\sph\cap u^\perp$, then the angle $\theta$ between $w$ and $w'$ has a density proportional to $\sin^{n-3}\theta$ on $(0,\pi)$, because $\sph\cap u^\perp$ is a sphere of dimension $n-2$ that contains $w$. Under $\sg$ the density is proportional to $\sin^{n-2}\theta$. By rotation invariance $\cR^2f(w)=\frac{J_n}{J_{n-1}}\E_{w'}[f(w')/\sin\theta(w,w')]$. Now $\frac1{\sin\theta}\le\frac1{\sin\beta_0}+\bigl(\frac1{\sin\theta}-\frac1{\sin\beta_0}\bigr)_+$, and the positive part is different from zero only for $\theta<\beta_0$ and for $\theta>\pi-\beta_0$. So $\cR^2f\le\kappa$, and $\E(\cR f)^2=\E[f\,\cR^2f]\le\kappa\,\E f$, since $\cR$ is symmetric.
+\end{proof}
+
+\begin{proposition}\label{prop:near}
+Let $n\ge4$, $\lambda_1>1$, $x_0\in(1,R_0)$. Let $C,g_1,g_2\ge0$ and
+\[
+\gamma(x)=\frac{g_1\xi^2}{1+g_2\xi},\quad\xi=\max(x-1,0),
+\]
+be such that
+\begin{equation}\label{eq:Hball}
+v^{n+1}(1-x)+\tfrac1n\bigl(1-x^{-n}\bigr)\le C(v-1)^2-\gamma(x)\qquad\Bigl(v\in I,\ x\ge\hat h(v),\ x\le R_0\Bigr).
+\end{equation}
+Let $N_1,b,B_Q,B_y,B_\sigma,T_1$ be positive numbers such that for every $K\in\mathcal C_1$
+\begin{equation}\label{eq:nearnumbers}
+N\le N_1,\quad-\E\omega(\rho)\le b,\quad\E\tilde Q(\rho)\le B_Q,\quad\E\tilde y(\rho)\le B_y,\quad\sg\{\rho>x_0\}\le B_\sigma<1,\quad C\,\E t^2\le T_1 .
+\end{equation}
+Let $\Lambda$ be a number with $0\le\Lambda\le\frac{j^2}{\beta_\sigma^2}-\frac{(n-1)(n-2)}6$, where $j$ and $\beta_\sigma$ are as in Lemma~\ref{lem:FK}, let $\kappa$ be the number in Lemma~\ref{lem:kernel} for $B=B_y$, $m=y(R_0)-y(x_0)$ and some $\beta_0$, and put
+\[
+d=\frac{\omega'(1)}{n-1},\qquad b_1=b+d\,B_y,\qquad L=\frac{n-1}n\log N_1+T_1,\qquad\vartheta=\frac L{e^L-1} .
+\]
+Let $c,c'\in\R$, $\eps,\eps'>0$, and define on $J$
+\begin{align*}
+E_\omega&=(1+\eps)(\hat\omega-c\hat Q)^2+(1+\eps^{-1})\,c^2d_2B_Q\,\tilde Q,\qquad E_y=(1+\eps)(\hat y-c'\hat Q)^2+(1+\eps^{-1})\,c'^2d_2B_Q\,\tilde Q ,\\
+F&=\vartheta\Bigl\{4(n+2)\bigl(\hat\omega^2-b_1(d\,y-\hat\omega)\bigr)-(2n+8)E_\omega+\Lambda\,\tilde\omega^2\Bigr\}\\
+&\qquad-C\Bigl\{(1+\eps')\bigl(\nu_4^2\,\hat y^2+(\nu_2^2-\nu_4^2)E_y\bigr)+(1+\eps'^{-1})\,\kappa\,\tilde y\Bigr\}+\gamma\Bigl(\frac x{s_b}\Bigr)-\frac{(n-1)(x^n-1)-n(x^{n-1}-1)}n .
+\end{align*}
+If $F(x)\ge\frac14(x-1)^2$ for all $x\in J$, then the unit ball is the only element of $\mathcal C_1$.
+\end{proposition}
+
+\begin{proof}
+Let $K\in\mathcal C_1$. We write $\omega,\hat\omega,\dots$ also for the functions $\omega(\rho),\hat\omega(\rho),\dots$ on $\sph$. We show that $\E F(\rho)\le0$. Then $\E(\rho-1)^2\le0$, so $\rho=1$ and $K=B$.
+
+\emph{Degree two.} Let $f\in\{\omega,y\}$ and $e\in\R$. Since $Q_2=0$, we have $(\hat Q)_2=-(\tilde Q)_2$ and $(\hat f)_2=(\hat f-e\hat Q)_2-e(\tilde Q)_2$. By \eqref{eq:H2} $\|(\tilde Q)_2\|^2\le d_2(\E\tilde Q)^2\le d_2B_Q\E\tilde Q$. So $\|(\hat\omega)_2\|^2\le\E E_\omega$ and $\|(\hat y)_2\|^2\le\E E_y$.
+
+\emph{Energy.} Let $D=\E\Psi$, $P=0$. By Lemma~\ref{lem:energy} $D\ge\E|\nabla\omega|^2=\E|\nabla\hat\omega|^2+\E|\nabla\tilde\omega|^2$, because at almost every point one of the two gradients vanishes. The function $\tilde\omega$ vanishes outside the open set $\{\rho>x_0\}$, so $\E|\nabla\tilde\omega|^2\ge\Lambda\,\E\tilde\omega^2$ by Lemma~\ref{lem:FK}. We claim that
+\begin{equation}\label{eq:meansq}
+d\,y-\hat\omega\ge0\ \text{ on }J,\qquad(\E\hat\omega)^2\le b_1\,\E(d\,y-\hat\omega).
+\end{equation}
+The derivative of $\omega$ with respect to $y$ is $\frac{\omega'(x)}{(n-1)x^{n-2}}=\frac{k(x)^{1/2}x^{-(n-1)/2}}{n-1}$. It decreases in $x$, and at $x=1$ it is $d$. So $\omega\le d\,y$ on $J$, and $\hat\omega\le\omega$; moreover $\tilde\omega\le d\,\tilde y$. As $\E y=0$, $\E(d\,y-\hat\omega)=-\E\hat\omega=-\E\omega+\E\tilde\omega\le b+d\,B_y=b_1$. This implies \eqref{eq:meansq}. Now \eqref{eq:gap} for $\hat\omega$ gives
+\[
+D\ge4(n+2)\,\E\bigl[\hat\omega^2-b_1(d\,y-\hat\omega)\bigr]-(2n+8)\,\E E_\omega+\Lambda\,\E\tilde\omega^2 .
+\]
+
+\emph{The variance of $a$.} We have $t=\cR y=(\cR\hat y-\E\hat y)+(\cR\tilde y-\E\tilde y)$. As in the proof of Lemma~\ref{lem:iso}(f), and by Lemma~\ref{lem:kernel},
+\[
+\E t^2\le(1+\eps')\bigl[\nu_4^2\,\E\hat y^2+(\nu_2^2-\nu_4^2)\,\E E_y\bigr]+(1+\eps'^{-1})\,\kappa\,\E\tilde y .
+\]
+
+\emph{Conclusion.} By \eqref{eq:Hball} and \eqref{eq:inC} the hypothesis \eqref{eq:H} of Proposition~\ref{prop:master} holds with $P=0$ and $e=Ct^2-\gamma(\hb)$. Since $\gamma\ge0$ is nondecreasing and $\hb\ge\rho/s_b$, we get $1+D\le N^{(n-1)/n}(1+w)$ with $w=C\,\E t^2-\E\gamma(\rho/s_b)$. So
+\[
+\log(1+D)\le\frac{n-1}n\log N+w\le\frac{n-1}n(N-1)+w=\E\Bigl[\frac{n-1}n(\rho^n-1)-(\rho^{n-1}-1)\Bigr]+w ,
+\]
+and also $\log(1+D)\le L$. Since $x\mapsto\log(1+x)/x$ is decreasing, $\log(1+D)\ge\vartheta D$. Insert the lower bound for $D$ and the upper bound for $\E t^2$. The result is $\E F(\rho)\le0$.
+\end{proof}
+
+The inequality \eqref{eq:Hball} is delicate only near $v=x=1$, where both sides vanish. There it can be proved by hand.
+
+\begin{lemma}\label{lem:near11}
+Let $n\ge3$, $C\ge\frac{n+1}2$, $v>0$, $\xi\ge0$ and $x=1+\xi$. Then
+\[
+C(v-1)^2-v^{n+1}(1-x)-\tfrac1n\bigl(1-x^{-n}\bigr)\ \ge\ \xi^2\,\Bigl[\frac{n+1}2\Bigl(1-\frac{n+1}{2C}\Bigr)-\frac{(n+1)(n+2)}6\,\xi\Bigr].
+\]
+Moreover, for all $x>0$,
+\begin{equation}\label{eq:G}
+v^{n+1}(1-x)+\tfrac1n(1-x^{-n})\le(v-1)^2\,\frac1n\sum_{i=1}^ni\,v^{i-1},
+\end{equation}
+with equality for $x=1/v$.
+\end{lemma}
+
+\begin{proof}
+By Taylor's formula $x^{-n}\ge1-n\xi+\frac{n(n+1)}2\xi^2-\frac{n(n+1)(n+2)}6\xi^3$, and $v^{n+1}\ge1+(n+1)(v-1)$ by Bernoulli's inequality. So the left side of the first inequality is at least
+\[
+C(v-1)^2+(n+1)(v-1)\xi+\tfrac{n+1}2\xi^2-\tfrac{(n+1)(n+2)}6\xi^3 ,
+\]
+and $C(v-1)^2+(n+1)(v-1)\xi\ge-\frac{(n+1)^2}{4C}\xi^2$. For fixed $v$ the left side of \eqref{eq:G} has the derivative $-v^{n+1}+x^{-n-1}$ in $x$. So its maximum is attained at $x=1/v$, and it is $v^{n+1}-\frac{n+1}nv^n+\frac1n$. This is the right side of \eqref{eq:G}.
+\end{proof}
+
+\section{The computation and the end of the proof}\label{s:comp}
+
+\subsection{Dimensions five and six: the parameters}\label{ss:param}
+For $n=5$ and $n=6$ the constants of Section~\ref{s:iso} are
+\[
+\begin{array}{c|cccccccccc}
+n&\nu_2&\nu_4&d_2&4(n+2)&2n+8&\varphi_n&Y_n&M_n&\frac{n+2}3&j\\\hline
+5&\frac14&\frac18&14&28&18&0.35434\ldots&0.81468\ldots&1.53960\ldots&\frac73&3.8317\ldots\\[2pt]
+6&\frac15&\frac3{35}&20&32&20&0.36012\ldots&0.80159\ldots&1.57429\ldots&\frac83&4.4934\ldots
+\end{array}
+\]
+
+\emph{Close to the ball.} We use Proposition~\ref{prop:near} with $\lambda_1=1.01$ for $n=5$ and $\lambda_1=1.003$ for $n=6$. The numbers in \eqref{eq:nearnumbers} are obtained by certificates for the cell $\mathcal C_1$; for $T_1$ one uses that by Lemma~\ref{lem:iso}(f) and Lemma~\ref{lem:deg2} $\E t^2\le\E\bigl[\nu_4^2\,y^2+(\nu_2^2-\nu_4^2)(y-c'Q)^2\bigr]$. Table~\ref{tab:near} contains the free parameters, upper bounds for $N_1$, $b$, $B_Q$, $B_y$, $B_\sigma$ and $\kappa$, and lower bounds for the admissible number $\Lambda$ and for $\vartheta$. (In the tables the intervals are rounded outward, $C$ upward and $g_1$ downward; the exact parameters are in the files listed in Section~\ref{ss:files}.) Decimal fractions such as $1.003$ stand for the nearest double precision numbers. The result is $F(x)\ge\frac14(x-1)^2$ on $J$ in both cases.
+
+\begin{table}[ht]
+\caption{Bodies close to the ball: Proposition~\ref{prop:near}.}\label{tab:near}
+\begin{tabular}{c|cccccccccc}
+$n$&$\lambda_1$&$J$&$x_0$&$\eps$&$\eps'$&$c$&$c'$&$C$&$g_1$&$g_2$\\\hline
+$5$&$1.01$&$[0.6546,1.7407]$&$1.5$&$0.2$&$0.17$&$0.026$&$0.26$&$5.5788$&$1.2997$&$4.3$\\
+$6$&$1.003$&$[0.6123,1.8737]$&$1.3$&$0.34$&$0.29$&$0.033$&$0.374$&$8.7184$&$2.0111$&$5.9$
+\end{tabular}
+
+\medskip
+\begin{tabular}{c|cccccccc}
+$n$&$N_1\le$&$b\le$&$B_Q\le$&$B_y\le$&$B_\sigma\le$&$\Lambda\ge$&$\kappa\le$&$\vartheta\ge$\\\hline
+$5$&$1.00418$&$0.00180$&$0.0111$&$0.00148$&$0.00148$&$160$&$0.0096$&$0.9962$\\
+$6$&$1.00136$&$0.00066$&$0.0048$&$0.00103$&$0.00150$&$126$&$0.0066$&$0.9939$
+\end{tabular}
+\end{table}
+
+\emph{The other bodies.} The remaining interval $\lambda_1\le\lambda\le\frac{n+2}3$ is divided into intervals $[\lambda_a,\lambda_b]$. For each of them certificates for the cell $(\lambda_a,\lambda_b,1,\sqrt{\lambda_b})$ give bounds $N_-\le N\le N_+$ (for $n=5$ we take $N_-=1$), and $[N_-,N_+]$ is divided into parts $[N_a,N_b]$. Every cell $(\lambda_a,\lambda_b,N_a,N_b)$ obtained in this way is excluded by one of the criteria (E1), (E2), (E3) of Section~\ref{ss:use}. Close to the upper end of the interval no division in $N$ is necessary: the cells $(\lambda_a,\lambda_b,1,\sqrt{\lambda_b})$ themselves are excluded by (E1). Table~\ref{tab:cells} shows the numbers of the cells.
+
+\begin{table}[ht]
+\caption{Bodies that are not close to the ball: the numbers of the cells.}\label{tab:cells}
+\begin{tabular}{l|c|c}
+&$n=5$&$n=6$\\\hline
+interval of $\lambda$ with a division in $N$&$[1.01,\,2.1126]$&$[1.003,\,2.4306]$\\
+number of intervals $[\lambda_a,\lambda_b]$ in it&$31$&$51$\\
+number of cells $(\lambda_a,\lambda_b,N_a,N_b)$&$200$&$313$\\
+\quad excluded by (E1)&$36$&$3$\\
+\quad excluded by (E2)&$96$&$204$\\
+\quad excluded by (E3)&$68$&$106$\\
+smallest lower bound for $\E F(\rho)$ in (E3)&$8.8\cdot10^{-6}$&$2.2\cdot10^{-4}$\\
+number of further intervals $[\lambda_a,\lambda_b]$, excluded by (E1)&$3$&$4$
+\end{tabular}
+\end{table}
+
+For $n=5$ the simplest version of Proposition~\ref{prop:cell} is sufficient: $P=0$, $r_1=r_0$, $g=0$, $S_\omega=S_y=\infty$ (so $L_S(z)=z^2$), $\delta=\beta=0$, and in (E2) $\gamma_-=0$. The function $\gamma\ge0$ is of the form $\frac{g_1\xi^2}{1+g_2\xi}$, $\xi=\max(x-1,0)$, in 80 cells, and in the other 84 cells to which (E2) or (E3) is applied it is a step function with steps at $1+\frac i{50}$; in (E3) we use the plain function $\gamma_-(x)=\gamma(x/s_b)$.
+
+For $n=6$ all features of Proposition~\ref{prop:cell} are used. We have $r_1=\max(r_0,0.8\,s_a)$, in three cells $r_1=\max(r_0,0.9\,s_a)$. The numbers $\delta$, $\beta$ and $C$ of the majorant $M$ satisfy $0\le\delta<0.07$, $-0.38<\beta<0.36$ and $0\le C<10.6$; in 82 cells $C=0$, so $M$ is affine and the variance of $a$ is not needed at all. The function $\gamma$ is a step function with steps at $1+\frac i{50}$, $1\le i\le60$, and $P$ is a step function on $[\frac{r_0}{s_b},1)$ with $3000$ steps, constant on $(0,\frac{r_0}{s_b}]$, and $P=0$ on $[1,\infty)$. In $152$ of the cells the broad function $\gamma_-$ is used, with the levels $X_j=1.04,1.09,\dots,1.59$ and $1.6,1.7,1.8,\dots$ below $R_0$.
+
+\begin{remark}\label{rem:example}
+Here is a certificate of the simplest type (E1). Let $n=6$ and $2.6485\le\lambda\le\frac83$. Then $J\subset[0.9965,3.0551]$. By \eqref{eq:cp} $c_1=0.91834\ldots$, so $c_1\lambda^{1/2}\ge1.4945$ and $\E[1.4945\,\rho^6-\rho^7]\le0$ by Lemma~\ref{lem:moments}(a). But
+\[
+x^5-1+0.2085\,\bigl(1.4945\,x^6-x^7\bigr)>0\qquad(0.9965\le x\le3.0551),
+\]
+and the mean of the left side for $x=\rho$ is at most $0$. So there is no isotropic body in $\R^6$ with such a $\lambda$; equation \eqref{P8} is not needed here. The certificates of type (E2) and (E3) have the same structure, but $f$ is composed of the functions in Proposition~\ref{prop:cell}. In all certificates for the cells of Tables~\ref{tab:near} and~\ref{tab:cells} at most five of the multipliers $\eta_H$ are different from zero.
+\end{remark}
+
+\subsection{What is verified, and how}\label{ss:verify}
+The certificates were found with linear programming in floating point arithmetic. For the proof this is irrelevant. What has to be verified is a finite list of inequalities, and this is done in interval arithmetic (with one simple exception, see (5)): every real number is represented by an interval with end points in double precision, and after every operation the interval is enlarged by at least one unit in the last place on both sides (by at least eight units for the values of $\log$, $\exp$, $\sin$, $\cos$ and $\arccos$ from the C library). The certificate files contain the numbers $\lambda_a,\lambda_b,N_a,N_b$, the free parameters and the multipliers $m_1$, $\eta_H$, $w_{ij}$. All other quantities are computed by the verifying program as described below; for $n=5$ the files also contain proposed values of the constants $m_0$, of $A_p+l_ps_{\max}$ and of the values of $\gamma$, and the program proves that they are admissible.
+
+\emph{(1) The function $\chi_*$.} We take $\theta_i=\frac i{20000}$, $0\le i\le20000$. The integrals $I_j(\theta)$ in \eqref{eq:phichi} are polynomials in $\theta$.
+
+\emph{(2) The numbers $A_p$, $l_p$ in \eqref{eq:list}.} The integrals $I^\beta_p$ are nondecreasing in $\beta$. So their values at the points of a partition of $[0,1]$ into at least $12000$ intervals give enclosures of $\Phi(\beta)$ and of $C_p(\beta)$ on each of the intervals. For given $l_p$ this gives an admissible $A_p$. The number $l_p\ge0$ is chosen such that $A_p+l_ps_{\max}$ is small (for $p=1$: such that $A_1-l_1s_{\max}$ is large).
+
+\emph{(3) Certificates.} For given $m_1$ and $\eta_H$ the best constant $m_0$ in \eqref{eq:certificate} is the supremum over $J$ of the explicit function $f-m_1y-\sum_H\eta_HH$ of one variable. The interval $J$ is divided at all points where step functions jump. On each part the function is continuously differentiable, and its derivative is Lipschitz (the function $L_S$ is not twice differentiable at $\pm F$; there the interval for the second derivative contains both one-sided values). On an interval $X$ with the midpoint $c$ it is bounded by the Taylor formula $f(c)+f'(c)(x-c)+\frac12f''(X)(x-c)^2$, and the intervals are bisected until the upper bound for the supremum is sufficiently close to a value of the function, or until the required sign is proved.
+
+\emph{(4) The inequality \eqref{eq:Hcell}.} For fixed $v$ the function $x\mapsto v^{n+1}(1-x)+\frac1n(1-x^{-n})$ increases for $x\le\frac1v$ and decreases for $x\ge\frac1v$. So its supremum over $x\ge x'$ is attained at $\max(x',\frac1v)$. Let $y_0=0$ and $y_i=1+\frac i{50}$ for $i\ge1$, and let $\gamma_i$ be the value of $\gamma$ on $[y_i,y_{i+1})$. By bisection in $v$ it is proved that
+\[
+\sup\bigl\{v^{n+1}(1-x)+\tfrac1n(1-x^{-n}):x\ge\max(\hat h(v),y_i)\bigr\}\le M(v)-\gamma_i\qquad(v\in I).
+\]
+This is \eqref{eq:Hcell} for $P=0$. For $n=6$ the values $0\le\gamma_0\le\gamma_1\le\dots$ are computed in this way as large as possible. Then $[\frac{r_0}{s_b},1)$ is divided into $3000$ intervals $[x_i,x_{i+1})$, and the value $P_i$ of $P$ on this interval is the maximum of $0$ and of a lower bound for
+\[
+\min\Bigl\{v^{-n-1}\Bigl(M(v)-\gamma_0-\tfrac1n\bigl(1-x_{i+1}^{-n}\bigr)\Bigr):v\in I,\ \hat h(v)\le x_{i+1}\Bigr\}-(1-x_i),
+\]
+diminished, if necessary, to $P_{i-1}$ (so $P$ is nonincreasing). If there is no $v\in I$ with $\hat h(v)\le x_{i+1}$, then \eqref{eq:Hcell} is no condition for $P_i$, and the program takes $1$ or $0$ in the place of this lower bound. This implies \eqref{eq:Hcell}. If $\gamma$ is of the form $\frac{g_1\xi^2}{1+g_2\xi}$, and also for \eqref{eq:Hball}, the same argument is applied to a fine partition of the range of $x$: on $1+\xi_1\le x\le1+\xi_2$ the function $\gamma$ is replaced by its value at $1+\xi_2$, and $x'=\max(\hat h(v),1+\xi_1)$. For $0\le\xi\le0.02$ we use Lemma~\ref{lem:near11} instead. For $x\le1$, where $\gamma=0$, the inequality follows from \eqref{eq:G} if $\frac1n\sum_{i=1}^niv^{i-1}\le C$, and for the other $v\in I$ we take $x'=\hat h(v)$.
+
+\emph{(5) The function $g$.} $J$ is divided into intervals of length at most $10^{-4}$, and $[1,R_0/r_0]$ into $1600$ intervals for $v$. On each product of two such intervals the expression in \eqref{eq:g} is bounded from below; here one uses that $k$ is decreasing, that $v\mapsto v-1-k(v^2-1)$ is concave for fixed $k$, and that $P$ is nonincreasing. (Here \texttt{verify6.cpp} uses ordinary double precision and subtracts $10^{-12}$ at the end. For each value only a few operations with terms below $200$ are needed, so the rounding errors are much smaller than $10^{-12}$.) In the function $W$ the product $x^{n-1}g$ is replaced by the resulting lower bound, which is a step function.
+
+\emph{(6) Caps.} The measure of a cap of radius $\beta$ is $\frac14(2-3\cos\beta+\cos^3\beta)$ for $n=5$ and $\frac1{12\pi}(12\beta-8\sin2\beta+\sin4\beta)$ for $n=6$. This is used for $\Lambda(\bar\mu_j,\theta)$ in \eqref{eq:broad} and for $\beta_\sigma$ in Lemma~\ref{lem:FK}. The number $j$ is replaced by the lower bound $3.8317$ for $n=5$, and by $4.4934$ for $n=6$, where $j$ is the first positive solution of $\tan j=j$.
+
+\emph{(7) Cells close to the ball.} The function $F(x)-\frac14(x-1)^2$ vanishes together with its first derivative at $x=1$. In a neighbourhood of $1$ it is shown that its second derivative is positive, and on the rest of $J$ that the function is positive.
+
+\emph{(8) Covering.} It is checked that the intervals $[\lambda_a,\lambda_b]$ cover $[1,\frac{n+2}3]$, and that for each of them the intervals $[N_a,N_b]$ cover $[N_-,N_+]$.
+
+\subsection{Files}\label{ss:files}
+The directory \texttt{code} that accompanies this paper contains the following files. The program \texttt{verify5.cpp} performs the whole verification for $n=5$, \texttt{verify6.cpp} for $n=6$ and $\lambda\ge1.003$, and \texttt{region6.cpp} for $n=6$ and $\lambda\le1.003$. The certificates are in \texttt{p8\_n5\_certificates.json}, \texttt{p8\_n6\_certificates.json} and \texttt{region\_n6.json}, and three short scripts \texttt{convert5.py}, \texttt{convert6.py}, \texttt{convert\_region6.py} write them in the input format of the programs (each double precision number is reproduced exactly); \texttt{convert6.py} adds the levels $X_j$ given in Section~\ref{ss:param}, which are not stored in \texttt{p8\_n6\_certificates.json}. The outputs are \texttt{verify5.txt}, \texttt{verify6.txt} and \texttt{region6.txt}. The verification takes less than a minute for $n=5$ and a few minutes for $n=6$ on one processor. The numbers of intervals in $x$ and $v$ are about $7.5\cdot10^4$ and $7.9\cdot10^6$ for $n=5$, and $2.5\cdot10^7$ and $5.1\cdot10^7$ for $n=6$. The certificates were verified a second time by the independent programs \texttt{verify\_n5.py}, \texttt{verify\_n6.py} and \texttt{verify\_region\_n6.py}, which are written in another language and use other enclosures and other partitions; in these programs the certificates are verified in interval arithmetic, but the inequalities \eqref{eq:Hcell} and \eqref{eq:Hball}, the function $g$, the caps and the numbers $A_p+l_ps_{\max}$ are treated only in double precision with a safety margin. The programs with which these certificates were found are also included. They are not needed for the proof. The files for the second proof in dimension six are named in Section~\ref{ss:second}.
+
+\subsection{Proof of Theorem~\ref{thm:main}}\label{ss:proof}
+Let $n\in\{5,6\}$. As explained in Section~\ref{ss:position}, we have to prove \eqref{eq:claim}. Let $K\subset\R^n$ be an isotropic body with \eqref{P8} and \eqref{eq:norm}. By Lemma~\ref{lem:iso}(c) $1\le\lambda\le\frac{n+2}3$ and $1\le N\le\sqrt\lambda$. If $\lambda\le\lambda_1$, then $K$ belongs to the cell \eqref{eq:cellball}. By the computation the hypotheses of Proposition~\ref{prop:near} are satisfied, so $K$ is the unit ball. If $\lambda\ge\lambda_1$, then $K$ belongs to one of the cells counted in Table~\ref{tab:cells}. But by the computation each of these cells is excluded, so it is empty. This is a contradiction. Hence $K$ is the unit ball.\qed
+
+\subsection{A second proof in dimension six}\label{ss:second}
+The following proof of Theorem~\ref{thm:main} for $n=6$ does not use Propositions~\ref{prop:cell} and \ref{prop:near}, and it has its own certificates. It uses the function $P(x)=\frac{(1-x)^2}{2x}$ of Remark~\ref{rem:special}(b), also for the bodies close to the ball. The number of the cells is smaller, and all functions of $\rho$ that occur are polynomials on finitely many intervals.
+
+Let $n=6$, and let $\mathcal C$ be a cell. We use the notation of Section~\ref{ss:cert} with two changes. In the definition of $\chi_*$ we use all $\theta\in[0,1]$, and the list $\mathcal L$ consists of the four functions in the first line of \eqref{eq:list} and of the functions of the form in its third line for $p\in\{3,4,6,8,12,20\}$ and for $p=1$.
+
+\emph{The upper bound.} Let $\delta,C\ge0$, $\beta\in\R$, and let $\gamma=\sum_i\delta_i\one_{[y_i,\infty)}$ with $\delta_i\ge0$, $y_i>0$ be a step function such that
+\begin{equation}\label{eq:Hsecond}
+v^7\Bigl(\frac1x-x\Bigr)+\frac13\bigl(1-x^{-6}\bigr)\le\delta+\beta(v-1)+C(v-1)^2-\gamma(x)\qquad\Bigl(\frac{Y_6}{s_{\max}}\le v\le\frac{M_6}{s_{\min}},\ x\ge\hat h(v)\Bigr).
+\end{equation}
+By Lemma~\ref{lem:iso}(d) and \eqref{eq:inC} we can put $v=a(u)$, $x=\hb(u)$. So Remark~\ref{rem:special}(b) and $\E t=0$ give for every $K\in\mathcal C$
+\begin{equation}\label{eq:second1}
+\E\bigl[\rho^4+\tfrac14|\nabla\rho^2|^2\bigr]\ \le\ N^{2/3}\bigl(1+\delta+C\,\E t^2-\E\gamma(\hb)\bigr).
+\end{equation}
+
+\emph{Degree two.} Let $x_1,x_2>0$, $\eps,\eps'>0$ and $c,k_0,c',d_0\in\R$. Put $\hat Q(x)=Q(\min(x,x_1))$, $\tilde Q=Q-\hat Q$, and with $G=y-c'Q$ put $\hat G(x)=G(\min(x,x_2))$, $\tilde G=G-\hat G$. Let $\E\tilde Q(\rho)\le B_Q$ and $\E|\tilde G(\rho)|\le B_G$ for all $K\in\mathcal C$. Since $(Q(\rho))_2=0$, the functions $\rho^2$ and $(\rho^2-c\hat Q-k_0)-c\tilde Q$ have the same part of degree $2$, and so have $y(\rho)$ and $(\hat G-d_0)+\tilde G$. Hence by \eqref{eq:H2}
+\begin{align*}
+\|(\rho^2)_2\|^2&\le\E E_1(\rho),&E_1&=(1+\eps)(x^2-c\,\hat Q-k_0)^2+20(1+\eps^{-1})\,c^2B_Q\,\tilde Q,\\
+\|(y(\rho))_2\|^2&\le\E E_2(\rho),&E_2&=(1+\eps')(\hat G-d_0)^2+20(1+\eps'^{-1})\,B_G\,|\tilde G| .
+\end{align*}
+
+\emph{One cell.} Let $|\E\rho^2-m|\le\eta$ for all $K\in\mathcal C$. Then $\E\rho^4-(\E\rho^2)^2\ge\E(\rho^2-m)^2-\eta^2$. So by \eqref{eq:gap} for the function $\rho^2$ the left side of \eqref{eq:second1} is at least $\E[\rho^4+8(\rho^2-m)^2-8\eta^2-5E_1(\rho)]$. On the right side we use Lemma~\ref{lem:iso}(f), \eqref{eq:broad} with $\gamma_0=0$, and $N^{2/3}\le N_0^{2/3}+\frac23N_0^{-1/3}(N-N_0)$ with a number $N_0>0$. The result is $\E F(\rho)\le0$ for
+\begin{equation}\label{eq:Fsecond}
+\begin{split}
+F=x^4&+8(x^2-m)^2-8\eta^2-5E_1-N_0^{2/3}-\tfrac23N_0^{-1/3}(x^6-N_0)\\
+&-N_b^{2/3}\bigl(\delta+C\bigl[\nu_4^2\,y^2+(\nu_2^2-\nu_4^2)E_2\bigr]\bigr)+N_a^{2/3}\,\mathrm{Br} .
+\end{split}
+\end{equation}
+So $\mathcal C$ is empty if there is a certificate for $-F$ with $m_0<0$.
+
+\emph{Cells close to the ball.} Let $\delta=\beta=0$, $k_0=N_0=1$, $d_0=0$, and let $m_1\le1$ be a number with $\E\rho^2\ge m_1$ for all $K\in\mathcal C$. By H\"older's inequality and \eqref{eq:norm} $\E\rho^2\le1$. So $(\E\rho^2-m_1)(1-\E\rho^2)\ge0$, that is, $(\E\rho^2)^2\le(1+m_1)\E\rho^2-m_1$. Therefore $\E F(\rho)\le0$ remains true if the terms $8(x^2-m)^2-8\eta^2$ in \eqref{eq:Fsecond} are replaced by $8\bigl(x^4-(1+m_1)x^2+m_1\bigr)$. Let $F_1$ be this function. If
+\begin{equation}\label{eq:ballsecond}
+F_1(x)-\tfrac{16}5(1-m_1)\,y(x)\ \ge\ \tfrac12(x-1)^2\qquad(x\in J),
+\end{equation}
+then $\E(\rho-1)^2\le0$, because $\E y(\rho)=0$. So the unit ball is the only body that can belong to $\mathcal C$.
+
+\emph{The computation.} The interval $[1,\frac83]$ is divided into $44$ intervals $[\lambda_a,\lambda_b]$. For each of them certificates for the cell $(\lambda_a,\lambda_b,1,\sqrt{\lambda_b})$ give bounds $N_-\le N\le N_+$, and $[N_-,N_+]$ is divided into parts. The result is a list of $105$ cells. Two of them cover the bodies with $\lambda\le1.03$, and for these two \eqref{eq:ballsecond} holds. One cell is excluded by (E1), and for each of the other $102$ cells there is a certificate for $-F$ with $m_0<0$. In all cells $w_{i0}=0$ in \eqref{eq:broad}. All inequalities for functions of $x$ have the form $p>0$ on an interval $[\bar x-r,\bar x+r]$ with a polynomial $p$. If $p(\bar x+r\tau)=\sum_ip_i\tau^i$, then $p_0>\sum_{i\ge1}|p_i|$ is sufficient, and otherwise the interval is halved. In \eqref{eq:ballsecond} the double zero at $x=1$ is divided out. The inequality \eqref{eq:Hsecond} is proved as in Section~\ref{ss:verify}(4): for fixed $v$ the left side increases in $x$ up to the solution $x_v$ of $v^7(x^5+x^7)=2$ and decreases afterwards. For $\gamma=0$ and $v$ close to $1$ one uses that its value $\psi$ at $x_v$, as a function of $b=v^7$, satisfies $\psi(1)=\psi'(1)=0$ and $\psi''(b)=\frac{x_v^4(1+x_v^2)^3}{2(5+7x_v^2)}$. The certificates are in the file \texttt{second\_n6\_certificates.json}. The program \texttt{second\_n6.py} proves all inequalities in ball arithmetic with a precision of $200$ bits, and it checks that the cells cover all $\lambda\in[1,\frac83]$ and all $N$. The program \texttt{second\_n6.cpp} does the same in interval arithmetic, without common code and with other enclosures; its input is written by \texttt{convert\_second\_n6.py}. The outputs are \texttt{second\_n6.txt} and \texttt{second\_n6\_cpp.txt}. This proves \eqref{eq:claim}, and with it Theorem~\ref{thm:main}, for $n=6$ a second time.
+
+\section{Explicit neighbourhoods of the ellipsoids in every dimension}\label{s:local}
+
+In the dimensions in which Problem~8 is open one knows by \cite{ANRY21} that a solution is an ellipsoid if it is sufficiently close to the ball. In this section we prove Theorem~\ref{thm:local}, which contains explicit bounds. The proof is independent of Sections~\ref{s:iso}--\ref{s:comp}. The normalization is different: instead of \eqref{eq:norm} we shall assume $\E h_K=1$. As in Section~\ref{ss:notation}, $f_k$ is the part of degree $k$ of $f\in L^2(\sph)$. We need the multipliers of $\cR$ with their signs: on $\cH_k$, $k$ even, $\cR$ is the multiplication by $(-1)^{k/2}\nu_k$, where $\nu_2,\nu_4$ are the numbers in \eqref{eq:nu}, $\nu_6=\frac{15}{(n-1)(n+1)(n+3)}$, and $\nu_k$ is decreasing in $k$ \cite[Lemma~3.4.7]{Gro96}.
+
+\subsection{Two consequences of the Alexandrov--Fenchel inequality}
+
+\begin{proposition}\label{prop:AF}
+Let $n\ge3$, and let $K\subset\R^n$ be a convex body with $0$ in its interior such that $dS_K=n\kappa_nf\,d\sg$ with $f\in L^1(\sph)$ and $\E h_K=1$. Let $u=h_K-1$ and $\mu=-\E[uf]/\E f$. Then $\mu<1$ and
+\begin{equation}\label{eq:AF}
+\E|\nabla u|^2-(n-1)\,\E u^2\le(n-1)\,\mu,\qquad\E\rho_K^n\ge(1-\mu)^n\ge1-n\mu .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $V_i=V(K[i],B[n-i])$ be the mixed volume with $i$ copies of $K$ and $n-i$ copies of $B$. By the Alexandrov--Fenchel inequality \cite[Theorem~7.3.1]{Sch14} $V_i^2\ge V_{i-1}V_{i+1}$, so $V_i/V_{i-1}$ does not increase in $i\in\{1,\dots,n\}$. We have $V_0=\kappa_n$, $V_1=\kappa_n\E h_K=\kappa_n$, $V_{n-1}=\frac1nS_K(\sph)=\kappa_n\E f$, $V_n=|K|=\kappa_n\E[h_Kf]=\kappa_n\E\rho_K^n$ and
+\[
+V_2=\kappa_n\Bigl(\E h_K^2-\frac{\E|\nabla h_K|^2}{n-1}\Bigr).
+\]
+For a smooth support function the last formula follows by integration by parts, because the mixed area measure of $K$ and $n-2$ copies of $B$ has the density $h_K+\frac1{n-1}\Delta h_K$ with respect to $n\kappa_n\sg$. In general approximate $K$ by smooth convex bodies $K_i$; then $h_{K_i}\to h_K$ uniformly, $\nabla h_{K_i}\to\nabla h_K$ almost everywhere, and the gradients are bounded.
+
+Now $V_n/V_{n-1}=\E[h_Kf]/\E f=1-\mu>0$. So $V_2/V_1\ge1-\mu$, that is, $1+\E u^2-\frac1{n-1}\E|\nabla u|^2\ge1-\mu$, and $V_n\ge V_0(1-\mu)^n$. The last inequality in \eqref{eq:AF} is Bernoulli's inequality.
+\end{proof}
+
+If $u$ is even, then the left side of the first inequality in \eqref{eq:AF} is
+\begin{equation}\label{eq:AFspec}
+\sum_{k\ge2}(k-1)(k+n-1)\,\|u_k\|^2\ge0,
+\end{equation}
+because $\E u=0$. The coefficients for $k=2,4,6$ are $n+1$, $3(n+3)$ and $5(n+5)$.
+
+\subsection{Proof of Theorem~\ref{thm:local}(a)}
+Let $K$ be as in the theorem, $\eta=\eta_n$, $\Theta=(1+\eta)^{n-1}$ and $\theta=\Theta-1$. After a dilation $\E h_K=1$. Write $h=h_K$, $\rho=\rho_K$, $u=h-1$. The function $u$ is even, and $\E u=0$. We show that $u=0$.
+
+\emph{Step 0: numbers.} Since $(n-1)\eta\le\frac17$ and $(e^z-1)/z$ is increasing,
+\begin{equation}\label{eq:loc0}
+\Theta\le e^{1/7}<1.154,\qquad\theta<0.154,\qquad\theta\le1.0755\,(n-1)\eta .
+\end{equation}
+Let $m=\min\rho=\min h$. Then $\max\rho=\max h\le(1+\eta)m$. Since $\E h=1$, $m\le1\le(1+\eta)m$. So $|u|\le\eta$ and $m\ge\frac1{1+\eta}$. Let $\bar N=\E\rho^{n-1}$. Then $\bar N\ge m^{n-1}\ge\frac1\Theta$.
+
+\emph{Step 1: the harmonics of $\rho^{n-1}$.} We have
+\[
+\rho^{n-1}=1+(n-1)u+G_1-G_2,\qquad G_1=(1+u)^{n-1}-1-(n-1)u\ge0,\qquad G_2=h^{n-1}-\rho^{n-1}\ge0 .
+\]
+Put $X=\|u\|$, $Y=\bigl\|\sum_{k\ge4}u_k\bigr\|$, $Y_6=\bigl\|\sum_{k\ge6}u_k\bigr\|$ and $p=\frac1{n-1}\|G_1-G_2\|$. For $k\ge2$, $(\rho^{n-1})_k=(n-1)u_k+(G_1-G_2)_k$. The hypothesis means that $(\rho^{n-1})_2=0$ (as in the proof of Lemma~\ref{lem:iso}(a)). So $\|u_2\|\le p$ and
+\begin{equation}\label{eq:loc1}
+X^2=\|u_2\|^2+Y^2\le p^2+Y^2 .
+\end{equation}
+
+\emph{Step 2.} Let $\mu$ be as in Proposition~\ref{prop:AF}. By \eqref{eq:AF} and \eqref{eq:AFspec} $\mu\ge0$. We claim that
+\begin{equation}\label{eq:loc2}
+p^2\le0.096\,X^2+\frac{0.162}n\,\mu .
+\end{equation}
+Since $G_1,G_2\ge0$, $\|G_1-G_2\|^2\le\|G_1\|^2+\|G_2\|^2$. By Taylor's formula $G_1\le\frac12(n-1)(n-2)(1+\eta)^{n-3}u^2$. So $\frac1{n-1}\|G_1\|\le\frac{n-2}2\eta\,\Theta X\le\frac\Theta{14}X$ and $\frac1{(n-1)^2}\|G_1\|^2\le0.0068\,X^2$. Next, $G_2\le\max\rho^{n-1}-\min\rho^{n-1}\le\theta m^{n-1}\le\theta$, so $\|G_2\|^2\le\theta\,\E G_2$. Since $h^n-\rho^n=\int_\rho^hn\tau^{n-1}d\tau\ge\frac{n\rho}{n-1}(h^{n-1}-\rho^{n-1})$ and $\rho\ge\frac1{1+\eta}$, we have $G_2\le\frac{(n-1)(1+\eta)}n(h^n-\rho^n)$. By Taylor's formula, $\E u=0$ and \eqref{eq:AF}
+\[
+\E(h^n-\rho^n)\le1+\tfrac12n(n-1)(1+\eta)^{n-2}X^2-(1-n\mu)=n\bigl[\tfrac12(n-1)(1+\eta)^{n-2}X^2+\mu\bigr].
+\]
+Hence $\frac1{(n-1)^2}\|G_2\|^2\le\frac12\theta\Theta X^2+\frac{\theta(1+\eta)}{n-1}\mu$. Here $\frac12\theta\Theta\le0.0889$, and $\frac{\theta(1+\eta)}{n-1}\le1.0755\cdot\frac{22}{21}\cdot\frac1{7n}\le\frac{0.162}n$. This proves \eqref{eq:loc2}.
+
+\emph{Step 3.} We claim that
+\begin{equation}\label{eq:loc3}
+\mu\le\frac{15\,\Theta}{n+3}\,Y_6^2+3\,\Theta\,Yp+0.63\,(Y+p)^2 .
+\end{equation}
+By \eqref{eq:vol} $A_K=\kappa_{n-1}\bar NG$ with $G=\cR(\rho^{n-1}/\bar N)$, and $\E G=1$. So \eqref{P8} says that $f$ is a multiple of $G^{n+1}$. Since $\E G^{n+1}\ge1$ and $\mu\ge0$, $\mu=-\E[uG^{n+1}]/\E G^{n+1}\le-\E[uG^{n+1}]$. Put $\tau=(n+1)(G-1)$. By Bernoulli's inequality and $1+z\le e^z$, $G^{n+1}=1+\tau+\Phi$ with $0\le\Phi\le e^\tau-1-\tau$. Moreover $G\le\max\rho^{n-1}/\bar N\le\Theta$, so $\tau\le\tau_*:=(n+1)\theta$. The function $(e^\tau-1-\tau)/\tau^2$ is increasing on $\R$. So $\Phi\le C_*\tau^2$ with $C_*=(e^{\tau_*}-1-\tau_*)/\tau_*^2$, and with $\E u=0$ and $u\ge-\eta$ we get
+\begin{equation}\label{eq:loc4}
+\mu\le-\E[u\tau]+\eta\,C_*\,\E\tau^2 .
+\end{equation}
+We have $\tau_0=\tau_2=0$ and $\tau_k=\frac{(-1)^{k/2}(n+1)\nu_k}{\bar N}\bigl((n-1)u_k+(G_1-G_2)_k\bigr)$ for even $k\ge4$. In $-\E[u\tau]$ the term $(n-1)u_4$ gives a negative contribution. Since $\nu_k\le\nu_6$ for $k\ge6$ and $\nu_k\le\nu_4$ for $k\ge4$,
+\[
+-\E[u\tau]\le\frac{n+1}{\bar N}\bigl[(n-1)\nu_6Y_6^2+\nu_4\,Y\,(n-1)p\bigr]\le\Theta\Bigl[\frac{15\,Y_6^2}{n+3}+3\,Yp\Bigr],
+\]
+and $\E\tau^2\le\frac{(n+1)^2\nu_4^2}{\bar N^2}(n-1)^2(Y+p)^2\le9\,\Theta^2(Y+p)^2$. It remains to show that $\eta\,C_*\le0.052$, because $9\Theta^2\cdot0.052<0.63$.
+
+Since $z/\log z$ is increasing for $z\ge3$ and $11.2\log41>41$, $11.2\log42<42$, we have $\eta=\frac1{7n}$ for $3\le n\le41$ and $\eta=\frac{8\log n}{5n^2}$ for $n\ge42$. For $3\le n\le41$ \eqref{eq:loc0} gives $\tau_*\le1.0755\,\frac{n^2-1}{7n}\le z:=0.15365\,n$, and
+\[
+\eta\,C_*\le\frac{e^z-1-z}{7n\,z^2}=\frac{0.15365}7\cdot\frac{e^z-1-z}{z^3}\le0.02195\cdot2.15<0.048,
+\]
+because $(e^z-1-z)/z^3=\sum_{i\ge2}z^{i-3}/i!$ is a convex function of $z>0$, and at the ends $z=0.46095$ and $z=6.29965$ of the range it is smaller than $1.28$ and $2.15$. For $n\ge42$ we have $\tau_*\le1.0755\cdot1.6\log n\le z:=1.7208\log n$ and $\eta\,C_*\le\frac{1.6\log n}{n^2}\cdot\frac{e^z}{z^2}\le\frac{0.5404\,n^{-0.2792}}{\log n}\le0.051$. This proves \eqref{eq:loc3}.
+
+\emph{Step 4: conclusion.} By \eqref{eq:AF}, \eqref{eq:AFspec} and \eqref{eq:loc3}
+\[
+3(n+3)(Y^2-Y_6^2)+5(n+5)Y_6^2\le(n-1)\mu\le(n-1)\Bigl[\frac{15\,\Theta}{n+3}\,Y_6^2+3\,\Theta\,Yp+0.63(Y+p)^2\Bigr].
+\]
+Since $\frac{15\Theta(n-1)}{n+3}<17.4<2n+16=5(n+5)-3(n+3)$, it follows that
+\begin{equation}\label{eq:loc5}
+3(n+3)\,Y^2\le(n-1)\bigl[3\,\Theta\,Yp+0.63\,(Y+p)^2\bigr].
+\end{equation}
+
+Suppose that $Y>0$, and let $v=p/Y$. By \eqref{eq:loc2}, \eqref{eq:loc1}, \eqref{eq:loc3} and $Y_6\le Y$
+\[
+v^2\le0.096(1+v^2)+\frac{0.162}n\Bigl[\frac{15\Theta}{n+3}+3\Theta v+0.63(1+v)^2\Bigr],
+\]
+and \eqref{eq:loc5} gives $\frac{3(n+3)}{n-1}\le3.462\,v+0.63(1+v)^2$. If $3\le n\le9$, then the first inequality implies $0.8699\,v^2\le0.2550\,v+0.2859$, so $v<0.74$, and the right side of the second one is smaller than $4.47$; but $\frac{3(n+3)}{n-1}\ge4.5$. If $n\ge10$, then the first inequality implies $0.8937\,v^2\le0.0766\,v+0.1278$, so $v<0.43$, and the right side of the second one is smaller than $2.78$; but $\frac{3(n+3)}{n-1}>3$. In both cases this is a contradiction. So $Y=0$. Then $X\le p$ by \eqref{eq:loc1}, $\mu\le0.63\,p^2$ by \eqref{eq:loc3}, and \eqref{eq:loc2} gives $p^2\le(0.096+0.054\cdot0.63)\,p^2$. So $p=0$, $X=0$, $h=1$, and $K=B$.\qed
+
+\subsection{The position}
+For a symmetric matrix $H$ let $|H|=(\tr H^2)^{1/2}$.
+
+\begin{lemma}\label{lem:gauss}
+Let $n\ge3$, let $H$ be a symmetric matrix with $\tr H=0$, and let $W_\tau(w)=|e^{\tau H}w|^{-1}$ for $w\in\sph$ and $0\le\tau\le1$. Let $\dot W_\tau$ be the derivative in $\tau$. Then
+\begin{align*}
+-\E\dot W_\tau&\ge2\tau|H|^2\,\frac{n-1}{n(n+2)}\,\exp\bigl(-2|H|-\tfrac14e^{2|H|}|H|^2\bigr),\\
+\E|\dot W_\tau|&\le e^{5|H|}\,(1+|H|^2)\,|H|\,\Bigl(\frac2{n(n+2)}\Bigr)^{1/2} .
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+Let $\lambda_1,\dots,\lambda_n$ be the eigenvalues of $H$; so $\sum\lambda_i=0$ and $|\lambda_i|\le|H|$. Let $Z$ be a standard Gaussian vector in $\R^n$. We have $|x|^{-1}=\pi^{-1/2}\int_0^\infty\zeta^{-1/2}e^{-\zeta|x|^2}d\zeta$ for $x\ne0$, and $|Z|$ and $Z/|Z|$ are independent. So $\E|Z|^{-1}\cdot\E W_\tau$ is the mean of $|e^{\tau H}Z|^{-1}$, and with $\zeta=\frac y2$ we obtain
+\[
+\E W_\tau=\la\mathcal P_\tau\ra,\qquad\mathcal P_\tau(y)=\prod_{i=1}^n\Bigl(\frac{1+ye^{2\tau\lambda_i}}{1+y}\Bigr)^{-1/2},
+\]
+where $\la\cdot\ra$ is the mean with respect to the probability density on $(0,\infty)$ that is proportional to $y^{-1/2}(1+y)^{-n/2}$. Let $L(z)=\frac{e^z}{1+e^z}$ and $z_0=\log y$. Then $L'(z)=(2+e^z+e^{-z})^{-1}$, so $e^{-|v|}L'(z_0)\le L'(z_0+v)\le e^{|v|}L'(z_0)$, and $L'(z_0)=\frac y{(1+y)^2}\le\frac14$. Since $\sum\lambda_i=0$,
+\[
+-\frac d{d\tau}\log\mathcal P_\tau=\sum_i\lambda_iL(z_0+2\tau\lambda_i)=\sum_i\lambda_i\bigl[L(z_0+2\tau\lambda_i)-L(z_0)\bigr]
+\]
+lies between $2\tau|H|^2e^{-2|H|}L'(z_0)$ and $2\tau|H|^2e^{2|H|}L'(z_0)$. The upper bound gives $\log\mathcal P_\tau\ge-\frac14e^{2|H|}|H|^2$. So
+\[
+-\E\dot W_\tau=\Bigl\langle\mathcal P_\tau\Bigl(-\frac d{d\tau}\log\mathcal P_\tau\Bigr)\Bigr\rangle\ge2\tau|H|^2\exp\bigl(-2|H|-\tfrac14e^{2|H|}|H|^2\bigr)\Bigl\langle\frac y{(1+y)^2}\Bigr\rangle ,
+\]
+and the last mean is a quotient of two Beta integrals with the value $\frac{n-1}{n(n+2)}$.
+
+For the second claim, $\dot W_\tau=-\la Aw,w\ra\,|e^{\tau H}w|^{-3}$ with $A=He^{2\tau H}$, and $|e^{\tau H}w|^{-3}\le e^{3|H|}$. For symmetric $A$, $\E\la Aw,w\ra^2=\frac{2|A|^2+(\tr A)^2}{n(n+2)}$. Here $|A|\le e^{2|H|}|H|$ and $0\le\tr A=\sum\lambda_i(e^{2\tau\lambda_i}-1)\le2e^{2|H|}|H|^2$. So $\E\la Aw,w\ra^2\le\frac{2e^{4|H|}|H|^2(1+2|H|^2)}{n(n+2)}$. Now use the Cauchy--Schwarz inequality and $(1+2|H|^2)^{1/2}\le1+|H|^2$.
+\end{proof}
+
+\begin{lemma}\label{lem:position}
+Let $n\ge3$, $0<\eps\le\frac1{27(n+1)}$, and let $K$ be an origin-symmetric convex body with $B\subset K\subset(1+\eps)B$. There is a symmetric positive definite matrix $T$ with $\det T=1$ such that $(\rho_{TK}^{n-1})_2=0$ and
+\[
+\frac{\max\rho_{TK}}{\min\rho_{TK}}\le\exp\bigl(\eps\,(0.556\,n+1.556)\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\psi=\rho_K^{n-1}$. Since $1\le\psi\le(1+\eps)^{n-1}$, we can write $\psi=c_0(1+\vartheta)$ with a constant $c_0>0$ and a function $\vartheta$ with $|\vartheta|\le\varkappa:=\tanh\bigl(\frac{n-1}2\log(1+\eps)\bigr)\le\frac{n-1}2\eps$. On the compact set of all symmetric $H$ with $\tr H=0$ and $|H|\le\frac1{10}$ the continuous function $\mathcal F(H)=\E\bigl[\psi(w)|e^Hw|^{-1}\bigr]$ has a maximum. Let it be attained at $H_0$, and let $W_\tau$ be as in Lemma~\ref{lem:gauss} for $H=H_0$. Put $c(z)=(1+z^2)\exp(7z+\frac14e^{2z}z^2)$.
+
+\emph{$H_0$ is an interior point.} Since $\mathcal F(H_0)\ge\mathcal F(0)$, $\E[(1+\vartheta)(W_1-W_0)]\ge0$, so $-\int_0^1\E\dot W_\tau d\tau\le\varkappa\int_0^1\E|\dot W_\tau|d\tau$. By Lemma~\ref{lem:gauss}
+\[
+|H_0|\le\eps\Bigl(\frac{n(n+2)}2\Bigr)^{1/2}c(|H_0|).
+\]
+Here $\eps(n(n+2))^{1/2}<\eps(n+1)\le\frac1{27}$ and $c(\frac1{10})<2.05$. So $|H_0|<0.0262\cdot2.05<0.054$.
+
+\emph{The position.} Let $M$ be symmetric with $\tr M=0$. For small $|\tau|$ we have $(e^{H_0}e^{2\tau M}e^{H_0})^{1/2}=e^{H_\tau}$ with a symmetric matrix $H_\tau$ of trace $0$, $H_\tau\to H_0$ for $\tau\to0$, and $|e^{H_\tau}w|=|e^{\tau M}e^{H_0}w|$. So $\tau\mapsto\E\bigl[\psi(w)|e^{\tau M}e^{H_0}w|^{-1}\bigr]$ has a local maximum at $\tau=0$, and
+\begin{equation}\label{eq:critical}
+\E\bigl[\psi(w)\,\la Me^{H_0}w,e^{H_0}w\ra\,|e^{H_0}w|^{-3}\bigr]=0 .
+\end{equation}
+Let $T=e^{H_0}$. In polar coordinates \eqref{eq:critical} says that $\int_{TK}\la Mz,z\ra|z|^{-3}dz=0$, and, again in polar coordinates, that $\E[\rho_{TK}(w)^{n-1}\la Mw,w\ra]=0$. Since $M$ is arbitrary, $(\rho_{TK}^{n-1})_2=0$.
+
+\emph{The size of $H_0$.} For $M=H_0$ \eqref{eq:critical} says that $\E[\psi\,\dot W_1]=0$. So $-\E\dot W_1\le\varkappa\,\E|\dot W_1|$, and Lemma~\ref{lem:gauss} with $\tau=1$ gives
+\[
+|H_0|\le\frac\eps2\Bigl(\frac{n(n+2)}2\Bigr)^{1/2}c(|H_0|)\le0.0131\,c(|H_0|).
+\]
+Starting with $|H_0|<0.054$ we obtain successively $|H_0|<0.0193$ and $|H_0|<0.0151$, and $c(0.0151)<1.112$. So $\sqrt2\,|H_0|\le0.556\,\eps\,(n+1)$.
+
+\emph{Conclusion.} Let $\lambda_{\max}$ and $\lambda_{\min}$ be the largest and the smallest eigenvalue of $H_0$. Then $e^{\lambda_{\min}}B\subset TB\subset TK\subset(1+\eps)TB\subset(1+\eps)e^{\lambda_{\max}}B$ and $\lambda_{\max}-\lambda_{\min}\le\sqrt2|H_0|$. So the quotient in question is at most $(1+\eps)\exp(0.556\,\eps(n+1))\le\exp(\eps(0.556\,n+1.556))$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:local}(b)}
+Let $\eps=\eps_n$ and $d_{BM}(K,B)\le1+\eps$. After a linear map $B\subset K\subset(1+\eps)B$; this does not change the hypothesis \eqref{P8}, see Section~\ref{ss:position}. The number $\frac{n+1}{4n(n+6)}$ decreases in $n$, and it is $\frac1{27}$ for $n=3$. So $\eps(n+1)\le\frac1{27}$. Let $T$ be the matrix of Lemma~\ref{lem:position}, and $\zeta=\eps(0.556\,n+1.556)$. The body $TK$ satisfies \eqref{P8}, and by part (a) it is a ball if $e^\zeta-1\le\eta_n$. We check this inequality.
+\begin{itemize}
+\item $n=3$: $\zeta\le\frac{3.224}{108}<0.02986$ and $e^\zeta-1<0.031<\frac1{21}$.
+\item $4\le n\le41$: $\zeta\le\frac{0.556n+1.556}{4n(n+6)}\le\frac{0.139}n\le0.035$, so $e^\zeta-1\le1.018\,\zeta\le\frac{0.1416}n<\frac1{7n}=\eta_n$.
+\item $n=42$: $\zeta\le\frac{24.908}{8064}<0.00309$ and $e^\zeta-1<0.0031<0.00339<\eta_n$.
+\item $n\ge43$: $\zeta\le2.65\,\bigl(0.556+\frac{1.556}{43}\bigr)\frac{\log n}{n^2}\le1.57\,\frac{\log n}{n^2}<0.0033$, so $e^\zeta-1\le1.002\,\zeta<1.6\,\frac{\log n}{n^2}=\eta_n$.
+\end{itemize}
+So $TK$ is a ball, and $K$ is an ellipsoid.\qed
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{ANRY21}
+
+\bibitem[ANRY21]{ANRY21} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin and V.~Yaskin, \emph{A solution to the fifth and the eighth Busemann--Petty problems in a small neighborhood of the Euclidean ball}, Adv. Math. \textbf{390} (2021), Paper No.~107920, \href{https://doi.org/10.1016/j.aim.2021.107920}{doi:10.1016/j.aim.2021.107920}; arXiv:2101.08384 (section numbers of the arXiv version).
+
+\bibitem[BMS19]{BMS19} V.~Balestro, H.~Martini and E.~Shonoda, \emph{Concepts of curvatures in normed planes}, Expo. Math. \textbf{37} (2019), no.~4, 347--381, \href{https://doi.org/10.1016/j.exmath.2018.04.002}{doi:10.1016/j.exmath.2018.04.002}; arXiv:1702.01449.
+
+\bibitem[BP56]{BP56} H.~Busemann and C.~M.~Petty, \emph{Problems on convex bodies}, Math. Scand. \textbf{4} (1956), 88--94, \href{https://doi.org/10.7146/math.scand.a-10457}{doi:10.7146/math.scand.a-10457}.
+
+\bibitem[FLM77]{FLM77} T.~Figiel, J.~Lindenstrauss and V.~D.~Milman, \emph{The dimension of almost spherical sections of convex bodies}, Acta Math. \textbf{139} (1977), 53--94, \href{https://doi.org/10.1007/BF02392234}{doi:10.1007/BF02392234}.
+
+\bibitem[FNRZ11]{FNRZ11} A.~Fish, F.~Nazarov, D.~Ryabogin and A.~Zvavitch, \emph{The unit ball is an attractor of the intersection body operator}, Adv. Math. \textbf{226} (2011), no.~3, 2629--2642, \href{https://doi.org/10.1016/j.aim.2010.07.018}{doi:10.1016/j.aim.2010.07.018}; arXiv:1003.4056.
+
+\bibitem[Fra99]{Fra99} M.~Fradelizi, \emph{Hyperplane sections of convex bodies in isotropic position}, Beitr\"age Algebra Geom. \textbf{40} (1999), no.~1, 163--183.
+
+\bibitem[Gro96]{Gro96} H.~Groemer, \emph{Geometric applications of Fourier series and spherical harmonics}, Encyclopedia of Mathematics and its Applications, vol.~61, Cambridge University Press, Cambridge, 1996, \href{https://doi.org/10.1017/CBO9780511530005}{doi:10.1017/CBO9780511530005}.
+
+\bibitem[Hen80]{Hen80} D.~Hensley, \emph{Slicing convex bodies---bounds for slice area in terms of the body's covariance}, Proc. Amer. Math. Soc. \textbf{79} (1980), no.~4, 619--625, \href{https://doi.org/10.1090/S0002-9939-1980-0572315-5}{doi:10.1090/S0002-9939-1980-0572315-5}.
+
+\bibitem[Iv1]{Iv1} Curated by Paata Ivanisvili, \emph{The eighth Busemann--Petty problem in dimensions three and four}, companion preprint, 2026.
+
+\bibitem[Iv2]{Iv2} Curated by Paata Ivanisvili, \emph{The fifth and eighth Busemann--Petty problems in high dimensions}, companion preprint, 2026.
+
+\bibitem[Iv3]{Iv3} Curated by Paata Ivanisvili, \emph{The fifth and eighth Busemann--Petty problems and fixed points of the projection body operator for bodies of revolution}, companion preprint, 2026.
+
+\bibitem[Pet55]{Pet55} C.~M.~Petty, \emph{On the geometry of the Minkowski plane}, Riv. Mat. Univ. Parma \textbf{6} (1955), 269--292.
+
+\bibitem[Sch14]{Sch14} R.~Schneider, \emph{Convex bodies: the Brunn--Minkowski theory}, second expanded edition, Encyclopedia of Mathematics and its Applications, vol.~151, Cambridge University Press, Cambridge, 2014, \href{https://doi.org/10.1017/CBO9781139003858}{doi:10.1017/CBO9781139003858}.
+
+\bibitem[Spe73]{Spe73} E.~Sperner, Jr., \emph{Zur Symmetrisierung von Funktionen auf Sph\"aren}, Math. Z. \textbf{134} (1973), no.~4, 317--327, \href{https://doi.org/10.1007/BF01214695}{doi:10.1007/BF01214695}.
+
+\bibitem[Vaz1]{Vaz1} A.~V\'azquez, \emph{The eighth Busemann--Petty problem in sufficiently large dimension}, unrefereed public text, 14~December 2026, repository \url{https://github.com/aadrianvv/kiwi-math-slopdrop}, \href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/1c738215a398a22b2143d136022be0b91ca1c473/research/busemann-petty-eighth/HIGH.md}{commit 1c738215a}.
+
+\bibitem[Vaz2]{Vaz2} A.~V\'azquez, \emph{The eighth Busemann--Petty problem with orthogonal block symmetry}, unrefereed public text, 14~December 2026, same repository, \href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/41c167b863f60c202e6ef7c2ef9843332005bff9/research/busemann-petty-fifth-two-blocks/EIGHTH.md}{commit 41c167b86}.
+
+\end{thebibliography}
+
+\end{document}

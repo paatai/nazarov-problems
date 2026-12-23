@@ -1,0 +1,11 @@
+A  parameters of Section 2: all inequalities hold for 1404 triples (J,R,m)
+B  plane q=2  |V|= 14 |E|= 21 A=3      R(L1)=1 R(L2)=1  min R'+2K=3  min(b1)=3 min(b2)=3
+B  plane q=3  |V|= 26 |E|= 52 A=4      R(L1)=1 R(L2)=1  min R'+2K=4  min(b1)=4 min(b2)=4
+B  plane q=5  |V|= 62 |E|=186 A=6      R(L1)=1 R(L2)=1  min R'+2K=6  min(b1)=6 min(b2)=6
+B  random 0   |V|= 30 |E|= 72 A=24/5   R(L1)=1 R(L2)=1  min R'+2K=6  min(b1)=6 min(b2)=6
+B  random 1   |V|= 30 |E|= 70 A=14/3   R(L1)=1 R(L2)=1  min R'+2K=7  min(b1)=7 min(b2)=6
+B  random 2   |V|= 30 |E|= 69 A=23/5   R(L1)=1 R(L2)=1  min R'+2K=8  min(b1)=7 min(b2)=7
+B  random 3   |V|= 30 |E|= 72 A=24/5   R(L1)=1 R(L2)=1  min R'+2K=7  min(b1)=7 min(b2)=6
+C  Lemma 7.1 (a), (b) and uniqueness of the digits:  43104 digit families, no exception
+D  Lemma 5.1: 300 cases, largest error/bound = 0.955; blocks: 300 cases, largest error/bound = 0.121
+E  offsets:  2880 clusters, never more than d*r bad offsets; criterion in the text confirmed

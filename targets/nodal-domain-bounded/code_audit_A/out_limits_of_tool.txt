@@ -1,0 +1,11 @@
+correlation of the two complementary weighted averages (R=1.2 L):
+  b=2.00: L=1: +0.070 L=2: -0.511 L=4: -0.698 L=8: -0.810 L=16: -0.888 L=32: -0.938
+  b=2.05: L=1: +0.106 L=2: -0.428 L=4: -0.529 L=8: -0.481 L=16: -0.360 L=32: -0.231
+  b=2.50: L=1: +0.306 L=2: -0.069 L=4: -0.093 L=8: -0.058 L=16: -0.032 L=32: -0.016
+  b=4.00: L=1: +0.515 L=2: +0.182 L=4: +0.075 L=8: +0.035 L=16: +0.017 L=32: +0.008
+plane wave: circle averages are J_0(r) F-hat_0 with the same variable: J_0(1)=0.765, J_0(3)=-0.260, correlation -1
+sharp cut-off, density 1 on |s|<1: L=8: +0.054 L=16: +0.027 L=32: +0.013 L=64: +0.007
+
+real	1m36.048s
+user	0m22.802s
+sys	0m0.213s

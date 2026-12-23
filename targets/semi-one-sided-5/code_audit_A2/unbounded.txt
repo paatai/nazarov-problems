@@ -1,0 +1,10 @@
+M = 1, eps = 0.3, r = 0.9: limit of cost^2 = 1.0931, of int|v|^2 dmubar = 1.2923  (Lambda^2 = 9);  k = 400: 1.0931, 1.2923
+M = 1, eps = 0.03, r = 0.99: limit of cost^2 = 1.0716, of int|v|^2 dmubar = 1.2888  (Lambda^2 = 9);  k = 4000: 1.0716, 1.2888
+M = 1, eps = 0.003, r = 0.999: limit of cost^2 = 1.0679, of int|v|^2 dmubar = 1.3268  (Lambda^2 = 9)
+M = 1, eps = 0.0003, r = 0.9999: limit of cost^2 = 1.0668, of int|v|^2 dmubar = 1.3761  (Lambda^2 = 9)
+M = 1, eps = 3e-05, r = 0.99999: limit of cost^2 = 1.0665, of int|v|^2 dmubar = 1.4305  (Lambda^2 = 9)
+M = 4, eps = 0.3, r = 0.9: limit of cost^2 = 1.5570, of int|v|^2 dmubar = 2.0431  (Lambda^2 = 81);  k = 400: 1.5570, 2.0431
+M = 4, eps = 0.03, r = 0.99: limit of cost^2 = 1.4193, of int|v|^2 dmubar = 2.1545  (Lambda^2 = 81);  k = 4000: 1.6711, 2.7441
+M = 4, eps = 0.003, r = 0.999: limit of cost^2 = 1.3848, of int|v|^2 dmubar = 2.4826  (Lambda^2 = 81)
+M = 4, eps = 0.0003, r = 0.9999: limit of cost^2 = 1.3747, of int|v|^2 dmubar = 2.9254  (Lambda^2 = 81)
+M = 4, eps = 3e-05, r = 0.99999: limit of cost^2 = 1.3716, of int|v|^2 dmubar = 3.4522  (Lambda^2 = 81)

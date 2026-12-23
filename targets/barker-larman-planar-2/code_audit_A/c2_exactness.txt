@@ -1,0 +1,21 @@
+Curated by Paata Ivanisvili
+delta=2.50e-01 type +1 panels  10 : sup|E(t+1)-E(t)+J(t)| = 2.2e-23  (sup|J| = 1.5e-08), min of -y'(t)/(kappa y) = 9.26e-01 
+delta=2.50e-01 type +1 panels  40 : sup|E(t+1)-E(t)+J(t)| = 2.2e-23  (sup|J| = 1.5e-08), min of -y'(t)/(kappa y) = 9.26e-01 
+delta=2.50e-01 type +1 panels 160 : sup|E(t+1)-E(t)+J(t)| = 2.2e-23  (sup|J| = 1.5e-08), min of -y'(t)/(kappa y) = 9.26e-01 
+delta=2.50e-01 type -1 panels  10 : sup|E(t+1)-E(t)+J(t)| = 6.4e-28  (sup|J| = 3.7e-13), min of -y'(t)/(kappa y) = 9.88e-01 
+delta=2.50e-01 type -1 panels  40 : sup|E(t+1)-E(t)+J(t)| = 6.4e-28  (sup|J| = 3.7e-13), min of -y'(t)/(kappa y) = 9.88e-01 
+delta=3.00e-01 type +1 panels  10 : sup|E(t+1)-E(t)+J(t)| = 1.1e-20  (sup|J| = 6.4e-06), min of -y'(t)/(kappa y) = -1.92e-01 NOT A GRAPH
+delta=3.00e-01 type +1 panels  40 : sup|E(t+1)-E(t)+J(t)| = 1.1e-20  (sup|J| = 6.4e-06), min of -y'(t)/(kappa y) = -1.92e-01 NOT A GRAPH
+delta=3.00e-01 type +1 panels 160 : sup|E(t+1)-E(t)+J(t)| = 1.1e-20  (sup|J| = 6.4e-06), min of -y'(t)/(kappa y) = -1.92e-01 NOT A GRAPH
+delta=3.00e-01 type -1 panels  10 : sup|E(t+1)-E(t)+J(t)| = 4.0e-25  (sup|J| = 2.6e-10), min of -y'(t)/(kappa y) = 9.85e-01 
+delta=3.00e-01 type -1 panels  40 : sup|E(t+1)-E(t)+J(t)| = 4.0e-25  (sup|J| = 2.6e-10), min of -y'(t)/(kappa y) = 9.85e-01 
+delta=3.50e-01 type +1 panels  10 : sup|E(t+1)-E(t)+J(t)| = 9.0e-19  (sup|J| = 6.4e-04), min of -y'(t)/(kappa y) = -5.98e+02 NOT A GRAPH
+delta=3.50e-01 type +1 panels  40 : sup|E(t+1)-E(t)+J(t)| = 9.0e-19  (sup|J| = 6.4e-04), min of -y'(t)/(kappa y) = -5.98e+02 NOT A GRAPH
+delta=3.50e-01 type +1 panels 160 : sup|E(t+1)-E(t)+J(t)| = 9.0e-19  (sup|J| = 6.4e-04), min of -y'(t)/(kappa y) = -5.98e+02 NOT A GRAPH
+delta=3.50e-01 type -1 panels  10 : sup|E(t+1)-E(t)+J(t)| = 6.0e-23  (sup|J| = 4.5e-08), min of -y'(t)/(kappa y) = 9.45e-01 
+delta=3.50e-01 type -1 panels  40 : sup|E(t+1)-E(t)+J(t)| = 6.0e-23  (sup|J| = 4.5e-08), min of -y'(t)/(kappa y) = 9.45e-01 
+delta=3.50e-01 type -1 panels 160 : sup|E(t+1)-E(t)+J(t)| = 6.0e-23  (sup|J| = 4.5e-08), min of -y'(t)/(kappa y) = 9.45e-01 
+
+real	0m56.368s
+user	0m17.688s
+sys	0m0.012s

@@ -1,0 +1,16 @@
+Curated by Paata Ivanisvili
+2.5^j+1  L=0 r=1 n=8 |F^c|=0.15 l=10: log cost 0.142 <= log||v|| 0.231 <= log prod 0.912 <= log(||v0|| P^r) 1.416; residual 0e+00
+2.5^j+1  L=0 r=1 n=8 |F^c|=0.15 l=40: log cost 0.548 <= log||v|| 0.937 <= log prod 3.331 <= log(||v0|| P^r) 5.894; residual 0e+00
+(3/2)^j  L=0 r=4 n=13 |F^c|=0.15 l=10: log cost 0.842 <= log||v|| 0.877 <= log prod 3.944 <= log(||v0|| P^r) 5.490; residual 0e+00
+(3/2)^j  L=0 r=4 n=13 |F^c|=0.15 l=40: log cost 3.574 <= log||v|| 5.790 <= log prod 16.982 <= log(||v0|| P^r) 23.021; residual 0e+00
+2^j-1    L=0 r=1 n=8 |F^c|=0.15 l=10: log cost 0.509 <= log||v|| 0.550 <= log prod 1.395 <= log(||v0|| P^r) 1.395; residual 0e+00
+2^j-1    L=0 r=1 n=8 |F^c|=0.15 l=40: log cost 1.907 <= log||v|| 1.966 <= log prod 5.817 <= log(||v0|| P^r) 5.817; residual 0e+00
+fib      L=0 r=3 n=12 |F^c|=0.15 l=10: log cost 1.012 <= log||v|| 1.041 <= log prod 3.574 <= log(||v0|| P^r) 4.127; residual 0e+00
+fib      L=0 r=3 n=12 |F^c|=0.15 l=40: log cost 4.185 <= log||v|| 4.767 <= log prod 14.316 <= log(||v0|| P^r) 17.349; residual 0e+00
+rand     L=0 r=3 n=9 |F^c|=0.15 l=10: log cost 0.214 <= log||v|| 0.368 <= log prod 1.935 <= log(||v0|| P^r) 4.149; residual 0e+00
+rand     L=0 r=3 n=9 |F^c|=0.15 l=40: log cost 0.563 <= log||v|| 2.604 <= log prod 8.000 <= log(||v0|| P^r) 17.395; residual 0e+00
+rand     L=3 r=3 n=9 |F^c|=0.15 l=10: log cost 0.538 <= log||v|| 0.580 <= log prod 3.065 <= log(||v0|| P^r) 4.547; residual 0e+00
+rand     L=3 r=3 n=9 |F^c|=0.15 l=40: log cost 2.482 <= log||v|| 4.680 <= log prod 12.817 <= log(||v0|| P^r) 19.225; residual 0e+00
+rand     L=6 r=3 n=7 |F^c|=0.15 l=10: log cost 1.304 <= log||v|| 1.308 <= log prod 2.489 <= log(||v0|| P^r) 5.368; residual 0e+00
+rand     L=6 r=3 n=7 |F^c|=0.15 l=40: log cost 5.565 <= log||v|| 5.985 <= log prod 11.184 <= log(||v0|| P^r) 22.321; residual 0e+00
+models 56, violations 0

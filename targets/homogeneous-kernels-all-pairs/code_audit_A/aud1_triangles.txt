@@ -1,0 +1,42 @@
+(1) largest relative errors over 300 random triangles, 50 digits
+    closed form of B^(3):  2.02e-47    vertex sum of A^(3-s)B^(3):  1.95e-47
+(2) Lemma 6.1: p = 1 shortest side.  E1 = sup N (pq)^s (q/p) (sin th)^(2a);  E2 = sup N (pq)^s kappa^a for q <= M;
+    range of sin(th)/sqrt(kappa) where N > 0 for q <= M
+    s=  3.5 M=  5 kappa=1e-02:  E1=     22.8  E2=     9.49  N>0 only for 0.64 < sin/sqrt(kappa) < 7.85
+    s=  3.5 M=  5 kappa=1e-03:  E1=       23  E2=     9.59  N>0 only for 0.64 < sin/sqrt(kappa) < 8.22
+    s=  3.5 M=  5 kappa=1e-04:  E1=       23  E2=     9.59  N>0 only for 0.64 < sin/sqrt(kappa) < 8.25
+    s=  3.5 M=  5 kappa=1e-05:  E1=       23  E2=      9.6  N>0 only for 0.64 < sin/sqrt(kappa) < 8.30
+    s=  3.5 M= 20 kappa=1e-02:  E1=     22.8  E2=     9.09  N>0 only for 0.65 < sin/sqrt(kappa) < 9.97
+    s=  3.5 M= 20 kappa=1e-03:  E1=       23  E2=     9.18  N>0 only for 0.65 < sin/sqrt(kappa) < 28.21
+    s=  3.5 M= 20 kappa=1e-04:  E1=       23  E2=     9.18  N>0 only for 0.65 < sin/sqrt(kappa) < 28.62
+    s=  3.5 M= 20 kappa=1e-05:  E1=       23  E2=     9.19  N>0 only for 0.65 < sin/sqrt(kappa) < 28.81
+    s=  5.5 M=  5 kappa=1e-02:  E1=     22.8  E2=     20.2  N>0 only for 0.64 < sin/sqrt(kappa) < 7.79
+    s=  5.5 M=  5 kappa=1e-03:  E1=       23  E2=     20.5  N>0 only for 0.64 < sin/sqrt(kappa) < 8.22
+    s=  5.5 M=  5 kappa=1e-04:  E1=       23  E2=     20.5  N>0 only for 0.64 < sin/sqrt(kappa) < 8.25
+    s=  5.5 M=  5 kappa=1e-05:  E1=       23  E2=     20.5  N>0 only for 0.64 < sin/sqrt(kappa) < 8.21
+    s=  5.5 M= 20 kappa=1e-02:  E1=     22.8  E2=     18.9  N>0 only for 0.65 < sin/sqrt(kappa) < 9.97
+    s=  5.5 M= 20 kappa=1e-03:  E1=       23  E2=     19.1  N>0 only for 0.65 < sin/sqrt(kappa) < 26.57
+    s=  5.5 M= 20 kappa=1e-04:  E1=       23  E2=     19.1  N>0 only for 0.65 < sin/sqrt(kappa) < 27.13
+    s=  5.5 M= 20 kappa=1e-05:  E1=       23  E2=     19.1  N>0 only for 0.65 < sin/sqrt(kappa) < 26.97
+    s=  9.5 M=  5 kappa=1e-02:  E1=     22.8  E2=     94.9  N>0 only for 0.64 < sin/sqrt(kappa) < 6.51
+    s=  9.5 M=  5 kappa=1e-03:  E1=       23  E2=     96.7  N>0 only for 0.64 < sin/sqrt(kappa) < 6.48
+    s=  9.5 M=  5 kappa=1e-04:  E1=       23  E2=       97  N>0 only for 0.64 < sin/sqrt(kappa) < 6.48
+    s=  9.5 M=  5 kappa=1e-05:  E1=       23  E2=     96.8  N>0 only for 0.64 < sin/sqrt(kappa) < 6.51
+    s=  9.5 M= 20 kappa=1e-02:  E1=     22.8  E2=     84.2  N>0 only for 0.65 < sin/sqrt(kappa) < 6.57
+    s=  9.5 M= 20 kappa=1e-03:  E1=       23  E2=     85.5  N>0 only for 0.65 < sin/sqrt(kappa) < 6.55
+    s=  9.5 M= 20 kappa=1e-04:  E1=       23  E2=     86.1  N>0 only for 0.65 < sin/sqrt(kappa) < 6.55
+    s=  9.5 M= 20 kappa=1e-05:  E1=       23  E2=     85.5  N>0 only for 0.65 < sin/sqrt(kappa) < 6.59
+    s= 17.3 M=  5 kappa=1e-02:  E1=     22.8  E2= 2.11e+03  N>0 only for 0.64 < sin/sqrt(kappa) < 2.38
+    s= 17.3 M=  5 kappa=1e-03:  E1=       23  E2= 2.18e+03  N>0 only for 0.64 < sin/sqrt(kappa) < 2.39
+    s= 17.3 M=  5 kappa=1e-04:  E1=       23  E2= 2.18e+03  N>0 only for 0.64 < sin/sqrt(kappa) < 2.40
+    s= 17.3 M=  5 kappa=1e-05:  E1=       23  E2= 2.19e+03  N>0 only for 0.64 < sin/sqrt(kappa) < 2.39
+    s= 17.3 M= 20 kappa=1e-02:  E1=     22.8  E2=  1.7e+03  N>0 only for 0.65 < sin/sqrt(kappa) < 2.41
+    s= 17.3 M= 20 kappa=1e-03:  E1=       23  E2= 1.75e+03  N>0 only for 0.65 < sin/sqrt(kappa) < 2.42
+    s= 17.3 M= 20 kappa=1e-04:  E1=       23  E2= 1.76e+03  N>0 only for 0.65 < sin/sqrt(kappa) < 2.40
+    s= 17.3 M= 20 kappa=1e-05:  E1=       23  E2= 1.75e+03  N>0 only for 0.65 < sin/sqrt(kappa) < 2.42
+(3) p_sigma*(pq)^sigma on collinear triangles, p = 1, sigma = 3: max over q in [2,1e4] (y between x and z), and over q in [1,1e4] (x between)
+     -0.0003000600090008574 -0.00029994000899885603   (q times the values at q = 1e4: -3.000600090008574 -2.9994000899885602 )
+
+real	0m15.648s
+user	0m12.602s
+sys	0m2.819s

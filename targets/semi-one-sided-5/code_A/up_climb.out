@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+# python3 s_up_climb.py UP 170 43 (22 December 2026, 09:20 PT)
+UP: 1308 climbs (seed 43, 170 s, n <= 7, positions <= 40, M <= 8). Largest values:
+  2.74298  M = 0.7072  K = [1, 2, 3, 4, 5, 6, 7]  atoms (weight, position) [(1.0, 0.28852)]
+  2.74298  M = 0.7080  K = [1, 2, 3, 4, 5, 6, 7]  atoms (weight, position) [(1.0, 0.30598), (0.0, 0.1471), (0.0, 0.31196)]
+  2.74298  M = 0.7065  K = [1, 2, 3, 4, 5, 6, 7]  atoms (weight, position) [(0.0129, 0.17552), (0.9871, 0.17512)]
+  2.74298  M = 0.7051  K = [1, 2, 3, 4, 5, 6, 7]  atoms (weight, position) [(1.0, 0.78363)]
+  2.74297  M = 0.7048  K = [1, 2, 3, 4, 5, 6, 7]  atoms (weight, position) [(1.0, 0.98441)]
+  2.74297  M = 0.7085  K = [1, 2, 3, 4, 5, 6, 7]  atoms (weight, position) [(0.0018, 0.19947), (0.9982, 0.20115)]
+  2.74297  M = 0.7106  K = [1, 2, 3, 4, 5, 6, 7]  atoms (weight, position) [(1.0, 0.77578)]
+  2.74297  M = 0.7044  K = [1, 2, 3, 4, 5, 6, 7]  atoms (weight, position) [(0.0, 0.07026), (0.0, 0.75879), (1.0, 0.77674), (0.0, 0.78479)]

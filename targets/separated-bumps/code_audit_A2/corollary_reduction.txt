@@ -1,0 +1,6 @@
+tau^q log^(q-1+0.5)        p=1.5  left 2.7920 <= right 3.9933 : True
+piecewise linear           p=1.5  left 0.5131 <= right 2.4656 : True
+tau^q log^(q-1+0.5)        p=2.0  left 1.9875 <= right 2.7044 : True
+piecewise linear           p=2.0  left 0.1274 <= right 1.6418 : True
+tau^q log^(q-1+0.5)        p=3.0  left 1.1659 <= right 1.7929 : True
+piecewise linear           p=3.0  left 0.0299 <= right 1.3425 : True

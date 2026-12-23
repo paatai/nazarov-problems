@@ -1,0 +1,6 @@
+inscribed      m=   40 R/r=1.0898 log Phi=0.05624 |grad|^2=0.03834 quotient=1.467 (claim >= 3/8)   E G/|grad|^2=0.601
+circumscribed  m=   40 R/r=1.0886 log Phi=0.07989 |grad|^2=0.05467 quotient=1.461 (claim >= 3/8)   E G/|grad|^2=0.422
+inscribed      m=  120 R/r=1.0281 log Phi=0.01822 |grad|^2=0.01222 quotient=1.491 (claim >= 3/8)   E G/|grad|^2=0.606
+circumscribed  m=  120 R/r=1.0275 log Phi=0.02598 |grad|^2=0.01746 quotient=1.488 (claim >= 3/8)   E G/|grad|^2=0.424
+inscribed      m=  400 R/r=1.0087 log Phi=0.00533 |grad|^2=0.00356 quotient=1.497 (claim >= 3/8)   E G/|grad|^2=0.613
+circumscribed  m=  400 R/r=1.0086 log Phi=0.00774 |grad|^2=0.00517 quotient=1.497 (claim >= 3/8)   E G/|grad|^2=0.422

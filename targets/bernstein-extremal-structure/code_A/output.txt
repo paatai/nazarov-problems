@@ -1,0 +1,157 @@
+Curated by Paata Ivanisvili
+
+Saved outputs (floating point, evidence only) of the scripts in this folder, 21 December 2026.
+
+== solve_curve.py (p h smin smax)
+p=1.0 h=0.1 s in [-40.0,4.2]: L=0.28016675311122  L*|sin(pi p/2)|=0.28016675311122  residual=1.4e-14 iterations=5
+  v strictly increasing: True ; u strictly increasing: True
+  c1=(2/pi)int rho=2.72134303;  at x=12.1825: u-x=0.25131951, c1/x=0.22338144
+p=1.0 h=0.05 s in [-40.0,4.2]: L=0.28016879901355  L*|sin(pi p/2)|=0.28016879901355  residual=1.4e-14 iterations=5
+  v strictly increasing: True ; u strictly increasing: True
+  c1=(2/pi)int rho=2.72135314;  at x=12.1825: u-x=0.22322259, c1/x=0.22338227
+p=1.0 h=0.025 s in [-40.0,4.2]: L=0.28016932231055  L*|sin(pi p/2)|=0.28016932231055  residual=7.1e-15 iterations=5
+  v strictly increasing: True ; u strictly increasing: True
+  c1=(2/pi)int rho=2.72135563;  at x=11.8817: u-x=0.24389897, c1/x=0.22903743
+p=3.0 h=0.1 s in [-12.0,4.2]: L=0.59109882338754  L*|sin(pi p/2)|=0.59109882338754  residual=2.1e-14 iterations=3
+  v strictly increasing: True ; u strictly increasing: True
+  c1=(2/pi)int rho=6.91673421;  at x=12.1825: u-x=0.66176009, c1/x=0.56776012
+p=3.0 h=0.05 s in [-12.0,4.2]: L=0.59110496182345  L*|sin(pi p/2)|=0.59110496182345  residual=2.2e-14 iterations=3
+  v strictly increasing: True ; u strictly increasing: True
+  c1=(2/pi)int rho=6.91669185;  at x=12.1825: u-x=0.62980363, c1/x=0.56775664
+p=3.0 h=0.025 s in [-12.0,4.2]: L=0.59110646423791  L*|sin(pi p/2)|=0.59110646423791  residual=2.2e-14 iterations=3
+  v strictly increasing: True ; u strictly increasing: True
+  c1=(2/pi)int rho=6.91668000;  at x=11.8817: u-x=0.66665145, c1/x=0.58212847
+p=0.5 h=0.1 s in [-60.0,4.0]: L=0.49305990230857  L*|sin(pi p/2)|=0.34864600045357  residual=9.7e-12 iterations=3
+  v strictly increasing: True ; u strictly increasing: True
+  c1=(2/pi)int rho=1.55135370;  at x=12.1825: u-x=0.15350215, c1/x=0.12734287
+p=0.5 h=0.05 s in [-60.0,4.0]: L=0.49306225271796  L*|sin(pi p/2)|=0.34864766244398  residual=9.7e-12 iterations=3
+  v strictly increasing: True ; u strictly increasing: True
+  c1=(2/pi)int rho=1.55136288;  at x=12.1825: u-x=0.11925974, c1/x=0.12734362
+p=0.5 h=0.025 s in [-60.0,4.0]: L=0.49306285540442  L*|sin(pi p/2)|=0.34864808860767  residual=9.7e-12 iterations=3
+  v strictly increasing: True ; u strictly increasing: True
+  c1=(2/pi)int rho=1.55136518;  at x=11.8817: u-x=0.14005222, c1/x=0.13056753
+p=1.5 h=0.1 s in [-40.0,4.2]: L=0.25223630377556  L*|sin(pi p/2)|=0.17835800086113  residual=5.5e-13 iterations=3
+  v strictly increasing: True ; u strictly increasing: True
+  c1=(2/pi)int rho=3.81005092;  at x=12.1825: u-x=0.35018236, c1/x=0.31274802
+p=1.5 h=0.05 s in [-40.0,4.2]: L=0.25223876319181  L*|sin(pi p/2)|=0.17835973993103  residual=5.6e-13 iterations=3
+  v strictly increasing: True ; u strictly increasing: True
+  c1=(2/pi)int rho=3.81005720;  at x=12.1825: u-x=0.32143897, c1/x=0.31274854
+p=1.5 h=0.025 s in [-40.0,4.2]: L=0.25223938923187  L*|sin(pi p/2)|=0.17836018260821  residual=5.6e-13 iterations=3
+  v strictly increasing: True ; u strictly increasing: True
+  c1=(2/pi)int rho=3.81005858;  at x=11.8817: u-x=0.34557798, c1/x=0.32066592
+
+== remez_check.py (p)
+m=4: (2m)^p E_2m = 0.347497496374383576, sign at 0: 1 (sigma=1)
+m=6: (2m)^p E_2m = 0.348130496457591449, sign at 0: 1 (sigma=1)
+m=8: (2m)^p E_2m = 0.348355721691959527, sign at 0: 1 (sigma=1)
+m=12: (2m)^p E_2m = 0.348517813352737615, sign at 0: 1 (sigma=1)
+m=16: (2m)^p E_2m = 0.348574789460693926, sign at 0: 1 (sigma=1)
+p=0.5: extrapolated mu(p) = 0.34864823271628;  mu/|sin(pi p/2)| = 0.49306305920477
+m=4: (2m)^p E_2m = 0.277517824675052696, sign at 0: 1 (sigma=1)
+m=6: (2m)^p E_2m = 0.278967917464958706, sign at 0: 1 (sigma=1)
+m=8: (2m)^p E_2m = 0.279488837594507448, sign at 0: 1 (sigma=1)
+m=12: (2m)^p E_2m = 0.279865432123793273, sign at 0: 1 (sigma=1)
+m=16: (2m)^p E_2m = 0.279998151956316728, sign at 0: 1 (sigma=1)
+p=1.0: extrapolated mu(p) = 0.28016949894307;  mu/|sin(pi p/2)| = 0.28016949894307
+m=4: (2m)^p E_2m = 0.175553239817936342, sign at 0: 1 (sigma=1)
+m=6: (2m)^p E_2m = 0.177079373201601872, sign at 0: 1 (sigma=1)
+m=8: (2m)^p E_2m = 0.17763278717771202, sign at 0: 1 (sigma=1)
+m=12: (2m)^p E_2m = 0.178034685557804742, sign at 0: 1 (sigma=1)
+m=16: (2m)^p E_2m = 0.17817669623873516, sign at 0: 1 (sigma=1)
+p=1.5: extrapolated mu(p) = 0.17836033146001;  mu/|sin(pi p/2)| = 0.25223959974011
+m=4: (2m)^p E_2m = 0.582399178325250677, sign at 0: -1 (sigma=-1)
+m=6: (2m)^p E_2m = 0.586872478076967951, sign at 0: -1 (sigma=-1)
+m=8: (2m)^p E_2m = 0.588645280272068216, sign at 0: -1 (sigma=-1)
+m=12: (2m)^p E_2m = 0.589986188806870526, sign at 0: -1 (sigma=-1)
+m=16: (2m)^p E_2m = 0.590471106278498233, sign at 0: -1 (sigma=-1)
+p=3.0: extrapolated mu(p) = 0.59110694752048;  mu/|sin(pi p/2)| = 0.59110694752048
+
+== second_family.py 1 0.5 12
+p=1.0, Estar=0.5, m=12: scaled error 0.5, alternation points: 13
+  y_j/pi: ['0.0', '0.643767', '1.73181', '2.75902', '3.70589', '4.57108', '5.34712', '6.02443']
+  signs of R - t^alpha at t_j: [1, -1, 1, -1, 1, -1]  sigma = 1
+  x=0.1: u=0.44905943, v=0.44532535,  L sin v sinh u - x^p = 1.43e-42
+  x=0.5: u=1.0196432, v=0.97797125,  L sin v sinh u - x^p = 0.0
+  x=1.0: u=1.4659256, v=1.348739,  L sin v sinh u - x^p = 0.0
+  x=2.0: u=2.1195179, v=1.7958874,  L sin v sinh u - x^p = -2.3e-41
+  x=3.0: u=2.5986169, v=2.0275676,  L sin v sinh u - x^p = -9.18e-41
+  x=4.0: u=2.8874916, v=2.0348878,  L sin v sinh u - x^p = 0.0
+  x=5.0: u=3.0100857, v=1.4166931,  L sin v sinh u - x^p = 0.0
+  x=6.0: u=4.2133895, v=0.36311189,  L sin v sinh u - x^p = 1.84e-40
+  x=8.0: u=6.8401061, v=0.034246408,  L sin v sinh u - x^p = -3.67e-40
+  x=10.0: u=8.9826547, v=0.0050227836,  L sin v sinh u - x^p = -5.51e-40
+  x=12.0: u=10.938968, v=0.00085213395,  L sin v sinh u - x^p = -3.67e-40
+  x=15.0: u=13.668302, v=6.9515753e-5,  L sin v sinh u - x^p = 9.18e-40
+  x=20.0: u=17.804779, v=1.4810607e-6,  L sin v sinh u - x^p = -1.1e-39
+
+== second_family.py 3 1.0 12
+p=3.0, Estar=1.0, m=12: scaled error 1.0, alternation points: 13
+  y_j/pi: ['0.0', '0.692291', '1.60528', '2.58327', '3.54117', '4.43636', '5.24545', '5.95308']
+  signs of R - t^alpha at t_j: [-1, 1, -1, 1, -1, 1]  sigma = -1
+  x=0.1: u=0.19481261, v=0.0051008346,  L sin v sinh u - x^p = 0.0
+  x=0.5: u=0.94080244, v=0.1153718,  L sin v sinh u - x^p = 0.0
+  x=1.0: u=1.7440565, v=0.3689543,  L sin v sinh u - x^p = -1.15e-41
+  x=2.0: u=3.0008009, v=0.92385322,  L sin v sinh u - x^p = 0.0
+  x=3.0: u=4.0038548, v=1.4006934,  L sin v sinh u - x^p = 0.0
+  x=4.0: u=4.8760824, v=1.7889829,  L sin v sinh u - x^p = 2.94e-39
+  x=5.0: u=5.669557, v=2.101683,  L sin v sinh u - x^p = -5.88e-39
+  x=6.0: u=6.40998, v=2.3511472,  L sin v sinh u - x^p = -2.94e-39
+  x=8.0: u=7.780492, v=2.6994976,  L sin v sinh u - x^p = 0.0
+  x=10.0: u=9.0286263, v=2.8993769,  L sin v sinh u - x^p = -7.05e-38
+  x=12.0: u=10.110442, v=3.0006301,  L sin v sinh u - x^p = 9.4e-38
+  x=15.0: u=10.310421, v=2.9149885,  L sin v sinh u - x^p = -1.41e-37
+  x=20.0: u=16.323387, v=0.001303056,  L sin v sinh u - x^p = 2.82e-37
+
+== check_lemmas.py
+p=0.5, m=6, best approximation: sigma(-1)^k r_k signs [1, -1, -1, -1, -1, -1, -1] ([alpha]=0); zeros in the slit plane: [7.0, 7.0, 7.0] (expected 7)
+      prescribed error 2 x E_(2m-2): 7 alternation points; signs [1, 1, 1, 1, 1, 1, 1]; zeros in the slit plane: [6.0, 6.0, 6.0] (expected 6)
+      Re Theta on the slit increasing from 0 to pi: True, range [7.40e-01, 3.141591]
+p=1.0, m=6, best approximation: sigma(-1)^k r_k signs [1, -1, -1, -1, -1, -1, -1] ([alpha]=0); zeros in the slit plane: [7.0, 7.0, 7.0] (expected 7)
+      prescribed error 2 x E_(2m-2): 7 alternation points; signs [1, -1, 1, 1, 1, 1, 1]; zeros in the slit plane: [6.0, 6.0, 6.0] (expected 6)
+      Re Theta on the slit increasing from 0 to pi: True, range [2.07e-01, 3.141580]
+p=1.5, m=7, best approximation: sigma(-1)^k r_k signs [1, -1, -1, -1, -1, -1, -1, -1] ([alpha]=0); zeros in the slit plane: [8.0, 8.0, 8.0] (expected 8)
+      prescribed error 2 x E_(2m-2): 8 alternation points; signs [1, -1, 1, 1, 1, 1, 1, 1]; zeros in the slit plane: [7.0, 7.0, 7.0] (expected 7)
+      Re Theta on the slit increasing from 0 to pi: True, range [5.45e-02, 3.141588]
+p=3.0, m=6, best approximation: sigma(-1)^k r_k signs [1, 1, -1, -1, -1, -1, -1] ([alpha]=1); zeros in the slit plane: [7.0, 7.0, 7.0] (expected 7)
+      prescribed error 2 x E_(2m-2): 7 alternation points; signs [1, 1, -1, 1, 1, 1, 1]; zeros in the slit plane: [6.0, 6.0, 6.0] (expected 6)
+      Re Theta on the slit increasing from 0 to pi: True, range [1.05e-04, 3.139878]
+p=3.7, m=7, best approximation: sigma(-1)^k r_k signs [1, 1, -1, -1, -1, -1, -1, -1] ([alpha]=1); zeros in the slit plane: [8.0, 8.0, 8.0] (expected 8)
+      prescribed error 2 x E_(2m-2): 8 alternation points; signs [1, 1, -1, -1, 1, 1, 1, 1]; zeros in the slit plane: [7.0, 7.0, 7.0] (expected 7)
+      Re Theta on the slit increasing from 0 to pi: True, range [4.17e-06, 3.140778]
+p=5.3, m=7, best approximation: sigma(-1)^k r_k signs [1, 1, 1, -1, -1, -1, -1, -1] ([alpha]=2); zeros in the slit plane: [8.0, 8.0, 8.0] (expected 8)
+      prescribed error 2 x E_(2m-2): 8 alternation points; signs [1, 1, 1, -1, -1, 1, 1, 1]; zeros in the slit plane: [7.0, 7.0, 7.0] (expected 7)
+      Re Theta on the slit increasing from 0 to pi: True, range [5.77e-10, 3.131362]
+
+== check_expansion.py 1 0.025 -40 4.2 ; 3 0.025 -12 4.2
+p=1.0: L=0.2801693223, c_1=2.72135503, c_3=(1/pi)int t^2 rho=13.488392
+  x=  2.0: u-x=1.00394912  c_1/x=1.36067751  c_1/x+c_3/x^3=3.04672654   rho/((2/L)x^p e^-x)=0.408403   L sin(rho) sinh(u)/x^p=0.99995906
+  x=  4.0: u-x=0.76255113  c_1/x=0.68033876  c_1/x+c_3/x^3=0.89109488   rho/((2/L)x^p e^-x)=0.470944   L sin(rho) sinh(u)/x^p=0.99933085
+  x=  6.0: u-x=0.52880159  c_1/x=0.45355917  c_1/x+c_3/x^3=0.51600543   rho/((2/L)x^p e^-x)=0.590405   L sin(rho) sinh(u)/x^p=1.00119830
+  x=  8.0: u-x=0.37865977  c_1/x=0.34016938  c_1/x+c_3/x^3=0.36651389   rho/((2/L)x^p e^-x)=0.682939   L sin(rho) sinh(u)/x^p=0.99728468
+  x= 10.0: u-x=0.29076917  c_1/x=0.27213550  c_1/x+c_3/x^3=0.28562389   rho/((2/L)x^p e^-x)=0.750466   L sin(rho) sinh(u)/x^p=1.00371372
+  x= 12.0: u-x=0.23658357  c_1/x=0.22677959  c_1/x+c_3/x^3=0.23458537   rho/((2/L)x^p e^-x)=0.788272   L sin(rho) sinh(u)/x^p=0.99867250
+p=3.0: L=0.5911064642, c_1=6.91668777, c_3=(1/pi)int t^2 rho=85.787735
+  x=  2.0: u-x=1.40123118  c_1/x=3.45834389  c_1/x+c_3/x^3=14.18181079   rho/((2/L)x^p e^-x)=0.550143   L sin(rho) sinh(u)/x^p=0.99954155
+  x=  4.0: u-x=1.50494494  c_1/x=1.72917194  c_1/x+c_3/x^3=3.06960531   rho/((2/L)x^p e^-x)=0.270692   L sin(rho) sinh(u)/x^p=0.99808240
+  x=  6.0: u-x=1.31122514  c_1/x=1.15278130  c_1/x+c_3/x^3=1.54994674   rho/((2/L)x^p e^-x)=0.281585   L sin(rho) sinh(u)/x^p=1.00015439
+  x=  8.0: u-x=1.05140206  c_1/x=0.86458597  c_1/x+c_3/x^3=1.03214014   rho/((2/L)x^p e^-x)=0.350465   L sin(rho) sinh(u)/x^p=0.99599182
+  x= 10.0: u-x=0.82149768  c_1/x=0.69166878  c_1/x+c_3/x^3=0.77745651   rho/((2/L)x^p e^-x)=0.442170   L sin(rho) sinh(u)/x^p=1.00467762
+  x= 12.0: u-x=0.65287607  c_1/x=0.57639065  c_1/x+c_3/x^3=0.62603633   rho/((2/L)x^p e^-x)=0.519711   L sin(rho) sinh(u)/x^p=0.99833630
+
+== check_alternation.py 1 0.025 -40 4.2 ; 3 0.025 -12 4.2
+p=1.0
+  k=1: x_k=1.203325 (equation), 1.203326 (polynomials);  x_k-pi(k-1)=1.203325;  gap x_k-x_(k-1)=1.203325 (pi=3.141593)
+  k=2: x_k=3.742241 (equation), 3.742243 (polynomials);  x_k-pi(k-1)=0.600649;  gap x_k-x_(k-1)=2.538916 (pi=3.141593);  c_1/(pi(k-1))=0.866234
+  k=3: x_k=6.659254 (equation), 6.659255 (polynomials);  x_k-pi(k-1)=0.376068;  gap x_k-x_(k-1)=2.917012 (pi=3.141593);  c_1/(pi(k-1))=0.433117
+  k=4: x_k=9.693278 (equation), 9.693261 (polynomials);  x_k-pi(k-1)=0.268500;  gap x_k-x_(k-1)=3.034024 (pi=3.141593);  c_1/(pi(k-1))=0.288745
+  k=5: x_k=12.773667 (equation), 12.773564 (polynomials);  x_k-pi(k-1)=0.207297;  gap x_k-x_(k-1)=3.080390 (pi=3.141593);  c_1/(pi(k-1))=0.216559
+  k=6: x_k=15.876258 (equation), 15.875840 (polynomials);  x_k-pi(k-1)=0.168295;  gap x_k-x_(k-1)=3.102590 (pi=3.141593);  c_1/(pi(k-1))=0.173247
+  k=7: x_k=18.990985 (equation), 18.989644 (polynomials);  x_k-pi(k-1)=0.141429;  gap x_k-x_(k-1)=3.114727 (pi=3.141593);  c_1/(pi(k-1))=0.144372
+p=3.0
+  k=1: x_k=1.839042 (equation), 1.839043 (polynomials);  x_k-pi(k-1)=1.839042;  gap x_k-x_(k-1)=1.839042 (pi=3.141593)
+  k=2: x_k=4.321817 (equation), 4.321817 (polynomials);  x_k-pi(k-1)=1.180224;  gap x_k-x_(k-1)=2.482775 (pi=3.141593);  c_1/(pi(k-1))=2.201648
+  k=3: x_k=7.113112 (equation), 7.113104 (polynomials);  x_k-pi(k-1)=0.829927;  gap x_k-x_(k-1)=2.791295 (pi=3.141593);  c_1/(pi(k-1))=1.100824
+  k=4: x_k=10.051393 (equation), 10.051345 (polynomials);  x_k-pi(k-1)=0.626615;  gap x_k-x_(k-1)=2.938281 (pi=3.141593);  c_1/(pi(k-1))=0.733883
+  k=5: x_k=13.064635 (equation), 13.064438 (polynomials);  x_k-pi(k-1)=0.498265;  gap x_k-x_(k-1)=3.013242 (pi=3.141593);  c_1/(pi(k-1))=0.550412
+  k=6: x_k=16.119397 (equation), 16.118744 (polynomials);  x_k-pi(k-1)=0.411434;  gap x_k-x_(k-1)=3.054762 (pi=3.141593);  c_1/(pi(k-1))=0.440330
+  k=7: x_k=19.198948 (equation), 19.197097 (polynomials);  x_k-pi(k-1)=0.349393;  gap x_k-x_(k-1)=3.079551 (pi=3.141593);  c_1/(pi(k-1))=0.366941

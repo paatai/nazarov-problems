@@ -1,0 +1,10 @@
+n=4 control, two superharmonic peaks, lambda=0: relative gain 2.9e-05
+n=4 lambda=0.200: one peak min J/lambda=1.688 (growth 11.3, 8.8 lambda; log-range 2.3+1.4);  two peaks min J/lambda=1.608 (growth 11.4, 9.2 lambda; log-range 2.3+1.5; ratio of fluxes 1.00);  71 s
+n=4 lambda=0.100: one peak min J/lambda=1.899 (growth 11.2, 9.4 lambda; log-range 0.6+1.3);  two peaks min J/lambda=1.739 (growth 13.0, 10.9 lambda; log-range 0.6+1.3; ratio of fluxes 1.00);  113 s
+n=4 lambda=0.050: one peak min J/lambda=2.054 (growth 7.8, 7.1 lambda; log-range 8.2+1.4);  two peaks min J/lambda=1.849 (growth 12.4, 7.7 lambda; log-range 8.2+1.4; ratio of fluxes 1.00);  174 s
+n=4 lambda=0.025: one peak min J/lambda=2.374 (growth 11.4, 7.5 lambda; log-range 10.0+7.7);  two peaks min J/lambda=2.392 (growth 10.9, 7.5 lambda; log-range 10.0+7.7; ratio of fluxes 1.00);  110 s
+n=5 control, two superharmonic peaks, lambda=0: relative gain 3.7e-05
+n=5 lambda=0.200: one peak min J/lambda=3.199 (growth 5.3, 8.5 lambda; log-range 1.0+1.4);  two peaks min J/lambda=3.065 (growth 7.1, 10.0 lambda; log-range 1.0+1.4; ratio of fluxes 1.00);  146 s
+n=5 lambda=0.100: one peak min J/lambda=3.096 (growth 8.4, 8.7 lambda; log-range 2.8+1.4);  two peaks min J/lambda=2.914 (growth 9.2, 12.3 lambda; log-range 2.8+1.4; ratio of fluxes 1.00);  123 s
+n=5 lambda=0.050: one peak min J/lambda=3.314 (growth 9.2, 8.0 lambda; log-range 5.1+1.3);  two peaks min J/lambda=3.162 (growth 6.5, 5.6 lambda; log-range 8.3+1.4; ratio of fluxes 1.00);  63 s
+n=5 lambda=0.025: one peak min J/lambda=3.919 (growth 11.2, 5.4 lambda; log-range 9.0+5.9);  two peaks min J/lambda=3.576 (growth 8.3, 7.5 lambda; log-range 12.7+8.7; ratio of fluxes 0.03);  46 s

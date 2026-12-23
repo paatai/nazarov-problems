@@ -1,0 +1,2 @@
+Lemma 3: 20000 random (I,m,J,A), 19553 with a nonempty sum, violations 0, largest sum/bound 0.961
+T1, T2: 5000 random configurations, violations: monotone 0, derivative 0, length 0, S in T_k(A) 0; least derivative/bound 1.632, largest length/bound 0.303

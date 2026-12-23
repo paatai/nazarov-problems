@@ -1,0 +1,2 @@
+Curated by Paata Ivanisvili
+instances 120 all assertions hold; largest excluded/mu 0.015243245858761724 last (0.9821555370367092, 1.0181686731789243, 8, 0.007703020338729903, 135)

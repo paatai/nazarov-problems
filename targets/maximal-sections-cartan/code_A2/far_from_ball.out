@@ -1,0 +1,7 @@
+omega=0.05 F: res 5.7e-15 min r0 0.980 min p 0.985 | 1-M: mean 0.00002 min 0.00002 max 0.00002 (s=0: 0.00002) | N''(0) 0.00001 ratio 0.4000
+omega=0.20 F: res 5.7e-10 min r0 0.916 min p 0.935 | 1-M: mean 0.00032 min 0.00030 max 0.00039 (s=0: 0.00030) | N''(0) 0.00013 ratio 0.3997
+omega=0.40 F: res 6.2e-14 min r0 0.819 min p 0.856 | 1-M: mean 0.00129 min 0.00120 max 0.00154 (s=0: 0.00120) | N''(0) 0.00051 ratio 0.3989
+omega=0.60 F: res 4.3e-10 min r0 0.704 min p 0.754 | 1-M: mean 0.00291 min 0.00272 max 0.00346 (s=0: 0.00272) | N''(0) 0.00115 ratio 0.3974
+omega=0.80 F: res 1.5e-12 min r0 0.548 min p 0.604 | 1-M: mean 0.00518 min 0.00485 max 0.00613 (s=0: 0.00485) | N''(0) 0.00205 ratio 0.3952
+omega=0.90 F: res 5.4e-15 min r0 0.431 min p 0.482 | 1-M: mean 0.00658 min 0.00616 max 0.00775 (s=0: 0.00616) | N''(0) 0.00259 ratio 0.3937
+omega=0.97 F: res 3.7e-09 min r0 0.286 min p 0.324 | 1-M: mean 0.00766 min 0.00718 max 0.00899 (s=0: 0.00717) | N''(0) 0.00301 ratio 0.3925

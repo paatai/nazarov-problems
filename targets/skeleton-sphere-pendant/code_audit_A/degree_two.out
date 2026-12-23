@@ -1,0 +1,54 @@
+N=4  c2=1.000 (>0)  real zeros -0.5333, 1.2208  max of U_x/x between them -4.504 (<0)
+     eta=0.050: M 2 deg0 2 mindeg 2 double 1 loops 0 | all points moved by about 1e-5: M 2 deg0 2 mindeg 2 double 1 loops 0
+     eta=0.020: M 2 deg0 2 mindeg 2 double 1 loops 0 | all points moved by about 1e-5: M 2 deg0 2 mindeg 2 double 1 loops 0
+     eta=0.005: M 2 deg0 2 mindeg 2 double 1 loops 0 | all points moved by about 1e-5: M 2 deg0 2 mindeg 2 double 1 loops 0
+N=5  c2=1.875 (>0)  real zeros -0.4680, 1.0746  max of U_x/x between them -5.680 (<0)
+     eta=0.050: M 2 deg0 2 mindeg 2 double 1 loops 0 | all points moved by about 1e-5: M 2 deg0 2 mindeg 2 double 1 loops 0
+     eta=0.020: M 2 deg0 2 mindeg 2 double 1 loops 0 | all points moved by about 1e-5: M 2 deg0 2 mindeg 2 double 1 loops 0
+     eta=0.005: M 2 deg0 2 mindeg 2 double 1 loops 0 | all points moved by about 1e-5: M 2 deg0 2 mindeg 2 double 1 loops 0
+N=6  c2=3.000 (>0)  real zeros -0.4224, 0.9675  max of U_x/x between them -6.958 (<0)
+     eta=0.050: M 3 deg0 2 mindeg 2 double 1 loops 0 | all points moved by about 1e-5: M 3 deg0 2 mindeg 2 double 1 loops 0
+     eta=0.020: M 3 deg0 2 mindeg 2 double 1 loops 0 | all points moved by about 1e-5: M 3 deg0 2 mindeg 2 double 1 loops 0
+     eta=0.005: M 3 deg0 2 mindeg 2 double 1 loops 0 | all points moved by about 1e-5: M 3 deg0 2 mindeg 2 double 1 loops 0
+N=7  c2=4.375 (>0)  real zeros -0.3881, 0.8863  max of U_x/x between them -8.271 (<0)
+     eta=0.050: M 3 deg0 2 mindeg 2 double 1 loops 0 | all points moved by about 1e-5: M 3 deg0 2 mindeg 2 double 1 loops 0
+     eta=0.020: M 3 deg0 2 mindeg 2 double 1 loops 0 | all points moved by about 1e-5: M 3 deg0 2 mindeg 2 double 1 loops 0
+     eta=0.005: M 3 deg0 2 mindeg 2 double 1 loops 0 | all points moved by about 1e-5: M 3 deg0 2 mindeg 2 double 1 loops 0
+N=8  c2=6.000 (>0)  real zeros -0.3611, 0.8223  max of U_x/x between them -9.600 (<0)
+     eta=0.050: M 3 deg0 2 mindeg 2 double 1 loops 0 | all points moved by about 1e-5: M 3 deg0 2 mindeg 2 double 1 loops 0
+     eta=0.020: M 3 deg0 2 mindeg 2 double 1 loops 0 | all points moved by about 1e-5: M 3 deg0 2 mindeg 2 double 1 loops 0
+     eta=0.005: M 3 deg0 2 mindeg 2 double 1 loops 0 | all points moved by about 1e-5: M 3 deg0 2 mindeg 2 double 1 loops 0
+N=9  c2=7.875 (>0)  real zeros -0.3390, 0.7704  max of U_x/x between them -10.936 (<0)
+     eta=0.050: M 3 deg0 2 mindeg 2 double 1 loops 0 | all points moved by about 1e-5: M 3 deg0 2 mindeg 2 double 1 loops 0
+     eta=0.020: M 3 deg0 2 mindeg 2 double 1 loops 0 | all points moved by about 1e-5: M 3 deg0 2 mindeg 2 double 1 loops 0
+     eta=0.005: M 3 deg0 2 mindeg 2 double 1 loops 0 | all points moved by about 1e-5: M 3 deg0 2 mindeg 2 double 1 loops 0
+N=10  c2=10.000 (>0)  real zeros -0.3206, 0.7272  max of U_x/x between them -12.276 (<0)
+     eta=0.050: M 3 deg0 2 mindeg 2 double 1 loops 0 | all points moved by about 1e-5: M 3 deg0 2 mindeg 2 double 1 loops 0
+     eta=0.020: M 3 deg0 2 mindeg 2 double 1 loops 0 | all points moved by about 1e-5: M 3 deg0 2 mindeg 2 double 1 loops 0
+     eta=0.005: M 3 deg0 2 mindeg 2 double 1 loops 0 | all points moved by about 1e-5: M 3 deg0 2 mindeg 2 double 1 loops 0
+N=11  c2=12.375 (>0)  real zeros -0.3049, 0.6905  max of U_x/x between them -13.618 (<0)
+     eta=0.050: M 3 deg0 2 mindeg 2 double 1 loops 0 | all points moved by about 1e-5: M 3 deg0 2 mindeg 2 double 1 loops 0
+     eta=0.020: M 3 deg0 2 mindeg 2 double 1 loops 0 | all points moved by about 1e-5: M 3 deg0 2 mindeg 2 double 1 loops 0
+     eta=0.005: M 3 deg0 2 mindeg 2 double 1 loops 0 | all points moved by about 1e-5: M 3 deg0 2 mindeg 2 double 1 loops 0
+N=12  c2=15.000 (>0)  real zeros -0.2913, 0.6588  max of U_x/x between them -14.961 (<0)
+     eta=0.050: M 3 deg0 2 mindeg 2 double 1 loops 0 | all points moved by about 1e-5: M 3 deg0 2 mindeg 2 double 1 loops 0
+     eta=0.020: M 3 deg0 2 mindeg 2 double 1 loops 0 | all points moved by about 1e-5: M 3 deg0 2 mindeg 2 double 1 loops 0
+     eta=0.005: M 3 deg0 2 mindeg 2 double 1 loops 0 | all points moved by about 1e-5: M 3 deg0 2 mindeg 2 double 1 loops 0
+N=4, eta=0.02, all critical points:
+  max    at z = -2.153557 +0.000000i  U=1.76827027  degree 6
+  saddle at z = 1.116326 -0.577919i  U=-0.92074342  ends: a1 a3  from max: 0 0
+  saddle at z = 1.116326 +0.577919i  U=-0.92074342  ends: a2 a3  from max: 0 0
+  saddle at z = -0.008312 +0.097299i  U=1.26145229  ends: a0 a3  from max: 5 0
+  saddle at z = -0.008312 -0.097299i  U=1.26145229  ends: a3 a0  from max: 5 0
+  max    at z = 0.000000 +0.000000i  U=1.26154700  degree 2
+N=4 mode=-1 samples ok 1, Euler not satisfied 0, integration failed 0 | maxima 2 saddles 4 | degrees 0..10,>10: 0 0 1 0 0 0 1 0 0 0 0 0 | min degree 2 | loop saddles 0, with an empty side 0
+
+the same after a random perturbation of size 1e-4 (no symmetry):
+  max    at z = -2.153740 -0.000031i  U=1.76824052  degree 6
+  saddle at z = 1.116223 -0.577992i  U=-0.92063456  ends: a1 a3  from max: 0 0
+  saddle at z = 1.116325 +0.577860i  U=-0.92055599  ends: a2 a3  from max: 0 0
+  saddle at z = -0.008565 +0.098716i  U=1.26146143  ends: a0 a3  from max: 5 0
+  saddle at z = -0.008290 -0.096995i  U=1.26147482  ends: a3 a0  from max: 5 0
+  max    at z = -0.000022 -0.001675i  U=1.26156519  degree 2
+N=4 mode=-1 samples ok 1, Euler not satisfied 0, integration failed 0 | maxima 2 saddles 4 | degrees 0..10,>10: 0 0 1 0 0 0 1 0 0 0 0 0 | min degree 2 | loop saddles 0, with an empty side 0
+

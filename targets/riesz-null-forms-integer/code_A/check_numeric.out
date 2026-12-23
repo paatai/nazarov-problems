@@ -1,0 +1,60 @@
+Curated by Paata Ivanisvili
+Output of check_numeric.py (floating point; not used in the proofs)
+(A) s=5 d=9 l=0 tau=0.6: quadrature 1.5477915e+01, Gamma formula 1.5477959e+01, series 1.5477959e+01
+(A) s=5 d=9 l=0 tau=4.0: quadrature 1.6551440e+01, Gamma formula 1.6551430e+01, series 1.6551430e+01
+(A) s=5 d=9 l=1 tau=0.6: quadrature 8.4106274e+00, Gamma formula 8.4106274e+00, series 8.4106274e+00
+(A) s=5 d=9 l=1 tau=4.0: quadrature 1.0027600e+01, Gamma formula 1.0027600e+01, series 1.0027600e+01
+(A) s=5 d=9 l=2 tau=0.6: quadrature 2.1008779e+00, Gamma formula 2.1008824e+00, series 2.1008824e+00
+(A) s=5 d=9 l=2 tau=4.0: quadrature 5.7644646e+00, Gamma formula 5.7644636e+00, series 5.7644636e+00
+(A) s=5 d=9 l=5 tau=0.6: quadrature 5.1828850e-02, Gamma formula 5.1828850e-02, series 5.1828850e-02
+(A) s=5 d=9 l=5 tau=4.0: quadrature 8.6396016e-01, Gamma formula 8.6396016e-01, series 8.6396016e-01
+(A) s=7 d=14 l=0 tau=0.6: quadrature 7.2185524e+00, Gamma formula 7.2185744e+00, series 7.2185744e+00
+(A) s=7 d=14 l=0 tau=4.0: quadrature 4.6212504e+00, Gamma formula 4.6212454e+00, series 4.6212454e+00
+(A) s=7 d=14 l=1 tau=0.6: quadrature 1.3909196e+00, Gamma formula 1.3909196e+00, series 1.3909196e+00
+(A) s=7 d=14 l=1 tau=4.0: quadrature 1.8480609e+00, Gamma formula 1.8480609e+00, series 1.8480609e+00
+(A) s=7 d=14 l=2 tau=0.6: quadrature 8.0110402e-02, Gamma formula 8.0110326e-02, series 8.0110326e-02
+(A) s=7 d=14 l=2 tau=4.0: quadrature 7.7782192e-01, Gamma formula 7.7782194e-01, series 7.7782194e-01
+(A) s=7 d=14 l=5 tau=0.6: quadrature 4.6330136e-03, Gamma formula 4.6330136e-03, series 4.6330136e-03
+(A) s=7 d=14 l=5 tau=4.0: quadrature 8.3830594e-02, Gamma formula 8.3830594e-02, series 8.3830594e-02
+(A) s=9 d=13 l=0 tau=0.6: quadrature 9.1016710e+00, Gamma formula 9.1016966e+00, series 9.1016966e+00
+(A) s=9 d=13 l=0 tau=4.0: quadrature 1.1695142e+01, Gamma formula 1.1695136e+01, series 1.1695136e+01
+(A) s=9 d=13 l=1 tau=0.6: quadrature 4.2058996e+00, Gamma formula 4.2058996e+00, series 4.2058996e+00
+(A) s=9 d=13 l=1 tau=4.0: quadrature 6.2524863e+00, Gamma formula 6.2524863e+00, series 6.2524863e+00
+(A) s=9 d=13 l=2 tau=0.6: quadrature 5.9615539e-01, Gamma formula 5.9615631e-01, series 5.9615631e-01
+(A) s=9 d=13 l=2 tau=4.0: quadrature 3.6136846e+00, Gamma formula 3.6136844e+00, series 3.6136844e+00
+(A) s=9 d=13 l=5 tau=0.6: quadrature 3.7862290e-02, Gamma formula 3.7862290e-02, series 3.7862289e-02
+(A) s=9 d=13 l=5 tau=4.0: quadrature 7.7277278e-01, Gamma formula 7.7277278e-01, series 7.7277278e-01
+(A) s=11 d=16 l=0 tau=0.6: quadrature 3.2048787e+00, Gamma formula 3.2048878e+00, series 3.2048878e+00
+(A) s=11 d=16 l=0 tau=4.0: quadrature 3.5686781e+00, Gamma formula 3.5686760e+00, series 3.5686760e+00
+(A) s=11 d=16 l=1 tau=0.6: quadrature 1.5032101e+00, Gamma formula 1.5032101e+00, series 1.5032101e+00
+(A) s=11 d=16 l=1 tau=4.0: quadrature 1.6121469e+00, Gamma formula 1.6121469e+00, series 1.6121469e+00
+(A) s=11 d=16 l=2 tau=0.6: quadrature 8.9047954e-02, Gamma formula 8.9048020e-02, series 8.9048020e-02
+(A) s=11 d=16 l=2 tau=4.0: quadrature 8.2149590e-01, Gamma formula 8.2149589e-01, series 8.2149589e-01
+(A) s=11 d=16 l=5 tau=0.6: quadrature 8.1399782e-03, Gamma formula 8.1399782e-03, series 8.1399782e-03
+(A) s=11 d=16 l=5 tau=4.0: quadrature 1.6959371e-01, Gamma formula 1.6959371e-01, series 1.6959371e-01
+(A) s=13 d=17 l=0 tau=0.6: quadrature 1.8450935e+00, Gamma formula 1.8450994e+00, series 1.8450994e+00
+(A) s=13 d=17 l=0 tau=4.0: quadrature 1.0454984e+00, Gamma formula 1.0454970e+00, series 1.0454970e+00
+(A) s=13 d=17 l=1 tau=0.6: quadrature 4.2340046e+00, Gamma formula 4.2340046e+00, series 4.2340046e+00
+(A) s=13 d=17 l=1 tau=4.0: quadrature 5.5301625e-01, Gamma formula 5.5301625e-01, series 5.5301625e-01
+(A) s=13 d=17 l=2 tau=0.6: quadrature 1.4619718e-02, Gamma formula 1.4619735e-02, series 1.4619735e-02
+(A) s=13 d=17 l=2 tau=4.0: quadrature 2.6180558e-01, Gamma formula 2.6180558e-01, series 2.6180558e-01
+(A) s=13 d=17 l=5 tau=0.6: quadrature 2.5356762e-03, Gamma formula 2.5356762e-03, series 2.5356762e-03
+(A) s=13 d=17 l=5 tau=4.0: quadrature 8.4419313e-02, Gamma formula 8.4419313e-02, series 8.4419313e-02
+(B) s'=9 j=3.0 s=6.0: vertex sum / (c p_s) = 0.999981290
+(B) s'=9 j=3.0 s=6.0: vertex sum / (c p_s) = 1.000027349
+(B) s'=9 j=3.0 s=6.0: vertex sum / (c p_s) = 1.000240910
+(B) s=6.0 d=12 l=0 tau=0.6: quadrature 1.0969e+01, series 1.092109e+01
+(B) s=6.0 d=12 l=0 tau=3.0: quadrature 1.3714e+01, series 1.363816e+01
+(B) s=6.0 d=12 l=1 tau=0.6: quadrature 3.5666e+00, series 3.587594e+00
+(B) s=6.0 d=12 l=1 tau=3.0: quadrature 4.4457e+00, series 4.456197e+00
+(B) s=6.0 d=12 l=2 tau=0.6: quadrature 3.8800e-01, series 3.677413e-01
+(B) s=6.0 d=12 l=2 tau=3.0: quadrature 1.7468e+00, series 1.746727e+00
+(B) s'=9 j=2.5 s=6.5: vertex sum / (c p_s) = 0.999991895
+(B) s'=9 j=2.5 s=6.5: vertex sum / (c p_s) = 1.000011127
+(B) s'=9 j=2.5 s=6.5: vertex sum / (c p_s) = 1.000132156
+(B) s=6.5 d=12 l=0 tau=0.6: quadrature 1.0098e+01, series 1.005990e+01
+(B) s=6.5 d=12 l=0 tau=3.0: quadrature 1.3529e+01, series 1.347784e+01
+(B) s=6.5 d=12 l=1 tau=0.6: quadrature 3.5780e+00, series 3.597436e+00
+(B) s=6.5 d=12 l=1 tau=3.0: quadrature 4.7117e+00, series 4.721138e+00
+(B) s=6.5 d=12 l=2 tau=0.6: quadrature 4.1823e-01, series 3.976069e-01
+(B) s=6.5 d=12 l=2 tau=3.0: quadrature 1.9696e+00, series 1.969068e+00

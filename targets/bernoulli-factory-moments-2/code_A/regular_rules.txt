@@ -1,0 +1,47 @@
+Curated by Paata Ivanisvili
+Output of regular_rules.py
+never stop                         beta 0.0 gamma 2.0  (R2) const 1.55   (3.2) const 1.89
+alive only if k>=1 (n>=2)          beta 0.0 gamma 2.0  (R2) const 5.43   (3.2) const 20.17
+alive only if k in {1,2}           beta 0.0 gamma 2.0  (R2) const 6.27   (3.2) const 31.60
+alive only if k=2 at n=1024        beta 0.0 gamma 2.0  (R2) const 2.01   (3.2) const 3.50
+tube at .2, width 1                beta 0.0 gamma 2.0  (R2) const 7.17   (3.2) const 35.43
+tube at .2, width 2                beta 0.0 gamma 2.0  (R2) const 6.20   (3.2) const 32.19
+tube at .01, width 1.5             beta 0.0 gamma 2.0  (R2) const 5.42   (3.2) const 20.83
+kill inside tube .05 (w 1)         beta 0.0 gamma 2.0  (R2) const 6.83   (3.2) const 33.08
+kill left of .1                    beta 0.0 gamma 2.0  (R2) const 12.65   (3.2) const 94.45
+kill right of .1                   beta 0.0 gamma 2.0  (R2) const 11.28   (3.2) const 84.45
+sudden stop at 256 except .3       beta 0.0 gamma 2.0  (R2) const 5.08   (3.2) const 18.97
+random kill 0                      beta 0.0 gamma 2.0  (R2) const 6.61   (3.2) const 32.93
+random kill 1                      beta 0.0 gamma 2.0  (R2) const 6.35   (3.2) const 32.75
+random kill 2                      beta 0.0 gamma 2.0  (R2) const 6.82   (3.2) const 33.52
+random kill 3                      beta 0.0 gamma 2.0  (R2) const 6.42   (3.2) const 32.58
+never stop                         beta 1.0 gamma 3.0  (R2) const 5.87   (3.2) const 20.11
+alive only if k>=1 (n>=2)          beta 1.0 gamma 3.0  (R2) const 2.45   (3.2) const 5.10
+alive only if k in {1,2}           beta 1.0 gamma 3.0  (R2) const 4.44   (3.2) const 14.88
+alive only if k=2 at n=1024        beta 1.0 gamma 3.0  (R2) const 5.30   (3.2) const 15.42
+tube at .2, width 1                beta 1.0 gamma 3.0  (R2) const 16.83   (3.2) const 161.30
+tube at .2, width 2                beta 1.0 gamma 3.0  (R2) const 8.26   (3.2) const 46.80
+tube at .01, width 1.5             beta 1.0 gamma 3.0  (R2) const 9.41   (3.2) const 63.87
+kill inside tube .05 (w 1)         beta 1.0 gamma 3.0  (R2) const 47.86   (3.2) const 682.71
+kill left of .1                    beta 1.0 gamma 3.0  (R2) const 35.06   (3.2) const 664.45
+kill right of .1                   beta 1.0 gamma 3.0  (R2) const 25.99   (3.2) const 401.53
+sudden stop at 256 except .3       beta 1.0 gamma 3.0  (R2) const 7.09   (3.2) const 37.79
+random kill 0                      beta 1.0 gamma 3.0  (R2) const 7.40   (3.2) const 33.47
+random kill 1                      beta 1.0 gamma 3.0  (R2) const 7.01   (3.2) const 33.68
+random kill 2                      beta 1.0 gamma 3.0  (R2) const 5.99   (3.2) const 26.85
+random kill 3                      beta 1.0 gamma 3.0  (R2) const 7.83   (3.2) const 31.79
+never stop                         beta 2.0 gamma 3.0  (R2) const 3.22   (3.2) const 8.01
+alive only if k>=1 (n>=2)          beta 2.0 gamma 3.0  (R2) const 2.88   (3.2) const 5.53
+alive only if k in {1,2}           beta 2.0 gamma 3.0  (R2) const 3.29   (3.2) const 9.06
+alive only if k=2 at n=1024        beta 2.0 gamma 3.0  (R2) const 3.21   (3.2) const 7.89
+tube at .2, width 1                beta 2.0 gamma 3.0  (R2) const 16.78   (3.2) const 160.92
+tube at .2, width 2                beta 2.0 gamma 3.0  (R2) const 8.20   (3.2) const 46.58
+tube at .01, width 1.5             beta 2.0 gamma 3.0  (R2) const 7.11   (3.2) const 40.45
+kill inside tube .05 (w 1)         beta 2.0 gamma 3.0  (R2) const 62.58   (3.2) const 1161.14
+kill left of .1                    beta 2.0 gamma 3.0  (R2) const 35.04   (3.2) const 663.98
+kill right of .1                   beta 2.0 gamma 3.0  (R2) const 8.65   (3.2) const 36.46
+sudden stop at 256 except .3       beta 2.0 gamma 3.0  (R2) const 7.01   (3.2) const 36.94
+random kill 0                      beta 2.0 gamma 3.0  (R2) const 7.23   (3.2) const 33.82
+random kill 1                      beta 2.0 gamma 3.0  (R2) const 6.74   (3.2) const 21.56
+random kill 2                      beta 2.0 gamma 3.0  (R2) const 3.11   (3.2) const 4.09
+random kill 3                      beta 2.0 gamma 3.0  (R2) const 7.11   (3.2) const 25.08

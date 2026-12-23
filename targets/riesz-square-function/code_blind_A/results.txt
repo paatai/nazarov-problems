@@ -1,0 +1,204 @@
+Curated by Paata Ivanisvili
+
+Outputs of the scripts in this folder (21 December 2026, PT)
+
+== check_multiplier.py
+d=3 s=1.5 l=0 tau=0.30  brute=      1.028153974303  2C tau Im k_l=      1.028153974314  rel.err=1.2e-11
+d=3 s=1.5 l=0 tau=1.00  brute=      4.373255301181  2C tau Im k_l=      4.373255301191  rel.err=2.3e-12
+d=3 s=1.5 l=0 tau=2.70  brute=      2.304603353275  2C tau Im k_l=      2.304603353274  rel.err=3.8e-13
+d=3 s=1.5 l=1 tau=0.30  brute=      4.119592107835  2C tau Im k_l=      4.119592107835  rel.err=2.4e-24
+d=3 s=1.5 l=1 tau=1.00  brute=      3.525437600006  2C tau Im k_l=      3.525437600006  rel.err=3.8e-24
+d=3 s=1.5 l=1 tau=2.70  brute=      1.707140979307  2C tau Im k_l=      1.707140979307  rel.err=5.0e-24
+d=3 s=1.5 l=2 tau=0.30  brute=     0.1550899837641  2C tau Im k_l=     0.1550899837651  rel.err=6.6e-12
+d=3 s=1.5 l=2 tau=1.00  brute=     0.8637741883993  2C tau Im k_l=     0.8637741884002  rel.err=1.0e-12
+d=3 s=1.5 l=2 tau=2.70  brute=     0.9615339926861  2C tau Im k_l=     0.9615339926861  rel.err=8.0e-14
+d=3 s=1.5 l=3 tau=0.30  brute=    0.02270827668214  2C tau Im k_l=    0.02270827668214  rel.err=1.5e-19
+d=3 s=1.5 l=3 tau=1.00  brute=     0.1959659607144  2C tau Im k_l=     0.1959659607144  rel.err=3.1e-20
+d=3 s=1.5 l=3 tau=2.70  brute=     0.4651071518373  2C tau Im k_l=     0.4651071518373  rel.err=1.1e-20
+d=3 s=1.5 l=6 tau=0.30  brute=   0.001075242045606  2C tau Im k_l=   0.001075242045606  rel.err=5.8e-14
+d=3 s=1.5 l=6 tau=1.00  brute=    0.01130913643622  2C tau Im k_l=    0.01130913643622  rel.err=1.2e-14
+d=3 s=1.5 l=6 tau=2.70  brute=    0.05855933585122  2C tau Im k_l=    0.05855933585122  rel.err=2.1e-15
+d=4 s=2 l=0 tau=0.30  brute=      2.006006237616  2C tau Im k_l=      2.006006237633  rel.err=8.5e-12
+d=4 s=2 l=0 tau=1.00  brute=      9.615710464127  2C tau Im k_l=      9.615710464141  rel.err=1.5e-12
+d=4 s=2 l=0 tau=2.70  brute=      6.226272965864  2C tau Im k_l=      6.226272965863  rel.err=2.0e-13
+d=4 s=2 l=1 tau=0.30  brute=       9.72474140494  2C tau Im k_l=       9.72474140494  rel.err=8.3e-25
+d=4 s=2 l=1 tau=1.00  brute=      8.466400497364  2C tau Im k_l=      8.466400497364  rel.err=1.5e-24
+d=4 s=2 l=1 tau=2.70  brute=      4.329851741974  2C tau Im k_l=      4.329851741974  rel.err=3.3e-23
+d=4 s=2 l=2 tau=0.30  brute=     0.3677127593028  2C tau Im k_l=     0.3677127593052  rel.err=6.6e-12
+d=4 s=2 l=2 tau=1.00  brute=      2.056913861186  2C tau Im k_l=      2.056913861188  rel.err=1.0e-12
+d=4 s=2 l=2 tau=2.70  brute=      2.322110906125  2C tau Im k_l=      2.322110906125  rel.err=7.8e-14
+d=4 s=2 l=3 tau=0.30  brute=    0.05238873072373  2C tau Im k_l=    0.05238873072373  rel.err=2.3e-19
+d=4 s=2 l=3 tau=1.00  brute=     0.4524711421124  2C tau Im k_l=     0.4524711421124  rel.err=8.2e-20
+d=4 s=2 l=3 tau=2.70  brute=      1.074297814237  2C tau Im k_l=      1.074297814237  rel.err=5.6e-20
+d=4 s=2 l=6 tau=0.30  brute=   0.002220705238197  2C tau Im k_l=   0.002220705238198  rel.err=4.4e-13
+d=4 s=2 l=6 tau=1.00  brute=    0.02333520955951  2C tau Im k_l=     0.0233352095595  rel.err=1.5e-13
+d=4 s=2 l=6 tau=2.70  brute=     0.1200197082997  2C tau Im k_l=     0.1200197082996  rel.err=3.6e-14
+d=5 s=2.5 l=0 tau=0.30  brute=      2.667222351395  2C tau Im k_l=      2.667222351415  rel.err=7.5e-12
+d=5 s=2.5 l=0 tau=1.00  brute=       13.6314350735  2C tau Im k_l=      13.63143507351  rel.err=1.3e-12
+d=5 s=2.5 l=0 tau=2.70  brute=      10.41346042647  2C tau Im k_l=      10.41346042647  rel.err=1.4e-13
+d=5 s=2.5 l=1 tau=0.30  brute=       15.5613977674  2C tau Im k_l=       15.5613977674  rel.err=2.2e-21
+d=5 s=2.5 l=1 tau=1.00  brute=      13.58333032311  2C tau Im k_l=      13.58333032311  rel.err=4.4e-21
+d=5 s=2.5 l=1 tau=2.70  brute=      7.120514752329  2C tau Im k_l=      7.120514752329  rel.err=7.3e-21
+d=5 s=2.5 l=2 tau=0.30  brute=     0.5880117049767  2C tau Im k_l=     0.5880117049806  rel.err=6.6e-12
+d=5 s=2.5 l=2 tau=1.00  brute=      3.289022658528  2C tau Im k_l=      3.289022658532  rel.err=1.0e-12
+d=5 s=2.5 l=2 tau=2.70  brute=      3.716178907253  2C tau Im k_l=      3.716178907253  rel.err=7.8e-14
+d=5 s=2.5 l=3 tau=0.30  brute=    0.08159331147174  2C tau Im k_l=    0.08159331147174  rel.err=1.0e-16
+d=5 s=2.5 l=3 tau=1.00  brute=     0.7041666907014  2C tau Im k_l=     0.7041666907014  rel.err=2.3e-17
+d=5 s=2.5 l=3 tau=2.70  brute=      1.663144354466  2C tau Im k_l=      1.663144354466  rel.err=1.0e-17
+d=5 s=2.5 l=6 tau=0.30  brute=   0.003122731063157  2C tau Im k_l=   0.003122731063096  rel.err=2.0e-11
+d=5 s=2.5 l=6 tau=1.00  brute=    0.03278128336212  2C tau Im k_l=    0.03278128336217  rel.err=1.6e-12
+d=5 s=2.5 l=6 tau=2.70  brute=     0.1674565890912  2C tau Im k_l=     0.1674565890912  rel.err=7.0e-14
+d=3 s=2.4 l=0 tau=0.30  brute=      1.880611481729  2C tau Im k_l=      1.880611481074  rel.err=3.5e-10
+d=3 s=2.4 l=0 tau=1.00  brute=      9.999163121746  2C tau Im k_l=      9.999163121089  rel.err=6.6e-11
+d=3 s=2.4 l=0 tau=2.70  brute=      9.881357171817  2C tau Im k_l=      9.881357171147  rel.err=6.8e-11
+d=3 s=2.4 l=1 tau=0.30  brute=      11.67218212627  2C tau Im k_l=       11.6721821256  rel.err=5.7e-11
+d=3 s=2.4 l=1 tau=1.00  brute=      11.10265324371  2C tau Im k_l=      11.10265324304  rel.err=6.0e-11
+d=3 s=2.4 l=1 tau=2.70  brute=      8.118411839984  2C tau Im k_l=      8.118411839315  rel.err=8.2e-11
+d=3 s=2.4 l=2 tau=0.30  brute=     0.6331718474219  2C tau Im k_l=     0.6331718467571  rel.err=1.1e-09
+d=3 s=2.4 l=2 tau=1.00  brute=       3.71180798226  2C tau Im k_l=      3.711807981595  rel.err=1.8e-10
+d=3 s=2.4 l=2 tau=2.70  brute=      5.322615695514  2C tau Im k_l=      5.322615694845  rel.err=1.3e-10
+d=3 s=2.4 l=3 tau=0.30  brute=     0.1216586376019  2C tau Im k_l=     0.1216586369331  rel.err=5.5e-09
+d=3 s=2.4 l=3 tau=1.00  brute=      1.080893323376  2C tau Im k_l=      1.080893322708  rel.err=6.2e-10
+d=3 s=2.4 l=3 tau=2.70  brute=      3.019302973779  2C tau Im k_l=       3.01930297311  rel.err=2.2e-10
+d=3 s=2.4 l=6 tau=0.30  brute=   0.009806029106861  2C tau Im k_l=   0.009806028438073  rel.err=6.8e-08
+d=3 s=2.4 l=6 tau=1.00  brute=     0.1040984321267  2C tau Im k_l=     0.1040984314579  rel.err=6.4e-09
+d=3 s=2.4 l=6 tau=2.70  brute=     0.5720295403265  2C tau Im k_l=     0.5720295396577  rel.err=1.2e-09
+d=2 s=1.3 l=0 tau=0.30  brute=      0.423998186797  2C tau Im k_l=     0.4239981866222  rel.err=4.1e-10
+d=2 s=1.3 l=0 tau=1.00  brute=      1.736792440512  2C tau Im k_l=      1.736792440336  rel.err=1.0e-10
+d=2 s=1.3 l=0 tau=2.70  brute=      1.014701939969  2C tau Im k_l=      1.014701939788  rel.err=1.8e-10
+d=2 s=1.3 l=1 tau=0.30  brute=      1.856505812048  2C tau Im k_l=      1.856505811867  rel.err=9.8e-11
+d=2 s=1.3 l=1 tau=1.00  brute=      1.612500829043  2C tau Im k_l=      1.612500828862  rel.err=1.1e-10
+d=2 s=1.3 l=1 tau=2.70  brute=     0.8667265380487  2C tau Im k_l=     0.8667265378676  rel.err=2.1e-10
+d=2 s=1.3 l=2 tau=0.30  brute=    0.08153137434219  2C tau Im k_l=    0.08153137416161  rel.err=2.2e-09
+d=2 s=1.3 l=2 tau=1.00  brute=     0.4599219036527  2C tau Im k_l=      0.459921903472  rel.err=3.9e-10
+d=2 s=1.3 l=2 tau=2.70  brute=      0.555018660066  2C tau Im k_l=     0.5550186598849  rel.err=3.3e-10
+d=2 s=1.3 l=3 tau=0.30  brute=    0.01371419328584  2C tau Im k_l=    0.01371419310473  rel.err=1.3e-08
+d=2 s=1.3 l=3 tau=1.00  brute=     0.1194866248039  2C tau Im k_l=     0.1194866246228  rel.err=1.5e-09
+d=2 s=1.3 l=3 tau=2.70  brute=     0.3014519243275  2C tau Im k_l=     0.3014519241464  rel.err=6.0e-10
+d=2 s=1.3 l=6 tau=0.30  brute=  0.0008953082298098  2C tau Im k_l=  0.0008953080486974  rel.err=2.0e-07
+d=2 s=1.3 l=6 tau=1.00  brute=   0.009459006793086  2C tau Im k_l=   0.009459006611974  rel.err=1.9e-08
+d=2 s=1.3 l=6 tau=2.70  brute=    0.05045951061573  2C tau Im k_l=    0.05045951043462  rel.err=3.6e-09
+d=6 s=3 l=0 tau=0.30  brute=      2.873697501276  2C tau Im k_l=      2.873697501297  rel.err=7.1e-12
+d=6 s=3 l=0 tau=1.00  brute=      15.26462851951  2C tau Im k_l=      15.26462851953  rel.err=1.2e-12
+d=6 s=3 l=0 tau=2.70  brute=      13.27007727373  2C tau Im k_l=      13.27007727373  rel.err=1.1e-13
+d=6 s=3 l=1 tau=0.30  brute=      20.35357218919  2C tau Im k_l=      20.35357218919  rel.err=1.5e-20
+d=6 s=3 l=1 tau=1.00  brute=      17.66716941529  2C tau Im k_l=      17.66716941529  rel.err=2.8e-20
+d=6 s=3 l=1 tau=2.70  brute=      9.267520344024  2C tau Im k_l=      9.267520344024  rel.err=3.4e-20
+d=6 s=3 l=2 tau=0.30  brute=     0.7662803074297  2C tau Im k_l=     0.7662803074348  rel.err=6.6e-12
+d=6 s=3 l=2 tau=1.00  brute=      4.274095985465  2C tau Im k_l=      4.274095985469  rel.err=1.0e-12
+d=6 s=3 l=2 tau=2.70  brute=      4.783262886551  2C tau Im k_l=      4.783262886551  rel.err=7.9e-14
+d=6 s=3 l=3 tau=0.30  brute=     0.1036743456498  2C tau Im k_l=     0.1036743456498  rel.err=3.6e-16
+d=6 s=3 l=3 tau=1.00  brute=     0.8930657067071  2C tau Im k_l=     0.8930657067071  rel.err=1.3e-16
+d=6 s=3 l=3 tau=2.70  brute=      2.088607592458  2C tau Im k_l=      2.088607592458  rel.err=1.2e-16
+d=6 s=3 l=6 tau=0.30  brute=   0.003608551810987  2C tau Im k_l=   0.003608551808756  rel.err=6.2e-10
+d=6 s=3 l=6 tau=1.00  brute=    0.03784114226856  2C tau Im k_l=    0.03784114227153  rel.err=7.9e-11
+d=6 s=3 l=6 tau=2.70  brute=     0.1919422621003  2C tau Im k_l=     0.1919422621017  rel.err=7.1e-12
+worst relative error 2.0229062927608486e-07
+
+== check_identity_radial.py
+d=3 s=1.5:  int|R mu|^2 dmu = 202.877036644   (1/2(s-1)) int sum b_l|M|^2 = 202.877036644   rel.diff=-2.61e-14   shares l=0..4: [0.4831 0.4621 0.0469 0.0066 0.0011]
+d=4 s=2.0:  int|R mu|^2 dmu = 931.467823447   (1/2(s-1)) int sum b_l|M|^2 = 931.467823447   rel.diff=-3.67e-14   shares l=0..4: [0.4047 0.5074 0.0723 0.0126 0.0024]
+d=5 s=2.5:  int|R mu|^2 dmu = 3697.54003691   (1/2(s-1)) int sum b_l|M|^2 = 3697.54003691   rel.diff=-6.36e-14   shares l=0..4: [0.3346 0.5407 0.0988 0.0203 0.0044]
+d=2 s=1.5:  int|R mu|^2 dmu = 29.0592425451   (1/2(s-1)) int sum b_l|M|^2 = 29.0592425458   rel.diff=2.25e-11   shares l=0..4: [5.941e-01 3.829e-01 2.050e-02 2.100e-03 3.000e-04]
+d=3 s=2.5:  int|R mu|^2 dmu = 110.322457662   (1/2(s-1)) int sum b_l|M|^2 = 110.322457664   rel.diff=1.75e-11   shares l=0..4: [0.5524 0.4081 0.0341 0.0045 0.0007]
+d=6 s=3.0:  int|R mu|^2 dmu = 13139.3808728   (1/2(s-1)) int sum b_l|M|^2 = 13139.3808728   rel.diff=-1.51e-13   shares l=0..4: [0.2721 0.5636 0.1254 0.0295 0.0071]
+d=12 s=6.0:  int|R mu|^2 dmu = 5919093.57597   (1/2(s-1)) int sum b_l|M|^2 = 5919093.57585   rel.diff=-2.03e-11   shares l=0..4: [0.017  0.5602 0.2577 0.1044 0.0393]
+
+== check_identity_nonradial.py
+d=3 s=1.5 (a): int|R mu|^2 dmu=28.0017088  mode side=28.001605  rel.diff=-3.7e-06
+    (b) at x=[0. 0.]..: MC iint B_x = 5.075 +- 0.0085   mode sum = 5.08752   dev/err = -1.48
+    (b) at x=[1.  0.5]..: MC iint B_x = 3.35431 +- 0.0048   mode sum = 3.35966   dev/err = -1.13
+d=4 s=2.0 (a): int|R mu|^2 dmu=59.431584  mode side=59.431552  rel.diff=-5.4e-07
+    (b) at x=[0. 0.]..: MC iint B_x = 14.5566 +- 0.033   mode sum = 14.5581   dev/err = -0.04
+    (b) at x=[1.  0.5]..: MC iint B_x = 8.21082 +- 0.015   mode sum = 8.21505   dev/err = -0.28
+d=5 s=2.5 (a): int|R mu|^2 dmu=111.649744  mode side=111.649785  rel.diff=3.6e-07
+    (b) at x=[0. 0.]..: MC iint B_x = 27.4231 +- 0.089   mode sum = 27.4643   dev/err = -0.46
+    (b) at x=[1.  0.5]..: MC iint B_x = 13.9609 +- 0.023   mode sum = 13.937   dev/err = 1.02
+
+== check_good_pairs.py
+consistency exp(i theta)=k/|k|: max err 3.4105894452680853e-13
+pairs of Theorem 1 that fail on the grid: []
+l=0: max theta_l(d=11,s=5.5) = 3.141582    pi = 3.141593 
+l=1: max theta_l(d=11,s=5.5) = 2.214226   <= max telescoped bound 2.608474   pi =  True
+l=2: max theta_l(d=11,s=5.5) = 1.783554   <= max telescoped bound 2.198555   pi =  True
+l=3: max theta_l(d=11,s=5.5) = 1.505570   <= max telescoped bound 1.910345   pi =  True
+l=4: max theta_l(d=11,s=5.5) = 1.307075   <= max telescoped bound 1.693473   pi =  True
+l=5: max theta_l(d=11,s=5.5) = 1.156901   <= max telescoped bound 1.523150   pi =  True
+l=6: max theta_l(d=11,s=5.5) = 1.038770   <= max telescoped bound 1.385279   pi =  True
+l=7: max theta_l(d=11,s=5.5) = 0.943154   <= max telescoped bound 1.271100   pi =  True
+l=8: max theta_l(d=11,s=5.5) = 0.864037   <= max telescoped bound 1.174824   pi =  True
+l=0: min G/t = 0.05903744417335412  min(G-low)/t: 3.1249999189242317e-09  min(low-low2)/t: 1.5432106818553254e-10  min low2/t*(1+t^2): 0.03333333451384257
+pi-theta_0 = G: 3.852917984659143e-11
+l=2 constant: 2.5101048093606506  l=1 constants: 0.6619047619047619 1.5404882833459919 < pi/2 = 1.5707963267948966
+Delta'(0) at (12,6): -0.016167365818424928  exact -4 log2 -1 + 2*(1+1/3+1/5+1/7+1/9+1/11) = -0.016167365818424706
+Im k_0(tau) at (12,6), tau=.02,.1,.2,.5: [-1.988789839279817e-06, -9.70692637281557e-06, -1.799445610354425e-05, -2.5394261242561242e-05]
+d=12: Delta'(0)=0 at s*=5.354713; grid test just below/above s*: [(5.34471, (True, None)), (5.36471, (False, 0))]
+d=13: Delta'(0)=0 at s*=4.584709; grid test just below/above s*: [(4.57471, (True, None)), (4.59471, (False, 0))]
+d=14: Delta'(0)=0 at s*=4.276030; grid test just below/above s*: [(4.26603, (True, None)), (4.28603, (False, 0))]
+d=16: Delta'(0)=0 at s*=3.947502; grid test just below/above s*: [(3.9375, (True, None)), (3.9575, (False, 0))]
+d=20: Delta'(0)=0 at s*=3.641811; grid test just below/above s*: [(3.63181, (True, None)), (3.65181, (False, 0))]
+d=30: Delta'(0)=0 at s*=3.362487; grid test just below/above s*: [(3.35249, (True, None)), (3.37249, (False, 0))]
+d=60: Delta'(0)=0 at s*=3.159045; grid test just below/above s*: [(3.14905, (True, None)), (3.16905, (False, 0))]
+d=200: Delta'(0)=0 at s*=3.044131; grid test just below/above s*: [(3.03413, (True, None)), (3.05413, (False, 0))]
+
+== check_integer_pairs.py
+integer pairs d<=40 where grid test / sign of kappa / claim disagree: []
+(5,12): 2/7+2/9+2/11 - 2/3 = 16/693
+(4,12): 1/b+1/(b+1)+1/(2(b+2))+1/4-2/3 = 7/60
+(4,13): 1/b+1/(b+1)+1/(2(b+2))+1/4-2/3 = 331/5148
+(4,14): 1/b+1/(b+1)+1/(2(b+2))+1/4-2/3 = 3/140
+(4,15): 1/b+1/(b+1)+1/(2(b+2))+1/4-2/3 = -41/2860
+d=11,s=11/2: 1/4+1/5+5/12-5/6 = 1/30
+kappa(5,13) = -0.04999999999999993  kappa(4,16) = -0.012321211972271318  kappa(6,12) = -0.016167365818424928
+(4,15): coefficients of the numerator of f' in powers of t^2: ['21718125/256', '15530829165/2048', '3979814181/1024', '11717065/16', '1810059/32', '13095/8', '61/4']  all positive: True
+1 max theta_l over the extra pairs: 2.376231652885129
+2 max theta_l over the extra pairs: 1.9913259513210457
+3 max theta_l over the extra pairs: 1.729599281345033
+4 max theta_l over the extra pairs: 1.534891934699644
+5 max theta_l over the extra pairs: 1.382601539529654
+l>=2 bound: 2.336355802301174   l=1 bound minus pi/2: 1.4915631877747653  < pi/2
+(P4) g decreasing on the grid: True
+
+== check_degenerate.py
+no integer pair 1<s<d<=160 has Delta'(0)=0; smallest |Delta'(0)| = 1.232e-02 at (s,d)=(4, 16)
+d=12 s*=5.35471260 D'''(0)=0.533616 (integral 0.533616), sign changes of w: 1, good on grid: (True, None), tau Im k_0/(tau^4 |k_0(0)|) at .05,.1,.2: [0.01108 0.01099 0.01061]  (D'''/48=0.01112)
+d=13 s*=4.58470877 D'''(0)=0.490413 (integral 0.490413), sign changes of w: 1, good on grid: (True, None), tau Im k_0/(tau^4 |k_0(0)|) at .05,.1,.2: [0.01019 0.01009 0.00974]  (D'''/48=0.01022)
+d=15 s*=4.08364759 D'''(0)=0.422017 (integral 0.422017), sign changes of w: 1, good on grid: (True, None), tau Im k_0/(tau^4 |k_0(0)|) at .05,.1,.2: [0.00877 0.00868 0.00838]  (D'''/48=0.00879)
+d=20 s*=3.64181100 D'''(0)=0.312810 (integral 0.312810), sign changes of w: 1, good on grid: (True, None), tau Im k_0/(tau^4 |k_0(0)|) at .05,.1,.2: [0.0065  0.00644 0.0062 ]  (D'''/48=0.00652)
+d=40 s*=3.25382795 D'''(0)=0.153590 (integral 0.153590), sign changes of w: 1, good on grid: (True, None), tau Im k_0/(tau^4 |k_0(0)|) at .05,.1,.2: [0.00319 0.00316 0.00304]  (D'''/48=0.00320)
+d=100 s*=3.09116362 D'''(0)=0.060753 (integral 0.060753), sign changes of w: 1, good on grid: (True, None), tau Im k_0/(tau^4 |k_0(0)|) at .05,.1,.2: [0.00126 0.00125 0.0012 ]  (D'''/48=0.00127)
+
+== check_theorem3.py
+d=3 s=1.5 l=0: direct=2.6826251  Mellin=2.6826541 (rel 1.1e-05);  bound from the identity=224.811  ratio=0.012
+d=3 s=1.5 l=1: direct=10.437978  Mellin=10.437978 (rel 6.6e-08);  bound from the identity=43.5756  ratio=0.240
+d=3 s=1.5 l=2: direct=1.7008031  Mellin=1.700821 (rel 1.0e-05);  bound from the identity=232.345  ratio=0.007
+d=3 s=1.5 l=3: direct=0.73063051  Mellin=0.73063804 (rel 1.0e-05);  bound from the identity=244.154  ratio=0.003
+d=4 s=2.0 l=0: direct=10.740288  Mellin=10.740404 (rel 1.1e-05);  bound from the identity=1393.19  ratio=0.008
+d=4 s=2.0 l=1: direct=90.301316  Mellin=90.301323 (rel 8.0e-08);  bound from the identity=342.158  ratio=0.264
+d=4 s=2.0 l=2: direct=10.726661  Mellin=10.726772 (rel 1.0e-05);  bound from the identity=1431.87  ratio=0.007
+d=4 s=2.0 l=3: direct=5.7143095  Mellin=5.7143678 (rel 1.0e-05);  bound from the identity=1466.29  ratio=0.004
+d=5 s=2.5 l=0: direct=40.672484  Mellin=40.672918 (rel 1.1e-05);  bound from the identity=9509.16  ratio=0.004
+d=5 s=2.5 l=1: direct=748.7533  Mellin=748.75337 (rel 9.6e-08);  bound from the identity=2774.75  ratio=0.270
+d=5 s=2.5 l=2: direct=57.688273  Mellin=57.688867 (rel 1.0e-05);  bound from the identity=9673.3  ratio=0.006
+d=5 s=2.5 l=3: direct=36.362213  Mellin=36.362581 (rel 1.0e-05);  bound from the identity=9805.92  ratio=0.004
+
+== check_theorem4.py
+Cantor d=3 s=1.5 N= 2: I_N=   4.477+-0.04  W_N=   6.439+-0.06
+Cantor d=3 s=1.5 N= 4: I_N=   5.519+-0.06  W_N=   6.782+-0.05   slopes per generation: dI=+0.521 dW=+0.172
+Cantor d=3 s=1.5 N= 6: I_N=   6.722+-0.08  W_N=   7.650+-0.06   slopes per generation: dI=+0.601 dW=+0.434
+Cantor d=3 s=1.5 N= 8: I_N=   7.659+-0.10  W_N=   8.428+-0.06   slopes per generation: dI=+0.468 dW=+0.389
+Cantor d=3 s=1.5 N=10: I_N=   8.819+-0.12  W_N=   8.991+-0.05   slopes per generation: dI=+0.580 dW=+0.282
+Cantor d=3 s=2.4 N= 2: I_N=  25.523+-0.26  W_N=  30.700+-0.41
+Cantor d=3 s=2.4 N= 4: I_N=  29.931+-0.34  W_N=  32.637+-0.41   slopes per generation: dI=+2.204 dW=+0.968
+Cantor d=3 s=2.4 N= 6: I_N=  33.466+-0.41  W_N=  35.016+-0.41   slopes per generation: dI=+1.767 dW=+1.190
+Cantor d=3 s=2.4 N= 8: I_N=  36.356+-0.46  W_N=  38.199+-0.41   slopes per generation: dI=+1.445 dW=+1.591
+Cantor d=3 s=2.4 N=10: I_N=  39.298+-0.52  W_N=  41.506+-0.43   slopes per generation: dI=+1.471 dW=+1.653
+Cantor d=4 s=2.5 N= 2: I_N=  10.676+-0.13  W_N=  15.613+-0.32
+Cantor d=4 s=2.5 N= 4: I_N=  12.045+-0.15  W_N=  15.922+-0.31   slopes per generation: dI=+0.684 dW=+0.154
+Cantor d=4 s=2.5 N= 6: I_N=  13.459+-0.19  W_N=  16.173+-0.32   slopes per generation: dI=+0.707 dW=+0.126
+Cantor d=4 s=2.5 N= 8: I_N=  14.891+-0.23  W_N=  18.181+-0.35   slopes per generation: dI=+0.716 dW=+1.004
+Cantor d=4 s=2.5 N=10: I_N=  17.135+-0.27  W_N=  17.277+-0.31   slopes per generation: dI=+1.122 dW=-0.452
+flat plane d=3 s=2.0 N= 2: I_N=   7.144+-0.09  W_N=   6.797+-0.16
+flat plane d=3 s=2.0 N= 4: I_N=  17.768+-0.34  W_N=  18.054+-0.26   slopes per generation: dI=+5.312 dW=+5.629
+flat plane d=3 s=2.0 N= 6: I_N=  24.023+-0.60  W_N=  31.147+-0.30   slopes per generation: dI=+3.128 dW=+6.547
+flat plane d=3 s=2.0 N= 8: I_N=  26.287+-0.80  W_N=  44.516+-0.32   slopes per generation: dI=+1.132 dW=+6.684

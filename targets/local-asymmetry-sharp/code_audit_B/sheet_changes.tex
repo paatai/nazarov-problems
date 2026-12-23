@@ -1,0 +1,209 @@
+% Curated by Paata Ivanisvili
+% Exact text changes for the problem sheets N081 and N083 (hostile audit B, results E1 and E2).
+% Base versions: problems/N081-*/problem.tex  md5 4c9370dc49265a9ddf4b39df9067f56a
+%                problems/N083-*/problem.tex  md5 f6f5243e196104de3a1f203a25839d0c
+% Each change replaces the lines between "OLD" and "NEW" by the lines between "NEW" and "END"; every OLD block occurs exactly once in its sheet.
+% The same changes as patches: sheet_changes_n081.diff and sheet_changes_n083.diff (apply with "patch -p1" in the repository root).
+% The new text says "verified": apply it only after the blind reconstruction of E1 and E2 has also succeeded.
+% Both patched sheets were compiled from copies: no errors, no undefined references, no overfull boxes.
+% Second version (15:05 PT): the square is written (log x)^2 everywhere, because log log also occurs on the sheets; no other change.
+
+% ======================================================================
+% N081-1. Header line "Our progress": announce the further result.
+% File: problems/N081-remove-the-loss-in-the-local-asymmetry-bound-on/problem.tex
+% ---------------- OLD
+every metric disc $D$ whose half $\frac12D$ meets $S_+(\lambda)$, and the companion form for Schr\"odinger equations holds as well --- see the section
+\emph{Our progress} below.
+% ---------------- NEW
+every metric disc $D$ whose half $\frac12D$ meets $S_+(\lambda)$, and the companion form for Schr\"odinger equations holds as well; further result
+(verified): if $A$ is measurable, bounded and uniformly elliptic, then every nonconstant solution $u$ of $\operatorname{div}(A\nabla u)=0$ in $\mathbb D$
+with $u(0)=0$ satisfies $\operatorname{Area}\{|z|<\frac14,\ u>0\}\ge c/\log(3+\beta)$, where $\beta$ is a growth exponent of $u$ and $c$ depends only on
+the ellipticity constant --- see the section \emph{Our progress} below.
+% ---------------- END
+
+% ======================================================================
+% N081-2. Section "Previous results", item "Origin of the loss", last sentence.
+% File: problems/N081-remove-the-loss-in-the-local-asymmetry-bound-on/problem.tex
+% ---------------- OLD
+factorization (problem N082) would remove it as well \cite[\S7.1]{NPS}; the proof in Section~\ref{sec:our} does not need one.
+% ---------------- NEW
+factorization (problem N082) would remove it as well \cite[\S7.1]{NPS}; the proofs in Section~\ref{sec:our} do not need one.
+% ---------------- END
+
+% ======================================================================
+% N081-3. Section "Our progress": new paragraphs before "What remains", and the square of the logarithm in "What remains".
+% File: problems/N081-remove-the-loss-in-the-local-asymmetry-bound-on/problem.tex
+% ---------------- OLD
+\noindent\emph{What remains:} nothing for the question as stated. On discs of radius $R\ge\lambda^{-1/2}$ the bound improves by a factor of order
+$1+\log\min(R\sqrt\lambda,\log\lambda)$, see problem N083. The existence of a bi-Lipschitz factorization (problem N082) and the analogue in higher
+dimensions (problem N084) are separate questions.
+\end{quote}
+% ---------------- NEW
+\textbf{Further result: measurable coefficients.} \emph{Theorem.} For every $K\ge1$ there is $c(K)>0$ such that for every nonconstant
+$K$-quasiregular map $w=u+iv$ in $\mathbb D$ with $u(0)=0$,
+\[
+\operatorname{Area}\{|z|<\tfrac14,\ u>0\}\ \ge\ \frac{c(K)}{\log(3+\beta)},\qquad
+\beta=\log\frac{\sup_{|z|<3/4}|u|}{\sup_{|z|<1/8}|u|}.
+\]
+Consequently, let $A$ be a measurable real $2\times2$ matrix function on $\mathbb D$, not necessarily symmetric, with
+$\langle A\xi,\xi\rangle\ge\Lambda^{-1}|\xi|^2$ and $|A\xi|\le\Lambda|\xi|$ for all $\xi\in\R^2$. Then the same bound, with a constant that depends only on
+$\Lambda$, holds for every real continuous nonconstant weak solution $u\in W^{1,2}_{loc}(\mathbb D)$ of $\operatorname{div}(A\nabla u)=0$ with $u(0)=0$. If $A$ is
+symmetric, it also holds, with $\beta$ formed with $F$, for every real continuous weak solution $F\in W^{1,2}_{loc}(\mathbb D)$, $F\not\equiv0$, $F(0)=0$, of
+$\operatorname{div}(A\nabla F)+qF=0$ with real $q$, $\|q\|_\infty\le\varepsilon(\Lambda)$. The order $1/\log\beta$ is sharp already for harmonic functions
+\cite[Thm.~6.1]{NPS}. If one writes $w=W\circ h$ with $W$ analytic and $h$ quasiconformal and transports the area by $h$, the area distortion theorem
+\cite{Ast} gives only $c\,(\log(3+\beta))^{-K}$.
+
+\emph{Proof in brief.} Constants $C,c$ depend only on $K$; a growth exponent is the logarithm of the quotient of the suprema over two fixed concentric
+discs. Let $\mathcal N(r)$ be the supremum over $s\in\R$ of the number of solutions of $w(z)=is$ in $\{|z|<r\}$, counted with multiplicity. By Jensen's
+formula and Mori's theorem $\mathcal N\le C(1+{}$growth exponent of $u)$; by Jensen's formula averaged over $s$, the growth exponent of $w-is$ is at most
+$C\mathcal N$ for every real $s$ (with slightly different discs on the two sides). \emph{Key step:} if $0<\rho\le r$, $r+5\rho<1$ and
+$\mathcal N(r+5\rho)\le2\nu$ with $\nu=\mathcal N(r)\ge1$, then $\{u>0\}$ has area at least $c\rho^2$ in the annulus $r-\rho\le|z|\le r+\rho$. Indeed, for a
+suitable level $s$, close to one at which the supremum is attained, $w-is$ has exactly $\nu$ zeros in $\{|z|<r\}$, all simple. For almost every
+$t\in(-\frac\pi2,\frac\pi2)$ the branches of the inverse of $w-is$ at these zeros can be continued along the ray of direction $e^{it}$ until the resulting
+curve leaves every compact subset of $\mathbb D$. In the coordinate $\log(w-is)$ this gives $\nu$ disjoint $K$-quasiconformal images of domains in the strip
+$|t|<\frac\pi2$; they lie in $\{u>0\}$, and their curves start in $\{|z|<r\}$ and leave it. A minimum modulus estimate on continua shows that $\log|w-is|$
+changes by at most $C\nu$ while such a curve makes a step of length $\rho/2$ in the annulus. So, by the length--area inequality, each image has area at least
+$c\rho^2/\nu$ in the annulus, and there are $\nu$ of them. Now let $\{|z|<\frac14,\ u>0\}$ have area $\varepsilon$. On a chain of annuli of width comparable
+to $\varepsilon$ between the radii $\frac18$ and $\frac14$ the number $\mathcal N$ has to double at least $c/\varepsilon$ times, while
+$\mathcal N(\frac18)\ge1$ and $\mathcal N(\frac14)\le C(1+\beta)$. Hence $\varepsilon\ge c/\log(3+\beta)$. The dilatation $K$ enters only through constants,
+because areas are never transported by $h$. A solution of $\operatorname{div}(A\nabla u)=0$ is the real part of a quasiregular map, also for nonsymmetric $A$
+\cite[\S1.3]{AN09}; the zero order term is removed by dividing by a positive solution close to~$1$.
+
+\emph{Credit.} The scheme ``the complexity doubles from one radius to the next unless $\{u>0\}$ has area comparable to the square of the step'' is that of
+\cite[\S2]{NPS} and \cite{NS04} for analytic functions. The factorization, Mori's theorem, the growth of $p$-valent functions, the continuation of inverse
+branches along almost all rays (the elementary part of the star theorem of Gross) and the length--area method are classical. New, as far as we can tell, are the
+count of solutions of $w=is$ as the measure of complexity, the area estimate for the disjoint images, and the theorem for measurable coefficients. For
+$\operatorname{div}(\varphi^2\nabla u)=0$ with $\varphi\approx1$ this argument is the second proof of the Schr\"odinger form mentioned above.
+
+\noindent\emph{What remains:} nothing for the question as stated. On discs of radius $R\ge\lambda^{-1/2}$ the bound improves by a factor of order
+$1+(\log\min(R\sqrt\lambda,\log\lambda))^2$, see problem N083. The existence of a bi-Lipschitz factorization (problem N082) and the analogue in higher
+dimensions (problem N084) are separate questions.
+\end{quote}
+% ---------------- END
+
+% ======================================================================
+% N081-4. Audit record.
+% File: problems/N081-remove-the-loss-in-the-local-asymmetry-bound-on/problem.tex
+% ---------------- OLD
+Audit record: \texttt{targets/local-asymmetry-sharp/AUDIT.md}. Complete proofs: \texttt{targets/local-asymmetry-sharp/constructor\_A.md}, \S\S3--6.\par}
+% ---------------- NEW
+Audit record: \texttt{targets/local-asymmetry-sharp/AUDIT.md}. Complete proofs: \texttt{targets/local-asymmetry-sharp/constructor\_A.md}, \S\S3--6;
+further result: \texttt{targets/local-asymmetry-sharp/audit\_hostile\_B.md}, \S2.\par}
+% ---------------- END
+
+% ======================================================================
+% N081-5. Bibliography: one new entry at the end.
+% File: problems/N081-remove-the-loss-in-the-local-asymmetry-bound-on/problem.tex
+% ---------------- OLD
+(2015), no.~4, 766--789; arXiv:1404.2496.
+\end{thebibliography}
+% ---------------- NEW
+(2015), no.~4, 766--789; arXiv:1404.2496.
+\bibitem{AN09} G.~Alessandrini, V.~Nesi, \emph{Beltrami operators, non-symmetric elliptic equations and quantitative Jacobian bounds}, Ann.\ Acad.\ Sci.\
+Fenn.\ Math.\ \textbf{34} (2009), 47--67; arXiv:0707.0727.
+\end{thebibliography}
+% ---------------- END
+
+% ======================================================================
+% N083-1. Header line "Our progress".
+% File: problems/N083-at-which-scale-does-local-quasisymmetry-break-ca/problem.tex
+% ---------------- OLD
+$\frac b{\log\lambda}(1+\log\min(R\sqrt\lambda,\log\lambda))$; paper version~2 final (first and second pass) --- see the section \emph{Our progress}
+% ---------------- NEW
+$\frac b{\log\lambda}(1+(\log\min(R\sqrt\lambda,\log\lambda))^2)$; paper version~2 final (first and second pass) --- see the section \emph{Our progress}
+% ---------------- END
+
+% ======================================================================
+% N083-2. Item (F).
+% File: problems/N083-at-which-scale-does-local-quasisymmetry-break-ca/problem.tex
+% ---------------- OLD
+\operatorname{ratio}(f_\lambda,D)\ \ge\ \frac b{\log\lambda}\Bigl(1+\log\min\bigl(R\sqrt\lambda,\ \log\lambda\bigr)\Bigr).
+% ---------------- NEW
+\operatorname{ratio}(f_\lambda,D)\ \ge\ \frac b{\log\lambda}\Bigl(1+\bigl(\log\min(R\sqrt\lambda,\ \log\lambda)\bigr)^2\Bigr).
+% ---------------- END
+
+% ======================================================================
+% N083-3. Item (G), the bound for the limes superior.
+% File: problems/N083-at-which-scale-does-local-quasisymmetry-break-ca/problem.tex
+% ---------------- OLD
+radius $r_i<\operatorname{inj}(S)$ centred at a zero of $f_i$, then $\limsup_ir_i\sqrt{\lambda_i}\le\max(1,e^{C/b})$. With (D): let $n_i\ge1$ be
+% ---------------- NEW
+radius $r_i<\operatorname{inj}(S)$ centred at a zero of $f_i$, then $\limsup_ir_i\sqrt{\lambda_i}\le e^{\sqrt{C/b}}$. With (D): let $n_i\ge1$ be
+% ---------------- END
+
+% ======================================================================
+% N083-4. Item (G), last sentence.
+% File: problems/N083-at-which-scale-does-local-quasisymmetry-break-ca/problem.tex
+% ---------------- OLD
+$\operatorname{ratio}(f,B(x,c/n))\ge b'(1+\log^+c)/\log\lambda_n$ on the caps centred at its zeros $x$.
+% ---------------- NEW
+$\operatorname{ratio}(f,B(x,c/n))\ge b'(1+(\log^+c)^2)/\log\lambda_n$ on the caps centred at its zeros $x$.
+% ---------------- END
+
+% ======================================================================
+% N083-5. "Proof in brief" of (F): the counting step.
+% File: problems/N083-at-which-scale-does-local-quasisymmetry-break-ca/problem.tex
+% ---------------- OLD
+$a\sqrt\lambda$ \cite{DF88}. Therefore $\sum1/\mathsf a_p\le C\log\lambda$ along a path of $m$ steps, and at least half of the steps have
+$\mathsf a_p\ge cm/\log\lambda$. The steps have length at most $\lambda^{-1/2}$, and zeros are dense at the wavelength scale; hence every disc of
+radius $\rho\lambda^{-1/2}$, $\rho\ge16$, contains at least $c\rho$ different wavelength cells with $\mathsf a_p\ge c\rho/\log\lambda$. Taking disjoint
+discs and summing over the scales $16\le\rho\le K/4$ gives total rescaled area at least $cK^2\log K/\log\lambda$ in a disc of radius
+$K\lambda^{-1/2}$, $K\le(\log\lambda)^{1/3}$. (If some $\mathsf a_p$ in this disc is not small, one cell is enough, since
+$K^{-2}\ge(\log\lambda)^{-2/3}$.) Larger discs contain many disjoint discs of this kind. (G) follows from (F), (D) and problem N081.
+% ---------------- NEW
+$a\sqrt\lambda$ \cite{DF88}. Therefore $\sum1/\mathsf a_p\le C\log\lambda$ along every path of such steps. The steps have length at most $\lambda^{-1/2}$,
+and zeros are dense at the wavelength scale, so a path can be started near every point. Consider a disc of radius $K\lambda^{-1/2}$,
+$2^9\le K\le(\log\lambda)^{1/3}$, and let $Y$ be a maximal $\lambda^{-1/2}$-separated subset of the concentric disc of radius $\frac K4\lambda^{-1/2}$. Follow
+the paths started near the points of $Y$ for $2^{J+1}$ steps, $\frac K9<2^{J+1}<\frac K4$, and divide them into the windows $2^j\le i<2^{j+1}$,
+$4\le j\le J$. Let $H_j$ be the part of the sum that falls into the $j$-th window; then $\sum_jH_j\le C\log\lambda$, and at least half of the $2^j$ cells of
+this window have $\mathsf a_p\ge c2^j/H_j$. Let $\bar H_j$ be the mean value of $H_j$ over $Y$. A maximal set of points of $Y$ with $H_j\le2\bar H_j$ and mutual
+distances at least $6\cdot2^j\lambda^{-1/2}$ gives, for every $j$, at least $cK^22^{-j}$ different wavelength cells with $\mathsf a_p\ge c2^j/\bar H_j$.
+Summing over $j$ by means of the decreasing rearrangement of the numbers $\mathsf a_p$, one gets total rescaled area at least
+$cK^2\sum_j1/\bar H_j\ge cK^2(\log K)^2/\log\lambda$, by the Cauchy--Schwarz inequality. (If some $\mathsf a_p$ in this disc is not small, one cell is
+enough, since $K^{-2}\ge(\log\lambda)^{-2/3}\ge(\log K)^2/\log\lambda$.) Larger discs contain many disjoint discs of this kind, and for $K<2^9$ problem N081
+suffices. (G) follows from (F), (D) and problem N081.
+% ---------------- END
+
+% ======================================================================
+% N083-6. "Still open".
+% File: problems/N083-at-which-scale-does-local-quasisymmetry-break-ca/problem.tex
+% ---------------- OLD
+as a function of $K$, is not known: for large fixed $K$ and $\lambda\to\infty$ it lies between $c\log K/\log\lambda$ (F) and $CK/\log\lambda$ (D).
+% ---------------- NEW
+as a function of $K$, is not known: for large fixed $K$ and $\lambda\to\infty$ it lies between $c(\log K)^2/\log\lambda$ (F) and $CK/\log\lambda$ (D).
+% ---------------- END
+
+% ======================================================================
+% N083-7. Audit records.
+% File: problems/N083-at-which-scale-does-local-quasisymmetry-break-ca/problem.tex
+% ---------------- OLD
+pass; complete proofs in \texttt{targets/local-asymmetry-sharp/constructor\_A.md}, \S7).\\
+% ---------------- NEW
+pass; complete proofs in \texttt{targets/local-asymmetry-sharp/constructor\_A.md}, \S7, and, for the counting step that gives the square in (F), in
+\texttt{targets/local-asymmetry-sharp/audit\_hostile\_B.md}, \S4).\\
+% ---------------- END
+
+% ======================================================================
+% N083-8 (recommended, credit). "Previous results": announced work on the same question; new item before "Most recent confirmation of openness".
+% File: problems/N083-at-which-scale-does-local-quasisymmetry-break-ca/problem.tex
+% ---------------- OLD
+\item \emph{Most recent confirmation of openness in the literature}: Muirhead--Wigman, arXiv:2604.22567 v2 (May 2026) \cite{MW26}:
+% ---------------- NEW
+\item \emph{Announced work}: A.~Logunov's talk \emph{Sign of eigenfunctions} (abstract, December~2022 \cite{LogTalk}) reports on joint work in progress with
+F.~Nazarov on the distribution of the sign of eigenfunctions and recalls the suggestion of \cite{NPS} that quasi-symmetry holds on small scales. No text and no
+statement with explicit scales was found; Muirhead--Wigman \cite{MW26} cite it as ``to appear''.
+\item \emph{Most recent confirmation of openness in the literature}: Muirhead--Wigman, arXiv:2604.22567 v2 (May 2026) \cite{MW26}:
+% ---------------- END
+
+% ======================================================================
+% N083-9 (goes with N083-8). Bibliography.
+% File: problems/N083-at-which-scale-does-local-quasisymmetry-break-ca/problem.tex
+% ---------------- OLD
+\bibitem{MW26} S.~Muirhead, I.~Wigman, \emph{Sign-balance of random Laplace eigenfunctions}, arXiv:2604.22567 (2026).
+\end{thebibliography}
+% ---------------- NEW
+\bibitem{MW26} S.~Muirhead, I.~Wigman, \emph{Sign-balance of random Laplace eigenfunctions}, arXiv:2604.22567 (2026).
+\bibitem{LogTalk} A.~Logunov, \emph{Sign of eigenfunctions}, abstract of a talk in the Basel--Zurich seminar in analysis, University of Zurich,
+2~December 2022 (joint work in progress with F.~Nazarov).
+\end{thebibliography}
+% ---------------- END

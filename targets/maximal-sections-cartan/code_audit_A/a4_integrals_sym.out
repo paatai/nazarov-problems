@@ -1,0 +1,4 @@
+W/(x+y)^2 | polynomial part - target = 0 | coefficient of log((a+b)/b): 0 | of log((a+b)/a): 0
+2(x-y)W/(x+y)^2 | polynomial part - target = 0 | coefficient of log((a+b)/b): 0 | of log((a+b)/a): 0
+4xyW/(x+y)^2 | polynomial part - target = 0 | coefficient of log((a+b)/b): 0 | of log((a+b)/a): 0
+int W - target = 0

@@ -1,0 +1,4 @@
+eta=0.5000: 1500 sets, H = circle 242, larger gain from H 782, from U 476; smallest max(gain)/gamma = 34.90 (claimed >= 1)
+eta=0.2500: 1500 sets, H = circle 141, larger gain from H 517, from U 842; smallest max(gain)/gamma = 54.80 (claimed >= 1)
+eta=0.0625: 1500 sets, H = circle 35, larger gain from H 89, from U 1376; smallest max(gain)/gamma = 113.56 (claimed >= 1)
+small sets D added: largest |D_eta(F u D) minus D_(2 eta)(F)| / |D| = 1.00

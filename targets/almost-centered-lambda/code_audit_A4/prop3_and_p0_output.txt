@@ -1,0 +1,21 @@
+(A) check: theta=1, average over B(0,2) of min(1,1/|y|): 0.687500, exact 0.687500
+(A) theta=0.50  sup(M_lam(F^th)/F^th - 1)/lam^2:  lam=0.100:    2.087  lam=0.030:    2.448  lam=0.010:    2.492  lam=0.003:    2.498
+(A) theta=0.80  sup(M_lam(F^th)/F^th - 1)/lam^2:  lam=0.100:    5.145  lam=0.030:    9.011  lam=0.010:    9.851  lam=0.003:    9.983
+(A) theta=0.95  sup(M_lam(F^th)/F^th - 1)/lam^2:  lam=0.100:    7.470  lam=0.030:   21.016  lam=0.010:   40.335  lam=0.003:   46.598
+(A) theta=1.00  sup(M_lam(F^th)/F^th - 1)/lam^2:  lam=0.100:    8.399  lam=0.030:   26.592  lam=0.010:   75.102  lam=0.003:  249.032
+(B) n=1, interval: factor sup_r A_r|x|^{-1/p}(1)
+    p=  2: 1.61185
+    p=  4: 1.16977
+    p=  8: 1.06576
+    p= 16: 1.02906
+    p= 64: 1.00663
+(B) n=2, square: L^p mean over directions of sup_r A_r|x|^{-2/p}(e)
+    p=  3: 1.10410
+    p=  4: 1.05017
+    p=  8: 1.00975
+    p= 16: 1.00253
+    p= 64: 1.00032
+
+real	0m21.763s
+user	0m6.732s
+sys	0m0.778s

@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+s=6 d=12: largest l with a negative value (l < 4000 tested): 0; largest such tau (< 10^6 tested): 0.8
+s=8 d=20: largest l with a negative value (l < 4000 tested): 1; largest such tau (< 10^6 tested): 12.3
+s=13 d=40: largest l with a negative value (l < 4000 tested): 13; largest such tau (< 10^6 tested): 55.0
+s=20 d=60: largest l with a negative value (l < 4000 tested): 40; largest such tau (< 10^6 tested): 129.4
+s=31 d=91: largest l with a negative value (l < 4000 tested): 112; largest such tau (< 10^6 tested): 302.9
+s=50 d=300: largest l with a negative value (l < 4000 tested): 860; largest such tau (< 10^6 tested): 2022.0

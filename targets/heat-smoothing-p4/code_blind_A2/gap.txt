@@ -1,0 +1,6 @@
+window (3,5): example on R^2 (coefficients of He_30, He_12, He_50, He_32, He_14: 1, 1933/2000, -9/200, -2/25, -53/2000): q2 = 4414217837308125/1704894495941591 = 2.589144;  line: E g^3 L g > 259/100 E g^4 for all g: True;  q2 < q1: True
+window (4,6): example on R^4 (l = 0, n = 2, a = -9/125): q2 = 7649552564/2253891719 = 3.393931;  line: E g^3 L g > 341/100 E g^4 for all g: True;  q2 < q1: True
+window (5,7): example on R^6 (l = 1, n = 2, a = -8/125): q2 = 1416915001/334769693 = 4.232507;  line: E g^3 L g > 17/4 E g^4 for all g: True;  q2 < q1: True
+window (6,8): example on R^9 (l = 0, n = 3, a = -27/500): q2 = 14208359261304/2823672700613 = 5.031872;  line: E g^3 L g > 51/10 E g^4 for all g: True;  q2 < q1: True
+window (7,9): example on R^16 (l = 1, n = 3, a = -23/500): q2 = 1004027126647/170540597933 = 5.887320;  line: E g^3 L g > 119/20 E g^4 for all g: True;  q2 < q1: True
+window (8,10): example on R^16 (l = 0, n = 4, a = -21/500): q2 = 507590647190/75817152219 = 6.694932;  line: E g^3 L g > 34/5 E g^4 for all g: True;  q2 < q1: True

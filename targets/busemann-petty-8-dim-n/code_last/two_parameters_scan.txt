@@ -1,0 +1,4 @@
+g 1.0 N=1.000: closed 1e-05; N=1.010: closed 8e-05; N=1.030: closed 8e-05; N=1.060: closed 1e-04; N=1.100: closed 1e-04; N=1.200: closed 5e-04
+g 0.98 N=1.000: closed 6e-05; N=1.010: not closed; N=1.030: not closed; N=1.060: not closed; N=1.100: not closed; N=1.200: closed 9e-04
+g 1.02 N=1.000: not closed; N=1.010: closed 3e-01; N=1.030: closed 1e-01; N=1.060: closed 9e-02; N=1.100: closed 3e-02; N=1.200: closed 6e-02
+g 0.95 N=1.000: not closed; N=1.010: not closed; N=1.030: not closed; N=1.060: not closed; N=1.100: not closed

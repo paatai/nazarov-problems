@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+(d,k) = (4,3): verified; B(end) = [-0.0043975028 +/- 3.43e-11]
+(d,k) = (5,4): verified; B(end) = [-0.0099828015 +/- 2.31e-11]
+(d,k) = (6,4): verified; B(end) = [-0.0066689163 +/- 2.93e-11]
+closed form (4,3) agrees with the matrix exponential at s = 1/2: z32 = [0.25304317 +/- 1.65e-9], h = [0.35288500 +/- 7.49e-10]
+closed form (4,3) agrees with the matrix exponential at s = 1: z32 = [0.094074474 +/- 4.52e-11], h = [0.060660917 +/- 4.99e-10]
+closed form (4,3) agrees with the matrix exponential at s = 9/5: z32 = [0.0073091013 +/- 1.90e-12], h = [0.044223289 +/- 7.70e-12]

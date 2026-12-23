@@ -1,0 +1,8 @@
+m=1 body A: left 4.38425360665872 right 4.38425360665872 difference 7.89e-31 | control 0.771
+m=1 body B: left 0.192450089729875 right 0.192450089729875 difference 2.47e-32 | control 0.0113
+m=2 body A: left 12.7548430177781 right 12.7548430177781 difference -1.58e-30 | control 2.34
+m=2 body B: left 0.0544331053951817 right 0.0544331053951817 difference 0.0 | control 0.00234
+m=4 body A: left 130.045881957486 right 130.045881957486 difference -2.52e-29 | control 25.0
+m=4 body B: left 0.00518410527573159 right 0.00518410527573159 difference 0.0 | control 0.000146
+m=8 body A: left 17365.5312917334 right 17365.5312917334 difference -3.23e-27 | control 3.47e+3
+m=8 body B: left 5.97099743811126e-5 right 5.97099743811126e-5 difference 0.0 | control 1.0e-6

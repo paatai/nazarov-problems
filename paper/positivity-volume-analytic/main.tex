@@ -1,0 +1,786 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={The sharp local asymmetry bound for Laplace eigenfunctions on real-analytic manifolds of dimension at least three},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\B}{\mathbb{B}}
+\newcommand{\Sn}{\mathbb{S}}
+\newcommand{\BC}{B_{\mathbb{C}}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\CH}{C_{\mathrm H}}
+\DeclareMathOperator{\Vol}{Vol}
+\DeclareMathOperator{\inj}{inj}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\dv}{div}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator*{\avg}{avg}
+
+\begin{document}
+
+\title[Sharp local asymmetry in dimension at least three]{The sharp local asymmetry bound for Laplace eigenfunctions\\ on real-analytic manifolds of dimension at least three}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Version 1.1, 22 December 2026}
+
+\subjclass[2020]{Primary 58J50; Secondary 31B05, 35B05, 35J15}
+\keywords{Laplace eigenfunctions, harmonic functions, positivity set, local asymmetry, doubling exponent, frequency function, harmonic polynomials}
+
+\begin{abstract}
+Let $(M,g)$ be a compact connected real-analytic Riemannian manifold of dimension $n\ge3$ without boundary. We prove that there is a constant $a>0$, depending only on $(M,g)$, with the following property. Let $f$ be a real Laplace eigenfunction with eigenvalue $\lambda\ge3$, and let $D$ be a geodesic ball of radius less than the injectivity radius. If the concentric ball of half the radius meets $\{f>0\}$, then $\{f>0\}$ fills at least the fraction $a(\log\lambda)^{1-n}$ of $D$. The order is best possible for this class of manifolds: on round spheres there are eigenfunctions, and very small balls centred at their zeros, for which the fraction is at most $C(\log\lambda)^{1-n}$, where $C$ depends only on $n$. We also give a proof of the corresponding sharp bound, of order $(\log\beta)^{1-n}$, for the volume of the positivity set of a harmonic function in the unit ball of $\mathbb R^n$ that vanishes at the origin and has doubling exponent at most $\beta$; this answers a question of Nazarov, Polterovich and Sodin. The bound for harmonic functions and its sharpness are due to Wang (unrefereed preprint, September 2026); our proofs are later and follow the same scheme, but they do not depend on that preprint. For harmonic polynomials of degree $N$ in $\mathbb R^3$ that are positive at the origin, the smallest possible volume of the positivity set in the unit ball has the exact order $(\log N)^{-2}$, which answers a question of Nazarov; the positive answer also follows from Wang's theorem. For metrics that are smooth but not real-analytic the problem remains open, as far as we know.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{s:intro}
+
+\subsection{The question}\label{ss:question}
+Let $(M,g)$ be a compact connected Riemannian manifold of dimension $n$ without boundary. We write $\Delta_g$ for the Laplace--Beltrami operator, $B_g(x,R)$ for the open geodesic ball, $\Vol$ for the volume and $\inj(M)$ for the injectivity radius. An \emph{eigenfunction with eigenvalue $\lambda$} is a real function $f\not\equiv0$ on $M$ with $\Delta_gf+\lambda f=0$. A \emph{geodesic ball} is a set $D=B_g(x,R)$ with $0<R<\inj(M)$, and $\frac12D=B_g(x,\frac12R)$. How small can the fraction
+\[
+\frac{\Vol(\{f>0\}\cap D)}{\Vol(D)}
+\]
+be, if $\{f>0\}$ meets $\frac12D$?
+
+For real-analytic metrics the argument of Donnelly and Fefferman \cite[p.~182]{DF} shows that this fraction is bounded from below by a positive constant depending only on the metric, if $D$ is fixed and $\lambda$ is large enough; see \cite[(1.3)]{NPS}. (Their own statement \cite[Corollary~7.10]{DF} is about the whole manifold in place of $D$.) Nazarov, Polterovich and Sodin \cite{NPS} asked what remains of this property, called quasi-symmetry, on all scales and for all $\lambda$. On surfaces with a smooth metric they proved, for $\lambda\ge3$, the lower bound $a/(\log\lambda\sqrt{\log\log\lambda})$, $a=a(g)>0$, for the fraction \cite[Theorem~1.4]{NPS}, and they showed that on the round sphere it can be as small as $C/\log\lambda$ \cite[Theorem~1.5]{NPS}. In the companion paper \cite{Iv} the lower bound $a/\log\lambda$ is proved for all closed surfaces with a smooth metric. About higher dimensions the authors of \cite{NPS} write in \cite[\S7.4]{NPS}:
+\begin{quote}
+It would be interesting to extend Theorem~1.4 and to explore the local asymmetry of the sign distribution for eigenfunctions on higher-dimensional manifolds. This problem has the following counterpart for harmonic functions on the unit ball $\B\subset\R^n$, $n\ge3$. Let $u$ be a non-zero harmonic function on $\B$ vanishing at the origin. What is the optimal bound for $\Vol(\{u>0\})$ in terms of its doubling exponent $\beta(\B,u)$? Using Carleman's method \textup{\cite{Ca}} or otherwise, one can easily show that
+\[
+\Vol(\{u>0\})\ge\frac c{(\beta(\B,u))^{n-1}} .
+\]
+However, we believe that this estimate is very far from being sharp.
+\end{quote}
+Here the doubling exponent of a function $u$ that is continuous on the closure of a ball $D$ is
+\[
+\beta(D,u)=\log\frac{\sup_D|u|}{\sup_{\frac12D}|u|} .
+\]
+The question about harmonic functions is repeated in the survey of Logunov and Malinnikova \cite[\S3.7]{LM}. A related question is the first problem on a list of Nazarov \cite{Na}:
+\begin{quote}
+Let $P$ be a harmonic polynomial of degree $N>0$ in $\R^3$ such that $P(0)>0$. Is it true that, for every $d>0$, there exists $c_d>0$ such that the measure of the set of points $x$ in the unit ball satisfying $P(x)>0$ is at least $c_dN^{-d}$?
+\end{quote}
+
+The question about harmonic functions was first answered by Wang \cite{Wa}. We give another, later proof; we determine the optimal order for polynomials; and we prove the corresponding bound for eigenfunctions if the metric is real-analytic.
+
+\subsection{Results}\label{ss:results}
+
+\begin{theorem}\label{thm:main}
+Let $n\ge3$ and let $(M,g)$ be a compact connected real-analytic Riemannian manifold of dimension $n$ without boundary. There is $a=a(M,g)>0$ such that
+\[
+\frac{\Vol(\{f>0\}\cap D)}{\Vol(D)}\ \ge\ \frac a{(\log\lambda)^{n-1}}
+\]
+for every $\lambda\ge3$, every eigenfunction $f$ with eigenvalue $\lambda$ and every geodesic ball $D$ with $\{f>0\}\cap\frac12D\ne\varnothing$.
+\end{theorem}
+
+The hypothesis on $\frac12D$ holds if $f$ has a zero in $\frac12D$, because $f$ takes both signs in every neighbourhood of a zero (Section~\ref{ss:allballs}). The content of the theorem is that the bound holds for all balls at once. If the ball is fixed, then the fraction is bounded from below for large $\lambda$ by the result of Donnelly and Fefferman quoted above; so the logarithm can matter only on balls whose radius tends to $0$. The order of the bound is optimal for the class of real-analytic manifolds.
+
+\begin{theorem}\label{thm:sphere}
+Let $n\ge3$. There are a constant $C_n$, eigenfunctions $f_i$ on the round sphere $\Sn^n$ with eigenvalues $\lambda_i\to\infty$, and geodesic balls $D_i$ centred at zeros of $f_i$ such that
+\[
+\frac{\Vol(\{f_i>0\}\cap D_i)}{\Vol(D_i)}\ \le\ \frac{C_n}{(\log\lambda_i)^{n-1}}\qquad\text{for all }i .
+\]
+\end{theorem}
+
+The radii of the balls $D_i$ tend to $0$ very fast, and we do not control them; see Section~\ref{ss:open}.
+
+Let $\B$ be the open unit ball of $\R^n$. The next theorem answers the question about harmonic functions. It is due to Wang \cite{Wa}; see Section~\ref{ss:credits}. We give another proof.
+
+\begin{theorem}\label{thm:harmonic}
+Let $n\ge3$. There are constants $c_n,C_n>0$ with the following properties.
+\begin{enumerate}
+\item[(a)] If $u\not\equiv0$ is harmonic in $\B$ and continuous on $\overline\B$, and if $u(0)=0$, then
+\[
+\Vol\bigl(\{u>0\}\cap\tfrac12\B\bigr)\ \ge\ c_n\bigl(\log(3+\beta(\B,u))\bigr)^{1-n} .
+\]
+\item[(b)] For every $\beta\ge3$ there is a harmonic polynomial $u\not\equiv0$ with $u(0)=0$, $\beta(\B,u)\le\beta$ and
+\[
+\Vol\bigl(\{u>0\}\cap\B\bigr)\ \le\ C_n(\log\beta)^{1-n} .
+\]
+\end{enumerate}
+\end{theorem}
+
+So for $\beta\ge3$ the infimum of $\Vol(\{u>0\})$ over all functions $u$ as in (a) with $\beta(\B,u)\le\beta$ has the exact order $(\log\beta)^{1-n}$. The same is true for $n=2$; see \cite[Theorems~2.2 and~6.1]{NPS}.
+
+\begin{theorem}\label{thm:poly}
+Let $n\ge3$, and for $N\ge2$ let $m_N$ be the infimum of $\Vol(\{x\in\B:P(x)>0\})$ over all harmonic polynomials $P$ of degree $N$ on $\R^n$ with $P(0)>0$. There are constants $c_n,C_n>0$ such that
+\[
+c_n(\log N)^{1-n}\ \le\ m_N\ \le\ C_n(\log N)^{1-n}\qquad(N\ge2) .
+\]
+\end{theorem}
+
+For $n=3$ the exact order is $(\log N)^{-2}$. So the answer to Nazarov's question is positive for every $d>0$. (For $N=1$ the set contains a half ball.)
+
+Theorems~\ref{thm:main}, \ref{thm:harmonic}(a) and the lower bound in Theorem~\ref{thm:poly} are deduced from a local result, Theorem~\ref{thm:local} in Section~\ref{s:local}. It concerns harmonic functions of real-analytic metrics that are close to the Euclidean metric, and its constants depend only on $n$.
+
+\subsection{Earlier work and credits}\label{ss:credits}
+\emph{Eigenfunctions.} For smooth metrics and $n\ge3$ the best bound that we know is due to Mangoubi \cite[Theorem~1.2]{Ma}: the fraction is at least $a\lambda^{-(n-1)/2}$ for all geodesic balls $D$ such that $f$ has a zero in $\frac12D$, with $a>0$ depending only on the metric. He adapts Carleman's method to elliptic equations and combines it with the doubling estimate of Donnelly and Fefferman \cite{DF}. Our reduction to small balls centred at zeros is the one of \cite[\S5]{NPS} and \cite[\S5]{Ma}. Georgiev and Mukherjee \cite[\S4.3.3]{GM} mention the belief that the volumes of $\{f>0\}$ and $\{f<0\}$ in such a ball are comparable up to a factor $\lambda^{-\epsilon}$, for small $\epsilon>0$. For real-analytic metrics this follows from Theorem~\ref{thm:main}, applied to $f$ and $-f$. Logunov and Nazarov have announced joint work on the distribution of the sign of Laplace eigenfunctions and on the question of \cite[\S7.2]{NPS} at which scale quasi-symmetry breaks down (abstracts of lectures of Logunov at the University of Zurich, 2~December 2022, and at MIT, 16~April 2024). According to \cite[\S1.1]{MW} it extends quasi-symmetry to all smooth closed surfaces. We have not seen this work, and we do not know whether it contains results for $n\ge3$.
+
+There are related results on single nodal domains. Let $D$ be a ball of radius less than $\lambda^{-1/2}$, and let $\Omega$ be a connected component of $\{f\ne0\}\cap D$ that meets $\frac12D$. Then $\Vol(\Omega)\ge a(\sqrt\lambda\log\lambda)^{1-n}\Vol(D)$. This was proved by Mangoubi \cite[Theorem~1.3]{Ma2} for real-analytic metrics and by Chanillo, Logunov, Malinnikova and Mangoubi \cite[Theorem~1.2]{CLMM} for $C^1$ metrics, and for single components the power of $\lambda$ cannot be improved \cite[Theorem~1.7]{Ma2}. Charron and Mangoubi \cite[Theorem~1.1]{CM} proved that for smooth metrics and $n\ge3$ every nodal domain contains a ball of radius $a\lambda^{-1/2}(\log\lambda)^{-(n-2)/2}$ whose centre is a point at which $|f|$ attains its maximum in this domain; an unrefereed preprint of Charron \cite{Ch} claims a larger radius. These results do not imply Theorem~\ref{thm:main}.
+
+\emph{Harmonic functions: priority.} The question about harmonic functions was first answered by Wang, in version~2 of the unrefereed preprint \cite{Wa}, dated 22~September 2026. He proves the following \cite[Theorem~1.6]{Wa}. Let $n\ge3$, and let $B\subset\R^n$ be a ball of radius $1$. There is $c_n>0$ such that every nonzero harmonic function $u$ in $B$ that vanishes at the centre of $B$ satisfies
+\begin{equation}\label{eq:wang}
+\Vol\bigl(\{u>0\}\cap\tfrac12B\bigr)\ \ge\ c_n\bigl(\log(1+N_u)\bigr)^{1-n},\qquad N_u=\log_2\frac{\sup_B|u|}{\sup_{\frac12B}|u|} .
+\end{equation}
+He also proves \cite[Proposition~6.6]{Wa} that there are nonzero harmonic functions $u_R$ in $\R^n$, for all large $R$, such that $u_R(0)=0$ and, with $B=\B$, $N_{u_R}\to\infty$ as $R\to\infty$ and $\Vol(\{u_R>0\}\cap\frac12\B)\le C_n(\log(1+N_{u_R}))^{1-n}$. Since $N_u=\beta(B,u)/\log2$ if $u$ is continuous on $\overline B$, these statements correspond to the two parts of Theorem~\ref{thm:harmonic}. The proofs in the present paper were found in December 2026, when \cite{Wa} was known to us. So the priority for Theorem~\ref{thm:harmonic} is Wang's; only the proof given here is ours. Version~1 of \cite{Wa} (10~September 2026) treats only the volume of nodal sets. Wang credits the observation that his method applies to positivity sets to Greilhuber, Logunov and Sodin.
+
+The question about polynomials is not mentioned in \cite{Wa}, but Theorem~\ref{thm:poly} follows from \eqref{eq:wang} and from the examples by short arguments (Sections~\ref{ss:harmonic} and~\ref{ss:polynomials}). In particular, the positive answer to Nazarov's question is a consequence of Wang's theorem. The preprint has no results on eigenfunctions, and it says: ``No result for general variable-coefficient equations is asserted here'' \cite[\S1]{Wa}. So Theorems~\ref{thm:main} and~\ref{thm:sphere} are not covered by it. They are new as far as we know. Theorem~\ref{thm:sphere} is an immediate consequence of the Euclidean examples, by the transplantation argument of \cite[\S6.2]{NPS}.
+
+\emph{The method.} Our proofs are independent of \cite{Wa} in the sense that they do not use any of its statements, but they follow the same scheme. The decomposition of a ball into spherical layers on which the frequency changes at most by a constant factor, and the choice of a ball with controlled growth (``stable growth'') in each layer, are due to Logunov, Lakshmi Priya and Sartori \cite[Definition~6.1, Lemma~6.5 and Section~7]{LPS}, who used them for the volume of nodal sets. For a harmonic function $u$ in the disc, a decomposition of this kind is already used in \cite[\S2]{NPS}: from one annulus to the next the variation of the argument of the analytic function with real part $u$ doubles, and an annulus of width $\delta$ contributes at least $c\delta^2$ to the area of $\{u>0\}$. The compactness argument for logarithmic derivatives of holomorphic functions, with reflection of the zeros into a half-plane, is that of \cite[Lemma~2.1]{Wa}. The principle that a function of growth exponent $K$ has bounded doubling on most cubes of size $1/K$ is due to Donnelly and Fefferman, in one complex variable \cite[Proposition~5.1]{DF} and in several variables \cite[Proposition~5.11]{DF}; see also \cite[Proposition~4.2 and Appendix~C]{LPS}.
+
+The differences are the following. All steps are carried out for harmonic functions of a real-analytic metric, with constants that depend only on $n$. The lower bound for the logarithmic derivative on a set of positive proportion follows directly from the compactness argument; \cite{Wa} uses for this step the uniform lower bound of Logunov \cite[Theorem~1.2]{Lo}, for which \cite[Appendix~A]{Wa} presents an alternative proof in $\R^n$, and a classical upper bound for the volume of the nodal set. Bounded doubling at scale $1/K$, which \cite{Wa} takes from \cite{DF,LPS}, is proved here, by an argument on lines in all directions (Lemmas~\ref{lem:line} and~\ref{lem:doubling}); Lemma~\ref{lem:line} is a variant of \cite[Proposition~5.1]{DF}. The passage from a zero to a set of positivity uses Harnack's inequality in place of the mean value property, which is not available for variable coefficients. The frequency function is due to Almgren \cite{Al}, and its use for equations with variable coefficients to Garofalo and Lin \cite{GL}. The division of an eigenfunction by a positive solution of the same equation is used in \cite[Lemmas~3.3 and~3.4]{NPS}; for $n\ge3$ the quotient is harmonic for a conformal metric.
+
+The examples start from the entire function of \cite[\S6.1]{NPS}. The average over rotations and the deformation of the contour in Section~\ref{ss:average} are the construction of \cite[Proposition~6.6]{Wa}. The passage to polynomials is that of \cite[\S6.1]{NPS}.
+
+If the list of references names an arXiv version of a paper, the numbers of statements that we cite refer to it.
+
+\subsection{The idea of the proof}\label{ss:idea}
+On balls that are small compared with $\lambda^{-1/2}$ an eigenfunction is a positive function times a harmonic function $w$ of a metric close to the Euclidean one. Let $w$ vanish at the centre of the ball, and rescale the ball to a fixed size. The frequency $\cN(r)$ of $w$ measures the growth of $w$ on the sphere of radius $r$; it is almost monotone in $r$, and it is at most $C\sqrt\lambda$ by the theorem of Donnelly and Fefferman. So the ball splits into at most $C\log\lambda$ spherical layers on each of which the frequency changes at most by a factor of about two. Let $\delta$ be the width of such a layer, let $K/\delta$ be the size of the frequency there, and suppose that $K$ is large. Let $x_0$ be a point of the middle sphere of the layer at which $|w|$ is maximal. Relative to its value at $x_0$, the function $\log|w|$ is at most $CK$ at distances comparable to $\delta$ from $x_0$, and it is at most $-cK$ at such distances from $x_0$ in the direction of the centre. We extend $w$ holomorphically and restrict it to lines in this direction. A compactness argument shows that the logarithmic derivative of $w$ is at least $cK/\delta$ on a fixed proportion of a ball of radius comparable to $\delta$ about $x_0$. At most points of this ball $w$ has bounded doubling at the scale $\delta/K$. If a point has both properties, then by Harnack's inequality there is a zero of $w$ at distance at most $C\delta/K$, and $w$ is positive on a fixed proportion of a ball of radius $C\delta/K$. Hence $\{w>0\}$ has volume at least $c\delta^n$ in the layer. If the frequency is bounded on a large part of the ball, then the theorem is easy. Otherwise the layers in which $K$ is not large compared with $1+\log\frac1\delta$ are so thin that they can be neglected. If $\delta_j$ are the widths of the other layers, then $\sum\delta_j\ge c$, and $\sum\delta_j^n\ge c(\log\lambda)^{1-n}$ by H\"older's inequality.
+
+In the examples the positivity set is contained in a tube of length about one and width $C/\log\beta$, that is, in a chain of about $\log\beta$ balls of radius $C/\log\beta$. This explains the exponent $n-1$.
+
+\subsection{What remains open}\label{ss:open}
+\emph{Smooth metrics.} For metrics that are smooth but not real-analytic we have no result, and the best bound known to us is that of \cite{Ma}. The holomorphic extension of $w$ is used in Lemma~\ref{lem:doubling}, in Proposition~\ref{prop:layer} and in Section~\ref{ss:reduction}. The two proofs in \cite{Iv} for smooth surfaces use generalized analytic functions and quasiregular maps, respectively, and both are restricted to dimension two.
+
+\emph{Manifolds and scales.} Let $n\ge3$. We do not know whether the order $(\log\lambda)^{1-n}$ is attained on every real-analytic manifold, and for which radii it can be attained, for instance whether it is attained on balls of radius comparable to $\lambda^{-1/2}$. For the round sphere $\Sn^2$ the last question was asked in \cite[\S7.2]{NPS}, and it is answered in \cite[Corollary~D]{Iv}.
+
+\section{Preliminaries}\label{s:prelim}
+
+\subsection{Notation}\label{ss:notation}
+Throughout, $n\ge3$. For $x\in\R^n$ and $r>0$ let $B(x,r)$ be the open Euclidean ball, let $\BC(x,r)=\{z\in\C^n:|z-x|<r\}$, and let $|E|$ be the Lebesgue measure of $E$. For an interval $I\subset\R$ and $c>0$ let $\Omega_c(I)=\{z\in\C:\dist(z,I)<c\}$. By $\avg_J$ we denote the mean value over an interval $J$. The letters $c$ and $C$ denote positive constants that depend only on $n$, unless other dependencies are indicated, and that may change from line to line.
+
+\subsection{A class of metrics}\label{ss:class}
+A metric on an open subset of $\R^n$ is a smooth function $h=(h_{ij})$ with values in the positive definite symmetric matrices. With $(h^{ij})=h^{-1}$ we have
+\[
+\Delta_hw=(\det h)^{-1/2}\sum_{i,j}\partial_i\bigl((\det h)^{1/2}h^{ij}\partial_jw\bigr) .
+\]
+A real function $w$ is \emph{$h$-harmonic} if $\Delta_hw=0$. For $\eps>0$ let $\cG(\eps)$ be the set of all metrics $h$ on $B(0,8)$ such that
+\begin{enumerate}
+\item[(g1)] the $h_{ij}$ extend to holomorphic functions on $\BC(0,8)$ with $|h_{ij}-\delta_{ij}|\le\eps$;
+\item[(g2)] $\sum_jh_{ij}(x)x_j=x_i$ for all $x\in B(0,8)$ and all $i$.
+\end{enumerate}
+Condition (g2) means that the coordinates are geodesic normal coordinates at $0$. It implies $h_{ij}(0)=\delta_{ij}$. By Cauchy's estimates, $|\nabla h_{ij}|\le C\eps$ on $B(0,7)$. The Euclidean metric belongs to $\cG(\eps)$ for every $\eps>0$. We fix a number $\eps_0=\eps_0(n)\in(0,1)$ that is small enough for the facts (E1)--(E3) below and for the finitely many conditions on $\eps_0$ in Sections~\ref{s:frequency} and~\ref{s:local}.
+
+\subsection{Standard facts}\label{ss:facts}
+Let $h\in\cG(\eps_0)$, let $B(x,r)\subset B(0,6)$, and let $w$ be $h$-harmonic in $B(x,r)$. The following holds with constants $C$, $\CH\ge1$, $c_1\in(0,\frac12)$ and $C_1\ge1$ that depend only on $n$.
+\begin{enumerate}
+\item[(E1)] $\sup_{B(x,r/2)}w^2\le Cr^{-n}\int_{B(x,r)}w^2$. If $w\ge0$ in $B(x,r)$, then $\sup_{B(x,r/2)}w\le\CH\inf_{B(x,r/2)}w$.
+\item[(E2)] $|\nabla w(x)|\le\frac Cr\sup_{B(x,r)}|w|$. If $w$ has no zero in $B(x,r)$, then $|\nabla w(x)|\le\frac{\CH}r|w(x)|$.
+\item[(E3)] If $w$ is bounded, then it extends to a holomorphic function on $\BC(x,c_1r)$, which satisfies $|w|\le C_1\sup_{B(x,r)}|w|$ there.
+\end{enumerate}
+For (E1) see \cite[Theorems~8.17 and~8.20]{GT}; for the second part one covers $B(x,\frac r2)$ by smaller balls. The first part of (E2) is contained in \cite[Theorem~6.2]{GT}, and the second part follows from the first part, applied in $B(x,\frac r2)$, and (E1). Fact (E3) is a quantitative form of the analyticity of solutions of elliptic equations with analytic coefficients. It is classical \cite{MN}, and it was used in the same way in \cite{DF}. Since it is essential here that the constants depend only on $n$, we include a proof in Appendix~\ref{s:appendix} (Lemma~\ref{lem:extension}).
+
+The extensions in (E3) from different real centres agree on overlaps. Indeed, let $z$ belong to $\BC(x,\varrho)\cap\BC(x',\varrho')$ with real $x$, $x'$. This intersection is open and convex, and with $z$ it contains $\bar z$, hence also the real point $\re z$ and a real neighbourhood of it. So the two extensions agree on it by the identity theorem.
+
+If $0<\delta\le1$ and $w(x_0+\delta\,\cdot)$ is considered in place of $w$, then (E1)--(E3) hold for the balls $B(y,\varrho)$ with $B(x_0+\delta y,\delta\varrho)\subset B(0,6)$, with the same constants, because all statements are invariant under scaling.
+
+\subsection{Growth functions}\label{ss:growth}
+Let $h\in\cG(\eps_0)$, and let $w\not\equiv0$ be $h$-harmonic in $B(0,6)$ with $w(0)=0$. For $0<r<6$ put $M(r)=\max_{|x|\le r}|w|$. By the maximum principle the maximum is attained on the sphere $|x|=r$, and $M(r)>0$, because $w$ is real-analytic by (E3).
+
+Let $x=r\theta$ with $r=|x|$ and $\theta\in\Sn^{n-1}$. By (g2) the metric has the form $h=dr^2+r^2b_r$, where $b_r$ is a Riemannian metric on $\Sn^{n-1}$. It is close to the round metric, and
+\begin{equation}\label{eq:br}
+|r\partial_rb_r(\xi,\xi)|\le C\eps_0r\,b_r(\xi,\xi)\qquad(0<r\le4)
+\end{equation}
+for tangent vectors $\xi$ of $\Sn^{n-1}$. Let $\omega_r$ be the volume measure of $b_r$ on $\Sn^{n-1}$. We put
+\[
+H(r)=\int_{\Sn^{n-1}}w(r\theta)^2\,d\omega_r(\theta),\qquad
+\cD(r)=\int_{\Sn^{n-1}}w\,(r\partial_rw)(r\theta)\,d\omega_r(\theta),\qquad
+\cN(r)=\frac{\cD(r)}{H(r)}\qquad(0<r\le4) .
+\]
+The function $\cN$ is called the \emph{frequency} of $w$. Lemma~\ref{lem:frequency} shows that $H>0$.
+
+\section{The frequency}\label{s:frequency}
+
+\begin{lemma}\label{lem:frequency}
+Let $h\in\cG(\eps_0)$, and let $w\not\equiv0$ be $h$-harmonic in $B(0,6)$ with $w(0)=0$. Then $H>0$ and $\cD>0$ on $(0,4]$. There is a constant $C_0=C_0(n)$ such that the function $\cN^*(r)=e^{C_0\eps_0r}\cN(r)$ is nondecreasing on $(0,4]$ and $\cN^*\ge1$. Moreover, $\bigl|r(\frac12\log H)'(r)-\cN(r)\bigr|\le C\eps_0r$ for $0<r\le4$. If $h$ is the Euclidean metric, then $\cN$ is nondecreasing and $r(\frac12\log H)'(r)=\cN(r)$.
+\end{lemma}
+
+\begin{proof}
+Let $t=\log r$, let a subscript $t$ denote the derivative $r\partial_r$, and put $\eps=\eps(t)=C\eps_0e^t$ with a large constant $C=C(n)$. We write $O(\eps)$ for quantities bounded by $\eps(t)$, and $\rho$ for the density of $\omega_r$ with respect to the round measure. By \eqref{eq:br}, $(\log\rho)_t=O(\eps)$. The equation $r^2\Delta_hw=0$ reads
+\begin{equation}\label{eq:polar}
+w_{tt}+\bigl(n-2+(\log\rho)_t\bigr)w_t+\Delta_{b_r}w=0 .
+\end{equation}
+Put $\cP=\int w_t^2\,d\omega_r$ and $\cR=\int|\nabla_{b_r}w|_{b_r}^2\,d\omega_r$. First, $H_t=2\cD+O(\eps)H$. By \eqref{eq:polar} and integration by parts on the sphere,
+\[
+\cD_t=\cP+\int w\bigl(w_{tt}+(\log\rho)_tw_t\bigr)d\omega_r=\cP-(n-2)\cD+\cR .
+\]
+So $\cE=e^{(n-2)t}\cD$ satisfies $\cE_t=e^{(n-2)t}(\cP+\cR)\ge0$. Moreover $\cE\to0$ as $t\to-\infty$. If $\cE(t)=0$ for some $t$, then $\cP=\cR=0$ on $(-\infty,t)$, so $w$ is constant near $0$, and $w\equiv0$ by analyticity. Hence $\cE>0$, that is, $\cD>0$, and therefore $H>0$.
+
+By Green's formula and \eqref{eq:br}, $-\cR_t=2\int w_t\,\Delta_{b_r}w\,d\omega_r+O(\eps)\cR$, and $\cP_t=2\int w_tw_{tt}\,d\omega_r+O(\eps)\cP$. With \eqref{eq:polar} this gives
+\[
+(\cP-\cR)_t=2\int w_t(w_{tt}+\Delta_{b_r}w)\,d\omega_r+O(\eps)(\cP+\cR)=-2(n-2)\cP+O(\eps)(\cP+\cR),
+\]
+\[
+\bigl(e^{(n-2)t}(\cP-\cR)\bigr)_t=e^{(n-2)t}\bigl(-(n-2)+O(\eps)\bigr)(\cP+\cR)=-(n-2)\cE_t+O(\eps)\,\cE_t .
+\]
+Since $w$, $w_t$ and $|\nabla_{b_r}w|$ are $O(e^t)$ as $t\to-\infty$, and since $\eps(t)$ is increasing, integration gives $\cP-\cR=-(n-2)\cD+O(\eps)\cD$. Hence $\cD_t=\cP+\cR-(n-2)\cD=2\cP+O(\eps)\cD$, and
+\[
+(\log\cN)_t=\frac{\cD_t}\cD-\frac{H_t}H=\frac{2\cP}\cD-\frac{2\cD}H+O(\eps)\ \ge\ -C\eps_0e^t ,
+\]
+because $\cD^2\le\cP H$ by the Cauchy--Schwarz inequality. This is the monotonicity of $\cN^*$, for a suitable $C_0$. Let $w=p_k+O(|x|^{k+1})$ as $x\to0$, where $p_k\not\equiv0$ is a homogeneous polynomial of degree $k\ge1$. Then $\cN(r)\to k$ as $r\to0$, so $\cN^*\ge k\ge1$. The next assertion is the formula for $H_t$. For the Euclidean metric all error terms vanish.
+\end{proof}
+
+We note three consequences. Let $w$ be as in Lemma~\ref{lem:frequency}. Since $\cN>0$,
+\begin{equation}\label{eq:Hmon}
+H(\varrho)\le C\,H(r)\qquad(0<\varrho\le r\le4) .
+\end{equation}
+For the maximum $M$ we have
+\begin{equation}\label{eq:HM}
+H(r)\le C\,M(r)^2\quad(0<r\le4),\qquad M(r)^2\le C(r'-r)^{-n}H(r')\quad(\tfrac12\le r<r'\le4) .
+\end{equation}
+The first inequality is clear. For the second one we apply (E1) in the ball $B(x,r'-r)$, where $|x|=r$ and $|w(x)|=M(r)$, and use \eqref{eq:Hmon}. Finally,
+\begin{equation}\label{eq:Nbound}
+\cN(2)\le C\Bigl(1+\log\frac{M(4)}{M(1)}\Bigr) .
+\end{equation}
+Indeed, $\frac12\log\frac{H(3)}{H(2)}\ge\int_2^3\frac{\cN(r)}r\,dr-C\ge c\,\cN(2)-C$ by Lemma~\ref{lem:frequency}, while $H(3)\le CM(4)^2$ and $H(2)\ge cM(1)^2$ by \eqref{eq:HM}.
+
+\section{Three lemmas in one complex variable}\label{s:onevar}
+
+\begin{lemma}[factorization]\label{lem:factor}
+\textup{(i)} Let $F$ be holomorphic in $\{|z|<R\}$ with $|F|\le e^{\ell}$ and $|F(0)|\ge1$. Then $\int_{-R/2}^{R/2}\bigl|\log|F(t)|\bigr|\,dt\le C\ell R$ with an absolute constant $C$.
+
+\textup{(ii)} Let $I$ be a compact interval of positive length, $0<c<\frac12$ and $\ell\ge1$. Let $F$ be holomorphic in $\Omega_c(I)$ with $|F|\le e^{\ell}$ and $\sup_I|F|\ge e^{-\ell}$, and let $\zeta_1,\dots,\zeta_m$ be the zeros of $F$ in $\Omega_{c/2}(I)$, counted with multiplicity. There is a constant $C$, depending only on $c$ and $|I|$, such that $m\le C\ell$ and
+\[
+F(z)=e^{q(z)}\prod_{i=1}^m(z-\zeta_i)\qquad(z\in\Omega_{c/2}(I)),
+\]
+where $q$ is holomorphic and $|\re q|+|q'|\le C\ell$ on $\Omega_{c/4}(I)$. Moreover, $\int_I\bigl|\log|F(t)|\bigr|\,dt\le C\ell$.
+\end{lemma}
+
+\begin{proof}
+(i) Let $R=1$. By Jensen's formula the number $m$ of zeros $\zeta_i$ in $\{|z|<\frac34\}$ satisfies $m\log\frac43\le\ell$. Divide $F$ by the Blaschke factors $b_i(z)=(z-\zeta_i)/(1-\bar\zeta_iz)$. The quotient $F_1$ satisfies $|F_1|\le e^\ell$ and $|F_1(0)|\ge1$, and it has no zeros in $\{|z|<\frac34\}$. So $\ell-\log|F_1|\ge0$ is harmonic there and at most $\ell$ at $0$. By Harnack's inequality it is at most $5\ell$ on $\{|z|\le\frac12\}$. Hence $|\log|F_1||\le5\ell$ on $[-\frac12,\frac12]$. Since $\int_{-1/2}^{1/2}|\log|b_i(t)||\,dt\le C$ for every $i$, the claim follows.
+
+(ii) Let $t_1\in I$ be a maximum point of $|F|$ on $I$. Map the convex domain $\Omega_c(I)$ conformally onto the unit disc so that $t_1$ is mapped to $0$. The image of $\Omega_{c/2}(I)$ stays in a compact subset of the disc that depends only on $c$ and $|I|$ (compactness in $t_1$). So Jensen's formula gives $m\le C\ell$. Let $P(z)=\prod(z-\zeta_i)$. On the boundary of $\Omega_{3c/4}(I)$ we have $|P|\ge(c/4)^m$. By the maximum principle, $|F/P|\le e^{C\ell}$ in $\Omega_{3c/4}(I)$. Also $|(F/P)(t_1)|\ge e^{-\ell}(|I|+1)^{-m}\ge e^{-C\ell}$. The function $F/P$ has no zeros in the simply connected domain $\Omega_{c/2}(I)$, so $F/P=e^q$ there. We apply Harnack's inequality and the gradient estimate to the harmonic function $C\ell-\log|F/P|\ge0$ in $\Omega_{c/2}(I)$ and obtain the bounds for $\re q$ and $q'$ on $\Omega_{c/4}(I)$. The last claim follows, since $\int_I|\log|t-\zeta||\,dt\le C$ for $\zeta\in\Omega_{c/2}(I)$.
+\end{proof}
+
+\noindent\emph{Reflection of zeros.} Let $F$ be as in Lemma~\ref{lem:factor}(ii), and suppose in addition that $F$ is real on $\Omega_c(I)\cap\R$. Then its zeros are symmetric with respect to the real axis. For $\zeta\in\C$ let $\zeta^*=\zeta$ if $\im\zeta\ge0$ and $\zeta^*=\bar\zeta$ if $\im\zeta<0$. For real $t$ and for $z\in\C$ with $\im z<0$,
+\begin{equation}\label{eq:reflect}
+|t-\zeta|=|t-\zeta^*|,\qquad\re\frac1{t-\zeta}=\re\frac1{t-\zeta^*},\qquad\im\frac1{z-\zeta^*}=\frac{\im\zeta^*-\im z}{|z-\zeta^*|^2}>0 .
+\end{equation}
+
+\begin{lemma}[large logarithmic derivative]\label{lem:slope}
+Let $0<c<\frac12$ and $0<\rho_1\le\frac14$. There are $c_*,\kappa\in(0,1)$, depending only on $c$ and $\rho_1$, with the following property. Let $K\ge1$, and let $F$ be holomorphic in $\Omega_c([-\frac32,\frac32])$ and real on the real axis, with $|F|\le e^{12K}$. Suppose that
+\[
+\avg_{[-\rho_1,\rho_1]}\log|F|\ge-\frac K{40}\qquad\text{and}\qquad|F|\le e^{-K/8}\ \text{ on }\ [-1,-\tfrac12] .
+\]
+Then $\bigl|\{t\in[-1,1]:|F'(t)|\ge c_*K|F(t)|\}\bigr|\ge\kappa$.
+\end{lemma}
+
+\begin{proof}
+Otherwise there are $K_k\ge1$ and functions $F_k$ as above, $k=1,2,\dots$, with $|\{t\in[-1,1]:|F_k'|\ge\frac1kK_k|F_k|\}|<\frac1k$. We apply Lemma~\ref{lem:factor}(ii) with $I=[-\frac32,\frac32]$ and $\ell=12K_k$; this is possible, since $\log|F_k|\ge-\frac{K_k}{40}$ at some point of $[-\rho_1,\rho_1]$. Let $\zeta_i$ be the zeros and $q_k$ the holomorphic function obtained in this way, and let $\mu_k=\frac1{K_k}\sum_i\delta_{\zeta_i^*}$. This is a positive measure of mass at most $C=C(c)$ on the compact set $Q=\overline{\Omega_{c/2}(I)}\cap\{\im z\ge0\}$. Passing to a subsequence, we may assume that $\mu_k\to\mu$ weakly and that $\frac1{K_k}q_k\to q$, up to imaginary constants, together with the derivatives, locally uniformly in $\Omega_{c/4}(I)$. For $z\in\Omega^-=\Omega_{c/4}(I)\cap\{\im z<0\}$ put
+\[
+S_k(z)=\int_Q\frac{d\mu_k(\zeta)}{z-\zeta}+\frac{q_k'(z)}{K_k},\qquad S(z)=\int_Q\frac{d\mu(\zeta)}{z-\zeta}+q'(z) .
+\]
+Then $S_k\to S$ locally uniformly in $\Omega^-$. Let $C$ be a bound for $|q_k'|/K_k$ on $\Omega_{c/4}(I)$. By \eqref{eq:reflect}, $\im S_k\ge-C$ in $\Omega^-$. The function $S_k$ is meromorphic near $[-1,1]$, and by the second identity in \eqref{eq:reflect} $\re S_k(t)=\frac{F_k'(t)}{K_kF_k(t)}$ for all real $t\in\Omega_{c/4}(I)$ that are not zeros of $F_k$. Let
+\[
+T_k=\frac{-1}{S_k+i(C+1)},\qquad T_\infty=\frac{-1}{S+i(C+1)} .
+\]
+Then $|T_k|\le1$ and $\im T_k>0$ in $\Omega^-$. The function $T_k$ extends continuously to $[-1,1]$; it vanishes at the real poles of $S_k$. On $[-1,1]$ we have $|\re T_k|=|\re S_k|\,|S_k+i(C+1)|^{-2}\le\min(1,|\re S_k|)$ outside the poles. So $\int_{-1}^1|\re T_k|\,dt\le\frac3k\to0$.
+
+\emph{The limit is imaginary on $(-1,1)$.} Let $R^-=(-1,1)\times(-\frac c8,0)$. The bounded harmonic function $\re T_k$ is the Poisson integral of its boundary values $b_k$ on $\partial R^-$, and $|b_k|\le1$. Passing to a subsequence we may assume that $b_k\to b$ weakly-$*$ in $L^\infty(\partial R^-)$; then $b=0$ on the upper side of $R^-$. Since harmonic measure of $R^-$ has an integrable density with respect to length, $\re T_\infty$ is the Poisson integral of $b$. So $\re T_\infty$ extends continuously by $0$ to $(-1,1)$. By the reflection principle $T_\infty$ extends holomorphically across $(-1,1)$, and $T_\infty=i\alpha$ there with a real-analytic function $\alpha\ge0$. Also $T_\infty\ne0$ in $R^-$. Suppose that $\alpha(t_0)=0$ for some $t_0\in(-1,1)$. Since $\alpha\ge0$, the zero of $T_\infty$ at $t_0$ has even order. So $|T_\infty(t_0-i\epsilon)|\le C'\epsilon^2$ and $|S(t_0-i\epsilon)|\ge c'\epsilon^{-2}-C-1$ for small $\epsilon>0$. But $|S(t_0-i\epsilon)|\le\mu(Q)\epsilon^{-1}+C$, because $|t_0-i\epsilon-\zeta|\ge\epsilon$ for $\zeta\in Q$. This is a contradiction. So $\alpha>0$ on $(-1,1)$, the function $S=-\frac1{T_\infty}-i(C+1)$ is holomorphic across $(-1,1)$, and $\re S=0$ on $(-1,1)$.
+
+\emph{Contradiction.} Let $v(z)=\int_Q\log|z-\zeta|\,d\mu(\zeta)+\re q(z)$. This function is harmonic in $\Omega^-$, with $\partial_xv=\re S$ and $\partial_yv=-\im S$. So $v$ extends continuously from below to $(-1,1)$, and its boundary values are equal to a constant $c_0$. For $\im\zeta\ge0$ the number $|t-i\epsilon-\zeta|$ decreases to $|t-\zeta|$ as $\epsilon\downarrow0$. By monotone convergence, $v(t)=\lim_{\epsilon\downarrow0}v(t-i\epsilon)=c_0$ for every $t\in(-1,1)$. On the other hand, by \eqref{eq:reflect} the functions
+\[
+v_k(t)=\frac1{K_k}\log|F_k(t)|=\int_Q\log|t-\zeta|\,d\mu_k(\zeta)+\frac1{K_k}\re q_k(t)\qquad(-1\le t\le1)
+\]
+satisfy $\int_Jv_k\,dt\to\int_Jv\,dt=c_0|J|$ for every interval $J\subset[-1,1]$, because $\zeta\mapsto\int_J\log|t-\zeta|\,dt$ is continuous on $Q$. So the averages of $v_k$ over $[-\rho_1,\rho_1]$ and over $[-1,-\frac12]$ have the same limit. But the former are at least $-\frac1{40}$, and the latter are at most $-\frac18$.
+\end{proof}
+
+\begin{lemma}[doubling on a line]\label{lem:line}
+Let $0<c<\frac12$, $A\ge1$, $L\ge1$ and $\epsilon>0$. There are $T$ and $K_0$, depending only on these four numbers, with the following property. Let $K\ge K_0$, and let $F$ be holomorphic in $\Omega_c([-\frac12,\frac12])$ and real on the real axis, with $|F|\le e^{LK}$ and $\sup_{[-1/2,1/2]}|F|\ge e^{-LK}$. Then
+\[
+\sup_{|z-t|\le A/K}|F(z)|\le e^T|F(t)|
+\]
+for all $t\in[-\frac14,\frac14]$ outside a set of measure at most $\epsilon$.
+\end{lemma}
+
+\begin{proof}
+In this proof $C$ denotes constants that depend only on $c$. We take $K_0\ge\frac{8A}c$. Let $\varrho=\frac AK\le\frac c8$. Let $\zeta_1,\dots,\zeta_m$, $m\le CLK$, and $q$ be as in Lemma~\ref{lem:factor}(ii) for $I=[-\frac12,\frac12]$ and $\ell=LK$. Let $t\in[-\frac14,\frac14]$ with $F(t)\ne0$, and let $|z-t|\le\varrho$. Then
+\[
+\log\Bigl|\frac{F(z)}{F(t)}\Bigr|=\sum_{i=1}^m\log\Bigl|\frac{z-\zeta_i}{t-\zeta_i}\Bigr|+\re\bigl(q(z)-q(t)\bigr),
+\]
+and the last term is at most $CLK\varrho=CLA$. We call $\zeta_i$ \emph{near} if $|t-\zeta_i|<2\varrho$, and \emph{far} otherwise. The near zeros contribute at most
+\[
+Z_1(t)=\sum_{|t-\re\zeta_i|<2\varrho}\log\frac{3\varrho}{|t-\re\zeta_i|} .
+\]
+For a far zero let $\xi=\frac{z-t}{t-\zeta_i}$. Then $|\xi|\le\frac12$ and $\log|1+\xi|\le\re\xi+|\xi|^2$. So the far zeros contribute at most
+\[
+\varrho\,\Bigl|\sum_{\mathrm{far}}\frac1{t-\zeta_i}\Bigr|+Z_2(t),\qquad Z_2(t)=\sum_{i=1}^m\frac{\varrho^2}{\max(|t-\zeta_i|,2\varrho)^2} .
+\]
+The set of far zeros is symmetric with respect to the real axis. So the sum over the far zeros is real, and by \eqref{eq:reflect} it equals $\sum_{\mathrm{far}}\re\frac1{t-\zeta_i^*}$. We compare it with $S_0(t-2i\varrho)$, where $S_0(z)=\sum_{i=1}^m\frac1{z-\zeta_i^*}$. For far zeros
+\[
+\Bigl|\frac1{t-\zeta_i^*}-\frac1{t-2i\varrho-\zeta_i^*}\Bigr|\le\frac{2\varrho}{|t-\zeta_i^*|^2},
+\]
+since $|t-2i\varrho-\zeta_i^*|\ge|t-\zeta_i^*|$. For near zeros $|t-2i\varrho-\zeta_i^*|\ge2\varrho$. Let $Z_3(t)$ be the number of indices $i$ with $|t-\re\zeta_i|<2\varrho$. Altogether,
+\begin{equation}\label{eq:lineineq}
+\log\Bigl|\frac{F(z)}{F(t)}\Bigr|\le CLA+Z_1(t)+3Z_2(t)+Z_3(t)+\varrho\,|S_0(t-2i\varrho)| .
+\end{equation}
+We have $\int_\R(Z_1+Z_2+Z_3)\,dt\le Cm\varrho\le CLA$. If $m\ge1$, then by \eqref{eq:reflect} $S_0$ maps the lower half-plane to the upper half-plane. With the branch $\arg S_0^{1/2}\in(0,\frac\pi2)$, the function $U=\re(e^{-i\pi/4}S_0^{1/2})\ge2^{-1/2}|S_0|^{1/2}$ is positive and harmonic in the lower half-plane. It is at least the Poisson integral over the line $\im z=-2\varrho$ of its values there. Since $2\varrho\le\frac c4<\frac18$ and $|S_0(-i)|\le m$, this gives
+\[
+c'\int_{-1/4}^{1/4}U(t-2i\varrho)\,dt\le U(-i)\le|S_0(-i)|^{1/2}\le m^{1/2}
+\]
+with an absolute constant $c'>0$, and $\int_{-1/4}^{1/4}(\varrho|S_0(t-2i\varrho)|)^{1/2}\,dt\le C(\varrho m)^{1/2}\le C(LA)^{1/2}$. By Chebyshev's inequality, all terms on the right-hand side of \eqref{eq:lineineq} are bounded by a constant $T=T(c,A,L,\epsilon)$ for $t\in[-\frac14,\frac14]$ outside a set of measure at most $\epsilon$.
+\end{proof}
+
+\section{Regular growth and positivity}\label{s:layer}
+
+\subsection{The setting}\label{ss:settingR}
+In this section we make the following assumptions.
+\begin{equation}\tag{R}\label{eq:R}
+\begin{minipage}{0.88\textwidth}
+$h\in\cG(\eps_0)$; $w\not\equiv0$ is $h$-harmonic in $B(0,6)$; $1\le s\le2$, $0<\delta\le\frac1{10}$, $0<\eta\le\frac1{100}$, $K\ge1$; and for $0\le\tau\le4$
+\[
+M(s+\tau\delta)\le e^{(3\tau+4\eta)K}M(s),\qquad M(s-\tau\delta)\le e^{(-\frac\tau3+2\eta)K}M(s) .
+\]
+\end{minipage}
+\end{equation}
+Here $M(r)=\max_{|x|\le r}|w|$ as before. Choose $x_0$ with $|x_0|=s$ and $|w(x_0)|=M(s)$, and put
+\[
+e=\frac{x_0}{|x_0|},\qquad v(y)=\frac{w(x_0+\delta y)}{M(s)}\quad(|y|<4) .
+\]
+So $|v(0)|=1$. By Section~\ref{ss:facts}, the facts (E1)--(E3) hold for $v$ on balls $B(y,\varrho)\subset B(0,4)$, since $s+4\delta<6$. We note three estimates. First, $|x_0+\delta y|\le s+\delta|y|$, so
+\begin{equation}\label{eq:vgrowth}
+|v(y)|\le e^{(3|y|+4\eta)K}\qquad(|y|<4) .
+\end{equation}
+Secondly, let $y=te+y'$ with $y'\perp e$, $-1\le t\le-\frac12$ and $|y'|\le\frac14$. Then $|x_0+\delta y|\le s+\delta t+\frac{\delta^2|y'|^2}{2(s+\delta t)}\le s-0.49\,\delta$, and therefore
+\begin{equation}\label{eq:vdecay}
+|v(te+y')|\le e^{(-0.163+2\eta)K}\le e^{-K/8}\qquad(-1\le t\le-\tfrac12,\ |y'|\le\tfrac14) .
+\end{equation}
+Thirdly, by (E3) with balls of radius $1$ and by \eqref{eq:vgrowth}, $v$ extends to a holomorphic function $V$ on the $c_1$-neighbourhood of $B(0,2.9)$ in $\C^n$, and there
+\begin{equation}\label{eq:Vbound}
+|V|\le C_1e^{(11.7+4\eta)K}\le e^{12K},\qquad\text{if }K\ge K_0(n) .
+\end{equation}
+
+\subsection{Doubling at scale \texorpdfstring{$1/K$}{1/K}}\label{ss:doubling}
+
+We use the following form of the Remez inequality in several variables, due to Brudnyi and Ganzburg \cite{BG}: if $W\subset\R^n$ is a bounded convex set with nonempty interior, $E\subset W$ is measurable with $|E|>0$, and $P$ is a polynomial of degree at most $j$ on $\R^n$, then
+\begin{equation}\label{eq:remez}
+\sup_W|P|\le\Bigl(\frac{4n|W|}{|E|}\Bigr)^j\sup_E|P| .
+\end{equation}
+
+\begin{lemma}\label{lem:doubling}
+Let $A\ge1$ and $\epsilon>0$. There are $T$ and $K_0$, depending only on $n$, $A$ and $\epsilon$, such that in the setting \eqref{eq:R} with $K\ge K_0$ the inequality
+\[
+\sup_{B(x,A/K)}|v|\le e^{T}|v(x)|
+\]
+holds for all $x\in B(0,\frac32)$ outside a set of measure at most $\epsilon$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1.} For $\theta\in\Sn^{n-1}$ we apply Lemma~\ref{lem:factor}(ii) to $F_\theta(z)=V(z\theta)$ with $c=c_1$, $I=[-\frac52,\frac52]$ and $\ell=12K$; note that $|F_\theta(0)|=1$. We integrate the bound for $\int_I|\log|F_\theta||$ in polar coordinates and get
+\begin{equation}\label{eq:logv}
+\int_{B(0,5/2)}\bigl|\log|v|\bigr|\,dy\le CK .
+\end{equation}
+
+\emph{Step 2: one direction.} Let $A'=16nA$. We cover $B(0,\frac32)$ by at most $C$ balls $B(p,\frac14)$ with $|p|\le\frac32$. Fix $p$ and $\theta\in\Sn^{n-1}$. For $y'\perp\theta$, $|y'|\le\frac14$, consider the function $F(z)=V(p+y'+z\theta)$, $z\in\Omega_{c_1}([-\frac12,\frac12])$. The real points that occur here have norm at most $\frac94$. Let $\epsilon'>0$. By \eqref{eq:logv} and Chebyshev's inequality we have $\int_{-1/2}^{1/2}|\log|F||\,dt\le\frac C{\epsilon'}K$ for all $y'$ outside a set of $(n-1)$-dimensional measure at most $\epsilon'$. For these $y'$, $\sup_{[-1/2,1/2]}|F|\ge e^{-LK}$ with $L=\max(12,C/\epsilon')$, and Lemma~\ref{lem:line} applies with $c=c_1$ and with $A'$, $L$, $\epsilon'$ in place of $A$, $L$, $\epsilon$. Let $T'$ be the constant that it provides. We conclude that for $K\ge K_0$ the inequality
+\begin{equation}\label{eq:onedirection}
+\sup_{|z|\le A'/K}|V(x+z\theta)|\le e^{T'}|v(x)|
+\end{equation}
+holds for all $x\in B(p,\frac14)$ outside a set of measure at most $C\epsilon'$.
+
+\emph{Step 3: all directions.} By Fubini's theorem in $(x,\theta)$ and Chebyshev's inequality, for all $x\in B(p,\frac14)$ outside a set of measure at most $2C\epsilon'$ the inequality \eqref{eq:onedirection} holds for all $\theta$ in a set $\Theta_x\subset\Sn^{n-1}$ of normalized measure at least $\frac12$. For such $x$, and for $K_0>A'/c_1$, let $V(x+y)=\sum_{j\ge0}P_j(y)$ be the expansion of $V$ at $x$ in homogeneous polynomials $P_j$ of degree $j$, which converges for $|y|<c_1$. For $\theta\in\Theta_x$ we have $V(x+z\theta)=\sum_jz^jP_j(\theta)$, and Cauchy's estimates give $|P_j(\theta)|\le(K/A')^je^{T'}|v(x)|$. The same bound holds on the set $\{\tau\theta:0<\tau\le1,\ \theta\in\Theta_x\}$, which fills at least half of $B(0,1)$. By \eqref{eq:remez}, $\sup_{B(0,1)}|P_j|\le(8nK/A')^je^{T'}|v(x)|$. For $|y|\le\frac AK=\frac{A'}{16nK}$ we obtain
+\[
+|v(x+y)|\le\sum_{j\ge0}2^{-j}e^{T'}|v(x)|=2e^{T'}|v(x)| .
+\]
+Finally we choose $\epsilon'$ so small, depending on $\epsilon$ and $n$, that the exceptional sets for the at most $C$ balls $B(p,\frac14)$ have total measure at most $\epsilon$.
+\end{proof}
+
+\subsection{A positive proportion of positivity}\label{ss:proportion}
+
+\begin{proposition}\label{prop:layer}
+There are $\eta\in(0,\frac1{100}]$, $c>0$ and $K_0$, depending only on $n$, such that in the setting \eqref{eq:R} with this $\eta$ and with $K\ge K_0$
+\[
+\bigl|\{w>0\}\cap B(x_0,2\delta)\bigr|\ge c\,\delta^n .
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: choice of $\eta$, and good lines.} Let $0<\varrho\le1$ and $\rho_1=\frac14c_1\varrho$. By (E3) in $B(0,\varrho)$ and by \eqref{eq:vgrowth}, $|V|\le e^{K_1}$ on $\BC(0,c_1\varrho)$ with $K_1=\log C_1+(3\varrho+4\eta)K$. We apply Lemma~\ref{lem:factor}(i) to $z\mapsto V(z\theta)$ with $R=c_1\varrho$ and $\ell=K_1$, and integrate in polar coordinates. This gives $\int_{B(0,c_1\varrho/2)}|\log|v||\,dy\le CK_1\varrho^n$. The cylinder $\{te+y':|t|\le\rho_1,\ y'\perp e,\ |y'|\le\rho_1\}$ is contained in this ball. So the mean value of $|\log|v||$ over the cylinder is at most $C_2K_1$ with $C_2=C_2(n)$. Let $Y$ be the set of all $y'\perp e$ with $|y'|\le\rho_1$ and $\avg_{|t|\le\rho_1}|\log|v(te+y')||\le2C_2K_1$. By Chebyshev's inequality $Y$ has at least half of the measure of the $(n-1)$-dimensional ball of radius $\rho_1$. We now fix $\varrho$ and $\eta\le\frac1{100}$, depending only on $n$, such that $2C_2(3\varrho+4\eta)\le\frac1{80}$. If $K_0\ge160\,C_2\log C_1$, then $2C_2K_1\le\frac K{40}$ for $K\ge K_0$.
+
+\emph{Step 2: large logarithmic derivative.} Let $y'\in Y$. By \eqref{eq:vdecay}, \eqref{eq:Vbound} and Step~1, the function $F(z)=V(ze+y')$ satisfies the hypotheses of Lemma~\ref{lem:slope} with $c=c_1$. So there are $c_*$ and $\kappa'>0$, depending only on $n$, such that the set
+\[
+X_1=\{x=te+y':y'\in Y,\ |t|\le1,\ |\partial_ev(x)|\ge c_*K|v(x)|\}
+\]
+has measure at least $\kappa'$. Note that $X_1\subset B(0,1.1)$.
+
+\emph{Step 3: good points.} Let $A=2\CH/c_*$ and $r_1=A/K$. We apply Lemma~\ref{lem:doubling} with $4A$ in place of $A$ and with $\epsilon=\frac{\kappa'}2$; let $T=T(n)$ be the constant that it provides. The set
+\[
+X_2=\Bigl\{x\in X_1:\ v(x)\ne0,\ \sup_{B(x,4r_1)}|v|\le e^T|v(x)|\Bigr\}
+\]
+has measure at least $\frac{\kappa'}2$. Let $x\in X_2$. If $v$ had no zero in $B(x,r_1)$, then (E2) would give $|\nabla v(x)|\le\frac{\CH}{r_1}|v(x)|=\frac{c_*}2K|v(x)|$, contrary to $x\in X_1$. So $v(z)=0$ for some $z\in B(x,r_1)$. Let $m^+$ be the maximum of $v$ over $\overline{B(x,2r_1)}$; then $m^+\ge0$. Constants are harmonic for every metric, so we may apply Harnack's inequality (E1) to $m^+-v\ge0$ in $B(x,2r_1)$, and we get $m^+-v(x)\le\CH(m^+-v(z))=\CH m^+$. Hence $|v(x)|\le\CH m^+$, and in particular $m^+>0$. Let $x^+\in\overline{B(x,2r_1)}$ with $v(x^+)=m^+$. On $B(x^+,\frac{r_1}2)$ we have by (E2)
+\[
+|\nabla v|\le\frac C{r_1}\sup_{B(x,4r_1)}|v|\le\frac C{r_1}\,e^T\,\CH\,m^+ .
+\]
+So $v>0$ on a ball $B(x^+,c_2r_1)\subset B(x,3r_1)$, where $c_2\in(0,\frac12)$ depends only on $n$.
+
+\emph{Step 4: covering.} By Vitali's covering lemma there are points $x_i\in X_2$, finitely many, such that the balls $B(x_i,3r_1)$ are disjoint and $\sum_i|B(x_i,3r_1)|\ge5^{-n}|X_2|$. For large $K$ these balls are contained in $B(0,2)$. By Step~3, $v>0$ on a set of measure at least $(c_2/3)^n|B(x_i,3r_1)|$ in each of them. So $|\{v>0\}\cap B(0,2)|\ge(c_2/15)^n\frac{\kappa'}2$. Scaling back proves the proposition.
+\end{proof}
+
+\section{The local theorem and harmonic functions}\label{s:local}
+
+\subsection{The local theorem}\label{ss:local}
+
+\begin{theorem}\label{thm:local}
+Let $n\ge3$, and let $\eps_0=\eps_0(n)$ be the number fixed in Section~\ref{ss:class}. There is $c>0$, depending only on $n$, such that
+\[
+\bigl|\{w>0\}\cap B(0,2)\bigr|\ \ge\ c\,\bigl(\log(3+\cN(2))\bigr)^{1-n}
+\]
+for every $h\in\cG(\eps_0)$ and every $h$-harmonic function $w\not\equiv0$ in $B(0,6)$ with $w(0)=0$, where $\cN$ is the frequency of $w$.
+\end{theorem}
+
+\begin{proof}
+Let $\cN^*(r)=e^{C_0\eps_0r}\cN(r)$ be the function of Lemma~\ref{lem:frequency}. For integers $j\ge0$ let $J_j=\{r\in[1,2):2^j\le\cN^*(r)<2^{j+1}\}$. Since $\cN^*$ is nondecreasing and $\cN^*\ge1$, the sets $J_j$ are disjoint intervals, possibly empty, and they cover $[1,2)$. Let $\delta_j$ be the length of $J_j$. Then $\sum_j\delta_j=1$, and $\delta_j>0$ only if $2^j\le C(1+\cN(2))$.
+
+\emph{Growth in a layer.} Let $\delta_j>0$, let $s$ be the midpoint of $J_j$, and put $\delta=\frac{\delta_j}{10}$ and $K=2^j\delta$. Let $\eta$ be the constant of Proposition~\ref{prop:layer}. By Lemma~\ref{lem:frequency}, and since $\eps_0$ is small,
+\begin{equation}\label{eq:slopeH}
+\tfrac13\,2^j\le(\tfrac12\log H)'\le3\cdot2^j\qquad\text{on }J_j .
+\end{equation}
+Let $0\le\tau\le4$. By \eqref{eq:HM} with $r=s+\tau\delta$ and $r'=r+\eta\delta$, by \eqref{eq:slopeH} and by $H(s)\le CM(s)^2$,
+\[
+\log M(s+\tau\delta)\le\tfrac12\log H(s+(\tau+\eta)\delta)+\tfrac n2\log\tfrac1{\eta\delta}+C\le\log M(s)+3K(\tau+\eta)+\tfrac n2\log\tfrac1{\eta\delta}+C .
+\]
+In the same way $\log M(s-\tau\delta)\le\log M(s)-\frac K3(\tau-\eta)+\frac n2\log\frac1{\eta\delta}+C$ if $\tau\ge\eta$. If $\tau<\eta$, we use $M(s-\tau\delta)\le M(s)$. Hence there is a constant $C_3=C_3(n)$ such that \eqref{eq:R} and $K\ge K_0$ hold, with $K_0$ from Proposition~\ref{prop:layer}, as soon as
+\begin{equation}\label{eq:good}
+K\ge C_3\Bigl(1+\log\frac1\delta\Bigr) .
+\end{equation}
+We call $j$ \emph{good} if $\delta_j>0$ and \eqref{eq:good} holds. Since $B(x_0,2\delta)\subset\{s-2\delta<|x|<s+2\delta\}$, Proposition~\ref{prop:layer} gives
+\begin{equation}\label{eq:goodlayer}
+\bigl|\{w>0\}\cap\{|x|\in J_j\}\bigr|\ge c\,\delta_j^n\qquad\text{for every good }j .
+\end{equation}
+
+\emph{Layers that are not good are thin.} If $\delta_j>0$ and $j$ is not good, then $2^j\delta_j<10C_3(1+\log\frac{10}{\delta_j})$. It follows that $\delta_j\le C_4(j+2)2^{-j}$ with $C_4=C_4(n)$: this is clear if $\delta_j\le2^{-j}$, and otherwise $\log\frac{10}{\delta_j}\le\log10+j\log2$. We fix $j_0=j_0(n)$ such that $\sum_{j\ge j_0}C_4(j+2)2^{-j}\le\frac14$.
+
+\emph{Case 1: $\sum_{j<j_0}\delta_j\ge\frac14$.} Then $\cN\le\cN^*<2^{j_0}$ on $(0,1.24]$. By Lemma~\ref{lem:frequency}, $H(1.24)\le CH(0.55)$, and by \eqref{eq:HM}, $M(1.2)\le CM(0.55)$. Let $m^+=\max_{|x|\le1.1}w\ge w(0)=0$. Harnack's inequality for $m^+-w\ge0$ in $B(0,1.1)$, which has the value $m^+$ at $0$, gives $-w\le Cm^+$ on $B(0,0.55)$. So $M(0.55)\le Cm^+$, and $m^+>0$. Let $w(x^+)=m^+$ with $|x^+|\le1.1$. By (E2), $|\nabla w|\le CM(1.2)\le Cm^+$ on $B(x^+,0.05)$. So $w>0$ on a ball with centre $x^+$ whose radius depends only on $n$, and the claim follows.
+
+\emph{Case 2: $\sum_{j<j_0}\delta_j<\frac14$.} Then $\sum_{j\ge j_0}\delta_j\ge\frac34$. By the choice of $j_0$ the good indices $j\ge j_0$ satisfy $\sum\delta_j\ge\frac12$. Their number is at most $\nu=C\log(3+\cN(2))$. The layers $\{|x|\in J_j\}$ are disjoint. By \eqref{eq:goodlayer} and H\"older's inequality,
+\[
+\bigl|\{w>0\}\cap B(0,2)\bigr|\ge c\sum_{j\ \mathrm{good}}\delta_j^n\ge c\,\nu^{1-n}\Bigl(\sum_{j\ \mathrm{good}}\delta_j\Bigr)^n\ge c\,2^{-n}\nu^{1-n} .\qedhere
+\]
+\end{proof}
+
+\subsection{Harmonic functions and polynomials: the lower bounds}\label{ss:harmonic}
+
+\begin{proof}[Proof of Theorem~\ref{thm:harmonic}\textup{(a)}]
+We apply Theorem~\ref{thm:local} with the Euclidean metric to $w(x)=u(\frac x8)$, which is harmonic in $B(0,8)$. Let $\cN_u$, $H_u$ and $M_u$ be the growth functions of $u$. By Lemma~\ref{lem:frequency}, applied to the harmonic function $x\mapsto u(\frac x6)$ in $B(0,6)$, the function $\cN_u$ is nondecreasing on $(0,\frac23]$, and $r(\frac12\log H_u)'=\cN_u$ there. So
+\[
+\cN_w(2)=\cN_u(\tfrac14)\le\cN_u(0.6)\le C\log\frac{H_u(0.65)}{H_u(0.6)}\le C(1+\beta(\B,u)) ,
+\]
+because $H_u(0.65)\le C\max_{\overline\B}|u|^2$ and $H_u(0.6)\ge cM_u(\frac12)^2$, by \eqref{eq:HM} for the same function. The set $\{w>0\}\cap B(0,2)$ is the image of $\{u>0\}\cap B(0,\frac14)$ under the dilation $x\mapsto8x$. Hence $\Vol(\{u>0\}\cap\frac12\B)\ge c(\log(3+C(1+\beta(\B,u))))^{1-n}\ge c_n(\log(3+\beta(\B,u)))^{1-n}$.
+\end{proof}
+
+A polynomial $Q\not\equiv0$ of degree at most $N$ on $\R^n$ satisfies
+\begin{equation}\label{eq:chebyshev}
+\max_{\overline{B(p,2r)}}|Q|\le(2+\sqrt3)^N\max_{\overline{B(p,r)}}|Q|\qquad(p\in\R^n,\ r>0) .
+\end{equation}
+Indeed, on every line through $p$, Chebyshev's inequality gives the factor $T_N(2)\le(2+\sqrt3)^N$, where $T_N$ is the Chebyshev polynomial. So $\beta(\B,Q)\le N\log(2+\sqrt3)\le\frac43N$.
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{thm:poly}]
+Let $P$ be a harmonic polynomial of degree $N\ge2$ with $P(0)>0$. If $P>0$ on $B(0,\frac12)$, the bound is clear. Otherwise $P(p)=0$ for some $p$ with $|p|<\frac12$. By \eqref{eq:chebyshev} the harmonic polynomial $u(y)=P(p+\frac y2)$ satisfies $\beta(\B,u)\le\frac43N$, and $u(0)=0$, $u\not\equiv0$. The map $y\mapsto p+\frac y2$ sends $\frac12\B$ to $B(p,\frac14)\subset\B$. So Theorem~\ref{thm:harmonic}(a) gives
+\[
+\Vol(\{P>0\}\cap\B)\ge2^{-n}c_n\bigl(\log(3+\tfrac43N)\bigr)^{1-n}\ge c\,(\log N)^{1-n} .\qedhere
+\]
+\end{proof}
+
+\section{Eigenfunctions: proof of Theorem~\ref{thm:main}}\label{s:eigen}
+
+In this section $(M,g)$ is a compact connected real-analytic Riemannian manifold of dimension $n\ge3$ without boundary. Constants with the index $g$ depend only on $(M,g)$; $c_g$ and $C_g$ may change from line to line.
+
+\subsection{Reduction to harmonic functions}\label{ss:reduction}
+
+\begin{lemma}\label{lem:reduction}
+There is $\eta_g\in(0,1)$ with the following property. Let $f$ be an eigenfunction with eigenvalue $\lambda\ge3$, let $p\in M$ and $0<r\le\eta_g\lambda^{-1/2}$. There are a metric $h\in\cG(\eps_0)$, a real-analytic diffeomorphism $\Psi$ of $B(0,8)$ onto a neighbourhood of $p$ with $\Psi(0)=p$, and a function $\varphi$ on $B(0,8)$ with $\frac12\le\varphi\le2$, such that $w=(f\circ\Psi)/\varphi$ is $h$-harmonic in $B(0,8)$ and
+\begin{equation}\label{eq:Psi}
+B_g(p,\tfrac12\varrho r)\subset\Psi(B(0,\varrho))\subset B_g(p,\tfrac32\varrho r)\quad(0<\varrho\le8),\qquad\tfrac12r^n|E|\le\Vol(\Psi(E))\le2r^n|E|
+\end{equation}
+for all measurable $E\subset B(0,8)$.
+\end{lemma}
+
+\begin{proof}
+Let $g^{(p)}$ be the matrix of $g$ in geodesic normal coordinates at $p$, with respect to some orthonormal basis of $T_pM$. Its entries are real-analytic functions of the coordinates and of the basis, and the set of all orthonormal bases of the tangent spaces of $M$ is compact. So there are $R_g\in(0,\inj(M))$ and $C_g$ such that, for all $p$ and all bases, the entries of $g^{(p)}$ extend holomorphically to $\BC(0,R_g)$ and satisfy $|g^{(p)}_{ij}(z)-\delta_{ij}|\le C_g|z|$ there. Put $g_r(y)=g^{(p)}(ry)$ and $F(y)=f(\exp_p(ry))$. Then
+\[
+\Delta_{g_r}F+r^2\lambda F=0,\qquad r^2\lambda\le\eta_g^2 .
+\]
+Let $c_1$ and $C_1$ be the constants of (E3), and let $\Lambda=40/c_1$. This number depends only on $n$. If $\eta_g$ is small, then $g_r$ is holomorphic on $\BC(0,2\Lambda)$. Below we call a quantity \emph{small} if it is less than any given positive number that depends only on $n$, provided that $\eta_g$ is small enough, depending on $(M,g)$ only. So $g_r-(\delta_{ij})$ is small on $\BC(0,2\Lambda)$.
+
+\emph{A positive solution.} We have $\Delta_{g_r}(\Lambda^2-|y|^2)\le-n$ in $B(0,\Lambda)$ if $\eta_g$ is small. By the maximum principle,
+\begin{equation}\label{eq:comparison}
+\max|\psi|\le\frac{\Lambda^2}n\sup|\Delta_{g_r}\psi|\qquad\text{if }\psi=0\text{ on }\partial B(0,\Lambda) .
+\end{equation}
+So for small $\eta_g$ the Dirichlet problem for $\Delta_{g_r}+r^2\lambda$ in $B(0,\Lambda)$ is uniquely solvable \cite[Theorem~6.15]{GT}. Let $\varphi_1$ be the solution of $\Delta_{g_r}\varphi_1+r^2\lambda\varphi_1=0$ in $B(0,\Lambda)$ with $\varphi_1=1$ on the boundary, and let $m=\max|\varphi_1-1|$. By \eqref{eq:comparison} for $\psi=\varphi_1-1$ we have $m\le\frac{\Lambda^2}n\eta_g^2(1+m)$. So $m$ is small.
+
+\emph{The complex extension.} By Lemma~\ref{lem:extension}, applied in $B(0,\Lambda)$ to $\Delta_{g_r}+r^2\lambda$, the function $\varphi_1$ extends holomorphically to $\BC(0,40)$, and it is bounded by $2C_1$ there. Let $z=x+iy\in\BC(0,10)$ with $x,y\in\R^n$, $y\ne0$. The function $\zeta\mapsto\varphi_1(x+\zeta y/|y|)-1$ is holomorphic in $\{|\zeta|<20\}$, bounded by $2C_1+1$, and at most $m$ in modulus on the real diameter. By the two-constants theorem in the upper half of the disc it is small at $\zeta=i|y|$, uniformly in $x$ and $y$. So $\varphi_1-1$ is small on $\BC(0,10)$.
+
+\emph{A conformal metric.} Let $\hat g=\varphi_1^{4/(n-2)}g_r$ on $\BC(0,10)$, with the principal branch of the power. For a metric $\psi^2g_r$ with $\psi>0$ one has $\Delta_{\psi^2g_r}(\cdot)=\psi^{-n}\dv_{g_r}(\psi^{n-2}\nabla_{g_r}(\cdot))$. Here $\psi^{n-2}=\varphi_1^2$, and
+\[
+\dv_{g_r}\bigl(\varphi_1^2\,\nabla_{g_r}(F/\varphi_1)\bigr)=\varphi_1\Delta_{g_r}F-F\Delta_{g_r}\varphi_1=0 .
+\]
+So $F/\varphi_1$ is $\hat g$-harmonic in $B(0,10)$.
+
+\emph{Normal coordinates.} The matrix $\hat g-(\delta_{ij})$ is small on $\BC(0,10)$, and by Cauchy's estimates the Christoffel symbols of $\hat g$ are small on $\BC(0,9.5)$. Moreover $\hat g(0)=\kappa^2(\delta_{ij})$ with $\kappa=\varphi_1(0)^{2/(n-2)}$ close to $1$. For $y\in\BC(0,8)$ let $\Phi(y)=\gamma(1)$, where $\gamma$ solves the (complexified) geodesic equation of $\hat g$ with $\gamma(0)=0$ and $\gamma'(0)=\kappa^{-1}y$. If $\eta_g$ is small, the solution exists on $[0,1]$ and stays in $\BC(0,9)$, the map $\Phi$ is holomorphic on $\BC(0,8)$, and $\Phi-\mathrm{id}$ is small in $C^1$. In particular $\Phi$ is a diffeomorphism of $B(0,8)$ onto its image, and $B(0,\frac34\varrho)\subset\Phi(B(0,\varrho))\subset B(0,\frac54\varrho)$ for $0<\varrho\le8$. Let $h=\Phi^*\hat g$. Then (g1) holds with $\eps=\eps_0$ if $\eta_g$ is small, and (g2) is Gauss' lemma. We put $\Psi(x)=\exp_p(r\Phi(x))$ and $\varphi=\varphi_1\circ\Phi$. Then $w=(f\circ\Psi)/\varphi=(F/\varphi_1)\circ\Phi$ is $h$-harmonic in $B(0,8)$. Since $\exp_p$ maps $B(0,\tau)$ onto $B_g(p,\tau)$ for $\tau<\inj(M)$, and since the density of $\Psi^*\Vol$ is $r^n(\det g_r)^{1/2}(\Phi(x))\,|\det D\Phi(x)|$, all assertions hold for small $\eta_g$.
+\end{proof}
+
+\subsection{Balls centred at zeros}\label{ss:zeros}
+We use the doubling estimate of Donnelly and Fefferman in the following form.
+\begin{equation}\tag{D}\label{eq:D}
+\begin{minipage}{0.88\textwidth}
+There are $a_g,r_g>0$ such that $\max_{\overline{B_g(p,2r)}}|f|\le e^{a_g\sqrt\lambda}\max_{\overline{B_g(p,r)}}|f|$ for every eigenfunction $f$ with eigenvalue $\lambda\ge3$, every $p\in M$ and every $r\in(0,r_g]$.
+\end{minipage}
+\end{equation}
+This is \cite[Theorem~4.2(ii)]{DF}, which holds for all smooth metrics and in every dimension; the exponent there is $C_g\sqrt\lambda+C_g'$, and $C_g'$ can be absorbed because $\lambda\ge3$. The estimate is also quoted in \cite[(1.6)]{NPS}. Lemma~\ref{lem:reduction} remains true if $\eta_g$ is replaced by a smaller number, so we may assume that $\eta_g\le r_g$.
+
+\begin{proposition}\label{prop:zeros}
+There is $a_1=a_1(M,g)>0$ such that
+\[
+\Vol\bigl(\{f>0\}\cap B_g(p,r')\bigr)\ge a_1(\log\lambda)^{1-n}\,r'^{\,n}
+\]
+for every eigenfunction $f$ with eigenvalue $\lambda\ge3$, every zero $p$ of $f$ and every $r'\in(0,\eta_g\lambda^{-1/2}]$.
+\end{proposition}
+
+\begin{proof}
+We apply Lemma~\ref{lem:reduction} with $r=\frac{r'}3$. Then $w(0)=0$, and $w\not\equiv0$ because $f$ is real-analytic and $M$ is connected. By \eqref{eq:Nbound}, \eqref{eq:Psi} and \eqref{eq:D},
+\[
+\cN_w(2)\le C\Bigl(1+\log\frac{M_w(4)}{M_w(1)}\Bigr)\le C\Bigl(3+\log\frac{\max_{\overline{B_g(p,8r)}}|f|}{\max_{\overline{B_g(p,r/2)}}|f|}\Bigr)\le C(3+4a_g\sqrt\lambda)\le C_g\sqrt\lambda .
+\]
+Here \eqref{eq:D} is used for the radii $\frac r2,r,2r,4r$, which is possible because $4r=\frac43r'\le\frac43\,3^{-1/2}\eta_g<r_g$.
+So Theorem~\ref{thm:local} gives $|\{w>0\}\cap B(0,2)|\ge c_g(\log\lambda)^{1-n}$. Since $\varphi>0$, the map $\Psi$ sends $\{w>0\}\cap B(0,2)$ into $\{f>0\}\cap B_g(p,3r)$, and $3r=r'$. The claim follows from \eqref{eq:Psi}.
+\end{proof}
+
+\subsection{All balls}\label{ss:allballs}
+We need three simple facts.
+\begin{enumerate}
+\item[(F1)] $c_gR^n\le\Vol(B_g(x,R))\le C_gR^n$ for $x\in M$ and $0<R\le\diam M$.
+\item[(F2)] If $f$ is an eigenfunction with eigenvalue $\lambda>0$ and $f(p)=0$, then $f$ takes positive values in every neighbourhood of $p$.
+\item[(F3)] There is $b_g\ge1$ such that every eigenfunction $f$ with eigenvalue $\lambda>0$ has a zero in every ball $B_g(y,\tau)$ with $b_g\lambda^{-1/2}\le\tau\le\diam M$.
+\end{enumerate}
+(F1) is clear. For (F2) suppose that $f\le0$ near $p$. Then $\Delta_gf=-\lambda f\ge0$ near $p$, and $f$ has a local maximum at $p$. By the strong maximum principle $f$ vanishes near $p$, hence $f\equiv0$ by analyticity, a contradiction. For (F3) suppose that $f$ has no zero in $B_g(y,\tau)$; let $f>0$ there, without loss of generality. For a Lipschitz function $\chi=f\omega$ with compact support in $B_g(y,\tau)$ we have
+\[
+\int|\nabla\chi|^2=\int f^2|\nabla\omega|^2+\int\nabla f\cdot\nabla(f\omega^2)=\int f^2|\nabla\omega|^2+\lambda\int\chi^2\ge\lambda\int\chi^2 .
+\]
+We take $\chi=(\tau'-d(y,\cdot))_+$ with $\tau'<\tau$, where $d$ is the distance. By (F1) the left-hand side is at most $C_g\tau'^{\,n}$ and $\int\chi^2\ge c_g\tau'^{\,n+2}$. So $\lambda\le C_g\tau^{-2}$, which is impossible if $\tau\ge b_g\lambda^{-1/2}$ with a sufficiently large $b_g$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $D=B_g(x,R)$, $R<\inj(M)$, and let $y\in\frac12D$ with $f(y)>0$. We have $\inj(M)\le\diam M$.
+
+\emph{Case 1: $R\le4b_g\lambda^{-1/2}$.} If $f>0$ on $B_g(y,\frac R4)\subset D$, then the fraction is at least $c_g$ by (F1), and $\log\lambda>1$. Otherwise $f$ has a zero $p\in B_g(y,\frac R4)$, because this ball is connected. Then $B_g(p,\frac R4)\subset D$. We apply Proposition~\ref{prop:zeros} with $r'=\min(\frac R4,\eta_g\lambda^{-1/2})\ge c_gR$ and obtain the claim from (F1).
+
+\emph{Case 2: $R>4b_g\lambda^{-1/2}$.} Let $\sigma=b_g\lambda^{-1/2}<\frac R4$. Let $y_1,\dots,y_k$ be a maximal set of points in $B_g(x,\frac R2)$ with pairwise distances at least $4\sigma$. The balls $B_g(y_i,4\sigma)$ cover $B_g(x,\frac R2)$, so $k\sigma^n\ge c_gR^n$ by (F1). By (F3) there are zeros $p_i\in B_g(y_i,\sigma)$ of $f$. The balls $B_g(p_i,\sigma)$ are disjoint and contained in $D$. We apply Proposition~\ref{prop:zeros} in each of them, with $r'=\min(\sigma,\eta_g\lambda^{-1/2})=\eta_g\lambda^{-1/2}\ge c_g\sigma$, and obtain
+\[
+\Vol(\{f>0\}\cap D)\ge k\,a_1(\log\lambda)^{1-n}(c_g\sigma)^n\ge a(\log\lambda)^{1-n}\Vol(D) .\qedhere
+\]
+\end{proof}
+
+\section{Examples: the upper bounds}\label{s:examples}
+
+\subsection{A harmonic function that is large only in a tube}\label{ss:average}
+Let $\Pi_+=\{z\in\C:\re z\ge0,\ |\im z|\le\frac\pi2\}$. Nazarov, Polterovich and Sodin \cite[\S6.1, (6.3) and (6.4)]{NPS} construct an entire function $E$ and a constant $C_E$ such that
+\begin{equation}\label{eq:E}
+|E(z)|\le C_E\quad(z\notin\Pi_+),\qquad|E(z)-e^{e^z}|\le C_E\quad(z\in\Pi_+) .
+\end{equation}
+We write $x=(x_1,x')\in\R\times\R^{n-1}$ and denote by $\mu$ the normalized surface measure on $\Sn^{n-2}\subset\R^{n-1}$. Let
+\[
+U(x)=\int_{\Sn^{n-2}}\re E(x_1+i\langle\omega,x'\rangle)\,d\mu(\omega) .
+\]
+For fixed $\omega$ the integrand is harmonic in $\R^n$, since the vector $(1,i\omega)\in\C^n$ satisfies $1+\sum_j(i\omega_j)^2=0$. So $U$ is harmonic in $\R^n$, and $U(x_1,0)=\re E(x_1)$.
+
+\begin{lemma}\label{lem:tube}
+$|U(x)|\le C(1+|x|)^n$ for all $x\in\R^n$ with $|x'|\ge2$.
+\end{lemma}
+
+\begin{proof}
+Let $\varrho=|x'|\ge2$. If $x_1<0$, then $|U(x)|\le C_E$. Let $x_1\ge0$. The image of $\mu$ under the projection to a line has the density $c(1-\tau^2)^{(n-4)/2}$ on $[-1,1]$. With $z=x_1+i\varrho\tau$ we get
+\[
+U(x)=\re\ \frac c{i\varrho}\int_{x_1-i\varrho}^{x_1+i\varrho}E(z)G(z)\,dz,\qquad
+G(z)=\Bigl(1+\frac{(z-x_1)^2}{\varrho^2}\Bigr)^{\frac{n-4}2}=\Bigl(\frac{(z-x_1-i\varrho)(z-x_1+i\varrho)}{\varrho^2}\Bigr)^{\frac{n-4}2} .
+\]
+The function $G$ is holomorphic in $\{\re z<x_1\}$ and continuous up to the open segment between $x_1-i\varrho$ and $x_1+i\varrho$, where it is positive. Its singularities at $x_1\pm i\varrho$ are integrable. By Cauchy's theorem we may replace the segment by the other three sides of the rectangle with the vertices $x_1\pm i\varrho$ and $-1\pm i\varrho$. On these sides $|E|\le C_E$, because $|\im z|=\varrho>\frac\pi2$ or $\re z=-1$.
+
+On the horizontal sides let $\tau\in[0,x_1+1]$ be the distance from the vertex $x_1\pm i\varrho$. There $|G|=(\tau\sqrt{\tau^2+4\varrho^2}/\varrho^2)^{(n-4)/2}$. For $n=3$ this is at most $(\frac\varrho{2\tau})^{1/2}$, and for $n\ge4$ it is at most $(1+\tau)^{n-4}$. So $\frac1\varrho\int|G|\,d\tau$ is at most $(1+x_1)^{1/2}$ if $n=3$ and at most $(2+x_1)^{n-3}$ if $n\ge4$. On the vertical side both factors $z-x_1\mp i\varrho$ have modulus between $x_1+1$ and $x_1+1+2\varrho$. So $\frac1\varrho\int|G|\,|dz|$ is at most $2\varrho$ if $n=3$ and at most $2(x_1+3)^{n-4}$ if $n\ge4$.
+\end{proof}
+
+\subsection{Polynomials}\label{ss:polynomials}
+
+\begin{proposition}\label{prop:poly}
+There are $N_0$ and $C$, depending only on $n$, such that for every $N\ge N_0$ there is a harmonic polynomial $P_N$ on $\R^n$ of degree at most $N$ with $P_N(0)=0$, $P_N\not\equiv0$ and
+\begin{equation}\label{eq:tube}
+\bigl\{y\in\B:P_N(y)>-\tfrac12\bigr\}\subset\Bigl\{y:|y'|<\frac{20}{\log N}\Bigr\},\qquad\Vol\bigl(\{y\in\B:P_N(y)>-\tfrac12\}\bigr)\le C(\log N)^{1-n} .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $R=\frac1{10}\log N$, let $e_1=(1,0,\dots,0)$, and put $u(x)=U(x+Re_1)-U(Re_1)$. Then $u(0)=0$. By \eqref{eq:E}, $U(Re_1)\ge e^{e^R}-C_E$. By Lemma~\ref{lem:tube},
+\[
+u(x)\le C(1+2R)^n-e^{e^R}+C_E\le-1\qquad(|x|\le R,\ |x'|\ge2)
+\]
+if $N_0$ is large. Let $u=\sum_{j\ge1}Y_j$ be the expansion of $u$ in homogeneous harmonic polynomials $Y_j$ of degree $j$, and let $Q=\sum_{j=1}^NY_j$. On a sphere $|x|=\varrho$ the function $Y_j$ is the projection of $u$ to the spherical harmonics of degree $j$, so $\max_{|x|=\varrho}|Y_j|\le C(1+j)^{n-2}\max_{|x|=\varrho}|u|$. We use this for $\varrho=e^2R$. By \eqref{eq:E}, $|u(x)|\le2(e^{e^{9R}}+C_E)\le4e^{e^{9R}}$ for $|x|\le e^2R$, because $e^2+1<9$. By homogeneity
+\[
+|Y_j(x)|\le C(1+j)^{n-2}e^{-2j}\cdot4e^{e^{9R}}\qquad(|x|\le R) .
+\]
+Since $e^{9R}=N^{9/10}$, we get $|u-Q|\le\sum_{j>N}|Y_j|\le\frac12$ on $\{|x|\le R\}$ if $N_0$ is large. So $Q\le-\frac12$ on $\{|x|\le R,\ |x'|\ge2\}$, and $Q(0)=0$. The polynomial $P_N(y)=Q(Ry)$ has the required properties, since $\frac2R=\frac{20}{\log N}$.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{thm:poly}]
+Let $N\ge N_0$, and let $q$ be a homogeneous harmonic polynomial of degree $N$ with $|q|\le1$ on $\B$, $q\not\equiv0$. For all but one value of $\epsilon\in(0,\frac14)$ the harmonic polynomial $P=P_N+\frac14+\epsilon q$ has degree exactly $N$. We have $P(0)=\frac14$, and $P(y)>0$ with $y\in\B$ implies $P_N(y)>-\frac12$. So $m_N\le C(\log N)^{1-n}$ by \eqref{eq:tube}. For $2\le N<N_0$ the bound holds with a suitable constant, because $m_N\le\Vol(\B)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:harmonic}\textup{(b)}]
+Let $N$ be the integer part of $\frac12\beta$. If $N\ge N_0$, we take $u=P_N$. By \eqref{eq:chebyshev}, $\beta(\B,u)\le\frac43N\le\beta$, and \eqref{eq:tube} gives $\Vol(\{u>0\}\cap\B)\le C(\log N)^{1-n}\le C_n(\log\beta)^{1-n}$. If $N<N_0$, we take $u(x)=x_1$, for which $\beta(\B,u)=\log2$; the bound holds if $C_n$ is large enough.
+\end{proof}
+
+\subsection{Spheres}\label{ss:spheres}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sphere}]
+Let $\Sn^n=\{(x_0,y)\in\R\times\R^n:x_0^2+|y|^2=1\}$. Let $Y$ be a homogeneous harmonic polynomial of degree $j\le N$ on $\R^n$. There is a homogeneous harmonic polynomial of degree $N$ on $\R\times\R^n$ of the form
+\begin{equation}\label{eq:lift}
+F(x_0,y)=Y(y)\sum_{0\le i\le(N-j)/2}c_i\,|y|^{2i}x_0^{N-j-2i},\qquad c_0=1 .
+\end{equation}
+Indeed, $\Delta(|y|^{2i}Y)=2i(2i+2j+n-2)|y|^{2i-2}Y$. So $F$ is harmonic if $2(i+1)(2i+2j+n)\,c_{i+1}=-(N-j-2i)(N-j-2i-1)\,c_i$ for all $i\ge0$. This recursion determines the numbers $c_i$, and $c_i=0$ for $2i>N-j$. The restriction of $F$ to $\Sn^n$ is a spherical harmonic of degree $N$, that is, an eigenfunction with the eigenvalue $N(N+n-1)$ if it is not zero. On the hemisphere $\{x_0>0\}$ we have $x_0=(1-|y|^2)^{1/2}$, and hence $F=Y(y)(1+O(|y|^2))$ as $y\to0$, with $N$ fixed.
+
+Let $N\ge N_0$, and let $P_N=\sum_{j=1}^NY_j$ be the decomposition of the polynomial of Proposition~\ref{prop:poly} into homogeneous parts. Let $F_j$ be the polynomial \eqref{eq:lift} for $Y=Y_j$, and for $0<\delta<1$ let $f_\delta$ be the restriction of $\sum_{j=1}^N\delta^{-j}F_j$ to $\Sn^n$. In the chart $(x_0,y)\mapsto y$ of the hemisphere $\{x_0>0\}$ we put $y=\delta x$ with $|x|\le1$. Then
+\[
+f_\delta=\sum_{j=1}^NY_j(x)\bigl(1+O(\delta^2)\bigr)\ \longrightarrow\ P_N(x)\qquad(\delta\to0),
+\]
+uniformly for $|x|\le1$, with $N$ fixed. So for small $\delta=\delta(N)$ the difference is less than $\frac12$, and $f_\delta\not\equiv0$. By \eqref{eq:tube}, $f_\delta>0$ at a point $y=\delta x$, $|x|<1$, implies $|x'|<\frac{20}{\log N}$. Let $D$ be the geodesic ball of radius $\arcsin\delta$ about the pole $(1,0)$. In the chart it is $\{|y|<\delta\}$, and the volume density $(1-|y|^2)^{-1/2}$ is between $1$ and $2$ if $\delta$ is small. Hence
+\[
+\frac{\Vol(\{f_\delta>0\}\cap D)}{\Vol(D)}\le C(\log N)^{1-n}\le C_n(\log\lambda)^{1-n},\qquad\lambda=N(N+n-1) .
+\]
+Moreover, $f_\delta$ vanishes at the pole, since $P_N$ has no constant term. For $N\to\infty$ we obtain the theorem.
+\end{proof}
+
+By (F2), applied to $M=\Sn^n$, the sets $\{f_i>0\}$ in Theorem~\ref{thm:sphere} meet $\frac12D_i$. So the balls $D_i$ satisfy the hypothesis of Theorem~\ref{thm:main}, and the order in Theorem~\ref{thm:main} is optimal for the class of real-analytic manifolds.
+
+\appendix
+\section{Holomorphic extension of solutions}\label{s:appendix}
+
+\begin{lemma}\label{lem:derivatives}
+For every $C_a\ge1$ there are $\eps_1>0$ and $\Lambda_0\ge2C_a$, depending only on $n$ and $C_a$, with the following property. Let $\cL=\sum_{i,j}a_{ij}\partial_{ij}+\sum_ib_i\partial_i+c$ be an operator in $B(0,1)$ with smooth real coefficients, and let $0<\eps\le\eps_1$. Suppose that $|a_{ij}-\delta_{ij}|\le\eps$, that $|D^\gamma a_{ij}|\le\eps\,C_a^{|\gamma|}|\gamma|!$ for all multi-indices $\gamma\ne0$, and that $|D^\gamma b_i|,|D^\gamma c|\le\eps\,C_a^{|\gamma|}|\gamma|!$ for all $\gamma$. If $\cL u=0$ and $|u|\le1$ in $B(0,1)$, then
+\[
+|D^\alpha u(x)|\le|\alpha|!\,\Lambda_0^{|\alpha|}(1-|x|)^{-|\alpha|}\qquad\text{for all }\alpha\text{ and all }x\in B(0,1) .
+\]
+\end{lemma}
+
+\begin{proof}
+We may replace $u$ by $u(\varrho\,\cdot)$ with $\varrho<1$, because the hypotheses persist, and let $\varrho\to1$ at the end. So we may assume that $u$ is smooth on $\overline{B(0,1)}$. Let
+\[
+N_k=\max_{|\alpha|=k}\ \sup_{x\in B(0,1)}(1-|x|)^k|D^\alpha u(x)|<\infty .
+\]
+Then $N_0\le1$. We use the following interior estimate. If $\sum a_{ij}\partial_{ij}v=F$ in $B(x,s)\subset B(0,1)$, then
+\begin{equation}\label{eq:interior}
+|\nabla v(x)|\le C_G\Bigl(\frac1s\sup_{B(x,s)}|v|+s\sup_{B(x,s)}|F|\Bigr),\qquad C_G=C_G(n) .
+\end{equation}
+This follows by scaling from the interior $W^{2,p}$ estimate with $p>n$ \cite[Theorem~9.11]{GT} and the Sobolev embedding; we require $\eps_1\le(4nC_a)^{-1}$, so that the $a_{ij}$ are uniformly elliptic with $|\nabla a_{ij}|\le1$. Let $|\alpha|=k\ge0$ and $v=D^\alpha u$. By Leibniz' rule $\sum a_{ij}\partial_{ij}v=F$ with
+\[
+F=-\sum_{0\ne\gamma\le\alpha}\binom\alpha\gamma\sum_{i,j}D^\gamma a_{ij}\,D^{\alpha-\gamma}\partial_{ij}u-\sum_{\gamma\le\alpha}\binom\alpha\gamma\Bigl(\sum_iD^\gamma b_i\,D^{\alpha-\gamma}\partial_iu+D^\gamma c\,D^{\alpha-\gamma}u\Bigr) .
+\]
+Let $x\in B(0,1)$, $d=1-|x|$ and $s=\frac d{k+2}$. For $y\in B(x,s)$ we have $1-|y|\ge d(1-\frac1{k+2})$. So the derivatives of $u$ of order $i\le k+2$ at $y$ are at most $4N_id^{-i}$. We multiply \eqref{eq:interior} by $d^{k+1}$ and use that $\sum_{|\gamma|=j}\binom\alpha\gamma=\binom kj$, $\binom kjj!=\frac{k!}{(k-j)!}$ and $d\le1$. This gives
+\[
+N_{k+1}\le4C_G(k+2)N_k+\frac{4n^2C_G\eps}{k+2}\Bigl[\sum_{j=1}^k\frac{k!}{(k-j)!}C_a^jN_{k-j+2}+\sum_{j=0}^k\frac{k!}{(k-j)!}C_a^j\bigl(N_{k-j+1}+N_{k-j}\bigr)\Bigr] .
+\]
+The terms with $N_{k+1}$ on the right-hand side ($j=1$ in the first sum and $j=0$ in the second sum) have the total coefficient at most $4n^2C_G\eps(C_a+1)$. This is at most $\frac12$ if $\eps_1$ is small, and then these terms can be absorbed. Suppose that $N_i\le i!\,\Lambda_0^i$ for $i\le k$, where $\Lambda_0\ge2C_a$. Since $(k-j+2)(k-j+1)\le(k+2)(k+1)$,
+\[
+\frac1{k+2}\sum_{j=2}^k\frac{k!}{(k-j)!}C_a^j(k-j+2)!\,\Lambda_0^{k-j+2}\le(k+1)!\sum_{j\ge2}C_a^j\Lambda_0^{k-j+2}\le2C_a^2(k+1)!\,\Lambda_0^k .
+\]
+In the same way the sums over $j\ge1$ with $N_{k-j+1}$ and over $j\ge0$ with $N_{k-j}$, divided by $k+2$, are at most $2C_ak!\,\Lambda_0^k$ and $2k!\,\Lambda_0^k$. Hence
+\[
+N_{k+1}\le(k+1)!\,\Lambda_0^k\bigl[16C_G+8n^2C_G\eps(2C_a^2+2C_a+2)\bigr]\le(k+1)!\,\Lambda_0^{k+1} ,
+\]
+if $\Lambda_0$ is at least the number in the brackets. The lemma follows by induction.
+\end{proof}
+
+\begin{lemma}\label{lem:extension}
+There are $\eps_2>0$, $c_1\in(0,\frac12)$ and $C_1\ge1$, depending only on $n$, with the following property. Let $h$ be a metric on $B(x,r)\subset\R^n$ whose coefficients extend holomorphically to $\{z\in\C^n:\dist(z,B(x,r))<\frac r4\}$ with $|h_{ij}-\delta_{ij}|\le\eps_2$ there, and let $q$ be a real constant with $|q|r^2\le\eps_2$. If $w$ is a bounded real solution of $\Delta_hw+qw=0$ in $B(x,r)$, then $w$ extends to a holomorphic function on $\BC(x,c_1r)$, and $|w|\le C_1\sup_{B(x,r)}|w|$ there.
+\end{lemma}
+
+\begin{proof}
+By translation, scaling and multiplication by a constant we may assume that $x=0$, $r=1$ and $|w|\le1$; the constant $q$ is replaced by $qr^2$. We have $\Delta_h=\sum_{i,j}h^{ij}\partial_{ij}+\sum_jb_j\partial_j$ with $b_j=(\det h)^{-1/2}\sum_i\partial_i((\det h)^{1/2}h^{ij})$. The functions $h^{ij}-\delta_{ij}$ and $b_j$ are holomorphic and bounded by $C\eps_2$ in the complex $\frac18$-neighbourhood of $B(0,1)$. So Cauchy's estimates give the hypotheses of Lemma~\ref{lem:derivatives} with $C_a=C_a(n)$ and $\eps=C\eps_2\le\eps_1$, if $\eps_2$ is small. By this lemma $w$ is real-analytic in $B(0,1)$, and
+\[
+\sum_\alpha\frac{|D^\alpha w(0)|}{\alpha!}\,|z^\alpha|\le\sum_{k\ge0}\Bigl(\Lambda_0\sum_{i=1}^n|z_i|\Bigr)^k\le2\qquad\text{for }|z|\le c_1:=\frac1{2\sqrt n\,\Lambda_0} .
+\]
+So the Taylor series of $w$ at $0$ defines a holomorphic function on $\BC(0,c_1)$ that is bounded by $2$ and equals $w$ on $B(0,c_1)$.
+\end{proof}
+
+For $h\in\cG(\eps_0)$ with $\eps_0\le\eps_2$ and $B(x,r)\subset B(0,6)$ the hypotheses of Lemma~\ref{lem:extension} hold with $q=0$, because $r\le6$ and $6+\frac64<8$. This gives (E3). In the proof of Lemma~\ref{lem:reduction} the numbers $c_1$ and $\Lambda=40/c_1$ depend only on $n$ and are fixed before $\eta_g$ is chosen.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem{Al}
+F.~J.~Almgren, Jr., \emph{Dirichlet's problem for multiple valued functions and the regularity of mass minimizing integral currents}, Minimal submanifolds and geodesics (Tokyo, 1977), North-Holland, Amsterdam, 1979, 1--6.
+
+\bibitem{BG}
+Yu.~A.~Brudnyi and M.~I.~Ganzburg, \emph{On an extremal problem for polynomials in $n$ variables}, Math. USSR-Izv. \textbf{7} (1973), no.~2, 345--356, \href{https://doi.org/10.1070/IM1973v007n02ABEH001941}{doi:10.1070/IM1973v007n02ABEH001941}.
+
+\bibitem{Ca}
+T.~Carleman, \emph{Extension d'un th\'eor\`eme de {L}iouville}, Acta Math. \textbf{48} (1926), no.~3--4, 363--366, \href{https://doi.org/10.1007/BF02565341}{doi:10.1007/BF02565341}.
+
+\bibitem{CLMM}
+S.~Chanillo, A.~Logunov, E.~Malinnikova and D.~Mangoubi, \emph{Local version of {C}ourant's nodal domain theorem}, J. Differential Geom. \textbf{126} (2024), no.~1, 49--63, \href{https://doi.org/10.4310/jdg/1707767334}{doi:10.4310/jdg/1707767334}; arXiv:2008.00677v1.
+
+\bibitem{Ch}
+P.~Charron, \emph{Capacity estimates and improved lower bounds for the inner radius of nodal domains}, unrefereed preprint, 2026, arXiv:2608.01345v1.
+
+\bibitem{CM}
+P.~Charron and D.~Mangoubi, \emph{The inner radius of nodal domains in high dimensions}, Adv. Math. \textbf{452} (2024), Paper No.~109787, \href{https://doi.org/10.1016/j.aim.2024.109787}{doi:10.1016/j.aim.2024.109787}; arXiv:2306.00159v2.
+
+\bibitem{DF}
+H.~Donnelly and C.~Fefferman, \emph{Nodal sets of eigenfunctions on {R}iemannian manifolds}, Invent. Math. \textbf{93} (1988), no.~1, 161--183, \href{https://doi.org/10.1007/BF01393691}{doi:10.1007/BF01393691}.
+
+\bibitem{GL}
+N.~Garofalo and F.-H.~Lin, \emph{Monotonicity properties of variational integrals, {$A_p$} weights and unique continuation}, Indiana Univ. Math. J. \textbf{35} (1986), no.~2, 245--268, \href{https://doi.org/10.1512/iumj.1986.35.35015}{doi:10.1512/iumj.1986.35.35015}.
+
+\bibitem{GM}
+B.~Georgiev and M.~Mukherjee, \emph{Some remarks on nodal geometry in the smooth setting}, Calc. Var. Partial Differential Equations \textbf{58} (2019), no.~3, Paper No.~93, \href{https://doi.org/10.1007/s00526-019-1541-0}{doi:10.1007/s00526-019-1541-0}; arXiv:1608.05344v4.
+
+\bibitem{GT}
+D.~Gilbarg and N.~S.~Trudinger, \emph{Elliptic partial differential equations of second order}, Classics in Mathematics, Springer-Verlag, Berlin, 2001, reprint of the 1998 edition, \href{https://doi.org/10.1007/978-3-642-61798-0}{doi:10.1007/978-3-642-61798-0}.
+
+\bibitem{Iv}
+Curated by Paata Ivanisvili, \emph{The sharp local asymmetry bound for {L}aplace eigenfunctions on smooth surfaces}, companion paper, 2026.
+
+\bibitem{Lo}
+A.~Logunov, \emph{Nodal sets of {L}aplace eigenfunctions: proof of {N}adirashvili's conjecture and of the lower bound in {Y}au's conjecture}, Ann. of Math. (2) \textbf{187} (2018), no.~1, 241--262, \href{https://doi.org/10.4007/annals.2018.187.1.5}{doi:10.4007/annals.2018.187.1.5}; arXiv:1605.02589v3.
+
+\bibitem{LM}
+A.~Logunov and E.~Malinnikova, \emph{Review of {Y}au's conjecture on zero sets of {L}aplace eigenfunctions}, Current Developments in Mathematics 2018, International Press, 179--212, \href{https://doi.org/10.4310/CDM.2018.v2018.n1.a4}{doi:10.4310/CDM.2018.v2018.n1.a4}; arXiv:1908.01639v1.
+
+\bibitem{LPS}
+A.~Logunov, M.~E.~Lakshmi Priya and A.~Sartori, \emph{Almost sharp lower bound for the nodal volume of harmonic functions}, Comm. Pure Appl. Math. \textbf{77} (2024), no.~12, 4328--4389, \href{https://doi.org/10.1002/cpa.22207}{doi:10.1002/cpa.22207}; arXiv:2303.07165v1.
+
+\bibitem{Ma}
+D.~Mangoubi, \emph{Local asymmetry and the inner radius of nodal domains}, Comm. Partial Differential Equations \textbf{33} (2008), no.~9, 1611--1621, \href{https://doi.org/10.1080/03605300802038577}{doi:10.1080/03605300802038577}; arXiv:math/0703663v4.
+
+\bibitem{Ma2}
+{\raggedright D.~Mangoubi, \emph{The volume of a local nodal domain}, J. Topol. Anal. \textbf{2} (2010), no.~2, 259--275, \href{https://doi.org/10.1142/S1793525310000306}{doi:10.1142/\allowbreak S1793525310000306}; arXiv:0806.3327v5.\par}
+
+\bibitem{MN}
+C.~B.~Morrey and L.~Nirenberg, \emph{On the analyticity of the solutions of linear elliptic systems of partial differential equations}, Comm. Pure Appl. Math. \textbf{10} (1957), no.~2, 271--290, \href{https://doi.org/10.1002/cpa.3160100204}{doi:10.1002/cpa.3160100204}.
+
+\bibitem{MW}
+S.~Muirhead and I.~Wigman, \emph{Sign-balance of random {L}aplace eigenfunctions}, preprint, 2026, arXiv:2604.22567v2.
+
+\bibitem{Na}
+{\raggedright F.~Nazarov, \emph{Unsolved problems}, web page, University of Wisconsin--Madison, Problem~1, archived version of 28~August 2008, \url{https://web.archive.org/web/20080828193020/http://www.math.wisc.edu/~nazarov/unsolvedbody.html}.\par}
+
+\bibitem{NPS}
+F.~Nazarov, L.~Polterovich and M.~Sodin, \emph{Sign and area in nodal geometry of {L}aplace eigenfunctions}, Amer. J. Math. \textbf{127} (2005), no.~4, 879--910, \href{https://doi.org/10.1353/ajm.2005.0030}{doi:10.1353/ajm.2005.0030}; arXiv:math/0402412v2.
+
+\bibitem{Wa}
+Z.~Wang, \emph{Sharp lower bounds for the volumes of nodal and positivity sets of harmonic functions}, unrefereed preprint, version~2, 22~September 2026, arXiv:2609.11444v2.
+
+\end{thebibliography}
+
+\end{document}

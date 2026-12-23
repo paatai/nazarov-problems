@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+A1: R(eta), floor((3/2)^j) for j <= 1000, 4000 lacunary sequences
+A2: Theorem I, Step 2: 4000 spectral sets, 13477 head terms (at most 13 in one head)
+B1: (11.2), Propositions 11.2 and 11.4, Remark 11.3: 30 models
+B2: (12.1): 25 models
+B3: Lemma 11.5: 24 models; largest log(product)/log(1/rho) = 0.014
+B4: (11.6) and the choice of the index in Step 2 of Proposition 11.6: 2000 random sequences
+all checks passed

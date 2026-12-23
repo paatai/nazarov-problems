@@ -1,0 +1,6 @@
+eta 0.2 p 0.35 tau 0.7 | (D - quadratic part)/(predicted eps^4 term): ['1.0008033', '1.0002013', '1.0000503'] | extrapolated 0.99989942
+eta 0.2 p 0.35 tau -1.1 | (D - quadratic part)/(predicted eps^4 term): ['1.0025653', '1.0006405', '1.0001601'] | extrapolated 0.99967963
+eta -0.31 p 0.2 tau 0.7 | (D - quadratic part)/(predicted eps^4 term): ['1.0004038', '1.0001015', '1.0000254'] | extrapolated 0.99994933
+eta -0.31 p 0.2 tau -1.1 | (D - quadratic part)/(predicted eps^4 term): ['0.99477976', '0.9987004', '0.99967544'] | extrapolated 1.0006505
+eta 0.05 p 0.05 tau 0.7 | (D - quadratic part)/(predicted eps^4 term): ['0.99913407', '0.99978561', '0.99994653'] | extrapolated 1.0001075
+eta 0.05 p 0.05 tau -1.1 | (D - quadratic part)/(predicted eps^4 term): ['0.99965828', '0.9999161', '0.99997912'] | extrapolated 1.0000421

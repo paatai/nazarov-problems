@@ -1,0 +1,7 @@
+(1) P(0.89071) = 1.454e-04 > 0, P(0.89072) = -7.718e-04 < 0: True
+    least positive root of P in [0.8907115850124553339054906367, 0.8907115850124553339054906367]
+(2) max of f/2 over A in [0.89071158501245, 0.89071168496058], 23365 cells
+(3) lower bound from the point b_0 = 0.274267723, a_0 = 1.071928613; upper bound from alpha = 1.503949842, beta = 0.954779234:
+    max of f/2 over A in [0.8907115850124553339054906367, 0.8907115850124553339054907057]
+    lambda = 0.712742; r_0 = 0.89071... : True
+(4) factors of the eliminant in y = x^2 that vanish at r_0^2: [8*y**3 - 76*y**2 + 54*y + 1] | p divides the eliminant: True

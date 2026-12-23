@@ -1,0 +1,20 @@
+half    junctions= 3: ratio between 1.29e-03 and 1.31e+02;  max |h| = 0.15;  sum of the exponents +1.50
+half    junctions= 6: ratio between 5.96e-04 and 1.87e+04;  max |h| = 0.17;  sum of the exponents +3.00
+half    junctions= 9: ratio between 8.75e-04 and 3.88e+04;  max |h| = 0.17;  sum of the exponents +4.50
+half    junctions=11: ratio between 5.50e-04 and 4.41e+04;  max |h| = 0.18;  sum of the exponents +5.50
+plus    junctions= 3: ratio between 1.97e-04 and 3.41e+02;  max |h| = 0.18;  sum of the exponents +2.22
+plus    junctions= 6: ratio between 5.03e-05 and 1.64e+05;  max |h| = 0.22;  sum of the exponents +4.44
+plus    junctions= 9: ratio between 4.37e-05 and 4.93e+05;  max |h| = 0.22;  sum of the exponents +6.66
+plus    junctions=11: ratio between 2.74e-05 and 6.66e+05;  max |h| = 0.24;  sum of the exponents +8.14
+minus   junctions= 3: ratio between 1.39e-01 and 2.14e+01;  max |h| = 0.05;  sum of the exponents -0.75
+minus   junctions= 6: ratio between 1.60e-01 and 3.56e+01;  max |h| = 0.05;  sum of the exponents -1.50
+minus   junctions= 9: ratio between 1.37e-01 and 6.16e+01;  max |h| = 0.05;  sum of the exponents -2.25
+minus   junctions=11: ratio between 1.20e-01 and 5.87e+01;  max |h| = 0.05;  sum of the exponents -2.75
+random  junctions= 3: ratio between 1.95e-02 and 2.73e+01;  max |h| = 0.11;  sum of the exponents +0.42
+random  junctions= 6: ratio between 1.54e-02 and 1.37e+03;  max |h| = 0.11;  sum of the exponents +0.63
+random  junctions= 9: ratio between 5.39e-03 and 2.88e+03;  max |h| = 0.13;  sum of the exponents +2.21
+random  junctions=11: ratio between 1.55e-03 and 1.71e+04;  max |h| = 0.14;  sum of the exponents +2.35
+short   junctions= 3: ratio between 2.11e-03 and 3.25e+02;  max |h| = 0.16;  sum of the exponents +1.60
+short   junctions= 6: ratio between 6.99e-03 and 3.21e+03;  max |h| = 0.13;  sum of the exponents +1.85
+short   junctions= 9: ratio between 9.18e-03 and 2.54e+03;  max |h| = 0.13;  sum of the exponents +1.89
+short   junctions=11: ratio between 1.79e-02 and 3.66e+03;  max |h| = 0.14;  sum of the exponents +1.98

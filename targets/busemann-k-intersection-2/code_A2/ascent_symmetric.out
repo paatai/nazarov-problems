@@ -1,0 +1,5 @@
+n=5 k=2 O(1)xO(4): best a after ascent=1.000000 (6 starts), best Theorem A product=0.999977, final U>0 in 6  [1s]
+n=5 k=2 O(2)xO(3): best a after ascent=0.999998 (6 starts), best Theorem A product=0.999727, final U>0 in 6  [3s]
+n=7 k=3 O(1)xO(6): best a after ascent=1.000000 (6 starts), best Theorem A product=0.999993, final U>0 in 5  [5s]
+n=7 k=3 O(2)xO(5): best a after ascent=1.000000 (6 starts), best Theorem A product=0.999927, final U>0 in 6  [6s]
+n=7 k=3 O(3)xO(4): best a after ascent=1.000000 (6 starts), best Theorem A product=0.999906, final U>0 in 5  [7s]

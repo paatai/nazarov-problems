@@ -30,7 +30,7 @@ result is in Appendix~\S6.1 (p.~21).\\
 \textbf{Literature status:} SOLVED (preprint), in the negative: Frank and Ivanisvili \cite[Theorem~1]{FI26}; the curator of this collection is a co-author (see Section~\ref{sec:prev}). For
 real potentials both forms are \emph{false} in every dimension $n\ge3$: the strong form for every constant $C$, the weak form for every
 $\varepsilon<\frac13$. For $\varepsilon>\frac13$ the weak form is \emph{true}, by a theorem of Meshkov \cite{Mes92}.\\
-\textbf{Our progress:} found already solved in the literature \cite{FI26} (proof checked independently twice by this project, by other readers). A verified remark
+\textbf{Our progress:} found already solved in the literature \cite{FI26} (proof checked independently twice by automated readers of this project, not by the curator). A verified remark
 of this project stays on this sheet: for potentials of the form $V_1(x_1)+V_2(x_2,\dots,x_n)$ both forms are true --- see the section \emph{Our
 progress} below.
 
@@ -105,8 +105,8 @@ tangential direction up to sign, neighbouring waves can cancel each other, and t
 \item \emph{Local form.} Feng, Gan, Jiang and Lin \cite{FGJL26} (preprint) use the same oscillations for real solutions of $\Delta u=V_ku$ in a ball of
 $\R^3$ that vanish to order $k$ at a point, with $\|V_k\|_\infty\lesssim k^{3/2}$; the power is optimal.
 \item \emph{Why this counts as solved.} \cite{FI26} is a preprint and is not refereed (automated assistance disclosed by the authors). Its proof is
-complete and was checked line by line, independently, by two readers of this project, who found no gap
-(\texttt{catalog/\allowbreak recheck/\allowbreak sweep2\_C2.md} and \texttt{second\_check\_N098.md}). Neither of them is the curator, who is a co-author of the paper. No objection to it is
+complete and was checked line by line, independently, by two automated readers of this project, who found no gap
+(\texttt{catalog/\allowbreak recheck/\allowbreak sweep2\_C2.md} and \texttt{second\_check\_N098.md}). The curator, who is a co-author of the paper, did not take part in these checks. No objection to it is
 known (December 2026), and later papers of other authors use the result. In addition there is a machine-checked proof of the theorem \cite{FILean}, which was
 rebuilt for this check; the status does not rest on it. The status should be revisited if a critique appears.
 \end{itemize}
@@ -183,7 +183,9 @@ $|f(y)|\le e^{-c|y|^{4/3}}$, then $f(y)f(z)$ has the same decay in $\R^4$ and so
 best constant in Meshkov's theorem. For potentials that split we do not treat exponential decay in half-spaces and in the exterior of a ball.
 
 \smallskip
-\noindent The proofs in this section were generated using Grok Bot using Grok Build. The remark is verified (passed hostile audit and blind reconstruction); audit record:\\
+\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
+The remark is verified (passed hostile audit and blind reconstruction); audit record:\\
 \texttt{targets/landis-split-potentials/AUDIT.md}.
 
 \begin{thebibliography}{99}

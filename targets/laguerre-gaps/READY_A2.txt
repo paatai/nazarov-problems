@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+laguerre-gaps, part A2 (N134). Status: PARTIAL; N134 stays open. 13:43 PT, 22 December 2026
+Part I (complete, from Theorem 1 of part A): Theorem 4, sharp inequalities for sums of n Laguerre polynomials with any gaps: |Q(a)|^2 <= n ||Q||_a^2 and ||Q||_a <= L_{n-1}(a-b) ||Q||_b for a < b; Corollary 5, Conjecture X for N equal atoms at the solutions of z^N = const and for Poisson kernels in z^N, plus constants.
+Part II (a reduction): Theorem 7, cost <= (n+1)^{1/2} (1+2/eps)^n exp((1+eps)P - M), P = sup of int_0^M G_{i(t)i(t)}(t)dt over nondecreasing paths i(t); Corollary 8 and Proposition 9: two criteria for N134 (single distances, or fixed polynomials with n terms); in both, any uniform improvement of a trivial exponent is enough.
+Not claimed: the hypotheses of these criteria, Conjecture X in general, N134.
+md5 constructor_A2.md 87b4bc9e371249798c66dcccaacbd4da
+md5 blind_statements_A2.md 62747b817b5e8b0ddbe46987e2b1b329
+Correction by the recorder, 15:33 PT: the criterion with single distances is withdrawn, because its hypothesis (1.2) is false (ERRATA_A2.md, F1). "Any uniform improvement of a trivial exponent is enough" is true for the path integral P only. The criterion with fixed polynomials is a reformulation of the inequality that has to be proved (H2).

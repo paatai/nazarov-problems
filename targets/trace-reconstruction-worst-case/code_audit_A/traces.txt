@@ -1,0 +1,24 @@
+Curated by Paata Ivanisvili
+n = 2, p = 0.02: kappa = 2, min TV = 4.000e-04, pi = P[Bin >= kappa] = 4.000e-04, ratio 1.000
+n = 2, p = 0.30: kappa = 2, min TV = 9.000e-02, pi = P[Bin >= kappa] = 9.000e-02, ratio 1.000
+n = 3, p = 0.02: kappa = 2, min TV = 4.000e-04, pi = P[Bin >= kappa] = 1.184e-03, ratio 0.338
+n = 3, p = 0.30: kappa = 2, min TV = 9.000e-02, pi = P[Bin >= kappa] = 2.160e-01, ratio 0.417
+n = 4, p = 0.02: kappa = 3, min TV = 3.152e-05, pi = P[Bin >= kappa] = 3.152e-05, ratio 1.000
+n = 4, p = 0.30: kappa = 3, min TV = 7.110e-02, pi = P[Bin >= kappa] = 8.370e-02, ratio 0.849
+n = 5, p = 0.02: kappa = 3, min TV = 3.152e-05, pi = P[Bin >= kappa] = 7.762e-05, ratio 0.406
+n = 5, p = 0.30: kappa = 3, min TV = 7.110e-02, pi = P[Bin >= kappa] = 1.631e-01, ratio 0.436
+n = 6, p = 0.02: kappa = 3, min TV = 3.106e-05, pi = P[Bin >= kappa] = 1.529e-04, ratio 0.203
+n = 6, p = 0.30: kappa = 3, min TV = 5.787e-02, pi = P[Bin >= kappa] = 2.557e-01, ratio 0.226
+n = 7, p = 0.02: kappa = 4, min TV = 3.221e-06, pi = P[Bin >= kappa] = 5.336e-06, ratio 0.604
+n = 7, p = 0.30: kappa = 4, min TV = 5.787e-02, pi = P[Bin >= kappa] = 1.260e-01, ratio 0.459
+0110, 1001: TV = 0.312500, pi = 0.312500 (p = 1/2)
+   T = 1: best average error 0.34375; bound by the proof (1-T pi)/2 = 0.34375; sharper bound (1-pi)^T/2 = 0.34375
+   T = 2: best average error 0.23633; bound by the proof (1-T pi)/2 = 0.18750; sharper bound (1-pi)^T/2 = 0.23633
+   T = 3: best average error 0.16248; bound by the proof (1-T pi)/2 = 0.03125; sharper bound (1-pi)^T/2 = 0.16248
+   T = 4: best average error 0.11170; bound by the proof (1-T pi)/2 = 0.00000; sharper bound (1-pi)^T/2 = 0.11170
+   T = 5: best average error 0.07680; bound by the proof (1-T pi)/2 = 0.00000; sharper bound (1-pi)^T/2 = 0.07680
+n = 7, p = 0.05, 300 random classes (thresholds [1, 2, 3, 4]): max of (min TV)/pi = 0.6095 <= 1
+n = 7, p = 0.40, 300 random classes (thresholds [1, 2, 3, 4]): max of (min TV)/pi = 0.6949 <= 1
+Lemma 5(b) verified for n = 6, all x, v, k <= j <= 6
+padding: max increase of the total variation distance 2.2e-16
+Lemma 6, choice of M and size of T verified on grids

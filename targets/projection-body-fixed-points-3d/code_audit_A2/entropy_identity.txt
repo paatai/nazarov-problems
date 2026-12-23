@@ -1,0 +1,5 @@
+Jacobian (|det(a,b,c)|/|det(X,Y,Z)|)^3 and the formula for det(a,b,c): largest relative error 1.3e-09
+case 0: total mass of the law of X 1.00000; Q = -0.00028, D - 4I = -0.00162 (Monte Carlo error about 10^-3; D = 0.45531, I = 0.11423)
+case 1: total mass of the law of X 1.00000; Q = -0.00516, D - 4I = -0.00533 (Monte Carlo error about 10^-3; D = 0.47192, I = 0.11931)
+case 2: total mass of the law of X 1.00000; Q = -0.01182, D - 4I = -0.01116 (Monte Carlo error about 10^-3; D = 0.49505, I = 0.12655)
+case 3: total mass of the law of X 1.00000; Q = -0.02834, D - 4I = -0.02858 (Monte Carlo error about 10^-3; D = 0.54737, I = 0.14399)

@@ -1,0 +1,5 @@
+identities and equality cases: all assertions hold
+F' for max/min <= exp(0.00295): margins k = 4, 6, 8, 10: 0.041860 0.048167 0.025736 0.021588
+F' for max/min <= exp(0.00515): margins k = 4, 6, 8, 10: 0.006475 0.000677 0.030609 0.006832
+Theorem F with the factor 1.0010: position 0.001125 > 0.001001 ; log(1+eps)+delta < 0.00295
+Theorem F with the factor 1.0019: position 0.001930 > 0.001902 ; log(1+eps)+delta < 0.00515

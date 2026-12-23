@@ -1,0 +1,12 @@
+n=40: E_P N/n^2 = 0.0631 +- 0.0005
+  rho=0.3 C0=2.0: relative drop of the mean 0.067 (sin rho = 0.296), entropy/(rho n) = 0.63
+  rho=0.3 C0=6.0: relative drop of the mean 0.181 (sin rho = 0.296), entropy/(rho n) = 2.67
+  rho=0.5 C0=2.0: relative drop of the mean 0.106 (sin rho = 0.479), entropy/(rho n) = 0.40
+  rho=0.5 C0=6.0: relative drop of the mean 0.251 (sin rho = 0.479), entropy/(rho n) = 2.13
+  rho=0.7 C0=2.0: relative drop of the mean 0.100 (sin rho = 0.644), entropy/(rho n) = 0.29
+  rho=0.7 C0=6.0: relative drop of the mean 0.298 (sin rho = 0.644), entropy/(rho n) = 1.94
+  factor 1+0.25 on |m|>=n/2: eta = 0.0070, (E_Q N-E_P N)/n^2 = 0.00020 +- 0.00071, ratio/eta = 0.0281
+  factor 1+0.5 on |m|>=n/2: eta = 0.0245, (E_Q N-E_P N)/n^2 = -0.00131 +- 0.00072, ratio/eta = -0.0534
+  factor 1+1.0 on |m|>=n/2: eta = 0.0796, (E_Q N-E_P N)/n^2 = -0.00331 +- 0.00074, ratio/eta = -0.0416
+  factor 1+2.0 on |m|>=n/2: eta = 0.2337, (E_Q N-E_P N)/n^2 = -0.00800 +- 0.00075, ratio/eta = -0.0342
+  factor 1+4.0 on |m|>=n/2: eta = 0.6198, (E_Q N-E_P N)/n^2 = -0.01381 +- 0.00070, ratio/eta = -0.0223

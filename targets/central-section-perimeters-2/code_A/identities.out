@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+1. P=0.4 chi0=0.3  -T g = -0.003201689   finite difference -0.003201692
+1. P=1.7 chi0=0.0  -T g = -0.207565736   finite difference -0.207565786
+1. P=6.0 chi0=1.1  -T g = 0.128251194   finite difference 0.128251197
+2. f=1/v^4: moments i=0,1: 2.17e-08 5.40e-09   (integral of |integrand| 2.50e-03; i=2, no identity: 1.06e-04)
+2. f=(1+sin v)/v^4: moments i=0,1: 1.83e-08 4.55e-09   (integral of |integrand| 1.34e-03; i=2, no identity: 6.13e-05)
+3. -2.220446049250313e-16 -3.608224830031759e-16 0.0
+4. khat(0)=2.000000 (2);  W(0)=C*64=-0.810569 = -8/pi^2
+5. det of the moment matrix 0.038553 = pi^2/256 = 0.038553

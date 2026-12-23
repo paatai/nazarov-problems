@@ -1,0 +1,133 @@
+% Curated by Paata Ivanisvili
+% N128: full text of the section "Our progress" (hostile audit A). It replaces the section "Our progress" (No progress yet.) of the sheet.
+%
+% (A) Line "Our progress" at the top of the sheet:
+%   \textbf{Our progress:} [STATUS]; solved --- the second half of Havin's question has a negative answer: there are a set $\Lambda$ with pairwise
+%   distinct differences and a function $f\in C^\infty(\mathbb T)$, $f\not\equiv0$, $\mathrm{spec}\,f\subset\Lambda$, with
+%   $\int_{\mathbb T}\log(1+1/|f|)\,d\mu=\infty$ --- see the section \emph{Our progress} below.
+% (B) In Section "Previous results" replace the item "What remains open" by
+%   \item \textbf{What was open before our work.} Log-integrability for general $\Lambda$ with $R(\Lambda)<\infty$; only $\log^{1/2-\varepsilon}$ was
+%   known there. It fails in general, see the section \emph{Our progress} below.
+% (C) The bibliography entries to be added are at the end of this file.
+% [STATUS], the disclosure sentence and the line "Audit record" are to be set by the coordinator.
+
+\section{Our progress}
+\textbf{The second half of Havin's question has a negative answer}, even if all differences of elements of $\Lambda$ are distinct and $f$ is smooth.
+
+\begin{quote}
+\textbf{Theorem.} There are a set $\Lambda\subset\Z$ with $R(\Lambda)=1$, that is, with pairwise distinct differences $\lambda-\lambda'$
+($\lambda\ne\lambda'$), and a function $f\in C^\infty(\mathbb T)$, $f\not\equiv0$, $\mathrm{spec}\,f\subset\Lambda$, such that
+\[
+\int_{\mathbb T}\log\Bigl(1+\frac1{|f|}\Bigr)d\mu=\infty .
+\]
+For the same $f$, $\int_{\mathbb T}\varphi(1/|f|)\,d\mu=\infty$ for every nondecreasing $\varphi:(0,\infty)\to(0,\infty)$ such that
+$\varphi(x)\ge c\,\frac{\log x}{\log\log\log x}$ for some $c>0$ and all large $x$.
+\end{quote}
+So in Havin's question $\varphi(x)=\log^{1/2-\varepsilon}(1+x)$ is allowed \cite[Corollary~3.7]{N93} and $\varphi(x)=\log(1+x)$ is not. Two further results:
+\begin{itemize}
+\item[(1)] \emph{Cyclic vectors.} The sequence $(\hat f(n))_{n\in\Z}$ is $O(|n|^{-K})$ for every $K$, vanishes outside $\Lambda$, and is a cyclic vector of the
+bilateral shift on $\ell^2(\Z)$ and of its inverse. If $R(\Lambda)<\infty$ and $D\Lambda$ is a $\Lambda(p)$-set for some $p>4$, no sequence in $\ell^2(\Z)$ that
+vanishes outside $\Lambda$ is cyclic \cite[Corollary~3]{N95}.
+\item[(2)] \emph{$\Lambda(p)$-sets.} For every integer $s\ge2$ there are a $\Lambda(2s)$-set $\Lambda\subset\Z$ and a function $f\in C^\infty(\mathbb T)$,
+$f\not\equiv0$, $\mathrm{spec}\,f\subset\Lambda$, with $\int_{\mathbb T}\log^{s-1}(1+1/|f|)\,d\mu=\infty$. So for $p=4,6,8,\dots$ the loss of $\varepsilon$ in part~(i)
+of the conjecture in N127 cannot be avoided.
+\end{itemize}
+
+\subsection*{Proof of the theorem}
+Put $\|v\|_A=\sum_n|\hat v(n)|$. We say that $v\in C^\infty(\mathbb T)$ has a zero of order $\ge q$ at $0$ if $v^{(j)}(0)=0$ for $0\le j<q$; for a trigonometric
+polynomial this means $\sum_t\hat v(t)t^j=0$ for $0\le j<q$.
+
+\emph{Step 1: interpolation at a two-sided set.} Let $M\ge1$ and $Q\ge2$ be integers and $F=\{n_k=Qk+r_k:\ k\text{ odd},\ |k|\le2M-1\}$ with integers $0\le r_k<Q/2$. Let
+$\ell_n(t)=\prod_{\nu\in F\setminus\{n\}}\frac{t-\nu}{n-\nu}$, $n\in F$, and $S=\sum_{n\in F}\frac1{|n|}$. For odd $k,l$ with $|k|,|l|\le2M-1$ we have
+\[
+|n_l|<Q\bigl(|l|+\tfrac12\bigr),\qquad |n_l-n_k|>Q\bigl(|l-k|-\tfrac12\bigr)\quad(k\ne l),\qquad |n_k|>Q\bigl(|k|-\tfrac12\bigr),
+\]
+so $S\le(5+\log M)/Q$. By symmetry let $k>0$, and put $a=\frac{2M-1-k}2$, $b=\frac{2M-1+k}2$. We get
+\[
+|\ell_{n_k}(0)|\le\prod_{l\ne k}\frac{|l|+\frac12}{|l-k|-\frac12}
+=\frac{2\,\Gamma(M+\frac34)^2}{(k+\frac12)\,\Gamma(a+\frac34)\,\Gamma(b+\frac34)}\le\frac{2(M+\frac14)}{k+\frac12}\le2M,
+\]
+because $a+b=2M-1$ and $\log\Gamma$ is convex. Now let $v$ be a trigonometric polynomial with spectrum in $[-D,D]$, $1\le D\le Q/2$, and with a zero of order $\ge q\ge1$
+at $0$. Put $g=-\sum_{n\in F}\bigl(\sum_t\hat v(t)\ell_n(t)\bigr)e^{inx}$. Then $v+g$ has a zero of order $\ge2M$ at $0$, and
+\[
+|v+g|\le(2M+1)e^{-2M}\|v\|_A\ \text{ for }|x|\le\frac1{eQ},\qquad \|g\|_A\le4M^2(DS)^qe^{DS}\|v\|_A .
+\]
+Indeed, $v+g=\sum_t\hat v(t)E_t$ with $E_t(x)=e^{itx}-\sum_{n\in F}\ell_n(t)e^{inx}$. The remainder formula of Lagrange interpolation, applied to the functions
+$u\mapsto\cos(ux+\alpha)$, gives $|E_t(x)|\le\frac{|x|^{2M}}{(2M)!}\prod_{n\in F}|t-n|$. For $|t|\le D$ we have $|t-n_k|\le Q(|k|+1)$, so
+$|E_t(x)|\le\frac{4^M(M!)^2}{(2M)!}(Q|x|)^{2M}\le(2M+1)(Q|x|)^{2M}$. For the bound of $\|g\|_A$ write
+$\ell_n(t)=\ell_n(0)\prod_{\nu\in F\setminus\{n\}}(1-\frac t\nu)=\ell_n(0)\sum_ja_jt^j$ with $|a_j|\le S^j/j!$; the terms with $j<q$ do not contribute to $\sum_t\hat v(t)\ell_n(t)$.
+
+\emph{Step 2: the blocks.} Let $D\ge6$, let $\Lambda'\subset[-D,D]$ be a set with distinct differences, and let $p>4D$ be a prime. Let $[m]_p\in\{0,\dots,p-1\}$ be the
+residue of $m$ modulo $p$, $M=\lfloor\frac{p+1}4\rfloor$ (so $M\ge7$ and $M\ge p/5$), and
+\[
+F(p,D)=\{n_k=4pk+u_k:\ k\text{ odd},\ |k|\le2M-1\},\qquad u_k=[k^2]_p+D+1 .
+\]
+Since $D<u_k\le p+D<2p$, this is a set as in Step~1 with $Q=4p$, and $2p<|n|\le2p^2$ on it. We claim that $\Lambda'\cup F(p,D)$ has distinct differences, in other words, that
+$\lambda_1+\lambda_4=\lambda_2+\lambda_3$ implies $\{\lambda_1,\lambda_4\}=\{\lambda_2,\lambda_3\}$. Let $F(p,D)$ contain $h$ of the numbers $\lambda_1,\lambda_4$ and $h'$ of the numbers
+$\lambda_2,\lambda_3$, and let $h\ge h'$. If $h=0$, use the hypothesis on $\Lambda'$. If $(h,h')=(1,0)$, some $n\in F(p,D)$ satisfies $|n|\le3D$, but $|n|>2p>8D$. If $(h,h')=(2,0)$, then
+$|n_k+n_l|\le2D$ for some $k,l$; but $n_k+n_l\ge2D+2$ if $k+l=0$, and otherwise $|k+l|\ge2$ and $|n_k+n_l|\ge8p-2(p+D)>2D$. If $(h,h')=(1,1)$, then $|n_k-n_l|\le2D$, which forces $k=l$, since
+$|n_k-n_l|>7p$ for $k\ne l$. If $(h,h')=(2,1)$, then $|n_k+n_l-n_j|\le D$ for some $k,l,j$; but $k+l-j$ is odd, so $|n_k+n_l-n_j|\ge4p-(2p+D)>D$. If $(h,h')=(2,2)$, then
+$n_k+n_l=n_{k'}+n_{l'}$, hence $4p|k+l-k'-l'|\le2(p-1)$, so $k+l=k'+l'$ and $k^2+l^2\equiv k'^2+l'^2\pmod p$. This gives $\{k,l\}=\{k',l'\}$ modulo $p$, and also in $\Z$, because all these
+numbers have modulus at most $2M-1<p/2$.
+
+\emph{Step 3: iteration.} Start with $f_0=5-8e^{ix}+5e^{4ix}-2e^{6ix}$, $\Lambda_0=\{0,1,4,6\}$, $D_0=6$, $M_0=0$. The set $\Lambda_0$ has distinct differences, $\|f_0\|_A=20$, and $f_0$ has a zero of
+order $q_0=3$ at $0$. For $i\ge1$ let $f_{i-1}$ be a trigonometric polynomial with $\|f_{i-1}\|_A\le21$, spectrum in $\Lambda_{i-1}$, $D_{i-1}=\max_{\Lambda_{i-1}}|\lambda|$, and a zero of order $\ge q_{i-1}\ge3$ at $0$. We choose a prime $p_i>4D_{i-1}$, apply Step~1 with
+$v=f_{i-1}$ and $F_i=F(p_i,D_{i-1})$, and put
+\[
+f_i=f_{i-1}+g_i,\qquad \Lambda_i=\Lambda_{i-1}\cup F_i,\qquad M_i=\Bigl\lfloor\frac{p_i+1}4\Bigr\rfloor,\qquad q_i=2M_i .
+\]
+With $S_i=\sum_{n\in F_i}\frac1{|n|}\le\frac{4+\log p_i}{4p_i}$ Step~1 gives $\|g_i\|_A\le84M_i^2(D_{i-1}S_i)^{q_{i-1}}e^{D_{i-1}S_i}$. For fixed $f_{i-1}$ this is
+$O(p_i^{2-q_{i-1}}\log^{q_{i-1}}p_i)$, which tends to $0$ as $p_i\to\infty$. So we can choose $p_i$ with
+\[
+\|g_i\|_A\le2^{-i-1}e^{-M_{i-1}}\qquad\text{and}\qquad D_{i-1}S_i\le p_i^{-1/5}.
+\]
+Then $\|f_i\|_A\le21$, and the induction goes on. By Step~1, $|f_i|\le21(2M_i+1)e^{-2M_i}\le\frac12e^{-M_i}$ on the arc $J_i=\{|x|\le\frac1{4ep_i}\}$.
+
+Let $\Lambda=\bigcup_i\Lambda_i$ and $f=f_0+\sum_{i\ge1}g_i$. By Step~2, $\Lambda$ has distinct differences. Since $\|g_i\|_A\le84e\,p_i^{2-q_{i-1}/5}$, $|n|\le2p_i^2$ on $F_i$ and $q_{i-1}\to\infty$,
+the series converges in $C^\infty(\mathbb T)$. The blocks do not contain $0$, so $\hat f(0)=5$ and $f\not\equiv0$. Finally $\sum_{j>i}\|g_j\|_A\le\frac12e^{-M_i}$, hence
+\[
+|f|\le e^{-M_i}\quad\text{on }J_i,\qquad i=1,2,\dots
+\]
+
+\emph{Step 4: divergence.} We have $\mu(J_i)=\frac1{4\pi ep_i}$, $\mu(J_{i+1})\le\frac14\mu(J_i)$ and $M_i\ge p_i/5$. So for every nondecreasing $\varphi\ge0$
+\[
+\int_{\mathbb T}\varphi\Bigl(\frac1{|f|}\Bigr)d\mu\ \ge\ \sum_i\varphi(e^{M_i})\,\mu(J_i\setminus J_{i+1})\ \ge\ c_0\sum_i\frac{\varphi(e^{M_i})}{M_i},\qquad c_0>0 .
+\]
+For $\varphi(x)=\log(1+x)$ every term is at least $1$. Elementary estimates show that in Step~3 one can take for $p_1$ any prime $\ge10^6$ and for $p_{i+1}$ the least prime $\ge p_i^3$. Then
+$\log\log M_i=O(i)$, and the sum is infinite also if $\varphi(x)\ge c\log x/\log\log\log x$ for large $x$. \hfill$\square$
+
+\subsection*{Proof of (1) and (2) in brief}
+(1) Let $g\in L^2(\mathbb T)$ be orthogonal to $e^{inx}f$ for all $n\ge0$. Then $h=f\bar g\in H^1$. If $h\not\equiv0$, then $\log|h|\in L^1$, and $\log|f|\ge\log|h|-\log^+|g|$ gives $\log|f|\in L^1$, a
+contradiction. So $h=0$, and $g=0$, because $f\ne0$ almost everywhere by Zygmund's theorem. For the inverse shift use $\bar f$.
+
+(2) In Step~3 use the blocks $F=\{Qk+\sum_{j=2}^s[k^j]_p\,b^{s-j}:\ k\text{ odd},\ |k|\le2M-1\}$ with a prime $p>s$, $b=4sp$, $Q=b^{s-1}$. Two sums of $s$ elements of $F$ are equal only if the summands agree up to order: comparison of the digits
+shows that the power sums of order $1,\dots,s$ of the numbers $k$ agree modulo $p$, and Newton's identities apply. Hence $\|g\|_{2s}\le(s!)^{1/(2s)}\|g\|_2$ if $\mathrm{spec}\,g\subset F$. If the primes $p_i$ grow fast enough,
+the blocks $F_i$ lie in $\{2^{a_i}\le|n|<2^{a_{i+1}}\}$ with integers $a_1<a_2<\cdots$. By the Littlewood--Paley inequality, which follows from Marcinkiewicz's multiplier theorem \cite[Th\'eor\`eme~1]{Mar}, \cite[Vol.~II, Ch.~XV, \S4]{Zyg},
+the union of the blocks and $\Lambda_0$ is a $\Lambda(2s)$-set. Now $|f|\le e^{-M_i}$ on $J_i=\{|x|\le1/(eQ_i)\}$, and $Q_i\le C_sM_i^{s-1}$. So each of the disjoint sets $J_i\setminus J_{i+1}$ contributes at least a constant $c_s>0$ to
+$\int_{\mathbb T}\log^{s-1}(1+1/|f|)\,d\mu$.
+
+\subsection*{Remarks, credit, and what remains}
+\emph{Two-sided spectra.} If $\Lambda$ is bounded from below, then $e^{iNx}f\in H^2$ for some $N$ and $\log|f|\in L^1$. In Step~1 the two-sidedness of $F$ keeps the numbers $\ell_n(0)$ small; for one-sided progressions they
+grow exponentially in $M$.
+
+\emph{No conflict with \cite{N95}.} The set $D\Lambda$ has at least $cp_i^2$ elements in $[-4p_i^2,4p_i^2]$ for every $i$. By Rudin's bound \cite[Theorem~3.5]{Rud} it is not a $\Lambda(p)$-set for any $p>2$.
+
+\emph{Novelty and credit.} The theorem, (1) and (2) are new as far as we can tell. Functions with a sparse spectrum and a deep zero are classical. Mandelbrojt's theorem \cite{Man} limits the depth of the zero in terms of the density of the
+spectrum; Belov \cite{Bel} reproved it by real methods. Its sharpness is due to Mandelbrojt and Wiener \cite{MW} and, in a precise form, to Levin and Livshits \cite[\S1]{LL}. In particular, Levin and Livshits construct functions
+$f\not\equiv0$ that have about $Bt^{1/2}$ frequencies in $[0,t]$ for all large $t$ and satisfy $\int_{|x|<\alpha}|f|\,dx\le e^{-A/\alpha}$ for all small $\alpha>0$, with some $A>0$. So the bound $|\Lambda\cap I|\le C|I|^{1/2}$ for all intervals $I$ of length
+at least $1$, which follows from $R(\Lambda)<\infty$, does not give $\log|f|\in L^1$. Zygmund's condition excludes such regular spectra, by an argument of Erd\H{o}s for sequences with distinct differences \cite[Ch.~II, Theorem~8]{HR}. The new
+points are that a sparse sequence of scales with the critical density suffices, and that the correction at each scale can be small and keep the differences distinct. The blocks of Step~2 are two-sided variants of the sets
+$\{2pk+[k^2]_p\}$ of Erd\H{o}s and Tur\'an \cite{ET}. The description of cyclic vectors used in (1) is classical.
+
+\noindent\emph{What remains:} the exact range of $\varphi$, between $\log^{1/2-\varepsilon}(1+x)$ and $\log x/\log\log\log x$. In particular, we do not know whether $\int_{\mathbb T}\log^s(1+1/|f|)\,d\mu<\infty$ for
+$\frac12\le s<1$ whenever $R(\Lambda)<\infty$, $f\in L^2(\mathbb T)$, $f\not\equiv0$ and $\mathrm{spec}\,f\subset\Lambda$ (see N133).
+
+% ---- bibliography entries to be added to the sheet ([N92], [N93], [N95], [Sar], [Zyg] are already there) ----
+%\bibitem{Man} S.~Mandelbrojt, \emph{Quasianalytic classes of functions}, Moscow--Leningrad, 1937 (Russian).
+%\bibitem{MW} S.~Mandelbrojt, N.~Wiener, \emph{Sur les s\'eries de Fourier lacunaires. Th\'eor\`emes directs}; \emph{S\'eries de Fourier lacunaires. Th\'eor\`emes inverses}, C.~R.\ Acad.\ Sci.\ Paris \textbf{203} (1936), 34--36, 233--234.
+%\bibitem{LL} B.~Levin, M.~Livshits, \emph{Quasi-analytic functions represented by Fourier series}, Mat.\ Sb.\ \textbf{9(51)} (1941), no.~3, 693--711 (Russian).
+%\bibitem{Bel} A.~S.~Belov, \emph{Quasianalyticity of the sum of a lacunary series}, Math.\ USSR-Sb.\ \textbf{28} (1976), no.~3, 389--419.
+%\bibitem{ET} P.~Erd\H{o}s, P.~Tur\'an, \emph{On a problem of Sidon in additive number theory, and on some related problems}, J.\ London Math.\ Soc.\ \textbf{16} (1941), 212--215.
+%\bibitem{HR} H.~Halberstam, K.~F.~Roth, \emph{Sequences}, 2nd ed., Springer, New York, 1983.
+%\bibitem{Mar} J.~Marcinkiewicz, \emph{Sur les multiplicateurs des s\'eries de Fourier}, Studia Math.\ \textbf{8} (1939), 78--91.
+%\bibitem{Rud} W.~Rudin, \emph{Trigonometric series with gaps}, J.\ Math.\ Mech.\ \textbf{9} (1960), 203--227.

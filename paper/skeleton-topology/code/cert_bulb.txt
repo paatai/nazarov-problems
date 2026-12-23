@@ -1,0 +1,6 @@
+degree of Phi: 42, beta = 865521/1000000 i, lambda^2 = [1.00000005066 +/- 2.99e-12]
+(1) deg N = 85, positive leading coefficient; real zeros: 1 (root isolation), 1 (Sturm sequence)
+    zero at t0 = [1.9633779878921338454e-6 +/- 3.17e-26]
+(2) q'(sigma) = [-0.02621341727 +/- 3.33e-12], 2|Phi'|^2 = [0.02414143678 +/- 3.97e-12], sum = [-0.002071980489 +/- 3.62e-13]
+(3) |Phi'| > 0.0326*lambda on the circle, winding number of Phi' = 0; psi drops by less than 0.7805*pi
+RESULT: CERTIFIED

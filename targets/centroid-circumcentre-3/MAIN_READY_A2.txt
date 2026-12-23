@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+N121, third target. PART 2 (complete proofs, not yet audited): centroid g and circumcentre o relative to the MEAN WIDTH. kappa_d = (d-1)/(2(d+1) gamma_d), gamma_d = mean width of a unit segment.
+Theorem 5: (a) d >= 4 and diam K = 2R: |g-o| < kappa_d (mean width). (b) There is an absolute d_0 such that this holds for EVERY convex body in R^d, d >= d_0. (c) kappa_d is optimal in both classes (needles). (d) For d = 2 it is false.
+Proposition 6: dimension-free stability of Linhart's inequality (the smallest mean width for given circumradius), linear in the deviation.
+OPEN: general bodies for 3 <= d < d_0 (d_0 is not estimated); numerically the inequality seems to be true for every d >= 3 (kappa_3 = 1/2).
+Computation: only (a) for d = 4, 5 (two constants and end point inequalities in ball arithmetic, code_A2/check_steps.py, part (1)).
+Time: Tue Dec 22 10:05:05 AM PST 2026
+md5 of constructor_A2.md: d1b580681a92a4bb545fad06889c0859
+md5 of blind_statements_A2.md: 302ffa306fe35e4eaa2022c7e5e62fbf
+md5 of blind_hints_A2.md: 481ac92ab3d986e8db00cb25378238aa
+md5 of code_A2/check_steps.py: 26871bbf710db3b869129d9378ed21ff

@@ -1,0 +1,36 @@
+# check_construction.py
+n=1 N=2 r=4 K=2: |S|=51, max ratio 2^7 (claimed 2^7), max children 18 (claimed 32), Carleson 1.6875 (claimed 8/3)
+n=1 N=4 r=4 K=2: |S|=343, max ratio 2^7 (claimed 2^7), max children 18 (claimed 32), Carleson 2.2852 (claimed 8/3)
+n=1 N=6 r=5 K=2: |S|=1771, max ratio 2^8 (claimed 2^8), max children 34 (claimed 64), Carleson 2.4456 (claimed 8/3)
+n=2 N=2 r=4 K=1: |S|=5, max ratio 2^2 (claimed 2^7), max children 4 (claimed 1024), Carleson 1.2500 (claimed 8/3)
+n=2 N=4 r=4 K=1: |S|=13, max ratio 2^2 (claimed 2^7), max children 4 (claimed 1024), Carleson 1.3281 (claimed 8/3)
+n=1 N=3 r=4 K=3: |S|=5285, max ratio 2^7 (claimed 2^7), max children 18 (claimed 32), Carleson 2.1396 (claimed 8/3)
+# check_schur.py
+omega=t                      N= 4 r=4 kappa=  3.00  sup/kappa for j=0,1,2: 0.87 0.89 0.74
+omega=t                      N= 8 r=4 kappa=  5.00  sup/kappa for j=0,1,2: 0.74 0.59 0.52
+omega=t                      N=16 r=4 kappa=  9.00  sup/kappa for j=0,1,2: 0.62 0.30 0.26
+omega=t                      N=16 r=8 kappa=  1.50  sup/kappa for j=0,1,2: 1.81 1.65 1.54
+omega=t                      N=32 r=5 kappa=  9.00  sup/kappa for j=0,1,2: 0.65 0.34 0.22
+omega=t^{1/4}/4              N= 4 r=4 kappa=  1.84  sup/kappa for j=0,1,2: 0.72 0.79 0.70
+omega=t^{1/4}/4              N= 8 r=4 kappa=  2.68  sup/kappa for j=0,1,2: 0.82 0.69 0.85
+omega=t^{1/4}/4              N=16 r=4 kappa=  4.36  sup/kappa for j=0,1,2: 0.87 0.35 0.22
+omega=t^{1/4}/4              N=16 r=8 kappa=  2.68  sup/kappa for j=0,1,2: 1.16 1.05 0.65
+omega=t^{1/4}/4              N=32 r=5 kappa=  6.66  sup/kappa for j=0,1,2: 1.02 0.30 0.28
+omega=1/(2 log^2(e/t))       N= 4 r=4 kappa=  1.70  sup/kappa for j=0,1,2: 0.53 0.55 0.37
+omega=1/(2 log^2(e/t))       N= 8 r=4 kappa=  2.40  sup/kappa for j=0,1,2: 0.55 0.45 0.41
+omega=1/(2 log^2(e/t))       N=16 r=4 kappa=  3.79  sup/kappa for j=0,1,2: 0.56 0.34 0.03
+omega=1/(2 log^2(e/t))       N=16 r=8 kappa=  1.40  sup/kappa for j=0,1,2: 0.87 0.72 0.68
+omega=1/(2 log^2(e/t))       N=32 r=5 kappa=  3.81  sup/kappa for j=0,1,2: 0.67 0.28 0.26
+omega=1/log(e/t) (not Dini)  N= 4 r=4 kappa=  3.36  sup/kappa for j=0,1,2: 1.02 1.08 0.94
+omega=1/log(e/t) (not Dini)  N= 8 r=4 kappa=  5.72  sup/kappa for j=0,1,2: 0.99 0.90 0.70
+omega=1/log(e/t) (not Dini)  N=16 r=4 kappa= 10.45  sup/kappa for j=0,1,2: 0.83 0.44 0.54
+omega=1/log(e/t) (not Dini)  N=16 r=8 kappa=  4.58  sup/kappa for j=0,1,2: 1.63 1.39 1.16
+omega=1/log(e/t) (not Dini)  N=32 r=5 kappa= 14.41  sup/kappa for j=0,1,2: 1.01 0.28 0.29
+# check_hilbert.py
+N=1 pieces=76  max|H gamma|/(eta 8^k) on J_I = 16.52   ||H||/N >= 14.994 15.870   (N^{3/2}/N = 1.00)
+N=2 pieces=156  max|H gamma|/(eta 8^k) on J_I = 16.59   ||H||/N >= 13.552 14.289   (N^{3/2}/N = 1.41)
+N=3 pieces=316  max|H gamma|/(eta 8^k) on J_I = 16.55   ||H||/N >= 12.856 13.522   (N^{3/2}/N = 1.73)
+N=4 pieces=636  max|H gamma|/(eta 8^k) on J_I = 16.51   ||H||/N >= 12.428 13.046   (N^{3/2}/N = 2.00)
+N=5 pieces=1276  max|H gamma|/(eta 8^k) on J_I = 16.49   ||H||/N >= 12.131 12.714   (N^{3/2}/N = 2.24)
+N=6 pieces=1278  max|H gamma|/(eta 8^k) on J_I = 16.47   ||H||/N >= 11.911   (N^{3/2}/N = 2.45)
+N=7 pieces=2558  max|H gamma|/(eta 8^k) on J_I = 16.45   ||H||/N >= 11.740   (N^{3/2}/N = 2.65)

@@ -1,0 +1,6 @@
+cases with unique longest filling that avoids K1: 1301 (d=2, 6x5, K1=2x2: 31; d=2, 6x6, K1=2x2: 42; d=2, 7x6, K1=4x4: 18; d=2, 7x7 or 8x7, planted, K1=2x2: 1205; d=3, 4x3x3, K1=2^3: 5; )
+pieces 652 (live 197), each with exactly one neighbour in B; Lemma 5 (i),(ii) hold; landings 1378
+Lemma 6: 600 pairs of landings on one strand, always more than ell sites between them (0 pairs with ell+1 or ell+2)
+Lemma 7 (a): 47796 balls, count of contacts <= 3d|H cap sphere|
+Control: random fillings that avoid K1 and are not longest: 11182 with two landings on a strand, in 9910 of them there are at most ell sites between two landings (the statement needs the maximality)
+ALL CHECKS PASSED

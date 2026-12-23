@@ -1,0 +1,36 @@
+--- a/main.tex
++++ b/main.tex
+@@ -66,7 +66,7 @@
+ \begin{equation}\label{eq:nice}
+ \mu(B(x,r))\le\Lambda r^s\qquad\text{for all }x\in\R^d\text{ and }r>0,
+ \end{equation}
+-and \emph{nice} if it is $\Lambda$-nice for some $\Lambda<\infty$. Let $s>1$, let $\mu$ be nice, and let $f$ be a real-valued Lipschitz function with compact support and $\int f\,d\mu=0$. Choose a Lipschitz function $g$ with compact support such that $g=1$ in a neighbourhood of $\supp f$, and put
++and \emph{nice} if it is $\Lambda$-nice for some $\Lambda<\infty$. Let $\mu$ be nice, and let $f$ be a real-valued Lipschitz function with compact support and $\int f\,d\mu=0$. Choose a Lipschitz function $g$ with compact support such that $g=1$ in a neighbourhood of $\supp f$, and put
+ \begin{equation}\label{eq:pairing}
+ \begin{aligned}
+ \pair f={}&\frac12\iint K_s(x-y)\bigl[f(y)g(x)-f(x)g(y)\bigr]d\mu(x)\,d\mu(y)\\
+@@ -193,13 +193,12 @@
+ For $\sigma=k$ multiples of $\cH^k$ on $k$-planes are not seen by the square functions. For this reason we need $\kappa<2(k-s)$ in \eqref{eq:mainintro}.
+ 
+ \subsection{What was known}
+-For $d-1<s<d$ every nice reflectionless measure is zero, by Jaye and Nazarov \cite[Proposition~3.3]{JN19}. For $0<s<1$ this was proved by Prat and Tolsa \cite{PT15} for measures whose Riesz transform is bounded on $L^2(\mu)$. If $\mu$ is nice and reflectionless and satisfies in addition $\mu(B(x,r))\ge cr^s$ for $x\in\supp\mu$ and $r>0$, then $\mu=0$ for all non-integer $s\in(0,d)$: the truncated Riesz transforms of $\mu$ are uniformly bounded \cite[Lemma~7.1]{JN18}, and by a theorem of Vihtil\"a \cite{Vih96} this is impossible for $\mu\ne0$. For non-integer $s\in(1,d-1)$ and general nice measures we found no result on \cite[Question~1.2(a)]{JN19} in the literature. A nonzero reflectionless measure for $s\in(1,d)$ has infinite energy $\iint|x-y|^{1-s}d\mu\,d\mu$ \cite[Proposition~10.2]{JN19}. The companion paper \cite{PG} shows by a different method, for all $s\in(1,d)$ including integers, that $\mu(B(0,R))$ grows at least like a power of $R$; its exponents are smaller than $\frac s2$. The maximum principle \eqref{eq:mp} is known for $0<s<1$ \cite[Theorem~2.3]{EN18} and for $d-1\le s<d$ \cite[Section~1]{EN18}; the companion paper \cite{MP} contains bounds for the best constant and the equivalence of \eqref{eq:mp} with a bound for the density of $\mu$, which we use. For integers $s$, Jaye and Nazarov ask in \cite[Question~1.2(b)]{JN19} whether every Ahlfors--David regular reflectionless measure is a multiple of $\cH^s$ on an $s$-plane. This question is studied in the companion papers \cite{Flat,HC,FV}. It is not considered here.
++For $d-1<s<d$ every nice reflectionless measure is zero, by Jaye and Nazarov \cite[Proposition~3.3]{JN19}. For $0<s<1$ this was proved by Prat and Tolsa \cite{PT15} for measures whose Riesz transform is bounded on $L^2(\mu)$. If $\mu$ is nice and reflectionless and satisfies in addition $\mu(B(x,r))\ge cr^s$ for $x\in\supp\mu$ and $r>0$, then $\mu=0$ for all non-integer $s\in(0,d)$: the truncated Riesz transforms of $\mu$, suitably renormalized at infinity, are uniformly bounded \cite[Lemma~7.1]{JN18}, and by a theorem of Vihtil\"a \cite[Theorem~5]{Vih96} this is impossible for $\mu\ne0$. For non-integer $s\in(1,d-1)$ and general nice measures we found no result on \cite[Question~1.2(a)]{JN19} in the literature. A nonzero reflectionless measure for $s\in(1,d)$ has infinite energy $\iint|x-y|^{1-s}d\mu\,d\mu$ \cite[Proposition~10.2]{JN19}. The companion paper \cite{PG} shows by a different method, for all $s\in(1,d)$ including integers, that $\mu(B(0,R))$ grows at least like a power of $R$; its exponents are smaller than $\frac s2$. The maximum principle \eqref{eq:mp} is known for $0<s<1$ \cite[Theorem~2.3]{EN18} and for $d-1\le s<d$ (for $s>d-1$ by Eiderman, Nazarov and Volberg; see \cite[Section~1]{EN18}); the companion paper \cite{MP} contains bounds for the best constant and the equivalence of \eqref{eq:mp} with a bound for the density of $\mu$, which we use. For integers $s$, Jaye and Nazarov ask in \cite[Question~1.2(b)]{JN19} whether every Ahlfors--David regular reflectionless measure is a multiple of $\cH^s$ on an $s$-plane. This question is studied in the companion papers \cite{Flat,HC,FV}. It is not considered here.
+ 
+ The argument that derives Theorem~\ref{thm:mp} from Theorem~\ref{thm:zero} is the one of Eiderman and Nazarov for $0<s<1$. The scheme by which we compare square functions with densities, namely to absorb the scales that are dominated by the density at other scales and to treat the remaining ones by a blow-up whose limits are classified, is known for $\kappa=0$; see Jaye--Nazarov \cite{JN16}, Jaye--Nazarov--Tolsa \cite{JNT18}, Chousionis--Prat--Tolsa \cite{CPT16} and \cite{RSF}. Coefficients like $\delta^0_\nu$, which measure the distance to multiples of $\cH^k$ on planes, go back to Tolsa \cite{Tol09}; for their relation to square functions see \cite{CGLT16} and \cite[Theorem~3.2]{JNT18}. In Theorem~\ref{thm:planar} there is no lower bound for $\mu$, and $r^{-k}\mu(B(x,r))$ may be unbounded. As far as we know, Theorems~\ref{thm:zero}--\ref{thm:identity} are new.
+ 
+ \subsection{What stays open}
+ By Theorem~\ref{thm:zero} and the results quoted above, Question~1.2(a) of \cite{JN19} has a positive answer for $0<s<1$ (for measures with bounded Riesz transform), for $1<s<\frac43+\eta_d$ and for $d-1<s<d$. It is open for all non-integer $s\in[\frac43+\eta_d,d-1)$. The maximum principle \eqref{eq:mp} is open for $s=1$ and for all $s\in[\frac43+\eta_d,d-1)$. Question~10.4 of \cite{JN19} is open for the non-integer $s$ that are not covered by Corollary~\ref{cor:growth}(a), for all integers $s\in[2,d-2]$, and with $\eps=\frac s2$ for all $s\in[\frac43+\eta_d,d-1)$.
+-% [Place for one sentence with a reference to the section "Limits of the method".]
+ 
+ \subsection{Conventions}
+ $C$ and $c$ denote positive constants that may change from line to line. They depend only on $d$, $s$ and on the fixed functions $\chi$ and $\varpi$ (Section~\ref{s:moll}), unless other parameters are named; $C_a$ depends also on $a$. In particular, whenever $\kappa$ occurs, the constants do not depend on $\kappa$ unless this is said. We write $\log^+t=\max(\log t,0)$. Section~\ref{s:prelim} contains preliminaries, and Section~\ref{s:identity} the proof of Theorem~\ref{thm:identity}. Sections~\ref{s:moll}--\ref{s:main} prove \eqref{eq:mainintro} and Theorem~\ref{thm:small}, Section~\ref{s:crit} Theorems~\ref{thm:zero} and~\ref{thm:growth}, Section~\ref{s:mp} Theorem~\ref{thm:mp}, and Section~\ref{s:planar} Theorem~\ref{thm:planar}.
+@@ -1166,9 +1165,6 @@
+ \]
+ As $N_{\lambda_i}(0,1)=1$, we may use $c_i'$ and $L_i'$ in \eqref{eq:delta} and get $\delta_i^2=\delta_{\lambda_i}(0,1)^2=o(\delta_i^2)$. This is impossible because $\delta_i>0$. So Proposition~\ref{prop:onescale} is proved, and with it Theorems~\ref{thm:planar2} and~\ref{thm:planar}. \qed
+ 
+-% [Place for the section "Limits of the method".]
+-% \section{Limits of the method}\label{s:limits}
+-
+ \subsection*{Acknowledgments}
+ The proofs in this paper were generated using Grok Bot using Grok Build.
+ 

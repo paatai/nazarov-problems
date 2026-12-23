@@ -1,0 +1,85 @@
+Curated by Paata Ivanisvili
+
+Output of modify.cpp (g++ -O2 -std=c++17), 22 December 2026, 15:33-15:38 PT.
+
+== modify whole 2 2500 21
+d=2: 2502 pivotal sites treated, 127 of them not on gamma (they act only through weakness)
+   case bulk 1         6
+   case bulk 2a        8
+   case bulk 2b        424
+   case bulk c1        46
+   case bulk c3        146
+   case bulk c4        36
+   case near 0         931
+   case near boundary  905
+all checks passed
+exit 0
+== modify links 2 0 1
+d=2: all 100544 pairs/choices of a,b in N(S0), |N(S0)| = 160
+   case 1              64
+   case 2a             23720
+   case 2b             25600
+   case c1             8320
+   case c3             35872
+   case c4             6968
+all checks passed
+exit 0
+== modify links 3 300000 2
+   case 1              17997
+   case 2a             93590
+   case 2b             12472
+   case c1             13122
+   case c2             90261
+   case c3             13244
+   case c4             686
+all checks passed
+exit 0
+== modify links 4 200000 3
+   case 1              6957
+   case 2a             66515
+   case 2b             6190
+   case c1             9369
+   case c2             81629
+   case c3             2029
+   case c4             46
+all checks passed
+exit 0
+== modify links 5 100000 4
+   case 1              2130
+   case 2a             34045
+   case 2b             2547
+   case c1             4727
+   case c2             45904
+   case c3             406
+   case c4             3
+all checks passed
+exit 0
+== modify whole 3 12000 22
+d=3: 12000 pivotal sites treated, 899 of them not on gamma (they act only through weakness)
+   case bulk 1         13
+   case bulk 2a        38
+   case bulk 2b        1758
+   case bulk c1        367
+   case bulk c2        863
+   case bulk c3        281
+   case bulk c4        81
+   case near 0         4380
+   case near boundary  4219
+all checks passed
+exit 0
+== modify whole 4 5000 23
+d=4: 5004 pivotal sites treated, 388 of them not on gamma (they act only through weakness)
+   case bulk 1         10
+   case bulk 2a        12
+   case bulk 2b        737
+   case bulk c1        151
+   case bulk c2        452
+   case bulk c3        110
+   case bulk c4        32
+   case near 0         1777
+   case near boundary  1723
+all checks passed
+exit 0
+
+Negative controls (changed copies in /tmp): room in the wrong direction in case c3: FAILED: U meets pi (links 2 0 1).
+Marks of the usable sites in B(x0,L+7) outside B(x0,L) not set to 0: FAILED: Gamma not in V' (whole 3 3000 22).

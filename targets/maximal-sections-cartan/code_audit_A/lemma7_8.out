@@ -1,0 +1,8 @@
+m=1: r_0 in [0.07,1.92] | int rho^n 0.996491047 = 0.996491047 | int |grad Phi|^2 1.6970900e-03 = 1.6970900e-03
+      hull of one orbit (no smoothness): d V(K[d-1],L) = d/de Vol(K+eL) = 0.56786576673, int_K Delta f1 = 0.56786576673 (both divided by |S^n|)
+m=2: r_0 in [0.07,1.92] | int rho^n 0.994322982 = 0.994322982 | int |grad Phi|^2 1.7870242e-03 = 1.7870242e-03
+      hull of one orbit (no smoothness): d V(K[d-1],L) = d/de Vol(K+eL) = 0.41466235224, int_K Delta f1 = 0.41466235225 (both divided by |S^n|)
+m=4: r_0 in [0.07,1.92] | int rho^n 0.989511355 = 0.989511355 | int |grad Phi|^2 1.8369796e-03 = 1.8369796e-03
+      hull of one orbit (no smoothness): d V(K[d-1],L) = d/de Vol(K+eL) = 0.23143398017, int_K Delta f1 = 0.23143398019 (both divided by |S^n|)
+m=8: r_0 in [0.07,1.92] | int rho^n 0.973789023 = 0.973789023 | int |grad Phi|^2 1.7131579e-03 = 1.7131579e-03
+      hull of one orbit (no smoothness): d V(K[d-1],L) = d/de Vol(K+eL) = 0.07749975816, int_K Delta f1 = 0.07749975824 (both divided by |S^n|)

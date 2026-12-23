@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+Output of audit_surgery.py, 22 December 2026
+1. longest passages through the room of Lemma 5.2: 4
+2. surgeries tested: 410 (two places at once: 150), failures: 0, rooms used: 8
+3. rooms at flat faces tested: 100, failures: 0

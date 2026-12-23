@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+t=0.0 slope at O=0.150  slope*exp(-lam t)=0.150 slope at O'=-0.150 th(0.06,0.5)=0.0295 th(0.06,0.1)=0.0134  L2 dev=0.0684 (0s)
+t=0.5 slope at O=0.205  slope*exp(-lam t)=0.148 slope at O'=-0.109 th(0.06,0.5)=0.0297 th(0.06,0.1)=0.0174  L2 dev=0.0686 (16s)
+t=1.0 slope at O=0.284  slope*exp(-lam t)=0.148 slope at O'=-0.081 th(0.06,0.5)=0.0296 th(0.06,0.1)=0.0217  L2 dev=0.0697 (32s)
+t=1.5 slope at O=0.395  slope*exp(-lam t)=0.149 slope at O'=-0.055 th(0.06,0.5)=0.0295 th(0.06,0.1)=0.0254  L2 dev=0.0713 (54s)
+t=2.0 slope at O=0.541  slope*exp(-lam t)=0.148 slope at O'=-0.041 th(0.06,0.5)=0.0290 th(0.06,0.1)=0.0280  L2 dev=0.0734 (72s)
+t=2.5 slope at O=0.740  slope*exp(-lam t)=0.146 slope at O'=-0.032 th(0.06,0.5)=0.0286 th(0.06,0.1)=0.0291  L2 dev=0.0758 (96s)
+t=3.0 slope at O=1.013  slope*exp(-lam t)=0.145 slope at O'=-0.018 th(0.06,0.5)=0.0286 th(0.06,0.1)=0.0294  L2 dev=0.0782 (119s)
+t=3.5 slope at O=1.373  slope*exp(-lam t)=0.142 slope at O'=-0.021 th(0.06,0.5)=0.0282 th(0.06,0.1)=0.0294  L2 dev=0.0806 (143s)
+lam 0.648844978730403

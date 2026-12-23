@@ -1,0 +1,7 @@
+twisted shift m=2 q=0.4142: R by LP 1.20711, (1+q)/(1+q^m) 1.20711
+twisted shift m=3 q=0.5000: R by LP 1.33333, (1+q)/(1+q^m) 1.33333
+twisted shift m=4 q=0.5604: R by LP 1.42032, (1+q)/(1+q^m) 1.42032
+twisted shift m=5 q=0.6058: R by LP 1.48466, (1+q)/(1+q^m) 1.48466
+twisted shift m=6 q=0.6415: R by LP 1.53455, (1+q)/(1+q^m) 1.53455
+limit of max_q (1+q)/(1+q^m) for m=10^4: 1.9989
+m=4 example: max over n in {-1,0,1}^4, n != 0, of min_j |(Mn)_j| = 0.3333 ; R(M) = 1.2353

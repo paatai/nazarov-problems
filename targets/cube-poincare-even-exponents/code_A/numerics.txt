@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+Output of numerics.py
+1. q=6: largest ratio (|m|^q+E|b|^q)/E|g|^q over 400 random g: 1.000000
+1. q=8: largest ratio (|m|^q+E|b|^q)/E|g|^q over 400 random g: 1.000000
+2. p=1.11000: R_p of the odd critical function = 0.994375
+2. p=1.11560: R_p of the odd critical function = 1.000023
+2. p=1.12000: R_p of the odd critical function = 1.004310
+2. p=1.14286: R_p of the odd critical function = 1.024632
+2. p=1.20000: R_p of the odd critical function = 1.063734
+2. p=1.33333: R_p of the odd critical function = 1.111707
+3. largest ratio of the two sides of Theorem 2 found: 1.000000

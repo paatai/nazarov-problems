@@ -1,0 +1,27 @@
+# Curated by Paata Ivanisvili
+== check_sum_rule.py ==
+d, s, kappa: M_0-term; sum over even l>=2; relative defect of the identity; signs of b_l (l even) and M_l(0) (l>=2 even)
+d=3 s=1.40 k=1.50: -7.21375743e-02  7.21375743e-02  9.1e-11  b_l>0: True  M_l(0)>0: True  (decay exponent 3.25, tail 4.1e-06)
+d=3 s=1.40 k=1.10: -1.35562180e-02  1.35562180e-02  3.2e-11  b_l>0: True  M_l(0)>0: True  (decay exponent 3.45, tail 1.3e-06)
+d=3 s=1.45 k=1.50: -1.16642059e-01  1.16642059e-01  9.2e-11  b_l>0: True  M_l(0)>0: True  (decay exponent 3.25, tail 4.1e-06)
+d=3 s=1.20 k=1.70: -8.91248562e-03  8.91248561e-03  1.4e-10  b_l>0: True  M_l(0)>0: True  (decay exponent 3.15, tail 7.4e-06)
+d=4 s=1.40 k=1.50: -3.50000540e-01  3.50000539e-01  1.8e-10  b_l>0: True  M_l(0)>0: True  (decay exponent 3.25, tail 6.1e-06)
+d=5 s=1.45 k=1.30: -4.48479648e-01  4.48479648e-01  2.1e-10  b_l>0: True  M_l(0)>0: True  (decay exponent 3.35, tail 4.6e-06)
+d=8 s=1.40 k=1.50: -2.19797265e+00  2.19797265e+00  1.6e-09  b_l>0: True  M_l(0)>0: True  (decay exponent 3.25, tail 1.5e-05)
+limit d -> infinity: M_0(0); sum over even n>=2 with weights w_k
+s=1.40 k=1.50: -0.01307795  0.01307796
+s=1.40 k=1.10: -0.00153330  0.00153330
+s=1.45 k=1.50: -0.02404250  0.02404253
+s=1.20 k=1.70: -0.00122632  0.00122633
+== check_one_dim.py ==
+l1=1 l2=2: direct 7.17711, formula (3.4) 7.17805
+l1=1 l2=3: direct 6.95540, formula (3.4) 6.95577
+l1=2 l2=3: direct 6.95515, formula (3.4) 6.95577
+l1=1 l2=-1: direct 7.17766, formula (3.4) 7.17805
+x0(1,1)=6.35596 x0(2,2)=6.27884 x0(1,2)=6.76701, x0(1,1)x0(2,2)-x0(1,2)^2 = -5.88430
+== check_reduction.py ==
+(1) largest difference of the two sums over the base points: 1.8e-16
+(2) G_0>0: True; local exponents of phi: [-1.362 -1.41  -1.571 -1.801 -1.917 -1.944] (Lemma 3.1: -1.35 at 0, -1.95 at infinity)
+(3) a=1.0 b=2.5: Monte Carlo 0.219 +- 0.020, formula 0.232
+(3) a=1.0 b=-1.5: Monte Carlo 0.265 +- 0.016, formula 0.232
+(3) a=0.7 b=1.2: Monte Carlo 1.665 +- 0.045, formula 1.658

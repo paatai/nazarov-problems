@@ -1,0 +1,66 @@
+--- a/main.tex
++++ b/main.tex
+@@ -53,7 +53,7 @@
+ \keywords{Boltzmann equation, shock profile, travelling wave, hard spheres, cut-off potentials, entropy production, Rankine--Hugoniot conditions, discrete velocity models}
+ 
+ \begin{abstract}
+-We prove that the Boltzmann equation for hard spheres has a shock profile at every Mach number larger than one. That is, for every pair of Maxwellians that satisfies the Rankine--Hugoniot relations and the entropy condition there is a positive travelling wave that joins them. So far this was known only for weak shocks. The profile has constant fluxes, finite entropy production and moments of every order, and the bounds of the moments, in natural units, do not depend on the Mach number. We also show that the profile is smooth in space and velocity and has Gaussian tails in velocity, and that it converges to the two Maxwellians exponentially, together with all its derivatives. The existence result extends to the kernels $|v-v_*|^\gamma\,b(\cos\theta)$ with $0\le\gamma\le1$ and bounded $b\ge0$, $b\not\equiv0$, that is, to hard potentials and to Maxwell molecules with Grad's angular cut-off and a bounded angular factor. Uniqueness, monotonicity and stability of strong profiles remain open. The proof does not continue from weak shocks. We approximate the equation by finite systems with exact collisions, for which a topological argument gives an orbit between the two equilibria; we prove bounds for these orbits that depend only on the fluxes; and we pass to the limit by means of the entropy production.
++We prove that the Boltzmann equation for hard spheres has a shock profile at every Mach number larger than one. That is, for every pair of Maxwellians that satisfies the Rankine--Hugoniot relations and the entropy condition there is a positive travelling wave that joins them. So far this was known only for weak shocks. The profile has constant fluxes, finite entropy production and moments of every order, and the bounds of the moments, in natural units, do not depend on the Mach number. We also show that the profile is smooth, has Gaussian tails in velocity, and converges to the two Maxwellians exponentially, together with all its derivatives; under a weak integrability condition this holds for every symmetric profile with finite entropy production. The existence result extends to the kernels $|v-v_*|^\gamma\,b(\cos\theta)$ with $0\le\gamma\le1$ and bounded $b\ge0$, $b\not\equiv0$, that is, to hard potentials and to Maxwell molecules with Grad's angular cut-off and a bounded angular factor. Uniqueness, monotonicity and stability of strong profiles remain open. The proof does not continue from weak shocks. We approximate the equation by finite systems with exact collisions, for which a topological argument gives an orbit between the two equilibria; we prove bounds for these orbits that depend only on the fluxes; and we pass to the limit by means of the entropy production.
+ \end{abstract}
+ 
+ \maketitle
+@@ -152,14 +152,14 @@
+ The last theorem does not use the construction. It concerns arbitrary symmetric profiles for hard spheres that satisfy some weak conditions.
+ 
+ \begin{theorem}\label{thm:every}
+-Let $f$ be a symmetric mild solution of \eqref{eq:B} for hard spheres. Suppose that for almost every $x$ its fluxes are $(j,P,E)$ and $\int|v|^2f(x,v)\,dv\le C_2P$ with the constant $C_2$ of Theorem~\ref{thm:main}{\rm(b)}, that $\rho\in L^1_{\loc}(\R)$ and $\int_\R D(f(x,\cdot))\,dx<\infty$, and that $f$ tends to $M_\pm$ as $x\to\pm\infty$ in the sense of Theorem~\ref{thm:main}{\rm(d)}. After a change of $f$ on a null set the following holds.
++Let $f$ be a symmetric mild solution of \eqref{eq:B} for hard spheres. Suppose that for almost every $x$ its fluxes are $(j,P,E)$, that the function $x\mapsto\rho(x)\int|v|^2f(x,v)\,dv$ is locally integrable, that $\int_\R D(f(x,\cdot))\,dx<\infty$, and that $f$ tends to $M_\pm$ as $x\to\pm\infty$ in the sense of Theorem~\ref{thm:main}{\rm(d)}. After a change of $f$ on a null set the following holds.
+ \begin{enumerate}
+ \item[(a)] For every $x$ the bounds of $\int|v|^sf\,dv$ in Theorem~\ref{thm:main}{\rm(b)} and of $\int(e^{b_0|v|^2}-1)f\,dv$ in Theorem~\ref{thm:structure}{\rm(b)} hold; here $C_s$ depends only on $s$, and $c_0$ and $C$ are absolute, but these constants may be different from those of the solution in Theorems~\ref{thm:main} and~\ref{thm:structure}. For almost every $x$ and all $v$ we have $\int|v-v_*|f(x,v_*)\,dv_*\ge c(1+|v|)$, where $c>0$ depends only on $(j,P,E)$.
+ \item[(b)] $\rho$ is bounded, and $f$ has all the properties of the solution in Theorems~\ref{thm:main}, \ref{thm:structure} and~\ref{thm:smooth}.
+ \end{enumerate}
+ \end{theorem}
+ 
+-So every profile in this sense is smooth and converges exponentially. The proof is in Appendix~\ref{s:every}.
++So every profile in this sense is smooth and converges exponentially. The second hypothesis means that $|v|$ times the loss term of $Q(f,f)$ is integrable on $I\times\R^3$ for every bounded interval $I$; this is what one needs in order to multiply \eqref{eq:B} by $\xi$ and to integrate. The proof is in Appendix~\ref{s:every}.
+ 
+ \subsection{What was known}\label{ss:known}
+ The structure of shock waves is one of the first problems of kinetic theory in which the gas is far from equilibrium. Mott-Smith \cite{MS} proposed to approximate the profile by a combination of the two Maxwellians. Grad \cite{Gr} studied it with his system for thirteen moments, which has continuous profiles only up to a Mach number of about $1.65$; for general hyperbolic systems of balance laws such a restriction is a theorem of Boillat and Ruggeri \cite{BR}. Strong shocks were computed for the Boltzmann equation, for instance by Ohwada \cite{Oh} for hard spheres, and the limit of infinite Mach number was studied in \cite{CFG}.
+@@ -1349,7 +1349,7 @@
+ In this appendix $f$ is a solution as in Theorem~\ref{thm:every}. The equation and the statements are compatible with the substitution $v=a\hat v$, $x=(a^2/P)\hat x$, $f=(P/a^5)\hat f$. So we assume $a=P=j=1$. Then $\frac14<u_\pm<1$, $\rho_\pm=1/u_\pm$ and $T_\pm=u_\pm(1-u_\pm)\le\frac14$, by the proof of Proposition~\ref{p:rest}. In Sections~\ref{ss:evset}--\ref{ss:evgauss} the constants $C,c$ are absolute, and $C_q$ depends only on $q$.
+ 
+ \subsection{Setting}\label{ss:evset}
+-By the Cauchy--Schwarz inequality $\rho\ge1$ for almost every $x$. So the variable $y$ of \eqref{eq:y} is a homeomorphism of $\R$ that is, together with its inverse, locally absolutely continuous. Let $F(y,v)=f(x(y),v)$, where we use the representative of $f$ that is continuous in $x$ for almost every $v$, and
++For almost every $x$ we have $\rho\ge1$ by the Cauchy--Schwarz inequality, and $\int|v|^2f\,dv\ge\int\xi^2f\,dv=1$. So $\rho\in L^1_{\loc}(\R)$, and the variable $y$ of \eqref{eq:y} is a homeomorphism of $\R$ that is, together with its inverse, locally absolutely continuous. Let $F(y,v)=f(x(y),v)$, where we use the representative of $f$ that is continuous in $x$ for almost every $v$, and
+ \[
+ \alpha(y,v)=\frac1\rho\int|v-v_*|\,F(y,v_*)\,dv_*,\qquad G=\frac1\rho\,Q^+(F,F),\qquad m_s(y)=\int|v|^sF(y,v)\,dv .
+ \]
+@@ -1357,9 +1357,9 @@
+ \begin{equation}\label{eq:ev1}
+ \xi\,\partial_yF=G-\alpha F .
+ \end{equation}
+-By Fatou's lemma $m_2(y)\le C$ for \emph{every} $y$. For almost every $y$ the mean velocity of $F(y,\cdot)$ is $\rho^{-1}\ax$, and $(m_1/\rho)^2\le m_2/\rho\le C$. So by Jensen's inequality, for almost every $y$ and all $v$,
++By hypothesis $m_2$ is locally integrable in $y$. For almost every $y$ the mean velocity of $F(y,\cdot)$ is $\rho^{-1}\ax$, and $(m_1/\rho)^2\le m_2/\rho$. So by Jensen's inequality, for almost every $y$ and all $v$,
+ \begin{equation}\label{eq:ev2}
+-\max(|v_\pe|,|v|-1)\le\alpha(y,v)\le|v|+C .
++\max(|v_\pe|,|v|-1)\le\alpha(y,v)\le|v|+\Bigl(\frac{m_2(y)}{\rho(y)}\Bigr)^{1/2} .
+ \end{equation}
+ 
+ (i) \emph{Weights.} Let $q\ge1$ and let $m_{q+1}$ be locally integrable in $y$; for $q=1$ this is the case. Since $g^2\le2S$ and $|v'|^2\le S$,
+@@ -1388,6 +1388,16 @@
+ 
+ (v) \emph{From means to values.} Let $U_p=\sup_y\int_y^{y+1}m_p\,dy'$. \emph{If $q\ge1$ and $U_{q+1}<\infty$, then $\sup_ym_{q+1}\le C_qU_{q+1}$.} The function $\zeta=\int|\xi||v|^qF\,dv\le m_{q+1}$ satisfies $|\zeta'|\le C_qm_{q+1}$ by \eqref{eq:ev3}, and every interval of length $1$ contains a point with $\zeta\le U_{q+1}$. So $\zeta\le C_qU_{q+1}$. By \eqref{eq:ev6} with $\theta=\frac1{100}$ we have $m_{q+1}\le100\,\zeta+C_q\int k_\theta(y-y')\,m_{q+1}(y')\,dy'$, and the claim follows as at the end of the proof of Proposition~\ref{p:energy}.
+ 
++(vi) \emph{The energy.} \emph{There is an absolute constant $C$ with $m_2(y)\le C$ for every $y$. So the right side of \eqref{eq:ev2} is at most $|v|+C$.} The function $Y=\int\xi|\xi|F\,dv$ satisfies $|Y|\le1$, because $\int\xi^2F\,dv=1$ for almost every $y$. By \eqref{eq:ev4} with $\psi=|\xi|$ and Lemma~\ref{l:coll}(ii), for almost every $y$
++\[
++Y'\ge\frac1{2\rho}\iint FF_*\,g\,\bigl(\tfrac12g-|\xi|-|\xi_*|\bigr)\,dv\,dv_* .
++\]
++We have $\iint FF_*\,g^2\,dv\,dv_*=2\rho m_2-2$, and by the Cauchy--Schwarz inequality
++\[
++\iint FF_*\,g\,(|\xi|+|\xi_*|)\,dv\,dv_*=2\iint FF_*\,g\,|\xi|\,dv\,dv_*\le2(2\rho m_2)^{1/2}\Bigl(\rho\int\xi^2F\,dv\Bigr)^{1/2}=2\rho\,(2m_2)^{1/2} .
++\]
++So $Y'\ge\frac12m_2-\frac12-(2m_2)^{1/2}\ge\frac14m_2-3$. Hence $U_2\le20$, and (v) with $q=1$ gives the claim.
++
+ \subsection{\texorpdfstring{The moment of order $5/2$}{The moment of order 5/2}}\label{ss:ev52}
+ For $|v_*|\le|v|$ we write $z=|v|^2$ and $z_*=|v_*|^2$, so $S=z+z_*$. Let $\Psi$ be concave on $[0,\infty)$ and $\psi(v)=\Psi(|v|^2)$. By Lemma~\ref{l:coll}(i) $\Ex_\sigma[\psi(v')+\psi(v_*')]=\int_{-1}^1\Psi(\frac S2+2r|V|\mu)\,d\mu$. This is a nonincreasing function of $2r|V|\in[0,\frac S2]$. Hence
+ \begin{equation}\label{eq:ev7}

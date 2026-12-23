@@ -1,0 +1,19 @@
+Curated by Paata Ivanisvili
+
+N118, targets/busemann-k-intersection-52, constructor A. Frozen 08:04 PT, 22 December 2026.
+
+md5 constructor_A.md        29ba841028e9985446702696125483c2
+md5 blind_statements_A.md   e52dc60600d9fcbded621f1ad491064e   (level 1: statements only)
+md5 blind_hints_A.md        350cf3456e6c54890f5cfe5a28ef4656   (level 2: gives away the main idea; only if level 1 fails)
+
+Claims.
+Theorem 1. For n >= 2, real 0 < k < n/2, p = n/(n-k), q = n/k and every complex F in L^p(S^{n-1}), extended with degree -n+k:
+  ||F^||_{L^q(S)} <= A_{n,k} ||F||_{L^p(S)} with the constant that gives equality for F = |x|^{-n+k}; equality only for F = c <Mx,x>^{-(n-k)/2}, M positive definite.
+Corollary 2. The conjecture: |I_k K| <= |I_k B_K| for all integers 1 <= k < n/2 (also if k does not divide n; first open case (5,2)) and all origin-symmetric star bodies K
+  for which I_k K exists; equality only for centred ellipsoids.
+Corollary 3. For n/2 < k <= n-1 the reversed inequality, same equality cases.
+Corollary 4. Yaskin's Question 1 (real parameter 0 < k < n, k != n/2, no sign condition): yes in both ranges, same equality cases.
+Corollary 5. The spherical Radon transform R_k has norm 1 from L^{n/(n-k)} to L^{n/k} on even functions, 1 <= k < n/2.
+
+Cited theorems: sharp Hausdorff-Young inequality (Babenko, Beckner); its extremizers are Gaussians (Lieb), only for the equality cases.
+Further consequences (not needed for the question) are not frozen yet; they will be in constructor_A2.md.

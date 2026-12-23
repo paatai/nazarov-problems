@@ -1,0 +1,46 @@
+--- a/main.tex
++++ b/main.tex
+@@ -49,3 +49,3 @@
+ \begin{abstract}
+-Let $f_n$ be the Gaussian random spherical harmonic of degree $n$, and let $N(f_n)$ be the number of connected components of its zero set. Nazarov and Sodin proved that there is a constant $a>0$ such that $N(f_n)/n^2$ deviates from $a$ by more than $\varepsilon$ with probability at most $C(\varepsilon)e^{-c(\varepsilon)n}$. Their proof gives $c(\varepsilon)\gtrsim\varepsilon^{15}$, and they asked to reduce the power $15$. We show that the optimal power is $1$: for small $\varepsilon$ and $n\ge n_0(\varepsilon)$ this probability is at most $2\exp(-c\,\varepsilon n/\log^{5/2}(1/\varepsilon))$ and at least $e^{-C\varepsilon n}$, with absolute constants $c,C>0$. The upper bound follows from an inequality for the change of the mean of $N$ under a change of the law: if a law on the spherical harmonics of degree $n$ has relative entropy at most $\eta(2n+1)$ with respect to the law of $f_n$, then the mean of $N$ changes by at most $C\eta\log^{5/2}(1/\eta)\,n^2$ for $n\ge n_1(\eta)$. For the proof we write $N$ as an average over the sphere of local functionals and expand to the second order along the F\"ollmer drift of the new law. The terms of order one and two at the starting point vanish by symmetry, and the third-order term is small because a spherical harmonic of degree $n$ has only $2n+1$ parameters. For the lower bound we enlarge the variance of those harmonics that are concentrated near a great circle.
++Let $f_n$ be the Gaussian random spherical harmonic of degree $n$, and let $N(f_n)$ be the number of connected components of its zero set. Nazarov and Sodin proved that there is a constant $a>0$ such that $N(f_n)/n^2$ deviates from $a$ by more than $\varepsilon$ with probability at most $C(\varepsilon)e^{-c(\varepsilon)n}$. Their proof gives $c(\varepsilon)\gtrsim\varepsilon^{15}$, and they asked to reduce the power $15$. We show that the optimal power is $1$: for small $\varepsilon$ and $n\ge n_0(\varepsilon)$ this probability is at most $2\exp(-c\,\varepsilon n/\log^{5/2}(1/\varepsilon))$ and at least $e^{-C\varepsilon n}$, with absolute constants $c,C>0$. The upper bound follows from an inequality for the change of the mean of $N$ under a change of the law: if $\eta>0$ is small, $n\ge n_1(\eta)$, and a law on the spherical harmonics of degree $n$ has relative entropy at most $\eta(2n+1)$ with respect to the law of $f_n$, then the mean of $N$ changes by at most $C\eta\log^{5/2}(1/\eta)\,n^2$. For the proof we write $N$ as an average over the sphere of local functionals and expand to the second order along the F\"ollmer drift of the new law. The terms of order one and two at the starting point vanish by symmetry, and the third-order term is small because a spherical harmonic of degree $n$ has only $2n+1$ parameters. For the lower bound we enlarge the variance of those harmonics that are concentrated near a great circle.
+ \end{abstract}
+@@ -83,3 +83,3 @@
+ \begin{theorem}\label{thm:upper}
+-There are absolute constants $c,\eps_0>0$, and for every $\eps\in(0,\eps_0]$ there is a number $n_0(\eps)$, such that for all $n\ge n_0(\eps)$
++There are absolute constants $c>0$ and $\eps_0\in(0,1)$, and for every $\eps\in(0,\eps_0]$ there is a number $n_0(\eps)$, such that for all $n\ge n_0(\eps)$
+ \[
+@@ -104,2 +104,4 @@
+ 
++The number $p_*$ refers to deviations in both directions. The bound of Theorem~\ref{thm:upper} holds for each of the two tails, and by Theorem~\ref{thm:lower} the optimal power for the lower tail alone is $1$ as well. For the upper tail alone we know only that the optimal power is at most $1$; see (2) in Section~\ref{ss:open}.
++
+ Theorem~\ref{thm:upper} is a consequence of the next theorem, which is about a change of the law. For two probability laws $Q$ and $\gamma$ on the same space let
+@@ -111,3 +113,3 @@
+ \begin{theorem}\label{thm:ent}
+-There are absolute constants $C,\eta_0>0$, and for every $\eta\in(0,\eta_0]$ there is a number $n_1(\eta)$, with the following property. Let $n\ge n_1(\eta)$, and let $Q$ be a probability law on the space of real spherical harmonics of degree $n$ whose relative entropy with respect to the law of $f_n$ is at most $\eta(2n+1)$. Then
++There are absolute constants $C>0$ and $\eta_0\in(0,1)$, and for every $\eta\in(0,\eta_0]$ there is a number $n_1(\eta)$, with the following property. Let $n\ge n_1(\eta)$, and let $Q$ be a probability law on the space of real spherical harmonics of degree $n$ whose relative entropy with respect to the law of $f_n$ is at most $\eta(2n+1)$. Then
+ \[
+@@ -132,3 +134,3 @@
+ 
+-\emph{Reduction to a change of the law.} If a deviation of size $\eps$ has the probability $e^{-\eta D}$, then the law $Q$ of $f_n$ conditioned on this deviation has the relative entropy $\eta D$, and the mean of $N/n^2$ under $Q$ differs from $a$ by at least $\eps$. Theorem~\ref{thm:ent} says that the mean of $N/n^2$ changes by at most about $\eta$, so $\eps\lesssim\eta$ up to a logarithm. At most about $\eta n^2$ nodal lines have a diameter larger than $1/\eta$, because the total length of all nodal lines is of order $n^2$. We split the other nodal lines according to their diameter $L=1,2,4,\dots$ up to $1/\eta$.
++\emph{Reduction to a change of the law.} If a deviation of size $\eps$ to one side has the probability $e^{-\eta D}$, then the law $Q$ of $f_n$ conditioned on this deviation has the relative entropy $\eta D$, and the mean of $N/n^2$ under $Q$ differs from $a$ by at least $\eps$. Theorem~\ref{thm:ent} says that the mean of $N/n^2$ changes by at most about $\eta$, so $\eps\lesssim\eta$ up to a logarithm. At most about $\eta n^2$ nodal lines have a diameter larger than $1/\eta$, because the total length of all nodal lines is of order $n^2$. We split the other nodal lines according to their diameter $L=1,2,4,\dots$ up to $1/\eta$.
+ 
+@@ -138,5 +140,5 @@
+ 
+-\emph{Lower bound.} The lower bound in \cite{NS09} comes from a large multiple of a zonal harmonic. For a deviation $\eps$ a zonal harmonic would have to dominate in a cap of radius about $\eps^{1/2}$, and this would cost a factor $e^{-c\eps^{1/2}n}$. It is cheaper to use a band of width $\vr\approx\eps$ around a great circle. The harmonics that are concentrated there span a space of dimension about $\vr^2n$. If their variance is enlarged by a factor of order $1/\vr$, the relative entropy is of order $\vr n$, and in most of the band the field becomes a small perturbation of a plane wave $T\cos(y_1+\theta)$. This removes most of the nodal domains from the band.
+-
+-\subsection{What remains open}
++\emph{Lower bound.} The lower bound in \cite{NS09} comes from the event that a zonal harmonic dominates the rest of $f_n$. For a deviation $\eps$ a zonal harmonic would have to dominate in a cap of radius about $\eps^{1/2}$, and this would cost a factor $e^{-c\eps^{1/2}n}$. It is cheaper to use a band of width $\vr\approx\eps$ around a great circle. The harmonics that are concentrated there span a space of dimension about $\vr^2n$. If their variance is enlarged by a factor of order $1/\vr$, the relative entropy is of order $\vr n$, and in most of the band the field becomes a small perturbation of a plane wave $T\cos(y_1+\theta)$. This removes most of the nodal domains from the band.
++
++\subsection{What remains open}\label{ss:open}
+ \begin{itemize}
+@@ -283,3 +285,3 @@
+ \item[(b)] If $\Phi:\R^d\to[0,\infty)$ is measurable and $\theta>0$, then $\avg_x\E_Q\Phi(\Pi_xf)\le\frac1\theta\bigl(d\,\eta+\log\int e^{\theta\Phi}d\gamma_d\bigr)$.
+-\item[(c)] If $A\subset\R^d$ is measurable and $\gamma_d(A)\le p<1$, then $\avg_xQ\{\Pi_xf\in A\}\le\frac2{\log(1/p)}\bigl(d\,\eta+\sqrt p\bigr)$.
++\item[(c)] If $0<p<1$ and $A\subset\R^d$ is measurable with $\gamma_d(A)\le p$, then $\avg_xQ\{\Pi_xf\in A\}\le\frac2{\log(1/p)}\bigl(d\,\eta+\sqrt p\bigr)$.
+ \item[(d)] $\E_Q|f|^2\le(4\eta+2)D$.
+@@ -420,3 +422,3 @@
+ \]
+-Moreover, $\avg_xS_j(u)^2\le CL^2|u|^2/D$.
++Here $u(\mathbf c_j(t))$, $t\in\C$, denotes the entire function that extends $t\mapsto u(\mathbf c_j(t))$, $t\in\R$. Moreover, $\avg_xS_j(u)^2\le CL^2|u|^2/D$.
+ \end{lemma}

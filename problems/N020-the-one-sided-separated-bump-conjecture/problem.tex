@@ -27,7 +27,7 @@
 \noindent\textbf{Area:} Weighted inequalities, Bellman functions and dyadic analysis.\\
 \textbf{Source:} F.~Nazarov, A.~Reznikov and A.~Volberg, \emph{Bellman approach to the one-sided bumping for weighted estimates of Calder\'on--Zygmund operators}, preprint (2013), arXiv:1306.2653 [math.CA] (v4). Location: \S1.2 ``History of the question'', p.~2, displays (1), (4), (5); also the Abstract, p.~1 (arXiv PDF).\\
 \textbf{Literature status:} SOLVED (preprint): the conjecture is true; Pavlov \cite[Theorem~1.1]{Pa}, for all Young functions and all $1<p<\infty$ (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} found already solved in the literature \cite{Pa}; the proof was checked independently twice by this project. The first complete proof for all Young functions and all $1<p<\infty$ is due to M.~Pavlov \cite{Pa} (public since 20 December 2026). Before, Y.~Zhou \cite{Zh} (October and November 2026) proved the conjecture for a class of doubling $\Phi$ and outlined the general case. Both are unrefereed preprints. This sheet contains an independent and shorter proof of 21 December 2026 (passed hostile audit and blind reconstruction), and the weak type $(p,p)$ inequality from one of the two bump conditions, which is not stated in these preprints but also follows from \cite{Pa}. Extensions of 22 December 2026, verified in the same way: the theorem for arbitrary nondecreasing $\Phi$ with the same integral condition; separated entropy bumps with the first power of the penalty for all $1<p<\infty$ (for $p=2$: Zhou); and a conjecture of Lerner \cite[(6.4)]{Le22} on bumps that depend only on the averages of the weights. See Section~\ref{sec:our}.
+\textbf{Our progress:} found already solved in the literature \cite{Pa}; the proof was checked independently twice by automated readers of this project. The first complete proof for all Young functions and all $1<p<\infty$ is due to M.~Pavlov \cite{Pa} (public since 20 December 2026). Before, Y.~Zhou \cite{Zh} (October and November 2026) proved the conjecture for a class of doubling $\Phi$ and outlined the general case. Both are unrefereed preprints. This sheet contains an independent and shorter proof of 21 December 2026 (passed hostile audit and blind reconstruction), and the weak type $(p,p)$ inequality from one of the two bump conditions, which is not stated in these preprints but also follows from \cite{Pa}. Extensions of 22 December 2026, verified in the same way: the theorem for arbitrary nondecreasing $\Phi$ with the same integral condition; separated entropy bumps with the first power of the penalty for all $1<p<\infty$ (for $p=2$: Zhou); and a conjecture of Lerner \cite[(6.4)]{Le22} on bumps that depend only on the averages of the weights. See Section~\ref{sec:our}.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -68,7 +68,7 @@ then every Calder\'on--Zygmund operator $T$ satisfies $\|T(fu)\|_{L^2(v)}\le C\|
 \[
 \sup_Q\langle v\rangle_Q^{1/p}\|u^{1/p'}\|_{L^B_Q}<\infty\quad\text{and}\quad\sup_Q\|v^{1/p}\|_{L^A_Q}\langle u\rangle_Q^{1/p'}<\infty ,
 \]
-then $\|T(fu)\|_{L^p(v)}\le C\|f\|_{L^p(u)}$ for every Calder\'on--Zygmund operator $T$. For $p=2$ and $A(s)=B(s)=\Phi(s^2)$ this is the conjecture above. The main step is a packing estimate for principal cubes. It is proved with the Shannon entropy of the distribution of $\lfloor\log_2u\rfloor$ with respect to $u\,dx$. The proof was checked independently twice by this project, line by line, and no gap was found (\texttt{catalog/\allowbreak recheck/\allowbreak deep\_check\_\allowbreak N020\_N021\_A.md} and \texttt{deep\_check\_\allowbreak N020\_N021\_B.md}). So we count the problem as solved in the literature.
+then $\|T(fu)\|_{L^p(v)}\le C\|f\|_{L^p(u)}$ for every Calder\'on--Zygmund operator $T$. For $p=2$ and $A(s)=B(s)=\Phi(s^2)$ this is the conjecture above. The main step is a packing estimate for principal cubes. It is proved with the Shannon entropy of the distribution of $\lfloor\log_2u\rfloor$ with respect to $u\,dx$. The proof was checked independently twice by automated readers of this project, line by line, and no gap was found (\texttt{catalog/\allowbreak recheck/\allowbreak deep\_check\_\allowbreak N020\_N021\_A.md} and \texttt{deep\_check\_\allowbreak N020\_N021\_B.md}). So we count the problem as solved in the literature.
 \item \emph{A stronger statement is false.} Li \cite[Conjecture~5.1]{Li} asked whether the Orlicz norm in the condition can be replaced by a certain smaller quotient of norms. Wu \cite{Wu} (unrefereed preprint, 15 December 2026) shows that it cannot.
 \end{itemize}
 
@@ -166,6 +166,7 @@ The method of the source cannot give the conjecture in the way suggested there: 
 
 \smallskip
 \noindent The proofs in this section were generated using Grok Bot using Grok Build.
+All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
 
 \noindent Audit records: \texttt{targets/separated-bumps/AUDIT.md}.
 

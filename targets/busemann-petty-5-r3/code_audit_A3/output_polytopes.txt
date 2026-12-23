@@ -1,0 +1,24 @@
+cube                   eps 0.544 D 0.51559 e 0.20766 | (I) 0.504623 = 0.698 (D+e) | Z/D -0.248 (form -0.299) | T(psi)/(e+D/2) 0.928, e/(D_l/2) 1.05 | T(a)/D 0.389 (sum m_k x_k, k<=24: 0.494) | deg2 2e-19
+                       claim: min |theta_s-theta_s'|/((1-s)|theta-theta'|) = 0.0013
+dodecahedron           eps 0.224 D 0.20275 e 0.08100 | (I) 0.095849 = 0.338 (D+e) | Z/D -0.015 (form -0.039) | T(psi)/(e+D/2) 0.967, e/(D_l/2) 1.14 | T(a)/D -0.382 (sum m_k x_k, k<=24: -0.314) | deg2 3e-31
+                       claim: min |theta_s-theta_s'|/((1-s)|theta-theta'|) = 0.2939
+even points, 12 pairs  eps 0.157 D 0.09971 e 0.04283 | (I) 0.094277 = 0.661 (D+e) | Z/D -0.052 (form -0.061) | T(psi)/(e+D/2) 0.988, e/(D_l/2) 1.49 | T(a)/D 0.079 (sum m_k x_k, k<=24: 0.087) | deg2 1e-31
+                       claim: min |theta_s-theta_s'|/((1-s)|theta-theta'|) = 0.4665
+even points, 40 pairs  eps 0.051 D 0.02777 e 0.01242 | (I) 0.025642 = 0.638 (D+e) | Z/D -0.016 (form -0.016) | T(psi)/(e+D/2) 0.997, e/(D_l/2) 11.51 | T(a)/D -0.006 (sum m_k x_k, k<=24: 0.005) | deg2 9e-32
+                       claim: min |theta_s-theta_s'|/((1-s)|theta-theta'|) = 0.8202
+even points, 150 pairs eps 0.013 D 0.00706 e 0.00308 | (I) 0.006577 = 0.649 (D+e) | Z/D -0.003 (form -0.000) | T(psi)/(e+D/2) 0.999, e/(D_l/2) 655.90 | T(a)/D -0.000 (sum m_k x_k, k<=24: 0.003) | deg2 2e-32
+                       claim: min |theta_s-theta_s'|/((1-s)|theta-theta'|) = 0.9493
+even points, 500 pairs eps 0.004 D 0.00210 e 0.00090 | (I) 0.001947 = 0.649 (D+e) | Z/D -0.001 (form -0.000) | T(psi)/(e+D/2) 1.000, e/(D_l/2) 16284.25 | T(a)/D -0.000 (sum m_k x_k, k<=24: 0.000) | deg2 2e-32
+                       claim: min |theta_s-theta_s'|/((1-s)|theta-theta'|) = 0.9831
+random points, 20 pairs eps 0.250 D 0.11830 e 0.05640 | (I) 0.102957 = 0.589 (D+e) | Z/D -0.166 (form -0.135) | T(psi)/(e+D/2) 1.002, e/(D_l/2) 1.45 | T(a)/D 0.058 (sum m_k x_k, k<=24: 0.081) | deg2 5e-25
+                       claim: min |theta_s-theta_s'|/((1-s)|theta-theta'|) = 0.1992
+random points, 80 pairs eps 0.064 D 0.02367 e 0.01162 | (I) 0.022976 = 0.651 (D+e) | Z/D -0.041 (form -0.028) | T(psi)/(e+D/2) 1.005, e/(D_l/2) 3.54 | T(a)/D 0.016 (sum m_k x_k, k<=24: 0.012) | deg2 2e-32
+                       claim: min |theta_s-theta_s'|/((1-s)|theta-theta'|) = 0.7530
+random points, 300 pairs eps 0.025 D 0.00655 e 0.00327 | (I) 0.006463 = 0.658 (D+e) | Z/D -0.014 (form -0.007) | T(psi)/(e+D/2) 1.002, e/(D_l/2) 21.06 | T(a)/D -0.001 (sum m_k x_k, k<=24: 0.007) | deg2 3e-32
+                       claim: min |theta_s-theta_s'|/((1-s)|theta-theta'|) = 0.9028
+random points, 1000 pairs eps 0.008 D 0.00196 e 0.00098 | (I) 0.001956 = 0.666 (D+e) | Z/D -0.005 (form -0.001) | T(psi)/(e+D/2) 1.001, e/(D_l/2) 195.29 | T(a)/D 0.003 (sum m_k x_k, k<=24: 0.002) | deg2 4e-32
+                       claim: min |theta_s-theta_s'|/((1-s)|theta-theta'|) = 0.9702
+random h, 60 pairs     eps 0.048 D 0.02064 e 0.00889 | (I) 0.018739 = 0.635 (D+e) | Z/D -0.016 (form -0.019) | T(psi)/(e+D/2) 0.995, e/(D_l/2) 5.17 | T(a)/D -0.002 (sum m_k x_k, k<=24: -0.011) | deg2 2e-32
+                       claim: min |theta_s-theta_s'|/((1-s)|theta-theta'|) = 0.8394
+random h, 400 pairs    eps 0.012 D 0.00398 e 0.00172 | (I) 0.003690 = 0.647 (D+e) | Z/D -0.006 (form -0.005) | T(psi)/(e+D/2) 0.998, e/(D_l/2) 23.67 | T(a)/D 0.002 (sum m_k x_k, k<=24: 0.003) | deg2 7e-32
+                       claim: min |theta_s-theta_s'|/((1-s)|theta-theta'|) = 0.9659

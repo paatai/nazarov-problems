@@ -1,0 +1,16 @@
+one frequency
+  eps=0.05: H/eps^5 = 104.22498   predicted limit 113.98022
+  eps=0.025: H/eps^5 = 111.08766   predicted limit 113.98022
+  eps=0.0125: H/eps^5 = 113.22152   predicted limit 113.98022
+two frequencies, with the cubic correction
+  eps=0.05: H/eps^5 = 1466.23214   predicted limit 1635.21144
+  eps=0.025: H/eps^5 = 1586.18017   predicted limit 1635.21144
+  eps=0.0125: H/eps^5 = 1622.92355   predicted limit 1635.21144
+two frequencies, without it
+  eps=0.05: H/eps^5 = 1467.11195   predicted limit 1635.21144
+  eps=0.025: H/eps^5 = 1587.17655   predicted limit 1635.21144
+  eps=0.0125: H/eps^5 = 1624.34465   predicted limit 1635.21144
+three frequencies, with it
+  eps=0.05: H/eps^5 = 7500.88476   predicted limit 7147.00216
+  eps=0.025: H/eps^5 = 7584.20084   predicted limit 7147.00216
+  eps=0.0125: H/eps^5 = 7358.54918   predicted limit 7147.00216

@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+Time: 04:06 PT, Tuesday 22 December 2026
+constructor_A.md md5 35b5dd7962ad732486f97401bbbb2a16
+blind_statements_A.md md5 fccffa8221422039935fa9d3a8138d7f
+
+Claims (d >= 3; h harmonic in a domain that is the region above the graph of f in the unit ball, h = 0 on the graph; Z(h) = set of boundary points in every neighbourhood of which h has zeros in the domain):
+1. If grad f has a modulus of continuity omega with int_0^1 omega(r)^2 dr/r < infinity (square Dini) and the doubling index of h is bounded, then Z(h) has finite (d-2)-dimensional upper Minkowski content (so finite H^{d-2} measure) in B_{1/8} and is (d-2)-rectifiable.
+2. Without a bound for the index: the set of points of Z(h) with bounded index is sigma-finite for H^{d-2} and rectifiable (square Dini domains).
+3. If Lip f <= tau is small, depending on a bound Lambda for the index at one scale, then the upper Minkowski dimension of Z(h) in B_{1/8} is at most d-2+C(d,Lambda)*tau^2.
+With targets/boundary-sign-change-lipschitz: the square Dini condition is necessary and sufficient for finite measure, and the order tau^2 is optimal (Corollary 4; it uses the companion report).
+
+Status: main proof complete, re-read line by line; one hostile reading before this file: valid, one missing paragraph in Corollary 4 and cosmetic points, all repaired. Ready for hostile audit and blind reconstruction.
+External theorems used: Naber-Valtorta (Ann. of Math. 185, 2017, Theorem 3.4), Azzam-Tolsa (Geom. Funct. Anal. 25, 2015, Corollary 1.3). Uses two verified results of the project: boundary-doubling-modulus (Lemmas 1.1 and 4), boundary-singular-set-dimension (Lemma 2.2).

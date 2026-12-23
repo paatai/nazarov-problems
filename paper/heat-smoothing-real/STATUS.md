@@ -1,3 +1,14 @@
+## Reference updated (18:27 PT, 22 December 2026): the paper stays FINAL
+
+Only the bibliography entry [HI26] changed: the arXiv preprint of the same authors on the counterexamples for 1 < p < 2 (arXiv:2612.36345, 22 December 2026) is named there. No theorem, proof, number or label changed. `main.tex` md5 bb25d27a5017a1895a2a7536bc42a570, `main.pdf` 19 pages, md5 1c3dd6ed2dc6110eee51f14b66de716d; clean log.
+
+## Version 2.1: FINAL (22:32 PT, 21 December 2026) — status sentences only
+
+The conjecture is now called false for 1 < p < 2 (Heilman–Ivanisvili, preprint) and known up to a factor (log d)² for p ≥ 2 (Cortooms, preprint); both proofs were checked independently twice in this project
+(`catalog/recheck/second_check_N213.md`). One wrong sentence was corrected: (C1) is not "a priori stronger" than (W); by tensor powers the three forms are equivalent for each fixed p. No theorem, proof, number or
+label changed; one new bibliography entry. Exact old and new text: `REVISIONS.md`, section "Version 2.1". `main.tex` md5 6b593fb6feda8ff5c9f11c20fea37399, `main.pdf` 19 pages, md5 bc6fb584ae928e149f4a4ad4798f88ac; clean log.
+The paper stays FINAL. The new sentences were not seen by the two paper audits. The records below are unchanged.
+
 ## Version 2: FINAL (2026-12-10 13:50 UTC) — both v2 auditors confirmed revision 2 (PASS, PASS)
 
 Audit 1 confirmation of revision 2 (`AUDIT_paper_1_v2.md`): PASS — only 0.652 → 0.653 changed; the range 0.606–0.653 brackets the stored values. Audit 2
@@ -585,3 +596,5 @@ bcb5b13e8830ca83f85c70880745690b  test_basis.py                    [C]
 3e2e3d2d48495d43af32acb40269835f  verify_cells.jsonl               [C]
 d61bd221ede6220b40715b491dd692d9  verify_sym.py                    [C]
 ```
+
+**Acknowledgments (22 December 2026, 00:26 PT).** The earlier acknowledgment sentence is replaced by the standard one, "The proofs in this paper were generated using Grok Bot using Grok Build." Nothing else changed. `main.tex` md5 5d251394f09f44ad75ebda222edcda44, `main.pdf` 19 pages, md5 b91a1f586b12d56029d3260c563629c7; four runs, clean log. The paper stays FINAL.

@@ -1,0 +1,12 @@
+n=3 cube            L=0.21568 J=0.01589 L/J=13.57
+n=3 cross-polytope  L=0.16773 J=0.01613 L/J=10.40
+n=4 cube            L=0.29407 J=0.01147 L/J=25.63
+n=4 cross-polytope  L=0.19270 J=0.01333 L/J=14.45
+n=5 cube            L=0.36098 J=0.00874 L/J=41.28
+n=5 cross-polytope  L=0.20820 J=0.01134 L/J=18.36
+n=6 cube            L=0.41941 J=0.00600 L/J=69.85
+n=6 cross-polytope  L=0.21875 J=0.00865 L/J=25.30
+
+real	0m59.035s
+user	2m50.673s
+sys	0m0.473s

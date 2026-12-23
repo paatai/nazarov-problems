@@ -1,0 +1,74 @@
+--- a/main.tex
++++ b/main.tex
+@@ -88,7 +88,7 @@
+ \begin{equation}\label{eq:law}
+ \frac{N(\varphi_j)}{\lambda_j(g)}\longrightarrow\frac a{4\pi}\Area(g)\qquad\text{as $j\to\infty$ in a set of indices of density one.}
+ \end{equation}
+-Equivalently, for a uniformly random index $j\le J$ the ratio tends in probability to this number as $J\to\infty$. If $\Area(g)=4\pi$, then by Weyl's law $\#\{j:\lambda_j(g)\le X\}\sim X$, as for the round metric, and the number is $a$. All three texts add that one can also keep the round metric and add a small potential. That version was studied in the companion paper \cite{Iv}: there is an open cone of small potentials $V$ such that most eigenfunctions of $-\Delta_{g_0}+V$ have few nodal domains. In the present paper we treat metrics. We show that \eqref{eq:law} fails for generic metrics in open sets that come arbitrarily close to the round metric.
++Equivalently, for a uniformly random index $j\le J$ the ratio tends in probability to this number as $J\to\infty$. If $\Area(g)=4\pi$, then by Weyl's law $\#\{j:\lambda_j(g)\le X\}\sim X$, as for the round metric, and the number is $a$. All three texts add that one can also keep the round metric and add a small potential. That version was studied in the companion paper \cite{Iv}: there is an open cone of potentials $V$, which contains arbitrarily small ones, such that most eigenfunctions of $-\Delta_{g_0}+V$ have few nodal domains. In the present paper we treat metrics. We show that \eqref{eq:law} fails for generic metrics in open sets that come arbitrarily close to the round metric.
+ 
+ \subsection{Results}\label{ss:results}
+ Let $\cM$ be the space of smooth metrics on $\sph$ with the $C^\infty$ topology. Let $\delta>0$. We call an eigenvalue $\lambda>0$ of $-\Delta_g$ \emph{$\delta$-poor} if $D(\varphi)\le\delta\lambda$ for every real eigenfunction $\varphi\not\equiv0$ of this eigenvalue. For $X>0$ let
+@@ -187,7 +187,7 @@
+ 
+ \emph{From quasimodes to eigenfunctions.} In general eigenfunctions need not be close to quasimodes. The idea to exclude resonances for almost every value of a parameter goes back to Hassell \cite{Ha}. Gomes and Hassell \cite{GH} used it for one-parameter families of nearly integrable systems on surfaces: for almost every parameter and almost every KAM torus some semiclassical measure of eigenfunctions has positive mass on the torus; see also Gomes \cite{Go}. The step from separated quasi-eigenvalues to single eigenfunctions by counting is due to Asch and Knauf \cite[Section~2 and Theorem~4.1]{AK}. They considered $-\frac{\hbar^2}2\Delta+V$ with a smooth periodic potential $V$ at high energies $E$, and they proved that, on average over the quasimomentum, a proportion $1-O(E^{-1/2})$ of the eigenfunctions is close to single KAM quasimodes. Theorem~\ref{t:tori} is an analogous statement for metrics close to the round one. It is an instance of the division of eigenfunctions into regular and irregular ones, which was predicted by Percival \cite{Pe} and Berry \cite{Be}. According to \cite{Be} irregular eigenfunctions should look like random waves, while regular ones, which live on tori, are locally superpositions of finitely many plane waves and do not look like random waves. In this sense a negative answer to the question could be expected for metrics whose geodesic flow is close to an integrable one.
+ 
+-\emph{Nodal domains.} Kurlberg and Wigman used their observation on \eqref{eq:two} to show that the Nazarov--Sodin constant of a spectral measure with four atoms can vanish. For separable systems $D(\varphi)/\lambda$ has a non-trivial limit distribution (Blum, Gnutzmann and Smilansky \cite{BGS}), and Aiba and Suzuki \cite{AS} observed numerically that the number of nodal domains drops when an integrable system is perturbed. For certain eigenfunctions of the flat torus the asymptotics $N(\varphi)\sim a\lambda$, suitably normalized, was proved by Bourgain \cite{Bo} and by Buckley and Wigman \cite{BW}. Functions that satisfy the random wave model in a suitable sense were studied in \cite{In} and \cite{RS}. For ellipsoids close to the round sphere Eswarathasan and Kolokolnikov \cite[Conjecture~42]{EK} conjectured the exact numbers of nodal domains for each fixed degree. According to an unrefereed manuscript \cite{He} this is true for three different axes, while in the case of two equal axes the lists for oblate and prolate ellipsoids have to be exchanged. How the number of nodal domains of one eigenfunction changes under small perturbations of the metric was studied by Maji, Mukherjee and Saha \cite{MMS}.
++\emph{Nodal domains.} Kurlberg and Wigman used their observation on \eqref{eq:two} to show that the Nazarov--Sodin constant of a spectral measure with four atoms can vanish. For separable systems $D(\varphi)/\lambda$ has a non-trivial limit distribution (Blum, Gnutzmann and Smilansky \cite{BGS}), and Aiba and Suzuki \cite{AS} observed numerically that the number of nodal domains drops when an integrable system is perturbed. For certain eigenfunctions of the flat torus the asymptotics $N(\varphi)\sim a\lambda$, suitably normalized, was proved by Bourgain \cite{Bo} and by Buckley and Wigman \cite{BW}. Functions that satisfy the random wave model in a suitable sense were studied in \cite{In} and \cite{RS}. For ellipsoids close to the round sphere Eswarathasan and Kolokolnikov \cite[Conjecture~42]{EK} conjectured the exact numbers of nodal domains for each fixed degree. According to an unrefereed manuscript \cite{He} this is true for three different axes, while in the case of two equal axes the lists for oblate and prolate ellipsoids have to be exchanged. How the number of nodal domains of one eigenfunction changes under small perturbations of the metric was studied by Maji, Mukherjee and Saha \cite{MMS}. In dimension at least three there are results for generic metrics with a symmetry: for generic $S^1$-invariant metrics on non-trivial circle bundles over certain manifolds every eigenfunction that is not $S^1$-invariant has exactly two nodal domains. This was proved by Jung and Zelditch \cite{JZ} for a class of metrics in dimension three, and in greater generality by Cianci, Judge, Lin and Sutton \cite{CJLS}; the mechanism is different.
+ 
+ As far as we know, Theorems~\ref{t:ae}, \ref{t:open}, \ref{t:four}, \ref{t:criterion}, Corollaries~\ref{c:question}, \ref{c:random} and, for metrics on surfaces, Theorem~\ref{t:tori} are new. The method of proof of Theorem~\ref{t:tori} is known, as explained above.
+ 
+@@ -388,7 +388,7 @@
+ \section{Invariant tori}\label{s:tori}
+ 
+ \subsection{Rescaling}\label{ss:rescaling}
+-We fix an integer $k\ge25$, the number of derivatives of the tori that we shall control. It is an absolute number, chosen so large that the constructions of Section~\ref{s:quasi} are possible. Let
++We fix an integer $k\ge25$, the number of derivatives of the tori that we shall control. It is an absolute number, chosen so large that the arguments of Sections~\ref{s:quasi} and~\ref{s:nodal} are possible. Let
+ \[
+ \ell=k+8,\qquad K=4\ell+2,\qquad\cW_\eps=\{g\in\cM:\|g-g_\eps\|_{C^{\ell+1}}<\eps^K\},
+ \]
+@@ -599,7 +599,7 @@
+ \]
+ In both cases the error is $\widehat F_W$ times $h$ times a pseudodifferential operator. So on $L^2_\kappa$ the local operators fit together up to $O(h)$.
+ 
+-Let $\chi_j\in C_c^\infty(W_j)$ be such that the sum of all translates of $\chi_1,\dots,\chi_l$ by $2\pi n$ is $1$ near $\R^2\times\cO'$, and let $U^0v=\sum_j\widehat F_{W_j}\Opw(\chi_j)v$ for $v\in L^2_\kappa$. Let $c_0\in C_c^\infty(W_j)$ have small support and let $c$ be the sum of all its translates by $2\pi n$. By what was said, $U^0\Opw(c)v=\widehat F_{W_j}(I+hB_j)\Opw(c_0)v+O(h^\infty)$ for $v\in L^2_\kappa$, with a pseudodifferential operator $B_j$. We express this by saying that $U^0=\widehat F_{W_j}(I+hB_j)$ near the support of $c_0$. Since $\Theta$ is injective, it follows that $(U^0)^*U^0=I+hB$ on $L^2_\kappa$, microlocally on $\T^2\times\cO'$, with a pseudodifferential operator $B$. Let $b_1\in C_c^\infty(T^*\sph)$ be equal to $1$ near $\Theta(\T^2\times\cO')$; we may choose the quantization such that $\Op(b_1)=I$ microlocally near this set. Let $U_h=\Op(b_1)U^0(I+hB)^{-1/2}$. Then (a) holds, and $U_hU_h^*=I$ microlocally on $\Theta(\T^2\times\cO')$. Near every point $U_h=\widehat F_{W_j}(I+hB_j')$ with a microlocally unitary operator $I+hB_j'$. Conjugation of $\Opw(a)$ with $I+hB_j'$ adds $h(I+hB_j')^{-1}[\Opw(a),B_j']=O(h^2)$. So (b) and (c) follow from Step~1.
++Let $\chi_j\in C_c^\infty(W_j)$ be such that the sum of all translates of $\chi_1,\dots,\chi_l$ by $2\pi n$ is $1$ near $\R^2\times\cO'$, and let $U^0v=\sum_j\widehat F_{W_j}\Opw(\chi_j)v$ for $v\in L^2_\kappa$. Let $c_0\in C_c^\infty(W_j)$ have small support near $\R^2\times\cO'$, and let $c$ be the sum of all its translates by $2\pi n$. By what was said, $U^0\Opw(c)v=\widehat F_{W_j}(I+hB_j)\Opw(c_0)v+O(h^\infty)$ for $v\in L^2_\kappa$, with a pseudodifferential operator $B_j$. We express this by saying that $U^0=\widehat F_{W_j}(I+hB_j)$ near the support of $c_0$. Since $\Theta$ is injective, it follows that $(U^0)^*U^0=I+hB$ on $L^2_\kappa$, microlocally on $\T^2\times\cO'$, with a pseudodifferential operator $B$. Let $b_1\in C_c^\infty(T^*\sph)$ be equal to $1$ near $\Theta(\T^2\times\cO')$; we may choose the quantization such that $\Op(b_1)=I$ microlocally near this set. Let $U_h=\Op(b_1)U^0(I+hB)^{-1/2}$. Then (a) holds, and $U_hU_h^*=I$ microlocally on $\Theta(\T^2\times\cO')$. Near every point $U_h=\widehat F_{W_j}(I+hB_j')$ with a microlocally unitary operator $I+hB_j'$. Conjugation of $\Opw(a)$ with $I+hB_j'$ adds $h(I+hB_j')^{-1}[\Opw(a),B_j']=O(h^2)$. So (b) and (c) follow from Step~1.
+ \end{proof}
+ 
+ We apply the proposition to $\Theta_{\eps,i}$ and
+@@ -701,7 +701,7 @@
+ \[
+ \cA_{i,Q}=\bigl\{s\,\alpha(T_{i,r}(g_{t_Q})):\ r\in\cR_{i,\eps},\ 1+C_2h\le s\le1+\varsigma-C_2h\bigr\}\subset\R^2
+ \]
+-with a large constant $C_2$. Let $\cZ_Q$ be the set of all pairs $\bz=(i,z)$ such that $z\in\Z^2+\kappa_i(h)$ and the unit square $z+[0,1)^2$ meets $h^{-1}\cA_{i,Q}$. For each $\bz\in\cZ_Q$ we choose $r_\bz\in\cR_{i,\eps}$ and $s_\bz$ with
++with a large constant $C_2$. Let $\cZ_Q$ be the set of all pairs $\bz=(i,z)$ such that $z\in\Z^2+\kappa_i(h)$ and the unit square $z+[0,1)^2$ meets $h^{-1}\cA_{i,Q}$. For each $\bz\in\cZ_Q$ we choose $r_\bz\in\cR_{i,\eps}$ and $s_\bz\in[1+C_2h,1+\varsigma-C_2h]$ with
+ \[
+ \frac{s_\bz}h\,\alpha_\bz\in z+[0,1)^2,\qquad\alpha_\bz=\alpha(T_\bz),\quad T_\bz=T_{i,r_\bz}(g_{t_Q}).
+ \]
+@@ -926,7 +926,7 @@
+ For every $j\ge2$ the function $\mathsf D_j$ is upper semicontinuous on $\cM$, that is, $\limsup_l\mathsf D_j(g_l)\le\mathsf D_j(g)$ if $g_l\to g$.
+ \end{lemma}
+ 
+-For a more precise analysis of the behaviour of nodal domains under perturbations see \cite{MMS}.
++For smooth one-parameter families of metrics this is contained in \cite[Theorem~4.1]{MMS}, where the behaviour of nodal domains under perturbations is analysed in more detail. We give a short proof.
+ 
+ \begin{proof}
+ The eigenvalues are continuous functions of the metric. Let $\varphi_l$ be real eigenfunctions of $-\Delta_{g_l}$ with the eigenvalue $\lambda_j(g_l)$, norm one in $L^2$ and $D(\varphi_l)=\mathsf D_j(g_l)$. By elliptic estimates we may pass to a subsequence such that $\varphi_l\to\varphi$ in $C^1$, where $\varphi$ is a real eigenfunction for $\lambda_j(g)$, and such that $D(\varphi_l)=N$ does not depend on $l$; the numbers $D(\varphi_l)$ are bounded since the areas of the nodal domains are bounded below by a number $c>0$ (Lemma~\ref{l:area}, whose proof works with other constants for all metrics in a compact set). Let $\Omega_l^1,\dots,\Omega_l^N$ be the nodal domains of $\varphi_l$. The functions $\varphi_l\one_{\Omega_l^m}$ are bounded in $H^1$. After passing to a subsequence they converge, for every $m\le N$, weakly in $H^1$ and almost everywhere to functions $v_m$. At almost every point $v_m\in\{0,\varphi\}$, and $v_mv_{m'}=0$ for $m\ne m'$. On every nodal domain $\Omega$ of $\varphi$ the function $v_m/\varphi$ is locally in $H^1$ and has the values $0$ and $1$ only. So it is constant on $\Omega$. Since $\varphi_l\to\varphi$ uniformly, $\sigma(\Omega_l^m)\ge c$ and $\{\varphi=0\}$ has measure zero, the integrals $\int_{\Omega_l^m}\varphi_l^2d\sigma$ are bounded from below, and so $v_m\not\equiv0$. Hence for every $m$ there is a nodal domain of $\varphi$ on which $v_m=\varphi$, and these nodal domains are different for different $m$. So $N\le D(\varphi)\le\mathsf D_j(g)$.
+@@ -1051,6 +1051,8 @@
+ 
+ \bibitem{Ch} S. Y. Cheng, \emph{Eigenfunctions and nodal sets}, Comment. Math. Helv. \textbf{51} (1976), no.~1, 43--55.
+ 
++\bibitem{CJLS} D. Cianci, C. Judge, S. Lin and C. Sutton, \emph{Spectral multiplicity and nodal domains of torus-invariant metrics}, Int. Math. Res. Not. IMRN \textbf{2024}, no.~3, 2192--2218.
++
+ \bibitem{CdV} Y. Colin de Verdi\`ere, \emph{Quasi-modes sur les vari\'et\'es riemanniennes}, Invent. Math. \textbf{43} (1977), no.~1, 15--52.
+ 
+ \bibitem{Iv} Curated by Paata Ivanisvili, \emph{Small potentials on the sphere and eigenfunctions with few nodal domains}, companion preprint, 2026.
+@@ -1075,6 +1077,8 @@
+ 
+ \bibitem{In} M. Ingremeau, \emph{Local weak limits of Laplace eigenfunctions}, Tunis. J. Math. \textbf{3} (2021), no.~3, 481--515.
+ 
++\bibitem{JZ} J. Jung and S. Zelditch, \emph{Boundedness of the number of nodal domains for eigenfunctions of generic Kaluza--Klein $3$-folds}, Ann. Inst. Fourier (Grenoble) \textbf{70} (2020), no.~3, 971--1027.
++
+ \bibitem{KW} P. Kurlberg and I. Wigman, \emph{Variation of the Nazarov--Sodin constant for random plane waves and arithmetic random waves}, Adv. Math. \textbf{330} (2018), 516--552.
+ 
+ \bibitem{La} V. F. Lazutkin, \emph{KAM theory and semiclassical approximations to eigenfunctions}, with an addendum by A. I. Shnirelman, Ergebnisse der Mathematik und ihrer Grenzgebiete (3), vol.~24, Springer, Berlin, 1993.

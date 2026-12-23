@@ -1,0 +1,65 @@
+Curated by Paata Ivanisvili.
+
+== output of checks.py ==
+[1.1] inf q(r) on (0,5000] = 1.0001 at r = 0.010; limit value pi^2/4 = 2.4674
+[Lemma 1] one term             sup_t P(|S|<=t)/sqrt(t) ~ 1.000
+[Lemma 1] two equal terms      sup_t P(|S|<=t)/sqrt(t) ~ 0.841
+[Lemma 1] three equal terms    sup_t P(|S|<=t)/sqrt(t) ~ 0.760
+[Lemma 1] (1, .5, .25, ...)    sup_t P(|S|<=t)/sqrt(t) ~ 0.791
+[Lemma 1] 30 equal terms       sup_t P(|S|<=t)/sqrt(t) ~ 0.731
+[Lemma 4] s=0.5 (n,m)=(5,31): max ratio glued/model over trials = 1.0016
+[Lemma 4] s=0.5 (n,m)=(41,1801): max ratio glued/model over trials = 1.0002
+[Lemma 4] s=0.5 (n,m)=(201,90001): max ratio glued/model over trials = 1.0002
+[Lemma 4] s=1.0 (n,m)=(5,31): max ratio glued/model over trials = 1.0053
+[Lemma 4] s=1.0 (n,m)=(41,1801): max ratio glued/model over trials = 1.0005
+[Lemma 4] s=1.0 (n,m)=(201,90001): max ratio glued/model over trials = 1.0004
+[Lemma 4] s=2.0 (n,m)=(5,31): max ratio glued/model over trials = 1.0760
+[Lemma 4] s=2.0 (n,m)=(41,1801): max ratio glued/model over trials = 1.0012
+[Lemma 4] s=2.0 (n,m)=(201,90001): max ratio glued/model over trials = 1.0005
+[Lemma 4] s=4.0 (n,m)=(5,31): max ratio glued/model over trials = 2.3341
+[Lemma 4] s=4.0 (n,m)=(41,1801): max ratio glued/model over trials = 1.0160
+[Lemma 4] s=4.0 (n,m)=(201,90001): max ratio glued/model over trials = 1.0049
+[Lemma 2] s=0.5: one block 1.5107; J=2,4,16,64 equal blocks: 1.1123, 0.9628, 0.9272, 0.9258
+[Lemma 2] s=1.0: one block 3.1804; J=2,4,16,64 equal blocks: 1.5097, 1.0012, 0.8984, 0.8942
+[Lemma 2] s=2.0: one block 28.2421; J=2,4,16,64 equal blocks: 5.3124, 1.4686, 0.9839, 0.9747
+[Lemma 2] s=4.0: one block 7568.6682; J=2,4,16,64 equal blocks: 350.1211, 13.6947, 2.3324, 2.2939
+[C4b] rho = 7.84743 (< 8)
+[C4b] s=0.1: min over family of int L^s / b^s = 0.9117 (needed >= 1/8) at d=[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+[C4b] s=0.5: min over family of int L^s / b^s = 0.8091 (needed >= 1/8) at d=[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+[C4b] s=1.0: min over family of int L^s / b^s = 1.0091 (needed >= 1/8) at d=[28, 34, 3, 36, 16, 22, 20, 40, 21, 35, 9, 49]
+[C4b] s=2.0: min over family of int L^s / b^s = 1.2519 (needed >= 1/8) at d=[1, 2, 4, 8, 16, 32, 64, 128]
+[C4a] M=10 nu=9 s=0.5: int L^s = 1.961 >= 0.233: True
+[C4a] M=10 nu=9 s=1.0: int L^s = 5.676 >= 0.698: True
+[C4a] M=10 nu=9 s=2.0: int L^s = 88.085 >= 6.281: True
+[C4a] M=40 nu=9 s=0.5: int L^s = 1.192 >= 0.058: True
+[C4a] M=40 nu=9 s=1.0: int L^s = 2.059 >= 0.174: True
+[C4a] M=40 nu=9 s=2.0: int L^s = 21.300 >= 1.570: True
+[C4a] M=40 nu=20 s=0.5: int L^s = 1.883 >= 0.193: True
+[C4a] M=40 nu=20 s=1.0: int L^s = 6.372 >= 0.862: True
+[C4a] M=40 nu=20 s=2.0: int L^s = 148.806 >= 17.231: True
+[C6] r=1: additive quadruples 6 = 6^r = 6; with one entry fixed {3} = 3^r = 3; two fixed max 2 <= 2
+[C6]   k=1: parametrized cubes (zero d_i allowed) 4 = (2k+2)^r = 4
+[C6]   k=2: parametrized cubes (zero d_i allowed) 6 = (2k+2)^r = 6
+[C6]   k=3: parametrized cubes (zero d_i allowed) 8 = (2k+2)^r = 8
+[C6] r=2: additive quadruples 36 = 6^r = 36; with one entry fixed {9} = 3^r = 9; two fixed max 4 <= 4
+[C6]   k=1: parametrized cubes (zero d_i allowed) 16 = (2k+2)^r = 16
+[C6]   k=2: parametrized cubes (zero d_i allowed) 36 = (2k+2)^r = 36
+[C6]   k=3: parametrized cubes (zero d_i allowed) 64 = (2k+2)^r = 64
+[C6] r=3: additive quadruples 216 = 6^r = 216; with one entry fixed {27} = 3^r = 27; two fixed max 8 <= 8
+[C6]   k=1: parametrized cubes (zero d_i allowed) 64 = (2k+2)^r = 64
+[C6]   k=2: parametrized cubes (zero d_i allowed) 216 = (2k+2)^r = 216
+[C6]   k=3: parametrized cubes (zero d_i allowed) 512 = (2k+2)^r = 512
+[C6] log_4(8/3) = 0.70752
+[C6] alpha=0.75 r=8: |F| ~ 63, energy/|F|^2 in [2.94,3.79], bound (1/16)(3*4^a/8)^r = 0.100
+[C6] alpha=0.75 r=12: |F| ~ 511, energy/|F|^2 in [3.70,4.48], bound (1/16)(3*4^a/8)^r = 0.127
+[C6] alpha=0.75 r=14: |F| ~ 1476, energy/|F|^2 in [4.29,4.40], bound (1/16)(3*4^a/8)^r = 0.143
+[C6] alpha=0.85 r=8: |F| ~ 113, energy/|F|^2 in [5.43,8.36], bound (1/16)(3*4^a/8)^r = 0.303
+[C6] alpha=0.85 r=12: |F| ~ 1179, energy/|F|^2 in [11.20,13.51], bound (1/16)(3*4^a/8)^r = 0.669
+[C6] alpha=0.95 r=8: |F| ~ 197, energy/|F|^2 in [14.64,17.50], bound (1/16)(3*4^a/8)^r = 0.920
+[C6] alpha=0.95 r=12: |F| ~ 2716, energy/|F|^2 in [55.40,60.13], bound (1/16)(3*4^a/8)^r = 3.530
+
+== output of gluing_test.py ==
+s=0.5: K(F) >= 1.096;  J=2 sparse: 1.095;  J=3 sparse: 1.104;  J=2 crowded: 1.501;  J=3 crowded: 1.810
+s=1.0: K(F) >= 1.438;  J=2 sparse: 1.438;  J=3 sparse: 1.463;  J=2 crowded: 3.092;  J=3 crowded: 4.582
+s=2.0: K(F) >= 4.452;  J=2 sparse: 4.492;  J=3 sparse: 4.726;  J=2 crowded: 23.912;  J=3 crowded: 47.713
+s=3.0: K(F) >= 24.388;  J=2 sparse: 25.428;  J=3 sparse: 30.501;  J=2 crowded: 264.680;  J=3 crowded: 629.869

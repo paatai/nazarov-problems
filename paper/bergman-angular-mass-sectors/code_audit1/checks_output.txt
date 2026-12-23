@@ -1,0 +1,23 @@
+== 1. Lemma 3.1 (affine averaging), h = |F|^p with F(w) = f(e^{iw})
+   p=1.0 beta=0.0 w=(0.7+2.3j): 4.0370544951  4.0370544951
+   p=0.6 beta=-0.5 w=(-1.9+0.35j): 19.5600437890  19.5600437890
+   p=2.2 beta=1.3 w=(5+0.9j): 7.9482219880  7.9482219880
+== 2. Lemma 2.1: r-uniformity of the exponent -(1+beta)+sigma for one-point measures
+   p=1.0 beta=0.0 eps=0.3 q=1.809 sigma=0.191: 1.1627 1.8743 2.0351 2.0352 2.0352
+   p=1.0 beta=0.0 eps=1.5 q=1.045 sigma=0.955: 1.2572 2.5284 6.4478 13.1092 15.0188
+   p=0.5 beta=-0.5 eps=1.0 q=0.682 sigma=0.317: 0.9874 0.9512 0.2696 0.0006 0.0000
+   p=2.0 beta=1.5 eps=0.9 q=2.854 sigma=0.646: 1.2736 2.2643 2.4117 2.4117 2.4117
+== 3. implication (5.1) and identity (5.2), random points
+   points of the sector: 16317, violations of (5.1): 0
+== 4. Section 5: ratio sector/total for f_r; at the threshold q = 2+beta the product ratio*log(1/(1-r^2)) should settle
+   p=1.5 beta=0.0 eps=1.047 q-(2+beta)=+0.000 ratio: 7.44e-02 3.67e-02 2.41e-02 1.80e-02 | *log: 0.343 0.338 0.333 0.331
+   p=1.0 beta=-0.5 eps=0.785 q-(2+beta)=+0.000 ratio: 1.11e-01 6.23e-02 4.31e-02 3.30e-02 | *log: 0.511 0.574 0.596 0.608
+   p=0.7 beta=-0.8 eps=0.449 q-(2+beta)=+0.000 ratio: 9.64e-02 5.90e-02 4.21e-02 3.30e-02 | *log: 0.444 0.544 0.582 0.608
+   p=2.0 beta=0.0 eps=0.785 q-(2+beta)=+1.000 ratio: 1.61e-03 1.60e-05 1.60e-07 1.60e-09 | *log: 0.007 0.000 0.000 0.000
+   p=1.0 beta=0.0 eps=0.500 q-(2+beta)=-0.318 ratio: 8.05e-02 6.58e-02 6.30e-02 6.24e-02 | *log: 0.371 0.606 0.871 1.150
+== 5. f = 1-(1-z)^(-alpha), p=1, beta=0: ratio/eps^2 as eps -> 0 (upper bound delta(eps) <= C eps^2)
+   eps=0.80  total 6.3139 (pi^2/(2 eps) = 6.1685)  sector 0.95869 = 1.1984 eps   ratio/eps^2 = 0.2372
+   eps=0.40  total 12.6387 (pi^2/(2 eps) = 12.3370)  sector 0.51521 = 1.2880 eps   ratio/eps^2 = 0.2548
+   eps=0.20  total 25.0218 (pi^2/(2 eps) = 24.6740)  sector 0.27004 = 1.3502 eps   ratio/eps^2 = 0.2698
+   eps=0.10  total 49.7082 (pi^2/(2 eps) = 49.3480)  sector 0.14001 = 1.4001 eps   ratio/eps^2 = 0.2817
+   eps=0.05  total 99.0592 (pi^2/(2 eps) = 98.6960)  sector 0.07076 = 1.4151 eps   ratio/eps^2 = 0.2857

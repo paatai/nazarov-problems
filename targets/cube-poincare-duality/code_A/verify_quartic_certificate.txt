@@ -1,0 +1,18 @@
+Curated by Paata Ivanisvili
+Output of verify_quartic_certificate.py
+G[0   ] positive definite, pivots ['11/12', '469/528']
+G[1e  ] positive definite, pivots ['1', '10103/576', '24281/242472']
+G[1o  ] positive definite, pivots ['3/4', '12479/6912', '18865/898488', '693923/7244160']
+G[2oo ] positive definite, pivots ['5/3', '613/46080', '478/1839']
+G[2oe ] positive definite, pivots ['4', '5/3']
+G[2ee ] positive definite, pivots ['109/6', '55/109']
+G[3ooo] positive definite, pivots ['221/72', '37177/15912', '1645/8136']
+G[3ooe] positive definite, pivots ['5/8', '11/2']
+G[3oee] positive definite, pivots ['19/3']
+G[3eee] positive definite, pivots ['1']
+(CERT) verified; numbers of count vectors with 0, 1, 2 empty sets: (1419, 260, 36)
+n=1: identity D+4F = sum of squares verified exactly for random integer-valued g
+n=2: identity D+4F = sum of squares verified exactly for random integer-valued g
+n=3: identity D+4F = sum of squares verified exactly for random integer-valued g
+n=4: identity D+4F = sum of squares verified exactly for random integer-valued g
+ALL CHECKS PASSED

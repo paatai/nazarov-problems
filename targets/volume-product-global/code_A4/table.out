@@ -1,0 +1,12 @@
+n = 3: R = 1.0036, t = 0.1154, degrees checked up to 46: True;  eps = 0.0013: True;  eps >= 1/(90 n^2): True
+n = 4: R = 1.0185, t = 0.0317, degrees checked up to 30: True;  eps = 0.0062: True;  eps >= 1/(90 n^2): True
+n = 5: R = 1.0335, t = 0.0041, degrees checked up to 50: True;  eps = 0.0099: True;  eps >= 1/(90 n^2): True
+n = 6: R = 1.044, t = 0, degrees checked up to 6: True;  eps = 0.0116: True;  eps >= 1/(90 n^2): True
+7 <= n <= 300: R^(n-1) = 1+n^2/140 and eps = 3/(5n^2): True
+   n =   7: R = 1.0513
+   n =  10: R = 1.0617
+   n =  20: R = 1.0736
+   n =  50: R = 1.0618
+   n = 100: R = 1.0442
+n = 4: eta = 0.58017, (E1): 0.4612, (E2): k=6: 0.9758, k=10: 0.9960, k=14: 0.9954, k=18: 0.9225, k=22: 0.7615, k=26: 0.5059, k=30: 0.1527
+left side of (4.1): n = 7: 0.9949, n = 8: 0.9532, n = 300: 0.6737; decreasing in n

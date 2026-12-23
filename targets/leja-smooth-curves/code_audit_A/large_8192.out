@@ -1,0 +1,23 @@
+ellipse w+0.6/w        rule=0 tau=1 start=0  lambda/(l log en) at n = 64: 0.572, 128: 0.607, 256: 0.595, 512: 0.586, 1024: 0.588, 2048: 0.583, 4096: 0.596, 8192: 0.587;  min_k log(|w_n'(x_k)|/c^(n-1))/log n = 0.584
+Traceback (most recent call last):
+  File "/agent/repos/nazarov-problems/targets/leja-smooth-curves/code_audit_A/large_n.py", line 8, in <module>
+    c, t, z, lm = run(S, n, G, rule, tau, start, "large_%d_%d" % (S, rule))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/agent/repos/nazarov-problems/targets/leja-smooth-curves/code_audit_A/analyse.py", line 106, in run
+    subprocess.check_call(["nice", "-n", "10", EXE, str(S), str(n), str(G), str(rule), str(tau), str(start), pre])
+  File "/usr/lib/python3.12/subprocess.py", line 408, in check_call
+    retcode = call(*popenargs, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 391, in call
+    return p.wait(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1264, in wait
+    return self._wait(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 2053, in _wait
+    (pid, sts) = self._try_wait(0)
+                 ^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 2011, in _try_wait
+    (pid, sts) = os.waitpid(self.pid, wait_flags)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

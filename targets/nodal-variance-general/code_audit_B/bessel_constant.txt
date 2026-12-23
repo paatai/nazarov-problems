@@ -1,0 +1,5 @@
+R=10  points 121  largest eigenvalue: disc density 12.56 | circle 12.92 (/R 1.292) | circle, density 1+cos2t 23.11 (/R 2.311)
+R=15  points 256  largest eigenvalue: disc density 12.57 | circle 19.48 (/R 1.299) | circle, density 1+cos2t 31.40 (/R 2.093)
+R=20  points 441  largest eigenvalue: disc density 12.57 | circle 25.60 (/R 1.280) | circle, density 1+cos2t 43.57 (/R 2.178)
+R=30  points 961  largest eigenvalue: disc density 12.57 | circle 38.20 (/R 1.273) | circle, density 1+cos2t 62.88 (/R 2.096)
+R=40  points 1681  largest eigenvalue: disc density 12.57 | circle 51.33 (/R 1.283) | circle, density 1+cos2t 81.81 (/R 2.045)

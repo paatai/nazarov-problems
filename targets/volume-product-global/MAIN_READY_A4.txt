@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+MAIN_READY A4, 12:51 PT, Tuesday 22 December 2026
+Theorem 6: Problem 5 (N112), explicit neighbourhood of the ellipsoids in every dimension n >= 3 (constructor_A4.md).
+Frozen files (md5):
+d9c3188ce37e09c6d514f30b4a0a1c32  constructor_A4.md
+5f516ae53970057c9d21e952948206f8  blind_statements_A4.md
+7db60514ed44bd2298808c7c7d84bb2d  blind_hints_A4.md
+459d9b70e5ef7c4752251e783bbbf582  code_A4/table.py
+c895a7b58f56cebbcff1f0e25e11a719  code_A4/table.out
+0aab6ae4ca1d7417916af801e6e0a6a8  code_A4/sanity.py
+a148fe050ff353587d71bc526b24fe63  code_A4/sanity.out

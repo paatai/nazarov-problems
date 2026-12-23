@@ -1,0 +1,10 @@
+1. 2mu_r at r=2: 0.7390362271456873 nonincreasing in r: True
+   r=0.3: smallest edge weight 1.1e-10, smallest residual 3.0e-07, covered mass 0.999964 (formula 0.999964)
+   r=1.0: smallest edge weight 9.9e-12, smallest residual 3.4e-05, covered mass 0.945013 (formula 0.945013)
+   r=2.0: smallest edge weight 2.5e-12, smallest residual 7.2e-05, covered mass 0.739036 (formula 0.739036)
+2. mass of [-2,2] at |omega|=2.003: 0.42112207553803765 ; 1.001/0.418 = 2.394736842105263 ; 2*1.001/0.733 = 2.7312414733969983 ; tail outside [-400,400]: 0.0015915860238967516
+   2*2.75+2.44 = 7.9399999999999995 < 7.98-0.005-0.01 ; log2(7.98)+0.001 = 2.997388746447621
+3. (3.23): delta0=0.001997, violations 0, largest ratio 0.999991
+4. Lemma 4.1 in the extremal case a=gamma*min(|theta|,N theta^2): smallest Re((1+z)/(1-z))/gamma = 0.8667764489018662
+5. schedule with alpha=0.001, J*=3000: S_j<=min(1,eta S_{j-1}), t_{J*}<=1, S_h<=1/n in 42 cases; largest C in log(1/S_j)<=C 2^j A_0: 0.9999979050343203
+6. terms of (4.22) divided by (log n)Y^2/p, n up to exp(1e15), all q: (1+R)E_h 32.47 (<= (2+1/log 2)(1+1/(e*kappa)) = 488.5), (1+R)4^hA_0 2.939, k log(n/p) 1.061

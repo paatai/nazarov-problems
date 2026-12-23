@@ -1,0 +1,117 @@
+--- a/main.tex
++++ b/main.tex
+@@ -39,7 +39,7 @@
+ \keywords{martingale transform, Haar multiplier, weak-type inequality, $A_1$ weight, Bellman function, differential subordination, separately concave function, maximum principle}
+ 
+ \begin{abstract}
+-For $Q\ge1$ we consider the best constant in the weighted weak-type $(1,1)$ inequality for dyadic martingale transforms, taken over all dyadic $A_1$ weights with characteristic at most $Q$. We show that this constant is the same for transforms by signs $\varepsilon_J=\pm1$ and for transforms by arbitrary multipliers $|\varepsilon_J|\le1$. This answers a question of Nazarov, Reznikov, Vasyunin and Volberg. The result holds for the inequality that they consider, with the level sets $\{T_\varepsilon\varphi>\lambda\}$, and also for the quasi-norm of $L^{1,\infty}(w)$, that is, for the level sets $\{|T_\varepsilon\varphi|>\lambda\}$. In both cases the Bellman functions of the two classes coincide. We prove more: a step function together with a step weight and multipliers in $[-1,1]$ can be replaced, with an arbitrarily small loss, by a step function with signs and with a rearranged weight that has the same distributions on dyadic intervals as the given one. An example shows that in general the weight has to be rearranged. No formula for the Bellman functions is used. For one-sided level sets the proof is based on homogeneity. For two-sided level sets we show that the value functions for signs satisfy a maximum principle with respect to affine functions, and that this excludes any gain from multipliers in $(-1,1)$.
++For $Q\ge1$ we consider the best constant in the weighted weak-type $(1,1)$ inequality for dyadic martingale transforms, taken over all dyadic $A_1$ weights with characteristic at most $Q$. We show that this constant is the same for transforms by signs $\varepsilon_J=\pm1$ and for transforms by arbitrary multipliers $|\varepsilon_J|\le1$. This answers a question of Nazarov, Reznikov, Vasyunin and Volberg. The result holds for the inequality that they consider, with the level sets $\{T_\varepsilon\varphi>\lambda\}$, and also for the quasi-norm of $L^{1,\infty}(w)$, that is, for the level sets $\{|T_\varepsilon\varphi|>\lambda\}$. In both cases the Bellman functions of the two classes coincide. We prove more: a step function together with a step weight and multipliers in $[-1,1]$ can be replaced, with an arbitrarily small loss, by a step function with signs and with a rearranged weight that has the same distributions on dyadic intervals as the given one. For two-sided level sets an example shows that in general the weight has to be rearranged. No formula for the Bellman functions is used. For one-sided level sets the proof is based on homogeneity. For two-sided level sets the value functions for signs satisfy, away from two points, a maximum principle with respect to affine functions; this excludes any gain from multipliers in $(-1,1)$.
+ \end{abstract}
+ 
+ \maketitle
+@@ -112,18 +112,18 @@
+ \begin{equation}\label{eq:data}
+ \av\varphi_I=x_1,\qquad\av\psi_I=x_2,\qquad\av{|\varphi|w}_I=x_3,\qquad\av w_I=x_4,\qquad\essinf_Iw=x_5 .
+ \end{equation}
+-This does not depend on $I$. For $G_0=[0,\infty)$ and $\cE=[-1,1]$ it is the Bellman function \cite[(3.1)]{NRVV18}.
++This does not depend on $I$. For $G_0=[0,\infty)$ and $\cE=[-1,1]$ it is the Bellman function \cite[(3.1)]{NRVV18}. (Its domain in \cite[(3.2)]{NRVV18} also contains the points with $x_3=|x_1|x_5$. At these points $\varphi$ does not change its sign and vanishes almost everywhere on $\{w>x_5\}$; we do not consider them.)
+ 
+ \begin{theorem}\label{thm:bellman}
+ We have $\bB_{[-1,1]}(x)=\bB_{\{-1,1\}}(x)$ for all $x$ with \eqref{eq:domain}, for $G_0=[0,\infty)$ and for $G_0=\R\setminus(-1,1)$.
+ \end{theorem}
+ 
+ \subsection{What was known}
+-\emph{Comparison of the two classes.} Every $\eps\in[-1,1]$ is a sum $\sum_{k\ge1}2^{-k}\eps_k$ with $\eps_k\in\{-1,1\}$. So every transform with multipliers in $[-1,1]$ is an average of transforms by signs, and in an estimate with a norm on the left side both classes have the same constant. But $L^{1,\infty}(w)$ carries only a quasi-norm. A lemma of Stein and Weiss \cite{SW} on sums in $L^{1,\infty}$ gives $C^*_{[-1,1]}(Q)\le4(1+\log2)\,C^*_\pm(Q)$; see \cite[Section~2.6]{NRVV18}, where this is written for the Lebesgue measure. The lemma holds for every measure, and it can also be applied to the positive parts of the functions $T^I_{\eps_k}\varphi$. This gives $C_{[-1,1]}(Q)\le4(1+\log2)\,C_\pm(Q)$. Here $4(1+\log2)<6.8$.
++\emph{Comparison of the two classes.} Every $\eps\in[-1,1]$ is a sum $\sum_{k\ge1}2^{-k}\eps_k$ with $\eps_k\in\{-1,1\}$. So every transform with multipliers in $[-1,1]$ is an average of transforms by signs, and in an estimate with a norm on the left side both classes have the same constant; this is the argument of Burkholder \cite[Lemma~2.1]{Bu84} for the norm of $L^p$. But $L^{1,\infty}(w)$ carries only a quasi-norm. A lemma of Stein and Weiss \cite[Lemma~2.3]{SW} on sums in $L^{1,\infty}$ gives $C^*_{[-1,1]}(Q)\le4(1+\log2)\,C^*_\pm(Q)$; see \cite[Section~2.6]{NRVV18}, where this is written for the Lebesgue measure. The lemma holds for every measure, and it can also be applied to the positive parts of the functions $T^I_{\eps_k}\varphi$. This gives $C_{[-1,1]}(Q)\le4(1+\log2)\,C_\pm(Q)$. Here $4(1+\log2)<6.8$.
+ 
+-\emph{No weight.} For $Q=1$ the weight is constant, and equality is known. All four constants are equal to $2$: the upper bound is contained in a theorem of Burkholder \cite[Theorem~1.3]{Bu84} on transforms by predictable sequences with values in $[-1,1]$, and the constant $2$ is best possible for signs, also for dyadic martingales and for one-sided level sets (\cite[Section~10]{Bu84}, \cite[Section~2]{NRVV18}). The Bellman functions of the two classes for one-sided level sets coincide by \cite[Section~2 and Corollary~2.7]{NRVV18}; see also Reznikov and Volberg \cite{RV}. These proofs use the explicit formula for the Bellman function, and the authors of \cite{NRVV18} stress that ``the fact of this coincidence is absolutely not evident''. For two-sided level sets and signs the exact function was found by \Osek{} \cite{Os14}. For $Q>1$ no formula is known to us.
++\emph{No weight.} For $Q=1$ the weight is constant, and equality is known. All four constants are equal to $2$: the upper bound is contained in a theorem of Burkholder \cite[Theorem~1.3]{Bu84} on transforms by predictable sequences with values in $[-1,1]$, and the constant $2$ is best possible for signs, also for dyadic martingales and for one-sided level sets (\cite[Section~10]{Bu84}, \cite[Section~2]{NRVV18}). For signs and one-sided level sets the formula for the Bellman function was found by Nazarov, Reznikov, Vasyunin and Volberg (see \cite{RVV} and \cite[Remark~2.5]{NRVV18}) and independently by \Osek{} \cite[Section~3]{Os14}. In this case the Bellman functions of the two classes coincide by \cite[Section~2 and Corollary~2.7]{NRVV18}; see also Reznikov and Volberg \cite{RV}. These proofs use the explicit formula, and the authors of \cite{NRVV18} stress that ``the fact of this coincidence is absolutely not evident''. For two-sided level sets and signs the exact function was found by \Osek{} \cite[Section~4]{Os14}. For $Q>1$ no formula is known to us.
+ 
+-\emph{Size of the constants.} Lerner, Ombrosi and P\'erez \cite{LOP} proved an upper bound of the order $Q\log Q$ (see \cite[Theorem~1.2]{NRVV18}). \Osek{} \cite[Theorem~5.3]{Os17} proved such a bound for all multipliers in $[-1,1]$ with explicit Bellman functions. Lower bounds of the form $cQ(\log Q)^s$ were obtained with $s<1/5$ for signs and with $s=2/7$ for multipliers in $[-1,1]$ in \cite[Theorem~3.8 and Section~3.4]{NRVV15}, with $s=1/3$ for multipliers in $[-1,1]$ in \cite[Theorem~1.1]{NRVV18}, with $s=1$ for the multipliers $-1$ and $0$ in the unrefereed preprint \cite[Theorem~3.2]{IV}, and with $s=1$ for signs by \Osek{} \cite[Theorem~1.1]{Os21}. By Theorem~\ref{thm:const} every lower bound that is proved for multipliers in $[-1,1]$ holds for signs with the same constant.
++\emph{Size of the constants.} Lerner, Ombrosi and P\'erez \cite{LOP} proved an upper bound of the order $Q\log Q$ for Calder\'on--Zygmund operators; for martingale transforms see \cite[Theorem~1.2]{NRVV18}. \Osek{} \cite[Theorem~5.3]{Os17} gave another proof for all multipliers in $[-1,1]$; it combines explicit Bellman functions for weighted $L^p$ estimates with extrapolation. Lower bounds of the form $cQ(\log Q)^s$ were obtained with $s<1/5$ for signs and with $s=2/7$ for multipliers in $[-1,1]$ in \cite[Theorem~3.8 and Section~3.4]{NRVV15}, with $s=1/3$ for multipliers in $[-1,1]$ in \cite[Theorem~1.1]{NRVV18}, with $s=1$ for the multipliers $-1$ and $0$ in the unrefereed preprint \cite[Theorem~3.2]{IV}, which follows the proof of Lerner, Nazarov and Ombrosi \cite{LNO} for the Hilbert transform, and with $s=1$ for signs by \Osek{} \cite[Theorem~1.1]{Os21}. By Theorem~\ref{thm:const} every lower bound that is proved for multipliers in $[-1,1]$ holds for signs with the same constant.
+ 
+ As far as we know, Theorems~\ref{thm:main}, \ref{thm:const} and~\ref{thm:bellman} are new for weights that are not constant. For constant weights and one-sided level sets Theorem~\ref{thm:bellman} is the known coincidence mentioned above; our proof does not use the formula for the Bellman function.
+ 
+@@ -132,7 +132,7 @@
+ \[
+ p=\tfrac12(1-y-x),\qquad q=\tfrac12(1-y+x).
+ \]
+-A step with $\eps=\pm1$ changes only one of them; in this form these are the zigzag martingales of Burkholder \cite[Section~3]{Bu84}. A step with $|\eps|\le1$ is a step for which the increments of $p$ and $q$ do not have the same sign. We fix the finite tree of the averages of $w$, and we allow strategies with signs to make additional steps during which the average of the weight does not change. This leads to the rearranged weight $\tilde w$. Then we compare the smallest values of $\int|\varphi|w$ that are needed to bring a prescribed part of the weight into the level set.
++A step with $\eps=\pm1$ changes only one of them; in this form these are the zigzag martingales of Burkholder \cite[Section~3]{Bu84}. A step with $|\eps|\le1$ is a step for which the increments of $p$ and $q$ do not have the same sign; see also \cite[Section~2.2]{NRVV18}. We fix the finite tree of the averages of $w$, and we allow strategies with signs to make additional steps during which the average of the weight does not change. This leads to the rearranged weight $\tilde w$. Then we compare the smallest values of $\int|\varphi|w$ that are needed to bring a prescribed part of the weight into the level set.
+ 
+ For $G=[1,\infty)$ the smallest cost is a homogeneous function of $(p,q)$ that is convex in $p$ and in $q$. It follows that it is subadditive in the half-planes $\{p>0\}$ and $\{q>0\}$. The midpoint of the end points $P_\pm$ of a step with $|\eps|\le1$ is a combination of the midpoints of two segments that are parallel to the axes and connect multiples of $P_+$ and $P_-$. So a step with $|\eps|<1$ can be replaced by steps with $\eps=\pm1$ that lead to rescaled copies of $P_\pm$, and the scaling factors have mean one.
+ 
+@@ -258,7 +258,7 @@
+ \[
+ g_I(P_I)\le f_I(P_I)\le\av{|\varphi|w}_I .
+ \]
+-Let $\eta>0$. By the definition of $g_I$ there is a strategy $(\nu,\tilde\varphi,\tilde\psi)$ at $I$ with the start $P_I$, with cost at most $\av{|\varphi|w}_I+\eta$ and defect at most $\eta$. We transport $w_\nu$, $\tilde\varphi$ and $\tilde\psi$ to $I$ by an affine map and keep the notation $\tilde\varphi$, $\tilde\psi$; let $\tilde w$ be the weight obtained from $w_\nu$. Then (a) holds, the means of $\tilde\varphi$, $\tilde\psi$ are those of $\varphi$, $\psi$, and $\int_I|\tilde\varphi|\tilde w\le\int_I|\varphi|w+\eta|I|$. By Lemma~\ref{lem:copies}(i) the set where $\nu\in T$ has the $\tilde w$-measure $\sum_{n\in T}w_n|n|=w\{\psi\in G\}$. The part of it where $\tilde\psi\notin G$ has $\tilde w$-measure at most $\eta|I|\max w$. If $\eta|I|(1+\max w)\le\delta$, we obtain (b) and (c).
++Let $0<\eta\le1$. By the definition of $g_I$ there is a strategy $(\nu,\tilde\varphi,\tilde\psi)$ at $I$ with the start $P_I$, with cost at most $\av{|\varphi|w}_I+\eta$ and defect at most $\eta$. We transport $w_\nu$, $\tilde\varphi$ and $\tilde\psi$ to $I$ by an affine map and keep the notation $\tilde\varphi$, $\tilde\psi$; let $\tilde w$ be the weight obtained from $w_\nu$. Then (a) holds, the means of $\tilde\varphi$, $\tilde\psi$ are those of $\varphi$, $\psi$, and $\int_I|\tilde\varphi|\tilde w\le\int_I|\varphi|w+\eta|I|$. By Lemma~\ref{lem:copies}(i) the set where $\nu\in T$ has the $\tilde w$-measure $\sum_{n\in T}w_n|n|=w\{\psi\in G\}$. The part of it where $\tilde\psi\notin G$ has $\tilde w$-measure at most $\eta|I|\max w$. If $\eta|I|(1+\max w)\le\delta$, we obtain (b) and (c).
+ \end{proof}
+ 
+ \subsection{Midpoint convex functions}
+@@ -450,7 +450,7 @@
+ \begin{equation}\label{eq:usum}
+ \tfrac12\bigl(u_+(p_+,q)+u_-(p_-,q)\bigr)\le u(P)\le-c|P-Z|^2\qquad\text{if }|P-Z|\le r ,
+ \end{equation}
+-and all terms are $0$ if $q=q_0$ and $p_\pm=a_\pm$.
++and all three members of this chain are $0$ if $q=q_0$ and $p_\pm=a_\pm$.
+ 
+ The function $E(p_+,p_-)=u_+(p_+,q_0)+u_-(p_-,q_0)$ is concave on $\R^2$. By \eqref{eq:usum} it has a local maximum at $(a_+,a_-)$, so this is a global maximum. Hence $u_+(\cdot,q_0)$ and $u_-(\cdot,q_0)$ attain their maxima $\mu_+$ and $\mu_-$ over $\R$ at $a_+$ and $a_-$, and $\mu_++\mu_-=0$. The maximum points are unique: if $u_+(p,q_0)=\mu_+$ for some $p\ne a_+$, then $u_+(\cdot,q_0)=\mu_+$ on the segment between $a_+$ and $p$, so that $E(p_+,a_-)=0$ for some $p_+\ne a_+$ arbitrarily close to $a_+$; this contradicts \eqref{eq:usum}. The same holds for $u_-$.
+ 
+@@ -500,7 +500,7 @@
+ u_+(P_+)+u_-(P_-)\le\gamma\quad\text{for $(P_+,P_-)\in\cK$ with $q_++q_-=2q^*$, and equality implies $(P_+,P_-)\in\cN$.}
+ \end{equation}
+ 
+-\emph{The lines $q=b_\pm$.} Let $\Lambda_\pm=\{p\in\R:u_\pm(p,b_\pm)\ge\gamma_\pm\}$. These are closed intervals, since $u_\pm$ is concave in $p$, and $a_\pm\in\Lambda_\pm$. Let $M$ be the set of all $(p_+,p_-)\in\Lambda_+\times\Lambda_-$ for which the pair with $P_+=(p_+,b_+)$, $P_-=(p_-,b_-)$ belongs to $\cN$. The set $M$ is closed in $\Lambda_+\times\Lambda_-$ and contains $(a_+,a_-)$. It is also open in $\Lambda_+\times\Lambda_-$: if $(p_+,p_-)\in M$, then $(p_+-p_-)(b_+-b_-)<0$ by \eqref{eq:N}. This remains true for all nearby points of $\Lambda_+\times\Lambda_-$; the corresponding pairs are in $\cK$ and satisfy $q_++q_-=2q^*$ and $u_++u_-\ge\gamma_++\gamma_-=\gamma$, so they are in $\cN$ by \eqref{eq:gamma}. Since $\Lambda_+\times\Lambda_-$ is connected, $M=\Lambda_+\times\Lambda_-$. As $\cN$ is bounded, $\Lambda_\pm=[\alpha_\pm,\beta_\pm]$ are compact intervals. By \eqref{eq:gamma}, $u_\pm(\cdot,b_\pm)=\gamma_\pm$ on $\Lambda_\pm$, and $u_\pm(\cdot,b_\pm)<\gamma_\pm$ outside $\Lambda_\pm$.
++\emph{The lines $q=b_\pm$.} Let $\Lambda_\pm=\{p\in\R:u_\pm(p,b_\pm)\ge\gamma_\pm\}$. These are closed intervals, since $u_\pm$ is concave in $p$, and $a_\pm\in\Lambda_\pm$. Let $\Lambda_0$ be the set of all $(p_+,p_-)\in\Lambda_+\times\Lambda_-$ for which the pair with $P_+=(p_+,b_+)$, $P_-=(p_-,b_-)$ belongs to $\cN$. The set $\Lambda_0$ is closed in $\Lambda_+\times\Lambda_-$ and contains $(a_+,a_-)$. It is also open in $\Lambda_+\times\Lambda_-$: if $(p_+,p_-)\in\Lambda_0$, then $(p_+-p_-)(b_+-b_-)<0$ by \eqref{eq:N}. This remains true for all nearby points of $\Lambda_+\times\Lambda_-$; the corresponding pairs are in $\cK$ and satisfy $q_++q_-=2q^*$ and $u_++u_-\ge\gamma_++\gamma_-=\gamma$, so they are in $\cN$ by \eqref{eq:gamma}. Since $\Lambda_+\times\Lambda_-$ is connected, $\Lambda_0=\Lambda_+\times\Lambda_-$. As $\cN$ is bounded, $\Lambda_\pm=[\alpha_\pm,\beta_\pm]$ are compact intervals. By \eqref{eq:gamma}, $u_\pm(\cdot,b_\pm)=\gamma_\pm$ on $\Lambda_\pm$, and $u_\pm(\cdot,b_\pm)<\gamma_\pm$ outside $\Lambda_\pm$.
+ 
+ \emph{Nearby lines.} The pairs $((p_+,b_+),(p_-,b_-))$ with $p_\pm\in\Lambda_\pm$ form a compact subset of $\cN$. By \eqref{eq:N} there is $\kappa>0$ such that the rectangles
+ \[
+@@ -582,7 +582,7 @@
+ \subsection*{Properties of \texorpdfstring{$b$}{b}}
+ We fix $x_1$, $x_2$ and $x_4$ and consider $b$ for $x_3$, $x_5$ with \eqref{eq:domain}.
+ 
+-(1) The supremum is not taken over the empty set. Let $w=x_5$ on $I_-$ and $w=2x_4-x_5\ge x_5$ on $I_+$. Let $\varphi=0$ on $I_+$, and let $\varphi$ on $I_-$ be a step function with $\av\varphi_{I_-}=2x_1$ and $\av{|\varphi|}_{I_-}=2x_3/x_5$; this is possible because $2x_3/x_5\ge2|x_1|$. Then $\av{|\varphi|w}_I=x_3$ and $[w]_{A_1(I)}=x_4/x_5\le Q$. Clearly $0\le b\le x_4$.
++(1) The supremum is not taken over the empty set. Let $w=x_5$ on $I_-$ and $w=2x_4-x_5\ge x_5$ on $I_+$. Let $\varphi=0$ on $I_+$, and let $\varphi$ on $I_-$ be a step function with $\av\varphi_{I_-}=2x_1$ and $\av{|\varphi|}_{I_-}=2x_3/x_5$; this is possible because $2x_3/x_5\ge2|x_1|$. Let $\psi=\varphi-x_1+x_2$. Then $\av{|\varphi|w}_I=x_3$ and $[w]_{A_1(I)}=x_4/x_5\le Q$. Clearly $0\le b\le x_4$.
+ 
+ (2) \emph{As a function of $x_3\in(|x_1|x_5,\infty)$, $b$ is continuous.} If we put data for $x_3'$ and $x_3''$, with the same $x_1,x_2,x_4,x_5$, on the two halves of $I$, we obtain data for $\frac12(x_3'+x_3'')$: the Haar coefficients of the new functions for the interval $I$ are $0$, and $\av w_I/\min_Iw=x_4/x_5\le Q$. So $b$ is midpoint concave in $x_3$. It is bounded, hence it is concave and continuous.
+ 
+@@ -662,7 +662,7 @@
+ B(s)&=\tfrac12\bigl(-\tfrac7{12}-\tfrac{19}{12}s\bigr)+\bigl(\tfrac7{12}-s\bigr)\Bigl(\frac1{1-s}-2\Bigr)=\frac34-\frac{1}{24}\Bigl(29t+\frac{10}t\Bigr)\\
+ &\le\frac34-\frac{\sqrt{290}}{12}<\frac34-\frac{17}{12}=-\frac23 .
+ \end{align*}
+-The maximum of the last expression over $t>0$ is attained at $t=\sqrt{10/29}\in(\frac12,1)$. This gives a critical point of the concave function $B$ in $(0,\frac12)$. So $B<-\frac23$ on $\R$.
++The function $\frac34-\frac1{24}(29t+\frac{10}t)$ of $t>0$ attains its maximum at $t=\sqrt{10/29}\in(\frac12,1)$. This gives a critical point of the concave function $B$ in $(0,\frac12)$. So $B<-\frac23$ on $\R$.
+ 
+ \emph{Proof of} (ii). The points $(x,y)=(\frac{13}{24},\frac{11}{24})$ and $(\frac1{24},\frac18)$ have the midpoint $(\frac7{24},\frac7{24})$, and their difference is $(\frac12,\frac13)$. So we can use the multiplier $\frac23$ for the interval $I$, start on $I_-$ from the first point and on $I_+$ from the second point, and continue on both halves with multipliers in $\{-1,1\}$. In the coordinates $(u,v)$ the two points are $(1,\frac1{12})$ and $(\frac16,-\frac1{12})$. By the definition of $U$ the values of $\Pi$ that we obtain are arbitrarily close to
+ \[
+@@ -672,7 +672,7 @@
+ \end{proof}
+ 
+ \begin{remark}
+-The proof of Theorem~\ref{thm:main} works for two weights. Let $v>0$ be a second step function on $I$, and measure the cost by $\int_I|\varphi|v$ and the level sets by $w$. In Sections~\ref{s:prep}--\ref{s:two} the weight $w$ was used for the cost, except in the last step of the proof of Proposition~\ref{prop:reduction}, where only $\tilde w\{\nu\in T\}=w\{\psi\in G\}$ and $\tilde w\le\max w$ were needed. So one obtains a rearranged pair $(\tilde v,\tilde w)=(v_\nu,w_\nu)$ whose joint distributions on dyadic intervals are those of $(v,w)$ in the sense of (a), with $\int_I|\tilde\varphi|\,\tilde v\le\int_I|\varphi|\,v+\delta$ and with (c).
++The proof of Theorem~\ref{thm:main} works for two weights. Let $\varrho>0$ be a second step function on $I$, and measure the cost by $\int_I|\varphi|\varrho$ and the level sets by $w$. In Sections~\ref{s:prep}--\ref{s:two} the weight $w$ was used for the cost, except in the last step of the proof of Proposition~\ref{prop:reduction}, where only $\tilde w\{\nu\in T\}=w\{\psi\in G\}$ and $\tilde w\le\max w$ were needed. So one obtains a rearranged pair $(\tilde\varrho,\tilde w)=(\varrho_\nu,w_\nu)$ whose joint distributions on dyadic intervals are those of $(\varrho,w)$ in the sense of (a), with $\int_I|\tilde\varphi|\,\tilde\varrho\le\int_I|\varphi|\,\varrho+\delta$ and with (c).
+ \end{remark}
+ 
+ \begin{thebibliography}{NRVV18}
+@@ -692,6 +692,9 @@
+ \bibitem[IV]{IV}
+ P.~Ivanisvili and A.~Volberg, \emph{Martingale transform and square function: some weak and restricted weak sharp weighted estimates}, preprint (2017), arXiv:1711.10578.
+ 
++\bibitem[LNO]{LNO}
++A.~K.~Lerner, F.~Nazarov and S.~Ombrosi, \emph{On the sharp upper bound related to the weak Muckenhoupt--Wheeden conjecture}, Anal. PDE \textbf{13} (2020), no.~6, 1939--1954; arXiv:1710.07700.
++
+ \bibitem[LOP]{LOP}
+ A.~K.~Lerner, S.~Ombrosi and C.~P\'erez, \emph{$A_1$ bounds for Calder\'on--Zygmund operators related to a problem of Muckenhoupt and Wheeden}, Math. Res. Lett. \textbf{16} (2009), no.~1, 149--156.
+ 
+@@ -713,6 +716,9 @@
+ \bibitem[RV]{RV}
+ A.~Reznikov and A.~Volberg, \emph{The weak type estimates of two different martingale transforms coincide}, in: Analysis of Operators on Function Spaces, Trends in Mathematics, Birkh\"auser, Cham, 2019, 259--274.
+ 
++\bibitem[RVV]{RVV}
++A.~Reznikov, V.~Vasyunin and A.~Volberg, \emph{Extremizers and Bellman function for martingale weak type inequality}, preprint (2013), arXiv:1311.2133.
++
+ \bibitem[SW]{SW}
+ E.~M.~Stein and N.~J.~Weiss, \emph{On the convergence of Poisson integrals}, Trans. Amer. Math. Soc. \textbf{140} (1969), 35--54.
+ 

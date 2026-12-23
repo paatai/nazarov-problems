@@ -1,3 +1,4 @@
+% Curated by Paata Ivanisvili
 % Nazarov problem collection -- N160
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
@@ -21,11 +22,12 @@
 
 \begin{document}
 \maketitle
+\sloppy
 
 \noindent\textbf{Area:} Approximation theory and Fourier analysis.\\
 \textbf{Source:} Y.~Heo, F.~Nazarov, A.~Seeger, \emph{On radial and conical Fourier multipliers}, J.\ Geom.\ Anal.\ \textbf{21} (2011), no.~1, 96--117; arXiv:1001.2789, DOI 10.1007/s12220-010-9171-y \cite{HNS2}. Location: Introduction, statement of Hypothesis Sph$(p,d)$ and Theorem~0.1, pp.~1--2 of the arXiv version.\\
-\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Literature status:} PARTIALLY SOLVED: for $d=2$ the hypothesis holds exactly for $1\le p<\frac43$, as conjectured (Lai \cite{Lai}, preprint of December 2026; proof checked independently twice by automated readers of this project); for $d\ge4$ the literature has $1\le p<\frac{2(d-1)}{d+1}$ \cite{HNS}, for $d=3$ only $p=1$ (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- solved: for every $d\ge3$ the hypothesis holds exactly for $1\le p<\frac{2d}{d+1}$, as conjectured. With \cite{Lai} for $d=2$ this determines the range for every $d\ge2$. For $d\ge3$ and $p<\frac{2(d+1)}{d+3}$ (for $d=3$: $p<\frac43$) the proof uses refereed theorems only. For $\frac{2(d+1)}{d+3}\le p<\frac{2d}{d+1}$ it rests on the preprints \cite{LS26} (see N158) and \cite{Te}; without them the result for $d\ge3$ is the range $p<\frac{2(d+1)}{d+3}$. For $d=2$ the result rests on the preprint \cite{Lai}. None of these three texts is refereed.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -50,27 +52,173 @@ Fix a radial $\psi_\circ\in C^\infty(\R^d)$ supported in the ball of radius $(10
 \begin{problem*}
 Determine the set of $(p,d)$ for which Sph$(p,d)$ holds. Conjecturally it holds for all $d\ge2$ and $1\le p<\frac{2d}{d+1}$ (equivalently, for $1<p<2$ and $d>\frac p{2-p}$, as formulated by Seeger \cite[Problem~10]{GOPSS}).
 \end{problem*}
-By \cite{HNS2}, Sph$(p_1,d)$ implies the characterization of radial $L^p$ multipliers (problem N157) and the weak-type endpoint for cone multipliers (problem N159(b)) for $1<p<p_1$.
+\noindent\textbf{Answer:} for every $d\ge2$, Sph$(p,d)$ holds if and only if $1\le p<\frac{2d}{d+1}$ (Section~\ref{sec:prev} for $d=2$, Section~\ref{sec:ours} for $d\ge3$; there it is also said on which preprints a part of the range rests).
+
+\smallskip\noindent By \cite{HNS2}, Sph$(p_1,d)$ implies the characterization of radial $L^p$ multipliers (problem N157) and the weak-type endpoint for cone multipliers (problem N159(b)) for $1<p<p_1$; by the argument of \cite[\S10]{HNS} it also implies the endpoint of local smoothing for the wave equation (problem N219) for the dual exponents.
+
+\smallskip\noindent\emph{The condition $p<\frac{2d}{d+1}$ is necessary.} With $h(y,r)=f(y)k(r)$ the hypothesis would give $\|\psi*H*f\|_p\le C\|H\|_p\|f\|_p$ for all radial $H$ supported in $\{|x|\ge1\}$. Take $H(x)=|x|^{-(d+1)/2}e^{-2\pi i\rho_0|x|}$ for $1\le|x|\le N$ and $H=0$ elsewhere, where $\widehat\psi\ne0$ on $\{|\xi|=\rho_0\}$. There $|\widehat\psi\,\widehat H|\ge c\log N$, but $\|H\|_p\le C(\log N)^{1/p}$ for $p=\frac{2d}{d+1}$, and $\|H\|_p\le C$ for larger $p$.
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
-\item \emph{The only known range} is that of \cite{HNS}: $d\ge4$ and $1\le p<\frac{2(d-1)}{d+1}$, equivalently $d>\frac{p+2}{2-p}$.
-\item \emph{Weakened version.} With the weight $r^{d-1}$ replaced by $r^{d-1+\varepsilon}$ (an $\varepsilon$-loss), the inequality holds for $d\ge\frac{3p-2}{2-p}$ by Bourgain--Demeter decoupling \cite{BD}; this covers $p\in[1,\frac65]$ for $d=2$ and $p\in[1,\frac43]$ for $d=3$ (as recorded by the openness check).
+\item \emph{$d=2$ (solved).} X.~Lai \cite[(13.1)]{Lai} (preprint, public since 16~December 2026): if $\psi$ is a Schwartz function on $\R^2$ with $\partial^\alpha\widehat\psi(0)=0$ for $|\alpha|<4$ and $1<p<\frac43$, then
+\[
+\Bigl\|\int_0^\infty\psi*\sigma_r*h(\cdot,r)\,dr\Bigr\|_{L^p(\R^2)}\le C_p\Bigl(\int_0^\infty\!\!\int_{\R^2}|h(y,r)|^p\,dy\,r\,dr\Bigr)^{1/p}.
+\]
+For $h$ supported in $r\ge1$ this is Sph$(p,2)$; the case $p=1$ is trivial, and Sph$(p,2)$ fails for $p\ge\frac43$ by the example above. So Sph$(p,2)$ holds if and only if $1\le p<\frac43$. The inequality is a consequence of \cite[Theorem~C]{Lai}: for $1$-separated points $(y,r)\in\R^2\times[1,\infty)$ and arbitrary coefficients, sums of translates of smoothed circular measures satisfy $\|\sum c_{y,r}\,\check\chi*\sigma_r(\cdot-y)\|_p^p\le C\sum r|c_{y,r}|^p$, with $C$ independent of the number and the size of the radii. (Ideas of the proof: see N157.) The preprint is not refereed (automated assistance disclosed by the author). Its proof was checked independently twice by automated readers of this project, line by line, and no gap was found.
+\item \emph{$d\ge4$.} The known range in the literature is that of \cite[Cor.~3.2]{HNS}: $1\le p<\frac{2(d-1)}{d+1}$, equivalently $d>\frac{p+2}{2-p}$. For $d=3$ no $p>1$ is known. The companion preprint of Lai for $d\ge3$ \cite{Lai2} states its results only for coefficients of product form and claims nothing for Sph$(p,d)$. For $d\ge4$, however, its proof does not need the product form, as far as we can see, only the density of the set of parameters; so for $d\ge4$ and $\frac{2(d+1)}{d+3}\le p<\frac{2d}{d+1}$ the theorem of Section~\ref{sec:ours} is close to his text.
+\item \emph{Weakened version.} With the weight $r^{d-1}$ replaced by $r^{d-1+\varepsilon}$ (an $\varepsilon$-loss) the inequality follows, by duality on dyadic intervals of radii, from local smoothing for the wave equation with an $\varepsilon$-loss at the exponent $p'$ (problem N158). So it holds for $d=2$ and all $1\le p\le\frac43$ by Guth--Wang--Zhang \cite{GWZ}; for $d\ge3$ and $p'\ge\frac{2(d+1)}{d-1}$, that is $d\ge\frac{3p-2}{2-p}$, by Bourgain--Demeter decoupling \cite{BD}; and for $d\ge3$ in the somewhat larger range of Gan--He--Li--Wu \cite[Theorem~1.3]{GHLW} (preprint), for example $p\le\frac{10}7$ for $d=3$. By the theorem of \cite{LS26} (problem N158) it holds for all $d\ge2$ and all $1\le p\le\frac{2d}{d+1}$. For $d=3$ and $1\le p\le\frac32$ this follows also from the older manuscript \cite[Theorem~1.1]{CLS3} (public since 6~October 2026; not refereed, not checked by us). There, too, the loss is arbitrarily small but positive (``the lossless estimate $\varepsilon=0$ is not addressed''), and sums of spherical measures are not considered; so it does not give Sph$(p,3)$ for any $p>1$.
 \item \emph{Cladek} \cite{Cl} treats only product-structured families and writes: ``we are currently not able to deduce any local smoothing results for the wave equation as corollaries, as was able to be done in [HNS]''; her work gives no new range for Sph.
-\item No paper from 2018--2026 extends the range of Sph$(p,d)$.
-\item \emph{Most recent confirmation of openness.} Seeger \cite[Problem~10]{GOPSS} (2017) states the conjecture and records that it is known only for $d>(p+2)/(2-p)$; Gan--He--Li--Wu \cite{GHLW} (2025) note that endpoint local smoothing is open for $d=2,3$; an unrefereed 2026 preprint claiming the local smoothing conjecture (problem N158) cites \cite{HNS} as the only lossless result.
+\item \emph{What the literature leaves open.} $d=3$ and $1<p<\frac32$; $d\ge4$ and $\frac{2(d-1)}{d+1}\le p<\frac{2d}{d+1}$. Both cases are settled in Section~\ref{sec:ours}.
+\item \emph{Confirmations of openness before \cite{Lai}.} Seeger \cite[Problem~10]{GOPSS} (2017) states the conjecture and records that it is known only for $d>(p+2)/(2-p)$; Gan--He--Li--Wu \cite{GHLW} (2025) note that endpoint local smoothing is open for $d=2,3$; the manuscript \cite{LS26} on local smoothing (problem N158) cites \cite{HNS} as the only lossless result.
 \end{itemize}
 
-\section{Our progress}
-No progress yet.
+\section{Our progress}\label{sec:ours}
+verified (passed hostile audit and blind reconstruction) --- solved: for every $d\ge3$ the hypothesis holds exactly in the conjectured range $1\le p<\frac{2d}{d+1}$. With Lai's theorem for $d=2$ the range of validity is determined for all $d\ge2$.
+
+\begin{quote}
+\textbf{Theorem.} Let $d\ge3$, $1\le p<\frac{2d}{d+1}$, and let $\psi$ be a radial Schwartz function on $\R^d$ with $\partial^\gamma\widehat\psi(0)=0$ for $|\gamma|<d$. There is a constant $C$ such that
+\[
+\Bigl\|\int_1^\infty\!\!\int_{\R^d}h(y,r)\,(\psi*\sigma_r)(\cdot-y)\,dy\,dr\Bigr\|_{L^p(\R^d)}\le C\Bigl(\int_1^\infty\!\!\int_{\R^d}|h(y,r)|^p\,dy\,r^{d-1}dr\Bigr)^{1/p}
+\]
+for all measurable $h$ for which the right-hand side is finite. In particular Sph$(p,d)$ holds.
+\end{quote}
+
+\noindent (The double integral converges absolutely at every point.) The answer to the problem, dimension by dimension:
+\begin{center}
+\small\renewcommand{\arraystretch}{1.3}%
+\begin{tabular}{llll}
+\hline
+$d$ & Sph$(p,d)$ holds iff & proved by & the proof uses\\
+\hline
+$2$ & $1\le p<\frac43$ & Lai \cite{Lai} (preprint) & refereed theorems\\
+$3$ & $1\le p<\frac32$ & the theorem above & $p<\frac43$: refereed theorems; $p\ge\frac43$: \cite{LS26}, \cite{Te}\\
+$\ge4$ & $1\le p<\frac{2d}{d+1}$ & \cite{HNS} for $p<\frac{2(d-1)}{d+1}$; & $p<\frac{2(d+1)}{d+3}$: refereed theorems;\\
+ & & the theorem above for all $p$ & $p\ge\frac{2(d+1)}{d+3}$: \cite{LS26}, \cite{Te}\\
+\hline
+\end{tabular}
+\end{center}
+
+\smallskip\noindent\emph{On what the theorem rests.} (a) For $1\le p<\frac{2(d+1)}{d+3}$ the only deep input is the $\ell^2$ decoupling theorem for the cone \cite[Theorem~1.2]{BD}; nothing depends on an unrefereed text. For $d=3$ this is the range $p<\frac43$ (before: $p=1$), for $d=4$ the range $p<\frac{10}7$ (before: $p<\frac65$). With the weight $r^{d-1+\varepsilon}$ the inequality was known in this range; the theorem removes the loss. (b) For $\frac{2(d+1)}{d+3}\le p<\frac{2d}{d+1}$ the result rests on the manuscript \cite{LS26} of 2026 (critical local smoothing estimate, \cite[Theorem~1.2]{LS26}, see N158) and on the reverse square function estimate for the cone at the exponent $\frac{2d}{d-1}$ that Temur \cite[Theorem~1]{Te} deduced from it. These two texts are preprints and not refereed. Their proofs were each read completely by at least two automated readers of this project, independently, and no gap was found. For $d=3$ there is a second source for the two inputs: critical local smoothing in $\R^3$ is also in the older manuscript \cite[Proposition~10.1]{CLS3}, with a different proof, and Temur \cite[Theorem~1]{Te3} deduces the square function estimate from that text. In both estimates the power loss is arbitrarily small, which is enough. These two texts are not refereed either, and they were not checked by this project. The proof of the theorem is the same in both cases except for the local estimates named below. For $d\ge4$ it passed a hostile audit and a blind reconstruction in both cases; in case (b) there are two reconstructions, and they take the two estimates from \cite{LS26} and \cite{Te} as hypotheses. For $d=3$ it was checked, in both cases, by three readers besides its author. A further reader wrote a separate proof of the last step for $d=3$, in both cases, from the statements and three hints on the strategy: the $L^2$ bound is false, count quadruples of contacts, delete directions along a chain of scales. So the strategy is the same. The part that is common to all $d\ge3$ was taken from the existing proof there; it has blind reconstructions of its own, in both cases.
+
+\smallskip\noindent\emph{Proof: the part that is common to all $d\ge3$ (outline).} For $P=(y,r)\in\R^d\times[1,\infty)$ and a smooth function $h(\rho,\omega)$ on $(0,\infty)\times S^{d-1}$ with fixed compact support in $\rho$ let $F_P[h]$ be the function with
+\[
+\widehat{F_P[h]}(\rho\omega)=(r/\rho)^{\frac{d-1}2}\,h(\rho,\omega)\,e^{-2\pi i\rho\,\pi_\omega(P)},\qquad\pi_\omega(P)=r+\langle y,\omega\rangle,
+\]
+and $F_P=F_P[\chi]$ with $\chi\in C_c^\infty((0,\infty))$; this is one of the two half-wave parts of a smoothed surface measure on the sphere with centre $y$ and radius $r$. By a Fourier expansion and scaling the theorem follows from the discrete inequality
+\begin{equation}\label{eq:disc}
+\Bigl\|\sum_{P\in\mathcal P}c_PF_P\Bigr\|_p^p\le C\sum_{P=(y,r)\in\mathcal P}|c_P|^p\,r^{d-1}\qquad\bigl(1<p<\tfrac{2d}{d+1}\bigr)
+\end{equation}
+for finite $1$-separated sets $\mathcal P\subset\R^d\times[1,\infty)$ and arbitrary $c_P\in\C$. As in \cite{HNS} the parameters are sorted by the size of $c_P$ and by density. So let $|c_P|\le1$, and suppose that for every dyadic $L$ each ball of radius $h\in[1,L]$ that meets $\mathcal P_L=\{P\in\mathcal P:L\le r<2L\}$ contains at most $2uh$ points of $\mathcal P_L$. Let $M=\sum_{\mathcal P}r^{d-1}$, and let $p_0=\frac{2(d+1)}{d+3}$ in case (a), $p_0=\frac{2d}{d+1}$ in case (b). It suffices to show, for every $\delta>0$ and every level $\lambda$ with $\lambda^{p_0}\ge2u$, that $|\sum c_PF_P|>\lambda$ on a set of measure at most $C_\delta\lambda^{-p_0+\delta}M$; smaller levels are controlled by the measure of the support of the sum. (We suppress some weights in $M$.) For radii below a fixed power of $\lambda$ this follows from local estimates with a loss $r^\varepsilon$. For the larger radii the scheme of Lai \cite{Lai2} gives cutoffs $0\le b_i(P,\omega)\le1$, $b_0=1$, $i\le k=k(\delta)$, and powers $X_1\le\dots\le X_k$ of $\lambda$ such that $\sum c_PF_P[\chi b_k]$ has $L^1$ norm at most $C\lambda^{1-p_0+\delta}M$, while for $h_P=c_P\chi\,(b_{i-1}-b_i)(P,\cdot)$
+\begin{equation}\label{eq:loc}
+\sum_L\sum_{\ell(Q)=X_i}\Bigl\|\sum_{P\in\mathcal P_L\cap Q}F_P[h_P]\Bigr\|_2^2\le C\lambda^{2-p_0+\delta}M\qquad(1\le i\le k),
+\end{equation}
+where $Q$ runs over the cubes of side $X_i$ of a grid in $\R^{d+1}$. This needs a bound for localized sums with several angular cutoffs at the exponent $p_0'$, with an arbitrarily small loss. In case (a) it comes from decoupling at the exponent $\frac{2(d+1)}{d-1}$, in case (b) from \cite{LS26} and \cite{Te} at the exponent $\frac{2d}{d-1}$; the exponent enters nowhere else. It remains to remove the cubes from \eqref{eq:loc}: to bound $\|\sum_PF_P[h_P]\|_2^2$ by a constant times $M$ plus the left side of \eqref{eq:loc}, up to an error that is small in $L^1$. Chebyshev's inequality then finishes the proof.
+
+\smallskip\noindent\emph{The last step for $d\ge4$.} Two functions $F_P$, $F_{P'}$ at parameter distance $R$ have a scalar product of size at most $C(rr')^{(d-1)/2}R^{-(d-1)/2}$, there are at most $CuR$ parameters at distance about $R$, and $\sum_{R=2^n\ge X}R\cdot R^{-(d-1)/2}\le CX^{-1/2}$. So distant parameters are almost orthogonal. No structure of the coefficients is needed.
+
+\smallskip\noindent\emph{The last step for $d=3$.} Now the sum over $R$ has no decay, and the $L^2$ bound is false. Let $r_0\ge N^2$ and $P_n=(ne_1+W_n,\,r_0+n)$, $n\le N$, where $W_n$ is a random walk in $e_1^\perp$ with independent standard Gaussian steps. A ball of radius $h\ge1$ contains at most $3h$ of these points, but the expectation of $\|\sum_nF_{P_n}\|_2^2$ is at least $c\,r_0^2N\log N$. These spheres nearly touch each other in one common direction. The remedy is the one that Lai \cite{Lai} found for the plane: one removes from each $F_P$ a small set of directions, which costs little in $L^1$.
+
+\begin{quote}
+\textbf{Proposition A} ($d=3$). For every $k$ there is a number $B$ with the following property. Let $\mathcal P$ be as above, with $r\ge X_k^B$ on $\mathcal P$, let $U\ge\max(2,2u)$, and let $X_1\le\dots\le X_k$ be powers of two with $X_1\ge U^B$. There are a translate of the dyadic grid and a set $\mathcal P'\subset\mathcal P$ with $\sum_{\mathcal P\setminus\mathcal P'}r^2\le CU^{-1}M$ such that for every $i\le k$ and all amplitudes $h_P$ with $|\partial_\rho^j\partial_\omega^\alpha h_P|\le X_i^{|\alpha|/4}$, $j+|\alpha|\le J$ ($J$ a fixed large number), there are functions $G_P$ with
+\begin{gather*}
+\sum_{P\in\mathcal P'}\|F_P[h_P]-G_P\|_1\le CU^{-1}M,\\
+\Bigl\|\sum_{P\in\mathcal P'}G_P\Bigr\|_2^2\le C\Bigl(M+\sum_L\sum_{\ell(Q)=X_i}\Bigl\|\sum_{P\in\mathcal P'\cap\mathcal P_L\cap Q}F_P[h_P]\Bigr\|_2^2\Bigr).
+\end{gather*}
+\end{quote}
+
+\noindent With $U$ of size $\lambda^{p_0}$ the $L^1$ errors change the measure of the level set by at most $C\lambda^{-1}U^{-1}M\le C\lambda^{-p_0}M$. So Proposition~A is what is needed. The grid and $\mathcal P'$ do not depend on the amplitudes; this is important, because the cutoffs $b_i$ are constructed for $\mathcal P'$.
+
+\smallskip\noindent\emph{Two counting lemmas.} Let $\kappa=\gamma=\eta=10^{-4}$ and let $\tau>0$ be much smaller. For large $H$ let $A=H^{(1-\tau)/2}$, and let $\Theta\subset S^2$ be a maximal $A^{-1}$-separated set, so $\#\Theta\le CA^2$. For $z\in\R^3$ let $z^\theta=z-\langle z,\theta\rangle\theta$. Let $\mathcal X\subset\R^3\times\R$ be contained in a cube of side $H$, with at most $H^\eta h$ points in every ball of radius $h\in[1,20H]$; put $N=\#\mathcal X$, so $N\le H^{1+\eta}$.
+
+\begin{quote}
+\textbf{Lemma 1} (contacts in a cube). Let $\mathcal C$ be the set of all pairs $(P,\theta)\in\mathcal X\times\Theta$ for which there is $P'\in\mathcal X$ with
+\begin{equation}\label{eq:contact}
+|P-P'|\ge H^{1-4\gamma},\qquad|\pi_\theta(P-P')|\le H^{3\kappa},\qquad|(y-y')^\theta|\le AH^{3\kappa}.
+\end{equation}
+If $H$ is large, then $\#\mathcal C\le H^{-1/100}A^2N$.
+
+\textbf{Lemma 2} (contacts with a list of planes). Let $(\omega_l,s_l)\in S^2\times\R$, $1\le l\le m$, be arbitrary. If $H$ is large, the number of pairs $(P,\theta)\in\mathcal X\times\Theta$ with $|\omega_l-\theta|\le10/A$ and $|\pi_{\omega_l}(P)-s_l|\le H^{1/10}$ for at least one $l$ is at most $H^{-1/2000}A^2(N+m)$.
+\end{quote}
+
+\noindent\emph{Four directions in general position.} Call $\omega_1,\dots,\omega_4\in S^2$ \emph{$\sigma$-spread} if $|\omega_i-\omega_j|\ge\sigma$ for $i<j\le3$ and $\omega_4$ has distance at least $\sigma$ from the circle on $S^2$ through $\omega_1,\omega_2,\omega_3$. Then
+\begin{equation}\label{eq:spread}
+|z|\le C\sigma^{-5}\max_{i\le4}|\pi_{\omega_i}(z)|\qquad(z\in\R^3\times\R).
+\end{equation}
+Indeed, the matrix with the rows $(\omega_i,1)$ maps $z$ to $(\pi_{\omega_i}(z))_i$, and the modulus of its determinant is six times the volume of the simplex with the vertices $\omega_i$. The triangle $\omega_1\omega_2\omega_3$ has circumradius at most $1$, so its area is at least $\sigma^3/4$. A point of $S^2$ at distance $t\le1$ from the plane of the triangle has distance at most $2\sqrt t$ from the circle, so the height of the simplex is at least $\sigma^2/4$. Hence the determinant is at least $\sigma^5/8$. We also use that for $\sigma\ge A^{-1}$ a cap of radius $2\sigma$ and the $2\sigma$-neighbourhood of a circle on $S^2$ contain at most $C\sigma A^2$ points of $\Theta$.
+
+\smallskip\noindent\emph{Proof of Lemma 1.} Suppose that $\#\mathcal C>H^{-1/100}A^2N$. For each $(P,\theta)\in\mathcal C$ choose one $P'=P'(P,\theta)$ as in \eqref{eq:contact}.
+
+(1) \emph{One contact.} Let $v=y-y'$ and $t=r-r'$. By \eqref{eq:contact} $|t+\langle v,\theta\rangle|\le H^{3\kappa}$, so $|v|\ge\frac13H^{1-4\gamma}$ and $0\le|v|-|\langle v,\theta\rangle|\le|v^\theta|^2/|v|\le3H^{6\kappa+4\gamma}$. Hence
+\[
+\bigl||v|-|t|\bigr|\le H^{0.002},\qquad|t|\ge\tfrac14H^{1-4\gamma},\qquad|\theta-\omega(P,P')|\le H^{-1/2+0.001},
+\]
+where $\omega(P,P')=-\operatorname{sgn}(t)\,v/|v|$ is the \emph{direction of contact}.
+So a pair $P,P'$ can satisfy \eqref{eq:contact} for at most $CH^{0.002}$ directions $\theta\in\Theta$.
+
+(2) \emph{Many partners in general position.} Let $\mathcal X_1$ be the set of the $P\in\mathcal X$ with $(P,\theta)\in\mathcal C$ for at least $\frac12H^{-1/100}A^2$ directions $\theta$; then $\#\mathcal X_1\ge cH^{-1/100}N$. By (1), for $P\in\mathcal X_1$ the set $\mathcal Q(P)$ of all partners $P'(P,\theta)$ has at least $n_0=cH^{-0.012}A^2$ elements. Let $\sigma=H^{-1/50}$. Different partners belong to different $\theta$, so at most $C\sigma A^2\le\frac{n_0}{100}$ of them have $\omega(P,P')$ in a given cap of radius $\sigma$ or within $\sigma$ of a given circle. Hence for at least $\frac12n_0^4$ quadruples $(P_1',\dots,P_4')\in\mathcal Q(P)^4$ the directions $\omega(P,P_i')$ are $\sigma$-spread. We call these quadruples \emph{good for $P$}.
+
+(3) \emph{Four contacts determine $P$ up to two small balls.} Let a quadruple $(P_1',\dots,P_4')$ be good for $P_0$ and for $P$, and put $z=P-P_0$. Let $\mathsf q(v,t)=|v|^2-t^2$, with the bilinear form $\mathsf B$. By (1) $\mathsf q(P_0-P_i')$ and $\mathsf q(P-P_i')$ are $O(H^{1.002})$; subtracting, $2\mathsf B(z,P_0-P_i')+\mathsf q(z)=O(H^{1.002})$. Write $P_0-P_i'=(v_i,t_i)$ and $\omega_i=\omega(P_0,P_i')$. By (1) $v_i=-t_i\omega_i+O(H^{0.002})$, so $\mathsf B(z,P_0-P_i')=-t_i\pi_{\omega_i}(z)+O(H^{1.002})$. We divide by $2t_i$:
+\[
+\pi_{\omega_i}(z)=\mu_i\xi+O(H^{0.0024}),\qquad\xi=\frac{\mathsf q(z)}H,\quad\mu_i=\frac H{2t_i},\quad|\mu_i|\le2H^{4\gamma}\qquad(i\le4).
+\]
+Let $z_1$ be the vector with $\pi_{\omega_i}(z_1)=\mu_i$; it depends only on $P_0$ and the $P_i'$. By \eqref{eq:spread} $|z_1|\le H^{0.101}$ and $z=\xi z_1+e$ with $|e|\le H^{0.103}$. Insert this into $H\xi=\mathsf q(z)$:
+\[
+H\xi=\xi^2\mathsf q(z_1)+2\xi\,\mathsf B(z_1,e)+\mathsf q(e).
+\]
+If $|\xi|\le1$, then $|z|\le2H^{0.103}$. If $|\xi|>1$, division by $\xi$ gives $|\xi\,\mathsf q(z_1)-H|\le3H^{0.206}$. As $|z|\le2H$, we have $|\xi|\le4H$, so $|\mathsf q(z_1)|\ge\frac18$ and $\xi=H/\mathsf q(z_1)+O(H^{0.206})$; hence $z$ has distance at most $H^{0.31}$ from the point $\frac H{\mathsf q(z_1)}z_1$. So $P$ lies in one of two balls of radius $H^{0.31}$ that are determined by $P_0$ and the $P_i'$. By the density condition, a given quadruple is good for at most $H^{0.32}$ points $P$.
+
+(4) \emph{Double count.} By (2) and (3), $cH^{-1/100}N\cdot\frac12n_0^4\le N^4H^{0.32}$. Since $N\le H^{1+\eta}$, this gives $n_0^4\le H^{3.34}$. But $n_0^4\ge H^{3.94}$, a contradiction. \hfill$\square$
+
+\smallskip\noindent\emph{Proof of Lemma 2.} Let $\mathcal X_l=\{P\in\mathcal X:|\pi_{\omega_l}(P)-s_l|\le H^{1/10}\}$. One $l$ accounts for at most $C\#\mathcal X_l$ pairs. This settles the case $N\le H^{0.999}$, and for $N>H^{0.999}$ it settles the $l$ with $\#\mathcal X_l\le H^{0.998}$. Call the other $l$ \emph{rich}, and let $\mathcal J$ be the set of the $\theta\in\Theta$ for which there is a rich $l=l(\theta)$ with $|\omega_l-\theta|\le10/A$. The rich $l$ account for at most $N\#\mathcal J$ pairs. So it suffices to show $n:=\#\mathcal J\le H^{-0.001}A^2$. Suppose the contrary. As $N\le H^{1+\eta}$, $\#\mathcal X_{l(\theta)}\ge\epsilon N$ with $\epsilon=H^{-0.0021}$, and by H\"older's inequality
+\[
+\sum_{\theta_1,\dots,\theta_4\in\mathcal J}\#\bigl(\mathcal X_{l(\theta_1)}\cap\dots\cap\mathcal X_{l(\theta_4)}\bigr)=\sum_{P\in\mathcal X}\bigl(\#\{\theta\in\mathcal J:P\in\mathcal X_{l(\theta)}\}\bigr)^4\ge N(\epsilon n)^4 .
+\]
+Let $\sigma=H^{-1/50}$. For at most $Cn^3\sigma A^2\le Cn^4H^{-0.019}$ quadruples the directions $\omega_{l(\theta_i)}$ are not $\sigma$-spread; each of these contributes at most $N$. For the other quadruples \eqref{eq:spread} shows that the intersection has diameter at most $CH^{1/5}$ and therefore at most $CH^{1/5+\eta}$ points. So $N\epsilon^4\le CNH^{-0.019}+CH^{0.2001}$. As $\epsilon^4=H^{-0.0084}$, we get $N\le CH^{0.21}$, a contradiction. \hfill$\square$
+
+\smallskip\noindent\emph{Proof of Proposition A (summary; it follows Sections~9 and~10 of \cite{Lai}).}
+
+(i) \emph{Phase space.} Let $Q\subset\R^4$ be a cube of side $H$ with centre $P_*=(y_*,r_*)$. There is an isometry $\mathcal V$, the same for all $P\in Q$, from the functions in $L^2(\R^3)$ with frequencies in the given annulus into $\bigoplus_{\theta\in\Theta}L^2(\R^3)$ such that the component $(\mathcal VF_P[h])_\theta$ is concentrated near the point $u_{P,\theta}=\bigl(\pi_\theta(P-P_*),\,A^{-1}(y-y_*)^\theta\bigr)\in\R^3$, with rapidly decreasing tails beyond the distance $H^{2\kappa}$. If one multiplies, for every $\theta$, the component $\theta$ by a smooth cutoff that is negligible on a set $\Omega_\theta$ and equal to $1$ away from it, and returns to $L^2(\R^3)$, then $F_P[h_P]$ becomes $F_P[\tilde h_P]$ with an amplitude that is smooth on the angular scale $A^{-1}$. The change in $L^1$ is at most $Cr^2\bigl(H^{-\kappa/2}+A^{-2}\#\{\theta:u_{P,\theta}\text{ has distance at most }H^{2\kappa}\text{ from }\Omega_\theta\}\bigr)$, if $A^2\le r$.
+
+(ii) \emph{Merging without loss.} Divide $Q$ into subcubes $Q'$ of side about $H^{1-\gamma}$. Tile the space $\R^3$ that belongs to $\theta$ by cells of side $H^{2\kappa}$. Call a cell \emph{contested} if there are points $u_{P,\theta}$, $u_{P',\theta}$ near it with $P,P'$ in different subcubes, and let $\Omega_\theta$ be a neighbourhood of the union of the contested cells. On every other cell only one subcube contributes, up to negligible tails. As $\mathcal V$ is an isometry,
+\[
+\Bigl\|\sum_{P\in Q}F_P[\tilde h_P]\Bigr\|_2^2\le\Bigl(1+\frac1H\Bigr)\sum_{Q'\subset Q}\Bigl\|\sum_{P\in Q'}F_P[h_P]\Bigr\|_2^2+\frac1H\sum_{P\in Q}r^2 .
+\]
+
+(iii) \emph{Cost.} Translate the grid at random and remove the points close to the boundaries of the subcubes; the rest is $\mathcal P'$. Then points in different subcubes have distance at least $H^{1-4\gamma}$. If $u_{P,\theta}$ is close to $\Omega_\theta$, there is $P'$ in another subcube than $P$ with $|u_{P,\theta}-u_{P',\theta}|\le200H^{2\kappa}$, and $(P,\theta)$ is one of the pairs counted in Lemma~1; its density condition holds, because $u\le U\le X_1^{1/B}$. So the cost in $L^1$ is at most $CH^{-\kappa/2}\sum_{P\in Q}r^2$, as long as the radii in $Q$ are comparable.
+
+(iv) \emph{Chain.} Repeat this with cubes of sides $X_i=H_0<H_1<\dots<H_m=T$, $H_j^{1-2\gamma}\le H_{j-1}\le H_j^{1-\gamma/2}$, up to the size $T$ of the radii. The number of steps is not bounded, but $\prod_j(1+H_j^{-1})\le2$ and $\sum_jH_j^{-\kappa/2}\le2X_i^{-\kappa/2}$. The amplitudes stay bounded and smooth on the scale $H_j^{-1/2}$, with constants that do not depend on $j$, because in a derivative of a product of cutoffs with values in $[0,1]$ only boundedly many factors are differentiated.
+
+(v) \emph{Different sizes of radii.} Divide the radii into groups $[T^{1-\tau},T)$, and the groups into a fixed number of classes such that $r'\ge T^8$ for all $r'$ in later groups of the same class. For $Q$ of side $T$ and such an $r'$, a sphere with centre $y'$ and radius $r'$ that comes close to $Q$ looks there like the plane $\{P:\pi_\omega(P)=s\}$ with $\omega=\frac{y_*-y'}{|y_*-y'|}$ and a suitable $s$. In the last step ($H=T$) one deletes also, for the $P\in Q$, the directions of contact with one of these planes. By Lemma~2 this costs at most $CT^{-1/2000}T^2(\#(\mathcal P\cap Q)+m_Q)$, where $m_Q$ is the number of planes. As each $P'=(y',r')$ is counted in at most $C(r'/T)^2$ cubes $Q$, the total cost is at most $CT^{-1/4000}M$. Now the amplitude of the smaller sphere vanishes, up to $O(T^{-50})$, near every contact with a much larger sphere, and stationary phase gives $\sum_P|\langle G_P,G_{P'}\rangle|\le CT^{-1}r'^2$ for the sum over all $P$ in the group of $T$. Summation over the groups and the Cauchy--Schwarz inequality for the classes complete the proof. \hfill$\square$
+
+\smallskip\noindent The complete proof for all $d\ge3$, with all parameters, is in the paper named at the end of this section: Sections~2--5 for the part that is common to all $d\ge3$ and for $d\ge4$, Section~6 for $d=3$, Section~7 for the step from \eqref{eq:disc} to the theorem. An older text for $d=3$ with other parameters is in the folder \texttt{targets/\allowbreak radial-\allowbreak multipliers-\allowbreak decoupling}, file \texttt{blind\_\allowbreak reconstruction\_\allowbreak d3\_B.md}.
+
+\smallskip\noindent\emph{Consequences.} For all $d\ge3$ and $1<p<\frac{2d}{d+1}$ the results of \cite{HNS2} that are conditional on Sph hold, on the same basis: the characterization of the radial multipliers that are bounded from $L^p$ to $L^{p,\nu}$, $p\le\nu\le\infty$ \cite[Theorem~1.1, Corollary~1.4]{HNS2}, and the weak-type endpoint for cone multipliers (N159). For the endpoint of local smoothing see N219.
+
+\smallskip\noindent\emph{Credits and novelty.} The case $d=2$ is due to Lai \cite{Lai}. For $d\ge3$ the scheme behind \eqref{eq:loc} is due to Lai \cite{Lai2}, who considers coefficients of product form, and the use of the density is due to \cite{HNS}. For $d=3$ the whole plan of the passage from \eqref{eq:loc} to the level sets is that of Lai's preprint on the plane \cite[Sections~9--11]{Lai}, carried over to $\R^3$. This concerns the common change of variables $\mathcal V$, the smooth cutoffs that delete parts of phase space, the merging of subcubes with only one subcube left in each cell and a factor $1+O(H^{-1})$, the chain of scales with amplitudes that stay bounded, the translated grid with one set $\mathcal P'$ for all $X_i$, the groups of radii, the list of tangent lines (here planes), the estimate of the scalar products between the groups, and Proposition~A itself, which corresponds to his Proposition~10.1. New for $d=3$ are: Lemmas~1 and~2, which are elementary and take the place of his Propositions~7.1 and~8.2; with them the simpler rule that all contested cells are deleted, for all spheres; the observation that the plan works in $\R^3$ for arbitrary coefficients and with any critical exponent; and the example that shows that the $L^2$ bound fails. The theorem is new as far as we can tell for $d=3$, $p>1$, and for $d\ge4$, $p\ge\frac{2(d-1)}{d+1}$; for $d\ge4$ and $p\ge\frac{2(d+1)}{d+3}$ the step from the proof in \cite{Lai2} is short.
+
+\smallskip\noindent\emph{What remains open.} Nothing of the problem; for $p\ge\frac{2d}{d+1}$ the hypothesis fails. For $d\ge4$ and $\frac{2(d+1)}{d+3}\le p<\frac{2d}{d+1}$ all proofs that we know use the method of \cite{LS26}; for $d=3$ see above.
+
+Audit records: \texttt{targets/radial-multipliers-decoupling/AUDIT.md}.
+
+Paper: Curated by Paata Ivanisvili, \emph{Radial Fourier multipliers, cone multipliers and endpoint local smoothing in dimensions three and higher} (\texttt{paper/\allowbreak radial-\allowbreak multipliers-\allowbreak decoupling/\allowbreak main.pdf}, 24~pp.; paper final, passed two independent paper audits). It contains the complete proof of the theorem, on the basis described above, and its consequences for N157, N159 and N219.
+
+The proofs in this section were generated using Grok Bot using Grok Build.
+All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
 
 \small
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{HNS2} Y.~Heo, F.~Nazarov, A.~Seeger, \emph{On radial and conical Fourier multipliers}, J.\ Geom.\ Anal.\ \textbf{21} (2011), 96--117; arXiv:1001.2789.
 \bibitem{HNS} Y.~Heo, F.~Nazarov, A.~Seeger, \emph{Radial Fourier multipliers in high dimensions}, Acta Math.\ \textbf{206} (2011), 55--92; arXiv:0902.0943.
+\bibitem{Lai} X.~Lai, \emph{Radial Fourier multipliers in the plane}, public since 16~December 2026 (code repository of the author, \url{https://github.com/XudongLai-HitMath/Radial-Fourier-multipliers}); Hexagon preprint 2612.04146v2 (19~December 2026), 48~pp., \url{https://hexagonmath.org/2612.04146v2}.
+\bibitem{Lai2} X.~Lai, \emph{Radial Fourier multipliers on a fixed annulus}, public since 16~December 2026 (code repository of the author, \url{https://github.com/XudongLai-HitMath/Radial-Fourier-multipliers}); Hexagon preprint 2612.04130v2 (19~December 2026), 37~pp., \url{https://hexagonmath.org/2612.04130v2}; not refereed; automated assistance disclosed by the author.
+\bibitem{LS26} \emph{Local smoothing for the Euclidean wave equation}, manuscript without named human authors, 59~pp., dated October 25, 2026 (one version; not refereed; automated generation disclosed by the authors); a link is in the bibliography of X.~Wang, arXiv:2611.30274 (2026).
+\bibitem{Te} F.~Temur, \emph{The square function estimates for cones in arbitrary dimensions and elliptic quadrics}, arXiv:2611.07085 (2026), preprint; automated assistance disclosed by the author.
+\bibitem{Te3} F.~Temur, \emph{The square function estimate for the cone in four dimensions}, arXiv:2610.12681 (8~October 2026), preprint.
+\bibitem{CLS3} \emph{Critical local smoothing for the three-dimensional wave equation}, manuscript without named human authors, 165~pp., dated 24~September 2026, public since 6~October 2026 (one version; not refereed; automated generation disclosed by the authors), DOI 10.83295/ty8r-9mmj.
+\bibitem{GWZ} L.~Guth, H.~Wang, R.~Zhang, \emph{A sharp square function estimate for the cone in $\R^3$}, Ann.\ of Math.\ (2) \textbf{192} (2020), no.~2, 551--581; arXiv:1909.10693.
 \bibitem{GOPSS} L.~Grafakos, D.~Oliveira e Silva, M.~Pramanik, A.~Seeger, B.~Stovall, \emph{Some problems in harmonic analysis}, arXiv:1701.06637 (2017), Problem~10 (A.~Seeger).
 \bibitem{BD} J.~Bourgain, C.~Demeter, \emph{The proof of the $\ell^2$ decoupling conjecture}, Ann.\ of Math.\ \textbf{182} (2015), 351--389.
 \bibitem{Cl} L.~Cladek, \emph{Radial Fourier multipliers in $\R^3$ and $\R^4$}, Anal.\ PDE \textbf{11} (2018), 467--498; arXiv:1610.03201.
-\bibitem{GHLW} S.~Gan, D.~He, X.~Li, S.~Wu, \emph{On local smoothing estimates for wave equations}, arXiv:2502.05973 (2025).
+\bibitem{GHLW} S.~Gan, D.~He, X.~Li, S.~Wu, \emph{On local smoothing estimates for wave equations}, arXiv:2502.05973 (2025; v2, January 2026).
 \end{thebibliography}
 \end{document}

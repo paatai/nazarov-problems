@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+Claims: for 1 <= p <= 4/3, all n and all real f on {-1,1}^n: E|f|^p - |Ef|^p <= (pi/2)^{(4-3p)/2} E|grad f|^p, so (2/pi)^{(4-3p)/2} <= c_p <= T_p <= 1, with equality on the left at p = 1 and p = 4/3 (N207; the case p = 1 is N206); complete proofs of both inputs: |Tg| <= sqrt(pi/2) max|g|, and |Eg|^4 + E|Tg|^4 <= E g^4 with exact verification code.
+Time: Mon Dec 21 10:32:59 PM PST 2026
+md5 of constructor_A.md: 95976eac8cf6c833acd508580ac44843

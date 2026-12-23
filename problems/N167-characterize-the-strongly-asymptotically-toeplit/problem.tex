@@ -1,3 +1,4 @@
+% Curated by Paata Ivanisvili
 % Nazarov problem collection -- N167
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
@@ -47,9 +48,9 @@ For $\varphi(0)=0$, $\varphi\ne\mathrm{id}$, the answer is known: $C_\varphi$ is
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
 \item \emph{Results of the source} \cite{NS}: if $|\varphi|<1$ a.e.\ on $\partial U$, then $C_\varphi$ is SAT (Prop.~3.1); for $\varphi(0)=0$ the converse holds (Prop.~3.2); an inner function $\varphi\ne\mathrm{id}$ never induces an SAT operator (Thm.~3.3); but if $\varphi$ extends continuously to a closed arc $J\subset\partial U$ mapped into $\partial U$, $|\varphi|<1$ a.e.\ on $\partial U\setminus J$, and $\|\varphi'\|_\infty<1$, then $C_\varphi$ is SAT (Thm.~3.4). Thus ``$|\varphi|<1$ a.e.'' is sufficient but not necessary when $\varphi(0)\ne0$.
-\item \emph{Reduction.} Given weak asymptotic Toeplitzness (the WAT conjecture, problem N166), SAT is equivalent to $\lim_n\sum_{k\ge n}|\widehat{\varphi^n}(k)|^2=0$ (catalog analysis of \cite{NS}).
+\item \emph{Reduction} (remark of this project). By the WAT conjecture of \cite{NS}, which is now a theorem (problem N166), $S^{*n}C_\varphi S^n\to0$ in the weak operator topology if $\varphi$ is not a rotation. For such $\varphi$, SAT is equivalent to $\lim_n\sum_{k\ge n}|\widehat{\varphi^n}(k)|^2=0$, as (A) and (B) below show.
 \item \emph{Later work does not characterize SAT for $\varphi(0)\ne0$.} \v{C}u\v{c}kovi\'c--Nikpour \cite{CN} treat adjoints ($C_\varphi^*$ is not SAT for non-rotation automorphisms); Duna--Gagne--Gu--Shapiro \cite{DGGS} treat products of composition operators and their adjoints; Lindstr\"om--Miihkinen--Mleczko--Norrbo \cite{LMMN} give function-theoretic characterizations of uniformly and mean weakly asymptotically Toeplitz weighted composition operators, and the abstract says only ``We also investigate strong and weak asymptotic Toeplitzness''. Further 2017--2026 papers (on Dirichlet series spaces, weighted Bergman spaces, inner projections) concern other settings.
-\item \emph{Most recent confirmation of openness.} No explicit restatement of the problem after 2013 was found; the 2023 paper \cite{LMMN} is consistent with SAT being uncharacterized (openness check of 2026-12-06).
+\item \emph{Most recent confirmation of openness.} Shapiro states the problem explicitly in \cite[p.~137]{Sh10}: ``The problem of characterizing those holomorphic selfmaps $\varphi$ for which $C_\varphi$ is asymptotically Toeplitz is, as far as I know, still open.'' (There ``asymptotically Toeplitz'' means strong convergence.) No explicit restatement after 2013 was found; the 2023 paper \cite{LMMN} is consistent with SAT being uncharacterized (openness check of 2026-12-06).
 \end{itemize}
 
 \section{Our progress}
@@ -102,13 +103,17 @@ operators and Banach spaces of \cite{LMMN}; and the corresponding question for t
 address.
 \end{quote}
 
-{\raggedright
+\smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
+
+{\raggedright\smallskip\noindent
 Audit record: \texttt{targets/sat-composition/AUDIT.md}.\\
 Paper: Curated by Paata Ivanisvili, \emph{Strongly asymptotically Toeplitz composition operators} (\texttt{paper/sat-composition/main.pdf}, 13~pp.; paper final, passed two independent paper audits).\par}
 
 \small
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{NS} F.~Nazarov, J.~H.~Shapiro, \emph{On the Toeplitzness of composition operators}, Complex Var.\ Elliptic Equ.\ \textbf{52} (2007), 193--210.
+\bibitem{Sh10} J.~H.~Shapiro, \emph{Composition operators $\heartsuit$ Toeplitz operators}, in: Five Lectures in Complex Analysis, Contemp.\ Math.\ \textbf{525}, Amer.\ Math.\ Soc., Providence, RI, 2010, 117--139.
 \bibitem{CN} \v{Z}.~\v{C}u\v{c}kovi\'c, M.~Nikpour, \emph{On the Toeplitzness of the adjoint of composition operators}, J.\ Math.\ Anal.\ Appl.\ \textbf{408} (2013), 541--546.
 \bibitem{DGGS} C.~Duna, M.~Gagne, C.~Gu, J.~Shapiro, \emph{Toeplitzness of products of composition operators and their adjoints}, J.\ Math.\ Anal.\ Appl.\ \textbf{410} (2014), 577--584.
 \bibitem{LMMN} M.~Lindstr\"om, S.~Miihkinen, P.~Mleczko, D.~Norrbo, \emph{The Toeplitzness of weighted composition operators on Banach spaces of holomorphic functions}, Complex Var.\ Elliptic Equ.\ \textbf{69} (2024), 1195--1213; published online 2023.

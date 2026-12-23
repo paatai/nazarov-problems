@@ -1,0 +1,5 @@
+A=1.50 b=0.40 y=0.10 log N_1=120
+j=1: slope/sqrt(cbar) in [0.0e+00, 1.000];  log(N'/P')/log N = 0.964 in [0.125, 6.0];  |log(|xi|/N')| after t_{j+1}: 2.2e-03;  |g_{j+1}|/gamma_j = 1.000;  log|Phi|/log N = 1.278 <= 4.30
+j=2: slope/sqrt(cbar) in [0.0e+00, 1.000];  log(N'/P')/log N = 0.970 in [0.125, 6.0];  |log(|xi|/N')| after t_{j+1}: 2.7e-08;  |g_{j+1}|/gamma_j = 1.001;  log|Phi|/log N = 1.400 <= 4.30
+j=3: slope/sqrt(cbar) in [0.0e+00, 1.000];  log(N'/P')/log N = 0.972 in [0.125, 6.0];  |log(|xi|/N')| after t_{j+1}: 0.0e+00;  |g_{j+1}|/gamma_j = 1.000;  log|Phi|/log N = 1.568 <= 4.30
+j=4: slope/sqrt(cbar) in [0.0e+00, 1.000];  log(N'/P')/log N = 0.974 in [0.125, 6.0];  |log(|xi|/N')| after t_{j+1}: 0.0e+00;  |g_{j+1}|/gamma_j = 1.000;  log|Phi|/log N = 1.741 <= 4.30

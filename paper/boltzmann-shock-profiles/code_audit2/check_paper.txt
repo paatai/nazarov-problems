@@ -1,0 +1,26 @@
+(A) Lemma 2.1
+   violations: 0
+(A2) Lemma 2.2: sup over s, tau of LHS/(S^{s/2} K(tau))
+   max ratio (finite, uniform in s): 1.831
+(B) lattice collisions: symmetry and conservation, coarse lattice h = 0.25, N = 3, eta = 0.5
+   lattice points: 128
+   energy error of the experiment: 7.1e-15; relative deviation Gamma_ij^kl vs Gamma_kl^ij: 0.077 (Monte Carlo)
+(C) Lemma 5.2 on random states with P fixed: min of (production of |xi| + 3 rho P)/(rho m2), full kernel, no cut-off
+   min = 0.443 (positive: production controls rho*m2 up to C rho P)
+(D) Lemma 9.2: max over v,v_*,tau of g E[|xi|^{-1} e^{-tau|v|/(2|xi|)}]/K_0(tau)
+   max ratio = 1.29 (bounded)
+(E) (10.7): max of <K(t)>/(4^{2l} 4^{-m(1-gamma)} E_1(tau)(1+|log tau|+log(4^{m-l}/alpha))), l = 0, b = 1
+   max ratio = 14.3 (bounded; log factor needed near coinciding velocities)
+(F) (10.11): max over |mu|<=1 of ((1+mu)/2)^{5/4}+((1-mu)/2)^{5/4}+0.15(1-|mu|)-1
+   0.0000 at mu = -1.000
+(G) jump conditions, entropy flux, threshold
+   M=1.050: flux error 3.6e-15, H_inf/j = 0.0001, T+/T- = 1.0495, formula 1.0495, Delta/(jT-) = 2.456
+   M=1.500: flux error 3.6e-15, H_inf/j = 0.0640, T+/T- = 1.4948, formula 1.4948, Delta/(jT-) = 2.733
+   M=1.938: flux error 8.9e-16, H_inf/j = 0.2396, T+/T- = 1.9988, formula 1.9988, Delta/(jT-) = 2.840
+   M=3.000: flux error 4.3e-14, H_inf/j = 0.8503, T+/T- = 3.6667, formula 3.6667, Delta/(jT-) = 2.933
+   M=10.000: flux error 1.4e-12, H_inf/j = 3.8476, T+/T- = 32.1231, formula 32.1231, Delta/(jT-) = 2.994
+(H) Lemma 10.3, Step 3: sum_{p>=1} 4^{3/2-(q-3/2)p} <= 2*4^{3-q}, and second sum <= 2*4^{(q-2)(m-l)}
+   q=3.0: 1.1429 <= 2.0000; 1.1429 <= 2
+   q=3.5: 0.5333 <= 1.0000; 1.0667 <= 2
+   q=5.0: 0.0630 <= 0.1250; 1.0079 <= 2
+   q=9.0: 0.0002 <= 0.0005; 1.0000 <= 2

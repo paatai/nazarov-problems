@@ -1,0 +1,14 @@
+identity d=3 s=1.40 (Gaussian): LHS 26.2741622955  RHS 26.2741622955  rel.diff 8.1e-15
+identity d=3 s=2.00 (Gaussian): LHS 23.6322503055  RHS 23.6322503055  rel.diff 1.8e-14
+identity d=3 s=2.60 (Gaussian): LHS 29.4783158676  RHS 29.4783158877  rel.diff 6.8e-10
+identity d=2 s=1.30 : LHS 17.29794503  RHS 17.29794505  rel.diff 1.2e-09
+identity d=2 s=1.70 : LHS 20.12425157  RHS 20.12425158  rel.diff 7.7e-10
+spectral d=3 s=1.40 |x|=0.0 : Q_x 4.06372290  sum 4.06372290  rel.diff 1.6e-13  min part 4.24e-36
+spectral d=3 s=1.40 |x|=0.5 : Q_x 4.26069398  sum 4.26069398  rel.diff 2.0e-13  min part 1.53e-17
+spectral d=3 s=1.40 |x|=1.2 : Q_x 3.86694591  sum 3.86694591  rel.diff 2.7e-12  min part 1.98e-10
+spectral d=3 s=2.00 |x|=0.0 : Q_x 13.04841968  sum 13.04841968  rel.diff 1.6e-13  min part 5.07e-35
+spectral d=3 s=2.00 |x|=0.5 : Q_x 12.31508543  sum 12.31508543  rel.diff 1.7e-14  min part 4.23e-17
+spectral d=3 s=2.00 |x|=1.2 : Q_x 7.94088934  sum 7.94088934  rel.diff 3.7e-12  min part 5.16e-10
+spectral d=3 s=2.60 |x|=0.0 : Q_x 40.05450111  sum 40.05450111  rel.diff 1.1e-11  min part 6.71e-34
+spectral d=3 s=2.60 |x|=0.5 : Q_x 32.57669481  sum 32.57669531  rel.diff 1.5e-08  min part 7.23e-17
+spectral d=3 s=2.60 |x|=1.2 : Q_x 13.00291102  sum 13.00291227  rel.diff 9.7e-08  min part 8.28e-10

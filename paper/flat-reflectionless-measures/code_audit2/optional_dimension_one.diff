@@ -1,0 +1,49 @@
+--- a/main.tex
++++ b/main.tex
+@@ -116,7 +116,7 @@
+ Theorem~\ref{th:inf} does not assume any lower bound for $\mu$. We do not claim that reflectionless measures without a lower bound have stationary potentials.
+ 
+ \subsection{What was known}\label{ss:known}
+-For $d=2$ Theorem~\ref{th:main} is due to Jaye and Nazarov \cite[Proposition~8.5 of the arXiv version]{JN14}, who also assume that the Cauchy transform is bounded in $L^2(\mu)$; they used it for a new proof of the theorem of Mattila, Melnikov and Verdera. For $n=1$ and every $d$ Tolsa \cite[after Question~4.10]{Tol26} records the question as answered by \cite{JN14}; the proof in \cite{JN14} is written for the plane. For $2\le n\le d-1$ the question was open. In his survey for the International Congress of 2026, Tolsa writes that it is not known whether the reflectionless measures are flat ``even in the $n$-Ahlfors regular case with $n=d-1$'', and he states the question for measures with $\mu(B(x,r))\le Cr^n$ \cite[Question~4.10]{Tol26}; see also \cite[Section~1]{Tol25}. For $d\ge3$ Theorem~\ref{th:main} is new as far as we know.
++For $d=2$ Theorem~\ref{th:main} is due to Jaye and Nazarov \cite[Proposition~8.5 of the arXiv version]{JN14}, who also assume that the Cauchy transform is bounded in $L^2(\mu)$; they used it for a new proof of the theorem of Mattila, Melnikov and Verdera. For $n=1$ and every $d$ Tolsa \cite[after Question~4.10]{Tol26} records the question as answered by \cite{JN14}; the proof in \cite{JN14} is written for the plane, and we give a proof for every $d$ in Section~\ref{ss:one}. For $2\le n\le d-1$ the question was open. In his survey for the International Congress of 2026, Tolsa writes that it is not known whether the reflectionless measures are flat ``even in the $n$-Ahlfors regular case with $n=d-1$'', and he states the question for measures with $\mu(B(x,r))\le Cr^n$ \cite[Question~4.10]{Tol26}; see also \cite[Section~1]{Tol25}. For $d\ge3$ Theorem~\ref{th:main} is new as far as we know.
+ 
+ Chen, Liu and Liu \cite{CLL26} (unrefereed preprint) proved, for every $n$, that a reflectionless measure is flat if it coincides with a flat measure outside a ball, or if it is carried by a Lipschitz graph whose height $v$ has finite energy $\iint|v(x)-v(y)|^2|x-y|^{-n-1}\,d\mu(x)\,d\mu(y)$ and whose density is an $L^2$ perturbation of a constant. In the first case they do not assume the lower bound in \eqref{eq:AD} at small scales. For AD-regular measures these statements follow from Theorem~\ref{th:blowdown}, because $E(x_0,R)\to0$ as $R\to\infty$; in the second case $E(x_0,R)^2\le CR^{-2n-2}\iint_{B(x_0,R)^2}|v(x)-v(y)|^2\,d\mu\,d\mu\le C'R^{-n-1}$.
+ 
+@@ -644,6 +644,37 @@
+ \subsection{Where the codimension enters}
+ The results of Sections~\ref{s:prelim} and~\ref{s:flat} hold for all $1\le n<d$. Sections~\ref{s:pot}--\ref{s:proof} use $n=d-1$ in an essential way, because the function with gradient $K$ is harmonic only in this case. What matters is the dimension of the affine hull of the support. \emph{Let $1\le n<d$, and let $\mu$ be an $n$-AD-regular reflectionless measure on $\R^d$ whose support is contained in an affine $(n+1)$-plane $H$. Then $\mu$ is flat.} Indeed, we may assume that $0\in H$. Then \eqref{eq:AD} and \eqref{eq:pairing} involve only points of the support and the kernel $x/|x|^{n+1}$, and every Lipschitz function on $H$ with compact support extends to such a function on $\R^d$. So we may regard $\mu$ as a measure on $H\cong\R^{n+1}$ and apply Theorem~\ref{th:main} with $d=n+1$.
+ 
++\subsection{Dimension one}\label{ss:one}
++For $n=1$ the curvature of Menger and Melnikov can replace the potential. \emph{Let $d\ge2$. Every $1$-AD-regular reflectionless measure $\mu$ on $\R^d$ is flat.} So the question of Jaye and Nazarov has a positive answer for $n=1$ and every $d$.
++
++\begin{proof}
++Let $n=1$, so $K(x)=x/|x|^2$. By translation and dilation we may assume that $\dist(0,\Sigma)=1$. For $x,y\in\Sigma$, $x\ne y$, let $L_x$ be the line through $0$ and $x$, and
++\[
++c(x,y)=\frac{2\dist(y,L_x)}{|y||x-y|};
++\]
++this is the inverse of the radius of the circle through $0,x,y$. Since $\dist(y,L_x)^2|x|^2=|x|^2|y|^2-(x\cdot y)^2$, a direct computation gives Melnikov's identity
++\begin{equation}\label{eq:curv}
++K(x)\cdot K(y)+K(x-y)\cdot K(x)+K(y-x)\cdot K(y)=\tfrac12c(x,y)^2 .
++\end{equation}
++
++\emph{Bounds.} Let $x_1\in\Sigma$ with $|x_1|=1$. Lemma~\ref{le:trunc} at $x_1$, the bound $|K(y)-K(y-x_1)|\le C|y-x_1|^{-2}$ for $|y-x_1|\ge2$, and \eqref{eq:annuli} give, since $|K|\le C/\rho$ on $B_{\rho+1}\setminus B_{\rho-1}$ for $\rho\ge4$ and $|K|\le1$ on $\Sigma$,
++\begin{equation}\label{eq:Krho}
++\Bigl|\int_{B_\rho}K\,d\mu\Bigr|\le C\qquad(\rho\ge1).
++\end{equation}
++Let $N\ge8$, let $\eta(x)=1$ for $|x|\le N/4$, $\eta(x)=0$ for $|x|\ge N/2$ and $\eta(x)=2-4|x|/N$ otherwise, and let $X$ be a Lipschitz field on $\R^d$ with compact support and $X=\eta K$ on $\Sigma$. By \eqref{eq:Krho} for the balls $\{\eta>t\}$, $0<t<1$, the vector $w=\int X\,d\mu=\int_0^1\int_{\{\eta>t\}}K\,d\mu\,dt$ satisfies $|w|\le C$. Let $\psi\ge0$ be a function with support in $B_2$, Lipschitz constant at most $C$ and $\int\psi\,d\mu=1$. We use the $i$-th component of \eqref{eq:IE3} for $f=X_i-w_i\psi$ and $E=B_N$, and add over $i$. Since $|y||X(y)|\le1$ on $\Sigma$, $|g_f(x)|\le CN|x|^{-2}$ for $|x|\ge N$, so the integrals over $\{|x|\ge N\}$ are at most $C$. By \eqref{eq:IE2} with $B_4\subset B_N$, by $g_\psi(x)=K(x)+O(|x|^{-2})$ for $|x|\ge4$, and by \eqref{eq:Krho}, $|I_{B_N}(\psi)|\le C$. Hence
++\[
++J:=\frac12\iint_{B_N\times B_N}K(x-y)\cdot\bigl(X(x)-X(y)\bigr)\,d\mu(x)\,d\mu(y)\qquad\text{satisfies}\qquad|J|\le C .
++\]
++
++\emph{The curvature is integrable.} Let $m(x,y)=\min(\eta(x),\eta(y))$. By \eqref{eq:curv} and symmetry
++\[
++J=\iint_{B_N\times B_N}\Bigl[\tfrac14m(x,y)\,c(x,y)^2-\tfrac12m(x,y)\,K(x)\cdot K(y)+(\eta(x)-\eta(y))_+\,K(x-y)\cdot K(x)\Bigr]d\mu(x)\,d\mu(y).
++\]
++The integral of $m(x,y)K(x)\cdot K(y)$ equals $\int_0^1\bigl|\int_{\{\eta>t\}}K\,d\mu\bigr|^2dt\le C$. The last term is at most $4/(N|x|)$ in modulus. So its integral over $\{|x|\ge N/8\}$ is at most $C$. If $|x|<N/8$, then $\eta(x)=1$, and $\eta(y)<1$ only for $|y|\ge N/4$; for these $y$ we have $K(x-y)=-K(y)+O(|x|/N^2)$. So for $|x|<N/8$ the integral of $(\eta(x)-\eta(y))_+K(x-y)$ in $y$ is $b+O(|x|/N)$ with a vector $b$ that does not depend on $x$, $|b|\le C$, and by \eqref{eq:Krho} the integral of the last term over $\{|x|<N/8\}$ is at most $C$, too. Therefore $\iint m\,c^2\,d\mu\,d\mu\le C$. Let $N\to\infty$: the function $c^2$ is integrable with respect to $\mu\times\mu$.
++
++\emph{End of the proof.} There is a constant $\kappa>1$ with $\mu(B_{\kappa\rho}\setminus B_\rho)\ge\rho$ for $\rho\ge2$. Let $A_\rho=(B_{\kappa\rho}\setminus B_\rho)\times B_{\kappa\rho}$. The integral of $c^2$ over $A_\rho$ tends to $0$ as $\rho\to\infty$, and $|y||x-y|\le2\kappa^2\rho^2$ on $A_\rho$. So for every $\rho\ge2$ there is a line $L$ with $\int_{B_{\kappa\rho}}\dist(y,L)^2\,d\mu(y)\le o(\rho^3)$. Hence $E(x_1,\kappa\rho-1)\to0$ as $\rho\to\infty$, and $\mu$ is flat by Theorem~\ref{th:blowdown}.
++\end{proof}
++
+ \subsection*{Acknowledgments}
+ The proofs in this paper were generated using Grok Bot using Grok Build.
+ 

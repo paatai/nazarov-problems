@@ -1,0 +1,13 @@
+Lemma 4.1: constant 4.270933, h -1.4784, s 0, b 0.594; bound at h = 0.99, b = 2: 3.995317 < 4: True
+worst case of |S(u)-q| for alpha = .56, beta = .28: h = 1: 1.99456, h = .99: 1.99819
+best sqrt(alpha^2+2 alpha beta): 0.79851 at alpha = 0.5743, beta = 0.268; beta = 0: 0.73205
+best sqrt(alpha^2+2 alpha beta) with the point p(-u) as well: 0.79851 at alpha = 0.5743, beta = 0.268; beta = 0: 0.73205
+ball: n, best log(I/|K|), log(6 sqrt n), Theta, n beta/4 = n/4
+      1 0.8360 1.7918 1.11655  (t of the lemma: 0.8374)
+      2 1.1261 2.1383 1.06509  (t of the lemma: 1.1270)
+      3 1.3085 2.3411 1.04500  (t of the lemma: 1.3091)
+     10 1.8807 2.9431 1.01414  (t of the lemma: 1.8809)
+    100 3.0201 4.0943 1.00144  (t of the lemma: 3.0201)
+   1000 4.1702 5.2456 1.00014  (t of the lemma: 4.1702)
+Reuleaux triangle: area 2.8187 (exact 2.8191), min over t of I = 8.6504 at t = 0.55, (1+4.64 sqrt2)|K| = 21.315, Theta = 1.0065
+Remark 3.4: max over n of (1+4.64 sqrt n)/sqrt(pi n) = 3.1820 at n = 1, limit 2.6178

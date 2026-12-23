@@ -1,0 +1,11 @@
+norm check [np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0)]
+d= 4 min r 1.0000, moment errors max 3.4e-15, dU 0.00000000 formula 0.00000000, U(1,b)=1.00000000
+d= 5 min r 0.0013, moment errors max 2.7e-10, dU 0.19502642 formula 0.19502642, U(1,b)=0.99999981
+d= 6 min r 0.0000, moment errors max 4.4e-15, dU 0.34010455 formula 0.34010456, U(1,b)=1.00000000
+d= 7 min r 0.0000, moment errors max 2.6e-13, dU 0.44387673 formula 0.44387673, U(1,b)=1.00000000
+d= 8 min r 0.0000, moment errors max 4.9e-15, dU 0.51864265 formula 0.51864265, U(1,b)=1.00000000
+d=11 min r 0.0000, moment errors max 5.6e-15, dU 0.64579217 formula 0.64579216, U(1,b)=1.00000000
+d=3 a,b 1 0 -5.5011550870176507e-14
+d=3 a,b 2 1 -3.1780134079895106e-15
+d=3 a,b 1 3 -2.3120394487818885e-14
+d=3 a,b 3 3 -9.07121600057792e-14

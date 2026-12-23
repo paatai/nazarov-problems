@@ -1,0 +1,6 @@
+1  steps: 4000 cases OK
+2  CC and Pi+z': 378350 sites OK
+3  tube of blocks: 300000 sites, largest |projection|/(a/2) = 0.269 < 1: OK
+4  from the ball to the plate: 600000 points OK
+5  |S(CC)|/(7h a) in d=3, 12 complete enumerations: between 2.67 and 3.85 (bounded): OK
+ALL CHECKS PASSED

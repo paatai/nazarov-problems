@@ -1,0 +1,15 @@
+l=5 q=1: N=8 arcs, length 0.2500 pi > pi/5, covering number 1; claimed maximum 2(l-1)q = 8 
+l=5 q=2: N=18 arcs, length 0.2222 pi > pi/5, covering number 2; claimed maximum 2(l-1)q = 16  <-- exceeded
+l=5 q=3: N=28 arcs, length 0.2143 pi > pi/5, covering number 3; claimed maximum 2(l-1)q = 24  <-- exceeded
+l=6 q=1: N=10 arcs, length 0.2000 pi > pi/6, covering number 1; claimed maximum 2(l-1)q = 10 
+l=6 q=2: N=22 arcs, length 0.1818 pi > pi/6, covering number 2; claimed maximum 2(l-1)q = 20  <-- exceeded
+l=6 q=3: N=34 arcs, length 0.1765 pi > pi/6, covering number 3; claimed maximum 2(l-1)q = 30  <-- exceeded
+l=7 q=1: N=12 arcs, length 0.1667 pi > pi/7, covering number 1; claimed maximum 2(l-1)q = 12 
+l=7 q=2: N=26 arcs, length 0.1538 pi > pi/7, covering number 2; claimed maximum 2(l-1)q = 24  <-- exceeded
+l=7 q=3: N=40 arcs, length 0.1500 pi > pi/7, covering number 3; claimed maximum 2(l-1)q = 36  <-- exceeded
+l=8 q=1: N=14 arcs, length 0.1429 pi > pi/8, covering number 1; claimed maximum 2(l-1)q = 14 
+l=8 q=2: N=30 arcs, length 0.1333 pi > pi/8, covering number 2; claimed maximum 2(l-1)q = 28  <-- exceeded
+l=8 q=3: N=46 arcs, length 0.1304 pi > pi/8, covering number 3; claimed maximum 2(l-1)q = 42  <-- exceeded
+l=9 q=1: N=16 arcs, length 0.1250 pi > pi/9, covering number 1; claimed maximum 2(l-1)q = 16 
+l=9 q=2: N=34 arcs, length 0.1176 pi > pi/9, covering number 2; claimed maximum 2(l-1)q = 32  <-- exceeded
+l=9 q=3: N=52 arcs, length 0.1154 pi > pi/9, covering number 3; claimed maximum 2(l-1)q = 48  <-- exceeded

@@ -1,0 +1,106 @@
+===== check_spaces.py
+seminorm: closed form 5.28635525316  quadrature 5.28635525316
+Hardy   : closed form 6.18606307894  quadrature 6.18606307894
+
+ s     1/D_s (sharp)   H_s (Lemma 2.1)   c_s
+ 0.51   1538.509        4900.0            98.0247
+ 0.55   64.020001       180.0             18.1183
+ 0.6    16.45642        40.0              8.22598
+ 0.7    4.0126074       7.5               3.42261
+ 0.8    1.4991735       2.2222222         1.94365
+ 0.9    0.51866199      0.625             1.30171
+ 0.95   0.22546303      0.24691358        1.12246
+ 0.99   0.040913929     0.041649313       1.02082
+ 0.999  0.0040089321    0.0040160481      1.00201
+
+largest quotient left side / right side over 4000 random exponential sums (must be <= 1):
+  hardy       0.84160424
+  Splus       0.99999999
+  Sminus/c_s  0.98180133
+  L2          0.99999755
+  sup         0.33063427
+  f0          0.36542724
+  der         0.99999569
+exit code 0
+===== check_manifold.py
+Theorems 1 and 3: kappa = beta*sum a_k^{1/2} e_k, so |kappa|_{K_1}^2 = beta^2 N is unbounded in N
+  N  m    beta  sup|x|  [x]_{3/4}  |x|_{L2}  |x'|_{L2}  lower   upper (6.2)  sup e^{ct}|x|/sup|x|  max t*int_t|x'|^2/bound(ii)
+   5 0.0 0.05  0.0696   0.1169     0.0406    0.0791    0.0694  0.0918       1.000                 0.167
+  10 0.0 0.05  0.0707   0.1270     0.0406    0.1119    0.0980  0.1302       1.000                 0.160
+  20 0.0 0.05  0.0707   0.1290     0.0406    0.1582    0.1385  0.1842       1.000                 0.160
+  40 0.0 0.05  0.0707   0.1291     0.0406    0.2237    0.1959  0.2604       1.000                 0.160
+   5 0.0 0.20  0.2781   0.4675     0.1605    0.3173    0.2032  0.7126       1.000                 0.024
+  10 0.0 0.20  0.2824   0.5068     0.1602    0.4483    0.2858  1.0274       1.000                 0.022
+  20 0.0 0.20  0.2824   0.5145     0.1601    0.6333    0.4042  1.4535       1.000                 0.022
+  40 0.0 0.20  0.2824   0.5147     0.1601    0.8950    0.5716  2.0554       1.000                 0.022
+   5 0.5 0.05  0.0686   0.1146     0.0376    0.0789    0.0483  0.2178       1.000                 0.013
+  10 0.5 0.05  0.0695   0.1234     0.0371    0.1117    0.0682  0.3096       1.000                 0.012
+  20 0.5 0.05  0.0693   0.1248     0.0369    0.1580    0.0965  0.4376       1.000                 0.012
+  40 0.5 0.05  0.0693   0.1247     0.0369    0.2236    0.1365  0.6186       1.000                 0.012
+
+Theorem 2: spectrum of A_+ = {1,1/2,1/4} (eps = 1/4), A_- = -2^-n, random data
+  N=10 sup|x|=0.094 gamma=0.488   int|x|^2/bound=0.258   int|x'|^2/bound=0.124
+  N=10 sup|x|=0.164 gamma=0.628   int|x|^2/bound=0.300   int|x'|^2/bound=0.054
+  N=10 sup|x|=0.087 gamma=0.473   int|x|^2/bound=0.349   int|x'|^2/bound=0.121
+  N=20 sup|x|=0.062 gamma=0.423   int|x|^2/bound=0.230   int|x'|^2/bound=0.239
+  N=20 sup|x|=0.089 gamma=0.478   int|x|^2/bound=0.387   int|x'|^2/bound=0.114
+  N=20 sup|x|=0.066 gamma=0.432   int|x|^2/bound=0.489   int|x'|^2/bound=0.111
+  N=40 sup|x|=0.082 gamma=0.464   int|x|^2/bound=0.501   int|x'|^2/bound=0.069
+  N=40 sup|x|=0.165 gamma=0.630   int|x|^2/bound=0.155   int|x'|^2/bound=0.095
+  N=40 sup|x|=0.331 gamma=0.961   int|x|^2/bound=0.032   int|x'|^2/bound=0.003
+exit code 0
+===== check_large_and_traces.py
+Proposition 1.2: x_0 = R e^{-t}, x_n(0) = delta 2^{-n/2}
+  R=1.5 delta=0.1  |eps|=0.03158  2|B|sup|x| <= 1.59828   int_0^{2^-n}|x_n'|^2/delta^2, n=2,6,10,14: ['0.35952', '0.153', '0.1577', '0.15801']
+  R=1.1 delta=0.02  |eps|=0.01522  2|B|sup|x| <= 1.13366   int_0^{2^-n}|x_n'|^2/delta^2, n=2,6,10,14: ['0.27811', '0.021168', '0.0089951', '0.0090578']
+  R=1.01 delta=0.002  |eps|=0.001909  2|B|sup|x| <= 1.01386   int_0^{2^-n}|x_n'|^2/delta^2, n=2,6,10,14: ['0.26327', '0.012447', '0.00085854', '0.00013186']
+
+Theorem 4(b), example A = diag(1;2^-k;-2^-n): c_n = sum_{k!=n} eta_k/(n-k) 2^n/(2^n+2^k+1)
+  min_{n>=16} 8 sqrt(n) c_n = 10.070
+  N=   10  sum_{n<=N} c_n^2 = 4.6471   sum_{k<=N} eta_k^2 = 2.9692
+  N=  100  sum_{n<=N} c_n^2 = 11.6939   sum_{k<=N} eta_k^2 = 3.1710
+  N= 1000  sum_{n<=N} c_n^2 = 16.5946   sum_{k<=N} eta_k^2 = 3.2430
+  N= 4000  sum_{n<=N} c_n^2 = 18.9381   sum_{k<=N} eta_k^2 = 3.2672
+
+  general choice (8.6): a_k, b_n with ratio 1/16 and spread spectral measures; bounds (8.8)
+  violations of (8.8): 0
+
+Theorem 4(a), second case: positive scales 2^-k, k<N, negative spectrum {-1,-1/2} (eps = 1/2)
+  N=10  max sup|x|/|h| = 1.0000  (Theorem: <= 2)
+  N=20  max sup|x|/|h| = 1.0000  (Theorem: <= 2)
+  N=40  max sup|x|/|h| = 1.0000  (Theorem: <= 2)
+  N=80  max sup|x|/|h| = 1.0000  (Theorem: <= 2)
+
+Two-sided example of Theorem 4(b), truncated to N scales, trace delta h_1: sup|q(0)|/delta^2 grows like (log N)^{1/2}
+  N=   10  |q(0)|/delta^2 = 2.1822
+  N=  100  |q(0)|/delta^2 = 3.4204
+  N= 1000  |q(0)|/delta^2 = 4.0737
+  N= 4000  |q(0)|/delta^2 = 4.3518
+exit code 0
+===== check_linear_obstruction.py
+min_{n>=16} 8 sqrt(n) c_n = 10.195 (must be >= 1)
+sum_{n<=N} c_n^2 for N=10,100,1000,3000: [ 5.114 12.162 17.062 18.945]
+general choice (8.6): violations of (8.8) for q_nk = int w_n E_k dt: 0
+exit code 0
+===== check_s0.py
+m = 0.99, r_0 = tanh(pi^2/(4 artanh m)) = 0.731652
+w = R^{-2(s-1/2)} fixed.  min |kappa|_{K_s}/[x]_s for N scales, and its factor per scale;
+prediction for R -> infinity: factor r_0/w if w > r_0 (kernel), factor -> 1 if w < r_0 (no kernel)
+  R=  10 w=0.95 s=0.51114   N=12: 0.01157  N=18: 0.003327 (factor 0.8124)  N=24: 0.0009482 (factor 0.8112)   predicted: 0.7702
+  R=  10 w=0.88 s=0.52776   N=12: 0.01652  N=18: 0.006996 (factor 0.8666)  N=24: 0.00309 (factor 0.8727)   predicted: 0.8314
+  R=  10 w=0.6 s=0.61092   N=12: 0.04059  N=18: 0.03421 (factor 0.9719)  N=24: 0.03133 (factor 0.9854)   predicted: -> 1
+  R= 100 w=0.95 s=0.50557   N=12: 0.007963  N=18: 0.001716 (factor 0.7743)  N=24: 0.0003657 (factor 0.7728)   predicted: 0.7702
+  R= 100 w=0.88 s=0.51388   N=12: 0.01206  N=18: 0.003981 (factor 0.8314)  N=24: 0.001336 (factor 0.8336)   predicted: 0.8314
+  R= 100 w=0.6 s=0.55546   N=12: 0.03569  N=18: 0.02933 (factor 0.9678)  N=24: 0.02638 (factor 0.9825)   predicted: -> 1
+exit code 0
+===== check_s0_onesided.py
+m = 0.99, R = 10;  min |kappa|/[x]_s for N = 6, 12, 18, 24
+  s = 0.51  one-sided: ['0.4073', '0.387', '0.3813', '0.3782']
+  s = 0.51  two-sided: ['0.04425', '0.01126', '0.003143', '0.0008684']
+  s = 0.52  one-sided: ['0.4094', '0.3892', '0.3834', '0.3804']
+  s = 0.52  two-sided: ['0.0465', '0.01413', '0.005048', '0.001829']
+  s = 0.55  one-sided: ['0.4144', '0.3944', '0.3887', '0.3857']
+  s = 0.55  two-sided: ['0.05212', '0.02365', '0.0143', '0.009662']
+  s = 0.7   one-sided: ['0.4056', '0.3885', '0.3837', '0.3811']
+  s = 0.7   two-sided: ['0.06576', '0.05553', '0.05144', '0.04982']
+exit code 0

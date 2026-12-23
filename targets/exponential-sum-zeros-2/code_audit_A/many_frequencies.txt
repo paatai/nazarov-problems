@@ -1,0 +1,26 @@
+Curated by Paata Ivanisvili
+n=3: 168 configurations (0 skipped: precision), largest excess/r = 0.7634
+     excess/r=0.7634: 8 zeros in a disc of radius 7.860 (|centre|=0.00); frequencies circle, prescribed zeros point of radius 0.36; 8 zeros in |z|<=9
+     excess/r=0.7634: 8 zeros in a disc of radius 7.860 (|centre|=0.00); frequencies circle, prescribed zeros point of radius 0.90; 8 zeros in |z|<=9
+     excess/r=0.7634: 8 zeros in a disc of radius 7.860 (|centre|=0.00); frequencies circle, prescribed zeros point of radius 1.80; 8 zeros in |z|<=9
+     excess/r=0.7633: 8 zeros in a disc of radius 7.860 (|centre|=0.00); frequencies circle, prescribed zeros point of radius 3.00; 8 zeros in |z|<=9
+n=6: 119 configurations (0 skipped: precision), largest excess/r = 0.8185
+     excess/r=0.8185: 17 zeros in a disc of radius 14.661 (|centre|=0.00); frequencies circle, prescribed zeros point of radius 1.80; 17 zeros in |z|<=18
+     excess/r=0.8185: 17 zeros in a disc of radius 14.661 (|centre|=0.00); frequencies circle, prescribed zeros point of radius 6.00; 17 zeros in |z|<=18
+     excess/r=0.8184: 17 zeros in a disc of radius 14.662 (|centre|=0.00); frequencies circle, prescribed zeros circle of radius 0.72; 17 zeros in |z|<=18
+     excess/r=0.8123: 17 zeros in a disc of radius 14.772 (|centre|=0.00); frequencies circle, prescribed zeros three of radius 0.72; 17 zeros in |z|<=18
+n=12: 167 configurations (1 skipped: precision), largest excess/r = 0.7119
+     excess/r=0.7119: 25 zeros in a disc of radius 19.666 (|centre|=0.00); frequencies circle, prescribed zeros circle of radius 7.20; 25 zeros in |z|<=24
+     excess/r=0.6996: 23 zeros in a disc of radius 17.153 (|centre|=0.00); frequencies circle, prescribed zeros circle of radius 1.44; 23 zeros in |z|<=24
+     excess/r=0.6996: 23 zeros in a disc of radius 17.153 (|centre|=0.00); frequencies circle, prescribed zeros point of radius 1.44; 23 zeros in |z|<=24
+     excess/r=0.6996: 23 zeros in a disc of radius 17.153 (|centre|=0.00); frequencies circle, prescribed zeros point of radius 3.60; 23 zeros in |z|<=24
+n=24: 166 configurations (2 skipped: precision), largest excess/r = 0.6895
+     excess/r=0.6895: 47 zeros in a disc of radius 34.808 (|centre|=0.00); frequencies circle, prescribed zeros circle of radius 2.88; 47 zeros in |z|<=36
+     excess/r=0.6895: 47 zeros in a disc of radius 34.808 (|centre|=0.00); frequencies circle, prescribed zeros point of radius 2.88; 47 zeros in |z|<=36
+     excess/r=0.6895: 47 zeros in a disc of radius 34.808 (|centre|=0.00); frequencies circle, prescribed zeros point of radius 7.20; 47 zeros in |z|<=36
+     excess/r=0.6895: 47 zeros in a disc of radius 34.808 (|centre|=0.00); frequencies circle, prescribed zeros point of radius 14.40; 47 zeros in |z|<=36
+n=40: 61 configurations (0 skipped: precision), largest excess/r = 0.5000
+     excess/r=0.5000: 59 zeros in a disc of radius 39.999 (|centre|=0.00); frequencies circle, prescribed zeros three of radius 40.00; 59 zeros in |z|<=60
+     excess/r=0.4539: 66 zeros in a disc of radius 59.478 (|centre|=0.00); frequencies three, prescribed zeros random of radius 40.00; 66 zeros in |z|<=60
+     excess/r=0.4258: 63 zeros in a disc of radius 56.358 (|centre|=0.05); frequencies three, prescribed zeros point of radius 40.00; 63 zeros in |z|<=60
+     excess/r=0.4124: 56 zeros in a disc of radius 41.221 (|centre|=0.00); frequencies rcircle, prescribed zeros two of radius 40.00; 62 zeros in |z|<=60

@@ -1,0 +1,131 @@
+--- a/main.tex
++++ b/main.tex
+@@ -36,7 +36,7 @@
+ \keywords{Bodies of constant width, Blaschke--Lebesgue problem, effective radius, completion, Brunn--Minkowski inequality, spherical bodies of constant width, symmetries of a simplex}
+ 
+ \begin{abstract}
+-Let $r_n$ be the radius of the ball in $\R^n$ whose volume is the smallest volume of a body of constant width $2$. In 1988 Schramm asked to show that $\lim r_n$ exists and to compute it. We prove that the limit $r_\infty$ exists. More precisely, $r_{kn}\le(6\sqrt n)^{1/n}r_n$ for all $k,n\ge1$. We also prove that $r_\infty\ge\frac{14\sqrt2}{25}=0.7919\ldots$, so the limit is larger than Schramm's lower bound $\sqrt3-1=0.7320\ldots$. The known upper bound is $0.89071\ldots$, by Arman, Bondarenko, Nazarov, Prymak and Radchenko. We give a formula for $r_\infty$ as an infimum over single bodies of constant width in all dimensions, and we show that the corresponding limit on the sphere exists for every width. Finally we prove that $0.89071\ldots$ is the exact value of the limit in two symmetric classes: for the bodies that are invariant under all permutations of the coordinates, or only under the permutations inside $o(n/\log n)$ blocks of coordinates, and for the bodies with the symmetries of a regular simplex. On the exponential scale this answers a question of Arman, Bondarenko, Prymak and Radchenko.
++Let $r_n$ be the radius of the ball in $\R^n$ whose volume is the smallest volume of a body of constant width $2$. In 1988 Schramm asked to show that $\lim r_n$ exists and to compute it. We prove that the limit $r_\infty$ exists. More precisely, $r_{kn}\le(6\sqrt n)^{1/n}r_n$ for all $k,n\ge1$. We also prove that $r_\infty\ge\frac{14\sqrt2}{25}=0.7919\ldots$, so the limit is larger than Schramm's lower bound $\sqrt3-1=0.7320\ldots$. The known upper bound is $0.89071\ldots$, by Arman, Bondarenko, Nazarov, Prymak and Radchenko. We give a formula for $r_\infty$ as an infimum over single bodies of constant width in all dimensions, and we show that the corresponding limit on the sphere exists for every width. Finally we prove that $0.89071\ldots$ is the exact value of the limit in two symmetric classes: for the bodies that are invariant under all permutations of the coordinates, or only under the permutations inside $o(n/\log n)$ blocks of coordinates, and for the bodies with the symmetries of a regular simplex. On the exponential scale this gives a positive answer to a question of Arman, Bondarenko, Prymak and Radchenko about the second class.
+ \end{abstract}
+ 
+ \maketitle
+@@ -44,7 +44,7 @@
+ \section{Introduction}
+ 
+ \subsection{The problem}
+-A \emph{convex body} is a compact convex set in $\R^n$ with interior points. It has \emph{constant width} $w$ if its support function $h_K(u)=\max_{x\in K}\ip xu$ satisfies $h_K(u)+h_K(-u)=w$ for all unit vectors $u$. We write $|\cdot|$ for the volume of a set and for the Euclidean norm of a vector, $B^n$ for the closed unit ball of $\R^n$, and $\kappa_n=|B^n|$. By the isodiametric inequality a body of constant width $2$ has at most the volume $\kappa_n$. The \emph{Blaschke--Lebesgue problem} asks for the smallest volume. For $n=2$ the minimizer is the Reuleaux triangle \cite{Bla15,Leb14}. For $n=3$ the minimizers are the two Meissner tetrahedra, according to the unrefereed preprint \cite{Liu26}. For every $n\ge4$ the problem is open. This paper is about large $n$.
++A \emph{convex body} is a compact convex set in $\R^n$ with interior points. It has \emph{constant width} $w$ if its support function $h_K(u)=\max_{x\in K}\ip xu$ satisfies $h_K(u)+h_K(-u)=w$ for all unit vectors $u$. We write $|\cdot|$ for the volume of a set and for the Euclidean norm of a vector, $B^n$ for the closed unit ball of $\R^n$, and $\kappa_n=|B^n|$. By the isodiametric inequality a body of constant width $2$ has at most the volume $\kappa_n$. The \emph{Blaschke--Lebesgue problem} asks for the smallest volume. For $n=2$ the minimizer is the Reuleaux triangle \cite{Bla15,Leb14}. For $n=3$ the minimizers are, up to congruence, the two Meissner tetrahedra, according to the unrefereed preprint \cite{Liu26}. For every $n\ge4$ the problem is open. This paper is about large $n$.
+ 
+ The \emph{effective radius} of a body $K\subset\R^n$ is $r(K)=(|K|/\kappa_n)^{1/n}$. Let
+ \[
+@@ -82,7 +82,7 @@
+ $r_\infty\ge\frac{14\sqrt2}{25}=0.7919\ldots$
+ \end{theorem}
+ 
+-Together with \eqref{eq:upper} we have $0.7919<r_\infty<0.8908$. In particular $r_\infty>\sqrt3-1=0.7320\ldots$, so the lower bound in \eqref{eq:schramm} is not asymptotically sharp. We found no earlier improvement of it in high dimensions.
++Together with \eqref{eq:upper} we have $0.7919<r_\infty<0.8908$. In particular $r_\infty>\sqrt3-1=0.7320\ldots$, so the lower bound in \eqref{eq:schramm} is not asymptotically sharp. In 2025 it was still the best known lower bound \cite[Section~6.3.1]{AF25}, and we found no later improvement in high dimensions.
+ 
+ For a body $K\subset\R^n$ of constant width $2$ let
+ \begin{equation}\label{eq:FK}
+@@ -97,7 +97,7 @@
+ $r_\infty=\inf_{n\ge1}\inf_K\Theta(K)$, where $K$ runs over all bodies of constant width $2$ in $\R^n$.
+ \end{theorem}
+ 
+-So every single body of constant width, in any dimension, gives an upper bound for $r_\infty$, and these bounds are arbitrarily close to $r_\infty$.
++So every single body of constant width, in any dimension, gives an upper bound for $r_\infty$, and the best of these bounds are arbitrarily close to $r_\infty$.
+ 
+ The same method works on the sphere. Let $\bS^n\subset\R^{n+1}$ be the unit sphere with its rotation invariant measure $\mu_n$ and its geodesic distance, let $B_n(\varrho)$ be a closed ball of radius $\varrho$ in $\bS^n$, and for $0<w<\pi$ let
+ \[
+@@ -116,7 +116,7 @@
+ \begin{equation}\label{eq:Mn}
+ M_n=\{v\in\R^n:\ |v_+|^2+(|v_-|+\sqrt2)^2\le4\}.
+ \end{equation}
+-They are invariant under all permutations of the coordinates. Arman, Bondarenko, Prymak and Radchenko \cite{ABPR25} considered the orthogonal projection $U_n$ of $M_{n+1}$ to the hyperplane $\{x\in\R^{n+1}:\sum x_i=0\}$, which we identify with $\R^n$. It is a body of constant width $2$ with the symmetries of a regular $n$-simplex: for a certain regular simplex $\Delta\subset\R^n$ every isometry of $\R^n$ that maps $\Delta$ onto itself also maps $U_n$ onto itself. They proved that $r(U_n)\le r_0+o(1)$ (Theorem~1.4 there and the remark after it), and they asked \cite[Question~1.3]{ABPR25}: ``Is $U_n$ the minimizer of the volume among all bodies of constant width in $\mathbb E^n$ having symmetries of a regular simplex?'' We show that the answer is positive on the exponential scale, and that $M_n$ has the same property.
++They are invariant under all permutations of the coordinates. Arman, Bondarenko, Prymak and Radchenko \cite{ABPR25} considered the orthogonal projection $U_n$ of $M_{n+1}$ to the hyperplane $\{x\in\R^{n+1}:\sum x_i=0\}$, which we identify with $\R^n$. It is a body of constant width $2$ with the symmetries of a regular $n$-simplex: for a certain regular simplex $\Delta\subset\R^n$ every isometry of $\R^n$ that maps $\Delta$ onto itself also maps $U_n$ onto itself. They proved that $r(U_n)\le r_0+o(1)$ and $2|U_n|\ge|M_{n+1}|$ (Theorem~1.4 there and the remark after it), and they asked \cite[Question~1.3]{ABPR25}: ``Is $U_n$ the minimizer of the volume among all bodies of constant width in $\mathbb E^n$ having symmetries of a regular simplex?'' We show that the answer is positive on the exponential scale, and that $M_n$ has the analogous property among the bodies that are invariant under all permutations of the coordinates.
+ 
+ Let $\{1,\dots,n\}$ be divided into $k$ non-empty blocks of sizes $n_1,\dots,n_k$, and let $G$ be the group of all permutations of the coordinates that map every block onto itself. For $k=1$ this is the group of all permutations. For $x\in\R^n$ let $\gap_G(x)$ be the product, over all blocks $b$, of the $n_b-1$ differences of consecutive numbers in the ordered list of the coordinates of $x$ in the block $b$. For a compact set $K$ let
+ \[
+@@ -133,7 +133,7 @@
+ 
+ In a fixed dimension the theorem says nothing about the volume, only about the functional $\Phi_G$. For $n=2$ the body $U_n$ is the Reuleaux triangle, so the answer to Question~1.3 is yes. According to unrefereed texts of 2026 it is also yes for $n=3$ \cite[Theorem~1]{Pry26}, but for every fixed $n\ge4$ the body $U_n$ is not even a local minimizer among the bodies with its symmetries \cite[Theorems~1.1 and~A.1]{Wan26}. By part (c) one can gain at most a factor $e^{o(n)}$ in this class.
+ 
+-By part (b) an example with an effective radius below $r_0-\eps$ in high dimensions cannot be invariant under the permutations inside $o(n/\log n)$ blocks. Danzer conjectured that a body of constant width of smallest volume has the symmetry group of a regular simplex; see \cite[p.~3]{ABPR25}. For $n=3$ this is false by \cite{Liu26}. If it were true for infinitely many $n$, then Theorems~\ref{thm:limit} and~\ref{thm:sym}(c) would give $r_\infty=r_0$.
++By part (b) an example with an effective radius below $r_0-\eps$ in high dimensions cannot be invariant under the permutations inside $o(n/\log n)$ blocks. Danzer conjectured that a body of constant width of smallest volume has the symmetry group of a regular simplex; see \cite[p.~3]{ABPR25}. For $n=3$ this is false by \cite[Corollary~2]{Pry26}, and also by \cite{Liu26}. If it were true for infinitely many $n$, then Theorems~\ref{thm:limit} and~\ref{thm:sym}(c) would give $r_\infty=r_0$.
+ 
+ As far as we know, the results of this paper are new, except for the case $w=\frac\pi2$ of Theorem~\ref{thm:sphere}, which is contained in \cite{Rad26}.
+ 
+@@ -144,7 +144,7 @@
+ 
+ \emph{Theorem~\ref{thm:sphere}.} We use the products $k^{-1/2}(q_1,\dots,q_k)$ of points $q_i$ of a spherical body $K$, and the Gaussian measure in place of the volume. For $w>\frac\pi2$ we pass to the polar bodies, which have constant width $\pi-w$.
+ 
+-\emph{Theorem~\ref{thm:sym}.} Let $X\in K$ be a point with $\gap_G(X)=\Phi_G(K)$, let $w$ be the normal of $K$ at $X$, and let $Z=X-2w\in K$ be the opposite point. The function $\log\gap_G$ is concave on the set of the vectors with increasing coordinates. So $\gap_G(Q)\le\gap_G(X)$ for every such vector $Q$ with $|Q-Z|\le2$, whether $Q$ belongs to $K$ or not. For every $y\in M_n$ with increasing coordinates we construct such a $Q$ with $\gap_G(Q)\ge\gap_G(y)$. This proves (a). For (b) and (c) we show that the volume of an invariant convex body is $e^{n+o(n)}\prod_bn_b!$ times the largest product of gaps.
++\emph{Theorem~\ref{thm:sym}.} Let $X\in K$ be a point with $\gap_G(X)=\Phi_G(K)$, let $\theta$ be the unit normal of $K$ at $X$, and let $Z=X-2\theta\in K$ be the opposite point. The function $\log\gap_G$ is concave on the set of the vectors with increasing coordinates. So $\gap_G(Q)\le\gap_G(X)$ for every such vector $Q$ with $|Q-Z|\le2$, whether $Q$ belongs to $K$ or not. For every $y\in M_n$ with increasing coordinates we construct such a $Q$ with $\gap_G(Q)\ge\gap_G(y)$. This proves (a). For (b) and (c) we show that the volume of an invariant convex body is $e^{n+o(n)}\prod_bn_b!$ times the largest product of gaps.
+ 
+ \section{Preliminaries}\label{s:prelim}
+ 
+@@ -223,7 +223,7 @@
+ \end{proposition}
+ 
+ \begin{proof}
+-We write the points of $\R^{kn}$ as $k^{-1/2}(y_1,\dots,y_k)$ with $y_i\in\R^n$. Let $P$ be the set of these points with $y_1,\dots,y_k\in K$. For two points of $P$ with the components $q_i$ and $q_i'$ the square of the distance is $\frac1k\sum|q_i-q_i'|^2\le4$. By Lemma~\ref{lem:completion} there is a body $L\supset P$ of constant width $2$ in $\R^{kn}$. Let $k^{-1/2}(y_1,\dots,y_k)\in L$. Its distance from every point of $P$ is at most $2$. The points $q_i\in K$ can be chosen independently, so
++We write the points of $\R^{kn}$ as $k^{-1/2}(y_1,\dots,y_k)$ with $y_i\in\R^n$. Let $P$ be the set of these points with $y_1,\dots,y_k\in K$. For two points of $P$ with the components $q_i$ and $q_i'$ the square of the distance is $\frac1k\sum|q_i-q_i'|^2\le4$, with equality if $|q_i-q_i'|=2$ for all $i$. So $P$ has diameter $2$, and by Lemma~\ref{lem:completion} there is a body $L\supset P$ of constant width $2$ in $\R^{kn}$. Let $k^{-1/2}(y_1,\dots,y_k)\in L$. Its distance from every point of $P$ is at most $2$. The points $q_i\in K$ can be chosen independently, so
+ \begin{equation}\label{eq:split}
+ 4\ge\max_{q_1,\dots,q_k\in K}\frac1k\sum_{i=1}^k|y_i-q_i|^2=\frac1k\sum_{i=1}^kF_K(y_i)^2 .
+ \end{equation}
+@@ -282,7 +282,7 @@
+ \[
+ r_\infty^n\le\Bigl(\frac n{2\pi e}\Bigr)^{n/2}(1+4.64\sqrt n)\,r_n^n\kappa_n\le\frac{1+4.64\sqrt n}{\sqrt{\pi n}}\,r_n^n\le4\,r_n^n .
+ \]
+-We do not know an estimate for the speed with which $r_n$ approaches $r_\infty$ from above.
++We do not know an upper bound for $r_n-r_\infty$ that tends to $0$.
+ \end{remark}
+ 
+ \section{The lower bound}\label{s:lower}
+@@ -516,16 +516,16 @@
+ For $V=\R^n$ this is Theorem~\ref{thm:sym}(a).
+ 
+ \begin{proof}
+-If all $n_b=1$, both sides are $1$. Otherwise let $X$ and $\Lambda$ be as in Lemma~\ref{lem:max}, and let $w=\Lambda/|\Lambda|$.
++If all $n_b=1$, both sides are $1$. Otherwise let $X$ and $\Lambda$ be as in Lemma~\ref{lem:max}, and let $\theta=\Lambda/|\Lambda|$.
+ 
+-\emph{Step 1: the opposite point.} By \eqref{eq:Lammon} $X$ is the point of $K$ with the outer normal $w$. By Lemma~\ref{lem:basic}(b) $Z=X-2w$ is the only point of $K$ with $\ip Z{-w}=h_K(-w)$. Let $P=-Z$. We claim that $P$ is nondecreasing in every block. Let $i<j$ be two positions in one block, and let $\tau$ exchange these coordinates. Then $\tau Z\in K$, so $0\le\ip{Z-\tau Z}{-w}=-(Z_i-Z_j)(w_i-w_j)$. If $w_i<w_j$, this gives $Z_i\ge Z_j$. If $w_i=w_j$, then $\ip{\tau Z}{-w}=\ip Z{-w}$, so $\tau Z=Z$ by uniqueness, and $Z_i=Z_j$. This proves the claim.
++\emph{Step 1: the opposite point.} By \eqref{eq:Lammon} $X$ is the point of $K$ with the outer normal $\theta$. By Lemma~\ref{lem:basic}(b) $Z=X-2\theta$ is the only point of $K$ with $\ip Z{-\theta}=h_K(-\theta)$. Let $P=-Z$. We claim that $P$ is nondecreasing in every block. Let $i<j$ be two positions in one block, and let $\tau$ exchange these coordinates. Then $\tau Z\in K$, so $0\le\ip{Z-\tau Z}{-\theta}=-(Z_i-Z_j)(\theta_i-\theta_j)$. If $\theta_i<\theta_j$, this gives $Z_i\ge Z_j$. If $\theta_i=\theta_j$, then $\ip{\tau Z}{-\theta}=\ip Z{-\theta}$, so $\tau Z=Z$ by uniqueness, and $Z_i=Z_j$. This proves the claim.
+ 
+ For $x\in\R^n$ let $\rev x$ be the vector $x$ with the order of the coordinates reversed in every block. Then $\rev Z\in K$, so
+ \begin{equation}\label{eq:rev}
+ |P-\rev P|=|Z-\rev Z|\le2 .
+ \end{equation}
+ 
+-\emph{Step 2: comparison.} Let $Q\in C$ and $|P+Q|\le2$. We claim that $E(Q)\le E(X)$. We have $X+P=2w$, so $\ip{Q-X}w=\ip{Q+P}w-\ip{X+P}w\le2-2=0$. Hence $\ip\Lambda{Q-X}\le0$, and $E(Q)\le E(X)$ because $E$ is concave on $C$. (We do not claim that $Q\in K$.)
++\emph{Step 2: comparison.} Let $Q\in C$ and $|P+Q|\le2$. We claim that $E(Q)\le E(X)$. We have $X+P=2\theta$, so $\ip{Q-X}\theta=\ip{Q+P}\theta-\ip{X+P}\theta\le2-2=0$. Hence $\ip\Lambda{Q-X}\le0$, and $E(Q)\le E(X)$ because $E$ is concave on $C$. (We do not claim that $Q\in K$.)
+ 
+ \emph{Step 3: the choice of $Q$.} Let $y\in M_n\cap C$. We construct $Q\in C$ with $E(Q)\ge E(y)$ and $|P+Q|\le2$. Then $E(y)\le E(Q)\le E(X)$ by Step~2. Since $y$ is arbitrary, this proves the proposition.
+ 
+@@ -645,7 +645,7 @@
+ \]
+ Since $M_n$ belongs to the class, the smallest effective radius is at most $r(M_n)$ and at least $e^{-2\eta_n}r(M_n)$. By Lemma~\ref{lem:Mn} it tends to $r_0$.
+ 
+-(c) Let $H=\{x\in\R^{n+1}:\sum x_i=0\}$. The projections of the $n+1$ standard unit vectors to $H$ are the vertices of a regular $n$-simplex in $H$ with centre $0$, and the isometries of $H$ that map it onto itself are the permutations of the coordinates. So after an isometry of $\R^n$ onto $H$ the class consists of the bodies $K\subset H$ of constant width $2$ in $H$ that are invariant under the group $S_{n+1}$ of all permutations of the $n+1$ coordinates. Let $\Phi=\Phi_{S_{n+1}}$ on $\R^{n+1}$. By Proposition~\ref{prop:gaps} with $V=H$
++(c) Let $H=\{x\in\R^{n+1}:\sum x_i=0\}$. The projections of the $n+1$ standard unit vectors to $H$ are the vertices of a regular $n$-simplex in $H$ with centre $0$, and the isometries of $H$ that map it onto itself are the permutations of the coordinates. They do not depend on the size of the simplex. So after an isometry of $\R^n$ onto $H$ the class consists of the bodies $K\subset H$ of constant width $2$ in $H$ that are invariant under the group $S_{n+1}$ of all permutations of the $n+1$ coordinates. Let $\Phi=\Phi_{S_{n+1}}$ on $\R^{n+1}$. By Proposition~\ref{prop:gaps} with $V=H$
+ \begin{equation}\label{eq:PhiH}
+ \Phi(K)\ge\Phi(M_{n+1}).
+ \end{equation}
+@@ -665,7 +665,7 @@
+ 
+ (3) \emph{The sphere.} The value of the limit in Theorem~\ref{thm:sphere} is known only for $w=\frac\pi2$ \cite{Rad26}. For bounds see \cite{HPS26}, and \cite{Pul26} for $w=\frac{2\pi}3$ (unrefereed preprint).
+ 
+-(4) \emph{Fixed dimension.} Has $M_n$ the smallest volume among the bodies of constant width $2$ in $\R^n$ that are invariant under all permutations of the coordinates? For $U_n$ and the symmetries of a regular simplex the answer to the corresponding question is negative if $n\ge4$ \cite{Wan26}.
++(4) \emph{Fixed dimension.} Which bodies have the smallest volume in the classes of Theorem~\ref{thm:sym}, if $n$ is fixed? Among the bodies that are invariant under all permutations of the coordinates $M_n$ is not a minimizer already for $n=2$, because the Reuleaux triangles with the axis $x_1=x_2$ belong to this class. In the class with the symmetries of a regular simplex $U_n$ is not a minimizer if $n\ge4$ \cite{Wan26}.
+ 
+ \subsection*{Acknowledgments}
+ The proofs in this paper were generated using Grok Bot using Grok Build.
+@@ -678,6 +678,9 @@
+ \bibitem[ABPR25]{ABPR25}
+ A.~Arman, A.~Bondarenko, A.~Prymak and D.~Radchenko, \emph{Small volume bodies of constant width with tetrahedral symmetries}, SIGMA Symmetry Integrability Geom. Methods Appl. \textbf{21} (2025), Paper No.~109, 8~pp.; arXiv:2406.18428.
+ 
++\bibitem[AF25]{AF25}
++S.~Artstein-Avidan and D.~I.~Florentin, \emph{An in-depth study of ball-bodies}, arXiv:2505.09200v3 (18 May 2025).
++
+ \bibitem[Bla15]{Bla15}
+ W.~Blaschke, \emph{Konvexe Bereiche gegebener konstanter Breite und kleinsten Inhalts}, Math. Ann. \textbf{76} (1915), no.~4, 504--513.
+ 

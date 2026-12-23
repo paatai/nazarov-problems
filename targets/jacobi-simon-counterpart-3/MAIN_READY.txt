@@ -1,0 +1,12 @@
+Curated by Paata Ivanisvili
+
+Target jacobi-simon-counterpart-3 (problem N149), constructor A. Main result ready 05:15 PT, 22 December 2026.
+md5 of constructor_A.md: ffc2c7d5a1b1d428d22d4e65e5280f51
+
+Status: PARTIAL. The natural criterion (Lukic's decomposition of the Verblunsky coefficients of J into pieces oscillating at the zeros of A) is false; the corrected criterion is proved for coefficients of bounded variation modulo a period (interior multiplicities <= 6, multiplicity <= 2 at +-2).
+
+Claims (all proved; Theorem 6 of the sheet is used as recorded):
+Theorem 1. A has a zero of multiplicity >= 6 at sqrt2 and A(-sqrt2) != 0: explicit alpha with the natural decomposition and Lambda_A(J) = infinity, and explicit alpha' without it (even Simon's filter condition fails) and Lambda_A(J) finite. Hence Lukic's modified conjecture on the circle fails in both directions for real coefficients with multiplicities 3, 3, 1, 1 at pi/4, -pi/4, 0, pi.
+Theorem 2. The same with a zero of multiplicity >= 4 at 1, a zero of multiplicity >= 2 at the edge 2 and A(-1) != 0.
+Theorem 3. For interior multiplicities <= 6, mu(+-2) <= 2 and real alpha -> 0 of bounded variation modulo a period: Lambda_A(J(alpha)) is finite iff alpha = sum of pieces with Lukic's conditions + N_3(pieces) + l^2, with the explicit cubic normal form N_3. Corollary 1: for interior multiplicities <= 4 and A(+-2) != 0 the natural criterion is correct in this class. Corollary 2: at every zero of multiplicity 6 at 2cos(theta), theta in pi Q, with 3theta noncritical, the natural criterion fails in both directions; the same for multiplicity 4 or 6 with a zero of multiplicity 2 at 2 and 2theta noncritical.
+Conjecture C (not proved): Theorem 3 for all real alpha -> 0.

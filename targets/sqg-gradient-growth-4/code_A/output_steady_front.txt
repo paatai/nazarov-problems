@@ -1,0 +1,12 @@
+Curated by Paata Ivanisvili
+iterations 51 d 7.244014416096789e-12 mu 1.0249116786375552 residual (grid) 4.090942515300178e-11 |phi|_inf 0.018942536093106012
+even part of phi / b: 3.437272640473179
+strain at O, O'', P, Q: 0.5914764242951943 -0.596873693843972 -0.5914764242949428 0.596831514028545
+t=0.0 slope O 0.017 slope*exp(-lam0 t) 0.017 | theta/b on axis at y=.2,.5,1,2,pi: [0.665 1.03  0.804 1.286 1.001] | L2 dev 0.0069 (0s)
+t=0.6 slope O 0.022 slope*exp(-lam0 t) 0.015 | theta/b on axis at y=.2,.5,1,2,pi: [0.808 0.732 0.894 1.207 0.984] | L2 dev 0.0087 (8s)
+t=1.2 slope O 0.033 slope*exp(-lam0 t) 0.016 | theta/b on axis at y=.2,.5,1,2,pi: [0.999 0.631 0.979 1.154 0.997] | L2 dev 0.0123 (17s)
+t=1.8 slope O 0.050 slope*exp(-lam0 t) 0.017 | theta/b on axis at y=.2,.5,1,2,pi: [0.991 0.709 0.904 1.121 0.988] | L2 dev 0.0166 (24s)
+t=2.4 slope O 0.069 slope*exp(-lam0 t) 0.017 | theta/b on axis at y=.2,.5,1,2,pi: [0.723 0.804 0.948 1.109 0.968] | L2 dev 0.0211 (31s)
+t=3.0 slope O 0.102 slope*exp(-lam0 t) 0.017 | theta/b on axis at y=.2,.5,1,2,pi: [0.723 0.771 0.989 1.107 0.989] | L2 dev 0.0257 (39s)
+t=3.6 slope O 0.126 slope*exp(-lam0 t) 0.015 | theta/b on axis at y=.2,.5,1,2,pi: [0.861 0.836 0.998 1.101 0.942] | L2 dev 0.0305 (46s)
+t=4.2 slope O 0.167 slope*exp(-lam0 t) 0.014 | theta/b on axis at y=.2,.5,1,2,pi: [0.948 0.881 0.996 1.102 0.95 ] | L2 dev 0.0352 (56s)

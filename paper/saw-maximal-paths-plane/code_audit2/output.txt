@@ -1,0 +1,25 @@
+Curated by Paata Ivanisvili
+
+== python3 stairs_flow.py
+d=2 m=10: |L_m|=40 |D_m|=4  max load on levels 0..5: 1.0000 0.0000 1.0000 0.0000 1.0000 0.0000  disjoint chains 4 of 4, property of the lemma: True
+d=2 m=40: |L_m|=160 |D_m|=4  max load on levels 0..5: 1.0000 0.0000 1.0000 0.0000 1.0000 0.0000  disjoint chains 4 of 4, property of the lemma: True
+d=3 m=12: |L_m|=578 |D_m|=92  max load on levels 0..5: 1.0000 0.9767 1.4884 1.7247 2.0989 1.7247  disjoint chains 92 of 92, property of the lemma: True
+d=3 m=24: |L_m|=2306 |D_m|=188  max load on levels 0..5: 1.0000 0.9303 1.4436 1.6435 2.0238 1.6435  disjoint chains 188 of 188, property of the lemma: True
+d=3 m=36: |L_m|=5186 |D_m|=284  max load on levels 0..5: 1.0000 0.8842 1.4012 1.5638 1.9360 1.5638  disjoint chains 284 of 284, property of the lemma: True
+d=4 m=12: |L_m|=4672 |D_m|=1064  max load on levels 0..5: 1.0000 1.9792 3.3076 5.0113 6.9973 5.0113  disjoint chains 800 of 1064, property of the lemma: None
+d=4 m=16: |L_m|=11008 |D_m|=1928  max load on levels 0..5: 1.0000 1.9654 3.2786 4.9607 6.9592 4.9607  disjoint chains 1916 of 1928, property of the lemma: None
+
+== python3 closure_gap.py
+fact 1 (no chord without open sites from f to f') holds: True
+fact 2 (no arc without open sites from f to Omega) holds: True
+literal third fact (N u f does not separate Omega from f') holds: True
+the component V of the complement of the closure of N that contains Omega reaches f': False
+sites of P with N on both sides, so that a chord from f to f crosses P in ONE open site: 17
+
+== python3 stairs_flow2.py (two minutes)
+(a) d=3 m=40: 984 sites; loads on levels 0..5 away from the coordinate planes 1.0000 0.5000 1.0000 0.7519 0.7617 0.7519 | bounds of the proof 1.0000 0.7500 1.0000 0.9375 1.0000 1.0000 | True
+(a) d=3 m=90: 3384 sites; loads on levels 0..5 away from the coordinate planes 1.0000 0.5000 1.0000 0.7519 0.7617 0.7519 | bounds of the proof 1.0000 0.7500 1.0000 0.9375 1.0000 1.0000 | True
+(a) d=4 m=36: 5936 sites; loads on levels 0..5 away from the coordinate planes 1.0000 0.6682 1.0000 0.7793 0.7815 0.6692 | bounds of the proof 1.0000 0.8333 1.0000 0.9722 1.0000 1.0000 | True
+(a) d=5 m=34: 2240 sites; loads on levels 0..5 away from the coordinate planes 1.0000 0.7515 1.0000 0.8134 0.6257 0.0000 | bounds of the proof 1.0000 0.8750 1.0000 0.9844 1.0000 1.0000 | True
+(b) d=4 m=20: disjoint chains 3048 of 3048
+(b) d=4 m=28: disjoint chains 6056 of 6056

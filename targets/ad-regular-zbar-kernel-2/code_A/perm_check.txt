@@ -1,0 +1,3 @@
+Curated by Paata Ivanisvili
+p - (|e1|^2-2) = 0
+Lemma 3.1 sum = 0

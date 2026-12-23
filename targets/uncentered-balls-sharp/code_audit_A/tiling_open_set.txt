@@ -1,0 +1,7 @@
+h = 1/16, |Z| = 545: g_k at 19 points: min 0.9995 max 1.0007 ; min of g_k - lower bound of Lemma 2(c): 0.1141 ; mean radius of the balls 0.172, quantiles 10%: 0.055 50%: 0.185 90%: 0.253
+h = 1/32, |Z| = 1824: g_k at 47 points: min 0.9980 max 1.0016 ; min of g_k - lower bound of Lemma 2(c): 0.0366 ; mean radius of the balls 0.170, quantiles 10%: 0.049 50%: 0.185 90%: 0.253
+h = 1/64, |Z| = 6804: g_k at 51 points: min 0.9960 max 1.0034 ; min of g_k - lower bound of Lemma 2(c): 0.0089 ; mean radius of the balls 0.169, quantiles 10%: 0.047 50%: 0.185 90%: 0.253
+slab, all mass on the medial axis: coverage at x_1 = 0.05 is 0.555 (not 1)
+slab, all mass on the medial axis: coverage at x_1 = 0.20 is 1.019 (not 1)
+slab, all mass on the medial axis: coverage at x_1 = 0.35 is 1.215 (not 1)
+slab, all mass on the medial axis: coverage at x_1 = 0.50 is 1.273 (not 1)

@@ -1,0 +1,4 @@
+Lemma 5.4: max relative error of the identity: 2.29e-59
+G= 5  sup |term|/(e^{-g x}+e^{-g(p-x)/2}) for parent, sibling, own bracket, children: ['0.3302', '0.3505', '9.604e-8', '0.03177']
+G= 8  sup |term|/(e^{-g x}+e^{-g(p-x)/2}) for parent, sibling, own bracket, children: ['0.0002836', '0.3442', '2.694e-16', '0.03937']
+G= 12  sup |term|/(e^{-g x}+e^{-g(p-x)/2}) for parent, sibling, own bracket, children: ['4.706e-44', '1.869e-5', '3.513e-34', '0.0007827']

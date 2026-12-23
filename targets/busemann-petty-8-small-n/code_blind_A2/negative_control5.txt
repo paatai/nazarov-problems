@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+unchanged                        verify5.cpp: ALL VERIFIED       verify5.py: ALL VERIFIED
+F: mu+0.002                      verify5.cpp: SOMETHING FAILED   verify5.py: SOMETHING FAILED
+Gamma: delta-5e-5                verify5.cpp: SOMETHING FAILED   verify5.py: SOMETHING FAILED
+Q: 2% smaller                    verify5.cpp: SOMETHING FAILED   verify5.py: SOMETHING FAILED
+P: 2e-4 smaller                  verify5.cpp: SOMETHING FAILED   verify5.py: SOMETHING FAILED
+one record deleted               verify5.cpp: SOMETHING FAILED   verify5.py: SOMETHING FAILED
+ball: k times 3                  verify5.cpp: SOMETHING FAILED   verify5.py: SOMETHING FAILED
+lambda ends at 2.2190            verify5.cpp: SOMETHING FAILED   verify5.py: SOMETHING FAILED
+strip: N+ smaller by 1e-4        verify5.cpp: SOMETHING FAILED   verify5.py: SOMETHING FAILED
+ball: C smaller by 0.02          verify5.cpp: SOMETHING FAILED   verify5.py: SOMETHING FAILED
+eta 1% smaller                   verify5.cpp: SOMETHING FAILED   verify5.py: SOMETHING FAILED
+empty: a multiplier negative     verify5.cpp: SOMETHING FAILED   verify5.py: SOMETHING FAILED

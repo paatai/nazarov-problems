@@ -1,0 +1,19 @@
+Lemma 3.2: inf_w r(w)/Z
+   parallelograms: [np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0)]
+   20 random measures with 3 directions: smallest 1.0131, median 1.1084
+   20 random measures with 4 directions: smallest 1.0719, median 1.2031
+   20 random measures with 6 directions: smallest 1.0970, median 1.2942
+   parallelogram + third direction of mass e: e, (inf r/Z - 1)/e: [(0.3, np.float64(0.443)), (0.1, np.float64(0.564)), (0.03, np.float64(0.624)), (0.01, np.float64(0.644)), (0.003, np.float64(0.651))]
+   disc (48 directions): 1.4531
+   bound 2(1-varpi_0) at the zero set of Phi, and the value just outside it, for 5 random measures:
+      varpi_0=0.3900  2(1-varpi_0)=1.2199  smallest value near the zero set=1.2199
+      varpi_0=0.4700  2(1-varpi_0)=1.0600  smallest value near the zero set=1.0600
+      varpi_0=0.4421  2(1-varpi_0)=1.1158  smallest value near the zero set=1.1158
+      varpi_0=0.4357  2(1-varpi_0)=1.1286  smallest value near the zero set=1.1286
+      varpi_0=0.4862  2(1-varpi_0)=1.0277  smallest value near the zero set=1.0277
+Lemma 4.1: ratio of the first moments N(omega_12)/N(omega) (mean removed), exact for finitely supported omega
+   2 directions: smallest 1.00000000  largest 1.0000
+   3 directions: smallest 1.02447470  largest 1.2567
+   4 directions: smallest 1.11203385  largest 1.3566
+   6 directions: smallest 1.17420561  largest 1.4513
+   hexagon, omega=(delta_l+delta_-l)/2 with l orthogonal to one direction: ratios of the first steps 1.16667 1.14286 1.13677 

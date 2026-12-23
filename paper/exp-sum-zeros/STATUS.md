@@ -1,10 +1,36 @@
+## Version 1.5 (20:58 PT, 22 December 2026): the abstract no longer calls the problem open; the paper stays FINAL
+
+The abstract still said that the problem remains open; only the dated note below it said that it is solved (`paper/exponential-polynomial-zeros`; problem N125). The abstract now says that the problem was open when the paper was written and has been solved since. Its last sentence, on what is missing, is deleted, because that question is answered too. The dated note is adapted.
+No theorem, proof or number of a statement changed. The author line is unchanged. The version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.5".
+Acknowledgments: standard acknowledgment sentence.
+15 pages. `main.tex` md5 `747e8f0b56b6552195c59e5814a29ca3`, `main.pdf` md5 `7cf2849d3d487bdd4889b78cd85671ce`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull boxes; only `main.tex` and `main.pdf` were copied here.
+The version before: `main.tex` md5 `51ba7844b347ba16a990111970821ccf`, `main.pdf` md5 `2a2593ffb04cbf0512bb64029f192f34`; its record follows.
+
+## Version 1.4 (06:48 PT, 22 December 2026): a quotation corrected; the paper stays FINAL
+
+Voorhoeve's result on small discs, quoted from the survey of van der Poorten, is on p. 28 (not p. 29) and is stated there for n >= 4 and radius at most 1/(8 Delta) (not n > 4). The page was read in the digital copy of the journal (image of the original page). Changed: abstract, Section 1.2 (item "The case l = 1"), last sentence of the dated note, version line. No theorem, proof or number of this paper changed. The constant 2/pi in the bound of Khovanskii and Yakovenko, (1.10c), was compared with the original (p. 108) and is correct in Section 1.2; no change. The corrections were found in the paper audits of `paper/exponential-polynomial-zeros` and in the record of N125. Exact text: `REVISIONS.md`, section "Version 1.4".
+15 pages. `main.tex` md5 `51ba7844b347ba16a990111970821ccf`, `main.pdf` md5 `2a2593ffb04cbf0512bb64029f192f34`.
+
+## Version 1.3 (05:51 PT, 22 December 2026): dated note that Problem 1 is solved; the paper stays FINAL
+
+Problem 1 has a positive answer: at most (n-1) + C r zeros in every disc of radius r, for all n and r (`paper/exponential-polynomial-zeros`; target `exponential-sum-zeros-2`, hostile audit VALID; the new paper is draft 1). A dated paragraph after the abstract says so and lists what is superseded: Theorem D (up to the values of the constants), the statements that Problem 1 is open, and the open questions of Section 8 ((8.2) and Question 8.2, both answered positively). Theorems A, B, C and E are not superseded. One reference added, version line changed. No theorem, proof or number changed.
+**The new paragraph was not read by the paper auditors.** Exact text: `REVISIONS.md`, section "Version 1.3". The line "Problem 1 remains open" in the older entries below is out of date.
+15 pages. `main.tex` md5 `ac5b3c40519d224c9fa0212375db99a3`, `main.pdf` md5 `c1d861f0fbb91483fac98cdc5f4adda7`.
+
+## Version 1.2 (01:03 PT, 22 December 2026): a statement on matrix integrals that would settle Problem 1 is cited; the paper stays FINAL
+
+By Theorem E, a theorem stated by J. Novak (arXiv:2203.10746v1, 2022, Theorem 1.2: the HCIZ integral has no zeros in a complex neighbourhood of 0 of the natural size, uniformly in n) would give a positive answer to Problem 1. Its proof is written there for Taylor coefficients of order at most n; the extension to orders up to a constant times n^2 (Section 4.7 there) is described as a mechanism, and we could not complete it. So Problem 1 is still called open. The last paragraph of the subsection on known results says so; one reference added. (Version 1.1 is the credit correction of 20 December 2026.)
+No theorem, proof or number changed. The version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.2".
+15 pages. `main.tex` md5 `09299c083aba5d1eeb46cd8ead09336a`, `main.pdf` md5 `ce96a5b9e867836ffdd219b588f21893`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+Version 1.1, the text before: `main.tex` md5 `dda2da7f64b0e5f6027cceb9a2517049`, `main.pdf` md5 `74a3245bdf32edc581c8cff693c456d4`; its record follows. The paper stays FINAL.
+
 # Status — paper/exp-sum-zeros
 
 - Target: exp-sum-zeros (P004-Q1; problem N125). Nazarov's Problem 1 from *On the theorems of Turán, Amrein–Berthier and
   Zygmund*, Zap. Nauchn. Sem. POMI 201 (1992), 117–123, p. 120 (motivating sentence at the bottom of p. 119); quoted verbatim
   in Russian, with translation and location, in §1.1, following `catalog/papers/P004.md` and `targets/exp-sum-zeros/NOTE.md`.
   The same question in Nazarov, Algebra i Analiz 5 (1993), §4.1 (lines 4773–4792 of the archived `paper.tex`) is quoted too.
-  **Problem 1 remains open**; the paper says so in the abstract, in §1.2 and at the start of §8.
+  (History) **Problem 1 remains open**; the paper says so in the abstract, in §1.2 and at the start of §8. (Solved since; see Versions 1.3 and 1.5 above.)
 - Paper: `main.tex` / `main.pdf`, **15 pp.**, "Zeros of exponential sums in discs: partial results on a problem of Nazarov",
   author line "Curated by Paata Ivanisvili" (amsart, `\NoCaseChange`); PDF Author "Curated by Paata Ivanisvili", Creator and
   Producer empty. Three or more pdflatex passes, with no warnings, no undefined references and no over- or underfull boxes;
@@ -92,7 +118,7 @@ the outputs. Rerun again after the revision, unchanged: exit code 0, outputs byt
 ## Status
 **FINAL** (passed two independent paper audits; both round-3 confirmations PASS on main.tex md5 a7c76bdf…, main.pdf md5 b6c307ec…; `REVISIONS.md` rounds 1–3).
 Credit correction of 2026-12-20 (no mathematical change, not re-audited): Theorem D credited to Tijdeman's Theorem 1, (2.2); Voorhoeve's 1/8 for n > 4
-(as reported by van der Poorten) added; acknowledgment replaced by the Grok Build sentence. Now main.tex md5 dda2da7f…, main.pdf md5 74a3245b…; see `REVISIONS.md`.
+(as reported by van der Poorten) added; acknowledgment replaced by the standard sentence. Now main.tex md5 dda2da7f…, main.pdf md5 74a3245b…; see `REVISIONS.md`.
 
 ## Audits
 - 2026-12-06 20:03 PT: paper audit 1 (bc-f1c6cf9a…) and paper audit 2 (bc-6f60e92c…) launched. Blind checks of the statements beyond the verified list:

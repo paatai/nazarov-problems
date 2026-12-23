@@ -1,0 +1,11 @@
+--- a/main.tex
++++ b/main.tex
+@@ -598,7 +598,7 @@
+ \end{remark}
+ 
+ \begin{remark}\label{r:rates}
+-\emph{Rates.} By \eqref{eq:approx} and \eqref{eq:energy}, $\Var N_\star(R,\ell)=4\mathcal I(\Omega)c_\star(\ell)^2R^3+O(R^{11/4}\log R)$. If $c_\star(\ell)\ne0$, then the Wasserstein distance between the law of $N_\star(R,\ell)$, centred and normalized, and the standard normal law is at most $CR^{-1/4}\log R$; the constant depends on $c_\star(\ell)$. Indeed, for the normalized variable $\sum_i\tau_i(\zeta_i^2-1)$ this distance is at most $C(\sum_i\tau_i^4)^{1/2}(\sum_i\tau_i^2)^{-1}\le CR^{-1/2}$ by \cite[Theorem~3.1 and Proposition~3.2]{NP09}, and the remainder in \eqref{eq:approx} contributes $CR^{5/4}\log R\cdot R^{-3/2}$.
++\emph{Rates.} For $R\ge2$ we have $\Var N_\star(R,\ell)=4\mathcal I(\Omega)c_\star(\ell)^2R^3+O(R^{5/2}(\log R)^2)$. Indeed, let $Y=\sum_{L\le L_R}(\widetilde N_L-\E\widetilde N_L)$ be as in the proof of Proposition~\ref{p:plane}. It was shown there that $\|\W_1Y\|\le CR^{3/4}$, $\|\W_2Y-c_\star(\ell)\int_{R\Omega}(g^2-1)\dd x\|\le CR$, $\|\W_{\ge3}Y\|\le CR^{5/4}\log R$, and that the norm of $N_\star(R,\ell)-\E N_\star(R,\ell)-Y$ is at most $CR\log R$. The parts of $Y$ are orthogonal, and $\|\int_{R\Omega}(g^2-1)\dd x\|\le CR^{3/2}$. So the claim follows from \eqref{eq:energy}. If $c_\star(\ell)\ne0$, then the Wasserstein distance between the law of $N_\star(R,\ell)$, centred and normalized, and the standard normal law is at most $CR^{-1/4}\log R$; the constant depends on $c_\star(\ell)$. Indeed, for the normalized variable $\sum_i\tau_i(\zeta_i^2-1)$ this distance is at most $C(\sum_i\tau_i^4)^{1/2}(\sum_i\tau_i^2)^{-1}\le CR^{-1/2}$ by \cite[Theorem~3.1 and Proposition~3.2]{NP09}, and the remainder in \eqref{eq:approx} contributes $CR^{5/4}\log R\cdot R^{-3/2}$.
+ \end{remark}
+ 
+ \section{Nodal components of bounded diameter}\label{s:small}

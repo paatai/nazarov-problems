@@ -1,0 +1,876 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Sharp bounds for asynchronous lp-relaxation with boundary values: an independent proof and refinements},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ph}{\varphi}
+\newcommand{\tht}{\vartheta}
+\newcommand{\rh}{\varrho}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\bP}{\mathbf{P}}
+\newcommand{\bE}{\mathbf{E}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\na}{\nabla}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\argmin}{argmin}
+
+\begin{document}
+
+\title[Asynchronous $\ell^p$-relaxation with boundary values]{Sharp bounds for asynchronous $\ell^p$-relaxation\\ with boundary values: an independent proof and refinements}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{22 December 2026}
+
+\subjclass[2020]{Primary 05C81; Secondary 31C20, 35R02, 60J10, 90C25}
+\keywords{Asynchronous dynamics, graph $p$-Laplacian, $p$-harmonic extension, rate of convergence, coordinate minimization, effective resistance, hitting time, consensus}
+
+\begin{abstract}
+The interior vertices of a finite connected simple graph are updated one at a time, in random order. An update replaces the value at the vertex by the minimizer of the $\ell^p$-energy of the incident edges, and the values at the boundary vertices are kept fixed. The profile converges to the $p$-harmonic extension of the boundary values. Amir, Nazarov and Peres conjectured that for $p>2$ and initial values in $[0,1]$ the expected time until the maximal error is at most $\eps$ is bounded by $C_pn^{\beta_p}\log\frac1\eps$, where $n$ is the number of interior vertices and $\beta_p=\max\{3,\frac{2p}{p-1}\}$. This was proved by Zixuan He in a paper of 21 December 2026, which also determines the worst-case order in $n$ and $\eps$ for every $1<p<\infty$. We give an independent proof by a different method, and we obtain stronger statements. The main step is an estimate in the maximum norm, uniform in the boundary, for the distance of a $p$-superharmonic function to the $p$-harmonic function with the same boundary values. For $p\ge2$ it shows that the expected time in which the error is halved is at most $C_pn^3D^{\theta_p}\le C_pn^{\beta_p}$, whatever the size of the error is. Here $D$ is the larger of $1$ and the average degree of the graph induced on the interior, and $\theta_p=\max\{0,\frac{3-p}{p-1}\}$. For $1<p<2$ we have a similar refinement. The bounds hold for every order of the updates if one counts sweeps, in particular for the cyclic order. For $p=2$ and every graph we determine the order of the maximal expected time at fixed $\eps$, in terms of $n$ and of the maximal expected hitting time of the boundary by simple random walk. Without boundary we remove the factor $\log n$ from the bound of Amir, Nazarov and Peres for the time to consensus.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question}
+Let $G=(V,E)$ be a finite connected simple graph (undirected, no loops, no multiple edges), and let $V=I\sqcup B$, where $I$ and $B$ are nonempty. The vertices in $I$ are called \emph{interior} or \emph{inner} vertices, those in $B$ \emph{boundary} vertices. Let $n=|I|$, $1<p<\infty$ and $f_0\colon V\to[0,1]$. At each time $t=1,2,\dots$ a vertex $u_t\in I$ is chosen uniformly at random, independently of the past, and
+\begin{equation}\label{eq:dyn}
+f_t(u_t)=\argmin_{y\in\R}\sum_{v\sim u_t}|y-f_{t-1}(v)|^p,\qquad f_t(v)=f_{t-1}(v)\quad(v\ne u_t).
+\end{equation}
+The sum runs over all neighbours of $u_t$, also over those in $B$. The values on $B$ never change, and $f_t$ converges almost surely to the \emph{$p$-harmonic extension} $h$ of $f_0|_B$, that is, to the minimizer of $\sum_{\{u,v\}\in E}|f(u)-f(v)|^p$ among all $f$ with $f=f_0$ on $B$. We study the time
+\[
+\tau_p(\eps)=\min\{t\ge0:\ \max_V|f_t-h|\le\eps\}.
+\]
+For $p=2$, an update replaces the value at $u_t$ by the average of the values at the neighbours, and the dynamics are the asynchronous DeGroot dynamics \cite{EPP} with fixed values on $B$. In general they are an exact coordinate minimization of the $\ell^p$-energy in random order.
+
+Amir, Nazarov and Peres \cite{ANP} introduced these dynamics without boundary ($B=\emptyset$, and all vertices are updated). They showed that the expected time until the oscillation is at most $\eps$ is bounded by $C_pn^{\beta_p}\log\frac n\eps$ for $\eps\in(0,\frac12]$, where
+\[
+\beta_p=\max\Bigl\{3,\frac{2p}{p-1}\Bigr\},
+\]
+and that the exponent $\beta_p$ is optimal. In \cite[Section~6]{ANP} they turn to boundary values for $1<p<\infty$. They write $V$ for the set of inner vertices, $h_p$ for $h$ and $\tau_p^*$ for $\tau_p$:
+\begin{quote}
+\textbf{Question 6.2.} Given $1<p<\infty$, what can be said about the asymptotics of $\tau_p^*(\epsilon)$?
+
+For $p>2$, we expect that there are absolute constants $C_p,\beta^*_p$ such that for every connected graph $G=(V\cup B,E)$ with $|V|=n$ inner vertices, every initial profile $f_0:V\cup B\to[0,1]$ and every $\epsilon>0$,
+\[
+\E[\tau_p^*(\epsilon)]<C_pn^{\beta^*_p}\log\frac1\epsilon\,;
+\]
+we conjecture that this holds with $\beta^*_p=\beta_p$.
+\end{quote}
+They add an example with $|V|=|B|=2$ which shows that for $1<p<2$ the time is at least $c_p\eps^{-(2-p)/(p-1)}$. The words ``every $\epsilon>0$'' cannot be meant literally: for $\eps\ge1$ the right-hand side is not positive, and as $\eps\uparrow1$ it tends to $0$, while $\tau_p(\eps)\ge n$ for all $\eps<1$ if $f_0=1$ on $I$ and $f_0=0$ on $B$, because every inner vertex has to be updated at least once. As in the theorems of \cite{ANP} for $1<p<\infty$ we take $\eps\in(0,\frac12]$.
+
+The conjecture is true. The first proof that we know of is due to Zixuan He \cite{He} (version~1.0, first published on 21 December 2026, not refereed). Let $\cT_p(n,\eps)$ be the supremum of $\E\tau_p(\eps)$ over all graphs with $n$ inner vertices, all nonempty boundary sets and all $f_0$ with values in $[0,1]$. He's theorem \cite[(1)]{He} determines its order: up to factors that depend only on $p$, for all sufficiently large $n$ and all $\eps\in(0,\frac12]$,
+\begin{equation}\label{eq:He}
+\cT_p(n,\eps)\asymp_p n^{\frac{2p}{p-1}}\,\eps^{-\frac{2-p}{p-1}}\quad(1<p<2),\qquad
+\cT_p(n,\eps)\asymp_p n^{\beta_p}\log\tfrac1\eps\quad(2\le p<\infty),
+\end{equation}
+and the upper bounds hold for all $n\ge1$. The present paper contains another proof of \eqref{eq:He}, which was found independently and uses a different method, and several statements that are stronger or not contained in \cite{He}. They are listed in Section~\ref{sec:known}.
+
+\subsection{Results}
+Let $E_I$ be the set of the edges with both ends in $I$ and
+\[
+D=\max\Bigl\{1,\frac{2|E_I|}n\Bigr\},\qquad \theta_p=\max\Bigl\{0,\frac{3-p}{p-1}\Bigr\}\quad(p\ge2).
+\]
+So $D$ is the average degree of the graph induced on $I$, if this is at least $1$; we have $1\le D\le n$ and $3+\theta_p=\beta_p$ for $p\ge2$. The constants $C_p$, $c_p>0$ depend only on $p$. In particular they do not depend on $|B|$, on the degrees and on $f_0$.
+
+\begin{theorem}\label{thm:1}
+Let $2\le p<\infty$. For every graph as above, every $f_0\colon V\to[0,1]$ and every $\eps\in(0,\frac12]$,
+\[
+\E\tau_p(\eps)\le C_p\,n^3D^{\theta_p}\log\tfrac1\eps\le C_p\,n^{\beta_p}\log\tfrac1\eps .
+\]
+\end{theorem}
+
+For $p>2$ the bound with $n^{\beta_p}$ is the conjecture, that is, the theorem of \cite{He}. With $\log\frac2\eps$ in place of $\log\frac1\eps$ the bounds hold for all $\eps\in(0,1)$, since $\tau_p$ is nonincreasing in $\eps$. Our proof gives a bound for the time in which the error is halved, uniformly in its size: if $\max_V|f_t-h|\le\delta$ at some time $t$, where $0<\delta\le1$, then the expected number of further updates until $\max_V|f-h|\le\frac\delta2$ is at most $C_pn^3D^{\theta_p}$; see \eqref{eq:halving}. Theorem~\ref{thm:1} follows by summation over $\delta=2^{-j}$.
+
+\begin{theorem}\label{thm:2}
+Let $1<p<2$. For every graph as above, every $f_0\colon V\to[0,1]$ and every $\eps\in(0,\frac12]$,
+\[
+\E\tau_p(\eps)\le C_p\,n^{\frac{2p-1}{p-1}}D^{\frac1{p-1}}\,\eps^{-\frac{2-p}{p-1}}\le C_p\,n^{\frac{2p}{p-1}}\,\eps^{-\frac{2-p}{p-1}} .
+\]
+If $f_0$ is constant on $B$, then $\eps^{-(2-p)/(p-1)}$ can be replaced by $\log\frac1\eps$.
+\end{theorem}
+
+The orders in these theorems cannot be improved. The lower bounds in parts (a) and (c) of the next theorem hold for \emph{every order of the updates}, that is, for the dynamics \eqref{eq:dyn} with an arbitrary fixed sequence $u_1,u_2,\dots$ in $I$; in (b) the order is random.
+
+\begin{theorem}\label{thm:3}
+\textup{(a)} Let $1<p<\infty$. For every $n\ge24$ there is a graph with $n$ inner vertices and $|B|=1$ such that for $f_0=1$ on $I$, $f_0=0$ on $B$, every order of the updates and every $\eps\in(0,1)$
+\[
+\tau_p(\eps)\ge c_p\,n^{\frac{2p}{p-1}}\log\tfrac1\eps .
+\]
+\textup{(b)} Let $n\ge2$, let $G$ be the path with $n+1$ vertices, one end of which is the only boundary vertex, and let $f_0=1$ on $I$, $f_0=0$ on $B$. Then $\E\tau_p(\eps)\ge\frac12n^3\log\frac1\eps$ for every $1<p<\infty$ and every $\eps\in(0,1)$.
+
+\textup{(c)} Let $1<p<2$. For every $n\ge24$ and every $\eps\in(0,\frac12]$ there are a graph with $n$ inner vertices and $|B|\le2$ and an $f_0\colon V\to[0,1]$ such that for every order of the updates
+\[
+\tau_p(\eps)\ge c_p\,n^{\frac{2p}{p-1}}\,\eps^{-\frac{2-p}{p-1}} .
+\]
+\end{theorem}
+
+Part (a) for $2\le p\le3$ and part (b) for $p\ge3$ show that the order $n^{\beta_p}\log\frac1\eps$ is attained for every $p\ge2$, on one graph for all $\eps\in(0,1)$ at the same time. By (c) the order in Theorem~\ref{thm:2} is attained for all $n\ge24$ and all $\eps\in(0,\frac12]$, and by (a) the same holds for constant boundary values. (For $n=1$ one update suffices.) So Theorems~\ref{thm:1}--\ref{thm:3} contain \eqref{eq:He}.
+
+The dependence on $D$ in Theorems~\ref{thm:1} and~\ref{thm:2} cannot be improved either (at $\eps=\frac12$ if $p\ge2$, and for all $\eps\in(0,\frac12]$ if $p<2$). Indeed, by \cite[Theorem~1.3]{GPZ} there are for all large $N$ and all $D_0\in[2,N]$ a graph with at most $N$ vertices and average degree at most $D_0$ and a profile $f_0$ such that $\tau_p(\eps)$ is at least $c_p$ times the bound of Theorem~\ref{thm:1} or~\ref{thm:2} with $N,D_0$ in place of $n,D$. For this graph we have $n\le N$ and $nD\le ND_0$. So our upper bounds imply that $n\ge c_pN$ and, if $p<3$, that $D\ge c_pD_0$.
+
+For $p=2$ we have a more precise statement. Let $H_B$ be the hitting time of $B$ by simple random walk on $G$, let $\E_u$ be the expectation for the walk that starts at $u$, and let $t_B=\max_{u\in I}\E_uH_B$.
+
+\begin{theorem}\label{thm:4}
+Let $p=2$. There is an absolute constant $C$ such that for every graph as above, every $f_0\colon V\to[0,1]$ and every $\eps\in(0,\frac12]$
+\[
+\E\tau_2(\eps)\le C\,n\Bigl(t_B\log\frac1\eps+\log n\Bigr).
+\]
+If $f_0=1$ on $I$ and $f_0=0$ on $B$, then $\E\tau_2(\eps)\ge\frac14\,n(t_B+\log n)$ for every $\eps\in(0,\frac12]$.
+\end{theorem}
+
+Hence for each fixed $\eps\in(0,\frac12]$ the maximum of $\E\tau_2(\eps)$ over $f_0$ is of the order $n(t_B+\log n)$ for every graph.
+
+The upper bounds do not depend on the random order. We call a finite interval of consecutive times a \emph{sweep} if every inner vertex is updated at least once in it.
+
+\begin{theorem}\label{thm:5}
+Let the inner vertices be updated in an arbitrary order, let $f_0\colon V\to[0,1]$ and $\eps\in(0,\frac12]$. After $k$ consecutive disjoint sweeps we have $\max_V|f-h|\le\eps$, and this remains true at all later times, provided that
+\[
+k\ge C_p\,n^2D^{\theta_p}\log\tfrac1\eps\quad(p\ge2),\qquad k\ge C_p\,n^{\frac p{p-1}}D^{\frac1{p-1}}\,\eps^{-\frac{2-p}{p-1}}\quad(1<p<2).
+\]
+\end{theorem}
+
+If the inner vertices are updated in cyclic order, a sweep consists of $n$ updates. So the bounds of Theorems~\ref{thm:1} and~\ref{thm:2} hold for the number of updates in cyclic order. (If $p<2$ and $f_0$ is constant on $B$, one rescales as at the end of the proof of Theorem~\ref{thm:2}.) By Theorem~\ref{thm:3} they have the right order for $1<p\le3$; for $p\ge3$ see \cite[Section~3]{He} or Proposition~\ref{prop:path}.
+
+Finally we return to the dynamics without boundary. Now $B=\emptyset$, $n=|V|\ge2$, all vertices are updated, $D=2|E|/n$ is the average degree of $G$, $\osc f=\max_Vf-\min_Vf$ and $T_p(\eps)=\min\{t\ge0:\osc f_t\le\eps\}$.
+
+\begin{theorem}\label{thm:6}
+Let $B=\emptyset$. For every finite connected simple graph with $n\ge2$ vertices, every $f_0\colon V\to[0,1]$ and every $\eps\in(0,\frac12]$,
+\[
+\E T_p(\eps)\le C_p\,n^3D^{\theta_p}\log\tfrac1\eps\quad(p\ge2),\qquad
+\E T_p(\eps)\le C_p\,n^{\frac{2p-1}{p-1}}D^{\frac1{p-1}}\log\tfrac1\eps\quad(1<p<2).
+\]
+In particular $\E T_p(\eps)\le C_pn^{\beta_p}\log\frac1\eps$ for every $1<p<\infty$.
+\end{theorem}
+
+For each fixed $\eps\in(0,\frac12]$ these bounds have the right order in $n$ and $D$, by the lower bounds in \cite[Theorem~1.9]{ANP}. (They are stated for graphs with at most $N$ vertices and average degree at most $D_0$. One compares $N,D_0$ with $n,D$ as after Theorem~\ref{thm:3}.)
+
+\subsection{What was known, and what is added here}\label{sec:known}
+Gan, Peres and Zuo \cite{GPZ} (an unrefereed preprint; we refer to version~2) studied the dynamics with boundary values in detail. In their paper the size of the graph is the number of \emph{all} vertices; we write $N=|I|+|B|$. They proved $\E\tau_p(\eps)\le C_pN^{\beta_p}\log\frac N\eps$ for $p\ge2$ and $\E\tau_p(\eps)\le C_pN^{\beta_p}\eps^{-(2-p)/(p-1)}$ for $1<p<2$, $\eps\in(0,\frac12]$ \cite[Theorem~1.2]{GPZ}, and refined bounds in terms of the average degree of $G$ \cite[Theorem~1.3]{GPZ}. They write: ``We do not claim an $|I|$-only bound when the boundary can be arbitrarily larger than the interior.'' They leave open whether the logarithmic factor for $p\ge2$ can be removed \cite[Remark~5.6]{GPZ}. For constant boundary values and $1<p<2$ they obtained the factor $\log\frac1\eps$ \cite[Corollary~1.4]{GPZ}. Their lower bounds hold for every order of the updates: $\tau_p(\frac12)\ge c_pN^{\beta_p}$ for $p\ge2$ \cite[Theorem~4.2]{GPZ}, which is deduced from \cite{ANP}, and $\tau_p(\eps)\ge c_pN^{\beta_p}\eps^{-(2-p)/(p-1)}$ for $1<p<2$ \cite[Theorem~4.8]{GPZ}, for suitable graphs with at most $N$ vertices. For $p=2$ they proved $\E\tau_2(\eps)\le4nt_B\log\frac N\eps$ and, up to a constant, the lower bound in Theorem~\ref{thm:4} \cite[Proposition~1.6]{GPZ}. For $p=\infty$, where the new value is the mean of the largest and the smallest value at the neighbours, the bound $1+2n^3\log\frac{ne}\eps$ with the number $n$ of inner vertices is in \cite[Theorem~1.7]{ANP}, and $n+2n^3\log\frac n\eps$ for the cyclic order is in \cite[Proposition~1.8]{ANP}. The iteration in cyclic order was studied before by Andersson \cite{And}, who proved its convergence and reported numerical experiments on its speed.
+
+In \cite{I} we proved $\E\tau_p(\eps)\le C_pn^{\beta_p}\log\frac{2n}\eps$ for $p\ge2$, bounds without the factor $\log n$ for $p=2$ and for graphs whose inner vertices have degree at most~$2$, and a lower bound for $p\ge3$ jointly in $n$ and $\eps$, in a restricted range of $\eps$. Theorems~\ref{thm:1}--\ref{thm:4} answer the four questions in \cite[Section~9]{I}; except for the one on $p=2$, which is answered by Theorem~\ref{thm:4}, the answers are also in \cite{He}. Without boundary, a bound without $\log n$ was known for $p=2$ \cite[Theorem~2.1(b)]{EPP}. Gan \cite{Gan} studied the time to consensus at fixed $\eps$ on boxes and trees, up to logarithmic factors and, for trees, up to the maximal degree, and on expanders, where it is of the order $n\log n$; for $p\ge2$ and every graph the largest expected time to consensus is at most $C_p\log\frac n\eps$ times the one for $p=2$ \cite[Corollary~4.6]{Gan}.
+
+Z.~He \cite{He} proved \eqref{eq:He}, that is, the bounds in terms of the number of inner vertices and without a factor $\log n$. His lower bounds for $p\ge2$ hold for every order of the updates; for $1<p<2$ he refers to \cite[Theorem~4.8]{GPZ}. The paper \cite{He} also treats the maximal expected time $\sup_{f_0}\E\tau_p(\eps)$ on a given graph. It is determined, with any prescribed relative precision, by finite extremal problems on a tree of copies of the graph, which can be exponentially large \cite[Section~4.2]{He}. For $p>2$ it has no bound of the form $C_p\,|I|\,|E|\operatorname{diam}(G)\log\frac N\eps$ \cite[Section~4.3]{He}, and it is not bounded by a constant times the same quantity for $p=2$ \cite[Section~5]{He}. So the second part of \cite[Question~6.2]{GPZ} and \cite[Question~6.1]{GPZ} have negative answers.
+
+The following statements are not contained in \cite{He}. As far as we know, they are new.
+\begin{itemize}
+\item[(i)] The factors $D^{\theta_p}$ and $D^{1/(p-1)}$ in Theorems~\ref{thm:1} and~\ref{thm:2}, and the factor $\log\frac1\eps$ in Theorem~\ref{thm:2} for constant boundary values. (In terms of the number of all vertices and of the average degree of $G$, and with $\log\frac N\eps$ for $p\ge2$, see \cite[Theorem~1.3 and Corollary~1.4]{GPZ}.)
+\item[(ii)] For $p>2$, the bound \eqref{eq:halving} for the time in which the error is halved, uniformly in the size of the error. This answers \cite[Problem~6.1]{I}.
+\item[(iii)] The upper bounds for every order of the updates, in particular for the cyclic order (Theorem~\ref{thm:5}), and for synchronous updates (Remark~\ref{rem:sync}).
+\item[(iv)] The upper bound for $p=2$ and every graph in Theorem~\ref{thm:4}.
+\item[(v)] Theorem~\ref{thm:6} for $p\ne2$.
+\end{itemize}
+Item (i) can also be obtained from \cite{He}: the factors with $D$ by the method of that paper, if one uses the sum $2|E_I|\le nD$ of the inner degrees instead of the bound $n$ for each of them, and the factor $\log\frac1\eps$ by rescaling, as in \cite[Corollary~1.4]{GPZ}.
+
+The lower bounds in Theorem~\ref{thm:3} are known in substance. For $p\ge2$ the order $n^{\beta_p}\log\frac1\eps$ is in \cite[Section~3]{He}, for all large $n$ and all $\eps\in(0,\frac12]$; here we have $n\ge24$ and $\eps\in(0,1)$. Part (c) is essentially \cite[Theorem~4.8]{GPZ}, and so is, for $1<p<2$ and $\eps=\frac12$, part (a) \cite[Theorem~4.2]{GPZ}. Our proofs are different.
+
+\subsection{The method}
+In \cite{ANP}, and for $p\ge2$ also in \cite{GPZ}, the decay of the $\ell^p$-energy is estimated, and the passage from the energy to the maximum norm costs a factor $\log n$. Z.~He \cite{He} avoids this loss for $p\ge2$ by showing that the energy decreases faster while it is large. We work with the maximum norm from the beginning; the decay of the energy is used only for Theorem~\ref{thm:6}. Let $\cM f(u)$ be the value which an update gives at $u$; so $h=\cM h$ on $I$.
+
+\emph{Stability.} Suppose that $F=h$ on $B$ and $0\le F-\cM F\le\lambda$ on $I$. We show that $F-h\le C_pn^2D^{\theta_p}\lambda$ if $p\ge2$ (Proposition~\ref{prop:stab}). For $p=2$ and $F-\cM F=\lambda$ this is a bound for $\lambda\,\E_uH_B$. For $p>2$ the difference $F-h$ is the potential of a current in a network whose conductances may degenerate. We bound the effective resistances by means of a Markov chain that descends along $F$, and the sums that arise by a counting argument for the edges that cross a level of $F$, which is a version of the one in \cite{GPZ}, and by Doob's maximal inequality. For $1<p<2$ a truncation argument gives $F-h\le C_pn^pD\lambda^{p-1}$ (Proposition~\ref{prop:stab2}).
+
+\emph{Barrier.} It follows that for every $\delta\in(0,1]$ there is a function $F$ with $F=h$ on $B$, $F-\cM F=\lambda$ on $I$ and $h\le F\le h+\frac\delta4$, where $\delta/\lambda$ is of the order $n^2D^{\theta_p}$ for $p\ge2$. If $f\le F+s$ with a number $s\ge0$, then the next sweep improves this to $f\le F+\max\{s-\lambda,0\}$. This proves Theorem~\ref{thm:5}.
+
+\emph{Random order.} A random sweep takes about $n\log n$ updates, so Theorem~\ref{thm:5} alone would give Theorem~\ref{thm:1} with an additional factor $\log n$. We avoid it as follows. The number $\frac1\lambda(f_t(u)-F(u))$ is changed by an update at $u$ in a way that is nonlinear in the values at the neighbours; but its exponential moments are controlled by a \emph{linear} average with weights that depend on $F$ only (Lemma~\ref{lem:avg}). So the expectations of these exponentials decrease by a fixed factor in every $Cn$ steps. The number $\delta/\lambda$ is at least $4n^2$, and therefore exponential moments beat the union bound over the $n$ vertices.
+
+\emph{Lower bounds.} Let a clique with about $\frac n2$ vertices be joined to $B$ by a long path, and let $f$ be superharmonic, that is, $f\ge\cM f$ on $I$. Then at least $90$ percent of the values of $f$ on the clique are close to their minimum, and the distance is controlled by the flow that leaves the clique through the path (Lemma~\ref{lem:clique}). So a block of about $\frac n{10}$ updates cannot lower the minimum by more than this distance, in whatever order the vertices are updated. For $p\ge3$ we use a path, on which the dynamics are linear and do not depend on $p$, and the standard argument with the first eigenfunction. (In \cite{He} the total motion of the values is bounded by means of the energy.)
+
+\subsection{Organization}
+Section~\ref{sec:prel} contains elementary facts. The counting lemma is in Section~\ref{sec:count}, the stability estimates are in Sections~\ref{sec:stab} and~\ref{sec:stab2}. Theorem~\ref{thm:5} is proved in Section~\ref{sec:barrier}, Theorems~\ref{thm:1} and~\ref{thm:2} in Section~\ref{sec:random}, Theorem~\ref{thm:3} in Section~\ref{sec:lower}, Theorem~\ref{thm:4} in Section~\ref{sec:p2} and Theorem~\ref{thm:6} in Section~\ref{sec:cons}. Section~\ref{sec:rem} contains remarks and open questions.
+
+\section{Preliminaries}\label{sec:prel}
+
+\subsection{Conventions}
+Edges between two vertices of $B$ have no influence on the dynamics, on $h$, on $\tau_p$ and on the hitting time of $B$ from a vertex of $I$. We delete them. Then $G$ may be disconnected, but we have:
+\begin{equation}\label{eq:F0}
+\begin{minipage}{0.86\textwidth}
+from every $u\in I$ there is a path to $B$ whose vertices, except the last one, are distinct elements of $I$; it has at most $n$ edges.
+\end{minipage}
+\end{equation}
+(Take a path in the original graph from $u$ to $B$ and stop at the first vertex in $B$.) Only \eqref{eq:F0} is used below, not the connectedness of $G$. For $u\in I$ let $N(u)$ be the set of all neighbours of $u$, $\deg(u)=|N(u)|\ge1$, and $d_u=|N(u)\cap I|$. Then $\sum_{u\in I}d_u=2|E_I|\le nD$.
+
+For a function $f$ on $V$ and an edge $e=\{u,v\}$ we write $|\na f_e|=|f(u)-f(v)|$. In a product such as $\na f_e\na g_e$ or in a quotient both differences are taken in the same direction, and the result does not depend on the direction. A real number $s$ is \emph{crossed} by $e$ (with respect to $f$) if it lies strictly between the two values of $f$ at the ends of $e$.
+
+Let $\ph(x)=|x|^{p-2}x$ and $\ph(0)=0$. The function $\ph$ is odd, continuous and strictly increasing, and $\ph(xy)=\ph(x)\ph(y)$. We put $|x|^{p-2}=1$ for all $x$, also for $x=0$, if $p=2$. For $u\in I$ let
+\[
+\cL f(u)=\sum_{v\in N(u)}\ph(f(u)-f(v)).
+\]
+The function $y\mapsto\sum_{v\in N(u)}|y-f(v)|^p$ is strictly convex with derivative $p\sum_{v\in N(u)}\ph(y-f(v))$. So its minimizer $\cM f(u)$ is the unique solution $y$ of
+\begin{equation}\label{eq:M}
+\sum_{v\in N(u)}\ph(y-f(v))=0 .
+\end{equation}
+
+\begin{lemma}\label{lem:M}
+Let $u\in I$ and let $f,g$ be functions on $V$.
+\begin{itemize}
+\item[(a)] If $f\le g$ on $N(u)$, then $\cM f(u)\le\cM g(u)$, with strict inequality if $f(v)<g(v)$ for some $v\in N(u)$.
+\item[(b)] $\cM(\alpha f+c)=\alpha\cM f+c$ for $\alpha,c\in\R$, and $|\cM f(u)-\cM g(u)|\le\max_{N(u)}|f-g|$.
+\item[(c)] $f(u)\ge\cM f(u)$ if and only if $\cL f(u)\ge0$.
+\item[(d)] If $\deg(u)=2$, then $\cM f(u)$ is the mean of the two values of $f$ on $N(u)$, for every $p$. If $\deg(u)=1$, it is the value of $f$ at the neighbour.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+All statements follow from \eqref{eq:M}, because $\ph$ is odd, strictly increasing and multiplicative. The second part of (b) follows from (a) and the first part, applied to $g\pm\max_{N(u)}|f-g|$.
+\end{proof}
+
+\begin{lemma}\label{lem:comp}
+\textup{(a)} If $F\ge\cM F$ on $I$, $H\le\cM H$ on $I$ and $F\ge H$ on $B$, then $F\ge H$ on $V$.
+
+\textup{(b)} The $p$-harmonic extension $h$ of $f_0|_B$ exists and is unique. It is the only function with $h=f_0$ on $B$ and $h=\cM h$ on $I$. If $f_0$ has values in $[\alpha,\beta]$ on $B$, then $\alpha\le h\le\beta$.
+\end{lemma}
+
+\begin{proof}
+(a) Suppose that $m=\min_V(F-H)<0$, and let $S$ be the set of the vertices at which $F-H=m$. Then $S\subset I$. For $u\in S$,
+\[
+F(u)\ge\cM F(u)\ge\cM(H+m)(u)=\cM H(u)+m\ge H(u)+m=F(u).
+\]
+So $\cM F(u)=\cM(H+m)(u)$, and by the strict part of Lemma~\ref{lem:M}(a) all neighbours of $u$ belong to $S$. Hence no vertex of $S$ has a neighbour outside $S\subset I$. This contradicts \eqref{eq:F0}.
+
+(b) The energy $\sum_e|\na f_e|^p$ is a convex continuous function of the values of $f$ on $I$, and by \eqref{eq:F0} it tends to infinity at infinity. So it has a minimizer. By convexity, the minimizers are the functions with $\cL f=0$, that is $f=\cM f$, on $I$. Uniqueness and the bounds follow from (a); constants $c$ satisfy $c=\cM c$.
+\end{proof}
+
+\begin{lemma}\label{lem:dyn}
+\textup{(a)} If $f_0\le g_0$ on $V$ and both profiles are updated at the same vertices, then $f_t\le g_t$ for all $t$.
+
+\textup{(b)} If $|f-h|\le\delta$ on $V$ at some time, then this holds at all later times.
+
+\textup{(c)} Let $f\ge\cM f$ on $I$ and let $f'$ arise from $f$ by an update at $u\in I$. Then $f'\le f$ on $V$ and $f'\ge\cM f'$ on $I$.
+\end{lemma}
+
+\begin{proof}
+(a) is Lemma~\ref{lem:M}(a), and (b) follows from Lemma~\ref{lem:M}(b) and $h=\cM h$. (c) We have $f'(u)=\cM f(u)\le f(u)$ and $\cM f'(u)=\cM f(u)=f'(u)$, since $u\notin N(u)$. For $v\in I$, $v\ne u$, $f'(v)=f(v)\ge\cM f(v)\ge\cM f'(v)$.
+\end{proof}
+
+If $f_t$ follows the dynamics, then so do $-f_t$ and $1-f_t$, with the limits $-h$ and $1-h$. A function with $f\ge\cM f$ on $I$ is called \emph{superharmonic}. For instance, $f_0=1$ on $I$ with any boundary values in $[0,1]$ is superharmonic; by Lemma~\ref{lem:dyn}(c) the profiles $f_t$ are then superharmonic and nonincreasing in $t$, for every order of the updates.
+
+\subsection{Elementary inequalities}
+\begin{lemma}\label{lem:phi}
+There are $0<c_p\le C_p<\infty$ such that for all real $a\ne b$
+\begin{equation}\label{eq:sec}
+c_p(|a|+|b|)^{p-2}\le\frac{\ph(a)-\ph(b)}{a-b}\le C_p(|a|+|b|)^{p-2}.
+\end{equation}
+If $p\ge2$, then also, for $a\ne b$,
+\begin{equation}\label{eq:sec2}
+\frac{\ph(a)-\ph(b)}{a-b}\ge\frac12|a|^{p-2}\qquad\text{and}\qquad\frac{\ph(a)-\ph(b)}{a-b}\ge2^{2-p}|a-b|^{p-2}.
+\end{equation}
+If $1<p\le2$, then $|\ph(a)-\ph(b)|\le2|a-b|^{p-1}$ for all $a,b\in\R$. For all $s\in\R$ and $x>0$,
+\begin{equation}\label{eq:incr}
+0<\ph(s)-\ph(s-x)\le C_p\,x\,(|s|+x)^{p-2}.
+\end{equation}
+For every $b\ge0$ the function $x\mapsto x(b+x)^{p-2}$ is nondecreasing on $(0,\infty)$.
+\end{lemma}
+
+\begin{proof}
+The quotient in \eqref{eq:sec} is homogeneous of degree $p-2$ in $(a,b)$. On the compact set $\{|a|+|b|=1\}$ it is continuous and positive for $a\ne b$, and since $\ph$ is continuously differentiable with positive derivative near $\pm\frac12$, it extends continuously, with positive values, to the points with $a=b$. This proves \eqref{eq:sec}. Now let $p\ge2$. We have
+\[
+(\ph(a)-\ph(b))(a-b)-\tfrac12(|a|^{p-2}+|b|^{p-2})(a-b)^2=\tfrac12(|a|^{p-2}-|b|^{p-2})(a^2-b^2)\ge0 ,
+\]
+which gives the first part of \eqref{eq:sec2}. For $a>b$ we have $\ph(a)-\ph(b)=(p-1)\int_b^a|x|^{p-2}dx$. Among all intervals of the length $a-b$, this integral is smallest for the interval with centre $0$, where it equals $2(\frac{a-b}2)^{p-1}$. If $1<p\le2$ and $a,b$ have the same sign, then $|\ph(a)-\ph(b)|\le|a-b|^{p-1}$, because $x\mapsto x^{p-1}$ is subadditive on $[0,\infty)$; if they have different signs, then $|a|^{p-1}+|b|^{p-1}\le2(|a|+|b|)^{p-1}$. The estimate \eqref{eq:incr} is \eqref{eq:sec} for $a=s$, $b=s-x$, since $\frac12(|s|+x)\le\max\{|s|,x\}\le|s|+|s-x|\le2(|s|+x)$. The derivative of $x(b+x)^{p-2}$ is $(b+x)^{p-3}(b+(p-1)x)\ge0$.
+\end{proof}
+
+From now on $C$ and $c>0$ denote constants that depend only on $p$ and may change from line to line. We put
+\[
+\tht=\frac{p-2}{p-1},\qquad\text{so}\qquad1-\tht=\frac1{p-1},\qquad1-2\tht=\frac{3-p}{p-1},\qquad2-\tht=\frac p{p-1}.
+\]
+
+\section{Edges that cross a level}\label{sec:count}
+
+The following lemma is a version of the counting argument of Gan, Peres and Zuo in the proof of \cite[Lemma~3.8]{GPZ}. A similar version is \cite[(5)]{He}.
+
+\begin{lemma}\label{lem:count}
+Let $p>2$, $D\ge1$, and let $W$ be a finite set with $N$ elements. Let $\cS$ be a set of at most $ND$ two-element subsets of $W$ (``edges''), and let $F\colon W\to\R$ be a function with $\na F_e\ne0$ for all $e\in\cS$. Suppose that $Q>0$ and
+\begin{equation}\label{eq:flux}
+\sum_{e\in\cS,\ e\text{ crosses }s}|\na F_e|^{p-1}\le Q\qquad\text{for every }s\in\R\setminus F(W).
+\end{equation}
+Then $\sum_{e\in\cS}|\na F_e|^{p-2}\le8ND^{\theta_p}Q^\tht$.
+\end{lemma}
+
+\begin{proof}
+Let $W=\{v_1,\dots,v_N\}$ with $F(v_1)\le\dots\le F(v_N)$. For $e=\{v_a,v_b\}\in\cS$ with $a<b$ we put $\ell_e=F(v_b)-F(v_a)$. This number is positive, since $\na F_e\ne0$.
+
+Let $1\le i<N$ and consider the edges of $\cS$ with $a\le i<b$. If $F(v_a)<F(v_i)$, then $e$ crosses all levels slightly below $F(v_i)$, because $F(v_b)\ge F(v_i)$. If $F(v_a)=F(v_i)$, then $F(v_b)>F(v_i)$, and $e$ crosses all levels slightly above $F(v_i)$. So by \eqref{eq:flux} the sum of $\ell_e^{p-1}$ over these edges is at most $2Q$. We sum over $i$. Every edge is counted $b-a$ times, and we obtain
+\begin{equation}\label{eq:rank}
+\sum_{e=\{v_a,v_b\}\in\cS}\ell_e^{p-1}(b-a)\le2NQ .
+\end{equation}
+
+Fix $a$, and let $b_1<\dots<b_q$, $q=q_a\ge1$, be the indices $b>a$ with $\{v_a,v_b\}\in\cS$. Let $g_j=F(v_{b_j})-F(v_a)$ and $S_a=\sum_{j=1}^qg_j^{p-1}(b_j-a)$. The numbers $g_j$ are nondecreasing in $j$, and $b_j-a\ge j$. At least $q/2$ of the indices $j\in\{1,\dots,q\}$ satisfy $j>q/2$. So by monotonicity and H\"older's inequality with the exponents $1/\tht$ and $1/(1-\tht)$,
+\[
+\sum_{j=1}^qg_j^{p-2}\le2\sum_{j>q/2}g_j^{p-2}\le2\Bigl(\sum_{j>q/2}g_j^{p-1}\Bigr)^\tht q^{1-\tht}\le2\Bigl(\frac{2S_a}q\Bigr)^\tht q^{1-\tht}\le4\,S_a^\tht\,q_a^{1-2\tht}.
+\]
+By \eqref{eq:rank}, $\sum_aS_a\le2NQ$. We sum over all $a$ with $q_a\ge1$ and use H\"older's inequality again. As $(1-2\tht)/(1-\tht)=3-p$, this gives
+\[
+\sum_{e\in\cS}|\na F_e|^{p-2}\le4\,(2NQ)^\tht\Bigl(\sum_{a:\,q_a\ge1}q_a^{3-p}\Bigr)^{1-\tht}.
+\]
+If $p\ge3$, the last sum is at most $N$. If $2<p<3$, then by concavity of $x\mapsto x^{3-p}$ and $\sum_aq_a\le ND$ it is at most $N^{p-2}(ND)^{3-p}=ND^{3-p}$. In both cases its power $1-\tht=\frac1{p-1}$ is at most $N^{1-\tht}D^{\theta_p}$.
+\end{proof}
+
+\section{\texorpdfstring{Stability for $p\ge2$}{Stability for p at least 2}}\label{sec:stab}
+
+\begin{proposition}\label{prop:stab}
+Let $p\ge2$. There is $A=A(p)\ge1$ with the following property. Let $h=\cM h$ on $I$, let $F=h$ on $B$, and let $0\le F-\cM F\le\lambda$ on $I$ for some $\lambda>0$. Then
+\[
+0\le F-h\le A\,n^2D^{\theta_p}\lambda\qquad\text{on }V.
+\]
+\end{proposition}
+
+The boundary values of $h$ are arbitrary real numbers here.
+
+\begin{proof}
+By Lemma~\ref{lem:comp}(a), $g:=F-h\ge0$. For $u\in I$ let $s_u=F(u)-\cM F(u)\in[0,\lambda]$ and $q_u=\cL F(u)$.
+
+\emph{Step 1. A linear equation for $g$.} By \eqref{eq:M}, $\sum_{v\in N(u)}\ph(F(u)-F(v)-s_u)=0$. Hence
+\begin{equation}\label{eq:qu}
+q_u=\sum_{v\in N(u)}\bigl[\ph(F(u)-F(v))-\ph(F(u)-F(v)-s_u)\bigr]\ge0,
+\end{equation}
+and \eqref{eq:sec2} and \eqref{eq:incr} give
+\begin{equation}\label{eq:qu2}
+2^{2-p}\deg(u)\,s_u^{p-1}\le q_u\le C\sum_{v\in N(u)}\bigl(s_u|F(u)-F(v)|^{p-2}+s_u^{p-1}\bigr).
+\end{equation}
+For an edge $e$ let $a_e=(\ph(\na F_e)-\ph(\na h_e))/\na g_e$ if $\na g_e\ne0$, and $a_e=1+|\na F_e|^{p-2}$ if $\na g_e=0$. As $\na g_e=\na F_e-\na h_e$, \eqref{eq:sec2} gives
+\begin{equation}\label{eq:ae}
+a_e\ge\tfrac12|\na F_e|^{p-2},\qquad a_e\ge2^{2-p}|\na g_e|^{p-2},\qquad a_e>0 .
+\end{equation}
+Since $\cL h=0$ on $I$, we have, with $a_{uv}=a_{\{u,v\}}$,
+\begin{equation}\label{eq:lin}
+\sum_{v\in N(u)}a_{uv}(g(u)-g(v))=\cL F(u)-\cL h(u)=q_u\quad(u\in I),\qquad g=0\ \text{ on }B .
+\end{equation}
+We regard $a_e$ as the conductance of $e$ in an electrical network in which $B$ is grounded. The quadratic form $\sum_ea_e|\na f_e|^2$ is positive definite on the functions $f$ with $f=0$ on $B$, by \eqref{eq:F0}. So for every $x\in I$ there is a unique function $\cG_x$ on $V$ with $\cG_x=0$ on $B$ and $\sum_{v\in N(u)}a_{uv}(\cG_x(u)-\cG_x(v))=\one_{\{u=x\}}$ for $u\in I$. We have $\cG_x(u)=\cG_u(x)$ and, by the maximum principle, $0\le\cG_x\le\cG_x(x)=:R_x$. By \eqref{eq:lin} and $q_u\ge0$,
+\begin{equation}\label{eq:green}
+g(x)=\sum_{u\in I}\cG_u(x)\,q_u\le\sum_{u\in I}R_uq_u\qquad(x\in I).
+\end{equation}
+The number $R_u$ is the effective resistance between $u$ and $B$. Let $\eta$ be a unit flow from $u$ to $B$, that is, an antisymmetric function on the oriented edges whose divergence is $1$ at $u$ and $0$ at the other vertices of $I$. Summation by parts gives $R_u=\cG_u(u)=\sum_e\eta_e\na(\cG_u)_e$ and $R_u=\sum_ea_e|\na(\cG_u)_e|^2$. By the Cauchy--Schwarz inequality
+\begin{equation}\label{eq:thomson}
+R_u\le\sum_e\frac{\eta_e^2}{a_e}\qquad\text{for every unit flow $\eta$ from $u$ to $B$ (Thomson's principle)}.
+\end{equation}
+
+\emph{Step 2. Edges to $B$.} Suppose that $u\in I$ has neighbours in $B$. The unit flow that leaves $u$ through the edges to $B$, proportionally to $a_{uv}$, gives $R_u\sum_{v\in N(u)\cap B}a_{uv}\le1$. For $v\in N(u)\cap B$ we have $|\na g_{uv}|=g(u)\ge F(u)-\cM F(u)=s_u$, because $\cM F(u)\ge\cM h(u)=h(u)$. So by \eqref{eq:ae} $|F(u)-F(v)|^{p-2}+s_u^{p-2}\le Ca_{uv}$. Therefore the neighbours $v\in B$ contribute to the upper bound for $R_uq_u$ from \eqref{eq:qu2} at most
+\[
+Cs_uR_u\sum_{v\in N(u)\cap B}a_{uv}\le C\lambda ,
+\]
+whatever their number is. Let $w_u=\sum_{v\in N(u)\cap I}|F(u)-F(v)|^{p-2}$. If $d_u\ge1$, the left part of \eqref{eq:qu2} gives $s_u^{p-2}=(s_u^{p-1})^\tht\le C(q_u/\deg(u))^\tht\le C(q_u/d_u)^\tht$. Thus
+\begin{equation}\label{eq:Rq}
+R_uq_u\le C\lambda+C\lambda R_u\bigl(w_u+d_u^{1-\tht}q_u^\tht\bigr)\qquad(u\in I,\ q_u>0).
+\end{equation}
+
+\emph{Step 3. The descending chain.} For neighbours $u,v$ with $F(u)>F(v)$ let $J(u,v)=(F(u)-F(v))^{p-1}$, and let $J(u,v)=0$ for all other pairs. We think of a flow from the higher to the lower ends of the edges. For $u\in I$ let $\iota_u=\sum_vJ(u,v)$ be the flow out of $u$. Then
+\begin{equation}\label{eq:iota}
+q_u=\iota_u-\sum_vJ(v,u).
+\end{equation}
+Let $I^*=\{u\in I:\iota_u>0\}$. If $q_u>0$ or if $J(v,u)>0$ for some $v$, then $u\in I^*$ by \eqref{eq:iota}. So there is a Markov chain $X=(X_0,X_1,\dots)$ on $I^*\cup B$ which goes from $u\in I^*$ to $v$ with probability $J(u,v)/\iota_u$ and which stays in $B$ once it is there. Before it reaches $B$ the values of $F$ along $X$ are strictly decreasing. Hence $X$ visits every vertex of $I^*$ at most once and reaches $B$. We write $\bP_u$ for the law of the chain with $X_0=u$, and
+\[
+\rho_y(u)=\bP_u(X\text{ visits }y)\qquad(u,y\in I^*).
+\]
+The probability that the chain started at $u$ passes from $y$ to $z$ is $\rho_y(u)J(y,z)/\iota_y$. These numbers form a unit flow from $u$ to $B$. By \eqref{eq:ae}, $a_{yz}\ge\frac12J(y,z)^\tht$ if $J(y,z)>0$. So \eqref{eq:thomson} gives
+\begin{equation}\label{eq:R}
+R_u\le2\sum_{y\in I^*}\rho_y(u)^2\iota_y^{-2}\sum_zJ(y,z)^{2-\tht}\le2\sum_{y\in I^*}\rho_y(u)^2\,\iota_y^{-\tht}\qquad(u\in I^*),
+\end{equation}
+where we used that $\sum_zJ(y,z)^{2-\tht}\le\iota_y^{2-\tht}$, because $2-\tht\ge1$. We insert \eqref{eq:R} into \eqref{eq:Rq} and sum over $u$. By \eqref{eq:green},
+\begin{equation}\label{eq:sum}
+\max_Vg\le Cn\lambda+C\lambda\sum_{y\in I^*}\iota_y^{-\tht}(A_y+D_y),\qquad A_y=\sum_{u\in I^*}\rho_y(u)^2w_u,\quad D_y=\sum_{u:\,q_u>0}\rho_y(u)^2d_u^{1-\tht}q_u^\tht .
+\end{equation}
+We shall show that
+\begin{equation}\label{eq:goal}
+A_y+D_y\le C\,nD^{\theta_p}\,\iota_y^\tht\qquad(y\in I^*).
+\end{equation}
+As $|I^*|\le n$, this gives $\max_Vg\le Cn\lambda+Cn\cdot nD^{\theta_p}\lambda$ and proves the proposition.
+
+\emph{Step 4. A measure on paths, and $D_y$.} For $u\in I^*$ let $\sigma_u=\iota_u-\sum_{v\in I}J(v,u)$. By \eqref{eq:iota}, $\sigma_u\ge q_u\ge0$. Let $\bP=\sum_{u\in I^*}\sigma_u\bP_u$; this is a finite measure on the paths of the chain. For all $y\in I^*$ and all $z$,
+\begin{equation}\label{eq:mass}
+\bP(X\text{ visits }y)=\iota_y,\qquad\bP(X\text{ passes from }y\text{ to }z)=J(y,z).
+\end{equation}
+The second equation follows from the first one and the Markov property. We prove the first one by induction along decreasing values of $F(y)$. A path visits $y$ if it starts at $y$ or if it passes from some $x\in I^*$ to $y$. These events are disjoint, and by the induction hypothesis their total mass is $\sigma_y+\sum_{x\in I}J(x,y)=\iota_y$. In particular,
+\begin{equation}\label{eq:qrho}
+\sum_{u:\,q_u>0}q_u\,\rho_y(u)\le\sum_{u\in I^*}\sigma_u\,\rho_y(u)=\iota_y .
+\end{equation}
+Since $\rho_y^2\le\rho_y^\tht$, H\"older's inequality and \eqref{eq:qrho} give
+\[
+D_y\le\Bigl(\sum_uq_u\rho_y(u)\Bigr)^\tht\Bigl(\sum_ud_u\Bigr)^{1-\tht}\le\iota_y^\tht\,(nD)^{1-\tht}=\iota_y^\tht\,nD^{1-2\tht}\Bigl(\frac Dn\Bigr)^\tht\le nD^{\theta_p}\,\iota_y^\tht .
+\]
+
+\emph{Step 5. The sum $A_y$.} If $p=2$, then $w_u=d_u$ and $A_y\le\sum_ud_u\le nD=nD^{\theta_2}$. Let $p>2$. Edges with $\na F_e=0$ do not contribute to $w_u$. The ends of all other edges $e=\{x,z\}\in E_I$ belong to $I^*$. We put $\rho_e=\max\{\rho_y(x),\rho_y(z)\}$. Every edge occurs in $A_y$ for its two ends, so
+\begin{equation}\label{eq:Ay}
+A_y\le2\sum_{e\in E_I,\,\na F_e\ne0}\rho_e^2\,|\na F_e|^{p-2}.
+\end{equation}
+We claim that for every $s\in\R$
+\begin{equation}\label{eq:doob}
+\sum_{e\in E_I,\ e\text{ crosses }s}|\na F_e|^{p-1}\rho_e^2\le5\,\iota_y .
+\end{equation}
+A path of the chain passes through at most one edge that crosses $s$. Let $e=\{x,z\}\in E_I$ cross $s$, $F(x)>s>F(z)$. By \eqref{eq:mass} and the Markov property the paths that pass from $x$ to $z$ and visit $y$ at $z$ or later have the mass $J(x,z)\rho_y(z)$. For different $e$ these sets of paths are disjoint, and all these paths visit $y$. Hence $\sum J(x,z)\rho_y(z)^2\le\sum J(x,z)\rho_y(z)\le\iota_y$. For the upper ends $x$ let $M_k$ be the conditional probability, with respect to $\bP$, that $X$ visits $y$, given $X_0,\dots,X_k$. (Conditional expectations and Doob's inequality for the finite measure $\bP$ are those of the normalized measure.) $(M_k)$ is a bounded martingale with final value $\one_{\{X\text{ visits }y\}}$. If $X_k\in I^*$, then $M_k=1$ if $y\in\{X_0,\dots,X_k\}$, and $M_k=\rho_y(X_k)$ otherwise; so $M_k\ge\rho_y(X_k)$ in both cases. By \eqref{eq:mass} and Doob's maximal inequality in $L^2$,
+\[
+\sum J(x,z)\rho_y(x)^2\le\bE\sup_kM_k^2\le4\,\bP(X\text{ visits }y)=4\,\iota_y ,
+\]
+where $\bE$ is the integral with respect to $\bP$. Since $\rho_e^2\le\rho_y(x)^2+\rho_y(z)^2$, \eqref{eq:doob} follows.
+
+For $j=0,1,2,\dots$ let $\cS_j=\{e\in E_I:\na F_e\ne0,\ 2^{-j-1}<\rho_e\le2^{-j}\}$. By \eqref{eq:doob}, the sum of $|\na F_e|^{p-1}$ over the $e\in\cS_j$ that cross $s$ is at most $4^{j+1}\cdot5\iota_y$, for every $s$. We apply Lemma~\ref{lem:count} with $W=I$, $\cS=\cS_j$ and $Q=20\cdot4^j\iota_y$; note that $|\cS_j|\le|E_I|\le nD$. Edges with $\rho_e=0$ do not contribute to \eqref{eq:Ay}. So
+\[
+A_y\le2\sum_{j\ge0}4^{-j}\cdot8nD^{\theta_p}(20\cdot4^j\iota_y)^\tht\le C\,nD^{\theta_p}\,\iota_y^\tht,
+\]
+because $\tht<1$. This proves \eqref{eq:goal}.
+\end{proof}
+
+\begin{remark}\label{rem:sharp}
+The powers of $n$ and $D$ cannot be lowered. If $h=0$, $B$ is one end of a path and $F-\cM F=\lambda$ on $I$, then $\max F=n^2\lambda$, and $D\le2$. Let $2\le p\le3$, and let a clique $K$ with $\lfloor\frac n2\rfloor$ vertices be joined to $B$ by a path with about $\frac n2$ edges; so $D\ge cn$. Let $h=0$ and $F-\cM F=\lambda$ on $I$. (Such a function $F$ exists for every $\lambda>0$, by Lemma~\ref{lem:barrier} below and since $\cM(\alpha F)=\alpha\cM F$.) By \eqref{eq:qu2} the flow $\sum_{u\in K}q_u$ that leaves $K$ is at least $cn^2\lambda^{p-1}$. So $F$ decreases by at least $cn^{2/(p-1)}\lambda$ along each edge of the path, and $\max F\ge cn^{1+2/(p-1)}\lambda=cn^{2+\theta_p}\lambda$.
+\end{remark}
+
+\section{\texorpdfstring{Stability for $1<p<2$}{Stability for p between 1 and 2}}\label{sec:stab2}
+
+\begin{proposition}\label{prop:stab2}
+Let $1<p<2$. There is $A=A(p)\ge1$ with the following property. Let $h=\cM h$ on $I$, $0\le h\le1$ on $V$, let $F=h$ on $B$, $F\le h+1$ on $V$, and let $0\le F-\cM F\le\lambda$ on $I$ for some $\lambda>0$. Then
+\[
+0\le F-h\le A\,n^pD\,\lambda^{p-1}\qquad\text{on }V.
+\]
+\end{proposition}
+
+\begin{proof}
+As before $g:=F-h\ge0$; so $g$ has values in $[0,1]$ and $g=0$ on $B$. Let $\delta=\max_Vg$, and assume $\delta>0$. Let $s_u$ and $q_u$ be as in Section~\ref{sec:stab}, and $a_e=(\ph(\na F_e)-\ph(\na h_e))/\na g_e$ if $\na g_e\ne0$, $a_e=1$ otherwise. Then \eqref{eq:qu} and \eqref{eq:lin} hold. By Lemma~\ref{lem:phi} every $v\in N(u)$ contributes to \eqref{eq:qu} a number in $[0,2\lambda^{p-1}]$. If $\na g_e\ne0$, then by \eqref{eq:sec} and $|\na F_e|\le|\na h_e|+|\na g_e|$
+\begin{equation}\label{eq:ae2}
+a_e\ge c_p(2|\na h_e|+|\na g_e|)^{p-2}\ge c_0:=\frac{c_p}3,
+\end{equation}
+because $|\na h_e|,|\na g_e|\le1$.
+
+\emph{Step 1. An upper bound for the energy.} Let $\tilde g=(g-\frac\delta2)_+$. This function vanishes on $B$ and has values in $[0,\frac\delta2]$. We multiply \eqref{eq:lin} by $\tilde g(u)$ and sum by parts:
+\begin{equation}\label{eq:S}
+S:=\sum_ea_e\na g_e\na\tilde g_e=\sum_{u\in I}q_u\,\tilde g(u).
+\end{equation}
+All terms of $S$ are nonnegative. Let $S_B$ be the sum of the terms of $S$ that belong to edges $\{u,v\}$ with $v\in B$. Such a term is $a_{uv}g(u)\tilde g(u)\ge c_0\frac\delta2\tilde g(u)$. So if $k_u=|N(u)\cap B|$, then $S_B\ge\frac{c_0\delta}2\sum_uk_u\tilde g(u)$. If $2\lambda^{p-1}>\frac{c_0\delta}4$, then $\delta<\frac8{c_0}\lambda^{p-1}$ and we are done. Otherwise the neighbours in $B$ contribute to the right-hand side of \eqref{eq:S} at most
+\[
+2\lambda^{p-1}\sum_uk_u\tilde g(u)\le\frac{c_0\delta}4\sum_uk_u\tilde g(u)\le\frac12S_B\le\frac12S,
+\]
+and the neighbours in $I$ contribute at most $2\lambda^{p-1}\cdot\frac\delta2\sum_ud_u\le\lambda^{p-1}\delta\,nD$. Hence
+\begin{equation}\label{eq:Supper}
+S\le2\,nD\,\delta\,\lambda^{p-1}.
+\end{equation}
+
+\emph{Step 2. A path along which $h$ does not increase.} Let $v_0\in I$ with $g(v_0)=\delta$. We claim that there is a path $v_0,v_1,\dots,v_k$ with distinct vertices, $v_i\in I$ for $i<k$, $v_k\in B$ and $h(v_0)\ge h(v_1)\ge\dots\ge h(v_k)$. Let $S_0$ be the set of the vertices of $I$ that can be reached from $v_0$ by a path in $I$ along which $h$ does not increase, let $m=\min_{S_0}h$ and $S_1=\{u\in S_0:h(u)=m\}$. If some $u\in S_1$ has a neighbour $v$ with $h(v)<m$, then $v\notin I$, since otherwise $v\in S_0$. So $v\in B$, and we append $v$. If not, let $u\in S_1$. Since $\sum_{v\in N(u)}\ph(m-h(v))=0$ and all terms are $\le0$, we have $h=m$ on $N(u)$. If one of these neighbours is in $B$, we append it. Otherwise they are all in $S_1$. This cannot happen for all $u\in S_1$, because then $S_1\subset I$ has no neighbour outside $S_1$, in contradiction to \eqref{eq:F0}. Finally we remove loops from the path.
+
+\emph{Step 3. A lower bound for the energy.} We have $k\le n$. For $i=1,\dots,k$ let $b_i=h(v_{i-1})-h(v_i)\ge0$ and $t_i=|\tilde g(v_{i-1})-\tilde g(v_i)|$. Then $\sum_ib_i\le1$ and $T:=\sum_it_i\ge\tilde g(v_0)-\tilde g(v_k)=\frac\delta2$. If $t_i>0$ and $e=\{v_{i-1},v_i\}$, then $|\na g_e|\ge t_i$, and by \eqref{eq:ae2} and the last statement of Lemma~\ref{lem:phi}
+\[
+a_e\na g_e\na\tilde g_e\ge c_p(2b_i+|\na g_e|)^{p-2}|\na g_e|\,t_i\ge c_p(2b_i+t_i)^{p-2}t_i^2 .
+\]
+In the following sums $i$ runs over the indices with $t_i>0$. By the Cauchy--Schwarz inequality and H\"older's inequality,
+\[
+T^2\le\sum_i(2b_i+t_i)^{p-2}t_i^2\ \sum_i(2b_i+t_i)^{2-p}\le\frac S{c_p}\;k^{p-1}\Bigl(\sum_i(2b_i+t_i)\Bigr)^{2-p}\le\frac S{c_p}\;n^{p-1}(2+T)^{2-p}.
+\]
+The function $T\mapsto T^2(2+T)^{p-2}$ is increasing, $T\ge\frac\delta2$ and $\delta\le1$. So
+\[
+S\ge c_pn^{1-p}\,\frac{\delta^2}4\Bigl(2+\frac\delta2\Bigr)^{p-2}\ge\frac{c_p}{10}\,n^{1-p}\delta^2 .
+\]
+Together with \eqref{eq:Supper} this gives $\delta\le\frac{20}{c_p}n^pD\lambda^{p-1}$.
+\end{proof}
+
+\section{The barrier, and updates in an arbitrary order}\label{sec:barrier}
+
+From now on $h=\cM h$ on $I$ and $0\le h\le1$, and $A$ is the constant of Proposition~\ref{prop:stab} if $p\ge2$ and of Proposition~\ref{prop:stab2} if $p<2$. For $0<\delta\le1$ let
+\begin{equation}\label{eq:lambda}
+\lambda(\delta)=\frac\delta{4An^2D^{\theta_p}}\quad(p\ge2),\qquad\lambda(\delta)=\Bigl(\frac\delta{4An^pD}\Bigr)^{\frac1{p-1}}\quad(p<2).
+\end{equation}
+So
+\begin{equation}\label{eq:ratio}
+\frac\delta{\lambda(\delta)}=4An^2D^{\theta_p}\quad(p\ge2),\qquad\frac\delta{\lambda(\delta)}=(4An^pD)^{\frac1{p-1}}\,\delta^{-\frac{2-p}{p-1}}\quad(p<2),
+\end{equation}
+and in both cases $\delta/\lambda(\delta)\ge4n^2$; for $p<2$ note that $\frac1{p-1}>1$ and $\frac p{p-1}>2$.
+
+\begin{lemma}\label{lem:barrier}
+Let $0<\delta\le1$ and $\lambda=\lambda(\delta)$. There is a function $F$ on $V$ with
+\[
+F=h\ \text{ on }B,\qquad F=\cM F+\lambda\ \text{ on }I,\qquad h\le F\le h+\frac\delta4\ \text{ on }V.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $F_0=h+\delta$ on $I$, $F_{k+1}=\min\{\cM F_k+\lambda,\,h+\delta\}$ on $I$, and $F_k=h$ on $B$ for all $k$. Then $F_1\le F_0$, and by Lemma~\ref{lem:M}(a) $F_{k+1}\le F_k$ for all $k$. By induction $F_k\ge h$, since $\cM F_k+\lambda\ge\cM h=h$ on $I$. So $F_k$ decreases to a function $F$ with $h\le F\le h+\delta$, and by continuity of $\cM$
+\[
+F=\min\{\cM F+\lambda,\ h+\delta\}\qquad\text{on }I.
+\]
+Let $u\in I$. Then $F(u)-\cM F(u)\le\lambda$. If $F(u)=h(u)+\delta$, then $\cM F(u)\le\cM(h+\delta)(u)=h(u)+\delta=F(u)$; otherwise $F(u)-\cM F(u)=\lambda$. So $0\le F-\cM F\le\lambda$ on $I$. For $p<2$ we also have $F\le h+1$. By Propositions~\ref{prop:stab} and~\ref{prop:stab2} and the choice of $\lambda$, $F\le h+\frac\delta4<h+\delta$ on $I$. Hence the minimum is never $h+\delta$, and $F=\cM F+\lambda$ on $I$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:5}]
+Let $0<\delta\le1$ and suppose that $|f-h|\le\delta$ on $V$ at some time. Let $F$ and $\lambda$ be as in Lemma~\ref{lem:barrier}. Let $s\ge0$ be a number and suppose that $f\le F+s$ on $V$ at some time. An update at $u\in I$ gives a value which is at most
+\[
+\cM(F+s)(u)=\cM F(u)+s=F(u)+s-\lambda .
+\]
+So the inequality $f\le F+s$ remains true, and $f(u)\le F(u)+s-\lambda$ after the first update at $u$. On $B$ we have $f=h=F$. Hence $f\le F+\max\{s-\lambda,0\}$ on $V$ after the next sweep, and from then on. We start with $s=\delta$; this is possible since $f\le h+\delta\le F+\delta$. After $\lceil\delta/\lambda\rceil$ sweeps we have $f\le F\le h+\frac\delta4$. The same argument for $1-f$ and $1-h$ gives $f\ge h-\frac\delta4$. So $\lceil\delta/\lambda(\delta)\rceil$ consecutive disjoint sweeps reduce the bound $\delta$ for $\max_V|f-h|$ to $\frac\delta4$, and by Lemma~\ref{lem:dyn}(b) the new bound persists.
+
+As $f_0,h\in[0,1]$, we can start with $\delta=1$. We use $\delta=4^{-i}$ for all $i\ge0$ with $4^{-i}>\eps$. Their number is at most $1+\log_4\frac1\eps$. By \eqref{eq:ratio} the total number of sweeps is at most $(1+\log_4\frac1\eps)(4An^2D^{\theta_p}+1)$ for $p\ge2$. For $p<2$ it is at most
+\[
+\sum_{i:\,4^{-i}>\eps}\Bigl((4An^pD)^{\frac1{p-1}}4^{i\frac{2-p}{p-1}}+1\Bigr)\le C(n^pD)^{\frac1{p-1}}\,\eps^{-\frac{2-p}{p-1}},
+\]
+a geometric series. Since $\eps\le\frac12$, both bounds have the form stated in the theorem.
+\end{proof}
+
+\begin{remark}\label{rem:sync}
+The same bounds hold for synchronous updates, that is, if $f_{t+1}=\cM f_t$ on $I$ and $f_{t+1}=f_t$ on $B$ for all $t$. If $f_t\le F+s$ on $V$ with $s\ge0$, then $f_{t+1}\le\cM(F+s)=F+s-\lambda$ on $I$, and $|f_t-h|\le\delta$ implies $|f_{t+1}-h|\le\delta$. So the proof of Theorem~\ref{thm:5} applies with a single synchronous step in place of a sweep: $\max_V|f_k-h|\le\eps$ if $k$ satisfies the condition in Theorem~\ref{thm:5}. For $p\ge2$ this removes the logarithm of the number of vertices from the bound in \cite[Corollary~1.5]{GPZ}.
+\end{remark}
+
+\section{Updates in random order}\label{sec:random}
+
+The next lemma compares the nonlinear mean $\cM$ with a linear average. The point is that the weights $q_i$ do not depend on $X$.
+
+\begin{lemma}\label{lem:avg}
+Let $1<p<\infty$. There is $\kappa=\kappa(p)\ge2$ with the following property. Let $a_1,\dots,a_d\in\R$ with $\sum_i\ph(a_i)=0$, and let
+\[
+q_i=\frac{(1+|a_i|)^{p-2}}{\sum_j(1+|a_j|)^{p-2}}\qquad(1\le i\le d).
+\]
+If $X_1,\dots,X_d,Y\in\R$ satisfy $\sum_i\ph(a_i+Y-X_i)=0$, then
+\[
+e^{\kappa(Y-1/4)}\le\sum_{i=1}^dq_i\,e^{\kappa X_i}.
+\]
+\end{lemma}
+
+\begin{proof}
+If we add a constant $c$ to all $X_i$, then $Y$ changes to $Y+c$, and both sides of the assertion are multiplied by $e^{\kappa c}$. So we may assume that $Y=\frac14$. Let $P=\{i:X_i>0\}$. For $i\notin P$ we have $\ph(a_i+\frac14-X_i)\ge\ph(a_i+\frac14)$. Since $\sum_i\ph(a_i+\frac14-X_i)=0=\sum_i\ph(a_i)$, it follows that
+\begin{equation}\label{eq:avg1}
+\sum_{i=1}^d\bigl[\ph(a_i+\tfrac14)-\ph(a_i)\bigr]\le\sum_{i\in P}\bigl[\ph(a_i+\tfrac14)-\ph(a_i+\tfrac14-X_i)\bigr].
+\end{equation}
+For all $a\in\R$ we have $\frac18(1+|a|)\le|a+\frac14|+|a|\le2(1+|a|)$; for the lower bound note that the sum in the middle is at least $\max\{\frac14,|a|\}$. So by \eqref{eq:sec} every term on the left of \eqref{eq:avg1} is at least $c(1+|a_i|)^{p-2}$. For $i\in P$ let $s=a_i+\frac14$ and $x=X_i>0$. By \eqref{eq:incr} the term on the right is at most $Cx(|s|+x)^{p-2}$. If $p\ge2$, we use $|s|+x\le(1+|a_i|)(1+x)$. If $p<2$, we use
+\[
+\frac{1+|a_i|}{|s|+x}\le\frac{|s|+\frac54}{|s|+x}\le\max\Bigl\{1,\frac5{4x}\Bigr\},\qquad\text{so}\qquad(|s|+x)^{p-2}\le2(1+|a_i|)^{p-2}(1+x^{p-2}).
+\]
+In both cases the term is at most $C(1+|a_i|)^{p-2}\omega(x)$, where $\omega(x)=x(1+x)^{p-2}$ for $p\ge2$ and $\omega(x)=x+x^{p-1}$ for $p<2$. We divide \eqref{eq:avg1} by $\sum_j(1+|a_j|)^{p-2}$ and obtain
+\[
+\sum_{i\in P}q_i\,\omega(X_i)\ge c_*
+\]
+with a number $c_*=c_*(p)>0$. The function $\omega$ is continuous on $[0,\infty)$, $\omega(0)=0$, and it grows at most polynomially. So there is $\kappa=\kappa(p)\ge2$ with $\omega(x)\le c_*e^{\kappa x}$ for all $x\ge0$. Therefore
+\[
+\sum_iq_ie^{\kappa X_i}\ge\sum_{i\in P}q_ie^{\kappa X_i}\ge\frac1{c_*}\sum_{i\in P}q_i\,\omega(X_i)\ge1=e^{\kappa(Y-1/4)}.\qedhere
+\]
+\end{proof}
+
+\begin{proposition}\label{prop:halve}
+Let $0<\delta\le1$, $\lambda=\lambda(\delta)$, and let the dynamics \eqref{eq:dyn} start from a profile $f_0$ with $f_0=h$ on $B$ and $f_0\le h+\delta$ on $I$. Then
+\[
+\P\Bigl(\max_V(f_t-h)>\frac\delta2\Bigr)\le\frac14\qquad\text{for all }t\ge\frac{2\kappa n\delta}\lambda .
+\]
+\end{proposition}
+
+\begin{proof}
+Let $F$ be the function of Lemma~\ref{lem:barrier}. As $h\le F$, Lemma~\ref{lem:dyn}(a) shows that we may assume $f_0=F+\delta$ on $I$, $f_0=h$ on $B$. Let
+\[
+e_t(u)=\E\exp\Bigl(\frac\kappa\lambda(f_t(u)-F(u))\Bigr)\quad(u\in V),\qquad\mu_t=\max_Ve_t .
+\]
+On $B$ we have $e_t=1$, so $\mu_t\ge1$. Suppose that $u\in I$ is updated at the time $t+1$. We apply Lemma~\ref{lem:avg}, where $i$ runs over $N(u)$, to
+\[
+a_v=\frac{\cM F(u)-F(v)}\lambda,\qquad X_v=\frac{f_t(v)-F(v)}\lambda\quad(v\in N(u)),\qquad Y=\frac{\cM f_t(u)-\cM F(u)}\lambda .
+\]
+Indeed, $\sum_v\ph(a_v)=0$ and $\sum_v\ph(a_v+Y-X_v)=0$ by \eqref{eq:M} for $F$ and for $f_t$. As $f_{t+1}(u)=\cM f_t(u)$ and $\cM F(u)=F(u)-\lambda$, we have $\frac1\lambda(f_{t+1}(u)-F(u))=Y-1$. So
+\[
+\exp\Bigl(\frac\kappa\lambda(f_{t+1}(u)-F(u))\Bigr)=e^{-3\kappa/4}e^{\kappa(Y-1/4)}\le e^{-3\kappa/4}\sum_{v\in N(u)}q_{u,v}\exp\Bigl(\frac\kappa\lambda(f_t(v)-F(v))\Bigr)
+\]
+with weights $q_{u,v}\ge0$, $\sum_vq_{u,v}=1$, which depend only on $F$, $\lambda$ and $p$, but not on $f_t$. The vertex $u$ is updated at the time $t+1$ with probability $\frac1n$, independently of $f_t$; otherwise its value does not change. We take expectations and use $e^{-3\kappa/4}\le\frac12$:
+\[
+e_{t+1}(u)\le\Bigl(1-\frac1n\Bigr)e_t(u)+\frac1n\,e^{-3\kappa/4}\sum_{v\in N(u)}q_{u,v}\,e_t(v)\le\Bigl(1-\frac1{2n}\Bigr)\mu_t\qquad(u\in I).
+\]
+Hence $\mu_{t+1}\le\max\{1,(1-\frac1{2n})\mu_t\}$. As $\mu_0=e^{\kappa\delta/\lambda}$, we get $\mu_t=1$ for all $t\ge2\kappa n\delta/\lambda$. For these $t$, Markov's inequality and $\delta/\lambda\ge4n^2$, $\kappa\ge2$ give
+\[
+\P\Bigl(\max_I(f_t-F)>\frac\delta4\Bigr)\le\sum_{u\in I}e^{-\kappa\delta/(4\lambda)}e_t(u)\le n\,e^{-2n^2}<\frac14 .
+\]
+If $f_t\le F+\frac\delta4$ on $I$, then $f_t\le h+\frac\delta2$ on $V$ by Lemma~\ref{lem:barrier}.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{thm:1} and~\ref{thm:2}]
+For $0<\delta\le1$ let $T(\delta)=\lceil2\kappa n\delta/\lambda(\delta)\rceil$. Suppose that $|f_t-h|\le\delta$ on $V$ at some time $t$. We apply Proposition~\ref{prop:halve} to the dynamics after time $t$, for $f$ and $h$ and for $1-f$ and $1-h$. So, conditionally on the past,
+\begin{equation}\label{eq:block}
+\P\Bigl(\max_V|f_{t+T(\delta)}-h|\le\frac\delta2\Bigr)\ge\frac12 .
+\end{equation}
+If the event in \eqref{eq:block} does not occur, we still have $|f_{t+T(\delta)}-h|\le\delta$ by Lemma~\ref{lem:dyn}(b), and we can try again. The number of the trials is dominated by a geometric random variable with mean $2$. Hence the expected number of updates after the time $t$ until $\max_V|f-h|\le\frac\delta2$ is at most $2T(\delta)$, and by \eqref{eq:ratio}
+\begin{equation}\label{eq:halving}
+2T(\delta)\le C\,n^3D^{\theta_p}\quad(p\ge2),\qquad 2T(\delta)\le C\,n^{\frac{2p-1}{p-1}}D^{\frac1{p-1}}\,\delta^{-\frac{2-p}{p-1}}\quad(p<2).
+\end{equation}
+At time $0$ we have $|f_0-h|\le1$. With $\delta=2^{-j}$, $0\le j<J:=\lceil\log_2\frac1\eps\rceil$, we get
+\[
+\E\tau_p(\eps)\le2\sum_{j=0}^{J-1}T(2^{-j}).
+\]
+Let $p\ge2$. The bound in \eqref{eq:halving} does not depend on $\delta$, and $J\le2\log_2\frac1\eps$ because $\eps\le\frac12$. This proves Theorem~\ref{thm:1}; the second inequality follows from $D\le n$ and $3+\theta_p=\beta_p$.
+
+Let $p<2$ and $\rh=\frac{2-p}{p-1}$. We use \eqref{eq:halving} and $\sum_{j<J}2^{j\rh}\le C2^{J\rh}\le C\eps^{-\rh}$. This gives the first statement of Theorem~\ref{thm:2}, and the second inequality follows from $D\le n$. Let $f_0=c$ on $B$ for a constant $c$. Then $h=c$. If $|f_t-c|\le\delta$ on $V$, then $(f_t-c)/\delta$ has values in $[-1,1]$ and vanishes on $B$, and by Lemma~\ref{lem:M}(b) it follows the dynamics whose limit is $0$. So \eqref{eq:block}, with $\delta=1$ and $h=0$, shows that $|f_{t+T(1)}-c|\le\frac\delta2$ with conditional probability at least $\frac12$. Therefore $\E\tau_p(\eps)\le2J\,T(1)$.
+\end{proof}
+
+\begin{remark}\label{rem:const}
+The constants $C_p$ and $1/c_p$ in Lemma~\ref{lem:phi}, the constant $A(p)$ of Proposition~\ref{prop:stab} and $\kappa(p)$ can be chosen such that they are bounded for $2\le p\le P$, for every $P<\infty$. For Lemma~\ref{lem:phi} this follows by compactness, since the quotient in \eqref{eq:sec} depends continuously on $(p,a,b)$; the geometric series in Step~5 of the proof of Proposition~\ref{prop:stab} has the ratio $4^{-1/(p-1)}$; and in the proof of Lemma~\ref{lem:avg} we have $\omega(x)\le x(1+x)^{P-2}$. So the same is true for the constant $C_p$ in Theorem~\ref{thm:1}. Our bound for $C_p$ tends to infinity as $p\to\infty$. In Theorem~\ref{thm:2} it tends to infinity as $p\downarrow1$ and as $p\uparrow2$. The latter cannot be avoided: for $\eps=e^{-1/\rh}$ and $n\ge24$ a comparison with Theorem~\ref{thm:3}(a) gives $C_p\ge c_p\,\eps^\rh\log\frac1\eps=c_p/(e\rh)$, and $\rh\to0$, while the constant $c_p$ in Theorem~\ref{thm:3}(a) stays away from $0$ as $p\uparrow2$.
+\end{remark}
+
+\section{Lower bounds}\label{sec:lower}
+
+\subsection{A clique with long paths}
+The first of the following two graphs is also used in \cite[Section~3]{He}.
+Let $m\ge11$ and $L\ge2$ be integers. The graph $\Gamma_1$ consists of a complete graph $K$ with $m$ vertices, one of which is called $x_0$, and of a path $x_0,x_1,\dots,x_L$; here $B=\{x_L\}$, and $|I|=m+L-1$. The graph $\Gamma_2$ consists of $K$ and of a path $x_{-L},\dots,x_{-1},x_0,x_1,\dots,x_L$; here $B=\{x_{-L},x_L\}$, and $|I|=m+2L-2$. In both graphs let
+\[
+K'=K\setminus\{x_0\},\qquad m'=m-1\ge10,\qquad b=\lfloor m'/5\rfloor\ge2 .
+\]
+All neighbours of the vertices of $K'$ are in $K$. In this subsection the updates are made in an arbitrary fixed order. We start with $f_0=1$ on $I$ and boundary values in $[0,1]$. Then all $f_t$ are superharmonic and nonincreasing in $t$, and $f_t\ge h$ by Lemma~\ref{lem:comp}(a).
+
+\begin{lemma}\label{lem:clique}
+Let $f$ be superharmonic, let $Y=\min_{K'}f$, let $Q$ be the sum of $\ph(f(x_0)-f(x))$ over the neighbours $x\notin K$ of $x_0$, and let $\mu=(10Q/m'^2)^{1/(p-1)}$. Then $Q\ge0$, $Y\ge f(x_0)$, and at most $m'/10$ vertices $v\in K'$ satisfy $f(v)>Y+\mu$.
+\end{lemma}
+
+\begin{proof}
+Since $\ph$ is odd, $\sum_{u\in K}\cL f(u)=Q$; so $Q\ge0$. Let $w\in K'$ with $f(w)=Y$. Then $0\le\cL f(w)=\ph(Y-f(x_0))-\sum_{v\in K'}(f(v)-Y)^{p-1}$. Hence $Y\ge f(x_0)$ and
+\[
+\sum_{v\in K'}(f(v)-Y)^{p-1}\le(Y-f(x_0))^{p-1}.
+\]
+In the sum of $\cL f$ over $K'$ the edges inside $K'$ cancel. So
+\[
+m'(Y-f(x_0))^{p-1}\le\sum_{u\in K'}(f(u)-f(x_0))^{p-1}=\sum_{u\in K'}\cL f(u)=Q-\cL f(x_0)\le Q .
+\]
+Together, $\sum_{v\in K'}(f(v)-Y)^{p-1}\le Q/m'$. If $Q=0$, then $f=Y$ on $K'$. If $Q>0$, every $v$ with $f(v)>Y+\mu$ contributes more than $\mu^{p-1}=10Q/m'^2$ to the sum, so there are fewer than $m'/10$ of them.
+\end{proof}
+
+Let $Y(t)$, $Q(t)$ and $\mu(t)$ be the numbers $Y,Q,\mu$ of Lemma~\ref{lem:clique} for $f_t$.
+
+\begin{lemma}\label{lem:blockY}
+$Y(t)$ is nonincreasing, and $Y(t)\le Y(t+b)+\mu(t+b)$ for all $t\ge0$.
+\end{lemma}
+
+\begin{proof}
+The first claim is clear. At most $b\le m'/5$ vertices of $K'$ are updated at the times $t+1,\dots,t+b$, so at least $\frac45m'$ vertices of $K'$ keep their value. By Lemma~\ref{lem:clique}, at least $\frac9{10}m'$ vertices $v\in K'$ satisfy $f_{t+b}(v)\le Y(t+b)+\mu(t+b)$. As $\frac45+\frac9{10}>1$, some $v$ belongs to both sets, and $Y(t)\le f_t(v)=f_{t+b}(v)\le Y(t+b)+\mu(t+b)$.
+\end{proof}
+
+Let $x_0,x_1,\dots,x_L$ be one of the paths from $x_0$ to $B$, let $f$ be superharmonic and $d_j=f(x_{j-1})-f(x_j)$. For $1\le j<L$ we have $0\le\cL f(x_j)=\ph(d_{j+1})-\ph(d_j)$. So $d_1\le d_2\le\dots\le d_L$, and
+\begin{equation}\label{eq:arm}
+f(x_0)-f(x_1)=d_1\le\frac{f(x_0)-f(x_L)}L .
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:3}\textup{(a)}]
+Let $n\ge24$, $m=\lfloor\frac n2\rfloor$, $L=n-m+1$, and take $\Gamma_1$ with $f_0=1$ on $I$ and $f_0(x_L)=0$. Then $|I|=n$ and $h=0$. By \eqref{eq:arm} and Lemma~\ref{lem:clique}, $0\le Q=\ph(f(x_0)-f(x_1))\le(f(x_0)/L)^{p-1}\le(Y/L)^{p-1}$ at all times. So
+\[
+\mu\le\Bigl(\frac{10}{m'^2}\Bigr)^{\frac1{p-1}}\frac YL\le\nu Y,\qquad\nu:=C\,n^{-1-\frac2{p-1}}=C\,n^{-\frac{p+1}{p-1}} .
+\]
+By Lemma~\ref{lem:blockY}, $Y(t)\le(1+\nu)Y(t+b)$. As $Y(0)=1$, we get $Y(kb)\ge(1+\nu)^{-k}\ge e^{-\nu k}$ for $k=0,1,2,\dots$
+
+Let $\eps\in(0,1)$ and suppose that $\max_V|f_t-h|=\max_Vf_t\le\eps$. Since $f_0=1$ on $I$, all $n$ inner vertices have been updated, so $t\ge n$. Let $k=\lceil t/b\rceil$. Then $e^{-\nu k}\le Y(kb)\le Y(t)\le\eps$, that is, $k\ge\nu^{-1}\log\frac1\eps$. As $t\ge n\ge b$, we have $t\ge\frac12kb$. Hence
+\[
+t\ge\frac b{2\nu}\log\frac1\eps\ge c\,n^{1+\frac{p+1}{p-1}}\log\frac1\eps=c\,n^{\frac{2p}{p-1}}\log\frac1\eps .\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:3}\textup{(c)}]
+Let $1<p<2$, $\rh=\frac{2-p}{p-1}$, so that $\frac1{p-1}=1+\rh$. If $\eps\in(\frac14,\frac12]$, then $\eps^{-\rh}\le4^\rh$, and part (a) gives the claim.
+
+Let $\eps\in(0,\frac14]$ and $n\ge24$. We choose $m\in\{\lfloor\frac n2\rfloor,\lfloor\frac n2\rfloor-1\}$ such that $n-m$ is even, and $L=\frac{n-m}2+1$. Then $m\ge11$, $L\ge\frac n4$, and $\Gamma_2$ has $m+2L-2=n$ inner vertices. Let $f_0=1$ on $I$, $f_0(x_{-L})=0$ and $f_0(x_L)=1$. The function with $h(x_j)=\frac12+\frac j{2L}$ and $h=\frac12$ on $K$ is the $p$-harmonic extension: at every inner vertex the terms of \eqref{eq:M} for $y=h(u)$ vanish or cancel in pairs. We have $f_t\ge h$. So by Lemma~\ref{lem:clique} $Y(t)\ge f_t(x_0)\ge\frac12$. Let $y(t)=Y(t)-\frac12\ge0$.
+
+We omit $t$ and put $s=f(x_0)-\frac12\in[0,\frac12]$; so $s\le y$. We apply \eqref{eq:arm} to both paths. Since $\ph$ is increasing and odd,
+\[
+0\le Q\le\ph\Bigl(\frac{\frac12+s}L\Bigr)+\ph\Bigl(\frac{s-\frac12}L\Bigr)=L^{1-p}\bigl[(\tfrac12+s)^{p-1}-(\tfrac12-s)^{p-1}\bigr]\le C\,L^{1-p}s\le C\,L^{1-p}y .
+\]
+(For $s\le\frac14$ the bracket is at most $2(p-1)4^{2-p}s$ by the mean value theorem; for $s\ge\frac14$ it is at most $1\le4s$.) Therefore $\mu=(10Q/m'^2)^{1/(p-1)}\le\nu y^{1+\rh}$ with $\nu:=Cn^{-1-\frac2{p-1}}=Cn^{-\frac{p+1}{p-1}}$, and Lemma~\ref{lem:blockY} gives
+\begin{equation}\label{eq:y}
+y(t)\le y(t+b)\bigl(1+\nu\,y(t+b)^\rh\bigr).
+\end{equation}
+We have $y(0)=\frac12$, and by \eqref{eq:y} $y(kb)>0$ for all $k\ge0$. Since $(1+x)^{-\rh}\ge1-\rh x$ for $x\ge0$, \eqref{eq:y} implies
+\[
+y(kb)^{-\rh}\ge y((k+1)b)^{-\rh}-\rh\nu,\qquad\text{hence}\qquad y(kb)^{-\rh}\le2^\rh+\rh\nu k .
+\]
+Suppose that $\max_V|f_t-h|\le\eps$. As $h=\frac12$ on $K$ and $\eps\le\frac14$, all vertices of $K$ have been updated, so $t\ge m\ge b$. Let $k=\lceil t/b\rceil$; then $t\ge\frac12kb$. We have $y(kb)\le y(t)\le\eps$, so $\eps^{-\rh}\le2^\rh+\rh\nu k$. For $\eps\le\frac14$ we have $2^\rh=2^{-\rh}4^\rh\le2^{-\rh}\eps^{-\rh}$. Thus
+\[
+k\ge\frac{1-2^{-\rh}}{\rh\nu}\,\eps^{-\rh}\qquad\text{and}\qquad t\ge\frac{kb}2\ge c\,n^{1+\frac{p+1}{p-1}}\eps^{-\rh}=c\,n^{\frac{2p}{p-1}}\eps^{-\rh}.\qedhere
+\]
+\end{proof}
+
+\subsection{A path}
+Let $V=\{0,1,\dots,n\}$, let the edges be $\{j-1,j\}$, $1\le j\le n$, and $B=\{0\}$. By Lemma~\ref{lem:M}(d) the dynamics do not depend on $p$: $\cM f(j)=\frac12(f(j-1)+f(j+1))$ for $1\le j<n$ and $\cM f(n)=f(n-1)$. Let $f_0=1$ on $I$ and $f_0(0)=0$; so $h=0$. For every order of the updates $f_t$ is superharmonic. So $f_t$ is concave on $\{0,\dots,n\}$ with $f_t(n)\ge f_t(n-1)$, hence nondecreasing, and
+\begin{equation}\label{eq:conc}
+f_t(j)\ge\frac jn\,f_t(n),\qquad f_t(n)=\max_Vf_t .
+\end{equation}
+By \eqref{eq:conc} and monotonicity, an update at $j$ gives a value of at least $\frac12f_t(j)$: for $j<n$ the new value is at least $\frac12f_t(j+1)\ge\frac12f_t(j)$, and for $j=n\ge2$ it is $f_t(n-1)\ge\frac{n-1}nf_t(n)$. In particular $f_t>0$ on $I$ for all $t$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:3}\textup{(b)}]
+Let $\chi(j)=\sin\frac{\pi j}{2n}$ and $\gamma=\cos\frac\pi{2n}$. Then $\chi(0)=0$ and $\cM\chi=\gamma\chi$ on $I$; for $j=n$ this says $\sin(\frac\pi2-\frac\pi{2n})=\gamma$. Let $S_t=\sum_{j=1}^n\deg(j)\chi(j)f_t(j)>0$. The matrix of $\cM$ on the functions that vanish at $0$ is symmetric with respect to the weights $\deg(j)$. So
+\[
+\E[S_t-S_{t+1}\mid f_t]=\frac1n\sum_{j=1}^n\deg(j)\chi(j)(f_t-\cM f_t)(j)=\frac1n\sum_{j=1}^n\deg(j)f_t(j)(\chi-\cM\chi)(j)=\frac{1-\gamma}n\,S_t .
+\]
+As we have just seen, $\frac12S_t\le S_{t+1}\le S_t$. As $\log(1-x)\ge-(2\log2)x$ for $0\le x\le\frac12$ and $1-\gamma\le\frac{\pi^2}{8n^2}$,
+\[
+\E[\log S_{t+1}-\log S_t\mid f_t]\ge-(2\log2)\frac{1-\gamma}n\ge-\frac2{n^3} .
+\]
+So $\log S_t+2t/n^3$ is a submartingale with bounded increments. Let $\tau=\tau_p(\eps)$; by Theorems~\ref{thm:1} and~\ref{thm:2}, $\E\tau<\infty$. (For $\eps>\frac12$ use $\tau_p(\eps)\le\tau_p(\frac12)$.) Optional stopping gives $\E\log S_\tau\ge\log S_0-\frac2{n^3}\E\tau$. But $f_\tau\le\eps f_0$, so $S_\tau\le\eps S_0$. Hence $\E\tau\ge\frac{n^3}2\log\frac1\eps$.
+\end{proof}
+
+For $p\ge3$ the order $n^3\log\frac1\eps$ is necessary for every order of the updates. At fixed $\eps$ this is due to Amir, Nazarov and Peres \cite[Theorem~5.1]{ANP} (on a cycle), and jointly in $n$ and $\eps$ to Z.~He \cite[Section~3]{He}, who uses the quadratic energy on a path with both ends in $B$. We give a proof for the path above. As in \cite{ANP} it is based on an estimate of Paterson, Peres, Thorup, Winkler and Zwick \cite{PPTWZ} for the spreading of mass.
+
+\begin{proposition}\label{prop:path}
+Let $n\ge7$, let $G$, $B$ and $f_0$ be as above, and let $1<p<\infty$. There is an absolute constant $c>0$ such that $\tau_p(\eps)\ge cn^3\log\frac1\eps$ for every order of the updates and every $\eps\in(0,\frac12]$.
+\end{proposition}
+
+\begin{proof}
+Let $M_t=\max_Vf_t=f_t(n)$, $g_0(j)=j/n$ and $s=\lfloor n^3/256\rfloor\ge1$. We show that $M_{t+s}\ge\frac34M_t$ for all $t\ge0$. By \eqref{eq:conc}, $f_t\ge M_tg_0$. The updates are linear and monotone, so $f_{t+s}\ge M_tg_s$, where $g_s$ arises from $g_0$ by the updates $u_{t+1},\dots,u_{t+s}$. We read these updates backwards. Let $\mu$ be the probability measure on $V$ that arises from the unit mass at $n$ by $s$ steps of the following kind, for $w=u_{t+s},u_{t+s-1},\dots,u_{t+1}$: the whole mass at $w$ is distributed equally among the neighbours of $w$. Then $g_s(n)=\sum_j\mu(j)\frac jn$.
+
+We unfold the path at $n$: let $\eta$ be the symmetric measure on $\Z\cap[-n,n]$ for which $\eta(\{i,-i\})=\mu(n-i)$, $0\le i\le n$. One step for $\mu$ corresponds to at most two elementary steps for $\eta$. In an elementary step the whole mass at one site $i$, $|i|<n$, is distributed equally among $i-1$ and $i+1$. Let $a=\sum_i i^2\eta(i)$ and $r=\sum_{i,j}|i-j|\eta(i)\eta(j)$. In an elementary step with the mass $z$, $a$ increases by $z$ and $r$ increases by $z^2$; for $r$ note that for every other site $k\ne i$ the function $j\mapsto|k-j|$ is linear on $\{i-1,i,i+1\}$, and that two independent choices among $i\pm1$ have the mean distance $1$. At the beginning $a=r=0$. After at most $2s$ elementary steps the Cauchy--Schwarz inequality gives $a^2\le2s\,r$, and $r\le2\sum_i|i|\eta(i)\le2a^{1/2}$. So $a^{3/2}\le4s$ and $a^{1/2}\le(4s)^{1/3}\le\frac n4$. Therefore
+\[
+g_s(n)=1-\frac1n\sum_i|i|\,\eta(i)\ge1-\frac{a^{1/2}}n\ge\frac34 .
+\]
+
+Now let $M_t\le\eps\le\frac12$ and $k=\lceil t/s\rceil$. Then $(\frac34)^k\le M_{ks}\le M_t\le\eps$. So $k\ge\log\frac1\eps/\log\frac43>2$, hence $t>(k-1)s\ge\frac23ks\ge cn^3\log\frac1\eps$.
+\end{proof}
+
+\section{\texorpdfstring{The case $p=2$}{The case p = 2}}\label{sec:p2}
+
+\begin{proof}[Proof of Theorem~\ref{thm:4}]
+For $p=2$, $\cM f(u)$ is the mean of $f$ on $N(u)$. Note that $t_B\ge1$.
+
+\emph{Upper bound.} We only assume that $f_0=h$ on $B$ and $|f_0-h|\le1$ on $V$. Fix $t\ge1$ and $u\in I$. Let $Z$ be a simple random walk with $Z_0=u$ which is stopped when it reaches $B$, and which is independent of the updates $u_1,\dots,u_t$. Let $X_0=u$. For $s=1,\dots,t$ let $X$ make the next step of $Z$ if $X_{s-1}\in I$ and $u_{t-s+1}=X_{s-1}$, and otherwise let $X_s=X_{s-1}$. We write $\P^Z$ and $\E^Z$ for the conditional probability and expectation, given $u_1,\dots,u_t$. By induction on $t$,
+\[
+f_t(u)=\E^Zf_0(X_t);
+\]
+this is the description of the dynamics by a fragmentation process in \cite[Section~3]{EPP}. As $h$ is not changed by updates, also $h(u)=\E^Zh(X_t)$. Since $f_0=h$ on $B$, we get $|f_t(u)-h(u)|\le\P^Z(X_t\in I)$. Let $N_t$ be the number of steps that $X$ has made up to time $t$, and let $k\ge1$ be an integer. If $X_t\in I$ and $N_t\ge k$, then $Z$ has not reached $B$ in its first $k$ steps. So
+\begin{equation}\label{eq:two}
+|f_t(u)-h(u)|\le\P_u(H_B>k)+\pi_u,\qquad\pi_u=\P^Z(N_t<k,\ X_t\in I).
+\end{equation}
+
+Let $k=\lceil2t_B\rceil\lceil\log_2\frac2\eps\rceil$. By Markov's inequality $\P_v(H_B>\lceil2t_B\rceil)\le\frac12$ for every $v\in I$. So the Markov property gives $\P_u(H_B>k)\le\frac\eps2$. The vertex $u_{t-s+1}$ is independent of $X_0,\dots,X_{s-1}$. As long as $X$ is in $I$, it therefore makes a step with probability $\frac1n$ at each time, independently of the past. Hence $\E\pi_u\le\P(\xi<k)$ with a binomial variable $\xi$ with the parameters $t$ and $\frac1n$. If $t\ge2nk$, then by Chernoff's bound $\P(\xi<k)\le\P(\xi\le\frac12\E\xi)\le e^{-t/(8n)}$. We choose
+\[
+t=\Bigl\lceil2nk+8n\log\frac{4n}\eps\Bigr\rceil .
+\]
+Then $\E\pi_u\le\frac\eps{4n}$ for every $u\in I$, and by Markov's inequality $\P(\max_{u\in I}\pi_u>\frac\eps2)\le n\cdot\frac2\eps\cdot\frac\eps{4n}=\frac12$. By \eqref{eq:two}, $\P(\tau_2(\eps)>t)\le\frac12$. This holds for all starting profiles with $f_0=h$ on $B$ and $|f_0-h|\le1$, and by Lemma~\ref{lem:dyn}(b) $f_t$ is such a profile again. So $\P(\tau_2(\eps)>it)\le2^{-i}$ for $i=1,2,\dots$, and $\E\tau_2(\eps)\le2t$. Finally, $k\le Ct_B\log\frac1\eps$ and $\log\frac{4n}\eps\le\log n+3\log\frac1\eps\le\log n+3t_B\log\frac1\eps$, since $\eps\le\frac12$.
+
+\emph{Lower bound.} Let $f_0=1$ on $I$ and $f_0=0$ on $B$; so $h=0$. Let $P$ be the transition matrix of simple random walk, restricted to $I\times I$, and $\cG=\sum_{i\ge0}P^i=(\mathrm{Id}-P)^{-1}$; the series converges by \eqref{eq:F0}. Then $\sum_{u\in I}\cG(x,u)=\E_xH_B$. Let $x\in I$ with $\E_xH_B=t_B$, and $W_t=\sum_{u\in I}\cG(x,u)f_t(u)$. An update at $u$ changes $f(u)$ by $(Pf)(u)-f(u)$. So
+\[
+\E[W_{t+1}-W_t\mid f_t]=-\frac1n\sum_{u\in I}\cG(x,u)\bigl((\mathrm{Id}-P)f_t\bigr)(u)=-\frac1nf_t(x)\ge-\frac1n .
+\]
+Let $\tau=\tau_2(\eps)$. We have $\E\tau<\infty$ and $0\le W_t\le t_B$. Optional stopping gives $\E W_\tau\ge W_0-\frac1n\E\tau=t_B-\frac1n\E\tau$. On the other hand $f_\tau\le\eps$ on $I$, so $W_\tau\le\eps t_B$. Hence $\E\tau\ge(1-\eps)nt_B\ge\frac12nt_B$. Moreover, every vertex of $I$ has to be updated at least once before the time $\tau$, because its initial value is $1>\eps$. The expected time until all $n$ vertices have been chosen is $n\sum_{i=1}^n\frac1i\ge n\log n$. The mean of the two bounds is at least $\frac14n(t_B+\log n)$.
+\end{proof}
+
+\section{Consensus without boundary}\label{sec:cons}
+
+In this section $B=\emptyset$, $I=V$, $n=|V|\ge2$ and $D=2|E|/n$. For $p=2$ the argument is that of \cite[Theorem~2.1(b)]{EPP}: the mean energy after $t$ steps has a bound that does not depend on the initial energy, and this is used to halve the oscillation repeatedly. For $p\ge2$ and with boundary values, a decay rate that grows with the energy is also used in \cite[Section~2.3]{He}. As $G$ is connected and simple, $1\le D\le n$. Lemmas~\ref{lem:M}, \ref{lem:phi} and~\ref{lem:count} do not involve the boundary. For a function $f$ on $V$ let
+\[
+\cE(f)=\sum_{e\in E}|\na f_e|^p,\qquad q_u=\cL f(u),\qquad w_u=\sum_{v\in N(u)}|f(u)-f(v)|^{p-2}\quad(p>2).
+\]
+
+\begin{lemma}\label{lem:drop}
+Let $\Delta_u$ be the decrease of $\cE(f)$ under an update of $f$ at $u$. If $1<p\le2$, then
+\[
+\Delta_u\ge c\,|q_u|\Bigl(\frac{|q_u|}{\deg(u)}\Bigr)^{\frac1{p-1}}.
+\]
+If $p>2$ and $q_u\ne0$, then $w_u>0$ and
+\[
+\Delta_u\ge c\,|q_u|\min\Bigl\{\frac{|q_u|}{w_u},\ \Bigl(\frac{|q_u|}{\deg(u)}\Bigr)^{\frac1{p-1}}\Bigr\}.
+\]
+\end{lemma}
+
+\begin{proof}
+We may replace $f$ by $-f$; so let $q:=q_u>0$. Let $x_v=f(u)-f(v)$ and $\psi(s)=\sum_{v\in N(u)}\ph(x_v-s)$. The function $\psi$ is continuous and strictly decreasing, $\psi(0)=q$, and $\psi(s_*)=0$ for $s_*=f(u)-\cM f(u)>0$. As $\psi(s)=-\frac1p\frac d{ds}\sum_v|x_v-s|^p$, we have $\Delta_u=p\int_0^{s_*}\psi(s)\,ds\ge p\,\frac q2\,\sigma$, where $\sigma\in(0,s_*)$ is defined by $\psi(\sigma)=\frac q2$. Now $\frac q2=\sum_v[\ph(x_v)-\ph(x_v-\sigma)]$. For $p\le2$ this is at most $2\deg(u)\sigma^{p-1}$ by Lemma~\ref{lem:phi}. For $p>2$ it is at most $C(\sigma w_u+\deg(u)\sigma^{p-1})$ by \eqref{eq:incr}. This gives the lower bounds for $\sigma$. If $q_u\ne0$, then $x_v\ne0$ for some $v$, so $w_u>0$.
+\end{proof}
+
+\begin{lemma}\label{lem:Edrop}
+Let $\Theta=nD^{\theta_p}$ if $p\ge2$ and $\Theta=(nD)^{1/(p-1)}$ if $p<2$. If $\osc f\le1$, then $\sum_{u\in V}\Delta_u\ge c\,\Theta^{-1}\cE(f)^{p/(p-1)}$.
+\end{lemma}
+
+\begin{proof}
+Since $\ph$ is odd, $\sum_uq_u=0$. Let $Q=\sum_u\max\{q_u,0\}$; so $\sum_u|q_u|=2Q$. If $s\notin f(V)$, we sum $q_u$ over the $u$ with $f(u)>s$. The edges inside this set cancel, and
+\begin{equation}\label{eq:fluxc}
+\sum_{e\text{ crosses }s}|\na f_e|^{p-1}=\sum_{u:\,f(u)>s}q_u\le Q .
+\end{equation}
+We integrate over $s$:
+\begin{equation}\label{eq:EQ}
+\cE(f)=\sum_e|\na f_e|^{p-1}|\na f_e|\le Q\,\osc f\le Q .
+\end{equation}
+So we may assume $Q>0$. If $U\subset V$ is a set with $\sum_U|q_u|\ge Q$ and $\Delta_u\ge c|q_u|^{p/(p-1)}\deg(u)^{-1/(p-1)}$ on $U$, then H\"older's inequality with the exponents $\frac p{p-1}$ and $p$ gives
+\begin{equation}\label{eq:U}
+Q\le\Bigl(\sum_{u\in U}|q_u|^{\frac p{p-1}}\deg(u)^{-\frac1{p-1}}\Bigr)^{\frac{p-1}p}\Bigl(\sum_{u\in V}\deg(u)\Bigr)^{\frac1p},\qquad\text{so}\qquad\sum_{u\in U}\Delta_u\ge c\,Q^{\frac p{p-1}}(nD)^{-\frac1{p-1}} .
+\end{equation}
+For $p\le2$ we take $U=V$, by Lemma~\ref{lem:drop}. As $(nD)^{1/(p-1)}=\Theta$ (also for $p=2$), the claim follows from \eqref{eq:EQ}.
+
+Let $p>2$. By \eqref{eq:fluxc}, Lemma~\ref{lem:count} applies to $W=V$, to the set of all edges with $\na f_e\ne0$ and to $Q$. So $\sum_uw_u=2\sum_{\na f_e\ne0}|\na f_e|^{p-2}\le C\Theta Q^\tht$. Let $U_1$ be the set of the $u$ with $q_u\ne0$ for which the minimum in Lemma~\ref{lem:drop} is $|q_u|/w_u$, and $U_2$ the set of the other $u$ with $q_u\ne0$. One of the sums $\sum_{U_1}|q_u|$, $\sum_{U_2}|q_u|$ is at least $Q$. In the first case the Cauchy--Schwarz inequality gives
+\[
+\sum_{u\in U_1}\Delta_u\ge c\sum_{u\in U_1}\frac{q_u^2}{w_u}\ge\frac{c\,Q^2}{\sum_uw_u}\ge c\,\Theta^{-1}Q^{2-\tht}=c\,\Theta^{-1}Q^{\frac p{p-1}} .
+\]
+In the second case we use \eqref{eq:U} and $(nD)^{1/(p-1)}=(nD)^{1-\tht}\le nD^{\theta_p}=\Theta$, as in Step~4 of the proof of Proposition~\ref{prop:stab}. In both cases \eqref{eq:EQ} completes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:6}]
+Every new value is between the smallest and the largest value at the neighbours. So $\osc f_t$ is nonincreasing in $t$. First let $\osc f_0\le1$. Let $\alpha=\frac1{p-1}$ and $y_t=\E\cE(f_t)$. The vertex $u_{t+1}$ is uniformly distributed in $V$ and independent of $f_t$. So Lemma~\ref{lem:Edrop} and Jensen's inequality for the convex function $x\mapsto x^{1+\alpha}$ give
+\[
+y_{t+1}\le y_t-c'y_t^{1+\alpha},\qquad c'=\frac c{n\Theta} .
+\]
+If $y_{t+1}>0$, then $c'y_t^\alpha<1$ and $y_{t+1}^{-\alpha}\ge y_t^{-\alpha}(1-c'y_t^\alpha)^{-\alpha}\ge y_t^{-\alpha}+\alpha c'$. Hence $y_t^{-\alpha}\ge\alpha c't$, that is,
+\[
+y_t\le\Bigl(\frac{Cn\Theta}t\Bigr)^{p-1}\qquad(t\ge1),
+\]
+whatever $y_0$ is. A vertex at which $f_t$ is maximal and one at which it is minimal are joined by a path with at most $n$ edges, so by H\"older's inequality $(\osc f_t)^p\le n^{p-1}\cE(f_t)$. Therefore
+\[
+\P\bigl(\osc f_t>\tfrac12\bigr)\le2^pn^{p-1}y_t\le2^p\Bigl(\frac{Cn^2\Theta}t\Bigr)^{p-1}\le\frac12\qquad\text{for }t\ge T:=\lceil C'n^2\Theta\rceil .
+\]
+By Lemma~\ref{lem:M}(b) the same holds after rescaling: if $\osc f_t\le\omega$ at some time $t$, then $\osc f_{t+T}\le\frac\omega2$ with conditional probability at least $\frac12$. As in Section~\ref{sec:random}, the expected time for each halving is at most $2T$, and $\E T_p(\eps)\le2T\lceil\log_2\frac1\eps\rceil\le Cn^2\Theta\log\frac1\eps$. For $p\ge2$ we have $n^2\Theta=n^3D^{\theta_p}\le n^{\beta_p}$, and for $p<2$ we have $n^2\Theta=n^{\frac{2p-1}{p-1}}D^{\frac1{p-1}}\le n^{\frac{2p}{p-1}}$.
+\end{proof}
+
+\section{Remarks and open questions}\label{sec:rem}
+
+\begin{remark}
+The hypothesis that $G$ is simple cannot be omitted. If multiple edges between inner vertices are allowed, then on a path whose edges have the multiplicities $1,2,4,\dots,2^{n-1}$, counted from the boundary vertex, $t_B$ is exponentially large in $n$ for $p=2$, and so is $\E\tau_2(\frac12)$ by the lower bound in Section~\ref{sec:p2}, which holds for edges with multiplicities or weights as well. The same happens for every other $p$: on this path an update gives the mean of the values at the two neighbours with weights proportional to the $\frac1{p-1}$-th powers of the multiplicities, so the dynamics are those for $p=2$ with the edge weights $2^{j/(p-1)}$, $0\le j<n$. Multiple edges between $I$ and $B$ do no harm: we may split a boundary vertex into several ones with the same value.
+\end{remark}
+
+\begin{remark}
+For $1<p<2$ the power of $\eps$ comes from the boundary values. If they are constant, the dependence on $\eps$ is logarithmic (Theorem~\ref{thm:2}). In the example of Theorem~\ref{thm:3}(c) the function $h$ has the gradient $\pm\frac1{2L}$ on the two paths. Therefore the flow that leaves the clique is linear in the small number $s=f(x_0)-\frac12$, while the exchange inside the clique is of the order of the $(p-1)$-st power of the differences.
+\end{remark}
+
+\noindent\emph{Open questions.} (1) Gan, Peres and Zuo \cite[Question~6.2]{GPZ} ask for sharp bounds on every given graph. The extremal problems in \cite[Section~4.2]{He} determine $\sup_{f_0}\E\tau_p(\eps)$ up to a factor arbitrarily close to $1$, but they are not explicit. For $p\ne2$ we do not know the order of this number in terms of simple parameters of the graph, as it is given for $p=2$ and fixed $\eps$ by Theorem~\ref{thm:4}. The number $|I|\,|E|\operatorname{diam}(G)\log\frac N\eps$ is an upper bound for $p=2$, up to a constant factor \cite{GPZ}, but for no $p>2$ \cite[Section~4.3]{He}. For $p=2$ the joint dependence on the graph and on $\eps$ is not determined by Theorem~\ref{thm:4}. For instance (see \cite[Remark~5.6]{GPZ}), let $B$ be the centre of a star and $I$ the set of its leaves. If $f_0=1$ on $I$ and $f_0=0$ on $B$, then $\E\tau_2(\eps)=n\sum_{i\le n}\frac1i$ for all $\eps\in(0,1)$. (2) How do the best constants behave as $p\to\infty$, $p\to2$ and $p\to1$? (3) For $p=\infty$, can the factor $\log n$ in \cite[Theorem~1.7]{ANP} be removed? Our proof does not apply, because its constants tend to infinity as $p\to\infty$.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{9}
+
+\bibitem{ANP}
+G.~Amir, F.~Nazarov, and Y.~Peres,
+\emph{Convergence rate of $\ell^p$-energy minimization on graphs: sharp polynomial bounds and a phase transition at $p=3$},
+preprint, arXiv:2508.19411 (2025).
+
+\bibitem{And}
+K.~T.~Andersson,
+\emph{An iterative solution method for $p$-harmonic functions on finite graphs with an implementation},
+Master's thesis, LiTH-MAT-EX--2009/03--SE, Link\"oping University, 2009.
+
+\bibitem{EPP}
+D.~Elboim, Y.~Peres, and R.~Peretz,
+\emph{The asynchronous DeGroot dynamics},
+Random Structures Algorithms \textbf{65} (2024), no.~4, 857--895.
+
+\bibitem{Gan}
+C.~Gan,
+\emph{Consensus time for asynchronous $\ell^p$ relaxation: graph dependence},
+preprint, arXiv:2609.03856 (2026).
+
+\bibitem{GPZ}
+C.~Gan, Y.~Peres, and J.~Zuo,
+\emph{Convergence rate of $\ell^p$-relaxation on a graph to a $p$-harmonic function with given boundary values},
+preprint, arXiv:2512.05424 (2025); version~2 (November 2026) has the title \emph{Sharp polynomial convergence rates for $\ell^p$-relaxation on graphs with boundary}.
+
+\bibitem{He}
+Z.~He,
+\emph{Pinned $p$-mean relaxation on finite graphs},
+preprint WRS-P011775, version~1.0, first published on 21 December 2026, \url{https://worldresearchstate.com/research/papers/WRS-P011775/v/1/}.
+
+\bibitem{I}
+Curated by Paata Ivanisvili,
+\emph{Asynchronous $\ell^p$-relaxation with boundary values: logarithm-free bounds in the linear regime and a joint lower bound},
+preprint (2026).
+
+\bibitem{PPTWZ}
+M.~Paterson, Y.~Peres, M.~Thorup, P.~Winkler, and U.~Zwick,
+\emph{Maximum overhang},
+Amer. Math. Monthly \textbf{116} (2009), no.~9, 763--787.
+
+\end{thebibliography}
+
+\end{document}

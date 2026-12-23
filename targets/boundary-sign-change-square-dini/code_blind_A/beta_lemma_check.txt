@@ -1,0 +1,4 @@
+l=1  largest beta^2 s/int e_l^2 dmu found: 2.765e+09   (r/s)^2 = 576
+l=2  largest beta^2 s/int e_l^2 dmu found: 82.83   (r/s)^2 = 576
+l=3  largest beta^2 s/int e_l^2 dmu found: 51.75   (r/s)^2 = 576
+l=4  largest beta^2 s/int e_l^2 dmu found: 26.77   (r/s)^2 = 576

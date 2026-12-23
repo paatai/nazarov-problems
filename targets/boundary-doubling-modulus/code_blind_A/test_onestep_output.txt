@@ -1,0 +1,40 @@
+Curated by Paata Ivanisvili
+Output of test_onestep.py (floating point, about 4 minutes)
+half-plane (eps=0): [2.5, 2.5, 2.5]
+d=2: columns: k, tau*K, domain, e, (5/2-e)/(tau*K)
+  1 0.020  48 domains; smallest e: m=2 ph=1.57      e=2.49248  0.376
+  1 0.100  48 domains; smallest e: m=2 ph=1.57      e=2.46288  0.371
+  1 0.400  48 domains; smallest e: m=2 ph=1.57      e=2.35940  0.351
+  4 0.020  48 domains; smallest e: m=2 ph=1.57      e=2.49124  0.438
+  4 0.100  48 domains; smallest e: m=2 ph=1.57      e=2.45697  0.430
+  4 0.400  48 domains; smallest e: m=2 ph=1.57      e=2.33942  0.401
+ 12 0.020  48 domains; smallest e: m=4 ph=4.71      e=2.49016  0.492
+ 12 0.100  48 domains; smallest e: m=4 ph=4.71      e=2.45121  0.488
+ 12 0.400  48 domains; smallest e: m=4 ph=4.71      e=2.31080  0.473
+ 30 0.020  48 domains; smallest e: m=4 ph=4.71      e=2.48955  0.523
+ 30 0.100  48 domains; smallest e: m=4 ph=4.71      e=2.44819  0.518
+ 30 0.400  48 domains; smallest e: m=4 ph=4.71      e=2.29938  0.502
+largest value of (5/2-e)/(tau*K) in d=2: 0.523
+d=3, inside/outside of a ball: columns: side, k, tau=max slope on B(0,2), tau*K, e, (5/2-e)/(tau*K)
++1   1 0.00100 0.006  e=2.49984  0.026
++1   1 0.01000 0.060  e=2.49844  0.026
++1   1 0.05006 0.300  e=2.49227  0.026
++1   4 0.00100 0.012  e=2.49942  0.048
++1   4 0.01000 0.120  e=2.49425  0.048
++1   4 0.05006 0.601  e=2.47237  0.046
++1  10 0.00100 0.024  e=2.49848  0.063
++1  10 0.01000 0.240  e=2.48515  0.062
++1  10 0.05006 1.202  e=2.43389  0.055
+-1   1 0.00100 0.006  e=2.49904  0.159
+-1   1 0.01000 0.060  e=2.49049  0.158
+-1   1 0.05006 0.300  e=2.45364  0.154
+-1   4 0.00100 0.012  e=2.49738  0.218
+-1   4 0.01000 0.120  e=2.47412  0.216
+-1   4 0.05006 0.601  e=2.37647  0.206
+-1  10 0.00100 0.024  e=2.49410  0.246
+-1  10 0.01000 0.240  e=2.44222  0.241
+-1  10 0.05006 1.202  e=2.23550  0.220
+
+real	3m51.057s
+user	0m48.456s
+sys	0m6.085s

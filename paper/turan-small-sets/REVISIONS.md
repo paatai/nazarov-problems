@@ -433,3 +433,148 @@ Updated:
 - the code table (S7);
 - a new list "Flagged for the confirmation (revision 1)", a new list "Audits (version 2)", and a dated line in "Log
   (version 2)".
+
+## Version 2.1 (00:55 PT, 22 December 2026): Propositions 10.2 and 10.3 no longer need a hypothesis; the paper stays FINAL
+
+Reason: message of the coordinator of 22 December 2026, item 3; `catalog/recheck/sheet_update_geometry.md`, item 4; second check of the deduction in `targets/halasz-gap-inequality/audit_hostile_A.md`, Section 8.
+
+1. Abstract. Old: "Two further cases are conditional on results from the literature whose proofs we did not check: frequencies in a lattice $\omega\Z$ with $\omega\ge2\pi$, assuming Nazarov's complete Tur\'an lemma on the circle, and sets $E$ with a bounded number of components, assuming an extrapolation inequality from a recent preprint." New: "For sets $E$ with a bounded number of components we deduce it from a theorem of Hal\'asz. One further case, frequencies in a lattice $\omega\Z$ with $\omega\ge2\pi$, is conditional on Nazarov's complete Tur\'an lemma on the circle, whose proof we did not check."
+2. Section 1.3 (What is known), last sentence. Old: "For the interval and arbitrary real frequencies we found no inequality with $B(0+)=0$ in the literature, apart from the conditional results of Section~\ref{sec:cond}; see Section~\ref{sec:related}." New: "For the interval and arbitrary real frequencies we found no inequality with $B(0+)=0$ in the literature that covers all measurable $E$; for intervals $E$ there is one, by a theorem of Hal\'asz (Sections~\ref{sec:related} and~\ref{sec:few})."
+3. Section 1.4, list of further results. Old: "\item Conditional results (Section~\ref{sec:cond}): frequencies in a lattice $\omega\Z$ with $\omega\ge2\pi$, using~\eqref{eq:star} from \cite{Na00}; and, using an extrapolation inequality from the unrefereed preprint \cite{Zh}, sets $E$ that are intervals, or unions of a bounded number of intervals." New: "\item Consequences of theorems from the literature (Section~\ref{sec:cond}): sets $E$ that are intervals, or unions of a bounded number of intervals, by an extrapolation inequality of Hal\'asz \cite{Hal}; and, conditionally on~\eqref{eq:star} from \cite{Na00}, frequencies in a lattice $\omega\Z$ with $\omega\ge2\pi$."
+4. Section 1.5 (What remains open), second sentence. Old: "By the results above, a family of counterexamples must have $\Lambda(P)|E|\gtrsim n$; its frequencies" New: "By the results above, a family of counterexamples must have $\Lambda(P)|E|\gtrsim n$, and the number of components of $E$ must be unbounded; its frequencies"
+5. Section 1.6 (Related work), last sentence of the first paragraph. Old: "A recent preprint of Zhang \cite{Zh} proves an extrapolation bound with exponent $O(n\sqrt\delta)$ at distance $\delta$ from an interval; we use it only in Section~\ref{sec:cond}." New: "For intervals $E$ a positive answer to Problem~Q is contained in a theorem of Hal\'asz from 1983 \cite[Theorem~1]{Hal}, an extrapolation bound with exponent $O(n\sqrt\delta)$ at distance $\delta$ from an interval of length~$1$ (Section~\ref{sec:few}). Lorch and Russell \cite[Corollary~2.1]{LR} improved the constant in the exponent, and a recent preprint of Zhang \cite[Theorem~1.1]{Zh} contains another proof of a bound of this kind."
+6. Section 1.6, second paragraph, first sentence. Old: "and~\ref{prop:P10}, and the conditional Proposition~\ref{prop:P5}, are new." New: "and~\ref{prop:P10}, and the deduction of Proposition~\ref{prop:P5} from the theorem of Hal\'asz, are new."
+7. Section 1.6, second paragraph. Old: "and Proposition~\ref{prop:P4} is a reformulation of \cite[Theorem~1.1]{Zh}." New: "and Proposition~\ref{prop:P4} is a reformulation of \cite[Theorem~1]{Hal}."
+8. Section 1.7 (Verification), last sentence. Old: "The other remarks, the descriptions of open configurations and the conditional results of Section~\ref{sec:cond} are not covered by these checks, and all numerical experiments are evidence only." New: "The other remarks, the descriptions of open configurations and Proposition~\ref{prop:P3} are not covered by these checks, and all numerical experiments are evidence only. The deduction of Propositions~\ref{prop:P4} and~\ref{prop:P5} from the theorem of Hal\'asz was checked separately by a second reader."
+9. Section 10, title and first paragraph. Old: "\section{Conditional results}\label{sec:cond}
+
+The results of this section are \emph{conditional}: they assume statements from the literature whose proofs we did not check." New: "\section{Consequences of theorems from the literature}\label{sec:cond}
+
+Proposition~\ref{prop:P3} is \emph{conditional}: it assumes a statement from the literature whose proof we did not check. Propositions~\ref{prop:P4} and~\ref{prop:P5} follow from an inequality of Hal\'asz."
+10. Section 10.1, first words. Old: "The first statement we assume is~\eqref{eq:star} for $q=2$, which is" New: "We assume~\eqref{eq:star} for $q=2$, which is"
+11. Section 10.2, first paragraph. Old: "\subsection{Exceptional sets made of few intervals}
+The second statement we assume is the extrapolation inequality of the unrefereed preprint \cite[Theorem~1.1]{Zh}:
+\begin{equation}\label{eq:Z}
+|g(X)|\le C_Z\,k\,e^{4k\arccosh X}\|g\|_{L^2[-1,1]}\qquad(k\ge1,\ g\in\cE_k,\ X\ge1),
+\end{equation}
+with an absolute constant $C_Z$; the proof in \cite[Section~3.3]{Zh} gives $C_Z=2\sqrt2$. Since $\|g\|_{L^2[-1,1]}\le\sqrt2\sup_{[-1,1]}|g|$, an affine change of variable and the reflection $t\mapsto-t$ give, for every compact interval $J$ of positive length and every $t\in\R$ at distance $d$ from $J$,
+\begin{equation}\label{eq:Zt}
+|g(t)|\le\sqrt2\,C_Zk\,e^{4k\arccosh(1+2d/|J|)}\sup_J|g|,\qquad\arccosh(1+y)\le\sqrt{2y}\ \ (y\ge0).
+\end{equation}" New: "\subsection{Exceptional sets made of few intervals}\label{sec:few}
+We use the following theorem of Hal\'asz \cite[Theorem~1]{Hal}: if $f(x)=\sum_{j=1}^kb_je^{\lambda_jx}$ with $b_j,\lambda_j\in\CC$ and $\re\lambda_j\ge0$, then
+\begin{equation}\label{eq:Hal}
+|f(0)|\le30\,k^2e^{6k\sqrt a}\max_{a\le x\le a+1}|f(x)|\qquad(0<a\le1).
+\end{equation}
+An affine change of variable and the reflection $t\mapsto-t$ give, for every $g\in\cE_k$, every compact interval $J$ of positive length and every $t\in\R$ whose distance $d$ from $J$ is at most $|J|$,
+\begin{equation}\label{eq:Zt}
+|g(t)|\le30\,k^2e^{6k\sqrt{d/|J|}}\sup_J|g|.
+\end{equation}
+For real frequencies, the only case that we need, Lorch and Russell \cite[Theorem~2 and Corollary~2.1]{LR} proved an inequality of this form with a smaller constant in the exponent."
+12. Proposition 10.2 (statement). Old: "\begin{proposition}[conditional on~\eqref{eq:Z}]\label{prop:P4}
+Assume~\eqref{eq:Z}, and let $P\in\cE_n$.
+\begin{enumerate}
+\item[(i)] If $0<\delta<1$ and $E\subset[1-\delta,1]$ or $E\subset[0,\delta]$, then $\sup_I|P|\le\sqrt2\,C_Zn\,e^{4nL(\delta)}\sup_{I\setminus E}|P|$.
+\item[(ii)] If $0<\delta<1$ and $E\subset[a,a+\delta]\subset I$, then $\sup_I|P|\le\sqrt2\,C_Zn\,e^{8n\sqrt{2\delta/(1-\delta)}}\sup_{I\setminus E}|P|$.
+\end{enumerate}
+In particular, Problem~Q holds on the class of pairs $(P,E)$ with $E$ an interval, with $B(x)=8\sqrt{2x/(1-x)}$ and $\eps_n=\log(\sqrt2\,C_Zn)$." New: "\begin{proposition}\label{prop:P4}
+Let $P\in\cE_n$.
+\begin{enumerate}
+\item[(i)] If $0<\delta\le\frac12$ and $E\subset[1-\delta,1]$ or $E\subset[0,\delta]$, then $\sup_I|P|\le30\,n^2e^{6n\sqrt{\delta/(1-\delta)}}\sup_{I\setminus E}|P|$.
+\item[(ii)] If $0<\delta\le\frac13$ and $E\subset[a,a+\delta]\subset I$, then $\sup_I|P|\le30\,n^2e^{6n\sqrt{2\delta/(1-\delta)}}\sup_{I\setminus E}|P|$.
+\end{enumerate}
+In particular, Problem~Q holds on the class of pairs $(P,E)$ with $E$ an interval, with $B(x)=6\sqrt{2x/(1-x)}$ and $\eps_n=\log(30n^2)$."
+13. Proposition 10.2 (proof). Old: "For $t\in E$ we have $d\le\delta$ and $1+2d/|J|\le\frac{1+\delta}{1-\delta}$, and $\arccosh\frac{1+\delta}{1-\delta}=L(\delta)$ by~\eqref{eq:L}; and $\sup_J|P|=\sup_{J\setminus E}|P|$ by continuity, since $J\cap E$ has at most one point. (ii) One of the intervals $[0,a]$ and $[a+\delta,1]$, call it $J$, has length at least $\frac{1-\delta}2$, and $|J\cap E|=0$. For $t\in E$ we have $d\le\delta$, so $\arccosh(1+2d/|J|)\le\sqrt{8\delta/(1-\delta)}$ by~\eqref{eq:Zt}." New: "For $t\in E$ we have $d\le\delta\le1-\delta=|J|$, so~\eqref{eq:Zt} applies with $d/|J|\le\frac\delta{1-\delta}$; and $\sup_J|P|=\sup_{J\setminus E}|P|$ by continuity, since $J\cap E$ has at most one point. (ii) One of the intervals $[0,a]$ and $[a+\delta,1]$, call it $J$, has length at least $\frac{1-\delta}2\ge\delta$, and $J\cap E$ has at most one point. For $t\in E$ we have $d\le\delta\le|J|$, so~\eqref{eq:Zt} applies with $d/|J|\le\frac{2\delta}{1-\delta}$."
+14. Proposition 10.3 (statement). Old: "\begin{proposition}[conditional on~\eqref{eq:Z}]\label{prop:P5}
+Assume~\eqref{eq:Z}. Let $m\ge1$," New: "\begin{proposition}\label{prop:P5}
+Let $m\ge1$,"
+15. Proposition 10.3 (statement, inequality). Old: "\sup_I|P|\le\sqrt2\,C_Zn\,e^{8\sqrt\eta\,n}\sup_{I\setminus E}|P| .
+\]
+Thus Problem~Q holds, with $B(x)=8\sqrt3\,(4x)^{1/(2m)}$, on the class" New: "\sup_I|P|\le30\,n^2e^{6\sqrt\eta\,n}\sup_{I\setminus E}|P| .
+\]
+Thus Problem~Q holds, with $B(x)=6\sqrt3\,(4x)^{1/(2m)}$ and $\eps_n=\log(30n^2)$, on the class"
+16. Proposition 10.3 (proof). Old: "gives $|P(t_*)|\le\sqrt2C_Zn\,e^{4n\arccosh(1+2\eta)}\sup_{G_i}|P|$, and $\arccosh(1+2\eta)\le2\sqrt\eta$. Otherwise" New: "gives $|P(t_*)|\le30\,n^2e^{6n\sqrt\eta}\sup_{G_i}|P|$. Otherwise"
+17. Remark 10.4. Old: "show, conditionally on~\eqref{eq:Z}, that the exceptional sets" New: "show that the exceptional sets"
+18. Section 12, item (4). Old: "\item[(4)] conditionally on~\eqref{eq:Z}, the number of components" New: "\item[(4)] the number of components"
+19. Bibliography, new entry [Hal]. Inserted: "\bibitem[Hal]{Hal}
+G.~Hal\'asz, \emph{On the first and second main theorem in Tur\'an's theory of power sums}, in: Studies in Pure Mathematics, Birkh\"auser, Basel, 1983, 259--269."
+20. Proof of Corollary 9.10, end (layout only: one more line on page 24). Old: "and Theorem~A applies. So Problem~Q holds with" New: "and Theorem~A applies.\enlargethispage{\baselineskip} So Problem~Q holds with"
+21. Bibliography (layout only: one more line on page 30). Old: "\bibitem[Re]{Re}" New: "\enlargethispage{2\baselineskip}
+\bibitem[Re]{Re}"
+22. Bibliography, new entry [LR]. Inserted: "\bibitem[LR]{LR}
+L.~Lorch and D.~Russell, \emph{On some contributions of Hal\'asz to the Tur\'an power-sum theory, II}, in: Constructive Theory of Functions (Varna, 1987), Sofia, 1988, 297--304."
+23. Acknowledgments. Old: "This work was done with ..." New: "The proofs in this paper were generated using Grok Bot using Grok Build."
+24. Version line "Version 2.1, 22 December 2026" on the first page.
+
+The statements of Propositions 10.2 and 10.3 and the lines of their proofs that use the inequality changed as listed. No other theorem, proof or number changed.
+
+md5: `main.tex` 6264d8a1e28c3d9368585b14a2570e45, `main.pdf` 33bd7378c4ddf807a91a900f10bd0b7e. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Version 2.1, revision 1 (01:53 PT, 22 December 2026): corrections after an independent reading of Section 10.2
+
+Reason: `READING_10_2.md` (independent reading: correct, with four small corrections). Items 1 to 4 were required by the reader, items 5 to 12 are clarifications that the reader suggested.
+
+1. Abstract (required: "it" could be read as the L² inequality of the sentence before). Old: "we deduce it from a theorem of Hal\'asz." New: "we deduce a positive answer from a theorem of Hal\'asz."
+2. Proposition 10.3, statement (required: the case x = 0, in which the proof divides by 0). Old: "Let $m\ge1$, let $E\subset I$ be a union of at most $m$ intervals with $|E|\le x$," New: "Let $m\ge1$ and $x>0$, let $E\subset I$ be a union of at most $m$ intervals with $|E|\le x$,"
+3. Proposition 10.3, proof (required: (10.2) needs |J| > 0, and a component can be a single point). Old: "If $d_i\le\eta|G_i|$ for some $i$, then~\eqref{eq:Zt} with" New: "If $d_i\le\eta|G_i|$ for some $i$, then $|G_i|>0$ (if $G_i$ is a single point, then $d_i>0$, because $t_*\in E$), and~\eqref{eq:Zt} with"
+4. Section 12, item (4) (required: the list speaks of one index at a time). Old: "\item[(4)] the number of components of $E_\nu$ is unbounded (Propositions~\ref{prop:P4} and~\ref{prop:P5});" New: "\item[(4)] for fixed $m$, $E_\nu$ has more than $m$ components (Propositions~\ref{prop:P4} and~\ref{prop:P5});"
+5. Section 1.6, first paragraph. Old: "improved the constant in the exponent, and a recent preprint" New: "improved the constant in the exponent for real frequencies, and a recent preprint"
+6. Section 1.6, second paragraph. Old: "is a reformulation of \cite[Theorem~1]{Hal}." New: "is a reformulation of \cite[Theorem~1]{Hal} for real frequencies."
+7. Section 10, first paragraph. Old: "Propositions~\ref{prop:P4} and~\ref{prop:P5} follow from an inequality of Hal\'asz." New: "Propositions~\ref{prop:P4} and~\ref{prop:P5} follow from an inequality of Hal\'asz. His proof was not accessible to us; for real frequencies, the only case that we need, the inequality also follows from a result of Lorch and Russell (Section~\ref{sec:few})."
+8. Section 10.2, first paragraph (n in place of k, the trivial case, the inequality of Lorch and Russell). Old: "if $f(x)=\sum_{j=1}^kb_je^{\lambda_jx}$ with $b_j,\lambda_j\in\CC$ and $\re\lambda_j\ge0$, then
+\begin{equation}\label{eq:Hal}
+|f(0)|\le30\,k^2e^{6k\sqrt a}\max_{a\le x\le a+1}|f(x)|\qquad(0<a\le1).
+\end{equation}
+An affine change of variable and the reflection $t\mapsto-t$ give, for every $g\in\cE_k$, every compact interval $J$ of positive length and every $t\in\R$ whose distance $d$ from $J$ is at most $|J|$,
+\begin{equation}\label{eq:Zt}
+|g(t)|\le30\,k^2e^{6k\sqrt{d/|J|}}\sup_J|g|.
+\end{equation}
+For real frequencies, the only case that we need, Lorch and Russell \cite[Theorem~2 and Corollary~2.1]{LR} proved an inequality of this form with a smaller constant in the exponent." New: "if $f(x)=\sum_{j=1}^nb_je^{\lambda_jx}$ with $b_j,\lambda_j\in\CC$ and $\re\lambda_j\ge0$, then
+\begin{equation}\label{eq:Hal}
+|f(0)|\le30\,n^2e^{6n\sqrt a}\max_{a\le x\le a+1}|f(x)|\qquad(0<a\le1).
+\end{equation}
+An affine change of variable and the reflection $t\mapsto-t$ give, for every $g\in\cE_n$, every compact interval $J$ of positive length and every $t\in\R$ whose distance $d$ from $J$ is at most $|J|$ (for $t\in J$ the inequality is trivial),
+\begin{equation}\label{eq:Zt}
+|g(t)|\le30\,n^2e^{6n\sqrt{d/|J|}}\sup_J|g|.
+\end{equation}
+For real frequencies and $0<d\le|J|$, the inequality of Lorch and Russell (\cite[Corollary~2.1]{LR} with $k_0=n_0=1$) has the smaller constant $2\sqrt6\log2<3.4$ in the exponent, but the factor $2(2\sqrt6\,n)^{1/2}(|J|/d)^{1/4}$ in place of $30\,n^2$. It implies~\eqref{eq:Zt}; when $d$ is small, one applies it to a subinterval of $J$ at a larger distance from $t$."
+9. Proposition 10.2, last sentence. Old: "with $E$ an interval, with $B(x)=6\sqrt{2x/(1-x)}$" New: "with $E$ an interval, with $x_0=\frac13$, $B(x)=6\sqrt{2x/(1-x)}$"
+10. Proposition 10.3, last sentence. Old: "Thus Problem~Q holds, with $B(x)=6\sqrt3\,(4x)^{1/(2m)}$ and" New: "Thus, for every fixed $m$, Problem~Q holds, with $x_0=\frac14\,12^{-m}$, $B(x)=6\sqrt3\,(4x)^{1/(2m)}$ and"
+11. Proposition 10.3, proof. Old: "Note that $4x\le(\eta/3)^m<1$." New: "Note that $4x=(\eta/3)^m<1$."
+12. Remark 10.4. Old: "show that the exceptional sets of a family of counterexamples to Problem~Q must have an unbounded number of components;" New: "show that in a family of counterexamples to Problem~Q, as defined in Section~\ref{sec:gap}, the number of components of the exceptional sets must tend to infinity;"
+13. First page, version line. Old: "\date{Version 2.1, 22 December 2026}" New: "\date{Version 2.1, revision 1, 22 December 2026}"
+
+No theorem, constant or number changed. Not adopted: a lower bound of order log(1/|E|) for the number of components in a family of counterexamples (a new statement), and a slightly weaker hypothesis on η in Proposition 10.3.
+
+md5: `main.tex` 0d0c11ace74842da191b2562fb5d3b04, `main.pdf` be419d2ae48021ebe49781c8c33c2a95. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Version 2.1, revision 2 (19:35 PT, 22 December 2026): reference to the second part; the paper stays FINAL
+
+1. `main.tex`, line 51
+   - Old:
+```
+\date{Version 2.1, revision 1, 22 December 2026}
+```
+   - New:
+```
+\date{Version 2.1, revision 2, 22 December 2026}
+```
+2. `main.tex`, line 200 (inserted)
+```
+\emph{Note added on 22 December 2026.} The second part \cite{Iv2} of this paper gives more. Problem~Q holds on the class of pairs for which $E$ is a union of at most $\varphi(1/|E|)$ intervals, where $\varphi(t)/t\to0$ as $t\to\infty$ \cite[Corollary~1.4]{Iv2}. It also holds on the class of pairs with $\Lambda(P)|E|^2\le\psi(|E|)\,n+\varphi(n)$, where $\psi(x)\to0$ as $x\to0$ and $\varphi(n)=o(n)$ \cite[Corollary~1.6]{Iv2}. So a family of counterexamples must have $\Lambda(P)|E|^2\gtrsim n$, and the number of components of $E$ must be at least of order $|E|^{-1}$; see also \cite[Theorem~1.7]{Iv2}. In general Problem~Q is still open.
+```
+3. `main.tex`, line 1160
+   - Old:
+```
+… the results above, for all large $\nu$:
+```
+   - New:
+```
+… the results above, for all large $\nu$ (for stronger forms of (1) and (4) see the note at the end of Section~\ref{sec:open}):
+```
+4. `main.tex`, line 1241 (inserted)
+```
+\bibitem[Iv2]{Iv2}
+Curated by Paata Ivanisvili, \emph{Tur\'an's lemma with small exceptional sets, II: exceptional sets with small neighbourhoods}, companion preprint, 2026.
+```
+
+No theorem, proof or number of a statement changed. `main.tex` md5 `921bae86ee26ea1e8b81941691963b28`, `main.pdf` md5 `893f2b073d03479c2d50cabf6881aaae`, 31 pages.

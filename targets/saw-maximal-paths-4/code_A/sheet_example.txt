@@ -1,0 +1,3 @@
+path with 3240 sites; inner part: 253 sites, all sheet sites near it visited: True
+numbers of path neighbours of the free sites next to the inner part: {3}
+flat minima in the inner part: 0

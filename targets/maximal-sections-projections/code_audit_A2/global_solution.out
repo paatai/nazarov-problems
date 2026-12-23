@@ -1,0 +1,11 @@
+d= 3: 0.03 <= S <= 0.949: residual 2.2e-14, min W = 0.7651, min G = 1.1059, min (W^2 - q_2) = -7.2243
+d= 4: 0.03 <= S <= 0.949: residual 1.4e-12, min W = 1.0014, min G = 1.0041, min (W^2 - q_2) = -0.0000
+d= 5: 0.03 <= S <= 0.949: residual 1.1e-12, min W = 1.1540, min G = 0.9706, min (W^2 - q_2) = 0.3281, min (4(q + theta q/2) - v^2) = 3.072
+d= 6: 0.03 <= S <= 0.949: residual 8.2e-12, min W = 1.2673, min G = 0.9546, min (W^2 - q_2) = 0.6015, max |W^2 - q_2 - 2v^2/3| / W^2 = 8.4e-11
+d= 7: 0.03 <= S <= 0.949: residual 1.6e-11, min W = 1.3575, min G = 0.9456, min (W^2 - q_2) = 0.8374
+d= 8: 0.03 <= S <= 0.949: residual 7.8e-12, min W = 1.4325, min G = 0.9400, min (W^2 - q_2) = 1.0458
+d=10: 0.03 <= S <= 0.949: residual 3.1e-10, min W = 1.5530, min G = 0.9338, min (W^2 - q_2) = 1.4038
+d=3: W at z^2 = -x: [(0.3, 0.5456), (0.5, 0.4397), (0.58, 0.403), (0.61, 0.3899)]; ratio of the last coefficients 0.9994, 1/|ratio| = 1.0006
+d=4: W at z^2 = -x: [(0.3, 0.6436), (0.5, 0.4714), (0.58, 0.4102), (0.61, 0.3879)]; ratio of the last coefficients 1.0000, 1/|ratio| = 1.0000
+d=5: W at z^2 = -x: [(0.3, 0.667), (0.5, 0.4289), (0.58, 0.3378), (0.61, 0.3024)]; ratio of the last coefficients -1.3122, 1/|ratio| = 0.7621
+d=6: W at z^2 = -x: [(0.3, 0.6557), (0.5, 0.3395), (0.58, 0.182), (0.61, 0.0755)]; ratio of the last coefficients -1.6172, 1/|ratio| = 0.6184

@@ -1,0 +1,10 @@
+# mu_*=0.62, bound with the term 16 lambda b1, seeds 1, 2, 3
+450 cases; bound - found: min 0.00077, median 0.01526, 90% 0.10202 at rho0=0.7821 R=1.0015 r*=58.11 lam=0.40 found 1.55852 bound 1.55929
+1200 cases; bound - found: min 0.00073, median 0.01430, 90% 0.09029 at rho0=0.8912 R=1.1306 r*=89.09 lam=0.40 found 1.96336 bound 1.96409
+1200 cases; bound - found: min 0.00067, median 0.01351, 90% 0.09234 at rho0=0.8049 R=1.0496 r*=87.63 lam=0.40 found 1.74774 bound 1.74841
+# mu_*=0.56, bound without this term, seeds 11, 12
+900 cases; bound - found: min 0.00000, median 0.01074, 90% 0.10654 at rho0=0.6479 R=1.0686 r*=89.84 lam=0.92 found 2.53951 bound 2.53952
+900 cases; bound - found: min 0.00000, median 0.00999, 90% 0.10144 at rho0=1.0966 R=1.1725 r*=89.36 lam=1.82 found 7.21530 bound 7.21531
+# boxes 0.75,1.0,1.17,1.211,60,88 (seed 21) and 1.05,1.2,1.05,1.211,0.5,75 (seed 22)
+360 cases; bound - found: min 0.00009, median 0.01226, 90% 0.11600 at rho0=0.9982 R=1.1786 r*=83.91 lam=2.59 found 9.06382 bound 9.06391
+360 cases; bound - found: min 0.00004, median 0.01160, 90% 0.03522 at rho0=1.1633 R=1.1978 r*=74.38 lam=1.56 found 6.79800 bound 6.79804

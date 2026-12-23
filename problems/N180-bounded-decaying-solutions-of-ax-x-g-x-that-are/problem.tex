@@ -1,3 +1,4 @@
+% Curated by Paata Ivanisvili
 % Nazarov problem collection -- N180
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
@@ -16,7 +17,7 @@
 \renewcommand{\P}{\mathbb{P}}
 \newcommand{\cG}{\mathcal{G}}
 \newcommand{\bH}{\mathbb{H}}
-\DeclareMathOperator{\Range}{Range}
+\DeclareMathOperator{\Ran}{Ran}
 
 \title{N180. Bounded decaying solutions of $(Ax)'=-x+\mathcal G(x)$ that are not small in $H^1$}
 \author{Curated by Paata Ivanisvili}
@@ -24,11 +25,18 @@
 
 \begin{document}
 \maketitle
+\sloppy
 
 \noindent\textbf{Area:} Operator theory and partial differential equations.\\
 \textbf{Source:} F.~Nazarov, K.~Zumbrun, \emph{Instantaneous smoothing and exponential decay of solutions for a degenerate evolution equation with application to Boltzmann's equation}, Kinet.\ Relat.\ Models \textbf{15} (2022), no.~4, 729--752; arXiv:2203.14862, DOI 10.3934/krm.2022012 \cite{NZ}. Location: \S5 ``Discussion and open problems'', second paragraph, p.~18 of arXiv v1.\\
-\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial, for the Lipschitz version of the question: bounded exponentially decaying solutions that are not Lipschitz (not differentiable, not $C^1$) exist for every Lipschitz constant $\gamma>0$ whenever $A$ has non-closed range and some positive spectrum; for $A=\operatorname{diag}(2^{-n})$ also with a $C^1$ nonlinearity of small derivative, but not with a $C^{1,\alpha}$ one: if $D\cG$ is H\"older continuous on bounded sets and $\sup\|D\cG\|<1$, every bounded weak solution is $C^1$, for every bounded self-adjoint $A$; with closed range ($\gamma<1$) bounded solutions are Lipschitz; the question of the source for the motivating bilinear model $\cG(x)=B(x,x)$ remains open (for the class (1.2) as a whole it is trivial, since the class contains $\cG\equiv0$); paper final (passed two independent paper audits) --- see the section \emph{Our progress} below.
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}): no construction for a general bounded bilinear $\cG(x)=B(x,x)$ was found in the literature.\\
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- solved, for the bilinear model in the range of solutions that are small in
+$L^\infty$. Let $A_+$ be the positive part of $A$, that is, its restriction to the spectral subspace of $(0,\infty)$. (a)~Let $\cG$ satisfy (1.2). Every bounded weak
+solution of (1.1) belongs to $H^1(0,\infty)$ if and only if $A_+$ has closed range. If the range is not closed, that is, if the positive spectrum of $A$ accumulates at $0$,
+there are arbitrarily small, continuous, exponentially decaying solutions on $[0,\infty)$ with $\int_0^1|x'|^2dt=\infty$ and $x\in H^1(t_0,\infty)$ for every $t_0>0$.
+(b)~For $\cG(x)=B(x,x)$, with any bounded bilinear $B$, the same holds for the solutions that are small in $L^\infty$ ($\sup|x|<1/(2\|B\|)$ suffices). Solutions of the
+bilinear model that are large in $L^\infty$ are not covered, and for them the criterion fails. The older results on this sheet, on singularities at times $t>0$ for Lipschitz
+and $C^1$ nonlinearities, are kept (paper final) --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -44,72 +52,215 @@ Let $\bH$ be a separable Hilbert space, $A$ a constant bounded self-adjoint oper
 \]
 A \emph{weak $L^2_{loc}$ solution} is $x\in L^2_{loc}((0,\infty);\bH)$ with $Ax\in H^1_{loc}((0,\infty);\bH)$ and (1.1) holding in $L^2_{loc}$. Condition (1.2): $\cG\in C^\infty$, $\cG(0)=0$, $\sup_x\|D_x\cG\|\le\frac14$, $\sup_x\|D^k_x\cG\|<\infty$ for all $k$. The motivating case is $\cG(x)=B(x,x)$ with $B$ bounded bilinear (steady Boltzmann equation), which satisfies (1.2) only for $\sup|x|$ small. Pogan--Zumbrun \cite{PZ1} constructed an $H^1$ stable manifold of the equilibrium $0$ containing all orbits sufficiently close to it in $H^1(0,\infty)$.
 \begin{problem*}
-Construct weak solutions $x\in L^\infty((0,\infty);\bH)$ of (1.1), decaying as $t\to\infty$, that are not small in $H^1(0,\infty)$ (i.e.\ do not belong to the $H^1$-small class of \cite{PZ1}); equivalently, extend trajectories of the $H^1$ stable manifold backward in time while keeping them bounded.
+Construct weak solutions $x\in L^\infty((0,\infty);\bH)$ of (1.1), decaying as $t\to\infty$, that are not small in $H^1(0,\infty)$ (i.e.\ do not belong to the $H^1$-small class of \cite{PZ1}); in other words, extend trajectories of the $H^1$ stable manifold backward in time while keeping them bounded.
 \end{problem*}
-The class of nonlinearities and the meaning of ``not small in $H^1$'' are not fixed in \cite{NZ}; the bilinear (Boltzmann) case is the motivating one.
+The class of nonlinearities and the meaning of ``not small in $H^1$'' are not fixed in \cite{NZ}; the bilinear (Boltzmann) case is the motivating one. For $\cG\equiv0$, which satisfies (1.2), the
+problem is elementary (see the linear case in Section~\ref{sec:prev}); so it is meant for a given nonlinearity, above all for a given $B$.
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
-\item \emph{Smoothing and decay} \cite[Theorem~1.3]{NZ}: under (1.2), every weak $L^2_{loc}$ solution $x\in L^\infty(0,\infty)$ is $C^\infty$ on $(0,\infty)$ and satisfies $|(d/dt)^kx(t)|\le Ct^{-k}$ for $0<t<1$ and $\le Ce^{-ct}$ for $t\ge1$, with $c=c(\|A\|)$. Consequently (\S4--\S5 there) solutions that are eventually small in $L^\infty$ decay to the manifold of \cite{PZ1}; this answered the two main open questions of \cite{PZ1}, and shows that the tail of any Boltzmann shock or boundary layer is $C^\infty$ and lies on that manifold.
-\item \emph{Pogan--Zumbrun} \cite{PZ1,PZ2}: the $H^1$ stable manifold, with uniform exponential decay \cite{PZ1}; center manifolds and existence of small-amplitude kinetic shocks \cite{PZ2}.
-\item \emph{Linear case} ($\cG=0$; elementary, noted in the openness check). With $\Sigma_s$ the spectral subspace of $A$ where $A>0$, $x(t)=e^{-tA^{-1}}h$, $h\in\Sigma_s$, is a bounded decaying solution, and it lies in $H^1(0,\infty)$ if and only if $h\in\Range|A|^{1/2}$; so for degenerate $A$ bounded decaying solutions outside $H^1$ exist when $\cG=0$.
+\item \emph{Smoothing and decay} \cite[Theorem~1.3]{NZ}: under (1.2), every weak $L^2_{loc}$ solution $x\in L^\infty(0,\infty)$ is $C^\infty$ on $(0,\infty)$ and satisfies $|(d/dt)^kx(t)|\le Ct^{-k}$ for $0<t<1$ and $\le Ce^{-ct}$ for $t\ge1$, with $c=c(\|A\|)$. Consequently (\S4--\S5 there) solutions that are eventually small in $L^\infty$ decay to the manifold of \cite{PZ1}; this answered the two main open questions of \cite{PZ1}, and shows that the tail of a Boltzmann shock or boundary layer is $C^\infty$ and lies on that manifold, if it is small in the space $\bH$ used there, which is $L^2(d\xi)$ with the weight $M^{-1}$ (up to a power of $1+|\xi|$), $M$ the Maxwellian at the end state. (In \cite[\S4]{NZ} this is said of the tail of any shock. But for hard spheres and Mach numbers larger than $1.94$ the upstream tails of the shock profiles constructed for N183 of this collection are not in this space.)
+\item \emph{Pogan--Zumbrun} \cite{PZ1,PZ2}: the $H^1$ stable manifold, with uniform exponential decay \cite{PZ1}; center manifolds and existence of small-amplitude kinetic shocks \cite{PZ2}. (Mielke \cite{Mi88} had constructed center manifolds for quasilinear elliptic equations in cylinders, where the nonlinearity also has the same order as the linear part.) In \cite[\S1.4.2]{PZ1} they note that the construction also works in $H^s(\R_+)$ for every $s\ge1$, and that one would like to have stable manifolds ``that are as large as possible, thus in the weakest possible space''.
+\item \emph{Linear case} ($\cG=0$; elementary). With $\Sigma_s$ the spectral subspace of $A$ where $A>0$, $x(t)=e^{-tA^{-1}}h$, $h\in\Sigma_s$, is a bounded decaying solution, and it lies in $H^1(0,\infty)$ if and only if $h\in\Ran|A|^{1/2}$; so for degenerate $A$ with positive spectrum accumulating at $0$ bounded decaying solutions outside $H^1$ exist when $\cG=0$. For linear $\cG(x)=Lx$ equation (1.1) is an abstract kinetic equation, $(Ax)'=-(I-L)x$, and the problem with prescribed $x_+(0)$ is a half-space problem with partial-range data. This is a classical subject, also for operators $A$ whose spectrum accumulates at $0$ from both sides (Beals \cite{Be}; Greenberg, van der Mee, Protopopescu \cite{GMP}). There one usually works in the completion of $\bH$ in the norm $\||A|^{1/2}\,\cdot\,\|$, or assumes that $L$ is compact and satisfies a regularity condition with respect to $A$.
+\item \emph{Special bilinear maps.} Pogan and Zumbrun \cite{PZ3} ask for a ``full'' stable manifold, ``tangent to the entire linear stable subspace''. They construct it for $\cG(x)=B(x,x)$ if the space of functions with finite ``reverse norm'' $\bigl(\int\sup_t|x_\lambda(t)|^2d\mu(\lambda)\bigr)^{1/2}$, where $x_\lambda$ are the coordinates in the spectral representation of $A$, is invariant under $B$, for instance if the kernel of $B$ in this representation is absolutely bounded \cite[Theorem~1.5]{PZ3}; they show that this invariance fails for some bounded $B$ \cite[\S3.2]{PZ3} and leave it open for the Boltzmann equation. For these special $B$, if the positive spectrum of $A$ accumulates at $0$, their theorem yields bounded decaying solutions outside $H^1(0,\infty)$, although this is not stated there: $x_+(0)\mapsto(x-\cG(x))_+(0)$, where $v_+$ is the component of $v$ in $\Sigma_s$, is a local diffeomorphism of $\Sigma_s$, while a solution in $H^1(0,\infty)$ has $(x-\cG(x))_+(0)\in\Ran|A|^{1/2}$. The paper \cite{NZ}, which appeared later, does not cite \cite{PZ3}.
+\item \emph{Positive operators.} If $A\ge0$ is injective, then $y=Ax$ solves $y'=-(I-\cG)(A^{-1}y)$, a fully nonlinear parabolic equation, and the classical stability theorem \cite{DPL}, \cite[\S9.1.1]{Lu} gives a bounded decaying solution for every small $x(0)\in\bH$; if $A$ is not boundedly invertible, some of them are not in $H^1(0,\infty)$, for the same reason as in the preceding item. The spaces $\Ran A^{s-1/2}$ of Theorem~3 below are the classical trace spaces for solutions in $H^s$ of the linear equation $(Ax)'=-x+f$ \cite[Theorem~30]{DB}. For $\cG(x)=B(x,x)$ the space $\bH$ is the critical space in the limiting case $\beta=1$ of the theory of Pr\"uss, Simonett and Wilke \cite{PSW}. So the point of the problem is the indefinite case, in which (1.1) is ill posed in both directions of time. This is the case of the Boltzmann equation.
+\item \emph{The Boltzmann equation with hard spheres.} For the half-space problem with incoming data that are close to the equilibrium in a weighted supremum norm in the velocity and satisfy finitely many solvability conditions, bounded solutions that converge exponentially are known \cite{UYY,Go,BG}. For such solutions of the problem with phase transition, Chen \cite{Ch} proves $\partial_xf\in L^p$ for $p<2$ up to the boundary and $\partial_xf\in L^2$ away from the boundary. Liu and Yu \cite{LY} study invariant manifolds in a weighted supremum norm in position and velocity; a resolvent estimate used there is disputed by Zumbrun \cite{Zu17}, see also the reply \cite{LY18}. For the stationary equation in bounded convex domains with sufficiently regular boundary data there is $H^s_x$ regularity for all $s<1$: \cite{CCHS} for the linearized equation if the boundary has positive curvature, \cite{Ka} without this condition and for data close to equilibrium also for the nonlinear equation; while $H^1_x$ regularity fails in general, for the linearized equation, if the boundary has a flat part \cite{CHKS}.
 \item \emph{Obstacle.} The Fourier multiplier $(i\omega A+I)^{-1}$ is bounded on $L^p$ for $1<p<\infty$ but not for $p=1,\infty$ \cite[\S5]{NZ}, so $L^\infty$ control of a constructed solution is the difficulty, especially in the bilinear case where smallness is only local.
-\item \emph{Most recent confirmation of openness.} Only \cite{NZ} itself; the paper has no citing works in OpenAlex, and no later paper by its authors or by Pogan addresses the question (openness check of 2026-12-06).
+\item \emph{Openness.} No paper that cites \cite{NZ} was found in the citation indexes (searches of 6, 20 and 21 December 2026), and no later paper by its authors or by Pogan addresses the question. The abstract of a talk of Zumbrun in July 2025 \cite{Zu25} describes the results of \cite{PZ1,NZ} and mentions no such solutions.
 \end{itemize}
 
 \section{Our progress}
-verified (passed hostile audit and blind reconstruction) --- partial, for the Lipschitz version of the question.
+verified (passed hostile audit and blind reconstruction) --- solved, for the bilinear model in the range of solutions that are small in $L^\infty$.
+
+\subsection*{The question of the source}
+\noindent\textbf{Setting.} $\bH$ is a separable real Hilbert space, $A$ a bounded self-adjoint operator on $\bH$, $\bH_+$ the spectral subspace of $A$ for $(0,\infty)$, $v_+$ the orthogonal
+projection of $v\in\bH$ to $\bH_+$, and $A_+$ the restriction of $A$ to $\bH_+$. The range of $A_+$ is closed if and only if $A_+\ge\varepsilon$ on $\bH_+$ for some
+$\varepsilon>0$, that is, $\sigma(A)\cap(0,\varepsilon)=\emptyset$. So it is not closed if and only if the positive spectrum of $A$ accumulates at $0$. (The condition that $\Ran A$ is closed,
+which occurs in the older results below, is stronger.) The map $\cG$ is of class $C^2$ in a ball around $0$, $\cG(0)=0$ and $\|D\cG(0)\|<1$. This includes every $\cG$ that
+satisfies (1.2) and every $\cG(x)=B(x,x)$ with a bounded bilinear $B$. Solutions are weak solutions with values in this ball.
+
+\medskip\noindent\textbf{Theorem 1.} \emph{Suppose that $\Ran A_+$ is not closed. Then for every $\delta>0$ there is a solution $x\in C([0,\infty);\bH)$ of (1.1) with
+\[
+|x(t)|\le\delta e^{-ct}\ \ (t\ge0),\qquad\int_0^1|x'(t)|^2dt=\infty,\qquad x\in H^1(t_0,\infty)\ \text{ for every }t_0>0,
+\]
+where $c>0$ depends only on $\|A\|$ and $\|D\cG(0)\|$.}
+
+\medskip\noindent\textbf{Theorem 2.} \emph{Suppose that $\Ran A_+$ is closed, so that $A_+\ge\varepsilon$ on $\bH_+$ for some $\varepsilon>0$. Let $x$ be a bounded weak solution of (1.1), and suppose that $\cG$ is Lipschitz with a constant $\gamma<1$ on a
+ball around $0$ that contains the values of $x$. Then $x\in H^1(0,\infty)$ and $\|x\|_{H^1(0,\infty)}\le C\|x\|_{L^\infty(0,\infty)}$, where $C$ depends only on $\gamma$, $\|A\|$ and
+$\varepsilon$.}
+
+\smallskip\noindent The Lipschitz condition of Theorem~2 is satisfied by every bounded solution if $\cG$ has the property (1.2), by every solution that is small in $L^\infty$ in general, and by every
+solution with $\sup|x|<1/(2\|B\|)$ if $\cG(x)=B(x,x)$, because $|B(x,x)-B(y,y)|\le\|B\|(|x|+|y|)|x-y|$. This gives (a) and (b) in the summary at the top of this sheet, for each single pair $(A,\cG)$.
+
+\medskip\noindent\textbf{Theorem 3 (the manifold).} \emph{For $\frac12<s<1$ let $\mathcal K_s=\Ran A_+^{s-1/2}$ with the graph norm. The solutions of (1.1) that are small in $H^s((0,\infty);\bH)$ form an
+embedded $C^1$ manifold modelled on $\mathcal K_s$. There is $s_0<1$, depending only on $\|D\cG(0)\|$, with $s_0=\frac12$ if $D\cG(0)=0$, such that for $s_0<s<1$ this manifold is parametrized by
+$\kappa=(x-\cG(x))_+(0)\in\mathcal K_s$, and $x\in H^1(0,\infty)$ if and only if $\kappa\in\Ran A_+^{1/2}$. If $\Ran A_+$ is not closed, the solutions outside $H^1(0,\infty)$ are dense in the manifold.}
+
+\smallskip\noindent\textbf{Proposition (the restriction $s>s_0$).} \emph{For every $m\in(0,1)$ there are bounded self-adjoint operators $A$ and $L$, $\|L\|=m$, such that for $\cG(x)=Lx$ and all $s>\frac12$ close to $\frac12$ the map $x\mapsto\kappa$ is not injective and the criterion for
+$x\in H^1(0,\infty)$ fails.} So $s_0=\frac12$ is in general not possible if $D\cG(0)\ne0$. (Proof: Proposition~6.1 of the paper named at the end of this section.)
+
+\medskip\noindent\textbf{Corollary (steady Boltzmann equation).} \emph{Consider the steady Boltzmann equation with hard spheres in the formulation of \cite{PZ1}, near an equilibrium with nonzero characteristic speeds (hypotheses
+\textup{(H1)--(H5)} there, which hold in this case according to \cite[\S1.3]{PZ1}). There are solutions on the half-line, as close to the equilibrium as we like, that converge to it exponentially and whose difference to it is not in $H^1(0,\infty)$.} (For this
+equation such solutions are not new in substance, see Section~\ref{sec:prev}.)
+
+\medskip\noindent\textbf{Proof of Theorem 1.} By the spectral theorem we may assume that $A$ is the multiplication by a bounded function $a=a(\omega)$ on a space $L^2(\Omega,\nu)$. Then
+$\bH_+$ consists of the functions that vanish where $a\le0$, and $\kappa\in\bH_+$ is in $\Ran A_+^\beta$, $\beta>0$, if and only if $\int_{a>0}a^{-2\beta}|\kappa|^2d\nu<\infty$. Fix $0<\alpha<\frac12$, and let
+$\|g\|_\alpha^2=\int_0^\infty t^{2\alpha}|g(t)|^2dt$ for $g:(0,\infty)\to\bH$.
+
+\emph{Step 1 (the linear equation).} For $\|g\|_\alpha<\infty$ let $Sg$ be the solution of $(Av)'=-v+g$ given by
+\[
+Sg(t)=\int_0^t\tfrac1ae^{-(t-\tau)/a}g(\tau)d\tau\ \text{ if }a>0,\qquad Sg(t)=\int_t^\infty\tfrac1{|a|}e^{-(\tau-t)/|a|}g(\tau)d\tau\ \text{ if }a<0,
+\]
+and $Sg=g$ if $a=0$.
+Then $|A_+(Sg)_+(t)|\le\int_0^t|g|d\tau\to0$ as $t\to0$, and $\|Sg\|_\alpha\le C_\alpha\|g\|_\alpha$, where $C_\alpha$ depends only on $\alpha$ and $C_\alpha\to1$ as $\alpha\to0$. Indeed, by scaling in $t$ it is enough to consider
+$a=\pm1$. For $a=-1$ we have $t<\tau$ in the integral, and the norm is at most $1$. For $a=1$ Schur's test with the function $t^{-\alpha}$ gives
+$C_\alpha^2\le\sup_{t>0}\int_0^te^{-(t-\tau)}(t/\tau)^{2\alpha}d\tau\le1+\frac1e\int_0^1\bigl((1-u)^{-2\alpha}-1\bigr)\frac{du}u$. Moreover $\|ASg\|_{L^2}\le C\|g\|_\alpha$, because $|a||Sg|$ is at most the convolution of $|g|$, which is
+in $L^1$ on $(0,1)$ and in $L^2$ on $(1,\infty)$, with $e^{-|t|/|a|}$.
+
+\emph{Step 2 (the solution).} Let $X_\alpha$ be the space of all $x\in L^2((0,\infty);\bH)$ with $\|x'\|_\alpha<\infty$. By the Cauchy--Schwarz inequality
+$|x(t)-x(s)|\le C|t-s|^{1/2-\alpha}\|x'\|_\alpha$, so $X_\alpha\subset C([0,\infty);\bH)$ and $\sup|x|\le C(\|x\|_{L^2}+\|x'\|_\alpha)$. For $f\in X_\alpha$ let $\mathcal Sf=f-AS(f')$. Then
+\[
+(\mathcal Sf)'=S(f'),\qquad(A\mathcal Sf)'=-\mathcal Sf+f,\qquad(\mathcal Sf)_+(0)=f_+(0),
+\]
+and $\mathcal S$ is bounded on $X_\alpha$ by Step~1. For $\kappa\in\bH_+$ let $U\kappa(t)=e^{-t/a}\kappa$. Then $(AU\kappa)'=-U\kappa$ and
+$\|(U\kappa)'\|_\alpha^2=c_\alpha\int a^{2\alpha-1}|\kappa|^2d\nu$. Now choose $\alpha$ so small that $C_\alpha\|D\cG(0)\|<1$, and solve
+\[
+x=U\kappa+\mathcal S(\cG(x)).
+\]
+Since $(\mathcal S(\cG(x)))'=S(D\cG(x)x')$ and $\cG$ is of class $C^2$ near $0$, the right side is a contraction of a small ball of $X_\alpha$ in the norm $(\|x'\|_\alpha^2+\lambda\|x\|_{L^2}^2)^{1/2}$ with a suitable small $\lambda>0$, provided that
+$\int a^{2\alpha-1}|\kappa|^2d\nu$ is small. The fixed point satisfies (1.1), $(x-\cG(x))_+(0)=\kappa$, and $\|x\|_{L^2}^2+\|x'\|_\alpha^2\le C\int a^{2\alpha-1}|\kappa|^2d\nu$.
+
+\emph{Step 3 ($x\notin H^1$).} Suppose that $\int_0^1|x'|^2dt<\infty$. Then $z=x-\cG(x)=-Ax'$ is in $H^1(0,1)$, and $z_+(0)=\kappa$. Where $a>0$, we average $|z(0)|^2\le2|z(t)|^2+2t\int_0^1|z'|^2d\tau$ over
+$0<t<\min(1,a)$ and use $|z|=a|x'|$; this gives $a^{-1}|\kappa|^2\le2\max(1,a)\int_0^1|x'|^2dt+\int_0^1|z'|^2dt$. Hence $\int a^{-1}|\kappa|^2d\nu<\infty$. So it is enough to find $\kappa\in\bH_+$ with
+$\int a^{2\alpha-1}|\kappa|^2d\nu$ small and $\int a^{-1}|\kappa|^2d\nu=\infty$. Choose $a_n\in\sigma(A)\cap(0,1)$ with $a_{n+1}<a_n/4$ and unit vectors $e_n$ in the spectral subspaces of the disjoint intervals
+$(a_n/2,2a_n)$, and let $\kappa=\theta\sum_na_n^{1/2}e_n$ with a small $\theta>0$. The first integral is at most $2\theta^2\sum a_n^{2\alpha}$, and the second one is at least $\theta^2\sum\frac12=\infty$.
+
+\emph{Step 4 (decay).} $\int_{t_0}^\infty|x'|^2dt\le t_0^{-2\alpha}\|x'\|_\alpha^2$, so $x\in H^1(t_0,\infty)$. The function $v=x'$ solves $(Av)'=-v+D\cG(x)v$, and $\|D\cG(x)\|\le\gamma:=\frac12(1+\|D\cG(0)\|)<1$ because $x$ is small. So $\varphi=\langle Av,v\rangle$ satisfies
+$\varphi'\le-2(1-\gamma)|v|^2$. It is integrable on $(1,\infty)$ and nonincreasing, so $\varphi\ge0$, $\varphi'\le-2(1-\gamma)\|A\|^{-1}\varphi$ and $\int_t^\infty|v|^2\le Ce^{-2(1-\gamma)t/\|A\|}\|x'\|_\alpha^2$ for $t\ge1$. Since $|x(t)|\le\int_t^\infty|v|d\tau$, this gives $|x(t)|\le\delta e^{-ct}$ with $c=(1-\gamma)/\|A\|$ if $\theta$ is small. $\square$
+
+\medskip\noindent\textbf{Proof of Theorem 2.} The function $\varphi=\langle Ax,x\rangle$ is bounded and $\varphi'\le-2(1-\gamma)|x|^2$; hence $\|x\|_{L^2}^2\le\|A\|\|x\|_\infty^2/(1-\gamma)$. For $\tau>0$ let
+$z(t)=\tau^{-1}(x(t+\tau)-x(t))$. Then $(Az)'=-z+k$ with $|k|\le\gamma|z|$, so $\langle Az,z\rangle$ is integrable on $(0,\infty)$ and its derivative is at most $-2(1-\gamma)|z|^2$. Since $A_+\ge\varepsilon$ on $\bH_+$ and
+$Az(t)=\tau^{-1}\int_t^{t+\tau}(-x+\cG(x))$, we get for almost every $t>0$
+\[
+2(1-\gamma)\int_t^\infty|z|^2\le\langle Az,z\rangle(t)\le\langle A_+z_+,z_+\rangle(t)\le\varepsilon^{-1}|Az(t)|^2\le\varepsilon^{-1}(1+\gamma)^2\|x\|_\infty^2 .
+\]
+Let $t\to0$, and then $\tau\to0$. $\square$
+
+\medskip\noindent\textbf{On Theorem 3 and the Corollary.} Theorem~1 can also be proved in the spaces $H^s(0,\infty)$, $\frac12<s<1$, and this proof gives the manifold. The solution operator of $(Av)'=-v+f$ on the
+whole line has the symbol $(i\omega A+I)^{-1}$, whose norm is at most $1$. So its norm on $H^s(\R;\bH)$ is at most $1$ for every $s$, although it is in general not bounded on $L^\infty$; and for $s>\frac12$ the space $H^s$ is an
+algebra that is contained in $L^\infty$. The free solutions satisfy $[U\kappa]_{H^s(0,\infty)}^2=c_s\int a^{1-2s}|\kappa|^2d\nu$, so $U\kappa\in H^s(0,\infty)$ if and only if $\kappa\in\mathcal K_s$. On the half-line a fractional Hardy inequality controls
+the traces at $t=0$, and the inverse function theorem gives the manifold. For the Corollary: the reduction in \cite[\S4]{PZ1} leads to (1.1) with a bounded bilinear $\cG$; the original operator is the multiplication by $\xi_1(1+|\xi|^2)^{-1/2}$, with
+spectrum $[-1,1]$. That the positive spectrum accumulates at $0$ is invariant under congruences $A\mapsto Z^*AZ$ with bounded and boundedly invertible $Z$, and it is not affected by the invertible finite-dimensional block that is split off in the reduction.
+
+\medskip\noindent\textbf{Theorem 4 (no full stable manifold in general).} For a bounded solution the weak limit $x_+(0)$ of $x_+(t)$, $t\to0$, exists.
+
+\noindent(a) \emph{Let $A=\operatorname{diag}(1;2^{-k};-2^{-n})_{k,n\ge1}$ with coordinates $x=(x_0;p_k;q_n)$, and let $B(x,x)$ have the components $0$, $0$ and $x_0\sum_{k\ne n}\frac{p_k}{n-k}$. Let
+$h=\delta\bigl(1;\frac1{\sqrt k\log(k+1)};0\bigr)$. Then $B$ is bounded, and for no $\delta\ne0$ does the equation $(Ax)'=-x+B(x,x)$ have a bounded solution on $(0,\infty)$ with $x_+(0)=h$.}
+
+\noindent(b) \emph{If the spectrum of $A$ accumulates at $0$ from both sides, there are a bounded bilinear $B$ and $h\in\bH_+$ such that for no $\delta\ne0$ and no $T>0$ the equation has a bounded solution on $(0,T)$ with $x_+(0)=\delta h$.}
+
+\noindent(c) \emph{If it does not, then for every bounded bilinear $B$ all small $h\in\bH_+$ are traces $x_+(0)$ of bounded solutions on $(0,\infty)$.}
+
+\smallskip\noindent\emph{Proof of} (a). $B$ is bounded by Hilbert's inequality. Let $\eta_k=\frac1{\sqrt k\log(k+1)}$. For a bounded solution $x_0=\delta e^{-t}$ and $p_k=\delta\eta_ke^{-2^kt}$, and $q_n$ is the bounded solution of
+$-2^{-n}q_n'=-q_n+x_0\sum_{k\ne n}\frac{p_k}{n-k}$, so
+\[
+q_n(0+)=\delta^2c_n,\qquad c_n=\sum_{k\ne n}\frac{\eta_k}{n-k}\,m_{nk},\qquad m_{nk}=2^n\int_0^\infty e^{-(2^n+1+2^k)t}dt=\frac{2^n}{2^n+2^k+1}.
+\]
+Here $m_{nk}\ge\frac12$ for $k<n$ and $m_{nk}\le2^{-(k-n)}$ for $k>n$. Since $\eta_k$ is decreasing, $c_n\ge\eta_n\bigl(\frac12\sum_{j<n}\frac1j-\log2\bigr)\ge\frac1{8\sqrt n}$ for $n\ge16$. So $\sum_nq_n(0+)^2=\infty$, while Fatou's lemma gives
+$\sum_nq_n(0+)^2\le\sup|x|^2$. $\square$
+
+\smallskip\noindent So, if the spectrum of $A$ accumulates at $0$ from both sides, there are bounded maps $B$ for which the ``full'' stable manifold asked for in \cite{PZ3} does not exist, whatever function space one uses. These $B$ are not the collision operator, and nothing is claimed here about a
+full stable manifold for the Boltzmann equation. The mechanism is the classical fact that the triangular truncation is unbounded on the bounded operators on $\ell^2$; a map of the same type (a linear functional times a bounded operator) is used in \cite[\S3.2]{PZ3} to show that the reverse norm can fail.
+
+\smallskip\noindent\emph{How these statements were checked.} Theorems~1--3, the Corollary and Theorem~4(a) were proved twice, independently (for Theorem~4(a) the second proof gives the existence of such an $h$, not this explicit one). Parts (b) and (c) of Theorem~4, the remark on the weaker reading under (1.2) at the end of the next paragraph, and the examples in \emph{What remains open} were checked once in this way; they are contained, with complete proofs, in the paper named below, and both audits of the paper checked them again. The Proposition has two independent proofs; the one in the paper was checked by two further readers.
+
+\medskip\noindent\textbf{In which sense this answers the question.} The source asks for $L^\infty$ decaying solutions ``that are not small in $H^1$, i.e., backward extensions of the manifold of $H^1$ solutions''. The solutions of Theorem~1 are as small in $L^\infty$ as we
+like, and they are not in $H^1(0,\infty)$ at all. For large $t_0$ the function $x(t_0+\cdot)$ is small in $H^1(0,\infty)$, so it lies on the manifold of \cite{PZ1}, and $\|x\|_{H^1(t_0,\infty)}\to\infty$ as $t_0\to0$. The singularity is at $t=0$ only. This is forced: by
+\cite[Theorem~1.3]{NZ} a small bounded solution on $(-\tau,\infty)$ is in $H^1(0,\infty)$; so the solutions of Theorem~1 have no continuation to negative times as small bounded solutions. If ``not small in $H^1$'' is read as ``of finite but arbitrarily large $H^1$ norm'',
+examples are much easier. Under (1.2) the equation can be solved in $L^2(0,\infty)$ by contraction, with a prescribed limit of $A_+^{1/2}x_+(t)$ as $t\to0$. If this limit is not in $\Ran A_+^{1/2}$, then by the smoothing estimates of \cite{NZ} the solutions $x(t_0+\cdot)$, $t_0>0$, are bounded, decaying and
+in $H^1(0,\infty)$, and their norms tend to $\infty$ as $t_0\to0$. With a cut-off of $\cG$ a similar argument works for small solutions of the bilinear model; for these such examples also follow from Theorem~3, with $\kappa\in\Ran A_+^{1/2}$ that is small in $\mathcal K_s$ and large in the graph norm of $\Ran A_+^{1/2}$.
+
+\medskip\noindent\textbf{Novelty and credit.} We found no earlier proof of Theorem~1 if the spectrum of $A$ accumulates at $0$ from both sides and $B$ is a general bounded map, and no earlier version of Theorems~2--4 and of the Proposition. The known cases are listed in Section~\ref{sec:prev}: $\cG=0$; special $B$
+\cite{PZ3}; $A\ge0$ \cite{DPL,Lu}, which also contains part (c) of Theorem~4 for $A\ge0$; hard spheres \cite{UYY,Go,BG}. The fixed-point scheme, the solution operator with the correct trace and the parametrization by $(x-\cG(x))_+(0)$ are those of \cite{PZ1} for $H^1$, and the energy argument in the proof of Theorem~2 is that of \cite{NZ}. The new
+point is short: there are spaces between $H^1$ and $L^\infty$, namely $H^s$ with $\frac12<s<1$ or the weighted space $X_\alpha$, that are still invariant under the solution operator and under $B$, but do not force $\kappa\in\Ran A_+^{1/2}$. Boundedness of the solution operator on the line for operators with spectrum on
+both sides is classical \cite{Mi87,AD06}, and so are power weights in time in the theory of maximal regularity \cite{PrS04}.
+
+\medskip\noindent\textbf{What remains open.} (1) Solutions of the bilinear model that are not small in $L^\infty$ (global stable manifold, heteroclinic orbits). For them the range of $A_+$ is not the right criterion. If $A$ has a kernel, there are even discontinuous examples: $A=\operatorname{diag}(1,0)$,
+$B(x,x)=(0,x_2^2)$, $x=(0,1_{(0,1)}(t))$. An example with an injective $A$: let $A=\operatorname{diag}(1;-2^{-n})_{n\ge1}$, so that $A_+$ has rank one, $B(x,x)=(0;\,x_0x_n+\varepsilon_nx_0^2)$, $x_0(t)=4e^{-t}$, $\Phi(t)=\int_0^t(1-x_0)d\tau$, and
+\[
+x_n(t)=2^n\varepsilon_n\int_t^\infty e^{-2^n(\Phi(\tau)-\Phi(t))}x_0(\tau)^2d\tau ,
+\]
+where $\varepsilon_n>0$ is chosen so that $x_n(0)=2^{-n/2}$. Then $\varepsilon\in\ell^2$, and $x=(x_0;x_n)$ is a continuous, exponentially decaying solution with $\int_0^1|x'|^2dt=\infty$. (As long as $\Phi(t)\le0$ we have $x_n(t)\le2^{-n/2}$, and later $x_n(t)\le C\varepsilon_nx_0(t)^2$;
+near $t=0$ the component $x_n$ decreases at the rate $3\cdot2^n$, so $\int_0^{2^{-n}}|x_n'|^2dt\ge c$ for all large $n$.) The same construction with $x_0(t)=Re^{-t}$, $R>1$ close to $1$, and small $x_n(0)$ shows that the bound $1/(2\|B\|)$ in (b) cannot be improved in general.
+(2) The exact set of traces $x_+(0)$ of small bounded solutions if the spectrum of $A$ accumulates at $0$ from both sides; in particular, whether there is a full stable manifold for the
+collision operator. (3) The smallest admissible $s_0$ in Theorem~3 as a function of $\|D\cG(0)\|$; by the Proposition it is larger than $\frac12$ if $D\cG(0)\ne0$.
+
+\subsection*{Older results: nonlinearities of low regularity}
+The following results were obtained before Theorems~1--4 and are independent of them. They concern singularities at times $t>0$. Under (1.2) every bounded solution is $C^\infty$ for $t>0$ \cite[Theorem~1.3]{NZ}. The results show that this smoothing fails when (1.2) is weakened to a
+Lipschitz condition with small constant, or even to $\cG\in C^1$ with small derivative, and that a H\"older, or even Dini, condition on $D\cG$ restores $C^1$ smoothing for every $\gamma<1$. Numbers of theorems in (i)--(vii) refer to the paper named at the end of this section.
 
 \begin{quote}
 \textbf{Lipschitz version.} Replace (1.2) by: $\cG(0)=0$ and $\|\cG(u)-\cG(v)\|\le\gamma\|u-v\|$ for all $u,v$ (no differentiability).
 For $\gamma\le\frac14$, steps~1--2 of the proof of \cite[Theorem~1.3]{NZ} use only this and give $x\in H^1_{loc}$ and exponential decay for
 every bounded weak solution; the same steps give $x\in H^1_{loc}$ for every $\gamma<1$, as noted in \cite[Remark~1.2]{NZ}. Must
-bounded decaying solutions then be smooth? Answer: no in general, yes if $D\cG$ is H\"older continuous (item (vii)).
+bounded decaying solutions then be $C^1$? Answer: no in general, yes if $\gamma<1$ and $D\cG$ is Dini continuous on bounded sets (item (viii)).
 \begin{itemize}
-\item[(i)] (Theorem~1) Let $A=\operatorname{diag}(2^{-n})_{n\ge0}$ on $\ell^2$. For all $\gamma,\varepsilon>0$ there are such a $\cG$ and a
+\item[(i)] (Theorem~A) Let $A=\operatorname{diag}(2^{-n})_{n\ge0}$ on $\ell^2$. For all $\gamma,\varepsilon>0$ there are such a $\cG$ and a
 solution $x$ of (1.1) (the equation holds at every $t\ge0$) with $\|x(t)\|\le\varepsilon e^{-t}$, $x\in C^\infty$ on $[0,1)$ and on
 $(1,\infty)$, and $\|x(1\pm h)-x(1)\|\ge c\,h\sqrt{\lfloor\log_2(1/h)\rfloor}$ for $0<h\le\frac12$. So $x$ is not differentiable at $t=1$,
 not Lipschitz near $1$, and not $C^1$.
-\item[(ii)] (Theorem~2) Let $A$ be any bounded self-adjoint operator with non-closed range and $\sigma(A)\cap(0,\infty)\ne\varnothing$ (for
+\item[(ii)] (Theorem~B) Let $A$ be any bounded self-adjoint operator with non-closed range and $\sigma(A)\cap(0,\infty)\ne\varnothing$ (for
 instance any injective, not boundedly invertible $A$ with some positive spectrum). For all $\gamma,\varepsilon>0$ there are such a $\cG$, a time
 $t_0>0$ and a solution $x$ with $\sup_t\|x(t)\|\le\varepsilon$ and $\|x(t)\|\le Ce^{-ct}$ that is $C^\infty$ off $t_0$ but not differentiable
 at $t_0$, not Lipschitz near $t_0$, and not $C^1$.
-\item[(iii)] (Theorem~3) For $A=\operatorname{diag}(2^{-n})$ there are such solutions that are not differentiable at any point of a dense
+\item[(iii)] (Theorem~C) For $A=\operatorname{diag}(2^{-n})$ there are such solutions that are not differentiable at any point of a dense
 $G_\delta$ subset of $(1,2)$, so Lipschitz on no subinterval of $(1,2)$. (The singular set is Lebesgue-null, as $x\in H^1_{loc}$.)
-\item[(iv)] (Proposition~5, Lemma~5.2, Corollary~6) If $\operatorname{Ran}A$ is closed and $\gamma<1$, every bounded weak solution is
+\item[(iv)] (Proposition~D, Corollary~E) If $\operatorname{Ran}A$ is closed and $\gamma<1$, every bounded weak solution is
 a.e.\ equal to a Lipschitz function on $(0,\infty)$, and to a $C^1$ function with Lipschitz derivative if $A$ is boundedly invertible. If
 $A\le0$ and $\gamma<1$, the only bounded weak solution is $0$. Hence, if $\sigma(A)\cap(0,\infty)\ne\varnothing$: all bounded weak
 solutions are (a.e.\ equal to) locally Lipschitz functions for every such $\cG$, for some (equivalently, every) $\gamma\in(0,1)$, if and
 only if $\operatorname{Ran}A$ is closed.
-\item[(v)] ($C^1$ version of (i)) For all $\gamma,\varepsilon>0$ the curve of (i), built with a smaller Lipschitz constant, also solves
+\item[(v)] ($C^1$ version of (i); Corollary~10.3) For all $\gamma,\varepsilon>0$ the curve of (i), built with a smaller Lipschitz constant, also solves
 (1.1) for some $\cG\in C^1(\ell^2;\ell^2)$ with $\cG(0)=0$ and $\sup\|D\cG\|\le\gamma$, by the $C^1$ Whitney extension theorem of Johanis
 and Zaj\'{\i}\v{c}ek \cite{JZ}.
-\item[(vi)] ($W^{1,p}$ scale; Theorems~7 and~9, Corollary~10) For every $p\in(2,\infty)$ there is $\gamma_p>0$, independent of $A$, such
+\item[(vi)] ($W^{1,p}$ scale; Theorems~8.3 and~9.1, Corollary~9.2) For every $p\in(2,\infty)$ there is $\gamma_p>0$, independent of $A$, such
 that for $\gamma\le\gamma_p$ every bounded weak solution has $x'\in L^p((\delta,\infty);\bH)$ for all $\delta>0$. Conversely, for
 $A=\operatorname{diag}(2^{-n})$ and $\gamma\in(0,1]$ there are such a $\cG$ and a bounded decaying solution with
 $\|x'(t)\|\ge c|t-1|^{-\beta}$ near $t=1$, where $\beta\ge c_*\gamma^2$ and $c_*>0$ is absolute. So the largest threshold
 $\gamma_p^{\rm opt}$ that works for all $A$ satisfies $c/p\le\gamma_p^{\rm opt}\le C/\sqrt p$ for $p>2$.
-\item[(vii)] ($C^1$ and $C^{1,\alpha}$ nonlinearities, any $A$) Let $A$ be any bounded self-adjoint operator, $\gamma<1$, and
+\item[(vii)] ($C^1$ and $C^{1,\alpha}$ nonlinearities, any $A$; Proposition~12.5, Theorem~12.7) Let $A$ be any bounded self-adjoint operator, $\gamma<1$, and
 $\cG\in C^1$ with $\cG(0)=0$ and $\sup\|D\cG\|\le\gamma$. Then every bounded weak solution has $x'\in L^p_{loc}((0,\infty);\bH)$ for
 every $p<\infty$. If moreover $D\cG$ is $\alpha$-H\"older on bounded sets for some $\alpha\in(0,1]$ (for instance $\cG\in C^2$ with
 $D^2\cG$ bounded on bounded sets), every bounded weak solution is $C^1$ on $(0,\infty)$, with $x'$ locally $\theta$-H\"older for every
 $\theta<\alpha$; in particular it is locally Lipschitz. At $\gamma=1$ none of this holds ($A=0$, $\cG=\mathrm{Id}$). So the $C^1$
 example (v) is sharp in the H\"older scale: there are no non-Lipschitz examples with $\cG\in C^{1,\alpha}$. For $C^1$ nonlinearities
 the threshold of (vi) is $1$ for every $p<\infty$, in contrast with $\gamma_p^{\rm opt}\le C/\sqrt p$ for Lipschitz ones.
+\item[(viii)] (Dini nonlinearities, any $A$; not in the paper) Let $A$ be any bounded self-adjoint operator, $\gamma<1$, and
+$\cG\in C^1$ with $\cG(0)=0$ and $\sup\|D\cG\|\le\gamma$. Suppose that $D\cG$ is Dini continuous on bounded sets:
+$\|D\cG(u)-D\cG(v)\|\le\omega_R(\|u-v\|)$ for $\|u\|,\|v\|\le R$, with a nondecreasing function $\omega_R$ such that
+$\int_0^1\omega_R(r)\,dr/r<\infty$. Then every bounded weak solution is $C^1$ on $(0,\infty)$. On compact subintervals, for
+$|t-s|$ small and every $\theta<1$,
+\[
+\|x'(t)-x'(s)\|\le C\int_0^{L|t-s|^{1/2}}\omega_R(r)\,\frac{dr}r+C|t-s|^{\theta/2},
+\]
+where $R=\|x\|_{L^\infty}$, $L$ is a local bound for $\|x'\|$, and $C$ may depend on $\theta$. Only a Dini modulus of $D\cG$ along
+the trajectory is used. If $D\cG$ is $\alpha$-H\"older on bounded sets with $0<\alpha<1$, then $x'$ is locally $\alpha$-H\"older,
+which is the endpoint of (vii). If $x$ is a bounded weak solution for which $D\cG(x(t))$ commutes with $A$ for all $t$, then $x$ is
+locally Lipschitz; here no modulus is needed. For the $\cG$ of example (v) the modulus of $D\cG$ along the curve at the singular point
+is of exact order $(\log\frac1r)^{-1/2}$. It is neither Dini nor square-Dini, and (viii) shows that no choice of $\cG$ realizing that
+curve has a Dini modulus along it.
 \end{itemize}
-These results concern the Lipschitz version only and do not answer the question of the source: under (1.2) every bounded solution is
-$C^\infty$ \cite[Theorem~1.3]{NZ}, and in the Lipschitz class ``small in $H^1$'' has no meaning, since the hypothesis is invariant under
-$x\mapsto\lambda x$, $\cG\mapsto\lambda\cG(\cdot/\lambda)$. What they show is that the smoothing in \cite[Theorem~1.3]{NZ} fails when
-(1.2) is weakened to a Lipschitz condition with small constant, or even to $\cG\in C^1$ with small derivative, and (vii) shows that a
-H\"older condition on $D\cG$ restores $C^1$ smoothing for every $\gamma<1$.
-
-\textbf{Open:} the question of the source for the motivating bilinear model $\cG(x)=B(x,x)$, that is, bounded decaying solutions that are
-not small in $H^1$. For the class (1.2) as a whole the question is trivial, since the class contains $\cG\equiv0$ (see the linear case in
-Section~\ref{sec:prev}).
-Also open: the weakest modulus of continuity of $D\cG$ that forces Lipschitz solutions (the proof of (vii) needs a power modulus,
-while in example (v) the modulus along the curve is logarithmic), and the gap between $c/p$ and $C/\sqrt p$ in (vi).
+\textbf{Open for this version:} the weakest modulus of continuity of $D\cG$ that forces Lipschitz solutions. By (viii) a Dini modulus
+($\int_0\omega(r)\,dr/r<\infty$) gives even $C^1$ solutions. In example (v) the modulus along the curve at its singular point is of
+order $(\log\frac1r)^{-1/2}$, which fails even the square-Dini condition $\int_0\omega(r)^2\,dr/r<\infty$. So in the scale
+$\omega(r)=(\log\frac1r)^{-\beta}$, (viii) covers $\beta>1$ and (v) sits at $\beta=\frac12$. The range $\frac12<\beta\le1$ is open; in
+particular it is not known whether a square-Dini modulus suffices. The frozen-coefficient square-function bound from which this would
+follow by an absorption argument fails, for every $\gamma\in(0,1)$, for suitable non-commuting couplings of norm at most $\gamma$, so
+this route does not settle the question. For divergence-form elliptic equations a square-Dini modulus does not suffice for Lipschitz
+solutions \cite{MM22}.
+Also open: the gap between $c/p$ and $C/\sqrt p$ in (vi).
 \end{quote}
-Mechanism: a free slow mode $ae^{-t}e_0$ acts as a clock that makes $t\mapsto x(t)$ bi-Lipschitz on compact time intervals, so a forcing
+Mechanism of (i)--(iii): a free slow mode $ae^{-t}e_0$ acts as a clock that makes $t\mapsto x(t)$ bi-Lipschitz on compact time intervals, so a forcing
 $g=(Ax)'+x$ with small enough Lipschitz constant in time satisfies $\|g(s)-g(t)\|\le\gamma\|x(s)-x(t)\|$, and the Kirszbraun--Valentine
 theorem extends $x(t)\mapsto g(t)$, $0\mapsto0$, to a $\gamma$-Lipschitz map $\cG$ on the whole space. Smooth forcing bumps on the modes
 $e_n$ ($Ae_n=2^{-n}e_n$), on disjoint time intervals of length $2^{-n}$ that accumulate at $t=1$, give every mode the same velocity at
@@ -121,27 +272,83 @@ $(i\omega A+I-P(t_1))^{-1}$, uniformly in $A$ and with no commutation between $A
 of Benedek, Calder\'on and Panzone \cite{BCP} then gives $L^p$ bounds for every $p<\infty$, and a contraction on short time windows
 gives $x'\in L^p_{loc}$. With a H\"older modulus, difference quotients of $y$ in $L^p$ give H\"older continuity of $y$.
 
+Mechanism of (viii): freeze $P(t)=D\cG(x(t))$ at a time $t_0$ on a window of length $r$. The kernel $K$ of
+$(i\omega A+I-P(t_0))^{-1}$ satisfies $\|K(t)\|\le C/|t|$, $\|K'(t)\|\le C/t^2$ and the identity $K'(t)A=-K(t)(I-P(t_0))$ for $t\ne0$,
+uniformly in $A$ and with no commutation. The identity moves $A$ off the unknown. It gives an interior estimate for the frozen
+homogeneous equation that does not see $\|A\|$, which becomes $\|A\|/r$ after rescaling a window to unit length. An $L^2$ Campanato
+iteration over the windows $\kappa^jr$ then converges when $\sum_j\omega(\kappa^jr)<\infty$, that is, when the modulus is Dini.
+
 \noindent\emph{Novelty and credit for (vii).} We found no earlier statement of (vii), and \cite{NZ} has no citing works.
 \cite[Remark~1.4]{NZ} states without proof that $\cG\in C^r$ gives $C^{r-1}$ solutions, so $C^1$ solutions for $\cG\in C^2$. A talk
 abstract of K.~Zumbrun (Princeton, February 2023; joint work with F.~Nazarov) announced $C^1$ regularity for $t>0$ under
 $\|D\cG\|\le\gamma<1$, presumably for the smooth nonlinearities of \cite{NZ}. So the result was expected. Item (v) shows that continuity
 of $D\cG$ alone is not enough, and (vii) gives a precise sufficient condition. The methods are standard: freezing of coefficients as
-in maximal regularity \cite{PS01}, operator-valued Fourier multipliers \cite{BCP}, and a Besov-to-H\"older embedding.
+in maximal regularity \cite{PS01}, operator-valued Fourier multipliers \cite{BCP}, and a Besov-to-H\"older embedding. The H\"older
+statement is not new in substance; see the credit for (viii).
 
-The proofs in this section were generated using Grok Bot using Grok Build.
+\noindent\emph{Novelty and credit for (viii).} We found no earlier statement of the Dini case of (viii) for indefinite $A$. For $A\ge0$ it is
+essentially known. If $A\ge0$ is injective, then $w=Ax'$ solves $w'+(I-P(t))A^{-1}w=0$, a parabolic equation with constant domain, and
+the $C^1$ statement follows from the evolution operator that Muramatu and Tojima \cite{MT01} construct under a Dini condition; the case of
+a kernel reduces to this one. The H\"older statements of (vii) and (viii) are not new in substance. For $A\ge0$ they follow in the same way
+from Tanabe \cite{Ta60} ($C^1$ solutions) and from Acquistapace and Terreni \cite[Theorem~5.4]{AT85} (the exponent $\alpha$), and for
+injective $A$ and $\alpha\ne\frac12$ they are contained in substance in Campanato \cite{Ca75}. For arbitrary $A$ they follow, by a
+contraction argument on short time windows, from the operator-valued Fourier multiplier theorem on $C^\alpha$ of
+\cite[Theorem~5.3]{ABB} (see \cite{Bu15} for degenerate equations); this does not give the Dini case. The method is standard: freezing of
+coefficients, an interior estimate for the frozen problem, and an iteration over dyadic scales that turns a Dini modulus into
+$\int_0^r\omega(s)\,ds/s$, as for elliptic equations with Dini-continuous coefficients \cite{DK17,Li17} and, in the $L^2$ form used here,
+as in \cite{Ca75}. What is new, as far as we can tell, is the Dini case for indefinite $A$, where a forward and a backward parabolic
+equation are coupled at principal order, with constants uniform in $A$. The added ingredient is the interior estimate for the frozen
+degenerate equation, obtained from the identity $K'A=-K(I-P(t_0))$, which needs no sign of $A$.
 
-\noindent Audit record: \texttt{targets/nonsmooth-decay/AUDIT.md}.\\
-Paper: Curated by Paata Ivanisvili, \emph{Failure of instantaneous smoothing for a degenerate evolution equation with Lipschitz
-nonlinearity} (\texttt{paper/nonsmooth-decay/main.pdf}, 25~pp.; paper final, revision 2.1; passed four independent paper audits). The paper
-covers (i)--(vii).
+\smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
+
+{\raggedright\smallskip\noindent Audit records: \texttt{targets/bounded-not-h1/AUDIT.md} (Theorems~1--4; full proofs in \texttt{constructor\_A.md}, \texttt{constructor\_A2.md} and \texttt{blind\_reconstruction\_A.md} in the same folder);
+\texttt{targets/nonsmooth-decay/AUDIT.md} (items (i)--(vii)); \texttt{targets/dini-threshold/AUDIT.md} (item (viii); full proof in \texttt{constructor\_A.md} there).\\
+Paper on Theorems~1--4 and the Proposition: Curated by Paata Ivanisvili, \emph{Bounded solutions of a degenerate evolution equation outside the $H^1$ stable manifold}
+(\texttt{paper/bounded-not-h1/main.pdf}, 17~pp.; paper final, passed two independent paper audits). It contains complete proofs, also of the statements that are only sketched above.\\
+Paper on the older results: Curated by Paata Ivanisvili, \emph{Failure of instantaneous smoothing for a degenerate evolution equation with Lipschitz
+nonlinearity} (\texttt{paper/nonsmooth-decay/main.pdf}, 25~pp.; paper final, revision 2.4; revisions 1 and 2 passed two independent paper audits each, the auditors of revision 2 confirmed revision 2.1, revision 2.2 changes only credits, and revisions 2.3 and 2.4 only the
+statements on the status of the question of the source). It covers (i)--(vii), but not (viii).\par}
 
 \small
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{NZ} F.~Nazarov, K.~Zumbrun, \emph{Instantaneous smoothing and exponential decay of solutions for a degenerate evolution equation with application to Boltzmann's equation}, Kinet.\ Relat.\ Models \textbf{15} (2022), 729--752; arXiv:2203.14862.
-\bibitem{PZ1} A.~Pogan, K.~Zumbrun, \emph{Stable manifolds for a class of singular evolution equations and exponential decay of kinetic shocks}, Kinet.\ Relat.\ Models \textbf{12} (2019), 1--36.
+\bibitem{PZ1} A.~Pogan, K.~Zumbrun, \emph{Stable manifolds for a class of singular evolution equations and exponential decay of kinetic shocks}, Kinet.\ Relat.\ Models \textbf{12} (2019), no.~1, 1--36; arXiv:1607.03028.
 \bibitem{PZ2} A.~Pogan, K.~Zumbrun, \emph{Center manifolds for a class of degenerate evolution equations and existence of small-amplitude kinetic shocks}, J.\ Differential Equations \textbf{264} (2018), 6752--6808; arXiv:1612.05676.
 \bibitem{BCP} A.~Benedek, A.~P.~Calder\'on, R.~Panzone, \emph{Convolution operators on Banach space valued functions}, Proc.\ Nat.\ Acad.\ Sci.\ U.S.A.\ \textbf{48} (1962), 356--365.
 \bibitem{PS01} J.~Pr\"uss, R.~Schnaubelt, \emph{Solvability and maximal regularity of parabolic evolution equations with coefficients continuous in time}, J.\ Math.\ Anal.\ Appl.\ \textbf{256} (2001), 405--430.
 \bibitem{JZ} M.~Johanis, L.~Zaj\'{\i}\v{c}ek, \emph{On $C^1$ Whitney extension theorem in Banach spaces}, J.\ Funct.\ Anal.\ \textbf{289} (2025), no.~9, 111061; arXiv:2403.14317.
+\bibitem{MT01} T.~Muramatu, T.~Tojima, \emph{Construction of the evolution operator of parabolic type}, Osaka J.\ Math.\ \textbf{38} (2001), 419--434.
+\bibitem{Ta60} H.~Tanabe, \emph{On the equations of evolution in a Banach space}, Osaka Math.\ J.\ \textbf{12} (1960), 363--376.
+\bibitem{Ca75} S.~Campanato, \emph{Risultati di regolarit\`a locale e globale per soluzioni di equazioni differenziali del I ordine in spazi di Hilbert.~IV}, Ann.\ Mat.\ Pura Appl.\ (4) \textbf{107} (1975), 211--244.
+\bibitem{AT85} P.~Acquistapace, B.~Terreni, \emph{On the abstract nonautonomous parabolic Cauchy problem in the case of constant domains}, Ann.\ Mat.\ Pura Appl.\ (4) \textbf{140} (1985), 1--55.
+\bibitem{ABB} W.~Arendt, C.~Batty, S.~Bu, \emph{Fourier multipliers for H\"older continuous functions and maximal regularity}, Studia Math.\ \textbf{160} (2004), no.~1, 23--51.
+\bibitem{Bu15} S.~Bu, \emph{Well-posedness of degenerate differential equations in H\"older continuous function spaces}, Front.\ Math.\ China \textbf{10} (2015), no.~2, 239--248.
+\bibitem{DK17} H.~Dong, S.~Kim, \emph{On $C^1$, $C^2$, and weak type-$(1,1)$ estimates for linear elliptic operators}, Comm.\ Partial Differential Equations \textbf{42} (2017), no.~3, 417--435; arXiv:1607.04361.
+\bibitem{Li17} Y.~Y.~Li, \emph{On the $C^1$ regularity of solutions to divergence form elliptic systems with Dini-continuous coefficients}, Chin.\ Ann.\ Math.\ Ser.~B \textbf{38} (2017), no.~2, 489--496; arXiv:1605.00535.
+\bibitem{MM22} V.~Maz'ya, R.~McOwen, \emph{Gilbarg--Serrin equation and Lipschitz regularity}, J.\ Differential Equations \textbf{312} (2022), 45--64; arXiv:2108.05764.
+\bibitem{PZ3} A.~Pogan, K.~Zumbrun, \emph{Reverse norms and $L^\infty$ exponential decay for a class of degenerate evolution systems arising in kinetic theory}, J.\ Math.\ Anal.\ Appl.\ \textbf{475} (2019), no.~1, 190--202; arXiv:1701.04443.
+\bibitem{DPL} G.~Da~Prato, A.~Lunardi, \emph{Stability, instability and center manifold theorem for fully nonlinear autonomous parabolic equations in Banach space}, Arch.\ Rational Mech.\ Anal.\ \textbf{101} (1988), no.~2, 115--141.
+\bibitem{Lu} A.~Lunardi, \emph{Analytic semigroups and optimal regularity in parabolic problems}, Birkh\"auser, Basel, 1995.
+\bibitem{UYY} S.~Ukai, T.~Yang, S.-H.~Yu, \emph{Nonlinear boundary layers of the Boltzmann equation. I. Existence}, Comm.\ Math.\ Phys.\ \textbf{236} (2003), no.~3, 373--393.
+\bibitem{Go} F.~Golse, \emph{Analysis of the boundary layer equation in the kinetic theory of gases}, Bull.\ Inst.\ Math.\ Acad.\ Sin.\ (N.S.) \textbf{3} (2008), no.~1, 211--242.
+\bibitem{BG} N.~Bernhoff, F.~Golse, \emph{On the boundary layer equations with phase transition in the kinetic theory of gases}, Arch.\ Ration.\ Mech.\ Anal.\ \textbf{240} (2021), no.~1, 51--98; arXiv:1909.00034.
+\bibitem{Ch} H.~Chen, \emph{On regularity of a kinetic boundary layer}, Nonlinear Anal.\ \textbf{261} (2025), 113891; arXiv:2406.06916.
+\bibitem{Ka} D.~Kawagoe, \emph{$H^s_x$ regularity of solutions to the stationary Boltzmann equation with the incoming boundary condition}, preprint, arXiv:2507.18211.
+\bibitem{CHKS} I-K.~Chen, C.-H.~Hsia, D.~Kawagoe, J.-K.~Su, \emph{Geometric effects on $W^{1,p}$ regularity of the stationary linearized Boltzmann equation}, Indiana Univ.\ Math.\ J.\ \textbf{74} (2025), no.~6, 1749--1791; arXiv:2311.12387.
+\bibitem{Be} R.~Beals, \emph{An abstract treatment of some forward-backward problems of transport and scattering}, J.\ Funct.\ Anal.\ \textbf{34} (1979), no.~1, 1--20.
+\bibitem{GMP} W.~Greenberg, C.~van~der~Mee, V.~Protopopescu, \emph{Boundary value problems in abstract kinetic theory}, Operator Theory: Advances and Applications \textbf{23}, Birkh\"auser, Basel, 1987.
+\bibitem{Mi88} A.~Mielke, \emph{Reduction of quasilinear elliptic equations in cylindrical domains with applications}, Math.\ Methods Appl.\ Sci.\ \textbf{10} (1988), no.~1, 51--66.
+\bibitem{DB} G.~Di~Blasio, \emph{Linear parabolic evolution equations in $L^p$-spaces}, Ann.\ Mat.\ Pura Appl.\ (4) \textbf{138} (1984), 55--104.
+\bibitem{PSW} J.~Pr\"uss, G.~Simonett, M.~Wilke, \emph{Critical spaces for quasilinear parabolic evolution equations and applications}, J.\ Differential Equations \textbf{264} (2018), no.~3, 2028--2074; arXiv:1708.08550.
+\bibitem{LY} T.-P.~Liu, S.-H.~Yu, \emph{Invariant manifolds for steady Boltzmann flows and applications}, Arch.\ Ration.\ Mech.\ Anal.\ \textbf{209} (2013), no.~3, 869--997.
+\bibitem{Zu17} K.~Zumbrun, \emph{$L^\infty$ resolvent bounds for steady Boltzmann's equation}, Kinet.\ Relat.\ Models \textbf{10} (2017), no.~4, 1255--1257; arXiv:1612.06916.
+\bibitem{LY18} T.-P.~Liu, S.-H.~Yu, \emph{Letter to the editors in chief}, Kinet.\ Relat.\ Models \textbf{11} (2018), no.~1, 215--217.
+\bibitem{CCHS} I-K.~Chen, P.-H.~Chuang, C.-H.~Hsia, J.-K.~Su, \emph{A revisit of the velocity averaging lemma: on the regularity of stationary Boltzmann equation in a bounded convex domain}, J.\ Stat.\ Phys.\ \textbf{189} (2022), no.~2, Paper No.~17; arXiv:2011.00180.
+\bibitem{Mi87} A.~Mielke, \emph{\"Uber maximale $L^p$-Regularit\"at f\"ur Differentialgleichungen in Banach- und Hilbert-R\"aumen}, Math.\ Ann.\ \textbf{277} (1987), no.~1, 121--133.
+\bibitem{AD06} W.~Arendt, M.~Duelli, \emph{Maximal $L^p$-regularity for parabolic and elliptic equations on the line}, J.\ Evol.\ Equ.\ \textbf{6} (2006), no.~4, 773--790.
+\bibitem{PrS04} J.~Pr\"uss, G.~Simonett, \emph{Maximal regularity for evolution equations in weighted $L_p$-spaces}, Arch.\ Math.\ (Basel) \textbf{82} (2004), no.~5, 415--431.
+\bibitem{Zu25} K.~Zumbrun, \emph{Stable manifolds for a class of degenerate evolution equations and exponential decay of kinetic shock and boundary layers} (joint with A.~Pogan and F.~Nazarov), \href{http://www.math.uni-konstanz.de/~freist/Workshop25.pdf}{abstract} of a talk, workshop at the University of Konstanz, 21--25 July 2025.
 \end{thebibliography}
 \end{document}

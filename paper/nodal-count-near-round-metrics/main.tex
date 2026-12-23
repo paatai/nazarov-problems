@@ -1,0 +1,1119 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Eigenfunctions with few nodal domains for generic metrics close to the round sphere},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{quoted}{Theorem}
+\renewcommand{\thequoted}{\Alph{quoted}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\sph}{\mathbb{S}^2}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\fp}{\mathfrak{p}}
+\newcommand{\bz}{\mathbf{z}}
+\newcommand{\sr}{\mathsf{r}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Op}{\mathrm{Op}_h}
+\newcommand{\Opw}{\mathrm{Op}^{\mathrm{w}}_h}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\dv}{div}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Area}{Area}
+\DeclareMathOperator{\mean}{mean}
+
+\begin{document}
+
+\title[Eigenfunctions with few nodal domains for generic metrics]{Eigenfunctions with few nodal domains\\ for generic metrics close to the round sphere}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 58J50; Secondary 35P20, 37J40, 58J40, 81Q20}
+\keywords{Nodal domains, nodal sets, Laplace eigenfunctions, generic metrics, KAM theory, invariant tori, quasimodes, semiclassical measures, random spherical harmonics, random wave model}
+
+\begin{abstract}
+A random spherical harmonic of degree $n$ has about $an^2$ nodal components, where $a>0$ is a constant (Nazarov and Sodin). Nazarov and Sodin asked whether this models the high-energy Laplace eigenfunctions on the two-dimensional sphere with a generic metric close to the round metric $g_0$. We show that for the number of nodal components of individual eigenfunctions the answer is negative. For every $\delta\in(0,1)$ there is an open set $\mathcal W$ of smooth metrics, with $g_0$ in its closure, such that for generic $g\in\mathcal W$ and arbitrarily large $X$ at least a $(1-\delta)$-portion of the eigenfunctions with eigenvalues $\lambda\le X$ have at most $\delta\lambda$ nodal domains. For certain one-parameter families $e^{2\varepsilon f}g_0$ this holds for almost every small $\varepsilon$ and all large $X$. The reason is that most of these eigenfunctions are concentrated on one invariant torus of the geodesic flow and its image under time reversal. Near most points such an eigenfunction is, on the scale of the wavelength, a sum of two plane waves with different amplitudes, and such a sum has no closed nodal line. The proof combines averaging, KAM theory, quasimodes, the variation of a parameter as in the work of Hassell and Gomes, and a counting argument of Asch and Knauf.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{s:intro}
+
+\subsection{The question}\label{ss:question}
+Let $\sph\subset\R^3$ be the unit sphere, $g_0$ its round metric and $\sigma$ the area measure of $g_0$. For a smooth Riemannian metric $g$ on $\sph$ let $\Delta_g\le0$ be the Laplace--Beltrami operator and $\Area(g)$ the total area, and let
+\[
+0=\lambda_1(g)<\lambda_2(g)\le\lambda_3(g)\le\dots
+\]
+be the eigenvalues of $-\Delta_g$, repeated according to multiplicity. For a real function $\varphi\in C^\infty(\sph)$, $\varphi\not\equiv0$, let $N(\varphi)$ be the number of connected components of the nodal set $\{\varphi=0\}$, and let $D(\varphi)$ be the number of the \emph{nodal domains} of $\varphi$, that is, of the connected components of $\{\varphi\ne0\}$.
+
+Let $f_n$ be the Gaussian random spherical harmonic of degree $n$, a random eigenfunction of $-\Delta_{g_0}$ with the eigenvalue $n(n+1)$. Nazarov and Sodin \cite[Theorem~1.1]{NS1} proved that there is a constant $a>0$ such that $N(f_n)/n^2\to a$ in probability, with exponentially small probabilities of deviations. In \cite[Section~6.5]{NS2} they wrote:
+\begin{quote}
+Nothing is known about the number of connected components of the nodal set for `randomly chosen' high-energy Laplace eigenfunction $f_\lambda$ on an arbitrary compact surface $M$ without boundary endowed with a smooth Riemannian metric $g$. It is tempting to expect that Theorem~5.7 models what is happening when $M$ is the two-dimensional sphere $\mathbb S^2$ endowed with a generic Riemannian metric $g$ that is sufficiently close (with several derivatives) to the constant one.
+\end{quote}
+Theorem~5.7 of \cite{NS2} is the theorem on $f_n$ quoted above. The question is repeated in the lecture notes \cite[Section~4.3]{So1} and in the slides \cite{So2} of a talk on joint work with Nazarov. The slides consider the high-energy eigenfunctions on the sphere with a generic smooth metric close to the round one and ask (Question~4): ``Do they (or at least some portion of them) behave similarly to random spherical harmonics?'' So individual eigenfunctions are meant.
+
+Let $(\varphi_j)$ be an orthonormal basis of $L^2$ that consists of real eigenfunctions, $-\Delta_g\varphi_j=\lambda_j(g)\varphi_j$. The expected law is
+\begin{equation}\label{eq:law}
+\frac{N(\varphi_j)}{\lambda_j(g)}\longrightarrow\frac a{4\pi}\Area(g)\qquad\text{as $j\to\infty$ in a set of indices of density one.}
+\end{equation}
+Equivalently, for a uniformly random index $j\le J$ the ratio tends in probability to this number as $J\to\infty$. If $\Area(g)=4\pi$, then by Weyl's law $\#\{j:\lambda_j(g)\le X\}\sim X$, as for the round metric, and the number is $a$. All three texts add that one can also keep the round metric and add a small potential. That version was studied in the companion paper \cite{Iv}: there is an open cone of potentials $V$, which contains arbitrarily small ones, such that most eigenfunctions of $-\Delta_{g_0}+V$ have few nodal domains. In the present paper we treat metrics. We show that \eqref{eq:law} fails for generic metrics in open sets that come arbitrarily close to the round metric.
+
+\subsection{Results}\label{ss:results}
+Let $\cM$ be the space of smooth metrics on $\sph$ with the $C^\infty$ topology. Let $\delta>0$. We call an eigenvalue $\lambda>0$ of $-\Delta_g$ \emph{$\delta$-poor} if $D(\varphi)\le\delta\lambda$ for every real eigenfunction $\varphi\not\equiv0$ of this eigenvalue. For $X>0$ let
+\[
+\fp_\delta(g;X)=\frac{\#\{j:\ 0<\lambda_j(g)\le X,\ \lambda_j(g)\text{ is $\delta$-poor}\}}{\#\{j:\ \lambda_j(g)\le X\}} .
+\]
+
+\begin{theorem}\label{t:ae}
+For every $\delta\in(0,1)$ there are a real even polynomial $f$ on $\R^3$ and a number $\eps_0>0$ such that for almost every $\eps\in(0,\eps_0)$ the metric $g_\eps=e^{2\eps f}g_0$ satisfies
+\[
+\liminf_{X\to\infty}\fp_\delta(g_\eps;X)\ge1-\delta .
+\]
+\end{theorem}
+
+A subset of a topological space is called residual if it contains a countable intersection of dense open sets. By Baire's theorem residual subsets of an open subset $\cW$ of $\cM$ are dense in $\cW$. A property is said to hold for generic $g\in\cW$ if it holds for all $g$ in a residual subset of $\cW$.
+
+\begin{theorem}\label{t:open}
+Let $\delta\in(0,1)$. The polynomial $f$ and the number $\eps_0$ in Theorem~\ref{t:ae} can be chosen such that, in addition, there is an open set $\cW\subset\cM$, depending on $\delta$, with the following properties. It contains $g_\eps$ for all $\eps\in(0,\eps_0)$; so $g_0$ lies in the closure of $\cW$.
+\begin{itemize}
+\item[(a)] For every $g\in\cW$ there is $t_g>0$ such that $\liminf_{X\to\infty}\fp_\delta(e^{2tf}g;X)\ge1-\delta$ for almost every $t\in(-t_g,t_g)$.
+\item[(b)] For generic $g\in\cW$ we have $\limsup_{X\to\infty}\fp_\delta(g;X)\ge1-\delta$.
+\end{itemize}
+\end{theorem}
+
+The set $\cW$ is open even in the $C^j$ topology for some finite $j$. For generic metrics we obtain the bound for arbitrarily large $X$ only, while in Theorem~\ref{t:ae} and in part (a) it holds for all large $X$. For the question above this makes no difference.
+
+\begin{corollary}\label{c:question}
+Let $0<\delta<a/2$, and let $f$, $\eps_0$ and $\cW$ be as in Theorem~\ref{t:open}, where $\eps_0$ and $\cW$ are so small that $\Area(g)\ge2\pi$ for all $g\in\cW$. Then the law \eqref{eq:law} is false, for every choice of the basis $(\varphi_j)$, for $g=g_\eps$ for almost every $\eps\in(0,\eps_0)$, and also for generic $g\in\cW$. In particular, there is no neighbourhood $\cU$ of $g_0$ in $\cM$ such that \eqref{eq:law} holds for generic $g\in\cU$.
+\end{corollary}
+
+There is also a version for random metrics. Let $Y_{lm}$, $|m|\le l$, be an orthonormal basis of the real spherical harmonics of degree $l$, let $\xi_{lm}$ be independent standard Gaussian variables, and let $a_l\ne0$, $l\ge0$, be real numbers that decrease faster than every power of $l$. Then the series $F=\sum_{l\ge0}a_l\sum_{|m|\le l}\xi_{lm}Y_{lm}$ converges in $C^\infty(\sph)$ almost surely.
+
+\begin{corollary}\label{c:random}
+Let $\delta$ and $\cW$ be as in Theorem~\ref{t:open}, and let $g=e^{2F}g_0$ be the random metric with the Gaussian series $F$. Then $g\in\cW$ with positive probability, and almost surely on this event $\liminf_{X\to\infty}\fp_\delta(g;X)\ge1-\delta$.
+\end{corollary}
+
+In Theorem~\ref{t:ae} the polynomial $f$ depends on $\delta$, and in our construction its degree is large if $\delta$ is small. For polynomials of degree four we have a similar result with a smaller portion.
+
+\begin{theorem}\label{t:four}
+Let $d_1<d_2<d_3$ be real numbers and let $\delta>0$. There is $d_0>0$ such that for every real $d_4$ with $0<|d_4|<d_0$ and for
+\[
+f(x)=d_1x_1^2+d_2x_2^2+d_3x_3^2+d_4x_1^4
+\]
+there are $c>0$ and $\eps_0>0$ with $\liminf_{X\to\infty}\fp_\delta(e^{2\eps f}g_0;X)\ge c$ for almost every $\eps\in(0,\eps_0)$.
+\end{theorem}
+
+The next theorem explains the structure of the eigenfunctions. For the notion of semiclassical measures see \cite[Section~E.3]{DZ} or \cite[Chapter~5]{Zw}. For a set $T\subset T^*\sph$ let $-T=\{(x,-\xi):(x,\xi)\in T\}$. We call $\omega\in\R^2$ Diophantine if there is $\gamma>0$ with $|q\cdot\omega|\ge\gamma|q|^{-2}$ for all $q\in\Z^2\setminus\{0\}$.
+
+\begin{theorem}\label{t:tori}
+Let $\delta\in(0,1)$. The polynomial $f$ and the number $\eps_0$ in Theorem~\ref{t:ae} can be chosen such that for almost every $\eps\in(0,\eps_0)$ there is, in addition, a set $\mathsf M\subset\N$ of lower density at least $1-\delta$ with the following property. For $j\in\mathsf M$ let $\varphi_j$ be a real eigenfunction of $-\Delta_{g_\eps}$ with the eigenvalue $\lambda_j(g_\eps)$ and with norm one in $L^2$. Then every semiclassical measure of a subsequence of $(\varphi_j)_{j\in\mathsf M}$, with the semiclassical parameter $h=\lambda_j^{-1/2}$, is of the form $\frac12(\mu_T+\mu_{-T})$. Here $T$ is a smooth Lagrangian torus in the unit cosphere bundle of $g_\eps$ which is invariant under the geodesic flow and on which this flow is smoothly conjugate to a linear flow with a Diophantine frequency vector, $\mu_T$ and $\mu_{-T}$ are the invariant probability measures on $T$ and $-T$, and $T\cap(-T)=\emptyset$.
+\end{theorem}
+
+The theorems on nodal domains follow from a criterion. For $\zeta\in\sph$ let $C_\zeta=\{x\in\sph:x\cdot\zeta=0\}$ be the great circle orthogonal to $\zeta$, and let $\partial_\tau$ be the derivative with respect to arc length along a great circle; only its modulus will matter. For $f\in C^\infty(\sph)$ let $\bar f(\zeta)$ be the mean of $f$ over $C_\zeta$ with respect to arc length. The function $\bar f$ is smooth and even on $\sph$. Let $f\in C^\infty(\sph)$ be real and put $b=\bar f$. Let $\cE=\cE_1\cup\dots\cup\cE_L$ be a union of disjoint compact intervals of positive length, let $\cG$ be a non-empty subset of $\{1,\dots,L\}$, and let $\cK\subset\sph$ be compact. We consider the following conditions.
+\begin{itemize}
+\item[(H1)] For all $E$ in a neighbourhood of $\cE$ we have $\nabla b\ne0$ on $\{b=E\}$ and $\{b=E\}=\Gamma_E\cup(-\Gamma_E)$, where $\Gamma_E$ is a connected closed smooth curve with $\Gamma_E\cap(-\Gamma_E)=\emptyset$.
+\item[(H2)] For all $E$ in a neighbourhood of $\cE$ we have $\varpi'(E)\ne0$, where $\varpi(E)=\oint_{\Gamma_E}\frac{d\ell}{|\nabla b|}$ and $d\ell$ is the arc length. (This is the period of the Hamiltonian flow of $b$ on $\Gamma_E$.)
+\item[(H3)] For all $x\in\cK$ and all $E\in\cE_i$, $i\in\cG$, the set $C_x\cap\{b=E\}$ consists of exactly four points $\pm\zeta_1,\pm\zeta_2$, and $|\partial_\tau b(\zeta_1)|$ and $|\partial_\tau b(\zeta_2)|$ are different and not zero.
+\end{itemize}
+Let
+\begin{equation}\label{eq:eta}
+\eta=\frac1{4\pi}\,\sigma\{b\notin\cE\},\qquad\eta_\cG=\frac1{4\pi}\,\sigma\Bigl\{b\in\bigcup_{i\in\cG}\cE_i\Bigr\}.
+\end{equation}
+
+\begin{theorem}\label{t:criterion}
+There is an absolute constant $C_0$ with the following property. Let $f$, $\cE$, $\cG$ and $\cK$ satisfy \textup{(H1)--(H3)}, let $\delta_1>0$, and let $\delta_2=C_0\,\sigma(\sph\setminus\cK)+\delta_1$. There are $\eps_0>0$ and an open set $\cW\subset\cM$ which contains $e^{2\eps f}g_0$ for all $\eps\in(0,\eps_0)$, such that
+\begin{itemize}
+\item[(a)] for every $g\in\cW$ there is $t_g>0$ such that $\liminf_{X\to\infty}\fp_{\delta_2}(e^{2tf}g;X)\ge\eta_\cG-2\eta-\delta_1$ for almost every $t\in(-t_g,t_g)$;
+\item[(b)] $\limsup_{X\to\infty}\fp_{\delta_2}(g;X)\ge\eta_\cG-2\eta-\delta_1$ for generic $g\in\cW$.
+\end{itemize}
+\end{theorem}
+
+\subsection{What is decided and what is open}\label{ss:open}
+For the three versions of the question our results mean the following.
+\begin{itemize}
+\item \emph{The version of \cite{NS2}.} By Corollary~\ref{c:question} it is not true that \eqref{eq:law} holds for generic metrics close to the round one. We do not know whether \eqref{eq:law} fails for generic metrics in a full neighbourhood of $g_0$, nor whether it fails for \emph{all} metrics in some non-empty open set. For potentials the latter is true \cite{Iv}.
+\item \emph{The version of \cite{So2}.} For the metrics in Theorem~\ref{t:ae} the portion of the eigenfunctions with more than $\delta\lambda_j$ nodal domains is at most $\delta$. We do not know whether for these metrics, or for generic $g\in\cW$, a positive portion of the eigenfunctions satisfies $N(\varphi_j)\approx\frac a{4\pi}\Area(g)\lambda_j$.
+\item \emph{Question~8 of \cite{So1}} asks whether $\limsup_jN(\varphi_j)=+\infty$ for generic metrics close to the round one. We prove upper bounds only, and this question remains open.
+\end{itemize}
+For random linear combinations of eigenfunctions the expected behaviour is known: for every smooth metric and for Gaussian combinations of the eigenfunctions with $\sqrt{\lambda_j}\in[\tau-\beta(\tau),\tau]$, where $\beta(\tau)\to\infty$ and $\beta(\tau)=o(\tau)$, a law of large numbers with the constant in \eqref{eq:law} holds; see \cite[Theorem~3]{NS3} and \cite[(1.1)--(1.4)]{SW}. Our results do not contradict this. The single eigenfunctions form a special basis.
+
+\subsection{Idea of the proof}\label{ss:idea}
+For $x\in\sph$ and a covector $\xi\ne0$ at $x$ let $\zeta=x\times\xi/|\xi|$ be the pole of the oriented great circle through $x$ with the direction $\xi$. Averaging over the closed geodesics of the round sphere shows that, after a change of variables, the Hamiltonian $|\xi|_{g_\eps}$ of the geodesic flow of $g_\eps$ is close to $|\xi|(1-\eps\bar f(\zeta))$. So for small $\eps$ the geodesic flow is close to an integrable flow with the invariant tori $\{|\xi|=1,\zeta\in\pm\Gamma_E\}$. By KAM theory most of the unit cosphere bundle is filled by invariant tori $T$ close to $\{\zeta\in\Gamma_E\}$ and by their images $-T$ under time reversal. This holds for all metrics in an open set.
+
+The tori carry quasimodes, that is, approximate eigenfunctions with very small errors. A quasimode need not be close to a single eigenfunction, because quasi-eigenvalues that belong to different tori can be extremely close to each other. To exclude such resonances we vary the metric. If the metric is multiplied by $e^{2tf}$, a quasi-eigenvalue that belongs to the torus $T$ moves with the logarithmic speed $-2\int f\,d\mu_T\approx-2E$, and these speeds are different for different pairs $\pm T$. So for almost every $t$ the quasi-eigenvalues of high energy are well separated. Near each of them there are at least two eigenvalues, because a quasimode and its complex conjugate, which belongs to $-T$, are almost orthogonal. On the other hand the tori fill almost the whole phase space. So by Weyl's law only a small portion of the eigenvalues is left over, and near most quasi-eigenvalues there are exactly two eigenvalues. Hence most real eigenfunctions are close to $\sqrt2\re(e^{i\beta}\psi)$ with one quasimode $\psi$. We have no information on the eigenfunctions that do not live on tori, and none is needed.
+
+Near a point $x$ such an eigenfunction is, on the scale of the wavelength, a superposition of plane waves, one for each point of $\Gamma_E\cap C_x$. If there are two such points, it has the form
+\begin{equation}\label{eq:two}
+A_1\cos(\xi_1\cdot y+\beta_1)+A_2\cos(\xi_2\cdot y+\beta_2)
+\end{equation}
+with linearly independent $\xi_1,\xi_2$, and $A_j$ is proportional to $|\partial_\tau\bar f(\zeta_j)|^{-1/2}$. If $A_1\ne A_2$, then \eqref{eq:two} has no closed nodal line. For orthogonal directions this was observed by Kurlberg and Wigman \cite[first proof of Lemma~6.1]{KW}. The property is stable. So a disc whose radius is $\sr$ wavelengths meets only $O(\sr)$ nodal domains, while in general it can contain about $\sr^2$ of them. This gives Theorem~\ref{t:criterion}. If $\bar f$ is close to $\cos2\phi$, where $\phi$ is the longitude, then for most values $E$ and most points $x$ the circle $C_x$ meets $\{\bar f=E\}$ in four points with different slopes. This gives Theorems~\ref{t:ae} and~\ref{t:open}.
+
+The last part of the argument is as for potentials \cite{Iv}. There the averaging method alone localizes the eigenfunctions, because the perturbation is of lower order. For metrics the perturbation has the same order as the unperturbed operator, and KAM theory and the control of resonances are needed.
+
+\subsection{Known results}\label{ss:known}
+\emph{Invariant tori and quasimodes.} We use Moser's theorem on one invariant torus of a finitely differentiable Hamiltonian system, in the form of Salamon \cite{Sa}. For metrics close to the round one the unperturbed system is degenerate, since all its orbits are closed; degenerate systems were first treated by Arnold \cite{Ar}. We remove the degeneracy by averaging and by passing to a covering. The averaging method for perturbations of flows with closed orbits is classical, see Moser \cite{Mo}; for the spectrum of operators on the round sphere it was introduced by Weinstein \cite{We}. Quasimodes on invariant tori were constructed by Lazutkin (see \cite{La}), Colin de Verdi\`ere \cite{CdV} and Popov \cite{Po}. For Schr\"odinger operators on the two-sphere at high energies see Thomas and Wassell \cite{TW}. Because of time reversal the tori come in pairs $\pm T$, and so the spectrum is asymptotically multiple; this was found by Shnirelman \cite{Sh}.
+
+\emph{From quasimodes to eigenfunctions.} In general eigenfunctions need not be close to quasimodes. The idea to exclude resonances for almost every value of a parameter goes back to Hassell \cite{Ha}. Gomes and Hassell \cite{GH} used it for one-parameter families of nearly integrable systems on surfaces: for almost every parameter and almost every KAM torus some semiclassical measure of eigenfunctions has positive mass on the torus; see also Gomes \cite{Go}. The step from separated quasi-eigenvalues to single eigenfunctions by counting is due to Asch and Knauf \cite[Section~2 and Theorem~4.1]{AK}. They considered $-\frac{\hbar^2}2\Delta+V$ with a smooth periodic potential $V$ at high energies $E$, and they proved that, on average over the quasimomentum, a proportion $1-O(E^{-1/2})$ of the eigenfunctions is close to single KAM quasimodes. Theorem~\ref{t:tori} is an analogous statement for metrics close to the round one. It is an instance of the division of eigenfunctions into regular and irregular ones, which was predicted by Percival \cite{Pe} and Berry \cite{Be}. According to \cite{Be} irregular eigenfunctions should look like random waves, while regular ones, which live on tori, are locally superpositions of finitely many plane waves and do not look like random waves. In this sense a negative answer to the question could be expected for metrics whose geodesic flow is close to an integrable one.
+
+\emph{Nodal domains.} Kurlberg and Wigman used their observation on \eqref{eq:two} to show that the Nazarov--Sodin constant of a spectral measure with four atoms can vanish. For separable systems $D(\varphi)/\lambda$ has a non-trivial limit distribution (Blum, Gnutzmann and Smilansky \cite{BGS}), and Aiba and Suzuki \cite{AS} observed numerically that the number of nodal domains drops when an integrable system is perturbed. For certain eigenfunctions of the flat torus the asymptotics $N(\varphi)\sim a\lambda$, suitably normalized, was proved by Bourgain \cite{Bo} and by Buckley and Wigman \cite{BW}. Functions that satisfy the random wave model in a suitable sense were studied in \cite{In} and \cite{RS}. For ellipsoids close to the round sphere Eswarathasan and Kolokolnikov \cite[Conjecture~42]{EK} conjectured the exact numbers of nodal domains for each fixed degree. According to an unrefereed manuscript \cite{He}, whose proof we have not checked, this is true for three different axes. In the case of two equal axes the lists for oblate and prolate ellipsoids have to be exchanged; this is pointed out in \cite{He}, and it follows from the first-order formula \cite[(3)]{EK} for the eigenvalues. How the number of nodal domains of one eigenfunction changes under small perturbations of the metric was studied by Maji, Mukherjee and Saha \cite{MMS}. Single eigenfunctions with few nodal domains have been known for a long time (Stern, Lewy); see the references in \cite[Section~1.5]{Iv}. In dimension three and higher there are manifolds with a free circle action such that for generic invariant metrics every real eigenfunction that is not invariant has exactly two nodal domains (Cianci, Judge, Lin and Sutton \cite{CJLS}; for Kaluza--Klein metrics on circle bundles over surfaces Jung and Zelditch \cite{JZ}); the mechanism is different.
+
+As far as we know, Theorems~\ref{t:ae}, \ref{t:open}, \ref{t:four}, \ref{t:criterion}, Corollaries~\ref{c:question}, \ref{c:random} and, for metrics on surfaces, Theorem~\ref{t:tori} are new. The method of proof of Theorem~\ref{t:tori} is known, as explained above.
+
+\subsection{Organization}
+Section~\ref{s:tools} contains tools. In Section~\ref{s:averaging} we average over great circles and introduce action-angle variables. Section~\ref{s:tori} contains the invariant tori and a comparison of neighbouring tori, Section~\ref{s:quasi} the quasimodes. In Section~\ref{s:count} we separate the quasi-eigenvalues and count eigenvalues. Section~\ref{s:nodal} deals with nodal domains. The criterion is proved in Section~\ref{s:proof}, the other results in Section~\ref{s:examples}. Section~\ref{s:remarks} contains remarks.
+
+\section{Tools}\label{s:tools}
+
+\subsection{Conventions}\label{ss:conv}
+The letters $C$ and $c$ denote positive constants that may change from line to line. Let $\T=\R/2\pi\Z$. The norms $\|\cdot\|_{C^j}$, $j$ an integer, are the usual ones. On $\T^2\times\cD$, $\cD\subset\R^2$ open, with the variables $(x,J)$ we use the symplectic form $dJ\wedge dx$. The Hamiltonian vector field $X_H$ of a function $H$ is $\dot x=\partial_JH$, $\dot J=-\partial_xH$, and
+\[
+\{F,H\}=X_FH=\partial_JF\cdot\partial_xH-\partial_xF\cdot\partial_JH=-\{H,F\}.
+\]
+We use the same conventions on cotangent bundles, with covectors in place of $J$. If a probability measure $\mu$ with compact support is invariant under the flow of $X_H$, then
+\begin{equation}\label{eq:invariance}
+\int\{H,F\}\,d\mu=0\qquad(F\in C^1).
+\end{equation}
+
+For $\gamma\in(0,1)$ let $DC_\gamma$ be the set of all $\omega\in\R^2$ with $|q\cdot\omega|\ge\gamma|q|^{-2}$ for all $q\in\Z^2\setminus\{0\}$. If $\omega\in DC_\gamma$, then every orbit of the flow $\dot\vartheta=\omega$ on $\T^2$ is dense, and $d\vartheta/4\pi^2$ is the only invariant probability measure.
+
+\subsection{Invariant tori of differentiable Hamiltonian systems}\label{ss:kam}
+The following theorem of Moser is \cite[Theorem~2]{Sa} for two degrees of freedom and the exponent $\tau=2$ in the Diophantine condition. (There the tori have period $1$, the loss of derivatives is $\ell>2\tau+2+m$, and we take $m=k+1$ and $s=k+\frac12$ in the estimates (3.7).)
+
+\begin{quoted}\label{q:kam}
+Let $k\ge1$ be an integer, $\ell=k+8$, $\gamma\in(0,1)$, $M\ge1$ and $\rho>0$. There are $e_*\in(0,1)$ and $C>0$ with the following property. Let $\omega\in DC_\gamma$, let $\cD\subset\R^2$ be an open set that contains the disc of radius $\rho$ around $J_0$, and let $H\in C^\ell(\T^2\times\cD)$ satisfy
+\begin{equation}\label{eq:kam1}
+\|H\|_{C^\ell}\le M,\qquad\Bigl|\Bigl(\mean_x\partial_J^2H(x,J_0)\Bigr)^{-1}\Bigr|\le M
+\end{equation}
+and, for some $e\in(0,e_*]$,
+\begin{equation}\label{eq:kam2}
+\bigl|H(x,J_0)-\mean H(\cdot,J_0)\bigr|+\bigl|\partial_JH(x,J_0)-\omega\bigr|\le e^\ell\qquad(x\in\T^2).
+\end{equation}
+Then there are a diffeomorphism $u=\id+a$ of $\T^2$ and a map $v_0:\T^2\to\R^2$ with $\|a\|_{C^k}+\|v_0\|_{C^k}\le Ce$ such that for $v=J_0+v_0\circ u$
+\begin{equation}\label{eq:torus}
+Du\,\omega=\partial_JH(u,v),\qquad Dv\,\omega=-\partial_xH(u,v)\qquad\text{on }\T^2.
+\end{equation}
+\end{quoted}
+
+The equations \eqref{eq:torus} mean that $\{(x,J_0+v_0(x)):x\in\T^2\}$ is invariant under the flow of $X_H$ and that $\vartheta\mapsto(u(\vartheta),v(\vartheta))$ conjugates this flow to $\dot\vartheta=\omega$. The next theorem is \cite[Theorem~4]{Sa}, again for $\tau=2$.
+
+\begin{quoted}\label{q:reg}
+Let $H\in C^\infty(\T^2\times\cD)$, $\omega\in DC_\gamma$, and let $u=\id+a$ be a diffeomorphism of $\T^2$ of class $C^8$ and $v:\T^2\to\cD$ a map of class $C^8$ that satisfy \eqref{eq:torus}. If the matrix $\int(Du)^{-1}\partial_J^2H(u,v)(Du)^{-\top}d\vartheta$ is invertible, then $u$ and $v$ are of class $C^\infty$.
+\end{quoted}
+
+\begin{lemma}\label{l:div}
+Let $\omega\in DC_\gamma$, let $j\ge1$ be an integer, and let $F\in C^{j+5}(\T^2)$ have mean zero. There is exactly one $S\in C^j(\T^2)$ with mean zero and $\omega\cdot\partial S=F$. It satisfies $\|S\|_{C^j}\le C_j\gamma^{-1}\|F\|_{C^{j+5}}$.
+\end{lemma}
+
+\begin{proof}
+The equation means $i(q\cdot\omega)\hat S(q)=\hat F(q)$ for the Fourier coefficients, $q\ne0$. Since $|\hat F(q)|\le C|q|^{-j-5}\|F\|_{C^{j+5}}$, we get $|q|^j|\hat S(q)|\le C\gamma^{-1}|q|^{-3}\|F\|_{C^{j+5}}$, and $\sum_{q\ne0}|q|^{-3}<\infty$.
+\end{proof}
+
+We shall also use the interpolation inequality
+\begin{equation}\label{eq:interpol}
+\|F\|_{C^6}\le C_j\|F\|_{C^0}^{1-6/j}\|F\|_{C^j}^{6/j}\qquad(F\in C^j(\T^2),\ j\ge6).
+\end{equation}
+
+\subsection{Semiclassical operators}\label{ss:semi}
+Let $h\in(0,1]$. We use the semiclassical calculus as in \cite[Appendix~E]{DZ} and \cite{Zw}. For operators $O(h^j)$ refers to the norm in $L^2$. For $b\in C_c^\infty(T^*\sph)$ let $\Op(b)$ be a quantization of $b$ on $L^2(\sph,\sigma)$; it maps $L^2(\sph)$ to $C^\infty(\sph)$. These operators are bounded uniformly in $h$, and
+\begin{equation}\label{eq:calc}
+\Op(b)^*=\Op(\bar b)+O(h),\qquad\Op(b)\Op(b')=\Op(bb')+O(h),\qquad\overline{\Op(b)\bar w}=\Op(\bar b^-)w+O(h)\|w\|,
+\end{equation}
+where $b^-(x,\xi)=b(x,-\xi)$. If $m\in C^\infty(\sph)$ and $\partial_l$ is a partial derivative in local coordinates, then $m\,\Op(b)=\Op(mb)+O(h)$, and $\frac hi\partial_l\Op(b)=\Op(\xi_lb)+O(h)$ if $b$ is supported over the coordinate patch. The constants in these estimates depend only on the supports and on a finite number of derivatives of the symbols. In particular the estimates hold for symbols and functions $m$ of class $C^{j_0}$, where $j_0$ is an absolute number.
+
+On $\R^2$ we use the Weyl quantization
+\[
+\Opw(a)v(\theta)=\frac1{(2\pi h)^2}\iint e^{\frac ih(\theta-\theta')\cdot I}a\Bigl(\frac{\theta+\theta'}2,I\Bigr)v(\theta')\,d\theta'\,dI
+\]
+for functions $a$ that are bounded with all derivatives. The symbol may depend on $h$ and has an asymptotic expansion $a\sim\sum_jh^ja_j$. For compactly supported $a$ and $a'$
+\begin{equation}\label{eq:moyal}
+\frac ih\bigl[\Opw(a),\Opw(a')\bigr]=\Opw\bigl(\{a,a'\}+O(h^2)\bigr).
+\end{equation}
+Let $S$ be a real function and $A$ a complex function on $\R^2$ such that $\nabla S$ and $A$ are bounded with sufficiently many derivatives, and let $a(\theta,I)$ be bounded with all derivatives and compactly supported in $I$. Then for every $j$
+\begin{equation}\label{eq:wkb}
+\Opw(a)\bigl(e^{iS/h}A\bigr)=e^{iS/h}\sum_{l<j}h^lL_lA+O(h^j)\quad\text{uniformly on }\R^2 .
+\end{equation}
+Here $L_l$ is a differential operator of order at most $l$ whose coefficients are functions of finitely many derivatives of $a$ and $S$. If $a=a_0+O(h^2)$, then with $X(\theta)=\partial_Ia_0(\theta,\nabla S(\theta))$
+\begin{equation}\label{eq:L}
+L_0A=a_0(\theta,\nabla S)\,A,\qquad L_1A=\frac1i\Bigl(X\cdot\nabla A+\frac12(\dv X)A\Bigr).
+\end{equation}
+
+\subsection{Weyl's law}\label{ss:weyl}
+By H\"ormander's theorem \cite{Ho}, for every $g\in\cM$
+\begin{equation}\label{eq:weyl}
+\#\{j:\lambda_j(g)\le X\}=\frac{\Area(g)}{4\pi}X+O(X^{1/2}).
+\end{equation}
+
+\section{Averaging over great circles}\label{s:averaging}
+
+\subsection{The geodesic flow of the round sphere}\label{ss:round}
+By means of $g_0$ we identify $T^*\sph$ with $\{(x,\xi)\in\R^3\times\R^3:|x|=1,\ x\cdot\xi=0\}$. Let $\Xi=\xi\cdot dx$ be the canonical one-form, and for $\xi\ne0$ let
+\[
+\zeta(x,\xi)=\frac{x\times\xi}{|\xi|}\in\sph .
+\]
+Let $\Phi_u$ be the flow of $X_{|\xi|}$ on $T^*\sph\setminus0$. This is the geodesic flow of $g_0$ with unit speed. It has the period $2\pi$. Its orbits in $\{|\xi|=1\}$ are exactly the fibres of $\zeta$, and the orbit over $\zeta$ runs once through the great circle $C_\zeta$. The word ``homogeneous'' refers to the dilations $(x,\xi)\mapsto(x,s\xi)$, $s>0$, and we write $sT=\{(x,s\xi):(x,\xi)\in T\}$. A smooth $\Phi$-invariant function on $T^*\sph\setminus0$ that is homogeneous of degree $0$ has the form $\beta(\zeta(x,\xi))$ with $\beta\in C^\infty(\sph)$.
+
+For a metric $g$ let $p_g(x,\xi)=|\xi|_g$ be the norm of covectors. It is homogeneous of degree one, and the flow of $X_{p_g}$ on $\{p_g=1\}$ is the geodesic flow of $g$. The vector field $X_{p_g}$ is invariant under dilations. We have $p_{e^{2tf}g}=e^{-tf}p_g$, and $p_{g_0}=|\xi|$. We fix a real function $f\in C^\infty(\sph)$ and put $b=\bar f$, $g_\eps=e^{2\eps f}g_0$.
+
+\begin{lemma}\label{l:averaging}
+Let $K\ge2$ be an integer. There are diffeomorphisms $\Psi_\eps$ of $T^*\sph\setminus0$ and functions $b_\eps\in C^\infty(\sph)$, $R_\eps,Z_\eps\in C^\infty(T^*\sph\setminus0)$, all smooth also in $\eps\in[0,1]$, such that $\Psi_0=\id$, $\Psi_\eps$ commutes with the dilations, $\Psi_\eps^*\Xi=\Xi$, $b_0=b$, the functions $R_\eps$ and $Z_\eps$ are homogeneous of degree one, and
+\begin{equation}\label{eq:normal}
+p_{g_\eps}\circ\Psi_\eps=|\xi|\bigl(1-\eps b_\eps(\zeta)\bigr)+\eps^KR_\eps,\qquad\partial_\eps\Psi_\eps=X_{Z_\eps}\circ\Psi_\eps .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Suppose that for some $j\ge1$ and some $\Psi$ with the properties above
+\[
+p_{g_\eps}\circ\Psi=|\xi|+\sum_{1\le l<j}\eps^lB_l+\eps^jR_\eps
+\]
+with $\Phi$-invariant functions $B_l$. For $j=1$ this holds with $\Psi=\id$, and $R_0=-f|\xi|$, because $p_{g_\eps}=e^{-\eps f}|\xi|$. Let $B_j$ be the mean of $R_0$ over the orbits of $\Phi$, and let
+\[
+w=\frac1{2\pi}\int_0^{2\pi}u\,(R_0-B_j)\circ\Phi_u\,du .
+\]
+Then $\{|\xi|,w\}=X_{|\xi|}w=R_0-B_j$ by an integration by parts, and $w$ is homogeneous of degree one. Let $\Psi'$ be the time-one map of the flow of $\eps^jX_w$. We have $|\xi|\circ\Psi'=|\xi|-\eps^j(R_0-B_j)+O(\eps^{j+1})$, and hence $p_{g_\eps}\circ\Psi\circ\Psi'=|\xi|+\sum_{l\le j}\eps^lB_l+O(\eps^{j+1})$. So we can pass from $j$ to $j+1$. We stop at $j=K$. The functions $B_l$ have the form $-|\xi|\beta_l(\zeta)$, and $\beta_1=\bar f=b$. This gives the first formula in \eqref{eq:normal} with $b_\eps=\sum_{l<K}\eps^{l-1}\beta_l$. The flows of Hamiltonian vector fields of functions that are homogeneous of degree one are complete, commute with the dilations and preserve $\Xi$. So $\Psi_\eps$ has these properties too, and it is smooth in $\eps$. The vector field $V_\eps=(\partial_\eps\Psi_\eps)\circ\Psi_\eps^{-1}$ preserves $\Xi$, that is, $\iota_{V_\eps}d\Xi=-d(\Xi(V_\eps))$. This means that $V_\eps=X_{Z_\eps}$ with $Z_\eps=\Xi(V_\eps)$.
+\end{proof}
+
+The next lemma expresses the means of $f$ over invariant measures in the new variables.
+
+\begin{lemma}\label{l:means}
+Let $j\ge0$. There are $\eps_1,C>0$ such that for $0<\eps\le\eps_1$ and every $g\in\cM$ with $\|g-g_\eps\|_{C^{j+1}}\le\eps^K$ there is a function $\mathfrak q_g$ on $\{\frac12\le|\xi|\le2\}$ with
+\begin{equation}\label{eq:q}
+\Bigl\|\mathfrak q_g-|\xi|\,\partial_\eps(\eps b_\eps)(\zeta)\Bigr\|_{C^j}\le C\eps^{K-1}
+\end{equation}
+and
+\begin{equation}\label{eq:mean}
+\int f\,d\mu=\int\mathfrak q_g\,d\bigl((\Psi_\eps^{-1})_*\mu\bigr)
+\end{equation}
+for every probability measure $\mu$ on $\{p_g=1\}$ that is invariant under the geodesic flow of $g$.
+\end{lemma}
+
+\begin{proof}
+We differentiate the first formula in \eqref{eq:normal} with respect to $\eps$. Since $\partial_\eps p_{g_\eps}=-fp_{g_\eps}$, we obtain
+\[
+(fp_{g_\eps})\circ\Psi_\eps=|\xi|\,\partial_\eps(\eps b_\eps)(\zeta)-\partial_\eps(\eps^KR_\eps)+\{Z_\eps,p_{g_\eps}\}\circ\Psi_\eps .
+\]
+Hence $(fp_g)\circ\Psi_\eps=\mathfrak q_g+\{Z_\eps,p_g\}\circ\Psi_\eps$ with
+\[
+\mathfrak q_g=|\xi|\,\partial_\eps(\eps b_\eps)(\zeta)-\partial_\eps(\eps^KR_\eps)+\bigl(f(p_g-p_{g_\eps})-\{Z_\eps,p_g-p_{g_\eps}\}\bigr)\circ\Psi_\eps ,
+\]
+and \eqref{eq:q} holds. If $\mu$ is as in the lemma, then $p_g=1$ on its support and $\int\{Z_\eps,p_g\}\,d\mu=0$ by \eqref{eq:invariance}. The support of $(\Psi_\eps^{-1})_*\mu$ is contained in $\{\frac12\le|\xi|\le2\}$ if $\eps_1$ is small.
+\end{proof}
+
+\subsection{Action-angle variables}\label{ss:aa}
+In the rest of the paper, except for Section~\ref{s:examples}, we assume (H1) and (H2). We choose disjoint open intervals $\cE_i^+\supset\cE_i$ such that (H1) and (H2) hold for $E\in\cE_i^+$, and we choose the curves $\Gamma_E$ continuous in $E\in\cE_i^+$. Let
+\[
+\cA_i=\bigcup_{E\in\cE_i}\Gamma_E .
+\]
+The $2L$ compact sets $\pm\cA_i$ are disjoint, and by \eqref{eq:eta}
+\begin{equation}\label{eq:areas}
+2\sum_{i=1}^L\sigma(\cA_i)=4\pi(1-\eta),\qquad2\sum_{i\in\cG}\sigma(\cA_i)=4\pi\eta_\cG .
+\end{equation}
+
+\begin{lemma}\label{l:aa}
+There are $\eps_1>0$ and, for $i=1,\dots,L$, an open interval $\cR_i^+$, a compact interval $\cR_i\subset\cR_i^+$, functions $B_{\eps,i}\in C^\infty(\cR_i^+)$ and embeddings
+\[
+\Upsilon_{\eps,i}:\T^2\times\{I\in\R^2:I_1>0,\ I_2/I_1\in\cR_i^+\}\to T^*\sph\setminus0,
+\]
+smooth also in $\eps\in[0,\eps_1]$, such that $\Upsilon_{\eps,i}(\theta,sI)$ is the image of $\Upsilon_{\eps,i}(\theta,I)$ under the dilation by $s$, and
+\begin{equation}\label{eq:aa}
+\Upsilon_{\eps,i}^*\Xi=I\cdot d\theta,\qquad|\xi|\circ\Upsilon_{\eps,i}=I_1,\qquad b_\eps(\zeta\circ\Upsilon_{\eps,i})=B_{\eps,i}(I_2/I_1);
+\end{equation}
+moreover $\zeta\circ\Upsilon_{\eps,i}(\theta,I)$ depends only on $\theta_2$ and $I_2/I_1$. For $B_i=B_{0,i}$ we have $B_i(\cR_i)=\cE_i$, $B_i'\ne0$ and $B_i''\ne0$ on $\cR_i^+$, and
+\begin{equation}\label{eq:model}
+T^0_{i,r}:=\Upsilon_{0,i}\bigl(\T^2\times\{(1,r)\}\bigr)=\{(x,\xi):|\xi|=1,\ \zeta(x,\xi)\in\Gamma_{B_i(r)}\}\qquad(r\in\cR_i^+).
+\end{equation}
+Finally $2\pi|\cR_i|=\sigma(\cA_i)$, so that $\sum_{i=1}^L|\cR_i|=1-\eta$ and $\sum_{i\in\cG}|\cR_i|=\eta_\cG$.
+\end{lemma}
+
+\begin{proof}
+Let $\Xi_1$ be the restriction of $\Xi$ to $S^*\sph=\{|\xi|=1\}$. Then $\Xi_1(X_{|\xi|})=1$ and $\iota_{X_{|\xi|}}d\Xi_1=0$. So $d\Xi_1=\zeta^*\Omega$ with a two-form $\Omega$ on $\sph$. It is invariant under rotations, so $|\Omega|$ is a multiple of $\sigma$. The measure $|\Xi_1\wedge d\Xi_1|$ is the Liouville measure of $S^*\sph$ with total mass $8\pi^2$, and the integral of $\Xi_1$ over a fibre of $\zeta$ is $2\pi$. So $|\Omega|=\sigma$.
+
+We fix $i$. The union of the curves $\Gamma_E$, $E\in\cE_i^+$, is an open annulus. On a slightly smaller annulus and for small $\eps$ the level curves of $b_\eps$ are closed curves close to the $\Gamma_E$, and $\nabla b_\eps\ne0$. The action-angle variables of the function $b_\eps$ with respect to $\Omega$ are coordinates $(r,y)$, $y\in\T$, on this annulus, smooth in $\eps$, such that $\Omega=dr\wedge dy$ and $b_\eps=B_\eps(r)$. For $\eps=0$ the Hamiltonian flow of $b$ with respect to $\Omega$ is $|\dot y|=|B_0'(r)|$ on the curves $r=\mathrm{const}$. On the other hand its speed is $|\nabla b|$, since $|\Omega|=\sigma$. So its period on $\Gamma_E$, $E=B_0(r)$, is
+\begin{equation}\label{eq:period}
+\varpi(E)=\frac{2\pi}{|B_0'(r)|}.
+\end{equation}
+Hence $B_0'\ne0$, and by (H2) $B_0''\ne0$.
+
+The map $\zeta:S^*\sph\to\sph$ is a principal circle bundle with the action $\Phi$. Over the annulus it is trivial. Let $\theta_1$ be a fibre coordinate with $\theta_1\circ\Phi_u=\theta_1+u$. Then $\Xi_1-d\theta_1$ is the pullback of a one-form on the annulus whose differential is $dr\wedge dy$. This form is equal to $(r+c_0)\,dy+dG$ with a constant $c_0$ and a function $G$. We replace $\theta_1$ by $\theta_1+G$ and $r$ by $r+c_0$ and get $\Xi_1=d\theta_1+r\,dy$. Now let $\Upsilon(\theta,I)$ be the image of the point of $S^*\sph$ with the coordinates $\theta_1$, $y=\theta_2$, $r=I_2/I_1$ under the dilation by $I_1$. Then $\Upsilon^*\Xi=I_1(d\theta_1+\frac{I_2}{I_1}d\theta_2)$. After shrinking the annuli we may take for $\cR_i^+$ an open interval that does not depend on $\eps$. The other statements are clear.
+\end{proof}
+
+\begin{lemma}\label{l:sheets}
+Let \textup{(H3)} hold, let $i\in\cG$, $r\in\cR_i$, $E=B_i(r)$ and $x\in\cK$. Then $T^0_{i,r}$ contains exactly two covectors $\xi^{(1)},\xi^{(2)}$ at $x$. They are linearly independent, and near them the projection $T^0_{i,r}\to\sph$ is a local diffeomorphism. Let $\pm\zeta_1,\pm\zeta_2$ be the points in \textup{(H3)}, where $\zeta_j\in\Gamma_E$. The image of the measure $d\theta/4\pi^2$ on $T^0_{i,r}$ under the projection has on the sheet through $\xi^{(j)}$ at the point $x$ the density
+\[
+\frac{|B_i'(r)|}{4\pi^2|\partial_\tau b(\zeta_j)|}
+\]
+with respect to $\sigma$. In particular the two densities are different.
+\end{lemma}
+
+\begin{proof}
+The map $\xi\mapsto x\times\xi$ is an isometry of the unit circle in $T_x^*\sph$ onto $C_x$. So the covectors in $T^0_{i,r}$ at $x$ correspond to the points of $C_x\cap\Gamma_E$, that is, to $\zeta_1$ and $\zeta_2$. Since $\zeta_1\ne\pm\zeta_2$, they are linearly independent. Let $x(\theta)$ be the base point of $\Upsilon_{0,i}(\theta,(1,r))$ and $\zeta(\theta_2)\in\Gamma_E$ its image under $\zeta$. Then $\partial_{\theta_1}x$ is the unit tangent vector $\xi$ of $C_\zeta$ at $x$, and $x\cdot\zeta=0$ gives $\partial_{\theta_2}x\cdot\zeta=-x\cdot\zeta'(\theta_2)$. By the proof of Lemma~\ref{l:aa} the Hamiltonian flow of $b$, $\dot\zeta=\pm\zeta\times\nabla b(\zeta)$, is $\dot\theta_2=\pm B_i'(r)$. So $\zeta'(\theta_2)=\pm\zeta\times\nabla b(\zeta)/B_i'(r)$. As $x,\xi,\zeta$ are orthonormal, the Jacobian of $\theta\mapsto x(\theta)$ is
+\[
+|\partial_{\theta_2}x\cdot\zeta|=\frac{|x\cdot(\zeta\times\nabla b(\zeta))|}{|B_i'(r)|}=\frac{|\nabla b(\zeta)\cdot(x\times\zeta)|}{|B_i'(r)|}=\frac{|\partial_\tau b(\zeta)|}{|B_i'(r)|},
+\]
+because $x\times\zeta$ is a unit tangent vector of $C_x$ at $\zeta$. By (H3) it does not vanish.
+\end{proof}
+
+\section{Invariant tori}\label{s:tori}
+
+\subsection{Rescaling}\label{ss:rescaling}
+We fix an integer $k\ge25$, the number of derivatives of the tori that we shall control. It is an absolute number, chosen so large that the arguments of Sections~\ref{s:quasi} and~\ref{s:nodal} are possible. Let
+\[
+\ell=k+8,\qquad K=4\ell+2,\qquad\cW_\eps=\{g\in\cM:\|g-g_\eps\|_{C^{\ell+1}}<\eps^K\},
+\]
+and let $\Psi_\eps$ be as in Lemma~\ref{l:averaging} for this $K$. We also fix $\gamma\in(0,\frac1{10})$. In this section the constants $C,c$ depend on $f$, $\cE$, $k$ and $\gamma$, and $\eps$ is always assumed to be sufficiently small. The symbol $o(1)$ stands for quantities that tend to $0$ as $\eps\to0$. All estimates are uniform in $\eps$, in $g\in\cW_\eps$ and in the parameters $r,r'$ below. Let
+\[
+\Theta_{\eps,i}=\Psi_\eps\circ\Upsilon_{\eps,i},\qquad P_{g,i}=p_g\circ\Theta_{\eps,i}\qquad(g\in\cW_\eps).
+\]
+So $\Theta_{\eps,i}^*\Xi=I\cdot d\theta$, and $P_{g,i}$ is homogeneous of degree one in $I$. By \eqref{eq:normal} and \eqref{eq:aa}
+\begin{equation}\label{eq:P}
+P_{g,i}(\theta,I)=I_1\bigl(1-\eps B_{\eps,i}(I_2/I_1)\bigr)+O(\eps^K)\quad\text{in }C^{\ell+1},
+\end{equation}
+locally uniformly in $I$. The frequencies $\partial_IP_{g,i}$ are $(1+O(\eps),O(\eps))$. To obtain a system with frequencies and a twist of size one we pass to a covering. Let $m=m(\eps)$ be the smallest integer with $m\eps\ge1$, and let
+\begin{equation}\label{eq:cover}
+\theta=(mx_1,x_2),\qquad I=\Bigl(1+\frac{J_1}m,\ J_2\Bigr),\qquad H_{g,i}(x,J)=m\bigl(P_{g,i}(\theta,I)-1\bigr).
+\end{equation}
+Here $x\in\T^2$ and $J\in\cD_i=(-a_0,a_0)\times\cR_i^*$, where $\cR_i^*$ is an open interval with $\cR_i\subset\cR_i^*$ and $\overline{\cR_i^*}\subset\cR_i^+$, and $a_0=3+\max_i\sup_{\cR_i^*}|B_i|$. The map $(x,J)\mapsto(\theta,I)$ is an $m$-fold covering of its image, $dI\wedge d\theta=dJ\wedge dx$, and the flow of $X_{H_{g,i}}$ is mapped to the flow of $mX_{P_{g,i}}$. Let
+\[
+H^0_{\eps,i}(J)=J_1-m\eps\Bigl(1+\frac{J_1}m\Bigr)B_{\eps,i}\Bigl(\frac{J_2}{1+J_1/m}\Bigr),\qquad H^0_i(J)=J_1-B_i(J_2).
+\]
+Every derivative with respect to $x_1$ costs a factor $m\le2/\eps$. Therefore
+\begin{equation}\label{eq:Hclose}
+\|H_{g,i}-H^0_{\eps,i}\|_{C^\ell(\T^2\times\cD_i)}\le C\eps^{K-\ell-1}=C\eps^{3\ell+1},\qquad H^0_{\eps,i}\to H^0_i\ \text{in }C^j(\cD_i)\text{ for every }j .
+\end{equation}
+
+For $r$ in a neighbourhood of $\cR_i$ let $J^r$ be the point near $(B_i(r),r)$ with $J_2=r$ and $H^0_{\eps,i}(J^r)=0$, and let $\omega^r=\nabla H^0_{\eps,i}(J^r)$. As $\eps\to0$ we have $J^r\to(B_i(r),r)$ and $\omega^r\to(1,-B_i'(r))$ in $C^1(\cR_i)$. In particular the slopes $\beta_\eps(r)=\omega^r_2/\omega^r_1$ satisfy
+\begin{equation}\label{eq:slope}
+\beta_\eps\to-B_i'\ \text{ in }C^1(\cR_i),\qquad|\beta_\eps'|\ge c .
+\end{equation}
+Let $\cR_{i,\eps}=\{r\in\cR_i:\omega^r\in DC_\gamma\}$. This compact set does not depend on $g$. We claim that
+\begin{equation}\label{eq:dioph}
+|\cR_i\setminus\cR_{i,\eps}|\le C_1\gamma\qquad\text{with $C_1$ independent of $\gamma$.}
+\end{equation}
+In fact $|q\cdot\omega^r|\ge\frac12|q_1+q_2\beta_\eps(r)|$. For $q_2=0$ this is at least $\frac12$. For $q_2\ne0$ the set of all $r\in\cR_i$ with $|q_1+q_2\beta_\eps(r)|<2\gamma|q|^{-2}$ has measure at most $C\gamma|q|^{-2}|q_2|^{-1}$, and it is empty if $|q_1|>C|q_2|$. The sum over all $q$ is at most $\sum_{q_2\ne0}C\gamma|q_2|\cdot|q_2|^{-3}\le C\gamma$.
+
+\subsection{Existence of the tori}\label{ss:existence}
+
+\begin{proposition}\label{p:tori}
+Let $g\in\cW_\eps$, $1\le i\le L$ and $r\in\cR_{i,\eps}$. There is a torus $T=T_{i,r}(g)\subset\{p_g=1\}$ of class $C^\infty$ which is invariant under the geodesic flow of $g$ and has the following properties. Its preimage under the map $(x,J)\mapsto\Theta_{\eps,i}(\theta,I)$ given by \eqref{eq:cover} is $\widetilde T=\{(x,J^r+e_T(x)):x\in\T^2\}$. There are a $C^\infty$ diffeomorphism $u_T=\id+a_T$ of $\T^2$ and a number $\nu_T$ such that
+\begin{equation}\label{eq:tori}
+\|a_T\|_{C^k}+\|e_T\|_{C^k}+|\nu_T-1|\le C\eps^3
+\end{equation}
+and $u_T$ conjugates the flow of $X_{H_{g,i}}$ on $\widetilde T$, written in the variable $x$, to $\dot\vartheta=\widetilde\omega_T$ with $\widetilde\omega_T=\nu_T\omega^r$. The functions $a_T$ and $e_T$ have the period $2\pi/m$ in the first variable.
+\end{proposition}
+
+\begin{proof}
+We write $H=H_{g,i}$.
+
+\emph{Step 1: Moser's theorem.} Let $\mathsf L=H+\frac12H^2$. For $H^0_i+\frac12(H_i^0)^2$ in place of $\mathsf L$ the Hessian at a point of $\{H_i^0=0\}$ is $\begin{pmatrix}1&-B_i'\\-B_i'&(B_i')^2-B_i''\end{pmatrix}$, and its determinant is $-B_i''(J_2)\ne0$. By \eqref{eq:Hclose} the conditions \eqref{eq:kam1} hold for $\mathsf L$ and $J_0=J^r$ with constants $M$ and $\rho$ that do not depend on $\eps,g,r$. Since $H^0_{\eps,i}(J^r)=0$ and $\nabla H^0_{\eps,i}(J^r)=\omega^r$, the left side of \eqref{eq:kam2} for $\omega=\omega^r$ is at most $C\eps^{3\ell+1}$. So \eqref{eq:kam2} holds with $e=\eps^3$. Theorem~\ref{q:kam} gives a torus $\widetilde T'=\{(x,J^r+e'(x))\}$ that is invariant under the flow of $X_{\mathsf L}$, and a diffeomorphism $u=\id+a$ of $\T^2$ that conjugates the flow to $\dot\vartheta=\omega^r$; $\|a\|_{C^k}+\|e'\|_{C^k}\le C\eps^3$.
+
+\emph{Step 2: periods.} Let $\beta\,d\vartheta_1\wedge d\vartheta_2$ be the pullback of $dJ\wedge dx$ under $\vartheta\mapsto(u(\vartheta),J^r+e'(u(\vartheta)))$. The flow preserves $dJ\wedge dx$, so $\beta$ is invariant under the flow $\dot\vartheta=\omega^r$, and hence constant. As $dJ\wedge dx$ is exact, $\beta=0$. So $\widetilde T'$ is Lagrangian, the form $(J^r+e')\cdot dx$ is closed, and $J^r+e'=\bar J+\nabla S$ with a function $S$ on $\T^2$ and $\bar J\in\R^2$. The function $\mathsf L$ has the period $2\pi/m$ in $x_1$. So the translate of $\widetilde T'$ by $(2\pi/m,0)$ in the variable $x$ is also invariant under the flow of $X_{\mathsf L}$, and it is $\{(x,\bar J+\nabla S'(x))\}$ with $S'(x)=S(x_1-2\pi/m,x_2)$. The function $S-S'$ has a critical point. So the two tori have a common point, and since each of them is the closure of the orbit of this point, they are equal. Hence $e'$ has the period $2\pi/m$ in $x_1$. The diffeomorphism $\vartheta\mapsto u^{-1}(u(\vartheta)+(2\pi/m,0))$ of $\T^2$ commutes with the flow $\dot\vartheta=\omega^r$. Since the orbits are dense, it is a translation. So on $\R^2$ we have $u(\vartheta)+(2\pi/m,0)=u(\vartheta+v)$ with some $v\in\R^2$. After $m$ iterations we obtain $u(\vartheta+(2\pi,0))=u(\vartheta)+(2\pi,0)=u(\vartheta+mv)$, hence $v=(2\pi/m,0)$, and $a$ has the period $2\pi/m$ in the first variable.
+
+\emph{Step 3: the energy.} The function $\mathsf L$ is constant on $\widetilde T'$, and $H=O(\eps^3)$ there. So $H$ is equal to a constant $\beta_0=O(\eps^3)$ on $\widetilde T'$, and $X_{\mathsf L}=(1+\beta_0)X_H$ on $\widetilde T'$. Thus $\widetilde T'$ is the preimage of a torus $T'\subset\{p_g=1+\beta_0/m\}$. Let $T=(1+\beta_0/m)^{-1}T'\subset\{p_g=1\}$. Since $X_{p_g}$ is invariant under dilations, $T$ is invariant, and the motion of the angles $\theta$ on $T$ is the same as on $T'$. In the variables \eqref{eq:cover} the dilation is $J\mapsto\bigl(\frac{J_1-\beta_0}{1+\beta_0/m},\frac{J_2}{1+\beta_0/m}\bigr)$, which changes $e'$ by $O(\eps^3)$ in $C^k$. So \eqref{eq:tori} and the statement on the flow hold with $u_T=u$ and $\nu_T=(1+\beta_0)^{-1}$.
+
+\emph{Step 4: smoothness.} On $\widetilde T$ we have $H=0$ and $X_{\mathsf L}=X_H$. So $\widetilde T$ is an invariant torus for $\mathsf L\in C^\infty$, and the matrix in Theorem~\ref{q:reg} is close to the invertible Hessian in Step~1. Hence $u_T$ and $e_T$ are of class $C^\infty$.
+\end{proof}
+
+We collect some consequences. Let $T=T_{i,r}(g)$. We define
+\begin{equation}\label{eq:down}
+\mathsf u_T(\vartheta)=\vartheta+(ma_{T,1},a_{T,2})\Bigl(\frac{\vartheta_1}m,\vartheta_2\Bigr),\qquad Y_T(\theta)=\Bigl(1+\frac{J_1}m,J_2\Bigr)\ \text{ with }J=J^r+e_T\Bigl(\frac{\theta_1}m,\theta_2\Bigr).
+\end{equation}
+Then $\mathsf u_T$ is a diffeomorphism of $\T^2$, $T=\Theta_{\eps,i}\{(\theta,Y_T(\theta)):\theta\in\T^2\}$, and
+\begin{equation}\label{eq:flow}
+D\mathsf u_T\,\omega_T=\partial_IP_{g,i}(\mathsf u_T,Y_T\circ\mathsf u_T),\qquad\omega_T=\Bigl(\widetilde\omega_{T,1},\frac{\widetilde\omega_{T,2}}m\Bigr),\qquad|q\cdot\omega_T|\ge\frac\gamma{2m^3}|q|^{-2}\quad(q\in\Z^2\setminus\{0\}).
+\end{equation}
+The last estimate follows from $q\cdot\omega_T=\frac1m(mq_1,q_2)\cdot\widetilde\omega_T$. Let $\iota_T(\vartheta)=\Theta_{\eps,i}(\mathsf u_T(\vartheta),Y_T(\mathsf u_T(\vartheta)))$. This parametrization of $T$ conjugates the geodesic flow to $\dot\vartheta=\omega_T$, and $\mu_T=(\iota_T)_*(d\vartheta/4\pi^2)$ is the only invariant probability measure on $T$. By \eqref{eq:tori} we have $ma_T=O(\eps^2)$ and $m\,\partial a_T=O(\eps^2)$, and so
+\begin{equation}\label{eq:C1}
+\iota_T\to\Upsilon_{0,i}(\cdot,(1,r))\quad\text{in }C^1(\T^2)\text{ as }\eps\to0,\text{ uniformly in }g\in\cW_\eps\text{ and }r\in\cR_{i,\eps}.
+\end{equation}
+
+As in Step~2 of the proof, $T$ is Lagrangian. Let $\bar J(T)$ be the mean of $J^r+e_T$ and
+\[
+\alpha(T)=\mean Y_T=\Bigl(1+\frac{\bar J_1(T)}m,\ \bar J_2(T)\Bigr).
+\]
+Then $Y_T=\alpha(T)+\nabla S_T$ with a function $S_T$ on $\T^2$. Moreover
+\begin{equation}\label{eq:euler}
+\omega_T\cdot\alpha(T)=1 .
+\end{equation}
+To see this, note that $I\cdot\partial_IP_{g,i}=P_{g,i}=1$ on the torus. So by \eqref{eq:flow} the closed form $Y_T\cdot d\theta$, pulled back by $\mathsf u_T$, takes the value $1$ on the constant vector field $\omega_T$. This pulled back form is $\alpha(T)\cdot d\vartheta$ plus the differential of a function, and we take the mean over $\T^2$.
+
+\subsection{Comparison of two tori}\label{ss:compare}
+For an invariant torus $T$ we write $\la f\ra_T=\int f\,d\mu_T$.
+
+\begin{proposition}\label{p:compare}
+There are $C,c_1>0$ such that for all $g\in\cW_\eps$ and all $T=T_{i,r}(g)$, $T'=T_{i',r'}(g)$ with $r\in\cR_{i,\eps}$, $r'\in\cR_{i',\eps}$ the following holds.
+
+\noindent\textup{(i)} If $i=i'$, then $|\alpha(T)-\alpha(T')|+|\omega_T-\omega_{T'}|\le C|r-r'|$ and $|\omega_T\cdot\alpha(T')-1|\le C|r-r'|^2$.
+
+\noindent\textup{(ii)} If $i=i'$, then $c_1|r-r'|\le|\la f\ra_T-\la f\ra_{T'}|\le C|r-r'|$. If $i\ne i'$, then $|\la f\ra_T-\la f\ra_{T'}|\ge c_1$.
+
+\noindent\textup{(iii)} If $i=i'$, then $\bar J_2(T')-\bar J_2(T)=(r'-r)\bigl(1+o(1)+O(|r'-r|^{1/2})\bigr)$ and $|\bar J_1(T')-\bar J_1(T)|\le C|r'-r|$.
+\end{proposition}
+
+\begin{proof}
+Let first $i=i'$, $H=H_{g,i}$ and $\Delta=\bar J(T')-\bar J(T)$.
+
+\emph{Step 1: coordinates near $\widetilde T$.} Let $u=u_T$, $e=e_T$ and
+\[
+\mathsf X(\vartheta,y)=\Bigl(u(\vartheta),\ J^r+e(u(\vartheta))+Du(\vartheta)^{-\top}y\Bigr).
+\]
+Since $(J^r+e)\cdot dx$ is closed, $\mathsf X^*(J\cdot dx)$ is the sum of a closed form on $\T^2$ with the periods $2\pi\bar J(T)$ and of $y\cdot d\vartheta$. So $\mathsf X$ is symplectic. We have $H\circ\mathsf X(\vartheta,0)=0$ and $\partial_y(H\circ\mathsf X)(\vartheta,0)=Du^{-1}\partial_JH=\widetilde\omega$, where $\widetilde\omega=\widetilde\omega_T$. So
+\begin{equation}\label{eq:near}
+H\circ\mathsf X(\vartheta,y)=\widetilde\omega\cdot y+\tfrac12\la A(\vartheta,y)y,y\ra,\qquad\|A\|_{C^{k-1}}\le C,\qquad A(\vartheta,0)=\begin{pmatrix}0&0\\0&-B_i''(r)\end{pmatrix}+o(1)
+\end{equation}
+by \eqref{eq:Hclose} and \eqref{eq:tori}. The torus $\widetilde T'$ is the image under $\mathsf X$ of the graph of
+\[
+Y(\vartheta)=Du(\vartheta)^\top\bigl[J^{r'}-J^r+(e_{T'}-e_T)(u(\vartheta))\bigr].
+\]
+It is Lagrangian, so $Y$ is the sum of its mean and of a gradient $\nabla S$. The periods of $J\cdot dx$ on $\widetilde T'$ are $2\pi\bar J(T')$. So the mean of $Y$ is $\Delta$. By \eqref{eq:tori},
+\begin{equation}\label{eq:apriori}
+\|\nabla S\|_{C^0}\le C\eps^3,\qquad|\Delta|\le C|r-r'|+C\eps^3,\qquad\|Y\|_{C^{k-1}}\le C .
+\end{equation}
+
+\emph{Step 2: the distance of the tori.} Since $H=0$ on $\widetilde T'$,
+\begin{equation}\label{eq:HJ}
+\widetilde\omega\cdot\Delta+\widetilde\omega\cdot\partial S+F=0,\qquad F(\vartheta)=\tfrac12\la A(\vartheta,Y(\vartheta))Y(\vartheta),Y(\vartheta)\ra .
+\end{equation}
+We have $\|F\|_{C^0}\le C\|Y\|_{C^0}^2$ and $\|F\|_{C^{k-1}}\le C$. The mean of \eqref{eq:HJ} gives $|\widetilde\omega\cdot\Delta|\le C\|Y\|_{C^0}^2$. Let $z=\|\nabla S\|_{C^0}$. Since $\widetilde\omega\in DC_{\gamma/2}$ and $k-1\ge24$, Lemma~\ref{l:div} with $j=1$ and \eqref{eq:interpol} give
+\[
+z\le C\|F\|_{C^6}\le C\|F\|_{C^0}^{3/4}\le C(|\Delta|+z)^{3/2}.
+\]
+If $z>|\Delta|$, then $z\le C(2z)^{3/2}$, which is impossible for small $\eps$ because $z\le C\eps^3$. So $z\le|\Delta|$, and we obtain
+\begin{equation}\label{eq:distance}
+\|Y-\Delta\|_{C^0}\le C|\Delta|^{3/2},\qquad|\widetilde\omega\cdot\Delta|\le C|\Delta|^2 .
+\end{equation}
+
+\emph{Step 3: frequencies.} We assume that $|r-r'|\le d_0$ with a small $d_0$, which does not depend on $\eps$. On $\widetilde T'$ the flow of $X_H$ is in the coordinates $(\vartheta,y)$ given by $\dot\vartheta=V(\vartheta)$ with
+\begin{equation}\label{eq:V}
+V(\vartheta)=\partial_y(H\circ\mathsf X)(\vartheta,Y(\vartheta))=\widetilde\omega+(0,-B_i''(r)\Delta_2)+o(1)|\Delta|+O(|\Delta|^{3/2}).
+\end{equation}
+Let $\mu'$ be the image of the invariant probability measure of $\widetilde T'$ under $(\vartheta,y)\mapsto\vartheta$. The parametrizations of the tori are homotopic to the identity in the variable $x$. So along the orbits on $\widetilde T'$ we have $\vartheta(t)=\widetilde\omega_{T'}t+O(1)$, and hence $\widetilde\omega_{T'}=\int V\,d\mu'$. Thus $\widetilde\omega_{T'}-\widetilde\omega$ has the same expansion as $V-\widetilde\omega$ in \eqref{eq:V}. Since $\widetilde\omega=(1,-B_i'(r))+o(1)$, \eqref{eq:distance} gives $|\Delta_1|\le C|\Delta_2|+C|\Delta|^2$, and so $|\Delta|\le C|\Delta_2|$ if $d_0$ and $\eps$ are small. The slopes of $\widetilde\omega$ and $\widetilde\omega_{T'}$ are $\beta_\eps(r)$ and $\beta_\eps(r')$. Hence
+\[
+\beta_\eps(r')-\beta_\eps(r)=-B_i''(r)\Delta_2\bigl(1+o(1)+O(|\Delta_2|^{1/2})\bigr).
+\]
+By \eqref{eq:slope} the left side is $-B_i''(r)(r'-r)(1+o(1)+O(|r'-r|))$. Since $B_i''\ne0$, this proves (iii) for $|r-r'|\le d_0$, and with \eqref{eq:V} we get $|\widetilde\omega_{T'}-\widetilde\omega|\le C|r'-r|$. We have $\alpha(T')-\alpha(T)=(\Delta_1/m,\Delta_2)$, and by \eqref{eq:euler} and \eqref{eq:flow} $\omega_T\cdot\alpha(T')-1=\omega_T\cdot(\alpha(T')-\alpha(T))=\frac1m\widetilde\omega\cdot\Delta$. So (i) follows from \eqref{eq:distance}. For $|r-r'|\ge d_0$ the statements (i) and (iii) follow from \eqref{eq:apriori}, \eqref{eq:distance} and $\bar J_2(T)=r+O(\eps^3)$, since all quantities are bounded.
+
+\emph{Step 4: means of $f$.} Let $F_g(x,J)=\mathfrak q_g(\Upsilon_{\eps,i}(\theta,I))$ with the function $\mathfrak q_g$ of Lemma~\ref{l:means} for $j=k$ and with \eqref{eq:cover}. By \eqref{eq:mean}, $\la f\ra_T$ is the mean of $F_g$ with respect to the invariant probability measure of $\widetilde T$. We claim that
+\begin{equation}\label{eq:Fg}
+F_g(x,J)\to B_i(J_2)\quad\text{in }C^k(\T^2\times\cD_i)\text{ as }\eps\to0,\text{ uniformly in }g\in\cW_\eps .
+\end{equation}
+In fact, by \eqref{eq:q} the main part of $F_g$ is $I_1\,\partial_\eps(\eps b_\eps)(\zeta\circ\Upsilon_{\eps,i})$. By Lemma~\ref{l:aa} it does not depend on $\theta_1=mx_1$. Since $I_1=1+J_1/m$ and $b(\zeta\circ\Upsilon_{0,i})=B_i(I_2/I_1)$, it tends to $B_i(J_2)$ with all derivatives. The remainder in \eqref{eq:q} contributes $O(\eps^{K-1}m^k)=o(1)$.
+
+It follows that $\la f\ra_T=B_i(r)+o(1)$. Since $B_i(\cR_i)=\cE_i$ and the intervals $\cE_i$ are disjoint, this gives the second statement in (ii). It also gives the first one for $|r-r'|\ge d_0$, because $B_i$ is strictly monotone. Let $i=i'$ and $|r-r'|\le d_0$, and let $F_1(\vartheta)=F_g\circ\mathsf X(\vartheta,0)-\la f\ra_T$. This function has mean zero and is $o(1)$ in $C^{k-1}$. By Lemma~\ref{l:div} there is $S_1$ with $\widetilde\omega\cdot\partial S_1=F_1$ and $\|S_1\|_{C^1}=o(1)$. Since $\mu'$ is invariant under $\dot\vartheta=V(\vartheta)$,
+\[
+0=\int V\cdot\partial S_1\,d\mu'=\int F_1\,d\mu'+\int(V-\widetilde\omega)\cdot\partial S_1\,d\mu',
+\]
+so $\int F_1\,d\mu'=o(1)|\Delta|$ by \eqref{eq:V}. Hence, with \eqref{eq:Fg} and \eqref{eq:distance},
+\[
+\la f\ra_{T'}-\la f\ra_T=\int\bigl[F_g\circ\mathsf X(\vartheta,Y(\vartheta))-F_g\circ\mathsf X(\vartheta,0)\bigr]d\mu'+\int F_1\,d\mu'=B_i'(r)\Delta_2+o(1)|\Delta|+O(|\Delta|^{3/2}).
+\]
+With (iii) and $B_i'\ne0$ this proves (ii) for $|r-r'|\le d_0$, if $d_0$ is small.
+\end{proof}
+
+\begin{lemma}\label{l:measure}
+For $g\in\cW_\eps$ and $r\in\cR_{i,\eps}$ let $\rho_{g,i}(r)=\alpha_2(T)/\alpha_1(T)$, $T=T_{i,r}(g)$. Then $|\alpha_1(T)-1|\le C\eps$, and $\rho_{g,i}$ is injective. For every $\varsigma>0$ we have $|\rho_{g,i}(\cR_{i,\eps})|\ge|\cR_i|-\varsigma$ for all $g\in\cW_\eps$ and all $i$, if $\gamma$ is small enough, depending on $\varsigma$, and $\eps$ is small enough, depending on $\varsigma$ and $\gamma$.
+\end{lemma}
+
+\begin{proof}
+We have $\rho_{g,i}(r)=\bar J_2/(1+\bar J_1/m)=r+O(\eps)$, and by Proposition~\ref{p:compare}(iii) $\rho_{g,i}(r')-\rho_{g,i}(r)=(r'-r)(1+o(1)+O(|r'-r|^{1/2}))$. Let $\varsigma'>0$. There is $d>0$ such that for small $\eps$ the last factor is at least $1-\varsigma'$ if $|r'-r|\le d$. If $r'-r\ge d$ and $\eps$ is small, then $\rho_{g,i}(r')>\rho_{g,i}(r)$. So $\rho_{g,i}$ is strictly increasing. We divide $\cR_i$ into intervals of length at most $d$. On each piece the inverse of $\rho_{g,i}$ has the Lipschitz constant $(1-\varsigma')^{-1}$, and the images of the pieces are disjoint. So $|\cR_{i,\eps}|\le(1-\varsigma')^{-1}|\rho_{g,i}(\cR_{i,\eps})|$. Now use \eqref{eq:dioph} and choose first $\gamma$ and $\varsigma'$ and then $\eps$.
+\end{proof}
+
+\subsection{Position of the tori}\label{ss:position}
+
+\begin{lemma}\label{l:position}
+\textup{(a)} There is a real function $b_*\in C_c^\infty(T^*\sph)$, which depends only on $f$ and $\cE$, such that for small $\eps$ and all $g\in\cW_\eps$, $1\le i\le L$, $r\in\cR_{i,\eps}$, $1\le s\le2$ we have $b_*=1$ on $sT_{i,r}(g)$ and $b_*=0$ on $-sT_{i,r}(g)$. In particular $T_{i,r}(g)\cap(-T_{i,r}(g))=\emptyset$.
+
+\noindent\textup{(b)} Let \textup{(H3)} hold. There are $\rho_0,c_2>0$ such that for small $\eps$ and all $g\in\cW_\eps$, $i\in\cG$, $r\in\cR_{i,\eps}$ and $x_0\in\cK$ the following holds. Over the disc $\{x:\dist(x,x_0)<\rho_0\}$ the torus $T=T_{i,r}(g)$ is the union of the graphs of two closed one-forms $\xi^{(1)},\xi^{(2)}$. At every point of the disc their components in a $g$-orthonormal frame satisfy $|\det(\xi^{(1)},\xi^{(2)})|\ge c_2$. The image of $\mu_T$, restricted to the $j$-th sheet, has a density $d_j$ with respect to the area measure of $g$, and $c_2\le d_j\le c_2^{-1}$, $|d_1-d_2|\ge c_2$.
+\end{lemma}
+
+\begin{proof}
+(a) By \eqref{eq:C1} and \eqref{eq:model} the tori $T_{i,r}(g)$ are contained in a small neighbourhood of $\bigcup_i\{|\xi|=1,\zeta\in\cA_i\}$. Moreover $\zeta(x,-\xi)=-\zeta(x,\xi)$, and the compact sets $\bigcup\cA_i$ and $-\bigcup\cA_i$ are disjoint. So we can take $b_*=\chi(|\xi|)\beta(\zeta)$ with cut-off functions $\chi\in C_c^\infty((0,\infty))$ and $\beta\in C^\infty(\sph)$.
+
+(b) For the model tori $T^0_{i,r}$ and the metric $g_0$ at the points $x_0\in\cK$ this is Lemma~\ref{l:sheets}. Since $\cK\times\cR_i$ is compact, the assertion holds for the model tori over small discs around the points of $\cK$, with uniform constants. By \eqref{eq:C1} the tori $T_{i,r}(g)$ and their parametrizations are $C^1$-close to the model tori, and $g$ is close to $g_0$. So the assertion follows from the inverse function theorem. The one-forms are closed because $T$ is Lagrangian.
+\end{proof}
+
+\section{Quasimodes}\label{s:quasi}
+
+From now on $\eps$ is a fixed number, so small that the results of Section~\ref{s:tori} hold, and $g\in\cW_\eps$ is a fixed metric. Since $\cW_\eps$ is open, there is $t_g\in(0,1)$ such that
+\[
+g_t:=e^{2tf}g\in\cW_\eps\qquad\text{for }|t|\le t_g .
+\]
+\emph{In Sections~\ref{s:quasi}--\ref{s:nodal} the constants may depend on $\eps$, $g$ and $t_g$ in an arbitrary way. They do not depend on $t$, $r$, $s$, $z$ and $h$.} Let $\varrho_t$ be the density of the area measure $dA_{g_t}$ with respect to $\sigma$.
+
+\subsection{Quantization of the maps \texorpdfstring{$\Theta_{\eps,i}$}{Theta}}\label{ss:fio}
+For $\kappa\in\R^2$ let $L^2_\kappa$ be the space of all $v\in L^2_{\mathrm{loc}}(\R^2)$ with $v(\theta+2\pi n)=e^{2\pi in\cdot\kappa}v(\theta)$ for $n\in\Z^2$, with the norm of $L^2([0,2\pi]^2)$. If $a(\theta,I)$ is $2\pi\Z^2$-periodic in $\theta$ and compactly supported in $I$, then $\Opw(a)$ acts on $L^2_\kappa$ and is bounded uniformly in $h$ and $\kappa$. We say that an identity between operators holds \emph{microlocally on $W$} if it holds up to $O(h^\infty)$ after multiplication from the right by $\Opw(c)$ for every $c\in C_c^\infty(W)$.
+
+\begin{proposition}\label{p:fio}
+Let $\cO\subset\R^2$ be a bounded convex open set, let $\cO'\subset\cO$ be compact and convex, and let $\Theta:\T^2\times\cO\to T^*\sph$ be a smooth symplectic embedding. For all small $h>0$ there are $\kappa=\kappa(h)\in[0,1)^2$ and an operator $U_h:L^2_\kappa\to C^\infty(\sph)$, bounded as an operator from $L^2_\kappa$ to $L^2(\sph,\sigma)$ uniformly in $h$, such that the following holds for every $c\in C_c^\infty(\T^2\times\cO)$ with support in $\T^2\times\cO'$.
+
+\noindent\textup{(a)} $U_h^*U_h\Opw(c)=\Opw(c)+O(h^\infty)$.
+
+\noindent\textup{(b)} Let $A=\Op(b)$ with $b\in C_c^\infty(T^*\sph)$, or let $A=\sum_{|\beta|\le2}a_\beta(x)(hD_x)^\beta$ be a differential operator with smooth coefficients and principal symbol $b$. Then there is $\tilde a\sim\sum_jh^j\tilde a_j$ in $C_c^\infty(\T^2\times\cO)$ with $\tilde a_0=b\circ\Theta$ near $\T^2\times\cO'$ and $AU_h\Opw(c)=U_h\Opw(\tilde a)\Opw(c)+O(h^\infty)$.
+
+\noindent\textup{(c)} If $A$ is the multiplication by a real function, or if $A=h^2A_0$ with a real differential operator $A_0$ of second order that is symmetric in $L^2(\sph,\sigma)$, then $\tilde a_1=0$ near $\T^2\times\cO'$.
+
+\noindent If $A$ depends smoothly on parameters in a compact set, then all statements are uniform.
+\end{proposition}
+
+For real-analytic $\Theta$ this is contained in \cite[Theorem~2.4]{HS}, where the numbers $\kappa(h)$ are also expressed by action integrals and Maslov indices. We do not need their values. The proof in the smooth case is the same; we give it for completeness.
+
+\begin{proof}
+\emph{Step 1: local operators.} We regard $\Theta$ as a map on $\R^2\times\cO$ that is periodic in $\theta$. Let $W\subset\R^2\times\cO$ be a small ball. Over the projection of $\Theta(W)$ we use coordinates of $\sph$ in which $\sigma$ is the Lebesgue measure. The Weyl symbol of an operator on $\sph$ in such coordinates does not depend on their choice up to $O(h^2)$. We claim that there is an operator $F_W:L^2(\R^2)\to L^2(\sph,\sigma)$, bounded uniformly in $h$, such that $F_WF_W^*=I$ microlocally on $\Theta(W)$ and such that microlocally on $W$ we have $F_W^*F_W=I$ and, for $A$ as in (b), $F_W^*AF_W=\Opw(\tilde a)$ with $\tilde a_0=b\circ\Theta$, and with $\tilde a_1=0$ if the Weyl symbol of $A$ in these coordinates has no term of order $h$. This is well known; see \cite[Propositions~2.1 and~2.2]{HS}. In fact, in the coordinates $\Theta|_W$ can be joined to its affine part, and then to the identity, by a smooth path of symplectic maps $\Theta^{(\nu)}$, $0\le\nu\le1$, because the group of linear symplectic maps is connected. This path is generated by real Hamiltonians $a_\nu\in C_c^\infty(\R^4)$. Let $F(\nu)$ be the solution of $\frac hi\partial_\nu F(\nu)+\Opw(a_\nu)F(\nu)=0$, $F(0)=I$. It is unitary, and $\frac d{d\nu}\bigl(F(\nu)^{-1}\Opw(b)F(\nu)\bigr)=F(\nu)^{-1}\frac ih[\Opw(a_\nu),\Opw(b)]F(\nu)$. By \eqref{eq:moyal} the conjugated operator has the Weyl symbol $b\circ\Theta^{(\nu)}+O(h^2)$, with a complete expansion. For operators as in (c) the Weyl symbol in the coordinates has no term of order $h$: in the second case $A=h^2\bigl(-\sum\partial_ja_{jl}\partial_l+a_0\bigr)$ with real functions $a_{jl}=a_{lj}$ and $a_0$, and its Weyl symbol is $\sum a_{jl}\xi_j\xi_l+O(h^2)$.
+
+\emph{Step 2: transition constants.} Let $W,W'$ be two such balls with $W\cap W'\ne\emptyset$. Then $B=F_{W'}^*F_W$ is unitary microlocally on the convex set $W\cap W'$. By Step~1 conjugation with $B$ changes Weyl symbols only by $O(h^2)$. So $[\Opw(a),B]=O(h^2)$ for all $a\in C_c^\infty(W\cap W')$, and iterated commutators of $B$ with $j$ operators of this kind are $O(h^{j+1})$. By Beals's theorem \cite[Theorem~8.3]{Zw}, $B$ is, microlocally on $W\cap W'$, a pseudodifferential operator with a symbol that is bounded with all derivatives. Hence $\{a,\beta\}=O(h)$ for the principal symbol $\beta$ of $B$, that is, $\beta$ is constant up to $O(h)$. Therefore $F_{W'}^*F_W=c_{W'W}(I+hB_{W'W})$ microlocally on $W\cap W'$, with a number $c_{W'W}=c_{W'W}(h)$ of modulus one and a pseudodifferential operator $B_{W'W}$ whose symbol is bounded with all derivatives. If $W\cap W'\cap W''\ne\emptyset$, then $c_{W''W'}c_{W'W}=c_{W''W}+O(h)$.
+
+\emph{Step 3: gluing.} We choose finitely many small balls $W_1,\dots,W_l$ with centres in $\R^2\times\cO'$ such that their translates by $2\pi n$, $n\in\Z^2$, in the variable $\theta$ cover $\R^2\times\cO'$. For such a ball $W$ and $n\in\Z^2$ let $F_{W+2\pi n}=F_WT_n$, $T_nv(\theta)=v(\theta+2\pi n)$. Since $\Theta$ is periodic, these operators have the properties of Step~1, and the constants $c_{W'W}$ are invariant under translations. The union of all these balls is contractible: the projection onto the convex set $\R^2\times\cO'$ maps every ball to itself. So every closed chain of balls, in which neighbours intersect, is contracted by finitely many applications of the last relation in Step~2. Hence there are numbers $e_W=e_W(h)$ of modulus one with $e_{W'}=c_{W'W}e_W+O(h)$ whenever $W\cap W'\ne\emptyset$, uniformly for the balls that meet a bounded part of $\R^2\times\cO'$. They are unique up to a common factor and up to $O(h)$. Let $\mathbf e_1,\mathbf e_2$ be the standard basis of $\R^2$. By the uniqueness there are $\kappa_1,\kappa_2\in[0,1)$, which depend on $h$ but not on $W$, with $e_{W+2\pi\mathbf e_j}=e^{-2\pi i\kappa_j}e_W+O(h)$. Let $\kappa=(\kappa_1,\kappa_2)$ and $\widehat F_W=e_WF_W$. Then $\widehat F_{W'}^*\widehat F_W=I+O(h)$ microlocally on $W\cap W'$. Let $c_0\in C_c^\infty(W)$ and let $c_0^{(j)}$ be its translate by $2\pi\mathbf e_j$. For $v\in L^2_\kappa$ we have $T_{\mathbf e_j}v=e^{2\pi i\kappa_j}v$, and so
+\[
+\widehat F_{W+2\pi\mathbf e_j}\Opw(c_0^{(j)})v=e_{W+2\pi\mathbf e_j}F_W\Opw(c_0)T_{\mathbf e_j}v=\widehat F_W\Opw(c_0)v+O(h).
+\]
+In both cases the error is $\widehat F_W$ times $h$ times a pseudodifferential operator. So on $L^2_\kappa$ the local operators fit together up to $O(h)$.
+
+Let $\chi_j\in C_c^\infty(W_j)$ be such that the sum of all translates of $\chi_1,\dots,\chi_l$ by $2\pi n$ is $1$ near $\R^2\times\cO'$, and let $U^0v=\sum_j\widehat F_{W_j}\Opw(\chi_j)v$ for $v\in L^2_\kappa$. Let $c_0\in C_c^\infty(W_j)$ have small support near $\R^2\times\cO'$, and let $c$ be the sum of all its translates by $2\pi n$. By what was said, $U^0\Opw(c)v=\widehat F_{W_j}(I+hB_j)\Opw(c_0)v+O(h^\infty)$ for $v\in L^2_\kappa$, with a pseudodifferential operator $B_j$. We express this by saying that $U^0=\widehat F_{W_j}(I+hB_j)$ near the support of $c_0$. Since $\Theta$ is injective, it follows that $(U^0)^*U^0=I+hB$ on $L^2_\kappa$, microlocally on $\T^2\times\cO'$, with a pseudodifferential operator $B$. Let $b_1\in C_c^\infty(T^*\sph)$ be equal to $1$ near $\Theta(\T^2\times\cO')$; we may choose the quantization such that $\Op(b_1)=I$ microlocally near this set. Let $U_h=\Op(b_1)U^0(I+hB)^{-1/2}$. Then (a) holds, and $U_hU_h^*=I$ microlocally on $\Theta(\T^2\times\cO')$. Near every point $U_h=\widehat F_{W_j}(I+hB_j')$ with a microlocally unitary operator $I+hB_j'$. Conjugation of $\Opw(a)$ with $I+hB_j'$ adds $h(I+hB_j')^{-1}[\Opw(a),B_j']=O(h^2)$. So (b) and (c) follow from Step~1.
+\end{proof}
+
+We apply the proposition to $\Theta_{\eps,i}$ and
+\[
+\cO_i=\bigl\{I:\tfrac12<I_1<4,\ I_2/I_1\in\cR_i^+\bigr\},\qquad\cO_i'=\bigl\{I:\tfrac34\le I_1\le3,\ I_2/I_1\in\overline{\cR_i^*}\bigr\},
+\]
+and we denote the operators and the vectors by $U_{i,h}$ and $\kappa_i(h)$. They do not depend on $t$. For small $\eps$ the tori $sT_{i,r}(g_t)$, $1\le s\le2$, are contained in $\Theta_{\eps,i}(\T^2\times\cO_i')$.
+
+\subsection{Construction of the quasimodes}\label{ss:quasi}
+
+\begin{proposition}\label{p:quasi}
+There are $h_0,C>0$ such that the following holds for $0<h<h_0$, $|t_0|\le t_g$, $1\le i\le L$, $r\in\cR_{i,\eps}$ and $1\le s\le2$. Let $T=T_{i,r}(g_{t_0})$, $\alpha=\alpha(T)$, $\omega=\omega_T$, and let $z\in\Z^2+\kappa_i(h)$ be such that $q=z-s\alpha/h$ satisfies $|q|\le2$. For $|\nu|\le1$ let $t=t_0+h\nu$. There are a function $\Lambda=\Lambda(\nu)>0$ of class $C^1$ and functions $\psi=\psi(\nu)\in C^\infty(\sph)$ with $\|\psi\|_{L^2(dA_{g_t})}=1$ such that
+\begin{gather}
+\bigl\|(-\Delta_{g_t}-\Lambda)\psi\bigr\|_{L^2(dA_{g_t})}\le Ch^7,\label{eq:Q1}\\
+\Bigl|\sqrt\Lambda-\frac sh-\omega\cdot q+s\nu\la f\ra_T\Bigr|\le Ch,\qquad\Bigl|\frac d{d\nu}\log\sqrt\Lambda+h\la f\ra_T\Bigr|\le Ch^2 .\label{eq:Q2}
+\end{gather}
+Let $w=\varrho_{t_0}^{1/2}\psi$ and $b\in C_c^\infty(T^*\sph)$, and let $\mu_{sT}$ be the image of $\mu_T$ under the dilation by $s$. Then
+\begin{equation}\label{eq:Q3}
+\Bigl|\la\Op(b)w,w\ra_{L^2(\sigma)}-\int b\,d\mu_{sT}\Bigr|\le C_bh,
+\end{equation}
+and $\|\Op(b)w\|\le C_bh$ if $b=0$ on $sT$, while $\|\Op(b)w-w\|\le C_bh$ if $b=1$ on $sT$. The constants $C_b$ depend only on the support and on finitely many derivatives of $b$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: reduction.} Let $U=U_{i,h}$, $\Theta=\Theta_{\eps,i}$, $P=P_{g_{t_0},i}$, and
+\[
+\widehat P=\varrho_{t_0}^{1/2}(-h^2\Delta_{g_{t_0}})\varrho_{t_0}^{-1/2} .
+\]
+In dimension two $\Delta_{g_t}=e^{-2h\nu f}\Delta_{g_{t_0}}$. So for $\mu\in\R$ and $w=\varrho_{t_0}^{1/2}\psi$
+\begin{equation}\label{eq:pencil}
+(-h^2\Delta_{g_t}-\mu)\psi=e^{-2h\nu f}\varrho_{t_0}^{-1/2}\bigl(\widehat P-\mu e^{2h\nu f}\bigr)w .
+\end{equation}
+We look for $w=Uv$ and $\mu=h^2\Lambda$. The operator $\widehat P$ is $h^2$ times a real differential operator of second order that is symmetric in $L^2(\sph,\sigma)$, and its principal symbol is $p_{g_{t_0}}^2$. By Proposition~\ref{p:fio}, if $v$ is microlocalized in $\T^2\times\cO_i'$, then
+\begin{equation}\label{eq:torusside}
+\bigl(\widehat P-\mu e^{2h\nu f}\bigr)Uv=U\bigl(\Opw(\mathsf p)-\mu\Opw(\mathsf m)\bigr)v+O(h^\infty)\|v\|,\quad\mathsf p=P^2+O(h^2),\quad\mathsf m=1+2h\nu\,f\circ\Theta+O(h^2).
+\end{equation}
+Here $f\circ\Theta(\theta,I)$ is the value of $f$ at the base point of $\Theta(\theta,I)$; it is homogeneous of degree $0$ in $I$.
+
+\emph{Step 2: the function $v$.} Let $\mathsf u=\mathsf u_T$ and $Y=Y_T=\alpha+\nabla S$, $S=S_T$, be as in \eqref{eq:down}. For a function $\mathsf c$ on $\T^2$ let
+\[
+v(\theta)=\frac1{2\pi}\,|\det D(\mathsf u^{-1})(\theta)|^{1/2}\exp\Bigl(\frac{is}h\bigl(\alpha\cdot\theta+S(\theta)\bigr)+iq\cdot\mathsf u^{-1}(\theta)\Bigr)\,\mathsf c(\mathsf u^{-1}(\theta)).
+\]
+Since $\mathsf u^{-1}-\id$ and $S$ are periodic and $\frac{s\alpha}h+q=z$, we have $v\in L^2_\kappa$ with $\kappa=\kappa_i(h)$. The norm of $v$ in $L^2_\kappa$ is the norm of $\mathsf c$ in $L^2(\T^2,d\vartheta/4\pi^2)$. We apply \eqref{eq:wkb} with the phase $s(\alpha\cdot\theta+S)$, whose gradient is $sY$. Since $P$ is homogeneous and $P(\theta,Y(\theta))=1$, we have $P^2(\theta,sY)=s^2$, and by \eqref{eq:flow} the vector field $X(\theta)=\partial_I(P^2)(\theta,sY(\theta))=2s\,\partial_IP(\theta,Y(\theta))$ satisfies $D(\mathsf u^{-1})X=2s\omega$. The function $\rho=|\det D(\mathsf u^{-1})|$ is the density of the image of $d\vartheta$ under $\mathsf u$. This measure is invariant under the flow of $X$, so $\dv(\rho X)=0$, and hence for every function $\mathsf a$ on $\T^2$
+\[
+\bigl(X\cdot\nabla+\tfrac12\dv X\bigr)\bigl(\rho^{1/2}\,\mathsf a\circ\mathsf u^{-1}\bigr)=\rho^{1/2}\,(2s\,\omega\cdot\partial\mathsf a)\circ\mathsf u^{-1}.
+\]
+Let $\hat f(\vartheta)$ be the value of $f$ at the base point of $\iota_T(\vartheta)$. So $\int\hat f\,d\vartheta/4\pi^2=\la f\ra_T$. We insert $\mu=s^2+\sum_{j\ge1}h^j\mu_j$ and $\mathsf c=\sum_{j\ge0}h^j\mathsf c_j$ into the equation $(\Opw(\mathsf p)-\mu\Opw(\mathsf m))v=0$. The terms of order $h^0$ cancel. By \eqref{eq:L} with $\mathsf a=e^{iq\cdot\vartheta}\mathsf c_0$ the terms of order $h$ vanish if
+\begin{equation}\label{eq:transport}
+\frac{2s}i\,\omega\cdot\partial\mathsf c_0+\bigl(2s\,\omega\cdot q-\mu_1-2s^2\nu\hat f\bigr)\mathsf c_0=0 .
+\end{equation}
+Let $\beta$ be the solution of $\omega\cdot\partial\beta=\hat f-\la f\ra_T$ with mean zero (Lemma~\ref{l:div}). Then \eqref{eq:transport} holds for
+\[
+\mu_1=2s\,\omega\cdot q-2s^2\nu\la f\ra_T,\qquad\mathsf c_0=e^{is\nu\beta}.
+\]
+With $\mathsf c_j=\mathsf c_0\mathsf c_j'$ the terms of order $h^{j+1}$, $j\ge1$, give an equation $\frac{2s}i\,\omega\cdot\partial\mathsf c_j'=\mu_{j+1}-F_j$, where $F_j$ is determined by the previous steps. Let $\mu_{j+1}$ be the mean of $F_j$, and let $\mathsf c_j'$ be the solution with mean zero. We stop at $j=7$ and take the sums $\mu=\sum_{j\le8}h^j\mu_j$ (with $\mu_0=s^2$) and $\mathsf c=\sum_{j\le7}h^j\mathsf c_j$. Then $\|(\Opw(\mathsf p)-\mu\Opw(\mathsf m))v\|=O(h^9)$. In this construction only finitely many derivatives of $\mathsf u$, $Y$ and $P$ are used. So for a suitable choice of the absolute number $k$ in Section~\ref{ss:rescaling} all functions are bounded in $C^{j_0}$, with an absolute $j_0$ that is as large as we need, uniformly in $t_0,r,s,z,\nu$ and $h$. They depend smoothly on $\nu$. The function $v$ is microlocalized near the set $\{(\theta,sY(\theta))\}\subset\T^2\times\cO_i'$ up to an error $O(h^9)$. So \eqref{eq:torusside} gives
+\begin{equation}\label{eq:pencilerror}
+\bigl(\widehat P-\mu e^{2h\nu f}\bigr)Uv=O(h^9)\quad\text{in }L^2(\sph,\sigma).
+\end{equation}
+Since $\widehat P$ is symmetric and $e^{2h\nu f}$ is a positive function, \eqref{eq:pencilerror} implies $\im\mu=O(h^9)$. So we may replace $\mu$ by its real part. Let $\psi$ be $\varrho_{t_0}^{-1/2}Uv$, divided by its norm in $L^2(dA_{g_t})$. The norm is $1+O(h)$, because $|\mathsf c_0|=1$ and $dA_{g_t}=e^{2h\nu f}\varrho_{t_0}\sigma$. Then \eqref{eq:Q1} for $\Lambda=h^{-2}\mu$ follows from \eqref{eq:pencil} and \eqref{eq:pencilerror}. Moreover
+\[
+\sqrt\mu=s+h\bigl(\omega\cdot q-s\nu\la f\ra_T\bigr)+h^2e(\nu)\qquad\text{with }|e(\nu)|+|e'(\nu)|\le C ,
+\]
+and this gives \eqref{eq:Q2}.
+
+\emph{Step 3: localization.} Let $b\in C_c^\infty(T^*\sph)$. By Proposition~\ref{p:fio}(b) and \eqref{eq:wkb}
+\begin{equation}\label{eq:act}
+\Op(b)Uv=U(b_Tv)+O(h),\qquad b_T(\theta)=b\bigl(\Theta(\theta,sY(\theta))\bigr).
+\end{equation}
+If $b=0$ or $b=1$ on $sT$, then $b_T=0$ or $b_T=1$. Since $\la Uv,Uv'\ra=\la v,v'\ra+O(h)$ for the functions in question, and since the image of the measure $|v|^2d\theta$ under $\theta\mapsto\Theta(\theta,sY(\theta))$ is $\mu_{sT}$ up to an error $O(h)$ in the total variation, \eqref{eq:Q3} follows.
+\end{proof}
+
+\begin{lemma}\label{l:conj}
+In the situation of Proposition~\ref{p:quasi} we have
+\[
+\Bigl|\int\psi^2\,dA_{g_t}\Bigr|\le Ch\qquad\text{and}\qquad|\la\Op(b)w,\overline w\ra_{L^2(\sigma)}|\le C_bh\quad\text{for }b\in C_c^\infty(T^*\sph).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $b_*$ be the function of Lemma~\ref{l:position}(a), and let $b_*^-(x,\xi)=b_*(x,-\xi)$. Then $b_*=1$ and $b_*^-=0$ on $sT$. By \eqref{eq:calc} and Proposition~\ref{p:quasi}, $\Op(b_*)^*\overline w=\overline{\Op(b_*^-)w}+O(h)=O(h)$ and $w=\Op(b_*)w+O(h)$. Since $b-b_*b=0$ on $sT$, we also have $\Op(b)w=\Op(b_*)\Op(b)w+O(h)$. So
+\[
+\la\Op(b)w,\overline w\ra=\la\Op(b)w,\Op(b_*)^*\overline w\ra+O(h)=O(h),
+\]
+and in the same way $\la w,\overline w\ra=O(h)$. Finally $\int\psi^2dA_{g_t}=\int w^2e^{2h\nu f}d\sigma=\la w,\overline w\ra+O(h)$.
+\end{proof}
+
+\section{Separation of the quasi-eigenvalues, and counting}\label{s:count}
+
+\subsection{Families of quasimodes}\label{ss:families}
+Let $\varsigma\in(0,1)$. By \eqref{eq:areas}, Lemma~\ref{l:aa} and Lemma~\ref{l:measure} we can choose $\gamma$ and then $\eps_0$, depending on $f$, $\cE$, $\cG$ and $\varsigma$, such that for $0<\eps<\eps_0$ the results of Section~\ref{s:tori} hold and for all $g,g'\in\cW_\eps$
+\begin{equation}\label{eq:volume}
+\sum_{i=1}^L\int_{\rho_{g,i}(\cR_{i,\eps})}\alpha_1^2\,d\rho\ge(1-\eta-\varsigma)\frac{\Area(g')}{4\pi},\qquad\sum_{i\in\cG}\int_{\rho_{g,i}(\cR_{i,\eps})}\alpha_1^2\,d\rho\ge(\eta_\cG-\varsigma)\frac{\Area(g')}{4\pi}.
+\end{equation}
+Here $\alpha_1$ is evaluated at $\alpha(T_{i,r}(g))$ with $\rho=\rho_{g,i}(r)$. Let $\eps\in(0,\eps_0)$, $g\in\cW_\eps$ and $t_g$ be as in Section~\ref{s:quasi}. For $n\ge1$ let
+\[
+R_n=(1+\varsigma)^n,\qquad h=h_n=\frac1{R_n},\qquad W_n=R_{n+1}^2-R_n^2 .
+\]
+For every $n$ we divide $[-t_g,t_g]$ into at most $C/h$ intervals $Q$ of length at most $h$, and we denote by $t_Q$ the left end point of $Q$. For such an interval and for $i=1,\dots,L$ let
+\[
+\cA_{i,Q}=\bigl\{s\,\alpha(T_{i,r}(g_{t_Q})):\ r\in\cR_{i,\eps},\ 1+C_2h\le s\le1+\varsigma-C_2h\bigr\}\subset\R^2
+\]
+with a large constant $C_2$. Let $\cZ_Q$ be the set of all pairs $\bz=(i,z)$ such that $z\in\Z^2+\kappa_i(h)$ and the unit square $z+[0,1)^2$ meets $h^{-1}\cA_{i,Q}$. For each $\bz\in\cZ_Q$ we choose $r_\bz\in\cR_{i,\eps}$ and $s_\bz\in[1+C_2h,1+\varsigma-C_2h]$ with
+\[
+\frac{s_\bz}h\,\alpha_\bz\in z+[0,1)^2,\qquad\alpha_\bz=\alpha(T_\bz),\quad T_\bz=T_{i,r_\bz}(g_{t_Q}).
+\]
+We write $\omega_\bz$ and $\la f\ra_\bz$ for $\omega_T$ and $\la f\ra_T$ with $T=T_\bz$, and $q_\bz=z-s_\bz\alpha_\bz/h$; so $|q_\bz|<2$. For $t\in Q$ let $\Lambda_\bz(t)$ and $\psi_\bz(t)$ be the quasi-eigenvalue and the quasimode of Proposition~\ref{p:quasi} for $t_0=t_Q$ and $\nu=(t-t_Q)/h\in[0,1]$. By \eqref{eq:Q2} and \eqref{eq:euler}
+\begin{equation}\label{eq:quasiev}
+\begin{gathered}
+\sqrt{\Lambda_\bz(t)}=\frac{s_\bz}h+\omega_\bz\cdot q_\bz-(t-t_Q)\frac{s_\bz}h\la f\ra_\bz+O(h)=\omega_\bz\cdot z-(t-t_Q)\frac{s_\bz}h\la f\ra_\bz+O(h),\\
+\frac d{dt}\log\sqrt{\Lambda_\bz(t)}=-\la f\ra_\bz+O(h).
+\end{gathered}
+\end{equation}
+If $C_2$ is large, then $R_n+1<\sqrt{\Lambda_\bz(t)}<R_{n+1}-1$ for all $t\in Q$.
+
+The unit squares that meet $h^{-1}\cA_{i,Q}$ cover this set. In the coordinates $I_1$ and $\rho=I_2/I_1$ we have $dI_1dI_2=I_1\,dI_1d\rho$, so
+\[
+|\cA_{i,Q}|=\frac12\bigl((1+\varsigma-C_2h)^2-(1+C_2h)^2\bigr)\int_{\rho_{g',i}(\cR_{i,\eps})}\alpha_1^2\,d\rho,\qquad g'=g_{t_Q}.
+\]
+Since $h^{-2}((1+\varsigma)^2-1)=W_n$, \eqref{eq:volume} gives for all $t\in[-t_g,t_g]$
+\begin{equation}\label{eq:number}
+2\,\#\cZ_Q\ge(1-\eta-\varsigma)\frac{\Area(g_t)}{4\pi}W_n-CR_n,\qquad2\,\#\{(i,z)\in\cZ_Q:i\in\cG\}\ge(\eta_\cG-\varsigma)\frac{\Area(g_t)}{4\pi}W_n-CR_n .
+\end{equation}
+On the other hand $\#\cZ_Q\le CR_n^2$.
+
+\subsection{Separation}\label{ss:separation}
+
+\begin{lemma}\label{l:separation}
+For almost every $t\in(-t_g,t_g)$ there is $n_0(t)$ such that for all $n\ge n_0(t)$, for the interval $Q\ni t$ and for all $\bz\ne\bz'$ in $\cZ_Q$ we have $|\Lambda_\bz(t)-\Lambda_{\bz'}(t)|>h_n^5$.
+\end{lemma}
+
+\begin{proof}
+Let $\bz=(i,z)$, $\bz'=(i',z')$, and let $C_3$ be a large constant.
+
+\emph{Case 1: $i\ne i'$, or $i=i'$ and $|r_\bz-r_{\bz'}|\ge C_3h$.} By Proposition~\ref{p:compare}(ii) and \eqref{eq:quasiev} the derivative of $\log\sqrt{\Lambda_\bz}-\log\sqrt{\Lambda_{\bz'}}$ on $Q$ has a constant sign, and its modulus is at least $c_1C_3h-Ch\ge h$. If $|\Lambda_\bz(t)-\Lambda_{\bz'}(t)|\le h^5$, then this difference is $O(h^7)$. So the set of these $t\in Q$ has measure at most $Ch^6$.
+
+\emph{Case 2: $i=i'$ and $|r_\bz-r_{\bz'}|<C_3h$.} Suppose that $|\sqrt{\Lambda_\bz(t)}-\sqrt{\Lambda_{\bz'}(t)}|\le1$ for some $t\in Q$. Then $|s_\bz-s_{\bz'}|\le Ch$ by \eqref{eq:quasiev}. By Proposition~\ref{p:compare}(i) we get $z-z'=h^{-1}(s_\bz\alpha_\bz-s_{\bz'}\alpha_{\bz'})+O(1)=O(1)$. Here $z-z'\in\Z^2\setminus\{0\}$, so $|\omega_\bz\cdot(z-z')|\ge c$ by \eqref{eq:flow}. The second expression in \eqref{eq:quasiev} gives
+\[
+\sqrt{\Lambda_\bz(t)}-\sqrt{\Lambda_{\bz'}(t)}=\omega_\bz\cdot(z-z')+(\omega_\bz-\omega_{\bz'})\cdot z'-\frac{t-t_Q}h\bigl(s_\bz\la f\ra_\bz-s_{\bz'}\la f\ra_{\bz'}\bigr)+O(h).
+\]
+The third term is $O(h)$ by Proposition~\ref{p:compare}(ii). Since $z'=\frac{s_{\bz'}}h\alpha_{\bz'}+q_{\bz'}$ and $\omega_{\bz'}\cdot\alpha_{\bz'}=1$, the second term is
+\[
+\frac{s_{\bz'}}h\bigl(\omega_\bz\cdot\alpha_{\bz'}-1\bigr)+(\omega_\bz-\omega_{\bz'})\cdot q_{\bz'}=O(h)
+\]
+by Proposition~\ref{p:compare}(i). So the difference is at least $c/2$ in modulus for large $n$. Hence in this case $|\Lambda_\bz(t)-\Lambda_{\bz'}(t)|\ge ch^{-1}$ for all $t\in Q$.
+
+There are at most $Ch^{-4}$ pairs $(\bz,\bz')$ and at most $Ch^{-1}$ intervals $Q$. So the set of all $t$ for which the assertion fails for a given large $n$ has measure at most $Ch_n^{-5}h_n^6=Ch_n$. Since $\sum_nh_n<\infty$, the lemma follows from the Borel--Cantelli lemma.
+\end{proof}
+
+\subsection{Counting}\label{ss:counting}
+Let $t$ be as in Lemma~\ref{l:separation}, $n\ge n_0(t)$, $h=h_n$, and let $Q$ be the interval that contains $t$. In this subsection $t$ is fixed, the constants may depend on it, and norms and scalar products are those of $L^2(dA_{g_t})$. For $\bz\in\cZ_Q$ let
+\[
+\cJ_\bz=\Bigl\{\lambda\in\R:|\lambda-\Lambda_\bz(t)|<\frac{h^5}3\Bigr\}
+\]
+and let $\Pi_\bz$ be the spectral projection of $-\Delta_{g_t}$ for $\cJ_\bz$. We call $\bz$ \emph{clean} if $\rank\Pi_\bz=2$.
+
+\begin{lemma}\label{l:clean}
+For large $n$ the following holds.
+
+\noindent\textup{(a)} The intervals $\cJ_\bz$, $\bz\in\cZ_Q$, are disjoint, and $\rank\Pi_\bz\ge2$ for every $\bz\in\cZ_Q$.
+
+\noindent\textup{(b)} At most $(\eta+\varsigma)\frac{\Area(g_t)}{4\pi}W_n+CR_n$ elements of $\cZ_Q$ are not clean.
+
+\noindent\textup{(c)} Let $\bz$ be clean and let $\varphi$ be a real eigenfunction of $-\Delta_{g_t}$ with an eigenvalue in $\cJ_\bz$ and $\|\varphi\|=1$. Then there is $\beta\in\R$ with $\|\varphi-\sqrt2\re(e^{i\beta}\psi_\bz(t))\|\le Ch$.
+\end{lemma}
+
+\begin{proof}
+(a) The first statement is clear from Lemma~\ref{l:separation}. Let $\psi=\psi_\bz(t)$ and let $V$ be the span of $\psi$ and $\overline\psi$. Since $\Delta_{g_t}$ is real, \eqref{eq:Q1} holds for $\overline\psi$ too. By Lemma~\ref{l:conj} $\la\psi,\overline\psi\ra=O(h)$. So $\dim V=2$, and for $v\in V$
+\begin{equation}\label{eq:projection}
+\|v-\Pi_\bz v\|\le\frac3{h^5}\|(-\Delta_{g_t}-\Lambda_\bz(t))v\|\le Ch^2\|v\| .
+\end{equation}
+So $\Pi_\bz$ is injective on $V$ for large $n$.
+
+(b) By \eqref{eq:weyl} the interval $(R_n^2,R_{n+1}^2)$ contains at most $\frac{\Area(g_t)}{4\pi}W_n+CR_n$ eigenvalues of $-\Delta_{g_t}$, counted with multiplicity. The intervals $\cJ_\bz$ are contained in it. So by (a) and \eqref{eq:number}
+\[
+\sum_{\bz\in\cZ_Q}(\rank\Pi_\bz-2)\le\frac{\Area(g_t)}{4\pi}W_n+CR_n-2\,\#\cZ_Q\le(\eta+\varsigma)\frac{\Area(g_t)}{4\pi}W_n+CR_n .
+\]
+
+(c) By (a) the range of $\Pi_\bz$ is $\Pi_\bz V$. So $\varphi=\Pi_\bz v$ with $v\in V$, and $\|\varphi-v\|\le Ch^2$ by \eqref{eq:projection}. Since $\varphi$ is real, we may replace $v$ by its real part, which has the form $\re(c\psi)$ with $c\in\mathbb C$. From $\|\re(c\psi)\|^2=\frac12|c|^2+\frac12\re(c^2\la\psi,\overline\psi\ra)$ we get $|c|=\sqrt2+O(h)$.
+\end{proof}
+
+By (a) and (b) the number of indices $j$ such that $\lambda_j(g_t)\in\cJ_\bz$ for some clean $\bz\in\cZ_Q$ is at least $2\#\cZ_Q-2\#\{\text{not clean}\}$. We use \eqref{eq:number}. The same argument for the pairs $(i,z)$ with $i\in\cG$ gives:
+\begin{equation}\label{eq:indices}
+\begin{gathered}
+\#\bigl\{j:\lambda_j(g_t)\in\cJ_\bz\text{ for a clean }\bz\in\cZ_Q\bigr\}\ge(1-3\eta-3\varsigma)\frac{\Area(g_t)}{4\pi}W_n-CR_n,\\
+\#\bigl\{j:\lambda_j(g_t)\in\cJ_\bz\text{ for a clean }\bz=(i,z)\in\cZ_Q\text{ with }i\in\cG\bigr\}\ge(\eta_\cG-2\eta-3\varsigma)\frac{\Area(g_t)}{4\pi}W_n-CR_n .
+\end{gathered}
+\end{equation}
+These eigenvalues lie in $(R_n^2,R_{n+1}^2)$. We sum over $n$ and compare with \eqref{eq:weyl}: if $R_n^2\le X<R_{n+1}^2$, then $\#\{j:\lambda_j(g_t)\le X\}\le(1+\varsigma)^2\frac{\Area(g_t)}{4\pi}R_n^2+CR_n$. So the lower densities of the two sets of indices, taken over all $n\ge n_0(t)$, are at least
+\begin{equation}\label{eq:densities}
+\frac{1-3\eta-3\varsigma}{(1+\varsigma)^2}\qquad\text{and}\qquad\frac{\eta_\cG-2\eta-3\varsigma}{(1+\varsigma)^2},
+\end{equation}
+if these numbers are positive.
+
+\subsection{Most eigenfunctions live on one pair of tori}\label{ss:most}
+
+\begin{proposition}\label{p:most}
+Let $f\in C^\infty(\sph)$ and $\cE$ satisfy \textup{(H1)} and \textup{(H2)}, let $\eta$ be as in \eqref{eq:eta}, and let $\delta_1>0$. There are $\eps_0>0$ and an open set $\cW\subset\cM$ with $e^{2\eps f}g_0\in\cW$ for $0<\eps<\eps_0$, and for every $g\in\cW$ there is $t_g>0$, such that for almost every $t\in(-t_g,t_g)$ there is a set $\mathsf M\subset\N$ of lower density at least $1-3\eta-\delta_1$ that has the property stated in Theorem~\ref{t:tori}, with $e^{2tf}g$ in place of $g_\eps$.
+\end{proposition}
+
+\begin{proof}
+We may assume that $1-3\eta-\delta_1>0$. We choose $\varsigma$ so small that the first number in \eqref{eq:densities} is at least $1-3\eta-\delta_1$. Let $\eps_0$ be as above, $\cW=\bigcup_{0<\eps<\eps_0}\cW_\eps$, $g\in\cW_\eps$, and let $t$ be as in Lemma~\ref{l:separation}. Let $\mathsf M$ be the set of all $j$ with $\lambda_j(g_t)\in\cJ_\bz$ for some clean $\bz\in\cZ_Q$, $Q\ni t$, and some $n\ge n_0(t)$. Let $\varphi_j$, $j\in\mathsf M$, be real normalized eigenfunctions, and consider a subsequence that has a semiclassical measure $\mu$ with respect to $\lambda_j^{-1/2}$.
+
+For the members of the subsequence let $\bz=\bz(j)$ be the clean element with $\lambda_j(g_t)\in\cJ_\bz$, let $h=h_n$ be the corresponding parameter, and let $T_j=T_{\bz(j)}$ and $s_j=s_{\bz(j)}$. The tori $T_j$ are given by functions $a_T$ and $e_T$ that are bounded in $C^k$, by $r\in\cR_{i,\eps}$ and by $t_Q\to t$. So after passing to a further subsequence $i$ is constant, $s_j\to s$, $r_\bz\to r\in\cR_{i,\eps}$, and the functions $a_{T_j}$, $e_{T_j}$ converge in $C^{k-1}$. Hence the parametrizations $\iota_{T_j}$ converge in $C^{k-1}$ to a parametrization of a torus $T\subset\{p_{g_t}=1\}$ which conjugates the geodesic flow of $g_t$ on $T$ to a linear flow with a Diophantine frequency vector. As in Step~4 of the proof of Proposition~\ref{p:tori}, $T$ and the conjugacy are of class $C^\infty$. The torus is Lagrangian, and $T\cap(-T)=\emptyset$ by Lemma~\ref{l:position}(a). By \eqref{eq:quasiev}, $\lambda_j^{-1/2}=(1+O(h))h/s_j$. So the semiclassical measures with respect to $\lambda_j^{-1/2}$ are obtained from those with respect to $h$ by the dilation by $s^{-1}$.
+
+Let $b\in C_c^\infty(T^*\sph)$, $\psi=\psi_\bz(t)$ and $w=\varrho_{t_Q}^{1/2}\psi$. By Lemma~\ref{l:clean}(c), $\varrho_{t_Q}^{1/2}\varphi_j=2^{-1/2}(e^{i\beta}w+e^{-i\beta}\overline w)+O(h)$ in $L^2(\sph,\sigma)$. With \eqref{eq:calc}, Proposition~\ref{p:quasi} and Lemma~\ref{l:conj} we obtain
+\[
+\la\Op(b)\varrho_{t_Q}^{1/2}\varphi_j,\varrho_{t_Q}^{1/2}\varphi_j\ra=\frac12\la\Op(b)w,w\ra+\frac12\la\Op(b)\overline w,\overline w\ra+O(h)\longrightarrow\frac12\int b\,d\mu_{sT}+\frac12\int b\,d\mu_{-sT}.
+\]
+Therefore $\mu=\frac12(\mu_T+\mu_{-T})$.
+\end{proof}
+
+In Theorem~\ref{t:tori} the operators act on $L^2$ with respect to the area measure of the metric, and here on $L^2(\sph,\sigma)$ after multiplication by $\varrho^{1/2}$. This does not change the semiclassical measures.
+
+\section{Nodal domains}\label{s:nodal}
+
+\subsection{Two waves}\label{ss:waves}
+
+\begin{lemma}\label{l:waves}
+Let $\cB$ be a compact set of quadruples $(A_1,A_2,\xi_1,\xi_2)$ with $A_1,A_2>0$, $A_1\ne A_2$ and linearly independent $\xi_1,\xi_2\in\R^2$. There are $C_4\ge1$ and $\epsilon_1>0$, which depend only on $\cB$, with the following property. Let $\sr\ge1$, $(A_1,A_2,\xi_1,\xi_2)\in\cB$, $\beta_1,\beta_2\in\R$ and
+\[
+F_0(y)=A_1\cos(\xi_1\cdot y+\beta_1)+A_2\cos(\xi_2\cdot y+\beta_2),
+\]
+and let $F$ be a real $C^1$ function on $\{|y|\le C_4\sr\}$ with $\|F-F_0\|_{C^1}\le\epsilon_1$. Then the disc $\{|y|\le\sr\}$ is contained in a set $\mathsf P\subset\{|y|\le C_4\sr\}$ such that $\{F\ne0\}\cap\mathsf P$ has at most $C_4\sr$ connected components.
+\end{lemma}
+
+\begin{proof}
+We may assume that $A_1>A_2$. We use the coordinates $\tau_j=\xi_j\cdot y+\beta_j$, and $\partial_1$ denotes the derivative with respect to $\tau_1$ for fixed $\tau_2$. If $|F_0|\le\frac12(A_1-A_2)$ at some point, then $A_1|\cos\tau_1|\le\frac12(A_1+A_2)$, so $|\sin\tau_1|\ge c$ and $|\partial_1F_0|=A_1|\sin\tau_1|\ge c$. Hence, if $\epsilon_1$ is small, at every zero of $F$ the derivative $\partial_1F$ is not zero and has the sign of $-\sin\tau_1$. For integers $l$ we have $(-1)^lF_0\ge A_1-A_2$ on the line $\{\tau_1=\pi l\}$, and so $(-1)^lF>0$ there if $\epsilon_1$ is small. It follows that on every segment $\{\pi l\le\tau_1\le\pi(l+1),\ \tau_2=\mathrm{const}\}$ the function $F$ has exactly one zero, because it changes its sign and its derivative has the same sign at all its zeros.
+
+Let $\mathsf P=\{\pi l_-\le\tau_1\le\pi l_+,\ |\tau_2-\beta_2|\le|\xi_2|\sr\}$ be the smallest set of this form, with integers $l_\pm$, that contains the disc. Then $\mathsf P\subset\{|y|\le C_4\sr\}$ and $l_+-l_-+1\le C_4\sr$. Every point of $\mathsf P$ with $F\ne0$ can be joined within $\mathsf P\cap\{F\ne0\}$, along a segment $\tau_2=\mathrm{const}$, to one of the lines $\{\tau_1=\pi l\}$, $l_-\le l\le l_+$, on which $F\ne0$. So there are at most $l_+-l_-+1$ components.
+\end{proof}
+
+\subsection{A lower bound for the area}\label{ss:area}
+
+\begin{lemma}\label{l:area}
+Let $g\in\cM$ satisfy $\frac12g_0\le g\le2g_0$, and let $\varphi\not\equiv0$ be a real eigenfunction of $-\Delta_g$ with an eigenvalue $\lambda\ge1$. Then $\sigma(\Omega)\ge\frac1{2\lambda}$ for every nodal domain $\Omega$ of $\varphi$.
+\end{lemma}
+
+\begin{proof}
+We may assume that $\sigma(\Omega)\le2\pi$. Let $w=|\varphi|\one_\Omega$. This is a Lipschitz function, and $\int|\nabla w|_g^2dA_g=\lambda\int w^2dA_g$. The assumption on $g$ gives $\int|\nabla w|^2d\sigma\le8\lambda\int w^2d\sigma$ for the round metric. By the isoperimetric inequality on $\sph$ a set of area $A\le2\pi$ has a boundary of length at least $(A(4\pi-A))^{1/2}\ge(2\pi A)^{1/2}$. With Minkowski's inequality and the coarea formula we obtain
+\[
+\|w\|_{L^2(\sigma)}\le\int_0^\infty\sigma\{w>s\}^{1/2}ds\le(2\pi)^{-1/2}\int|\nabla w|\,d\sigma\le(2\pi)^{-1/2}\sigma(\Omega)^{1/2}\Bigl(\int|\nabla w|^2d\sigma\Bigr)^{1/2}.
+\]
+So $1\le(2\pi)^{-1}\sigma(\Omega)\cdot8\lambda$, that is, $\sigma(\Omega)\ge\frac\pi{4\lambda}$.
+\end{proof}
+
+\subsection{The local form of the eigenfunctions}\label{ss:local}
+In the rest of this section we assume (H1)--(H3). Let $\eps$, $g$ and $t_g$ be as in Section~\ref{s:quasi}, let $t\in(-t_g,t_g)$ and $i\in\cG$. We consider sequences $n_l\to\infty$, $h_l=h_{n_l}$, intervals $Q_l\ni t$ of the division for $n_l$, $\bz_l=(i,z_l)\in\cZ_{Q_l}$, and real functions $\varphi_l$ such that, with $\psi_l=\psi_{\bz_l}(t)$,
+\begin{equation}\label{eq:sequence}
+-\Delta_{g_t}\varphi_l=\lambda_l\varphi_l,\qquad|\lambda_l-\Lambda_{\bz_l}(t)|\le1,\qquad\bigl\|\varphi_l-\sqrt2\re(e^{i\beta_l}\psi_l)\bigr\|_{L^2(\sph)}\to0
+\end{equation}
+with some $\beta_l\in\R$. As in the proof of Proposition~\ref{p:most} we pass to a subsequence such that $s_l=s_{\bz_l}\to s\in[1,2]$ and the parametrizations of $T_l=T_{\bz_l}$ converge in $C^{k-1}$ to the parametrization of a torus $T$ that is invariant under the geodesic flow of $g_t$. Then $h_l^2\lambda_l\to s^2$. For $T$ and $g_t$ the assertions of Lemma~\ref{l:position}(b) hold. For $x\in\cK$ let $\xi^{(1)}(x),\xi^{(2)}(x)$ be the covectors of $T$ at $x$ and $d_1(x),d_2(x)$ the densities. Let $\exp$ be the exponential map of $g_t$, and let $|y|$ be the $g_t$-norm of $y\in T_x\sph$. By means of a $g_t$-orthonormal frame, which is chosen smooth over small discs, we identify $T_x\sph$ with $\R^2$.
+
+\begin{lemma}\label{l:local}
+After passing to a subsequence the following holds for all $\sr\ge1$ and $\epsilon>0$. For $l\ge l_0(\sr,\epsilon)$ there is a measurable set $\cK_l\subset\cK$ with $\sigma(\cK\setminus\cK_l)\le\epsilon$ such that for every $x\in\cK_l$ there are $\beta_1,\beta_2\in\R$ with
+\[
+\Bigl\|\varphi_l(\exp_x(h_ly))-\sum_{j=1,2}\sqrt{2d_j(x)}\cos\bigl(s\,\xi^{(j)}(x)\cdot y+\beta_j\bigr)\Bigr\|_{C^1(\{|y|\le\sr\})}\le\epsilon .
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: waves.} Let $x_0\in\cK$. There is a coordinate disc $\cV'\ni x_0$ such that over $\cV'$ the set $s_lT_l$ is for large $l$ the union of the graphs of two closed forms $dS_{1,l}$ and $dS_{2,l}$, where $dS_{j,l}\to s\,\xi^{(j)}$ in $C^{k-2}$. Let $\cV\ni x_0$ be a smaller disc, let $\chi_0\in C_c^\infty(\cV')$ be equal to $1$ on $\cV$, and let $\chi_1,\chi_2\in C_c^\infty(T^*\cV')$ have disjoint supports, with $\chi_j=\chi_0(x)$ in a neighbourhood of the $j$-th sheet of $sT$. Let $w_l=\varrho_{t_{Q_l}}^{1/2}\psi_l$. For large $l$ the function $\chi_1+\chi_2-\chi_0b_1$ vanishes on $s_lT_l$ if $b_1\in C_c^\infty(T^*\sph)$ is equal to $1$ near $sT$. So Proposition~\ref{p:quasi} and \eqref{eq:calc} give $\chi_0w_l=\Op(\chi_1)w_l+\Op(\chi_2)w_l+O(h_l)$. Let $\chi_0'\in C_c^\infty(\cV')$ be equal to $1$ near the projections of the supports of $\chi_1$ and $\chi_2$, and let $w_{j,l}=\chi_0'\Op(\chi_j)w_l=\Op(\chi_j)w_l+O(h_l^\infty)$. In the coordinates of $\cV'$ the symbols $(\xi_q-\partial_qS_{j,l}(x))\chi_j(x,\xi)$, $q=1,2$, vanish on $s_lT_l$, and they are bounded in $C^{k-2}$. So by Section~\ref{ss:semi} and Proposition~\ref{p:quasi}
+\[
+\Bigl\|\Bigl(\frac{h_l}i\partial_q-\partial_qS_{j,l}\Bigr)w_{j,l}\Bigr\|=O(h_l).
+\]
+Hence the functions $A'_{j,l}=e^{-iS_{j,l}/h_l}w_{j,l}$ are bounded in the Sobolev space $H^1$, and their supports are contained in a fixed compact subset of $\cV'$. By Rellich's theorem they converge in $L^2$ to functions $A_j'$ after passing to a subsequence. Let $A_j=\varrho_t^{-1/2}A_j'$. We obtain
+\begin{equation}\label{eq:waves}
+\psi_l=\sum_{j=1,2}A_je^{iS_{j,l}/h_l}+o(1)\quad\text{in }L^2(\cV).
+\end{equation}
+For $b_0\in C_c^\infty(\cV)$ the relations \eqref{eq:calc} and \eqref{eq:Q3} give
+\[
+\int b_0|A_j'|^2d\sigma=\lim_{l\to\infty}\la b_0\Op(\chi_j)w_l,\Op(\chi_j)w_l\ra=\int b_0(x)\chi_j(x,\xi)^2\,d\mu_{sT}.
+\]
+So $|A_j|^2dA_{g_t}=|A_j'|^2d\sigma$ is on $\cV$ the image of $\mu_T$, restricted to the $j$-th sheet of $T$. This means that $|A_j|^2=d_j$ almost everywhere on $\cV$.
+
+\emph{Step 2: rescaling.} Finitely many of the discs $\cV$ cover $\cK$, and we pass to a subsequence for which \eqref{eq:waves} holds on all of them. It is enough to prove the lemma for a compact set $\cK'\subset\cV$ in place of $\cK$. Let $\tau_y(x)=\exp_x(h_ly)$ and, for almost every $x\in\cK'$,
+\[
+F_{l,x}(y)=\sqrt2\re\Bigl(e^{i\beta_l}\sum_{j=1,2}A_j(x)e^{iS_{j,l}(x)/h_l+is\,\xi^{(j)}(x)\cdot y}\Bigr).
+\]
+This is a function as in the assertion of the lemma. As $l\to\infty$, $\int_{\cK'}|A_j(\tau_y(x))-A_j(x)|^2d\sigma(x)\to0$ and $S_{j,l}(\tau_y(x))/h_l=S_{j,l}(x)/h_l+s\,\xi^{(j)}(x)\cdot y+o(1)$, uniformly for $|y|\le\sr+2$. So \eqref{eq:sequence} and \eqref{eq:waves} give
+\[
+\int_{\cK'}\int_{|y|\le\sr+2}\bigl|\varphi_l(\tau_y(x))-F_{l,x}(y)\bigr|^2dy\,d\sigma(x)\to0 .
+\]
+By Chebyshev's inequality there are $\epsilon_l\to0$ such that $\|\varphi_l(\tau_{\cdot}(x))-F_{l,x}\|_{L^2(|y|\le\sr+2)}\le\epsilon_l$ for all $x\in\cK'$ outside a set of measure at most $\epsilon_l$. In the variable $y$ the equation $-\Delta_{g_t}\varphi_l=\lambda_l\varphi_l$ is an elliptic equation whose coefficients converge, uniformly in $x$ and with all derivatives, to those of $\partial_1^2+\partial_2^2+s^2$, and $(\partial_1^2+\partial_2^2+s^2)F_{l,x}=0$, because $|\xi^{(j)}(x)|_{g_t}=1$. For concentric discs $\Omega'\Subset\Omega$ and an elliptic operator $\mathsf E$ of second order with continuous leading coefficients and bounded lower order coefficients one has $\|w\|_{W^{2,p}(\Omega')}\le C(\|w\|_{L^p(\Omega)}+\|\mathsf Ew\|_{L^p(\Omega)})$, $1<p<\infty$ \cite[Theorem~9.11]{GT}. We apply this to $w=\varphi_l(\tau_\cdot(x))-F_{l,x}$, first with $p=2$ and then with $p=4$. By Sobolev's embedding theorem $w$ tends to $0$ in $C^1(\{|y|\le\sr\})$, uniformly for these $x$.
+\end{proof}
+
+\subsection{The number of nodal domains}\label{ss:number}
+
+\begin{proposition}\label{p:number}
+There is an absolute constant $C_0$ such that in the situation of Section~\ref{ss:local}, if $\eps$ is small enough,
+\[
+\limsup_{l\to\infty}\frac{D(\varphi_l)}{\lambda_l}\le C_0\,\sigma(\sph\setminus\cK).
+\]
+\end{proposition}
+
+\begin{proof}
+It is enough to prove this for a subsequence of every given subsequence. So we may use Lemma~\ref{l:local}. We assume that $\frac12g_0\le g'\le2g_0$ for all $g'\in\cW_\eps$. By Lemma~\ref{l:position}(b) there is a compact set $\cB$ as in Lemma~\ref{l:waves} that contains $(\sqrt{2d_1(x)},\sqrt{2d_2(x)},s\,\xi^{(1)}(x),s\,\xi^{(2)}(x))$ for all $x\in\cK$. Let $C_4$ and $\epsilon_1$ be the constants of Lemma~\ref{l:waves} for this set. Let $\sr\ge1$ and $\epsilon\in(0,\epsilon_1]$, and let $\cK_l$ be the set of Lemma~\ref{l:local} for the radius $C_4\sr$ and for $\epsilon$. Let $x\in\cK_l$. By Lemma~\ref{l:waves} the $g_t$-disc of radius $\sr h_l$ around $x$ is contained in a set in which $\{\varphi_l\ne0\}$ has at most $C_4\sr$ connected components. Every nodal domain that meets the disc contains at least one of them. So at most $C_4\sr$ nodal domains meet the disc. We take a maximal set of points of $\cK_l$ with mutual distances at least $\sr h_l$. It has at most $C/(\sr h_l)^2$ elements, and the discs of radius $\sr h_l$ around them cover $\cK_l$. So at most $C/(\sr h_l^2)$ nodal domains meet $\cK_l$, where $C$ does not depend on $\sr$, $\epsilon$ and $l$.
+
+The other nodal domains are contained in $\sph\setminus\cK_l$. By Lemma~\ref{l:area} their number is at most $2\lambda_l\,\sigma(\sph\setminus\cK_l)\le2\lambda_l(\sigma(\sph\setminus\cK)+\epsilon)$. Since $h_l^2\lambda_l\to s^2\ge1$, we get
+\[
+\limsup_{l\to\infty}\frac{D(\varphi_l)}{\lambda_l}\le\frac C\sr+2\sigma(\sph\setminus\cK)+2\epsilon .
+\]
+Let $\sr\to\infty$ and $\epsilon\to0$. So the assertion holds with $C_0=2$.
+\end{proof}
+
+\section{Proof of the criterion}\label{s:proof}
+
+\subsection{Proof of Theorem~\ref{t:criterion}(a)}\label{ss:a}
+We prove slightly more, which will be used for part (b). Let $C_0$ be the constant of Proposition~\ref{p:number}, $\delta_2'=C_0\,\sigma(\sph\setminus\cK)+\frac12\delta_1$, and let $c_*=\eta_\cG-2\eta-\delta_1$. We may assume that $c_*>0$. We choose $\varsigma$ such that the second number in \eqref{eq:densities} is at least $c_*+\frac12\delta_1$. Then we choose $\gamma$ and $\eps_0$ as in Section~\ref{ss:families}, and so small that Proposition~\ref{p:number} can be applied for all $\eps<\eps_0$. Let
+\[
+\cW=\bigcup_{0<\eps<\eps_0}\cW_\eps .
+\]
+This set is open in the $C^{\ell+1}$ topology, and it contains $g_\eps$ for $0<\eps<\eps_0$. Let $g\in\cW_\eps$, let $t_g$ be as in Section~\ref{s:quasi}, and let $t\in(-t_g,t_g)$ be as in Lemma~\ref{l:separation}. We claim: \emph{for all sufficiently large $n$, if $Q\ni t$ and if $\bz=(i,z)\in\cZ_Q$ is clean and $i\in\cG$, then all eigenvalues of $-\Delta_{g_t}$ in $\cJ_\bz$ are $\delta_2'$-poor.} Otherwise there are sequences $n_l\to\infty$, $\bz_l=(i,z_l)$ with a constant $i\in\cG$, and real normalized eigenfunctions $\varphi_l$ with eigenvalues $\lambda_l\in\cJ_{\bz_l}$ such that $D(\varphi_l)>\delta_2'\lambda_l$. By Lemma~\ref{l:clean}(c) they satisfy \eqref{eq:sequence}, and Proposition~\ref{p:number} gives a contradiction.
+
+By the claim and \eqref{eq:densities}, for almost every $t\in(-t_g,t_g)$
+\begin{equation}\label{eq:more}
+\liminf_{X\to\infty}\fp_{\delta_2'}(e^{2tf}g;X)\ge c_*+\tfrac12\delta_1 .
+\end{equation}
+Since $\delta_2'<\delta_2$, this proves (a). \qed
+
+\subsection{Semicontinuity}\label{ss:usc}
+For $g\in\cM$ and $j\ge2$ let $\mathsf D_j(g)$ be the maximum of $D(\varphi)$ over all real eigenfunctions $\varphi\not\equiv0$ of $-\Delta_g$ with the eigenvalue $\lambda_j(g)$. It is finite by Courant's theorem. So $\lambda_j(g)$ is $\delta$-poor if and only if $\mathsf D_j(g)\le\delta\lambda_j(g)$.
+
+\begin{lemma}\label{l:usc}
+For every $j\ge2$ the function $\mathsf D_j$ is upper semicontinuous on $\cM$, that is, $\limsup_l\mathsf D_j(g_l)\le\mathsf D_j(g)$ if $g_l\to g$.
+\end{lemma}
+
+For smooth one-parameter families of metrics this is contained in \cite[Theorem~4.1]{MMS}, where the behaviour of nodal domains under perturbations is analysed in more detail. We give a short proof.
+
+\begin{proof}
+The eigenvalues are continuous functions of the metric. Let $\varphi_l$ be real eigenfunctions of $-\Delta_{g_l}$ with the eigenvalue $\lambda_j(g_l)$, norm one in $L^2$ and $D(\varphi_l)=\mathsf D_j(g_l)$. By elliptic estimates we may pass to a subsequence such that $\varphi_l\to\varphi$ in $C^1$, where $\varphi$ is a real eigenfunction for $\lambda_j(g)$, and such that $D(\varphi_l)=N$ does not depend on $l$; the numbers $D(\varphi_l)$ are bounded since the areas of the nodal domains are bounded below by a number $c>0$ (Lemma~\ref{l:area}, whose proof works with other constants for all metrics in a compact set). Let $\Omega_l^1,\dots,\Omega_l^N$ be the nodal domains of $\varphi_l$. The functions $\varphi_l\one_{\Omega_l^m}$ are bounded in $H^1$. After passing to a subsequence they converge, for every $m\le N$, weakly in $H^1$ and almost everywhere to functions $v_m$. At almost every point $v_m\in\{0,\varphi\}$, and $v_mv_{m'}=0$ for $m\ne m'$. On every nodal domain $\Omega$ of $\varphi$ the function $v_m/\varphi$ is locally in $H^1$ and has the values $0$ and $1$ only. So it is constant on $\Omega$. Since $\varphi_l\to\varphi$ uniformly, $\sigma(\Omega_l^m)\ge c$ and $\{\varphi=0\}$ has measure zero, the integrals $\int_{\Omega_l^m}\varphi_l^2d\sigma$ are bounded from below, and so $v_m\not\equiv0$. Hence for every $m$ there is a nodal domain of $\varphi$ on which $v_m=\varphi$, and these nodal domains are different for different $m$. So $N\le D(\varphi)\le\mathsf D_j(g)$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{t:criterion}(b)}\label{ss:b}
+Let $\cV_n$ be the set of all $g\in\cW$ for which there is a number $X\ge n$ that is not an eigenvalue of $-\Delta_g$ such that
+\[
+\#\{j\ge2:\lambda_j(g)<X,\ \mathsf D_j(g)<\delta_2\lambda_j(g)\}>\Bigl(c_*-\frac1n\Bigr)\#\{j:\lambda_j(g)<X\}.
+\]
+By the continuity of the eigenvalues and by Lemma~\ref{l:usc} the set $\cV_n$ is open. It is dense in $\cW$: if $g\in\cW$, then by \eqref{eq:more} there are arbitrarily small $t$ such that $\liminf_{X\to\infty}\fp_{\delta_2'}(e^{2tf}g;X)>c_*$, and since $\delta_2'<\delta_2$ these metrics $e^{2tf}g$ belong to $\cV_n$ if $|t|$ is small. The set $\cW$ is an open subset of the Fr\'echet space of smooth symmetric two-tensors. So $\bigcap_n\cV_n$ is a residual subset of $\cW$. For $g\in\bigcap_n\cV_n$ there are $X_n\ge n$ with $\fp_{\delta_2}(g;X_n)>c_*-\frac1n$. \qed
+
+\section{Proofs of the other results}\label{s:examples}
+
+\subsection{The longitude function}\label{ss:longitude}
+In this section $(\theta,\phi)$ are spherical coordinates with respect to the $e_2$-axis,
+\[
+\zeta=(\sin\theta\cos\phi,\ \cos\theta,\ \sin\theta\sin\phi),\qquad0<\theta<\pi .
+\]
+Let
+\[
+b_\infty(\zeta)=\cos2\phi=\frac{\zeta_1^2-\zeta_3^2}{\zeta_1^2+\zeta_3^2}\quad(\zeta\ne\pm e_2),\qquad b_p(\zeta)=(\zeta_1^2-\zeta_3^2)\sum_{j=0}^{p-1}\zeta_2^{2j}\quad(p\ge1).
+\]
+On $\sph\setminus\{\pm e_2\}$ we have $b_p=(1-\zeta_2^{2p})b_\infty$. The following lemma is contained in \cite[Lemmas~2.1, 8.2 and~8.3]{Iv}. We repeat the short proofs.
+
+\begin{lemma}\label{l:longitude}
+\textup{(a)} For every real even polynomial $b$ on $\R^3$ there is a real even polynomial $f$ on $\R^3$ with $\bar f=b$ on $\sph$.
+
+\noindent\textup{(b)} If $E\in(-1,1)\setminus\{0\}$, then $\nabla b_p\ne0$ on $\{b_p=E\}$, and $\{b_p=E\}=\Gamma_E\cup(-\Gamma_E)$ with a connected closed smooth curve $\Gamma_E$, $\Gamma_E\cap(-\Gamma_E)=\emptyset$.
+
+\noindent\textup{(c)} Let $x\in\sph$, $x_2\ne0$ and $|E|<1$. Then $C_x\cap\{b_\infty=E\}$ consists of four points $\pm\zeta_1,\pm\zeta_2$, $\partial_\tau b_\infty\ne0$ at these points, and
+\[
+\bigl||\partial_\tau b_\infty(\zeta_1)|-|\partial_\tau b_\infty(\zeta_2)|\bigr|=\frac{4(1-E^2)|x_1x_3|}{|x_2|}.
+\]
+\end{lemma}
+
+\begin{proof}
+(a) The map $f\mapsto\bar f$ commutes with rotations. So by Schur's lemma it acts on the space of spherical harmonics of degree $l$ as multiplication by a constant. The zonal harmonic shows that this constant is $P_l(0)$, where $P_l$ is the Legendre polynomial, and $P_l(0)\ne0$ for even $l$. The restrictions of the even polynomials to $\sph$ are the finite sums of spherical harmonics of even degree.
+
+(b) The rotation $\phi\mapsto\phi+\frac\pi2$ changes the sign of $b_p$. So let $E>0$. We have $b_p=\beta(\theta)\cos2\phi$ with $\beta(\theta)=1-\cos^{2p}\theta$. Let $\theta_E\in(0,\frac\pi2)$ be such that $\beta(\theta_E)=E$. The equation $b_p=E$ has solutions if and only if $\theta\in[\theta_E,\pi-\theta_E]$, and they are $\phi=\pm\alpha(\theta)$ and $\phi=\pi\pm\alpha(\theta)$ with $\alpha(\theta)=\frac12\arccos(E/\beta(\theta))\in[0,\frac\pi4)$. Here $\alpha(\theta)=0$ only for $\theta=\theta_E$ and $\theta=\pi-\theta_E$. So the level set consists of the closed curves $\{\phi=\pm\alpha(\theta)\}$ and $\{\phi=\pi\pm\alpha(\theta)\}$. They are disjoint, and the antipodal map $(\theta,\phi)\mapsto(\pi-\theta,\phi+\pi)$ exchanges them. If $\alpha(\theta)>0$, then $\partial_\phi b_p\ne0$ at the corresponding points. If $\alpha(\theta)=0$, then $\partial_\theta b_p=\beta'(\theta)=2p\cos^{2p-1}\theta\sin\theta\ne0$.
+
+(c) Let $\zeta(\tau)$ be a parametrization of $C_x$ by arc length. The vector $\zeta\times\zeta'$ is $x$ or $-x$, and its second component is $-\phi'\sin^2\theta$. So $|\phi'|=|x_2|/\sin^2\theta$, and $\phi$ maps $C_x$ diffeomorphically onto $\R/2\pi\Z$. Let $\alpha=\frac12\arccos E$. The four points have the longitudes $\pm\alpha$ and $\pi\pm\alpha$. From $x\cdot\zeta=0$ we get $x_2\cos\theta=-\sin\theta(x_1\cos\phi+x_3\sin\phi)$, hence $\sin^{-2}\theta=1+x_2^{-2}(x_1\cos\phi+x_3\sin\phi)^2$. Since $|\partial_\tau b_\infty|=2|\sin2\phi||\phi'|=2\sqrt{1-E^2}\,|x_2|\sin^{-2}\theta$, the two values for $\phi=\alpha$ and $\phi=-\alpha$ differ by
+\[
+\frac{2\sqrt{1-E^2}}{|x_2|}\,\bigl|2x_1x_3\sin2\alpha\bigr|=\frac{4(1-E^2)|x_1x_3|}{|x_2|}.\qedhere
+\]
+\end{proof}
+
+\subsection{Proof of Theorems~\ref{t:ae}, \ref{t:open} and~\ref{t:tori}}\label{ss:main}
+Let $\delta\in(0,1)$, and let $C_0$ be the constant of Theorem~\ref{t:criterion}. For $\rho,\gamma_0\in(0,\frac14)$ let
+\[
+\cK_\rho=\{x\in\sph:|x_2|\ge\rho,\ |x_1x_3|\ge\rho\},\qquad\mathcal I_0=\{E\in\R:\gamma_0\le|E|\le1-\gamma_0\}.
+\]
+
+\emph{Choice of $\rho$, $\gamma_0$ and $p$.} As $\rho\to0$, the sets $\sph\setminus\cK_\rho$ decrease to the null set $\{x_1x_2x_3=0\}$. We fix $\rho$ with $C_0\,\sigma(\sph\setminus\cK_\rho)\le\frac\delta2$. The sets $\{b_\infty=0\}$ and $\{|b_\infty|=1\}$ have measure zero. So we can fix $\gamma_0$ with $\sigma\{\gamma_0<|b_\infty|<1-\gamma_0\}>4\pi(1-\frac\delta{16})$. As $p\to\infty$ we have $b_p\to b_\infty$ off the points $\pm e_2$. So $\sigma\{\gamma_0<|b_p|<1-\gamma_0\}>4\pi(1-\frac\delta{16})$ for large $p$ by Fatou's lemma. Moreover, \emph{for large $p$ the condition in \textup{(H3)} holds for $b=b_p$, all $x\in\cK_\rho$ and all $E\in\mathcal I_0$}. In fact, if $\zeta\in C_x$ and $x\in\cK_\rho$, then $|\zeta_2|\le(1-x_2^2)^{1/2}\le(1-\rho^2)^{1/2}$. On the set of these $\zeta$ the function $b_\infty$ is smooth and $b_p-b_\infty=-\zeta_2^{2p}b_\infty\to0$ in $C^1$. By Lemma~\ref{l:longitude}(c) and compactness, for $x\in\cK_\rho$ and $E\in\mathcal I_0$ the restriction of $b_\infty-E$ to $C_x$ has exactly four zeros, they are simple with a uniform lower bound for $|\partial_\tau b_\infty|$, the two values of $|\partial_\tau b_\infty|$ at them differ at least by a fixed positive number, and $|b_\infty-E|$ is bounded from below outside small neighbourhoods of the zeros. These properties are stable under small perturbations in $C^1$. We fix $p$ with the two properties.
+
+\emph{Condition \textup{(H2)}.} By Lemma~\ref{l:longitude}(b), (H1) holds for $b=b_p$ and every $E\in(-1,1)\setminus\{0\}$. The function $\varpi(E)$ is real-analytic on $(0,1)$ and on $(-1,0)$, because $b_p$ is a polynomial and $\nabla b_p\ne0$ on $\Gamma_E$. It tends to $+\infty$ as $E\to0$: near $e_2$ we have $b_p=p(\zeta_1^2-\zeta_3^2)$ up to terms of higher order and $|\nabla b_p(\zeta)|\le C\dist(\zeta,e_2)$, and $\Gamma_E$ contains an arc that runs from a point at a distance of at most $C|E|^{1/2}$ from $e_2$ or $-e_2$ to a point at a fixed distance. So $\varpi(E)\ge c\log(1/|E|)$ for small $|E|$. Hence $\varpi'$ is not identically zero on $(0,1)$ or on $(-1,0)$, and it has only finitely many zeros in $\mathcal I_0$. We remove small open neighbourhoods of these zeros from $\mathcal I_0$ and obtain a finite union $\cE$ of disjoint compact intervals of positive length such that (H2) holds and
+\[
+\eta=\frac1{4\pi}\sigma\{b_p\notin\cE\}\le\frac\delta8 .
+\]
+
+\emph{Conclusion.} By Lemma~\ref{l:longitude}(a) there is a real even polynomial $f$ with $\bar f=b_p$ on $\sph$. So (H1)--(H3) hold with $\cK=\cK_\rho$ and $\cG=\{1,\dots,L\}$, and $\eta_\cG=1-\eta$. We apply Theorem~\ref{t:criterion} with $\delta_1=\frac\delta4$. Then $\delta_2\le\delta$ and $\eta_\cG-2\eta-\delta_1\ge1-\frac{3\delta}8-\frac\delta4\ge1-\delta$. This proves the statements (a) and (b) of Theorem~\ref{t:open}. Let $\eps'\in(0,\eps_0)$. By (a) for $g=g_{\eps'}$ and since $e^{2tf}g_{\eps'}=g_{\eps'+t}$, the inequality in Theorem~\ref{t:ae} holds for almost every $\eps$ in a neighbourhood of $\eps'$. Countably many of these neighbourhoods cover $(0,\eps_0)$. This proves Theorem~\ref{t:ae} for the same $f$ and $\eps_0$, and so Theorem~\ref{t:open}. In the same way Theorem~\ref{t:tori} follows from Proposition~\ref{p:most} with $\delta_1=\frac\delta4$, because $1-3\eta-\delta_1\ge1-\delta$; we take for $\eps_0$ the smaller one of the two numbers. \qed
+
+\subsection{Proof of Corollary~\ref{c:question}}\label{ss:question2}
+First we recall that $N(\varphi)\le D(\varphi)$ for every real eigenfunction $\varphi$ of $-\Delta_g$. By a theorem of Cheng \cite[Theorem~2.5]{Ch} the points of the nodal set at which $\nabla\varphi=0$ are isolated, and near such a point the nodal set consists of at least four arcs that start at the point. We take these points as vertices and add one vertex on every closed nodal curve without such points. So the nodal set is a finite graph on $\sph$ in which every vertex has degree at least two. Hence the number of edges is at least the number of vertices, and Euler's formula gives $D(\varphi)\ge1+N(\varphi)$ if $\varphi$ has a zero.
+
+Let $g$ be a metric with $\Area(g)\ge2\pi$ and $\limsup_{X\to\infty}\fp_\delta(g;X)\ge1-\delta$. Suppose that \eqref{eq:law} holds along a set of indices of density one. Since $\frac a{4\pi}\Area(g)\ge\frac a2>\delta$, we have $D(\varphi_j)\ge N(\varphi_j)>\delta\lambda_j(g)$ for all $j$ in a set of density one. For these $j$ the eigenvalue $\lambda_j(g)$ is not $\delta$-poor, so $\fp_\delta(g;X)\to0$, a contradiction. So the first two assertions follow from Theorems~\ref{t:ae} and~\ref{t:open}(b). Let $\cU$ be a neighbourhood of $g_0$. The interior of $\cU\cap\cW$ is not empty, because $g_\eps\in\cU\cap\cW$ for small $\eps$. If \eqref{eq:law} held for generic $g\in\cU$, there would be a metric in $\cU\cap\cW$ for which it holds and fails, since the intersection of two residual subsets of a non-empty open set in $\cM$ is not empty. \qed
+
+\subsection{Proof of Corollary~\ref{c:random}}\label{ss:random}
+Since all $a_l\ne0$, every non-empty open subset of $C^\infty(\sph)$ has positive probability for the law of $F$. The set of all $F$ with $e^{2F}g_0\in\cW$ is open, and it contains $\eps f$ for small $\eps>0$. This proves the first assertion. The polynomial $f$ of Theorem~\ref{t:open} is, on $\sph$, a finite linear combination of the functions $Y_{lm}$. A non-degenerate centred Gaussian vector $\mathsf Z$ in $\R^d$ with covariance matrix $\Sigma$ and a vector $\mathsf v\ne0$ satisfy $\mathsf Z=\mathsf Z_0+X_0\mathsf v$, where $X_0=\la\Sigma^{-1}\mathsf v,\mathsf Z\ra/\la\Sigma^{-1}\mathsf v,\mathsf v\ra$ is a non-degenerate Gaussian variable that is independent of $\mathsf Z_0$. So $F=F_0+X_0f$ with a non-degenerate real Gaussian variable $X_0$ that is independent of the random function $F_0$. For fixed $F_0$ the set of all $y\in\R$ with $e^{2(F_0+yf)}g_0\in\cW$ is open. By Theorem~\ref{t:open}(a) every point of this set has a neighbourhood in which almost every $y$ is such that $g=e^{2(F_0+yf)}g_0$ satisfies $\liminf_{X\to\infty}\fp_\delta(g;X)\ge1-\delta$. So this holds for almost every $y$ in the set, and the second assertion follows from Fubini's theorem. The function $\fp_\delta(g;X)$ is a Borel function of $g$, because the $\lambda_j$ are continuous and the $\mathsf D_j$ are upper semicontinuous (Lemma~\ref{l:usc}). \qed
+
+\subsection{Proof of Theorem~\ref{t:four}}\label{ss:four}
+Let $f$ be as in the theorem, $d=d_1+d_2+d_3$ and $\mathsf q(\zeta)=d_1\zeta_1^2+d_2\zeta_2^2+d_3\zeta_3^2$. The means of $x_j^2$ and $x_1^4$ over $C_\zeta$ are $\frac12(1-\zeta_j^2)$ and $\frac38(1-\zeta_1^2)^2$. So on $\sph$
+\[
+b=\bar f=b^0+\frac{3d_4}8(1-\zeta_1^2)^2,\qquad b^0=\frac12(d-\mathsf q).
+\]
+We use the following facts from \cite{Iv}, where such functions are studied with $\eps$ in place of $d_4$. For $x\in\sph$ and $E\in\R$ we say that $(x,E)$ is regular for $b$ if $C_x\cap\{b=E\}$ consists of exactly four points and $\partial_\tau b\ne0$ at these points.
+\begin{itemize}
+\item[(F1)] Let $\rho\in(0,1)$. There are a compact interval $\mathcal I\subset(\min b^0,\max b^0)$ of positive length and a number $d_0>0$, which depend only on $d_1,d_2,d_3,\rho$, such that $(x,E)$ is regular for $b$ if $|d_4|<d_0$, $E\in\mathcal I$ and $|x_2|\ge\rho$ \cite[Lemmas~8.5 and~8.1(b)]{Iv}.
+\item[(F2)] Let $0<|d_4|<d_3-d_1$. There is a closed set $\mathsf N\subset\sph$ of measure zero such that for every $(x,E)$ that is regular for $b$ with $x\notin\mathsf N$ the values $|\partial_\tau b(\zeta_1)|$ and $|\partial_\tau b(\zeta_2)|$ at the four points $\pm\zeta_1,\pm\zeta_2$ are different \cite[Lemma~8.6]{Iv}.
+\end{itemize}
+
+The critical points of $b^0$ on $\sph$ are $\pm e_1$ (maximum), $\pm e_2$ (saddle) and $\pm e_3$ (minimum), and they are not degenerate. Since $b$ is even in each coordinate, for small $|d_4|$ it has exactly the same six critical points, of the same types. By Morse theory, for regular values $E$ between the minimum and the saddle value the set $\{b\le E\}$ consists of two antipodal discs around $\pm e_3$, and for regular values $E$ between the saddle value and the maximum the set $\{b\ge E\}$ consists of two antipodal discs around $\pm e_1$. So the condition in (H1) holds for all regular values $E$ in the range of $b$. The function $\varpi$ is real-analytic on the two intervals of regular values, and it tends to $+\infty$ at the saddle value, as in Section~\ref{ss:main}. So $\varpi'$ has only isolated zeros in these intervals.
+
+Let $\delta>0$ and let $C_0$ be the constant of Theorem~\ref{t:criterion}. We fix $\rho$ with $C_0\,\sigma\{|x_2|<\rho\}\le\frac\delta4$, and then $\mathcal I$ and $d_0\le d_3-d_1$ such that (F1) and the statements above hold for $|d_4|<d_0$. After decreasing $\mathcal I$ and $d_0$ we may assume that $\mathcal I$ is contained in the interior of the range of $b$ and does not contain the saddle value. Let $0<|d_4|<d_0$. We choose a compact set $\cK\subset\{|x_2|\ge\rho\}\setminus\mathsf N$ with $C_0\,\sigma(\sph\setminus\cK)\le\frac\delta2$, and a compact interval $\cE_1\subset\mathcal I$ of positive length without zeros of $\varpi'$. By (F1) and (F2) condition (H3) holds for $\cK$ and $\cG=\{1\}$. Moreover $\eta_\cG=\frac1{4\pi}\sigma\{b\in\cE_1\}>0$. We add finitely many compact intervals $\cE_2,\dots,\cE_L$ such that $\cE_1,\dots,\cE_L$ are disjoint, (H1) and (H2) hold and $\eta\le\frac18\eta_\cG$. This is possible, since only the critical values, the zeros of $\varpi'$ and small gaps have to be avoided. Theorem~\ref{t:criterion}(a) with $\delta_1=\min(\frac\delta2,\frac14\eta_\cG)$ gives $\delta_2\le\delta$ and the bound $\eta_\cG-2\eta-\delta_1\ge\frac12\eta_\cG=:c$ for almost every $t$ near $0$. As in Section~\ref{ss:main}, the assertion for almost every $\eps\in(0,\eps_0)$ follows by a covering argument. \qed
+
+\section{Remarks}\label{s:remarks}
+
+\begin{remark}[Potentials]\label{r:potential}
+Theorem~\ref{t:criterion}(a) and Proposition~\ref{p:most} hold also for the operators $-\Delta_{e^{2tf}g}+V$ with a fixed real function $V\in C^\infty(\sph)$ in place of $-\Delta_{e^{2tf}g}$. In Section~\ref{ss:quasi} the potential contributes the term $h^2e^{2h\nu f}V$ to the operator in \eqref{eq:pencil}. It is real and changes only the terms of order $h^2$ and higher. The other arguments do not change: Weyl's law with the remainder $O(X^{1/2})$ holds for these operators, and in Lemma~\ref{l:area} and in Section~\ref{ss:local} the potential is small compared with $\lambda$.
+\end{remark}
+
+\begin{remark}[Which functions $f$ are allowed]\label{r:limits}
+To obtain a portion close to $1$ from Theorem~\ref{t:criterion} one needs that for most values $E$ of $\bar f$ the great circles $C_x$ meet $\{\bar f=E\}$ in four points, except for a set of points $x$ of small area. This exceptional set always has positive area \cite[Remark~9.3]{Iv}. So for a single metric our method does not give $D(\varphi_j)=o(\lambda_j)$ along a set of indices of density one. For a general function $f$ the exceptional set is not small. For values $E$ close to a maximum of $\bar f$, for instance, many great circles do not meet the level set. Near the corresponding points $x$ the eigenfunctions are very small, and we have no better bound for the number of nodal domains than the one given by the area. It can also happen that $C_x$ meets $\{\bar f=E\}$ in eight or more points. Sums of four or more waves can have closed nodal lines with a positive density. For this reason we do not know whether \eqref{eq:law} fails for generic metrics in a full neighbourhood of $g_0$.
+\end{remark}
+
+\begin{remark}[Equal amplitudes]\label{r:liouville}
+The condition in (H3) that the two slopes are different is essential for our method. If $f=d_1x_1^2+d_2x_2^2+d_3x_3^2$, then the restriction of $\bar f$ to $C_x$ has the form $A+B\cos(2\tau-2\tau_0)$, and the slopes at the four points are equal in modulus for every $x$. The metric $e^{2\eps f}g_0$ agrees to first order in $\eps$ with the metric of the ellipsoid with the semi-axes $1+\eps d_1$, $1+\eps d_2$, $1+\eps d_3$, transported to $\sph$ by the central projection. On an ellipsoid the variables separate, and the nodal lines of the separated eigenfunctions cross each other. More generally, equal amplitudes occur on an open set only for Liouville metrics. \emph{Let $S_1,S_2$ be smooth functions on an open subset of a surface with $|\nabla S_1|=|\nabla S_2|=1$ and $dS_1\wedge dS_2\ne0$, and let $\rho>0$ be a smooth function with $\dv(\rho\nabla S_1)=\dv(\rho\nabla S_2)=0$. Then the metric is locally of the form $(\alpha_1(P_1)+\alpha_2(P_2))(dP_1^2+dP_2^2)$.} Here $dS_1,dS_2$ stand for two sheets of an invariant torus and $\rho$ for the common density. For the proof let $p_1=S_1+S_2$ and $p_2=S_1-S_2$. These functions have orthogonal gradients, and $|\nabla p_1|^2+|\nabla p_2|^2=4$. In the coordinates $(p_1,p_2)$ the metric is $A_1^2dp_1^2+A_2^2dp_2^2$ with $A_1^{-2}+A_2^{-2}=4$. From $\dv(\rho\nabla p_1)=\dv(\rho\nabla p_2)=0$ we get $\rho A_2/A_1=\beta_2(p_2)$ and $\rho A_1/A_2=\beta_1(p_1)$ with positive functions $\beta_1,\beta_2$. So $A_2^2/A_1^2=\beta_2/\beta_1$. With $dP_1=\beta_1^{1/2}dp_1$ and $dP_2=\beta_2^{1/2}dp_2$ the metric is $\frac{A_1^2}{\beta_1}(dP_1^2+dP_2^2)$, and $A_1^{-2}+A_2^{-2}=4$ gives $\frac{A_1^2}{\beta_1}=\frac14\bigl(\frac1{\beta_1}+\frac1{\beta_2}\bigr)$.
+\end{remark}
+
+\begin{remark}[Numerical evidence]\label{r:numerics}
+The effect is visible at moderate energies. Let $f=\frac83(x_3^4-x_1^4)$, so that $\bar f=b_2$ in the notation of Section~\ref{ss:longitude}, and let $f_1$ be a fixed random combination of all spherical harmonics of degree $1,\dots,5$ with $\max|f_1|=1$. We computed eigenfunctions of the metrics $g=e^{2(\eps f+\eps_1f_1)}g_0$, which have no symmetry, by the Galerkin method with spherical harmonics, and we counted their nodal domains on a grid. For $\eps=0.04$, $\eps_1=0.01$ and the $160$ eigenvalues with $|\sqrt\lambda-40|<1$ the mean value of $4\pi D(\varphi)/(\lambda\Area(g))$ was $0.017$, and the largest value was $0.031$. For $\eps=0.05$, $\eps_1=0.01$ and the $125$ eigenvalues with $|\sqrt\lambda-64|<\frac12$ the mean value was $0.010$, and the largest value was $0.022$. In the second example the clusters of eigenvalues, which come from the eigenvalues $n(n+1)$ of the round sphere, overlap. For Gaussian random spherical harmonics of degree $40$ and $64$ ($20$ samples each) the mean value of $D/n^2$ was $0.062$. The pairs of eigenvalues that belong to $T$ and $-T$ are also visible. In the second example we formed $60$ pairs of neighbouring values of $\sqrt\lambda$. The median of the distances within the pairs was $6\cdot10^{-9}$, while the median of the distances between a pair and the next one was $6\cdot10^{-3}$. The program and its output are in the directory \texttt{code/} that accompanies this paper. These computations are evidence only, and they are not used in the proofs.
+\end{remark}
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem{AS} H. Aiba and T. Suzuki, \emph{Nodal domain distribution for a nonintegrable two-dimensional anharmonic oscillator}, Phys. Rev. E \textbf{72} (2005), no.~6, 066214.
+
+\bibitem{Ar} V. I. Arnol'd, \emph{Small denominators and problems of stability of motion in classical and celestial mechanics}, Russian Math. Surveys \textbf{18} (1963), no.~6, 85--191.
+
+\bibitem{AK} J. Asch and A. Knauf, \emph{Quantum transport on KAM tori}, Comm. Math. Phys. \textbf{205} (1999), no.~1, 113--128.
+
+\bibitem{Be} M. V. Berry, \emph{Regular and irregular semiclassical wavefunctions}, J. Phys. A \textbf{10} (1977), no.~12, 2083--2091.
+
+\bibitem{BGS} G. Blum, S. Gnutzmann and U. Smilansky, \emph{Nodal domains statistics: a criterion for quantum chaos}, Phys. Rev. Lett. \textbf{88} (2002), no.~11, 114101.
+
+\bibitem{Bo} J. Bourgain, \emph{On toral eigenfunctions and the random wave model}, Israel J. Math. \textbf{201} (2014), no.~2, 611--630.
+
+\bibitem{BW} J. Buckley and I. Wigman, \emph{On the number of nodal domains of toral eigenfunctions}, Ann. Henri Poincar\'e \textbf{17} (2016), no.~11, 3027--3062.
+
+\bibitem{Ch} S. Y. Cheng, \emph{Eigenfunctions and nodal sets}, Comment. Math. Helv. \textbf{51} (1976), no.~1, 43--55.
+
+\bibitem{CJLS} D. Cianci, C. Judge, S. Lin and C. Sutton, \emph{Spectral multiplicity and nodal domains of torus-invariant metrics}, Int. Math. Res. Not. IMRN \textbf{2024}, no.~3, 2192--2218.
+
+\bibitem{CdV} Y. Colin de Verdi\`ere, \emph{Quasi-modes sur les vari\'et\'es riemanniennes}, Invent. Math. \textbf{43} (1977), no.~1, 15--52.
+
+\bibitem{Iv} Curated by Paata Ivanisvili, \emph{Small potentials on the sphere and eigenfunctions with few nodal domains}, companion preprint, 2026.
+
+\bibitem{DZ} S. Dyatlov and M. Zworski, \emph{Mathematical theory of scattering resonances}, Graduate Studies in Mathematics, vol.~200, American Mathematical Society, Providence, RI, 2019.
+
+\bibitem{EK} S. Eswarathasan and T. Kolokolnikov, \emph{Laplace--Beltrami spectrum of ellipsoids that are close to spheres and analytic perturbation theory}, IMA J. Appl. Math. \textbf{87} (2022), no.~1, 20--49.
+
+\bibitem{GT} D. Gilbarg and N. S. Trudinger, \emph{Elliptic partial differential equations of second order}, reprint of the 1998 edition, Classics in Mathematics, Springer, Berlin, 2001.
+
+\bibitem{Go} S. Gomes, \emph{Generic KAM Hamiltonians are not quantum ergodic}, Anal. PDE \textbf{16} (2023), no.~1, 119--171.
+
+\bibitem{GH} S. Gomes and A. Hassell, \emph{Semiclassical scarring on tori in KAM Hamiltonian systems}, J. Eur. Math. Soc. \textbf{24} (2022), no.~5, 1769--1790.
+
+\bibitem{Ha} A. Hassell, \emph{Ergodic billiards that are not quantum unique ergodic}, with an appendix by the author and L. Hillairet, Ann. of Math. (2) \textbf{171} (2010), no.~1, 605--618.
+
+\bibitem{He} Z. He, \emph{Global nodal gluing and corrected spectral lists near the spherical ellipsoid}, unrefereed manuscript, version~1.0, 1~December 2026, DOI 10.5281/zenodo.24701873 (the record has been removed from the repository; text at \url{https://worldresearchstate.com/research/papers/WRS-P001418/v/1/}).
+
+\bibitem{HS} M. Hitrik and J. Sj\"ostrand, \emph{Non-selfadjoint perturbations of selfadjoint operators in $2$ dimensions}~I, Ann. Henri Poincar\'e \textbf{5} (2004), no.~1, 1--73.
+
+\bibitem{Ho} L. H\"ormander, \emph{The spectral function of an elliptic operator}, Acta Math. \textbf{121} (1968), 193--218.
+
+\bibitem{In} M. Ingremeau, \emph{Local weak limits of Laplace eigenfunctions}, Tunis. J. Math. \textbf{3} (2021), no.~3, 481--515.
+
+\bibitem{JZ} J. Jung and S. Zelditch, \emph{Boundedness of the number of nodal domains for eigenfunctions of generic Kaluza--Klein $3$-folds}, Ann. Inst. Fourier (Grenoble) \textbf{70} (2020), no.~3, 971--1027.
+
+\bibitem{KW} P. Kurlberg and I. Wigman, \emph{Variation of the Nazarov--Sodin constant for random plane waves and arithmetic random waves}, Adv. Math. \textbf{330} (2018), 516--552.
+
+\bibitem{La} V. F. Lazutkin, \emph{KAM theory and semiclassical approximations to eigenfunctions}, with an addendum by A. I. Shnirelman, Ergebnisse der Mathematik und ihrer Grenzgebiete (3), vol.~24, Springer, Berlin, 1993.
+
+\bibitem{MMS} S. Maji, M. Mukherjee and S. Saha, \emph{Nodal domains on surfaces under perturbation: upper semicontinuity, Courant-sharpness, and boundary intersections}, preprint, arXiv:2507.04928v2, 2026.
+
+\bibitem{Mo} J. Moser, \emph{Regularization of Kepler's problem and the averaging method on a manifold}, Comm. Pure Appl. Math. \textbf{23} (1970), no.~4, 609--636.
+
+\bibitem{NS1} F. Nazarov and M. Sodin, \emph{On the number of nodal domains of random spherical harmonics}, Amer. J. Math. \textbf{131} (2009), no.~5, 1337--1357.
+
+\bibitem{NS2} F. Nazarov and M. Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the International Congress of Mathematicians (Hyderabad, 2010), vol.~III, Hindustan Book Agency, New Delhi, 2010, pp.~1450--1484; arXiv:1003.4237.
+
+\bibitem{NS3} F. Nazarov and M. Sodin, \emph{Asymptotic laws for the spatial distribution and the number of connected components of zero sets of Gaussian random functions}, Zh. Mat. Fiz. Anal. Geom. \textbf{12} (2016), no.~3, 205--278; arXiv:1507.02017.
+
+\bibitem{Pe} I. C. Percival, \emph{Regular and irregular spectra}, J. Phys. B \textbf{6} (1973), no.~9, L229--L232.
+
+\bibitem{Po} G. Popov, \emph{Invariant tori, effective stability, and quasimodes with exponentially small error terms}, I and II, Ann. Henri Poincar\'e \textbf{1} (2000), no.~2, 223--248 and 249--279.
+
+\bibitem{RS} \'A. Romaniega and A. Sartori, \emph{Nodal set of monochromatic waves satisfying the random wave model}, J. Differential Equations \textbf{333} (2022), 1--54.
+
+\bibitem{Sa} D. A. Salamon, \emph{The Kolmogorov--Arnold--Moser theorem}, Math. Phys. Electron. J. \textbf{10} (2004), Paper~3, 37~pp.
+
+\bibitem{SW} P. Sarnak and I. Wigman, \emph{Topologies of nodal sets of random band-limited functions}, Comm. Pure Appl. Math. \textbf{72} (2019), no.~2, 275--342.
+
+\bibitem{Sh} A. I. Shnirel'man, \emph{The asymptotic multiplicity of the spectrum of the Laplace operator}, Uspehi Mat. Nauk \textbf{30} (1975), no.~4(184), 265--266 (Russian); details in the addendum to \cite{La}.
+
+\bibitem{So1} M. Sodin, \emph{Lectures on random nodal portraits}, Probability and statistical physics in St.~Petersburg, Proc. Sympos. Pure Math., vol.~91, American Mathematical Society, Providence, RI, 2016, pp.~395--422 (we use the numbering of the author's version).
+
+\bibitem{So2} M. Sodin, \emph{Nodal sets of random spherical harmonics} (joint work with F. Nazarov), slides of a talk, Workshop on Mathematical Physics, Les Diablerets, February 2020, \url{https://www.unige.ch/math/mpseminar/Events/Diablerets2020/slides/LesDiablerets_2020_Sodin.pdf}.
+
+\bibitem{TW} L. E. Thomas and S. R. Wassell, \emph{Semiclassical approximation for Schr\"odinger operators on a two-sphere at high energy}, J. Math. Phys. \textbf{36} (1995), no.~10, 5480--5505.
+
+\bibitem{We} A. Weinstein, \emph{Asymptotics of eigenvalue clusters for the Laplacian plus a potential}, Duke Math. J. \textbf{44} (1977), no.~4, 883--892.
+
+\bibitem{Zw} M. Zworski, \emph{Semiclassical analysis}, Graduate Studies in Mathematics, vol.~138, American Mathematical Society, Providence, RI, 2012.
+
+\end{thebibliography}
+
+\end{document}

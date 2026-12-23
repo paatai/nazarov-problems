@@ -75,3 +75,80 @@ M1, in two parts). Every required fix is applied with the auditor's exact replac
 
 Not applied (optional): audit 1 O1–O4; audit 2 O1 and O2.
 
+## Version 2.1 (2026-12-21 23:15 PT): credits only
+| Location | Change |
+|---|---|
+| First page | version number and date |
+| §1.4, after the first paragraph | new paragraph: the skeleton is the Weinstein skeleton of ℂP¹ \ A; Tyurin's papers [Tyu15, Tyu23, Tyu25]; his examples N = 2 and N equally spaced points on a great circle; his statement on generic sections of O(3) holds only for a part of the configurations |
+| §1.4, sentence on novelty | "… Theorem 1.8(c) and Theorem 1.9 are new." → "… Theorem 1.8(c) and Theorem 1.9 are new, apart from the examples of Tyurin mentioned above." |
+| §7.1 | new first sentence: "For equally spaced points on the equator the following description of the skeleton is due to Tyurin [Tyu15, Section 3]." |
+| Acknowledgments | sentence replaced |
+| References | [Tyu15], [Tyu23], [Tyu25] added |
+
+# Version 3 (22 December 2026, PT): new version
+
+Version 2.1 is in the git history: `git show 6cd191ba:paper/sphere-skeletons/main.tex` (md5 1b3e96fe8ac357b976d45b2a1213bb2e, 34 pp.). Version 3 has 42 pp. Reasons: Question 12.6 is now answered for three points
+(the second half of Conjecture 10.1 of version 2.1 is a theorem), vertices of degree one are excluded for every N, and `paper/skeleton-topology` (version 3) cites the theorem on domains of area at most 2π. Sources and checks: `STATUS.md`.
+
+## New in version 3 (numbers of version 3)
+- Theorem 1.8(c): the complete list for N = 3, and Theorem 1.10 (three points; new content under the old number); Section 10 (Lemmas 10.1–10.5, Remark 10.6, Figure 2).
+- Theorem 1.11 (no vertex of degree one; both sides of a loop saddle contain points of A), Sections 9.1 and 9.2.
+- Theorem 1.12 (one sink), Section 8: Proposition 8.1 (inequality for meromorphic functions), Lemma 8.2 (Neumann function), Lemma 8.3 (comparison), Proposition 8.4 (classical solutions).
+- Theorem 1.13 (degree two for every N ≥ 4, loop saddles for every N ≥ 13), Sections 9.3 and 9.4.
+- Corollary 11.15 (end points of the separatrices in the normal form).
+- Section 1.7: paragraphs on rational Newton flows [JJT91], on the narrow escape problem and on Neumann eigenfunctions; the sentence on Tyurin's statement for generic sections of O(3) is now exact.
+- Section 13 (open problems) is rewritten. Definition 1.1 now defines "loop saddle", J_s and the degree of a local maximum for every configuration with nondegenerate critical points.
+- References [DJYZ26], [JJT91], [Pom92], [SSH06]. Subject classes and keywords.
+
+## Removed from version 2.1 (numbers of version 2.1)
+- Theorem 1.4(e) (area 2θ/N of a region with a pendant vertex) and its proof: there are no vertices of degree one (Theorem 1.11).
+- Theorem 1.10(a)–(c) and Sections 8.4–8.6: Lemmas 8.15–8.18, 8.20, Theorems 8.19 and 8.21, Propositions 8.22 and 8.23, Remark 8.24. Everything that they say about skeletons of three points is contained in Theorems 1.8(c) and 1.10 of version 3: almost every configuration is
+  Morse–Smale (8.21), one maximum gives the figure-eight and the dumbbell does not occur (8.19), statements (B) and (B') (8.22) are true, the walls (8.23) are special cases. The Tube Lemma 8.16 (for every N) is not needed any more.
+- Conjecture 10.1: proved. Question 10.3 (simple zero graphs): answered for N = 3; for N ≥ 4 see Theorem 1.13(a) and the discussion after Question 13.1.
+
+## Old and new numbers
+| Version 2.1 | Version 3 |
+|---|---|
+| Definitions 1.1, 1.2, Remark 1.3, Theorem 1.4(a)–(d), Propositions 1.5, 1.6, Theorems 1.7, 1.9 | the same |
+| Theorem 1.4(e) | removed (no such vertices, Theorem 1.11) |
+| Theorem 1.4(f) | Theorem 1.4(e) |
+| Theorem 1.8 | Theorem 1.8, part (c) stronger |
+| Theorem 1.10 (three points) | Theorems 1.8(c) and 1.10, stronger |
+| Sections 1.4, 1.5, 1.6 | Sections 1.7, 1.8, 1.9 |
+| Sections 2–7 with all lemmas, remarks and equations (2.1–2.5, 3.1, 3.2, 4.1–4.4, 5.1–5.6, 6.1, 6.2) | the same; new Remark 4.5 (= Remark 10.2 of version 2.1) |
+| 8.n for n = 1,…,14 (Proposition 8.1, …, Theorem 8.14) and equations (8.1)–(8.7) | 11.n and (11.1)–(11.7) |
+| 8.15–8.24 | removed, see above |
+| Section 9 (numerical evidence), Table 1 | Section 12, Table 1 |
+| Section 10, Conjecture 10.1 | Section 13; Theorem 1.8(c) |
+| Remark 10.2 | Remark 4.5 |
+| Question 10.3 | Question 13.1 and the text after it |
+| Question 10.4 | Question 13.3 |
+
+## Edits inside text that is taken over from version 2.1
+Sections 2, 5 and 7, and the statements 1.4(a)–(d), 1.5–1.7 and 1.9 are copied line by line, with these changes: "[Iva3, Section 2.4]" is now "[Iva3, Section 3.4]" (Section 2.4); Theorem 1.4(d) uses the definition of a loop saddle. Section 3: the last paragraph. Section 4: the proof of the old part (e)
+is deleted, "(f)" is "(e)". Section 6: the proof of Theorem 1.8 is divided into three subsections (N ≤ 2; the family A_t; the six maps), with new first sentences. Section 11: headings and first paragraph. Section 12: one sentence deleted, two added. Remark 1.3(b): one reference. `code/` is unchanged.
+
+## Version 3, final: merge of the two paper audits (22 December 2026)
+Before: draft of 03:06 PT, `main.tex` md5 10a062aca26d7f8357bb91f1690e4d29, 42 pp. After: md5 4bad7168942ba66543cf07d4c0db91fb, 44 pp. No number of a statement changes; new: Theorem 1.12(d) and Remark 9.1; removed: Question 13.4 (the last question), with its subsection "One sink".
+Reports: `AUDIT_paper_1_v3.md` (findings 1–3), `AUDIT_paper_2_v3.md` (m1–m11).
+
+| Finding | Location | Change |
+|---|---|---|
+| Audit 1, finding 1 = audit 2, m1 | Section 9.3, "The degree of 0" | the ascending separatrix comes from 0 because the descending separatrices of s^± lie on J; this holds after the perturbation as well (text of audit 2) |
+| Audit 1, finding 2; audit 2, m2 | Theorem 1.12(c) and its proof | new statement and proof (audit 1, optional addition): for caps the conclusions of (b) hold exactly up to the area 3π. The sentence with "if and only if c² > 3" is gone |
+| Audit 1, optional addition; `SECOND_CHECK_sharp_area.md` | abstract; Theorem 1.12(d); text after the theorem; Section 8.2; Section 13 | the constant 2π is best possible, and so is π/2 in Proposition 8.1; complete proof with the additional reason O1 of the second check. Question 13.4 and the numerical sentence on the area 2.964π are removed |
+| Audit 1, finding 3 | Section 1.7 | polynomials: Marin [Mar87]; Shub, Tischler and Williams [STW88] |
+| Audit 2, m3 | abstract, Section 1.1 | "vertices" and "isthmuses" only for flows without saddle connections |
+| Audit 2, m4 | Sections 1.8, 12 | no statement on how rare loop saddles are for N ≥ 13 |
+| Audit 2, m5 | Section 1.5, beginning of Section 10 | the direction of the crossing changes at the critical point and at one further point |
+| Audit 2, m6 | text after Theorem 1.12; list of new results in Section 1.7 | credit to [Iva3], Proposition 2.5(c) and Section 2; "Theorem 1.12(b),(d)" instead of "Theorem 1.12" |
+| Audit 2, m7 | Section 1.7 | the statement of [Tyu15, Section 3] on generic polynomials of degree N, and why it is not true for a generic polynomial |
+| Audit 2, m8 (with audit 1, finding 3) | Section 1.7 | [JJT91, Theorems 1.1, A and B]; [JJT88, Example 3.1] for cubic polynomials |
+| Audit 2, m9 | Section 1.7 | Griffin, McConnell and Verchota [GMV93], Theorem 2.1 |
+| Audit 2, m10 | Section 9.1 | the ascending separatrices do not meet J_s; with s they form a curve that crosses J_s at s |
+| Audit 2, m11 | Section 9.3 | 𝒬 instead of 𝒪 for the domain bounded by J |
+| Audit 2, optional diff 2; `SECOND_CHECK_optional.md`, part A | Remark 9.1; text after Theorem 1.13; text after Question 13.1 | for N = 4 the configuration of Section 9.3 is Morse–Smale; so 𝒯₄ contains a map with a vertex of degree two, and zero graphs are not always simple |
+| Writer | text after Theorem 1.13; after Question 13.2 | "We do not know whether …" → "our proof does not show that …"; "For 4 ≤ N ≤ 12 we do not know the answer" → "The case 4 ≤ N ≤ 12 is not treated here" (reasons: `STATUS.md`, Section 2, items 4 and 5) |
+| – | references | new: [GMV93], [JJT88], [Mar87], [STW88] |
+
+Not used: audit 2, optional diff 1 (area slightly less than 3π; contained in Theorem 1.12(d)).

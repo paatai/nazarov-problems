@@ -1,0 +1,2 @@
+tested 12604644 max of n D^2/log(5+|log2(d/D)|): 34.161
+rankings one-to-one: ok

@@ -1,0 +1,18 @@
+K (15,60): 95 terms, K=11: (C1), (C2), (C3) OK  [0s]
+K (17,60): 77 terms, K=11: (C1), (C2), (C3) OK  [1s]
+K (19,60): 86 terms, K=12: (C1), (C2), (C3) OK  [1s]
+K (21,60): 95 terms, K=13: (C1), (C2), (C3) OK  [2s]
+K (23,60): 106 terms, K=14: (C1), (C2), (C3) OK  [2s]
+K (25,60): 117 terms, K=15: (C1), (C2), (C3) OK  [3s]
+K (27,60): 127 terms, K=16: (C1), (C2), (C3) OK  [3s]
+K (31,60): 152 terms, K=18: (C1), (C2), (C3) OK  [4s]
+K printed example (15,56), read from main.tex: 26 terms, K=8, equal to the file; (C1), (C2), (C3) OK  [4s]
+F (i) n=1: the denominator contains the factor T exactly 1 time(s)
+F (i) n=0,...,12: numerator over the least common multiple positive on [0,oo)  [4s]
+F (ii) n=13,...,321: N_1(xi_n,T)>0 on [0,oo)  [5s]
+F (ii) xi=168+X: all coefficients of [...]^40 N_1 are >=0, constant term >0 (degree of N_1: 13)  [6s]
+F remark: N_1(xi_n,T)<0 for some T>=0 exactly for n=3,...,12 among n<=12 (T with the smallest value on a grid): {0: None, 1: None, 2: None, 3: '399/4', 4: '399/4', 5: '399/4', 6: '45/4', 7: '73/4', 8: '133/4', 9: '165/4', 10: '193/4', 11: '121/4', 12: '131/4'} ; N_1(xi_3,0) = -18045917/164062500
+  also n=322,...,1500 directly: True  [6s]
+D (31,91): 27 numbers, equal to the printed ones; strict dual certificate OK (l<160 one by one, l>=160 by signs)  [9s]
+D (61,97): 19 numbers, equal to the printed ones; strict dual certificate OK (l<280 one by one, l>=280 by signs)  [11s]
+ALL CHECKS PASSED

@@ -1,0 +1,11 @@
+--- a/main.tex
++++ b/main.tex
+@@ -143,7 +143,7 @@
+ With $b$ scales one can treat $k<2^b$ letters. The places are random only on the scale of the square root of the length. Therefore the length of $W_{j+1}^\pm$ must be larger than the square of the length of $W_j^\pm$, and this leads to the power $n^{1/(2^b-1)}$.
+ 
+ \subsection{What remains open}
+-The order of $\log T(n)$ in \eqref{eq:Tn} is not known, and Theorem~\ref{thm:main} says nothing about it. For fixed $k\ge2$ we do not know the right order of the tolerance. By Theorem~\ref{thm:main}(c) it must be below $\exp(-n^{\kappa-o(1)})$, and $\exp(-Cn^{1/3})$ is enough already for single letters. We do not know whether statistics of two letters permit a larger tolerance than single letters. The least number of letters for which an accuracy $\exp(-(\log n)^A)$ is possible is also not known; see Corollary~\ref{cor:size}.
++The order of $\log T(n)$ in \eqref{eq:Tn} is not known, and Theorem~\ref{thm:main} says nothing about it. For fixed $k\ge2$ we do not know the right order of the tolerance. By Theorem~\ref{thm:main}(c) it must be below $\exp(-n^{\kappa-o(1)})$, and $\exp(-Cn^{1/3})$ is enough already for single letters. We do not know whether statistics of two letters permit a larger tolerance than single letters. Statistics of three letters do. One step of the induction in \cite{BVW} (Proposition~36, started with Lemma~42 and $R=\lceil n^{10/11}\rceil$) gives for any two different words of length $n$ a product of at most three letters of the trace, with blanks read as zeros, whose means differ by at least $\exp(-C_qn^{10/33})$. After $j$ steps one has at most $3^j$ letters and the exponent $\frac13(\frac{10}{11})^j$. The least number of letters for which an accuracy $\exp(-(\log n)^A)$ is possible is also not known; see Corollary~\ref{cor:size}.
+ 
+ \section{Preliminaries}\label{sec:prelim}
+ 

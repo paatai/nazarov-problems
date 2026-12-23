@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+Claims (N066, Question 12.4 of Nazarov-Sodin-Volberg, partial): P{N_z >= N} >= exp(-C N^{7/5}) for all N >= 1 (before: exp(-N^2 log N / 2 - 4N^2)); with the verified upper bound C exp(-cN) the power of N is in [1, 7/5]. Theorem 2: a stable deterministic tree of N = 2^n - 1 neighbours. The order stays open.
+Time: Tue Dec 22 04:06:39 AM PST 2026
+md5 constructor_A.md: 70989434fde921c331ade4e5b2ed5fa3
+md5 blind_statements_A.md: 2995fa9e8d9c4dd9f46fe11bcbbe12d8

@@ -1,0 +1,32 @@
+Curated by Paata Ivanisvili
+Output of full_construction_gauss.py (five sets of parameters)
+
+alpha=0.5 bumps=3 K_k=8.0 B=8.0 kappa=0.1 lambda=4 K=4 nu=4:  max b_n/(A M_n) = 2.76   sup_x sum n^a M_n = 72.17
+   stage 0: sup|g_i|/A_i = 1.0000   at x = 0.25000
+   stage 1: sup|g_i|/A_i = 0.6031   at x = 0.05548
+   stage 2: sup|g_i|/A_i = 0.1625   at x = 0.06943
+   stage 3: sup|g_i|/A_i = 0.0350   at x = 0.13989
+   sup_x sum n^a P(mixture > n) = 248.21 (first 3 stages)
+alpha=0.5 bumps=3 K_k=8.0 B=16.0 kappa=0.1 lambda=4 K=8 nu=4:  max b_n/(A M_n) = 2.76   sup_x sum n^a M_n = 72.17
+   stage 0: sup|g_i|/A_i = 1.0000   at x = 0.25000
+   stage 1: sup|g_i|/A_i = 0.8377   at x = 0.05554
+   stage 2: sup|g_i|/A_i = 0.0618   at x = 0.13992
+   sup_x sum n^a P(mixture > n) = 213.63 (first 2 stages)
+alpha=1.0 bumps=3 K_k=8.0 B=8.0 kappa=0.1 lambda=4 K=4 nu=4:  max b_n/(A M_n) = 2.77   sup_x sum n^a M_n = 3246.80
+   stage 0: sup|g_i|/A_i = 1.0000   at x = 0.25000
+   stage 1: sup|g_i|/A_i = 0.4257   at x = 0.11108
+   stage 2: sup|g_i|/A_i = 0.3085   at x = 0.05560
+   stage 3: sup|g_i|/A_i = 0.1325   at x = 0.06946
+   stage 4: sup|g_i|/A_i = 0.0352   at x = 0.06995
+   sup_x sum n^a P(mixture > n) = 10746.75 (first 4 stages)
+alpha=1.0 bumps=4 K_k=8.0 B=16.0 kappa=0.05 lambda=8 K=4 nu=6:  max b_n/(A M_n) = 2.77   sup_x sum n^a M_n = 3246.81
+   stage 0: sup|g_i|/A_i = 1.0000   at x = 0.25000
+   stage 1: sup|g_i|/A_i = 0.2437   at x = 0.05554
+   stage 2: sup|g_i|/A_i = 0.1377   at x = 0.02780
+   stage 3: sup|g_i|/A_i = 0.0189   at x = 0.02753
+   sup_x sum n^a P(mixture > n) = 19195.65 (first 3 stages)
+alpha=0.5 bumps=6 K_k=8.0 B=8.0 kappa=0.05 lambda=4 K=8 nu=4:  max b_n/(A M_n) = 2.63   sup_x sum n^a M_n = 80.10
+   stage 0: sup|g_i|/A_i = 1.0000   at x = 0.25000
+   stage 1: sup|g_i|/A_i = 0.1787   at x = 0.00781
+   stage 2: sup|g_i|/A_i = 0.0876   at x = 0.00696
+   sup_x sum n^a P(mixture > n) = 464.94 (first 2 stages)

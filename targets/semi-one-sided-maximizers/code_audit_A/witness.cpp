@@ -1,0 +1,7 @@
+// Curated by Paata Ivanisvili
+// Prints the atoms (angle/2pi, mass) of the best measure found for one K and M.   usage: witness seconds seed M K...
+#include "../../semi-one-sided-5/code_audit_A/engine.hpp"
+#include <chrono>
+int main(int c, char**a){ double T=atof(a[1]); std::mt19937_64 rng(atoi(a[2])); R M=atof(a[3]); std::vector<int> K; for(int i=4;i<c;i++) K.push_back(atoi(a[i])); int N=K.back(), n=K.size(); std::uniform_real_distribution<double> Un(0,1); std::normal_distribution<double> G; Prob P(0,M,K); R bf=-1e9L; std::vector<R> bx; auto t0=std::chrono::steady_clock::now(); long r=0;
+  while(std::chrono::duration<double>(std::chrono::steady_clock::now()-t0).count()<T){ int j=1+rng()%N; std::vector<R> x(2*j); R wd=rng()%2?1:.05+.95*Un(rng); int gg=K[rng()%n]; bool lat=rng()%2; for(int i=0;i<j;i++){ x[i]=G(rng); x[j+i]=lat?PI2*(rng()%gg)/gg+.03*G(rng):PI2*wd*Un(rng); } R f=P.maximize(x,200); r++; if(f>bf){ bf=f; bx=x; } }
+  std::vector<R> th,ms; P.split(bx,th,ms); std::vector<std::pair<R,R>> A; for(size_t i=0;i<th.size();i++) if(ms[i]>1e-7L*M){ R t=fmodl(th[i]/PI2,1); if(t<0) t+=1; bool hit=false; for(auto&p:A) if(fabsl(remainderl(p.first-t,1))<1e-6L){ p.second+=ms[i]; hit=true; } if(!hit) A.push_back({t,ms[i]}); } std::sort(A.begin(),A.end()); printf("%d",n); for(int k:K) printf(" %d",k); printf(" %.10Lg %zu",M,A.size()); for(auto&p:A) printf(" %.12Lf %.12Lf",p.first,p.second); puts(""); fprintf(stderr,"K..%d M=%.3Lf: gap %.6Lf, %ld runs\n",N,M,bf,r); }

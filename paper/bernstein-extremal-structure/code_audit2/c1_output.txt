@@ -1,0 +1,8 @@
+quadrature X=6.0 N=120: c_1=2.722044745 c_3=13.522454 | u(X)-X-c1/X-c3/X^3 = 0.0127 (err of psi 5.4e-11)
+quadrature X=6.0 N=240: c_1=2.722044746 c_3=13.522454 | u(X)-X-c1/X-c3/X^3 = 0.0127 (err of psi 5.4e-11)
+quadrature X=8.0 N=240: c_1=2.721437928 c_3=13.494725 | u(X)-X-c1/X-c3/X^3 = 0.0121 (err of psi 3.6e-9)
+quadrature X=10.0 N=300: c_1=2.721362338 c_3=13.489095 | u(X)-X-c1/X-c3/X^3 = 0.00514 (err of psi 8.5e-8)
+alternation points k=2..8: c_1 = 2.72134427
+alternation points k=3..8: c_1 = 2.72134225
+alternation points k=4..8: c_1 = 2.72133441
+alternation points k=5..8: c_1 = 2.72130534

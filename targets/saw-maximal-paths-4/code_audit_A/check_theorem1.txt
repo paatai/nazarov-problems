@@ -1,0 +1,9 @@
+A  Lemma 3.1: 240 random open paths (d=2,3,4), all subsets J of up to 7 bumps, 5286 paths t^J: open, self-avoiding, different, J recovered: OK; largest number of supports met / bound 8d(d-1): {2: (5, 16), 3: (7, 48), 4: (15, 96)}
+B  Lemma 3.2: {3: {'paths': 300, 'excluded': 2, 'multiplicity': 5, 'bound': 12, 'steps_without_e': 0, 'steps': 17700}, 4: {'paths': 120, 'excluded': 2, 'multiplicity': 4, 'bound': 16, 'steps_without_e': 0, 'steps': 7080}, 5: {'paths': 60, 'excluded': 2, 'multiplicity': 3, 'bound': 20, 'steps_without_e': 0, 'steps': 2940}, 2: {'paths': 200, 'excluded': 2, 'multiplicity': 4, 'bound': 8, 'steps_without_e': 3317, 'steps': 11800}}
+   d=2, staircase: 37 of 37 inner steps have no admissible direction (so the lemma needs d>=3)
+C  Section 3.4: 660 random finite connected sets (d=2,3,4; with holes): G is the boundary of the filled set, *-connected, |G|/|C'|^((d-1)/d) >= 3.618, smallest |G|-1-(k+k') = 1: OK
+D  d=3: log10 q_0 = -36.7; union bound <= e^-n for n >= 18; sum over b >= B at most e^-B for B >= 1; 2^(n/(64d^2)-2) >= 2^(n/(65d^2)) for n >= 74880 (search: 75001)
+D  d=4: log10 q_0 = -52.8; union bound <= e^-n for n >= 18; sum over b >= B at most e^-B for B >= 1; 2^(n/(64d^2)-2) >= 2^(n/(65d^2)) for n >= 133120 (search: 134001)
+D  d=5: log10 q_0 = -69.8; union bound <= e^-n for n >= 18; sum over b >= B at most e^-B for B >= 1; 2^(n/(64d^2)-2) >= 2^(n/(65d^2)) for n >= 208000 (search: 208001)
+D  d=10: log10 q_0 = -164.2; union bound <= e^-n for n >= 18; sum over b >= B at most e^-B for B >= 1; 2^(n/(64d^2)-2) >= 2^(n/(65d^2)) for n >= 832000 (search: 832001)
+ALL CHECKS PASSED

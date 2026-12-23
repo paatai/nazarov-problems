@@ -1,0 +1,65 @@
+Curated by Paata Ivanisvili
+Output of check_audit.py (21 December 2026)
+(1) Lambda in interval arithmetic
+  3              Lambda = 0.5000000000  linear system 0.5000000000  formula 0.5  ok
+  4              Lambda = 0.3333333333  linear system 0.3333333333  formula 0.33333333333  ok
+  5              Lambda = 0.2500000000  linear system 0.2500000000  formula 0.25  ok
+  6              Lambda = 0.2000000000  linear system 0.2000000000  formula 0.2  ok
+  2+sqrt3        Lambda = 0.5000000000  linear system 0.5000000000  formula 0.5  ok
+  (5+sqrt21)/2   Lambda = 0.3333333333  linear system 0.3333333333  formula 0.33333333333  ok
+  (3+sqrt13)/2   Lambda = 0.5182333987  linear system 0.5182333987  formula 0.51823339874  ok
+  2+sqrt5        Lambda = 0.3618033989  linear system 0.3618033989  formula 0.36180339887  ok
+  (5+sqrt29)/2   Lambda = 0.2742781353  linear system 0.2742781353  formula   ok
+  1+sqrt2        Lambda = 0.8535533906  linear system 0.8535533906  formula 0.85355339059  ok
+  (3+sqrt5)/2    Lambda = 1.0000000000  linear system 1.0000000000  formula 1.0  ok
+  x^3-5x^2+1     Lambda = 0.3333333333  linear system 0.3333333333  formula 0.33333333333  ok
+  x^3-5x^2-1     Lambda = 0.3125870975  linear system 0.3125870975  formula   ok
+  x^4-4x^3+1     Lambda = 0.5000000000  linear system 0.5000000000  formula 0.5  ok
+  x^4-5x^3-1     Lambda = 0.3269998731  linear system 0.3269998731  formula   ok
+(2) families of Corollary 3, D = 2..14
+  x^D-5x^(D-1)+1: Pisot, irreducible, > 2 for D = 2..14; smallest dimension sum used 1.010831
+  x^D-5x^(D-1)-1: Pisot, irreducible, > 2 for D = 2..14; smallest dimension sum used 1.0517251
+  x^D-4x^(D-1)+1: Pisot, irreducible, > 2 for D = 2..14; smallest dimension sum used 1.0
+  d_a, d_b, sum for (3+sqrt13)/2, 2+sqrt5: 0.58015444 0.48014003 1.0602945
+  integers 3,4: dimension sum 1.1309298
+  integers 3,5: dimension sum 1.0616063
+  integers 3,6: dimension sum 1.0177826
+  integers 3,7: dimension sum 0.98713694
+  Theorem 5 example: product 0.25599806  dimension sum 1.5066497
+  (1+sqrt2, 5): product 1.2426407  Lambda sum 1.1035534
+(3) Step 1 with exact integer parts, random digit strings
+  P=[1, -3, -1], w=1: short part in [-0.0917,0.4256] of [-0.0925,0.4258], w*Lambda=0.5182
+  P=[1, -4, -1], w=1: short part in [-0.0558,0.3057] of [-0.0559,0.3059], w*Lambda=0.3618
+  P=[1, -5, 0, 0, 1], w=1: short part in [0.0001,0.3263] of [0.0000,0.3333], w*Lambda=0.3333
+  P=[1, -5, 0, -1], w=1: short part in [-0.0514,0.2531] of [-0.0563,0.2563], w*Lambda=0.3126
+  P=[1, -4, 1], w=1: short part in [0.0004,0.4940] of [0.0000,0.5000], w*Lambda=0.5000
+  P=[1, -7, 2, -1], w=2: short part in [-0.0425,0.4433] of [-0.0445,0.4445], w*Lambda=0.4890
+  P=[1, -9, 0, 3], w=3: short part in [0.0005,0.5810] of [0.0000,0.6000], w*Lambda=0.6000
+(4) length of a cover of C_a + lambda*C_b at lambda = s_l/t_k, against L*(diam + 2/t_k) with L = Lambda_1+Lambda_2
+  (3+sqrt13)/2, 2+sqrt5  k=3 l=3 lambda=1.5525: cover/diam 0.6423 (bound 0.9282); nearby lambda*1.07: 0.6916
+  (3+sqrt13)/2, 2+sqrt5  k=5 l=4 lambda=0.6029: cover/diam 0.6540 (bound 0.8871); nearby lambda*1.07: 0.6983
+  (3+sqrt13)/2, 2+sqrt5  k=6 l=5 lambda=0.7732: cover/diam 0.6006 (bound 0.8820); nearby lambda*1.07: 0.6495
+  (3+sqrt13)/2, 2+sqrt5  k=7 l=6 lambda=0.9917: cover/diam 0.5451 (bound 0.8806); nearby lambda*1.07: 0.6183
+  3, (5+sqrt21)/2        k=3 l=3 lambda=0.7490: cover/diam 0.6616 (bound 0.8569); nearby lambda*1.07: 0.6997
+  3, (5+sqrt21)/2        k=4 l=4 lambda=1.1962: cover/diam 0.6367 (bound 0.8396); nearby lambda*1.07: 0.7176
+  3, (5+sqrt21)/2        k=6 l=5 lambda=0.6368: cover/diam 0.6410 (bound 0.8343); nearby lambda*1.07: 0.6998
+  3, (5+sqrt21)/2        k=7 l=6 lambda=1.0170: cover/diam 0.5992 (bound 0.8336); nearby lambda*1.07: 0.6721
+  4, 2+sqrt3             k=3 l=4 lambda=0.8965: cover/diam 0.3943 (bound 0.8436); nearby lambda*1.07: 0.4249
+  4, 2+sqrt3             k=4 l=5 lambda=0.8364: cover/diam 0.3745 (bound 0.8360); nearby lambda*1.07: 0.4017
+  4, 2+sqrt3             k=5 l=6 lambda=0.7804: cover/diam 0.3482 (bound 0.8340); nearby lambda*1.07: 0.3880
+  4, 2+sqrt3             k=6 l=7 lambda=0.7281: cover/diam 0.3408 (bound 0.8335); nearby lambda*1.07: 0.3720
+(5) pairs of Pisot numbers of degree <= 2, both > 2
+  number of Pisot numbers of degree <= 2 in (2,26): 647
+   {'all': 888, 'thm5': 18, 'thm1': 373, 'thm1_int2': 3, 'thm1_int1': 33, 'thm1_int0': 337, 'rest': 497, 'variant': 159} ; left over: 338
+(6) theta = 1+sqrt2: smallest norms of r/P for integer sequences r with sum |r| <= 3
+   smallest: [(0.853553, (1,)), (1.146447, (1, -1, -1, 1, 2)), (1.207107, (1, 1, 1)), (1.207107, (1, -1, 1))]  (2+sqrt2)/4 = 0.853553
+   overlap of two clusters at distance >= 25: at most 0.00827
+   1/a = 1+sqrt2, 1/b = 3: (1/a-2)(1/b-2) = 0.4142, Lambda sum = 1.3536, d_a+d_b = 1.41737
+   1/a = 1+sqrt2, 1/b = 4: (1/a-2)(1/b-2) = 0.8284, Lambda sum = 1.1869, d_a+d_b = 1.28644
+   1/a = 1+sqrt2, 1/b = 5: (1/a-2)(1/b-2) = 1.2426, Lambda sum = 1.1036, d_a+d_b = 1.21712
+   1/a = 1+sqrt2, 1/b = 6: (1/a-2)(1/b-2) = 1.6569, Lambda sum = 1.0536, d_a+d_b = 1.17329
+   1/a = 1+sqrt2, 1/b = 7: (1/a-2)(1/b-2) = 2.0711, Lambda sum = 1.0202, d_a+d_b = 1.14265
+   1/a = 1+sqrt2, 1/b = 8: (1/a-2)(1/b-2) = 2.4853, Lambda sum = 0.9964, d_a+d_b = 1.11977
+   1/a = 1+sqrt2, 1/b = 25: (1/a-2)(1/b-2) = 9.5269, Lambda sum = 0.8952, d_a+d_b = 1.00178
+   1/a = 1+sqrt2, 1/b = 26: (1/a-2)(1/b-2) = 9.9411, Lambda sum = 0.8936, d_a+d_b = 0.99919
+   3+sqrt5, c = (theta-1)/P'(theta): sum of ||c theta^n||, |n| <= 60: 0.447213573984  1/sqrt5 = 0.4472135955  dimension sum with 1/a = 3: 1.0496054

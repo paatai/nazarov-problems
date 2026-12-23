@@ -1,0 +1,13 @@
+1. inequality (d) and monotonicity: delta^(n)_i nonincreasing in n; quotient nondecreasing in i
+   beta=0.1: max(delta^(n')/delta^(n) - 1) = 0.00e+00, max relative decrease of the quotient in i = -6.92e-05, residual 6.7e-16
+   beta=0.5: max(delta^(n')/delta^(n) - 1) = 0.00e+00, max relative decrease of the quotient in i = -2.61e-04, residual 2.4e-15
+   beta=0.9: max(delta^(n')/delta^(n) - 1) = 0.00e+00, max relative decrease of the quotient in i = -3.68e-04, residual 1.8e-14
+2. Lemma 4.1 with random nondecreasing v (and a control with random nonmonotone v)
+   beta=0.2: max relative decrease of e_i/d_i = -3.39e-02 (<= 0 expected); control 1.22e+01; residual 4.6e-15
+   beta=0.7: max relative decrease of e_i/d_i = -2.50e-02 (<= 0 expected); control 1.33e+00; residual 1.2e-13
+3. w = 1: delta^(n)_i, i = 1, 5, 20, for growing n, and lambda_n -> 0
+   beta=0.5 n=25: 0.887290 0.746435 0.765578  lambda_n = 0.98337
+   beta=0.5 n=50: 0.882971 0.727860 0.618966  lambda_n = 0.85184
+   beta=0.5 n=100: 0.880614 0.718686 0.583383  lambda_n = 0.73925
+   beta=0.5 n=200: 0.879301 0.713830 0.568191  lambda_n = 0.64230
+   beta=0.5 n=400: 0.878561 0.711166 0.560625  lambda_n = 0.55849

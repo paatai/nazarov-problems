@@ -1,4 +1,133 @@
+Curated by Paata Ivanisvili
+
 # Revisions — paper/semi-one-sided
+
+## Version 4.1 (19:35 PT, 22 December 2026): the best constants are known; the paper stays FINAL
+
+1. `main.tex`, line 132
+   - Old:
+```
+… in Theorem~A lies between $\pi$ and $32$.
+```
+   - New:
+```
+… in Theorem~A lies between $\pi$ and $32$. (Note added on 22 December 2026: it is $\pi^2$, and $C=\pi^2$ is admissible \cite[Corollary~4(ii)]{SOU}.)
+```
+2. `main.tex`, line 481
+   - Old:
+```
+… constant in Theorem~A lies in $[\pi,32]$. We do not know its value; another method may give a better constant.
+```
+   - New:
+```
+… constant in Theorem~A lies in $[\pi,32]$. The present method does not give its value. (Note added on 22 December 2026: it is $\pi^2$ \cite[Corollary~4(ii)]{SOU}.)
+```
+3. `main.tex`, line 1229
+   - Old:
+```
+… the sets that attain $\alpha_f(a)$ are intervals.
+```
+   - New:
+```
+… the sets that attain $\alpha_f(a)$ are intervals. (Note added on 22 December 2026: both constants are equal to $\pi^2$, and in both theorems $C=\pi^2$ itself is admissible \cite[Corollary~4(ii),~(iii)]{SOU}.)
+```
+4. `main.tex`, line 1321 (inserted)
+```
+\bibitem[SOU]{SOU}
+Curated by Paata Ivanisvili, \emph{Sharp constants in one-sided uncertainty principles}, companion preprint, 2026.
+```
+
+No theorem, proof or number of a statement changed. `main.tex` md5 `60223a18ead7930fb73902ba67ede120`, `main.pdf` md5 `bee043945e21fc240a2ab73454a451b2`, 32 pages.
+
+## Version 4, final (22 December 2026, 06:29 PT)
+
+Basis: version 3 (`main.tex` md5 `98609c2c1706de8f09e42bdac34c0dfc`; now in `version_3/`). New `main.tex` md5 `8fa5288ac0c72b190b266bdc13015100`, 32 pages, 29 references.
+Reason: the results of `targets/semi-one-sided-4/`: the lemma to which the question was reduced holds, with no dependence on the number of terms, when the distances of the low
+coefficients grow at least geometrically and the measure of the small set is close to 1. This gives a new case of the question and a uniqueness theorem on the circle.
+The question itself stays open.
+
+### New against version 3
+| Place | Change |
+|---|---|
+| Abstract, Sections 1.3–1.6 | Theorems H and I, Corollary H.1; what remains open; the idea of the proof of Theorem H; credits: Douglas–Shapiro–Shields, H. S. Shapiro and Jöricke for the rotation argument (before: Kozma–Olevskii only), prediction theory (Bondon, Pourahmadi, Nakazi), Zygmund, Anderson–Clunie, Abakumov and Aleksandrov for Corollary H.1 |
+| Section 8 (list, heuristic), Section 9.4, Remark 10.4(d), Section 13 (summary, question (1)) | cases covered by Theorem H; the head {N − ⌊(3/2)^j⌋} is open only for ½ ≤ \|F\| ≤ ¾ |
+| Section 11 (new) | the dual extremal problem, Propositions 11.2 and 11.4, Theorem H, Corollary H.1 for every set of positive measure |
+| Section 12 (new) | Theorem I; Remark 12.1: what is missing for spectral sets with longer intervals |
+| Section 13 | before: Section 11 |
+| Bibliography | 13 new entries |
+
+Theorem numbers, statements, proofs and constants of Sections 1–10 are unchanged, except for the changes listed above.
+
+### From the audited draft to the final version
+Draft: `main_v4.tex`, md5 `8851d1101d89e3d1a9410813d02a705a`. A = `AUDIT_paper_v4_1.md` (points 1–7, optional O1–O3), B = `AUDIT_paper_v4_2.md` (F1–F3). Line numbers: `main_v4.tex`.
+
+| Place | Line | Points | Change |
+|---|---|---|---|
+| Abstract | 63 | A5, O3 | The ratio is called η, as in the paper. The uniqueness theorem on the circle is stated for every set of positive measure. |
+| § 1.3, after Theorem H | 255 | O2 | For the head {N − ⌊(3/2)^j⌋}, \|F\| > ¾ is enough. |
+| Corollary H.1 and the text after it | 274, 277 | O3 | Every set of positive measure; before: measure > R(η)/(R(η)+1), and the general statement was Proposition 11.6. |
+| § 1.5, rotations | 291 | A2 | H. S. Shapiro, as quoted by Douglas, Shapiro and Shields. |
+| § 1.5, prediction | 293 | A1 | The formula for the error variance goes back to Pourahmadi. |
+| § 1.5, Corollary H.1 | 295 | O3 | References to Proposition 11.6 removed. |
+| § 9.4, Remark 10.4(d), § 13 (1) | 909, 1000, 1223 | O2, A4 | ¾ instead of ⅘. Question (1): it remains to treat heads that occupy many scales and have several terms in at least one of them. |
+| Remark 11.3 | 1064 | A1, F3 | "mean square error" (before: "error"); formula of Pourahmadi and Bondon, stated for real processes. |
+| § 11.2, example ⌊(3/2)^j⌋ | 1097 | O2 | New bound √2(1 + log(1/ρ))ρ^(4ν−3) with proof; then "Theorem H gives" for the head {N − 2^j}. |
+| §§ 11.2, 11.3 | 1099–1151 | O3 | First proof of Corollary H.1 for large sets, second proof for all sets; Proposition 11.6 is no longer a separate statement. |
+| Lemma 11.5, (11.7), Step 2 | 1115, 1129, 1153, 1156 | F1 | Y_* instead of Y_0, which also denoted log(1/τ_0). |
+| Theorem I, Step 2 | 1184 | A6 | The numbers k_j, ω, L, N, h depend on the index k of a_k, Λ_k. |
+| Remark 12.1(c) | 1214 | A3, A7, F2, O1 | Self-contained proof, no near block, condition #B_i ≤ ω(min B_i); the theorem of Arutyunyan only as a remark. |
+| References | 1246 | A3 | [Ar]. |
+
+The optional items were checked completely before they were used (`SECOND_CHECK_optional.md`). Deviations from the wording of the audits: see `STATUS.md`.
+
+## Version 3, final (22 December 2026, 00:13 PT)
+
+Answers the two paper audits of draft 1 (`AUDIT_paper_1_v3.md`, points F1–F7; `AUDIT_paper_2_v3.md`, points 1–7). Draft 1: `main.tex` md5
+`47ea70094b498a3a327ee1ddcc85a447`. Now: `main.tex` md5 `98609c2c1706de8f09e42bdac34c0dfc`, 24 pp. Each change lies inside one source line, so the line
+numbers are those of draft 1.
+
+| Place | Line | Audit points | Change |
+|---|---|---|---|
+| § 1.3, after Theorem G | 238 | F2, 2 | "(part (ii) and Remark 10.2)": Remark 10.2 alone does not give a better exponent for \|F\| close to ½. |
+| § 1.4, last sentence | 245 | F5 | "at most one rotation". |
+| § 1.5, Kozma–Olevskii | 252 | F6, 3, 4 | The rotations are small there, not in Theorem G; small rotations also work when Q increases very fast. |
+| § 2.5, first sentence | 340 | 5 | "All results on Problem Q except Propositions 1.1 and 9.5". |
+| § 9.4, "The remaining case" | 865 | F3, 6 | Open "in general"; Remark 10.3 covers some heads when \|F\| is bounded below by a number larger than ½. |
+| Remark 10.2, first sentences | 934 | F1, 1 | The false reason "no index is exceptional" is gone; the exponent is better unless ν is close to ½. |
+| Remark 10.4(d) | 956 | F7 | Why Remark 10.3 does not cover the head {N − ⌊(3/2)^j⌋} (computation: `code/check_remark_10_4d.py`). |
+| § 11, question (1) | 965 | F4, 6 | Cases covered by Remark 10.3; for Problem Q only heads such that every m with 2 ≤ m < 1/(1−ν) divides one of the distances. |
+| Reference [KzO] | 1009 | 7 | "(quoted from this version)". |
+
+No theorem, lemma, constant or proof changed. Not taken: the optional additions of both audits (see `STATUS.md`).
+
+## Version 3 (draft 1, 21 December 2026, 23:16 PT)
+
+Basis: version 2, `main.tex` md5 `5082bc3013f94738230855b9a402ee97` (commit 97a8c8df). New `main.tex` md5 `47ea70094b498a3a327ee1ddcc85a447`, `main.pdf` md5 `93a8c291b0c26b80d1e2375137b560ab`, 24 pp.
+All changes are listed here; line numbers refer to `main.tex` of version 2 and of version 3. Reason for all of them: the results of
+`targets/semi-one-sided-2/` (see its `AUDIT.md`), which settle the lacunary head and improve the constant in Proposition 8.1(c).
+
+| Place | v2 line | v3 line | Change |
+|---|---|---|---|
+| Preamble | 22 | 23 | Environment for Theorem G. |
+| Subject classes, keywords | 54 | 55 | 42A55 and "lacunary spectrum" added. |
+| Abstract | 58 | 59 | One new sentence (the lemma for arbitrary F under the gcd condition; no new case of the question). Shortened elsewhere without change of content: "with any structure inside each scale", "here the earlier coefficients are removed by averaging over small rotations", "explicit", "on the disc", "for these results" are gone. |
+| § 1.3, after (L\*) | 192 | 193 | 8 log C/ϑ instead of 32 log C/ϑ; it is enough to know (L\*) for \|F\| ≥ ν; definition of the head; the lacunary head is no longer called open. |
+| § 1.3, new part | – | 230 | Theorem G with explanation and limits. |
+| § 1.4 | 228 | 243 | The head is defined in § 1.3 now; one sentence on Theorem G at the end of the section. |
+| § 1.5 | – | 252 | New paragraph: Kozma–Olevskii, Privalov spectra, what is new in Theorem G. |
+| § 1.6 | 238 | 255 | Theorem G and Section 10 added. |
+| Lemma 2.2(b) | 278 | 295 | ≤ ω\|E\| instead of ≤ ωa. |
+| Lemma 2.6 | 330 | 347 | \|F\| ≥ 1 − ω\|E\| ≥ ½ instead of \|F\| ≥ ½ (statement and proof). |
+| Proposition 8.1(c) | 695 | 712 | New statement (\|F\| ≥ ν, constant 4 log C/((1−ν)ϑ); 8 log C/ϑ and 16A as special cases) and correspondingly new proof. |
+| § 8, list of known cases | 710 | 727 | One sentence on (c); parenthesis on Nakazi; new item for Theorem G. |
+| Remark 8.2 | 719 | 737 | New title, first and last sentence: the operators of Sections 6 and 7 fail for the lacunary head, but Theorems E and G cover it. |
+| § 9.4, "The remaining case" | 847 | 865 | Theorem G added; the example of an uncovered head is now {N − ⌊(3/2)^j⌋}. |
+| Section 10 | – | 867 | New section: condition (10.1), Lemma 10.1, proof of Theorem G, Remarks 10.2–10.4. |
+| Section 11 (before: 10) | 849 | 959 | Last sentence of the summary; question (1). |
+| Acknowledgments | 862 | 972 | Sentence prescribed for new versions. |
+| References | – | 1008 | [KzO] and [Nk] added. |
+
+No other theorem, proof or constant changed. The summary is Section 11 now (before: Section 10). Script: `code/check_v3.py` (new), with output.
 
 ## Revision 1
 

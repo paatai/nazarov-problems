@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+plane, 13537 polygons: max <c,u>/w 0.4396 (<.5), <s,u>/h(u) 0.3988 (<.5), pi|s| 0.9734 (<=1), 2pi|s|/diam 0.9734 (<=1), <i,u>-r-h(-u) -4.0e-04 (<=0 up to rounding), <i,u>/w 0.4967 (<=.5)
+half disc: pi|s| = 1.000000
+min of Q(a,b)/(b(a+b^2)) on the grid: 0.2414 (> 0)
+d=3 eps=0.10 max|x|=1.0000: <c-o,u>/w = 0.7362 (limit 0.7500), <g-o,u>/w = 0.6607 (limit 0.6667)
+d=3 eps=0.03 max|x|=1.0000: <c-o,u>/w = 0.7461 (limit 0.7500), <g-o,u>/w = 0.6650 (limit 0.6667)
+d=3 eps=0.01 max|x|=1.0000: <c-o,u>/w = 0.7487 (limit 0.7500), <g-o,u>/w = 0.6661 (limit 0.6667)
+d=4 eps=0.10 max|x|=1.0000: <c-o,u>/w = 0.8255 (limit 0.8333), <g-o,u>/w = 0.7459 (limit 0.7500)
+d=4 eps=0.03 max|x|=1.0000: <c-o,u>/w = 0.8312 (limit 0.8333), <g-o,u>/w = 0.7488 (limit 0.7500)
+d=4 eps=0.01 max|x|=1.0000: <c-o,u>/w = 0.8326 (limit 0.8333), <g-o,u>/w = 0.7496 (limit 0.7500)

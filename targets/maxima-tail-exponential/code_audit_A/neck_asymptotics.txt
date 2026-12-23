@@ -1,0 +1,14 @@
+Lemma 4.3
+X=3e+01 w0=0.6927 Psi(X)=0.506 | lam/X<=1.1603 decreasing=True | (2x+lam)/X in [2.0453,2.2405] | max lam e^(.95(x-X)^2), x>=X: 1.350 | |lam(z)-lam(x)|/|y|<=2.474 | Im lam/(y lam') in [0.8792,1.0005] | -lam'<=2.474 | x>=X+t1-1: lam*X^1.5<=1.85
+X=1e+02 w0=0.6923 Psi(X)=0.502 | lam/X<=1.1585 decreasing=True | (2x+lam)/X in [2.0137,2.1585] | max lam e^(.95(x-X)^2), x>=X: 1.362 | |lam(z)-lam(x)|/|y|<=2.727 | Im lam/(y lam') in [0.9897,1.0000] | -lam'<=2.727 | x>=X+t1-1: lam*X^1.5<=1.14
+X=1e+03 w0=0.6923 Psi(X)=0.500 | lam/X<=1.1583 decreasing=True | (2x+lam)/X in [2.0014,2.1583] | max lam e^(.95(x-X)^2), x>=X: 1.364 | |lam(z)-lam(x)|/|y|<=2.942 | Im lam/(y lam') in [0.9999,1.0000] | -lam'<=2.942 | x>=X+t1-1: lam*X^1.5<=0.304
+X=1e+04 w0=0.6923 Psi(X)=0.500 | lam/X<=1.1583 decreasing=True | (2x+lam)/X in [2.0001,2.1583] | max lam e^(.95(x-X)^2), x>=X: 1.364 | |lam(z)-lam(x)|/|y|<=2.995 | Im lam/(y lam') in [1.0000,1.0000] | -lam'<=2.995 | x>=X+t1-1: lam*X^1.5<=0.0547
+X=1e+05 w0=0.6923 Psi(X)=0.500 | lam/X<=1.1583 decreasing=True | (2x+lam)/X in [2.0000,2.1583] | max lam e^(.95(x-X)^2), x>=X: 1.383 | |lam(z)-lam(x)|/|y|<=3.001 | Im lam/(y lam') in [1.0000,1.0000] | -lam'<=3.001 | x>=X+t1-1: lam*X^1.5<=0.00691
+X=1e+06 w0=0.6923 Psi(X)=0.500 | lam/X<=1.1583 decreasing=True | (2x+lam)/X in [2.0000,2.1583] | max lam e^(.95(x-X)^2), x>=X: 1.382 | |lam(z)-lam(x)|/|y|<=3.002 | Im lam/(y lam') in [1.0000,1.0011] | -lam'<=3.002 | x>=X+t1-1: lam*X^1.5<=0.000828
+Proposition 6.1 (M = C + P); values multiplied by X; rho/R = ratio of the parent's R at the junction to R_i
+X=3e+01 rho=0.8: up 0.1000 low 0.1100 |grad| 0.1325 |1+Delta|/max 0.980 | rho=1.5: up 0.1000 low 0.1100 |grad| 0.1325 |1+Delta|/max 0.980 | rho=4.0: up 0.1000 low 0.1100 |grad| 0.1325 |1+Delta|/max 0.980
+X=1e+02 rho=0.8: up 0.1000 low 0.1100 |grad| 0.1381 |1+Delta|/max 0.980 | rho=1.5: up 0.1000 low 0.1100 |grad| 0.1381 |1+Delta|/max 0.980 | rho=4.0: up 0.1000 low 0.1100 |grad| 0.1381 |1+Delta|/max 0.980
+X=1e+03 rho=0.8: up 0.1000 low 0.1100 |grad| 0.1410 |1+Delta|/max 0.980 | rho=1.5: up 0.1000 low 0.1100 |grad| 0.1410 |1+Delta|/max 0.980 | rho=4.0: up 0.1000 low 0.1100 |grad| 0.1410 |1+Delta|/max 0.980
+X=1e+04 rho=0.8: up 0.1000 low 0.1100 |grad| 0.1413 |1+Delta|/max 0.980 | rho=1.5: up 0.1000 low 0.1100 |grad| 0.1413 |1+Delta|/max 0.980 | rho=4.0: up 0.1000 low 0.1100 |grad| 0.1413 |1+Delta|/max 0.980
+X=1e+05 rho=0.8: up 0.1000 low 0.1100 |grad| 0.1413 |1+Delta|/max 0.980 | rho=1.5: up 0.1000 low 0.1100 |grad| 0.1413 |1+Delta|/max 0.980 | rho=4.0: up 0.1000 low 0.1100 |grad| 0.1413 |1+Delta|/max 0.980
+X=1e+06 rho=0.8: up 0.1000 low 0.1100 |grad| 0.1414 |1+Delta|/max 0.980 | rho=1.5: up 0.1000 low 0.1100 |grad| 0.1414 |1+Delta|/max 0.980 | rho=4.0: up 0.1000 low 0.1100 |grad| 0.1414 |1+Delta|/max 0.980

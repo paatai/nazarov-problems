@@ -37,7 +37,7 @@
 
 \title{Asynchronous $\ell^p$-relaxation with boundary values:\\ logarithm-free bounds in the linear regime\\ and a joint lower bound}
 \author{Curated by Paata Ivanisvili}
-\date{}
+\date{Version 1.2, 22 December 2026}
 
 \begin{document}
 \maketitle
@@ -45,7 +45,7 @@
 \begin{abstract}
 In the asynchronous $\ell^p$-relaxation dynamics with boundary values, a uniformly random interior vertex of a finite graph repeatedly replaces its value by the $p$-mean of the values of its neighbours, while the values on the boundary stay fixed. The profile converges to the $p$-harmonic extension of the boundary data. Amir, Nazarov and Peres asked for the asymptotics of the $\epsilon$-approximation time $\tau_p(\epsilon)$, and conjectured that for $p>2$ one has $\E\tau_p(\epsilon)\le C_pn^{\beta_p}\log\frac1\epsilon$, where $n$ is the number of interior vertices and $\beta_p=\max\{\frac{2p}{p-1},3\}$. For $p=2$ we prove $\E\tau_2(\epsilon)\le2n\Tr(\cG)\LK\le2n^4\LK$, where $\cG$ is the Green function of simple random walk killed on the boundary. This bound has no logarithmic factor in $n$ and does not depend on the size of the boundary, and the exponent $4=\beta_2$ is attained. If every interior vertex has degree at most $2$, then $\E\tau_p(\epsilon)\le2n^3\LK$ for every $1<p\le\infty$. Conversely, on the cycle with one boundary vertex, $\E\tau_p(\epsilon)\ge\frac{n^3}{13}\log\frac1{2\epsilon}-1$ for every $1<p\le\infty$, every $n\ge33$ and every $\epsilon\in[\frac12e^{-n^2/1510},\frac14]$. Hence, for $p\ge3$, the conjectured rate cannot be improved, either in $n$ or in $\epsilon$. We also reduce the conjecture to a bound, uniform in $\delta$, on the expected time needed to halve the error when the dynamics start from the profile $h\pm\delta$ on the interior.
 In a separate section we use the energy method, with all graph parameters taken over the interior, to show that $\E\tau_p(\epsilon)\le C_pn^{\beta_p}\log\frac{2n}\epsilon$ for $p\ge2$, uniformly in the boundary; there we also deduce from the $p=2$ bound and a trace estimate for $\cG$ that $\E\tau_2(\epsilon)\le4n^3D\LK$, where $D\ge1$ is the larger of $1$ and the average degree of the graph induced on the interior.
-The conjecture remains open for every $p>2$.
+This paper does not prove the conjecture for any $p>2$ on general graphs; it has been proved since, for every $p>2$, by Zixuan He (December 2026; see the note in Section~\ref{sec:open}).
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -149,9 +149,9 @@ For every $p\in(1,\infty)$, every graph as above, every $f_0\colon V\to[0,1]$ an
 Consequently, if for some $p>2$ there is $C_p$ with $S^\pm(\delta)\le C_pn^{\beta_p}$ for all graphs, all boundary data $\phi\colon B\to[0,1]$ and all $\delta\in(0,1]$, then the conjecture holds for this $p$ with constant $\frac{4}{\log2}C_p$.
 \end{mainthm}
 
-The single-scale bound holds for $p=2$ and on graphs with interior degrees at most $2$, and for constant boundary data it reduces to $\delta=1$ (Remark~\ref{rem:known}). We do not know whether it holds for any $p>2$ in general (Problem~\ref{prob:ML}).
+The single-scale bound holds for $p=2$ and on graphs with interior degrees at most $2$, and for constant boundary data it reduces to $\delta=1$ (Remark~\ref{rem:known}). Whether it holds for $p>2$ in general (Problem~\ref{prob:ML}) was open when this paper was written; it has been proved since (see the note in Section~\ref{sec:open}).
 
-We do not prove the conjecture of~\cite{ANP} for any $p>2$ on general graphs; it remains open.
+We do not prove the conjecture of~\cite{ANP} for any $p>2$ on general graphs. It has been proved since, first by Z.~He~\cite{He}; an independent proof by a different method is in~\cite{Ivb}.
 
 \subsection{What is new, and relation to other work}\label{ss:new}
 
@@ -393,7 +393,7 @@ Let $p\in[3,\infty)$, so that $\beta_p=3$.
 (a) Fix $\epsilon\in(0,\frac14]$. For every $n\ge\max\{33,(1510\log\frac1{2\epsilon})^{1/2}\}$, Theorem~\ref{thm:C} gives $\frac{n^3}{13}\log\frac1{2\epsilon}-1\le Cn^3g(\epsilon)$; divide by $n^3$ and let $n\to\infty$. (b) Theorem~\ref{thm:C} with $\epsilon=\frac14$ gives $\frac{n^3}{13}\log2-1\le\Psi(n)\log4$ for $n\ge33$.
 \end{proof}
 
-The same holds for the $p=\infty$ dynamics, with $\beta_\infty:=3$. For $2<p<3$ we have $\beta_p>3$, and a joint lower bound of order $n^{\beta_p}\log\frac1\epsilon$ is open (Problem~\ref{prob:joint}).
+The same holds for the $p=\infty$ dynamics, with $\beta_\infty:=3$. For $2<p<3$ we have $\beta_p>3$, and this paper gives no joint lower bound of order $n^{\beta_p}\log\frac1\epsilon$ (Problem~\ref{prob:joint}); such a bound has been proved since (see the note in Section~\ref{sec:open}).
 
 \section{Reduction to a single scale: proof of Theorem~\ref{thm:D}}\label{sec:reduction}
 
@@ -406,6 +406,8 @@ If $S^\pm(\delta)\le C_pn^{\beta_p}$ for all $\delta\in(0,1]$, then for $\epsilo
 \begin{problem}[single-scale bound]\label{prob:ML}
 Let $p>2$. Is there $C_p<\infty$ such that $S^\pm(\delta;G,B,\phi,p)\le C_pn^{\beta_p}$ for every graph as in Section~\ref{ss:question} with $n$ interior vertices, every $\phi\colon B\to[0,1]$ and every $\delta\in(0,1]$?
 \end{problem}
+
+(Note added in version~1.1: yes; see the note in Section~\ref{sec:open}.)
 
 \begin{remark}[cases in which the single-scale bound is known]\label{rem:known}
 (a) For $p=2$, the process started from $h+\delta\1_I$ is $h+\delta G_t$, by linearity, so $S^\pm(\delta)=\E T(\frac12)\le2n\Tr(\cG)\le2n^4$ by Step~2 of the proof of Theorem~\ref{thm:A}; with Theorem~\ref{thm:D} this gives Theorem~\ref{thm:A} up to a factor $2$. (b) The same holds for every $p$ if all interior degrees are at most $2$, with $\Tr(\cG)\le n^2$. (c) If $\phi\equiv c$ is constant, then $h\equiv c$ and, by Lemma~\ref{lem:pmean}(c), the process started from $c+\delta\1_I$ is $c+\delta G^{(p)}_t$, where $G^{(p)}_t$ is the zero-data process started from $\1_I$; hence $S^\pm(\delta)=S^\pm(1)$ for every $\delta$, and Problem~\ref{prob:ML} reduces to the fixed threshold $\delta=1$. This scaling is the mechanism behind~\cite[Corollary~1.4]{GPZ}.
@@ -691,7 +693,7 @@ In terms of $N$ and $D_G$, the bound $4N^3D_G\LK$ is sharp at fixed $\epsilon$ u
 
 \subsection{Numerical evidence for this section}
 
-The following was observed in simulations (evidence only; the setup is described in Section~\ref{sec:numerics}). For $p=3$, take $\Lambda_{8,8}$ ($n=16$), with boundary value $0$ at $b$, and attach $k$ additional boundary vertices with independent uniform values in $[0,1]$, each to a uniformly random interior vertex. The estimates of $\E\tau^+(\frac14)$ (400 runs each) were $4569$, $580$, $142$, $53.3$, $55.9$, $53.7$ for $k=0,1,10,100,10^3,10^4$, and those of $\E\tau^-(\frac14)$ were $0$, $213$, $121$, $53.4$, $54.8$, $52.0$; for comparison $nH_n=54.1$. So the times do not grow with $|B|$, as Theorem~\ref{thm:T2} predicts, whereas $|V|$ grows to $10^4$. For constant data on the clique $K_m$ with one boundary edge ($n=m$, $D=m-1$) at $p=3$, with $f_0=\1_I$, the estimates of $\E\tau_3(\frac12)/m^2$ (200 runs each) were $1.90$, $1.70$, $1.49$, $1.33$ for $m=8,16,32,64$: the times are of order $m^2$, well below the order $m^3\log m$ of the bound of Theorem~\ref{thm:T4} on this graph. We do not know whether the factor $1+\log D$ in Theorem~\ref{thm:T4} is needed.
+The following was observed in simulations (evidence only; the setup is described in Section~\ref{sec:numerics}). For $p=3$, take $\Lambda_{8,8}$ ($n=16$), with boundary value $0$ at $b$, and attach $k$ additional boundary vertices with independent uniform values in $[0,1]$, each to a uniformly random interior vertex. The estimates of $\E\tau^+(\frac14)$ (400 runs each) were $4569$, $580$, $142$, $53.3$, $55.9$, $53.7$ for $k=0,1,10,100,10^3,10^4$, and those of $\E\tau^-(\frac14)$ were $0$, $213$, $121$, $53.4$, $54.8$, $52.0$; for comparison $nH_n=54.1$. So the times do not grow with $|B|$, as Theorem~\ref{thm:T2} predicts, whereas $|V|$ grows to $10^4$. For constant data on the clique $K_m$ with one boundary edge ($n=m$, $D=m-1$) at $p=3$, with $f_0=\1_I$, the estimates of $\E\tau_3(\frac12)/m^2$ (200 runs each) were $1.90$, $1.70$, $1.49$, $1.33$ for $m=8,16,32,64$: the times are of order $m^2$, well below the order $m^3\log m$ of the bound of Theorem~\ref{thm:T4} on this graph. The term $1+\log D$ in Theorem~\ref{thm:T4} is not needed; this has been proved since (see the note in Section~\ref{sec:open}).
 
 \section{Numerical evidence}\label{sec:numerics}
 
@@ -766,6 +768,8 @@ dumbbell, data $(0,1)$ & 1.051, 1.048, 1.048 & 1.078, 1.072, 1.067 & 1.087, 1.09
 
 \section{Open problems}\label{sec:open}
 
+The four problems of this section were open when this paper was written. They have been answered since; see the note at the end of the section.
+
 \begin{problem}[the conjecture]
 Prove or disprove the conjecture of Amir, Nazarov and Peres (Remark~\ref{rem:reading}) for some $p>2$. By Theorem~\ref{thm:D} it would follow from a positive answer to Problem~\ref{prob:ML}.
 \end{problem}
@@ -782,9 +786,22 @@ Gan, Peres and Zuo ask for sharp graph-dependent bounds~\cite[Question~6.2 and R
 Does the bound $\E\tau_p(\epsilon)\le C_pN^{\beta_p}\epsilon^{-(2-p)/(p-1)}$ of~\cite[Theorem~1.2(a)]{GPZ} hold with $N=|V|$ replaced by the number $n$ of interior vertices?
 \end{problem}
 
+\medskip\noindent\emph{Note added in version~1.1 (December 2026; credits corrected in version~1.2).} Problem~\ref{prob:ML} and the four problems of this section have been answered. The conjecture for every $p>2$, a joint lower bound for every $p\ge2$ and the bound for $1<p<2$ in terms of $n$ were proved first by Z.~He~\cite{He} (version~1.0, first published on 21~December 2026, not refereed). An independent proof by a different method, found about one day later, is in~\cite{Ivb}; it also gives the factor $D^{\theta_p}$ in~(1), the answer to Problem~\ref{prob:ML} and the result~(3). The constants $C_p,c_p>0$ depend only on $p$, and $D$ and $\theta_p$ are as in Section~\ref{sec:energy}.
+\begin{enumerate}[topsep=2pt,itemsep=1pt]
+\item[(1)] For every $p\ge2$, every graph with $n$ interior vertices, every $f_0\colon V\to[0,1]$ and every $\epsilon\in(0,\frac12]$,
+\[
+\E\tau_p(\epsilon)\le C_pn^3D^{\theta_p}\log\tfrac1\epsilon\le C_pn^{\beta_p}\log\tfrac1\epsilon .
+\]
+For $p>2$ the bound with $n^{\beta_p}$ is the conjecture; it is contained in~\cite[(1)]{He}. For the bound with $D$ see~\cite[Theorem~1]{Ivb}. The proof in~\cite{Ivb} bounds the expected time in which the error is halved, and this bound gives $S^\pm(\delta)\le C_pn^{\beta_p}$ for all $\delta\in(0,1]$; so the answer to Problem~\ref{prob:ML} is yes.
+\item[(2)] For every $p\ge2$ and every large $n$ there are a graph with $n$ interior vertices and one boundary vertex and a profile $f_0$ with $\E\tau_p(\epsilon)\ge c_pn^{\beta_p}\log\frac1\epsilon$ for all $\epsilon\in(0,1)$ \cite[Theorem~3]{Ivb}; for $\epsilon\le\frac12$, and with two boundary vertices if $p>3$, this is in~\cite[Section~3]{He}.
+\item[(3)] At $p=2$ one can take $\Theta=n(t_B+\log n)$: for every graph and every $\epsilon\in(0,\frac12]$, $\E\tau_2(\epsilon)$ is at most $Cn(t_B\log\frac1\epsilon+\log n)$, with an absolute constant $C$, and at least $\frac14n(t_B+\log n)$ if $f_0=\1_I$ \cite[Theorem~4]{Ivb}.
+\item[(4)] For $1<p<2$ the answer is yes: $\E\tau_p(\epsilon)\le C_pn^{\beta_p}\epsilon^{-(2-p)/(p-1)}$ for all $\epsilon\in(0,\frac12]$ \cite[(1)]{He}, \cite[Theorem~2]{Ivb}.
+\end{enumerate}
+For $p\ne2$, bounds of the right order in terms of simple parameters of the given graph are still open. For every $p>2$ a bound of the form $C\,|I|\,|E|\Diam(G)\log(N/\epsilon)$, as asked for in~\cite[Question~6.2]{GPZ}, is false; see~\cite[Section~4.3]{He}.
+
 \section*{Acknowledgments}
 
-This work was done with Grok Bot and Cursor agents.
+The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \begin{thebibliography}{9}
 \small
@@ -814,10 +831,20 @@ C.~Gan, Y.~Peres, and J.~Zuo,
 \emph{Convergence rate of $\ell^p$-relaxation on a graph to a $p$-harmonic function with given boundary values},
 arXiv:2512.05424 (2025); version~2 (2026), titled \emph{Sharp polynomial convergence rates for $\ell^p$-relaxation on graphs with boundary}.
 
+\bibitem{He}
+Z.~He,
+\emph{Pinned $p$-mean relaxation on finite graphs},
+preprint WRS-P011775, version~1.0, first published on 21~December 2026, \url{https://worldresearchstate.com/research/papers/WRS-P011775/v/1/}.
+
 \bibitem{Iva}
 Curated by Paata Ivanisvili,
 \emph{Consensus times of asynchronous $\ell^p$-energy minimization are not monotone in $p$},
 preprint in preparation (2026).
+
+\bibitem{Ivb}
+Curated by Paata Ivanisvili,
+\emph{Sharp bounds for asynchronous $\ell^p$-relaxation with boundary values: an independent proof and refinements},
+preprint (December 2026).
 
 \bibitem{Wil}
 D.~B. Wilson,

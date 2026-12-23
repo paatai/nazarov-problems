@@ -1,0 +1,22 @@
+Curated by Paata Ivanisvili
+(1) sum of Phi over M = 1000 far nodes
+    a = 0.10 b = 0.10 : on the line   -9.2968   above (convex)  -13.0081   below (non-convex)   -5.0441
+    a = 0.10 b = 0.02 : on the line   -1.8565   above (convex)   -3.0926   below (non-convex)   -0.5131
+    a = 0.02 b = 0.10 : on the line   -1.8565   above (convex)   -3.0926   below (non-convex)   -0.5131
+    a = 0.01 b = 0.01 : on the line   -0.0921   above (convex)   -0.4645   below (non-convex)   +0.2854
+(2) far nodes on one side only matter for wrong weights: a = 0.1, b = 0.02, nodes at 0.5..1 on the right
+    weight of the left reference = b/(a+b) : sum Phi = -1.719
+    weight of the left reference = a/(a+b) : sum Phi = +100.819
+    weight of the left reference = 1/2     : sum Phi = +49.550
+(3) exact log I_1, rho = 0.02, M = 200 random far nodes per round, 1, 2, 4 rounds
+    convex       -285.21   -626.41  -1150.43
+    non-convex   -324.02   -599.37  -1127.47
+(4) references -0.01, +0.01 on a segment, node at distance 1 and angle psi
+    psi =   9.46 deg: Phi = -4.730e-05, formula -(ab/2) cos(2 psi) = -4.730e-05
+    psi =  40.00 deg: Phi = -8.680e-06, formula -(ab/2) cos(2 psi) = -8.682e-06
+    psi =  44.00 deg: Phi = -1.742e-06, formula -(ab/2) cos(2 psi) = -1.745e-06
+    psi =  46.00 deg: Phi = +1.747e-06, formula -(ab/2) cos(2 psi) = +1.745e-06
+    psi =  60.00 deg: Phi = +2.500e-05, formula -(ab/2) cos(2 psi) = +2.500e-05
+    psi =  90.00 deg: Phi = +5.000e-05, formula -(ab/2) cos(2 psi) = +5.000e-05
+    psi = 120.00 deg: Phi = +2.500e-05, formula -(ab/2) cos(2 psi) = +2.500e-05
+    psi = 136.00 deg: Phi = -1.742e-06, formula -(ab/2) cos(2 psi) = -1.745e-06

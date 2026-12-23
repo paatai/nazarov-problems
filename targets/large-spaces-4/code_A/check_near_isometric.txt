@@ -1,0 +1,9 @@
+one step: max of (new - (old - delta/2))/delta over tests = -0.4495 (must be <= 0)
+full run m=1000 eta=0.020 oracle=reservoir: K-cost 4.00, min |v_j|/a_j 4.000, ratio 1.00
+full run m=1000 eta=0.020 oracle=random: K-cost 4.00, min |v_j|/a_j 4.000, ratio 1.00
+full run m=1000 eta=0.083 oracle=reservoir: K-cost 4.46, min |v_j|/a_j 3.887, ratio 1.15
+full run m=1000 eta=0.083 oracle=random: K-cost 4.46, min |v_j|/a_j 3.870, ratio 1.15
+full run m=100000 eta=0.020 oracle=reservoir: K-cost 4.12, min |v_j|/a_j 3.990, ratio 1.03
+full run m=100000 eta=0.020 oracle=random: K-cost 4.12, min |v_j|/a_j 3.988, ratio 1.03
+full run m=100000 eta=0.083 oracle=reservoir: K-cost 4.51, min |v_j|/a_j 3.000, ratio 1.50
+full run m=100000 eta=0.083 oracle=random: K-cost 4.52, min |v_j|/a_j 3.000, ratio 1.51

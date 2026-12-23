@@ -1,0 +1,24 @@
+Curated by Paata Ivanisvili
+
+== crossing_test.py (seed 1), p = 2, 1.5, 3
+p=2.0 random   labels   4 R  6: crossing 129 of 48016 cubes, Carleson 1.00, Lemma 3 ratio 0.295 <= 1, T 0.13, P 4.6, T/P 0.028
+p=2.0 random   labels  12 R  8: crossing 123 of 48018 cubes, Carleson 1.00, Lemma 3 ratio 0.295 <= 1, T 0.05, P 4.7, T/P 0.010
+p=2.0 ordered  labels   4 R  6: crossing 0 of 48015 cubes, Carleson 0.00, Lemma 3 ratio 0.000 <= 1, T 2.62, P 4.6, T/P 0.577
+p=2.0 ordered  labels  12 R  8: crossing 0 of 48018 cubes, Carleson 0.00, Lemma 3 ratio 0.000 <= 1, T 2.22, P 4.7, T/P 0.470
+p=1.5 random   labels   4 R  6: crossing 80 of 48016 cubes, Carleson 1.00, Lemma 3 ratio 0.295 <= 1, T 0.72, P 13.5, T/P 0.053
+p=1.5 random   labels  12 R  8: crossing 57 of 48018 cubes, Carleson 1.00, Lemma 3 ratio 0.295 <= 1, T 0.28, P 14.1, T/P 0.020
+p=1.5 ordered  labels   4 R  6: crossing 0 of 48015 cubes, Carleson 0.00, Lemma 3 ratio 0.000 <= 1, T 2.96, P 13.5, T/P 0.220
+p=1.5 ordered  labels  12 R  8: crossing 0 of 48018 cubes, Carleson 0.00, Lemma 3 ratio 0.000 <= 1, T 2.69, P 14.1, T/P 0.191
+p=3.0 random   labels   4 R  6: crossing 151 of 48016 cubes, Carleson 1.00, Lemma 3 ratio 0.295 <= 1, T 0.82, P 2.2, T/P 0.368
+p=3.0 random   labels  12 R  8: crossing 129 of 48018 cubes, Carleson 1.00, Lemma 3 ratio 0.295 <= 1, T 0.17, P 2.1, T/P 0.080
+p=3.0 ordered  labels   4 R  6: crossing 0 of 48015 cubes, Carleson 0.00, Lemma 3 ratio 0.000 <= 1, T 3.01, P 2.2, T/P 1.352
+p=3.0 ordered  labels  12 R  8: crossing 0 of 48018 cubes, Carleson 0.00, Lemma 3 ratio 0.000 <= 1, T 1.92, P 2.1, T/P 0.894
+
+== check_label_principle.py 4 1 2.0 (no crossing cubes occur here: the constants are generous)
+p=2.0 loglog          (A) 0.007<=0.125  (6) 0.001<=1  Lemma3 0.000<=1  Carleson 0.00 crossing cubes 0  P 78.7  max kappa 265  T/P 0.0012  T 0.09
+p=2.0 exp             (A) 0.007<=0.125  (6) 0.002<=1  Lemma3 0.000<=1  Carleson 0.00 crossing cubes 0  P 19.0  max kappa 3473915  T/P 0.0000  T 0.00
+p=2.0 stairs convex   (A) 0.007<=0.125  (6) 0.001<=1  Lemma3 0.000<=1  Carleson 0.00 crossing cubes 0  P 85.0  max kappa 113  T/P 0.0037  T 0.32
+p=2.0 steps 2^10      (A) 0.007<=0.125  (6) 0.001<=1  Lemma3 0.000<=1  Carleson 0.00 crossing cubes 0  P 105.3  max kappa 6436  T/P 0.0002  T 0.02
+p=2.0 steps 2^4       (A) 0.007<=0.125  (6) 0.000<=1  Lemma3 0.000<=1  Carleson 0.00 crossing cubes 0  P 184.2  max kappa 189  T/P 0.0007  T 0.13
+p=2.0 steps growing   (A) 0.007<=0.125  (6) 0.001<=1  Lemma3 0.000<=1  Carleson 0.00 crossing cubes 0  P 92.5  max kappa 1172  T/P 0.0008  T 0.07
+p=2.0 one deep step   (A) 0.007<=0.125  (6) 0.001<=1  Lemma3 0.000<=1  Carleson 0.00 crossing cubes 0  P 32.5  max kappa 42564138  T/P 0.0000  T 0.00

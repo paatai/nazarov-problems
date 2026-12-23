@@ -1,0 +1,5 @@
+c=1.0 rho=18 gamma/2=7.13
+   first T with mass bound < 1/2: 7; ln(bound of ||F||)-(gamma/2) ln ln(1/s) for T up to 39 lies in [-4.1, 13.3] (bounded, as claimed)
+c=0.5 rho=66 gamma/2=10.33
+   first T with mass bound < 1/2: 8; ln(bound of ||F||)-(gamma/2) ln ln(1/s) for T up to 39 lies in [-6.7, 35.1] (bounded, as claimed)
+Prop. 6: sum (2r_n+1)(n/r_n)^2 (ln(e r_n/n))^gamma for gamma=14.26 converges: partial sums ['2.413407e+13', '2.413412e+13', '2.413412e+13', '2.413412e+13']

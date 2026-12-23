@@ -1,0 +1,18 @@
+G_0    size 2 symmetric, positive definite; minors as printed
+G_1e   size 3 symmetric, positive definite; minors as printed
+G_1o   size 4 symmetric, positive definite; minors as printed
+G_2oo  size 3 symmetric, positive definite; minors as printed
+G_2oe  size 2 symmetric, positive definite; minors as printed
+G_2ee  size 2 symmetric, positive definite; minors as printed
+G_3ooo size 3 symmetric, positive definite; minors as printed
+G_3ooe size 2 symmetric, positive definite; minors as printed
+G_3oee size 1 symmetric, positive definite; 1x1
+G_3eee size 1 symmetric, positive definite; 1x1
+(a) no empty set: (3.5) holds at 792 points, a unisolvent set for degree <= 5 in 7 variables
+(b) one empty set: (3.5) holds at 56 points, a unisolvent set for degree <= 5 in 3 variables
+(c) two empty sets: (3.5) holds for sigma = 1,...,7 (degree <= 3 in 1 variable)
+brute force, n = 1: (3.5) holds for all 7 quadruples
+brute force, n = 2: (3.5) holds for all 63 quadruples
+brute force, n = 3: (3.5) holds for all 511 quadruples
+brute force, n = 4: (3.5) holds for all 4095 quadruples
+ALL CHECKS PASSED

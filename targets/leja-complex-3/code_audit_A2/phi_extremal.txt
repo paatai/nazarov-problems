@@ -1,0 +1,17 @@
+Curated by Paata Ivanisvili
+(1) max over (a,b) of max_h Phi/min(ab,b)  [t = 1; negative = Lemma 2(i) holds with a margin]
+  T = 0.0000 : -0.1920   at a = 1e-09, b = 1.22;   max Phi = -2.34e-10
+  T = 0.1667 : -0.1828   at a = 1e-09, b = 1.22;   max Phi = -2.23e-10
+  T = 0.3000 : -0.1631   at a = 1e-09, b = 1.22;   max Phi = -1.99e-10
+  T = 0.5000 : -0.1172   at a = 1e-09, b = 1.22;   max Phi = -1.43e-10
+  T = 0.7000 : -0.0583   at a = 1e-09, b = 1.22;   max Phi = -7.12e-11
+(2) critical slope for kappa = 1/5 (bisection in T on the sign of the maximum)
+  T_crit in [0.8787, 0.8793]
+(3) displayed inequalities of the proof at 4*10^6 random points, T = 1/6: max(left - right)/scale
+  case A: slopes in range True;  Psi - (3.4): -7.75e-04;  Phi0 - (3.5): -2.52e-05;  (3.4)+(3.5): -0.2223;  Phi: -0.2905
+  exact cancellation in the first-order term: max |difference|/scale = 2.4e-09
+  case B: max (Psi/beta) = 0.0179 (bound 0.035), max (Phi0/beta) = -0.2865 (bound -0.28), max Phi/beta = -0.2734
+
+real	0m55.848s
+user	0m11.499s
+sys	0m4.012s

@@ -1,0 +1,1 @@
+min relative entropy of a good cube 2.367 (> 1); max of Carleson sum/(2+2log(N+1)) = 0.320 (<= 1)

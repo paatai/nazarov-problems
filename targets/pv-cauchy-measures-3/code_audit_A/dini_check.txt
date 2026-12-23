@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+Output of dini_check.py, 22 December 2026
+x=-0.60  C(nu)= -2.70796   -pi g H'= -2.71168
+x=-0.10  C(nu)= -1.47751   -pi g H'= -1.47997
+x= 0.35  C(nu)=  0.37525   -pi g H'=  0.37617
+x= 0.70  C(nu)=  2.40069   -pi g H'=  2.40879

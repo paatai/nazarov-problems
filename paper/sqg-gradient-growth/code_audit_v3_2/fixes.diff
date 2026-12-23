@@ -1,0 +1,94 @@
+--- a/main.tex
++++ b/main.tex
+@@ -87,7 +87,7 @@
+ where $C$ is an absolute constant.
+ \end{theorem}
+ 
+-So the double exponential in (1) is not sharp, and $G$ grows at least like a power of $M$. The upper bounds are known. The lower bounds are new as far as we know. Section~\ref{ss:known} gives the details and the credit.
++So the double exponential in (1) is not sharp, and $G$ grows at least like a power of $M$. The upper bounds are known. The lower bounds are new as far as we can tell. Section~\ref{ss:known} gives the details and the credit.
+ 
+ Large amplitude corresponds to small viscosity. For $\kappa>0$ consider
+ \begin{equation}\label{eq:visc}
+@@ -131,7 +131,7 @@
+ 
+ \emph{The inviscid equation.} Kiselev and Nazarov \cite{KN} showed that high Sobolev norms can grow by arbitrarily large factors near a shear flow. He and Kiselev \cite{HK} gave examples in which $\|\nabla^2\theta\|_\infty$ grows exponentially in time, unless the solution becomes singular. Drivas, Elgindi and Jeong \cite[Theorem~3.10]{DEJ} stated that for suitable data close to $\sin x_2$ in $L^2$ the inviscid solution becomes singular or satisfies $\|\nabla\theta(t)\|_{L^1}\ge ct$ as $t\to\infty$. The published proof uses \cite[Theorem~2.5]{DEJ}. In a correction appended to the arXiv version \cite[v3, Appendix~A]{DEJ}, which is unrefereed, the authors show by a counterexample that Theorems~1.1 and 2.5 of \cite{DEJ} are not true as stated, they leave open whether Theorem~2.2 is, they replace these theorems by other statements, and they give a new proof of the growth near $\sin x_2$ \cite[v3, Theorems~A.8 and A.9]{DEJ}. We do not use any of these theorems.
+ 
+-\emph{Credit.} That a hyperbolic point of the flow compresses fronts is classical for the surface quasi-geostrophic equation; see Constantin, Majda and Tabak \cite{CMT}. He and Kiselev \cite{HK} produce the exponential growth of the second derivatives near a hyperbolic point, too. Our main tool, the function $p$ in \eqref{eq:p}, is also known. Up to the sign it is the density of the finite-amplitude wave activity (or pseudomomentum) of Killworth and McIntyre \cite{KM}, in the form given by McIntyre and Shepherd \cite[(7.11)]{McS}, and in the inviscid case without strain its integral is conserved. Dritschel \cite{Dr} proved nonlinear stability bounds for flows with a monotone vorticity profile from the conservation of the impulse and of the areas enclosed by the vorticity contours. What we add is the evolution of $p$ when the monotone profile itself evolves under a strain and the critical dissipation (Proposition~\ref{prop:p}), and its use in a box around a hyperbolic point. The functional in Section~\ref{ss:functional} is an energy--Casimir functional in the sense of Arnold; see \cite{HMRW}, and \cite{WZ} for sinusoidal flows on flat tori. In their standard form such functionals give the stability of flows whose frequency is the lowest one in the symmetry class. Our steady state is not of this kind. Its class contains two modes of lower frequency, and we estimate their growth directly (Lemma~\ref{lem:modes}).
++\emph{Credit.} That a hyperbolic point of the flow compresses fronts is classical for the surface quasi-geostrophic equation; see Constantin, Majda and Tabak \cite{CMT}. He and Kiselev \cite{HK} produce the exponential growth of the second derivatives near a hyperbolic point, too. For the two-dimensional Euler equation Denisov \cite{De} obtained superlinear growth of the vorticity gradient from perturbations, small in $L^2$, near the hyperbolic points of a steady state that is stable in a symmetry class; see also Jeong, Yao and Zhou \cite{JYZ}. Our main tool, the function $p$ in \eqref{eq:p}, is also known. It is the density of the finite-amplitude wave activity of Killworth and McIntyre \cite[(5.15)]{KM}, and McIntyre and Shepherd \cite[(7.11)]{McS} interpret $-p$ as the density of a pseudomomentum. In the inviscid case without strain the integral of $p$ is conserved. Dritschel \cite{Dr} proved nonlinear stability bounds for flows with a monotone vorticity profile from the conservation of the impulse and of the areas enclosed by the vorticity contours. What we add is the evolution of $p$ when the monotone profile itself evolves under a strain and the critical dissipation (Proposition~\ref{prop:p}), and its use in a box around a hyperbolic point. The functional in Section~\ref{ss:functional} is an energy--Casimir functional in the sense of Arnold; see \cite{HMRW}, and \cite{WZ} for sinusoidal flows on flat tori. For sinusoidal flows such functionals give stability if the frequency of the flow is the lowest one in the symmetry class. Our steady state is not of this kind. Its class contains two modes of lower frequency, and we estimate their growth directly (Lemma~\ref{lem:modes}).
+ 
+ \subsection{The idea of the proofs}\label{ss:idea}
+ \emph{Theorem~\ref{thm:visc}.} Near the origin $O$ the datum is the sum of two parts. The first part has size one. It vanishes near $O$, and $O$ is a hyperbolic point of its velocity, which is close to $(\lambda x,-\lambda y)$, $\lambda\approx\frac34$. The second part is small. It is equal to $b=\kappa^{1/3+10\eps}$ for $y>0$ and to $-b$ for $y<0$, with a transition in a layer of width $b$. The strain at $O$ compresses this front by the factor $e^{-\lambda t}$ until its width is about $\kappa$, where the viscosity stops the compression. So at the time $T\approx\lambda^{-1}\log(b/\kappa)$ the gradient should be about $b/\kappa=\kappa^{-2/3+10\eps}$, while it is bounded at the time $0$.
+@@ -335,7 +335,7 @@
+ \end{lemma}
+ 
+ \begin{proof}
+-\emph{Existence.} Let $P'$ be the orthogonal projection of $\mathcal X$ onto $\mathcal X'$. Since $f(r)=r-g(r)$ and $\sigma=\sigma^e$ is orthogonal to $e$, \eqref{eq:steady} is equivalent to
++\emph{Existence.} Let $P'$ be the orthogonal projection of $\mathcal X$ onto $\mathcal X'$. Since $g$ is odd, $g(h)\in\mathcal X$ for $h\in\mathcal X$. Since $f(r)=r-g(r)$ and $\sigma=\sigma^e$ is orthogonal to $e$, \eqref{eq:steady} is equivalent to
+ \[
+ \mu=\Bigl(1-\frac{\langle g(e+\varphi),e\rangle}{\|e\|_2^2}\Bigr)^{-1},\qquad\varphi=-(\Lambda-\lambda_e\mu)^{-1}\bigl(\lambda_e\mu P'g(e+\varphi)+b\sigma\bigr).
+ \]
+@@ -589,7 +589,7 @@
+ \begin{equation}\label{eq:Eplus}
+ \sqrt{\cE_+}\le\kappa^{0.04}W_*(t)+Cs^{1/2}W(t).
+ \end{equation}
+-By \eqref{eq:coerc} and Lemma~\ref{lem:functional}(ii), $W\le C(\sqrt P+\sqrt{\cE_+}+sW+W^2+\kappa\cL)$, where the constants in front of $\sqrt P$, $\sqrt{\cE_+}$ and $sW$ and the constant in front of $s^{1/2}W$ in \eqref{eq:Eplus} are absolute. For small $s$ this gives
++By \eqref{eq:coerc} and Lemma~\ref{lem:functional}(ii), $W\le C(\sqrt P+\sqrt{\cE_+}+sW+W^2+\kappa\cL)$, where the constants in front of $\sqrt P$, $\sqrt{\cE_+}$ and $sW$ and the constant in front of $s^{1/2}W$ in \eqref{eq:Eplus} are absolute. For small $s$ this gives, again with an absolute constant in front of $\sqrt P$,
+ \begin{equation}\label{eq:MP}
+ W\le C\bigl(\sqrt P+\kappa^{0.04}W_*(t)\bigr).
+ \end{equation}
+@@ -656,7 +656,7 @@
+ \begin{equation}\label{eq:lambdat}
+ |\lambda(t)-\lambda_0|\le C(b+W(t))\le\kappa^{0.3}\qquad(0\le t\le T_1).
+ \end{equation}
+-Let $R(t)=\exp\int_0^t\lambda$ as in \eqref{eq:Rh}. Since $\frac1{2}e^{\lambda_0t}\le R(t)\le2e^{\lambda_0t}$ on $[0,T_1]$, there is a time $T\in(0,T_1)$ with
++Since $\lambda_0$ is close to $\frac34$, we have $\frac7{10}\le\lambda\le1$ on $[0,T_1]$, as Section~\ref{ss:B} requires. Let $R(t)=\exp\int_0^t\lambda$ as in \eqref{eq:Rh}. Since $\frac1{2}e^{\lambda_0t}\le R(t)\le2e^{\lambda_0t}$ on $[0,T_1]$, there is a time $T\in(0,T_1)$ with
+ \begin{equation}\label{eq:T}
+ R(T)=\frac b\kappa=\kappa^{-2/3+10\eps}.
+ \end{equation}
+@@ -785,7 +785,7 @@
+ 
+ On $\operatorname{supp}\chi$ we have $|\psi|\le4a_0$, so $|x|d(y)\le Ca_0$ by \eqref{eq:psigrid}. On $\operatorname{supp}\chi_A(\cdot,t)$ we have $\tau(|y|)\ge(1+\eps)t-A\ge-A$. By \eqref{eq:tau} $\tau(4Y)\ge(\log\frac1Y-C)/((1+\frac\eps4)\lambda_0)$, and therefore
+ \begin{equation}\label{eq:suppA}
+-\pi-|y|\ge ce^{-(1+\frac\eps4)\lambda_0A}\ge cY^{-1}\Bigl(\frac{2b}\kappa\Bigr)^{-(1+\eps)(1+\frac\eps4)}\ge\kappa^{\frac13-18\eps}
++\pi-|y|\ge c\min\bigl\{1,e^{-(1+\frac\eps4)\lambda_0A}\bigr\}\ge c\min\Bigl\{1,Y^{-1}\Bigl(\frac{2b}\kappa\Bigr)^{-(1+\eps)(1+\frac\eps4)}\Bigr\}\ge\kappa^{\frac13-18\eps}
+ \end{equation}
+ there; note that $e^{\lambda_0T}\le2b/\kappa$. Hence $|x|\le Ca_0\kappa^{-\frac13+18\eps}\le\kappa^{27\eps}$ if $|y|\ge\frac\pi2$, and $|x|\le Ca_0$ if $\frac\pi4\le|y|\le\frac{3\pi}4$. So $\chi$ is smooth and has compact support in $\{|x|<r_1,\ |y|<\pi\}$. At the time $t_1$ we have $\chi=1$ at the points in (i) and (ii), because there $|\psi|\le C\rho Y+Cb\le a_0$ and $\tau(|y|)\ge\tau(4Y)$.
+ 
+@@ -811,7 +811,7 @@
+ \]
+ In the proof of Lemma~\ref{lem:max} we may therefore replace $I$ by the integral of $(\chi(z_0)-\chi(z'))v_+(z')k(z_0-z')$ over $\mathcal N_{s/5}$ plus the integral of $\chi(z_0)v(z')k(z_0-z')$ over $\R^2\setminus\mathcal N_{s/5}$. In the disc of radius $c_1$ we have $v_+\le C\kappa\cL$, and by \eqref{eq:disc} it contributes at most $C\kappa\cL^2/b+\kappa$. Outside this disc $v_+\le|\Theta-b\sigma|$, and we use \eqref{eq:far}. Hence $F'\le C\kappa(\kappa b^{-1}\cL^2+\kappa^{3/5}+b\cL^3)\ll\kappa\omega$. Since $\Theta_0=bq\le b$ on $\operatorname{supp}\chi(\cdot,0)$, (i) follows.
+ 
+-(ii) Since $w$ is odd in $y$, let $y_1>0$. We apply Lemma~\ref{lem:max} to $v=\pm w$ and to the cut-off $\chi\chi_b$, $\chi_b=\chi^1(2y/y_b(t)-1)$ for $y>0$. We have $\chi_b(z_1,t_1)=1$. Where $\chi_b$ is not constant in $y$, $\frac12y_b\le y\le y_b\le\frac14r_1$ and $u_2\le-\frac58\lambda_0y$ by \eqref{eq:small} and \eqref{eq:uuc}, while $y_b'\ge-\frac12\lambda_0y_b$; so $D_t(y/y_b)<0$ and $D_t\chi_b\le0$. By \eqref{eq:B}
++(ii) Since $w$ is odd in $y$, let $y_1>0$. We apply Lemma~\ref{lem:max} to $v=\pm w$ and to the cut-off $\chi\chi_b$, $\chi_b=\chi^1(2y/y_b(t)-1)$. This function vanishes for $y\le\frac12y_b(t)$, in particular for $y\le0$, and $\chi_b(z_1,t_1)=1$. Where $\chi_b$ is not constant in $y$, $\frac12y_b\le y\le y_b\le\frac14r_1$ and $u_2\le-\frac58\lambda_0y$ by \eqref{eq:small} and \eqref{eq:uuc}, while $y_b'\ge-\frac12\lambda_0y_b$; so $D_t(y/y_b)<0$ and $D_t\chi_b\le0$. By \eqref{eq:B}
+ \[
+ D_tw=-\kappa\Lambda w-(u_2+\lambda y)B_y .
+ \]
+@@ -1045,7 +1045,7 @@
+ \[
+ \sup_{t\ge0}\frac{\|\nabla\theta(t)\|_\infty}{\|\nabla\theta_0\|_\infty}\ge\frac{c\,\kappa^{-\alpha}}{C_0}\ge c_\alpha M^\alpha .
+ \]
+-So $G_\T(M)\ge c_\alpha M^\alpha$, and Theorem~\ref{thm:compare} gives $G_\R(M)\ge c_\alpha M^\alpha$. The upper bound for $G_\R$ is \eqref{eq:MX} with $\alpha=\nu=1$, and $G_\T(M)\le G_\R(2M)\le Ce^{2CM}$ by Theorem~\ref{thm:compare}.
++So $G_\T(M)\ge c_\alpha M^\alpha$, and Theorem~\ref{thm:compare} gives $G_\R(M)\ge c_\alpha M^\alpha$. The upper bound for $G_\R$ is \eqref{eq:MX} for the critical SQG equation, and $G_\T(M)\le G_\R(2M)\le Ce^{2CM}$ by Theorem~\ref{thm:compare}.
+ \end{proof}
+ 
+ \subsection*{Acknowledgments}
+@@ -1068,6 +1068,9 @@
+ \bibitem[DKSV]{DKSV}
+ M.~Dabkowski, A.~Kiselev, L.~Silvestre and V.~Vicol, \emph{Global well-posedness of slightly supercritical active scalar equations}, Anal. PDE \textbf{7} (2014), no.~1, 43--72; arXiv:1203.6302.
+ 
++\bibitem[De]{De}
++S.~A. Denisov, \emph{Infinite superlinear growth of the gradient for the two-dimensional Euler equation}, Discrete Contin. Dyn. Syst. \textbf{23} (2009), no.~3, 755--764; arXiv:0908.3466.
++
+ \bibitem[DEJ]{DEJ}
+ T.~D. Drivas, T.~M. Elgindi and I.-J. Jeong, \emph{Twisting in Hamiltonian flows and perfect fluids}, Invent. Math. \textbf{238} (2024), no.~1, 331--370; arXiv:2305.09582 (v3, 2 December 2026, with an appendix ``Correction'').
+ 
+@@ -1086,6 +1089,9 @@
+ \bibitem[JK]{JK}
+ I.-J. Jeong and J.~Kim, \emph{Strong ill-posedness for SQG in critical Sobolev spaces}, Anal. PDE \textbf{17} (2024), no.~1, 133--170; arXiv:2107.07739.
+ 
++\bibitem[JYZ]{JYZ}
++I.-J. Jeong, Y.~Yao and T.~Zhou, \emph{Superlinear gradient growth for 2D Euler equation without boundary}, preprint (2025), arXiv:2507.15739.
++
+ \bibitem[KM]{KM}
+ P.~D. Killworth and M.~E. McIntyre, \emph{Do Rossby-wave critical layers absorb, reflect, or over-reflect?}, J. Fluid Mech. \textbf{161} (1985), 449--492.
+ 

@@ -1,0 +1,33 @@
+constants C_1 = 0.09817, C_0 = 0.70942
+E-limit for smooth surfaces: 2|S^1|(h(0)-h(delta))/delta = 8 pi (pi-2) = 28.6914 per unit of area (difference as delta->0)
+validation: flat unit disc, x = centre; exact values 17.727, 35.136, 45.656
+   delta=0.5000  mean Q=  17.4773  2(s-1)mean|R|^2=   0.0000  difference= 17.4773  max S_1^2/(C_1 Q)=-0.000  max S_0^2/(C_0 Q)=0.289  min Q=17.477
+   delta=0.2500  mean Q=  34.1530  2(s-1)mean|R|^2=   0.0000  difference= 34.1530  max S_1^2/(C_1 Q)=-0.000  max S_0^2/(C_0 Q)=0.318  min Q=34.153
+   delta=0.1250  mean Q=  42.8713  2(s-1)mean|R|^2=   0.0000  difference= 42.8713  max S_1^2/(C_1 Q)=0.000  max S_0^2/(C_0 Q)=0.304  min Q=42.871
+   (2 s)
+flat square [-1,1]^2, mean over all x
+   delta=0.5000  mean Q=  14.8249  2(s-1)mean|R|^2=   8.4460  difference=  6.3789  max S_1^2/(C_1 Q)=0.466  max S_0^2/(C_0 Q)=0.303  min Q=8.857
+   delta=0.2500  mean Q=  26.9911  2(s-1)mean|R|^2=  15.7694  difference= 11.2217  max S_1^2/(C_1 Q)=0.570  max S_0^2/(C_0 Q)=0.320  min Q=12.726
+   delta=0.1250  mean Q=  35.4613  2(s-1)mean|R|^2=  21.3600  difference= 14.1013  max S_1^2/(C_1 Q)=0.656  max S_0^2/(C_0 Q)=0.309  min Q=16.170
+   (74 s)
+two transversal squares, mean over all x
+   delta=0.5000  mean Q=  62.6900  2(s-1)mean|R|^2=  41.0844  difference= 21.6057  max S_1^2/(C_1 Q)=0.399  max S_0^2/(C_0 Q)=0.531  min Q=31.412
+   delta=0.2500  mean Q=  82.1410  2(s-1)mean|R|^2=  58.6948  difference= 23.4461  max S_1^2/(C_1 Q)=0.458  max S_0^2/(C_0 Q)=0.532  min Q=34.573
+   delta=0.1250  mean Q=  89.9230  2(s-1)mean|R|^2=  68.1681  difference= 21.7549  max S_1^2/(C_1 Q)=0.511  max S_0^2/(C_0 Q)=0.481  min Q=37.489
+   (489 s)
+torus S^1 x S^1 (radius 1/2; all points are equivalent)
+   delta=0.5000  mean Q= 135.4418  2(s-1)mean|R|^2=  88.9693  difference= 46.4724  max S_1^2/(C_1 Q)=0.355  max S_0^2/(C_0 Q)=0.177  min Q=135.442
+   delta=0.2500  mean Q= 164.0530  2(s-1)mean|R|^2= 122.3240  difference= 41.7289  max S_1^2/(C_1 Q)=0.346  max S_0^2/(C_0 Q)=0.160  min Q=164.053
+   delta=0.1250  mean Q= 175.6904  2(s-1)mean|R|^2= 142.9677  difference= 32.7227  max S_1^2/(C_1 Q)=0.336  max S_0^2/(C_0 Q)=0.142  min Q=175.690
+   (494 s)
+graph of z^2 over the unit disc (density dx dy), radial mean over x
+   delta=0.5000  mean Q=   7.1943  2(s-1)mean|R|^2=   4.2561  difference=  2.9382  max S_1^2/(C_1 Q)=0.384  max S_0^2/(C_0 Q)=0.387  min Q=4.465
+   delta=0.2500  mean Q=  10.7372  2(s-1)mean|R|^2=   6.8478  difference=  3.8893  max S_1^2/(C_1 Q)=0.443  max S_0^2/(C_0 Q)=0.335  min Q=4.987
+   delta=0.1250  mean Q=  12.7463  2(s-1)mean|R|^2=   8.5114  difference=  4.2349  max S_1^2/(C_1 Q)=0.486  max S_0^2/(C_0 Q)=0.299  min Q=5.224
+   (556 s)
+Cantor set, 16 maps of ratio 1/4, generation 3 (4096 cells of side 1/64), 35 orbits; mean of 1/|a-b| = 1.2141
+   mean over all x
+   delta=0.6000  mean Q=   1.0330  2(s-1)mean|R|^2=   0.6319  difference=  0.4011  max S_1^2/(C_1 Q)=0.361  max S_0^2/(C_0 Q)=0.248  min Q=0.835
+   delta=0.1500  mean Q=   2.0515  2(s-1)mean|R|^2=   1.4649  difference=  0.5866  max S_1^2/(C_1 Q)=0.434  max S_0^2/(C_0 Q)=0.167  min Q=1.664
+   delta=0.0375  mean Q=   3.1062  2(s-1)mean|R|^2=   2.4863  difference=  0.6199  max S_1^2/(C_1 Q)=0.463  max S_0^2/(C_0 Q)=0.137  min Q=2.665
+   (1642 s)

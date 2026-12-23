@@ -1,0 +1,35 @@
+--- a/main.tex	2026-12-22 07:10:39.764574914 +0000
++++ b/main.tex	2026-12-22 07:11:37.776582556 +0000
+@@ -339,23 +339,23 @@
+ \section{Ellipsoids}\label{s:sharp}
+ 
+ \begin{proof}[Proof of Theorem~\ref{thm:sharp}]
+-By \eqref{eq:linear} we may assume that $K=B$. Let $\omega_n=|B|$ and $u(x)=\min(1,|x|^{2-n})$. By Newton's theorem the mean value of $|y|^{2-n}$ over the sphere $\{|y-x|=s\}$ is $\min(|x|^{2-n},s^{2-n})\le|x|^{2-n}$. So $A_ru\le u$ for all $r>0$, and $Mu=u$ because $u$ is continuous. If $p>\frac n{n-2}$, then $u\in L^p(\R^n)$, and we take $f=u$.
++By \eqref{eq:linear} we may assume that $K=B$. Let $f_a(x)=\min(1,|x|^{-a})$. We claim that for every $b<n-1$ there is a constant $C(n,b)$ such that
++\begin{equation}\label{eq:trunc}
++0\le Mf_a-f_a\le C(n,b)\,(a-n+2)\,f_a\quad\text{almost everywhere, if }n-2\le a\le b .
++\end{equation}
++If $p\ge\frac n{n-2}$ and $a>n-2$, then $ap>n$. So $f_a\in L^p(\R^n)$ and $\|Mf_a-f_a\|_p\le C(n,b)(a-n+2)\|f_a\|_p$. For $a\to n-2$ this proves the first claim of the theorem.
+ 
+-It remains to treat $p=\frac n{n-2}$. With a view to Remark~\ref{rem:blowup} we consider all $p$ with $\frac{n-1}{n-2}\le p\le\frac n{n-2}$. Put $\eps=n-(n-2)p\in[0,1]$, let $R\ge1$ and $f_R=u\one_{RB}$. Then $f_R\le Mf_R\le Mu=u$ almost everywhere. So $Mf_R-f_R$ vanishes almost everywhere in $RB$, and outside $RB$ it is at most $|x|^{2-n}$. Let $|x|\ge2R$. If $x+rB$ meets $RB$, then $r\ge|x|/2$. Hence
++To prove \eqref{eq:trunc}, let $e$ be a unit vector, let $s>0$, and let $\sigma_s$ be the normalized surface measure of the sphere $\{|y-e|=s\}$. By Newton's theorem $\int|y|^{2-n}\dd\sigma_s(y)=\min(1,s^{2-n})\le1$. The derivative of $a\mapsto|y|^{-a}$ is $|y|^{-a}\log\frac1{|y|}$. For $a\le b$ it is at most $|y|^{-b}\log\frac1{|y|}$ if $0<|y|<1$, and at most $0$ if $|y|\ge1$. Hence
+ \[
+-Mf_R(x)\le\frac{2^n}{\omega_n|x|^n}\int_{RB}|y|^{2-n}\dd y=2^{n-1}nR^2|x|^{-n} .
++\int|y|^{-a}\dd\sigma_s(y)\le1+(a-n+2)\int_{\{|y|<1\}}|y|^{-b}\log\frac1{|y|}\dd\sigma_s(y)\le1+C(n,b)\,(a-n+2) .
+ \]
+-Since $2p+n-np=\eps$ and $p-1\ge\frac1{n-2}$, we get
+-\begin{equation}\label{eq:trunc}
+-\|Mf_R-f_R\|_p^p\le n\omega_n\int_R^{2R}\varrho^{\eps-1}\dd\varrho+(2^{n-1}nR^2)^p\,n\omega_n\int_{2R}^\infty\varrho^{n-1-np}\dd\varrho\le C(n)R^\eps ,
+-\end{equation}
+-while $\|f_R\|_p^p\ge n\omega_n\int_1^R\varrho^{\eps-1}\dd\varrho$. If $p=\frac n{n-2}$, then $\eps=0$. In this case the left side of \eqref{eq:trunc} is bounded, but $\|f_R\|_p^p\ge n\omega_n\log R\to\infty$ as $R\to\infty$.
++The last integral is bounded uniformly in $s$, because $b<n-1$ and $\sigma_s(\{|y|<t\})\le C(n)\,t^{n-1}$ for $0<t\le1$ and all $s>0$; note that the set $\{|y|<t\}$ does not meet the sphere if $s\le\frac12$ and $t\le\frac12$. The average of a function over a ball with center $e$ is an average of its mean values over these spheres. So the averages of $g(y)=|y|^{-a}$ satisfy $A_rg(e)\le1+C(n,b)(a-n+2)$ for all $r>0$, and by homogeneity $A_rg(x)\le\bigl(1+C(n,b)(a-n+2)\bigr)|x|^{-a}$ for all $r>0$ and $x\ne0$. Since $f_a\le Mf_a$ almost everywhere and $A_rf_a\le\min(1,A_rg)$ for all $r>0$, \eqref{eq:trunc} follows.
+ 
+ Finally, if $\|Mf-f\|_p\le\tau\|f\|_p$, then $\|Mf\|_p\le(1+\tau)\|f\|_p$. So \eqref{eq:lerner} fails too.
+ \end{proof}
+ 
+ \begin{remark}\label{rem:blowup}
+-Let $n\ge3$ and $\frac{n-1}{n-2}\le p<\frac n{n-2}$, so that $0<\eps\le1$. Then $\|f_R\|_p^p\ge n\omega_n(R^\eps-1)/\eps$. For $R\to\infty$ we see from \eqref{eq:trunc} that the best constant $C$ in \eqref{eq:main} for $K=B$ satisfies $C^p\ge c(n)/\eps$ with $c(n)>0$. So it tends to infinity as $p\to\frac n{n-2}$.
++Let $n\ge3$ and $\frac{n-1}{n-2}\le p<\frac n{n-2}$, and put $\eps=n-(n-2)p\in(0,1]$. Then $\frac np-(n-2)=\frac\eps p$ and $\frac np\le n-1-\frac1{n-1}$. We take $b=n-1-\frac1n$ in \eqref{eq:trunc} and let $a$ decrease to $\frac np$. It follows that the best constant $C$ in \eqref{eq:main} for $K=B$ satisfies $C\ge c(n)/\eps$ with $c(n)>0$. So it tends to infinity as $p\to\frac n{n-2}$.
+ \end{remark}
+ 
+ \begin{remark}\label{rem:heat}

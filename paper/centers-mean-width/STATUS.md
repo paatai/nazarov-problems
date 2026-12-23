@@ -1,3 +1,22 @@
+**22 December 2026, 22:48 PT: outdated status sentences corrected.** Bibliography item [N121]: the sheet has only the ideas of the proofs of (1) and (2); the complete proofs are in `targets/centroid-circumcentre-2`, as the next sentence of the item says. No theorem, proof or number of a statement changed; not read by the paper auditors. `main.tex` md5 0b02b39e02923c4d57594c425f0795bf, `main.pdf` md5 ac5cbb91c3b2b6edc7ed6bd139dab556, 19 pages. Old and new text: `REVISIONS.md`.
+
+**22 December 2026, 15:15 PT: outdated status sentences corrected.** Section "Open problems", item 4 (answered in part); one reference. No theorem, proof or number of a statement changed; not read by the paper auditors. `main.tex` md5 993c16e728221694e1e6c924ecca4d75, `main.pdf` md5 88dbead7c4c8732dbfd448d8ed8828fc, 19 pages (other md5 sums in this file are older).
+
+## Version 1.2 (06:04 PT, 22 December 2026): dated note, two open questions of the paper are answered; the paper stays FINAL
+
+(1) Problem 6.4 (the "missing lemma") has a positive answer for every d ≥ 3. So the sharp constant for the Steiner point and the boundary centroid relative to the directional width is B_d = (2d−3)/(2d−2) for every d ≥ 2, not attained. (2) The inequality |⟨c(∂K) − c(K), u⟩| ≤ D_d w_K(u) has a complete proof that does not quote the preprint arXiv:2611.11635 (same route), so the statements marked "conditional on (H_d)" or "(H'_d)", in particular M_d = D_d/γ_d for the mean width, hold without the condition. Source: `targets/centroid-circumcentre-2/` (`AUDIT.md`, `constructor_A.md`, `blind_reconstruction_A.md`: hostile audit and blind reconstruction positive), sheet N121, Theorems E and F.
+Changed: version line; one sentence at the end of the abstract; a dated note at the end of the introduction with the statements and the idea of the proof of (1); short pointers to it in Sections 1.4, 1.6, 6.3 and 9 (items 1 and 2); one reference (sheet N121 and the target folder); the later references are renumbered.
+No theorem, proof or number of a statement changed. The author line and the acknowledgment are unchanged, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** The list of claims further below describes Version 1; read "conditional" and "open" there with this note. Exact old and new text: `REVISIONS.md`, section "Version 1.2".
+19 pages. `main.tex` md5 `3fcf66e0acf59e961b29fe901839564f`, `main.pdf` md5 `d4d4e24175d14926f37f7c6363c55f6f`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+Version 1.1, the text before: `main.tex` md5 `99afa3cab0278987a15696838fe83eb1`, `main.pdf` md5 `45cade5eb66dfd5b483b0d519b48fdeb`; its record follows.
+
+## Version 1.1 (00:57 PT, 22 December 2026): one credit added (Dutkevich, 1976); the paper stays FINAL
+
+The sharp planar bound for the distance between the centroid and the circumcentre in terms of the circumradius was proved by Yu. G. Dutkevich in 1976 (Theorem 1), before Scott (1989). The introduction, after the quotation from Myroshnychenko, Ryabogin, Tatarko and Yaskin, and item 4 of the open problems now say so. One reference added; the later references are renumbered.
+No theorem, proof or number changed. The acknowledgment is the sentence prescribed for new versions, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.1".
+18 pages. `main.tex` md5 `99afa3cab0278987a15696838fe83eb1`, `main.pdf` md5 `45cade5eb66dfd5b483b0d519b48fdeb`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+Version 1, the text before: `main.tex` md5 `9533aa7797033bf5b4ed049f94cb81bc`, `main.pdf` md5 `d36da2c1c73c5c8b0f3c8ac5d0af05c8`; its record follows. The paper stays FINAL.
+
 # Status — paper/centers-mean-width
 
 - Target: centers-mean-width (catalogue P139-Q3; problem N121,

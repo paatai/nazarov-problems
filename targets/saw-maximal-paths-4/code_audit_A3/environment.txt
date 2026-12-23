@@ -1,0 +1,28 @@
+1  L=40, p=0.36: (g1) in 0/10, (g2) in 0/10; largest diameter of another cluster: mean 13.3 (L/10 = 4)
+1  L=40, p=0.4: (g1) in 0/10, (g2) in 0/10; largest diameter of another cluster: mean 8.0 (L/10 = 4)
+1  L=40, p=0.45: (g1) in 0/10, (g2) in 10/10; largest diameter of another cluster: mean 5.6 (L/10 = 4)
+1  L=40, p=0.5: (g1) in 3/10, (g2) in 10/10; largest diameter of another cluster: mean 3.7 (L/10 = 4)
+1  L=40, p=0.6: (g1) in 10/10, (g2) in 10/10; largest diameter of another cluster: mean 1.9 (L/10 = 4)
+1  L=80, p=0.36: (g1) in 0/4, (g2) in 4/4; largest diameter of another cluster: mean 18.5 (L/10 = 8)
+1  L=80, p=0.4: (g1) in 0/4, (g2) in 4/4; largest diameter of another cluster: mean 10.8 (L/10 = 8)
+1  L=80, p=0.45: (g1) in 2/4, (g2) in 4/4; largest diameter of another cluster: mean 7.2 (L/10 = 8)
+1  L=80, p=0.5: (g1) in 4/4, (g2) in 4/4; largest diameter of another cluster: mean 5.2 (L/10 = 8)
+1  L=80, p=0.6: (g1) in 4/4, (g2) in 4/4; largest diameter of another cluster: mean 2.5 (L/10 = 8)
+1  L=130, p=0.36: (g1) in 0/2, (g2) in 2/2; largest diameter of another cluster: mean 20.0 (L/10 = 13)
+1  L=130, p=0.4: (g1) in 2/2, (g2) in 2/2; largest diameter of another cluster: mean 11.0 (L/10 = 13)
+1  L=130, p=0.45: (g1) in 2/2, (g2) in 2/2; largest diameter of another cluster: mean 7.0 (L/10 = 13)
+1  L=130, p=0.5: (g1) in 2/2, (g2) in 2/2; largest diameter of another cluster: mean 5.5 (L/10 = 13)
+1  L=130, p=0.6: (g1) in 2/2, (g2) in 2/2; largest diameter of another cluster: mean 3.0 (L/10 = 13)
+2  p=0.36, nu=(1.00,0.00,0.00): a=20, h=4: F/a^2 = 0.012, mean |F-F'|/a^2 = 0.009; a=36, h=5: F/a^2 = 0.013, mean |F-F'|/a^2 = 0.002
+2  p=0.36, nu=(0.71,0.71,0.00): a=20, h=4: F/a^2 = 0.008, mean |F-F'|/a^2 = 0.004; a=36, h=5: F/a^2 = 0.013, mean |F-F'|/a^2 = 0.003
+2  p=0.36, nu=(0.58,0.58,0.58): a=20, h=4: F/a^2 = 0.014, mean |F-F'|/a^2 = 0.005; a=36, h=5: F/a^2 = 0.013, mean |F-F'|/a^2 = 0.002
+2  p=0.36, nu=(0.80,0.27,0.53): a=20, h=4: F/a^2 = 0.012, mean |F-F'|/a^2 = 0.004; a=36, h=5: F/a^2 = 0.011, mean |F-F'|/a^2 = 0.003
+2  p=0.42, nu=(1.00,0.00,0.00): a=20, h=4: F/a^2 = 0.043, mean |F-F'|/a^2 = 0.009; a=36, h=5: F/a^2 = 0.041, mean |F-F'|/a^2 = 0.006
+2  p=0.42, nu=(0.71,0.71,0.00): a=20, h=4: F/a^2 = 0.040, mean |F-F'|/a^2 = 0.003; a=36, h=5: F/a^2 = 0.048, mean |F-F'|/a^2 = 0.008
+2  p=0.42, nu=(0.58,0.58,0.58): a=20, h=4: F/a^2 = 0.040, mean |F-F'|/a^2 = 0.011; a=36, h=5: F/a^2 = 0.041, mean |F-F'|/a^2 = 0.005
+2  p=0.42, nu=(0.80,0.27,0.53): a=20, h=4: F/a^2 = 0.048, mean |F-F'|/a^2 = 0.014; a=36, h=5: F/a^2 = 0.043, mean |F-F'|/a^2 = 0.004
+2  p=0.6, nu=(1.00,0.00,0.00): a=20, h=4: F/a^2 = 0.184, mean |F-F'|/a^2 = 0.025; a=36, h=5: F/a^2 = 0.201, mean |F-F'|/a^2 = 0.003
+2  p=0.6, nu=(0.71,0.71,0.00): a=20, h=4: F/a^2 = 0.179, mean |F-F'|/a^2 = 0.019; a=36, h=5: F/a^2 = 0.185, mean |F-F'|/a^2 = 0.007
+2  p=0.6, nu=(0.58,0.58,0.58): a=20, h=4: F/a^2 = 0.171, mean |F-F'|/a^2 = 0.011; a=36, h=5: F/a^2 = 0.186, mean |F-F'|/a^2 = 0.007
+2  p=0.6, nu=(0.80,0.27,0.53): a=20, h=4: F/a^2 = 0.179, mean |F-F'|/a^2 = 0.018; a=36, h=5: F/a^2 = 0.186, mean |F-F'|/a^2 = 0.007
+DONE

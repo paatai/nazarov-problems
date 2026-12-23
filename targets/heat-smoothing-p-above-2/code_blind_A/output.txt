@@ -1,0 +1,50 @@
+Curated by Paata Ivanisvili
+Outputs (22 December 2026), evidence only.
+
+== test_EF.py
+Theorem E: smallest ratio (random / after minimisation)
+  n=2 d=1  p=2.2: 1.0000/1.0000  p=3: 1.0000/1.0000  p=4: 1.0004/1.0000  p=10: 1.0003/1.0000
+  n=2 d=2  p=2.2: 1.0000/1.0000  p=3: 1.0000/1.0000  p=4: 1.0000/1.0000  p=10: 1.0000/1.0000
+  n=3 d=1  p=2.2: 1.0054/1.0000  p=3: 1.0275/1.0000  p=4: 1.0202/1.0000  p=10: 1.0604/1.0000
+  n=3 d=2  p=2.2: 1.0001/1.0000  p=3: 1.0002/1.0000  p=4: 1.0001/1.0000  p=10: 1.0103/1.0000
+  n=3 d=3  p=2.2: 1.0000/1.0000  p=3: 1.0000/1.0000  p=4: 1.0000/1.0000  p=10: 1.0000/1.0000
+  n=4 d=1  p=2.2: 1.3021/1.0022  p=3: 1.2091/1.0036  p=4: 1.3028/1.0002  p=10: 1.4877/1.0178
+  n=4 d=2  p=2.2: 1.0021/1.0001  p=3: 1.0070/1.0000  p=4: 1.0169/1.0000  p=10: 1.1931/1.0005
+  n=4 d=3  p=2.2: 1.0000/1.0000  p=3: 1.0003/1.0000  p=4: 1.0009/1.0000  p=10: 1.0026/1.0000
+  n=4 d=4  p=2.2: 1.0000/1.0000  p=3: 1.0000/1.0000  p=4: 1.0000/1.0000  p=10: 1.0000/1.0000
+  n=5 d=1  p=2.2: 1.7057/1.7057  p=3: 1.9751/1.9751  p=4: 2.0535/2.0535  p=10: 2.6804/2.6804
+  n=5 d=2  p=2.2: 1.0781/1.0781  p=3: 1.1177/1.1177  p=4: 1.2856/1.2856  p=10: 1.5269/1.5269
+  n=5 d=3  p=2.2: 1.0021/1.0021  p=3: 1.0066/1.0066  p=4: 1.0569/1.0569  p=10: 1.0781/1.0781
+  n=5 d=4  p=2.2: 1.0001/1.0001  p=3: 1.0000/1.0000  p=4: 1.0004/1.0004  p=10: 1.0064/1.0064
+  n=5 d=5  p=2.2: 1.0000/1.0000  p=3: 1.0000/1.0000  p=4: 1.0000/1.0000  p=10: 1.0000/1.0000
+products: largest D_s(R)/(E R N R (1-s)^2), s = 2/p
+  n=1: 1.000000
+  n=3: 0.999913
+  n=5: 0.999817
+Theorem F: smallest E|f|^(p-2) f N f/(d E|f|^p) divided by the constant 2(p-1)/(p^2-2p+2)
+  n=3 depth=0 d=1: smallest 1.0833  (claimed factor 1.000, my factor 1.000; 9120 cases)
+      smallest E|f|^(p-2) f N f/(d E|f|^p) for p = 2.5, 4, 9: 1.0000, 1.0000, 1.0000
+  n=3 depth=0 d=2: smallest 1.0833  (claimed factor 1.000, my factor 1.000; 480 cases)
+      smallest E|f|^(p-2) f N f/(d E|f|^p) for p = 2.5, 4, 9: 1.0000, 1.0000, 1.0000
+  n=3 depth=0 d=3: smallest 1.0833  (claimed factor 1.000, my factor 1.000; 15 cases)
+      smallest E|f|^(p-2) f N f/(d E|f|^p) for p = 2.5, 4, 9: 1.0000, 1.0000, 1.0000
+  n=3 depth=1 d=2: smallest 1.0833  (claimed factor 0.250, my factor 0.500; 75 cases)
+      smallest E|f|^(p-2) f N f/(d E|f|^p) for p = 2.5, 4, 9: 1.0000, 1.0000, 1.0000
+  n=4 depth=0 d=1: smallest 1.2041  (claimed factor 1.000, my factor 1.000; 29616 cases)
+      smallest E|f|^(p-2) f N f/(d E|f|^p) for p = 2.5, 4, 9: 1.1114, 1.1959, 1.2485
+  n=4 depth=0 d=2: smallest 1.1437  (claimed factor 1.000, my factor 1.000; 2814 cases)
+      smallest E|f|^(p-2) f N f/(d E|f|^p) for p = 2.5, 4, 9: 1.0557, 1.0979, 1.1243
+  n=4 depth=0 d=3: smallest 1.1329  (claimed factor 1.000, my factor 1.000; 36 cases)
+      smallest E|f|^(p-2) f N f/(d E|f|^p) for p = 2.5, 4, 9: 1.0458, 1.0686, 1.0828
+  n=4 depth=1 d=2: smallest 1.2117  (claimed factor 0.250, my factor 0.500; 312 cases)
+      smallest E|f|^(p-2) f N f/(d E|f|^p) for p = 2.5, 4, 9: 1.1185, 1.1039, 1.0863
+
+== theoremC_constants.py
+y0 = 1.39155220785  h(y0) = -0.396766712807  (used: h(y0) < -0.3967)
+ln 2-1/2-ln(1.42)/2 = 0.0178187447534  (used: > 1/64 = 0.015625 )
+2 sqrt(e) m^(1/4) exp(-0.0501 m) at m = 60: 0.45417773  at m = 115: 0.033975358  (used: <= 1/2)
+exp(114/64)/2 = 2.9686367  (used: < 3)
+m=60: L_m = 6.42199  exp(m/64)/2 = 1.27679  B_m = 0.0988793  bound for B_m: 0.451647  resulting lower bound for Lambda: 4.84412
+m=115: L_m = 20.1272  exp(m/64)/2 = 3.01539  B_m = 0.00738117  bound for B_m: 0.0336135  resulting lower bound for Lambda: 18.9797
+m=200: L_m = 105.094  exp(m/64)/2 = 11.3799  B_m = 0.000119106  bound for B_m: 0.000541646  resulting lower bound for Lambda: 104.082
+m=400: L_m = 4410.71  exp(m/64)/2 = 259.006  B_m = 6.19522e-9  bound for B_m: 2.81354e-8  resulting lower bound for Lambda: 4409.71

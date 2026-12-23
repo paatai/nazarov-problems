@@ -1,0 +1,67 @@
+Curated by Paata Ivanisvili
+OPTIONAL, to be applied after fixes.diff (main.tex md5 bb6e28ab2681a0d53abdaabae4dcfef8): Theorem 5 without the hypothesis that rho is in L^2_loc. The proof is that of targets/boltzmann-shock-profiles-2/every_profile_without_L2.diff; the text of the theorem is adapted. Result: md5 d4b8a88b838265b4eb927dd5aac96e3c.
+--- a/main.tex
++++ b/main.tex
+@@ -152,14 +152,10 @@
+ The last theorem concerns every profile for hard spheres, however it was obtained.
+ 
+ \begin{theorem}\label{thm:every}
+-Let $f$ be a symmetric mild solution of \eqref{eq:B} for hard spheres. Suppose that for almost every $x$ its fluxes are $(j,P,E)$ and $\int|v|^2f(x,v)\,dv\le C_2P$ with the constant $C_2$ of Theorem~\ref{thm:main}{\rm(b)}, that $\rho\in L^1_{\loc}(\R)$ and $\int_\R D(f(x,\cdot))\,dx<\infty$, and that $f$ tends to $M_\pm$ as $x\to\pm\infty$ in the sense of Theorem~\ref{thm:main}{\rm(d)}. After a change of $f$ on a null set the following holds.
+-\begin{enumerate}
+-\item[(a)] For every $x$ the bounds of $\int|v|^sf\,dv$ in Theorem~\ref{thm:main}{\rm(b)} and of $\int(e^{b_0|v|^2}-1)f\,dv$ in Theorem~\ref{thm:structure}{\rm(b)} hold, with constants of the same kind. For almost every $x$ and all $v$ we have $\int|v-v_*|f(x,v_*)\,dv_*\ge c(1+|v|)$, where $c>0$ depends only on $(j,P,E)$.
+-\item[(b)] If $\rho\in L^2_{\loc}(\R)$, then $\rho$ is bounded, and $f$ has all the properties of the solution in Theorems~\ref{thm:main}, \ref{thm:structure} and~\ref{thm:smooth}.
+-\end{enumerate}
++Let $f$ be a symmetric mild solution of \eqref{eq:B} for hard spheres. Suppose that for almost every $x$ its fluxes are $(j,P,E)$ and $\int|v|^2f(x,v)\,dv\le C_2P$ with the constant $C_2$ of Theorem~\ref{thm:main}{\rm(b)}, that $\rho\in L^1_{\loc}(\R)$ and $\int_\R D(f(x,\cdot))\,dx<\infty$, and that $f$ tends to $M_\pm$ as $x\to\pm\infty$ in the sense of Theorem~\ref{thm:main}{\rm(d)}. Then $f$ has, after a change on a null set, all the properties of the solution in Theorems~\ref{thm:main}, \ref{thm:structure} and~\ref{thm:smooth}, with constants of the same kind.
+ \end{theorem}
+ 
+-The solutions that we construct satisfy all hypotheses, also $\rho\in L^2_{\loc}(\R)$. The proof is in Appendix~\ref{s:every}.
++So every profile in this sense is smooth, has Gaussian tails and converges exponentially. The proof is in Appendix~\ref{s:every}.
+ 
+ \subsection{What was known}\label{ss:known}
+ The structure of shock waves is one of the first problems of kinetic theory in which the gas is far from equilibrium. Mott-Smith \cite{MS} proposed to approximate the profile by a combination of the two Maxwellians. Grad \cite{Gr} studied it with his system for thirteen moments, which has continuous profiles only up to a Mach number of about $1.65$; for general hyperbolic systems of balance laws such a restriction is a theorem of Boillat and Ruggeri \cite{BR}. Strong shocks were computed for the Boltzmann equation, for instance by Ohwada \cite{Oh} for hard spheres, and the limit of infinite Mach number was studied in \cite{CFG}.
+@@ -185,7 +181,7 @@
+ 
+ \emph{Other kernels.} For $\gamma<1$ fast particles have long free paths, and the argument for the energy and for the moments breaks down. In Section~\ref{s:kernels} we give different a priori bounds. They are proved separately for each dyadic shell $\{4^l\le|v|<4^{l+1}\}$ of speeds, on windows whose length is the free path of the shell, and then summed over all fast shells.
+ 
+-\emph{Every profile.} For an arbitrary profile we do not know in advance that moments of order larger than $2$ are finite. The critical moment is the one of order $3$, which belongs to the constant energy flux. The energy flux of the particles with $|v|^2>N$ is almost monotone in $x$, and its limits at $\pm\infty$ are controlled by a functional $\int\xi^2\chi(|v|^2)f\,dv\ge0$ whose derivative is minus this flux up to small errors. So this flux is $O(N^{-1/4})$ everywhere, and then the bounds for the moments after a collision give all moments (Appendix~\ref{s:every}).
++\emph{Every profile.} For an arbitrary profile we do not know in advance that moments of order larger than $2$ are finite. The critical moment is the one of order $3$, which belongs to the constant energy flux. The energy flux of the particles with $|v|^2>N$ is almost monotone in $x$, and its limits at $\pm\infty$ are controlled by a functional $\int\xi^2\chi(|v|^2)f\,dv\ge0$ whose derivative is minus this flux up to small errors. So this flux is $O(N^{-1/4})$ everywhere, and then the bounds for the moments after a collision give all moments. The density is bounded, because dense gas costs entropy and because on a short interval the profile is the minimal solution of Duhamel's formula with its own boundary values (Appendix~\ref{s:every}).
+ 
+ \subsection{What is proved and what remains open}\label{ss:open}
+ For hard spheres we prove that a profile exists at every Mach number $\mathcal M>1$, that it is smooth and has Gaussian tails, and that it converges exponentially. For the kernels \eqref{eq:kernel} we prove existence at every Mach number, with the properties stated in Theorem~\ref{thm:kernels}. Theorems~\ref{thm:structure}, \ref{thm:smooth} and~\ref{thm:every} are proved for hard spheres only. For the kernels \eqref{eq:kernel} other than hard spheres we do not prove a bound of the density that is uniform in $x$, convergence in $L^1(\R^3)$ for every $x\to\pm\infty$, Gaussian tails, smoothness or a rate of convergence. Kernels that are not of the product form \eqref{eq:kernel}, kernels with unbounded $b$, in particular kernels without angular cut-off, and soft potentials are not treated.
+@@ -1492,10 +1488,10 @@
+ \[
+ \int\bigl(e^{c_0|v|^2}-1\bigr)F(y,v)\,dv=\sum_{k\ge1}c_0^k\,\frac{m_{2k}(y)}{k!}\le\omega_0\qquad\text{for all }y .
+ \]
+-In the original units these are the bounds of the moments and the Gaussian bound in Theorem~\ref{thm:every}(a).
++In the original units these are the bounds in Theorem~\ref{thm:main}(b) and Theorem~\ref{thm:structure}(b), for every $x$.
+ 
+ \subsection{The density}\label{ss:evdens}
+-From now on the constants depend on $J=(j,P,E)$. For almost every $x$ the function $f(x,\cdot)$ has the fluxes $J$ and bounded moments. So $\nu(f)(x,v)\ge c(1+|v|)$ for all $v$, by the argument in Section~\ref{ss:pstructure}. This completes the proof of (a). It follows that
++From now on the constants depend on $J=(j,P,E)$. For almost every $x$ the function $f(x,\cdot)$ has the fluxes $J$ and bounded moments. So $\nu(f)(x,v)\ge c(1+|v|)$ for all $v$, by the argument in Section~\ref{ss:pstructure}. It follows that
+ \begin{equation}\label{eq:ev18}
+ \alpha(y,v)\ge c\,|v|\qquad\text{for almost every }y\text{ and all }v .
+ \end{equation}
+@@ -1506,13 +1502,19 @@
+ \bigl|\{y:\rho(y)>X\}\bigr|\le\frac{H_f}{c_2\log(X/R_1)} .
+ \end{equation}
+ 
+-\emph{Boundedness of $\rho$.} Let $\rho\in L^2_{\loc}(\R)$; in the variable $y$ this means $\rho\in L^1_{\loc}(dy)$. Let $I=[y_1,y_2]$. We use Duhamel's formula on $I$, starting from $y_1$ for $\xi>0$ and from $y_2$ for $\xi<0$. With \eqref{eq:ev18} and Lemma~\ref{l:K0} we get
++\emph{Boundedness of $\rho$.} Let $I=[y_1,y_2]$. For $h\ge0$ on $I\times\R^3$ let $\mathsf B(h)(y,v)=\frac1\rho\iint|v-v_*|h(y,v')F(y,v_*')\,d\sigma\,dv_*$, so $\mathsf B(F)=G$. For $\xi>0$ let
++\[
++\mathsf Th(y,v)=\int_{y_1}^y\exp\Bigl(-\frac1\xi\int_{y'}^y\alpha\Bigr)\mathsf B(h)(y',v)\,\frac{dy'}\xi,\qquad F^0(y,v)=\exp\Bigl(-\frac1\xi\int_{y_1}^y\alpha\Bigr)F(y_1,v),
++\]
++and for $\xi<0$ let $\mathsf Th$ be the corresponding integral over $[y,y_2]$ and $F^0$ the corresponding term with $F(y_2,v)$. By Duhamel's formula $F=F^0+\mathsf TF$ on $I$. By \eqref{eq:ev18} and Lemma~\ref{l:K0}
+ \begin{equation}\label{eq:ev20}
+-\rho(y)\le\rho(y_1)+\rho(y_2)+\int_I\mathsf q(y-y')\,\rho(y')\,dy'\quad(y\in I),\qquad\mathsf q(t)=C\,K_0(c|t|) .
++\int\mathsf Th(y,v)\,dv\le\int_I\mathsf q(y-y')\int h(y',v)\,dv\,dy',\qquad\mathsf q(t)=C\,K_0(c|t|).
+ \end{equation}
+-Let $\eps>0$ be so small that $\int_{|t|\le4\eps}\mathsf q\,dt\le\frac14$, and choose $X$, depending on $J$ and $H_f$, such that the right side of \eqref{eq:ev19} is at most $\eps$. For every $y_0$ there are $y_1\in(y_0-2\eps,y_0)$ and $y_2\in(y_0,y_0+2\eps)$ with $\rho(y_1),\rho(y_2)\le X$. On $I=[y_1,y_2]$ the integral operator in \eqref{eq:ev20} has norm at most $\frac14$ on $L^1(I)$ and on $L^\infty(I)$. Since $\rho\in L^1(I,dy)$, iteration of \eqref{eq:ev20} gives $\rho\le2X\sum_{l\ge0}4^{-l}\le3X$ almost everywhere on $I$, and then \eqref{eq:ev20} gives $\rho\le3X$ everywhere on $I$. So $\rho\le3X$ on $\R$.
++Let $\eps>0$ be so small that $\int_{|t|\le4\eps}\mathsf q\,dt\le\frac14$, and choose $X$, depending on $J$ and $H_f$, such that the right side of \eqref{eq:ev19} is at most $\eps$. For every $y_0$ there are $y_1\in(y_0-2\eps,y_0)$ and $y_2\in(y_0,y_0+2\eps)$ with $\rho(y_i)\le X$ and $\int\xi F(y_i,v)\,dv=1$ for $i=1,2$, because the second condition holds for almost every $y$. Let $F_0=F^0$ and $F_{l+1}=F^0+\mathsf TF_l$. By induction $F_l\le F_{l+1}\le F$ and, by \eqref{eq:ev20}, $\int F_l\,dv\le2X+\frac14\cdot3X\le3X$ on $I$. So $F_l$ increases to a function $\underline F\le F$ with $\underline F=F^0+\mathsf T\underline F$ and $\int\underline F\,dv\le3X$ on $I$.
++
++We claim that $h:=F-\underline F$ is $0$. First, $h=\mathsf Th$. Next, $\xi\,\partial_y\underline F=\mathsf B(\underline F)-\alpha\underline F$ and $\int\mathsf B(\underline F)\,dv=\int\alpha\underline F\,dv\le\int(|v|+C)\underline F\,dv$, which is bounded on $I$. So $\int\xi\underline F\,dv$ is constant on $I$, and therefore $\int\xi h(y_1,v)\,dv=\int\xi h(y_2,v)\,dv$. But $h(y_1,v)=0$ for $\xi>0$ and $h(y_2,v)=0$ for $\xi<0$. So the left side is at most $0$ and the right side is at least $0$. Hence both are $0$, and $h(y_1,\cdot)=h(y_2,\cdot)=0$ almost everywhere. Since $\mathsf Th(y_2,v)=h(y_2,v)=0$ for almost all $v$ with $\xi>0$ and $\mathsf Th(y_1,v)=h(y_1,v)=0$ for almost all $v$ with $\xi<0$, we get $\mathsf B(h)=0$ almost everywhere on $I\times\R^3$. So $h=\mathsf Th=0$, and $\rho\le3X$ on $I$. As $y_0$ is arbitrary, $\rho\le3X$ on $\R$.
+ 
+-\emph{All other properties.} Since $\rho$ is bounded and (a) holds, the proofs of Lemma~\ref{l:marg} and of part (c) in Section~\ref{ss:pstructure} apply to $f$. So $f$ has the properties (a)--(c) of Theorem~\ref{thm:structure}, with constants that depend on $J$ and $H_f$. By Remark~\ref{r:hyp}(i) the assertions of Theorem~\ref{thm:smooth} hold for $f$. In particular $f>0$, and with some $b>0$ and a constant $C$ that depends on $f$
++\emph{All other properties.} Since $\rho$ is bounded and the bounds of Section~\ref{ss:evgauss} hold, the proofs of Lemma~\ref{l:marg} and of part (c) in Section~\ref{ss:pstructure} apply to $f$. So $f$ has the properties (a)--(c) of Theorem~\ref{thm:structure}, with constants that depend on $J$ and $H_f$. By Remark~\ref{r:hyp}(i) the assertions of Theorem~\ref{thm:smooth} hold for $f$. In particular $f>0$, and with some $b>0$ and a constant $C$ that depends on $f$
+ \begin{equation}\label{eq:ev21}
+ f(x,v)+|Q(f,f)(x,v)|\le C\,e^{-b|v|^2}\qquad\text{for all }x,v ,
+ \end{equation}

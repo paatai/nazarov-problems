@@ -1,0 +1,15 @@
+runs 4000 (with nonempty level set: 1858), +-1 steps checked: 737151, largest relative deviation of a step: 4.8e-15
+max over runs of (cost of +-1 plan - cost of eps-plan)/(1+cost) = 3.859e-17
+max over runs of w{psi>=1} - w~{psi~>=1}                     = 2.577e-08
+OK
+one-sided Q=1 N=24 Kw=0 H=0.1: +-1 iteration converged after 26 sweeps; max(V_eps - V_pm) = 1.08e-14 after 0 further sweeps
+one-sided Q=2 N=24 Kw=4 H=0.25: +-1 iteration converged after 34 sweeps; max(V_eps - V_pm) = 1.79e-14 after 0 further sweeps
+one-sided Q=3 N=30 Kw=6 H=0.4: +-1 iteration converged after 40 sweeps; max(V_eps - V_pm) = 7.06e-14 after 0 further sweeps
+one-sided Q=4 N=30 Kw=9 H=0.5: +-1 iteration converged after 52 sweeps; max(V_eps - V_pm) = 5e-14 after 0 further sweeps
+one-sided Q=1.5 N=40 Kw=5 H=0.12: +-1 iteration converged after 45 sweeps; max(V_eps - V_pm) = 6.04e-14 after 0 further sweeps
+two-sided Q=1 N=20 Kw=0 H=0.08: +-1 iteration converged after 14 sweeps; max(V_eps - V_pm) = 4.88e-15 after 0 further sweeps
+two-sided Q=2 N=24 Kw=4 H=0.15: +-1 iteration converged after 43 sweeps; max(V_eps - V_pm) = 6.12e-14 after 0 further sweeps
+two-sided Q=2 N=24 Kw=4 H=0.19: +-1 iteration converged after 44 sweeps; max(V_eps - V_pm) = 3.42e-14 after 0 further sweeps
+two-sided Q=3 N=24 Kw=6 H=0.25: +-1 iteration converged after 44 sweeps; max(V_eps - V_pm) = 3.49e-14 after 0 further sweeps
+two-sided Q=3 N=30 Kw=6 H=0.2: +-1 iteration converged after 44 sweeps; max(V_eps - V_pm) = 5.23e-14 after 0 further sweeps
+two-sided Q=5 N=24 Kw=9 H=0.4: +-1 iteration converged after 55 sweeps; max(V_eps - V_pm) = 0.00631 after 1 further sweeps

@@ -1,0 +1,33 @@
+Outputs of the programs in this folder, 22 December 2026 (PT). Evidence only.
+
+== linking_check small (first program, 11:30-11:33)
+ring 4 x 4, three positions of J at the edges: 195984 configurations, 1224 with (NV) for chords with <= 3 open sites; 7128 cases (ports, groups), 8440 links: all links exist and are disjoint; tau = 1: 15790, tau = 2: 24; arcs that end at a port: 491
+ring 5 x 4, three positions of J at the edges: 3142848 configurations, 7171 with (NV) for chords with <= 3 open sites; 60266 cases (ports, groups), 79762 links: all links exist and are disjoint; tau = 1: 195396, tau = 2: 1918; arcs that end at a port: 8712
+
+== linking_check random
+K = 160, p = 0.95: 40 curves with (NV) on both sides (0 discarded), mean number of sites 278, of open sites 207, 3092 shortcuts; 960 cases, 66043 links, 33598 top pairs with two access paths; tau = 1: 305658, tau = 2: 96696; arcs that end at a port: 108964; no failure
+K = 160, p = 0.90: 40 curves with (NV) on both sides (0 discarded), mean number of sites 270, of open sites 155, 4288 shortcuts; 960 cases, 49614 links, 25245 top pairs with two access paths; tau = 1: 313291, tau = 2: 105635; arcs that end at a port: 86257; no failure
+K = 160, p = 0.80: 40 curves with (NV) on both sides (0 discarded), mean number of sites 247, of open sites 77, 5251 shortcuts; 960 cases, 24494 links, 12735 top pairs with two access paths; tau = 1: 321406, tau = 2: 126527; arcs that end at a port: 47473; no failure
+K = 160, p = 0.75: 6 curves with (NV) on both sides (2 discarded), mean number of sites 221, of open sites 43, 1044 shortcuts; 144 cases, 2029 links, 1077 top pairs with two access paths; tau = 1: 46367, tau = 2: 18221; arcs that end at a port: 4194; no failure
+
+== gluing_check, first version (J and Omega only had to be more than 2 sites apart)
+K = 120, p = 0.95: 25 complete constructions (0 configurations discarded), mean number of ports 134.8 on J and 40.5 on J', mean number of inner pairs 43.1, mean length of s'' 8349: no failure
+K = 120, p = 0.90: 23 complete constructions (2 configurations discarded), mean number of ports 114.4 on J and 37.3 on J', mean number of inner pairs 36.2, mean length of s'' 7782: no failure
+K = 140, p = 0.80, seed 13: FAIL: not self-avoiding (rep 11).
+  Reason: a link of J runs along Omega in three sites (104,98)-(104,100). J has depth 17..32, Omega depth 35. The smallest number of open sites on an arc from J to Omega is 0.
+  So the hypothesis of Lemma 3.2 (Omega far from J) does not hold in this configuration.
+
+== gluing_check with this hypothesis tested before any link is constructed (at least 3 open sites on every arc from J to Omega; in the run K = 160, p = 0.80: 6)
+K = 160, p = 0.80: 0 complete constructions (20 configurations discarded)
+K = 140, p = 0.95: 3 complete constructions (0 configurations discarded), mean number of ports 166.7 on J and 58.0 on J', mean number of inner pairs 51.0, mean length of s'' 9923: no failure
+K = 160, p = 0.90: 4 complete constructions (0 configurations discarded), mean number of ports 131.0 on J and 45.5 on J', mean number of inner pairs 40.2, mean length of s'' 9321: no failure
+K = 200, p = 0.80: 0 complete constructions (4 configurations discarded), mean number of ports 0.0 on J and 0.0 on J', mean number of inner pairs 0.0, mean length of s'' 0: no failure
+K = 160, p = 0.90: 8 complete constructions (0 configurations discarded), mean number of ports 136.0 on J and 49.2 on J', mean number of inner pairs 45.8, mean length of s'' 9768: no failure
+K = 240, p = 0.75: 0 complete constructions (3 configurations discarded), mean number of ports 0.0 on J and 0.0 on J', mean number of inner pairs 0.0, mean length of s'' 0: no failure
+K = 280, p = 0.85: 1 complete constructions (2 configurations discarded), mean number of ports 52.0 on J and 44.0 on J', mean number of inner pairs 25.0, mean length of s'' 10723: no failure
+
+== mincut_check
+K = 240, p = 0.95, kappa_1 = 8, a = 0.10 K: 2 minimisers, mean T(J)/K = 2.09, largest distance from the boundary of S = 0.046 K, 3 pinched sites, violations of (NV): 0
+K = 400, p = 0.90, kappa_1 = 8, a = 0.10 K: 1 minimisers, mean T(J)/K = 1.64, largest distance from the boundary of S = 0.028 K, 14 pinched sites, violations of (NV): 0
+K = 240, p = 0.95, kappa_1 = 8, a = 0.10 K: 3 minimisers, mean T(J)/K = 2.04, largest distance from the boundary of S = 0.067 K, 5 pinched sites, violations of (NV): 0
+K = 300, p = 0.90, kappa_1 = 8, a = 0.10 K: 3 minimisers, mean T(J)/K = 1.58, largest distance from the boundary of S = 0.047 K, 23 pinched sites, violations of (NV): 0

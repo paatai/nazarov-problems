@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+# output of: python3 check_C.py
+(1) integrand identity: max |lhs-rhs| = 1.78e-15, min P = -2.73e-15
+(2),(3): lam = 1.3, kap = 0.21, u = (x*y+1, -1.3*y+0.4*sin(x)*cos(y))
+z=( 0.10, 0.30) p=0.1589  (2) lhs 0.291986 deficit 0.291990   (3) left -0.289439 right -0.228122 right-left 0.061317 kap*deficit 0.061318
+z=(-0.50, 0.00) p=0.0143  (2) lhs 0.303054 deficit 0.303053   (3) left -0.029234 right 0.034408 right-left 0.063641 kap*deficit 0.063641
+z=( 0.70,-0.40) p=0.1693  (2) lhs 0.348056 deficit 0.348053   (3) left -0.478387 right -0.405295 right-left 0.073092 kap*deficit 0.073091
+z=( 0.30, 1.00) p=0.0180  (2) lhs 0.068035 deficit 0.068036   (3) left -0.043951 right -0.029663 right-left 0.014287 kap*deficit 0.014288
+z=( 3.00, 0.50) p=0.0000  (2) lhs 0.002726 deficit 0.002726   (3) left -0.000572 right -0.000000 right-left 0.000572 kap*deficit 0.000572

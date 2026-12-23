@@ -141,3 +141,5 @@ extended `compare_constants`.
 - 2026-12-06 14:44 PT: audit 1 re-review: **PASS** (all five items fixed; novelty wording 'new as a general criterion' accurate). Awaiting audit 2.
 - 2026-12-06 14:46 PT: audit 2 re-review: **PASS** (the [NR23] preview confirms its Lemma 1 is exactly the N = 1 case; scripts byte-identical).
   **FINAL**: both paper audits PASS on the current version (13 pp.).
+
+**Acknowledgments (22 December 2026, 21:59 PT).** The earlier acknowledgment sentence is replaced by the standard one. Nothing else changed: the texts of the old and the new PDF were compared word by word. `main.tex` md5 b1853bd782a79721fb8db918881a7f90 (before: a45f1e09fccacb73f055a36c84d09884), `main.pdf` 13 pages, md5 9d6dd01a440e8c1f5b6fed2ef694e66c (before: d436966fc5ff7b8cf195896455cae4cc); four runs, clean log. Checksums further up belong to earlier versions. The paper stays FINAL.

@@ -1,0 +1,3 @@
+k=40: number of terms, all coefficients >= 0, (leading > 0), constant term > 0: (6975, True, True, True)
+k=35: number of terms, all coefficients >= 0, (leading > 0), constant term > 0: (5500, True, True, True)
+k=30: number of terms, all coefficients >= 0, (leading > 0), constant term > 0: (4200, False, True, True)

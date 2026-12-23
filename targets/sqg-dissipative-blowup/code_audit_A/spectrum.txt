@@ -1,0 +1,8 @@
+lambda_c = 0.61944
+lowest eigenvalues of the form at k=2,3,5 (kappa=k lambda_c): ['0.282', '0.420', '0.581']  of K at k=1: 0.150
+largest z = 0.147 at kappa = 0.286
+mu, lambda_c-lambda_f over mu^2, sup over t of |S(t)| e^{-ht}/(1+min(t,1/mu)), G(pF)(0)
+0.10  9.906  0.834  0.3513+8.9e-19i  growth rate error 5.9e-16
+0.05  9.172  0.836  0.3045-7.3e-21i  growth rate error 1.3e-15
+0.02  9.021  0.839  0.2939-1.7e-19i  growth rate error 1.8e-15
+0.01  9.001  0.840  0.2924+1.3e-20i  growth rate error 1.1e-14

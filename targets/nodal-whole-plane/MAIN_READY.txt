@@ -1,0 +1,14 @@
+Curated by Paata Ivanisvili
+Target nodal-whole-plane (problem N093, part (a), whole plane). Constructor A. Part (a) for the random plane wave stays OPEN; everything below is proved.
+A. (a) holds iff circuits of {F>0} around B(0,r_j) have probability >= c along some sequence r_j -> infinity. No independence of scales.
+B. For every planar stationary Gaussian field, every R and K > 3, m = ceil(2 pi (K+1)): P(circuit of {F>0} in R <= |x| <= (2K+1)R) >= (1 - m a4(2R,(K-1)R))/(1+m), a4 = probability that four nodal arcs cross the annulus. So (a) holds if a4(2R,(K-1)R) < 1/m for one K and arbitrarily large R (four-arm exponent > 1; critical percolation 5/4). No positive association, no mixing, no symmetry of the plane.
+C. Symmetries of the square + qualitative positive association of connection events in rectangles => (a). No mixing, no uniqueness.
+D. If (a) fails: annuli of every fixed ratio are crossed by both signs with probability -> 1, and liminf a4(2R,(K-1)R) >= 1/m for every K.
+E. Random plane wave, unconditional: nodal domains in slit annuli {t <= |x| <= Kt} minus a sector cross with probability -> 0 as K -> infinity uniformly in t, unless at some scales arbitrarily many nodal arcs cross annuli of large ratio with probability arbitrarily close to 1.
+F. Spherical harmonics / projective plane: exactly one antipodally invariant nodal domain (n even) or nodal line (n odd); (a) in terms of f_n.
+G. Triangular lattice, finite range of dependence, bounded conditional probabilities, lattice symmetries, exchangeable colours: box-crossing property and polynomial one-arm bound WITHOUT positive association. Known in substance (Shyta 2026; Bollobas-Riordan 2010). (Shows what is missing for the plane wave: independence of unexplored regions.)
+Changes after 03:28 PT: Corollary 7.4, Section 9 (Theorem G), numerical illustration; old Sections 9-13 are now 10-14; A-F unchanged.
+04:06 PT: fixes F1-F8 of the audit applied (credits and wording only).
+07:37 PT: fixes F9-F14 of the audit applied (credit for C and G, constant and a degenerate case in Lemma 9.2, two details in Section 9).
+Time: 07:37 PT, 22 December 2026
+md5 of constructor_A.md: dd1e48067bf8e69eabe7354a9b0089b2

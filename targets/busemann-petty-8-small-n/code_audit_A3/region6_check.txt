@@ -1,0 +1,5 @@
+# Curated by Paata Ivanisvili
+n = 6, 1 <= lambda <= 1.0029999999999999: N1 1.0013465, b 0.0006471, B_Q 0.004666, B_y 0.001010, B_sigma 0.001470, v 0.0012659, b_1 0.000772, theta >= 0.99393
+Faber-Krahn: angle 0.3926, Lambda >= 127.66 (first zero ok); kernel bound kappa_f <= 0.006470; table (4.1), C' = 8.71835, gamma = 2.0111 xi^2/(1+5.90 xi), a in [0.8004,1.5743]: ok
+F - (x-1)^2/4: value and derivative 0 at x = 1: ok; half second derivative >= 1.1119 on [0.97,1.03]: ok; > 0 on [0.61237,0.971]: ok; on [1.029,x0]: ok (without gamma: ok); on [x0,1.87363]: ok
+REGION PROVED

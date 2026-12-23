@@ -1,0 +1,18 @@
+flats of the arrangement: {1: 2505, 0: 3355, 2: 485, 3: 35, 4: 1} (dimension: number)
+flats with packing number > 1 that force 60 and 120: {(1, '60 and 120'): 180, (2, '60 and 120'): 20} ; other one-parameter flats up to renaming: 9
+   end values 0..3/2 0..3 3..3/4 3..3/2 3..9/4
+   end values 0..2 3/2..2 3/2..3 3..0 3..2
+   end values 0..2 2..0 2..2 2..3 3..2
+   end values 0..3 3/2..3/4 3/2..9/4 3..3/2 3..3/2
+   end values 0..3 3/2..9/4 2..2 5/2..1/4 3..3/2
+   end values 0..3 3/2..9/4 9/4..3/8 9/4..15/8 3..3/2
+   end values 0..3 2..1/2 2..2 2..2 3..3/2
+   end values 1/2..3/2 1..3 2..2 5/2..3/2 3..1
+   end values 3/5..3/2 6/5..3 9/5..9/4 12/5..3/2 3..3/4
+angle sets with a corner relation (at most 24 corners): 221 ; balanced:
+    ['30', '90', '120', '135', '165'] 
+    ['60', '60', '120', '150', '150'] (60 and 120)
+    ['60', '90', '105', '135', '150'] 
+    ['60', '90', '120', '120', '150'] (60 and 120)
+    ['60', '105', '105', '120', '150'] (60 and 120)
+    ['60', '120', '120', '120', '120'] (60 and 120)

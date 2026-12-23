@@ -1,0 +1,4 @@
+  3  11  sdp 2.30942  line 2.30941  sdp/line 1.0000  sdp/d 0.7698  optimal_inaccurate 88s
+  5  11  sdp 3.75249  line 3.79968  sdp/line 0.9876  sdp/d 0.7505  optimal_inaccurate 21s
+  4  12  sdp 2.98490  line 2.98490  sdp/line 1.0000  sdp/d 0.7462  optimal_inaccurate 150s
+  5  13  sdp 3.65240  line 3.66174  sdp/line 0.9975  sdp/d 0.7305  optimal 282s

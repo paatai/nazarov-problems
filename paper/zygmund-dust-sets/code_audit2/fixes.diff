@@ -1,0 +1,74 @@
+--- a/main.tex	2026-12-22 21:52:30.619128770 +0000
++++ b/main.tex	2026-12-22 21:52:30.631128789 +0000
+@@ -37,7 +37,7 @@
+ \[
+ \log C(E,\Lambda)\le C\,\frac R{|E|}\Bigl(1+\log\frac{2R}{|E|}\sum_j\rho_j\Bigr)
+ \]
+-with an absolute constant $C$. The bound does not depend on the number of scales, on their ratios, on the places of the holes and on the density of $E$ in the arc. This answers a question about holes at random places at about $R/|E|$ scales. The bound for general sets is not improved.
++with an absolute constant $C$. The bound does not depend on the number of scales, on their ratios, on the places of the holes or on the density of $E$ in the arc. This answers a question about holes at random places at about $R/|E|$ scales. The bound for general sets is not improved.
+ \end{abstract}
+ 
+ \maketitle
+@@ -74,7 +74,7 @@
+ A positive answer is necessary for an improvement of the power $2$. We prove that the answer is positive. The bound is $O(n\log n)$, and it holds for all places of the holes.
+ 
+ \subsection{Results}\label{ss:results}
+-Let $I\subset\T$ be a half-open arc or $I=\T$. Let $L\ge1$, and let $d_1>\dots>d_L>0$ be numbers such that $|I|/d_1$ and all ratios $d_j/d_{j+1}$ are integers. For $1\le j\le L$ we divide $I$ into $|I|/d_j$ half-open arcs of length $d_j$, the \emph{cells of level $j$}. In every cell of level $j$ we choose at most one interval, at an arbitrary place in the cell and of length at most $\rho_jd_j$, where $0\le\rho_j<1$. These intervals are called \emph{holes of level $j$}. Let $E$ be the set $I$ without all holes of the levels $1,\dots,L$. We say that $E$ is \emph{dust} in $I$ with the \emph{scales} $d_j$ and the \emph{hole sizes} $\rho_j$.
++Let $I\subset\T$ be a half-open arc or $I=\T$. Let $L\ge1$, and let $d_1>\dots>d_L>0$ be numbers such that $|I|/d_1$ and all ratios $d_j/d_{j+1}$ are integers. For $1\le j\le L$ we divide $I$ into $|I|/d_j$ half-open arcs of length $d_j$, the \emph{cells of level $j$}. (If $I=\T$, any such division can be taken for every $j$.) In every cell of level $j$ we choose at most one interval, at an arbitrary place in the cell and of length at most $\rho_jd_j$, where $0\le\rho_j<1$. These intervals are called \emph{holes of level $j$}. Let $E$ be the set $I$ without all holes of the levels $1,\dots,L$. We say that $E$ is \emph{dust} in $I$ with the \emph{scales} $d_j$ and the \emph{hole sizes} $\rho_j$.
+ 
+ \begin{theorem}\label{thm:main}
+ There are absolute constants $c_0\in(0,1)$ and $C$ with the following property. Let $E$ be dust in $I$ with scales $d_1,\dots,d_L$ and hole sizes $\rho_1,\dots,\rho_L$, and let $|E|>0$. Suppose that
+@@ -116,7 +116,7 @@
+ 
+ For example, let $0<\rho\le\frac12$, and let $Q$ be an integer with $Q\ge256$ or, if $\rho\le\frac1{64}$, with $Q\ge8$. Let $E_L$ be the set that remains if for $j=1,\dots,L$ an interval of length $\rho Q^{-j}$ is removed from every cell $[kQ^{-j},(k+1)Q^{-j})$. Then $|E_L|\to0$ as $L\to\infty$. Corollary~\ref{cor:full} gives the power $1$, up to a logarithm, for all these sets, with a constant that depends neither on $L$ nor on $Q$ and $\rho$. (If $Q$ and $\rho$ are fixed, then such a bound, with a constant that depends on $Q$ and $\rho$, follows also from \eqref{eq:arcs}.)
+ 
+-As far as we know, the results are new. The term $R/|I|$ in \eqref{eq:mainmu} cannot be omitted in general: we have $C(E,\Lambda)\ge C(I,\Lambda)$, and for every arc $I$ with $|I|\le\frac1{6\pi e^2}$ there is a set $\Lambda$ with $R(\Lambda)=1$ and $\log C(I,\Lambda)\ge c/|I|$, where $c>0$ is an absolute constant \cite[Proposition~6.2 and Remark~5.10]{Iv}. We do not know whether the logarithm in \eqref{eq:main} is needed.
++The results are new as far as we can tell. The term $R/|I|$ in \eqref{eq:mainmu} cannot be omitted in general: we have $C(E,\Lambda)\ge C(I,\Lambda)$, and for every arc $I$ with $|I|\le\frac1{6\pi e^2}$ there is a set $\Lambda$ with $R(\Lambda)=1$ and $\log C(I,\Lambda)\ge c/|I|$, where $c>0$ is an absolute constant \cite[Proposition~6.2 and Remark~5.10]{Iv}. We do not know whether the logarithm in \eqref{eq:main} is needed.
+ 
+ \subsection{The idea of the proof}\label{ss:idea}
+ Nazarov's proof of \eqref{eq:naz} starts with the following observation (Lemma~\ref{lem:rel}). Let $F\subset\T$, $n=\lfloor8R/|F|\rfloor$ and $f\in L^2_\Lambda$. If $t$ is so small that at least one half of $F$ remains in $F$ under all shifts by $t,2t,\dots,nt$, then there is a unit vector $(a_0,\dots,a_n)$ such that the norm of $\sum_ka_kf(\cdot+kt)$ is bounded in terms of $\int_F|f|^2$. So along every progression $x+\Z t$ the values of $f$ satisfy an approximate recurrence of order $n$.
+@@ -134,7 +134,7 @@
+ \[
+ \sum_{j=1}^L\frac{\bar\rho_j}{\mu_j}=\sum_{j=1}^L\Bigl(\frac1{\mu_j}-\frac1{\mu_{j-1}}\Bigr)=\frac1{|E|}-1 .
+ \]
+-So if \eqref{eq:mainmu} were true for these sets with $\bar\rho_j$ in place of $\rho_j$, then we would have $\log C(E,\Lambda)\le C\frac R{|E|}\log\frac{2R}{|E|}$ for them and, by approximation, for all measurable sets $E$. There are two differences to Theorem~\ref{thm:main}. In the theorem the largest relative size of the holes of every level enters, not the mean relative size. And large holes are allowed only if the scales are separated. So the theorem says nothing about sets which have large holes in a small part of the cells at many levels with bounded ratios.
++So if \eqref{eq:mainmu} were true for these sets with $\bar\rho_j$ in place of $\rho_j$, then we would have $\log C(E,\Lambda)\le C\frac R{|E|}\log\frac{2R}{|E|}$ for them and, by approximation, for all measurable sets $E$. There are two differences from Theorem~\ref{thm:main}. In the theorem the largest relative size of the holes of every level enters, not the mean relative size. And large holes are allowed only if the scales are separated. So the theorem says nothing about sets which have large holes in a small part of the cells at many levels with bounded ratios.
+ 
+ We also do not know whether \eqref{eq:main} holds for all dust with hole sizes $\rho_j\le\frac12$ and arbitrary ratios of the scales.
+ 
+@@ -179,7 +179,7 @@
+ h=\sum_{k=0}^mq_kf(\cdot+kt)\qquad\text{satisfies}\qquad\|h\|^2\le4^n\|g\|^2 .
+ \]
+ 
+-Let $x\in\R$, $u_l=f(x+lt)$ for $l\ge0$ and $u_l=0$ for $l<0$, and let $v_l=\sum_kq_ku_{l+k}$. Then $v_l=h(x+lt)$ for $l\ge0$ and $v_l=0$ for $l<-m$. For $-m\le l<0$ the number $v_l$ is a linear combination of $u_0,\dots,u_{m-1}$ with coefficients of modulus at most $2^m$. Let $\prod_i(1-w_iz)^{-1}=\sum_{s\ge0}b_sz^s$. The coefficient $b_s$ is a sum of $\binom{s+m-1}s$ products of the numbers $w_i$; so $|b_s|\le2^{s+m}$. As $u$ and $v$ vanish near $-\infty$, we have $u_l=\sum_{s\ge0}b_sv_{l-m-s}$. For $l=2n$ this gives
++Let $x\in\R$, $u_l=f(x+lt)$ for $l\ge0$ and $u_l=0$ for $l<0$, and let $v_l=\sum_kq_ku_{l+k}$. Then $v_l=h(x+lt)$ for $l\ge0$ and $v_l=0$ for $l<-m$. For $-m\le l<0$ the number $v_l$ is a linear combination of $u_0,\dots,u_{m-1}$ with coefficients of modulus at most $2^m$. Let $\prod_i(1-w_iz)^{-1}=\sum_{s\ge0}b_sz^s$. The coefficient $b_s$ is a sum of $\binom{s+m-1}s$ products of the numbers $w_i$; so $|b_s|\le2^{s+m}$. As $q(z)=z^m\prod_i(1-w_i/z)$, and as $u$ and $v$ vanish near $-\infty$, we have $u_l=\sum_{s\ge0}b_sv_{l-m-s}$. For $l=2n$ this gives
+ \[
+ |f(x+2nt)|^2\le C^n\Bigl(\sum_{0\le k<n}|f(x+kt)|^2+\sum_{0\le s\le2n}|h(x+st)|^2\Bigr).
+ \]
+@@ -227,7 +227,7 @@
+ \end{proof}
+ 
+ \begin{lemma}[filling]\label{lem:fill}
+-Let $F\subset\T$ be measurable, $|F|>0$, $R\ge1$, $R(\Lambda)\le R$, $n=\lfloor8R/|F|\rfloor$ and $\tau>0$. Suppose that $|\bigcap_{k=0}^n(F-kt)|\ge\frac12|F|$ for all $t\in[\frac\tau2,\tau]$. For $x\notin F$ and $t\in[\frac\tau2,\tau]$ let $G_{x,t}$ be the set of all $l\in\Z$ for which there is a chain $0=l_0,l_1,\dots,l_m=l$ of integers with $|l_i-l_{i-1}|\le n$ and $x+l_it\notin F$ for all $i$. Let $N,w\ge1$, and let $A\subset\T\setminus F$ be a measurable set such that for every $x\in A$ the set
++Let $F\subset\T$ be measurable, $|F|>0$, $R\ge1$, $R(\Lambda)\le R$, $n=\lfloor8R/|F|\rfloor$ and $\tau>0$. Suppose that $|\bigcap_{k=0}^n(F-kt)|\ge\frac12|F|$ for all $t\in[\frac\tau2,\tau]$. For $x\notin F$ and $t\in[\frac\tau2,\tau]$ let $G_{x,t}$ be the set of all $l\in\Z$ for which there is a chain $0=l_0,l_1,\dots,l_m=l$ of integers with $|l_i-l_{i-1}|\le n$ and $x+l_it\notin F$ for all $i$. Let $N,w\ge1$ be real numbers, and let $A\subset\T\setminus F$ be a measurable set such that for every $x\in A$ the set
+ \begin{equation}\label{eq:good}
+ \bigl\{t\in[\tfrac\tau2,\tau]:\ \#G_{x,t}\le N,\ G_{x,t}\subset[-w,w]\bigr\}
+ \end{equation}
+@@ -368,7 +368,7 @@
+ \]
+ because $e_{b+1}\ge Me_b$, $M=Q\ge8$ and $\frac8Q\le\alpha$.
+ 
+-(iii) As in (i), $T_{B+1}(Y_0)\subset\nb{Y_0}{\delta_{B+1}}$ and $\delta_{B+1}\le(1+\omega)\frac M{M-1}r_B$. By (P2) $r_B\le\frac16D_B=\frac16d_1$. So $\delta_{B+1}\le\frac5{12}d_1$ in cases (a) and (b), and the complement of $T_{B+1}(Y_0)$ contains an arc of length $|I|-\frac56d_1\ge\frac16|I|$. In case (c) $\delta_{B+1}\le\frac{27}{20}d_1$, and if $B$ is light, then $r_B=\frac1{6M}d_1$ and $\delta_{B+1}\le\frac5{12}d_1$ again. So the claim holds if $B$ is light or $|I|\ge3d_1$. It remains the case that $B$ is heavy and $|I|\le2d_1$ in case (c). Then $1$ is the only level of the block $B$. The set $T_{B+1}(Y_0)$ is the union of $T_B(Y_0)$ and of sets $T_B(H)$ with clusters $H$ of the block $B$. So by (i) it is contained in the $\delta_B$-neighbourhood of the union of $Y_0$ and of the holes of level $1$. A cell of level $1$ contains at most one of these holes, and the length of the hole is at most $\frac12d_1$. So the cell contains an open interval of length $\frac14d_1$ that meets neither $Y_0$ nor the holes of level $1$. Since $\delta_B\le\frac1{30}r_B\le\frac1{180}d_1$, the complement of $T_{B+1}(Y_0)$ contains an arc of length $\frac14d_1-\frac1{90}d_1\ge\frac15d_1\ge\frac1{10}|I|$.
++(iii) As in (i), $T_{B+1}(Y_0)\subset\nb{Y_0}{\delta_{B+1}}$ and $\delta_{B+1}\le(1+\omega)\frac M{M-1}r_B$. By (P2) $r_B\le\frac16D_B=\frac16d_1$. So $\delta_{B+1}\le\frac5{12}d_1$ in cases (a) and (b), and the complement of $T_{B+1}(Y_0)$ contains an arc of length $|I|-\frac56d_1\ge\frac16|I|$. In case (c) $\delta_{B+1}\le\frac{27}{20}d_1$, and if $B$ is light, then $r_B=\frac1{6M}d_1$ and $\delta_{B+1}\le\frac5{12}d_1$ again. So the claim holds if $B$ is light or $|I|\ge3d_1$. There remains case (c) with $B$ heavy and $|I|\le2d_1$. Then $1$ is the only level of the block $B$. The set $T_{B+1}(Y_0)$ is the union of $T_B(Y_0)$ and of sets $T_B(H)$ with clusters $H$ of the block $B$. So by (i) it is contained in the $\delta_B$-neighbourhood of the union of $Y_0$ and of the holes of level $1$. A cell of level $1$ contains at most one of these holes, and the length of the hole is at most $\frac12d_1$. So the cell contains an open interval of length $\frac14d_1$ that meets neither $Y_0$ nor the holes of level $1$. Since $\delta_B\le\frac1{30}r_B\le\frac1{180}d_1$, the complement of $T_{B+1}(Y_0)$ contains an arc of length $\frac14d_1-\frac1{90}d_1\ge\frac15d_1\ge\frac1{10}|I|$.
+ \end{proof}
+ 
+ \section{Proof of Theorem~\ref{thm:main}}\label{s:proof}
+@@ -489,7 +489,7 @@
+ \section{Proofs of the corollaries}\label{s:cor}
+ 
+ \begin{proof}[Proof of Corollary~\ref{cor:n}]
+-We have $R/|E|\le Kn$ and $\sum_j\rho_j\le\frac{Kn}{n+1}\le K$. If $\frac1{n+1}\le c_0$, then (a) holds, and \eqref{eq:main} gives $\log C(E,\Lambda)\le CKn(1+K\log(2Kn))$. If $n+1<\frac1{c_0}$, we use the bound \eqref{eq:two}. Its right-hand side is at most $CK^2n^2\le\frac C{c_0}K^2n$.
++We have $R/|E|\le Kn$ and $\sum_j\rho_j\le\frac{Kn}{n+1}\le K$. If $\frac1{n+1}\le c_0$, then (a) holds, and \eqref{eq:main} gives $\log C(E,\Lambda)\le CKn(1+K\log(2Kn))$. If $n+1<\frac1{c_0}$, we use the bound \eqref{eq:two}. Its right-hand side is at most $CK^2n^2\le\frac C{c_0}K^2n$. (The bound of \cite[Lemma~1]{Ko}, with the additional logarithm, is also sufficient.)
+ \end{proof}
+ 
+ \begin{proof}[Proof of Corollary~\ref{cor:full}]

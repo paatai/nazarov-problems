@@ -1,0 +1,41 @@
+Curated by Paata Ivanisvili
+Output of single_weight_enumeration.py with the arguments (SIDES D N L TRIALS SEED k1 k2 ...): "2 2 4 1 40 11 1 3 6 12", "1 2 4 1 40 12 1 3 6 12", "2 3 2 1 40 13 1 6 12", "1 3 2 1 40 14 1 6 12", "2 3 4 1 12 15 1 6", "1 3 4 1 12 16 1 6"
+sides=2 D=2 N=4 box=[-1,2]^2 weights=40 seed=11, values of <psi>: 1240
+  signs on the lattice 1/4: worse than multipliers on the lattice 1/4 in 68 cases, largest ratio-1 = 0.5000
+  signs on the lattice 1/12: worse than multipliers on the lattice 1/4 in 16 cases, largest ratio-1 = 0.2222
+  signs on the lattice 1/24: worse than multipliers on the lattice 1/4 in 0 cases, largest ratio-1 = 0.0000
+  signs on the lattice 1/48: worse than multipliers on the lattice 1/4 in 0 cases, largest ratio-1 = 0.0000
+  signs on at least one of these lattices are as good as multipliers in 1240 of 1240 cases
+  positive control, both means prescribed, signs on 1/48: signs worse at some start in (0,1)^2 for 12 of 40 weights
+sides=1 D=2 N=4 box=[-1,2]^2 weights=40 seed=12, values of <psi>: 1240
+  signs on the lattice 1/4: worse than multipliers on the lattice 1/4 in 200 cases, largest ratio-1 = 0.6667
+  signs on the lattice 1/12: worse than multipliers on the lattice 1/4 in 83 cases, largest ratio-1 = 0.1667
+  signs on the lattice 1/24: worse than multipliers on the lattice 1/4 in 6 cases, largest ratio-1 = 0.0133
+  signs on the lattice 1/48: worse than multipliers on the lattice 1/4 in 0 cases, largest ratio-1 = 0.0000
+  signs on at least one of these lattices are as good as multipliers in 1240 of 1240 cases
+  by homogeneity: signs worse than multipliers in 0 of 1240 cases, largest ratio-1 = 0.0000
+  positive control, both means prescribed, signs on 1/48: signs worse at some start in (0,1)^2 for 30 of 40 weights
+sides=2 D=3 N=2 box=[-1,2]^2 weights=40 seed=13, values of <psi>: 1240
+  signs on the lattice 1/2: worse than multipliers on the lattice 1/2 in 75 cases, largest ratio-1 = 0.4000
+  signs on the lattice 1/12: worse than multipliers on the lattice 1/2 in 0 cases, largest ratio-1 = 0.0000
+  signs on the lattice 1/24: worse than multipliers on the lattice 1/2 in 0 cases, largest ratio-1 = 0.0000
+  signs on at least one of these lattices are as good as multipliers in 1240 of 1240 cases
+  positive control, both means prescribed, signs on 1/24: signs worse at some start in (0,1)^2 for 10 of 40 weights
+sides=1 D=3 N=2 box=[-1,2]^2 weights=40 seed=14, values of <psi>: 1240
+  signs on the lattice 1/2: worse than multipliers on the lattice 1/2 in 186 cases, largest ratio-1 = 0.5714
+  signs on the lattice 1/12: worse than multipliers on the lattice 1/2 in 9 cases, largest ratio-1 = 0.1333
+  signs on the lattice 1/24: worse than multipliers on the lattice 1/2 in 1 cases, largest ratio-1 = 0.0044
+  signs on at least one of these lattices are as good as multipliers in 1239 of 1240 cases
+  by homogeneity: signs worse than multipliers in 0 of 1240 cases, largest ratio-1 = 0.0000
+  positive control, both means prescribed, signs on 1/24: signs worse at some start in (0,1)^2 for 39 of 40 weights
+sides=2 D=3 N=4 box=[-1,2]^2 weights=12 seed=15, values of <psi>: 756
+  signs on the lattice 1/4: worse than multipliers on the lattice 1/4 in 52 cases, largest ratio-1 = 0.2857
+  signs on the lattice 1/24: worse than multipliers on the lattice 1/4 in 0 cases, largest ratio-1 = 0.0000
+  signs on at least one of these lattices are as good as multipliers in 756 of 756 cases
+  positive control, both means prescribed, signs on 1/24: signs worse at some start in (0,1)^2 for 12 of 12 weights
+sides=1 D=3 N=4 box=[-1,2]^2 weights=12 seed=16, values of <psi>: 756
+  signs on the lattice 1/4: worse than multipliers on the lattice 1/4 in 182 cases, largest ratio-1 = 0.4000
+  signs on the lattice 1/24: worse than multipliers on the lattice 1/4 in 37 cases, largest ratio-1 = 0.0614
+  signs on at least one of these lattices are as good as multipliers in 719 of 756 cases
+  by homogeneity: signs worse than multipliers in 0 of 756 cases, largest ratio-1 = 0.0000
+  positive control, both means prescribed, signs on 1/24: signs worse at some start in (0,1)^2 for 12 of 12 weights

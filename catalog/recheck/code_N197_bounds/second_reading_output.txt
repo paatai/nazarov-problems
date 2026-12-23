@@ -1,0 +1,41 @@
+Curated by Paata Ivanisvili
+
+N197, second reading, own programs, 22 December 2026.
+
+1. second_reading_exact.py, parameters of the text (exact integers; decimals cut, not rounded)
+d=3: rounds 51654, base 0.4452562936649483, types {('del', 3): 1, ('del', 4): 200, ('del', 5): 1465, ('del', 6): 2751, ('del', 7): 3901, ('del', 8): 2977, ('del', 9): 1476, ('star', 1): 270, ('star', 2): 38613}
+d=3: bonus 0.0002084893441111, total 0.4454647830090594, final mass of the colour "selected" (lower bound) 0.4454647830090594
+d=3: total > 0.445464 in exact integers: True
+d=4: rounds 7165, base 0.4004044000009851, types {('del', 4): 1, ('del', 5): 97, ('del', 6): 810, ('del', 7): 706, ('del', 8): 549, ('del', 9): 266, ('star', 1): 148, ('star', 2): 4527, ('star', 3): 61}
+d=4: bonus 0.0004764305399899, total 0.4008808305409751, final mass of the colour "selected" (lower bound) 0.4008808305409751
+d=4: total > 0.400880 in exact integers: True
+d=5: rounds 9493, base 0.3646879843883112, types {('del', 5): 1, ('del', 6): 445, ('del', 7): 1488, ('del', 8): 1583, ('del', 9): 421, ('star', 1): 137, ('star', 2): 5125, ('star', 3): 279, ('star', 4): 14}
+d=5: bonus 0.0005886271731864, total 0.3652766115614976, final mass of the colour "selected" (lower bound) 0.3652766115614976
+d=5: total > 0.365276 in exact integers: True
+d=6: rounds 12641, base 0.3355544973930326, types {('del', 6): 8, ('del', 7): 2043, ('del', 8): 2353, ('del', 9): 1645, ('star', 1): 89, ('star', 2): 5809, ('star', 3): 605, ('star', 4): 89}
+d=6: bonus 0.0004849886077810, total 0.3360394860008136, final mass of the colour "selected" (lower bound) 0.3360394860008136
+d=6: total > 0.336039 in exact integers: True
+
+2. coarse parameters (D 400, C 20): exact recursion, and simulation with 3 million vertices (second_reading_simulation.cpp, seed 1)
+d=3: rounds 628, base 0.4399518657616629
+d=3: bonus 0.0003222310278982, total 0.4402740967895611, final mass of the colour "selected" (lower bound) 0.4402740967895611
+SIM d=3 n=3000000 rounds=635: base 0.439966 bonus 0.000313, selected 0.440280, conflicting edges 0 (loops and short cycles)
+d=4: rounds 886, base 0.3963083595063363
+d=4: bonus 0.0006150291129552, total 0.3969233886192915, final mass of the colour "selected" (lower bound) 0.3969233886192915
+SIM d=4 n=3000000 rounds=828: base 0.396255 bonus 0.000592, selected 0.396847, conflicting edges 0 (loops and short cycles)
+d=5: rounds 1056, base 0.3609434211511202
+d=5: bonus 0.0006997807630002, total 0.3616432019141204, final mass of the colour "selected" (lower bound) 0.3616432019141204
+SIM d=5 n=3000000 rounds=1048: base 0.360896 bonus 0.000701, selected 0.361596, conflicting edges 0 (loops and short cycles)
+d=6: rounds 1330, base 0.3317495615119680
+d=6: bonus 0.0006160189347345, total 0.3323655804467026, final mass of the colour "selected" (lower bound) 0.3323655804467026
+SIM d=6 n=3000000 rounds=1347: base 0.331799 bonus 0.000612, selected 0.332411, conflicting edges 0 (loops and short cycles)
+
+3. hoppen_wormald_d3.py: the earlier lower bound for d = 3
+(9.2) True
+(9.3) True
+(9.4) True
+(9.5) True
+s dp/ds = (p - 1)/2
+dy4/dp = -3*(p - 1)*(2*p**5 + 9*p**4 + 18*p**3 + 22*p**2 + 8*p + 1)/(2*(p + 1)*(p**4 + 4*p**3 + 8*p**2 + 14*p + 3))
+integral over [0,1], quadrature: 0.437574633050976855374089
+enclosure in exact integers: 437572548 e-9  <= integral <= 437576718 e-9

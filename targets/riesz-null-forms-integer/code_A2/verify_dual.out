@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+Output of verify_dual.py (exact rational arithmetic)
+s=31, d=91, d-s=60: P(0,0) = 0; P(X_l,e) > 0 for all l >= 0, e >= 0, (l,e) != (1,0); degree of P 21, 48 coefficients kappa, 278 boxes: OK
+s=61, d=97, d-s=36: P(0,0) = 0; P(X_l,e) > 0 for all l >= 0, e >= 0, (l,e) != (1,0); degree of P 15, 27 coefficients kappa, 443 boxes: OK
+s=101, d=202, d-s=101: P(0,0) = 0; P(X_l,e) > 0 for all l >= 0, e >= 0, (l,e) != (1,0); degree of P 6, 7 coefficients kappa, 9 boxes: OK
+ALL 3 DUAL CERTIFICATES VERIFIED

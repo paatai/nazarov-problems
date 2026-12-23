@@ -1,0 +1,56 @@
+--- a/main.tex	2026-12-22 18:28:56.416440006 +0000
++++ b/main.tex	2026-12-22 18:28:56.416440006 +0000
+@@ -122,7 +122,7 @@
+ \end{enumerate}
+ \end{theorem}
+ 
+-In (a) nothing is assumed about the rest of $\Sigma$. By (c) the first variation near a singular point is, at every scale, at least of the order of the boundary of an $n$-dimensional surface.
++In (a) nothing is assumed about the rest of $\Sigma$. By (c) the first variation in a ball of radius $r$ centred at a singular point is at least of the order $r^{n-1}$, as near a point of the boundary of an $n$-dimensional surface.
+ 
+ \begin{theorem}[finite first variation]\label{th:finite}
+ Let $2\le n<d$, $\mu\in\cR(d,n,c_0,C_0)$, let $\varpi$ be a weight on $\Sigma$ and $V=\varpi\cH^n\rest\Sigma$. If $U\subset\R^d$ is open and $|\delta V|(U)<\infty$, then $|\delta V|(S\cap U)=0$ and $\cH^{n-1}(S\cap U)=0$.
+@@ -175,7 +175,7 @@
+ \sfK_{\alpha,\beta}(y,z)=\alpha\bigl(K_s(y)-K_s(z)\bigr)\cdot K_s(y-z)+(\alpha+\beta)\,K_s(y)\cdot K_s(z)\\
+ +\beta\Bigl[\frac{\Phi_s(y-z)-\Phi_s(z)}{|y|^{s+1}}+\frac{\Phi_s(y-z)-\Phi_s(y)}{|z|^{s+1}}\Bigr].
+ \end{multline}
+-So $\sfK_{s-1,-(s-1)}$ is the kernel $\sfB_s$ of \cite[(1.2)]{RSF}, and $\sfB_n=\sfB$. For $l\ge0$ let $\{Y_{lm}\}_m$ be an orthonormal basis in $L^2(S^{d-1})$ of the space of real spherical harmonics of degree $l$.
++We write $\sfB_s=\sfK_{s-1,-(s-1)}$. This is the kernel $B_x(y,z)$ of \cite[(1.2)]{RSF} for $x=0$, and $\sfB_n=\sfB$. For $l\ge0$ let $\{Y_{lm}\}_m$ be an orthonormal basis in $L^2(S^{d-1})$ of the space of real spherical harmonics of degree $l$.
+ 
+ \begin{theorem}\label{th:kernels}
+ Let $d\ge2$ be an integer, $1<s<d$ and $\alpha,\beta\in\R$. There are continuous, bounded, even functions $b_l$ on $\R$, $l=0,1,2,\dots$, such that
+@@ -460,7 +460,7 @@
+ \end{lemma}
+ 
+ \begin{proof}
+-(ii) follows from \eqref{eq:scalevar} and the definitions. (iii) By (P2), Lemma~\ref{le:varcompact} and \eqref{eq:lambda} there is a subsequence with these limits. The first equation in \eqref{eq:X} passes to the limit. By (P7) $0\in S(\nu)$. If $y\in S(\nu)$, then $\lambda(B(y,r))=|\delta W|(B(y,r))\ge c_*r^{n-1}$ for all $r>0$ by Theorem~\ref{th:stat}(c), so $y\in\supp\lambda$. Every $y\in\supp\lambda$ is a limit of points of $\supp\lambda_j=S(\nu_j)$, so $y\in S(\nu)$ by (P7).
++(ii) follows from the formula for $\delta V_{a,r}(Z)$ before \eqref{eq:scalevar} and from the definitions. (iii) By (P2), Lemma~\ref{le:varcompact} and \eqref{eq:lambda} there is a subsequence with these limits. The first equation in \eqref{eq:X} passes to the limit. By (P7) $0\in S(\nu)$. If $y\in S(\nu)$, then $\lambda(B(y,r))=|\delta W|(B(y,r))\ge c_*r^{n-1}$ for all $r>0$ by Theorem~\ref{th:stat}(c), so $y\in\supp\lambda$. Every $y\in\supp\lambda$ is a limit of points of $\supp\lambda_j=S(\nu_j)$, so $y\in S(\nu)$ by (P7).
+ 
+ (i) By the differentiation theorem for Radon measures \cite[Corollary~2.14]{Mat95} there is $x\in S\cap U$ such that, with $e:=\xi(x)$, $|e|=1$,
+ \begin{equation}\label{eq:typical}
+@@ -472,7 +472,7 @@
+ \]
+ So $q(r)\le C+\frac12q(2r)$ for small $r$, and $\limsup_{r\to0}q(r)\le C$ by iteration.
+ 
+-Let $r_j\to0$. By (P2) and Lemma~\ref{le:varcompact} we may assume that $\mu_{x,r_j}\to\nu$ in $\cR$ and $V_{x,r_j}\to W$ as varifolds. Because of the bound for $q$ we may also assume that the measures $\lambda_j(A)=r_j^{1-n}|\delta V|(x+r_jA)$ converge weakly to a measure $\lambda$ on $\R^d$. By \eqref{eq:typical} the measures $\lambda_j$ satisfy $\delta V_{x,r_j}(Z)=\int Z\cdot e\,d\lambda_j+o(1)$ for fixed $Z$, so the first equation in \eqref{eq:X} holds. By \eqref{eq:typical} also $\lambda_j(B_R\setminus S(\mu_{x,r_j}))\to0$ for every $R$. Hence every $y\in\supp\lambda$ is a limit of points of $S(\mu_{x,r_j})$, and $y\in S(\nu)$ by (P7). In the same way $0\in S(\nu)$. If $y\in S(\nu)$, then $y\in\supp\lambda$ by Theorem~\ref{th:stat}(c), as in (iii).
++Let $r_j\to0$. By (P2) and Lemma~\ref{le:varcompact} we may assume that $\mu_{x,r_j}\to\nu$ in $\cR$ and $V_{x,r_j}\to W$ as varifolds. Because of the bound for $q$ we may also assume that the measures $\lambda_j(A)=r_j^{1-n}|\delta V|(x+r_jA)$ converge weakly to a measure $\lambda$ on $\R^d$. By \eqref{eq:typical} the measures $\lambda_j$ satisfy $\delta V_{x,r_j}(Z)=\int Z\cdot e\,d\lambda_j+o(1)$ for fixed $Z$, so the first equation in \eqref{eq:X} holds. By \eqref{eq:typical} also $\lambda_j(B_R\setminus S(\mu_{x,r_j}))\to0$ for every $R$. Hence every $y\in\supp\lambda$ is a limit of points of $S(\mu_{x,r_j})$, and $y\in S(\nu)$ by (P7). Since $x\in S$, the point $0$ belongs to $S(\mu_{x,r_j})$ for all $j$, and $0\in S(\nu)$ by (P7). If $y\in S(\nu)$, then $y\in\supp\lambda$ by Theorem~\ref{th:stat}(c), as in (iii).
+ \end{proof}
+ 
+ From now on let $e$ be the vector in Lemma~\ref{le:class}(i).
+@@ -536,7 +536,7 @@
+ \]
+ There is $a\in(0,1)$, which may depend on $\nu$, with $a\log R\le m_i(R)\le a^{-1}\log R$ for $R\ge4$ and all $i$. The upper bound follows from \eqref{eq:basic}. For the lower bound let $l\ge0$ be an integer. The annulus $\{2^l\le|y|<2^{l+1}\}$ contains a ball with centre $\frac32\,2^le_i\in P_i$ and radius $a'2^l$ that does not meet the other $P_j$ and in which $y\cdot e_i\ge2^l$; here $a'\in(0,\frac12)$ depends only on $e_1,\dots,e_k$. By \eqref{eq:AD} this ball contributes at least a positive constant to the integral. So for a sequence $R\to\infty$ the numbers $m_i(R)/\log R$ converge to numbers $\vk_i\in(0,\infty)$, and $\sum_i\vk_ie_i=0$. (For $k=1$ this is impossible, so then there is no such measure $\nu$.)
+ 
+-Let $\varpi=\vk_i$ on $P_i\setminus L_0$ and $\varpi=\vk_1$ on the null set $L_0$. This is a weight on $\supp\nu$, and by \eqref{eq:halfplane}
++Let $\varpi=\vk_i$ on $P_i\setminus L_0$ and $\varpi=\vk_1$ on the null set $L_0$. This is a weight on $\supp\nu$ (with constants that depend on $\nu$, which is allowed in Theorem~\ref{th:stat}(b)), and by \eqref{eq:halfplane}
+ \[
+ \delta\bigl(\varpi\cH^n\rest\supp\nu\bigr)(Z)=\sum_i\vk_i\int_{P_i}\dv_{P_i}Z\,d\cH^n=-\sum_i\vk_i\int_{L_0}Z\cdot e_i\,d\cH^{n-1}=0 .
+ \]
+@@ -588,7 +588,7 @@
+ \begin{remark}[polyhedra]\label{re:poly}
+ Let $\Sigma$ be a locally finite union of sets $Q_1,Q_2,\dots$, each of which is a closed convex polyhedron with nonempty interior in an affine $n$-plane, that is, a finite intersection of closed half-spaces of this plane. Then $\mu$ is flat.
+ 
+-To see this let $V=\cH^n\rest\Sigma$. Let $P$ run through the planes that contain at least one of the $Q_i$, and let $Q_P$ be the union of all $Q_i\subset P$. Different planes intersect in a set of $\cH^n$-measure zero. So $V=\sum_P\cH^n\rest Q_P$, and for $Z\in C_c^1(\R^d;\R^d)$ we have $\delta V(Z)=\sum_P\int_{Q_P}\dv_PZ\,d\cH^n$. By the divergence theorem in $P$ the summand is an integral of $Z\cdot e_P$ over the boundary of $Q_P$ in $P$, where $|e_P|=1$. This boundary is contained in the union of the $(n-1)$-dimensional faces of the $Q_i\subset P$. So $|\delta V|$ is finite on bounded sets. On the other hand let $x\in\Sigma\setminus S$. Near $x$ the set $\Sigma$ is a $C^1$ submanifold, its tangent space is continuous, and at $\cH^n$-almost every point the tangent space is parallel to one of finitely many planes $P$. So the tangent space is constant near $x$, and $\Sigma$ coincides with an $n$-plane in a neighbourhood of $x$. Hence $|\delta V|$ vanishes near $x$, and $|\delta V|(\R^d\setminus S)=0$. By Theorem~\ref{th:finite} $|\delta V|(S)=0$. So $V$ is stationary, and $\mu$ is flat by Theorem~\ref{th:stat}(b).
++To see this let $V=\cH^n\rest\Sigma$. Let $P$ run through the planes that contain at least one of the $Q_i$, and let $Q_P$ be the union of all $Q_i\subset P$. Different planes intersect in a set of $\cH^n$-measure zero. So $V=\sum_P\cH^n\rest Q_P$. At a point of $\Sigma\setminus S$ in the interior of $Q_P$ relative to $P$ the tangent space of $\Sigma$ is parallel to $P$. Hence $\delta V(Z)=\sum_P\int_{Q_P}\dv_PZ\,d\cH^n$ for $Z\in C_c^1(\R^d;\R^d)$. By the divergence theorem in $P$ the summand is an integral of $Z\cdot e_P$ over the boundary of $Q_P$ in $P$, where $|e_P|=1$. This boundary is contained in the union of the $(n-1)$-dimensional faces of the $Q_i\subset P$. So $|\delta V|$ is finite on bounded sets. On the other hand let $x\in\Sigma\setminus S$. Near $x$ the set $\Sigma$ is a $C^1$ submanifold, its tangent space is continuous, and at $\cH^n$-almost every point the tangent space is parallel to one of finitely many planes $P$. So the tangent space is constant near $x$, and $\Sigma$ coincides with an $n$-plane in a neighbourhood of $x$. Hence $|\delta V|$ vanishes near $x$, and $|\delta V|(\R^d\setminus S)=0$. By Theorem~\ref{th:finite}, applied to the balls $B_R$, $|\delta V|(S)=0$. So $V$ is stationary, and $\mu$ is flat by Theorem~\ref{th:stat}(b).
+ \end{remark}
+ 
+ \begin{remark}[one minimal piece]\label{re:piece}

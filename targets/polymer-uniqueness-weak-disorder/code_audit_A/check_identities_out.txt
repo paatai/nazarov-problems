@@ -1,0 +1,16 @@
+3c density       max error 8.77e-15
+3d ratio         max error 1.42e-14
+3e shift         max error 3.55e-15
+7e tilt          max error 1.71e-13
+7e transport     max error 9.59e-14
+D1 h_T           max error 3.07e-13
+D3 density       max error 2.27e-13
+D5 square        max error 2.84e-13
+4.6 square       max error 2.98e-13
+4.6 shift        max error 3.41e-13
+u e^u <= e^{2u}: True  P(N>2) = 0.02275013194817922 < 1/16
+sigma 0.1  (1-de)(2-sig)-1 = 0.4725  1-2de-sig = 0.45  3ep-de/4 = -0.039375  p0(sigma) = 187733
+sigma 0.5  (1-de)(2-sig)-1 = 0.3125  1-2de-sig = 0.25  3ep-de/4 = -0.021875  p0(sigma) = 337920
+sigma 0.9  (1-de)(2-sig)-1 = 0.0725  1-2de-sig = 0.05  3ep-de/4 = -0.004375  p0(sigma) = 1689600
+sigma 0.99  (1-de)(2-sig)-1 = 0.007475  1-2de-sig = 0.005  3ep-de/4 = -0.000438  p0(sigma) = 16896000
+Prop 8: 3/200-1/8+3/200 = -0.095  p0 = 51200.0

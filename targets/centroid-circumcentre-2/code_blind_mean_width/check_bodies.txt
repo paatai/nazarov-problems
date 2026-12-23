@@ -1,0 +1,12 @@
+d=3: 260 bodies; max of Theorem 2(a), left-right: -1.3736 [<=0]; min of the covariance inequality 0.0508 [>=0]; min of W-E H: 0.0399 (3 std 0.0085) [>=0]; max |g|/(kappa_d w) = 0.7848 [<1]
+    thin cone, eps=0.30: |g|/(kappa_d w) = 0.7556
+    thin cone, eps=0.10: |g|/(kappa_d w) = 0.9240
+    thin cone, eps=0.02: |g|/(kappa_d w) = 0.9839
+d=4: 260 bodies; max of Theorem 2(a), left-right: -3.5247 [<=0]; min of the covariance inequality 0.1219 [>=0]; min of W-E H: 0.1018 (3 std 0.0079) [>=0]; max |g|/(kappa_d w) = 0.7112 [<1]
+    thin cone, eps=0.30: |g|/(kappa_d w) = 0.7274
+    thin cone, eps=0.10: |g|/(kappa_d w) = 0.9075
+    thin cone, eps=0.02: |g|/(kappa_d w) = 0.9798
+d=5: 260 bodies; max of Theorem 2(a), left-right: -10.4893 [<=0]; min of the covariance inequality 0.2123 [>=0]; min of W-E H: 0.1232 (3 std 0.0086) [>=0]; max |g|/(kappa_d w) = 0.5774 [<1]
+    thin cone, eps=0.30: |g|/(kappa_d w) = 0.7087
+    thin cone, eps=0.10: |g|/(kappa_d w) = 0.8994
+    thin cone, eps=0.02: |g|/(kappa_d w) = 0.9779

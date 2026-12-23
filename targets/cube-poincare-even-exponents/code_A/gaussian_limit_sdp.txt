@@ -1,0 +1,22 @@
+Curated by Paata Ivanisvili
+Output of gaussian_limit_sdp.py; number of sextuples used: 241
+18 features, flows (2.0,) and static: minimal gamma = 1.2096 (AlmostSolved, residual 3e-08)
+18 features, flows (1.0, 4.0) and static: minimal gamma = 1.2289 (Solved, residual 1e-10)
+18 features, flows (1.5, 5.0) and static: minimal gamma = 1.1786 (AlmostSolved, residual 1e-08)
+18 features, flows (2.0, 6.0) and static: minimal gamma = 1.1934 (Solved, residual 7e-11)
+18 features, flows (0.0, 1.0, 2.0, 4.0, 8.0) and static: minimal gamma = 1.1262 (AlmostSolved, residual 2e-09)
+24 features, flows (2.0,) and static: minimal gamma = 1.1571 (AlmostSolved, residual 3e-07)
+24 features, flows (1.0, 4.0) and static: minimal gamma = 1.1997 (AlmostSolved, residual 6e-08)
+24 features, flows (1.5, 5.0) and static: minimal gamma = 1.1404 (AlmostSolved, residual 7e-08)
+24 features, flows (2.0, 6.0) and static: minimal gamma = 1.1258 (AlmostSolved, residual 7e-08)
+24 features, flows (0.0, 1.0, 2.0, 4.0, 8.0) and static: minimal gamma = 0.8128 (NumericalError, residual 1e-05)   UNRELIABLE
+30 features, flows (2.0,) and static: minimal gamma = 1.0786 (AlmostSolved, residual 8e-08)
+30 features, flows (1.0, 4.0) and static: minimal gamma = 1.0087 (AlmostSolved, residual 5e-08)
+30 features, flows (1.5, 5.0) and static: minimal gamma = 0.9729 (AlmostSolved, residual 3e-08)
+30 features, flows (2.0, 6.0) and static: minimal gamma = 0.9760 (AlmostSolved, residual 3e-08)
+30 features, flows (0.0, 1.0, 2.0, 4.0, 8.0) and static: minimal gamma = 0.5637 (NumericalError, residual 4e-06)   UNRELIABLE
+43 features, flows (2.0,) and static: minimal gamma = 0.4704 (NumericalError, residual 3e-06)   UNRELIABLE
+43 features, flows (1.0, 4.0) and static: minimal gamma = 0.4206 (InsufficientProgress, residual 4e-05)   UNRELIABLE
+43 features, flows (1.5, 5.0) and static: minimal gamma = 0.4978 (NumericalError, residual 6e-06)   UNRELIABLE
+43 features, flows (2.0, 6.0) and static: minimal gamma = 0.4447 (NumericalError, residual 4e-06)   UNRELIABLE
+43 features, flows (0.0, 1.0, 2.0, 4.0, 8.0) and static: minimal gamma = 0.3875 (NumericalError, residual 3e-05)   UNRELIABLE

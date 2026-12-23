@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+
+verified for 4.9000 <= Q <= 45.000: 45 slabs, 1193 boxes, 0.0 s
+Q >= 45 (all at once): verified 17 boxes
+verified for 1.0500 <= Q <= 4.9000: 168 slabs, 1542496 boxes, 8.6 s

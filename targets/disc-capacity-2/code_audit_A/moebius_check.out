@@ -1,0 +1,12 @@
+samples 400000
+Thm 2: min log quotient cap A/((cap E)^c min(1,d/L)^{1-c}) = 2.265967752810962e-11  i.e. 1.0000000000226597
+Thm 3a: residual of R_*: 1.1368683772161603e-13  min quotient 0.9999999999999998  max c*quotient 0.059252406912806865 (log) for total mass 1: 1.0610430215372966
+   total mass 1: quotient range 0.9999999999999999 990603.4052626162  max of quotient*c 1.0610430215372966
+(6.1): max of lhs-rhs 3.552713678800501e-15
+N/R_*: max over total mass 1: 3.9944588328188178  (claimed <= 5)
+Thm 3b: max of log cap A - log[(5/c)(cap E)^c R_*^{1-c}] : -1.5501855055213127
+Thm 1: max defect (must be <= C0 = 4.4716): 2.160455188915211e-16
+pairs (delta,Lambda): failures 0  max log violation of 3(b): -1.5502046094122761
+item 4: Lam=10, delta=Lam e^{-Lam}/2: log(R_*/cap E) = 1.3267, so R_*^{1-c}(cap E)^c / cap E = exp((1-c)*that) -> unbounded
+item 4: Lam=100, delta=Lam e^{-Lam}/2: log(R_*/cap E) = 2.8609, so R_*^{1-c}(cap E)^c / cap E = exp((1-c)*that) -> unbounded
+item 4: Lam=1000, delta=Lam e^{-Lam}/2: log(R_*/cap E) = 4.6728, so R_*^{1-c}(cap E)^c / cap E = exp((1-c)*that) -> unbounded

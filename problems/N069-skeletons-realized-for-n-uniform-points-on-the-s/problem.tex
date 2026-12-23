@@ -37,10 +37,11 @@ Section~12.4 ``The skeleton topology'', Question~12.6 (p.~53 of the arXiv v3 PDF
 (2) Attributed in N.~Holden, Y.~Peres and A.~Zhai, \emph{Gravitational allocation for uniform points on the sphere}, Ann.\
 Probab.\ \textbf{49} (2021); DOI 10.1214/20-AOP1452; arXiv:1704.08238~\cite{HPZ21}, Section~1.1, paragraph before Theorem~4.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: structure theorem and the bound $M\le2N-4$ for
-all $N$; the realized skeletons for $N\le2$; two realized skeletons for $N=3$; second pass (verified): for $N=3$ almost every configuration
-is Morse--Smale, the positions of all critical points are determined, and the dumbbell never occurs, so every skeleton is one of five explicit
-maps --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: complete answer for three points; for every $N$ the complete list of the skeletons
+with exactly one vertex. For $N=3$ exactly two skeletons are realized with positive probability: the figure-eight, when $V$ has one local maximum, and the theta graph (two vertices joined by three
+edges), when $V$ has two. For every $N\ge2$ the skeletons with one vertex are exactly the duals of the plane trees with $N$ vertices. For every $N\ge4$ some skeleton has a vertex of degree exactly
+two, for every $N\ge13$ some skeleton has an isthmus, and for all large $N$ every finite plane multigraph is a part of some skeleton; each of these is realized with positive probability. Restrictions:
+almost surely every vertex has degree at least two, and there are at most $2N-4$ vertices ($N\ge3$). Open: the list of all skeletons for $N\ge4$ --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -95,52 +96,270 @@ configurations of positive measure.
 \item \emph{Status of the attribution.} The project's catalog note on this attribution reads the question as one about statistics
   of the graph; HPZ answer only the counting aspect (number of vertices in expectation). The question as posed, a description of
   all skeletons realized with positive probability, is not addressed in~\cite{HPZ21} or elsewhere.
+\item \emph{The skeleton under another name.} In symplectic geometry the same object is the \emph{Weinstein skeleton} of
+  $\mathbb{CP}^1\setminus\{s=0\}$, where $s$ is a section of $\mathcal O(N)$ with zeros $a_1,\dots,a_N$ and $|s|_h$ is its norm for the
+  Fubini--Study metric: the union of the finite gradient lines of $-\log|s|_h=-V+\mathrm{const}$. Tyurin studies it in his ``special
+  Bohr--Sommerfeld geometry'' \cite{Tyu15,Tyu23,Tyu25}; there the equality of the areas of the basins corresponds to the Bohr--Sommerfeld
+  condition. For $N=2$ the skeleton is a smooth circle for all $a_1\ne a_2$ (\cite[\S3]{Tyu15}, \cite{Tyu25}). For $s=z_0^N+z_1^N$, $N\ge3$, that is, for
+  $N$ equally spaced points on a great circle, it consists of two vertices joined by $N$ edges \cite[\S3]{Tyu15}; for $N=3$ this is the theta
+  graph (see also \cite{Tyu25}). He also writes that ``for
+  generic holomorphic section'' of $\mathcal O(3)$ the skeleton is ``a 3-valent graph on the 2-sphere with two vertices and three edges''
+  \cite[\S4, Example]{Tyu23}. For generic configurations this is true exactly when $V$ has two local maxima (see the section \emph{Our progress}): if, for example, the three zeros are close to one point, then $V$ has one
+  maximum and two saddles, and the skeleton is the figure-eight. For a generic polynomial of degree $N$ he expects ``essentially the same picture'' as for $z_0^N+z_1^N$ \cite[\S3]{Tyu15}; but for every $N\ge3$ skeletons with only one vertex
+  occur with positive probability (see (1) in the section \emph{Our progress}). These papers do not discuss which other graphs occur.
+\item \emph{Three points: critical points and level lines.} The stream function of three vortices of equal strength on the sphere is a multiple of $V$. By Kidambi's count of the stagnation points
+  \cite[Proposition~4.3]{Kid99}, $V$ has for $N=3$ either three or five critical points if all of them are nondegenerate, that is, one maximum and two saddles or two maxima and three saddles.
+  Kidambi and Newton \cite{KN00} classify the patterns of the level lines (the streamlines) for three vortices. We found no discussion of the gradient flow, its separatrices or the skeleton in this
+  context.
+\item \emph{The same question for rational functions.} Let $f$ be a rational function whose numerator has a larger degree than its denominator. The trajectories of
+  $-\nabla\log|f|$ are those of the Newton flow $\dot z=-f(z)/f'(z)$. If this flow is structurally stable, then the zeros of $f$ and the two trajectories that leave each saddle form a
+  connected plane multigraph $G(f)$, and each of its bounded faces contains exactly one pole. The poles take the place of the local maxima of $V$, and the graph dual to $G(f)$ that of the
+  skeleton. Jongen, Jonker and Twilt \cite[Theorems~1.1, A and~B]{JJT91} determined the graphs $G(f)$: up to homeomorphisms of the plane, a connected plane multigraph with more than two
+  vertices is of this form if and only if $n(C)<r(C)<n(C)+l(C)$ for every cycle $C$, where $n(C)$ and $r(C)$ are the numbers of vertices and faces inside $C$, and $l(C)$ is the number of
+  vertices on $C$; in particular, $G(f)$ has no loops. The inequalities express the balance of the flux inside $C$. For $V$ the source of the flow is not a finite set of points of given
+  strength but the uniform measure on the sphere, the number of the maxima is not prescribed, and the balance of the flux only determines the areas of the basins. So this theorem does not
+  answer Question~12.6. For a cubic polynomial whose zeros do not lie on a line the Newton flow is structurally stable if and only if the triangle of the zeros has exactly one longest side \cite[Example~3.1]{JJT88}; compare the result
+  on three points below.
+\item \emph{Polynomials and rational vector fields.} If $q$ is a polynomial with simple zeros and generic critical points, the zeros of $q$ and the trajectories of $-\nabla\log|q|$ that leave the critical
+  points form a plane tree. That every plane tree occurs in this way was asked by Smale and proved by Marin \cite{Mar87} and by Shub, Tischler and Williams \cite{STW88}; see also A'Campo \cite{ACa22} and, for polynomials
+  with multiple zeros and critical points, Zach \cite[Theorem~3.5]{Zac23}. For the
+  flows $\dot z=P(z)/Q(z)$ with polynomials $P,Q$ every finite connected multigraph on the sphere occurs (Fiedler \cite[Theorem~2.3]{Fie25}). In both cases the source is not the uniform measure of the
+  sphere: for a polynomial it is the point $\infty$, and for $P/Q$ the sources and sinks are finitely many points of free strength.
+\item \emph{A related Neumann problem.} Let $D$ be a domain on the sphere that is bounded by trajectories, with exactly one of the points $a_i$ on its boundary
+  and none inside. Up to a factor and a constant, $V$ is in $D$ the Neumann Green's function with pole on the boundary, which appears in the narrow escape
+  problem; for a sphere with a small cap removed its asymptotic behaviour is known \cite{SSH06}. We found no statement on its critical points. A monotonicity
+  statement of the same kind is known for Brownian motion in a simply connected planar domain of finite area that is killed at the boundary and conditioned to end at a given boundary point: its expected lifetime is strictly monotone in the starting point
+  along every hyperbolic geodesic that ends at this point \cite[Theorem~2.1]{GMV93}. For
+  eigenfunctions of the first positive Neumann eigenvalue, a different problem, the absence of interior critical points was proved in 2026 on simply connected Lipschitz domains of
+  the sphere whose closure lies in an open hemisphere and whose eigenvalue is larger than $2$ \cite{DJYZ26} (preprint; automated assistance disclosed by the authors).
 \item \emph{Most recent confirmation of openness:} Holden--Peres--Zhai (2021) address only the counting aspect; no
-  characterization was found in the works citing~\cite{NSV07} (71 in OpenAlex) or in arXiv and web searches (2026-12-06).
+  characterization was found in the works citing~\cite{NSV07} (71 in OpenAlex) or in arXiv and web searches (2026-12-06; repeated on 2026-12-22).
 \end{itemize}
 
 \section{Our progress}
 verified (passed hostile audit and blind reconstruction) --- partial
 
 \begin{quote}
-\textbf{Structure (every $N$).} For every Morse--Smale configuration (all critical points nondegenerate, no trajectory joining two saddles)
-the skeleton is connected; its faces are the $N$ basins, which are topological
-discs of spherical area $4\pi/N$ (known \cite[Proposition~1]{HPZ21}); the numbers $M$ of maxima and $S$ of saddles satisfy $S=N+M-2$; and a saddle is
-an isthmus of the skeleton exactly when it lies on a loop. Almost surely all critical points are nondegenerate (known in an equivalent form).
+\textbf{Terms.} Trajectories are the integral curves of $-\nabla V$; so $V$ decreases along them, and most of them end at one of the points $a_i$. A configuration is
+\emph{Morse--Smale} if all critical points of $V$ are nondegenerate, hence local maxima or saddles, and no trajectory joins two saddles. From a saddle two
+\emph{descending separatrices} lead to points $a_i$, and two \emph{ascending separatrices} come to it from local maxima; these two, together with the saddle, form an edge of the
+skeleton. The \emph{degree} of a vertex is the number of ascending separatrices that come from it; so a loop counts twice.
+
+\textbf{Every $N$: which skeletons occur (fifth pass).} The Morse--Smale configurations of $N$ points form an open set, and the skeleton is locally constant on it. Let $\mathcal T_N$ be the set of the skeletons that
+occur there; each of them is realized with positive probability. The \emph{zero graph} of a Morse--Smale configuration is the graph dual to the skeleton: its vertices are the points $a_i$, and each saddle with its two
+descending separatrices is an edge.
+\begin{enumerate}
+\item[(1)] \emph{One local maximum.} The skeletons in $\mathcal T_N$ with exactly one vertex are exactly the duals of the plane trees with $N$ vertices; every plane tree with $N$ vertices occurs.
+\item[(2)] \emph{Points can be replaced by trees.} Let $U(x)=\sum_jn_j\log|x-a_j|$ with integers $n_j\ge1$, $\sum_jn_j=N$, be Morse--Smale (the same definition), with zero graph $G_0$. For every $n_j\ge2$ let $T_j$ be a plane tree
+with $n_j$ vertices. Then every $a_j$ with $n_j\ge2$ can be replaced by a small cluster of $n_j$ points of weight one such that the new configuration of $N$ points is Morse--Smale and has the same number of local
+maxima, and $T_j$ takes the place of $a_j$ in the zero graph. The cluster consists of the zeros of a polynomial $q_j$ in a small rotated copy of the plane; an edge of $G_0$ that arrives at $a_j$ from the direction $\theta$ is
+attached to the zero at which the trajectory of $-\nabla\log|q_j|$ ends that comes from infinity in the direction $\theta$ (in this copy), in the corner of $T_j$ that contains this trajectory.
+\item[(3)] \emph{Two local maxima.} Let $G$ be a connected plane graph with exactly one cycle, of length $k\ge3$. Suppose that the trees attached to the cycle inside have $L$ further vertices at every vertex of the cycle, and those
+attached outside have $R$. Then the dual of $G$ belongs to $\mathcal T_N$ with $N=k(L+R+1)$.
+\item[(4)] \emph{Vertices of degree two.} For every $N\ge4$ some skeleton in $\mathcal T_N$ has a vertex of degree exactly two, and two edges of its zero graph join the same two points. Hence the zero graph is simple (no loops, no
+multiple edges) for all Morse--Smale configurations of $N$ points if and only if $N\le3$.
+\item[(5)] \emph{Loops and isthmuses.} For every $N\ge13$ there is a nonempty open set of configurations with a nondegenerate saddle $s$ both of whose descending separatrices end at the same point $a_i$. The edge of the skeleton
+that contains $s$ is then an isthmus: without it the skeleton, that is, the union of the boundaries of the basins, is not connected. So for every $N\ge13$ the skeleton has an isthmus with positive probability. For all sufficiently large $N$ there
+are also Morse--Smale configurations with this property; so some skeletons in $\mathcal T_N$ have an isthmus.
+\item[(6)] \emph{Parts of skeletons.} For every finite plane multigraph $\Gamma$, every $m$ and all sufficiently large $N$ there is a skeleton in $\mathcal T_N$ that contains $\Gamma$ as a subgraph, with at least $m$ of the points
+$a_i$ in every face of $\Gamma$.
+\item[(7)] \emph{The known restrictions are not sufficient.} For $N\ge3$ every map in $\mathcal T_N$ has $N$ faces, at most $2N-4$ vertices and all degrees at least two (see below). For $N=3$ the digon with a loop satisfies all this and has
+no isthmus, but it does not belong to $\mathcal T_3$.
+\end{enumerate}
+
+\emph{Main ideas of the proofs.} \emph{(1) and (2).} On the trajectories of $-\nabla\log|q|$ the argument of the polynomial $q$ is constant. If the zeros and the critical points of $q$ are simple and the critical values have different
+arguments, then the zeros and the separatrices form a plane tree. Every plane tree $T$ occurs, and the arguments of the critical values can be prescribed in the order given by $T$: glue one copy of $\C$ for every vertex along
+slits on rays. The trajectories from infinity that end at a given zero fill arcs of directions of total length $2\pi/n$, $n=\deg q$. In a ring $Rt\le|z|\le r$ around a cluster of size $t$
+the potential is close to $n_j\log|z|$, and the directions of the trajectories change there by $O(r+1/R)$. So for all but finitely many rotations and for small $t$ every separatrix can be followed to
+its end, and no trajectory joins two saddles. For (1) replace a single point of weight $N$, whose potential has only one critical point. Conversely, one maximum means
+$S=N-1$, so the zero graph is connected with $N$ vertices and $N-1$ edges.
+
+\emph{(3).} Points of weight $L+R+1$ at the vertices of a regular $k$-gon with centre $0$: the zero graph is a $k$-cycle, and as the size of the polygon varies, the angle between its two edges at each point takes all values in $(0,2\pi)$, because
+it is half of the area inside the cycle. Then use (2).
+
+\emph{(4).} Put weight $2$ at $t^2\delta-it$, weight $1$ at $t^2\delta+2it$ and weight $N-3$ at $\infty$. For small $t$ the potential is almost radial where $|z|/t$ is large, with an almost critical circle $|z|=r_*$, $r_*^2=3/(N-3)$, on which
+its first angular term is a multiple of $\cos2\theta-4\cos\psi\cos\theta$ if $\delta=4\cos\psi/r_*$. So there are two saddles near $\theta=\pm\psi$ and a local maximum near $\theta=0$ between them, and for $\psi<\pi/6$ each of the two saddles is joined by its descending separatrices
+to $\infty$ and to the point of weight $2$. The digon formed in this way has area close to $4\psi$. If $\psi<\pi/N$, it is too small to contain one of the points; by (2) the two points of weight $2$ and $N-3$ can be
+replaced such that both edges stay attached to the same two vertices. There are also explicit examples: if $\eta>0$ is small, $a_1,\dots,a_4$ are the zeros of $1-(\frac N2-\eta)z^2+N\sqrt{\frac{N-2}6}\,z^3-\frac{N(N-2)}8z^4$ and $a_5,\dots,a_N$ lie
+sufficiently close to $\infty$, then $0$ is a local maximum of degree two, and its two edges separate the same two basins. (For $N=4$ this configuration is Morse--Smale: paper, Remark~9.1. For $N\ge5$ this was not checked.)
+
+\emph{(5).} Let the configuration be symmetric with respect to two orthogonal great circles through one of its points, $a$, and suppose that one of these circles, $C$, contains no other point of the configuration. On $C$ we have
+$V(x)=\log S(\frac12|x-a|)+\mathrm{const}$ with $S(v)=\sum_{0\le i<N/2}s_iv^{N-2i}$, and every such polynomial with $S>0$ on $(0,1]$ occurs if multiple points are allowed. If
+$S'>0$ on $(0,1]$ and $S'(1)>2N\,S(1)$, then $-a$ is a saddle, and its descending separatrices are the two halves of $C$; both end at $a$. This persists when the points are moved a little. The skeleton is the complement of the basins, which are disjoint open discs; so it is connected. It
+meets the closed curve formed by the two descending separatrices only in the saddle, and has local maxima on both sides of it; so the edge through the saddle is an isthmus. For $N=2m+1$ take for $S'$ almost the square of
+$\sum_{0\le j\le m,\,j\equiv m(2)}(2j+1)P_j$, $P_j$ the Legendre polynomials; then $S'(1)/S(1)$ is close to $\frac12(m+1)(m+2)$, which is larger than $2N$ if and only if $m\ge6$. For even $N$ the point $a$ gets weight two, and Jacobi polynomials take the
+place of the $P_j$; then $a$ is replaced by two points after a small change of the configuration that breaks the symmetry. \emph{Morse--Smale configurations.} Add a point $b$ of small weight $\varepsilon$ at a generic
+place. The one new saddle is harmless, separatrices that end at points of the configuration continue to do so, and a trajectory $\gamma$ that joins two saddles is broken: the two separatrices move apart by $\varepsilon M(b)+O(\varepsilon^2)$, where
+$M(b)=c\int_\gamma w\,\partial_\nu\log|x-b|\,|dx|+c'$ with $c\ne0$ and $w>0$. This is the potential of a double layer; it jumps by $2\pi cw$ across $\gamma$, so it does not vanish identically. If one treats the saddles in the order of the values of $V$, beginning with
+the lowest one, finitely many steps give a Morse--Smale configuration with real weights. For large $N$ the weights are replaced by integers with sum $N$, and (2) applies; the angle between the two separatrices at $a$ can be adjusted, by the same kind of formula, such
+that both end at the same point of the cluster.
+
+\emph{(6).} Near a point and after scaling by $N^{-1/2}$ the potential $V$ can be made as close as we like to $\log|g|-\frac12|z|^2$ for any given entire function $g$. By Theorem~D of problem N068 the maxima and the ascending separatrices of
+such a potential can contain every $\Gamma$. This gives an open set of configurations for every large $N$, and the last argument of (5) gives Morse--Smale configurations. \hfill$\square$
+
+\emph{Credit.} As far as we can tell, (1)--(7) are new. In (1) the statement on polynomials was known \cite{Mar87,STW88}; new is the passage from polynomials to points on the sphere with the uniform source.
+
+\textbf{Three points: complete answer (fourth pass).} \emph{For $N=3$ exactly two skeletons are realized with positive probability: the figure-eight \textup{(}one vertex with two loops\textup{)}, when $V$
+has one local maximum, and the theta graph \textup{(}two vertices joined by three edges\textup{)}, when $V$ has two. Every Morse--Smale configuration of three points has one of these two skeletons.} The reason
+is the following statement. \emph{Suppose that the three mutual distances are different, that the points do not lie on a great circle and that all critical points are nondegenerate; this excludes only a set
+of measure zero. Let $s$ be a saddle. Then the distances of $s$ from $a_1,a_2,a_3$ are different, and the two descending separatrices of $s$ end at the two points that are nearest to $s$, one at each of them. In
+particular no trajectory joins two saddles. If $V$ has one local maximum, the descending separatrices of the two saddles join the end points of the two shorter sides of the triangle $a_1a_2a_3$; if $V$ has two,
+those of the three saddles join the end points of all three sides.}
+
+The structure theorem and the bound $M\le2$ below leave six maps for $N=3$. The four that do not occur are the digon with a loop (two vertices joined by two edges, and a loop
+at one of them), the dumbbell (two vertices with a loop each, joined by an edge) and two maps formed by a figure-eight with a pendant edge.
+
+\emph{Proof.} (1) \emph{Circles that are crossed in one direction.} We work on the unit sphere, where $V(x)=\sum_i\log|x-a_i|$ up to a constant, and put $X=-\nabla V$. Let $p$ be a critical point, $\theta_i$ its
+angular distance from $a_i$, $u_i$ the unit tangent vector at $p$ towards $a_i$, and $v_i=\cot(\theta_i/2)\,u_i$ ($v_i=0$ if $a_i=-p$). Then $\nabla V(p)=0$ means $v_1+v_2+v_3=0$, and $a_i$ is nearer to $p$ than $a_j$ if and only if
+$|v_i|>|v_j|$. Let $\{i,j,k\}=\{1,2,3\}$ and $v_k\ne0$, let $n$ be a unit vector orthogonal to $p$ and $u_k$, and let $x(t)=p\cos t+u_k\sin t$ and $T=\tan(t/2)$. Since $v_i+v_j=-v_k$, a computation gives
+\begin{equation}\label{eq:oneway}
+n\cdot X(x(t))=\frac{1+T^2}2\cdot\frac{(n\cdot v_i)\,\bigl(|v_j|^2-|v_i|^2\bigr)\,T\,\bigl(T+2/|v_k|\bigr)}{|u_k-Tv_i|^2\,|u_k-Tv_j|^2}.
+\end{equation}
+So between $p$ and $a_k$ the flow crosses the great circle through $p$ and $a_k$ to the side of that one of $a_i,a_j$ which is farther from $p$; on the other side of $p$, as long as $-2/|v_k|<T<0$, it crosses to the side
+of the nearer one.
+
+(2) \emph{Two invariant triangles.} Let $\mathcal T$ be the open spherical triangle with the vertices $a_1,a_2,a_3$. On its sides $X$ points into $\mathcal T$, since only the third point contributes to the normal
+component. Every saddle $p$ lies in $\mathcal T$: we have $4\sum_ia_i/|p-a_i|^2=(|v_1|^2+|v_2|^2+|v_3|^2-3)\,p$, and at a saddle $|v_1^2+v_2^2+v_3^2|>3$, where the $v_i$ are regarded as complex numbers. If
+$|v_i|=|v_j|$, then $a_i$ and $a_j$ are symmetric with respect to the great circle through $p$ and $a_k$, so $|a_i-a_k|=|a_j-a_k|$, which is excluded. Now let $p\in\mathcal T$ be any critical point, and number the
+points such that $|v_1|>|v_2|>|v_3|$; so $a_1$ is the nearest point and $a_3$ the farthest. For $k=1,2$ let $q_k$ be the point at which the great circle from $a_k$ through $p$ meets the opposite side of $\mathcal T$. There
+$T=-r$, where $r>0$ is the zero of $F(r)=r^2-1+r(|v_i|^2+|v_j|^2-2)/|v_k|$; as $F(2/|v_k|)=|v_i-v_j|^2/|v_k|^2>0$, we have $r<2/|v_k|$. By (1), $X$ points inwards on all sides of the closed triangles
+$\Delta_1=pa_1q_2$ and $\Delta_2=pa_2q_1$, except at the vertices $p,a_1$ and $p,a_2$: on $pa_1$ it points to the side of $a_3$, the farther one of $a_2,a_3$, and $q_2$ lies between $a_1$ and $a_3$; on $pq_2$ it points to the
+side of $a_1$, the nearer one of $a_1,a_3$; and similarly for $\Delta_2$. The only point of the configuration in $\Delta_i$ is $a_i$, and only finitely many trajectories converge to saddles; so almost all trajectories that start
+in $\Delta_i$ end at $a_i$. It follows that $\Delta_i$ contains no critical point $p'\ne p$. Such a point would lie in the interior of $\Delta_i$, and the same argument, applied to the two triangles of $p'$, would give
+trajectories that start arbitrarily close to $p'$ and end at two different points of the configuration, for starting points in sets of positive measure.
+
+(3) \emph{Separatrices.} Let $p=s$ be a saddle. At $s$ the triangles $\Delta_1$ and $\Delta_2$ fill two opposite angles, and by \eqref{eq:oneway} the linear part of $X$ at $s$ points into these angles along their sides. As
+the linear flow turns the directions towards the descending ones, each of the two angles contains one of the two opposite descending directions. Hence one descending separatrix stays in $\Delta_1$ and ends at $a_1$, and the other one stays in $\Delta_2$ and ends at $a_2$.
+
+(4) \emph{The skeleton.} Now number the points such that $|a_1-a_2|<|a_1-a_3|<|a_2-a_3|$, and let $\Lambda_k$ be the set of all points of the sphere that are farther from $a_k$ than from the two other points. The three great
+circles $\{|x-a_i|=|x-a_j|\}$ have two points in common, and $\Lambda_1,\Lambda_2,\Lambda_3$ are lunes bounded by halves of them. If $|x-a_i|=|x-a_j|$, then $(a_i-a_j)\cdot X(x)=\frac12(a_i-a_j)\cdot a_k/(1-x\cdot a_k)$;
+so the flow crosses this circle to the side of that one of $a_i,a_j$ which is nearer to $a_k$. Therefore $X$ points into $\Lambda_3$ on the boundary of $\Lambda_3$, and out of $\Lambda_1$ on the boundary of $\Lambda_1$. Moreover
+$a_1,a_2\in\Lambda_3$ and $a_3\in\Lambda_2$. Let $M_k$ and $S_k$ be the numbers of maxima and saddles in $\Lambda_k$. By the Poincar\'e--Hopf theorem, in which the points $a_i$ count as zeros of index $1$, $2+M_3-S_3=1$,
+$M_1-S_1=1$ and, for the whole sphere, $3+M-S=2$; hence $1+M_2-S_2=0$. \emph{All maxima lie in $\Lambda_1$.} Indeed let $p$ be a maximum, $x_i=|v_i|^2$ and $y_i=x_i-\frac13(x_1+x_2+x_3)$. Then
+$9>|v_1^2+v_2^2+v_3^2|^2=6(y_1^2+y_2^2+y_3^2)$, and $y_1+y_2+y_3=0$ gives $|y_k|<1$ for every $k$; and $|a_j-a_k|^2-|a_i-a_k|^2$ is a positive multiple of $(x_i-x_j)(y_k-1)$. So the farther $a_i$ is from $p$, the
+longer is the side opposite to $a_i$, and the farthest point is $a_1$. Consequently $S_2=S_3=1$ and $S_1=M-1$. By (3) the descending separatrices of a saddle in $\Lambda_k$ join the two points different from $a_k$. Since
+there are at most five critical points (see below), $M\le2$. If $M=1$, the descending separatrices form the path $a_2a_1a_3$, and the skeleton, which has one vertex, two edges and three faces, is the figure-eight. If
+$M=2$, they form a triangle, and the skeleton is the dual graph, the theta graph.
+
+(5) The configurations considered in (4) are dense, and a small perturbation of a Morse--Smale configuration changes neither the type of the skeleton nor the number of maxima; so the first statement holds for every
+Morse--Smale configuration of three points. Both types occur on open sets, see ``Small $N$'' below. \hfill$\square$
+
+\emph{Credit.} The number of critical points for $N=3$ was known (see Section~\ref{sec:prev}). As far as we can tell, \eqref{eq:oneway}, the statement on the separatrices and the list of the skeletons for three points are new.
+
+\textbf{No vertex of degree one (every $N\ge2$; third pass).} \emph{Almost surely all critical points of $V$ are nondegenerate, and whenever this is the case, at least two trajectories from every local maximum end at saddles. So almost surely every
+vertex of the skeleton has degree at least two. If both descending separatrices of a saddle end at the same $a_i$, then each of the two domains bounded by them contains another point of the configuration.} (For $N=3$ this is
+contained in the result on three points.)
+
+\emph{Proof.} (1) \emph{One sink.} We use the following theorem. \emph{Let $D$ be a simply connected domain on the unit sphere of area at most $2\pi$ and $k>0$. The solution of $\Delta_SV=-k$
+in $D$ with zero normal derivative and one point sink on the boundary has no critical point in $D$.} (The boundary conditions are understood in the weak sense and the sink sits
+at a prime end; nothing is assumed about $\partial D$.) \emph{The bound $2\pi$ is best possible: for every $\varepsilon>0$ there are a simply connected domain $D$ of area less than $2\pi+\varepsilon$
+and a boundary point for which $V$ has a critical point in $D$.} One can take the sector $D=\{|\arg(z+\tau)|<\frac{\alpha\pi}2\}$ in the stereographic chart, with the sink at $\infty$, $\alpha>1$ close to $1$ and
+$\tau>0$ small. In the coordinate $u$ with $z=u^\alpha-\tau$, $\operatorname{Re}u>0$, the function $V$ is symmetric about the half-line $u>0$ and decreases on it for large $u$, and
+$V'(u)/u\to\frac k\pi\int\operatorname{Re}(w^{-2})\,d\mu(w)$ for $u\to0$, where $\mu$ is the area measure; by symmetry this integral vanishes for $\tau=0$, and its derivative with respect to $\tau$ at $\tau=0$ is positive. So
+$V$ has a critical point on the half-line. For spherical caps the theorem is true exactly up to the area $3\pi$. (Complete proofs: paper, Theorem~1.12(c),(d).)
+
+(2) \emph{Reduction.} Let all critical points be nondegenerate. Let both descending separatrices of a saddle $s$ end at $a$, let $J$ be the closed curve that they form, and suppose that a component $D$ of its
+complement contains no $a_i$. In $D$ we have $\Delta_SV=-N/2$. The curve $J\setminus\{a\}$ is smooth, also at $s$, and the normal derivative of $V$ vanishes on it; near $a$, $V$ is
+$\log|z-a|$ plus a smooth function; and by Green's formula $D$ has area at most $4\pi/N\le2\pi$. So the theorem applies, and $V$ has no critical point in $D$. But one of the two ascending
+separatrices of $s$ lies in $D$ and comes from a critical point in $D$: a contradiction. Now let $m$ be a local maximum from which at most one trajectory ends at a saddle. The other nonconstant trajectories
+from $m$ end at points $a_i$, and the end point is locally constant; so they end at one point $a$. If there is no exceptional trajectory, they fill
+$\widehat{\C}\setminus\{a\}$, and $N=1$. Otherwise let $W$ be the union of $m$ and all trajectories that come from $m$. This is a simply connected domain without points $a_i$, and its boundary consists of $a$ and of pieces of finitely many
+separatrices. So there is no flux through $\partial W$ except at $a$, the area of $W$ is at most $4\pi/N\le2\pi$, and $V$ is in $W$ the solution of the problem in (1), with the sink at one prime end. By the theorem $V$ has no critical point in $W$, but $m\in W$.
+
+(3) \emph{Proof of the theorem in (1).} Let $\Phi:\mathbb D\to D$ be conformal, $\Phi(0)=x_0$, with the sink at $\Phi(s_0)$, $|s_0|=1$, and let $\rho=|\Phi'|^2/(1+|\Phi|^2)^2$ in a
+stereographic coordinate; the area of $D$ is $4\int_{\mathbb D}\rho\,dA$. With the explicit Neumann function of the disc one finds that $\nabla V(x_0)=0$ if and only if
+$\int_{\mathbb D}(\eta^{-1}+\bar\eta)\rho\,dA=2\bar s_0\int_{\mathbb D}\rho\,dA$. This is impossible by the following inequality, applied to $\psi=\Phi$: \emph{for every nonconstant
+meromorphic function $\psi$ in $\mathbb D$ such that $\rho=|\psi'|^2/(1+|\psi|^2)^2$ satisfies $\int_{\mathbb D}\rho\,dA\le\frac\pi2$,}
+\begin{equation}\label{eq:ineq}
+\Bigl|\int_{\mathbb D}\Bigl(\frac1\eta+\bar\eta\Bigr)\rho\,dA\Bigr|<2\int_{\mathbb D}\rho\,dA .
+\end{equation}
+
+(4) \emph{Proof of \eqref{eq:ineq}.} Write $\psi=g_1/g_0$ with holomorphic $g_0,g_1$ without common zeros, and replace $\eta$ by $r\eta$, $r<1$. Let $q$ be the holomorphic
+function without zeros for which $f=q\cdot(g_0,g_1)=\sum_{n\ge0}f_n\eta^n$, $f_n\in\C^2$, has norm $1$ on the unit circle. Then $\frac14\Delta\log\|f\|^2=\rho$, $\sum\|f_n\|^2=1$ and
+$\sum\langle f_{n+1},f_n\rangle=0$. With $\lambda=\frac1\pi\int\rho\,dA\le\frac12$ and $\beta=\langle f_1,f_0\rangle/\|f_0\|^2$, Green's formula gives
+\[
+\lambda=\sum_{n\ge1}n\|f_n\|^2,\qquad
+\frac1\pi\int_{\mathbb D}\Bigl(\frac1\eta+\bar\eta\Bigr)\rho\,dA=2\sum_{n\ge1}n\langle f_{n+1},f_n\rangle-\beta .
+\]
+Let $P=1-\|f_0\|^2=\sum_{n\ge1}\|f_n\|^2\le\lambda$. By the Cauchy--Schwarz inequality the last sum has modulus at most $\sqrt{\lambda(\lambda-P)}$. Moreover
+$\langle f_1,f_0\rangle=-\sum_{n\ge1}\langle f_{n+1},f_n\rangle$ has modulus at most $P-\frac12\|f_1\|^2$, and $\|f_1\|\ge|\beta|\,\|f_0\|$; hence $(1+|\beta|)^2\le\frac{1+P}{1-P}$. As
+$\lambda-\sqrt{\lambda(\lambda-P)}$ decreases in $\lambda$ and $\lambda\le\frac12$, the right-hand side has modulus at most $2\lambda-\delta(P)$ with
+\[
+\delta(P)=2-\sqrt{1-2P}-\sqrt{\tfrac{1+P}{1-P}} .
+\]
+The function $\delta$ is positive and increasing on $(0,\frac12]$; for the first statement one uses $(2-4P+P^2)^2-4(1-P)^2(1-2P)=P^4$. Since $P>0$ increases with $r$, the
+strict inequality remains true for $r\to1$. \hfill$\square$
+
+\emph{Credit.} For the Gaussian entire function the corresponding theorem is Theorem~B of problem N068. There $D$ is a plane domain, the density of the source is constant for the flat metric,
+the area is finite but otherwise arbitrary, and the inequality that replaces \eqref{eq:ineq} is a sum of squares; the reduction (2) is similar. New on the sphere is the inequality \eqref{eq:ineq} and the
+condition on the area. As far as we can tell, the results of this paragraph are not in the literature.
+
+\textbf{Structure (every $N$).} For every Morse--Smale configuration the skeleton is connected; its faces are the $N$ basins, which are topological
+discs of spherical area $4\pi/N$ (known \cite[Proposition~1]{HPZ21}); the numbers $M$ of maxima and $S$ of saddles satisfy $S=N+M-2$; and an edge is an isthmus of the skeleton
+exactly when both descending separatrices of its saddle end at the same point $a_i$. Almost surely all critical points are nondegenerate (known in an equivalent form).
 
 \textbf{Critical points.} In a chart where no $a_i$ is at $\infty$, with $p(z)=\prod(z-a_i)$, the critical points of $V$ are the fixed points of the
 anti-holomorphic map $z\mapsto\overline{R(z)}$, $R=p'/(Np-zp')$, and a nondegenerate critical point is a maximum exactly when it is attracting
 ($|R'|<1$). By an argument of Khavinson--Neumann type, $M\le2N-4$, $S\le3N-6$, and there are at most $5N-10$ critical points ($N\ge3$); these bounds are
 attained for $N=3$ and for the vertices of the regular tetrahedron, octahedron and icosahedron. (For $N=3,4$ the total count also follows from a
-bound of Kidambi--Newton, 2000.)
+bound of Kidambi and Newton \cite{KN00}.)
 
-\textbf{Small $N$.} For $N=1$ the skeleton is a single vertex and for $N=2$ it is determined exactly. For $N=3$ both the figure-eight (one vertex with
-two loops) and the theta (two vertices joined by three edges) occur with positive probability, and every skeleton for $N=3$ belongs to an explicit
-list of six embedded maps: these two, the digon with a loop, the dumbbell (two vertices with a loop each, joined by an edge), and two maps formed by a
-figure-eight with a pendant edge.
+\textbf{Small $N$.} For $N=1$ the skeleton is a single vertex and for $N=2$ it is determined exactly. For $N=3$ both types of the result on three points occur with positive probability: in the chart, all configurations
+close to $\{-1,0,1\}$ have the figure-eight and all configurations close to $\{-\sqrt3,0,\sqrt3\}$, which are three equally spaced points on a great circle, have the theta graph (for the symmetric configuration due
+to Tyurin, see Section~\ref{sec:prev}).
 
-\textbf{Three points (second pass).} Up to rotations, configurations of three points are parametrized by the open unit ball of $\R^3$, on which
-relabelling and reflection act by a group of order $12$. On a chamber of this group all critical points of $V$ are located explicitly (Theorem~A):
+\textbf{Three points: positions of the critical points (second pass).} Up to rotations, configurations of three points are parametrized by the open unit ball of $\R^3$, on which
+relabelling and reflection act by a group of order $12$. On a chamber of this group all critical points of $V$ are located explicitly:
 there are always one maximum and two saddles in fixed regions and, in addition, either no critical point, or one maximum and one saddle, or, on a null
-surface, one degenerate critical point that is not a maximum; the parameters in the chamber with two maxima form a connected open set $\Omega$, on
-which all five critical points are nondegenerate. Building on this, Lemma~P (no saddle connection persists on an open set of configurations) holds for
-$N=3$, so almost every configuration of three points is Morse--Smale; the dumbbell never occurs, so every skeleton for $N=3$ is one of the other five
-maps; and a Morse--Smale configuration with one maximum has the figure-eight as its skeleton. These results are new as far as we can tell; that there
-are three or five critical points in the nondegenerate case also follows from Kidambi's count of the stagnation points of three vortices (1999).
+surface, one degenerate critical point that is not a maximum. The parameters in the chamber with two maxima form a connected open set, and there
+all five critical points are nondegenerate. New as far as we can tell. The other results of the second pass (almost every configuration of three points is Morse--Smale, the
+dumbbell does not occur, one maximum implies the figure-eight) are contained in the result on three points above.
 
-\noindent\emph{Still open:} whether only the figure-eight and the theta occur for $N=3$ (Conjecture~C, supported by random sampling; it would follow
-from Statement~B, which is equivalent to the absence of saddle connections at the parameters in $\Omega$ and is proved near parts of the boundary of
-$\Omega$); the classification for $N\ge4$, where Lemma~P, which would give almost sure Morse--Smale, is also open.
+\noindent\emph{Still open} for $N\ge4$: the list $\mathcal T_N$ of all skeletons of Morse--Smale configurations, and whether almost every configuration is Morse--Smale (it would suffice that saddle connections do not persist on open
+sets); if this is so, $\mathcal T_N$ is the answer to the question. Also open: the smallest $N$ for which an isthmus or a saddle as in (5) occurs (none for $N\le3$), and for which $N$ the bound $2N-4$ for the number of vertices is attained. For
+$N=4$, if mirror images are not distinguished, $115$ maps satisfy the known restrictions; a numerical search, which proves nothing, found $12$ of them, six of these with a simple zero graph.
 \end{quote}
 
-Audit record: \texttt{targets/sphere-skeletons/AUDIT.md}.\\
+The proofs in this section were generated using Grok Bot using Grok Build.
+All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
+
+\noindent Audit records: \texttt{targets/skeleton-sphere-general/AUDIT.md} (fifth pass, every $N$),\\
+\texttt{targets/skeleton-sphere-three/AUDIT.md} (fourth pass, three points),\\
+\texttt{targets/skeleton-sphere-pendant/AUDIT.md} (third pass),\\
+\texttt{paper/sphere-skeletons/SECOND\_CHECK\_sharp\_area.md} (the constant $2\pi$ in the third pass),\\
+\texttt{targets/sphere-skeletons/AUDIT.md} (first and second pass).\\
 Paper: Curated by Paata Ivanisvili, \emph{Skeletons of gravitational allocation for random points on the sphere}
-(\texttt{paper/sphere-skeletons/main.pdf}; version~2, 34~pp., final, passed two independent paper audits).
+(\texttt{paper/sphere-skeletons/main.pdf}, version~3, 44~pp.; paper final, passed two independent paper audits). It contains the results of the first four passes and, of the fifth, the following: for every $N\ge4$ a local maximum of
+degree two and for every $N\ge13$ a saddle as in (5) occur on open sets of configurations, and for $N=4$ there is a Morse--Smale configuration with a vertex of degree two. The other results of the fifth pass are not in the paper.
 
 \begin{thebibliography}{99}
+\bibitem{ACa22} N.~A'Campo, \emph{Flow box decomposition for gradients of univariate polynomials, billiards on the Riemann sphere, tree-like configurations of vanishing cycles for $A_n$ curve
+singularities and geometric cluster monodromy}, EMS Surv.\ Math.\ Sci.\ \textbf{9} (2022), no.~2, 389--414; DOI 10.4171/emss/62.
+\bibitem{DJYZ26} H.~Deng, X.~Jiang, X.~Yang and J.~Zou, \emph{Strict hot spots of second Neumann eigenfunctions on simply connected Lipschitz domains in
+two-dimensional space forms}, preprint, 2026, arXiv:2611.38451.
+\bibitem{Fie25} B.~Fiedler, \emph{Real-time blow-up and connection graphs of rational vector fields on the Riemann sphere}, Japan J.\ Indust.\ Appl.\ Math.\ \textbf{42} (2025), no.~4, 1499--1561;
+DOI 10.1007/s13160-025-00749-8; arXiv:2504.20503.
+\bibitem{GMV93} P.~S.~Griffin, T.~R.~McConnell and G.~Verchota, \emph{Conditioned Brownian motion in simply connected planar domains}, Ann.\ Inst.\ H.~Poincar\'e Probab.\ Statist.\ \textbf{29} (1993), no.~2, 229--249;
+\url{https://www.numdam.org/item/AIHPB_1993__29_2_229_0/}.
 \bibitem{HPZ21} N.~Holden, Y.~Peres and A.~Zhai, \emph{Gravitational allocation for uniform points on the sphere}, Ann.\
 Probab.\ \textbf{49} (2021); DOI 10.1214/20-AOP1452; arXiv:1704.08238.
+\bibitem{JJT88} H.~Th.~Jongen, P.~Jonker and F.~Twilt, \emph{The continuous, desingularized Newton method for meromorphic functions}, Acta Appl.\ Math.\ \textbf{13} (1988), no.~1--2, 81--121; DOI 10.1007/BF00047503.
+\bibitem{JJT91} H.~Th.~Jongen, P.~Jonker and F.~Twilt, \emph{On the classification of plane graphs representing structurally stable rational Newton flows},
+J.\ Combin.\ Theory Ser.~B \textbf{51} (1991), no.~2, 256--270; DOI 10.1016/0095-8956(91)90041-H.
+\bibitem{Kid99} R.~Kidambi, \emph{Integrable point vortex motion on a sphere}, Ph.D.\ dissertation, University of Southern California, 1999.
+\bibitem{KN00} R.~Kidambi and P.~K.~Newton, \emph{Streamline topologies for integrable vortex motion on a sphere}, Phys.~D \textbf{140} (2000), no.~1--2, 95--125;
+DOI 10.1016/S0167-2789(99)00233-X.
+\bibitem{Mar87} A.~Marin, \emph{Les arbres de Shub--Smale}, Publ.\ D\'ep.\ Math.\ (Lyon) (1987), no.~4B, 1--7; \url{https://www.numdam.org/item/PDML_1987___4B_1_0/}.
 \bibitem{NSV07} F.~Nazarov, M.~Sodin and A.~Volberg, \emph{Transportation to random zeroes by the gradient flow}, Geom.\
 Funct.\ Anal.\ \textbf{17} (2007), no.~3, 887--935; arXiv:math/0510654.
+\bibitem{STW88} M.~Shub, D.~Tischler and R.~F.~Williams, \emph{The Newtonian graph of a complex polynomial}, SIAM J.\ Math.\ Anal.\ \textbf{19} (1988), no.~1, 246--256; DOI 10.1137/0519018.
+\bibitem{SSH06} A.~Singer, Z.~Schuss and D.~Holcman, \emph{Narrow escape, Part III: Non-smooth domains and Riemann surfaces}, J.\ Stat.\ Phys.\ \textbf{122} (2006),
+no.~3, 491--509; DOI 10.1007/s10955-005-8028-4; arXiv:math-ph/0412051.
+\bibitem{Tyu15} N.~A.~Tyurin, \emph{Special Bohr--Sommerfeld geometry}, preprint, 2015, arXiv:1508.06804.
+\bibitem{Tyu23} N.~A.~Tyurin, \emph{Special Bohr--Sommerfeld geometry: variations}, Izv.\ Math.\ \textbf{87} (2023), no.~3, 595--615;
+DOI 10.4213/im9374e; arXiv:2104.12461.
+\bibitem{Tyu25} N.~A.~Tyurin, \emph{Special Bohr--Sommerfeld geometry}, Russian Math.\ Surveys \textbf{80} (2025), no.~2, 299--334;
+DOI 10.4213/rm10219e.
+\bibitem{Zac23} M.~Zach, \emph{On the topology of complex univariate polynomials}, Mat.\ Contemp.\ \textbf{53} (2023); DOI 10.21711/231766362023/rmc535.
 \end{thebibliography}
 \end{document}

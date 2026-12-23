@@ -1,0 +1,12 @@
+Curated by Paata Ivanisvili
+
+Folder: targets/maximal-sections-cartan (problem N110), third report. Complete: 22 December 2026, 12:30 PT. Independent of constructor_A.md and constructor_A2.md (both unchanged).
+
+1. Theorem 11. Let K in R^8 be a convex body (no smoothness, no closeness to a ball) that is invariant under SU(3) acting on traceless Hermitian 3x3 matrices. If P_K and M_K are constant,
+   even only in a neighbourhood of {u : det u = 0}, then K is a ball.
+2. Theorem 12. For every invariant convex body in R^8 with q = diag(1,0,-1)/sqrt2: (P_K-A_K)'' = 9 (P_K-A_K) at q, and a_{t eps}^2/|a_tt| <= 4 (P_K-A_K)(q).
+3. Corollary 13. In R^8 no convex body whose symmetry group has an orbit of codimension <= 1 in the sphere is a counterexample to N110, near the ball or not.
+
+Not claimed: the classes in R^5, R^14, R^26 far from the ball; N110; Lemma V.
+
+md5 of constructor_A3.md: 78b3e41c85d063d587dee40191745677

@@ -49,4 +49,69 @@ against Crossref).
 **Launched 11:04 PT:** hostile audit A (bc-2b012092) → `audit_hostile_A.md`, `code_audit_A/`; blind reconstruction A, level 1
 (bc-dc5c0378), brief `blind_statements_A.md` (claims P1–P7) → `blind_reconstruction_A.md`, `code_blind_A/`. Both due about 12:50 PT.
 
-**Open:** hostile audit A (bc-2b012092); blind A (bc-dc5c0378).
+## Blind reconstruction A (bc-dc5c0378; level 1; final 2026-12-21 11:35 PT)
+`blind_reconstruction_A.md` (md5 c74bc24b…, 462 lines); code `code_blind_A/stripe_shift_check.py` with its output
+`stripe_shift_check.out`. Reading record checked against the brief: the brief, `ROLES.md`, the N095 sheet, the first 60 lines of
+`targets/ns09-lower-tail/AUDIT.md` and §8 of its constructor file (for the statement of item (18)(b)), and the file listings of
+`rm-lower-tail` and `longrange-lower-tail`; all allowed. Literature kept in /tmp.
+
+**Verdicts:** P1–P6 VALID (own proofs; P1 with the constant 1/2 in place of 1/8); P7 VALID as far as the searches go. Lower bounds
+for {N_S = 0} and {N_S < κ vol(RS)} are proved for the inner probability (a measurable subevent), as the brief allows; for P5 and P6
+its Lemma 6.1 proves the count measurable under C² paths and (ρ3).
+
+**Routes:** P1 by a spectral bump at λ_0 (|λ_0| ≥ 1) carrying ρ(B(λ_0, c/R)) ≥ ρ^♯(c/R)/2, a one-direction Cameron–Martin shift by
+Aψ ≈ A cos(λ_0·x) with A ≍ √(log R) (symmetric-event form, cost e^{−A²/(4μ)}; sup|F| and sup|∇F| bounded by Dudley and Borell–TIS),
+and a deterministic projection lemma (m ≥ 2: if ∂_eG ≠ 0 on Z(G) ∩ U, no compact component of Z(G) lies in U, since its projection
+to e^⊥ would be open and compact). P2 from P1 with r = c/R. P3 by Gaussian plus C_c^∞ bumps at ±(k+2)e_1 (masses and radii chosen as
+in the claims; (ρ4) since 0 ∈ spt ρ). P4 from P1 with ρ^♯(r) ≥ ω*_ν(r) and Lakshmi Priya's Theorem 1.6. P5 by the same shift with
+A² = K log(2+|λ_0|), the non-symmetric tilt, and a Kac–Rice upper bound for points of compact components with normal in a cap ⊥ λ_0
+(Gaussian factor e^{−A²/(8σ²)} against (1 + A|λ_0|²)^m), then Markov. P6 from P5 and Lebesgue differentiation, with local
+boundedness at low frequencies from the verified item (18)(b). The constructor's route is the same in outline as far as the brief
+states it; the proofs, lemmas and constants are its own.
+
+**Literature (P7):** not found in print for m ≥ 2. Closest: Hegde arXiv:2612.12353v1 (critical-point holes; one line, not stated
+there, gives P{N = 0} ≥ e^{−CR log R} for the random plane wave and Ahlfors-regular cases of P1 with (log R)^{d+1}); Lakshmi Priya
+Theorem 1.8 (e^{−C_κR} for smooth positive densities and small κ, sharper than P4 there); Feldheim–Feldheim–Muirhead
+arXiv:2605.20587v1 Corollary 1.5 (the origin analogue); Feldheim–Feldheim–Lakshmi Priya arXiv:2303.14808v3 Proposition 1.1 and §1.6
+(the one-dimensional analogue of P2 and P6). Caveats: Adler–Taylor theorem numbers quoted from memory; BDFZ and Kurlberg–Wigman
+checked through abstracts only; one citation search refused (rate limit).
+
+**Numerics (evidence only):** a Bargmann–Fock sample plus A cos(λ_0·x), λ_0 = (3, 1): no compact component in all 12 samples once
+A ≥ 4 ≈ sup|F|; a moderate wave (A ≈ 0.5–1) raises the count, so the mechanism needs A of the order of sup|F|, as the proof uses.
+
+## Hostile audit A (bc-2b012092; final 2026-12-21 11:43 PT)
+`audit_hostile_A.md` (md5 24367aeb…, 437 lines); code `code_audit_A/` (`lemma31_controls.py`, `spectral_checks.py` with outputs).
+`constructor_A.md` md5 0bf476e3… (771 lines) at the start and at the end: unchanged.
+
+**Verdict: VALID WITH FIXES.** Theorem S(a)–(e), Corollary 10.1, Lemmas 2.1, 3.1, 4.1, 5.1 and Corollary 4.2 are correct as proved;
+no gap found; all nine items of the constructor's attack list checked. Required fixes, all minor:
+- sheet text: F1 (the constants of (a) depend only on m, S, a and an upper bound for ∫(1+|λ|^{2+2a})dρ, which (c′) and (d) use);
+  F2 (define c_NS(ν) as the almost sure limit, add R ≥ R_0, C+3, rename a(ν,κ) to c′(ν,κ)); F3 (the Kurlberg–Wigman example is
+  §7 of arXiv:1707.00766v3, for the uniform measure on ±(1,0), ±(0,1), ±(1,1)/√2); F4 (undefined ε in the Answer-box clause);
+  F9 ("applies to every spectral measure" → "every ρ as in (N)"; for Hegde's measures the threshold of ρ^♯ must be lowered);
+- record only: F5 (Remark 2.2, ‖h‖² = 1/(2ρ(B_+))), F6 (the hypothesis of (16) is (CM), the amalgam condition only suffices),
+  F7, F8 (two locations in §11).
+Optional remarks R1–R9 (R1: a shorter proof of S(a) with the single Gaussian coordinate of Feldheim–Feldheim–Lakshmi Priya; R4,
+R9: optional credit sentences; R6: a "Still open" addition). §7 gives the sheet text with F1–F4 and F9 applied.
+
+**Literature:** NEW AS FAR AS WE CAN TELL. The mechanism (a field imitating a pure wave at a frequency carrying much spectral mass)
+is Feldheim–Feldheim–Lakshmi Priya Proposition 1.1 and §3 for m = 1 (overcrowding); for m ≥ 2 it gives a nodal hole by Lemma 3.1,
+with Borell–TIS at level √(log R) as in (18)(a). Special cases known: Hegde Theorem 1.3 and Example 1.5 with the enclosed-extremum
+remark (Ahlfors-regular spectra, up to (log R)^{m+1}); Lakshmi Priya Theorem 1.8 (sharper, for smooth positive densities and small
+κ > 0, few components rather than holes); KW18 §7 (the atomic endpoint). Searches: 17 arXiv API queries, a citation-graph screen of
+the works citing KW18, FFP and Hegde, full texts of NS16, Pri26, Heg26, FFP, KW18, FFM26; Crossref data of the new bibitems checked.
+Unchecked: the constructor's list of 164 works citing NS16 (citation index out of budget).
+
+**Numerics (evidence only):** `code_A/checks.py` reproduced exactly; Lemma 3.1 with all hypotheses at their limits (including an
+adversarial remainder): no compact component, min |∂_u f|/(tλ_0) = 1.097 (lemma: ≥ 0.46), and 0.867 over 20 random trials; negative
+controls (each hypothesis broken, m = 1, an 8-fold remainder) produce components; the spectral estimates of S(c), Lemma 9.1 and S(e)
+Step 1 hold, and the last fails for |λ_0| < 1 as expected.
+
+## Coordinator verdict (11:46 PT): VERIFIED
+Hostile audit A: VALID WITH FIXES (F1–F4 and F9 in the sheet text, F5–F8 in the record). Blind A (level 1): P1–P6 VALID with
+independent proofs (P1 with ½ in place of ⅛), P7 consistent with the audit. Theorem S(a)–(e) and Corollary 10.1 are verified.
+Recorded on the N095 sheet as item (23) from audit §7 (Answer-box clause, item after (22), proof in brief with a sentence on the
+blind route, credit, "Still open", audit-record line, bibitems FFP26 and KW18). In (23)(e) the range "R ≥ 1, |λ_0| ≥ 1" was moved
+from the display into the sentence before it (the display was too wide); no other change. Fixes F5–F8 concern the constructor file,
+which stays as delivered; the corrections are recorded here. N095 stays half.
+TARGET CLOSED.

@@ -1,0 +1,11 @@
+family k=1: 10 start pairs, intervals so far 0, t=0.6s
+family k=2: 115 start pairs, intervals so far 1200, t=4.7s
+family k=3: 1070 start pairs, intervals so far 14000, t=66.5s
+total intervals meeting I: 14000
+steps performed: 150  (last L used = 318)
+steps where U_L met J_i: 0
+sides: LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+J_m = [4.25, 4.2500000000000000000000000000000000000000000003503]
+certified decimal digits of theta*: 4.250000000000000000000000000000000000000000000...
+a* = theta*^(-1/2) ~ 0.485071250072665947037812924232
+time 79.2s

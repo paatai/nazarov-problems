@@ -1,0 +1,33 @@
+Curated by Paata Ivanisvili
+Target: N094 (Nazarov-Sodin 2016, 1.5.2: asymptotic formula, or a decent estimate, for the variance of the total number of nodal components of tame ensembles on closed manifolds of dimension m).
+
+VERSION 2 IS THE MAIN VERSION. Files: constructor_A_v2.md (= [I], Theorems 1-3, Corollaries 4-6) and constructor_A2_v2.md (= [II], Theorems 6-8, Corollaries 9-11, Theorem 12; uses Theorem 1, Section 5 and Lemma 12.1 of [I]). Statements for a blind reconstruction, in two groups: blind_statements_A_v2.md.
+Version 1 (constructor_A.md, constructor_A2.md, blind_statements_A.md) is left unchanged in the folder for audits that have already begun; its theorems are contained in version 2 (with two exceptions of no weight: the case "integral of k > 0" of the old Theorem 3 is contained in the new Theorem 3, and the L^1 form of the bound in the old Theorem 1 follows from the new one).
+
+constructor_A_v2.md
+Theorem 1: Var N(f_L) <= C B_L L^m, B_L = Bessel constant of the reproducing kernel space (bounded if and only if, roughly, the spectral density is bounded); hypotheses only at one point.
+Theorem 2: B_L bounded, correlations uniformly square integrable, local limits whose spectral measures have a density bounded below on some open set: Var N(f_L) ~ sigma^2 L^m, sigma^2 > 0, and the central limit theorem; also for nodal domains and finite coverings.
+Theorem 3: for every stationary field whose spectral measure has a density bounded below on some open set, a saddle at the level 0 does not join two unbounded nodal components.
+Corollary 4: central limit theorems for Kostlan's ensemble on S^m and RP^m (n^(m/4)) and for random real algebraic hypersurfaces (d^(m/4)).
+Corollary 5: band-limited ensembles with sharp cut-off on every closed manifold, and all multipliers of bounded variation: Var N ~ sigma^2 vol(X) T^m and the central limit theorem (sheet: between T^m and T^((3m-1)/2)).
+Corollary 6: trigonometric polynomials with frequencies in a cube, in a ball, in any symmetric Jordan measurable set: Var N ~ sigma^2 L^m and the central limit theorem (sheet: factor (log L)^m, respectively exponent (3m-1)/2).
+
+constructor_A2_v2.md
+Theorem 6: tame ensembles: Var N = o(L^(2m)), and for every eps(L) -> 0 there is a C^infinity tame ensemble with Var N >= eps(L) L^(2m) for all large L; with the C^(2,2) control of the definition the variance can be infinite (m >= 4).
+Theorem 7: power decay beta of the correlations: Var <= C L^(2m - min(beta,m)) (log if beta = m); D_T eigenfunctions of frequency <= A T: Var <= C T^(2m) / D_T.
+Theorem 8: Var N >= c / iint K_L^2 for normalised ensembles with a positive density of nodal components in the local limits and non-degenerate 1-jets at two points at distance >= r/L.
+Corollaries 9-11: c w T^(m-1) <= Var N <= C T^(m+1) / w for windows [T-w,T] on every closed manifold; c n^(m-1) <= Var N <= C n^(m+1) for random spherical harmonics on S^m, m >= 2; Var N <= C T^(m+2) for arithmetic random waves, m >= 5.
+Theorem 12: stationary fields on R^m, all levels: Var N(R) <= C R^m if the spectral density is bounded (summable local suprema), Var N(R) <= C R^(m+1) for monochromatic waves with a bounded density on the sphere; the latter is the exact order at the nodal level for the plane waves of item (13) of sheet N225.
+
+constructor_A3.md (supplement, for sheet N225 mainly; [I] and [II] do not depend on it)
+Theorem 13: stationary fields on R^m with a bounded spectral density (finite Bessel constant) that is bounded below on some open set, every level, level sets and excursion sets: Var N_R = c^2 Var(int F) + sigma_o^2 R^m + o(R^m), of exact order R^m, and the central limit theorem; for the nodal set, and at every level if the density is continuous at 0, R^(-m) Var N_R -> sigma^2 > 0. The covariance need not be integrable. Uses Theorem 3 of [I], Theorem 12 of [II], the covariance formula of Beliaev-McAuley-Muirhead, and Theorem B of sheet N225 for the lower bound.
+Corollary 14: the constant sigma^2(F_p) in Theorem 2 of [I] is the limiting variance per unit volume of the nodal components of F_p in cubes.
+
+What changed from version 1 to version 2 in [I]: Sections 0, 4 (new proof of Theorem 1), 8, 9.2, 9.3, 10, 11.2-11.3 (environment F_2; otherwise as before), 12. Unchanged except for references: Sections 2, 3, 5, 6, 7, 9.4, 11.1. In [II]: Lemma 2.3, Section 5, the upper bounds in Sections 8 and 9, Section 10 (new). Unchanged: Sections 3, 4, 6, 7.1, 7.2, 7.3(b), Lemmas 8.1, 8.2.
+
+Not claimed: the true order for long-range ensembles (monochromatic windows, spherical harmonics), rates, levels other than 0 on manifolds.
+Time: Tuesday 22 December 2026, 04:33 PT; supplement constructor_A3.md added and three remarks changed in constructor_A_v2.md (end of Theorem 2, remark (2) after Section 11.3, list of searches): 04:46 PT
+md5 constructor_A_v2.md: 0201ecd6298b003a51612aaa080c7412
+md5 constructor_A2_v2.md: 43bff689fae940f7de32876adf176a1f
+md5 constructor_A3.md: f063636eb2ce2803e9f22a1bc3f596b5
+md5 blind_statements_A_v2.md: c9a6f6eaed02f733ff01f82bbd6f3e0d

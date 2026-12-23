@@ -1,3 +1,4 @@
+% Curated by Paata Ivanisvili
 % Nazarov problem collection, problem N087 (catalog ids P040-Q1, P067-Q15).
 % Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
 %   verified (passed hostile audit and blind reconstruction)
@@ -27,6 +28,7 @@
 
 \begin{document}
 \maketitle
+\sloppy
 
 \noindent\textbf{Area:} Nodal sets, eigenfunctions and unique continuation.\\
 \textbf{Sources:} (1) F.~Nazarov, M.~Sodin, \emph{On the number of nodal domains of random spherical harmonics}, Amer.\
@@ -36,9 +38,11 @@ Remark~1.2 ``Sharpness of Theorem~1.1'' (p.~2 of the arXiv v1 PDF) [P040-Q1].
 (Hyderabad), Vol.~III, 1450--1484, Hindustan Book Agency; arXiv:1003.4237, DOI~10.1142/9789814324359\_0106; \S5.4
 ``Rigorous results'', after Theorem~5.7 (p.~25) [P067-Q15].\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial: $c(\varepsilon)=c_\gamma\varepsilon^{3+\gamma}$
-for every $\gamma>0$, so $p_*\le3$; the optimal exponent $p_*$ is open; paper final (passed two independent paper audits) --- see the
-section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- solved: the optimal exponent is $p_*=1$.
+For small $\varepsilon$ and $n\ge n_0(\varepsilon)$ the probability in Theorem~1.1 is at most $2\exp(-c\,\varepsilon n/\log^{5/2}(1/\varepsilon))$
+and at least $e^{-C\varepsilon n}$, with absolute constants $c,C>0$. So Theorem~1.1 holds with $c(\varepsilon)=c_p\,\varepsilon^p$ for every $p>1$
+and for no $p<1$ (in the literature: $p=15$). Open: $p=1$ itself. An earlier result with the exponent $3+\gamma$ remains of interest,
+because it is uniform in $n$. Both results have papers (final, passed two independent paper audits) --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statements}
@@ -76,54 +80,139 @@ $p_*=\inf\{p:\ \text{Theorem 1.1 holds with } c(\varepsilon)\ge c_0(p)\varepsilo
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
-\item \emph{Best known exponent}: $p=15$ (Nazarov--Sodin \cite{NS09}); restated in \cite{NS10} and, as the source of
-the variance bound $\operatorname{Var}N(f_n)\lesssim n^{4-2/15}$, in \cite[\S1]{NS20}. Rozenshein \cite{Roz17} carries
-the method to arithmetic random waves on the torus, with no better $\varepsilon$-dependence.
-\item \emph{Local versions}: L.~Priya \cite{Pri26} proves concentration on growing balls (planar monochromatic random
-wave) and on near-wavelength balls (spherical and arithmetic harmonics) with exponent $\varepsilon^{15.625}$, and notes
-that a union bound ``recovers Result 1 (with $\varepsilon^{16}$ in the exponent instead of $\varepsilon^{15}$ as in
-Result 1)''.
+\item \emph{Best exponent in the literature}: $p=15$ (Nazarov--Sodin \cite{NS09}); restated in \cite{NS10} and, as the source of
+the variance bound $\operatorname{Var}N(f_n)\lesssim n^{4-2/15}$, in \cite[\S1]{NS20}. Rozenshein \cite[Theorem~1.3]{Roz17} carries
+the method to arithmetic random waves on the torus $\mathbb T^d$, with the exponent $(d+2)^2-1$, which is $15$ for $d=2$.
+\item \emph{Local versions}: L.~Priya \cite{Pri26} proves concentration, with the exponent $16$, for the planar monochromatic random
+wave in discs (Theorem~1.6), for spherical harmonics in geodesic balls whose radius is large compared with $1/n$ and at most a
+constant (Theorem~1.9), and for arithmetic random waves in balls (Theorem~1.10); around the median her exponent is $15.625$. She notes
+that a union bound ``recovers Result~1.1 (with $\varepsilon^{16}$ in the exponent instead of $\varepsilon^{15}$ as in Result~1.1)''.
 \item \emph{The rate $n$ is sharp}: $\mathbb P\{N(f_n)<\kappa n^2\}\ge e^{-C(\kappa)n}$ for every $\kappa>0$
-\cite[\S6]{NS09}.
-\item \emph{Heuristic limit} (recorded in the catalog as the checker's own, unverified computation): forcing $f_n$ to be
-dominated by the zonal harmonic on a cap of radius $\delta$ costs about $e^{-c\delta n}$ and lowers $N/n^2$ by about
-$\delta^2$; this suggests $c(\varepsilon)\lesssim\sqrt\varepsilon$, i.e.\ $p_*\ge1/2$. The catalog's guess $p_*=2$ (via
-Gaussian concentration, if the continuity of $f\mapsto N(f)/n^2$ off an exceptional set could be made linear) is
-consistent with this. Any admissible $p$ gives $\operatorname{Var}N(f_n)\lesssim n^{4-2/p}$.
-\item \emph{No improvement found}: none in the 204 works citing \cite{NS09} (all scanned) or in full-text searches
-(zbMATH, OpenAlex, arXiv; Dec.~6, 2026).
+\cite[\S6]{NS09}; for the planar wave see \cite[Theorem~1.8]{Pri26}. How $C(\kappa)$ behaves when $\kappa$ increases to $a$ was not known; so there was no
+bound for $p_*$ from below other than the trivial one, $p_*\ge0$.
+\item \emph{No improvement found}: none in the works citing \cite{NS09} (204 on December~6, 2026, all scanned; those since 2023
+scanned again on December~22) or in full-text searches (zbMATH, OpenAlex, Crossref, arXiv; December~6 and~22, 2026).
 \item \emph{Most recent confirmation of openness}: Priya \cite{Pri26} (published 2026; best exponent still $\ge15$) and
 McAuley, arXiv:2601.04002 (Jan.~2026) \cite{McA26}, who says that the concentration results of \cite{NS09,Pri26} ``rely
 heavily on specific properties of Laplace eigenfunctions'' and gives no better $\varepsilon$-dependence.
 \end{itemize}
 
 \section{Our progress}
-verified (passed hostile audit and blind reconstruction) --- partial result.
+verified (passed hostile audit and blind reconstruction) --- solved: $p_*=1$.
 
 \begin{quote}
-\textbf{Theorem.} For every integer $m\ge3$ there are constants $c_m>0$ and $C'_m<\infty$ such that for all $n\ge1$, all
-$\varepsilon\in(0,1)$ and every median $a_n$ of $N(f_n)/n^2$,
+\textbf{Theorem A (the optimal exponent is $1$).} There are absolute constants $c,C,\varepsilon_0>0$, and for every
+$\varepsilon\in(0,\varepsilon_0]$ a number $n_0(\varepsilon)$, such that for all $n\ge n_0(\varepsilon)$
+\[
+\P\Bigl\{\Bigl|\frac{N(f_n)}{n^2}-a\Bigr|>\varepsilon\Bigr\}\le2\exp\Bigl(-\frac{c\,\varepsilon}{\log^{5/2}(1/\varepsilon)}\,n\Bigr),
+\qquad
+\P\Bigl\{\frac{N(f_n)}{n^2}<a-\varepsilon\Bigr\}\ge e^{-C\varepsilon n}.
+\]
+Hence Theorem~1.1 of \cite{NS09} holds with $c(\varepsilon)=c_p\,\varepsilon^p$ for every $p>1$ and for no $p<1$, that is, $p_*=1$.
+
+\textbf{Theorem B (change of the law).} There are absolute constants $C,\eta_0>0$, and for every $\eta\in(0,\eta_0]$ a number
+$n_1(\eta)$, with the following property. Let $n\ge n_1(\eta)$, and let $Q$ be a probability law on the space of spherical
+harmonics of degree $n$ whose relative entropy with respect to the law of $f_n$ is at most $\eta(2n+1)$. Then
+\[
+|\E_QN-\E N(f_n)|\le C\,\eta\log^{5/2}(1/\eta)\,n^2 .
+\]
+\end{quote}
+
+\noindent\emph{In which sense this answers the question.} The source asks to ``reduce the power $15$ of $\varepsilon$ to something
+more reasonable''. By Theorem~A the best power is $1$, up to a power of $\log(1/\varepsilon)$ in the upper bound. As in Theorem~1.1 of \cite{NS09}, where $C(\varepsilon)$ is arbitrary, nothing is said for $n<n_0(\varepsilon)$; therefore
+Theorem~A gives no new bound for the variance of $N(f_n)$ (problem N096).
+
+\smallskip\noindent\emph{Theorem B implies the upper bound in Theorem A.} Let $\mathcal A$ be one of the events $\{N>(a+\varepsilon)n^2\}$,
+$\{N<(a-\varepsilon)n^2\}$, and suppose that $\P(\mathcal A)>e^{-\eta(2n+1)}$ with $\eta=c_1\varepsilon\log^{-5/2}(1/\varepsilon)$, $c_1$ small. The law $Q$ of
+$f_n$ conditioned on $\mathcal A$ has the relative entropy $\log(1/\P(\mathcal A))\le\eta(2n+1)$, so $|\E_QN-\E N(f_n)|\le\frac\varepsilon4n^2$ by Theorem~B. But
+$|\E_QN-an^2|\ge\varepsilon n^2$ and $\E N(f_n)=(a+o(1))n^2$, a contradiction for large $n$.
+
+\smallskip\noindent\emph{Main steps of the proof of Theorem B.} Scale the sphere to the radius $\nu=\sqrt{n(n+1)}$ and call it $X$; then
+$\Delta f_n=-f_n$ on $X$. Let $D=2n+1$, let $H$ be the space of the spherical harmonics of degree $n$ on $X$ with the inner product for which $f_n$ is a
+standard Gaussian vector, let $\gamma$ be the law of $f_n$ on $H$, and let $\ell=\log(1/\eta)$. By $\operatorname{avg}_x$ we denote the average over all points $x\in X$
+and all unit tangent vectors at $x$. $C$ is an absolute constant that may change.
+
+\emph{Step 1 (components of diameter about $L$).} For dyadic $L=1,2,4,\dots$ up to about $1/\eta$ let
+$\psi_x^L(f)=\sum_\Gamma\chi_L(\operatorname{diam}\Gamma)w_\Gamma^L(x)$, where the sum is over the nodal lines $\Gamma$ of $f$, $(\chi_L)$ is a dyadic partition of unity, and
+the weight $w_\Gamma^L$ is between $0$ and $C/L^2$, vanishes at distance more than $L$ from $\Gamma$ and has the integral $1$ over $X$. The total length of the nodal lines on $X$
+is at most $2\pi n\nu$ for every $f\in H$. So at most $C\eta n^2$ of them are longer than $1/\eta$, and $N=\sum_L\int_X\psi_x^L\,dx+O(\eta n^2)$. Each line that contributes to
+$\psi_x^L$, $L\ge2$, crosses one of a bounded number of geodesics near $x$. By Jensen's formula on these geodesics, $\psi_x^L\le Cs/L$ outside a set of probability at most $Ce^{-sL}$, for
+every $s\ge1$. Now cut $\psi_x^L$ at the height $M=A\ell/L$, with a large constant $A$, and replace $f$ by its part of angular order at most $K$ about $x$, where $K$ is a
+large multiple of $L+\ell$. The result is $F(\Pi_xf)$. Here $\Pi_x:H\to\R^d$, $d=2K+1$, is the map to the coordinates of
+these orders, and $F:\R^d\to[0,M]$ satisfies $F(ta)=F(a)$ for all real $t\ne0$. $F$ is not continuous, but it is stable near most points.
+
+\emph{Step 2 (averages and entropy).} $H$ is irreducible under rotations, so $\operatorname{avg}_x\Pi_x^*\Pi_x=\frac dDI$. By F\"ollmer's theorem
+there are a Brownian motion $B$ in $H$ and an adapted drift $u$ such that $Y_t=B_t+\int_0^tu_sds$ has $Y_1\sim Q$ and
+$\frac12\E\int_0^1|u_t|^2dt$ is the relative entropy of $Q$, hence at most $\eta D$. Applying $\Pi_x$ and averaging we see that the relative entropy of the law of $\Pi_xf$
+under $Q$ is at most $d\eta$ on average over $x$. So an event that depends only on $\Pi_xf$ and has the probability at most $p<1$ under $\gamma$ has, on average over $x$,
+a probability of at most $\frac2{\log(1/p)}(\sqrt p+d\eta)$ under $Q$. With $p=\eta^5$, this and a similar estimate for the large values of $\psi_x^L$ show that the replacements of
+Step~1 change the mean of $\operatorname{avg}_x\psi_x^L$ under $Q$ by at most $C(1+\frac\ell L)\eta$.
+
+\emph{Step 3 (the first two orders vanish).} Let $G(h)=\operatorname{avg}_xF(\Pi_xh)$, where $F$ is first replaced by its average over a
+Gaussian vector of variance $s_0=\eta^{C}$, and let $M_t(h)=\E\,G(h+\sqrt{1-t}\,Z)$, $Z\sim\gamma$. By It\^o's formula
+$\E_QG-\E_\gamma G=\int_0^1\E\langle\nabla M_t(Y_t),u_t\rangle dt$. At the start $\nabla M_0(0)=0$, since $F$ is even. Also $\nabla^2M_0(0)=0$: by
+invariance it is a multiple of the identity, and its trace is, up to a factor, $\E\,F(\Pi_xZ)(|\Pi_xZ|^2-d)=0$, because $F(\Pi_xZ)$ is a function
+of the direction of $\Pi_xZ$. So along the path both derivatives are produced only by the noise and by the drift. Let
+$\sigma=1-t+s_0$. By Step~2 and the Cauchy--Schwarz inequality
+\[
+|\nabla^2M_t\,u|\le\frac{CM}{\sigma}\,\frac dD\,|u|,\qquad\|\nabla^3M_t[u]\|_{HS}\le\frac{CM}{\sigma^{3/2}}\,\frac dD\,|u|,\qquad
+\|\nabla^3M_t\|_{HS}^2\le\frac{CM^2}{\sigma^3}\,\tau_3,
+\]
+with $\tau_3=\operatorname{avg}_x\operatorname{avg}_y\|\Pi_x\Pi_y^*\|^3\le C(d)\,n^{-3/2}$, since the covariance of $f_n$ decays like the distance to the power
+$-\frac12$. Two applications of It\^o's formula give $\E|\nabla M_t(Y_t)|^2\le\frac{CM^2}\sigma(\tau_3+\frac{d^2\eta}D)$, and therefore
+\[
+|\E_QG-\E_\gamma G|\le CM\sqrt\ell\,\bigl(d\,\eta+\sqrt{\eta D\tau_3}\bigr)\le C\ell^{3/2}\Bigl(1+\frac\ell L\Bigr)\eta\qquad(n\ge n_1(\eta)).
+\]
+The correlations of the field are essential here: for independent blocks of $d$ modes the term with $\tau_3$ does not tend to $0$, and only the bound $CM\sqrt{d\eta}$ is true.
+
+\emph{Step 4.} Sum over the $C\ell$ values of $L$ and multiply by $|X|\le Cn^2$. $\square$
+
+\smallskip\noindent\emph{Main steps of the proof of the lower bound.} Fix an axis, let $\varrho=C_1\varepsilon$, and let $W\subset H$ be the span of the
+harmonics $Y_{n,m}$ with $|m|\ge n\cos\varrho$; $\dim W\le\varrho^2n+2$. Add to $f_n$ an independent Gaussian vector $\xi$ in $W$ with the
+covariance $b\cdot I_W$, $b=A^2/\varrho$, where $A$ is a large absolute constant. Near a point of latitude $\psi$, $|\psi|<\varrho$, the field $\xi$ looks for
+large $n$ like one plane wave $|\zeta|\cos(y_1+\theta)$ in the direction of the parallel, whose complex amplitude $\zeta$ is Gaussian, changes slowly, and has
+$\E|\zeta|^2$ of the order $A^2(1-\psi^2/\varrho^2)^{1/2}$. So for most points of the band $|\psi|<\varrho$ the nodal domain that contains the point is long and has a large area. For
+$|\psi|>\varrho$ the field $\xi$ is negligible. For every $f\in H$ with a regular nodal set the number $N(f)+1$ of nodal domains is the integral over $x\in X$ of $1/|\Omega_x|$, where $\Omega_x$ is
+the nodal domain of $x$; here $1/|\Omega_x|\le C$, and at most $C\varepsilon n^2$ nodal domains have a diameter above $1/\varepsilon$. Hence, for a suitable $C_1$,
+$\E N(f_n+\xi)\le(a-2\varepsilon)n^2$ for $n\ge n_0(\varepsilon)$. By Markov's inequality $N(f_n+\xi)<(a-\varepsilon)n^2$ with probability at least $\varepsilon/a$.
+The density of the law of $f_n$ with respect to that of $f_n+\xi$ is $(1+b)^{\dim W/2}e^{-b\chi/2}$, where $\chi$ has a $\chi^2$-law with $\dim W$ degrees of
+freedom under the law of $f_n+\xi$. So the event has the probability at least $e^{-Cb\dim W}\ge e^{-C\varepsilon n}$ for $f_n$. $\square$
+
+\smallskip\noindent\emph{Credits and novelty.} The question, the constant $a$ and the decomposition by the diameter of the components are due to Nazarov and Sodin
+\cite{NS09}. Known tools: F\"ollmer's drift and the inequality for the local entropies \cite{Leh13,CCE09}; second-order concentration for smooth
+functions whose first chaoses vanish \cite{AW15}. That the chaoses of order $1$ and $2$ of the number of nodal components vanish is known
+\cite{GMPPS25}. New as far as we can tell: Theorems~A and~B, the second-order inequality of Step~3 for averages of discontinuous local functionals,
+and the strategy for the lower bound. (A deviation $-\varepsilon$ caused by a large zonal harmonic, as in \cite[\S6]{NS09}, would cost about
+$e^{-c\sqrt\varepsilon n}$, which is much smaller.)
+
+\smallskip\noindent\emph{What remains open.} Whether $p=1$ itself is admissible, that is, whether the logarithm in Theorem~A can be removed. A lower bound
+$e^{-C\varepsilon n}$ for the upper tail $\P\{N(f_n)>(a+\varepsilon)n^2\}$. The existence and the form of the limit of $-\frac1n\log\P$. The optimal exponent for the random plane wave
+(problem N225), where the averaging identity of Step~2 has no exact analogue.
+
+\smallskip\noindent\textbf{Earlier result, uniform in $n$.} \emph{For every integer $m\ge3$ there are constants $c_m>0$ and $C'_m<\infty$ such that for all $n\ge1$, all
+$\varepsilon\in(0,1)$ and every median $a_n$ of $N(f_n)/n^2$,}
 \[
 \P\Bigl\{\Bigl|\frac{N(f_n)}{n^2}-a_n\Bigr|>\varepsilon\Bigr\}\le C'_m\exp\Bigl(-c_m\frac{\varepsilon^{3+6/m}}{\log^5(e/\varepsilon)}\,n\Bigr).
 \]
-Consequently, for every $\gamma>0$, Theorem~1.1 of \cite{NS09} holds with $c(\varepsilon)=c_\gamma\varepsilon^{3+\gamma}$ for
-$0<\varepsilon<1$; that is, $p_*\le3$ (the power $15$ is reduced to $3+\gamma$). A first, shorter step with absolute constants gives
-$\P\{|N(f_n)/n^2-a_n|>\varepsilon\}\le16\exp(-c_0\varepsilon^9n/\log^2(e/\varepsilon))$. The constants $c_\gamma$ decay faster than
-$e^{-C/\gamma}$ for every $C$ as $\gamma\to0$, so no bound $c(\varepsilon)\ge\varepsilon^{3+o(1)}$ is claimed. As a consequence,
-$\operatorname{Var}N(f_n)\le C_\gamma n^{10/3+\gamma}$ for every $\gamma>0$ (problem N096).
+A shorter argument with absolute constants gives the bound $16\exp(-c_0\varepsilon^9n/\log^2(e/\varepsilon))$. Here the prefactor does not depend on $\varepsilon$ and all $n\ge1$ are allowed;
+such a bound with the rate $\varepsilon^p$ gives $\operatorname{Var}N(f_n)\lesssim n^{4-2/p}$, in this case $C_\gamma n^{10/3+\gamma}$ for every $\gamma>0$; the better bound $C\,n^{5/2}$ is
+proved by another method in problem N096. The proof keeps the scheme of \cite{NS09}, one-sided stability of $N$ under small perturbations outside a rare exceptional set together with
+Gaussian isoperimetry, and removes three losses. The exponent $3$ is, heuristically, the limit of that scheme. Theorem~B is proved in a different way: it compares two laws of
+the field and not two functions.
 
-\noindent\emph{Open:} the optimal exponent $p_*$. We know $p_*\le3$; whether $p=3$ itself is admissible is open, and the lower bound
-$p_*\ge\frac12$ is only heuristic.
-\end{quote}
-Mechanism: the proof keeps the scheme of \cite{NS09}, namely one-sided stability of $N$ under small perturbations outside a rare
-exceptional set, combined with Gaussian isoperimetry, and removes three losses. Stability is proved near each nodal line at scale
-$1/n$. The Hessian on near-critical cells is controlled by Gaussian concentration of a local $L^2$ amplitude. The number of nodal lines
-near a small set of cells is bounded by counting zeros of the analytic continuation of $f_n$ along small circles, together with a
-small-ball estimate that survives small perturbations. Heuristically, the exponent $3$ is the limit of this one-sided scheme.
+\smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
 
-Audit record: \texttt{targets/nodal-concentration/AUDIT.md}. Paper: Curated by Paata Ivanisvili, \emph{Exponential concentration of
+{\raggedright\smallskip\noindent Audit records: \texttt{targets/nodal-concentration-exponent/AUDIT.md} (Theorems~A and~B),
+\texttt{targets/nodal-concentration/AUDIT.md} (earlier result).\par}
+
+\noindent Paper on Theorems~A and~B: Curated by Paata Ivanisvili, \emph{The optimal exponent in the exponential concentration of the number of nodal domains of random
+spherical harmonics} (\texttt{paper/nodal-concentration-exponent/main.pdf}, 15~pp.; paper final, passed two independent paper audits); it contains the complete proofs, with
+$\log^{3/2}$ in place of $\log^{5/2}$ in both theorems (this improvement was checked line by line by a second reader).
+
+\noindent Paper on the earlier result: Curated by Paata Ivanisvili, \emph{Exponential concentration of
 the number of nodal domains of random spherical harmonics: from $\varepsilon^{15}$ to $\varepsilon^{3+\gamma}$}
-(\texttt{paper/nodal-concentration/main.pdf}, 19~pp.; paper final, passed two independent paper audits).
+(\texttt{paper/nodal-concentration/main.pdf}, version~1.4, 19~pp.; paper final, passed two independent paper audits; versions~1.1--1.4 add a note on the variance and on Theorem~A).
 
 \begin{thebibliography}{99}
 \bibitem{NS09} F.~Nazarov, M.~Sodin, \emph{On the number of nodal domains of random spherical harmonics}, Amer.\ J.\
@@ -133,10 +222,18 @@ Math.\ \textbf{131} (2009), no.~5, 1337--1357; arXiv:0706.2409.
 \bibitem{NS20} F.~Nazarov, M.~Sodin, \emph{Fluctuations in the number of nodal domains}, J.\ Math.\ Phys.\ \textbf{61}
 (2020), 123302; arXiv:2006.07730.
 \bibitem{Roz17} Y.~Rozenshein, \emph{The number of nodal components of arithmetic random waves}, Int.\ Math.\ Res.\
-Not.\ IMRN (2017), DOI 10.1093/imrn/rnw226; arXiv:1604.00638.
-\bibitem{Pri26} L.~Priya, \emph{Concentration for nodal component count of Gaussian Laplace eigenfunctions}, Ann.\ Inst.\
-Henri Poincar\'e Probab.\ Stat.\ (2026), DOI 10.1214/25-aihp1574; arXiv:2012.10302.
+Not.\ IMRN \textbf{2017}, no.~22, 6990--7027, DOI 10.1093/imrn/rnw226; arXiv:1604.00638.
+\bibitem{Pri26} L.~Priya, \emph{Concentration for the nodal component count of Gaussian Laplace eigenfunctions}, Ann.\ Inst.\
+Henri Poincar\'e Probab.\ Stat.\ \textbf{62} (2026), no.~3, 1926--1968, DOI 10.1214/25-aihp1574; arXiv:2012.10302 (numbering of the arXiv version).
 \bibitem{McA26} M.~McAuley, \emph{Limit theorems for non-local functionals of smooth Gaussian fields via
 quasi-association}, arXiv:2601.04002 (2026).
+\bibitem{Leh13} J.~Lehec, \emph{Representation formula for the entropy and functional inequalities}, Ann.\ Inst.\ Henri
+Poincar\'e Probab.\ Stat.\ \textbf{49} (2013), no.~3, 885--899; arXiv:1006.3028.
+\bibitem{CCE09} E.~A.~Carlen, D.~Cordero-Erausquin, \emph{Subadditivity of the entropy and its relation to Brascamp--Lieb type
+inequalities}, Geom.\ Funct.\ Anal.\ \textbf{19} (2009), no.~2, 373--405; arXiv:0710.0870.
+\bibitem{AW15} R.~Adamczak, P.~Wolff, \emph{Concentration inequalities for non-Lipschitz functions with bounded derivatives of
+higher order}, Probab.\ Theory Related Fields \textbf{162} (2015), no.~3--4, 531--586; arXiv:1304.1826.
+\bibitem{GMPPS25} L.~Gass, D.~Marinucci, G.~Peccati, F.~Pistolato, M.~Stecconi, \emph{Universal cancellations in uniform random
+waves}, preprint, arXiv:2512.17076 (2025).
 \end{thebibliography}
 \end{document}

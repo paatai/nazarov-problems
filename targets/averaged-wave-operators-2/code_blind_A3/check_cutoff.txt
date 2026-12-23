@@ -1,0 +1,27 @@
+cut-off operators
+   Bernoulli, scale r_2, a = 0.02 r_2, b = 0.3 r_1: N = 67, coefficient = 0.260, ||A1|| = 0.553, ||A* conj g|| = 0.982, ||A|| = 0.98
+   Bernoulli, scale r_2, a = 0.1 r_2, b = 0.3 r_1: N = 67, coefficient = 0.260, ||A1|| = 0.541, ||A* conj g|| = 0.969, ||A|| = 0.97
+   Bernoulli, scale r_3, a = 0.02 r_3, b = 0.3 r_2: N = 4000, coefficient = 0.657, ||A1|| = 0.046, ||A* conj g|| = 0.987, ||A|| = 0.99
+   Bernoulli, scale r_3, a = 0.1 r_3, b = 0.3 r_2: N = 4000, coefficient = 0.657, ||A1|| = 0.046, ||A* conj g|| = 0.987, ||A|| = 0.99
+   Cantor level 6, scale 3^-2, a = 0.1 s, b = 3 s: N = 18, coefficient = 0.356, ||A1|| = 0.415, ||A* conj g|| = 0.330, ||A|| = 0.74
+   Cantor level 6, scale 3^-3, a = 0.1 s, b = 3 s: N = 54, coefficient = 0.390, ||A1|| = 0.358, ||A* conj g|| = 0.394, ||A|| = 0.83
+   Cantor level 6, scale 3^-4, a = 0.1 s, b = 3 s: N = 162, coefficient = 0.380, ||A1|| = 0.302, ||A* conj g|| = 0.466, ||A|| = 0.92
+cut-off operators with a >= scale
+   C = 4.0, Bernoulli 4 levels, scale r_2, a = 1.0 r_2: N = 67, coefficient = 0.524, ||A1|| = 0.632, ||A* conj g|| = 0.035, ||A|| = 0.89
+   C = 4.0, Bernoulli 4 levels, scale r_2, a = 3.0 r_2: N = 67, coefficient = 0.432, ||A1|| = 0.508, ||A* conj g|| = 0.030, ||A|| = 0.75
+   C = 4.0, Bernoulli 4 levels, scale r_3, a = 1.0 r_3: N = 4000, coefficient = 0.359, ||A1|| = 0.075, ||A* conj g|| = 0.028, ||A|| = 0.98
+   C = 4.0, Bernoulli 4 levels, scale r_3, a = 3.0 r_3: N = 4000, coefficient = 0.355, ||A1|| = 0.071, ||A* conj g|| = 0.027, ||A|| = 0.97
+   C = 4.0, Bernoulli 4 levels, scale r_4, a = 1.0 r_4: N = 400000, coefficient = 0.009, ||A1|| = 0.001, ||A* conj g|| = 0.014, ||A|| = 0.02
+   C = 4.0, Bernoulli 4 levels, scale r_4, a = 3.0 r_4: N = 400000, coefficient = 0.340, ||A1|| = 0.003, ||A* conj g|| = 0.024, ||A|| = 0.98
+   C = 4.0, Cantor level 6, scale 3^-2, a = s, b = 9 s: N = 18, coefficient = 0.114, ||A1|| = 0.357, ||A* conj g|| = 0.083, ||A|| = 0.36
+   C = 4.0, Cantor level 6, scale 3^-3, a = s, b = 9 s: N = 54, coefficient = 0.134, ||A1|| = 0.297, ||A* conj g|| = 0.121, ||A|| = 0.60
+   C = 4.0, Cantor level 6, scale 3^-4, a = s, b = 9 s: N = 162, coefficient = 0.170, ||A1|| = 0.266, ||A* conj g|| = 0.155, ||A|| = 0.72
+   C = 12.0, Bernoulli 4 levels, scale r_2, a = 1.0 r_2: N = 67, coefficient = 0.499, ||A1|| = 0.687, ||A* conj g|| = 0.022, ||A|| = 0.71
+   C = 12.0, Bernoulli 4 levels, scale r_2, a = 3.0 r_2: N = 67, coefficient = 0.308, ||A1|| = 0.427, ||A* conj g|| = 0.014, ||A|| = 0.44
+   C = 12.0, Bernoulli 4 levels, scale r_3, a = 1.0 r_3: N = 4000, coefficient = 0.417, ||A1|| = 0.196, ||A* conj g|| = 0.016, ||A|| = 0.99
+   C = 12.0, Bernoulli 4 levels, scale r_3, a = 3.0 r_3: N = 4000, coefficient = 0.407, ||A1|| = 0.181, ||A* conj g|| = 0.016, ||A|| = 0.97
+   C = 12.0, Bernoulli 4 levels, scale r_4, a = 1.0 r_4: N = 400000, coefficient = 0.017, ||A1|| = 0.004, ||A* conj g|| = 0.000, ||A|| = 0.05
+   C = 12.0, Bernoulli 4 levels, scale r_4, a = 3.0 r_4: N = 400000, coefficient = 0.358, ||A1|| = 0.007, ||A* conj g|| = 0.010, ||A|| = 1.00
+   C = 12.0, Cantor level 6, scale 3^-2, a = s, b = 9 s: N = 18, coefficient = 0.026, ||A1|| = 0.124, ||A* conj g|| = 0.011, ||A|| = 0.12
+   C = 12.0, Cantor level 6, scale 3^-3, a = s, b = 9 s: N = 54, coefficient = 0.042, ||A1|| = 0.210, ||A* conj g|| = 0.018, ||A|| = 0.23
+   C = 12.0, Cantor level 6, scale 3^-4, a = s, b = 9 s: N = 162, coefficient = 0.083, ||A1|| = 0.282, ||A* conj g|| = 0.061, ||A|| = 0.38

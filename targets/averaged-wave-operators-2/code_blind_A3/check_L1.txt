@@ -1,0 +1,21 @@
+a. middle-thirds Cantor measure, level 9 (512 points)
+   scale 3^-1: max ||D_N(S^M)1||_L1 = 1.0471 at (M*scale, N*scale) = (3.0, 3.0)
+   scale 3^-2: max ||D_N(S^M)1||_L1 = 1.0471 at (M*scale, N*scale) = (1.0, 1.0)
+   scale 3^-3: max ||D_N(S^M)1||_L1 = 1.0698 at (M*scale, N*scale) = (3.0, 2.0)
+   scale 3^-4: max ||D_N(S^M)1||_L1 = 1.0897 at (M*scale, N*scale) = (3.0, 2.0)
+   scale 3^-5: max ||D_N(S^M)1||_L1 = 1.1106 at (M*scale, N*scale) = (3.0, 2.0)
+   scale 3^-6: max ||D_N(S^M)1||_L1 = 1.1223 at (M*scale, N*scale) = (3.0, 2.0)
+b. Bernoulli measure x = sum eps_k r_k, r = 1, 0.03, 5e-4
+   scale r_2: max ||D_N(S^M)1||_L1 = 0.7221 at (M*scale, N*scale) = (0.5, 2.0)
+   scale r_3: max ||D_N(S^M)1||_L1 = 0.9314 at (M*scale, N*scale) = (0.5, 2.0)
+c. comparison: a measure satisfying (c) at the tested scale (tight clusters, no pairs at distance ~scale)
+   scale 0.01: max ||D_N(S^M)1||_L1 = 0.0011 at (M*scale, N*scale) = (3.0, 4.0)
+d. adjoint condition: g = conj sign of D_N(S^M)1, ||S*^M (conj g)||_L2 and ||S^M 1||_L2 along the scales
+   Cantor, scale 3^-1: |<D_N(g S^M)1,1>| = 1.0426, ||S^M 1|| = 0.2849, ||S*^M conj(g)|| = 0.9142
+   Cantor, scale 3^-2: |<D_N(g S^M)1,1>| = 1.0402, ||S^M 1|| = 0.2264, ||S*^M conj(g)|| = 0.9379
+   Cantor, scale 3^-3: |<D_N(g S^M)1,1>| = 1.0698, ||S^M 1|| = 0.1694, ||S*^M conj(g)|| = 0.9509
+   Cantor, scale 3^-4: |<D_N(g S^M)1,1>| = 1.0897, ||S^M 1|| = 0.1264, ||S*^M conj(g)|| = 0.9650
+   Cantor, scale 3^-5: |<D_N(g S^M)1,1>| = 1.1106, ||S^M 1|| = 0.0942, ||S*^M conj(g)|| = 0.9743
+   Cantor, scale 3^-6: |<D_N(g S^M)1,1>| = 1.1223, ||S^M 1|| = 0.0702, ||S*^M conj(g)|| = 0.9817
+   Bernoulli, scale r_2: |<D_N(g S^M)1,1>| = 0.7221, ||S^M 1|| = 0.0661, ||S*^M conj(g)|| = 0.9961
+   Bernoulli, scale r_3: |<D_N(g S^M)1,1>| = 0.9314, ||S^M 1|| = 0.0240, ||S*^M conj(g)|| = 0.9998

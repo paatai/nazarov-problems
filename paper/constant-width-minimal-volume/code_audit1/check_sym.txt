@@ -1,0 +1,6 @@
+Prop. 6.2: 40000 cases, violations 0, max |P+Q| = 2.000000, min log-gain of the gaps -3.86e-10
+ball n=   5  (|B|/(e^n n! Phi))^(1/n) = 0.4876 ; |x|=1.000000; largest gap*sqrt(n)=0.856 (bound 4)
+ball n=  20  (|B|/(e^n n! Phi))^(1/n) = 0.7420 ; |x|=1.000000; largest gap*sqrt(n)=0.523 (bound 4)
+ball n= 100  (|B|/(e^n n! Phi))^(1/n) = 0.9175 ; |x|=1.000000; largest gap*sqrt(n)=0.392 (bound 4)
+ball n= 400  (|B|/(e^n n! Phi))^(1/n) = 0.9733 ; |x|=1.000000; largest gap*sqrt(n)=0.333 (bound 4)
+ball n=1200  (|B|/(e^n n! Phi))^(1/n) = 0.9896 ; |x|=1.000000; largest gap*sqrt(n)=0.301 (bound 4)

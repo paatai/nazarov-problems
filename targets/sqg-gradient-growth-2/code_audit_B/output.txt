@@ -1,0 +1,36 @@
+Curated by Paata Ivanisvili
+Output of the tests for audit_hostile_B.md (21 December 2026). Evidence only.
+
+1. winding_flow.py: prescribed divergence-free flows in the symmetry class (no SQG), 96 x 48 particles, 60 steps per unit time.
+   J = floor(-min Delta_T alpha/pi), minimum over the particles that start in N1 u N2. The proof gives at least J-2 alternations
+   (2 for each of the J/2-1 gaps) on at least one of the two halves.
+steady   psi = cos x2 (1+0.3 cos 2x1)  T=30: -int Delta alpha=  245.060  2pi int psi(O)=  245.044   J=11  bound J/2-1=4.5  alternations on upper/lower half=[19, 19]
+steady   psi = cos x2 (1+0.3 cos 2x1)  T=60: -int Delta alpha=  490.088  2pi int psi(O)=  490.088   J=23  bound J/2-1=10.5  alternations on upper/lower half=[37, 37]
+unsteady psi = cos x2 (1+0.4 sin t cos 2x1) + 0.15 cos(1.7t) cos 3x2 cos 4x1  T=30: -int Delta alpha=  191.569  2pi int psi(O)=  190.993   J=6  bound J/2-1=2.0  alternations on upper/lower half=[168, 168]
+unsteady psi = cos x2 (1+0.4 sin t cos 2x1) + 0.15 cos(1.7t) cos 3x2 cos 4x1  T=60: -int Delta alpha=  383.999  2pi int psi(O)=  382.449   J=9  bound J/2-1=3.5  alternations on upper/lower half=[316, 316]
+
+2. sqg_sym.py 192 384 0.5 1e-3 40: critical SQG in the symmetry class, slits of half-width 0.5, kappa = 1e-3.
+   The low-frequency quantities A, psi(O), E, perp^2 are reliable. sup|grad| and the number of alternations are NOT resolved
+   after t = 4 (column tail = share of the L2 norm in the last quarter of the spectrum), and for these times the lower bound
+   of the proof for the number of alternations is trivial. So this run tests (3.3), (3.4) and the monotonicity of E only.
+t=  0.0 sup|grad|=   8.009 ratio= 1.000 A=0.7613 psi(O)=0.4788 E=2.17186 perp^2=3.291 <= 8.832  alternations(upper half)=0 tail=4.6e-04
+t=  2.0 sup|grad|=  17.319 ratio= 2.163 A=0.7676 psi(O)=0.5516 E=2.12950 perp^2=2.998 <= 8.832  alternations(upper half)=2 tail=4.4e-03
+t=  4.0 sup|grad|=  22.386 ratio= 2.795 A=0.7772 psi(O)=0.6568 E=2.06718 perp^2=2.585 <= 8.832  alternations(upper half)=2 tail=1.7e-02
+t=  6.0 sup|grad|=  23.252 ratio= 2.903 A=0.7813 psi(O)=0.7138 E=1.98324 perp^2=2.317 <= 8.832  alternations(upper half)=1 tail=2.1e-02
+t=  8.0 sup|grad|=  24.957 ratio= 3.116 A=0.7818 psi(O)=0.7401 E=1.88192 perp^2=2.144 <= 8.832  alternations(upper half)=3 tail=3.4e-02
+t= 10.0 sup|grad|=  24.984 ratio= 3.120 A=0.7806 psi(O)=0.7647 E=1.77361 perp^2=2.015 <= 8.832  alternations(upper half)=1 tail=3.8e-02
+t= 12.0 sup|grad|=  34.525 ratio= 4.311 A=0.7789 psi(O)=0.7736 E=1.66520 perp^2=1.903 <= 8.832  alternations(upper half)=1 tail=3.9e-02
+t= 14.0 sup|grad|=  28.493 ratio= 3.558 A=0.7773 psi(O)=0.7659 E=1.55668 perp^2=1.790 <= 8.832  alternations(upper half)=1 tail=4.3e-02
+t= 16.0 sup|grad|=  25.294 ratio= 3.158 A=0.7755 psi(O)=0.7568 E=1.44813 perp^2=1.681 <= 8.832  alternations(upper half)=1 tail=5.1e-02
+t= 18.0 sup|grad|=  31.578 ratio= 3.943 A=0.7740 psi(O)=0.7815 E=1.33233 perp^2=1.558 <= 8.832  alternations(upper half)=1 tail=5.7e-02
+t= 20.0 sup|grad|=  33.614 ratio= 4.197 A=0.7725 psi(O)=0.7854 E=1.21043 perp^2=1.429 <= 8.832  alternations(upper half)=1 tail=7.1e-02
+t= 22.0 sup|grad|=  32.008 ratio= 3.997 A=0.7715 psi(O)=0.7704 E=1.09213 perp^2=1.289 <= 8.832  alternations(upper half)=1 tail=7.2e-02
+t= 24.0 sup|grad|=  30.440 ratio= 3.801 A=0.7703 psi(O)=0.7488 E=0.98628 perp^2=1.166 <= 8.832  alternations(upper half)=1 tail=7.0e-02
+t= 26.0 sup|grad|=  24.311 ratio= 3.036 A=0.7695 psi(O)=0.7406 E=0.89112 perp^2=1.046 <= 8.832  alternations(upper half)=1 tail=6.3e-02
+t= 28.0 sup|grad|=  24.105 ratio= 3.010 A=0.7689 psi(O)=0.7500 E=0.80846 perp^2=0.930 <= 8.832  alternations(upper half)=1 tail=5.7e-02
+t= 30.0 sup|grad|=  27.036 ratio= 3.376 A=0.7679 psi(O)=0.7547 E=0.73284 perp^2=0.833 <= 8.832  alternations(upper half)=1 tail=5.6e-02
+t= 32.0 sup|grad|=  23.035 ratio= 2.876 A=0.7667 psi(O)=0.7523 E=0.66411 perp^2=0.751 <= 8.832  alternations(upper half)=1 tail=5.1e-02
+t= 34.0 sup|grad|=  20.129 ratio= 2.513 A=0.7654 psi(O)=0.7470 E=0.60337 perp^2=0.682 <= 8.832  alternations(upper half)=1 tail=4.8e-02
+t= 36.0 sup|grad|=  23.410 ratio= 2.923 A=0.7639 psi(O)=0.7437 E=0.54937 perp^2=0.624 <= 8.832  alternations(upper half)=1 tail=4.5e-02
+t= 38.0 sup|grad|=  21.546 ratio= 2.690 A=0.7623 psi(O)=0.7450 E=0.50053 perp^2=0.573 <= 8.832  alternations(upper half)=1 tail=4.4e-02
+t= 40.0 sup|grad|=  18.593 ratio= 2.322 A=0.7607 psi(O)=0.7491 E=0.45722 perp^2=0.530 <= 8.832  alternations(upper half)=1 tail=4.1e-02

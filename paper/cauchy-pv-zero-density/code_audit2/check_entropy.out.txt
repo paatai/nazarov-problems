@@ -1,0 +1,12 @@
+(A) discrete lemma
+  n= 12 disc         identity: -1.468043578590229 = -1.468043578590229   sum U(c)=  -3.9530  >=  sum l - min l=  -4.1857   True
+  n= 40 disc         identity: -10.197320210562598 = -10.197320210562598   sum U(c)= -13.8862  >=  sum l - min l= -14.4726   True
+  n=120 disc         identity: -27.541896310715007 = -27.541896310715011   sum U(c)= -32.3294  >=  sum l - min l= -33.4674   True
+  n=120 two clusters identity: -55.947761741452226 = -55.947761741452226   sum U(c)= -60.7353  >=  sum l - min l= -61.9777   True
+  n=200 grid         identity: -168.307746245613231 = -168.307746245613231   sum U(c)=-173.6061  >=  sum l - min l=-178.7132   True
+  n= 60 line         identity: -85.051311897424071 = -85.051311897424085   sum U(c)= -89.1457  >=  sum l - min l= -90.2737   True
+(B) sums of uniform measures on disjoint discs
+  one disc         minima 1 saddles 0  int log|C nu| d nu = -0.500000   identity: -0.500000   lower bound (3.9): -0.500000
+  two equal discs  minima 2 saddles 1  int log|C nu| d nu = 0.121261   identity: 0.121261   lower bound (3.9): -0.246222
+  three discs      minima 2 saddles 1  int log|C nu| d nu = 0.756117   identity: 0.756115   lower bound (3.9): 0.738202
+  four discs       minima 3 saddles 2  int log|C nu| d nu = 1.285933   identity: 1.285930   lower bound (3.9): 1.221609

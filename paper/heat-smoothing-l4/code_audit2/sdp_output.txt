@@ -1,0 +1,21 @@
+Curated by Paata Ivanisvili
+
+Numerical only. python3 sdp_own.py 1,3 1,5 2,4 4,6
+window (1,3): classes 18, blocks 13, largest 4; status Solved; largest lambda = 0.920912 (dual 0.920912)  [0 s]
+   one variable: best constant found 0.922259
+window (1,5): classes 108, blocks 31, largest 8; status Solved; largest lambda = 0.892632 (dual 0.892632)  [0 s]
+   one variable: best constant found 0.894024
+window (2,4): classes 30, blocks 21, largest 4; status Solved; largest lambda = 1.764067 (dual 1.764067)  [0 s]
+   one variable: best constant found 1.766247
+window (4,6): classes 62, blocks 43, largest 4; status Solved; largest lambda = 3.368870 (dual 3.368870)  [0 s]
+   one variable: best constant found 3.420393
+
+python3 sdp_own.py 2,6 2,8 2,10 3,11 (AlmostSolved = reduced accuracy of the solver)
+window (2,6): classes 176, blocks 43, largest 9; status AlmostSolved; largest lambda = 1.687767 (dual 1.687767)  [0 s]
+   one variable: best constant found 1.689200
+window (2,8): classes 664, blocks 73, largest 15; status AlmostSolved; largest lambda = 1.638541 (dual 1.638541)  [5 s]
+   one variable: best constant found 1.639525
+window (2,10): classes 1948, blocks 111, largest 23; status AlmostSolved; largest lambda = 1.612522 (dual 1.612522)  [97 s]
+   one variable: best constant found 1.612587
+window (3,11): classes 2727, blocks 133, largest 24; status AlmostSolved; largest lambda = 2.309419 (dual 2.309419)  [379 s]
+   one variable: best constant found 2.309408

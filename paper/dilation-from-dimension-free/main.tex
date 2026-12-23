@@ -1,0 +1,433 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={From the dimension-free dilation inequality to the sharp one: an obstruction and a sufficient property},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\dd}{\,d}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\tK}{\widetilde K}
+\newcommand{\pM}{\textup{(M)}}
+\newcommand{\pP}{\textup{(P)}}
+\newcommand{\pS}{\textup{(S)}}
+\newcommand{\pE}{\textup{(E)}}
+
+\begin{document}
+
+\title[From the dimension-free dilation inequality to the sharp one]{From the dimension-free dilation inequality\\ to the sharp one:\\ an obstruction and a sufficient property}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 52A40; Secondary 26D15, 52A20, 60E15}
+\keywords{Dilation inequality, convex body, log-concave measure, localization, Brunn--Minkowski inequality, beta distribution}
+
+\begin{abstract}
+Let $A$ be a Borel subset of a convex body $K\subset\R^n$, and let $A_\delta$ be the set of all $x\in A$ such that $A$ has density at least $1-\delta$ on every segment in $K$ that contains $x$. Nazarov, Sodin and Volberg proved the dimension-free inequality $|A|\ge|A_\delta|^\delta|K|^{1-\delta}$, and Bobkov and Nazarov proved the sharp inequality $|A|^{1/n}\ge\delta|A_\delta|^{1/n}+(1-\delta)|K|^{1/n}$. They wrote that it is not clear whether the second one can be derived from the first one, and that the difference between them seems to be very similar to that between the Brunn--Minkowski inequality and its log-concave variant. We give two partial results. First, monotonicity and compatibility with affine maps, restrictions and liftings to higher dimensions are not enough for such a derivation. There is a larger operation $A\mapsto A^\sharp$ with these properties that satisfies the dimension-free inequality for all log-concave measures in all dimensions, but for which no better volume bound holds in any dimension. Second, the dimension-free inequality together with an extension property (E) gives the sharp inequality. This property concerns subsets of an interval: if everything on one side of a point $x\in A_\delta$ belongs to $A$, and if the interval is prolonged on this side and the new part is added to $A$, then $x$ and all points on this side have the density property for the new set. So adding (E) is sufficient. For $n=1$, where the sharp inequality is elementary, this leads to a derivation by a change of scale. For $n\ge2$ the last step is the known sharp inequality itself, so we do not obtain a new derivation. By the first result (E) cannot be dropped without a substitute. For $n\ge2$ it remains open whether (E) can be removed by using the definition of $A_\delta$ in another way, and whether there is a direct derivation.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Two dilation inequalities}\label{ss:two}
+Let $K\subset\R^n$ be a nonempty open convex set, $A\subset K$ a Borel set and $0<\delta<1$. We write $|\cdot|$ for Lebesgue measure, both in $\R^n$ and on lines. The \emph{core} of $A$ is the set
+\[
+A_\delta=\bigl\{x\in A:\ |A\cap\Delta|\ge(1-\delta)\,|\Delta|\ \text{for every segment }\Delta\subset K\text{ that contains }x\bigr\}.
+\]
+If $K$ is bounded, then
+\begin{equation}\label{eq:df}
+|A|\ \ge\ |A_\delta|^{\delta}\,|K|^{1-\delta},
+\end{equation}
+and for every $K$ and every log-concave probability measure $\nu$ on $K$
+\begin{equation}\label{eq:lc}
+\nu(A)\ \ge\ \nu(A_\delta)^{\delta}.
+\end{equation}
+Here and below, a measure \emph{on} $K$ is a measure $\nu$ on $\R^n$ with $\nu(\R^n\setminus K)=0$. These inequalities do not depend on the dimension. They are due to Nazarov, Sodin and Volberg \cite{NSV}. Bobkov and Nazarov \cite[Theorem~1.1]{BN} and, independently, Fradelizi \cite[Theorem~1]{Fra} proved the sharp inequality in a fixed dimension: if $K$ is bounded and $|A_\delta|>0$, then
+\begin{equation}\label{eq:sharp}
+|A|^{1/n}\ \ge\ \delta\,|A_\delta|^{1/n}+(1-\delta)\,|K|^{1/n}.
+\end{equation}
+By the inequality between the arithmetic and the geometric mean, \eqref{eq:sharp} implies \eqref{eq:df}. About the converse Bobkov and Nazarov write: ``Although it is not clear whether one can go in the opposit direction, the difference between (1.1) and (1.3) seems to be very similar to that between the Brunn--Minkowski inequality and its log-concave variant'' \cite[p.~55]{BN}; ``opposit'' is the original spelling. The numbers (1.1) and (1.3) have the same meaning there as here.
+
+For the Brunn--Minkowski inequality the converse is a change of scale. If $|\lambda X+(1-\lambda)Y|\ge|X|^\lambda|Y|^{1-\lambda}$ is known for all $X,Y\subset\R^n$ and $0<\lambda<1$, one applies it to $|X|^{-1/n}X$ and $|Y|^{-1/n}Y$ with $\lambda=|X|^{1/n}/(|X|^{1/n}+|Y|^{1/n})$ and obtains $|X+Y|^{1/n}\ge|X|^{1/n}+|Y|^{1/n}$. Is there a similar way from \eqref{eq:df} or \eqref{eq:lc} to \eqref{eq:sharp}?
+
+Since \eqref{eq:sharp} is a theorem, this is a question about a method. We do not answer it. We give two partial results: an obstruction, which shows that the obvious formal properties of the operation $A\mapsto A_\delta$ are not enough, and one more property that is sufficient.
+
+\subsection{All instances of the dimension-free inequality for one set}\label{ss:one}
+Fix $K$ and $A$. The inequality \eqref{eq:lc} says that the pair $D=A_\delta\subset A$ satisfies $\nu(A)\ge\nu(D)^\delta$ for all log-concave probability measures $\nu$ on $K$. Our first result describes what these inequalities give if they are all taken together.
+
+\begin{theorem}\label{thm:pairs}
+Let $0<\delta<1$ and $n\ge1$.
+\begin{enumerate}
+\item[(a)] For all $u\in(0,1)$ and $\eps>0$ there are open sets $D\subset A\subset(0,1)^n$ such that $|D|=u$, $|A|\le u^\delta+\eps$, and
+\begin{equation}\label{eq:pair}
+\nu(A)\ \ge\ \nu(D)^\delta\qquad\text{for every log-concave probability measure $\nu$ on }(0,1)^n.
+\end{equation}
+\item[(b)] For every nonempty bounded open convex set $K\subset\R^n$ and every $\eta>0$ there are open sets $D\subset A\subset K$ such that $|D|>0$, $|A|\le\eta|K|$, and $\nu(A)\ge\nu(D)^\delta$ for every log-concave probability measure $\nu$ on $K$.
+\end{enumerate}
+\end{theorem}
+
+For the normalized volume, \eqref{eq:pair} is $|A|\ge|D|^\delta$. So in every dimension \eqref{eq:df} is the best lower bound for $|A|$ in terms of $|A_\delta|$ and $|K|$ that follows from the inequalities \eqref{eq:lc} for the pair $A_\delta\subset A$, no matter how these inequalities are combined. The inequality \eqref{eq:sharp} with $D$ in place of $A_\delta$ would give $|A|\ge(\delta u^{1/n}+1-\delta)^n$ in (a) and $|A|\ge(1-\delta)^n|K|$ in (b).
+
+Let $\tK\subset\R^N$ be open and convex, and let $P:\R^N\to\R^n$ be an affine map with $P(\tK)=K$. Then the core of the lifted set $\tK\cap P^{-1}(A)$ in $\tK$ is $\tK\cap P^{-1}(A_\delta)$, because in the definition of the core it is enough to consider segments with the end point $x$, and these can be lifted. So \eqref{eq:lc} for the lifted set and a measure $\widetilde\nu$ on $\tK$ is \eqref{eq:lc} for $A$ and the image measure $P_\#\widetilde\nu$, and liftings give nothing new. If $P(\tK)$ is a proper subset of $K$, for instance for the restriction of $A$ to a smaller convex set, then the core of the new set can be larger than the preimage of $A_\delta$. This use of \eqref{eq:lc} is not covered by Theorem~\ref{thm:pairs}, but it is covered by Theorem~\ref{thm:sharpop} below.
+
+\subsection{Core operations}\label{ss:op}
+One can also apply \eqref{eq:df} and \eqref{eq:lc} to other sets that are constructed from $A$. Then one has to know which points belong to the cores of these sets. Therefore we now consider the operation $A\mapsto A_\delta$ as a whole.
+
+\begin{definition}\label{def:op}
+A \emph{core operation} $\flat$ assigns to every $n\ge1$, every nonempty open convex set $K\subset\R^n$ and every Borel set $A\subset K$ a universally measurable set $A^\flat\subset A$, called the $\flat$-core of $A$ in $K$, such that the following holds.
+\begin{enumerate}
+\item[\pM] If $A\subset A'\subset K$, then $A^\flat\subset(A')^\flat$.
+\item[\pP] Let $P:\R^N\to\R^n$ be an affine map, and let $\tK\subset\R^N$ be open and convex with $P(\tK)\subset K$. If $x\in\tK$ and $P(x)\in A^\flat$, then $x$ belongs to the $\flat$-core of $\tK\cap P^{-1}(A)$ in $\tK$.
+\end{enumerate}
+\end{definition}
+
+Property \pP\ contains the invariance under affine bijections, the compatibility with restrictions to open convex subsets of $K$ (take $P(x)=x$) and with sections by lines (take $N=1$), and all liftings to higher dimensions. We consider two more properties of a core operation. In both, $K=(y,z)$ is a bounded open interval, $A\subset K$, $x\in A^\flat$ and $[x,z)\subset A$.
+\begin{enumerate}
+\item[\pS] Under these assumptions, $[x,z)\subset A^\flat$.
+\item[\pE] Under these assumptions, for every $z'>z$ the interval $[x,z')$ is contained in the $\flat$-core of $A\cup[z,z')$ in $(y,z')$.
+\end{enumerate}
+By \pP\ for the map $r\mapsto-r$, the mirror images of these properties hold as well. By restriction to $(y,z)$ we see that \pE\ implies \pS. We call \pE\ the \emph{extension property}. The operation $A\mapsto A_\delta$ is a core operation with the property \pE\ (Lemma~\ref{lem:coreE}).
+
+We say that $\flat$ satisfies \eqref{eq:df}, \eqref{eq:lc} or \eqref{eq:sharp} if the inequality holds with $A^\flat$ in place of $A_\delta$ for all $K$, $A$ and $\nu$ as there; in \eqref{eq:sharp} this includes the assumption $|A^\flat|>0$.
+
+\begin{theorem}[an obstruction]\label{thm:sharpop}
+Let $0<\delta<1$. There is a core operation $\sharp$ with the property \pS\ such that
+\begin{enumerate}
+\item[(i)] $A_\delta\subset A^\sharp$ for all $K$ and $A$, and $\sharp$ satisfies \eqref{eq:lc} in all dimensions;
+\item[(ii)] for all $n\ge1$, $u\in(0,1)$ and $\eps>0$ there is an open set $A\subset(0,1)^n$ with $|A^\sharp|\ge u$ and $|A|\le u^\delta+\eps$, and for every nonempty bounded open convex set $K\subset\R^n$ and every $\eta>0$ there is an open set $A\subset K$ with $|A^\sharp|>0$ and $|A|\le\eta|K|$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[a sufficient property]\label{thm:E}
+Let $0<\delta<1$, and let $\flat$ be a core operation that has the property \pE\ and satisfies \eqref{eq:df} for $n=1$. Then $A^\flat\subset A_\delta$ for all $K$ and $A$ in all dimensions. Consequently $\flat$ satisfies \eqref{eq:lc} and \eqref{eq:sharp} in all dimensions.
+\end{theorem}
+
+The operation $A\mapsto A_\delta$ itself has the property \pE\ and satisfies \eqref{eq:df}. So by Theorem~\ref{thm:E} it is the largest core operation with these two properties.
+
+\subsection{What is proved and what remains open}\label{ss:open}
+\emph{The obstruction.} By Theorem~\ref{thm:sharpop} the properties \pM, \pP, \pS\ and the inequality \eqref{eq:lc} for all log-concave measures in all dimensions do not imply \eqref{eq:sharp} in any dimension, and no other volume bound that is better than \eqref{eq:df}. An argument that uses only these facts about $A\mapsto A_\delta$ would also apply to $\sharp$. Such an argument may apply \eqref{eq:df} and \eqref{eq:lc} to any sets, in any dimensions and for any log-concave measures, and it may combine the inequalities in any way; but it may use only \pM, \pP\ and \pS\ to show that a point belongs to a core. This excludes a class of arguments. It is not a negative answer to the question, because an argument may also use the definition of the core.
+
+\emph{The sufficient property.} The dimension-free inequality \eqref{eq:df}, together with the extension property \pE, gives the sharp inequality \eqref{eq:sharp}. So adding \pE\ to the list is sufficient. The proof is a change of scale. Let $x$ belong to the core of $A$ in an interval, and let $y$ be a point to the left of $x$. We add all points to the right of $x$ to $A$, prolong the interval to the right up to a large length $R$, and apply \eqref{eq:df}. As $R\to\infty$, only the linear term of \eqref{eq:df} remains, and it says that the complement of $A$ has density at most $\delta$ on $[y,x]$.
+
+For $n=1$ there is also a derivation of \eqref{eq:sharp} from a single application of \eqref{eq:df}, after a similar change of scale (Section~\ref{ss:dimone}). It should be said, however, that for $n=1$ the inequality \eqref{eq:sharp} follows directly from the definition of $A_\delta$. For $n\ge2$ Theorem~\ref{thm:E} is not a new derivation of \eqref{eq:sharp}. If $\flat$ is the operation $A\mapsto A_\delta$, then its first statement is trivial, and its second statement is the theorem of Bobkov and Nazarov, which we quote. All proofs of \eqref{eq:sharp} for $n\ge2$ that we know use localization or a decomposition into needles; compare \cite{BM} and \cite{DT}. Remark~\ref{rem:higher} explains why the argument for $n=1$ does not carry over.
+
+\emph{What remains open.} By Theorem~\ref{thm:sharpop} the property \pE\ cannot be dropped without a substitute. (It is not the only property of $A\mapsto A_\delta$ that $\sharp$ does not have; see Remark~\ref{rem:glue}.) For $n\ge2$ it remains open whether \pE\ can be removed by using the definition of the core in another way. More generally, it is open for $n\ge2$ whether there is a direct derivation of \eqref{eq:sharp}, with or without \pE, that is, a derivation that applies \eqref{eq:df} or \eqref{eq:lc} to other bodies and sets and does not repeat a known proof of \eqref{eq:sharp}. Finally, the cores for different values of $\delta$ are related, for instance by $A_{\delta_1}\cap A'_{\delta_2}\subset(A\cap A')_{\delta_1+\delta_2}$. Our results say nothing about arguments that use such relations.
+
+\subsection{Comments}\label{ss:comments}
+(1) \emph{Other measures.} A probability measure $\mu$ is $\kappa$-concave, $\kappa>0$, if $\mu(\lambda X+(1-\lambda)Y)\ge(\lambda\mu(X)^\kappa+(1-\lambda)\mu(Y)^\kappa)^{1/\kappa}$ for all compact sets $X,Y$ with $\mu(X)\mu(Y)>0$ and all $\lambda\in(0,1)$. For these measures the sharp inequality is $\mu(A)\ge(\delta\mu(A_\delta)^\kappa+1-\delta)^{1/\kappa}$ if $\mu(A_\delta)>0$ \cite[Theorem~1.1]{BN}. The uniform measure on $(0,1)$ is $\kappa$-concave for all $\kappa\in(0,1]$, and $u^\delta<(\delta u^\kappa+1-\delta)^{1/\kappa}$ for $0<u<1$. So this inequality fails for $\sharp$ for every $\kappa\in(0,1]$, by Theorem~\ref{thm:sharpop}(ii) with $n=1$.
+
+(2) \emph{Earlier work.} The question whether \eqref{eq:sharp} can be derived from \eqref{eq:lc} is studied in \cite{DL}. There it is shown that averages of the inequalities \eqref{eq:lc} for liftings of $A$ give nothing better than \eqref{eq:lc}; the proof is an application of Jensen's inequality. Theorem~\ref{thm:pairs} covers all combinations of these inequalities, and Theorem~\ref{thm:sharpop} also covers applications to other sets. Theorems~\ref{thm:pairs} and~\ref{thm:sharpop} are new as far as we know.
+
+\subsection{Idea of the proof of Theorem~\ref{thm:pairs}}\label{ss:idea}
+Let $n=1$ and $D=(0,u)$. We first look for a function $\alpha$ with values in $[0,1]$ in place of the set $A$, with $\alpha=1$ on $D$. An average of the indicator functions of intervals $(0,Y)$, where $Y$ is a random variable with values in $(u,1)$, gives such a function, $\alpha(r)=\Pb(Y>r)$. For a density $f$ with $F(x)=\int_0^xf$ the desired inequality becomes $\E F(Y)\ge F(u)^\delta F(1)^{1-\delta}$. Two facts about harmonic means lead to the right law of $Y$. First, if $T$ has the beta distribution with parameters $\delta$ and $1-\delta$, then the harmonic mean of $a$ and $b$ with the random weights $T$ and $1-T$ has the expectation $a^\delta b^{1-\delta}$. Second, for a log-concave function $f$ the value of $F$ at a harmonic mean of $u$ and $1$ is at least the harmonic mean of $F(u)$ and $F(1)$ with the same weights. So we take for $Y$ the harmonic mean of $u$ and $1$ with the weights $T$ and $1-T$. We then replace $\alpha$ by the indicator function of a set, by dividing $(u,1)$ into short intervals that accumulate at $u$. The general case follows by projection to a line and by localization.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Log-concave measures}\label{ss:logconcave}
+A Borel probability measure $\nu$ on $\R^n$ is \emph{log-concave} if $\nu(\lambda X+(1-\lambda)Y)\ge\nu(X)^\lambda\nu(Y)^{1-\lambda}$ for all nonempty compact sets $X,Y\subset\R^n$ and all $\lambda\in(0,1)$. By a theorem of Borell \cite{Bor75}, $\nu$ is log-concave if and only if it is a point mass or it is carried by an affine subspace $E$ of positive dimension and has there a density $e^{-V}$ with a convex function $V:E\to(-\infty,\infty]$. Images of log-concave measures under affine maps are log-concave, and so are their normalized restrictions to convex sets of positive measure.
+
+In \eqref{eq:lc} the measure $\nu$ may be carried by a convex set $K'\subset K$ that is smaller than $K$ or has smaller dimension. If $\nu$ is not a point mass, we may take $K'$ relatively open. Then this case follows from the inequality for $K'$, considered as an open convex set in its affine hull, since $A_\delta\cap K'$ is contained in the core of $A\cap K'$ in $K'$. For a point mass \eqref{eq:lc} is clear, because $A_\delta\subset A$.
+
+\subsection{Localization}\label{ss:loc}
+We call a probability measure \emph{log-affine} on a segment $[a,b]$, $a\ne b$, if it is carried by $[a,b]$ and has there a density $\psi$ such that $\log\psi$ is affine. We use the following theorem. It is the case $s=0$ of a theorem on $s$-concave measures; see also \cite[Section~4]{Fra}.
+
+\begin{theorem}[Fradelizi and Gu\'edon {\cite[Theorem~2]{FG}}]\label{thm:FG}
+Let $K_0\subset\R^n$ be compact and convex. Let $f:K_0\to\R$ be upper semicontinuous, and suppose that the set $\cP_f$ of all log-concave probability measures $\lambda$ on $K_0$ with $\int f\dd\lambda\ge0$ is not empty. Let $\Phi$ be a convex upper semicontinuous function on the set of all Borel probability measures on $K_0$, with the weak topology. Then the supremum of $\Phi$ over $\cP_f$ is attained at a point mass at a point $x$ with $f(x)\ge0$, or at a log-affine probability measure $\lambda$ on a segment in $K_0$ with $\int f\dd\lambda=0$.
+\end{theorem}
+
+\begin{corollary}\label{cor:loc}
+Let $K_0\subset\R^n$ be compact and convex, and let $\mu$ be a log-concave probability measure on $K_0$. Let $D\subset G\subset K_0$, where $D$ is compact with $w=\mu(D)>0$ and $G$ is relatively open in $K_0$ with $\mu(G)<1$. Then there is a log-affine probability measure $\lambda$ on a segment in $K_0$ such that $\lambda(D)=w$ and $\lambda(G)\le\mu(G)$.
+\end{corollary}
+
+\begin{proof}
+The function $f=\one_D-w$ is upper semicontinuous, and $\mu\in\cP_f$. The function $\Phi(\lambda)=-\lambda(G)$ is affine and upper semicontinuous, because $G$ is relatively open. Let $\lambda$ be a maximum point as in Theorem~\ref{thm:FG}. Then $\lambda(G)\le\mu(G)<1$. If $\lambda$ were a point mass at $x$ with $f(x)\ge0$, then $x\in D\subset G$ and $\lambda(G)=1$. So $\lambda$ is log-affine and $\lambda(D)=w$.
+\end{proof}
+
+\section{An extremal distribution}\label{sec:extremal}
+
+In this section $\delta$ and $u$ are fixed numbers in $(0,1)$.
+
+\begin{lemma}\label{lem:beta}
+Let $T$ have the beta distribution with parameters $\delta$ and $1-\delta$, that is, the density $\frac{\sin\pi\delta}\pi\,t^{\delta-1}(1-t)^{-\delta}$ on $(0,1)$. Then for all $a,b>0$
+\[
+\E\Bigl[\Bigl(\frac Ta+\frac{1-T}b\Bigr)^{-1}\Bigr]=a^\delta b^{1-\delta}.
+\]
+\end{lemma}
+
+\begin{proof}
+With $t=\frac v{1+v}$ and then $v=\frac abw$ we get
+\[
+\int_0^1\frac{t^{\delta-1}(1-t)^{-\delta}}{\frac ta+\frac{1-t}b}\dd t=\int_0^\infty\frac{v^{\delta-1}}{\frac va+\frac1b}\dd v=a^\delta b^{1-\delta}\int_0^\infty\frac{w^{\delta-1}}{1+w}\dd w=\frac\pi{\sin\pi\delta}\,a^\delta b^{1-\delta}.\qedhere
+\]
+\end{proof}
+
+The next lemma is essentially a special case of a theorem of Ball \cite[Theorem~5]{Ball}. It says that $v\mapsto\bigl(\int_0^\infty g(rv)\dd r\bigr)^{-1}$ is a norm if $g$ is an even log-concave function on $\R^k$ with $0<\int g<\infty$. Klartag \cite[Theorem~2.2]{Kla} treats functions that are not even; then one obtains a convex and positively homogeneous function. For $g(X,Y)=f(X)\one_{(0,1)}(Y)$ and $v=(x,1)$ this is the function $x\mapsto x\big/\int_0^xf$. We give a direct proof.
+
+\begin{lemma}\label{lem:convex}
+Let $f:(0,1)\to[0,\infty)$ be log-concave with $0<\int_0^1f<\infty$, and let $F(x)=\int_0^xf(r)\dd r$ for $0<x\le1$. Then the function $h(x)=x/F(x)$ is convex on the interval $\{x\in(0,1]:F(x)>0\}$.
+\end{lemma}
+
+\begin{proof}
+Let $c<e$ be the end points of the interval $\{f>0\}$; then $F>0$ exactly on $(c,1]$. On $(c,e)$ the function $f$ is locally Lipschitz, and so is $h'=\frac1F-\frac{xf}{F^2}$. Let $x\in(c,e)$ be a point where $f$ is differentiable, and let $k=f'(x)/f(x)$. Then
+\begin{equation}\label{eq:hpp}
+h''(x)=\frac{f(x)}{F(x)^3}\bigl(2xf(x)-(2+kx)F(x)\bigr).
+\end{equation}
+Since $f$ is log-concave, $f(r)\le f_0(r)=f(x)e^{k(r-x)}$ for $0<r<1$. Hence $0<F(x)\le F_0$ with $F_0=\int_0^xf_0$. For fixed $x$, $f(x)$ and $k$ the bracket in \eqref{eq:hpp} is an affine function of the number $F(x)$, and it is positive for $F(x)=0$. For $F(x)=F_0$ it has the same sign as the second derivative at the point $x$ of the function $\rho\mapsto\rho\big/\int_0^\rho f_0$. This function is constant if $k=0$, and otherwise it is a positive multiple of $k\rho/(e^{k\rho}-1)$. It is convex, because $\frac y{e^y-1}=\frac y2\coth\frac y2-\frac y2$ and $(y\coth y)''=2(y\coth y-1)/\sinh^2y\ge0$. So the bracket is nonnegative for $F(x)=F_0$, and hence for all values in $(0,F_0]$. Thus $h''\ge0$ almost everywhere on $(c,e)$, and $h$ is convex there. If $e<1$, then $F$ is constant on $[e,1]$, and $h$ is affine there with the slope $1/F(e)$, while $\lim_{x\uparrow e}h'(x)\le1/F(e)$. Since $h$ is continuous on $(c,1]$, it is convex.
+\end{proof}
+
+\begin{proposition}\label{prop:Y}
+Let $T$ be as in Lemma~\textup{\ref{lem:beta}}, and let $Y=\bigl(\frac Tu+1-T\bigr)^{-1}$. Then $u<Y<1$, $\E Y=u^\delta$, and $\E F(Y)\ge F(u)^\delta F(1)^{1-\delta}$ for every function $F$ as in Lemma~\textup{\ref{lem:convex}}.
+\end{proposition}
+
+\begin{proof}
+The first statement is clear, and the second one is Lemma~\ref{lem:beta} with $a=u$ and $b=1$. For the third one let $F(u)>0$, and let $h$ be as in Lemma~\ref{lem:convex}. Since $h$ is convex on $[u,1]$, its perspective $\rho\mapsto\rho\,h(1/\rho)=1/F(1/\rho)$ is convex on $[1,1/u]$. As $1/Y=\frac Tu+(1-T)$, it follows that
+\[
+\frac1{F(Y)}\ \le\ \frac T{F(u)}+\frac{1-T}{F(1)},
+\]
+and Lemma~\ref{lem:beta} with $a=F(u)$ and $b=F(1)$ gives $\E F(Y)\ge F(u)^\delta F(1)^{1-\delta}$.
+\end{proof}
+
+Let $\beta(r)=\Pb(Y\le r)$ and $\alpha=1-\beta$ on $(0,1)$. By Fubini's theorem Proposition~\ref{prop:Y} says that
+\begin{equation}\label{eq:alpha}
+\int_0^1\alpha\dd r=u^\delta,\qquad\int_0^1\alpha f\dd r\ \ge\ \Bigl(\int_0^uf\dd r\Bigr)^\delta\Bigl(\int_0^1f\dd r\Bigr)^{1-\delta}
+\end{equation}
+for every integrable log-concave function $f:(0,1)\to[0,\infty)$. So $\alpha$, which is equal to $1$ on $(0,u]$, satisfies the inequalities of Theorem~\ref{thm:pairs}(a) with $D=(0,u)$, in the place of the indicator function of $A$, and with $\eps=0$.
+
+\section{Proof of Theorem~\ref{thm:pairs}}\label{sec:pairs}
+
+\subsection{The sets in dimension one}\label{ss:sets}
+Let $u,\delta\in(0,1)$ and $0<\delta'<\delta$. From now on $\alpha$ and $\beta=1-\alpha$ are the functions of Section~\ref{sec:extremal} for $\delta'$ instead of $\delta$. So $\beta=0$ on $(0,u]$, $\beta$ is continuous and nondecreasing, and $0<\beta<1$ on $(u,1)$, because $Y$ is a continuous decreasing function of $T$ with the range $(u,1)$. Let $M\ge4$ be an integer, and for $j\ge0$ let
+\[
+r_j=u+(1-u)\bigl(1-\tfrac1M\bigr)^j,\qquad I_j=(r_{j+1},r_j],\qquad\ell_j=r_j-r_{j+1}=\frac{r_j-u}M,\qquad\beta_j=\beta(r_{j+1}).
+\]
+The intervals $I_j$ fill $(u,1]$, and $\beta_j\in(0,1)$ is a lower bound for $\beta$ on $I_j$. Let
+\[
+D=(0,u),\qquad B=\{u\}\cup\bigcup_{j\ge0}\,[r_j-\beta_j\ell_j,\,r_j],\qquad A=(0,1)\setminus B .
+\]
+So in each interval $I_j$ the set $B$ takes the proportion $\beta_j$, and it lies at the right end. The intervals in the definition of $B$ accumulate only at $u$. Hence $B$ is closed and $A$ is open, and $D\subset A$. Let $\beta_*$ be the function that is equal to $\beta_j$ on $I_j$ and to $0$ on $(0,u]$. Then $\beta_*\le\beta$, and $\beta_*\to\beta$ pointwise on $(0,1)$ as $M\to\infty$. Therefore $|A|=1-\int_0^1\beta_*\to1-\int_0^1\beta=u^{\delta'}$. Since $u^{\delta'}\to u^\delta$ as $\delta'\to\delta$, we obtain $|A|\le u^\delta+\eps$ if we choose first $\delta'$ close to $\delta$ and then $M$ large. Moreover,
+\begin{equation}\label{eq:rightend}
+|B\cap(r_{j+1},x)|\le\beta_j\,(x-r_{j+1})\qquad(x\in I_j,\ j\ge0).
+\end{equation}
+
+\begin{lemma}\label{lem:logaffine}
+Let $u$, $\delta$ and $\delta'$ be fixed. If $M$ is large enough, then $\nu(A)\ge\nu(D)^\delta$ for every log-affine probability measure $\nu$ on a segment in $[0,1]$.
+\end{lemma}
+
+\begin{proof}
+Let $\nu$ have a density proportional to $e^{sx}$ on $(y,z)\subset(0,1)$. If $z\le u$, then $\nu(A)=1$, and if $y\ge u$, then $\nu(D)=0$. Let $y<u<z$.
+
+\emph{Reduction to $y=0$.} Let $g=\int_u^ze^{sx}\dd x$ and $p=\int_y^ue^{sx}\dd x$. The claim is
+\[
+\int_{B\cap(u,z)}e^{sx}\dd x\ \le\ \Theta(g,p),\qquad\Theta(g,p)=g+p-p^\delta(g+p)^{1-\delta}.
+\]
+With $R=\frac p{g+p}$ we have $\partial_p\Theta=1-\delta R^{\delta-1}-(1-\delta)R^\delta\le1-R^{\delta(\delta-1)+(1-\delta)\delta}=0$, by the inequality between the arithmetic and the geometric mean. If we replace $y$ by $0$, then $p$ increases, and the left side and $g$ do not change. So the claim for $y=0$ implies the claim for $y$.
+
+Now let $y=0$, $v=\nu(D)\in(0,1)$ and $L=s(z-u)$. By \eqref{eq:alpha}, for $\delta'$ instead of $\delta$ and for $f(x)=e^{sx}\one_{(0,z)}(x)$,
+\begin{equation}\label{eq:dens}
+\int\alpha\dd\nu\ge v^{\delta'},\qquad\int\beta\dd\nu\le1-v^{\delta'}.
+\end{equation}
+
+\emph{Case 1: $s\le0$.} The function $e^{sx}$ is nonincreasing. So \eqref{eq:rightend} implies $\nu(B\cap I_j)\le\beta_j\,\nu(I_j)$ for all $j$. (Write $e^{sx}\one_{(0,z)}(x)$ on $I_j$ as an integral of indicator functions of intervals with the left end point $r_{j+1}$.) Hence $\nu(B)\le\int\beta_*\dd\nu\le\int\beta\dd\nu\le1-v^{\delta'}\le1-v^\delta$.
+
+\emph{Case 2: $0<L\le\sqrt M$.} Let $I_j$ meet $(0,z)$. Then $r_{j+1}<z$, hence $r_j-u=(r_{j+1}-u)/(1-\frac1M)\le2(z-u)$ and $s\ell_j\le2L/M\le\omega$ with $\omega=2/\sqrt M$. So the density of $\nu$ varies on $I_j\cap(0,z)$ at most by the factor $e^\omega$. By \eqref{eq:rightend} with $x=\min(z,r_j)$ we get $\nu(B\cap I_j)\le e^\omega\beta_j\,\nu(I_j)$ and $\nu(A\cap I_j)\ge e^{-\omega}(1-\beta_j)\,\nu(I_j)$. Since $\beta_*\le\beta$, \eqref{eq:dens} gives
+\[
+\nu(B)\le e^\omega(1-v^{\delta'}),\qquad\nu(A)\ge e^{-\omega}v^{\delta'} .
+\]
+If $v\le v_M$ with $v_M=e^{-\omega/(\delta-\delta')}$, then the second bound gives $\nu(A)\ge v^\delta$. As $v\uparrow1$, the quotient $(1-v^\delta)/(1-v^{\delta'})$ tends to $\delta/\delta'>1$. Since $v_M\to1$ and $\omega\to0$ as $M\to\infty$, this quotient is at least $e^\omega$ for all $v\in[v_M,1)$ if $M$ is large. Then the first bound gives $\nu(B)\le1-v^\delta$.
+
+\emph{Case 3: $L>\sqrt M$.} Since $(e^a-1)/(e^b-1)\le e^{a-b}$ for $0<a<b$, we have $v\le e^{-L}$. Let $z\in I_k$. The interval $I_{k+1}$ lies in $(0,z)$, and its part in $A$ has the length $(1-\beta_{k+1})\ell_{k+1}$. Here $1-\beta_{k+1}=\alpha(r_{k+2})\ge\alpha(r_1)$. Moreover $z-u\le r_k-u\le2(z-u)$, so
+\[
+\ell_{k+1}=\bigl(1-\tfrac1M\bigr)\frac{r_k-u}M\ge\frac{z-u}{2M},\qquad z-r_{k+2}\le\ell_k+\ell_{k+1}\le\frac{2(r_k-u)}M\le\frac{4(z-u)}M .
+\]
+As $\int_0^ze^{sx}\dd x\le e^{sz}/s$, we obtain
+\[
+\nu(A)\ \ge\ s\,e^{-sz}\cdot\alpha(r_1)\,\frac{z-u}{2M}\cdot e^{sr_{k+2}}\ \ge\ \alpha(r_1)\,\frac L{2M}\,e^{-4L/M}\ \ge\ \frac{\alpha(r_1)}{2\sqrt M}\,e^{-4L/M}.
+\]
+Here $\alpha(r_1)=\Pb(Y>r_1)$, where $Y$ belongs to $\delta'$, and since $1-r_1=(1-u)/M$, we have $Y>r_1$ if and only if $T<\frac u{r_1M}$. Hence $\alpha(r_1)\ge\Pb(T<\frac uM)\ge c\,M^{-\delta'}$, where $c>0$ depends only on $u$ and $\delta'$. So for large $M$ we have $\alpha(r_1)/(2\sqrt M)\ge e^{-\delta\sqrt M/2}\ge e^{-\delta L/2}$ and $e^{-4L/M}\ge e^{-\delta L/2}$, and therefore $\nu(A)\ge e^{-\delta L}\ge v^\delta$.
+\end{proof}
+
+\subsection{All log-concave measures in dimension one}\label{ss:alllc}
+Let $M$ be so large that Lemma~\ref{lem:logaffine} holds, and let $\nu$ be a log-concave probability measure on $(0,1)$. If $\nu$ is a point mass, then $\nu(A)\ge\nu(D)^\delta$ because $D\subset A$. Otherwise $\nu$ has a density. Let $0<u'<u$ and $w=\nu([0,u'])$. We show that $\nu(A)\ge w^\delta$; then $u'\uparrow u$ gives $\nu(A)\ge\nu(D)^\delta$. Let $w>0$ and $\nu(A)<1$. We apply Corollary~\ref{cor:loc} with $K_0=[0,1]$, $\mu=\nu$, the compact set $[0,u']$ and the set $G=A\cup\{0\}$, which is relatively open in $[0,1]$. There is a log-affine probability measure $\lambda$ on a segment in $[0,1]$ with $\lambda([0,u'])=w$ and $\lambda(G)\le\nu(G)$. By Lemma~\ref{lem:logaffine}, $\nu(A)=\nu(G)\ge\lambda(G)=\lambda(A)\ge\lambda(D)^\delta\ge w^\delta$. This proves part (a) for $n=1$.
+
+\subsection{Higher dimensions and part (b)}\label{ss:higher}
+Let $D_1\subset A_1\subset(0,1)$ be sets for $n=1$. For part (a) with $n\ge2$ we take $D=D_1\times(0,1)^{n-1}$ and $A=A_1\times(0,1)^{n-1}$. The image of a log-concave probability measure on $(0,1)^n$ under $x\mapsto x_1$ is a log-concave probability measure on $(0,1)$. So \eqref{eq:pair} follows from the case $n=1$.
+
+For part (b) let $P:\R^n\to\R$ be an affine function with $P(K)=(0,1)$, and let $D=K\cap P^{-1}(D_1)$ and $A=K\cap P^{-1}(A_1)$. Then $\nu(A)\ge\nu(D)^\delta$ for all log-concave probability measures $\nu$ on $K$, again by projection. Since $K$ is bounded, the image under $P$ of the normalized volume on $K$ has a density that is bounded by a number $c_K$. So $|A|\le c_K|A_1|\,|K|\le c_K(u^\delta+\eps)|K|$, and this is at most $\eta|K|$ if $u$ and $\eps$ are small. Clearly $|D|>0$. \qed
+
+\section{The operation \texorpdfstring{$\sharp$}{sharp}: proof of Theorem~\ref{thm:sharpop}}\label{sec:sharpop}
+
+\subsection{Definition and formal properties}\label{ss:defsharp}
+For $x,y\in\R^n$ let $[y,x)=[y,x]\setminus\{x\}$. Let $K\subset\R^n$ be a nonempty open convex set, $A\subset K$ a Borel set and $B=K\setminus A$. Let $A^\sharp$ be the set of all $x\in A$ such that
+\begin{equation}\label{eq:sharpdef}
+\nu\bigl(B\cap[y,x)\bigr)+\nu\bigl([x,z]\bigr)^\delta\ \le\ 1
+\end{equation}
+for all $y,z\in K$ with $x\in[y,z]$ and all log-concave probability measures $\nu$ on $[y,z]$. This means that $\nu(A')\ge\nu([x,z])^\delta$ for the set $A'=(A\cap[y,x))\cup[x,z]$, as \eqref{eq:lc} would give if $[x,z]$ were in the core of $A'$. Since $y$ and $z$ can be exchanged, \eqref{eq:sharpdef} is a condition for both directions at $x$. It holds trivially if $\nu$ is a point mass, if $x=y$, or if $x=z$ and $\nu$ is not a point mass.
+
+Property \pM\ is clear. For \pP\ let $P$ and $\tK$ be as in Definition~\ref{def:op}, let $x\in\tK$ and $P(x)\in A^\sharp$, let $x\in[y,z]\subset\tK$, and let $\nu$ be a log-concave probability measure on $[y,z]$. If $P$ is constant on $[y,z]$, then $[y,z]\subset P^{-1}(A)$, and \eqref{eq:sharpdef} for $\tK\cap P^{-1}(A)$ is trivial. Otherwise $P$ is injective on $[y,z]$, and \eqref{eq:sharpdef} for $\tK\cap P^{-1}(A)$ and $\nu$ at $x$ is \eqref{eq:sharpdef} for $A$ and $P_\#\nu$ at $P(x)$.
+
+For \pS\ let $K=(y_0,z_0)$, $x\in A^\sharp$, $[x,z_0)\subset A$ and $x'\in[x,z_0)$. Let $y\le x'\le z$ be points of $K$, and let $\nu$ be a log-concave probability measure on $[y,z]$. Since $B\cap(x',z]=\varnothing$, \eqref{eq:sharpdef} for $x'$ is trivial if $y$ and $z$ are exchanged. As it stands it is trivial if $y\ge x$, and for $y<x$ it follows from \eqref{eq:sharpdef} for $x$, because $B\cap[y,x')=B\cap[y,x)$ and $\nu([x',z])\le\nu([x,z])$.
+
+\emph{Measurability.} Let $\cL$ be the set of all log-concave probability measures on $[0,1]$. It is closed in the compact metrizable space of all probability measures on $[0,1]$ \cite[Theorem~2.2]{Bor74}. Every instance of \eqref{eq:sharpdef} with $y\ne z$ is given by $x=y+\tau(z-y)$ with $\tau\in[0,1]$ and by the image $\nu$ of a measure $\rho\in\cL$ under $t\mapsto y+t(z-y)$. It fails if and only if
+\[
+\rho\bigl(\{t\in[0,\tau):\ y+t(z-y)\in B\}\bigr)+\rho([\tau,1])^\delta>1 .
+\]
+The set $S$ of all $(y,z,\tau,\rho)\in K\times K\times[0,1]\times\cL$ with this property is a Borel set \cite[Theorem~17.25]{Kec}. If $y=z\in A$, then $(y,z,\tau,\rho)\notin S$, because the first term is $0$. So for $x\in A$ we have $x\notin A^\sharp$ if and only if $x=y+\tau(z-y)$ for some $(y,z,\tau,\rho)\in S$. Hence $A\setminus A^\sharp$ is the intersection of $A$ with a continuous image of a Borel set, that is, with an analytic set. Therefore $A^\sharp$ is universally measurable \cite[Theorem~21.10]{Kec}, and $\sharp$ is a core operation with the property \pS.
+
+\subsection{Comparison with the core}\label{ss:compare}
+We prove that $A_\delta\subset A^\sharp$. Let $x\in A_\delta$, let $x\in[y,z]\subset K$, and let $\nu$ be a log-concave probability measure on $[y,z]$. We may assume that $\nu$ is not a point mass and that $x\ne y,z$. We consider the open segment $I=(y,z)$ as an interval with $y<x<z$. Let $A'=(A\cap(y,x))\cup[x,z)$. Every $x'\in[x,z)$ belongs to the core $A'_\delta$ in $I$. Indeed, let $x'\in[c,d]\subset I$. If $c\ge x$, then $[c,d]\subset A'$. If $c<x$, then $|[c,d]\setminus A'|=|[c,x]\setminus A|\le\delta|x-c|\le\delta|d-c|$, because $x\in A_\delta$. So \eqref{eq:lc} for the interval $I$ gives $\nu(A')\ge\nu([x,z))^\delta$. This is \eqref{eq:sharpdef}.
+
+\begin{remark}\label{rem:largest}
+In the same way one sees that $\sharp$ is the largest core operation that has the property \pS\ and satisfies \eqref{eq:lc} for $n=1$. Let $\flat$ be such an operation, let $x\in A^\flat$, and let $y,z,\nu,I$ and $A'$ be as before. By \pP\ for an affine map of $I$ into $K$, $x$ belongs to the $\flat$-core of $A\cap I$ in $I$, and by \pM\ to that of $A'$. By \pS, $[x,z)$ is contained in the $\flat$-core of $A'$. So \eqref{eq:lc} for $\flat$ gives $\nu(A')\ge\nu([x,z))^\delta$, and \eqref{eq:sharpdef} follows. Hence $A^\flat\subset A^\sharp$.
+\end{remark}
+
+\subsection{The dimension-free inequality for \texorpdfstring{$\sharp$}{sharp} in dimension one}\label{ss:lcone}
+Let $K=(a_0,b_0)\subset\R$ be an open interval, bounded or not, and let $\mu$ be a log-concave probability measure on $K$. We show that $\mu(A)\ge\mu(A^\sharp)^\delta$. This is clear for a point mass, so let $\mu$ have a density. Let $D_*$ be the set of all $x\in K$, in $A$ or not, such that \eqref{eq:sharpdef} holds for all $y,z\in K$ with $x\in[y,z]$ and all log-concave probability measures $\nu$ on $[y,z]$. Then $A^\sharp=A\cap D_*$. We may assume that $\mu(D_*)>0$.
+
+\emph{The set $D_*$ is closed in $K$.} Let $x_k\in D_*$ converge to $x\in K$, and let $x\in[y,z]\subset K$. For the nontrivial instances of \eqref{eq:sharpdef} we have $x\ne y,z$, and $\nu$ has a density. Then $x_k\in[y,z]$ for large $k$, and both terms in \eqref{eq:sharpdef} are continuous functions of $x\in[y,z]$. So \eqref{eq:sharpdef} for $x_k$ implies \eqref{eq:sharpdef} for $x$.
+
+\emph{The set $D_*\cap B$ is a null set.} Otherwise there is a point $x\in D_*\cap B$ at which $B$ has density $1$. For the uniform measure $\nu$ on $[x-h,x+h]$ the left side of \eqref{eq:sharpdef} tends to $\frac12+2^{-\delta}>1$ as $h\to0$, a contradiction.
+
+\emph{The gaps.} Let $\chi(v)=1-(1-v)^\delta$ for $0\le v\le1$. Let $J=(a,b)$ be a component of the open set $K\setminus D_*$. We claim that
+\begin{equation}\label{eq:gap}
+\mu(B\cap J)\ \le\ \chi(\mu(J)).
+\end{equation}
+Let $\mu(J)>0$. Put $p=\mu((a_0,a])$, $p'=\mu([b,b_0))$ and $\sigma=p+p'=1-\mu(J)$. Then $0<\sigma<1$, because $\mu(D_*)>0$ and $D_*\cap J=\varnothing$.
+
+Let $p=0$. Then $p'>0$, so $b\in K$ and $b\in D_*$. We apply \eqref{eq:sharpdef} with $x=b$ to the normalized restriction of $\mu$ to $[y,z]$, where $a<y<b<z<b_0$, and let $y\to a$ and $z\to b_0$. We obtain $\mu(B\cap J)+(p')^\delta\le1$. This is \eqref{eq:gap}, since $p'=1-\mu(J)$. The case $p'=0$ is symmetric.
+
+Let $p,p'>0$. Then $a,b\in D_*$. The distribution function $\mu((a_0,x))$ is equal to $p<\frac p\sigma$ at $x=a$ and to $1-p'$ at $x=b$, and $1-p'>\frac p\sigma$ because $\sigma(1-p')-p=p'(1-\sigma)>0$. So there is $t\in(a,b)$ with $\mu((a_0,t))=\frac p\sigma$ and $\mu([t,b_0))=\frac{p'}\sigma$. We apply \eqref{eq:sharpdef} with $x=b$ to the normalized restriction of $\mu$ to $[t,z]$, and let $z\to b_0$. The core side $[b,b_0)$ has the proportion $\sigma$ of the mass. So
+\[
+\mu(B\cap[t,b))\le\frac{p'}\sigma(1-\sigma^\delta),\qquad\text{and in the same way}\qquad\mu(B\cap(a,t])\le\frac p\sigma(1-\sigma^\delta).
+\]
+The sum of these inequalities is \eqref{eq:gap}, because $\sigma=1-\mu(J)$.
+
+\emph{The sum.} The function $\chi$ is convex with $\chi(0)=0$, hence superadditive. Therefore $\mu(B)=\sum_J\mu(B\cap J)\le\sum_J\chi(\mu(J))\le\chi(1-\mu(D_*))=1-\mu(D_*)^\delta$, where $J$ runs through the components of $K\setminus D_*$. So $\mu(A)\ge\mu(D_*)^\delta\ge\mu(A^\sharp)^\delta$.
+
+\subsection{Higher dimensions}\label{ss:lcn}
+Let $n\ge2$, let $\mu$ be a log-concave probability measure on $K\subset\R^n$, and suppose that $\mu(A)<\mu(A^\sharp)^\delta$. Then there is a compact convex set $K_0\subset K$ such that $\mu_0(A)<\mu_0(A^\sharp)^\delta$ for the normalized restriction $\mu_0$ of $\mu$ to $K_0$. By regularity there are a compact set $D\subset A^\sharp\cap K_0$ and a relatively open set $G\subset K_0$ with $A\cap K_0\subset G$ and $\mu_0(G)<w^\delta$, where $w=\mu_0(D)>0$. By Corollary~\ref{cor:loc} there is a log-affine probability measure $\lambda$ on a segment $[a,b]\subset K_0$ with $\lambda(D)=w$ and $\lambda(G)\le\mu_0(G)<w^\delta$. Let $I$ be the open segment $(a,b)$. By \pP\ the points of $D\cap I$ belong to the $\sharp$-core of $A\cap I$ in $I$. So the case $n=1$ gives $\lambda(G)\ge\lambda(A)\ge\lambda(D)^\delta=w^\delta$, a contradiction. This completes the proof of part (i).
+
+\subsection{Small sets with large \texorpdfstring{$\sharp$}{sharp}-cores}\label{ss:small}
+Let $D_1=(0,u)\subset A_1\subset(0,1)$ be the sets of Section~\ref{sec:pairs}, and let $B_1=(0,1)\setminus A_1$. We show that $D_1\subset A_1^\sharp$. Let $x\in D_1$, let $y\le x\le z$ be points of $(0,1)$, and let $\nu$ be a log-concave probability measure on $[y,z]$. Then $B_1\cap[y,x)=\varnothing$, so \eqref{eq:sharpdef} holds as it stands. If $y$ and $z$ are exchanged, it says that $\nu(B_1\cap(x,z])+\nu([y,x])^\delta\le1$. This is true, because $\nu([y,x])\le\nu(D_1)$ and $\nu(B_1)\le1-\nu(D_1)^\delta$ by \eqref{eq:pair}, which was proved for these sets in Section~\ref{ss:alllc}. So $|A_1^\sharp|\ge u$. For the sets $D\subset A$ of Section~\ref{ss:higher}, which are preimages of $D_1$ and $A_1$ under affine functions, \pP\ gives $D\subset A^\sharp$. This proves part (ii). \qed
+
+\section{The extension property}\label{sec:E}
+
+We first check that the operation $A\mapsto A_\delta$ has the properties that were mentioned in Section~\ref{ss:op}.
+
+\begin{lemma}\label{lem:coreE}
+The operation $A\mapsto A_\delta$ is a core operation with the property \pE.
+\end{lemma}
+
+\begin{proof}
+The set $A_\delta$ is universally measurable \cite[p.~57]{BN}, and \pM\ is clear. For \pP\ let $x\in\tK$, $P(x)\in A_\delta$, and let $\Delta\subset\tK$ be a segment that contains $x$. If $P$ is constant on $\Delta$, then $\Delta\subset P^{-1}(A)$. Otherwise $P$ maps $\Delta$ affinely onto a segment in $K$ that contains $P(x)$, and the density of $P^{-1}(A)$ on $\Delta$ is the density of $A$ on this segment. For \pE\ let $K=(y,z)$, $x\in A_\delta$, $[x,z)\subset A$ and $z'>z$. Let $x'\in[x,z')$ and $x'\in[c,d]\subset(y,z')$. If $c\ge x$, then $[c,d]\subset A\cup[z,z')$. If $c<x$, then the part of $[c,d]$ outside $A\cup[z,z')$ is $[c,x]\setminus A$, and its length is at most $\delta|x-c|\le\delta|d-c|$, because $x\in A_\delta$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:E}}\label{ss:proofE}
+Let $\flat$ be a core operation that has the property \pE\ and satisfies \eqref{eq:df} for $n=1$.
+
+\emph{Step 1: the change of scale.} Let $K=(y_0,z_0)$ be a bounded interval, $x\in A^\flat$ and $y\in(y_0,x)$. We show that
+\begin{equation}\label{eq:dens1}
+|(y,x)\setminus A|\ \le\ \delta\,|x-y| .
+\end{equation}
+By \pP, $x$ belongs to the $\flat$-core of $A\cap(y,z_0)$ in $(y,z_0)$, and by \pM\ to that of $A_1=(A\cap(y,x))\cup[x,z_0)$. By \pE, for every $z'>z_0$ the interval $[x,z')$ is contained in the $\flat$-core of $A_1\cup[z_0,z')$ in $(y,z')$. Let $R=z'-y$. The complement of $A_1\cup[z_0,z')$ in $(y,z')$ is $(y,x)\setminus A$, so \eqref{eq:df} for $n=1$ gives
+\[
+|(y,x)\setminus A|\ \le\ R-\bigl(R-|x-y|\bigr)^\delta R^{1-\delta}\ =\ R\Bigl(1-\Bigl(1-\frac{|x-y|}R\Bigr)^\delta\Bigr).
+\]
+The right side tends to $\delta|x-y|$ as $z'\to\infty$.
+
+\emph{Step 2: all segments.} Let $K\subset\R^n$, $x\in A^\flat$, and let $\Delta\subset K$ be a segment of positive length that contains $x$. Since $K$ is open, there are a bounded open interval $I$, an injective affine map $P:\R\to\R^n$ with $P(I)\subset K$, and $[a,b]\subset I$ with $P([a,b])=\Delta$. Let $x=P(\xi)$. By \pP, $\xi$ belongs to the $\flat$-core of $I\cap P^{-1}(A)$ in $I$. By \eqref{eq:dens1} and its mirror image, the complement of $P^{-1}(A)$ has at most the length $\delta(\xi-a)$ in $[a,\xi]$ and at most the length $\delta(b-\xi)$ in $[\xi,b]$. Hence $|\Delta\setminus A|\le\delta|\Delta|$, and $x\in A_\delta$.
+
+So $A^\flat\subset A_\delta$. The inequalities \eqref{eq:lc} and \eqref{eq:sharp} for $A_\delta$, which are theorems of \cite{NSV} and \cite{BN}, imply the same inequalities for $A^\flat$, because their right sides are nondecreasing functions of $\nu(A_\delta)$ and $|A_\delta|$. \qed
+
+\subsection{Dimension one}\label{ss:dimone}
+Let $K$ be a bounded open interval, $A\subset K$ a Borel set, $B=K\setminus A$, and $A_\delta\ne\varnothing$. For $n=1$ the inequality \eqref{eq:sharp} says that
+\begin{equation}\label{eq:dimone}
+|K\setminus A|\ \le\ \delta\,|K\setminus A_\delta| .
+\end{equation}
+
+\emph{A proof from the definition of the core.} Let $F$ be the closure of $A_\delta$ in $K$. By the definition of $A_\delta$ we have $|B\cap[x,y]|\le\delta|x-y|$ for all $x\in A_\delta$ and $y\in K$, and by continuity this holds for $x\in F$. So no point of $F$ is a density point of $B$, and $|B\cap F|=0$. Every component $J$ of $K\setminus F$ has an end point in $F$, hence $|B\cap J|\le\delta|J|$. Summation over $J$ gives $|B|\le\delta|K\setminus F|\le\delta|K\setminus A_\delta|$.
+
+\emph{A derivation from \eqref{eq:df}.} Let $x_0\in A_\delta$ and $R>0$. We cut $K$ at $x_0$ and insert an interval of length $R$, which we add to the set. Let $K^R$ be the new interval and $A^R$ the new set. The points of $A_\delta$, shifted by $R$ if they lie to the right of $x_0$, and the points of the inserted interval belong to the core of $A^R$ in $K^R$. Indeed, let $\Delta\subset K^R$ be a segment that contains such a point. If we remove the inserted interval again, then $\Delta$ becomes a segment $\Delta'\subset K$, possibly a point, with $|\Delta'|\le|\Delta|$. It contains a point of $A_\delta$, namely the given point or $x_0$, and the part of $\Delta$ outside $A^R$ becomes $\Delta'\setminus A$. So $|\Delta\setminus A^R|=|\Delta'\setminus A|\le\delta|\Delta'|\le\delta|\Delta|$. Therefore the complement of the core of $A^R$ in $K^R$ has at most the length $|K\setminus A_\delta|$, and one application of \eqref{eq:df}, to the set $A^R$, gives
+\[
+|K\setminus A|=|K^R\setminus A^R|\ \le\ \bigl(|K|+R\bigr)\Bigl(1-\Bigl(1-\frac{|K\setminus A_\delta|}{|K|+R}\Bigr)^\delta\Bigr).
+\]
+The right side tends to $\delta|K\setminus A_\delta|$ as $R\to\infty$, and we obtain \eqref{eq:dimone}. This argument is close to the change of scale for the Brunn--Minkowski inequality. It uses that core points on both sides of the inserted interval stay in the core, which is more than \pE.
+
+\subsection{Remarks}\label{ss:remarks}
+
+\begin{remark}[dimension at least two]\label{rem:higher}
+The arguments of Section~\ref{ss:dimone} have no direct analogue for $n\ge2$. They prove the linear inequality $|K\setminus A|\le\delta|K\setminus A_\delta|$, and this inequality is false for every $n\ge2$. Let $W\subset\R^{n-1}$ be a nonempty bounded open convex set, let $K=\{(h,hw):0<h<1,\ w\in W\}$, let $0<u<1$, and let $A$ be the set of all $(h,y)\in K$ with $h<\delta u+1-\delta$. All points of $K$ with $h\le u$ belong to $A_\delta$, because the part outside $A$ of a segment that starts at such a point lies at its other end, and its proportion is at most $\frac{\delta(1-u)}{1-u}=\delta$. Since $s\mapsto s^n$ is strictly convex,
+\[
+\frac{|K\setminus A|}{|K|}=1-(\delta u+1-\delta)^n\ >\ \delta(1-u^n)\ \ge\ \delta\,\frac{|K\setminus A_\delta|}{|K|}.
+\]
+This is a case of equality in \eqref{eq:sharp}. Now suppose that one replaces $A\subset K$ by sets $A^R\subset K^R$ in convex bodies with $|K^R|\to\infty$, possibly of higher dimension, such that the volume of $K^R\setminus A^R$, taken in the dimension of $K^R$, is equal to $|K\setminus A|$, as in Section~\ref{ss:dimone}. If the volume of the complement of the core did not grow, then \eqref{eq:df} would give the linear inequality in the limit. So for $n\ge2$ the complement of the core has to grow in such a construction, at least for the cones above, and one would have to control its growth.
+\end{remark}
+
+\begin{remark}[a weaker form of \pE]\label{rem:weakE}
+For a core operation, \pE\ is equivalent to \pS\ together with the following property.
+\begin{enumerate}
+\item[\textup{(E$_0$)}] If $K=(y,z)$ is a bounded interval, $x\in A^\flat$ and $[x,z)\subset A$, then $x$ belongs to the $\flat$-core of $A\cup[z,z')$ in $(y,z')$ for every $z'>z$.
+\end{enumerate}
+Indeed, \pE\ contains (E$_0$) and implies \pS. Conversely, (E$_0$) and \pS\ in the interval $(y,z')$ give \pE. The operation $\sharp$ has the property \pS, and it does not have the property \pE, because otherwise Theorem~\ref{thm:E} would contradict Theorem~\ref{thm:sharpop}(ii). So $\sharp$ does not have the property (E$_0$): a point of $A^\sharp$ can leave the $\sharp$-core if the interval is prolonged by points of the set.
+\end{remark}
+
+\begin{remark}[another property that $\sharp$ does not have]\label{rem:glue}
+The operation $A\mapsto A_\delta$ has the following gluing property. Let $K_1,K_2$ be open intervals with $K_1\cap K_2\ne\varnothing$, and let $A\subset K_1\cup K_2$. If $x\in K_1\cap K_2$ belongs to the core of $A\cap K_1$ in $K_1$ and to the core of $A\cap K_2$ in $K_2$, then it belongs to the core of $A$ in $K_1\cup K_2$. This is true because it is enough to consider segments with the end point $x$. The operation $\sharp$ does not have this property. To see this, let $A_1$ be a set as in Section~\ref{ss:small} with $|A_1|<\delta u+1-\delta$; it exists because $u^\delta<\delta u+1-\delta$. Let $x\in(0,u)$. By Section~\ref{ss:small}, $x$ belongs to $A_1^\sharp$ in $K_1=(0,1)$. Let $R>0$, $K_2=(-R,u)$ and $A=(-R,0]\cup A_1$. Then $A\cap K_2=K_2$, and the $\sharp$-core of $K_2$ in $K_2$ is $K_2$. If $\sharp$ had the gluing property, then $x$ would belong to $A^\sharp$ in $(-R,1)$ for every $R$. For $x<d<1$ and $0<R'<R$ the definition of $A^\sharp$, for the uniform measure on $[-R',d]$, would give
+\[
+|(x,d)\setminus A_1|\ \le\ (d+R')\Bigl(1-\Bigl(1-\frac{d-x}{d+R'}\Bigr)^\delta\Bigr),
+\]
+and therefore $|(x,d)\setminus A_1|\le\delta(d-x)$, if we let $R$ and $R'$ tend to infinity. Since $(0,x]\subset A_1$, every $x\in(0,u)$ would belong to $(A_1)_\delta$ in $(0,1)$, and \eqref{eq:dimone} would give $1-|A_1|\le\delta(1-u)$, a contradiction.
+\end{remark}
+
+\begin{remark}[a converse in dimension one]\label{rem:converse}
+Let $\flat$ be a core operation such that $|K\setminus A|\le\delta|K\setminus A^\flat|$ for all bounded open intervals $K$ and all Borel sets $A\subset K$ with $A^\flat\ne\varnothing$. Then $A^\flat\subset A_\delta$ for all $K$ and $A$ in all dimensions. To prove this, let $x\in A^\flat$, computed in $K\subset\R^n$, and let $\Delta\subset K$ be a segment of positive length that contains $x$. Let $P:\R\to\R^n$ be an affine map with $P([0,1])=\Delta$, and let $x=P(\xi)$. For small $\eps>0$ the interval $I_\eps=(-\eps,1+\eps)$ satisfies $P(I_\eps)\subset K$. By \pP, $\xi$ belongs to the $\flat$-core of $I_\eps\cap P^{-1}(A)$ in $I_\eps$. So this core is not empty, and the assumption gives $|I_\eps\setminus P^{-1}(A)|\le\delta|I_\eps|$. As $\eps\to0$ we get $|\Delta\setminus A|\le\delta|\Delta|$. Hence $x\in A_\delta$. So every list of properties of a core operation that implies \eqref{eq:dimone} must imply that the operation is contained in $A\mapsto A_\delta$.
+\end{remark}
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{Bor75}
+
+\bibitem[Ball]{Ball} K.~Ball, \emph{Logarithmically concave functions and sections of convex sets in $\R^n$}, Studia Math. \textbf{88} (1988), no.~1, 69--84.
+
+\bibitem[BM]{BM} S.~G.~Bobkov and J.~Melbourne, \emph{Hyperbolic measures on infinite dimensional spaces}, Probab. Surv. \textbf{13} (2016), 57--88; arXiv:1405.2961.
+
+\bibitem[BN]{BN} S.~G.~Bobkov and F.~L.~Nazarov, \emph{Sharp dilation-type inequalities with fixed parameter of convexity}, Zap. Nauchn. Sem. POMI \textbf{351} (2007), 54--78; English transl. in J. Math. Sci. (N.Y.) \textbf{152} (2008), no.~6, 826--839. Page numbers refer to the Zapiski version.
+
+\bibitem[Bor74]{Bor74} C.~Borell, \emph{Convex measures on locally convex spaces}, Ark. Mat. \textbf{12} (1974), 239--252.
+
+\bibitem[Bor75]{Bor75} C.~Borell, \emph{Convex set functions in $d$-space}, Period. Math. Hungar. \textbf{6} (1975), no.~2, 111--136.
+
+\bibitem[DL]{DL} Curated by Paata Ivanisvili, \emph{Deriving dimensional dilation inequalities from the log-concave one: liftings, barriers and gap certificates}, companion preprint, 2026.
+
+\bibitem[DT]{DT} Curated by Paata Ivanisvili, \emph{A transport proof of the one-dimensional sharp dilation inequality and an obstruction for transference plans}, companion preprint, 2026.
+
+\bibitem[FG]{FG} M.~Fradelizi and O.~Gu\'edon, \emph{The extreme points of subsets of $s$-concave probabilities and a geometric localization theorem}, Discrete Comput. Geom. \textbf{31} (2004), no.~2, 327--335.
+
+\bibitem[Fra]{Fra} M.~Fradelizi, \emph{Concentration inequalities for $s$-concave measures of dilations of Borel sets and applications}, Electron. J. Probab. \textbf{14} (2009), no.~71, 2068--2090; arXiv:0807.0080.
+
+\bibitem[Kec]{Kec} A.~S.~Kechris, \emph{Classical descriptive set theory}, Graduate Texts in Mathematics \textbf{156}, Springer-Verlag, New York, 1995.
+
+\bibitem[Kla]{Kla} B.~Klartag, \emph{On convex perturbations with a bounded isotropic constant}, Geom. Funct. Anal. \textbf{16} (2006), no.~6, 1274--1290.
+
+\bibitem[NSV]{NSV} F.~Nazarov, M.~Sodin and A.~Volberg, \emph{The geometric Kannan--Lov\'asz--Simonovits lemma, dimension-free estimates for volumes of sublevel sets of polynomials, and distribution of zeroes of random analytic functions}, Algebra i Analiz \textbf{14} (2002), no.~2, 214--234; English transl. in St.~Petersburg Math. J. \textbf{14} (2003), no.~2, 351--366; arXiv:math/0108212.
+
+\end{thebibliography}
+
+\end{document}

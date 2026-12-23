@@ -1,0 +1,4 @@
+Prop. 5(a) rel. error 1.18e-37; 5(b) 5.03e-24; (log dist^2)' = 2(1-G_ii): 9.15e-26; int|v|^2 dmubar = c + c'/2: 7.13e-26
+Cor. 5.1: | |e_i(1)| - |q_i(a)| | <= 3.54e-36; largest |q_i(a)| in 40 random cases 1.0
+Sect. 5, 1: int|v|^2 = 78.933549  Psi_1 = 72.74515 ; 2: int|e_1|^2 = 1.128715 ; 4: int|delta_{<6}|^2/|delta_{<6}|^2 = 1.12871
+Sect. 5, 3: max|v|/Lambda = (1.26733 + 0.0j)  int|v|^2/Lambda^2 = (0.611694 + 0.0j)

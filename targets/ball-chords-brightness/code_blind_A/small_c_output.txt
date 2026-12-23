@@ -1,0 +1,6 @@
+elementary inequality b=1/5 at t=2.05: True
+claim 1: M<=[0.00547723, 0.00547723] gamma^2<=[0.0110451, 0.0110451] mu<=[0.0109248, 0.0109248] |s|<=[6.58917, 6.58917] eps, b=[0.365779, 0.365779], X<=[1.4961, 1.4961] eps, final ratio [0.893616, 0.893616] True
+  c-1 >= k M^2/log(40/M), k = [0.201404, 0.201404] True
+  M^2 <= 0.131 eps: True ; M<0.0212 consistent: True
+  range of t: [2.04334, 2.04334] True
+claim 2: g^2<=[0.0216592, 0.0216592] first pass [2.71302, 2.71302] second pass [1.75, 1.75] X<=[1.75684, 1.75684] eps, final ratio [0.636015, 0.636015] True

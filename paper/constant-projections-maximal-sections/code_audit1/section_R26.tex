@@ -1,0 +1,221 @@
+\section{Proof of Theorem \ref{t:far} in dimension 26}\label{s:far26}
+
+Let $\FF=\OO$, that is, $m=8$, $n=25$, $E=\R^{26}$ and $G=F_4$. We use the notation of Section~\ref{s:far}. In \eqref{e:weyl4} the factor $\Pi^4$ is replaced by $\Pi^8$, with another constant $k>0$, and \eqref{e:graph}, \eqref{e:omega} hold without changes. The proof has the same structure as in dimension $14$, but the polynomials are longer. They were computed in exact rational arithmetic, and the inequalities between rational numbers in this section were checked in the same way; the program \texttt{r26.py} is an ancillary file.
+
+\subsection{The sections near \texorpdfstring{$q$}{q}}
+
+\begin{lemma}\label{l:law8}
+Let $x\in\cD$, and let $g\in G$ be random with the law $dg$. Then $\ip u{g\cdot x}$ has the same law as \eqref{e:law}, where now $(\alpha,\beta)\in R$ has the density $184800\,(\alpha+\beta)\,W(\alpha,\beta)^3\,(b_1b_2(b_1+b_2))^{-7}$, and $c$ is independent of $(\alpha,\beta)$ and has the density $\frac{35}{32}(1-c^2)^3$.
+\end{lemma}
+
+\begin{proof}
+We use three facts on the algebra of Hermitian $3\times3$ matrices over $\OO$. Let $e_1,e_2,e_3$ be the diagonal matrices with one entry $1$ and two entries $0$. (i) The map $X^\#=X^2-\tr(X)X+\frac12(\tr(X)^2-\tr(X^2))\,\id$ commutes with $G$. We have $\diag(u_1,u_2,u_3)^\#=\diag(u_2u_3,u_1u_3,u_1u_2)$ and $(X^\#)_{22}=X_{11}X_{33}-|X_{13}|^2$. (ii) The stabilizer of $e_2$ in $G$ is isomorphic to $Spin(9)$, and it acts on the vectors $\big(\frac{X_{11}-X_{33}}2,X_{13}\big)\in\R\times\OO=\R^9$ as the group $SO(9)$ \cite[Theorem~2.7.4]{Yok09}. (iii) The numbers $w_j=\ip{g\cdot e_2}{e_j}$ have the joint density $\frac{11!}{(3!)^3}(w_1w_2w_3)^3$ on the simplex. Indeed, there is an invariant measure on the cone $\{\rho\,g\cdot e_2:\rho>0,\,g\in G\}$ with the Laplace transform $y\mapsto\det(y)^{-4}$ (a Riesz measure, see \cite[Chapter~VII]{FK94}). For diagonal $y$ this is $\prod_jy_j^{-4}$. So the numbers $\rho w_1,\rho w_2,\rho w_3$ are independent and have Gamma laws with the parameter $4$ if we multiply this measure by $e^{-\tr}$. This law is known, see \cite{Saw97}.
+
+Let $X=g^{-1}\cdot u$. We define $\mu_1\ge\mu_2$ by $\mu_1+\mu_2=X_{11}+X_{33}$ and $\mu_1\mu_2=X_{11}X_{33}-|X_{13}|^2$. By (i) $\mu_1+\mu_2=-X_{22}=-\sum_jw_ju_j$ and $\mu_1\mu_2=\ip{X^\#}{e_2}=\ip{u^\#}{g\cdot e_2}=w_1u_2u_3+w_2u_1u_3+w_3u_1u_2$. So $\mu_1,\mu_2$ are the zeros of $\sum_jw_j\prod_{i\ne j}(\mu-u_i)$, and the law of $(\alpha,\beta)$ follows from (iii) as in the proof of Lemma~\ref{l:law}. By (ii), for given $\mu_1,\mu_2$ the vector $\big(\frac{X_{11}-X_{33}}2,X_{13}\big)$ is uniformly distributed on the sphere of radius $\frac{\mu_1-\mu_2}2$ in $\R^9$. So $X_{11}-X_{33}=(\mu_1-\mu_2)\,c$, where $c$ has the density $\frac{35}{32}(1-c^2)^3$.
+\end{proof}
+
+As in Lemma~\ref{l:sec14} we obtain for interior points $t$, with the same numbers $T$ and $\gamma$ and a constant $C_1$,
+\begin{equation}\label{e:sec26}
+a_u(t)=\frac{C_1k}{(b_1b_2(b_1+b_2))^7}\int\int_0^{z/2}p^8\int_0^{b_1}\int_0^{b_2}W^3\,(p-\gamma)_+^3\dd\beta\dd\alpha\dd p\dd\eta .
+\end{equation}
+Let $S=\sin\eps$, $U=\frac{5k}{32768}$ and
+\begin{equation}\label{e:SJ}
+\mathcal S=\int\big(421z^{11}+\tfrac{11286}5z^{10}\eta^2+3168z^9\eta^4\big)\dd\eta,\qquad\mathcal I=\int\eta\big(386z^{11}+\tfrac{8712}5z^{10}\eta^2+2112z^9\eta^4\big)\dd\eta .
+\end{equation}
+
+\begin{lemma}\label{l:psi}
+For $|\eps|+|t|\to0$ the function $a(\eps,t)$ is equal to a polynomial in $S$ and $t$ of degree $8$ up to an error $O((|\eps|+|t|)^9)$. The coefficients are integrals of polynomials in $z$ and $\eta$ over $(\eta_-,\eta_+)$. For bounded $\tau$
+\begin{equation}\label{e:psi26}
+a(\eps,\tau S)-a(\eps,0)=U\sum_{k=1}^4\psi_k(\tau)S^{2k}+O(|S|^9)
+\end{equation}
+with $\psi_1(\tau)=-\mathcal S\tau^2-\mathcal I\tau$ and
+\begin{align*}
+\psi_2(\tau)=\int\Big[&\tfrac92z^{11}(34\eta\tau-35\tau^2)+\tfrac{33}5z^{10}(1892\eta^3\tau+1995\eta^2\tau^2+1280\eta\tau^3+364\tau^4)\\
+&+176z^9(86\eta^5\tau+105\eta^4\tau^2+80\eta^3\tau^3+28\eta^2\tau^4)\Big]\dd\eta,\\
+\psi_3(\tau)=\int\Big[&\tfrac{105}8z^{11}(50\eta\tau+13\tau^2)+\tfrac{33}4z^{10}(1204\eta^3\tau+1407\eta^2\tau^2+1024\eta\tau^3+392\tau^4)\\
+&-\tfrac{44}3z^9(33390\eta^5\tau+48405\eta^4\tau^2+38240\eta^3\tau^3+17640\eta^2\tau^4+4704\eta\tau^5+560\tau^6)\Big]\dd\eta,\\
+\psi_4(\tau)=\int\Big[&\tfrac{35}{16}z^{11}(358\eta\tau+167\tau^2)-\tfrac{231}8z^{10}(820\eta^3\tau+759\eta^2\tau^2+256\eta\tau^3-28\tau^4)\\
+&-\tfrac{154}3z^9(34770\eta^5\tau+50115\eta^4\tau^2+39440\eta^3\tau^3+18060\eta^2\tau^4+4704\eta\tau^5+560\tau^6)\\
+&+18480z^8\big((\tau+2\eta)^8-(2\eta)^8\big)\Big]\dd\eta .
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+We write $(p-\gamma)_+^3=(p-\gamma)^3+(\gamma-p)_+^3$. The first part of \eqref{e:sec26} contains the integrals of $W^3(\alpha-\beta)^i(\alpha\beta)^j(\alpha+\beta)^{-2l}$ over $R$ with $i+j\le l\le3$. They are products of $(b_1b_2)^7$ and polynomials in $b_1,b_2$; for example, the integral of $W^3(\alpha+\beta)^{-6}$ is $\frac1{560}(b_1b_2)^7$. With \eqref{e:bS} the first part is the product of $\cos^{-7}\eps$ and a polynomial in $S$ and $t$. For the second part we use the triangles from the proof of Lemma~\ref{l:taylor}. The integral of $(\alpha\beta)^3$ over the triangle $\{\gamma>p'\}$ is $\frac{3!\,3!}{8!}\big(\frac{T^2}{p'}\big)^4$. So
+\[
+\int_0^\infty\int_0^\infty(\alpha\beta)^3(\gamma-p)_+^3\dd\alpha\dd\beta=\int_p^\infty3(p'-p)^2\,\frac{T^8}{1120\,p'^4}\dd p'=\frac{T^8}{1120\,p},
+\]
+and as in that proof
+\[
+\int_0^{z/2}p^8\int_0^{b_1}\int_0^{b_2}W^3(\gamma-p)_+^3\dd\beta\dd\alpha\dd p=(b_1b_2)^6\,\frac{z^8T^8}{2293760}+O(|T|^9).
+\]
+This gives the term with $z^8$ in $\psi_4$, and $(1-S^2)^{-7/2}=1+\frac72S^2+\dots$ gives the others.
+\end{proof}
+
+\begin{lemma}\label{l:max26}
+Let $\tau_0=-\frac{\mathcal I}{2\mathcal S}$ and $\tau_1=\frac{\psi_2'(\tau_0)}{2\mathcal S}$. Then $M_K(q)=A_K(q)$ and $M_K(u_\eps)-A_K(u_\eps)=U\sum_{k=1}^4N_kS^{2k}+O(|\eps|^9)$ with
+\[
+N_1=\psi_1(\tau_0),\quad N_2=\psi_2(\tau_0),\quad N_3=\psi_3(\tau_0)+\mathcal S\tau_1^2,\quad N_4=\psi_4(\tau_0)+\psi_3'(\tau_0)\tau_1+\tfrac12\psi_2''(\tau_0)\tau_1^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{l:psi} $a(\eps,t)-a(\eps,0)\le-\frac U2\mathcal St^2+C(|\eps t|+|\eps|^9)$ for small $|\eps|$ and $|t|$. As in the proof of Lemma~\ref{l:max14} it follows that $M_K(q)=A_K(q)$ and that the maximum points $t_\eps$ of $a(\eps,\cdot)$ satisfy $|t_\eps|\le C|\eps|$. Let $t=\tau S$ and $\tau=\tau_0+S^2\delta$. Since $\psi_1(\tau)=\psi_1(\tau_0)-\mathcal S(\tau-\tau_0)^2$, the maximum is attained for bounded $\delta$. For bounded $\delta$ the sum in \eqref{e:psi26} is
+\[
+\psi_1(\tau_0)S^2+\psi_2(\tau_0)S^4+\big[\psi_3(\tau_0)+\psi_2'(\tau_0)\delta-\mathcal S\delta^2\big]S^6+\big[\psi_4(\tau_0)+\psi_3'(\tau_0)\delta+\tfrac12\psi_2''(\tau_0)\delta^2\big]S^8+O(S^{10}).
+\]
+The bracket at $S^6$ is $\psi_3(\tau_0)+\mathcal S\tau_1^2-\mathcal S(\delta-\tau_1)^2$. So the maximum is attained for $\delta=\tau_1+O(S^2)$, and an error $O(S^2)$ of $\delta$ changes the sum only by $O(S^{10})$.
+\end{proof}
+
+\subsection{The linear relation}
+By (C1) even functions of $F$ are even functions of $S$ on the curve $u_\eps$, and $F(u_\eps)^2=S^2(3-4S^2)^2$. The functional $\ell_8$ of \eqref{e:ell} has the values $1,-8,16,-\frac{64}5,\frac{128}{35}$ on the functions $F^{2k}$, $k=0,\dots,4$, and the value $0$ on higher powers. So for $w(\eps)=\sum_{k=0}^4w_{2k}S^{2k}+o(S^8)$ we have
+\[
+\ell_8(w)=w_0-\sum_{k=1}^4L_kw_{2k},\qquad L_1=\tfrac{1118104}{2066715},\quad L_2=-\tfrac{27952}{229635},\quad L_3=\tfrac{3008}{229635},\quad L_4=-\tfrac{128}{229635}.
+\]
+
+\begin{lemma}\label{l:rel26}
+For every invariant convex body $K\subset\R^{26}$ the functions $A_K(u_\eps)$ and $P_K(u_\eps)$ have such expansions, and $\ell_8(P_K-A_K)=0$.
+\end{lemma}
+
+\begin{proof}
+Both functions are even in $\eps$, because $-u_\eps\in Gu_{-\eps}$. For $A_K(u_\eps)=a(\eps,0)$ the expansion is contained in Lemma~\ref{l:psi}. For $P_K$ let $\Theta_\eps(x)=\int_G|\ip{u_\eps}{g\cdot x}|\dd g$. By Lemma~\ref{l:law8}, with $\zeta$ as in the proof of Lemma~\ref{l:rel14} and with a constant $C_2$,
+\[
+\Theta_\eps(1,\tau)=\frac{C_2}{(b_1b_2(b_1+b_2))^7}\int_0^{b_1}\int_0^{b_2}(\alpha+\beta)^2W^3j(\zeta)\dd\beta\dd\alpha,
+\]
+\[
+j(\zeta)=\int_{-1}^1|c-\zeta|(1-c^2)^3\dd c=\tfrac14+\zeta^2-\tfrac12\zeta^4+\tfrac15\zeta^6-\tfrac1{28}\zeta^8+j_1(\zeta),
+\]
+where $j_1=0$ for $|\zeta|\le1$, and $0\le j_1(\zeta)\le C|\zeta|^3(|\zeta|-1)^5$ for $|\zeta|>1$ because $j_1''=2(\zeta^2-1)^3$. As in the proof of Lemma~\ref{l:rel14}, $(\alpha+\beta)^2W^3j_1(\zeta)\le C|u_2|^8$, and this function is $0$ outside a set of measure at most $C|u_2|$. So $j_1$ contributes $O(|S|^9)$, uniformly in $\tau$. The other terms are smooth functions of $S$ and polynomials in $\tau$. So $\Theta_\eps=\sum_{j=0}^8\Theta_{(j)}S^j+O(|S|^9)$ uniformly on $\bS^{25}$ with continuous invariant functions $\Theta_{(j)}$, and $P_K(u_\eps)=\frac12\int\Theta_\eps\dd S_K$ has an expansion with the coefficients $\frac12\int\Theta_{(j)}\dd S_K$.
+
+The coefficients of both expansions are continuous functions of $K$ in the Hausdorff metric: for $P_K$ because $S_K$ depends on $K$ weakly continuously, and for $A_K$ because $\xi(\eta)$ does. The invariant bodies with a $C^\infty$ boundary of positive curvature are dense in the set of all invariant bodies. For them $\ell_8(P_K-A_K)=0$ by Proposition~\ref{p:bodies}(c). So the relation holds for all $K$.
+\end{proof}
+
+\subsection{The projection in the direction \texorpdfstring{$q$}{q}}
+Let $r=\frac{\eta^2}z$ and
+\[
+\cE=\int\frac{\xi^6z^8\omega^2}{1+r}\dd\eta .
+\]
+
+\begin{lemma}\label{l:diff26}
+$(P_K-A_K)(q)\ge14\,U\cE$.
+\end{lemma}
+
+\begin{proof}
+As in the proof of Lemma~\ref{l:diff14}, now with Lemma~\ref{l:law8}, $\Theta(\xi,\eta)=\frac5{2048}\,\xi\,\varphi(\eta/\xi)$ in $\cD$ with
+\[
+\varphi(v)=\tfrac1{528}\big(34171+16836v^2-3558v^4+1044v^6-189v^8\big).
+\]
+The formula \eqref{e:diff14} is true in $\R^{26}$, too. Since $\Pi^8=\frac1{16}\xi^8z^8$ on $\partial'\Omega$, it gives, with $\sigma=\frac\eta\xi$ and $\tau=-\xi'$,
+\[
+(P_K-A_K)(q)=\frac U2\int\xi^6z^8\omega^2B\dd\eta,\qquad B=\frac{\varphi(\tau)-\varphi(\sigma)-\varphi'(\sigma)(\tau-\sigma)}{(\tau-\sigma)^2}=\int_0^1(1-\vartheta)\,\varphi''\big(\sigma+\vartheta(\tau-\sigma)\big)\dd\vartheta .
+\]
+For $v^2\le\frac13$ we have $\varphi''(v)=\frac1{22}(1403-1779v^2+1305v^4-441v^6)\ge\frac1{22}(1403-1779v^2)$. Since $|\sigma|,|\tau|\le\frac1{\sqrt3}$,
+\[
+B\ge\tfrac{1403}{44}-\tfrac{1779}{264}\big(\tau^2+2\tau\sigma+3\sigma^2\big)\ge\tfrac{1403}{44}-\tfrac{1779}{264}\Big(\tfrac13+\tfrac{2|\sigma|}{\sqrt3}+3\sigma^2\Big).
+\]
+As $\xi^2=z(1+3r)$, we have $\sigma^2=\frac r{1+3r}$ and $\frac1{1+r}=\frac{1-3\sigma^2}{1-2\sigma^2}$. The product of $1-2\sigma^2$ and the difference of the last lower bound and $\frac{28}{1+r}$ is a polynomial of degree $4$ in $|\sigma|$; it is positive at $0$ and has no zero in $[0,\frac1{\sqrt3}]$. So $B\ge\frac{28}{1+r}$.
+\end{proof}
+
+\subsection{The main term}
+For a polynomial $p$ let
+\[
+\|p\|^2=\int\frac{p(r)^2(1+r)}{(1+3r)^3}\,z^{11}\dd\eta .
+\]
+As $\xi^6=z^3(1+3r)^3$, the Cauchy--Schwarz inequality gives
+\begin{equation}\label{e:CS26}
+\Big|\int\omega\,z^{11}p(r)\dd\eta\Big|\le\|p\|\,\cE^{1/2}.
+\end{equation}
+Since $z(\eta_\pm)=0$ and $z'=2\omega-8\eta$, integration by parts gives for $i,j\ge0$
+\begin{equation}\label{e:parts26}
+\int z^j\eta^{i+1}\dd\eta=\frac14\int z^j\eta^i\omega\dd\eta+\frac i{8(j+1)}\int z^{j+1}\eta^{i-1}\dd\eta .
+\end{equation}
+By repeated application every integral of an odd power of $\eta$ becomes an integral as in \eqref{e:CS26}. In particular $\mathcal I=\int\omega z^{11}p_1(r)\dd\eta$ with $p_1(r)=107+462r+528r^2$.
+
+Let $H=\sum_{k=1}^4L_k\psi_k$. All its coefficients have the same sign:
+\begin{equation}\label{e:H}
+\begin{aligned}
+H(\tau)=&-\tfrac{32768}{2066715}\int z^{11}(13831\eta\tau+13028\tau^2)\dd\eta-\tfrac{720896}{1148175}\int z^{10}(3694\eta^3\tau+4236\eta^2\tau^2+1455\eta\tau^3+399\tau^4)\dd\eta\\
+&-\tfrac{360448}{688905}\int z^9(16064\eta^5\tau+22608\eta^4\tau^2+15160\eta^3\tau^3+6636\eta^2\tau^4+1470\eta\tau^5+175\tau^6)\dd\eta\\
+&-\tfrac{22528}{2187}\int z^8\big[(\tau+2\eta)^8-(2\eta)^8\big]\dd\eta .
+\end{aligned}
+\end{equation}
+Let $\kp=\frac{32768\cdot13028}{2066715\cdot421}=0.4906\ldots$ By convexity $(\tau+2\eta)^8-(2\eta)^8\ge1024\eta^7\tau$, and for all real $\tau$ and $\eta$
+\begin{gather*}
+\tfrac{720896}{1148175}(4236\eta^2+1455\eta\tau+399\tau^2)\ge\tfrac{11286}5\,\kp\,\eta^2,\\
+\tfrac{360448}{688905}(22608\eta^4+15160\eta^3\tau+6636\eta^2\tau^2+1470\eta\tau^3+175\tau^4)\ge3168\,\kp\,\eta^4 .
+\end{gather*}
+Hence $H(\tau)\le-\tau\mathcal H-\kp\mathcal S\tau^2$, where $-\tau\mathcal H$ is the part of $H$ that is linear in $\tau$. For $\tau=\tau_0=-\frac{\mathcal I}{2\mathcal S}$ we get, by \eqref{e:parts26},
+\begin{equation}\label{e:Htau}
+H(\tau_0)\le\frac{\mathcal I}{2\mathcal S}\Big(\mathcal H-\frac\kp2\,\mathcal I\Big)=\frac1{2\mathcal S}\int\omega z^{11}p_1(r)\dd\eta\int\omega z^{11}p_2(r)\dd\eta ,
+\end{equation}
+where $p_2$ is a polynomial with positive coefficients, $p_2(r)\le44.39+582.6\,r+2191.5\,r^2+2637.1\,r^3$ for $r\ge0$.
+
+\subsection{Moments}
+Let $M_j=\int z^{11-j}\eta^{2j}\dd\eta$ and $z_*=\max z$. So $\mathcal S=421M_0+\frac{11286}5M_1+3168M_2$.
+
+\begin{lemma}\label{l:mom}
+(a) $\int z^j\eta^{2i+2}\dd\eta\le\frac27\big(\frac{2i+1}{j+1}+\frac16\big)\int z^{j+1}\eta^{2i}\dd\eta$ for $i,j\ge0$. In particular $M_1\le\frac{17}{231}M_0$, $M_2\le\frac2{15}M_1$, $M_3\le\frac{13}{63}M_2$, $M_4\le\frac{25}{84}M_3$ and $\int z^9\eta^2\dd\eta\le\frac8{105}\int z^{10}\dd\eta$.
+
+(b) $(2j+1)\,z_*\int z^j\dd\eta\le(2j+3)\int z^{j+1}\dd\eta$ for $j\ge1$.\qquad(c) $\tau_0^2\le\frac1{40}z_*$.
+\end{lemma}
+
+\begin{proof}
+(a) As $|\xi'|\le\frac1{\sqrt3}$ and $\big(\frac z{12}+\frac54\eta^2\big)^2-\frac13\eta^2(z+3\eta^2)=\big(\frac z{12}-\frac34\eta^2\big)^2$, we have $\eta\xi\xi'\le\frac z{12}+\frac54\eta^2$. Hence $-z'\eta=6\eta^2-2\eta\xi\xi'\ge\frac72\eta^2-\frac z6$. The claim follows from $(2i+1)\int z^{j+1}\eta^{2i}\dd\eta=-(j+1)\int z^jz'\eta^{2i+1}\dd\eta$.
+
+(b) The curve $\partial'\Omega$ is a part of the boundary of the convex set $K_\Sigma$, so $\xi(\eta)$ is concave, and $z=(\xi-\sqrt3\eta)(\xi+\sqrt3\eta)$ is a product of two nonnegative concave functions. So $\sqrt z$ is concave. Therefore the length $\theta(s)$ of the interval $\{\sqrt z>s\}$ is a concave nonincreasing function on $[0,s_*)$, $s_*=\sqrt{z_*}$. Let $f(s)=s^{2j+1}(s^2-s_*^2)$. Then $f\le0$ on $[0,s_*]$, $f(0)=f'(0)=f(s_*)=0$, $f'(s_*)>0$, and by two integrations by parts
+\[
+(2j+3)\int z^{j+1}\dd\eta-(2j+1)\,z_*\int z^j\dd\eta=\int_0^{s_*}f''(s)\,\theta(s)\dd s=f'(s_*)\,\theta(s_*-)+\int_{(0,s_*)}f\dd\theta'\ge0 .
+\]
+
+(c) By \eqref{e:SJ} $\mathcal S=\int\rho\dd\eta$ and $|\mathcal I|\le\int|\eta|\rho\dd\eta$, where $\rho$ is the integrand of $\mathcal S$. So $4\tau_0^2=\mathcal I^2/\mathcal S^2\le\frac1{\mathcal S}\int\eta^2\rho\dd\eta\le\frac{z_*}{\mathcal S}\big(421M_1+\frac{11286}5M_2+3168M_3\big)$, and by (a) this is at most $\frac1{10}z_*$.
+\end{proof}
+
+By \eqref{e:parts26} the parts of $\psi_2'(\tau)$ and $\psi_3'(\tau)$ that do not depend on $\tau$ are $\int\omega z^{11}p_3(r)\dd\eta$ and $\int\omega z^{11}p_4(r)\dd\eta$ with
+\[
+p_3(r)=\tfrac{227}2+3311r+3784r^2,\qquad p_4(r)=\tfrac{651}8-\tfrac{14553}4r-122430r^2 .
+\]
+
+\begin{lemma}\label{l:list}
+We have
+\begin{gather}
+\|p_1\|^2\le27.2\,\mathcal S,\qquad0.4\,\|p_1\|^2+0.625\,\|p_2\|^2\le16\,\mathcal S,\qquad\|p_3\|^2\le185\,\mathcal S,\qquad\|p_4\|^2\le5900\,\mathcal S,\label{e:list1}\\
+|\psi_2'(\tau_0)|\le\|p_3\|\,\cE^{1/2}+6\,\mathcal S|\tau_0|,\qquad|\psi_2''(\tau_0)|\le10\,\mathcal S,\qquad|\psi_3'(\tau_0)|\le\|p_4\|\,\cE^{1/2}+44\,\mathcal S|\tau_0| .\label{e:list2}
+\end{gather}
+\end{lemma}
+
+\begin{proof}
+If $h_0,\dots,h_4\ge0$ and all coefficients of $(1+3r)^3\sum_jh_jr^j-p(r)^2(1+r)$ are nonnegative, then $\|p\|^2\le\sum_jh_jM_j$. For the four inequalities in \eqref{e:list1} we take for $\sum_jh_jr^j$ the polynomials
+\begin{gather*}
+27.2\,\big(421+\tfrac{11286}5r+3168r^2\big),\qquad5813+25390r+150810r^2+217500r^3+257600r^4,\\
+12883+1299500r+530400r^2,\qquad6622+1764500000\,r^3 ,
+\end{gather*}
+where for the second one the coefficients of $p_2$ are replaced by the upper bounds above. By Lemma~\ref{l:mom}(a) the sums $\sum_jh_jM_j$ are at most $27.2\,\mathcal S$, $16\,\mathcal S$, $185\,\mathcal S$ and $5900\,\mathcal S$.
+
+For \eqref{e:list2} we write $\psi_2'(\tau)-\psi_2'(0)=\tau\mathcal G(\tau)$,
+\[
+\mathcal G(\tau)=-315M_0+26334M_1+36960M_2+\tau\int\big(25344z^{10}\eta+42240z^9\eta^3\big)\dd\eta+\tau^2\int\big(\tfrac{48048}5z^{10}+19712z^9\eta^2\big)\dd\eta .
+\]
+At $\tau=\tau_0$ the terms with $\tau$ are estimated with the Cauchy--Schwarz inequality and Lemma~\ref{l:mom}. For example, by (c), (b) and (a) $|\tau_0|\int z^{10}|\eta|\dd\eta\le\big(\tau_0^2\int z^{10}\dd\eta\,M_1\big)^{1/2}\le\big(\frac{23}{840}\cdot\frac{17}{231}\big)^{1/2}M_0$. Altogether the terms with $\tau$ in $\mathcal G(\tau_0)$ are at most $1634M_0$, and the first inequality follows from (a). The functions $\psi_2''$ and $(\psi_3'(\tau)-\psi_3'(0))/\tau$ are treated in the same way; the corresponding terms are at most $3571M_0$ and $11735M_0$.
+\end{proof}
+
+\subsection{End of the proof}
+
+\begin{proof}[Proof of Theorem \ref{t:far} for $\R^{26}$]
+By \eqref{e:Htau}, \eqref{e:CS26} and \eqref{e:list1}
+\[
+H(\tau_0)\le\frac{\|p_1\|\,\|p_2\|}{2\mathcal S}\,\cE\le\frac{0.4\,\|p_1\|^2+0.625\,\|p_2\|^2}{2\mathcal S}\,\cE\le8\,\cE .
+\]
+Moreover $|\tau_0|=\frac{|\mathcal I|}{2\mathcal S}\le\frac12\sqrt{27.2}\,(\cE/\mathcal S)^{1/2}\le2.61\,(\cE/\mathcal S)^{1/2}$, and by \eqref{e:list2} $|\tau_1|\le\big(\frac12\sqrt{185}+3\cdot2.61\big)(\cE/\mathcal S)^{1/2}\le14.7\,(\cE/\mathcal S)^{1/2}$. So
+\begin{gather*}
+L_3\mathcal S\tau_1^2\le0.01310\cdot14.7^2\,\cE\le2.84\,\cE,\\
+|L_4|\,\big|\psi_3'(\tau_0)\tau_1+\tfrac12\psi_2''(\tau_0)\tau_1^2\big|\le0.000558\,\big[(77+44\cdot2.61)\cdot14.7+5\cdot14.7^2\big]\cE\le2.2\,\cE .
+\end{gather*}
+With Lemma~\ref{l:max26} and Lemma~\ref{l:diff26} we obtain for every invariant convex body
+\begin{equation}\label{e:final26}
+U\sum_{k=1}^4L_kN_k=U\Big[H(\tau_0)+L_3\mathcal S\tau_1^2+L_4\big(\psi_3'(\tau_0)\tau_1+\tfrac12\psi_2''(\tau_0)\tau_1^2\big)\Big]\le13.04\,U\cE\le\tfrac{13.04}{14}\,(P_K-A_K)(q).
+\end{equation}
+
+Let $P_K-M_K$ be equal to a constant $c_0$ in a neighbourhood of $Gq=\{u\in\bS^{25}:\tr u^3=0\}$. Then $c_0=(P_K-A_K)(q)$, because $M_K(q)=A_K(q)$, and $P_K(u_\eps)-A_K(u_\eps)=c_0+\big(M_K(u_\eps)-A_K(u_\eps)\big)$ for small $|\eps|$. We apply $\ell_8$. By Lemma~\ref{l:rel26} and Lemma~\ref{l:max26} $0=c_0-U\sum_kL_kN_k$. So \eqref{e:final26} says that $c_0\le\frac{13.04}{14}c_0$. As $c_0\ge0$, we get $c_0=0$, and $\cE=0$ by Lemma~\ref{l:diff26}. Hence $\omega=0$ almost everywhere, and $K$ is a ball.
+\end{proof}
+
+As in dimension $14$ it follows that the condition of closeness in Theorem~\ref{t:coh}(b) is not needed for $d=26$. For $m=1$, that is, for $d=5$, this method does not work, because the relation $\ell_1(P_K-A_K)=0$ is not local.

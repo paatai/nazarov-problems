@@ -1,0 +1,14 @@
+Curated by Paata Ivanisvili
+N121, centroid g and circumcentre o relative to the DIAMETER, dimension three (complete proof, computer-assisted, not yet audited).
+Theorem 1: |g-o| < (c_3/2) diam K for every convex body K in R^3; c_3/2 = 0.29854... is sharp. c_3 = (3/4) cos(theta_0), 3(theta_0 - sin theta_0 cos theta_0) = cos^3 theta_0.
+Lemma A: the same bound with |p-q| in place of diam K if K contains two contact points p, q with |p+q| <= 0.15 |p-q| and <q,v> <= <p,q><p,v>, for the component of g in the direction v.
+OPEN: d = 4 (c_4/2 is possible; the regular contact triangle comes within 0.5 per cent). For d >= 5 the constant is larger than c_d/2 (known).
+Computation: one table in ball arithmetic (1 minute) and a covering of a five-dimensional set by 19.7 million boxes in interval arithmetic (14 minutes, one core). Input from the sheet: the planar inequality of Theorem t:anti for d = 3.
+Time: Tue Dec 22 12:58:20 PM PST 2026
+md5 of constructor_A.md: bdc951b2437c5c40af7e0ec666cbd58f
+md5 of blind_statements_A.md: 7b58a0f445aec8f18b983f1952d9e62d
+md5 of blind_hints_A.md: e12722a31ccaff7dbf493d7f4ec8725f
+md5 of code_A/cover.cpp: ac2d1013464d02130b9ed88d0ab0b63c
+md5 of code_A/make_table.py: 70ca64961c1dc056a9882e29ae177ee2
+md5 of code_A/planar.py: f32269a60ef9c320b4dbf46498224225
+(constructor_A.md is frozen from now on; corrections and further results go to separate files.)

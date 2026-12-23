@@ -1,0 +1,5 @@
+436 random tails with random trees: min of (1) -7.99e-15, min of (2) 0.00e+00 (both must be >= 0); max of the quotient in (3) 0.999752 (must be <= 1)
+ln2-1/2-ln(1.42)/2 = 0.017818745 > 1/64 = 0.015625 ; y0 = 1.3915522 , h(y0) = -0.39676671 ; bound for B_60 = 0.454178 ; e^(114/64)/2 = 2.96864
+m=60: L_m = 6.42199 >= 1.27679, B_m = 0.0988793 <= 1/2, resulting bound for Lambda: 4.84412
+m=115: L_m = 20.1272 >= 3.01539, B_m = 0.00738117 <= 1/2, resulting bound for Lambda: 18.9797
+m=300: L_m = 690.924 >= 54.2907, B_m = 8.71841e-7 <= 1/2, resulting bound for Lambda: 689.924

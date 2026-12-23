@@ -1,0 +1,18 @@
+(d,k)=(9,5): 89 phases, 429 steps, 25 types, length 429/200: h >= 0.09177, z_T >= 0.0003115, S(end) = d exp(-2s) = 0.12334, B(end) <= -0.0003601, l1 error <= 2.0e-33
+   CONFIRMED
+(d,k)=(13,6): 114 phases, 496 steps, 47 types, length 62/25: h >= 0.02523, z_T >= 0.0003104, S(end) = d exp(-2s) = 0.09117, B(end) <= -0.0006092, l1 error <= 4.7e-30
+   CONFIRMED
+(d,k)=(16,7): 204 phases, 513 steps, 71 types, length 513/200: h >= 0.07773, z_T >= 0.0000093, S(end) = d exp(-2s) = 0.09466, B(end) <= -0.0005883, l1 error <= 6.0e-28
+   CONFIRMED
+(d,k)=(20,8): 182 phases, 549 steps, 106 types, length 549/200: h >= 0.02775, z_T >= 0.0000093, S(end) = d exp(-2s) = 0.08256, B(end) <= -0.0003241, l1 error <= 1.3e-25
+   CONFIRMED
+
+real	0m16.008s
+user	0m4.360s
+sys	0m0.008s
+(d,k)=(4,3): 2 phases, 362 steps, 5 types, length 181/100: h >= 0.04432, z_T >= 0.0068852, S(end) = d exp(-2s) = 0.10713, B(end) <= -0.0043975, l1 error <= 5.1e-43
+   CONFIRMED
+(d,k)=(5,4): 3 phases, 288 steps, 10 types, length 36/25: h >= 0.20108, z_T >= 0.0042425, S(end) = d exp(-2s) = 0.28067, B(end) <= -0.0099828, l1 error <= 9.3e-40
+   CONFIRMED
+(d,k)=(6,4): 4 phases, 366 steps, 12 types, length 183/100: h >= 0.09539, z_T >= 0.0048069, S(end) = d exp(-2s) = 0.15440, B(end) <= -0.0066689, l1 error <= 5.1e-38
+   CONFIRMED

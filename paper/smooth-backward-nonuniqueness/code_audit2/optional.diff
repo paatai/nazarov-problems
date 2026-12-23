@@ -1,0 +1,44 @@
+--- a/main.tex
++++ b/main.tex
+@@ -146,7 +146,7 @@
+ \end{enumerate}
+ \end{theorem}
+ 
+-Part (a) applies if $N_k\le C_1^{-1}\log k$ for all large $k$, and if $\liminf_kN_k<\infty$; examples are $A=\diag(\varrho^{-n})$ with $\varrho>1$ and $A=\diag(e^{-n^p})$ with $p\ge1$. Part (c) applies, for every $\gamma$, to $A=\diag(n^{-a})$ with $a>0$, to $A=\diag(e^{-n^p})$ with $0<p<1$, and to every $A$ whose spectrum contains an interval $(0,\eta)$. The last case includes the multiplication by $\xi_1(1+|\xi|^2)^{-1/2}$ on $L^2(\R^3)$; up to unitary equivalence this is the operator $A$ in the form $Aw_z=Q(w,w)$ of the steady Boltzmann equation \cite[Section~4]{NZ}. The further reductions that lead from there to \eqref{eq:main} change this operator, and we do not study the reduced operator. The map $\cG$ is constructed for this purpose; it is not the collision operator.
++Part (a) applies if $N_k\le C_1^{-1}\log k$ for all large $k$, and if $\liminf_kN_k<\infty$; examples are $A=\diag(\varrho^{-n})$ with $\varrho>1$ and $A=\diag(e^{-n^p})$ with $p\ge1$. Part (c) applies, for every $\gamma$, to $A=\diag(n^{-a})$ with $a>0$, to $A=\diag(e^{-n^p})$ with $0<p<1$, and to every $A$ whose spectrum contains an interval $(0,\eta)$. The last case includes the multiplication by $\xi_1(1+|\xi|^2)^{-1/2}$ on $L^2(\R^3)$; up to unitary equivalence this is the operator $A$ in the form $Aw_z=Q(w,w)$ of the steady Boltzmann equation \cite[Section~4]{NZ}. The further reductions that lead from there to \eqref{eq:main} change this operator; for hard spheres part (c) applies to the reduced operator, too (Remark~\ref{rem:reduced}). The map $\cG$ is constructed for this purpose; it is not the collision operator.
+ 
+ So for operators with regularly distributed eigenvalues the border is at about $\log k$ eigenvalues of size comparable to $2^{-k}$: a small multiple of $\log k$ is not enough for a counterexample, and a number that is large compared with $\log k$ is enough. Part (b) shows that the windows in (c) must be narrow. For instance, $A=\bigoplus_n2^{-n}I_{\R^n}$ has the gaps $(2^{-n-1},2^{-n})$ of relative size $\frac13>\frac14$, so backward uniqueness holds under \eqref{eq:G}, although $N_k\ge k$.
+ 
+@@ -897,6 +897,12 @@
+ \subsection{The examples}
+ Here $\varrho>1$ is arbitrary. Let $A=\diag(e^{-n^p})$ with $p\ge1$, or $A=\diag(\varrho^{-n})$. The numbers $n^p$, or $n\log\varrho$, have gaps that are bounded from below, and $N_k$ counts those that lie in an interval of length $2\log11$. So $N_k$ is bounded, and (a) applies. Let $A=\diag(e^{-n^p})$ with $0<p<1$. The eigenvalue $e^{-n^p}$ lies in $(\varrho^{-k-1},\varrho^{-k}]$ if $k\log\varrho\le n^p<(k+1)\log\varrho$. This holds for at least $c'k^{1/p-1}-1$ integers $n$, with $c'>0$ depending on $p$ and $\varrho$. So \eqref{eq:many} holds for every $\varrho>1$. For $A=\diag(n^{-a})$ the condition is $\varrho^{k/a}\le n<\varrho^{(k+1)/a}$, and the number of these $n$ grows exponentially. If $(0,\eta)\subset\sigma(A)$, then for large $k$ the spectral projection for $(\varrho^{-k-1},\varrho^{-k}]$ has infinite rank.
+ 
++\begin{remark}\label{rem:reduced}
++Theorem~\ref{thm:A}(c) also applies, for every $\gamma$, to the operator in \eqref{eq:main} to which the steady Boltzmann equation for hard spheres is reduced near a noncharacteristic equilibrium. We use the following facts \cite{PZ,Zu}. In suitable variables the equation is $Aw_z=Q(w,w)$, where $A$ is the multiplication by $a(\xi)=\xi_1(1+|\xi|^2)^{-1/2}$ on a weighted $L^2$ space on $\R^3$. The linearization of $Q$ at the equilibrium is self-adjoint and equal to $-\nu_0+K$, where $K$ is compact and $\nu_0$ is the multiplication by the function $\nu_0(\xi)=c_0(1+|\xi|^2)^{-1/2}\int_{\R^3}|\xi-\xi_*|\,m(\xi_*)\,d\xi_*$ with $c_0>0$ and a Maxwellian density $m$; this function is continuous, and its values lie in a compact subset of $(0,\infty)$. The kernel of the linearization has finite dimension, and the linearization is negative definite on the orthogonal complement $\mathbb V$ of this kernel; let $E$ be its restriction to $\mathbb V$. The reduced operator is $(-E)^{-1/2}\,\Gamma\,(-E)^{-1/2}$ on $\mathbb V$, where $\Gamma$ differs from the compression of $A$ to $\mathbb V$ by an operator of finite rank.
++
++As $\mathbb V$ has finite codimension, compression to $\mathbb V$ is multiplicative up to operators of finite rank. So, modulo compact operators, $-E$ is the compression of $\nu_0$, $(-E)^{-1/2}$ is the compression of $\nu_0^{-1/2}$ (continuous functional calculus in the Calkin algebra), and the reduced operator is the compression of the multiplication by $a/\nu_0$. By Weyl's theorem the reduced operator and this multiplication have the same essential spectrum. The function $a/\nu_0$ is continuous, vanishes for $\xi_1=0$ and is positive for $\xi_1>0$, so its range contains an interval $[0,\eta]$. Hence, for large $k$, the interval $(\varrho^{-k-1},\varrho^{-k}]$ contains points of the essential spectrum in its interior, its spectral projection has infinite rank, and \eqref{eq:many} holds for every $\varrho>1$.
++\end{remark}
++
+ \subsection*{Acknowledgments}
+ The proofs in this paper were generated using Grok Bot using Grok Build.
+ 
+@@ -980,6 +986,9 @@
+ \bibitem{Pl2}
+ A.~Pli\'s, \emph{A smooth linear elliptic differential equation without any solution in a sphere}, Comm. Pure Appl. Math. \textbf{14} (1961), 599--617.
+ 
++\bibitem{PZ}
++A.~Pogan and K.~Zumbrun, \emph{Stable manifolds for a class of singular evolution equations and exponential decay of kinetic shocks}, Kinet. Relat. Models \textbf{12} (2019), 1--36.
++
+ \bibitem{Ru}
+ W.~Rudin, \emph{Real and Complex Analysis}, 3rd ed., McGraw-Hill, New York, 1987.
+ 
+@@ -992,6 +1001,9 @@
+ \bibitem{Wa}
+ K.~Watanabe, \emph{Sur l'unicit\'e r\'etrograde dans les probl\`emes mixtes paraboliques; Cas de dimension~1}, J. Math. Soc. Japan \textbf{42} (1990), 377--386.
+ 
++\bibitem{Zu}
++K.~Zumbrun, \emph{Invariant manifolds for a class of degenerate evolution equations and structure of kinetic shock layers}, Theory, numerics and applications of hyperbolic problems.~II, Springer Proc. Math. Stat. \textbf{237}, Springer, Cham, 2018, pp.~691--714.
++
+ \end{thebibliography}
+ 
+ \end{document}

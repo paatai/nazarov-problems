@@ -1,0 +1,155 @@
+--- a/main.tex
++++ b/main.tex
+@@ -66,7 +66,7 @@
+ All three equations are invariant under $GL(n)$ (Lemma~\ref{lem:inv}), and centred ellipsoids satisfy them. The equation \eqref{PP} has other solutions, for instance the cube.
+ 
+ \subsection{Results}
+-Let $p,q\ge1$ and $n=p+q\ge3$. We say that a convex body $K\subset\R^n=\R^p\times\R^q$ is \emph{of type $(p,q)$} if it is invariant under $O(p)\times O(q)$. Then $K=-K$. The bodies of type $(n-1,1)$ are exactly the origin-symmetric convex bodies of revolution about the last coordinate axis (Section~\ref{s:prelim}).
++Let $p,q\ge1$ and $n=p+q\ge3$. We say that a convex body $K\subset\R^n=\R^p\times\R^q$ is \emph{of type $(p,q)$} if it is invariant under $O(p)\times O(q)$. Then $K=-K$. A \emph{body of revolution} is a body that is invariant under all rotations that fix every point of some line, its axis. The bodies of type $(n-1,1)$ are exactly the origin-symmetric convex bodies of revolution about the last coordinate axis (Section~\ref{s:prelim}).
+ 
+ \begin{theorem}\label{thm:8}
+ Let $p,q\ge1$ and $n=p+q\ge3$, and let $K\subset\R^p\times\R^q$ be a convex body that is invariant under $O(p)\times O(q)$ and satisfies \eqref{P8} for some $C>0$. Then $K$ is an ellipsoid. In particular, for every $n\ge3$, every origin-symmetric convex body of revolution in $\R^n$ that satisfies \eqref{P8} is an ellipsoid.
+@@ -82,7 +82,7 @@
+ 
+ Here a circular cylinder is the image of $\{(X,y)\in\R^{n-1}\times\R:|X|\le a,\ |y|\le b\}$, $a,b>0$, under a rotation. No smoothness, strict convexity or closeness to an ellipsoid is assumed in these theorems. By linear invariance they also describe all solutions that are linear images of the bodies considered there.
+ 
+-The dimension $n=2$ is different. In the plane the only solutions of \eqref{P8} are the ellipses (Petty). The solutions of \eqref{P5} are the bodies bounded by Radon curves, which need not be ellipses, and every origin-symmetric body satisfies $\Pi^2K=4K$.
++The dimension $n=2$ is different. In the plane the only solutions of \eqref{P8} are the ellipses (see Section~\ref{ss:earlier}). The solutions of \eqref{P5} are the bodies bounded by Radon curves, which need not be ellipses, and every origin-symmetric body satisfies $\Pi^2K=4K$.
+ 
+ The following statement holds for all solutions of Problem~8. It is known in substance; see Section~\ref{ss:earlier}. For an origin-symmetric convex body $K$ let $IK$ be its intersection body, that is, the star body with radial function $\theta\mapsto|K\cap\theta^\perp|$, and let $K^\circ$ be the polar body. By Busemann's theorem \cite{Bus49} $IK$ is convex.
+ 
+@@ -112,15 +112,15 @@
+ So the normalized body is a ball and $K$ is an ellipsoid. In \eqref{P5} and \eqref{PP} one also has to show that $\sup\kappa<\infty$. For \eqref{PP} this step separates the strictly convex solutions from the cylinders, for which $\kappa$ takes all values in $(0,\infty)$. This is a sliding argument: a noncompact one-parameter group of symmetries is used to bring $K$ into an extremal position with respect to the ball. For $n=2$ the averages in the last step reduce to single values, and the argument breaks down for \eqref{P5} and \eqref{PP}, as it must. Section~\ref{s:prelim} contains the preliminaries; Theorems~\ref{thm:8}, \ref{thm:5} and~\ref{thm:Pi} are proved in Sections~\ref{s:8}, \ref{s:5} and~\ref{s:Pi}, and Proposition~\ref{prop:vol} in Section~\ref{s:vol}.
+ 
+ \subsection{Earlier work}\label{ss:earlier}
+-\emph{Problems 5 and 8.} Alfonseca, Nazarov, Ryabogin and Yaskin \cite[Theorem in \S1]{ANRY21} proved that for $n\ge3$ a solution of \eqref{P5} or \eqref{P8} that is sufficiently close to the Euclidean ball in the Banach--Mazur metric is an ellipsoid. They assume no symmetry besides $K=-K$; we assume a large symmetry group, but no closeness to the ball. The planar case of \eqref{P8} is due to Petty \cite[Theorem~5.6]{Pet55}, as quoted in \cite{ANRY21}; for Radon curves see \cite{Day47}. Equation \eqref{P5} says that $(IK)^\circ$ is a dilate of $K$. Milman, Shabelman and Yehudayoff \cite{MSY25} proved that for $n\ge3$ centred ellipsoids are the only star bodies for which $I^2K$ is a dilate of $K$. About Problem~5 they write that it ``remains open for $n\ge3$. We do not see how to extend our results in this direction'' \cite[\S9.2]{MSY25}.
++\emph{Problems 5 and 8.} Alfonseca, Nazarov, Ryabogin and Yaskin \cite[Theorem in \S1]{ANRY21} proved that for $n\ge3$ a solution of \eqref{P5} or \eqref{P8} that is sufficiently close to the Euclidean ball in the Banach--Mazur metric is an ellipsoid. They assume no symmetry besides $K=-K$; we assume a large symmetry group, but no closeness to the ball. That the solutions of \eqref{P8} in the plane are ellipses was stated by Petty \cite[Theorem~5.6]{Pet55}, as quoted in \cite{ANRY21}; a proof is given by Balestro, Martini and Shonoda \cite[Theorem~6.2]{BMS19}, who note that Petty gave none. For Radon curves see \cite{Day47}. Equation \eqref{P5} says that $(IK)^\circ$ is a dilate of $K$. Milman, Shabelman and Yehudayoff \cite{MSY25} proved that for $n\ge3$ centred ellipsoids are the only star bodies for which $I^2K$ is a dilate of $K$. About Problem~5 they write that it ``remains open for $n\ge3$. We do not see how to extend our results in this direction'' \cite[\S9.2]{MSY25}.
+ 
+-For bodies of revolution in even dimensions $n\ge4$, Theorem~\ref{thm:5} was proved in \cite[Theorem~H]{BP5}. The proof given there counts the crossings of the meridian of $K$ with the ellipse that has the same semi-axes, and it uses that for even $n$ the section function of a body of revolution can be inverted by a differential operator. For odd $n$ that paper settles only the bodies whose meridian is a Radon curve that is twice differentiable at the equator \cite[Theorem~E(d)]{BP5}. The present proof is shorter and does not depend on the parity of $n$; it covers all odd dimensions, including $n=3$. The results of \cite{BP5} on the faces of solutions without symmetry are independent of this paper.
++Double cones were excluded as solutions of \eqref{P5} by Martini and Mustafaev \cite[Theorem~8]{MM12}. For bodies of revolution in even dimensions $n\ge4$, Theorem~\ref{thm:5} was proved in \cite[Theorem~H]{BP5}. The proof given there counts the crossings of the meridian of $K$ with the ellipse that has the same semi-axes, and it uses that for even $n$ the section function of a body of revolution can be inverted by a differential operator. For odd $n$ that paper settles only the bodies whose meridian is a Radon curve that is twice differentiable at the equator \cite[Theorem~E(d)]{BP5}. The present proof is shorter and does not depend on the parity of $n$; it covers all odd dimensions, including $n=3$. The results of \cite{BP5} on the faces of solutions without symmetry are independent of this paper.
+ 
+-\emph{Projection bodies.} Weil \cite{Wei71} proved that the polytopes that satisfy \eqref{PP} are the linear images of cartesian products of segments and centrally symmetric polygons (as stated in \cite[\S1]{SZ17}). Near the ball, in suitable norms of the curvature function or of the support function, ellipsoids are the only solutions of \eqref{PP}, by theorems of Saroglou and Zvavitch \cite{SZ17} and of Ivaki \cite{Iva18}. For $n=3$ it was proved in \cite[Theorem~C]{PB} that a convex body of revolution that satisfies \eqref{PP} is a circular cylinder or strictly convex. The strictly convex case was settled there only under additional assumptions on the generating measure \cite[Theorem~F]{PB} and was left open in general \cite[Lemma~S in \S8]{PB}. Theorem~\ref{thm:Pi} settles it, in all dimensions; our proof for the cylinders is different from that in \cite{PB}. Petty's projection inequality for bodies of revolution, with its cases of equality, is the subject of the unrefereed preprint \cite{MS26}. It determines the minimizers of $|\Pi K||K|^{1-n}$ in this class, but not the solutions of \eqref{PP}: the cylinder is a solution and not a minimizer. The equation $\Pi K=cK^\circ$, which is treated in the unrefereed preprints \cite{Che26} and \cite{Zha26}, is a different one.
++\emph{Projection bodies.} Weil \cite{Wei71} proved that the polytopes that satisfy \eqref{PP} are the linear images of cartesian products of segments and centrally symmetric polygons (as stated in \cite[\S1]{SZ17}). Near the ball, in suitable norms of the curvature function or of the support function, ellipsoids are the only solutions of \eqref{PP}, by theorems of Saroglou and Zvavitch \cite{SZ17} and of Ivaki \cite{Iva18}; similar local results for other Minkowski valuations are due to Ortega-Moreno and Schuster \cite{OMS21}. Sharp inequalities between $K$ and $\Pi^2K$, one of them for bodies of revolution, were proved by Saroglou \cite{Sar15}. For $n=3$ it was proved in \cite[Theorem~C]{PB} that a convex body of revolution that satisfies \eqref{PP} is a circular cylinder or strictly convex. For strictly convex bodies only the equation $\Pi K=TK$ was treated there, under additional assumptions on the generating measure \cite[Theorem~F]{PB}; in general the question was left open \cite[Lemma~S in \S8]{PB}. Theorem~\ref{thm:Pi} settles it, in all dimensions; our proof for the cylinders is different from that in \cite{PB}. Proofs of Petty's conjectured inequality, which says that only ellipsoids minimize $|\Pi K||K|^{1-n}$, are given in unrefereed preprints of 2026: for $n=3$ in \cite{CFLXX26}, for bodies of revolution in \cite{MS26}, and for all $n\ge4$ in a preprint of September 2026 with the title ``Petty's projection-volume conjecture in dimensions at least four''. These results determine the minimizers, but not the solutions of \eqref{PP}: the cylinder is a solution and not a minimizer. The equation $\Pi K=cK^\circ$, which is treated in the unrefereed preprints \cite{Che26} and \cite{Zha26}, is a different one.
+ 
+ As far as we know, Theorem~\ref{thm:8}, Theorem~\ref{thm:5} for odd $n$ and for $p,q\ge2$, and Theorem~\ref{thm:Pi} for strictly convex bodies and for $n\ge4$ are new.
+ 
+-\emph{The volume product.} Let $N$ be an origin-symmetric convex body. The curvature image $\Lambda N$, introduced by Petty \cite{Pet85}, is the origin-symmetric convex body with curvature function $(|N|/|N^\circ|)\,h_N^{-n-1}$. Since $h_{(IK)^\circ}(\theta)=1/|K\cap\theta^\perp|$, equation \eqref{P8} says that $K$ is a dilate of $\Lambda N$ for $N=(IK)^\circ$. The inequality $|N||N^\circ|\le|\Lambda N||(\Lambda N)^\circ|$ goes back to Lutwak \cite{Lut86}. It is derived in this form in Ivaki \cite[\S1]{Iva20}, together with the statement that it is strict unless $N$ is a centred ellipsoid. The latter uses that a convex body with curvature function $c\,h_N^{-n-1}$ is an ellipsoid; Petty \cite{Pet85} proved this for $n=2$, for $C^2$ bodies and for bodies of revolution, and Marini and De Philippis \cite{MdP14} proved it without assumptions (see the introduction of \cite{MdP14}). For $N=(IK)^\circ$ this is Proposition~\ref{prop:vol}. We include the short proof in Section~\ref{s:vol}, because the inequality is of interest for Problem~8.
++\emph{The volume product.} Let $N$ be an origin-symmetric convex body. The curvature image $\Lambda N$, introduced by Petty \cite{Pet85}, is the origin-symmetric convex body with curvature function $(|N|/|N^\circ|)\,h_N^{-n-1}$. Since $h_{(IK)^\circ}(\theta)=1/|K\cap\theta^\perp|$, equation \eqref{P8} says that $K$ is a dilate of $\Lambda N$ for $N=(IK)^\circ$. The inequality $|N||N^\circ|\le|\Lambda N||(\Lambda N)^\circ|$ goes back to Lutwak \cite{Lut86}. It is derived in this form in Ivaki \cite[\S1]{Iva20}, together with the statement that it is strict unless $N$ is a centred ellipsoid. The latter uses that $N$ is an ellipsoid if its own curvature function is $c\,h_N^{-n-1}$ with a constant $c$; Petty \cite{Pet85} proved this for $n=2$, for $C^2$ bodies and for bodies of revolution, and Marini and De Philippis \cite{MdP14} proved it without assumptions (see the introduction of \cite{MdP14}). For $N=(IK)^\circ$ this is Proposition~\ref{prop:vol}. We include the short proof in Section~\ref{s:vol}, because the inequality is of interest for Problem~8.
+ 
+ \subsection{What stays open}
+ For bodies without the symmetries considered here, Problems 5 and 8 are open in every dimension $n\ge3$, except near the ellipsoids. The proofs in this paper use that $K$ is described by one function of one variable and that the maps $T_\lambda$ act on it; we have no substitute for this in general. The inequality
+@@ -135,7 +135,7 @@
+ \section{Preliminaries}\label{s:prelim}
+ 
+ \subsection{Notation and linear invariance}
+-Let $\la\cdot,\cdot\ra$ be the scalar product in $\R^n$, $B^m$ the unit ball of $\R^m$ and $\om_m=|B^m|$, with $\om_0=1$. The $k$-dimensional Hausdorff measure is $\cH^k$, and $\sigma=\cH^{n-1}$ on $S^{n-1}$. For a convex body $K\subset\R^n$ and a Borel set $E\subset S^{n-1}$, $S_K(E)$ is the $\cH^{n-1}$-measure of the set of all boundary points of $K$ that have an outer unit normal in $E$. We use the formula $V_1(K,L)=\frac1n\int h_L\,dS_K$ for the mixed volume $V_1(K,L)=V(K,\dots,K,L)$, with $V_1(K,K)=|K|$, and Minkowski's inequality $V_1(K,L)^n\ge|K|^{n-1}|L|$, in which equality holds if and only if $K$ and $L$ are homothetic \cite[Theorem~7.2.1]{Sch14}. If $S_K=S_L$, then $K$ and $L$ are translates of each other \cite[Theorem~8.1.1]{Sch14}. If $K=-K$, let $\rho_K(x)=\max\{t\ge0:tx\in K\}$, $x\ne0$, be the radial function, and
++Let $\la\cdot,\cdot\ra$ be the scalar product in $\R^n$, $B^m$ the unit ball of $\R^m$ and $\om_m=|B^m|$. The $k$-dimensional Hausdorff measure is $\cH^k$, and $\sigma=\cH^{n-1}$ on $S^{n-1}$. For a convex body $K\subset\R^n$ and a Borel set $E\subset S^{n-1}$, $S_K(E)$ is the $\cH^{n-1}$-measure of the set of all boundary points of $K$ that have an outer unit normal in $E$. We use the formula $V_1(K,L)=\frac1n\int h_L\,dS_K$ for the mixed volume $V_1(K,L)=V(K,\dots,K,L)$, with $V_1(K,K)=|K|$, and Minkowski's inequality $V_1(K,L)^n\ge|K|^{n-1}|L|$, in which equality holds if and only if $K$ and $L$ are homothetic \cite[Theorem~7.2.1]{Sch14}. If $S_K=S_L$, then $K$ and $L$ are translates of each other \cite[Theorem~8.1.1]{Sch14}. If $K=-K$, let $\rho_K(x)=\max\{t\ge0:tx\in K\}$, $x\ne0$, be the radial function, and
+ \[
+ A_K(x)=\lim_{\eps\to0}\frac1{2\eps}\big|\{y\in K:|\la x,y\ra|\le\eps\}\big|\qquad(x\ne0).
+ \]
+@@ -154,7 +154,7 @@
+ \[
+ \int g\,dS_{TK}=C|\det T|^2\int_{S^{n-1}}g(w)A_K(T^tw)^{n+1}\,d\sigma(w)=C|\det T|^{1-n}\int_{S^{n-1}}g\,A_{TK}^{n+1}\,d\sigma .
+ \]
+-The last claim follows from $\Pi(TK)=|\det T|\,T^{-t}\Pi K$ \cite[Section~4.1]{Gar06}, applied twice.
++The last claim follows from $\Pi(TK)=|\det T|\,T^{-t}\Pi K$ \cite[Theorem~4.1.5]{Gar06}, applied twice.
+ \end{proof}
+ 
+ \subsection{Meridians and contact pairs}\label{ss:mer}
+@@ -194,7 +194,7 @@
+ \begin{equation}\label{eq:kappa}
+ \kappa(\beta,\phi)=\frac{\tan\beta}{\tan\phi}=\frac{x\cos\phi}{z\sin\phi}\in[0,\infty].
+ \end{equation}
+-The numerator and the denominator of the last fraction do not vanish both: if $x=0$, then $\beta=0$, so $\phi>0$ and $z>0$; if $\cos\phi=0$, then $\beta<\frac\pi2$ and $z>0$. Let $\kappa^*(K)$ be the supremum of $\kappa$ over all these contact pairs. We have $\kappa^*(K)>0$, since otherwise $\phi=\frac\pi2$ for every contact pair with $\beta>0$, and $x$ would be equal to $R$ on $\partial M\cap\{x,z>0\}$, which is impossible for points near $(0,Z)$.
++The numerator and the denominator of the last fraction do not both vanish: if $x=0$, then $\beta=0$, so $\phi>0$ and $z>0$; if $\cos\phi=0$, then $\beta<\frac\pi2$ and $z>0$. Let $\kappa^*(K)$ be the supremum of $\kappa$ over all these contact pairs. We have $\kappa^*(K)>0$, since otherwise $\phi=\frac\pi2$ for every contact pair with $\beta>0$, and $x$ would be equal to $R$ on $\partial M\cap\{x,z>0\}$, which is impossible for points near $(0,Z)$.
+ 
+ For $\lambda>0$ let $T_\lambda(X,Y)=(X,\lambda Y)$. The body $T_\lambda K$ is of type $(p,q)$, and its meridian section is the image of $M$ under $(x,z)\mapsto(x,\lambda z)$. This map sends outer normal vectors $(\sin\phi,\cos\phi)$ to multiples of $(\sin\phi,\lambda^{-1}\cos\phi)$. So a contact pair $(\beta,\phi)$ of $K$ corresponds to the contact pair $(\tilde\beta,\tilde\phi)$ of $T_\lambda K$ with $\tan\tilde\beta=\lambda^{-1}\tan\beta$ and $\tan\tilde\phi=\lambda\tan\phi$, and
+ \begin{equation}\label{eq:scale}
+@@ -299,7 +299,7 @@
+ \end{proof}
+ 
+ \begin{remark}
+-The exponent $n+1$ in \eqref{P8} is used only for the linear invariance; the rest of the proof needs only that $f$ is a positive, continuous and nondecreasing function of $a$. The assumption $n\ge3$ is not used in the proof; for $p=q=1$ it shows that a planar convex body that is symmetric with respect to two orthogonal lines and satisfies \eqref{P8} is an ellipse.
++The exponent $n+1$ in \eqref{P8} is used only for the linear invariance; the rest of the proof needs only that $f$ is a positive, continuous and nondecreasing function of $a$. The assumption $n\ge3$ is not used in the proof; for $p=q=1$, where $S^2=1$ in \eqref{eq:sec}, it shows that a planar convex body that is symmetric with respect to two orthogonal lines and satisfies \eqref{P8} is an ellipse.
+ \end{remark}
+ 
+ \section{Problem 5: proof of Theorem~\ref{thm:5}}\label{s:5}
+@@ -349,7 +349,7 @@
+ \begin{equation}\label{eq:strict}
+ a(\phi')-a(\phi)\ge c\,(\sin^2\phi'-\sin^2\phi)\qquad(\phi_1\le\phi<\phi'\le\tfrac\pi2).
+ \end{equation}
+-Then there is $\delta>0$ such that $\kappa(\beta,\phi)\le1-\delta$ for all contact pairs with $\phi\ge\phi_1$ other than $(0,0)$ and $(\frac\pi2,\frac\pi2)$.
++Then there is $\delta\in(0,1)$ such that $\kappa(\beta,\phi)\le1-\delta$ for all contact pairs with $\phi\ge\phi_1$ other than $(0,0)$ and $(\frac\pi2,\frac\pi2)$.
+ \end{lemma}
+ 
+ \begin{proof}
+@@ -381,7 +381,7 @@
+ \[
+ I(y)=\frac1{2y^{3/2}}\int_0^y\tau^{1/2}\,G'(\tau)\,w\big((\tau/y)^{1/2}\big)\,d\tau\ge c\int_{\tau_1}^{\tau_2}G'(\tau)\,d\tau=c\,(G(\tau_2)-G(\tau_1)),
+ \]
+-because $\tau_1\le\tau$ and $\tau/y\le\tau_2/y_1<1$ for $\tau\in[\tau_1,\tau_2]$. So \eqref{eq:strict} holds with the number $\phi_1>0$ for which $\sin^2\phi_1=y_1$. By Lemma~\ref{lem:gap} there is $\delta>0$ with $\kappa\le1-\delta$ for all contact pairs with $\phi\ge\phi_1$ except $(\frac\pi2,\frac\pi2)$.
++because $\tau_1\le\tau$ and $\tau/y\le\tau_2/y_1<1$ for $\tau\in[\tau_1,\tau_2]$. So \eqref{eq:strict} holds with the number $\phi_1>0$ for which $\sin^2\phi_1=y_1$. By Lemma~\ref{lem:gap} there is $\delta\in(0,1)$ with $\kappa\le1-\delta$ for all contact pairs with $\phi\ge\phi_1$ except $(\frac\pi2,\frac\pi2)$.
+ 
+ Let $\beta\in(\phi_1,\frac\pi2)$ be a point at which $\rho$ is differentiable, and let $(\beta,\phi)$ be a contact pair. Then $\phi\ge\beta>\phi_1$ by Lemma~\ref{lem:norm}, so $\tan\phi\ge(1-\delta)^{-1}\tan\beta$. Since $\tan(\phi-\beta)$ increases with $\phi$,
+ \[
+@@ -400,7 +400,7 @@
+ 
+ \section{Projection bodies: proof of Theorem~\ref{thm:Pi}}\label{s:Pi}
+ 
+-Let $n\ge3$. In this section all bodies are of type $(n-1,1)$, that is, we take $p=n-1$ and $q=1$, and $\xi\in\R^{n-1}$ is a fixed unit vector. Outer normals of the meridian section $M_N$ of a body $N$ will be written as $(1,u)$, $0\le u<\infty$; in the notation of Section~\ref{ss:mer} this is a multiple of $e(\phi)$ with $u=\cot\phi$. Let $R_N$ and $Z_N$ be the numbers $R$ and $Z$ for $N$. Let $d_N\ge0$ and $e_N\ge0$ be the numbers for which
++Let $n\ge3$. In this section, except in Lemma~\ref{lem:FP}, all bodies are of type $(n-1,1)$, that is, we take $p=n-1$ and $q=1$, and $\xi\in\R^{n-1}$ is a fixed unit vector. Outer normals of the meridian section $M_N$ of a body $N$ will be written as $(1,u)$, $0\le u<\infty$; in the notation of Section~\ref{ss:mer} this is a multiple of $e(\phi)$ with $u=\cot\phi$. Let $R_N$ and $Z_N$ be the numbers $R$ and $Z$ for $N$. Let $d_N\ge0$ and $e_N\ge0$ be the numbers for which
+ \[
+ [-d_N,d_N]\times\{Z_N\}\quad\text{and}\quad\{R_N\}\times[-e_N,e_N]
+ \]
+@@ -538,7 +538,7 @@
+ \[
+ \int_{|y|<R_L}\Big|\frac{s_L(|y|,u_j)}{u_j}-t_L(|y|,u_j)\Big|\,dy\to0 .
+ \]
+-After passing to a subsequence, the integrand tends to $0$ for almost every $r=|y|\in(0,R_L)$. Fix such an $r$, and let $\zeta(x)=\max\{z:(x,z)\in M_L\}$. For $u\to0$ the point of $L_r$ with outer normal $(u,1)$ tends to $(0,\zeta(r))$, because $L$ is strictly convex. So $s_L(r,u_j)/u_j\to\zeta(r)$. By Lemma~\ref{lem:proj}(a), $(1,v_j)$ with $v_j=s_L(r,u_j)/(u_jx_j)$, $x_j=(r^2+s_L(r,u_j)^2)^{1/2}\to r$, is an outer normal of $M_L$ at $(x_j,t_L(r,u_j))\to(r,\zeta(r))$. In the limit, $(1,\zeta(r)/r)$ is an outer normal of $M_L$ at $(r,\zeta(r))$. If the concave function $\zeta$ is differentiable at $r$, it follows that $\zeta'(r)=-r/\zeta(r)$. So the derivative of $r^2+\zeta(r)^2$ is $0$ for almost every $r\in(0,R_L)$. This function is continuous on $[0,R_L]$ and locally Lipschitz on $(0,R_L)$, hence constant. So $L$ is a ball, and $K=c^{-1}\Pi L$ is a ball.
++After passing to a subsequence, the integrand tends to $0$ for almost every $r=|y|\in(0,R_L)$. Fix such an $r$, and let $\zeta(x)=\max\{z:(x,z)\in M_L\}$. For $u\to0$ the point of $L_r$ with outer normal $(u,1)$ tends to $(0,\zeta(r))$, because $L$ is strictly convex. So $s_L(r,u_j)/u_j\to\zeta(r)$. By Lemma~\ref{lem:proj}(a), $(1,v_j)$ with $v_j=s_L(r,u_j)/(u_jx_j)$, $x_j=(r^2+s_L(r,u_j)^2)^{1/2}\to r$, is an outer normal of $M_L$ at $(x_j,t_L(r,u_j))\to(r,\zeta(r))$. In the limit, $(1,\zeta(r)/r)$ is an outer normal of $M_L$ at $(r,\zeta(r))$. If the concave function $\zeta$ is differentiable at $r$, it follows that $\zeta'(r)=-r/\zeta(r)$. So the derivative of $r^2+\zeta(r)^2$ is $0$ for almost every $r\in(0,R_L)$. This function is continuous on $[0,R_L]$ and locally Lipschitz on $(0,R_L)$, hence constant, and $\zeta(R_L)=0$ because $L$ is strictly convex. So $M_L$ is the disc of radius $R_L$, $L$ is a ball, and $K=c^{-1}\Pi L$ is a ball.
+ 
+ If $\kappa_L(u_j)\to1$, we argue in the same way with \eqref{eq:meanL}, whose integrand is nonpositive because $\kappa_K\le1$, and with $z_L(u_j)=u_jx_L(u_j)/\kappa_L(u_j)\le R_Lu_j$. Now $K$ takes the place of $L$ in the argument, and we obtain directly that $K$ is a ball.
+ \end{proof}
+@@ -583,15 +583,19 @@
+ 
+ By Theorem~\ref{thm:8}, equality holds in Proposition~\ref{prop:vol} for all solutions of type $(p,q)$. So the proposition gives information only on solutions without such symmetries, if there are any.
+ 
+-\begin{thebibliography}{ANRY21}
++\begin{thebibliography}{CFLXX26}
+ 
+ \bibitem[ANRY21]{ANRY21} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin and V.~Yaskin, \emph{A solution to the fifth and the eighth Busemann--Petty problems in a small neighborhood of the Euclidean ball}, Adv. Math. \textbf{390} (2021), Paper No.~107920; arXiv:2101.08384.
+ 
++\bibitem[BMS19]{BMS19} V.~Balestro, H.~Martini and E.~Shonoda, \emph{Concepts of curvatures in normed planes}, Expo. Math. \textbf{37} (2019), no.~4, 347--381; arXiv:1702.01449.
++
+ \bibitem[BP56]{BP56} H.~Busemann and C.~M.~Petty, \emph{Problems on convex bodies}, Math. Scand. \textbf{4} (1956), 88--94.
+ 
+ \bibitem[Bus49]{Bus49} H.~Busemann, \emph{A theorem on convex bodies of the Brunn--Minkowski type}, Proc. Nat. Acad. Sci. U.S.A. \textbf{35} (1949), 27--31.
+ 
+-\bibitem[Che26]{Che26} S.~Chen, \emph{Fixed points of the polar projection body operator and its square}, preprint, hexagon:2611.00401, 2026.
++\bibitem[CFLXX26]{CFLXX26} S.~Chen, Y.~Feng, Y.~Li, D.~Xi and L.~Xu, \emph{Petty's conjectured projection inequality in dimension three}, preprint, 2026, doi:10.5281/zenodo.21828434.
++
++\bibitem[Che26]{Che26} S.~Chen, \emph{Fixed points of the polar projection body operator and its square}, preprint, hexagon:2611.00401, 2026; \url{https://hexagonmath.org/2611.00401}.
+ 
+ \bibitem[Day47]{Day47} M.~M.~Day, \emph{Some characterizations of inner-product spaces}, Trans. Amer. Math. Soc. \textbf{62} (1947), 320--337.
+ 
+@@ -611,14 +615,20 @@
+ 
+ \bibitem[MdP14]{MdP14} M.~Marini and G.~De Philippis, \emph{A note on Petty's theorem}, Kodai Math. J. \textbf{37} (2014), no.~3, 586--594.
+ 
++\bibitem[MM12]{MM12} H.~Martini and Z.~Mustafaev, \emph{On unit balls and isoperimetrices in normed spaces}, Colloq. Math. \textbf{127} (2012), no.~1, 133--142.
++
+ \bibitem[MS26]{MS26} F.~Mielke-Sulz, \emph{The Petty conjecture for convex bodies of revolution}, preprint, arXiv:2609.13517, 2026.
+ 
+ \bibitem[MSY25]{MSY25} E.~Milman, S.~Shabelman and A.~Yehudayoff, \emph{Fixed and periodic points of the intersection body operator}, Invent. Math. \textbf{241} (2025), no.~2, 509--558; arXiv:2408.08171.
+ 
++\bibitem[OMS21]{OMS21} O.~Ortega-Moreno and F.~E.~Schuster, \emph{Fixed points of Minkowski valuations}, Adv. Math. \textbf{392} (2021), Paper No.~108017; arXiv:2104.11552.
++
+ \bibitem[Pet55]{Pet55} C.~M.~Petty, \emph{On the geometry of the Minkowski plane}, Riv. Mat. Univ. Parma \textbf{6} (1955), 269--292.
+ 
+ \bibitem[Pet85]{Pet85} C.~M.~Petty, \emph{Affine isoperimetric problems}, in: Discrete Geometry and Convexity (New York, 1982), Ann. New York Acad. Sci. \textbf{440} (1985), 113--127.
+ 
++\bibitem[Sar15]{Sar15} C.~Saroglou, \emph{On the shape of a convex body with respect to its second projection body}, Adv. in Appl. Math. \textbf{67} (2015), 55--74; arXiv:1409.4347.
++
+ \bibitem[Sch14]{Sch14} R.~Schneider, \emph{Convex Bodies: The Brunn--Minkowski Theory}, 2nd expanded ed., Encyclopedia Math. Appl. \textbf{151}, Cambridge Univ. Press, Cambridge, 2014.
+ 
+ \bibitem[SZ17]{SZ17} C.~Saroglou and A.~Zvavitch, \emph{Iterations of the projection body operator and a remark on Petty's conjectured projection inequality}, J. Funct. Anal. \textbf{272} (2017), no.~2, 613--630; arXiv:1511.03381.

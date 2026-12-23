@@ -1,0 +1,1 @@
+cases 4000, with P x V < 0: 420; bound for T_+ violated: 0 (smallest T_+ + bound for P x V < 0: 5.467e+00); -a not convex in zeta: 0

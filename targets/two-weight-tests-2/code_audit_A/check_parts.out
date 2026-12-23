@@ -1,0 +1,7 @@
+(1) Lemma 5, one coordinate, exact: 4284 points, violations 0
+(2) Lemma 1, Step 4, exact: 7760 cases, violations 0
+(3) remark after Lemma 1: largest |int_R f| = 2.0e-03, largest int_R |f| = 1.32
+(4) Theorem 2: largest row sum 0.50, largest column sum 0.50, lower bound for A at j=14: 67108864
+(5) eps=0.01: T=1.0e-02, T^t=1.0e-01, A>=c*1.0e-01
+(5) eps=0.0001: T=1.0e-04, T^t=1.0e-02, A>=c*1.0e-02
+(5) eps=1e-06: T=1.0e-06, T^t=1.0e-03, A>=c*1.0e-03

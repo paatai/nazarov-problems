@@ -1,0 +1,110 @@
+--- a/main.tex
++++ b/main.tex
+@@ -72,7 +72,7 @@
+ \keywords{Gaussian fields, nodal sets, number of connected components, variance, central limit theorem, Kostlan polynomials, band-limited functions, random spherical harmonics}
+ 
+ \begin{abstract}
+-Let $f_L$ be Gaussian random functions on a closed manifold of dimension $m\ge2$ that vary on the scale $1/L$, and let $N(f_L)$ be the number of connected components of their zero sets. Nazarov and Sodin proved a law of large numbers for $N(f_L)$ and asked for an asymptotic formula, or a decent estimate, for the variance. We prove that $\Var N(f_L)\sim\sigma^2L^m$ with $0<\sigma^2<\infty$, and a central limit theorem, for ensembles that are smooth and non-degenerate in the scale $1/L$, have a bounded spectral density and correlations that are uniformly square integrable at large distances, and whose local limits have a spectral measure that is bounded below on an open set. Kostlan's ensemble, random real algebraic hypersurfaces, trigonometric polynomials with frequencies in the dilates of a fixed set, and band-limited functions on every closed manifold are of this kind. In general the variance is at most $CB_LL^m$, where $B_L$ is the constant in a Bessel inequality for the reproducing kernel space of $f_L$, and, under a condition on pairs of points, at least $c/\iint K_L^2$, where $K_L$ is the covariance kernel. For random spherical harmonics of degree $T$, and for random combinations of Laplace eigenfunctions with frequencies in $[T-w,T]$ with a large constant $w$, it lies between $cT^{m-1}$ and $CT^{m+1}$. For tame ensembles in the sense of Nazarov and Sodin with sufficiently smooth kernels the variance is $o(L^{2m})$, and no better bound holds in this generality; without the additional smoothness it can be infinite if $m\ge4$. We also show for a class of stationary Gaussian fields that a saddle point at the level zero does not join two unbounded components of the zero set.
++Let $f_L$ be Gaussian random functions on a closed manifold of dimension $m\ge2$ that vary on the scale $1/L$, and let $N(f_L)$ be the number of connected components of their zero sets. Nazarov and Sodin proved a law of large numbers for $N(f_L)$ and asked for an asymptotic formula, or a decent estimate, for the variance. We prove that $\Var N(f_L)\sim\sigma^2L^m$ with $0<\sigma^2<\infty$, and a central limit theorem, for ensembles that are smooth and non-degenerate in the scale $1/L$, have a bounded spectral density and correlations that are small in mean square at large distances, and whose local limits have a spectral measure that is bounded below on an open set. Kostlan's ensemble, random real algebraic hypersurfaces, trigonometric polynomials with frequencies in the dilates of a fixed set, and band-limited functions on every closed manifold are of this kind. In general the variance is at most $CB_LL^m$, where $B_L$ is the constant in a Bessel inequality for the reproducing kernel space of $f_L$, and, under a condition on pairs of points, at least $c/\iint K_L^2$, where $K_L$ is the covariance kernel. For random spherical harmonics of degree $T$, and for random combinations of Laplace eigenfunctions with frequencies in $[T-w,T]$ with a large constant $w$, it lies between $cT^{m-1}$ and $CT^{m+1}$. For tame ensembles in the sense of Nazarov and Sodin with sufficiently smooth kernels the variance is $o(L^{2m})$, and no better bound holds in this generality; without the additional smoothness it can be infinite if $m\ge4$. We also show for a class of stationary Gaussian fields that a saddle point at the level zero does not join two unbounded components of the zero set.
+ \end{abstract}
+ 
+ \maketitle
+@@ -101,13 +101,13 @@
+ \begin{itemize}
+ \item[(H1)$_k$] There is $A$ such that the derivatives of order at most $k$ in each variable of the covariance kernels $\E F_{L,p}(v)F_{L,p}(w)$, $|v|,|w|<1$, exist, are continuous, and are bounded by $A^2$, for all $L$ and $p\in X$.
+ \item[(H2)] There is $a>0$ with $\Cov U_L(p)\ge a^2I$ and $\Var(\partial_v\partial_wF_{L,p}(0)\,|\,U_L(p))\ge a^2$ for all $L$, all $p\in X$ and all unit vectors $v,w\in\R^m$.
+-\item[(H3)] $\sup_LB_L<\infty$, and, with $p\in X$ and separated sets $\cP$,
++\item[(H3)] $\sup_LB_L<\infty$, and
+ \[
+-\lim_{b\to\infty}\ \limsup_{L\to\infty}\ \sup_{p,\,\cP}\ \sum_{q\in\cP,\ d_L(p,q)\ge b}\ \sup_{d_L(q,q')\le1}|K_L(p,q')|^2=0 .
++\lim_{b\to\infty}\ \limsup_{L\to\infty}\ L^{-m}\iint_{d_L(p,q)\ge b}K_L(p,q)^2\,dV_L(p)\,dV_L(q)=0 .
+ \]
+ \item[(H4)] For almost every $p\in X$ the covariance kernels of $F_{L,p}$ converge pointwise on $\R^m\times\R^m$ to $k_p(v-w)$ as $L\to\infty$, where $k_p$ is the covariance function of a stationary Gaussian field $F_p$ on $\R^m$, and the spectral measure of $F_p$ is at least $\eps_p\one_{O_p}d\xi$ with some $\eps_p>0$ and some non-empty open set $O_p\subset\R^m$.
+ \end{itemize}
+-The spectral measure $\rho$ of a stationary field with covariance function $k$ is given by $k(x)=\int e^{ix\cdot\xi}d\rho(\xi)$. A field is \emph{normalized} if its variance is $1$ at every point. A family of normalized Gaussian functions $f_L$ on $X$, with $L$ in a countable set, is \emph{tame} \cite[Definitions~2--6]{NS16} if for large $L$ (H1)$_2$ holds and the covariance matrices of $\nabla F_{L,p}(0)$ are bounded below, uniformly in $p$, and if for almost every $p$ the kernels of $F_{L,p}$ converge pointwise to the covariance of a stationary field $F_p$ whose spectral measure has no atoms. In this case let $\nu(F_p)$ be the mean number of nodal components of $F_p$ per unit volume; then $n_\infty(X)=\int_X\nu(F_p)\,d\vol(p)$ \cite[Theorems~1 and~3]{NS16}.
++If (H4) holds and $B_L$ is bounded, the second part of (H3) means that $L^{-m}\iint K_L^2\,dV_LdV_L$ tends to $\int_X\int_{\R^m}k_p(x)^2\,dx\,d\vol(p)$, i.e.\ that no part of the $L^2$ norm of $K_L$ is lost in the local limits (Lemma~\ref{l:criteria}(c)). The spectral measure $\rho$ of a stationary field with covariance function $k$ is given by $k(x)=\int e^{ix\cdot\xi}d\rho(\xi)$. A field is \emph{normalized} if its variance is $1$ at every point. A family of normalized Gaussian functions $f_L$ on $X$, with $L$ in a countable set, is \emph{tame} \cite[Definitions~2--6]{NS16} if for large $L$ (H1)$_2$ holds and the covariance matrices of $\nabla F_{L,p}(0)$ are bounded below, uniformly in $p$, and if for almost every $p$ the kernels of $F_{L,p}$ converge pointwise to the covariance of a stationary field $F_p$ whose spectral measure has no atoms. In this case let $\nu(F_p)$ be the mean number of nodal components of $F_p$ per unit volume; then $n_\infty(X)=\int_X\nu(F_p)\,d\vol(p)$ \cite[Theorems~1 and~3]{NS16}.
+ 
+ \subsection{Results}
+ $C$ and $c$ denote positive constants which may change from line to line.
+@@ -673,9 +673,9 @@
+ \]
+ \end{proof}
+ 
+-By (H3) and Section~\ref{ss:conv}
++As $B_L$ is bounded, we have by Section~\ref{ss:conv}
+ \begin{equation}\label{eq:tail}
+-\sup_{p}\int_XK_L(p,q)^2dV_L(q)\le C,\qquad\lim_{b\to\infty}\limsup_{L\to\infty}\sup_p\int_{d_L(p,q)\ge b}K_L(p,q)^2dV_L(q)=0 .
++\sup_{p\in X}\int_XK_L(p,q)^2\,dV_L(q)\le C .
+ \end{equation}
+ 
+ \subsection{The variance}
+@@ -690,7 +690,7 @@
+ \end{lemma}
+ 
+ \begin{proof}
+-The expression on the left is $L^{-m}\iint K_L(p,q)\,a_L(p,q)\,dV_L(p)dV_L(q)$ with $a_L(p,q)=\E\tilde\Theta_g(p)\tilde\Theta_g(q)$. By the Cauchy--Schwarz inequality and Lemma~\ref{l:decor} the pairs with $d_L(p,q)\ge b$ contribute at most $C_*\sup_p(\int_{d_L(p,q)\ge b}K_L(p,q)^2dV_L(q))^{1/2}$, which by \eqref{eq:tail} is small for large $b$, uniformly in $L\ge L(b)$. Fix $b$. The pairs with $d_L(p,q)<b$ contribute
++The expression on the left is $L^{-m}\iint K_L(p,q)\,a_L(p,q)\,dV_L(p)dV_L(q)$ with $a_L(p,q)=\E\tilde\Theta_g(p)\tilde\Theta_g(q)$. By Lemma~\ref{l:decor} $L^{-m}\iint a_L^2\,dV_LdV_L\le C_*$. So by the Cauchy--Schwarz inequality the pairs with $d_L(p,q)\ge b$ contribute at most $C_*(L^{-m}\iint_{d_L(p,q)\ge b}K_L^2\,dV_LdV_L)^{1/2}$, which by (H3) is small for large $b$, uniformly in $L\ge L(b)$. Fix $b$. The pairs with $d_L(p,q)<b$ contribute
+ \[
+ \int_Xd\vol(p)\int_{|x|<b}K_L(p,E_p(x))\,a_L(p,E_p(x))\,(1+o(1))\,dx .
+ \]
+@@ -781,15 +781,18 @@
+ 
+ \textup{(b)} If $|K_L(p,q)|\le A(1+d_L(p,q))^{-\beta}$ for all $L,p,q$ with some $\beta>m$, then \textup{(H3)} holds. If also \textup{(H2)} holds and the kernels of $F_{L,p}$ converge pointwise to the covariance of a stationary field $F_p$, then the spectral measure of $F_p$ has the property in \textup{(H4)}.
+ 
+-\textup{(c)} Let $Q$, $\varphi_j$, $\nu_j$, $A_1$ be as in Lemma~\ref{l:ell}, for each $L$, $f_L=\sum_jb_j\xi_j\varphi_j$ with $b_j^2\le A_1L^{-m}$, and for $0\le i\le m$ let $K_L^{(i)}(p,q)=\sum_j\nu_j^ib_j^2\varphi_j(p)\varphi_j(q)$. Suppose that there are functions $k_i\in L^2(\R^m)$ with $K_L^{(i)}(p,E_p(v))\to k_i(v)$ and $\int_XK_L^{(i)}(p,q)^2dV_L(q)\to\int_{\R^m}k_i^2dx$, uniformly in $p\in X$ and in $v$ on compact sets. Then \textup{(H3)} holds.
++\textup{(c)} Let $\sup_LB_L<\infty$ and let \textup{(H4)} hold. Then the second part of \textup{(H3)} is equivalent to
++\[
++\lim_{L\to\infty}L^{-m}\iint_{X\times X}K_L(p,q)^2\,dV_L(p)\,dV_L(q)=\int_X\int_{\R^m}k_p(x)^2\,dx\,d\vol(p) .
++\]
+ \end{lemma}
+ 
+ \begin{proof}
+ (a) Only (H2) has to be shown. By the convergence and compactness it is enough that for the field $F$ the matrix $\Cov U_F(0)$ is positive definite and $\Var(\partial_v\partial_wF(0)|U_F(0))>0$ for unit vectors $v,w$. If not, a polynomial $\alpha+i\beta\cdot\xi-\gamma(v\cdot\xi)(w\cdot\xi)$ that is not $0$ would vanish on $O$.
+ 
+-(b) $B_L$ is bounded by the proof of Theorem~\ref{t:upper}(a) in Section~\ref{s:upper}, and the sum in (H3) is at most $Cb^{m-\beta}$. In the second case $k_p$ is integrable. So the spectral measure of $F_p$ has a continuous density. It is not identically $0$, since $k_p(0)\ge a^2$ by (H2).
++(b) $B_L$ is bounded by the proof of Theorem~\ref{t:upper}(a) in Section~\ref{s:upper}, and the upper limit in (H3) is at most $Cb^{m-2\beta}$. In the second case $k_p$ is integrable. So the spectral measure of $F_p$ has a continuous density. It is not identically $0$, since $k_p(0)\ge a^2$ by (H2).
+ 
+-(c) $B_L$ is bounded by Lemma~\ref{l:ell}. Fix $p$ and let $h=K_L(p,\cdot)=K_L^{(0)}(p,\cdot)$. Then $Q^ih=K_L^{(i)}(p,\cdot)$, and by \eqref{eq:ell} the sum in (H3) is at most $C\sum_{i\le m}\int_{d_L(p,q)\ge b-2}K_L^{(i)}(p,q)^2dV_L(q)$. The integral over all of $X$ tends to $\int k_i^2dx$, and the integral over $d_L(p,q)<b-2$ tends to $\int_{|x|<b-2}k_i^2dx$. So the upper limit in (H3) is at most $C\sum_{i\le m}\int_{|x|\ge b-2}k_i^2dx$, which tends to $0$ as $b\to\infty$.
++(c) By Section~\ref{ss:conv} $\int_XK_L(p,q)^2dV_L(q)\le C$. So by (H4) and dominated convergence the part of the integral on the left with $d_L(p,q)<b$, multiplied by $L^{-m}$, tends to $\mathsf n(b)=\int_X\int_{|x|<b}k_p(x)^2\,dx\,d\vol(p)\le C$ as $L\to\infty$, for every $b$. As $b\to\infty$, $\mathsf n(b)$ increases to the right side, which is therefore finite, and the claim follows.
+ \end{proof}
+ 
+ \subsection{Kostlan's ensemble}
+@@ -829,21 +832,20 @@
+ \end{proof}
+ 
+ \begin{proof}[Proof of Theorem~\ref{t:examples}\textup{(c)}]
+-Consider $T^{-m/2}f_T$ with the covariance kernel $K_T[\chi_T^2]$, $L=T$. The functions $w_T(s)=s^{2i}\chi_T(s)^2$, $0\le i\le m$, and their squares satisfy the assumptions of Lemma~\ref{l:mult}. So the local kernels converge to $k_{\chi^2}(v-w)$. By Helly's theorem $\chi$ is almost everywhere equal to a function of bounded variation $\bar\chi$. There is a point of continuity $s_0>0$ of $\bar\chi$ with $\bar\chi(s_0)\ne0$; so the spectral density $(2\pi)^{-m}\chi(|\xi|)^2$ is almost everywhere bounded below on an open set. By Lemma~\ref{l:criteria}(a) (H1)$_k$, (H2) and (H4) hold for large $T$. For (H3) we use Lemma~\ref{l:criteria}(c) with $Q=T^{-2}P$, $\nu_j=(\tau_j/T)^2$ and $b_j^2=T^{-m}\chi_T(\tau_j/T)^2$; only the $j$ with $\tau_j\le AT$ occur. Here $K_L^{(i)}=K_T[s^{2i}\chi_T^2]\to k_i:=k_{s^{2i}\chi^2}$, and
+-\begin{align*}
+-\int_XK_L^{(i)}(p,q)^2\,dV_T(q)&=T^{-m}\sum_j\Bigl(\frac{\tau_j}T\Bigr)^{4i}\chi_T\Bigl(\frac{\tau_j}T\Bigr)^4\varphi_j(p)^2=K_T\bigl[(s^{2i}\chi_T^2)^2\bigr](p,p)\\
+-&\to(2\pi)^{-m}\int_{\R^m}|\xi|^{4i}\chi(|\xi|)^4\,d\xi=\int_{\R^m}k_i^2\,dx
+-\end{align*}
+-uniformly in $p$, by Lemma~\ref{l:mult} and Plancherel's theorem. The limit field is isotropic and does not depend on $X$, $V$ and $p$. So Theorem~\ref{t:clt} gives the claim with $\sigma_\chi^2=\sigma^2(F)$. In the example $\chi_T$ is the indicator function of $[(\alpha^2+c_V/T^2)^{1/2},(1+c_V/T^2)^{1/2}]$, which tends to $\one_{[\alpha,1]}$ almost everywhere.
++Consider $T^{-m/2}f_T$ with the covariance kernel $K_T[\chi_T^2]$, $L=T$. The functions $\chi_T^2$ and $\chi_T^4$ satisfy the assumptions of Lemma~\ref{l:mult}. So the local kernels converge to $k_{\chi^2}(v-w)$. By Helly's theorem $\chi$ is almost everywhere equal to a function of bounded variation $\bar\chi$. There is a point of continuity $s_0>0$ of $\bar\chi$ with $\bar\chi(s_0)\ne0$; so the spectral density $(2\pi)^{-m}\chi(|\xi|)^2$ is almost everywhere bounded below on an open set. By Lemma~\ref{l:criteria}(a) (H1)$_k$, (H2) and (H4) hold for large $T$. The Bessel constants are bounded by Lemma~\ref{l:ell} with $Q=T^{-2}P$ and $b_j^2=T^{-m}\chi_T(\tau_j/T)^2$; only the $j$ with $\tau_j\le AT$ occur. By orthogonality, Lemma~\ref{l:mult} for $\chi_T^4$ and Plancherel's theorem
++\[
++T^{-m}\iint_{X\times X}K_T[\chi_T^2]^2\,dV_TdV_T=\int_XK_T[\chi_T^4](p,p)\,d\vol(p)\to\frac{\vol(X)}{(2\pi)^m}\int_{\R^m}\chi(|\xi|)^4\,d\xi=\vol(X)\int_{\R^m}k_{\chi^2}(x)^2\,dx .
++\]
++So (H3) holds by Lemma~\ref{l:criteria}(c). The limit field is isotropic and does not depend on $X$, $V$ and $p$. So Theorem~\ref{t:clt} gives the claim with $\sigma_\chi^2=\sigma^2(F)$. In the example $\chi_T$ is the indicator function of $[(\alpha^2+c_V/T^2)^{1/2},(1+c_V/T^2)^{1/2}]$, which tends to $\one_{[\alpha,1]}$ almost everywhere.
+ \end{proof}
+ 
+ \subsection{Trigonometric polynomials}\label{ss:trig}
+ \begin{proof}[Proof of Theorem~\ref{t:examples}\textup{(d)}]
+-The covariance kernel of $L^{-m/2}f_L$ is $K_L(x,y)=L^{-m}\sum_{k\in\Z^m}w(k/L)\cos(k\cdot(x-y))$ with $w=\chi^2$, which is bounded with compact support and continuous almost everywhere, i.e.\ Riemann integrable. So by Riemann sums the local kernels converge to $k(u-v)$, $k(x)=\int w(\xi)\cos(\xi\cdot x)\,d\xi$, with all derivatives, uniformly on compact sets. At a point of continuity of $\chi$ with $\chi\ne0$, which exists because $\chi$ is not zero almost everywhere, $w$ is bounded below in a neighbourhood. So Lemma~\ref{l:criteria}(a) applies. For (H3) we use Lemma~\ref{l:criteria}(c) with $Q=-L^{-2}\Delta$ and the functions $\cos k\cdot x$, $\sin k\cdot x$, normalized. Here $K_L^{(i)}(x,y)=L^{-m}\sum_k|k/L|^{2i}w(k/L)\cos(k\cdot(x-y))$ converges in the same way to $k_i(x)=\int|\xi|^{2i}w(\xi)\cos(\xi\cdot x)\,d\xi$, and by Parseval's formula
++The covariance kernel of $L^{-m/2}f_L$ is $K_L(x,y)=L^{-m}\sum_{k\in\Z^m}w(k/L)\cos(k\cdot(x-y))$ with $w=\chi^2$, which is bounded with compact support and continuous almost everywhere, i.e.\ Riemann integrable. So by Riemann sums the local kernels converge to $k(u-v)$, $k(x)=\int w(\xi)\cos(\xi\cdot x)\,d\xi$, with all derivatives, uniformly on compact sets. At a point of continuity of $\chi$ with $\chi\ne0$, which exists because $\chi$ is not zero almost everywhere, $w$ is bounded below in a neighbourhood. So Lemma~\ref{l:criteria}(a) applies. The Bessel constants are bounded by Lemma~\ref{l:ell} with $Q=-L^{-2}\Delta$ and the functions $\cos k\cdot x$, $\sin k\cdot x$, normalized. By Parseval's formula
+ \[
+-\int_{\T^m}K_L^{(i)}(x,y)^2\,dV_L(y)=(2\pi)^mL^{-m}\sum_k\Bigl|\frac kL\Bigr|^{4i}w\Bigl(\frac kL\Bigr)^2\to(2\pi)^m\int|\xi|^{4i}w(\xi)^2\,d\xi=\int_{\R^m}k_i^2\,dx .
++L^{-m}\iint_{\T^m\times\T^m}K_L^2\,dV_LdV_L=(2\pi)^{2m}L^{-m}\sum_kw\Bigl(\frac kL\Bigr)^2\to(2\pi)^{2m}\int w(\xi)^2\,d\xi=\vol(\T^m)\int_{\R^m}k(x)^2\,dx .
+ \]
+-So Theorem~\ref{t:clt} applies, with $\sigma^2=(2\pi)^m\sigma^2(F)$, where $F$ has the covariance function $k$. The indicator function of a bounded Jordan measurable set is continuous almost everywhere.
++So (H3) holds by Lemma~\ref{l:criteria}(c), and Theorem~\ref{t:clt} applies, with $\sigma^2=(2\pi)^m\sigma^2(F)$, where $F$ has the covariance function $k$. The indicator function of a bounded Jordan measurable set is continuous almost everywhere.
+ \end{proof}
+ 
+ \subsection{The second part of \textup{(H3)} cannot be dropped}\label{ss:drop}
+@@ -1072,7 +1074,7 @@
+ \end{proof}
+ 
+ \begin{remark}\label{r:pos}
+-Theorem~\ref{t:lower} gives a second proof of $\sigma^2>0$ in Theorem~\ref{t:clt}, which does not use \cite[Theorem~4]{IvL}. Let (H1)$_4$, (H2), (H3), (H4) hold. The variance function $K_L(p,p)$ is bounded below and bounded in $C^4$ in the scale $1/L$, and near almost every $p$ it converges to $k_p(0)$; so we may assume that $f_L$ is normalized. Then $\kappa_L\le CL^{-m}$ by \eqref{eq:tail}. For almost every $p$ the reproducing kernel space of $F_p$ is dense in $C^1$ on compact sets (see Section~\ref{ss:tameb}); so $F_p$ has with positive probability a nodal component in $B_1$, and (i) of Theorem~\ref{t:lower} holds. By (H3) $|K_L(p,q)|$ is small, uniformly in $p$, if $d_L(p,q)$ and $L$ are large, and by interpolation the same is true for the derivatives of order at most $1$. For $r\le|x|\le b$ the matrix $\Cov(U_L(p),U_L(E_p(x)))$ converges for almost every $p$ to $\Cov(U_{F_p}(0),U_{F_p}(x))$, uniformly in $x$ up to the choice of the frame at $E_p(x)$, and the limit is bounded below by Lemma~\ref{l:limits}(a). So (ii) holds as well, and $\Var N(f_L)\ge cL^m$ for large $L$.
++Theorem~\ref{t:lower} gives a second proof of $\sigma^2>0$ in Theorem~\ref{t:clt}, which does not use \cite[Theorem~4]{IvL}, if the correlations tend to $0$ uniformly at large distances. Let (H1)$_4$, (H2), (H3), (H4) hold. The variance function $K_L(p,p)$ is bounded below and bounded in $C^4$ in the scale $1/L$, and near almost every $p$ it converges to $k_p(0)$; so we may assume that $f_L$ is normalized. Then $\kappa_L\le CL^{-m}$ by \eqref{eq:tail}. For almost every $p$ the reproducing kernel space of $F_p$ is dense in $C^1$ on compact sets (see Section~\ref{ss:tameb}); so $F_p$ has with positive probability a nodal component in $B_1$, and (i) of Theorem~\ref{t:lower} holds. Suppose that $|K_L(p,q)|$ is small, uniformly in $p$ and $q$, if $d_L(p,q)$ and $L$ are large. By interpolation the same is true for the derivatives of order at most $1$. For $r\le|x|\le b$ the matrix $\Cov(U_L(p),U_L(E_p(x)))$ converges for almost every $p$ to $\Cov(U_{F_p}(0),U_{F_p}(x))$, uniformly in $x$ up to the choice of the frame at $E_p(x)$, and the limit is bounded below by Lemma~\ref{l:limits}(a). So (ii) holds as well, and $\Var N(f_L)\ge cL^m$ for large $L$.
+ \end{remark}
+ 
+ \section{Ensembles with a concentrated spectrum}\label{s:conc}

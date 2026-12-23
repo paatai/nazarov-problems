@@ -1,0 +1,716 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Lebesgue constants of Leja points in the plane: the disc, convex arcs and general compact sets},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\Dbar}{\overline{\mathbb{D}}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\capa}{\operatorname{cap}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\one}{\mathbf{1}}
+
+\begin{document}
+
+\title[Lebesgue constants of Leja points in the plane]{Lebesgue constants of Leja points in the plane:\\ the disc, convex arcs and general compact sets}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 41A05; Secondary 30C85, 31A15, 41A10}
+\keywords{Leja points, pseudo Leja sequences, Lebesgue constants, Lagrange interpolation, Green function, uniformly perfect sets, convex curves, harmonic measure, logarithmic energy}
+
+\begin{abstract}
+Andrievskii and Nazarov proved that the Lebesgue constants $\Lambda_n$ of Leja sequences, and of $\tau$-Leja sequences, of a uniformly perfect compact set $K\subset\R$ grow at most polynomially. Their proof rests on a Key Lemma for points of the line, which fails for general points of the plane. We prove three results for compact $K\subset\C$. First, if $K$ lies between a circle and the closed disc bounded by it, then $\Lambda_n\le n^{C_\tau}$ for every $\tau$-Leja sequence of $K$, for every $\tau\in(0,1]$ and every starting point; the exponent depends only on $\tau$, and the points may lie in the open disc. Second, the Key Lemma holds, with other constants, for points on a convex arc whose chord directions lie in an angle of size at most $\pi/4$. The arc may have corners, even a dense set of them. Hence $\Lambda_n$ grows at most polynomially for all $\tau$-Leja sequences of all uniformly perfect subsets of such arcs, for instance of the bent segment $[e^{i\beta},0]\cup[0,1]$ with $3\pi/4\le\beta\le\pi$. Third, let $K$ have a H\"older continuous Green function; this holds for every uniformly perfect $K\subset\C$. Then $\Lambda_n\le\exp(C\sqrt n\log n)$, the nodal polynomials satisfy $\|w_n\|_K\le(\capa K)^n\exp(C\log^2n)$, and most of the fundamental Lagrange polynomials have polynomially bounded norms. Polynomial growth of $\Lambda_n$ for general uniformly perfect sets in the plane remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Leja points and Lebesgue constants}
+Let $K\subset\C$ be an infinite compact set and let $\|f\|_K=\max_K|f|$. For points $x_0,x_1,\dots$ of $K$ we put
+\[
+w_0=1,\qquad w_m(z)=\prod_{j<m}(z-x_j)\quad(m\ge1).
+\]
+Let $0<\tau\le1$. The sequence $(x_j)_{j\ge0}$ is a \emph{$\tau$-Leja sequence} of $K$ (\emph{$\tau$-quasi Leja} in \cite{AN}) if $x_0\in K$ is arbitrary and
+\begin{equation}\label{eq:leja}
+|w_m(x_m)|\ge\tau\,\|w_m\|_K\qquad(m\ge1).
+\end{equation}
+For $\tau=1$ this is a \emph{Leja sequence} \cite{Le}. Since $K$ is infinite, $\|w_m\|_K>0$, so $w_m(x_m)\ne0$ and the points $x_j$ are pairwise distinct. The \emph{fundamental Lagrange polynomials} of the nodes $x_0,\dots,x_{n-1}$ and the \emph{Lebesgue constant} are
+\[
+L_{k,n}(z)=\prod_{j<n,\ j\ne k}\frac{z-x_j}{x_k-x_j}=\frac{w_n(z)}{(z-x_k)\,w_n'(x_k)},\qquad \Lambda_n=\max_{z\in K}\sum_{k<n}|L_{k,n}(z)| .
+\]
+$\Lambda_n$ is the norm of the interpolation operator $f\mapsto\sum_{k<n}f(x_k)L_{k,n}$ on $C(K)$. If $K$ has positive capacity, let $\Omega$ be the unbounded component of $\C\setminus K$, let $g$ be the Green function of $\Omega$ with pole at $\infty$, extended by $0$ to $\C\setminus\Omega$, and put
+\begin{equation}\label{eq:G}
+G(\delta)=\max\{g(z):\dist(z,K)\le2\delta\}\qquad(\delta>0).
+\end{equation}
+
+Andrievskii and Nazarov \cite{AN} proved that for every regular compact $K\subset\R$, every $\tau$-Leja sequence of $K$, every $n\ge1$ and every $\delta>0$
+\begin{equation}\label{eq:AN}
+\Lambda_n\le\frac{2n}{\tau^2}\Bigl[\frac{\diam K}{\tau\delta}\,e^{nG(\delta)}\Bigr]^{\kappa},\qquad\kappa=\frac98+\frac2\lambda\log\frac1\tau,
+\end{equation}
+where $\lambda=0.2456\dots$ is the positive root of $e^{e^\lambda}(e^\lambda-1)=1$. A compact set $K$ with more than one point is \emph{uniformly perfect} if there is $\gamma\in(0,1)$ such that $K$ contains a point $\zeta$ with $\gamma r\le|\zeta-x|\le r$ for all $x\in K$ and $0<r<\diam K$. Then $G(\delta)=O(\delta^b)$ for some $b>0$, and $\Lambda_n$ grows at most polynomially by \eqref{eq:AN}. The proof has two parts. One part, valid in $\C$, reduces the norms of the $L_{k,n}$ to a quantity $I_\tau$, defined in \eqref{eq:I} below, of the points $x_k,\dots,x_{n-1},x$. The other part is the \emph{Key Lemma}, a bound for $I_\tau$ for points of the real line. The authors write \cite[Section~2]{AN}:
+\begin{quote}
+The disadvantage of our technique is that it is unclear how to generalize it to the complex setting. The main obstacle is that the Key Lemma (Lemma~2) fails for complex points and we do not know a good substitute for it.
+\end{quote}
+We ask for bounds of $\Lambda_n$ for compact sets $K\subset\C$, in particular for polynomial growth on uniformly perfect sets.
+
+\subsection{Results}
+Let $\D$ be the open unit disc and $\T$ its boundary.
+
+\begin{theorem}\label{thm:disc}
+For every $\tau\in(0,1]$ there is a constant $C_\tau$, depending only on $\tau$, such that for every compact set $K$ with $\T\subset K\subset\Dbar$ and every $\tau$-Leja sequence of $K$
+\[
+\Lambda_n\le n^{C_\tau}\qquad(n\ge2).
+\]
+The starting point $x_0\in K$ is arbitrary, and the points $x_j$ may lie in $\D$.
+\end{theorem}
+
+By similarity the same holds for every compact set between a circle and the closed disc bounded by it. For the sets of Theorem~\ref{thm:disc} we have $G(\delta)=\log(1+2\delta)$ and hence $\diam(K)\,e^{nG(\delta)}/(\tau\delta)\ge4n/\tau$ for every $\delta>0$; so for these sets Theorem~\ref{thm:disc} is, up to the value of the exponent, the analogue of \eqref{eq:AN}.
+
+For $q\ge1$ and points $x_0,\dots,x_q\in\C$ with $x_j\ne x_0$ for $1\le j\le q$ let, as in \cite[(3.1)]{AN},
+\begin{equation}\label{eq:I}
+I_\tau(x_0,\dots,x_q)=\min\ \tau^{-m}\,\frac{\prod_{l=0}^{m-1}\prod_{n_l\le j<n_{l+1}}|x_{n_{l+1}}-x_j|}{\prod_{j=1}^q|x_0-x_j|},
+\end{equation}
+where the minimum is over all $m\ge1$ and all $0=n_0<n_1<\dots<n_m=q$. A \emph{convex arc of turning at most $\theta$}, $0\le\theta<\pi/2$, is the image under a rigid motion of $\C$ of the graph $\{t+ih(t):t\in J\}$ of a convex function $h$ on a compact interval $J$ of positive length, such that the directions of all chords of the graph lie in an interval of length at most $\theta$. Here the direction of the chord from $u$ to $v$, $\re u<\re v$, is the argument of $v-u$ in $(-\pi/2,\pi/2)$. Such an arc may have corners, even at a dense set of its points.
+
+\begin{theorem}\label{thm:convex}
+Let $\Gamma\subset\C$ be a convex arc of turning at most $\pi/4$, $0<\tau\le1$, $q\ge1$ and $0<\Delta\le D$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item If $x_0,\dots,x_q\in\Gamma$, $x_j\ne x_0$ and $|x_j-x_0|\le D$ for $1\le j\le q$, and $|x_j-x_0|\ge\Delta$ for $1\le j\le q-1$, then
+\begin{equation}\label{eq:key}
+I_\tau(x_0,\dots,x_q)\le\frac4{\tau^2}\Bigl(\frac D\Delta\Bigr)^{8+15\log(1/\tau)} .
+\end{equation}
+\item If $K\subset\Gamma$ is an infinite regular compact set and $(x_j)$ is a $\tau$-Leja sequence of $K$, then for all $n\ge2$ and $\delta>0$
+\[
+\Lambda_n\le\frac{4n}{\tau^2}\Bigl[\frac{\diam K}{\tau\delta}\,e^{nG(\delta)}\Bigr]^{8+15\log(1/\tau)} .
+\]
+If $K$ is uniformly perfect, there is a constant $C$, depending only on $K$ and $\tau$, such that $\Lambda_n\le Cn^C$ and $|w_n'(x_k)|\ge\|w_n\|_K/(Cn^C)$ for all $n\ge1$ and $0\le k<n$.
+\end{enumerate}
+\end{theorem}
+
+Part (i) is the Key Lemma of \cite{AN} for points of $\Gamma$, with other constants. As in \cite{AN}, only a lower bound for the distances from $x_0$ is assumed; no lower bound for the mutual distances of $x_1,\dots,x_q$, and none for $|x_q-x_0|$, is needed. Examples for part (ii) are the bent segment $[e^{i\beta},0]\cup[0,1]$ with $3\pi/4\le\beta\le\pi$; the set $\cC\cup e^{i\beta}\cC$ with these $\beta$ and the middle-third Cantor set $\cC$, since a finite union of uniformly perfect sets is uniformly perfect; and every uniformly perfect compact subset of a convex polygonal arc of turning at most $\pi/4$.
+
+For general sets we use the following hypothesis.
+
+\medskip
+\noindent\textbf{(H)} \emph{$c:=\capa K>0$, and there are $A\ge1$ and $b\in(0,1]$ such that $g(z)\le A\dist(z,K)^b$ whenever $\dist(z,K)\le1$.}
+
+\medskip
+\noindent Every uniformly perfect compact set satisfies \textup{(H)}: this follows from \cite[Theorem~1.7 and pp.~562--563]{CT} and a capacity estimate of Pommerenke \cite{Pom}.
+
+\begin{theorem}\label{thm:general}
+Let $K$ satisfy \textup{(H)}. There is a constant $C$, depending only on $A$, $b$, $\tau$ and $c$, such that every $\tau$-Leja sequence of $K$ satisfies
+\begin{align}
+c^m&\le\|w_m\|_K\le c^m\exp(C\log^2m)&&(m\ge2),\label{eq:norms}\\
+\Lambda_n&\le\exp(C\sqrt n\,\log n)&&(n\ge2).\label{eq:Lambda}
+\end{align}
+\end{theorem}
+
+\begin{theorem}\label{thm:most}
+Let $K$ satisfy \textup{(H)}. There is a constant $C$, depending only on $A$, $b$, $\tau$ and $c$, such that for every $\tau$-Leja sequence of $K$ and all $n\ge2$
+\begin{equation}\label{eq:geo}
+n^{-C}\,\frac{\|w_n\|_K}{c^n}\le\Bigl(\prod_{k<n}\|L_{k,n}\|_K\Bigr)^{1/n}\le n^{C}\,\frac{\|w_n\|_K}{c^n}\le\exp(C\log^2n),
+\end{equation}
+and such that for all $N\ge2$ and $\eps\in(0,1)$ all but at most $\eps N^2$ of the pairs $(k,n)$ with $k<n\le N$ satisfy $\|L_{k,n}\|_K\le N^{C/\eps}$.
+\end{theorem}
+
+Theorem~\ref{thm:most} does not bound the largest of the norms $\|L_{k,n}\|_K$, and it gives no new bound for $\Lambda_n$. Under (H), polynomial growth of $\Lambda_n$ is equivalent to a lower bound for the derivatives of the nodal polynomials at the nodes, and it implies polynomial growth of $\|w_n\|_K/c^n$; see Proposition~\ref{prop:crit}. The bound \eqref{eq:norms} also gives the asymptotics of $w_n$ outside $K$ with a polylogarithmic error; see Proposition~\ref{prop:off}.
+
+\subsection{Previous work}
+For $K\subset\R$, Pouchol \cite{Po} (an unrefereed preprint) improves the exponent in the Key Lemma and obtains $\Lambda_n=O(n^{1+\gamma})$ with $\gamma\approx0.6304$ for Leja sequences of finite unions of intervals. The same preprint proves, for all $\tau$, that $\limsup_n\Lambda_n(W_n(K)/n)^{1/2}\ge2^{-1/2}$ for every nonpolar compact $K\subset\C$, where $W_n(K)$ is the $n$-th Widom factor.
+
+In the plane, $\Lambda_n^{1/n}\to1$ is known for every $\tau$ and every compact $K$ of positive capacity (Totik \cite{To}); for $\tau=1$ and sets with piecewise $C^2$ outer boundary this is due to Taylor and Totik \cite{TT}. These theorems give no rate. For the closed unit disc, $\tau=1$ and a starting point on the circle, Calvi and Phung \cite{CP} proved $\Lambda_n=O(n\log n)$, Chkifa \cite{Ch} $\Lambda_n\le2n$, and Ouna\"ies \cite{Ou} $\Lambda_n\le n$; Irigoyen \cite{Ir} showed that all $\|L_{k,n}\|_{\Dbar}$ are bounded in this case. Irigoyen \cite{Ir} and Calvi and Phung \cite{CP} also treat the images of such Leja sequences under exterior conformal maps of Alper-smooth Jordan curves; these images are in general not Leja sequences of the image curve. The $\tau$-Leja sequences are the pseudo Leja sequences of constant growth $1/\tau$ of Bia{\l}as-Cie\.z and Calvi \cite{BCC}; for $\tau<1$ their points may lie inside $K$. On regular compact subsets of a circle, a bound of the form \eqref{eq:AN} with the exponent $2\kappa$ in place of $\kappa$ was obtained in \cite{PI} by a M\"obius transfer to the line; the same paper shows that a Key Lemma for mutually separated points fails in the closed disc.
+
+For Leja sequences with a H\"older continuous Green function, Pritsker \cite[Theorem~2.2 and Corollary~2.3]{Pr} proved $\|w_n\|_K\le c^n\exp(C\sqrt n\,\log n)$, with two-sided bounds of the same precision for $|w_n|$ where $g>1/n$. The proof of Steinerberger's theorem on the discrepancy of Leja points on the circle \cite[Theorem~2]{St} shows that there the averages of $\log\|w_n\|$ over $n\le N$ are $O(\log N)$. G\"otz \cite{Goe} estimated the discrepancy of Leja points on quasiconformal curves. For other interpolation points on an arc that consists of two segments, Chui and Zhong \cite{CZ} report numerical values of the Lebesgue constant of order $\log^2n$.
+
+As far as we know, Theorems \ref{thm:disc}--\ref{thm:most} are new, apart from the special cases described above. In Theorem~\ref{thm:convex}\,(ii) these are the subsets of segments and of circular arcs. In Theorem~\ref{thm:disc} there are three. For $\tau=1$ and a starting point on the circle better exponents are known. For $K=\T$ and every $\tau$ the bound is contained in \cite[Theorem~B]{PI}. For $\tau=1$ and a starting point in $\D$ it was proved in \cite[Theorem~C]{PI}, with an exponent that depends on the starting point. Theorem~\ref{thm:disc} answers \cite[Problem~10.4]{PI}, which asks for the case $K=\Dbar$, $\tau<1$; and \eqref{eq:dder} with $k=0$ answers the second question of \cite[Problem~10.5]{PI}.
+
+\subsection{On the proofs}
+In the proof of \cite{AN} a \emph{reference point} is moved along the nodes $x_{n-1},x_{n-2},\dots,x_k$, and the move from the current reference point $X$ to $x_j$ costs a factor $\tau^{-1}$, by \eqref{eq:leja}. The Key Lemma compares the product of the $|X-x_j|$ with the product of the $|x_k-x_j|$. On the line one keeps one reference point on each side of $x_k$, with weights inversely proportional to the distances, and takes a weighted geometric mean over the admissible choices between them. We use the probabilistic form of this mean due to Pouchol \cite[Section~3.1]{Po}, in which the choices are random.
+
+For Theorem~\ref{thm:convex} we use a pair $P$, $Q$ of reference points on the two sides of $x_0$, with weights inversely proportional to $|P-x_0|$ and $|Q-x_0|$. Their weighted mean $Z$ is then the foot of the bisector of the angle at $x_0$ on the segment $[P,Q]$. For a point $x$ of $\Gamma$ beyond $P$ or $Q$ the function $\log|x-p|$ is concave for $p\in[P,Q]$, because the turning is at most $\pi/4$, and convexity of $\Gamma$ gives $|x-Z|\le|x-x_0|$. So the averaged comparison costs nothing at such points.
+
+For Theorem~\ref{thm:disc} the nodes in $\D$ are the difficulty. By the Poisson--Jensen formula, a node $x_m\in\D$ sees, in harmonic measure, almost only points of $\T$ at which $|w_m|$ is nearly maximal; these points, which need not be nodes, serve as reference points. In half-plane coordinates the comparison function of \cite{AN} is not of one sign, but its sum over any hyperbolically separated set of nodes that satisfies the conditions of our switching rules is bounded.
+
+Theorem~\ref{thm:general} uses an energy argument of Pritsker \cite{Pr} and averages of $\log\|w_n\|_K$ over windows of indices that end at $n$; for windows that start at $0$ this is an argument of Steinerberger \cite{St}. Theorem~\ref{thm:most} is a short consequence.
+
+\subsection{Open questions}
+(a) Polynomial growth of $\Lambda_n$ for all uniformly perfect $K\subset\C$. Among the sets that our methods do not cover are the boundary of a square, bent segments $[e^{i\beta},0]\cup[0,1]$ with $0<\beta<3\pi/4$, and sets whose outer boundary has cusps.
+(b) A bound $\|w_n\|_K\le c^nn^C$ under (H). By Proposition~\ref{prop:crit} it is necessary for (a).
+(c) A bound $\Lambda_n\le\exp(C\log^Cn)$ under (H). (Note added on 22 December 2026: this bound is proved in \cite{PD} for all $\tau$-Leja sequences on the outer boundary of $K$ if this boundary is uniformly perfect and the equilibrium measure of $K$ is doubling on it. This includes the boundary of a square, all other Jordan polygons and the bent segments in (a). In general the question is open.)
+(d) Does a bound of the form \eqref{eq:key}, with other constants, hold for points on an analytic Jordan curve that is not a circle, or on the union of two disjoint circles, if in addition $|x_i-x_j|\ge\Delta$ for all $0\le i<j<q$? These are Problems~10.3 and~10.2 of \cite{PI}. For circles the answer is yes \cite{PI}, and for convex arcs of turning at most $\pi/4$ it is yes, without the additional separation, by Theorem~\ref{thm:convex}.
+
+\section{Preliminaries}\label{sec:prelim}
+
+Put $\ell=\log(1/\tau)\ge0$. Let $\mu$ be the equilibrium measure of $K$ and $V=\log(1/c)$. For a finite measure $\nu$ with compact support let $U^\nu(z)=\int\log\frac1{|z-t|}\,d\nu(t)$, let $I(\nu,\sigma)=\int U^\nu d\sigma$ and $I(\nu)=I(\nu,\nu)$. We use the following facts for a regular compact set $K$, that is, a set $K$ of positive capacity for which $g$ is continuous on $\C$; by (H) every $K$ satisfying (H) is regular.
+\begin{enumerate}[label=\textup{(P\arabic*)},leftmargin=*]
+\item If $p$ is a polynomial of degree at most $m$, then $|p(z)|\le\|p\|_Ke^{mg(z)}$ for $z\in\C$.
+\item If $p$ is a monic polynomial of degree $m$, then $\|p\|_K\ge c^m$.
+\item $U^\mu(z)=V-g(z)$ for all $z\in\C$; in particular $U^\mu=V$ on $K$, and $I(\mu)=V$.
+\end{enumerate}
+(P3): $U^\mu=V-g$ in $\Omega$, and $U^\mu=V$ at every regular point of $\partial\Omega$ by Frostman's theorem. Here all points of $\partial\Omega$ are regular; so $U^\mu$ is continuous on $\partial\Omega\supset\operatorname{supp}\mu$, hence on $\C$, and by the maximum principle $U^\mu=V$ on $\C\setminus\Omega$. For (P1), $\log|p|-\log\|p\|_K-mg$ is subharmonic in $\Omega$ and bounded above near $\infty$, and its upper limits at $\partial\Omega$ are at most $0$; the maximum principle gives (P1) in $\Omega$, and in the bounded components of $\C\setminus K$ it is the maximum principle for $p$. (P2) follows from (P1) and $g(z)=\log|z|+V+o(1)$ as $z\to\infty$.
+
+\begin{lemma}[{\cite[Lemma~1]{AN}}]\label{lem:sep}
+Let $K$ be regular, $(x_j)$ a $\tau$-Leja sequence of $K$, $n\ge2$ and $\delta>0$. Then $|x_i-x_k|\ge\tau\delta e^{-nG(\delta)}$ for $0\le i\ne k<n$.
+\end{lemma}
+
+\begin{proof}
+Let $i<k$ and $p=w_k$. By (P1), $|p|\le\|p\|_Ke^{kG(\delta)}$ on the disc $|z-x_k|\le2\delta$, so $|p'|\le\delta^{-1}\|p\|_Ke^{kG(\delta)}$ on $|z-x_k|\le\delta$ by Cauchy's estimate. If $|x_i-x_k|<\tau\delta e^{-kG(\delta)}$, then $|p(x_i)|>|p(x_k)|-\tau\|p\|_K\ge0$ by \eqref{eq:leja}, which contradicts $p(x_i)=0$.
+\end{proof}
+
+Under (H) we take $\delta=\frac12n^{-1/b}$. Then $G(\delta)\le A(2\delta)^b=A/n$, so
+\begin{equation}\label{eq:sep}
+|x_i-x_k|\ge\tfrac\tau2e^{-A}n^{-1/b}\qquad(0\le i\ne k<n).
+\end{equation}
+
+\begin{lemma}\label{lem:div}
+Let $K$ satisfy \textup{(H)}, let $(x_j)$ be a $\tau$-Leja sequence of $K$, $n\ge1$ and $k<n$. Then $\|w_n/(z-x_k)\|_K\le e^An^{1/b}\|w_n\|_K$, and therefore
+\begin{equation}\label{eq:Lup}
+1\le\|L_{k,n}\|_K\le e^An^{1/b}\,\frac{\|w_n\|_K}{|w_n'(x_k)|}.
+\end{equation}
+Moreover, if $\zeta\in K$ and $|w_n(\zeta)|=\|w_n\|_K$, then
+\begin{equation}\label{eq:Llow}
+|L_{k,n}(\zeta)|\ge\frac{\|w_n\|_K}{\diam(K)\,|w_n'(x_k)|}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $r=n^{-1/b}\le1$ and $q=w_n/(z-x_k)$. If $z\in K$ and $|z-x_k|\ge r$, then $|q(z)|\le n^{1/b}\|w_n\|_K$. If $|z-x_k|<r$, then by the maximum principle $|q(z)|\le r^{-1}\max_{|\zeta-x_k|=r}|w_n(\zeta)|\le n^{1/b}e^{nAr^b}\|w_n\|_K$ by (P1) and (H). Since $q(x_k)=w_n'(x_k)$ and $L_{k,n}(x_k)=1$, this gives \eqref{eq:Lup}. In \eqref{eq:Llow}, $w_n(\zeta)\ne0$, so $\zeta\ne x_k$, and $|L_{k,n}(\zeta)|=\|w_n\|_K/(|\zeta-x_k||w_n'(x_k)|)$.
+\end{proof}
+
+We also use the identities
+\begin{equation}\label{eq:products}
+\prod_{k<n}|w_n'(x_k)|=\prod_{i<j<n}|x_i-x_j|^2=\prod_{1\le j<n}|w_j(x_j)|^2,\qquad\prod_{k<n}|x_n-x_k|=|w_n(x_n)| .
+\end{equation}
+
+\section{General compact sets}\label{sec:general}
+
+In this section $K$ satisfies (H). For $a\in\C$ and $0<r\le1$ let $\sigma_{a,r}$ be the uniform probability measure on the circle $|z-a|=r$. Its potential is $U^{\sigma_{a,r}}(z)=\min(\log\frac1{|z-a|},\log\frac1r)$. By superharmonicity of $z\mapsto\log\frac1{|z-a'|}$, its mean over the circle $|z-a|=r$ is at most $\log\frac1{|a-a'|}$, with equality if $|a-a'|\ge2r$, since the function is then harmonic in $|z-a|\le r$ and coincides with $U^{\sigma_{a',r}}$ on the circle. Hence
+\begin{equation}\label{eq:circles}
+I(\sigma_{a,r},\sigma_{a',r})\le\min\Bigl(\log\frac1{|a-a'|},\log\frac1r\Bigr),\quad\text{and}\quad I(\sigma_{a,r},\sigma_{a',r})=\log\frac1{|a-a'|}\ \text{ if }|a-a'|\ge2r .
+\end{equation}
+
+\subsection{Norms of the nodal polynomials}
+
+\begin{lemma}\label{lem:block}
+Let $y_1,\dots,y_k\in K$ be distinct and $0<r\le1$. Then
+\begin{equation}\label{eq:block}
+\sum_{i<j}\log|y_i-y_j|\le\frac12\Bigl(k^2\log c+k^2Ar^b+k\log\frac1r\Bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $K_r=\{z:\dist(z,K)\le r\}$, $U$ the unbounded component of $\C\setminus K_r$ and $g_r$ its Green function with pole at $\infty$. Then $U\subset\Omega$. The function $h=g-Ar^b-g_r$ is harmonic in $U$ and has a removable singularity at $\infty$ with value $\log\capa K_r-\log c-Ar^b$. By (H), $g\le Ar^b$ on $K_r$, and $g_r\ge0$; so the upper limits of $h$ at $\partial U$ are at most $0$, and $h\le0$. Hence $\capa K_r\le ce^{Ar^b}$. The measure $\nu=\frac1k\sum_i\sigma_{y_i,r}$ lives on $K_r$, so $I(\nu)\ge\log(1/\capa K_r)\ge V-Ar^b$. By \eqref{eq:circles}, $k^2I(\nu)\le k\log\frac1r-2\sum_{i<j}\log|y_i-y_j|$, and the claim follows.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:norms}]
+The lower bound is (P2). Let $\beta_m=\log(\|w_m\|_K/c^m)\ge0$, so $\beta_0=0$. Let $N\ge2$ and $0\le a<m\le N$. For $a\le i<m$ we have $\log\|w_i\|_K\le\ell+\log|w_i(x_i)|$ (trivially for $i=0$) and $|w_i(x_i)|=|w_a(x_i)|\prod_{a\le j<i}|x_i-x_j|\le\|w_a\|_K\prod_{a\le j<i}|x_i-x_j|$. We sum over $i$ and use Lemma~\ref{lem:block} with $r=N^{-1/b}$ for the $k=m-a\le N$ points $x_a,\dots,x_{m-1}$. Since $k^2r^b\le k$,
+\[
+\sum_{i=a}^{m-1}\log\|w_i\|_K\le k\ell+k\log\|w_a\|_K+\frac{k^2}2\log c+\frac{kA}2+\frac k{2b}\log N .
+\]
+We subtract $\sum_{i=a}^{m-1}i\log c=\bigl(ka+\frac{k(k-1)}2\bigr)\log c$ and divide by $k$. This gives, with a constant $C_1$ that depends only on $A$, $b$, $\tau$ and $c$,
+\begin{equation}\label{eq:avg}
+\frac1{m-a}\sum_{i=a}^{m-1}\beta_i\le\beta_a+C_1\log N\qquad(0\le a<m\le N,\ N\ge2).
+\end{equation}
+Let $N\ge2$, $n=N-1$, and let $B_t$ be the mean of $\beta_{n-t},\dots,\beta_n$, $0\le t\le n$. By \eqref{eq:avg}, $B_t\le\beta_{n-t}+C_1\log N$. Since $(t+1)B_t=tB_{t-1}+\beta_{n-t}$, it follows that $B_{t-1}\le B_t+\frac{C_1}t\log N$ for $1\le t\le n$. Summation over $t$ gives $\beta_n=B_0\le B_n+C_1\log N\sum_{t\le n}\frac1t$, and $B_n\le C_1\log N$ by \eqref{eq:avg} with $a=0$, because $\beta_0=0$. So $\beta_{N-1}\le C\log^2N$, and for $m\ge2$ we take $N=m+1$.
+\end{proof}
+
+\subsection{The Lebesgue constants}
+Let $n\ge2$, let $r=\frac\tau4e^{-A}n^{-1/b}$, and write $\sigma_a=\sigma_{a,r}$. In this subsection $C$ depends only on $A$, $b$, $\tau$, $c$. By \eqref{eq:sep} the nodes $x_i$, $i<n$, have mutual distances at least $2r$. Put $\nu=\frac1n\sum_{j<n}\sigma_{x_j}$. By \eqref{eq:circles} and \eqref{eq:products},
+\[
+n^2I(\nu)=n\log\frac1r-2\sum_{i<j<n}\log|x_i-x_j|=n\log\frac1r-2\sum_{j=1}^{n-1}\log|w_j(x_j)|\le n\log\frac1r+n(n-1)V+2n\ell,
+\]
+because $|w_j(x_j)|\ge\tau\|w_j\|_K\ge\tau c^j$. Hence $I(\nu)\le V+C\frac{\log n}n$. The measures $\nu$ and $\sigma_a$, $a\in K$, live on the set where $\dist(z,K)\le r$, so $g\le Ar^b\le A/n$ on their supports, and by (P3)
+\begin{equation}\label{eq:mix}
+V-\frac An\le I(\nu,\mu)\le V,\qquad V-\frac An\le I(\sigma_a,\mu)\le V\quad(a\in K).
+\end{equation}
+So $I(\nu-\mu)=I(\nu)-2I(\nu,\mu)+V\le C\frac{\log n}n$ and $I(\sigma_a-\mu)=\log\frac1r-2I(\sigma_a,\mu)+V\le C\log n$ for $a\in K$. The energy $I$ is nonnegative on signed measures of total mass $0$ with compact support and finite energy \cite[Lemma~I.1.8]{ST}; so the Cauchy--Schwarz inequality gives, uniformly for $a\in K$,
+\[
+\bigl|I(\sigma_a,\nu)-I(\sigma_a,\mu)-I(\nu,\mu)+V\bigr|\le I(\sigma_a-\mu)^{1/2}I(\nu-\mu)^{1/2}\le\frac{C\log n}{\sqrt n},
+\]
+and by \eqref{eq:mix}
+\begin{equation}\label{eq:energy}
+\sum_{j<n}I(\sigma_a,\sigma_{x_j})=nI(\sigma_a,\nu)=nV+O(\sqrt n\,\log n).
+\end{equation}
+By \eqref{eq:circles} the terms of this sum are at most $\log\frac1{|a-x_j|}$. If $a=x_k$, then they are equal to it for $j\ne k$, and the term with $j=k$ is $\log\frac1r$. Hence
+\[
+\log\|w_n\|_K\le n\log c+C\sqrt n\,\log n,\qquad\log|w_n'(x_k)|\ge n\log c-C\sqrt n\,\log n\quad(k<n),
+\]
+since $\log|w_n(a)|=-\sum_{j<n}\log\frac1{|a-x_j|}$ and $\log|w_n'(x_k)|=-\sum_{j\ne k}\log\frac1{|x_k-x_j|}$. With \eqref{eq:Lup} and $\Lambda_n\le n\max_k\|L_{k,n}\|_K$ this proves \eqref{eq:Lambda}. \qed
+
+\subsection{Most of the fundamental polynomials}
+\begin{proof}[Proof of Theorem~\ref{thm:most}]
+Let $G_n=(\prod_{k<n}\|L_{k,n}\|_K)^{1/n}$ and $n\ge2$. By \eqref{eq:Lup} and \eqref{eq:products}, and since $|L_{k,n}(x_n)|=|w_n(x_n)|/(|x_n-x_k||w_n'(x_k)|)$,
+\[
+\Bigl(|w_n(x_n)|^{n-1}\prod_{1\le j<n}|w_j(x_j)|^{-2}\Bigr)^{1/n}\le G_n\le e^An^{1/b}\|w_n\|_K\Bigl(\prod_{1\le j<n}|w_j(x_j)|\Bigr)^{-2/n} .
+\]
+By \eqref{eq:leja}, $\log|w_j(x_j)|=j\log c+\beta_j-\theta_j$ with $0\le\theta_j\le\ell$. So
+\[
+\log G_n=\beta_n-\frac2n\sum_{1\le j<n}\beta_j+O(\log n);
+\]
+in the lower bound we also used $\beta_n/n\le C$, which follows from \eqref{eq:norms}. By \eqref{eq:avg} with $a=0$ and $N=n$, $\frac1n\sum_{j<n}\beta_j\le C\log n$. Hence $|\log G_n-\beta_n|\le C\log n$, and with \eqref{eq:norms} this is \eqref{eq:geo}.
+
+Let $N\ge2$. Since $G_1=1$, \eqref{eq:geo} gives $\sum_{n\le N}n\log G_n\le\sum_{n\le N}n(\beta_n+C\log n)\le N\sum_{n\le N}\beta_n+CN^2\log N$, and $\sum_{n\le N}\beta_n\le C(N+1)\log(N+1)$ by \eqref{eq:avg} with $a=0$ and $m=N+1$. So $\sum_{k<n\le N}\log\|L_{k,n}\|_K\le CN^2\log N$. All terms are nonnegative by \eqref{eq:Lup}. Hence at most $\eps N^2$ of them exceed $\frac C\eps\log N$.
+\end{proof}
+
+\begin{remark}
+The product formula for the values $|L_{k,n}(x_n)|$ is used by Pouchol \cite[(12)]{Po} for a lower bound of $\Lambda_n$. For Leja sequences of the disc started on the circle all the $\|L_{k,n}\|_K$ are bounded \cite{Ir}.
+\end{remark}
+
+\subsection{A criterion, and the nodal polynomials outside \texorpdfstring{$K$}{K}}
+
+\begin{proposition}\label{prop:crit}
+Let $K$ satisfy \textup{(H)} and let $(x_j)$ be a $\tau$-Leja sequence of $K$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item There is $C$ with $\Lambda_n\le n^C$ for all $n\ge2$ if and only if there is $C'$ with $|w_n'(x_k)|\ge n^{-C'}\|w_n\|_K$ for all $n\ge2$ and $k<n$.
+\item If $\Lambda_n\le n^C$ for all $n\ge2$, then $\|w_n\|_K\le c^nn^{C'}$ for all $n\ge2$ and some $C'$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) If the lower bound for the derivatives holds, then \eqref{eq:Lup} gives $\Lambda_n\le n\max_k\|L_{k,n}\|_K\le e^An^{1+1/b+C'}$. If $\Lambda_n\le n^C$, then \eqref{eq:Llow} gives $|w_n'(x_k)|\ge\|w_n\|_K/(n^C\diam K)$.
+
+(ii) Let $T_n$ be a monic polynomial of degree $n$ with minimal norm on $K$. The polynomial $T_n-\sum_{k<n}T_n(x_k)L_{k,n}$ is monic of degree $n$ and vanishes at $x_0,\dots,x_{n-1}$, so it is $w_n$, and $\|w_n\|_K\le(1+\Lambda_n)\|T_n\|_K$. Let $y_1,\dots,y_n\in K$ maximize $\prod_{i<j}|y_i-y_j|$; they are distinct. Put $F_n(z)=\prod_i(z-y_i)$. For $z\in K$ and every $i$ the maximality gives $\prod_{j\ne i}|z-y_j|\le|F_n'(y_i)|$, so $|F_n(z)|\le\diam(K)|F_n'(y_i)|$. Taking the geometric mean over $i$ and using Lemma~\ref{lem:block} with $k=n$ and $r=n^{-1/b}$,
+\[
+\|T_n\|_K\le\|F_n\|_K\le\diam(K)\exp\Bigl(\frac2n\sum_{i<j}\log|y_i-y_j|\Bigr)\le\diam(K)\,e^An^{1/b}c^n .
+\]
+\end{proof}
+
+\begin{proposition}\label{prop:off}
+Let $K$ satisfy \textup{(H)} and let $(x_j)$ be a $\tau$-Leja sequence of $K$. For every compact subset $F$ of $\Omega$ there is $C_F$ with
+\[
+\bigl|\log|w_n(z)|-n\bigl(g(z)+\log c\bigr)\bigr|\le C_F\log^2n\qquad(z\in F,\ n\ge2).
+\]
+For every fixed $m\ge1$, $\sum_{j<n}x_j^m=n\int t^m\,d\mu(t)+O(\log^2n)$ as $n\to\infty$.
+\end{proposition}
+
+\begin{proof}
+The function $h=n(g+\log c)+\beta_n-\log|w_n|$ is harmonic in $\Omega$, since all nodes are in $K$, and it is nonnegative by (P1). At $\infty$ it has a removable singularity with value $\beta_n$. By Harnack's inequality for the domain $\Omega\cup\{\infty\}$ of the sphere there is $H=H(F)$ with $0\le h\le H\beta_n$ on $F$; for polynomials of this kind this is due to Siciak \cite[(2.12)]{Si}. Since $\log|w_n|-n(g+\log c)=\beta_n-h$ and $\beta_n\le C\log^2n$ by \eqref{eq:norms}, the first claim follows.
+
+Let $R=1+\max_K|t|$ and $|z|\ge R$. Then $\log|w_n(z)|=n\log|z|-\re\sum_{m\ge1}\frac{p_m}{mz^m}$ with $p_m=\sum_{j<n}x_j^m$, and by (P3) $g(z)+\log c=\int\log|z-t|\,d\mu(t)=\log|z|-\re\sum_{m\ge1}\frac{q_m}{mz^m}$ with $q_m=\int t^m\,d\mu(t)$. By the first claim with $F=\{|z|=R\}$, the function
+\[
+\log|w_n(z)|-n(g(z)+\log c)=-\re\sum_{m\ge1}\frac{p_m-nq_m}{mz^m}
+\]
+is $O(\log^2n)$ on $|z|=R$. Its Fourier coefficient of index $-m$ on this circle has modulus $|p_m-nq_m|/(2mR^m)$, so $|p_m-nq_m|\le2mR^mC_F\log^2n$.
+\end{proof}
+
+For Leja points ($\tau=1$) the first claim with the error $O(\sqrt n\,\log n)$, uniformly for $g(z)>1/n$, and the second one with the error $O((n\log n)^{1/2})$ are due to Pritsker \cite[Theorem~2.2, Corollaries~2.3 and~2.5]{Pr}.
+
+\section{Convex arcs}\label{sec:convex}
+
+\subsection{Reduction to the quantity \texorpdfstring{$I_\tau$}{I}}
+The following is from \cite[Section~3]{AN}; the argument does not use that the points are real.
+
+\begin{lemma}\label{lem:red}
+Let $(x_j)$ be a $\tau$-Leja sequence of $K$, $0\le k<n$ and $x\in K\setminus\{x_k\}$. Then $|L_{k,n}(x)|\le I_\tau(x_k,x_{k+1},\dots,x_{n-1},x)$.
+\end{lemma}
+
+\begin{proof}
+Let $q=n-k$, $y_i=x_{k+i}$ for $0\le i<q$ and $y_q=x$. Let $0=n_0<\dots<n_m=q$ and $P_l=|w_{k+n_l}(y_{n_l})|$. For $1\le l\le m$, $P_l=|w_{k+n_{l-1}}(y_{n_l})|\prod_{n_{l-1}\le i<n_l}|y_{n_l}-y_i|$, and $|w_{k+n_{l-1}}(y_{n_l})|\le\tau^{-1}P_{l-1}$ by \eqref{eq:leja}; if $k+n_{l-1}=0$, this holds because $w_0=1$. So
+\[
+|w_n(x)|=P_m\le\tau^{-m}|w_k(x_k)|\prod_{l=0}^{m-1}\prod_{n_l\le i<n_{l+1}}|y_{n_{l+1}}-y_i| .
+\]
+Divide by $|x-x_k||w_n'(x_k)|=|w_k(x_k)|\prod_{i=1}^q|y_0-y_i|$ and take the minimum over the choices of $n_1,\dots,n_{m-1}$.
+\end{proof}
+
+\subsection{Two geometric inequalities}
+Let $\Gamma$ be a convex arc of turning at most $\pi/4$. We may assume that $\Gamma$ is the graph of a convex function and that $x_0=0\in\Gamma$. For $u,v\in\Gamma$ write $u\prec v$ if $\re u<\re v$, and let $\psi(u,v)$ be the direction of $v-u$. All $\psi(u,v)$ lie in an interval $\Psi$ of length at most $\pi/4$, and by convexity
+\begin{equation}\label{eq:conv}
+\psi(u,v)\le\psi(v,w)\qquad\text{if }u\prec v\prec w .
+\end{equation}
+A point $x\in\Gamma\setminus\{0\}$ is \emph{right} if $0\prec x$ and \emph{left} if $x\prec0$. The reflection $z\mapsto-\bar z$ maps $\Gamma$ to a convex arc of the same turning and exchanges right and left. Put $\eta=2/15$.
+
+\begin{lemma}\label{lem:oneside}
+Let $x,y\in\Gamma$ be both right or both left. Then $|x-y|\le\max(|x|,|y|)$. If $x\ne y$ lies between $0$ and $y$, then $|x|<|y|$. If $|x|\le|y|\le e^\eta|x|$, then $|x-y|\le0.217\,|x|$.
+\end{lemma}
+
+\begin{proof}
+The angle between $x$ and $y$ is at most $\pi/4$. If $|x|\le|y|$, then $|x-y|^2\le|y|^2+|x|(|x|-\sqrt2|y|)\le|y|^2$. If $x\ne y$ lies between $0$ and $y$, then the angle between $x$ and $y-x$ is at most $\pi/4$, so $|y|^2\ge|x|^2+\sqrt2|x||y-x|$, and $|x|<|y|$. Finally let $|x|\le|y|\le e^\eta|x|$ and $x\ne y$. By the second claim $x$ lies between $0$ and $y$, so $|y-x|\le(|y|^2-|x|^2)/(\sqrt2|x|)\le(e^{2\eta}-1)|x|/\sqrt2<0.217|x|$.
+\end{proof}
+
+\begin{lemma}\label{lem:two}
+Let $P\in\Gamma$ be left, $Q\in\Gamma$ right, and
+\[
+\alpha=\frac{|Q|}{|P|+|Q|},\qquad\beta=\frac{|P|}{|P|+|Q|}.
+\]
+If $x\in\Gamma$ is right and $|x|\ge e^{-\eta}|Q|$, or left and $|x|\ge e^{-\eta}|P|$, then
+\begin{equation}\label{eq:two}
+|x-P|^\alpha\,|x-Q|^\beta\le|x| .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By the reflection $z\mapsto-\bar z$ we may assume that $x$ is right. Let first $|x|\le|Q|$. Then $|x-Q|\le0.217|x|$ by Lemma~\ref{lem:oneside}, and with $s=|P|/|Q|$, $|x-P|\le|x|+|P|\le(1+se^\eta)|x|\le e^{se^\eta}|x|$. Since $\alpha=1/(1+s)$ and $\beta=s/(1+s)$, the left side of \eqref{eq:two} is at most $(0.217\,e^{e^\eta})^{s/(1+s)}|x|<|x|$, because $0.217\,e^{e^\eta}<0.69$.
+
+Now let $|x|>|Q|$. By Lemma~\ref{lem:oneside}, $P\prec0\prec Q\prec x$. For $p\in[P,Q]$ the vector $x-p$ is a convex combination of $x-P$ and $x-Q$, so its direction lies in $\Psi$, and so does the direction of $Q-P$. Hence the angle between them is at most $\pi/4$, and along the segment $[P,Q]$ the function $\log|x-p|$ has the second derivative
+\[
+-\re\frac{(Q-P)^2}{(x-p)^2}\le0 .
+\]
+So it is concave, and with $Z=\alpha P+\beta Q$ the left side of \eqref{eq:two} is at most $|x-Z|$. It remains to show $|x-Z|\le|x|$. Let $k=\alpha|P|=\beta|Q|$, $\psi_P=\psi(P,0)$, $\psi_Q=\psi(0,Q)$ and $\psi=\psi(Q,x)$. By \eqref{eq:conv}, $\psi_P\le\psi_Q\le\psi$. Since $P=-|P|e^{i\psi_P}$ and $Q=|Q|e^{i\psi_Q}$, we have $Z=k(e^{i\psi_Q}-e^{i\psi_P})$ and
+\[
+\re(\bar Ze^{i\psi})=k\bigl[\cos(\psi-\psi_Q)-\cos(\psi-\psi_P)\bigr]\ge0 .
+\]
+Moreover $|Q-Z|=\alpha|Q-P|\le\alpha(|P|+|Q|)=|Q|$, that is, $2\re(\bar ZQ)\ge|Z|^2$. Since $x=Q+|x-Q|e^{i\psi}$, it follows that $2\re(\bar Zx)\ge|Z|^2$, that is, $|x-Z|\le|x|$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:convex}}
+(i) Since $I_\tau$ depends only on distances, we may assume that $\Gamma$ is as in the previous subsection and $x_0=0$. For $0=n_0<\dots<n_m=q$ let $X_j=x_{n_{l+1}}$ if $n_l\le j<n_{l+1}$. Then $X_{q-1}=x_q$, and for $1\le j<q$ either $X_{j-1}=X_j$ or $X_{j-1}=x_j$; we say that the reference point is \emph{kept} or \emph{changed} at $j$. Every sequence of such decisions arises from exactly one choice of the $n_l$, and the number $S$ of changes is $m-1$. By \eqref{eq:I}, with $x_0=0$,
+\begin{equation}\label{eq:pi}
+I_\tau(x_0,\dots,x_q)=\min\tau^{-1-S}\,\Pi,\qquad\Pi=\frac{|X_0|}{|x_q|}\prod_{j=1}^{q-1}\frac{|X_j-x_j|}{|x_j|},
+\end{equation}
+where the minimum is over all decisions. By reflection we may assume that $x_q$ is right.
+
+\emph{First stage.} Let $q'$ be the largest index in $\{1,\dots,q-1\}$ for which $x_{q'}$ is left, and $q'=0$ if there is none. For $j=q-1,\dots,q'+1$ the point $x_j$ is right, and so is $X_j$. We change the reference point at $j$ if $|x_j|<e^{-\eta}|X_j|$, and keep it otherwise. In both cases
+\begin{equation}\label{eq:stage1}
+\frac{|X_j-x_j|}{|x_j|}\le\frac{|X_j|}{|X_{j-1}|}.
+\end{equation}
+Indeed, if it is changed, then $|X_j-x_j|\le|X_j|$ by Lemma~\ref{lem:oneside} and $X_{j-1}=x_j$. If it is kept, the right side is $1$; and $|X_j-x_j|\le|x_j|$ by Lemma~\ref{lem:oneside}, since either $|x_j|\ge|X_j|$ or $|x_j|<|X_j|\le e^\eta|x_j|$. Hence $\prod_{q'<j<q}|X_j-x_j|/|x_j|\le|x_q|/|X_{q'}|$.
+
+\emph{The case $q'=0$.} Then $\Pi\le1$. If $S\ge1$, then $X_0$ is one of $x_1,\dots,x_{q-1}$, and $\Delta\le|X_0|\le e^{-\eta S}|x_q|\le e^{-\eta S}D$; so $S\le\eta^{-1}\log(D/\Delta)$ in all cases, and \eqref{eq:key} holds.
+
+\emph{Second stage, $q'\ge1$.} Let $P_1=x_{q'}$ and $Q_1=X_{q'}$. We choose the decisions at random. At $j=q'$ the reference point is changed to $P_1$ with probability $\alpha_1$ and kept with probability $\beta_1$, where $\alpha_s$, $\beta_s$ are the weights of Lemma~\ref{lem:two} for a pair $(P_s,Q_s)$. For $j=q'-1,\dots,1$ there is a current pair $(P_s,Q_s)$, with $P_s$ left and $Q_s$ right, and $X_j$ is $P_s$ with probability $\alpha_s$ and $Q_s$ with probability $\beta_s$. If $x=x_j$ satisfies the hypothesis of Lemma~\ref{lem:two} for $(P_s,Q_s)$, the pair and the reference point are kept. Otherwise let $x_j$ be left; then $|x_j|<e^{-\eta}|P_s|$. The new pair is $(x_j,Q_s)$, and $\alpha_{s+1}>\alpha_s$. If $X_j=P_s$, the reference point is changed to $x_j$; if $X_j=Q_s$, it is changed to $x_j$ with probability $(\alpha_{s+1}-\alpha_s)/\beta_s$, independently of the past, and kept otherwise. Then $X_{j-1}=x_j$ with probability $\alpha_s+\beta_s\frac{\alpha_{s+1}-\alpha_s}{\beta_s}=\alpha_{s+1}$. If $x_j$ is right, we exchange the roles of $P$, $\alpha$ and $Q$, $\beta$. The sequence of pairs does not depend on the random choices. Let $(P_*,Q_*)$ be the last pair.
+
+\emph{The cost.} For $1\le j<q'$ let $(P_s,Q_s)$ be the pair before step $j$ and
+\[
+e_j=\E\log\frac{|X_j-x_j|}{|x_j|}=\alpha_s\log\frac{|P_s-x_j|}{|x_j|}+\beta_s\log\frac{|Q_s-x_j|}{|x_j|}.
+\]
+(If one of these logarithms is $-\infty$, then $\Pi=0$ for one of the choices, so $I_\tau=0$ and there is nothing to prove.) If the pair is kept at $j$, then $e_j\le0$ by \eqref{eq:two}. If $P_s$ is replaced by $x_j$, then $|P_s-x_j|\le|P_s|$ by Lemma~\ref{lem:oneside} and $|Q_s-x_j|\le|Q_s|+|P_s|$. Since $(|P_s|+|Q_s|)/|P_s|=1/\beta_s$,
+\[
+e_j\le\log\frac{|P_s|}{|x_j|}+\beta_s\log\frac1{\beta_s}\le\log\frac{|P_s|}{|x_j|}+\frac1e\le3.76\,\log\frac{|P_s|}{|x_j|},
+\]
+because $\log(|P_s|/|x_j|)>\eta$ and $1/e<2.76\,\eta$. The case in which $Q_s$ is replaced is symmetric. Summing over $j$, we get $\sum_{1\le j<q'}e_j\le3.76\log T$ with $T=|P_1||Q_1|/(|P_*||Q_*|)$. Moreover, with $\varrho=\min(|P_1|,|Q_1|)$ and Jensen's inequality,
+\[
+\E\log|X_0|\le\log(\alpha_*|P_*|+\beta_*|Q_*|)=\log\frac{2|P_*||Q_*|}{|P_*|+|Q_*|}\le\log(2\varrho).
+\]
+At $j=q'$, $|X_{q'}-x_{q'}|/|x_{q'}|\le(|P_1|+|Q_1|)/|P_1|$. With the bound for the first stage, some choice of the decisions satisfies
+\[
+\Pi\le\frac1{|x_q|}\cdot\frac{|x_q|}{|Q_1|}\cdot\frac{|P_1|+|Q_1|}{|P_1|}\cdot2\varrho\,T^{3.76}\le4\,T^{3.76},
+\]
+because $\frac{|P_1|+|Q_1|}{|P_1||Q_1|}\le\frac2\varrho$.
+
+\emph{Number of changes.} The points $P_s$ are among $x_1,\dots,x_{q-1}$, so $|P_1|/|P_*|\le D/\Delta$. Either $Q_*=x_q$, or $Q_*$ is among $x_1,\dots,x_{q-1}$; in both cases $|x_q|/|Q_*|\le D/\Delta$ and $|Q_1|/|Q_*|\le D/\Delta$. So $T\le(D/\Delta)^2$. In the first stage every change multiplies the modulus of the right reference point by less than $e^{-\eta}$, and in the second stage a change occurs only at $q'$ or when $|P_s|$ or $|Q_s|$ is multiplied by less than $e^{-\eta}$. Hence
+\[
+S\le1+\frac1\eta\Bigl(\log\frac{|x_q|}{|Q_*|}+\log\frac{|P_1|}{|P_*|}\Bigr)\le1+15\log\frac D\Delta
+\]
+for all choices. So $I_\tau\le\tau^{-2-15\log(D/\Delta)}\cdot4(D/\Delta)^{7.52}$, which gives \eqref{eq:key}.
+
+(ii) Let $n\ge2$, $\delta>0$, $D=\diam K$ and $\Delta=\tau\delta e^{-nG(\delta)}$. By Lemma~\ref{lem:sep}, $|x_j-x_k|\ge\Delta$ for $j\ne k$, $j,k<n$; in particular $\Delta\le|x_1-x_0|\le D$. Let $x\in K$. If $x=x_k$, then $|L_{k,n}(x)|=1$. Otherwise Lemma~\ref{lem:red} and part (i) for the points $x_k,\dots,x_{n-1},x$ give $|L_{k,n}(x)|\le\frac4{\tau^2}(D/\Delta)^{8+15\ell}$. Summation over $k$ gives the bound for $\Lambda_n$. If $K$ is uniformly perfect, then (H) holds. With $\delta=\frac12n^{-1/b}$ we have $nG(\delta)\le A$, and the bound for $\Lambda_n$ is polynomial in $n$. By \eqref{eq:Llow} and $\|L_{k,n}\|_K\le\Lambda_n$ the bound for the derivatives follows; for $n=1$ both are trivial. \qed
+
+\begin{remark}[Limit of the method]
+The convexity of $\Gamma$ is used only through \eqref{eq:conv}. The bound $\pi/4$ is needed for \eqref{eq:two}: let $\Gamma$ contain a segment with $0$ in its interior, and let $P=-p$, $Q=p$ be points of this segment. For points $x$ at distance large compared with $p$, seen from $0$ under an angle $\theta$ with the segment,
+\[
+\tfrac12\log\frac{|x-P||x-Q|}{|x|^2}=-\frac{p^2\cos2\theta}{2|x|^2}+O(p^4|x|^{-4}),
+\]
+which is positive for $\pi/4<\theta<3\pi/4$ and small $p$. This concerns only the proof; we do not know whether \eqref{eq:key}, with other constants, holds for points on convex arcs of larger turning.
+\end{remark}
+
+\section{The disc}\label{sec:disc}
+
+In this section $\T\subset K\subset\Dbar$ and $(x_j)$ is a $\tau$-Leja sequence of $K$. By the maximum principle $\|p\|_K=\|p\|:=\max_\T|p|$ for every polynomial $p$. Moreover $\capa K=1$ and $g(z)=\log^+|z|$, and for $|z|\ge1$ we have $|p(z)|\le|z|^{\deg p}\|p\|$. In this section $C$ denotes constants that depend only on $\tau$, and constants called \emph{absolute} do not depend on $\tau$ either. Lemma~\ref{lem:sep} with $\delta=1/n$ and $G(1/n)\le\log(1+2/n)\le2/n$ gives
+\begin{equation}\label{eq:dsep}
+|x_i-x_k|\ge\Delta_n:=\frac{\tau}{e^2n}\qquad(0\le i\ne k<n,\ n\ge2).
+\end{equation}
+
+\subsection{Nodes in the open disc}
+For $a\in\D$ let $\omega_a$ be the harmonic measure of $\D$ at $a$, let $\rho(z,a)=\bigl|\frac{z-a}{1-\bar az}\bigr|$ be the pseudohyperbolic distance and $g_\D(z,a)=\log(1/\rho(z,a))$ the Green function of $\D$. We use the hyperbolic metric $2|dz|/(1-|z|^2)$ in $\D$ and $|dz|/\im z$ in the upper half-plane $\HH$; conformal maps between the two are isometries.
+
+\begin{lemma}\label{lem:PJ}
+Let $m\ge1$ and $x_m\in\D$. Then
+\[
+\int_\T\log\frac{\|w_m\|}{|w_m|}\,d\omega_{x_m}+\sum_{i<m,\ x_i\in\D}g_\D(x_m,x_i)\le\ell .
+\]
+\end{lemma}
+
+\begin{proof}
+The zeros of $w_m$ lie in $\Dbar$, and $\log|z-x_i|$ with $x_i\in\T$ is the Poisson integral of its boundary values. So the Poisson--Jensen formula gives $\log|w_m(x_m)|=\int_\T\log|w_m|\,d\omega_{x_m}-\sum_{i<m,\,x_i\in\D}g_\D(x_m,x_i)$. Now use $\log|w_m(x_m)|\ge\log\|w_m\|-\ell$.
+\end{proof}
+
+All terms in Lemma~\ref{lem:PJ} are nonnegative. If $\tau=1$, then $x_m\in\T$ for all $m\ge1$, because a nonconstant polynomial does not attain its maximum over $\Dbar$ in $\D$. We draw three conclusions.
+
+(a) Any two nodes $x_i\ne x_m$ in $\D$ satisfy $\rho(x_i,x_m)\ge\tau$. If $\tau<1$, their hyperbolic distance is therefore at least $\log\frac{1+\tau}{1-\tau}\ge2\tau$, and by comparison of areas every hyperbolic ball of radius $1$ contains at most $N$ nodes that lie in $\D$, where $N$ depends only on $\tau$. If $\tau=1$, we take $N=1$.
+
+(b) For $m\ge1$ let $G_m=\{X\in\T:|w_m(X)|\ge\tau^{100}\|w_m\|\}$, and let $G_0=\T$. If $x_m\in\D$, then $\omega_{x_m}(\T\setminus G_m)\le1/100$. For $m=0$ this is trivial. For $m\ge1$ we have $\tau<1$ and $\ell>0$, and by Lemma~\ref{lem:PJ} and Chebyshev's inequality $100\,\ell\,\omega_{x_m}(\T\setminus G_m)\le\ell$.
+
+(c) If $x_m\in\T$, then $x_m\in G_m$, by \eqref{eq:leja} if $m\ge1$.
+
+\subsection{Switching the reference point}
+\begin{lemma}\label{lem:switch}
+Let $n\ge1$ and let $X_{n-1},\dots,X_0\in\T$ satisfy $|w_n(X_{n-1})|=\|w_n\|$ and, for $1\le j\le n-1$, either $X_{j-1}=X_j$ or $X_{j-1}\in G_j$. Let $S$ be the number of $j$ with $X_{j-1}\ne X_j$. Then $\|w_n\|\le\tau^{-100S}\prod_{j<n}|X_j-x_j|$.
+\end{lemma}
+
+\begin{proof}
+For $j\ge1$, $|w_{j+1}(X_j)|=|X_j-x_j||w_j(X_j)|$. If $X_{j-1}=X_j$, the last factor is $|w_j(X_{j-1})|$. If $X_{j-1}\in G_j$, then $|w_j(X_j)|\le\|w_j\|\le\tau^{-100}|w_j(X_{j-1})|$. Iterate from $j=n-1$ down to $j=1$; $|w_1(X_0)|=|X_0-x_0|$.
+\end{proof}
+
+\subsection{The main estimate}
+\begin{proposition}\label{prop:main}
+Let $n\ge4$ and $y_0\in\T$. Let $k$ be either an index less than $n$ or \textup{``none''}, and put $P=w_n/(z-x_k)$, respectively $P=w_n$. Let $d=\min\{|y_0-x_j|:j<n,\ j\ne k\}$. If $d>0$, then
+\begin{equation}\label{eq:main}
+\|w_n\|\le|P(y_0)|\Bigl(\frac{4n}d\Bigr)^{C}
+\end{equation}
+with a constant $C$ that depends only on $\tau$.
+\end{proposition}
+
+Let $\zeta\in\T$ with $|w_n(\zeta)|=\|w_n\|$. If $\zeta=y_0$, then $|P(y_0)|\ge\|w_n\|/2$, and \eqref{eq:main} holds since $4n/d\ge8$. Let $\zeta\ne y_0$. We choose $p\in\T$ with
+\begin{equation}\label{eq:p}
+|p+y_0|\le\frac4n,\qquad|p-\zeta|\ge n^{-2},\qquad|p-x_j|\ge n^{-2}\quad(j<n).
+\end{equation}
+This is possible: the arc $\{p\in\T:|p+y_0|\le4/n\}$ has length at least $8/n$. For a point $a\in\Dbar$ the set $\{p\in\T:|p-a|<s\}$ is empty or an arc of length at most $2\pi s$; for $a\ne0$ it is contained in $\{|p-a/|a||<2s\}$. So the $n+1$ conditions with $n^{-2}$ exclude a set of length at most $2\pi(n+1)n^{-2}<8/n$, because $n\ge4$.
+
+By \eqref{eq:p}, $|y_0-p|\ge2-4/n\ge1$. Let
+\[
+\varphi(z)=|y_0-p|\,e^{i\gamma}\,\frac{z-y_0}{z-p},
+\]
+where $\gamma\in\R$ is such that $\varphi$ maps $\D$ onto $\HH$. Then $\varphi$ maps $\T\setminus\{p\}$ onto $\R$ and $y_0$ to $0$. For $X\in\T\setminus\{p\}$ and $y\in\Dbar\setminus\{p,y_0\}$ the identity $(X-y_0)(y-p)-(y-y_0)(X-p)=(X-y)(y_0-p)$ gives
+\begin{equation}\label{eq:cross}
+\frac{|X-y|}{|y_0-y|}=\frac{|X-p|}{|y_0-p|}\cdot\frac{|\varphi(X)-\varphi(y)|}{|\varphi(y)|}\le\Bigl(1+\frac4n\Bigr)\frac{|\varphi(X)-\varphi(y)|}{|\varphi(y)|},
+\end{equation}
+since $|X-p|/|y_0-p|\le2/(2-4/n)\le1+4/n$ for $n\ge4$. Let $z_j=\varphi(x_j)$, a point of $\HH\cup\R$. From $|z_j|=|y_0-p||x_j-y_0|/|x_j-p|$ and \eqref{eq:p} we get
+\begin{equation}\label{eq:zj}
+\frac d2\le|z_j|\le4n^2\qquad(j\ne k).
+\end{equation}
+Let $\xi^*=\varphi(\zeta)\in\R\setminus\{0\}$; then $|\xi^*|\le4n^2$. Let $X_{n-1}=\zeta,X_{n-2},\dots,X_0\in\T\setminus\{p\}$ satisfy the hypotheses of Lemma~\ref{lem:switch}, and let $\xi_j=\varphi(X_j)$. Since $P$ is monic with the zeros $x_j$, $j\ne k$, and $|X_k-x_k|\le2$, Lemma~\ref{lem:switch}, \eqref{eq:cross} and $(1+4/n)^n\le e^4$ give
+\begin{equation}\label{eq:red}
+\frac{\|w_n\|}{|P(y_0)|}\le2e^4\tau^{-100S}\exp\Bigl(\sum_{j<n,\ j\ne k}\log\frac{|\xi_j-z_j|}{|z_j|}\Bigr).
+\end{equation}
+So \eqref{eq:main} follows if the $X_j$ can be chosen such that
+\begin{equation}\label{eq:goal}
+S\le C'\log\frac{4n}d\qquad\text{and}\qquad\sum_{j<n,\ j\ne k}\log\frac{|\xi_j-z_j|}{|z_j|}\le C'(1+N)\log\frac{4n}d
+\end{equation}
+with an absolute constant $C'$; then \eqref{eq:main} holds with an exponent of the form $C''(1+N+\ell)$, $C''$ absolute, because $4n/d\ge8$. This is done in Sections \ref{ss:phi}--\ref{ss:path}.
+
+If $x_j\in\D$ and $J\subset\R$ is an interval, then by conformal invariance
+\begin{equation}\label{eq:angle}
+\omega_{x_j}(\varphi^{-1}(J))=\frac{\theta_j(J)}\pi,
+\end{equation}
+where $\theta_j(J)$ is the angle under which $J$ is seen from $z_j\in\HH$.
+
+\subsection{The comparison function}\label{ss:phi}
+For $a,b>0$ and $z\ne0$ in the closed upper half-plane let
+\[
+\Phi_{a,b}(z)=\frac b{a+b}\log\frac{|z+a|}{|z|}+\frac a{a+b}\log\frac{|z-b|}{|z|},\qquad M=\max(a,b),\quad m=\min(a,b),
+\]
+and write $z=re^{it}$, $0\le t\le\pi$, $x=\re z$, $y=\im z$. The reflection $z\mapsto-\bar z$ exchanges the roles of $a$ and $b$. With $\lambda$ as in \eqref{eq:AN}, $e^{-\lambda}<0.783$.
+
+\begin{lemma}\label{lem:Phi}
+\begin{enumerate}[label=\textup{(F\arabic*)},leftmargin=*]
+\item If $x\in\R\setminus\{-a,0,b\}$ and $x\notin(-e^{-\lambda}a,e^{-\lambda}b)$, then $\Phi_{a,b}(x)\le0$.
+\item $\Phi_{a,b}(z)\le\log(1+2m/|z|)$.
+\item If $|z|\ge8M$, then $\Phi_{a,b}(z)\le ab/|z|^2$; and $\Phi_{a,b}(z)\le0$ if in addition $t\le0.73$ or $t\ge\pi-0.73$.
+\item If $t\le\pi/3$ and $8b\le|z|\le a/8$, then $\Phi_{a,b}(z)<0$.
+\item If $|z-b|\le b/5$, then $\Phi_{a,b}(z)\le0$.
+\item Let $x\in\R$, $x\notin(-e^{-\lambda}a,e^{-\lambda}b)$, and let the disc of radius $s$ about $x$ contain none of the points $-a,0,b$. Then $\Phi_{a,b}(x+iy)\le y^2/s^2$ for $0\le y\le s/2$.
+\end{enumerate}
+By reflection, \textup{(F4)} and \textup{(F5)} hold with $\pi-t$, $a$, $b$ in place of $t$, $b$, $a$, and with $|z+a|\le a/5$ in place of $|z-b|\le b/5$.
+\end{lemma}
+
+\begin{proof}
+(F1) is \cite[Appendix, Elementary Inequality~1]{AN}. (F2): by concavity of the logarithm,
+\[
+\Phi_{a,b}(z)\le\log\frac{b|z+a|+a|z-b|}{(a+b)|z|}\le\log\Bigl(1+\frac{2ab}{(a+b)|z|}\Bigr),\qquad\frac{ab}{a+b}\le m .
+\]
+(F3): for $|z|>M$, $\Phi_{a,b}(z)=\re\sum_{i\ge1}c_iz^{-i}$ with $c_i=\frac{(-1)^{i+1}ba^i-ab^i}{i(a+b)}$. So $c_1=0$, $c_2=-\frac{ab}2$ and $|c_i|\le\frac{ab}iM^{i-2}$ for $i\ge3$. For $|z|\ge8M$ the terms with $i\ge3$ sum to at most $\frac{ab}{|z|^2}\cdot\frac13\sum_{i\ge1}8^{-i}=\frac{ab}{21|z|^2}$. Hence $\Phi_{a,b}(z)\le\frac{ab}{|z|^2}\bigl(\frac1{21}-\frac12\cos2t\bigr)$, and $\cos2t>\frac2{21}$ if $t\le0.73$ or $t\ge\pi-0.73$.
+
+(F4): for $|u|<1$, $\log|1-u|\le-\re u+\frac{|u|^2}{2(1-|u|)}$. With $u=b/z$, $|u|\le\frac18$ and $\re u=\frac br\cos t\ge\frac b{2r}$ this gives $\log\frac{|z-b|}{|z|}\le-\frac b{2r}+\frac47\bigl(\frac br\bigr)^2\le-\frac{3b}{7r}$. Also $\log\frac{|z+a|}{|z|}\le\log(1+\frac ar)\le\log\frac{9a}{8r}$. With $v=a/r\ge8$, $\Phi_{a,b}(z)\le\frac b{a+b}\bigl(\log\frac{9v}8-\frac{3v}7\bigr)$; the bracket is negative at $v=8$ and decreasing for $v>7/3$.
+
+(F5): $|z|\ge\frac45b$. So $\frac b{a+b}\log\frac{|z+a|}{|z|}\le\frac b{a+b}\cdot\frac a{|z|}\le\frac54\cdot\frac a{a+b}$, and $\frac a{a+b}\log\frac{|z-b|}{|z|}\le\frac a{a+b}\log\frac14<-1.38\,\frac a{a+b}$.
+
+(F6): $\Phi_{a,b}$ is harmonic in the disc $|u-x|<s$ and symmetric about $\R$, so its derivative in $y$ vanishes on $\R$. For $u=x+iy'$ with $0\le y'\le s/2$ and $q\in\{-a,0,b\}$ we have $|u-q|\ge|x-q|\ge s$ and $|\partial_y^2\log|u-q||\le|u-q|^{-2}\le s^{-2}$; so $|\partial_y^2\Phi_{a,b}|\le2s^{-2}$ there. By Taylor's formula and (F1), $\Phi_{a,b}(x+iy)\le y^2/s^2$.
+\end{proof}
+
+\subsection{Kept nodes}\label{ss:kept}
+We use two facts on hyperbolic balls in $\HH$. (C1) For fixed $c_1,c_2,c_3>0$ the set $\{c_1R\le|z|\le c_2R,\ \im z\ge c_3R\}$ is covered by at most $C(c_1,c_2,c_3)$ hyperbolic balls of radius $1$, for every $R>0$, since $z\mapsto Rz$ is an isometry. (C2) For $l\ge h>0$ the set $\{x_1\le\re z\le x_1+l,\ h/2<\im z\le h\}$ is covered by at most $Cl/h$ hyperbolic balls of radius $1$, with an absolute constant $C$.
+
+\begin{lemma}\label{lem:kept}
+There is an absolute constant $C_2$ with the following property. Let $a,b>0$ and let $Z\subset\HH\cup\R$ be a finite set such that every hyperbolic ball of radius $1$ contains at most $N\ge1$ points of $Z\cap\HH$. Let every $z=re^{it}\in Z$ satisfy one of the conditions
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item $t\le\pi/3$ and $r>0.9\,b$;
+\item $t\ge2\pi/3$ and $r>0.9\,a$;
+\item $\pi/3<t<2\pi/3$ and $r>M$.
+\end{enumerate}
+Then $\sum_{z\in Z}\Phi_{a,b}(z)\le C_2N$.
+\end{lemma}
+
+\begin{proof}
+In this proof $C$ is absolute, and (F1)--(F6) refer to Lemma~\ref{lem:Phi}. For a real point $z\in Z$ either $z>0.9b>e^{-\lambda}b$ or $z<-0.9a$, so $\Phi_{a,b}(z)\le0$ by (F1), or $\Phi_{a,b}(z)=-\infty$. So we consider the points of $Z\cap\HH$.
+
+\emph{Points with $|z|\ge8M$.} By (F3), those with $t\le0.73$ or $t\ge\pi-0.73$ contribute at most $0$, and the others at most $(M/|z|)^2$. By (C1), at most $CN$ of the latter lie in $\{2^i\cdot8M\le|z|<2^{i+1}\cdot8M\}$, and each contributes at most $4^{-i}/64$. The sum is at most $CN$.
+
+\emph{Points of type (iii) with $M<|z|<8M$.} By (C1) there are at most $CN$ of them, and each contributes at most $\log3$ by (F2).
+
+\emph{Points of type (i) with $0.9b<|z|<8M$; case $a\le512b$.} Then $8M\le4096b$. The points with $y\ge b/50$ are at most $CN$ by (C1), and each contributes at most $\log(1+\frac{20}9)$ by (F2). Let $y<b/50$. Then $x>(0.81-0.0004)^{1/2}b>0.89b$. If $|x-b|\le0.18b$, then $|z-b|\le b/5$ and $\Phi_{a,b}(z)\le0$ by (F5). Otherwise the disc of radius $b/10$ about $x$ contains none of $-a,0,b$, and $x>e^{-\lambda}b$; so (F6) with $s=b/10$ gives $\Phi_{a,b}(z)\le100(y/b)^2$. By (C2) at most $CN2^i$ of these points have $2^{-i-1}\frac b{50}<y\le2^{-i}\frac b{50}$, and each contributes at most $0.04\cdot4^{-i}$. The sum over $i\ge0$ is at most $CN$.
+
+\emph{Points of type (i) with $0.9b<|z|<8M$; case $a>512b$.} Now $M=a$ and $m=b$. For $0.9b<|z|\le64b$ we argue as in the first case, with $64$ in place of $4096$; the point $-a$ is far away, because $x>0$. For $64b<|z|<a/8$, $\Phi_{a,b}(z)<0$ by (F4). Let $a/8\le|z|<8a$. The points with $y\ge a/40$ are at most $CN$ by (C1), and each contributes at most $\log(1+16b/a)<1$ by (F2). For $y<a/40$ we have $x>0.12a$, and the disc of radius $a/20$ about $x$ contains none of $-a,0,b$, since $x-b>0.12a-a/512>a/20$; also $x>e^{-\lambda}b$. So (F6) with $s=a/20$ gives $\Phi_{a,b}(z)\le400(y/a)^2$. By (C2) at most $CN2^i$ of these points have $2^{-i-1}\frac a{40}<y\le2^{-i}\frac a{40}$, and each contributes at most $\frac14\cdot4^{-i}$. The sum is at most $CN$.
+
+\emph{Points of type (ii)} are treated by the reflection $z\mapsto-\bar z$.
+\end{proof}
+
+\subsection{The switching rules}\label{ss:rules}
+We treat the nodes in the order $j=n-1,\dots,0$. At every time there is a \emph{state}, either a single real number $q\ne0$, written $[q]$, or a pair of real numbers $-a<0<b$, written $[-a,b]$. The first state is $[\xi^*]$. At $j=k$ nothing is done. At $j\ne k$ let $z=z_j=re^{it}$ and $x=\re z$; then $z\ne0$. The \emph{old} state is the state before node $j$ is treated.
+
+\emph{Rules for $[b]$, $b>0$.} For $[-a]$, $a>0$, take the mirror images under $z\mapsto-\bar z$.
+\begin{enumerate}[label=\textup{(S\arabic*)},leftmargin=*]
+\item $x\ge b/2$: no change.
+\item $x<b/2$, $t\le\pi/3$: the new state is $[b']$ with some $b'\in\varphi(G_j)\cap(\frac r8,\frac{5x}4)$.
+\item $x<b/2$, $t>\pi/3$, $r\ge b/8$: the new state is $[-a',b]$ with some $-a'\in\varphi(G_j)\cap(-4r,-\frac r8)$.
+\item $x<b/2$, $t>\pi/3$, $r<b/8$: the new state is $[-a']$ with some $-a'\in\varphi(G_j)\cap(-4r,-\frac r8)$.
+\end{enumerate}
+\emph{Rules for $[-a,b]$,} with $M=\max(a,b)$.
+\begin{enumerate}[label=\textup{(\Alph*)},leftmargin=*]
+\item[\textup{(R)}] $t\le\pi/3$, $r\le0.9b$: $b$ is replaced by some $b'\in\varphi(G_j)\cap(\frac r8,1.05r)$.
+\item[\textup{(L)}] $t\ge2\pi/3$, $r\le0.9a$: $a$ is replaced by some $a'$ with $-a'\in\varphi(G_j)\cap(-1.05r,-\frac r8)$.
+\item[\textup{(U)}] $\pi/3<t<2\pi/3$, $r\le M$: every one of $a$, $b$ that is at least $r$ is replaced, $b$ by some $b'\in\varphi(G_j)\cap(\frac r8,\frac r2)$, and $a$ by some $a'$ with $-a'\in\varphi(G_j)\cap(-\frac r2,-\frac r8)$.
+\item[\textup{(K)}] in all other cases: no change.
+\end{enumerate}
+In case (K) the point $z$ satisfies one of the conditions (i)--(iii) of Lemma~\ref{lem:kept}. We call the application of any rule except (S1) and (K) an \emph{event}, and denote the number of events by $E$. The new references are finite real numbers, so they are images of points of $\T\setminus\{p\}$.
+
+\begin{lemma}\label{lem:exist}
+At every event the prescribed new references exist.
+\end{lemma}
+
+\begin{proof}
+If $x_j\in\T$, then $z$ is real and not $0$, and $z\in\varphi(G_j)$ by (c). In (S2) and (R) $z=r>0$ lies in the target interval; in (S3), (S4) and (L) $z=-r$ does; (U) does not occur, because $t\in\{0,\pi\}$.
+
+Let $x_j\in\D$. By (b) and \eqref{eq:angle} it is enough that the angle $\theta$ under which each target interval $J$ is seen from $z$ satisfies $\theta/\pi>1/100$; for then $\omega_{x_j}(\varphi^{-1}(J))>\omega_{x_j}(\T\setminus G_j)$, so $\varphi^{-1}(J)$ meets $G_j$. Let $y=r\sin t>0$.
+
+\emph{(S2) and (R).} Here $0<t\le\pi/3$, so $\frac r2\le x<r$ and $y\le\frac{\sqrt3}2r$; the target contains $x$ and has the left end $r/8$. So $\theta\ge\arctan\frac{x-r/8}y\ge\arctan\frac{3/8}{\sqrt3/2}>0.4$.
+
+\emph{(U).} By symmetry let $J=(\frac r8,\frac r2)$. Then $y>\frac{\sqrt3}2r>|J|$, so $\theta<\pi/2$, and by the area formula for the triangle with vertices $z$, $\frac r8$, $\frac r2$,
+\[
+\sin\theta=\frac{|J|\,y}{|z-r/8|\,|z-r/2|}\ge\frac{\frac38\cdot\frac{\sqrt3}2}{\frac98\cdot\frac32}>0.19 .
+\]
+
+\emph{(S3) and (S4).} Here $\frac\pi3<t<\pi$, $J=(-4r,-\frac r8)$ and $\theta=\arg(z+\frac r8)-\arg(z+4r)$. Since $x>-r$, $\arg(z+4r)<\arctan\frac13<0.33$. The point $-\frac r8$ lies inside the circle $|u|=r$, so $\arg(z+\frac r8)$ increases with $t$; at $t=\frac\pi3$ it is $\arctan\frac{\sqrt3/2}{5/8}>0.94$. So $\theta>0.6$.
+
+(L) and the rules for $[-a]$ follow by reflection.
+\end{proof}
+
+By Lemma~\ref{lem:exist} the states are well defined. The \emph{cost} of node $j\ne k$ is $\log\frac{|z_j-q|}{|z_j|}$ if the old state is $[q]$, and $\Phi_{a,b}(z_j)$ if it is $[-a,b]$. For an event let $R$ be the product of the quotients (old value)/(new value) of the references that are replaced, where in (S4) $b$ is replaced by $a'$, and $R=1$ for (S3).
+
+\begin{lemma}\label{lem:cost}
+In a single state, a node at which nothing changes has cost at most $0$. The cost of an event is at most $\log R+\log9$, and $R\ge1$.
+\end{lemma}
+
+\begin{proof}
+(S1): $|z-b|^2=r^2-2bx+b^2\le r^2$. (S2): $r\le2x<b$, so the cost is less than $\log\frac{2b}r$, and $b'<\frac{5x}4\le\frac{5r}4$. (S3): the cost is at most $\log\frac{r+b}r\le\log9$. (S4): the cost is less than $\log\frac{2b}r$, and $a'<4r$. (R): by (F2), since $m\le b$ and $r\le0.9b$, the cost is at most $\log(1+\frac{2b}r)\le\log\frac{3b}r$, and $b'<1.05r$. (L) follows by reflection. (U): if $r\le m$, then both references are replaced, the cost is at most $\log\frac{3m}r$ by (F2), and $R>\frac{2a}r\cdot\frac{2b}r\ge\frac{4m^2}{r^2}\ge\frac{4m}{r}$. If $m<r$, then the cost is less than $\log3$, and the replaced reference is at least $r$ and becomes less than $\frac r2$; so $R>2$.
+\end{proof}
+
+\begin{lemma}\label{lem:events}
+$E\le C\log\frac{4n}d$, and the sum of the costs of all events is at most $C\log\frac{4n}d$, with an absolute constant $C$.
+\end{lemma}
+
+\begin{proof}
+Note that $4n/d\ge8$. Let $\Pi=\log|q|$ in the state $[q]$ and $\Pi=\log a+\log b$ in the state $[-a,b]$. An event other than (S3) decreases $\Pi$ by exactly $\log R$, and $\log R\ge\kappa_0:=\log\frac{20}{19}$. Indeed, the replaced reference shrinks by a factor less than $\frac58$ in (S2), $\frac12$ in (S4) and (U), and $1.05\cdot0.9$ in (R) and (L). (S3) occurs at most once, since a pair state never becomes single, and it adds $\log a'\le\log(16n^2)$ to $\Pi$ by \eqref{eq:zj}. References created at events exceed $\frac r8\ge\frac d{16}$ by \eqref{eq:zj}.
+
+Let $|\xi^*|\ge d/16$. Then all references are at least $d/16$ at all times, and $d/16<1$, so $\Pi\ge2\log\frac d{16}$ always. At the start $\Pi\le\log(4n^2)$. So the total decrease of $\Pi$ is at most $\log(4n^2)+\log(16n^2)+2\log\frac{16}d\le C\log\frac{4n}d$. This bounds the number of events other than (S3) and the sum of their values $\log R$, and with Lemma~\ref{lem:cost} the claims follow.
+
+Let $|\xi^*|<d/16$; by reflection $\xi^*=b>0$. In the state $[b]$ the rule (S2) would need $r\le2x<b$ and (S4) would need $r<\frac b8$, which is impossible since $r\ge\frac d2$. So the first event is (S3) and leads to $[-a',b]$ with $a'>\frac d{16}$. After that $b$ is never replaced, since (R) needs $r\le0.9b$ and (U) replaces $b$ only if $b\ge r$. So every later event replaces $a$, which starts at most $16n^2$ and stays at least $\frac d{16}$. Hence $E\le1+\kappa_0^{-1}\log\frac{256n^2}d$, and the sum of the $\log R$ is at most $\log\frac{256n^2}d$. With Lemma~\ref{lem:cost} the claims follow.
+\end{proof}
+
+\subsection{A random path}\label{ss:path}
+In the state $[-a,b]$ put $\alpha=\frac b{a+b}$ and $\beta=\frac a{a+b}$, so that $\Phi_{a,b}(z)=\alpha\log\frac{|z+a|}{|z|}+\beta\log\frac{|z-b|}{|z|}$. We define a random sequence of real positions, a \emph{path}, which follows the states. In a state $[q]$ the position is $q$. At (S2) and (S4) it moves to the new reference. At (S3) it moves to $-a'$ with probability $\frac b{a'+b}$ and stays at $b$ otherwise. At (R), with the old weights $\alpha,\beta$ and the new weights $\alpha'=\frac{b'}{a+b'}<\alpha$ and $\beta'=1-\alpha'$, a path at $b$ moves to $b'$, and a path at $-a$ stays with probability $\alpha'/\alpha$ and moves to $b'$ otherwise. (L) is the mirror image. At (U), if both references are replaced, the path moves to $-a'$ with probability $\frac{b'}{a'+b'}$ and to $b'$ otherwise; if one is replaced, it moves as in (R) or (L). At all other nodes there is no move. The random choices are independent of each other. By induction, in a state $[-a,b]$ the path is at $-a$ with probability $\alpha$ and at $b$ with probability $\beta$; for (R), $\alpha\cdot\alpha'/\alpha=\alpha'$.
+
+Let $\xi_j$ be the position before node $j$ is treated and $X_j=\varphi^{-1}(\xi_j)$. The path moves only at events, at most once at each, and only to points that lie in $\varphi(G_j)$ if the event is at node $j$. So $X_{j-1}=X_j$ or $X_{j-1}\in G_j$, and $X_{n-1}=\zeta$: for every path the hypotheses of Lemma~\ref{lem:switch} hold, with $S\le E$. (No term of the sum in \eqref{eq:red} is $-\infty$: by Lemma~\ref{lem:switch}, $X_j=x_j$ would give $\|w_n\|=0$.) For $j\ne k$ the expectation of $\log\frac{|\xi_j-z_j|}{|z_j|}$ is the cost of node $j$. By Lemmas~\ref{lem:cost} and~\ref{lem:events} the nodes in single states and the events contribute at most $C\log\frac{4n}d$. Between two consecutive events in pair states the pair is fixed, and the nodes at which nothing changes satisfy the hypotheses of Lemma~\ref{lem:kept}: by (a) and conformal invariance every hyperbolic ball of radius $1$ in $\HH$ contains at most $N$ of the points $z_j\in\HH$. So they contribute at most $C_2N$ between two consecutive events, and at most $C_2N(E+1)$ in total. Hence
+\[
+\E\sum_{j\ne k}\log\frac{|\xi_j-z_j|}{|z_j|}\le C(1+N)\log\frac{4n}d
+\]
+with an absolute constant $C$. Some path satisfies the same bound, and $S\le E\le C\log\frac{4n}d$ for it. So \eqref{eq:goal} holds, and Proposition~\ref{prop:main} is proved. \qed
+
+\subsection{Proof of Theorem~\ref{thm:disc}}
+Let $n\ge2$, $k<n$ and $P=w_n/(z-x_k)$, so $w_n'(x_k)=P(x_k)$. On $\Dbar$ we have $|P|\le en\|w_n\|$. This is clear if $|z-x_k|\ge1/n$. If $|z-x_k|<1/n$, the maximum principle on the disc $|u-x_k|\le1/n$ and $|w_n(u)|\le(1+1/n)^n\|w_n\|\le e\|w_n\|$ on its boundary give it. So $\|L_{k,n}\|_K\le en\|w_n\|/|w_n'(x_k)|$. It suffices to prove
+\begin{equation}\label{eq:dder}
+|w_n'(x_k)|\ge n^{-C}\|w_n\|\qquad(k<n,\ n\ge n_0)
+\end{equation}
+with $n_0$ and $C$ depending only on $\tau$. Then $\Lambda_n\le n\max_k\|L_{k,n}\|_K\le n^{C}$ for $n\ge n_0$; for $2\le n<n_0$ the bound $|L_{k,n}|\le(2/\Delta_n)^{n-1}$ on $K$, from \eqref{eq:dsep}, gives $\Lambda_n\le C\le n^{C'}$. Let $n_0\ge\max(4,4e^2/\tau)$; then also $n^2\ge2e^2/\tau$ for $n\ge n_0$.
+
+\emph{Case 1: $1-|x_k|\le n^{-3}$.} Let $y_0=x_k/|x_k|$. For $j\ne k$, $|y_0-x_j|\ge\Delta_n-n^{-3}\ge\frac12\Delta_n$ by \eqref{eq:dsep} and $n\ge n_0$. So Proposition~\ref{prop:main} with the index $k$ and $d\ge\frac12\Delta_n$ gives $|P(y_0)|\ge n^{-C}\|w_n\|$. For $j\ne k$,
+\[
+\frac{|x_k-x_j|}{|y_0-x_j|}\ge1-\frac{n^{-3}}{\Delta_n/2}\ge1-\frac1{2n},
+\]
+because $n\ge4e^2/\tau$. Hence $|P(x_k)|\ge(1-\frac1{2n})^n|P(y_0)|\ge\frac12|P(y_0)|$.
+
+\emph{Case 2: $h:=1-|x_k|>n^{-3}$.} By the Poisson--Jensen formula for $P$ at $x_k$, which is not a zero of $P$, and since $\log|P(u)|=\log|w_n(u)|-\log|u-x_k|$ on $\T$ with $\int_\T\log|u-x_k|\,d\omega_{x_k}(u)=\log(1-|x_k|^2)\le0$,
+\[
+\log|w_n'(x_k)|\ge\int_\T\log|w_n|\,d\omega_{x_k}-\sum_{j\ne k,\ x_j\in\D}g_\D(x_k,x_j).
+\]
+(The value of the integral follows from $|u-a|=|1-\bar au|$ for $|u|=1$, since $\log|1-\bar az|$ is harmonic in $\D$ and continuous on $\Dbar$.)
+
+\emph{The integral.} For $u\in\T$ that is not a node let $\delta(u)=\min_{j<n}|u-x_j|$. Proposition~\ref{prop:main} with ``none'' gives $\log|w_n(u)|\ge\log\|w_n\|-C\log\frac{4n}{\delta(u)}$. The density of $\omega_{x_k}$ with respect to normalized arc length is at most $\frac{1+|x_k|}{1-|x_k|}\le\frac2h<2n^3$, and $\{u\in\T:\delta(u)<s\}$ is a union of at most $n$ arcs of normalized length at most $s$. So $\omega_{x_k}(\delta<s)\le2n^4s$ and
+\[
+\int_\T\log\frac{4n}\delta\,d\omega_{x_k}\le\log(4n)+\int_0^\infty\min(1,2n^4e^{-v})\,dv=\log(4n)+\log(2n^4)+1 .
+\]
+Hence the integral is at least $\log\|w_n\|-C\log n$.
+
+\emph{The sum.} By (a), $\rho_j:=\rho(x_k,x_j)\ge\tau$ for $j\ne k$ with $x_j\in\D$. So $g_\D(x_k,x_j)=\log\frac1{\rho_j}\le\frac{1-\rho_j^2}{2\rho_j^2}\le\frac{1-\rho_j^2}{2\tau^2}$. Let $y_j=\frac{x_j-x_k}{1-\bar x_kx_j}$; then $|y_j|=\rho_j$, and since $x\mapsto\frac{x-x_k}{1-\bar x_kx}$ is an isometry of $\D$, every hyperbolic ball of radius $1$ contains at most $N$ of the $y_j$. For $i\ge0$ the annulus $2^{-i-1}<1-|y|\le2^{-i}$ is covered by at most $C2^i$ hyperbolic balls of radius $1$. So it contains at most $CN2^i$ of the $y_j$, and each satisfies $1-|y_j|^2\le2^{1-i}$. The annuli with $i\le4\log_2n$ contribute at most $C\log n$ to the sum. The remaining $y_j$, at most $n$, satisfy $1-|y_j|\le n^{-4}$ and contribute at most $Cn^{-3}$.
+
+Together the two bounds give \eqref{eq:dder} in Case 2, and Theorem~\ref{thm:disc} is proved. \qed
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem{AN} V. Andrievskii, F. Nazarov, \emph{A simple upper bound for Lebesgue constants associated with Leja points on the real line}, J. Approx. Theory \textbf{275} (2022), Art.~105699; arXiv:2111.04607.
+
+\bibitem{BCC} L. Bia{\l}as-Cie\.z, J.-P. Calvi, \emph{Pseudo Leja sequences}, Ann. Mat. Pura Appl. (4) \textbf{191} (2012), 53--75.
+
+\bibitem{CP} J.-P. Calvi, V. M. Phung, \emph{On the Lebesgue constant of Leja sequences for the unit disk and its applications to multivariate interpolation}, J. Approx. Theory \textbf{163} (2011), 608--622.
+
+\bibitem{CT} L. Carleson, V. Totik, \emph{H\"older continuity of Green's functions}, Acta Sci. Math. (Szeged) \textbf{70} (2004), 557--608.
+
+\bibitem{Ch} A. Chkifa, \emph{On the Lebesgue constant of Leja sequences for the complex unit disk and of their real projection}, J. Approx. Theory \textbf{166} (2013), 176--200.
+
+\bibitem{CZ} C. K. Chui, L. Zhong, \emph{On Marcinkiewicz--Zygmund inequalities and $A_p$-weights for $L$-shape arcs}, J. Geom. Anal. \textbf{31} (2021), 9276--9294; arXiv:2209.04550.
+
+\bibitem{Goe} M. G\"otz, \emph{On the distribution of Leja--G\'orski points}, J. Comput. Anal. Appl. \textbf{3} (2001), 223--241.
+
+\bibitem{Ir} A. Irigoyen, \emph{A uniform bound for the Lagrange polynomials of Leja points for the unit disk}, Ann. Polon. Math. \textbf{119} (2017), 23--47; arXiv:1411.5527.
+
+\bibitem{PI} Curated by Paata Ivanisvili, \emph{Polynomial Lebesgue constants for Leja points on circles and discs via a M\"obius transfer}, preprint, 2026.
+
+\bibitem{PD} Curated by Paata Ivanisvili, \emph{Lebesgue constants of Leja points on polygons and on sets with doubling equilibrium measure}, companion preprint, 2026.
+
+\bibitem{Le} F. Leja, \emph{Sur certaines suites li\'ees aux ensembles plans et leur application \`a la repr\'esentation conforme}, Ann. Polon. Math. \textbf{4} (1957), 8--13.
+
+\bibitem{Ou} M. Ouna\"ies, \emph{A sharp bound on the Lebesgue constant for Leja points in the unit disk}, J. Approx. Theory \textbf{213} (2017), 70--77; arXiv:1607.02006.
+
+\bibitem{Pom} Ch. Pommerenke, \emph{Uniformly perfect sets and the Poincar\'e metric}, Arch. Math. (Basel) \textbf{32} (1979), 192--199.
+
+\bibitem{Po} C. Pouchol, \emph{Lebesgue constants of Leja sequences: a universal lower bound and improved upper bounds on the real line}, arXiv:2607.01836v2 (2026).
+
+\bibitem{Pr} I. E. Pritsker, \emph{Equidistribution of points via energy}, Ark. Mat. \textbf{49} (2011), 149--173; arXiv:1307.6076.
+
+\bibitem{ST} E. B. Saff, V. Totik, \emph{Logarithmic potentials with external fields}, Grundlehren der mathematischen Wissenschaften \textbf{316}, Springer, Berlin, 1997.
+
+\bibitem{Si} J. Siciak, \emph{Degree of convergence of some sequences in the conformal mapping theory}, Colloq. Math. \textbf{16} (1967), 49--59.
+
+\bibitem{St} S. Steinerberger, \emph{Polynomials with zeros on the unit circle: regularity of Leja sequences}, Mathematika \textbf{67} (2021), 553--568; arXiv:2006.10708.
+
+\bibitem{TT} R. Taylor, V. Totik, \emph{Lebesgue constants for Leja points}, IMA J. Numer. Anal. \textbf{30} (2010), 462--486.
+
+\bibitem{To} V. Totik, \emph{The Lebesgue constants for Leja points are subexponential}, J. Approx. Theory \textbf{287} (2023), Art.~105863.
+
+\end{thebibliography}
+
+\end{document}

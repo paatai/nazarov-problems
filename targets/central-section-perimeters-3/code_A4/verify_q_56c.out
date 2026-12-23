@@ -1,0 +1,66 @@
+part 0.5600 <= rho <= 0.5650, h_rho 0.00025, h_X 0.0005
+nodes: rho 21  X 37  Xtop 0.0179  cells 386  concavity defect of U_table in t: 5.00e-02  setup 0.7s
+  rho 0.560  minima so far  [9.00000e+00 2.08000e-03 1.98363e+00]  1s
+cells 386  largest error term 0.00004
+Q0 (t) lower bound 8.733904 at (0.5647, 0.017, 'error term 0.00003')
+Q1 lower bound 0.001695 at (0.5608, 0.003, 'error term 0.00004')
+Q2 lower bound 1.789646 at (0.5647, 0.017, 'error term 0.00000')
+VERIFIED   time 5s
+part 0.5650 <= rho <= 0.5800, h_rho 0.0005, h_X 0.001
+nodes: rho 31  X 74  Xtop 0.0727  cells 1404  concavity defect of U_table in t: 5.00e-02  setup 0.7s
+  rho 0.565  minima so far  [7.45844e+00 1.29000e-03 1.76957e+00]  1s
+  rho 0.575  minima so far  [8.79540e-01 6.50000e-04 1.44147e+00]  7s
+cells 1404  largest error term 0.00013
+Q0 (t) lower bound 0.388557 at (0.5795, 0.072, 'error term 0.00010')
+Q1 lower bound 0.000653 at (0.567, 0.027, 'error term 0.00012')
+Q2 lower bound 1.325224 at (0.5795, 0.072, 'error term 0.00001')
+VERIFIED   time 12s
+part 0.5800 <= rho <= 0.6600, h_rho 0.001, h_X 0.0025
+nodes: rho 81  X 157  Xtop 0.3890  cells 7400  concavity defect of U_table in t: 5.00e-02  setup 1.4s
+  rho 0.580  minima so far  [3.02940e-01 1.16000e-03 1.29709e+00]  2s
+  rho 0.600  minima so far  [4.6700e-03 5.9000e-04 9.2267e-01]  6s
+  rho 0.620  minima so far  [4.670e-03 5.900e-04 6.866e-01]  13s
+  rho 0.640  minima so far  [0.00467 0.00059 0.53525]  25s
+cells 7400  largest error term 0.00059
+Q0 (t) lower bound 0.004673 at (0.597, 0.14, 'error term 0.00055')
+Q1 lower bound 0.000585 at (0.581, 0.08, 'error term 0.00055')
+Q2 lower bound 0.435805 at (0.659, 0.387, 'error term 0.00004')
+VERIFIED   time 38s
+part 0.6600 <= rho <= 0.8000, h_rho 0.001, h_X 0.0025
+nodes: rho 141  X 418  Xtop 1.0408  cells 39711  concavity defect of U_table in t: 5.00e-02  setup 2.9s
+  rho 0.660  minima so far  [0.02284 0.00633 0.43048]  4s
+  rho 0.680  minima so far  [0.00954 0.00499 0.35549]  19s
+  rho 0.700  minima so far  [0.00384 0.00461 0.29917]  40s
+  rho 0.720  minima so far  [0.00321 0.00461 0.25768]  69s
+  rho 0.740  minima so far  [0.00321 0.00461 0.22567]  110s
+  rho 0.760  minima so far  [0.00321 0.00461 0.19983]  155s
+  rho 0.780  minima so far  [0.00321 0.00461 0.17894]  201s
+cells 39711  largest error term 0.00058
+Q0 (t) lower bound 0.003207 at (0.711, 0.617, 'error term 0.00053')
+Q1 lower bound 0.004608 at (0.696, 0.324, 'error term 0.00026')
+Q2 lower bound 0.162665 at (0.799, 1.038, 'error term 0.00002')
+VERIFIED   time 250s
+part 0.8000 <= rho <= 1.0000, h_rho 0.002, h_X 0.005
+nodes: rho 101  X 439  Xtop 2.1888  cells 32051  concavity defect of U_table in t: 5.00e-02  setup 3.7s
+  rho 0.800  minima so far  [0.00294 0.00514 0.16066]  6s
+  rho 0.840  minima so far  [0.00194 0.00514 0.09844]  32s
+  rho 0.880  minima so far  [0.00149 0.00489 0.05445]  61s
+  rho 0.920  minima so far  [0.00149 0.00489 0.02733]  95s
+  rho 0.960  minima so far  [0.00149 0.00489 0.01232]  143s
+cells 32051  largest error term 0.00263
+Q0 (t) lower bound 0.001488 at (0.86, 1.369, 'error term 0.00242')
+Q1 lower bound 0.004888 at (0.85, 1.314, 'error term 0.00089')
+Q2 lower bound 0.009788 at (0.992, 0.0, 'error term 0.00007')
+VERIFIED   time 185s
+part 1.0000 <= rho <= 1.2114, h_rho 0.003, h_X 0.0075
+nodes: rho 75  X 412  Xtop 3.0820  cells 25100  concavity defect of U_table in t: 5.00e-02  setup 2.8s
+  rho 1.000  minima so far  [0.00144 0.00412 0.00975]  5s
+  rho 1.057  minima so far  [0.00144 0.00412 0.00922]  31s
+  rho 1.114  minima so far  [0.00144 0.00412 0.00915]  63s
+  rho 1.171  minima so far  [0.00144 0.00329 0.00584]  90s
+cells 25100  largest error term 0.00664
+Q0 (t) lower bound 0.001439 at (1.0, 2.205, 'error term 0.00559')
+Q1 lower bound 0.002978 at (1.1771, 2.272, 'error term 0.00231')
+Q2 lower bound 0.005840 at (1.1571, 2.617, 'error term 0.00023')
+VERIFIED   time 103s
+all parts: Q0 0.001439  Q1 0.000585  Q2 0.005840  VERIFIED

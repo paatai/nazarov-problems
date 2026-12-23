@@ -1,0 +1,10 @@
+lines           k=128  N_A=0 N_B=2  sum sqrt(n)=124274  partial bounds 0, 66  ok
+dyadic          k=128  N_A=0 N_B=2  sum sqrt(n)=50511  partial bounds 0, 66  ok
+uniform forest  k=128  N_A=0 N_B=2  sum sqrt(n)=80315  partial bounds 0, 66  ok
+lines           k=256  N_A=1 N_B=2  sum sqrt(n)=701046  partial bounds 2958, 198  ok
+dyadic          k=256  N_A=0 N_B=3  sum sqrt(n)=222447  partial bounds 0, 334  ok
+uniform forest  k=256  N_A=0 N_B=3  sum sqrt(n)=403127  partial bounds 0, 334  ok
+lines           k=512  N_A=1 N_B=3  sum sqrt(n)=3960115  partial bounds 17481, 1032  ok
+dyadic          k=512  N_A=0 N_B=4  sum sqrt(n)=971398  partial bounds 0, 1560  ok
+uniform forest  k=512  N_A=0 N_B=4  sum sqrt(n)=1987558  partial bounds 0, 1560  ok
+ALL OK

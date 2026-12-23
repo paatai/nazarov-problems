@@ -1,0 +1,86 @@
+gamma=1/4 s=2 c=0.1250 q=1.015625 alpha=0.6667 s'=1.500 k0=241  d=[13, 13, 13, 13]
+   k=242 inside       active=[242] max_m |res_m|/|e_m| <= 1.7e-145   |R|_F=3.62e-14  exp(-d/4)=3.9e-02  log|e|=-5951.3367  last coord>0: True
+   k=242 inside-      active=[242] max_m |res_m|/|e_m| <= 1.5e-145   |R|_F=6.08e-15  exp(-d/4)=3.9e-02  log|e|=-4257.5741  last coord>0: True
+   k=242 eta(k+1) on  active=[242] max_m |res_m|/|e_m| <= 2.0e-145   |R|_F=5.14e-10  exp(-d/4)=3.9e-02  log|e|=-6754.3471  last coord>0: True
+   k=242 eta(k+1) on  active=[242] max_m |res_m|/|e_m| <= 1.9e-145   |R|_F=2.45e-06  exp(-d/4)=3.9e-02  log|e|=-7025.6618  last coord>0: True
+   k=242 W+           active=[242, 243] max_m |res_m|/|e_m| <= 2.1e-145   |R|_F=1.40e-06  exp(-d/4)=3.9e-02  log|e|=-7144.7672  last coord>0: True
+   k=242 W+           active=[242, 243] max_m |res_m|/|e_m| <= 1.9e-145   |R|_F=9.45e-07  exp(-d/4)=3.9e-02  log|e|=-7225.7291  last coord>0: True
+   k=242 W+           active=[242, 243] max_m |res_m|/|e_m| <= 2.0e-145   |R|_F=6.02e-07  exp(-d/4)=3.9e-02  log|e|=-7315.3455  last coord>0: True
+   k=242 sigma        active=[242, 243] max_m |res_m|/|e_m| <= 2.6e-145   |R|_F=2.43e-07  exp(-d/4)=3.9e-02  log|e|=-7546.0779  last coord>0: True
+   k=242 W-           active=[242, 243] max_m |res_m|/|e_m| <= 4.9e-145   |R|_F=5.92e-07  exp(-d/4)=3.9e-02  log|e|=-7761.0221  last coord>0: True
+   k=242 W-           active=[242, 243] max_m |res_m|/|e_m| <= 4.7e-145   |R|_F=9.22e-07  exp(-d/4)=3.9e-02  log|e|=-7844.7323  last coord>0: True
+   k=242 W-           active=[242, 243] max_m |res_m|/|e_m| <= 4.9e-145   |R|_F=1.42e-06  exp(-d/4)=3.9e-02  log|e|=-7928.5855  last coord>0: True
+   k=242 eta(k) off   active=[243] max_m |res_m|/|e_m| <= 4.8e-145   |R|_F=3.10e-06  exp(-d/4)=3.9e-02  log|e|=-8104.7420  last coord>0: True
+   k=242 eta(k) off   active=[243] max_m |res_m|/|e_m| <= 4.9e-145   |R|_F=3.79e-10  exp(-d/4)=3.9e-02  log|e|=-8305.6824  last coord>0: True
+   worst relative residual over all points and derivatives of order < 8: 1.12e-144
+   max |R|_F at the sample points, by block: {241: '3.10e-06', 242: '3.10e-06', 243: '3.10e-06'}
+   log amplitude drop tau_k -> tau_{k+1} (computed, -24(d_k+d_{k+1})/c): [(-4992.0, -4992.0), (-4992.0, -4992.0), (-4992.0, -4992.0)]
+gamma=1/4 s=3 c=0.1250 q=1.015625 alpha=0.5000 s'=2.000 k0=232  d=[7, 7, 7, 7]
+   k=233 inside       active=[233] max_m |res_m|/|e_m| <= 9.1e-146   |R|_F=2.70e-08  exp(-d/4)=1.7e-01  log|e|=-3204.5612  last coord>0: True
+   k=233 inside-      active=[233] max_m |res_m|/|e_m| <= 8.5e-146   |R|_F=3.91e-10  exp(-d/4)=1.7e-01  log|e|=-2292.5370  last coord>0: True
+   k=233 eta(k+1) on  active=[233] max_m |res_m|/|e_m| <= 9.7e-146   |R|_F=4.29e-06  exp(-d/4)=1.7e-01  log|e|=-3636.9401  last coord>0: True
+   k=233 eta(k+1) on  active=[233] max_m |res_m|/|e_m| <= 1.1e-145   |R|_F=3.67e-04  exp(-d/4)=1.7e-01  log|e|=-3783.0271  last coord>0: True
+   k=233 W+           active=[233, 234] max_m |res_m|/|e_m| <= 1.1e-145   |R|_F=2.77e-04  exp(-d/4)=1.7e-01  log|e|=-3847.1580  last coord>0: True
+   k=233 W+           active=[233, 234] max_m |res_m|/|e_m| <= 1.0e-145   |R|_F=2.26e-04  exp(-d/4)=1.7e-01  log|e|=-3890.7510  last coord>0: True
+   k=233 W+           active=[233, 234] max_m |res_m|/|e_m| <= 1.1e-145   |R|_F=1.81e-04  exp(-d/4)=1.7e-01  log|e|=-3939.0037  last coord>0: True
+   k=233 sigma        active=[233, 234] max_m |res_m|/|e_m| <= 1.4e-145   |R|_F=1.28e-04  exp(-d/4)=1.7e-01  log|e|=-4063.0781  last coord>0: True
+   k=233 W-           active=[233, 234] max_m |res_m|/|e_m| <= 2.7e-145   |R|_F=1.79e-04  exp(-d/4)=1.7e-01  log|e|=-4178.9836  last coord>0: True
+   k=233 W-           active=[233, 234] max_m |res_m|/|e_m| <= 2.7e-145   |R|_F=2.23e-04  exp(-d/4)=1.7e-01  log|e|=-4224.0605  last coord>0: True
+   k=233 W-           active=[233, 234] max_m |res_m|/|e_m| <= 2.6e-145   |R|_F=2.79e-04  exp(-d/4)=1.7e-01  log|e|=-4269.2144  last coord>0: True
+   k=233 eta(k) off   active=[234] max_m |res_m|/|e_m| <= 2.6e-145   |R|_F=3.28e-04  exp(-d/4)=1.7e-01  log|e|=-4364.0721  last coord>0: True
+   k=233 eta(k) off   active=[234] max_m |res_m|/|e_m| <= 2.7e-145   |R|_F=3.66e-06  exp(-d/4)=1.7e-01  log|e|=-4472.2750  last coord>0: True
+   worst relative residual over all points and derivatives of order < 8: 6.11e-145
+   max |R|_F at the sample points, by block: {232: '3.67e-04', 233: '3.67e-04', 234: '3.67e-04'}
+   log amplitude drop tau_k -> tau_{k+1} (computed, -24(d_k+d_{k+1})/c): [(-2688.0, -2688.0), (-2688.0, -2688.0), (-2688.0, -2688.0)]
+gamma=1/10 s=3/2 c=0.0500 q=1.006250 alpha=0.8000 s'=1.250 k0=441  d=[10, 10, 10]
+   k=442 inside       active=[442] max_m |res_m|/|e_m| <= 5.7e-143   |R|_F=1.10e-12  exp(-d/4)=8.2e-02  log|e|=-11435.0918  last coord>0: True
+   k=442 inside-      active=[442] max_m |res_m|/|e_m| <= 5.6e-143   |R|_F=2.75e-12  exp(-d/4)=8.2e-02  log|e|=-8181.7222  last coord>0: True
+   k=442 eta(k+1) on  active=[442] max_m |res_m|/|e_m| <= 6.5e-143   |R|_F=1.78e-08  exp(-d/4)=8.2e-02  log|e|=-12942.7517  last coord>0: True
+   k=442 eta(k+1) on  active=[442] max_m |res_m|/|e_m| <= 6.5e-143   |R|_F=1.21e-05  exp(-d/4)=8.2e-02  log|e|=-13458.6665  last coord>0: True
+   k=442 W+           active=[442, 443] max_m |res_m|/|e_m| <= 6.5e-143   |R|_F=7.88e-06  exp(-d/4)=8.2e-02  log|e|=-13684.6966  last coord>0: True
+   k=442 W+           active=[442, 443] max_m |res_m|/|e_m| <= 6.5e-143   |R|_F=5.83e-06  exp(-d/4)=8.2e-02  log|e|=-13838.1841  last coord>0: True
+   k=442 W+           active=[442, 443] max_m |res_m|/|e_m| <= 6.5e-143   |R|_F=4.15e-06  exp(-d/4)=8.2e-02  log|e|=-14007.9318  last coord>0: True
+   k=442 sigma        active=[442, 443] max_m |res_m|/|e_m| <= 8.8e-143   |R|_F=2.23e-06  exp(-d/4)=8.2e-02  log|e|=-14444.5779  last coord>0: True
+   k=442 W-           active=[442, 443] max_m |res_m|/|e_m| <= 1.5e-142   |R|_F=4.12e-06  exp(-d/4)=8.2e-02  log|e|=-14869.2028  last coord>0: True
+   k=442 W-           active=[442, 443] max_m |res_m|/|e_m| <= 1.5e-142   |R|_F=5.78e-06  exp(-d/4)=8.2e-02  log|e|=-15034.3964  last coord>0: True
+   k=442 W-           active=[442, 443] max_m |res_m|/|e_m| <= 1.5e-142   |R|_F=8.05e-06  exp(-d/4)=8.2e-02  log|e|=-15199.6999  last coord>0: True
+   k=442 eta(k) off   active=[443] max_m |res_m|/|e_m| <= 1.5e-142   |R|_F=1.56e-05  exp(-d/4)=8.2e-02  log|e|=-15546.4070  last coord>0: True
+   k=442 eta(k) off   active=[443] max_m |res_m|/|e_m| <= 1.5e-142   |R|_F=1.50e-08  exp(-d/4)=8.2e-02  log|e|=-15940.9787  last coord>0: True
+   worst relative residual over all points and derivatives of order < 8: 1.50e-142
+   max |R|_F at the sample points, by block: {441: '1.56e-05', 442: '1.56e-05'}
+   log amplitude drop tau_k -> tau_{k+1} (computed, -24(d_k+d_{k+1})/c): [(-9600.0, -9600.0), (-9600.0, -9600.0)]
+gamma=1/4 s=11/10 c=0.1250 q=1.015625 alpha=0.9524 s'=1.050 k0=109  d=[6, 6, 6]
+   k=110 inside       active=[110] max_m |res_m|/|e_m| <= 1.0e-145   |R|_F=2.26e-07  exp(-d/4)=2.2e-01  log|e|=-2746.7653  last coord>0: True
+   k=110 inside-      active=[110] max_m |res_m|/|e_m| <= 9.9e-146   |R|_F=7.12e-08  exp(-d/4)=2.2e-01  log|e|=-1965.0309  last coord>0: True
+   k=110 eta(k+1) on  active=[110] max_m |res_m|/|e_m| <= 1.2e-145   |R|_F=7.41e-04  exp(-d/4)=2.2e-01  log|e|=-3117.3722  last coord>0: True
+   k=110 eta(k+1) on  active=[110] max_m |res_m|/|e_m| <= 1.2e-145   |R|_F=4.34e-04  exp(-d/4)=2.2e-01  log|e|=-3242.5880  last coord>0: True
+   k=110 W+           active=[110, 111] max_m |res_m|/|e_m| <= 1.2e-145   |R|_F=6.72e-04  exp(-d/4)=2.2e-01  log|e|=-3297.5565  last coord>0: True
+   k=110 W+           active=[110, 111] max_m |res_m|/|e_m| <= 1.3e-145   |R|_F=5.67e-04  exp(-d/4)=2.2e-01  log|e|=-3334.9213  last coord>0: True
+   k=110 W+           active=[110, 111] max_m |res_m|/|e_m| <= 1.3e-145   |R|_F=4.73e-04  exp(-d/4)=2.2e-01  log|e|=-3376.2801  last coord>0: True
+   k=110 sigma        active=[110, 111] max_m |res_m|/|e_m| <= 1.6e-145   |R|_F=3.63e-04  exp(-d/4)=2.2e-01  log|e|=-3482.5781  last coord>0: True
+   k=110 W-           active=[110, 111] max_m |res_m|/|e_m| <= 2.9e-145   |R|_F=4.69e-04  exp(-d/4)=2.2e-01  log|e|=-3581.9772  last coord>0: True
+   k=110 W-           active=[110, 111] max_m |res_m|/|e_m| <= 2.9e-145   |R|_F=5.60e-04  exp(-d/4)=2.2e-01  log|e|=-3620.6153  last coord>0: True
+   k=110 W-           active=[110, 111] max_m |res_m|/|e_m| <= 2.9e-145   |R|_F=6.75e-04  exp(-d/4)=2.2e-01  log|e|=-3659.3193  last coord>0: True
+   k=110 eta(k) off   active=[111] max_m |res_m|/|e_m| <= 2.9e-145   |R|_F=4.96e-04  exp(-d/4)=2.2e-01  log|e|=-3740.6271  last coord>0: True
+   k=110 eta(k) off   active=[111] max_m |res_m|/|e_m| <= 2.9e-145   |R|_F=7.47e-04  exp(-d/4)=2.2e-01  log|e|=-3833.3737  last coord>0: True
+   worst relative residual over all points and derivatives of order < 6: 2.93e-145
+   max |R|_F at the sample points, by block: {109: '7.47e-04', 110: '7.47e-04'}
+   log amplitude drop tau_k -> tau_{k+1} (computed, -24(d_k+d_{k+1})/c): [(-2304.0, -2304.0), (-2304.0, -2304.0)]
+gamma=1/4 s=2 c=0.1250 q=1.015625 alpha=0.6667 s'=1.500 k0=1  d=[2, 2, 2, 2, 2]
+   k=2 inside       active=[2] max_m |res_m|/|e_m| <= 1.5e-146   |R|_F=1.57e-03  exp(-d/4)=6.1e-01  log|e|=-915.5817  last coord>0: True
+   k=2 inside-      active=[2] max_m |res_m|/|e_m| <= 1.4e-146   |R|_F=5.67e-04  exp(-d/4)=6.1e-01  log|e|=-655.0062  last coord>0: True
+   k=2 eta(k+1) on  active=[2] max_m |res_m|/|e_m| <= 1.7e-146   |R|_F=7.51e-03  exp(-d/4)=6.1e-01  log|e|=-1039.1029  last coord>0: True
+   k=2 eta(k+1) on  active=[2] max_m |res_m|/|e_m| <= 2.3e-146   |R|_F=2.65e-02  exp(-d/4)=6.1e-01  log|e|=-1080.8352  last coord>0: True
+   k=2 W+           active=[2, 3] max_m |res_m|/|e_m| <= 2.3e-146   |R|_F=2.53e-02  exp(-d/4)=6.1e-01  log|e|=-1099.1552  last coord>0: True
+   k=2 W+           active=[2, 3] max_m |res_m|/|e_m| <= 2.3e-146   |R|_F=2.51e-02  exp(-d/4)=6.1e-01  log|e|=-1111.6080  last coord>0: True
+   k=2 W+           active=[2, 3] max_m |res_m|/|e_m| <= 2.2e-146   |R|_F=2.41e-02  exp(-d/4)=6.1e-01  log|e|=-1125.3896  last coord>0: True
+   k=2 sigma        active=[2, 3] max_m |res_m|/|e_m| <= 2.6e-146   |R|_F=2.35e-02  exp(-d/4)=6.1e-01  log|e|=-1160.5876  last coord>0: True
+   k=2 W-           active=[2, 3] max_m |res_m|/|e_m| <= 4.7e-146   |R|_F=2.41e-02  exp(-d/4)=6.1e-01  log|e|=-1193.9554  last coord>0: True
+   k=2 W-           active=[2, 3] max_m |res_m|/|e_m| <= 5.1e-146   |R|_F=2.51e-02  exp(-d/4)=6.1e-01  log|e|=-1206.8394  last coord>0: True
+   k=2 W-           active=[2, 3] max_m |res_m|/|e_m| <= 5.0e-146   |R|_F=2.53e-02  exp(-d/4)=6.1e-01  log|e|=-1219.7431  last coord>0: True
+   k=2 eta(k) off   active=[3] max_m |res_m|/|e_m| <= 4.7e-146   |R|_F=2.57e-02  exp(-d/4)=6.1e-01  log|e|=-1246.8503  last coord>0: True
+   k=2 eta(k) off   active=[3] max_m |res_m|/|e_m| <= 5.0e-146   |R|_F=7.23e-03  exp(-d/4)=6.1e-01  log|e|=-1277.7707  last coord>0: True
+   worst relative residual over all points and derivatives of order < 8: 2.26e-145
+   max |R|_F at the sample points, by block: {1: '2.65e-02', 2: '2.65e-02', 3: '2.65e-02', 4: '2.65e-02'}
+   log amplitude drop tau_k -> tau_{k+1} (computed, -24(d_k+d_{k+1})/c): [(-768.0, -768.0), (-768.0, -768.0), (-768.0, -768.0)]
+WORST: 1.49562779867865e-142

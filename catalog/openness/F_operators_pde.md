@@ -10,6 +10,7 @@ Date of every search: 2026-12-06. Tools:
 Hit counts are as returned. "?" marks a query that failed because of arXiv rate limiting.
 
 Result: 20 blocks. SOLVED 6, PARTIALLY SOLVED 2, STILL OPEN 11, UNCLEAR 1 (P046-Q2 / P071-Q1 moved from STILL OPEN in the re-check of 2026-12-20).
+
 - 2026-12-22: P046-Q2 / P071-Q1 is now SOLVED (preprint), for periodic data; see the last line of its block. So the 20 blocks are now: SOLVED 7, PARTIALLY SOLVED 2, STILL OPEN 11, UNCLEAR 0.
 
 ---
@@ -44,6 +45,7 @@ Result: 20 blocks. SOLVED 6, PARTIALLY SOLVED 2, STILL OPEN 11, UNCLEAR 1 (P046-
   - MathOverflow "supercritical quasi-geostrophic": 0.
   - WebSearch "supercritical dissipative SQG global regularity large data open problem 2026": 5 links, all saying open.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=no controlled quantity is critical or subcritical when $\alpha<\frac12$ (the $L^\infty$ maximum principle is supercritical); suggested angle=none realistic in 2 days (at most, widen the data-dependent window of Coti Zelati–Vicol).
+- 2026-12-22 (06:18 PT): status unchanged, STILL OPEN. Own partial result for the equation **with a force** (`targets/sqg-dissipative-blowup/AUDIT.md`; hostile audit and blind reconstruction, two different proofs, one of them elementary): for all sufficiently small α > 0 (α < 3·10⁻⁷ in the elementary proof) there are solutions of θ_t + u·∇θ + (−Δ)^αθ = f on 𝕋² that are smooth for t < T with ∫₀^T‖∇θ‖_∞dt = ∞, where f is smooth for t < T, continuous up to the time T with values in C^{1,ε}, and arbitrarily small there. Without a force nothing is known for any α ∈ (0,½). References added on the sheet: D. Li, J. Rodrigo, Comm. Math. Phys. 286 (2009), 111–124 (generalized SQG in which radial solutions move); D. Córdoba, L. Martínez-Zoroa, arXiv:2309.08495 (3D Euler with a force in C^{1,1/2−ε}); D. Córdoba, L. Martínez-Zoroa, F. Zheng, Arch. Ration. Mech. Anal. 250 (2026), 38 (hypodissipative Navier–Stokes with a force); arXiv:2608.17192 (forced generalized SQG, SQG itself excluded); P. Constantin, A. Tarfulea, V. Vicol, Comm. Math. Phys. 335 (2015), 93–141 (forced critical SQG); L. Silvestre's manuscript (N169).
 
 ### P039-Q2: Sharpness of the KNV double-exponential gradient bound for critical SQG
 - Statement: For critical SQG ($\alpha=\frac12$), KNV prove $\|\nabla\theta(t)\|_\infty\le C\|\nabla\theta_0\|_\infty\exp\exp(C\|\theta_0\|_\infty)$. What is the true growth of $G(M)=\sup\{\sup_t\|\nabla\theta(t)\|_\infty/\|\nabla\theta_0\|_\infty:\ \|\theta_0\|_\infty\le M\}$? In particular, is the double exponential sharp?
@@ -63,6 +65,8 @@ Result: 20 blocks. SOLVED 6, PARTIALLY SOLVED 2, STILL OPEN 11, UNCLEAR 1 (P046-
   - OpenAlex citing works of Choi 2023: 2.
   - WebSearch "critical dissipative SQG gradient bound double exponential sharp lower bound Kiselev Nazarov Volberg improved": 5 links (KNV and Choi only).
 - Attack assessment: precision=precise for "is the double exponential sharp" (already answered no), semi for "true growth"; tractability in a 2-day intense effort=medium for a lower bound, low for closing the gap; key difficulty=no quantified mechanism for large gradient growth under critical dissipation; suggested angle=heuristic: a hyperbolic saddle of strain $\sim M/\ell$ compresses level sets until dissipation wins at scale $\sim\ell/M$, which suggests $G(M)\gtrsim M$ and possibly polynomial growth; make this rigorous over the short time $O(\ell\log M/M)$, and separately try to remove the restriction $\gamma>1$ in Choi's argument.
+- Addition of 2026-12-22 (status unchanged, PARTIALLY SOLVED): upper bound $G(M)\le Ce^{CM}$ known: C. Miao, L. Xue, J. Differential Equations 252 (2012), 792–818, Theorem 1.1 with $\alpha=1$ ($\mathbb R^2$); M. Dabkowski, A. Kiselev, L. Silvestre, V. Vicol, Anal. PDE 7 (2014), 43–72, Section 3 with $m(r)=c/r$ ($\mathbb T^2$, not stated there). Lower bound $G(M)\ge c(M/\log M)^{1/2}$ for large $M$ on both domains: this project, verified, `targets/sqg-gradient-growth-2/AUDIT.md`. That $G\to\infty$ without a rate also follows from the estimates of Guo–Luo (IMRN 2026). Open: the true growth of $G$.
+- Addition of 2026-12-22, 13:40 PT (status unchanged, PARTIALLY SOLVED): lower bound of this project improved. For every $\alpha<\frac23$, $G(M)\ge c_\alpha M^\alpha$ for large $M$, on $\mathbb T^2$ and $\mathbb R^2$ (`targets/sqg-gradient-growth-4/AUDIT.md`; before: $c(M/\log M)^{1/2}$). So $c_\alpha M^\alpha\le G(M)\le Ce^{CM}$. Open: the true growth, in particular whether $G$ is bounded by a power of $M$.
 
 ### P046-Q2 / P071-Q1: Finite-time blow-up for inviscid SQG from smooth data
 - Statement: Is there smooth initial data (periodic, or compactly supported with finite energy) for $\theta_t+u\cdot\nabla\theta=0$, $u=\nabla^\perp(-\Delta)^{-1/2}\theta$, whose solution develops a singularity in finite time?
@@ -105,11 +109,11 @@ Result: 20 blocks. SOLVED 6, PARTIALLY SOLVED 2, STILL OPEN 11, UNCLEAR 1 (P046-
     - Thm 1.1: there is smooth periodic data with $\sup_{t\le T}\|\nabla^2\theta(t)\|_\infty\ge e^{\gamma T}$ for all $T$ while the solution exists. They note that they do not prove global regularity, and that solutions which blow up also satisfy the growth bound.
     - Since $H^s\subset C^2$ for $s>3$, $\|\theta\|_{H^s}$ is unbounded.
   - Drivas–Elgindi–Jeong, "Twisting in Hamiltonian flows and perfect fluids", Invent. Math. 238 (2024) 331–370, arXiv:2305.09582.
-    - Thm 3.10: data on $\mathbb T^2$ that are $L^2$-close to $\sin y$ either become singular in finite time or satisfy $\|\nabla\theta(t)\|_{L^1}\ge ct$, so every $H^s$ norm with $s\ge1$ is unbounded.
+    - Thm 3.10 as published: data on $\mathbb T^2$ that are $L^2$-close to $\sin y$ (with some further conditions) either become singular in finite time or satisfy $\|\nabla\theta(t)\|_{L^1}\ge ct$, so every $H^s$ norm with $s\ge1$ is unbounded. Correction (2026-12-22): the published argument uses a general theorem on perturbed Hamiltonians that is false; the authors say so and give a counterexample in arXiv:2305.09582v3 (2 December 2026). Their corrected statement, Theorem A.9 there (not refereed), has the same alternative for suitable smooth data arbitrarily $L^2$-close to $\sin y$, not for all of them.
     - They write: "An open problem is to establish unbounded gradient growth in the SQG equation in finite or infinite time ... infinite growth for higher norms was established recently by He and Kiselev".
 - Most recent confirmation of openness: not applicable (solved). The stricter version (a global smooth solution with infinite growth) is implicitly left open by He–Kiselev's remark that they do not prove global regularity, and it is entangled with the blow-up problem.
 - Best known results now:
-  - Exponential-in-time growth of $\|\nabla^2\theta\|_\infty$ (He–Kiselev) and linear growth of $\|\nabla\theta\|_{L^1}$ (Drivas–Elgindi–Jeong), each "unless blow-up".
+  - Exponential-in-time growth of $\|\nabla^2\theta\|_\infty$ (He–Kiselev) and linear growth of $\|\nabla\theta\|_{L^1}$ (Drivas–Elgindi–Jeong, corrected version), each "unless blow-up". Smooth data with finite-time blow-up exist by a preprint of December 2026 (see P046-Q2).
   - Arbitrarily large but finite growth (Kiselev–Nazarov 2012, the paper P071).
 - Searches done (2026-12-06):
   - OpenAlex citing works: P071 (44), He–Kiselev (46).
@@ -202,6 +206,7 @@ Result: 20 blocks. SOLVED 6, PARTIALLY SOLVED 2, STILL OPEN 11, UNCLEAR 1 (P046-
   - WebSearch "WAT conjecture Nazarov Shapiro composition operator weakly asymptotically Toeplitz counterexample proof": 5 links; still open.
   - WebSearch "Matache "Problems on Weighted and Unweighted Composition Operators" asymptotically Toeplitz Nazarov Shapiro open": 5 links. This 2018 open-problem survey chapter, DOI 10.1007/978-3-319-70154-7_11, covers asymptotic Toeplitzness; its text was not accessible.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=a Rajchman-type property for the push-forward of boundary measure under $\bar\zeta\varphi$ on $\{|\varphi|=1\}$, with no handle when $\varphi(0)\ne0$; suggested angle=try a counterexample in which $\varphi|_E$ behaves like a lacunary/Riesz-product map (non-Rajchman), or prove the conjecture for inner $\varphi$ with $\varphi(0)\neq0$ using Aleksandrov–Clark measures.
+- 2026-12-22 (03:10 PT): credit on sheet N166. H. Bahajji-El Idrissi, H. El Azhar, Y. Omari, arXiv:2612.32726 (20 December 2026, unrefereed), Theorem 2.4: for an inner Θ that is not of the form λz^m the arithmetic means of M_n² tend to 0, M_n = largest modulus of a Taylor coefficient of Θⁿ. Uniform in the coefficient, but inner functions and means only; read, correct. It neither contains nor follows from the theorem of this project.
 
 ### P044-Q2: Characterize the strongly asymptotically Toeplitz composition operators when $\varphi(0)\neq0$
 - Statement: Find a necessary and sufficient condition on a holomorphic self-map $\varphi$ of the disc with $\varphi(0)\ne0$ for $C_\varphi$ to be SAT on $H^2$, i.e. $S^{*n}C_\varphi S^n\to A$ strongly (necessarily $A=0$ when $\varphi\ne\mathrm{id}$). For $\varphi(0)=0$ the answer is: SAT iff $|\varphi|<1$ a.e. on $\mathbb T$ (Nazarov–Shapiro Props. 3.1–3.2).
@@ -312,7 +317,7 @@ Result: 20 blocks. SOLVED 6, PARTIALLY SOLVED 2, STILL OPEN 11, UNCLEAR 1 (P046-
   - I could not view the published construction itself (the publisher page timed out).
   - Peller's survey (arXiv:2402.09853) and Aleksandrov–Peller arXiv:2608.16731 (2026) discuss only $B^1_{\infty,1}$ estimates.
 - Most recent confirmation of openness: not applicable. Residuals:
-  - the optimal growth in $N$ of the best constant (the cataloguer's upper bound is $C\lesssim1+\log(\sqrt N R/\|A_1-A_2\|_{\mathbf S_2})$; the lower bound from the construction was not visible);
+  - (settled 2026-12-22) the growth in $N$ of the best constant: it has the exact order $\sqrt N$, by an elementary example and a trivial upper bound (remark of this project with complete proof, `catalog/recheck/sheetcheck_f.md`, Section 4; the example is also an independent proof of the negative answer);
   - the Aleksandrov–Peller conjecture for noncommuting contractions (2019).
 - Best known results now:
   - Lipschitz-type estimates hold in $\mathbf S_p$, $1\le p\le2$, for $f\in B^1_{\infty,1}(\mathbb R^2)$, and fail for $p>2$ and in operator norm (ANP).
@@ -326,7 +331,7 @@ Result: 20 blocks. SOLVED 6, PARTIALLY SOLVED 2, STILL OPEN 11, UNCLEAR 1 (P046-
   - MathOverflow "functions of noncommuting self-adjoint operators": 0.
   - WebSearch "Lipschitz functions of noncommuting self-adjoint operators Hilbert-Schmidt norm no Lipschitz type estimate Aleksandrov Nazarov Peller": 5 links. They show only the arXiv v1 problem statement, so the answer is visible only in the published version and in the 2019 paper.
   - Source greps of arXiv:1808.08566, 2402.09853, 2608.16731.
-- Attack assessment: precision=precise; tractability in a 2-day intense effort=medium for the residual (sharp $N$-dependence); key difficulty=the residual needs a quantitative version of the referee's construction; suggested angle=reconstruct the counterexample via the cataloguer's reduction, $\sum_k\|(g_k(A_1)-g_k(A_2))w_k\|^2$ with arbitrary 1-Lipschitz $g_k$, and test whether $\sqrt{\log N}$ or $\log N$ growth is attainable.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=not applicable (solved; the $N$-dependence is settled as well, see the residuals above); key difficulty=none; suggested angle=none.
 
 ### P124-Q1: A uniform upper bound for the extremal solution of the Gelfand problem with strong advection, for general nonlinearities
 - Statement: In the GMN setting (unit disc, advection of strength $\alpha$, convex nondecreasing $C^1$ Osgood-type $f$, admissible $\varphi,\psi$), does $u^*_\alpha(0)\le cA$ hold with $f'(A)=C\log\alpha$, for all such $f$, without the growth-regularity hypothesis of GMN Theorem 1.3?
@@ -334,6 +339,7 @@ Result: 20 blocks. SOLVED 6, PARTIALLY SOLVED 2, STILL OPEN 11, UNCLEAR 1 (P046-
 - Evidence: A. Czemerinski, A. Mikheyenko, N. Tannas, P. Yao, "Gelfand-type problem for turbulent jets: sharp $L^\infty$ bound on extremal solutions", arXiv:2607.22306 (July 2026; an REU project that thanks Gordon and Nazarov).
   - Thm 1.1: for any fixed admissible $\varphi,\psi,f$ there are $\alpha_0,c,C$ with $u^*_\alpha(0)\le cA$, $f'(A)=C\log\alpha$, for all $\alpha\ge\alpha_0$. These are exactly GMN's hypotheses, without the extra hypothesis.
   - Thm 1.2: a matching lower bound $u^*_\alpha(0)\ge\tilde c\tilde A$, $f'(\tilde A)=\tilde C\log\alpha$.
+  - Second independent complete reading of both proofs (2026-12-22, `catalog/recheck/deep_check_N177_B.md`): no gap; repairs of one line each.
   - I checked the proof of Lemmas 3.1–3.4: semi-stability with a logarithmic cutoff in the inner region $r\le\alpha^{-1/2}$, plus convexity. Concretely it gives $u^*_\alpha(0)\le2A$ with $f'(A)=\frac{8}{IK}\log\alpha$.
 - Most recent confirmation of openness: not applicable.
 - Best known results now: $u^*_\alpha(0)\asymp$ the solution of $f'(A)\asymp\log\alpha$, i.e. $\tilde c\tilde A\le u^*_\alpha(0)\le cA$, for every admissible $f$ (arXiv:2607.22306). For $f=e^u$ this gives $u^*_\alpha(0)\asymp\log\log\alpha$.
@@ -343,7 +349,7 @@ Result: 20 blocks. SOLVED 6, PARTIALLY SOLVED 2, STILL OPEN 11, UNCLEAR 1 (P046-
   - OpenAlex fulltext "Gelfand-type problem for turbulent jets": 10.
   - zbMATH "Gelfand-type problem turbulent jets": 2.
   - WebSearch "Gelfand-type problem turbulent jets extremal solution L infinity bound general convex nonlinearity sharp": 5 links (the preprint).
-- Attack assessment: precision=vague as originally posed ("reasonable bound"), precise as resolved; tractability in a 2-day intense effort=not applicable (solved; an independent referee check of the lower bound in Thm 1.2 is the only remaining task); key difficulty=none; suggested angle=none.
+- Attack assessment: precision=vague as originally posed ("reasonable bound"), precise as resolved; tractability in a 2-day intense effort=not applicable (solved); key difficulty=none; suggested angle=none.
 
 ### P126-Q1: Sharpness of the chemotactic half-time bound $\tau_C\lesssim L^2/\gamma+\log\gamma$
 - Statement: In the radial setting of KNRY Theorem 1.1, with $\rho_1(\cdot,0)$ located at distance $\sim L$ and $M_0\epsilon/\gamma,\gamma,M_0/\theta\ge B$, prove the matching lower bound $\tau_C\gtrsim L^2/\gamma$, possibly up to a $\log\gamma$ factor. More generally, is $\tau_C\approx L^2/\max\{\gamma,\log(\epsilon M_0)\}$?
@@ -407,6 +413,7 @@ Result: 20 blocks. SOLVED 6, PARTIALLY SOLVED 2, STILL OPEN 11, UNCLEAR 1 (P046-
   - MathOverflow "Boltzmann shock profile existence": 0.
   - WebSearch "Nazarov Zumbrun degenerate evolution equation (Ax)'=-x+G(x) backward uniqueness counterexample Boltzmann shock": 5 links, none.
 - Attack assessment: precision=semi (the class of $\mathcal G$ and the meaning of "not small in $H^1$" are not fixed); tractability in a 2-day intense effort=medium for globally Lipschitz $\mathcal G$ (constant $\le\frac14$), low for the bilinear case; key difficulty=$L^\infty$ control, since the multiplier $(i\omega A+I)^{-1}$ is bounded on $L^2$ but not on $L^\infty$; suggested angle=in the Lipschitz case, perturb $e^{-tA^{-1}}h$, $h\notin\mathrm{Range}|A|^{1/2}$, by an $L^2$ contraction, then use NZ Remark 1.5 for smoothing and pointwise bounds.
+- Addition of 2026-12-21: answered by this project (sheet N180, `targets/bounded-not-h1/AUDIT.md`; hostile audit and blind reconstruction passed), for the bilinear model in the range of solutions that are small in $L^\infty$: under (1.2) every bounded weak solution is in $H^1(0,\infty)$ if and only if the positive part of $A$ has closed range, and otherwise there are arbitrarily small, exponentially decaying solutions with $\int_0^1|x'|^2dt=\infty$. The status in the literature stays STILL OPEN (no citing works found on 2026-12-21; no later paper by the authors). Literature missing above: A. Pogan, K. Zumbrun, J. Math. Anal. Appl. 475 (2019), 190–202, arXiv:1701.04443, Theorem 1.5 (a full stable manifold for special bilinear maps, which yields such solutions for these maps); for $A\ge0$ the classical stability theorem for fully nonlinear parabolic equations (Da Prato–Lunardi, Arch. Rational Mech. Anal. 101 (1988), 115–141).
 
 ### P134-Q2: Backward uniqueness for $(Ax)'=-x+\mathcal G(x)$ under the smoothness condition (1.2)
 - Statement: Assume $\mathcal G\in C^\infty$, $\mathcal G(0)=0$, $\sup\|D\mathcal G\|\le\frac14$, and all derivatives bounded. If $x_1,x_2\in L^\infty(0,\infty)$ are weak solutions with $x_1=x_2$ on $[t',\infty)$, must $x_1=x_2$ on $(0,\infty)$?
@@ -422,6 +429,7 @@ Result: 20 blocks. SOLVED 6, PARTIALLY SOLVED 2, STILL OPEN 11, UNCLEAR 1 (P046-
   - For positive $A$ and constant $M$, $K=A^{-1/2}(I-M)A^{-1/2}$ has numerical range in the sector $|\arg z|\le\arctan\frac13$, so $-K$ generates an analytic, injective semigroup, which gives backward uniqueness.
   - For $C^\infty$ $\mathcal G$, the derivative $M'(t)$ is bounded on compact subsets of $(0,\infty)$, whereas the cascade mechanism of P134-Q3 needs $\|M'\|\sim L^2/\alpha_n\to\infty$. This suggests the answer is "yes".
   - So try log-convexity for sectorial forms with bounded $M'$.
+- Addition of 2026-12-21: answered by this project, **in the negative** (sheet N181, `targets/smooth-backward-nonuniqueness/AUDIT.md`; hostile audit and blind reconstruction passed): for every $\gamma\in(0,\frac14]$ and every $s>1$ there are a compact, injective, positive self-adjoint $A$ and $\mathcal G$ with (1.2), $\sup\|D\mathcal G\|\le\gamma$, of Gevrey order $s$, and two bounded $C^\infty$ solutions that coincide for $t\ge t_*$ and differ at every $t<t_*$. So the expectation "yes" in the assessment above was wrong: a bounded $M'(t)$ does not help if $M(t)$ is not self-adjoint. The status in the literature stays STILL OPEN (no citing works found on 2026-12-21). Literature missing above: J.-L. Lions, B. Malgrange, Math. Scand. 8 (1960), 277–286, Problem 3.4 (the linear version, for coercive non-symmetric forms smooth in $t$; also answered in the negative by the same examples; recalled in J. Johnsen, arXiv:1912.09372, Remark 11, and close to Problem 27 of arXiv:2410.00416); A. Pliś, J. Math. Mech. 9 (1960), 557–562, and Comm. Pure Appl. Math. 14 (1961), 599–617 (the mechanism, for elliptic equations). Positive results of this project, on the same sheet: analytic and quasi-analytic $\mathcal G$. Open: the bilinear model with solutions that are not small.
 
 ### P134-Q3: Can backward uniqueness fail for Lipschitz $\mathcal G$ with small Lipschitz constant?
 - Statement: Find, or rule out, the following: a bounded self-adjoint $A$; a Lipschitz $\mathcal G:\mathbb H\to\mathbb H$ with $\mathcal G(0)=0$ and small $\mathrm{Lip}(\mathcal G)$; and two small $L^\infty(0,\infty)$ weak solutions of $(Ax)'=-x+\mathcal G(x)$ that coincide for $t\ge t'$ but not on $(0,t')$.
@@ -446,9 +454,11 @@ Result: 20 blocks. SOLVED 6, PARTIALLY SOLVED 2, STILL OPEN 11, UNCLEAR 1 (P046-
   - weak Landau shocks, arXiv:2402.01581.
   - Hydrodynamic-limit results toward Riemann solutions with shocks (arXiv:2605.24392, 2026) also need small wave strength.
 - Most recent confirmation of openness: an online open-problem database entry (OP-00577, "Hard-sphere Boltzmann shock profiles at arbitrary Mach number", 2026) lists it as open. NZ 2022, §5: "Existence of large Boltzmann shocks- the 'structure problem' of Ruggeri et al- is a major open problem".
-- Best known results now: small-amplitude profiles for hard spheres and several extensions, as listed. The tails of any profile are smooth and lie on the $H^1$ stable manifold (NZ §4).
+- Best known results now: small-amplitude profiles for hard spheres and several extensions, as listed. The tails of profiles are smooth and lie on the $H^1$ stable manifold if they are small in $L^2(M_\pm^{-1}dv)$ (NZ §4; restriction added on 2026-12-22, see the last line of this block).
 - Searches done (2026-12-06):
   - As in P134-Q1.
   - OpenAlex fulltext "large-amplitude Boltzmann shocks": 4.
   - WebSearch "existence of large-amplitude Boltzmann shock profiles structure problem open 2026": 5 links; open, with only small-amplitude results.
 - Attack assessment: precision=semi; tractability in a 2-day intense effort=low; key difficulty=global analysis far from the fluid regime (no small parameter); suggested angle=none for a 2-day effort.
+- *22 December 2026.* Still open for the Boltzmann equation. For the BGK model of the Boltzmann equation shock profiles exist at every Mach number, and for finite velocity models at every amplitude under explicit conditions (verified: hostile audit and blind reconstruction, `targets/boltzmann-shock-profiles/AUDIT.md`; new as far as we can tell). Weak shocks for the BGK model of gas dynamics were known (Cuesta–Hittmeir–Schmeiser 2009, Section 4); their review says that for systems only small amplitudes are available. New searches (arXiv, zbMATH, OpenAlex, web): no existence result for the Boltzmann equation at large Mach number.
+- Addition of 2026-12-22 (07:45 PT): answered by this project (sheet N183, `targets/boltzmann-shock-profiles/AUDIT.md`; hostile audit and blind reconstruction passed): shock profiles exist at every Mach number $M>1$, for hard spheres (smooth in $(x,v)$, Gaussian tails, exponential convergence with all derivatives) and for the kernels $|v-v_*|^\gamma b(\cos\theta)$, $0\le\gamma\le1$, $b\ge0$ bounded (weaker convergence). Open: uniqueness, monotonicity, stability; unbounded $b$, no cut-off, soft potentials. No published solution was found (searches of 22 December 2026). The statement on the tails (NZ §4) is for tails that are small in $L^2(M_\pm^{-1}dv)$; for hard spheres and Mach numbers above $1.939$ the upstream tail is not in this space.

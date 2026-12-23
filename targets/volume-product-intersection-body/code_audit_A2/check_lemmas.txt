@@ -1,0 +1,6 @@
+60 polytopes with eps in [0.011, 0.055]
+smallest value of 5 eps - tan^2(alpha)                          0.011512973539603524
+smallest value of (psi-phi)(Theta(w)) - |grad phi(w)|^2/7       6.406947456774961e-06
+smallest value of |Theta(w1)-Theta(w2)|/|w1-w2| (claim >= 1/7)   0.4863961642441366
+smallest value of right side minus left side of (3.1)           0.00011622868544969051
+smallest value of e(K)/||grad phi||^2 (claim >= 7^-3 = 0.00292)    0.4027095191088291

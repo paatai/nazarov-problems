@@ -1,0 +1,56 @@
+--- a/main.tex	2026-12-22 20:06:35.785778699 +0000
++++ b/main.tex	2026-12-22 20:06:35.805778719 +0000
+@@ -60,7 +60,7 @@
+ \keywords{Jacobi matrix, sum rule, higher-order Szeg\H{o} theorem, Verblunsky coefficients, critical point, block Jacobi matrix, Geronimus relations}
+ 
+ \begin{abstract}
+-For a polynomial $A\ge0$, Nazarov, Peherstorfer, Volberg and Yuditskii proved a sum rule for Jacobi matrices $J$ whose spectral side $\Lambda_A(J)$ is the Killip--Simon functional with the additional weight $A$. They expected that $\Lambda_A(J)<\infty$ has a characterization in the spirit of Simon's higher-order Szeg\H{o} conjecture for the unit circle, in which a quadratic condition on the perturbation $\ddj$ of the free matrix plays an important role. We find the exact condition for all $J$ if $A(\pm2)\ne0$ and all zeros of $A$ in $(-2,2)$ have multiplicity at most $4$: $\ddj\in\ell^6$, the quadratic condition holds for $\ddj-B(\ddj)$ with an explicit quadratic expression $B$ of finite range, and, if $A$ has double zeros as well, one additional $\ell^4$ condition holds. The proof starts on the unit circle. We show there that Lukic's modification of Simon's conjecture is true for all complex Verblunsky coefficients if the critical points have multiplicities at most $2$; it is false in general if multiplicity $3$ is allowed. For the weights whose zeros are those of the Chebyshev polynomials $T_m$ (multiplicity $4$) and $U_m$ (multiplicity $2$) we give a second form of the condition, a convergent series of nonnegative local terms. It follows from a two-sided estimate of a trace functional for block Jacobi matrices.
++For a polynomial $A\ge0$, Nazarov, Peherstorfer, Volberg and Yuditskii proved a sum rule for Jacobi matrices $J$ whose spectral side $\Lambda_A(J)$ is the Killip--Simon functional with the additional weight $A$. They expected that $\Lambda_A(J)<\infty$ has a characterization in the spirit of Simon's higher-order Szeg\H{o} conjecture for the unit circle, in which a quadratic condition on the perturbation $\ddj$ of the free matrix plays an important role. We find the exact condition for all $J$ if $A(\pm2)\ne0$ and all zeros of $A$ in $(-2,2)$ have multiplicity at most $4$: $\ddj\in\ell^6$, the quadratic condition holds for $\ddj-B(\ddj)$ with an explicit quadratic expression $B$ of finite range, and, if $A$ has double zeros as well, one additional $\ell^4$ condition holds. The proof starts on the unit circle. We show there that Lukic's modification of Simon's conjecture is true for all complex Verblunsky coefficients if the critical points have multiplicities at most $2$; if multiplicity $3$ is allowed, it is known to be false in general. For the weights whose zeros are those of the Chebyshev polynomials $T_m$ (multiplicity $4$) and $U_m$ (multiplicity $2$) we give a second form of the condition, a convergent series of nonnegative local terms. It follows from a two-sided estimate of a trace functional for block Jacobi matrices.
+ \end{abstract}
+ 
+ \maketitle
+@@ -105,7 +105,7 @@
+ \end{enumerate}
+ \end{theorem}
+ 
+-So Lukic's modified conjecture is true if all multiplicities are at most $2$. If all $m_k$ are $1$, the last product in (iii) is $1$, and (iii) is the right side of \eqref{eq:simon}. The same holds if all $m_k$ are $2$, because then the last condition follows from the second one. If both multiplicities occur, the right side of \eqref{eq:simon} is necessary but not always sufficient. If multiplicity $3$ is allowed, then the equivalence of (i) and (ii) is false in general. This is due to Yan \cite{Yan26} (unrefereed preprint), who disproves one direction; by \cite[Theorem~6]{I} both directions fail, also for real coefficients.
++So Lukic's modified conjecture is true if all multiplicities are at most $2$. If all $m_k$ are $1$, the last product in (iii) is $1$, and (iii) is the right side of \eqref{eq:simon}. The same holds if all $m_k$ are $2$, because then the last condition follows from the second one. If both multiplicities occur, the right side of \eqref{eq:simon} is necessary but not sufficient: for $\alpha_n=(n+2)^{-1/5}e^{-i\theta_kn}$ with $m_k=1$ it holds, but the last condition in (iii) does not. If multiplicity $3$ is allowed, then the equivalence of (i) and (ii) is false in general. This is due to Yan \cite{Yan26} (unrefereed preprint), who disproves one direction; by \cite[Theorem~6]{I} both directions fail, also for real coefficients.
+ 
+ \subsection{Results for Jacobi matrices}\label{ss:line}
+ Let $A\ge0$ be a polynomial with $A(2)\ne0$ and $A(-2)\ne0$ whose zeros in $[-2,2]$ are $2\cos\theta_1,\dots,2\cos\theta_K$, $K\ge1$, $0<\theta_k<\pi$, with the multiplicities $2m_k$, $m_k\in\{1,2\}$. (Real zeros of $A$ have even multiplicity.) Put $\Omega=\{\pm\theta_1,\dots,\pm\theta_K\}$, $m_{\pm\theta_k}=m_k$ and
+@@ -124,7 +124,7 @@
+ \[
+ B(x)=B\bigl((P_\omega(S)x)_{\omega\in\Omega}\bigr).
+ \]
+-So $B(x)_j$ is a real quadratic form in $x_j,x_{j+1},\dots,x_{j+2K-1}$ that depends only on $\Omega$, on the choice of the $P_\omega$ and on the parity of $j$.
++So $B(x)_j$ is a real quadratic form in finitely many of the numbers $x_j,x_{j+1},\dots$ (in $x_j,\dots,x_{j+2K-1}$ for the interpolation polynomials). It depends only on $\Omega$, on the choice of the $P_\omega$ and on the parity of $j$.
+ 
+ \begin{theorem}\label{thm:line}
+ Let $A$ be as above and $J\in\cJ$. The following are equivalent.
+@@ -135,14 +135,14 @@
+ \end{enumerate}
+ \end{theorem}
+ 
+-There is no assumption on the eigenvalues of $J$ outside $[-2,2]$. If all zeros of $A$ in $[-2,2]$ have multiplicity $4$, then $b_2=b$, and the third condition in (iii) follows from the second one. If all of them are double, then $b_2=1$. Since $B(\ddj)\in\ell^3$ for $\ddj\in\ell^6$, and $B(\ddj)\in\ell^2$ for $\ddj\in\ell^4$, in this case (iii) says that \eqref{eq:r2} holds and $\ddj\in\ell^4$, as in \cite[Theorem~1]{I}. If $A$ has a zero of multiplicity $4$, then $B(\ddj)$ cannot be omitted, by \cite[Theorem~2]{I}. For one zero the condition is as follows.
++There is no assumption on the eigenvalues of $J$ outside $[-2,2]$ beyond $J\in\cJ$. If all zeros of $A$ in $[-2,2]$ have multiplicity $4$, then $b_2=b$, and the third condition in (iii) follows from the second one. If all of them are double, then $b_2=1$. Since $B(\ddj)\in\ell^3$ for $\ddj\in\ell^6$, and $B(\ddj)\in\ell^2$ for $\ddj\in\ell^4$, in this case (iii) says that \eqref{eq:r2} holds and $\ddj\in\ell^4$, as in \cite[Theorem~1]{I}. If $A$ has a zero of multiplicity $4$, then $B(\ddj)$ cannot be omitted, by \cite[Theorem~2]{I}. For one zero the condition is as follows.
+ 
+ \begin{corollary}\label{cor:one}
+ Let $-1<c<1$, and let $2c$ be the only zero of $A$ in $[-2,2]$, with multiplicity $4$. Let $J\in\cJ$ and
+ \[
+-y_{2n}=2(p_n-1)+\frac{1+c^2}{4(1-c^2)^2}\bigl(q_n-2c(p_n-1)\bigr)^2,\qquad y_{2n+1}=q_n+\frac{c}{2(1-c^2)^2}\bigl(2(p_{n+1}-1)-cq_n\bigr)^2 .
++y_{2n}=2(p_n-1)+\frac{1+c^2}{4(1-c^2)^2}\bigl(q_n-2c(p_n-1)\bigr)^2,\qquad y_{2n+1}=q_n+\frac{c}{2(1-c^2)^2}\bigl(2(p_{n+1}-1)-cq_n\bigr)^2
+ \]
+-Then $\Lambda_A(J)<\infty$ if and only if $\ddj\in\ell^6$ and
++for $n\ge1$ and for $n\ge0$, respectively. Then $\Lambda_A(J)<\infty$ if and only if $\ddj\in\ell^6$ and
+ \[
+ y_{j+4}-4c\,y_{j+3}+(4c^2+2)\,y_{j+2}-4c\,y_{j+1}+y_j\in\ell^2 .
+ \]
+@@ -407,7 +407,7 @@
+ 
+ (a) By H\"older's inequality $|T(y_1,\dots,y_s)|\le C_\sigma\prod_i\|y_i\|_{p_i}$ if $\sum_i\frac1{p_i}\ge1$.
+ 
+-(b) For $i<s$ let $\hat y_i$ be supported in $|\varphi-\omega_i|\le\varepsilon$, where $\varepsilon$ is small and depends only on $\omega_1,\dots,\omega_{s-1}$. Then only the frequencies of $y_s$ in a small neighbourhood of the point $\omega_s$ matter for which $(\omega_1,\dots,\omega_s)$ is in the resonance set. If $\hat y_s=0$ near $\omega_s$, then $T(y_1,\dots,y_s)=0$. In general only the values of $\sigma$ near $(\omega_i)$ matter. Let $x_i=\varphi_i-\omega_i$, and suppose that $\sigma=\sum_\gamma x^\gamma\sigma_\gamma$ near $(\omega_i)$ with finitely many multi-indices $\gamma$ and smooth functions $\sigma_\gamma$. Then $T(y_1,\dots,y_s)$ is a finite sum of terms $T_\gamma(\partial^{\gamma_1}y_1,\dots,\partial^{\gamma_s}y_s)$, where $T_\gamma$ is a form with a smooth symbol and $\partial y_i$ is the sequence with the Fourier transform $(\varphi-\omega_i)\hat y_i(\varphi)$. (If $\gamma_s\ne0$ for some $\gamma$, let $\hat y_s$ be supported near $\omega_s$ as well.) We say that $\sigma$ has \emph{order at least} $j$ at $(\omega_i)$ if its derivatives of order less than $j$ vanish there. By Taylor's formula such a $\sigma$ has a representation of this kind with $|\gamma|=j$ and $\gamma_s=0$. The constants in these estimates do not depend on $\varepsilon$.
++(b) For $i<s$ let $\hat y_i$ be supported in $|\varphi-\omega_i|\le\varepsilon$, where $\varepsilon$ is small and depends only on $\omega_1,\dots,\omega_{s-1}$ and $\sigma$. Then only the frequencies of $y_s$ in a small neighbourhood of the point $\omega_s$ matter for which $(\omega_1,\dots,\omega_s)$ is in the resonance set. If $\hat y_s=0$ near $\omega_s$, then $T(y_1,\dots,y_s)=0$. In general only the values of $\sigma$ near $(\omega_i)$ matter. Let $x_i=\varphi_i-\omega_i$, and suppose that $\sigma=\sum_\gamma x^\gamma\sigma_\gamma$ near $(\omega_i)$ with finitely many multi-indices $\gamma$ and smooth functions $\sigma_\gamma$. Then $T(y_1,\dots,y_s)$ is a finite sum of terms $T_\gamma(\partial^{\gamma_1}y_1,\dots,\partial^{\gamma_s}y_s)$, where $T_\gamma$ is a form with a smooth symbol and $\partial y_i$ is the sequence with the Fourier transform $(\varphi-\omega_i)\hat y_i(\varphi)$. (If $\gamma_s\ne0$ for some $\gamma$, let $\hat y_s$ be supported near $\omega_s$ as well.) We say that $\sigma$ has \emph{order at least} $j$ at $(\omega_i)$ if its derivatives of order less than $j$ vanish there. By Taylor's formula such a $\sigma$ has a representation of this kind with $|\gamma|=j$ and $\gamma_s=0$. The constants in these estimates do not depend on $\varepsilon$.
+ 
+ (c) The quotient of $\varphi-\omega_i$ and $e^{-i\varphi}-e^{-i\omega_i}$ is smooth and not zero near $\omega_i$. So the norms $\|\partial^jy_i\|_p$ and $\|(S-e^{-i\omega_i})^jy_i\|_p$ are comparable for $y_i$ as in (b).
+ 

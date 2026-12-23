@@ -1,0 +1,8 @@
+segment        max curvature   0.000   t* = 0.00000  0.00000  0.00000   smallest singular value 0e+00
+circle 1 rad   max curvature   1.000   t* = 0.50000  0.50000  0.50000   smallest singular value 2e-19
+y=.05x^3       max curvature   0.290   t* = 0.09720  0.09720  0.09720   smallest singular value 3e-21
+y=.5x^3        max curvature   1.246   t* = 0.28989  0.28989  0.28989   smallest singular value 2e-20
+y=2x^3         max curvature   2.492   t* = 0.08388  0.08389  0.08389   smallest singular value 2e-20
+y=.3sin4x      max curvature   4.800   t* = 0.42759  0.42785  0.42785   smallest singular value 4e-20
+y=.05sin9x     max curvature   4.050   t* = 0.51071  0.51216  0.51219   smallest singular value 2e-19
+y=x^3-.5x^2    max curvature   1.928   t* = 0.23720  0.23723  0.23724   smallest singular value 1e-19

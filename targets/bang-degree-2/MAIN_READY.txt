@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+Target bang-degree-2 (N144, N145), constructor A. Time: Mon Dec 21 11:12:10 PM PST 2026
+Claims (blind_statements_A.md, all proved in constructor_A.md; (+) = added or strengthened by the constructor):
+N144: 1 flat points with e^{-k}; 2 zeros: S_A(l,N) < (1+d)e, multiplicity <= n_f, N <= 2 n_f; 3 Remez inequality with n_f + C(g); 4 products in regular classes; 5 quotients, (d)(+) in every class closed under division; 6 derivatives in both directions (b)(+); 11 (+) linear combinations via the Wronskian.
+N145: 7 algebra weights: linear bound iff sup A(j)/j < oo; 8 lower bound for every weight, (+) factor (kappa/e)^j for every j; 9 no linear bound for large weights, (b)(+) explicit: kappa > e + 1/c; 10 (a)(+) for EVERY phi some log-convex quasianalytic weight with sup (M_k/k!)^{1/k} = oo has a linear bound, (b) example with liminf A(j)/j > 0.
+md5 of constructor_A.md: 8ff32f05178d4c7f34315c42a5600132

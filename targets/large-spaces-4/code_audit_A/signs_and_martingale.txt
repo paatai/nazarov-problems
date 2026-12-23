@@ -1,0 +1,7 @@
+cycle inside W (girth too small for this b), skipped
+cycle inside W (girth too small for this b), skipped
+cycle inside W (girth too small for this b), skipped
+Lemma 4.1: 192 edges, n=16, eps=0.5: max discrepancy 0.726 <= eps sqrt(n) = 2.0
+N = 1: odd cycle C_5: eps = 0.7071, C_7: 0.7071 (2^(-1/2) = 0.7071), Fano plane: 0.6660
+m=18 c=0.333 L(K)=8.11 Lambda=7.0: max N(W)=2.57 <= 4, max N(D)=1.68 <= 3, sum E N(dW)^2 = 3.112 >= c^2 Lambda = 0.778; mean number of steps 127
+m=40 c=0.224 L(K)=18.01 Lambda=16.0: max N(W)=2.60 <= 4, max N(D)=1.71 <= 3, sum E N(dW)^2 = 3.195 >= c^2 Lambda = 0.800; mean number of steps 640

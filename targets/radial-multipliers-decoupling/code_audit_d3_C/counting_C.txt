@@ -1,0 +1,10 @@
+(1) min |det|/sigma^5 = 0.5023  (Lemma 4.1: >= 0.125)
+(2) 220 quadruples, 87725 common contacts found (H = 4000, tolerance 3.0); largest distance from the two predicted points:
+      1 <= |det| < 9:    96.7   (85 quadruples)
+      0.5 <= |det| < 1:   297.6   (82 quadruples)
+      0.2 <= |det| < 0.5:   226.9   (42 quadruples)
+      0 <= |det| < 0.2:    90.5   (11 quadruples)
+(3) mean fraction of contested directions (contacts at distance > H/8):
+   H=   64: random walk 0.2758  circle+hyperbola 0.2598  cone+apex cluster 0.5448  random 0.2041   (H^-1/2 = 0.1250)
+   H=  256: random walk 0.1061  circle+hyperbola 0.1164  cone+apex cluster 0.1930  random 0.0699   (H^-1/2 = 0.0625)
+   H= 1024: random walk 0.0306  circle+hyperbola 0.0615  cone+apex cluster 0.0612  random 0.0145   (H^-1/2 = 0.0312)

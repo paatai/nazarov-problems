@@ -1,0 +1,32 @@
+ok   I[1]
+ok   I[(al+be)^-2]
+ok   I[(al-be)(al+be)^-2]
+ok   I[al be (al+be)^-2]
+ok   i0
+ok   i2
+ok   i4
+ok   f0
+ok   f2
+ok   f4
+ok   L(Theta) = 160/729
+ok   L(A) = 640/2187 (z+3eta^2)^2
+ok   L(A) = L(P)
+ok   L = l_4
+ok   L(N)
+ok   fourth powers
+ok   Taylor remainder of f
+ok   33 S2
+ok   39 S4
+ok   om
+33*2/25 = 66/25 > 1 + 2 sqrt(2/3): True ; 37/7 > 3 + 8/sqrt21: True ; 2/133 < 1/64: True
+35/3888 < 3/320: True 0.9602194787379973
+--- tests of the formulas (not used in the proof)
+ok   |u|^2
+ok   mass 1
+ok   mean 0
+ok   second moment |u|^2|x|^2/14
+   third moment / (tr u^3 tr x^3) = 3/56
+ok   fourth moment 3|u|^4|x|^4/(14 16)
+ok   (9.7) for the unit ball []
+ok   P_K(q) for the unit ball
+3000 random polygons: (9.13) error 1e-11; maxima of B/(972 (P-A)(q)) = 0.382, (3/320) D/(P-A)(q) = 0.778, B/(35/4 D) = 0.532, 64 int z^4 eta^4/xi^2 / Z = 0.635 (all have to be <= 1)

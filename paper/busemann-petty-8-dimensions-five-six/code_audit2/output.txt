@@ -1,0 +1,79 @@
+Curated by Paata Ivanisvili
+
+Outputs of the programs of audit 2 (floating point; evidence, not part of the proof)
+
+== sec8.py (Section 8, all constants)
+ok   Theta 1.153565
+ok   theta
+ok   1.0755: 1.074955
+ok   .0068
+ok   .0889
+ok   .096
+ok   .162
+ok   .63: 0.623243
+ok   eta split
+ok   ends 1.27251 2.14828
+ok   .048
+ok   .15365
+ok   1.7208
+ok   .5404
+ok   .051: 0.0509217
+ok   eta*C_* max over n: 0.0492211; (b) follows from (a) for all tested n
+ok   contradiction n<=9
+ok   contradiction n>=10
+ok   v<.74
+ok   4.47
+ok   v<.43
+ok   2.78
+ok   coefficients n<=9
+ok   coefficients n>=10
+ok   c(.1) 2.04011
+ok   .054
+ok   .0131
+ok   iteration 0.019189 0.015002 1.11181
+ok   n=3
+ok   n=42: eta=0.003390177
+ok   n>=43
+ok   4..41
+
+== second_lp.py (Section 7.5, primal linear programs)
+phi 0.36012653 Y 0.80159364 M 1.57429866
+0 ball cell [1.0000,1.0150]: min (F1-..-(x-1)^2/2)/(x-1)^2 = 5.0174
+1 ball cell [1.0150,1.0300]: min (F1-..-(x-1)^2/2)/(x-1)^2 = 2.3543
+53 empty: True
+{'ball': 2, 'cell': 102, 'empty': 1} bad [] smallest min E F: [(np.float64(0.002778), 15), (np.float64(0.003012), 14), (np.float64(0.003344), 42), (np.float64(0.003434), 18), (np.float64(0.003612), 10), (np.float64(0.003996), 17)] 148s
+
+== adm2.py (inequality (7.1) in all cells)
+phi monotone: False  smallest margin of (7.1): (np.float64(0.0), 0)
+
+== first_lp.py 5 1 (n = 5, all cells)
+ALLDONE
+
+== first_lp.py 6 4 k, k = 1, 3, 0, 2 (n = 6, all cells)
+n=6 {'range': 51, 'E2': 50, 'E3': 25, 'empty': 3} smallest margins {'E2': (np.float64(7.792174180499124e-05), 29), 'E3': (np.float64(0.00043976828218060825), 17)} intervals 55 from 1.003000 to 2.6666666667 contiguous True, N covered True; problems 0; 183s
+n=6 {'range': 51, 'E3': 26, 'E2': 50, 'empty': 3} smallest margins {'E3': (np.float64(0.000259311321540503), 31), 'E2': (np.float64(0.00034719501840194556), 27)} intervals 55 from 1.003000 to 2.6666666667 contiguous True, N covered True; problems 0; 127s
+n=6 {'range': 51, 'E2': 48, 'E3': 27, 'empty': 4} smallest margins {'E2': (np.float64(0.0002755264501154873), 52), 'E3': (np.float64(0.00031998689798300016), 24)} intervals 55 from 1.003000 to 2.6666666667 contiguous True, N covered True; problems 0; 143s
+n=6 {'range': 51, 'E2': 52, 'E3': 27, 'empty': 2} smallest margins {'E2': (np.float64(2.6896236331530078e-05), 2), 'E3': (np.float64(0.0004649251474044863), 10)} intervals 55 from 1.003000 to 2.6666666667 contiguous True, N covered True; problems 0; 80s
+
+== near_own.py (Proposition 6.3)
+n=5 J=[0.6547,1.7407] N1 1.004131 b 0.001781 BQ 0.01087 By 0.001448 Bs 0.001341 Lambda 169.1 kappa 0.00939 theta 0.99625: min F/(x-1)^2 = 0.9237 at x=0.763 (needed 0.25); min(d y-omega_hat)=0.0e+00
+   (6.2): min of right minus left on the grid 0.00e+00
+n=6 J=[0.6124,1.8736] N1 1.001347 b 0.000647 BQ 0.00467 By 0.001010 Bs 0.001335 Lambda 133.0 kappa 0.00648 theta 0.99393: min F/(x-1)^2 = 0.8235 at x=0.612 (needed 0.25); min(d y-omega_hat)=0.0e+00
+   (6.2): min of right minus left on the grid 0.00e+00
+
+== caps.py (Lemma 6.1)
+n=5 beta=0.2 eigenvalue 365.0499 >= bound 365.0493 True
+n=5 beta=0.4 eigenvalue 89.7650 >= bound 89.7623 True
+n=5 beta=0.8 eigenvalue 20.9517 >= bound 20.9406 True
+n=5 beta=1.5 eigenvalue 4.5698 >= bound 4.5253 True
+n=5 beta=2.5 eigenvalue 0.5333 >= bound 0.3491 True
+n=6 beta=0.2 eigenvalue 501.4369 >= bound 501.4349 True
+n=6 beta=0.4 eigenvalue 122.8668 >= bound 122.8587 True
+n=6 beta=0.8 eigenvalue 28.2482 >= bound 28.2147 True
+n=6 beta=1.5 eigenvalue 5.7748 >= bound 5.6403 True
+n=6 beta=2.5 eigenvalue 0.4564 >= bound -0.1028 True
+n=4 beta=0.2 eigenvalue 245.7401 >= bound 245.7401 True
+n=4 beta=0.4 eigenvalue 60.6850 >= bound 60.6850 True
+n=4 beta=0.8 eigenvalue 14.4213 >= bound 14.4213 True
+n=4 beta=1.5 eigenvalue 3.3865 >= bound 3.3865 True
+n=4 beta=2.5 eigenvalue 0.5791 >= bound 0.5791 True

@@ -1,0 +1,15 @@
+n 4  cube               left side 0.2942  J 0.0120  quotient 24.4
+n 4  cross-polytope     left side 0.1933  J 0.0125  quotient 15.5
+n 4  random 12 points   left side 0.1645  J 0.0088  quotient 18.8
+n 4  random 16 points   left side 0.1556  J 0.0081  quotient 19.1
+n 4  random 32 points   left side 0.0997  J 0.0045  quotient 22.1
+n 5  cube               left side 0.3609  J 0.0090  quotient 40.3
+n 5  cross-polytope     left side 0.2083  J 0.0115  quotient 18.2
+n 5  random 14 points   left side 0.1912  J 0.0084  quotient 22.7
+n 5  random 20 points   left side 0.1700  J 0.0080  quotient 21.3
+n 5  random 40 points   left side 0.1132  J 0.0036  quotient 31.3
+n 6  cube               left side 0.4197  J 0.0068  quotient 61.4
+n 6  cross-polytope     left side 0.2182  J 0.0105  quotient 20.8
+n 6  random 16 points   left side 0.1960  J 0.0079  quotient 24.8
+n 6  random 24 points   left side 0.1809  J 0.0061  quotient 29.8
+n 6  random 48 points   left side 0.1426  J 0.0040  quotient 35.7

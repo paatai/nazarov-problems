@@ -1,11 +1,4 @@
-% Template for one problem of the Nazarov problem collection.
-% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
-% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
-%   verified (passed hostile audit and blind reconstruction)
-%   claimed, audit pending
-%   conditional on X
-%   gap found
-%   No progress yet.
+% Curated by Paata Ivanisvili
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
@@ -39,7 +32,7 @@ Vol.~III, 1450--1484; arXiv:1003.4237; DOI 10.1142/9789814324359\_0106~\cite{NS1
 (p.~6 of the arXiv v1 PDF).\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- answer depends on the reading of $C^\alpha$:
-false in the H\"older--Zygmund (Besov) reading used below; true in the $L^p$ and weak-$L^p$ readings, with sharp hypotheses;
+false in the H\"older--Zygmund (Besov) reading used below; true in the $L^p$ reading and, under a sharp hypothesis, in the weak-$L^p$ reading;
 paper final (passed two independent paper audits). See the section \emph{Our progress} below.
 
 \section{Statement}
@@ -79,11 +72,11 @@ all sufficiently large $R$, then $(n(R,h)-\E n(R,h))/\sigma(R,h)$ converges in d
 \item \emph{Variance} \cite[Theorem~1.1]{NS11}: the exact formula
   $\sigma(R,h)^2=R^2\int|\widehat h(\lambda)|^2M(R^{-1}\lambda)\,dA(\lambda)$, $M(\lambda)\simeq\min(|\lambda|^4,1)$, holds for
   every $h\in L^1\cap L^2$, so it covers the class in question.
-\item \emph{Negative smoothness: nothing is known.} No paper treats unbounded test functions of negative smoothness for the
+\item \emph{Negative smoothness: no results in the literature.} No paper treats unbounded test functions of negative smoothness for the
   zeros of the GEF. The general CLT of Krishnapur--Yogeshwaran \cite[Theorem~4.5]{KY26} for H\"older statistics of stationary
   point processes covers only $\alpha\in[0,1]$, with a power-gain variance assumption.
-\item \emph{What remains:} the whole range $-1<\alpha<0$. According to the project's openness check, the main difficulty is that
-  the clustering method of~\cite{NS12} uses $\|h\|_\infty$, which is infinite here.
+\item \emph{Open in the literature:} the whole range $-1<\alpha<0$. One difficulty is that
+  the clustering method of~\cite{NS12} uses $\|h\|_\infty$, which is infinite here. For our results see the next section.
 \item \emph{Most recent confirmation of openness:} the ICM survey (2010), which repeats the sentence above; no later statement
   was found, and~\cite{KY26} (2026) implicitly confirms it by treating only $\alpha\ge0$ (OpenAlex screening of the works
   citing~\cite{NS11} and~\cite{NS10}, 2026-12-06).
@@ -117,6 +110,9 @@ $R^{-\alpha+\epsilon}$ at every scale, and lacunary bumps of width $1/R_k$ oscil
 $B^\alpha_{\infty,\infty}$ although their height $\nu_k^{|\alpha|}$ far exceeds $R_k^{|\alpha|}$; at scale $R_k$ such a bump
 sees a bounded number of zeros and dominates the statistic, which is therefore not Gaussian.
 
+\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
+
 \noindent Audit record: \texttt{targets/gef-normality/AUDIT.md}.\\
 Paper: Curated by Paata Ivanisvili, \emph{Asymptotic normality of linear statistics of random complex zeroes for rough test functions} (\texttt{paper/gef-normality/main.pdf}, 18~pp.; paper final, passed two independent paper audits).
 
@@ -124,7 +120,7 @@ Paper: Curated by Paata Ivanisvili, \emph{Asymptotic normality of linear statist
 \bibitem{Jan88} S.~Janson, \emph{Normal convergence by higher semiinvariants with applications to sums of dependent random
 variables and random graphs}, Ann.\ Probab.\ \textbf{16} (1988), no.~1, 305--312; DOI 10.1214/aop/1176991903.
 \bibitem{KY26} M.~Krishnapur and D.~Yogeshwaran, \emph{Stationary random measures: covariance asymptotics, variance bounds and
-central limit theorems}, Indian J.\ Pure Appl.\ Math.\ (2026); DOI 10.1007/s13226-026-01080-9; arXiv:2411.08848.
+central limit theorems}, Indian J.\ Pure Appl.\ Math.\ \textbf{57} (2026), no.~6, 2639--2677; DOI 10.1007/s13226-026-01080-9; arXiv:2411.08848.
 \bibitem{NS10} F.~Nazarov and M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the International
 Congress of Mathematicians (Hyderabad, 2010), Vol.~III, Hindustan Book Agency, New Delhi, 2010, 1450--1484; arXiv:1003.4237.
 \bibitem{NS11} F.~Nazarov and M.~Sodin, \emph{Fluctuations in random complex zeroes: asymptotic normality revisited}, Int.\

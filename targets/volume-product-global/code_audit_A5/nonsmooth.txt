@@ -1,0 +1,6 @@
+hull, lam=1.01: 2 int h = 25.133985 = density part 24.883903 + singular part 0.250083; error -8.4e-07; dens-2 sqrt(s) >= 0.0e+00; S_K has a singular part of mass 0.1250
+cut ball, lam=1.01: 2 int h = 25.132330, density part 25.132330, no singular part of mu (atom of S_K at e: 0.0619); dens-2 sqrt(s) >= 0.0e+00
+hull, lam=1.10: 2 int h = 25.246981 = density part 22.847931 + singular part 2.399034; error 1.6e-05; dens-2 sqrt(s) >= 0.0e+00; S_K has a singular part of mass 1.1995
+cut ball, lam=1.10: 2 int h = 25.097477, density part 25.097469, no singular part of mu (atom of S_K at e: 0.5452); dens-2 sqrt(s) >= 0.0e+00
+hull, lam=1.50: 2 int h = 27.227136 = density part 16.755152 + singular part 10.471976; error 9.0e-06; dens-2 sqrt(s) >= 0.0e+00; S_K has a singular part of mass 5.2360
+cut ball, lam=1.50: 2 int h = 24.632963, density part 24.632958, no singular part of mu (atom of S_K at e: 1.7453); dens-2 sqrt(s) >= 0.0e+00

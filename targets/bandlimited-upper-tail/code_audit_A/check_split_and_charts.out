@@ -1,0 +1,22 @@
+(A) charts: worst ratios over 4000 random points, |xi|<=1/4, |eta|<=1/16
+  m=2: |Im kappa|/|eta| <= 1.0017;  J in [0.8344, 1.0105];  max |J/J_g^2-1| = 0.0117
+  m=3: |Im kappa|/|eta| <= 1.0009;  J in [0.7849, 1.0063];  max |J/J_g^2-1| = 0.0136
+(B) smooth kernel a_T^2 K_T[phi]/a_T^2T^m ~ k(d); alpha=0.3, omega=(1-alpha)/8. Columns: T; sup_(Td>=r)|k| for r=20,60,150; |k(pi)|; sup|k'|/T near the antipode; sharp kernel |k(pi)| T^((m-1)... raw)
+  m=2 T=  60: 2.82e-02 3.80e-03 9.68e-04 | 8.92e-04 | 7.27e-04 | sharp 1.28e-02
+  m=2 T= 120: 2.80e-02 3.52e-03 1.33e-04 | 2.29e-05 | 1.84e-05 | sharp 6.41e-03
+  m=2 T= 240: 2.80e-02 3.45e-03 1.13e-04 | 2.08e-08 | 8.74e-09 | sharp 3.21e-03
+  m=2 T= 480: 2.80e-02 3.44e-03 1.09e-04 | 3.82e-09 | 3.17e-09 | sharp 1.60e-03
+  m=3 T=  60: 8.24e-03 1.11e-03 1.11e-03 | 1.11e-03 | 3.79e-04 | sharp 2.31e-02
+  m=3 T= 120: 8.21e-03 6.16e-04 5.62e-05 | 5.62e-05 | 1.78e-05 | sharp 1.16e-02
+  m=3 T= 240: 8.23e-03 5.97e-04 1.23e-05 | 2.27e-06 | 7.54e-07 | sharp 5.83e-03
+  m=3 T= 480: 8.24e-03 5.93e-04 1.16e-05 | 3.28e-11 | 3.86e-11 | sharp 2.92e-03
+(C) Var G_rho = a_T^2 int (1-chi_rho)^2 q_T^2 (normalized field), rho = 2,4,8,16,32,64
+  m=2 T=120: Var F_b 0.60143 (spectral sum 0.60143); 3.0e-01 1.3e-01 4.1e-02 1.4e-02 2.7e-03 4.9e-05
+  m=2 T=480: Var F_b 0.60141 (spectral sum 0.60143); 3.0e-01 1.3e-01 4.1e-02 1.4e-02 2.7e-03 6.2e-05
+  m=3 T=120: Var F_b 0.56120 (spectral sum 0.56120); 2.7e-01 1.5e-01 4.2e-02 1.4e-02 2.7e-03 4.9e-05
+  m=3 T=480: Var F_b 0.56612 (spectral sum 0.56612); 2.7e-01 1.6e-01 4.2e-02 1.5e-02 2.8e-03 6.3e-05
+(D) shell variance sigma_S^2 at finite T, omega=(1-alpha)/16, against 4 m omega/(1-alpha^m)
+  m=2 alpha=0.0: 0.1994 0.1892 0.1993 0.1998   asymptotic bound 0.5000
+  m=2 alpha=0.5: 0.2000 0.1857 0.1993 0.2003   asymptotic bound 0.3333
+  m=3 alpha=0.0: 0.3243 0.2799 0.2764 0.2705   asymptotic bound 0.7500
+  m=3 alpha=0.5: 0.2607 0.2197 0.2146 0.2089   asymptotic bound 0.4286

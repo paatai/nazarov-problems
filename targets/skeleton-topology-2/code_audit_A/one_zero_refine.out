@@ -1,0 +1,11 @@
+SDP d=8 y=0.750 emax=1.00: -0.25800 e=1.000
+rank one d=12 emax=1.00: v_rr=-0.065369  e=1.000 y=0.7464  min constraint -4.6e-12  q(pi) 3.5e-12  |tail coefficient| 2.9e-01  Optimization terminated succes [6s]
+rank one d=20 emax=1.00: v_rr=-0.009097  e=1.000 y=0.8022  min constraint -2.2e-11  q(pi) 1.3e-11  |tail coefficient| 2.0e-01  Optimization terminated succes [10s]
+rank one d=28 emax=1.00: v_rr=0.005374  e=1.000 y=0.8320  min constraint -1.8e-11  q(pi) 5.4e-12  |tail coefficient| 1.4e-01  Optimization terminated succes [21s]
+univalence: smallest zero of Phi' has modulus 1.0132, boundary simple: True
+rank one d=34 emax=0.95: v_rr=0.009770  e=0.950 y=0.8455  min constraint -1.4e-11  q(pi) 5.4e-12  |tail| 1.8e-01 [38s] univ (np.float64(1.0116529511575874), np.True_)
+rank one d=34 emax=0.90: v_rr=0.009148  e=0.900 y=0.8461  min constraint -1.2e-11  q(pi) 5.0e-12  |tail| 1.8e-01 [32s] univ (np.float64(1.0120852708149934), np.True_)
+d=34 emax=0.75: v_rr=0.007046  e=0.750 y=0.8480  min constraint -1.3e-11  q(pi) 4.8e-12  |tail| 1.8e-01  Optimization termina [44s] univ (np.float64(1.0110413494211026), np.True_)
+d=34 emax=0.60: v_rr=0.004466  e=0.600 y=0.8503  min constraint -1.1e-11  q(pi) 6.7e-12  |tail| 1.7e-01  Optimization termina [47s] univ (np.float64(1.0114470891674618), np.True_)
+d=34 emax=0.50: v_rr=0.002354  e=0.500 y=0.8520  min constraint -7.5e-12  q(pi) 2.9e-12  |tail| 1.6e-01  Optimization termina [44s] univ (np.float64(1.0133552334737674), np.True_)
+d=42 emax=0.50: v_rr=0.006634  e=0.500 y=0.8665  min constraint -7.5e-11  q(pi) 2.4e-11  |tail| 1.3e-01  Iteration limit reac [94s] univ (np.float64(1.0035893878215625), np.True_)

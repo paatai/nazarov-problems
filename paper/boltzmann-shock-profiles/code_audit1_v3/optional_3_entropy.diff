@@ -1,0 +1,52 @@
+--- a/main.tex
++++ b/main.tex
+@@ -134,6 +134,8 @@
+ \]
+ \end{theorem}
+ 
++The profile has also a Gaussian lower bound, and its total entropy production $\int_\R D(f(x,\cdot))\,dx$ is equal to the difference of the entropy fluxes of $M_-$ and $M_+$ (Proposition~\ref{p:lower}).
++
+ We do not know whether the profile is unique. But Theorem~\ref{thm:smooth} holds, with constants that depend on the solution, for every symmetric mild solution that has the properties {\rm(a)}--{\rm(c)} of Theorem~\ref{thm:structure} and the fluxes $(j,P,E)$ (Remark~\ref{r:hyp}); see also Theorem~\ref{thm:every}.
+ 
+ The existence theorem is not restricted to hard spheres. Let $0\le\gamma\le1$, let $b:[-1,1]\to[0,\infty)$ be bounded and measurable and not equal to $0$ almost everywhere, and replace $|v-v_*|\,d\sigma$ in \eqref{eq:Q} and \eqref{eq:D} by
+@@ -1104,6 +1106,23 @@
+ and $f_0^*\le F$, we have $F\le C\bigl(\mathcal B(F,f_0^*)+\mathcal B(f_0^*,F)\bigr)\le2C\,\mathcal B(F,F)$. The inequality for $\Phi_i=\langle v\rangle^kf_i^*$ follows in the same way, and the rest is unchanged.
+ \end{remark}
+ 
++\subsection{A lower bound and the total entropy production}\label{ss:lower}
++
++\begin{proposition}\label{p:lower}
++There are $c_f,C_f'>0$, which may depend on $f$, with $f(x,v)\ge c_f\,e^{-C_f'|v|^2}$ for all $x\in\R$ and $v\in\R^3$. Moreover $\int_\R D(f(x,\cdot))\,dx=H_\infty$, with $H_\infty$ from \eqref{eq:Hinf}.
++\end{proposition}
++\begin{proof}
++\emph{Small velocities.} By Theorem~\ref{thm:smooth} $f$ is continuous and positive, and $f(x,\cdot)\to M_\pm$ uniformly as $x\to\pm\infty$. So there is $\alpha_0\in(0,1)$ with $f(x,v)\ge\alpha_0$ for all $x\in\R$ and $|v|\le2$.
++
++\emph{Iteration.} Suppose that $f(x,v)\ge\alpha$ for all $x\in\R$ and $|v|\le\varrho$, and let $0<\delta\le\frac12$. If $|v|^2\le2(1-\delta)\varrho^2-1$ and $|v_*|\le1$, then $S\le2(1-\delta)\varrho^2$, and by Lemma~\ref{l:coll}(i) $|v'|,|v_*'|\le\varrho$ with $\sigma$-probability at least $\delta$. So $Q^+(f,f)(x,v)\ge c\,\delta\alpha^2\langle v\rangle$ for all $x$. As $f=\cU Q^+(f,f)$ and $\nu\le C\langle v\rangle$, this gives $f(x,v)\ge c_7\,\delta\alpha^2$ with a constant $c_7\in(0,1)$. We iterate this as in \cite{PW}, starting from $\varrho_0=2$ and $\alpha_0$, with $\delta_k=2^{-k-2}$, $\varrho_{k+1}^2=2(1-\delta_k)\varrho_k^2-1$ and $\alpha_{k+1}=c_7\delta_k\alpha_k^2$. Then $\varrho_k^2\ge2^k$ and $\log\frac1{\alpha_k}\le C2^k$. If $|v|>2$ and $k$ is the least number with $|v|\le\varrho_k$, then $2^k\le2|v|^2$. This proves the lower bound.
++
++\emph{Entropy.} By the lower bound and the boundedness of $f$ we have $|\log f(x,v)|\le C\langle v\rangle^2$ for all $x$ and $v$, and $|Q(f,f)|=|\xi\,\partial_xf|\le C\langle v\rangle e^{-b|v|^2}$ with some $b\in(0,b_0)$ by Theorem~\ref{thm:smooth}. So we may differentiate under the integral sign:
++\[
++\frac d{dx}\int\xi f\log f\,dv=\int Q(f,f)\,(1+\log f)\,dv=-D(f(x,\cdot)).
++\]
++The second equality is the usual symmetrization; all integrals converge absolutely, because $\iiint g\,(ff_*+f'f_*')(1+|v|^2+|v_*|^2)\,d\sigma\,dv\,dv_*<\infty$. By dominated convergence $\int\xi f\log f\,dv\to\int\xi M_\pm\log M_\pm\,dv$ as $x\to\pm\infty$. This proves the second assertion.
++\end{proof}
++
+ \section{Other kernels: proof of Theorem~\ref{thm:kernels}}\label{s:kernels}
+ 
+ \subsection{Setting}\label{ss:ksetting}
+@@ -1533,15 +1552,7 @@
+ \end{equation}
+ which implies (d) of Theorem~\ref{thm:structure}.
+ 
+-\emph{The total entropy production.} It remains to show that the constants in Theorem~\ref{thm:structure} depend on $J$ only. We show that $H_f\le H_\infty$, with $H_\infty$ from \eqref{eq:Hinf}. Let $\mathsf m(v)=e^{-|v|^2}$, $0<\delta<1$ and $B_\delta(x)=\int\xi\,(f+\delta\mathsf m)\log(f+\delta\mathsf m)\,dv$. As $|\log(f+\delta\mathsf m)|\le C+|v|^2+\log\frac1\delta$, we may differentiate under the integral sign, and $\int Q(f,f)\,dv=0$ gives
+-\[
+-B_\delta'=\int Q(f,f)\log(f+\delta\mathsf m)\,dv=-\frac14\iiint g\,(f'f_*'-ff_*)\log\frac{\Pi'}\Pi\,d\sigma\,dv\,dv_* ,
+-\]
+-where $\Pi=(f+\delta\mathsf m)(f_*+\delta\mathsf m_*)$ and $\Pi'=(f'+\delta\mathsf m')(f_*'+\delta\mathsf m_*')$. Since $\mathsf m\mathsf m_*=\mathsf m'\mathsf m_*'$, we have $f'f_*'-ff_*=\Pi'-\Pi-\delta(f'\mathsf m_*'+\mathsf m'f_*'-f\mathsf m_*-\mathsf mf_*)$. By \eqref{eq:ev21} the last term contributes at most $C\delta(1+\log\frac1\delta)$ to $B_\delta'$, uniformly in $x$. So for $x_1<x_2$
+-\[
+-\int_{x_1}^{x_2}\frac14\iiint g\,(\Pi'-\Pi)\log\frac{\Pi'}\Pi\,d\sigma\,dv\,dv_*\,dx\le B_\delta(x_1)-B_\delta(x_2)+C(x_2-x_1)\,\delta\bigl(1+\log\tfrac1\delta\bigr).
+-\]
+-Let $\delta\to0$. By Fatou's lemma and \eqref{eq:ev21} $\int_{x_1}^{x_2}D(f(x,\cdot))\,dx\le\int\xi f\log f(x_1,v)\,dv-\int\xi f\log f(x_2,v)\,dv$. As $x_1\to-\infty$ and $x_2\to\infty$ the right side tends to $H_\infty$ by dominated convergence. This completes the proof of Theorem~\ref{thm:every}. \qed
++\emph{The total entropy production.} The constants in Theorem~\ref{thm:structure} still depend on $H_f$. But the proof of Proposition~\ref{p:lower} applies to $f$, so $H_f$ is the number $H_\infty$ in \eqref{eq:Hinf}, which depends only on $J$. This completes the proof of Theorem~\ref{thm:every}. \qed
+ 
+ \begin{thebibliography}{99}
+ 

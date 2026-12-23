@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+N108 (n = 3), PARTIAL: every solution of Pi^2 K = cK in R^3 (in particular of Pi K = TK) that is not strictly convex is a prism A(C x [-1,1]); no assumption on the number of atoms, no computer certificate. All other solutions K are strictly convex and smooth, and so is Pi K. Entropy form of the de Bruijn-Erdos theorem (Theorem 3). Normal form for Pi K = TK in all dimensions. Open: strictly convex solutions that are not bodies of revolution.
+Time: Tue Dec 22 02:06:31 AM PST 2026
+md5 of constructor_A.md: b3102e54ab2de36213786b4329c0e18b
+md5 of blind_statements_A.md: a36a117dd79a4c1631c27d0d23976f9b

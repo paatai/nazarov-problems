@@ -1,0 +1,14 @@
+product formula against log Gamma: largest difference 4.92e-17
+random pairs: 250 mismatches: 0
+d=12 s_d=5.3547126
+d=13 s_d=4.5847088
+d=14 s_d=4.2760301
+d=15 s_d=4.0836476
+d=16 s_d=3.9475024
+d=17 s_d=3.8444805
+d=18 s_d=3.7631247
+g(11) = 0.10480559246  4 log 2 - pi + 199/420 = 0.10480559246  g(12) = -0.0161673658184
+integers n (1<n<d) that are not good:  {12: [6], 13: [5, 6, 7, 8], 14: [5, 6, 7, 8, 9], 15: [5, 6, 7, 8, 9, 10], 16: [4, 5, 6, 7, 8, 9, 10, 11, 12], 17: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13], 18: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]}  none for d<=11: True
+for 16<=d<=40 the good n are exactly min(n,d-n)<=3: True
+pair (11/2,11): min over l<12 and 1e-4<=eta<=100 of (pi-theta_l)/eta = 0.030360388 at l=0 eta=100.0
+Lemma 3.4 on the grid: True

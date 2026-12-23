@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+Output of bnd.py (22 December 2026)
+s=2 L=4 antisymmetric=False  D with M0!=0: 2 of 3;  D with M0=M1=0: [2]
+s=3 L=8 antisymmetric=True  D with M0!=0: 0 of 7;  D with M0=M1=0: [4, 7]
+s=4 L=16 antisymmetric=False  D with M0!=0: 8 of 15;  D with M0=M1=0: [2, 4, 6, 8, 10, 12, 14]
+s=5 L=32 antisymmetric=True  D with M0!=0: 0 of 31;  D with M0=M1=0: [4, 8, 12, 16, 20, 24, 28, 31]
+s=6 L=64 antisymmetric=False  D with M0!=0: 32 of 63;  D with M0=M1=0: [2, 4, 6, 8, 10, 12, 14, 16, 18, 20]

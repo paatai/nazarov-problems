@@ -183,3 +183,4 @@ Version 1 written 2026-12-07 (main.tex and main.pdf in this directory). Statemen
   (85) → (86) and Remark 2 on p. 237 confirmed against the journal text; clean build; PDF matches the logged md5); paper audit 1 **PASS** (its R1, R2,
   O2–O5 applied; Remark 8.2's new statements correct; clean build). Paper marked FINAL.
 
+**Acknowledgments (22 December 2026, 21:59 PT).** The earlier acknowledgment sentence is replaced by the standard one. Nothing else changed: the texts of the old and the new PDF were compared word by word. `main.tex` md5 35471c8ea599ff0857a34c9a49ffd04b (before: 87c6befd1bd1d5ab6cb8d255850fbe0d), `main.pdf` 18 pages, md5 26ad17a931b7e157239e07f6b17ca88d (before: a551343778518a9202aa30bf12eb61cb); four runs, clean log. Checksums further up belong to earlier versions. The paper stays FINAL.

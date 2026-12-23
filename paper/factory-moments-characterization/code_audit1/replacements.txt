@@ -1,0 +1,58 @@
+Curated by Paata Ivanisvili
+
+Exact replacements of fixes.diff (each old text occurs exactly once in the audited main.tex)
+
+[1a]
+old: but the criterion is none of the classical Besov or Triebel--Lizorkin conditions of order $2\alpha$.
+new: but the criterion is none of the conditions that define the classical spaces $B^{2\alpha}_{\infty,1}$, $B^{2\alpha}_{\infty,\infty}$ and $F^{2\alpha}_{\infty,1}$.
+
+[1b]
+old: The criterion is none of the classical conditions of order $2\alpha$, and it contains a choice.
+new: The criterion is none of the following three classical conditions of order $2\alpha$, and it contains a choice.
+
+[2]
+old: p.~28 of arXiv:0808.1936v3]{HNP}; the reference in the quotation is \cite{DL}.
+new: p.~28 of arXiv:0808.1936v3]{HNP}, whose numbering of results we use; the reference in the quotation is \cite{DL}.
+
+[3]
+old: Theorem~\ref{thm:main} is the equivalence of (1) and (4) for $c=1$.
+new: Theorem~\ref{thm:main} is the equivalence of (1) and (4) for $c=1$. We prove that (1) implies (2) in Section~\ref{sec:necessity}, that (2) implies (3) and that (3) and (4) are equivalent in Section~\ref{sec:funnels}, and that (3) implies (1) in Sections~\ref{sec:estimation} and~\ref{sec:sufficiency}.
+
+[4]
+old: and found factories that are asymptotically optimal as $p\to0$.
+new: and found factories that, for some of these functions, are asymptotically optimal as $p\to0$ among all factories that are fast in the sense of \cite{NP}.
+
+[5]
+old: The local sums $\sum_nn^\alpha b_n(f;p)$ are finite if $\E_pN^\alpha<\infty$ \cite[Theorem~2.1]{Lon}, uniformly in the interior under \Ucond{} \cite[Proposition~2.4]{Lon}. For $\alpha\ge1$ they need not be bounded at the end points \cite[Theorem~2.2]{Lon}.
+new: The local sums $\sum_nn^\alpha b_n(f;p)$ are finite if $0<p<1$ and $\E_pN^\alpha<\infty$ \cite[Theorem~2.1]{Lon}. Under \Ucond{} the parts of these sums with $nv(p)\ge1$ are bounded uniformly in $p$ \cite[Proposition~2.4]{Lon}. For $\alpha\ge1$ the complete sums need not be bounded at the end points \cite[Theorem~2.2]{Lon}.
+
+[6]
+old: a test of $p<p_0$ against $p>p_0$ with bounded error probabilities needs, for suitable $p$ close to $p_0$, a number of tosses of the order $|p-p_0|^{-2}\log\log(1/|p-p_0|)$ on average.
+new: a test of $p<p_0$ against $p>p_0$ with error probabilities of at most $\frac14$ needs, for suitable $p$ arbitrarily close to $p_0$, an average number of tosses of at least a constant times $|p-p_0|^{-2}\log\log(1/|p-p_0|)$.
+
+[7a]
+old: Erd\H os, Feller and Petrowsky for the law of the iterated logarithm.
+new: Erd\H os, Feller and Petrowsky for the law of the iterated logarithm \cite{Er}.
+
+[7b]
+old: \bibitem[Fa]{Fa}
+new: \bibitem[Er]{Er}
+P.~Erd\H os, \emph{On the law of the iterated logarithm}, Ann. of Math. (2) \textbf{43} (1942), no.~3, 419--436, \href{https://doi.org/10.2307/1968801}{doi:10.2307/1968801}.
+
+\bibitem[Fa]{Fa}
+
+[8]
+old: on $I_n(p)$, by Lemma~\ref{lem:g}(a), so it is at most
+new: on $I_n(p)$, by Lemma~\ref{lem:g}(a) (this is trivial if $I_n(p)$ contains points larger than $\frac12$, because then $a(p)\ge\frac p2\ge\frac18$), so it is at most
+
+[9]
+old: So $b'_n(g;p)\le Cn^{1-\alpha}=Cn^{-\beta}$.
+new: So $b'_n(g;p)\le Cn^{1-\alpha}=Cn^{-\beta}$. If $nv\ge1$, this is at most $Cv^\beta\le C\,v^\beta(nv)^{-\gamma}$, because $nv\le c_5$.
+
+[10]
+old: Also $|p-z_\nd|\le\frac54\mathfrak s2^jm_\nd^{-1/2}\le\mathfrak s2^{L+2}w_\nd$, so
+new: If $L_0$ is large, then $\theta_L\le1$ and $|p-z_\nd|\le\frac54\mathfrak s2^jm_\nd^{-1/2}\le\mathfrak s2^{L+2}w_\nd$, so
+
+[11]
+old: $\omega_0(1/n)\le\frac Cn\bigl(1+\sum_{m\le n}m\,b_m(f;0)\bigr)$.
+new: $\omega_0(1/n)\le\frac Cn\bigl(1+\sum_{m\le n}m\,b_m(f;0)\bigr)$. For $\alpha\ge1$ this is at most $\frac Cn$; for $\alpha<1$ multiply by $n^\alpha$, sum over $n$ and exchange the two sums.

@@ -9,3 +9,8 @@
 - Version 2: paper audit 1 (AUDIT_paper_1_v2.md) PASS WITH MINOR REVISIONS → after revisions **PASS** (2026-12-06 02:43 PT);
   paper audit 2 (AUDIT_paper_2_v2.md) PASS → re-review of revised text **PASS** (2026-12-06 02:41 PT). Revisions: REVISIONS.md.
 - Status: **FINAL (version 2)** — passed two independent paper audits.
+- 2026-12-21 22:03 PT: **Version 2, status revision (the smooth case only).** The question of [NZ, Section 5] for smooth nonlinearities under (1.2) has been answered since, in the negative (`targets/smooth-backward-nonuniqueness/AUDIT.md`; sheet N181). The sentences of the paper
+  that called the smooth case, its linear version and the case of C^1 nonlinearities open (l. 44, 145, 845, 859, 861) now say so, with a dated note in Section 7.3. No statement, proof, number or reference changed. main.tex md5 b820b3207a46093390661d99afdd5633,
+  main.pdf 21 pages, md5 078215fd57b7425607800d26d4ff2d9e; four runs, clean log, no auxiliary files. The paper stays FINAL.
+
+**Acknowledgments (22 December 2026, 00:26 PT).** The earlier acknowledgment sentence is replaced by the standard one, "The proofs in this paper were generated using Grok Bot using Grok Build." Nothing else changed. `main.tex` md5 fe88d0463ac9db22498097f7c37aa6fc, `main.pdf` 21 pages, md5 cdcea97dcb35a0e8ad4e742cc2ae3f3b; four runs, clean log. The paper stays FINAL.

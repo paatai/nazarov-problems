@@ -1,0 +1,111 @@
+Curated by Paata Ivanisvili
+
+Outputs of the audit scripts (numerical evidence only; nothing here is used in a proof).
+
+== solve_eq.py 0.06 (limit equation, v -> pi, L unknown)
+p=0.50 N=1283 res=4.2e-09  L0|s| = 0.3486482327  c1 = 1.551366  min x v'/(pi-v) (1e-3<x<20) 3.62e-02  min(u-x)/x 4.404e-03
+      x_k       0.895485 3.518434 6.507122 9.581533 12.686301
+      gaps      0.895485 2.622949 2.988688 3.074411 3.104768
+      rho(x) L0 e^x/(2 x^p) at x=8.14, 13.98, 23.98: 0.81530 0.89298 0.93699
+p=1.00 N=669 res=1.4e-10  L0|s| = 0.2801694990  c1 = 2.721356  min x v'/(pi-v) (1e-3<x<20) 9.72e-03  min(u-x)/x 7.740e-03
+      x_k       1.203326 3.742244 6.659259 9.693284 12.773676
+      gaps      1.203326 2.538918 2.917015 3.034026 3.080392
+      rho(x) L0 e^x/(2 x^p) at x=8.16, 13.99, 24.01: 0.69070 0.81855 0.89195
+p=1.50 N=464 res=3.3e-11  L0|s| = 0.1783603317  c1 = 3.810059  min x v'/(pi-v) (1e-3<x<20) 1.82e-03  min(u-x)/x 1.003e-02
+      x_k       1.418275 3.920483 6.789778 9.792471 12.852563
+      gaps      1.418275 2.502208 2.869295 3.002693 3.060092
+      rho(x) L0 e^x/(2 x^p) at x=8.49, 14.57, 23.55: 0.60078 0.76245 0.84889
+p=2.50 N=259 res=3.7e-11  L0|s| = 0.2749659750  c1 = 5.895096  min x v'/(pi-v) (1e-3<x<20) 1.31e-05  min(u-x)/x 1.635e-02
+      x_k       1.723132 4.204032 7.014023 9.970039 12.997028
+      gaps      1.723132 2.480900 2.809991 2.956016 3.026989
+      rho(x) L0 e^x/(2 x^p) at x=8.33, 14.29, 24.52: 0.42853 0.64383 0.78282
+p=3.00 N=208 res=4.8e-11  L0|s| = 0.5911069578  c1 = 6.916494  min x v'/(pi-v) (1e-3<x<20) 4.74e-07  min(u-x)/x 1.891e-02
+      x_k       1.839043 4.321820 7.113117 10.051400 13.064644
+      gaps      1.839043 2.482776 2.791297 2.938283 3.013244
+      rho(x) L0 e^x/(2 x^p) at x=8.41, 14.44, 24.77: 0.36954 0.59519 0.75173
+
+== second_branch.py 0.032 (p = 1, prescribed L > L_0, v -> 0)
+p=1.0 L=6.0000 res=1.6e-07 max v/pi=0.05203 at x=0.555, min(u-x)=-9.78e-02, y_j/pi = 0.978882 1.987538 2.991292 3.993342
+p=1.0 L=3.0000 res=2.0e-07 max v/pi=0.10260 at x=0.815, min(u-x)=-2.01e-01, y_j/pi = 0.956435 1.974206 2.981974 3.986217
+p=1.0 L=1.5000 res=2.4e-07 max v/pi=0.20225 at x=1.236, min(u-x)=-4.29e-01, y_j/pi = 0.907047 1.944387 2.961101 3.970255
+p=1.0 L=1.0000 res=2.7e-07 max v/pi=0.30359 at x=1.648, min(u-x)=-6.95e-01, y_j/pi = 0.850859 1.909120 2.936310 3.951278
+p=1.0 L=0.8000 res=2.9e-07 max v/pi=0.38307 at x=1.997, min(u-x)=-9.30e-01, y_j/pi = 0.803889 1.877828 2.914148 3.934278
+p=1.0 L=0.7000 res=2.9e-07 max v/pi=0.44269 at x=2.270, min(u-x)=-1.12e+00, y_j/pi = 0.767887 1.852158 2.895794 3.920161
+p=1.0 L=0.6000 res=3.0e-07 max v/pi=0.52688 at x=2.664, min(u-x)=-1.43e+00, y_j/pi = 0.717280 1.812437 2.866958 3.897881
+p=1.0 L=0.5500 res=3.2e-07 max v/pi=0.58385 at x=3.028, min(u-x)=-1.67e+00, y_j/pi = 0.684083 1.783146 2.845246 3.880995
+p=1.0 L=0.5200 res=4.0e-07 max v/pi=0.62478 at x=3.333, min(u-x)=-1.85e+00, y_j/pi = 0.660953 1.760703 2.828283 3.867721
+p=1.0 L=0.5000 res=1.4e-06 max v/pi=0.65565 at x=3.553, min(u-x)=-2.01e+00, y_j/pi = 0.644039 1.742997 2.814665 3.857003
+
+== extrapolate.py (polynomials of families I and II, extrapolated)
+family I  p=0.5  mu(p)=0.34864823273 (last two extrapolants differ by 2.7e-15)  x_1..x_4 = 0.89548475 3.5184336 6.5071215 9.5815325
+family I  p=1  mu(p)=0.28016949902 (last two extrapolants differ by 2.9e-14)  x_1..x_4 = 1.2033258 3.742244 6.6592586 9.6932845
+family I  p=1.5  mu(p)=0.17836033169 (last two extrapolants differ by 1.0e-13)  x_1..x_4 = 1.4182749 3.9204828 6.7897782 9.7924709
+family I  p=3  mu(p)=0.59110695863 (last two extrapolants differ by 7.5e-12)  x_1..x_4 = 1.8390431 4.3218196 7.1131166 10.0514
+family I  p=4.5  mu(p)=2.4829548477 (last two extrapolants differ by 2.0e-10)  x_1..x_4 = 2.1019139 4.6121936 7.3725544 10.272913
+family II m=6 residual -1.4e-26  y_j/pi: 0.6429765 1.6981251 2.5925085 3.262424
+family II m=8 residual -3.4e-37  y_j/pi: 0.64343363 1.7177953 2.689598 3.5194371
+family II m=10 residual 1.1e-37  y_j/pi: 0.64364916 1.7268771 2.7345717 3.6399637
+family II m=12 residual 2.5e-36  y_j/pi: 0.6437673 1.7318056 2.7590222 3.705892
+family II m=14 residual 1.0e-31  y_j/pi: 0.64383888 1.734776 2.7737738 3.7458071
+family II m=16 residual -4.4e-26  y_j/pi: 0.64388549 1.7367034 2.783352 3.7717804
+family II m=18 residual -1.2e-23  y_j/pi: 0.64391751 1.7380246 2.7899207 3.7896186
+family II p=1, L=1/2 extrapolated y_j/pi: 0.64403854 1.7429972 2.8146649 3.8570034
+
+== families.py (Lemmas 3.1-3.3, inequality (3.4), formulas (6.2)-(6.3) at finite degree)
+p=0.5 m=5 kind=1 ell=6  n^p M=0.3479059381  L/|s| form L=0.4920133  signs eps_0..eps_m: +-----
+     range of Re Phi - 2 ell Re arcsin over 12 points / pi: [0.018569, 0.956324];  zeros of G-c in Q (c=-0.9,0,0.6): -6.427e-60 -2.698e-60 1.189e-60
+     min W = 0.86576312 (>= p), min x|sinh psi|^2 v' = 1.6529
+p=0.5 m=5 kind=2 ell=5  n^p M=0.6604738203  L/|s| form L=0.93405103  signs eps_0..eps_m: ++++++
+     range of Re Phi - 2 ell Re arcsin over 12 points / pi: [0.00205592, 0.312504];  zeros of G-c in Q (c=-0.9,0,0.6): 3.285e-60 -5.166e-60 -4.971e-60
+p=1 m=6 kind=1 ell=7  n^p M=0.2789679175  L/|s| form L=0.27896792  signs eps_0..eps_m: +------
+     range of Re Phi - 2 ell Re arcsin over 12 points / pi: [0.0181128, 0.951163];  zeros of G-c in Q (c=-0.9,0,0.6): 1.085e-59 -1.297e-60 -1.366e-59
+     min W = 1.4397406 (>= p), min x|sinh psi|^2 v' = 2.6697
+p=1 m=6 kind=2 ell=6  n^p M=0.5680404185  L/|s| form L=0.56804042  signs eps_0..eps_m: +-+++++
+     range of Re Phi - 2 ell Re arcsin over 12 points / pi: [0.00251922, 0.308569];  zeros of G-c in Q (c=-0.9,0,0.6): 1.13e-59 -9.723e-60 -4.121e-60
+p=3 m=6 kind=1 ell=7  n^p M=0.5868724781  L/|s| form L=0.58687248  signs eps_0..eps_m: ++-----
+     range of Re Phi - 2 ell Re arcsin over 12 points / pi: [0.0158543, 0.860615];  zeros of G-c in Q (c=-0.9,0,0.6): 1.091e-59 2.909e-60 -3.107e-60
+     min W = 3.6996918 (>= p), min x|sinh psi|^2 v' = 0.51343
+p=3 m=6 kind=2 ell=6  n^p M=1.719092863  L/|s| form L=1.7190929  signs eps_0..eps_m: ++--+++
+     range of Re Phi - 2 ell Re arcsin over 12 points / pi: [0.00415997, 0.495808];  zeros of G-c in Q (c=-0.9,0,0.6): -1.482e-60 -1.878e-60 -5.965e-60
+p=4.5 m=6 kind=1 ell=7  n^p M=2.546446305  L/|s| form L=3.6012189  signs eps_0..eps_m: +++----
+     range of Re Phi - 2 ell Re arcsin over 12 points / pi: [0.0141456, 0.790741];  zeros of G-c in Q (c=-0.9,0,0.6): 3.416e-60 -8.432e-60 -2.172e-60
+     min W = 5.387002 (>= p), min x|sinh psi|^2 v' = 0.037861
+p=4.5 m=6 kind=2 ell=6  n^p M=9.955784886  L/|s| form L=14.079606  signs eps_0..eps_m: +++-+++
+     range of Re Phi - 2 ell Re arcsin over 12 points / pi: [0.00450701, 0.476215];  zeros of G-c in Q (c=-0.9,0,0.6): -1.046e-59 -1.338e-61 7.568e-62
+p=5 m=7 kind=1 ell=8  n^p M=7.535993375  L/|s| form L=7.5359934  signs eps_0..eps_m: +++-----
+     range of Re Phi - 2 ell Re arcsin over 12 points / pi: [0.0144395, 0.809531];  zeros of G-c in Q (c=-0.9,0,0.6): -1.428e-60 -4.762e-60 8.424e-60
+     min W = 5.9466584 (>= p), min x|sinh psi|^2 v' = 0.013764
+p=5 m=7 kind=2 ell=7  n^p M=28.06268727  L/|s| form L=28.062687  signs eps_0..eps_m: +++--+++
+     range of Re Phi - 2 ell Re arcsin over 12 points / pi: [0.00451259, 0.517838];  zeros of G-c in Q (c=-0.9,0,0.6): 5.043e-60 7.204e-60 -6.392e-60
+
+== akhiezer.py (Remark 9.3)
+extremal function: L0=0.2801694990 c1=2.721356 x_k: [ 1.20333  3.74224  6.65926  9.69328 12.77368]
+   |Omega(iy)|/(y^2 e^y): y=3: 0.33372 y=10: 0.22291 y=30: 0.19157 y=100: 0.18051 y=300: 0.17733
+L=1: y_k/pi: [0.85086 1.90912 2.93631 3.95128]  y_k - k pi -> -0.010495809015992563
+   |Omega(iy)|/e^y: y=3: 0.60412 y=10: 0.75286 y=30: 0.83290 y=100: 0.86864 y=300: 0.87983
+
+== nonsymmetric.py 0.08 1.0 (open question 3: solutions with v -> 0 that are not symmetric)
+symmetric start: L=1.000 residual 4.1e-06
+L=1.00 beta=0.00 residual=3.1e-06 (1e-6<x<13: 6.6e-07)  max v on x>0: 0.95357, on x<0: 0.95357;  u(x)-x at x=15: -0.13503, u(-x)+x: 0.13503; min u(x)=3.2e-05, min -u(-x)=3.2e-05
+L=1.00 beta=0.05 residual=3.2e-06 (1e-6<x<13: 7.7e-07)  max v on x>0: 0.92455, on x<0: 0.98335;  u(x)-x at x=15: -0.08412, u(-x)+x: 0.18625; min u(x)=3.2e-05, min -u(-x)=3.1e-05
+L=1.00 beta=0.10 residual=3.4e-06 (1e-6<x<13: 9.0e-07)  max v on x>0: 0.89590, on x<0: 1.01544;  u(x)-x at x=15: -0.03351, u(-x)+x: 0.23778; min u(x)=3.3e-05, min -u(-x)=3.1e-05
+L=1.00 beta=0.20 residual=4.2e-06 (1e-6<x<13: 1.2e-06)  max v on x>0: 0.84358, on x<0: 1.08115;  u(x)-x at x=15: 0.06681, u(-x)+x: 0.34181; min u(x)=3.3e-05, min -u(-x)=3.0e-05
+L=1.00 beta=0.30 residual=5.1e-06 (1e-6<x<13: 1.5e-06)  max v on x>0: 0.79457, on x<0: 1.15193;  u(x)-x at x=15: 0.16598, u(-x)+x: 0.44718; min u(x)=3.4e-05, min -u(-x)=2.9e-05
+L=1.00 beta=0.40 residual=5.4e-06 (1e-6<x<13: 1.5e-06)  max v on x>0: 0.74991, on x<0: 1.22798;  u(x)-x at x=15: 0.26400, u(-x)+x: 0.55397; min u(x)=3.5e-05, min -u(-x)=2.8e-05
+L=1.00 beta=0.50 residual=8.1e-06 (1e-6<x<13: 2.3e-06)  max v on x>0: 0.70897, on x<0: 1.30820;  u(x)-x at x=15: 0.36089, u(-x)+x: 0.66227; min u(x)=3.6e-05, min -u(-x)=2.8e-05
+
+== monotonicity.py
+p=0.3 mu=0.38160394 c1=1.03071 min u'=0.8974 at x=2.067  min v'=8.53e-08  min W/p=1.0005 max|ImW|/|W|=4.7e-04
+p=0.5 mu=0.34864823 c1=1.55137 min u'=0.8815 at x=2.685  min v'=4.82e-07  min W/p=1.0003 max|ImW|/|W|=4.8e-04
+p=1.0 mu=0.28016950 c1=2.72136 min u'=0.8660 at x=3.683  min v'=2.44e-06  min W/p=1.0002 max|ImW|/|W|=5.9e-04
+p=1.5 mu=0.17836033 c1=3.81006 min u'=0.8631 at x=4.434  min v'=9.45e-06  min W/p=1.0001 max|ImW|/|W|=7.2e-04
+p=1.9 mu=0.04334147 c1=4.65376 min u'=0.8636 at x=5.122  min v'=4.27e-05  min W/p=1.0001 max|ImW|/|W|=8.1e-04
+p=2.2 mu=0.09887847 c1=5.27716 min u'=0.8645 at x=5.745  min v'=3.54e-05  min W/p=1.0001 max|ImW|/|W|=8.8e-04
+p=2.5 mu=0.27496597 c1=5.89506 min u'=0.8661 at x=6.389  min v'=8.18e-05  min W/p=1.0001 max|ImW|/|W|=9.3e-04
+p=3.0 mu=0.59110695 c1=6.91607 min u'=0.8685 at x=7.106  min v'=2.47e-04  min W/p=1.0001 max|ImW|/|W|=1.0e-03
+
+== figure_check.py
+[17, 31, 21]
+L0 0.2801694990131054 max dist fig curve 1: 0.0008162475755882122
+L=1 res 1.4692043042309139e-06 max dist 0.0007130791050040324
+L=.5 res 3.263652741841796e-06 max dist 0.007069594431294502

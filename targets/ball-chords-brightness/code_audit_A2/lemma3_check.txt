@@ -1,0 +1,15 @@
+Curated by Paata Ivanisvili
+
+(1) n=2: [True, True, True, True, True, True]
+(1) n=3: [True, True, True, True, True, True]
+(1) n=4: [True, True, True, True, True, True]
+(1) n=5: [True, True, True, True, True, True]
+(1) n=6: [True, True, True, True, True, True]
+(1) exponents: u^{n+1}/w^n with u=b t^{1-n/2}, w=2W t^{-n/2} has t-exponent n/2 + 1
+(2) n=2: (C) true: 614669 points, min (Phi-g)/g = -6.66e-16 in double precision, -1.55e-61 with 60 digits at the 40 worst points;   control, (C) false: 261400 points, min = -9.95e-01
+(2) n=3: (C) true: 719604 points, min (Phi-g)/g = -4.16e-15 in double precision, -2.87e-61 with 60 digits at the 40 worst points;   control, (C) false: 175939 points, min = -9.89e-01
+(2) n=4: (C) true: 776220 points, min (Phi-g)/g = -1.84e-15 in double precision, -1.49e-61 with 60 digits at the 40 worst points;   control, (C) false: 129041 points, min = -9.40e-01
+(2) n=5: (C) true: 812975 points, min (Phi-g)/g = -2.67e-15 in double precision, -1.32e-61 with 60 digits at the 40 worst points;   control, (C) false: 100707 points, min = -8.83e-01
+(2) n=6: (C) true: 834581 points, min (Phi-g)/g = -4.76e-15 in double precision, -7.03e-61 with 60 digits at the 40 worst points;   control, (C) false: 81690 points, min = -9.13e-01
+(2) n=8: (C) true: 865462 points, min (Phi-g)/g = -1.32e-12 in double precision, -1.47e-61 with 60 digits at the 40 worst points;   control, (C) false: 58912 points, min = -6.24e-01
+(2) n=12: (C) true: 893557 points, min (Phi-g)/g = -2.73e-12 in double precision, -2.01e-61 with 60 digits at the 40 worst points;   control, (C) false: 36495 points, min = -3.07e-01

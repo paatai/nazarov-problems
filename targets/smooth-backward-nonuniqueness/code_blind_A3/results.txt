@@ -1,0 +1,19 @@
+Curated by Paata Ivanisvili
+
+N=   100 tau=T(N)=0.2914 G=0.1425 N*sqrt(G)=37.8: max |v_y/v - N|/N on the disc = 0.3731  (delta = 0.1)
+N=   300 tau=T(N)=0.1684 G=0.0858 N*sqrt(G)=87.9: max |v_y/v - N|/N on the disc = 0.1067  (delta = 0.1)
+N=  1000 tau=T(N)=0.0898 G=0.0482 N*sqrt(G)=219.5: max |v_y/v - N|/N on the disc = 0.0531  (delta = 0.1)
+N=12.0: winding number of u(t,.) = -0.0  min|u|/max|u| = 1.00e-03
+   inside I         x=+0.300: q by finite differences -2.45747e-07+4.53271e-08j   by (1.10) 0.00000e+00-0.00000e+00j   |u_t/u|=1.17e+02
+   both cut-offs 1  x=+1.671: q by finite differences -2.27386e-07+3.30286e-07j   by (1.10) -0.00000e+00-0.00000e+00j   |u_t/u|=1.47e+02
+   transition       x=+1.901: q by finite differences -9.98730e-01-5.57613e-02j   by (1.10) -9.98730e-01-5.57617e-02j   |u_t/u|=1.40e+02
+   transition       x=+1.201: q by finite differences 2.61164e-02-7.86692e-01j   by (1.10) 2.61166e-02-7.86692e-01j   |u_t/u|=1.39e+02
+   transition       x=-1.921: q by finite differences -5.63333e-01+7.58083e-01j   by (1.10) -5.63332e-01+7.58083e-01j   |u_t/u|=1.39e+02
+   inside I'        x=+2.900: q by finite differences -2.45752e-07+3.69899e-08j   by (1.10) -0.00000e+00+0.00000e+00j   |u_t/u|=1.16e+02
+N=100.0: winding number of u(t,.) = 0.0  min|u|/max|u| = 7.71e-33
+   inside I         x=+0.300: q by finite differences -2.52897e-05-1.34267e-05j   by (1.10) 0.00000e+00-0.00000e+00j   |u_t/u|=9.47e+03
+   both cut-offs 1  x=+1.671: q by finite differences 2.04360e-05-2.90682e-05j   by (1.10) 0.00000e+00+0.00000e+00j   |u_t/u|=9.98e+03
+   transition       x=+1.901: q by finite differences 1.47630e-05-2.66613e-05j   by (1.10) 9.06086e-19+6.31103e-19j   |u_t/u|=9.85e+03
+   transition       x=+1.201: q by finite differences 1.38865e-05-2.66738e-05j   by (1.10) -4.88992e-21+2.22629e-21j   |u_t/u|=9.82e+03
+   transition       x=-1.921: q by finite differences 1.59694e-05+2.62322e-05j   by (1.10) 8.22394e-21+8.11337e-20j   |u_t/u|=9.84e+03
+   inside I'        x=+2.900: q by finite differences -1.28328e-05-1.40959e-05j   by (1.10) -0.00000e+00+0.00000e+00j   |u_t/u|=9.46e+03

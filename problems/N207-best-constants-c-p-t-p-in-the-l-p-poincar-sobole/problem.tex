@@ -8,6 +8,8 @@
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
 \newcommand{\R}{\mathbb{R}}
+\renewcommand{\Re}{\operatorname{Re}}
+\newcommand{\mA}{\mathbf A}\newcommand{\mB}{\mathbf B}\newcommand{\mC}{\mathbf C}\newcommand{\mE}{\mathbf E}\newcommand{\mS}{\mathbf S}\newcommand{\mN}{\mathbf N}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\N}{\mathbb{N}}
@@ -24,8 +26,9 @@
 
 \noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (topic: Poincar\'e and Sobolev-type inequalities on the discrete cube).\\
 \textbf{Source:} P.~Ivanisvili, F.~Nazarov, A.~Volberg, \emph{Square functions and the Hamming cube: Duality}, Discrete Analysis 2018, Paper No.~1, 18~pp.; arXiv:1706.01930, DOI 10.19086/da.3113 \cite{INV}. Section~3.5.1 ``The Hamming cube $\{-1,1\}^n$'', eqs.~(41)--(42) and the paragraph after (43), pp.~11--12.\\
-\textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Literature status:} PARTIALLY SOLVED: $c_1=T_1=\sqrt{2/\pi}$ (problem N206; preprints of 2026); for $1<p<2$ only bounds are in the literature (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial result: $c_p=T_p=1$ for every $p\in[\frac43,2]$, in all
+dimensions; for $1<p<\frac43$ the lower bound $c_p,T_p\ge(2/\pi)^{(4-3p)/2}$, which is the exact value at $p=1$ and at $p=\frac43$. The values of $c_p$ and $T_p$ for $1<p<\frac43$ remain open --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -50,28 +53,154 @@ For $f:\{-1,1\}^n\to\R$ let $\partial_jf(x)=\frac12(f(x)-f(S_jx))$, $|\nabla f|=
 \begin{question*}
 Determine $c_p$ and $T_p$ for $1\le p<2$.
 \end{question*}
-\noindent The case $p=1$ ($c_1=T_1$, conjecturally $\sqrt{2/\pi}$) is problem N206. The constant $\kappa_p=c_p^{1/p}$ for $1<p<2$ is the subject of N205.
+\noindent The case $p=1$ is problem N206; there $c_1=T_1=\sqrt{2/\pi}$ (solved in the literature). The constant $\kappa_p=c_p^{1/p}$ for $1<p<2$ is the subject of N205.
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
 \item \textbf{In the source.} $c_2=T_2=1$; $T_1=c_1$; $T_p\ge c_p\ge s_{p'}^p$ for $1<p\le2$ (Theorem~1.1). For $1<p<2$, $2c_p\ge T_p$, via the elementary inequality $2|x-1|^p-|x|^p+1\ge p(1-x)$, eq.~(43). Also $T_p\ge(2/\pi)^p$ \cite{BELP}, and $T_p>0$ for all $p\ge1$ \cite{Tal}. For $p>2$, $c_p=0$ (example (49), $f=1+ax$), while $T_p>0$.
-\item \textbf{The endpoint $p=1$.} $T_1=c_1=\sqrt{2/\pi}$ is claimed in unrefereed 2026 preprints (Tomar \cite{Tom}, with a Lean~4 development; Han--Wang \cite{HW}, AI tools acknowledged); see N206. Without these claims: $T_1\ge2/\pi$ \cite{BELP}, improved to $T_1>2/\pi$ by Ivanisvili--Li--van Handel--Volberg \cite{ILHV}, and to $T_1\ge(\pi/2-0.00013)^{-1}$ by Ivanisvili--Stone \cite{IS}.
-\item \textbf{$1<p<2$.} No new bounds after 2018 were found. Best known: $T_p\ge c_p\ge s_{p'}^p$, $T_p\ge(2/\pi)^p$, $c_p\ge T_p/2\ge\frac12(2/\pi)^p$. By the central limit theorem, $c_p$ and $T_p$ are at most the corresponding Gaussian constants.
-\item \textbf{Most recent confirmation of openness.} Durcik--Ivanisvili--Roos--Xie \cite{DIRX} (Feb 2026), for $p=1$: ``it is still open to determine the sharp constant in this inequality for real-valued $f$''. Nothing newer for $1<p<2$ (searches December 2026).
-\item \textbf{What remains open.} $c_p$ and $T_p$ for every $p\in(1,2)$; at $p=1$ the value awaits validation of the 2026 claims. A natural test is whether the Beckmann-boundary and Fourier-positivity method of \cite{HW} extends from $p=1$ to $p\in(1,2)$.
+\item \textbf{The endpoint $p=1$.} $T_1=c_1=\sqrt{2/\pi}$. The first public proof is Tomar's \cite[Theorem~1.1]{Tom} (21~October 2026); an independent proof is due to Han and Wang \cite[Corollary~6.1, $q=2$]{HW} (6~November 2026). Both are preprints; the proof was checked independently twice by automated readers of this project, see N206. Earlier bounds: $T_1\ge2/\pi$ \cite{BELP}, $T_1>2/\pi$ (Ivanisvili--Li--van Handel--Volberg \cite{ILHV}) and $T_1\ge(\pi/2-0.00013)^{-1}$ (Ivanisvili--Stone \cite{IS}).
+\item \textbf{$1<p<2$ in the literature.} No new bounds after 2018 were found. The best published bounds are $T_p\ge c_p\ge s_{p'}^p$, $T_p\ge(2/\pi)^p$ and $c_p\ge T_p/2\ge\frac12(2/\pi)^p$. By the central limit theorem, $c_p$ and $T_p$ are at most the corresponding Gaussian constants. For $\{0,1\}$-valued $f$ the sharp constant in (42) is $1$ for every $1\le p\le2$. For $p=1$ this is \cite[Theorem~1.3]{DIRX}. The other cases follow: let $\mu=\E f$ and let $w(x)$ be the number of neighbours of $x$ at which $f$ has another value than at~$x$; then $2^p\,\E|\nabla f|^p=\E w^{p/2}\ge\E w^{1/2}\ge4\mu(1-\mu)\ge2^p\,\E|f-\E f|^p$, because the last expression is convex in $p$ and equals $4\mu(1-\mu)$ for $p=1$ and $p=2$. (Theorem~1.10 of \cite{DIR}, arXiv~v2, states this for all $p\ge1.00114$. For $p\ge5$ it is false: take the indicator function of one point of $\{-1,1\}^2$.)
+\item \textbf{Most recent confirmation of openness.} Durcik--Ivanisvili--Roos \cite[\S1.5]{DIR} consider the best constant $C_p$ in $\|\nabla f\|_p\ge C_p\|f-\E f\|_p$, $1\le p\le2$, for complex-valued $f$, and write: ``The value of $C_p$ remains unknown except for $p=2$ where $C_2=1$.'' Durcik--Ivanisvili--Roos--Xie \cite{DIRX} (unrefereed, Feb 2026), for $p=1$: ``it is still open to determine the sharp constant in this inequality for real-valued $f$'' (written before the solution of N206). Nothing newer for $1<p<2$ (searches December 2026).
+\item \textbf{What remains open.} $c_p$ and $T_p$ for $1<p<\frac43$. For $\frac43\le p\le2$ both constants are $1$ (Section~\ref{sec:prog}), and at $p=1$ both are $\sqrt{2/\pi}$ (N206). For $1<p<\frac43$ they lie between $(2/\pi)^{(4-3p)/2}$ and $1$ (Section~\ref{sec:prog}, item~(5)). A natural question is whether the method of \cite{HW} for $p=1$ gives the exact values for some $p\in(1,\frac43)$.
 \end{itemize}
 
-\section{Our progress}
-No progress yet.
+\section{Our progress}\label{sec:prog}
+\textbf{Answer for $\frac43\le p\le2$: $c_p=T_p=1$.} For $1<p<\frac43$ the question remains open; there $(2/\pi)^{(4-3p)/2}\le c_p\le T_p\le1$.
+
+\smallskip
+\noindent Notation: $\Delta=\sum_j\partial_j$, and $Tg=\nabla\Delta^{-1}(g-\E g)$ for $g:\{-1,1\}^n\to\R$; $Tg$ is a vector field with $n$ components.
+\begin{itemize}
+\item[(1)] \emph{The sharp inequality.} For all $p\in[\frac43,2]$, all $n\ge1$ and all $f:\{-1,1\}^n\to\R$,
+\[
+\E|f|^p-|\E f|^p\le\E|\nabla f|^p .
+\]
+For $p<2$ equality holds if and only if $f$ is constant or $f=cx_j$. Since $x_1$ gives equality, $c_p=T_p=1$ for $\frac43\le p\le2$.
+\item[(2)] \emph{The dual inequality.} For all $q\in[2,4]$, all $n\ge1$ and all $g:\{-1,1\}^n\to\R$,
+\[
+|\E g|^q+\E|Tg|^q\le\E|g|^q .
+\]
+For $q>2$ equality holds if and only if $g$ is constant or $g=cx_j$.
+\item[(3)] \emph{Hilbert-space-valued functions.} There is an absolute constant $p_0<2$ (for example $p_0=1.9991$) such that the inequality in (1) holds for all $p\in[p_0,2]$, all $n$ and all $f$ on $\{-1,1\}^n$ with values in a Hilbert space, for example complex-valued $f$.
+\item[(4)] \emph{Small $p$.} $T_p<1$ for $1\le p\le1.1122$. The proof of item~(iv) of N205 gives an odd function $f_*$ with $\E|\nabla f_*|^p<\E|f_*|^p$ for all these $p$, and $\E f_*=0$. Hence $c_p=1$ on an interval $[p_1,2]$ forces $p_1>1.1122$.
+\item[(5)] \emph{A lower bound for $1<p<\frac43$.} For all $1\le p\le\frac43$, all $n\ge1$ and all $f:\{-1,1\}^n\to\R$,
+\[
+\E|f|^p-|\E f|^p\le\Bigl(\frac\pi2\Bigr)^{(4-3p)/2}\,\E|\nabla f|^p .
+\]
+Hence $(2/\pi)^{(4-3p)/2}\le c_p\le T_p\le1$. At both ends the lower bound is the exact value: $c_1=T_1=\sqrt{2/\pi}$ (Tomar \cite{Tom}, Han and Wang \cite{HW}) and
+$c_{4/3}=T_{4/3}=1$. Moreover $c_p,T_p\to\sqrt{2/\pi}$ as $p\downarrow1$. For $1<p<\frac43$ the lower bound is larger than the published bounds
+$T_p\ge\max\{(2/\pi)^p,s_{p'}^p\}$ and $c_p\ge\max\{\frac12(2/\pi)^p,s_{p'}^p\}$; we do not know whether it is sharp for any of these $p$.
+\end{itemize}
+
+\noindent\emph{Proofs in brief} (complete proofs of the two inputs of (e) follow below).
+\begin{itemize}
+\item[(a)] \emph{Duality.} For real $f,\psi$, $\E f\psi=(\E f)(\E\psi)+\E\nabla f\cdot T\psi$. Take $\psi=|f|^{p-2}f$ and apply H\"older's inequality. Then (2) with $q=p/(p-1)$ gives (1).
+\item[(b)] \emph{Interpolation.} For $q=2$, (2) is Parseval's identity. Real interpolation with Peetre's functional for the pair $(L^2,L^4)$ loses no constant here. So the cases $q=2$ and $q=4$ imply (2) for all $q\in[2,4]$.
+\item[(c)] \emph{The case $q=4$.} Let $F(g)=\E g^4-(\E g)^4-\E|Tg|^4$ and $P_t=e^{-t\Delta}$. Then $-\frac14\frac{d}{dt}F(P_tg)+4F(P_tg)$ is a sum of squares of quadratic expressions in $g$. Its coefficients come from ten explicit positive definite rational matrices of size at most $4$, the same for all $n$. This reduces to a polynomial identity in seven variables, the sizes of the regions of the Venn diagram of four sets with empty symmetric difference. Independent programs verified the identity in exact arithmetic. Hence $e^{-16t}F(P_tg)$ decreases to $0$ as $t\to\infty$, and $F(g)\ge0$. A second certificate, with other matrices, is printed below.
+\item[(d)] Statement (3) has a separate proof without a computer. On Walsh levels $\ge2$ the operator $T$ gains a factor $2^{-1/2}$ in $L^2$, and $T$ is bounded on $L^\infty$. A Taylor expansion near $q=2$ treats the affine part of the function.
+\item[(e)] \emph{Statement (5).} For real $g$ one has $\|Tg\|_\infty\le\sqrt{\pi/2}\,\|g\|_\infty$ \cite{Tom,HW}; this is the dual form of the inequality for $p=1$. Let $q>4$ and $\lambda>0$, and write
+$g=g_0+g_1$, where $g_1$ is $g$ cut off at the heights $\pm\lambda$. Then (2) with $q=4$ for $g_0$ gives
+\[
+(|\E g|-\lambda)_+^4+\E(|Tg|-\sqrt{\pi/2}\,\lambda)_+^4\le\E(|g|-\lambda)_+^4 .
+\]
+Multiply by $\lambda^{q-5}$ and integrate over $\lambda>0$. The result is
+$|\E g|^q+(\frac2\pi)^{(q-4)/2}\,\E|Tg|^q\le\E|g|^q$ for all $q\ge4$, and the argument in (a), with $q=\frac p{p-1}$ and $(q-4)(p-1)=4-3p$, gives (5) for $p>1$. For $p=1$ take $\psi=\operatorname{sgn}f$ in (a). The limits as $p\downarrow1$: $c_p\le T_p$, and $T_p$ is an infimum of functions that are continuous in $p$, so $\limsup_{p\downarrow1}T_p\le T_1$.
+\end{itemize}
+
+\subsection*{The bound $\|Tg\|_\infty\le\sqrt{\pi/2}\,\|g\|_\infty$ for real $g$ (after \cite{Tom,HW})}
+For $s\in[-1,1]$ let $\E_s$ be the expectation for independent signs $\xi_1,\dots,\xi_n$ with mean $s$, and let $w_A(x)=\prod_{j\in A}x_j$. Then $\E_s[(\xi_j-s)w_A(\xi)]=(1-s^2)s^{|A|-1}$ if $j\in A$, and it is $0$ otherwise. Since $\Delta w_A=|A|w_A$ and $\int_0^1s^{|A|-1}ds=1/|A|$, we get, for $a\in\R^n$ and $\mathbf 1=(1,\dots,1)$,
+\[
+a\cdot Tg(\mathbf 1)=\int_0^1\E_s\bigl[a\cdot(\xi-s\mathbf 1)\,g(\xi)\bigr]\frac{ds}{1-s^2},
+\]
+and the same at every other point by translation. So it suffices to prove $M(a)\le\sqrt{\pi/2}\,|a|$ for
+\[
+M(a)=\int_0^1\E_s|a\cdot(\xi-s\mathbf 1)|\,\frac{ds}{1-s^2}=\frac12\int_{-1}^1\E_s|a\cdot(\xi-s\mathbf 1)|\,\frac{ds}{1-s^2}.
+\]
+
+\emph{Step 1: $a_j\ge0$ for all $j$.} Put $s=\cos\theta$ and $x=\tan\frac\theta2$. Then $(\xi_j-s)/\sin\theta$ equals $x$ with probability $\frac1{1+x^2}$ and $-\frac1x$ with probability $\frac{x^2}{1+x^2}$. From $\E|Z|=\frac2\pi\int_0^\infty(1-\Re\E e^{i\lambda Z})\frac{d\lambda}{\lambda^2}$ we get
+\[
+M(a)=\int_0^\infty(1-\Phi(\lambda))\frac{d\lambda}{\lambda^2},\qquad
+\Phi(\lambda)=\int_\R\prod_j\varphi(\lambda a_j;x)\,\frac{dx}{\pi(1+x^2)},\qquad
+\varphi(u;x)=\frac{e^{iux}+x^2e^{-iu/x}}{1+x^2}.
+\]
+For $u\ge0$ the function $\varphi(u;\cdot)$ extends to a bounded holomorphic function in the upper half-plane, because the numerator vanishes at $i$; and $\varphi(u;i)=(1+u)e^{-u}$. So Poisson's formula gives $\Phi(\lambda)=\prod_j(1+\lambda a_j)e^{-\lambda a_j}$. Since $(1+u)e^{-u}\ge e^{-u^2/2}$ for $u\ge0$, $M(a)\le\int_0^\infty(1-e^{-\lambda^2|a|^2/2})\frac{d\lambda}{\lambda^2}=\sqrt{\pi/2}\,|a|$.
+
+\emph{Step 2: $M(a)\le M(|a_1|,\dots,|a_n|)$ for all $a\in\R^n$.} Let $v\in\R$. The function $s\mapsto\E_se^{iv(\xi_1-s)}=(\cos v+is\sin v)e^{-ivs}$ equals $1$ at $s=\pm1$, and its Fourier series on $[-1,1]$ is
+\[
+\E_se^{iv(\xi_1-s)}=\sum_{k\in\Z}\frac{\sin^2v}{(\pi k-v)^2}\,e^{i\pi k(1-s)}
+\]
+(if $v=\pi m$, only the term $k=m$ occurs, with coefficient $1$). The coefficients are nonnegative and have sum $1$, so they are the law of an integer random variable $\kappa_v$, and $\kappa_{-v}$ has the law of $-\kappa_v$. The integral
+$L(k)=\int_{-1}^1\frac{1-\cos\pi k(1-s)}{1-s^2}\,ds=\int_0^{2\pi k}\frac{1-\cos t}t\,dt$ is increasing in $k\in\{0,1,2,\dots\}$. Hence
+\[
+M(a)=\frac1\pi\int_0^\infty\E L(|X_\lambda-Y_\lambda|)\frac{d\lambda}{\lambda^2},\qquad
+M(|a_1|,\dots,|a_n|)=\frac1\pi\int_0^\infty\E L(|X_\lambda+Y_\lambda|)\frac{d\lambda}{\lambda^2},
+\]
+where $X_\lambda$ and $Y_\lambda$ are independent, $X_\lambda$ is a sum of independent copies of $\kappa_{\lambda|a_j|}$ over the $j$ with $a_j>0$, and $Y_\lambda$ is the same over the $j$ with $a_j<0$. Consider mixtures of uniform laws on integer intervals $\{b,b+1,\dots,c\}$ with $b+c\ge0$. For $v\ge0$ the law of $\kappa_v$ is such a mixture, because its superlevel sets are intervals of this kind: if $b,\dots,c$ are the integers $k$ with $|\pi k-v|\le r$, then $b+c>\frac{2v}\pi-1\ge-1$. The class is closed under convolution, because the convolution of the uniform laws on two intervals is unimodal and symmetric about the sum of their midpoints. If the law of $X$ is in the class, then $p_k=\P(X=k)-\P(X=-k)\ge0$ for $k\ge1$, because an interval $\{b,\dots,c\}$ with $b+c\ge0$ that contains $-k$ also contains $k$. With $X=X_\lambda$, $Y=Y_\lambda$ and $r_l=\P(Y=l)-\P(Y=-l)\ge0$,
+\[
+\E L(|X+Y|)-\E L(|X-Y|)=\sum_{k,l\ge1}p_k\,r_l\,\bigl(L(k+l)-L(|k-l|)\bigr)\ge0,
+\]
+because the bracket, as a function of $(k,l)\in\Z^2$, is odd in $k$ and odd in $l$ if $L(k+l)$ is read as $L(|k+l|)$. This proves Step~2, and with Step~1 the bound. \qed
+
+\subsection*{The case $q=4$ of (2): a printed certificate}
+Let $c=\E g$ and $h=\Delta^{-1}(g-\E g)$, so $g=c+\Delta h$ and $Tg=\nabla h$. Put $v_i=\partial_ih$, and $H_{ij}=\partial_i\partial_jh$, $K_{ijk}=\partial_i\partial_j\partial_kh$ for different indices. In the following vectors different letters denote different indices, and each sum is over all values of its indices that are different from the fixed ones:
+\begin{align*}
+\alpha&=\bigl(c\textstyle\sum_av_a,\ \sum_{a\ne b}v_av_b\bigr),\\
+\beta_i&=\bigl(cv_i,\ v_i\textstyle\sum_av_a,\ v_i\sum_aH_{ia},\ \sum_av_aH_{ia},\ \sum_aH_{ia}^2,\ c\sum_aH_{ia}+\sum_{a\ne b}v_aH_{ib},\ \sum_{a\ne b}H_{ia}H_{ib}\bigr),\\
+\gamma_{ij}&=\bigl(cH_{ij},\ v_iv_j,\ H_{ij}(v_i+v_j),\ H_{ij}^2,\ H_{ij}\textstyle\sum_av_a,\ H_{ij}\sum_a(H_{ia}+H_{ja})\bigr),\\
+\gamma'_{ij}&=\bigl(H_{ij}(v_i-v_j),\ H_{ij}\textstyle\sum_a(H_{ia}-H_{ja})\bigr),\\
+w^1_{ijk}&=(v_iH_{jk},v_iK_{ijk},H_{ij}H_{ik}),\ \ w^2_{ijk}=(v_jH_{ik},v_jK_{ijk},H_{ij}H_{jk}),\ \ w^3_{ijk}=(v_kH_{ij},v_kK_{ijk},H_{ik}H_{jk}).
+\end{align*}
+Let $\overline w=w^1+w^2+w^3$, and write $\mA[x]=x\cdot\mA x$ for a symmetric matrix. With $F$ and $P_t$ as in (c), the following identity holds for all $n$ and all real $g$:
+\begin{equation*}\tag{$*$}
+\begin{split}
+12F(g)-\tfrac{d}{dt}F(P_tg)\big|_{t=0}=\E\Bigl[&\mA[\alpha]+\sum_i\mB[\beta_i]+\sum_{(i,j)}\bigl(\mC[\gamma_{ij}]+\mE[\gamma'_{ij}]\bigr)\\
+&+\sum_{(i,j,k)}\Bigl(\tfrac13\mS[\overline w_{ijk}]+\sum_{l=1}^3\mN[w^l_{ijk}-\tfrac13\overline w_{ijk}]\Bigr)\Bigr].
+\end{split}
+\end{equation*}
+The sums are over ordered pairs and ordered triples of different indices, and the matrices are
+{\footnotesize\setlength\arraycolsep{3pt}\renewcommand\arraystretch{1.15}
+\begin{gather*}
+\mA=\begin{pmatrix}15&3\\3&\frac23\end{pmatrix},\quad
+\mE=\begin{pmatrix}\frac{271}{48}&\frac{19}3\\\frac{19}3&\frac{15}2\end{pmatrix},\quad
+\mS=\begin{pmatrix}\frac{11}8&-\frac52&0\\-\frac52&\frac{85}{18}&0\\0&0&\frac19\end{pmatrix},\quad
+\mN=\begin{pmatrix}\frac{113}{16}&-\frac52&0\\-\frac52&\frac{35}{36}&0\\0&0&\frac{139}{36}\end{pmatrix},\\
+\mB=\begin{pmatrix}69&39&-31&76&-52&26&-15\\39&\frac{167}6&-22&52&-36&18&-10\\-31&-22&\frac{61}3&-41&30&-14&\frac{26}3\\76&52&-41&\frac{787}8&-68&34&-19\\-52&-36&30&-68&\frac{119}2&-23&15\\26&18&-14&34&-23&12&-7\\-15&-10&\frac{26}3&-19&15&-7&6\end{pmatrix},\quad
+\mC=\begin{pmatrix}29&8&0&0&22&-10\\8&\frac{17}6&0&0&\frac{15}2&-3\\0&0&17&0&0&\frac{15}2\\0&0&0&\frac{283}{24}&0&0\\22&\frac{15}2&0&0&22&-9\\-10&-3&\frac{15}2&0&-9&\frac{15}2\end{pmatrix}.
+\end{gather*}}%
+They are positive definite (exact elimination gives only positive pivots). So $12F(g)-\frac{d}{dt}F(P_tg)|_{t=0}\ge0$ for every $g$. Applied to $P_tg$, this shows that $e^{-12t}F(P_tg)$ is nonincreasing in $t$. It tends to $0$ as $t\to\infty$. Hence $F(g)\ge0$.
+
+\emph{Proof of $(*)$: reduction to $n=5$.} Both sides are quartic forms in $c$ and the Walsh coefficients of $h$. The coefficient of the product of the Walsh coefficients of four nonempty sets $A_1,\dots,A_4$ is $0$ unless the symmetric difference of the sets is empty. In that case every element of $\{1,\dots,n\}$ lies in none, in exactly two or in all four of the sets, and the coefficient depends only on the numbers of elements of the seven regions in $A_1\cup\dots\cup A_4$. After the products of two sums are split according to coincidences of the indices, every term contains at most five different indices. The number of choices of different indices with prescribed inclusions is a polynomial in the seven numbers. So both coefficients are polynomials of degree at most $5$ in these numbers, and they agree everywhere if they agree when the seven numbers have sum at most $5$. All these cases occur for $n=5$. Products with one or more factors $c$ are treated in the same way, with fewer regions. For $n=5$ the identity $(*)$ consists of $1768$ equations between rational numbers; they were verified in exact arithmetic. \qed
+
+\subsection*{Credits and open cases}
+\noindent\emph{Credits.} Statements (1)--(3) are new as far as we can tell. In (5), the bound for $T$ on $L^\infty$ and the case $p=1$ are due to Tomar \cite[Theorem~1.1 and Appendix~A of version~4]{Tom} (first public proof) and to Han and Wang \cite[Proposition~3.2, Example~3.3, Theorem~5.2]{HW} (independent proof); the combination with (2) and the resulting bound for $1<p<\frac43$ are new as far as we can tell. The proof of the $L^\infty$ bound printed above follows \cite{Tom,HW}: the formula for coefficients of one sign by the mean value property is Tomar's, and the comparison of signs by nonnegative Fourier coefficients is in both papers. The representation of the gradient of the heat semigroup by biased signs is \cite[Lemma~2.1]{IHV}. The truncation argument in (e) is Marcinkiewicz's. Duality between gradient estimates on the cube and martingale square functions is the method of the source \cite{INV}. The duality in (a) with the field $Tg$ is in \cite[\S2]{HN} and, for $p=1$, in \cite[\S2]{ILHV}. The bound $\|Tg\|_\infty\le\frac\pi2\|g\|_\infty$ used in (d) is due to \cite{BELP} (proof of Theorem~5.1, part~1, in arXiv:math/0702233); a short proof is in \cite[\S3]{ILHV}. For $q>2$ the estimate $(\E|Tg|^q)^{1/q}\le C(\E|g|^q)^{1/q}$, $\E g=0$, was known before only with constants $C>1$ that do not depend on $n$: with $C=\frac\pi2$ and $2\le q\le\infty$ it is in the proof of \cite[Theorem~5.1, part~1]{BELP} (case $\beta=1$; numbering of arXiv:math/0702233), and again in the unrefereed preprint \cite[Theorem~2.5]{ZY}. Hyt\"onen and Naor \cite[Theorem~2.1]{HN} treat functions with values in Banach spaces and write $Tg$ as the average of the martingale difference fields over all orders of the coordinates; with Davis' square function estimate this gives $C=1/s_q$ for real $g$, which is smaller than $\frac\pi2$ for $2\le q\le4$.
+
+\smallskip
+\noindent\emph{What remains open:} the values of $c_p$ and of $T_p$ for every $p$ with $1<p<\frac43$. What is known there is $(2/\pi)^{(4-3p)/2}\le c_p\le T_p\le1$ and $T_p<1$ for $p\le1.1122$; we do not know whether $c_p=T_p$. In Gauss space the inequality in (1) holds with constant $1$ for every $p\in[\frac87,2]$ (N205, item (viii)). So for $p\ge\frac87$ the central
+limit theorem gives no obstruction to $c_p=1$ or $T_p=1$. Numerical experiments (see N205) suggest $c_p=1$ for $p\ge1.12$; this is evidence, not proof. If it is true, the lower bound in (5) is not sharp for $1.12\le p<\frac43$. By (a) and (b), inequality (2) for a single exponent $q_1>4$ would give $c_p=T_p=1$ for $\frac{q_1}{q_1-1}\le p\le2$. All this is for real-valued $f$; for complex-valued $f$ see (3).
+
+\smallskip
+\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
+
+\smallskip
+\noindent Audit records:\\
+\texttt{targets/cube-poincare-duality/AUDIT.md} --- items (1)--(4);\\
+\texttt{targets/poincare-cube-lp-2/AUDIT.md} --- item (5), the two proofs printed above, the program for $(*)$;\\
+\texttt{targets/cube-poincare-even-exponents/AUDIT.md} --- an earlier, weaker form of (5).\\
+Paper: Curated by Paata Ivanisvili, \emph{The sharp $L^p$ Poincar\'e inequality on the Hamming cube for $4/3\le p\le2$}
+(\texttt{paper/cube-poincare-duality/main.pdf}, version~1.1, 18~pp.; paper final, passed two independent paper audits). It contains (1)--(4) and the first certificate for $q=4$; the bound (5) is in its Remark~7.2.
 
 \begin{thebibliography}{99}
 \bibitem{INV} P.~Ivanisvili, F.~Nazarov, A.~Volberg, \emph{Square functions and the Hamming cube: duality}, Discrete Analysis 2018, Paper No.~1, 18~pp.; arXiv:1706.01930.
-\bibitem{BELP} L.~Ben-Efraim, F.~Lust-Piquard, \emph{Poincar\'e type inequalities on the discrete cube and in the CAR algebra}, Probab.\ Theory Related Fields \textbf{141} (2008), no.~3--4, 569--602.
+\bibitem{BELP} L.~Ben-Efraim, F.~Lust-Piquard, \emph{Poincar\'e type inequalities on the discrete cube and in the CAR algebra}, Probab.\ Theory Related Fields \textbf{141} (2008), no.~3--4, 569--602; arXiv:math/0702233.
 \bibitem{Tal} M.~Talagrand, \emph{Isoperimetry, logarithmic Sobolev inequalities on the discrete cube, and Margulis' graph connectivity}, Geom.\ Funct.\ Anal.\ \textbf{3} (1993), no.~3, 295--314.
-\bibitem{Tom} Tomar, \emph{The L1 Poincar\'e constant of the Hamming cube}, preprint (21 Oct 2026), DOI 10.5281/zenodo.23524863.
-\bibitem{HW} B.-X.~Han, Y.-H.~Wang, \emph{Fourier positivity and sharp Poincar\'e inequalities on graphs}, arXiv:2611.09620 (6 Nov 2026).
+\bibitem{Tom} T.~S.~Tomar, \emph{The $L^1$ Poincar\'e constant of the Hamming cube}, preprint, October 2026, DOI 10.5281/zenodo.23524863 (all versions); not refereed; automated assistance disclosed by the author.
+\bibitem{HW} B.-X.~Han, Y.-H.~Wang, \emph{Fourier positivity and sharp Poincar\'e inequalities on graphs}, preprint, arXiv:2611.09620 (version~1, 6~November 2026; not refereed; automated assistance disclosed by the authors).
+\bibitem{IHV} P.~Ivanisvili, R.~van Handel, A.~Volberg, \emph{Rademacher type and Enflo type coincide}, Ann.\ of Math.\ (2) \textbf{192} (2020), no.~2, 665--678.
 \bibitem{ILHV} P.~Ivanisvili, D.~Li, R.~van Handel, A.~Volberg, \emph{Improving constant in end-point Poincar\'e inequality on Hamming cube}, arXiv:1811.05584.
 \bibitem{IS} P.~Ivanisvili, Y.~Stone, \emph{Sharpening the gap between $L^1$ and $L^2$ norms}, arXiv:2407.04835 (2024).
 \bibitem{DIRX} P.~Durcik, P.~Ivanisvili, J.~Roos, X.~Xie, \emph{Sharp isoperimetric inequalities on the Hamming cube II: the critical exponent}, arXiv:2602.20462 (2026).
+\bibitem{DIR} P.~Durcik, P.~Ivanisvili, J.~Roos, \emph{Sharp isoperimetric inequalities on the Hamming cube near the critical exponent}, Adv.\ Math.\ \textbf{503} (2026), Paper No.~111264; arXiv:2407.12674.
+\bibitem{ZY} Y.~Zhang, Y.~Yang, \emph{Sharp $p/\log p$ bounds for metric $X_p$ inequalities and arbitrary Rademacher chaos}, arXiv:2609.26287 (2026).
+\bibitem{HN} T.~Hyt\"onen, A.~Naor, \emph{Pisier's inequality revisited}, Studia Math.\ \textbf{215} (2013), no.~3, 221--235; arXiv:1207.5375.
 \end{thebibliography}
 \end{document}

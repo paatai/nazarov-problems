@@ -1,0 +1,22 @@
+Curated by Paata Ivanisvili
+delta=0.1 c=+1 kappa=0.1997, start zeta=1.844e-02, 1024 nodes, 250 bits, stages 10 units apart
+stage  0 zeta_b=5.56e-03  factor 2.450e-02  factor/zeta_b=    4.40  mean frequency after    1.26  relative tail 2.7e-21  log10(total factor)=-1.61
+          radius 0.2000 -> 0.1950, Delta=4.99e-03: norm factor 4.744e-02, norm factor/zeta_j 2.57, C_j=1.598e-09
+stage  1 zeta_b=7.56e-04  factor 7.626e-03  factor/zeta_b=   10.09  mean frequency after    2.28  relative tail 1.1e-18  log10(total factor)=-3.73
+          radius 0.1950 -> 0.1915, Delta=3.47e-03: norm factor 1.905e-02, norm factor/zeta_j 7.61, C_j=1.101e-09
+stage  2 zeta_b=1.03e-04  factor 2.308e-03  factor/zeta_b=   22.50  mean frequency after    5.86  relative tail 5.2e-16  log10(total factor)=-6.37
+          radius 0.1915 -> 0.1890, Delta=2.55e-03: norm factor 8.092e-03, norm factor/zeta_j 23.80, C_j=1.005e-09
+stage  3 zeta_b=1.39e-05  factor 7.996e-04  factor/zeta_b=   57.39  mean frequency after   12.82  relative tail 1.3e-13  log10(total factor)=-9.46
+          radius 0.1890 -> 0.1870, Delta=1.95e-03: norm factor 2.209e-03, norm factor/zeta_j 47.86, C_j=6.953e-10
+stage  4 zeta_b=1.89e-06  factor 2.000e-04  factor/zeta_b=  105.75  mean frequency after   21.48  relative tail 6.7e-12  log10(total factor)=-13.16
+          radius 0.1870 -> 0.1855, Delta=1.54e-03: norm factor 4.780e-04, norm factor/zeta_j 76.26, C_j=4.322e-10
+stage  5 zeta_b=2.57e-07  factor 3.882e-05  factor/zeta_b=  151.16  mean frequency after   31.63  relative tail 2.2e-10  log10(total factor)=-17.57
+          radius 0.1855 -> 0.1842, Delta=1.25e-03: norm factor 9.267e-05, norm factor/zeta_j 108.88, C_j=2.658e-10
+stage  6 zeta_b=3.49e-08  factor 6.860e-06  factor/zeta_b=  196.69  mean frequency after   43.33  relative tail 4.0e-09  log10(total factor)=-22.74
+          radius 0.1842 -> 0.1832, Delta=1.03e-03: norm factor 1.685e-05, norm factor/zeta_j 145.79, C_j=1.661e-10
+stage  7 zeta_b=4.74e-09  factor 1.149e-06  factor/zeta_b=  242.66  mean frequency after   56.38  relative tail 5.4e-08  log10(total factor)=-28.68
+          radius 0.1832 -> 0.1823, Delta=8.68e-04: norm factor 2.932e-06, norm factor/zeta_j 186.84, C_j=1.062e-10
+stage  8 zeta_b=6.43e-10  factor 1.886e-07  factor/zeta_b=  293.26  mean frequency after   70.72  relative tail 5.0e-07  log10(total factor)=-35.40
+          radius 0.1823 -> 0.1816, Delta=7.40e-04: norm factor 4.928e-07, norm factor/zeta_j 231.28, C_j=6.933e-11
+stage  9 zeta_b=8.73e-11  factor 3.526e-08  factor/zeta_b=  403.78  mean frequency after   86.41  relative tail 3.8e-06  log10(total factor)=-42.85
+          radius 0.1816 -> 0.1810, Delta=6.38e-04: norm factor 8.033e-08, norm factor/zeta_j 277.65, C_j=4.602e-11

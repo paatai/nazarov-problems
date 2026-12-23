@@ -1,0 +1,9 @@
+(2.2) max |sum psi(t-j) - 1| = 4.6407322429331543e-14   zeta(.9), zeta(1.5), zeta(2.05) = 0.9999999999896088 0.5000000000007269 1.7488374962023248e-11
+Lemma 2.4 L=20 M=2: max V/(2 pi L sqrt M) = 0.169, max off (-eps,eps) / bound = 0.0062
+Lemma 2.4 L=151 M=3: max V/(2 pi L sqrt M) = 0.167, max off (-eps,eps) / bound = 0.0011
+Lemma 2.4 L=400 M=10: max V/(2 pi L sqrt M) = 0.164, max off (-eps,eps) / bound = 0.0000
+(2.4) for u_T: max error = 7.129055916154372e-05   max |u_T| = 0.04078205420247285
+(3.2) lambda=1.0: max |lhs-rhs| = 4.42e-03 (sup V = 275);  |supp b| <= 0.167 <= eta = 1.0
+(3.2) lambda=3.7: max |lhs-rhs| = 4.63e-03 (sup V = 275);  |supp b| <= 0.315 <= eta = 1.0
+(3.2) lambda=41.0: max |lhs-rhs| = 4.42e-03 (sup V = 275);  |supp b| <= 0.321 <= eta = 1.0
+sum_l f_{n,l} = f_n: max error = 1.8044459848467814e-16   constant in (5.9) for D=1,8,64: [1.0, 8301574441.8, 7689703069.4]

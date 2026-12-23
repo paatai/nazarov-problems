@@ -1,0 +1,809 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The structure of complex measures with vanishing principal-value Cauchy transform},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{quoted}{Theorem}
+\renewcommand{\thequoted}{\Alph{quoted}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cH}{\mathcal{H}^1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dbar}{\bar\partial}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\tmu}{\widetilde\sigma}
+\newcommand{\tf}{\widetilde f}
+\newcommand{\tN}{\widetilde N}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\tr}{tr}
+
+\begin{document}
+
+\title[Complex measures with vanishing Cauchy transform]{The structure of complex measures with\\ vanishing principal-value Cauchy transform}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42B20, 30E20; Secondary 28A75, 28A78, 31A15}
+\keywords{Cauchy transform, principal value, maximal Cauchy transform, rectifiability, linear density, $T1$ theorem, Menger curvature, critical measure}
+
+\begin{abstract}
+Let $\nu$ be a finite complex Borel measure in the plane whose Cauchy transform, understood in the principal value sense, vanishes $|\nu|$-almost everywhere. We prove that $\nu$ is the sum of countably many point masses and of a measure that is absolutely continuous with respect to arc length on countably many rectifiable curves. For positive measures and for complex measures of finite upper linear density this was proved in an earlier paper. The new step is the following: at $|\nu|$-almost every point at which the maximal Cauchy transform of a complex measure $\nu$ is finite, $\nu$ has an atom or finite upper linear density. For positive measures this is a theorem of Tolsa, for which we obtain a different proof. As a consequence, Tolsa's structure theorem for measures with finite maximal Cauchy transform holds for complex measures. We also show that a measure $\nu$ without atoms has vanishing principal values if and only if it is absolutely continuous with respect to length on a countably rectifiable set and the square of its Cauchy transform has an approximate limit at almost every point of this set. Finally, a Borel set carries a non-zero measure of this kind without atoms if and only if it is not purely unrectifiable. The examples are explicit: if $E$ is a bounded set of positive length on a line or on a Lipschitz graph with small constant, then $2\sinh\bigl(\frac12\int_E\frac{dw}{z-w}\bigr)$ is the Cauchy transform of such a measure. For $E\subset\R$ these measures are positive, and some of them are not critical, in the sense of Mart\'inez-Finkelshtein and Rakhmanov, with respect to any compact polar set. The proof of the density statement combines the $T1$ theorem of Nazarov, Treil and Volberg with the non-negativity of a symmetrized truncated kernel.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question}
+For a finite complex Borel measure $\nu$ on $\C$ and $r>0$ let
+\[
+C_r\nu(z)=\int_{|w-z|>r}\frac{d\nu(w)}{z-w},\qquad C_*\nu(z)=\sup_{r>0}|C_r\nu(z)|\qquad(z\in\C),
+\]
+and let $C(\nu)(z)=\lim_{r\to0}C_r\nu(z)$ be the \emph{principal value} of the Cauchy transform, at the points at which the limit exists. We call $\nu$ a \emph{solution} if $C(\nu)(z)$ exists and equals $0$ for $|\nu|$-almost every $z$. Jaye and Nazarov \cite[Section~1.2]{JN} described the state of knowledge as follows.
+\begin{quote}
+The description of finite measures $\nu$ on $\C$ for which the corresponding Cauchy transform $C(\nu)$ (understood in the principal value sense) vanishes $\nu$-almost everywhere has also attracted the attention of many authors. The full characterization of them is still unknown, though partial progress has been made by Tolsa and Verdera \cite{TV}, and Melnikov, Poltoratski, and Volberg \cite{MPV}.
+\end{quote}
+A point mass is a solution. Tolsa \cite[Section~5, Problem~4]{To3} asked whether every complex solution is atomic. This is not so: Melnikov, Poltoratski and Volberg \cite{MPV} showed that there are many positive solutions without atoms on the real line, for instance the arcsine measure $\frac1\pi(1-x^2)^{-1/2}\,dx$ on $(-1,1)$. On the other hand $\nu=0$ if $\nu$ is a solution without atoms and $C_*\nu\in L^1(|\nu|)$, by \cite[Theorem~2.1]{MPV}, or if $\nu$ is absolutely continuous with respect to area \cite{TV}.
+
+The structure of the positive solutions was found in \cite{CPV}: a positive solution without atoms is carried by countably many rectifiable curves and is absolutely continuous with respect to arc length. The proof uses a theorem of Tolsa \cite{To2} on positive measures. For complex measures the same was proved in \cite{CPV} under the hypothesis that $\limsup_{r\to0}|\nu|(B(z,r))/r<\infty$ for $|\nu|$-almost every $z$, and the question whether this hypothesis can be removed was left open. Here we remove it, and we determine the sets that carry solutions without atoms.
+
+\subsection{Results}
+$B(z,r)$ is the closed disc, $A$ is the area measure and $\cH$ is the one-dimensional Hausdorff measure. A \emph{rectifiable curve} is a curve of finite length. A Borel set $E\subset\C$ is \emph{countably $1$-rectifiable} if $\cH$-almost all of $E$ lies in a countable union of rectifiable curves, and it is \emph{purely unrectifiable} if $\cH(E\cap\Gamma)=0$ for every rectifiable curve $\Gamma$. A measure $\nu$ is \emph{carried by} $E$ if $|\nu|(\C\setminus E)=0$. All sums are countable.
+
+\begin{theorem}\label{thm:main}
+Let $\nu$ be a finite complex Borel measure on $\C$ such that $C(\nu)(z)$ exists for $|\nu|$-almost every $z$ and $C(\nu)$ takes only countably many values $|\nu|$-almost everywhere. This holds in particular if $\nu$ is a solution. Then
+\[
+\nu=\sum_jm_j\,\delta_{z_j}+\sum_ig_i\,\cH|_{\Gamma_i}
+\]
+with points $z_j\in\C$, numbers $m_j\in\C$, rectifiable curves $\Gamma_i$ and complex functions $g_i\in L^1(\cH|_{\Gamma_i})$.
+\end{theorem}
+
+\begin{corollary}\label{cor:main}
+\textup{(a)} A solution without atoms is carried by countably many rectifiable curves and is absolutely continuous with respect to arc length. \textup{(b)} A solution that is carried by a purely unrectifiable set, for instance by a set of length zero, is purely atomic.
+\end{corollary}
+
+Theorem~\ref{thm:main} follows from a structure theorem for measures with finite maximal Cauchy transform and from the uniqueness theorem of \cite{CPV} at points of zero linear density. Let $X(\nu)$ be the set of all $z\in\C$ for which there is a number $M<\infty$ with
+\begin{equation}\label{eq:tame}
+|C_r\nu(z)|\le M+o\Bigl(\frac{|\nu|(B(z,r))}r\Bigr)\qquad(r\to0).
+\end{equation}
+It contains all points at which $C_*\nu$ is finite, in particular all points at which $C(\nu)$ exists.
+
+\begin{theorem}\label{thm:structure}
+Let $\nu$ be a finite complex Borel measure on $\C$.
+\begin{enumerate}
+\item[(a)] For $|\nu|$-almost every $z\in X(\nu)$ either $\nu(\{z\})\ne0$ or $\limsup_{r\to0}|\nu|(B(z,r))/r<\infty$.
+\item[(b)] The restriction of $|\nu|$ to $X(\nu)$ is a sum $\sum_ja_j\delta_{z_j}+\sum_ig_i\,\cH|_{\Gamma_i}+\mu^\circ$ with $a_j>0$, rectifiable curves $\Gamma_i$, functions $0\le g_i\in L^1(\cH|_{\Gamma_i})$, and a positive measure $\mu^\circ$ such that $|\nu|(B(z,r))/r\to0$ as $r\to0$ for $\mu^\circ$-almost every $z$.
+\end{enumerate}
+\end{theorem}
+
+For positive measures Theorem~\ref{thm:structure} is due to Tolsa: he assumes $C_*\nu(z)<\infty$ in \cite[Theorem~1.1]{To2} and $C_r\nu(z)=o(|\nu|(B(z,r))/r)$ in \cite[Theorem~1.3]{To2}. The part $\mu^\circ$ can be different from zero, as the area measure on a disc shows; it is zero in Theorem~\ref{thm:main}, by \cite{CPV}.
+
+A measurable function $u$ has the \emph{approximate limit} $q\in\C$ at $x$ if $A(\{z\in B(x,r):|u(z)-q|>\eta\})=o(r^2)$ as $r\to0$, for every $\eta>0$. We write $\cC\nu(z)=\int(z-w)^{-1}d\nu(w)$ for the Cauchy transform as a function defined $A$-almost everywhere.
+
+\begin{theorem}\label{thm:criterion}
+A finite complex Borel measure $\nu$ without atoms is a solution if and only if $\nu=g\,\cH|_E$, where $E$ is a countably $1$-rectifiable Borel set and $g\in L^1(\cH|_E)$ has no zeros on $E$, and $(\cC\nu)^2$ has an approximate limit at $\cH$-almost every point of $E$. In this case the approximate limit at $\cH$-almost every $x\in E$ is $-\pi^2g(x)^2\tau(x)^{-2}$, where $\tau(x)$ is a unit tangent vector of $E$ at $x$.
+\end{theorem}
+
+Given Corollary~\ref{cor:main}(a), this is a reformulation: it says that $\cC\nu$ has opposite one-sided limits at almost every point of $E$. For positive measures these conditions are the equilibrium condition and the $S$-property of potential theory; see \cite[Theorem~4]{CPV}. The next theorem describes the sets that carry solutions.
+
+\begin{theorem}\label{thm:sets}
+\begin{enumerate}
+\item[(a)] Let $E\subset\R$ be a bounded Borel set of positive length, and let $h(x)=\mathrm{p.v.}\!\int_E\frac{dt}{x-t}$, which exists for almost every $x\in\R$. Then
+\[
+d\nu_E(x)=\frac2\pi\cosh\Bigl(\frac{h(x)}2\Bigr)\one_E(x)\,dx
+\]
+is a positive solution without atoms, $\nu_E(\R)=|E|$, and $\cC\nu_E(z)=2\sinh\bigl(\frac12\int_E\frac{dt}{z-t}\bigr)$ for $z\in\C\setminus\R$.
+\item[(b)] There is an absolute constant $\kappa_0>0$ such that the following holds. Let $\Gamma=\{t+i\gamma(t):t\in\R\}$ with a Lipschitz function $\gamma$, $|\gamma'|\le\kappa_0$. Let $E\subset\Gamma$ be a bounded Borel set with $\cH(E)>0$, let $b(z)=\int_E\frac{dw}{z-w}$, with $\Gamma$ oriented by increasing $t$, and let $b_{pv}$ be the principal value of this integral, which exists $\cH$-almost everywhere on $\Gamma$. Then
+\[
+d\nu_E(w)=\frac2\pi\cosh\Bigl(\frac{b_{pv}(w)}2\Bigr)\one_E(w)\,dw
+\]
+is a finite complex measure, it is a non-zero solution without atoms, and $\cC\nu_E=2\sinh(b/2)$ on $\C\setminus\Gamma$.
+\item[(c)] A Borel set $E\subset\C$ carries a non-zero solution without atoms if and only if it is not purely unrectifiable.
+\end{enumerate}
+\end{theorem}
+
+For $E=[-1,1]$ the measure in (a) is twice the arcsine measure. Part (c) says that the purely unrectifiable sets are exactly the sets of uniqueness for the equation $C(\nu)=0$ $|\nu|$-almost everywhere among measures without atoms. For positive solutions the situation is different: a circular arc carries non-zero complex solutions without atoms, but no positive ones (Remark~\ref{rem:convex}).
+
+Let $\mu$ be a positive measure with compact support and finite logarithmic energy, and let $P$ be a compact polar set. For $h\in C^1(\C)$ with $h|_P=0$ let $\mu^t$ be the image of $\mu$ under $z\mapsto z+th(z)$. The measure $\mu$ is \emph{$P$-critical} if the derivative of the energy $\iint\log\frac1{|z-w|}\,d\mu^t(z)\,d\mu^t(w)$ at $t=0$ vanishes for all such $h$. Mart\'inez-Finkelshtein and Rakhmanov conjectured that every positive solution of finite energy is critical with respect to a polar set \cite[Conjecture~5.13]{MFR}. In \cite[Problem~5.1]{VA} they ask this for compact polar sets.
+
+\begin{corollary}\label{cor:critical}
+Let $E\subset\R$ be a compact set of positive length that contains no interval. The measure $\nu_E$ of Theorem~\ref{thm:sets}\textup{(a)} is a positive solution with compact support and finite logarithmic energy, and it is not $P$-critical for any compact polar set $P$.
+\end{corollary}
+
+Such solutions were given before by Koide in an unrefereed preprint \cite{Ko} of 5~December 2026 and by V\'azquez Velasco in two unrefereed texts \cite{Vaz1,Vaz2}, which are public since 17~December 2026. Their measures are different from $\nu_E$; in \cite{Ko} and \cite{Vaz2} there are examples whose support is an interval.
+
+\subsection{Earlier work}
+\emph{Positive measures.} Mattila \cite{Ma1} proved that a positive measure $\mu$ is carried by countably many rectifiable curves if $C(\mu)$ exists and $\liminf_{r\to0}\mu(B(z,r))/r>0$ $\mu$-almost everywhere. Tolsa \cite{To1,To2} removed the density assumption. His theorem \cite[Theorem~1.1]{To2} is Theorem~\ref{thm:structure} for positive measures and for the set of points at which $C_*\mu<\infty$; it says moreover that $\mu^\circ$ is a countable sum of measures of finite Menger curvature (see Remark~\ref{rem:curvature}). In \cite[Theorem~1.3]{To2} the condition $C_*\mu<\infty$ is replaced by $C_r\mu(z)=o(\mu(B(z,r))/r)$.
+
+\emph{Complex measures.} Two parts of Theorem~\ref{thm:structure} were known. First, let $\nu$ be a complex measure on $\R$ with singular part $\nu_s$. By a theorem of Jones and Poltoratski \cite[Theorem~1.1]{JP}, the restriction of $\nu_s$ to a Borel set $\Sigma$ is discrete if the conjugate Poisson integral of $\nu$ is $o(P_\nu)$ on the vertical line over $\nu_s$-almost every point of $\Sigma$, $P_\nu$ being the Poisson integral. Over a point with $C_*\nu<\infty$ the conjugate Poisson integral is bounded, since it is a mean of the numbers $C_r\nu$, while $|P_\nu|\to\infty$ over $\nu_s$-almost every point. So for measures on a line Theorem~\ref{thm:structure}(a) follows from \cite{JP} on the set $\{C_*\nu<\infty\}$; in particular, a solution without atoms on a line is absolutely continuous with respect to length, see also the remark at the end of \cite{MPV}. There is a similar theorem on the restriction of a positive measure in the plane to a $C^1$ curve \cite[Theorem~1.4]{JP}, and according to \cite[Section~4.1]{JP} the positivity is not crucial. Second, if $C_*\nu<\infty$ and the upper linear density is finite $|\nu|$-almost everywhere, then a theorem of Nazarov, Treil and Volberg \cite[Theorems~2 and~3]{NTV2}, applied near a Lebesgue point of $d\nu/d|\nu|$, bounds the Cauchy operator on $L^2$ of a set of positive $|\nu|$-measure; with the formula of Melnikov and Verdera \cite{MV} and L\'eger's theorem \cite{Le} one obtains the rectifiability of the part of positive density. What is new in Theorem~\ref{thm:structure} concerns the points of infinite density of complex measures that are not carried by countably many $C^1$ curves.
+
+\emph{The solutions on the line.} Functions of the form $\exp(\frac12\int_E\frac{dt}{t-z})$ are the standard reflectionless Herglotz functions of spectral theory; see for instance \cite{PR}. Theorem~\ref{thm:sets}(a) is an elementary consequence. In \cite[Theorem~5.4]{MPV} positive solutions on $E\subset\R$ are obtained from the harmonic measure of $\C\setminus E$ if this measure is absolutely continuous. Without this hypothesis the principal value of the harmonic measure vanishes almost everywhere on $E$ with respect to length \cite[Theorem~1.1]{NVY}. This weaker condition is common in spectral theory. Positive measures that satisfy it can have a singular continuous part \cite[Theorem~1.1]{Li}; by Theorem~\ref{thm:main}, solutions cannot. For bounded sets $E\subset\R$ of positive length the existence of non-zero complex solutions without atoms was known. For $1<p<2$ the functions $g\in L^p(E)$ with $C(g\,dx)=0$ almost everywhere on $E$ form the null space of the finite Hilbert transform on $L^p(E)$. Its dimension is $m$ if $E$ is a union of $m$ disjoint intervals (Widom \cite{Wi}, as quoted in \cite{Cl}), and it is infinite if $E$ is not a finite union of intervals up to a null set (Clancey \cite[Theorem~1]{Cl}).
+
+As far as we know, Theorem~\ref{thm:structure}(a) in the generality stated, Theorem~\ref{thm:main} and Theorem~\ref{thm:sets}(b), (c) are new; for subsets of a line, (c) was known by the results quoted above.
+
+\subsection{The idea of the proof of Theorem~\ref{thm:structure}(a)}
+Suppose that the statement is false. We blow up at a point at which the density is infinite and $f=d\nu/d|\nu|$ is approximately continuous, and normalize. So we may assume that $\mu=|\nu|$ has mass and density of order $1$ in the unit disc, that $f$ is close to $1$ in the mean, and that $|C_r\nu(x)|\le\eps(1+\mu(B(x,r))/r)$ for $r\le20$ and all $x$ in a set $F$ of almost full measure whose points are not atoms and have infinite density. For a large constant $\Lambda$ let $\ell(y)$ be the largest radius at which the density at $y\in F$ is $\Lambda$. We truncate the Cauchy kernel at $\Phi(x)$, where $\Phi$ is a function with small Lipschitz constant $\delta$ and is comparable with $\ell$ at most points. The truncated operator $T$ has three properties.
+
+(1) On $F$ we have $|T\nu|\le C(1+\delta\Lambda)$, because $T\nu$ is a mean of the truncations $C_r\nu$, up to a bounded term from the localization to the unit disc and an error caused by the variation of $\Phi$.
+
+(2) $T$ is bounded on $L^2(\mu)$ with a norm that does not depend on the number of scales between $\ell$ and $1$. This follows from the $T1$ theorem for non-doubling measures \cite{NTV1} by an absorption argument: $T1=T(f)+T(1-f)$, the first term is bounded, and $1-f$ is small in the mean on all discs centred at $F$. So $T\mu$ is close to $T\nu$ in $L^2(\mu)$, and $\int|T\mu|^2d\mu\le C(1+\delta^2\Lambda^2)$ plus terms that tend to $0$ with $\eps$.
+
+(3) The symmetrization of the truncated kernel is non-negative, like the square of the Menger curvature in Melnikov's identity. Each disc $B(y,\ell(y))$ contributes at least $c\Lambda^2$ per unit of mass to $\int|T\mu|^2d\mu$, because near $y$ the measure is close to a multiple of length on a line. This last fact is proved by compactness: the possible limits are symmetric measures of linear growth, and isolated clusters of mass are excluded because $F$ contains no atoms.
+
+If $\delta$ is small, then $\Lambda$ large and then $\eps$ small, (1)--(3) contradict each other. For positive $\nu$ step (2) is not needed. Truncations at a variable scale occur in the work of Nazarov, Treil and Volberg (suppressed kernels); see \cite{NTV2} and \cite{Vo}.
+
+\section{Preliminaries}\label{s:prelim}
+
+\subsection{Notation}
+Constants $c,C,C_1,C_2,\dots$ are positive and absolute unless their arguments are listed, and $C$ may change from line to line. Throughout, $\nu$ is a finite complex Borel measure, $\mu=|\nu|$ and $\nu=f\mu$ with a Borel function $f$, $|f|=1$. We write
+\[
+\Theta(x,r)=\frac{\mu(B(x,r))}r .
+\]
+For fixed $x$ the functions $r\mapsto\mu(B(x,r))$ and $r\mapsto C_r\nu(x)$ are right-continuous. So suprema and limits in $r$ can be taken along rational numbers, and all sets defined below are Borel sets. We use the following facts for a finite positive measure $\sigma$ on $\C$; see \cite[Section~2]{Ma2}. For $g\in L^1(\sigma)$ the means of $|g-g(x)|$ over $B(x,r)$ with respect to $\sigma$ tend to $0$ as $r\to0$ for $\sigma$-almost every $x$. The centred maximal function
+\[
+M_\sigma g(x)=\sup_{r>0}\frac1{\sigma(B(x,r))}\int_{B(x,r)}|g|\,d\sigma
+\]
+satisfies $\sigma(\{M_\sigma g>t\})\le Ct^{-1}\|g\|_{L^1(\sigma)}$ and is bounded on $L^2(\sigma)$, with absolute constants. Finally, if $G$ is a Borel set and $\limsup_{r\to0}\sigma(B(x,r))/r$ is at most $t$ (at least $t$) for all $x\in G$, then
+\begin{equation}\label{eq:densities}
+\sigma(G)\le t\,\cH(G)\qquad\bigl(\text{respectively }\sigma(G)\ge\tfrac t2\cH(G)\bigr),
+\end{equation}
+see \cite[Theorem~6.9]{Ma2}.
+
+The \emph{Menger curvature} $c_M(x,y,z)$ of three distinct points is the inverse of the radius of the circle through them, and $0$ if they are collinear. If $a=|y-z|$, $b=|x-z|$, $c=|x-y|$ are the lengths of the sides and $\alpha,\beta,\gamma$ the angles at $x,y,z$, then Melnikov's identity \cite{Me} says
+\begin{equation}\label{eq:melnikov}
+\frac{\cos\alpha}{bc}+\frac{\cos\beta}{ac}+\frac{\cos\gamma}{ab}=\tfrac12c_M(x,y,z)^2\ge0 .
+\end{equation}
+
+\subsection{Three theorems}
+The first one is a special case of the $T1$ theorem of Nazarov, Treil and Volberg \cite[Theorems~0.1 and~0.3]{NTV1}; see \cite[Section~0.3.3]{NTV1} for operators with bounded kernels and \cite[Section~1.1]{NTV1} for the space $\mathrm{BMO}^2_\lambda$, in which squares may be replaced by discs and every $\lambda>1$ is allowed.
+
+\begin{quoted}[Nazarov, Treil, Volberg]\label{thm:T1}
+Let $\sigma$ be a finite positive measure on $\C$ with $\sigma(B(x,r))\le r$ for all $x\in\C$, $r>0$. Let $K$ be a bounded Borel function on $\C\times\C$ with $K(y,x)=-K(x,y)$, $|K(x,y)|\le C_0|x-y|^{-1}$, and $|K(x,y)-K(x',y)|\le C_0|x-x'||x-y|^{-2}$ if $|x-y|\ge2|x-x'|$. Let $\lambda>1$ and $B\ge1$, and suppose that for every disc $D=B(z,r)$ with $z\in\supp\sigma$ there is a number $c_D$ with
+\[
+\int_D\Bigl|\int K(x,y)\,d\sigma(y)-c_D\Bigr|^2d\sigma(x)\le B^2\,\sigma(B(z,\lambda r)).
+\]
+Then the operator $h\mapsto\int K(\cdot,y)h(y)\,d\sigma(y)$ has norm at most $C(C_0,\lambda)B$ on $L^2(\sigma)$.
+\end{quoted}
+
+In \cite{NTV1} the bound is an unspecified function of $B$. The linear dependence follows if one applies the theorem to $K/B$. It is enough to consider discs centred at points of $\supp\sigma$: if $\sigma(B(z_0,r))>0$, there is a point $z\in B(z_0,r)\cap\supp\sigma$, and $B(z_0,r)\subset B(z,2r)$, $B(z,2\lambda r)\subset B(z_0,(2\lambda+1)r)$.
+
+\begin{quoted}[David, L\'eger {\cite{Le}}]\label{thm:leger}
+Let $G\subset\C$ be a Borel set with $0<\cH(G)<\infty$ such that the integral of $c_M(x,y,z)^2$ over $G^3$ with respect to $\cH\times\cH\times\cH$ is finite. Then $\cH$-almost all of $G$ is contained in a countable union of rectifiable curves.
+\end{quoted}
+
+\begin{quoted}[{\cite[Theorem~1]{CPV}}]\label{thm:zero}
+Let $\nu$ be a finite complex Borel measure on $\C$ and $q\in\C$. The set of all $x\in\C$ such that $\Theta(x,r)\to0$ as $r\to0$ and $C(\nu)(x)$ exists and equals $q$ has $|\nu|$-measure zero.
+\end{quoted}
+
+\section{A truncated kernel and its symmetrization}\label{s:kernel}
+
+Fix a nondecreasing function $\chi\in C^\infty([0,\infty))$ with $\chi=0$ on $[0,1]$ and $\chi=1$ on $[2,\infty)$. Let $0<\delta\le\frac1{100}$, and let $\Phi:\C\to(0,\infty)$ be a function with Lipschitz constant at most $\delta$ and $\inf\Phi>0$. Put $\Phi(x,y)=\frac12(\Phi(x)+\Phi(y))$,
+\begin{equation}\label{eq:kernel}
+k(x,y)=\chi\Bigl(\frac{|x-y|}{\Phi(x,y)}\Bigr)\frac1{x-y}\quad(x\ne y),\qquad k(x,x)=0,\qquad T\sigma(x)=\int k(x,y)\,d\sigma(y)
+\end{equation}
+for finite complex measures $\sigma$. Then $k(y,x)=-k(x,y)$, $k(x,y)=0$ if $|x-y|\le\Phi(x,y)$, and $k(x,y)=(x-y)^{-1}$ if $|x-y|\ge2\Phi(x,y)$, in particular if $|x-y|\ge2.1\,\Phi(x)$.
+
+\begin{lemma}\label{lem:kernel}
+\begin{enumerate}
+\item[(a)] If $k(x,y)\ne0$, then $|x-y|\ge0.99\max(\Phi(x),\Phi(y))$. Hence $|k(x,y)|$ is at most $|x-y|^{-1}$, $2\Phi(x)^{-1}$ and $2\Phi(y)^{-1}$.
+\item[(b)] $|k(x,y)-k(x',y)|\le C|x-x'||x-y|^{-2}$ if $|x-x'|\le\frac12|x-y|$.
+\item[(c)] $|k(x,y)-k(x',y)|\le C|x-x'|\,(|x-y|+\Phi(x)+\Phi(y))^{-2}$ if $|x-x'|\le\frac1{10}\Phi(x)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+If $k(x,y)\ne0$, then $|x-y|>\Phi(x,y)\ge\Phi(x)-\frac\delta2|x-y|$, and (a) follows. The local Lipschitz constant of $k(\cdot,y)$ at $x''$ is $0$ if $|x''-y|<\Phi(x'',y)$ and at most $C|x''-y|^{-2}$ otherwise, since $\chi'(t)\ne0$ only for $1\le t\le2$ and $\Phi$ has Lipschitz constant $\delta$. By (a) it is at most $C(|x''-y|+\Phi(x'')+\Phi(y))^{-2}$ in both cases. We integrate over the segment $[x,x']$. On it $|x''-y|\ge\frac12|x-y|$ in (b), and $|x''-y|+\Phi(x'')+\Phi(y)\ge\frac12(|x-y|+\Phi(x)+\Phi(y))$ in (c).
+\end{proof}
+
+By antisymmetry, (b) and (c) hold in the second variable as well. For $x,y,z\in\C$ let
+\[
+S(x,y,z)=\re\bigl[k(x,y)\overline{k(x,z)}+k(y,x)\overline{k(y,z)}+k(z,x)\overline{k(z,y)}\bigr].
+\]
+
+\begin{lemma}\label{lem:positive}
+\begin{enumerate}
+\item[(a)] $S(x,y,z)\ge0$ for all $x,y,z\in\C$.
+\item[(b)] $\int|T\sigma|^2\,d\sigma=\frac13\iiint S\,d\sigma\,d\sigma\,d\sigma$ for every finite positive measure $\sigma$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(b) The kernel is bounded, so $\int|T\sigma|^2d\sigma=\iiint k(x,y)\overline{k(x,z)}\,d\sigma^3$ converges absolutely. The integral is real, and permuting the variables we get the claim.
+
+(a) If two of the points coincide, then $S$ is $0$ or $|k|^2\ge0$ for some value of $k$. Let the points be distinct, with sides $a=|y-z|$, $b=|x-z|$, $d=|x-y|$ and angles $\alpha,\beta,\gamma$ at $x,y,z$. By symmetry we may assume that $a\ge b\ge d$. Then $\cos\beta,\cos\gamma\ge0$. Put $\chi_a=\chi(a/\Phi(y,z))$, $\chi_b=\chi(b/\Phi(x,z))$, $\chi_d=\chi(d/\Phi(x,y))$. Since $\re[(x-y)^{-1}\overline{(x-z)^{-1}}]=\cos\alpha/(bd)$,
+\[
+S(x,y,z)=\chi_b\chi_d\frac{\cos\alpha}{bd}+\chi_a\chi_d\frac{\cos\beta}{ad}+\chi_a\chi_b\frac{\cos\gamma}{ab}.
+\]
+If $\cos\alpha\ge0$ or $\chi_d=0$, then $S\ge0$. Let $\cos\alpha<0$ and $\chi_d>0$. We multiply \eqref{eq:melnikov} by $\chi_b\chi_d$ and get
+\begin{equation}\label{eq:S}
+S(x,y,z)\ge\chi_d(\chi_a-\chi_b)\frac{\cos\beta}{ad}+\chi_b(\chi_a-\chi_d)\frac{\cos\gamma}{ab}.
+\end{equation}
+So $S\ge0$ if $\chi_a=1$. Let $\chi_a<1$ and $\varphi=\Phi(y,z)$. Then $a<2\varphi$, and $|\Phi(p)-\varphi|\le\delta a\le0.02\varphi$ for $p\in\{x,y,z\}$. By Lemma~\ref{lem:kernel}(a), $d\ge0.99\cdot0.98\,\varphi\ge0.97\varphi$. As $\cos\alpha<0$, $a^2\ge b^2+d^2$, so
+\[
+a-b\ge\frac{d^2}{a+b}\ge\frac{d^2}{2a}\ge\frac{(0.97\varphi)^2}{4\varphi}\ge0.23\varphi\ge0.11a .
+\]
+Hence $b/\Phi(x,z)\le0.89a/(0.98\varphi)<a/\varphi$ and $d/\Phi(x,y)\le b/(0.98\varphi)<a/\varphi$. Since $\chi$ is nondecreasing, $\chi_b\le\chi_a$ and $\chi_d\le\chi_a$, and $S\ge0$ by \eqref{eq:S}.
+\end{proof}
+
+If $\Phi$ is a constant $t$ on $\{x,y,z\}$ and $t\to0$, then $S(x,y,z)\to\frac12c_M(x,y,z)^2$ for distinct $x,y,z$, by \eqref{eq:melnikov}.
+
+\section{A bound in \texorpdfstring{$L^2$}{L2} that does not depend on the number of scales}\label{s:L2}
+
+\begin{proposition}\label{prop:L2}
+Let $0<\delta\le\frac1{100}$, $\Lambda_1\ge1$, $M_0\ge1$. There are $N=N(\delta,\Lambda_1,M_0)<\infty$ and $\eps_1=\eps_1(\delta)\in(0,1)$ with the following property. Let $\sigma$ be a positive measure on $B(0,3)$, $f$ a Borel function with $|f|\le1$, $F\subset B(0,3)$ a non-empty compact set, and let $\Phi$, $k$, $T$ be as in Section~\ref{s:kernel}, with $\Phi\le1$ on $B(0,3)$ and $\Phi(x)\ge\delta\dist(x,F)$ for all $x\in\C$. Suppose that
+\begin{enumerate}
+\item[(i)] $\sigma(B(x,r))\le\Lambda_1r$ for all $x\in\C$ and $r\ge\Phi(x)$;
+\item[(ii)] $|T(f\sigma)(x)|\le M_0$ for all $x\in B(0,4)$;
+\item[(iii)] $\int_{B(y,r)}|1-f|\,d\sigma\le\eps_1^{1/2}\,\sigma(B(y,r))$ for all $y\in F$ and $r>0$.
+\end{enumerate}
+Then $\int|T(h\sigma)|^2\,d\sigma\le N^2\int|h|^2\,d\sigma$ for all $h\in L^2(\sigma)$.
+\end{proposition}
+
+The point is that $N$ does not depend on $\inf\Phi$. In the proof we may assume that $\sigma\ne0$.
+
+\begin{proof}
+\emph{Step 1: smearing.} Let $\pi$ be the measure on $\C\times\C$ with
+\[
+d\pi(y,\tilde y)=\frac{\one\{|y-\tilde y|\le\Phi(y)/10\}}{A(B(0,\Phi(y)/10))}\,d\sigma(y)\,dA(\tilde y).
+\]
+Its first marginal is $\sigma$. Let $\tmu$ be its second marginal; it is carried by $B(0,4)$. For $g\in L^2(\sigma)$ let $\tilde g(\tilde y)=\E_\pi(g(y)\,|\,\tilde y)$, and for $G\in L^2(\tmu)$ let $\hat G(y)=\E_\pi(G(\tilde y)\,|\,y)$. Both maps have norm at most $1$. The second marginal of $f\,d\pi$ is $\tf\tmu$, and $|\tf|\le1$. We claim that
+\begin{equation}\label{eq:growth}
+\tmu(B(x,r))\le C\Lambda_1r\qquad(x\in\C,\ r>0).
+\end{equation}
+Let $\tilde y\in B(x,r)$ and $|y-\tilde y|\le\Phi(y)/10$. As $\Phi(y)\le\Phi(x)+\delta|x-y|$, we have $|x-y|\le1.01(r+\Phi(x)/10)$. If $r\ge\Phi(x)/2$, this is at most $2r$, so $\tmu(B(x,r))\le\sigma(B(x,2r))\le2\Lambda_1r$. If $r<\Phi(x)/2$, then $|x-y|\le\Phi(x)$ and $\Phi(y)\ge0.99\Phi(x)$. So on $B(x,r)$ the measure $\tmu$ has a density with respect to area that is at most $C\Phi(x)^{-2}\sigma(B(x,\Phi(x)))\le C\Lambda_1\Phi(x)^{-1}$, and $\tmu(B(x,r))\le C\Lambda_1r^2\Phi(x)^{-1}\le C\Lambda_1r$.
+
+\emph{Step 2: comparison.} Let $P(x,y)=\Phi(x)(|x-y|+\Phi(x)+\Phi(y))^{-2}$. By (i),
+\[
+\int P(x,y)|g(y)|\,d\sigma(y)\le\sum_{j\ge0}\frac{4^{1-j}}{\Phi(x)}\int_{B(x,2^j\Phi(x))}|g|\,d\sigma\le C\Lambda_1M_\sigma g(x).
+\]
+So, by the maximal theorem and by symmetry,
+\begin{equation}\label{eq:P}
+\iint\bigl(P(x,y)+P(y,x)\bigr)|g(y)||h(x)|\,d\sigma(y)\,d\sigma(x)\le C\Lambda_1\|g\|_{L^2(\sigma)}\|h\|_{L^2(\sigma)}.
+\end{equation}
+Let $N_0$ be the norm of $h\mapsto T(h\sigma)$ on $L^2(\sigma)$ and $\tN$ the norm of $h\mapsto T(h\tmu)$ on $L^2(\tmu)$. They are finite because $k$ is bounded. We claim that
+\begin{equation}\label{eq:NN}
+|N_0-\tN|\le C\Lambda_1 .
+\end{equation}
+For $g,h\in L^2(\sigma)$ we have $\iint k(x,y)g(y)h(x)\,d\sigma\,d\sigma=\iint k(x,y)g(y)h(x)\,d\pi(y,\tilde y)\,d\pi(x,\tilde x)$. By Lemma~\ref{lem:kernel}(c), $|k(x,y)-k(\tilde x,\tilde y)|\le C(P(x,y)+P(y,x))$ on the support of $\pi\times\pi$. By \eqref{eq:P}, replacing $k(x,y)$ by $k(\tilde x,\tilde y)$ costs at most $C\Lambda_1\|g\|\|h\|$, and the new integral is $\iint k(\tilde x,\tilde y)\tilde g(\tilde y)\tilde h(\tilde x)\,d\tmu\,d\tmu$. So $N_0\le\tN+C\Lambda_1$. The other inequality follows in the same way, with $\hat G$ and $\hat H$ for $G,H\in L^2(\tmu)$.
+
+\emph{Step 3: the $T1$ theorem.} We apply Theorem~\ref{thm:T1} to the measure $\tmu/(C\Lambda_1)$, see \eqref{eq:growth}, and to the kernel $k$, which satisfies the hypotheses by Lemma~\ref{lem:kernel}. Suppose that for some $\lambda=\lambda(\delta)$ and $B_1\ge\Lambda_1$, and for all discs $D=B(z,r)$ with $z\in\supp\tmu$,
+\begin{equation}\label{eq:BMO}
+\int_D|T\tmu-c_D|^2\,d\tmu\le B_1^2\,\tmu(B(z,\lambda r))\qquad\text{with some number }c_D .
+\end{equation}
+Then $\tN\le C(\delta)B_1$. We now prove \eqref{eq:BMO} with $\lambda=6/\delta$ and
+\begin{equation}\label{eq:B1}
+B_1=C\bigl(\Lambda_1+M_0+\eps_1^{1/4}\tN\bigr).
+\end{equation}
+Let $z\in\supp\tmu$, $r>0$ and $D=B(z,r)$. For every Borel function $G$ with $|G|\le2$ the function $x\mapsto\int_{|\tilde y-z|>2r}k(x,\tilde y)G(\tilde y)\,d\tmu(\tilde y)$ varies on $D$ by at most
+\begin{equation}\label{eq:far}
+Cr\int_{|\tilde y-z|>2r}\frac{d\tmu(\tilde y)}{|\tilde y-z|^2}\le C\Lambda_1 ,
+\end{equation}
+because on the segment from $z$ to $x\in D$ the distance to $\tilde y$ is at least $\frac12|\tilde y-z|$; here we use the local Lipschitz constant from the proof of Lemma~\ref{lem:kernel}.
+
+\emph{Case 1: $r\le\Phi(z)$.} For $x\in D$ we have $\int_{B(z,2r)}|k(x,\tilde y)|\,d\tmu(\tilde y)\le C\Phi(z)^{-1}\tmu(B(z,2r))\le C\Lambda_1$. With \eqref{eq:far} for $G=1$ this gives \eqref{eq:BMO}.
+
+\emph{Case 2: $r>\Phi(z)$.} Let $y_z\in F$ be a point nearest to $z$. Then $|z-y_z|\le\Phi(z)/\delta<r/\delta$. On $D$ we write $T\tmu=\mathrm I+\mathrm{II}+\mathrm{III}$ with
+\[
+\mathrm I=T(\tf\tmu),\qquad\mathrm{II}=T\bigl((1-\tf)\one_{B(z,2r)}\tmu\bigr),\qquad\mathrm{III}=T\bigl((1-\tf)\one_{\C\setminus B(z,2r)}\tmu\bigr).
+\]
+By \eqref{eq:far}, $\mathrm{III}$ varies on $D$ by at most $C\Lambda_1$.
+
+If $\tilde y\in B(z,2r)$ and $|y-\tilde y|\le\Phi(y)/10$, then $|y-z|\le3r$, so $y\in B(y_z,4r/\delta)$. Hence, by (iii),
+\[
+\int_D|\mathrm{II}|^2\,d\tmu\le\tN^2\int_{B(z,2r)}|1-\tf|^2\,d\tmu\le2\tN^2\int_{B(y_z,4r/\delta)}|1-f|\,d\sigma\le2\tN^2\eps_1^{1/2}\sigma(B(y_z,4r/\delta)).
+\]
+If $y\in B(y_z,4r/\delta)$, then $|y-z|\le5r/\delta$ and $\Phi(y)\le\Phi(z)+5r\le6r$. So the mass of $\tmu$ that comes from $y$ lies in $B(z,6r/\delta)$, and $\int_D|\mathrm{II}|^2d\tmu\le2\tN^2\eps_1^{1/2}\tmu(B(z,6r/\delta))$.
+
+For $\mathrm I$ we use (ii): $|T(f\sigma)|\le M_0$ on $B(0,4)\supset\supp\tmu$. The difference is
+\[
+\mathrm I(x)-T(f\sigma)(x)=\int\bigl(k(x,\tilde y)-k(x,y)\bigr)f(y)\,d\pi(y,\tilde y)=D_1(x)+D_2(x),
+\]
+where $D_1$ is the integral over $\{|y-z|\le3r\}$. If $|y-z|>3r$, then $\Phi(y)\le\Phi(z)+\delta|y-z|\le0.4|y-z|$, so $|\tilde y-z|\ge0.9|y-z|\ge2r$, and as in \eqref{eq:far} the function $D_2$ varies on $D$ by at most $Cr\int_{|y-z|>3r}|y-z|^{-2}d\sigma(y)\le C\Lambda_1$, by (i). By Lemma~\ref{lem:kernel}(c), $|D_1(x)|\le C\int_{B(z,3r)}P(y,x)\,d\sigma(y)$. Let $H\ge0$ be in $L^2(\tmu)$ and carried by $D$. Since $P(y,\tilde x)\le4P(y,x)$ on the support of $\pi$, \eqref{eq:P} gives
+\[
+\int|D_1|H\,d\tmu\le C\iint\one_{B(z,3r)}(y)P(y,x)\hat H(x)\,d\sigma(y)\,d\sigma(x)\le C\Lambda_1\,\sigma(B(z,3r))^{1/2}\|H\|_{L^2(\tmu)} .
+\]
+So $\int_D|D_1|^2d\tmu\le C\Lambda_1^2\sigma(B(z,3r))\le C\Lambda_1^2\tmu(B(z,4r))$. This proves \eqref{eq:BMO} with \eqref{eq:B1}.
+
+\emph{Step 4: absorption.} We have shown that $\tN\le C(\delta)(\Lambda_1+M_0+\eps_1^{1/4}\tN)$. Choose $\eps_1=\eps_1(\delta)$ with $C(\delta)\eps_1^{1/4}\le\frac12$. As $\tN<\infty$, we get $\tN\le2C(\delta)(\Lambda_1+M_0)$, and \eqref{eq:NN} completes the proof.
+\end{proof}
+
+\section{Limits of the measure at a stopping scale}\label{s:limits}
+
+\subsection{Symmetric measures}
+
+\begin{lemma}\label{lem:symmetric}
+Let $\sigma\ne0$ be a positive Radon measure on $\C$ with $\sigma(B(0,r))\le C_\sigma(1+r)$ for all $r>0$, such that for all $w\in\supp\sigma$ and all $\psi\in C_c((0,\infty))$
+\begin{equation}\label{eq:sym}
+\int\psi(|w-w'|)(w-w')\,d\sigma(w')=0 .
+\end{equation}
+Then $\supp\sigma$ is a point, or $\supp\sigma=\{p+jv:j\in\Z\}$ with some $v\ne0$, or $\sigma=c\,\cH|_L$ with a line $L$ and $c>0$. If $\sigma$ is finite, then $\supp\sigma$ is a point.
+\end{lemma}
+
+Measures with this symmetry were studied by Mattila \cite{Ma1} in connection with principal values. We give a short proof of the lemma; it follows the moment method of Preiss \cite{Pr}.
+
+\begin{proof}
+We may assume that $0\in\supp\sigma$. By dominated convergence \eqref{eq:sym} holds for $\psi(t)=e^{-st^2}$, $s>0$. Let $\langle\cdot,\cdot\rangle$ be the real scalar product, $I(s)=\int e^{-s|w'|^2}d\sigma(w')$, and let $Q(s)$ be the symmetric non-negative $2\times2$ matrix with
+\[
+Q(s)w=\frac{2s}{I(s)}\int w'\langle w,w'\rangle e^{-s|w'|^2}\,d\sigma(w').
+\]
+For $w=0$, \eqref{eq:sym} gives $\int w'e^{-s|w'|^2}d\sigma(w')=0$. For $w\in\supp\sigma$ we multiply \eqref{eq:sym} by $-e^{s|w|^2}$ and get $\int(w'-w)e^{2s\langle w,w'\rangle-s|w'|^2}d\sigma(w')=0$. We expand $e^u=1+u+O(u^2e^{|u|})$ with $u=2s\langle w,w'\rangle$ and use $2s|w||w'|\le\frac s2|w'|^2+2s|w|^2$. For $0<s\le1$ this gives
+\[
+I(s)\bigl(Q(s)w-w\bigr)=O_w\Bigl(s^2\int(|w'|+|w|)|w'|^2e^{-s|w'|^2/2}\,d\sigma(w')\Bigr).
+\]
+By the growth condition the right side is $O_w(1)$, and it is $O_w(s^{1/2})$ if $\sigma$ is finite. As $s\to0$, $I(s)\to\sigma(\C)\in(0,\infty]$. So $Q(s)w\to w$ for every $w\in\supp\sigma$.
+
+If $\sigma$ is finite, then $\tr Q(s)=2sI(s)^{-1}\int|w'|^2e^{-s|w'|^2}d\sigma(w')\to0$ by dominated convergence, and $\supp\sigma=\{0\}$. In general $\tr Q(s)=-2sI'(s)/I(s)$. If $\supp\sigma$ contained two linearly independent vectors, then $Q(s)$ would tend to the identity matrix, so $-sI'(s)/I(s)\ge0.9$ for small $s$ and $I(s)\ge cs^{-0.9}$. But $I(s)\le Cs^{-1/2}$ for $s\le1$ by the growth condition. So $\supp\sigma$ lies in a line through $0$, say in $\R$.
+
+Now \eqref{eq:sym} says that $\sigma$ is invariant under the reflection of $\R$ at every point $w\in\supp\sigma$. Hence $\supp\sigma$ is invariant under these reflections and under the translations by $2(w-w')$, $w,w'\in\supp\sigma$. If $\supp\sigma$ has an accumulation point, these translations can be arbitrarily small, so $\supp\sigma=\R$; then $\sigma$ is invariant under all translations and is a multiple of $\cH|_\R$. If $\supp\sigma$ is discrete and has two neighbouring points $p<q$, then reflections at $q$, at $2q-p$, and so on, show that $\supp\sigma=\{p+j(q-p):j\in\Z\}$.
+\end{proof}
+
+\subsection{Normalized configurations}\label{ss:config}
+Let $0<\eps<\frac1{100}$. An \emph{$\eps$-configuration} consists of a finite complex measure $\nu=f\mu$, $\mu=|\nu|$, $|f|=1$, and a compact set $F_0\subset\C$ such that, with $\Theta(x,r)=\mu(B(x,r))/r$,
+\begin{enumerate}
+\item[(N1)] $\mu(B(0,1))=1$ and $\mu(B(0,r))\le2r$ for $r\ge1$;
+\item[(N2)] $|C_r\nu(x)|\le\eps(1+\Theta(x,r))$ for $x\in F_0$ and $0<r\le20$;
+\item[(N3)] $\int_{B(0,20)}(\one_{\C\setminus F_0}+|f-1|)\,d\mu\le\eps$;
+\item[(N4)] $\mu(\{x\})=0$ and $\limsup_{r\to0}\Theta(x,r)=\infty$ for $x\in F_0$.
+\end{enumerate}
+Let $F_1$ be the set of all $x\in F_0\cap B(0,3)$ such that
+\begin{equation}\label{eq:F1}
+\int_{B(x,r)}(\one_{\C\setminus F_0}+|f-1|)\,d\mu\le\eps^{1/2}\mu(B(x,r))\qquad(0<r\le10).
+\end{equation}
+Let $\Lambda\ge100$. For $x\in B(0,3)$ we have $\Theta(x,r)\le2(r+3)/r\le8$ if $r\ge1$ and $\Theta(x,r)\le\mu(B(0,4))/r\le8/r$ if $r\le1$. For $x\in F_1$ let
+\[
+\ell(x)=\max\{r\in(0,1]:\Theta(x,r)\ge\Lambda\}.
+\]
+The set is not empty by (N4), and the maximum exists because $r\mapsto\mu(B(x,r))$ is nondecreasing and right-continuous. We have
+\begin{equation}\label{eq:ell}
+\ell(x)\le8/\Lambda,\qquad\Theta(x,\ell(x))=\Lambda,\qquad\Theta(x,r)\le\Lambda\quad\text{for all }r\ge\ell(x).
+\end{equation}
+
+\begin{lemma}\label{lem:flat}
+For every $K\ge1$ there are $\Lambda_*(K)\ge100$ and $\eps_*(K)>0$ with the following property. Let an $\eps$-configuration with $\eps\le\eps_*(K)$ be given, let $\Lambda\ge\Lambda_*(K)$ and $y\in F_1$, and let $\sigma$ be the measure $\sigma(G)=\mu(y+\ell(y)G)/(\Lambda\ell(y))$. Then there is a line $L$ through $0$ such that
+\begin{equation}\label{eq:flat}
+\Bigl|\int\varphi\,d\sigma-\frac12\int_L\varphi\,d\cH\Bigr|\le\frac1{50}
+\end{equation}
+for all $\varphi:\C\to\R$ with Lipschitz constant at most $1$ and support in $B(0,K)$.
+\end{lemma}
+
+\begin{proof}
+Suppose that this is false for some $K$. Then there are $\eps_j$-configurations $(\nu_j,F_{0,j})$ with $\nu_j=f_j\mu_j$ and $\eps_j\to0$, numbers $\Lambda_j\to\infty$ and points $y_j\in F_{1,j}$ for which no line works. Let $\ell_j=\ell(y_j)\le8/\Lambda_j$, let $\sigma_j$ be the corresponding measures, $G_j=(F_{0,j}-y_j)/\ell_j$ and $f_j^*(w)=f_j(y_j+\ell_jw)$. By \eqref{eq:ell} and \eqref{eq:F1},
+\begin{equation}\label{eq:sj}
+\sigma_j(B(0,1))=1,\qquad\sigma_j(B(0,r))\le\max(1,r),\qquad\int_{B(0,r)}(\one_{\C\setminus G_j}+|f_j^*-1|)\,d\sigma_j\le\eps_j^{1/2}\max(1,r)
+\end{equation}
+for all $r>0$, in the last case for $r\le10/\ell_j$. By scaling, (N2) becomes
+\begin{equation}\label{eq:N2s}
+\Bigl|\int_{|w-w'|>t}\frac{f_j^*(w')\,d\sigma_j(w')}{w-w'}\Bigr|\le\eps_j\Bigl(1+\frac{\sigma_j(B(w,t))}t\Bigr)\qquad(w\in G_j,\ 0<t\le20/\ell_j).
+\end{equation}
+We pass to a subsequence for which $\sigma_j$ converges weakly (tested against $C_c(\C)$) to a measure $\sigma$. Then $\sigma(B(0,1))\ge1$ and $\sigma(B(0,r))\le r$ for $r\ge1$.
+
+\emph{Step 1: \eqref{eq:sym} holds for $\sigma$ at every $w\in\supp\sigma$ and at $w=0$.} Let $w\in\supp\sigma$. For $t>0$ we have $\liminf_j\sigma_j(B(w,t))>0$, while $\sigma_j(B(w,t)\setminus G_j)\to0$. So there are $w_j\in G_j$ with $w_j\to w$. For $w=0$ we take $w_j=0\in G_j$. Let $\psi\in C_c^1((0,\infty))$ have support in $[a,b]$, and let $\psi_2(t)=t^2\psi(t)$. Then
+\[
+\int\psi_2(|w_j-w'|)\frac{f_j^*(w')\,d\sigma_j(w')}{w_j-w'}=\int_a^b\psi_2'(t)\Bigl(\int_{|w_j-w'|>t}\frac{f_j^*(w')\,d\sigma_j(w')}{w_j-w'}\Bigr)dt\to0
+\]
+by \eqref{eq:N2s} and \eqref{eq:sj}. By \eqref{eq:sj}, the limit is the same if $f_j^*$ is replaced by $1$. By weak convergence $\int\psi_2(|w-w'|)(w-w')^{-1}d\sigma(w')=0$. The complex conjugate of this is \eqref{eq:sym}, for $\psi\in C_c^1$ and hence for $\psi\in C_c$.
+
+\emph{Step 2: $\supp\sigma$ has no isolated points.} Let $p$ be an isolated point, $m=\sigma(\{p\})>0$. Choose $s\in(0,1)$ with $B(p,2s)\cap\supp\sigma=\{p\}$, and let $D=B(p,s)$, $m_j=\sigma_j(D)$. Then $m_j\to m$, $\sigma_j(D\setminus B(p,s'))\to0$ for $0<s'<s$, and $\sigma_j(D\setminus G_j)\to0$. Let
+\[
+r_j=\inf\bigl\{r>0:\sigma_j(D\cap B(z,r))\ge\tfrac9{10}m_j\text{ for some }z\in\C\bigr\}.
+\]
+Then $r_j\to0$. By compactness there is $z_j$ with $\sigma_j(D\cap B(z_j,r_j))\ge\frac9{10}m_j$, where $B(z_j,0)=\{z_j\}$, and $z_j\to p$. If $r_j=0$, then $z_j$ is an atom of $\sigma_j$, so $z_j\notin G_j$ by (N4), and $\sigma_j(D\setminus G_j)\ge\frac9{10}m_j$. This is false for large $j$. So $r_j>0$ for large $j$, and $\sigma_j(D\cap B(z,r))<\frac9{10}m_j$ for all $z$ and all $r<r_j$.
+
+We claim that $|x-z_j|<10r_j$ for all $x\in G_j\cap B(p,s/4)$ if $j$ is large. Let $x$ be a point of this set with $d=|x-z_j|\ge10r_j$. For large $j$ we have $d\le s/3$. The annulus $R=\{w':0.8d<|x-w'|\le1.2d\}$ contains $B(z_j,r_j)$ and lies in $D$. For $w'\in B(z_j,r_j)$ we have $|(x-w')^{-1}-(x-z_j)^{-1}|\le r_j/(0.9d^2)\le1/(9d)$. So $B(z_j,r_j)$ contributes at least $\frac9{10}m_j\cdot\frac8{9d}=0.8m_j/d$ to $|\int_R(x-w')^{-1}d\sigma_j(w')|$. The rest of $R$ has mass at most $m_j/10$ and contributes at most $m_j/(8d)$. By \eqref{eq:sj}, the factor $f_j^*$ changes the integral by $o(1)/d$. Hence
+\[
+\Bigl|\int_R\frac{f_j^*(w')\,d\sigma_j(w')}{x-w'}\Bigr|\ge\frac{m_j}{2d}
+\]
+for large $j$, uniformly in $x$. But by \eqref{eq:N2s} with $t=0.8d$ and $t=1.2d$ the left side is at most $2\eps_j(1+m_j/(0.8d))$, because $B(x,1.2d)\subset D$. This is a contradiction for large $j$, since $d\le1$ and $m_j\to m>0$.
+
+So $\sigma_j(B(p,s/4)\setminus B(z_j,10r_j))\le\sigma_j(D\setminus G_j)\to0$. Let $\tau_j$ be the image of $m_j^{-1}\sigma_j|_{B(p,s/4)}$ under $w'\mapsto(w'-z_j)/r_j$. Then $\tau_j(\C)\to1$ and $\tau_j(\C\setminus B(0,10))\to0$. For a subsequence $\tau_j$ converges weakly to a probability measure $\tau$ on $B(0,10)$. Since $\tau_j(B(u,\frac12))\le\frac9{10}$ for all $u$, $\tau$ is not a point mass.
+
+On the other hand $\tau$ satisfies \eqref{eq:sym} at every $u\in\supp\tau$. Indeed, as in Step 1 there are $u_j\to u$ with $x_j=z_j+r_ju_j\in G_j$. For $\psi\in C_c^1((0,\infty))$ with support in $[a,b]$ and large $j$ we have $B(x_j,br_j)\subset B(p,s/4)$, and
+\[
+\Bigl|\int\frac{\psi_2(|u_j-u'|)}{u_j-u'}\,d\tau_j(u')\Bigr|\le\frac{r_j}{m_j}\Bigl[\|\psi_2'\|_1\max_{a\le t\le b}\Bigl|\int_{|x_j-w'|>tr_j}\frac{f_j^*\,d\sigma_j}{x_j-w'}\Bigr|+\frac{\|\psi_2\|_\infty}{ar_j}\int_D|f_j^*-1|\,d\sigma_j\Bigr].
+\]
+By \eqref{eq:N2s} the maximum is at most $\eps_j(1+m_j/(ar_j))$. So the right side tends to $0$, and \eqref{eq:sym} for $\tau$ follows. As $\tau$ is finite, $\supp\tau$ is a point by Lemma~\ref{lem:symmetric}. This is a contradiction.
+
+\emph{Step 3.} By Lemma~\ref{lem:symmetric} and Step 2, $\sigma=c\,\cH|_L$ with a line $L$. By \eqref{eq:sym} at $w=0$, the foot of the perpendicular from $0$ to $L$ is $0$. So $0\in L$. As $1\le\sigma(B(0,1))\le1$, $c=\frac12$. The functions $\varphi$ in \eqref{eq:flat} form a compact subset of $C(B(0,K))$, so $\int\varphi\,d\sigma_j\to\frac12\int_L\varphi\,d\cH$ uniformly for them. This contradicts the choice of the configurations.
+\end{proof}
+
+\section{Finite upper density: proof of Theorem~\ref{thm:structure}(a)}\label{s:density}
+
+\subsection{Reduction to configurations}
+Suppose that Theorem~\ref{thm:structure}(a) is false. Then the set of all $x\in X(\nu)$ with $\mu(\{x\})=0$ and $\limsup_{r\to0}\Theta(x,r)=\infty$ has positive $\mu$-measure. By Egorov's theorem there are $M<\infty$, $r_1>0$, a compact subset $F'$ of this set with $\mu(F')>0$ and a nondecreasing function $\omega$ on $(0,r_1]$ with $\omega(r)\to0$ as $r\to0$, such that
+\[
+|C_r\nu(x)|\le M+\omega(r)\Theta(x,r)\qquad(x\in F',\ 0<r\le r_1).
+\]
+There is a point $x_0\in F'$ at which the means of $\one_{\C\setminus F'}+|f-f(x_0)|$ over $B(x_0,r)$ with respect to $\mu$ tend to $0$ as $r\to0$. We may assume that $x_0=0$ and, multiplying $\nu$ by a constant of modulus $1$, that $f(0)=1$. The function $s(t)=\sup_{r\ge t}\Theta(0,r)$ is finite and tends to $\infty$ as $t\to0$. For every $t>0$ there is $r_0\ge t$ with $\Theta(0,r_0)\ge s(t)/2$, and $r_0\to0$ as $t\to0$. So there are arbitrarily small $r_0$ for which $D_0:=\Theta(0,r_0)$ is arbitrarily large and $\Theta(0,r)\le2D_0$ for $r\ge r_0$. Let $\nu'(G)=\nu(r_0G)/(D_0r_0)$ and $F_0=F'/r_0$. The corresponding quantities are $\Theta'(x,r)=\Theta(r_0x,r_0r)/D_0$ and $C_r\nu'(x)=C_{r_0r}\nu(r_0x)/D_0$. So for $x\in F_0$, $r\le20$ and $20r_0\le r_1$
+\[
+|C_r\nu'(x)|\le\frac M{D_0}+\omega(20r_0)\,\Theta'(x,r).
+\]
+Hence there are $\eps$-configurations for every $\eps>0$. We prove the theorem by showing that for some absolute constant $\eps>0$ there are none.
+
+\subsection{Parameters and the good set}\label{ss:good}
+We shall choose an absolute constant $\delta\in(0,\frac1{100}]$, then an absolute constant $\Lambda\ge100$ that depends on $\delta$, and then $\eps\le\delta$ depending on $\delta$ and $\Lambda$. Let an $\eps$-configuration be given, and let $F_1$ and $\ell$ be as in Section~\ref{ss:config}. Fix $\phi_0\in C_c^\infty(\C)$ with $0\le\phi_0\le1$, $\phi_0=1$ on $B(0,2)$, $\supp\phi_0\subset B(0,3)$ and $|\nabla\phi_0|\le2$. Let $\mu_0=\phi_0\mu$ and $\nu_0=\phi_0\nu=f\mu_0$. Then $\mu_0(\C)\le6$.
+
+By (N3) and the maximal theorem for $\mu$ and for $\mu_0$ there is a Borel set $F_2\subset F_1$ with $\mu_0(\C\setminus F_2)\le C\eps^{1/2}$ and
+\begin{equation}\label{eq:F2}
+\int_{B(x,r)}|1-f|\,d\mu_0\le\eps^{1/2}\mu_0(B(x,r))\qquad(x\in F_2,\ r>0).
+\end{equation}
+Since $\ell>0$ on $F_2$, there are $\ell_0>0$ and a compact set $F\subset F_2$ with $\ell\ge\ell_0$ on $F$ and $\mu_0(\C\setminus F)\le C\eps^{1/2}$. If $\eps$ is small, then $F\ne\emptyset$ and $\mu(F\cap B(0,1))\ge1-C\eps^{1/2}\ge\frac12$. Let
+\begin{equation}\label{eq:Phi}
+\Phi(x)=\max\Bigl\{\delta\dist(x,F),\ \sup_{y\in F}\bigl(\ell(y)-\delta|x-y|\bigr)\Bigr\}.
+\end{equation}
+This function has Lipschitz constant at most $\delta$. Moreover, $\Phi\ge\ell_0/2$ on $\C$, $\Phi\ge\ell$ on $F$, and $\Phi\le\max(7\delta,8/\Lambda)\le\frac1{10}$ on $B(0,4)$. Let $k$, $T$ and $S$ be as in Section~\ref{s:kernel} for this $\Phi$. We have
+\begin{equation}\label{eq:g}
+\mu(B(x,r))\le\frac{2\Lambda}\delta\,r\quad(x\in\C,\ r\ge\Phi(x)),\qquad\mu(B(x,r))\le\Lambda r\quad(x\in F,\ r\ge\Phi(x)).
+\end{equation}
+Indeed, let $y\in F$ be nearest to $x$ and $d=|x-y|\le\Phi(x)/\delta\le r/\delta$. Then $r+d\ge\Phi(x)+d\ge\ell(y)$, and $\mu(B(x,r))\le\mu(B(y,r+d))\le\Lambda(r+d)$ by \eqref{eq:ell}.
+
+\subsection{The transform of \texorpdfstring{$\nu_0$}{nu\_0}}
+
+\begin{lemma}\label{lem:Tnu}
+$|T\nu_0(x)|\le C_1(1+\delta\Lambda)$ for $x\in F$, and $|T\nu_0(x)|\le C_1\Lambda/\delta$ for $x\in B(0,4)$.
+\end{lemma}
+
+\begin{proof}
+Let $x\in F$. For $0<r<8$ we have, since $\phi_0(y)=0$ if $|x-y|>8$,
+\[
+C_r\nu_0(x)=\phi_0(x)\bigl(C_r\nu(x)-C_8\nu(x)\bigr)+\int_{r<|x-y|\le8}\frac{\phi_0(y)-\phi_0(x)}{x-y}\,d\nu(y),
+\]
+and $C_r\nu_0(x)=0$ for $r\ge8$. The last integral is at most $2\mu(B(0,11))\le44$. By (N2) and \eqref{eq:ell}, $|C_8\nu(x)|\le4\eps$ and $|C_r\nu(x)|\le\eps(1+\Lambda)$ for $r\ge\ell(x)$. So
+\begin{equation}\label{eq:Cr}
+|C_r\nu_0(x)|\le C+\eps\Lambda\qquad(x\in F,\ r\ge\ell(x)).
+\end{equation}
+Since $\Phi(x)\ge\ell(x)$, it follows that
+\[
+\Bigl|\int\chi\Bigl(\frac{|x-y|}{\Phi(x)}\Bigr)\frac{d\nu_0(y)}{x-y}\Bigr|=\Bigl|\int_1^2\chi'(t)\,C_{t\Phi(x)}\nu_0(x)\,dt\Bigr|\le C+\eps\Lambda .
+\]
+The functions $\chi(|x-y|/\Phi(x))$ and $\chi(|x-y|/\Phi(x,y))$ of $y$ differ only if $0.9\Phi(x)\le|x-y|\le2.1\Phi(x)$, and there by at most $C|x-y||\Phi(x)^{-1}-\Phi(x,y)^{-1}|\le C\delta$. So $T\nu_0(x)$ differs from the integral above by at most $C\delta\Phi(x)^{-1}\mu(B(x,2.1\Phi(x)))\le C\delta\Lambda$, by \eqref{eq:g}. As $\eps\le\delta$, this proves the first inequality.
+
+Let $x\in B(0,4)$, let $y\in F$ be nearest to $x$, $d=|x-y|$ and $\rho=10(d+\Phi(x))$. Then $\rho\ge\ell(y)$. If $|w-y|>\rho$, then $|x-w|\ge9\Phi(x)$, so $k(x,w)=(x-w)^{-1}$, and $|(x-w)^{-1}-(y-w)^{-1}|\le2d|y-w|^{-2}$. By \eqref{eq:ell}, $\int_{|w-y|>\rho}2d|y-w|^{-2}d\mu(w)\le4d\Lambda/\rho\le\Lambda$. With \eqref{eq:Cr} at $y$ we get
+\[
+\Bigl|\int_{|w-y|>\rho}k(x,w)\,d\nu_0(w)\Bigr|\le C+\eps\Lambda+\Lambda .
+\]
+By Lemma~\ref{lem:kernel}(a) the rest of $T\nu_0(x)$ is at most $2\Phi(x)^{-1}\mu(B(y,\rho))\le20\Lambda(d+\Phi(x))/\Phi(x)\le40\Lambda/\delta$.
+\end{proof}
+
+As $\mu_0(\C\setminus F)\le C\eps^{1/2}$, it follows that
+\begin{equation}\label{eq:upper}
+\int|T\nu_0|^2\,d\mu_0\le C_2\Bigl(1+\delta^2\Lambda^2+\frac{\Lambda^2}{\delta^2}\,\eps^{1/2}\Bigr).
+\end{equation}
+
+\subsection{The energy from below}
+
+\begin{lemma}\label{lem:lower}
+There are an absolute constant $c_0>0$ and numbers $\Lambda_0(\delta)$, $\eps_0(\delta)>0$ such that for $\Lambda\ge\Lambda_0(\delta)$ and $\eps\le\eps_0(\delta)$
+\[
+\iiint S\,d\mu_0\,d\mu_0\,d\mu_0\ge c_0\Lambda^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Dominant points.} We call $y\in F$ \emph{dominant} if there is no $y''\in F$ with $\ell(y'')>2\ell(y)$ and $|y-y''|\le\ell(y'')/\delta$. For every $y\in F$ there is a dominant point $y^*$ with $|y-y^*|\le2\ell(y^*)/\delta$: if $y$ is not dominant, we replace it by a point $y''$ as in the definition, and we repeat this. Each step doubles $\ell$ at least, and $\ell_0\le\ell\le8/\Lambda$, so the procedure stops. The total length of the steps is at most $\ell(y^*)\delta^{-1}(1+\frac12+\frac14+\dots)$. If $y$ is dominant, then
+\begin{equation}\label{eq:dom}
+\ell(y)\le\Phi(y)\le2\ell(y),
+\end{equation}
+since $\ell(y'')-\delta|y-y''|$ is at most $2\ell(y)$ if $\ell(y'')\le2\ell(y)$, and negative otherwise.
+
+Let $\Lambda\ge32/\delta$. Then $2\ell(y^*)/\delta\le\frac12$ for all $y\in F$. By Vitali's covering lemma, applied to the discs $B(y^*,2\ell(y^*)/\delta)$ with $y\in F\cap B(0,1)$, there are countably many dominant points $y_i\in B(0,\frac32)$ such that, with $\ell_i=\ell(y_i)$, the discs $B(y_i,2\ell_i/\delta)$ are disjoint and the discs $B(y_i,10\ell_i/\delta)$ cover $F\cap B(0,1)$. By \eqref{eq:ell}, $\mu(B(y_i,10\ell_i/\delta))\le10\Lambda\ell_i/\delta$. Hence
+\begin{equation}\label{eq:sum}
+\sum_i\frac{\Lambda\ell_i}\delta\ge\frac1{10}\,\mu(F\cap B(0,1))\ge\frac1{20}.
+\end{equation}
+
+\emph{One stopped disc.} Fix $i$, and let $\mathcal G_i$ be the set of all triples $(x,y,z)$ with
+\[
+|x-y_i|\le\frac{\ell_i}{4\delta},\qquad|x-y|\le\frac{\ell_i}2,\qquad10\ell_i<|x-z|\le20\ell_i .
+\]
+As $\delta\le\frac1{100}$, the three points lie in $B(y_i,\ell_i/(2\delta))$. This disc is contained in $B(0,2)$, where $\mu_0=\mu$, and on it $\frac12\ell_i\le\Phi\le\frac52\ell_i$, by \eqref{eq:Phi}, \eqref{eq:dom} and the Lipschitz condition. So $k(x,y)=0$, $k(x,z)=(x-z)^{-1}$, $k(y,z)=(y-z)^{-1}$, and with the angle $\gamma$ at $z$
+\[
+S(x,y,z)=\re\bigl[k(z,x)\overline{k(z,y)}\bigr]=\frac{\cos\gamma}{|x-z||y-z|}\ge\frac1{500\,\ell_i^2}\qquad\text{on }\mathcal G_i .
+\]
+We apply Lemma~\ref{lem:flat} with $K=1/\delta$ to $y=y_i$; this determines $\eps_0(\delta)$ and a lower bound for $\Lambda_0(\delta)$. Let $\sigma$ and $L$ be as in the lemma, and use the coordinate $w=(x-y_i)/\ell_i$.
+\begin{itemize}
+\item Let $|w|\le\frac1{4\delta}$ and $\dist(w,L)\le\frac1{10}$. For $\varphi(w')=(\frac12-|w-w'|)^+$ we have $\int_L\varphi\,d\cH\ge0.15$. So $\sigma(B(w,\frac12))\ge2\int\varphi\,d\sigma\ge2(0.075-0.02)\ge\frac1{10}$. In the same way we get $\sigma(\{10<|w-w'|\le20\})\ge1$ from the minimum of $1$ and the distance of $w'$ to the complement of $\{10<|w-w'|<20\}$.
+\item For $\varphi(w)=\min\{(\frac1{10}-\dist(w,L))^+,(\frac1{4\delta}-|w|)^+\}$ we have $\int_L\varphi\,d\cH\ge\frac1{40\delta}$. So the set of all $w$ with $|w|\le\frac1{4\delta}$ and $\dist(w,L)\le\frac1{10}$ has $\sigma$-measure at least $10\int\varphi\,d\sigma\ge\frac1{8\delta}-\frac15\ge\frac1{10\delta}$.
+\end{itemize}
+Hence $\mu^3(\mathcal G_i)\ge(\Lambda\ell_i)^3/(100\delta)$ and
+\[
+\iiint_{\mathcal G_i}S\,d\mu_0^3\ge\frac{(\Lambda\ell_i)^3}{100\delta}\cdot\frac1{500\ell_i^2}=\frac{\Lambda^2}{50000}\cdot\frac{\Lambda\ell_i}\delta .
+\]
+The sets $\mathcal G_i$ are disjoint and $S\ge0$ by Lemma~\ref{lem:positive}(a). Summing over $i$ and using \eqref{eq:sum}, we get the lemma.
+\end{proof}
+
+\subsection{Conclusion}
+By \eqref{eq:g}, Lemma~\ref{lem:Tnu}, \eqref{eq:F2} and \eqref{eq:Phi}, Proposition~\ref{prop:L2} applies to $\sigma=\mu_0$ with $\Lambda_1=2\Lambda/\delta$ and $M_0=C_1\Lambda/\delta$, if $\eps\le\eps_1(\delta)$. So there is a number $N=N(\delta,\Lambda)$ such that
+\[
+\int|T((1-f)\mu_0)|^2\,d\mu_0\le N^2\int|1-f|^2\,d\mu_0\le2N^2\int_{B(0,3)}|1-f|\,d\mu\le2N^2\eps .
+\]
+Since $T\mu_0=T\nu_0+T((1-f)\mu_0)$, Lemma~\ref{lem:lower}, Lemma~\ref{lem:positive}(b) and \eqref{eq:upper} give
+\[
+c_0\Lambda^2\le\iiint S\,d\mu_0^3=3\int|T\mu_0|^2\,d\mu_0\le6C_2\Bigl(1+\delta^2\Lambda^2+\frac{\Lambda^2}{\delta^2}\,\eps^{1/2}\Bigr)+12N^2\eps .
+\]
+Choose $\delta$ with $6C_2\delta^2\le\frac14c_0$, then $\Lambda\ge\Lambda_0(\delta)$ with $6C_2\le\frac14c_0\Lambda^2$, and then $\eps$ so small that the terms with $\eps$ are together less than $\frac14c_0\Lambda^2$. This is a contradiction. So for this $\eps$ there is no $\eps$-configuration, and Theorem~\ref{thm:structure}(a) is proved.\qed
+
+\begin{remark}
+If $\nu$ is positive, then $f=1$ and Proposition~\ref{prop:L2} is not needed. In this case the argument is a short proof of the part of Tolsa's theorem that concerns the points of infinite density.
+\end{remark}
+
+\section{Rectifiability: proof of Theorems~\ref{thm:main} and~\ref{thm:structure}(b)}\label{s:rect}
+
+\begin{proposition}\label{prop:rect}
+Let $K$ be a compact set with $\mu(K)>0$ and let $1\le M<\infty$. Suppose that $C_*\nu(x)\le M$, $\sup_{r>0}\Theta(x,r)\le M$ and $\limsup_{r\to0}\Theta(x,r)\ge1/M$ for all $x\in K$. Then $\cH(K\cap\Gamma)>0$ for some rectifiable curve $\Gamma$.
+\end{proposition}
+
+\begin{proof}
+By \eqref{eq:densities}, $\cH(G)/(2M)\le\mu(G)\le M\cH(G)$ for Borel sets $G\subset K$. There is a point $x_0\in K$ at which the means of $\one_{\C\setminus K}+|f-f(x_0)|$ over $B(x_0,r)$ with respect to $\mu$ tend to $0$ as $r\to0$; we may assume that $x_0=0$ and $f(0)=1$. There are arbitrarily small $r_0$ with $\Theta(0,r_0)\ge1/(2M)$. Let $\mu'(G)=\mu(r_0G)/r_0$, $\nu'(G)=\nu(r_0G)/r_0=f'\mu'$ and $K'=K/r_0$. Then $\mu'(B(0,1))\ge1/(2M)$, $\mu'(B(x,r))\le Mr$ for $x\in K'$ and $r>0$, $C_*\nu'\le M$ on $K'$, and
+\[
+\eps:=\int_{B(0,20)}(\one_{\C\setminus K'}+|f'-1|)\,d\mu'\to0\qquad\text{as }r_0\to0,
+\]
+because $\mu'(B(0,20))\le20M$. Let $\delta=\frac1{100}$, let $\phi_0$ be as in Section~\ref{ss:good}, $\mu_0=\phi_0\mu'$ and $\nu_0=\phi_0\nu'$. As in Section~\ref{ss:good}, if $r_0$ is small there is a compact set $F\subset K'\cap B(0,3)$ with $\int_{B(x,r)}|1-f'|d\mu_0\le\eps^{1/2}\mu_0(B(x,r))$ for $x\in F$, $r>0$, and $\mu_0(\C\setminus F)\le C\eps^{1/2}<1/(4M)$. For $0<t<\frac1{10}$ let $\Phi_t(x)=\max(\delta\dist(x,F),t)$.
+
+The hypotheses of Proposition~\ref{prop:L2} hold for $\mu_0$, $f'$, $F$ and $\Phi_t$ with constants that depend only on $M$. (i) Let $y\in F$ be nearest to $x$, $d=|x-y|$ and $r\ge\Phi_t(x)$; then $\mu_0(B(x,r))\le\mu'(B(y,r+d))\le M(r+d)\le(2M/\delta)r$. (ii) As in the proof of Lemma~\ref{lem:Tnu}, $|C_r\nu_0(y)|\le2M+2\mu'(B(y,8))\le18M$ for $y\in F$ and $r>0$, and the second part of that proof gives $|T\nu_0|\le CM/\delta$ on $B(0,4)$. (iii) holds if $\eps\le\eps_1(\delta)$. So with a number $N=N(M)$
+\[
+\int_F|T(\one_F\mu_0)|^2\,d\mu_0\le N^2\mu_0(F)\le6MN^2\qquad\text{for all }t\in(0,\tfrac1{10}).
+\]
+On $F$ the function $\Phi_t$ is the constant $t$. We apply Lemma~\ref{lem:positive} to the measure $\one_F\mu_0$, let $t\to0$ and use Fatou's lemma; note that $\mu_0$ has no atoms on $F$. The result is $\iiint_{F^3}c_M(x,y,z)^2d\mu_0^3\le36MN^2$.
+
+Let $F_*=F\cap B(0,1)$. There $\mu_0=\mu'$, and $\mu'(F_*)\ge1/(2M)-1/(4M)>0$. As $\cH|_{F_*}\le2M\mu'|_{F_*}$, we have $0<\cH(F_*)<\infty$ and $\iiint_{F_*^3}c_M^2\,d\cH\,d\cH\,d\cH<\infty$. By Theorem~\ref{thm:leger}, $\cH$-almost all of $F_*$ is covered by countably many rectifiable curves, and one of them meets $F_*$ in a set of positive length. Scaling back we get $\Gamma$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:structure}\textup{(b)}]
+Let $X_+$ be the set of all $x\in X(\nu)$ with $0<\limsup_{r\to0}\Theta(x,r)<\infty$. By \eqref{eq:tame}, $C_*\nu<\infty$ on $X_+$. So $X_+$ is the union of the Borel sets
+\[
+X_n=\bigl\{x:C_*\nu(x)\le n,\ \sup_{r>0}\Theta(x,r)\le n,\ \limsup_{r\to0}\Theta(x,r)\ge\tfrac1n\bigr\},
+\]
+and by \eqref{eq:densities} the measures $\mu$ and $\cH$ have the same null sets in $X_n$. Let $R$ be a countable union of rectifiable curves for which $\mu(X_+\cap R)$ is as large as possible. If $\mu(X_+\setminus R)>0$, then there are $n$ and a compact set $K\subset X_n\setminus R$ with $\mu(K)>0$. By Proposition~\ref{prop:rect} there is a rectifiable curve $\Gamma$ with $\cH(K\cap\Gamma)>0$. Then $\mu(K\cap\Gamma)>0$, which contradicts the choice of $R$. So $\mu|_{X_+}$ is carried by $R$. It is absolutely continuous with respect to the $\sigma$-finite measure $\cH|_R$, and by the Radon--Nikodym theorem $\mu|_{X_+}=\sum_ig_i\cH|_{\Gamma_i}$ as in the statement. By part (a), $\mu$-almost every point of $X(\nu)\setminus X_+$ is an atom or satisfies $\Theta(x,r)\to0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} and Corollary~\ref{cor:main}]
+If $C(\nu)(x)$ exists, then $C_*\nu(x)<\infty$. So Theorem~\ref{thm:structure}(b) describes $\mu$. By Theorem~\ref{thm:zero}, applied to each of the countably many values of $C(\nu)$, the set of the points $x$ with $\Theta(x,r)\to0$ has $\mu$-measure zero. So $\mu^\circ=0$. The representation of $\nu=f\mu$ follows. Part (a) of the corollary is a special case. If $\nu$ is carried by a purely unrectifiable set $E$, then $\cH(E\cap\Gamma_i)=0$ for all $i$, so the parts $g_i\cH|_{\Gamma_i}$ vanish. This is part (b).
+\end{proof}
+
+\section{The square of the Cauchy transform: proof of Theorem~\ref{thm:criterion}}\label{s:criterion}
+
+Let $\nu=g\,\cH|_E$ with a countably $1$-rectifiable Borel set $E$ and a function $g\in L^1(\cH|_E)$ without zeros. Then $\mu=|g|\cH|_E$ and $f=g/|g|$. For $\cH$-almost every $x\in E$ the measures $\mu_{x,r}(G)=r^{-1}\mu(x+rG)$ converge vaguely, as $r\to0$, to $|g(x)|\cH|_{\R\tau}$ with a unit vector $\tau=\tau(x)$, see \cite[Theorem~2.83]{AFP}, and $x$ is a Lebesgue point of $f$ with respect to $\mu$. At such a point the complex measures $\nu_{x,r}(G)=r^{-1}\nu(x+rG)$ converge vaguely to $g(x)\cH|_{\R\tau}$, and $\Theta_x:=\sup_{r>0}\Theta(x,r)<\infty$.
+
+\begin{lemma}\label{lem:blowup}
+At such a point $x$, as $r\to0$,
+\begin{equation}\label{eq:blowup}
+\cC\nu(x+r\zeta)=C_r\nu(x)-\frac{i\pi g(x)}{\tau}\,\sgn\im\Bigl(\frac\zeta\tau\Bigr)+o(1)\qquad\text{in }L^1(B(0,1),dA(\zeta)).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $|\zeta|\le1$ and $M\ge2$. For $|w|>M$ we have $|(\zeta-w)^{-1}+w^{-1}|\le2|w|^{-2}$, so
+\[
+\int_{|w|>M}\frac{d\nu_{x,r}(w)}{\zeta-w}=C_{Mr}\nu(x)+O(\Theta_x/M).
+\]
+The map $w\mapsto(\,\cdot-w)^{-1}$ from $B(0,M)$ to $L^1(B(0,1))$ is continuous, and the limit measure does not charge the circle $|w|=M$. So $\int_{|w|\le M}(\zeta-w)^{-1}d\nu_{x,r}(w)\to g(x)\int_{-M}^M(\zeta-t\tau)^{-1}dt$ in $L^1(B(0,1))$. For the same reason $C_{Mr}\nu(x)-C_r\nu(x)=\int_{1<|w|\le M}w^{-1}d\nu_{x,r}(w)\to0$. Finally, $\int_{-M}^M(\zeta-t\tau)^{-1}dt=-i\pi\tau^{-1}\sgn\im(\zeta/\tau)+O(1/M)$. Let $r\to0$ and then $M\to\infty$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:criterion}]
+Let $\nu$ be a solution without atoms. By Corollary~\ref{cor:main}(a), $\nu=g\,\cH|_E$ as above. At $\cH$-almost every $x\in E$ we have \eqref{eq:blowup} and $C_r\nu(x)\to0$. So $\cC\nu(x+r\,\cdot\,)$ converges in measure on $B(0,1)$ to a function with the two values $\pm i\pi g(x)/\tau$, and its square converges in measure to $-\pi^2g(x)^2\tau^{-2}$. This is the approximate limit of $(\cC\nu)^2$ at $x$.
+
+Conversely, let $x$ be a point at which \eqref{eq:blowup} holds and $(\cC\nu)^2$ has an approximate limit $q$. Let $r_j\to0$ be a sequence for which $C_{r_j}\nu(x)$ converges to some $a\in\C\cup\{\infty\}$. If $a=\infty$, then $|\cC\nu(x+r_j\,\cdot\,)|\to\infty$ in measure, which is impossible. So $a$ is finite, and with $G=i\pi g(x)/\tau$ we get $(a-G)^2=q=(a+G)^2$ from \eqref{eq:blowup} on the two half discs. As $G\ne0$, $a=0$. Hence $C_r\nu(x)\to0$ as $r\to0$. This holds for $|\nu|$-almost every $x$, so $\nu$ is a solution. It has no atoms.
+\end{proof}
+
+\section{The sets that carry solutions}\label{s:sets}
+
+\subsection{Subsets of the line}
+\begin{proof}[Proof of Theorem~\ref{thm:sets}\textup{(a)}]
+Let $b(z)=\int_E(z-t)^{-1}dt$. In the upper half-plane $\C_+$ we have $\im b(x+iy)=-\int_Ey((x-t)^2+y^2)^{-1}dt\in(-\pi,0)$. Let $\Psi=2\sinh(b/2)=e^{b/2}-e^{-b/2}$. In $\C_+$ the argument of $e^{b/2}$ lies in $(-\frac\pi2,0)$ and that of $e^{-b/2}$ in $(0,\frac\pi2)$, so $\im\Psi<0$. Also $\Psi(z)=|E|/z+O(|z|^{-2})$ at infinity. By the Herglotz representation there is a positive measure $\nu$ on $\R$ of mass $|E|$ with $\Psi=\cC\nu$ in $\C_+$, and also in the lower half-plane, since $\Psi(\bar z)=\overline{\Psi(z)}$.
+
+Let $0<\theta<1$. In $\C_+$ the function $G=e^{i\theta\pi/2}e^{\theta b}$ has its argument in $(-\frac{\theta\pi}2,\frac{\theta\pi}2)$, so $|e^{\theta b}|\le\re G/\cos\frac{\theta\pi}2$. The function $\re G(\,\cdot+iy)$ is positive and harmonic in $\C_+$, hence $\int_\R\re G(x+iy)\frac{dx}{\pi(1+x^2)}\le\re G(i+iy)$, which is bounded for $0<y\le1$. The same argument applies to $e^{-\theta b}$. So
+\begin{equation}\label{eq:exp}
+\sup_{0<y\le1}\int_{-R}^R\exp\bigl(\theta|\re b(x+iy)|\bigr)\,dx<\infty\qquad(R<\infty,\ 0<\theta<1).
+\end{equation}
+Since $|\Psi|\le2e^{|\re b|/2}$, the functions $\Psi(\,\cdot+iy)$, $0<y\le1$, are bounded in $L^p(-R,R)$ for $1<p<2$. The measure $\nu$ is the weak limit of $-\frac1\pi\im\Psi(x+iy)\,dx$ as $y\to0$. So it is absolutely continuous with density $-\frac1\pi\im\Psi(x+i0)$. For almost every $x$ we have $b(x+i0)=h(x)-i\pi\one_E(x)$. Hence $\Psi(x+i0)=-2i\cosh(h(x)/2)$ for almost every $x\in E$, and $\Psi(x+i0)$ is real for almost every $x\notin E$. So $\nu=\nu_E$. The principal value $C(\nu_E)(x)$ is the mean of $\Psi(x+i0)$ and $\Psi(x-i0)=\overline{\Psi(x+i0)}$ for almost every $x$, and it vanishes almost everywhere on $E$.
+\end{proof}
+
+If $E$ is the union of disjoint intervals $[a_j,b_j]$, $1\le j\le n$, then
+\[
+\cC\nu_E(z)=\frac{\prod_j(z-a_j)-\prod_j(z-b_j)}{\prod_j\bigl((z-a_j)(z-b_j)\bigr)^{1/2}} .
+\]
+
+\subsection{Subsets of Lipschitz graphs}
+\begin{proof}[Proof of Theorem~\ref{thm:sets}\textup{(b)}]
+Let $\zeta(t)=t+i\gamma(t)$ and $E=\zeta(E_0)$. By scaling and translation we may assume that $E_0\subset[0,1]$ and $\gamma(0)=0$. Changing $\gamma$ outside $[0,1]$ we may assume that $\gamma=0$ outside $[0,2]$ and still $\kappa:=\sup|\gamma'|\le\kappa_0$; the functions $b$, $b_{pv}|_E$ and the measure $\nu_E$ do not change.
+
+\emph{Step 1.} We claim that, if $\kappa_0$ is small,
+\begin{equation}\label{eq:exp2}
+\sup_{0<|y|<1}\int_{-3}^3\exp\bigl(0.6\,|\re b(\zeta(x)+iy)|\bigr)\,dx<\infty .
+\end{equation}
+Let $u_y(x)=\re\int_{E_0}(x-t+iy)^{-1}dt$. Then $\re b(\zeta(x)+iy)-u_y(x)=\re\int_{E_0}d_y(x,t)\,dt=:D_y(x)$ with
+\[
+d_y(x,t)=\frac{\zeta'(t)}{\zeta(x)-\zeta(t)+iy}-\frac1{x-t+iy}
+=\frac{i\gamma'(t)}{x-t+iy}+\sum_{n\ge1}(-i)^n\frac{(\gamma(x)-\gamma(t))^n}{(x-t+iy)^{n+1}}\,\zeta'(t).
+\]
+By the theorem of Coifman, McIntosh and Meyer \cite{CMM} the operators with the kernels $(\gamma(x)-\gamma(t))^n(x-t)^{-n-1}$ and their maximal truncations have norm at most $(C\kappa)^n$ on $L^2(\R)$. The kernels with $iy$ differ from those truncated at $|x-t|>|y|$ by at most $(C\kappa)^n|y|(y^2+|x-t|^2)^{-1}$. So, for small $\kappa_0$, the operators with kernels $d_y$ have norm at most $C\kappa$ on $L^2(\R)$, uniformly in $y$. Moreover $|\partial_xd_y(x,t)|\le C\kappa|x-t|^{-2}$. By the standard argument $\|D_y\|_{\mathrm{BMO}(\R)}\le C\kappa$, and the mean of $|D_y|$ over $(-3,3)$ is bounded. By the theorem of John and Nirenberg \cite{JoN}, $\int_{-3}^3e^{2.4|D_y|}dx\le C$ if $\kappa_0$ is small. With \eqref{eq:exp} for $\theta=0.8$ and H\"older's inequality,
+\[
+\int_{-3}^3e^{0.6|u_y|+0.6|D_y|}\,dx\le\Bigl(\int_{-3}^3e^{0.8|u_y|}\,dx\Bigr)^{3/4}\Bigl(\int_{-3}^3e^{2.4|D_y|}\,dx\Bigr)^{1/4},
+\]
+and \eqref{eq:exp2} follows.
+
+\emph{Step 2.} Let $\Psi=2\sinh(b/2)$. This function is holomorphic off the closure of $E$ and vanishes at infinity. As $|\Psi|\le2e^{|\re b|/2}$, the functions $\Psi(\zeta(\cdot)+iy)$, $0<|y|<1$, are bounded in $L^{6/5}(-3,3)$, by \eqref{eq:exp2}. For almost every $x$ the function $b$ has at $\zeta(x)$ the non-tangential limits $b_{pv}\mp i\pi\one_E$ from above and from below $\Gamma$ (this is Plemelj's formula; it extends from smooth densities to $\one_E$ by the maximal estimates of \cite{CMM}). So $\Psi$ has the limits
+\[
+\Psi_\pm=\mp2i\cosh(b_{pv}/2)\ \text{ on }E,\qquad\Psi_+=\Psi_-\ \text{ on }\Gamma\setminus E ,
+\]
+almost everywhere. Let $\varphi\in C_c^\infty(\C)$ have support in $\{|\re z|<3,|\im z|<\frac12\}$. We apply Green's formula above $\Gamma+iy$ and below $\Gamma-iy$ and let $y\to0$. By uniform integrability
+\[
+\int\Psi\,\dbar\varphi\,dA=\frac1{2i}\int_\R(\Psi_+-\Psi_-)(\zeta(x))\,\varphi(\zeta(x))\,\zeta'(x)\,dx=-2\int_E\cosh\Bigl(\frac{b_{pv}}2\Bigr)\varphi\,dw .
+\]
+If $\varphi$ is supported off the closure of $E$, the left side is $0$. So $\dbar\Psi=\pi\nu_E$ in $\C$. The measure $\nu_E$ is finite by \eqref{eq:exp2} and Fatou's lemma. The function $\cC\nu_E-\Psi$ is entire and vanishes at infinity, so $\cC\nu_E=\Psi$.
+
+\emph{Step 3.} $\nu_E\ne0$: otherwise $\sinh(b/2)=0$ off the closure of $E$. The complement of the closure of $E$ is connected, so $b$ would be constant there, and equal to $b(\infty)=0$; but the limits of $b$ on the two sides of $E$ differ by $2\pi i$. Clearly $\nu_E$ has no atoms. We have $\nu_E=g\,\cH|_{E'}$ with $E'=\{w\in E:\cosh(b_{pv}(w)/2)\ne0\}$ and a function $g$ without zeros. At $\cH$-almost every $w\in E$ the function $\Psi^2$ has the limit $-4\cosh^2(b_{pv}(w)/2)$ in each of the regions $\{z:\dist(z,\Gamma)>\eta|z-w|\}$, $\eta>0$, from both sides. If $\Gamma$ has a tangent at $w$, the complement of this region in $B(w,r)$ has area at most $C\eta r^2$ for small $r$. So $\Psi^2=(\cC\nu_E)^2$ has an approximate limit at $\cH$-almost every point of $E$. By Theorem~\ref{thm:criterion}, $\nu_E$ is a solution.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sets}\textup{(c)}]
+If $E$ is purely unrectifiable, then a solution without atoms that is carried by $E$ is $0$, by Corollary~\ref{cor:main}(b). Now let $\Gamma_0$ be a rectifiable curve with $\cH(E\cap\Gamma_0)>0$. By \cite[3.2.29]{Fe}, $\cH$-almost all of $\Gamma_0$ is contained in a countable union of embedded $C^1$ curves. So there are a $C^1$ arc that is, after a rotation, contained in a graph as in (b), and a compact subset $E'$ of $E$ in this arc with $\cH(E')>0$. The measure $\nu_{E'}$ is a non-zero solution without atoms, and it is carried by $E$.
+\end{proof}
+
+\subsection{Critical measures}
+\begin{proof}[Proof of Corollary~\ref{cor:critical}]
+Let $\mu$ be a positive measure with compact support and finite logarithmic energy. For $h\in C_c^\infty(\C)$ the derivative at $t=0$ of the energy of $\mu^t$ is $-\re\iint\frac{h(z)-h(w)}{z-w}\,d\mu(z)\,d\mu(w)$, and
+\begin{equation}\label{eq:stress}
+\iint\frac{h(z)-h(w)}{z-w}\,d\mu(z)\,d\mu(w)=-\frac1\pi\int(\cC\mu)^2\,\dbar h\,dA .
+\end{equation}
+Indeed, $\dbar_\zeta\bigl[(\zeta-z)^{-1}(\zeta-w)^{-1}\bigr]=\pi(\delta_z-\delta_w)/(z-w)$ for $z\ne w$, and Fubini's theorem applies since $\int_{B(0,R)}|\zeta-z|^{-1}|\zeta-w|^{-1}dA(\zeta)\le C_R(1+\log^+|z-w|^{-1})$. In particular $(\cC\mu)^2$ is locally integrable.
+
+Now let $\mu=\nu_E$ with $E$ as in the corollary, and $\Psi=\cC\nu_E=2\sinh(b/2)$. The density of $\nu_E$ belongs to $L^p(\R)$ for $1<p<2$, so the energy is finite, and $\nu_E$ is a solution by Theorem~\ref{thm:sets}(a). Suppose that $\nu_E$ is $P$-critical for a compact polar set $P$. For $h\in C_c^\infty(\C\setminus P)$ we use $h$ and $ih$ in \eqref{eq:stress} and get $\dbar(\Psi^2)=0$ in $\C\setminus P$. So $\Psi^2$ agrees almost everywhere with a holomorphic function $Q$ on $\C\setminus P$, and $Q\not\equiv0$. As $P$ is polar, $P\cap\R$ has length zero. Hence there is a point $x_0\in E\setminus P$ with $Q(x_0)\ne0$ such that every interval around $x_0$ meets $E$ in a set of positive length. Let $D$ be an open disc around $x_0$ that does not meet $P$ and on which $Q$ has no zeros, and let $q$ be a holomorphic function on $D$ with $q^2=Q$. The set $E\cap D$ is a relatively closed subset of a diameter of $D$ and contains no interval. So $D\setminus E$ is connected, and $\Psi=q$ on $D\setminus E$ or $\Psi=-q$ on $D\setminus E$. Then $\Psi(x+i0)=\Psi(x-i0)$ for $x\in E\cap D$. But for almost every $x\in E$ the difference is $-2\pi i$ times the density of $\nu_E$ at $x$, which is not $0$. This is a contradiction.
+\end{proof}
+
+\section{Remarks and open questions}\label{s:remarks}
+
+\begin{remark}[Finite curvature]\label{rem:curvature}
+In Theorem~\ref{thm:structure}(b), $\mu^\circ$ is a countable sum of measures of finite curvature, as in \cite[Theorem~1.1]{To2}. Here $\sigma$ has finite curvature if $\iiint c_M(x,y,z)^2\,d\sigma\,d\sigma\,d\sigma<\infty$. By exhaustion it is enough to show that every compact set $K$ with $\mu(K)>0$ on which $C_*\nu\le M$ and $\sup_{r>0}\Theta(\cdot,r)\le M$ contains a compact set $F$ with $\mu(F)>0$ such that $\mu|_F$ has finite curvature. For $\mu$-almost every $x_0\in K$ there are arbitrarily small $r_0$ with $\mu(B(x_0,20r_0))\le20^3\mu(B(x_0,r_0))$, since $\mu(B(x_0,r))=O(r^3)$ only on a $\mu$-null set. Let $x_0$ be such a point at which the means considered in the proof of Proposition~\ref{prop:rect} tend to $0$. Define $\mu',\nu'$ and $\mu_0$ as there, and let $m=\mu'(B(0,1))$. Then $\int_{B(0,20)}(\one_{\C\setminus K'}+|f'-1|)d\mu'=o(m)$. By the maximal theorem there is a compact set $F\subset K'\cap B(0,3)$ that satisfies (iii) of Proposition~\ref{prop:L2} and $\mu_0(\C\setminus F)\le m/2$, if $r_0$ is small. The rest of that proof does not use the lower bound for the density, and it shows that $\mu_0|_{F\cap B(0,1)}$ has finite curvature.
+\end{remark}
+
+\begin{remark}[Solutions with atoms]\label{rem:atoms}
+By Theorem~\ref{thm:main} a solution is a sum $\nu=\sum_jm_j\delta_{z_j}+g\,\cH|_E$ with $m_j\ne0$, a countably $1$-rectifiable set $E$ and a function $g\in L^1(\cH|_E)$ without zeros. \emph{A measure of this form is a solution if and only if $C(\nu)(z_j)=0$ for all $j$ and $(\cC\nu)^2$ has an approximate limit at $\cH$-almost every point of $E$.} To see this, let $\eta=\sum_j|m_j|\delta_{z_j}$. For $t>0$ let $Z_t$ be the set of all $x\in E$ that are not atoms and satisfy $\limsup_{r\to0}\eta(B(x,r))/r>t$. By \eqref{eq:densities}, $\cH(Z_t)\le\frac2t\eta(Z_t)=0$. So $\eta(B(x,r))/r\to0$ for $\cH$-almost every $x\in E$. Therefore \eqref{eq:blowup} holds for $\nu$ at $\cH$-almost every point of $E$, and the proof of Theorem~\ref{thm:criterion} applies.
+
+The two parts of a solution need not be solutions. Let $0<e<a^2<b^2$ and
+\[
+\cC\nu(z)=\frac{z^2-e}{z\,\sqrt{(z^2-a^2)(z^2-b^2)}},
+\]
+where the root is holomorphic off $[-b,-a]\cup[a,b]$ and asymptotic to $z^2$ at infinity. Then $\nu$ is a positive solution of mass $1$ with the mass $e/(ab)$ at $0$ and a positive density on $[-b,-a]\cup[a,b]$. The Cauchy transform of the second part has the principal value $-e/(abx)\ne0$ at almost every point $x$ of these intervals.
+\end{remark}
+
+\begin{remark}[Positive solutions on convex curves]\label{rem:convex}
+\emph{A positive solution $\mu$ without atoms that is carried by the boundary $\Gamma$ of a convex set is carried by a line.} Let $x\in\Gamma$ be a point with $C(\mu)(x)=0$, and let $n$ be the outer unit normal of a supporting line at $x$. Then $\langle x-y,n\rangle\ge0$ for all $y\in\Gamma$. So
+\[
+\re\bigl(n\,C_r\mu(x)\bigr)=\int_{|x-y|>r}\frac{\langle x-y,n\rangle}{|x-y|^2}\,d\mu(y)
+\]
+is non-negative and does not decrease as $r$ decreases to $0$. Its limit is $0$. Hence $\langle x-y,n\rangle=0$ for $\mu$-almost every $y$. In particular a circular arc carries no non-zero positive solution without atoms, while every Borel subset of positive length of a circle carries complex ones, by Theorem~\ref{thm:sets}(c).
+\end{remark}
+
+\begin{remark}[All solutions on a line]\label{rem:line}
+Let $E\subset\R$ be a bounded Borel set of positive length, let $\Psi=2\sinh(b/2)$ be as in the proof of Theorem~\ref{thm:sets}(a), and let $\nu=g\,dx$ with a real function $g\in L^1(E)$. \emph{Then $C(\nu)=0$ almost everywhere on $E$ if and only if $\cC\nu=\Psi G$ in $\C_+$ with a function $G$ of the Smirnov class $N^+(\C_+)$ that has real boundary values almost everywhere.} For the proof note that $\cC\nu\in N^+(\C_+)$ and that $\Psi$ is outer, because $\re(i\Psi)>0$ in $\C_+$. So $G=\cC\nu/\Psi\in N^+(\C_+)$. The boundary values $\cC\nu(x+i0)=C(\nu)(x)-i\pi g(x)$ are real for almost every $x\notin E$, and so are those of $\Psi$. On $E$ those of $\Psi$ are purely imaginary, and those of $\cC\nu$ are purely imaginary if and only if $C(\nu)(x)=0$. By a theorem of Helson the functions $G$ are exactly the functions $i(I_1+I_2)/(I_1-I_2)$ with inner functions $I_1,I_2$ for which $I_1-I_2$ is outer; see \cite[Theorem~3.1]{GMR}. By Corollary~\ref{cor:main}(a) every complex solution without atoms on the line has the form $g\,dx$. If $E=\{g\ne0\}$ is bounded, then $g\,dx$ is a solution if and only if the real and the imaginary part of $g$ have the property above, because $C(\nu)$ is real for real $\nu$.
+\end{remark}
+
+\subsection*{Open questions}
+We do not have a description of the weights $g$ for a given countably $1$-rectifiable set $E$ when $E$ is not contained in a line; Theorem~\ref{thm:criterion} only reformulates the condition. We also do not know which rectifiable sets carry positive solutions. By Theorem~\ref{thm:criterion}, for a positive solution $g\,\cH|_E$ the approximate limit $q$ of $(\cC\nu)^2$ satisfies $q(x)\tau(x)^2<0$ at almost every $x\in E$. If $(\cC\nu)^2$ is a rational function, then $E$ is contained, up to a set of length zero, in trajectories of a quadratic differential \cite{MFR}; for sets like those in Corollary~\ref{cor:critical} the function $(\cC\nu)^2$ is not holomorphic near $E$.
+
+\emph{Note added on 22 December 2026.} Partial answers are now in \cite{N054}. Let $E$ be a countably $1$-rectifiable Borel set with $\cH(E)<\infty$ and let $g\in L^1(\cH|_E)$. Then $C(g\,\cH|_E)=0$ almost everywhere on $E$ if and only if $g\,\cH|_E$ is a limit, in total variation, of explicit algebraic solutions without atoms on finite unions $\gamma^n$ of $C^1$ arcs with $\cH(E\,\triangle\,\gamma^n)\to0$. This is an approximation theorem and gives no parametrization of the weights; a parametrization is known only on a line and on a Lipschitz graph. In the space of non-empty compact sets with the Hausdorff metric, the sets that carry a non-zero positive solution without atoms form an analytic family that is not a Borel set. So these sets cannot be described by a condition that is built by countably many operations.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem{AFP}
+L.~Ambrosio, N.~Fusco and D.~Pallara, \emph{Functions of Bounded Variation and Free Discontinuity Problems}, Oxford Mathematical Monographs, Oxford University Press, Oxford, 2000.
+
+\bibitem{Cl}
+K.~F.~Clancey, \emph{On finite Hilbert transforms}, Trans. Amer. Math. Soc. \textbf{212} (1975), 347--354.
+
+\bibitem{CMM}
+R.~R.~Coifman, A.~McIntosh and Y.~Meyer, \emph{L'int\'egrale de Cauchy d\'efinit un op\'erateur born\'e sur $L^2$ pour les courbes lipschitziennes}, Ann. of Math. (2) \textbf{116} (1982), no.~2, 361--387.
+
+\bibitem{CPV}
+Curated by Paata Ivanisvili, \emph{Measures in the plane with vanishing principal-value Cauchy transform}, companion preprint, 2026.
+
+\bibitem{Fe}
+H.~Federer, \emph{Geometric Measure Theory}, Die Grundlehren der mathematischen Wissenschaften \textbf{153}, Springer, New York, 1969.
+
+\bibitem{GMR}
+S.~R.~Garcia, J.~Mashreghi and W.~T.~Ross, \emph{Real complex functions}, in: Recent Progress on Operator Theory and Approximation in Spaces of Analytic Functions, Contemp. Math. \textbf{679}, Amer. Math. Soc., Providence, RI, 2016, 91--128; arXiv:1510.09109.
+
+\bibitem{JN}
+B.~Jaye and F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators~I: general theory}, J. Anal. Math. \textbf{135} (2018), no.~2, 599--638; arXiv:1409.8556 (numbering as in the arXiv version).
+
+\bibitem{JoN}
+F.~John and L.~Nirenberg, \emph{On functions of bounded mean oscillation}, Comm. Pure Appl. Math. \textbf{14} (1961), no.~3, 415--426.
+
+\bibitem{JP}
+P.~W.~Jones and A.~G.~Poltoratski, \emph{Asymptotic growth of Cauchy transforms}, Ann. Acad. Sci. Fenn. Math. \textbf{29} (2004), no.~1, 99--120.
+
+\bibitem{Ko}
+A.~Koide, \emph{Reflectionless measures and criticality with compact polar sets}, unrefereed preprint, December 2026, \url{https://doi.org/10.6084/m9.figshare.35233315}.
+
+\bibitem{Le}
+J.-C.~L\'eger, \emph{Menger curvature and rectifiability}, Ann. of Math. (2) \textbf{149} (1999), no.~3, 831--869.
+
+\bibitem{Li}
+L.~Li, \emph{Reflectionless measures with singular continuous components on Widom sets}, preprint, arXiv:2609.27133.
+
+\bibitem{Ma1}
+P.~Mattila, \emph{Cauchy singular integrals and rectifiability of measures in the plane}, Adv. Math. \textbf{115} (1995), no.~1, 1--34.
+
+\bibitem{Ma2}
+P.~Mattila, \emph{Geometry of Sets and Measures in Euclidean Spaces}, Cambridge Studies in Advanced Mathematics \textbf{44}, Cambridge University Press, Cambridge, 1995.
+
+\bibitem{MFR}
+A.~Mart\'inez-Finkelshtein and E.~A.~Rakhmanov, \emph{Critical measures, quadratic differentials, and weak limits of zeros of Stieltjes polynomials}, Comm. Math. Phys. \textbf{302} (2011), no.~1, 53--111; arXiv:0902.0193 (numbering as in the arXiv version).
+
+\bibitem{Me}
+M.~S.~Melnikov, \emph{Analytic capacity: discrete approach and curvature of a measure}, Sb. Math. \textbf{186} (1995), no.~6, 827--846.
+
+\bibitem{MPV}
+M.~Melnikov, A.~Poltoratski and A.~Volberg, \emph{Uniqueness theorems for Cauchy integrals}, Publ. Mat. \textbf{52} (2008), no.~2, 289--314; arXiv:0704.0621.
+
+\bibitem{MV}
+M.~S.~Melnikov and J.~Verdera, \emph{A geometric proof of the $L^2$ boundedness of the Cauchy integral on Lipschitz graphs}, Internat. Math. Res. Notices 1995, no.~7, 325--331.
+
+\bibitem{N054}
+Curated by Paata Ivanisvili, \emph{Measures in $\C$ whose principal-value Cauchy transform vanishes a.e.\ on the measure}, problem sheet N054 (with proofs) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+
+\bibitem{NTV1}
+F.~Nazarov, S.~Treil and A.~Volberg, \emph{The $Tb$-theorem on non-homogeneous spaces}, Acta Math. \textbf{190} (2003), no.~2, 151--239.
+
+\bibitem{NTV2}
+F.~Nazarov, S.~Treil and A.~Volberg, \emph{The $Tb$-theorem on non-homogeneous spaces that proves a conjecture of Vitushkin}, CRM preprint no.~519, Barcelona, 2000; arXiv:1401.2479.
+
+\bibitem{NVY}
+F.~Nazarov, A.~Volberg and P.~Yuditskii, \emph{Reflectionless measures with a point mass and singular continuous component}, preprint, arXiv:0711.0948.
+
+\bibitem{PR}
+A.~Poltoratski and C.~Remling, \emph{Reflectionless Herglotz functions and generalized Lyapunov exponents}, preprint, arXiv:0805.4439.
+
+\bibitem{Pr}
+D.~Preiss, \emph{Geometry of measures in $\mathbf R^n$: distribution, rectifiability, and densities}, Ann. of Math. (2) \textbf{125} (1987), no.~3, 537--643.
+
+\bibitem{To1}
+X.~Tolsa, \emph{Principal values for the Cauchy integral and rectifiability}, Proc. Amer. Math. Soc. \textbf{128} (2000), no.~7, 2111--2119.
+
+\bibitem{To2}
+X.~Tolsa, \emph{Growth estimates for Cauchy integrals of measures and rectifiability}, Geom. Funct. Anal. \textbf{17} (2007), no.~2, 605--643.
+
+\bibitem{To3}
+X.~Tolsa, \emph{Analytic capacity, rectifiability, and the Cauchy integral}, Proceedings of the International Congress of Mathematicians (Madrid, 2006), Vol.~II, Eur. Math. Soc., Z\"urich, 2006, 1505--1527.
+
+\bibitem{TV}
+X.~Tolsa and J.~Verdera, \emph{May the Cauchy transform of a non-trivial finite measure vanish on the support of the measure?}, Ann. Acad. Sci. Fenn. Math. \textbf{31} (2006), no.~2, 479--494.
+
+\bibitem{VA}
+W.~Van Assche, \emph{Orthogonal polynomials and approximation theory: some open problems}, list from the open problem session of the International Workshop on Orthogonal Polynomials and Approximation Theory, September 2008; \url{https://wis.kuleuven.be/analyse/members/walter/jatopen-problems.pdf}.
+
+\bibitem{Vaz1}
+A.~V\'azquez Velasco, \emph{A finite-energy reflectionless measure with a nonpolar first-variation defect}, unrefereed research draft (automated assistance disclosed by the author), 17~December 2026, \href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/0c58188e07e5802ad289a5ba1b726f1534937eed/research/major-open-problems-2026-12-16/analysis/critical-reflectionless-nonpolar-defect.md}{commit 0c58188e0} of the public repository \url{https://github.com/aadrianvv/kiwi-math-slopdrop}.
+
+\bibitem{Vaz2}
+A.~V\'azquez Velasco, \emph{A noncritical reflectionless probability whose exact support is one interval}, unrefereed research draft (automated assistance disclosed by the author), 17~December 2026, same repository, \href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/768b6b6e4724903ebbe9e11f91552598cbdaecd7/research/major-open-problems-2026-12-16/analysis/critical-reflectionless-interval-support.md}{commit 768b6b6e4}.
+
+\bibitem{Vo}
+A.~Volberg, \emph{Calder\'on--Zygmund Capacities and Operators on Nonhomogeneous Spaces}, CBMS Regional Conference Series in Mathematics \textbf{100}, Amer. Math. Soc., Providence, RI, 2003.
+
+\bibitem{Wi}
+H.~Widom, \emph{Singular integral equations in $L_p$}, Trans. Amer. Math. Soc. \textbf{97} (1960), no.~1, 131--160.
+
+\end{thebibliography}
+
+\end{document}

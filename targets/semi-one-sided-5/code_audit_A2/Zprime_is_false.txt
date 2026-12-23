@@ -1,0 +1,6 @@
+K = {600}, M = 4, 588 atoms, mass at 1: 1/10; a = 0.35, odd = 0
+   constraint (delta v)^(k) = [+/- 2.71e-810]  cost^2 = [44.7950736524 +/- 4.29e-12]  D(M,1)^2 = 65.0000000000
+   int |v|^2 dmubar = [90.0627960657948 +/- 1.14e-14]  Lambda(M,1)^2 = 81.0000000000  (Z') fails: True  Conjecture X holds here: True
+K = {300}, M = 37/10, 294 atoms, mass at 1: 169/2500; a = 0.199, odd = 0
+   constraint (delta v)^(k) = [+/- 1.40e-855]  cost^2 = [41.2822371934 +/- 2.57e-11]  D(M,1)^2 = [55.7600000000 +/- 3e-15]
+   int |v|^2 dmubar = [71.2352631369733 +/- 1.46e-15]  Lambda(M,1)^2 = [70.5600000000 +/- 3e-14]  (Z') fails: True  Conjecture X holds here: True

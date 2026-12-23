@@ -1,0 +1,73 @@
+--- a/main.tex
++++ b/main.tex
+@@ -119,7 +119,7 @@
+ Then $\cD(K)\le\frac n{1-c}\log\frac{C_2}{C_1}$.
+ \end{corollary}
+ 
+-For $C_1=C_2$ the corollary says that the solutions of \eqref{P5} and of \eqref{P8} with $d_{BM}(K,B)\le1+\delta$ are ellipsoids. This is the theorem of Alfonseca, Nazarov, Ryabogin and Yaskin \cite{ANRY21}. A small Santal\'o deficit means that $K$ is close to an ellipsoid, see \cite{Bor10} for a quantitative statement.
++For $C_1=C_2$ the corollary says that the solutions of \eqref{P5} and of \eqref{P8} with $d_{BM}(K,B)\le1+\delta$ are ellipsoids. This is the theorem of Alfonseca, Nazarov, Ryabogin and Yaskin \cite{ANRY21}. A small Santal\'o deficit means that $K$ is close to an ellipsoid, see \cite{Bor10} for a quantitative statement. For Problem~8 there is a shorter proof, which gives a stability estimate for the gradient of $\log\rho_K$ in isotropic position; see Section~\ref{ss:critlocal}.
+ 
+ \begin{corollary}\label{cor:iter}
+ Let $n\ge3$.
+@@ -138,7 +138,7 @@
+ 
+ \emph{The volume product.} For a solution $K$ of \eqref{P8} the inequality $|IK|\,|(IK)^\circ|\le|K|\,|K^\circ|$, with equality only for ellipsoids, is known in substance: $K$ is a dilate of the curvature image of $(IK)^\circ$, and the volume product does not decrease under the curvature image operator, by inequalities of Lutwak \cite{Lut86}; see Ivaki \cite[Section~1]{Iva20} and \cite[Section~6]{Iv2}. The second-order expansion of both sides of \eqref{eq:S} at the ball was computed in \cite[Proposition~D]{Iv1}; as is explained there, it does not imply \eqref{eq:S} for any neighbourhood of the ball. Fish, Nazarov, Ryabogin and Zvavitch \cite{FNRZ11} proved that the bodies $I^mK$ converge to the ball in the Banach--Mazur distance if $K$ is a star body close to the ball. The linearization of $I$ at the ball, the bound $\frac3{n+1}$ for the harmonics of degree $k\ge4$, and the idea to remove the harmonics of degree $2$ by a linear map are in \cite[Section~2]{FNRZ11}. In the unrefereed preprint \cite{Spe26} the rate $\frac3{n+1}+o(1)$ per step is obtained for the distance to the ellipsoids in Sobolev neighbourhoods of the ball. A stability estimate for \eqref{P5} in $L^2(\sph)$ near the ball is implicit in \cite[Lemma~3 and Section~9]{ANRY21}; one for bodies near the ball in $C^2$ is in the unrefereed preprint \cite{Mel26}.
+ 
+-As far as we know, the following is new: Theorems~\ref{thm:p8}, \ref{thm:ineq} and~\ref{thm:local}, Corollary~\ref{cor:both} for $C_1<C_2$ in this form, the rate in Corollary~\ref{cor:iter}(a) for bodies that are not smooth, Corollary~\ref{cor:iter}(b), and Proposition~\ref{prop:border}.
++As far as we know, the following is new: Theorems~\ref{thm:p8}, \ref{thm:ineq} and~\ref{thm:local}, Corollary~\ref{cor:both} for $C_1<C_2$ in this form, the rate in Corollary~\ref{cor:iter}(a) for bodies that are not smooth, Corollary~\ref{cor:iter}(b), and Propositions~\ref{prop:border} and~\ref{prop:critlocal}.
+ 
+ \subsection{The idea of the proofs}\label{ss:idea}
+ \emph{Dimension three.} If $K\subset\R^3$ satisfies \eqref{P8}, then $\int h_L\,dS_K=C_0\int h_LA_K^4\,du$ for every convex body $L$. For $L=(IK)^\circ$ one obtains the inequality for the volume product mentioned above. We use the ball $L=B$ instead. This gives $S(K)=C_0\int A_K^4\,du$, and together with H\"older's inequality and the Blaschke--Santal\'o inequality we get the inequality opposite to \eqref{eq:ineq3}. In essence, it bounds the isoperimetric deficit of $K$ by a multiple of the variance of $A_K$. Now $A_K$ is, up to a factor, the average of $\rho_K^2$ over great circles, where $\rho_K$ is the radial function. This averaging multiplies the spherical harmonics of degree $k=4,6,\dots$ by at most $\frac38$ in absolute value. The isoperimetric deficit, on the other hand, controls the energy of $\rho_K$, in which the same harmonics have the weight $k(k+1)\ge20$. So for functions without harmonics of degree $2$ the deficit is much larger than the variance. The harmonics of degree $2$ have to be treated differently, because they are the tangent directions of the family of the ellipsoids, for which there is equality. In isotropic position the function $\rho_K^5$ has no harmonic part of degree $2$; this was used in \cite{ANRY21} for bodies near the ball. In our case $\rho_K$ is not close to a constant. But isotropy also gives $\max\rho_K\le(\frac{10}3)^{1/2}\min\rho_K$ and two-sided bounds for $A_K$, by comparison of the parallel sections of $K$ with those of a cylinder and of a double cone. With these bounds all terms can be compared pointwise, and it remains to check that one polynomial in one variable is positive on an interval. We do this by a table with five rows.
+@@ -146,7 +146,7 @@
+ \emph{The local theorem.} Let $\ph=\log\rho_K$ and $\psi=\log h_K$, and let $e(K)$ be the mean of $\psi-\ph\ge0$ over the sphere. For bodies close to the ball $\cD(K)$ is close to $n\,e(K)-n^2\Var\ph$. If $K$ were close to the ball in $C^2$, then $e(K)$ would be close to $\frac12\int|\nabla\ph|^2$, and the theorem would follow from the eigenvalues of the spherical Radon transform. For bodies that are not smooth this is not true: $e(K)$ is only comparable to $\int|\nabla\ph|^2$. We use two one-sided estimates that hold for all convex bodies near the ball. The first one, $e(K)\ge c_0\int|\nabla\ph|^2$ with some $c_0>0$, excludes that $\cD(K)$ is too small if most of the energy of $\ph$ is in high frequencies. The second one is a pointwise estimate from above: for every $\eta>0$, $\psi-\ph$ at a point $u$ is at most $\frac12+\eta$ times the mean of $|\nabla\ph|^2$ over almost the whole arc from $u$ to the direction of the boundary point with the normal $u$, if the body is close to the ball. It gives $e(K)\le(\frac12+o(1))\int|\nabla\ph|^2$ for sequences for which $\ph$, divided by its norm, converges strongly in the Sobolev space $H^1(\sph)$. We apply it to $IK$. Since $n\ge3$, the Radon transform is compact on $H^1(\sph)$, so the functions $\log\rho_{IK}$ have this property. Both estimates follow from the monotonicity of the normal map and a change of variables on the sphere.
+ 
+ \subsection{What remains open}\label{ss:open}
+-Problem~8 is open for $n\ge4$, except for bodies near the ellipsoids and for bodies with symmetries. The reduction to an inequality for isotropic bodies works in every dimension (Proposition~\ref{prop:crit}). In numerical experiments for $n=4,5,6$ with cubes, cross-polytopes and random polytopes we found no violation of this inequality, and near the ball one expects that it holds (Remark~\ref{rem:second}). We did not succeed in proving it for $n\ge4$ with the bounds that are used in Section~\ref{s:three}. Problem~5 is open for all $n\ge3$, with the same exceptions. Our method for Problem~8 does not apply to it, because \eqref{P5} does not determine the surface area measure of $K$. The inequality \eqref{eq:S} is open for bodies that are not close to an ellipsoid.
++Problem~8 is open for $n\ge4$, except for bodies near the ellipsoids and for bodies with symmetries. The reduction to an inequality for isotropic bodies works in every dimension (Proposition~\ref{prop:crit}). In numerical experiments for $n=4,5,6$ with cubes, cross-polytopes and random polytopes we found no violation of this inequality, and near the ball it is true (Proposition~\ref{prop:critlocal}). We did not succeed in proving it for $n\ge4$ with the bounds that are used in Section~\ref{s:three}. Problem~5 is open for all $n\ge3$, with the same exceptions. Our method for Problem~8 does not apply to it, because \eqref{P5} does not determine the surface area measure of $K$. The inequality \eqref{eq:S} is open for bodies that are not close to an ellipsoid.
+ 
+ \section{A criterion for Problem 8 in every dimension}\label{s:crit}
+ 
+@@ -241,7 +241,7 @@
+ \[
+ \log\Phi(K_t)=\frac n2\,t^2\sum_{k\ge2}\Bigl(\nu_k-(n-1)-(n+1)(n-1)^2\lambda_k^2\Bigr)\|\ph_k\|^2+O(t^3) .
+ \]
+-The coefficient of $\|\ph_2\|^2$ is $0$, because $\nu_2=2n$ and $(n-1)^2\lambda_2^2=1$; it has to be $0$, because $\Phi(\mathcal E)=1$ for every centred ellipsoid $\mathcal E$: it satisfies \eqref{P8}, and all steps in the proof of Proposition~\ref{prop:sol} are equalities. For even $k\ge4$ the coefficient is at least $3n+9-\frac9{n+1}>0$. If $K$ is isotropic and close to the ball, then the harmonic part of degree $2$ of $\rho_K-1$ is of second order, by Lemma~\ref{lem:iso}(c) below. So one can expect that the hypothesis of Proposition~\ref{prop:crit} holds near the ball.
++The coefficient of $\|\ph_2\|^2$ is $0$, because $\nu_2=2n$ and $(n-1)^2\lambda_2^2=1$; it has to be $0$, because $\Phi(\mathcal E)=1$ for every centred ellipsoid $\mathcal E$: it satisfies \eqref{P8}, and all steps in the proof of Proposition~\ref{prop:sol} are equalities. For even $k\ge4$ the coefficient is at least $3n+9-\frac9{n+1}>0$. If $K$ is isotropic and close to the ball, then the harmonic part of degree $2$ of $\rho_K-1$ is of second order, by Lemma~\ref{lem:iso}(c) below. So one can expect that the hypothesis of Proposition~\ref{prop:crit} holds near the ball. This is proved, for bodies without any smoothness, in Proposition~\ref{prop:critlocal}.
+ \end{remark}
+ 
+ \subsection{What isotropy gives}\label{ss:iso}
+@@ -700,6 +700,34 @@
+ We did this computation with the program \texttt{code/borderline.py}, which accompanies this paper. It uses exact arithmetic in the field of the rational functions of $n$. The coefficient of $t^2$ can be checked by hand: by Lemmas~\ref{lem:deficit} and~\ref{lem:gap}(b) it is $n(n+4)\|(x^4)_4\|^2$. For $n\ge3$ we have $p(n)>10201144\,n^3-4087680\,n-2150400>0$. So $\gamma_n>0$, and $K=K_t$ has the required properties if $t>0$ is small.
+ \end{proof}
+ 
++\subsection{The criterion for Problem 8 near the ball}\label{ss:critlocal}
++The hypothesis of Proposition~\ref{prop:crit} is satisfied near the ball. The proof is short, and together with Propositions~\ref{prop:sol} and~\ref{prop:crit} it gives a second proof of the local theorem for \eqref{P8}, which does not use Section~\ref{ss:two}.
++
++\begin{proposition}\label{prop:critlocal}
++Let $n\ge3$. There is $\delta>0$, depending only on $n$, such that $\log\Phi(K)\ge\frac n8\|\nabla\ph_K\|^2$ for every isotropic body $K\subset\R^n$ with $d_{BM}(K,B)\le1+\delta$. In particular $\Phi(K)\ge1$ for these bodies, with equality only for balls. If, in addition, $S_K$ has a density $f_K$ with $C_1A_K^{n+1}\le f_K\le C_2A_K^{n+1}$ almost everywhere, where $0<C_1\le C_2$, then $\|\nabla\ph_K\|^2\le8\log\frac{C_2}{C_1}$.
++\end{proposition}
++
++\begin{proof}
++The last statement follows from the first one and Proposition~\ref{prop:sol}.
++
++\emph{The position.} Let $K$ be isotropic and $B\subset TK\subset tB$ with $T\in\GL(n)$ and $t$ close to $1$. As in the proof of Lemma~\ref{lem:position} there is $T'\in\GL(n)$ such that $T'TK$ is isotropic and $t^{-(n+2)/2}B\subset T'TK\subset tB$. Let $N=T'T$. The matrices $M_K=\int_Kx\otimes x\,dx$ and $M_{NK}=|\det N|\,NM_KN^*$ are multiples of the identity matrix, so $N$ is a multiple of an orthogonal matrix. Hence the inclusions hold for a dilate of $K$ in place of $T'TK$. Dilations do not change $\Phi(K)$, $\nabla\ph_K$ and the isotropy. So we may assume that the function $\ph=\ph_K$ satisfies $\E\ph=0$, and then $|\ph|\le\eps$ with $\eps=\frac{n+4}2\log t$. In the following $\eps$ is small, $\Delta=\|\nabla\ph\|^2$, and $O(\eps\Delta)$ denotes numbers whose absolute value is at most $C\eps\Delta$. By Lemma~\ref{lem:round}(a), $|\nabla\ph|^2\le5\eps$ almost everywhere, and by \eqref{eq:energy}, $\|\ph\|^2\le\Delta$.
++
++\emph{The expansion.} We use $s$, $v$ and $a$ as in \eqref{eq:Phinorm}. As in the proof of Lemma~\ref{lem:area}, $s=\E\bigl[e^{(n-1)\ph}(1+|\nabla\ph|^2)^{1/2}\bigr]$. Since $(1+y)^{1/2}\ge1+\frac12y-\frac18y^2$ for $y\ge0$,
++\[
++\log s\ge\tfrac{(n-1)^2}2\|\ph\|^2+\tfrac12\Delta+O(\eps\Delta),\qquad\log v=\log\E e^{n\ph}=\tfrac{n^2}2\|\ph\|^2+O(\eps\Delta).
++\]
++We have $a=\cR(e^{(n-1)\ph})=1+\cM\ph+b$ with $|b|\le C\eps^2$ and $\|b\|\le C\eps\|\ph\|$. So $a=(1+\eta)\,\E a$ with $\E\eta=0$, $|\eta|\le C\eps$ and $\|\eta\|^2=\|\cM\ph\|^2+O(\eps\Delta)$, and
++\[
++\log\E a^p=p\log\E a+\tfrac{p(p-1)}2\|\cM\ph\|^2+O(\eps\Delta)\qquad\text{for }p\in\{n,n+1\}.
++\]
++In $\log\Phi(K)=n\log s+(n+1)\log\E a^n-(n-1)\log v-n\log\E a^{n+1}$ the terms with $\log\E a$ cancel, and we get
++\begin{align*}
++\log\Phi(K)&\ge\tfrac n2\bigl(\Delta-(n-1)\|\ph\|^2-(n+1)\|\cM\ph\|^2\bigr)+O(\eps\Delta)\\
++&=\tfrac n2\sum_{k\ge2}\bigl(\nu_k-(n-1)-(n+1)\mu_k^2\bigr)\|\ph_k\|^2+O(\eps\Delta).
++\end{align*}
++For $k=2$ the coefficient is $2n-(n-1)-(n+1)=0$. For even $k\ge4$ we have $\nu_k\ge4(n+2)$ and $\mu_k^2\le\frac9{(n+1)^2}$ by \eqref{eq:mu}, so the coefficient is at least $\nu_k-(n-1)-\frac9{n+1}\ge\frac12\nu_k$. Hence $\log\Phi(K)\ge\frac n4\bigl(\Delta-2n\|\ph_2\|^2\bigr)+O(\eps\Delta)$. As in the proof of Lemma~\ref{lem:position}, $\|\ph_2\|\le C\eps\|\ph\|$. So $\log\Phi(K)\ge(\frac n4-C\eps)\Delta\ge\frac n8\Delta$ if $\delta$ is small.
++\end{proof}
++
+ \section{Proofs of the corollaries}\label{s:cor}
+ 
+ \begin{proof}[Proof of Corollary~\textup{\ref{cor:both}}]

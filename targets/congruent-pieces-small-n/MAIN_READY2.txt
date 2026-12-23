@@ -1,0 +1,14 @@
+Curated by Paata Ivanisvili
+
+N230, congruent convex pieces, second part. Report complete and frozen: constructor_A2.md (it uses constructor_A.md, which is unchanged).
+
+Claim 4. For no n can an equilateral triangle be divided into n congruent convex pentagons (reflections allowed, not edge to edge); so congruent convex pieces have at most 4 sides.
+Claim 5. For every prime p >= 5 an equilateral triangle cannot be divided into 2p congruent convex pieces. In particular 10 and 14 are impossible.
+Claim 6. By-products: some quadrilaterals never occur; for n = 2 mod 4 there are no generic quadrilaterals 60, t, 120, 180-t and no triangles 60, b, 120-b or 120, a, 60-a with irrational angles.
+Corollary. The six values n <= 20 undecided on the sheet, 7, 11, 13, 14, 17, 19, are all impossible with convex pieces.
+
+Not claimed: non-convex or disconnected pieces; other composite n (15 and 20 are the first open ones for convex pieces).
+
+Time: 09:15 PT, 22 December 2026
+md5 of constructor_A2.md: 41e6600818e8206ccfb0e282da92a7ce
+md5 of constructor_A.md: c4c5ce80d097a78f03227f585fcfa7e2

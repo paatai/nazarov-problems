@@ -1,0 +1,6 @@
+n=4: expansion of the densities to order X, largest deviation 3.0e-07
+n=3, rho=1, X=0, without g_b  largest admissible range of A_theta: 1.534 {'mu': np.float64(-1.0), 'h': np.float64(-1.216), 'ga': np.float64(-0.369), 'gb': np.float64(0.0), 'F': np.float64(-0.125), 'e': np.float64(-0.183)}
+n=3, rho=1, X=0, with g_b     largest admissible range of A_theta: 1.534 {'mu': np.float64(-1.0), 'h': np.float64(-30.0), 'ga': np.float64(-0.369), 'gb': np.float64(14.392), 'F': np.float64(-0.125), 'e': np.float64(-0.183)}
+n=4, rho=1, X=0, grid (10, 12, 8)   largest admissible range of B/(2 pi): 0.606 {'mu': np.float64(3.912), 'ga': np.float64(-0.177), 'gb': np.float64(-0.376), 'F': np.float64(-0.2), 'e': np.float64(0.086), 'e2': np.float64(0.0)}
+n=4, rho=1, X=0, grid (14, 16, 10)   largest admissible range of B/(2 pi): 0.608 {'mu': np.float64(3.236), 'ga': np.float64(-0.158), 'gb': np.float64(-0.507), 'F': np.float64(-0.2), 'e': np.float64(0.086), 'e2': np.float64(0.0)}
+n=3: rhombus a = -1.0028 ;  n=4: double cone with apex at distance 1 and surface area 4 pi: radius 1.2496, b/(2 pi) = -0.9406

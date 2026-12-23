@@ -1,0 +1,8 @@
+Lemma 4.2: max |x-y|/|x| for |x|<=|y|<=e^eta|x| (claim <= 0.217), max |x-y|/max(|x|,|y|)-1 (claim <= 0): (np.float64(0.17533753787000025), np.float64(-1.7117196549065739e-10))
+constants: (e^{2eta}-1)/sqrt2 = 0.21610, 0.217 e^{e^eta} = 0.68030, 1/e = 0.367879, 2.76 eta = 0.368000
+Lemma 4.3: max of log(lhs/rhs) (claim <= 0): random 8.881784197001252e-16  extremal family 1.7763568394002505e-15
+Theorem 2(i), log(1/tau)=0.0: largest (log I - log(4/tau^2))/log(D/Delta) = -0.033 (allowed 8.0); max of log(I/bound) = -0.739
+Theorem 2(i), log(1/tau)=0.1: largest (log I - log(4/tau^2))/log(D/Delta) = 0.162 (allowed 9.5); max of log(I/bound) = -0.831
+Theorem 2(i), log(1/tau)=1.0: largest (log I - log(4/tau^2))/log(D/Delta) = 0.536 (allowed 23.0); max of log(I/bound) = -1.701
+Theorem 2(i), log(1/tau)=3.0: largest (log I - log(4/tau^2))/log(D/Delta) = 0.681 (allowed 53.0); max of log(I/bound) = -3.709
+Rule of the proof: max of E log Pi - log 4 - 3.76 log T, S-1-15 log(D/Delta), log T - 2 log(D/Delta) (claims <= 0): [np.float64(-3.3598042943339124e-06), np.float64(0.0), np.float64(2.2204460492503128e-16)]

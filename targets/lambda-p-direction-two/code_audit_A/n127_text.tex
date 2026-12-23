@@ -1,0 +1,155 @@
+% Curated by Paata Ivanisvili
+% N127: text for problems/N127-*/problem.tex, written against the sheet with md5 c71865213419cc2bee88555665edc991.
+% Main addition: item (6) of the section "Our progress". It uses only macros that the sheet defines (\Z, \P) and standard packages.
+% The same changes as a patch: n127_sheet.diff (apply with patch -p1 from the repository root).
+% The words "verified (passed hostile audit and blind reconstruction)" presuppose that the blind reconstruction of this target also ends
+% with VALID. The disclosure sentence of the section stays as it is.
+%
+% ===================================================================================================================
+% PART 1. NEW TEXT
+% ===================================================================================================================
+
+% --- 1.1  Heading paragraph (replaces the line "Our progress" at the top of the sheet) ---
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- direction (ii) is false for every $p>4$: for each $q>4$
+there is a set that satisfies (c)$_p$ for every $p>2$ and is not a $\Lambda(q)$-set. Direction (i) remains open, and so does (c)$_p\Rightarrow{}$(b)$_q$ for
+$2<q\le4$, $q<p$ (see the section \emph{Our progress} below).
+
+% --- 1.2  First paragraph of the section "Our progress" (replaces the present one) ---
+verified (passed hostile audit and blind reconstruction); partial result --- finite form, link with the $\Lambda(2)$-set problem, necessary conditions, and a
+counterexample to direction (ii) for every $p>4$, see (6). Direction (i) remains open, and so does (c)$_p\Rightarrow{}$(b)$_q$ for $2<q\le4$, $q<p$.
+
+% --- 1.3  New item, after item (5) ---
+\item[(6)] \emph{Direction (ii) is false for every $p>4$.}
+
+(a) For every $q>4$ there is a set $\Lambda$ of positive integers that satisfies (c)$_p$ for every $p>2$ but is not a $\Lambda(q)$-set. More
+precisely, there are $C,c>0$ such that $\mu\{|f|\le e^{-u}\}\le Ce^{-c\sqrt u}$ for all $u\ge0$ and all $f$ with $\mathrm{spec}\,f\subset\Lambda$ and
+$\|f\|_2=1$. Moreover, every integer has at most one representation $\lambda+\lambda'$ with $\lambda\le\lambda'$ in $\Lambda$; so $R(\Lambda)=1$, and
+$\Lambda$ is a $\Lambda(4)$-set. Hence (c)$_p\Rightarrow{}$(b)$_q$ fails for all $p>2$ and $q>4$, and part (ii) of the conjecture fails for every $p>4$
+(take $4<q<p$ and $\varepsilon=p-q$).
+
+(b) The main tool is a small-ball estimate that does not depend on the dimension. Let $n\ge2$, $0<\kappa\le1$, $r\ge1$, and let
+$F\subset\{0,\dots,n-1\}^r$ be a set in which any two distinct points differ in at least $\kappa r$ coordinates. Define $\lambda_p(F)$ and $K_p(F)$ by the
+functions $f(z)=\sum_{m\in F}c_mz^m$ on $\mathbb T^r$, with the Haar probability measure $\P$. If $\|f\|_2=1$ and $0<\varepsilon\le1$, then
+\[
+\P(|f|\le\varepsilon)\le8\,\lambda_4(F)^4\,\varepsilon^{\gamma},\qquad\gamma=\frac{\kappa}{4(n-1)\log3}.
+\]
+Consequently $K_p(F)\le C(p,n,\kappa)(1+\log\lambda_4(F))^{(p-2)/2}$ for every $p>2$.
+
+(c) For all $p,q>2$ there is $c>0$ such that $\sup\{\lambda_q(F):F\subset\Z\text{ finite},\ K_p(F)\le C\}\ge\exp(cC^{2/(p-2)})$ for all large $C$. So if
+(c)$_p\Rightarrow{}$(b)$_q$ holds for some $q\le4$, then $\lambda_q$ can be exponentially large in a power of $K_p$.
+
+% --- 1.4  Outline of the proof (append to "Proof in brief", after the outline of (5)) ---
+(6b) Let $V_J$ be the mean of $|f|^2$ over the variables $z_j$, $j\in J$. Every polynomial $P\ne0$ of degree less than $n$ in one variable satisfies
+$\int_{\mathbb T}|P|^{-\beta}d\mu\le3\|P\|_2^{-\beta}$ with $\beta=\frac1{2(n-1)}$. We iterate this over the variables in $J$. For fixed values of the other
+variables with $V_J>\frac14$, the conditional probability of $|f|\le\varepsilon$ is therefore at most $2\cdot3^{|J|}\varepsilon^\beta$. A nonzero frequency of
+$|f|^2$ is a difference of two points of $F$, so it has at least $\kappa r$ nonzero coordinates, and it contributes to $V_J$ only if it vanishes on $J$. For
+a random set $J$ of size $k$ the variance of $V_J$ is thus on average at most $e^{-\kappa k}\|f\|_4^4$, and some $J$ satisfies
+$\P(V_J\le\frac14)\le2e^{-\kappa k}\lambda_4(F)^4$. We choose $k$ with $3^k\approx\varepsilon^{-\beta/2}$; if this $k$ exceeds $r$, we take all variables for
+$J$, and then $V_J=1$.
+
+(6a) Let $\kappa=\frac14-\frac1q$ and let $n$ be a prime that is large in terms of $q$. The graph $\{(x,x^2):x\in\mathbb F_{n^l}\}$, written in coordinates
+over $\mathbb F_n$, has $n^l$ points in $\{0,\dots,n-1\}^{2l}$, and the sum of two points determines the two points; so $\lambda_4\le2^{1/4}$ for all its
+subsets. Let $F_r$, $r=2l$, be a maximal subset whose points differ pairwise in at least $\kappa r$ coordinates. It has at least $n^{r/2}(2n^\kappa)^{-r}$
+elements. We test $\sum_{m\in F_r}z^m$ against a product of de la Vall\'ee-Poussin kernels and obtain
+$\lambda_q(F_r)\ge|F_r|^{1/2}(2n^{1/q})^{-r}\ge2^r$. By (6b), $\sup_rK_p(F_r)<\infty$ for every $p>2$; with the map of (5) and with (1) this already
+refutes (c)$_p\Rightarrow{}$(b)$_q$. To get one set $\Lambda$ with the stated properties we choose integers $Q_1\mid Q_2\mid\cdots$ that grow very fast and put
+$F_2,F_4,\dots$ into consecutive blocks of digits of the numbers $\sum_ld_lQ_l$, with an extra digit $1$ in front of each block. Up to an error
+$2\pi Q_l/Q_{l+1}$, the point $e^{iQ_lx}$ is a function of the $l$th digit of $x/2\pi$ in the number system with the bases $Q_{l+1}/Q_l$, and these digits
+are independent. So $f$ is close to a sum $\sum_jw_jf_j$ with independent uniform phases $w_j$ and independent $f_j$, $\mathrm{spec}\,f_j\subset F_{2j}$.
+Such a sum satisfies a power small-ball estimate, also after a shift, by (6b) and Rogozin's inequality for concentration functions \cite{Rog}. For a given
+$u$ it suffices to treat in this way the blocks from some index $j$ on: the error is then less than $e^{-u}$, and the blocks before $j$ contain fewer than
+$\sqrt u$ frequencies. If the blocks from $j$ on carry less than $e^{-u/2}$ of the norm, we apply \cite[Theorem~1.4]{N93} to the blocks before $j$.
+
+(6c) For $\{0,1\}^d\subset\Z^d$ the constant $\lambda_q$ grows exponentially in $d$, and $K_p\le C_pd^{(p-2)/2}$ by the negative-moment bound with $n=2$; the map of
+(5) turns $\{0,1\}^d$ into a set of integers.
+
+% --- 1.5  Credits (insert in "Credit" before "Gluing is a standard device for $\Lambda(p)$-sets.") ---
+For (6): the graph of $x^2$ over a prime field is the construction of Erd\H{o}s and Tur\'an that Rudin used for his $\Lambda(4)$-sets that are not
+$\Lambda(q)$-sets for any $q>4$ \cite[Theorem~4.8]{Rud}. The graph over $\mathbb F_{n^l}$ in coordinates over $\mathbb F_n$ was used by Hajela
+\cite[Remark~2.1.3, Section~5]{Haj} for the same purpose in the group $\Z/n\Z\oplus\Z/n\Z\oplus\cdots$. The lower bound for $\lambda_q$ is Rudin's argument for
+progressions \cite[Theorem~3.5]{Rud}, applied to boxes. Rudin's sets do not refute direction (ii): by (3) they violate (c)$_p$ for every $p>4$.
+
+% --- 1.6  What remains open (replaces the paragraph "Still open") ---
+\emph{Still open:} (b)$_p\Rightarrow{}$(c)$_q$ for every pair $2<q<p$; (c)$_p\Rightarrow{}$(b)$_q$ for every pair $2<q<p$ with $q\le4$; whether (c)$_p$ for
+some $p>2$ implies the $\Lambda(q)$ property for some $q>2$. The method of (6) would give, for a given $q\in(2,4]$, a set that satisfies (c)$_p$ for every $p>2$
+and is not a $\Lambda(q)$-set, if for some $q_0\in(2,q)$ the estimate in (6b) held in the form $\P(|f|\le\varepsilon)\le A\varepsilon^{\gamma}$ with
+$A,\gamma>0$ that depend only on $n$, $\kappa$ and $\lambda_{q_0}(F)$; the finite sets would then come from Bourgain's theorem \cite{Bou}. We do not know whether such an
+estimate holds.
+
+% --- 1.7  Audit records (replaces the line "Audit record") ---
+Audit records: \texttt{targets/lambda-p-log-integrability/AUDIT.md} for (1)--(5),\\
+\texttt{targets/lambda-p-direction-two/AUDIT.md} for (6)
+
+% --- 1.8  New references ---
+\bibitem{Haj} D.~J.~Hajela, \emph{Construction techniques for some thin sets in duals of compact abelian groups}, Ann.\ Inst.\ Fourier (Grenoble) \textbf{36} (1986), no.~3, 137--166.
+\bibitem{Rog} B.~A.~Rogozin, \emph{On the increase of dispersion of sums of independent random variables}, Theory Probab.\ Appl.\ \textbf{6} (1961), no.~1, 97--99.
+\bibitem{Bou} J.~Bourgain, \emph{Bounded orthogonal systems and the $\Lambda(p)$-set problem}, Acta Math.\ \textbf{162} (1989), 227--245.
+
+% ===================================================================================================================
+% PART 2. SENTENCES ON THE SHEET THAT MUST CHANGE (old text -> new text)
+% ===================================================================================================================
+%
+% (1) header, line "Literature status".  Reason: the unqualified "STILL OPEN" now contradicts the sheet itself.
+%  OLD:
+%    \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+%  NEW:
+%    \textbf{Literature status:} STILL OPEN in the literature (see Section~\ref{sec:prev}); part (ii) is refuted for $p>4$ in \emph{Our progress} below.\\
+%
+% (2) header, line "Our progress".  Reason: "the conjecture remains open" is false as a statement about both directions; replaced by 1.1.
+%  OLD:
+%    \textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- both directions are equivalent to uniform statements for
+%    finite sets, direction (ii) is linked with the open $\Lambda(2)$-set problem, and (c)$_p$ has arithmetic consequences; the conjecture remains open (see the
+%    section \emph{Our progress} below).
+%  NEW: see 1.1 above.
+%
+% (3) Section 1, paragraph after the conjecture, first sentence.  Reason: the implication "K_p < infinity => Lambda(q)" is no longer open for q > 4.
+%  OLD:
+%    any implication ``$\Lambda(p)$ $\Rightarrow$ $K_q<\infty$'' or ``$K_p<\infty$ $\Rightarrow$ $\Lambda(q)$'' for some $p,q>2$. A uniform bound
+%  NEW:
+%    any implication ``$\Lambda(p)$ $\Rightarrow$ $K_q<\infty$'' or ``$K_p<\infty$ $\Rightarrow$ $\Lambda(q)$'' for some $p,q>2$. (For $q>4$ the second implication is false for every $p$; see \emph{Our progress}.) A uniform bound
+%
+% (4) Section 2, item "Best known results now", last sentence.  Reason: (6a) refutes direction (ii) for p > 4; and one case outside the range q < p was already a consequence of known theorems.
+%  OLD:
+%    For direction (ii) we found no earlier result; for consequences of (c)$_p$ see \emph{Our progress} below.
+%  NEW:
+%    For direction (ii), that is, for pairs $q<p$, we found no earlier result. Outside this range one case follows from known theorems: for $p<3$ and $q>4$, (c)$_p$ does not imply (b)$_q$. Indeed, the set $E$ of \cite[Theorem~4.8]{Rud} with $s=2$ has $R(E)=1$ and is not a $\Lambda(q)$-set for any $q>4$, but $K_p(E)<\infty$ for $p<3$ by the bound of \cite{N93} for Zygmund spectra. A counterexample to direction (ii) for $p>4$ and consequences of (c)$_p$ are given in \emph{Our progress} below.
+%
+% (5) Section 3 "Our progress", first paragraph.  Reason: "the conjecture remains open"; replaced by 1.2.
+%  OLD:
+%    verified (passed hostile audit and blind reconstruction); partial result --- finite form, link with the $\Lambda(2)$-set problem, necessary conditions; the
+%    conjecture remains open.
+%  NEW: see 1.2 above.
+%
+% (6) Section 3, item (4), last sentence.  Reason: direction (ii) is false for p > 4, so it has no proof; the remark keeps its meaning for q <= 4.
+%  OLD:
+%    So a proof of direction (ii) must use properties of the characters.
+%  NEW:
+%    So a proof of (c)$_p\Rightarrow{}$(b)$_q$ for some $q\le4$ must use properties of the characters.
+%
+% (7) Section 3, item (5), heading.  Reason: the family no longer tests direction (ii) as a whole, but the open pair (p,4).
+%  OLD:
+%    \item[(5)] \emph{A test family for direction (ii).}
+%  NEW:
+%    \item[(5)] \emph{A test family for \textup{(c)}$_p\Rightarrow{}$\textup{(b)}$_4$, $p>4$.}
+%
+% (8) Section 3, item (5), the last three sentences.  Reason: "then direction (ii) is false", "If direction (ii) is true", "We do not know which case holds": direction (ii) is false for p > 4 in any case; the family decides (c)_p => (b)_4.
+%  OLD:
+%    If $\P(K_p(F_r)\le C)$ does not tend to $0$ for some $p>4$ and some $C$, then direction (ii) is false, by (1).
+%    If direction (ii) is true, then $K_p(F_r)\to\infty$ in probability for every $p>4$. We do not know which case holds.
+%  NEW:
+%    If, for some $p>4$, $\P(K_p(F_r)\le C)$ does not tend to $0$ for some $C$, then (c)$_p\Rightarrow{}$(b)$_4$ is
+%    false for this $p$, by (1). Otherwise $K_p(F_r)\to\infty$ in probability. We do not know which case holds.
+%
+% (9) Section 3, "Still open".  Reason: (c)_p => (b)_q is no longer open for q > 4; replaced by 1.6.
+%  OLD:
+%    \emph{Still open:} (b)$_p\Rightarrow{}$(c)$_q$ and (c)$_p\Rightarrow{}$(b)$_q$ for every pair $2<q<p$; whether (c)$_p$ for some $p>2$ implies the $\Lambda(q)$
+%    property for some $q>2$.
+%  NEW: see 1.6 above.
+%
+% (10) Section 3, audit record.  Reason: second audit record; replaced by 1.7.
+%  OLD:
+%    Audit record: \texttt{targets/lambda-p-log-integrability/AUDIT.md}
+%  NEW: see 1.7 above.
+%
+% Unchanged and still correct: items (1)-(3), the rest of (4) and (5), and in (2) the sentence "If a set with (c)_p is not a Lambda(q)-set for any
+% q > 2, then the answer is no": the set of (6a) is a Lambda(4)-set, so it says nothing about the Lambda(2)-set problem.

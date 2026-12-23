@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+Target operator-carleson-embedding-2, problem N010 (operator measures mu that embed H^2(H)). Status of the problem: PARTIAL (no condition on mu itself is found; three natural classes of conditions are excluded, with sharp losses). Main proofs complete, re-read as a hostile referee. 05:34 PT, 22 December 2026
+Notation: C(mu) = best constant of the embedding, d = dim H; "loss L" = the test bounds C(mu) only up to a factor L.
+Claims (constructor_A.md, all [proved]):
+1. Theorem 1 (elementary). Testing on inner columns times kernels suffices in every dimension, with absolute constants.
+2. Theorem 2. Every family of at most exp(exp(d^(1-eps))) test functions (up to small errors) loses at least c_eps log^2 d, as much as the reproducing kernels; the whole unit ball has exp(exp(Cd)) elements in this sense. Examples: inner functions of degree <= exp(d^(1-eps)); N-dimensional ranges lose (log d/log(N+1))^2.
+3. Theorem 3. Conditions that do not distinguish mu from its transpose, or from its mirror image, lose at least c log^2 d; Carleson's box condition is optimal among them. Explicit measure. (Qualitative form for dim H = infinity: Rydhe 2017.)
+4. Theorem 4. The adjoint (T(1)-type) test on boxes loses exactly log d; no small family of direct and adjoint tests loses less than c_eps log d.
+5. Theorem 5 (bidisc, Carleson measures of H^2(D^2)). Fewer than exp(exp(D^(1-eps))) test functions or open sets at resolution e^(-D) lose at least c_eps log D; the adjoint test on rectangles loses at least c (log D)^(1/2).
+Conditional remark only: no condition invariant under (z,w) -> (z, conj w) works in the bidisc (uses arXiv:2612.24626, unrefereed).
+md5 of constructor_A.md: 049c143bf4ea36f4ee51d04d2bb9bbe5
+md5 of blind_statements_A.md (level 1): 78b63279ae86365cc5e15ed94c16bc1f
+md5 of blind_hints_A.md (level 2): eeb09d35edbdd42de92198ca89cc5bf3

@@ -1,0 +1,12 @@
+Output of recursion_2d.py (22 December 2026)
+largest quotient D / bound over 60 random cases: 0.642
+linear dependence on the size (single bump at the scale 2^-10, a = 0), max_r D(r):
+  eps = 0.0400   max D = 0.03919   max D / eps = 0.9799
+  eps = 0.0200   max D = 0.01984   max D / eps = 0.9921
+  eps = 0.0100   max D = 0.00995   max D / eps = 0.9948
+  eps = 0.0050   max D = 0.00419   max D / eps = 0.8383
+  eps = 0.0025   max D = 0.00224   max D / eps = 0.8950
+decay of the lower degree part, flat boundary, a = 2^-12: D(r) r / a
+   [0.585, 0.769, 0.876, 0.941, 0.977, 0.997, 1.007, 1.005, 1.003, 1.001, 1.001, 1.0, 1.0, 1.0, 1.0]
+square sums over the scales, theta_j = 0.05/(sqrt(j+1) log(j+2)):
+   sum D^2 = 0.00736, sum theta^2 = 0.01499, sum D = 0.3324, sum theta = 0.4616

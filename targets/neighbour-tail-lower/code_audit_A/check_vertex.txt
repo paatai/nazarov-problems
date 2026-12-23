@@ -1,0 +1,6 @@
+r=0.90000 x_s=1.5009 x_b=1.7483 V_yy=16.567 (numerical 16.567); min of (4.2)/(sh ch) = 3.553 >= 2.9; min of Q/sh^2 = 15.936 >= 14
+r=0.93303 x_s=1.4397 x_b=1.6869 V_yy=16.588 (numerical 16.588); min of (4.2)/(sh ch) = 3.677 >= 2.9; min of Q/sh^2 = 15.927 >= 14
+r=0.97000 x_s=1.3761 x_b=1.6233 V_yy=16.610 (numerical 16.610); min of (4.2)/(sh ch) = 3.815 >= 2.9; min of Q/sh^2 = 15.916 >= 14
+r=1.00000 x_s=1.3281 x_b=1.5752 V_yy=16.627 (numerical 16.627); min of (4.2)/(sh ch) = 3.926 >= 2.9; min of Q/sh^2 = 15.908 >= 14
+Lemma 4.1: violations 0 in 40 random cases; slope of ytilde in lambda: fit -4.361, (4.4) gives -4.195
+time in the box against log(1/|y-ytilde|): slope 0.0605 (<= 1/6 = 0.1667; 1/V_yy = 0.0603)

@@ -1,0 +1,714 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Sums and convolutions of two central Cantor sets},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Rs}{\mathbb{R}^*}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+
+\begin{document}
+
+\title{Sums and convolutions of two central Cantor sets}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 28A80; Secondary 11K16, 11R06, 28A78, 42A85}
+\keywords{Central Cantor sets, arithmetic sums, convolutions of singular measures, Pisot numbers, thickness, stable intersection, exceptional scalings}
+
+\begin{abstract}
+For $0<a<\frac12$ let $C_a$ be the central Cantor set of ratio $a$, let $\mu_a$ be its natural measure and $d_a$ its dimension. Let $d_a+d_b>1$ and let $\log b/\log a$ be irrational. Peres and Shmerkin asked whether $C_a+C_b$ has positive Lebesgue measure. Nazarov, Peres and Shmerkin left open whether $\mu_a*\mu_b$ is absolutely continuous and, if $1/a$ and $1/b$ are Pisot numbers, whether $C_a+\lambda C_b$ is a null set for some $\lambda\neq0$. We prove a zero--one law for the scaling $\lambda$: either $C_a+\lambda C_b$ has positive measure for every $\lambda\neq0$, or it is a null set for all $\lambda$ in a dense $G_\delta$ set. The same alternative holds for the property of containing an interval, and for absolute continuity and singularity of the natural measure on $C_a+\lambda C_b$. So positivity for all $\lambda$ in one short interval would give it for $\lambda=1$. On the other hand, if there is one null set $C_a+\lambda C_b$, $\lambda\ne0$, then $C_a$ and $sC_b+t$ never have stable intersection; by a theorem of Branch this is so for all multiplicatively independent integers $1/a,1/b\ge3$. For Pisot numbers we give a criterion for the second alternative, with infinitely many examples that contain no integer. The first alternative also occurs for pairs that do not satisfy Newhouse's thickness condition; for one explicit pair we prove this by a computation in exact arithmetic. Finally we show that a number $a$ can be computed for which the natural measure on $C_a+\lambda C_b$ is absolutely continuous for all $\lambda\ne0$ and all admissible $b$, and that for the pairs $(\frac13,\frac14)$, $(\frac13,\frac15)$, $(\frac13,\frac16)$ such a $\lambda$ can be computed. The case $\lambda=1$ remains open for these three pairs.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The questions}
+For $0<a<\frac12$ let
+\[
+C_a=\Bigl\{(1-a)\sum_{j\ge0}\omega_ja^j:\ \omega_j\in\{0,1\}\Bigr\}\subset[0,1]
+\]
+be the central Cantor set of ratio $a$, and let $\mu_a$ be its natural measure, that is, the law of $(1-a)\sum_{j\ge0}\omega_ja^j$ for independent random digits $\omega_j$ with $\PP(\omega_j=0)=\PP(\omega_j=1)=\frac12$. The dimension of $C_a$ is $d_a=\log2/\log(1/a)$. For $0<a,b<\frac12$ and $\lambda\in\Rs=\R\setminus\{0\}$ we study the compact set and the measure
+\[
+D(\lambda)=C_a+\lambda C_b,\qquad \nu^\lambda=\nu^\lambda_{a,b}=\mu_a*(\mu_b\circ S_\lambda^{-1}),\qquad S_\lambda(x)=\lambda x .
+\]
+Thus $\nu^\lambda$ is the law of $X+\lambda Y$ for independent $X\sim\mu_a$ and $Y\sim\mu_b$, and $D(\lambda)$ is its support. We write $|A|$ for the Lebesgue measure of a set $A\subset\R$. The words singular and absolutely continuous refer to Lebesgue measure, and an interval always has positive length. We call $\lambda\in\Rs$ a \emph{null scaling} for $(a,b)$ if $|C_a+\lambda C_b|=0$.
+
+If $d_a+d_b<1$, then every $\lambda$ is a null scaling, because $D(\lambda)$ has dimension less than $1$. If $d_a+d_b=1$, then $\lambda=1$ is a null scaling by a theorem of Ero\v{g}lu \cite[Theorem~2.13]{Er}. (The packing measure of $C_a+C_b$ in this range is studied in \cite{Iv}.) In this paper the main case is $d_a+d_b>1$. Peres and Shmerkin \cite{PS} asked about $\lambda=1$, and Nazarov, Peres and Shmerkin \cite[Section~5]{NPS} wrote:
+\begin{quote}
+In \cite{PS} it was asked whether $C_a+C_b$ has positive Lebesgue measure whenever $d_a+d_b>1$ and $\log b/\log a\notin\mathbb{Q}$. Theorem~4.1 suggests that $C_a+\lambda C_b$ may have zero Lebesgue measure for some nonzero values of $\lambda$ if $1/a$ and $1/b$ are Pisot numbers, but we do not have a proof. Even in this case, it could still be that $C_a+C_b$ has positive measure, but one would need a different method of proof.
+\end{quote}
+(The citation label is adapted.) A Pisot number is an algebraic integer $\theta>1$ all of whose other conjugates have modulus less than $1$. The theorem mentioned in the quotation says: if $1/a$ and $1/b$ are Pisot numbers and $\log b/\log a\notin\Q$, then $\nu^\lambda$ is singular for all $\lambda$ in a dense $G_\delta$ subset of $(0,\infty)$. After its statement the authors remark that it is still possible that $\mu_a*\mu_b$ is absolutely continuous whenever $d_a+d_b>1$ and $\log b/\log a\notin\Q$. So there are three questions. Let $d_a+d_b>1$ and $\log b/\log a\notin\Q$.
+\begin{itemize}
+\item[(Q1)] Is $\mu_a*\mu_b$ absolutely continuous?
+\item[(Q2)] Is $|C_a+C_b|>0$?
+\item[(Q3)] If $1/a$ and $1/b$ are Pisot numbers, is there a null scaling for $(a,b)$?
+\end{itemize}
+
+\subsection{Results}
+The first result says that, for a given pair, exceptional scalings are either absent or generic.
+
+\begin{theorem}[zero--one law]\label{t:01}
+Let $0<a,b<\frac12$ and $\log b/\log a\notin\Q$.
+\begin{itemize}
+\item[(a)] Either $|D(\lambda)|>0$ for every $\lambda\in\Rs$, or $|D(\lambda)|=0$ for all $\lambda$ in a dense $G_\delta$ subset of $\Rs$.
+\item[(b)] Either $D(\lambda)$ contains an interval for every $\lambda\in\Rs$, or $D(\lambda)$ contains no interval for all $\lambda$ in a dense $G_\delta$ subset of $\Rs$.
+\item[(c)] Either $\nu^\lambda$ is absolutely continuous for every $\lambda\in\Rs$, or $\nu^\lambda$ is singular for all $\lambda$ in a dense $G_\delta$ subset of $\Rs$.
+\end{itemize}
+If $d_a+d_b>1$, then the set of all null scalings and the set of all $\lambda$ for which $\nu^\lambda$ is singular have Hausdorff dimension $0$.
+\end{theorem}
+
+The last sentence is due to Shmerkin and Solomyak \cite[Theorems~D and~E]{ShSo}; we state it to complete the picture. The proof of the rest is short, and it combines two known arguments, for which we give credit in Section~\ref{ss:known}. We have not found the statement in the literature. The condition $\log b/\log a\notin\Q$ cannot be omitted (Remark~\ref{r:rational}).
+
+\begin{corollary}\label{c:open}
+Let $a,b$ be as in Theorem~\ref{t:01}. If $|D(\lambda)|>0$ for all $\lambda$ in some nonempty open subset of $\Rs$, then $|D(\lambda)|>0$ for every $\lambda\in\Rs$; in particular $|C_a+C_b|>0$. The same is true for the property that $D(\lambda)$ contains an interval and for the property that $\nu^\lambda$ is absolutely continuous.
+\end{corollary}
+
+So in (Q1) and (Q2) it is enough to treat all $\lambda$ in one arbitrarily short interval. On the other hand, no method that is stable under small changes of $\lambda$ can work for a pair with a null scaling. The next corollary makes this precise for the method of Moreira and Yoccoz \cite{MY}. Two regular Cantor sets $K,K'\subset\R$ have \emph{stable intersection} if $\tilde K\cap\tilde K'\neq\emptyset$ for all regular Cantor sets $\tilde K$ and $\tilde K'$ that are sufficiently close to $K$ and $K'$, respectively, in the $C^{1+\eps}$ topology; for the definitions see \cite{MY}.
+
+\begin{corollary}\label{c:stable}
+Let $a,b$ be as in Theorem~\ref{t:01}, and suppose that $D(\lambda_0)$ contains no interval for some $\lambda_0\in\Rs$; for example, let $\lambda_0$ be a null scaling. Then the set of all $(s,t)\in\Rs\times\R$ with $C_a\cap(sC_b+t)\neq\emptyset$ has no interior points. In particular, $C_a$ and $sC_b+t$ have stable intersection for no $s\in\Rs$ and $t\in\R$.
+
+This applies to $a=1/p$, $b=1/q$ for all multiplicatively independent integers $p,q\ge3$.
+\end{corollary}
+
+Moreira and Yoccoz \cite{MY} proved that a generic pair of regular Cantor sets whose dimensions add up to more than $1$ has stable intersection after a suitable translation of one of the sets. By Corollary~\ref{c:stable} the pairs $(C_{1/3},C_{1/q})$, $q=4,5,6$, are exceptions: their dimensions add up to more than $1$, but no position and no scaling of the second set gives a stable intersection.
+
+We turn to (Q3). Let $\norm x$ be the distance from $x\in\R$ to the nearest integer, and for $\theta>1$ let
+\[
+\Lambda^*(\theta)=\inf_{c>0}\ \sum_{n\in\Z}\norm{c\,\theta^n}\ \in[0,\infty].
+\]
+By a theorem of Pisot, $\Lambda^*(\theta)<\infty$ only if $\theta$ is a Pisot number \cite[Chapter~VIII]{Cas}. For Pisot numbers it is finite, and Lemmas~\ref{l:salem} and~\ref{l:values} give explicit upper bounds; for example $\Lambda^*(N)\le\frac1{N-1}$ for every integer $N\ge2$.
+
+\begin{theorem}\label{t:pisot}
+Let $0<a,b<\frac12$.
+\begin{itemize}
+\item[(i)] If $\log b/\log a\notin\Q$ and $\Lambda^*(1/a)+\Lambda^*(1/b)<1$, then $|C_a+\lambda C_b|=0$ for all $\lambda$ in a dense $G_\delta$ subset of $\Rs$.
+\item[(ii)] \textup{(Newhouse, Astels)} If $(\frac1a-2)(\frac1b-2)\le1$, then $C_a+\lambda C_b$ is a finite union of intervals for every $\lambda\in\Rs$.
+\end{itemize}
+\end{theorem}
+
+\begin{corollary}\label{c:examples}
+For $D\ge2$ let $\alpha_D^\pm$ be the root greater than $1$ of $x^D-5x^{D-1}\pm1$, and let $\beta_D$ be the root greater than $1$ of $x^D-4x^{D-1}+1$. The pairs
+\[
+\Bigl(\frac1a,\frac1b\Bigr)=(3,\alpha_D^\pm),\quad(4,\beta_D),\quad\Bigl(\frac{3+\sqrt{13}}2,\,2+\sqrt5\Bigr),\quad\Bigl(\frac{3+\sqrt{13}}2,\,\alpha_D^+\Bigr)\qquad(D\ge2)
+\]
+consist of Pisot numbers, and they satisfy $\log b/\log a\notin\Q$, $d_a+d_b>1$ and the hypothesis of Theorem~\ref{t:pisot}\textup{(i)}. The pair $\bigl(1+\sqrt2,\frac{3+\sqrt5}2\bigr)$ of Pisot numbers satisfies $\log b/\log a\notin\Q$, $d_a+d_b>1$ and the hypothesis of Theorem~\ref{t:pisot}\textup{(ii)}.
+\end{corollary}
+
+So the answer to (Q3) depends on the pair, also if neither number is an integer. For the pair at the end of Corollary~\ref{c:examples} the measure $\nu^\lambda$ is singular for a dense set of $\lambda$ by \cite[Theorem~4.1]{NPS}, although its support is a finite union of intervals for every $\lambda$. For multiplicatively independent integers $\frac1a,\frac1b\ge3$ part (i) always applies, because $\frac12+\frac13<1$; in this case it is known, see Section~\ref{ss:known}. For other pairs of Pisot numbers it can happen that part (ii) does not apply and that we do not know whether part (i) applies (Remark~\ref{r:silver}). A pair to which part (ii) does not apply satisfies $(\frac1a-2)(\frac1b-2)>1$. The number $\tau(C_a)=\frac a{1-2a}$ is the \emph{thickness} of $C_a$, so this means $\tau(C_a)\tau(C_b)<1$, and we say that the pair $(a,b)$ lies \emph{below the thickness line}. The first alternative in Theorem~\ref{t:01}(b) occurs also there; this follows from a theorem of Pourbarat \cite{Pou1} and Corollary~\ref{c:open} (see Section~\ref{ss:known}). We give an explicit pair for which $\log b/\log a$ is irrational.
+
+\begin{theorem}\label{t:below}
+Let $a=0.2826$ and $b=0.3755$. Then $d_a+d_b>1$, $\log b/\log a\notin\Q$, and the pair $(a,b)$ lies below the thickness line: $\tau(C_a)\tau(C_b)=0.980\ldots$. Nevertheless
+\[
+C_a+C_b\supset[0.0002,\,1.9998],
+\]
+and $C_a+\lambda C_b$ contains an interval for every $\lambda\in\Rs$.
+\end{theorem}
+
+The proof uses a computation in exact arithmetic (Section~\ref{s:below}). In Remark~\ref{r:pisotbelow} the same method gives infinitely many pairs of Pisot numbers below the thickness line for which $C_a+\lambda C_b$ contains an interval for every $\lambda\in\Rs$; one of them is $\frac1a=\frac{3+\sqrt{17}}2$, $\frac1b=2.6589\ldots$, the real root of $x^3-2x^2-x-2$. So the answer to (Q3) is not always positive below the thickness line.
+
+The last two theorems are about computable numbers. A real number is \emph{computable} if there is an algorithm that returns, for every given integer $m\ge1$, a rational number at distance at most $2^{-m}$ from it. Shmerkin \cite[Theorem~1.3]{Sh} constructed a set $E\subset(0,1)$ of Hausdorff dimension $0$ such that $\nu^\lambda_{a,b}$ has a density in $L^2(\R)$ for every $\lambda\in\Rs$ whenever $a\notin E$, $\log b/\log a\notin\Q$ and $d_a+d_b>1$. The definition of $E$ is recalled in Section~\ref{s:ratio}. So the answers to (Q1) and (Q2) are positive if $a\notin E$ or $b\notin E$. But $E$ contains the reciprocals of all Pisot numbers, and it appears that no explicit element of $(0,1)\setminus E$ is known; see the remarks after \cite[Proposition~2.3]{Sh}.
+
+\begin{theorem}\label{t:ratio}
+There is a computable number $a^*\in[\frac{100}{217},\frac{100}{207}]$ that does not belong to $E$. So $\nu^\lambda_{a^*,b}$ has a density in $L^2(\R)$, and $|C_{a^*}+\lambda C_b|>0$, for every $\lambda\in\Rs$ and every $b\in(0,\frac12)$ with $\log b/\log a^*\notin\Q$ and $d_{a^*}+d_b>1$. This applies to $b=\frac1M$ for all integers $3\le M\le722$. For $17\le M\le722$ the pair $(a^*,\frac1M)$ lies below the thickness line.
+\end{theorem}
+
+\begin{theorem}\label{t:scaling}
+Let $(p,q)$ be one of the pairs $(3,4)$, $(3,5)$, $(3,6)$, and let $0<\lambda_0<\lambda_1$ be rational. There is an algorithm that computes a number $\lambda^*\in[\lambda_0,\lambda_1]$ and a rational number $M$ such that $\nu^{\lambda^*}_{1/p,1/q}$ has a density $f$ with $\int f^2\le M$. In particular $|C_{1/p}+\lambda^*C_{1/q}|\ge\frac1M>0$.
+\end{theorem}
+
+Up to order these three pairs are the pairs of multiplicatively independent integers $p,q\ge3$ with $d_{1/p}+d_{1/q}>1$. For them the null scalings form a dense $G_\delta$ set by Theorem~\ref{t:pisot}(i); so $\lambda^*$ has to be chosen with care. In both theorems the existence of many good parameters was known; new as far as we know is only that one of them can be computed. The algorithms are not practical. We have no formula for $a^*$ or $\lambda^*$, and Theorem~\ref{t:scaling} gives no information about $\lambda=1$.
+
+\subsection{What was known}\label{ss:known}
+\emph{Dimension, and almost every parameter.} If $\log b/\log a\notin\Q$, then $D(\lambda)$ has Hausdorff dimension $\min(1,d_a+d_b)$ for every $\lambda\in\Rs$ \cite{PS}, and $\nu^\lambda$ has the same correlation dimension \cite[Theorem~1.1]{NPS}. In particular, the null sets in Theorem~\ref{t:pisot}(i) have dimension $1$ if $d_a+d_b>1$. Let $d_a+d_b>1$. Then almost no $\lambda$ is a null scaling by Marstrand's projection theorem. Shmerkin and Solomyak \cite{ShSo} proved the last sentence of Theorem~\ref{t:01}, and also that $\nu^\lambda$ has a density in $L^2(\R)$ for all $\lambda$ outside a set of Hausdorff dimension $0$ if $\log b/\log a\notin\Q$. Solomyak \cite{Sol} proved that $|C_a+C_b|>0$ for almost every pair $(a,b)$ with $d_a+d_b>1$. For Shmerkin's theorem see above; it contains the absolute continuity in Theorem~\ref{t:ratio}. The Fourier transform of $\mu_a*\mu_b$ tends to $0$ at infinity if $\log b/\log a\notin\Q$, by a theorem of Senge and Straus \cite{SeS} (see \cite[Section~1]{NPS}).
+
+\emph{The zero--one law.} The first ingredient is an orbit argument. Pourbarat \cite[proof of Theorem~1]{Pou3} carried the relation $\mathcal H^{d_a+d_b}(D(\lambda))=0$, where $\mathcal H^s$ is Hausdorff measure and $d_a+d_b\le1$, from one $\lambda$, which is supplied by the theorem of Ero\v{g}lu quoted above, to all points of a dense orbit. (For homogeneous Cantor sets, such as $C_a$ and $C_b$, he refers to his earlier paper \cite{Pou6}.) For the property of containing an interval the invariance along the orbit is in \cite[Lemmas~1 and~2]{Pou4}. The second ingredient is that the parameters for which a measure in a continuous family is singular form a $G_\delta$ set, so that they are residual or miss an interval. This is \cite[Proposition~8.1]{PSS} for Bernoulli convolutions, with a proof of E.~Lindenstrauss, and \cite[Theorem~10 and Remark~2]{SV} in general. We add only that the two arguments fit together. (References \cite{Pou3,Pou4} are unrefereed preprints.)
+
+\emph{Null scalings for integers.} Let $p,q\ge3$ be multiplicatively independent integers. Then the null scalings for $(\frac1p,\frac1q)$ contain a dense $G_\delta$ set. This was proved by Branch \cite{Br}, also for the digit sets $\{0,\dots,d\}$ and $\{0,\dots,e\}$ with $\frac d{p-1}+\frac e{q-1}<1$, and an anonymous author \cite[Theorem~3.2]{An} extended it to all compact sets $A,B$ with $pA\subset A+\Z$ and $qB\subset B+\Z$ for which $A+B$ does not cover $\R/\Z$; both texts are unrefereed preprints of December 2026. As noted in \cite{An}, Branch's theorem answers a question of Hochman \cite[Problem~4.10]{Ho} in the negative. The question is this: let $A,B\subset[0,1]$ be closed sets that are invariant under multiplication by $p$ and by $q$ modulo $1$, respectively, and whose dimensions add up to more than $1$; is $|A+\lambda B|>0$ for every $\lambda\in\Rs$? The sets $C_{1/p}$ and $C_{1/q}$ are invariant in this sense, so (Q2) for $a=\frac1p$, $b=\frac1q$ is a part of the question that stays open. A preprint of Miwa \cite{Mi} uses a related obstruction modulo $1$, with the same condition on the digits, for radial projections. For $(\frac13,\frac14)$ the existence of null scalings follows also from the theorem of Tsoukalas et al.\ \cite{Ts} that the sums of an integer with digits $0,1$ in base $3$ and an integer with digits $0,1$ in base $4$ form a set of lower density $0$. Indeed, this theorem implies that $|C_{1/3}+\lambda C_{1/4}|$ takes arbitrarily small values on a compact interval of positive $\lambda$ (see \cite[Theorem~3.1]{Web}), and one can use Proposition~\ref{p:abstract}. The last step of the proof of Theorem~\ref{t:pisot}(i), that the sum misses a fixed proportion of every short interval at infinitely many scales, is taken from \cite{Br,An}; it is the classical argument for sets of type $H$. For a non-integer Pisot number, multiplication by $\theta$ does not map the Cantor set into itself modulo $1$. The substitute is Lemma~\ref{l:salem}, which Salem \cite{Sal} used for one Cantor set, in order to show that it is a set of uniqueness. The choice of $\lambda$ is that of \cite[Lemma~4.2]{NPS}. New as far as we know are the combination for two Pisot numbers that are not both integers, the examples in Corollary~\ref{c:examples}, and the observation that both answers to (Q3) occur.
+
+\emph{Thickness.} If $\tau(C_a)\tau(C_b)\ge1$, then $C_a+C_b$ contains an interval by the gap lemma of Newhouse \cite{New}; Theorem~\ref{t:pisot}(ii) follows from \cite[Theorem~2.2(1)]{Ast}, applied to pieces of comparable size, and we include a short proof. If $\tau(C_a)\tau(C_b)<1$ and $\log b/\log a\notin\Q$, then $C_a+\lambda C_b\neq[0,1+\lambda]$ for every $\lambda>0$ \cite[Theorem~D]{MO}, \cite[Theorem~2]{Pou2}. Pourbarat \cite[Theorem~2 and Proposition~3]{Pou1} proved with a recurrent compact set, in the sense of \cite{MY}, that the pair $(a_0,b_0)=(1.0321^{-40},1.0321^{-31})$ has stable intersection, although $\tau(C_{a_0})\tau(C_{b_0})=0.980\ldots$, and that $C_{a_0}-\lambda C_{b_0}$ contains an interval for every $\lambda\in\Rs$. Here $\log b_0/\log a_0=\frac{31}{40}$ is rational, but by stability there are a neighbourhood $U$ of $(a_0,b_0)$, whose size is not given, and a nonempty open set $V\subset\Rs$ such that $C_a+\lambda C_b$ contains an interval for all $(a,b)\in U$ and $\lambda\in V$. So for $(a,b)\in U$ with $\log b/\log a\notin\Q$ this is true for every $\lambda\in\Rs$, by Corollary~\ref{c:open}. The pair in Theorem~\ref{t:below} is $(a_0,b_0)$ rounded to four decimals. For homogeneous Cantor sets with more than two pieces an explicit pair with an irrational ratio is known: in \cite[Example~2]{Pou5} the middle-thirds Cantor set is combined with a set of eight pieces of length $\frac6{97}$, and the product of the thicknesses is $\frac23$. So new as far as we know are only the explicit pair of central Cantor sets and the explicit interval. In general the structure of $C_a+C_b$ for pairs with $d_a+d_b>1$ below the thickness line is not understood; see \cite{Ta,GLW}.
+
+\emph{Computable parameters.} The proof of Theorem~\ref{t:ratio} makes the argument of Erd\H{o}s and Kahane effective; see \cite[Section~6]{PSS} and \cite[Proposition~2.2]{Sh}. It shows that $E$ is a null set in the effective sense of Schnorr, and by a theorem of Schnorr \cite{Sch} (see \cite[Proposition~4]{Ru}) a point outside such a set can be computed. We give a direct proof by bisection, as Lerma \cite{Le} did for powers of real numbers modulo $1$, and Turing \cite{BFP} and Becher and Figueira \cite{BF} for normal numbers. Theorem~\ref{t:scaling} rests on the energy argument behind Marstrand's theorem. For $(\frac13,\frac14)$ an explicit bound for a mean of the same kind is in the unrefereed web article \cite[Theorems~3.5 and~3.7(i)]{Web}.
+
+\subsection{Organization}
+Section~\ref{s:01} proves Theorem~\ref{t:01} and its corollaries, and Section~\ref{s:pisot} proves Theorem~\ref{t:pisot} and Corollary~\ref{c:examples}. Section~\ref{s:below} is about pairs below the thickness line. Sections~\ref{s:ratio} and~\ref{s:scaling} prove Theorems~\ref{t:ratio} and~\ref{t:scaling}. Section~\ref{s:open} collects what stays open.
+
+\section{The zero--one law}\label{s:01}
+
+Throughout this section $0<a,b<\frac12$.
+
+\subsection{An abstract form}
+
+\begin{lemma}\label{l:dense}
+Let $\log b/\log a\notin\Q$. For every $N$ the set $\{a^{-m}b^n:\ m,n\ge N\}$ is dense in $(0,\infty)$.
+\end{lemma}
+
+\begin{proof}
+Put $\alpha=\log(1/a)$ and $\beta=\log(1/b)$. Let $y\in\R$ and $0<\delta<\beta$. As $\alpha/\beta$ is irrational, the numbers $m\alpha-y$, $m\ge m_0$, are dense modulo $\beta$ for every $m_0$. So there are arbitrarily large $m$ with $m\alpha-y\in n\beta+(0,\delta)$ for an integer $n$, and $n\to\infty$ as $m\to\infty$. For large $m$ this gives $m,n\ge N$ and $0<\log(a^{-m}b^n)-y<\delta$.
+\end{proof}
+
+\begin{proposition}\label{p:abstract}
+Let $\log b/\log a\notin\Q$, and let $f:\Rs\to[0,\infty)$ be an upper semicontinuous function that satisfies, with some constant $C$,
+\begin{equation}\label{eq:scal}
+f(-\lambda)=f(\lambda),\qquad f(b\lambda)\le C\,f(\lambda),\qquad f(\lambda/a)\le C\,f(\lambda)\qquad(\lambda\in\Rs).
+\end{equation}
+Then the set $\{f=0\}$ is either empty or a dense $G_\delta$ subset of $\Rs$. If it is empty, then $\inf_Kf>0$ for every nonempty compact set $K\subset\Rs$. If it is not empty, then $f$ has a zero in $[1,\frac1b]$.
+\end{proposition}
+
+\begin{proof}
+Suppose that $\inf_Kf=0$ for some compact set $K\subset\Rs$; this is so if $f$ has a zero. By symmetry there are $\lambda_k>0$ with $\pm\lambda_k\in K$ for some choice of the signs and $f(\lambda_k)\to0$, and we may assume that $\lambda_k\to\lambda>0$. For fixed $m,n\ge0$ we have $f(a^{-m}b^n\lambda_k)\le C^{m+n}f(\lambda_k)\to0$ as $k\to\infty$. So for every $\eps>0$ the open set $\{f<\eps\}$ has all points $a^{-m}b^n\lambda$, $m,n\ge0$, in its closure. By Lemma~\ref{l:dense} it is dense in $(0,\infty)$, and by symmetry it is dense in $\Rs$. By Baire's theorem $\{f=0\}=\bigcap_{i\ge1}\{f<\frac1i\}$ is a dense $G_\delta$ subset of $\Rs$.
+
+Finally, let $f(\lambda_0)=0$. By symmetry we may assume that $\lambda_0>0$. Choose $m\ge0$ with $a^{-m}\lambda_0\ge1$ and then the least $n\ge0$ with $\lambda':=a^{-m}b^n\lambda_0\le\frac1b$. Then $\lambda'\ge1$, and $f(\lambda')\le C^{m+n}f(\lambda_0)=0$.
+\end{proof}
+
+\subsection{Three functions}
+For $\lambda\in\Rs$ let
+\begin{align*}
+f_1(\lambda)&=|D(\lambda)|,\\
+f_2(\lambda)&=\sup\{|I|:\ I\subset D(\lambda)\text{ is an interval}\}\qquad(\sup\emptyset=0),\\
+f_3(\lambda)&=\inf\{|U|+\nu^\lambda(\R\setminus U):\ U\subset\R\text{ is open}\}.
+\end{align*}
+
+\begin{lemma}\label{l:three}
+The functions $f_1,f_2,f_3$ are upper semicontinuous on $\Rs$ and satisfy \eqref{eq:scal} with $C=\frac1a$. Moreover, $f_3(\lambda)=0$ if and only if $\nu^\lambda$ is singular.
+\end{lemma}
+
+\begin{proof}
+\emph{Symmetry.} We have $C_b=1-C_b$, and $1-Y$ has the same law as $Y$. So $D(-\lambda)=D(\lambda)-\lambda$, and $\nu^{-\lambda}$ is the translate of $\nu^\lambda$ by $-\lambda$. All three functions are invariant under translations.
+
+\emph{Scaling.} Since $aC_a\subset C_a$ and $bC_b\subset C_b$,
+\begin{equation}\label{eq:incl}
+D(b\lambda)\subset D(\lambda)\qquad\text{and}\qquad a\,D(\lambda/a)=aC_a+\lambda C_b\subset D(\lambda).
+\end{equation}
+So $f_i(b\lambda)\le f_i(\lambda)$ and $f_i(\lambda/a)\le\frac1af_i(\lambda)$ for $i=1,2$. For $f_3$ write $X=(1-a)\omega_0+aX'$, where $X'\sim\mu_a$ is independent of $\omega_0$ and $Y$. On the event $\{\omega_0=0\}$, which has probability $\frac12$ and is independent of $(X',Y)$, we have $X+\lambda Y=a(X'+\frac\lambda aY)$. Hence $\nu^{\lambda/a}(A)\le2\nu^\lambda(aA)$ for every Borel set $A$. In the same way, splitting off the first digit of $Y$, we get $\nu^{b\lambda}\le2\nu^\lambda$, and so $f_3(b\lambda)\le2f_3(\lambda)$. If $U$ is open and $V=\frac1aU$, then
+\[
+f_3(\lambda/a)\le|V|+\nu^{\lambda/a}(\R\setminus V)\le\tfrac1a|U|+2\nu^\lambda(\R\setminus U)\le\tfrac1a\bigl(|U|+\nu^\lambda(\R\setminus U)\bigr),
+\]
+because $2<\frac1a$. So $f_3(\lambda/a)\le\frac1af_3(\lambda)$.
+
+\emph{Semicontinuity.} Since $C_b\subset[0,1]$, we have for $\lambda,\lambda'\in\Rs$
+\begin{equation}\label{eq:nbhd}
+D(\lambda')\subset D(\lambda)+[-|\lambda'-\lambda|,\,|\lambda'-\lambda|].
+\end{equation}
+The measure of the closed $\delta$-neighbourhood of the compact set $D(\lambda)$ tends to $|D(\lambda)|$ as $\delta\to0$; so $f_1$ is upper semicontinuous. For $f_2$ let $\lambda_k\to\lambda$ in $\Rs$ and $f_2(\lambda_k)\to\ell>0$. There are intervals $[x_k,x_k+\ell_k]\subset D(\lambda_k)$ with $\ell_k\to\ell$, and we may assume that $x_k\to x$. By \eqref{eq:nbhd} every point of $[x,x+\ell]$ has distance $0$ from the closed set $D(\lambda)$. So $[x,x+\ell]\subset D(\lambda)$ and $f_2(\lambda)\ge\ell$. For $f_3$ let $U$ be open, $F=\R\setminus U$ and $\lambda_k\to\lambda$. As $F$ is closed, $\limsup_k\one_F(X+\lambda_kY)\le\one_F(X+\lambda Y)$, and Fatou's lemma gives $\limsup_k\nu^{\lambda_k}(F)\le\nu^\lambda(F)$. So $\lambda\mapsto|U|+\nu^\lambda(\R\setminus U)$ is upper semicontinuous, and an infimum of upper semicontinuous functions is upper semicontinuous.
+
+\emph{Zeros of $f_3$.} If $\nu^\lambda$ is singular, there is a set $Z$ with $|Z|=0$ and $\nu^\lambda(Z)=1$, and for every $\eps>0$ there is an open set $U\supset Z$ with $|U|<\eps$; so $f_3(\lambda)=0$. Conversely, let $f_3(\lambda)=0$, and choose open sets $U_i$ with $|U_i|+\nu^\lambda(\R\setminus U_i)<2^{-i}$. The set $Z=\bigcap_{j}\bigcup_{i\ge j}U_i$ satisfies $|Z|=0$. Its complement is the union over $j$ of the sets $\bigcap_{i\ge j}(\R\setminus U_i)$, which have $\nu^\lambda$-measure $0$. So $\nu^\lambda$ is singular.
+\end{proof}
+
+The following is a special case of the law of pure types of Jessen and Wintner \cite{JW}.
+
+\begin{lemma}\label{l:pure}
+For every $\lambda\in\Rs$ the measure $\nu^\lambda$ is either absolutely continuous or singular.
+\end{lemma}
+
+\begin{proof}
+Suppose that $\nu^\lambda$ is not absolutely continuous. Then there is a Borel set $Z$ with $|Z|=0$ and $\nu^\lambda(Z)>0$. Let $G$ be the countable subgroup of $\R$ generated by the numbers $(1-a)a^j$ and $\lambda(1-b)b^j$, $j\ge0$. The set $Z+G$ is a Borel set of measure $0$. If finitely many of the digits of $X$ and $Y$ are changed, then $X+\lambda Y$ changes by an element of $G$. So the event $\{X+\lambda Y\in Z+G\}$ belongs to the tail $\sigma$-algebra of the independent digits, and by Kolmogorov's law it has probability $0$ or $1$. Since $\nu^\lambda(Z+G)\ge\nu^\lambda(Z)>0$, the probability is $1$, and $\nu^\lambda$ is singular.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{t:01} and its corollaries}
+
+\begin{proof}[Proof of Theorem~\ref{t:01}]
+By definition $f_1(\lambda)=0$ means that $\lambda$ is a null scaling, and $f_2(\lambda)=0$ means that $D(\lambda)$ contains no interval. So (a), (b) and (c) follow from Proposition~\ref{p:abstract} and Lemma~\ref{l:three}, and in (c) also from Lemma~\ref{l:pure}. For the last sentence note that $C_a$ is the attractor of the maps $x\mapsto ax$ and $x\mapsto ax+1-a$, which satisfy the strong separation condition, and that $\mu_a$ is the self-similar measure with weights $\frac12,\frac12$, of dimension $d_a$. So \cite[Theorem~D(i)]{ShSo} shows that $\nu^\lambda$ is absolutely continuous for all $\lambda$ outside a set of Hausdorff dimension $0$ if $d_a+d_b>1$. For such $\lambda$ also $|D(\lambda)|>0$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{c:open}]
+A dense subset of $\Rs$ meets every nonempty open subset of $\Rs$. So the second alternative in (a), (b) or (c) is excluded.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{c:stable}]
+Suppose that the set in question has an interior point. Then there are open intervals $S\subset\Rs$ and $T\subset\R$ such that $C_a\cap(sC_b+t)\ne\emptyset$, that is, $t\in C_a-sC_b=D(-s)$, for all $s\in S$ and $t\in T$. So $D(\lambda)$ contains an interval for all $\lambda$ in the open set $-S$, and by Corollary~\ref{c:open} for all $\lambda\in\Rs$. This contradicts the hypothesis. If $C_a$ and $sC_b+t$ have stable intersection, then $C_a\cap(s'C_b+t')\neq\emptyset$ for all $(s',t')$ close to $(s,t)$, because $s'C_b+t'$ is then a regular Cantor set close to $sC_b+t$. This is impossible by what we have shown.
+
+Let $p,q\ge3$ be multiplicatively independent integers. Then $p\neq q$, so $\Lambda^*(p)+\Lambda^*(q)\le\frac1{p-1}+\frac1{q-1}\le\frac12+\frac13<1$, and by Theorem~\ref{t:pisot}(i) there is a null scaling.
+\end{proof}
+
+\begin{remark}\label{r:quant}
+Let $\log b/\log a\notin\Q$. By Proposition~\ref{p:abstract} there is a null scaling as soon as $|D(\lambda)|$ takes arbitrarily small values on some compact subset of $\Rs$. If there is no null scaling, then there is a constant $c>0$ with
+\[
+|C_a+\lambda C_b|\ge c\,\min(1,|\lambda|)\qquad\text{for all }\lambda\in\Rs,
+\]
+and in the first alternative of Theorem~\ref{t:01}(b) there is $c>0$ such that $C_a+\lambda C_b$ contains an interval of length $c\min(1,|\lambda|)$ for all $\lambda\in\Rs$. To see this, let $i\in\{1,2\}$ and $m_0=\inf_{[1,1/b]}f_i$, which is positive by Proposition~\ref{p:abstract}. If $\lambda\ge1$, choose $n\ge0$ with $b^n\lambda\in[1,\frac1b]$; then $f_i(\lambda)\ge f_i(b^n\lambda)\ge m_0$ by \eqref{eq:incl}. If $0<\lambda<1$, choose $m\ge1$ with $a^{-m}\lambda\in[1,\frac1a)$; then $f_i(\lambda)\ge a^mf_i(a^{-m}\lambda)\ge a^mm_0\ge a\lambda m_0$ by \eqref{eq:incl} and the first case. For $\lambda<0$ use the symmetry. So one can take any $c<am_0$.
+
+The set of null scalings is invariant under multiplication by $a^mb^n$ for all $m,n\in\Z$, also if $\log b/\log a\in\Q$. This follows from \eqref{eq:incl} and from the identities
+\[
+D(a\lambda)=aD(\lambda)\cup\bigl(aD(\lambda)+1-a\bigr),\qquad D(\lambda/b)=D(\lambda)\cup\bigl(D(\lambda)+(\tfrac1b-1)\lambda\bigr),
+\]
+which express that $C_a=aC_a\cup(aC_a+1-a)$ and $C_b=bC_b\cup(bC_b+1-b)$.
+\end{remark}
+
+\begin{remark}\label{r:rational}
+The condition $\log b/\log a\notin\Q$ is needed. Let $a=b$ and $\frac14<a<\frac13$, so that $d_a+d_b>1$. The set $C_a+C_a=\{(1-a)\sum_jd_ja^j:d_j\in\{0,1,2\}\}$ is covered by $3^n$ intervals of length $2a^n$ for every $n$. So $\lambda=1$ is a null scaling. For $\lambda>0$ the set $C_a+\lambda C_a$ is the attractor of the four maps $x\mapsto ax+(1-a)d$, $d\in\{0,1,\lambda,1+\lambda\}$. If $(1-a)\max(1,\lambda-1)\le a(1+\lambda)$ and $\lambda\ge1$, then the images of $[0,1+\lambda]$ cover $[0,1+\lambda]$, and $C_a+\lambda C_a=[0,1+\lambda]$. For $\lambda=2$ the condition reads $1-a\le3a$ and holds with strict inequality; so it holds for all $\lambda$ close to $2$, and the null scalings are not dense.
+\end{remark}
+
+\begin{remark}\label{r:general}
+Let $A,B\subset\R$ be nonempty compact sets with $A=\bigcup_i(aA+u_i)$ and $B=\bigcup_j(bB+v_j)$, finite unions, where $0<a,b<1$ and $\log b/\log a\notin\Q$. Then a translate of $A+b\lambda B$ and a translate of $a(A+\frac\lambda aB)$ are contained in $A+\lambda B$. So the proof above shows that the set of all $\lambda>0$ with $|A+\lambda B|=0$ is either empty or a dense $G_\delta$ subset of $(0,\infty)$, and the same holds for the set of all $\lambda>0$ for which $A+\lambda B$ contains no interval. The half-line $(-\infty,0)$ has to be treated separately, because in general there is no symmetry.
+\end{remark}
+
+\section{Pairs of Pisot numbers}\label{s:pisot}
+
+\subsection{Multipliers}
+The following lemma is essentially due to Salem \cite{Sal}. A Pisot number $\theta$ has a minimal polynomial $P$ that is monic with integer coefficients and has no zero on the unit circle. Write
+\[
+\frac1{P(z)}=\sum_{n\in\Z}p_nz^n\quad(|z|=1),\qquad \Lambda(\theta)=\sum_{n\in\Z}|p_n|<\infty .
+\]
+
+\begin{lemma}\label{l:salem}
+Let $\theta$ be a Pisot number with minimal polynomial $P$, and let $c=1/P'(\theta)$. Then $c>0$, and there are integers $e_n$, $n\in\Z$, with $\sum_{n\in\Z}|c\theta^n-e_n|=\Lambda(\theta)$. In particular $\Lambda^*(\theta)\le\Lambda(\theta)$.
+\end{lemma}
+
+\begin{proof}
+Let $\theta=\theta_1,\theta_2,\dots,\theta_D$ be the zeros of $P$. They are simple, and $\theta$ is the largest real zero; so $P'(\theta)>0$. Put $g_n=c\theta^n$ for $n<0$ and $g_n=-\sum_{j\ge2}\theta_j^n/P'(\theta_j)$ for $n\ge0$. We have $1/P(z)=\sum_j\frac1{P'(\theta_j)(z-\theta_j)}$. On $|z|=1$ we expand the term with $j=1$ in powers of $z/\theta$ and the other terms in powers of $\theta_j/z$. This gives $1/P(z)=-\sum_{n\in\Z}g_nz^{-n-1}$, and so $\sum_n|g_n|=\Lambda(\theta)$. Let $e_n=c\theta^n-g_n$. Then $e_n=0$ for $n<0$. For $n\ge0$ the number $e_n=\sum_j\theta_j^n/P'(\theta_j)$ is the coefficient of $z^{-n-1}$ in the expansion of $1/P$ at infinity, and this is an integer because $P$ is monic with integer coefficients.
+\end{proof}
+
+\begin{lemma}\label{l:values}
+Let $\theta$ be a Pisot number with minimal polynomial $P$.
+\begin{itemize}
+\item[(a)] If all other zeros of $P$ are positive, then $\Lambda(\theta)=1/|P(1)|$. In particular $\Lambda(N)=\frac1{N-1}$ for integers $N\ge2$.
+\item[(b)] Let $P=x^2-Ax-B$ with integers $1\le B\le A$. Then $\Lambda(\theta)=\dfrac A{\Delta(\Delta-B-1)}$, where $\Delta=\sqrt{A^2+4B}$.
+\end{itemize}
+\begin{itemize}
+\item[(c)] Let $D\ge2$, let $A,a_0,\dots,a_{D-2}$ be integers with $a_0\neq0$, and put $s=|a_0|+\dots+|a_{D-2}|$. If $A>1+s$, then $x^D-Ax^{D-1}+\sum_{j\le D-2}a_jx^j$ is the minimal polynomial of a Pisot number $\theta$, and $|\theta-A|\le s/\theta$ and $\Lambda(\theta)\le\frac1{A-1-s}$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) On $|z|=1$ the series $-\frac1{z-\theta}=\sum_{m\ge0}\theta^{-m-1}z^m$ and $\frac1{z-\theta_j}=\sum_{n\ge0}\theta_j^nz^{-n-1}$, $j\ge2$, have nonnegative coefficients. So $-1/P$ has nonnegative coefficients, and their sum is $-1/P(1)$.
+
+(b) The zeros are $\theta=\frac{A+\Delta}2$ and $\theta'=\frac{A-\Delta}2$. We have $\theta'\in(-1,0)$ because $P(0)=-B<0<1+A-B=P(-1)$, and $P'(\theta)=\Delta=-P'(\theta')$. So in the proof of Lemma~\ref{l:salem} we have $g_n=\theta^n/\Delta$ for $n<0$ and $g_n=\theta'^n/\Delta$ for $n\ge0$, and
+\[
+\Lambda(\theta)=\frac1\Delta\Bigl(\frac1{\theta-1}+\frac1{1+\theta'}\Bigr)=\frac1\Delta\cdot\frac{\theta+\theta'}{(\theta-1)(1+\theta')}=\frac A{\Delta(\Delta-B-1)} .
+\]
+
+(c) Let $P$ be the polynomial. On $|z|=1$ we have $|P(z)+Az^{D-1}|\le1+s<|Az^{D-1}|$. By Rouch\'e's theorem $P$ has $D-1$ zeros in $|z|<1$ and none on $|z|=1$. So there is exactly one zero $\theta$ with $|\theta|>1$; it is real, and $\theta>1$ because $P(1)\le1-A+s<0$. If $P=FG$ with monic polynomials $F,G$ with integer coefficients and $F(\theta)\ne0$, then all zeros of $F$ have modulus less than $1$. If $F$ is not constant, the integer $F(0)$ has modulus less than $1$, so $F(0)=0$ and $a_0=P(0)=0$, a contradiction. So $P$ is irreducible (this is Perron's criterion) and $\theta$ is a Pisot number. From $P(\theta)=0$ we get $\theta-A=-\sum_{j\le D-2}a_j\theta^{j-D+1}$ and $|\theta-A|\le s/\theta$. Finally, on $|z|=1$ write $P(z)=-Az^{D-1}(1-R(z))$, where $R(z)=\frac1A\bigl(z+\sum_{j\le D-2}a_jz^{j-D+1}\bigr)$. The sum of the moduli of the coefficients of $R$ is $\frac{1+s}A<1$, and this norm is submultiplicative. So $1/P=-A^{-1}z^{1-D}\sum_{m\ge0}R^m$ has norm at most $A^{-1}(1-\frac{1+s}A)^{-1}=\frac1{A-1-s}$.
+\end{proof}
+
+\begin{lemma}\label{l:field}
+If $\theta$ is a Pisot number and $n\ge1$, then $\Q(\theta^n)=\Q(\theta)$. So if $\theta_1,\theta_2$ are Pisot numbers with $\Q(\theta_1)\neq\Q(\theta_2)$, then $\log\theta_1/\log\theta_2\notin\Q$.
+\end{lemma}
+
+\begin{proof}
+Let $\sigma$ be an embedding of $\Q(\theta)$ into $\mathbb C$ with $\sigma(\theta^n)=\theta^n$. Then $|\sigma(\theta)|=\theta>1$, and so $\sigma(\theta)=\theta$. Hence $\theta^n$ has as many conjugates as $\theta$. If $\log\theta_1/\log\theta_2\in\Q$, then $\theta_1^m=\theta_2^n$ for some $m,n\ge1$, and $\Q(\theta_1)=\Q(\theta_1^m)=\Q(\theta_2^n)=\Q(\theta_2)$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{t:pisot}(i)}
+By hypothesis there are $c,c'>0$ with
+\[
+L:=\sum_{n\in\Z}\norm{c\,a^{-n}}+\sum_{n\in\Z}\norm{c'\,b^{-n}}<1 .
+\]
+Let $e_n$ be an integer nearest to $ca^{-n}$, and let $g_n=ca^{-n}-e_n$, so that $|g_n|=\norm{ca^{-n}}$. There is $n_0$ with $e_n=0$ for all $n\le-n_0$. For $k\ge0$ put $t_k=ca^{-k}/(1-a)$. If $x=(1-a)\sum_{j\ge0}\omega_ja^j\in C_a$, then
+\begin{equation}\label{eq:mod1}
+t_kx=\sum_{j\ge0}\omega_j\,ca^{-(k-j)}=\sum_{j\ge0}\omega_jg_{k-j}+\sum_{0\le j<k+n_0}\omega_je_{k-j}\ \in\ \sum_{j\ge0}\omega_jg_{k-j}+\Z .
+\end{equation}
+The last series lies between $-\sum_n\max(-g_n,0)$ and $\sum_n\max(g_n,0)$. So there is an interval $J_1$ of length $\sum_n\norm{ca^{-n}}$, which does not depend on $k$, with $t_kC_a\subset J_1+\Z$ for all $k\ge0$. In the same way there is an interval $J_2$ of length $\sum_n\norm{c'b^{-n}}$ with $s_lC_b\subset J_2+\Z$ for all $l\ge0$, where $s_l=c'b^{-l}/(1-b)$.
+
+Let $\eta=\frac{1-L}4$. If $\lambda>0$ and $|t_k\lambda-s_l|<\eta$, then for $x\in C_a$ and $y\in C_b\subset[0,1]$
+\[
+t_k(x+\lambda y)=t_kx+s_ly+(t_k\lambda-s_l)y\in J+\Z,\qquad J:=J_1+J_2+[-\eta,\eta].
+\]
+So
+\begin{equation}\label{eq:miss}
+t_kD(\lambda)\subset J+\Z,\qquad |J|=L+2\eta=\tfrac{1+L}2<1 .
+\end{equation}
+
+\emph{Choice of $\lambda$.} By Lemma~\ref{l:dense} (with $a$ and $b$ interchanged) the numbers $s_l/t_k$ with $k,l\ge N$ are dense in $(0,\infty)$ for every $N$. So we can choose closed intervals $[1,2]=I_0\supset I_1\supset I_2\supset\dots$ and integers $k_1<k_2<\dots$ and $l_1,l_2,\dots$ such that $|t_{k_i}\lambda-s_{l_i}|<\eta$ for all $\lambda\in I_i$: if $I_{i-1}$ is given, take $k_i>k_{i-1}$ and $l_i$ such that $s_{l_i}/t_{k_i}$ lies in the interior of $I_{i-1}$, and let $I_i\subset I_{i-1}$ be a short closed interval around this point. Let $\lambda$ be a common point of all $I_i$. Then \eqref{eq:miss} holds for $k=k_1,k_2,\dots$.
+
+\emph{Conclusion.} For $u\in\R$ and $k=k_i$ the map $z\mapsto t_kz$ sends $[u,u+\frac1{t_k})$ onto a half-open interval of length $1$. By \eqref{eq:miss} and $|J|<1$ we get $|D(\lambda)\cap[u,u+\frac1{t_k})|\le|J|\cdot\frac1{t_k}$. As $t_{k_i}\to\infty$, no point $u$ is a density point of $D(\lambda)$, and by Lebesgue's theorem $|D(\lambda)|=0$. So there is a null scaling, and the claim follows from Theorem~\ref{t:01}(a).\qed
+
+\subsection{Proof of Theorem~\ref{t:pisot}(ii)}
+Since $D(-\lambda)=D(\lambda)-\lambda$, let $\lambda>0$. The hypothesis is $ab\ge(1-2a)(1-2b)$.
+
+\emph{Claim: if $1-2a\le\lambda\le\frac1{1-2b}$, then $D(\lambda)=[0,1+\lambda]$.} Let $I$ and $I'$ be intervals of the constructions of $C_a$ and $\lambda C_b$, of lengths $\ell$ and $\ell'$, such that
+\begin{equation}\label{eq:sizes}
+(1-2a)\ell\le\ell'\qquad\text{and}\qquad(1-2b)\ell'\le\ell .
+\end{equation}
+For $I=[0,1]$ and $I'=[0,\lambda]$ this holds by assumption. If $I$ is replaced by its two parts, which have length $a\ell$ and a gap of length $(1-2a)\ell\le\ell'$ between them, then the two sums with $I'$ cover $I+I'$. If $I'$ is replaced by its two parts, then the two sums with $I$ cover $I+I'$ as well. If $(1-2b)\ell'\le a\ell$, we split $I$, and \eqref{eq:sizes} holds for the lengths $a\ell,\ell'$. Otherwise $b\ell'>\frac{ab}{1-2b}\ell\ge(1-2a)\ell$, we split $I'$, and \eqref{eq:sizes} holds for the lengths $\ell,b\ell'$. So we can continue forever. The quotient $\ell/\ell'$ stays bounded from above and below, so both lengths tend to $0$. Hence every point of $[0,1+\lambda]$ is a sum of a point of $C_a$ and a point of $\lambda C_b$.
+
+Now let $\lambda>0$ be arbitrary. Choose $j\ge0$ with $\lambda b^j<1-2a$ and then the least $i\ge1$ with $\rho:=\lambda b^ja^{-i}\ge1-2a$. Then $\rho<\frac{1-2a}a\le\frac b{1-2b}<\frac1{1-2b}$. By the claim $a^iC_a+\lambda b^jC_b=a^iD(\rho)$ is an interval. The set $D(\lambda)$ is a union of $2^{i+j}$ translates of it.\qed
+
+\subsection{Proof of Corollary~\ref{c:examples}}
+By Lemma~\ref{l:values}(c) with $s=1$ the numbers $\alpha_D^\pm$ and $\beta_D$ are Pisot numbers of degree $D$, and $\Lambda(\alpha_D^\pm)\le\frac13$, $\Lambda(\beta_D)\le\frac12$. By Lemma~\ref{l:values}(b), $\Lambda\bigl(\frac{3+\sqrt{13}}2\bigr)=\frac3{13-2\sqrt{13}}<0.519$ and $\Lambda(2+\sqrt5)=\frac4{20-4\sqrt5}<0.362$, where $2+\sqrt5$ is a zero of $x^2-4x-1$. With $\Lambda(3)=\frac12$ and $\Lambda(4)=\frac13$ the sums $\Lambda(1/a)+\Lambda(1/b)$ are at most
+\[
+\tfrac12+\tfrac13,\qquad\tfrac13+\tfrac12,\qquad0.519+0.362,\qquad0.519+\tfrac13,
+\]
+respectively, and all are less than $1$. By Lemma~\ref{l:salem} the hypothesis of Theorem~\ref{t:pisot}(i) holds, once we know that $\log b/\log a\notin\Q$. This follows from Lemma~\ref{l:field}: the fields $\Q$ and $\Q(\alpha_D^\pm)$, $\Q$ and $\Q(\beta_D)$, $\Q(\sqrt{13})$ and $\Q(\sqrt5)$, $\Q(\sqrt{13})$ and $\Q(\alpha_D^+)$ are different; in the last case the degrees are different if $D\ge3$, and $\alpha_2^+=\frac{5+\sqrt{21}}2$.
+
+\emph{Dimensions.} The polynomial $x^{D-1}(x-5)+1$ is positive for $x\ge5$, so $\alpha_D^+<5$; in the same way $\beta_D<4$; and $5<\alpha_D^-<5.2$ by Lemma~\ref{l:values}(c), because $x^{D-1}(x-5)-1$ is negative at $x=5$. By the same lemma all these numbers are greater than $3$, as are $\frac{3+\sqrt{13}}2=3.302\ldots$ and $2+\sqrt5=4.236\ldots$. Now
+\[
+\tfrac{\log2}{\log3}+\tfrac{\log2}{\log5.2}>1.05,\qquad\tfrac{\log2}{\log4}+\tfrac{\log2}{\log4}=1,\qquad\tfrac{\log2}{\log3.303}+\tfrac{\log2}{\log4.237}>1.06,\qquad\tfrac{\log2}{\log3.303}+\tfrac{\log2}{\log5}>1.01 .
+\]
+So $d_a+d_b>1$ in all cases; for $(4,\beta_D)$ we use $\beta_D<4$.
+
+For the last pair, $\bigl(\frac1a-2\bigr)\bigl(\frac1b-2\bigr)=(\sqrt2-1)\frac{\sqrt5-1}2<1$, the fields $\Q(\sqrt2)$ and $\Q(\sqrt5)$ are different, and both numbers are less than $4$.\qed
+
+\begin{remark}\label{r:multipliers}
+The bound $\Lambda^*\le\Lambda$ is not always sharp. For $\theta=3+\sqrt5$ we have $\Lambda(\theta)=1$ by Lemma~\ref{l:values}(a), because $P=x^2-6x+4$. But for $c=(\theta-1)/P'(\theta)=\frac{2+\sqrt5}{2\sqrt5}$ and $c'=\frac{\sqrt5-2}{2\sqrt5}$ the number $c\theta^n+c'(3-\sqrt5)^n$ is an integer for every $n\ge0$. So $\Lambda^*(\theta)\le\frac{c}{\theta-1}+\frac{c'}{1-(3-\sqrt5)}=\frac1{\sqrt5}$, and Theorem~\ref{t:pisot}(i) applies to the pair $(\frac1a,\frac1b)=(3,3+\sqrt5)$, for which $d_a+d_b>1$.
+\end{remark}
+
+\begin{remark}\label{r:silver}
+Let $\frac1a=1+\sqrt2$ and let $q=\frac1b\ge3$ be an integer. Then $\log b/\log a\notin\Q$ by Lemma~\ref{l:field}, and $d_a+d_b>1$ if and only if $q\le25$. Here $\bigl(\frac1a-2\bigr)\bigl(\frac1b-2\bigr)=(\sqrt2-1)(q-2)$ and $\Lambda(1/a)+\Lambda(1/b)=\frac{2+\sqrt2}4+\frac1{q-1}$. So for $q=3,4$ all sums $C_a+\lambda C_b$, $\lambda\in\Rs$, contain intervals by Theorem~\ref{t:pisot}(ii), and for $8\le q\le25$ they are null sets for a dense $G_\delta$ set of $\lambda$ by Theorem~\ref{t:pisot}(i). For $q=5,6,7$ part (ii) does not apply, and we have not found multipliers for which part (i) applies.
+\end{remark}
+
+\begin{remark}\label{r:digits}
+The proof of Theorem~\ref{t:pisot}(i) works for other digits. Let $\theta_1,\theta_2$ be Pisot numbers with $\log\theta_1/\log\theta_2\notin\Q$, let $D_1,D_2\subset\Z$ be finite sets with at least two elements, let $w_i=\max D_i-\min D_i$ and $K_i=\{\sum_{j\ge0}d_j\theta_i^{-j}:d_j\in D_i\}$. If $w_1\Lambda^*(\theta_1)+w_2\Lambda^*(\theta_2)<1$, then $|K_1+\lambda K_2|=0$ for all $\lambda$ in a dense $G_\delta$ subset of $\Rs$. (Translate $K_i$ so that $\min D_i=0$; then the last series in \eqref{eq:mod1} lies in an interval of length $w_i\sum_n\norm{c\theta_i^n}$ that does not depend on $k$, and $|t_k\lambda-s_l|<\eta$ is replaced by $|t_k\lambda-s_l|\max K_2<\eta$. For $\lambda<0$ replace $D_2$ by $-D_2$, and use Remark~\ref{r:general}.) For integers $\theta_1,\theta_2$ this is contained in \cite[Theorem~3.2]{An}.
+\end{remark}
+
+\section{Pairs below the thickness line}\label{s:below}
+
+\subsection{Return sets}
+Put $K_a=C_a-\frac12$, $\alpha=\frac{1-a}2$, $K_b=C_b-\frac12$ and $\beta=\frac{1-b}2$. Then
+\[
+K_a=\Bigl\{\sum_{j\ge0}\pm\alpha a^j\Bigr\},\qquad K_b=\Bigl\{\sum_{j\ge0}\pm\beta b^j\Bigr\},\qquad C_a+\mu C_b=\frac{1+\mu}2+K_a+\mu K_b .
+\]
+On $(0,\infty)\times\R$ consider the four maps
+\[
+A_\pm(\mu,c)=\Bigl(\frac\mu a,\ \frac{c\mp\alpha}a\Bigr),\qquad B_\pm(\mu,c)=\bigl(b\mu,\ c\mp\beta\mu\bigr).
+\]
+They correspond to the choice of the first sign in $K_a$ and in $K_b$. We call a nonempty bounded set $\cR\subset(0,\infty)\times\R$ a \emph{return set} for $(a,b)$ if $\mu$ is bounded away from $0$ on $\cR$ and every point of $\cR$ is mapped into $\cR$ by some nonempty composition of these four maps. For affine Cantor sets, return sets are closely related to the recurrent compact sets of \cite{MY}, for which every point has to be mapped into the interior. The first statement of the next lemma is part of a description of $K-sK'$ by such sequences of maps, which is due to Pourbarat; see \cite{Pou5} and \cite[Section~1]{Pou4}.
+
+\begin{lemma}\label{l:return}
+Let $\cR$ be a return set for $(a,b)$. Then $c\in K_a+\mu K_b$ for every $(\mu,c)\in\cR$. If moreover $\log b/\log a\notin\Q$ and $\cR$ has an interior point, then $C_a+\lambda C_b$ contains an interval for every $\lambda\in\Rs$.
+\end{lemma}
+
+\begin{proof}
+Let $(\mu,c)\in\cR$. By assumption there is an infinite sequence of maps $A_\pm,B_\pm$ such that infinitely many of the successive images of $(\mu,c)$ lie in $\cR$. If $(\mu',c')$ is the image after $n$ maps of type $A$ and $m$ maps of type $B$, then
+\[
+c=\sum_{j<n}\pm\alpha a^j+\mu\sum_{j<m}\pm\beta b^j+a^nc',\qquad\mu'=\mu\,b^ma^{-n},
+\]
+where the signs are those of the maps; this follows by induction on $n+m$. For the images in $\cR$ the number $\mu'$ stays between two positive constants. Since $n+m\to\infty$, both $n$ and $m$ tend to infinity, and $a^nc'\to0$ because $c'$ is bounded. So $c\in K_a+\mu K_b$.
+
+If $\cR$ has an interior point, then for all $\mu$ in some open interval the set $K_a+\mu K_b$, and hence $C_a+\mu C_b$, contains an interval. By Corollary~\ref{c:open} this holds for every $\mu\in\Rs$.
+\end{proof}
+
+By Lemma~\ref{l:return}, a pair with a null scaling and with $\log b/\log a\notin\Q$ has no return set with interior points. In particular, this holds for all multiplicatively independent integers $\frac1a,\frac1b\ge3$, and so no computation as below can succeed for $(\frac13,\frac14)$.
+
+\subsection{Two return sets}
+The following statement was verified by computer. Let
+\[
+Q_0=\{(0.2826,\,0.3755)\}\qquad\text{and}\qquad Q_1=[0.28077,\,0.28079]\times[0.37608,\,0.37610].
+\]
+
+\begin{proposition}\label{p:computed}
+Let $Q$ be $Q_0$ or $Q_1$. There are numbers $M_0<M_1<\dots<M_{9602}$ with $M_0=0.30119421$ and $M_{9602}=3.32057938$, and for every $k$ with $0\le k<9602$ a finite union $R_k$ of closed intervals, all with end points in $10^{-8}\Z$, such that the set $\cR=\bigcup_k[M_k,M_{k+1}]\times R_k$ has the following property.
+\begin{itemize}
+\item[\textup{(P)}] For every $k$ and every $c\in R_k$ there is one of the four maps that sends $(\mu,c)$ into $\cR$ for all $\mu\in[M_k,M_{k+1}]$ and all $(a,b)\in Q$.
+\end{itemize}
+Every $R_k$ contains an interval of length at least $0.2$. If $M_k\le1\le M_{k+1}$, then $R_k$ contains $[-0.9998,0.9998]$ in the case $Q=Q_0$, and $[-0.9997,0.9997]$ in the case $Q=Q_1$.
+\end{proposition}
+
+\begin{proof}[Verification]
+All numbers are integer multiples of $10^{-8}$, and the program \texttt{return\_set.py} that accompanies this paper uses exact integer arithmetic. The grid is $M_{k+1}=M_k+10^{-8}\lfloor10^8M_k/4000\rfloor$. To check (P) for given sets $R_k$, let $S$ be the intersection of the sets $R_j$ over all $j$ for which $[M_j,M_{j+1}]$ meets the smallest interval that contains $\mu/a$ for all $\mu\in[M_k,M_{k+1}]$ and $(a,b)\in Q$; this interval has to be contained in $[M_0,M_{9602}]$. If $[l,r]$ is one of the intervals of $S$ and
+\[
+\pm\alpha+al\le c\le\pm\alpha+ar\qquad\text{for all }(a,b)\in Q,
+\]
+then $A_\pm$ sends $(\mu,c)$ into $\cR$ for all $\mu\in[M_k,M_{k+1}]$ and $(a,b)\in Q$. Both bounds are affine functions of $a$, so it is enough to look at the end points of the range of $a$. For $B_\pm$ one uses the intervals $[M_j,M_{j+1}]$ that meet the range of $b\mu$, and the condition $l\pm\beta\mu\le c\le r\pm\beta\mu$ for all $\mu\in[M_k,M_{k+1}]$ and $(a,b)\in Q$. The end points of the resulting intervals of $c$ are rounded to integers in the safe direction, and the program tests whether their union contains $R_k$.
+
+The sets $R_k$ are found by the same procedure: start with the intervals $|c|\le\frac{1+\mu}2$, slightly enlarged, and remove from each $R_k$ again and again all points that do not pass the test, until nothing changes. This takes $22$ rounds for $Q_0$ and $19$ rounds for $Q_1$, and leaves $16\,907$ and $19\,094$ intervals. The final test does not depend on how the sets were found. A second test in exact rational arithmetic uses only the numbers $M_k$ and the end points of the sets $R_k$: every $R_k$ is cut at all points at which the image of a box can touch the boundary of $\cR$, and for each of the resulting $136\,397$ boxes for $Q_0$, and $285\,944$ boxes for $Q_1$, one of the four maps is found for which the smallest rectangle that contains the images for all $(a,b)\in Q$ is contained in $\cR$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:below}]
+We have $a=\frac{1413}{5000}$ and $b=\frac{751}{2000}$. Since $a,b>\frac14$, we have $d_a,d_b>\frac12$. If $\log b/\log a$ were rational, then $a^m=b^n$ for some $m,n\ge1$, that is, $1413^m\,2000^n=751^n\,5000^m$. This is impossible, because the prime number $751$ divides none of $1413$, $2000$ and $5000$. Moreover $\tau(C_a)\tau(C_b)=\frac{ab}{(1-2a)(1-2b)}=\frac{353721}{360884}=0.980\ldots$. By (P) the set $\cR$ of Proposition~\ref{p:computed} for $Q_0$ is a return set for $(a,b)$, and it has interior points. So Lemma~\ref{l:return} shows that $C_a+\lambda C_b$ contains an interval for every $\lambda\in\Rs$, and for $\mu=1$ it gives $C_a+C_b=1+K_a+K_b\supset[1-0.9998,\,1+0.9998]$.
+\end{proof}
+
+By \cite[Theorem~D]{MO} we have $C_a+C_b\neq[0,2]$ in Theorem~\ref{t:below}.
+
+\begin{remark}[Pisot numbers below the thickness line]\label{r:pisotbelow}
+Let $\theta=\frac{3+\sqrt{17}}2$, let $\rho=2.6589\ldots$ be the real zero of $x^3-2x^2-x-2$, and for $n\ge6$ let $\theta_n$ be the largest real zero of $P_n=x^n(x^2-3x-2)+1$. Let $\frac1b=\rho$, and let $\frac1a$ be $\theta$ or one of the numbers $\theta_n$, $n\ge6$. \emph{Then $\frac1a$ and $\frac1b$ are Pisot numbers, $\log b/\log a\notin\Q$, $d_a+d_b>1$, the pair $(a,b)$ lies below the thickness line, and $C_a+\lambda C_b$ contains an interval for every $\lambda\in\Rs$.} So there is no null scaling for these pairs, although $\nu^\lambda$ is singular for a dense set of $\lambda$ by \cite[Theorem~4.1]{NPS}.
+
+\emph{Proof.} The numbers $\theta$ and $\frac{3-\sqrt{17}}2=-0.56\ldots$ are the zeros of $x^2-3x-2$; so $\theta$ is a Pisot number. The polynomial $x^3-2x^2-x-2$ has a negative value at its local maximum $\frac{2-\sqrt7}3$. So it has only one real zero $\rho$, and the other two zeros are complex conjugate numbers of modulus $\sqrt{2/\rho}<1$. It has no rational zero, so $\rho$ is a Pisot number of degree $3$. For $|z|=1$, $z=e^{it}$, we have $|z^2-3z-2|^2=18+6\cos t-8\cos^2t\ge4$. By Rouch\'e's theorem $P_n$ has $n+1$ zeros in $|z|<1$, one zero $\theta_n$ in $|z|>1$ and no zero on $|z|=1$. As $P_n(0)=1$, a monic factor of $P_n$ with integer coefficients and positive degree cannot have all its zeros in $|z|<1$. So $P_n$ is irreducible, and $\theta_n$ is a Pisot number of degree $n+2$.
+
+The signs of $x^2-3x-2$ and of $x^3-2x^2-x-2$ at the end points show that $\frac1\theta\in(0.28077,0.28079)$ and $\frac1\rho\in(0.37608,0.37610)$. For $x_0=1/0.28079$ and $n\ge6$ we have $x_0^2-3x_0-2<0$ and $P_n(x_0)\le P_6(x_0)<0$, while $P_n(\theta)=1$. So $x_0<\theta_n<\theta$, and $\frac1{\theta_n}\in(0.28077,0.28079)$. Hence all pairs $(a,b)$ in question belong to $Q_1$. For $(a,b)\in Q_1$ we have $a,b>\frac14$, so $d_a+d_b>1$, and $\tau(C_a)\tau(C_b)<0.973$, because $\tau(C_a)$ increases with $a$. By Lemma~\ref{l:field} the powers of a Pisot number have the same degree as the number itself. The degree of $\rho$ is $3$, and the degrees of $\theta$ and $\theta_n$ are $2$ and $n+2\ge8$; so no power of $\frac1a$ is a power of $\frac1b$, and $\log b/\log a\notin\Q$. By Proposition~\ref{p:computed} for $Q_1$ and Lemma~\ref{l:return} the sum $C_a+\lambda C_b$ contains an interval for every $\lambda\in\Rs$.\qed
+\end{remark}
+
+\section{A computable ratio}\label{s:ratio}
+
+\subsection{The exceptional set}
+For $\ell\in\{1,2,\dots\}$ let $G_\ell$ be the set of all $\beta>1$ with
+\[
+\liminf_{N\to\infty}\frac1N\,\min_{1\le t\le\beta}\#\bigl\{0\le n<N:\ \norm{t\beta^n}\ge\tfrac1\ell\bigr\}>\frac1\ell .
+\]
+The exceptional set in the proof of \cite[Theorem~1.3]{Sh} is
+\begin{equation}\label{eq:E}
+E=\Bigl\{x\in(0,1):\ x^{-k}\notin\bigcup_{\ell\ge1}G_\ell\ \text{ for some integer }k\ge1\Bigr\}.
+\end{equation}
+It has Hausdorff dimension $0$. All decimal numbers in this section are exact.
+
+\subsection{Integers close to a geometric progression}
+Let $\beta\ge2$ and $t\ge1$. Let $m_n$ be an integer nearest to $t\beta^n$ and $\eps_n=t\beta^n-m_n$, so that $|\eps_n|=\norm{t\beta^n}\le\frac12$. If $t\beta^n<\frac32$, then $m_n\geq1\ge\frac23t\beta^n$, and otherwise $m_n\ge t\beta^n-\frac12\ge\frac23t\beta^n$. Since $t\beta^{n+1}\ge2$, we also have $m_{n+1}\le\frac54t\beta^{n+1}$, and so $m_{n+1}\le2\beta m_n$. From $m_{n+1}-\beta m_n=\beta\eps_n-\eps_{n+1}$ we get
+\begin{equation}\label{eq:rec}
+\Bigl|m_{n+2}-\frac{m_{n+1}^2}{m_n}\Bigr|\le4\beta^2\max_{n\le j\le n+2}|\eps_j|,\qquad
+\Bigl|\beta-\frac{m_{n+1}}{m_n}\Bigr|\le\tfrac34(\beta+1)\beta^{-n}.
+\end{equation}
+For the first bound write the left side as $(m_{n+2}-\beta m_{n+1})-\frac{m_{n+1}}{m_n}(m_{n+1}-\beta m_n)$ and use $(\beta+1)(1+2\beta)\le4\beta^2$. For the second bound use $m_n\ge\frac23t\beta^n$.
+
+\subsection{Coverings}\label{ss:cover}
+Let $J=[2.07,2.17]$ and, for $k\ge1$, $K_k=4\cdot5^k$ and $\ell_k=10K_k$. Let $\theta\in J$ and $\beta=\theta^k$. Then $\beta\ge2$ and $4\beta^2<K_k$, because $2.17^2<5$. Let $N\ge40$, and suppose that for some $t\in[1,\beta]$ fewer than $2N/\ell_k$ of the numbers $0\le n<N$ satisfy $\norm{t\beta^n}\ge1/\ell_k$; we call these $n$ \emph{free}. Take the integers $m_n$ for this $t$. We have $m_0,m_1\le\beta^2+\frac12$, and so $m_0,m_1\le5^k$. If none of $n,n+1,n+2$ is free, then by \eqref{eq:rec} the integer $m_{n+2}$ has distance less than $\frac1{10}$ from $m_{n+1}^2/m_n$, so it is determined by $m_n$ and $m_{n+1}$. In every case this distance is at most $K_k/2$, which leaves at most $K_k+1$ possibilities for $m_{n+2}$. A free index affects at most three of the numbers $n$. So $(m_0,\dots,m_{N-1})$ belongs to a finite set of sequences that can be listed and has at most
+\begin{equation}\label{eq:count}
+25^k\sum_{p<2N/\ell_k}\binom Np(K_k+1)^{3p}\ \le\ 25^k\cdot2.07^{kN/2}
+\end{equation}
+elements. Indeed, let $\kappa=2/\ell_k=1/(5K_k)\le\frac1{100}$. By the entropy bound $\sum_{p\le\kappa N}\binom Np\le e^{\kappa(1+\log(1/\kappa))N}$ the left side of \eqref{eq:count} is at most $25^ke^{h_kN}$ with $h_k=\frac{1+\log(5K_k)+3\log(K_k+1)}{5K_k}$. The numbers $h_k$ decrease in $k$ and $h_1<0.15$, while $\frac12\log2.07>0.36$.
+
+By \eqref{eq:rec} we also have
+\[
+\Bigl|\theta^k-\frac{m_{N-1}}{m_{N-2}}\Bigr|\le\rho_{k,N}:=\tfrac34(2.17^k+1)\,2.07^{-k(N-2)} .
+\]
+For a given sequence this inequality describes an interval of $\theta\in J$ of length at most $2\rho_{k,N}$, because the derivative of $\theta^k$ is at least $1$. We enlarge it to an open interval with rational end points of length at most $3\rho_{k,N}$. Let $U_{k,N}$ be the union of these open intervals over all sequences in the list. A list of the intervals can be computed from $k$ and $N$. The sum of their lengths is at most
+\begin{equation}\label{eq:length}
+3\rho_{k,N}\cdot25^k\cdot2.07^{kN/2}\ \le\ \tfrac32\,\gamma^k\bigl(\tfrac7{10}\bigr)^{k(N-40)},\qquad\gamma:=625\cdot2.07^{-20}<\tfrac1{3000}.
+\end{equation}
+Here we used $\frac32(2.17^k+1)\le5^k$, $2.07^2<5$ and $2.07^{-1/2}<\frac7{10}$. By construction:
+\begin{equation}\label{eq:good}
+\text{if }\theta\in J\setminus U_{k,N},\text{ then }\#\{0\le n<N:\norm{t\theta^{kn}}\ge\tfrac1{\ell_k}\}\ge\tfrac{2N}{\ell_k}\ \text{ for every }t\in[1,\theta^k].
+\end{equation}
+
+\subsection{Bisection}\label{ss:bisection}
+For an interval $I\subset J$ let $F(I)=\sum_{k\ge1}\sum_{N\ge40}|U_{k,N}\cap I|$, and for $s\ge0$ let $F_s(I)$ be the part of this sum with $k\le s$ and $N\le40+s$. If the end points of $I$ are rational, then $F_s(I)$ is a rational number that can be computed. By \eqref{eq:length},
+\[
+F(J)\le\tfrac32\sum_{k\ge1}\frac{\gamma^k}{1-0.7^k}\le\frac{5\gamma}{1-\gamma}\le\frac1{500},\qquad 0\le F(I)-F_s(I)\le\frac{5\gamma}{1-\gamma}\bigl(\gamma^s+0.7^{s+1}\bigr)\le\tfrac1{250}\bigl(\tfrac7{10}\bigr)^s .
+\]
+Start with $I_0=J$. Given $I_j$, compute $F_{4j}$ of its two closed halves, and let $I_{j+1}$ be the half with the smaller value, or the left half if the values are equal. So $|I_j|=2^{-j}/10$. The value of $F_{4j}$ on $I_{j+1}$ is at most $\frac12F_{4j}(I_j)$. Hence
+\[
+F(I_{j+1})\le\tfrac12F(I_j)+\tfrac1{250}\bigl(\tfrac7{10}\bigr)^{4j},\qquad
+\frac{F(I_{j+1})}{|I_{j+1}|}\le\frac{F(I_j)}{|I_j|}+\frac2{25}\,2^{-j},
+\]
+because $0.7^4<\frac14$. Since $F(I_0)/|I_0|\le\frac1{50}$, we get
+\begin{equation}\label{eq:ratio}
+\frac{F(I_j)}{|I_j|}\le\frac1{50}+\frac4{25}<1\qquad\text{for all }j\ge0 .
+\end{equation}
+Let $\theta^*$ be the common point of the intervals $I_j$ and $a^*=1/\theta^*$. These numbers are computable, and $a^*\in[\frac{100}{217},\frac{100}{207}]$. If $\theta^*$ belonged to one of the open sets $U_{k,N}$, then $I_j\subset U_{k,N}$ for large $j$ and $F(I_j)\ge|I_j|$, against \eqref{eq:ratio}. So $\theta^*\notin U_{k,N}$ for all $k\ge1$ and $N\ge40$. By \eqref{eq:good}, the lower limit in the definition of $G_{\ell_k}$ is at least $2/\ell_k$ for $\beta=(\theta^*)^k$. Hence
+\begin{equation}\label{eq:notE}
+(a^*)^{-k}=(\theta^*)^k\in G_{\ell_k}\qquad\text{for every }k\ge1,
+\end{equation}
+and $a^*\notin E$.
+
+\subsection{Proof of Theorem~\ref{t:ratio}}
+We have constructed $a^*$. The systems $\{a^*x,a^*x+1-a^*\}$ and $\{bx,bx+1-b\}$ satisfy the strong separation condition, their attractors are $C_{a^*}$ and $C_b$, their similarity dimensions are $d_{a^*}$ and $d_b$, and their uniform self-similar measures are $\mu_{a^*}$ and $\mu_b$. So \cite[Theorem~1.3]{Sh}, with the exceptional set \eqref{eq:E}, shows that $\nu^\lambda_{a^*,b}$ has a density in $L^2(\R)$ for every $\lambda\in\Rs$, if $\log b/\log a^*\notin\Q$ and $d_{a^*}+d_b>1$. Since $\nu^\lambda_{a^*,b}$ is carried by $C_{a^*}+\lambda C_b$, this set has positive measure.
+
+Let $M\ge2$ be an integer. If $\log M/\log a^*$ were rational, then some power $(\theta^*)^k$, $k\ge1$, would be an integer, and $\norm{t(\theta^*)^{kn}}$ would vanish for $t=1$ and all $n\ge0$, against \eqref{eq:notE}. So $\log\frac1M/\log a^*\notin\Q$. Since $a^*\ge\frac{100}{217}$, we have $d_{a^*}+d_{1/M}\ge\frac{\log2}{\log2.17}+\frac{\log2}{\log M}$, and this is greater than $1$ for $3\le M\le722$. Finally $\theta^*\ge2.07$, so $(\theta^*-2)(M-2)\ge0.07\cdot15>1$ for $M\ge17$.\qed
+
+\begin{remark}
+The proof of \cite[Theorem~1.3]{Sh} uses \cite[Theorem~1.1]{NPS} for homogeneous systems with more than two maps; both papers say that the proof extends to this case. For $b>0.2854$ the theorem as it is stated in \cite{NPS} is enough. Indeed, $\mu_{a^*}$ is the convolution of two rescaled copies of $\mu_{(a^*)^2}$, which come from the even and from the odd digits. By \eqref{eq:notE} with $k=2$ and \cite[Proposition~2.3]{Sh}, the Fourier transform of $\mu_{(a^*)^2}$ is $O(|\xi|^{-\sigma})$ for some $\sigma>0$. The convolution of the second copy with $\mu_b\circ S_\lambda^{-1}$ has correlation dimension $1$ by \cite[Theorem~1.1]{NPS}, because $d_{(a^*)^2}+d_b\ge\frac{\log2}{2\log2.17}+d_b>1$. By \cite[Lemma~2.1]{Sh} the convolution of the two factors has a density in $L^2$.
+\end{remark}
+
+\begin{remark}\label{r:transc}
+\emph{One can choose $a^*$ transcendental. Then $\log b/\log a^*\notin\Q$ for every algebraic $b\in(0,\frac12)$, so Theorem~\ref{t:ratio} applies to every algebraic $b\in(0,\frac12)$ with $d_{a^*}+d_b>1$.} To see this, let $\zeta_1,\zeta_2,\dots$ be a computable list of all real algebraic numbers in $J$, and let $W_i\ni\zeta_i$ be open intervals with rational end points, computable from $i$, with $|W_i|\le2^{-i-9}$. Add $\sum_{i\ge1}|W_i\cap I|$ to $F(I)$, and the part of this sum with $i\le s$ to $F_s(I)$. Then $F(I_0)/|I_0|\le0.04$, and the additional error in step $j$ is at most $2^{-4j-9}$, which adds at most $2^{-4j-9}/|I_{j+1}|\le0.04\cdot8^{-j}$ to the bound for the quotient. So the quotient stays below $0.04+0.16+0.05<1$, and $\theta^*$ belongs to none of the sets $U_{k,N}$ and $W_i$. If $b$ is algebraic and $\log b/\log a^*\in\Q$, then a power of $a^*$ is algebraic, and so is $a^*$.\qed
+\end{remark}
+
+\section{A computable scaling for pairs of integers}\label{s:scaling}
+
+In this section $(p,q)$ is one of the pairs $(3,4)$, $(3,5)$, $(3,6)$. We have $d_{1/3}+d_{1/6}>1$, and so $\delta:=d_{1/p}+d_{1/q}-1>0$. For all other integers $3\le p<q$ the sum $d_{1/p}+d_{1/q}$ is at most the larger one of the numbers $d_{1/3}+d_{1/7}$ and $d_{1/4}+d_{1/5}$, and so it is less than $1$. Let $\hat\mu(\xi)=\int e^{-2\pi i\xi x}\,d\mu(x)$, and for $\lambda>0$ and $N\ge1$ let
+\[
+I_N(\lambda)=\int_{-N}^N|\hat\mu_{1/p}(\xi)|^2\,|\hat\mu_{1/q}(\lambda\xi)|^2\,d\xi,\qquad I(\lambda)=\lim_{N\to\infty}I_N(\lambda)\in[0,\infty].
+\]
+By Plancherel's theorem, if $I(\lambda)<\infty$, then $\nu^\lambda_{1/p,1/q}$ has a density $f$ with $\int f^2=I(\lambda)$.
+
+\begin{lemma}\label{l:energy}
+For every integer $r\ge3$ and every $R\ge1$ we have $\int_{-R}^R|\hat\mu_{1/r}(\xi)|^2\,d\xi\le2r\,R^{1-d_{1/r}}$.
+\end{lemma}
+
+\begin{proof}
+We have $|\hat\mu_{1/r}(\xi)|=\prod_{j\ge0}|\cos(\pi(1-\frac1r)r^{-j}\xi)|$. Let $n\ge1$ be the smallest integer with $r^n\ge(r-1)R$. Keep only the factors with $j<n$ and put $(1-\frac1r)\xi=r^{n-1}t$; then $|t|\le1$ for $|\xi|\le R$. What remains is the modulus of $2^{-n}\sum_me^{2\pi imt}$, where $m$ runs through $2^n$ different integers, the sums of different powers $r^0,\dots,r^{n-1}$. The square of this modulus has period $1$ and mean $2^{-n}$. So the integral is at most $\frac{r^n}{r-1}\cdot2\cdot2^{-n}=\frac2{r-1}(r^n)^{1-d_{1/r}}$. By the choice of $n$ we have $r^n\le r(r-1)R$, and $(r(r-1))^{1-d_{1/r}}\le r(r-1)$. The claim follows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:scaling}]
+\emph{Step 1 (the mean of $I$).} Let $\Lambda_1=\max(1,\lambda_1)$. In the range $2^kN<|\xi|\le2^{k+1}N$, $k\ge0$, we substitute $\eta=\lambda\xi$ in the integral over $\lambda$ and use Lemma~\ref{l:energy} for both factors. This gives
+\begin{align*}
+\int_{\lambda_0}^{\lambda_1}\bigl(I(\lambda)-I_N(\lambda)\bigr)\,d\lambda
+&\le\sum_{k\ge0}\frac1{2^kN}\cdot2p\,(2^{k+1}N)^{1-d_{1/p}}\cdot2q\,(2^{k+1}N\Lambda_1)^{1-d_{1/q}}\\
+&\le8pq\Lambda_1\sum_{k\ge0}(2^kN)^{-\delta}=\frac{8pq\Lambda_1}{1-2^{-\delta}}\,N^{-\delta}\le C_0N^{-\delta_0}\qquad(N\ge1)
+\end{align*}
+with rational numbers $C_0>0$ and $0<\delta_0\le\min(1,\delta)$ that can be computed; for example, by the concavity of $1-2^{-x}$ one can take $C_0=16pq\Lambda_1/\delta_0$. Since $I_1\le2$, the mean of $I$ over $[\lambda_0,\lambda_1]$ is at most $M_0:=2+C_0/(\lambda_1-\lambda_0)$. Moreover
+\begin{equation}\label{eq:lip}
+|I_N(\lambda)-I_N(\lambda')|\le2\pi N^2|\lambda-\lambda'|\qquad(\lambda,\lambda'>0),
+\end{equation}
+because $\mu_{1/q}$ is a probability measure on $[0,1]$ with mean $\frac12$, and so the derivative of $|\hat\mu_{1/q}|^2$ is at most $2\pi$ in modulus.
+
+\emph{Step 2 (nested intervals).} We construct closed intervals $J_0\supset J_1\supset\dots$ with rational end points and rational numbers $M_n$ such that the mean of $I$ over $J_n$ is at most $M_n$. Let $J_0=[\lambda_0,\lambda_1]$ and let $M_0$ be as above. Given $J_n$ and $M_n$, divide $J_n$ into equal closed intervals of length $\ell\le\min\bigl(2^{-n-1},\frac1{7(n+1)^2}\bigr)$, and choose an integer $N$ with $C_0N^{-\delta_0}\le2^{-n-3}\ell$. Compute the mean of $I_N$ over each of these intervals with an error of at most $2^{-n-3}$. This is possible, because the integrand has an explicit Lipschitz constant on bounded sets and its values at rational points can be computed from the product for $\hat\mu_{1/r}$ with an explicit error. The mean of $I$ is at most $M_n$ on at least one of the small intervals, so at least one of the computed numbers is at most $M_n+2^{-n-3}$. Let $J_{n+1}$ be the first interval with this property. By Step 1 the mean of $I$ over $J_{n+1}$ is at most the computed number plus $2^{-n-3}+C_0N^{-\delta_0}/\ell$, and so at most $M_{n+1}:=M_n+3\cdot2^{-n-3}$. Hence $M_n\le M_0+1$ for all $n$.
+
+\emph{Step 3 (conclusion).} Let $\lambda^*$ be the common point of all $J_n$; it is computable, because $|J_n|\le2^{-n}$ for $n\ge1$. By \eqref{eq:lip} the function $I_{n+1}$ varies by at most $\frac{2\pi(n+1)^2}{7(n+1)^2}<1$ on $J_{n+1}$. So for every $n\ge0$
+\[
+I_{n+1}(\lambda^*)\le1+\frac1{|J_{n+1}|}\int_{J_{n+1}}I_{n+1}(\lambda)\,d\lambda\le1+M_{n+1}\le M:=M_0+2 .
+\]
+Let $n\to\infty$. Then $I(\lambda^*)\le M$, and $\nu^{\lambda^*}_{1/p,1/q}$ has a density $f$ with $\int f^2\le M$. It is carried by $D(\lambda^*)$, and by the Cauchy--Schwarz inequality $1=\bigl(\int_{D(\lambda^*)}f\bigr)^2\le|D(\lambda^*)|\,M$.
+\end{proof}
+
+\begin{remark}\label{r:lambdatransc}
+One can also achieve that $\lambda^*$ is transcendental. Let $\zeta_0,\zeta_1,\dots$ be a computable list of all real algebraic numbers. In stage $n$ divide $J_n$ into at least $2+2^{n+4}(M_0+1)$ intervals. Compute $\zeta_n$ with an error of at most $\ell/4$, and discard the at most two small intervals that meet the closed interval of radius $\ell/4$ around the computed value. The mean of $I$ over the union of the remaining ones is at most $M_n+2^{-n-3}$, because $M_n\le M_0+1$. So at least one of the remaining computed numbers is at most $M_n+2\cdot2^{-n-3}$. Let $J_{n+1}$ be the first remaining interval with this property. The construction then works with $M_{n+1}=M_n+4\cdot2^{-n-3}$, which again gives $M_n\le M_0+1$ for all $n$, and $\lambda^*\neq\zeta_n$ for all $n$.
+\end{remark}
+
+\section{What stays open}\label{s:open}
+
+\subsection{The scaling \texorpdfstring{$\lambda=1$}{lambda = 1}}
+We explain why the known methods do not reach $\lambda=1$ for the pairs of Pisot numbers with a null scaling. By Lemma~\ref{l:return}, such a pair with $\log b/\log a\notin\Q$ has no return set with interior points. There are two further obstacles.
+
+First, let $\log b/\log a\notin\Q$. The Fourier transform of $\nu^1=\mu_a*\mu_b$ tends to $0$ at infinity \cite{SeS}. So if $t_k\to\infty$, then $\int e^{2\pi imt_kx}\,d\nu^1(x)\to0$ for every integer $m\neq0$, and the images of $\nu^1$ under the maps $x\mapsto t_kx$ modulo $1$ converge weakly to Lebesgue measure on $\R/\Z$. Hence $t_kD(1)$ meets every nonempty open subset of $\R/\Z$ for all large $k$, and $D(1)$ cannot satisfy \eqref{eq:miss} for infinitely many $k$. So the argument for Theorem~\ref{t:pisot}(i) never shows that $\lambda=1$ is a null scaling. If $\frac1a$ and $\frac1b$ are Pisot numbers, the same is true for every algebraic $\lambda\in\Rs$ by \cite[Theorem~1.6]{Ng}, an unrefereed preprint.
+
+Secondly, Shmerkin's proof of \cite[Theorem~1.3]{Sh} writes $\nu^\lambda$ as the convolution of a measure of correlation dimension $1$ and a measure whose Fourier transform decays like a power; the second factor consists of some of the digits. The following observation shows what such a factor implies for integers.
+
+\begin{proposition}\label{p:necessary}
+Let $p\ge3$ and $q\ge2$ be integers, let $\lambda\in\Rs$, and let $S,T\subset\{0,1,2,\dots\}$. Let $\sigma$ be the law of
+\[
+\Bigl(1-\frac1p\Bigr)\sum_{j\in S}\omega_jp^{-j}+\lambda\Bigl(1-\frac1q\Bigr)\sum_{j\in T}\omega_j'q^{-j}
+\]
+with independent digits $\omega_j,\omega_j'$ that take the values $0$ and $1$ with probability $\frac12$. If $|\hat\sigma(\xi)|\le C|\xi|^{-\kappa}$ for $|\xi|\ge1$, with $\kappa>0$, then there is a constant $C'$ with
+\[
+\bigl|\hat\mu_{1/q}\bigl(\lambda p^n/(1-\tfrac1p)\bigr)\bigr|\le C'p^{-\kappa n}\qquad\text{for all }n\ge0 .
+\]
+\end{proposition}
+
+\begin{proof}
+Let $\xi_n=p^n/(1-\frac1p)$. In the product for $|\hat\sigma(\xi_n)|$ the factors that come from $S$ are $|\cos(\pi p^{n-j})|$. They are $1$ for $j\le n$, and for $j>n$ they are $\cos(\pi p^{-(j-n)})$. So their product is at least $c_p:=\prod_{i\ge1}\cos(\pi p^{-i})$, which is positive because $p\ge3$. The factors that come from $T$ are among those of $|\hat\mu_{1/q}(\lambda\xi_n)|$, so their product is at least $|\hat\mu_{1/q}(\lambda\xi_n)|$. Hence $c_p|\hat\mu_{1/q}(\lambda\xi_n)|\le|\hat\sigma(\xi_n)|\le C\xi_n^{-\kappa}\le Cp^{-\kappa n}$.
+\end{proof}
+
+For $\lambda=1$ and the pairs of Theorem~\ref{t:scaling} we know no such bound. It would follow if a positive proportion of the base-$q$ digits of the integer parts of the numbers $\frac{p(q-1)}{(p-1)q}\,p^n$ were different from $0$ and $q-1$. In general one knows only that $p^n$ has at least of the order of $\log n/\log\log n$ nonzero digits in base $q$, by a theorem of Stewart \cite{Ste}.
+
+\subsection{Open questions}
+\begin{enumerate}
+\item \emph{Question \textup{(Q1)} for all pairs with $a,b\in E$, and question \textup{(Q2)} for those of them for which it is not known that $C_a+C_b$ contains an interval.} All pairs of reciprocals of Pisot numbers belong to $E\times E$. The answers are not known for $(\frac13,\frac14)$. For the pairs in Theorem~\ref{t:pisot}(i) the null scalings are dense; so a proof that $|C_a+C_b|>0$ has to use $\lambda=1$, and it cannot be stable under small changes of $\lambda$. For $(\frac13,\frac14)$ it is not known either whether $\lambda=\frac23$ is a null scaling, that is, whether the set of all sums $\sum_{j\ge1}(\omega_j3^{-j}+\omega_j'4^{-j})$ with $\omega_j,\omega_j'\in\{0,1\}$ is a null set. By Remark~\ref{r:quant} the scalings $\frac23\,4^m3^k$, $k,m\in\Z$, are all null scalings or none of them is; for $k\le0\le m$ see also the identity in \cite[Theorem~3.7(ii)]{Web}.
+\item \emph{Question \textup{(Q3)} for the remaining pairs.} Let $\frac1a$ and $\frac1b$ be Pisot numbers with $\log b/\log a\notin\Q$, $(\frac1a-2)(\frac1b-2)>1$ and $\Lambda^*(\frac1a)+\Lambda^*(\frac1b)\ge1$. Is there a null scaling? By Remark~\ref{r:pisotbelow} the answer is sometimes no. We do not know the answer for $(\frac1a,\frac1b)=(1+\sqrt2,q)$, $q=5,6,7$. By Proposition~\ref{p:abstract} it is enough to show that $|C_a+\lambda C_b|$ takes arbitrarily small values for $\lambda\in[1,\frac1b]$, or that $|C_a+\lambda C_b|>0$ for all $\lambda$ in one interval.
+\item \emph{Intervals and positive measure.} We do not know whether the first alternative in Theorem~\ref{t:01}(a) and the second alternative in Theorem~\ref{t:01}(b) can hold for the same pair.
+\item \emph{Closed forms.} We know of no number in closed form that is proved to lie outside $E$, and for the pairs of Theorem~\ref{t:scaling} of no $\lambda$ in closed form for which $|C_{1/p}+\lambda C_{1/q}|>0$ is proved. (For $p=q=3$ such $\lambda$ are known: by \cite[Theorem~1.2]{JX}, an unrefereed preprint, $\nu^\lambda_{1/3,1/3}$ has a density in $L^2(\R)$ for every algebraic irrational $\lambda$.)
+\end{enumerate}
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem[An]{An}
+Anonymous, \emph{Zero-length projections of multiplicatively invariant sets}, unrefereed preprint, 7 December 2026, \url{https://aixiv.online/abs/2612.02339} (this is not an arXiv number).
+
+\bibitem[As]{Ast}
+S.~Astels, \emph{Cantor sets and numbers with restricted partial quotients}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{352} (2000), no.~1, 133--170.
+
+\bibitem[BF]{BF}
+V.~Becher and S.~Figueira, \emph{An example of a computable absolutely normal number}, Theoret.\ Comput.\ Sci.\ \textbf{270} (2002), no.~1--2, 947--958.
+
+\bibitem[BFP]{BFP}
+V.~Becher, S.~Figueira and R.~Picchi, \emph{Turing's unpublished algorithm for normal numbers}, Theoret.\ Comput.\ Sci.\ \textbf{377} (2007), no.~1--3, 126--138.
+
+\bibitem[Br]{Br}
+J.~Branch, \emph{Zero-length projections of independent Cantor sets}, unrefereed preprint, version 1.0.1, 1 December 2026 (in a public repository of the author).
+
+\bibitem[Ca]{Cas}
+J.~W.~S.~Cassels, \emph{An introduction to Diophantine approximation}, Cambridge Tracts in Mathematics and Mathematical Physics, no.~45, Cambridge University Press, New York, 1957.
+
+\bibitem[Er]{Er}
+K.~I.~Ero\v{g}lu, \emph{On the arithmetic sums of Cantor sets}, Nonlinearity \textbf{20} (2007), no.~5, 1145--1161; arXiv:math/0610891 (the number of the theorem is that of the arXiv version).
+
+\bibitem[GLW]{GLW}
+A.~Gorodetski, A.~Luna and W.~Wood, \emph{On sums of ``small'' Cantor sets}, unrefereed preprint, arXiv:2610.17005 (12 October 2026).
+
+\bibitem[Ho]{Ho}
+M.~Hochman, \emph{Dimension theory of self-similar sets and measures}, in: Proceedings of the International Congress of Mathematicians (Rio de Janeiro, 2018), Vol.~III, World Scientific, Hackensack, NJ, 2018, 1949--1972 (the number of the problem is that of the author's version).
+
+\bibitem[Iv]{Iv}
+Curated by Paata Ivanisvili, \emph{Packing measure of sums of Cantor sets: almost every pair, and the critical line}, companion preprint, 2026.
+
+\bibitem[JW]{JW}
+B.~Jessen and A.~Wintner, \emph{Distribution functions and the Riemann zeta function}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{38} (1935), no.~1, 48--88.
+
+\bibitem[JX]{JX}
+K.~Jiang and L.~Xi, \emph{Slices of Cantor dusts and projections in algebraic directions}, unrefereed preprint, arXiv:2612.30267 (18 December 2026).
+
+\bibitem[Le]{Le}
+M.~A.~Lerma, \emph{Construction of a number greater than one whose powers are uniformly distributed modulo one}, manuscript, 5 February 1996, \url{https://mlerma54.github.io/papers/constr_ud_mod1.pdf}.
+
+\bibitem[MO]{MO}
+P.~Mendes and F.~Oliveira, \emph{On the topological structure of the arithmetic sum of two Cantor sets}, Nonlinearity \textbf{7} (1994), no.~2, 329--343.
+
+\bibitem[MY]{MY}
+C.~G.~Moreira and J.-C.~Yoccoz, \emph{Stable intersections of regular Cantor sets with large Hausdorff dimensions}, Ann.\ of Math.\ (2) \textbf{154} (2001), no.~1, 45--96.
+
+\bibitem[Mi]{Mi}
+Y.~Miwa, \emph{A thickness boundary and modular obstructions for two-set radial projections}, unrefereed preprint, 3~September 2026, arXiv:2609.03400.
+
+\bibitem[NPS]{NPS}
+F.~Nazarov, Y.~Peres and P.~Shmerkin, \emph{Convolutions of Cantor measures without resonance}, Israel J.\ Math.\ \textbf{187} (2012), 93--116; arXiv:0905.3850.
+
+\bibitem[Ne]{New}
+S.~E.~Newhouse, \emph{The abundance of wild hyperbolic sets and non-smooth stable sets for diffeomorphisms}, Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{50} (1979), 101--151.
+
+\bibitem[Ng]{Ng}
+K.~D.~Nguyen, \emph{Algebraic numbers and Fourier analysis: Salem's third problem}, unrefereed preprint, arXiv:2604.18875 (20 April 2026).
+
+\bibitem[PS]{PS}
+Y.~Peres and P.~Shmerkin, \emph{Resonance between Cantor sets}, Ergodic Theory Dynam.\ Systems \textbf{29} (2009), no.~1, 201--221.
+
+\bibitem[PSS]{PSS}
+Y.~Peres, W.~Schlag and B.~Solomyak, \emph{Sixty years of Bernoulli convolutions}, in: Fractal geometry and stochastics, II, Progr.\ Probab.\ \textbf{46}, Birkh\"auser, Basel, 2000, 39--65.
+
+\bibitem[Po1]{Pou1}
+M.~Pourbarat, \emph{Stable intersection of middle-$\alpha$ Cantor sets}, Commun.\ Contemp.\ Math.\ \textbf{17} (2015), no.~5, 1550030; arXiv:1306.5879.
+
+\bibitem[Po2]{Pou2}
+M.~Pourbarat, \emph{On the arithmetic difference of middle Cantor sets}, Discrete Contin.\ Dyn.\ Syst.\ \textbf{38} (2018), no.~9, 4259--4278.
+
+\bibitem[Po3]{Pou3}
+M.~Pourbarat, \emph{Measure theoretic structure of the sum of two affine Cantor sets}, unrefereed preprint, arXiv:1306.5880v12 (31 August 2026).
+
+\bibitem[Po4]{Pou4}
+M.~Pourbarat, \emph{Topological structure of the sum of two affine Cantor sets}, unrefereed preprint, arXiv:2411.14861v4 (2 October 2026).
+
+\bibitem[Po5]{Pou5}
+M.~Pourbarat, \emph{Topological structure of the sum of two homogeneous Cantor sets}, Ergodic Theory Dynam.\ Systems \textbf{43} (2023), no.~5, 1712--1736.
+
+\bibitem[Po6]{Pou6}
+M.~Pourbarat, \emph{On the sum of two homogeneous Cantor sets}, Discrete Contin.\ Dyn.\ Syst.\ \textbf{45} (2025), no.~6, 1745--1766.
+
+\bibitem[Ru]{Ru}
+J.~Rute, \emph{On the close interaction between algorithmic randomness and constructive/computable measure theory}, unrefereed preprint, arXiv:1812.03375 (2018).
+
+\bibitem[Sa]{Sal}
+R.~Salem, \emph{Rectifications to the papers: Sets of uniqueness and sets of multiplicity, I and II}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{63} (1948), no.~3, 595--598.
+
+\bibitem[Sc]{Sch}
+C.-P.~Schnorr, \emph{Eine Bemerkung zum Begriff der zuf\"alligen Folge}, Z.\ Wahrscheinlichkeitstheorie verw.\ Gebiete \textbf{14} (1969), no.~1, 27--35.
+
+\bibitem[SeS]{SeS}
+H.~G.~Senge and E.~G.~Straus, \emph{PV-numbers and sets of multiplicity}, Period.\ Math.\ Hungar.\ \textbf{3} (1973), no.~1--2, 93--100.
+
+\bibitem[Sh]{Sh}
+P.~Shmerkin, \emph{On the exceptional set for absolute continuity of Bernoulli convolutions}, Geom.\ Funct.\ Anal.\ \textbf{24} (2014), no.~3, 946--958; arXiv:1303.3992.
+
+\bibitem[ShS]{ShSo}
+P.~Shmerkin and B.~Solomyak, \emph{Absolute continuity of self-similar measures, their projections and convolutions}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{368} (2016), no.~7, 5125--5151; arXiv:1406.0204.
+
+\bibitem[SV]{SV}
+K.~Simon and L.~V\'ag\'o, \emph{Singularity versus exact overlaps for self-similar measures}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{147} (2019), no.~5, 1971--1986; arXiv:1702.06785 (the numbers of statements are those of the arXiv version).
+
+\bibitem[So]{Sol}
+B.~Solomyak, \emph{On the measure of arithmetic sums of Cantor sets}, Indag.\ Math.\ (N.S.) \textbf{8} (1997), no.~1, 133--141.
+
+\bibitem[St]{Ste}
+C.~L.~Stewart, \emph{On the representation of an integer in two different bases}, J.\ Reine Angew.\ Math.\ \textbf{319} (1980), 63--72.
+
+\bibitem[Ta]{Ta}
+Y.~Takahashi, \emph{Sums of two homogeneous Cantor sets}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{372} (2019), no.~3, 1817--1832; arXiv:1710.10066.
+
+\bibitem[Ts]{Ts}
+G.~Tsoukalas et al., \emph{Advancing mathematics research with AI-driven formal proof search}, Science \textbf{394} (2026), no.~6820, 234--239; arXiv:2605.22763.
+
+\bibitem[We]{Web}
+\emph{A moving target for Erd\H{o}s problem 125}, unrefereed web article, 23 September 2026, \url{https://mrly.net/raw/research/papers/erdos-125-upper-density.md}.
+
+\end{thebibliography}
+
+\end{document}

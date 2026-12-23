@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+constructor_A.md, Theorem 1 (N112, fifth Busemann-Petty problem): there is an absolute constant n_0 (not computed) such that for n >= n_0 every origin-symmetric convex body K in R^n with h_K(u)|K cap u^perp| = const is an ellipsoid. No smoothness, no closeness to a ball.
+constructor_A.md, Theorem 2: for every origin-symmetric convex K in R^n, n >= n_1: |IK||(IK)^o| >= (1 - C (log n)^4/n) kappa_n^2. So Conjecture S holds unless the volume product of K is almost maximal.
+Black boxes: Klartag 2023 (Poincare constant <= C log n), Carbery-Wright 2001, Blaschke-Santalo, Busemann, Borell.
+Files: constructor_A.md, blind_statements_A.md, blind_hints_A.md, SKETCH.md, code_A/check_kernels.py (sanity checks only, not used in the proof).
+Time: Tue Dec 22 11:23:42 AM PST 2026
+md5 of constructor_A.md: cfd4a173b74eff0e8b6d00b7e181d94a

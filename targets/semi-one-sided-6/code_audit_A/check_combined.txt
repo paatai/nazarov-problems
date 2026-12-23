@@ -1,0 +1,2 @@
+seed 1 cases 80 blocks of a scale / short clusters: [195, 96] ; chain: max(log cost - log bound) = -3.4976 ; (P'): max = -0.39001
+seed 2 cases 80 blocks of a scale / short clusters: [196, 93] ; chain: max(log cost - log bound) = -1.3949 ; (P'): max = -0.53392

@@ -1,0 +1,4 @@
+N=128 s0=0.2: iterations 31, last step 8.7e-13, g1=1.49467, sup|psi-S|=0.1054, sigma=0.4781, maxG'=5.603, top eigenvalues [1.1381 1.0027 0.8174 0.6665 0.6141]
+N=128 s0=0.1: iterations 19, last step 8.2e-13, g1=1.42542, sup|psi-S|=0.0344, sigma=0.6339, maxG'=5.343, top eigenvalues [1.022  0.994  0.7336 0.5633 0.516 ]
+N=256 s0=0.1: iterations 19, last step 7.4e-13, g1=1.42546, sup|psi-S|=0.0345, sigma=0.6373, maxG'=5.343, top eigenvalues [1.0223 0.9995 0.7332 0.5621 0.5161]
+N=256 s0=0.05: iterations 14, last step 6.3e-13, g1=1.41577, sup|psi-S|=0.0107, sigma=0.7535, maxG'=5.307, top eigenvalues [1.003  0.9973 0.7126 0.5112 0.5064]

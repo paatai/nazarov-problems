@@ -1,0 +1,1 @@
+H1: 53398 (set, eta) pairs tested; max of left side / right side = 0.114 (H1 claims <= 1)

@@ -1,0 +1,37 @@
+Lemma 1: E|P|^{-b}*||P||_2^b (bound 3; the proof gives 2^{1.5} = 2.828)
+  n= 2  max 1.4271  (kind 1, degree 1)
+  n= 3  max 1.4733  (kind 0, degree 2)
+  n= 5  max 1.5358  (kind 0, degree 4)
+  n= 9  max 1.5829  (kind 0, degree 8)
+  n=17  max 1.6151  (kind 0, degree 16)
+  n=33  max 1.6357  (kind 0, degree 32)
+Theorem 2: P(|f|<=e^-u) for near-worst f, the infimum over k of the right side of (3.2), and the final bound
+  r=1, all of {0..1}                       n=2 r=1 |F|=2 kappa=1.00 lam4^4<=2 ||f||_4^4=1.50 E|f|^-b=1.407<=3^r  ok=True
+      0.16879<3.88<12.74  0.06186<3.19<10.15  0.00830<1.79<6.44  0.00115<1.28<4.08  0.00017<1.09<2.59
+  r=1, all of {0..2}                       n=3 r=1 |F|=3 kappa=1.00 lam4^4<=3 ||f||_4^4=1.96 E|f|^-b=1.380<=3^r  ok=True
+      0.32033<5.05<21.42  0.19767<4.70<19.12  0.07483<3.49<15.22  0.00878<2.62<12.13  0.00122<2.10<9.66
+  r=1, all of {0..4}                       n=5 r=1 |F|=5 kappa=1.00 lam4^4<=5 ||f||_4^4=2.63 E|f|^-b=1.366<=3^r  ok=True
+      0.46146<6.45<37.79  0.34728<6.24<35.70  0.20775<5.36<31.86  0.13219<4.56<28.43  0.03710<3.93<25.37
+  repetition code n=3 r=6                  n=3 r=6 |F|=3 kappa=1.00 lam4^4<=3 ||f||_4^4=1.95 E|f|^-b=1.386<=3^r  ok=True
+      0.31788<5.03<21.42  0.19165<4.69<19.12  0.08334<3.48<15.22  0.01181<2.62<12.13  0.00000<2.09<9.66
+  {0,1}^3, each coordinate twice           n=2 r=6 |F|=8 kappa=0.33 lam4^4<=8 ||f||_4^4=3.37 E|f|^-b=2.522<=3^r  ok=True
+      0.41498<7.21<59.32  0.22054<6.51<54.99  0.05215<5.11<47.25  0.00857<3.98<40.60  0.00105<3.20<34.88
+  {0,1,2}^2, each coordinate 3 times       n=3 r=6 |F|=9 kappa=0.50 lam4^4<=9 ||f||_4^4=4.12 E|f|^-b=1.667<=3^r  ok=True
+      0.47903<8.88<68.02  0.29675<8.08<64.26  0.11825<6.65<57.35  0.03680<5.78<51.18  0.00640<5.13<45.67
+  simplex code [7,3,4] in 10 coordinates   n=2 r=10 |F|=8 kappa=0.40 lam4^4<=2 ||f||_4^4=1.83 E|f|^-b=1.209<=3^r  ok=True
+      0.11728<4.48<14.61  0.01672<4.00<13.34  0.00029<3.00<11.12  0.00001<2.36<9.27  0.00000<1.80<7.72
+  Hamming code [7,4,3]                     n=2 r=7 |F|=16 kappa=0.43 lam4^4<=16 ||f||_4^4=2.71 E|f|^-b=1.674<=3^r  ok=True
+      0.27463<6.02<116.11  0.10264<5.34<105.32  0.01374<3.95<86.65  0.00181<2.94<71.30  0.00021<2.32<58.66
+  affine functions on Z/5                  n=5 r=5 |F|=25 kappa=0.80 lam4^4<=25 ||f||_4^4=4.43 E|f|^-b=1.150<=3^r  ok=True
+      0.47119<8.84<191.10  0.20110<8.21<182.60  0.02677<7.18<166.71  0.00328<6.38<152.21  0.00010<5.75<138.96
+Products of m factors (w_i-1)^{n-1} (kappa = 1/m), exact tails by convolution: max over u of P(|f|<=e^-u)/(8 ||f||_4^4 e^{-gamma u})
+  n= 2 m= 1 gamma=0.2276 ||f||_4^4=1.5  max ratio 0.0415 at u=0.0 (tail there 0.498)
+  n= 2 m= 2 gamma=0.1138 ||f||_4^4=2.25  max ratio 0.0350 at u=0.0 (tail there 0.63)
+  n= 2 m= 5 gamma=0.0455 ||f||_4^4=7.59  max ratio 0.0132 at u=0.0 (tail there 0.803)
+  n= 2 m=10 gamma=0.0228 ||f||_4^4=57.7  max ratio 0.0020 at u=0.0 (tail there 0.913)
+  n= 3 m= 1 gamma=0.1138 ||f||_4^4=1.94  max ratio 0.0366 at u=0.0 (tail there 0.568)
+  n= 3 m= 4 gamma=0.0284 ||f||_4^4=14.3  max ratio 0.0075 at u=0.0 (tail there 0.862)
+  n= 5 m= 1 gamma=0.0569 ||f||_4^4=2.63  max ratio 0.0308 at u=0.0 (tail there 0.647)
+  n= 5 m= 6 gamma=0.0095 ||f||_4^4=328  max ratio 0.0004 at u=0.0 (tail there 0.973)
+  n= 9 m= 3 gamma=0.0095 ||f||_4^4=47.8  max ratio 0.0025 at u=0.0 (tail there 0.941)
+  n=17 m= 2 gamma=0.0071 ||f||_4^4=25.7  max ratio 0.0045 at u=0.0 (tail there 0.924)

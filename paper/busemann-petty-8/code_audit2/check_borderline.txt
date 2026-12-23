@@ -1,0 +1,10 @@
+3 a ok True orders 0-3 vanish True gamma ok True gamma>0 True
+4 a ok True orders 0-3 vanish True gamma ok True gamma>0 True
+5 a ok True orders 0-3 vanish True gamma ok True gamma>0 True
+6 a ok True orders 0-3 vanish True gamma ok True gamma>0 True
+7 a ok True orders 0-3 vanish True gamma ok True gamma>0 True
+8 a ok True orders 0-3 vanish True gamma ok True gamma>0 True
+12 a ok True orders 0-3 vanish True gamma ok True gamma>0 True
+20 a ok True orders 0-3 vanish True gamma ok True gamma>0 True
+41 a ok True orders 0-3 vanish True gamma ok True gamma>0 True
+60 a ok True orders 0-3 vanish True gamma ok True gamma>0 True

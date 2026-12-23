@@ -1,0 +1,67 @@
+% Curated by Paata Ivanisvili
+% Text for the N045 sheet (short) from hostile audit A of targets/riesz-wolff-separated/constructor_A.md
+% (md5 98cbbd21ef80bab3c63e7e4924ac9a89). Only macros of the sheet are used. Every sentence that is not marked OPTIONAL is a statement of
+% constructor_A.md (with the corrections of the audit) that passed this audit.
+
+% ======================================================================================================================
+% (i) HEADER LINE (replaces "\textbf{Our progress:} No progress yet."); LABEL = the current label of the target
+% ======================================================================================================================
+\textbf{Our progress:} LABEL; modest partial result --- the statement holds, also for $s\in(1,d-1)$, for balanced measures on Cantor-type
+sets in which every cell has many well-spread children, including sets on which the lower $s$-density vanishes everywhere; the problem remains
+open --- see the section \emph{Our progress} below.
+
+% ======================================================================================================================
+% (ii) SECTION
+% ======================================================================================================================
+\section{Our progress}
+\textbf{Modest partial result; the problem remains open.} The statement holds, for every $s\in(0,d)$, integer or not, for a special class of
+measures: balanced measures on Cantor-type sets in which every cell has many well-spread children. It is new only for $1<s<d-1$.
+
+\smallskip\noindent\emph{The class.} Let $n_0\ge2$ and $0<c_1\le1$. Let $E\subset\R^d$ be a compact set with $\operatorname{diam}E>0$ that is
+built from compact \emph{cells}: $E$ is a cell, and every cell $P$ with $\operatorname{diam}P>0$ is the disjoint union of finitely many cells
+$P_1,\dots,P_n$ (its \emph{children}), $n=n(P)\ge n_0$, with
+\[
+\operatorname{dist}(P_i,P_j)\ge c_1n^{-1/d}\operatorname{diam}P\quad(i\ne j),\qquad
+\operatorname{diam}P_i\le\tfrac{c_1}2\,n^{-1/d}\operatorname{diam}P .
+\]
+The number $n(P)$ may change from cell to cell, and the positions of the children are otherwise arbitrary. A finite Borel measure $\mu$ on $E$
+is \emph{$A$-balanced} ($A\ge1$) if $\mu(P_i)\le A\,\mu(P)/n(P)$ for every child $P_i$ of every cell $P$ with $\operatorname{diam}P>0$.
+
+\begin{quote}
+\textbf{Theorem.} Let $0<s<d$, $A\ge1$ and $0<c_1\le1$. There is $n_0=n_0(d,s,A,c_1)$ such that the following holds for every such set $E$ and
+every finite non-atomic $A$-balanced measure $\mu$ on $E$. If $R^s_\mu$ is bounded on $L^2(\mu)$, then $\mu(B(x,r))=o(r^s)$ as $r\to0$ for
+$\mu$-a.e.\ $x$. If in addition $\mathcal H^s(\operatorname{supp}\mu)<\infty$, then $\mu=0$.
+\end{quote}
+
+\noindent No lower bound for the density of $\mu$ is assumed. \emph{Example:} divide a cube of side $\ell$ into $m^d$ equal cubes, put a cube
+of side $\lambda\ell$ at the centre of each of them, and repeat this inside the new cubes, with parameters $m_k$ and $\lambda_k$ in step $k$, where
+$\lambda_{2j-1}=(j/m_{2j-1}^d)^{1/s}$, $\lambda_{2j}=(jm_{2j}^d)^{-1/s}$, and $m_k$ is large enough depending on $k$. The limit set $E$ satisfies
+$0<\mathcal H^s(E)<\infty$. The measure that gives equal mass to the cubes of each generation is comparable to $\mathcal H^s|_E$ and
+$1$-balanced, and its lower $s$-density is zero at every point of $E$.
+% OPTIONAL (S3 of the audit), in place of "at the centre of each of them": "anywhere in the concentric half-size cube of each of them
+% (independently for all cubes of all generations)". If it is used, add "and \texttt{audit\_hostile\_A.md} (Section~5)" to "Full proofs".
+
+\smallskip\noindent\emph{Proof in brief.} Put $D(P)=\mu(P)/(\operatorname{diam}P)^s$. If every cell has many children, then the contributions of
+different cells to $R^s\mu$ are almost orthogonal in $L^2(\mu)$, and the contribution of one cell $P$ has norm at least
+$c\,D(P)\mu(P)^{1/2}$. So boundedness implies $\sum_PD(P)^2\mu(P)<\infty$. This sum controls $\int W^\mu\,d\mu$, where
+$W^\mu(x)=\int_0^\infty(\mu(B(x,r))r^{-s})^2\frac{dr}r$, and $W^\mu(x)<\infty$ implies $\mu(B(x,r))=o(r^s)$. The last statement follows from a
+density theorem \cite[Theorem~6.9]{Mat95}. A quantitative form (the Wolff energy bound for this class) and an outline of the proof are given in the
+sheet of problem N041. Full proofs: \texttt{targets/riesz-wolff-separated/constructor\_A.md}.
+
+\smallskip\noindent\emph{Novelty and credit.} For $s\in(0,1)\cup(d-1,d)$ the statement is known for all measures (see
+Section~\ref{sec:prev}); for $s=1$ and $s=d-1$ it follows for our class from known theorems (see the sheet of problem N041). For natural
+measures on symmetric Cantor sets it follows, for every $s\in(0,d)$ and also when the lower density vanishes, from the estimates of Tolsa \cite[Theorem~3.1]{Tol11}; see also \cite{EV11}. For $1<s<d-1$ we found no result for arbitrary
+positions of the children or for unequal masses that needs no lower bound for the density; in this range the theorem is new as far as we can
+tell. The scheme of the proof is that of Mateu, Tolsa, Eiderman and Volberg; credits are given in the sheet of problem N041.
+
+\smallskip\noindent\emph{What remains.} The problem itself, for non-integer $s\in(1,d-1)$ and measures with vanishing lower density; as far as we
+know it is open already for non-symmetric Cantor-type sets with few children per cell. Our class is special: inside every cell the measure looks
+$d$-dimensional down to the scale of the gaps, and therefore different generations decouple. The obstacles described above, the lack of a
+maximum principle and possible reflectionless measures, do not appear.
+
+% The coordinator adds here the standard disclosure sentence and the audit record.
+
+% ======================================================================================================================
+% (iii) BIBLIOGRAPHY ENTRY THAT THE SHEET DOES NOT HAVE YET
+% ======================================================================================================================
+\bibitem{Mat95} P.~Mattila, \emph{Geometry of sets and measures in Euclidean spaces}, Cambridge Stud.\ Adv.\ Math.\ \textbf{44}, Cambridge Univ.\ Press, 1995.

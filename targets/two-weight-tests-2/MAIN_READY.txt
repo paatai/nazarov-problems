@@ -1,0 +1,16 @@
+Curated by Paata Ivanisvili
+
+N017, constructor A, folder two-weight-tests-2, 10:15 PT, 22 December 2026. Status: PROVED (Theorems 1-3, unconditional and self-contained); Corollary 4 conditional on Theorem 3.1 of arXiv:2612.32079v1 through targets/two-weight-t1-corollaries (Theorem C). Main proofs re-read as a hostile referee.
+
+Setting: sigma, w arbitrary locally finite measures on R^n (common atoms allowed), 1 < p < infinity, kernels with |k| <= C_0|x-y|^(-s) and a scale invariant modulus of continuity (s = n: Calderon-Zygmund kernels, no Dini condition). Local tests: ||1_R T_a 1_R||_(L^p(w)) <= T sigma(R)^(1/p) for all cubes R and truncations a, and the dual tests T^t. One-tailed conditions: A = sup_Q sigma(Q)^(1/p') (int_(Q^c) (l(Q)+|x-c_Q|)^(-sp) dw)^(1/p) + dual.
+
+1. Theorem 1: if |k(x,y)| >= c_0|x-y|^(-s), then A <= C(T + T^t). This answers the question on the sheet for n >= 2 (known for the vector of Riesz transforms and for n = 1).
+2. Theorem 2: for homogeneous kernels Omega((x-y)/|x-y|)|x-y|^(-s), Omega continuous, this holds if and only if Omega has no zero; if Omega vanishes in one direction there are sigma, w with uniformly bounded truncations and A = infinity.
+3. Theorem 3: for doubling sigma, w one direction of ellipticity (Stein ellipticity) is enough, and each of the two local tests alone gives sup_Q sigma(Q)^(1/p') w(Q)^(1/p) l(Q)^(-s) <= C min(T, T^t).
+4. Corollary 4 (conditional): p = 2, doubling measures, smooth Stein elliptic kernels (one Riesz transform, Beurling-Ahlfors, ...): the two local tests on indicators of cubes alone characterize boundedness (the A_2 hypothesis of Theorem 1(c) of the sheet is superfluous).
+
+Open: indicator tests for non-degenerate kernels, n >= 2, arbitrary measures (T1 theorem); degenerate kernels and arbitrary measures; p different from 2 beyond scalar conditions.
+
+md5 constructor_A.md      7c488e1d4b13495f5b8ad2134e6c257f
+md5 blind_statements_A.md 825265a867afb723dedfa0690f53e796
+md5 blind_hints_A.md      0b0947a1ee59b8436536632102d07506

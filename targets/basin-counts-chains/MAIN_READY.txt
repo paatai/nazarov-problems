@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+
+N067(b) and N066, target basin-counts-chains. Claims (absolute constants C, c > 0):
+(1) N067(b): e^{-C m log m} <= P^0{M >= m} <= C e^{-c m} for m >= 2 (M = number of basins that meet at a typical local maximum). So -log P^0{M >= m} = m^{1+o(1)}; the factor log m stays open.
+(2) N066: P{N_z >= N} <= C e^{-c N} for N >= 1. The lower bound of the sheet, exp(-(1/2) N^2 log N - 4 N^2), is unchanged; the order stays open.
+(3) Chain theorem (Theorem 3) behind (1) and (2), and M(p) >= |A(p)|/pi for the ascending set A(p) of a maximum p (Proposition 4).
+Status: proved by the constructor, awaiting hostile audit and blind reconstruction. Partial answers.
+Time: Mon Dec 21 11:11:00 PM PST 2026
+md5 constructor_A.md: ddfc799fa34a3dc466bced4eaace1ba7
+md5 blind_statements_A.md: d3b641a537f875104674b0962d5be896

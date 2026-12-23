@@ -1,0 +1,15 @@
+exterior problem: residual 5.1e-10
+mass: curve 9.03110 + circle 11.21890 = 20.25000, R0^2 = 20.25000
+alpha = inner slope/(inner + outer slope) between 0.239 and 0.907
+N = 600 (268 on the curve): V - W is constant up to 1.1e-02
+   critical points with |zeta| < 1.15: 137 row saddles found by random search (of 268), maxima [ 0.8242-0.j -0.8242+0.j], other saddles [-0.    +0.j  3.2598+0.j -3.2598-0.j]
+   row saddles: one branch to a maximum in O and the other one out of the neighbourhood: 268 of 268; both branches to such maxima: 0; not decided: 0
+   saddle at the neck: ends at the maxima [0 9 9] and [1 9 9]
+N = 1200 (535 on the curve): V - W is constant up to 2.2e-03
+   critical points with |zeta| < 1.15: 126 row saddles found by random search (of 535), maxima [ 0.8217+0.j -0.8217+0.j], other saddles [-0.    -0.j  3.2571+0.j -3.2571-0.j]
+   row saddles: one branch to a maximum in O and the other one out of the neighbourhood: 535 of 535; both branches to such maxima: 0; not decided: 0
+   saddle at the neck: ends at the maxima [0 9 9] and [1 9 9]
+
+real	3m44.404s
+user	0m36.768s
+sys	0m16.646s

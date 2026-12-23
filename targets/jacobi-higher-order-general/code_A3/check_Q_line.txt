@@ -1,0 +1,12 @@
+  eps=0.08: |R#x - alpha|/eps^2 = 1.8432,  |x - Q(x) - Gamma_1 alpha|/eps^3 = 8.5064
+  eps=0.04: |R#x - alpha|/eps^2 = 1.9757,  |x - Q(x) - Gamma_1 alpha|/eps^3 = 9.1353
+  eps=0.02: |R#x - alpha|/eps^2 = 1.9326,  |x - Q(x) - Gamma_1 alpha|/eps^3 = 9.5559
+  eps=0.01: |R#x - alpha|/eps^2 = 1.9614,  |x - Q(x) - Gamma_1 alpha|/eps^3 = 9.8384
+  N=400: H_A(xi) = 2.52079, H_A(xi+Q(xi)) = 2.30901, difference 0.21177, predicted 0.40935, sum j^(-0.8) up to N: 11.14
+  N=800: H_A(xi) = 2.61987, H_A(xi+Q(xi)) = 2.30939, difference 0.31049, predicted 0.50725, sum j^(-0.8) up to N: 13.60
+  N=1600: H_A(xi) = 2.73349, H_A(xi+Q(xi)) = 2.30971, difference 0.42378, predicted 0.61984, sum j^(-0.8) up to N: 16.43
+  N=3200: H_A(xi) = 2.86378, H_A(xi+Q(xi)) = 2.30999, difference 0.55379, predicted 0.74923, sum j^(-0.8) up to N: 19.68
+
+real	0m18.312s
+user	0m3.670s
+sys	0m0.391s

@@ -1,0 +1,15 @@
+cube                         quotient 1.8230  1+eta 1.0157  R/r 1.7321 (<=1.8257)  |a/mu-1| 0.1673  s-1 0.2803 X 0.0910 (2Y+Z)/3 0.0704 all steps hold
+octahedron                   quotient 1.5772  1+eta 1.0123  R/r 1.7321 (<=1.8257)  |a/mu-1| 0.3351  s-1 0.2130 X 0.0744 (2Y+Z)/3 0.0566 all steps hold
+icosahedron                  quotient 1.2009  1+eta 1.0020  R/r 1.2584 (<=1.8257)  |a/mu-1| 0.0520  s-1 0.0690 X 0.0116 (2Y+Z)/3 0.0091 all steps hold
+cuboctahedron                quotient 1.3265  1+eta 1.0055  R/r 1.4142 (<=1.8257)  |a/mu-1| 0.2021  s-1 0.1171 X 0.0302 (2Y+Z)/3 0.0241 all steps hold
+hexagonal prism              quotient 1.6062  1+eta 1.0107  R/r 1.6125 (<=1.8257)  |a/mu-1| 0.1525  s-1 0.2093 X 0.0608 (2Y+Z)/3 0.0475 all steps hold
+cylinder (120-gon)           quotient 1.4651  1+eta 1.0097  R/r 1.5277 (<=1.8257)  |a/mu-1| 0.1513  s-1 0.1700 X 0.0547 (2Y+Z)/3 0.0429 all steps hold
+double cone (120-gon)        quotient 1.2834  1+eta 1.0070  R/r 1.5812 (<=1.8257)  |a/mu-1| 0.3455  s-1 0.1122 X 0.0410 (2Y+Z)/3 0.0317 all steps hold
+long box 1:1:30              quotient 1.8230  1+eta 1.0157  R/r 1.7321 (<=1.8257)  |a/mu-1| 0.1673  s-1 0.2803 X 0.0910 (2Y+Z)/3 0.0704 all steps hold
+flat box 1:20:30             quotient 1.8230  1+eta 1.0157  R/r 1.7321 (<=1.8257)  |a/mu-1| 0.1673  s-1 0.2803 X 0.0910 (2Y+Z)/3 0.0704 all steps hold
+120 random polytopes: quotient from 1.0832 to 1.5829; smallest (quotient-1)/eta 39.73; failures []
+smallest (quotient-1)/eta of the named bodies 40.7
+
+real	0m22.383s
+user	1m6.950s
+sys	0m0.188s

@@ -1,0 +1,23 @@
+# Curated by Paata Ivanisvili
+Step 1: Taylor coefficients of Omega found and proved;  R_00 = {0: '15/16', 2: '-5/48'}  corner constant 5/8
+Step 2: phi'' = -(3*tau**2 - 11)/30
+        phi'' decreases in tau^2; e(sigma,tau) >= phi''(1)/2 = 2/15
+Step 3: lambda = ['224/243', '8/27']  ell_m on even powers of s: ['1', '-4', '8/3']
+Step 4: |B_11| = z/24  |A_20| = z/8 ; all signs are (-1)^((i+j)/2), all coefficients in (z,u) have one sign
+        A_00 = z*(16*Y**2 + 15*z)/192
+        A_02 = -z*(48*Y**2 + 5*z)/576
+        A_11 = -Y*z/6;   B_11 = -z/24
+        A_20 = -z/8
+        A_04 = 20*Y**4/81
+        A_13 = 20*Y**3/27;   B_13 = (20*Y**2 + 3*z)/108
+        A_22 = 5*Y**2/6
+        A_31 = 5*Y/12;   B_31 = 5/48
+        A_40 = 5/64
+Step 5: |x| <= 4/9 = 0.4444444444444444
+        box: |x| <= 9/20, |y| <= 0 (units of X)
+Step 6: formula (6.1) for B and Gamma checked symbolically
+Step 6: PROVED with theta = 9/10, e >= 2/15: 2400 cells; smallest M11 0.00301
+Step 8: second tau-derivative of ell_m(f^eps): 0
+        ell_m(p) X z/(3X^2-Y^2) = const: 640/2187
+        ell_m(f^eps) = (1/2) * 320/729 * xi; (1/2) Laplacian of it = ell_m(p): True
+Step 9: Delta_x p = p_tt: 4 coefficient identities; Delta_u p = |x|^2 p_tt: 4 identities; (1/2) Delta f_* = p_0: all true

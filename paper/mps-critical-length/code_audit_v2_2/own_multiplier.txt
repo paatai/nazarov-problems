@@ -1,0 +1,14 @@
+k= 0  bounds for y>=0 hold: True   constant for y<0: 12.00
+k= 1  bounds for y>=0 hold: True   constant for y<0: 12.17
+k= 2  bounds for y>=0 hold: True   constant for y<0: 12.22
+k= 3  bounds for y>=0 hold: True   constant for y<0: 12.23
+k= 4  bounds for y>=0 hold: True   constant for y<0: 12.23
+k= 5  bounds for y>=0 hold: True   constant for y<0: 12.23
+k= 6  bounds for y>=0 hold: True   constant for y<0: 12.23
+k= 7  bounds for y>=0 hold: True   constant for y<0: 12.14
+k= 8  bounds for y>=0 hold: True   constant for y<0: 11.90
+k= 9  bounds for y>=0 hold: True   constant for y<0: 12.11
+k=10  bounds for y>=0 hold: True   constant for y<0: 12.17
+k=11  bounds for y>=0 hold: True   constant for y<0: 12.13
+k=12  bounds for y>=0 hold: True   constant for y<0: 12.16
+largest constant for y<0: 12.23

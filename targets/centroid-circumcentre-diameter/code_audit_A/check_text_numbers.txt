@@ -1,0 +1,13 @@
+c_3 = 0.597082517059, bound for s: 0.823017
+b<=.01: max table value for kappa<=.01, 17..90 degrees, divided by cos(.5 deg): 0.59369 (text .5937); at 90 degrees 0.50003 (text .51); m(.01) <= 0.68258 (text .69)
+sin 17 deg/cos 17 deg = 0.3057 < .3/.954 = 0.3145
+for |phi|>=pi/2: .3*0.5000+1e-4-c_3 = -0.4470; |v_e|>=.3: -0.00328
+coefficient of sin^2: min c_3(1-sqrt(1-.91 s^2))/s^2 = 0.27167 (text .2716)
+(1-|w|^2 sin^2)^(1/2) c_3: ok; .7-.9539 = -0.2539; v_e b^2 <= .3b^2
+window: sin phi in [-1.0510 b, 2.9516 b] if the b^2-term is .3b^2 (text -1.052b, 2.952b)
+P-integral: 1.6067 + 0.2102 (text 1.6067+.2102); .69*1.0005*sum = 1.2543 (text 1.26)
+max of .7x-.2716x^2 = 0.4510 (text .4511); (.4511+.3)/.25 = 3.0044
+int sin^2 on [.5,1.4] = 0.57662; *.2716-.0071*.9 = 0.15022 (text .150); .327*.150 = 0.04905
+1/(3*1.0091^2) = 0.32735; 1+|A_0|/R <= 1.00695; /.998 = 1.00897
+(S): max over the nodes of (M-c_3)/kappa for 0<kappa<=.15: 0.6815 (<.7) ; table: max of U(k_{j+1})-c_3-.7k_j for .033<=k_j<=.15: -0.00130 ; max U(.033, >=25 deg) - c_3: -0.00012
+M(0,theta) <= c_3: max own value 0.597082517  M(kappa,0)-c_3-.6293k-.345k^2 at .01,.05,.1: [0.0, 6e-06, 2.9e-05]

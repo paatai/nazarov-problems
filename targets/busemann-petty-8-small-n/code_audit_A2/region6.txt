@@ -1,0 +1,1 @@
+62 bodies, lambda in [1.0000, 1.0487]; smallest slack: |P2 norm - 1|: 1.0e-06, Q_2 = 0: 1.0e-06, D >= energy: 1.6e-05, (a) w: 5.4e-09, (a) y: 1.0e-07, (b) Faber-Krahn: 2.0e+01, (b) spectral: 5.8e-05, (c) W1 >= 0: 8.8e-15, (c) b1: 4.8e-10, (c) mean: 4.8e-10, (c) E W1 = -E om^: 1.0e-09, (d) kernel: 1.9e-14, (d) E t^2: 1.9e-08

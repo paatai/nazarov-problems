@@ -1,0 +1,21 @@
+Curated by Paata Ivanisvili
+
+(1) one asymmetric body of revolution, k-planes H in R^d;  s = |projection of e onto H^perp|
+  d=4 k=2 random    s=0.8119  M_k direct 3.227729106  low-dim 3.227729106  diff -1.9e-14   P_k direct 3.237235325 low-dim 3.237237698 diff -2.4e-06
+  d=4 k=2 random    s=0.2915  M_k direct 3.346467537  low-dim 3.346467537  diff -1.9e-14   P_k direct 3.348269154 low-dim 3.348268573 diff 5.8e-07
+  d=4 k=2 random    s=0.7505  M_k direct 3.250785450  low-dim 3.250785450  diff -1.9e-14   P_k direct 3.260091284 low-dim 3.260088900 diff 2.4e-06
+  d=4 k=2 e in H    s=0.0000  M_k direct 3.359030135  low-dim 3.359030135  diff -2.0e-14   P_k direct 3.359030135 low-dim 3.359030135 diff -2.8e-14
+  d=4 k=2 H perp e  s=1.0000  M_k direct 3.141592654  low-dim 3.141592654  diff 1.8e-15   P_k direct 3.141592654 low-dim 3.141677383 diff -8.5e-05
+  d=5 k=2 random    s=0.8475  M_k direct 3.213240050  low-dim 3.213240050  diff -1.7e-14   P_k direct 3.222287484 low-dim 3.222287102 diff 3.8e-07
+  d=5 k=2 random    s=0.8440  M_k direct 3.214673065  low-dim 3.214673065  diff -1.9e-14   P_k direct 3.223786792 low-dim 3.223789598 diff -2.8e-06
+  d=5 k=2 e in H    s=0.0000  M_k direct 3.359030135  low-dim 3.359030135  diff -2.0e-14   P_k direct 3.359030135 low-dim 3.359030135 diff -2.8e-14
+  d=5 k=2 H perp e  s=1.0000  M_k direct 3.141592654  low-dim 3.141592654  diff 1.8e-15   P_k direct 3.141592654 low-dim 3.141677383 diff -8.5e-05
+  d=5 k=3 random    s=0.3021  M_k direct 4.479009825  low-dim 4.479009817  diff 8.0e-09   P_k direct 4.482068517 low-dim 4.482068533 diff -1.6e-08
+  d=5 k=3 random    s=0.4500  M_k direct 4.449005253  low-dim 4.449005253  diff 5.9e-11   P_k direct 4.455279449 low-dim 4.455279415 diff 3.4e-08
+  d=5 k=3 e in H    s=0.0000  M_k direct 4.501853200  low-dim 4.501853215  diff -1.5e-08   P_k direct 4.501853215 low-dim 4.501853215 diff -7.1e-14
+  d=5 k=3 H perp e  s=1.0000  M_k direct 4.188790205  low-dim 4.188790205  diff -1.8e-15   P_k direct 4.188790205 low-dim 4.188959668 diff -1.7e-04
+  d=6 k=4 random    s=0.6073  M_k direct 5.187901461  low-dim 5.187901464  diff -2.7e-09
+  d=6 k=4 e in H    s=0.0000  M_k direct 5.321336799  low-dim 5.321338163  diff -1.4e-06
+
+Note. The run was stopped by a time limit after the last line. The column 'P_k ... low-dim' of this run used an older quadrature for Cauchy's formula
+(error up to 2e-4 because of the kink of |<u,v>|); accurate values are in projection_k.txt.

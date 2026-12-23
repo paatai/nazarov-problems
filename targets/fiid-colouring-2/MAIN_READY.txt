@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+
+N193, main result ready: 04:20 PT, 22 December 2026
+md5 of constructor_A.md: d5fbecb97a1cf4ae9f67ac4c3200f703
+
+1. Theorem 1: chi_IID(T_7)=4 and chi_IID(T_10)=5, also for every group acting simply transitively on the vertices; the shift of F_5 has measurable chromatic number 5.
+2. Theorem 2: criterion for a two-phase rule (one colour class by a local rule with finitely many rounds, then forced greedy colouring of the rest): if the matrix of partial derivatives of an explicit polynomial system has spectral radius less than 1 along its largest solution, then there is a factor-of-iid proper colouring.
+3. Proposition 3: the hypothesis of Theorem 2 holds for (d,k)=(7,4) and (10,5) with 100 rounds; verified with interval arithmetic by two programs.
+Still open: d=5, 8, 9, 11, 12, 13 and d>=14.

@@ -1,0 +1,7 @@
+closed form of the radial integral: 0.99614974  quadrature 0.99614974
+closed form of the radial integral: 0.28749665  quadrature 0.28749665
+closed form of the radial integral: 39.18179323  quadrature 39.18179323
+half-plane 1 alone (not stationary): L = 22.37794  R = 23.36524  difference -0.98729
+half-plane 2 alone (not stationary): L = 18.73783  R = 18.37523  difference 0.36261
+half-plane 3 alone (not stationary): L = 22.68340  R = 22.05872  difference 0.62469
+V = H^2 on Y (stationary):             L = 63.79918  R = 63.79918  difference -0.00000

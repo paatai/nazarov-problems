@@ -1,0 +1,7 @@
+largest value of Q_X(s+tau) - Q_y(s) - tau L((X-y)/tau) for tau = 5, 10, 20, 40, 80; production ratio
+front (f=1, data 0)                     1.019    1.052    1.051    1.051    1.051    0.167
+first-pass pattern, f=1                 0.945    0.259    0.164    0.163    0.137    0.172
+random data 0/1, random switching       0.814    0.599    0.716    0.677    0.777    0.176
+blocks of 60, square wave 40            1.047    1.057    1.056    0.673    0.779    0.220
+data 1, f=0 (rarefaction)               0.369    0.508    0.584    0.673    0.779    0.004
+feedback f = 1{u_0 < u_1}               0.053    0.080    0.129    0.203    0.306    0.000

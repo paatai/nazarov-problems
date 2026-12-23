@@ -1,0 +1,31 @@
+Curated by Paata Ivanisvili
+== check_lower.py
+identities (should be 0): II 8.0e-15  S 7.5e-15  J 5.1e-15
+delta=0.10 log Q=20: gain/(f0 log(fmax/f0)) = 0.75826 (c = 0.75733), sum rho = 1.000000, sum rho f/f0 = 1.000000, weighted jumps = 1.234
+delta=0.10 log Q=100: gain/(f0 log(fmax/f0)) = 0.75597 (c = 0.75733), sum rho = 1.000000, sum rho f/f0 = 1.000000, weighted jumps = 1.234
+delta=0.10 log Q=400: gain/(f0 log(fmax/f0)) = 0.75547 (c = 0.75733), sum rho = 1.000000, sum rho f/f0 = 1.000000, weighted jumps = 1.234
+delta=0.03 log Q=20: gain/(f0 log(fmax/f0)) = 0.75360 (c = 0.75733), sum rho = 1.000000, sum rho f/f0 = 1.000000, weighted jumps = 1.234
+delta=0.03 log Q=100: gain/(f0 log(fmax/f0)) = 0.75651 (c = 0.75733), sum rho = 1.000000, sum rho f/f0 = 1.000000, weighted jumps = 1.234
+delta=0.03 log Q=400: gain/(f0 log(fmax/f0)) = 0.75698 (c = 0.75733), sum rho = 1.000000, sum rho f/f0 = 1.000000, weighted jumps = 1.234
+delta=0.01 log Q=20: gain/(f0 log(fmax/f0)) = 0.75200 (c = 0.75733), sum rho = 1.000000, sum rho f/f0 = 1.000000, weighted jumps = 1.234
+delta=0.01 log Q=100: gain/(f0 log(fmax/f0)) = 0.75628 (c = 0.75733), sum rho = 1.000000, sum rho f/f0 = 1.000000, weighted jumps = 1.234
+delta=0.01 log Q=400: gain/(f0 log(fmax/f0)) = 0.75706 (c = 0.75733), sum rho = 1.000000, sum rho f/f0 = 1.000000, weighted jumps = 1.234
+== check_local.py
+least c for (A)+(B), numerically: 0.757330 ;  4/(8-e) = 0.757329
+only (A): c = 1/2 (the interval (0,1) must have length < 2c)
+simple cycle without the reflecting phase: 0.746729
+control: c1 = 0.74, y = 1, mu = 2-c1/2, f_+ = 0: D/(kappa f) = -0.0344616
+control: c1 = 0.75, y = 1, mu = 2-c1/2, f_+ = 0: D/(kappa f) = -0.0143781
+control: c1 = 0.757, y = 1, mu = 2-c1/2, f_+ = 0: D/(kappa f) = -0.00064014
+control: c1 = 0.7574, y = 1, mu = 2-c1/2, f_+ = 0: D/(kappa f) = 0.000137333
+control: c1 = 0.76, y = 1, mu = 2-c1/2, f_+ = 0: D/(kappa f) = 0.0051716
+== check_upper.py 4000
+c1=0.79 delta=0.25 M=2.0 a=0.5 log Q=1.0e+12: beta=0.0203529 K=810.24 kappa*log Q=0.506329
+  max(1-X) = -3.5046e-5 (<=0)   max(Lemma 4 + beta) = -0.04309 (<=0)   max quadratic form*z = -0.45085 (<=0)   Lemma 7: -0.0012932 (<=0)
+  min D/(kappa*size) = 0.0396025 (>=0) at f/nu, y, mu, h/f = ['9.69315e+4778530931', '0.761262', '1.0', '0.331075']
+c1=0.77 delta=0.1 M=5.0 a=0.1 log Q=1.0e+15: beta=0.00807807 K=2004.72 kappa*log Q=0.94451
+  max(1-X) = -0.00064227 (<=0)   max(Lemma 4 + beta) = -0.020779 (<=0)   max quadratic form*z = -0.19215 (<=0)   Lemma 7: -0.00099142 (<=0)
+  min D/(kappa*size) = 0.0440054 (>=0) at f/nu, y, mu, h/f = ['7.1295e+365005718374635', '1.0', '1.61346', '1.0']
+c1=0.76 delta=0.05 M=10.0 a=0.01 log Q=1.0e+20: beta=0.00172387 K=9305.47 kappa*log Q=1.12782
+  max(1-X) = -4.3391e-5 (<=0)   max(Lemma 4 + beta) = -0.0061002 (<=0)   max quadratic form*z = -0.097986 (<=0)   Lemma 7: -0.00080808 (<=0)
+  min D/(kappa*size) = 0.0182271 (>=0) at f/nu, y, mu, h/f = ['1.74931e+42892615294733351503', '1.0', '1.62047', '1.0']

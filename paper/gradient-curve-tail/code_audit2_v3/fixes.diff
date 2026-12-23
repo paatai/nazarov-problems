@@ -1,0 +1,38 @@
+--- a/main.tex
++++ b/main.tex
+@@ -63,7 +63,7 @@
+ 
+ \begin{abstract}
+ Let $f$ be the Gaussian entire function and $U=\log|f|-\frac12|z|^2$. Nazarov, Sodin and Volberg proved that the basins of the zeros of $f$ under the gradient flow of $U$ partition the plane into cells of area $\pi$, and asked for the order of decay of $\P\{\ell_z>R\}$, where $\ell_z$ is the length of the gradient curve from $z$ to the zero $a_z$ at which it terminates. We prove that $-\log\P\{\ell_z>R\}$ is of exact order $R^{3/2}(\log R)^{1/4}$ as $R\to\infty$. By their theorem on the distance to the sink, $-\log\P\{|z-a_z|>R\}$ is of order $R^{8/5}$, so long gradient curves are much more likely than long displacements.
+-The upper bound for $\P\{\ell_z>R\}$ rests on a packing inequality. Unless the travel time is unusually large, a gradient curve of length $R$ has an arc of length comparable to $R$ on which $U$ is very negative and $|\nabla U|$ is mostly at most a negative power of $R$. We show that the area of the $C\sqrt{\log R}$-neighbourhood of this arc plus the number of zeros in it is at least of order $R\sqrt{\log R}$. For this we approximate $f'/f$ in discs of radius $\sqrt{\log R}$ by rational functions, perturb them slightly, and count the attracting fixed points of the complex conjugates of the perturbed functions with Fatou's theorem, as Khavinson and Neumann did in another context.
++The upper bound for $\P\{\ell_z>R\}$ rests on a packing inequality. Outside events of smaller probability, a gradient curve of length $R$ has an arc of length comparable to $R$ on which $U$ is very negative and $|\nabla U|$ is mostly at most a negative power of $R$. We show that the area of the $C\sqrt{\log R}$-neighbourhood of this arc plus the number of zeros in it is at least of order $R\sqrt{\log R}$. For this we approximate $f'/f$ in discs of radius $\sqrt{\log R}$ by rational functions, perturb them slightly, and count the attracting fixed points of the complex conjugates of the perturbed functions with Fatou's theorem, as Khavinson and Neumann did in another context.
+ For the lower bound we pin finitely many Taylor coefficients of $f$ so that $U$ has a crest along an Archimedean spiral of length about $2R$ with turns about $2\sqrt{\log R}$ apart, and we extend a flux argument of Nazarov, Sodin and Volberg to curved strips. We also show that the travel time from $z$ to $a_z$, which is exponential with mean $\frac12$, is independent of the potential seen from the sink, and that $\E\ell_z=\pi/4$.
+ \end{abstract}
+ 
+@@ -434,7 +434,7 @@
+ \]
+ Let $y'\ge y$. One of the points $(x,y')$, $(x',y)$ lies in $D_0$: if the coordinates are measured from the centre of $D_0$, it is $(x,y')$ if $|x|\le|x'|$ and $(x',y)$ otherwise. Going from $p$ to $p'$ through this point along two segments in $D_0$, we get $-2\delta\le\partial_yU(p')-\partial_yU(p)\le\frac14\delta-\frac34A(y'-y)$. So $y'-y\le3\delta/A$ and $|p-p'|\le\sqrt{10}\,\delta/A$. On the segment from $p$ to $p'$ we have $|\nabla U|\le\delta+\frac54\sqrt{10}\,\delta\le5\delta$, and the claim follows because $5\sqrt{10}\le16$.
+ 
+-Let $E$ be any subset of $\Gamma'$ on which $\frac\delta2<|\nabla U|\le\delta$, let $Z$ be the parametrisation of $\Gamma'$ by the time of the flow, and let $\Theta=\{\tau:Z(\tau)\in E\}$. We may assume that $\Gamma'$ is not a single point. Then $U\circ Z$ is strictly decreasing with derivative $-|\nabla U(Z)|^2$, so
++Let $E$ be any Borel subset of $\Gamma'$ on which $\frac\delta2<|\nabla U|\le\delta$, let $Z$ be the parametrisation of $\Gamma'$ by the time of the flow, and let $\Theta=\{\tau:Z(\tau)\in E\}$. We may assume that $\Gamma'$ is not a single point. Then $U\circ Z$ is strictly decreasing with derivative $-|\nabla U(Z)|^2$, so
+ \begin{equation}\label{eq:levels}
+ \len(E)=\int_\Theta|\nabla U(Z)|\,d\tau\le\frac2\delta\int_\Theta|\nabla U(Z)|^2\,d\tau=\frac2\delta\,\big|U(E)\big|,
+ \end{equation}
+@@ -487,7 +487,7 @@
+ \begin{equation}\label{eq:slow}
+ f\text{ has no zero in }D(p,\varrho)\quad\text{and}\quad|h_q'(z)-h_q'(p)|\le\kappa(1+|h_q'(p)|)\ \text{ for }z\in D(p,\varrho).
+ \end{equation}
+-Then $\varrho_q(p)>0$, and \eqref{eq:slow} holds for $\varrho=\varrho_q(p)$. By \eqref{eq:rational}, for large $R$,
++Then $\varrho_q(p)>0$, and \eqref{eq:slow} holds for $\varrho=\varrho_q(p)$. By continuity, for every $\varrho>0$ the set $\{\varrho_q\ge\varrho\}$ is relatively closed in $D(q,r)\setminus\cZ_f$; so the sets that we define below by means of $\varrho_q$ are Borel sets. By \eqref{eq:rational}, for large $R$,
+ \begin{equation}\label{eq:slow2}
+ |h'(z)-h'(p)|\le2\kappa(1+|h'(p)|)=\tfrac1{100}(1+|h'(p)|)\qquad(z\in D(p,\varrho_q(p))).
+ \end{equation}
+@@ -634,7 +634,7 @@
+ \bar u(x)\le U_q(p)+\delta\varrho+2M^2\delta^2\qquad(x\in I\text{ fine}).
+ \end{equation}
+ 
+-\emph{Step 3: the perturbation.} For $\theta\in\{0,\frac\pi2\}$ let $V_\theta$ be the Taylor polynomial at $q$ of degree $m_1$ of the function $\cos(\omega e^{-i\theta}(z-q))$, where $m_1$ is an even integer in $[200\cL,201\cL]$. In $D(q,2r)$ this function is at most $e^{2\omega r}=R^{1/50}$ in modulus. Its Taylor coefficient of order $k$ is at most $\omega^k/k!$, and $(2\omega r)^k/k!\le(e\cL/50k)^k\le e^{-8k}$ for $k\ge200\cL$; so $V_\theta$, $V_\theta'$ and $V_\theta''$ differ from this function and its derivatives by at most $R^{-100}$ in $D(q,2r)$, and $|V_\theta'|+|V_\theta''|\le R^{1/40}$ there. Let
++\emph{Step 3: the perturbation.} For $\theta\in\{0,\frac\pi2\}$ let $V_\theta$ be the Taylor polynomial at $q$ of degree $m_1$ of the function $\cos(\omega e^{-i\theta}(z-q))$, where $m_1$ is an even integer in $[200\cL,201\cL]$. In $D(q,2r)$ this function is at most $e^{2\omega r}=R^{1/50}$ in modulus. Its Taylor coefficient of order $k$ is at most $\omega^k/k!$, and $(2\omega r)^k/k!\le\big(\frac{e\cL}{50k}\big)^k\le e^{-8k}$ for $k\ge200\cL$; so $V_\theta$, $V_\theta'$ and $V_\theta''$ differ from this function and its derivatives by at most $R^{-100}$ in $D(q,2r)$, and $|V_\theta'|+|V_\theta''|\le R^{1/40}$ there. Let
+ \[
+ \eps=\delta^{1/2},\qquad U_\theta=U_q+\eps\Re V_\theta+\Re(\bar\beta(z-q)),\qquad h_\theta=h_q+\eps V_\theta'+\bar\beta,
+ \]

@@ -1,0 +1,2 @@
+derivative formulas on the curve: True
+exact rational certificate f0 >= 1/25 on [-1,1]: True boxes 577

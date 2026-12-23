@@ -1,0 +1,4 @@
+one riesz | minimum found for M=3,4,5: 1.61 2.84 3.83
+beurling Re | minimum found for M=3,4,5: 1.94 3.71 4.61
+y1y2/r^4 | minimum found for M=3,4,5: 1.03 1.52 2.21
+staircase (Stein elliptic, not gradient elliptic) | minimum found for M=3,4,5: 0.326 0.568 0.572

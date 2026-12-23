@@ -1,0 +1,2 @@
+largest relative error over 200 random cases: 6.8e-15
+kernel size times E E'/Phi (last case): 156.3

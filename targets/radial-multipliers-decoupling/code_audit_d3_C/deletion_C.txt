@@ -1,0 +1,7 @@
+points 208, blocks 4, caps 101; squared norm of one packet 0.65759
+||sum g_P||^2: phase space 565.9204, direct quadrature 565.9204  (isometry, relative difference 1.2e-08)
+per packet:  no deletion 4.138   sum over blocks 2.293   after deletion 0.366
+ratio  (after deletion)/(sum over blocks) = 0.1597   (Lemma 5.2: at most 1 + small)
+cross terms between blocks, relative to the sum over the blocks: before deletion +0.8046, after deletion +8.6e-06
+mean number of deleted caps per packet 37.21 of 101
+Lemma 5.1(i): (cap, c(u_P), bound for |h~ - m_P h|): [(-40, 1.0, 0.0), (-40, 1.0, 0.0), (-20, 1.0, 0.017), (-20, 1.0, 0.028), (0, 0.0, 0.004), (0, 0.0, 0.004), (20, 1.0, 0.057), (20, 1.0, 0.125), (40, 1.0, 0.0), (40, 1.0, 0.0)]

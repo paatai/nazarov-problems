@@ -1,0 +1,5 @@
+12 planes at 24.0 deg: d_BM<= 1.0946  D(K)=0.04331 D(IK)=0.02147 quotient 0.496 | Cov(phi,psi+a)/Var(phi) = -0.151  sd(psi+a)/sd(phi) = 0.263  |grad a|^2/|grad psi|^2 = 0.895  e(IK)/e(K) = 0.512
+12 planes at 28.0 deg: d_BM<= 1.1326  D(K)=0.08063 D(IK)=0.04550 quotient 0.564 | Cov(phi,psi+a)/Var(phi) = -0.106  sd(psi+a)/sd(phi) = 0.199  |grad a|^2/|grad psi|^2 = 0.950  e(IK)/e(K) = 0.579
+8 planes at 35.2 deg: d_BM<= 1.2238  D(K)=0.13007 D(IK)=0.07289 quotient 0.560 | Cov(phi,psi+a)/Var(phi) = +0.847  sd(psi+a)/sd(phi) = 1.021  |grad a|^2/|grad psi|^2 = 1.098  e(IK)/e(K) = 0.612
+6 planes at 40.0 deg: d_BM<= 1.3054  D(K)=0.15579 D(IK)=0.08770 quotient 0.563 | Cov(phi,psi+a)/Var(phi) = +1.138  sd(psi+a)/sd(phi) = 1.184  |grad a|^2/|grad psi|^2 = 1.371  e(IK)/e(K) = 0.601
+6 planes at 44.9 deg: d_BM<= 1.4118  D(K)=0.25837 D(IK)=0.12936 quotient 0.501 | Cov(phi,psi+a)/Var(phi) = +1.211  sd(psi+a)/sd(phi) = 1.268  |grad a|^2/|grad psi|^2 = 1.406  e(IK)/e(K) = 0.524

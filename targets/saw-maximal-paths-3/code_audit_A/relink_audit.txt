@@ -1,0 +1,95 @@
+Curated by Paata Ivanisvili
+Outputs of relink_audit.cpp (commands in the first line of each block)
+
+## relink_audit saw 2 40 2 60 1
+mode saw d=2 M=40 N=2 parameter 1.000, |L_M|=160
+  seed 1: path with 2608 sites, n_live 33 15 5 3 1  case I  levels 8  |A| 585
+  seed 1: path with 3094 sites, n_live 63 23 9 3 1  case I  levels 8  |A| 540
+  seed 2: path with 1655 sites, n_live 26 10 4 2  case E  levels 8  |A| 435
+  seed 2: path with 2232 sites, n_live 44 16 6 2  case E  levels 8  |A| 491
+verified: 281 paths in Case E, 199 in Case I, 0 without relevant strand; no failure
+
+## relink_audit saw 2 60 3 40 2
+mode saw d=2 M=60 N=3 parameter 2.000, |L_M|=240
+  seed 1: path with 5645 sites, n_live 58 20 8 4 2  case E  levels 10  |A| 769
+  seed 1: path with 4455 sites, n_live 43 15 5 3 1  case I  levels 8  |A| 803
+  seed 2: path with 1195 sites, n_live 18 6 4 2  case E  levels 8  |A| 576
+  seed 2: path with 3562 sites, n_live 34 12 6 2  case E  levels 8  |A| 610
+verified: 199 paths in Case E, 121 in Case I, 0 without relevant strand; no failure
+
+## relink_audit abs 2 60 3 300 1.0
+mode abs d=2 M=60 N=3 parameter 1.000, |L_M|=240
+  seed 1 (partners random): n_live 240 80 28 10 4 2  case E  levels 12  |A| 1782
+  seed 2 (partners neighbouring): n_live 240 80 28 10 4 2  case E  levels 12  |A| 1736
+  seed 3 (partners neighbouring): n_live 239 81 27 9 3 1  case I  levels 10  |A| 1438
+  seed 4 (partners on staircases): n_live 240 80 28 10 4 2  case E  levels 12  |A| 1602
+verified: 150 paths in Case E, 150 in Case I, 0 without relevant strand; no failure
+
+## relink_audit abs 2 60 3 300 0.5
+mode abs d=2 M=60 N=3 parameter 0.500, |L_M|=240
+  seed 1 (partners random): n_live 120 40 14 6 2  case E  levels 10  |A| 1418
+  seed 2 (partners neighbouring): n_live 120 40 14 6 2  case E  levels 10  |A| 1260
+  seed 3 (partners neighbouring): n_live 119 41 15 5 3 1  case I  levels 10  |A| 1230
+  seed 4 (partners on staircases): n_live 120 42 16 6 2  case E  levels 10  |A| 1238
+verified: 150 paths in Case E, 150 in Case I, 0 without relevant strand; no failure
+
+## relink_audit abs 2 40 2 200 0.0
+mode abs d=2 M=40 N=2 parameter 0.000, |L_M|=160
+  seed 1 (partners random): n_live 2 2 2  case E  levels 6  |A| 287
+  seed 2 (partners neighbouring): n_live 1  case I  levels 0  |A| 54
+  seed 3 (partners on staircases): n_live 1  case I  levels 0  |A| 68
+  seed 4 (partners neighbouring): n_live 2 2 2  case E  levels 6  |A| 259
+verified: 100 paths in Case E, 100 in Case I, 0 without relevant strand; no failure
+
+## relink_audit abs 3 44 2 60 0.0
+mode abs d=3 M=44 N=2 parameter 0.000, |L_M|=7746
+  seed 1 (partners on staircases): n_live 1  case I  levels 0  |A| 70
+  seed 2 (partners random): n_live 1  case I  levels 0  |A| 86
+  seed 3 (partners random): n_live 1  case I  levels 0  |A| 150
+  seed 4 (partners neighbouring): n_live 2 2 2  case E  levels 6  |A| 835
+verified: 30 paths in Case E, 30 in Case I, 0 without relevant strand; no failure
+
+## relink_audit saw 3 44 2 12 1 11 ; saw 3 48 2 8 2 1 ; abs 3 50 2 40 1.0 1 ; abs 3 50 2 40 0.3 1 ; abs 4 42 2 6 0.02 1
+mode saw d=3 M=44 N=2 parameter 1.000, |L_M|=7746
+  seed 11: path with 574872 sites, n_live 3094 1236 450 172 64 24 10 4 2  case E  levels 18  |A| 22093
+  seed 11: path with 389299 sites, n_live 1965 783 275 95 33 13 5 3 1  case I  levels 16  |A| 18799
+  seed 12: path with 214926 sites, n_live 1349 479 181 63 23 9 5 3 1  case I  levels 16  |A| 15149
+  seed 12: path with 314656 sites, n_live 1788 702 246 94 34 12 6 2  case E  levels 16  |A| 16992
+verified: 58 paths in Case E, 38 in Case I, 0 without relevant strand; no failure
+mode saw d=3 M=48 N=2 parameter 2.000, |L_M|=9218
+  seed 1: path with 77742 sites, n_live 568 214 76 28 10 4 2  case E  levels 14  |A| 12952
+  seed 1: path with 70546 sites, n_live 510 186 70 24 8 4 2  case E  levels 14  |A| 12079
+  seed 2: path with 132764 sites, n_live 1216 458 176 62 22 10 4 2  case E  levels 16  |A| 12823
+  seed 2: path with 114606 sites, n_live 1066 374 130 46 16 8 4 2  case E  levels 16  |A| 16907
+verified: 36 paths in Case E, 28 in Case I, 0 without relevant strand; no failure
+mode abs d=3 M=50 N=2 parameter 1.000, |L_M|=10002
+  seed 1 (partners random): n_live 10001 3481 1335 521 183 71 25 11 5 3 1  case I  levels 20  |A| 48468
+  seed 2 (partners on staircases): n_live 10001 3677 1431 511 181 71 25 9 3 1  case I  levels 18  |A| 50786
+  seed 3 (partners random): n_live 10001 3515 1355 517 181 63 25 9 5 3 1  case I  levels 20  |A| 49276
+  seed 4 (partners on staircases): n_live 10001 3609 1291 491 187 67 23 9 5 3 1  case I  levels 20  |A| 47404
+verified: 20 paths in Case E, 20 in Case I, 0 without relevant strand; no failure
+mode abs d=3 M=50 N=2 parameter 0.300, |L_M|=10002
+  seed 1 (partners random): n_live 2999 1173 431 161 55 21 7 3 1  case I  levels 16  |A| 24705
+  seed 2 (partners on staircases): n_live 2999 1187 451 159 55 19 7 3 1  case I  levels 16  |A| 27877
+  seed 3 (partners random): n_live 2999 1187 421 145 51 17 7 3 1  case I  levels 16  |A| 28861
+  seed 4 (partners on staircases): n_live 2999 1169 437 155 53 19 7 3 1  case I  levels 16  |A| 25329
+verified: 20 paths in Case E, 20 in Case I, 0 without relevant strand; no failure
+mode abs d=4 M=42 N=2 parameter 0.020, |L_M|=197792
+  seed 1 (partners on staircases): n_live 3955 1333 517 173 59 21 9 3 1  case I  levels 16  |A| 295207
+  seed 2 (partners neighbouring): n_live 3954 1336 526 200 68 24 8 4 2  case E  levels 18  |A| 260199
+  seed 3 (partners on staircases): n_live 3955 1541 517 173 59 27 9 3 1  case I  levels 16  |A| 321093
+  seed 4 (partners on staircases): n_live 3955 1331 507 171 57 23 9 3 1  case I  levels 16  |A| 319973
+verified: 2 paths in Case E, 4 in Case I, 0 without relevant strand; no failure
+
+## the same runs with statistics of the strands (counted for every path that was re-linked)
+## relink_audit saw 2 40 2 60 1
+verified: 281 paths in Case E, 199 in Case I, 0 without relevant strand; no failure
+strands: 3277 kept (one site), 13435 relevant, 2264 of these visit L_M also between their ends; last site: 226 times outside Q, 55 in a kept strand, 199 in a relevant strand
+## relink_audit saw 2 60 3 40 2
+verified: 199 paths in Case E, 121 in Case I, 0 without relevant strand; no failure
+strands: 1000 kept (one site), 7198 relevant, 632 of these visit L_M also between their ends; last site: 165 times outside Q, 34 in a kept strand, 121 in a relevant strand
+## relink_audit saw 3 44 2 4 1 11
+verified: 15 paths in Case E, 17 in Case I, 0 without relevant strand; no failure
+strands: 21000 kept (one site), 30222 relevant, 12168 of these visit L_M also between their ends; last site: 8 times outside Q, 7 in a kept strand, 17 in a relevant strand
+
+## mutations of the program (to see that the checks can fail): links without regard to partners -> 'piece is not on the path' / 'site outside Q lost'; no staircases -> 'new site is not free'

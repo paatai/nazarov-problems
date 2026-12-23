@@ -1,0 +1,46 @@
+Curated by Paata Ivanisvili
+(output of run_proof for the listed arguments; one process, nice -n 10)
+m=3 R=90 c=0: OK, D(90,597) tiled by 38520 tiles (tilted: 1740 in Step 1, 8886 in all; types 930 900 3543 3513), window used 29 of 29, every cell checked
+m=3 R=90 c=1: OK, D(90,599) tiled by 38640 tiles (tilted: 1740 in Step 1, 9012 in all; types 930 900 3606 3576), window used 29 of 29, every cell checked
+m=3 R=90 c=2: OK, D(90,598) tiled by 38580 tiles (tilted: 1740 in Step 1, 8952 in all; types 930 900 3576 3546), window used 29 of 29, every cell checked
+m=3 R=91 c=1: OK, D(91,625) tiled by 40677 tiles (tilted: 1860 in Step 1, 9354 in all; types 993 963 3714 3684), window used 29 of 30, every cell checked
+m=3 R=92 c=2: OK, D(92,608) tiled by 40112 tiles (tilted: 1860 in Step 1, 9215 in all; types 992 961 3647 3615), window used 29 of 30, every cell checked
+m=5 R=400 c=0: OK, D(400,24225) tiled by 3908000 tiles (tilted: 25280 in Step 1, 197930 in all; types 14720 14000 84885 84325), window used 53 of 79, every cell checked
+m=5 R=400 c=1: OK, D(400,24228) tiled by 3908480 tiles (tilted: 25280 in Step 1, 198420 in all; types 14720 14000 85130 84570), window used 53 of 79, every cell checked
+m=5 R=400 c=2: OK, D(400,24226) tiled by 3908160 tiles (tilted: 25280 in Step 1, 198100 in all; types 14720 14000 84970 84410), window used 53 of 79, every cell checked
+m=5 R=400 c=3: OK, D(400,24229) tiled by 3908640 tiles (tilted: 25280 in Step 1, 198580 in all; types 14720 14000 85210 84650), window used 53 of 79, every cell checked
+m=5 R=400 c=4: OK, D(400,24227) tiled by 3908320 tiles (tilted: 25280 in Step 1, 198260 in all; types 14720 14000 85050 84490), window used 53 of 79, every cell checked
+m=5 R=401 c=1: OK, D(401,24497) tiled by 3961479 tiles (tilted: 25920 in Step 1, 200985 in all; types 15060 14340 86070 85515), window used 53 of 80, every cell checked
+m=5 R=402 c=2: OK, D(402,24484) tiled by 3969348 tiles (tilted: 25920 in Step 1, 200518 in all; types 15064 14336 85840 85278), window used 53 of 80, every cell checked
+m=5 R=403 c=3: OK, D(403,24386) tiled by 3963505 tiles (tilted: 25920 in Step 1, 200516 in all; types 15056 14329 85847 85284), window used 53 of 80, every cell checked
+m=5 R=404 c=4: OK, D(404,24688) tiled by 4022224 tiles (tilted: 25920 in Step 1, 202440 in all; types 15085 14345 86795 86215), window used 53 of 80, every cell checked
+m=7 R=903 c=0: OK, D(903,233240) tiled by 60292407 tiles (tilted: 99072 in Step 1, 1479519 in all; types 65125 61639 678250 674505), window used 81 of 128
+m=7 R=903 c=1: OK, D(903,233244) tiled by 60293439 tiles (tilted: 99072 in Step 1, 1480565 in all; types 65125 61639 678773 675028), window used 81 of 128
+m=7 R=903 c=2: OK, D(903,233241) tiled by 60292665 tiles (tilted: 99072 in Step 1, 1479791 in all; types 65125 61639 678386 674641), window used 81 of 128
+m=7 R=903 c=3: OK, D(903,233245) tiled by 60293697 tiles (tilted: 99072 in Step 1, 1480823 in all; types 65125 61639 678902 675157), window used 81 of 128, every cell checked
+m=7 R=903 c=4: OK, D(903,233242) tiled by 60292923 tiles (tilted: 99072 in Step 1, 1480049 in all; types 65125 61639 678515 674770), window used 81 of 128
+m=7 R=903 c=5: OK, D(903,233246) tiled by 60293955 tiles (tilted: 99072 in Step 1, 1481081 in all; types 65125 61639 679031 675286), window used 81 of 128
+m=7 R=903 c=6: OK, D(903,233243) tiled by 60293181 tiles (tilted: 99072 in Step 1, 1480307 in all; types 65125 61639 678644 674899), window used 81 of 128
+m=7 R=904 c=1: OK, D(904,234510) tiled by 60687328 tiles (tilted: 100620 in Step 1, 1488825 in all; types 65969 62490 682052 678314), window used 81 of 129
+m=7 R=905 c=2: OK, D(905,234849) tiled by 60842245 tiles (tilted: 100620 in Step 1, 1489000 in all; types 66010 62491 682144 678355), window used 81 of 129
+m=7 R=906 c=3: OK, D(906,234901) tiled by 60923064 tiles (tilted: 100620 in Step 1, 1490743 in all; types 66014 62494 683008 679227), window used 81 of 129
+m=7 R=907 c=4: OK, D(907,234610) tiled by 60915027 tiles (tilted: 100620 in Step 1, 1488538 in all; types 65994 62479 681922 678143), window used 81 of 129
+m=7 R=908 c=5: OK, D(908,235572) tiled by 61231888 tiles (tilted: 100620 in Step 1, 1496628 in all; types 66075 62517 685928 682108), window used 81 of 129
+m=7 R=909 c=6: OK, D(909,235708) tiled by 61334775 tiles (tilted: 100620 in Step 1, 1496744 in all; types 66074 62532 685973 682165), window used 81 of 129
+m=9 R=1089 c=0: OK, D(1089,697851) tiled by 169011711 tiles (tilted: 116160 in Step 1, 4647738 in all; types 98694 89646 2232888 2226510), window used 113 of 120
+m=9 R=1089 c=1: OK, D(1089,697865) tiled by 169015099 tiles (tilted: 116160 in Step 1, 4648966 in all; types 98694 89646 2233502 2227124), window used 113 of 120
+m=9 R=1089 c=4: OK, D(1089,697862) tiled by 169014373 tiles (tilted: 116160 in Step 1, 4648240 in all; types 98694 89646 2233139 2226761), window used 113 of 120, every cell checked
+m=9 R=1089 c=8: OK, D(1089,697864) tiled by 169014857 tiles (tilted: 116160 in Step 1, 4648724 in all; types 98694 89646 2233381 2227003), window used 113 of 120
+m=9 R=1090 c=1: OK, D(1090,700312) tiled by 169763140 tiles (tilted: 118096 in Step 1, 4667830 in all; types 99806 90731 2241849 2235444), window used 113 of 121
+m=9 R=1091 c=2: OK, D(1091,700550) tiled by 169976709 tiles (tilted: 118096 in Step 1, 4668487 in all; types 99823 90741 2242165 2235758), window used 113 of 121
+m=9 R=1092 c=0: OK, D(1092,700647) tiled by 170156168 tiles (tilted: 118096 in Step 1, 4668703 in all; types 99847 90726 2242285 2235845), window used 113 of 121
+m=9 R=1092 c=3: OK, D(1092,701022) tiled by 170247168 tiles (tilted: 118096 in Step 1, 4672447 in all; types 99865 90744 2244139 2237699), window used 113 of 121
+m=9 R=1092 c=6: OK, D(1092,701172) tiled by 170283568 tiles (tilted: 118096 in Step 1, 4672501 in all; types 99874 90753 2244157 2237717), window used 113 of 121
+m=9 R=1093 c=4: OK, D(1093,701620) tiled by 170548441 tiles (tilted: 118096 in Step 1, 4674742 in all; types 99904 90768 2245261 2238809), window used 113 of 121
+m=9 R=1094 c=5: OK, D(1094,701012) tiled by 170556788 tiles (tilted: 118096 in Step 1, 4672618 in all; types 99867 90742 2244227 2237782), window used 113 of 121
+m=9 R=1095 c=0: OK, D(1095,702417) tiled by 171054695 tiles (tilted: 118096 in Step 1, 4680780 in all; types 99960 90793 2248260 2241767), window used 113 of 121
+m=9 R=1095 c=3: OK, D(1095,703152) tiled by 171233545 tiles (tilted: 118096 in Step 1, 4686798 in all; types 99996 90829 2251233 2244740), window used 113 of 121
+m=9 R=1095 c=6: OK, D(1095,703464) tiled by 171309465 tiles (tilted: 118096 in Step 1, 4687614 in all; types 100014 90847 2251623 2245130), window used 113 of 121
+m=9 R=1096 c=7: OK, D(1096,704359) tiled by 171684016 tiles (tilted: 118096 in Step 1, 4694270 in all; types 100065 90886 2254909 2248410), window used 113 of 121
+m=9 R=1097 c=8: OK, D(1097,704084) tiled by 171773745 tiles (tilted: 118096 in Step 1, 4692835 in all; types 100037 90887 2254188 2247723), window used 113 of 121
+done

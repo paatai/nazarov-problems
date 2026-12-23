@@ -1,0 +1,878 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The structure of the extremal entire function in Bernstein's approximation problem for |x|\textasciicircum p},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\DD}{\mathbb{D}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ol}{\overline}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\dist}{dist}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+
+\begin{document}
+
+\title[The extremal function in Bernstein's problem for $|x|^p$]{The structure of the extremal entire function in Bernstein's approximation problem for $|x|^p$}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 41A44, 41A50; Secondary 30C20, 30D15, 30E25}
+\keywords{Bernstein constant, best uniform approximation, entire functions of exponential type, conformal mapping, alternation, Riemann--Hilbert problem}
+
+\begin{abstract}
+Let $p>0$ not be an even integer, and let $E_n(p)$ be the error of best uniform approximation of $|x|^p$ on $[-1,1]$ by polynomials of degree at most $n$. By theorems of Bernstein and Lubinsky, $n^pE_n(p)$ has a limit $\mu(p)$, which is also the error of best approximation of $|x|^p$ on the real line by entire functions of exponential type at most $1$, and the extremal entire function $F$ is unique. Nazarov, Peherstorfer, Volberg and Yuditskii conjectured that $F(z)=z^p+(-1)^{[p/2]}\mu(p)\cos\phi(z)$ for $\Re z\ge0$, where $\psi(z)=i\phi(-iz)$ is a conformal map of the upper half-plane onto the region above a curve and the boundary values $\psi(x)=u(x)+iv(x)$ satisfy an explicit equation. We prove this conjecture. The equation is $L\sin v(x)\sinh u(x)=\operatorname{sgn}(x)|x|^p$ with $L=L_0:=\mu(p)/|\sin\frac{\pi p}2|$; the right-hand side $x$, which is printed in the conjecture, is the correct one only for $p=1$. We show that $v$ increases from $0$ to $\pi$ on the positive half-line, we find the behaviour of $\psi$ at infinity, and we prove that the equation together with the condition $v\to\pi$ determines both $L$ and $\psi$. This condition cannot be omitted. In the class of symmetric solutions with $\psi(iy)\sim iy$ the equation has no solution for $L<L_0$ and exactly one solution for each $L\ge L_0$, and for $L>L_0$ this solution satisfies $v\to0$. It follows that the alternation conditions known for the extremal function do not characterize it, contrary to an expectation stated in the literature. We also show that the gaps between consecutive alternation points of $|x|^p-F$ on the positive half-line increase to $\pi$, and we give an independent proof of a sufficient condition for extremality, which is a case of a theorem of Akhiezer.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{s:intro}
+
+\subsection{The problem}\label{ss:problem}
+Let $p>0$ be a number that is not an even integer, and let $[p/2]$ denote the integer part of $p/2$. For $n\ge0$ let
+\[
+E_n(p)=\min_{\deg P\le n}\ \max_{-1\le x\le1}\bigl||x|^p-P(x)\bigr| ,
+\]
+and let $P_n$ be the polynomial of degree at most $n$ for which the minimum is attained; it is unique. Bernstein \cite{Be14,Be38} proved that the limit
+\begin{equation}\label{eq:mu}
+\mu(p)=\lim_{n\to\infty}n^pE_n(p)
+\end{equation}
+exists, that $0<\mu(p)<\infty$, and that $\mu(p)=A(p)$, where
+\begin{equation}\label{eq:A}
+A(p)=\inf\Bigl\{\sup_{x\in\R}\bigl||x|^p-G(x)\bigr|:\ G\text{ is an entire function of exponential type at most }1\Bigr\}.
+\end{equation}
+An entire function $G$ is of exponential type at most $1$ if for every $\eta>0$ there is a constant $C_\eta$ with $|G(z)|\le C_\eta e^{(1+\eta)|z|}$ for all $z\in\C$. Lubinsky \cite[Theorems~1.1 and~1.2]{Lu07} proved that the infimum in \eqref{eq:A} is attained by exactly one function $F$, and that
+\begin{equation}\label{eq:conv}
+n^pP_n(z/n)\longrightarrow F(z)\qquad(n\to\infty)
+\end{equation}
+locally uniformly in $\C$. We call $F$ the \emph{extremal function}. It is even, and it is real on $\R$. Neither $F$ nor $\mu(p)$ is known explicitly; for the norms of $L^1$ and $L^2$ in place of the uniform norm the corresponding constants and functions are known, see \cite[Section~2]{Lu17}. For $p=1$, Varga and Carpenter \cite{VC} computed $\mu(1)=0.2801694990\dots$ and disproved a guess of Bernstein about this number.
+
+\subsection{The conjecture}\label{ss:conj}
+Nazarov, Peherstorfer, Volberg and Yuditskii \cite{NPVY} studied the best polynomial approximation of $|x|^p$ on two intervals $[-1,-a]\cup[a,1]$, $0<a<1$. They represented the best polynomial with the help of a conformal map of a quadrant onto a region in a half-strip \cite[Theorem~5.1]{NPVY}. For $a=0$ and the extremal function $F$ they write, by analogy (here $E$ is the error, that is, $E=\mu(p)$),
+\[
+F(z)=z^p+(-1)^{[\frac p2]}E\cos\phi(z),\tag*{\cite[(7.1)]{NPVY}}
+\]
+and they state the following. (In this subsection the numbers (5.3) and (7.1)--(7.6) are those of formulas in \cite{NPVY}.)
+\begin{quote}
+\textbf{Conjecture 7.1} (\cite{NPVY}). For the Bernstein Problem, $a=0$, we conjecture that the extremal entire function $F$ is of the form (7.1), where $\phi$ is the conformal map of the upper half plane onto the region in the upper half plane above the curve
+\[
+\gamma=\{u+iv=\phi(x):\ x\in\R\}
+\]
+such that
+\[
+L\sin v(x)\sinh u(x)=x,\quad x\in\R \tag*{(7.6)}
+\]
+and normalized by $\phi(0)=0$, $\phi(z)\sim z$, $z\to\infty$.
+\end{quote}
+
+Three comments on this text are necessary. First, the letter $\phi$ stands for two different functions. In (7.1) it is a function in the right half-plane. The map of the upper half-plane is the function $\psi$ that is defined in \cite[(7.2)]{NPVY} by $z=-i\lambda$ and $\phi=-i\psi$. We keep the letter $\phi$ for the function in (7.1), and we write
+\begin{equation}\label{eq:phipsi}
+\psi(z)=i\phi(-iz)\quad(\Im z\ge0),\qquad \phi(z)=-i\psi(iz)\quad(\Re z\ge0).
+\end{equation}
+Second, the right-hand side of (7.6) is the one for $p=1$. Formula (7.5), which is the imaginary part of (7.1) on the imaginary axis, contains the term $\sin\frac{\pi p}2\,\lambda^p$, and formula (5.3), which is the equation of the curve in the case $a>0$, contains $|\sin\frac{\pi p}2|\,y^p$. An equation with the right-hand side $y$ appears in the earlier paper \cite[Theorem~7.1]{PY}, where the approximation of $|x|$ is considered. So the conjecture has to be read for $p=1$, or with $\sgn(x)|x|^p$ in place of $x$. We therefore study the equation
+\begin{equation}\label{eq:EQ}
+L\sin v(x)\sinh u(x)=\sgn(x)|x|^p,\qquad x\in\R .
+\end{equation}
+Proposition~\ref{prop:printed} below shows that for $p\ne1$ the printed equation is not possible. Third, after the conjecture the authors of \cite{NPVY} write: ``The curve has the asymptote $v\to\pi$, $x\to\infty$.'' This property is not among the conditions listed in the conjecture, and the constant $L$ is not specified there. We prove the property, we find $L$, and we show that the property is an essential condition: without it neither $L$ nor the map is determined.
+
+\subsection{Results}\label{ss:results}
+We write $\HH=\{\Im z>0\}$ and $\ol\HH=\{\Im z\ge0\}$. For a function $\psi$ on $\ol\HH$ we always write $u(x)=\Re\psi(x)$ and $v(x)=\Im\psi(x)$, $x\in\R$. The function $z^p$ is the principal branch in $\{\Re z\ge0\}$, and $0^p=0$.
+
+\begin{definition}\label{def:solution}
+Let $L>0$. A \emph{solution of \eqref{eq:EQ} with constant $L$} is an analytic function $\psi\colon\HH\to\HH$ that is continuous on $\ol\HH$, satisfies $\psi(0)=0$ and $\psi(iy)/(iy)\to1$ as $y\to+\infty$, and whose boundary values satisfy \eqref{eq:EQ}. A solution is \emph{symmetric} if $\psi(-\bar z)=-\ol{\psi(z)}$ for $z\in\HH$. On the real line this means that $u$ is odd and $v$ is even.
+\end{definition}
+
+Throughout the paper
+\begin{equation}\label{eq:L0}
+L_0=\frac{\mu(p)}{|\sin\frac{\pi p}2|}.
+\end{equation}
+
+\begin{theorem}[Structure of the extremal function]\label{thm:structure}
+Let $p>0$ not be an even integer. There is a symmetric solution $\psi_0$ of \eqref{eq:EQ} with constant $L_0$ that has the following properties.
+\begin{enumerate}
+\item[(a)] With $\phi_0(z)=-i\psi_0(iz)$ we have
+\begin{equation}\label{eq:repr}
+F(z)=z^p+(-1)^{[p/2]}\mu(p)\cos\phi_0(z),\qquad \Re z\ge0 .
+\end{equation}
+\item[(b)] The function $\psi_0$ is univalent in $\HH$. The curve $\gamma=\psi_0(\R)$ is simple, tends to infinity at both ends, lies in $\{0\le\Im w<\pi\}$, and is regular and real-analytic except at the point $0$. The image $\psi_0(\HH)$ is the component of $\C\setminus\gamma$ that contains $\{\Im w\ge\pi\}$, that is, the region above $\gamma$.
+\item[(c)] For $x>0$ we have $u(x)>x$, $0<v(x)<\pi$ and $v'(x)>0$, and $v(x)\to\pi$ as $x\to\pm\infty$. Moreover $u'(x)>0$ at every point $x>0$ with $v(x)\ge\pi/2$. There is a continuous function $g\colon(0,\pi)\to(0,\infty)$ with $g(0+)=0$, $g(\pi-)=\infty$ and
+\[
+\psi_0(\HH)=\{w:\ \Im w\ge\pi\}\cup\{u+iv:\ 0<v<\pi,\ |u|<g(v)\}.
+\]
+\item[(d)] The function $\rho=\pi-v$ satisfies $\rho(x)=\frac2{L_0}|x|^pe^{-|x|}\bigl(1+O(|x|^{-1})\bigr)$ as $x\to\pm\infty$. For $z\in\HH$ we have
+\begin{equation}\label{eq:expansion}
+\psi_0(z)=z+i\pi-\frac1\pi\int_\R\frac{\rho(t)\,dt}{t-z}=z+i\pi+\frac{c_1}z+O(|z|^{-3}),\qquad c_1=\frac1\pi\int_\R\rho(t)\,dt>0,
+\end{equation}
+where the last relation holds as $z\to\infty$, uniformly in $\ol\HH$. In particular $\psi_0(z)\sim z$.
+\end{enumerate}
+\end{theorem}
+
+For $p=1$, equation \eqref{eq:EQ} is equation (7.6) of \cite{NPVY}, and Theorem~\ref{thm:structure} contains Conjecture~7.1 of \cite{NPVY} as printed, up to the notation \eqref{eq:phipsi}. For the other values of $p$ it proves the conjecture with the corrected right-hand side.
+
+\begin{theorem}[Uniqueness]\label{thm:unique}
+Let $\psi$ be a solution of \eqref{eq:EQ} with some constant $L>0$, and suppose that $v(x)\to\pi$ as $x\to\pm\infty$. Then $L=L_0$ and $\psi=\psi_0$.
+\end{theorem}
+
+Neither symmetry nor univalence is assumed here. In particular, equation \eqref{eq:EQ} together with the condition $v\to\pi$ determines the number $\mu(p)$. If this condition is dropped, then there are other solutions.
+
+\begin{theorem}[Classification of the symmetric solutions]\label{thm:class}
+\leavevmode
+\begin{enumerate}
+\item[(i)] For $0<L<L_0$ equation \eqref{eq:EQ} has no symmetric solution with constant $L$.
+\item[(ii)] For $L=L_0$ the only symmetric solution is $\psi_0$.
+\item[(iii)] For every $L>L_0$ there is exactly one symmetric solution $\psi_L$ with constant $L$. It satisfies $\psi_L(z)/z\to1$ as $z\to\infty$ in $\ol\HH$, it is univalent, and it maps $\HH$ onto the region above the simple curve $\psi_L(\R)$; but $v(x)\to0$ as $x\to\pm\infty$.
+\end{enumerate}
+\end{theorem}
+
+So for every $L>L_0$ the function $\psi_L$ is a conformal map onto the region above a curve that satisfies \eqref{eq:EQ}, and it has the normalization required in the conjecture, but it does not belong to the extremal function. The extremal function is singled out by the condition $v\to\pi$, or by the minimality of the constant:
+\begin{equation}\label{eq:minL}
+\mu(p)=\Bigl|\sin\frac{\pi p}2\Bigr|\cdot\min\bigl\{L>0:\ \text{\eqref{eq:EQ} has a symmetric solution with constant }L\bigr\}.
+\end{equation}
+Figure~\ref{fig:curves} shows three of the curves for $p=1$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.93]
+\draw[->] (-7.9,0)--(8.1,0) node[below] {$u$};
+\draw[->] (0,-0.25)--(0,3.75) node[left] {$v$};
+\draw[densely dashed] (-7.7,3.1416)--(7.7,3.1416) node[right] {$\pi$};
+\foreach \sg in {1,-1} {
+\draw[very thick,xscale=\sg] plot[smooth] coordinates {(0.000,0.000)(0.364,0.362)(0.737,0.724)(1.124,1.078)(1.526,1.418)(1.939,1.730)(2.378,2.018)(2.739,2.222)(3.172,2.429)(3.700,2.630)(4.236,2.784)(4.745,2.892)(5.256,2.971)(5.768,3.026)(6.354,3.069)(6.920,3.096)(7.529,3.114)};
+\draw[xscale=\sg] plot[smooth] coordinates {(0.000,0.000)(0.364,0.362)(0.739,0.723)(1.127,1.072)(1.529,1.397)(1.954,1.695)(2.383,1.936)(2.599,2.025)(2.690,2.050)(2.755,2.059)(2.813,2.056)(2.861,2.033)(2.896,1.980)(2.911,1.919)(2.949,1.596)(2.972,1.489)(3.010,1.367)(3.067,1.232)(3.149,1.089)(3.257,0.947)(3.389,0.811)(3.542,0.687)(3.710,0.579)(3.887,0.486)(4.257,0.343)(4.820,0.205)(5.378,0.124)(5.934,0.075)(6.492,0.046)(7.059,0.028)(7.641,0.016)};
+\draw[xscale=\sg] plot[smooth] coordinates {(0.000,0.000)(0.369,0.359)(0.745,0.670)(0.980,0.818)(1.134,0.890)(1.259,0.930)(1.367,0.949)(1.453,0.954)(1.548,0.947)(1.655,0.926)(1.862,0.851)(2.336,0.627)(2.832,0.430)(3.403,0.273)(3.986,0.171)(4.530,0.109)(5.124,0.067)(5.635,0.043)(6.182,0.027)(6.766,0.016)(7.391,0.009)};
+}
+\node at (5.3,2.55) {$L=L_0$};
+\node at (3.85,1.35) {$L=\frac12$};
+\node at (1.35,0.52) {$L=1$};
+\end{tikzpicture}
+\caption{The curves $\psi(\R)$ for $p=1$: the boundary curve $\gamma$ of the extremal function ($L=L_0=\mu(1)=0.2801\dots$, thick line), and the curves of $\psi_L$ for $L=\frac12$ and $L=1$. The first curve has the asymptote $v=\pi$, the others return to $v=0$. The curves were computed numerically from \eqref{eq:EQ}; the figure is not used in the proofs.}
+\label{fig:curves}
+\end{figure}
+
+\begin{proposition}[The printed equation]\label{prop:printed}
+Let $p\ne1$. There are no real number $L$ and no function $\phi$, analytic in $\{\Re z>0\}$ and continuous on $\{\Re z\ge0\}$, such that $F(z)=z^p+(-1)^{[p/2]}\mu(p)\cos\phi(z)$ for $\Re z\ge0$ and
+\[
+L\sin v(x)\sinh u(x)=x\qquad(x>0),
+\]
+where $u(x)+iv(x)=\psi(x)=i\phi(-ix)$.
+\end{proposition}
+
+The next results concern alternation. By \eqref{eq:repr}, the points at which $||x|^p-F(x)|$ is maximal are determined by $\phi_0$.
+
+\begin{theorem}[Alternation points of the extremal function]\label{thm:points}
+The function $\phi_0$ is real, strictly increasing and strictly concave on $[0,\infty)$, and $\phi_0(x)-x$ increases strictly from $0$ to $\pi$. The points of $[0,\infty)$ at which $||x|^p-F(x)|=\mu(p)$ are $x_k=\phi_0^{-1}(k\pi)$, $k=0,1,2,\dots$; in particular $x_0=0$. The gaps $x_{k+1}-x_k$, $k\ge0$, increase strictly to $\pi$. The numbers $x_k-(k-1)\pi$, $k\ge1$, decrease strictly to $0$, and
+\begin{equation}\label{eq:xk}
+x_k=(k-1)\pi+\frac{c_1}{(k-1)\pi}+O(k^{-3})\qquad(k\to\infty),
+\end{equation}
+where $c_1$ is the constant in \eqref{eq:expansion}.
+\end{theorem}
+
+Lubinsky proved in \cite[Theorem~1.2(b)]{Lu07} that there are points $0=y_0<y_1<y_2<\cdots$ with
+\begin{equation}\label{eq:Lub}
+y_j\in[(j-1)\pi,j\pi]\quad(j\ge1),\qquad |y_j|^p-F(\pm y_j)=(-1)^{j+[p/2]+1}\sup_\R\bigl||x|^p-F\bigr|\quad(j\ge0).
+\end{equation}
+He writes in Remark~(b) after this theorem that he ``did not prove that the alternation conditions characterize'' the extremal function, and: ``We believe that together with the condition $\||x|^\alpha-H^*(x)\|_{L_\infty(\R)}<\infty$ they do'' (his $\alpha$ and $H^*$ are our $p$ and $F$). The same expectation is repeated after Theorem~3.2 there. The following theorem shows that this is not the case, for any $p$.
+
+\begin{theorem}[Alternation does not characterize the extremal function]\label{thm:altern}
+Let $L>L_0$, let $\psi_L$ be the solution in Theorem~\textup{\ref{thm:class}(iii)}, and let $\phi_L(z)=-i\psi_L(iz)$. The function
+\[
+F_L(z)=z^p+(-1)^{[p/2]}L\Bigl|\sin\frac{\pi p}2\Bigr|\cos\phi_L(z),\qquad\Re z\ge0,
+\]
+extends to an even entire function of exponential type $1$ that is real on $\R$, and
+\[
+\sup_{x\in\R}\bigl||x|^p-F_L(x)\bigr|=L\Bigl|\sin\frac{\pi p}2\Bigr|<\infty .
+\]
+There are points $0=y_0<y_1<y_2<\cdots$ with $y_j\in((j-1)\pi,j\pi)$ for $j\ge1$ and
+\[
+|y_j|^p-F_L(\pm y_j)=(-1)^{j+[p/2]+1}\sup_\R\bigl||x|^p-F_L\bigr|\qquad(j\ge0).
+\]
+Nevertheless $F_L$ is not a function of best approximation, because $L|\sin\frac{\pi p}2|>\mu(p)=A(p)$.
+\end{theorem}
+
+For the functions $F_L$ the numbers $y_j-(j-1)\pi$ tend to $\pi$, while for the extremal function they tend to $0$. By the next theorem this difference distinguishes the extremal function.
+
+\begin{theorem}[A sufficient condition; a case of Akhiezer's theorem]\label{thm:Akh}
+Let $F_1$ be an entire function of exponential type at most $1$ with $M_1:=\sup_\R||x|^p-F_1|<\infty$. Suppose that there are points $0=y_0<y_1<y_2<\cdots$ with
+\begin{equation}\label{eq:Akhcond}
+|y_j|^p-F_1(\pm y_j)=(-1)^{j+[p/2]+1}M_1\quad(j\ge0),\qquad \limsup_{j\to\infty}\bigl(y_j-(j-1)\pi\bigr)<\frac\pi2 .
+\end{equation}
+Then $F_1=F$ and $M_1=\mu(p)$. Conversely, $F$ satisfies \eqref{eq:Akhcond}, and the upper limit is $0$.
+\end{theorem}
+
+For functions $F_1$ that are real on $\R$, the first part of Theorem~\ref{thm:Akh} is a case of a theorem of Akhiezer \cite[Theorem~1]{Ak65}; see Remark~\ref{rem:Akh}. Our proof is independent of his and uses Jensen's formula.
+
+\subsection{Earlier work, and what is new}\label{ss:credit}
+The existence of $\mu(p)$ and the identity $\mu(p)=A(p)$ are due to Bernstein. The uniqueness of $F$, the convergence \eqref{eq:conv} and the conditions \eqref{eq:Lub} for $F$ are due to Lubinsky. We do not use these results; proofs of them are contained in the proof of Theorem~\ref{thm:structure} (see Proposition~\ref{prop:extremal} and, for \eqref{eq:Lub}, Lemma~\ref{lem:FfromPsi}). We quote \cite{Lu07} from the author's version dated November 14, 2005; the numbering and the wording may be different in the printed version.
+
+For $0<a<1$ the representation of the best polynomial by a conformal map is \cite[Theorem~5.1]{NPVY}; the case $p=1$ is contained in the earlier paper \cite[Theorem~7.1]{PY}. The proof in \cite{NPVY} uses Chebyshev's theorem and the argument principle, and a remark after it uses the rule of signs. For $a=0$ the authors say in their introduction that ``up to the last step in this problem, we can follow the same program'', where the last step is the explicit solution of the equation. Our treatment of polynomials in Section~\ref{s:poly} follows this program. We supply a complete proof for $a=0$, the passage to the limit, the behaviour at infinity, the monotonicity, the uniqueness and the classification. A model for representations of this kind is the theorem of Eremenko and Yuditskii \cite[Theorem~3]{EY07} on the approximation of $\sgn(x)$ by entire functions, in which the curve is explicit; see also \cite{EY11} and their survey \cite{EY12}. In the recent preprint \cite{ORS} the minimizers of $\int_\R|f(x)|^q\,dx$, $0<q<\infty$, among the entire functions $f$ of exponential type at most $\pi$ with $f(0)=1$ are described by conformal maps of the half-plane onto explicit regions.
+
+As far as we know, Theorems \ref{thm:structure}, \ref{thm:unique}, \ref{thm:class} and \ref{thm:altern} are new, and so is Theorem~\ref{thm:points} except for the known inclusion $x_k\in[(k-1)\pi,k\pi]$. Proposition~\ref{prop:printed} is an immediate consequence of formula (7.5) of \cite{NPVY}. We do not find an explicit formula for $\psi_0$ or for $\mu(p)$; compare Problems~2.1 and~2.2 in \cite{Lu17}.
+
+\subsection{Idea of the proof}\label{ss:idea}
+Let $P$ be the best polynomial of degree $2m$, let $M$ be its error, and let $G=(-1)^{[p/2]}(P(z)-z^p)/M$ in the right half-plane. Descartes' rule of signs shows that $G$ has exactly $m+2$ alternation points on $[0,1]$, that $0$ and $1$ are among them, and it gives the signs of all coefficients of $P$. By the argument principle $G$ does not take values from $[-1,1]$ in the open first quadrant. So $\Phi=\arccos G$ is well defined there. The harmonic function $\Re\Phi(z)-2(m+1)\Re\arcsin z$ has boundary values in $[0,\pi]$ and therefore all its values are in $[0,\pi]$. After rescaling, this one inequality gives the compactness, the equation \eqref{eq:EQ} and the normalization at infinity in the limit $m\to\infty$. The signs of the coefficients pass to the Taylor coefficients of $F$; they give $v\to\pi$ and, through a simple identity, $v'>0$. Univalence follows from \eqref{eq:EQ}, because $\sin v\sinh u$ is strictly monotone on the boundary.
+
+For $L>L_0$ we apply the same argument to polynomials that have one alternation point less and a prescribed larger error. Now the pattern of signs has one defect, and this leads to $v\to0$.
+
+For the uniqueness with a given $L$ we observe that $\cosh\psi_1-\cosh\psi_2$ is real on $\R$ for two solutions $\psi_1,\psi_2$, and that $(\cosh\psi_1-\cosh\psi_2)/(\psi_1-\psi_2)$ has values in $\HH$ on $\R\setminus\{0\}$. So $\psi_1-\psi_2$ solves a linear homogeneous Riemann--Hilbert problem, and in our classes the only solution of this problem is $0$. Finally, $L=L_0$ follows from $v\to\pi$ by a count of zeros with Jensen's formula: the difference of two approximants would have one pair of zeros more than an entire function of exponential type $1$ that is bounded on $\R$ can have.
+
+\subsection*{Organization}
+Section~\ref{s:prelim} contains notation, standard facts and elementary properties of solutions. Section~\ref{s:poly} treats the two families of polynomials and Section~\ref{s:limit} the scaling limit. The behaviour at infinity and univalence are in Section~\ref{s:infinity}, the monotonicity of $v$ in Section~\ref{s:mono}, the uniqueness for a given $L$ in Section~\ref{s:sameL}, and the count of zeros in Section~\ref{s:zeros}. The theorems are proved in Section~\ref{s:proofs}. Section~\ref{s:open} contains complements and open questions.
+
+\section{Preliminaries}\label{s:prelim}
+
+\subsection{Notation}\label{ss:notation}
+The number $p>0$ is not an even integer, and
+\[
+r=[p/2],\qquad \sigma=(-1)^r,\qquad s=\sin\frac{\pi p}2 .
+\]
+So $2r<p<2r+2$. Since $\pi p/2\in(r\pi,(r+1)\pi)$, we have $\sigma s=|s|>0$. We write $\Pi=\{\Re z>0\}$ and $Q=\{\Re z>0,\ \Im z>0\}$; bars over sets denote closures in $\C$. $D(z,\varrho)$ is the open disc with centre $z$ and radius $\varrho$, $\DD=D(0,1)$, and $\log^+a=\max(\log a,0)$. For a bounded continuous function $f$ on $\R$ let
+\[
+\cP f(x+iy)=\frac1\pi\int_\R\frac{y\,f(t)\,dt}{(t-x)^2+y^2}\qquad(y>0)
+\]
+be its Poisson integral. The letter $C$ denotes positive constants that may change from line to line; they may depend on $p$ and on the functions under consideration, but not on the variable.
+
+If $\phi$ and $\psi$ are related by \eqref{eq:phipsi}, then for $x>0$
+\begin{equation}\label{eq:dict}
+\cos\phi(-ix)=\cosh\psi(x)=\cosh u\cos v+i\sinh u\sin v,\qquad (-ix)^p=e^{-i\pi p/2}x^p,\qquad \Im(-ix)^p=-s\,x^p ,
+\end{equation}
+where $u=u(x)$ and $v=v(x)$.
+
+\subsection{Standard facts}\label{ss:facts}
+We use the following facts.
+\begin{enumerate}
+\item[(F1)] \emph{Chebyshev's theorem.} Let $f\in C[0,1]$ be real and not a polynomial of degree at most $d$. There is exactly one polynomial $q$ of degree at most $d$ for which $e=\max_{[0,1]}|f-q|$ is minimal, and there are at least $d+2$ points of $[0,1]$ at which $f-q$ takes the values $\pm e$ with alternating signs.
+\item[(F2)] \emph{Herglotz' theorem} \cite[Chapter~I, Section~3]{Ga}. Every analytic $h\colon\HH\to\ol\HH$ satisfies $|h(z)|\le C(1+|z|^2)/\Im z$ in $\HH$. If $h$ is also continuous on $\ol\HH$ and $w=\Im h|_\R$, then $\int_\R w(t)(1+t^2)^{-1}dt<\infty$ and
+\[
+h(z)=az+b+\frac1\pi\int_\R\Bigl(\frac1{t-z}-\frac t{1+t^2}\Bigr)w(t)\,dt,\qquad a=\lim_{y\to+\infty}\frac{h(iy)}{iy}\ge0,\quad b=\Re h(i).
+\]
+The bound for $|h|$ follows from the same representation for general $h$, in which $w(t)\,dt$ is replaced by a positive measure that integrates $(1+t^2)^{-1}$, and from the inequality
+\[
+(1+t^2)\Bigl|\frac1{t-z}-\frac t{1+t^2}\Bigr|=\Bigl|z+\frac{1+z^2}{t-z}\Bigr|\le\frac{2(1+|z|^2)}{\Im z}\qquad(t\in\R,\ z\in\HH).
+\]
+We also note that
+\begin{equation}\label{eq:ipi}
+\frac1\pi\int_\R\Bigl(\frac1{t-z}-\frac t{1+t^2}\Bigr)dt=i\qquad(z\in\HH).
+\end{equation}
+\item[(F3)] If $H$ is an entire function of exponential type at most $1$ and $|H|\le B$ on $\R$, then $|H(z)|\le Be^{|\Im z|}$ in $\C$ \cite[Theorem~6.2.4]{Bo}.
+\end{enumerate}
+
+\begin{lemma}\label{lem:lift}
+\textup{(a)} Let $h\colon Q\to\C\setminus[-1,1]$ be analytic. There is an analytic function $\Phi\colon Q\to\HH$ with $\cos\Phi=h$, and it is unique up to the addition of an integer multiple of $2\pi$.
+
+\textup{(b)} Let $U$ be $Q$ or $\Pi$, let $h\colon\ol U\to\C$ and $\Phi\colon U\to\C$ be continuous, and let $\cos\Phi=h$ in $U$. Then $\Phi$ extends to a continuous function on $\ol U$.
+\end{lemma}
+
+\begin{proof}
+(a) The map $w\mapsto e^{iw}$ is a covering of $\DD\setminus\{0\}$ by $\HH$, and $\zeta\mapsto(\zeta+\zeta^{-1})/2$ maps $\DD\setminus\{0\}$ homeomorphically onto $\C\setminus[-1,1]$. So $\cos\colon\HH\to\C\setminus[-1,1]$ is a covering with the deck transformations $w\mapsto w+2\pi n$, $n\in\Z$. Since $Q$ is simply connected, the claim follows.
+
+(b) Let $z_0\in\partial U$. The set $S=\{w:\cos w=h(z_0)\}$ is discrete and invariant under $w\mapsto w+2\pi$, and $|\cos w|\to\infty$ as $|\Im w|\to\infty$. So for every small $\eps>0$ the discs $D(w_0,\eps)$, $w_0\in S$, are disjoint, and there is $\delta>0$ such that $|\cos w-h(z_0)|<\delta$ implies that $w$ lies in one of these discs. For small $\varrho$ the set $U\cap D(z_0,\varrho)$ is connected and $|h-h(z_0)|<\delta$ on it, so $\Phi$ maps it into one of the discs. Since $\eps$ is arbitrary, $\Phi$ has a finite limit at $z_0$. The extension of $\Phi$ by its limits is continuous.
+\end{proof}
+
+\subsection{Elementary properties of solutions}\label{ss:elementary}
+If $\psi$ is a solution of \eqref{eq:EQ} with constant $L$, then so is the function $\psi^*(z)=-\ol{\psi(-\bar z)}$, whose boundary values are $-u(-x)+iv(-x)$. The solution $\psi$ is symmetric if and only if $\psi^*=\psi$.
+
+\begin{lemma}\label{lem:elem}
+Let $\psi$ be a solution of \eqref{eq:EQ} with constant $L$.
+\begin{enumerate}
+\item[(a)] For $x\ne0$ we have $0<v(x)<\pi$, $u(x)$ has the sign of $x$, and $|\sinh u(x)|\ge|x|^p/L$.
+\item[(b)] The function $\psi$ is injective on $\R$.
+\item[(c)] The function $\psi$ extends analytically to a neighbourhood of $\R\setminus\{0\}$, and for real $x\ne0$ we have $\psi'(x)\ne0$ and $\Im\sinh\psi(x)>0$.
+\item[(d)] Let $b=\Re\psi(i)$. For $z\in\HH$
+\begin{equation}\label{eq:herglotz}
+\psi(z)=z+b+\frac1\pi\int_\R\Bigl(\frac1{t-z}-\frac t{1+t^2}\Bigr)v(t)\,dt,\qquad \Im\psi(z)-\Im z=\cP v(z)\in(0,\pi),
+\end{equation}
+\begin{equation}\label{eq:growth}
+|\psi(z)-z|\le C+2\log(2+|z|)+\log^+\frac1{\Im z}.
+\end{equation}
+If $\psi$ is symmetric, then $b=0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By continuity $v\ge0$ on $\R$. By \eqref{eq:EQ}, $\sin v(x)\ne0$ for $x\ne0$. So on $(0,\infty)$ the continuous function $v$ does not take values in $\pi\Z$, and since $v(0)=0$ and $v\ge0$ we get $0<v<\pi$ there. The same holds on $(-\infty,0)$. Hence $0<\sin v(x)\le1$ for $x\ne0$, and \eqref{eq:EQ} gives the other two claims.
+
+(b) By \eqref{eq:EQ}, $\Im\cosh\psi(x)=\sinh u(x)\sin v(x)=\sgn(x)|x|^p/L$ is strictly increasing.
+
+(c) On $Q\cup(0,\infty)$ the function $\cosh\psi(z)-(i/L)z^p$ is continuous, it is analytic in $Q$, and it is real on $(0,\infty)$ by \eqref{eq:EQ}. By the reflection principle it extends analytically across $(0,\infty)$, and so does $\cosh\psi$. For $x>0$ we have $\Im\sinh\psi(x)=\cosh u\sin v>0$ by (a). So $\sinh\psi(x)\ne0$, the function $\cosh$ has an analytic local inverse near $\cosh\psi(x)$ with the value $\psi(x)$ at this point, and $\psi$, being continuous, is the composition of this inverse with $\cosh\psi$ near $x$. Since $(\Im\cosh\psi)'(x)=px^{p-1}/L\ne0$, we have $\psi'(x)\ne0$. For $x<0$ apply this to $\psi^*$.
+
+(d) The first formula is (F2) with $a=1$. By (a) and \eqref{eq:ipi} the imaginary part of the integral term is $\cP v(z)\in(0,\pi)$. So $\chi(z)=\psi(z)-z$ maps $\HH$ into the strip $\{0<\Im w<\pi\}$. The map $w\mapsto e^w$ takes this strip conformally onto $\HH$, and the hyperbolic metric $|dz|/\Im z$ of $\HH$ corresponds to the metric $|dw|/\sin(\Im w)\ge|dw|$ of the strip. By the Schwarz--Pick lemma $|\chi(z)-\chi(i)|\le d(z,i)$, where $d$ is the hyperbolic distance in $\HH$. Since $e^{d(z,i)}\le2\cosh d(z,i)=2+|z-i|^2/\Im z\le(2+|z|)^2(1+1/\Im z)$, we get \eqref{eq:growth}. If $\psi$ is symmetric, then $\psi(i)$ is purely imaginary.
+\end{proof}
+
+The next lemma leads from symmetric solutions to entire functions.
+
+\begin{lemma}\label{lem:FfromPsi}
+Let $\psi$ be a symmetric solution of \eqref{eq:EQ} with constant $L$ and let $\phi(z)=-i\psi(iz)$, $z\in\ol\Pi$. The function
+\begin{equation}\label{eq:Fpsi}
+F_\psi(z)=z^p+\sigma L|s|\cos\phi(z),\qquad z\in\ol\Pi,
+\end{equation}
+extends to an even entire function that is real on $\R$ and satisfies
+\begin{equation}\label{eq:Fgrowth}
+|F_\psi(z)|\le C(2+|z|)^Ce^{|\Im z|}\qquad(z\in\C).
+\end{equation}
+In particular it is of exponential type at most $1$. For $y>0$
+\begin{equation}\label{eq:phireal}
+\phi(y)=y+\cP v(iy)\in(y,y+\pi),\qquad \sigma\bigl(F_\psi(\pm y)-y^p\bigr)=L|s|\cos\phi(y),
+\end{equation}
+and $\sup_\R||x|^p-F_\psi|=L|s|$. There are points $0=y_0<y_1<y_2<\cdots$ with $\phi(y_j)=j\pi$, and for these
+\begin{equation}\label{eq:yj}
+y_j=j\pi-\cP v(iy_j)\in\bigl((j-1)\pi,j\pi\bigr)\quad(j\ge1),\qquad \sigma\bigl(F_\psi(\pm y_j)-y_j^p\bigr)=(-1)^jL|s|\quad(j\ge0).
+\end{equation}
+In particular $L|s|\ge A(p)$.
+\end{lemma}
+
+\begin{proof}
+The function $F_\psi$ is continuous on $\ol\Pi$ and analytic in $\Pi$. The symmetry of $\psi$ means that $\phi(\bar z)=\ol{\phi(z)}$. So $F_\psi(\bar z)=\ol{F_\psi(z)}$, and $F_\psi$ is real on $[0,\infty)$. For $x>0$ we get from \eqref{eq:dict} and \eqref{eq:EQ}
+\[
+\Im F_\psi(-ix)=-s\,x^p+\sigma L|s|\sinh u(x)\sin v(x)=-s\,x^p+\sigma|s|\,x^p=0 .
+\]
+Hence $F_\psi$ is real on the whole imaginary axis. By the reflection principle, $F_\psi(z):=\ol{F_\psi(-\bar z)}$ for $\Re z<0$ defines an entire function, and $F_\psi(-z)=\ol{F_\psi(\bar z)}=F_\psi(z)$.
+
+By \eqref{eq:growth}, $|\Im\phi(z)|=|\Re\psi(iz)|\le|\Im z|+C+2\log(2+|z|)+\log^+(1/\Re z)$ for $z\in\Pi$. Therefore
+\[
+\log|F_\psi(z)|\le|\Im z|+C\log(2+|z|)+C+\log^+\frac1{|\Re z|}\qquad(\Re z\ne0).
+\]
+The function $\log|F_\psi|$ is subharmonic, so its value at $z$ is at most its mean value over the disc $D(z,1)$. The mean value of $\log^+(1/|\Re\zeta|)$ over any disc of radius $1$ is bounded by an absolute constant. This gives \eqref{eq:Fgrowth}.
+
+By symmetry $\psi(iy)$ is purely imaginary, so $\phi(y)=\Im\psi(iy)=y+\cP v(iy)$ by \eqref{eq:herglotz}, and $0<\cP v<\pi$. This and \eqref{eq:Fpsi} give \eqref{eq:phireal}, first for $F_\psi(y)$ and then for $F_\psi(-y)$, since $F_\psi$ is even. The function $\phi$ is continuous on $[0,\infty)$, $\phi(0)=0$ and $\phi(y)\ge y$. Let $y_j$ be the smallest $y\ge0$ with $\phi(y)=j\pi$. By the intermediate value theorem $y_0<y_1<\cdots$, and \eqref{eq:yj} follows from \eqref{eq:phireal}. In particular the value $L|s|$ of $||x|^p-F_\psi|$ is attained. Since $F_\psi$ is admissible in \eqref{eq:A}, $L|s|\ge A(p)$.
+\end{proof}
+
+\subsection{Descartes' rule of signs}\label{ss:descartes}
+
+\begin{lemma}\label{lem:descartes}
+Let $\beta_0<\beta_1<\dots<\beta_N$ and $b_0,\dots,b_N$ be real numbers, $b_i$ not all zero, and let $V$ be the number of sign changes in the sequence $(b_0,\dots,b_N)$ after its zero terms are discarded. Then $f(t)=\sum_{i=0}^Nb_it^{\beta_i}$ has at most $V$ zeros in $(0,\infty)$, counted with multiplicity.
+\end{lemma}
+
+\begin{proof}
+We use induction on $V$. If $V=0$, then $f\ne0$ on $(0,\infty)$. Let $V\ge1$. Choose $\beta$ strictly between two exponents that belong to consecutive non-zero coefficients of opposite signs. The function $h(t)=t^{\beta+1}\bigl(t^{-\beta}f(t)\bigr)'=\sum_i(\beta_i-\beta)b_it^{\beta_i}$ has $V-1$ sign changes and is not identically zero. By Rolle's theorem, if $f$ has at least $n$ zeros with multiplicity, then $h$ has at least $n-1$. So $n-1\le V-1$.
+\end{proof}
+
+\section{Two families of polynomials}\label{s:poly}
+
+The polynomials $P_n$ are real and even, because they are unique. Hence $E_{2m+1}(p)=E_{2m}(p)$, $P_{2m+1}=P_{2m}$, and $P_{2m}(x)=q(x^2)$, where $q$ is the best approximation of $t^{p/2}$ on $[0,1]$ by polynomials of degree at most $m$; the error is the same.
+
+Let $m\ge r+1$. We consider two families of pairs $(P,M)$, where $P$ is an even real polynomial of degree at most $2m$ and $M>0$. To each family belongs a number $\ell$.
+\begin{itemize}
+\item \emph{Family I}: $\ell=m+1$, $M=E_{2m}(p)$ and $P=P_{2m}$.
+\item \emph{Family II}: $\ell=m$, $M$ is any number with $M>E_{2m-2}(p)$, and $P(x)=q(x^2)$ with the following $q$. For $c\in\R$ let $e(c)$ be the smallest value of $\max_{0\le t\le1}|t^{p/2}-ct^m-q_1(t)|$ over all polynomials $q_1$ of degree at most $m-1$. The function $e$ is continuous, $e(0)=E_{2m-2}(p)$, and $e(c)\to\infty$ as $|c|\to\infty$, because $t^m$ is not a polynomial of degree at most $m-1$. So there is $c$ with $\sgn c=\sigma(-1)^m$ and $e(c)=M$. Let $q=ct^m+q_1$ with this $c$ and the optimal $q_1$.
+\end{itemize}
+We write
+\begin{equation}\label{eq:G}
+P(z)=\sum_{j=0}^ma_jz^{2j},\qquad \eps_j=\sigma(-1)^ja_j,\qquad G(z)=\frac{\sigma(P(z)-z^p)}M\quad(z\in\ol\Pi).
+\end{equation}
+
+\begin{lemma}\label{lem:alt}
+In both families the following holds.
+\begin{enumerate}
+\item[(i)] $|G|\le1$ on $[0,1]$, and there are exactly $\ell+1$ points in $[0,1]$ at which $|G|=1$. If $\tau_0<\tau_1<\dots<\tau_\ell$ are these points, then $\tau_0=0$, $\tau_\ell=1$ and $G(\tau_j)=(-1)^j$.
+\item[(ii)] $G$ is strictly monotone on each interval $[\tau_{j-1},\tau_j]$, $1\le j\le\ell$. We have $|G|>1$ on $(1,\infty)$, and $\sigma(-1)^\ell a_m>0$.
+\item[(iii)] $\eps_0=M$. In family I, $\eps_j>0$ for $0\le j\le r$ and $\eps_j<0$ for $r<j\le m$. In family II there is an index $j_0\in\{r,\dots,m-1\}$ such that $\eps_j\ge0$ for $0\le j\le r$, $\eps_j\le0$ for $r<j\le j_0$, and $\eps_j\ge0$ for $j_0<j\le m$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $\Delta(t)=q(t)-t^{p/2}$. By (F1), applied to $t^{p/2}$ and $d=m$ in family I and to $t^{p/2}-ct^m$ and $d=m-1$ in family II, there are at least $\ell+1$ points of $[0,1]$ at which $\Delta$ takes the values $\pm M$ with alternating signs, and $|\Delta|\le M$ on $[0,1]$. At least $\ell-1$ of these points are in $(0,1)$, and there $\Delta'=0$.
+
+The function $\Delta'(t)=\sum_{j=1}^mja_jt^{j-1}-\frac p2t^{p/2-1}$ has $m+1$ exponents, in increasing order $0,\dots,r-1,\frac p2-1,r,\dots,m-1$. Let $\omega_0,\dots,\omega_m$ be the coefficients in this order, and let $\tilde\omega_i=-(-1)^{i-r}\omega_i$. By \eqref{eq:G} the sequence $\tilde\omega_0,\dots,\tilde\omega_m$ is
+\begin{equation}\label{eq:omega}
+\eps_1,\,2\eps_2,\dots,\,r\eps_r,\ \tfrac p2,\ -(r+1)\eps_{r+1},\dots,\,-m\eps_m .
+\end{equation}
+Let $V$ be the number of sign changes in $(\omega_i)$. Then $V\le m$, and $V=m$ if and only if all $\omega_i$ are different from zero and alternate in sign, that is, if and only if all $\tilde\omega_i$ are positive (recall that $\tilde\omega_r=\frac p2>0$). By Lemma~\ref{lem:descartes}, $V\ge\ell-1$.
+
+\emph{Family I.} Here $\ell-1=m$, so $V=m$ and all terms in \eqref{eq:omega} are positive. This is (iii) for $j\ge1$.
+
+\emph{Family II.} By the choice of $c=a_m$ we have $\eps_m=\sigma(-1)^mc>0$, so $\tilde\omega_m<0$. Hence $V\ne m$, and $V=m-1=\ell-1$. Two cases are possible. Either all $\omega_i\ne0$ and exactly one pair of neighbours has equal signs; then $(\tilde\omega_i)$ has exactly one sign change. Or exactly one $\omega_i$ is zero and the remaining terms alternate in sign; then the signs of $\tilde\omega$ are constant on both sides of the zero term, and if there are terms on both sides, the two signs are opposite, because the indices of the two neighbours of the zero term have the same parity. Since $\tilde\omega_r>0>\tilde\omega_m$, in both cases there is $j_0\in\{r,\dots,m-1\}$ such that $\tilde\omega_i\ge0$ for $i\le j_0$ and $\tilde\omega_i\le0$ for $i>j_0$. By \eqref{eq:omega} this is (iii) for $j\ge1$.
+
+In both families $V=\ell-1$. By Lemma~\ref{lem:descartes}, $\Delta'$ has at most $\ell-1$ zeros in $(0,\infty)$ with multiplicity. So it has exactly $\ell-1$ zeros there, all of them are simple, and they are exactly the points of $(0,1)$ at which $|\Delta|=M$. Therefore there are exactly $\ell+1$ points $t_0<\dots<t_\ell$ in $[0,1]$ with $|\Delta|=M$, and $t_0=0$, $t_\ell=1$. The function $\Delta$ is strictly monotone on each interval $[t_{j-1},t_j]$ and on $[t_{\ell-1},\infty)$. Since $\Delta(t_{\ell-1})=-\Delta(1)$, it follows that $|\Delta|>M$ on $(1,\infty)$ and that $\Delta(1)$ has the same sign as $\Delta(t)$ for large $t$. This is the sign of $a_m$, because $m>p/2$ and $a_m\ne0$; indeed $\eps_m<0$ in family I and $\eps_m>0$ in family II. So $\sigma(-1)^\ell a_m>0$ in both families. With $t=x^2$ we have $G(x)=\sigma\Delta(x^2)/M$. Hence (ii) holds, and (i) holds with $\tau_j=\sqrt{t_j}$: we have $G(1)=(-1)^\ell$, and by alternation $G(\tau_j)=(-1)^j$. In particular $\eps_0/M=\sigma a_0/M=G(0)=1$.
+\end{proof}
+
+\begin{lemma}\label{lem:omit}
+For $y>0$ we have $\Im G(iy)=-|s|y^p/M<0$. For every $c\in(-1,1)$ the function $G-c$ has exactly $\ell$ zeros in $\Pi$, and all of them are in $(0,1)$. Consequently $G(Q)\cap[-1,1]=\varnothing$.
+\end{lemma}
+
+\begin{proof}
+$P(iy)$ is real and $\Im(iy)^p=s\,y^p$, so $\Im G(iy)=-\sigma s\,y^p/M=-|s|y^p/M$. Let $f=G-c$. By Lemma~\ref{lem:alt} and the intermediate value theorem, $f$ has at least one zero in each interval $(\tau_{j-1},\tau_j)$, $1\le j\le\ell$. We count all zeros in the half-disc $\{z\in\Pi:|z|<R\}$ for large $R$ by the argument principle. The function $f$ is analytic near every point of the closed half-disc except at $0$, where it is continuous, and it has no zeros on the boundary: $f(0)=1-c>0$, $\Im f(\pm iy)\ne0$ for $y>0$, and
+\begin{equation}\label{eq:largez}
+f(z)=\frac{\sigma a_m}Mz^{2m}(1+o(1))\qquad(z\to\infty,\ z\in\ol\Pi).
+\end{equation}
+On the arc $|z|=R$ from $-iR$ to $iR$ the argument of $f$ increases by $2\pi m+o(1)$, as $R\to\infty$. At $iR$ the value of $f$ has negative imaginary part, and by \eqref{eq:largez} it is close in direction to $\sigma a_m(-1)^m$, which has the sign $(-1)^{\ell-m}$. Since $\ell-m\in\{0,1\}$, we can write $\arg f(iR)=-(\ell-m)\pi+o(1)$. When $z$ moves from $iR$ to $0$, $f(z)$ stays in the lower half-plane until it arrives at the positive number $1-c$. So the argument changes by $(\ell-m)\pi+o(1)$. Since $f(\bar z)=\ol{f(z)}$, the change on the way from $0$ to $-iR$ is the same. The number of zeros in the half-disc is therefore $\frac1{2\pi}\bigl(2\pi m+2(\ell-m)\pi+o(1)\bigr)$, that is, $\ell$. So there are no other zeros than those found above.
+
+It follows that $G(Q)\cap(-1,1)=\varnothing$. Since $G(Q)$ is open, it does not contain the points $\pm1$ either.
+\end{proof}
+
+We denote by $\arcsin$ the inverse of the map $\sin\colon\{0\le\Re w\le\frac\pi2,\ \Im w\ge0\}\to\ol Q$. It is analytic in $Q$ and continuous on $\ol Q$. It is real on $[0,1]$, it has the real part $\frac\pi2$ on $[1,\infty)$, and the real part $0$ on the positive imaginary axis.
+
+\begin{lemma}\label{lem:compare}
+There is a unique continuous function $\Phi$ on $\ol Q$ that is analytic in $Q$ and satisfies $\Phi(Q)\subset\HH$, $\cos\Phi=G$ and $\Phi(0)=0$. It is real on $[0,1]$, $0<\Re\Phi(iy)<\pi$ for $y>0$, and
+\begin{equation}\label{eq:compare}
+0\le\Re\Phi(z)-2\ell\,\Re\arcsin z\le\pi\qquad(z\in\ol Q).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By Lemmas~\ref{lem:omit} and~\ref{lem:lift} there is an analytic $\Phi\colon Q\to\HH$ with $\cos\Phi=G$, it is unique up to a multiple of $2\pi$, and it is continuous on $\ol Q$. As $\cos\Phi(0)=G(0)=1$, we can normalize it by $\Phi(0)=0$.
+
+\emph{Boundary values.} If $\cos w\in[-1,1]$, then $w$ is real. So $\Phi$ is real on $[0,1]$. By reflection $\Phi$ is analytic at the points of $(0,1)$, and $\Phi'\ge0$ there, because $\Im\Phi>0$ above the interval and $\Im\Phi=0$ on it. By Lemma~\ref{lem:alt}, $G$ maps each interval $[\tau_{j-1},\tau_j]$ homeomorphically onto $[-1,1]$. So $\Phi$ maps it homeomorphically onto an interval $[n\pi,(n+1)\pi]$, and since $\Phi$ is nondecreasing and $\Phi(0)=0$, we get $\Phi(\tau_j)=j\pi$ and $\Phi(1)=\ell\pi$. Let $\Phi=\xi+i\eta$, so that $\cos\Phi=\cos\xi\cosh\eta-i\sin\xi\sinh\eta$. On $(1,\infty)$ the function $G$ is real and $|G|>1$; so $\eta\ne0$, $\sin\xi=0$, and by continuity $\Re\Phi=\ell\pi$ on $[1,\infty)$. On the positive imaginary axis $-\sin\xi\sinh\eta=\Im G<0$ and $\eta\ge0$; so $\eta>0$ and $\sin\xi>0$. Since $\xi$ is continuous, takes no value in $\pi\Z$, and tends to $0$ at the origin, $0<\xi<\pi$ there.
+
+\emph{Comparison.} Let $h(z)=\Re\Phi(z)-2\ell\,\Re\arcsin z$. As $z\to\infty$ in $\ol Q$, we have $|G|\to\infty$, hence $\Im\Phi\to\infty$ and $e^{-i\Phi}=2G-e^{i\Phi}=\frac{2\sigma a_m}Mz^{2m}(1+o(1))$. So $\Re\Phi(z)=-2m\arg z+\mathrm{const}+o(1)$ is bounded near infinity, and $h$ is bounded on $\ol Q$. Both $\Phi$ and $\arcsin$ are real on $(0,1)$. By reflection, $h(\bar z)=h(z)$ defines a bounded harmonic function in the domain $\Pi\setminus[1,\infty)$, which is continuous up to the boundary. Its boundary values are $\ell\pi-2\ell\frac\pi2=0$ on both sides of $[1,\infty)$ and $\Re\Phi(i|y|)\in[0,\pi)$ at the points $iy$ of the imaginary axis. For $\eps>0$ the maximum principle applies to $h-\pi-\eps\log|z+2|$ and to $-h-\eps\log|z+2|$, because $\log|z+2|$ is positive in $\ol\Pi$ and tends to infinity as $z\to\infty$. With $\eps\to0$ we get $0\le h\le\pi$.
+\end{proof}
+
+\section{The scaling limit}\label{s:limit}
+
+For a pair $(P,M)$ from one of the two families, let $\Phi$ be the function of Lemma~\ref{lem:compare}. It is real on $(0,1)$, so by reflection, $\Phi(\bar z)=\ol{\Phi(z)}$, it extends to an analytic function in $\Pi\setminus[1,\infty)$. We extend $\arcsin$ in the same way; then \eqref{eq:compare} holds in $\Pi\setminus[1,\infty)$. Let $n=2m$ and
+\begin{equation}\label{eq:scaling}
+\lambda_m=n^pM,\qquad P^*_m(z)=n^pP(z/n),\qquad \Phi_m(z)=\Phi(z/n).
+\end{equation}
+Then $P^*_m$ is an even real polynomial, and $P=z^p+\sigma M\cos\Phi$ becomes
+\begin{equation}\label{eq:Pstar}
+P^*_m(z)=z^p+\sigma\lambda_m\cos\Phi_m(z),\qquad z\in\Pi\setminus[n,\infty).
+\end{equation}
+
+\begin{proposition}\label{prop:limit}
+Let $m\to\infty$ through a sequence of integers, and for each of these $m$ let $(P,M)$ be a pair from family I or II, such that the numbers $\lambda_m$ are bounded. After passing to a subsequence we have $\lambda_m\to\lambda\in(0,\infty)$ and $P^*_m\to F_*$ locally uniformly in $\C$, where $F_*=F_\psi$ is the entire function \eqref{eq:Fpsi} of a symmetric solution $\psi$ of \eqref{eq:EQ} with constant $L=\lambda/|s|$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: convergence of $\Phi_m$.} Let $H_m(z)=\Phi_m(z)-2\ell\arcsin(z/n)$. This function is analytic in $\Pi\setminus[n,\infty)$ and real on $(0,n)$, and $0\le\Re H_m\le\pi$ by \eqref{eq:compare}. By the gradient estimate for the bounded harmonic function $\Re H_m$,
+\begin{equation}\label{eq:gradient}
+|H_m'(z)|\le\frac C{\dist(z,\,i\R\cup[n,\infty))}.
+\end{equation}
+Since $H_m(1)$ is real and in $[0,\pi]$, the functions $H_m$ are locally bounded in $\Pi$, and a subsequence converges locally uniformly in $\Pi$. Since $2\ell/n=\ell/m\to1$, we have $2\ell\arcsin(z/n)\to z$. So along this subsequence $\Phi_m\to\phi$ locally uniformly in $\Pi$, where $\phi$ is analytic, $\phi(\bar z)=\ol{\phi(z)}$, and
+\begin{equation}\label{eq:phistrip}
+0\le\Re\phi(z)-\Re z\le\pi\qquad(z\in\Pi).
+\end{equation}
+We may also assume that $\lambda_m\to\lambda\in[0,\infty)$.
+
+\emph{Step 2: convergence of $P^*_m$.} Let $R\ge1$, $n\ge2R+2$, $z\in\Pi$ and $|z|\le R$. We integrate $H_m'$ along the segments from $1$ to $1+i\Im z$ and from there to $z$; the distance of these segments from $[n,\infty)$ is at least $1$. By \eqref{eq:gradient}, $|\Im H_m(z)|\le C_R\bigl(1+\log^+(1/\Re z)\bigr)$, where $C_R$ does not depend on $m$. Also $|2\ell\arcsin(z/n)|\le C_R$. So \eqref{eq:Pstar} and the evenness of $P^*_m$ give
+\[
+\log^+|P^*_m(z)|\le C_R\Bigl(1+\log^+\frac1{|\Re z|}\Bigr)\qquad(|z|\le R,\ \Re z\ne0).
+\]
+The function $\log^+|P^*_m|$ is subharmonic. We take mean values over discs of radius $1$ and see that $P^*_m$ is bounded on $\{|z|\le R-1\}$, uniformly in $m$. By Montel's theorem a further subsequence converges locally uniformly in $\C$ to an entire function $F_*$, which is even and real on $\R$. By \eqref{eq:Pstar},
+\begin{equation}\label{eq:Fstar}
+F_*(z)=z^p+\sigma\lambda\cos\phi(z)\qquad(z\in\Pi).
+\end{equation}
+If $\lambda=0$, then $z^p$ would extend from $\Pi$ to an even entire function. This is impossible, because $p$ is not an even integer. So $\lambda>0$.
+
+\emph{Step 3: boundary values.} By \eqref{eq:Fstar}, $\cos\phi=\sigma(F_*-z^p)/\lambda$ extends continuously to $\ol\Pi$. By Lemma~\ref{lem:lift}(b), $\phi$ extends continuously to $\ol\Pi$. We claim that $\phi(0)=0$. On $[0,1]$ the functions $\cos\Phi_m(x)=\sigma(P^*_m(x)-x^p)/\lambda_m$ converge uniformly to $\cos\phi(x)$, and they have the value $1$ at $x=0$, since $\Phi_m(0)=0$. So $\cos\phi(0)=1$, and there is $\delta>0$ such that $\cos\Phi_m>0$ on $[0,\delta]$ for all large $m$. Since $\Phi_m$ is real and continuous on $[0,\delta]$ and $\Phi_m(0)=0$, we have $|\Phi_m|<\frac\pi2$ there. Hence $|\phi|\le\frac\pi2$ on $(0,\delta]$, and $\phi(0)\in2\pi\Z$ implies $\phi(0)=0$.
+
+\emph{Step 4: the map $\psi$.} Let $\psi(z)=i\phi(-iz)$, $z\in\ol\HH$. This function is continuous on $\ol\HH$ and analytic in $\HH$, $\psi(0)=0$, and $\psi(-\bar z)=-\ol{\psi(z)}$. By \eqref{eq:phistrip}, $0\le\Im\psi(z)-\Im z\le\pi$. So $\psi$ maps $\HH$ into $\HH$, and since $\psi(iy)$ is purely imaginary, $\psi(iy)/(iy)\to1$ as $y\to+\infty$. For $x>0$ the number $F_*(-ix)$ is real, because $F_*$ is even and real on $\R$. By \eqref{eq:dict} and \eqref{eq:Fstar},
+\[
+\sinh u(x)\sin v(x)=\Im\cos\phi(-ix)=-\frac\sigma\lambda\Im(-ix)^p=\frac{\sigma s\,x^p}\lambda=\frac{|s|}\lambda x^p .
+\]
+Since $u$ is odd and $v$ is even, \eqref{eq:EQ} holds on $\R$ with $L=\lambda/|s|$. So $\psi$ is a symmetric solution with this constant, and \eqref{eq:Fstar} says that $F_*=F_\psi$.
+\end{proof}
+
+\section{Behaviour at infinity and univalence}\label{s:infinity}
+
+In this section $\psi$ is a symmetric solution of \eqref{eq:EQ} with constant $L$, $\lambda=L|s|$, and
+\begin{equation}\label{eq:taylor}
+F_\psi(z)=\sum_{j=0}^\infty f_jz^{2j}
+\end{equation}
+is the function of Lemma~\ref{lem:FfromPsi}. By \eqref{eq:Fpsi},
+\begin{equation}\label{eq:coshpsi}
+F_\psi(-iz)=(-iz)^p+\sigma\lambda\cosh\psi(z)\qquad(z\in\ol\HH).
+\end{equation}
+
+\begin{lemma}\label{lem:signs}
+Suppose that there are a sign $\nu\in\{1,-1\}$ and an index $j_1$ such that $\nu\,\sigma(-1)^jf_j\ge0$ for all $j\ge j_1$. Then $u(x)/x\to1$ as $x\to+\infty$. As $x\to\pm\infty$, $v(x)$ tends to $v_\infty$, where $v_\infty=0$ if $\nu=1$ and $v_\infty=\pi$ if $\nu=-1$.
+\end{lemma}
+
+\begin{proof}
+Let $S(R)=\sum_{j\ge j_1}|f_j|R^{2j}$. Fix $\theta\in(0,\frac\pi2)$ and let $z=Re^{i\theta}$. By \eqref{eq:growth}, $\Re\psi(z)\ge R\cos\theta-C\log R-C$ for $R\ge2$, where $C$ may depend on $\theta$. By \eqref{eq:coshpsi},
+\[
+S(R)+O(1+R^{2j_1})\ge|F_\psi(-iz)|\ge\lambda|\cosh\psi(z)|-R^p\ge\lambda\sinh(\Re\psi(z))-R^p .
+\]
+So $\liminf_{R\to\infty}R^{-1}\log S(R)\ge\cos\theta$. We let $\theta\to0$ and see that this lower limit is at least $1$.
+
+Now let $x>0$. By assumption
+\[
+\sigma F_\psi(ix)=\sum_{j\ge0}\sigma(-1)^jf_jx^{2j}=\nu\,S(x)+O(1+x^{2j_1}),
+\]
+and $|F_\psi(ix)|\le C(2+x)^Ce^x$ by \eqref{eq:Fgrowth}. So $\limsup x^{-1}\log S(x)\le1$, and therefore $x^{-1}\log S(x)\to1$. Since $F_\psi$ is even, the real part of \eqref{eq:coshpsi} at the point $x$ is
+\begin{equation}\label{eq:realpart}
+\lambda\cosh u(x)\cos v(x)=\sigma F_\psi(ix)-\sigma x^p\cos\frac{\pi p}2=\nu\,S(x)+O(1+x^{2j_1}+x^p).
+\end{equation}
+So for large $x$ we have $\nu\cos v(x)>0$ and $\cosh u(x)\ge S(x)/(2\lambda)$. On the other hand $\sinh u(x)\le|\cosh\psi(x)|\le(|F_\psi(ix)|+x^p)/\lambda$. Hence $u(x)/x\to1$. By \eqref{eq:EQ}, $\sin v(x)=x^p/(L\sinh u(x))\to0$. Since $0<v(x)<\pi$ and $\nu\cos v(x)>0$, the limit of $v(x)$ is $0$ if $\nu=1$ and $\pi$ if $\nu=-1$. Finally, $v$ is even.
+\end{proof}
+
+\begin{lemma}\label{lem:expansion}
+Suppose that $u(x)/x\to1$ and $v(x)\to v_\infty\in\{0,\pi\}$ as $x\to+\infty$. Let $\kappa=v-v_\infty$. Then $\kappa(x)$ and $\kappa'(x)$ are $O(e^{-|x|/2})$ as $x\to\pm\infty$. For $z\in\HH$
+\begin{equation}\label{eq:kappa}
+\psi(z)=z+iv_\infty+\frac1\pi\int_\R\frac{\kappa(t)\,dt}{t-z}=z+iv_\infty-\frac1{\pi z}\int_\R\kappa(t)\,dt+O(|z|^{-3}),
+\end{equation}
+where the last relation holds as $z\to\infty$, uniformly in $\ol\HH$. In particular $\psi(z)/z\to1$ as $z\to\infty$ in $\ol\HH$.
+\end{lemma}
+
+\begin{proof}
+\emph{Decay.} The function $\kappa$ is even, so let $x>0$, and let $x$ be large. By assumption $\sinh u(x)\ge e^{(1-\eta)x}$ for every $\eta\in(0,1)$ and $x\ge x(\eta)$. By \eqref{eq:EQ}, $\sin v(x)=x^p/(L\sinh u(x))$, and since $|\kappa|\le\frac\pi2\sin v$ when $|\kappa|\le\frac\pi2$, we have $\kappa(x)=O(e^{-(1-2\eta)x})$ for every $\eta>0$.
+
+Let $K(x)=\Re\cosh\psi(x)$. By \eqref{eq:realpart}, $\lambda K(x)=\sigma F_\psi(ix)-\sigma x^p\cos\frac{\pi p}2$. Cauchy's estimate on $D(ix,1)$ and \eqref{eq:Fgrowth} give $|K'(x)|\le C(2+x)^Ce^x$ for $x\ge1$. We differentiate $\cosh\psi(x)=K(x)+ix^p/L$ and take the imaginary part of $\psi'=(K'+ipx^{p-1}/L)/\sinh\psi$:
+\[
+v'(x)=\frac{-K'(x)\cosh u\sin v+\frac pLx^{p-1}\sinh u\cos v}{|\sinh\psi(x)|^2}.
+\]
+As $|\sinh\psi|^2=\sinh^2u+\sin^2v\ge\sinh^2u$, we obtain
+\[
+|v'(x)|\le|K'(x)|\frac{\cosh u\,\sin v}{\sinh^2u}+\frac{px^{p-1}}{L\sinh u}=O\bigl(e^{-(1-4\eta)x}\bigr)
+\]
+for every $\eta>0$. With $\eta=\frac18$ both estimates give the first claim.
+
+\emph{Expansion.} By \eqref{eq:herglotz} with $b=0$, \eqref{eq:ipi} and the evenness of $\kappa$ we get the first equality in \eqref{eq:kappa}. From
+\[
+\frac1{t-z}=-\frac1z-\frac t{z^2}-\frac{t^2}{z^3}+\frac{t^3}{z^3(t-z)}
+\]
+and the evenness of $\kappa$ we get
+\[
+\int_\R\frac{\kappa(t)\,dt}{t-z}=-\frac1z\int_\R\kappa(t)\,dt-\frac1{z^3}\int_\R t^2\kappa(t)\,dt+\frac1{z^3}\int_\R\frac{f(t)\,dt}{t-z},\qquad f(t)=t^3\kappa(t).
+\]
+It remains to show that $J(z)=\int_\R\frac{f(t)\,dt}{t-z}$ is bounded for $z\in\HH$ with large $|z|$; for real $z$ the expansion then follows by continuity. The function $f$ is integrable, and there is $T$ such that $f$ and $f'$ are bounded on $\{|t|\ge T\}$. If $\Im z\ge1$, then $|J(z)|\le\int_\R|f|$. If $z=x+iy$ with $0<y<1$ and $|x|\ge T+1$, then
+\[
+|J(z)|\le\int_{|t-x|\ge1}|f(t)|\,dt+\int_{|t-x|<1}\frac{|f(t)-f(x)|}{|t-x|}\,dt+|f(x)|\,\Bigl|\int_{-1}^1\frac{d\tau}{\tau-iy}\Bigr|\le\int_\R|f|+2\sup_{|t|\ge T}|f'|+\pi|f(x)| .\qedhere
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:univalent}
+Suppose that $\psi(z)\to\infty$ as $z\to\infty$ in $\ol\HH$. Then $\psi$ is univalent in $\HH$, the curve $\psi(\R)$ is simple, tends to infinity at both ends and lies in $\{0\le\Im w<\pi\}$, and $\psi(\HH)$ is the component of $\C\setminus\psi(\R)$ that contains $\{\Im w\ge\pi\}$.
+\end{lemma}
+
+\begin{proof}
+The function $h=1/(\psi+i)$ is analytic in $\HH$. It is continuous on $\ol\HH\cup\{\infty\}$ with $h(\infty)=0$, and $h\ne0$ at finite points. By Lemma~\ref{lem:elem}(b) it is injective on $\R\cup\{\infty\}$. So $\Gamma=h(\R\cup\{\infty\})$ is a Jordan curve. For $\omega\notin\Gamma$ the number of solutions of $h(z)=\omega$ in $\HH$ is the winding number of $h|_{\R\cup\{\infty\}}$ about $\omega$. It is $0$ outside $\Gamma$. Inside $\Gamma$ it is constant and equal to $1$ or $-1$, hence to $1$. The set $h(\HH)$ is open and contains no point outside $\Gamma$, so it contains no point of $\Gamma$. Therefore $h$ maps $\HH$ bijectively onto the interior of $\Gamma$. Since $0\in\Gamma$, the map $\omega\mapsto1/\omega-i$ takes the interior of $\Gamma$ onto a component of $\C\setminus\psi(\R)$, and this component is $\psi(\HH)$. By Lemma~\ref{lem:elem}(a), $\psi(\R)\subset\{0\le\Im w<\pi\}$. So the connected set $\{\Im w\ge\pi\}$ does not meet $\psi(\R)$, and it meets $\psi(\HH)$ because $\Im\psi(iy)\ge y$. Hence it is contained in $\psi(\HH)$.
+\end{proof}
+
+\section{Monotonicity}\label{s:mono}
+
+\begin{proposition}\label{prop:mono}
+Let $\psi$ be a symmetric solution that is obtained from family I by Proposition~\textup{\ref{prop:limit}}. Then $v(x)\to\pi$ and $u(x)/x\to1$ as $x\to+\infty$. For $x>0$ we have $v'(x)>0$, and $u'(x)>0$ if $v(x)\ge\pi/2$.
+\end{proposition}
+
+\begin{proof}
+Let $f_j$ be the coefficients in \eqref{eq:taylor}. Since $P^*_m\to F_\psi$, the number $\sigma(-1)^jf_j$ is the limit of $n^{p-2j}\eps_j$ with $\eps_j=\eps_j(m)$ as in \eqref{eq:G}. By Lemma~\ref{lem:alt}(iii) for family I,
+\begin{equation}\label{eq:limitsigns}
+\sigma(-1)^jf_j\ge0\quad(j\le r),\qquad\sigma(-1)^jf_j\le0\quad(j>r),\qquad \sigma f_0=\sigma F_\psi(0)=\lambda,
+\end{equation}
+where the last relation follows from \eqref{eq:Fpsi}. So Lemma~\ref{lem:signs} with $\nu=-1$ gives the limits of $v$ and of $u(x)/x$.
+
+By \eqref{eq:coshpsi}, $\lambda\cosh\psi(x)=\sigma F_\psi(ix)-\sigma e^{-i\pi p/2}x^p$ for $x>0$. We apply the operator $p-x\frac d{dx}$. It annihilates $x^p$ and multiplies $x^{2j}$ by $p-2j$. The number $p-2j$ is positive for $j\le r$ and negative for $j>r$. So by \eqref{eq:limitsigns}
+\begin{equation}\label{eq:W}
+W(x):=p\cosh\psi(x)-x\psi'(x)\sinh\psi(x)=\frac1\lambda\sum_{j\ge0}(p-2j)\sigma(-1)^jf_jx^{2j}=\frac1\lambda\sum_{j\ge0}|p-2j||f_j|x^{2j}\ge p .
+\end{equation}
+In particular $W(x)$ is real. We multiply $x\psi'\sinh\psi=p\cosh\psi-W$ by $\ol{\sinh\psi}$ and use $\ol{\sinh\psi}=\sinh u\cos v-i\cosh u\sin v$ and $\cosh\psi\,\ol{\sinh\psi}=\sinh u\cosh u-i\sin v\cos v$. The imaginary and the real parts are
+\begin{align}
+x|\sinh\psi|^2v'&=\sin v\,\bigl(W\cosh u-p\cos v\bigr)\ge p\sin v\,(\cosh u-\cos v)>0,\label{eq:vprime}\\
+x|\sinh\psi|^2u'&=\sinh u\,\bigl(p\cosh u-W\cos v\bigr),\label{eq:uprime}
+\end{align}
+and the right-hand side of \eqref{eq:uprime} is positive if $\cos v\le0$.
+\end{proof}
+
+\begin{remark}\label{rem:hyperbolas}
+The function $\cosh$ maps the half-lines $\{u+iv_1:u>0\}$, $0<v_1<\pi$, onto the parts of the branches of confocal hyperbolas that lie in the upper half-plane (for $v_1=\pi/2$ this is a half-line). The inequality $v'>0$ means that the curve $\cosh\psi(x)$, $x>0$, crosses each of these arcs exactly once, and always in the same direction.
+\end{remark}
+
+\section{Uniqueness for a given constant}\label{s:sameL}
+
+\begin{proposition}\label{prop:sameL}
+Let $\psi_1$ and $\psi_2$ be solutions of \eqref{eq:EQ} with the same constant $L$. Suppose that
+\begin{enumerate}
+\item[(a)] both solutions are symmetric, or
+\item[(b)] $v_1(x)\to\pi$ and $v_2(x)\to\pi$ as $x\to\pm\infty$.
+\end{enumerate}
+Then $\psi_1=\psi_2$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: a linear boundary value problem.} Let $D=\psi_1-\psi_2$. For real $x\ne0$ let
+\[
+X(x)=\int_0^1\sinh\bigl(\psi_2(x)+\tau D(x)\bigr)\,d\tau,\qquad\text{so that}\qquad D(x)X(x)=\cosh\psi_1(x)-\cosh\psi_2(x).
+\]
+By \eqref{eq:EQ} the numbers $\cosh\psi_1(x)$ and $\cosh\psi_2(x)$ have the same imaginary part $\sgn(x)|x|^p/L$. So $D(x)X(x)$ is real. For $x>0$ the points $\psi_1(x)$ and $\psi_2(x)$ lie in the convex set $\{\Re w>0,\ 0<\Im w<\pi\}$, and for $x<0$ they lie in $\{\Re w<0,\ 0<\Im w<\pi\}$. On both sets $\Im\sinh w=\cosh(\Re w)\sin(\Im w)>0$. Hence $X(x)\in\HH$ for all real $x\ne0$. Let $\vartheta(x)=\arg X(x)\in(0,\pi)$. By Lemma~\ref{lem:elem}(c) this function is real-analytic on $\R\setminus\{0\}$. Let
+\begin{equation}\label{eq:Lambda}
+\Lambda(z)=\exp\Bigl\{\frac1\pi\int_\R\Bigl(\frac1{t-z}-\frac t{1+t^2}\Bigr)\vartheta(t)\,dt\Bigr\}\qquad(z\in\HH).
+\end{equation}
+We denote the exponent by $\log\Lambda(z)$. Its imaginary part is $\cP\vartheta\in(0,\pi)$. So $\Lambda$ maps $\HH$ into $\HH$. Let $x_0\ne0$ be real and let $\hat\vartheta$ be the analytic extension of $\vartheta$ to a neighbourhood of $x_0$. The imaginary part of $\log\Lambda-i\hat\vartheta$ tends to $0$ at the real points near $x_0$. By the reflection principle $\log\Lambda$ extends analytically to a neighbourhood of $x_0$. Therefore $\Lambda$ is analytic and different from zero at the points of $\R\setminus\{0\}$, and $\arg\Lambda=\vartheta$ there, so that $\Lambda(x)/X(x)>0$. We conclude that $T=D\Lambda=(DX)(\Lambda/X)$ is real on $\R\setminus\{0\}$. By reflection, $T(\bar z)=\ol{T(z)}$ extends $T$ to an analytic function in $\C\setminus\{0\}$.
+
+\emph{Step 2: $T$ is a Laurent polynomial.} By (F2), $|T(z)|\le C(1+|z|^2)^2/|\Im z|^2$ for non-real $z$. On the circle $|z|=R$ we have $|z^2-R^2|=2R|\Im z|$. Hence $|(z^2-R^2)^2T(z)|\le CR^2(1+R^2)^2$ on this circle, first for $z\ne\pm R$ and then by continuity for all $z$. Let $T(z)=\sum_{k\in\Z}a_kz^k$. The Laurent coefficient of $(z^2-R^2)^2T(z)$ with index $k$ is $a_{k-4}-2R^2a_{k-2}+R^4a_k$. So
+\[
+|a_{k-4}-2R^2a_{k-2}+R^4a_k|\le C(1+R^2)^2R^{2-k}\qquad(R>0,\ k\in\Z).
+\]
+We divide by $R^4$ and let $R\to\infty$; this gives $a_k=0$ for $k\ge3$. We let $R\to0$; this gives $a_{k-4}=0$ for $k\le1$. So $T(z)=\sum_{k=-2}^2a_kz^k$, and the coefficients $a_k$ are real.
+
+\emph{Step 3: $T(z)=az$.} Since $\psi_j(iy)/(iy)\to1$, we have $D(iy)=o(y)$ as $y\to+\infty$, and $|\Lambda(iy)|\le Cy$ for $y\ge1$ by (F2). So $T(iy)=o(y^2)$ and $a_2=0$. As $y\to0$, $D(iy)\to0$. Moreover, the real part of the exponent in \eqref{eq:Lambda} at $z=iy$ is
+\begin{equation}\label{eq:logLambda}
+\log|\Lambda(iy)|=\frac1\pi\int_0^\infty\frac{t(1-y^2)}{(t^2+y^2)(1+t^2)}\bigl(\vartheta(t)-\vartheta(-t)\bigr)\,dt .
+\end{equation}
+There is $\delta>0$ such that $v_1,v_2<\frac\pi2$ on $(-\delta,\delta)$. For $0<|x|<\delta$ the number $\Re\sinh w=\sinh(\Re w)\cos(\Im w)$ has the sign of $x$ on the segment between $\psi_1(x)$ and $\psi_2(x)$. So $\vartheta(t)<\frac\pi2<\vartheta(-t)$ for $0<t<\delta$. For $0<y<1$ the part of the integral \eqref{eq:logLambda} over $(0,\delta)$ is therefore negative, and the part over $(\delta,\infty)$, together with the factor $\frac1\pi$, is at most $\int_\delta^\infty\frac{dt}{t(1+t^2)}$. So $\Lambda(iy)$ is bounded and $T(iy)\to0$ as $y\to0$. This gives $a_{-2}=a_{-1}=a_0=0$, and $T(z)=az$ with a real number $a$.
+
+\emph{Step 4: $a=0$.} In case (a) we have $X(-x)=-\ol{X(x)}$ and $\vartheta(-t)=\pi-\vartheta(t)$. The substitution $t\to-t$ in \eqref{eq:Lambda} and \eqref{eq:ipi} show that $\log\Lambda(-\bar z)=\ol{\log\Lambda(z)}+i\pi$, that is, $\Lambda(-\bar z)=-\ol{\Lambda(z)}$. So $\Lambda(iy)$ and $D(iy)$ are both purely imaginary. Hence $T(iy)$ is real, and $T(iy)=iay$ gives $a=0$.
+
+In case (b) we use that $\cot\arg\sinh w=\tanh(\Re w)\cot(\Im w)$. By Lemma~\ref{lem:elem}(a), $|u_j(x)|\to\infty$ as $x\to\pm\infty$. So as $x\to+\infty$ the arguments of $\sinh w$ on the segment between $\psi_1(x)$ and $\psi_2(x)$ tend to $\pi$, uniformly on the segment, and as $x\to-\infty$ they tend to $0$. Hence $\vartheta(t)-\vartheta(-t)\to\pi$ as $t\to+\infty$. Let $0<\eta<1$ and choose $t_0$ such that $\vartheta(t)-\vartheta(-t)\ge(1-\eta)\pi$ for $t\ge t_0$. For $y>1$ the kernel in \eqref{eq:logLambda} is negative, and the integral over $(0,t_0)$ is bounded. So
+\[
+\log|\Lambda(iy)|\le C-(1-\eta)\int_{t_0}^\infty\Bigl(\frac t{1+t^2}-\frac t{t^2+y^2}\Bigr)dt=C-\frac{1-\eta}2\log\frac{t_0^2+y^2}{1+t_0^2}\le C-(1-\eta)\log y .
+\]
+Therefore $|a|y=|T(iy)|=o(y)\,O(y^{-1+\eta})=o(y^\eta)$, and $a=0$.
+
+In both cases $T=0$. Since $\Lambda$ has no zeros, $D=0$.
+\end{proof}
+
+\section{Alternation and the number of zeros}\label{s:zeros}
+
+\begin{lemma}\label{lem:parity}
+Let $y_0<y_1<\dots<y_N$, and let $D$ be a real-analytic function on a neighbourhood of $[y_0,y_N]$ that is not identically zero. If $(-1)^jD(y_j)\ge0$ for $0\le j\le N$, then $D$ has at least $N$ zeros in $[y_0,y_N]$, counted with multiplicity.
+\end{lemma}
+
+\begin{proof}
+Let $j_0<\dots<j_l$ be the indices with $D(y_j)\ne0$. If there are none, the claim is clear. Between $y_{j_i}$ and $y_{j_{i+1}}$ there are at least $j_{i+1}-j_i-1$ zeros, namely the points $y_j$ with $j_i<j<j_{i+1}$, and the number of zeros there has the same parity as $j_{i+1}-j_i$, because $D(y_{j_i})$ has the sign $(-1)^{j_i}$. So there are at least $j_{i+1}-j_i$ zeros. To the left of $y_{j_0}$ there are at least $j_0$ zeros, and to the right of $y_{j_l}$ at least $N-j_l$. The sum is at least $N$.
+\end{proof}
+
+\begin{lemma}\label{lem:jensen}
+Let $0<y_1<y_2<\cdots$ and $\limsup_{j\to\infty}(y_j-(j-1)\pi)<\frac\pi2$. Let $H$ be an entire function of exponential type at most $1$ that is bounded on $\R$, and suppose that for every $j\ge1$ it has at least $2j$ zeros in $\{|z|\le y_j\}$, counted with multiplicity. Then $H=0$.
+\end{lemma}
+
+\begin{proof}
+Suppose that $H\ne0$, and let $|H|\le B$ on $\R$. By Jensen's formula and (F3) we have, for $R\ge1$,
+\[
+\sum_{|\zeta|<R}\log\frac R{\max(1,|\zeta|)}\le\frac1{2\pi}\int_0^{2\pi}\log|H(Re^{i\theta})|\,d\theta+C\le\log B+\frac1{2\pi}\int_0^{2\pi}R|\sin\theta|\,d\theta+C=\frac{2R}\pi+C,
+\]
+where the sum is over the zeros $\zeta$ of $H$ with multiplicity. (A zero at the origin contributes $\log R$ in Jensen's formula, and a zero with $0<|\zeta|<1$ contributes more than $\log R$.) We number the zeros in the order of increasing modulus. By assumption the zeros with the numbers $2j-1$ and $2j$ have modulus at most $y_j$. So the left-hand side is at least $2\sum_{y_j<R}\log(R/\max(1,y_j))$. There are $a\in(0,\frac12)$ and $j_1\ge2$ with $y_j\le\pi(j-1+a)$ for $j\ge j_1$. Let $R=\pi(k+a)$ with an integer $k\ge j_1$. The term with $j=1$ is $\log k+O(1)$. For $2\le j<j_1$ the terms are $\log k+O(1)$ as well, and we may replace each of them by $\log\frac{k+a}{j-1+a}+O(1)$. With $i=j-1$ we get
+\[
+\sum_{y_j<R}\log\frac R{\max(1,y_j)}\ge\log k+\sum_{i=1}^k\log\frac{k+a}{i+a}-C .
+\]
+By Stirling's formula the last sum is
+\[
+k\log(k+a)-\log\Gamma(k+1+a)+\log\Gamma(1+a)=k-\bigl(a+\tfrac12\bigr)\log k+O(1).
+\]
+Altogether $2\log k+2k-(2a+1)\log k-C\le2(k+a)+C$, that is, $(1-2a)\log k\le C$ for all large $k$. This is false.
+\end{proof}
+
+\begin{proposition}\label{prop:char}
+Let $F_1$ be an entire function of exponential type at most $1$ with $M_1=\sup_\R||x|^p-F_1|<\infty$. Suppose that there are points $0=y_0<y_1<y_2<\cdots$ with
+\begin{equation}\label{eq:altF1}
+\sigma\bigl(F_1(\pm y_j)-y_j^p\bigr)=(-1)^jM_1\quad(j\ge0),\qquad\limsup_{j\to\infty}\bigl(y_j-(j-1)\pi\bigr)<\frac\pi2 .
+\end{equation}
+If $F_2$ is an entire function of exponential type at most $1$ and $\sup_\R||x|^p-F_2|\le M_1$, then $F_2=F_1$. In particular $M_1=A(p)$, and $F_1$ is the only function for which the infimum in \eqref{eq:A} is attained.
+\end{proposition}
+
+\begin{proof}
+For an entire function $H$ let $H^\sharp(z)=\ol{H(\bar z)}$, $H_R=(H+H^\sharp)/2$ and $H_I=(H-H^\sharp)/(2i)$. These functions are entire, and of exponential type at most $1$ if $H$ is; on $\R$ they are the real and the imaginary part of $H$.
+
+The function $(F_1)_I$ is bounded by $M_1$ on $\R$, and by \eqref{eq:altF1} it vanishes at all points $\pm y_j$. So $(F_1)_I=0$ by Lemma~\ref{lem:jensen}, and $F_1$ is real on $\R$.
+
+Now let $F_2$ be as in the proposition, and let $D=\sigma(F_1-(F_2)_R)$. This function is real and bounded on $\R$. Since $||x|^p-(F_2)_R|\le M_1$ on $\R$, \eqref{eq:altF1} gives
+\[
+(-1)^jD(\pm y_j)=M_1-(-1)^j\sigma\bigl((F_2)_R(\pm y_j)-y_j^p\bigr)\ge0\qquad(j\ge0).
+\]
+If $D\ne0$, then by Lemma~\ref{lem:parity}, applied to the $2j+1$ points $-y_j<\dots<-y_1<y_0<y_1<\dots<y_j$, the function $D$ has at least $2j$ zeros in $[-y_j,y_j]$, for every $j\ge1$. This contradicts Lemma~\ref{lem:jensen}. So $(F_2)_R=F_1$. At the points $\pm y_j$ we have $M_1^2\ge|y_j^p-F_2(\pm y_j)|^2=M_1^2+(F_2)_I(\pm y_j)^2$. So $(F_2)_I$ vanishes at all these points, and since it is bounded on $\R$, it is zero by Lemma~\ref{lem:jensen}. Hence $F_2=F_1$.
+
+Clearly $A(p)\le M_1$. If $A(p)<M_1$, then there would be a function $F_2$ as above with $\sup_\R||x|^p-F_2|<M_1$, and $F_2\ne F_1$. This contradicts what we have proved.
+\end{proof}
+
+\section{Proofs of the theorems}\label{s:proofs}
+
+\subsection{The error of the best polynomials}\label{ss:upper}
+
+\begin{lemma}\label{lem:upper}
+$\sup_{m\ge1}(2m)^pE_{2m}(p)<\infty$.
+\end{lemma}
+
+\begin{proof}
+This is a case of Jackson's theorem; we give a direct proof. The Fourier series of $|\cos\theta|^p$ is $\frac{b_0}2+\sum_{k\ge1}b_k\cos2k\theta$ with
+\[
+b_k=\frac4\pi\int_0^{\pi/2}\cos^p\theta\cos2k\theta\,d\theta=\frac{2^{1-p}\,\Gamma(p+1)}{\Gamma(1+\frac p2+k)\,\Gamma(1+\frac p2-k)} .
+\]
+For $k>\frac p2$ the reflection formula for the Gamma function gives $|b_k|=C\,\Gamma(k-\frac p2)/\Gamma(k+1+\frac p2)=O(k^{-p-1})$. So the series converges absolutely, and its sum is $|\cos\theta|^p$. Since $\cos2k\theta$ is a polynomial of degree $2k$ in $x=\cos\theta$, we have $E_{2m}(p)\le\sum_{k>m}|b_k|=O(m^{-p})$.
+\end{proof}
+
+\subsection{The extremal function}\label{ss:extremal}
+The first three assertions of the next proposition are the theorems of Bernstein and Lubinsky quoted in Section~\ref{ss:problem}.
+
+\begin{proposition}\label{prop:extremal}
+The limit \eqref{eq:mu} exists, and $\mu(p)=A(p)\in(0,\infty)$. There is exactly one function $F$ for which the infimum in \eqref{eq:A} is attained. The convergence \eqref{eq:conv} holds. There is a symmetric solution $\psi_0$ of \eqref{eq:EQ} with constant $L_0$ that is obtained from family I by Proposition~\textup{\ref{prop:limit}} and satisfies $F=F_{\psi_0}$.
+\end{proposition}
+
+\begin{proof}
+Consider family I, so that $\lambda_m=(2m)^pE_{2m}(p)$ and $P^*_m(z)=(2m)^pP_{2m}(z/(2m))$. By Lemma~\ref{lem:upper} the numbers $\lambda_m$ are bounded. Take any sequence $m\to\infty$. By Proposition~\ref{prop:limit} there is a subsequence along which $\lambda_m\to\lambda>0$ and $P^*_m\to F_\psi$ locally uniformly in $\C$, where $\psi$ is a symmetric solution with constant $\lambda/|s|$. By Proposition~\ref{prop:mono}, $v\to\pi$. Let $y_j$ be the points of Lemma~\ref{lem:FfromPsi}. We have $y_j\to\infty$, and by \eqref{eq:yj}
+\begin{equation}\label{eq:yjlimit}
+y_j-(j-1)\pi=\pi-\cP v(iy_j)=\cP[\pi-v](iy_j)\longrightarrow0,
+\end{equation}
+because $\pi-v$ is a bounded function that tends to $0$ at $\pm\infty$. So $F_\psi$ satisfies the assumptions of Proposition~\ref{prop:char} with $M_1=\lambda$. Hence $\lambda=A(p)$, and $F_\psi$ is the only function for which the infimum in \eqref{eq:A} is attained. We denote it by $F$. The limits $\lambda=A(p)$ and $F$ do not depend on the subsequence. Therefore $(2m)^pE_{2m}(p)\to A(p)$ and $P^*_m\to F$ for the full sequence $m\to\infty$. For odd $n=2m+1$ we have $E_n(p)=E_{2m}(p)$, $P_n=P_{2m}$ and $n/(2m)\to1$. This proves \eqref{eq:mu}, the identity $\mu(p)=A(p)$, and \eqref{eq:conv}. For $\psi_0$ we take the solution $\psi$ found for any one of these sequences; its constant is $\mu(p)/|s|=L_0$. (By Proposition~\ref{prop:sameL}(a) the solution is the same for all sequences.)
+\end{proof}
+
+\subsection{Proof of Theorem \ref{thm:structure}}\label{ss:proofstructure}
+Let $\psi_0$ be as in Proposition~\ref{prop:extremal}. Then (a) is the relation $F=F_{\psi_0}$ on $\ol\Pi$. By Proposition~\ref{prop:mono} the assumptions of Lemma~\ref{lem:expansion} are satisfied with $v_\infty=\pi$. So $\psi_0(z)/z\to1$ as $z\to\infty$ in $\ol\HH$, and Lemma~\ref{lem:univalent} applies. Together with Lemma~\ref{lem:elem}(c) it gives (b).
+
+\emph{Proof of} (d). We have $\kappa=-\rho$ in Lemma~\ref{lem:expansion}, so \eqref{eq:kappa} is \eqref{eq:expansion}, and $c_1>0$ because $\rho>0$. For real $x\to+\infty$ the real part of \eqref{eq:expansion} is $u(x)=x+c_1/x+O(x^{-3})$. So by \eqref{eq:EQ}
+\[
+\sin\rho(x)=\sin v(x)=\frac{x^p}{L_0\sinh u(x)}=\frac2{L_0}x^pe^{-x}\bigl(1+O(x^{-1})\bigr),
+\]
+and $\rho=\sin\rho\,(1+O(\rho^2))$. Since $\rho$ is even, (d) follows.
+
+\emph{Proof of} (c). By Lemma~\ref{lem:elem}(a) and Proposition~\ref{prop:mono} it remains to prove the inequality $u(x)>x$ and the description of $\psi_0(\HH)$. Since $v$ is even and $v(0)=0$, an integration by parts in \eqref{eq:herglotz} gives for $z\in\HH$
+\[
+\psi_0(z)=z+\frac1\pi\int_0^\infty v(t)\Bigl(\frac1{t-z}-\frac1{t+z}\Bigr)dt=z+\frac1\pi\int_0^\infty\log\frac{t+z}{t-z}\;v'(t)\,dt,
+\]
+where the branch of the logarithm tends to $0$ as $t\to\infty$. For $\Re z>0$ and $t>0$ we have $|t+z|>|t-z|$, so the real part of the logarithm is positive. We let $z\to x>0$ and use Fatou's lemma: $u(x)-x\ge\frac1\pi\int_0^\infty\log\bigl|\frac{t+x}{t-x}\bigr|\,v'(t)\,dt>0$.
+
+The function $v$ maps $(0,\infty)$ homeomorphically onto $(0,\pi)$. Let $g(v(x))=u(x)$ for $x>0$. This defines a continuous function $g\colon(0,\pi)\to(0,\infty)$ with $g(0+)=u(0)=0$ and $g(\pi-)=\infty$. Let $\Omega=\psi_0(\HH)$ and $0<v_1<\pi$. Since $u$ is odd and $v$ is even, the line $\Im w=v_1$ meets $\gamma$ exactly at the two points $\pm g(v_1)+iv_1$. The open segment between them contains $iv_1$. This point belongs to $\Omega$, because $\psi_0(iy)=i\phi_0(y)$ and $\phi_0$ maps $(0,\infty)$ onto $(0,\infty)$ by \eqref{eq:phireal}. Since the segment does not meet $\gamma$, it lies in $\Omega$.
+
+We show that the ray $\{t+iv_1:t>g(v_1)\}$ does not meet $\Omega$. Let $x_1>0$ be the point with $v(x_1)=v_1$ and let $w_1=\psi_0(x_1)$. Since $\psi_0$ is analytic near $x_1$, $\psi_0'(x_1)\ne0$, $\psi_0$ is injective on $\R$ and $|\psi_0(x)|\to\infty$ as $x\to\pm\infty$, there is a disc $B$ with centre $x_1$ such that $\psi_0$ is injective on $B$ and $\gamma\cap\psi_0(B)=\psi_0(B\cap\R)$. So $\psi_0(B)\setminus\gamma$ consists of the two connected sets $\psi_0(B\cap\HH)\subset\Omega$ and $\psi_0(B\setminus\ol\HH)$. By the Jordan curve theorem, applied to $\gamma\cup\{\infty\}$ on the Riemann sphere, $\C\setminus\gamma$ has exactly two components, and $w_1$ is a boundary point of both. So $\psi_0(B\setminus\ol\HH)$ lies in the component that is different from $\Omega$. The derivative of the inverse of $\psi_0|_B$ at $w_1$ is $1/\psi_0'(x_1)$, and its imaginary part is negative because $v'(x_1)>0$. Hence the points $w_1+t$ with small $t>0$ belong to $\psi_0(B\setminus\ol\HH)$ and not to $\Omega$. The ray does not meet $\gamma$, so no point of it is in $\Omega$. By symmetry the same is true for the ray $\{t+iv_1:t<-g(v_1)\}$. Finally $\Omega\subset\HH$ and $\{\Im w\ge\pi\}\subset\Omega$. This proves the formula for $\psi_0(\HH)$ in (c). \qed
+
+\subsection{Proof of Theorem \ref{thm:unique}}\label{ss:proofunique}
+Let $\psi$ be a solution with constant $L$ and $v(x)\to\pi$ as $x\to\pm\infty$. The solution $\psi^*$ has the same constant, and its boundary values have the same property. By Proposition~\ref{prop:sameL}(b), $\psi^*=\psi$, so $\psi$ is symmetric. As in \eqref{eq:yjlimit}, the points $y_j$ of Lemma~\ref{lem:FfromPsi} for $\psi$ satisfy $y_j-(j-1)\pi\to0$. By Proposition~\ref{prop:char} with $F_1=F_\psi$ and $M_1=L|s|$ we get $L|s|=A(p)=\mu(p)$, that is, $L=L_0$. Now $\psi$ and $\psi_0$ are symmetric solutions with the same constant, and Proposition~\ref{prop:sameL}(a) gives $\psi=\psi_0$. \qed
+
+\subsection{Proof of Theorem \ref{thm:class}}\label{ss:proofclass}
+(i) If $\psi$ is a symmetric solution with constant $L$, then $L|s|\ge A(p)=\mu(p)=L_0|s|$ by Lemma~\ref{lem:FfromPsi}.
+
+(ii) This follows from Proposition~\ref{prop:sameL}(a).
+
+(iii) Uniqueness is Proposition~\ref{prop:sameL}(a). To prove existence, let $L>L_0$ and $M=L|s|(2m)^{-p}$. By \eqref{eq:mu}, $(2m)^pE_{2m-2}(p)\to\mu(p)=L_0|s|<L|s|$. So $M>E_{2m-2}(p)$ for all large $m$, and there is a pair $(P,M)$ in family II with this $M$. Here $\lambda_m=L|s|$ for all $m$. By Proposition~\ref{prop:limit} a subsequence of $P^*_m$ converges to $F_\psi$, where $\psi$ is a symmetric solution with constant $L$. Let $f_j$ be the Taylor coefficients of $F_\psi$ as in \eqref{eq:taylor}, and let $j_0=j_0(m)$ be the index in Lemma~\ref{lem:alt}(iii). After passing to a subsequence, either $j_0(m)\to\infty$ or $j_0(m)$ is constant.
+
+In the first case $\sigma(-1)^jf_j\le0$ for all $j>r$. By Lemma~\ref{lem:signs} with $\nu=-1$ we have $v\to\pi$, and Theorem~\ref{thm:unique} gives $L=L_0$, a contradiction. So $j_0(m)=j_0$ is constant along the subsequence, and $\sigma(-1)^jf_j\ge0$ for all $j>j_0$. By Lemma~\ref{lem:signs} with $\nu=1$ we have $u(x)/x\to1$ and $v(x)\to0$. By Lemma~\ref{lem:expansion}, $\psi(z)/z\to1$ as $z\to\infty$ in $\ol\HH$, and by Lemma~\ref{lem:univalent}, $\psi$ is univalent and maps $\HH$ onto the region above the simple curve $\psi(\R)$. \qed
+
+\subsection{Proof of Proposition \ref{prop:printed}}\label{ss:proofprinted}
+Let $\phi$ be a function with $F(z)=z^p+\sigma\mu(p)\cos\phi(z)$ for $\Re z\ge0$, and let $u+iv=\psi(x)=i\phi(-ix)$. For $x>0$ the number $F(-ix)$ is real, because $F$ is even and real on $\R$. By \eqref{eq:dict} the imaginary part of the formula for $F(-ix)$ is
+\[
+0=-s\,x^p+\sigma\mu(p)\sinh u(x)\sin v(x),\qquad\text{that is,}\qquad \mu(p)\sin v(x)\sinh u(x)=|s|\,x^p .
+\]
+If also $L\sin v(x)\sinh u(x)=x$ for all $x>0$, then $L|s|x^p=\mu(p)x$ for all $x>0$. Since $\mu(p)>0$, the function $x^{p-1}$ is constant, and $p=1$. \qed
+
+\subsection{Proof of Theorem \ref{thm:points}}\label{ss:proofpoints}
+Let $\rho=\pi-v$ and $q(y)=\cP\rho(iy)$ for $y>0$. By \eqref{eq:phireal}, $\phi_0(y)=y+\cP v(iy)=y+\pi-q(y)$. Since $\rho$ is even, $\rho'=-v'$ and $\rho(\infty)=0$, an integration by parts gives
+\[
+q(y)=\frac2\pi\int_0^\infty\frac{y\,\rho(t)\,dt}{t^2+y^2}=\frac2\pi\int_0^\infty\arctan\frac ty\;v'(t)\,dt .
+\]
+Here $v'>0$ and $\int_0^\infty v'(t)\,dt=\pi$. So $q(y)\to\pi$ as $y\to0$, $q(y)\to0$ as $y\to\infty$, and
+\[
+q'(y)=-\frac2\pi\int_0^\infty\frac{t\,v'(t)\,dt}{t^2+y^2}<0,\qquad q''(y)=\frac2\pi\int_0^\infty\frac{2ty\,v'(t)\,dt}{(t^2+y^2)^2}>0 .
+\]
+Hence $\phi_0(y)-y=\pi-q(y)$ increases strictly from $0$ to $\pi$, $\phi_0'=1-q'>1$ and $\phi_0''=-q''<0$. So $\phi_0$ is a strictly increasing and strictly concave homeomorphism of $[0,\infty)$ onto itself.
+
+By \eqref{eq:repr}, $||x|^p-F(x)|=\mu(p)|\cos\phi_0(x)|$ for $x\ge0$, and this is equal to $\mu(p)$ if and only if $\phi_0(x)\in\pi\Z$. So the points in question are $x_k=\phi_0^{-1}(k\pi)$, $k\ge0$. From $\phi_0(x_k)=k\pi$ we get
+\begin{equation}\label{eq:qxk}
+x_k-(k-1)\pi=q(x_k)\qquad(k\ge1).
+\end{equation}
+Since $q$ is strictly decreasing with limit $0$ and $x_k$ increases to infinity, the numbers \eqref{eq:qxk} decrease strictly to $0$. The inverse function $\phi_0^{-1}$ is strictly convex, so its increments $x_{k+1}-x_k$ over the intervals $[k\pi,(k+1)\pi]$ increase strictly with $k\ge0$, and by \eqref{eq:qxk} they tend to $\pi$. Finally, \eqref{eq:expansion} at $z=iy$ gives $\phi_0(y)=-i\psi_0(iy)=y+\pi-c_1/y+O(y^{-3})$, that is, $q(y)=c_1/y+O(y^{-3})$. By \eqref{eq:qxk}, $x_k=(k-1)\pi+O(1/k)$, hence $1/x_k=1/((k-1)\pi)+O(k^{-3})$, and \eqref{eq:xk} follows. \qed
+
+\subsection{Proof of Theorem \ref{thm:altern}}\label{ss:proofaltern}
+By definition $F_L$ is the function $F_\psi$ of Lemma~\ref{lem:FfromPsi} for $\psi=\psi_L$. So it extends to an even entire function of exponential type at most $1$ that is real on $\R$, $\sup_\R||x|^p-F_L|=L|s|$, and there are points $y_j$ with \eqref{eq:yj}. The second relation in \eqref{eq:yj} is
+\[
+|y_j|^p-F_L(\pm y_j)=-\sigma(-1)^jL|s|=(-1)^{j+[p/2]+1}L|s|\qquad(j\ge0).
+\]
+The type is exactly $1$, because for $x>0$ we have, by \eqref{eq:coshpsi}, $|F_L(-ix)|\ge L|s||\cosh\psi_L(x)|-x^p\ge L|s|\sinh u(x)-x^p$, and $u(x)/x\to1$. Since $L>L_0$, $L|s|>\mu(p)=A(p)$, and $F_L$ is not a function of best approximation. \qed
+
+\smallskip
+Since $v\to0$ for $\psi_L$, \eqref{eq:yj} shows that $y_j-(j-1)\pi=\pi-\cP v(iy_j)\to\pi$, as stated after Theorem~\ref{thm:altern}.
+
+\subsection{Proof of Theorem \ref{thm:Akh}, and Akhiezer's condition}\label{ss:proofAkh}
+Since $(-1)^{[p/2]+1}=-\sigma$, conditions \eqref{eq:Akhcond} and \eqref{eq:altF1} are the same. So the first part of the theorem is Proposition~\ref{prop:char}, together with $A(p)=\mu(p)$. By \eqref{eq:yj} and \eqref{eq:yjlimit}, the function $F=F_{\psi_0}$ satisfies \eqref{eq:Akhcond}, and the upper limit is $0$. \qed
+
+\begin{remark}\label{rem:Akh}
+For the weight $1$ and the type $1$, Akhiezer's theorem \cite[Theorem~1]{Ak65} is the following statement. Let $f$ be a real continuous function on $\R$, and let $g$ be an entire function of exponential type at most $1$ that is real on $\R$, with $e=\sup_\R|f-g|<\infty$. Suppose that $f-g$ takes the values $\pm e$ with alternating signs at the consecutive points of a sequence $\cdots<t_j<t_{j+1}<\cdots$, and that this sequence is the set of all zeros of an entire function $\Omega$ of exponential type, real on $\R$, with
+\begin{equation}\label{eq:Akhlimit}
+\lim_{y\to+\infty}\frac{y\,e^y}{\Omega(iy)}=0 .
+\end{equation}
+Then $\sup_\R|f-G|>e$ for every other entire function $G$ of exponential type at most $1$.
+
+In the situation of Theorem~\ref{thm:Akh} (with $F_1$ real on $\R$) the points are $0,\pm y_1,\pm y_2,\dots$, and one takes $\Omega(z)=z\prod_{k\ge1}(1-z^2/y_k^2)$. This function is of exponential type, because the differences $y_{k+1}-y_k$ are bounded from below. Indeed, the derivative of $|x|^p-F_1$ is bounded on $[1,\infty)$: for $|x|^p-F$ this follows from \eqref{eq:repr}, since $\phi_0'$ is bounded there, and for the function $F-F_1$, which is bounded on $\R$, it is Bernstein's inequality. If $y_k\le\pi(k-1+a)$ for all large $k$, then a comparison with
+\[
+\prod_{k\ge1}\Bigl(1+\frac{y^2}{\pi^2(k+a)^2}\Bigr)=\Bigl|\frac{\Gamma(1+a)}{\Gamma(1+a+iy/\pi)}\Bigr|^2
+\]
+shows that $|\Omega(iy)|\ge c\,y^{2-2a}e^y$ for $y\ge1$ with some $c>0$. So \eqref{eq:Akhlimit} holds if $a<\frac12$, and such an $a$ exists by \eqref{eq:Akhcond}.
+
+For the extremal function, $x_{k+1}\ge k\pi$ and $x_{k+1}^2=(k\pi)^2+O(1)$ by Theorem~\ref{thm:points}. We compare $\Omega(z)=z\prod_{k\ge1}(1-z^2/x_k^2)$ with $\sinh y=y\prod_{k\ge1}(1+y^2/(k\pi)^2)$:
+\[
+|\Omega(iy)|=\Bigl(1+\frac{y^2}{x_1^2}\Bigr)\sinh y\prod_{k\ge1}\frac{(k\pi)^2}{x_{k+1}^2}\cdot\frac{x_{k+1}^2+y^2}{(k\pi)^2+y^2}\ge c\,y^2e^y\qquad(y\ge1).
+\]
+So \eqref{eq:Akhlimit} holds for $F$, and Akhiezer's theorem gives a second proof that $F$ is unique. In Remark~(a) after \cite[Theorem~1.2]{Lu07} Akhiezer's condition is written with $e^{2y}$ in place of $e^y$, which is its form for exponential type $2$ (the normalization of Section~3 there), and it is said that it apparently fails for $|x|^p$. For exponential type $1$ the condition is \eqref{eq:Akhlimit}, and it is satisfied. For the functions $F_L$, $L>L_0$, we have $y_k<k\pi$ and $y_k=k\pi+O(1/k)$ by \eqref{eq:yj} and Lemma~\ref{lem:expansion}, and the same comparison gives $|\Omega(iy)|\le Ce^y$. So \eqref{eq:Akhlimit} fails for them, as it must.
+\end{remark}
+
+\section{Complements and open questions}\label{s:open}
+
+\subsection{The nonlinear equation for \texorpdfstring{$\rho$}{rho}}\label{ss:nonlinear}
+In \cite{NPVY} the equation of the curve is written in terms of $\rho=\pi-v$ and a conjugate function. By Theorem~\ref{thm:structure}(d) the correct form is as follows. Let $\rho$ be extended to $\R$ as an even function and let $\tilde\rho$ be defined by the boundary values
+\[
+\frac1\pi\int_{-\infty}^\infty\frac{\rho(t)\,dt}{t-z}\longrightarrow-\tilde\rho(x)+i\rho(x)\qquad(z\to x,\ z\in\HH).
+\]
+Then $u(x)=x+\tilde\rho(x)$, $v(x)=\pi-\rho(x)$, and \eqref{eq:EQ} becomes
+\begin{equation}\label{eq:NPVY77}
+L\sin\rho(x)\,\sinh\bigl(\tilde\rho(x)+x\bigr)=x^p,\qquad x>0 .
+\end{equation}
+In \cite{NPVY} the integral that defines $\tilde\rho$ is printed over $(0,\infty)$; the kernel $-1/(x+z)$ of the preceding formula is lost there. For $p=1$ and with this correction, \eqref{eq:NPVY77} is equation (7.7) of \cite{NPVY}. By Theorem~\ref{thm:unique}, $(L_0,\rho)$ with $\rho=\pi-v$ from Theorem~\ref{thm:structure} is the only pair for which $\rho(0)=\pi$, $\rho(x)\to0$ as $x\to\infty$, \eqref{eq:NPVY77} holds, and $z+i\pi-\frac1\pi\int_\R\frac{\rho(t)\,dt}{t-z}$ is a solution in the sense of Definition~\ref{def:solution}.
+
+\begin{remark}[The corner at $0$]\label{rem:corner}
+Let $G(z)=\cos\phi_0(z)=\sigma(F(z)-z^p)/\mu(p)$, so that $G(0)=1$. If $p<2$, then $1-G(z)=z^p(1+o(1))/\mu(p)$ as $z\to0$, hence $\phi_0(z)=(2/\mu(p))^{1/2}z^{p/2}(1+o(1))$, and the region above $\gamma$ has at $0$ an angle of opening $\pi p/2$. If $p>2$, then $\phi_0(z)^2=-2\sigma f_1z^2(1+o(1))/\mu(p)$ with $f_1=\frac12F''(0)$. Here $f_1\ne0$: otherwise $\phi_0(z)=\mathrm{const}\cdot z^{\beta}(1+o(1))$ with some $\beta>1$, which is impossible because $\phi_0(Q)\subset Q$ (by symmetry this follows from $\Re\psi_0(z)>\Re z$ and $\Im\psi_0(z)>\Im z$ for $z\in Q$, see Section~\ref{ss:proofstructure} and \eqref{eq:herglotz}). So for $p>2$ the angle is $\pi$, and there is no corner.
+\end{remark}
+
+\subsection{Numerical illustration}\label{ss:numerics}
+The following numbers are not used in the proofs. We solved \eqref{eq:EQ} with the condition $v\to\pi$ and unknown $L$ by Newton's method. For $p=\frac12,1,\frac32,3$ this gives $L|\sin\frac{\pi p}2|=0.348648$, $0.280169$, $0.178360$, $0.591107$. The limits of $n^pE_n(p)$, computed from the best polynomials, agree with these numbers in all digits given. For $p=1$ the constant in \eqref{eq:expansion} is $c_1=2.7213\dots$, the first alternation points are $x_1,\dots,x_4=1.2033,\,3.7422,\,6.6593,\,9.6933$, and the first gaps are $1.2033$, $2.5389$, $2.9170$, $3.0340$. For $p=1$ and $L=\frac12$ the solution with $v\to0$ and the polynomials of family II give the same points $y_1/\pi,\dots,y_4/\pi=0.644039,\,1.742997,\,2.814665,\,3.857003$.
+
+\subsection{Open questions}\label{ss:questions}
+\begin{enumerate}
+\item[1.] \emph{Explicit formula.} Find an explicit description of $\psi_0$ or of $\mu(p)$, for example for $p=1$. The authors of \cite{NPVY} write that they were ``unable to find a way to get'' an explicit solution of the equation. See also \cite[Problems~2.1 and~2.2]{Lu17}. Formula \eqref{eq:minL} is an implicit description of $\mu(p)$.
+\item[2.] \emph{Monotonicity of $u$.} Is $u$ increasing on $(0,\infty)$ for the map $\psi_0$? Equivalently, is $\gamma$ a graph over the $u$-axis? In the numerical solutions this is the case. We have proved $u'(x)>0$ only at the points with $v(x)\ge\frac\pi2$.
+\item[3.] \emph{Solutions without symmetry.} Does \eqref{eq:EQ} have solutions that are not symmetric? By Theorem~\ref{thm:unique} there are none with $v\to\pi$. For $L>L_0$ the argument of Section~\ref{s:sameL} does not decide whether there are solutions with $v\to0$ and $\psi(z)=z+\beta+o(1)$ as $z\to\infty$, where $\beta\ne0$ is a real number.
+\end{enumerate}
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem{Ak65}
+N.~I.~Akhiezer, \emph{Extremal properties of entire functions of exponential type} (Russian), Teor. Funktsii Funktsional. Anal. i Prilozhen. \textbf{1} (1965), 111--135; English transl. in Amer. Math. Soc. Transl. (2) \textbf{86} (1970), 1--30.
+
+\bibitem{Be14}
+S.~Bernstein, \emph{Sur la meilleure approximation de $|x|$ par des polynomes de degr\'es donn\'es}, Acta Math. \textbf{37} (1914), 1--57.
+
+\bibitem{Be38}
+S.~N.~Bernstein, \emph{On the best approximation of $|x|^p$ by means of polynomials of very high degree} (Russian; French version on pp.~181--190), Izv. Akad. Nauk SSSR Ser. Mat. \textbf{2} (1938), no.~2, 169--190.
+
+\bibitem{Bo}
+R.~P.~Boas, Jr., \emph{Entire Functions}, Pure and Applied Mathematics \textbf{5}, Academic Press, New York, 1954.
+
+\bibitem{EY07}
+A.~Eremenko and P.~Yuditskii, \emph{Uniform approximation of $\operatorname{sgn}x$ by polynomials and entire functions}, J. Anal. Math. \textbf{101} (2007), 313--324; arXiv:math/0604324 (the numbering is that of the arXiv version).
+
+\bibitem{EY11}
+A.~Eremenko and P.~Yuditskii, \emph{Polynomials of the best uniform approximation to $\operatorname{sgn}(x)$ on two intervals}, J. Anal. Math. \textbf{114} (2011), 285--315; arXiv:1008.3765.
+
+\bibitem{EY12}
+A.~Eremenko and P.~Yuditskii, \emph{Comb functions}, in: Recent Advances in Orthogonal Polynomials, Special Functions, and Their Applications, Contemp. Math. \textbf{578}, Amer. Math. Soc., Providence, RI, 2012, 99--118; arXiv:1109.1464.
+
+\bibitem{Ga}
+J.~B.~Garnett, \emph{Bounded Analytic Functions}, revised first edition, Graduate Texts in Mathematics \textbf{236}, Springer, New York, 2007.
+
+\bibitem{Lu07}
+D.~S.~Lubinsky, \emph{On the Bernstein constants of polynomial approximation}, Constr. Approx. \textbf{25} (2007), no.~3, 303--366.
+
+\bibitem{Lu17}
+D.~S.~Lubinsky, \emph{Scaling limits of polynomials and entire functions of exponential type}, in: Approximation Theory XV: San Antonio 2016, Springer Proc. Math. Stat. \textbf{201}, Springer, Cham, 2017, 219--238.
+
+\bibitem{NPVY}
+F.~Nazarov, F.~Peherstorfer, A.~Volberg and P.~Yuditskii, \emph{Asymptotics of the best polynomial approximation of $|x|^p$ and of the best Laurent polynomial approximation of $\operatorname{sgn}(x)$ on two symmetric intervals}, Constr. Approx. \textbf{29} (2009), no.~1, 23--39; arXiv:0903.3652 (the numbering of statements and formulas is that of the arXiv version).
+
+\bibitem{ORS}
+J.~Ortega-Cerd\`a, D.~Radchenko and K.~Seip, \emph{Paley--Wiener extremals via conformal maps}, preprint, December 2026; arXiv:2612.21879.
+
+\bibitem{PY}
+F.~Peherstorfer and P.~Yuditskii, \emph{Uniform approximation of $\operatorname{sgn}(x)$ by rational functions with prescribed poles}, J. Math. Phys. Anal. Geom. \textbf{3} (2007), no.~1, 95--108; arXiv:math/0608253 (the numbering is that of the arXiv version).
+
+\bibitem{VC}
+R.~S.~Varga and A.~J.~Carpenter, \emph{On the Bernstein conjecture in approximation theory}, Constr. Approx. \textbf{1} (1985), 333--348.
+
+\end{thebibliography}
+
+\end{document}

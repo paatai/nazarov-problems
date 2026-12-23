@@ -1,0 +1,127 @@
+--- a/problems/N054-measures-in-c-whose-principal-value-cauchy-trans/problem.tex
++++ b/problems/N054-measures-in-c-whose-principal-value-cauchy-trans/problem.tex
+@@ -33,7 +33,10 @@
+ \noindent\textbf{Area:} Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability.\\
+ \textbf{Source:} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators I: general theory}, J.\ Anal.\ Math.\ \textbf{135} (2018), no.~2, 599--638, DOI~10.1007/s11854-018-0047-6; arXiv:1409.8556; Introduction, closing remarks of \S1.2, p.~4 \cite{JN18}.\\
+ \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+-\textbf{Our progress:} No progress yet.
++\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- every positive solution without atoms is
++carried by countably many rectifiable curves and is absolutely continuous with respect to arc length; for every positive $\mu$, the points of zero
++linear density at which $C(\mu)=0$ form a $\mu$-null set; new as far as we can tell; open: general complex measures, and an intrinsic description of
++the rectifiable solutions --- see the section \emph{Our progress} below.
+ 
+ \section{Statement}
+ \subsection*{Verbatim statement}
+@@ -54,19 +57,109 @@
+ \item \emph{Tolsa--Verdera} \cite{TV06}: the answer is positive if $\mu=f\,dA$ with $f\in L^1(dA)$. For positive $\mu$ with Menger curvature $c^2(\mu)<\infty$ and $\int(M_1\mu)^2\,d\mu<\infty$, where $M_1\mu(z)=\sup_{r>0}\mu(D(z,r))/r$, they prove
+ \[\|C(\mu)\|_{L^2(\mu)}^2=\lim_{\varepsilon\to0}\|C_\varepsilon(\mu)\|_{L^2(\mu)}^2=\frac{\pi^2}{3}\int\theta_\mu(z)^2\,d\mu(z)+\frac16c^2(\mu),\qquad \theta_\mu(z)=\lim_{r\to0}\frac{\mu(D(z,r))}{r},\]
+ so the answer is positive under these two conditions. They conjectured a positive answer except for measures with point masses (zbMATH review, Zbl~1099.30026).
+-\item \emph{Melnikov--Poltoratski--Volberg} \cite{MPoV08}: contrary to that expectation, there is a large set of non-trivial non-atomic measures $\mu$ with $C(\mu)=0$ $\mu$-a.e. A positive example is the harmonic measure of $[-1,1]$ with pole at infinity, $d\mu=\frac1\pi(1-x^2)^{-1/2}\chi_{[-1,1]}(x)\,dx$, whose principal-value Cauchy transform vanishes on $\operatorname{supp}\mu$ (recalled from \cite{MPoV08} in \cite[Remark~10.3]{JN19}). They also prove a uniqueness theorem: if $\mu$ is non-atomic, $C(\mu)$ exists and vanishes $\mu$-a.e., and the maximal Cauchy transform $\sup_{\varepsilon>0}|C_\varepsilon(\mu)|$ is integrable (in the sense of \cite{MPoV08}), then $\mu\equiv0$; this is sharp in some sense, and they give a partial geometric description of such measures.
++\item \emph{Melnikov--Poltoratski--Volberg} \cite{MPoV08}: contrary to that expectation, there is a large set of non-trivial non-atomic measures $\mu$ with $C(\mu)=0$ $\mu$-a.e. A positive example is the harmonic measure of $[-1,1]$ with pole at infinity, $d\mu=\frac1\pi(1-x^2)^{-1/2}\chi_{[-1,1]}(x)\,dx$, whose principal-value Cauchy transform vanishes on $\operatorname{supp}\mu$ (recalled from \cite{MPoV08} in \cite[Remark~10.3]{JN19}). They also prove a uniqueness theorem: if $\mu$ is non-atomic, $C(\mu)$ exists and vanishes $\mu$-a.e., and the maximal Cauchy transform $\sup_{\varepsilon>0}|C_\varepsilon(\mu)|$ is integrable (in the sense of \cite{MPoV08}), then $\mu\equiv0$; this is sharp in some sense, and they give a partial geometric description of such measures. For every complex $\mu$ they show that the set $\{C(\mu)=0\}$ is null for the part of $\mu$ that is absolutely continuous with respect to area \cite[Corollary~4.4]{MPoV08}.
+ \item \emph{Relation to reflectionless measures:} the arcsine measure above is \emph{not} reflectionless in the sense of Jaye--Nazarov \cite[Remark~10.3]{JN19}, so the two notions differ.
+ \item \emph{What remains:} a full characterization. Note that the sub-question ``must a positive such $\nu$ be $0$?'' recorded in our catalog is answered negatively by the arcsine example.
+-\item \emph{Most recent confirmation of openness:} the statement in \cite{JN18} (2018) is the latest found; Tolsa's ICM 2026 survey does not mention the problem, and none of the works citing \cite{JN18} gives a characterization (openness check, 2026-12-06).
++\item \emph{Most recent confirmation of openness:} the statement in \cite{JN18} (2018) is the latest found; Tolsa's ICM 2026 survey \cite[after Question~4.10]{Tol26} only refers to \cite{MPoV08} for this problem, and none of the works citing \cite{JN18} gives a characterization (openness check, 2026-12-06; survey checked again 2026-12-21).
+ \end{itemize}
+ 
+ \section{Our progress}
+-No progress yet.
++verified (passed hostile audit and blind reconstruction); partial result --- positive solutions are rectifiable.
++
++\begin{quote}
++\textbf{Partial result: every positive solution without atoms lives on rectifiable curves. The full characterization remains open.}
++All measures are finite Borel measures on $\C$, and $C(\mu)$ is the principal value. A positive measure $\mu$ has \emph{zero linear density} at $z$
++if $\mu(B(z,r))/r\to0$ as $r\to0$.
++\begin{itemize}
++\item[(1)] \emph{Uniqueness at points of zero linear density.} Let $\mu\ge0$. The points $z$ of zero linear density at which $C(\mu)(z)$ exists and
++equals $0$ form a $\mu$-null set. More generally, let $h$ be holomorphic in an open set $\Omega$. Then the points $z\in\Omega$ of zero linear density
++with $C(\mu)(z)=h(z)$ form a $\mu$-null set. No curvature, growth-rate or maximal-function hypothesis is needed. The arcsine measure shows that the
++density hypothesis cannot be dropped.
++\item[(2)] \emph{Structure of the positive solutions.} Let $\mu\ge0$ have no atoms, and let $C(\mu)=0$ $\mu$-a.e. Then
++$\mu=\sum_ig_i\,\mathcal H^1|_{\Gamma_i}$ with countably many rectifiable curves $\Gamma_i$ and $0\le g_i\in L^1(\mathcal H^1|_{\Gamma_i})$. The
++same holds if $C(\mu)$ exists $\mu$-a.e.\ and takes only countably many values. In particular, a solution $\mu\ge0$ without atoms is $0$ if it is
++purely unrectifiable, or if it has zero linear density $\mu$-a.e.\ (for instance, if $\mu(B(z,r))\le Cr^s$ with $s>1$).
++\item[(3)] \emph{Reformulation.} A positive measure $\mu$ without atoms is a solution if and only if the following holds: $\mu=g\,\mathcal H^1|_E$ with
++$E$ countably $1$-rectifiable and $0<g\in L^1(\mathcal H^1|_E)$, and at $\mu$-a.e.\ $x$ the field $\nabla U:=\overline{C\mu}$ has opposite limits
++on the two sides of the approximate tangent line of $\mu$ (limits of the blow-ups at $x$ in $L^1$). These limits are then $\pm\pi g(x)n(x)$, where
++$n(x)$ is a unit normal. If $\mu$ has compact support, then $U$ is its logarithmic potential. The condition is then the pointwise form of equilibrium (zero
++tangential derivatives) together with the $S$-property of Stahl and Gonchar--Rakhmanov (equal outer normal derivatives).
++\item[(4)] \emph{Complex measures with a locally holomorphic phase.} Let $\nu$ be a complex measure without atoms. Suppose that every point of $\C$ is the
++centre of an open disc $D$ on which $\nu=h\mu$, where $\mu\ge0$ is a finite measure on $D$ and $h$ is holomorphic without zeros near $\overline D$.
++If $C(\nu)=0$ $|\nu|$-a.e., then $|\nu|$ has the structure described in (2). If moreover $|\nu|$ has zero linear density $|\nu|$-a.e., then $\nu=0$.
++\item[(5)] \emph{Complex measures, finite exceptional set.} Let $\nu$ be a complex measure without atoms and let $F=\{a_1,\dots,a_n\}$. Then
++$C(\nu)=0$ $|\nu|$-a.e.\ with $\sup_{\varepsilon>0}|C_\varepsilon(\nu)|$ locally $|\nu|$-integrable in $\C\setminus F$ if and only if
++$(C\nu)^2=P/\prod_k(z-a_k)$ a.e.\ with respect to area, for a polynomial $P$ of degree at most $n-2$ ($P=0$ if $n\le1$). For given $P$ the solutions are
++the measures $\frac1\pi\bar\partial s$, where $s$ is any measurable branch of the square root for which $\bar\partial s$ is a finite measure. If
++$n\le1$, then $\nu=0$.
++\end{itemize}
++
++\emph{Proofs in brief.}
++\begin{itemize}
++\item \emph{A log identity.} Let $\nu=\rho\,dA$ with $0\le\rho\in C_c^\infty(\C)$, let $m=\nu(\C)>0$, and let $U(z)=\int\log|z-w|\,d\nu(w)$, so that
++$C(\nu)=2\partial U$. If the critical points of $U$ are nondegenerate, Green's formula gives
++\[\int\log|C(\nu)|\,d\nu=\sum_{\text{saddles}}U-\sum_{\text{minima}}U+m\log m-m .\]
++The function $U$ is subharmonic. So it has no local maxima, and the components of $\{U<t\}$ are simply connected. By the Poincar\'e--Hopf theorem, the
++number of minima minus the number of saddles below the level $t$ is the number of these components, which is at least $1$ for $t>\min U$.
++Integrating in $t$ gives $\int\log|C(\nu)|\,d\nu\ge m\log m-m-\min U$. A transversality argument extends this bound to all $\nu$ as above.
++\item \emph{Item (1).} We may assume that $h=0$ and that $\mu$ has compact support: we sweep the outer part of $\mu$ to a circle, and we add a positive
++measure on the circle that produces $-h$. Suppose that the set in (1) has positive measure. It contains a compact set $W$ with $\mu(W)>0$ on which
++$\mu(B(z,r))/r$ and $C_r(\mu)(z)$ tend to $0$ uniformly. We spread the mass at each point $a$ over the disc of radius
++$\frac14(\operatorname{dist}(a,W)+s)$ by a smooth radial bump. The new measures $\nu_s$ have the mass of $\mu$ and live in a fixed disc. They satisfy
++$|C(\nu_s)|\le M$ everywhere, and $|C(\nu_s)|\le\varepsilon(s)\to0$ on a set of $\nu_s$-measure at least $\mu(W)$. So
++$\int\log|C(\nu_s)|\,d\nu_s\to-\infty$ as $s\to0$. This contradicts the lower bound.
++\item \emph{Items (2)--(4).} If $C(\mu)$ exists $\mu$-a.e., then $\sup_{\varepsilon>0}|C_\varepsilon(\mu)|<\infty$ $\mu$-a.e. Tolsa's theorem
++\cite[Theorem~1.1]{Tol07} then splits $\mu$ into atoms, a part $\sum_ig_i\,\mathcal H^1|_{\Gamma_i}$ and a part of zero linear density. By (1) the last
++part is zero. For (3) we blow up at points with an approximate tangent; for the converse we use that $C_\varepsilon(\mu)(x)$ is the mean of $C\mu$
++over the circle $|\zeta-x|=\varepsilon$ for a.e.\ $\varepsilon$. In (4) the equation $C(\nu)=0$ says that $C(\mu)$ equals a holomorphic function at
++$\mu$-a.e.\ point of $D$, so (1) applies again.
++\item \emph{Item (5).} We localize the identity $(C\nu)^2=\lim_{\varepsilon\to0}2C(C_\varepsilon(\nu)\,\nu)$ of \cite{MPoV08}. Off $F$ the limit is
++holomorphic. At the points of $F$ it has at most simple poles, because $\nu$ has no atoms. For the converse we apply De~Giorgi's theorem on sets of
++finite perimeter to the sets $\{C\nu=g\}$, where $g$ is a local branch of the square root.
++\end{itemize}
++
++\emph{Novelty and credit.} We found no earlier statement of (1)--(4). The deep input in (2)--(4) is Tolsa's theorem \cite{Tol07}. For the part of $\mu$
++that is absolutely continuous with respect to area, (1) is known, even for complex $\mu$ \cite[Theorem~1]{TV06}, \cite[Corollary~4.4]{MPoV08}; see also
++\cite[Theorem~1.1]{APR20} for functions in $\R^N$ whose Laplacian is a measure. What (1) adds is the singular part of a positive measure.
++
++The log identity is not new in kind. For Green's functions it is the formula of Carleson \cite{Car85} and of Jones and Wolff \cite[(0.1)]{JW88}; see also the
++exposition \cite{CTV18}. For general $U$ it is the identity (1.6) of Alessandrini and Magnanini \cite{AM92} for $\Delta\log|\nabla U|$, integrated
++against $U$. The strategy of (1) is that of Jones and Wolff for harmonic measure: they regularize the boundary, bound the log integral from below by
++counting components of level sets \cite[Lemma~3.1]{JW88}, and conclude that little mass lives where the gradient is small. We did not find the lower bound for arbitrary
++positive $\nu$, or its use for principal values. Our regularization, at the scale of the distance to a good set, is in the spirit of the suppressed
++kernels of Nazarov, Treil and Volberg.
++
++Item (5) is close to known results. It localizes \cite[Theorem~2.2 and \S3]{MPoV08}. For positive measures it is close to the theory of critical
++measures \cite[Theorem~5.1, Lemma~5.5, Proposition~5.23]{MFR11}: there the support is a finite union of trajectories of a quadratic differential, and
++$\mu$ is determined by $(C\mu)^2$. For measures in $H^{-1}$ with a divergence-free stress tensor, the local structure is due to Rodiac \cite{Rod16}.
++
++\emph{What remains.}
++\begin{itemize}
++\item (1) and (2) for general complex measures. Positivity enters in the lower bound for the log identity, which is false for real densities of variable
++sign.
++\item An intrinsic description of the rectifiable sets $E$ and weights $g$ that satisfy the condition in (3), beyond (5).
++\end{itemize}
++\end{quote}
++
++The proofs in this section were generated using Grok Bot using Grok Build.
++
++\noindent Audit record: \texttt{targets/cauchy-pv-zero-density/AUDIT.md}.\\
++Full proofs: \texttt{targets/cauchy-pv-zero-density/constructor\_A.md}.
++
+ 
+ \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+ \bibitem{JN18} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators I: general theory}, J.\ Anal.\ Math.\ \textbf{135} (2018), no.~2, 599--638; arXiv:1409.8556.
+ \bibitem{TV06} X.~Tolsa, J.~Verdera, \emph{May the Cauchy transform of a non-trivial finite measure vanish on the support of the measure?}, Ann.\ Acad.\ Sci.\ Fenn.\ Math.\ \textbf{31} (2006), no.~2, 479--494.
+ \bibitem{MPoV08} M.~Melnikov, A.~Poltoratski, A.~Volberg, \emph{Uniqueness theorems for Cauchy integrals}, Publ.\ Mat.\ \textbf{52} (2008), no.~2, 289--314.
+ \bibitem{JN19} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators II: Wolff potentials and rectifiability}, J.\ Eur.\ Math.\ Soc.\ \textbf{21} (2019), no.~2, 549--583; arXiv:1507.08329.
++\bibitem{Tol07} X.~Tolsa, \emph{Growth estimates for Cauchy integrals of measures and rectifiability}, Geom.\ Funct.\ Anal.\ \textbf{17} (2007), no.~2, 605--643.
++\bibitem{Tol26} X.~Tolsa, \emph{Interactions between quantitative rectifiability, singular integrals, and boundary value problems for harmonic functions}, Proceedings of the International Congress of Mathematicians 2026, vol.~2, 313--340; arXiv:2607.16457.
++\bibitem{Car85} L.~Carleson, \emph{On the support of harmonic measure for sets of Cantor type}, Ann.\ Acad.\ Sci.\ Fenn.\ Ser.\ A~I Math.\ \textbf{10} (1985), 113--123.
++\bibitem{JW88} P.~W.~Jones, T.~H.~Wolff, \emph{Hausdorff dimension of harmonic measures in the plane}, Acta Math.\ \textbf{161} (1988), 131--144.
++\bibitem{CTV18} J.~Cuf\'i, X.~Tolsa, J.~Verdera, \emph{About the Jones--Wolff theorem on the Hausdorff dimension of harmonic measure}, arXiv:1809.08026 (2018).
++\bibitem{AM92} G.~Alessandrini, R.~Magnanini, \emph{The index of isolated critical points and solutions of elliptic equations in the plane}, Ann.\ Scuola Norm.\ Sup.\ Pisa Cl.\ Sci.\ (4) \textbf{19} (1992), no.~4, 567--589.
++\bibitem{APR20} L.~Ambrosio, A.~C.~Ponce, R.~Rodiac, \emph{Critical weak-$L^p$ differentiability of singular integrals}, Rev.\ Mat.\ Iberoam.\ \textbf{36} (2020), no.~7, 2033--2072; arXiv:1810.03924.
++\bibitem{MFR11} A.~Mart\'inez-Finkelshtein, E.~A.~Rakhmanov, \emph{Critical measures, quadratic differentials, and weak limits of zeros of Stieltjes polynomials}, Comm.\ Math.\ Phys.\ \textbf{302} (2011), no.~1, 53--111; arXiv:0902.0193.
++\bibitem{Rod16} R.~Rodiac, \emph{Regularity properties of stationary harmonic functions whose Laplacian is a Radon measure}, SIAM J.\ Math.\ Anal.\ \textbf{48} (2016), no.~4, 2495--2531; arXiv:1504.07457.
+ \end{thebibliography}
+ \end{document}

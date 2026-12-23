@@ -1,0 +1,11 @@
+--- a/main.tex	2026-12-22 21:59:00.327654966 +0000
++++ b/main.tex	2026-12-22 21:59:00.331654971 +0000
+@@ -136,7 +136,7 @@
+ \]
+ So if \eqref{eq:mainmu} were true for these sets with $\bar\rho_j$ in place of $\rho_j$, then we would have $\log C(E,\Lambda)\le C\frac R{|E|}\log\frac{2R}{|E|}$ for them and, by approximation, for all measurable sets $E$. There are two differences from Theorem~\ref{thm:main}. In the theorem the largest relative size of the holes of every level enters, not the mean relative size. And large holes are allowed only if the scales are separated. So the theorem says nothing about sets which have large holes in a small part of the cells at many levels with bounded ratios.
+ 
+-We also do not know whether \eqref{eq:main} holds for all dust with hole sizes $\rho_j\le\frac12$ and arbitrary ratios of the scales.
++We also do not know whether \eqref{eq:main} holds for all dust with hole sizes $\rho_j\le\frac12$ and arbitrary ratios of the scales. This question is not easier than the question about the power $1$ for all sets. Indeed, let $N\ge1$ be an integer, $d_1=\frac1N$, $d_2=\frac1{2N}$ and $\rho_1=\rho_2=\frac12$. A cell $[a,a+d_1)$ of level $1$ is the union of the hole $[a+\frac14d_1,a+\frac34d_1)$ of level $1$ and of the holes $[a,a+\frac14d_1)$ and $[a+\frac34d_1,a+d_1)$ of level $2$. So every nonempty union of cells of level $1$ is dust in $\T$ with these two scales. If \eqref{eq:main} were true for these sets, then we would have $\log C(E,\Lambda)\le C\frac R{|E|}\log\frac{2R}{|E|}$ for them and, by approximation, for all measurable sets $E$.
+ 
+ \section{Preliminaries}\label{s:prelim}
+ 

@@ -1,0 +1,496 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The coefficient problem in general Banach spaces},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{maincor}[theorem]{Corollary}
+\newtheorem{mainprop}[theorem]{Proposition}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\Sph}{\mathbb{S}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\eps}{\varepsilon}
+
+\begin{document}
+
+\title[The coefficient problem in general Banach spaces]{The coefficient problem in general Banach spaces}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 46B20, 42C15; Secondary 42A16, 46B07, 52A21}
+\keywords{coefficient problem, large spaces, Bessel inequality, dual condition, plank problem, cotype 2, complex uniform convexity}
+
+\begin{abstract}
+Let $X$ be a Banach space, and let $\{x_j\}$ be a finite or countable family of functionals on $X$ with $\sum_j|x_j(f)|^2\le\|f\|^2$ for all $f\in X$. The coefficient problem asks for an element $F\in X$ with $|x_j(F)|\ge a_j$ for all $j$, where $a_j>0$ and $\sum_ja_j^2=1$. According to an old conjecture, which Nazarov stated in 1997 and believed to be false, there is a solution for all such $(a_j)$ if and only if the following dual condition holds for some $c>0$: for all $b_j>0$ with $\sum_jb_j^2=1$ there is $f\in X$ with $\|f\|=1$ and $\sum_jb_j|x_j(f)|\ge c$. We prove that for every Banach space the conjecture is true up to a power of a logarithm: the dual condition implies that there is a solution whenever $0<a_j\le1$ and $\sum_ja_j^2(\ln\frac e{a_j})^\gamma<\infty$ for some $\gamma>2+4\log_2\frac1c$. One can even achieve $|z_j+x_j(F)|\ge a_j$ for arbitrary given scalars $z_j$, and for all square-summable families there is a solution outside a set of indices on which $\sum a_j^2$ is small. It follows that for $m$ functionals the loss is at most a power of $\ln m$, and that a question of Ball on spaces of cotype~$2$ and a question of Nazarov on finite subfamilies have positive answers up to a power of a logarithm. We also show that nothing is lost in the passage from finite to infinite families if the finite problems are solved by means of operators from duals of reflexive spaces that are $2$-uniformly convex or, for complex scalars, $2$-uniformly PL-convex, and we give an example with real scalars which shows that the inequality $\sum_j|x_j(f)|^2\le\|f\|^2$ cannot be omitted. The conjecture itself remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The coefficient problem and two questions of Nazarov}
+Let $\K$ be $\R$ or $\C$, let $X$ be a Banach space over $\K$, and let $\{x_j\}_{j\in J}$ be a finite or countable family in the dual space $X^*$ that satisfies the Bessel inequality
+\begin{equation}\label{eq:B}
+\sum_{j\in J}|x_j(f)|^2\le\|f\|^2\qquad(f\in X).
+\end{equation}
+In the main example $X$ is a space of functions in $L^2$ of a probability space $(T,\mu)$ with $\|f\|_{L^2}\le\|f\|$ for all $f\in X$, and $x_j(f)=(f,\psi_j)=\int_Tf\psi_j\,d\mu$, where $\{\psi_j\}$ is an orthonormal family in $L^2(T,\mu)$ or, more generally, a \emph{Bessel family} in $L^2(T,\mu)$, that is, a family with $\|\sum_jc_j\psi_j\|_{L^2}\le(\sum_j|c_j|^2)^{1/2}$ for all finitely supported $(c_j)$.
+
+The coefficient problem asks whether \eqref{eq:B} is the only restriction on the size of the numbers $x_j(F)$ for $F\in X$. Following Nazarov \cite[p.~272]{Na} we call $X$ \emph{large} (with respect to $\{x_j\}$) if for all $a_j>0$ with $\sum_ja_j^2=1$ there is $F\in X$ such that $|x_j(F)|\ge a_j$ for all $j$. De~Leeuw, Katznelson and Kahane \cite{dLKK} proved that the space of continuous functions on the circle $\T$ is large with respect to the characters. Kislyakov \cite{Ki81} proved this for the space $U(\T)$ of functions with uniformly convergent Fourier series; see also \cite{Ki88}. Nazarov \cite{Na} found another method, which is based on Bang's solution of the plank problem \cite{Bang}. By this method he showed, for real functions, that $L^p(T,\mu)$, $2\le p\le\infty$, and spaces of continuous functions are large with respect to all Bessel families in $L^2(T,\mu)$ for which $\inf_j\|x_j\|>0$; for every space $X$ this last condition is necessary.
+
+In \cite{Na} there are also two questions about general spaces $X$. If $X$ is large, then there is a constant $C$ such that $F$ can be chosen with $\|F\|\le C$ for all $(a_j)$ \cite[p.~272]{Na}. If we take $a_j=b_j$ and $f=F/\|F\|$, we see that a large space satisfies the following \emph{dual condition} with the constant $c=1/C$: \emph{for all $b_j>0$ with $\sum_jb_j^2=1$ there is $f\in X$ with}
+\begin{equation}\label{eq:D}
+\|f\|=1\qquad\text{\emph{and}}\qquad\sum_{j\in J}b_j|x_j(f)|\ge c .
+\end{equation}
+By \eqref{eq:B} and the Cauchy--Schwarz inequality this is possible only for $c\le1$. According to a conjecture recalled in \cite[p.~273]{Na}, conversely, $X$ is large if it satisfies the dual condition with some $c>0$. Nazarov adds:
+\begin{quote}
+``Despite the conjecture above is quite old, there has been found no evidence of that the fact so general should hold. So, a lot of people now (me among them) believe that it is false.''
+\end{quote}
+The second question \cite[p.~282]{Na} concerns finite subfamilies. We say that $X$ is \emph{finitely $C$-large} if for every finite set $I\subset J$ and all $a_j>0$ $(j\in I)$ with $\sum_{j\in I}a_j^2=1$ there is $F\in X$ with $\|F\|\le C$ and $|x_j(F)|\ge a_j$ for $j\in I$. Must $X$ be large if it is finitely $C$-large for some $C$? Nazarov writes that ``nobody can prove or disprove the result that general''.
+
+Both questions are open. It is known that they have positive answers if the closed linear span of the $x_j$ in $X^*$ is isomorphic to a $2$-uniformly PL-convex space ($\K=\C$; the definition is recalled in \eqref{eq:conv}), or to a $2$-uniformly convex space or a subspace of an $L^1$-space ($\K=\R$) \cite[Theorem~5, Corollary~6]{CP}. For $X=U(\T)$, for $H^\infty$ and for the disc algebra they have positive answers for all Bessel families in $L^2(\T)$ \cite[Corollary~4]{CP}, \cite[Corollary~1.5, Lemma~2.2]{HI}. For real scalars, the conjecture for all $X$ is equivalent to a positive answer to the second question together with a statement about convex bodies in $\R^m$, which we recall below \cite[Theorem~1.5]{LS}. In the present paper $X$ is an arbitrary Banach space that satisfies the dual condition.
+
+\subsection{Results}\label{ssec:results}
+Our main result is the following.
+
+\begin{theorem}\label{thm:main}
+Let $0<c\le1$ and $\gamma>2+4\log_2\frac1c$. There is a constant $C(c,\gamma)$ with the following property. Let $X$ be a Banach space over $\K$, let $\{x_j\}_{j\in J}$ be a finite or countable family in $X^*$ that satisfies \eqref{eq:B} and the dual condition with the constant $c$, and let $z_j\in\K$ $(j\in J)$ be arbitrary.
+\begin{enumerate}
+\item[(a)] Let $a_j\ge0$ and $\sum_ja_j^2\le1$. Then there is $F\in X$ with $\|F\|\le C(c,\gamma)$ and
+\begin{equation}\label{eq:form1}
+|z_j+x_j(F)|\ge a_j\Bigl(\ln\frac e{a_j}\Bigr)^{-\gamma/2}\qquad\text{for all $j\in J$ with $a_j>0$.}
+\end{equation}
+\item[(b)] Let $0\le a_j\le1$ and
+\begin{equation}\label{eq:L}
+\sum_{j\in J}a_j^2\Bigl(\ln\frac e{a_j}\Bigr)^\gamma\le1 ,
+\end{equation}
+where a term with $a_j=0$ is understood to be zero. Then there is $F\in X$ with $\|F\|\le C(c,\gamma)$ and $|z_j+x_j(F)|\ge a_j$ for all $j\in J$.
+\end{enumerate}
+\end{theorem}
+
+For $z_j=0$ the theorem says that the conjecture is true up to a power of a logarithm. Statement (b) follows from (a) for the numbers $A_j=a_j(\ln\frac e{a_j})^{\gamma/2}$: we have $\sum_jA_j^2\le1$ and $A_j\ge a_j$, so that $A_j(\ln\frac e{A_j})^{-\gamma/2}\ge a_j$. If the sum in \eqref{eq:L} is finite but greater than $1$, there is still a solution $F$ as in (b), with a bound for $\|F\|$ that depends also on the sum. In particular, this is so for all families with $\sum_ja_j^p<\infty$ for some $p<2$, and for $J=\N=\{1,2,\dots\}$ and all $a_j\in[0,1]$ with $\sum_ja_j^2(\ln(ej))^\gamma<\infty$; see Section~\ref{ssec:class}. The numbers $z_j$ need not be bounded. The space $X$ has to be complete: the linear span of an infinite orthonormal system with the norm of $L^2$ satisfies the dual condition with every $c<1$ \cite[Proposition~3.7]{LS}, but each of its elements has only finitely many nonzero coefficients.
+
+For square-summable families there is a solution without any loss outside a small set of indices.
+
+\begin{theorem}\label{thm:almost}
+Let $X$, $\{x_j\}_{j\in J}$, $c$ and $\gamma$ be as in Theorem~\ref{thm:main}, let $a_j\ge0$, $\sum_ja_j^2\le1$, $0<s<1$, and let $z_j\in\K$ be arbitrary. There are $F\in X$ and a set $S\subset J$ with
+\begin{equation}\label{eq:almost}
+|z_j+x_j(F)|\ge a_j\quad(j\in J\setminus S),\qquad\sum_{j\in S}a_j^2\le s
+\end{equation}
+and $\|F\|\le9c^{-3}s^{-1/2}$. There are also $F$ and $S$ with \eqref{eq:almost} and $\|F\|\le C'(c,\gamma)(\ln\frac es)^{\gamma/2}$, where $C'(c,\gamma)$ depends only on $c$ and $\gamma$.
+\end{theorem}
+
+For $z_j=0$ and with a bound of order $c^{-3}s^{-2}\log\frac2s$ such a statement was proved in \cite[Theorem~8(a)]{CP}. Theorem~\ref{thm:main} has the following three consequences.
+
+\emph{Finite dimension.} Let $B^m$ be the closed Euclidean unit ball of $\K^m$. For a compact absolutely convex set $V\subset B^m$ let
+\[
+d(V)=\inf_b\max_{v\in V}\sum_{j=1}^mb_j|v_j|,\qquad L(V)=\sup_a\min\bigl\{\lambda\ge0:\ |v_j|\ge a_j\ (1\le j\le m)\ \text{for some }v\in\lambda V\bigr\},
+\]
+where $a$ and $b$ run through the vectors with positive coordinates and Euclidean norm $1$, and $\min\emptyset=\infty$. If $V$ is the set of all vectors $(x_1(f),\dots,x_m(f))$ with $\|f\|\le1$ for a finite-dimensional space $X$, then $d(V)\ge c$ is the dual condition with the constant $c$, and $L(V)\le C$ says that the coefficient problem can be solved with $\|F\|\le C$ for all $(a_j)$. For $\K=\R$ it is asked in \cite[Question~1.4]{LS} whether $L(V)$ has a bound that depends only on $d(V)$ and not on $m$. A negative answer would disprove the conjecture \cite[Theorem~1.5]{LS}. Ball's plank theorem \cite{Ba91}, applied to the coordinate functionals, gives $L(V)\le\sqrt m/d(V)$.
+
+\begin{maincor}\label{cor:fd}
+Let $0<c\le1$ and $\gamma>2+4\log_2\frac1c$. There is a constant $C''(c,\gamma)$ such that $L(V)\le C''(c,\gamma)(\ln(em))^{\gamma/2}$ for all $m\ge1$ and all compact absolutely convex sets $V\subset B^m$ with $d(V)\ge c$.
+\end{maincor}
+
+\emph{A question of Ball.} Let $Y$ be a Banach space, and let $y_1,y_2,\ldots\in Y$ be unit vectors with an upper $2$-estimate, that is,
+\begin{equation}\label{eq:upper}
+\Bigl\|\sum_jc_jy_j\Bigr\|\le M\Bigl(\sum_j|c_j|^2\Bigr)^{1/2}\qquad\text{for all finitely supported }(c_j).
+\end{equation}
+Ball \cite[\S3.4]{BaH} asked for which $Y$ it is true that for every such sequence and every square-summable sequence $(w_j)$ there is $y^*\in Y^*$ with $|y^*(y_j)|>w_j$ for all $j$. He writes that a natural guess would be ``Spaces of cotype~2''. We consider only one half of this guess, namely that cotype~$2$ is sufficient; see Remark~\ref{rem:necessary} for the other half. We say that $Y$ has cotype~$2$ with the constant $q$ if $(\sum_i\|v_i\|^2)^{1/2}\le q\,(\E\|\sum_i\eps_iv_i\|^2)^{1/2}$ for all finite families $(v_i)$ in $Y$, where the $\eps_i$ are independent random signs.
+
+\begin{maincor}\label{cor:ball}
+Let $Y$ be a Banach space of cotype~$2$ with the constant $q$, and let $\{y_j\}_{j\in J}$ be a finite or countable family of unit vectors in $Y$ that satisfies \eqref{eq:upper}. Let $c=1/(qM)$ and $\gamma>2+4\log_2(qM)$. If $0\le w_j\le1$ and $\sum_jw_j^2(\ln\frac e{w_j})^\gamma\le1$, then there is $y^*\in Y^*$ with $\|y^*\|\le C(c,\gamma)/M$ and $|y^*(y_j)|\ge w_j$ for all $j\in J$.
+\end{maincor}
+
+\emph{Finite subfamilies.} A finitely $C_0$-large space satisfies the dual condition with every constant $c<1/C_0$ (see Section~\ref{ssec:finite}). So the second question of Nazarov also has a positive answer up to a power of a logarithm.
+
+\begin{maincor}\label{cor:finite}
+Let $X$ and $\{x_j\}_{j\in J}$ satisfy \eqref{eq:B}, let $X$ be finitely $C_0$-large with respect to $\{x_j\}$, and let $\gamma>2+4\log_2C_0$. There is a constant $C$ that depends only on $C_0$ and $\gamma$ such that for all $a_j\in[0,1]$ with \eqref{eq:L} and all $z_j\in\K$ there is $F\in X$ with $\|F\|\le C$ and $|z_j+x_j(F)|\ge a_j$ for all $j\in J$.
+\end{maincor}
+
+The proof of Corollary~\ref{cor:fd} also shows that for $m$ functionals on a Banach space $X$ of infinite dimension with \eqref{eq:B} and the dual condition with the constant $c$ the coefficient problem can be solved with $\|F\|\le C''(c,\gamma)(\ln(em))^{\gamma/2}$. Corollaries~\ref{cor:fd} and~\ref{cor:ball} also hold with arbitrary shifts, with the same proofs. The next theorem gives a condition under which nothing is lost in the passage from finite to infinite families. Let $\Sph=\{\zeta\in\K:|\zeta|=1\}$, and let $\sigma$ be the invariant probability measure on $\Sph$; for $\K=\R$ it has the mass $\frac12$ at each of the points $\pm1$. As in \cite[(1.7)]{CP} we say that a Banach space $Y$ over $\K$ is \emph{convex of order~$2$} with the constant $k>0$ if
+\begin{equation}\label{eq:conv}
+\int_\Sph\|z+\zeta h\|^2\,d\sigma(\zeta)\ge\|z\|^2+k\|h\|^2\qquad(z,h\in Y).
+\end{equation}
+For $\K=\R$ this means that $Y$ is $2$-uniformly convex. For $\K=\C$ it is the $2$-uniform PL-convexity of Davis, Garling and Tomczak-Jaegermann \cite{DGT}, a much weaker condition, which holds for $L^1$-spaces and for the duals of $C^*$-algebras. If $Y$ is convex of order~$2$, then Bang's method solves the coefficient problem for the space $Y^*$ and all families of functionals from $Y$ with \eqref{eq:B} whose norms are bounded from below \cite[Proposition~5.1]{CP}. If there are suitable operators $T_N:Y_N^*\to X$ with such spaces $Y_N$, one can solve in this way all finite problems for a space $X$. The theorem says that then the infinite problem has a solution, too.
+
+\begin{theorem}\label{thm:oper}
+Let $X$ be a Banach space over $\K$, and let $x_1,x_2,\ldots\in X^*$ satisfy \eqref{eq:B}. Suppose that there are $k>0$ and $\beta>0$ and, for every $N\in\N$, a reflexive Banach space $Y_N$ over $\K$ that is convex of order~$2$ with the constant $k$ and a linear operator $T_N:Y_N^*\to X$ with
+\begin{equation}\label{eq:oper}
+\|T_N\|\le1\qquad\text{and}\qquad\|T_N^*x_j\|\ge\beta\quad(1\le j\le N).
+\end{equation}
+Then for all $a_j\ge0$ with $\sum_ja_j^2\le1$ there is $F\in X$ with $\|F\|\le3/(k\beta^2)$ and $|x_j(F)|\ge a_j$ for all $j\in\N$.
+\end{theorem}
+
+For $\K=\C$ this contains the complex form of Nazarov's theorem that the space of continuous functions on a compact space is large (Remark~\ref{rem:CT}). Finally we show that the Bessel inequality is essential, at least for real scalars.
+
+\begin{mainprop}\label{prop:nobessel}
+Let $X=\R\oplus c_0$ with the norm $\|(t,u)\|=\max(|t|,\sup_n|u_n|)$. There are functionals $x_1,x_2,\ldots\in X^*$ with $\|x_j\|\le2$ and numbers $a_j\in(0,1]$ with $\sum_ja_j^2<1$ and $\sum_ja_j^2(\ln\frac e{a_j})^\gamma<\infty$ for every $\gamma>0$ such that
+\begin{enumerate}
+\item[(i)] for every finite set $I\subset\N$ and all $a_j'\in[0,1]$ $(j\in I)$ there is $F\in X$ with $\|F\|\le2$ and $|x_j(F)|\ge a_j'$ for $j\in I$; in particular, $X$ is finitely $2$-large, and it satisfies the dual condition with every constant $c<\frac12$;
+\item[(ii)] there is no $F\in X$ with $|x_j(F)|\ge a_j$ for all $j\in\N$.
+\end{enumerate}
+\end{mainprop}
+
+So \eqref{eq:B} cannot be omitted in Theorem~\ref{thm:main} and in Corollary~\ref{cor:finite}, not even for $z_j=0$. Indeed, $\ln\frac e{\eta a}\le(1+\ln\frac1\eta)\ln\frac ea$ for $0<\eta,a\le1$; so the numbers $\eta a_j$ satisfy \eqref{eq:L} if $\eta$ is small, and if $F$ were a solution for them, then $F/\eta$ would be a solution for the numbers $a_j$. We do not know whether \eqref{eq:B} can be omitted for complex scalars. In complex Hilbert spaces it is not needed if $z_j=0$ for all $j$: by the complex plank theorem of Ball \cite{Ba01}, for all unit vectors $v_1,\dots,v_n$ of such a space and all $a_j\ge0$ with $\sum_ja_j^2\le1$ there is a vector $F$ with $\|F\|\le1$ and $|\langle F,v_j\rangle|\ge a_j$ for all $j$.
+
+\subsection{Earlier results}\label{ssec:earlier}
+\emph{Summable families.} Ball's plank theorem \cite{Ba91} says in particular: if $\|x_j\|=1$ for all $j$, $w_j\ge0$ and $\sum_jw_j<1$, then for arbitrary real numbers $m_j$ there is $f$ in the unit ball of $X$ with $|x_j(f)-m_j|\ge w_j$ for all $j$. (This is for real scalars; for complex scalars one takes real parts.) So for $\sum_ja_j<\infty$ the coefficient problem, also with shifts $z_j$, has a solution in every Banach space if $\inf_j\|x_j\|>0$. Neither the dual condition nor \eqref{eq:B} is needed. Nazarov \cite[Part~5]{Na} and Lust-Piquard \cite[last section]{LP} quote the theorem in this context.
+
+\emph{The class of families.} The condition $\sum_ja_j^2|\log a_j|^\gamma<\infty$ occurs in \cite[p.~284]{Na}. There Nazarov shows for $X=U(\T)$, for Bessel families in $L^2(\T)$ with $\inf_j\int|\psi_j|\,d\mu>0$ and for $a_j\in(0,\frac12)$ that the coefficient problem has a solution if this condition holds for some $\gamma>2$. His proof uses Kislyakov's correction theorem and hence the special structure of this space. By \cite[Theorem~1]{CP} the logarithm can be omitted for this space.
+
+\emph{The iteration.} To correct a function again and again on the set of those indices at which it still fails, with corrections whose norms form a convergent series, is the scheme by which de~Leeuw, Katznelson and Kahane proved their theorem; it was put into a general form by Kislyakov \cite{Ki81}, \cite[Part~II, Section~1]{Ki88} and is described in detail in \cite[Part~1]{Na}. There the corrections come from random sums $\sum_j\pm a_j\psi_j$ that can be approximated in $L^2$ by elements of $X$. The method of Bang and Nazarov is also based on the values of a functional at points that differ by a change of sign. There one changes the sign of one term in a sum $\sum_j\pm a_j\psi_j$; here the functional depends only on the coefficients $x_j(F)$, and we choose the sign of the whole correction.
+
+\emph{The dual condition.} Lust-Piquard \cite[last section]{LP} restates it as an embedding of $\ell^2$ into a Banach lattice of sequences, the envelope of $X$, and she formulates a general coefficient problem for such lattices. She does not decide the conjecture. The question of Ball is known to have a positive answer for the spaces that are isomorphic to a space that is convex of order~$2$ or, for $\K=\R$, to a subspace of an $L^1$-space; see \cite[Section~1.5]{CP}. For $n$ unit vectors in a space of cotype~$2$ that have biorthogonal functionals of norm $1$, and for equal weights $w_j=n^{-1/2}$, W.~B.~Johnson \cite{MO} gave a solution with a norm of order at most $\log n$; he does not need \eqref{eq:upper}. In this special case his bound is better than the one that follows from Corollary~\ref{cor:ball}, which is of order $(\ln n)^{\gamma/2}$ with $\gamma>2$.
+
+As far as we know, the results of Section~\ref{ssec:results} are new. We found no other work on the two questions for general spaces; the survey of plank theorems \cite[\S5.3]{Ver} discusses \cite{Na}, but not these questions.
+
+\subsection{The idea of the proof}\label{ssec:idea}
+By the mass of a set $S$ of indices we mean $\sum_{j\in S}a_j^2$. Suppose that at some stage we have $F\in X$ such that $|z_j+x_j(F)|\ge R\alpha_j$ for all $j$ outside a set of small mass, where $R>1$ is a constant and $\alpha_j$ is $a_j$ divided by a power of $R$. We want to change $F$ a little so that the smaller level $\alpha_j$ is reached outside a set of much smaller mass. We apply the dual condition to a set $B$ of indices with $|z_j+x_j(F)|<\alpha_j$ and to $b_j$ proportional to $\alpha_j$. This gives an element $f$ for which $\sum_{j\in B}\alpha_j|x_j(f)|$ is large. We know neither the arguments of the numbers $x_j(f)$, $j\in B$, nor anything about the other coefficients of $f$ except \eqref{eq:B}. We measure the distance from the goal by
+\[
+D(F)=\sum_{j\in J}\bigl(R\alpha_j-|z_j+x_j(F)|\bigr)_+^2 .
+\]
+The function $(t-|x|)^2=|x|^2+t^2-2t|x|$ is the sum of $|x|^2$ and a concave function of $x\in\K$. So the mean of $D(F+h)$ and $D(F-h)$ exceeds $D(F)$ at most by $\sum_j|x_j(h)|^2\le\|h\|^2$, and at the indices in $B$ we gain a term that is linear in $h$. If $R>2/c^2$, then for a suitable multiple $h$ of $f$ the gain is larger than the loss, and $D$ decreases for one of the two signs. After finitely many such steps the mass of the bad set is small.
+
+One stage replaces the mass $\rho$ of the bad set by $\rho^\theta$, where $\theta<2$, and the norm of the change is at most a constant times $\rho^{1-\theta/2}$. So the masses decrease doubly exponentially, and the sum of the norms converges. The index $j$ is safe as soon as $\rho<a_j^2$, and this is the case after about $\ln\ln\frac1{a_j}/\ln\theta$ stages. Since every stage divides the level by $R$, the final lower bound is $a_j$ divided by a power of $\ln\frac1{a_j}$.
+
+In the scheme of de~Leeuw, Katznelson and Kahane the error of the approximation tends to zero if the norm of the correction is allowed to grow. Then the levels can be divided by factors that tend to $1$ so fast that their product converges, and nothing is lost. The dual condition gives no such approximation; it only says that the scalar product of $(b_j)$ and $(|x_j(f)|)$ is at least $c$. For example, let $X=\ell^2$, and let $x_{2i-1}=x_{2i}$ be $2^{-1/2}$ times the $i$-th coordinate functional. Then \eqref{eq:B} and the dual condition with $c=2^{-1/2}$ hold, but $|x_1(f)|=|x_2(f)|$ for every $f$, and so the distance in $\ell^2$ between $(|x_j(f)|)_j$ and the sequence $1,0,0,\dots$ is at least $2^{-1/2}$.
+
+\subsection{What remains open}
+(1) The two questions of Nazarov. By Theorem~\ref{thm:main} a counterexample to the conjecture needs a square-summable family for which $\sum_ja_j^2(\ln\frac e{a_j})^\gamma=\infty$ for all $\gamma>2+4\log_2\frac1c$; for the second question the same is true with $c=1/C_0$. In finite dimension the question is whether $L(V)$ stays bounded for $d(V)\ge c$ and $m\to\infty$. Corollary~\ref{cor:fd} says that it grows at most like $(\ln m)^p$ for every $p>1+2\log_2\frac1c$.
+
+(2) In our proof every stage loses a constant factor in the level, and this is where the logarithm comes from. We do not know whether it is necessary, even if arbitrary shifts $z_j$ are allowed. We have not looked for the best exponent. For $c=1$ and $z_j=0$ nothing is lost at all, because then \eqref{eq:B} and \eqref{eq:D} give $|x_j(f)|=b_j$ for all $j$.
+
+\section{Proof of Theorems \ref{thm:main} and \ref{thm:almost}}\label{sec:proof}
+
+In this section $X$ and $\{x_j\}_{j\in J}$ satisfy \eqref{eq:B} and the dual condition with the constant $c$. We fix scalars $z_j$ $(j\in J)$ and write
+\[
+u_j(F)=z_j+x_j(F)\qquad(F\in X).
+\]
+
+\subsection{One step}
+Let $0<c_0<c$. \emph{For every finitely supported family $b_j\ge0$ with $\sum_jb_j^2=1$ there is $f\in X$ with}
+\begin{equation}\label{eq:Dfin}
+\|f\|=1\qquad\text{\emph{and}}\qquad\sum_jb_j|x_j(f)|\ge c_0 .
+\end{equation}
+Indeed, there are $b_j'>0$ $(j\in J)$ with $\sum_jb_j'^2=1$ and $\sum_j(b_j-b_j')^2\le(c-c_0)^2$. We take $f$ from \eqref{eq:D} for the family $(b_j')$. By \eqref{eq:B} and the Cauchy--Schwarz inequality $\sum_j|b_j-b_j'||x_j(f)|\le c-c_0$, and \eqref{eq:Dfin} follows. In the rest of Section~\ref{sec:proof} the dual condition is used only in the form \eqref{eq:Dfin}, for one number $c_0<c$ that depends only on $c$ and $\gamma$. So Theorems~\ref{thm:main} and~\ref{thm:almost} hold with the same constants if $X$ satisfies the dual condition with every constant smaller than $c$.
+
+\begin{lemma}\label{lem:scalar}
+Let $x,h\in\K$, $t\ge0$ and $\varphi(y)=(t-|y|)_+^2$ for $y\in\K$. Then
+\[
+\tfrac12\bigl(\varphi(x+h)+\varphi(x-h)\bigr)\le\varphi(x)+|h|^2 .
+\]
+If $|x|\le t$, then the left side is at most $\varphi(x)+|h|^2-2t(|h|-|x|)_+$.
+\end{lemma}
+
+\begin{proof}
+Let $|x|\le t$. We have $\varphi(y)\le(t-|y|)^2$ for all $y$, $|x+h|^2+|x-h|^2=2|x|^2+2|h|^2$, and $|x+h|+|x-h|\ge2\max(|x|,|h|)$. So the left side is at most
+\[
+t^2-t\bigl(|x+h|+|x-h|\bigr)+|x|^2+|h|^2\le t^2-2t\max(|x|,|h|)+|x|^2+|h|^2=(t-|x|)^2+|h|^2-2t(|h|-|x|)_+ .
+\]
+This proves the second statement, and for $|x|\le t$ also the first one. If $|x|>t$, then $\varphi(x)=0$ and $(t-|x\pm h|)_+\le(|x|-|x\pm h|)_+\le|h|$.
+\end{proof}
+
+We fix a number $R$ with
+\begin{equation}\label{eq:R}
+R>\frac2{c_0^2}\ge2\qquad\text{and put}\qquad\mu=R(Rc_0^2-2)>0 .
+\end{equation}
+For $\alpha=(\alpha_j)_{j\in J}$ with $\alpha_j\ge0$ and $\sum_j\alpha_j^2<\infty$, and for $F\in X$, let
+\[
+D_\alpha(F)=\sum_{j\in J}\bigl(R\alpha_j-|u_j(F)|\bigr)_+^2,\qquad m_\alpha(F)=\sum\bigl\{\alpha_j^2:\ j\in J,\ |u_j(F)|<\alpha_j\bigr\}.
+\]
+Both are at most $R^2\sum_j\alpha_j^2$. The number $m_\alpha(F)$ measures the set of indices at which $F$ does not reach the level $\alpha_j$.
+
+\begin{lemma}\label{lem:step}
+Let $F\in X$, let $B$ be a nonempty finite set of indices with $|u_j(F)|<\alpha_j$ for $j\in B$, and let $w=\sum_{j\in B}\alpha_j^2$. Then there is $h\in X$ with $\|h\|=Rc_0w^{1/2}$ and $D_\alpha(F+h)\le D_\alpha(F)-\mu w$.
+\end{lemma}
+
+\begin{proof}
+We have $w>0$. We apply \eqref{eq:Dfin} with $b_j=\alpha_jw^{-1/2}$ for $j\in B$ and $b_j=0$ for $j\notin B$. This gives $f$ with $\|f\|=1$ and $\sum_{j\in B}\alpha_j|x_j(f)|\ge c_0w^{1/2}$. Let $h=Rc_0w^{1/2}f$. We use Lemma~\ref{lem:scalar} with $x=u_j(F)$, $x_j(h)$ in place of $h$, and $t=R\alpha_j$: the second statement for $j\in B$, where $|u_j(F)|<\alpha_j\le R\alpha_j$, and the first one for the other $j$. We add over all $j$ and use \eqref{eq:B} and $\sum_{j\in B}\alpha_j|u_j(F)|\le w$:
+\begin{align*}
+\tfrac12\bigl(D_\alpha(F+h)+D_\alpha(F-h)\bigr)
+&\le D_\alpha(F)+\sum_{j\in J}|x_j(h)|^2-2R\sum_{j\in B}\alpha_j\bigl(|x_j(h)|-|u_j(F)|\bigr)\\
+&\le D_\alpha(F)+R^2c_0^2w-2R\bigl(Rc_0^2w-w\bigr)=D_\alpha(F)-\mu w .
+\end{align*}
+So $h$ or $-h$ has the required property.
+\end{proof}
+
+\subsection{One stage}
+
+\begin{lemma}\label{lem:stage}
+For every $F\in X$ and every $\rho>0$ there is $F'\in X$ with
+\[
+m_\alpha(F')\le\rho\qquad\text{and}\qquad\|F'-F\|\le\frac{Rc_0}\mu\,\rho^{-1/2}D_\alpha(F).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $F^0=F$. If $m_\alpha(F^i)>\rho$ for some $i\ge0$, there is a finite set $B_i$ of indices with $|u_j(F^i)|<\alpha_j$ for $j\in B_i$ and $w_i=\sum_{j\in B_i}\alpha_j^2>\rho$. We take $h_i$ from Lemma~\ref{lem:step} for $F^i$ and $B_i$ and put $F^{i+1}=F^i+h_i$. Every step decreases $D_\alpha$ by at least $\mu w_i>\mu\rho$. Since $D_\alpha\ge0$, the procedure stops after finitely many steps, and $\mu\sum_iw_i\le D_\alpha(F)$. For the last element $F'$ we have $m_\alpha(F')\le\rho$ and
+\[
+\|F'-F\|\le Rc_0\sum_iw_i^{1/2}\le Rc_0\rho^{-1/2}\sum_iw_i\le\frac{Rc_0}\mu \rho^{-1/2}D_\alpha(F).\qedhere
+\]
+\end{proof}
+
+\subsection{The iteration}
+Let $1<\theta<2$ and $\rho_n=\exp(-\theta^n)$ for $n=0,1,2,\dots$ So $\rho_0=\frac1e$ and $\rho_{n+1}=\rho_n^\theta$.
+
+\begin{proposition}\label{prop:iter}
+Let $a_j\ge0$ $(j\in J)$ and $\sum_ja_j^2\le\frac1e$. There are $F_0=0,F_1,F_2,\ldots\in X$ such that for all $n\ge0$
+\begin{gather}
+\label{eq:mass}
+\sum\bigl\{a_j^2:\ j\in J,\ |u_j(F_n)|<R^{-n}a_j\bigr\}\le\rho_n ,\\
+\label{eq:cost}
+\|F_{n+1}-F_n\|\le C_1R^{-n}\rho_n^{1-\theta/2},\qquad C_1=\frac{R^2c_0}\mu .
+\end{gather}
+\end{proposition}
+
+\begin{proof}
+For $n=0$ the inequality \eqref{eq:mass} follows from $\sum_ja_j^2\le\rho_0$. Suppose that $F_n$ satisfies \eqref{eq:mass}. We apply Lemma~\ref{lem:stage} to $F_n$ with $\alpha_j=R^{-n-1}a_j$ and $\rho=R^{-2n-2}\rho_{n+1}$, and we call the new element $F_{n+1}$. Then $m_\alpha(F_{n+1})\le\rho$ is \eqref{eq:mass} for $n+1$. Only the indices with $|u_j(F_n)|<R\alpha_j=R^{-n}a_j$ contribute to $D_\alpha(F_n)$. So $D_\alpha(F_n)\le R^{-2n}\rho_n$ by \eqref{eq:mass}, and
+\[
+\|F_{n+1}-F_n\|\le\frac{Rc_0}\mu\,R^{n+1}\rho_{n+1}^{-1/2}\,R^{-2n}\rho_n=C_1R^{-n}\rho_n^{1-\theta/2}.\qedhere
+\]
+\end{proof}
+
+Let $C_2=C_1R/(R-1)$. Since $\rho_n$ decreases, \eqref{eq:cost} gives
+\begin{equation}\label{eq:tail}
+\sum_{i\ge n}\|F_{i+1}-F_i\|\le C_2R^{-n}\rho_n^{1-\theta/2}\le C_2R^{-n}\qquad(n\ge0).
+\end{equation}
+
+\subsection{Proof of Theorem \ref{thm:main}}\label{ssec:proofmain}
+We have $2\log_2\frac2{c^2}=2+4\log_2\frac1c<\gamma$. So we can choose $c_0<c$ close to $c$, a number $R$ with \eqref{eq:R} close to $2/c_0^2$, and $\theta<2$ close to $2$ such that
+\begin{equation}\label{eq:choice}
+\frac{2\ln R}{\ln\theta}\le\gamma .
+\end{equation}
+We make this choice once for every pair $(c,\gamma)$. Then $C_1$, $C_2$ and all constants below depend only on $c$ and $\gamma$.
+
+\emph{Step 1. Let $a_j\ge0$ and $\sum_ja_j^2\le\frac1e$. There is $F\in X$ with $\|F\|\le C_2$ and}
+\begin{equation}\label{eq:loss}
+|z_j+x_j(F)|\ge\kappa\,a_j\Bigl(\ln\frac e{a_j}\Bigr)^{-\gamma/2}\qquad(j\in J,\ a_j>0),
+\end{equation}
+\emph{where $\kappa>0$ depends only on $c$ and $\gamma$.} Let $F_n$ be the elements of Proposition~\ref{prop:iter}. By \eqref{eq:tail} the limit $F=\lim F_n$ exists in $X$, and $\|F\|\le C_2$. Fix $j$ with $a_j>0$; clearly $a_j<1$. Let $n\ge0$ be the least integer with
+\begin{equation}\label{eq:safe}
+\rho_n<a_j^2\qquad\text{and}\qquad C_2\rho_n^{1-\theta/2}\le\tfrac12a_j .
+\end{equation}
+If $|u_j(F_n)|<R^{-n}a_j$, then $a_j^2$ is one of the terms in \eqref{eq:mass}, and $a_j^2\le\rho_n$, a contradiction. So $|u_j(F_n)|\ge R^{-n}a_j$. By \eqref{eq:B}, \eqref{eq:tail} and \eqref{eq:safe},
+\[
+|u_j(F)-u_j(F_n)|=|x_j(F-F_n)|\le\|F-F_n\|\le C_2R^{-n}\rho_n^{1-\theta/2}\le\tfrac12R^{-n}a_j .
+\]
+Hence $|u_j(F)|\ge\frac12R^{-n}a_j$. It remains to estimate $R^n$. The inequalities \eqref{eq:safe} say that $\theta^n>2\ln\frac1{a_j}$ and $(1-\frac\theta2)\theta^n\ge\ln\frac{2C_2}{a_j}$. Both hold if $\theta^n\ge C_3\ln\frac e{a_j}$ with $C_3=\frac2{2-\theta}(1+\ln(1+2C_2))$; note that $C_3\ge2$ and $\ln\frac e{a_j}=1+\ln\frac1{a_j}$. Since $a_j^2\le\frac1e=\rho_0$, we have $n\ge1$, and $n-1$ does not satisfy \eqref{eq:safe}. Hence $\theta^n\le\theta C_3\ln\frac e{a_j}\le2C_3\ln\frac e{a_j}$. So by \eqref{eq:choice}
+\[
+R^n=(\theta^n)^{\ln R/\ln\theta}\le(\theta^n)^{\gamma/2}\le\Bigl(2C_3\ln\frac e{a_j}\Bigr)^{\gamma/2},
+\]
+and \eqref{eq:loss} holds with $\kappa=\frac12(2C_3)^{-\gamma/2}$.
+
+\emph{Step 2.} Let $a_j$ be as in (a), and let $\kappa'=e^{-1/2}(\frac32)^{-\gamma/2}\kappa$. We apply Step~1 to the numbers $e^{-1/2}a_j$ and to the shifts $\kappa'z_j$ in place of $z_j$. This gives $G\in X$ with $\|G\|\le C_2$. Since $\ln\frac e{e^{-1/2}a_j}=\frac12+\ln\frac e{a_j}\le\frac32\ln\frac e{a_j}$, we have
+\[
+|\kappa'z_j+x_j(G)|\ge\kappa\,e^{-1/2}a_j\Bigl(\frac32\ln\frac e{a_j}\Bigr)^{-\gamma/2}=\kappa'a_j\Bigl(\ln\frac e{a_j}\Bigr)^{-\gamma/2}\qquad(a_j>0).
+\]
+So $F=G/\kappa'$ satisfies \eqref{eq:form1} and $\|F\|\le C(c,\gamma)$ with $C(c,\gamma)=C_2/\kappa'$. Statement (b) was derived from (a) in Section~\ref{ssec:results}.\qed
+
+\subsection{Proof of Theorem \ref{thm:almost}}
+\emph{The first bound.} Let $c_0=(\frac89)^{1/3}c$ and $R=4/c_0^2$; so $\mu=2R$. We apply Lemma~\ref{lem:stage} with $F=0$, $\alpha_j=a_j$ and $\rho=s$. Since $D_\alpha(0)\le R^2\sum_ja_j^2\le R^2$, we get $F'\in X$ with
+\[
+\|F'\|\le\frac{c_0}2\,s^{-1/2}R^2=8c_0^{-3}s^{-1/2}=9c^{-3}s^{-1/2},
+\]
+and the set $S=\{j:|u_j(F')|<a_j\}$ satisfies $\sum_{j\in S}a_j^2=m_\alpha(F')\le s$.
+
+\emph{The second bound.} Let $c_0$, $R$ and $\theta$ be as in Section~\ref{ssec:proofmain}, and let $n\ge0$ be the least integer with $\theta^n\ge\ln\frac es$. We apply Proposition~\ref{prop:iter} to the numbers $e^{-1/2}a_j$ and to the shifts $e^{-1/2}R^{-n}z_j$, and we put $F=e^{1/2}R^nF_n$. Then $|z_j+x_j(F)|<a_j$ if and only if $|e^{-1/2}R^{-n}z_j+x_j(F_n)|<R^{-n}e^{-1/2}a_j$. So by \eqref{eq:mass} the set $S$ of all $j$ with $|z_j+x_j(F)|<a_j$ satisfies $\sum_{j\in S}e^{-1}a_j^2\le\rho_n$, that is, $\sum_{j\in S}a_j^2\le\exp(1-\theta^n)\le s$. By \eqref{eq:tail} $\|F_n\|\le C_2$. Since $\ln\frac es>1$, we have $n\ge1$ and $\theta^n\le\theta\ln\frac es\le2\ln\frac es$. So $R^n\le(\theta^n)^{\gamma/2}\le(2\ln\frac es)^{\gamma/2}$, and the bound follows.\qed
+
+\begin{remark}
+The completeness of $X$ was used only for the existence of $\lim F_n$ in Section~\ref{ssec:proofmain}. So Theorem~\ref{thm:almost} holds for normed spaces.
+\end{remark}
+
+\section{Consequences}\label{sec:cons}
+
+\subsection{The class of families}\label{ssec:class}
+Let $X$, $\{x_j\}$, $c$ and $\gamma$ be as in Theorem~\ref{thm:main}, let $a_j\in[0,1]$, and let $z_j\in\K$ be arbitrary.
+
+(a) \emph{Suppose that the sum in \eqref{eq:L} is at most $Q$, where $1\le Q<\infty$. Then there is $F\in X$ with $|z_j+x_j(F)|\ge a_j$ for all $j$ and $\|F\|\le C(c,\gamma)\,Q^{1/2}(1+\frac12\ln Q)^{\gamma/2}$.} For $a_j>0$ let $A_j=Q^{-1/2}a_j(\ln\frac e{a_j})^{\gamma/2}$. Then $\sum_jA_j^2\le1$, and $A_j\ge Q^{-1/2}a_j$ gives $\ln\frac e{A_j}\le\frac12\ln Q+\ln\frac e{a_j}\le(1+\frac12\ln Q)\ln\frac e{a_j}$. Let $\tau=Q^{-1/2}(1+\frac12\ln Q)^{-\gamma/2}$. By Theorem~\ref{thm:main}(a) for the numbers $A_j$ and the shifts $\tau z_j$ there is $G\in X$ with $\|G\|\le C(c,\gamma)$ and $|\tau z_j+x_j(G)|\ge A_j(\ln\frac e{A_j})^{-\gamma/2}\ge\tau a_j$ for all $j$. We take $F=G/\tau$.
+
+(b) \emph{Let $J=\N$ and $\sum_ja_j^2(\ln(ej))^\gamma<\infty$. Then there is $F\in X$ with $|z_j+x_j(F)|\ge a_j$ for all $j$.} We apply (a) to $a_j'=\max(a_j,\frac1j)$. Since $\ln\frac e{a_j'}\le\ln(ej)$, we have $\sum_ja_j'^2(\ln\frac e{a_j'})^\gamma\le\sum_j(a_j^2+j^{-2})(\ln(ej))^\gamma<\infty$.
+
+(c) \emph{Let $0<p<2$ and $\sum_ja_j^p\le1$. Then there is $F\in X$ with $|z_j+x_j(F)|\ge a_j$ for all $j$ and with a bound for $\|F\|$ that depends only on $c$, $\gamma$ and $p$.} The number $C_p=\sup_{0<a\le1}a^{2-p}(\ln\frac ea)^\gamma$ is finite, and the sum in \eqref{eq:L} is at most $C_p$. So we can apply (a) with $Q=\max(1,C_p)$. If $\sum_ja_j^p$ is finite but greater than $1$, we first divide the numbers $a_j\ge0$ and $z_j$ by $(\sum_ja_j^p)^{1/p}$.
+
+\subsection{Finite dimension: proof of Corollary \ref{cor:fd}}
+Let $d(V)\ge c>0$, and let $X$ be the linear span of $V$ in $\K^m$ with the norm whose unit ball is $V$. This is a finite-dimensional Banach space, since $V$ is compact and absolutely convex. The coordinate functionals $x_j(v)=v_j$ satisfy \eqref{eq:B} because $V\subset B^m$, and by the definition of $d(V)$ they satisfy the dual condition with the constant $c$.
+
+Let $a_j>0$ and $\sum_{j\le m}a_j^2=1$. The numbers $a_j'=2^{-1/2}\max(a_j,m^{-1/2})$ satisfy $\sum_ja_j'^2\le1$ and $\ln\frac e{a_j'}\le1+\frac12\ln(2m)\le\frac32\ln(em)$. By Theorem~\ref{thm:main}(a) with $z_j=0$ there is $v\in C(c,\gamma)V$ with
+\[
+|v_j|\ge a_j'\Bigl(\ln\frac e{a_j'}\Bigr)^{-\gamma/2}\ge2^{-1/2}\Bigl(\frac32\ln(em)\Bigr)^{-\gamma/2}a_j\qquad(1\le j\le m).
+\]
+So $L(V)\le2^{1/2}(\frac32)^{\gamma/2}C(c,\gamma)(\ln(em))^{\gamma/2}$.\qed
+
+For the bound $L(V)\le\sqrt m/d(V)$ mentioned in Section~\ref{ssec:results} note that $\|x_j\|\ge d(V)$ for all $j$, as one sees if $b$ tends to the $j$-th unit vector, and that $\sum_ja_j\le\sqrt m$; so the plank theorem can be applied to $x_j/\|x_j\|$ and $w_j=\lambda^{-1}a_j/\|x_j\|$ for every $\lambda>\sqrt m/d(V)$.
+
+\subsection{Spaces of cotype 2: proof of Corollary \ref{cor:ball}}
+We may assume that $J\ne\emptyset$. Then $q\ge1$ and $M\ge1$ by the definitions applied to one vector, and $c=1/(qM)\le1$. Let $X=Y^*$ and $x_j(y^*)=y^*(y_j)/M$. By \eqref{eq:upper} we have $|\sum_jc_jy^*(y_j)|\le M\|y^*\|$ if $\sum_j|c_j|^2\le1$, and the supremum over all such finitely supported $(c_j)$ gives \eqref{eq:B}. Let $b_j\ge0$ be finitely supported with $\sum_jb_j^2=1$. Since $Y$ has cotype~$2$ and $\|y_j\|=1$,
+\[
+1=\sum_j\|b_jy_j\|^2\le q^2\,\E\Bigl\|\sum_j\eps_jb_jy_j\Bigr\|^2 .
+\]
+So $\|\sum_j\eps_jb_jy_j\|\ge1/q$ for some signs $\eps_j$. By the theorem of Hahn and Banach there is $y^*\in Y^*$ with $\|y^*\|=1$ and
+\[
+\sum_jb_j|x_j(y^*)|\ge\frac1M\,y^*\Bigl(\sum_j\eps_jb_jy_j\Bigr)\ge\frac1{qM}=c .
+\]
+For $b_j>0$ $(j\in J)$ with $\sum_jb_j^2=1$ we apply this to the normalized restriction of $(b_j)$ to a large finite set and see that $X$ satisfies the dual condition with every constant smaller than $c$. By the remark after \eqref{eq:Dfin} this is sufficient for Theorem~\ref{thm:main}. We obtain $y^*\in Y^*$ with $\|y^*\|\le C(c,\gamma)$ and $|y^*(y_j)|\ge Mw_j$ for all $j$, and we divide by $M$.\qed
+
+\begin{remark}\label{rem:necessary}
+If the question of Ball is understood for every infinite sequence $(y_j)$ separately, then cotype~$2$ is not necessary. Let $Y$ be the $\ell^1$-sum of the spaces $\ell^\infty_n$, $n\ge1$. It has no finite cotype, but, as an $\ell^1$-sum of finite-dimensional spaces, it has the Schur property: a sequence that tends to $0$ weakly tends to $0$ in norm. By duality \eqref{eq:upper} implies $\sum_j|y^*(y_j)|^2\le M^2\|y^*\|^2$ for all $y^*\in Y^*$, and so $y_j\to0$ weakly. Hence no infinite sequence of unit vectors in $Y$ satisfies \eqref{eq:upper}, and the property in question holds for $Y$ trivially.
+
+With uniform constants the situation is different. Let $\K=\R$, and suppose that there is a constant $C$ such that for all finite families of unit vectors in $Y$ with \eqref{eq:upper} for $M=2$ and all $w_j\ge0$ with $\sum_jw_j^2\le1$ there is $y^*\in Y^*$ with $\|y^*\|\le C$ and $|y^*(y_j)|\ge w_j$ for all $j$. Then $Y$ has cotype $r$ for every $r>2$. Otherwise, by the theorem of Maurey and Pisier \cite[Theorem~1.1]{MP}, there is $p\in(2,\infty]$ such that for every $n$ there are unit vectors $y_1,\dots,y_n\in Y$ with $\|\sum_jc_jy_j\|\le2\|(c_j)\|_{\ell^p}\le2\|(c_j)\|_{\ell^2}$ for all $c_j\in\R$. For $w_j=n^{-1/2}$ and suitable signs $\eps_j$ we would obtain $n^{1/2}\le\sum_j|y^*(y_j)|=y^*(\sum_j\eps_jy_j)\le2Cn^{1/p}$, which is false for large $n$.
+\end{remark}
+
+\subsection{Finite subfamilies: proof of Corollary \ref{cor:finite}}\label{ssec:finite}
+If $J\ne\emptyset$, then $C_0\ge1$ by \eqref{eq:B}. Let $0<c<1/C_0$ and $b_j>0$ with $\sum_jb_j^2=1$. We choose a finite set $I\subset J$ such that $\rho=\sum_{j\in I}b_j^2$ satisfies $\rho^{1/2}\ge cC_0$. Since $X$ is finitely $C_0$-large, there is $F\in X$ with $\|F\|\le C_0$ and $|x_j(F)|\ge\rho^{-1/2}b_j$ for $j\in I$. Then $f=F/\|F\|$ satisfies
+\[
+\sum_{j\in J}b_j|x_j(f)|\ge\frac1{C_0}\sum_{j\in I}\rho^{-1/2}b_j^2=\frac{\rho^{1/2}}{C_0}\ge c .
+\]
+So $X$ satisfies the dual condition with every constant smaller than $1/C_0$. Here \eqref{eq:B} was not used. By the remark after \eqref{eq:Dfin} we can apply Theorem~\ref{thm:main} with $c=1/C_0$, and Corollary~\ref{cor:finite} holds with $C=C(1/C_0,\gamma)$.\qed
+
+\subsection{Spaces in which the bounded functions can be approximated}
+Here is an example in which the dual condition is known, but in general not whether $X$ is large. Let $(T,\mu)$ be a probability space, and let $X\subset L^2(T,\mu)$ be a Banach space with $\|f\|_{L^2}\le\|f\|$. Suppose that for every $f\in L^2$ with $|f|\le1$ and every $\delta\in(0,\frac12]$ there is $g\in X$ with $\|f-g\|_{L^2}\le\delta$ and $\|g\|\le A(\delta)$, where $A(\cdot)$ is a finite function. Let $\beta\in(0,1]$, and let $x_j=(\,\cdot\,,\psi_j)$, where $\{\psi_j\}$ is a Bessel family in $L^2(T,\mu)$ with $\int_T|\psi_j|\,d\mu\ge\beta$ for all $j$. If $A(\delta)\le A_0\exp(b\,\delta^{-\alpha})$ with constants $A_0$, $b$ and $\alpha<\frac23$, then $X$ is large with respect to all these families \cite[Theorem~3]{CP}; for arbitrary finite functions $A(\cdot)$ this is not known. But $X$ always satisfies the dual condition with the constant $\beta/(4A(\frac\beta4))$; compare \cite[Section~8, (2)]{CP}. Indeed, let $b_j>0$ and $\sum_jb_j^2=1$. For independent random signs $\eps_j$ the series $\sum_j\eps_jb_j\psi_j$ converges in $L^2(T,\mu)$, and by the inequalities of Khinchin and Minkowski
+\[
+\E\Bigl\|\sum_j\eps_jb_j\psi_j\Bigr\|_{L^1}\ge\frac1{\sqrt2}\int_T\Bigl(\sum_jb_j^2|\psi_j|^2\Bigr)^{1/2}d\mu\ge\frac1{\sqrt2}\Bigl(\sum_jb_j^2\Bigl(\int_T|\psi_j|\,d\mu\Bigr)^2\Bigr)^{1/2}\ge\frac\beta{\sqrt2} .
+\]
+So there are signs $\eps_j$ and a function $f_0$ with $|f_0|\le1$ and $\sum_jb_j|(f_0,\psi_j)|\ge|(f_0,\sum_j\eps_jb_j\psi_j)|\ge\frac\beta2$. We choose $g\in X$ with $\|f_0-g\|_{L^2}\le\frac\beta4$ and $\|g\|\le A(\frac\beta4)$. By the Cauchy--Schwarz inequality $\sum_jb_j|(f_0-g,\psi_j)|\le\frac\beta4$. So $\sum_jb_j|(g,\psi_j)|\ge\frac\beta4$, and $f=g/\|g\|$ satisfies \eqref{eq:D} with this constant. Hence Theorem~\ref{thm:main} gives numbers $\gamma$ and $C$, which depend only on $\beta$ and on the function $A(\cdot)$, such that for all these families and all $a_j\in[0,1]$ with \eqref{eq:L} there is $F\in X$ with $\|F\|\le C$ and $|(F,\psi_j)|\ge a_j$ for all $j$. For families with $\sum_ja_j^p\le1$, $p<2$, this was shown in \cite[Proposition~4.2]{CP} by a different method.
+
+\section{Operators from duals of convex spaces}\label{sec:oper}
+
+\begin{proof}[Proof of Theorem~\ref{thm:oper}]
+Let $a_j\ge0$, $\sum_ja_j^2\le1$, and suppose that not all $a_j$ are zero.
+
+\emph{The space and the operator.} Choose $0=n_0<n_1<n_2<\cdots$ with $\sum_{j>n_i}a_j^2\le16^{-i}$ for $i\ge1$. Let $\lambda_i=2^{-i/2}$ and $\Lambda_i=\sum_{r\ge i}\lambda_r^2=2^{1-i}$ for $i\ge1$; so $\Lambda_1=1$. Let $Y$ be the $\ell^2$-sum of the spaces $Y_{n_i}$, $i\ge1$. If we write \eqref{eq:conv} for the components of $z,h\in Y$ and add, we see that $Y$ is convex of order~$2$ with the constant $k$. The dual space $Y^*$ is the $\ell^2$-sum of the spaces $Y_{n_i}^*$. For $\phi=(\phi_i)_i\in Y^*$ let
+\[
+T\phi=\sum_{i\ge1}\lambda_iT_{n_i}\phi_i .
+\]
+By the Cauchy--Schwarz inequality this series converges absolutely in $X$, and $\|T\phi\|\le(\sum_i\lambda_i^2)^{1/2}\|\phi\|=\|\phi\|$. Since $Y_{n_i}$ is reflexive, $T_{n_i}^*x_j$ is an element of $Y_{n_i}$, and its norm is at most $\|x_j\|\le1$. So $u_j=(\lambda_iT_{n_i}^*x_j)_i$ belongs to $Y$, and
+\begin{equation}\label{eq:uj}
+x_j(T\phi)=\phi(u_j)\qquad(\phi\in Y^*,\ j\in\N).
+\end{equation}
+Let $n_{i-1}<j\le n_i$. Then $j\le n_r$ for all $r\ge i$, and \eqref{eq:oper} gives
+\begin{equation}\label{eq:lower}
+\|u_j\|^2\ge\beta^2\sum_{r\ge i}\lambda_r^2=\beta^2\Lambda_i .
+\end{equation}
+By \eqref{eq:uj} and \eqref{eq:B}, for all finitely supported $(c_j)$,
+\begin{equation}\label{eq:uupper}
+\Bigl\|\sum_jc_ju_j\Bigr\|=\sup_{\|\phi\|\le1}\Bigl|\sum_jc_jx_j(T\phi)\Bigr|\le\Bigl(\sum_j|c_j|^2\Bigr)^{1/2}.
+\end{equation}
+
+\emph{The extremal vector.} Let $\alpha_j=a_j/\Lambda_i$ for $n_{i-1}<j\le n_i$. Then
+\[
+\sum_j\alpha_j^2\le1+\sum_{i\ge2}4^{i-1}\sum_{j>n_{i-1}}a_j^2\le1+\sum_{i\ge2}4^{i-1}16^{-(i-1)}=\tfrac43 .
+\]
+By \eqref{eq:uupper} the series $y(\zeta)=\sum_j\zeta_j\alpha_ju_j$ converges in $Y$ uniformly for $\zeta=(\zeta_j)\in\Sph^\N$. So $y(\cdot)$ is continuous on the compact space $\Sph^\N$, and $\|y(\cdot)\|$ attains its maximum at some point $\zeta$. Let $y=y(\zeta)$. By \eqref{eq:uupper} we have $\|y\|\le(\frac43)^{1/2}$.
+
+\emph{The lower bounds.} Fix $j$ with $a_j>0$ and let $h=\zeta_j\alpha_ju_j$. By \eqref{eq:lower} $h\ne0$. For $|\xi|=1$ the vector $y-h+\xi h$ is a value of $y(\cdot)$, and its norm is at most $\|y\|$. So \eqref{eq:conv} for $z=y-h$ gives
+\begin{equation}\label{eq:bang}
+\|y-h\|^2+k\|h\|^2\le\|y\|^2 .
+\end{equation}
+In particular $y\ne0$. By the theorem of Hahn and Banach there is $\phi\in Y^*$, which does not depend on $j$, with $\|\phi\|=1$ and $\phi(y)=\|y\|$. Then $\|y\|\le|\phi(y-h)|+|\phi(h)|\le\|y-h\|+|\phi(h)|$, and by \eqref{eq:bang}
+\[
+|\phi(h)|\ge\|y\|-\|y-h\|=\frac{\|y\|^2-\|y-h\|^2}{\|y\|+\|y-h\|}\ge\frac{k\|h\|^2}{2\|y\|} .
+\]
+If $n_{i-1}<j\le n_i$, this and \eqref{eq:lower} give $|\phi(u_j)|\ge k\alpha_j\|u_j\|^2/(2\|y\|)\ge k\beta^2\alpha_j\Lambda_i/(2\|y\|)=k\beta^2a_j/(2\|y\|)$. Let $F=2\|y\|(k\beta^2)^{-1}T\phi$. By \eqref{eq:uj} we have $|x_j(F)|\ge a_j$ for all $j$, and $\|F\|\le2(\frac43)^{1/2}/(k\beta^2)<3/(k\beta^2)$.
+\end{proof}
+
+The weights $\lambda_i$ have the same purpose as the weights $\frac1{k(k+1)}$ in Nazarov's proof for $C(T)$ \cite[Part~3]{Na}: the solutions of the finite problems are not compared with each other, but the operators that produce them are combined into one operator, and the lower bound for the norm of $u_j$ decreases as slowly as we like when $j\to\infty$. The reflexivity of $Y_N$ was used only to know that $T_N^*x_j\in Y_N$ for all $j$.
+
+\begin{remark}\label{rem:CT}
+Let $\K=\C$, let $\Omega$ be a compact Hausdorff space with a regular Borel probability measure $\mu$, let $X=C(\Omega)$, and let $x_j(f)=\int_\Omega f\psi_j\,d\mu$, where $\psi_1,\psi_2,\ldots\in L^2(\mu)$ are such that \eqref{eq:B} holds, for example a Bessel family, and $\int_\Omega |\psi_j|\,d\mu\ge2\beta>0$ for all $j$. Then the hypothesis of Theorem~\ref{thm:oper} is satisfied with $k=\frac12$. Indeed, given $N$, choose continuous functions $g_1,\dots,g_N$ with $\int_\Omega |\psi_j-g_j|\,d\mu\le\frac\beta4$ and a partition of unity $p_1,\dots,p_n$ on $\Omega$, consisting of continuous functions $p_i\ge0$ that do not vanish identically, such that $|g_j(\tau)-g_j(\tau')|\le\frac\beta4$ for $j\le N$ if $p_i(\tau)\ne0$ and $p_i(\tau')\ne0$ for some $i$. Let $T_N:\ell^\infty_n\to C(\Omega)$, $T_N(t_1,\dots,t_n)=\sum_it_ip_i$. Then $\|T_N\|\le1$ and $T_N^*x_j=(\int_\Omega p_i\psi_j\,d\mu)_i\in\ell^1_n$. If $\tau_i$ is a point with $p_i(\tau_i)\ne0$, then
+\[
+\Bigl|\int_\Omega p_ig_j\,d\mu\Bigr|\ge|g_j(\tau_i)|\int_\Omega p_i\,d\mu-\frac\beta4\int_\Omega p_i\,d\mu\ge\int_\Omega p_i|g_j|\,d\mu-\frac\beta2\int_\Omega p_i\,d\mu .
+\]
+We add over $i$ and get $\|T_N^*x_j\|\ge\int_\Omega |g_j|\,d\mu-\frac\beta2-\frac\beta4\ge\beta$ for $j\le N$. The space $Y_N=\ell^1_n$ is convex of order~$2$ with the constant $\frac12$; see \cite{DGT} and \cite[Section~5.4]{CP}.
+\end{remark}
+
+\section{The Bessel inequality}\label{sec:nobessel}
+
+\begin{proof}[Proof of Proposition~\ref{prop:nobessel}]
+Let $r_n=2^{n+4}n^2$ for $n\ge1$. The family consists of the functional $x_0(t,u)=t$ and the functionals
+\[
+x_{n,l}(t,u)=\frac l{r_n}\,t+u_n\qquad(n\ge1,\ l\in\Z,\ |l|\le r_n).
+\]
+Their norms are at most $2$. Let $a_0=\frac12$ and $a_{n,l}=n/r_n$. For $\gamma\ge0$ we have $2r_n+1\le3r_n$ and
+\[
+\sum_{n,l}a_{n,l}^2\Bigl(\ln\frac e{a_{n,l}}\Bigr)^\gamma\le\sum_{n\ge1}\frac{3n^2}{r_n}\Bigl(\ln\frac{er_n}n\Bigr)^\gamma=\sum_{n\ge1}3\cdot2^{-n-4}\bigl(1+\ln(2^{n+4}n)\bigr)^\gamma<\infty .
+\]
+For $\gamma=0$ the right side is $\frac3{16}$, so the sum of the squares of all numbers $a_0,a_{n,l}$ is at most $\frac7{16}$. An enumeration of the index set gives the family of the proposition.
+
+(i) Given a finite set of indices and numbers in $[0,1]$, let $t=1$, let $u_n=2$ for all $n$ that occur in the finite set, and $u_n=0$ for all other $n$. Then $(t,u)\in X$ has the norm $2$ or $1$, $x_0(t,u)=1$, and $x_{n,l}(t,u)=2+l/r_n\ge1$ for all indices $(n,l)$ in the finite set. So $X$ is finitely $2$-large, and the statement on the dual condition follows as in Section~\ref{ssec:finite}, where \eqref{eq:B} was not used.
+
+(ii) Suppose that $F=(t,u)\in X$ satisfies $|t|\ge\frac12$ and $|x_{n,l}(F)|\ge n/r_n$ for all $n$ and $l$. We claim that $|u_n|\ge|t|$ for all $n\ge|t|$. If $|u_n|<|t|$, then $-u_nr_n/t$ lies in the interval $(-r_n,r_n)$. Let $l$ be an integer nearest to this number. Since $r_n$ is an integer, $|l|\le r_n$, and
+\[
+|x_{n,l}(F)|=\frac{|t|}{r_n}\Bigl|l+\frac{u_nr_n}t\Bigr|\le\frac{|t|}{2r_n}\le\frac n{2r_n}<\frac n{r_n},
+\]
+a contradiction. So $|u_n|\ge|t|\ge\frac12$ for all large $n$, which is impossible for $u\in c_0$.
+\end{proof}
+
+In this example $\sum_l|x_{n,l}(0,e_n)|^2=2r_n+1$, where $e_n$ is the $n$-th unit vector of $c_0$. So \eqref{eq:B} fails with every constant.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem{Ba91}
+K.~Ball, \emph{The plank problem for symmetric bodies}, Invent. Math. \textbf{104} (1991), no.~3, 535--543.
+
+\bibitem{Ba01}
+K.~Ball, \emph{The complex plank problem}, Bull. London Math. Soc. \textbf{33} (2001), no.~4, 433--442.
+
+\bibitem{BaH}
+K.~Ball, \emph{Convex geometry and functional analysis}, in: Handbook of the Geometry of Banach Spaces, Vol.~I (W.~B.~Johnson, J.~Lindenstrauss, eds.), North-Holland, Amsterdam, 2001, 161--194. The section number is that of the version posted on the author's web page.
+
+\bibitem{Bang}
+T.~Bang, \emph{A solution of the ``plank problem''}, Proc. Amer. Math. Soc. \textbf{2} (1951), 990--993.
+
+\bibitem{LS}
+Curated by Paata Ivanisvili, \emph{On two questions of Nazarov about large spaces in the coefficient problem}, companion preprint, 2026.
+
+\bibitem{CP}
+Curated by Paata Ivanisvili, \emph{Large spaces and the coefficient problem for uniformly convergent Fourier series}, companion preprint, 2026.
+
+\bibitem{HI}
+Curated by Paata Ivanisvili, \emph{On the largeness of $H^\infty$ in $H^2$: an answer to a question of Nazarov}, companion preprint, 2026.
+
+\bibitem{DGT}
+W.~J.~Davis, D.~J.~H.~Garling, N.~Tomczak-Jaegermann, \emph{The complex convexity of quasi-normed linear spaces}, J. Funct. Anal. \textbf{55} (1984), no.~1, 110--150.
+
+\bibitem{dLKK}
+K.~de~Leeuw, Y.~Katznelson, J.-P.~Kahane, \emph{Sur les coefficients de Fourier des fonctions continues}, C. R. Acad. Sci. Paris S\'er. A-B \textbf{285} (1977), no.~16, A1001--A1003.
+
+\bibitem{MO}
+W.~B.~Johnson, answer to the question \emph{A bound on linear functionals over cotype~2 spaces} by B.~Rodgers, MathOverflow (2010), \url{https://mathoverflow.net/questions/22587}.
+
+\bibitem{Ki81}
+S.~V.~Kislyakov, \emph{Fourier coefficients of boundary values of functions analytic in the disc and in the bidisc}, Trudy Mat. Inst. Steklov. \textbf{155} (1981), 77--94 (Russian).
+
+\bibitem{Ki88}
+S.~V.~Kislyakov, \emph{Fourier coefficients of continuous functions and a class of multipliers}, Ann. Inst. Fourier (Grenoble) \textbf{38} (1988), no.~2, 147--183.
+
+\bibitem{LP}
+F.~Lust-Piquard, \emph{On the coefficient problem: a version of the Kahane--Katznelson--de Leeuw theorem for spaces of matrices}, J. Funct. Anal. \textbf{149} (1997), no.~2, 352--376.
+
+\bibitem{MP}
+B.~Maurey, G.~Pisier, \emph{S\'eries de variables al\'eatoires vectorielles ind\'ependantes et propri\'et\'es g\'eom\'etriques des espaces de Banach}, Studia Math. \textbf{58} (1976), no.~1, 45--90.
+
+\bibitem{Na}
+F.~L.~Nazarov, \emph{The Bang solution of the coefficient problem}, Algebra i Analiz \textbf{9} (1997), no.~2, 272--287 (Russian); English transl., St. Petersburg Math. J. \textbf{9} (1998), no.~2, 407--419. Page numbers refer to the Russian original, parts to its sections; the English quotations are from the author's text, archived at \url{https://web.archive.org/web/20230322023104/https://users.math.msu.edu/users/fedja/Published/coe.tex}.
+
+\bibitem{Ver}
+W.~Verreault, \emph{Plank theorems and their applications: a survey}, Bull. Lond. Math. Soc. \textbf{58} (2026), no.~1, Paper No.~e70230. The section number is that of the second version of arXiv:2203.05540.
+
+\end{thebibliography}
+
+\end{document}

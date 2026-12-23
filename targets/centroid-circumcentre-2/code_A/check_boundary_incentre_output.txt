@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+d=2: 15566 tests, identity error 2.8e-08, smallest slack of (*) / width 2.46e-04 (must be >= 0); 9250 evaluations of <c-i,u>/w: largest 0.4998, bound (d-1)/d = 0.5000
+d=3: 8037 tests, identity error 3.2e-08, smallest slack of (*) / width 1.29e-01 (must be >= 0); 13750 evaluations of <c-i,u>/w: largest 0.6659, bound (d-1)/d = 0.6667
+d=4: 5242 tests, identity error 3.6e-08, smallest slack of (*) / width 3.20e-01 (must be >= 0); 12750 evaluations of <c-i,u>/w: largest 0.7456, bound (d-1)/d = 0.7500
+d=5: 1773 tests, identity error 2.6e-09, smallest slack of (*) / width 6.10e-01 (must be >= 0); 7000 evaluations of <c-i,u>/w: largest 0.6803, bound (d-1)/d = 0.8000

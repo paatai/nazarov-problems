@@ -1,0 +1,6 @@
+m=1: a0=4.0000000000 (expected 4), F(J)=2.549562620702, x^4 functional of T_m(J)=2.549562620702
+      symmetric after gauge: 0.0e+00; (sum tr S^3, M): local [np.float64(0.001489813428126214), np.float64(4.934513778107427)], type 1 [np.float64(0.001489813428126214), np.float64(4.934513778107427)], ratio 2F/(M+S3) = 1.0330
+m=2: a0=8.0000000000 (expected 8), F(J)=7.531851175319, x^4 functional of T_m(J)=7.531851175320
+      symmetric after gauge: 1.0e-16; (sum tr S^3, M): local [np.float64(0.08015568753025638), np.float64(12.493651309073599)], type 1 [np.float64(0.08015568753025636), np.float64(12.493651309073623)], ratio 2F/(M+S3) = 1.1980
+m=3: a0=12.0000000000 (expected 12), F(J)=270.645786107439, x^4 functional of T_m(J)=270.645786107392
+      symmetric after gauge: 3.3e-16; (sum tr S^3, M): local [np.float64(22.027674233415592), np.float64(224.25832733345464)], type 1 [np.float64(22.027674233415482), np.float64(224.25832733345317)], ratio 2F/(M+S3) = 2.1978

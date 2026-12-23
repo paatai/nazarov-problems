@@ -1,0 +1,38 @@
+Curated by Paata Ivanisvili
+
+Folder: targets/busemann-petty-5-linear, part A3 (problem N112, Problem 5 of Busemann and Petty). Complete and re-read: Tuesday 22 December 2026, 15:07 PT. The files listed below are frozen; corrections only in separate files.
+(constructor_A3.md, the programs and the certificates are unchanged since 15:02 PT; the two blind files were rewritten after that.)
+
+1. Theorem 1' (COMPUTER-ASSISTED, interval arithmetic). For n = 5, 7, 8: every origin-symmetric convex body K in R^n with h_K(u) |K cap u^perp| = const is an ellipsoid. No smoothness, further symmetry or closeness to a ball is assumed.
+2. Lemma 1 (proved by hand, every convex body with 0 in the interior, every n >= 2): convexity of 1/rho tested with F = rho^a D^k, D = 1 - rho/h.
+3. Propositions 2 and 3 (proved by hand, every n >= 3): certificates with the properties (S), (P) exclude solutions; with (S), (P'') they leave only the ball.
+
+What is computed: 150, 152, 204 sets of multipliers for n = 5, 7, 8 satisfy (S), (P) or (P'') (verify3.cpp), and they cover all parameters (check_cover.py of part A2). The search (search3.py) is heuristic and not part of the proof.
+Uses constructor_A2.md, Sections 1-4 (proved there for all n >= 3). The local theorem of volume-product-global/constructor_A4.md is NOT used.
+Not claimed: n = 3, n = 4, n >= 9; Problem 8.
+
+Running times (CPU time, one core; both programs were run again on the frozen files, the outputs are identical with the stored ones):
+  n = 5: verify3 2.3 s, check_cover.py 36 s
+  n = 7: verify3 0.3 s, check_cover.py 63 s
+  n = 8: verify3 0.3 s, check_cover.py 87 s
+
+md5:
+  24c481799e82734fc66de18c7af5d82f  constructor_A3.md
+  2fdddf543332c1cb11167e49143590e6  blind_statements_A3.md
+  18ac5a0b0b84d19ac05838ecdc87e95e  blind_hints_A3.md
+  5080d01d189daf6e0e4bd055f8fb9480  code_A3/verify3.cpp
+  049521a4eef99166c81136905b740dfe  code_A2/check_cover.py
+  3f18fb04f415495b63560bf715fd2ac5  code_A3/certs_n5.txt
+  682adc1df1e4f6836d34a280c814bc96  code_A3/verify_n5.txt
+  a86819aa7652d24f2f013b5529c33686  code_A3/cover_n5.txt
+  ed24a876c5f51c5f1f8a2e323d84ac65  code_A3/check3_n5.txt
+  d1f0f35e754067a34098eb956e3a01a5  code_A3/certs_n7.txt
+  863a90ac5178c1059136edbb71da7832  code_A3/verify_n7.txt
+  ec955e6ccd58ab4f66082cb78fada9a2  code_A3/cover_n7.txt
+  83d4a6828b1a9c184bbe60c767f01826  code_A3/check3_n7.txt
+  838b73b118aad952441340deb7618c83  code_A3/certs_n8.txt
+  69799294570fba15f56d4bd34dac5d1d  code_A3/verify_n8.txt
+  b73eaa7be428228507b047931badb29c  code_A3/cover_n8.txt
+  86d10dbf521118b06ac070b9d329272e  code_A3/check3_n8.txt
+  768cbf6e33d3bc9c5983c612552cb1dc  code_A3/check3.py
+  d1a2bdae000df5be52af430f33c2334a  code_A3/search3.py

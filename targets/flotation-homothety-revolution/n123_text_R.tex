@@ -1,0 +1,18 @@
+% Curated by Paata Ivanisvili
+% Sheet N123, addition to the paragraph "Fewer reflections" (n >= 4: normals that span a hyperplane are enough).  Audit: audit_hostile_F.md.
+% Written for the sheet with md5 3ca132c98a3b5ee3f4cae151787169c0.  Only macros and citation keys of the sheet are used.
+%
+% ===== [R1] INSERT directly after "it contains all unit vectors: $K$ is a ball there." and before "\emph{Credit.} For" (5 lines) =====
+\emph{For $n\ge4$ it is enough that the normals in the hypothesis span a subspace of dimension at least $n-1$}, as they do if $K=-K$ is invariant under all permutations of the coordinates.
+Indeed, the span $V$ of $N$ then has $\dim V\ge n-1\ge3$, and the argument above works in $V$ (if $N$ is finite, it is a root system of rank $\dim V$): $N$ contains all unit vectors of $V$.
+If $\dim V=n-1$, let $R$ be the product of the reflections whose normals form an orthonormal basis of $V$. It is $-1$ on $V$ and $1$ on $V^\perp$; so $-R$, which preserves $K=-K$, is the
+reflection in the hyperplane $V$, and its normal is in $N$ but not in $V$, a contradiction. Hence $V=\R^n$, as before. For $\delta=\frac12\mathrm{vol}_n(K)$ this is contained (unrefereed) for
+$n\le25$ in \cite[Theorem~1.1]{Che26} and for $n\ge26$ in Theorem~9.2 of the second preprint named in \cite{Che26}; for $\delta\ne\frac12\mathrm{vol}_n(K)$ it is new as far as we can tell.
+%
+% ===== [R2] CHANGE in "Still open" (exact text, one occurrence) =====
+% OLD|preserved by hyperplane reflections whose normals span $\R^n$; and, for the body of flotation,
+% NEW|preserved by hyperplane reflections whose normals span $\R^n$ or, if $n\ge4$, a subspace of dimension $n-1$; and, for the body of flotation,
+%
+% ===== [R3] CHANGE in the credit that follows the insertion ("both statements" would become ambiguous; exact text, one occurrence) =====
+% OLD|$\delta=\frac12\mathrm{vol}_n(K)$ both statements are \cite[Theorems~10.1 and~10.4]{Che26} (unrefereed),
+% NEW|$\delta=\frac12\mathrm{vol}_n(K)$ the statements on two reflections and on normals that span $\R^n$ are \cite[Theorems~10.1 and~10.4]{Che26} (unrefereed),

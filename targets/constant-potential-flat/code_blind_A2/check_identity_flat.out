@@ -1,0 +1,4 @@
+tau=0.3  M(tau)/pi=1.02038   sum w_l b_l for d= 3: 1.02038 (last term 1.7e-14); 4: 1.02038 (last term 4.0e-14); 5: 1.02038 (last term 6.8e-10)
+tau=1.0  M(tau)/pi=5.33194   sum w_l b_l for d= 3: 5.33194 (last term 1.9e-13); 4: 5.33194 (last term 4.4e-13); 5: 5.33194 (last term 7.5e-09)
+tau=2.5  M(tau)/pi=5.70064   sum w_l b_l for d= 3: 5.70064 (last term 1.2e-12); 4: 5.70064 (last term 2.8e-12); 5: 5.70063 (last term 4.7e-08)
+tau=6.0  M(tau)/pi=2.98422   sum w_l b_l for d= 3: 2.98422 (last term 6.8e-12); 4: 2.98422 (last term 1.6e-11); 5: 2.98420 (last term 2.7e-07)

@@ -1,5 +1,7 @@
 # Status — paper/phi-symmetric-measures
 
+**Text change after the final version (16:31 PT, 22 December 2026).** Four sentences (Section 1.1, the paragraph after Theorem B, and two in the section "Relation to earlier work"): the paper no longer mentions a passage that the authors of [JNT] had commented out in the TeX file of their preprint, because it is not part of their publication. Remarks on that passage elsewhere in this file belong to the version before. The disclosure sentence has the current wording ("The proofs in this paper were generated using Grok Bot using Grok Build."). No theorem, proof or number changed; the new sentences were not read by the paper auditors. `main.tex` md5 7e52623d0a35e1126a8d033605d3bb9e, `main.pdf` md5 e53e49dda002584c47eb962ae249b5e2; the md5 values elsewhere in this file belong to earlier versions.
+
 Written 2026-12-08, finished 14:32 UTC by the system clock; revision 1 (from the two paper audits, see `REVISIONS.md`)
 applied 2026-12-08, built 15:07 UTC. The writer performed no git operations.
 

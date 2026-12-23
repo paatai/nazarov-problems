@@ -1,0 +1,12 @@
+--- shifted ellipsoids: 0 inside, not the centre
+axes (1, 2, 3): (1.4) 0.8822233772 = 0.8822233772   (1.5) 0.3488433111 = 0.3488433111   D_psi 0.7360 D_phi 0.8822
+axes (1, 1, 6): (1.4) 1.2315099144 = 1.2315099144   (1.5) 0.8137235263 = 0.8137235263   D_psi 3.5193 D_phi 1.2315
+axes (1, 5, 5): (1.4) 3.6871205260 = 3.6871205260   (1.5) 0.8578450757 = 0.8578450757   D_psi 1.4322 D_phi 3.6871
+--- cube: the curvature sits on the edges, <A grad h, grad h> du -> q^2 dq dL (q = coordinate along the edge)
+(1.5) E log(h/rho) = 0.207669650, D_psi - edges = 0.207669650   (D_psi = 0.380545)
+(1.4) D_phi        = 0.515204310, first - 2 edges = 0.515204310
+--- sharpness: ball cut by two planes at distance cos(eps)
+eps 0.50: e/D_psi = 1.000000, D_phi/D_psi = 3.082728, e/(eps^4/24) = 1.06357
+eps 0.20: e/D_psi = 1.000000, D_phi/D_psi = 3.012182, e/(eps^4/24) = 1.00946
+eps 0.05: e/D_psi = 1.000000, D_phi/D_psi = 3.000751, e/(eps^4/24) = 1.00058
+eps 0.01: e/D_psi = 1.000000, D_phi/D_psi = 3.000030, e/(eps^4/24) = 1.00002

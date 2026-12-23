@@ -1,0 +1,11 @@
+d=2 r_c=1.2980 (|g-o| <= 0.43267 R), case A: OK, 25096 cells, smallest value at a cell centre 0.00416, Fourier error 8.2e-15, second derivative bounds up to 11.0
+d=2 r_c=1.2980 (|g-o| <= 0.43267 R), case B: OK, 80800 cells, smallest value at a cell centre 0.00050, Fourier error 1.1e-14, second derivative bounds up to 13.4
+d=3 r_c=1.2050 (|g-o| <= 0.60250 R), case A: OK, 29368 cells, smallest value at a cell centre 0.00171, Fourier error 1.0e-14, second derivative bounds up to 11.8
+d=3 r_c=1.2050 (|g-o| <= 0.60250 R), case B: OK, 92208 cells, smallest value at a cell centre 0.00034, Fourier error 8.7e-15, second derivative bounds up to 14.5
+d=4 r_c=1.1590 (|g-o| <= 0.69540 R), case A: OK, 43440 cells, smallest value at a cell centre 0.00305, Fourier error 7.7e-15, second derivative bounds up to 12.2
+d=4 r_c=1.1590 (|g-o| <= 0.69540 R), case B: OK, 94080 cells, smallest value at a cell centre 0.00067, Fourier error 1.1e-14, second derivative bounds up to 15.5
+d=5 r_c=1.1310 (|g-o| <= 0.75400 R), case A: OK, 61704 cells, smallest value at a cell centre 0.00188, Fourier error 1.2e-14, second derivative bounds up to 12.8
+d=5 r_c=1.1310 (|g-o| <= 0.75400 R), case B: OK, 109296 cells, smallest value at a cell centre 0.00033, Fourier error 8.3e-15, second derivative bounds up to 16.4
+d=6 r_c=1.1130 (|g-o| <= 0.79500 R), case A: OK, 41608 cells, smallest value at a cell centre 0.00439, Fourier error 9.8e-15, second derivative bounds up to 12.8
+d=6 r_c=1.1130 (|g-o| <= 0.79500 R), case B: OK, 91480 cells, smallest value at a cell centre 0.00067, Fourier error 1.0e-14, second derivative bounds up to 16.8
+ALL OK

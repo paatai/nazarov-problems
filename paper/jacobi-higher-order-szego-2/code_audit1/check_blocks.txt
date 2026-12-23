@@ -1,0 +1,9 @@
+m=1 Lemma 8.1: F = 0.510520746118, M2/2+sum c+sum theta = 0.510520746118; relations (8.6)-(8.9), asym(mu), k_i+S_i=-2h_{i-1}: error 2e-16
+m=2 Lemma 8.1: F = 1.005482105451, M2/2+sum c+sum theta = 1.005482105451; relations (8.6)-(8.9), asym(mu), k_i+S_i=-2h_{i-1}: error 3e-16
+m=3 Lemma 8.1: F = 2.890085384464, M2/2+sum c+sum theta = 2.890085384464; relations (8.6)-(8.9), asym(mu), k_i+S_i=-2h_{i-1}: error 5e-16
+Prop. 8.4, eps=0.100: F/M = 0.0666, (F - asymptotic form)/M = 1.3e-04, M2/M = 0.004
+Prop. 8.4, eps=0.050: F/M = 0.0726, (F - asymptotic form)/M = 1.4e-06, M2/M = 0.002
+Prop. 8.4, eps=0.025: F/M = 0.0856, (F - asymptotic form)/M = -1.5e-06, M2/M = 0.002
+m=1 Lemma 9.1: c = 4.0000000000, Phi - Phi_4(T_m) up to a constant 0e+00;  (9.2): H_{A_0}(x) = 2.1199805191, F(G) = 2.1199805191, asymmetry of A_i 0e+00
+m=2 Lemma 9.1: c = 8.0000000000, Phi - Phi_4(T_m) up to a constant 4e-15;  (9.2): H_{A_0}(x) = 22.1228796500, F(G) = 22.1228796500, asymmetry of A_i 2e-16
+m=3 Lemma 9.1: c = 12.0000000000, Phi - Phi_4(T_m) up to a constant 0e+00;  (9.2): H_{A_0}(x) = 92.8634428287, F(G) = 92.8634428286, asymmetry of A_i 7e-16

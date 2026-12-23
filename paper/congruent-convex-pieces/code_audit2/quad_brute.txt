@@ -1,0 +1,16 @@
+denominators D <= 360: 35754522 quadruples tested, 59181 more contain 60 and 120; balanced ones:
+excluded by the neighbours of the angle at a corner of the triangle, (2.5):
+ 45 60 105 150
+ 60 72 96 132
+ 60 75 90 135
+left:
+ 15 90 120 135
+ 20 80 120 140
+ 30 45 120 165
+ 30 90 120 120
+ 40 60 100 160
+ 60 60 90 150
+
+real	1m19.662s
+user	0m26.243s
+sys	0m2.335s

@@ -1,0 +1,19 @@
+(b) smallest eigenvalue of the Gram matrix on I
+   one exception f=.5 between runs n, n     n=40: 0.5705  n=120: 0.5667  n=400: 0.5653
+   one exception f=.01                      n=40: 0.9851  n=120: 0.9850  n=400: 0.9850
+   periodic: run 7, f=.5                    n=40: 0.5744  n=120: 0.5744  n=400: 0.5744
+   periodic: run 40, f=.5                   n=40: 0.5691  n=120: 0.5652  n=400: 0.5652
+   blocks of 3 (f=.5) between runs of 20    n=40: 0.4265  n=120: 0.4259  n=400: 0.4259
+   random runs <= 60, f random              n=40: 0.6770  n=120: 0.5947  n=400: 0.5659
+(c) smallest eigenvalue, block of L points of 0.5+Z between two integer runs of length 300 (hypothesis only with K0=L):
+       L=1: 0.5655  L=4: 0.3902  L=16: 0.2714  L=64: 0.2095  L=256: 0.2000
+(c) smallest eigenvalue, block of L points of 0.3+Z between two integer runs of length 300 (hypothesis only with K0=L):
+       L=1: 0.6431  L=4: 0.5026  L=16: 0.4079  L=64: 0.3587  L=256: 0.3512
+(a) smallest ratios found
+   integers                                 N=17: 0.5599  N=33: 0.5185  N=65: 0.4867  N=129: 0.4622
+   one exception f=.5 in the middle         N=17: 0.5652  N=33: 0.5226  N=65: 0.4887  N=129: 0.4630
+   one exception f=.5 at rank 8             N=17: 0.5425  N=33: 0.5009  N=65: 0.4702  N=129: 0.4472
+   one exception f=.01 in the middle        N=17: 0.5850  N=33: 0.5398  N=65: 0.5030  N=129: 0.4740
+   periodic: run 7, f=.5                    N=16: 0.5423  N=32: 0.4940  N=64: 0.4582  N=128: 0.4311
+   dyadic runs, one exception f=.5 each     N=17: 0.5103  N=34: 0.4768  N=67: 0.4547  N=132: 0.4365
+   two blocks, shift .5 (not covered)       N=16: 0.5366  N=32: 0.5037  N=64: 0.4700  N=128: 0.4476

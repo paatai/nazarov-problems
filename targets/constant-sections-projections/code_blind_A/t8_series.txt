@@ -1,0 +1,14 @@
+max|psi_1|=29.7 max|psi_2|=3.46e+06 max|psi_3|=8.25e+11; relative defect of the linear equations: 2.5e-06 5.9e-04 3.0e-04
+max over z of |max_p J_2 - max_p J_1| for the partial sums of order 1, 2, 3:
+   c=8e-06:  4.35e-10  3.96e-10  5.42e-10     divided by c^2, c^3, c^4: 6.80e+00 7.73e+05 1.32e+11
+   c=4e-06:  1.09e-10  3.76e-11  1.98e-11     divided by c^2, c^3, c^4: 6.80e+00 5.88e+05 7.74e+10
+   c=2e-06:  2.72e-11  3.97e-12  1.39e-12     divided by c^2, c^3, c^4: 6.80e+00 4.96e+05 8.70e+10
+   c=1e-06:  6.79e-12  4.53e-13  8.66e-14     divided by c^2, c^3, c^4: 6.79e+00 4.53e+05 8.66e+10
+c=3e-06: max|psi|=8.09e-05; smallest radius of curvature of K_1 0.186, of K_2 0.186
+brute force:  z     M(K_1)          M(K)-M(K_1) for the partial sums of order 1, 2, 3 and for another flat psi of the same size;    P(K_2)-P(K_1)
+            0.30  3.116923587917   +0.0e+00  +0.0e+00  +0.0e+00  +0.0e+00       +0.0e+00
+            0.72  3.127432153411   -1.3e-10  +5.9e-12  -3.1e-13  -2.5e-10       +0.0e+00
+            0.75  3.127770501841   -1.1e-10  +8.8e-12  -2.4e-12  -1.7e-09       +0.0e+00
+            0.80  3.128281424130   -5.3e-11  +3.5e-12  -1.2e-12  -2.3e-09       +0.0e+00
+            0.85  3.128729322987   -3.1e-11  +1.9e-12  -9.3e-13  -1.5e-09       +4.4e-16
+            0.90  3.129102414428   -1.7e-11  +1.4e-12  +1.2e-12  -7.0e-10       +0.0e+00

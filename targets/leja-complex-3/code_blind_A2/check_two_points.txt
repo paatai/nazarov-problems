@@ -1,0 +1,26 @@
+(1) turning, max log quotient: all, x beyond Q, x between 0 and Q; last column: the third one divided by alpha*beta
+  theta=0.0000  1.776e-15  1.776e-15  -2.662e-08  -0.805
+  theta=0.1651  0.000e+00  0.000e+00  -6.856e-09  -0.794
+  theta=0.3927  1.776e-15  1.776e-15  -1.037e-08  -0.737
+  theta=0.7854  1.776e-15  1.776e-15  -2.360e-08  -0.517
+(2) psi/pi, log quotient for P=-0.01, Q=1, x=1+d e^{i psi}, maximum over d
+  0.20  -1.740e-10
+  0.25  -1.794e-13
+  0.26  1.954e-07
+  0.30  2.070e-05
+  0.40  4.074e-04
+  0.50  1.519e-03
+(3) turning, tau, q: largest value of (log I_tau - log 4 - 2 log(1/tau))/log(D/Delta) over random sequences and over alternating
+    sequences x_0 = 0, |x_j| = R^(j-1), j >= 1 (points on the two arms in turn); to be compared with 7.52 + 15 log(1/tau)
+  theta=0.1651 tau=1.0 q=12   random -0.132   alternating 0.396   (allowed 7.52)
+  theta=0.1651 tau=1.0 q=60   random -1.035   alternating 0.548   (allowed 7.52)
+  theta=0.1651 tau=0.5 q=12   random 0.126   alternating 0.897   (allowed 17.92)
+  theta=0.1651 tau=0.5 q=60   random -0.488   alternating 1.194   (allowed 17.92)
+  theta=0.1651 tau=0.1 q=12   random 0.325   alternating 1.868   (allowed 42.06)
+  theta=0.1651 tau=0.1 q=60   random -0.262   alternating 3.147   (allowed 42.06)
+  theta=0.7854 tau=1.0 q=12   random -0.060   alternating 0.387   (allowed 7.52)
+  theta=0.7854 tau=1.0 q=60   random -0.685   alternating 0.547   (allowed 7.52)
+  theta=0.7854 tau=0.5 q=12   random 0.050   alternating 0.897   (allowed 17.92)
+  theta=0.7854 tau=0.5 q=60   random -0.389   alternating 1.180   (allowed 17.92)
+  theta=0.7854 tau=0.1 q=12   random 0.771   alternating 1.845   (allowed 42.06)
+  theta=0.7854 tau=0.1 q=60   random 0.449   alternating 3.147   (allowed 42.06)

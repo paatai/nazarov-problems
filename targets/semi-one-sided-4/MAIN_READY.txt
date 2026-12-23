@@ -1,0 +1,14 @@
+Curated by Paata Ivanisvili
+
+N134 (semi-one-sided-4), constructor A. Main result complete and re-read: 2026-12-22 04:38 PT.
+md5(constructor_A.md) = 9f295a7d9064bc86d0a50e74396211c4
+Status: PARTIAL (all claims proved; not yet audited).
+
+1. Theorem 1-2: in the setting of the missing lemma (L*), |F| = nu, if the head distances satisfy k_i - k_{i-1} > k_{i-r} for all i,
+   then |h^(N)| <= sqrt2 * rho^(nu - r(1-nu)), independent of n (with a near block of length L: an extra factor 2^L rho^(-2(1-nu))).
+2. Corollary 3: (L*) holds for every theta-lacunary head and every F with |F| > R/(R+1), R = min{r : (theta-1)theta^(r-1) > 1},
+   with C = sqrt2; e.g. the open example k_j = floor((3/2)^j) for |F| > 4/5 (r = 4), Fibonacci distances for |F| > 3/4.
+3. Theorem 4: no logarithm in Nazarov's Theorem 2.4 when the far part of the spectral set consists of any number of intervals of
+   length <= c(theta)/a at theta-lacunary distances (window [-Lambda, 0), constant C > 16(r+3)theta' log 2).
+4. Corollary 5: f in L^2(T) with negative spectrum in -Q, Q theta-lacunary, vanishing on a set of measure > R/(R+1), is 0.
+Open: heads with several terms per scale at unboundedly many scales (Problem Q in general); obstruction in constructor_A.md, Section 5.

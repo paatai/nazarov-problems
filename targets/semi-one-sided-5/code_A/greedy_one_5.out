@@ -1,0 +1,15 @@
+Curated by Paata Ivanisvili
+case one, mass M = 5, atoms 1, Q = 300, log ||delta|| up to Q: 4.970 (limit M), 0.0 s
+n =  1: added k =    1, log cost =   2.3076, log cost/(n+M) = 0.3846, dense block of n: 2.3076
+n =  2: added k =    2, log cost =   4.1082, log cost/(n+M) = 0.5869, dense block of n: 4.1082
+n =  3: added k =    3, log cost =   5.6464, log cost/(n+M) = 0.7058, dense block of n: 5.6464
+n =  4: added k =    4, log cost =   7.0151, log cost/(n+M) = 0.7795, dense block of n: 7.0151
+n =  5: added k =    5, log cost =   8.2619, log cost/(n+M) = 0.8262, dense block of n: 8.2619
+n =  6: added k =    6, log cost =   9.4154, log cost/(n+M) = 0.8559, dense block of n: 9.4154
+n =  7: added k =    7, log cost =  10.4944, log cost/(n+M) = 0.8745, dense block of n: 10.4944
+n =  8: added k =    8, log cost =  11.5119, log cost/(n+M) = 0.8855, dense block of n: 11.5119
+n =  9: added k =    9, log cost =  12.4777, log cost/(n+M) = 0.8913, dense block of n: 12.4777
+n = 10: added k =   10, log cost =  13.3991, log cost/(n+M) = 0.8933, dense block of n: 13.3991
+n = 11: added k =   11, log cost =  14.2819, log cost/(n+M) = 0.8926, dense block of n: 14.2819
+n = 12: added k =   12, log cost =  15.1305, log cost/(n+M) = 0.8900, dense block of n: 15.1305
+head (sorted): [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]

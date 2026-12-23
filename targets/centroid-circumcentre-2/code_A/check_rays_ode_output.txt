@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+d=3 eta=0.796110 c_d=0.597083 g=2.7764: min margin -0.00000 at (sigma,lambda)=(np.float64(0.0), 0) ; max partial quotient 0.272 at (np.float64(-0.36), 0)
+d=4 eta=0.862052 c_d=0.689642 g=2.9238: min margin 0.00000 at (sigma,lambda)=(np.float64(0.0), 0) ; max partial quotient 0.416 at (np.float64(-0.36), 0)
+d=5 eta=0.897749 c_d=0.748124 g=3.0766: min margin -0.00000 at (sigma,lambda)=(np.float64(0.0), 0) ; max partial quotient 0.551 at (np.float64(-0.36), 0)
+d=6 eta=0.919797 c_d=0.788397 g=3.2202: min margin -0.00000 at (sigma,lambda)=(np.float64(0.0), 0) ; max partial quotient 0.679 at (np.float64(-0.36), 0)
+d=7 eta=0.934620 c_d=0.817792 g=3.3531: min margin -0.00000 at (sigma,lambda)=(np.float64(0.0), 0) ; max partial quotient 0.801 at (np.float64(-0.36), 0)
+d=8 eta=0.945192 c_d=0.840171 g=3.4761: min margin -0.00000 at (sigma,lambda)=(np.float64(0.0), 0) ; max partial quotient 0.919 at (np.float64(-0.36), 0)
+d=9 eta=0.953070 c_d=0.857763 g=3.5905: min margin -0.00000 at (sigma,lambda)=(np.float64(0.0), 0) ; max partial quotient 0.946 at (np.float64(-0.27), 0)
+d=10 eta=0.959142 c_d=0.871947 g=3.6974: min margin 0.00000 at (sigma,lambda)=(np.float64(0.0), 0) ; max partial quotient 1.039 at (np.float64(-0.27), 0)

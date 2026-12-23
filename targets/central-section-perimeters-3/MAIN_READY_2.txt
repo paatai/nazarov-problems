@@ -1,0 +1,15 @@
+Curated by Paata Ivanisvili
+MAIN READY, part 2: central-section-perimeters-3 (N114, a global theorem, constructor A)
+Time: 22 December 2026, 07:38 PT
+constructor_A2.md md5 2252f4d93381babaf41609a6eb102e4a
+blind_statements_A2.md md5 d3c1938ee084281f0371f64464ad101f
+code_A/verify_theorem4.py md5 ef5f7e3c8bf00cbe0a935b9529eee849, output verify_theorem4.out md5 18e41e220dcd553123179913fff34147 (interval arithmetic, about 40 s)
+The file constructor_A2.md is frozen; later results go into constructor_A3.md.
+
+Claims
+1. Theorem 4 (global, no closeness to the ball): if K is an origin-symmetric convex body in R^3 whose polar body is a zonoid (K = unit ball of a 3-dimensional subspace of L^1)
+   and all central sections have the same perimeter, then K is a ball. [proved, with three elementary inequalities verified by interval arithmetic]
+2. Theorem 5: the same for all K in a Hausdorff neighbourhood of this class (normalized perimeters 2 pi). Uses Theorem 1 of constructor_A.md. [proved]
+3. Proposition 6: if per_K = 2 pi and T(K) = lim int (per_K - R rho_K) C^{-1}||.||_K >= 0, then K is a ball. So N114 is reduced to the sign of T(K);
+   in experiments T(K) > 0 for all convex bodies. [proved reduction; the sign for general K is open]
+Weakest steps to attack: (1.4) (a priori bound rho >= 0.56), Lemma 3.1 (order of the choices of k, m, tau), the script.

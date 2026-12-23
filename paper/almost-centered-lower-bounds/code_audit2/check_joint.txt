@@ -1,0 +1,6 @@
+(1) max of log(int e^{z zeta})/(z^2/2n) = 1.000000 (must be <= 1)
+(2) alpha=0.700, n=3,5,10,40,160: sup = [1.91 1.62 1.39 1.25 1.21]; alpha/(2(1-alpha)) = 1.17; quadrature error of the volume 3.7e-07
+(2) alpha=0.833, n=3,5,10,40,160: sup = [3.93 3.46 2.95 2.72 2.68]; alpha/(2(1-alpha)) = 2.50; quadrature error of the volume 3.7e-07
+(2) alpha=0.950, n=3,5,10,40,160: sup = [10.71 12.04 11.11 10.06 11.41]; alpha/(2(1-alpha)) = 9.50; quadrature error of the volume 3.7e-07
+(3) cross-polytope n=3: rho^2 = 3.331, formula 3.333
+(3) cross-polytope n=10: rho^2 = 6.601, formula 6.600

@@ -1,0 +1,126 @@
+--- a/main.tex	2026-12-22 19:58:01.041235743 +0000
++++ b/main.tex	2026-12-22 19:58:01.049235753 +0000
+@@ -36,7 +36,7 @@
+ \keywords{heat smoothing conjecture, tail spaces, Ornstein--Uhlenbeck semigroup, Hermite polynomials, Laguerre polynomials, sums of squares, semidefinite programming, Hamming cube}
+ 
+ \begin{abstract}
+-Let $L$ be the Ornstein--Uhlenbeck operator on $\R^m$ with the standard Gaussian measure. The Gaussian form of the heat smoothing conjecture of Mendel and Naor asks, for $p>2$, whether $\|e^{-tL}f\|_p\le e^{-cdt}\|f\|_p$ for all polynomials $f$ on $\R^m$ whose Hermite expansion has no terms of degree less than $d$, with $c>0$ depending only on $p$. We study functions whose Hermite degrees lie in a window $[d,D]$. For $p=4$ we give a criterion for the inequality $\E f^3Lf\ge\lambda\,\E f^4$ in all dimensions at once: a system of linear equations, one for each isomorphism class of multigraphs with four vertices and degrees in $[d,D]$, has a solution in positive semidefinite matrices. For eight windows we give such solutions with rational entries. The constants $\lambda$ are between $0.81\,d$ and $0.92\,d$, and they are within four percent of the best ones. For every $p>2$ we compare functions of several variables with functions of one variable. The conjecture is equivalent to such a comparison on all windows, if a slower time is allowed for one variable; with the same time the comparison is false for every $p>2$. Finally we give an equivalent form of the conjecture on the Hamming cube: certain powers of functions of low degree have a large $L^p$ distance from the tail functions. The conjecture itself remains open for every $p>2$, on the cube and in Gauss space.
++Let $L$ be the Ornstein--Uhlenbeck operator on $\R^m$ with the standard Gaussian measure. The Gaussian form of the heat smoothing conjecture of Mendel and Naor asks, for $p>2$, whether $\|e^{-tL}f\|_p\le e^{-cdt}\|f\|_p$ for all polynomials $f$ on $\R^m$ whose Hermite expansion has no terms of degree less than $d$, with $c>0$ depending only on $p$. We study functions whose Hermite degrees lie in a window $[d,D]$. For $p=4$ we give a sufficient condition for the inequality $\E f^3Lf\ge\lambda\,\E f^4$ in all dimensions at once: a system of linear equations, one for each isomorphism class of multigraphs with four vertices and degrees in $[d,D]$, has a solution in positive semidefinite matrices. For eight windows we give such solutions with rational entries. The constants $\lambda$ are between $0.81\,d$ and $0.92\,d$, and they are within four percent of the best ones. For every $p>2$ we compare functions of several variables with functions of one variable. The Gaussian form is equivalent to such a comparison on all windows, if a slower time is allowed for one variable; with the same time the comparison is false for every $p>2$. Finally we give an equivalent form of the conjecture on the Hamming cube: certain powers of functions of low degree have a large $L^p$ distance from the tail functions. The conjecture itself remains open for every $p>2$, on the cube and in Gauss space.
+ \end{abstract}
+ 
+ \maketitle
+@@ -63,11 +63,11 @@
+ \[
+ V_{d,D}(\R^m)=\cH_d(\R^m)\oplus\cH_{d+1}(\R^m)\oplus\dots\oplus\cH_D(\R^m).
+ \]
+-So $V_{d,D}(\R^m)$ consists of the real polynomials whose Hermite expansion contains only terms of the degrees $d,\dots,D$. We call $[d,D]$ a \emph{window} of degrees. The Gaussian form of the conjecture for $p$ is the following statement: there is $c=c(p)>0$ with
++So $V_{d,D}(\R^m)$ consists of the real polynomials whose Hermite expansion contains only terms of the degrees $d,\dots,D$. We call $[d,D]$ a \emph{window} of degrees and also denote it by $(d,D)$. The Gaussian form of the conjecture for $p$ is the following statement: there is $c=c(p)>0$ with
+ \begin{equation}\label{eq:G}
+ \|e^{-tL}f\|_p\le e^{-cdt}\|f\|_p\qquad\text{for all }m\ge1,\ 1\le d\le D,\ f\in V_{d,D}(\R^m),\ t\ge0 .
+ \end{equation}
+-It is important that $c$ depends neither on $m$ nor on $D$. Statement \eqref{eq:G} follows from \eqref{eq:HS} by the central limit theorem, compare \cite[Section~1.1]{EI23}; the converse implication is not known. For functions of one variable, and with an additional factor $2$ on the right side, it is a theorem of Eskenazis and Ivanisvili (Lemma~\ref{lem:one} below). For $p>2$ and $m\ge2$ it is open.
++It is important that $c$ depends neither on $m$ nor on $D$. Statement \eqref{eq:G} follows from \eqref{eq:HS} by the central limit theorem, compare \cite[Section~1.1]{EI23}; the converse implication is not known. For functions of one variable, and with an additional factor $2$ on the right side, it follows from a theorem of Eskenazis and Ivanisvili (Lemma~\ref{lem:one} below). For $p>2$ and functions of arbitrarily many variables it is open.
+ 
+ \subsection{A criterion for \texorpdfstring{$p=4$}{p=4}}
+ For $p=4$ the inequality $\|e^{-tL}f\|_4\le e^{-\lambda t}\|f\|_4$ for all $f\in V_{d,D}(\R^m)$ and $t\ge0$ is equivalent to
+@@ -96,7 +96,7 @@
+ Then $\E f^3Lf\ge\lambda\,\E f^4$ for all $m\ge1$ and all $f\in V_{d,D}(\R^m)$.
+ \end{theorem}
+ 
+-Both sides of \eqref{eq:eq} depend only on the isomorphism class of $\Gamma$. So the hypothesis is a finite system of linear equations for finitely many positive semidefinite matrices, that is, the feasibility of a semidefinite program. The dimension $m$ does not occur in it. \emph{If there is a constant $c>0$ such that the hypothesis is satisfied with $\lambda=cd$ for all $1\le d\le D$, then \eqref{eq:G} is true for $p=4$.} Whether there is such a constant is open. For $\lambda=0$ one can take $A^{\ell,0}_{I,J}=\frac34\ell$ for all $I,J$, and $A^{\ell,j}=0$ for $j\ge1$: an edge of $\Gamma$ is counted in $\ell(\tau\Gamma)$ for two thirds of the permutations $\tau$. This corresponds to the identity $\E f^3Lf=\frac34\,\E f^2L(f^2)$.
++Both sides of \eqref{eq:eq} depend only on the isomorphism class of $\Gamma$. So the hypothesis is a finite system of linear equations for finitely many positive semidefinite matrices, that is, the feasibility of a semidefinite program. The dimension $m$ does not occur in it. The hypothesis is sufficient for \eqref{eq:F} in all dimensions; we do not know whether it is necessary. \emph{If there is a constant $c>0$ such that the hypothesis is satisfied with $\lambda=cd$ for all $1\le d\le D$, then \eqref{eq:G} is true for $p=4$.} Whether there is such a constant is open. For $\lambda=0$ one can take $A^{\ell,0}_{I,J}=\frac34\ell$ for all $I,J$, and $A^{\ell,j}=0$ for $j\ge1$: an edge of $\Gamma$ is counted in $\ell(\tau\Gamma)$ for two thirds of the permutations $\tau$. This corresponds to the identity $\E f^3Lf=\frac34\,\E f^2L(f^2)$.
+ 
+ \begin{theorem}\label{thm:eight}
+ For the following windows and constants $\lambda$, for all $m\ge1$ and all $f\in V_{d,D}(\R^m)$ we have $\E f^3Lf\ge\lambda\,\E f^4$, and hence $\|e^{-tL}f\|_4\le e^{-\lambda t}\|f\|_4$ for $t\ge0$.
+@@ -160,7 +160,7 @@
+ 
+ \emph{Extremal functions of one variable.} On the single space $\cH_n(\R^m)$ one can ask for the largest value of $\|f\|_p/\|f\|_2$. For even $p$ it is attained by a function of one variable; Janson \cite[Corollary~7.36 and Remark~7.37]{Jan97} proved this and asked for the other exponents. For $p<2$ and large $n$ the answer is negative by Larsson-Cohn \cite[Proposition~5.1]{LC02}, and for $1\le p<2$ and all $n\ge2$ by Galatan \cite{Gal26} (unrefereed preprint).
+ 
+-\emph{Sums of squares.} Expansions of fourth moments of Gaussian polynomials into contractions are standard, see for instance \cite{NP05}, and so is the use of the symmetric group to reduce semidefinite programs \cite{Sch05}. Theorems~\ref{thm:crit} and \ref{thm:eight}, parts (b) and (c) of Theorem~\ref{thm:comp} and Theorem~\ref{thm:norm} are new as far as we know; part (a) of Theorem~\ref{thm:comp} is elementary.
++\emph{Sums of squares.} Expansions of fourth moments of Gaussian polynomials into contractions are standard, see for instance \cite{NP05}, and so is the use of the symmetric group to reduce semidefinite programs \cite{Sch05}. For another inequality for fourth moments, hypercontractivity on the cube, a sum of squares proof in all dimensions was given by Barak et al.: if $f$ has degree at most $k$, then $9^k(\E f^2)^2-\E f^4$ is a sum of squares of polynomials in the coefficients of $f$ \cite[Lemma~5.1]{BBH12}. Theorems~\ref{thm:crit} and \ref{thm:eight}, parts (b) and (c) of Theorem~\ref{thm:comp} and Theorem~\ref{thm:norm} are new as far as we know; part (a) of Theorem~\ref{thm:comp} is elementary. One half of the proof of Theorem~\ref{thm:norm}, from \eqref{eq:N} to \eqref{eq:HS}, follows the scheme of \cite[Section~4]{Cort26}: the passage from $f$ to $\sgn(f)|f|^{p/2}$ and the approximation of this function by its part of low degree.
+ 
+ \subsection{Ideas of the proofs}
+ \emph{Criterion.} The homogeneous parts of $f$ correspond to symmetric tensors $T_d,\dots,T_D$. By the diagram formula $\E f^3Lf-\lambda\,\E f^4$ is a combination of the full contractions of four of these tensors along the graphs $\Gamma\in\cG_{d,D}$. On the other hand we contract two of the tensors along $k$ pairs of indices, permute the remaining $\ell$ indices, antisymmetrize in $j$ pairs of them, and take a linear combination of the results. The square of its norm is again a combination of the same contractions, with coefficients that contain $\kappa_j(\Gamma)$ and do not depend on $m$. Isomorphic graphs give the same contraction, because all four factors come from the same function $f$. This leads to \eqref{eq:eq}.
+@@ -174,7 +174,7 @@
+ 
+ \section{Preliminaries}\label{sec:prelim}
+ 
+-The semigroup $e^{-tL}$ acts on $\cH_n(\R^m)$ as multiplication by $e^{-nt}$. By Mehler's formula it is an average of the operators $f\mapsto f(e^{-t}x+(1-e^{-2t})^{1/2}y)$ with respect to $d\gamma_m(y)$, so it is a contraction on $L^p(\gamma_m)$ for $1\le p\le\infty$. Similarly
++The semigroup $e^{-tL}$ acts on $\cH_n(\R^m)$ as multiplication by $e^{-nt}$. By Mehler's formula $e^{-tL}f(x)=\int f(e^{-t}x+(1-e^{-2t})^{1/2}y)\,d\gamma_m(y)$. So Jensen's inequality and the rotation invariance of $\gamma_{2m}$ show that it is a contraction on $L^p(\gamma_m)$ for $1\le p\le\infty$. Similarly
+ \begin{equation}\label{eq:cor}
+ e^{-t\Delta}f(x)=\E\,[f(Y)\,|\,X=x],
+ \end{equation}
+@@ -254,7 +254,7 @@
+ We sum over all $\ell$ and $j$ and get $0\le\sum_{\Gamma\in\cG_{d,D}}w(\Gamma)P(\Gamma)\gr\Gamma$. As $w(\Gamma)\gr\Gamma$ depends only on the isomorphism class of $\Gamma$, we can replace $P(\Gamma)$ in this sum by the average of $P(\tau\Gamma)$ over $\tau\in S_4$. By \eqref{eq:eq} and \eqref{eq:S} the sum is equal to $\E f^3Lf-\lambda\,\E f^4$.\qed
+ 
+ \begin{remark}\label{rem:rep}
+-The proof writes $\E f^3Lf-\lambda\,\E f^4$ as an explicit sum of squares. General squares of linear combinations of the tensors $T_I^S$ would give nothing more. The functions $u_\pi$, $\pi\in\Pi_j$, on the subsets of $[\ell]$ of a given size between $j$ and $\ell-j$ span the irreducible representation of $S_\ell$ with the Young diagram $(\ell-j,j)$. So every positive semidefinite kernel on the set of the subsets of $[\ell]$ that is invariant under $S_\ell$ is a sum over $j$ of kernels $B^{(j)}_{|S|,|S'|}\sum_{\pi\in\Pi_j}u_\pi(S)u_\pi(S')$ with positive semidefinite matrices $B^{(j)}$; see \cite{Sch05}. We do not use this fact.
++The proof writes $\E f^3Lf-\lambda\,\E f^4$ as an explicit sum of squares. General squares of linear combinations of the tensors $T_I^S$ would give nothing more. The functions $u_\pi$, $\pi\in\Pi_j$, on the subsets of $[\ell]$ of a given size between $j$ and $\ell-j$ span the irreducible representation of $S_\ell$ with the Young diagram $(\ell-j,j)$. So every positive semidefinite kernel on the set of the pairs $(I,S)$ with $I=(a,b,k)\in\cI_\ell$ and $|S|=a-k$ that is invariant under $S_\ell$ is a sum over $j$ of kernels $B^{(j)}_{I,J}\sum_{\pi\in\Pi_j}u_\pi(S)u_\pi(S')$ with positive semidefinite matrices $B^{(j)}$; compare \cite{Sch05}. We do not use this fact.
+ \end{remark}
+ 
+ \section{Eight windows}\label{sec:eight}
+@@ -286,7 +286,7 @@
+ A^{0,0}_{222,222}=0.84,\qquad A^{4,1}_{310,310}=0.485,\qquad A^{4,2}_{220,220}=0.4,\\
+ A^{5,0}_{320,320}=0.27,\qquad A^{5,1}_{320,320}=0.25,\qquad A^{5,2}_{320,320}=0.1,\qquad A^{6,2}_{330,330}=\tfrac{13}{75}.
+ \end{gather*}
+-All other entries for triples with $a\ge b$ are $0$, and the remaining entries are given by \eqref{eq:sym}. These matrices are positive semidefinite; the leading principal minors of $A^{2,0}$ are $0.12$, $0.1044$, $0.0022752$ and $4.8\ldots\cdot10^{-6}$. There are $18$ isomorphism classes of graphs in $\cG_{1,3}$. For one graph of each class the following table contains the numbers $k_{12}k_{13}k_{14}k_{23}k_{24}k_{34}$, the three terms on the left side of \eqref{eq:three}, and their sum $\Sigma$. In all cases $\Sigma=3(\frac12|\Gamma|-0.92)$. This proves Theorem~\ref{thm:eight} for the window $(1,3)$.
++All other entries for triples with $a\ge b$ are $0$, and the remaining entries are given by \eqref{eq:sym}. These matrices are positive semidefinite; the leading principal minors of $A^{2,0}$ are $0.12$, $0.1044$, $0.0022752$ and $4.8\ldots\cdot10^{-6}$. There are $18$ isomorphism classes of graphs in $\cG_{1,3}$. For one graph of each class the following table contains the numbers $k_{12}k_{13}k_{14}k_{23}k_{24}k_{34}$, the three terms on the left side of \eqref{eq:three}, and their sum $\Sigma$. In all cases $\Sigma=3(\frac12|\Gamma|-0.92)$. This proves the first part of Theorem~\ref{thm:eight} for the window $(1,3)$.
+ \begin{center}\small
+ \renewcommand{\arraystretch}{1.12}
+ \begin{tabular}{c|rrr|c@{\qquad\qquad}c|rrr|c}
+@@ -318,7 +318,7 @@
+ The program uses only integers and fractions. For each window it verifies by elimination that all matrices in the file are positive definite (rows that are not listed are zero), and it verifies \eqref{eq:eq} for all $\Gamma\in\cG_{d,D}$, with the entries for $a<b$ given by \eqref{eq:sym}. This takes about one second. By Theorem~\ref{thm:crit} and Lemma~\ref{lem:diff} it proves the first part of Theorem~\ref{thm:eight}. The matrices were found with a numerical solver for semidefinite programs; then some of the entries were rounded, and the others were computed from the equations. This has no influence on the proof.
+ 
+ \subsection{Upper bounds}\label{ss:upper}
+-Let $He_n$ be the Hermite polynomial with the leading term $x^n$. The following polynomials $g\in V_{d,D}(\R)$ have the quotients $\E g^3Lg/\E g^4$ given in the last column. These are rational numbers; they are computed exactly from $\E x^{2i}=(2i-1)!!$ by \texttt{check.py} and rounded here.
++Let $He_n$ be the Hermite polynomial with the leading term $x^n$. The following polynomials $g\in V_{d,D}(\R)$ have the quotients $\E g^3Lg/\E g^4$ given next to them. These are rational numbers; they are computed exactly from $\E x^{2i}=(2i-1)!!$ by \texttt{check.py} and rounded here.
+ \begin{center}
+ \renewcommand{\arraystretch}{1.1}
+ \begin{tabular}{c|l|c@{\qquad}c|l|c}
+@@ -371,7 +371,7 @@
+ \emph{Conclusion.} By Lemma~\ref{lem:diff} we have $A_1(4,6;t)\le e^{-3.41t}$. On the other hand $\|e^{-tL}f\|_4=(1-qt+O(t^2))\|f\|_4$ for $t\to0$ with $q=\E f^3Lf/\E f^4<3.41$.
+ \end{proof}
+ 
+-For $m\ge2$ the function $f$, as a function of $x_1$ and $x_2$, is an element of $V_{4,6}(\R^m)$. So the best constant in \eqref{eq:F} for the window $(4,6)$ is less than $3.404$ for all $m\ge2$. If $x$ has the law $\gamma_2$ and $\mathbf e\in\R^2$ is a unit vector, then the conditional expectation of $f(x)$, given $\langle x,\mathbf e\rangle=s$, is $25He_4(s)-He_6(s)$. So all projections of $f$ to lines have the same quotient, and it is larger than that of $f$.
++For $m\ge2$ the function $f$, as a function of $x_1$ and $x_2$, is an element of $V_{4,6}(\R^m)$. So the best constant in \eqref{eq:F} for the window $(4,6)$ is less than $3.404$ for all $m\ge2$. If $x$ has the law $\gamma_2$ and $\mathbf e\in\R^2$ is a unit vector, then the conditional expectation of $f(x)$, given $\langle x,\mathbf e\rangle=y$, is $25He_4(y)-He_6(y)$. So all projections of $f$ to lines have the same quotient, and it is larger than that of $f$.
+ 
+ \section{Windows with two even degrees}\label{sec:lag}
+ 
+@@ -473,7 +473,7 @@
+ \[
+ |L_n^{(\alpha)}(s)|\le r^{-n}(1-r)^{-\alpha-1}e^{s/2}\qquad(s\ge0).
+ \]
+-If $\theta>0$ we take $r=1/\beta$, and if $\theta=0$ we take $r=1-\frac1n$. With $\chi(\theta)=(1+\theta)\ln(1+\theta)-\theta\ln\theta$ and $\chi(0)=0$ we get $|L_n^{(\alpha)}(s)|\le e^{(\chi(\theta)+o(1))n+s/2}$. The same bound holds for $L_{n+1}^{(\alpha)}$. Since $|\La_n|=n!\,|L_n^{(\alpha)}|$ and $n!=n^ne^{-n+o(n)}$, both functions $|\La_n(nu)|^p$ and $n^{-p}|\La_{n+1}(nu)|^p$ are at most $n^{np}\exp\bigl(n\bigl(p\chi(\theta)-p+\frac{pu}2+o(1)\bigr)\bigr)$ for $0<u\le b$, uniformly in $u$. As $p>2$, the exponent $(\frac p2-1)u$ is largest at $u=b$. Hence the left side of \eqref{eq:negl} is at most
++If $\theta>0$ we take $r=1/\beta$, and if $\theta=0$ we take $r=1-\frac1n$. With $\chi(\theta)=(1+\theta)\ln(1+\theta)-\theta\ln\theta$ and $\chi(0)=0$ we get $|L_n^{(\alpha)}(s)|\le e^{(\chi(\theta)+o(1))n+s/2}$. The same bound holds for $L_{n+1}^{(\alpha)}$. Since $|\La_n|=n!\,|L_n^{(\alpha)}|$ and $n!=n^ne^{-n+o(n)}$, both functions $|\La_n(nu)|^p$ and $n^{-p}|\La_{n+1}(nu)|^p$ are at most $n^{np}\exp\bigl(n\bigl(p\chi(\theta)-p+\frac{pu}2+o(1)\bigr)\bigr)$ for $0<u\le b$, uniformly in $u$. As $p>2$, the exponent $(\frac p2-1)u$ is largest at $u=b$, and $\int_0^bu^\alpha du=b^{\alpha+1}/(\alpha+1)$. Hence the left side of \eqref{eq:negl} is at most
+ \[
+ \frac{n^{np+\alpha+1}}{\Gamma(\alpha+1)}\,e^{n(B(\theta,b)+o(1))},\qquad B(\theta,b)=p\chi(\theta)-p+\Bigl(\frac p2-1\Bigr)b+\theta\ln b .
+ \]
+@@ -508,7 +508,7 @@
+ |M_{2/p}(a)-M_{2/p}(b)|^p\le2^{p-2}|a-b|^2 .
+ \end{equation}
+ 
+-\emph{From \eqref{eq:HS} to \eqref{eq:N}.} Let \eqref{eq:HS} hold with the constant $c_0$. Characters show that $c_0\le1$, so $C=2^{3p-1}(\ln8)/c_0\ge1$. Let $g$ be a function of degree at most $k$, let $D\ge\max(1,Ck)$ and $h\in\cT_D$. By homogeneity we may assume that $\|g\|_2=1$. Let $u=M_{2/p}(g)$ and $\delta=\|u-h\|_p$; so $\|u\|_p=1$. We show that $\delta\ge\frac59$. If $D>n$, then $h=0$ and $\delta=1$. If $k=0$, then $u$ is a constant, $\E h=0$, and $\delta\ge|\E(u-h)|=1$. Let $k\ge1$, $D\le n$ and $t=2^{1-3p}/k$. With $X,Y$ as in \eqref{eq:cor}, Jensen's inequality and \eqref{eq:M} give
++\emph{From \eqref{eq:HS} to \eqref{eq:N}.} Let \eqref{eq:HS} hold with the constant $c_0$. The functions $w_S$ with $|S|=1$ show that $c_0\le1$, so $C=2^{3p-1}(\ln8)/c_0\ge1$. Let $g$ be a function of degree at most $k$, let $D\ge\max(1,Ck)$ and $h\in\cT_D$. The case $g=0$ is trivial, and by homogeneity we may assume that $\|g\|_2=1$. Let $u=M_{2/p}(g)$ and $\delta=\|u-h\|_p$; so $\|u\|_p=1$. We show that $\delta\ge\frac59$. If $D>n$, then $h=0$ and $\delta=1$. If $k=0$, then $u$ is a constant, $\E h=0$, and $\delta\ge|\E(u-h)|=1$. Let $k\ge1$, $D\le n$ and $t=2^{1-3p}/k$. With $X,Y$ as in \eqref{eq:cor}, Jensen's inequality and \eqref{eq:M} give
+ \[
+ \|u-e^{-t\Delta}u\|_p^p\le\E|u(X)-u(Y)|^p\le2^{p-2}\,\E(g(X)-g(Y))^2=2^{p-1}\sum_S(1-e^{-t|S|})\hat g(S)^2\le2^{p-1}kt=4^{-p}.
+ \]
+@@ -518,7 +518,7 @@
+ \]
+ and $\delta\ge\frac59$.
+ 
+-\emph{From \eqref{eq:N} to \eqref{eq:HS}.} Let \eqref{eq:N} hold with $c$ and $C$. Let $1\le d\le n$ and $f\in\cT_d$, $\|f\|_p=1$, and let $H=M_{p/2}(f)$. So $\|H\|_2=1$ and $f=M_{2/p}(H)$. Let $k=\lceil d/C\rceil-1$; then $k\ge0$ and $Ck<d\le C(k+1)$. Let $g=\sum_{|S|\le k}\hat H(S)w_S$ and $\eta=\|H-g\|_2^2$, so $\|g\|_2^2=1-\eta$. For $D=\max(1,\lceil Ck\rceil)$ we have $D\le d$ and hence $f\in\cT_D$. By \eqref{eq:N} and \eqref{eq:M}
++\emph{From \eqref{eq:N} to \eqref{eq:HS}.} We follow the scheme of \cite[Section~4]{Cort26}. Let \eqref{eq:N} hold with $c$ and $C$. Let $1\le d\le n$ and $f\in\cT_d$, $\|f\|_p=1$, and let $H=M_{p/2}(f)$. So $\|H\|_2=1$ and $f=M_{2/p}(H)$. Let $k=\lceil d/C\rceil-1$; then $k\ge0$ and $Ck<d\le C(k+1)$. Let $g=\sum_{|S|\le k}\hat H(S)w_S$ and $\eta=\|H-g\|_2^2$, so $\|g\|_2^2=1-\eta$. For $D=\max(1,\lceil Ck\rceil)$ we have $D\le d$ and hence $f\in\cT_D$. By \eqref{eq:N} and \eqref{eq:M}
+ \[
+ c^p(1-\eta)\le\|M_{2/p}(g)-f\|_p^p=\|M_{2/p}(g)-M_{2/p}(H)\|_p^p\le2^{p-2}\eta .
+ \]
+@@ -537,7 +537,9 @@
+ 
+ \begin{thebibliography}{HMO17}
+ 
+-\bibitem[Cort26]{Cort26} B.~Cortooms, \emph{Almost linear heat smoothing on the Hamming cube for exponents at least two}, unrefereed preprint, Hexagon 2612.03357, version~2, 17~December 2026.
++\bibitem[BBH12]{BBH12} B.~Barak, F.~G.~S.~L.~Brand\~ao, A.~W.~Harrow, J.~Kelner, D.~Steurer, Y.~Zhou, \emph{Hypercontractivity, sum-of-squares proofs, and their applications}, Proceedings of the 44th Annual ACM Symposium on Theory of Computing (STOC 2012), ACM, New York, 2012, 307--326; arXiv:1205.4484 (number of the arXiv version).
++
++\bibitem[Cort26]{Cort26} B.~Cortooms, \emph{Almost linear heat smoothing on the Hamming cube for exponents at least two}, unrefereed preprint, version~2, 17~December 2026, \url{https://hexagonmath.org/2612.03357v2}.
+ 
+ \bibitem[EI20]{EI20} A.~Eskenazis, P.~Ivanisvili, \emph{Polynomial inequalities on the Hamming cube}, Probab.\ Theory Related Fields \textbf{178} (2020), no.~1--2, 235--287; arXiv:1902.02406 (theorem number of the arXiv version).
+ 

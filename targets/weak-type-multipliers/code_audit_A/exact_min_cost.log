@@ -1,0 +1,4 @@
+Test 1: 1500 trees, 41325 admissible pairs (P_+,P_-): violations 0, equality 5696, minimum of rhs-lhs: 0
+Test 3: 48675 pairs with (p_+-p_-)(q_+-q_-) > 0 (not admissible): violations 1987 (must be > 0)
+Test 2: 36133 strategies with |eps| <= 1 (33903 with cost, minimal cost > 0): always minimal +-1 cost <= cost; smallest ratio found 1 = 1.000000
+ALL CHECKS PASSED

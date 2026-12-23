@@ -1,0 +1,14 @@
+1  k=1: 240 triples of paths, s >= 40: end positions as stated with O(k)=12k, min(x1+x2)-3s/4 = -4.0, always a common lattice point: OK
+1  k=2: 240 triples of paths, s >= 80: end positions as stated with O(k)=12k, min(x1+x2)-3s/4 = -8.2, always a common lattice point: OK
+1  k=3: 240 triples of paths, s >= 120: end positions as stated with O(k)=12k, min(x1+x2)-3s/4 = -12.0, always a common lattice point: OK
+2  d=3, k=1: routes inside Q for m >= 52, at most 112 moves and steps: OK
+2  d=3, k=2: routes inside Q for m >= 101, at most 94 moves and steps: OK
+2  d=3, k=3: routes inside Q for m >= 150, at most 102 moves and steps: OK
+2  d=4, k=1: routes inside Q for m >= 52, at most 118 moves and steps: OK
+2  d=4, k=2: routes inside Q for m >= 101, at most 104 moves and steps: OK
+2  d=4, k=3: routes inside Q for m >= 150, at most 116 moves and steps: OK
+2  d=5, k=1: routes inside Q for m >= 52, at most 124 moves and steps: OK
+2  d=5, k=2: routes inside Q for m >= 101, at most 114 moves and steps: OK
+2  d=5, k=3: routes inside Q for m >= 150, at most 130 moves and steps: OK
+3  F is connected; shortest *-connected cut that starts at the lower border at x_1=t: (t, sites) = [(10, 7), (20, 12), (40, 22), (80, 42), (120, 62)]: linear in t: OK
+ALL CHECKS PASSED

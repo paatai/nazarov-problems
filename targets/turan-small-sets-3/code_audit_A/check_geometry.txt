@@ -1,0 +1,3 @@
+Lemma B: mean holes / (2+4N xi) <= 0.287; P(outer hole) / (4|N(X) cap A|/w) <= 0.999; share of good s >= 0.945 (proof: 1/4)
+Theorem C: min over w of |N(E) cap A_w| / (r/48) <= 0.268
+Theorem D: |S|/(2|E|/eta) <= 0.468; |S'|/(4|E|/eta) <= 0.321; #comp(U)/(8|E|/(eta^2 h)+1) <= 0.032; |N_d(U)|/right side of (2) <= 0.152

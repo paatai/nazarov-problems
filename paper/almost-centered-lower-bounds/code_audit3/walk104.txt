@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+n=3 Lambda=3 t=0.0625 points=1 walks=80000: (b) min 0.126 mean 0.126 max 0.126  (visits per point 631-631);  (a) [0.13 0.94 5.37 6.79 6.42 5.22 2.66]
+n=3 Lambda=3 t=0.0625 points=8 walks=80000: (b) min 0.111 mean 0.120 max 0.130  (visits per point 555-648);  (a) [0.12 0.89 5.05 6.35 6.48 4.37 2.  ]
+n=3 Lambda=3 t=0.0312 points=20 walks=80000: (b) min 0.103 mean 0.121 max 0.139  (visits per point 257-348);  (a) [0.12 0.89 5.08 6.49 6.83 6.25 4.15 1.92]
+n=3 Lambda=9 t=0.0250 points=6 walks=80000: (b) min 0.108 mean 0.115 max 0.129  (visits per point 217-257);  (a) [0.11 0.85 4.96 6.38 6.26 6.75 5.46 2.86]
+n=4 Lambda=3 t=0.0625 points=10 walks=120000: (b) min 0.015 mean 0.031 max 0.051  (visits per point 7-24);  (a) [0.03 0.33 1.73 2.02 2.02 1.17 0.35]
+n=5 Lambda=3 t=0.0625 points=10 walks=240000: (b) min 0.000 mean 0.005 max 0.017  (visits per point 0-1);  (a) [0.01 0.14 0.66 0.92 0.66 0.34 0.06]

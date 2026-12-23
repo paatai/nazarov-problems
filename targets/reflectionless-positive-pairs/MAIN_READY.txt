@@ -1,0 +1,16 @@
+Curated by Paata Ivanisvili
+
+MAIN READY, 08:26 PT, 22 December 2026. constructor_A.md md5 988bae9dc82278f83e37d746a6601d49
+(A first ready note of 08:03 PT, md5 842a58515c12cc9162abac2d1f3e534f, was withdrawn at 08:06: that draft had not been re-read. It must not be used.)
+
+Question (1): NO, not by the present method. The results for good pairs use the three-point form at one fixed point with the kernel of the reflectionless identity; in the class of kernels that this identity reaches, only multiples of that kernel have nonnegative multipliers, and only for good pairs (Theorem 1). What is used is positivity for every frequency tau != 0 with some polynomial lower bound; no quantitative margin.
+Question (2), the open case: NOT settled.
+
+Claims (proved in the report, not audited):
+1. Theorem 1 (all real 1 < s < d): the kernels K_{alpha,beta} have nonnegative multipliers iff alpha+beta = 0, alpha >= 0 and (alpha = 0 or (s,d) good).
+2. Theorem 2: if (n-1,d-1) is good, a conical measure in the class that is not flat is singular exactly at its vertex. New for n = 4, d >= 16, and (5,13)-(5,16), (6,12), (6,13), (8,13), (12,16).
+3. Theorem 3 (ALL pairs 2 <= n < d): mu is flat if one level sheet of the potential on the regular part (for example one closed minimal component) is stationary; the first variation of the weighted support is >= c r^{n-1} in every ball centred at a singular point; flat if it is o(R^{n-1}) at infinity.
+4. Theorem 4 (ALL pairs): if the first variation of the weighted support is locally finite, then H^{n-1}(S) = 0. Corollary 5: flat if the support is polyhedral, or a closed C^2 submanifold with mean curvature in L^n.
+5. Proposition 6 (good pairs): the truncated form is almost monotone in the scale, tends to infinity at every point of a measure that is not flat, and has bounded averages over large balls.
+Checks (floating point, not used in proofs): code_A/multipliers.py, code_A/cone_identity.py, with outputs.
+STOP, 08:55 PT: constructor A stops the work on question (2), the open case; no way to it was found after the freeze, and constructor_A2.md was not written.

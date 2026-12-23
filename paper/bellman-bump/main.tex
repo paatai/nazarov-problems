@@ -33,6 +33,7 @@
 
 \title{Nonexistence of a Bellman function for one-sided bumps}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Version 1.1, 22 December 2026}
 
 \subjclass[2020]{Primary 42B20; Secondary 42B25, 49L20}
 \keywords{Bellman function, one-sided bump conjecture, separated bumps, two-weight inequalities, Calder\'on--Zygmund operators}
@@ -54,7 +55,7 @@ and
 \begin{equation}\label{eq:bump}
 \sup_I\|u\|_{L^\Phi_I}\ave{v}_I<\infty\qquad\text{and}\qquad\sup_I\ave{u}_I\|v\|_{L^\Phi_I}<\infty,
 \end{equation}
-then every Calder\'on--Zygmund operator $T$ satisfies $\|T(fu)\|_{L^2(v)}\le C\|f\|_{L^2(u)}$. If both weights are bumped on the same interval, that is, if $\sup_I\|u\|_{L^\Phi_I}\|v\|_{L^\Phi_I}<\infty$, the corresponding statement is a theorem \cite{Le13}, \cite{NRTV}. The one-sided conjecture has been confirmed for logarithmic bumps \cite{CRV}, \cite{La}, and the unrefereed preprint \cite{NRV} gives a proof for the class of Young functions described in \cite[Theorem~3.1]{NRV}; separated conditions with entropy bumps are treated in \cite{LS}, \cite{TV}, \cite{RS}. The conjecture is open in the refereed literature; Lerner \cite{Ler22} writes ``This conjecture is still open.'' A recent unrefereed preprint \cite{Zho} claims a proof in $L^2$ for a class of doubling Young functions, through positive dyadic operators, and outlines an argument that removes the doubling assumption; we have not checked it, and nothing in this paper depends on it.
+then every Calder\'on--Zygmund operator $T$ satisfies $\|T(fu)\|_{L^2(v)}\le C\|f\|_{L^2(u)}$. If both weights are bumped on the same interval, that is, if $\sup_I\|u\|_{L^\Phi_I}\|v\|_{L^\Phi_I}<\infty$, the corresponding statement is a theorem \cite{Le13}, \cite{NRTV}. The one-sided conjecture has been confirmed for logarithmic bumps \cite{CRV}, \cite{La}, and the unrefereed preprint \cite{NRV} gives a proof for the class of Young functions described in \cite[Theorem~3.1]{NRV}; separated conditions with entropy bumps are treated in \cite{LS}, \cite{TV}, \cite{RS}. Lerner \cite{Ler22} wrote in 2022: ``This conjecture is still open.'' \emph{Note added in version~1.1 (December 2026).} The conjecture is true for every convex increasing $\Phi$ with \eqref{eq:intPhi}, in every dimension. The first complete proof for all Young functions and all $1<p<\infty$ is due to M.~Pavlov \cite{Pav} (public since 20 December 2026). Before, Y.~Zhou \cite{Zho} (October and November 2026) proved the conjecture for a class of doubling $\Phi$ and outlined the general case. Both are unrefereed preprints. An independent and shorter proof of 21 December 2026 is on the problem sheet \cite{N020}; it works with stopping cubes, not with a Bellman function. Nothing in this paper depends on these proofs.
 
 \subsection{The Bellman approach of Nazarov, Reznikov and Volberg}\label{sec:nrv}
 In \cite{NRV} the conjecture is reduced, by Lerner's theorem and a testing theorem \cite[\S5]{NRV}, to a dyadic inequality, \eqref{eq:glav} below, which is then proved with a Bellman function of the form
@@ -593,7 +594,7 @@ Does \cite[Theorem~9.1]{NRV} hold without the hypothesis (31)? That is, is there
 The proofs above use points with $L<K\,uv$ and the condition (d), neither of which is available in the setting of Question~\ref{q:91}.
 
 \subsection*{Acknowledgments}
-This work was done with Grok Bot and Cursor agents.
+The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \begin{thebibliography}{NRTV}
 
@@ -612,11 +613,17 @@ A.~K.~Lerner, \emph{On an estimate of Calder\'on--Zygmund operators by dyadic po
 \bibitem[Ler22]{Ler22}
 A.~K.~Lerner, \emph{On separated bump conditions for Calder\'on--Zygmund operators}, Proc. Amer. Math. Soc. \textbf{150} (2022), no.~3, 1197--1208, \href{https://doi.org/10.1090/proc/15712}{doi:10.1090/proc/15712}; arXiv:2008.05866. The quotation is from the subsection ``On the separated bump conjecture''.
 
+\bibitem[N020]{N020}
+Curated by Paata Ivanisvili, \emph{The one-sided (separated) bump conjecture}, problem sheet N020 (with proof) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+
 \bibitem[NRTV]{NRTV}
 F.~Nazarov, A.~Reznikov, S.~Treil and A.~Volberg, \emph{A Bellman function proof of the $L^2$ bump conjecture}, J. Anal. Math. \textbf{121} (2013), no.~1, 255--277, \href{https://doi.org/10.1007/s11854-013-0035-9}{doi:10.1007/s11854-013-0035-9}; arXiv:1202.2406.
 
 \bibitem[NRV]{NRV}
 F.~Nazarov, A.~Reznikov and A.~Volberg, \emph{Bellman approach to the one-sided bumping for weighted estimates of Calder\'on--Zygmund operators}, preprint (2013), arXiv:1306.2653. Numbers of sections, statements, equations and pages refer to the fourth arXiv version (18 January 2014).
+
+\bibitem[Pav]{Pav}
+M.~Pavlov, \emph{Entropy packing and the separated Orlicz bump conjecture}, unrefereed preprint, version~1.0 (public since 20 December 2026), Zenodo, DOI 10.5281/zenodo.25449018.
 
 \bibitem[RS]{RS}
 R.~Rahm and S.~Spencer, \emph{Entropy bumps and another sufficient condition for the two-weight boundedness of sparse operators}, Israel J. Math. \textbf{223} (2018), no.~1, 197--204, \href{https://doi.org/10.1007/s11856-017-1613-9}{doi:10.1007/s11856-017-1613-9}.
@@ -625,7 +632,7 @@ R.~Rahm and S.~Spencer, \emph{Entropy bumps and another sufficient condition for
 S.~Treil and A.~Volberg, \emph{Entropy conditions in two weight inequalities for singular integral operators}, Adv. Math. \textbf{301} (2016), 499--548, \href{https://doi.org/10.1016/j.aim.2016.06.021}{doi:10.1016/j.aim.2016.06.021}; arXiv:1408.0385.
 
 \bibitem[Zho]{Zho}
-Y.~Zhou, \emph{The separated {O}rlicz bump theorem in {$L^2$}}, unrefereed preprint (2026), arXiv:2610.35949.
+Y.~Zhou, \emph{The separated {O}rlicz bump theorem in {$L^2$}}, unrefereed preprint (24 October 2026; version~2 of 8 November 2026), arXiv:2610.35949.
 
 \end{thebibliography}
 

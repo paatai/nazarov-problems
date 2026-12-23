@@ -1,0 +1,1 @@
+identity: exact for k = 2..24 (23 cases); L_k^{(-1)}(x)^2 <= x^2 sum_{i<k} L_i^{(-1)}(x)^2 at 159 rational points x <= 39.75, k <= 20: 0 violations, largest quotient 1.000000

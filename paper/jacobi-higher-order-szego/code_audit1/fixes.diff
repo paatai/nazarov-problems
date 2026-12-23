@@ -1,0 +1,97 @@
+--- a/main.tex
++++ b/main.tex
+@@ -39,7 +39,6 @@
+ \DeclareMathOperator{\tr}{tr}
+ \DeclareMathOperator{\dist}{dist}
+ \DeclareMathOperator{\diag}{diag}
+-\DeclareMathOperator{\arcosh}{arcosh}
+ 
+ \begin{document}
+ 
+@@ -50,7 +49,7 @@
+ \keywords{Jacobi matrix, sum rule, higher-order Szeg\H{o} theorem, Killip--Simon theorem, Verblunsky coefficients, critical point, normal form}
+ 
+ \begin{abstract}
+-For a polynomial $A\ge0$, Nazarov, Peherstorfer, Volberg and Yuditskii proved a sum rule for Jacobi matrices $J$ whose spectral side $\Lambda_A(J)$ is the Killip--Simon functional with the additional weight $A$. They expected that $\Lambda_A(J)<\infty$ has a characterization in the spirit of Simon's higher-order Szeg\H{o} conjecture for the unit circle, in which a quadratic condition on the perturbation $\ddj$ of the free matrix plays an important role. We prove the following. If all zeros of $A$ in $[-2,2]$ are double, then $\Lambda_A(J)<\infty$ if and only if the quadratic condition holds and $\ddj\in\ell^4$. If $A$ has a zero of multiplicity at least $4$ in $(-2,2)$, then, apart from one exceptional configuration of the zeros, no condition of the form ``quadratic condition and $\ddj\in\ell^r$'' is a characterization. If $0$ is the only zero and has multiplicity $4$, we find the exact condition; the quadratic condition is needed with a quadratic correction. For coefficients of bounded variation modulo a period we give an exact condition for every $A$. For matrices with spectrum $[-2,2]$ and zeros of multiplicity at most $6$ in $(-2,2)$ and at most $2$ at $\pm2$ it becomes a decomposition of the Verblunsky coefficients into pieces that oscillate at the zeros of $A$, together with one explicit cubic term. Without the cubic term this is Lukic's modification of Simon's conjecture. That the modified conjecture is false in one direction is due to Yan; we show that it fails in both directions, also for real coefficients.
++For a polynomial $A\ge0$, Nazarov, Peherstorfer, Volberg and Yuditskii proved a sum rule for Jacobi matrices $J$ whose spectral side $\Lambda_A(J)$ is the Killip--Simon functional with the additional weight $A$. They expected that $\Lambda_A(J)<\infty$ has a characterization in the spirit of Simon's higher-order Szeg\H{o} conjecture for the unit circle, in which a quadratic condition on the perturbation $\ddj$ of the free matrix plays an important role. We prove the following. If all zeros of $A$ in $[-2,2]$ are double, then $\Lambda_A(J)<\infty$ if and only if the quadratic condition holds and $\ddj\in\ell^4$. If $A$ has a zero of multiplicity at least $4$ in $(-2,2)$, then, apart from one exceptional configuration of the zeros, no condition of the form ``quadratic condition and $\ddj\in\ell^r$'' is a characterization. If $0$ is the only zero and has multiplicity $4$, we find the exact condition; the quadratic condition is needed with a quadratic correction. For coefficients of bounded variation modulo a period we give an exact condition for every $A$. For matrices with spectrum $[-2,2]$ and zeros of multiplicity at most $6$ in $(-2,2)$ and at most $2$ at $\pm2$ it becomes a decomposition of the Verblunsky coefficients into pieces that oscillate at the zeros of $A$ and at $\pm2$, together with one explicit cubic term. Without the cubic term this is Lukic's modification of Simon's conjecture. That the modified conjecture is false in one direction is due to Yan; we show that it fails in both directions, also for real coefficients.
+ \end{abstract}
+ 
+ \maketitle
+@@ -152,7 +151,7 @@
+ \[
+ W_A(\theta)=A(2\cos\theta)\sin^2\theta
+ \]
+-and $w$ is the density of the absolutely continuous part of the measure on the circle. Conversely, if $J$ has the spectrum $[-2,2]$ and $\Lambda_A(J)<\infty$, then $J=J(\alpha)$ for such an $\alpha$, by Rakhmanov's theorem. Let $\theta_k$ be the zeros of $W_A$ in $\R/2\pi\Z$ and let $2m_k$ be their orders. So $m_k=\frac12\mu(2\cos\theta_k)$ if $\theta_k\ne0,\pi$, while $0$ and $\pi$ are always critical, with $m_k=\mu(2)+1$ and $m_k=\mu(-2)+1$.
++and $w$ is the density of the absolutely continuous part of the measure on the circle. Conversely, if $J$ has the spectrum $[-2,2]$ and $\Lambda_A(J)<\infty$, then $J=J(\alpha)$ for such an $\alpha$, by Rakhmanov's theorem \cite[Chapter~9]{Si2}. Let $\theta_k$ be the zeros of $W_A$ in $\R/2\pi\Z$ and let $2m_k$ be their orders. So $m_k=\frac12\mu(2\cos\theta_k)$ if $\theta_k\ne0,\pi$, while $0$ and $\pi$ are always critical, with $m_k=\mu(2)+1$ and $m_k=\mu(-2)+1$.
+ 
+ Lukic \cite{Lu13} showed that \eqref{eq:simon} is false for the critical points $0,\pi$ with multiplicities $2,1$, and he proposed a modified conjecture \cite[Conjecture~1.2]{Lu13}. For the weight $W_A$ and real coefficients it says that
+ \begin{equation}\label{eq:lj}
+@@ -196,9 +195,9 @@
+ For $A=(x-\sqrt2)^6$ one can take $\theta_0=\frac\pi4$ in (a); the critical points are $\pm\frac\pi4,0,\pi$ with the multiplicities $3,3,1,1$. For $A=(2-x)^2(x-1)^4$ one can take $\theta_0=\frac\pi3$ in (b); the critical points are $0,\pm\frac\pi3,\pi$ with the multiplicities $3,2,2,1$. Up to a sequence in $\ell^2$ the correction $\alpha'-\alpha$ is the term \eqref{eq:N3} for the decomposition of $\alpha$. Since $W_A$ is the product in \eqref{eq:simon} times a positive trigonometric polynomial, Theorem~\ref{thm:fail} is also a statement about the unit circle: Lukic's modified conjecture is false in both directions, for real coefficients.
+ 
+ \subsection{Earlier work}
+-\emph{Jacobi matrices.} Without a priori assumptions on the coefficients the following cases were known: $A=1$ (Killip and Simon \cite{KS}), $A=x^2$ (Laptev, Naboko and Safronov \cite[Theorem~1.2]{LNS}), $A=U_l^2$ \cite[Theorem~6.4]{NPVY}, and $A=(4-x^2)^2$ for compact $J-J_0$ (Kupin \cite[Theorem~0.1]{Ku04}). In all of them the condition is \eqref{eq:r2} and $\ddj\in\ell^4$ (for $A=1$ simply $\ddj\in\ell^2$). If all zeros of $A$ in $[-2,2]$ are double and of the form $2\cos\pi r$, $r\in\Q\cap(0,1)$, then $U_l^2\le CA$ near $[-2,2]$ for some $l$, and the implication $\Lambda_A(J)<\infty\Rightarrow\ddj\in\ell^4$ follows from the case $U_l^2$. The equivalence in Theorem~\ref{thm:double}(a) was proved by Laptev, Naboko and Safronov \cite[Theorem~1.1]{LNS} for $A=U_l^2$ if $\ddj\in\ell^3$, and also if $\ddj\in\ell^4$ and $p_n=1$ for all large $n$. Safronov \cite[Theorem~0.1]{Saf} proved it for $\ddj\in\ell^3$ and all squares $A=W^2$ with $A(\pm2)\ne0$, and he suggested to use $J_0+Q$ and $J_0-Q$ together in order to reach $\ell^4$. For $A=(4-x^2)^{2k}$ and first differences in $\ell^2$ the sufficiency of $\ddj\in\ell^{2k+2}$ is contained in Kupin \cite{Ku03}, \cite[Theorem~3 and Corollary~4]{Ku05}, who left the converse open. Gamboa, Nagel and Rouault \cite{GNR} derived sum rules with polynomial weights from large deviations. For other $A$ we have not found explicit conditions on the coefficients that are equivalent to the criterion of \cite{NPVY}. That slowly decaying oscillations of the coefficients with the frequency of $x_0$ can produce exceptional energies at $\pm(x_0^2-2)$ is known, see Lukic \cite[Theorem~1.2]{Lu11}.
++\emph{Jacobi matrices.} Without a priori assumptions on the coefficients the following cases were known: $A=1$ (Killip and Simon \cite{KS}), $A=x^2$ (Laptev, Naboko and Safronov \cite[Theorem~1.2]{LNS}), $A=U_l^2$ \cite[Theorem~6.4]{NPVY}, and $A=(4-x^2)^2$ for compact $J-J_0$ (Kupin \cite[Theorem~0.1]{Ku04}). In all of them the condition is \eqref{eq:r2} and $\ddj\in\ell^4$ (for $A=1$ simply $\ddj\in\ell^2$). If all zeros of $A$ in $[-2,2]$ are double and of the form $2\cos\pi r$, $r\in\Q\cap(0,1)$, then $U_l^2\le CA$ near $[-2,2]$ for some $l$, and the implication $\Lambda_A(J)<\infty\Rightarrow\ddj\in\ell^4$ follows from the case $U_l^2$. The equivalence in Theorem~\ref{thm:double}(a) was proved by Laptev, Naboko and Safronov \cite[Theorem~1.1]{LNS} for $A=U_l^2$ if $\ddj\in\ell^3$, and also if $\ddj\in\ell^4$ and $p_n=1$ for all large $n$. Safronov \cite[Theorem~0.1]{Saf} proved it for $\ddj\in\ell^3$ and all squares $A=W^2$ with $A(\pm2)\ne0$, and he suggested to use $J_0+Q$ and $J_0-Q$ together in order to reach $\ell^4$. For $A=(4-x^2)^{2k}$ and first differences in $\ell^2$ the sufficiency of $\ddj\in\ell^{2k+2}$ is contained in Kupin \cite{Ku03}, \cite[Theorem~3 and Corollary~4]{Ku05}, who left the converse open. Gamboa, Nagel and Rouault \cite{GNR} derived sum rules with polynomial weights from large deviations. For other $A$ we have not found explicit conditions on the coefficients that are equivalent to the criterion of \cite{NPVY}. That $\pm(x_0^2-2)$ are possible exceptional energies for slowly decaying oscillations of the coefficients with the frequency of $x_0$ is known: see Janas and Simonov \cite{JS} and the finite set in Lukic \cite[Theorem~1.2]{Lu11}.
+ 
+-\emph{The unit circle.} Simon proved \eqref{eq:simon} for $\sum m_k=1$ \cite{Si1}, and Simon and Zlato\v{s} for $\sum m_k=2$ \cite{SZ}. Golinskii and Zlato\v{s} \cite[Theorem~1.4]{GZ} proved for all multiplicities that, if $\alpha\in\ell^4$, the integral in \eqref{eq:simon} is finite if and only if the first condition on the right holds; Theorem~\ref{thm:double}(a) is the analogue for Jacobi matrices. Denisov and Kupin \cite{DK} transferred the criterion of \cite{NPVY} to the circle. Lukic disproved \eqref{eq:simon} in general and stated the modified conjecture; he wrote that he was not confident that it is true, because for slowly decaying coefficients combinations of three critical points can be new exceptional points of the measure \cite{Lu11,Lu13}. The modified conjecture is known for one critical point if $(S-e^{-i\theta_1})\alpha\in\ell^2$ \cite[Theorem~1.1]{Lu16}, which is the model for Proposition~\ref{prop:l2diff}. There the exponent is found by means of a test sequence, and Lukic suggests test sequences of Wigner--von Neumann type for several critical points; our use of periodic matrices in Lemmas~\ref{lem:lower} and \ref{lem:zero} is close to this idea. One implication is known for one critical point \cite{Yan18} and, for real coefficients, for the critical points $0,\pi$ with multiplicities $2,1$ \cite[Theorem~9.1]{BSZ}. That it is false is due to Yan \cite{Yan26} (unrefereed preprint): for the critical points $0,\frac\pi2$ with multiplicities $3,3$ he gives a sequence that has the decomposition although the integral is $-\infty$. After a rotation and multiplication by a constant of modulus $1$ his sequence is the sequence $\alpha$ in Theorem~\ref{thm:fail}(a) for $\theta_0=\frac\pi4$ and $s=\frac3{20}$.
++\emph{The unit circle.} Simon proved \eqref{eq:simon} for $\sum m_k=1$ \cite{Si1}, and Simon and Zlato\v{s} for $\sum m_k=2$ \cite{SZ}. Golinskii and Zlato\v{s} \cite[Theorem~1.4]{GZ} proved for all multiplicities that, if $\alpha\in\ell^4$, the integral in \eqref{eq:simon} is finite if and only if the first condition on the right holds; Theorem~\ref{thm:double}(a) is the analogue for Jacobi matrices. Denisov and Kupin \cite{DK} transferred the criterion of \cite{NPVY} to the circle. Lukic disproved \eqref{eq:simon} in general and stated the modified conjecture; he wrote that he was not confident that it is true, because for slowly decaying coefficients combinations of three critical points can be new exceptional points of the measure \cite{Lu11,Lu13}. The modified conjecture is known for one critical point if $(S-e^{-i\theta_1})\alpha\in\ell^2$ \cite[Theorem~1.1]{Lu16}, which is the model for Proposition~\ref{prop:l2diff}. There the exponent is found by means of a test sequence, and Lukic suggests test sequences of Wigner--von Neumann type for several critical points; our use of periodic matrices in Lemmas~\ref{lem:lower} and \ref{lem:zero} is close to this idea. One implication is known for one critical point \cite{Yan18} and, for real coefficients, for the critical points $0,\pi$ with multiplicities $2,1$ \cite[Theorem~9.1]{BSZ}. The other implication for one critical point is claimed in an unrefereed preprint of Piao \cite{Pi}. Conditional equivalences for several critical points, under additional $\ell^p$ assumptions on differences of $\alpha$, are in Du \cite{Du}. That it is false is due to Yan \cite{Yan26} (unrefereed preprint): for the critical points $0,\frac\pi2$ with multiplicities $3,3$ he gives a sequence that has the decomposition although the integral is $-\infty$. After a rotation and multiplication by a constant of modulus $1$ his sequence is the sequence $\alpha$ in Theorem~\ref{thm:fail}(a) for $\theta_0=\frac\pi4$ and $s=\frac3{20}$.
+ 
+ As far as we know, the following is new: Theorem~\ref{thm:double} for general $A$, Theorems~\ref{thm:higher}--\ref{thm:cubic}, Propositions~\ref{prop:l2diff} \textup{(}for general $A$\textup{)} and \ref{prop:noexp}, and in Theorem~\ref{thm:fail} the failure of necessity, the statements for Jacobi matrices and part (b).
+ 
+@@ -641,7 +640,7 @@
+ \begin{equation}\label{eq:H3}
+ \|\nabla^2X_{\pm1}\|_2+\|\nabla X_\zeta\|_2\le C\Bigl(\sum_jX_j(a(S)X)_j\Bigr)^{1/2}\le C\Gamma(x)^{1/2}\quad(\zeta\in Z_0),\qquad\|X_\zeta\|_4\le C_\epsilon\Gamma(x)^{1/4}\quad(\zeta\in Z),
+ \end{equation}
+-and $\|\nabla X_{\pm1}\|_4^2\le C_\epsilon\|x\|_\infty\Gamma(x)^{1/2}$ by \eqref{eq:GN}. We insert $V=(X_\zeta-B_\zeta)_\zeta$ in $T_{\mathrm{res}}(V)$ and in $\sum_jQ_A(y^{V(j)})$ and expand. Every term with a factor $B_\zeta$ is $\approx0$: we move the differences away from $B_\zeta$ by summation by parts; then the term is at most $\|B_\zeta\|_2$ times the $\ell^2$-norm of a product of the type $X_\zeta\nabla^2X_{\pm1}$, $(\nabla X_{\pm1})^2$, $X_\zeta\nabla X_{\zeta'}$, $X_{\zeta}X_{\zeta'}X_{\zeta''}$, or of such a product with further factors $B$ in place of $X$, and by \eqref{eq:H3} and \eqref{eq:GN} these norms are at most $C_\epsilon\|x\|_\infty^{1/2}\Gamma(x)^{1/2}$. So in \eqref{eq:H1} we may replace $V(j)$ by $X(j)=(X_\zeta(j))_\zeta$.
++and $\|\nabla X_{\pm1}\|_4^2\le C_\epsilon\|x\|_\infty\Gamma(x)^{1/2}$ by \eqref{eq:GN}. We insert $V=(X_\zeta-B_\zeta)_\zeta$ in $T_{\mathrm{res}}(V)$ and in $\sum_jQ_A(y^{V(j)})$ and expand. Every term with a factor $B_\zeta$ is $\approx0$: we move the differences away from $B_\zeta$ by summation by parts; then the term is at most $\|B_\zeta\|_2$ times the $\ell^2$-norm of a product of the type $X_\zeta\nabla^2X_{\pm1}$, $(\nabla X_{\pm1})^2$, $X_\zeta\nabla X_{\zeta'}$, $X_{\zeta}X_{\zeta'}X_{\zeta''}$, or of such a product with further factors $B$ in place of $X$, and by the bounds for $B_\zeta$, \eqref{eq:H3} and \eqref{eq:GN} these norms are at most $C_\epsilon\|x\|_\infty^{1/2}\Gamma(x)^{1/2}$. So in \eqref{eq:H1} we may replace $V(j)$ by $X(j)=(X_\zeta(j))_\zeta$.
+ 
+ \emph{Lower bound.} By \eqref{eq:H1}, \eqref{eq:H2} and Lemma~\ref{lem:lower}, up to terms $\approx0$,
+ \begin{multline*}
+@@ -758,15 +757,15 @@
+ \end{proof}
+ 
+ \begin{lemma}\label{lem:interp}
+-Let $u$ be a finitely supported real sequence, let $\pi$ be a real sequence with $|\pi_n|\le2$ that is constant outside a finite set, and $\mu_n=\pi_n(u_{n+1}-u_n)$. Then $\sum|\mu_n|^3\le C\sum\bigl(|u_n|^6+|\pi_{n+1}-\pi_n|^6+|\mu_{n+1}-\mu_n|^2\bigr)$. In particular, if $u\in\ell^6$ and $(S\mp1)^2u\in\ell^2$ for a sequence $u=(u_n)_{n\ge n_0}$, then $(S\mp1)u\in\ell^3$.
++Let $u$ be a finitely supported real sequence, let $\varpi$ be a real sequence with $|\varpi_n|\le2$ that is constant outside a finite set, and $\mu_n=\varpi_n(u_{n+1}-u_n)$. Then $\sum|\mu_n|^3\le C\sum\bigl(|u_n|^6+|\varpi_{n+1}-\varpi_n|^6+|\mu_{n+1}-\mu_n|^2\bigr)$. In particular, if $u\in\ell^6$ and $(S\mp1)^2u\in\ell^2$ for a sequence $u=(u_n)_{n\ge n_0}$, then $(S\mp1)u\in\ell^3$.
+ \end{lemma}
+ 
+ \begin{proof}
+ Let $\phi(t)=|t|t$, so $|\phi(t)-\phi(s)|\le2(|t|+|s|)|t-s|$. Summation by parts gives
+ \[
+-\sum|\mu_n|^3=\sum\phi(\mu_n)\pi_n(u_{n+1}-u_n)=\sum u_n\bigl[\phi(\mu_{n-1})\pi_{n-1}-\phi(\mu_n)\pi_n\bigr],
++\sum|\mu_n|^3=\sum\phi(\mu_n)\varpi_n(u_{n+1}-u_n)=\sum u_n\bigl[\phi(\mu_{n-1})\varpi_{n-1}-\phi(\mu_n)\varpi_n\bigr],
+ \]
+-and the bracket is at most $4(|\mu_{n-1}|+|\mu_n|)|\mu_{n-1}-\mu_n|+|\pi_{n-1}-\pi_n|\mu_n^2$. Let $t=\|\mu\|_3$. By H\"older's inequality ($\frac16+\frac13+\frac12=1$ and $\frac16+\frac16+\frac23=1$) $t^3\le8\|u\|_6\|\nabla\mu\|_2\,t+\|u\|_6\|\nabla\pi\|_6\,t^2$. So $t^3\le C(\|u\|_6\|\nabla\mu\|_2)^{3/2}$ or $t^3\le C(\|u\|_6\|\nabla\pi\|_6)^3$, and Young's inequality gives the first claim. For the second one with the upper sign take $\pi=1$ and $\chi u$ instead of $u$, where $\chi=0$ for $n\le n_0$, $\chi=1$ on $[n_0+1,R]$, $\chi=0$ for $n\ge2R$, and $\chi$ is linear on $[R,2R]$. Since $u$ is bounded, $\|\nabla^2(\chi u)\|_2\le\|\nabla^2u\|_2+C$ uniformly in $R$. Let $R\to\infty$. For the lower sign apply this to $(-1)^nu_n$.
++and the bracket is at most $4(|\mu_{n-1}|+|\mu_n|)|\mu_{n-1}-\mu_n|+|\varpi_{n-1}-\varpi_n|\mu_n^2$. Let $t=\|\mu\|_3$. By H\"older's inequality ($\frac16+\frac13+\frac12=1$ and $\frac16+\frac16+\frac23=1$) $t^3\le8\|u\|_6\|\nabla\mu\|_2\,t+\|u\|_6\|\nabla\varpi\|_6\,t^2$. So $t^3\le C(\|u\|_6\|\nabla\mu\|_2)^{3/2}$ or $t^3\le C(\|u\|_6\|\nabla\varpi\|_6)^3$, and Young's inequality gives the first claim. For the second one with the upper sign take $\varpi=1$ and $\chi u$ instead of $u$, where $\chi=0$ for $n\le n_0$, $\chi=1$ on $[n_0+1,R]$, $\chi=0$ for $n\ge2R$, and $\chi$ is linear on $[R,2R]$. Since $u$ is bounded, $\|\nabla^2(\chi u)\|_2\le\|\nabla^2u\|_2+C$ uniformly in $R$. Let $R\to\infty$. For the lower sign apply this to $(-1)^nu_n$.
+ \end{proof}
+ 
+ \subsection{The two-sided inequality}
+@@ -1098,12 +1097,18 @@
+ \bibitem{DK}
+ S.~A.~Denisov and S.~Kupin, \emph{Asymptotics of the orthogonal polynomials for the Szeg\H{o} class with a polynomial weight}, J. Approx. Theory \textbf{139} (2006), no.~1--2, 8--28.
+ 
++\bibitem{Du}
++Z.~Du, \emph{Sum rules and Simon spectral gem problem on higher order Szeg\H{o} theorems}, preprint, 2023, arXiv:2312.01323.
++
+ \bibitem{GNR}
+ F.~Gamboa, J.~Nagel and A.~Rouault, \emph{Sum rules via large deviations: extension to polynomial potentials and the multi-cut regime}, J. Funct. Anal. \textbf{282} (2022), no.~3, 109307; arXiv:2004.13566.
+ 
+ \bibitem{GZ}
+ L.~Golinskii and A.~Zlato\v{s}, \emph{Coefficients of orthogonal polynomials on the unit circle and higher-order Szeg\H{o} theorems}, Constr. Approx. \textbf{26} (2007), no.~3, 361--382; arXiv:math/0509192.
+ 
++\bibitem{JS}
++J.~Janas and S.~Simonov, \emph{A Weyl--Titchmarsh type formula for a discrete Schr\"odinger operator with Wigner--von Neumann potential}, Studia Math. \textbf{201} (2010), no.~2, 167--189; arXiv:1003.3319.
++
+ \bibitem{KS}
+ R.~Killip and B.~Simon, \emph{Sum rules for Jacobi matrices and their applications to spectral theory}, Ann. of Math. (2) \textbf{158} (2003), no.~1, 253--321.
+ 
+@@ -1131,6 +1136,9 @@
+ \bibitem{NPVY}
+ F.~Nazarov, F.~Peherstorfer, A.~Volberg and P.~Yuditskii, \emph{On generalized sum rules for Jacobi matrices}, Int. Math. Res. Not. \textbf{2005}, no.~3, 155--186; arXiv:math/0311469 (numbering as in version~3 on arXiv).
+ 
++\bibitem{Pi}
++D.~Piao, \emph{Necessary conditions for single-critical-point higher-order Szeg\H{o} sum rules in OPUC}, unrefereed preprint, 2026, arXiv:2605.06722.
++
+ \bibitem{Saf}
+ O.~Safronov, \emph{The spectral measure of a Jacobi matrix in terms of the Fourier transform of the perturbation}, Ark. Mat. \textbf{42} (2004), no.~2, 363--377.
+ 

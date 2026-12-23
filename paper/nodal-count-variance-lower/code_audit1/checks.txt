@@ -1,0 +1,12 @@
+Curated by Paata Ivanisvili
+Output of checks.py
+harmonics n=20: Q_L/(4 pi L^2/(2n+1)) = 0.999999999998
+harmonics n=80: Q_L/(4 pi L^2/(2n+1)) = 0.999999999993
+harmonics n=200: Q_L/(4 pi L^2/(2n+1)) = 0.999999999982
+sum of degrees 0..60: Q_L D_L/(4 pi L^2) = 0.999999999906, sup |K|(1+d) = 3.093, L|K(antipode)| = 0.984
+sum of degrees 30..60: Q_L D_L/(4 pi L^2) = 0.999999999932, sup |K|(1+d) = 6.092, L|K(antipode)| = 1.935
+sum of degrees 75..150: Q_L D_L/(4 pi L^2) = 0.999999999632, sup |K|(1+d) = 2.336, L|K(antipode)| = 0.664
+claims (3.3) and the bound of the sum by omega_p: 3000 of 3000 configurations
+Lemma 2.5: violations 0
+Lemma 7.5: violations 0
+J_0(3) = -0.2601, phi(1/2)/144 = 0.00244

@@ -1,0 +1,7 @@
+--- ./indep own_table.bin r 1e9 7   (2.5 degrees, all subdomains, 13:42-14:04 PT)
+UNSETTLED -0.001173 -0.001173 -0.001106 0.656067 0.671814
+random subdomains: 32768 of 32768 processed, settled 32767 (24313 at once)
+boxes 20350021, unsettled 1; outside 1904733, Minkowski-Radon 189537, Lemma A 196046, no window 999363, P<N 6901708; largest P/N 1.0000, smallest side 0.00016, time 725 s
+--- the subdomain of the open box, 1.25 degrees (-DGRID=144)
+subdomain [-0.1399,0.0881]x[-0.1399,0.0881]x[-0.1029,0.0000]x[0.6250,0.7500]x[0.6250,0.7500] (angles in units of pi), 144 cells: settled
+boxes 47327, unsettled 0; outside 5924, Minkowski-Radon 0, Lemma A 0, no window 0, P<N 17740; largest P/N 1.0000, smallest side 0.013, time 4 s

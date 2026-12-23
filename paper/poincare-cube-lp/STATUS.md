@@ -1,3 +1,23 @@
+## Version 2.2, revision 1 (22 December 2026, 09:16 PT): range of a quoted theorem; no theorem changed. FINAL
+
+§1.2, "Boolean functions", quoted Theorem 1.10 of Durcik–Ivanisvili–Roos (‖∇f‖_p ≥ ‖f − 𝔼f‖_p for Boolean f and all p ≥ 1.00114). For p ≥ 5 this inequality is false (one point of Ω₂). The passage now states it for 1 ≤ p ≤ 2,
+with a short proof from the case p = 1, and names the range in which the quoted statement fails. This is a remark on the literature; no result of the paper uses it. No theorem, proof or number of the paper changed.
+Exact old and new text: `REVISIONS.md`, last section. **The new sentences were not read by the paper auditors.** Origin: `catalog/recheck/sheetcheck_f.md`, Section 3, item 9; the counterexample and the chain of inequalities
+were checked a second time, by hand and for all Boolean functions with n ≤ 4.
+`main.tex` md5 `bb4fa51b662fc88aa182d8de4eae041a`, `main.pdf` md5 `904503c70c0f7e2131cfa4d9897e3703`, 22 pages; no warnings, no overfull boxes, no undefined references; the eight underfull lines in the file list of §10 as before, and one page with slightly stretched spacing.
+
+## Version 2.2 (2026-12-21 23:08 PT; Problem 1.10 has been answered)
+
+**Version 2.2 (one sentence of the abstract, two notes, two references).** The abstract, §1.6 and §9 now say that Problem 1.10 has been answered, with p₀ = 4/3, by Theorem 1 of `paper/cube-poincare-duality`. No theorem, proof or number changed. Exact old and new text: `REVISIONS.md`, section "Version 2.2".
+`main.tex` md5 `77307757927cd193647b7a3a2926a38d`, `main.pdf` md5 `93c6bb43e6381ff7fc12255327690ece`, 22 pages; clean log. The paper stays FINAL.
+
+## Version 2.1 (2026-12-21 22:45 PT; status of the case p = 1): FINAL
+
+**Version 2.1 (two sentences, two references, acknowledgment line).** §1.2 said that κ₁ = √(2/π) is widely believed and that the sharp constant at p = 1 for real-valued f is not known. The equality has been
+proved since (Tomar; Han–Wang; preprints of 2026, proof checked independently twice by this project, sheet N206). The two sentences now say so, with the references [Tom26] and [HW26]; the acknowledgment is the
+sentence prescribed for new versions. No theorem, proof or number changed. Exact old and new text: `REVISIONS.md`, section "Version 2.1". `main.tex` md5 `cf47b0ab7aee2e222db0730f8a9303c8`,
+`main.pdf` md5 `7b46b3aeaecbc64b7099f16166f6e102`, 21 pages; clean log. The paper stays FINAL.
+
 ## Version 2: FINAL (2026-12-10 14:35 UTC) — both v2 auditors confirmed revision 1 (PASS, PASS)
 
 Audit 1 confirmation (`AUDIT_paper_1_v2.md`): PASS — R1 verbatim, R2 and R3 in substance; 'Theorem 8.1 and' matches the credits; the 'other constants' clause accurate

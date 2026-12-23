@@ -1,0 +1,18 @@
+1. inequality (3.1), Theorem 1 (a): random polytopes, incl. flat and needle-like ones
+  d=2  min (rhs-lhs of (3.1), normalized) = 1.53e-02;  largest <b-i,v>/((d-1)/d w) = 0.9703
+  d=3  min (rhs-lhs of (3.1), normalized) = 1.98e-01;  largest <b-i,v>/((d-1)/d w) = 0.7406
+  d=4  min (rhs-lhs of (3.1), normalized) = 6.34e-01;  largest <b-i,v>/((d-1)/d w) = 0.5333
+  d=5  min (rhs-lhs of (3.1), normalized) = 9.78e-01;  largest <b-i,v>/((d-1)/d w) = 0.3688
+2. optimality: the bodies K_eps (ball replaced by a polytope inside, d=2,3,4)
+  d=2 eps=0.30  r/eps^2=0.9999 |i|=2.1e-04  <b-i,e1>/w = 0.4225   (limit 0.5000)
+  d=2 eps=0.10  r/eps^2=1.0000 |i|=3.9e-05  <b-i,e1>/w = 0.4917   (limit 0.5000)
+  d=2 eps=0.03  r/eps^2=1.0000 |i|=2.1e-05  <b-i,e1>/w = 0.4993   (limit 0.5000)
+  d=2 eps=0.01  r/eps^2=1.0000 |i|=2.2e-11  <b-i,e1>/w = 0.4999   (limit 0.5000)
+  d=3 eps=0.30  r/eps^2=0.9985 |i|=4.4e-03  <b-i,e1>/w = 0.5214   (limit 0.6667)
+  d=3 eps=0.10  r/eps^2=0.9998 |i|=2.4e-03  <b-i,e1>/w = 0.6197   (limit 0.6667)
+  d=3 eps=0.03  r/eps^2=1.0000 |i|=7.4e-04  <b-i,e1>/w = 0.6513   (limit 0.6667)
+  d=3 eps=0.01  r/eps^2=1.0000 |i|=3.4e-05  <b-i,e1>/w = 0.6615   (limit 0.6667)
+  d=4 eps=0.30  r/eps^2=0.9909 |i|=2.9e-02  <b-i,e1>/w = 0.5798   (limit 0.7500)
+  d=4 eps=0.10  r/eps^2=0.9991 |i|=9.2e-03  <b-i,e1>/w = 0.7014   (limit 0.7500)
+  d=4 eps=0.03  r/eps^2=0.9999 |i|=1.9e-03  <b-i,e1>/w = 0.7364   (limit 0.7500)
+  d=4 eps=0.01  r/eps^2=1.0000 |i|=7.3e-04  <b-i,e1>/w = 0.7454   (limit 0.7500)

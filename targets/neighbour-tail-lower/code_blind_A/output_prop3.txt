@@ -1,0 +1,15 @@
+r=0.90 x_s=1.500925 r x_s=1.35083 (arctan(4/r)=1.34948) x_b=1.748260 E=19.6958 V_yy=16.5671 y0=-4.36192 in [-4.4444,-1.1111], 1/(1+2E)=0.0248
+   min V_y/tanh(ry) on x>=x_s, y>0: 0.9000  min V_x/y^2.. on x=x_s: 3.9999
+   identity V_y: max rel. error 1.5e-15
+   identity V_x: max rel. error 6.3e-16
+   y'(0) numerically -4.36192
+r=0.95 x_s=1.409881 r x_s=1.33939 (arctan(4/r)=1.33762) x_b=1.657119 E=15.7546 V_yy=16.5979 y0=-4.11339 in [-4.2105,-1.0526], 1/(1+2E)=0.0308
+   min V_y/tanh(ry) on x>=x_s, y>0: 0.9499  min V_x/y^2.. on x=x_s: 3.9999
+   identity V_y: max rel. error 2.6e-15
+   identity V_x: max rel. error 9.6e-16
+   y'(0) numerically -4.11339
+r=1.00 x_s=1.328074 r x_s=1.32807 (arctan(4/r)=1.32582) x_b=1.575229 E=12.9170 V_yy=16.6273 y0=-3.88820 in [-4.0000,-1.0000], 1/(1+2E)=0.0373
+   min V_y/tanh(ry) on x>=x_s, y>0: 0.9998  min V_x/y^2.. on x=x_s: 3.9999
+   identity V_y: max rel. error 2.1e-15
+   identity V_x: max rel. error 3.6e-16
+   y'(0) numerically -3.88820

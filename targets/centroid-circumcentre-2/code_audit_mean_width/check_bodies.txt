@@ -1,0 +1,4 @@
+d=3: largest |g-o|/(kappa_d wbar) = 0.9147 (claimed < 1); largest |g-o|/R = 0.5595 (C_d = 0.6025); Theorem 2 (a): smallest slack 0.143; smallest M(K)-sum lam J over the bodies with r > 1: 0.0950 (9 = no such body)
+d=4: largest |g-o|/(kappa_d wbar) = 0.9506 (claimed < 1); largest |g-o|/R = 0.6044 (C_d = 0.6954); Theorem 2 (a): smallest slack 0.086; smallest M(K)-sum lam J over the bodies with r > 1: 0.1209 (9 = no such body)
+d=5: largest |g-o|/(kappa_d wbar) = 0.8124 (claimed < 1); largest |g-o|/R = 0.6698 (C_d = 0.7540); Theorem 2 (a): smallest slack 1.906; smallest M(K)-sum lam J over the bodies with r > 1: 0.1189 (9 = no such body)
+d=6: largest |g-o|/(kappa_d wbar) = 0.6657 (claimed < 1); largest |g-o|/R = 0.6454 (C_d = 0.7950); Theorem 2 (a): smallest slack 5.667; smallest M(K)-sum lam J over the bodies with r > 1: 9.0000 (9 = no such body)

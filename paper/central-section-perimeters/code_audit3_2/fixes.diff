@@ -1,0 +1,55 @@
+--- a/main_v2.tex	2026-12-22 17:36:19.183766763 +0000
++++ b/main_v2.tex	2026-12-22 17:36:19.183766763 +0000
+@@ -80,7 +80,7 @@
+ \item \emph{All dimensions; analytic families.} Rusu conjectured \cite[Conjecture~2]{Rus08} that an origin-symmetric convex body $K\subset\R^n$ is the ball $B$ if, for some $k$ with $2\le k\le n-1$, the boundaries of all $k$-dimensional central sections of $K$ have the same $(k-1)$-dimensional measure as those of $B$. She proved an infinitesimal version \cite[Theorem~7]{Rus08}: if $\rho_t=1+\sum_{m\ge1}\rho_mt^m$ converges absolutely in $C^1(S^{n-1})$, the star bodies $K_t\subset\R^n$ with these radial functions are origin-symmetric, and, for some $k$, all $k$-dimensional central sections of $K_t$ have the same boundary measure as those of $B$, then $\rho_t\equiv1$.
+ \item \emph{Polytopes.} Yaskin \cite{Yas10}: two origin-symmetric convex polytopes in $\R^n$ whose $k$-dimensional central sections have equal boundary measures, $2\le k\le n-1$, coincide. He notes \cite[\S1]{Yas10} that ``it is not known whether the uniqueness holds if one of the bodies is the Euclidean ball.''
+ \item \emph{Without symmetry.} Ryabogin and Yaskin \cite[Theorem~2.4]{RY13} constructed non-congruent convex bodies in $\R^n$ that contain the origin in their interiors and whose $k$-dimensional central sections have the same intrinsic volumes. So origin symmetry cannot be dropped from (U).
+-\item \emph{Largest sections.} According to an unrefereed manuscript \cite{He26} there are smooth convex bodies, arbitrarily close to the ball but not balls, for which the largest perimeter of a section parallel to $u^\perp$ is the same for all $u$. This does not concern (E). If $K$ is origin-symmetric and $A$ is a section parallel to $u^\perp$, then $\frac12(A-A)\subset K\cap u^\perp$ has the same perimeter as $A$, so the largest perimeter is that of the central section. By Theorem~\ref{thm1} the bodies of \cite{He26} that are close enough to the ball have no centre of symmetry.
++\item \emph{Largest sections.} According to an unrefereed manuscript \cite{He26} there are smooth convex bodies, arbitrarily close to the ball but not balls, for which the largest perimeter of a section parallel to $u^\perp$ is the same for all $u$. This does not concern (E). If $K$ is an origin-symmetric convex body and $A$ is a section parallel to $u^\perp$, then $\frac12(A-A)\subset K\cap u^\perp$ has the same perimeter as $A$, so the largest perimeter is that of the central section. By Theorem~\ref{thm1} the bodies of \cite{He26} that are close enough to the ball have no centre of symmetry.
+ \item \emph{Status.} Gardner's update of September 2026 \cite{Gar26}, report on Problem~7.6: ``The problem as stated, in all its versions, is still open.''
+ \end{itemize}
+ The linearization at the ball is the Funk transform, which is injective on even functions. But convex bodies that are close to the ball in the Hausdorff metric may have edges and vertices. For such bodies the terms of the perimeter that are linear and quadratic in $\rho_K-1$ can have the same size, so the local question is not a small perturbation of the linear one.
+@@ -109,14 +109,14 @@
+ Away from the ball we have an answer for a class of bodies. A \emph{zonoid} is a limit, in the Hausdorff metric, of finite Minkowski sums of segments; for an origin-symmetric convex body $K$ let $K^\circ$ be its polar body.
+ 
+ \begin{mainthm}[polars of zonoids]\label{thm3}
+-Let $K\subset\R^3$ be an origin-symmetric convex body whose polar body $K^\circ$ is a zonoid. If $\per_K$ is constant, then $K$ is a ball. Moreover, there is $\eps'>0$ such that $K=B$ for every origin-symmetric convex body $K\subset\R^3$ with $\per_K\equiv2\pi$ whose Hausdorff distance from some body with this property is at most $\eps'$.
++Let $K\subset\R^3$ be an origin-symmetric convex body whose polar body $K^\circ$ is a zonoid. If $\per_K$ is constant, then $K$ is a ball. Moreover, there is $\eps'>0$ with the following property. Let $K,L\subset\R^3$ be origin-symmetric convex bodies whose Hausdorff distance is at most $\eps'$. If $\per_K\equiv2\pi$ and $L^\circ$ is a zonoid, then $K=B$.
+ \end{mainthm}
+ 
+ The polar body $K^\circ$ is a zonoid if and only if $K$ is the unit ball of a three-dimensional subspace of $L^1$ \cite{Bol69,Kol05}. The class contains all ellipsoids, the unit balls of $\ell_p^3$ for $1\le p\le2$, and the polars of zonotopes, for example the octahedron and the cuboctahedron. One half of the proof works for every body with constant section perimeters. Let $\avg$ denote the mean over the sphere. If $K$ is an origin-symmetric convex body with $\per_K\equiv2\pi$, then
+ \begin{equation}\label{eq:half}
+ \avg\frac1{\rho_K}\le1+\frac12\avg|\nabla\log\rho_K|^2,\qquad\text{with equality only for }K=B
+ \end{equation}
+-(Proposition~\ref{prop:half}). For polars of zonoids the opposite inequality is true. So in (E) only the opposite inequality is missing for a general convex body.
++(Proposition~\ref{prop:half}). If, in addition, $K^\circ$ is a zonoid, then the opposite inequality is true. So in (E) only the opposite inequality is missing for a general convex body.
+ 
+ \subsection{Further results}\label{sec:results}
+ The next results concern explicit constants, bodies of revolution, and the role of convexity. A \emph{star body} is a compact set that is star-shaped with respect to the origin and has a positive continuous radial function (\S\ref{sec:star}). Let $\sigb$ be the normalized surface measure on $\Sp$, $\|\nabla h\|_\infty=\sup|\nabla h|$ and $\|\nabla^2h\|_\infty=\sup|\nabla^2h|$ for $h\in C^2(\Sp)$, and let $\per_\rho$ be the perimeter function of the star body with radial function~$\rho$.
+@@ -152,7 +152,7 @@
+ 
+ \begin{corL}{B.1}\label{corB1}
+ \begin{enumerate}
+-\item[(a)] Every origin-symmetric convex body of revolution all of whose central sections have the same perimeter is a ball. More generally, if $K$ is such a body and all central sections by planes making an angle less than $\arcsin s_1$ with the plane orthogonal to the axis have the same perimeter, then $K$ coincides with a ball inside the double cone $\{x:|\langle x,e\rangle|<s_1|x|\}$, $e$ a unit vector on the axis.
++\item[(a)] Every origin-symmetric convex body of revolution all of whose central sections have the same perimeter is a ball. More generally, if $K$ is an origin-symmetric convex body of revolution and all central sections by planes making an angle less than $\arcsin s_1$ with the plane orthogonal to the axis have the same perimeter, then $K$ coincides with a ball inside the double cone $\{x:|\langle x,e\rangle|<s_1|x|\}$, $e$ a unit vector on the axis.
+ \item[(b)] An origin-symmetric star body of revolution whose radial function is $C^1$ on $\Sp$ minus the two poles, and all of whose central sections have the same perimeter, is a ball.
+ \end{enumerate}
+ \end{corL}
+@@ -605,7 +605,7 @@
+ \begin{equation}\label{eq:semiconcave}
+ (z\circ\gamma)''=-\frac{\nu''}\nu+\Big(\frac{\nu'}\nu\Big)^2\le1+G^2
+ \end{equation}
+-in the sense of distributions; that is, $z(\gamma(t))-\frac12(1+G^2)t^2$ is concave. These statements did not use the normalization of $z$ or any property of the sections, and they hold for every origin-symmetric convex body $K$ with $(1-\eps)rB\subset K\subset(1+\eps)rB$.
++in the sense of distributions; that is, $z(\gamma(t))-\frac12(1+G^2)t^2$ is concave. The estimates \eqref{eq:slope} and \eqref{eq:semiconcave} do not use the normalization of $z$ or any property of the sections. They hold for every origin-symmetric convex body $K$ with $(1-\eps)rB\subset K\subset(1+\eps)rB$, $\eps\le\frac1{40}$.
+ 
+ \emph{Mollification.} For $0<\delta\le1$ let $\chi_\delta\ge0$ be a smooth function on $SO(n)$ with $\int\chi_\delta(h)\dd h=1$, with support in $\{\|h-1\|\le\delta\}$ and with $\int|\nabla\chi_\delta|\le C/\delta$. For a Lipschitz function $a$ on $S$ let $a_\delta(x)=\int a(hx)\chi_\delta(h)\dd h$. Then $a_\delta\in C^\infty(S)$ and $\nabla a_\delta(x)=\int h^{-1}\nabla a(hx)\,\chi_\delta(h)\dd h$. The function $N_\delta$ is again the restriction of a norm, so $1/N_\delta$ is the radial function of a smooth origin-symmetric convex body $K_\delta$. As $\delta\to0$, the functions $\log\rho_{K_\delta}=-\log N_\delta$ tend to $z$ uniformly, and their gradients tend to $\nabla z$ in $L^2(S)$. Moreover
+ \begin{equation}\label{eq:moll}
+@@ -1059,7 +1059,7 @@
+ \end{proof}
+ 
+ \begin{remark}
+-The hypothesis on $K^\circ$ is used only for $\nu\ge0$. If $1/\rho_K$ is smooth, there is a signed measure $\nu$ with a smooth density, and the proof shows that $K=B$ if $\per_K\equiv2\pi$ and $\int_{\Sp}\big(\per_K(u)-\int_{C_u}\rho_K\dd t\big)\dd\nu(u)\ge0$. So for a body with constant section perimeters that is not a ball this integral is negative.
++The hypothesis on $K^\circ$ is used only for $\nu\ge0$. If $1/\rho_K$ is smooth, there is a signed measure $\nu$ with a smooth density, and the proof shows that $K=B$ if $\per_K\equiv2\pi$ and $\int_{\Sp}\big(\per_K(u)-\int_{C_u}\rho_K\dd t\big)\dd\nu(u)\ge0$. So this integral is negative if $1/\rho_K$ is smooth, $\per_K\equiv2\pi$ and $K\ne B$.
+ \end{remark}
+ 
+ \section{Open questions}\label{sec:open}

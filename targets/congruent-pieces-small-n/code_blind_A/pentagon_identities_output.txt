@@ -1,0 +1,1 @@
+pentagons checked: 5000  maximal error in the three identities: 1.4e-14

@@ -1,0 +1,14 @@
+Curated by Paata Ivanisvili
+
+Complements to N109 (Bonnesen's question). Time: 2026-12-22 02:29 PT.
+
+Claims
+1. For 1 <= k <= d-1, d >= 3, convex bodies in R^d are not determined, up to isometries, by the volumes of their maximal k-dimensional sections and of their projections on k-dimensional subspaces
+   (k = 2 and k >= 4 use Theorem 1 of targets/constant-sections-projections, which is under audit; k = 1 is elementary; k = 3 uses the published theorem of Nazarov, Ryabogin and Zvavitch in R^4).
+2. For d >= 3, d != 4, every neighbourhood of the ball contains a one-parameter family of pairwise non-congruent smooth convex bodies with the same M and the same P (same dependence).
+3. Real-analytic bodies of revolution (positive curvature) in R^d, d >= 3, are determined by M and P up to isometries; for C^infinity bodies of revolution equal data force H_2(y) = H_1(+-y)+by to infinite order
+   at the equator. So C^infinity is sharp in the counterexample. (Independent of the audit.)
+4. Stronger version of N109 (central sections A in addition), odd d: smooth bodies of revolution near the ball with equal A, M, P satisfy K_2 = K_1 or K_2 = -K_1 if the difference and the sum of their odd parts
+   satisfy bounds |.|_{C^k} <= C_k |.|_{C^0}; in particular there are no non-trivial pairs in smooth one-parameter families through the ball. (Independent of the audit.) The stronger version in general stays open.
+
+md5 of constructor_A.md: cd422922d22f4d7330a6902b01553231

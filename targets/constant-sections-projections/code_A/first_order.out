@@ -1,0 +1,38 @@
+Curated by Paata Ivanisvili
+
+d=3: (mean beta_*)'(1) = 184/25575 = 0.007195
+   z=0.50  X: -0.053206 (formula -0.053206)   n: 0.192939 (formula 0.192939)
+   z=0.70  X: -0.000000 (formula 0.000000)   n: 0.010483 (formula 0.010483)
+   z=0.85  X: 0.124269 (formula 0.124269)   n: 1.833566 (formula 1.833566)
+   z=0.97  X: 0.215293 (formula 0.215293)   n: 2.165051 (formula 2.165052)
+   x=0.40  D_H A: finite difference 0.466483077, formula 0.466483077
+   x=0.80  D_H A: finite difference 0.296485602, formula 0.296485602
+   x=0.99  D_H A: finite difference 0.237968498, formula 0.237968498
+   even part of curvature function: max error 5.4e-11
+d=5: (mean beta_*)'(1) = 432/49973 = 0.008645
+   z=0.50  X: 0.093672 (formula 0.093672)   n: 0.343217 (formula 0.343217)
+   z=0.70  X: 0.000000 (formula 0.000000)   n: 0.037790 (formula 0.037790)
+   z=0.85  X: 0.271663 (formula 0.271663)   n: 8.362702 (formula 8.362693)
+   z=0.97  X: 0.369046 (formula 0.369046)   n: 7.645811 (formula 7.645820)
+   x=0.40  D_H A: finite difference 1.769834305, formula 1.769834305
+   x=0.80  D_H A: finite difference 1.402032294, formula 1.402032294
+   x=0.99  D_H A: finite difference 1.242811760, formula 1.242811760
+   even part of curvature function: max error 1.8e-10
+d=6: (mean beta_*)'(1) = 1/80 = 0.012500
+   z=0.50  X: 0.093672 (formula 0.093672)   n: 0.334113 (formula 0.334113)
+   z=0.70  X: 0.000000 (formula 0.000000)   n: 0.072857 (formula 0.072857)
+   z=0.85  X: 0.271663 (formula 0.271663)   n: 10.917921 (formula 10.917905)
+   z=0.97  X: 0.369046 (formula 0.369046)   n: 9.905422 (formula 9.905435)
+   x=0.40  D_H A: finite difference 2.436630669, formula 2.436630669
+   x=0.80  D_H A: finite difference 2.008737429, formula 2.008737429
+   x=0.99  D_H A: finite difference 1.815859579, formula 1.815859579
+   even part of curvature function: max error 2.3e-10
+d=7: (mean beta_*)'(1) = 2464/175305 = 0.014056
+   z=0.50  X: 0.093672 (formula 0.093672)   n: 0.319811 (formula 0.319811)
+   z=0.70  X: -0.000000 (formula 0.000000)   n: 0.102404 (formula 0.102404)
+   z=0.85  X: 0.271663 (formula 0.271663)   n: 13.514296 (formula 13.514269)
+   z=0.97  X: 0.369046 (formula 0.369046)   n: 12.203975 (formula 12.203992)
+   x=0.40  D_H A: finite difference 2.931789301, formula 2.931789301
+   x=0.80  D_H A: finite difference 2.481489790, formula 2.481489790
+   x=0.99  D_H A: finite difference 2.272948119, formula 2.272948119
+   even part of curvature function: max error 2.8e-10

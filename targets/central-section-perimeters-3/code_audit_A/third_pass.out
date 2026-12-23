@@ -1,0 +1,6 @@
+eps=0.030: (9.3) left 2.709364012918 right 2.709364012918 defect -3.1e-15;  max |Z|/(eps*gbar) = 2.712
+eps=0.010: (9.3) left 0.845952452476 right 0.845952452476 defect -3.4e-15;  max |Z|/(eps*gbar) = 3.081
+eps=0.003: (9.3) left 0.039659987004 right 0.039659987004 defect -4.1e-16;  max |Z|/(eps*gbar) = 2.952
+random polytope, 200 vertices: ||f||_inf = 0.0696, largest |grad f|^2/(M f) at 300 points: 4.58
+random polytope, 800 vertices: ||f||_inf = 0.0230, largest |grad f|^2/(M f) at 300 points: 4.15
+random polytope, 3200 vertices: ||f||_inf = 0.0055, largest |grad f|^2/(M f) at 300 points: 3.60

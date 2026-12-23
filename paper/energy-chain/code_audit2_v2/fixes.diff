@@ -1,0 +1,73 @@
+--- a/main_v2.tex
++++ b/main_v2.tex
+@@ -73,7 +73,7 @@
+ \]
+ \end{theorem}
+ 
+-The constant is absolute, but the proof gives no useful value: already the scale $\ell_0$ at which the argument starts is larger than $2^{275}$ (Section~\ref{ss:open}). In particular we do not show that $u_j(t)\le100$ for all $j$. By scaling, the theorem holds for data and forcing of any size, and for the chain on all of $\Z$.
++The constant is absolute, but the proof gives no useful value: already the scale $\ell_0$ at which the argument starts is at least $2^{275}$ (Section~\ref{ss:open}). In particular we do not show that $u_j(t)\le100$ for all $j$. By scaling, the theorem holds for data and forcing of any size, and for the chain on all of $\Z$.
+ 
+ \begin{maincorollary}\label{c:scaling}
+ Let $C$ be the constant of Theorem~\textup{\ref{t:main}} and $M>0$.
+@@ -89,7 +89,7 @@
+ Let $N\ge2$, let the indices be taken modulo $N$, and let $u\colon[0,\infty)\to[0,\infty)^N$ solve $u_k'=u_{k-1}^2-u_ku_{k+1}$ for $k\in\Z/N$. Then $u_k(t)\to\bigl(\frac1N\sum_iu_i(0)^2\bigr)^{1/2}$ as $t\to\infty$, for every $k$. In particular every periodic, quasi-periodic or recurrent nonnegative solution on a ring is constant.
+ \end{mainproposition}
+ 
+-So the chain on a ring is dissipative: it has one conserved density and one entropy whose production has a sign. For comparison, the periodic Volterra lattice $a_k'=a_k(a_{k+1}-a_{k-1})$, $k\in\Z/N$, on positive states conserves $\sum_ka_k$ and $\prod_ka_k$ and preserves the volume $\prod_kda_k/a_k$. By Poincar\'e's recurrence theorem almost every orbit is recurrent in both time directions, and for $N\ge3$ almost every orbit is nonconstant. By Proposition~\ref{p:ring}, for $N\ge3$ the flow of our chain on a ring is therefore not orbitally equivalent to this lattice.
++So the chain on a ring is dissipative: it has one conserved density and one entropy whose production has a sign. For comparison, the periodic Volterra lattice $a_k'=a_k(a_{k+1}-a_{k-1})$, $k\in\Z/N$, on positive states conserves $\sum_ka_k$ and $\prod_ka_k$ and preserves the volume $\prod_kda_k/a_k$. The sets $\{\sum_ka_k\le E,\ \prod_ka_k\ge p\}$ with $E,p>0$ are compact and invariant. So by Poincar\'e's recurrence theorem almost every orbit is recurrent in both time directions, and for $N\ge3$ almost every orbit is nonconstant. By Proposition~\ref{p:ring}, for $N\ge3$ the flow of our chain on a ring is therefore not orbitally equivalent to this lattice.
+ 
+ \begin{remark}\label{r:more}
+ (a) The proof of Theorem~\ref{t:main} also shows that long windows have bounded average energy: there is an absolute constant $C$ such that $\sum_{k=i+1}^{i+n}u_k(t)^2\le2n+Cn^{99/100}$ for all $n\ge1$, $i\ge-1$ and $t\ge0$ (Remark~\ref{r:windows}). The factor $2$ comes from the crude bound $u_0\le3/\sqrt2$ at the forced end. (b) For a fixed site there is an explicit bound with an elementary proof: $u_k(t)\le1+1.2\sqrt{k+5}$ for all $t$ (Lemma~\ref{l:end}). So the value $100$ is correct at the sites $k\le6801$.
+@@ -106,11 +106,11 @@
+ \begin{equation}\label{e:scale}
+ \cA(\ell)\le(1+C\ell^{-1/100})\max\bigl(\cA(2\ell),2\bigr)\qquad(\ell\ge\ell_0)
+ \end{equation}
+-with absolute constants $C$ and $\ell_0$. The product over $\ell_0,2\ell_0,4\ell_0,\dots$ converges, and Theorem~\ref{t:main} follows. The errors only have to be summable over dyadic scales. No functional of the solution has to be monotone in time, and none is.
++with absolute constants $C$ and $\ell_0$. The product over $\ell_0,2\ell_0,4\ell_0,\dots$ converges, and Theorem~\ref{t:main} follows. The errors only have to be summable over dyadic scales. The proof does not need a functional that controls $\sup_ku_k$ and is monotone in time.
+ 
+ The proof of \eqref{e:scale} has two halves.
+ \begin{enumerate}
+-\item[(i)] \emph{Cone estimate} (Section~\ref{s:cone}). For $s<t$ and integers $y\le X$ with $(X-y)/(t-s)\in[2.9,4]$ we show $Q_X(t)\le Q_y(s)+\frac{(X-y)^3}{27(t-s)^2}+\text{error}$. We average $Q$ and $u$ against an exponential kernel that moves with constant speed and use a two-variable inequality for the main part. If a window that ends at $X$ has an average above $1$ at time $t$, this gives information about $Q$ on the backward characteristic $y=X-3(t-s)$ of the constant state $1$.
++\item[(i)] \emph{Cone estimate} (Section~\ref{s:cone}). For $s<t$ and integers $y\le X$ with $(X-y)/(t-s)\in[2.9,4]$ we show $Q_X(t)\le Q_y(s)+\frac{(X-y)^3}{27(t-s)^2}+\text{error}$. We average $Q$ and $u$ against an exponential kernel that moves with constant speed and use a two-variable inequality for the main part. For given $Q_X(t)$ this bounds $Q_y(s)$ from below on the backward characteristic $y=X-3(t-s)$ of the constant state $1$.
+ \item[(ii)] \emph{Comparison with a plane} (Sections~\ref{s:pointwise}--\ref{s:last}). Let $\vp_k=\exp(-(Q_k-\mathrm{plane})/\kappa)$, where the plane is the solution of the Hamilton--Jacobi equation with $Q_x\equiv1$, and let $J=\sum_k\vp_k\,[1+\Lambda(1-S(u_k))]$ with $S(u)=u$ for $u\le2$ and $S(u)=2+2\log(u/2)$ for $u>2$. The growth of $J$ is governed by the identity
+ \begin{equation}\label{e:quartic}
+ (2a^3-2)(1-a)+\tfrac32(a^2-1)^2=-\tfrac12(a-1)^4,
+@@ -125,7 +125,7 @@
+ 
+ The proof of Lemma~\ref{l:end} uses the weighted identity \eqref{e:half} with weights $\theta^k$. For $\theta=\frac12$, $c\le1$ and without the forcing term, it is an identity of Barbato, Flandoli and Morandin for the difference of two solutions, applied to $u$ and the constant solution $c$; see \cite[proof of Theorem~2.1]{BFM10}. For $\theta=1$ and $u-c\in\ell^2$ it is the constant-coefficient form of the relative-energy estimate of Cheskidov, Friedlander and Pavlovi\'c \cite{CFP2}.
+ 
+-\emph{Conservation laws.} Panov \cite{Pan} proved that one admissible strictly convex entropy characterizes the entropy solution of a scalar conservation law with a strictly convex flux. De~Lellis, Otto and Westdickenberg \cite{DLOW} gave another proof, which uses the Hamilton--Jacobi equation for the primitive; see also \cite{KV} for a proof without Hamilton--Jacobi equations and \cite{CC} for general convex fluxes. The proof of Theorem~\ref{t:main} follows the structure of \cite[Section~4]{DLOW}: the primitive is a subsolution by convexity, and it is a supersolution because the entropy inequality, tested with a suitable function of the primitive, controls the fourth central moment. New are the version for a discrete chain that is not monotone, with exponential weights in place of the test function of \cite{DLOW}, the treatment of neighbouring sites with very different values, and explicit error exponents that are summable over dyadic scales. The chain is not a dispersive scheme in the sense of Goodman and Lax \cite{GL} (see also \cite{LL}): such schemes have a second conserved density, while here the second density has a production of one sign. The centred discretization $2\dot u_n+u_{n+1}^2-u_{n-1}^2=0$ of Burgers' equation, for which blow-up was observed numerically in \cite{SCOHKH}, conserves $\sum_nu_n$ instead of $\sum_nu_n^2$ and does not preserve positivity.
++\emph{Conservation laws.} Panov \cite{Pan} proved that one admissible strictly convex entropy characterizes the entropy solution of a scalar conservation law with a strictly convex flux. De~Lellis, Otto and Westdickenberg \cite{DLOW} gave another proof. Both proofs use the Hamilton--Jacobi equation for the primitive; see \cite{KV} for a proof without it and \cite{CC} for general convex fluxes. The proof of Theorem~\ref{t:main} follows the structure of \cite[Section~4]{DLOW}: the primitive is a subsolution by convexity, and it is a supersolution because the entropy inequality, tested with a suitable function of the primitive, controls the fourth central moment. New are the version for a discrete chain that is not monotone, with exponential weights in place of the test function of \cite{DLOW}, the treatment of neighbouring sites with very different values, and explicit error exponents that are summable over dyadic scales. In the terminology of Tadmor \cite{Tad}, the chain, written for $w_k=u_k^2$, is a conservative semi-discrete scheme for $w_t+(2w^{3/2})_x=0$ that is entropy stable with respect to the entropy $-w^{1/2}$, by \eqref{e:entropylaw}. It is not a dispersive scheme in the sense of Goodman and Lax \cite{GL} (see also \cite{LL}): such schemes have a second conserved density, while here the second density has a production of one sign. The centred discretization $2\dot u_n+u_{n+1}^2-u_{n-1}^2=0$ of Burgers' equation, for which blow-up was observed numerically in \cite{SCOHKH}, conserves $\sum_nu_n$ instead of $\sum_nu_n^2$ and does not preserve positivity.
+ 
+ \subsection{What remains open}\label{ss:open}
+ It remains open to prove Theorem~\ref{t:main} with an explicit moderate constant, for instance with $100$. For the value $100$ only the sites $j\ge6802$ are left, by Lemma~\ref{l:end}. In our proof the requirement $\Lambda=\ell_0^{1/25}\ge2048$ alone forces $\ell_0\ge2^{275}$, and the bound for $u_k$ is at least of the order $\ell_0^{1/2}$. The largest value in our simulations is about $1.446$ (Section~\ref{s:num}), so the constant $100$ is probably very generous.
+@@ -583,7 +583,7 @@
+ \end{proof}
+ 
+ \begin{remark}
+-Inequality \eqref{e:large} is the reason why large values do no harm. A site whose right neighbour satisfies $v_{k+1}\ge B$ loses the factor $e^{-y_{k+1}}$ in the next weight, so all such sites together carry a small part of $\Phi$. The remaining factor $m(s)$ is paid for by the slack $\sigma$, whose integral is controlled by \eqref{e:grad2}.
++Inequality \eqref{e:large} is the reason why large values do no harm. A site whose right neighbour satisfies $v_{k+1}\ge B$ loses the factor $e^{-y_{k+1}}$ in the next weight, so, up to a boundary term, all such sites together carry only a small part of $\Phi$. The remaining factor $m(s)$ is paid for by the slack $\sigma$, whose integral is controlled by \eqref{e:grad2}.
+ \end{remark}
+ 
+ \section{The main stage}\label{s:main}
+@@ -747,7 +747,7 @@
+ 
+ For $f\equiv1$ and zero initial values a front develops. It moves with speed $2$, which is the speed that the Rankine--Hugoniot relation for the first identity in \eqref{e:energy} assigns to a jump of $u^2$ from $1$ to $0$. Behind the front the solution relaxes to $1$. Every site far from the forced end reaches the same peak value $1.40069\ldots$, so fronts overshoot the level of the data.
+ 
+-The largest value that we found is $1.44614\ldots$. It occurs at the site $j=10$ at time $t\approx5.118$, for $f\equiv1$ and initial values that were found by a numerical search. Random initial values in $[0,1]$ on chains of $3000$ sites up to time $400$ gave at most $1.4023$. In these searches we saw no growth with time or with the length of the chain.
++The largest value that we found is $1.44614\ldots$. It occurs at the site $j=10$ at time $t\approx5.118$, for $f\equiv1$ and initial values that were found by a numerical search. Random initial values in $[0,1]$ on chains of $3000$ sites up to time $400$ gave values up to about $1.40$. In these searches we saw no growth with time or with the length of the chain.
+ 
+ The averages in \eqref{e:scale} behave much better than single sites. For several forcings and initial values, on chains of $1500$ sites up to time $500$, the largest average of $u_k^2$ over windows of $n\ge4$ sites was close to $1+\frac1n$ or smaller; for a front it was $1.246$, $1.132$, $1.066$ and $1.033$ for $n=4,8,16,32$.
+ 
+@@ -879,6 +879,11 @@
+ \emph{Hydrodynamics of a discrete conservation law},
+ Stud. Appl. Math. \textbf{153} (2024), no.~4, e12767.
+ 
++\bibitem{Tad}
++E.~Tadmor,
++\emph{The numerical viscosity of entropy stable schemes for systems of conservation laws.~I},
++Math. Comp. \textbf{49} (1987), no.~179, 91--103.
++
+ \bibitem{Tao}
+ T.~Tao,
+ \emph{Finite time blowup for an averaged three-dimensional Navier--Stokes equation},

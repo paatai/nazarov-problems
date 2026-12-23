@@ -1,3 +1,36 @@
+Curated by Paata Ivanisvili
+
+## Version 1.4 (19:35 PT, 22 December 2026): two credits and exact references; the paper stays FINAL
+
+Section 1.3 now names Theorem 1.5 of L. Gerolla, M. Hairer and X.-M. Li, Nonlinearity 39 (2026), no. 11, Paper No. 115016 (arXiv:2407.13215): the factorization with a polynomial rate for σ < 1 − 1/κ, for noise that is white in time with a spatial covariance of exact order |x|^(−κ), 2 < κ < d, and small β. For κ > 4 these rates cover a part of the range 3/4 ≤ σ < 1; the paragraph "What is new" says so. The covariances of the present paper have compact support, so the statements of the paper are not contained in that theorem. The notes in Section 7 now cite `paper/coloured-noise-factorization`, Theorems 3 and 4, in place of the problem sheet. Two new references. The text was prepared by the paper audits of `paper/coloured-noise-factorization` (`patches_elsewhere/` there).
+No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`.
+`main.tex` md5 `5818b74034e7e7122e2d0110cedb529a`, `main.pdf` md5 `cc3a56a56a3e5659ff1576a9c592ef9e`, 12 pages.
+The text before (commit 807d3bcb): `main.tex` md5 `4b742d05d1cfae74d302b3421038d34f`, `main.pdf` md5 `90c2963a7ce110d149b58afdc0d71403`. The record of that text follows.
+
+## Version 1.3 (04:17 PT, 22 December 2026): fields correlated in time; the paper stays FINAL
+
+The last sentence of the abstract, the last sentence of Section 1.3 and the first paragraph of Section 7 no longer say that the three further cases are untouched. New: a dated note after Problem 7.1 (fields correlated in time: theorem for Gaussian fields and small β, drift m, tilted form, the two non-Gaussian classes, what stays open). The note after Problem 7.3 now says that the L¹ form is false for β between the two thresholds. The bibliography is unchanged ([N215] was already there).
+No theorem, proof or number of a statement changed. The author line is unchanged, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.3".
+Acknowledgments: standard acknowledgment sentence.
+12 pages. `main.tex` md5 `4b742d05d1cfae74d302b3421038d34f`, `main.pdf` md5 `90c2963a7ce110d149b58afdc0d71403`. Build: pdfTeX (TeX Live), three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+The version before: `main.tex` md5 `f612d548cea9772bd5fafb291e35e277`, `main.pdf` md5 `579d7b9ed7808157bebfd74ee91130af`; its record follows.
+
+## Version 1.2 (02:25 PT, 22 December 2026): a note on the region beyond L²; the paper stays FINAL
+
+The problem "Beyond the L² region" is answered for the model of the paper and every β below the critical value β_c, with factors on disjoint time windows and a polynomial rate (sheet N215; by-product of N214). A dated note after the problem states the result and what is not claimed.
+No theorem, proof or number of a statement changed. The author line is unchanged, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.2".
+Acknowledgments: standard acknowledgment sentence.
+12 pages. `main.tex` md5 `f612d548cea9772bd5fafb291e35e277`, `main.pdf` md5 `579d7b9ed7808157bebfd74ee91130af`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+The version before: `main.tex` md5 `5c16ff2e15ba917f5043f457f3422e22`, `main.pdf` md5 `3b4d706f64bcc3b8a58fa290681c9dbd`; its record follows.
+
+## Version 1.1 (00:22 PT, 22 December 2026): one credit and status sentences; the paper stays FINAL
+
+Credit to V. Vargas (2006), Theorem 2.9, made exact: for the Brownian polymer in a Poisson environment the factorization for |y−x| ≤ A√(t−s) without a rate, in the whole L² region; with shear invariance and the Cameron–Martin formula it gives the versions without a rate for |y−x| = o(t−s) and, with tilted limits, for all endpoints. The Poisson part of Problem 7.2 is answered, with the rates of this paper, on the problem sheet N215 (`targets/polymer-factorization-poisson/AUDIT.md`). Changed: the last sentence of the abstract, one sentence of Section 1.3, two of Section 1.5, one of Section 7; a dated note after Problem 7.2. Reference [N215] added.
+
+No theorem, proof or number changed. The acknowledgment is the sentence prescribed for new versions, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.1".
+12 pages. `main.tex` md5 `5c16ff2e15ba917f5043f457f3422e22`, `main.pdf` md5 `3b4d706f64bcc3b8a58fa290681c9dbd`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+Version 1, the audited text: `main.tex` md5 `8c3d1489d0c29255d154da5416a74263`, `main.pdf` md5 `07fde04473a6e4750103690818990db1`; its record follows.
+
 # Status — paper/continuous-factorization
 
 - Target: continuous-factorization (P131-Q2; problem N215). The question is whether the factorization formula of Hurth, Khanin,

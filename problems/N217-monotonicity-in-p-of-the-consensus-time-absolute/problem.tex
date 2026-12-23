@@ -1,3 +1,4 @@
+% Curated by Paata Ivanisvili
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
@@ -24,8 +25,10 @@
 
 \noindent\textbf{Area:} Probability, combinatorics (topic: nonlinear opinion dynamics on graphs; asynchronous $\ell^p$-energy minimization).\\
 \textbf{Source:} G.~Amir, F.~Nazarov, Y.~Peres, \emph{Convergence rate of $\ell^p$-energy minimization on graphs: sharp polynomial bounds and a phase transition at $p=3$}, preprint, arXiv:2508.19411 (2025) \cite{ANP}. Section~6 ``Open problems and concluding remarks'', Question~6.1, p.~41 of arXiv v1. Also stated, with attribution to \cite{ANP} and a partial answer, in C.~Gan, \emph{Consensus time for asynchronous $\ell^p$ relaxation: graph dependence}, arXiv:2609.03856 (2026) \cite{Gan}, Section~9 ``Conclusion and open problems''.\\
-\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); answer: no; paper final (passed two independent paper audits) --- see the section \emph{Our progress} below.
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}; an unrefereed preprint \cite{He2}, later than our work, gives the same answer).\\
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- disproved: there is no such constant $C$. Even for the fixed values $p_1=2$, $p_2=3$ and $\epsilon=\frac14$ the ratio
+$\mathbb E[\tau_{p_2}(\epsilon)]/\mathbb E[\tau_{p_1}(\epsilon)]$ is at least a constant times $\sqrt n/\log n$ for suitable graphs and initial profiles; so a constant that depends on $p_1$, $p_2$ and $\epsilon$ does not exist either. Open: the comparison of
+worst-profile times, that is, of the maxima over $f_0$; for $p_1=2$ it is known up to a factor $\log(en/\epsilon)$ \cite{Gan}. Paper final (passed two independent paper audits) --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -58,9 +61,10 @@ the minimizer is unique by strict convexity. Let $\operatorname{osc}(f)=\max_Vf-
 \mathsf T_p(G,\epsilon)\le C_p\log\Bigl(\frac{en}{\epsilon}\Bigr)\mathsf T_2(G,\epsilon),\qquad \mathsf T_p(G,\epsilon):=\sup_{f_0\in[-1,1]^V}\E\,\tau_p(\epsilon;f_0).
 \]
 Gan also obtains graph-dependent estimates for boxes and trees. For conductance expanders, $\mathsf T_p(G,1/2)=\Theta_{p,h_0}(n\log n)$ for every fixed $p\in(1,\infty)$, where $h_0$ is a lower bound on the volume conductance.
-\item \textbf{Boundary analogue.} Gan--Peres--Zuo \cite[Section~6]{GPZ} (v2, Nov 2026): ``As conjectured in [3] for the $\epsilon$-consensus time of $\ell^p$-energy minimizing dynamics, we also conjecture that the $\epsilon$-approximation time should be approximately monotonically decreasing with respect to $p$'' ([3] $=$ \cite{ANP}). Their Question~6.1 is the worst-profile version with boundary values, with a constant $C_{p_1,p_2}$.
+\item \textbf{Boundary analogue.} Gan--Peres--Zuo \cite[Section~6]{GPZ} (v2, Nov 2026): ``As conjectured in [3] for the $\epsilon$-consensus time of $\ell^p$-energy minimizing dynamics, we also conjecture that the $\epsilon$-approximation time should be approximately monotonically decreasing with respect to $p$'' ([3] $=$ \cite{ANP}). Their Question~6.1 is the worst-profile version with boundary values, with a constant $C_{p_1,p_2}$. Its answer is no: Z.~He \cite[Section~5]{He} (preprint, first published on 21~December 2026, unrefereed; the proof was checked independently twice by automated readers of this project) gives trees of maximal degree~$3$ with $2M$ vertices such that for $p_1=2$ and every fixed $p_2>2$ the ratio of the two worst-profile times is at least $c_{p_2}M^2/\log M$. Here $\epsilon$ is a negative power of $M$ that depends on $p_2$.
+\item \textbf{The star, again.} A later preprint of Z.~He \cite{He2} (first published on 21~December 2026, unrefereed) answers the question above by the example of Theorem~A below, which was recorded here on 5~December 2026: one exceptional leaf of a star, $p_1=2$, and either a fixed $p_2>2$ with $\epsilon$ a negative power of the number of vertices, or $\epsilon=\frac16$ and $p_2\to\infty$.
 \item \textbf{Most recent confirmation of openness.} Gan \cite{Gan} (Sep 2026), quoted above: the worst-profile result is only ``a partial answer''. No work treats the same-profile comparison (searches of 6 December 2026).
-\item \textbf{What remains open.} The same-profile comparison asked for, with an absolute constant. Also the weaker forms with $C=C(p_1,p_2)$ or with fixed $\epsilon$. On the worst-profile side: comparisons for $p_1\ne2$ or $p<2$, and without the factor $\log(en/\epsilon)$.
+\item \textbf{What was open.} The same-profile comparison asked for, with an absolute constant, and the weaker forms with $C=C(p_1,p_2)$ or with fixed $\epsilon$. Theorems~A and~B below answer all of these in the negative. Still open, without boundary: the worst-profile comparison for $p_1\ne2$ or $p<2$, and without the factor $\log(en/\epsilon)$.
 \end{itemize}
 
 \section{Our progress}
@@ -77,12 +81,17 @@ Mechanism: for $p=2$ the hub settles at the mean $\approx0.22<\frac14$, so conse
 end of the path stays near $0$, and equilibration along the path is slow. Simulations (numerical evidence only) suggest the ratio grows like a
 power of $n$; the reverse comparison also fails numerically.
 
-Audit record: \texttt{targets/lp-consensus/AUDIT.md}. Paper: Curated by Paata Ivanisvili, \emph{Consensus times of asynchronous $\ell^p$-energy
-minimization are not monotone in $p$} (\texttt{paper/lp-consensus/main.pdf}, 14~pp.; paper final, passed two independent paper audits).
+\smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
+
+\smallskip\noindent Audit record: \texttt{targets/lp-consensus/AUDIT.md}. Paper: Curated by Paata Ivanisvili, \emph{Consensus times of asynchronous $\ell^p$-energy
+minimization are not monotone in $p$} (\texttt{paper/lp-consensus/main.pdf}, version~1.2, 15~pp.; paper final, passed two independent paper audits).
 
 \begin{thebibliography}{99}
 \bibitem{ANP} G.~Amir, F.~Nazarov, Y.~Peres, \emph{Convergence rate of $\ell^p$-energy minimization on graphs: sharp polynomial bounds and a phase transition at $p=3$}, preprint, arXiv:2508.19411 (2025).
 \bibitem{Gan} C.~Gan, \emph{Consensus time for asynchronous $\ell^p$ relaxation: graph dependence}, arXiv:2609.03856 (2026).
 \bibitem{GPZ} C.~Gan, Y.~Peres, J.~Zuo, \emph{Convergence rate of $\ell^p$-relaxation on a graph to a $p$-harmonic function with given boundary values}, arXiv:2512.05424 (v1 Dec 2025, v2 Nov 2026).
+\bibitem{He} Z.~He, \emph{Pinned $p$-mean relaxation on finite graphs}, preprint WRS-P011775, version~1.0, first published on 21~December 2026, \url{https://worldresearchstate.com/research/papers/WRS-P011775/v/1/}.
+\bibitem{He2} Z.~He, \emph{A star obstruction to comparing consensus times from the same initial profile}, preprint WRS-P011937, version~1.0, first published on 21~December 2026, \url{https://worldresearchstate.com/research/papers/WRS-P011937/v/1/}.
 \end{thebibliography}
 \end{document}

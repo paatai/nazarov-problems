@@ -1,0 +1,139 @@
+--- a/main.tex
++++ b/main.tex
+@@ -42,7 +42,7 @@
+ \keywords{Asynchronous dynamics, graph $p$-Laplacian, $p$-harmonic extension, rate of convergence, coordinate minimization, effective resistance, hitting time, consensus}
+ 
+ \begin{abstract}
+-The interior vertices of a finite graph are updated one at a time, in random order. An update replaces the value at the vertex by the minimizer of the $\ell^p$-energy of the incident edges, and the values at the boundary vertices are kept fixed. The profile converges to the $p$-harmonic extension of the boundary values. Amir, Nazarov and Peres conjectured that for $p>2$ the expected time until the maximal error is at most $\eps$ is bounded by $C_pn^{\beta_p}\log\frac1\eps$, where $n$ is the number of interior vertices and $\beta_p=\max\{3,\frac{2p}{p-1}\}$. We prove this for $0<\eps\le\frac12$ and for all graphs, all boundary sets and all boundary values in $[0,1]$. The order $n^{\beta_p}\log\frac1\eps$ is attained for every $p\ge2$, jointly in $n$ and $\eps$. For $1<p<2$ the worst-case order is $n^{2p/(p-1)}\eps^{-(2-p)/(p-1)}$; here the upper bound was known with the number of all vertices in place of $n$. The same bounds hold if the vertices are updated in cyclic order. For $p=2$ and every graph we determine the order of the maximal expected time at fixed $\eps$, in terms of $n$ and of the maximal expected hitting time of the boundary by simple random walk. Without boundary we remove the factor $\log n$ from the bound of Amir, Nazarov and Peres for the time to consensus. The main step is an estimate, uniform in the boundary, for the distance of a $p$-superharmonic function to the $p$-harmonic function with the same boundary values.
++The interior vertices of a finite graph are updated one at a time, in random order. An update replaces the value at the vertex by the minimizer of the $\ell^p$-energy of the incident edges, and the values at the boundary vertices are kept fixed. The profile converges to the $p$-harmonic extension of the boundary values. Amir, Nazarov and Peres conjectured that for $p>2$ the expected time until the maximal error is at most $\eps$ is bounded by $C_pn^{\beta_p}\log\frac1\eps$, where $n$ is the number of interior vertices and $\beta_p=\max\{3,\frac{2p}{p-1}\}$. We prove this for $0<\eps\le\frac12$, for all finite connected simple graphs, all boundary sets and all initial profiles with values in $[0,1]$. The order $n^{\beta_p}\log\frac1\eps$ is attained for every $p\ge2$, jointly in $n$ and $\eps$. For $1<p<2$ the worst-case order is $n^{2p/(p-1)}\eps^{-(2-p)/(p-1)}$; here the upper bound was known with the number of all vertices in place of $n$. The same bounds hold if the vertices are updated in cyclic order. For $p=2$ and every graph we determine the order of the maximal expected time at fixed $\eps$, in terms of $n$ and of the maximal expected hitting time of the boundary by simple random walk. Without boundary we remove the factor $\log n$ from the bound of Amir, Nazarov and Peres for the time to consensus. The main step is an estimate, uniform in the boundary, for the distance of a $p$-superharmonic function to the $p$-harmonic function with the same boundary values.
+ \end{abstract}
+ 
+ \maketitle
+@@ -115,7 +115,7 @@
+ \]
+ \end{theorem}
+ 
+-Part (a) for $2\le p\le3$ and part (b) for $p\ge3$ show that the order $n^{\beta_p}\log\frac1\eps$ is attained for every $p\ge2$, on one graph for all $\eps\in(0,1)$ at the same time. By (c) the order in Theorem~\ref{thm:2} is attained for all $n$ and $\eps$, and by (a) the same holds for constant boundary values. So for every $1<p<\infty$ the worst-case order of $\E\tau_p(\eps)$ over all graphs with $n$ inner vertices is known. The dependence on $D$ in Theorems~\ref{thm:1} and~\ref{thm:2} cannot be improved either, by the lower bounds in \cite[Theorem~1.3]{GPZ} for graphs with given size and average degree (at $\eps=\frac12$ if $p\ge2$, and for all $\eps\in(0,\frac12]$ if $p<2$).
++Part (a) for $2\le p\le3$ and part (b) for $p\ge3$ show that the order $n^{\beta_p}\log\frac1\eps$ is attained for every $p\ge2$, on one graph for all $\eps\in(0,1)$ at the same time. By (c) the order in Theorem~\ref{thm:2} is attained for all $n\ge24$ and all $\eps\in(0,\frac12]$, and by (a) the same holds for constant boundary values. So for every $1<p<\infty$ the worst-case order of $\E\tau_p(\eps)$ over all graphs with $n$ inner vertices is known. The dependence on $D$ in Theorems~\ref{thm:1} and~\ref{thm:2} cannot be improved either (at $\eps=\frac12$ if $p\ge2$, and for all $\eps\in(0,\frac12]$ if $p<2$). Indeed, by \cite[Theorem~1.3]{GPZ} there are for all large $N$ and all $D_0\in[2,N]$ a graph with at most $N$ vertices and average degree at most $D_0$ and a profile $f_0$ such that $\tau_p(\eps)$ is at least $c_p$ times the bound of Theorem~\ref{thm:1} or~\ref{thm:2} with $N,D_0$ in place of $n,D$. For this graph we have $n\le N$ and $nD\le ND_0$. So our upper bounds imply that $n\ge c_pN$ and, if $p<3$, that $D\ge c_pD_0$.
+ 
+ For $p=2$ we have a more precise statement. Let $H_B$ be the hitting time of $B$ by simple random walk on $G$, let $\E_u$ be the expectation for the walk that starts at $u$, and let $t_B=\max_{u\in I}\E_uH_B$.
+ 
+@@ -138,7 +138,7 @@
+ \]
+ \end{theorem}
+ 
+-If the inner vertices are updated in cyclic order, a sweep consists of $n$ updates. So the bounds of Theorems~\ref{thm:1} and~\ref{thm:2} hold for the number of updates in cyclic order. By Theorem~\ref{thm:3} they have the right order for $1<p\le3$; see Proposition~\ref{prop:path} for $p\ge3$.
++If the inner vertices are updated in cyclic order, a sweep consists of $n$ updates. So the bounds of Theorems~\ref{thm:1} and~\ref{thm:2} hold for the number of updates in cyclic order. (If $p<2$ and $f_0$ is constant on $B$, one rescales as at the end of the proof of Theorem~\ref{thm:2}.) By Theorem~\ref{thm:3} they have the right order for $1<p\le3$; see Proposition~\ref{prop:path} for $p\ge3$.
+ 
+ Finally we return to the dynamics without boundary. Now $B=\emptyset$, $n=|V|\ge2$, all vertices are updated, $D=2|E|/n$ is the average degree of $G$, $\osc f=\max_Vf-\min_Vf$ and $T_p(\eps)=\min\{t\ge0:\osc f_t\le\eps\}$.
+ 
+@@ -151,12 +151,12 @@
+ In particular $\E T_p(\eps)\le C_pn^{\beta_p}\log\frac1\eps$ for every $1<p<\infty$.
+ \end{theorem}
+ 
+-For each fixed $\eps$ these bounds have the right order in $n$ and $D$, by the lower bounds in \cite[Theorem~1.9]{ANP}.
++For each fixed $\eps\in(0,\frac12]$ these bounds have the right order in $n$ and $D$, by the lower bounds in \cite[Theorem~1.9]{ANP}. (They are stated for graphs with at most $N$ vertices and average degree at most $D_0$. One compares $N,D_0$ with $n,D$ as after Theorem~\ref{thm:3}.)
+ 
+ \subsection{What was known}
+ Gan, Peres and Zuo \cite{GPZ} (an unrefereed preprint; we refer to version~2) studied the dynamics with boundary values in detail. In their paper the size of the graph is the number of \emph{all} vertices; we write $N=|I|+|B|$. They proved $\E\tau_p(\eps)\le C_pN^{\beta_p}\log\frac N\eps$ for $p\ge2$ and $\E\tau_p(\eps)\le C_pN^{\beta_p}\eps^{-(2-p)/(p-1)}$ for $1<p<2$, $\eps\in(0,\frac12]$ \cite[Theorem~1.2]{GPZ}, and refined bounds in terms of the average degree of $G$ \cite[Theorem~1.3]{GPZ}. They write: ``We do not claim an $|I|$-only bound when the boundary can be arbitrarily larger than the interior'', and that it is not settled whether the logarithmic factor for $p\ge2$ can be removed \cite[Remark~5.6]{GPZ}. For constant boundary values and $1<p<2$ they obtained the factor $\log\frac1\eps$ \cite[Corollary~1.4]{GPZ}. Their lower bounds hold for every order of the updates: $\tau_p(\frac12)\ge c_pN^{\beta_p}$ for $p\ge2$ \cite[Theorem~4.2]{GPZ}, which is deduced from \cite{ANP}, and $\tau_p(\eps)\ge c_pN^{\beta_p}\eps^{-(2-p)/(p-1)}$ for $1<p<2$ \cite[Theorem~4.8]{GPZ}, for suitable graphs with at most $N$ vertices. For $p=2$ they proved $\E\tau_2(\eps)\le4nt_B\log\frac N\eps$ and, up to a constant, the lower bound in Theorem~\ref{thm:4} \cite[Proposition~1.6]{GPZ}. For $p=\infty$, where the new value is the mean of the largest and the smallest value at the neighbours, the bound $1+2n^3\log\frac{ne}\eps$ with the number $n$ of inner vertices is in \cite[Theorem~1.7]{ANP}, and $n+2n^3\log\frac n\eps$ for the cyclic order is in \cite[Proposition~1.8]{ANP}.
+ 
+-In \cite{I} we proved $\E\tau_p(\eps)\le C_pn^{\beta_p}\log\frac{2n}\eps$ for $p\ge2$, bounds without the factor $\log n$ for $p=2$ and for graphs whose inner vertices have degree at most~$2$, and a lower bound for $p\ge3$ jointly in $n$ and $\eps$, in a restricted range of $\eps$. Theorems~\ref{thm:1}--\ref{thm:4} answer the four questions in \cite[Section~9]{I}. Without boundary, a bound without $\log n$ was known for $p=2$ \cite[Theorem~2.1(b)]{EPP}. Gan \cite{Gan} studied the time to consensus on boxes, trees and expanders, up to logarithmic factors.
++In \cite{I} we proved $\E\tau_p(\eps)\le C_pn^{\beta_p}\log\frac{2n}\eps$ for $p\ge2$, bounds without the factor $\log n$ for $p=2$ and for graphs whose inner vertices have degree at most~$2$, and a lower bound for $p\ge3$ jointly in $n$ and $\eps$, in a restricted range of $\eps$. Theorems~\ref{thm:1}--\ref{thm:4} answer the four questions in \cite[Section~9]{I}. Without boundary, a bound without $\log n$ was known for $p=2$ \cite[Theorem~2.1(b)]{EPP}. Gan \cite{Gan} studied the time to consensus at fixed $\eps$ on boxes and trees, up to logarithmic factors and, for trees, up to the maximal degree, and on expanders, where it is of the order $n\log n$.
+ 
+ So the following is new, as far as we know: Theorem~\ref{thm:1} for $p>2$; in Theorem~\ref{thm:2}, that $n$ and $D$ refer to the inner vertices only; Theorem~\ref{thm:3}(a) and (b) (jointly in $n$ and $\eps$); the upper bound in Theorem~\ref{thm:4}; Theorem~\ref{thm:5}; and Theorem~\ref{thm:6} for $p\ne2$. The statement of Theorem~\ref{thm:3}(c) is in substance \cite[Theorem~4.8]{GPZ}; our proof is different.
+ 
+@@ -404,7 +404,7 @@
+ \end{proof}
+ 
+ \begin{remark}\label{rem:sharp}
+-The power of $n$ cannot be lowered. If $h=0$, $B$ is one end of a path and $F-\cM F=\lambda$ on $I$, then $\max F=n^2\lambda$, and $D\le2$. Let $2\le p\le3$, and let a clique $K$ with $\lfloor\frac n2\rfloor$ vertices be joined to $B$ by a path with about $\frac n2$ edges. If $h=0$ and $F-\cM F=\lambda$ on $I$, then by \eqref{eq:qu2} the flow $\sum_{u\in K}q_u$ that leaves $K$ is at least $cn^2\lambda^{p-1}$. So $F$ decreases by at least $cn^{2/(p-1)}\lambda$ along each edge of the path, and $\max F\ge cn^{1+2/(p-1)}\lambda=cn^{2+\theta_p}\lambda$.
++The powers of $n$ and $D$ cannot be lowered. If $h=0$, $B$ is one end of a path and $F-\cM F=\lambda$ on $I$, then $\max F=n^2\lambda$, and $D\le2$. Let $2\le p\le3$, and let a clique $K$ with $\lfloor\frac n2\rfloor$ vertices be joined to $B$ by a path with about $\frac n2$ edges; so $D\ge cn$. Let $h=0$ and $F-\cM F=\lambda$ on $I$. (Such a function $F$ exists for every $\lambda>0$, by Lemma~\ref{lem:barrier} below and since $\cM(\alpha F)=\alpha\cM F$.) By \eqref{eq:qu2} the flow $\sum_{u\in K}q_u$ that leaves $K$ is at least $cn^2\lambda^{p-1}$. So $F$ decreases by at least $cn^{2/(p-1)}\lambda$ along each edge of the path, and $\max F\ge cn^{1+2/(p-1)}\lambda=cn^{2+\theta_p}\lambda$.
+ \end{remark}
+ 
+ \section{\texorpdfstring{Stability for $1<p<2$}{Stability for p between 1 and 2}}\label{sec:stab2}
+@@ -495,7 +495,7 @@
+ \end{proof}
+ 
+ \begin{remark}\label{rem:sync}
+-The same bounds hold for synchronous updates, that is, if $f_{t+1}=\cM f_t$ on $I$ and $f_{t+1}=f_t$ on $B$ for all $t$. If $f_t\le F+s$ on $V$ with $s\ge0$, then $f_{t+1}\le\cM(F+s)=F+s-\lambda$ on $I$, and $|f_t-h|\le\delta$ implies $|f_{t+1}-h|\le\delta$. So the proof of Theorem~\ref{thm:5} applies with a single synchronous step in place of a sweep: $\max_V|f_k-h|\le\eps$ if $k$ satisfies the condition in Theorem~\ref{thm:5}. For $p\ge2$ this removes the factor $\log n$ from the bound in \cite[Corollary~1.5]{GPZ}.
++The same bounds hold for synchronous updates, that is, if $f_{t+1}=\cM f_t$ on $I$ and $f_{t+1}=f_t$ on $B$ for all $t$. If $f_t\le F+s$ on $V$ with $s\ge0$, then $f_{t+1}\le\cM(F+s)=F+s-\lambda$ on $I$, and $|f_t-h|\le\delta$ implies $|f_{t+1}-h|\le\delta$. So the proof of Theorem~\ref{thm:5} applies with a single synchronous step in place of a sweep: $\max_V|f_k-h|\le\eps$ if $k$ satisfies the condition in Theorem~\ref{thm:5}. For $p\ge2$ this removes the logarithm of the number of vertices from the bound in \cite[Corollary~1.5]{GPZ}.
+ \end{remark}
+ 
+ \section{Updates in random order}\label{sec:random}
+@@ -578,7 +578,7 @@
+ \end{proof}
+ 
+ \begin{remark}\label{rem:const}
+-The constants in Lemma~\ref{lem:phi}, the constant $A(p)$ of Proposition~\ref{prop:stab} and $\kappa(p)$ can be chosen such that they are bounded when $p$ runs over a compact subset of $[2,\infty)$. So the same is true for the constant $C_p$ in Theorem~\ref{thm:1}. Our bound for $C_p$ tends to infinity as $p\to\infty$. In Theorem~\ref{thm:2} it tends to infinity as $p\downarrow1$ and as $p\uparrow2$; the latter is caused by the geometric series in the proof, since $\rh\to0$.
++The constants $C_p$ and $1/c_p$ in Lemma~\ref{lem:phi}, the constant $A(p)$ of Proposition~\ref{prop:stab} and $\kappa(p)$ can be chosen such that they are bounded for $2\le p\le P$, for every $P<\infty$. For Lemma~\ref{lem:phi} this follows by compactness, since the quotient in \eqref{eq:sec} depends continuously on $(p,a,b)$; the geometric series in Step~5 of the proof of Proposition~\ref{prop:stab} has the ratio $4^{-1/(p-1)}$; and in the proof of Lemma~\ref{lem:avg} we have $\omega(x)\le x(1+x)^{P-2}$. So the same is true for the constant $C_p$ in Theorem~\ref{thm:1}. Our bound for $C_p$ tends to infinity as $p\to\infty$. In Theorem~\ref{thm:2} it tends to infinity as $p\downarrow1$ and as $p\uparrow2$; the latter is caused by the geometric series in the proof, since $\rh\to0$.
+ \end{remark}
+ 
+ \section{Lower bounds}\label{sec:lower}
+@@ -676,7 +676,7 @@
+ So $\log S_t+2t/n^3$ is a submartingale with bounded increments. Let $\tau=\tau_p(\eps)$; by Theorems~\ref{thm:1} and~\ref{thm:2}, $\E\tau<\infty$. (For $\eps>\frac12$ use $\tau_p(\eps)\le\tau_p(\frac12)$.) Optional stopping gives $\E\log S_\tau\ge\log S_0-\frac2{n^3}\E\tau$. But $f_\tau\le\eps f_0$, so $S_\tau\le\eps S_0$. Hence $\E\tau\ge\frac{n^3}2\log\frac1\eps$.
+ \end{proof}
+ 
+-For $p\ge3$ the order $n^3\log\frac1\eps$ is necessary for every order of the updates. At fixed $\eps$ this is due to Amir, Nazarov and Peres \cite[Theorem~5.1]{ANP} (on a cycle), and their argument, together with \eqref{eq:conc}, gives the dependence on $\eps$.
++For $p\ge3$ the order $n^3\log\frac1\eps$ is necessary for every order of the updates. At fixed $\eps$ this is due to Amir, Nazarov and Peres \cite[Theorem~5.1]{ANP} (on a cycle). Their argument, which is based on an estimate of Paterson, Peres, Thorup, Winkler and Zwick \cite{PPTWZ} for the spreading of mass, gives together with \eqref{eq:conc} the dependence on $\eps$.
+ 
+ \begin{proposition}\label{prop:path}
+ Let $n\ge7$, let $G$, $B$ and $f_0$ be as above, and let $1<p<\infty$. There is an absolute constant $c>0$ such that $\tau_p(\eps)\ge cn^3\log\frac1\eps$ for every order of the updates and every $\eps\in(0,\frac12]$.
+@@ -685,7 +685,7 @@
+ \begin{proof}
+ Let $M_t=\max_Vf_t=f_t(n)$, $g_0(j)=j/n$ and $s=\lfloor n^3/256\rfloor\ge1$. We show that $M_{t+s}\ge\frac34M_t$ for all $t\ge0$. By \eqref{eq:conc}, $f_t\ge M_tg_0$. The updates are linear and monotone, so $f_{t+s}\ge M_tg_s$, where $g_s$ arises from $g_0$ by the updates $u_{t+1},\dots,u_{t+s}$. We read these updates backwards. Let $\mu$ be the probability measure on $V$ that arises from the unit mass at $n$ by $s$ steps of the following kind, for $w=u_{t+s},u_{t+s-1},\dots,u_{t+1}$: the whole mass at $w$ is distributed equally among the neighbours of $w$. Then $g_s(n)=\sum_j\mu(j)\frac jn$.
+ 
+-We unfold the path at $n$: let $\eta$ be the symmetric measure on $\Z\cap[-n,n]$ for which $\eta(\{i,-i\})=\mu(n-i)$, $0\le i\le n$. One step for $\mu$ corresponds to at most two elementary steps for $\eta$. In an elementary step the whole mass at one site $i$, $|i|<n$, is distributed equally among $i-1$ and $i+1$. Let $a=\sum_i i^2\eta(i)$ and $r=\sum_{i,j}|i-j|\eta(i)\eta(j)$. In an elementary step with the mass $z$, $a$ increases by $z$ and $r$ increases by $z^2$; for $r$ note that $j\mapsto|i-j|$ is linear on $\{i-1,i,i+1\}$ for the other sites, and that two independent choices among $i\pm1$ have the mean distance $1$. At the beginning $a=r=0$. After at most $2s$ elementary steps the Cauchy--Schwarz inequality gives $a^2\le2s\,r$, and $r\le2\sum_i|i|\eta(i)\le2a^{1/2}$. So $a^{3/2}\le4s$ and $a^{1/2}\le(4s)^{1/3}\le\frac n4$. Therefore
++We unfold the path at $n$: let $\eta$ be the symmetric measure on $\Z\cap[-n,n]$ for which $\eta(\{i,-i\})=\mu(n-i)$, $0\le i\le n$. One step for $\mu$ corresponds to at most two elementary steps for $\eta$. In an elementary step the whole mass at one site $i$, $|i|<n$, is distributed equally among $i-1$ and $i+1$. Let $a=\sum_i i^2\eta(i)$ and $r=\sum_{i,j}|i-j|\eta(i)\eta(j)$. In an elementary step with the mass $z$, $a$ increases by $z$ and $r$ increases by $z^2$; for $r$ note that for every other site $k\ne i$ the function $j\mapsto|k-j|$ is linear on $\{i-1,i,i+1\}$, and that two independent choices among $i\pm1$ have the mean distance $1$. At the beginning $a=r=0$. After at most $2s$ elementary steps the Cauchy--Schwarz inequality gives $a^2\le2s\,r$, and $r\le2\sum_i|i|\eta(i)\le2a^{1/2}$. So $a^{3/2}\le4s$ and $a^{1/2}\le(4s)^{1/3}\le\frac n4$. Therefore
+ \[
+ g_s(n)=1-\frac1n\sum_i|i|\,\eta(i)\ge1-\frac{a^{1/2}}n\ge\frac34 .
+ \]
+@@ -700,9 +700,9 @@
+ 
+ \emph{Upper bound.} We only assume that $f_0=h$ on $B$ and $|f_0-h|\le1$ on $V$. Fix $t\ge1$ and $u\in I$. Let $Z$ be a simple random walk with $Z_0=u$ which is stopped when it reaches $B$, and which is independent of the updates $u_1,\dots,u_t$. Let $X_0=u$. For $s=1,\dots,t$ let $X$ make the next step of $Z$ if $X_{s-1}\in I$ and $u_{t-s+1}=X_{s-1}$, and otherwise let $X_s=X_{s-1}$. We write $\P^Z$ and $\E^Z$ for the conditional probability and expectation, given $u_1,\dots,u_t$. By induction on $t$,
+ \[
+-f_t(u)=\E^Zf_0(X_t).
++f_t(u)=\E^Zf_0(X_t);
+ \]
+-As $h$ is not changed by updates, also $h(u)=\E^Zh(X_t)$. Since $f_0=h$ on $B$, we get $|f_t(u)-h(u)|\le\P^Z(X_t\in I)$. Let $N_t$ be the number of steps that $X$ has made up to time $t$, and let $k\ge1$ be an integer. If $X_t\in I$ and $N_t\ge k$, then $Z$ has not reached $B$ in its first $k$ steps. So
++this is the description of the dynamics by a fragmentation process in \cite[Section~3]{EPP}. As $h$ is not changed by updates, also $h(u)=\E^Zh(X_t)$. Since $f_0=h$ on $B$, we get $|f_t(u)-h(u)|\le\P^Z(X_t\in I)$. Let $N_t$ be the number of steps that $X$ has made up to time $t$, and let $k\ge1$ be an integer. If $X_t\in I$ and $N_t\ge k$, then $Z$ has not reached $B$ in its first $k$ steps. So
+ \begin{equation}\label{eq:two}
+ |f_t(u)-h(u)|\le\P_u(H_B>k)+\pi_u,\qquad\pi_u=\P^Z(N_t<k,\ X_t\in I).
+ \end{equation}
+@@ -722,7 +722,7 @@
+ 
+ \section{Consensus without boundary}\label{sec:cons}
+ 
+-In this section $B=\emptyset$, $I=V$, $n=|V|\ge2$ and $D=2|E|/n$. As $G$ is connected and simple, $1\le D\le n$. Lemmas~\ref{lem:M}, \ref{lem:phi} and~\ref{lem:count} do not involve the boundary. For a function $f$ on $V$ let
++In this section $B=\emptyset$, $I=V$, $n=|V|\ge2$ and $D=2|E|/n$. For $p=2$ the argument is that of \cite[Theorem~2.1(b)]{EPP}: the mean energy after $t$ steps has a bound that does not depend on the initial energy, and this is used to halve the oscillation repeatedly. As $G$ is connected and simple, $1\le D\le n$. Lemmas~\ref{lem:M}, \ref{lem:phi} and~\ref{lem:count} do not involve the boundary. For a function $f$ on $V$ let
+ \[
+ \cE(f)=\sum_{e\in E}|\na f_e|^p,\qquad q_u=\cL f(u),\qquad w_u=\sum_{v\in N(u)}|f(u)-f(v)|^{p-2}\quad(p>2).
+ \]
+@@ -787,14 +787,14 @@
+ \section{Remarks and open questions}\label{sec:rem}
+ 
+ \begin{remark}
+-The hypothesis that $G$ is simple cannot be omitted. If multiple edges between inner vertices are allowed, then on a path whose edges have the multiplicities $1,2,4,\dots,2^{n-1}$, counted from the boundary vertex, $t_B$ is exponentially large in $n$ for $p=2$, and so is $\E\tau_2(\frac12)$ by the lower bound in Section~\ref{sec:p2}, which holds for multigraphs as well. Multiple edges between $I$ and $B$ do no harm: we may split a boundary vertex into several ones with the same value.
++The hypothesis that $G$ is simple cannot be omitted. If multiple edges between inner vertices are allowed, then on a path whose edges have the multiplicities $1,2,4,\dots,2^{n-1}$, counted from the boundary vertex, $t_B$ is exponentially large in $n$ for $p=2$, and so is $\E\tau_2(\frac12)$ by the lower bound in Section~\ref{sec:p2}, which holds for edges with multiplicities or weights as well. The same happens for every other $p$: on this path an update gives the mean of the values at the two neighbours with weights proportional to the $\frac1{p-1}$-th powers of the multiplicities, so the dynamics are those for $p=2$ with the edge weights $2^{j/(p-1)}$, $0\le j<n$. Multiple edges between $I$ and $B$ do no harm: we may split a boundary vertex into several ones with the same value.
+ \end{remark}
+ 
+ \begin{remark}
+ For $1<p<2$ the power of $\eps$ comes from the boundary values. If they are constant, the dependence on $\eps$ is logarithmic (Theorem~\ref{thm:2}). In the example of Theorem~\ref{thm:3}(c) the function $h$ has the gradient $\pm\frac1{2L}$ on the two paths. Therefore the flow that leaves the clique is linear in the small number $s=f(x_0)-\frac12$, while the exchange inside the clique is of the order of the $(p-1)$-st power of the differences.
+ \end{remark}
+ 
+-\noindent\emph{Open questions.} (1) For $p\ne2$ no bounds are known that have the same order from above and from below for every graph. Gan, Peres and Zuo \cite[Question~6.2]{GPZ} ask for them, and in particular whether for $p>2$ there is a bound of the form $C\,|I|\,|E|\operatorname{diam}(G)\log\frac N\eps$, as for $p=2$. For $p=2$ the joint dependence on the graph and on $\eps$ is not determined by Theorem~\ref{thm:4}. For instance, let $B$ be the centre of a star and $I$ the set of its leaves. If $f_0=1$ on $I$ and $f_0=0$ on $B$, then $\E\tau_2(\eps)=n\sum_{i\le n}\frac1i$ for all $\eps\in(0,1)$. (2) How do the best constants behave as $p\to\infty$, $p\to2$ and $p\to1$? (3) For $p=\infty$, can the factor $\log n$ in \cite[Theorem~1.7]{ANP} be removed? Our proof does not apply, because its constants tend to infinity as $p\to\infty$.
++\noindent\emph{Open questions.} (1) For $p\ne2$ no bounds are known that have the same order from above and from below for every graph. Gan, Peres and Zuo \cite[Question~6.2]{GPZ} ask for them, and in particular whether for $p>2$ there is a bound of the form $C\,|I|\,|E|\operatorname{diam}(G)\log\frac N\eps$, as for $p=2$. For $p=2$ the joint dependence on the graph and on $\eps$ is not determined by Theorem~\ref{thm:4}. For instance (see \cite[Remark~5.6]{GPZ}), let $B$ be the centre of a star and $I$ the set of its leaves. If $f_0=1$ on $I$ and $f_0=0$ on $B$, then $\E\tau_2(\eps)=n\sum_{i\le n}\frac1i$ for all $\eps\in(0,1)$. (2) How do the best constants behave as $p\to\infty$, $p\to2$ and $p\to1$? (3) For $p=\infty$, can the factor $\log n$ in \cite[Theorem~1.7]{ANP} be removed? Our proof does not apply, because its constants tend to infinity as $p\to\infty$.
+ 
+ \subsection*{Acknowledgments}
+ The proofs in this paper were generated using Grok Bot using Grok Build.
+@@ -826,6 +826,11 @@
+ \emph{Asynchronous $\ell^p$-relaxation with boundary values: logarithm-free bounds in the linear regime and a joint lower bound},
+ preprint (2026).
+ 
++\bibitem{PPTWZ}
++M.~Paterson, Y.~Peres, M.~Thorup, P.~Winkler, and U.~Zwick,
++\emph{Maximum overhang},
++Amer. Math. Monthly \textbf{116} (2009), no.~9, 763--787.
++
+ \end{thebibliography}
+ 
+ \end{document}

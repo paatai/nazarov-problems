@@ -1,0 +1,7 @@
+D=2^8, log D=5.5: k=1: m_c/(kM)=0.785, k=2: m_c/(kM)=0.564, k=4: m_c/(kM)=0.358, k=8: m_c/(kM)=0.207, k=16: m_c/(kM)=0.113, k=32: m_c/(kM)=0.059
+D=2^12, log D=8.3: k=1: m_c/(kM)=0.846, k=2: m_c/(kM)=0.660, k=4: m_c/(kM)=0.455, k=8: m_c/(kM)=0.281, k=16: m_c/(kM)=0.159
+D=2^16, log D=11.1: k=1: m_c/(kM)=0.880, k=2: m_c/(kM)=0.721, k=4: m_c/(kM)=0.527, k=8: m_c/(kM)=0.342, k=16: m_c/(kM)=0.201
+m_c/|c| = (M/D)*(numbers above), and the numbers behave like const*log D/(k+const*log D).  M = D: a cell is delta-heavy up to k ~ (log D)/delta clusters.
+M = o(D): for large D no cell with k >= 1 clusters is delta-heavy; delta-heavy cells lie inside one cluster and have |c| = O(M/delta) = o(D).
+1981: sum |c|^2/x^2 ~ int (D log D/x) dx/x up to 10^3,6,12,24,48,96,200: [0.    0.096 0.244 0.424 0.626 0.84  1.075]  (diverges like log log x)
+1983: sum D^2/x^2 ~ int (D/x) dx/x                                    : [0.     0.0241 0.0362 0.0422 0.0452 0.0467 0.0475]  (converges)

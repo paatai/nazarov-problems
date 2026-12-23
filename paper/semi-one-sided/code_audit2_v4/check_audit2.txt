@@ -1,0 +1,18 @@
+A. block step (12.1): random psi, v, kappa, A, s
+   600 cases, largest quotient left/right side of (12.1): 1.000000 (must be <= 1); s = 1: difference to Gamma quotient 8.9e-16
+B. P_0 = p, P_{j+1} = P_j + P_j(1-P_j)cos(2 pi M_j x), M_j > 2 deg P_j, blocks [M_j-2d_j, M_j+2d_j]
+   p = 0.05: blocks [(5, 5), (74, 94), (1320, 1696), (23748, 30532)]
+     degree        5  mean of P^2(1-P)^2 0.00306  largest coefficient outside {0} and the blocks 6.7e-18  mean 0.050000  range [0.003, 0.097]
+     degree       94  mean of P^2(1-P)^2 0.00393  largest coefficient outside {0} and the blocks 8.3e-17  mean 0.050000  range [0.000, 0.185]
+     degree     1696  mean of P^2(1-P)^2 0.00465  largest coefficient outside {0} and the blocks 1.2e-15  mean 0.050000  range [0.000, 0.337]
+     degree    30532  mean of P^2(1-P)^2 0.00503  largest coefficient outside {0} and the blocks 2.5e-14  mean 0.050000  range [0.000, 0.560]
+   p = 0.3: blocks [(5, 5), (74, 94), (1320, 1696), (23748, 30532)]
+     degree        5  mean of P^2(1-P)^2 0.03910  largest coefficient outside {0} and the blocks 3.0e-17  mean 0.300000  range [0.090, 0.510]
+     degree       94  mean of P^2(1-P)^2 0.03344  largest coefficient outside {0} and the blocks 3.6e-16  mean 0.300000  range [0.008, 0.760]
+     degree     1696  mean of P^2(1-P)^2 0.02946  largest coefficient outside {0} and the blocks 4.4e-15  mean 0.300000  range [0.000, 0.942]
+     degree    30532  mean of P^2(1-P)^2 0.02602  largest coefficient outside {0} and the blocks 8.4e-14  mean 0.300000  range [0.000, 0.997]
+C. Theorem I, Step 2, exact arithmetic
+   400 random configurations, violations: 0, largest number of head terms: 10
+D. floor((3/2)^j)
+   max of k_j/k_{j+1}, j < 399: 5/7  R(5/7) = 4  R(1/2), R(2/3) = 2 3
+   separation with r = 4: True ; with r = 3: False

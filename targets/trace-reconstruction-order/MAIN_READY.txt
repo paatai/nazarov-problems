@@ -1,0 +1,38 @@
+Curated by Paata Ivanisvili
+
+N203, constructor A (trace-reconstruction-order): main result ready. First filed 2026-12-22 06:08 PT; files FROZEN 06:12 PT.
+Status PARTIAL: new theorem for a restricted class of algorithms; nothing new for unrestricted estimators at fixed q.
+Later additions go only into constructor_A2.md and blind_statements_A2.md.
+
+1. Theorem 1 [proved, self-contained, does not use the unrefereed manuscripts]. Fix q in (0,1). For n >= n_0(q) and
+   1 <= k <= log n/(50 log log n) there are words x != y in {0,1}^n with |E f(Y(x)) - E f(Y(y))| <= exp(-n^{1/(7k)}) for every
+   [-1,1]-valued function f of at most k coordinates (arbitrary positions) of the padded trace Y. (k = 1: known, mean-based.)
+2. Theorem 1' [proved]. Same words: |E f(Y(x)) - E f(Y(y))| <= exp(-n^{1/(8k)}) for every [-1,1]-valued f of degree <= k (a sum of
+   functions of <= k coordinates each, e.g. a bounded polynomial of degree <= k in the trace letters, as the tests of BVW/UB1).
+3. Corollary 2 [proved]. Size-k statistical-query algorithms need tolerance < exp(-n^{1/(7k)}); size 2: < exp(-n^{1/14}).
+   This settles in a strong form the goal "size-2 queries need tolerance n^{-omega(1)}" of Chen–De–Lee–Servedio
+   (RANDOM 2024, Sect. 1.3). Tolerance or gap exp(-(log n)^A) forces query size > min(log n/(7A log log n), log n/(50 log log n))
+   and test degree >= min(log n/(8A log log n), log n/(50 log log n)); the final test of UB1 has degree (log n)^{3+o(1)}.
+4. Proposition 3 [proved, elementary]. Different finite 0/1 sequences cannot have pair products with equal zeroth and first
+   moments for all shifts; heuristic consequence: rigid-motif constructions of QLB type give only binary forced trees.
+
+Final md5 (frozen 06:12 PT):
+md5 constructor_A.md        53b751402e1bcd5a3c87364a9fe8fcd6
+md5 blind_statements_A.md   ba3a149f19596c614660fb56e1914933
+md5 blind_hints_A.md        d60cbe2ebd60ed9df4f2da9883557a7c   (unchanged since 06:06)
+
+Changes since the md5 values of 06:06 (constructor_A.md was 91a15708..., blind_statements_A.md was 7c613af5...):
+constructor_A.md:
+- Status list: new item "Theorem 1'" (bounded statistics of degree <= k); Corollary 2 item reworded (BVW query polylog letters).
+- Section 1: new claim box "Theorem 1'" (definition of degree <= k, bound exp(-n^{1/(8k)})).
+- Section 1: Corollary 2 gets item (c) (lower bound for the degree of separating test statistics).
+- Section 2 (ledger): new row "Theorem 1' [proved], Section 4.8".
+- Section 4.8: retitled; new proof of Theorem 1' (unique indicator expansion, |c_{U,w}| <= 2^{|U|}, sum <= (8n)^k); proof of (c).
+- Section 5.3, last paragraph: rewritten with the explicit final test T(U) of UB1 (degree (log n)^{3+o(1)}) and Theorem 1'.
+- Section 6: bullets reworded (size or degree); open question (3) now about the least degree d(n) of separating tests.
+- Section 7 (verdicts): Theorem 1' added to the NEW AS FAR AS WE CAN TELL item.
+- Section 9 (sheet text): theorem* extended by the degree statement and the degree of the test of UB1.
+blind_statements_A.md:
+- New section "Theorem 1' (bounded statistics of low degree)".
+- Corollary 2: new item (c) (degree of separating test statistics).
+No change of any proof of Theorem 1 or Corollary 2(a),(b), or of Proposition 3, after 06:06.

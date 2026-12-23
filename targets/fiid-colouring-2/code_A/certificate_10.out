@@ -1,0 +1,19 @@
+Curated by Paata Ivanisvili
+d=10 q=4 J=100: 401 classes, 8 of them with probability zero; smallest other weight 2.54e-07, relative width at most 5.4e-13
+  interval  20: [0.002016,0.002132]  kappa 0.79957  max v 1.1  component a_1 of the box [0.96444,0.96639]
+  interval  40: [0.004494,0.004595]  kappa 0.75758  max v 1.6  component a_1 of the box [0.92259,0.92437]
+  interval  60: [0.007154,0.007303]  kappa 0.94853  max v 2.7  component a_1 of the box [0.87241,0.87536]
+  interval  80: [0.009728,0.009858]  kappa 0.95596  max v 4.4  component a_1 of the box [0.81526,0.81857]
+  interval 100: [0.011933,0.012001]  kappa 0.93580  max v 7.4  component a_1 of the box [0.74722,0.75000]
+  interval 120: [0.013098,0.013133]  kappa 0.97331  max v 12.2  component a_1 of the box [0.68516,0.68790]
+  interval 140: [0.013547,0.013558]  kappa 0.97773  max v 20.6  component a_1 of the box [0.64178,0.64334]
+  interval 160: [0.013721,0.013727]  kappa 0.98768  max v 31.1  component a_1 of the box [0.61268,0.61394]
+  interval 180: [0.013814,0.013817]  kappa 0.98825  max v 41.2  component a_1 of the box [0.59032,0.59120]
+  interval 200: [0.013874,0.013876]  kappa 0.99045  max v 46.7  component a_1 of the box [0.57226,0.57314]
+  interval 220: [0.013931,0.013933]  kappa 0.98730  max v 46.2  component a_1 of the box [0.55397,0.55471]
+  interval 240: [0.014008,0.014014]  kappa 0.99098  max v 37.6  component a_1 of the box [0.53144,0.53287]
+  interval 260: [0.014195,0.014219]  kappa 0.99131  max v 22.3  component a_1 of the box [0.49409,0.49734]
+  interval 280: [0.017151,0.017875]  kappa 0.87846  max v 4.8  component a_1 of the box [0.34501,0.36016]
+  interval 300: [0.265445,0.328242]  kappa 0.01745  max v 1.0  component a_1 of the box [0.00319,0.00685]
+  interval 306: [0.972467,1.000000]  kappa 0.00000  max v 1.0  component a_1 of the box [0.00000,0.00001]
+VERIFIED: (i) and (ii) hold on 306 intervals that cover [0,1); largest kappa 0.994957 (at t=0.013963); max v 47.3; 424 trials

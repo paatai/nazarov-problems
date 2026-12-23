@@ -1,0 +1,16 @@
+eps = 0.2
+N = 1                              N=  1 A=0.7000 sup|f_k|=1.43 | sup|F|=1.43 <= B=5.75, off I: 4e-16 | error on S 0.0001, n|Fhat| off S 0.000 | wrong half-line: 0.000
+two points, distance 0.3           N=  2 A=0.0497 sup|f_k|=8.94 | sup|F|=8.94 <= B=10.73, off I: 2e-15 | error on S 0.0002, n|Fhat| off S 0.000 | wrong half-line: 0.000
+density 2/3, R0 = 3                N= 16 A=0.3333 sup|f_k|=3.78 | sup|F|=4.01 <= B=7.13, off I: 8e-16 | error on S 0.3403, n|Fhat| off S 0.000 | wrong half-line: 0.558
+density 2/3, R0 = 3                N= 64 A=0.3333 sup|f_k|=4.34 | sup|F|=4.95 <= B=7.48, off I: 8e-16 | error on S 0.4819, n|Fhat| off S 0.000 | wrong half-line: 1.257
+random gaps in [1.35,1.65]         N= 64 A=0.6063 sup|f_k|=4.48 | sup|F|=4.65 <= B=7.57, off I: 9e-16 | error on S 0.2649, n|Fhat| off S 0.000 | wrong half-line: 0.564
+same, shifted by 10^4              N= 64 A=0.6063 sup|f_k|=4.60 | sup|F|=5.25 <= B=7.65, off I: 1e-15 | error on S 0.3524, n|Fhat| off S 0.000 | wrong half-line: 0.749
+S with two runs                    N= 64 A=0.6250 sup|f_k|=2.67 | sup|F|=3.24 <= B=6.45, off I: 7e-16 | error on S 0.2327, n|Fhat| off S 0.497 | wrong half-line: 0.296
+eps = 0.05
+N = 1                              N=  1 A=0.7000 sup|f_k|=1.43 | sup|F|=1.43 <= B=20.72, off I: 4e-16 | error on S 0.0001, n|Fhat| off S 0.000 | wrong half-line: 0.000
+two points, distance 0.3           N=  2 A=0.0497 sup|f_k|=6.42 | sup|F|=6.42 <= B=23.38, off I: 1e-15 | error on S 0.0001, n|Fhat| off S 0.000 | wrong half-line: 0.000
+density 2/3, R0 = 3                N= 16 A=0.3333 sup|f_k|=3.41 | sup|F|=4.69 <= B=21.76, off I: 7e-16 | error on S 0.0794, n|Fhat| off S 0.000 | wrong half-line: 0.169
+density 2/3, R0 = 3                N= 64 A=0.3333 sup|f_k|=3.59 | sup|F|=4.77 <= B=21.85, off I: 8e-16 | error on S 0.0843, n|Fhat| off S 0.000 | wrong half-line: 0.255
+random gaps in [1.35,1.65]         N= 64 A=0.5778 sup|f_k|=3.01 | sup|F|=4.30 <= B=21.54, off I: 8e-16 | error on S 0.0866, n|Fhat| off S 0.000 | wrong half-line: 0.172
+same, shifted by 10^4              N= 64 A=0.5778 sup|f_k|=3.25 | sup|F|=4.11 <= B=21.67, off I: 7e-16 | error on S 0.0913, n|Fhat| off S 0.000 | wrong half-line: 0.172
+S with two runs                    N= 64 A=0.6250 sup|f_k|=4.25 | sup|F|=5.24 <= B=22.20, off I: 8e-16 | error on S 0.0723, n|Fhat| off S 0.539 | wrong half-line: 0.081

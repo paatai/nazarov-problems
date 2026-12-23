@@ -1,0 +1,15 @@
+t=  0.00 |grad|=  14.21 ratio=  1.06  psi(O)=0.6167  A=0.8568  |Tperp|^2=2.2447 (8 pi rho=7.54) sup|Th|=1.007  -mean winding=-0.0000  int psi(O)/pi=0.0000 0s
+t=  2.00 |grad|=  25.49 ratio=  1.91  psi(O)=0.7007  A=0.8612  |Tperp|^2=2.0586 (8 pi rho=7.54) sup|Th|=1.019  -mean winding=0.4137  int psi(O)/pi=0.4138 6s
+t=  4.00 |grad|=  24.85 ratio=  1.86  psi(O)=0.7845  A=0.8660  |Tperp|^2=1.8499 (8 pi rho=7.54) sup|Th|=1.126  -mean winding=0.8879  int psi(O)/pi=0.8890 14s
+t=  6.00 |grad|=  26.86 ratio=  2.01  psi(O)=0.8332  A=0.8677  |Tperp|^2=1.7348 (8 pi rho=7.54) sup|Th|=1.261  -mean winding=1.4039  int psi(O)/pi=1.4051 22s
+t=  8.00 |grad|=  25.47 ratio=  1.90  psi(O)=0.8548  A=0.8677  |Tperp|^2=1.6689 (8 pi rho=7.54) sup|Th|=1.224  -mean winding=1.9335  int psi(O)/pi=1.9437 28s
+t= 10.00 |grad|=  24.65 ratio=  1.84  psi(O)=0.8618  A=0.8670  |Tperp|^2=1.6095 (8 pi rho=7.54) sup|Th|=1.283  -mean winding=2.4772  int psi(O)/pi=2.4910 34s
+t= 12.00 |grad|=  26.35 ratio=  1.97  psi(O)=0.8580  A=0.8665  |Tperp|^2=1.5322 (8 pi rho=7.54) sup|Th|=1.316  -mean winding=3.0262  int psi(O)/pi=3.0387 41s
+t= 14.00 |grad|=  29.05 ratio=  2.17  psi(O)=0.8596  A=0.8662  |Tperp|^2=1.4454 (8 pi rho=7.54) sup|Th|=1.262  -mean winding=3.5725  int psi(O)/pi=3.5833 47s
+t= 16.00 |grad|=  25.52 ratio=  1.91  psi(O)=0.8697  A=0.8659  |Tperp|^2=1.3587 (8 pi rho=7.54) sup|Th|=1.426  -mean winding=4.1248  int psi(O)/pi=4.1351 53s
+t= 18.00 |grad|=  30.00 ratio=  2.24  psi(O)=0.8618  A=0.8654  |Tperp|^2=1.2670 (8 pi rho=7.54) sup|Th|=1.318  -mean winding=4.6859  int psi(O)/pi=4.6865 59s
+t= 20.00 |grad|=  31.27 ratio=  2.34  psi(O)=0.8524  A=0.8649  |Tperp|^2=1.1837 (8 pi rho=7.54) sup|Th|=1.323  -mean winding=5.2298  int psi(O)/pi=5.2322 65s
+t= 22.00 |grad|=  30.82 ratio=  2.30  psi(O)=0.8488  A=0.8647  |Tperp|^2=1.0978 (8 pi rho=7.54) sup|Th|=1.307  -mean winding=5.7659  int psi(O)/pi=5.7729 72s
+t= 24.00 |grad|=  28.88 ratio=  2.16  psi(O)=0.8510  A=0.8644  |Tperp|^2=1.0227 (8 pi rho=7.54) sup|Th|=1.338  -mean winding=6.2994  int psi(O)/pi=6.3140 81s
+winding identity: -mean = 6.2994, int psi(O)/pi = 6.3140
+max winding in N1, N2: 10.102 10.102  vs T/(2 pi)=3.820

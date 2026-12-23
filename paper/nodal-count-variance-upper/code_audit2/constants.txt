@@ -1,0 +1,23 @@
+Curated by Paata Ivanisvili
+(1) unit disc: iint |x-y|^-1 = 16 pi/3, and Var int_{B_R}(g^2-1) = 2 iint J_0^2 against 4 I R^3 = (32/3) R^3
+    iint = 16.755161, 16 pi/3 = 16.755161
+    R =  25 : ratio 1.0008, (Var - 32/3 R^3)/(R^2 log R) = +0.062
+    R =  50 : ratio 1.0002, (Var - 32/3 R^3)/(R^2 log R) = +0.029
+    R = 100 : ratio 1.0001, (Var - 32/3 R^3)/(R^2 log R) = +0.013
+    R = 200 : ratio 1.0000, (Var - 32/3 R^3)/(R^2 log R) = +0.006
+    R = 400 : ratio 1.0000, (Var - 32/3 R^3)/(R^2 log R) = +0.003
+(2) M_A(r) <= C R^(3/2) r^(-5/2) for the disc and for a 4:1 rectangle: max over r in [.01,2] of M_A(r) r^(5/2)/R^(3/2)
+    R =  20 : disc 18.57  rectangle 7.28
+    R =  80 : disc 18.57  rectangle 7.25
+    R = 320 : disc 10.92  rectangle 4.58
+(3) Lemma 6.1: sum_k ||E_k^(n) - E_k||_{C^0(B(0,r))}, r = 6, times n^(1/4) and times n
+    n =   20 : 0.2460 2.326
+    n =   80 : 0.0225 0.601
+    n =  320 : 0.0020 0.152
+    n = 1280 : 0.0002 0.038
+(4) Lemma 6.4(b) for a test functional with k-dependence: F(u) = exp(-(u(0)^2+2|grad u(0)|^2)/2)
+    q = 0 : Taylor coefficient 0.35355339, b_q/(2^q((q/2)!)^2) = 0.35355339
+    q = 2 : Taylor coefficient -0.13258252, b_q/(2^q((q/2)!)^2) = -0.13258252
+    q = 4 : Taylor coefficient 0.02624029, b_q/(2^q((q/2)!)^2) = 0.02624029
+    q = 6 : Taylor coefficient -0.00362530, b_q/(2^q((q/2)!)^2) = -0.00362530
+(5) Lemma 6.2(b): correlation of the transversal derivatives, 2 lambda_1(s)/(nb sin(s/nb)) -> 2 J_1(s)/s :  n=20: 3.4e-03 n=80: 2.1e-04 n=320: 1.3e-05

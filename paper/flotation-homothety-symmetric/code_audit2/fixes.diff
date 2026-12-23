@@ -1,0 +1,114 @@
+--- a/main.tex
++++ b/main.tex
+@@ -54,7 +54,7 @@
+ \[
+ K_\delta=\bigcap_{|\theta|=1}\{x\in\R^n:\ip x\theta\le t_\delta(\theta)\}
+ \]
+-is called the \emph{convex body of flotation}, or the convex floating body, of $K$; see \cite{BL88,SW90}. It is also denoted by $K^D$, where $D=\delta/|K|$ is the density of a solid of the shape $K$ that floats in water. For $T\in\GL(n)$ we have
++is called the \emph{convex body of flotation}, or the convex floating body, of $K$; see \cite{BL88,SW90}. (If $K\ne-K$, it can be empty for $\delta$ close to $\frac12|K|$.) It is also denoted by $K^D$, where $D=\delta/|K|$ is the density of a solid of the shape $K$ that floats in water. For $T\in\GL(n)$ we have
+ \begin{equation}\label{eq:TK}
+ (TK)_{|\det T|\delta}=T(K_\delta),
+ \end{equation}
+@@ -62,7 +62,7 @@
+ \begin{quote}
+ The homothety conjecture in $\R^2$ says that if a convex body is homothetic to one of its convex bodies of flotation, then it is an ellipse. To the best of our knowledge, the question was first raised in 1994 (see [5]). The homothety condition means that $K^D=\lambda K$ for some $D\in(0,1)$, $\lambda>0$. While the full homothety conjecture looks too strong to be true (we will show that it is actually false in $\R^2$), one can also consider various restricted versions of it, imposing additional assumptions on $K$, $D$, and/or $\lambda$.
+ \end{quote}
+-Alfonseca, Nazarov, Ryabogin, Stancu and Yaskin proved two theorems. Let $B$ be the closed unit disc. By \cite[Theorem~1.1]{ANRSY}, for every compact interval $I\subset(0,\frac12)$ there is $\gamma>0$ such that $K$ is an ellipse if $K=-K$, $(1-\gamma)B\subset K\subset(1+\gamma)B$ and $K^D=\lambda K$ for some $D\in I$ and $\lambda>0$. By \cite[Theorem~1.2]{ANRSY}, the equation $K^D=\lambda K$ has infinitely many affinely non-equivalent asymmetric convex solutions in the plane. This leaves the following question open; see also \cite[Section~1]{RMS}.
++Alfonseca, Nazarov, Ryabogin, Stancu and Yaskin proved two theorems. Let $B$ be the closed unit disc. By \cite[Theorem~1.1]{ANRSY}, for every compact interval $I\subset(0,\frac12)$ there is $\gamma>0$ such that $K$ is an ellipse if $K=-K$, $(1-\gamma)B\subset K\subset(1+\gamma)B$ and $K^D=\lambda K$ for some $D\in I$ and $\lambda>0$. By \cite[Theorem~1.2]{ANRSY}, the equation $K^D=\lambda K$ has infinitely many affinely non-equivalent asymmetric convex solutions in the plane. This leaves the following question open; see also \cite[Section~2.1]{RMS}.
+ 
+ \begin{question}
+ Let $K\subset\R^2$ be an origin-symmetric convex body that is homothetic to $K_\delta$ for one $\delta\in(0,\frac12|K|)$. Must $K$ be an ellipse?
+@@ -120,13 +120,13 @@
+ As far as we know, these results are new, with one exception: for $\delta=\frac12|K|$ the hypotheses of Theorem~\ref{thm:buoyplane} imply $K=-K$ (see \eqref{eq:compl}), and then Theorems~\ref{thm:buoyplane} and~\ref{thm:buoy} are statements on centroid bodies that were known; see the next subsection.
+ 
+ \subsection{What was known}\label{ss:known}
+-\emph{The body of flotation.} Meyer and Reisner \cite[Lemma~3]{MR89} proved that $K$ is an ellipsoid if for every $t\in(0,1)$ the volume of $\{x\in K:\ip x\theta\ge t\,h_K(\theta)\}$ does not depend on $\theta$; this is homothety for all $\delta$ at once. Sch\"utt and Werner \cite{SW94} proved that it suffices that $K_{\delta_k}$ is homothetic to $K$, with the same centre, for a sequence $\delta_k\to0$. For one $\delta$ the known results in $\R^n$ concern small $\delta$ or special bodies. Stancu \cite{Sta06,Sta09}, for bodies with a boundary of class $C^2_+$, and Werner and Ye \cite[Theorem~2]{WY11}, for all convex bodies, proved that there is $\delta(K)>0$ such that $K$ is an ellipsoid if $K_\delta$ is homothetic to $K$ for some $\delta\le\delta(K)$. The unit ball of $\ell_r^n$, $1\le r\le\infty$, is homothetic to one of its convex bodies of flotation only for $r=2$ \cite[Theorem~1]{WY11}. Fish, Ryabogin, Sun and Yaskin (unrefereed preprint \cite[Theorems~5.1 and~5.2]{FRSY}) consider homothety for all $\delta$ in an open interval. Then $K$ is an ellipse if $n=2$, $0\in\inter K$ and $K_\delta=\lambda(\delta)K$, without a symmetry assumption, and $K$ is an ellipsoid if $n\ge3$, $K$ is origin-symmetric and infinitely smooth, and the interval has the form $(\delta_0,\frac12|K|)$.
++\emph{The body of flotation.} Meyer and Reisner \cite[Lemma~3]{MR89} proved that $K$ is an ellipsoid if for every $t\in(0,1)$ the volume of $\{x\in K:\ip x\theta\ge t\,h_K(\theta)\}$ does not depend on $\theta$; this is homothety for all $\delta$ at once. Sch\"utt and Werner \cite{SW94} proved that it suffices that $K_{\delta_k}$ is homothetic to $K$, with the same centre, for a sequence $\delta_k\to0$. For one $\delta$ the known results in $\R^n$ concern small $\delta$ or special bodies. Stancu, for bodies with a boundary of class $C^4$ \cite{Sta06} and of class $C^2_+$ \cite[Corollary~3.2]{Sta09}, and Werner and Ye \cite[Theorem~2]{WY11}, for all convex bodies, proved that there is $\delta(K)>0$ such that $K$ is an ellipsoid if $K_\delta$ is homothetic to $K$ for some $\delta\le\delta(K)$; here the centre of homothety is prescribed (in \cite{WY11} it is the centroid of $K$). The unit ball of $\ell_r^n$, $1\le r\le\infty$, is homothetic to one of its convex bodies of flotation only for $r=2$ \cite[Theorem~1]{WY11}. Fish, Ryabogin, Sun and Yaskin (unrefereed preprint \cite[Theorems~5.1 and~5.2]{FRSY}) consider homothety for all $\delta$ in an open interval. Then $K$ is an ellipse if $n=2$, $0\in\inter K$ and $K_\delta=\lambda(\delta)K$, without a symmetry assumption, and $K$ is an ellipsoid if $n\ge3$, $K$ is origin-symmetric and infinitely smooth, and the interval has the form $(\delta_0,\frac12|K|)$.
+ 
+ Zawalski (unrefereed preprint \cite[Section~3.3]{Zaw25}) identified the limiting problem for $D\to\frac12$. For origin-symmetric $K\subset\R^2$ it is the equation $h_K(\theta)\,|K\cap\theta^\perp|=\mathrm{const}$, the planar case of the fifth problem of Busemann and Petty \cite{BP56}. Its solutions are the bodies bounded by Radon curves, and not all of them are ellipses \cite{Day47,MS06}. The companion paper \cite{Iv} studies origin-symmetric planar solutions with $D\to\frac12$; its results on these solutions (their limits in $C^2$ are ellipses, and near the ellipses there are no others, uniformly in $D$) are contained in Theorem~\ref{thm:plane}.
+ 
+-\emph{The body of buoyancy.} If $K=-K$ and $\delta=\frac12|K|$, then $B_\delta(K)$ is the centroid body of $K$ \cite[Section~2.3]{Zaw25}, and the question whether only ellipsoids are homothetic to their centroid bodies is related to the eighth problem of Busemann and Petty \cite{BP56}. For $n=2$ the answer is positive; this goes back to Petty \cite{Pet55}, and a proof is in \cite[Theorem~6.2]{BMS19}. For $n\ge3$ it is positive near the ball by Reuter \cite[Theorem~1]{Reu}, and Chen (unrefereed preprint \cite[Corollary~10.3]{Che}) proves it for all bodies with an unconditional linear image, a class that contains the bodies of Theorem~\ref{thm:buoy}. For the other values of $\delta$ we know only one result: in a lecture \cite{Sh} V.~Shaw announced that for every $\delta\in(0,\frac12|K|)$ a planar convex body $K$, symmetric or not, is an ellipse if it is homothetic to $B_\delta(K)$ and close enough to the disc, depending on $\delta$.
+-
+-\emph{Outer billiards.} It is classical that the table is the envelope of the chords of an invariant curve that cut off a constant area, and that these chords are bisected at the points of contact; see \cite{Tab95} and \cite[Section~2]{AT21}. Most of the known rigidity theorems have stronger hypotheses. If the outer billiards about two different smooth strictly convex curves commute, then the curves are concentric homothetic ellipses \cite{Tab94}. A table is an ellipse if a neighbourhood of it is foliated by invariant curves in an algebraic and non-degenerate way \cite{Tab08}, or, for tables of class $C^2$ with positive curvature, if its whole exterior is foliated by invariant curves \cite[Theorem~1.1]{Bia24}. One invariant curve is sufficient in the following situation: if a table of class $C^2$ is invariant under a linear map of order $k\ge3$ and is surrounded by an invariant curve that consists of $k$-periodic orbits, then it is an ellipse; see \cite{BT23} and the survey \cite[Theorem~8]{BM25}. In general one invariant curve is no restriction: by Theorem~\ref{thm:MR} the boundary of every planar $K=-K$ is an invariant curve of the outer billiard about each $K_\delta$, $0<\delta<\frac12|K|$ (see Section~\ref{s:billiard}). Some tables with special invariant curves are known: an origin-symmetric strictly convex table of class $C^1$ is bounded by a Radon curve if and only if it has an invariant curve of $4$-periodic orbits \cite{BB26}, and \cite{BMS21} contains tables with a given finite number of explicit invariant curves. By Corollary~\ref{cor:billiard}, an invariant curve about an origin-symmetric table is a multiple of its boundary only if the table is an ellipse. Jer\'onimo-Castro \cite[Section~1]{JC15} asked whether there are convex bodies other than ellipses with the property in Corollary~\ref{cor:billiard}(b), and he proved an analogous theorem on illumination bodies, for all $\delta$ at once.
++\emph{The body of buoyancy.} If $K=-K$ and $\delta=\frac12|K|$, then $B_\delta(K)$ is the centroid body of $K$ \cite[Section~2.3]{Zaw25}, and the question whether only ellipsoids are homothetic to their centroid bodies is related to the eighth problem of Busemann and Petty \cite{BP56}. For $n=2$ the answer is positive; this was stated without proof by Petty \cite[p.~279]{Pet55}, and a proof is in \cite[Theorem~6.2]{BMS19}. (There the condition is that the unit circle of a normed plane has constant Minkowski curvature; this is the same by \cite[(5.5)]{Pet55}.) For $n\ge3$ it is positive near the ball by Reuter \cite[Theorem~1]{Reu}. Two unrefereed preprints of Chen claim it for all bodies with an unconditional linear image \cite[Corollary~10.3]{Che}, a class that contains the bodies of Theorem~\ref{thm:buoy}, for all convex bodies if $3\le n\le25$ or $n$ is large \cite[Theorem~1.1]{Che}, and for all convex bodies in all dimensions \cite{Che2}. For the other values of $\delta$ we know only one result, which V.~Shaw presented in a lecture \cite{Sh} and which is stated in the workshop report \cite[Theorem~18]{BIRS}: a planar convex body $K$, symmetric or not, is an ellipse if $B_\delta(K)=\lambda K$ with $\lambda>0$ and $K$ is close enough to the disc, uniformly for $\delta$ in compact subintervals of $(0,\frac12|K|)$.
++
++\emph{Outer billiards.} It is classical that the table is the envelope of the chords of an invariant curve that cut off a constant area, and that these chords are bisected at the points of contact; see \cite{Tab95} and \cite[Section~2]{AT21}. Most of the known rigidity theorems have stronger hypotheses. If the outer billiards about two different smooth strictly convex curves commute, then the curves are concentric homothetic ellipses \cite{Tab94}. A table is an ellipse if a neighbourhood of it is foliated by invariant curves in an algebraic and non-degenerate way \cite{Tab08} (for polynomial integrals in general see \cite{GS18}), or, for tables of class $C^2$ with positive curvature, if its whole exterior is foliated by invariant curves \cite[Theorem~1.1]{Bia24}. One invariant curve is sufficient in the following situation: if a table of class $C^2$ is invariant under a linear map of order $k\ge3$ and is surrounded by an invariant curve that consists of $k$-periodic orbits, then it is an ellipse; see \cite{BT23} and the survey \cite[Theorem~8]{BM25}. In general one invariant curve is no restriction: by Theorem~\ref{thm:MR} the boundary of every planar $K=-K$ is an invariant curve of the outer billiard about each $K_\delta$, $0<\delta<\frac12|K|$ (see Section~\ref{s:billiard}). Some tables with special invariant curves are known: an origin-symmetric strictly convex table of class $C^1$ is bounded by a Radon curve if and only if it has an invariant curve of $4$-periodic orbits (\cite[Section~3.3]{BBT}; see \cite[Section~1]{BB26}), and \cite{BMS21} contains tables with a given finite number of explicit invariant curves. Jer\'onimo-Castro \cite[Section~1]{JC15} asked whether there are convex bodies other than ellipses with the property in Corollary~\ref{cor:billiard}(b), and he proved an analogous theorem on illumination bodies, for all $\delta$ at once. By \cite[Theorem~1.2]{ANRSY} there are such bodies; by Corollary~\ref{cor:billiard} none of them is origin-symmetric.
+ 
+ \subsection{The ideas of the proofs}\label{ss:ideas}
+ \emph{Theorems~\ref{thm:plane} and~\ref{thm:buoyplane}.} Let $X(\ph)$ be the point of $K$ with the outer normal $e(\ph)=(\cos\ph,\sin\ph)$, and let $Q$ be a quadratic form on $\R^2$ with the bilinear form $Q(\cdot,\cdot)$. Along $\partial K$ the derivative of $Q$ at $X(\ph)$ is $2Q(X(\ph),e'(\ph))$, where $e'(\ph)$ is the direction of the tangent. Let $K=-K$ and $K_\delta=\lambda K$. By a theorem of Meyer and Reisner \cite{MR91} the chord with the normal $e(\ph)$ that touches $\lambda K$ is bisected by the point of contact $\lambda X(\ph)$. So its ends $E_\pm$ satisfy
+@@ -378,7 +378,7 @@
+ \section{Bodies with rotational symmetry: proof of Theorem~\ref{thm:rev}}\label{s:rev}
+ 
+ \subsection{Notation}\label{ss:revnot}
+-In this section and in the next one $K\subset\R^n=\R^p\times\R^q$ is a convex body that is invariant under $\OO(p)\times\OO(q)$. In particular $K=-K$. We fix unit vectors $\xi\in\R^p\times\{0\}$ and $\eta\in\{0\}\times\R^q$ and put
++In this section and in the next one $p,q\ge1$, $n=p+q\ge3$, and $K\subset\R^n=\R^p\times\R^q$ is a convex body that is invariant under $\OO(p)\times\OO(q)$. In particular $K=-K$. We fix unit vectors $\xi\in\R^p\times\{0\}$ and $\eta\in\{0\}\times\R^q$ and put
+ \[
+ e(\ph)=\cos\ph\,\xi+\sin\ph\,\eta,\qquad e'(\ph)=-\sin\ph\,\xi+\cos\ph\,\eta ,
+ \]
+@@ -513,7 +513,7 @@
+ \]
+ and $\varrho_j$ converges uniformly on $\Omega$ to a positive continuous function. For $\omega\in\Omega$ with $\omega_1>0$ let $\varrho^+=\varrho_j(\omega_1,\omega_2)$ and $\varrho^-=\varrho_j(-\omega_1,\omega_2)$. By (N1) and Lemma~\ref{lem:halves}, $\varrho^+\le\varrho^-$. By \eqref{eq:rev},
+ \begin{equation}\label{eq:polar}
+-\lambda\,|h'(\ph_j)|\,|S_{\ph_j}|=\frac1n\int_{\{\omega\in\Omega:\,\omega_1>0\}}\omega_1\bigl((\varrho^-)^n-(\varrho^+)^n\bigr)\,d\omega
++\lambda\,|h'(\ph_j)|\,|S_{\ph_j}|=\frac1n\int_{\{\omega\in\Omega:\,\omega_1>0\}}\omega_1\bigl((\varrho^-)^n-(\varrho^+)^n\bigr)\,d\omega .
+ \end{equation}
+ By (N2) this is $o(\eps_j)$. The integrand is not negative. So after passing to a subsequence we have $\varrho^--\varrho^+=o(\eps_j)$ for almost every $\omega\in\Omega$ with $\omega_1>0$. We fix such an $\omega$. Let
+ \[
+@@ -622,11 +622,11 @@
+ 
+ \section{Open problems}\label{s:open}
+ 
+-\emph{Dimension $n\ge3$ without rotational symmetry.} Let $K\subset\R^n$, $n\ge3$, be an origin-symmetric convex body that is homothetic to $K_\delta$ for one $\delta\in(0,\frac12|K|)$, or to $B_\delta(K)$ for one $\delta\in(0,|K|)$. Must $K$ be an ellipsoid? Our proofs use that all functions depend on one angle. For $\delta\to\frac12|K|$ the first question becomes the fifth problem of Busemann and Petty \cite{BP56}; near the ball its answer is positive \cite{ANRY21}.
++\emph{Dimension $n\ge3$ without rotational symmetry.} Let $K\subset\R^n$, $n\ge3$, be an origin-symmetric convex body that is homothetic to $K_\delta$ for one $\delta\in(0,\frac12|K|)$, or to $B_\delta(K)$ for one $\delta\in(0,|K|)$. Must $K$ be an ellipsoid? Our proofs use that all functions depend on one angle. For $\delta\to\frac12|K|$ the first question becomes the fifth problem of Busemann and Petty \cite{BP56}; near the ball its answer is positive \cite{ANRY21}. For $\delta=\frac12|K|$ the second question is the one on centroid bodies in Section~\ref{ss:known}, for which \cite{Che2} claims a positive answer.
+ 
+ \emph{The body of buoyancy in the plane with another centre of homothety.} Let $K\subset\R^2$ be a convex body with centroid $0$ and let $B_\delta(K)=\lambda K+a$ with $\lambda\ne0$ and $a\in\R^2$. Must $a$ be $0$? By Theorem~\ref{thm:buoyplane} a positive answer would settle Zawalski's question in the plane. In the proof of Lemma~\ref{lem:nodeg} we need $\int_{\partial K}L\,dQ=0$ for all affine functions $L$, and for $a\ne0$ the first identity in \eqref{eq:two} changes.
+ 
+-\emph{Bodies of flotation without symmetry.} The solutions in \cite[Theorem~1.2]{ANRSY} are small perturbations of the disc whose densities accumulate at $\frac12$. Is there $D_0>0$ such that every convex body $K\subset\R^2$ that is homothetic to $K_\delta$ for some $\delta\le D_0|K|$ is an ellipse? By \cite{WY11} this is true if $D_0$ is allowed to depend on $K$.
++\emph{Bodies of flotation without symmetry.} The solutions in \cite[Theorem~1.2]{ANRSY} are small perturbations of the disc whose densities accumulate at $\frac12$. Is there $D_0>0$ such that every convex body $K\subset\R^2$ that is homothetic to $K_\delta$ for some $\delta\le D_0|K|$ is an ellipse? By \cite{WY11} this is true if $D_0$ is allowed to depend on $K$ and the centre of homothety is the centroid.
+ 
+ \subsection*{Acknowledgments}
+ The proofs in this paper were generated using Grok Bot using Grok Build.
+@@ -655,6 +655,9 @@
+ \bibitem[Bi]{Bia24}
+ M. Bialy, \emph{Integrable outer billiards and rigidity}, J. Mod. Dyn. \textbf{20} (2024), 51--65, \href{https://doi.org/10.3934/jmd.2024002}{doi:10.3934/jmd.2024002}.
+ 
++\bibitem[BBT]{BBT}
++M. Bialy, G. Bor, and S. Tabachnikov, \emph{Self-B\"acklund curves in centroaffine geometry and Lam\'e's equation}, Comm. Amer. Math. Soc. \textbf{2} (2022), 232--282, \href{https://doi.org/10.1090/cams/9}{doi:10.1090/cams/9}.
++
+ \bibitem[BM]{BM25}
+ M. Bialy and A.~E. Mironov, \emph{Integrable billiards and related topics}, unrefereed preprint, arXiv:2510.03790 (2025).
+ 
+@@ -667,8 +670,11 @@
+ \bibitem[BP]{BP56}
+ H. Busemann and C.~M. Petty, \emph{Problems on convex bodies}, Math. Scand. \textbf{4} (1956), 88--94, \href{https://doi.org/10.7146/math.scand.a-10457}{doi:10.7146/math.scand.a-10457}.
+ 
+-\bibitem[Ch]{Che}
+-S. Chen, \emph{Rigidity and iteration of centroid bodies}, unrefereed preprint, 2026, \href{https://doi.org/10.5281/zenodo.23903157}{doi:10.5281/zenodo.23903157}. For all convex bodies the statement is claimed in another unrefereed preprint of the same author, \href{https://doi.org/10.5281/zenodo.23913896}{doi:10.5281/zenodo.23913896}.
++\bibitem[Ch1]{Che}
++S. Chen, \emph{Rigidity and iteration of centroid bodies}, unrefereed preprint, 2026, \href{https://doi.org/10.5281/zenodo.23903157}{doi:10.5281/zenodo.23903157}.
++
++\bibitem[Ch2]{Che2}
++S. Chen, \emph{Classification of fixed points of the centroid body operator}, unrefereed preprint, 2026, \href{https://doi.org/10.5281/zenodo.23913896}{doi:10.5281/zenodo.23913896}.
+ 
+ \bibitem[Da]{Day47}
+ M.~M. Day, \emph{Some characterizations of inner-product spaces}, Trans. Amer. Math. Soc. \textbf{62} (1947), 320--337, \href{https://doi.org/10.1090/S0002-9947-1947-0022312-9}{doi:10.1090/S0002-9947-1947-0022312-9}.
+@@ -676,6 +682,9 @@
+ \bibitem[FRSY]{FRSY}
+ A. Fish, D. Ryabogin, W.~R. Sun, and V. Yaskin, \emph{On determination of convex bodies by their section functions}, unrefereed preprint, arXiv:2610.10229v1 (2026).
+ 
++\bibitem[GS]{GS18}
++A. Glutsyuk and E. Shustin, \emph{On polynomially integrable planar outer billiards and curves with symmetry property}, Math. Ann. \textbf{372} (2018), 1481--1501, \href{https://doi.org/10.1007/s00208-018-1726-4}{doi:10.1007/s00208-018-1726-4}.
++
+ \bibitem[HSW]{HSW}
+ H. Huang, B.~A. Slomka, and E.~M. Werner, \emph{Ulam floating bodies}, J. Lond. Math. Soc. (2) \textbf{100} (2019), 425--446, \href{https://doi.org/10.1112/jlms.12226}{doi:10.1112/jlms.12226}.
+ 
+@@ -685,6 +694,9 @@
+ \bibitem[JC]{JC15}
+ J. Jer\'onimo-Castro, \emph{A characterization of the ellipse related to illumination bodies}, Elem. Math. \textbf{70} (2015), 95--102, \href{https://doi.org/10.4171/EM/282}{doi:10.4171/EM/282}.
+ 
++\bibitem[KRTYZ]{BIRS}
++A. Koldobsky, D. Ryabogin, K. Tatarko, V. Yaskin, and A. Zvavitch, \emph{Applications of harmonic analysis to convex geometry}, report of the workshop 26w5574, Banff International Research Station, 26 April to 1 May 2026, \url{https://www2.birs.ca/workshops/2026/26w5574/report26w5574.pdf}.
++
+ \bibitem[MS]{MS06}
+ H. Martini and K.~J. Swanepoel, \emph{Antinorms and Radon curves}, Aequationes Math. \textbf{72} (2006), 110--138, \href{https://doi.org/10.1007/s00010-006-2825-y}{doi:10.1007/s00010-006-2825-y}.
+ 

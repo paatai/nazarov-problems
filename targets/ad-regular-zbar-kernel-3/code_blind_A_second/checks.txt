@@ -1,0 +1,18 @@
+(1) eps=0.01 x=0.0  T_K1/eps = 0.00000-10.63438i   predicted 0.00000-10.63471i
+(1) eps=0.01 x=0.7  T_K1/eps = 0.01450-3.03390i   predicted 0.00000-3.03404i
+(1) eps=0.001 x=0.0  T_K1/eps = 0.00000-10.63472i   predicted 0.00000-10.63471i
+(1) eps=0.001 x=0.7  T_K1/eps = 0.00145-3.03402i   predicted 0.00000-3.03404i
+(3) j=1 flat value computed -0.000000-0.000000i, exact 0.000000
+(2) j=1 eps=0.04  |deviation|/eps = 1.18139
+(2) j=1 eps=0.02  |deviation|/eps = 1.18157
+(2) j=1 eps=0.01  |deviation|/eps = 1.18162
+(3) j=2 flat value computed -3.289868+0.000000i, exact -3.289868
+(2) j=2 eps=0.04  |deviation|/eps = 0.07195
+(2) j=2 eps=0.02  |deviation|/eps = 0.03599
+(2) j=2 eps=0.01  |deviation|/eps = 0.01800
+(4) N*D=1.0  moments m=0,1,2: 8.9e-16 3.5e-16 8.7e-16
+(4) N*D=2.0  moments m=0,1,2: 1.4e-15 6.8e-16 1.1e-15
+(4) N*D=1.5  moments m=0,1,2: 4.3e+00 1.3e+00 2.0e+00
+(5) s=(0.3+0.2j)  period of Theta_s: 6.9e-10   (size of its two parts 12.72)
+(5) s=(-1.1+0.4j)  period of Theta_s: 1.2e-09   (size of its two parts 35.75)
+(5) s=(2.2-0.7j)  period of Theta_s: 1.3e-09   (size of its two parts 44.32)

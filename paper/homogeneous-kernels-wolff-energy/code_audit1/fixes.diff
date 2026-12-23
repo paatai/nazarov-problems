@@ -1,0 +1,95 @@
+--- a/main.tex
++++ b/main.tex
+@@ -31,7 +31,6 @@
+ \newcommand{\wt}{\widetilde}
+ \DeclareMathOperator{\supp}{supp}
+ \DeclareMathOperator{\dist}{dist}
+-\DeclareMathOperator{\im}{Im}
+ 
+ \begin{document}
+ 
+@@ -42,7 +41,7 @@
+ \keywords{Calder\'on--Zygmund operator, homogeneous kernel, Riesz transform, Wolff energy, square function, positive definite kernel, spherical harmonics}
+ 
+ \begin{abstract}
+-Let $1<s<d$, where $s$ is not an integer, and let $\mu$ be a locally finite measure without atoms on $\R^d$. Jaye and Nazarov proved that all $s$-dimensional Calder\'on--Zygmund operators with smooth odd kernels are bounded on $L^2(\mu)$ if and only if the Wolff energy of the restriction of $\mu$ to every cube $Q$ is at most a constant times $\mu(Q)$. They asked whether it is enough to assume that the operators with homogeneous kernels are bounded. We prove that it is. It even suffices to consider the kernels $|x|^{-s}Y(x/|x|)$, where $Y$ is a spherical harmonic of odd degree at most $D(d,s)$. The proof uses an explicit function of the three vertices of a triangle, which contains a power of the area. This function is positive semi-definite about each vertex. Its sum over the three vertices can be expanded in homogeneous kernels, and the tail of the expansion is controlled by a small multiple of the Wolff energy. We also show that the dual certificates that rule out an argument of this kind for the Riesz transform alone, when $s$ and $d-s$ are large, do not exist for the class of all homogeneous odd kernels.
++Let $1<s<d$, where $s$ is not an integer, and let $\mu$ be a locally finite measure without atoms on $\R^d$. Jaye and Nazarov proved that all $s$-dimensional Calder\'on--Zygmund operators with smooth odd kernels are bounded on $L^2(\mu)$ if and only if the Wolff energy of the restriction of $\mu$ to every cube $Q$ is at most a constant times $\mu(Q)$. They asked whether it is enough to assume that the operators with homogeneous kernels are bounded. We prove that it is. It even suffices to consider the kernels $|x|^{-s}Y(x/|x|)$, where $Y$ is a spherical harmonic of odd degree at most $D(d,s)$. For $s<3$ the $s$-Riesz transform alone suffices; this is proved in a companion paper. The proof for $s>3$ uses an explicit function of the three vertices of a triangle, which contains a power of the area. This function is positive semi-definite about each vertex. Its sum over the three vertices can be expanded in homogeneous kernels, and the tail of the expansion is controlled by a small multiple of the Wolff energy. We also show that the dual certificates that rule out an argument of this kind for the Riesz transform alone, when $s$ and $d-s$ are large, do not exist for the class of all homogeneous odd kernels.
+ \end{abstract}
+ 
+ \maketitle
+@@ -90,7 +89,7 @@
+ 
+ The components of $u|u|^{-s-1}$ are linear combinations of the kernels $K_{1m}$, and conversely. So the conjecture that the $s$-Riesz transform alone suffices is the statement that one can take $D=1$ in Theorem~\ref{thm:finite}; see Section~\ref{ss:known}. For $1<s<3$ this is \cite[Theorem~1.4(b) and Corollary~1.3(a)]{RSF}. So it remains to prove Theorem~\ref{thm:finite} for $s>3$. The main step will be an inequality for the Wolff energy of every measure with bounded support and growth of order $s$; see Proposition~\ref{prop:ineq}.
+ 
+-The following qualitative consequence is known for the $s$-Riesz transform alone if $0<s<1$ or $d-1<s<d$, and for the pairs $(s,d)$ in \cite{RSF,SFR}; see \cite[Section~1.1]{RSF}. We write $\cH^s$ for the $s$-dimensional Hausdorff measure.
++The following qualitative consequence is known for the $s$-Riesz transform alone if $0<s<1$ \cite{MPV05} or $d-1<s<d$ \cite{ENV14,JNRT20}, and for the pairs $(s,d)$ in \cite{RSF,SFR}; see \cite[Section~1.1]{RSF}. We write $\cH^s$ for the $s$-dimensional Hausdorff measure.
+ 
+ \begin{corollary}\label{cor:hausdorff}
+ Let $1<s<d$, $s\notin\Z$, let $D$ be the number in Theorem~\textup{\ref{thm:finite}}, and let $\mu$ be a measure without atoms with $\cH^s(\supp\mu)<\infty$. If $T_{K_{lm}}$ is bounded on $L^2(\mu)$ for all odd $l\le D$ and all $m$, then $\mu=0$.
+@@ -155,9 +154,9 @@
+ \end{proposition}
+ 
+ \subsection{What was known, and what stays open}\label{ss:known}
+-For $0<s<1$ \cite{MPV05} and for $d-1<s<d$ \cite{JNRT20} the boundedness of the $s$-Riesz transform implies \eqref{eq:wolff}. So the question about homogeneous kernels was asked for $1<s<d-1$. The conjecture that the $s$-Riesz transform suffices for all $s\in(0,d)\setminus\Z$ is called the Mateu--Prat--Verdera conjecture \cite[Section~1.1]{JNT18}. Jaye, Nazarov and Tolsa \cite[Theorem~1.3]{JNT18} proved that for \eqref{eq:wolff} it suffices that the operators with the kernels $\ph(|u|)\,u|u|^{-s-1}$ are bounded, where $\ph\in C^\infty(0,\infty)$ and $|\ph^{(k)}(t)|\le C_kt^{-k}$. The only homogeneous kernels in this class are multiples of $u|u|^{-s-1}$. For $0<s<1$ and $d=2$ Chousionis and Prat \cite[Theorem~1.1]{CP16} studied the homogeneous kernels $u_i^{2j-1}|u|^{1-2j-s}$, $i=1,2$, for fixed $j\ge1$; the capacity that belongs to them is comparable with a Riesz capacity, and the proof goes through the Wolff energy. For the same kernels with $s=1$ see \cite{CMPT12}. The conjecture was proved in \cite{RSF} if $d\le11$ or $\min\{s,d-s\}\le3$ (and for some more pairs), and in \cite{SFR}, with the help of exact computations, if $d\le51$ or $\min\{s,d-s\}\le13$. In these cases one can take $D=1$ in Theorem~\ref{thm:finite}, and Theorem~\ref{thm:main} is not new. The proof below for $s>3$ works for all $d$, does not use the results of these papers, and needs no computation. As far as we know, Theorems~\ref{thm:main} and~\ref{thm:finite} are new for the other pairs, and so are Propositions~\ref{prop:kernel} and~\ref{prop:dual}.
++For $0<s<1$ \cite{MPV05} and for $d-1<s<d$ \cite{JNRT20} the boundedness of the $s$-Riesz transform implies \eqref{eq:wolff}. So the question about homogeneous kernels was asked for $1<s<d-1$. The conjecture that the $s$-Riesz transform suffices for all $s\in(0,d)\setminus\Z$ is called the Mateu--Prat--Verdera conjecture \cite[Section~1.1]{JNT18}. Jaye, Nazarov and Tolsa \cite[Theorem~1.3]{JNT18} proved that for \eqref{eq:wolff} it suffices that the operators with the kernels $\ph(|u|)\,u|u|^{-s-1}$ are bounded, where $\ph\in C^\infty([0,\infty))$ and $|\ph^{(k)}(t)|\le C_kt^{-k}$ for all $k\ge0$. The only homogeneous kernels in this class are multiples of $u|u|^{-s-1}$. For $0<s<1$ and $d=2$ Chousionis and Prat \cite[Theorem~1.1]{CP16} studied the homogeneous kernels $u_i^{2j-1}|u|^{1-2j-s}$, $i=1,2$, for fixed $j\ge1$; the capacity that belongs to them is comparable with a Riesz capacity, and the proof goes through the Wolff energy. For the same kernels with $s=1$ see \cite{CMPT12}. The conjecture was proved in \cite{RSF} if $d\le11$ or $\min\{s,d-s\}\le3$ (and for some more pairs), and in \cite{SFR}, with the help of exact computations, if $d\le51$ or $\min\{s,d-s\}\le13$. In these cases one can take $D=1$ in Theorem~\ref{thm:finite}, and Theorem~\ref{thm:main} is not new. The proof below for $s>3$ works for all $d$, does not use the results of these papers, and needs no computation. As far as we know, Theorems~\ref{thm:main} and~\ref{thm:finite} are new for the other pairs, and so are Propositions~\ref{prop:kernel} and~\ref{prop:dual}.
+ 
+-The following is open. (1) The Mateu--Prat--Verdera conjecture if $d\ge52$ and $13<s<d-13$, except for some of these pairs. For $s>3$ we do not know how the number $D$ in our proof depends on $d$ and $s$, because Section~\ref{s:sf} contains a compactness argument. (2) Let $s$ be an integer. The boundedness of all operators with smooth odd kernels is then characterized by the growth of $\mu$ and a condition with Jones' $\beta$-numbers in place of \eqref{eq:wolff} \cite{GS19,JNT18}. We do not know whether, for all integers $1<s<d$, the boundedness of all homogeneous odd operators implies this condition. Sections~\ref{s:order3}, \ref{s:kernel}, \ref{s:compare} and~\ref{s:energy} hold for integers $s>3$ as well, but the error in Section~\ref{s:energy} is a small multiple of the Wolff energy, which for integer $s$ is not controlled by square functions.
++The following is open. (1) The Mateu--Prat--Verdera conjecture if $d\ge52$ and $13<s<d-13$, except for some of these pairs. For $s>3$ we do not know how the number $D$ in our proof depends on $d$ and $s$, because Section~\ref{s:sf} contains a compactness argument. (2) Let $s$ be an integer. The boundedness of all operators with smooth odd kernels is then characterized by the growth of $\mu$ and a condition with Jones' $\beta$-numbers in place of \eqref{eq:wolff} \cite{GS19,JNT18}. The boundedness of the $s$-Riesz transform alone implies this condition if $s=d-1$ \cite[Theorem~1.2]{DT26}, and also if $d\le53$ or $\min\{s,d-s\}\le13$ \cite[Theorem~1.6(c)]{RSF}, \cite[Theorem~1.8(d)]{SFR}. For the other integers $1<s<d$ we do not know whether the boundedness of all homogeneous odd operators implies it. Sections~\ref{s:order3}, \ref{s:kernel}, \ref{s:compare} and~\ref{s:energy} hold for integers $s>3$ as well, but the error in Section~\ref{s:energy} is a small multiple of the Wolff energy, which for integer $s$ is not controlled by square functions.
+ 
+ \subsection{Idea of the proof}\label{ss:idea}
+ Let $\nu$ be a finite measure. For the $s$-Riesz transform $R^s\nu$ the integral $\int|R^s\nu|^2\,d\nu$ is a triple integral of a function with the vertex sum $\Sigma_F$, $F(c)=c$. One may replace this function by another one with the same vertex sum. For $s=3$ the function \eqref{eq:B} arises in this way \cite{RSF}. Seen from $x=0$ it is equal to
+@@ -377,7 +376,7 @@
+ \end{lemma}
+ 
+ \begin{proof}
+-By Lemma~\ref{lem:sizeB}(c) $B_x(y,z)$ is integrable over $\{p>\delta,\,q>\delta\}$ with respect to $d\nu^3$. The integral over this set without $U_\delta$ is estimated in Lemma~\ref{lem:sizeB}(d). As $U_\delta$ is invariant under permutations, the integral of $B_x(y,z)$ over $U_\delta$ is one third of the integral of the sum in Proposition~\ref{prop:kernel}(a).
++By Lemma~\ref{lem:sizeB}(c) $B_x(y,z)$ is integrable over $\{p>\delta,\,q>\delta\}$ with respect to $d\nu^3$, and \eqref{eq:Q} converges absolutely for every $x$. The integral over this set without $U_\delta$ is estimated in Lemma~\ref{lem:sizeB}(d). As $U_\delta$ is invariant under permutations, the integral of $B_x(y,z)$ over $U_\delta$ is one third of the integral of the sum in Proposition~\ref{prop:kernel}(a).
+ \end{proof}
+ 
+ \section{Square functions and the Wolff energy for non-integer \texorpdfstring{$s$}{s}}\label{s:sf}
+@@ -399,7 +398,7 @@
+ \end{equation}
+ \end{proposition}
+ 
+-This is \cite[Proposition~6.3]{RSF}, up to small changes. The proof follows the scheme of \cite{JN16,JNRT20,JNT18}. Similar results are \cite[Theorem~3.1]{JNT18} and \cite[Theorem~1.1]{CPT16}. We give the proof for completeness.
++This is \cite[Proposition~6.3]{RSF}, up to small changes. The proof follows the scheme of \cite{JN16,JNRT20,JNT18}. Similar results are \cite[Theorem~3.1]{JNT18} and \cite[Theorem~1.1]{CPT16}. (One can also deduce Corollary~\ref{cor:lower} from \cite[Theorem~3.1]{JNT18}, which concerns the square function with the single kernel $u\,\ph(|u|)$, where $\ph$ is a smooth cut-off function: apply it to the convolution of $\nu$ with a smooth probability density supported in $B(0,\delta)$, and use the terms with $l=1$ in \eqref{eq:squares}.) We give a proof for completeness.
+ 
+ \begin{lemma}\label{lem:rigid}
+ Let $s\in(1,d)\setminus\Z$, and let $\nu\ne0$ be a measure such that $\int g(z-y)\,d\nu(z)=0$ for all $y\in\supp\nu$ and all $g\in\cG$. Then $\nu$ is a point mass.
+@@ -570,7 +569,7 @@
+ \begin{proof}
+ Let $\vartheta\ge\frac18$. Then $(\nu\otimes\nu)(\cP_x)\le\nu(B(x,2p))\,\nu(B(x,2q))$. For $r=p,q$ we have $2r\le16\vartheta r$, so $\nu(B(x,2r))^2\le(16\vartheta r)^s\theta_\nu(x,16\vartheta r)\,(16r)^s\theta_\nu(x,16r)$. Now \eqref{eq:aligned} follows from the Cauchy--Schwarz inequality, and $\vartheta^{s-1}$ is bounded from below.
+ 
+-Let $\vartheta<\frac18$. For $e,e'\in S$ the number $\sin\angle(e,e')$ depends only on the lines $\R e$ and $\R e'$. Let $e_1,\dots,e_I\in S$ be a maximal set with $\sin\angle(e_i,e_{i'})\ge\vartheta$ for $i\ne i'$. For $r>0$ let
++Let $\vartheta<\frac18$. For $e,e'\in S$ the number $\sin\angle(e,e')$ depends only on the lines $\R e$ and $\R e'$, and it is a metric on the set of these lines. Let $e_1,\dots,e_I\in S$ be a maximal set with $\sin\angle(e_i,e_{i'})\ge\vartheta$ for $i\ne i'$. For $r>0$ let
+ \[
+ Z_i^r(x)=\{w:r\le|w-x|<2r,\ \sin\angle(w-x,e_i)\le2\vartheta\}.
+ \]
+@@ -664,7 +663,7 @@
+ \[
+ \int_BT_{K,\eps}(\one_B\mu)(x)\cdot(x-x_0)\,d\mu(x)=\frac12\iint_{(x,y)\in B\times B,\ |x-y|>\eps}|x-y|^{1-s}\,d\mu(x)\,d\mu(y).
+ \]
+-The left side is at most $\varrho\,\mu(B)^{1/2}\,CA\,\mu(B)^{1/2}$. As $\eps\to0$, the right side tends to at least $\frac12(2\varrho)^{1-s}\mu(B)^2$, because $\mu$ has no atoms. So $\mu(B)\le CA\varrho^s$.
++The left side is at most $\varrho\,\mu(B)^{1/2}\,CA\,\mu(B)^{1/2}$. As $\eps\to0$, the lower limit of the right side is at least $\frac12(2\varrho)^{1-s}\mu(B)^2$, because $\mu$ has no atoms. So $\mu(B)\le CA\varrho^s$.
+ \end{proof}
+ 
+ \begin{proof}[Proof of Theorem~\textup{\ref{thm:finite}}]
+@@ -756,12 +755,18 @@
+ \bibitem{CPT16}
+ V.~Chousionis, L.~Prat and X.~Tolsa, \emph{Square functions of fractional homogeneity and Wolff potentials}, Int. Math. Res. Not. IMRN \textbf{2016}, no.~8, 2295--2319; arXiv:1410.5272.
+ 
++\bibitem{DT26}
++D.~D{\fontencoding{T1}\selectfont\k{a}}browski and X.~Tolsa, \emph{The measures with $L^2$-bounded Riesz transform and the Painlev\'e problem}, Mem. Amer. Math. Soc. \textbf{321} (2026), no.~1634; arXiv:2402.08615.
++
+ \bibitem{Dav91}
+ G.~David, \emph{Wavelets and Singular Integrals on Curves and Surfaces}, Lecture Notes in Mathematics \textbf{1465}, Springer, Berlin, 1991.
+ 
+ \bibitem{ENV10}
+ V.~Eiderman, F.~Nazarov and A.~Volberg, \emph{Vector-valued Riesz potentials: Cartan-type estimates and related capacities}, Proc. Lond. Math. Soc. (3) \textbf{101} (2010), no.~3, 727--758; arXiv:0801.1855.
+ 
++\bibitem{ENV14}
++V.~Eiderman, F.~Nazarov and A.~Volberg, \emph{The $s$-Riesz transform of an $s$-dimensional measure in $\mathbb R^2$ is unbounded for $1<s<2$}, J. Anal. Math. \textbf{122} (2014), 1--23; arXiv:1109.2260.
++
+ \bibitem{GS19}
+ D.~Girela-Sarri\'on, \emph{Geometric conditions for the $L^2$-boundedness of singular integral operators with odd kernels with respect to measures with polynomial growth in $\mathbb R^d$}, J. Anal. Math. \textbf{137} (2019), no.~1, 339--372; arXiv:1505.07264.
+ 

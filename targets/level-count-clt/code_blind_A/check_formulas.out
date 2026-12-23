@@ -1,0 +1,16 @@
+1. one-point covariances (spectral averages over the circle)
+    g [1, 0, 0]
+    a [0, 1/8, 0]
+    b [0, 0, 1/8]
+    grad: 1/2 1/2 0
+2. critical points above level t: (t^2/3) pi_c(t)^2 against (int_t^oo p1)^2
+    d/dt [ t pi_c / sqrt 3 ] - p1 = 0
+    density of critical points at level t, t^2=L: sqrt(2)*((L - 1)*exp(L) + 2)*exp(-3*L/2)/(8*pi**(3/2))
+    minus pi_c/(2 pi sqrt 3): 0
+3. two-point determinant
+    min det/(eps (eps+|z|^2)^2) over the grid: 0.0031
+4. energy
+    I(disc) = 2.6666666666457712  8/3 = 2.6666666666666665
+    R=  25  Var int(g^2-1)/R^3 = 10.6747   (4 I = 10.6667)
+    R= 100  Var int(g^2-1)/R^3 = 10.6673   (4 I = 10.6667)
+    R= 400  Var int(g^2-1)/R^3 = 10.6667   (4 I = 10.6667)

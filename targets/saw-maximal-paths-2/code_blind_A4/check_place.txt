@@ -1,0 +1,2 @@
+Curated by Paata Ivanisvili
+places built and checked: 10 ; (squares, touching points, paths through U, longest paths): [(1205, 47, 10, 2), (1205, 47, 10, 2), (1514, 45, 10, 2), (1514, 45, 10, 2), (1216, 77, 10, 2), (1216, 77, 10, 2), (1449, 66, 10, 2), (1449, 66, 10, 2), (1426, 61, 10, 2), (1426, 61, 10, 2)]

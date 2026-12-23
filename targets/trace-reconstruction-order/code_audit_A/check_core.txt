@@ -1,0 +1,8 @@
+4 word pairs, no violation
+configurations with positive weight: 102086897; odd chosen terms: 486408547; singletons tested: 1173071332; shifts tested: 243675993; class sums: 5195
+length known: largest i-th difference of the binomial factor / (4 C_p S sqrt(i/n))^i = 0.203
+largest |D_h(T) - 2*sum of odd terms| = 1.46e-16; largest |class sum| / bound of Lemma 4.11 = 0.012
+
+real	5m58.597s
+user	1m20.072s
+sys	0m0.020s

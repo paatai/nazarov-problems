@@ -1,0 +1,13 @@
+(d,k) = (5,3), m = 2: |F - E1| <= 0.000210 < E1/2 = 0.0425 on (0,2^-20];  F > E1/2 on [2^-20,1]: True (558 intervals tried)  0.1s
+(d,k) = (5,3), m = 3: |F - E1| <= 0.000000 < E1/2 = 0.0425 on (0,2^-20];  F > E1/2 on [2^-20,1]: True (850 intervals tried)  0.6s
+(d,k) = (8,4), m = 2: |F - E1| <= 0.000715 < E1/2 = 0.1178 on (0,2^-20];  F > E1/2 on [2^-20,1]: True (590 intervals tried)  0.3s
+(d,k) = (8,4), m = 3: |F - E1| <= 0.000000 < E1/2 = 0.1178 on (0,2^-20];  F > E1/2 on [2^-20,1]: True (1008 intervals tried)  0.7s
+(d,k) = (9,4), m = 2: |F - E1| <= 0.000813 < E1/2 = 0.0459 on (0,2^-20];  F > E1/2 on [2^-20,1]: True (1440 intervals tried)  0.4s
+(d,k) = (9,4), m = 3: |F - E1| <= 0.000000 < E1/2 = 0.0459 on (0,2^-20];  F > E1/2 on [2^-20,1]: True (2017 intervals tried)  1.4s
+(d,k) = (11,5), m = 2: |F - E1| <= 0.001532 < E1/2 = 0.1911 on (0,2^-20];  F > E1/2 on [2^-20,1]: True (712 intervals tried)  0.4s
+(d,k) = (11,5), m = 3: |F - E1| <= 0.000000 < E1/2 = 0.1911 on (0,2^-20];  F > E1/2 on [2^-20,1]: True (1046 intervals tried)  0.7s
+(d,k) = (12,5), m = 2: |F - E1| <= 0.001680 < E1/2 = 0.1353 on (0,2^-20];  F > E1/2 on [2^-20,1]: True (1047 intervals tried)  0.6s
+(d,k) = (12,5), m = 3: |F - E1| <= 0.000000 < E1/2 = 0.1353 on (0,2^-20];  F > E1/2 on [2^-20,1]: True (1668 intervals tried)  1.2s
+(d,k) = (13,5), m = 2: |F - E1| <= 0.001828 < E1/2 = 0.0795 on (0,2^-20];  F > E1/2 on [2^-20,1]: True (1862 intervals tried)  0.7s
+(d,k) = (13,5), m = 3: |F - E1| <= 0.000000 < E1/2 = 0.0795 on (0,2^-20];  F > E1/2 on [2^-20,1]: True (2597 intervals tried)  1.8s
+all rigorous checks passed: True

@@ -1,0 +1,6 @@
+cube       log Q: isotropic position 0.60057, minimum over positions -0.97427 at |log T| = 2.8260, largest of 10 random positions 3.0953
+octahedron log Q: isotropic position 0.45586, minimum over positions -0.64043 at |log T| = 2.1576, largest of 10 random positions 1.9279
+random 0   log Q: isotropic position 0.39102, minimum over positions -0.75977 at |log T| = 2.1626, largest of 10 random positions 2.6646
+random 1   log Q: isotropic position 0.33099, minimum over positions -0.39501 at |log T| = 2.5193, largest of 10 random positions 6.8160
+random 2   log Q: isotropic position 0.31431, minimum over positions -0.81076 at |log T| = 3.5064, largest of 10 random positions 2.6046
+random 3   log Q: isotropic position 0.37146, minimum over positions -0.95943 at |log T| = 2.8059, largest of 10 random positions 1.0980

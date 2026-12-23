@@ -1,0 +1,20 @@
+--- a/main.tex	2026-12-22 14:31:01.718663810 +0000
++++ b/main.tex	2026-12-22 14:31:01.742663837 +0000
+@@ -143,7 +143,7 @@
+ \subsection{Log-concave measures}\label{ss:logconcave}
+ A Borel probability measure $\nu$ on $\R^n$ is \emph{log-concave} if $\nu(\lambda X+(1-\lambda)Y)\ge\nu(X)^\lambda\nu(Y)^{1-\lambda}$ for all nonempty compact sets $X,Y\subset\R^n$ and all $\lambda\in(0,1)$. By a theorem of Borell \cite{Bor75}, $\nu$ is log-concave if and only if it is a point mass or it is carried by an affine subspace $E$ of positive dimension and has there a density $e^{-V}$ with a convex function $V:E\to(-\infty,\infty]$. Images of log-concave measures under affine maps are log-concave, and so are their normalized restrictions to convex sets of positive measure.
+ 
+-In \eqref{eq:lc} the measure $\nu$ may be carried by a convex set $K'\subset K$ that is smaller than $K$ or has smaller dimension. This case follows from the inequality for $K'$, since $A_\delta\cap K'$ is contained in the core of $A\cap K'$ in $K'$.
++In \eqref{eq:lc} the measure $\nu$ may be carried by a convex set $K'\subset K$ that is smaller than $K$ or has smaller dimension. If $\nu$ is not a point mass, we may take $K'$ relatively open. Then this case follows from the inequality for $K'$, considered as an open convex set in its affine hull, since $A_\delta\cap K'$ is contained in the core of $A\cap K'$ in $K'$. For a point mass \eqref{eq:lc} is clear, because $A_\delta\subset A$.
+ 
+ \subsection{Localization}\label{ss:loc}
+ We call a probability measure \emph{log-affine} on a segment $[a,b]$, $a\ne b$, if it is carried by $[a,b]$ and has there a density $\psi$ such that $\log\psi$ is affine. We use the following theorem. It is the case $s=0$ of a theorem on $s$-concave measures; see also \cite[Section~4]{Fra}.
+@@ -376,7 +376,7 @@
+ \[
+ \frac{|K\setminus A|}{|K|}=1-(\delta u+1-\delta)^n\ >\ \delta(1-u^n)\ \ge\ \delta\,\frac{|K\setminus A_\delta|}{|K|}.
+ \]
+-This is a case of equality in \eqref{eq:sharp}. Now suppose that one replaces $A\subset K$ by sets $A^R\subset K^R$ in convex bodies with $|K^R|\to\infty$, possibly of higher dimension, such that the complement of the set keeps its volume, as in Section~\ref{ss:dimone}. If the volume of the complement of the core did not grow, then \eqref{eq:df} would give the linear inequality in the limit. So for $n\ge2$ the complement of the core has to grow in such a construction, at least for the cones above, and one would have to control its growth.
++This is a case of equality in \eqref{eq:sharp}. Now suppose that one replaces $A\subset K$ by sets $A^R\subset K^R$ in convex bodies with $|K^R|\to\infty$, possibly of higher dimension, such that the volume of $K^R\setminus A^R$, taken in the dimension of $K^R$, is equal to $|K\setminus A|$, as in Section~\ref{ss:dimone}. If the volume of the complement of the core did not grow, then \eqref{eq:df} would give the linear inequality in the limit. So for $n\ge2$ the complement of the core has to grow in such a construction, at least for the cones above, and one would have to control its growth.
+ \end{remark}
+ 
+ \begin{remark}[a weaker form of \pE]\label{rem:weakE}

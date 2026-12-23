@@ -1,3 +1,18 @@
+## Version 1.2 (19:35 PT, 22 December 2026): both bounds have been improved since; the paper stays FINAL
+
+The abstract, Section 1.2 and Section 7 now say that e^(−CN^(7/5)) ≤ P{N_z ≥ N} ≤ Ce^(−cN) for all N ≥ 1 (`paper/allocation-tails`, Theorem 2). New: a second note at the beginning of Section 7 and a note at its end, which excludes γ(N) ≍ N² log N. New reference [Iva2].
+No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`.
+`main.tex` md5 `2c5981ac8a2d2340f6144a05aa16a2cc`, `main.pdf` md5 `e5e887532f6bfc1db9f84a3028a78219`, 14 pages.
+The text before (commit 807d3bcb): `main.tex` md5 `389fc87dbae404533fbd8555546e485d`, `main.pdf` md5 `99988a1a3b128f3223f35b314ddeda28`. The record of that text follows.
+
+## Version 1.1 (02:15 PT, 22 December 2026): the upper bound for the probability has been improved; the paper stays FINAL
+
+Theorem 2 has been improved since: P{N_z ≥ N} ≤ Ce^{−cN} (sheet N066, `targets/basin-counts-chains/AUDIT.md`). Changed: a sentence in the abstract, a note in brackets in Section 1.2, a dated note at the beginning of Section 7, the first sentence of Section 7.3; reference [N066] added. The note also says that estimate (M2) holds with α = 1. This is a direct consequence of the theorem on the sheet, noticed by the recorder of N066 and checked again for this version. The order of decay is still open. Theorems 1 and 2 and all other sentences are unchanged; they are true, but Theorem 2 is no longer the best known bound.
+No theorem, proof or number of a statement changed. The author line is unchanged, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.1".
+Acknowledgments: standard acknowledgment sentence.
+13 pages. `main.tex` md5 `389fc87dbae404533fbd8555546e485d`, `main.pdf` md5 `99988a1a3b128f3223f35b314ddeda28`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+The version before: `main.tex` md5 `416c53dc6c2fd61199f22e6f277a7dfd`, `main.pdf` md5 `ce8e30484b7962747873db78c9f7bd3e`; its record follows.
+
 # basin-tails (P037-Q4): paper status
 
 **Title.** Tails of the number of neighbouring basins for the gradient flow of the Gaussian entire function potential

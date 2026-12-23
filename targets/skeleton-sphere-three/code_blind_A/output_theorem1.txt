@@ -1,0 +1,9 @@
+uniform                        saddles  5103  deviations 0  unresolved 0  {'1 max, G = path (figure-eight)': 2397, '2 max, G = triangle (theta)': 103}
+small                          saddles  5000  deviations 0  unresolved 0  {'1 max, G = path (figure-eight)': 2500}
+near isosceles                 saddles  5327  deviations 0  unresolved 0  {'1 max, G = path (figure-eight)': 2173, '2 max, G = triangle (theta)': 327}
+near great circle              saddles  5270  deviations 0  unresolved 0  {'1 max, G = path (figure-eight)': 2230, '2 max, G = triangle (theta)': 270}
+near equilateral circle        saddles  7386  deviations 0  unresolved 0  {'2 max, G = triangle (theta)': 2386, '1 max, G = path (figure-eight)': 114}
+two close points               saddles  5000  deviations 0  unresolved 0  {'1 max, G = path (figure-eight)': 2500}
+near antipodal pair            saddles  5000  deviations 0  unresolved 0  {'1 max, G = path (figure-eight)': 2500}
+near isosceles, great circle   saddles  6061  deviations 0  unresolved 0  {'2 max, G = triangle (theta)': 1061, '1 max, G = path (figure-eight)': 1439}
+total deviations: 0

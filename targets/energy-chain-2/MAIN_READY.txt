@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+Target energy-chain-2, problem N235 (Nazarov's list, problem 7). Main proof complete and re-read as a hostile referee. 22 December 2026, 04:02 PT
+Claims (constructor_A.md, all [proved]):
+1. Theorem 1. There is an absolute constant C with u_j(t) <= C for all j >= 0, t >= 0, for every measurable f with 0 <= f <= 1 and all data 0 <= u_j(0) <= 1. (C is not explicit in a useful sense; the literal value 100 is not proved.)
+2. Proposition 5.1 (heart of the proof): the largest average A(l) of u_k^2 over windows of at least l sites satisfies A(l) <= (1 + C l^{-1/100}) max(A(2l), 2) for l >= l_0, all constants absolute.
+3. Corollary 2: bound C M for 0 <= f <= M^2, 0 <= u_j(0) <= M; the same for the two-sided chain on Z.
+4. Proposition 3: on a ring every nonnegative solution converges to a constant; hence no substitution to a Volterra or Toda type lattice.
+md5 of constructor_A.md: 38b65aa95ec11266d085a15616fd5f90
+Blind statements: blind_statements_A.md (level 1); blind_statements_A_level2.md (key lemmas, only if level 1 fails).

@@ -1,3 +1,4 @@
+% Curated by Paata Ivanisvili
 % Template for one problem of the Nazarov problem collection.
 % Copy to problems/<id>-<slug>/problem.tex and fill in every section.
 % Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
@@ -36,7 +37,9 @@ conjecture for convex bodies of flotation on the plane}, Rev. Un. Mat. Argentina
 10.33044/revuma.5089; no arXiv version; \S4 (construction of asymmetric solutions), last paragraphs, pp.~107--108
 \cite{ANRSY26}.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); solved; paper final (passed two independent paper audits) --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- solved: yes. For every $l=4k+1\ge5$ the construction of the source gives, for $0<s\le s_0$, convex bodies
+$K_s$ that are not ellipses and are homothetic to their convex bodies of flotation (for a density that depends on $s$). The family is Lipschitz in $s$ in the Hausdorff metric, and $K_s$
+and $K_{s'}$ are not affinely equivalent for $s\ne s'$ --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -89,16 +92,21 @@ changes sign near $\alpha_l$, the intermediate value theorem gives $\alpha(s)$ w
 frequency-ratio argument quoted above), so each $l$ gives infinitely many affine classes; together these form a countable
 set of one-parameter families \cite[\S4]{ANRSY26}, and prove \cite[Theorem~1.2]{ANRSY26} (densities accumulating at
 $\frac12$, coefficients $\lambda=\cos\alpha$ accumulating at $0$).
-\item \textbf{What is missing.} $\alpha(s)$ is chosen by the intermediate value theorem, so neither its uniqueness nor its
+\item \textbf{A similar bifurcation for another equation.} De Groot and Price \cite[Theorem~1]{GP26} (29~October 2026, unrefereed; only the statement was read by us) treat
+Ulam's problem on bodies that float in equilibrium in every orientation. Near certain densities at which the linearization at the ball of $\R^d$, $d\ge3$, restricted to
+bodies of revolution, has a one-dimensional kernel they obtain, for all parameters in a closed set of asymptotically full measure, origin-symmetric strictly convex bodies of revolution with real-analytic boundary that are not balls.
+\item \textbf{Higher dimensions.} By a similar bifurcation A.~V\'azquez \cite{Vaz26} (research draft of 14~December 2026; unrefereed, not checked by us) obtains, for every $n\ge3$, infinitely many pairwise affinely non-equivalent smooth convex bodies in $\R^n$ without a centre of
+symmetry that are homothetic to one of their bodies of flotation; a continuum of them is not claimed.
+\item \textbf{What was missing before the work below.} $\alpha(s)$ is chosen by the intermediate value theorem, so neither its uniqueness nor its
 continuity in $s$ is established, and the paper does not show that the solution set contains a continuum of affine
 classes.
 \item \textbf{Most recent confirmation of openness:} the passage quoted above \cite[p.~108]{ANRSY26}. The four works
-citing \cite{ANRSY26} found by the openness check (December 2026), among them \cite{FRSY26} and \cite{Zaw25}, do not
+citing \cite{ANRSY26} found by our search (December 2026), among them \cite{FRSY26} and \cite{Zaw25}, do not
 address the continuum.
 \end{itemize}
 
 \section{Our progress}
-verified (passed hostile audit and blind reconstruction)
+verified (passed hostile audit and blind reconstruction) --- solved: yes.
 
 \begin{quote}
 \textbf{Theorem.} Let $l=4k+1\ge5$. There is $s_0>0$ such that for every $s\in(0,s_0]$ the parameter $\alpha=\alpha(s)$ in the construction
@@ -111,7 +119,10 @@ new Lipschitz estimates for the floating-body map in the parameters, monotonicit
 increasing similarity invariant (the ratio of the $l$-th to the $0$-th Fourier component of the radial function). An alternative
 topological argument (Poincar\'e--Miranda and Whyburn's crossing lemma) gives continuum many affine classes without uniqueness.
 
-Audit record: \texttt{targets/flotation-continuum/AUDIT.md}. Paper: Curated by Paata Ivanisvili, \emph{A continuous family of pairwise affinely
+\smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
+
+\smallskip\noindent Audit record: \texttt{targets/flotation-continuum/AUDIT.md}. Paper: Curated by Paata Ivanisvili, \emph{A continuous family of pairwise affinely
 non-equivalent planar bodies homothetic to their convex bodies of flotation} (\texttt{paper/flotation-continuum/main.pdf}, 12~pp.; paper final, passed two
 independent paper audits).
 
@@ -123,6 +134,8 @@ homothety conjecture for convex bodies of flotation on the plane}, Rev. Un. Mat.
 linearized stability}, Arch. Rational Mech. Anal. \textbf{52} (1973), 161--180.
 \bibitem[FRSY26]{FRSY26} A.~Fish, D.~Ryabogin, W.~R.~Sun, V.~Yaskin, \emph{On determination of convex bodies by their
 section functions}, arXiv:2610.10229 (2026).
+\bibitem[GP26]{GP26} T.~de Groot, L.~Price, \emph{Analytic symmetric floating bodies}, Hexagon preprint 2610.00629v1 (29~October 2026), 11~pp.; unrefereed.
+\bibitem[Vaz26]{Vaz26} A.~V\'azquez Velasco, \emph{Homothetic convex floating bodies in every dimension $n\ge3$: smooth nonsymmetric counterexamples}, research draft (not refereed), 14~December 2026, 03:33 Pacific time (\href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/9fb352de9b1e352de7f2db1b2bdfb8ed5af8219f/research/floating-homothety-higher/PROOF.md}{commit 9fb352de9}).
 \bibitem[Zaw25]{Zaw25} B.~Zawalski, \emph{On the homothety conjecture for the body of flotation and the body of buoyancy
 on a plane}, arXiv:2507.11850 (2025).
 \end{thebibliography}

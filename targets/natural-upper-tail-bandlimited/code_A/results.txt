@@ -1,0 +1,22 @@
+(1) Kergin: max |f-Kf|, max |grad f - grad Kf| at nodes; sup_{|z|<=r}|Kf| versus 2 sup_{|z|=12r}|f| (sampled)
+   k=2  4.4e-16  2.2e-11   6.37 <= 1.87e+16
+   k=4  1.8e-15  9.0e-11   26.4 <= 3.2e+14
+   k=6  2.8e-15  1.8e-10   51.2 <= 4.74e+18
+(2) orbit average on S^2: Monte Carlo 0.8788 +- 0.0034, formula (9.1) 0.8747
+(3) sphere window: min log|W|/r on |s|=12r: -5.88; violations of (d): 0; of |Im theta|<=|Im z|: 0; worst margin -227.3
+(4a) one box, m=2: (-log det Gamma - 12 sum ell)/(k r)  [Lemma 5.3: bounded above]
+    r=k=1  generic 2.77  line 2.77  cluster 2.77
+    r=k=2  generic -1.45  line -1.25  cluster -3.03
+    r=k=4  generic -7.27  line -4.48  cluster -14.75
+    r=k=6  generic -6.27  line -5.89  cluster -17.38
+(4b) decoupling: log det Gamma - sum log det Gamma_i for one big box and small boxes at distance L*(r+1)
+    L=1.5: -20.027   (sum k_i r_i = 31)
+    L=3.0: -1.116   (sum k_i r_i = 31)
+    L=6.0: -0.119   (sum k_i r_i = 31)
+(5) averaging lemma, m=2, r=1: avg G / K^{1/2} and avg ell (their ratio must stay bounded below)
+    uniform            avgG/sqrt(K)=0.134  avg ell=2.26  ratio=0.060
+    one cluster 1e-6   avgG/sqrt(K)=0.978  avg ell=14.82  ratio=0.066
+    40 clusters 1e-6   avgG/sqrt(K)=0.198  avg ell=2.44  ratio=0.081
+    Cantor-like        avgG/sqrt(K)=0.167  avg ell=3.11  ratio=0.054
+    half in cluster    avgG/sqrt(K)=0.663  avg ell=7.33  ratio=0.090
+time 4.1s

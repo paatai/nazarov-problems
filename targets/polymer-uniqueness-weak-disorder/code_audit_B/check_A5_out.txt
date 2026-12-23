@@ -1,0 +1,4 @@
+E e(V)e(V~) = exp(lam^2|D|): max rel. error 1.6e-15; E[e e~ eta(D)] = e^{2b}|D|exp(lam^2|D|): max error 7.1e-14
+min of ln Z(xi) - ln Z(eta) + b int h_eta d(eta\xi) over 18000 pairs: 0.0474 (must be >= 0); min Z(xi)-Z(eta ^ xi): 0.0e+00 (>= 0)
+identity Z^2 int h^2 d eta = sum over pairs: max rel. error 9.2e-16
+Reitzner, small model: P(B)=0.084; max over s of P(B)P(d>=s)exp(s^2/4) = 0.090 (<= 1)

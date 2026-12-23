@@ -1,0 +1,18 @@
+N=4 l0=1 without correction: gap at 2cos3th: order 3.000017287845298, coeff 2.82844  (kappa = 2.82843);  other orders: - - 1.00 -
+N=4 l0=1 with    correction: gap at 2cos3th: order 4.99999997128262, coeff 2.63620  (kappa = 2.82843);  other orders: - - 1.00 -
+N=5 l0=1 without correction: gap at 2cos3th: order 2.9999999256300076, coeff 5.50553  (kappa = 5.50553);  other orders: 10.00 - - 1.00 -
+N=5 l0=1 with    correction: gap at 2cos3th: order 5.001497716545868, coeff 0.94078  (kappa = 5.50553);  other orders: 10.00 - - 1.00 -
+N=5 l0=2 without correction: gap at 2cos3th: order 2.9999999619867017, coeff 1.29968  (kappa = 1.29968);  other orders: - - 1.00 - 10.00
+N=5 l0=2 with    correction: gap at 2cos3th: order 5.000082928276608, coeff 1.52172  (kappa = 1.29968);  other orders: - - 1.00 - 10.00
+N=7 l0=1 without correction: gap at 2cos3th: order 2.9998050873310955, coeff 10.35705  (kappa = 10.35752);  other orders: 14.00 - 5.00 - - 1.00 -
+N=7 l0=1 with    correction: gap at 2cos3th: order 5.000039550523884, coeff 20.54905  (kappa = 10.35752);  other orders: 14.00 - 5.00 - - 1.00 -
+N=7 l0=2 without correction: gap at 2cos3th: order 3.0000866409332216, coeff 1.41966  (kappa = 1.41964);  other orders: - - 5.00 - 1.00 - 14.00
+N=7 l0=2 with    correction: gap at 2cos3th: order 5.0000294574397754, coeff 1.09742  (kappa = 1.41964);  other orders: - - 5.00 - 1.00 - 14.00
+N=7 l0=3 without correction: gap at 2cos3th: order 2.999843985811703, coeff 1.64506  (kappa = 1.64512);  other orders: 14.00 - - 1.00 - 5.00 -
+N=7 l0=3 with    correction: gap at 2cos3th: order 4.999828919503784, coeff 1.99205  (kappa = 1.64512);  other orders: 14.00 - - 1.00 - 5.00 -
+N=8 l0=3 without correction: gap at 2cos3th: order 3.0000547101487864, coeff 0.89669  (kappa = 0.89668);  other orders: - - 7.00 - 1.00 - 5.00 -
+N=8 l0=3 with    correction: gap at 2cos3th: order 5.000068998570118, coeff 1.00548  (kappa = 0.89668);  other orders: - - 7.00 - 1.00 - 5.00 -
+N=9 l0=2 without correction: gap at 2cos3th: order 3.0000361920792185, coeff 4.19208  (kappa = 4.19204);  other orders: - 5.00 - - 7.00 - 1.00 - -
+N=9 l0=2 with    correction: gap at 2cos3th: order 4.999170869267684, coeff 0.77451  (kappa = 4.19204);  other orders: - 5.00 - - 7.00 - 1.00 - -
+N=11 l0=3 without correction: gap at 2cos3th: order 3.000081125638421, coeff 1.89318  (kappa = 1.89314);  other orders: - - - 5.00 - 9.00 - 1.00 - 7.00 -
+N=11 l0=3 with    correction: gap at 2cos3th: order 4.9999914037495445, coeff 1.30035  (kappa = 1.89314);  other orders: - - - 5.00 - 9.00 - 1.00 - 7.00 -

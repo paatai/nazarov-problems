@@ -1,0 +1,2 @@
+Curated by Paata Ivanisvili
+derivatives compared: 50, largest distance from the ball: 0.0e+00

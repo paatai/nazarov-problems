@@ -1,0 +1,6 @@
+(d,k) = (9,5): (H) holds with 89 phases, total length 2.145: S >= 0.1233, h >= 0.0918, z_T >= 0.00031, B(end) <= -0.00036
+(d,k) = (13,6): (H) holds with 114 phases, total length 2.480: S >= 0.0912, h >= 0.0252, z_T >= 0.00031, B(end) <= -0.00061
+
+real	0m48.447s
+user	0m8.096s
+sys	0m0.024s

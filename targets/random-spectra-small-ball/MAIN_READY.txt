@@ -1,0 +1,12 @@
+Curated by Paata Ivanisvili
+
+N233, polynomials with few terms (constructor A). Status: PARTIAL.
+Time: 12:09 PT, Tuesday 22 December 2026
+md5 constructor_A.md: f7b546aac0751df8bc239f31e650fcd4
+md5 blind_statements_A.md: bac9c2372baa2187aeeb7213a88f4df6
+
+Claims (full statements in blind_statements_A.md):
+1. Theorem 1: with probability >= 1 - 6n^{-g}, g = 1-p-a, all S in A_n with |S| <= s, s^2 log(3sL) <= (g/2) log n, have hereditary rank >= a|S'| modulo the relations of length <= L; so S is a union of ceil(1/a) sets without such relations (Sidon sets if L >= 4). Proposition 2: a local version up to |S'| ~ n^{e/(2L)}.
+2. Theorem 3 (unconditional): with probability -> 1, all P with spectrum in A_n and at most c(p)(log n/log log n)^{1/2} terms satisfy ||P||^2 <= M(p, mu(E)) int_E |P|^2 for all E with mu(E) > 1 - 1/k, k = floor(1/(1-p)) + 1 (uses the union theorem of paper/zygmund-union-large-sets).
+3. Theorem 4 and Corollary 5: with (D_b) = uniform small-ball bound for Laurent polynomials on tori whose exponent sets have hereditary rank >= b|Y|, and b* = inf{b : (D_b)}, one has 0 <= b* <= 1/2; for p < 1-b* the inequality of N233 holds (with probability -> 1, F independent of n) for all P with at most (log n)^{1/3} terms; for p > 1-b* N233 has a negative answer. A positive answer to N233 for one p in (1/2,1) implies (D_{1/2}): a small-ball bound uniform over all Laurent polynomials whose exponents are a union of two linearly independent sets.
+Not claimed: (D_b) for b <= 1/2; the few-term regime for any p > 1/2; polynomials with more than about (log n)^{1/2} terms (except for the negative direction).

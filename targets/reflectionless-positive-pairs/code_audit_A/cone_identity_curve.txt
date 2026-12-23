@@ -1,0 +1,4 @@
+a=0.95: D-part 9.523567, curvature part -3.725744, sum 5.797830; right side 5.797823
+a=0.80: D-part 23.109741, curvature part -3.264904, sum 19.844855; right side 19.844838
+a=0.50: D-part 25.431796, curvature part 2.781074, sum 28.212902; right side 28.212866
+a=0.30: D-part 18.662595, curvature part 2.502932, sum 21.165569; right side 21.165505

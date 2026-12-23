@@ -1,0 +1,8 @@
+m=1: rho in [0.955, 1.057], radii in [0.31, 1.27]:  l_m(P_K) = 4.8232149384, l_m(A_K) = 4.8232149286, relative difference 2.0e-09;  E[P_K - A_K] = 0.033364
+      Lemma 7.7: kappa_n E[rho^n (sqrt(1+|grad|^2/rho^2)-1)] = 0.033364
+m=2: rho in [0.951, 1.059], radii in [0.47, 1.39]:  l_m(P_K) = 4.4324971802, l_m(A_K) = 4.4324971802, relative difference 2.6e-14;  E[P_K - A_K] = 0.042265
+      Lemma 7.7: kappa_n E[rho^n (sqrt(1+|grad|^2/rho^2)-1)] = 0.042265
+m=4: rho in [0.956, 1.058], radii in [0.28, 1.26]:  l_m(P_K) = 0.7964287033, l_m(A_K) = 0.7964287033, relative difference 1.1e-11;  E[P_K - A_K] = 0.005839
+      Lemma 7.7: kappa_n E[rho^n (sqrt(1+|grad|^2/rho^2)-1)] = 0.005839
+m=8: rho in [0.954, 1.056], radii in [0.35, 1.30]:  l_m(P_K) = 0.0007472383, l_m(A_K) = 0.0007472383, relative difference 5.5e-14;  E[P_K - A_K] = 0.000006
+      Lemma 7.7: kappa_n E[rho^n (sqrt(1+|grad|^2/rho^2)-1)] = 0.000006

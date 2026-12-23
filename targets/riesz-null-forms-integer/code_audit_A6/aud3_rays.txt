@@ -1,0 +1,7 @@
+s=17: total degree 12; all 13 polynomials c_k(t) positive on [0,oo) (depth 0)  [0.0 s]
+s=19: total degree 13; all 14 polynomials c_k(t) positive on [0,oo) (depth 0)  [0.0 s]
+s=21: total degree 14; all 15 polynomials c_k(t) positive on [0,oo) (depth 0)  [0.0 s]
+s=23: total degree 15; all 16 polynomials c_k(t) positive on [0,oo) (depth 0)  [0.0 s]
+s=25: total degree 16; all 17 polynomials c_k(t) positive on [0,oo) (depth 0)  [0.0 s]
+s=27: total degree 17; all 18 polynomials c_k(t) positive on [0,oo) (depth 0)  [0.0 s]
+s=31: total degree 19; all 20 polynomials c_k(t) positive on [0,oo) (depth 0)  [0.1 s]

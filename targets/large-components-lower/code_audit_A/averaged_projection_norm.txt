@@ -1,0 +1,27 @@
+n=60 l=0.0500 n*l=3.00 M=1  norm=0.6594  norm*n*l/M=1.978  argmax m=0  trace/(2M+1)=1.000000
+n=60 l=0.0500 n*l=3.00 M=2  norm=0.9258  norm*n*l/M=1.389  argmax m=0  trace/(2M+1)=1.000000
+n=60 l=0.0500 n*l=3.00 M=4  norm=0.9992  norm*n*l/M=0.749  argmax m=0  trace/(2M+1)=1.000000
+n=60 l=0.0250 n*l=1.50 M=1  norm=0.9571  norm*n*l/M=1.436  argmax m=0  trace/(2M+1)=1.000000
+n=60 l=0.0250 n*l=1.50 M=2  norm=0.9979  norm*n*l/M=0.748  argmax m=0  trace/(2M+1)=1.000000
+n=150 l=0.0500 n*l=7.50 M=1  norm=0.2561  norm*n*l/M=1.921  argmax m=1  trace/(2M+1)=1.000000
+n=150 l=0.0500 n*l=7.50 M=2  norm=0.4230  norm*n*l/M=1.586  argmax m=0  trace/(2M+1)=1.000000
+n=150 l=0.0500 n*l=7.50 M=4  norm=0.7137  norm*n*l/M=1.338  argmax m=0  trace/(2M+1)=1.000000
+n=150 l=0.0500 n*l=7.50 M=8  norm=0.9973  norm*n*l/M=0.935  argmax m=0  trace/(2M+1)=1.000000
+n=150 l=0.0250 n*l=3.75 M=1  norm=0.4987  norm*n*l/M=1.870  argmax m=0  trace/(2M+1)=1.000000
+n=150 l=0.0250 n*l=3.75 M=2  norm=0.8227  norm*n*l/M=1.543  argmax m=0  trace/(2M+1)=1.000000
+n=150 l=0.0250 n*l=3.75 M=4  norm=0.9950  norm*n*l/M=0.933  argmax m=0  trace/(2M+1)=1.000000
+n=150 l=0.0125 n*l=1.88 M=1  norm=0.9097  norm*n*l/M=1.706  argmax m=0  trace/(2M+1)=1.000000
+n=150 l=0.0125 n*l=1.88 M=2  norm=0.9930  norm*n*l/M=0.931  argmax m=0  trace/(2M+1)=1.000000
+n=300 l=0.0500 n*l=15.00 M=1  norm=0.1275  norm*n*l/M=1.912  argmax m=0  trace/(2M+1)=1.000000
+n=300 l=0.0500 n*l=15.00 M=2  norm=0.2115  norm*n*l/M=1.586  argmax m=1  trace/(2M+1)=1.000000
+n=300 l=0.0500 n*l=15.00 M=4  norm=0.3764  norm*n*l/M=1.412  argmax m=1  trace/(2M+1)=1.000000
+n=300 l=0.0500 n*l=15.00 M=8  norm=0.6830  norm*n*l/M=1.281  argmax m=0  trace/(2M+1)=1.000000
+n=300 l=0.0500 n*l=15.00 M=16  norm=0.9989  norm*n*l/M=0.936  argmax m=0  trace/(2M+1)=1.000000
+n=300 l=0.0250 n*l=7.50 M=1  norm=0.2564  norm*n*l/M=1.923  argmax m=1  trace/(2M+1)=1.000000
+n=300 l=0.0250 n*l=7.50 M=2  norm=0.4237  norm*n*l/M=1.589  argmax m=0  trace/(2M+1)=1.000000
+n=300 l=0.0250 n*l=7.50 M=4  norm=0.7148  norm*n*l/M=1.340  argmax m=0  trace/(2M+1)=1.000000
+n=300 l=0.0250 n*l=7.50 M=8  norm=0.9973  norm*n*l/M=0.935  argmax m=0  trace/(2M+1)=1.000000
+n=300 l=0.0125 n*l=3.75 M=1  norm=0.4998  norm*n*l/M=1.874  argmax m=0  trace/(2M+1)=1.000000
+n=300 l=0.0125 n*l=3.75 M=2  norm=0.8237  norm*n*l/M=1.544  argmax m=0  trace/(2M+1)=1.000000
+n=300 l=0.0125 n*l=3.75 M=4  norm=0.9951  norm*n*l/M=0.933  argmax m=0  trace/(2M+1)=1.000000
+largest value of norm*n*l/M: 1.9780783713279562

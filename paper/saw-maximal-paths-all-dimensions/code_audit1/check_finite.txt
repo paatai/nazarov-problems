@@ -1,0 +1,9 @@
+Lemma 3.1, c = -2: longest passage has 20 of 20 sites, number of longest passages 6
+Lemma 3.1, c = -1: longest passage has 20 of 20 sites, number of longest passages 4
+Lemma 3.1, c = 0: longest passage has 20 of 20 sites, number of longest passages 6
+Lemma 4.4, d = 2: 8033 pairs of contacts, failures 0
+Lemma 4.4, d = 3: 1700 pairs of contacts, failures 0
+Lemma 4.4, d = 4: 273 pairs of contacts, failures 0
+Lemma 4.3, d = 2, 3, 4: 6971 pairs, failures 0
+Lemma 5.2: 516 steps (d = 2, 3, 4), failures 0
+Section 6.4, choice of W: failures 0

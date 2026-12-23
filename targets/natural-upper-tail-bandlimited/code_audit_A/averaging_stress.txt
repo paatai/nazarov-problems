@@ -1,0 +1,27 @@
+(A) homogeneous profiles eta_t = min(1,(s/(lam0+t log2))^m): ratio avg ell / s, K = 1e40 (only the limit structure matters)
+   m=1: ['12.29', '10.48', '9.03', '7.86', '6.64', '4.32']
+   m=2: ['2.58', '2.18', '2.05', '2.02', '2.00', '1.96']
+   m=3: ['1.93', '1.63', '1.54', '1.51', '1.50', '1.50']
+(B) random inhomogeneous trees: largest ratio avg ell / s seen (bound from the proof: 23)
+   m=2 dirichlet  max ratio 2.26
+   m=2 one-heavy  max ratio 2.38
+   m=2 stay       max ratio 1.74
+   m=3 dirichlet  max ratio 1.90
+   m=3 one-heavy  max ratio 1.88
+   m=3 stay       max ratio 1.40
+(C) planar sets, K = 1200: ratio avg ell / s
+   uniform                                  1.37
+   dyadic clusters, scale 2^-j^2            1.43
+   dyadic clusters, scale 2^-40/j           1.00
+   nested: fraction (1/t)^2 inside 2^-t     1.36
+   35 clusters of 34, scale 1e-9            0.81
+   600 pairs at 1e-12                       1.38
+(D) one nested cluster at all scales, K = infinity: ratio avg ell / s for s = 3, 30, 300, 3000
+   m=1: ['14.75', '12.44', '10.13', '7.83']
+   m=2: ['3.98', '3.93', '3.86', '3.69']
+   m=3: ['3.01', '2.99', '2.98', '2.93']
+(D') the same in the plane, K = 2500 points (scales down to 1e-300)
+   s= 2.0: ratio 2.11
+   s= 5.0: ratio 2.16
+   s=10.0: ratio 1.69
+done

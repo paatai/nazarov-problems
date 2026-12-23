@@ -1,0 +1,16 @@
+L=  49.8 (400 samples), I(L)/L^3 = 0.9470
+   level 0.00: density 0.00321, Var N =      8.0 (+-7%), Var/L^3 = 6.49e-05, Var/L^2 = 0.0032
+   level 0.45: density 0.01026, Var N =     18.4 (+-7%), Var/L^3 = 1.49e-04, Var/L^2 = 0.0074; mu'=0.02010, predicted leading term 4.8, ratio Var/prediction 3.84
+   level 1.00: density 0.01704, Var N =     10.0 (+-7%), Var/L^3 = 8.08e-05, Var/L^2 = 0.0040; mu'=0.00236, predicted leading term 0.3, ratio Var/prediction 30.67
+L=  99.6 (400 samples), I(L)/L^3 = 0.9466
+   level 0.00: density 0.00389, Var N =     36.9 (+-7%), Var/L^3 = 3.73e-05, Var/L^2 = 0.0037
+   level 0.45: density 0.01185, Var N =     88.7 (+-7%), Var/L^3 = 8.98e-05, Var/L^2 = 0.0089; mu'=0.02141, predicted leading term 43.4, ratio Var/prediction 2.04
+   level 1.00: density 0.01822, Var N =     41.6 (+-7%), Var/L^3 = 4.21e-05, Var/L^2 = 0.0042; mu'=0.00063, predicted leading term 0.2, ratio Var/prediction 222.45
+L= 199.8 (400 samples), I(L)/L^3 = 0.9465
+   level 0.00: density 0.00430, Var N =    195.6 (+-7%), Var/L^3 = 2.45e-05, Var/L^2 = 0.0049
+   level 0.45: density 0.01273, Var N =    543.0 (+-7%), Var/L^3 = 6.81e-05, Var/L^2 = 0.0136; mu'=0.02101, predicted leading term 337.3, ratio Var/prediction 1.61
+   level 1.00: density 0.01889, Var N =    196.9 (+-7%), Var/L^3 = 2.47e-05, Var/L^2 = 0.0049; mu'=0.00019, predicted leading term 0.1, ratio Var/prediction 1384.25
+L= 399.6 (200 samples), I(L)/L^3 = 0.9464
+   level 0.00: density 0.00449, Var N =    901.7 (+-10%), Var/L^3 = 1.41e-05, Var/L^2 = 0.0056
+   level 0.45: density 0.01320, Var N =   3539.6 (+-10%), Var/L^3 = 5.55e-05, Var/L^2 = 0.0222; mu'=0.02107, predicted leading term 2715.1, ratio Var/prediction 1.30
+   level 1.00: density 0.01921, Var N =    663.7 (+-10%), Var/L^3 = 1.04e-05, Var/L^2 = 0.0042; mu'=-0.00046, predicted leading term 6.3, ratio Var/prediction 104.88

@@ -1,0 +1,8 @@
+bh(1.0,0.3): from the kernel in 260 digits 5.591970594316, double precision 5.591970594316
+bh(3.0,-1.2): from the kernel in 260 digits -2.109666831063, double precision -2.109666831063
+bh(2.0,1.1): from the kernel in 260 digits 9.555075234133, double precision 9.555075233994
+    d   l   tau   I_1B_0: quadrature     (2.1)-(2.2)      | B_0: quadrature       (2.8)
+  240   3  0.20   2.0811931e-6  2.0811934e-6 | 1.5272634e-6  1.5272664e-6
+  600   3  0.20   5.6080298e-8  5.6088477e-8 | -1.3351977e-7  -1.3342877e-7
+  600   4  0.20   1.229704e-10  1.2289073e-10 | -2.5784975e-10  -2.5857245e-10
+(all numbers divided by the multiplier of I_1B_0 with l=0, same d and tau)

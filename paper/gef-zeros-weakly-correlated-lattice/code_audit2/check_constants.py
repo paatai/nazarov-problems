@@ -1,0 +1,28 @@
+# Curated by Paata Ivanisvili
+# Arithmetic behind the explicit constants of main.tex (no simulation).
+from math import pi, sqrt, e, log, exp
+ok = lambda name, c: print(('ok   ' if c else 'FAIL ') + name)
+ok('Sect. 2: half diagonal of Q < 1.26', sqrt(pi/2) < 1.26)
+ok('Lemma 4.2 (1): Jensen 2*eta + (4e)^2/2 <= 60 (eta<=1/10)', 0.2 + (4*e)**2/2 <= 60)
+ok('Lemma 4.2 (1): D(w1,4eL) in D(0,12L)', 4*e + 0.1 <= 12)
+ok('Lemma 4.2 (2): 4pi eta^3 + (pi/4)*16 eta^4 <= 8 pi eta^3', all(4*pi*h**3+(pi/4)*16*h**4 <= 8*pi*h**3+1e-15 for h in (0.1,0.01,1e-3)))
+ok('Lemma 5.1: 487^2/4 > 59000', 487**2/4 > 59000)
+ok('Lemma 5.1 (2): exponent -eta/4 + eta^2/2 <= -eta/5 (eta<=1/10)', all(-h/4+h*h/2 <= -h/5+1e-15 for h in (0.1,0.05,0.01)))
+ok('(6.1): 1/2/(1-1/200) <= 1', 0.5/(1-1/200) <= 1)
+ok('6.2: sqrt(pi)*64 <= 114 and 8*114 = 912', sqrt(pi)*64 <= 114 and 8*114 == 912)
+ok('(6.5): 2/0.98 <= 2.1', 2/0.98 <= 2.1)
+ok('(6.6): (1.02R+0.02)/0.98 <= 2R for R>=32', (1.02*32+0.02)/0.98 <= 64)
+ok('(6.6): D(p\',R/8) in D(p,7R): (2+4+1/8)R+2 <= 7R for R>=32', (2+4+1/8)*32+2 <= 7*32 and 56**2 == 3136)
+ok('|B(p)|: rho-sqrt(pi/2) >= rho/2 for rho>=4', 4-sqrt(pi/2) >= 2)
+ok('(7.2): 12R+sqrt(pi)+sqrt(pi/2) <= 13R (R>=32), 13/0.98 <= 14', 12*32+sqrt(pi)+sqrt(pi/2) <= 13*32 and 13/0.98 <= 14)
+ok('Lemma 8.1 B: 200+1000+1000+2 = 2202, 2*2202 = 4404', 200+1000+1000+2 == 2202 and 2*2202 == 4404)
+ok('Lemma 8.2 Step 1: 1+0.04/rho-2.5 < 0', 1+0.04/32-2.5 < 0)
+rho = 32.0
+ok('Lemma 8.2 Step 2: 200 rho + rho <= 250 rho', 201 <= 250)
+ok('Lemma 8.2 Step 3: radii 4.1, 8.2, 12.3 (times rho) plus steps', 4.1*rho <= 4.2*rho and 4.1*rho+sqrt(pi)+4.1*rho <= 8.4*rho+2 and 12.3*rho+2*sqrt(pi) <= 12.6*rho+4 <= 30*rho and 32.1 <= 33 <= 100)
+ok('Lemma 9.1: exponents 1/8-1/10 > 0', 1/8-1/10 > 0)
+ok('Sect. 10: 1/10 > 1/90 > 1/100 > 1/110; 1/90-1/100 = 1/900', 1/10 > 1/90 > 1/100 > 1/110 and abs(1/90-1/100-1/900) < 1e-15)
+ok('Sect. 10 (B): 1/5-1/90 > 1/6 > 1/8', 1/5-1/90 > 1/6 > 1/8)
+ok('Sect. 10 (10.2): tail (1.3/3)^{r^2} << eps', log(3/1.3) > 1/90)
+ok('Sect. 11: third probability > 1/2', 1-sum(exp(-4**n) for n in range(1,6)) > 0.5)
+ok('Sect. 11: 1-1/e-2^{-N} > 0, N>=43', 1-1/e-2.0**-43 > 0)

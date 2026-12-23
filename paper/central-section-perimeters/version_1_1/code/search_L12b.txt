@@ -1,0 +1,9 @@
+L=12: dim V_L=90, circles=1568, M=64
+  delta=0.010 start=0: J=2.137e-03 ratio=0.9473 convex_margin=-0.001 |f|_C2-seminorm=1.327 top degree=8 (0.78) it=400 134.8s
+  delta=0.010 start=1: J=2.136e-03 ratio=0.9469 convex_margin=-0.001 |f|_C2-seminorm=1.282 top degree=8 (0.86) it=400 149.7s
+  delta=0.020 start=0: J=4.287e-03 ratio=0.9503 convex_margin=-0.001 |f|_C2-seminorm=2.121 top degree=6 (0.78) it=400 131.5s
+  delta=0.020 start=1: J=4.247e-03 ratio=0.9412 convex_margin=-0.001 |f|_C2-seminorm=2.228 top degree=6 (0.78) it=400 133.6s
+SUMMARY L=12 (convex bodies)
+  delta    min J      ratio=J/(|P_L(0)| delta)   convexity margin   C2-seminorm   dominant degree (mass)
+  0.010  2.136e-03   0.9469                     -0.001            1.282        8 (0.86)
+  0.020  4.247e-03   0.9412                     -0.001            2.228        6 (0.78)

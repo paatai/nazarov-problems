@@ -1,0 +1,17 @@
+[0.77,0.90] printed entries correct: True; difference obtained from the printed (rounded) s, m, qhat alone: 0.2898 (printed: .291); printed m follows from printed s: True
+[0.90,1.00] printed entries correct: True; difference obtained from the printed (rounded) s, m, qhat alone: 0.4361 (printed: .438); printed m follows from printed s: True
+[1.00,1.10] printed entries correct: True; difference obtained from the printed (rounded) s, m, qhat alone: 0.5172 (printed: .520); printed m follows from printed s: True
+[1.10,1.20] printed entries correct: True; difference obtained from the printed (rounded) s, m, qhat alone: 0.6488 (printed: .652); printed m follows from printed s: True
+[1.20,1.30] printed entries correct: True; difference obtained from the printed (rounded) s, m, qhat alone: 0.8099 (printed: .812); printed m follows from printed s: True
+[1.30,1.40] printed entries correct: True; difference obtained from the printed (rounded) s, m, qhat alone: 0.9578 (printed: .960); printed m follows from printed s: True
+[1.40,1.45] printed entries correct: True; difference obtained from the printed (rounded) s, m, qhat alone: 1.2647 (printed: 1.265); printed m follows from printed s: True
+[1.45,1.50] printed entries correct: True; difference obtained from the printed (rounded) s, m, qhat alone: 1.3296 (printed: 1.331); printed m follows from printed s: True
+[1.50,1.55] printed entries correct: True; difference obtained from the printed (rounded) s, m, qhat alone: 1.3790 (printed: 1.381); printed m follows from printed s: True
+[1.55,1.60] printed entries correct: True; difference obtained from the printed (rounded) s, m, qhat alone: 1.3705 (printed: 1.371); printed m follows from printed s: True
+[1.60,1.65] printed entries correct: True; difference obtained from the printed (rounded) s, m, qhat alone: 1.1783 (printed: 1.179); printed m follows from printed s: True
+[1.65,1.68] printed entries correct: True; difference obtained from the printed (rounded) s, m, qhat alone: 1.0543 (printed: 1.055); printed m follows from printed s: True
+[1.68,1.71] printed entries correct: True; difference obtained from the printed (rounded) s, m, qhat alone: 0.8232 (printed: .825); printed m follows from printed s: False
+smallest difference from the rounded entries alone: 0.28978513646666665  >= 0.28: True
+1/lambda >= 0.6863423887803992 ; lambda <= 1.4571: True
+table covers the range of rho: True
+ALL PRINTED ENTRIES VERIFIED IN EXACT ARITHMETIC: True

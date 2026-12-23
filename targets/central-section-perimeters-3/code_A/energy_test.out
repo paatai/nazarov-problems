@@ -1,0 +1,23 @@
+ellipsoid 1,1,2          Q=0.21904 ratio=2.785 rms osc per=0.1528 pmax/pmin=1.993 tail=2.3e-19 q_k=[2.3938 0.3139 0.0394 0.0048]
+ellipsoid 1,1,1/2        Q=0.14922 ratio=0.392 rms osc per=0.0896 pmax/pmin=1.995 tail=3.4e-19 q_k=[1.6014 0.2375 0.0317 0.004 ]
+ellipsoid 1,1.5,3        Q=0.42259 ratio=3.781 rms osc per=0.1967 pmax/pmin=2.989 tail=6.8e-13 q_k=[4.0417 0.968  0.2286 0.0547]
+l4 ball                  Q=0.08564 ratio=5.443 rms osc per=0.0272 pmax/pmin=1.314 tail=4.4e-14 q_k=[0.     0.9454 0.0951 0.0259]
+l8 ball                  Q=0.20441 ratio=6.581 rms osc per=0.0381 pmax/pmin=1.503 tail=1.4e-06 q_k=[0.     1.8584 0.2169 0.2325]
+l_1.5 ball               Q=0.04003 ratio=4.759 rms osc per=0.0210 pmax/pmin=1.197 tail=1.5e-03 q_k=[-0.      0.413  -0.0121  0.0672]
+octahedron-like q=8      Q=0.21163 ratio=3.308 rms osc per=0.0542 pmax/pmin=1.451 tail=1.5e-07 q_k=[ 0.      2.2646 -0.1618  0.4718]
+cuboctahedron-like       Q=0.04718 ratio=4.729 rms osc per=0.0193 pmax/pmin=1.190 tail=4.1e-10 q_k=[0.     0.2721 0.2704 0.0351]
+prism                    Q=0.13057 ratio=5.755 rms osc per=0.0609 pmax/pmin=1.333 tail=3.3e-07 q_k=[0.1094 1.1134 0.0551 0.2937]
+flat box 1,1,.4          Q=0.51443 ratio=0.455 rms osc per=0.1130 pmax/pmin=3.280 tail=1.8e-04 q_k=[ 4.0759  1.1983 -0.0633  0.3516]
+long box 1,1,2.5         Q=0.65194 ratio=4.827 rms osc per=0.2321 pmax/pmin=2.646 tail=4.0e-05 q_k=[5.9253 0.2432 0.3599 0.9115]
+random m=8 q=6            Q=0.15027 ratio=1.376 rms osc per=0.0753 pmax/pmin=1.874 tail=1.9e-08
+random m=6 q=8            Q=0.14148 ratio=1.740 rms osc per=0.0659 pmax/pmin=1.885 tail=4.6e-08
+random m=7 q=4            Q=0.07298 ratio=1.341 rms osc per=0.0539 pmax/pmin=1.580 tail=2.8e-15
+random m=3 q=8            Q=0.12388 ratio=1.632 rms osc per=0.0663 pmax/pmin=1.786 tail=1.7e-09
+random m=8 q=8            Q=0.09194 ratio=2.263 rms osc per=0.0424 pmax/pmin=1.640 tail=8.8e-08
+random m=5 q=6            Q=0.17033 ratio=2.110 rms osc per=0.0839 pmax/pmin=1.896 tail=2.9e-08
+random m=6 q=8            Q=0.18809 ratio=2.898 rms osc per=0.0846 pmax/pmin=1.908 tail=5.6e-08
+random m=8 q=4            Q=0.18124 ratio=0.933 rms osc per=0.0967 pmax/pmin=2.263 tail=3.0e-10
+random m=4 q=4            Q=0.10896 ratio=2.636 rms osc per=0.0655 pmax/pmin=1.623 tail=6.2e-13
+random m=3 q=6            Q=0.23952 ratio=2.688 rms osc per=0.0927 pmax/pmin=2.065 tail=1.1e-07
+random m=8 q=8            Q=0.23206 ratio=1.463 rms osc per=0.1190 pmax/pmin=2.105 tail=7.9e-08
+random m=3 q=6            Q=0.22067 ratio=2.258 rms osc per=0.0991 pmax/pmin=2.051 tail=7.1e-09

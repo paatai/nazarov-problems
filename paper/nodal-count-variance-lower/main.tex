@@ -1,0 +1,927 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Lower bounds for the variance of the number of nodal components of Gaussian fields},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\X}{\mathbb{X}}
+\newcommand{\Sph}{\mathbb{S}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\sA}{\mathsf{A}}
+\newcommand{\sC}{\mathsf{C}}
+\newcommand{\sD}{\mathsf{D}}
+\newcommand{\ww}{\mathsf{w}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vrho}{\varrho}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\ud}{\dot u}
+\newcommand{\HS}{\mathrm{HS}}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\diag}{diag}
+
+\begin{document}
+
+\title[Variance of the number of nodal components]{Lower bounds for the variance of the number of\\ nodal components of Gaussian fields}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 60G60; Secondary 60G15, 33C55, 58K05}
+\keywords{Gaussian fields, nodal sets, level sets, excursion sets, number of connected components, variance, random spherical harmonics, random plane wave}
+
+\begin{abstract}
+Let $N(f_n)$ be the number of connected components of the zero set of the random Gaussian spherical harmonic of degree $n$ on the two-dimensional sphere. Nazarov and Sodin proved that $\Var N(f_n)\ge n^\sigma$ with some $\sigma>0$ that is not quantified; the expected order is $n^{2+o(1)}$. We prove that $\Var N(f_n)\ge cn$. More generally, for the regular Gaussian ensembles of Nazarov and Sodin on spheres of radius $L$, with covariance kernel $K_L$, the variance is at least $cL^2/(1+\int K_L^2)$, and for the random plane wave in a disc of radius $R$ it is at least $cR$. For a stationary Gaussian field on $\R^d$, $d\ge2$, with $C^2$ sample paths and a spectral measure that is not singular, we show that the numbers of components of the level sets and of the excursion sets in a ball or a cube of size $R$ have variance at least $cR^d$, at every level. Hence the limiting variance in a theorem of Beliaev, McAuley and Muirhead on such fields with integrable covariance is always positive; this answers a question of these authors. All these bounds follow from one inequality for the sum of a fixed function and a small Gaussian field. In its proof the Gaussian field is compared with a second one, which has a larger variance at suitable critical points of the fixed function, while the distance of the two laws is bounded. Finally we vary the spectral measure of plane waves. There are smooth positive densities on the unit circle for which the number of nodal components of the corresponding plane wave has variance at least $cR^3$ in a disc of radius $R$. For the isotropic wave the lower bound $cR^2$ would follow if the density of nodal components, as a function of the spectral measure, had a non-zero second variation at the uniform measure; whether this is so remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The questions}
+The number of connected components of the zero set of a smooth Gaussian random function in a large domain satisfies a law of large numbers, by the work of Nazarov and Sodin \cite{NS09,NS16}. This paper gives lower bounds for its variance. We start from three questions in the literature. (Statements in papers that are on arXiv are quoted with the numbers of the arXiv versions. Where these depend on the version, it is given in the bibliography.)
+
+\emph{Spherical harmonics.} Let $f_n$ be the random spherical harmonic of degree $n$, i.e.\ the centred Gaussian random function on the unit sphere $\Sph^2$ with $\E f_n(x)f_n(y)=P_n(\langle x,y\rangle)$, where $P_n$ is the Legendre polynomial, and let $N(f_n)$ be the number of connected components of $\{f_n=0\}$. Nazarov and Sodin \cite[Section~1]{NS20} describe the state of knowledge as follows.
+\begin{quote}
+A beautiful Bogomolny-Schmit heuristics \cite{BS02} suggests that, for any $\eps>0$ and $n$ large enough,
+\[
+n^{2-\eps}<\operatorname{Var}[N(f_n)]<n^{2+\eps}.
+\]
+However, the rigorous bounds we are aware of are much weaker:
+\[
+n^\sigma\lesssim\operatorname{Var}[N(f_n)]\lesssim n^{4-\sigma}
+\]
+with some $\sigma>0$.
+\end{quote}
+The lower bound is the main result of \cite{NS20}. The exponent $\sigma$ is not quantified there.
+
+\emph{Stationary fields.} Let $F$ be a centred stationary Gaussian random function on $\R^m$ with spectral measure $\rho$, and let $N(R;F)$ be the number of connected components of $\{F=0\}$ that are contained in the ball $B(R)=\{|x|<R\}$. Theorem~1 in the lecture notes of Sodin \cite{Sod16} is the law of large numbers for $N(R;F)$ under three assumptions: $\rho$ has no atoms, $\int|\lambda|^p\,d\rho(\lambda)<\infty$ for some $p>4$, and the support of $\rho$ does not lie in a linear hyperplane. The notes continue \cite[Question~2]{Sod16}:
+\begin{quote}
+Find the asymptotics of the variance of $N(R;F)$ as $R\to\infty$. It is likely that under some assumptions, similar to those of Theorem~1, the variance of the random variable $N(R;F)$ also grows as $\operatorname{vol}B(R)$.
+\end{quote}
+
+\emph{Integrable covariance.} Beliaev, McAuley and Muirhead \cite{BMM25} study the numbers of components of $\{F=\ell\}$ and of $\{F\ge\ell\}$ in the cube $[-\frac R2,\frac R2]^d$ for a stationary Gaussian field $F$ on $\R^d$ and a level $\ell\in\R$. If the sample paths are $C^3$ and the covariance is integrable, they prove that the variance is $\sigma^2R^d+o(R^d)$ with a constant $\sigma^2\ge0$ \cite[Theorem~3]{BMM25}, and they ask \cite[Question~1]{BMM25}:
+\begin{quote}
+Is the constant $\sigma^2\ge0$ in Theorem~3 strictly positive in general?
+\end{quote}
+They remark that they can verify $\sigma^2>0$ only for a restricted class of fields, ``although we expect it to be true in general''.
+
+\subsection{Results}
+We give no values for the constants $c$, $n_0$, $R_0$, $L_0$ in the following statements.
+
+\begin{theorem}[spherical harmonics]\label{t:sph}
+There are $c>0$ and $n_0$ such that $\Var N(f_n)\ge cn$ for all $n\ge n_0$. The same holds for the number of nodal domains of $f_n$.
+\end{theorem}
+
+\begin{theorem}[random plane wave]\label{t:rpw}
+Let $F$ be the random plane wave, the centred stationary Gaussian random function on $\R^2$ with the covariance $\E F(x)F(y)=J_0(|x-y|)$. There are $c>0$ and $R_0$ such that $\Var N(R;F)\ge cR$ for all $R\ge R_0$.
+\end{theorem}
+
+The same bound holds in squares of side $R$, see Remark~\ref{r:planar}.
+
+Theorem~\ref{t:sph} is a special case of a result on more general ensembles. Let $S^2(L)$ be the sphere of radius $L$ in $\R^3$ with the geodesic distance $d$, and let $(f_L)$, $L$ in an unbounded subset of $[1,\infty)$, be a family of centred Gaussian random functions $f_L$ on $S^2(L)$ with $\E f_L(x)^2=1$, whose laws are invariant under the isometries of the sphere. So $K_L(x,y):=\E f_L(x)f_L(y)=k_L(d(x,y))$. Following \cite[Section~2]{NS20}, we call the family \emph{regular} if
+\begin{itemize}
+\item[(i)] $K_L\in C^{3+\nu,3+\nu}$ with bounds that are uniform in $L$, for some $\nu>0$, i.e.\ in normal coordinates the derivatives of $K_L(x,y)$ of order at most $3$ in $x$ and at most $3$ in $y$ are bounded and H\"older continuous with the exponent $\nu$, uniformly in $L$;
+\item[(ii)] $|k_L(d)|\le C_0(1+d)^{-\gamma}$ for $0\le d\le\pi L$, with some $\gamma>0$ and $C_0$ independent of $L$.
+\end{itemize}
+Spherical harmonics satisfy $f_n(-x)=(-1)^nf_n(x)$; so (ii) fails for them. We call the family \emph{symmetric regular} if (i) holds, $f_L(-x)=\sigma_Lf_L(x)$ for all $x$ with some $\sigma_L\in\{1,-1\}$, and
+\begin{itemize}
+\item[(ii$'$)] $|k_L(d)|\le C_0(1+\min(d,\pi L-d))^{-\gamma}$ for $0\le d\le\pi L$, with some $\gamma>0$ and $C_0$ independent of $L$.
+\end{itemize}
+Let $N(f_L)$ be the number of connected components of $\{f_L=0\}$, and let $Q_L=\int_{S^2(L)}K_L(x_0,y)^2\,dy$, which does not depend on $x_0$.
+
+\begin{theorem}[regular ensembles]\label{t:reg}
+Let $(f_L)$ be regular or symmetric regular. There are $c>0$ and $L_0$ such that
+\[
+\Var N(f_L)\ge\frac{c\,L^2}{1+Q_L}\qquad(L\ge L_0).
+\]
+In particular $\Var N(f_L)\ge cL^{2\gamma}$ if $\gamma<1$, $\Var N(f_L)\ge cL^2/\log L$ if $\gamma=1$, and $\Var N(f_L)\ge cL^2$ if $\gamma>1$.
+\end{theorem}
+
+The second statement follows from the first one and $Q_L\le C\int_0^{\pi L}(1+r)^{-2\gamma}r\,dr$. For regular ensembles Nazarov and Sodin \cite{NS20} proved $\Var N(f_L)\ge L^\sigma$ with some $\sigma>0$. For the spherical harmonics $f_L(x)=f_n(x/L)$, $L=(n(n+1))^{1/2}$, one can take $\gamma=\frac12$, and $Q_L=4\pi L^2/(2n+1)$. Another symmetric regular ensemble is Kostlan's ensemble of random homogeneous polynomials of degree $n$, where $L=\sqrt n$ and $k_L(d)=\cos^n\frac dL$, with every $\gamma>0$ and with bounded $Q_L$. The first bound in Theorem~\ref{t:reg} depends on the decay only through $Q_L$ and can be better than the second one. For the normalized sum of all spherical harmonics of the degrees between $a_0L$ and $L$, $0\le a_0<1$, with independent coefficients of the same variance, (ii) holds with $\gamma=1$, but not with a larger exponent, because $|k_L(\pi L)|$ is of the order $1/L$. (For $d\le\frac\pi2L$ the bound follows from $\sum_{m\le n}(2m+1)P_m=P_{n+1}'+P_n'$ and the standard bounds for $P_n'$. For $d\ge\frac\pi2L$ use that this sum is also equal to $(n+1)(P_n(x)-P_{n+1}(x))/(1-x)$, and hence at most $2(n+1)$ in modulus for $-1\le x\le0$.) However, $Q_L=4\pi L^2/D_L$, where $D_L\sim(1-a_0^2)L^2$ is the number of the coefficients; so the variance is at least $cL^2$.
+
+Our result on stationary fields concerns all levels, level sets as well as excursion sets, and all dimensions $d\ge2$. For $\ell\in\R$ let $N_{\mathrm{LS}}(R,\ell)$ and $N_{\mathrm{ES}}(R,\ell)$ be the numbers of connected components of $\{F=\ell\}$ and of $\{F\ge\ell\}$ that are contained in $RD=\{Rx:x\in D\}$, where $D$ is a fixed domain.
+
+\begin{theorem}[spectral measures that are not singular]\label{t:ns}
+Let $d\ge2$, and let $F$ be a real centred stationary Gaussian field on $\R^d$ with $C^2$ sample paths, whose spectral measure is not singular with respect to Lebesgue measure. Let $D$ be the open unit ball or the open cube $(-\frac12,\frac12)^d$. For every $\ell\in\R$ and $\star\in\{\mathrm{LS},\mathrm{ES}\}$ there are $c>0$ and $R_0$ such that $\Var N_\star(R,\ell)\ge cR^d$ for all $R\ge R_0$.
+\end{theorem}
+
+Here the spectral measure may have atoms and a singular part, and no decay of the covariance is assumed. (The variance may be infinite; then the statement is trivial.) The theorem also holds if $D$ is an open ellipsoid or an open parallelepiped. In fact, by stationarity we may assume that the centre of $D$ is $0$. Then $D=TD_0$, where $D_0$ is the ball or the cube of the theorem and $T$ is an invertible linear map. The field $F\circ T$ has $C^2$ sample paths, and its spectral measure is the image of that of $F$ under the transpose of $T$; so it is not singular. The map $T$ carries the components of the level and excursion sets of $F\circ T$ in $RD_0$ to those of $F$ in $RD$.
+
+The moment condition in Theorem~1 of \cite{Sod16} guarantees that the sample paths are $C^2$. So if a field on $\R^m$, $m\ge2$, satisfies the assumptions of that theorem and its spectral measure is not singular, then the variance of $N(R;F)$ is at least of the order $\vol B(R)$.
+
+\begin{corollary}\label{c:pos}
+Let $d\ge2$, and let $F$ satisfy the assumptions of \cite[Theorem~3]{BMM25}. Then the constant $\sigma^2$ in that theorem is positive, for every level and for both counts.
+\end{corollary}
+
+\begin{proof}
+The assumptions include $C^3$ sample paths and an integrable covariance $K$. Hence the spectral measure has the continuous density $(2\pi)^{-d}\int K(x)\cos(\xi\cdot x)\,dx$. It is not identically zero, because $F\ne0$. So Theorem~\ref{t:ns} applies.
+\end{proof}
+
+So the answer to Question~1 of \cite{BMM25} is affirmative in all dimensions $d\ge2$. (On the line the level sets are discrete, and one counts the crossings of the level; the count for $\{F\ge\ell\}$ is half of their number up to an error of at most $1$. For $d=1$ the positivity of $\sigma^2$ follows from a theorem of Slud \cite[Theorem~3.1]{Slu94}, quoted in \cite[Theorem~2.25]{Kra06}.) It follows as well that the limit law in the central limit theorem of McAuley \cite[Theorem~2.3]{McA26} is not degenerate, for these two counts.
+
+Theorem~\ref{t:ns} also bears on two statements in \cite[Section~2.2]{BMM22} about planar fields whose spectral measure has near the origin a density with a positive lower bound. First, it is conjectured that under further assumptions the variance in $RD$, where $D$ is a rectangle, is asymptotic to a positive constant times $R^2$ at every level \cite[Conjecture~2.21]{BMM22}. For integrable covariances this follows from \cite[Theorem~3]{BMM25} and Corollary~\ref{c:pos}, at first for squares and then for rectangles by a linear change of the variables. Second, if the density is $|\xi|^{-\alpha}$ near the origin, $0<\alpha<2$, then the variance is expected to be of the order $R^{2+\alpha}$ at all levels with finitely many exceptions, and it is asked whether at the exceptional levels it is still at least of the order $R^2$ \cite[Conjecture~2.22 and Question~2.23(3)]{BMM22}. By Theorem~\ref{t:ns} this is so. (The question also concerns the random plane wave. There it remains open.)
+
+Some condition on the spectral measure is necessary in Theorem~\ref{t:ns}. If $d=2$ and the spectral measure is carried by the four points $(\pm1,0)$, $(0,\pm1)$, then $F(x)=A_1\cos(x_1+\beta_1)+A_2\cos(x_2+\beta_2)$ with $A_1\ne A_2$ almost surely; in this case all components of $\{F=0\}$ are unbounded curves, and the count at the level $0$ is zero.
+
+Our last results concern plane waves that are not isotropic. For a positive function $a\in C^\infty(\Sph^1)$ with $a(-\omega)=a(\omega)$ let $F_a$ be the centred stationary Gaussian random function on $\R^2$ with
+\begin{equation}\label{eq:Fa}
+\E F_a(x)F_a(y)=\frac1{2\pi}\int_{\Sph^1}a(\omega)\cos(\omega\cdot(x-y))\,d\omega,
+\qquad\text{and let}\qquad\nu(a)=\lim_{R\to\infty}\frac{\E N(R;F_a)}{\pi R^2}.
+\end{equation}
+So $F_1$ is the random plane wave of Theorem~\ref{t:rpw}. The spectral measure of $F_a$ satisfies the three assumptions of Theorem~1 of \cite{Sod16}; in particular the limit exists.
+
+\begin{theorem}[plane waves that are not isotropic]\label{t:aniso}
+\emph{(a)} Let $a$ be as above, let $b\in C^\infty(\Sph^1)$ be real with $b(-\omega)=b(\omega)$, and suppose that $\liminf_{\tau\to0+}\tau^{-1}|\nu(a+\tau b)-\nu(a)|>0$. Then there are $c>0$ and $R_0$ such that $\Var N(R;F_a)\ge cR^3$ for all $R\ge R_0$.
+
+\emph{(b)} If $\nu(a_0)\ne\nu(a_1)$, then \emph{(a)} applies to $a=(1-s)a_0+sa_1$ and $b=a_1-a_0$ for all $s$ in a subset of $(0,1)$ of positive Lebesgue measure.
+
+\emph{(c)} We have $\inf_a\nu(a)=0<\nu(1)$. So there are functions $a_0,a_1$ as in \emph{(b)}.
+\end{theorem}
+
+Consequently the assumptions of Theorem~1 of \cite{Sod16} do not imply that the variance of $N(R;F)$ grows as $\vol B(R)$; it can grow faster. Part~(c) is known: $\nu(1)>0$ is due to Nazarov and Sodin \cite{NS16}, and the first equality follows from results of Kurlberg and Wigman \cite[Theorem~1.3 and Lemma~3.5]{KW18}.
+
+At $a=1$ the first variation of $\nu$ vanishes, if it exists, because $\nu$ is invariant under rotations and $\nu(sa)=\nu(a)$ for constants $s>0$. A second variation that is not zero would give a lower bound of the order $R^2$, which is the order predicted by Bogomolny and Schmit.
+
+\begin{theorem}[isotropic plane wave, conditional]\label{t:cond}
+Let $b\in C^\infty(\Sph^1)$ be real with $b(-\omega)=b(\omega)$. There are $C,R_0<\infty$ and $\eps_0>0$ such that for $R\ge R_0$ and $0<\eps\le\eps_0$
+\begin{equation}\label{eq:cond}
+R^2\,|\nu(1+\eps b)-\nu(1)|\le CR+C\,e^{CR\eps^2}\bigl(\Var N(R;F_1)\bigr)^{1/2}.
+\end{equation}
+Consequently, if $\liminf_{\eps\to0+}\eps^{-2}|\nu(1+\eps b)-\nu(1)|>0$ for one such $b$, then there are $c>0$ and $R_1$ such that $\Var N(R;F_1)\ge cR^2$ for all $R\ge R_1$.
+\end{theorem}
+
+We do not know whether the hypothesis in the last sentence holds; see Section~\ref{ss:open}.
+
+\subsection{Earlier work}
+\emph{Lower bounds.} For the nodal level of ensembles on the sphere only the bound of \cite{NS20} was known. For the nodal set of planar stationary fields with polynomially decaying correlations, the random plane wave included, a bound $cR^\sigma$ with some $\sigma>0$ that is not quantified is expected to follow by the same proof \cite[Section~1.2.1]{BMM25}; we know of no other lower bound for the random plane wave at the level $0$. For planar fields Beliaev, McAuley and Muirhead \cite{BMM22} obtained bounds of the conjectured order, in rectangles of size $R$, at levels at which the mean density of components, as a function of the level, has a positive lower or a negative upper Dini derivative: at least the order $R^2$ if the spectral measure has near the origin a density that is bounded below and a further condition holds \cite[Theorem~2.7]{BMM22}, and at least the order $R^3$ for the random plane wave at levels $\ell\ne0$ \cite[Theorem~2.15]{BMM22}. The condition on the derivative is verified for certain levels in \cite{BMM20}. In the situation of Corollary~\ref{c:pos}, $\sigma^2>0$ was known for convolutions $q*(\text{white noise})$ with a smooth kernel $q$ if $q$ and its derivatives up to the order $2$ are $O(|x|^{-\beta})$ with some $\beta>9d$ and $\int q>0$ \cite[Theorem~1.3]{BMM24}, and, for excursion sets and for smooth kernels that decay faster still and have $\int q\ne0$, at levels that satisfy a condition from percolation theory \cite[Theorem~5]{HLR26}.
+
+\emph{Upper bounds.} The best published bounds that we know are $\Var N(f_n)\le Cn^{4-2/15}$ \cite{NS09,NS20} and, for the random plane wave in squares of side $R$, $CR^{7/2}$ \cite[Corollary~2]{BMM25}. In a companion paper \cite[Theorem~1.1]{Iva} the exponents are lowered to $\frac52$ in both cases, for the plane wave in the dilates $R\Omega$ of every bounded convex open set $\Omega$. So $cn\le\Var N(f_n)\le Cn^{5/2}$ for large $n$, and for the random plane wave in discs and squares of size $R$ the variance lies between $cR$ and $CR^{5/2}$ for large $R$. For the fields $F_a$ in squares the bound $CR^{7/2}$ follows from \cite[Theorem~4]{BMM25}. For the components of bounded size more is known: if $\vrho>2j$ is fixed, where $j$ is the first positive zero of $J_0$, then the number of components of $\{f_n=0\}$ of diameter at most $\vrho/n$ has a variance between $cn^2$ and $Cn^2\log n$ for large $n$ \cite[Theorem~1.3]{Iva}.
+
+\emph{Method.} Nazarov and Sodin \cite{NS20} write $f_L=\sqrt{1-\alpha^2}f'+\alpha g$ with independent copies $f'$, $g$ of $f_L$. They show that with high probability the topology of the zero set is determined, given $f'$, by the signs of $f_L$ at those critical points of $f'$ at which $|f'|$ is small (for spherical harmonics all of them are saddle points), and that a local extremum and a saddle at which a nodal line returns to itself contribute additive terms. They work with few critical points, which are far from each other, so that the signs are almost independent, and they find additive terms at a positive proportion of the saddles by a combinatorial argument for independent signs. The idea to compare the count with its value for a second field, whose law is close to that of the first one, is due to Beliaev, McAuley and Muirhead \cite[Section~2.3]{BMM22}, who use the total variation distance and a lemma of Chatterjee \cite{Cha19}. Their second field arises by a change of the level or, for the random plane wave, by the multiplication of the field with a constant. They also introduced the count of the topological changes along the straight path between two fields by means of the Kac--Rice formula \cite[Section~4]{BMM22}. New here, as far as we know, are the theorems above, except part~(c) of Theorem~\ref{t:aniso}, and two points of the method. A positive proportion of the saddles with a small value has a loop of bounded size, whatever happens elsewhere (Section~\ref{s:loop}). And the second field in Section~\ref{s:main} depends on the main part of the first one; no independence and no separation of the critical points is needed, and only the $L^2$ norm of the correlations enters.
+
+\subsection{The idea of the proof}
+Let $h$ be a fixed function, $g$ a centred Gaussian field with variance $1$, and $\alpha>0$ small. We bound the variance of the count for $h+\alpha g$ from below. For the fields in the theorems this suffices, because each of them has the law of $h+\alpha g$ with a random function $h$ that is independent of $g$.
+
+Consider critical points $p$ of $h$ with $\ell-\alpha\le h(p)\le\ell-\frac\alpha2$ that have the following property: when the critical value at $p$ passes the level $\ell$ upwards, a new component is born, whatever the function does elsewhere. In Theorem~\ref{t:ns} these are local maxima of a standard shape. For spherical harmonics and plane waves a local maximum with a value close to $0$ is almost degenerate, and we use saddle points at which a nodal line returns to itself after a short loop. Let $J$ be a set of such points with $|J|$ elements. The value of $h+\alpha g$ near $p\in J$ passes the level with a probability between two positive constants, and this probability grows if the variance of $g(p)$ grows. We replace $g(x)$ by $g_1(x)=g(x)+\eps\,\eta(x)$, where $\eps$ is of the order $|J|^{-1/2}$ and $\eta$ is obtained from $g$ by a positive operator $B$ of rank at most $|J|$ and norm at most $1$. Then the $\chi^2$-distance of the two laws is bounded, whatever the correlations of the values $g(p)$ are. The mean number of the components born at the points of $J$ grows by about $\eps|J|\asymp|J|^{1/2}$. All other changes of the count occur at critical points at the level $\ell$ along the path from $h+\alpha g$ to $h+\alpha g_1$. By the Kac--Rice formula their mean number is at most $C\eps\alpha\int\psi(x)(\E\eta(x)^2)^{1/2}dx$ with a weight $\psi$ that is large where $h-\ell$ and $\nabla h$ are both of size $\alpha$ or less. The operator $B$ is chosen such that this is a small part of $|J|^{1/2}$; this is possible if the sum of the squares of the correlations $\E g(p)g(x)$, weighted in this way, is small on average. Then the mean count changes by at least $c|J|^{1/2}$, and by the Hammersley--Chapman--Robbins inequality \cite{Ham50,CR51} the variance is at least $c|J|$.
+
+For the fields in question $|J|$ is of the order $\alpha|\X|$, where $|\X|$ is the area or volume of the domain, and the condition on the correlations holds if $\alpha\le c/(1+Q)$, where $Q$ is the maximum over $x$ of $\int_\X(\E g(x)g(y))^2dy$. This gives the lower bound $c|\X|/(1+Q)$ in Theorem~\ref{t:reg}. In Theorem~\ref{t:ns} we take for $\alpha g$ a small part of $F$ with a square integrable covariance, so that $Q$ is bounded and $\alpha$ is a constant.
+
+Theorems~\ref{t:aniso} and~\ref{t:cond} have a different proof (Section~\ref{s:wave}). There the second field is the plane wave with a slightly different spectral density. In a disc of radius $R$ a plane wave has about $R$ degrees of freedom; so its spectral density can be changed by the relative amount $R^{-1/2}$ at a bounded distance of the laws. If the density $\nu$ of components has a non-zero derivative, this changes the mean count by the order $R^2\cdot R^{-1/2}$.
+
+Section~\ref{s:path} describes how the count changes along a path of functions, and Section~\ref{s:main} contains the main inequality. Theorem~\ref{t:ns} is proved in Section~\ref{s:ns}, Theorems~\ref{t:sph}, \ref{t:rpw} and~\ref{t:reg} in Sections~\ref{s:loop} and~\ref{s:reg}, and Theorems~\ref{t:aniso} and~\ref{t:cond} in Section~\ref{s:wave}.
+
+\subsection{Open questions}\label{ss:open}
+(1) The order of $\Var N(f_n)$ and of $\Var N(R;F)$ for the random plane wave; for the latter see also \cite[Question~2.26]{BMM22}. The number $4\pi L^2/Q_L$ is the quotient $(\tr\mathcal K)^2/\|\mathcal K\|_{\HS}^2$ for the covariance operator $\mathcal K$ of $f_L$; it is at most the dimension of the space of functions in which $f_L$ lives, and it is equal to this dimension, $2n+1$, for spherical harmonics. So our method cannot give more than the order $n$ here. To go further one has to understand the mean effect of the changes at the other critical points, which is not local.
+
+(2) Is the hypothesis of Theorem~\ref{t:cond} true, for instance for $b(\cos\theta,\sin\theta)=\cos2\theta$? In numerical experiments (200 samples, squares of side $302$; the program is in the ancillary folder \texttt{code}) we found $4\pi(\nu(1+\eps b)-\nu(1))\approx-0.0071$ for $\eps=0.5$ and $-0.0237$ for $\eps=0.9$, with statistical errors of about $0.0003$. Both values are close to $-0.029\,\eps^2$. This is evidence, not a proof.
+
+(3) For the waves $F_a$ in Theorem~\ref{t:aniso} the variance is at least of the order $R^3$ in discs and at most of the order $R^{7/2}$ in squares. What is its order? Is it at least $R^3$ for every $a$ that is not constant?
+
+(4) What is the order of the variance for other singular spectral measures?
+
+\emph{Note added on 22 December 2026.} Questions (3) and (4) are answered in part in \cite{NVS}. For every $a$ as in Theorem~\ref{t:aniso} the quotient $R^{-3}\Var N(R;F_a)$ has a finite limit as $R\to\infty$, in discs and in squares \cite[Corollary~6]{NVS}; so the order is at most $R^3$. Under the hypothesis of Theorem~\ref{t:aniso}(a) the limit is positive, and $N(R;F_a)$ is asymptotically normal. Whether the limit is positive for every $a$ that is not constant is not known. For other spectral measures see \cite[Theorems~1, 4 and~7]{NVS}.
+
+\subsection*{Conventions}
+$C$ and $c$ denote positive constants that may change from line to line. It is said in the text on what they depend; if nothing is said, they are absolute. $|J|$ is the number of elements of a finite set $J$, and $\varphi(\theta)=(2\pi)^{-1/2}e^{-\theta^2/2}$. $\cH$ always denotes a real separable Hilbert space, and $W$ an isonormal process on $\cH$: the variables $W(k)$, $k\in\cH$, are jointly centred Gaussian and linear in $k$, and $\E W(k)W(k')=\langle k,k'\rangle$. $\|B\|$ and $\|B\|_{\HS}$ are the operator norm and the Hilbert--Schmidt norm of an operator $B$ on $\cH$.
+
+\section{The count along a path of functions}\label{s:path}
+
+\subsection{Domains and counts}\label{ss:dom}
+From now on $\X$ is one of the following domains.
+\begin{itemize}
+\item[(E)] $\X=RD\subset\R^d$ with $d\ge2$ and $R\ge1$, where $D$ is the open unit ball or the open cube $(-\frac12,\frac12)^d$. A level $\ell\in\R$ is fixed. For $u\in C^2(\R^d)$ we put $A(u)=\{u=\ell\}$ (\emph{level sets}) or $A(u)=\{u\ge\ell\}$ (\emph{excursion sets}); the choice is fixed as well. $N(u)$ is the number of the connected components of $A(u)$ that are contained in $\X$. The \emph{facets} of $\X$ are the sphere $\partial\X$ if $D$ is the ball, and the $2d$ closed faces of dimension $d-1$ if $D$ is the cube.
+\item[(S)] $\X=S^2(L)$ with $L\ge1$; here $d=2$ and $\ell=0$. For $u\in C^2(\X)$ we put $A(u)=\{u=0\}$, and $N(u)$ is the number of its connected components. There are no facets.
+\end{itemize}
+Distances are Euclidean or geodesic, and $D(x,r)$ is the open ball with centre $x$ and radius $r$. In case (S) the derivatives of $u$ at $x$ are those of $u\circ\exp_x$ at $0$, where $\exp_x:\R^2\to\X$ is the exponential map with respect to some orthonormal basis of the tangent plane. $|\nabla^2u|$ is the operator norm of the Hessian, $|u|_{C^2(V)}=\sup_V(|u|+|\nabla u|+|\nabla^2u|)$, and $\nabla_Su$ is the gradient of the restriction of $u$ to a facet $S$.
+
+\subsection{Events}
+Let $u_0,u_1$ be $C^2$ functions, $u_t=(1-t)u_0+tu_1$ for $0\le t\le1$, and $\ud=u_1-u_0$. An \emph{interior event} is a point $(t,x)\in[0,1]\times\overline\X$ with $u_t(x)=\ell$ and $\nabla u_t(x)=0$. A \emph{boundary event} is a point $(t,x)$ with $t\in[0,1]$ and $x$ in a facet $S$ such that $u_t(x)=\ell$ and $\nabla_Su_t(x)=0$. The path $(u_t)$ is \emph{generic} if
+\begin{itemize}
+\item[(G1)] $0<t<1$ for all events $(t,x)$, $x\in\X$ for all interior events, and $x$ is not on the relative boundary of $S$ for all boundary events on a face $S$ of the cube;
+\item[(G2)] at every interior event the derivative of $(t,x)\mapsto(u_t(x),\nabla u_t(x))$ is invertible, and at every boundary event on $S$ the derivative of $(t,x)\mapsto(u_t(x),\nabla_Su_t(x))$, $x\in S$, is invertible.
+\end{itemize}
+At an interior event the determinant of the derivative in (G2) is $\pm\ud(x)\det\nabla^2u_t(x)$. So $\ud(x)\ne0$, and $x$ is a non-degenerate critical point of $u_t$.
+
+\begin{definition}\label{d:loop}
+Let $d=2$ and let $x\in\X$ be a non-degenerate saddle point of $u\in C^2$ with $u(x)=\ell$. By Taylor's formula $\{u=\ell\}$ meets every small circle about $x$ in exactly four points, and transversally. So near $x$ it consists of $x$ and four arcs that start at $x$ and divide a neighbourhood of $x$ into four sectors, in which $u-\ell$ has alternating signs. We say that $u$ \emph{has a loop at $x$} if two of the arcs that bound a sector of $\{u<\ell\}$ are the two ends of one arc of $\{u=\ell\}$ that is contained in $\X$ and on which $\nabla u\ne0$ except at $x$.
+\end{definition}
+
+\begin{lemma}\label{l:count}
+Let the path $(u_t)$ be generic. Then there are finitely many events, and one can assign to each event $e$ a number $\Delta_e$ with $|\Delta_e|\le1$ such that $N(u_1)-N(u_0)=\sum_e\Delta_e$. Moreover, for an interior event $e=(t,x)$ the following holds.
+\begin{itemize}
+\item[(i)] If $\nabla^2u_t(x)$ is negative definite, then $\Delta_e=\sgn\ud(x)$.
+\item[(ii)] If $d=2$, $A(u)=\{u=\ell\}$ and $u_t$ has a loop at $x$, then $\Delta_e=\sgn\ud(x)$.
+\item[(iii)] If $d=2$, $A(u)=\{u=\ell\}$, $\ell=0$ and $-u_t$ has a loop at $x$, then $\Delta_e=-\sgn\ud(x)$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: moving components.} Let $(w_s)$ be a family of functions, $s$ in an interval, such that $w_s(x)$ and $\nabla w_s(x)$ are $C^1$ functions of $(s,x)$, and let $\nabla w_{s_1}\ne0$ on $\{w_{s_1}=\ell\}\cap\overline\X$ for some $s_1$. The flow of the vector field $-\partial_sw_s\nabla w_s/|\nabla w_s|^2$, cut off away from $\{w_s=\ell\}$, yields for $s$ near $s_1$ homeomorphisms $\Phi_s$, continuous in $s$ and with $\Phi_{s_1}=\mathrm{id}$, that map $A(w_{s_1})$ to $A(w_s)$ in a neighbourhood of $\overline\X$. Only finitely many components $\gamma$ of $A(w_{s_1})$ meet $\overline\X$. If $\gamma\subset\X$, then $\Phi_s(\gamma)\subset\X$ for $s$ near $s_1$. Suppose that $\gamma\not\subset\X$, but $\Phi_{s_i}(\gamma)\subset\X$ for a sequence $s_i\to s_1$. Then $\gamma\subset\overline\X$, and there is a point $z\in\gamma\cap\partial\X$. We have $w_{s_1}(z)=\ell$, since otherwise $\gamma$ would contain a neighbourhood of $z$, and near $z$ the hypersurface $\{w_{s_1}=\ell\}$ is contained in $\gamma\subset\overline\X$. Hence for every vector $e$ in its tangent hyperplane $T$ at $z$ both $e$ and $-e$ belong to the tangent cone of the convex set $\overline\X$ at $z$. If $\X$ is a cube and $z$ is in the relative interior of a face of dimension $j$, the largest linear subspace of this cone has dimension $j$. So $z$ is on a facet $S$, not on its relative boundary, and $T$ is the tangent hyperplane of $S$, i.e.\ $\nabla_Sw_{s_1}(z)=0$. We conclude:
+\begin{equation}\label{eq:jump}
+\begin{minipage}{0.86\textwidth}
+If no point $z$ of a facet $S$ satisfies $w_{s_1}(z)=\ell$ and $\nabla_Sw_{s_1}(z)=0$, then $N(w_s)=N(w_{s_1})$ for $s$ near $s_1$. If there is exactly one such point, then $|N(w_s)-N(w_{s'})|\le1$ for $s,s'$ near $s_1$.
+\end{minipage}
+\end{equation}
+In the second case only the component that contains the exceptional point can change its status.
+
+\emph{Step 2: reduction to one event at a time.} By (G2) the events are isolated points of a compact set; so there are finitely many. By \eqref{eq:jump} $N(u_t)$ is constant between the times of the events. Let $(t_*,x_1),\dots,(t_*,x_k)$ be the events at the time $t_*$. Let $\chi_i$ be smooth functions with disjoint supports near $x_i$ and $\chi_i=1$ near $x_i$, and for small real numbers $\kappa_1,\dots,\kappa_k$ consider the path
+\[
+w_t=u_0+\Bigl(t+\sum_i\kappa_i\chi_i\Bigr)\ud .
+\]
+Near $x_i$ we have $w_t=u_{t+\kappa_i}$. By compactness there is a $t_1>0$ such that for all small $\kappa=(\kappa_i)$ the events of this path with $|t-t_*|\le t_1$ are the points $(t_*-\kappa_i,x_i)$. By \eqref{eq:jump}, applied to $\kappa$ as the parameter, $N(w_{t_*\pm t_1})=N(u_{t_*\pm t_1})$. If the $\kappa_i$ are different, the events of $(w_t)$ happen at different times. Near $x_i$ the function $w_{t_*-\kappa_i}$ is equal to $u_{t_*}$; if $u_{t_*}$ has a loop at $x_i$, then so has $w_{t_*-\kappa_i}$ for small $\kappa$, by the implicit function theorem. Therefore we may assume that $(t_*,x_*)$ is the only event at the time $t_*$, and we define $\Delta_e$ as the change of the count at this time. If it is a boundary event, then $|\Delta_e|\le1$ by \eqref{eq:jump}, because $\nabla u_{t_*}\ne0$ on $\{u_{t_*}=\ell\}\cap\overline\X$.
+
+\emph{Step 3: a quadratic model at an interior event.} Let $(t_*,x_*)$ be an interior event. We shift the time so that $t_*=0$ and use coordinates (in case (S) normal coordinates) with $x_*=0$. Let $c=\ud(0)\ne0$ and $H=\nabla^2u_0(0)$. As $u_0\in C^2$, the function $r_t(x)=u_t(x)-\ell-ct-\frac12\langle Hx,x\rangle$ satisfies
+\[
+|r_t(x)|\le\omega|x|^2+C|t||x|,\qquad|\nabla r_t(x)|\le\omega|x|+C|t|\qquad(|x|\le2\vrho),
+\]
+where $C$ does not depend on $\vrho$, and $\omega=\omega(\vrho)\to0$ as $\vrho\to0$. Let $\chi$ be a cut-off function with $\chi=1$ for $|x|\le\vrho$, $\chi=0$ for $|x|\ge2\vrho$ and $|\nabla\chi|\le2/\vrho$, and let $w_{t,s}=u_t-s\chi r_t$ for $0\le s\le1$. If $w_{t,s}(x)=\ell$ and $\nabla w_{t,s}(x)=0$ for some $|x|\le2\vrho$, then $|Hx|\le5\omega|x|+5C|t|$. For small $\vrho$ this gives $|x|\le C'|t|$, and then $|ct|\le C''t^2$. So $t=0$ and $x=0$, if $|t|\le t_0$ with a small $t_0$. By \eqref{eq:jump}, applied to $s$ as the parameter, $N(u_t)=N(w_t)$ for $0<|t|\le t_0$, where $w_t=w_{t,1}$. For $|x|\le\vrho$ we have $w_t(x)=\ell+ct+\frac12\langle Hx,x\rangle$.
+
+\emph{Step 4: the change of the count.} Let $i$ be the number of the negative eigenvalues of $H$. In suitable linear coordinates $y=(y',y'')\in\R^i\times\R^{d-i}$ we have $\frac12\langle Hx,x\rangle=|y''|^2-|y'|^2$. Let $B=\{|y|<\epsilon\}$ be contained in $\{|x|<\vrho\}$. For small $|t|$ the set $\{w_t=\ell\}$ is transversal to $\partial B$, and it contains no critical point of $w_t$ outside $B$. As in Step 1, with a vector field that is tangent to $\partial B$, we see that the sets $A(w_t)\setminus B$, $|t|\le t_0$, are mapped to each other by homeomorphisms that are close to the identity and preserve $\partial B$, and that a component of $A(w_t)\setminus B$ is contained in $\X$ either for all these $t$ or for none. So we only have to consider the components of $A(w_t)$ that meet $B$. They arise from the components of $A(w_t)\setminus B$ and from the connected pieces of
+\[
+A(w_t)\cap\overline B=\{|y'|^2=|y''|^2+s\}\cap\overline B\quad\text{or}\quad\{|y'|^2\le|y''|^2+s\}\cap\overline B,\qquad s=ct,
+\]
+by gluing along $\partial B$. Let $s$ increase from negative to positive values.
+\begin{itemize}
+\item Let $i=d$. Then $A(w_t)\cap\overline B$ is empty for $s<0$, and a small sphere or a small ball for $s>0$. The count increases by $1$. This proves (i).
+\item Let $i=0$. For level sets a small sphere disappears, and the count decreases by $1$. For excursion sets $A(w_t)\cap\overline B=\{-s\le|y|^2\le\epsilon^2\}$ is connected and contains $\partial B$ for both signs of $s$, and the count does not change.
+\item Let $1\le i\le d-1$, and let $d\ge3$ or $A(u)=\{u\ge\ell\}$. Then $A(w_t)\cap\overline B$ has one or two pieces, and there is only one piece for $s>0$ or only one for $s<0$. In fact, $\{|y'|^2\le|y''|^2+s\}\cap\overline B$ can be contracted to its intersection with $\{y'=0\}$, which is connected for $s>0$, and which for $s<0$ has two components if $d-i=1$ and is connected otherwise. The set $\{|y'|^2=|y''|^2+s\}\cap\overline B$ is for $s>0$ the product of the sphere of dimension $i-1$ and a ball, for $s<0$ the product of a ball and the sphere of dimension $d-i-1$, and for $d\ge3$ one of these spheres is connected. Consider a sign of $s$ for which there is one piece. Then exactly one component $\cG$ of $A(w_t)$ meets $B$. For the other sign one or two components meet $B$, and together they contain the same components of $A(w_t)\setminus B$ as $\cG$. If it is one component, then it is contained in $\X$ if and only if $\cG$ is; if there are two, then $\cG$ is contained in $\X$ if and only if both are. So the count changes by at most $1$.
+\item Let $d=2$, $i=1$ and $A(u)=\{u=\ell\}$. Then $A(w_t)\cap\partial B$ consists of four points $e_1,\dots,e_4$ in this cyclic order, and we may assume that $w_t<\ell$ on the arcs of $\partial B$ from $e_1$ to $e_2$ and from $e_3$ to $e_4$. The set $A(w_t)\cap\overline B$ consists of two arcs. For $s>0$ they join $e_1$ to $e_2$ and $e_3$ to $e_4$, and for $s<0$ they join $e_2$ to $e_3$ and $e_4$ to $e_1$. So for both signs one or two components of $A(w_t)$ meet $B$. If a component of $A(w_t)\setminus B$ that ends at one of the points $e_j$ is not contained in $\X$, then for both signs at most one of the components that meet $B$ is contained in $\X$. Otherwise all of them are. So the count changes by at most $1$.
+\end{itemize}
+Since $s=ct$ and $c=\ud(x_*)$, this proves the first statement and (i).
+
+(ii) Let $u_0$ have a loop at $0$. For $|x|\le2\vrho$ we have $w_0-\ell=\frac12\langle Hx,x\rangle+(1-\chi)r_0$, and $(1-\chi)r_0$ satisfies the same bounds as $r_0$, up to a factor $5$. So $\{w_0=\ell\}$ meets every circle $|x|=\vrho'$ with $\vrho'\le2\vrho$ in exactly four points, and the loop of $u_0$ yields a loop of $w_0$. For small $|t|$ this gives a component of $A(w_t)\setminus B$ that is an arc in $\X$ from $e_1$ to $e_2$. For $s>0$ this arc and the arc in $\overline B$ from $e_1$ to $e_2$ form a component of $A(w_t)$, and $e_3$, $e_4$ are joined in $\overline B$. For $s<0$ the points $e_3$, $e_4$ are joined by the loop and the two arcs in $\overline B$. So the component that contains $e_3$ and $e_4$ is contained in $\X$ for both signs or for none, and for $s>0$ there is one more component in $\X$. Hence $\Delta_e=\sgn c$. For (iii) apply (ii) to the path $(-u_t)$; since $\ell=0$, the counts and the numbers $\Delta_e$ are the same.
+\end{proof}
+
+\subsection{Random paths}
+The following lemma contains what we need from the lemma of Bulinskaya and from the statements on the absence of degenerate zeros of random fields. It needs only $C^1$ sample paths.
+
+\begin{lemma}\label{l:regular}
+Let $M$ be a $C^1$ manifold of dimension $k\le m$ with a countable basis, and let $Y:M\to\R^m$ be a Gaussian random function with $C^1$ sample paths, not necessarily centred, such that $Y(s)$ is non-degenerate for every $s\in M$. If $k<m$, then almost surely $Y$ has no zero. If $k=m$, then almost surely the derivative of $Y$ is invertible at every zero of $Y$.
+\end{lemma}
+
+\begin{proof}
+We can write $Y(s)=y(s)+(W(w_1(s)),\dots,W(w_m(s)))$ with a function $y:M\to\R^m$ and maps $w_i:M\to\cH$. Since almost sure limits of Gaussian variables are also limits in $L^2$, $y$ and the $w_i$ are $C^1$. The vectors $w_1(s),\dots,w_m(s)$ are linearly independent. Let $V\subset M$ be open with compact closure. By continuity and compactness there are orthonormal $k_1,\dots,k_q\in\cH$ such that for all $s\in V$ the $m\times q$ matrix $T(s)=(\langle w_i(s),k_j\rangle)$ has the rank $m$. Put $\zeta=(W(k_j))_j$. Then $Y(s)=Y^\circ(s)+T(s)\zeta$, where $Y^\circ$ is independent of $\zeta$ and has $C^1$ sample paths. Fix $Y^\circ$, and let $\Psi(s,z)=Y^\circ(s)+T(s)z$ on $V\times\R^q$. The derivative of $\Psi$ with respect to $z$ is onto; so $\cZ=\Psi^{-1}(0)$ is a $C^1$ manifold of dimension $k+q-m\le q$. By Sard's theorem, which for these dimensions holds for $C^1$ maps, almost every $z\in\R^q$ is a regular value of the projection $\cZ\to\R^q$, $(s,z)\mapsto z$. If $k<m$, this means that $z$ is not in the image, i.e.\ $\Psi(\cdot,z)$ has no zero. Let $k=m$, let $z$ be a regular value and $\Psi(s,z)=0$. If $\partial_s\Psi(s,z)e=0$, then $(e,0)$ is tangent to $\cZ$ and is mapped to $0$ by the derivative of the projection, which is an isomorphism. So $e=0$, and $\partial_s\Psi(s,z)$ is invertible. The distribution of $\zeta$ has a density; so the claim follows from Fubini's theorem and a covering of $M$ by countably many sets $V$.
+\end{proof}
+
+Let $U_0,U_1$ be jointly Gaussian random functions with $C^2$ sample paths, not necessarily centred, on $\R^d$ in case (E) and on $\X$ in case (S). Let $U_t=(1-t)U_0+tU_1$, $\dot U=U_1-U_0$, and suppose that the vector $(U_t(x),\nabla U_t(x))$ is non-degenerate for all $t\in[0,1]$ and $x\in\overline\X$. Let $p_{t,x}$ and $p^S_{t,x}$ be the densities of $(U_t(x),\nabla U_t(x))$ and of $(U_t(x),\nabla_SU_t(x))$ at $(\ell,0)$.
+
+\begin{lemma}\label{l:KR}
+Under these assumptions the path $(U_t)$ is almost surely generic. For every Borel set $V\subset\X$ and every bounded or non-negative Borel function $\Phi$ on $[0,1]\times\X\times C^2\times C^2$, with the abbreviation $\Phi_{t,x}=\Phi(t,x,U_0,U_1)$,
+\begin{equation}\label{eq:KR}
+\E\sum_{(t,x)}\Phi_{t,x}=\int_0^1\!\!\int_V\E\bigl[|\dot U(x)|\,|\det\nabla^2U_t(x)|\,\Phi_{t,x}\bigm|U_t(x)=\ell,\nabla U_t(x)=0\bigr]\,p_{t,x}\,dx\,dt,
+\end{equation}
+where the sum is over the interior events $(t,x)$ with $x\in V$. The mean number of the boundary events on a facet $S$ is
+\begin{equation}\label{eq:KRb}
+\int_0^1\!\!\int_S\E\bigl[|\dot U(x)|\,|\det\nabla_S^2U_t(x)|\bigm|U_t(x)=\ell,\nabla_SU_t(x)=0\bigr]\,p^S_{t,x}\,dS(x)\,dt .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The non-degeneracy persists for $t$ and $x$ in a neighbourhood of $[0,1]\times\overline\X$. We apply Lemma~\ref{l:regular} to $(t,x)\mapsto(U_t(x)-\ell,\nabla U_t(x))\in\R^{d+1}$ on this neighbourhood, which has the dimension $d+1$; on its intersections with $\{t=0\}$ and $\{t=1\}$; and on the products of a time interval with $\partial\X$ or with the relatively open faces of the cube, which have dimensions at most $d$. Then we apply it to $(t,x)\mapsto(U_t(x)-\ell,\nabla_SU_t(x))\in\R^d$ on the product of a time interval with a facet $S$ (slightly enlarged if $\X$ is a cube), which has the dimension $d$; on its intersections with $\{t=0\}$ and $\{t=1\}$; and on the products of a time interval with the faces of dimension at most $d-2$. This gives (G1) and (G2). The two formulas are the Kac--Rice formula with marks \cite[Theorems~6.2 and~6.4]{AW09}; its hypothesis that there are almost surely no degenerate zeros is (G2). There the marks $\Phi$ are bounded and continuous. For compact $V$ both sides of \eqref{eq:KR} are integrals of $\Phi$ with respect to finite measures; so the formula holds for bounded and for non-negative Borel functions as well, and then for all Borel sets $V$.
+\end{proof}
+
+We also use the Kac--Rice formulas for the critical points of one Gaussian random function $h$ with $C^2$ sample paths. If $(h(x),\nabla h(x))$ is non-degenerate for every $x\in V$ and $p_x$ is its density, then
+\begin{equation}\label{eq:KR1}
+\E\sum_{x\in V,\,\nabla h(x)=0}\Phi(x,h)=\int_V\int_\R\E\bigl[|\det\nabla^2h(x)|\,\Phi(x,h)\bigm|h(x)=s,\nabla h(x)=0\bigr]\,p_x(s,0)\,ds\,dx .
+\end{equation}
+If $(h(x),\nabla h(x),h(y),\nabla h(y))$ is non-degenerate, with the density $p_{x,y}$, for all $(x,y)$ in a Borel set $V_2$ that does not meet the diagonal, then
+\begin{multline}\label{eq:KR2}
+\E\sum_{(x,y)\in V_2,\,\nabla h(x)=\nabla h(y)=0}\Phi(x,y,h)=\int_{V_2}\int_{\R^2}\E\bigl[|\det\nabla^2h(x)|\,|\det\nabla^2h(y)|\,\Phi(x,y,h)\\
+\bigm|h(x)=s,\nabla h(x)=0,h(y)=s',\nabla h(y)=0\bigr]\,p_{x,y}(s,0,s',0)\,ds\,ds'\,dx\,dy .
+\end{multline}
+See \cite[Theorems~6.2--6.4]{AW09}; there are almost surely no degenerate critical points by Lemma~\ref{l:regular}.
+
+\subsection{A second law}
+For a bounded operator $B$ on $\cH$ let $W^B$ be the process $W^B(k)=W((1+B)k)$, $k\in\cH$.
+
+\begin{lemma}\label{l:HCR}
+Let $B$ be a self-adjoint Hilbert--Schmidt operator with $\|B\|\le\frac18$. Then the law of $W^B$ is absolutely continuous with respect to the law of $W$, and for every measurable functional $X$ with $\E X(W)^2<\infty$
+\[
+\bigl|\E X(W^B)-\E X(W)\bigr|^2\le\Var X(W)\,\bigl(e^{5\|B\|_{\HS}^2}-1\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $(k_i)$ be an orthonormal basis of eigenvectors, $Bk_i=\beta_ik_i$. The process $W$ is determined by the independent standard Gaussian variables $W(k_i)$, and the variables $W^B(k_i)=(1+\beta_i)W(k_i)$ are independent with the variances $1+\sigma_i$, $\sigma_i=2\beta_i+\beta_i^2$. So $|\sigma_i|\le\frac{17}8|\beta_i|<\frac3{10}$. The density of $N(0,1+\sigma)$ with respect to $N(0,1)$ has the second moment $(1-\sigma^2)^{-1/2}\le e^{\sigma^2}$ if $|\sigma|\le\frac3{10}$. Hence the products of these densities converge in $L^2$ to the density $\Lambda$ of the law of $W^B$, and $\E\Lambda^2\le\exp(\sum_i\sigma_i^2)\le e^{5\|B\|_{\HS}^2}$. Now $\E X(W^B)-\E X(W)=\E[(X(W)-\E X(W))(\Lambda-1)]$, and $\E(\Lambda-1)^2=\E\Lambda^2-1$.
+\end{proof}
+
+The bound of a variance from below by a change of the law in this way is the inequality of Hammersley \cite{Ham50} and of Chapman and Robbins \cite{CR51}.
+
+\section{The main inequality}\label{s:main}
+
+\subsection{Setting}\label{ss:setting}
+Let $\X$, $\ell$ and $N$ be as in Section~\ref{ss:dom}. Let $x\mapsto v_x\in\cH$ be a $C^3$ map on $\R^d$ in case (E) and on $\X$ in case (S), with $|v_x|=1$ and with derivatives of the orders $1$, $2$, $3$ of norm at most $C_0$, and let
+\[
+g(x)=W(v_x),\qquad G(x,y)=\langle v_x,v_y\rangle=\E g(x)g(y).
+\]
+Then $g$ has $C^2$ sample paths by Kolmogorov's criterion, and $g(x)$ and $\nabla g(x)$ are independent because $|v_x|=1$. We assume that
+\begin{equation}\label{eq:nd}
+\Cov\nabla g(x)\ge c_0\,I\qquad\text{for all }x
+\end{equation}
+with some $c_0\in(0,1]$. Let $h$ be a (non-random) $C^2$ function and $0<\alpha\le1$. We study $\Var N(h+\alpha g)$.
+
+In case (S) we allow a symmetry. Let $\iota$ be the identity, or in case (S) possibly the antipodal map $\iota x=-x$; in the latter case we assume that $v_{-x}=\sigma v_x$ and $h(-x)=\sigma h(x)$ for all $x$, with a fixed $\sigma\in\{1,-1\}$. Let $m_0$ be $1$ if $\iota$ is the identity and $2$ otherwise.
+
+\begin{definition}
+Let $\vrho_0,\delta_0>0$, $0<r_1\le\frac12\min(1,\vrho_0)$ and $C_1\ge1$. A finite set $J\subset\X$ is \emph{admissible} for $h$ and $\alpha$ (with the constants $r_1,\vrho_0,\delta_0,C_1$) if the balls $D(q,r_1)$, $q\in J\cup\iota J$, are disjoint, $\iota p\notin J$ for $p\in J$ if $\iota$ is not the identity, and every $p\in J$ has the following properties.
+\begin{itemize}
+\item[(J1)] $D(p,2r_1)\subset\X$, $\nabla h(p)=0$, and $\theta_p:=(\ell-h(p))/\alpha$ satisfies $\frac12\le\theta_p\le1$. Moreover, $|\nabla^2h|\le C_1$ on $D(p,2r_1)$ and $|\nabla h(x)-\nabla h(y)|\ge|x-y|/C_1$ for $x,y\in D(p,2r_1)$; in case (S) this is meant for the function $h\circ\exp_p$ on $\{|y|<2r_1\}\subset\R^2$.
+\item[(J2)] Let $(u_t)$ be a generic path, with $u_t(-x)=\sigma u_t(x)$ if $\iota$ is not the identity, and let $(t,x)$ be an interior event with $x\in D(p,r_1)$ and $|u_t-h|_{C^2(D(p,\vrho_0))}\le\delta_0$. Then the sum of the numbers $\Delta_e$ of Lemma~\ref{l:count} over the events $e=(t,x')$ with $x'\in\{x,\iota x\}$ is $m_0\sgn\ud(x)$.
+\end{itemize}
+\end{definition}
+
+So the points of $J$ are critical points of $h$ with a value slightly below $\ell$, and if the value of a small perturbation of $h$ near $p$ increases through $\ell$, then a new component is born (two components, if $m_0=2$). For a constant $c_1>0$, which will be chosen in the proof of Proposition~\ref{p:main}, let
+\begin{align*}
+\psi(x)&=\alpha^{-d-1}\bigl(1+|\nabla^2h(x)|\bigr)^d\exp\Bigl(-\frac{c_1}{\alpha^2}\bigl(|h(x)-\ell|^2+|\nabla h(x)|^2\bigr)\Bigr)&&(x\in\X),\\
+\psi_S(x)&=\alpha^{-d}\bigl(1+|\nabla^2h(x)|+|\nabla h(x)|\bigr)^{d-1}\exp\Bigl(-\frac{c_1}{\alpha^2}\bigl(|h(x)-\ell|^2+|\nabla_Sh(x)|^2\bigr)\Bigr)&&(x\in S,\ S\text{ a facet}),
+\end{align*}
+and for an admissible set $J$ and $\lambda\ge1$ let
+\begin{equation}\label{eq:ep}
+U=\X\setminus\bigcup_{q\in J\cup\iota J}D(q,r_1),\qquad \omega_p=\sum_{q\in J,\,q\ne p}G(p,q)^2+\lambda\alpha\int_U\psi(x)G(x,p)^2\,dx\quad(p\in J).
+\end{equation}
+
+\begin{proposition}\label{p:main}
+There are $c_1,C_2>0$ that depend only on $d,C_0,c_0,r_1,\vrho_0,\delta_0,C_1$ and an absolute constant $c_2>0$ such that for every admissible set $J\ne\emptyset$ and every $\lambda\ge1$ with $\sum_{p\in J}\omega_p\le|J|$
+\[
+\bigl(\Var N(h+\alpha g)\bigr)^{1/2}\ge c_2|J|^{1/2}-C_2\Bigl[\alpha|J|^{1/2}+1+\Bigl(\frac\alpha\lambda\int_U\psi\,dx\Bigr)^{1/2}+|J|^{-1/2}\,\alpha\sum_S\int_S\psi_S\,dS\Bigr].
+\]
+\end{proposition}
+
+\begin{proof}
+We may assume that the variance is finite. In the proof $C$, $c$ depend only on the constants listed in the proposition.
+
+\emph{Step 1: the operator.} For $k\in\cH$ let $k\otimes k$ be the operator $k'\mapsto\langle k',k\rangle k$, and let
+\[
+\sC=\sum_{p\in J}v_p\otimes v_p,\qquad\sA=\alpha\int_U\psi(x)\,v_x\otimes v_x\,dx,\qquad\sD=1+\sC+\lambda\sA,\qquad B=\sD^{-1}\sC\sD^{-1}.
+\]
+These are positive operators, $\sC$ and $\sA$ have a finite trace, and $\tr\sC=|J|$. The operator $B$ has finite rank. We claim that
+\begin{equation}\label{eq:B}
+0\le B\le1,\qquad\|B\|_{\HS}^2\le|J|,\qquad\alpha\int_U\psi(x)|Bv_x|^2\,dx\le\frac{|J|}\lambda,\qquad\sum_{p\in J}\langle Bv_p,v_p\rangle\ge\frac{|J|}9 .
+\end{equation}
+First, $\sC\le\sD$ gives $B\le\sD^{-1}\le1$. So $B^2\le B$, and $\|B\|_{\HS}^2=\tr B^2\le\tr B=\tr(\sC^{1/2}\sD^{-2}\sC^{1/2})\le\tr\sC=|J|$. Next, $\lambda\sA\le\sD$ gives $\sD^{-1}\sA\sD^{-1}\le\lambda^{-1}\sD^{-1}$, and therefore
+\[
+\alpha\int_U\psi|Bv_x|^2\,dx=\tr(B^2\sA)\le\tr(B\sA)=\tr(\sC^{1/2}\sD^{-1}\sA\sD^{-1}\sC^{1/2})\le\frac1\lambda\tr(\sC^{1/2}\sD^{-1}\sC^{1/2})\le\frac{|J|}\lambda .
+\]
+Finally, $\langle Bv_p,v_p\rangle=\sum_{q\in J}\langle v_q,\sD^{-1}v_p\rangle^2\ge\langle v_p,\sD^{-1}v_p\rangle^2$, and by the Cauchy--Schwarz inequality $1=\langle\sD^{1/2}v_p,\sD^{-1/2}v_p\rangle^2\le\langle\sD v_p,v_p\rangle\langle\sD^{-1}v_p,v_p\rangle$. As $\langle\sD v_p,v_p\rangle=1+\sum_{q\in J}G(p,q)^2+\lambda\alpha\int_U\psi(x)G(x,p)^2dx=2+\omega_p$, we get $\langle Bv_p,v_p\rangle\ge(2+\omega_p)^{-2}$. The function $s\mapsto(2+s)^{-2}$ is convex and decreasing on $[0,\infty)$; so by Jensen's inequality $\sum_{p\in J}(2+\omega_p)^{-2}\ge|J|(2+1)^{-2}$.
+
+\emph{Step 2: two laws.} Let $\eps=\frac18|J|^{-1/2}$ and
+\[
+g_t(x)=W((1+t\eps B)v_x)=g(x)+t\eps\,\eta(x),\quad\eta(x)=W(Bv_x),\qquad f_t=h+\alpha g_t\qquad(0\le t\le1).
+\]
+Since $B$ has finite rank, $\eta$ is a finite sum of $C^3$ functions with random coefficients. We have $N(f_0)=X(W)$ and $N(f_1)=X(W^{\eps B})$ with the same functional $X$. It is measurable: the functions $u\in C^2$ with $\nabla u\ne0$ on $\{u=\ell\}\cap\overline\X$ and $\nabla_Su\ne0$ on $\{u=\ell\}\cap S$ for every facet $S$ form an open set, on which $N$ is locally constant by \eqref{eq:jump}; and $f_0$, $f_1$ are almost surely in this set, because the path $(f_t)$ is almost surely generic (Step~3) and so has no events at the times $0$ and $1$. By \eqref{eq:B} $\|\eps B\|\le\frac18$ and $\|\eps B\|_{\HS}^2\le\frac1{64}$. As $e^{5/64}-1<1$, Lemma~\ref{l:HCR} gives
+\begin{equation}\label{eq:two}
+\bigl(\Var N(h+\alpha g)\bigr)^{1/2}\ge\E N(f_1)-\E N(f_0).
+\end{equation}
+
+\emph{Step 3: events.} $(f_t)$ is the straight path from $f_0$ to $f_1$, and $\dot f=\alpha\eps\eta$. Let $Y_t(x)=(g_t(x),\nabla g_t(x))\in\R^{d+1}$. Since $1\le(1+t\eps B)^2\le(\frac98)^2$, the covariance matrix of $Y_t(x)$ lies between that of $Y_0(x)$, which is $\diag(1,\Cov\nabla g(x))$, and $(\frac98)^2$ times this matrix. By \eqref{eq:nd} Lemma~\ref{l:KR} applies: the path $(f_t)$ is almost surely generic. By Lemma~\ref{l:count}
+\begin{equation}\label{eq:sum}
+\E N(f_1)-\E N(f_0)=\E\sum_e\Delta_e ,
+\end{equation}
+and we shall see that the mean number of the events is finite. We put
+\[
+a(x)=\frac{\ell-h(x)}\alpha,\qquad b(x)=-\frac{\nabla h(x)}\alpha .
+\]
+Then $(t,x)$ is an interior event if and only if $Y_t(x)=(a(x),b(x))$, and the density of $(f_t(x)-\ell,\nabla f_t(x))$ at $0$ is $\alpha^{-d-1}p_{Y_t(x)}(a(x),b(x))$, where for a suitable $c_1$
+\begin{equation}\label{eq:dens}
+p_{Y_t(x)}(a,b)\le C\exp\bigl(-2c_1(|a|^2+|b|^2)\bigr)\qquad(a\in\R,\ b\in\R^d).
+\end{equation}
+This fixes $c_1$. A Gaussian variable $W(k)$ has under the condition $Y_t(x)=(a,b)$ a variance of at most $|k|^2$ and a mean of modulus at most $C|k|(|a|+|b|)$. In particular
+\begin{equation}\label{eq:cond1}
+\begin{gathered}
+\E\bigl[\eta(x)^2\bigm|Y_t(x)=(a,b)\bigr]\le C|Bv_x|^2(1+|a|+|b|)^2,\\
+\E\bigl[|\nabla^2g_t(x)|^{m}\bigm|Y_t(x)=(a,b)\bigr]\le C_m(1+|a|+|b|)^m\qquad(m\ge1).
+\end{gathered}
+\end{equation}
+
+\emph{Step 4: events in $U$ and on the facets.} By Lemma~\ref{l:KR}, \eqref{eq:dens}, \eqref{eq:cond1} and the Cauchy--Schwarz inequality the mean number of the interior events $(t,x)$ with $x\in U$ is at most
+\[
+\int_0^1\!\!\int_U\alpha\eps\,C|Bv_x|\,(1+|\nabla^2h|)^d(1+|a|+|b|)^{d+1}\alpha^{-d-1}e^{-2c_1(|a|^2+|b|^2)}dx\,dt\le C\eps\alpha\int_U|Bv_x|\psi(x)\,dx .
+\]
+By the Cauchy--Schwarz inequality and \eqref{eq:B} this is at most
+\[
+C\eps\Bigl(\alpha\int_U\psi\,dx\Bigr)^{1/2}\Bigl(\alpha\int_U\psi|Bv_x|^2\,dx\Bigr)^{1/2}\le C\eps\,|J|^{1/2}\Bigl(\frac\alpha\lambda\int_U\psi\,dx\Bigr)^{1/2}.
+\]
+Let $S$ be a facet. The Hessian of $f_t|_S$ differs from the restriction of $\nabla^2f_t$ by a term of size at most $|\nabla f_t|/R\le|\nabla f_t|$, and it is equal to it on the faces of a cube. In the same way as before, with $|Bv_x|\le1$, \eqref{eq:KRb} shows that the mean number of the boundary events is at most $C\eps\alpha\sum_S\int_S\psi_S\,dS$.
+
+\emph{Step 5: events near the points of $J$.} Let $p\in J$, and let $\Sigma_p$ be the sum of $\Delta_e$ over the interior events $e=(t,x)$ with $x\in D(p,r_1)\cup D(\iota p,r_1)$. (If several events have the same time, the numbers $\Delta_e$ may depend on choices. We shall bound $\Sigma_p$ from below by a sum without this ambiguity, and in \eqref{eq:near} $\E\Sigma_p$ may be replaced by the mean of this sum.) We claim that
+\begin{equation}\label{eq:near}
+\E\Sigma_p\ge m_0\,\eps\bigl(\theta_p\varphi(\theta_p)\langle Bv_p,v_p\rangle-C(\alpha+\eps)\bigr).
+\end{equation}
+In case (S) we use the coordinates $y\in\R^2$, $x=\exp_p(y)$, near $p$, i.e.\ we replace $h$ and $v$ by $h\circ\exp_p$ and $v_{\exp_p(\cdot)}$; this does not change the notion of an event, and \eqref{eq:nd}--\eqref{eq:cond1} remain true for $|y|<2r_1$ with other constants, because $L\ge1$. So we write $x,y$ for points of the Euclidean ball $D(p,2r_1)$ in both cases.
+
+By (J2), and since $f_t(-x)=\sigma f_t(x)$ if $\iota$ is not the identity,
+\[
+\Sigma_p\ge m_0\sum_{e=(t,x),\,x\in D(p,r_1)}\bigl(\sgn\eta(x)-2\cdot\one_{\{\alpha|g_t|_{C^2(D(p,\vrho_0))}>\delta_0\}}\bigr).
+\]
+
+(5a) \emph{Large perturbations.} Given $Y_t(x)=(a,b)$ with $x\in D(p,r_1)$, the field $g_t$ on $D(p,\vrho_0)$ is the sum of a function of $C^2$ norm at most $C(|a|+|b|)$ and of a centred Gaussian field whose derivatives of order at most $2$ have bounded variances and increments $\le C|y-y'|$ in $L^2$. So by Dudley's bound and the Borell--TIS inequality \cite[Theorems~1.3.3 and~2.1.1]{AT07} there is $c_3>0$ such that $\P(\alpha|g_t|_{C^2(D(p,\vrho_0))}>\delta_0\mid Y_t(x)=(a,b))\le Ce^{-c/\alpha^2}$ if $|a|+|b|\le c_3/\alpha$. If $|a|+|b|>c_3/\alpha$, then $e^{-2c_1(|a|^2+|b|^2)}\le Ce^{-c/\alpha^2}e^{-c_1(|a|^2+|b|^2)}$. Hence, by Lemma~\ref{l:KR} and the Cauchy--Schwarz inequality, the mean number of the events $(t,x)$ with $x\in D(p,r_1)$ and $\alpha|g_t|_{C^2(D(p,\vrho_0))}>\delta_0$ is at most
+\[
+C\eps\,e^{-c/\alpha^2}\alpha^{-d}\int_{D(p,r_1)}e^{-c|b(x)|^2}dx\le C\eps\,e^{-c/\alpha^2}\le C\eps\alpha,
+\]
+because $|\nabla^2h|\le C_1$ on $D(p,r_1)$ and $|b(x)|\ge|x-p|/(C_1\alpha)$, by (J1).
+
+(5b) \emph{The Hessian.} By Lemma~\ref{l:KR}, with $\Phi=\sgn\eta(x)$,
+\begin{multline*}
+\E\sum_{e=(t,x),\,x\in D(p,r_1)}\sgn\eta(x)\\
+=\int_0^1\!\!\int_{D(p,r_1)}\alpha\eps\,\E\bigl[\eta(x)\,|\det\nabla^2f_t(x)|\bigm|Y_t(x)=(a(x),b(x))\bigr]\,\alpha^{-d-1}p_{Y_t(x)}(a(x),b(x))\,dx\,dt .
+\end{multline*}
+Here $\nabla^2f_t=\nabla^2h+\alpha\nabla^2g_t$ and $|\nabla^2h|\le C_1$. If we replace $|\det\nabla^2f_t(x)|$ by $|\det\nabla^2h(x)|$, the conditional mean changes by at most $C\alpha(1+|a|+|b|)^{d+1}$, and the integral by at most $C\eps\alpha\cdot\alpha^{-d}\int_{D(p,r_1)}e^{-c|b(x)|^2}dx\le C\eps\alpha$.
+
+(5c) \emph{The main term.} Let
+\[
+\Theta_t(x;a,b)=\E\bigl[\eta(x)\bigm|Y_t(x)=(a,b)\bigr]\,p_{Y_t(x)}(a,b).
+\]
+By (5b) we have to consider $\eps\int_0^1\int_{D(p,r_1)}\Theta_t(x;a(x),b(x))\,\alpha^{-d}|\det\nabla^2h(x)|\,dx\,dt$. By (J1) the map $x\mapsto b(x)=-\nabla h(x)/\alpha$ is injective on $D(p,2r_1)$, its Jacobian is $\alpha^{-d}|\det\nabla^2h(x)|$, and the image of $D(p,r_1)$ contains $\{|b|<r_1/(C_1\alpha)\}$, because $\nabla h$ is an open map there and $|\nabla h(x)|\ge|x-p|/C_1$. So the integral is
+\begin{equation}\label{eq:main1}
+\eps\int_0^1\!\!\int_{b(D(p,r_1))}\Theta_t(x_b;a(x_b),b)\,db\,dt,
+\end{equation}
+where $x_b\in D(p,r_1)$ is the point with $b(x_b)=b$. We have $|x_b-p|\le C\alpha|b|$ and $|a(x_b)-\theta_p|=|h(x_b)-h(p)|/\alpha\le C\alpha|b|^2$, because $\nabla h(p)=0$. The covariances of $\eta(x)$ and of the components of $Y_t(x)$ are $C$-Lipschitz functions of $x$, since $v_x$ has bounded derivatives up to the order $2$ and $\|B\|\le1$. Therefore
+\[
+|\Theta_t(x_b;a(x_b),b)-\Theta_t(p;\theta_p,b)|\le C\alpha(|b|+|b|^2)e^{-c|b|^2}.
+\]
+As $\int_{|b|\ge r_1/(C_1\alpha)}|\Theta_t(p;\theta_p,b)|\,db\le C\alpha$ as well, \eqref{eq:main1} differs by at most $C\eps\alpha$ from
+\[
+\eps\int_0^1\!\!\int_{\R^d}\Theta_t(p;\theta_p,b)\,db\,dt=\eps\int_0^1\E\bigl[\eta(p)\bigm|g_t(p)=\theta_p\bigr]\,p_{g_t(p)}(\theta_p)\,dt .
+\]
+Now $\E\eta(p)g_t(p)=\langle Bv_p,v_p\rangle+t\eps|Bv_p|^2$ and $\Var g_t(p)=|(1+t\eps B)v_p|^2=1+O(\eps)$. So the last integral is $\eps\bigl(\theta_p\varphi(\theta_p)\langle Bv_p,v_p\rangle+O(\eps)\bigr)$. Together with (5a) and (5b) this proves \eqref{eq:near}.
+
+\emph{Step 6: conclusion.} For $\frac12\le\theta\le1$ we have $\theta\varphi(\theta)\ge\frac12\varphi(\frac12)$. The balls $D(q,r_1)$, $q\in J\cup\iota J$, are disjoint. So \eqref{eq:sum}, \eqref{eq:near}, \eqref{eq:B} and Step~4 give
+\[
+\E N(f_1)-\E N(f_0)\ge\eps|J|\Bigl(\frac{\varphi(1/2)}{18}-C(\alpha+\eps)\Bigr)-C\eps|J|^{1/2}\Bigl(\frac\alpha\lambda\int_U\psi\,dx\Bigr)^{1/2}-C\eps\alpha\sum_S\int_S\psi_S\,dS .
+\]
+Insert $\eps=\frac18|J|^{-1/2}$ and use \eqref{eq:two}.
+\end{proof}
+
+\subsection{Random functions \texorpdfstring{$h$}{h}}
+For the applications we state what the proposition gives if $h$ is random. The number $M$ below will be $\alpha$ times the area or volume of $\X$, up to a constant factor.
+
+\begin{proposition}\label{p:random}
+Let $g$ be as in Section~\ref{ss:setting}, and let $h$ be a random function with $C^2$ sample paths that is independent of $W$ and has the symmetry required there. Let $J=J(h)$ be a random finite set that is almost surely admissible for $h$ and $\alpha$, with fixed constants $r_1,\vrho_0,\delta_0,C_1$, and let $U$ be as in \eqref{eq:ep}. For every $C_3<\infty$ there are $\beta_0,c_4>0$ and $M_0<\infty$, which depend only on $C_3$ and on the constants in Proposition~\ref{p:main}, with the following property. If $M\ge M_0$, $\beta\le\beta_0$, $\alpha\le\beta_0$ and
+\begin{gather*}
+\E|J|\ge\frac M{C_3},\qquad\E|J|^2\le C_3M^2,\qquad\E\,\alpha\int_\X\psi\,dx\le C_3M,\qquad\E\,\alpha\sum_S\int_S\psi_S\,dS\le C_3\beta M,\\
+\E\sum_{p,q\in J,\,p\ne q}G(p,q)^2\le C_3\beta M,\qquad\E\sum_{p\in J}\alpha\int_U\psi(x)G(x,p)^2\,dx\le C_3\beta M,
+\end{gather*}
+then $\Var N(h+\alpha g)\ge c_4M$.
+\end{proposition}
+
+\begin{proof}
+By the Paley--Zygmund inequality $\P(|J|\ge\frac M{2C_3})\ge(\E|J|)^2/(4\,\E|J|^2)\ge\frac1{4C_3^3}=:5c_5$. Let $C_4=C_3/c_5$. By Markov's inequality each of the inequalities
+\[
+\alpha\int_\X\psi\,dx\le C_4M,\quad\alpha\sum_S\int_S\psi_S\,dS\le C_4\beta M,\quad\sum_{p\ne q}G(p,q)^2\le C_4\beta M,\quad\sum_{p\in J}\alpha\int_U\psi(x)G(x,p)^2\,dx\le C_4\beta M
+\]
+fails with a probability of at most $c_5$. So with a probability of at least $c_5$ all of them hold and $|J|\ge\frac M{2C_3}$. On this event $\sum_p\omega_p\le(1+\lambda)C_4\beta M\le4\lambda C_3C_4\beta|J|$, and by Proposition~\ref{p:main}, if $4\lambda C_3C_4\beta\le1$,
+\[
+\bigl(\Var(N(h+\alpha g)\mid h)\bigr)^{1/2}\ge|J|^{1/2}\Bigl(c_2-C_2\Bigl[\alpha+|J|^{-1/2}+\Bigl(\frac{2C_3C_4}\lambda\Bigr)^{1/2}+2C_3C_4\beta\Bigr]\Bigr).
+\]
+We choose first $\lambda$, then $\beta_0$ and finally $M_0$ such that the bracket multiplied by $C_2$ is at most $\frac12c_2$. Then $\Var N(h+\alpha g)\ge\E\Var(N(h+\alpha g)\mid h)\ge c_5\cdot\frac{c_2^2}4\cdot\frac M{2C_3}$.
+\end{proof}
+
+\section{Spectral measures that are not singular}\label{s:ns}
+
+In this section we prove Theorem~\ref{t:ns}. Let $F$, $\mu$, $D$, $\ell$ and $\star$ be as in the theorem, where $\mu$ is the spectral measure, $\E F(x)F(y)=\int\cos(\xi\cdot(x-y))\,d\mu(\xi)$, and let $\X=RD$ and $N$ be as in case (E) of Section~\ref{ss:dom}. The constants $C,c$ in this section depend only on $d,\mu,\ell,D$ and on the choices of $E$ and $r_1$ below; they do not depend on $R$ and $\alpha$.
+
+\subsection{Decomposition}\label{ss:dec}
+Let $\mu=\rho\,d\xi+\mu_{\mathrm s}$ with an even function $\rho\ge0$ and a singular measure $\mu_{\mathrm s}$. There are $\kappa_0>0$ and $M_0<\infty$ such that $E=\{\xi:\rho(\xi)\ge\kappa_0,|\xi|\le M_0\}$ has positive Lebesgue measure $|E|$. Let $\mu_g=|E|^{-1}\one_E\,d\xi$ and $\kappa=(\kappa_0|E|)^{1/2}$. Then $\kappa^2\mu_g\le\mu$. Let $F_{\mathrm r}$, $g'$, $g$ be independent centred stationary Gaussian fields with the spectral measures $\mu-\kappa^2\mu_g$, $\mu_g$, $\mu_g$, and for $0<\alpha\le\alpha_0:=\min(1,\kappa/\sqrt2)$ let
+\[
+h=F_{\mathrm r}+(\kappa^2-\alpha^2)^{1/2}g'.
+\]
+Then $h$ and $g$ are independent, and $h+\alpha g$ has the law of $F$. The fields $g$, $g'$ are real analytic, and $F_{\mathrm r}$ has a version with $C^2$ sample paths, because $F_{\mathrm r}+\kappa g'$ has the law of $F$. So $h$ has $C^2$ sample paths. We only use that the set $E$ is bounded and has positive measure; it need not have interior points.
+
+Let $\cH$ be the real Hilbert space of all $k\in L^2(\mu_g;\C)$ with $k(-\xi)=\overline{k(\xi)}$, and $v_x(\xi)=e^{-i\xi\cdot x}$. Then $|v_x|=1$, all derivatives of $v_x$ are bounded, and $G(x,y)=\langle v_x,v_y\rangle=\int\cos(\xi\cdot(x-y))\,d\mu_g(\xi)$ is the covariance of $g$. The matrix $\Cov\nabla g(x)=\int\xi\otimes\xi\,d\mu_g$ is positive definite; so the assumptions of Section~\ref{ss:setting} are satisfied, with $\iota=\mathrm{id}$. By Plancherel's theorem
+\begin{equation}\label{eq:L2}
+\int_{\R^d}G(x,0)^2\,dx=\frac{(2\pi)^d}{|E|} .
+\end{equation}
+
+\begin{lemma}\label{l:jets}
+\emph{(a)} The covariance matrix of $(h(x),\nabla h(x),\nabla^2h(x))$ lies between $cI$ and $CI$.
+
+\emph{(b)} For every $r>0$ there is $c(r)>0$ such that the covariance matrix of $(h(x),\nabla h(x),h(y),\nabla h(y))$ is at least $c(r)I$ if $|x-y|\ge r$.
+\end{lemma}
+
+\begin{proof}
+Since the paths of $F$ are $C^2$, its second derivatives at $0$ have finite variances, and by Fatou's lemma, applied to the variances of the second difference quotients, $\int|\xi|^4d\mu<\infty$. This gives the upper bound. By the choice of $\alpha_0$ the matrices are at least $\frac{\kappa^2}2$ times the corresponding matrices for $g$. (a) For $g$ the variance of a linear combination of the components is $\int|P(\xi)|^2d\mu_g(\xi)$ with a polynomial $P$ that is not zero, and $P$ vanishes only on a null set. (b) For $g$ the quadratic form is
+\[
+\int\bigl|a_1+ib_1\cdot\xi+(a_2+ib_2\cdot\xi)e^{i\xi\cdot(y-x)}\bigr|^2d\mu_g(\xi),\qquad a_1,a_2\in\R,\ b_1,b_2\in\R^d .
+\]
+If it vanishes for some $y\ne x$, then the analytic function of $\xi$ in the modulus vanishes on a set of positive measure, hence for all $\xi\in\C^d$. Put $\xi=\xi'-is(y-x)$ with $\xi'\in\R^d$ and let $s\to\infty$. The exponential factor has the modulus $e^{s|y-x|^2}$; so $a_2+ib_2\cdot\xi\to0$. Since $\xi'$ is arbitrary, $a_2=0$ and $b_2=0$, and hence $a_1=0$ and $b_1=0$. The matrix depends continuously on $y-x$, and as $|y-x|\to\infty$ it tends to a matrix with two equal positive definite diagonal blocks and no other entries, by the Riemann--Lebesgue lemma. So its smallest eigenvalue has a positive lower bound for $|x-y|\ge r$.
+\end{proof}
+
+It follows that the vector in (a) has a density bounded by $C$, and that for $|x-y|\ge r$ the vector in (b) has a density bounded by $C(r)$ and, for every $m\ge1$,
+\begin{equation}\label{eq:mom}
+\E\bigl[|\nabla^2h(x)|^m+|\nabla^2h(y)|^m\bigm|(h,\nabla h)(x)=z,(h,\nabla h)(y)=z'\bigr]\le C(r,m)(1+|z|+|z'|)^m .
+\end{equation}
+The same holds for one point $x$ and the condition $(h,\nabla h)(x)=z$, with constants $C(m)$.
+
+\subsection{Maxima slightly below the level}
+For $p\in\R^d$ and $r_1\in(0,\frac18]$ let $\cM_p$ be the event that $-3I\le\nabla^2h(x)\le-I$ for all $x\in D(p,2r_1)$.
+
+\begin{lemma}\label{l:shape}
+There are $r_1$ and $c>0$ such that $\P(\cM_p\mid h(p)=s,\nabla h(p)=0)\ge c$ for all $p\in\R^d$, $|s-\ell|\le1$ and $\alpha\le\alpha_0$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{l:jets}(a) $\nabla^2h(p)$ is under the condition a Gaussian matrix with a bounded mean and a covariance between $cI$ and $CI$. So $|\nabla^2h(p)+2I|\le\frac12$ holds with a conditional probability of at least some $2c>0$. The conditional law of $h$ is the law of the function that arises from $h$ by adding a combination of the covariance function of $h$, centred at $p$, and of its first derivatives, with coefficients at most $C(1+|h(p)|+|\nabla h(p)|)$. The derivatives of these functions up to the order $3$ are bounded, because $\int|\xi|^4d\mu<\infty$. Hence the conditional probability of the event that $|\nabla^2h(x)-\nabla^2h(p)|>\frac12$ for some $x\in D(p,2r_1)$ is at most
+\[
+\P\Bigl(\sup_{|y|\le2r_1}|\nabla^2F_{\mathrm r}(y)-\nabla^2F_{\mathrm r}(0)|+\kappa\sup_{|y|\le2r_1}|\nabla^2g'(y)-\nabla^2g'(0)|+Cr_1\bigl(1+|h(0)|+|\nabla h(0)|\bigr)>\tfrac12\Bigr).
+\]
+This tends to $0$ as $r_1\to0$, uniformly in $\alpha\le\alpha_0$. So it is at most $c$ for a suitable $r_1$, and the claim follows.
+\end{proof}
+
+We fix this $r_1$. Let $J$ be the set of all critical points $p$ of $h$ with $D(p,1)\subset\X$, $\ell-\alpha\le h(p)\le\ell-\frac\alpha2$ and $\cM_p$.
+
+\begin{lemma}\label{l:admns}
+The set $J$ is admissible with $\vrho_0=2r_1$, $\delta_0=\frac12$ and $C_1=3$.
+\end{lemma}
+
+\begin{proof}
+Let $p\in J$. On $D(p,2r_1)$ we have $|\nabla^2h|\le3$ and $\langle\nabla h(x)-\nabla h(y),x-y\rangle\le-|x-y|^2$. So $p$ is the only critical point in this ball, and the balls $D(q,r_1)$, $q\in J$, are disjoint. This gives (J1). If $(u_t)$ is a generic path, $|u_t-h|_{C^2(D(p,2r_1))}\le\frac12$ and $(t,x)$ is an interior event with $x\in D(p,r_1)$, then $\nabla^2u_t(x)\le-\frac12I$, and Lemma~\ref{l:count}(i) gives (J2).
+\end{proof}
+
+\begin{lemma}\label{l:momns}
+For $\alpha\le\alpha_0$ and $R\ge R_0(\alpha)$ the hypotheses of Proposition~\ref{p:random} on the moments are satisfied with $M=\alpha R^d$, $\beta=\alpha$ and a constant $C_3$ that does not depend on $\alpha$ and $R$.
+\end{lemma}
+
+\begin{proof}
+On $\cM_p$ we have $|\det\nabla^2h(p)|\ge1$. By \eqref{eq:KR1} and Lemmas~\ref{l:jets}(a) and~\ref{l:shape}, for $R\ge4$,
+\[
+\E|J|=\int_{\{D(p,1)\subset\X\}}\int_{\ell-\alpha}^{\ell-\alpha/2}\E\bigl[|\det\nabla^2h(p)|\one_{\cM_p}\bigm|h(p)=s,\nabla h(p)=0\bigr]\,p_p(s,0)\,ds\,dp\ge c\,\alpha R^d .
+\]
+Two different points of $J$ have a distance of at least $2r_1$. By \eqref{eq:KR2} and \eqref{eq:mom}, for every Borel function $w\ge0$ on $\R^d$,
+\[
+\E\sum_{p,q\in J,\,p\ne q}w(p-q)\le C\alpha^2\int_\X\int_\X w(p-q)\,dq\,dp\le C\alpha^2R^d\int_{\R^d}w(z)\one_{\{|z|\le CR\}}\,dz ,
+\]
+and in the same way $\E|J|\le C\alpha R^d$. With $w=1$ we get $\E|J|^2\le C\alpha R^d+C\alpha^2R^{2d}\le CM^2$ if $\alpha R^d\ge1$, and with $w=G(\cdot,0)^2$ and \eqref{eq:L2} we get $\E\sum_{p\ne q}G(p,q)^2\le C\alpha^2R^d=C\beta M$.
+
+By \eqref{eq:mom} for one point, $\E\psi(x)\le C\alpha^{-d-1}\int_{\R^{d+1}}(1+|z|)^de^{-c_1|z-(\ell,0)|^2/\alpha^2}dz\le C$, and in the same way $\E\psi_S(x)\le C$ on each facet. Hence $\E\,\alpha\int_\X\psi\,dx\le C\alpha R^d$, and $\E\,\alpha\sum_S\int_S\psi_S\,dS\le C\alpha R^{d-1}\le C\beta M$ for $R\ge\alpha^{-1}$.
+
+It remains to estimate the last sum in Proposition~\ref{p:random}. If $x\in U$ and $p\in J$, then $|x-p|\ge r_1$. By \eqref{eq:KR1} with $\Phi=\alpha\int\psi(x)G(x,p)^2\one_{\{|x-p|\ge r_1\}}dx$
+\begin{multline*}
+\E\sum_{p\in J}\alpha\int_U\psi(x)G(x,p)^2dx\\
+\le\alpha\iint_{|x-p|\ge r_1}G(x,p)^2\int_{\ell-\alpha}^{\ell-\alpha/2}\E\bigl[|\det\nabla^2h(p)|\,\psi(x)\bigm|h(p)=s,\nabla h(p)=0\bigr]\,p_p(s,0)\,ds\,dx\,dp .
+\end{multline*}
+We integrate over the values $z$ of $(h(x),\nabla h(x))$, which has under the condition a bounded density by Lemma~\ref{l:jets}, and use \eqref{eq:mom} with $r=r_1$: the conditional expectation is at most $C\alpha^{-d-1}\int(1+|z|)^{2d}e^{-c_1|z-(\ell,0)|^2/\alpha^2}dz\le C$. So by \eqref{eq:L2} the whole expression is at most $C\alpha\cdot\alpha\cdot R^d=C\beta M$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:ns}]
+By Lemmas~\ref{l:admns} and~\ref{l:momns} we can apply Proposition~\ref{p:random}. Fix $\alpha\le\min(\alpha_0,\beta_0)$. Then for all large $R$ the variance of $N(h+\alpha g)$ is at least $c_4\alpha R^d$, and $N(h+\alpha g)$ has the law of $N_\star(R,\ell)$.
+\end{proof}
+
+\section{Saddle points with a short loop}\label{s:loop}
+
+A function with $\Delta u=-u$ has no local maximum with a value close to $0$ and a Hessian that is far from singular. For spherical harmonics and plane waves we use saddle points at which a short arc of the nodal set returns to itself. In this section we construct the pattern; $d=2$ and $\ell=0$. For $s>0$ let $\cE_s$ be the real linear span of the functions $\cos(\xi\cdot y)$ and $\sin(\xi\cdot y)$ on $\R^2$ with $|\xi|=s$.
+
+\begin{lemma}\label{l:indep}
+Let $x_1,\dots,x_m\in\R^2$ be different points and $s>0$. The $3m$ linear functionals $u\mapsto u(x_i),\partial_1u(x_i),\partial_2u(x_i)$ on $\cE_s$ are linearly independent.
+\end{lemma}
+
+\begin{proof}
+By scaling we may assume $s=1$. Let $a_i\in\R$ and $b_i\in\R^2$ be such that $\sum_i(a_iu(x_i)+b_i\cdot\nabla u(x_i))=0$ for all $u\in\cE_1$. Then $\sum_i(a_i+ib_i\cdot\xi)e^{i\xi\cdot x_i}=0$ for all $\xi=(\cos\theta,\sin\theta)$, $\theta\in\R$, and by analytic continuation for all $\theta\in\C$. For $\theta=\theta_0+i\tau$ we have $\xi=(\cosh\tau)e+i(\sinh\tau)e'$ with $e=(\cos\theta_0,\sin\theta_0)$ and $e'=(-\sin\theta_0,\cos\theta_0)$. So $|e^{i\xi\cdot x_i}|=\exp(-(\sinh\tau)\,e'\cdot x_i)$, and $|a_i+ib_i\cdot\xi|$ tends to $|a_i|$ if $b_i=0$ and grows like $e^\tau$ if $b_i\ne0$, as $\tau\to\infty$. We choose $\theta_0$ such that the numbers $e'\cdot x_i$ are different. If not all $(a_i,b_i)$ were zero, then as $\tau\to\infty$ the term with the smallest number $e'\cdot x_i$ among those with $(a_i,b_i)\ne0$ would be larger than the sum of the others, a contradiction.
+\end{proof}
+
+The next lemma describes the zero set near a saddle point that is not a zero.
+
+\begin{lemma}\label{l:saddle}
+Let $r>0$, $u\in C^2(\{|y|\le r\})$, $|\nabla^2u-\diag(1,-1)|\le\frac18$, and let $z$ be a critical point of $u$ with $|z|\le\frac r{100}$ and $|u(z)|\le\frac{r^2}{100}$. Then $z$ is the only critical point of $u$. There are exactly four points on $|y|=r$ at which $u=0$, and $u$ changes its sign at each of them. If $u(z)>0$, then $\{u=0\}$ consists of two disjoint arcs, each of which joins two of these points that bound an arc of the circle on which $u<0$. If $u(z)<0$, the same holds with $u>0$ in place of $u<0$.
+\end{lemma}
+
+\begin{proof}
+The gradient of $u$ is injective, because $|\nabla u(y)-\nabla u(y')-\diag(1,-1)(y-y')|\le\frac18|y-y'|$. For $|y|=r$, $y=r(\cos\theta,\sin\theta)$, Taylor's formula at $z$ shows that $r^{-2}u(y)$ and its derivative with respect to $\theta$ differ from $\frac12\cos2\theta$ and $-\sin2\theta$ by at most $\frac15$. So the zeros on the circle satisfy $|\cos2\theta|\le\frac25$, the derivative does not vanish there, and there are exactly four zeros, one near each angle $\frac\pi4+j\frac\pi2$. Let $u(z)>0$. Then $\{u=0\}$ is a compact one-dimensional manifold with these four boundary points. It has no closed component, since $u$ would have an extremum inside of it. So it consists of two arcs. For fixed $y_1$ the function $u(y_1,\cdot)$ is strictly concave. The equation $\partial_2u=0$ defines a $C^1$ graph $y_2=\zeta(y_1)$ through $z$ with $|\zeta'|\le\frac15$. The function $m(y_1)=u(y_1,\zeta(y_1))$ has the derivative $\partial_1u(y_1,\zeta(y_1))$, which is strictly increasing and vanishes at the first coordinate of $z$. Hence $u\ge u(z)>0$ on the graph. The graph joins the part of the circle near $\theta=\pi$ to the part near $\theta=0$. So the arcs do not cross it, and each of them joins the two boundary points on one side of the graph, between which $u<0$ on the circle. If $u(z)<0$, exchange the roles of $y_1$ and $y_2$ and consider $-u$.
+\end{proof}
+
+\begin{lemma}\label{l:pattern}
+There are $\ww\in\cE_1$ and numbers $0<\delta_*<c_*<\frac1{10}$ and $r_*\in(0,\frac1{10}]$ with $\ww(0)=0$, $\nabla\ww(0)=0$, such that every $u\in C^2(\{|y|\le10\})$ with $|u-\ww|_{C^2}\le\delta_*$ has the following properties.
+\begin{itemize}
+\item[(a)] $|\nabla^2u|\le2$ and $|\nabla u(y)-\nabla u(y')|\ge\frac12|y-y'|$ on $\{|y|\le2r_*\}$, and $|\det\nabla^2u(0)|\ge\frac12$.
+\item[(b)] $u$ has exactly one critical point $z$ with $|z|\le9$ and $|u(z)|\le c_*$. It is a non-degenerate saddle point, and $|z|\le r_*$.
+\item[(c)] If $u(z)=0$, then $u$ has a loop at $z$ that is contained in $\{|y|\le8\}$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+Let $\ww_0(y)=\cos y_1-\cos y_2=2\sin\frac{y_1+y_2}2\sin\frac{y_2-y_1}2$. The critical points of $\ww_0$ are the points of $\pi\Z^2$; those with the value $0$ form the set $\cL=\{\pi(j_1,j_2):j_1+j_2\text{ even}\}$, and $\nabla^2\ww_0(q)=\pm\diag(1,-1)$ for $q\in\cL$. The square $\cS=\{|y_1-\pi|+|y_2|<\pi\}$ has the corners $q_0=0$, $q_1=(\pi,\pi)$, $q_2=(2\pi,0)$, $q_3=(\pi,-\pi)$ in $\cL$; we have $\ww_0<0$ in $\cS$ and $\ww_0=0$ on $\partial\cS$. By Lemma~\ref{l:indep} there is $\ww_1\in\cE_1$ with $\ww_1(0)=0$, $\nabla\ww_1(0)=0$ and $\ww_1(q)=1$ for all $q\in\cL$ with $0<|q|\le11$. Let $\ww=\ww_0+\eta\ww_1$. We choose first a small $r_*$, then a small $\eta>0$, then $c_*=\frac\eta4$ and finally a small $\delta_*$.
+
+Let $r_*\le\frac1{10}$ be such that $|\nabla^2\ww_0-\nabla^2\ww_0(q)|\le\frac1{20}$ on $D(q,2r_*)$ for $q\in\cL$. For small $\eta$ and $\delta_*$ the Hessian of $u$ differs there from $\pm\diag(1,-1)$ by at most $\frac18$; this gives (a). Let $|q|\le10-2r_*$. Then $u$ has exactly one critical point $z_q$ in $D(q,2r_*)$, and $|z_q-q|\le C(\eta+\delta_*)$. If $q\ne0$, then $u(z_q)=\eta+O(\eta^2+\delta_*)$ is between $\frac\eta2$ and $2\eta$. Moreover $|z_0|\le2\delta_*$ and $|u(z_0)|\le2\delta_*\le c_*$, because $\ww(0)=0$ and $\nabla\ww(0)=0$. On the set of all $|y|\le9$ outside the discs $D(q,2r_*)$, $q\in\cL$, the function $|\ww_0|+|\nabla\ww_0|$ has a positive lower bound that depends only on $r_*$; so for small $\eta$ and $\delta_*$ there is no critical point of $u$ with $|u|\le c_*$ in this set. This proves (b) with $z=z_0$.
+
+(c) Let $u(z)=0$, and let $D_0=D(z,r_*)$ and $D_j=D(q_j,r_*)$ for $j=1,2,3$. Outside these discs the sides of $\cS$ are arcs of $\{\ww_0=0\}$ on which $\nabla\ww_0\ne0$. So for small $\eta$ and $\delta_*$ there is, close to each side, an arc of $\{u=0\}$ on which $\nabla u\ne0$ and which joins the circles about its two corners. For $j=1,2,3$ the value of $u$ at the critical point in $D_j$ is positive and at most $2\eta$. By Lemma~\ref{l:saddle}, applied to $u(q_j+\cdot)$ or to $-u(q_j+\cdot)$, an arc of $\{u=0\}$ in $\overline{D_j}$ joins those two points of $\{u=0\}\cap\partial D_j$ between which $u<0$ on the part of $\partial D_j$ in $\cS$, i.e.\ the end points of the arcs near the two sides of $\cS$ at $q_j$. Altogether we obtain an arc of $\{u=0\}$ outside $D_0$, on which $\nabla u\ne0$, that joins the two points of $\partial D_0$ near the two sides of $\cS$ at $0$. On the arc of $\partial D_0$ between them, in $\cS$, we have $u<0$. As $u(z)=0$ and $\nabla u(z)=0$, Taylor's formula shows as in the proof of Lemma~\ref{l:saddle} that $\{u=0\}$ meets every circle $\partial D(z,\vrho)$, $0<\vrho\le r_*$, in exactly four points, and transversally. So $\{u=0\}\cap\overline{D_0}$ consists of $z$ and four arcs from $z$ to $\partial D_0$. Two of them continue the arc outside $D_0$ and bound a sector in which $u<0$. This is a loop in the sense of Definition~\ref{d:loop}, and it is contained in $\{|y|\le8\}$ because $|q_j|\le2\pi$.
+\end{proof}
+
+\section{Regular ensembles and the random plane wave}\label{s:reg}
+
+\subsection{Three cases}
+We prove Theorems~\ref{t:sph}, \ref{t:rpw} and~\ref{t:reg} together. We consider
+\begin{itemize}
+\item[(A)] a regular ensemble $(f_L)$, $\X=S^2(L)$, $\iota=\mathrm{id}$;
+\item[(B)] a symmetric regular ensemble $(f_L)$, $\X=S^2(L)$, $\iota x=-x$, $\sigma=\sigma_L$;
+\item[(P)] the random plane wave $f_L=F$ for all $L$, $\X=\{x\in\R^2:|x|<L\}$, $k_L=J_0$, $\iota=\mathrm{id}$, and we count the components of $\{F=0\}$ that are contained in $\X$.
+\end{itemize}
+So $\X$, $N$ are as in case (S) or (E) of Section~\ref{ss:dom} with $d=2$, $\ell=0$ and level sets. Put $\bar d(x,y)=\min(d(x,y),d(\iota x,y))$. In all cases $K_L(x,y)=k_L(d(x,y))$ satisfies
+\begin{equation}\label{eq:reg}
+\text{$K_L\in C^{3+\nu,3+\nu}$ with bounds that are uniform in $L$},\qquad|K_L(x,y)|\le C_0(1+\bar d(x,y))^{-\gamma}\quad(x,y\in\X)
+\end{equation}
+for some $\nu,\gamma>0$; in case (P) with $\gamma=\frac12$. Let
+\[
+Q_L=\sup_{x\in\X}\int_\X K_L(x,y)^2\,dy .
+\]
+In the cases (A), (B) the integral does not depend on $x$. We have $Q_L\le C\int_0^{4L}(1+r)^{-2\gamma}r\,dr$, hence $Q_L\le CL^{2-2\gamma'}$ with $\gamma'=\min(\gamma,\frac12)$. In this section the constants $C,c$ depend only on $\nu$, $\gamma$, $C_0$ and the bounds in \eqref{eq:reg}, and $L$ is large.
+
+\begin{theorem}\label{t:three}
+In each of the three cases there are $c>0$ and $L_0$ such that $\Var N(f_L)\ge cL^2/(1+Q_L)$ for all $L\ge L_0$.
+\end{theorem}
+
+This contains Theorem~\ref{t:reg}. In case (P) we have $Q_L\le C\int_{|y|\le2L}(1+|y|)^{-1}dy\le CL$, because $J_0(r)^2\le C/(1+r)$; so Theorem~\ref{t:rpw} follows. For Theorem~\ref{t:sph} let $L=(n(n+1))^{1/2}$ and $f_L(x)=f_n(x/L)$. Then $f_L(-x)=(-1)^nf_L(x)$, and $k_L(d)=P_n(\cos\frac dL)$. The function $K_L$ satisfies $\Delta K_L=-K_L$ in each variable, and $|K_L|\le1$. So all its derivatives are bounded uniformly in $L$, by interior elliptic estimates. The bound $|P_n(\cos\theta)|\le(2/(\pi n\sin\theta))^{1/2}$ \cite[Theorem~7.3.3]{Sze75} gives (ii$'$) with $\gamma=\frac12$. Finally $Q_L=4\pi L^2/(2n+1)$. So $(f_L)$ is a symmetric regular ensemble, and $\Var N(f_n)\ge cn$ for large $n$. Almost surely $0$ is a regular value of $f_n$; then $\{f_n=0\}$ consists of disjoint simple closed curves, and the number of nodal domains is $N(f_n)+1$.
+
+\begin{remark}\label{r:planar}
+In case (P) the proof uses only \eqref{eq:reg} and that $F$ is isotropic. So for every isotropic centred stationary Gaussian field on $\R^2$ with $\E F(x)^2=1$ and with a covariance function $K(x-y)$ that satisfies \eqref{eq:reg}, the number of components of $\{F=0\}$ in the disc of radius $R$ has variance at least $cR^2/(1+\int_{|x|<2R}K^2)$ for large $R$. The disc may be replaced by the square of side $R$, because Sections~\ref{s:path} and~\ref{s:main} include squares: in the definition of the set $J$ below one only has to write $D(p,10/s_0)\subset\X$ in place of $|p|<L-10/s_0$. If the spectral measure is not singular, Theorem~\ref{t:ns} gives more.
+\end{remark}
+
+\subsection{Local limits}
+\begin{lemma}\label{l:limits}
+Let $L_j\to\infty$ and $x_j\in\X_{L_j}$. After passing to a subsequence the functions $K_{L_j}(\exp_{x_j}y,\exp_{x_j}y')$ converge to $k(|y-y'|)$, together with their derivatives of order at most $3$ in $y$ and in $y'$, uniformly on compact subsets of $\R^2\times\R^2$. Here $k(|\cdot|)$ is the covariance function of an isotropic stationary Gaussian field $F_\infty$ on $\R^2$ with $k(0)=1$. There are $0<s_0\le1\le s_1<\infty$, which do not depend on the sequence, such that the spectral measure $\mu_\infty$ of $F_\infty$ satisfies $\mu_\infty(\{s_0\le|\xi|\le s_1\})\ge\frac12$.
+\end{lemma}
+
+\begin{proof}
+In case (P) the first statement is trivial. In the other cases it follows from \eqref{eq:reg} and the theorem of Arzel\`a and Ascoli, because $d(\exp_{x_j}y,\exp_{x_j}y')\to|y-y'|$. The measure $\mu_\infty$ is a rotation invariant probability measure, and $\int|\xi|^6d\mu_\infty\le C$. So $\mu_\infty(\{|\xi|>s_1\})\le\frac14$ for a suitable $s_1$. By \eqref{eq:reg} $|k(r)|\le C_0(1+r)^{-\gamma}$. For $\delta>0$ this gives
+\[
+e^{-1/2}\mu_\infty(\{|\xi|\le\delta\})\le\int e^{-|\xi|^2/(2\delta^2)}\,d\mu_\infty(\xi)=\frac{\delta^2}{2\pi}\int_{\R^2}k(|y|)e^{-\delta^2|y|^2/2}\,dy\le\frac{C_0\delta^2}{2\pi}\int_{\R^2}(1+|y|)^{-\gamma}e^{-\delta^2|y|^2/2}\,dy,
+\]
+which tends to $0$ as $\delta\to0$ at a rate that depends only on $C_0$ and $\gamma$. So $\mu_\infty(\{|\xi|\le s_0\})\le\frac14$ for a suitable $s_0$.
+\end{proof}
+
+We call the fields $F_\infty$ that arise in this way \emph{limit fields}. The support of $\mu_\infty$ contains a circle $\{|\xi|=s\}$ with $s\in[s_0,s_1]$.
+
+\begin{lemma}\label{l:nd2}
+\emph{(a)} For large $L$ the covariance matrix of $(f_L(x),\nabla f_L(x))$ is $\diag(1,\tau_L^2,\tau_L^2)$ with $c\le\tau_L^2\le C$.
+
+\emph{(b)} For every $r>0$ there are $c(r)>0$ and $L_0(r)$ such that for $L\ge L_0(r)$ and $\bar d(x,y)\ge r$ the covariance matrix of the vector $(f_L(x),\nabla f_L(x),f_L(y),\nabla f_L(y))$ is at least $c(r)I$.
+\end{lemma}
+
+\begin{proof}
+(a) The matrix has this form because the law of $f_L$ is invariant under isometries and $\E f_L^2=1$. If $\tau_{L_j}\to0$ for a sequence $L_j\to\infty$, then for a limit field $\int|\xi|^2d\mu_\infty=0$, a contradiction to Lemma~\ref{l:limits}.
+
+(b) Suppose that the claim is false for some $r$. Then there are $L_j\to\infty$ and $x_j,y_j$ with $\bar d(x_j,y_j)\ge r$ for which the smallest eigenvalues tend to $0$. In case (B) the replacement of $y_j$ by $-y_j$ changes the vector by an orthogonal map; so we may assume $d(x_j,y_j)=\bar d(x_j,y_j)$. If a subsequence of these distances is bounded, we obtain a limit field and a point $y\ne0$ in $\R^2$ such that a non-trivial linear combination of $F_\infty(0),\nabla F_\infty(0),F_\infty(y),\nabla F_\infty(y)$ vanishes almost surely. Its variance is $\int|a_1+ib_1\cdot\xi+(a_2+ib_2\cdot\xi)e^{i\xi\cdot y}|^2d\mu_\infty(\xi)$, so the function in the modulus vanishes on the support of $\mu_\infty$, in particular on a circle $\{|\xi|=s\}$. This contradicts Lemma~\ref{l:indep}. If $d(x_j,y_j)\to\infty$, then by \eqref{eq:reg} $K_{L_j}\to0$ uniformly on $D(x_j,1)\times D(y_j,1)$. Since the derivatives of order at most $3$ are bounded, those of order at most $1$ in each variable tend to $0$ as well. So the matrices converge to a matrix with two diagonal blocks as in (a), a contradiction.
+\end{proof}
+
+As in Section~\ref{ss:dec} it follows that for large $L$ the density of the vector in (a) is at most $C$, and that for $\bar d(x,y)\ge r$ the density of the vector in (b) is at most $C(r)$ and
+\begin{equation}\label{eq:mom2}
+\E\bigl[|\nabla^2f_L(x)|^m+|\nabla^2f_L(y)|^m\bigm|(f_L,\nabla f_L)(x)=z,(f_L,\nabla f_L)(y)=z'\bigr]\le C(r,m)(1+|z|+|z'|)^m ,
+\end{equation}
+with the analogous statement for one point.
+
+\subsection{Saddle points slightly below the level \texorpdfstring{$0$}{0}}
+Let $f'$, $g$ be independent copies of $f_L$,
+\[
+\alpha=\frac{\eps_0}{1+Q_L},\qquad h=(1-\alpha^2)^{1/2}f',
+\]
+with a constant $\eps_0\in(0,\frac12]$. Then $h+\alpha g$ has the law of $f_L$. Let $\cH$ be the closed linear span of the variables $g(x)$ in $L^2(\P)$ and $v_x=g(x)$; so $g(x)=W(v_x)$ with an isonormal process on $\cH$, and $G=K_L$. By \eqref{eq:reg} and Lemma~\ref{l:nd2}(a) the assumptions of Section~\ref{ss:setting} are satisfied for large $L$ with constants that do not depend on $L$, and in case (B) $v_{-x}=\sigma v_x$ and $h(-x)=\sigma h(x)$.
+
+Let $\ww,\delta_*,c_*,r_*$ be as in Lemma~\ref{l:pattern}, and let $\cM_p$ be the event that
+\[
+\bigl|h\circ\exp_p(\,\cdot\,/s)-\ww\bigr|_{C^2(\{|y|\le10\})}<\tfrac12\delta_*
+\]
+for some $s\in[s_0,s_1]$ and some orthonormal basis of the tangent plane at $p$.
+
+\begin{lemma}\label{l:prob}
+There are $\alpha_1\in(0,\frac12]$ with $\alpha_1\le c_*$, a constant $c>0$ and $L_0$ such that $\P(\cM_p\mid h(p)=a,\nabla h(p)=0)\ge c$ for all $p$, $L\ge L_0$, $\alpha\le\alpha_1$ and $|a|\le\alpha_1$.
+\end{lemma}
+
+\begin{proof}
+Let $V$ be the Banach space of $C^2$ functions on $\{|y|\le10/s_0\}$, and let $\mathcal O$ be the open set of all $u\in V$ with $|u(\,\cdot\,/s)-\ww|_{C^2(\{|y|\le10\})}<\frac12\delta_*$ for some $s\in[s_0,s_1]$. There is $\delta_2>0$ such that $\mathcal O$ contains the $\delta_2$-neighbourhood of $\ww_{(s)}:=\ww(s\,\cdot)$ for every $s\in[s_0,s_1]$. By \eqref{eq:reg} the norms $|k(|\cdot|)|_V$ of the covariance functions of the limit fields are bounded. We choose $\alpha_1\le\min(\frac12,c_*)$ such that $\alpha_1|k(|\cdot|)|_V\le\frac12\delta_2$ for all of them. Suppose that the claim is false for this $\alpha_1$. Then there are $L_j\to\infty$, $p_j$, $\alpha_j\le\alpha_1$ and $|a_j|\le\alpha_1$ for which the conditional probabilities tend to $0$. Passing to a subsequence, we may assume that $\alpha_j\to\alpha$, $a_j\to a$ and that Lemma~\ref{l:limits} applies. The third derivatives of $f'\circ\exp_{p_j}$ have bounded variances; so by the convergence of the covariances $f'\circ\exp_{p_j}\to F_\infty$ in law in $V$. By the regression formula the conditional law of $h\circ\exp_{p_j}$ given $h(p_j)=a_j$ and $\nabla h(p_j)=0$ converges to the law of
+\[
+a\,k(|\cdot|)+(1-\alpha^2)^{1/2}F^0,\qquad F^0=F_\infty-F_\infty(0)k(|\cdot|)-\sum_{i=1}^2\partial_iF_\infty(0)\,m_i,
+\]
+where $m_i$ is the regression function that belongs to $\partial_iF_\infty(0)$; it satisfies $m_i(0)=0$, $\partial_jm_i(0)=\delta_{ij}$. Let $\{|\xi|=s\}$, $s\in[s_0,s_1]$, be a circle in the support of $\mu_\infty$. Since $\mu_\infty$ is rotation invariant, the functions $\cos(\xi\cdot y)$ and $\sin(\xi\cdot y)$ with $|\xi|=s$ are limits in $V$ of functions $\int\chi(\xi')e^{i\xi'\cdot y}d\mu_\infty(\xi')$ with $\chi\in L^2(\mu_\infty)$, $\chi(-\xi')=\overline{\chi(\xi')}$, i.e.\ of elements of the Cameron--Martin space of $F_\infty$. So $\cE_s$ is contained in the support of the law of $F_\infty$, and this support is a linear space. As $\ww_{(s)}\in\cE_s$ vanishes at $0$ together with its gradient, the continuous linear map $u\mapsto u-u(0)k(|\cdot|)-\sum\partial_iu(0)m_i$ fixes it; so all multiples of $\ww_{(s)}$ are in the support of the law of $F^0$. Since $|a|\,|k(|\cdot|)|_V\le\frac12\delta_2$, the limit law gives the open set $\mathcal O$ at least the probability that $|(1-\alpha^2)^{1/2}F^0-\ww_{(s)}|_V<\frac12\delta_2$, which is positive. By the portmanteau theorem this contradicts the choice of the sequence.
+\end{proof}
+
+We fix this $\alpha_1$ and assume $\eps_0\le\alpha_1$; so $\alpha\le\alpha_1$. In case (B) let $\Sigma_+\subset\X$ be a Borel set that contains exactly one of the points $x,-x$ for every $x\in\X$. Let $J$ be the set of all critical points $p\in\X$ of $h$ with $-\alpha\le h(p)\le-\frac\alpha2$ and $\cM_p$, and with $p\in\Sigma_+$ in case (B), $|p|<L-10/s_0$ in case (P).
+
+\begin{lemma}\label{l:adm2}
+For large $L$ the set $J$ is admissible with constants $r_1$, $\vrho_0=10/s_0$, $\delta_0$, $C_1$ that do not depend on $L$ and $\eps_0$. In particular $\bar d(p,q)\ge9/s_1\ge4r_1$ for different $p,q\in J$.
+\end{lemma}
+
+\begin{proof}
+Let $r_1=r_*/s_1$. Let $p\in J$, and let $s$ and the orthonormal basis be as in $\cM_p$. We apply Lemma~\ref{l:pattern} to $u=h\circ\exp_p(\,\cdot\,/s)$. By part~(a) the assertions on $h$ in (J1) hold with some $C_1$, since $2r_1s\le2r_*$; and $\theta_p=-h(p)/\alpha\in[\frac12,1]$. By part~(b), and since $\nabla h(p)=0$ and $|h(p)|\le\alpha\le c_*$, $p$ is the only critical point $q$ of $h$ with $d(p,q)<9/s_1$ and $|h(q)|\le c_*$. If $q\in J$ is different from $p$, then $q$ and $\iota q$ are critical points of $h$ with $|h|\le\alpha$, and they are different from $p$. Hence $\bar d(p,q)\ge9/s_1$, and the balls $D(q,r_1)$, $q\in J\cup\iota J$, are disjoint. In case (P) $D(p,2r_1)\subset\X$ is clear.
+
+For (J2) let $(u_t)$ be a generic path and $(t,x)$ an interior event with $x\in D(p,r_1)$ and $|u_t-h|_{C^2(D(p,\vrho_0))}\le\delta_0$. If $\delta_0$ is small, then $|u_t\circ\exp_p(\,\cdot\,/s)-\ww|_{C^2(\{|y|\le10\})}\le\delta_*$. The point $y$ with $\exp_p(y/s)=x$ is a critical point of $u_t\circ\exp_p(\,\cdot\,/s)$ with the value $0$ and $|y|\le r_1s\le9$. So it is the point $z$ in Lemma~\ref{l:pattern}(b), and by (c) $u_t$ has a loop at $x$, contained in $D(p,8/s_0)\subset\X$. By Lemma~\ref{l:count}(ii) $\Delta_{(t,x)}=\sgn\ud(x)$. In case (B) we have $u_t(-x')=\sigma u_t(x')$ for all $x'$. So $(t,-x)$ is an event as well, and $\sigma u_t$ has a loop at $-x$. By Lemma~\ref{l:count}(ii) or (iii) $\Delta_{(t,-x)}=\sigma\sgn\ud(-x)=\sgn\ud(x)$.
+\end{proof}
+
+\begin{lemma}\label{l:mom2}
+For $L\ge L_0(\eps_0)$ the hypotheses of Proposition~\ref{p:random} on the moments are satisfied with $M=\alpha L^2$, $\beta=\eps_0$ and a constant $C_3$ that does not depend on $\eps_0$ and $L$. Moreover $\alpha L^2\to\infty$ as $L\to\infty$.
+\end{lemma}
+
+\begin{proof}
+We have $\alpha L^2\ge c\,\eps_0L^{2\gamma'}\to\infty$. Since $\alpha\le\frac12$, the statements after Lemma~\ref{l:nd2} hold also for $h=(1-\alpha^2)^{1/2}f'$. On $\cM_p$ we have $|\det\nabla^2h(p)|\ge c$ by Lemma~\ref{l:pattern}(a). The set of the admitted points $p$ has an area of at least $cL^2$. So \eqref{eq:KR1} and Lemma~\ref{l:prob} give $\E|J|\ge c\alpha L^2$. By Lemma~\ref{l:adm2} different points of $J$ satisfy $\bar d(p,q)\ge4r_1$. By \eqref{eq:KR2} and \eqref{eq:mom2} we get $\E\sum_{p\ne q\in J}w(p,q)\le C\alpha^2\iint_{\X\times\X}w$ for Borel functions $w\ge0$, and $\E|J|\le C\alpha L^2$. With $w=1$ this gives $\E|J|^2\le C\alpha L^2+C\alpha^2L^4\le CM^2$ for large $L$, and with $w=K_L^2$ we get $\E\sum_{p\ne q}G(p,q)^2\le C\alpha^2Q_LL^2\le C\eps_0M$, because $\alpha Q_L\le\eps_0$.
+
+As in the proof of Lemma~\ref{l:momns}, $\E\psi(x)\le C$ and $\E\psi_S(x)\le C$. So $\E\,\alpha\int_\X\psi\,dx\le C\alpha L^2$, and in case (P) $\E\,\alpha\int_S\psi_S\,dS\le C\alpha L\le C\eps_0M$ for $L\ge\eps_0^{-1}$. If $x\in U$ and $p\in J$, then $\bar d(x,p)\ge r_1$. By \eqref{eq:KR1} and \eqref{eq:mom2} with $r=r_1$, as in the proof of Lemma~\ref{l:momns},
+\[
+\E\sum_{p\in J}\alpha\int_U\psi(x)G(x,p)^2\,dx\le C\alpha\cdot\alpha\iint_{\X\times\X}K_L(x,p)^2\,dx\,dp\le C\alpha^2Q_LL^2\le C\eps_0M .\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:three}]
+By Lemmas~\ref{l:adm2} and~\ref{l:mom2} we can apply Proposition~\ref{p:random}. Fix $\eps_0\le\min(\alpha_1,\beta_0)$. For large $L$ we obtain $\Var N(f_L)\ge c_4\alpha L^2=c_4\eps_0L^2/(1+Q_L)$.
+\end{proof}
+
+\section{Varying the spectral measure of a plane wave}\label{s:wave}
+
+In this section we prove Theorems~\ref{t:aniso} and~\ref{t:cond}. $B_R$ is the disc $\{|x|<R\}$ in $\R^2$, and $N(R;u)$ is the number of components of $\{u=0\}$ that are contained in $B_R$. Let $\cA$ be the set of all positive $a\in C^\infty(\Sph^1)$ with $a(-\omega)=a(\omega)$. In the proofs $C$ and $c$ depend on the given functions $a$, $b$ and on the set $\mathcal B$ in Lemma~\ref{l:disc}, but not on $R$, $\tau$ and $\eps$.
+
+Let $\cH$ be the real Hilbert space of all $k\in L^2(\Sph^1,\frac{d\omega}{2\pi};\C)$ with $k(-\omega)=\overline{k(\omega)}$, let $W$ be an isonormal process on $\cH$ and $\mathsf e_x(\omega)=e^{-ix\cdot\omega}$. For $a\in\cA$ we realize $F_a$ as
+\[
+F_a(x)=W(\sqrt a\,\mathsf e_x);
+\]
+this has the covariance \eqref{eq:Fa}. All fields below have the form $U(x)=W(T(\sqrt a\,\mathsf e_x))$ with a bounded operator $T$ on $\cH$. They satisfy $\Delta U=-U$, because $\Delta_x\mathsf e_x=-\mathsf e_x$, and their sample paths are real analytic.
+
+\begin{lemma}\label{l:FK}
+Let $U\ne0$ be a random function with $\Delta U=-U$ for which almost surely $0$ is a regular value. Then $N(R;U)\le R^2$ almost surely.
+\end{lemma}
+
+\begin{proof}
+A component $\Gamma$ of $\{U=0\}$ in $B_R$ is a simple closed curve. The nodal domain inside of $\Gamma$ whose boundary contains $\Gamma$ has the first Dirichlet eigenvalue $1$; so by the Faber--Krahn inequality its area is at least $\pi j^2>\pi$, where $j$ is the first zero of $J_0$. Different curves $\Gamma$ have different, hence disjoint, such domains in $B_R$.
+\end{proof}
+
+\begin{lemma}\label{l:close}
+For every $m\ge1$ there is a constant $C$ with the following property. Let $R\ge1$, $\kappa\ge0$, and let $U_0(x)=W(k^0_x)$, $U_1(x)=W(k^1_x)$ be two fields as above such that for $|x|\le R$ and $U_t=(1-t)U_0+tU_1$, $0\le t\le1$,
+\[
+\E|\partial^\beta U_i(x)|^2\le m\ \ (|\beta|\le2,\ i=0,1),\qquad\Cov(U_t(x),\nabla U_t(x))\ge\tfrac1mI,\qquad\E|U_1(x)-U_0(x)|^2\le\kappa^2 .
+\]
+Then $|\E N(R;U_1)-\E N(R;U_0)|\le C\kappa R^2$.
+\end{lemma}
+
+\begin{proof}
+By Lemmas~\ref{l:KR} and~\ref{l:count} the difference is at most the mean number of all events of the path $(U_t)$ in $\X=B_R$ with $\ell=0$. In \eqref{eq:KR}, with $\Phi=1$, the density is bounded, and under the condition $U_t(x)=0$, $\nabla U_t(x)=0$ the second moment of $\dot U(x)$ is at most $\kappa^2$ and that of $\det\nabla^2U_t(x)$ is bounded. So the mean number of the interior events is at most $C\kappa R^2$. In the same way \eqref{eq:KRb} gives at most $C\kappa R$ boundary events.
+\end{proof}
+
+\begin{lemma}
+Let $a\in\cA$. The limit $\nu(a)$ in \eqref{eq:Fa} exists, and
+\begin{equation}\label{eq:mean}
+0\le\pi R^2\nu(a)-\E N(R;F_a)\le2R\qquad\text{for all }R>0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+(For squares, and with an absolute constant in place of $2$, this is \cite[Proposition~1.1]{KW18}; the first step is the integral-geometric sandwich of Nazarov and Sodin \cite[Lemma~1]{Sod16}.) Let $N(x,r)$ be the number of components of $\{F_a=0\}$ contained in $D(x,r)$, and $N_*(x,r)$ the number of those contained in $B_R$ that meet $D(x,r)$. For a closed curve $\Gamma$ the set of all $x$ with $\Gamma\subset D(x,r)$ has area at most $\pi r^2$, and the set of all $x$ with $\Gamma\cap D(x,r)\ne\emptyset$ has area at least $\pi r^2$. Hence for $r<R$
+\[
+\int_{B_{R-r}}N(x,r)\,dx\le\pi r^2N(R;F_a)\le\int_{B_{R+r}}N_*(x,r)\,dx .
+\]
+A component that meets $D(x,r)$ and is not contained in it has a point on the circle $\partial D(x,r)$. The mean number of zeros of $F_a$ on this circle is, by Rice's formula, $\frac1\pi$ times the integral of $(\E|\partial_\tau F_a|^2/\E F_a^2)^{1/2}$ with respect to arc length, where $\partial_\tau$ is the tangential derivative; this is at most $2r$, because the spectral measure is carried by the unit circle. With $n(r)=\E N(r;F_a)$ and stationarity we get
+\[
+\Bigl(1-\frac rR\Bigr)^2\frac{n(r)}{\pi r^2}\le\frac{n(R)}{\pi R^2}\le\Bigl(1+\frac rR\Bigr)^2\frac{n(r)+2r}{\pi r^2} .
+\]
+Let $R\to\infty$. The lower and the upper limit of $n(R)/(\pi R^2)$ lie between $n(r)/(\pi r^2)$ and $(n(r)+2r)/(\pi r^2)$ for every $r$. As $r\to\infty$ this shows that the limit $\nu(a)$ exists, and then $n(r)\le\pi r^2\nu(a)\le n(r)+2r$ for every $r$.
+\end{proof}
+
+\begin{lemma}\label{l:Lip}
+For every $m\ge1$ there is $C$ such that $|\nu(a)-\nu(a')|\le C\|\sqrt a-\sqrt{a'}\|_\infty$ for all $a,a'\in\cA$ with values in $[\frac1m,m]$.
+\end{lemma}
+
+\begin{proof}
+We apply Lemma~\ref{l:close} to $U_0=F_a$ and $U_1=F_{a'}$, defined with the same $W$. Then $U_t(x)=W(c_t\mathsf e_x)$ with $c_t=(1-t)\sqrt a+t\sqrt{a'}$. By symmetry $U_t(x)$ and $\nabla U_t(x)$ are uncorrelated, and $\Cov\nabla U_t(x)=\frac1{2\pi}\int c_t^2\,\omega\otimes\omega\,d\omega\ge\frac1{2m}I$. So $|\E N(R;F_a)-\E N(R;F_{a'})|\le C\|\sqrt a-\sqrt{a'}\|_\infty R^2$. Divide by $\pi R^2$ and let $R\to\infty$.
+\end{proof}
+
+\begin{lemma}\label{l:disc}
+Let $a\in\cA$, and let $\mathcal B$ be a set of real functions $\beta\in C^\infty(\Sph^1)$ with $\beta(-\omega)=\beta(\omega)$ and $\|\beta\|_\infty\le\frac18$ that is bounded in $C^m$ for every $m$. There is a constant $C$ such that for all $\beta\in\mathcal B$ and $R\ge1$
+\[
+\bigl|\E N(R;F_{a(1+\beta)^2})-\E N(R;F_a)\bigr|\le\bigl(\Var N(R;F_a)\bigr)^{1/2}e^{CR\|\beta\|_\infty^2}+C .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $a'=a(1+\beta)^2$. Let $q$ be the smallest integer with $q\ge3R$, and let $P$ be the orthogonal projection of $L^2(\Sph^1)$ onto the span of the functions $\omega=(\cos\theta,\sin\theta)\mapsto e^{ij\theta}$ with $|j|\le q$. It maps $\cH$ to $\cH$. So $B=P\beta P$, where $\beta$ is the operator of multiplication by $\beta$, is a self-adjoint operator on $\cH$ with $\|B\|\le\frac18$ and
+\[
+\|B\|_{\HS}^2\le(2q+1)\|\beta\|_\infty^2\le9R\|\beta\|_\infty^2 .
+\]
+Let $F'(x)=W((1+B)\sqrt a\,\mathsf e_x)$. The operators $1+B$ and $1+\beta$ are invertible; so for $U=F_a,F',F_{a'}$ and every $x$ the vector $(U(x),\nabla U(x))$ is non-degenerate, and by Lemma~\ref{l:regular} $0$ is almost surely a regular value of $U$. By Lemma~\ref{l:FK} $N(R;F_a)$ is bounded, and Lemma~\ref{l:HCR} gives
+\[
+|\E N(R;F')-\E N(R;F_a)|\le\bigl(\Var N(R;F_a)\bigr)^{1/2}e^{45R\|\beta\|_\infty^2/2} .
+\]
+Now we compare $F'$ with $F_{a'}(x)=W((1+\beta)\sqrt a\,\mathsf e_x)$. We have $\beta-P\beta P=(1-P)\beta+P\beta(1-P)$. So for $|x|\le R$ and $|\gamma|\le2$ the $L^2$ norm of $\partial^\gamma(F_{a'}-F')(x)$ is at most the sum of two terms of the form $\|(1-P)(c\,\mathsf e_x)\|$, where $c$ runs through a set of functions that is bounded in $C^m$ for every $m$. The Fourier coefficient of order $j$ of $\mathsf e_x$ has the modulus $|J_j(|x|)|\le(R/2)^{|j|}/|j|!\le(e/4)^{|j|}$ if $|j|\ge2R$, and that of $c$ is at most $C_m(1+|j|)^{-m}$. If $|j|>q\ge3R$, then in every product of a coefficient of $\mathsf e_x$ of order $i$ and one of $c$ of order $j-i$ we have $|i|\ge\frac23|j|\ge2R$ or $|j-i|\ge\frac13|j|$. So the coefficient of order $j$ of $c\,\mathsf e_x$ is at most $C|j|^{-5}$, and
+\[
+\E|\partial^\gamma(F_{a'}-F')(x)|^2\le CR^{-8}\qquad(|x|\le R,\ |\gamma|\le2).
+\]
+For $F_{a'}$ the covariance matrix of $(F_{a'}(x),\nabla F_{a'}(x))$ is at least $cI$, as in the proof of Lemma~\ref{l:Lip}. So for $R\ge R_0$, where $R_0$ depends on $a$ and $\mathcal B$, Lemma~\ref{l:close} applies to $U_0=F'$, $U_1=F_{a'}$ with $\kappa=CR^{-4}$ and gives $|\E N(R;F')-\E N(R;F_{a'})|\le C$. For $R\le R_0$ this holds by Lemma~\ref{l:FK}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:aniso}]
+(a) There are $c_*,\tau_0>0$ with $|\nu(a+\tau b)-\nu(a)|\ge c_*\tau$ for $0<\tau\le\tau_0$. Let $\beta_\tau=(1+\tau b/a)^{1/2}-1$. For small $\tau_0$ the functions $\beta_\tau$, $0<\tau\le\tau_0$, satisfy the hypotheses of Lemma~\ref{l:disc}, and $\|\beta_\tau\|_\infty\le C\tau$. For $\tau=R^{-1/2}$ this lemma and \eqref{eq:mean} give
+\[
+\pi c_*R^{3/2}-2R\le\bigl|\E N(R;F_{a+\tau b})-\E N(R;F_a)\bigr|\le C\bigl(\Var N(R;F_a)\bigr)^{1/2}+C .
+\]
+So $\Var N(R;F_a)\ge cR^3$ for large $R$.
+
+(b) Let $a_s=(1-s)a_0+sa_1$ and $n(s)=\nu(a_s)$ for $0\le s\le1$. The functions $a_s$ have values in a fixed interval $[\frac1m,m]$, and $\|\sqrt{a_s}-\sqrt{a_{s'}}\|_\infty\le C|s-s'|$. By Lemma~\ref{l:Lip} $n$ is Lipschitz continuous. So it is differentiable almost everywhere, and $\int_0^1n'(s)\,ds=\nu(a_1)-\nu(a_0)\ne0$. Hence the set of all $s\in(0,1)$ at which $n'(s)$ exists and is not zero has positive measure. For such an $s$ part~(a) applies to $a=a_s$ and $b=a_1-a_0$, because $\nu(a+\tau b)=n(s+\tau)$.
+
+(c) The function $J_0(|x|)=\frac1{2\pi}\int_{\Sph^1}e^{ix\cdot\omega}d\omega$ belongs to the Cameron--Martin space of $F_1$. It is $1$ at $0$ and negative for $|x|=3$. So with positive probability $F_1(0)>0$ and $F_1<0$ on $\{|x|=3\}$, and then $N(3;F_1)\ge1$. By \eqref{eq:mean} $\nu(1)\ge\E N(3;F_1)/(9\pi)>0$. For the infimum let $a\in\cA$ and $F=F_a$. A component of $\{F=0\}$ in $B_R$ has two points with the largest and the smallest second coordinate, and there $\partial_1F=0$. So $N(R;F)$ is at most half of the number of the zeros of $(F,\partial_1F)$ in $B_R$. At such a zero the Jacobian is $-\partial_2F\,\partial_1^2F$. The variables $F(x)$ and $\partial_1F(x)$ are independent. By the Kac--Rice formula and the Cauchy--Schwarz inequality
+\[
+\nu(a)\le\frac12\cdot\frac{\E\bigl[|\partial_2F\,\partial_1^2F|\bigm|F=\partial_1F=0\bigr]}{2\pi(\E F^2\,\E|\partial_1F|^2)^{1/2}}\le\frac{(\E|\partial_2F|^2\,\E|\partial_1^2F|^2)^{1/2}}{4\pi(\E F^2\,\E|\partial_1F|^2)^{1/2}} .
+\]
+Let $a(\cos\theta,\sin\theta)=e^{m\cos2\theta}$ and $m\to\infty$. The normalized measures $a\,d\omega/\int a\,d\omega$ converge to the measure with the mass $\frac12$ at each of the points $(\pm1,0)$. So $\E|\partial_1F|^2/\E F^2\to1$, $\E|\partial_1^2F|^2/\E F^2\to1$ and $\E|\partial_2F|^2/\E F^2\to0$. Hence $\nu(a)\to0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:cond}]
+Let $\eps_0>0$ be so small that $1+\eps b\ge\frac12$ and $\|\beta_\eps\|_\infty\le\frac18$ for $0<\eps\le\eps_0$, where $\beta_\eps=(1+\eps b)^{1/2}-1$. These functions are bounded in $C^m$ for every $m$, and $\|\beta_\eps\|_\infty\le C\eps$. By \eqref{eq:mean} and Lemma~\ref{l:disc} with $a=1$
+\[
+\pi R^2|\nu(1+\eps b)-\nu(1)|\le2R+\bigl|\E N(R;F_{1+\eps b})-\E N(R;F_1)\bigr|\le2R+C+e^{CR\eps^2}\bigl(\Var N(R;F_1)\bigr)^{1/2},
+\]
+which gives \eqref{eq:cond}. Now let $|\nu(1+\eps b)-\nu(1)|\ge c_*\eps^2$ for $0<\eps\le\eps_1$ with some $c_*>0$. Let $C$ be the constant in \eqref{eq:cond}, $A=(C+1)/c_*$ and $\eps=(A/R)^{1/2}$. For large $R$ we have $\eps\le\min(\eps_0,\eps_1)$, and \eqref{eq:cond} gives $C\,e^{CA}(\Var N(R;F_1))^{1/2}\ge c_*AR-CR=R$.
+\end{proof}
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem{AT07}
+R.~J.~Adler and J.~E.~Taylor, \emph{Random Fields and Geometry}, Springer Monographs in Mathematics, Springer, New York, 2007.
+
+\bibitem{AW09}
+J.-M.~Aza\"is and M.~Wschebor, \emph{Level Sets and Extrema of Random Processes and Fields}, John Wiley \& Sons, Hoboken, NJ, 2009.
+
+\bibitem{BMM20}
+D.~Beliaev, M.~McAuley and S.~Muirhead, \emph{Smoothness and monotonicity of the excursion set density of planar Gaussian fields}, Electron. J. Probab. \textbf{25} (2020), no.~93, 1--37; arXiv:1905.09759.
+
+\bibitem{BMM22}
+D.~Beliaev, M.~McAuley and S.~Muirhead, \emph{Fluctuations of the number of excursion sets of planar Gaussian fields}, Probab. Math. Phys. \textbf{3} (2022), no.~1, 105--144; arXiv:1908.10708v2.
+
+\bibitem{BMM24}
+D.~Beliaev, M.~McAuley and S.~Muirhead, \emph{A central limit theorem for the number of excursion set components of Gaussian fields}, Ann. Probab. \textbf{52} (2024), no.~3, 882--922; arXiv:2205.09085.
+
+\bibitem{BMM25}
+D.~Beliaev, M.~McAuley and S.~Muirhead, \emph{A covariance formula for the number of excursion set components of Gaussian fields and applications}, Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{61} (2025), no.~1, 713--745; arXiv:2303.07823v2.
+
+\bibitem{BS02}
+E.~Bogomolny and C.~Schmit, \emph{Percolation model for nodal domains of chaotic wave functions}, Phys. Rev. Lett. \textbf{88} (2002), no.~11, 114102.
+
+\bibitem{CR51}
+D.~G.~Chapman and H.~Robbins, \emph{Minimum variance estimation without regularity assumptions}, Ann. Math. Statist. \textbf{22} (1951), no.~4, 581--586.
+
+\bibitem{Cha19}
+S.~Chatterjee, \emph{A general method for lower bounds on fluctuations of random variables}, Ann. Probab. \textbf{47} (2019), no.~4, 2140--2171.
+
+\bibitem{Ham50}
+J.~M.~Hammersley, \emph{On estimating restricted parameters}, J. Roy. Statist. Soc. Ser. B \textbf{12} (1950), no.~2, 192--229.
+
+\bibitem{HLR26}
+C.~Hirsch and R.~Lachi\`eze-Rey, \emph{Functional central limit theorem for topological functionals of Gaussian critical points}, Ann. Appl. Probab. \textbf{36} (2026), no.~5, 4430--4464; arXiv:2411.11429.
+
+\bibitem{Iva}
+Curated by Paata Ivanisvili, \emph{The variance of the number of nodal and level components of random waves: an upper bound and exact asymptotics}, companion paper, 2026.
+
+\bibitem{NVS}
+Curated by Paata Ivanisvili, \emph{The variance of the number of nodal and level components of stationary Gaussian fields}, companion paper, 2026.
+
+\bibitem{Kra06}
+M.~F.~Kratz, \emph{Level crossings and other level functionals of stationary Gaussian processes}, Probab. Surv. \textbf{3} (2006), 230--288; arXiv:math/0612577.
+
+\bibitem{KW18}
+P.~Kurlberg and I.~Wigman, \emph{Variation of the Nazarov--Sodin constant for random plane waves and arithmetic random waves}, Adv. Math. \textbf{330} (2018), 516--552; arXiv:1707.00766.
+
+\bibitem{McA26}
+M.~McAuley, \emph{Limit theorems for non-local functionals of smooth Gaussian fields via quasi-association}, unrefereed preprint, 2026, arXiv:2601.04002v2.
+
+\bibitem{NS09}
+F.~Nazarov and M.~Sodin, \emph{On the number of nodal domains of random spherical harmonics}, Amer. J. Math. \textbf{131} (2009), no.~5, 1337--1357; arXiv:0706.2409.
+
+\bibitem{NS16}
+F.~Nazarov and M.~Sodin, \emph{Asymptotic laws for the spatial distribution and the number of connected components of zero sets of Gaussian random functions}, J. Math. Phys. Anal. Geom. \textbf{12} (2016), no.~3, 205--278; arXiv:1507.02017.
+
+\bibitem{NS20}
+F.~Nazarov and M.~Sodin, \emph{Fluctuations in the number of nodal domains}, J. Math. Phys. \textbf{61} (2020), no.~12, 123302; arXiv:2006.07730.
+
+\bibitem{Slu94}
+E.~V.~Slud, \emph{MWI representation of the number of curve-crossings by a differentiable Gaussian process, with applications}, Ann. Probab. \textbf{22} (1994), no.~3, 1355--1380.
+
+\bibitem{Sod16}
+M.~Sodin, \emph{Lectures on random nodal portraits}, in: Probability and Statistical Physics in St. Petersburg, Proc. Sympos. Pure Math. \textbf{91}, Amer. Math. Soc., Providence, RI, 2016, 395--422.
+
+\bibitem{Sze75}
+G.~Szeg\H{o}, \emph{Orthogonal Polynomials}, 4th ed., Amer. Math. Soc. Colloq. Publ. \textbf{23}, Amer. Math. Soc., Providence, RI, 1975.
+
+\end{thebibliography}
+
+\end{document}

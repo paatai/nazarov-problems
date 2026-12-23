@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+c1 = 0.1088, c2 = 0.6187
+runs 240, stages 24
+(a) max |h_k|/r_k = 1.000 (<= 1);  (b) min ratio to beta^2 a_j/16 = 15.998 (>= 1);  (c) min ratio to beta^2 a_j/20 = 19.997 (>= 1);  bad set/(beta^2/4) = 4.97e-05;  coefficients set to zero by the errors: 21
+(7.1) max |x| |second difference|/(|y||e|) on random complex triples: 1.939 (<= 8)
+all inequalities hold: True

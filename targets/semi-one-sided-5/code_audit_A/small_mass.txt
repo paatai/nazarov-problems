@@ -1,0 +1,5 @@
+largest relative error of the coefficient 8 T: 2.3e-04
+n = 1: coefficient of M^3 in D^2: -0.0000, expected 0
+n = 2: coefficient of M^3 in D^2: 8.0000, expected 8
+n = 5: coefficient of M^3 in D^2: 79.9999, expected 80
+n = 9: coefficient of M^3 in D^2: 287.9984, expected 288

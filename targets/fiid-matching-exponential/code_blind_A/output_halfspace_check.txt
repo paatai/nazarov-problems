@@ -1,0 +1,11 @@
+Delta=Z/2, S=+-[(1, (0,)), (1, (1,))]: q=2, d=4, min odd type=4, min even type=4, bipartite -> control
+Delta=Z/2, S=+-[(1, (0,)), (1, (1,)), (0, (1,))]: q=2, d=5, min odd type=5, min even type=4, non-bipartite, even order generator -> control
+Delta=Z/2, S=+-[(1, (0,)), (1, (1,)), (2, (0,))]: q=2, d=6, min odd type=8, min even type=8, non-bipartite -> OK
+Delta=Z/2, S=+-[(1, (0,)), (2, (0,)), (1, (1,)), (2, (1,))]: q=2, d=8, min odd type=12, min even type=12, non-bipartite -> OK
+Delta=Z/2, S=+-[(1, (0,)), (2, (1,)), (2, (0,))]: q=2, d=6, min odd type=10, min even type=10, non-bipartite -> OK
+Delta=Z/4, S=+-[(1, (0,)), (1, (1,)), (2, (0,))]: q=4, d=6, min odd type=16, min even type=16, non-bipartite -> OK
+Delta=Z/4, S=+-[(1, (1,)), (2, (1,)), (1, (0,))]: q=4, d=6, min odd type=16, min even type=16, non-bipartite -> OK
+Delta=Z/6, S=+-[(1, (0,)), (1, (1,)), (0, (2,))]: q=6, d=6, min odd type=12, min even type=12, non-bipartite -> OK
+Delta=Z/6, S=+-[(1, (1,)), (0, (2,))]: q=6, d=4, min odd type=6, min even type=6, non-bipartite -> OK
+Delta=Z/6, S=+-[(1, (3,)), (1, (0,)), (0, (2,))]: q=6, d=6, min odd type=12, min even type=12, non-bipartite -> OK
+Delta=Z/2xZ/2, S=+-[(1, (0, 0)), (1, (1, 0)), (1, (0, 1)), (2, (0, 0))]: q=4, d=8, min odd type=20, min even type=20, non-bipartite -> OK

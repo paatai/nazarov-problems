@@ -1,0 +1,12 @@
+(1) r_0 = 0.8907115850 at (a,b)=(1.07193,0.27427), lambda=0.7127; root of 8x^6-76x^4+54x^2+1: 0.8907115850
+    half of the least hypotenuse s/2 = 0.8907115850
+(2) n, [e^n n! Phi / kappa_n]^(1/n) for the ball and for M_n, exact (Vol M_n/kappa_n)^(1/n)
+       3  2.43205  2.31199  0.95812  |x_+|=1.2354 |x_-|=0.1586 share of positive 0.6667
+      10  1.61575  1.46683  0.91769  |x_+|=1.0978 |x_-|=0.2575 share of positive 0.7000
+      30  1.24784  1.11878  0.89974  |x_+|=1.0799 |x_-|=0.2692 share of positive 0.7000
+     100  1.08988  0.97273  0.89338  |x_+|=1.0744 |x_-|=0.2727 share of positive 0.7100
+     300  1.03516  0.92266  0.89160  |x_+|=1.0728 |x_-|=0.2737 share of positive 0.7133
+    1000  1.01235  0.90190  0.89098  |x_+|=1.0722 |x_-|=0.2741 share of positive 0.7130
+    3000  1.00468  0.89494    |x_+|=1.0720 |x_-|=0.2742 share of positive 0.7127
+(3) n=100: upper bound of Lemma 7 for the radius of U_n: 0.95422
+(3) n=1000: upper bound of Lemma 7 for the radius of U_n: 0.89912

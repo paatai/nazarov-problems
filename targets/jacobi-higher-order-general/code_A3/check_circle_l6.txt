@@ -1,0 +1,8 @@
+  N=500: 0-wave: H = 0.056381; pi-wave: H = 1.218538; sum alpha^4 = 0.2983
+  N=1000: 0-wave: H = 0.056396 (increment 0.000015); pi-wave: H = 1.459991 (increment 0.241453); sum alpha^4 = 0.3594
+  N=2000: 0-wave: H = 0.056405 (increment 0.000010); pi-wave: H = 1.738513 (increment 0.278523); sum alpha^4 = 0.4296
+  N=4000: 0-wave: H = 0.056412 (increment 0.000006); pi-wave: H = 2.059317 (increment 0.320804); sum alpha^4 = 0.5104
+
+real	0m49.529s
+user	0m5.367s
+sys	0m2.211s

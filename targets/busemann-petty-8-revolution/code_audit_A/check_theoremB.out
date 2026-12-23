@@ -1,0 +1,37 @@
+(1) A by (1.4), by (3.2); A' by (3.1), by differences of (3.2)
+  octagon with facet and edge        (p,q)=(2,1): 3.38151 3.38153 ; 0.1125 0.1123
+  octagon with facet and edge        (p,q)=(3,1): 4.57712 4.57712 ; 0.3412 0.3416
+  octagon with facet and edge        (p,q)=(2,2): 5.02213 5.02214 ; 0.3320 0.3324
+  octagon with facet and edge        (p,q)=(3,2): 5.99195 5.99195 ; 0.4232 0.4235
+  octagon with facet and edge        (p,q)=(2,3): 6.63573 6.63574 ; 0.6752 0.6753
+  double cone                        (p,q)=(2,1): 2.68424 2.68424 ; -0.8764 -0.8756
+  double cone                        (p,q)=(3,1): 4.03188 4.03188 ; -1.8492 -1.8494
+  double cone                        (p,q)=(2,2): 2.55265 2.55265 ; -0.3863 -0.3863
+  double cone                        (p,q)=(3,2): 2.94143 2.94143 ; -0.8784 -0.8785
+  double cone                        (p,q)=(2,3): 2.35805 2.35805 ; -0.0470 -0.0469
+  polygon with vertices on the axes  (p,q)=(2,1): 3.18728 3.18724 ; 0.2256 0.2263
+  polygon with vertices on the axes  (p,q)=(3,1): 4.20580 4.20580 ; 0.2728 0.2727
+  polygon with vertices on the axes  (p,q)=(2,2): 4.77871 4.77871 ; 0.6773 0.6776
+  polygon with vertices on the axes  (p,q)=(3,2): 5.48806 5.48806 ; 0.5964 0.5965
+  polygon with vertices on the axes  (p,q)=(2,3): 6.40601 6.40601 ; 1.1629 1.1634
+(2) mu~ of h~ = 1/A_K at angles approaching pi/2 (Step 2: bounded below)
+  double cone  (p,q)=(2,1): mu~/h~ = 1.0078  1.6378  2.5465  3.9479
+  double cone  (p,q)=(2,2): mu~/h~ = 1.3428  2.2521  3.5880  5.6761
+  double cone  (p,q)=(3,2): mu~/h~ = 0.9107  1.2226  1.4958  1.6834
+  polygon      (p,q)=(2,1): mu~/h~ = 1.2638  1.5100  2.0121  2.7953
+  polygon      (p,q)=(2,2): mu~/h~ = 1.2943  1.6616  2.2887  3.2579
+  polygon      (p,q)=(3,2): mu~/h~ = 1.3283  1.4338  1.5673  1.6619
+  cylinder     (p,q)=(2,1): mu~/h~ = 0.2572  0.2216  0.2148  0.2134
+  cylinder     (p,q)=(2,2): mu~/h~ = 0.1912  0.1659  0.1611  0.1603
+  cylinder     (p,q)=(3,2): mu~/h~ = 0.3776  0.3311  0.3221  0.3205
+(3) one turn h~ = 1/A for p,q >= 2, random bodies (step curvature, corners allowed)
+  (p,q)=(2,2), 40 bodies: largest excess/length -0.0061 (claim < 0), largest ratio of lengths 0.629
+  (p,q)=(3,2), 40 bodies: largest excess/length -0.0292 (claim < 0), largest ratio of lengths 0.554
+  (p,q)=(2,3), 40 bodies: largest excess/length -0.0121 (claim < 0), largest ratio of lengths 0.577
+  (p,q)=(4,2), 40 bodies: largest excess/length -0.0388 (claim < 0), largest ratio of lengths 0.540
+  (p,q)=(3,3), 40 bodies: largest excess/length -0.0324 (claim < 0), largest ratio of lengths 0.520
+  (p,q)=(2,6), 40 bodies: largest excess/length -0.0172 (claim < 0), largest ratio of lengths 0.532
+
+real	0m22.315s
+user	0m22.126s
+sys	0m0.176s

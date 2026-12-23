@@ -1,0 +1,4 @@
+d=7 q=3 J=100: all sigma_n > 0; removed classes 11; P(o in F) in [0.701382197321160,0.701382197321176]; max relative width of H(1): 1.26e-13
+last cell [0.032379,1): max DG*1 <= 0.966527
+smallest slack in (1) and (2): 9.80e-11
+CERTIFIED: (C) holds for all t in [0,1), d=7, q=3.  cells=135, rejected trials=12, smallest step=2.57e-05, largest certified ratio=0.994884 (cell at t=0.013125), 2 s

@@ -1,0 +1,28 @@
+1 L 1 Q [] M 5 {'A': 1.013, 'holes': 5, 'clusters': 5, 'batches': 1, 'C1': 0.0, 'G': 43, 'arcs': 1, 'fill': 5}
+2 L 3 Q [20, 20] M 5 {'A': 1.037, 'holes': 1889, 'clusters': 1811, 'batches': 3, 'C1': 0.25, 'G': 81, 'arcs': 1, 'fill': 15}
+3 L 3 Q [20, 17] M 6 {'A': 1.037, 'holes': 1934, 'clusters': 1769, 'batches': 1, 'C1': 0.249, 'G': 0, 'arcs': 0, 'fill': 0}
+4 L 2 Q [18] M 6 {'A': 1.022, 'holes': 103, 'clusters': 103, 'batches': 1, 'C1': 0.0, 'G': 0, 'arcs': 0, 'fill': 0}
+5 L 3 Q [20, 20] M 5 {'A': 1.031, 'holes': 1914, 'clusters': 1842, 'batches': 3, 'C1': 0.266, 'G': 134, 'arcs': 1, 'fill': 12}
+6 L 1 Q [] M 8 {'A': 1.009, 'holes': 6, 'clusters': 6, 'batches': 1, 'C1': 0.031, 'G': 41, 'arcs': 1, 'fill': 5}
+7 L 2 Q [20] M 8 {'A': 1.028, 'holes': 152, 'clusters': 145, 'batches': 2, 'C1': 0.23, 'G': 134, 'arcs': 1, 'fill': 10}
+8 L 3 Q [17, 18] M 6 {'A': 1.036, 'holes': 1746, 'clusters': 1638, 'batches': 3, 'C1': 0.268, 'G': 91, 'arcs': 1, 'fill': 15}
+9 L 3 Q [20, 17] M 5 {'A': 1.035, 'holes': 1618, 'clusters': 1572, 'batches': 2, 'C1': 0.245, 'G': 135, 'arcs': 1, 'fill': 4}
+10 L 1 Q [] M 6 {'A': 1.015, 'holes': 6, 'clusters': 6, 'batches': 1, 'C1': 0.0, 'G': 33, 'arcs': 1, 'fill': 5}
+11 L 3 Q [20, 18] M 6 {'A': 1.036, 'holes': 2065, 'clusters': 1953, 'batches': 2, 'C1': 0.25, 'G': 17, 'arcs': 1, 'fill': 5}
+12 L 1 Q [] M 6 {'A': 1.015, 'holes': 6, 'clusters': 7, 'batches': 1, 'C1': 0.0, 'G': 25, 'arcs': 1, 'fill': 5}
+13 L 3 Q [17, 20] M 5 {'A': 1.033, 'holes': 1590, 'clusters': 1507, 'batches': 3, 'C1': 0.266, 'G': 105, 'arcs': 1, 'fill': 14}
+14 L 2 Q [17] M 8 {'A': 1.023, 'holes': 130, 'clusters': 123, 'batches': 1, 'C1': 0.194, 'G': 0, 'arcs': 0, 'fill': 0}
+15 L 2 Q [18] M 6 {'A': 1.026, 'holes': 100, 'clusters': 100, 'batches': 1, 'C1': 0.0, 'G': 0, 'arcs': 0, 'fill': 0}
+16 L 2 Q [20] M 6 {'A': 1.027, 'holes': 116, 'clusters': 105, 'batches': 2, 'C1': 0.266, 'G': 80, 'arcs': 1, 'fill': 10}
+17 L 2 Q [17] M 6 {'A': 1.025, 'holes': 94, 'clusters': 90, 'batches': 2, 'C1': 0.016, 'G': 115, 'arcs': 1, 'fill': 10}
+18 L 3 Q [17, 18] M 5 {'A': 1.035, 'holes': 1456, 'clusters': 1311, 'batches': 1, 'C1': 0.25, 'G': 0, 'arcs': 0, 'fill': 0}
+19 L 3 Q [17, 17] M 5 {'A': 1.036, 'holes': 1385, 'clusters': 1246, 'batches': 1, 'C1': 0.249, 'G': 0, 'arcs': 0, 'fill': 0}
+20 L 3 Q [20, 20] M 5 {'A': 1.037, 'holes': 1907, 'clusters': 1836, 'batches': 2, 'C1': 0.251, 'G': 54, 'arcs': 1, 'fill': 3}
+21 L 3 Q [17, 20] M 8 {'A': 1.035, 'holes': 2576, 'clusters': 2576, 'batches': 1, 'C1': 0.0, 'G': 0, 'arcs': 0, 'fill': 0}
+22 L 1 Q [] M 6 {'A': 1.01, 'holes': 5, 'clusters': 6, 'batches': 1, 'C1': 0.0, 'G': 49, 'arcs': 1, 'fill': 5}
+23 L 2 Q [18] M 6 {'A': 1.027, 'holes': 99, 'clusters': 91, 'batches': 2, 'C1': 0.234, 'G': 144, 'arcs': 1, 'fill': 10}
+24 L 3 Q [20, 20] M 6 {'A': 1.033, 'holes': 2280, 'clusters': 2079, 'batches': 3, 'C1': 0.279, 'G': 104, 'arcs': 1, 'fill': 14}
+25 L 2 Q [18] M 5 {'A': 1.026, 'holes': 91, 'clusters': 83, 'batches': 1, 'C1': 0.167, 'G': 0, 'arcs': 0, 'fill': 0}
+26 L 1 Q [] M 6 {'A': 1.012, 'holes': 5, 'clusters': 6, 'batches': 1, 'C1': 0.0, 'G': 41, 'arcs': 1, 'fill': 5}
+27 L 1 Q [] M 5 {'A': 1.01, 'holes': 4, 'clusters': 4, 'batches': 1, 'C1': 0.016, 'G': 49, 'arcs': 1, 'fill': 3}
+(run stopped after 75 seconds; no assertion failed)

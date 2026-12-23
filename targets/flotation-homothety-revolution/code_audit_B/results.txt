@@ -1,0 +1,69 @@
+Curated by Paata Ivanisvili
+Outputs of the scripts in this folder (evidence only; 1 core), 21 December 2026
+
+== newton_symmetric.py 7 30
+lambda= 0.95 runs=30 start max|h-1| in [0.015,0.113] converged=28 largest max|h-1| of a limit=8.7e-13; not converged 2: residuals >= 4.9e-02, min R <= 0.0010  t=8s
+lambda= 0.85 runs=30 start max|h-1| in [0.016,0.100] converged=27 largest max|h-1| of a limit=2.6e-13; not converged 3: residuals >= 9.4e-02, min R <= 0.0010  t=18s
+lambda= 0.70 runs=30 start max|h-1| in [0.015,0.109] converged=29 largest max|h-1| of a limit=2.3e-13; not converged 1: residuals >= 5.5e-01, min R <= 0.0010  t=24s
+lambda= 0.55 runs=30 start max|h-1| in [0.011,0.125] converged=27 largest max|h-1| of a limit=2.2e-14; not converged 3: residuals >= 9.0e-01, min R <= 0.0010  t=35s
+lambda= 0.40 runs=30 start max|h-1| in [0.013,0.124] converged=25 largest max|h-1| of a limit=1.4e-13; not converged 5: residuals >= 5.8e-01, min R <= 0.0010  t=48s
+lambda= 0.25 runs=30 start max|h-1| in [0.012,0.124] converged=28 largest max|h-1| of a limit=1.6e-13; not converged 2: residuals >= 1.4e+00, min R <= 0.0010  t=58s
+lambda= 0.12 runs=30 start max|h-1| in [0.017,0.117] converged=23 largest max|h-1| of a limit=1.2e-12; not converged 7: residuals >= 3.8e-01, min R <= 0.0010  t=76s
+lambda= 0.06 runs=30 start max|h-1| in [0.015,0.078] converged=18 largest max|h-1| of a limit=4.2e-13; not converged 12: residuals >= 3.5e-01, min R <= 0.0010  t=105s
+total 240, converged 205, all converged runs end at the disc
+
+== radon_continuation.py
+Radon start p=2.3: max|h-1|=0.0051, second harmonic 2.1e-17
+    lambda=0.03: residual 1.3e-03 -> 1.1e-13, max|h-1| at the end 6.7e-13, min R 1.000
+    lambda=0.1: residual 3.4e-03 -> 2.1e-14, max|h-1| at the end 2.7e-15, min R 1.000
+    lambda=0.2: residual 1.1e-02 -> 1.3e-14, max|h-1| at the end 6.7e-16, min R 1.000
+    lambda=0.35: residual 2.6e-02 -> 5.1e-15, max|h-1| at the end 4.4e-16, min R 1.000
+    lambda=0.6: residual 4.4e-02 -> 6.5e-14, max|h-1| at the end 1.0e-14, min R 1.000
+Radon start p=3.0: max|h-1|=0.0145, second harmonic 7.9e-17
+    lambda=0.03: residual 9.3e-03 -> 8.8e-13, max|h-1| at the end 5.0e-12, min R 1.000
+    lambda=0.1: residual 1.3e-02 -> 2.1e-13, max|h-1| at the end 3.3e-13, min R 1.000
+    lambda=0.2: residual 3.2e-02 -> 1.8e-14, max|h-1| at the end 6.7e-15, min R 1.000
+    lambda=0.35: residual 7.3e-02 -> 5.5e-15, max|h-1| at the end 4.4e-16, min R 1.000
+    lambda=0.6: residual 1.2e-01 -> 1.8e-15, max|h-1| at the end 2.2e-16, min R 1.000
+Radon start p=5.0: max|h-1|=0.0317, second harmonic 3.3e-17
+    lambda=0.03: residual 3.7e-02 -> 6.4e-14, max|h-1| at the end 7.7e-13, min R 1.000
+    lambda=0.1: residual 4.2e-02 -> 7.6e-13, max|h-1| at the end 3.1e-13, min R 1.000
+    lambda=0.2: residual 7.5e-02 -> 1.5e-14, max|h-1| at the end 1.0e-15, min R 1.000
+    lambda=0.35: residual 1.6e-01 -> 5.4e-14, max|h-1| at the end 1.6e-14, min R 1.000
+    lambda=0.6: residual 2.6e-01 -> 2.5e-15, max|h-1| at the end 4.4e-16, min R 1.000
+Radon start p=20.0: max|h-1|=0.0563, second harmonic 5.0e-17
+    lambda=0.03: residual 6.5e-02 -> 4.4e-02, max|h-1| at the end 5.5e-02, min R 0.001
+    lambda=0.1: residual 7.2e-02 -> 1.5e-14, max|h-1| at the end 5.7e-15, min R 1.000
+    lambda=0.2: residual 1.3e-01 -> 1.3e-14, max|h-1| at the end 6.7e-16, min R 1.000
+    lambda=0.35: residual 2.6e-01 -> 2.6e-01, max|h-1| at the end 5.6e-02, min R 0.001
+    lambda=0.6: residual 4.2e-01 -> 4.2e-01, max|h-1| at the end 5.5e-02, min R 0.001
+
+== check_step4.py 5
+tested 300 (skipped 83 with more critical points), violations 0, smallest |F'| at a critical point 1.39e-02
+
+== nonsymmetric_test.py (axis 0.00 is a symmetry axis of the body: there both ends are critical points of Q)
+eps=0.005: lambda=0.147745, residual 1.9e-11, D=delta/|K|=0.406271, min R=0.8470, cap area spread 3.8e-11
+   axis 0.00: border mu=1.089435, sign changes 7 -> 5; phi0=0.0013, h'=2.6e-09, h''=6.5e-06; Q(a+)-Q(a-)=1.3e-09; Q'(a-)=-0.0007, Q'(a+)=-0.0007; monotone arcs of a-,a+: 4,2 of 5
+   axis 0.07: border mu=1.050823, sign changes 6 -> 4; phi0=6.1365, h'=-2.8e-17, h''=-9.7e-05; Q(a+)-Q(a-)=-6.0e-09; Q'(a-)=+0.0681, Q'(a+)=+0.0674; monotone arcs of a-,a+: 3,1 of 4
+   axis 0.15: border mu=1.038768, sign changes 6 -> 4; phi0=6.1029, h'=-5.6e-17, h''=8.7e-05; Q(a+)-Q(a-)=-3.2e-10; Q'(a-)=+0.0762, Q'(a+)=+0.0754; monotone arcs of a-,a+: 3,1 of 4
+   axis 0.25: border mu=1.036694, sign changes 6 -> 4; phi0=2.1495, h'=-5.6e-17, h''=-1.8e-05; Q(a+)-Q(a-)=-2.4e-09; Q'(a-)=+0.0712, Q'(a+)=+0.0704; monotone arcs of a-,a+: 1,3 of 4
+eps=0.02: lambda=0.138245, residual 4.7e-06, D=delta/|K|=0.412038, min R=0.2646, cap area spread 8.9e-06
+   axis 0.00: border mu=1.916899, sign changes 9 -> 5; phi0=0.0506, h'=2.1e-17, h''=-4.2e-04; Q(a+)-Q(a-)=4.6e-04; Q'(a-)=-0.3860, Q'(a+)=-0.3548; monotone arcs of a-,a+: 4,2 of 5
+   axis 0.07: border mu=1.385005, sign changes 6 -> 4; phi0=6.1911, h'=-2.8e-17, h''=2.3e-03; Q(a+)-Q(a-)=3.2e-04; Q'(a-)=+0.4049, Q'(a+)=+0.3704; monotone arcs of a-,a+: 3,1 of 4
+   axis 0.15: border mu=1.252603, sign changes 6 -> 4; phi0=6.1761, h'=-2.8e-17, h''=-6.7e-04; Q(a+)-Q(a-)=3.7e-04; Q'(a-)=+0.3887, Q'(a+)=+0.3764; monotone arcs of a-,a+: 3,1 of 4
+   axis 0.25: border mu=1.185245, sign changes 6 -> 4; phi0=6.1647, h'=-1.4e-17, h''=6.2e-04; Q(a+)-Q(a-)=3.2e-04; Q'(a-)=+0.3766, Q'(a+)=+0.3646; monotone arcs of a-,a+: 3,1 of 4
+
+== tables_test.py
+n=5, x=0.9117, r=1.2910, eps=0.0040: |midpoint defect| 3.9e-15; border excentricity c of K > border of the table: 0.00: 0.178 > 0.029; 0.13: 0.090 > 0.019; 0.26: 0.071 > 0.016; 0.39: 0.065 > 0.015; 0.52: 0.064 > 0.017; 0.65: 0.071 > 0.020; 0.79: 0.099 > 0.034
+n=7, x=0.6465, r=0.7547, eps=0.0019: |midpoint defect| 3.0e-15; border excentricity c of K > border of the table: 0.00: 0.198 > 0.011; 0.09: 0.097 > 0.011; 0.17: 0.073 > 0.012; 0.26: 0.061 > 0.013; 0.35: 0.055 > 0.015; 0.44: 0.051 > 0.020; 0.52: 0.049 > 0.036
+n=7, x=1.1119, r=2.0241, eps=0.0013: |midpoint defect| 2.4e-15; border excentricity c of K > border of the table: 0.00: 0.049 > 0.007; 0.09: 0.051 > 0.007; 0.17: 0.055 > 0.008; 0.26: 0.061 > 0.009; 0.35: 0.073 > 0.011; 0.44: 0.097 > 0.013; 0.52: 0.198 > 0.024
+
+== linear_image_test.py (Theorem 3', Section 7 of the report)
+k0=4 lambda=0.85: runs 10, start max|h-1| up to 0.053, converged 9, largest max|h-1| of a limit 7.7e-14
+k0=4 lambda=0.6: runs 10, start max|h-1| up to 0.036, converged 10, largest max|h-1| of a limit 1.9e-13
+k0=4 lambda=0.35: runs 10, start max|h-1| up to 0.022, converged 10, largest max|h-1| of a limit 2.3e-13
+k0=4 lambda=0.12: runs 10, start max|h-1| up to 0.024, converged 10, largest max|h-1| of a limit 4.7e-13
+k0=6 lambda=0.85: runs 10, start max|h-1| up to 0.013, converged 10, largest max|h-1| of a limit 7.2e-14
+k0=6 lambda=0.6: runs 10, start max|h-1| up to 0.026, converged 10, largest max|h-1| of a limit 1.3e-13
+k0=6 lambda=0.35: runs 10, start max|h-1| up to 0.012, converged 10, largest max|h-1| of a limit 1.8e-13
+k0=6 lambda=0.12: runs 10, start max|h-1| up to 0.009, converged 10, largest max|h-1| of a limit 1.2e-14

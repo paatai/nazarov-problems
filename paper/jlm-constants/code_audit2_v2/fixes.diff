@@ -1,0 +1,52 @@
+--- a/main.tex
++++ b/main.tex
+@@ -64,3 +64,3 @@
+ \end{equation}
+-by Forrester and Honner \cite{FH99}. Large fluctuations of $n(r)$ obey the \emph{Jancovici--Lebowitz--Manificat law}, proved by Nazarov, Sodin and Volberg \cite[Theorem~1]{NSV08}: for every $\alpha>\frac12$ and every $\eps>0$,
++by Prosen \cite{Pr96}, with a numerical value of $c_1$, and by Forrester and Honner \cite{FH99}. Large fluctuations of $n(r)$ obey the \emph{Jancovici--Lebowitz--Manificat law}, proved by Nazarov, Sodin and Volberg \cite[Theorem~1]{NSV08}: for every $\alpha>\frac12$ and every $\eps>0$,
+ \begin{equation}\label{eq:JLM}
+@@ -216,5 +216,5 @@
+ 
+-\emph{Increments of the argument.} By the argument principle, $2\pi n(r)$ is the increment of $\arg F$ along the circle $|z|=r$. For the increments along dilated curves Buckley and Sodin \cite[Theorem~1]{BS17} found the asymptotics of the variance and proved asymptotic normality; Sodin, Wennman and Yakir \cite{SWY23} study the same quantity, as electric flux, for rectifiable curves. The variance of the winding number of a stationary Gaussian process was found by Le~Doussal, Etzioni and Horovitz \cite{LEH09}; variance and central limit theorem are in Buckley and Feldheim \cite{BF18}. In \cite{LEH09} the averages of $e^{ia\varphi}$, where $\varphi$ is the winding angle, are computed for integers $a$; for other $a$ they ``are not simple functions, but rather unknown and more complicated functionals'' of the covariance. We know of no large deviation principle in this context. For the real zeros of stationary real Gaussian processes, Basu, Dembo, Feldheim and Zeitouni \cite{BDFZ20} proved exponential concentration.
+-
+-\emph{The methods.} The representation of $F$ by white noise, the splitting of $F$ into independent parts by cutting the noise along lines, and H\"older's inequality iterated over a hierarchy of scales are due to Tsirelson \cite[Sections~1, 4, 6 and~7]{Ts08}, \cite[Theorem~5.25]{Ts19}. He used them to prove Gaussian moderate deviations for smooth linear statistics of the zeros; there it is enough that the error of one cut has a small exponential moment. New here is that the error of one cut in the argument of $F$ along a curve has exponential moments of all orders, uniformly in the length of the curve (Lemma~\ref{lem:leak}), and what follows from this. For deviations $t\gg r$, Jensen's formula and a few dominant or suppressed Taylor coefficients are the tools of \cite{ST05,Kr06,Ni10,GN19}. The negative moments at equidistant points in Lemma~\ref{lem:neg} are a variant of the method of Buckley, Nishry, Peled and Sodin \cite[Section~2.1, Lemmas~10 and~15]{BNPS18}. The new point is that the number of sample points is only of order $t$, and that no factor $\log r$ is lost. The formula for $I$ in Theorem~\ref{thm:var} has the form of the contraction principle for the empirical process of the sequence $(\xi_j)$, for which $h$ is the classical rate function (Donsker and Varadhan; see \cite[Section~6.5.3]{DZ98}). It does not follow directly, since $\Phi(T)$ is neither bounded nor continuous nor additive in $T$. For large charge fluctuations in the hierarchical Coulomb gas see Nishry and Yakir \cite{NY25}.
++\emph{Increments of the argument.} By the argument principle, $2\pi n(r)$ is the increment of $\arg F$ along the circle $|z|=r$. For the increments along dilated curves Buckley and Sodin \cite[Theorem~1]{BS17} found the asymptotics of the variance and proved asymptotic normality; Sodin, Wennman and Yakir \cite{SWY23} study the same quantity, as electric flux, for rectifiable curves. The variance of the winding number of a stationary Gaussian process was found by Le~Doussal, Etzioni and Horovitz \cite{LEH09}; variance and central limit theorem are in Buckley and Feldheim \cite{BF18}, and in Aza\"is, Dalmao and Le\'on \cite{ADL23} for more general processes. In \cite{LEH09} the averages of $e^{ia\varphi}$, where $\varphi$ is the winding angle, are computed for integers $a$; for other $a$ they ``are not simple functions, but rather unknown and more complicated functionals'' of the covariance. We know of no large deviation principle in this context. For the real zeros of stationary real Gaussian processes, Basu, Dembo, Feldheim and Zeitouni \cite{BDFZ20} proved exponential concentration.
++
++\emph{The methods.} The representation of $F$ by white noise is well known; see the proof of \cite[Theorem~5.25]{Ts19}. The splitting of $F$ into independent parts by cutting the noise along lines, and H\"older's inequality iterated over a hierarchy of scales, are due to Tsirelson \cite[Sections~1, 4, 6 and~7]{Ts08}, \cite{Ts19}. He used them to prove Gaussian moderate deviations for smooth linear statistics of the zeros; there it is enough that the error of one cut has a small exponential moment. New here is that the error of one cut in the argument of $F$ along a curve has exponential moments of all orders, uniformly in the length of the curve (Lemma~\ref{lem:leak}), and what follows from this. For deviations $t\gg r$, Jensen's formula and a few dominant or suppressed Taylor coefficients are the tools of \cite{ST05,Kr06,Ni10,GN19}. The negative moments at equidistant points in Lemma~\ref{lem:neg} are a variant of the method of Buckley, Nishry, Peled and Sodin \cite[Section~2.1, Lemmas~10 and~15]{BNPS18}. The new point is that the number of sample points is only of order $t$, and that no factor $\log r$ is lost. The formula for $I$ in Theorem~\ref{thm:var} has the form of the contraction principle for the empirical process of the sequence $(\xi_j)$, for which $h$ is the classical rate function (Donsker and Varadhan; see \cite[Section~6.5.3]{DZ98}). It does not follow directly, since $\Phi(T)$ is neither bounded nor continuous nor additive in $T$. For large charge fluctuations in the hierarchical Coulomb gas see Nishry and Yakir \cite{NY25}.
+ 
+@@ -540,3 +540,3 @@
+ \subsection{The variance of \texorpdfstring{$n(r)$}{n(r)}}
+-The asymptotics \eqref{eq:var-intro} are due to Forrester and Honner \cite{FH99}; for analogous results on complex manifolds see Shiffman and Zelditch \cite{SZ08}. Nazarov and Sodin \cite[Theorem~1.1]{NS11} have an exact formula for the variance of all linear statistics of the zeros. For the disc the variance takes the following form, for which we give a direct proof. We have not found the explicit formula \eqref{eq:var-exact} and the second term of the expansion in the literature. Only the leading term is used below.
++Prosen \cite[(29), (30)]{Pr96} found an exact formula for $\Var n(r)$ with one integral over $[0,1]$ and deduced that $\Var n(r)=\sigma r+O(1/r)$ with $\sigma\approx0.36847$. The value $\sigma=c_1$ is due to Forrester and Honner \cite{FH99}; for analogous results on complex manifolds see Shiffman and Zelditch \cite{SZ08}. Nazarov and Sodin \cite[Theorem~1.1]{NS11} have an exact formula for the variance of all linear statistics of the zeros. For the disc the variance takes the following form, for which we give a direct proof. The formula \eqref{eq:var-exact} is another form of Prosen's. We have not found the second term of the expansion in the literature. Only the leading term is used below.
+ 
+@@ -560,3 +560,3 @@
+ 
+-For $u<v$ Jensen's formula gives $A_v-A_u=\int_u^v(n(x)-x^2)\frac{dx}x$. As $x\to r$, $n(x)\to n(r)$ almost surely and in $L^2$: almost surely there are no zeros on the circle $|z|=r$, and $n(x)\le n(2r)$ for $x\le2r$, where $n(2r)$ has finite moments by \eqref{eq:decomp}. So $(A_v-A_u)/(v-u)\to(n(r)-r^2)/r$ in $L^2$ as $u,v\to r$, $u<v$. On the other hand
++For $u<v$ Jensen's formula gives $A_v-A_u=\int_u^v(n(x)-x^2)\frac{dx}x$. As $x\to r$, $n(x)\to n(r)$ almost surely and in $L^2$: almost surely there are no zeros on the circle $|z|=r$, and $n(x)\le n(r+1)$ for $x\le r+1$, where $n(r+1)$ has finite moments by \eqref{eq:decomp}. So $(A_v-A_u)/(v-u)\to(n(r)-r^2)/r$ in $L^2$ as $u,v\to r$, $u<v$. On the other hand
+ \[
+@@ -940,4 +940,7 @@
+ 
++\bibitem[ADL23]{ADL23}
++J.-M.~Aza\"is, F.~Dalmao and J.~R.~Le\'on, \emph{Winding number for stationary Gaussian processes using real variables}, Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{59} (2023), no.~3, 1183--1202; arXiv:2004.10333.
++
+ \bibitem[BDFZ20]{BDFZ20}
+-R.~Basu, A.~Dembo, N.~Feldheim and O.~Zeitouni, \emph{Exponential concentration for zeroes of stationary Gaussian processes}, Int. Math. Res. Not. IMRN \textbf{2020}, no.~23, 9769--9796.
++R.~Basu, A.~Dembo, N.~Feldheim and O.~Zeitouni, \emph{Exponential concentration for zeroes of stationary Gaussian processes}, Int. Math. Res. Not. IMRN \textbf{2020}, no.~23, 9769--9796; arXiv:1709.06760.
+ 
+@@ -995,3 +998,6 @@
+ \bibitem[NY25]{NY25}
+-A.~Nishry and O.~Yakir, \emph{Large charge fluctuations in the hierarchical Coulomb gas}, Probab. Math. Phys. \textbf{6} (2025), no.~4, 1245--1290.
++A.~Nishry and O.~Yakir, \emph{Large charge fluctuations in the hierarchical Coulomb gas}, Probab. Math. Phys. \textbf{6} (2025), no.~4, 1245--1290; arXiv:2403.03603.
++
++\bibitem[Pr96]{Pr96}
++T.~Prosen, \emph{Exact statistics of complex zeros for Gaussian random polynomials with real coefficients}, J. Phys. A \textbf{29} (1996), no.~15, 4417--4423; arXiv:chao-dyn/9612005.
+ 
+@@ -1001,6 +1007,6 @@
+ \bibitem[ST04]{ST04}
+-M.~Sodin and B.~Tsirelson, \emph{Random complex zeroes. I. Asymptotic normality}, Israel J. Math. \textbf{144} (2004), 125--149.
++M.~Sodin and B.~Tsirelson, \emph{Random complex zeroes. I. Asymptotic normality}, Israel J. Math. \textbf{144} (2004), 125--149; arXiv:math/0210090.
+ 
+ \bibitem[ST05]{ST05}
+-M.~Sodin and B.~Tsirelson, \emph{Random complex zeroes. III. Decay of the hole probability}, Israel J. Math. \textbf{147} (2005), 371--379.
++M.~Sodin and B.~Tsirelson, \emph{Random complex zeroes. III. Decay of the hole probability}, Israel J. Math. \textbf{147} (2005), 371--379; arXiv:math/0312258.
+ 

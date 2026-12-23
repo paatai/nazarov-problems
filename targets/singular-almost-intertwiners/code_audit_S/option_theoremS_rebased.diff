@@ -1,0 +1,342 @@
+--- a/main.tex
++++ b/main.tex
+@@ -40,7 +40,7 @@
+ \keywords{Wave operators, singular spectral measure, Ces\`aro means, commutators of finite rank, intertwining operators}
+ 
+ \begin{abstract}
+-Let $U_1$, $U_2$ be unitary operators whose spectral measures are singular with respect to the Lebesgue measure, and let $X$ be a bounded operator such that the commutator $XU_1-U_2X$ has finite rank. Kapustin conjectured that the Ces\`aro means of $U_2^nXU_1^{-n}-U_2^{-n}XU_1^n$ tend to zero in the weak operator topology. Bessonov proved this for commutators of rank at most two. We show that the conjecture is false for every rank $r\ge3$. In our examples $U_1=U_2$ is the operator of multiplication by the independent variable on $L^2(\mu)$, where $\mu$ is a singular measure without atoms on the unit circle; one measure serves for all $r$. For every $r\ge4$ we also construct operators $X$ of this kind, with commutators of rank $r$, for which the averages of $U_2^{-n}XU_1^n$ over $0\le n<N$ converge weakly as $N\to\infty$, while the averages of $U_2^nXU_1^{-n}$ do not. So one of the two averaged wave operators can exist without the other. In both cases finite matrices with vanishing row and column sums are glued together along a sparse sequence of scales.
++Let $U_1$, $U_2$ be unitary operators whose spectral measures are singular with respect to the Lebesgue measure, and let $X$ be a bounded operator such that the commutator $XU_1-U_2X$ has finite rank. Kapustin conjectured that the Ces\`aro means of $U_2^nXU_1^{-n}-U_2^{-n}XU_1^n$ tend to zero in the weak operator topology. Bessonov proved this for commutators of rank at most two. We show that the conjecture is false for every rank $r\ge3$. In our examples $U_1=U_2$ is the operator of multiplication by the independent variable on $L^2(\mu)$, where $\mu$ is a singular measure without atoms on the unit circle; one measure serves for all $r$. For every $r\ge3$ we also construct operators $X$ of this kind, with commutators of rank $r$, for which the averages of $U_2^{-n}XU_1^n$ over $0\le n<N$ converge weakly as $N\to\infty$, while the averages of $U_2^nXU_1^{-n}$ do not. So one of the two averaged wave operators can exist without the other. Here the Fourier coefficients of $\mu$ tend to zero; so a stronger conjecture of Bessonov and Kapustin for Rajchman measures is also false. In both cases finite matrices, whose row and column sums vanish or are small, are glued together along a sparse sequence of scales.
+ \end{abstract}
+ 
+ \maketitle
+@@ -97,16 +97,22 @@
+ So the Ces\`aro means of \eqref{eq:seq} do not tend to zero, and they have no limit at all. The value of the constant is not important, since $X$ can be multiplied by a number. Together with Theorem~\ref{thm:Be} this settles the conjecture in terms of the rank: the assertion holds for all commutators of rank at most two, and for every $r\ge3$ it fails for some commutator of rank $r$. Operators of finite rank belong to the trace class $\fS_1$ and to the Hilbert--Schmidt class $\fS_2$. So the assertion fails for commutators of these classes as well. For the operators $X$ that we construct in the proof, neither of the two averaged wave operators exists; see Section~\ref{ss:compl}. The conjecture also fails in the case $X=I$ of perturbation theory (Remark~\ref{rem:identity}).
+ 
+ \begin{theorem}\label{thm:onesided}
+-There is a Borel probability measure $\mu$ on $\T$, without atoms and singular with respect to the Lebesgue measure, with the following property. For every integer $r\ge4$ there is a bounded operator $X$ on $L^2(\mu)$ such that $\rank(XU-UX)=r$ and $A_N^+(X)\to0$ in the weak operator topology as $N\to\infty$, while $A_N^-(X)$ does not converge in the weak operator topology.
++There are a Borel probability measure $\mu$ on $\T$, singular with respect to the Lebesgue measure and such that $\int z^n\,d\mu\to0$ as $|n|\to\infty$, and integers $1\le N_1<N_2<\cdots$ with the following property. For every integer $r\ge3$ there is a bounded operator $X$ on $L^2(\mu)$ such that $\rank(XU-UX)=r$ and
++\begin{equation}\label{eq:onesided}
++A_N^+(X)\to0\quad(N\to\infty),\qquad A_{N_j}^-(X)\to-e^{-2}U^{-1},\qquad A_{4N_j}^-(X)\to0\quad(j\to\infty)
++\end{equation}
++in the weak operator topology.
+ \end{theorem}
+ 
+ Here the averaged wave operator of the future exists, and that of the past does not. The directions of time can be interchanged. Let $Cf=\bar f$. Then $CUC=U^{-1}$, and therefore
+ \[
+ A_N^\pm(CXC)=CA_N^\mp(X)C,\qquad (CXC)U-U(CXC)=CU^{-1}(UX-XU)U^{-1}C .
+ \]
+-So for $CXC$ the past operator exists, the future one does not, and the rank of the commutator is the same. By Theorem~\ref{thm:Be} such examples do not exist if the rank is at most two. We do not know whether they exist in rank three.
++So for $CXC$ the past operator exists, the future one does not, and the rank of the commutator is the same. By Theorem~\ref{thm:Be} such examples do not exist if the rank is at most two. Theorem~\ref{thm:onesided} also disproves the conjecture for every rank $r\ge3$. We state Theorem~\ref{thm:main} separately, because its proof uses only one explicit matrix.
+ 
+-Thus the situation for singular operators $U_1$, $U_2$ is as follows. If $\rank K\le1$, then both averaged wave operators exist and coincide. If $\rank K=2$, they may fail to exist, but the averages of the past and of the future are asymptotically equal. If $\rank K=r\ge3$, this is not true in general, and for every $r\ge4$ it may happen that exactly one of the two averaged wave operators exists.
++A measure on $\T$ whose Fourier coefficients tend to zero is called a \emph{Rajchman measure}; such a measure has no atoms. Bessonov and Kapustin \cite[p.~4]{BK} formulated a stronger version of the conjecture: if the spectral measure of $U_1$ is absolutely continuous with respect to a Rajchman measure, then one can expect that the sequence \eqref{eq:seq} itself tends to zero, without averaging. Theorem~\ref{thm:onesided} shows that this is false for every rank $r\ge3$, even with averaging.
++
++Thus the situation for singular operators $U_1$, $U_2$ is as follows. If $\rank K\le1$, then both averaged wave operators exist and coincide. If $\rank K=2$, they may fail to exist, but the averages of the past and of the future are asymptotically equal. If $\rank K\ge3$, this is not true in general, and it may happen that exactly one of the two averaged wave operators exists.
+ 
+ Our third result concerns a sufficient condition for the convergence. Recall that an operator $K$ on $L^2(\mu)$ belongs to $\fS_2$ if and only if it is an integral operator, $(Kf)(z)=\int k(\xi,z)f(\xi)\,d\mu(\xi)$, with a kernel $k\in L^2(\mu\times\mu)$.
+ 
+@@ -128,24 +134,22 @@
+ Suppose that $XU-UX=\sum_\nu(X_\nu U-UX_\nu)$ is such a sum. Then $V=X-\sum_\nu X_\nu$ commutes with $U$, so that $A_N^-(V)=V=A_N^+(V)$. By Theorem~\ref{thm:BK}, $A_N^-(X)-A_N^+(X)=\sum_\nu(A_N^-(X_\nu)-A_N^+(X_\nu))\to0$. This contradicts \eqref{eq:main}.
+ \end{proof}
+ 
+-As far as we know, Theorems~\ref{thm:main} and~\ref{thm:onesided} and Corollary~\ref{cor:span} are new. Theorem~\ref{thm:Be} is not used in the proofs, and Theorem~\ref{thm:BK} is used only in the proof of Corollary~\ref{cor:span}.
++As far as we know, Theorems~\ref{thm:main} and~\ref{thm:onesided} and Corollary~\ref{cor:span} are new. Theorem~\ref{thm:Be} is used only to see that the rank in Theorem~\ref{thm:onesided} is not less than three, and Theorem~\ref{thm:BK} is used only in the proof of Corollary~\ref{cor:span}.
+ 
+ \subsection{The idea of the proof}\label{ss:idea}
+ \emph{One scale.} Let $D$ be a finite set of real numbers and let $\kappa$ be a function on $D\times D$ that vanishes on the diagonal. For a small number $\ell>0$ let $\mu$ consist of equal masses at the points $z_a=e^{i\ell a}$, $a\in D$. Let $X$ be the operator with the kernel $\kappa(a,b)/(z_a-z_b)$, where $a$ is the input variable. Then $XU-UX$ has the kernel $\kappa(a,b)$, and $X$ is close to $-i\ell^{-1}M$, where $M(a,b)=\kappa(a,b)/(a-b)$. The kernel of $U^{-n}XU^n$ is the kernel of $X$ multiplied by $(z_a/z_b)^n=e^{in\ell(a-b)}$. So for $n=x/\ell$ the number $(U^{-n}XU^n1,1)$ is close to $-i\ell^{-1}e(x)$, where $e(x)$ is the mean of $M(a,b)e^{ix(a-b)}$ over $D\times D$. The future corresponds to $x>0$ and the past to $x<0$. For commutators of rank two we may think of an antisymmetric function $\kappa$, by \eqref{eq:anti}. Then $M$ is symmetric and $e$ is even, so that past and future contribute equally. In rank three there are functions $\kappa$ for which $e$ is not even.
+ 
+ The role of the symmetry can also be seen from a formula of Bessonov \cite[Lemmas~4 and~5]{Be}. If $XU-UX$ has a bounded kernel $\kappa(z,z')$, then up to an operator of norm at most $2\|X\|/N$ the difference $A_N^-(X)-A_N^+(X)$ is the integral operator with the kernel $-\bar z\mathcal F_N(z/z')\kappa(z,z')$, where $\mathcal F_N(e^{it})=\frac1N(\sin\frac{Nt}2/\sin\frac t2)^2$ is the Fej\'er kernel. So its limit points are determined by the mean values of $\kappa$ near the diagonal. If $\mu$ is singular and $XU-UX$ has finite rank, so that $\kappa(z,z')=\sum_ku_k(z)v_k(z')$ is a finite sum, then $\kappa$ vanishes on the diagonal: $\sum_ku_kv_k=0$ $\mu$-almost everywhere \cite[Theorem~6.1]{K11}. If $\kappa$ is also antisymmetric, then the mean values near the diagonal tend to zero. In rank three this need not be the case.
+ 
+-\emph{Many scales.} On a finite set the averages of the past and of the future have the same limit as $N\to\infty$, for every function $\kappa$. To obtain a singular measure without atoms and an effect that persists we use a sequence of scales $\ell_1,\ell_2,\dots$ that decreases very fast, and we place a copy of $D$ on every scale. The averages up to the time $N=\rho/\ell_j$ see only the $j$th scale: the coarser scales have been averaged out, and on the finer scales the phases are still almost constant. Two things have to be arranged. First, the sum of the operators that belong to the single scales has to be bounded, although their norms do not decrease. This is the case if all row and column sums of $M$ vanish. Then the operators of different scales act between martingale differences of different levels, and they are orthogonal to each other. Second, the commutator must have rank three on the whole space and not only on every scale. For this we add up the functions that define $\kappa$ over all scales, and we correct one of them in such a way that the interaction between the scales cancels. This is the content of Theorem~\ref{thm:glue}.
++\emph{Many scales.} On a finite set the averages of the past and of the future have the same limit as $N\to\infty$, for every function $\kappa$. To obtain a singular measure without atoms and an effect that persists we use a sequence of scales $\ell_1,\ell_2,\dots$ that decreases very fast, and we place a copy of $D$ on every scale. The averages up to the time $N=\rho/\ell_j$ see only the $j$th scale: the coarser scales have been averaged out, and on the finer scales the phases are still almost constant. Two things have to be arranged. First, the sum of the operators that belong to the single scales has to be bounded, although their norms do not decrease. This is the case if all row and column sums of $M$ vanish, and it suffices that they are small. Then, up to small errors, the operators of different scales act between martingale differences of different levels, and they are orthogonal to each other. Second, the commutator must have rank three on the whole space and not only on every scale. For this we add up the functions that define $\kappa$ over all scales, and we correct one of them in such a way that the interaction between the scales cancels. This is the content of Theorem~\ref{thm:glue}.
+ 
+-The problem is thus reduced to finite matrices. For Theorem~\ref{thm:main} one matrix of size $4\times4$ suffices (Section~\ref{s:three}). For Theorem~\ref{thm:onesided} we need a sequence of matrices for which $e(x)$ is almost zero for $x\ge0$, but not for $x<0$. We obtain it from the function $(b+i)/(b-i)$, whose Fourier transform with respect to the Cauchy distribution is supported by a half-line (Section~\ref{s:onesided}).
++The problem is thus reduced to finite matrices. For Theorem~\ref{thm:main} one matrix of size $4\times4$ suffices (Section~\ref{s:three}). For Theorem~\ref{thm:onesided} we need a sequence of matrices for which $e(x)$ is almost zero for $x\ge0$, but not for $x<0$. We obtain it from the function $((b-i)/(b+i))^2$, whose Fourier transform with respect to a suitable probability measure on $\R$ is supported by a half-line (Section~\ref{s:onesided}). The points of these matrices are chosen at random; this makes the Fourier coefficients of $\mu$ small.
+ 
+ \subsection{What stays open}
+ We do not know the answers to the following questions.
+ \begin{enumerate}
+ \item Does every singular measure $\mu$ without atoms admit a bounded operator $X$ on $L^2(\mu)$ with $\rank(XU-UX)=3$ for which the Ces\`aro means of \eqref{eq:seq} do not tend to zero? The theorem of Kapustin \cite{K12} quoted above, about the divergence of the averages in rank two, holds for every operator $U_1$ with a singular continuous spectral measure.
+ \item Can both averaged wave operators exist and be different, if $U_1$, $U_2$ are singular and $K$ has finite rank? Kapustin \cite[p.~50]{K11} expected that they are equal whenever both exist.
+-\item Does Theorem~\ref{thm:onesided} hold for $r=3$?
+-\item A Rajchman measure is a measure on $\T$ whose Fourier coefficients tend to zero. Let $U_1$, $U_2$ be singular, let $K$ have finite rank, and suppose that the spectral measure of $U_1$ is absolutely continuous with respect to a Rajchman measure. Bessonov and Kapustin \cite[p.~4]{BK} expect that then the sequence \eqref{eq:seq} itself tends to zero, without averaging. Is this true, or is it true at least with averaging? The measure $\mu$ in our proof of Theorem~\ref{thm:main} is not a Rajchman measure: there $D$ consists of integers and $\ell_j=\pi/(6N_j)$ (Section~\ref{s:three}), so for $n_j=12N_1N_2\cdots N_j$ the numbers $n_j\ell_k$ with $k\le j$ are multiples of $2\pi$, while $n_j\sum_{k>j}\ell_k\to0$ by \eqref{eq:small}. Hence $\int z^{n_j}\,d\mu\to1$.
+ \end{enumerate}
+ Our results are negative. They do not describe the operators $X$ for which $K$ has a given rank $r\ge2$, and in this sense the question of Nazarov and Volberg remains open. For rank two Kapustin \cite{K13} studied the averaged wave operators by means of truncated Toeplitz operators. He also proved that an operator $K\in\fS_2$ on $L^2(\mu)$ with the kernel $k$ has the form $XU-UX$ with a bounded operator $X$ if and only if the integral operators with the kernels $(\bar\xi-\bar z)(|\xi-z|^2+\eps^2)^{-1}k(\xi,z)$ are bounded uniformly in $\eps>0$ \cite[Theorem~1.1]{K15}.
+ 
+@@ -169,22 +173,23 @@
+ \begin{equation}\label{eq:profile}
+ e_\fb(x)=\iint M_\fb(a,b)e^{ix(a-b)}\,d\nu(a)\,d\nu(b)\qquad(x\in\R).
+ \end{equation}
+-With $\phi_x(a)=e^{ixa}$ we have $e_\fb(x)=(M_\fb\phi_x,\phi_x)$, so that $|e_\fb(x)|\le\|M_\fb\|$. If the block is balanced, then $e_\fb(0)=0$.
++With $\phi_x(a)=e^{ixa}$ we have $e_\fb(x)=(M_\fb\phi_x,\phi_x)$, so that $|e_\fb(x)|\le\|M_\fb\|$. The \emph{defect} of the block is the number $d_\fb=\|M_\fb1\|+\|M_\fb^*1\|$, with the norms of $L^2(\nu)$. So a block is balanced if and only if its defect is zero. We have $|e_\fb(0)|=|(M_\fb1,1)|\le d_\fb$.
+ 
+ \section{The gluing theorem}\label{s:glue}
+ 
+ \subsection{The data}\label{ss:data}
+-Let $\fb_1,\fb_2,\dots$ be balanced blocks with the same number $m$. We write $D_j$, $\nu_j$, $B_{j,i}$, $G_{j,i}$, $\Delta_j$, $\kappa_j$, $M_j$, $e_j$ for the objects of Section~\ref{s:blocks} that belong to $\fb_j$. We assume that
++Let $\fb_1,\fb_2,\dots$ be blocks with the same number $m$. We write $D_j$, $\nu_j$, $B_{j,i}$, $G_{j,i}$, $\Delta_j$, $\kappa_j$, $M_j$, $e_j$ for the objects of Section~\ref{s:blocks} that belong to $\fb_j$. We assume that
+ \[
+-\Lambda:=\sup_{j\ge1}\|M_j\|<\infty .
++\Lambda:=\sup_{j\ge1}\|M_j\|<\infty\qquad\text{and}\qquad d_j:=\|M_j1\|+\|M_j^*1\|\le2^{-j}\quad(j\ge1).
+ \]
++For balanced blocks $d_j=0$.
+ Fix numbers $1\le L_1\le L_2\le\cdots$ such that for all $j\ge1$, $1\le i\le m$ and $a,b\in D_j$
+ \begin{equation}\label{eq:L}
+ |a|,\ |B_{j,i}(a)|,\ |G_{j,i}(a)|,\ |\Delta_j(a)|,\ |M_j(a,b)|\le L_j,\qquad |a-b|\ge\frac1{L_j}\ \text{ if }a\ne b.
+ \end{equation}
+-Then $|e_j'(x)|\le\iint|M_j(a,b)||a-b|\,d\nu_j(a)\,d\nu_j(b)\le2L_j^2$. Since $e_j(0)=0$, we have
++Then $|e_j'(x)|\le\iint|M_j(a,b)||a-b|\,d\nu_j(a)\,d\nu_j(b)\le2L_j^2$. Since $|e_j(0)|\le d_j\le2^{-j}$, we have
+ \begin{equation}\label{eq:esmall}
+-|e_j(x)|\le\Lambda,\qquad|e_j(x)|\le2L_j^2|x|\qquad(x\in\R).
++|e_j(x)|\le\Lambda,\qquad|e_j(x)|\le2^{-j}+2L_j^2|x|\qquad(x\in\R).
+ \end{equation}
+ 
+ Put $w_1=1$ and $w_j=(|D_1|\cdots|D_{j-1}|)^{-1}$ for $j\ge2$. The \emph{scales} are numbers $\ell_1,\ell_2,\ldots>0$. Let $\ell_0=1$ and $\eta_j=(\ell_j/w_j)^{1/2}$. We assume that
+@@ -215,10 +220,10 @@
+ By \eqref{eq:cons} all series converge uniformly, all these functions are continuous on the compact space $\Omega$, and $\theta$, $\beta_i$, $\beta_{i,j}$, $\gamma_i$ are bounded by $1$ in absolute value. The second term in the definition of $\delta$ is the correction mentioned in Section~\ref{ss:idea}. Let $\mu$ be the image of the measure $\PP$ under the map $\zeta\colon\Omega\to\T$.
+ 
+ \begin{theorem}\label{thm:glue}
+-Let $\fb_1,\fb_2,\dots$ be balanced blocks with the same $m$ and with $\Lambda=\sup_j\|M_j\|<\infty$, and let the scales satisfy \eqref{eq:small}.
++Let $\fb_1,\fb_2,\dots$ be blocks with the same $m$, with $\Lambda=\sup_j\|M_j\|<\infty$ and with $d_j\le2^{-j}$ for all $j$, and let the scales satisfy \eqref{eq:small}.
+ \begin{enumerate}
+ \item[(a)] The map $\zeta$ is injective, $\mu$ has no atoms, and the support of $\mu$ has Lebesgue measure zero. So $f\mapsto f\circ\zeta$ maps $L^2(\mu)$ unitarily onto $L^2(\PP)$, and we identify these spaces. Then $U$ is the multiplication by $\zeta$.
+-\item[(b)] There is a bounded operator $X$ on $L^2(\mu)$, $\|X\|\le\Lambda+1$, such that $XU-UX$ is the integral operator with the kernel $\kappa$,
++\item[(b)] There is a bounded operator $X$ on $L^2(\mu)$, $\|X\|\le\Lambda+2$, such that $XU-UX$ is the integral operator with the kernel $\kappa$,
+ \[
+ \bigl((XU-UX)f\bigr)(\omega')=\int\kappa(\omega,\omega')f(\omega)\,d\PP(\omega).
+ \]
+@@ -285,15 +290,15 @@
+ \begin{equation}\label{eq:Xj}
+ (X_jf)(\omega')=-ie^{-i\theta_j(\omega')}\int M_j(a,\omega'_j)\,(\EE_jf)(\omega'_1,\dots,\omega'_{j-1},a)\,d\nu_j(a).
+ \end{equation}
+-So for fixed first $j-1$ digits $X_j$ acts as the operator $M_j$ on the function $\EE_jf$ of the $j$th digit, up to a factor of modulus one. Hence $\|X_j\|\le\|M_j\|\le\Lambda$ and $X_j=\EE_jX_j\EE_j$. The first condition in \eqref{eq:balanced} says that $X_j\EE_{j-1}=0$, and the second one says that $\EE_{j-1}X_j=0$. With $\Pi_j=\EE_j-\EE_{j-1}$ this gives
++So for fixed first $j-1$ digits $X_j$ acts as the operator $M_j$ on the function $\EE_jf$ of the $j$th digit, up to a factor of modulus one. Hence $\|X_j\|\le\|M_j\|\le\Lambda$ and $X_j=\EE_jX_j\EE_j$. If $f$ depends on the first $j-1$ digits only, then $(X_jf)(\omega')=-ie^{-i\theta_j(\omega')}f(\omega')\,(M_j1)(\omega'_j)$. So $\|X_j\EE_{j-1}\|\le\|M_j1\|$, and in the same way $\|\EE_{j-1}X_j\|\le\|M_j^*1\|$. With $\Pi_j=\EE_j-\EE_{j-1}$ this gives
+ \[
+-X_j=\Pi_jX_j\Pi_j .
++X_j=\Pi_jX_j\Pi_j+Z_j,\qquad Z_j=\EE_{j-1}X_j\Pi_j+X_j\EE_{j-1},\qquad\|Z_j\|\le d_j\le2^{-j}.
+ \]
+ The projections $\Pi_1,\Pi_2,\dots$ are mutually orthogonal. So for every finite set $F\subset\N$ and every $f\in L^2(\PP)$
+ \[
+-\Bigl\|\sum_{j\in F}X_jf\Bigr\|^2=\sum_{j\in F}\|X_j\Pi_jf\|^2\le\Lambda^2\sum_{j\in F}\|\Pi_jf\|^2 .
++\Bigl\|\sum_{j\in F}\Pi_jX_j\Pi_jf\Bigr\|^2=\sum_{j\in F}\|\Pi_jX_j\Pi_jf\|^2\le\Lambda^2\sum_{j\in F}\|\Pi_jf\|^2 .
+ \]
+-Therefore the series $\sum_jX_j$ converges in the strong operator topology, and the norm of its sum is at most $\Lambda$. We define
++Therefore the series $\sum_jX_j$ converges in the strong operator topology, and the norm of its sum is at most $\Lambda+1$. We define
+ \begin{equation}\label{eq:X}
+ X=R+\sum_{j\ge1}X_j .
+ \end{equation}
+@@ -338,7 +343,7 @@
+ 
+ \emph{Step 7: two bounds.} For all $j,N\ge1$ and for both signs we have $|a_j^\pm(N)|\le\Lambda$ and
+ \begin{equation}\label{eq:twobounds}
+-|a_j^\pm(N)|\le2L_j^2N\ell_j,\qquad|a_j^\pm(N)|\le\frac{2\pi L_j^2}{N\ell_j} .
++|a_j^\pm(N)|\le2^{-j}+2L_j^2N\ell_j,\qquad|a_j^\pm(N)|\le\frac{2\pi L_j^2}{N\ell_j} .
+ \end{equation}
+ The first two bounds follow from \eqref{eq:esmall}. For the last one let $\vartheta(\omega)=\sum_{k\ge j}\ell_k\omega_k$. By independence,
+ \[
+@@ -356,19 +361,19 @@
+ \end{equation}
+ so that the sequence $T_j$ is increasing and tends to infinity. For $N\ge T_1$ let $j(N)$ be the largest $j$ with $T_j\le N$. Clearly $j(N)\to\infty$. We claim that for both signs
+ \begin{equation}\label{eq:others}
+-\sum_{k\ne j(N)}|a_k^\pm(N)|\le j(N)\,2^{-j(N)} .
++\sum_{k\ne j(N)}|a_k^\pm(N)|\le(j(N)+1)\,2^{-j(N)} .
+ \end{equation}
+-Let $j=j(N)$. If $k>j$, then $N<T_{j+1}\le T_k$, and the first bound in \eqref{eq:twobounds} gives $|a_k^\pm(N)|\le2L_k^2T_k\ell_k=2^{-k}$. If $k<j$, then $N\ge T_j$, and the second bound gives
++Let $j=j(N)$. If $k>j$, then $N<T_{j+1}\le T_k$, and the first bound in \eqref{eq:twobounds} gives $|a_k^\pm(N)|\le2^{-k}+2L_k^2T_k\ell_k=2^{1-k}$. If $k<j$, then $N\ge T_j$, and the second bound gives
+ \[
+ |a_k^\pm(N)|\le\frac{2\pi L_k^2}{T_j\ell_k}=\frac{4\pi2^jL_k^2L_j^2\ell_j}{\ell_k}\le\frac{4\pi2^j}{\ell_k}\cdot\frac{4^{-j}\ell_{j-1}^2}{c^2}\le2^{-j},
+ \]
+-since $L_k^2L_j^2\ell_j\le L_j^4\ell_j\le4^{-j}\ell_{j-1}^2/c^2$ and $\ell_{j-1}^2\le\ell_{j-1}\le\ell_k$. The sum over $k>j$ is at most $2^{-j}$ and the sum over $k<j$ is at most $(j-1)2^{-j}$. This proves \eqref{eq:others}.
++since $L_k^2L_j^2\ell_j\le L_j^4\ell_j\le4^{-j}\ell_{j-1}^2/c^2$ and $\ell_{j-1}^2\le\ell_{j-1}\le\ell_k$. The sum over $k>j$ is at most $2\cdot2^{-j}$ and the sum over $k<j$ is at most $(j-1)2^{-j}$. This proves \eqref{eq:others}.
+ 
+ \emph{Step 9: proof of} (c). Let first $f$ and $g$ be functions of the first $q$ digits. The operators $X_1,\dots,X_q$ have finite rank, because their ranges consist of functions of the first $q$ digits. The operator $R$ is compact. So, by Lemma~\ref{lem:Wiener}, the averages of $R+X_1+\dots+X_q$ tend to zero. Since the series \eqref{eq:X} converges strongly, \eqref{eq:avXj} and \eqref{eq:others} give
+ \[
+ (A_N^\pm(X)f,g)=o(1)-i\sum_{k>q}c_k(f,g)a_k^\pm(N)=o(1)-i\,c_{j(N)}(f,g)\,a_{j(N)}^\pm(N);
+ \]
+-here we used that $|c_k(f,g)|\le\|f\|\|g\|$ and that $j(N)>q$ for large $N$. As $\theta_j\to\theta$ uniformly, we have $c_j(f,g)\to\int f\bar g\,e^{-i\theta}\,d\PP=(U^{-1}f,g)$. Since $|a_j^\pm(N)|\le\Lambda$, this proves \eqref{eq:avformula} for such $f$ and $g$. The functions of finitely many digits are dense in $L^2(\PP)$, and $\|A_N^\pm(X)\|\le\Lambda+1$ and $|a_{j(N)}^\pm(N)|\le\Lambda$ for all $N$. So \eqref{eq:avformula} holds for all $f,g\in L^2(\PP)$.
++here we used that $|c_k(f,g)|\le\|f\|\|g\|$ and that $j(N)>q$ for large $N$. As $\theta_j\to\theta$ uniformly, we have $c_j(f,g)\to\int f\bar g\,e^{-i\theta}\,d\PP=(U^{-1}f,g)$. Since $|a_j^\pm(N)|\le\Lambda$, this proves \eqref{eq:avformula} for such $f$ and $g$. The functions of finitely many digits are dense in $L^2(\PP)$, and $\|A_N^\pm(X)\|\le\Lambda+2$ and $|a_{j(N)}^\pm(N)|\le\Lambda$ for all $N$. So \eqref{eq:avformula} holds for all $f,g\in L^2(\PP)$.
+ 
+ \emph{Step 10: proof of} (d). Let $N=\rho/\ell_j$ with $j\in J$. If $j$ is large, then $T_j\le N$, because $2^{-j}\le2L_j^2\rho$, and $N<T_{j+1}$ by \eqref{eq:T}. Hence $j(N)=j$. Let $0\le n<N$. Then
+ \[
+@@ -491,89 +496,128 @@
+ 
+ \section{One-sided convergence: proof of Theorem~\ref{thm:onesided}}\label{s:onesided}
+ 
+-\subsection{The blocks}
+-Let $\lambda$ be the Cauchy distribution, $d\lambda(b)=\frac{db}{\pi(1+b^2)}$ on $\R$, and let
++\subsection{The limit}
++Let $\lambda$ be the probability measure on $\R$ with the density $p(b)=\frac2\pi\,b^2(1+b^2)^{-2}$, and let
+ \[
+-v(b)=\frac{b+i}{b-i}\qquad(b\in\R),
++v(b)=\Bigl(\frac{b+i}{b-i}\Bigr)^2,\qquad w(b)=\frac1b .
+ \]
+-so that $|v|=1$. For an integer $n\ge2$ let $D^{(n)}=\{b_1,\dots,b_n\}$, where $b_k=-\cot(\pi(k-\frac12)/n)$. Let $\nu^{(n)}$ be the uniform probability measure on $D^{(n)}$. We have $\lambda((-\infty,-\cot\pi s))=s$ for $0<s<1$; so $\lambda((b_k,b_{k+1}))=1/n$. Let $m=2$ and put for $a\in D^{(n)}$
+-\begin{equation}\label{eq:block4}
+-B_1(a)=a\overline{v(a)},\quad G_1(a)=v(a),\quad B_2(a)=-\overline{v(a)},\quad G_2(a)=a\,v(a),\quad\Delta(a)=-\frac a{n-1} .
+-\end{equation}
+-We write $M^{(n)}$ and $e^{(n)}$ for the matrix and the profile of this block, and we put
++Then $|v|=1$, $p\le\frac1{2\pi}$, $\int w^2\,d\lambda=1$ and $\int w\,d\lambda=0$. For a probability measure $\nu$ on $\R\setminus\{0\}$ with $\int|w|\,d\nu<\infty$ put
+ \[
+-F_n(x)=\int v(b)e^{-ixb}\,d\nu^{(n)}(b),\qquad F(x)=\int v(b)e^{-ixb}\,d\lambda(b)\qquad(x\in\R).
++F_\nu(x)=\int\overline{v(b)}\,e^{ixb}\,d\nu(b),\qquad H_\nu(x)=\int w(b)e^{-ixb}\,d\nu(b)\qquad(x\in\R).
+ \]
+ 
+-\begin{lemma}\label{lem:block4}
+-The blocks \eqref{eq:block4} have the following properties.
+-\begin{enumerate}
+-\item[(a)] For $a,b\in D^{(n)}$, $a\ne b$, we have $M^{(n)}(a,b)=\overline{v(a)}v(b)+\frac1{n-1}$. The block is balanced, $\|M^{(n)}\|\le1$, and
+-\begin{equation}\label{eq:eF}
+-\bigl|e^{(n)}(x)-|F_n(x)|^2\bigr|\le\frac1{n-1}\qquad(x\in\R).
+-\end{equation}
+-\item[(b)] $F(x)=0$ for $x\ge0$ and $F(x)=2xe^x$ for $x<0$. As $n\to\infty$, $F_n\to F$ uniformly on compact subsets of $\R$.
+-\item[(c)] Let $\ell^{(n)}=(2\max_{a\in D^{(n)}}|a|)^{-1}$. Then
++\begin{lemma}\label{lem:limit}
++We have $F_\lambda(x)=0$ for $x\ge0$, $F_\lambda(x)=\frac23(x^3+6x^2+6x)e^x$ for $x<0$, $H_\lambda(x)=-ixe^{-|x|}$, and $\int e^{itb}\,d\lambda(b)=(1-|t|)e^{-|t|}$ for all $x,t\in\R$.
++\end{lemma}
++
++\begin{proof}
++As $\overline{v(b)}\,p(b)=\frac2\pi b^2(b+i)^{-4}$, we have $F_\lambda(x)=\frac2\pi\int_\R b^2(b+i)^{-4}e^{ixb}\,db$. If $x\ge0$, then $|e^{ixb}|\le1$ in the upper half-plane, where the integrand is analytic, and we can close the contour there. The value of the integral is $0$. If $x<0$, we close the contour in the lower half-plane, where the integrand has a pole of order four at $b=-i$. This gives
+ \[
+-\sup_{0<\ell\le\ell^{(n)}}\ \sup_{N\ge1}\ \frac1N\sum_{k=0}^{N-1}|F_n(k\ell)|^2\to0\qquad(n\to\infty).
++F_\lambda(x)=\frac2\pi\cdot(-2\pi i)\cdot\frac16\,\frac{d^3}{db^3}\bigl(b^2e^{ixb}\bigr)\Big|_{b=-i}=\tfrac23(x^3+6x^2+6x)e^x .
+ \]
++The other formulas follow from $\int_\R(1+b^2)^{-1}e^{itb}\,db=\pi e^{-|t|}$ and $\int_\R(1+b^2)^{-2}e^{itb}\,db=\frac\pi2(1+|t|)e^{-|t|}$: we have $b^2(1+b^2)^{-2}=(1+b^2)^{-1}-(1+b^2)^{-2}$, and $\frac2\pi\int_\R b(1+b^2)^{-2}e^{-ixb}\,db$ is obtained from the second integral by differentiation.
++\end{proof}
++
++\subsection{The points}
++For a finite set $D\subset\R$ let $\nu_D$ be the uniform probability measure on $D$.
++
++\begin{lemma}\label{lem:points}
++There are numbers $\eps_n\to0$ and, for all sufficiently large $n$, sets $D^{(n)}\subset\R\setminus\{0\}$ with $n$ points such that $\nu=\nu_{D^{(n)}}$ has the following properties.
++\begin{enumerate}
++\item[(a)] $\frac1n\le|a|\le n^2$ for all $a\in D^{(n)}$, and $|a-b|\ge n^{-3}$ for all $a,b\in D^{(n)}$ with $a\ne b$.
++\item[(b)] $\int w^2\,d\nu\le2$, $|\int w\,d\nu|\le n^{-1/3}$ and $|\int v\,d\nu|\le n^{-1/3}$.
++\item[(c)] $|\int e^{ita}\,d\nu(a)-(1-t)e^{-t}|\le n^{-1/8}$ for $0\le t\le\exp(\sqrt n)$.
++\item[(d)] $\nu(I)\le\lambda(I)+\eps_n$ for every interval $I\subset\R$.
++\item[(e)] $|F_\nu(x)-F_\lambda(x)|+|H_\nu(x)-H_\lambda(x)|\le\eps_n$ for $|x|\le1/\eps_n$.
+ \end{enumerate}
+ \end{lemma}
+ 
+ \begin{proof}
+-(a) We have $B_1G_1+B_2G_2=0$. Hence the function \eqref{eq:kappablock} is
+-\[
+-a\,\overline{v(a)}\,v(b)-\overline{v(a)}\,b\,v(b)+\frac{a-b}{n-1}=(a-b)\Bigl(\overline{v(a)}v(b)+\frac1{n-1}\Bigr),
+-\]
+-which gives the formula for $M^{(n)}$. If $b=-\cot\phi$ with $0<\phi<\pi$, then
+-\[
+-v(b)=\frac{-\cos\phi+i\sin\phi}{-\cos\phi-i\sin\phi}=e^{-2i\phi} .
+-\]
+-So $v(b_k)=e^{-2\pi i(k-1/2)/n}$, and $\sum_kv(b_k)=0$. Therefore
+-\[
+-\sum_{b\ne a}M^{(n)}(a,b)=\overline{v(a)}(0-v(a))+1=0,\qquad\sum_{a\ne b}M^{(n)}(a,b)=(0-\overline{v(b)})v(b)+1=0 .
+-\]
+-The kernel $\overline{v(a)}v(b)+\frac1{n-1}$ has the value $\frac n{n-1}$ on the diagonal. So, as an operator on $L^2(\nu^{(n)})$,
++Let $a_1,\dots,a_n$ be independent random variables with the distribution $\lambda$, and let $D^{(n)}$ be the set of their values. We show that the probability of (a), (b), (c), and, for every fixed $\eps>0$, the probability of (d) and (e) with $\eps$ in the place of $\eps_n$, tends to $1$ as $n\to\infty$. This is sufficient.
++
++(a) We have $\lambda((-\frac1n,\frac1n))=O(n^{-3})$ and $\lambda(\{|b|>n^2\})=O(n^{-2})$. As $p$ is bounded, $|a_1-a_2|<n^{-3}$ has the probability $O(n^{-3})$. There are $n$ points and less than $n^2$ pairs.
++
++(b) By Lemma~\ref{lem:limit}, $\int v\,d\lambda=\overline{F_\lambda(0)}=0$; moreover $\int w\,d\lambda=0$ and $\int|v|^2\,d\lambda=\int w^2\,d\lambda=1$. So the bounds for the means of $w$ and $v$ follow from Chebyshev's inequality, and the bound for the mean of $w^2$ follows from the weak law of large numbers.
++
++(c) For a fixed $t$ the probability that the left-hand side is greater than $\frac12n^{-1/8}$ is at most $4\exp(-cn^{3/4})$ with an absolute constant $c>0$, by Hoeffding's inequality. We apply this to the points of a net of step $n^{-3}$ in $[0,\exp(\sqrt n)]$. The number of these points is $O(n^3\exp(\sqrt n))$. If (a) holds, then between two neighbouring points of the net the first function changes by at most $n^{-3}\cdot n^2$ and the second one by at most $2n^{-3}$.
++
++(d) This is the Glivenko--Cantelli theorem.
++
++(e) For fixed $x$ we apply the law of large numbers. The uniformity follows from the estimates $|H_\nu(x)-H_\nu(x')|\le|x-x'|$, which holds because $|w(a)a|=1$, and $|F_\nu(x)-F_\nu(x')|\le\int\min(2,|x-x'||a|)\,d\nu(a)$; the expectation of the last integral tends to $0$ as $|x-x'|\to0$.
++\end{proof}
++
++\subsection{The blocks}
++Let $D=D^{(n)}$ be one of the sets from Lemma~\ref{lem:points} and let $\nu=\nu_D$. Let $m=1$ and put for $a\in D$
++\begin{equation}\label{eq:block4}
++B(a)=a\,\overline{v(a)},\qquad G(a)=\frac1a,\qquad\Delta(a)=0 .
++\end{equation}
++We write $M^{(n)}$ and $e^{(n)}$ for the matrix and the profile of this block.
++
++\begin{lemma}\label{lem:block4}
++Let $n$ be sufficiently large. For $a,b\in D^{(n)}$, $a\ne b$, we have $M^{(n)}(a,b)=\overline{v(a)}/b$. Moreover, $\|M^{(n)}\|\le3$, $|H_\nu|\le2$, the defect of the block is at most $6n^{-1/3}$, and
++\begin{equation}\label{eq:eF}
++\bigl|e^{(n)}(x)-F_\nu(x)H_\nu(x)\bigr|\le\frac2n\qquad(x\in\R).
++\end{equation}
++Let $\ell^{(n)}=(2\max_{a\in D^{(n)}}|a|)^{-1}$. Then
++\begin{equation}\label{eq:supF}
++\sup_{0<\ell\le\ell^{(n)}}\ \sup_{N\ge1}\ \frac1N\sum_{k=0}^{N-1}|F_\nu(k\ell)|^2\to0\qquad(n\to\infty).
++\end{equation}
++\end{lemma}
++
++\begin{proof}
++The function \eqref{eq:kappablock} is $a\,\overline{v(a)}(\frac1b-\frac1a)=(a-b)\,\overline{v(a)}/b$. This gives the formula for $M^{(n)}$. The kernel $\overline{v(a)}w(b)$ has the value $\overline{v(a)}w(a)$ on the diagonal. So, as an operator on $L^2(\nu)$,
+ \begin{equation}\label{eq:Mop}
+-M^{(n)}=(\cdot,v)v+\frac1{n-1}\bigl((\cdot,1)1-I\bigr).
++M^{(n)}=(\cdot,v)w-\tfrac1nT,\qquad Tf=\bar vwf .
+ \end{equation}
+-The unit vectors $v$ and $1$ are orthogonal in $L^2(\nu^{(n)})$. So $M^{(n)}$ is self-adjoint, and its eigenvalues belong to the set $\{1-\frac1{n-1},0,-\frac1{n-1}\}$. Hence $\|M^{(n)}\|\le1$. Let $\phi_x(a)=e^{ixa}$. By \eqref{eq:Mop}
++Hence $\|M^{(n)}\|\le\|w\|+\frac1n\max_D|w|\le\sqrt2+1\le3$, and $|H_\nu|\le\|w\|\le2$. We have $M^{(n)}1=(\int\bar v\,d\nu)w-\frac1n\bar vw$ and $(M^{(n)})^*1=(\int w\,d\nu)v-\frac1nvw$. So the defect is at most $(\sqrt2+1)n^{-1/3}+2\sqrt2\,n^{-1}\le6n^{-1/3}$. Let $\phi_x(a)=e^{ixa}$. By \eqref{eq:Mop}
+ \[
+-e^{(n)}(x)=(M^{(n)}\phi_x,\phi_x)=|(\phi_x,v)|^2+\frac1{n-1}\bigl(|(\phi_x,1)|^2-1\bigr),
++e^{(n)}(x)=(M^{(n)}\phi_x,\phi_x)=(\phi_x,v)(w,\phi_x)-\frac1n\int\bar vw\,d\nu=F_\nu(x)H_\nu(x)-\frac1n\int\bar vw\,d\nu,
+ \]
+-and $|(\phi_x,v)|=|F_n(x)|$. This proves \eqref{eq:eF}.
++and the last integral is at most $2$ in absolute value. This proves \eqref{eq:eF}.
+ 
+-(b) As $v(b)/(1+b^2)=(b-i)^{-2}$, we have $F(x)=\frac1\pi\int_{\R}e^{-ixb}(b-i)^{-2}\,db$. If $x\ge0$, then $|e^{-ixb}|\le1$ in the lower half-plane, where the integrand is analytic, and we can close the contour there. The value of the integral is $0$. If $x<0$, we close the contour in the upper half-plane. The residue at the double pole $b=i$ is $-ixe^{x}$, so that $F(x)=\frac1\pi\cdot2\pi i\cdot(-ixe^x)=2xe^x$.
+-
+-For the second assertion put $\Psi_x(s)=v(-\cot\pi s)\,e^{ix\cot\pi s}=e^{-2\pi is+ix\cot\pi s}$, $0<s<1$. The substitution $b=-\cot\pi s$ gives $F(x)=\int_0^1\Psi_x(s)\,ds$, and $F_n(x)=\frac1n\sum_{k=1}^n\Psi_x((k-\frac12)/n)$ is a Riemann sum for this integral. Let $Q>0$ and $0<\eps<1/4$. The functions $\Psi_x$, $|x|\le Q$, are equicontinuous on $[\eps,1-\eps]$. So the parts of the Riemann sums that belong to $[\eps,1-\eps]$ converge to the integrals over $[\eps,1-\eps]$, uniformly for $|x|\le Q$. The rest of the sum is at most $2\eps+2/n$, and the rest of the integral is at most $2\eps$. Since $\eps$ is arbitrary, the assertion follows.
+-
+-(c) Let $Q\ge1$, $0<\ell\le\ell^{(n)}$ and $N\ge1$. If $N\ell\le Q$, then the mean in question is at most $\sup_{[0,Q]}|F_n|^2$. Let $N\ell>Q$. Since $\ell\le\ell^{(n)}$, we have $\ell|a-b|\le1$ for $a,b\in D^{(n)}$, and the inequality for the geometric sum used in Step~7 of Section~\ref{s:glue} gives
++To prove \eqref{eq:supF}, let $Q\ge1$, $0<\ell\le\ell^{(n)}$ and $N\ge1$. If $N\ell\le Q$, then the mean in question is at most $\sup_{[0,Q]}|F_\nu|^2$. Let $N\ell>Q$. Since $\ell\le\ell^{(n)}$, we have $\ell|a-b|\le1$ for $a,b\in D^{(n)}$, and the inequality for the geometric sum used in Step~7 of Section~\ref{s:glue} gives
+ \begin{align*}
+-\frac1N\sum_{k=0}^{N-1}|F_n(k\ell)|^2&=\iint\overline{v(a)}v(b)\,\frac1N\sum_{k=0}^{N-1}e^{ik\ell(a-b)}\,d\nu^{(n)}(a)\,d\nu^{(n)}(b)\\
+-&\le\iint\min\Bigl(1,\frac{\pi}{N\ell|a-b|}\Bigr)d\nu^{(n)}(a)\,d\nu^{(n)}(b)\\
+-&\le\sup_{a\in\R}\nu^{(n)}\bigl([a-Q^{-1/2},a+Q^{-1/2}]\bigr)+\pi Q^{-1/2} .
++\frac1N\sum_{k=0}^{N-1}|F_\nu(k\ell)|^2&=\iint\overline{v(a)}v(b)\,\frac1N\sum_{k=0}^{N-1}e^{ik\ell(a-b)}\,d\nu(a)\,d\nu(b)\\
++&\le\iint\min\Bigl(1,\frac{\pi}{N\ell|a-b|}\Bigr)d\nu(a)\,d\nu(b)\\
++&\le\sup_{a\in\R}\nu\bigl([a-Q^{-1/2},a+Q^{-1/2}]\bigr)+\pi Q^{-1/2} .
+ \end{align*}
+-An interval $I$ that contains $q$ points of $D^{(n)}$ satisfies $\lambda(I)\ge(q-1)/n$, and $\lambda(I)\le|I|/\pi$. So $\nu^{(n)}(I)=q/n\le|I|/\pi+1/n$. In both cases the mean is at most
++By Lemma~\ref{lem:points}(d) and because of $p\le\frac1{2\pi}$ we have $\nu(I)\le|I|/(2\pi)+\eps_n$ for every interval $I$. In both cases the mean is at most
+ \[
+-\sup_{0\le x\le Q}|F_n(x)|^2+\frac1n+(\pi+1)Q^{-1/2} .
++\sup_{0\le x\le Q}|F_\nu(x)|^2+\eps_n+(\pi+1)Q^{-1/2} .
+ \]
+-By (b) the first term tends to $0$ as $n\to\infty$, for every fixed $Q$. Let first $n\to\infty$ and then $Q\to\infty$.
++By Lemma~\ref{lem:points}(e) and Lemma~\ref{lem:limit} the first term tends to $0$ as $n\to\infty$, for every fixed $Q$. Let first $n\to\infty$ and then $Q\to\infty$.
+ \end{proof}
+ 
+ \subsection{Proof of Theorem~\ref{thm:onesided}}
+-Let $\fb_j$ be the block \eqref{eq:block4} with $n=j+1$. By Lemma~\ref{lem:block4}(a) these blocks are balanced and $\Lambda\le1$. We choose scales $\ell_j=1/N_j$ with $N_j\in\N$ that satisfy \eqref{eq:small}. Let $\mu$ and $X$ be the measure and the operator from Theorem~\ref{thm:glue}. Then $\mu$ has no atoms and is singular, and $\rank(XU-UX)\le4$, since $m=2$. By Lemma~\ref{lem:raise}, for every $r\ge4$ there is a Hilbert--Schmidt operator $Y$ such that the commutator of $X+Y$ with $U$ has rank $r$ and the averages of $X+Y$ have the same limits as those of $X$. So it suffices to consider the averages of $X$.
++Let $n_j=100^jn_0$ with a large number $n_0\in\N$, and let $\fb_j$ be the block \eqref{eq:block4} with $n=n_j$. We write $D_j$ and $\nu_j$ for its set of points and for the uniform measure on it. By Lemma~\ref{lem:points}(a) condition \eqref{eq:L} is satisfied with $L_j=n_j^3$. Let $N_0=1$, $\ell_0=1$ and $\ell_j=1/N_j$, where $N_j$ is the smallest integer for which \eqref{eq:small} holds. Since \eqref{eq:small} means that $N_j\ge c^2\,4^jL_j^4N_{j-1}^2/w_j$ with $c=40$, we have
++\[
++N_j\le2c^2\,4^j\,n_j^{12}\,n_1n_2\cdots n_{j-1}\,N_{j-1}^2,\qquad\log N_j\le C(1+\log n_0)\,2^j
++\]
++with an absolute constant $C$; the second inequality follows from the first one by induction. Therefore, if $n_0$ is large enough, then for all $j\ge1$ the defect of $\fb_j$ is at most $2^{-j}$ and
++\begin{equation}\label{eq:window}
++(j+1)N_{j+1}\le\exp(\sqrt{n_j}).
++\end{equation}
++Let $\mu$ and $X$ be the measure and the operator from Theorem~\ref{thm:glue}. Then $\Lambda\le3$, the measure $\mu$ is singular, and $\rank(XU-UX)\le3$, since $m=1$.
++
++\emph{The Fourier coefficients of $\mu$.} Let $n\ge N_1$, and choose $j$ with $jN_j\le n<(j+1)N_{j+1}$. Then
++\[
++\Bigl|\int z^n\,d\mu\Bigr|=\prod_{k\ge1}\Bigl|\int e^{in\ell_ka}\,d\nu_k(a)\Bigr|\le\Bigl|\int e^{ita}\,d\nu_j(a)\Bigr|,\qquad t=\frac n{N_j}.
++\]
++By \eqref{eq:window}, $j\le t\le\exp(\sqrt{n_j})$. So by Lemma~\ref{lem:points}(c) the right-hand side is at most $n_j^{-1/8}+je^{-j}$. Hence $\int z^n\,d\mu\to0$ as $n\to\infty$, and also as $n\to-\infty$.
+ 
+-\emph{Future.} By \eqref{eq:L} and \eqref{eq:cons}, $\ell_j|a|\le L_j\ell_j\le1/c<1/2$ for $a\in D_j$, so that $\ell_j\le\ell^{(j+1)}$. Since $0\le\tau_j(n)\le1$, it follows from \eqref{eq:aj}, \eqref{eq:eF} and Lemma~\ref{lem:block4}(c) that
++\emph{Future.} By \eqref{eq:L} and \eqref{eq:cons}, $\ell_j|a|\le L_j\ell_j\le1/c<1/2$ for $a\in D_j$, so that $\ell_j\le\ell^{(n_j)}$. Since $0\le\tau_j(n)\le1$ and $|H_{\nu_j}|\le2$, it follows from \eqref{eq:aj}, \eqref{eq:eF}, the Cauchy--Schwarz inequality and \eqref{eq:supF} that
+ \[
+-\sup_{N\ge1}|a_j^+(N)|\le\sup_{N\ge1}\frac1N\sum_{n=0}^{N-1}|F_{j+1}(n\ell_j)|^2+\frac1j\to0\qquad(j\to\infty).
++\sup_{N\ge1}|a_j^+(N)|\le2\,\sup_{N\ge1}\Bigl(\frac1N\sum_{n=0}^{N-1}|F_{\nu_j}(n\ell_j)|^2\Bigr)^{1/2}+\frac2{n_j}\to0\qquad(j\to\infty).
+ \]
+ As $j(N)\to\infty$, \eqref{eq:avformula} shows that $A_N^+(X)\to0$.
+ 
+-\emph{Past.} We apply Theorem~\ref{thm:glue}(d) with $\rho=1$, $N=N_j$ and with $\rho=2$, $N=2N_j$. By \eqref{eq:eF} and Lemma~\ref{lem:block4}(b), $e_j(-x)\to|F(-x)|^2=4x^2e^{-2x}$ uniformly on $[0,\rho]$. Hence $A_{N_j}^-(X)\to-ih(1)U^{-1}$ and $A_{2N_j}^-(X)\to-ih(2)U^{-1}$, where
++\emph{Past.} We apply Theorem~\ref{thm:glue}(d) with $\rho=1$, $N=N_j$ and with $\rho=4$, $N=4N_j$. By \eqref{eq:eF}, Lemma~\ref{lem:points}(e) and Lemma~\ref{lem:limit}, $e_j(-x)\to F_\lambda(-x)H_\lambda(-x)=-\frac{2i}3(x^4-6x^3+6x^2)e^{-2x}$ uniformly on $[0,\rho]$. The mean of the limit over $[0,\rho]$ is
+ \[
+-h(\rho)=\frac1\rho\int_0^\rho4x^2e^{-2x}\,dx=\frac{1-(2\rho^2+2\rho+1)e^{-2\rho}}\rho .
++-\frac{2i}{3\rho}\int_0^\rho(x^4-6x^3+6x^2)e^{-2x}\,dx=-\frac i3\,\rho^2(4-\rho)e^{-2\rho} .
+ \]
+-Now $h(1)=1-5e^{-2}<0.33$ and $h(2)=\frac12(1-13e^{-4})>0.38$. So $A_N^-(X)$ has two different limit points, and it does not converge. \qed
++It is equal to $-ie^{-2}$ for $\rho=1$ and to $0$ for $\rho=4$. Hence $A_{N_j}^-(X)\to-e^{-2}U^{-1}$ and $A_{4N_j}^-(X)\to0$.
++
++\emph{The rank.} Since $A_N^-(X)-A_N^+(X)$ does not tend to zero, Theorem~\ref{thm:Be} shows that the rank of $XU-UX$ is at least three. So it is equal to three. For $r>3$ we replace $X$ by $X+Y$ with the operator $Y$ from Lemma~\ref{lem:raise}; the averages of $X+Y$ have the same limits as those of $X$. \qed
+ 
+ \begin{remark}\label{rem:Abel}
+ The averages \eqref{eq:averages} can be replaced by the Abel means $(1-s)\sum_{n\ge0}s^nU^{\mp n}XU^{\pm n}$, $s\to1-$. If a sequence of numbers has a Ces\`aro limit, then it has the same Abel limit. The converse holds for bounded sequences, by a theorem of Hardy and Littlewood; see \cite[Chapter~VII]{H}. So for the operators in Theorems~\ref{thm:main} and~\ref{thm:onesided} the Abel means of \eqref{eq:seq} have no weak limit. In Theorem~\ref{thm:onesided} the Abel means converge in the direction of the future, and they do not converge in the direction of the past.

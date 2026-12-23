@@ -9,30 +9,35 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{definition}
-\newtheorem{definition}[theorem]{Definition}
-\newtheorem{question}[theorem]{Question}
 \newtheorem{problem}[theorem]{Problem}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \numberwithin{equation}{section}
 
 \newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\D}{\mathbb{D}}
 \newcommand{\eps}{\varepsilon}
 \newcommand{\dd}{\,d}
 \newcommand{\Ac}{\widetilde{A}}
 \newcommand{\mes}{\operatorname{mes}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\cA}{\mathcal{A}}
 \raggedbottom
+\emergencystretch=1.5em
 
 \begin{document}
 
 \title[A transport proof of the sharp dilation inequality]{A transport proof of the one-dimensional sharp dilation inequality and an obstruction for transference plans}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Version 4, 22 December 2026}
 
 \subjclass[2020]{Primary 60E15, 52A40; Secondary 26D15, 49Q22}
-\keywords{Dilation inequality, $\kappa$-concave measures, log-concave measures, transport maps, transference plans, Knothe map, localization}
+\keywords{Dilation inequality, $\kappa$-concave measures, log-concave measures, transport maps, transference plans, Knothe map, Brenier map, Monge's problem, transport rays, localization}
 
 \begin{abstract}
-For a Borel subset $A$ of a convex set $K$ and $\delta\in(0,1)$, let $A_\delta$ be the set of points $x\in A$ such that $A$ occupies at least the proportion $1-\delta$ of every segment in $K$ that contains $x$. Bobkov and Nazarov proved the sharp dilation inequality $\mu(A)\ge(\delta\mu(A_\delta)^\kappa+1-\delta)^{1/\kappa}$ for $\kappa$-concave probability measures $\mu$, $-\infty<\kappa\le1$, by localization, and remarked that it is not known whether sharp dilation-type inequalities can be reached by suitable transference plans, even in dimension one. We show that in dimension one they can. Let $T$ be the monotone plan, as in Bobkov's transference-plan arguments, from the normalized restriction of $\mu$ to the closed core of $A_\delta$ onto $\mu$. The $\delta$-property of the points of the core on the initial pieces of their own transport segments implies the sharp inequality. Apart from the core itself and the fact that it lies in $A$ up to a null set, the plan supplies all the information about $A$ that is used, the decomposition of the complement of the core (at the points to which it sends the endpoints of the gaps) and the orientation of each one-sided estimate; each piece is estimated through the increasing map from the extremal measure of Bobkov and Nazarov to the normalized restriction of $\mu$ to a half-line or to the reflection of this restriction. The information cannot be weakened to the $\delta$-property along whole transport segments, which is what Bobkov's arguments use: for $\kappa=0$, the exponential measure on a half-line and every $\delta\in(0,1)$ we construct sets $A\supset C$, where $C$ is the source set of the plan, that have this property, while $\mu(A)<\mu(C)^\delta$. Nor can the estimate be carried by Bobkov's Jacobian estimate along the interpolations of the plan, even with times of locally bounded variation that depend on the point and are chosen with knowledge of $A$: for $\kappa=0$ an interval-certified example with one gap shows this. We also give a proof in dimension one with one increasing map for each side of each gap, and, for Knothe plans in the plane, the sharp bound for a class of sets.
+For a Borel subset $A$ of a convex set $K$ and $\delta\in(0,1)$, let $A_\delta$ be the set of points $x\in A$ such that $A$ occupies at least the proportion $1-\delta$ of every segment in $K$ that contains $x$. Bobkov and Nazarov proved the sharp dilation inequality $\mu(A)\ge(\delta\mu(A_\delta)^\kappa+1-\delta)^{1/\kappa}$ for $\kappa$-concave probability measures $\mu$, $-\infty<\kappa\le1$, by localization, and remarked that it is not known whether sharp inequalities can be reached by suitable transference plans, even in dimension one. In such an argument a map $T$ pushes the normalized restriction of $\mu$ to a set $C\subset A_\delta$ forward to $\mu$, and one uses the density of $A$ on the segments between $x\in C$ and $T(x)$. Suppose that $A\supset C$ has density at least $1-\delta$ on all initial pieces $[x,y]$ of these segments. Does this imply the sharp inequality with $\mu(C)$ in place of $\mu(A_\delta)$? In dimension one we prove this for the increasing map. In every dimension $n\ge2$ it is false for the Knothe map and for the Brenier map, already for the uniform measure on a cube, but it is true for Monge's map, the optimal map for the cost $|x-y|$ that is monotone on transport rays; here $\mu$ is any $\kappa$-concave measure, without smoothness or moment conditions. So in every dimension one transference plan gives the sharp inequality; for $n\ge2$, however, the proof decomposes $\mu$ into the transport rays, which are Klartag's needles, so it is also a localization argument. A proof without needles remains open. On the line the density on whole segments, which is the information used in Bobkov's arguments, does not suffice for any $\kappa$-concave measure with a density. We also give a second proof of the sharp inequality in dimension one, by increasing maps from an extremal measure, and a sharp bound for a class of Knothe maps in the plane.
 \end{abstract}
 
 \maketitle
@@ -46,7 +51,7 @@ A_\delta=\bigl\{x\in A:\ \mes(A\cap\Delta)\ge(1-\delta)\mes(\Delta)\ \text{for e
 \end{equation}
 where $\mes$ denotes one-dimensional Lebesgue measure on the segment $\Delta$ \cite[p.~54]{BN}. As in \cite[\S2, p.~57]{BN}, the intervals are the closed segments $[a,b]$ joining two points $a,b\in K$, and a degenerate segment carries the Dirac measure, so that for it the condition only says that $x\in A$. It suffices to consider the segments that have $x$ as an endpoint \cite[Remark in \S1]{NSV}, \cite[p.~57]{BN}. For example, if $A$ is the complement in $K$ of an open, convex, centrally symmetric set $B\subset K$, then $A_\delta=K\setminus(\frac2\delta-1)B$ \cite[p.~54]{BN}.
 
-For $u,v\ge0$, $t\in(0,1)$ and $\kappa\in[-\infty,1]$ let $M_\kappa(u,v;t)=(tu^\kappa+(1-t)v^\kappa)^{1/\kappa}$ if $\kappa\notin\{0,-\infty\}$, $M_0(u,v;t)=u^tv^{1-t}$ and $M_{-\infty}(u,v;t)=\min\{u,v\}$; for $\kappa<0$ we put $M_\kappa(u,v;t)=0$ if $uv=0$. The function $M_\kappa(\cdot,\cdot;t)$ is positively homogeneous of degree one. A probability measure $\mu$ on $\R^n$ is called \emph{$\kappa$-concave} if
+For $u,v\ge0$, $t\in(0,1)$ and $\kappa\in[-\infty,\infty]$ let $M_\kappa(u,v;t)=(tu^\kappa+(1-t)v^\kappa)^{1/\kappa}$ if $\kappa\notin\{0,\pm\infty\}$, $M_0(u,v;t)=u^tv^{1-t}$, $M_{-\infty}(u,v;t)=\min\{u,v\}$ and $M_\infty(u,v;t)=\max\{u,v\}$; for $\kappa<0$ we put $M_\kappa(u,v;t)=0$ if $uv=0$. The function $M_\kappa(\cdot,\cdot;t)$ is positively homogeneous of degree one. A probability measure $\mu$ on $\R^n$ is called \emph{$\kappa$-concave} if
 \begin{equation}\label{eq:kconc}
 \mu_*\bigl(tX+(1-t)Y\bigr)\ \ge\ M_\kappa\bigl(\mu(X),\mu(Y);t\bigr)
 \end{equation}
@@ -66,21 +71,19 @@ Let $\mu$ be a $\kappa$-concave probability measure on $\R^n$, $-\infty<\kappa\l
 
 For $\kappa=0$, \eqref{eq:main} reads $\mu(A)\ge\mu(A_\delta)^\delta$; this is the theorem of Nazarov, Sodin and Volberg \cite[\S1]{NSV}, proved there for the uniform measure on a convex body and for log-concave measures. The sharp form for all $\kappa$ was asked for by Bobkov \cite[p.~1080]{Bob07} and proved by Bobkov and Nazarov \cite{BN} and, independently, by Fradelizi \cite[Theorem~1]{Fra}, in an equivalent form for $s$-concave measures. The cases $\delta=0$ and $\delta=1$ are trivial \cite[pp.~57--58]{BN}. The function $\varphi_{\kappa,\delta}$ cannot be improved: equality holds for an explicit one-dimensional measure $\nu_\kappa$ and half-lines \cite[\S6]{BN}; see Lemma~\ref{lem:model}(d) below.
 
-All proofs of \eqref{eq:main} that we know of use localization. Nazarov, Sodin and Volberg \cite{NSV} reduce the problem to dimension one by a bisection (needle) argument and prove the one-dimensional lemma in their Appendix. There they decompose the complement of the core into intervals. The \emph{regular} intervals, on which the density is monotone, are treated by an integration by parts. The (at most one) \emph{exceptional} interval, which contains the mode of the density, is treated by a surgery of the set, followed by the decreasing rearrangement of the density and a comparison with an exponential density. Bobkov and Nazarov \cite{BN} reduce the problem to dimension one by the Lov\'asz--Simonovits localization lemma \cite{LS} (\cite[Lemmas~3.2 and~3.3]{BN}). They then isolate the interval argument of \cite{NSV} for unimodal densities (\cite[Proposition~4.1 and Lemma~4.2]{BN}), show that the decreasing rearrangement preserves $\kappa$-concavity (\cite[\S5]{BN}), and conclude with a transport step for half-lines (\cite[Lemma~6.1]{BN}; see Lemma~\ref{lem:T} below). Fradelizi \cite[\S4]{Fra} uses the localization theorem of Fradelizi and Gu\'edon \cite{FG}. For $s\le\frac12$ it reduces the problem to one-dimensional measures that are $s$-affine on a segment, and the one-dimensional step then uses only the monotonicity of their densities; for $\frac12<s\le1$ he refers to the one-dimensional argument of \cite{NSV}. Klartag's needle decomposition \cite{Kla}, obtained from an $L^1$ optimal transport problem, can replace the localization lemma. Tsuji \cite{Tsu} uses it for dilation inequalities on weighted Riemannian manifolds, and in his one-dimensional step he again relies on the decreasing rearrangement of \cite{NSV,BN} \cite[Remark~4.2]{Tsu}.
+All proofs of \eqref{eq:main} that we know use localization (compare the comment after Theorem~1.3 in \cite{BM}, where \eqref{eq:main} is extended to infinite dimension). Nazarov, Sodin and Volberg \cite{NSV} reduce the problem to dimension one by a bisection (needle) argument and prove the one-dimensional lemma in their Appendix. There they decompose the complement of the core into intervals. The \emph{regular} intervals, on which the density is monotone, are treated by an integration by parts. The (at most one) \emph{exceptional} interval, which contains the mode of the density, is treated by a surgery of the set, followed by the decreasing rearrangement of the density and a comparison with an exponential density. Bobkov and Nazarov \cite{BN} reduce the problem to dimension one by the Lov\'asz--Simonovits localization lemma \cite{LS} (\cite[Lemmas~3.2 and~3.3]{BN}). They then isolate the interval argument of \cite{NSV} for unimodal densities (\cite[Proposition~4.1 and Lemma~4.2]{BN}), show that the decreasing rearrangement preserves $\kappa$-concavity (\cite[\S5]{BN}), and conclude with a transport step for half-lines (\cite[Lemma~6.1]{BN}; see Lemma~\ref{lem:T} below). Fradelizi \cite[\S4]{Fra} uses the localization theorem of Fradelizi and Gu\'edon \cite{FG}. For $s\le\frac12$ it reduces the problem to one-dimensional measures that are $s$-affine on a segment, and the one-dimensional step then uses only the monotonicity of their densities; for $\frac12<s\le1$ he refers to the one-dimensional argument of \cite{NSV}. Klartag's needle decomposition \cite{Kla}, obtained from an $L^1$ optimal transport problem, can replace the localization lemma. Klartag states the sharp inequality also on weighted Riemannian manifolds of class $\mathrm{CD}(0,N)$ \cite[\S5.3, (2)]{Kla}; see Remark~\ref{rem:monge-loc}(c). Tsuji \cite{Tsu} uses the needles for further dilation inequalities on manifolds, and for the sharp inequality he again relies on the decreasing rearrangement of \cite{NSV,BN} in the one-dimensional step \cite[Remark~4.2]{Tsu}.
 
 \subsection{The question}\label{sec:intro-question}
-Bobkov \cite{Bob03,Bob07} obtained weaker forms of \eqref{eq:main} by transference plans; see \S\ref{sec:intro-BB}. In the introduction of \cite{BN} (\S1, p.~56) Bobkov and Nazarov write:
+Bobkov \cite{Bob03,Bob07} obtained weaker forms of \eqref{eq:main} by transference plans. This method goes back to Knothe \cite{Kno} and was developed by Bourgain \cite{Bou}. After recalling it, Bobkov and Nazarov write in the introduction of \cite{BN} (\S1, p.~56):
 \begin{quote}
-Using a transportation argument, somewhat weaker forms of (1.2)--(1.3) and (1.5), including suitable functional formulations, similar to (1.6), were derived in [1--2]. The transport approach, interesting in itself, goes back to the work of H.~Knothe [12] about certain generalizations of the Brunn--Minkowski inequality. J.~Bourgain [5] developed it to study large deviations of polynomials over high-dimensional convex bodies. As it turned out, basic ideas in this approach may properly be adapted to the full range in the hierarchy of convex measures and allow one to involve general functionals rather than polynomials, only.
-
 It is, however, not known whether one may reach sharp dilation-type inequalities by virtue of suitable transference plans, even in dimension one. Instead, here we apply the Lov\'asz--Simonovits localization lemma and with some modifications involve the arguments, proposed in [15] for the log-concave case in dimension one.
 \end{quote}
-In this quotation, [1], [2], [5], [12] and [15] are \cite{Bob03}, \cite{Bob07}, \cite{Bou}, \cite{Kno} and \cite{NSV}; (1.5) of \cite{BN} is our \eqref{eq:main}, (1.2) and (1.3) of \cite{BN} are its cases $\kappa=0$ and $\kappa=\frac1n$ (normalized Lebesgue measure on a convex body), and (1.6) of \cite{BN} is a functional form of it.
+Here [15] is \cite{NSV}. The same question appears in Bobkov's papers. In \cite[Remark~2.3, p.~156]{Bob03}, after quoting the sharp inequality of \cite{NSV} and Gu\'edon's sharp inequality for symmetric convex sets, he writes: ``We do not know whether the argument based on the transference plans can appropriately be modified to reach the sharp forms (2.9)-(2.10).'' In \cite[\S4, p.~1080]{Bob07}, after his Theorem~4.1 (inequality \eqref{eq:Bob07} below): ``Although (4.2) is somewhat weaker, we do not know whether the more general inequality (4.1) can be sharpened in a similar manner as $\mu(F)\ge(\delta\mu(F_\delta)^\kappa+(1-\delta))^{1/\kappa}$.'' Since \eqref{eq:main} is a theorem, the question is about the method.
 
-The same question appears in Bobkov's papers. In \cite[Remark~2.3, p.~156]{Bob03}, after quoting the sharp inequality of \cite{NSV} and Gu\'edon's sharp inequality for symmetric convex sets, he writes: ``We do not know whether the argument based on the transference plans can appropriately be modified to reach the sharp forms (2.9)-(2.10).'' In \cite[\S4, p.~1080]{Bob07}, after his Theorem~4.1 (inequality \eqref{eq:Bob07} below): ``Although (4.2) is somewhat weaker, we do not know whether the more general inequality (4.1) can be sharpened in a similar manner as $\mu(F)\ge(\delta\mu(F_\delta)^\kappa+(1-\delta))^{1/\kappa}$.'' Nazarov, Sodin and Volberg also invite a different proof of their one-dimensional lemma: they ``offer such a reader to try to prove the lemma by himself before reading our proof in the Appendix in the hope that he might be able to come up with a nicer proof than that of ours, which, though completely natural, lacks in elegance'' \cite[\S1, p.~4 of the arXiv version]{NSV}.
+\subsection{Transference plans and the information that they use}\label{sec:intro-BB}
+Let $\mu$ be a $\kappa$-concave probability measure on $\R^n$ that has a density, let $K$ be its supporting convex set, let $C\subset K$ be a Borel set with $\mu(C)>0$, and let $\mu_C=\mu(\,\cdot\cap C)/\mu(C)$ be the normalized restriction of $\mu$ to $C$. We consider Borel maps $T\colon C\to\overline K$ that push $\mu_C$ forward to $\mu$. Two classical examples are the following. The \emph{Knothe map} \cite{Kno} is the triangular map $T(x)=(T_1(x_1),T_2(x_1,x_2),\dots,T_n(x_1,\dots,x_n))$ for which every $T_i$ is nondecreasing in $x_i$. The \emph{Brenier map} \cite{Bre,McC} is the gradient of a convex function; if $\mu$ has finite second moments, it is the optimal map for the cost $|x-y|^2$. Both are unique up to $\mu_C$-null sets, and in dimension one both coincide with the increasing map. A third classical map, which is optimal for the cost $|x-y|$, is considered in \S\ref{sec:intro-monge}.
 
-\subsection{Bobkov's transference-plan method}\label{sec:intro-BB}
-The method goes back to Knothe \cite{Kno} and was developed by Bourgain \cite{Bou}. In the form of \cite[proof of Theorem~4.1]{Bob07} (see \cite[proof of Theorem~2.1]{Bob03} for $\kappa=0$) it runs as follows. Let $F\subset K$ be a Borel set and let $G\supset F$ be open. Take a regular set $C\subset K$ (for instance a finite union of open balls) with $\mu(C\cap F_\delta)>0$, let $\mu_C=\mu(\cdot\cap C)/\mu(C)$ be the normalized restriction of $\mu$ to $C$, and let $T\colon C\to K$ be the triangular (Knothe) map that pushes $\mu_C$ forward to $\mu$. For $t\in(0,1)$ put $T_t(x)=tx+(1-t)T(x)$. The $\kappa$-concavity of the density of $\mu$ and an estimate of the Jacobian of $T_t$ give \cite[(4.4)--(4.7)]{Bob07}
+In the form of \cite[proof of Theorem~4.1]{Bob07} (see \cite[proof of Theorem~2.1]{Bob03} for $\kappa=0$) the method runs as follows. Let $F\subset K$ be a Borel set and let $G\supset F$ be open. Take a regular set $C\subset K$ (for instance a finite union of open balls) with $\mu(C\cap F_\delta)>0$, and let $T$ be the Knothe map from $\mu_C$ to $\mu$. For $t\in(0,1)$ put $T_t(x)=tx+(1-t)T(x)$. The $\kappa$-concavity of the density of $\mu$ and an estimate of the Jacobian of $T_t$ give \cite[(4.4)--(4.7)]{Bob07}
 \[
 \mu(G)\ \ge\ M_\kappa\bigl(1,\mu(C)^{-1};t\bigr)\,\mu\bigl(\{x\in C:\ T_t(x)\in G\}\bigr).
 \]
@@ -90,30 +93,43 @@ For $x\in C\cap G_\delta$, the definition of $G_\delta$ applied to the segment j
 \end{equation}
 Since $c\le1-\delta$ and $t\ge\delta$, this is weaker than \eqref{eq:main}. The same argument works with other measure-preserving maps, for example the Brenier map \cite[Remark~2.2]{Bob03}, and for convex $F$ and $\kappa=0$ a tensorization argument recovers the sharp bound $\mu(F)\ge\mu(F_\delta)^\delta$ from \eqref{eq:Bob07} \cite[p.~1080]{Bob07}.
 
-Once the plan $T$ is fixed, the only information about the set that enters this argument is the $\delta$-property along the segments of the plan, together with the $\kappa$-concavity of $\mu$. In \S\ref{sec:obstruction} we formalize this information as condition \eqref{eq:HT} and show that for $\kappa=0$ it does not imply the inequality $\mu(A)\ge\varphi_{0,\delta}(\mu(C))$, which is what this argument would need in order to give \eqref{eq:main} (Theorem~\ref{thm:P7}; other values of $\kappa$ are open, Problem~\ref{prob:other-kappa}). In \S\ref{sec:single} we show that in dimension one the $\delta$-property on the initial pieces of the same segments does imply it, for every $\kappa$ (Theorem~\ref{thm:R}).
+Once the map $T$ is fixed, the only information about the set that enters this argument is its density on the segments $[x,T(x)]$, together with the $\kappa$-concavity of $\mu$. We consider two forms of this information for a Borel set $A$ with $C\subset A\subset K$. The first one concerns the whole segments, as in \cite{Bob03,Bob07}:
+\begin{equation*}\label{eq:HT}\tag{H$_T$}
+\mes\bigl(A\cap[x,T(x)]\bigr)\ \ge\ (1-\delta)\,|x-T(x)|\qquad\text{for }\mu_C\text{-almost every }x\in C .
+\end{equation*}
+The second one concerns all their initial pieces:
+\begin{equation*}\label{eq:I2}\tag{I$_T$}
+\mes\bigl(A\cap[x,y]\bigr)\ \ge\ (1-\delta)\,|x-y|\qquad\text{for all }x\in C\text{ and all }y\in K\cap[x,T(x)],\ y\ne x .
+\end{equation*}
+(If $n=1$, then $K$ may be unbounded and $T(x)$ may be an infinite endpoint of $K$; then $[x,T(x)]$ is a half-line.) If $C\subset A_\delta$, then \eqref{eq:I2} holds for every map $T$, because $[x,y]$ is a segment in $K$ that contains $x$. Moreover \eqref{eq:I2} implies \eqref{eq:HT}, because $T(x)\in K$ for $\mu_C$-almost every $x$. We ask for which maps $T$ the information on the initial pieces suffices, that is, for which maps the implication
+\begin{equation}\label{eq:implication}
+\eqref{eq:I2}\ \Longrightarrow\ \mu(A)\ge\varphi_{\kappa,\delta}\bigl(\mu(C)\bigr)
+\end{equation}
+is true. If it is true for all maps of some kind, then \eqref{eq:main} follows from one map of this kind: take compact sets $C\subset A_\delta$ with $\mu(C)$ close to $\mu(A_\delta)$. We show that the implication is true in dimension one, for all Borel sets $C$; that for every $n\ge2$ it is false for the Knothe map and for the Brenier map (even for compact $C$); and that it is true in every dimension for Monge's map, which is optimal for the cost $|x-y|$ and monotone on transport rays. For $n\ge2$ the proof of the last statement is also a localization argument (\S\ref{sec:intro-monge}).
 
-\subsection{What we mean by a proof by transport}\label{sec:intro-MT}
-Inequality \eqref{eq:main} is a theorem, so the question is about the method. In dimension one we use the following reading.
-\begin{itemize}
-\item[(MT)] \emph{Model transport.} Inequality \eqref{eq:main} for $\mu$ is deduced from its equality case for the extremal measure $\nu_\kappa$ by means of the increasing maps from $\nu_\kappa$ to $\mu$, to normalized restrictions of $\mu$ to subintervals, or to the reflections of these measures, and $\kappa$-concavity enters only through the concavity of these maps. Elementary interval combinatorics (the decomposition of an open subset of the line into intervals) and the convexity of explicit functions are allowed. Localization and rearrangements of $\mu$ are not used.
-\end{itemize}
-A proof of type (MT) is \emph{not} a proof by a single global transference plan in the sense of \S\ref{sec:intro-BB}. Our proof uses one monotone map for each side of each gap of the closed core of $A_\delta$ (two maps for an interior gap; up to reflections they are the two restrictions of one increasing map from a two-sided model measure, see Remark~\ref{rem:centre}(b)), and the estimates for the different gaps are added by an elementary convexity argument. In \S\ref{sec:single} we show that one global plan suffices to supply the information, the decomposition and the orientation of the estimates (Theorem~\ref{thm:R} and Corollary~\ref{cor:Rprime}; see \S\ref{sec:intro-single}). We also stress that in dimension one the increasing transport map between two atomless measures is the monotone rearrangement, which is also the Knothe map and the Brenier map, so a one-dimensional proof by such maps is also a proof by a change of variables; see Remark~\ref{rem:sense}.
+\subsection{Dimension one: a positive answer}\label{sec:intro-single}
+Let $\mu$ be a $\kappa$-concave probability measure on $\R$ with supporting interval $K=(\alpha,\beta)$, let $F(x)=\mu((\alpha,x))$, and put $F^{-1}(0)=\alpha$ and $F^{-1}(1)=\beta$. Let $C\subset K$ be relatively closed in $K$ with $s=\mu(C)\in(0,1)$. The \emph{monotone plan} from $\mu_C$ to $\mu$ is
+\begin{equation}\label{eq:plan}
+T(x)=F^{-1}\Bigl(\frac{\mu(C\cap(\alpha,x))}{s}\Bigr)\in[\alpha,\beta],\qquad x\in C .
+\end{equation}
+It is nondecreasing and pushes $\mu_C$ forward to $\mu$ (Lemma~\ref{lem:plan}).
 
-\subsection{Results}\label{sec:intro-results}
-Our first result is a proof of Theorem~\ref{thm:BN} for $n=1$ of type (MT).
-
-\begin{theorem}\label{thm:T1}
-Let $-\infty<\kappa\le1$ and let $\mu$ be a $\kappa$-concave probability measure on $\R$ whose supporting interval is the open interval $K$. Let $A\subset K$ be a Borel set and let $\delta\in(0,1)$ be such that $\mu(A_\delta)>0$. Then
-\[
-\mu(A)\ \ge\ \varphi_{\kappa,\delta}\bigl(\mu(A_\delta)\bigr).
-\]
+\begin{theorem}\label{thm:R}
+Let $-\infty<\kappa\le1$ and $\delta\in(0,1)$, and let $\mu$, $K$, $C$ and $T$ be as above. If $A$ is a Borel set with $C\subset A\subset K$ that satisfies \eqref{eq:I2}, then $\mu(A)\ge\varphi_{\kappa,\delta}(\mu(C))$.
 \end{theorem}
 
-The proof (\S\S\ref{sec:core}--\ref{sec:proofT1}) runs as follows. We replace $A_\delta$ by its closed core $\Ac$, which has the same measure, and treat each gap $J$ of $\Ac$ (a component of $K\setminus\Ac$) separately; by an elementary convexity argument, which is \cite[Lemma~4.2]{BN}, it suffices to show that $\mu(J\setminus A)\le 1-\varphi_{\kappa,\delta}(1-\mu(J))$. On a gap with one endpoint in $K$ the set $J\setminus A$ is $\delta$-sparse from that endpoint. We pull it back to the extremal measure $\nu_\kappa$ by the increasing map $T$ that pushes $\nu_\kappa$ forward to $\mu$ (for a gap at the right end of $K$, to the reflection $\check\mu$ of $\mu$, and the set is reflected as well). This map is concave, and a transfer lemma (Lemma~\ref{lem:transfer}) shows that one-sided $\delta$-sparsity with respect to its derivative implies one-sided $\delta$-sparsity with respect to Lebesgue measure; the equality case for $\nu_\kappa$ then gives the bound (Proposition~\ref{prop:boundary}). A gap with both endpoints in $K$ is split at its \emph{transport centre}, the point to which the increasing map pushing the normalized restriction of $\mu$ to $K\setminus J$ forward to $\mu$ sends both endpoints of $J$; the two halves are treated by the boundary-gap bound for normalized restrictions of $\mu$, and the two bounds add up exactly (Proposition~\ref{prop:interior}). The $\kappa$-concavity of $\mu$ enters only through the concavity of the maps from $\nu_\kappa$ (Lemma~\ref{lem:T}), and only through \eqref{eq:kconc} for pairs of intervals that share an endpoint of $K$; so the proof applies verbatim to probability measures with $\kappa$-concave tails (Remark~\ref{rem:tails}).
+The hypothesis that $C$ is relatively closed can be dropped; see the end of \S\ref{sec:single-proof}.
 
-The reduction to single gaps is \cite[Lemma~4.2]{BN} (for $\kappa=0$ the corresponding summation is in the Appendix of \cite{NSV}), and the monotone map from $\nu_\kappa$, its concavity and the resulting bound for half-lines are \cite[Lemma~6.1 and its proof]{BN}. The integration by parts in the transfer lemma is the one written out in \cite[(4.6)--(4.7)]{BN} (and implicit in \cite[Appendix]{NSV}) for intervals on which the density is monotone; here it is applied to the derivative of the transport map, which is always monotone. This makes the boundary-gap bound valid for arbitrary sets and arbitrary $\kappa$-concave densities. Together with the splitting of interior gaps at their transport centres, it replaces the surgery of the exceptional interval and the decreasing rearrangement. As far as we can tell, this proof is new.
+\begin{corollary}\label{cor:Rprime}
+Let $\mu$ and $K$ be as above, let $A\subset K$ be a Borel set and $\delta\in(0,1)$ with $\mu(A_\delta)>0$, and let $\Ac\supset A_\delta$ be the closed core of $A$ (\S\ref{sec:core}). If $\mu(\Ac)<1$, then $C=\Ac$ and the set $A\cup\Ac$ satisfy the hypotheses of Theorem~\ref{thm:R}, and
+\[
+\mu(A)=\mu(A\cup\Ac)\ \ge\ \varphi_{\kappa,\delta}(\mu(\Ac))=\varphi_{\kappa,\delta}(\mu(A_\delta)).
+\]
+\end{corollary}
 
-Our second result shows that the information used in Bobkov's argument (\S\ref{sec:intro-BB}) cannot give the sharp form, already for the extremal log-concave measure on a half-line.
+So in dimension one the sharp inequality \eqref{eq:main} follows from the information along the segments of one transference plan. This answers the question of \S\ref{sec:intro-question} in dimension one. The proof (\S\ref{sec:single-proof}) decomposes $K\setminus C$ by the plan. Every gap $J=(a,b)$ of $C$, that is, every component of $K\setminus C$, has a \emph{centre} $z_J$, the common image $T(a)=T(b)$ of its endpoints that lie in $K$. The gap is estimated from its right endpoint if $z_J\le a$, from its left endpoint if $z_J\ge b$, and from both endpoints, split at $z_J$, if $z_J\in J$. Each piece $P$ is estimated through the increasing map from the extremal measure $\nu_\kappa$ of \cite[\S6]{BN} to a normalized restriction of $\mu$ to a half-line (Proposition~\ref{prop:boundary}), and an identity between masses (a \emph{share identity}) shows that the bound for $P$ is at most the fraction $\mu(P)/(1-s)$ of $1-\varphi_{\kappa,\delta}(s)$. Since $1-s$ is the total mass of $K\setminus C$, the bounds add up to $1-\varphi_{\kappa,\delta}(s)$. Thus the plan supplies the information, the decomposition and the orientation of the estimates, but the estimates themselves use maps from $\nu_\kappa$ and not the Jacobian of the interpolations $T_t$. For $\kappa=0$ the Jacobian estimate along the plan cannot give the sharp form, even with times of locally bounded variation that depend on the point and on $A$ (Proposition~\ref{prop:VT}).
+
+In Theorem~\ref{thm:R} the initial pieces cannot be replaced by the whole segments.
 
 \begin{theorem}\label{thm:P7}
 Let $\mu(dx)=e^x\,dx$ on $K=(-\infty,0)$, a log-concave probability measure, and let $\delta\in(0,1)$. There are $m\in(0,1)$ and a Borel set $B\subset(-\infty,\log m)$, a countable union of intervals, with the following property. Put $C=[\log m,0)$ and $A=K\setminus B$, and let $T\colon(\log m,0)\to K$ be the increasing map that pushes the normalized restriction $\mu_C$ of $\mu$ to $C$ forward to $\mu$. Then $C\subset A$,
@@ -123,42 +139,88 @@ Let $\mu(dx)=e^x\,dx$ on $K=(-\infty,0)$, a log-concave probability measure, and
 and $\mu(A)<\mu(C)^\delta=\varphi_{0,\delta}(\mu(C))$. One can take $m=\min\{\frac12,\eps_\delta/(8\delta(1-\delta))\}$ with $\eps_\delta=(1-\frac2e)\min\{1-\delta,\frac{3\delta}{8e}\}$.
 \end{theorem}
 
-In dimension one the Knothe map and the Brenier map from $\mu_C$ to $\mu$ both coincide with the increasing map $T$. So Theorem~\ref{thm:P7} shows that no way of combining the times $t$ in Bobkov's argument can give \eqref{eq:main} for $\kappa=0$ from the information it uses. By Theorem~\ref{thm:T1}, necessarily $C\not\subset A_\delta$ in Theorem~\ref{thm:P7}. Thus Theorem~\ref{thm:P7} excludes only the arguments that use the $\delta$-property along whole segments $[T(x),x]$ of the plan; by Theorem~\ref{thm:R} below, the $\delta$-property on the initial pieces of the same segments suffices. See \S\ref{sec:obstruction-scope} and Proposition~\ref{prop:hierarchy}. As far as we can tell, Theorem~\ref{thm:P7} is new.
+The sets of Theorem~\ref{thm:P7} violate \eqref{eq:I2}, and $C\not\subset A_\delta$ (\S\ref{sec:obstruction-scope} and Proposition~\ref{prop:hierarchy}). If $K\setminus C$ may have many components, the failure is general: for every $\kappa$-concave probability measure on the line that is not a point mass and for every $s\in[1-\delta,1)$, condition \eqref{eq:HT} with $\mu(C)=s$ gives nothing better than the trivial bound $\mu(A)\ge\mu(C)$ (Proposition~\ref{prop:allkappa}). So no way of combining the times $t$ in Bobkov's argument can give \eqref{eq:main} from the information \eqref{eq:HT} that it uses, already in dimension one.
 
-Further results are collected in \S\ref{sec:obstruction-product} and \S\ref{sec:further}. Their proofs are complete but elementary: the obstruction extends to Knothe and Brenier plans of product measures in $\R^n$ (Corollary~\ref{cor:product}); for cylindrical sets in $\R^n$, \eqref{eq:main} follows from Theorem~\ref{thm:T1} and the projection argument of \cite{NSV} (Proposition~\ref{prop:cyl}); and the naive transfer of the operation $A\mapsto A_\delta$ by a monotone map fails for every non-affine $C^2$ map (Proposition~\ref{prop:naive}). In \S\ref{sec:further-highdim} we recall that \eqref{eq:main} in $\R^n$ follows from Theorem~\ref{thm:T1} and the localization argument of \cite[Lemma~3.3]{BN}; localization is not a transport step, so this is not a transport proof in $\R^n$. Open problems are listed in \S\ref{sec:open}.
+\subsection{Dimension at least two: a negative answer for the Knothe map and the Brenier map}\label{sec:intro-highdim}
+Let $\D$ be the open unit disc in $\R^2$.
 
-\subsection{One transference plan in dimension one}\label{sec:intro-single}
-Let $\mu$ be a $\kappa$-concave probability measure on $\R$ with supporting interval $K=(\alpha,\beta)$, let $F(x)=\mu((\alpha,x))$, and put $F^{-1}(0)=\alpha$ and $F^{-1}(1)=\beta$. Let $C\subset K$ be relatively closed in $K$ with $s=\mu(C)\in(0,1)$. The \emph{monotone plan} from $\mu_C$ to $\mu$ is
-\begin{equation}\label{eq:plan}
-T(x)=F^{-1}\Bigl(\frac{\mu(C\cap(\alpha,x))}{s}\Bigr)\in[\alpha,\beta],\qquad x\in C .
+\begin{theorem}\label{thm:highdim}
+There is an absolute constant $c>0$ with the following property. Let $n\ge2$ and $\delta\in(0,1)$, and consider one of the following two cases:
+\begin{itemize}
+\item[(i)] $K=(0,1)^n$, and the Knothe map;
+\item[(ii)] $K=(0,1)^n$ or $K=\D\times(0,1)^{n-2}$ ($K=\D$ if $n=2$), and the Brenier map.
+\end{itemize}
+Let $\mu$ be the uniform probability measure on $K$. For every $\eta>0$ there are a compact set $C\subset K$ with $1-\eta<\mu(C)<1$, which is the closure of its interior, and a Borel set $A$ with $C\subset A\subset K$ such that the map of the given kind from $\mu_C$ to $\mu$ has a continuous representative $T\colon C\to\overline K$, condition \eqref{eq:I2} holds for $T$, and
+\begin{equation}\label{eq:highdim}
+1-\mu(A)\ \ge\ \bigl(\delta+c\min\{\delta,1-\delta\}\bigr)\bigl(1-\mu(C)\bigr).
 \end{equation}
-It is nondecreasing and pushes $\mu_C$ forward to $\mu$ (Lemma~\ref{lem:plan}); in dimension one it is, up to $\mu_C$-null sets, the Knothe map and the Brenier map of Bobkov's scheme (\S\ref{sec:intro-BB}). For $x,y\in\R$ let $\Delta_{x,y}$ be the closed interval with endpoints $x$ and $y$. For a Borel set $A$ with $C\subset A\subset K$ we consider the condition
-\begin{equation*}\tag{I$_T$}\label{eq:I2}
-|A\cap\Delta_{x,y}|\ge(1-\delta)|x-y|\ \ \text{for all }x\in C\text{ and }y\in K\setminus\{x\}\text{ with }\min\{x,T(x)\}\le y\le\max\{x,T(x)\}:
-\end{equation*}
-every point of $C$ has the $\delta$-property with respect to $A$ on every initial piece $\Delta_{x,y}$ of its transport segment. Condition \eqref{eq:HT} of \S\ref{sec:obstruction-info} asks this only for the whole segment, $y=T(x)$.
-
-\begin{theorem}\label{thm:R}
-Let $-\infty<\kappa\le1$ and $\delta\in(0,1)$, and let $\mu$, $K$, $C$, $s$ and $T$ be as above. If $A\supset C$ is a Borel set satisfying \eqref{eq:I2}, then $\mu(A)\ge\varphi_{\kappa,\delta}(\mu(C))$.
 \end{theorem}
 
-The proof (\S\ref{sec:single-proof}) decomposes $K\setminus C$ by the plan. Every gap $J=(a,b)$ of $C$, that is, every component of $K\setminus C$, has a \emph{centre} $z_J$, the common image $T(a)=T(b)$ of its endpoints that lie in $K$. The gap is estimated from its right endpoint if $z_J\le a$, from its left endpoint if $z_J\ge b$, and from both endpoints, split at $z_J$, if $z_J\in J$. Each piece $P$ is bounded by Proposition~\ref{prop:boundary} for a normalized restriction of $\mu$ to a half-line, and an identity between masses (a \emph{share identity}) shows that the bound for $P$ is at most the fraction $\mu(P)/(1-s)$ of $1-\varphi(s)$, where $1-s$ is the total mass of $K\setminus C$; so the bounds for the pieces add up to $1-\varphi(s)$. Condition \eqref{eq:I2} is used only at the endpoints of the gaps and only up to the centres, and it is equivalent to these one-sided conditions (Lemma~\ref{lem:I2reduction}).
-
-\begin{corollary}\label{cor:Rprime}
-Let $\mu$ and $K$ be as above, let $A\subset K$ be a Borel set and $\delta\in(0,1)$ with $\mu(A_\delta)>0$, and let $\Ac\supset A_\delta$ be the closed core of $A$ (\S\ref{sec:core}). If $\mu(\Ac)<1$, then $C=\Ac$ and the set $A\cup\Ac$ satisfy the hypotheses of Theorem~\ref{thm:R}, and
-\[
-\mu(A)=\mu(A\cup\Ac)\ \ge\ \varphi_{\kappa,\delta}(\mu(\Ac))=\varphi_{\kappa,\delta}(\mu(A_\delta)).
-\]
+\begin{corollary}\label{cor:highdim-phi}
+Let $n\ge2$, $\delta\in(0,1)$ and $-\infty<\kappa\le1$. In both cases of Theorem~\ref{thm:highdim} there are sets $C\subset A$ as in the theorem for which \eqref{eq:I2} holds and $\mu(A)<\varphi_{\kappa,\delta}(\mu(C))$.
 \end{corollary}
 
-So in dimension one the sharp inequality \eqref{eq:main} follows from the ray information of one transference plan, the monotone plan from the normalized restriction of $\mu$ to the closed core onto $\mu$; apart from Lemma~\ref{lem:core}, which shows that $\Ac$ is closed and that $|\Ac\setminus A|=0$, the only information about $A$ that is used is the $\delta$-property of the endpoints of the gaps of $\Ac$ on the initial pieces of their own transport segments. This answers, in dimension one, the question quoted in \S\ref{sec:intro-question}. There are two qualifications. First, the plan supplies the information, the decomposition and the orientation of the estimates, but each piece is estimated through an increasing map from $\nu_\kappa$ (Proposition~\ref{prop:boundary}), not through the Jacobian of the interpolations $T_t$. Second, the ingredients are those of the proof of Theorem~\ref{thm:T1}; the two proofs differ in the decomposition and in the hypothesis (Remark~\ref{rem:RvsT1}). As for Theorem~\ref{thm:T1}, in dimension one such a proof can also be read as a change of variables (Remark~\ref{rem:sense}).
+The uniform measure on a convex body in $\R^n$ is $\kappa$-concave for every $\kappa\le\frac1n$. So for every $n\ge2$, $\delta\in(0,1)$ and $\kappa\le\frac1n$ the implication \eqref{eq:implication} is false for the Knothe map and for the Brenier map. (For $\frac1n<\kappa\le1$ the corollary is only a statement about the numbers $\mu(A)$ and $\mu(C)$.) Even the term of first order is lost: since $\varphi_{\kappa,\delta}(1)=1$ and $\varphi_{\kappa,\delta}'(1)=\delta$, the inequality $\mu(A)\ge\varphi_{\kappa,\delta}(\mu(C))$ would give $1-\mu(A)\le\delta(1-\mu(C))+O((1-\mu(C))^2)$, with a constant that depends on $\kappa$ and $\delta$. Since \eqref{eq:I2} implies \eqref{eq:HT}, the whole segments do not suffice for these measures either.
 
-Section~\ref{sec:single} also contains the following. For $\kappa<1$, equality in Theorem~\ref{thm:R} forces $K\setminus C$ to have at most two components, and both one and two components occur (Proposition~\ref{prop:equality}). The condition $C\subset\Ac$ implies \eqref{eq:I2}, which implies \eqref{eq:HT}; \eqref{eq:HT} does not suffice for $\kappa=0$ (Theorem~\ref{thm:P7}), \eqref{eq:I2} does for every $\kappa$, and \eqref{eq:I2} is strictly weaker than $C\subset\Ac$ (Proposition~\ref{prop:hierarchy}). So, of these two readings of ``the $\delta$-property along the transport segments'', the reading on initial pieces gives the sharp form, and for $\kappa=0$ the reading on whole segments does not. For $\kappa=0$, the Jacobian estimate along the plan does not give the sharp form, even with a time that depends on the point and is chosen with knowledge of $A$ (among the admissible times of \S\ref{sec:single-VT}, which have locally bounded variation), already for one gap (Proposition~\ref{prop:VT}; its proof is computer-assisted, with interval arithmetic). For Knothe plans in the plane and cores that are supergraphs, \eqref{eq:HT} at the boundary points of the core gives the sharp form when the rays from the boundary foliate the complement of the core and the density increases along them (Proposition~\ref{prop:K2}). Remark~\ref{rem:needlesK} explains why Klartag's needle decomposition combined with Theorem~\ref{thm:R} is a known localization route and not a proof by a transference plan; for $n\ge2$ the question remains open (Problem~\ref{prob:highdim}).
+\emph{What this does not say.} For $\kappa\le\frac1n$ the sets of Corollary~\ref{cor:highdim-phi} satisfy $C\not\subset A_\delta$, since otherwise they would contradict Theorem~\ref{thm:BN}. So Theorem~\ref{thm:highdim} does not exclude a proof of \eqref{eq:main} through the Knothe map or the Brenier map. It shows that such a proof needs more information on $A$ than its density on the initial pieces of the transport segments, for instance its density on other segments through the points of $C$. It says nothing about other maps; for Monge's map the density on the initial pieces is sufficient (Theorem~\ref{thm:monge}).
 
-\subsection{Credits, novelty and verification}\label{sec:intro-credits}
-The ingredients of the proof of Theorem~\ref{thm:T1} are credited after its statement in \S\ref{sec:intro-results}, and the proof of Theorem~\ref{thm:R} uses the same ingredients. The plan \eqref{eq:plan} is the one-dimensional case of the plans of Bourgain and Bobkov \cite{Bou,Bob03,Bob07}, and the Jacobian estimates in \S\S\ref{sec:single-VT}--\ref{sec:single-knothe} are Bobkov's \cite[(4.4)--(4.7)]{Bob07}. The needle route of Remark~\ref{rem:needlesK} is Klartag's and Tsuji's \cite{Kla,Tsu}. As far as we can tell, the proof of Theorem~\ref{thm:T1} and Theorems~\ref{thm:P7} and~\ref{thm:R} are new, and so are Lemma~\ref{lem:I2reduction}, the share identities in the proof of Theorem~\ref{thm:R}, Propositions~\ref{prop:equality}, \ref{prop:hierarchy} and~\ref{prop:VT}, and the comparison step (Step~2) of the proof of Proposition~\ref{prop:K2}. Theorem~\ref{thm:R} is a modest variant of the proof of Theorem~\ref{thm:T1}, with weaker information and the decomposition of one plan (Remark~\ref{rem:RvsT1}). We searched the works citing \cite{BN}, \cite{Bob07}, \cite{Fra}, \cite{Kla} and \cite{Tsu} in the OpenAlex index, and the arXiv, in December 2026; works indexed by neither could have been missed.
+\emph{Idea of the proof.} Replace the set $B=K\setminus A$ by a density $\beta$ on $K\setminus C$ with values in $[0,1]$. Condition \eqref{eq:I2} says that the integral of $\beta$ over every initial piece of a transport segment is at most $\delta$ times the length of the piece. The constant $\beta=\delta$ satisfies this, with equality on the segments that start on the boundary of $C$. Since only initial pieces are restricted, we may lower $\beta$ on the first half of such a segment and raise it by the same amount on the second half. This increases the total mass of $\beta$ if the segments spread out, that is, if the Jacobian of $(\theta,\lambda)\mapsto e(\theta)+\lambda\,(T(e(\theta))-e(\theta))$ increases in $\lambda$, where $e(\theta)$ runs through the boundary of $C$. For the uniform measure in dimension one nothing is gained in this way. In the plane we let $K\setminus C$ consist mainly of thin layers whose boundary has ripples, and we choose $C$ so that the map moves the points near these layers sideways by one wavelength; then the Jacobian increases by a fixed factor on half of the segments. A segment that starts in the interior of $C$ stays in $C$ for some time, and this gives the room that the change of $\beta$ needs. Finally $\beta$ is replaced by the indicator function of a set of thin stripes. The Brenier map is given by an explicit convex potential; $K$ is cut into thin strips, and in each strip the map is close to a triangular map.
 
-The results were checked in two passes. Each pass consisted of an adversarial audit, which tried to break the statements and their proofs and searched the literature, and an independent blind reconstruction, which proved the statements from their formulations alone, without access to our proofs. In the first pass both checks confirmed Theorems~\ref{thm:T1} and~\ref{thm:P7}; Corollary~\ref{cor:product} and Propositions~\ref{prop:cyl} and~\ref{prop:naive} were checked by the audit, and re-derived in two independent audits of the written text of the first version of this paper, which did not contain \S\ref{sec:single} and the passages that refer to it. In the second pass both checks confirmed Theorem~\ref{thm:R}, Corollary~\ref{cor:Rprime}, the bound on the number of components in Proposition~\ref{prop:equality}, Proposition~\ref{prop:K2}, and the statement of Remark~\ref{rem:needlesK} under the hypotheses stated there, including the approximation steps listed there. The reconstruction proved Theorem~\ref{thm:R} through the per-piece bound \eqref{eq:piece}, found the two-component case and the examples of Proposition~\ref{prop:equality}, and gave the Jacobian bound \eqref{eq:detbound} in the form used here. Lemma~\ref{lem:I2reduction}, Proposition~\ref{prop:hierarchy} and Remark~\ref{rem:hierarchy-values}, Proposition~\ref{prop:VT} (whose interval enclosure was computed by the audit), the remarks after Proposition~\ref{prop:K2} and the product case in \S\ref{sec:single-knothe} were checked by the audit only. The audit found no error in the statements of the second pass; it required the attributions in Remark~\ref{rem:needlesK} and the description in Remark~\ref{rem:RvsT1} of how Theorem~\ref{thm:R} differs from the proof of Theorem~\ref{thm:T1}. The numbers in Remarks~\ref{rem:P7numbers}, \ref{rem:hierarchy-values} and~\ref{rem:K2} are illustrations; the only computer-assisted statement is Proposition~\ref{prop:VT}.
+\emph{A positive result in the plane.} Let $n=2$, let $C=\{x\in K:x_2\ge h(x_1)\}$, and suppose that the segments from the boundary points $(x_1,h(x_1))$ to their images under the Knothe map foliate $K\setminus C$. If the density of $\mu$ in the corresponding coordinates increases along these segments, then $\mu(A)\ge\varphi_{\kappa,\delta}(\mu(C))$ follows, even if the density of $A$ is required only on the whole segments that start at these boundary points (see Proposition~\ref{prop:K2} for the exact hypotheses). The sets that we construct for Theorem~\ref{thm:highdim} show that this monotonicity hypothesis cannot be dropped, even if \eqref{eq:I2} is required for all points of $C$ (Proposition~\ref{prop:K2sharp}).
+
+\subsection{Dimension at least two: a positive answer for Monge's map}\label{sec:intro-monge}
+Monge's original transport problem has the cost $|x-y|$. In general it has many solutions, but one of them is distinguished: it is monotone on the segments along which the mass moves, the \emph{transport rays} (\S\ref{sec:monge-rays}). For this map the implication \eqref{eq:implication} is true. Here we can take an arbitrary $\kappa$-concave probability measure on $\R^n$; it need not have a density. As before, $\mu_C$ is the normalized restriction of $\mu$ to $C$. A function $u$ is \emph{$1$-Lipschitz} if $|u(x)-u(y)|\le|x-y|$ for all $x$ and $y$.
+
+\begin{theorem}\label{thm:monge}
+Let $n\ge1$ and $-\infty<\kappa\le1$, let $\mu$ be a $\kappa$-concave probability measure on $\R^n$, and let $C\subset\R^n$ be a Borel set with $\mu(C)>0$. There are a Borel map $T\colon C\to\R^n$ that pushes $\mu_C$ forward to $\mu$ and a $1$-Lipschitz function $u$ on $\R^n$ with the following properties.
+\begin{itemize}
+\item[(a)] $|x-T(x)|=u(x)-u(T(x))$ for $\mu$-almost every $x\in C$. If $\int|x|\,d\mu<\infty$, then $T$ minimizes $\int|x-\widetilde T(x)|\,d\mu_C$ among all Borel maps $\widetilde T$ that push $\mu_C$ forward to $\mu$.
+\item[(b)] Let $\delta\in(0,1)$ and let $A$ be a Borel set with $\mu(C\setminus A)=0$ and
+\begin{equation}\label{eq:Iae}
+\mes\bigl(A\cap[x,y]\bigr)\ \ge\ (1-\delta)\,|x-y|\qquad\text{for $\mu$-almost every }x\in C\text{ and all }y\in[x,T(x)].
+\end{equation}
+Then $\mu(A)\ge\varphi_{\kappa,\delta}(\mu(C))$.
+\end{itemize}
+\end{theorem}
+
+\begin{corollary}\label{cor:monge}
+Let $\mu$ be a $\kappa$-concave probability measure on $\R^n$, $-\infty<\kappa\le1$, with supporting convex set $K$. Let $A\subset K$ be a Borel set and let $\delta\in(0,1)$ be such that $\mu(A_\delta)>0$. Let $C\subset A_\delta$ be a Borel set with $\mu(C)=\mu(A_\delta)$, and let $T$ be the map of Theorem~\ref{thm:monge}. Then \eqref{eq:Iae} holds, and Theorem~\ref{thm:monge}(b) is the sharp inequality \eqref{eq:main}.
+\end{corollary}
+
+The map $T$ does not depend on $A$ and $\delta$. If $\mu$ has a density and $\mu(C)<1$, then $T$ is, up to null sets, the only map with the first property in (a) that is nondecreasing on almost every transport ray (Proposition~\ref{prop:monge-unique}); we call it \emph{Monge's map} from $\mu_C$ to $\mu$. For $n=1$ it is the increasing map. If the first moment of $\mu$ is infinite, which is possible for $\kappa\le-1$, then (a) still says that the graph of $T$ is cyclically monotone for the cost $|x-y|$, outside a null set.
+
+By Corollary~\ref{cor:monge}, in every dimension the sharp inequality \eqref{eq:main} follows from the information along the segments of one transference plan. In this literal sense the question of \S\ref{sec:intro-question} has a positive answer for every $n$; but for $n\ge2$ the proof is also a localization argument, whereas the passage quoted in \S\ref{sec:intro-question} presents localization as the alternative to transference plans. The proof (\S\ref{sec:monge}) decomposes $\mu$ into conditional measures on the transport rays, shows that on almost every ray this measure is again $\kappa$-concave and gives $C$ the mass $\mu(C)$, and applies Theorem~\ref{thm:R} on the ray. These rays are the needles of Klartag \cite{Kla}, and the inequality \eqref{eq:main} was derived from them before (Remark~\ref{rem:monge-loc}). Moreover, if $C\subset A_\delta$, then \eqref{eq:Iae} holds for every map $T$. So for \eqref{eq:main} itself the map contributes only the decomposition into rays. A proof for $n\ge2$ by a transference plan that does not decompose $\mu$ into needles remains open (Problem~\ref{prob:highdim}).
+
+\subsection{A second proof in dimension one}\label{sec:intro-MT}
+The estimates in the proof of Theorem~\ref{thm:R} come from another proof of \eqref{eq:main} in dimension one, which we give first. It is of the following type.
+\begin{itemize}
+\item[(MT)] \emph{Model transport.} Inequality \eqref{eq:main} for $\mu$ is deduced from its equality case for the extremal measure $\nu_\kappa$ by means of the increasing maps from $\nu_\kappa$ to $\mu$, to normalized restrictions of $\mu$ to subintervals, or to the reflections of these measures, and $\kappa$-concavity enters only through the concavity of these maps. Elementary interval combinatorics (the decomposition of an open subset of the line into intervals) and the convexity of explicit functions are allowed. Localization and rearrangements of $\mu$ are not used.
+\end{itemize}
+
+\begin{theorem}\label{thm:T1}
+Let $-\infty<\kappa\le1$ and let $\mu$ be a $\kappa$-concave probability measure on $\R$ whose supporting interval is the open interval $K$. Let $A\subset K$ be a Borel set and let $\delta\in(0,1)$ be such that $\mu(A_\delta)>0$. Then
+\[
+\mu(A)\ \ge\ \varphi_{\kappa,\delta}\bigl(\mu(A_\delta)\bigr).
+\]
+\end{theorem}
+
+This is Theorem~\ref{thm:BN} for $n=1$; the point is the proof of type (MT), which is given in \S\S\ref{sec:core}--\ref{sec:proofT1}. We replace $A_\delta$ by its closed core $\Ac$, which has the same measure, and treat each gap $J$ of $\Ac$ (a component of $K\setminus\Ac$) separately; by \cite[Lemma~4.2]{BN} it suffices to show that $\mu(J\setminus A)\le 1-\varphi_{\kappa,\delta}(1-\mu(J))$. If $J$ has only one endpoint in $K$, then $J\setminus A$ is $\delta$-sparse from this endpoint. We pull it back to $\nu_\kappa$ by the increasing map from $\nu_\kappa$ to $\mu$ or to the reflection of $\mu$. This map is concave, and a transfer lemma (Lemma~\ref{lem:transfer}) shows that one-sided $\delta$-sparsity with respect to its derivative implies one-sided $\delta$-sparsity with respect to Lebesgue measure; the equality case for $\nu_\kappa$ then gives the bound (Proposition~\ref{prop:boundary}). A gap with both endpoints in $K$ is split at its \emph{transport centre}, the point to which the increasing map from the normalized restriction of $\mu$ to $K\setminus J$ to $\mu$ sends both endpoints of $J$, and the bounds for the two halves add up exactly (Proposition~\ref{prop:interior}). The $\kappa$-concavity of $\mu$ enters only through \eqref{eq:kconc} for pairs of intervals that share an endpoint of $K$; so the proof applies to all probability measures with $\kappa$-concave tails (Remark~\ref{rem:tails}).
+
+A proof of type (MT) is \emph{not} a proof by a single transference plan in the sense of \S\ref{sec:intro-BB}: it uses one increasing map for each side of each gap, and the estimates for the different gaps are added by a convexity argument. In dimension one the increasing map between two atomless measures is the monotone rearrangement, so both proofs can also be read as changes of variables; see Remark~\ref{rem:sense}.
+
+\subsection{Further results}\label{sec:intro-results}
+For $\kappa<1$, equality in Theorem~\ref{thm:R} forces $K\setminus C$ to have at most two components, and both one and two components occur (Proposition~\ref{prop:equality}). In dimension one, $C\subset\Ac$ implies \eqref{eq:I2}, which implies \eqref{eq:HT}, and neither implication can be reversed (Proposition~\ref{prop:hierarchy}). The obstruction of Theorem~\ref{thm:P7} extends to the Knothe and the Brenier maps of product measures in $\R^n$ (Corollary~\ref{cor:product}), and to Monge's map (Remark~\ref{rem:monge-ball}(b)). For cylindrical sets in $\R^n$, \eqref{eq:main} follows from Theorem~\ref{thm:T1} and the projection argument of \cite{NSV} (Proposition~\ref{prop:cyl}). The naive transfer of the operation $A\mapsto A_\delta$ by an increasing map fails for every non-affine $C^2$ map (Proposition~\ref{prop:naive}). In \S\ref{sec:further-highdim} we recall that \eqref{eq:main} in $\R^n$ follows from Theorem~\ref{thm:T1} and the localization argument of \cite[Lemma~3.3]{BN}; localization is not a transport step, so this is not a transport proof in $\R^n$. Open problems are listed in \S\ref{sec:open}. The only computer-assisted statement is Proposition~\ref{prop:VT}; the numbers in Remarks~\ref{rem:P7numbers}, \ref{rem:hierarchy-values} and~\ref{rem:K2} are illustrations.
+
+\subsection{Credits and novelty}\label{sec:intro-credits}
+\emph{Dimension one.} The reduction to single gaps is \cite[Lemma~4.2]{BN} (for $\kappa=0$ the corresponding summation is in the Appendix of \cite{NSV}), and the increasing map from $\nu_\kappa$, its concavity and the resulting bound for half-lines are \cite[Lemma~6.1 and its proof]{BN}. The integration by parts in the transfer lemma is the one written out in \cite[(4.6)--(4.7)]{BN} (and implicit in \cite[Appendix]{NSV}) for intervals on which the density is monotone; here it is applied to the derivative of the transport map, which is always monotone. This makes the boundary-gap bound valid for arbitrary sets and arbitrary $\kappa$-concave densities. Together with the splitting of interior gaps at their transport centres, it replaces the surgery of the exceptional interval and the decreasing rearrangement. The proof of Theorem~\ref{thm:R} uses the same ingredients; it is a variant of the proof of Theorem~\ref{thm:T1} with weaker information and with the decomposition given by one plan (Remark~\ref{rem:RvsT1}). The plan \eqref{eq:plan} is the one-dimensional case of the maps of Bourgain and Bobkov \cite{Bou,Bob03,Bob07}, and the Jacobian estimates in \S\S\ref{sec:single-VT}--\ref{sec:single-knothe} are Bobkov's \cite[(4.4)--(4.7)]{Bob07}. 
+
+\emph{Knothe and Brenier maps, dimension at least two.} That the Brenier map is close to a triangular map in thin strips is in the spirit of a theorem of Carlier, Galichon and Santambrogio \cite{CGS}, who obtain the Knothe map as a limit of optimal maps for degenerate quadratic costs. Our maps are explicit, and we do not use this theorem.
+
+\emph{Monge's map.} Transport rays, and optimal maps for the cost $|x-y|$ that are monotone on them, are classical tools \cite{EG,TW,CFM,FM,Amb}; the decomposition of measures along such segments goes back to Sudakov \cite{Sud}. For densities with compact support the uniqueness of such a map is a theorem of Feldman and McCann \cite[Theorem~1.2]{FM}, and with a finite first moment the uniqueness of the potential $u$ is due to Klartag \cite[Corollary~4.7]{Kla}. It is also due to Klartag that the conditional measures on the transport rays inherit the concavity of the measure, and that needles of this kind lead to the sharp dilation inequality; see Remark~\ref{rem:monge-loc}(c) for this and for the work of Tsuji. In Theorem~\ref{thm:monge} the new ingredient is Theorem~\ref{thm:R}; the step from dimension one to dimension $n$ is standard. That no moment condition is needed in Theorem~\ref{thm:monge}(a) and in Proposition~\ref{prop:monge-unique} is a small addition.
+
+As far as we know, the following is new: Theorems~\ref{thm:R}, \ref{thm:P7} and~\ref{thm:highdim}, Theorem~\ref{thm:monge}(b), the proof of Theorem~\ref{thm:T1}, Lemma~\ref{lem:I2reduction}, the share identities, Propositions~\ref{prop:allkappa}, \ref{prop:equality}, \ref{prop:hierarchy}, \ref{prop:VT} and~\ref{prop:K2sharp}, and the comparison step (Step~2) in the proof of Proposition~\ref{prop:K2}.
+
+\emph{Note on version 4 (22 December 2026).} Theorem~\ref{thm:monge}, Corollary~\ref{cor:monge} and Section~\ref{sec:monge} are new. In version~3 this argument was a remark on smooth densities with a finite first moment. The other results and proofs are unchanged; Theorem~1.7 and Section~11 of version~3 are now Theorem~\ref{thm:T1} and Section~\ref{sec:open}.
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -414,7 +476,7 @@ Likewise $B_L=B'\cap(a,z)$ satisfies $|B_L\cap(a,y)|\le\delta(y-a)$ for $y\in(a,
 (c) \emph{Optimality of the split.} At $z$ the two halves have the same normalized mass outside the gap: $\mu_L((\alpha,a))=\mu_R((b,\beta))=s$. If $J$ is split at another point $z'\in(a,b)$, the same argument gives $\mu(B')\le1-M_\kappa(u,F(z');\delta)-M_\kappa(v,G(z');\delta)$, because $F(z')\varphi(u/F(z'))=M_\kappa(u,F(z');\delta)$ by homogeneity. The function $M_\kappa(\cdot,\cdot;\delta)$ is concave and positively homogeneous of degree one on $[0,\infty)^2$ for $\kappa\le1$, hence superadditive, so this bound is at least $1-M_\kappa(s,1;\delta)=\chi(\mu(J))$. Thus the split at $z$ gives the best bound of this form. This remark is not used in the proofs.
 \end{remark}
 
-\section{\texorpdfstring{Proof of Theorem~\ref{thm:T1}}{Proof of Theorem 1.2}}\label{sec:proofT1}
+\section{\texorpdfstring{Proof of Theorem~\ref{thm:T1}}{Proof of Theorem 1.9}}\label{sec:proofT1}
 
 \begin{proof}[Proof of Theorem~\ref{thm:T1}]
 Let $K=(\alpha,\beta)$ and $B=K\setminus A$. By Lemma~\ref{lem:core}(c), $\mu(\Ac)=\mu(A_\delta)>0$, so $\Ac\neq\emptyset$. Let $J$ be a gap of $\Ac$. By Lemma~\ref{lem:gaps}, $J\ne K$, so $J$ is of one of the following three types.
@@ -450,18 +512,14 @@ The proof is of type (MT) (\S\ref{sec:intro-MT}): the equality case of $\nu_\kap
 
 \section{An obstruction for transference plans}\label{sec:obstruction}
 
-\subsection{The information used by Bobkov's scheme}\label{sec:obstruction-info}
-Let $\mu$ be a $\kappa$-concave probability measure on $\R^n$ with supporting convex set $K$, let $C\subset K$ be a Borel set with $\mu(C)>0$, and let $T\colon C\to K$ be a Borel map that pushes $\mu_C$ forward to $\mu$, for instance the Knothe map or the Brenier map. For a Borel set $A\subset K$ consider the condition
-\begin{equation*}\label{eq:HT}\tag{H$_T$}
-C\subset A\qquad\text{and}\qquad\mes\bigl(A\cap[x,T(x)]\bigr)\ \ge\ (1-\delta)\,|x-T(x)|\quad\text{for }\mu_C\text{-almost every }x\in C,
-\end{equation*}
-where $[x,T(x)]$ is the segment joining $x$ and $T(x)$. If $C\subset A_\delta$, then \eqref{eq:HT} holds, because $[x,T(x)]$ is a segment in $K$ that contains $x$. Once $T$ is fixed, the argument of \S\ref{sec:intro-BB} uses about the set only the $\delta$-property of the points of $C\cap G_\delta$ along their own segments $[x,T(x)]$. Condition \eqref{eq:HT}, in which $C\subset A$ and almost every point of $C$ has this property, contains at least this information. Together with the $\kappa$-concavity of $\mu$, such information yields lower bounds for $\mu(A)$ in terms of $\mu(C)$, such as \eqref{eq:Bob07}. To obtain \eqref{eq:main} in this way one would need the implication
+\subsection{The information on whole segments}\label{sec:obstruction-info}
+In the argument of \S\ref{sec:intro-BB} one uses about the set only the $\delta$-property of the points of $C\cap G_\delta$ along their own segments $[x,T(x)]$. Condition \eqref{eq:HT}, in which $C\subset A$ and almost every point of $C$ has this property, contains at least this information. Together with the $\kappa$-concavity of $\mu$, such information yields lower bounds for $\mu(A)$ in terms of $\mu(C)$, such as \eqref{eq:Bob07}. To obtain \eqref{eq:main} in this way one would need the implication
 \[
 \eqref{eq:HT}\ \Longrightarrow\ \mu(A)\ge\varphi_{\kappa,\delta}\bigl(\mu(C)\bigr).
 \]
-Theorem~\ref{thm:P7} shows that this implication fails for $\kappa=0$, already for $n=1$ and for the extremal measure $\mu(dx)=e^x\,dx$ on $(-\infty,0)$, the reflection of $\nu_0$. In dimension one the Knothe map and the Brenier map from $\mu_C$ to $\mu$ both coincide with the increasing map $T$; Corollary~\ref{cor:product} below extends the failure to Knothe and Brenier maps of product measures in $\R^n$. Since the implication fails, no choice and no combination of the times $t\in(0,1)$ in the pigeonhole step can give \eqref{eq:main} for $\kappa=0$ from \eqref{eq:HT} and log-concavity alone. In dimension one the implication does hold, for every $\kappa$, when \eqref{eq:HT} is replaced by the same condition on the initial pieces of the segments, condition \eqref{eq:I2} (Theorem~\ref{thm:R}).
+Theorem~\ref{thm:P7} shows that this implication fails for $\kappa=0$, already for $n=1$ and for the extremal measure $\mu(dx)=e^x\,dx$ on $(-\infty,0)$, the reflection of $\nu_0$. Corollary~\ref{cor:product} below extends the failure to Knothe and Brenier maps of product measures in $\R^n$, and Proposition~\ref{prop:allkappa} to every $\kappa\le1$ and every $\kappa$-concave measure on the line that is not a point mass, with sets $C$ that have many gaps. Since the implication fails, no choice and no combination of the times $t\in(0,1)$ in the pigeonhole step can give \eqref{eq:main} from \eqref{eq:HT} and $\kappa$-concavity alone. In dimension one the implication does hold, for every $\kappa$, when \eqref{eq:HT} is replaced by \eqref{eq:I2} (Theorem~\ref{thm:R}).
 
-\subsection{\texorpdfstring{Proof of Theorem~\ref{thm:P7}}{Proof of Theorem 1.3}}\label{sec:obstruction-proof}
+\subsection{\texorpdfstring{Proof of Theorem~\ref{thm:P7}}{Proof of Theorem 1.4}}\label{sec:obstruction-proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:P7}]
 Fix $m\in(0,\frac12]$, to be specified in Step~7, and put $x_0=\log m$, so that $C=[x_0,0)$ and $\mu(C)=1-m$. We write $|\cdot|$ for Lebesgue measure on $\R$.
@@ -523,10 +581,10 @@ which is \eqref{eq:massgoal}. By Steps~2, 3 and~5, the set $B$ has all the prope
 For $\delta=\frac12$ the parameters of Theorem~\ref{thm:P7} are $\eps_{1/2}=\frac{3}{16e}(1-\frac2e)\approx0.018227$, $m\approx0.0091133$ and $\tau\approx0.017586$. The script \texttt{code/p7\_check.py} sums the integrals of $e^{-z}$ over the intervals of $B'$ (up to $z=80$; the omitted part is positive) and checks \eqref{eq:Ncond} on a grid. For these parameters it gives $\mu(C)^\delta\approx0.995433$ and $\mu(A)\approx0.994344$, so $\mu(C)^\delta-\mu(A)\approx1.09\cdot10^{-3}$, while the lower bound $m\,e^{-\tau}(\delta+\eps_\delta)-(1-(1-m)^\delta)$ of the proof is about $7.3\cdot10^{-5}$. The explicit choice of $m$ is far from optimal: for $\delta=\frac12$, $m=0.3$ and $\tau=0.002$ the same construction gives $\mu(C)^\delta\approx0.83666$ and $\mu(A)\approx0.82025$. The numbers for the parameters of Theorem~\ref{thm:P7} illustrate a proved statement. For $m=0.3$ the properties established in Steps~2--6 still hold, but the lower bound of Step~6 no longer implies \eqref{eq:massgoal}, so the inequality $\mu(A)<\mu(C)^\delta$ is then a numerical observation. None of these numbers is used in the proof.
 \end{remark}
 
-\subsection{\texorpdfstring{Scope of Theorem~\ref{thm:P7}}{Scope of Theorem 1.3}}\label{sec:obstruction-scope}
+\subsection{\texorpdfstring{Scope of Theorem~\ref{thm:P7}}{Scope of Theorem 1.4}}\label{sec:obstruction-scope}
 (a) \emph{The core is not $\delta$-dense.} If $\mu(A_\delta)>0$, then $\mu(A)\ge\varphi_{0,\delta}(\mu(A_\delta))$ by Theorem~\ref{thm:T1}; since $\mu(A)<\varphi_{0,\delta}(\mu(C))$, in any case $\mu(A_\delta)<\mu(C)$ and $C\not\subset A_\delta$. Concretely, $B\supset[x_0-y_0,x_0)$, and for $x\in C$ with $x-x_0<\frac{1-\delta}\delta y_0$ the segment $\Delta=[x_0-y_0,x]\subset K$ contains $x$ and satisfies $|A\cap\Delta|=x-x_0<(1-\delta)|\Delta|$; so these points of $C$ are not in $A_\delta$. Thus Theorem~\ref{thm:P7} does not contradict \eqref{eq:main}. It shows that \eqref{eq:HT} and log-concavity do not imply $\mu(A)\ge\varphi_{0,\delta}(\mu(C))$, and so it excludes exactly the arguments that use the $\delta$-property only along whole segments $[T(x),x]$ of the plan.
 
-(b) \emph{What is lost.} The lost information is the $\delta$-property of the points of $C$ on the initial pieces of their own transport segments. For example, for $x\in C$ close to $x_0$ the segment $[x_0-y_0,x]$ in (a) is an initial piece $[y,x]$ of the transport segment $[T(x),x]$, because $T(x)\to-\infty$ as $x\downarrow x_0$; so the sets of Theorem~\ref{thm:P7} violate condition \eqref{eq:I2} of \S\ref{sec:intro-single} (Proposition~\ref{prop:hierarchy}(b)). By Theorem~\ref{thm:R}, \eqref{eq:I2} implies $\mu(A)\ge\varphi(\mu(C))$ for every $\kappa$. The proof of Theorem~\ref{thm:T1} uses the segments anchored at an endpoint of a gap of the closed core and contained in the closure of the gap (conditions (P$_a$) and (S$_b$) of Lemma~\ref{lem:gaps}); the proof of Theorem~\ref{thm:R} uses only those among them that are initial pieces of transport segments of the plan from $\mu_{\Ac}$ to $\mu$, and splits the gaps at the centres of this plan.
+(b) \emph{What is lost.} The lost information is the $\delta$-property of the points of $C$ on the initial pieces of their own transport segments. For example, for $x\in C$ close to $x_0$ the segment $[x_0-y_0,x]$ in (a) is an initial piece $[y,x]$ of the transport segment $[T(x),x]$, because $T(x)\to-\infty$ as $x\downarrow x_0$; so the sets of Theorem~\ref{thm:P7} violate condition \eqref{eq:I2} (Proposition~\ref{prop:hierarchy}(b)). By Theorem~\ref{thm:R}, \eqref{eq:I2} implies $\mu(A)\ge\varphi(\mu(C))$ for every $\kappa$. The proof of Theorem~\ref{thm:T1} uses the segments anchored at an endpoint of a gap of the closed core and contained in the closure of the gap (conditions (P$_a$) and (S$_b$) of Lemma~\ref{lem:gaps}); the proof of Theorem~\ref{thm:R} uses only those among them that are initial pieces of transport segments of the plan from $\mu_{\Ac}$ to $\mu$, and splits the gaps at the centres of this plan.
 
 (c) \emph{The mechanism.} For a point $x\in C$ with $T(x)<x_0$, the transport segment $[T(x),x]$ contains the piece $[x_0,x]\subset C\subset A$, whose length $\log(1+(1-m)e^{-y})$, $y=x_0-T(x)$, is about $\log(2-m)$ when the segment reaches only slightly beyond $x_0$. This free part allows $B$ to contain the whole interval $[x_0-y_0,x_0)$, next to $C$, where the density of $\mu$ on $(-\infty,x_0)$ is largest. Further from $x_0$ the set $B$ is a lagging comb that keeps $N(y)$ just below $\delta h(y)$.
 
@@ -544,10 +602,47 @@ and $\hat\mu(\hat A)<\hat\mu(\hat C)^\delta$.
 The measure $\hat\mu$ is concentrated on the open convex set $K\times\Omega$ and has there the positive density $e^xq(y)$, which is log-concave; so, by the same theorem, $\hat\mu$ is log-concave, with supporting convex set $K\times\Omega$. Since $\hat\mu_{\hat C}=\mu_C\otimes\lambda$ and $T$ pushes $\mu_C$ forward to $\mu$, the map $\hat T$ pushes $\hat\mu_{\hat C}$ forward to $\hat\mu$. The Knothe map with respect to an ordering of the coordinates is built recursively from the increasing maps between the conditional distributions of each coordinate given the preceding ones \cite{Kno}. For both measures the conditional distribution of $x$ does not depend on the $y$-coordinates and equals $\mu_C$ for $\hat\mu_{\hat C}$ and $\mu$ for $\hat\mu$, and the conditional distribution of $y_k$ given the preceding coordinates is the conditional distribution under $\lambda$ of $y_k$ given the preceding $y$-coordinates, for both measures. By induction over the coordinates, the Knothe map acts by $T$ on $x$ and by the identity on $y$. Next, fix $x_1\in(\log m,0)$ and let $\Psi(x)=\int_{x_1}^xT(s)\,ds$ for $\log m\le x\le0$ (the integral converges at $\log m$), $\Psi(x)=+\infty$ for $x<\log m$ and $\Psi(x)=\Psi(0)$ for $x>0$. Since $T$ is increasing and $T(0-)=0$, $\Psi$ is convex on $\R$, so $\Phi(x,y)=\Psi(x)+\frac12|y|^2$ is a convex function on $\R^n$, and $\hat T=\nabla\Phi$ on $(\log m,0)\times\Omega$. By the theorem of Brenier \cite{Bre} and McCann \cite[Main Theorem]{McC}, the gradient of a convex function that pushes the absolutely continuous measure $\hat\mu_{\hat C}$ forward to $\hat\mu$ is unique $\hat\mu_{\hat C}$-almost everywhere, so $\hat T$ is the Brenier map. Clearly $\hat C\subset\hat A$. For $z=(x,y)$ the segment $[z,\hat T(z)]$ is $[T(x),x]\times\{y\}$, so $\mes(\hat A\cap[z,\hat T(z)])=|A\cap[T(x),x]|\ge(1-\delta)(x-T(x))=(1-\delta)|z-\hat T(z)|$ by Theorem~\ref{thm:P7}. Finally $\hat\mu(\hat A)=\mu(A)<\mu(C)^\delta=\hat\mu(\hat C)^\delta$.
 \end{proof}
 
-So in $\R^n$, too, Bobkov's argument with the Knothe or the Brenier plan cannot give \eqref{eq:main} for $\kappa=0$ from \eqref{eq:HT} and log-concavity alone, however the times are combined. For these product configurations the condition on the initial pieces of the segments does suffice (\S\ref{sec:single-knothe}). We have not tried to extend Theorem~\ref{thm:P7} to $\kappa\ne0$ or to uniform measures on convex bodies.
+So in $\R^n$, too, Bobkov's argument with the Knothe or the Brenier plan cannot give \eqref{eq:main} for $\kappa=0$ from \eqref{eq:HT} and log-concavity alone, however the times are combined. For these product configurations the condition on the initial pieces of the segments does suffice (\S\ref{sec:single-knothe}). In general it does not: by Theorem~\ref{thm:highdim}, for $n\ge2$ and $\kappa\le\frac1n$ even \eqref{eq:I2}, and hence also \eqref{eq:HT}, is not enough for the uniform measure on a cube.
+
+\subsection{Whole segments for every measure on the line}\label{sec:obstruction-all}
+In Theorem~\ref{thm:P7} the set $K\setminus C$ is an interval and $\kappa=0$. If $K\setminus C$ may have many components, then \eqref{eq:HT} does not suffice for any $\kappa$-concave measure on the line with a density, and for $\mu(C)\ge1-\delta$ it gives nothing better than the trivial bound $\mu(A)\ge\mu(C)$. The reason is that the plan can move the points of $C$ across many small gaps. Then \eqref{eq:HT} controls only the average density of $K\setminus A$ on segments that are long compared with the gaps, and $K\setminus A$ can contain almost all of $K\setminus C$. (Accordingly, \eqref{eq:Bob07} is weaker than $\mu(F)\ge\mu(F_\delta)$ if $\mu(F_\delta)\ge1-\delta$, because its right-hand side is at most $c\le1-\delta$.)
+
+\begin{proposition}\label{prop:allkappa}
+Let $\mu$ be a probability measure on $\R$ that is concentrated on an open interval $K$ and has there a continuous positive density $p$; for instance, a $\kappa$-concave probability measure that is not a point mass. Let $\delta,s\in(0,1)$ and $\eps>0$. There are a relatively closed set $C\subset K$ with $\mu(C)=s$ and a Borel set $A$ with $C\subset A\subset K$ such that the increasing map $T$ from $\mu_C$ to $\mu$ satisfies
+\[
+|A\cap[x,T(x)]|\ \ge\ (1-\delta)\,|x-T(x)|\quad\text{for every }x\in C,\qquad\text{and}\qquad\mu(A)\ <\ \max\{s,1-\delta\}+\eps .
+\]
+In particular, for every $\kappa\le1$ and every $s\in[1-\delta,1)$ one can achieve that $\mu(A)<\varphi_{\kappa,\delta}(\mu(C))$.
+\end{proposition}
+
+\begin{proof}
+Let $F$ be the distribution function of $\mu$ on $K$, an increasing homeomorphism of $K$ onto $(0,1)$, and let $q=\min\{1-s,\delta\}$. We shall choose, in this order, a rational number $\eps'\in(0,\frac18)$, a number $\tau\in(0,\min\{\frac s4,1-s\})$ and a large integer $N$ such that $\eps'N$ is an integer. For $0\le j<N$ let
+\[
+\theta_j=1-s-\tau\ \text{ if }\eps'\le\tfrac jN<2\eps',\qquad\theta_j=1-s+\tau\ \text{ if }1-2\eps'\le\tfrac jN<1-\eps',\qquad\theta_j=1-s\ \text{ otherwise.}
+\]
+Let $C$ be the set of all $x\in K$ such that $F(x)$ lies in none of the intervals $(\frac{j+1-\theta_j}N,\frac{j+1}N)$, $0\le j<N$. Let $B$ be the set of all $x\in K$ such that $F(x)$ lies in one of the intervals $(\frac{j+1-\theta_j}N,\frac{j+1-\theta_j+(1-\eps')q}N)$ with $2\eps'\le\frac jN<1-2\eps'$, and let $A=K\setminus B$. Then $C$ is relatively closed, $C\subset A$, $\mu(C)=1-\frac1N\sum_j\theta_j=s$ and
+\[
+\mu(A)=1-(1-4\eps')(1-\eps')q\ \le\ 1-q+5\eps'=\max\{s,1-\delta\}+5\eps' .
+\]
+The gaps are slightly shorter near the left end and slightly longer near the right end; in between this moves the points of $C$ to the right.
+
+Let $x\in C$, $v=F(x)$ and $\frac jN\le v<\frac{j+1}N$. All points of $K$ with $\frac jN\le F\le v$ belong to $C$, so \eqref{eq:plan} gives
+\begin{equation}\label{eq:displacement}
+F(T(x))-F(x)=d_j+\frac{1-s}s\Bigl(v-\frac jN\Bigr),\qquad d_j=\frac1{sN}\sum_{i<j}(1-s-\theta_i).
+\end{equation}
+The number $d_j$ is $0$ for $\frac jN\le\eps'$, it grows by $\frac\tau{sN}$ in each step from $\frac jN=\eps'$ to $\frac jN=2\eps'$, it is equal to $d=\frac{\tau\eps'}s\le\frac{\eps'}4$ for $2\eps'\le\frac jN\le1-2\eps'$, and then it decreases to $0$. In particular $T(x)\ge x$. (At the largest point of $C$ we have $T(x)=\sup K$; if this is $+\infty$, both sides of the inequality in the proposition are infinite.)
+
+Suppose that $[x,T(x)]$ meets $B$; otherwise there is nothing to prove. Put $D=F(T(x))-F(x)$. We claim that $\frac d2\le D\le2d$ if $N$ is large. The upper bound follows from \eqref{eq:displacement}. Since $2\eps'<F<1-2\eps'$ on $B$, we have $v<1-2\eps'$ and $v+D>2\eps'$, hence $\frac jN>2\eps'-d-\frac1{sN}$, and therefore $D\ge d_j\ge d-\frac\tau s\bigl(d+\frac1{sN}\bigr)\ge\frac d2$, because $\tau\le\frac s4$. So $F$ maps $[x,T(x)]$ onto an interval of length $D$ in $[\eps',1-\eps']$. This interval meets at most $ND+2$ of the intervals $[\frac iN,\frac{i+1}N)$, and the mass of $B$ over each of them is at most $(1-\eps')\frac qN$. Let $\varrho$ be the supremum of $p(y)/p(y')$ over all $y,y'\in K$ with $F(y),F(y')\in[\eps',1-\eps']$ and $|F(y)-F(y')|\le2d$. Then
+\[
+|B\cap[x,T(x)]|\ \le\ \varrho\,\frac{\mu(B\cap[x,T(x)])}D\,|T(x)-x|\ \le\ \varrho\,(1-\eps')\Bigl(1+\frac4{Nd}\Bigr)q\,|T(x)-x| .
+\]
+Since $p$ is continuous and positive on the compact set $\{\eps'\le F\le1-\eps'\}$, we have $\varrho\to1$ as $\tau\to0$. So for given $\eps'$ we can choose first $\tau$ and then $N$ such that the right-hand side is at most $q\,|T(x)-x|\le\delta\,|T(x)-x|$ for all these $x$. With $5\eps'<\eps$ this proves the first assertion. The second one follows, because $\varphi_{\kappa,\delta}(s)=M_\kappa(s,1;\delta)>s$.
+\end{proof}
+
+For $\kappa=1$ an example needs at least two gaps: if $\mu$ is the uniform measure on $K=(0,1)$ and $C=K\setminus J$ with one open interval $J=(a,b)$, then \eqref{eq:HT} implies $\mu(A)\ge\varphi_{1,\delta}(\mu(C))$. Indeed, both sides of \eqref{eq:HT} are continuous on $C$, so \eqref{eq:HT} holds at the endpoints of $J$ that lie in $K$. The map $T$ sends them to the point $\frac a{1-b+a}$ of $\overline J$, and we get $|J\setminus A|\le\delta|J|$.
 
 \section{One transference plan in dimension one}\label{sec:single}
-In \S\S\ref{sec:single-plan}--\ref{sec:single-VT}, $\mu$ is a $\kappa$-concave probability measure on $\R$ with supporting interval $K=(\alpha,\beta)$ and density $p$, and $F(x)=\mu((\alpha,x))$ for $x\in[\alpha,\beta]$. Further, $C\subset K$ is relatively closed in $K$ with $s=\mu(C)\in(0,1)$, $A$ is a Borel set with $C\subset A\subset K$, $B=K\setminus A$, and $T$ is the monotone plan \eqref{eq:plan}. In this section $T$ always denotes this plan; the map of Lemma~\ref{lem:T} enters only through Proposition~\ref{prop:boundary}.
+In \S\S\ref{sec:single-plan}--\ref{sec:single-VT}, $\mu$ is a $\kappa$-concave probability measure on $\R$ with supporting interval $K=(\alpha,\beta)$ and density $p$, and $F(x)=\mu((\alpha,x))$ for $x\in[\alpha,\beta]$. Further, $C\subset K$ is relatively closed in $K$ with $s=\mu(C)\in(0,1)$, $A$ is a Borel set with $C\subset A\subset K$, $B=K\setminus A$, and $T$ is the monotone plan \eqref{eq:plan}. For $x,y\in\R$ let $\Delta_{x,y}$ be the closed interval with endpoints $x$ and $y$. In dimension one condition \eqref{eq:I2} says that $|A\cap\Delta_{x,y}|\ge(1-\delta)|x-y|$ for all $x\in C$ and all $y\in K\setminus\{x\}$ with $\min\{x,T(x)\}\le y\le\max\{x,T(x)\}$. In these subsections $T$ always denotes the plan \eqref{eq:plan}; the map of Lemma~\ref{lem:T} enters only through Proposition~\ref{prop:boundary}.
 
 \subsection{The plan, its gaps and centres}\label{sec:single-plan}
 Put $F_C(x)=\mu(C\cap(\alpha,x))/s$ for $x\in[\alpha,\beta]$, so that $T=F^{-1}\circ F_C$ on $C$. The components of the open set $K\setminus C$ are countably many pairwise disjoint open intervals, the \emph{gaps} of $C$.
@@ -581,7 +676,7 @@ If \eqref{eq:I2} holds, (S$_J$) and (P$_J$) are its cases $x=b$ and $x=a$, by Le
 
 Thus \eqref{eq:I2} is a family of one-sided conditions at the endpoints of the gaps, oriented by the plan and reaching exactly up to the centres: from $b$ to the left if $z_J<b$, and from $a$ to the right if $z_J>a$. The proof below uses them only inside the gaps.
 
-\subsection{\texorpdfstring{Proof of Theorem~\ref{thm:R}}{Proof of Theorem 1.4}}\label{sec:single-proof}
+\subsection{\texorpdfstring{Proof of Theorem~\ref{thm:R}}{Proof of Theorem 1.2}}\label{sec:single-proof}
 Put $\omega(w)=\chi(w)/w$ for $0<w\le1$.
 
 \begin{lemma}\label{lem:psi}
@@ -640,6 +735,8 @@ The identities \eqref{eq:shareI} follow at once from $\Gamma^-=u-st$ and $\Gamma
 By Lemma~\ref{lem:core}, $\Ac$ is closed in $K$, $|\Ac\setminus A|=0$ and $\mu(\Ac)=\mu(A_\delta)\in(0,1)$. Put $C=\Ac$ and $A'=A\cup\Ac$. Then $C\subset A'$, and \eqref{eq:I2} holds for $A'$, because $C$ is contained in the closed core of $A$ and hence in that of $A'$ (\S\ref{sec:single-plan}). Theorem~\ref{thm:R} gives $\mu(A)=\mu(A')\ge\varphi(\mu(\Ac))=\varphi(\mu(A_\delta))$. By Lemma~\ref{lem:I2reduction} and the proof of Theorem~\ref{thm:R}, the only information about $A$ that is used, besides Lemma~\ref{lem:core} (which makes $\Ac$ a closed source set and gives $\mu(A')=\mu(A)$, through the $\delta$-property of the points of $\Ac$ on short intervals centred at them), is the $\delta$-property of the endpoints of the gaps of $\Ac$ on the initial pieces of their transport segments that lie in the closures of the gaps.
 \end{proof}
 
+\emph{Source sets that are not closed.} Theorem~\ref{thm:R} holds for every Borel set $C\subset K$ with $s=\mu(C)\in(0,1)$, with the map $T=F^{-1}\circ F_C$. Indeed, let $\overline C$ be the closure of $C$ in $K$. As $T$ is continuous on $K$, the inequality in \eqref{eq:I2} holds for all $x\in\overline C$ as well. This implies $\mu(B\cap\overline C)=0$: at almost every $x\in B$ the set $A$ has density $0$, whereas for $x\in\overline C$ with $T(x)\ne x$ its lower density on one side of $x$ is at least $1-\delta$; and $\{x\in K\setminus C:T(x)=x\}$ is a null set, because $F_C-F$ vanishes on it and has the derivative $-p(x)\ne0$ at almost every point $x$ of $K\setminus C$. So $\mu(B)$ is the sum of $\mu(B\cap J)$ over the gaps $J$ of $\overline C$. For these gaps the proof of Theorem~\ref{thm:R} applies word for word, with $F_C$, $\Gamma^-$ and $\Gamma^+$ defined by means of $C$: it uses only that $\mu(C\cap J)=0$, that the inequality in \eqref{eq:I2} holds at the endpoints of $J$ in $K$, and that $\Gamma^-+m+\Gamma^+=\mu(K\setminus C)=1-s$. It gives $\mu(B)\le\omega(1-s)\,\mu(K\setminus\overline C)\le\chi(1-s)$.
+
 \begin{remark}[Theorem~\ref{thm:R} and the proof of Theorem~\ref{thm:T1}]\label{rem:RvsT1}
 (a) \emph{What is the same.} Both proofs bound each piece of a gap by Proposition~\ref{prop:boundary} for a normalized restriction of $\mu$ to a half-line, and both combine these bounds through the star-shapedness of $\chi$ (Lemma~\ref{lem:psi}), the inequality $\chi(u)\le\frac uU\chi(U)$ behind the superadditivity of $\chi$ in Lemma~\ref{lem:phi}(b). In both proofs every piece is estimated through an increasing map from $\nu_\kappa$. Let $\Theta$ denote the map of Lemma~\ref{lem:T} for $\mu$, and for $y\in K$ let $\eta_y=\Theta^{-1}(y)$. By the identity $S(\eta+(1-\kappa\eta)\xi)=S(\eta)S(\xi)$ (for $\kappa=0$, $S(\eta+\xi)=S(\eta)S(\xi)$), the map of Lemma~\ref{lem:T} for the normalized restriction of $\mu$ to $(y,\beta)$ is $\xi\mapsto\Theta(\eta_y+(1-\kappa\eta_y)\xi)$, and similarly for left half-lines with the map for the reflection of $\mu$. So in either proof all estimates can be read in the coordinates of one map from $\nu_\kappa$ to $\mu$ and of its mirror image; compare Remark~\ref{rem:centre}(b).
 
@@ -688,7 +785,7 @@ Consider three conditions on $A\supset C$ and the plan $T$: (i) $C\subset\Ac$, w
 (d) Let $C=K\setminus J$ with one gap $J=(a,b)$, $\alpha<a<b<\beta$, and let $z=z_J$. Then $a<z<b$: by the proof of Theorem~\ref{thm:R}, $z\le a$ would force $t\le u$, while $t=F(a)/s>F(a)=u$; and $z\ge b$ would force $F(a)/s\ge F(b)$, which fails because $F(a)=F(b)-m<F(b)(1-m)=F(b)s$. Let $B=(z,z+\delta(b-z))\subset J$. Then (ii) holds by Lemma~\ref{lem:I2reduction}: $B\cap(a,y)=\emptyset$ for $a<y\le z$, and for $z\le y<b$, $|B\cap(y,b)|=(z+\delta(b-z)-y)_+\le\delta(b-y)$, because $(1-\delta)z\le(1-\delta)y$. For $y'=z+\delta(b-z)$, however, $|B\cap(a,y')|=\delta(b-z)>\delta(y'-a)$ whenever $(1-\delta)(b-z)>z-a$, and then $a\notin\Ac$. This happens, for example, for the uniform distribution on $K=(0,1)$ and $J=(a,b)$ with $b$ fixed and $a>0$ small: then $z=a/(1-b+a)$, so $z-a=a(b-a)/(1-b+a)\to0$ as $a\to0$, while $b-z\to b$.
 \end{proof}
 
-So the $\delta$-property along the transport segments gives the sharp form when it is read on initial pieces of the segments, and, for $\kappa=0$, not when it is read on whole segments only; we do not classify the information between these two readings.
+So in dimension one the $\delta$-property along the transport segments gives the sharp form when it is read on initial pieces of the segments, and not when it is read on whole segments only (Proposition~\ref{prop:allkappa}); we do not classify the information between these two readings.
 
 \begin{remark}\label{rem:hierarchy-values}
 The difference between (i) and (ii) is also quantitative. Let $\mu$ be the exponential distribution conditioned on $K=(0,10)$, $\kappa=0$, $\delta=\frac12$, and $C=(0,2]\cup[3,10)$, with the single gap $(2,3)$ and centre $z=F^{-1}(F(2)/s)\approx2.91064$. Since the density is decreasing, the integration by parts recalled in Remark~\ref{rem:transfer}(a) and the bathtub inequality (Lemma~\ref{lem:bathtub}) show that the supremum of $\mu(B)$ over the Borel sets $B\subset(2,3)$ for which $A=K\setminus B$ satisfies (i) is $\delta\mu((2,3))$, and that under (ii) it is $\delta\mu((2,z))+\mu((z,z+\delta(3-z)))$, since by Lemma~\ref{lem:I2reduction} the conditions (ii) decouple at $z$. Relative to $\chi(1-s)=1-\sqrt s$ these suprema are $0.978134\ldots$ and $0.979322\ldots$ (\texttt{code/h6\_hierarchy\_example.py}); both are smaller than $1$, as Theorem~\ref{thm:R} requires.
@@ -743,9 +840,9 @@ the time at which $x^{(j)}$ is sent to $l_{5-j}$. We show by induction that $\ta
 The forced times grow at each interval of $B$ that the images must avoid, and the monotonicity of $\tau$ carries the accumulated time to the heavy end of the core: on $(0,x^{(4)}]$, which carries about $69\%$ of $\mu_C$, the time is about $0.381>\delta$. For the same set and the same plan, Corollary~\ref{cor:Rprime} gives $\mu(A)\ge\varphi(s)$, and indeed $\mu(A)\approx0.9006$. We have not treated time functions that are only measurable, nor other Jacobian estimates.
 
 \subsection{Knothe plans in the plane}\label{sec:single-knothe}
-In $\R^n$ condition \eqref{eq:I2} makes sense for any plan $T$ from $\mu_C$ to $\mu$: for $x\in C$ and $y\ne x$ on the segment $[x,T(x)]$ it asks $\mes(A\cap[x,y])\ge(1-\delta)|x-y|$. For product configurations the Knothe rays lie on lines and Theorem~\ref{thm:R} applies line by line. For instance, let $\mu=\mu_1\otimes\lambda$ be a $\kappa$-concave probability measure on $\R\times\R^{n-1}$, with supporting set $K_1\times\Omega$, and let $C=C_1\times\Omega$ with $C_1\subset K_1$ relatively closed and $s=\mu_1(C_1)\in(0,1)$. The Knothe map from $\mu_C$ to $\mu$ acts by the plan $T_1$ of \eqref{eq:plan} for $\mu_1$ and $C_1$ on the first coordinate and by the identity on the others (as in the proof of Corollary~\ref{cor:product}), so \eqref{eq:I2} for $A\supset C$ says that almost every section $A^y=\{x_1:(x_1,y)\in A\}$ satisfies \eqref{eq:I2} for $\mu_1$, $C_1$ and $T_1$. As $\mu_1$ is $\kappa$-concave, being a marginal of $\mu$, Theorem~\ref{thm:R} on each line and Fubini's theorem give $\mu(A)\ge\varphi(s)$. In the setting of Corollary~\ref{cor:product}, where \eqref{eq:HT} holds and $\hat\mu(\hat A)<\hat\mu(\hat C)^\delta$, condition \eqref{eq:I2} therefore fails.
+For product configurations in $\R^n$ the transport segments of the Knothe map, which we also call its rays, are parallel, and Theorem~\ref{thm:R} applies on each line. For instance, let $\mu=\mu_1\otimes\lambda$ be a $\kappa$-concave probability measure on $\R\times\R^{n-1}$, with supporting set $K_1\times\Omega$, and let $C=C_1\times\Omega$ with $C_1\subset K_1$ relatively closed and $s=\mu_1(C_1)\in(0,1)$. The Knothe map from $\mu_C$ to $\mu$ acts by the plan $T_1$ of \eqref{eq:plan} for $\mu_1$ and $C_1$ on the first coordinate and by the identity on the others (as in the proof of Corollary~\ref{cor:product}), so \eqref{eq:I2} for $A\supset C$ says that almost every section $A^y=\{x_1:(x_1,y)\in A\}$ satisfies \eqref{eq:I2} for $\mu_1$, $C_1$ and $T_1$. As $\mu_1$ is $\kappa$-concave, being a marginal of $\mu$, Theorem~\ref{thm:R} on each line and Fubini's theorem give $\mu(A)\ge\varphi(s)$. In the setting of Corollary~\ref{cor:product}, where \eqref{eq:HT} holds and $\hat\mu(\hat A)<\hat\mu(\hat C)^\delta$, condition \eqref{eq:I2} therefore fails.
 
-When the fibre masses of $C$ vary, Theorem~\ref{thm:R} on each vertical fibre gives only $\mu(A)\ge\int\varphi(s(x_1))\,d\mu_1(x_1)$, which is smaller than $\varphi(s)$ by Jensen's inequality; for example, for the uniform distribution on $(0,1)$ times the exponential distribution and $B=\{x_2<\delta h(x_1)\}$ with non-constant $h$, one has $\mu(B)=1-\int_0^1e^{-\delta h}>1-s^\delta$. The next proposition shows that, for a class of cores in the plane, the slant of the Knothe rays makes up for this loss.
+When the fibre masses of $C$ vary, Theorem~\ref{thm:R} on each vertical fibre gives only $\mu(A)\ge\int\varphi(s(x_1))\,d\mu_1(x_1)$, which is smaller than $\varphi(s)$ by Jensen's inequality; for example, for the uniform distribution on $(0,1)$ times the exponential distribution and $B=\{x_2<\delta h(x_1)\}$ with non-constant $h$, one has $\mu(B)=1-\int_0^1e^{-\delta h}>1-s^\delta$. The next proposition shows that, for a class of cores in the plane, the slant of the Knothe rays makes up for this loss. Its hypothesis (b) cannot be dropped, even if \eqref{eq:I2} is required at all points of $C$; see Proposition~\ref{prop:K2sharp}.
 
 \begin{proposition}\label{prop:K2}
 Let $I\subset\R$ be an open interval, let $b\colon I\to\R$ be convex and $t\colon I\to(-\infty,+\infty]$ concave with $b<t$, and let $K=\{(x_1,x_2):x_1\in I,\ b(x_1)<x_2<t(x_1)\}$. Let $\mu$ be a $\kappa$-concave probability measure on $\R^2$, $-\infty<\kappa\le\frac12$, with a continuous density $p>0$ on $K$ and $p=0$ off $K$. Let $h\colon I\to\R$ be locally Lipschitz with $b<h<t$, let $C=\{x\in K:x_2\ge h(x_1)\}$, $s=\mu(C)\in(0,1)$ and $U=K\setminus C$, and let $T(x)=(T_1(x_1),T_2(x_1,x_2))$ be the Knothe map from $\mu_C$ to $\mu$. Put
@@ -794,10 +891,292 @@ for almost every $x\in C$. Integrating over $C$ with $\theta=1-\delta$ gives $\m
 \subsection{Needle decompositions}\label{sec:single-needles}
 
 \begin{remark}\label{rem:needlesK}
-Let $n\ge2$, let $K\subset\R^n$ be open and convex, and let $\mu$ be a $\kappa$-concave probability measure on $K$, $\kappa\le\frac1n$, with a $C^\infty$ positive density on $K$ and $\int|x|\,d\mu<\infty$. With $N=1/\kappa$ ($N=+\infty$ for $\kappa=0$), $(K,|\cdot|,\mu)$ is a geodesically convex weighted manifold satisfying the curvature-dimension condition $\mathrm{CD}(0,N)$, with $N\in(-\infty,0)\cup[n,+\infty]$; for a smooth positive density $p$ this is Borell's condition that $p^{\kappa/(1-n\kappa)}$ be concave ($0<\kappa<\frac1n$) or convex ($\kappa<0$), that $\log p$ be concave ($\kappa=0$), or that $p$ be constant ($\kappa=\frac1n$). Let $C\subset K$ be relatively closed with $s=\mu(C)\in(0,1)$, and $f=\mathbf 1_C/s-1$, a bounded function with $\int f\,d\mu=0$ that vanishes nowhere. Klartag's localization theorem with a guiding function \cite[Theorems~1.2 and~1.5]{Kla} gives a $1$-Lipschitz function $u$ and a disintegration $\mu=\int\mu_I\,d\nu(I)$ over the transport rays $I$ of $u$, the needles, such that for $\nu$-almost every $I$ the normalization of $\mu_I$ is a $\kappa$-concave probability measure on the open segment $I$ with a positive density, and $\int_If\,d\mu_I=0$, that is $\mu_I(C)=s\,\mu_I(K)$; since $f$ vanishes nowhere, degenerate needles carry no mass. Let $A\supset C$ be a Borel subset of $K$. If, for $\nu$-almost every needle $I$, the set $A\cap I$ satisfies \eqref{eq:I2} on $I$ for the monotone plan of the normalized $\mu_I$ with source set $C\cap I$, then Theorem~\ref{thm:R} on each needle gives $\mu_I(A)\ge\varphi(s)\mu_I(K)$, and integration gives $\mu(A)\ge\varphi(s)$. If $C$ is a compact subset of $A_\delta$, the hypothesis holds on every needle; truncation of $K$, smoothing of $p^{\kappa/(1-n\kappa)}$ (or of $\log p$) and inner approximation of $A_\delta$ by compact sets then give \eqref{eq:main} in $\R^n$ for every $\kappa$-concave $\mu$ with a density. We do not write out these routine approximation steps; both checks of the second pass carried them out.
-
-This is not a new route to \eqref{eq:main}, and it is not a proof by a transference plan. Needles with a guiding function that fixes the proportion of a set on every needle, followed by a sharp one-dimensional inequality on each needle, are the route of Tsuji's dilation inequalities on weighted Riemannian manifolds \cite{Tsu}; there the guiding function is $\mathbf 1_E-\mu(E)$ for the set $E$ that is dilated, which is $K\setminus A$ in our notation, and not the core \cite[\S3.2 and \S4]{Tsu}. By \cite[Remark~4.2]{Tsu}, this route, with the decreasing rearrangement of \cite{NSV,BN} in the one-dimensional step, recovers the sharp dilation inequality on geodesically convex weighted manifolds of class $\mathrm{CD}(0,N)$ that Tsuji \cite[\S1]{Tsu} attributes to Klartag \cite[p.~65 of the published version; the statement is not in the arXiv version]{Kla}, which contains \eqref{eq:main} in $\R^n$ for $\kappa\le\frac1n$. Here the guiding function fixes the proportion of the core instead. The only new ingredient is the one-dimensional step, Theorem~\ref{thm:R} or Theorem~\ref{thm:T1}. The argument is a localization argument: the needles are the rays of an $L^1$ transport problem, the plan of each needle is used only on that needle, and when $C\subset A_\delta$ the plans carry no information beyond the decomposition. In the sense of the question of \S\ref{sec:intro-question} the case $n\ge2$ remains open (Problem~\ref{prob:highdim}).
+In dimension $n\ge2$, Theorem~\ref{thm:R} can be combined with a decomposition of $\mu$ into $\kappa$-concave probability measures on pairwise disjoint segments, called \emph{needles}. Suppose that almost every needle gives $C$ the mass $\mu(C)$. Then the monotone plans of the needles form together one map from $\mu_C$ to $\mu$, and by Theorem~\ref{thm:R} on each needle the implication \eqref{eq:implication} is true for this map. In \S\ref{sec:monge} we carry this out for the transport rays of Monge's problem. This is a localization argument, and the inequality \eqref{eq:main} was obtained from such needles before; see Remark~\ref{rem:monge-loc}.
 \end{remark}
+
+\section{Dimension at least two: the Knothe map and the Brenier map}\label{sec:plane}
+In this section we prove Theorem~\ref{thm:highdim} and Corollary~\ref{cor:highdim-phi}, and we show that hypothesis (b) of Proposition~\ref{prop:K2} cannot be dropped. We write $|\cdot|$ for the length of a vector and for the Lebesgue measure of subsets of $\R$ and $\R^2$. For $\delta\in(0,1)$ put
+\[
+\vartheta=\min\{\delta,1-\delta\},\qquad c=\tfrac1{6912}.
+\]
+
+\subsection{The condition on the complement}\label{sec:plane-cond}
+Let $C\subset\R^n$, let $T\colon C\to\R^n$ be a map, and let $B\subset\R^n$ be a Borel set with $B\cap C=\emptyset$. We say that $B$ is \emph{$\delta$-sparse along $T$} if
+\begin{equation}\label{eq:sparse}
+\bigl|\{t'\in[0,t]:\ x+t'(T(x)-x)\in B\}\bigr|\ \le\ \delta t\qquad\text{for all }x\in C\text{ and }t\in[0,1].
+\end{equation}
+If $T(x)\ne x$, the condition at $x$ means that $\mes(B\cap[x,y])\le\delta|x-y|$ for all $y\in[x,T(x)]$; if $T(x)=x$, it is trivially true. So if $C\subset K$ and $T\colon C\to\overline K$ are as in \S\ref{sec:intro-BB}, with $K$ bounded, and $B\subset K\setminus C$, then $A=K\setminus B$ satisfies \eqref{eq:I2} if and only if $B$ is $\delta$-sparse along $T$. We shall use two obvious facts. If $B$ is $\delta$-sparse along $T$, then so is every Borel subset of $B$. And \eqref{eq:sparse} is invariant under affine bijections of $\R^n$, applied to $B$, $x$ and $T(x)$.
+
+\subsection{A model}\label{sec:plane-model}
+Let $V\colon\R\to\R$ be the $1$-periodic function with
+\[
+V(X)=1+\tfrac12X\quad(|X|\le\tfrac14),\qquad V(X)=\tfrac54-\tfrac12X\quad(\tfrac14\le X\le\tfrac34).
+\]
+Then $\frac78\le V\le\frac98$, $V$ is Lipschitz with constant $\frac12$, $V(0)=1$, $\int_0^1V=1$, and
+\begin{equation}\label{eq:Vmean}
+\Bigl|\int_0^X(1-V)\Bigr|\le\tfrac1{32}\qquad(X\in\R).
+\end{equation}
+In the plane with the coordinates $(X,Z)$ let
+\[
+H=\{|Z|<V(X)\},\qquad C_0=\{|Z|\ge V(X)\},\qquad T_0(X,Z)=\bigl(X+1,\ Z\mp V(X)\bigr)\quad\text{for }\pm Z\ge V(X).
+\]
+So $H$ is a layer with rippled boundary around the line $Z=0$, and the continuous map $T_0\colon C_0\to\R^2$ closes this layer and moves every point to the right by one period. For $x\in C_0$ let $p_x(t)=x+t(T_0(x)-x)$, $0\le t\le1$. Then $|p_x(t)-x|\le2t$, because $1+V^2\le4$.
+
+\emph{Coordinates.} Let $H^+=\{0\le Z\le V(X)\}$ and
+\[
+\Psi(\theta,\lambda)=\bigl(\theta+\lambda,\ (1-\lambda)V(\theta)\bigr),\qquad\theta\in\R,\ 0\le\lambda\le1 .
+\]
+For fixed $\theta$ this is the segment $\lambda\mapsto p_x(\lambda)$ that starts at the boundary point $x=(\theta,V(\theta))$ of $C_0$. For fixed $\xi$ the function $\lambda\mapsto(1-\lambda)V(\xi-\lambda)$, $0\le\lambda\le1$, decreases from $V(\xi)$ to $0$, because its derivative $-V(\xi-\lambda)-(1-\lambda)V'(\xi-\lambda)$ is at most $-\frac78+\frac12=-\frac38$ except at finitely many points. Hence $\Psi$ is a homeomorphism of $\R\times[0,1]$ onto $H^+$, and $\Psi^{-1}(\xi,z)=(\xi-\lambda,\lambda)$, where $\lambda=\lambda(\xi,z)$ is continuous on $H^+$, $1$-periodic in $\xi$ and, for fixed $\xi$, Lipschitz in $z$ with constant $\frac83$. The Jacobian determinant of $\Psi$ has the absolute value $V(\theta)+(1-\lambda)V'(\theta)$ for almost every $(\theta,\lambda)$. If $V'(\theta)<0$, it increases in $\lambda$.
+
+\emph{The density.} Let $a$ be the $1$-periodic function with $a(X)=\max\{\frac14-|X-\frac12|,0\}$ for $0\le X\le1$. Then $a$ is Lipschitz with constant $1$, $0\le a\le\frac14$, $\int_0^1a=\frac1{16}$, and $V'=-\frac12$ wherever $a>0$. On $H^+$ put
+\[
+g(\xi,z)=a(\xi-\lambda)\,(2\lambda-1),\qquad\beta=\delta+\tfrac19\,\vartheta\,g,\qquad\text{where }\lambda=\lambda(\xi,z).
+\]
+Since $|g|\le\frac14$, we have $0<\beta<1$. Extend $\beta$ to $H$ by $\beta(\xi,-z)=\beta(\xi,z)$.
+
+\begin{lemma}\label{lem:model-density}
+\begin{itemize}
+\item[(a)] For every $x\in C_0$ and $t\in[0,1]$, the integral of $\mathbf 1_H(p_x(t'))\,\beta(p_x(t'))$ over $t'\in[0,t]$ is at most $\delta t$.
+\item[(b)] The integral of $\beta$ over $\{(\xi,z)\in H^+:0\le\xi\le1\}$ is $\delta+4c\vartheta$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) By symmetry let $x=(X,V(X)+\sigma)$ with $\sigma\ge0$. Then $p_x(t)=\Psi(X,t)+(0,\sigma)$. Let $\tau(t)=|\{t'\in[0,t]:p_x(t')\in C_0\}|$. The height of $p_x(t')$ minus $V(X+t')$ equals
+\[
+\sigma+(1-t')V(X)-V(X+t')\ \ge\ \sigma-t'\bigl(V(X)+\tfrac12\bigr)\ \ge\ \sigma-2t',
+\]
+so $p_x(t')\in C_0$ for $t'\le\frac\sigma2$, and $\tau(t)\ge\min\{t,\frac\sigma2\}$. If $\sigma\ge2$, then $p_x$ stays in $C_0$ and (a) is trivial. Let $\sigma\le2$; then $\tau(t)\ge\frac12\sigma t$. For fixed $\xi$ the function $g$ is Lipschitz in $\lambda$ with constant $1+2\cdot\frac14=\frac32$, hence in $z$ with constant $\frac32\cdot\frac83=4$. If $p_x(t')\in H$, then the vertical segment from $\Psi(X,t')$ to $p_x(t')$ lies in $H^+$, and $g(\Psi(X,t'))=a(X)(2t'-1)$; so $g(p_x(t'))\le a(X)(2t'-1)+4\sigma$. Since $\int_0^t(2t'-1)\,dt'=t^2-t\le0$ and $a\le\frac14$, we get
+\[
+\int_0^t\mathbf 1_H(p_x)\,g(p_x)\,dt'\ \le\ a(X)(t^2-t)+\tfrac14\tau(t)+4\sigma t\ \le\ \tfrac14\tau(t)+8\tau(t)\ \le\ 9\tau(t).
+\]
+As $\vartheta\le\delta$, the integral in (a) is at most $\delta(t-\tau(t))+\frac19\vartheta\cdot9\tau(t)\le\delta t$.
+
+(b) The region has the area $\int_0^1V=1$. By periodicity, and because $\int_0^1(2\lambda-1)\,d\lambda=0$, the integral of $g$ over it is
+\[
+\int_0^1\!\!\int_0^1a(\theta)(2\lambda-1)\bigl(V(\theta)+(1-\lambda)V'(\theta)\bigr)\,d\theta\,d\lambda=\int_0^1aV'\cdot\int_0^1(2\lambda-1)(1-\lambda)\,d\lambda=\Bigl(-\frac1{32}\Bigr)\Bigl(-\frac16\Bigr)=\frac1{192},
+\]
+and $\frac19\cdot\frac1{192}=\frac1{1728}=4c$.
+\end{proof}
+
+The next lemma replaces $\beta$ by a set and shows that the example is stable under small changes of the segments.
+
+\begin{lemma}\label{lem:model-set}
+For every $\delta\in(0,1)$ there are a closed set $B_0\subset H$ and a number $r\in(0,1)$ with the following properties.
+\begin{itemize}
+\item[(a)] $B_0$ is $1$-periodic in $X$ and symmetric with respect to the line $Z=0$, $\dist(B_0,C_0)>r$, and
+\[
+\bigl|\{(X,Z)\in B_0:\ 0\le X\le1,\ Z\ge0\}\bigr|\ \ge\ \delta+3c\vartheta .
+\]
+\item[(b)] If $x\in C_0$ and $x',y'\in\R^2$ satisfy $|x'-x|\le r$ and $|y'-T_0(x)|\le r$, then
+\[
+\bigl|\{t'\in[0,t]:\ x'+t'(y'-x')\in B_0\}\bigr|\ \le\ \delta t\qquad(0\le t\le1).
+\]
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: the set.} Let $0<\omega<\frac14$, let $\chi_\omega(\lambda)=\min\{1,\max\{\frac\lambda\omega-1,0\}\}$, and let $f=(1-2\omega)\,\chi_\omega(\lambda)\,\beta$ on $H^+$ and $f=0$ at the points with $Z\ge V(X)$. This function is continuous on the half-plane $Z\ge0$, $1$-periodic in $X$, and zero for large $Z$; so it is uniformly continuous. Moreover $0\le f<1$. For an integer $M\ge1$ let
+\[
+B^+=\bigl\{(\xi,z)\in H^+:\ \lambda(\xi,z)\ge\omega,\ \{M\xi\}\le f(\xi,z)\bigr\},
+\]
+where $\{\cdot\}$ is the fractional part, and let $B_0$ be the union of $B^+$ and its mirror image $\{(\xi,-z):(\xi,z)\in B^+\}$. The set $B^+$ is closed, because $f$ is continuous and the fractional part is lower semicontinuous. As $\lambda>0$ on $B^+$, we have $B_0\subset H$. Since $f$ is uniformly continuous and vanishes for $\lambda\le\omega$, the area of $B^+\cap\{0\le\xi\le1\}$ tends to the integral of $f$ over $H^+\cap\{0\le\xi\le1\}$ as $M\to\infty$. This integral tends to $\delta+4c\vartheta$ as $\omega\to0$, by Lemma~\ref{lem:model-density}(b).
+
+\emph{Step 2: the segments of $T_0$.} We claim that for given $\omega$ and all sufficiently large $M$
+\begin{equation}\label{eq:modelstrict}
+\bigl|\{t'\in[0,t]:p_x(t')\in B_0\}\bigr|\ \le\ (1-\omega)\,\delta t\qquad\text{for all }x\in C_0\text{ and }t\in[0,1].
+\end{equation}
+By symmetry let $x=(X,Z)$ with $Z>0$; then $p_x$ stays in $\{Z\ge0\}$. By periodicity and compactness the set $\{(\xi,z)\in H^+:\lambda(\xi,z)\ge\omega\}$ has a positive distance $\rho_\omega$ from $C_0$, and $|p_x(t)-x|\le2t$; so the left side of \eqref{eq:modelstrict} is $0$ for $t<\frac12\rho_\omega$. The first coordinate of $p_x(t')$ is $X+t'$. Consider an interval of length $\frac1M$ on which $M(X+t')$ runs from an integer to the next one. The set of the times $t'$ in this interval with $p_x(t')\in B_0$ has measure at most $\frac1M$ times the supremum of $f(p_x)$ on the interval, and hence at most the integral of $f(p_x)$ over the interval plus $\frac1M\,o(1)$ as $M\to\infty$, uniformly in $x$, because $f$ is uniformly continuous. At most $M$ such intervals lie in $[0,t]$, and the remaining part of $[0,t]$ has measure at most $\frac2M$. Since $f\le(1-2\omega)\beta$ on $H\cap H^+$ and $f=0$ on $C_0$, Lemma~\ref{lem:model-density}(a) shows that the left side of \eqref{eq:modelstrict} is at most $(1-2\omega)\delta t+o(1)$, uniformly in $x$ and $t$. For $t\ge\frac12\rho_\omega$ and large $M$ this is at most $(1-\omega)\delta t$.
+
+By Steps~1 and~2 we can choose first $\omega$ and then $M$ such that \eqref{eq:modelstrict} and the area estimate in (a) hold. We fix this set $B_0$. It is closed, $1$-periodic in $X$, bounded in the direction of $Z$ and contained in the open set $H$; so $\dist(B_0,C_0)>0$.
+
+\emph{Step 3: stability.} Suppose that (b) is false for every $r>0$. Then for every $k\ge1$ there are $x_k\in C_0$, $x_k',y_k'\in\R^2$ and $t_k\in[0,1]$ with $|x_k'-x_k|\le\frac1k$ and $|y_k'-T_0(x_k)|\le\frac1k$ such that the segment $q_k(t')=x_k'+t'(y_k'-x_k')$ satisfies $|\{t'\in[0,t_k]:q_k(t')\in B_0\}|>\delta t_k$. We may assume that the first coordinate of $x_k$ lies in $[0,1]$. We have $|q_k-p_{x_k}|\le\frac1k$ on $[0,1]$. Since $q_k$ meets the set $B_0\subset\{|Z|\le\frac98\}$, the points $x_k$ are bounded, and we may assume that $x_k\to x\in C_0$ and $t_k\to t$; then $q_k\to p_x$ uniformly. There is $t'\le t_k$ with $q_k(t')\in B_0$, so $\dist(B_0,C_0)\le|q_k(t')-x_k|\le2t_k+\frac1k$; hence $t>0$. Since $B_0$ is closed, $\limsup_k\mathbf 1_{B_0}(q_k(t'))\le\mathbf 1_{B_0}(p_x(t'))$ for every $t'$, and Fatou's lemma gives $\delta t\le|\{t'\in[0,t]:p_x(t')\in B_0\}|\le(1-\omega)\delta t$, a contradiction. So (b) holds for some $r\in(0,1)$, hence also for every smaller $r>0$, and we may take $r<\dist(B_0,C_0)$.
+\end{proof}
+
+\subsection{Knothe maps in the plane}\label{sec:plane-knothe}
+Let $K=(0,1)^2$, let $\mu$ be the Lebesgue measure on $K$, let $\delta\in(0,1)$, and let $B_0$ and $r$ be as in Lemma~\ref{lem:model-set}. Let $N\ge8$ be an integer, $\eta=\frac1N$, and define $w,b>0$ by
+\[
+b=\frac{2(1-\eta)}\eta\,w,\qquad 2b+N^3w=1 .
+\]
+Then $w<\eta^3$ and $b<2\eta^2$. Let $h\colon(0,1)\to(0,1)$ be given by
+\[
+h(u)=\begin{cases}\eta u/b,&0<u\le b,\\ \eta\,V\bigl((u-b)/w\bigr),&b\le u\le1-b,\\ \eta(u-1+2b)/b,&1-b\le u<1.\end{cases}
+\]
+Since $V(0)=V(N^3)=1$ and $V$ has the mean value $1$, the function $h$ is continuous and $\int_0^1h=\frac12\eta b+\eta N^3w+\frac32\eta b=\eta$. It is Lipschitz, and $0<h\le2\eta$. Put
+\[
+C=\{x\in K:x_2\ge h(x_1)\},\qquad D(u)=\frac1{1-\eta}\int_0^u(\eta-h),\qquad T(x)=\Bigl(x_1+D(x_1),\ \frac{x_2-h(x_1)}{1-h(x_1)}\Bigr)\quad(x\in C).
+\]
+Then $\mu(C)=1-\eta$. Since $u+D(u)=\frac1{1-\eta}\int_0^u(1-h)$, the map $T$ is the Knothe map from $\mu_C$ to $\mu$. The function $D$ increases on $[0,b]$ from $0$ to $\frac{\eta b}{2(1-\eta)}=w$, satisfies $|D-w|\le\eta w$ on $[b,1-b]$ by \eqref{eq:Vmean}, and decreases on $[1-b,1]$ from $w$ to $0$. So
+\begin{equation}\label{eq:Drange}
+0\le D\le(1+\eta)w ,
+\end{equation}
+and $D>0$ on $(0,1)$. Let $\cA(x)=\bigl(\frac{x_1-b}w,\frac{x_2}\eta\bigr)$ and
+\[
+B=\Bigl\{x\in K:\ 2\le\frac{x_1-b}w\le N^3-1,\ \cA(x)\in B_0\Bigr\}.
+\]
+Since $B_0\subset H$, every $x\in B$ satisfies $x_2<\eta V(\frac{x_1-b}w)=h(x_1)$; so $B\subset K\setminus C$. By Lemma~\ref{lem:model-set}(a) and $N^3w=1-2b$,
+\begin{equation}\label{eq:muBknothe}
+\mu(B)\ \ge\ w\eta\,(N^3-3)(\delta+3c\vartheta)=\eta\,(1-2b-3w)(\delta+3c\vartheta)\ \ge\ (\delta+2c\vartheta)\,\eta
+\end{equation}
+if $N$ is large enough, depending on $\delta$.
+
+\begin{lemma}\label{lem:knothe-plane}
+Let $N$ be large enough, depending on $\delta$. Let $C'\subset C$, and let $T'\colon C'\to\R^2$ be a map such that $|\cA(T'(x))-\cA(T(x))|\le\eta$ for all $x\in C'$. Then $B$ is $\delta$-sparse along $T'$. In particular, $B$ is $\delta$-sparse along $T$.
+\end{lemma}
+
+\begin{proof}
+Let $x\in C'$, and suppose that the segment $[x,T'(x)]$ meets $B$; otherwise there is nothing to prove. Put $(X,Z)=\cA(x)$. By \eqref{eq:Drange} the first coordinates of the points of $\cA([x,T'(x)])$ lie in $[X-\eta,X+1+2\eta]$. By the definition of $B$ this interval meets $[2,N^3-1]$, so $0\le X\le N^3$, that is, $b\le x_1\le1-b$. Hence $h(x_1)=\eta V(X)$, so $Z\ge V(X)$, $\cA(x)\in C_0$, and
+\[
+\cA(T(x))=\Bigl(X+\frac{D(x_1)}w,\ \frac{Z-V(X)}{1-\eta V(X)}\Bigr).
+\]
+The second coordinates of the points of $\cA([x,T'(x)])$ are at least $Z-V(X)-\eta$, and on $B_0$ they are less than $\frac98$; so $Z\le\frac98+\frac98+\eta\le3$. Therefore
+\[
+0\le\frac{Z-V(X)}{1-\eta V(X)}-(Z-V(X))=\frac{\eta V(X)(Z-V(X))}{1-\eta V(X)}\le4\eta .
+\]
+Together with $|\frac{D(x_1)}w-1|\le\eta$ this gives $|\cA(T'(x))-T_0(\cA(x))|\le\eta+\eta+4\eta=6\eta$. If $6\eta\le r$, then Lemma~\ref{lem:model-set}(b), with $\cA(x)$ in the role of both $x$ and $x'$ and with $y'=\cA(T'(x))$, shows that \eqref{eq:sparse} holds for $\cA(B)\subset B_0$ along the segment $\cA([x,T'(x)])$, and hence for $B$ along $[x,T'(x)]$.
+\end{proof}
+
+\emph{Compact sets.} Let $N$ be so large that Lemma~\ref{lem:knothe-plane} and \eqref{eq:muBknothe} hold, and for small $\sigma>0$ let $C^\sigma=C\cap[\sigma,1-\sigma]^2$. We have $h(u)\ge\min\{\frac{\eta u}b,\frac78\eta\}$ and $\frac\eta b>1$; so $h\ge\sigma$ on $[\sigma,1-\sigma]$ if $\sigma\le\frac78\eta$. Hence for $x_1\in[\sigma,1-\sigma]$ the section of $C^\sigma$ is the interval $[h(x_1),1-\sigma]$, and the Knothe map from $\mu_{C^\sigma}$ to $\mu$ is
+\[
+T^\sigma(x)=\Biggl(\frac{\int_\sigma^{x_1}(1-\sigma-h)}{\int_\sigma^{1-\sigma}(1-\sigma-h)},\ \frac{x_2-h(x_1)}{1-\sigma-h(x_1)}\Biggr),\qquad x\in C^\sigma .
+\]
+It is continuous on the compact set $C^\sigma$. As $\sigma\to0$, we have $\sup_{C^\sigma}|T^\sigma-T|\to0$ and $\mu(C^\sigma)\to1-\eta$. So for small $\sigma$ the set $B$ is $\delta$-sparse along $T^\sigma$ by Lemma~\ref{lem:knothe-plane}, and $\mu(B)\ge(\delta+c\vartheta)(1-\mu(C^\sigma))$ by \eqref{eq:muBknothe}. Since $h$ is continuous, $C^\sigma$ is the closure of its interior. As $N$ can be arbitrarily large, this proves Theorem~\ref{thm:highdim} for $n=2$ in case (i), with $C=C^\sigma$ and $A=K\setminus B$.
+
+\subsection{Brenier maps in the plane}\label{sec:plane-brenier}
+We first describe how to read off a Brenier map from a potential that is smooth in pieces.
+
+\begin{lemma}\label{lem:cells}
+Let $K\subset\R^2$ be a bounded open convex set with uniform probability measure $\mu$. Let finitely many lines divide $K$ into open convex sets $U_1,\dots,U_m$, and let $\Phi\colon\overline K\to\R$ be a continuous function whose restriction to $U_i$ extends to a $C^2$ function in a neighbourhood of $\overline{U_i}$, for every $i$. Let $S_i$ be the gradient of this extension on $\overline{U_i}$. Suppose that there are $m_0>0$ and $s\in(0,1)$ such that $D^2\Phi\ge m_0I$ and $\det D^2\Phi=s$ in every $U_i$. Suppose also that the derivative of $\Phi$ in the direction of a normal vector of a dividing line does not decrease when this line is crossed in this direction, at every point of $K$ that lies on exactly one of the lines. If the set $C=\bigcup_iS_i(\overline{U_i})$ is contained in $K$, then it is compact, it is the closure of its interior, $\mu(C)=s$, and the Brenier map from $\mu_C$ to $\mu$ has a continuous representative $T\colon C\to\overline K$ such that $T(S_i(y))=y$ for all $i$ and all $y\in\overline{U_i}$.
+\end{lemma}
+
+\begin{proof}
+Let $\Phi_0=\Phi-\frac{m_0}2|y|^2$. Consider a segment in $K$ that is not contained in one of the lines and does not contain a common point of two of them. Along this segment $\Phi_0$ is continuous and, in pieces, of class $C^2$ with nonnegative second derivative, and at the points where it crosses a line its derivative jumps upwards or not at all; here we use that the derivatives of $\Phi$ along the line agree from both sides, because $\Phi$ is continuous. So $\Phi_0$ is convex along the segment. Every segment in $\overline K$ is a limit of such segments. Hence $\Phi_0$ is convex on $\overline K$.
+
+For every $x\in\R^2$ the function $y\mapsto\langle x,y\rangle-\Phi(y)$ is therefore strictly concave on $\overline K$, and it has a unique maximum point $T(x)\in\overline K$. Since the maximum point is unique and $\overline K$ is compact, $T$ is continuous on $\R^2$, and the convex function $\psi(x)=\max_{y\in\overline K}(\langle x,y\rangle-\Phi(y))$ is differentiable with $\nabla\psi=T$. If $y\in U_i$, then $\Phi$ is convex and differentiable at $y$, so $y$ is the maximum point for $x=\nabla\Phi(y)$; that is, $T(S_i(y))=y$. By continuity this holds for $y\in\overline{U_i}$. In particular, the map $S=\nabla\Phi$ is injective on $\bigcup_iU_i$. The set $C$ is compact. It is the union of the closures of the sets $S_i(U_i)$, which are open by the inverse function theorem, so it is the closure of its interior. Since $\det D^2\Phi=s$ and the sets $S_i(\partial U_i)$ are null sets, $C\setminus S(\bigcup_iU_i)$ is a null set and $\mu(C)=s$. For a Borel set $E\subset K$ the set $\{x\in C:T(x)\in E\}$ coincides with $S(E\cap\bigcup_iU_i)$ up to a null set, so its measure is $s\mu(E)$. Hence $T$ pushes $\mu_C$ forward to $\mu$. As $T=\nabla\psi$ with a convex function $\psi$, it is the Brenier map \cite{Bre}, \cite[Main Theorem]{McC}.
+\end{proof}
+
+\emph{The potential.} Let $K$ be the disc $\D$ or the square $(-1,1)^2$, and let $\mu$ be the uniform probability measure on $K$. Let $N\ge8$ be an integer and
+\[
+\eta=\frac1N,\qquad s=\frac1{1+\eta},\qquad w=\eta^3,\qquad b=\frac{2(1+\eta)}{3\eta}\,w .
+\]
+Then $w\le b\le\eta^2$. Let $L$ be the even function on $[-1,1]$ with
+\[
+L=1\ \text{ on }[0,b],\qquad L(u)=1+\eta\,\frac{u-b}b\ \text{ on }[b,2b],\qquad L(u)=1+\eta\,V\Bigl(\frac{u-2b}w\Bigr)\ \text{ on }[2b,1].
+\]
+It is continuous, since $V(0)=1$, and piecewise affine, and $1\le L\le1+\frac98\eta$. Let $E\subset(-1,1)$ be the finite set of the points at which $L$ is not differentiable; $0\notin E$. For $0\le u\le1$ let $D(u)=\int_0^u(1-sL)$. Since $1-sL=1-s$ on $[0,b]$ and $1-sL$ decreases from $1-s$ to $0$ on $[b,2b]$, the function $D$ increases on $[0,2b]$, with $D(b)=(1-s)b=\frac23w$ and $D(2b)=\frac32(1-s)b=w$. On $[2b,1]$ we have $1-sL=s\eta\,(1-V(\frac{u-2b}w))$ and therefore $|D-w|\le\eta w$, by \eqref{eq:Vmean}. Consequently
+\begin{equation}\label{eq:Dbrenier}
+D(u)\ge\tfrac12w\quad(b\le u\le1),\qquad|D(u)-w|\le\eta w\quad(2b\le u\le1),\qquad D(u)\le(1-s)u\quad(0\le u\le1);
+\end{equation}
+the last inequality holds because $L\ge1$.
+
+Let $\Gamma$ be the supremum of $|L'|/L^2$ on $[-1,1]\setminus E$. Let $P$ be a positive integer, which will be large depending on $N$, and put $\ell=\frac1{2P}$ and $\varrho(v)=\dist(v,\ell(2\Z+1))^2$ for $v\in\R$. Let $Q$ be the even continuous function on $[-1,1]$ with $Q(0)=Q'(0)=0$ for which $Q''=sL$ outside $E$ and $Q'$ jumps by $\Gamma\ell^2$ at every point of $E$. So for $u\in[0,1]\setminus E$
+\begin{equation}\label{eq:Qprime}
+Q'(u)=u-D(u)+\Gamma\ell^2\cdot\#\bigl(E\cap(0,u)\bigr).
+\end{equation}
+Finally let
+\[
+\Phi(y)=Q(y_1)+\frac{y_2^2}2-\frac12\Bigl(1-\frac1{L(y_1)}\Bigr)\varrho(y_2),\qquad y\in\overline K .
+\]
+The dividing lines are the lines $y_1=e$, $e\in E$, and $y_2=2k\ell$, $k\in\Z$, $|k|<P$; we call the convex sets into which they divide $K$ the \emph{cells}. In the strip $2k\ell\le y_2\le2(k+1)\ell$ we have $\varrho(y_2)=(y_2-m)^2$ with $m=(2k+1)\ell$, and therefore in a cell in this strip
+\begin{equation}\label{eq:gradPhi}
+\nabla\Phi(y)=\Bigl(Q'(y_1)-\frac{L'(y_1)}{2L(y_1)^2}(y_2-m)^2,\ \ m+\frac{y_2-m}{L(y_1)}\Bigr).
+\end{equation}
+
+\emph{The hypotheses of Lemma~\ref{lem:cells}.} In a cell $L$ is affine, so $(1/L)''=2L'^2/L^3$, and
+\[
+D^2\Phi=\begin{pmatrix}sL+\dfrac{L'^2}{L^3}(y_2-m)^2&-\dfrac{L'}{L^2}(y_2-m)\\[2.5mm]-\dfrac{L'}{L^2}(y_2-m)&\dfrac1L\end{pmatrix},\qquad\det D^2\Phi=s .
+\]
+The trace is positive and bounded and the determinant is $s>0$; since there are finitely many cells, $D^2\Phi\ge m_0I$ in all cells for some $m_0>0$. At a line $y_2=2k\ell$ the function $\varrho$ is continuous with the value $\ell^2$, and $\partial_2\Phi$ jumps by $2\ell(1-\frac1L)\ge0$. At a line $y_1=e$, $e\in E$, the derivative $\partial_1\Phi$ jumps at least by $\Gamma\ell^2-\frac12\cdot2\Gamma\ell^2=0$. So the hypotheses on $\Phi$ hold.
+
+\emph{The image.} We show that for large $P$ the gradients $S_i$ map $\overline{U_i}$ into $\overline K$. Let $y\in\overline{U_i}$ and $S_i(y)=(S_1,S_2)$. If the cell lies in $\{|y_1|\le b\}$, then $L=1$ and $S_i(y)=(sy_1,y_2)\in\overline K$. Otherwise we may assume that it lies in $\{y_1\ge b\}$, because $\Phi$ is even in $y_1$. Then, by \eqref{eq:Qprime} and \eqref{eq:gradPhi}, $S_1$ differs from $y_1-D(y_1)$ by at most $(\#E+1)\Gamma\ell^2$, which is small if $P$ is large, for given $N$. By \eqref{eq:Dbrenier}, $y_1-D(y_1)$ lies between $sy_1\ge sb$ and $y_1-\frac12w$. Hence for large $P$
+\begin{equation}\label{eq:S1}
+0\le S_1\le y_1-\tfrac14w .
+\end{equation}
+The number $S_2$ lies between $m$ and $y_2$, and $|S_2-y_2|\le\ell$. For the square, $S_i(y)\in\overline K$ follows because the strips $2k\ell\le y_2\le2(k+1)\ell$, $-P\le k<P$, fill the interval $[-1,1]$. For the disc, we have $y_1\ge b\ge w$ and
+\[
+|S_i(y)|^2\le\bigl(y_1-\tfrac14w\bigr)^2+(|y_2|+\ell)^2\le|y|^2-\tfrac12wy_1+\tfrac1{16}w^2+3\ell\le1-\tfrac7{16}w^2+3\ell\le1
+\]
+if $3\ell\le\frac7{16}w^2$.
+
+\emph{The set $C$.} Since we need a compact subset of the open set $K$, we multiply $\Phi$ by $1-\varsigma$ with a small number $\varsigma\in(0,\frac14\eta^2)$. The function $(1-\varsigma)\Phi$ satisfies the hypotheses of Lemma~\ref{lem:cells} with $(1-\varsigma)^2s$ in place of $s$, and its gradients map $\overline{U_i}$ into $(1-\varsigma)\overline K\subset K$. Let $C=(1-\varsigma)\bigcup_iS_i(\overline{U_i})$, and let $T\colon C\to\overline K$ be the continuous representative of the Brenier map from $\mu_C$ to $\mu$ given by the lemma. So $T((1-\varsigma)S_i(y))=y$ for $y\in\overline{U_i}$, and
+\begin{equation}\label{eq:muCbrenier}
+0<1-\mu(C)=1-(1-\varsigma)^2s\ \le\ \frac\eta{1+\eta}+2\varsigma\ \le\ \eta .
+\end{equation}
+
+\emph{The set $B$.} Let $\delta\in(0,1)$, and let $B_0$ and $r$ be as in Lemma~\ref{lem:model-set}. For $k\in\Z$ let $\cA_k(p)=\bigl(\frac{p_1-2b}w,\frac{p_2-2k\ell}{\eta\ell}\bigr)$, and let
+\[
+B=\bigl\{p\in K:\ |p_1|\ge2b,\ \cA_k(|p_1|,p_2)\in B_0\text{ for some }k\in\Z\bigr\}.
+\]
+Since $|Z|<\frac98$ on $B_0$ and $\eta\le\frac18$, every point of $B$ has a distance less than $\frac14\ell$ from exactly one of the lines $p_2=2k\ell$, and $k$ is the index of this line.
+
+\begin{lemma}\label{lem:brenier-plane}
+If $N$ is large enough (depending on $\delta$), if then $P$ is large enough (depending on $\delta$ and $N$), and if then $\varsigma$ is small enough (depending on $\delta$, $N$ and $P$), then $B\cap C=\emptyset$, $B$ is $\delta$-sparse along $T$, and $\mu(B)\ge(\delta+c\vartheta)(1-\mu(C))$.
+\end{lemma}
+
+\begin{proof}
+\emph{Comparison with the model.} Let $x\in C$, $x=(1-\varsigma)S_i(y)$ with $y\in\overline{U_i}$, so that $T(x)=y$, and suppose that the segment $[x,y]$ meets $B$ at a point $p$. Since $\Phi$, $K$ and $B$ are symmetric with respect to the line $y_1=0$, we may assume that $y_1\ge0$. By \eqref{eq:S1}, and by $S_i(y)=(sy_1,y_2)$ if the cell lies in $\{|y_1|\le b\}$, we have $0\le x_1\le y_1$. Hence $0\le p_1\le y_1$, and $y_1\ge p_1\ge2b$. The cell lies in a strip $2k'\ell\le y_2\le2(k'+1)\ell$. Choose $k\in\{k',k'+1\}$ with $|y_2-2k\ell|\le\ell$, and let the sign $\pm$ be $+$ if $k=k'$ and $-$ if $k=k'+1$. Put $(Y,\zeta)=\cA_k(y)$; then $\pm\zeta=|\zeta|\le\frac1\eta$ and $L(y_1)=1+\eta V(Y)$. In \eqref{eq:gradPhi} we have $m=2k\ell\pm\ell$, so the second coordinate of $\cA_k(S_i(y))$ is
+\[
+\pm\frac1\eta\Bigl(1-\frac{1-\eta|\zeta|}{L(y_1)}\Bigr)=\pm\frac{V(Y)+|\zeta|}{1+\eta V(Y)}.
+\]
+Its absolute value is at least $|\zeta|$, because $\eta|\zeta|\le1$. By \eqref{eq:Dbrenier}, \eqref{eq:Qprime} and \eqref{eq:gradPhi} the first coordinate of $\cA_k(S_i(y))$ differs from $Y-1$ by at most $\eta+\frac1w(\#E+1)\Gamma\ell^2$. For given $N$ this is at most $2\eta$ if $P$ is large. Finally $|\cA_k(x)-\cA_k(S_i(y))|\le\eta$ if $\varsigma$ is small, for given $N$ and $P$. Put
+\[
+x^0=\bigl(Y-1,\ \pm(V(Y)+|\zeta|)\bigr).
+\]
+As $V(Y-1)=V(Y)$, we have $x^0\in C_0$ and $T_0(x^0)=(Y,\zeta)=\cA_k(y)$.
+
+The numbers $y_2$ and $m+(y_2-m)/L(y_1)$ have a distance at most $\ell$ from $2k\ell$, and $x_2$ a distance at most $\frac54\ell$ if $\varsigma$ is small. So the same holds for $p_2$, and the line belonging to $p\in B$ is the line $p_2=2k\ell$. Thus $\cA_k(p)\in B_0$. The second coordinates of the points of the segment $\cA_k([x,y])$ have absolute value at least $|\zeta|-\eta$, and on $B_0$ it is less than $\frac98$; so $|\zeta|\le\frac98+\eta\le2$, and
+\[
+0\le(V(Y)+|\zeta|)-\frac{V(Y)+|\zeta|}{1+\eta V(Y)}\le\eta V(Y)\bigl(V(Y)+|\zeta|\bigr)\le4\eta .
+\]
+Altogether $|\cA_k(x)-x^0|\le2\eta+4\eta+\eta=7\eta\le r$ if $N$ is large.
+
+\emph{Conclusion.} If $x\in B$, we can take $p=x$; then $\cA_k(x)\in B_0$ and $|\cA_k(x)-x^0|\le r<\dist(B_0,C_0)$, which is impossible, since $x^0\in C_0$. So $B\cap C=\emptyset$. If $[x,y]$ meets $B$, then we have shown that $\cA_k(p)\in B_0$ for every $p\in[x,y]\cap B$ (with the same $k$). Lemma~\ref{lem:model-set}(b), applied to $x^0\in C_0$, $x'=\cA_k(x)$ and $y'=\cA_k(y)=T_0(x^0)$, gives \eqref{eq:sparse} at $x$.
+
+\emph{The measure of $B$.} Consider the rectangles $\{2b+jw\le p_1\le2b+(j+1)w,\ |p_2-2k\ell|\le\ell\}$, $j\ge0$, $k\in\Z$, and their mirror images with respect to the line $p_1=0$. If such a rectangle is contained in $K$, then by Lemma~\ref{lem:model-set}(a) the set $B$ fills in it at least the area $2w\eta\ell(\delta+3c\vartheta)$, that is, the proportion $\eta(\delta+3c\vartheta)$ of its area. The rectangles have disjoint interiors and diameters at most $w+2\ell$, and those contained in $K$ cover all points of $K$ whose distance from $\partial K$ and from the line $p_1=0$ is larger than $2b+w+2\ell$. As $b,w\to0$ for $N\to\infty$ and $\ell\le w$ for large $P$, the proportion of $K$ that they cover tends to $1$. So $\mu(B)\ge\eta(\delta+c\vartheta)$ for large $N$, and \eqref{eq:muCbrenier} completes the proof.
+\end{proof}
+
+Lemma~\ref{lem:brenier-plane} proves Theorem~\ref{thm:highdim} for $n=2$ in case (ii) for $K=\D$. For the square $(0,1)^2$ we apply the map $\iota(x)=\frac12(x+(1,1))$ to the example in $(-1,1)^2$. If $T=\nabla\psi$ with a convex function $\psi$, then $\iota\circ T\circ\iota^{-1}$ is the gradient of the convex function $x\mapsto\frac14\psi(\iota^{-1}(x))+\frac12(x_1+x_2)$; so Brenier maps are mapped to Brenier maps. The other properties are invariant as well.
+
+\subsection{\texorpdfstring{Proof of Theorem~\ref{thm:highdim} and Corollary~\ref{cor:highdim-phi}}{Proof of Theorem 1.5 and Corollary 1.6}}\label{sec:plane-proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:highdim}]
+For $n=2$ the theorem was proved in \S\S\ref{sec:plane-knothe} and~\ref{sec:plane-brenier}, with the inequality $\mu(B)\ge(\delta+c\vartheta)(1-\mu(C))$. Let $n\ge3$. Let $K_2$ be $(0,1)^2$ or $\D$, let $\mu_2$ be the uniform probability measure on $K_2$, and let $C_2$, $T_2$ and $B_2\subset K_2\setminus C_2$ be one of the examples constructed for $n=2$, with $\mu_2(B_2)\ge(\delta+c\vartheta)(1-\mu_2(C_2))$. For $0<\sigma<\frac12$ let $\iota_\sigma(u)=\frac{u-\sigma}{1-2\sigma}$ and
+\[
+C=C_2\times[\sigma,1-\sigma]^{n-2},\qquad B=B_2\times(0,1)^{n-2},\qquad T(x)=\bigl(T_2(x_1,x_2),\iota_\sigma(x_3),\dots,\iota_\sigma(x_n)\bigr)\quad(x\in C).
+\]
+Then $C$ is a compact subset of $K=K_2\times(0,1)^{n-2}$ and the closure of its interior, $B\subset K\setminus C$, and $T\colon C\to\overline K$ is continuous. Since $\mu_C$ and $\mu$ are product measures and $\iota_\sigma$ pushes the uniform distribution on $[\sigma,1-\sigma]$ forward to the one on $(0,1)$, $T$ pushes $\mu_C$ forward to $\mu$. If $T_2$ is a Knothe map, then $T$ is triangular and its $i$th component is nondecreasing in $x_i$; so it is the Knothe map. If $T_2=\nabla\psi$ with a convex function $\psi$ on $\R^2$, then $T$ is the gradient of the convex function $\psi(x_1,x_2)+\sum_{i\ge3}\frac{x_i^2-2\sigma x_i}{2(1-2\sigma)}$; so it is the Brenier map. Let $x\in C$ and $x'=(x_1,x_2)\in C_2$. If $x+t(T(x)-x)\in B$, then $x'+t(T_2(x')-x')\in B_2$. So $B$ is $\delta$-sparse along $T$, because $B_2$ is $\delta$-sparse along $T_2$. Finally $\mu(B)=\mu_2(B_2)$, and $\mu(C)=\mu_2(C_2)(1-2\sigma)^{n-2}$ tends to $\mu_2(C_2)$ as $\sigma\to0$. So for small $\sigma$ we have $\mu(B)\ge(\delta+\frac12c\vartheta)(1-\mu(C))$, and $\mu(C)$ is as close to $1$ as we wish. This is the theorem, with the constant $\frac12c$ and with $A=K\setminus B$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:highdim-phi}]
+The function $\varphi=\varphi_{\kappa,\delta}$ is continuously differentiable near $1$ with $\varphi(1)=1$ and $\varphi'(1)=\delta$; so $1-\varphi(1-u)=\delta u+o(u)$ as $u\downarrow0$. Take sets $C\subset A$ as in Theorem~\ref{thm:highdim}, with $u=1-\mu(C)$ small. By \eqref{eq:highdim}, $1-\mu(A)\ge(\delta+c\vartheta)u>1-\varphi(1-u)$ if $u$ is small enough, depending on $\kappa$ and $\delta$ ($c$ is here the constant of the theorem).
+\end{proof}
+
+\subsection{\texorpdfstring{Proposition~\ref{prop:K2} without hypothesis (b)}{Proposition 8.10 without hypothesis (b)}}\label{sec:plane-K2}
+
+\begin{proposition}\label{prop:K2sharp}
+Let $K=(0,1)^2$, let $\mu$ be the Lebesgue measure on $K$, and let $\delta\in(0,1)$ and $-\infty<\kappa\le\frac12$. There are a Lipschitz function $h\colon(0,1)\to(0,1)$ and a Borel set $B\subset U=\{x\in K:x_2<h(x_1)\}$ such that, for $C=K\setminus U$ and the Knothe map $T$ from $\mu_C$ to $\mu$,
+\begin{itemize}
+\item[(1)] hypothesis (a) of Proposition~\ref{prop:K2} holds (with $I=(0,1)$, lower boundary $0$ and upper boundary $1$);
+\item[(2)] $A=K\setminus B$ satisfies \eqref{eq:I2}, at every point of $C$;
+\item[(3)] $\mu(A)<\varphi_{\kappa,\delta}(\mu(C))$.
+\end{itemize}
+\end{proposition}
+
+So in Proposition~\ref{prop:K2} the monotonicity hypothesis (b) cannot be dropped, even if \eqref{eq:I2} is required at all points of $C$ and not only at the boundary points.
+
+\begin{proof}
+Let $h$, $C$, $T$, $D$ and $B$ be as in \S\ref{sec:plane-knothe}, with a large $N$. Then (2) is the last statement of Lemma~\ref{lem:knothe-plane}. By \eqref{eq:muBknothe}, $1-\mu(A)=\mu(B)\ge(\delta+2c\vartheta)\eta$ with $\eta=1-\mu(C)$, and (3) follows for large $N$ as in the proof of Corollary~\ref{cor:highdim-phi}.
+
+It remains to prove (1). Since $T(u,h(u))=(u+D(u),0)$, the map in Proposition~\ref{prop:K2} is
+\[
+\Phi(u,\lambda)=\bigl(u+\lambda D(u),\ (1-\lambda)h(u)\bigr),\qquad0<u<1,\ 0<\lambda<1 .
+\]
+It is Lipschitz. For $\lambda\in[0,1]$ the map $u\mapsto u+\lambda D(u)=(1-\lambda)u+\lambda(u+D(u))$ is an increasing bijection of $(0,1)$ onto itself, with derivative $1+\lambda D'\ge1-2\eta$, because $D'=\frac{\eta-h}{1-\eta}\ge-\frac\eta{1-\eta}\ge-2\eta$. Fix $\xi\in(0,1)$, let $u(\lambda)$ be the solution of $u+\lambda D(u)=\xi$, and let $\mathcal H(\lambda)=(1-\lambda)h(u(\lambda))$. As $D>0$ on $(0,1)$, $u(\lambda)$ is strictly decreasing, with $u'=-\frac{D}{1+\lambda D'}$ except at finitely many points. Hence $\mathcal H$ is Lipschitz, and except at finitely many points
+\[
+\mathcal H'(\lambda)=-h(u)+(1-\lambda)h'(u)u'(\lambda)=-\frac{(1+\lambda D'(u))h(u)+(1-\lambda)h'(u)D(u)}{1+\lambda D'(u)},\qquad u=u(\lambda).
+\]
+The numerator is positive where $h'\ge0$. Where $h'<0$, we have $b<u<1-b$, $h'=-\frac\eta{2w}$ and $h\ge\frac78\eta$, and by \eqref{eq:Drange} the numerator is at least $(1-2\eta)\frac78\eta-\frac12\eta(1+\eta)>0$, because $\eta\le\frac18$. So $\mathcal H$ decreases strictly from $h(\xi)$ to $0$. Hence $\Phi$ is a bijection of $(0,1)\times(0,1)$ onto $U$, and on every vertical line $\lambda$ is a decreasing function of $x_2$. This is hypothesis (a).
+\end{proof}
 
 \section{Further remarks}\label{sec:further}
 
@@ -871,27 +1250,210 @@ By \cite[Lemma~3.3]{BN}, it suffices to prove \eqref{eq:dual} for $K=(0,1)$, ope
 Corollary~\ref{cor:highdim} is the route of \cite{BN} with Theorem~\ref{thm:T1} in place of \cite[\S\S4--6]{BN}. The reduction \cite[Lemma~3.3]{BN} rests on the Lov\'asz--Simonovits localization lemma \cite{LS} (see \cite[Lemma~3.2]{BN}), which is proved by bisection. It is not a transport argument, and Corollary~\ref{cor:highdim} is not a proof of \eqref{eq:main} in $\R^n$ by transport.
 
 \begin{remark}[needle decompositions]\label{rem:needles}
-Klartag's needle decomposition \cite[Theorem~1.2]{Kla} is obtained from an $L^1$ optimal transport problem and can replace the localization lemma; this is the route of Tsuji \cite[\S1 and Remark~4.2]{Tsu}, who combines it with the decreasing rearrangement of \cite{NSV,BN}. Remark~\ref{rem:needlesK} states the hypotheses under which Klartag's needles with a guiding function, combined with Theorem~\ref{thm:R} or Theorem~\ref{thm:T1} on each needle, give \eqref{eq:main} in $\R^n$, together with the credits for this route. Such a proof uses a decomposition into needles, not a single Knothe or Brenier plan.
+Klartag's needle decomposition \cite[Theorem~1.2]{Kla} is obtained from an $L^1$ optimal transport problem and can replace the localization lemma; see Remark~\ref{rem:monge-loc}(c). In the next section we use such needles in a different way: for every source set $C$ they are the transport rays of one map from $\mu_C$ to $\mu$, and this map satisfies the implication \eqref{eq:implication}.
+\end{remark}
+
+\section{Monge's map}\label{sec:monge}
+In this section we prove Theorem~\ref{thm:monge} and Corollary~\ref{cor:monge}, and we show that the map of Theorem~\ref{thm:monge} is unique. The letters $S$ and $E$ (\S\ref{sec:monge-rays}) and the exponents $\alpha$ and $\beta$ (\S\S\ref{sec:monge-facts} and~\ref{sec:monge-needles}) have a meaning of their own here; $\supp\gamma$ is the support of a measure $\gamma$.
+
+\subsection{Two known facts in the form that we need}\label{sec:monge-facts}
+For $\alpha\in(-\infty,\infty]$ we call a positive function $h$ on a relatively open convex set \emph{$\alpha$-concave} if $h(tx+(1-t)y)\ge M_\alpha(h(x),h(y);t)$ for all $x,y$ and $t\in(0,1)$. So the $\infty$-concave functions are the constants.
+
+\emph{Densities.} Let $\mu$ be a $\kappa$-concave probability measure on $\R^n$, $-\infty<\kappa\le1$, that is not a point mass, and let $d\ge1$ be the dimension of the affine hull $H$ of its support. By a theorem of Borell \cite{Bor75} we have $\kappa\le\frac1d$, and there is a convex set $K$, open in $H$, with $\mu(K)=1$, on which $\mu$ has a continuous positive $\alpha$-concave density with respect to the Lebesgue measure on $H$, where $\alpha=\frac\kappa{1-d\kappa}\in(-\frac1d,\infty]$. Conversely, every probability measure with such a density is $\kappa$-concave.
+
+\emph{Dimension one.} The next lemma is Theorem~\ref{thm:R} for Borel sets $C$ (see the end of \S\ref{sec:single-proof}), with exceptional null sets.
+
+\begin{lemma}\label{lem:oneae}
+Let $m$ be a $\kappa$-concave probability measure on a line, not a point mass, with supporting interval $I$. Fix one of the two orders of the line and denote it by $<$. Let $D\subset I$ be a Borel set with $s=m(D)\in(0,1)$. For $m$-almost every $x\in D$ let $T(x)$ be the point of $I$ with
+\begin{equation}\label{eq:Tray}
+m(\{z\in I:z<T(x)\})=s^{-1}\,m(\{z\in D:z<x\}).
+\end{equation}
+Let $A$ be a Borel set with $m(D\setminus A)=0$ and $\mes(A\cap[x,y])\ge(1-\delta)|x-y|$ for $m$-almost every $x\in D$ and all $y\in[x,T(x)]$. Then $m(A)\ge\varphi_{\kappa,\delta}(s)$.
+\end{lemma}
+
+\begin{proof}
+The point $T(x)$ exists and is unique if the right-hand side of \eqref{eq:Tray} is in $(0,1)$, which is the case for almost every $x\in D$. Let $D'$ be the set of all $x\in D\cap A$ for which $T(x)$ is defined and the inequality holds for all $y\in[x,T(x)]$. This is a Borel set, because by continuity it suffices to consider the points $y=(1-r)x+rT(x)$ with rational $r$. Since $m(D\setminus D')=0$, the plan \eqref{eq:plan} for the source set $D'$ is $T$. So the claim is Theorem~\ref{thm:R} for the source set $D'$ and the set $A\cap I$.
+\end{proof}
+
+\subsection{Transport rays}\label{sec:monge-rays}
+Let $K\subset\R^n$ be an open convex set, $n\ge1$, and let $u$ be a $1$-Lipschitz function on $K$. A \emph{transport ray} of $u$ is a maximal set $J\subset K$ such that $|u(x)-u(y)|=|x-y|$ for all $x,y\in J$. It is a point or a segment (bounded or not, relatively closed in $K$), and on a segment $u$ increases with slope one in one of the two directions. Every set in $K$ on which $|u(x)-u(y)|=|x-y|$ holds is contained in a transport ray. Let $\mathcal R$ be the set of the relative interiors of those transport rays that are not points, let $S$ be the union of all $I\in\mathcal R$, and let $E$ be the set of the end points in $K$ of these rays.
+
+\begin{lemma}[Klartag {\cite{Kla}}]\label{lem:rays}
+\begin{itemize}
+\item[(a)] Every point of $S$ lies in exactly one transport ray. So the segments $I\in\mathcal R$ are pairwise disjoint, and $E\cap S=\emptyset$. The function $u$ is differentiable at every $x\in S$, and $\nabla u(x)$ is the unit vector in the direction in which $u$ increases on the ray through $x$.
+\item[(b)] $E$ is a Lebesgue null set.
+\item[(c)] Let $\lambda$ be the Lebesgue measure on $K$, and for $x\in S$ let $\pi(x)$ be the segment $I\in\mathcal R$ that contains $x$. There are a measure $\nu$ on $\mathcal R$ and measures $\lambda_I$ on the segments $I\in\mathcal R$ such that for every measurable $B\subset K$ the function $I\mapsto\lambda_I(B)$ is defined $\nu$-almost everywhere and $\nu$-measurable, and
+\[
+\lambda(B\cap S)=\int_{\mathcal R}\lambda_I(B)\,d\nu(I).
+\]
+For every $\nu$-measurable $\mathcal G\subset\mathcal R$ the set $\pi^{-1}(\mathcal G)$ is measurable. For $\nu$-almost every $I$ the measure $\lambda_I$ has a positive density $f_I$ with respect to the length on $I$, and $f_I$ is $\frac1{n-1}$-concave if $n\ge2$ and constant if $n=1$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+For $n=1$ all this is elementary: $\mathcal R$ and $E$ are at most countable, $\nu$ is the counting measure and $f_I=1$. Let $n\ge2$. The memoir \cite{Kla} deals with geodesically convex Riemannian manifolds with a smooth positive weight that satisfy a curvature-dimension condition $\mathrm{CD}(\kappa',N)$, $N\in(-\infty,1)\cup[n,\infty]$; the total mass may be infinite. The set $K$ with the Euclidean metric and the weight $1$ is of this kind, with $\kappa'=0$ and $N=n$. Part (a) is \cite[Lemmas~2.3--2.5]{Kla}. Part (b) is \cite[Lemma~4.2]{Kla}; it is stated there for the solution $u$ of an extremal problem, but the proof uses only \cite[Lemmas~3.8 and~3.15]{Kla}, which hold for every $1$-Lipschitz function. Part (c) is \cite[Theorem~1.4]{Kla}: by \cite[Definition~1.1]{Kla}, $f_I=e^{-\Psi}$ with $\Psi''\ge(\Psi')^2/(n-1)$, and this means that $f_I^{1/(n-1)}=e^{-\Psi/(n-1)}$ is concave.
+\end{proof}
+
+We decompose only the Lebesgue measure. The density of $\mu$ enters afterwards, so it need not be smooth. No moment condition occurs in Lemma~\ref{lem:rays}.
+
+\subsection{A potential without a moment condition}\label{sec:monge-potential}
+
+\begin{lemma}\label{lem:potential}
+Let $\mu_0$ and $\mu_1$ be Borel probability measures on $\R^n$. There are a probability measure $\gamma$ on $\R^n\times\R^n$ with the marginals $\mu_0$ and $\mu_1$ and a $1$-Lipschitz function $u$ on $\R^n$ such that $u(x)-u(y)=|x-y|$ for all $(x,y)\in\supp\gamma$.
+\end{lemma}
+
+\begin{proof}
+For large $R$ let $\mu_i^R$ be the normalized restriction of $\mu_i$ to the ball $\{|x|\le R\}$, $i=0,1$. These measures have compact supports. So there is an optimal coupling $\gamma_R$ of $\mu_0^R$ and $\mu_1^R$ for the cost $|x-y|$, and by the theorem of Kantorovich and Rubinstein \cite[Theorem~1.14]{Vil} and compactness there is a $1$-Lipschitz function $u_R$ with $u_R(0)=0$ and
+\[
+\int|x-y|\,d\gamma_R=\int u_R\,d\mu_0^R-\int u_R\,d\mu_1^R=\int\bigl(u_R(x)-u_R(y)\bigr)\,d\gamma_R .
+\]
+Since $u_R(x)-u_R(y)\le|x-y|$, equality holds on $\supp\gamma_R$. As $R\to\infty$ we have $\mu_i^R\to\mu_i$ in total variation, so the measures $\gamma_R$ are tight. Hence for a sequence $R_k\to\infty$ the measures $\gamma_{R_k}$ converge weakly to a coupling $\gamma$ of $\mu_0$ and $\mu_1$, and the functions $u_{R_k}$ converge locally uniformly to a $1$-Lipschitz function $u$. Every point $(x,y)\in\supp\gamma$ is a limit of points of $\supp\gamma_{R_k}$. So $u(x)-u(y)=|x-y|$.
+\end{proof}
+
+\subsection{The measure on the transport rays}\label{sec:monge-needles}
+Now let $\mu$ be a $\kappa$-concave probability measure on $\R^n$, $n\ge1$, that has a density, and let $K$ be its supporting convex set, which is open. Let $C\subset K$ be a Borel set with $\theta=\mu(C)\in(0,1)$. Let $u$ be a $1$-Lipschitz function on $\R^n$ and $\gamma$ a probability measure with the marginals $\mu_C$ and $\mu$ such that
+\begin{equation}\label{eq:gammau}
+u(x)-u(y)=|x-y|\qquad\text{for $\gamma$-almost all }(x,y).
+\end{equation}
+Let $\mathcal R$, $S$, $E$, $\pi$, $\nu$ and $\lambda_I$ belong to the restriction of $u$ to $K$, as in \S\ref{sec:monge-rays}.
+
+\begin{lemma}\label{lem:needles}
+\begin{itemize}
+\item[(a)] $\mu(K\setminus S)=0$, and for $\gamma$-almost all $(x,y)$ we have $x,y\in S$ and $\pi(x)=\pi(y)$.
+\item[(b)] There are a probability measure $\varrho$ on $\mathcal R$, which has a density with respect to $\nu$, and probability measures $\mu_I$ on the segments $I\in\mathcal R$ such that
+\begin{equation}\label{eq:disint}
+\mu(B)=\int_{\mathcal R}\mu_I(B)\,d\varrho(I)\qquad\text{for all measurable }B\subset K .
+\end{equation}
+For $\varrho$-almost every $I$ the measure $\mu_I$ has a positive density on $I$, and it is $\kappa$-concave as a measure on the line through $I$.
+\item[(c)] For $\varrho$-almost every $I$ we have $\mu_I(C)=\theta$, and $\mu_I(C\cap\{u>r\})\ge\theta\,\mu_I(\{u>r\})$ for all $r\in\R$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) The marginals of $\gamma$ have densities and are carried by $K$. By Lemma~\ref{lem:rays}(b), $x,y\in K\setminus E$ for $\gamma$-almost all $(x,y)$. Consider such a pair with \eqref{eq:gammau} and $x\ne y$. Then $x$ and $y$ lie in one transport ray that is not a point, and in its relative interior, because $x,y\notin E$; so $x,y\in S$ and $\pi(x)=\pi(y)$. Hence, if $x\notin S$ or $y\notin S$, then $x=y$. For measurable $B\subset K\setminus S$ this gives
+\[
+\mu_C(B)=\gamma(\{x\in B\})=\gamma(\{x=y\in B\})=\gamma(\{y\in B\})=\mu(B).
+\]
+With $B=C\setminus S$ we get $\theta^{-1}\mu(C\setminus S)=\mu(C\setminus S)$, so $\mu(C\setminus S)=0$ because $\theta<1$. With $B=K\setminus(S\cup C)$ we get $0=\mu(B)$. So $\mu(K\setminus S)=0$, and (a) follows.
+
+(b) Let $p$ be the density of $\mu$ on $K$. For $\nu$-almost every $I$ let $Z(I)=\int_Ip\,d\lambda_I>0$. By Lemma~\ref{lem:rays}(c) and part (a), $\int Z\,d\nu=\mu(S)=1$; so $Z(I)<\infty$ for $\nu$-almost every $I$. Put $d\varrho=Z\,d\nu$ and $d\mu_I=Z(I)^{-1}p\,d\lambda_I$. Then \eqref{eq:disint} holds, and $\mu_I$ has the positive density $Z(I)^{-1}pf_I$ on $I$. It remains to show that $\mu_I$ is $\kappa$-concave. If $n=1$, then $\mu_I$ is the normalized restriction of $\mu$ to an interval, and the claim follows from \eqref{eq:kconc}, because the means $M_\kappa$ are homogeneous.
+
+Let $n\ge2$. By \S\ref{sec:monge-facts}, $\kappa\le\frac1n$ and $p$ is $\alpha$-concave with $\alpha=\frac\kappa{1-n\kappa}>-\frac1n$. Let $q=\frac1{n-1}$ and $\frac1\beta=\frac1\alpha+\frac1q$; here $\beta=0$ if $\alpha=0$, and $\beta=q$ if $\alpha=\infty$. For $a,b,a',b'>0$ and $t\in(0,1)$ we have
+\begin{equation}\label{eq:means}
+M_\alpha(a,b;t)\,M_q(a',b';t)\ \ge\ M_\beta(aa',bb';t).
+\end{equation}
+For $0<\alpha\le\infty$ this is H\"older's inequality with the exponents $\frac\alpha\beta$ and $\frac q\beta$. For $\alpha=0$ it follows from $M_q\ge M_0$. For $\alpha<0$ we have $\frac1\beta<-n+(n-1)=-1$ and $\frac\alpha\beta=1+\frac\alpha q\in(0,1)$, and H\"older's inequality with the exponents $\frac\beta\alpha$ and $-\frac q\alpha$ gives
+\[
+ta^\alpha+(1-t)b^\alpha=t(aa')^\alpha(a')^{-\alpha}+(1-t)(bb')^\alpha(b')^{-\alpha}\le M_\beta(aa',bb';t)^\alpha\,M_q(a',b';t)^{-\alpha};
+\]
+we take the power $\frac1\alpha<0$. By \eqref{eq:means} the density of $\mu_I$ is $\beta$-concave for $\varrho$-almost every $I$. If $\kappa\ne0$, then $\frac1\alpha=\frac1\kappa-n$, so $\frac1\beta=\frac1\kappa-1$ and $\beta=\frac\kappa{1-\kappa}$; if $\kappa=0$, then $\beta=0$. By Borell's theorem in dimension one, $\mu_I$ is $\kappa$-concave.
+
+(c) Let $\mathcal G\subset\mathcal R$ be $\nu$-measurable and $S_{\mathcal G}=\pi^{-1}(\mathcal G)$. By (a), $x\in S_{\mathcal G}$ if and only if $y\in S_{\mathcal G}$, for $\gamma$-almost all $(x,y)$. So $\mu_C(S_{\mathcal G})=\mu(S_{\mathcal G})$, and by \eqref{eq:disint} this says that $\int_{\mathcal G}\mu_I(C)\,d\varrho=\theta\varrho(\mathcal G)$. Since $\mathcal G$ is arbitrary, $\mu_I(C)=\theta$ for $\varrho$-almost every $I$. Since $u(y)\le u(x)$ for $\gamma$-almost all $(x,y)$,
+\[
+\mu(S_{\mathcal G}\cap\{u>r\})=\gamma\bigl(\{y\in S_{\mathcal G},\,u(y)>r\}\bigr)\le\gamma\bigl(\{x\in S_{\mathcal G},\,u(x)>r\}\bigr)=\mu_C(S_{\mathcal G}\cap\{u>r\}).
+\]
+In the same way this gives the inequality in (c) for all rational $r$ and $\varrho$-almost every $I$, and by continuity for all $r$.
+\end{proof}
+
+\subsection{\texorpdfstring{Proof of Theorem~\ref{thm:monge} and Corollary~\ref{cor:monge}}{Proof of Theorem 1.7 and Corollary 1.8}}\label{sec:monge-proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:monge}]
+\emph{Reductions.} If $\mu(C)=1$, let $T(x)=x$ and $u=0$; then (a) is clear, and (b) holds because $\mu(A)\ge\mu(C)=1$. This case contains the point masses. Let $\theta=\mu(C)<1$, and let $H$ and $K$ be as in \S\ref{sec:monge-facts}. A $1$-Lipschitz function on $H$ can be extended to $\R^n$ by composition with the orthogonal projection onto $H$. The set $C\setminus K$ is a null set, and there we put $T(x)=x$. So we may assume that $H=\R^n$ and $C\subset K$; then $\mu$ has a density, and $K$ is open.
+
+\emph{The map.} Let $u$ and $\gamma$ be given by Lemma~\ref{lem:potential} for $\mu_0=\mu_C$ and $\mu_1=\mu$; then \eqref{eq:gammau} holds. For $\varrho$-almost every $I\in\mathcal R$ we order $I$ such that $u$ is increasing, and we define $T$ on $C\cap I$ by \eqref{eq:Tray} with $m=\mu_I$, $D=C\cap I$ and $s=\theta$. In other words, $T(x)$ is the point of $\pi(x)$ with
+\begin{equation}\label{eq:Tmonge}
+\mu_{\pi(x)}(\{u<u(T(x))\})=\theta^{-1}\mu_{\pi(x)}(C\cap\{u<u(x)\}).
+\end{equation}
+By \eqref{eq:disint} this defines $T(x)$ for $\mu$-almost every $x\in C$. For the other points $x\in C$ let $T(x)=x$. On $C\cap I$, outside a $\mu_I$-null set, the map $T$ is nondecreasing, and it pushes $\theta^{-1}\mu_I(\,\cdot\cap C)$ forward to $\mu_I$. (For $n=1$ the segments $I$ are disjoint intervals and $T$ maps $C\cap I$ to $I$; so, outside a null set, $T$ is the increasing map of Theorem~\ref{thm:R}.)
+
+\emph{Measurability.} By Lemma~\ref{lem:rays}(c), for measurable $B\subset K$ the function $x\mapsto\mu_{\pi(x)}(B)$ is measurable on $S$. The right-hand side of \eqref{eq:Tmonge} is $\theta^{-1}$ times the supremum of $\mu_{\pi(x)}(C\cap\{u<r\})$ over all rational $r<u(x)$; so it is a measurable function of $x$. The number $u(T(x))$ is the infimum of all rational $r$ for which $\mu_{\pi(x)}(\{u<r\})$ is at least the right-hand side of \eqref{eq:Tmonge}; so it is measurable as well. By Lemma~\ref{lem:rays}(a), $T(x)=x+(u(T(x))-u(x))\nabla u(x)$. Hence $T$ is measurable, and after a change on a null set it is a Borel map.
+
+\emph{$T$ pushes $\mu_C$ forward to $\mu$.} By \eqref{eq:disint}, for every Borel set $B$,
+\[
+\mu_C(T^{-1}(B))=\int_{\mathcal R}\theta^{-1}\mu_I(C\cap T^{-1}(B))\,d\varrho(I)=\int_{\mathcal R}\mu_I(B)\,d\varrho(I)=\mu(B).
+\]
+
+\emph{Proof of (a).} Let $x\in C$ be such that \eqref{eq:Tmonge} holds and Lemma~\ref{lem:needles}(b), (c) apply to $I=\pi(x)$. Since $\mu_I$ has no atoms,
+\[
+\mu_I(\{u<u(T(x))\})=1-\theta^{-1}\mu_I(C\cap\{u\ge u(x)\})\le1-\mu_I(\{u\ge u(x)\})=\mu_I(\{u<u(x)\}).
+\]
+So $u(T(x))\le u(x)$, and $|x-T(x)|=u(x)-u(T(x))$, because both points lie on $I$. Now let $\int|x|\,d\mu<\infty$. Then $u$ is integrable with respect to $\mu$ and $\mu_C$, and if a Borel map $\widetilde T$ pushes $\mu_C$ forward to $\mu$, then
+\[
+\int|x-\widetilde T(x)|\,d\mu_C\ \ge\ \int\bigl(u(x)-u(\widetilde T(x))\bigr)\,d\mu_C=\int u\,d\mu_C-\int u\,d\mu=\int|x-T(x)|\,d\mu_C .
+\]
+
+\emph{Proof of (b).} Let $A$ satisfy the hypotheses. By \eqref{eq:disint}, for $\varrho$-almost every $I$ we have $\mu_I(C\setminus A)=0$, and the inequality in \eqref{eq:Iae} holds for $\mu_I$-almost every $x\in C\cap I$ and all $y\in[x,T(x)]\subset I$. By Lemma~\ref{lem:needles}(b), (c) we can apply Lemma~\ref{lem:oneae} to $m=\mu_I$, $D=C\cap I$ and $s=\theta$. It gives $\mu_I(A)\ge\varphi_{\kappa,\delta}(\theta)$. We integrate with respect to $\varrho$ and get $\mu(A)\ge\varphi_{\kappa,\delta}(\theta)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:monge}]
+The set $A_\delta$ is universally measurable \cite[p.~57]{BN}, so there is a set $C$ as in the corollary. Since $T$ pushes $\mu_C$ forward to $\mu$ and $\mu(K)=1$, we have $T(x)\in K$ for $\mu$-almost every $x\in C$. For these $x$ and $y\in[x,T(x)]$ the segment $[x,y]$ lies in $K$ and contains the point $x\in A_\delta$. So \eqref{eq:Iae} holds, by the definition of $A_\delta$.
+\end{proof}
+
+\subsection{Uniqueness}\label{sec:monge-unique}
+
+\begin{proposition}\label{prop:monge-unique}
+Let $\mu$ be a $\kappa$-concave probability measure on $\R^n$, $-\infty<\kappa\le1$, that has a density, let $K$ be its supporting convex set, and let $C\subset K$ be a Borel set with $0<\mu(C)<1$.
+\begin{itemize}
+\item[(a)] For $i=1,2$ let $u_i$ be a $1$-Lipschitz function on $\R^n$ and $\gamma_i$ a probability measure with the marginals $\mu_C$ and $\mu$ such that $u_i(x)-u_i(y)=|x-y|$ for $\gamma_i$-almost all $(x,y)$. Then $u_1-u_2$ is constant on $K$.
+\item[(b)] For $i=1,2$ let $T_i$ be a Borel map that pushes $\mu_C$ forward to $\mu$, and let $u_i$ be a $1$-Lipschitz function on $\R^n$ with $|x-T_i(x)|=u_i(x)-u_i(T_i(x))$ for $\mu$-almost every $x\in C$. Suppose that on almost every transport ray of $u_i$ the map $T_i$ is, outside a null set, nondecreasing in the order given by $u_i$. Then $T_1=T_2$ almost everywhere on $C$.
+\end{itemize}
+\end{proposition}
+
+By (a) the functions $u_1$ and $u_2$ in (b) have the same transport rays in $K$; the words \emph{almost every} and \emph{null set} in the hypothesis of (b) refer to the measures $\varrho$ and $\mu_I$ of Lemma~\ref{lem:needles}. So the function $u$ of Theorem~\ref{thm:monge} is unique up to an additive constant on $K$, and, up to null sets, $T$ is the only map with the first property in Theorem~\ref{thm:monge}(a) that is nondecreasing on almost every transport ray.
+
+\begin{proof}
+(a) Let $w=u_1-u_2$. For $\gamma_1$-almost all $(x,y)$ we have $u_1(x)-u_1(y)=|x-y|\ge u_2(x)-u_2(y)$, so $w(x)\ge w(y)$. In the same way $w(x)\le w(y)$ for $\gamma_2$-almost all $(x,y)$. Hence for every $r\in\R$
+\begin{align*}
+\mu(\{w>r\})=\gamma_1(\{w(y)>r\})&\le\gamma_1(\{w(x)>r\})=\mu_C(\{w>r\})\\
+&=\gamma_2(\{w(x)>r\})\le\gamma_2(\{w(y)>r\})=\mu(\{w>r\}).
+\end{align*}
+So all these numbers are equal, and $\gamma_1(\{w(y)\le r<w(x)\})=0$ for every rational $r$. Therefore $w(x)=w(y)$ for $\gamma_1$-almost all $(x,y)$. It follows that $u_2$ and $v=\frac12(u_1+u_2)$ satisfy \eqref{eq:gammau} with $\gamma=\gamma_1$. By Lemma~\ref{lem:needles}(a) and Lemma~\ref{lem:rays}(a), applied to $u_1$, $u_2$ and $v$, we have $|\nabla u_1|=|\nabla u_2|=|\frac12(\nabla u_1+\nabla u_2)|=1$ almost everywhere on $K$. So $\nabla u_1=\nabla u_2$ almost everywhere on $K$, and the Lipschitz function $w$ is constant on $K$.
+
+(b) Let $\gamma_i$ be the image of $\mu_C$ under $x\mapsto(x,T_i(x))$. By (a) we may assume that $u_1=u_2=u$ on $K$. By Lemma~\ref{lem:needles}(a), applied to $(u,\gamma_i)$, $T_i(x)\in\pi(x)$ for $\mu$-almost every $x\in C$. So for $\nu$-measurable $\mathcal G\subset\mathcal R$ and rational $r$
+\[
+\mu_C(\{x\in\pi^{-1}(\mathcal G):u(T_i(x))<r\})=\mu(\pi^{-1}(\mathcal G)\cap\{u<r\}).
+\]
+By \eqref{eq:disint}, for $\varrho$-almost every $I$ the map $T_i$ pushes $\theta^{-1}\mu_I(\,\cdot\cap C)$ forward to $\mu_I$, where $\theta=\mu(C)$. The measures $\mu_I$ depend only on $u$ and $\mu$, and a map with this property that is nondecreasing outside a null set is unique up to null sets. So $T_1=T_2$ almost everywhere on $C$.
+\end{proof}
+
+\subsection{Remarks}\label{sec:monge-remarks}
+
+\begin{remark}[two examples]\label{rem:monge-ball}
+(a) \emph{Equality.} Let $\mu$ be the uniform probability measure on the unit ball $K$ of $\R^n$, let $C=\{|x|\le s\}$, $0<s<1$, and let $A=\{x\in K:|x|\le1-\delta+\delta s\}$. Then $u(x)=-|x|$, the transport rays are the radii, and $T(x)=x/s$, by Proposition~\ref{prop:monge-unique}. Let $x\in C$ and $y\in[x,T(x)]$. If $y\in A$, then $[x,y]\subset A$. If $y\notin A$, then $\mes(A\cap[x,y])=1-\delta+\delta s-|x|$, and this is at least $(1-\delta)(\frac{|x|}s-|x|)\ge(1-\delta)|x-y|$, because $|x|\le s$. So \eqref{eq:Iae} holds, and $\mu(A)=(1-\delta+\delta s)^n=\varphi_{1/n,\delta}(\mu(C))$. Hence for $\kappa=\frac1n$ the bound in Theorem~\ref{thm:monge}(b) cannot be improved.
+
+(b) \emph{Whole segments do not suffice.} The map $\hat T(x,y)=(T(x),y)$ of Corollary~\ref{cor:product} is also Monge's map from $\hat\mu_{\hat C}$ to $\hat\mu$. Indeed, $T(x)\le x$, so $|z-\hat T(z)|=u(z)-u(\hat T(z))$ for $u(x,y)=x$, and $\hat T$ is nondecreasing on the transport rays of $u$, which are parallel to the $x$-axis; now apply Proposition~\ref{prop:monge-unique}. So, by Corollary~\ref{cor:product}, for no $n\ge2$ can the initial pieces in \eqref{eq:Iae} be replaced by the whole segments $[x,T(x)]$, already for $\kappa=0$.
+\end{remark}
+
+\begin{remark}[transport and localization]\label{rem:monge-loc}
+(a) The transport rays are determined by a transport problem, and by Proposition~\ref{prop:monge-unique} they are determined by $\mu$ and $C$. In this respect Theorem~\ref{thm:monge} differs from a localization by bisection, where many choices are made. But the inequality is proved on each ray separately, and then it is integrated. This is the structure of a localization argument, and no estimate for $T$ across the rays, for example of its Jacobian in $\R^n$, is used.
+
+(b) That there is some map with the property in Theorem~\ref{thm:monge}(b) is not surprising. Suppose that $\mu$ is an average of $\kappa$-concave probability measures on lines that all give $C$ the mass $\mu(C)$. If the monotone plans on these lines form together a measurable map, then this map has the property, by Lemma~\ref{lem:oneae}. The point of Theorem~\ref{thm:monge} is that a classical map has it for every $\mu$ and $C$, whereas the Knothe map and the Brenier map do not (Theorem~\ref{thm:highdim}).
+
+(c) In the published version of \cite{Kla} Klartag states the sharp dilation inequality for geodesically convex weighted Riemannian manifolds of class $\mathrm{CD}(0,N)$ and of total mass one, $N\in(-\infty,0)\cup[n,\infty]$ \cite[\S5.3, (2)]{Kla}; for smooth densities on convex sets in $\R^n$ this is \eqref{eq:main} with $\kappa=\frac1N\le\frac1n$. He writes that dilations on manifolds were suggested to him by Bobkov, and that the inequality follows by a direct generalization of the proofs in \cite{BN} and \cite{Fra}; we understand this as a proof with his needles in place of the localization theorems in $\R^n$. Tsuji \cite{Tsu} studies dilation inequalities on manifolds with these needles. He fixes on every needle the proportion of the set that is dilated, which is $K\setminus A$ in our notation, and not the proportion of $C$ \cite[\S3.2 and \S4]{Tsu}, and he recovers Klartag's inequality with the decreasing rearrangement of \cite{NSV,BN} as the one-dimensional step \cite[Remark~4.2]{Tsu}. Neither of them considers the information \eqref{eq:I2}. For $C\subset A_\delta$ one can also apply Theorem~\ref{thm:T1} on the rays instead of Lemma~\ref{lem:oneae}.
 \end{remark}
 
 \section{Open problems}\label{sec:open}
 
 \begin{problem}[transference plans in higher dimensions]\label{prob:highdim}
-Let $n\ge2$, let $\mu$ be a $\kappa$-concave probability measure on $\R^n$ with supporting convex set $K$, let $C\subset K$ be compact with $\mu(C)>0$, let $A\supset C$ be a Borel set, and let $T$ be the Knothe map or the Brenier map from $\mu_C$ to $\mu$. Does \eqref{eq:I2} along the segments of $T$, for $\mu_C$-almost every $x\in C$, imply $\mu(A)\ge\varphi_{\kappa,\delta}(\mu(C))$? A positive answer would give a proof of \eqref{eq:main} in $\R^n$ by one transference plan, with compact sets $C\subset A_\delta$. By Corollary~\ref{cor:product}, \eqref{eq:HT} does not suffice for log-concave measures. Positive results are known for the product configurations of \S\ref{sec:single-knothe}, under \eqref{eq:I2} at every point of $C$, and, with \eqref{eq:HT} at the boundary points of the core in place of \eqref{eq:I2}, for the planar class of Proposition~\ref{prop:K2}.
+Is there a proof of \eqref{eq:main} for $n\ge2$ by transference plans that does not decompose $\mu$ into needles? For Monge's map the information \eqref{eq:I2} is sufficient, but our proof uses the transport rays as needles (Theorem~\ref{thm:monge}). For the Knothe map and for the Brenier map it is not sufficient (Theorem~\ref{thm:highdim}). This leaves at least the following two possibilities.
+\begin{itemize}
+\item[(a)] \emph{More information on $A$.} Let $C\subset A_\delta$ be compact, and let $T$ be the Knothe map or the Brenier map from $\mu_C$ to $\mu$. Can one prove $\mu(A)\ge\varphi_{\kappa,\delta}(\mu(C))$ by means of $T$ if one also uses the density of $A$ on segments through the points of $C$ that are not initial pieces of transport segments? Which segments suffice?
+\item[(b)] \emph{Other proofs and other maps.} Can Theorem~\ref{thm:monge}(b) be proved without a decomposition into needles? Are there other maps $T$ from $\mu_C$ to $\mu$, defined in terms of $\mu$ and $C$ only, for which the implication \eqref{eq:implication} is true and can be proved without such a decomposition?
+\end{itemize}
 \end{problem}
 
-\begin{problem}[Knothe plans in the plane]\label{prob:K2}
-Prove Proposition~\ref{prop:K2} without the monotonicity hypothesis (b), assuming \eqref{eq:I2} along all Knothe rays instead of the condition at the boundary points of $C$. Without (b) the condition at the boundary points does not suffice, already in dimension one (Theorem~\ref{thm:P7}), so the conditions on the initial pieces of the rays from interior points of $C$ must be used. In dimension one this is done by Proposition~\ref{prop:boundary}, through the transfer lemma (Lemma~\ref{lem:transfer}) in the coordinates of the concave map from $\nu_\kappa$. What is missing is a two-dimensional analogue of Lemma~\ref{lem:transfer}: a transfer of one-sided sparsity along the ray foliation $\Phi$ to a model in which the bathtub step of the proof of Proposition~\ref{prop:K2} applies. Cores that are not supergraphs would also need a two-dimensional analogue of the share identities in the proof of Theorem~\ref{thm:R}.
-\end{problem}
-
-\begin{problem}\label{prob:other-kappa}
-Does the conclusion of Theorem~\ref{thm:P7} hold for every $\kappa\in(-\infty,1]$, for instance for the extremal measure $\nu_\kappa$, and for the Knothe map of the uniform measure on a convex body in $\R^n$?
+\begin{problem}[Knothe maps in the plane]\label{prob:K2}
+Describe the sets $C=\{x\in K:x_2\ge h(x_1)\}$ in the plane for which the implication \eqref{eq:implication} holds for the Knothe map from $\mu_C$ to $\mu$. Under hypothesis (a) of Proposition~\ref{prop:K2}, hypothesis (b) is sufficient; by Proposition~\ref{prop:K2sharp} hypothesis (a) alone is not.
 \end{problem}
 
 \subsection*{Acknowledgments}
-This work was done with Grok Bot and Cursor agents.
+The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \begin{thebibliography}{Bob03}
+
+\bibitem[Amb]{Amb} L.~Ambrosio, \emph{Lecture notes on optimal transport problems}, in: Mathematical Aspects of Evolving Interfaces, Lecture Notes in Math. \textbf{1812}, Springer, Berlin, 2003, 1--52.
+
+\bibitem[BM]{BM} S.~G.~Bobkov and J.~Melbourne, \emph{Hyperbolic measures on infinite dimensional spaces}, Probab. Surv. \textbf{13} (2016), 57--88; arXiv:1405.2961.
 
 \bibitem[BN]{BN} S.~G.~Bobkov and F.~L.~Nazarov, \emph{Sharp dilation-type inequalities with fixed parameter of convexity}, Zap. Nauchn. Sem. POMI \textbf{351} (2007), 54--78; English transl. in J. Math. Sci. (N.Y.) \textbf{152} (2008), no.~6, 826--839. Page numbers refer to the Zapiski version.
 
@@ -907,11 +1469,19 @@ This work was done with Grok Bot and Cursor agents.
 
 \bibitem[Bre]{Bre} Y.~Brenier, \emph{Polar factorization and monotone rearrangement of vector-valued functions}, Comm. Pure Appl. Math. \textbf{44} (1991), no.~4, 375--417.
 
+\bibitem[CFM]{CFM} L.~A.~Caffarelli, M.~Feldman and R.~J.~McCann, \emph{Constructing optimal maps for Monge's transport problem as a limit of strictly convex costs}, J. Amer. Math. Soc. \textbf{15} (2002), no.~1, 1--26.
+
+\bibitem[CGS]{CGS} G.~Carlier, A.~Galichon and F.~Santambrogio, \emph{From Knothe's transport to Brenier's map and a continuation method for optimal transport}, SIAM J. Math. Anal. \textbf{41} (2010), no.~6, 2554--2576; arXiv:0810.4153.
+
+\bibitem[EG]{EG} L.~C.~Evans and W.~Gangbo, \emph{Differential equations methods for the Monge--Kantorovich mass transfer problem}, Mem. Amer. Math. Soc. \textbf{137} (1999), no.~653.
+
 \bibitem[FG]{FG} M.~Fradelizi and O.~Gu\'edon, \emph{A generalized localization theorem and geometric inequalities for convex bodies}, Adv. Math. \textbf{204} (2006), no.~2, 509--529.
+
+\bibitem[FM]{FM} M.~Feldman and R.~J.~McCann, \emph{Uniqueness and transport density in Monge's mass transportation problem}, Calc. Var. Partial Differential Equations \textbf{15} (2002), no.~1, 81--113.
 
 \bibitem[Fra]{Fra} M.~Fradelizi, \emph{Concentration inequalities for $s$-concave measures of dilations of Borel sets and applications}, Electron. J. Probab. \textbf{14} (2009), no.~71, 2068--2090; arXiv:0807.0080.
 
-\bibitem[Kla]{Kla} B.~Klartag, \emph{Needle decompositions in Riemannian geometry}, Mem. Amer. Math. Soc. \textbf{249} (2017), no.~1180; arXiv:1408.6322. Theorem numbers refer to the arXiv version.
+\bibitem[Kla]{Kla} B.~Klartag, \emph{Needle decompositions in Riemannian geometry}, Mem. Amer. Math. Soc. \textbf{249} (2017), no.~1180; arXiv:1408.6322. The numbers of theorems, lemmas and definitions refer to the arXiv version; \S5.3, (2) refers to the published version (the inequality is not in the arXiv version).
 
 \bibitem[Kno]{Kno} H.~Knothe, \emph{Contributions to the theory of convex bodies}, Michigan Math. J. \textbf{4} (1957), 39--52.
 
@@ -921,7 +1491,13 @@ This work was done with Grok Bot and Cursor agents.
 
 \bibitem[NSV]{NSV} F.~Nazarov, M.~Sodin and A.~Volberg, \emph{The geometric Kannan--Lov\'asz--Simonovits lemma, dimension-free estimates for volumes of sublevel sets of polynomials, and distribution of zeroes of random analytic functions}, arXiv:math/0108212; published in Algebra i Analiz \textbf{14} (2002), no.~2, 214--234; English transl. in St. Petersburg Math. J. \textbf{14} (2003), no.~2, 351--366. Page numbers refer to the arXiv version.
 
+\bibitem[Sud]{Sud} V.~N.~Sudakov, \emph{Geometric problems in the theory of infinite-dimensional probability distributions}, Proc. Steklov Inst. Math. \textbf{141} (1979), 1--178.
+
 \bibitem[Tsu]{Tsu} H.~Tsuji, \emph{Dilation type inequalities for strongly-convex sets in weighted Riemannian manifolds}, Anal. Geom. Metr. Spaces \textbf{9} (2021), no.~1, 219--253; arXiv:2104.04705.
+
+\bibitem[TW]{TW} N.~S.~Trudinger and X.-J.~Wang, \emph{On the Monge mass transfer problem}, Calc. Var. Partial Differential Equations \textbf{13} (2001), no.~1, 19--31.
+
+\bibitem[Vil]{Vil} C.~Villani, \emph{Topics in Optimal Transportation}, Grad. Stud. Math. \textbf{58}, Amer. Math. Soc., Providence, RI, 2003.
 
 \end{thebibliography}
 

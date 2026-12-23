@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+
+Target: N112 (fifth Busemann-Petty problem), reductions. The problem itself stays open.
+Claims:
+A (n >= 3): for a solution K of h_K(u)|K cap u^perp| = C, with psi = h_{Pi K} - C||.||_K: psi(x) = h_K(u)(|P_{x,u}K| - |K cap u^perp|) >= 0; the integral of F(||x||_K) dD^2 psi is 0 for all test functions F; K is an ellipsoid iff psi = 0 iff sum m_ij d_i d_j psi has a constant sign for some positive definite matrix.
+B (n = 3): C(C - (3/4)|K|) >= int_K psi >= 0, so 3/4 <= C/|K| < (9 pi^2/128)^{1/3} < 0.886, equality on the left iff ellipsoid; Problem 5 in R^3 iff C <= (3/4)|K| for all solutions. Input: Fei's inequality int_K h_{Pi (IK)^o} <= 1, proof written out in full.
+C (n = 3): explicit polytope with 38 vertices and min_u h_K(u)|K cap u^perp| = (2191455/2921182)|K| > (3/4)|K|.
+Time: 21 December 2026, 23:36 PT
+md5 constructor_A.md: 3443450b81a223a15113c9b6a61c394a
+md5 blind_statements_A.md: dbcdeac84346d286d93166d97962df0b

@@ -1,0 +1,4 @@
+D_{p+2}: {2: 0.1666667, 3: 0.1835034, 4: 0.1893457, 5: 0.1923324, 8: 0.1962476, 22: 0.1998079, 62: 0.2009897}
+Lemma 3: max(Var h-Eh/3)=-1.63e-05, max(V-e(1-e)/2)=-7.68e-03, max(Cov(u,A)-D E u)=-9.82e-06;  Lemma 4: max(|Cov(L,m)|/E L-D)=-1.65e-02
+min Phi_i(1)=1.25e-13, min of (5.2)=1.67e-07, min F on the square=0.00e+00; number of samples in cases 1,4,3,2: [4194, 27846, 25160, 2800]
+local search: min of mu_1+mu_2-(V-g1g2) = 4.198e-08

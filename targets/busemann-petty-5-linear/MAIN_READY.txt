@@ -1,0 +1,15 @@
+Curated by Paata Ivanisvili
+
+Folder: targets/busemann-petty-5-linear (problem N112, Problem 5 of Busemann and Petty). Main proof complete and re-read as a hostile referee: Tuesday 22 December 2026, 11:45 PT. Files frozen; corrections only in separate files.
+
+1. Theorem 1. There is an absolute constant n_0 such that for all n >= n_0 every origin-symmetric convex body K in R^n with h_K(u) |K cap u^perp| = const is an ellipsoid. No smoothness, symmetry or closeness is assumed.
+   n_0 is not computed.
+2. Proposition 2. For every convex body with 0 in its interior: <grad h, grad rho> >= rho (h - rho) >= 0 almost everywhere on the sphere (support function h, radial function rho).
+3. Proposition 3. Necessary condition for solutions in every dimension n >= 3: sum_l l(l+n-2) nu_l |q_l|^2 + (n-1) mean[a q (1 - rho/h)] <= 0, q = rho^(n-1), a = Rq.
+
+Only deep input: the Poincare constant of an isotropic log-concave measure is at most C log n (Klartag 2023, Theorem 1.2); any bound n^(1/2-c) would do.
+Not claimed: any fixed small dimension, in particular n = 3; a value of n_0; Problem 8.
+
+md5 of constructor_A.md: 5218f3a54163a9d7b62f642ee195a3f8 (the version under audit; small later changes are in CORRECTIONS_A.md)
+md5 of blind_statements_A.md: f88d4260b413b5332c338f81c896e2ac
+md5 of blind_hints_A.md: efa6c6e5746c889b4fa9124e125a0f93

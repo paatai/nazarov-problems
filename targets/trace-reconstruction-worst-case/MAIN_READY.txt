@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+
+N203, constructor A: main result ready. 2026-12-22 04:03 PT. Status PARTIAL (dependence on the retention probability p = 1 - q; nothing new for fixed q).
+
+1. Theorem 1. With kappa = kappa(C) the deck threshold of a class C of words of length n and pi = P[Bin(n,p) >= kappa]:
+   (1-2 delta)/pi <= T_p(C,delta) <= 1 + 16 binom(n,kappa)^2 (kappa + 1 + log(1/delta))/pi. So T_p(n,delta) is of order p^(-kappa(n)) for fixed n as p -> 0.
+2. Theorem 2. For p <= 1/1000 and m = min(n, ceil(p^(-1/2))): T_p(n,delta) >= (1-2 delta) p^(-kappa(m)/4). For n >= p^(-1/2) this gives
+   (a) p^(-(1/8) log_2(1/p)) (from first principles) and (b) p^(-(1/4) exp(c sqrt(log(1/p)))) (with Dudik-Schulman 2003). For p = n^(-a), 0 < a <= 2: at least (1-2 delta) n^((a^2/8) log_2 n).
+3. Theorem 3. An upper bound exp(C p^(-alpha) (log 2n)^beta) for all n >= 2, p in [1/n,1], gives kappa(n) <= C' n^(alpha/(1+alpha)) (log 2n)^(beta/(1+alpha));
+   so alpha < 1 would improve the Krasikov-Roditty bound kappa(n) = O(sqrt n) by a power of n. Conversely, kappa(m) >= c m^gamma for all m gives log T_p(n,delta) >= c' p^(-gamma/(1-gamma)) + log(1-2 delta).
+
+md5 constructor_A.md        b8153fbdc8bb078d5c8db6a2bd50abb5
+md5 blind_statements_A.md   14f22b4b78350da01b03d0fedeb1afc8

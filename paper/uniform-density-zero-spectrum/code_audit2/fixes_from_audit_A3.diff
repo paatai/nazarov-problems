@@ -1,0 +1,47 @@
+Curated by Paata Ivanisvili
+
+Fixes for the paper from the hostile audit A3 of the target (targets/density-zero-spectrum-3/audit_hostile_A3.md), 22 December 2026.
+Base: main.tex, md5 f62bc7b28ce7e754944c16a339c26422. Apply with "patch -p1" in the folder of the paper; "patch" ignores these lines.
+Tested: the diff applies to the base, and also after code_audit1/fixes.diff or after code_audit2/fixes.diff (hunks 1 and 2 then with fuzz, because their context contains lines that those diffs change); all three versions compile without warnings, 18 pages.
+
+F1 (required). Reference to P. P. Kargaev, 1985 (English 1987): new short paragraph after "Correction theorems", new item [Ka2]. The printed label of the old item [Ka] becomes [Ka1]; its key stays Ka.
+F2 (recommended). O(log R) in the place of o(log R); this follows from the last sentence of Theorem 3(b).
+  - Paragraph before Theorem 3: in this diff.
+  - Abstract, "but none with $\omega(R)=o(\log R)$": the same change is fix 13 of code_audit1/fixes.diff. It is not repeated here, so that the diffs do not collide.
+F3 concerns only the wording of statement D in MAIN_READY_A3.txt of the target. The paper needs no change for F3.
+F4 = fix M1 of code_audit2/fixes.diff (R >= 3 in the place of R >= 2 in Theorem 3(a)). It was found by paper audit 2, audit A3 confirms it. Required; not repeated here.
+
+--- a/main.tex
++++ b/main.tex
+@@ -87,7 +87,7 @@
+ 
+ Condition (iii) means that the low frequencies of $f$ are removed. In general this is possible only if $F$ is large on the exceptional set. If (iii) is dropped, then $F$ can be chosen uniformly close to $f$ in Theorem~\ref{thm:omega}, and also in Theorem~\ref{thm:main} if $f$ is continuous and has compact support (Proposition~\ref{prop:close}).
+ 
+-The function $F$ in Theorem~\ref{thm:omega} is continuous, but it need not be smooth. For smooth functions the spectrum must be larger: its measure in intervals of length $2R$ can be bounded by a power of $\log R$, but it cannot be $o(\log R)$.
++The function $F$ in Theorem~\ref{thm:omega} is continuous, but it need not be smooth. For smooth functions the spectrum must be larger: its measure in intervals of length $2R$ can be bounded by a power of $\log R$, but not by a constant multiple of $\log R$.
+ 
+ \begin{theorem}\label{thm:smooth}
+ \textup{(a)} Let $f$ be a continuous function on $\R$ such that
+@@ -114,6 +114,8 @@
+ 
+ \emph{Correction theorems.} Theorem~\ref{thm:main} is a correction theorem: a function is changed on a set of small measure, and the new function has better Fourier analytic properties. The first theorem of this kind is due to Men'shov; see the survey of Olevskii \cite[\S1]{Ol}. In Men'shov's method the function is divided into pieces, and each piece is changed on a small set in such a way that its spectrum moves to a part of the frequency axis of its own. Our construction is based on the same principle. Arutyunyan \cite{Ar} proved that the spectrum of the corrected function can be placed in any symmetric set of integers that contains arbitrarily long intervals. Kislyakov \cite{Ki1} proved a theorem of this kind on locally compact abelian groups of finite dimension; see also Ivanishvili and Kislyakov \cite{IK} for compact groups, \cite{Ki3} for $\R^n$, and \cite{KP}. In these theorems the new function has a uniformly convergent Fourier series or integral, which we do not claim in Theorem~\ref{thm:main}. On the other hand, the sets that contain the spectrum contain translates of all compact sets, so on the line their uniform density is one.
+ 
++For functions with an absolutely convergent Fourier series Kargaev \cite[Theorem~2]{Ka2} proved a correction theorem in which the spectrum can be placed in any symmetric set of integers that contains, for every $l\ge1$, all integers in $\bigcup_{k=1}^l[kN-l,kN+l]$ for some $N=N(l)$. His construction also gives nonzero functions of this class that vanish on a set of positive measure, such that the number of points of the spectrum in $(-R,R)$ grows as slowly as we like. There, too, the spectrum is placed in sets that contain arbitrarily long intervals of integers.
++
+ Much sparser sets are known for almost everywhere convergent series and for approximation in $L^p$ with $p<1$. For every sequence $\eps(n)\to0$ Kozma and Olevskii \cite[Theorem~1]{KO} constructed a symmetric set of integers $\{\dots<\lambda(n)<\lambda(n+1)<\dots\}$ with $\lambda(n+1)/\lambda(n)>1+\eps(n)$ for $n\ge1$ such that every measurable function on the circle is the sum of an almost everywhere convergent trigonometric series with these frequencies. Aleksandrov \cite[Theorem~5.12]{Al} proved the following for $0<p<1$. Let $\Omega\subset\R$ be an open set such that every point outside $\Omega$ has a neighbourhood $U$ with $U+ka\subset\Omega$ for some $a\ne0$ and all integers $k\ne0$. Then the functions in $L^1(\R)\cap L^p(\R)$ whose Fourier transforms have compact supports in $\Omega$ are dense in $L^p(\R)$. In his proof a function is divided into pieces with short spectra, and each piece has its own number $a$; this is close to the first step of our construction. Convergence in $L^p$ with $p<1$ gives no control of Fourier transforms, and the theorem does not produce functions in $L^2(\R)$ that vanish exactly off a set of finite measure. The new point in our proof is that the remainder is divided again and again into pieces of the same bandwidth, with absolutely summable sizes that do not depend on the frequencies.
+ 
+ \emph{Negative results.} Several conditions are known under which a function $F\in L^2(\R)$ with $\spec F\subset Q$ that vanishes off a set $S$ of finite measure must be zero. Amit and Olevskii \cite[Theorem~1]{AO} proved this when $Q$ has density zero and $S$ has periodic gaps, that is, $S\cap(J+p\Z)=\emptyset$ for an interval $J$ and some $p>0$. So, if $F\ne0$ in Theorem~\ref{thm:main}, then the set $\{F\ne0\}$ meets $J+p\Z$ for every interval $J$ and every $p>0$. Nazarov \cite[\S3.5]{Na} proved it for every $S$ of finite measure when $Q$ is lacunary in the following sense: the numbers $|Q\cap I_k|$, $k\in\Z$, are bounded, where $I_0=[-1,1)$, $I_k=[2^{k-1},2^k)$ and $I_{-k}=[-2^k,-2^{k-1})$ for $k\ge1$. Hence $\sup_k|\spec F\cap I_k|=\infty$ for every nonzero $F$ that vanishes off a set of finite measure, no matter how slowly $\omega$ grows in \eqref{eq:omega}. In our proof of Theorem~\ref{thm:omega} the spectrum lies in a neighbourhood of fixed width of a union of finite arithmetic progressions, and the numbers of their terms are unbounded. Bourgain and Dyatlov \cite{BD} and Jaye and Mitkovski \cite{JM} studied spectra that are small at all scales, and showed that functions with such spectra cannot vanish on intervals of a fixed length whose distances are bounded.
+@@ -822,9 +824,12 @@
+ \bibitem[JM]{JM}
+ B. Jaye and M. Mitkovski, \emph{Quantitative uniqueness properties for $L^2$ functions with fast decaying, or sparsely supported, Fourier transform}, Int. Math. Res. Not. IMRN \textbf{2022}, no.~16, 12148--12179. \doi{10.1093/imrn/rnab075}
+ 
+-\bibitem[Ka]{Ka}
++\bibitem[Ka1]{Ka}
+ P.~P. Kargaev, \emph{The Fourier transform of the characteristic function of a set, vanishing on an interval}, Mat. Sb. (N.S.) \textbf{117(159)} (1982), no.~3, 397--411 (Russian); English transl., Math. USSR-Sb. \textbf{45} (1983), no.~3, 397--410. \doi{10.1070/SM1983v045n03ABEH001014}
+ 
++\bibitem[Ka2]{Ka2}
++P.~P. Kargaev, \emph{Nonlocal almost differential operators and interpolation by functions with sparse spectrum}, Mat. Sb. (N.S.) \textbf{128(170)} (1985), no.~1, 133--142 (Russian); English transl., Math. USSR-Sb. \textbf{56} (1987), no.~1, 131--140. \doi{10.1070/SM1987v056n01ABEH003028}
++
+ \bibitem[KV]{KV}
+ P.~P. Kargaev and A.~L. Volberg, \emph{Three results concerning the support of functions and their Fourier transforms}, Indiana Univ. Math. J. \textbf{41} (1992), no.~4, 1143--1164. \doi{10.1512/iumj.1992.41.41057}
+ 

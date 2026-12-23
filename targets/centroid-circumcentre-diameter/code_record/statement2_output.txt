@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+Output of planar.cpp with statement2.patch:
+c_3 in [0.597082517058752, 0.597082517059831]
+(d) small x: sup N/I_1 <= 0.66392, times (1+x/2)(1+x+x^2/2)^3 at x=0.03: 0.73734  (must be < 0.75)
+(a) 0.03<=x<=0.2, sin b<=0.25: 2209 boxes, largest bound -1.49e-06
+(b) 0<=x<=0.2, 0.25<=sin b<=0.78: 13168 boxes, largest bound -3.50e-08
+(c) sin b>=0.78 by Minkowski-Radon: ok
+(e) Statement 2, tau=0.15: boxes by Minkowski-Radon 523, by D<0 677 (largest -8.49e-05), by Pos<Neg 202 (largest quotient 0.740)
+(e) Statement 2, tau=0.20: boxes by Minkowski-Radon 589, by D<0 1787 (largest -2.52e-06), by Pos<Neg 406 (largest quotient 0.999)
+ALL CHECKS PASSED

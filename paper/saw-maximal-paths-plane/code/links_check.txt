@@ -1,0 +1,7 @@
+$ python3 links_check.py 1 250 0; python3 links_check.py 2 250 0
+A, seed 1: 250 paths, up to 98 ports, 202 pairs that contain other pairs, no failure
+A, seed 2: 250 paths, up to 100 ports, 203 pairs that contain other pairs, no failure
+$ python3 links_check.py 1 0 60; python3 links_check.py 2 0 60; python3 links_check.py 3 0 60
+B, seed 1: 32 configurations (28 without a suitable Omega), up to 140 ports, 22 pairs that contain other pairs, no failure
+B, seed 2: 22 configurations (38 without a suitable Omega), up to 116 ports, 21 pairs that contain other pairs, no failure
+B, seed 3: 28 configurations (32 without a suitable Omega), up to 140 ports, 35 pairs that contain other pairs, no failure

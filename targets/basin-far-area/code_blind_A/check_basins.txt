@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+realizations 150, basins 1223; area/pi: mean 0.9998, standard deviation 0.010 (grid 0.12)
+mean of X over basins: 3.123 (pi = 3.142); distribution P{X >= N}, N = 1..9: 0.998 0.935 0.725 0.360 0.093 0.011 0.001 0.000 0.000
+R = 1.25: P{|z-a_z| > R} = 0.07006 +- 0.00174 ; E|B minus D(a,R)|/pi = 0.07140 +- 0.00147
+R = 1.50: P{|z-a_z| > R} = 0.01713 +- 0.00074 ; E|B minus D(a,R)|/pi = 0.01772 +- 0.00065
+R = 1.75: P{|z-a_z| > R} = 0.00375 +- 0.00025 ; E|B minus D(a,R)|/pi = 0.00396 +- 0.00023
+R = 2.00: P{|z-a_z| > R} = 0.00073 +- 0.00008 ; E|B minus D(a,R)|/pi = 0.00083 +- 0.00008

@@ -1,0 +1,3 @@
+[-1,0]: smallest Bernstein coefficient 2603/6 = 433.8333
+[0,1]: smallest Bernstein coefficient 31331/105 = 298.3905
+R > 0 on [-1,1]: proved

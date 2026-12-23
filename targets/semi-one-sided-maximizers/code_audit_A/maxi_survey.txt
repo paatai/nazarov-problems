@@ -1,0 +1,22 @@
+Runs of maxi_survey (the cases with U/(1+(n/M)^(1/2)) > 1.1 or V/Lambda > 1 below are searches that had not converged; see heavy_comb.txt and Section 4 of the report)
+mode 0 a=1 b=11 n=3 seed 2: 162 heads not of the form d{1..n}, 1458 cases, complete, 106 s, violations of (V) or Conjecture X: 0
+  largest V/Lambda: 0.8104 {1,2,4, M=0.25} 0.8104 {2,4,8, M=0.25} 0.7587 {2,3,5, M=0.25} 0.7587 {4,6,10, M=0.25}
+  largest U/(1+(n/M)^(1/2)): 0.9736 {1,2,4, M=1.50} 0.9735 {2,4,8, M=1.50} 0.9623 {1,2,4, M=2.00} 0.9623 {2,4,8, M=2.00}
+  largest T of (S_max): 0.9063 {2,4,8, M=6.00} 0.9063 {1,2,4, M=6.00} 0.9013 {2,4,8, M=4.00} 0.9013 {1,2,4, M=4.00}
+  largest log cost - log D: -0.0846 {2,4,8, M=0.25} -0.0846 {1,2,4, M=0.25} -0.1244 {2,4,10, M=0.25} -0.1244 {1,2,5, M=0.25}
+VIOLATION? K=16,20, M=0.250 V/Lambda=1.003186 logcost-logD=-1.288e-01
+mode 0 a=1 b=20 n=2 seed 3: 180 heads not of the form d{1..n}, 1620 cases, complete, 211 s, violations of (V) or Conjecture X: 1
+  largest V/Lambda: 1.0032 {16,20, M=0.25} 0.8291 {14,17, M=0.25} 0.8225 {2,20, M=0.25} 0.8208 {14,20, M=0.25}
+  largest U/(1+(n/M)^(1/2)): 1.9244 {1,20, M=6.00} 1.4682 {1,20, M=3.00} 1.3299 {1,20, M=2.00} 1.2811 {1,12, M=1.50}
+  largest T of (S_max): 2.5740 {1,20, M=6.00} 1.9000 {16,20, M=0.25} 1.4705 {1,20, M=3.00} 1.2196 {1,20, M=2.00}
+  largest log cost - log D: -0.0729 {6,18, M=0.25} -0.0729 {4,12, M=0.25} -0.0729 {3,9, M=0.25} -0.0729 {2,6, M=0.25}
+mode 1 a=1 b=16 n=6 seed 4: 135 heads not of the form d{1..n}, 1215 cases, random, 303 s, violations of (V) or Conjecture X: 0
+  largest V/Lambda: 0.7922 {3,9, M=0.25} 0.7842 {10,15, M=0.25} 0.7587 {6,9,15, M=0.25} 0.7587 {6,9,15, M=0.25}
+  largest U/(1+(n/M)^(1/2)): 0.9814 {1,2,3,4,6,10, M=1.50} 0.9697 {1,2,3,4,6,10, M=1.00} 0.9533 {1,3,5,6,8,10, M=6.00} 0.9481 {1,2,3,4,6,10, M=3.00}
+  largest T of (S_max): 0.8330 {1,2,3,4,6,10, M=6.00} 0.8143 {3,9, M=6.00} 0.8076 {3,9, M=4.00} 0.7942 {3,9, M=3.00}
+  largest log cost - log D: -0.0729 {3,9, M=0.25} -0.0975 {10,15, M=0.25} -0.0985 {2,10, M=0.25} -0.1009 {5,12, M=0.25}
+mode 2 a=1 b=40 n=2 seed 5: 91 heads not of the form d{1..n}, 819 cases, random, 200 s, violations of (V) or Conjecture X: 0
+  largest V/Lambda: 0.8074 {1,23, M=0.25} 0.7994 {1,19, M=0.25} 0.7936 {1,22, M=0.25} 0.7932 {1,26, M=0.25}
+  largest U/(1+(n/M)^(1/2)): 3.4371 {1,31, M=4.00} 3.2227 {1,33, M=6.00} 3.2090 {1,32, M=6.00} 3.0991 {1,27, M=4.00}
+  largest T of (S_max): 5.3754 {1,33, M=6.00} 5.3289 {1,31, M=4.00} 5.2445 {1,32, M=6.00} 4.5155 {1,27, M=4.00}
+  largest log cost - log D: -0.0729 {1,3, M=0.25} -0.0729 {1,3, M=0.25} -0.0729 {1,3, M=0.25} -0.0973 {1,4, M=0.25}

@@ -1,0 +1,6 @@
+n = 300 zeros in the disc, max |b_j| = 0.980000
+-q'(pi) = 868.851102 (error < 9.1e-10),  2n+1 = 601,  d_rr u(-1) >= 267.851102
+(iii) S' < 0 on [pi-t1,pi] with t1 = 1.000e-03: yes
+(i)   q > 0 on (0,t0], t0 = 1.250e-03
+(ii)  q > 0 on [t0,pi-t1]: yes, 529 steps, smallest certified lower bound 6.103e-03
+VERIFIED: loop saddle at -1 with exactly n zeros in the bulb

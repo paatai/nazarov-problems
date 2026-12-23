@@ -1,0 +1,18 @@
+Curated by Paata Ivanisvili
+
+READY_A2 - second report of target semi-one-sided-maximizers (N134), 12:31 PT, 22 December 2026. Status: PARTIAL; supplements constructor_A.md (frozen).
+Frozen files (md5):
+  constructor_A2.md        1f855cd8f7175a50efd41a9535328387
+  blind_statements_A2.md   d3f134c704b4a9372ad07595da3440e7
+  blind_hints_A2.md        c8706f6dbf553d2b214745ad66c817f6
+
+Claims (proved in constructor_A2.md):
+  Proposition 6. If for every measure some point of the support satisfies |v|^2 <= Psi_n(|v|_2^2), n = |K| (S-min), then Conjecture X holds for K;
+             it is enough to know this at maximizers. A version with constants gives N134. (S-min) is weaker than the refuted average inequality (S).
+  Proposition 7. For K = {k}, (S-min) follows from (m_k): min over supp mu of |sum_{i<k} hat delta(i) zeta^i|^2 <= sum_{i<k} |hat delta(i)|^2.
+  Remark 8.  (m_1), (m_2) hold; the average version of (m_3) fails for two atoms (299/3 > 97).
+  Proposition 9. For one atom (m_k) holds for every k (explicit positive identity for Laguerre polynomials), hence Conjecture X for one atom and
+             every head with one element: |hat delta(k)|^2 <= 4 M^2 sum_{i<k} |hat delta(i)|^2.
+  Remark 10. Derivative of sum_{i<k} |hat delta_{t mu}(i)|^2 along rays; (m_k) holds for some multiple t mu, 0 < t <= 1;
+             int |D|(|p_k|^2) dmu = - sum_{i<k} i |hat delta(i)|^2.
+Not claimed: (S-min) in general, (m_k) for several atoms and k >= 3, Conjecture X for new heads and all measures, N134.

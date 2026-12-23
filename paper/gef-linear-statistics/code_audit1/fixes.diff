@@ -1,0 +1,96 @@
+--- a/main.tex
++++ b/main.tex
+@@ -51,7 +51,7 @@
+ \keywords{Gaussian entire function, random zeros, linear statistics, large deviations, free energy, correlation inequalities, FKG inequality, obstacle problem}
+ 
+ \begin{abstract}
+-Let $\cZ$ be the zero set of the Gaussian entire function $F(z)=\sum_{k\ge0}\zeta_kz^k/\sqrt{k!}$, let $h\not\equiv0$ be a real function of class $C^2$ with compact support in the plane, and let $\nbar(r,h)=\sum_{a\in\cZ}h(a/r)-\frac{r^2}\pi\int h\,dA$. The fluctuations of $\nbar(r,h)$ are of order $1/r$. Nazarov and Sodin remarked in 2010 that nothing was known about the probabilities of the events $\{\pm r\,\nbar(r,h)>t\}$ if $t$ is comparable to $r$ or much larger than $r$. We prove that $\nbar(r,h)$ satisfies a large deviation principle with speed $r^2$. The rate function is the Legendre transform of $\theta\mapsto\int p(\theta\Delta h/2\pi)\,dA$, where $p$ is the free energy of the stationary field $\log|F(z)|-\frac12|z|^2$, a universal convex function of one variable. We show that $p(s)$ is finite if and only if $s\ge-\frac2\pi$, that $p(-\frac2\pi)=\frac1\pi(\log2\pi-\gamma)$ with Euler's constant $\gamma$, and that $p$ is the sum of an explicit function and a convex function which has its minimum, zero, at $s=0$. No closed formula for $p$ is known. The rate function is continuously differentiable. We determine for which $h$ it is affine far from the origin; this is so, for example, if $h\in C^4$ and all maximum and minimum points of $\Delta h$ are non-degenerate, and it is not so if $\Delta h$ attains its extreme values on sets of positive measure. We also find the limit of $r^{-4}\log\PP\{\pm r\,\nbar(r,h)>cr^3\}$; it is the value of a variational problem of obstacle type. Together with the results of two companion papers this gives the logarithmic asymptotics of the probabilities for all $t$, in one formula that is uniform in $t$. One case is excluded: $\pm h\le0$ and $t$ close to the largest possible value. Finally we describe the bounded functions $h$ for which $r^2$ is the right speed at $t\asymp r$. The proofs are based on two correlation inequalities for the exponential moments of $\log|F|$.
++Let $\cZ$ be the zero set of the Gaussian entire function $F(z)=\sum_{k\ge0}\zeta_kz^k/\sqrt{k!}$, let $h\not\equiv0$ be a real function of class $C^2$ with compact support in the plane, and let $\nbar(r,h)=\sum_{a\in\cZ}h(a/r)-\frac{r^2}\pi\int h\,dA$. The fluctuations of $\nbar(r,h)$ are of order $1/r$. Nazarov and Sodin remarked in 2010 that nothing was known about the probabilities of the events $\{\pm r\,\nbar(r,h)>t\}$ if $t$ is comparable to $r$ or much larger than $r$. We prove that $\nbar(r,h)$ satisfies a large deviation principle with speed $r^2$. The rate function is the Legendre transform of $\theta\mapsto\int p(\theta\Delta h/2\pi)\,dA$, where $p$ is the free energy of the stationary field $\log|F(z)|-\frac12|z|^2$, a universal convex function of one variable. We show that $p(s)$ is finite if and only if $s\ge-\frac2\pi$, that $p(-\frac2\pi)=\frac1\pi(\log2\pi-\gamma)$ with Euler's constant $\gamma$, and that $p$ is the sum of an explicit function and a convex function which has its minimum, zero, at $s=0$. No closed formula for $p$ is known. The rate function is continuously differentiable. We determine for which $h$ it is affine far from the origin; this is so, for example, if $h\in C^4$ and all maximum and minimum points of $\Delta h$ are non-degenerate, and it is not so if $\Delta h$ attains its extreme values on sets of positive measure. We also find the limit of $r^{-4}\log\PP\{\pm r\,\nbar(r,h)>cr^3\}$; it is the value of a variational problem of obstacle type. Together with two companion papers this gives one formula for the logarithmic asymptotics of the probabilities, uniformly in $t$, except if $\pm h\le0$ and $t$ is close to its largest possible value. Finally we describe the bounded functions $h$ for which $r^2$ is the right speed at $t\asymp r$. The proofs are based on two correlation inequalities for the exponential moments of $\log|F|$.
+ \end{abstract}
+ 
+ \maketitle
+@@ -227,7 +227,7 @@
+ 
+ Large deviations of additive functionals of stationary Gaussian processes go back to Donsker and Varadhan \cite{DV}. For quadratic functionals Bryc and Dembo \cite{BD} and Bercu, Gamboa and Rouault \cite{BGR} proved large deviation principles in which the limit of the exponential moments is not steep, so that the rate function has a linear part. These works do not treat the logarithm, which is unbounded below, or weights that vary in space.
+ 
+-Theorem~\ref{thm:macro} is close to known results on random polynomials. Let $P_N$ be the Taylor polynomial of $F$ of degree $N$. The empirical measures of the zeros of $P_N(\sqrt N\,\cdot)$ satisfy a large deviation principle with speed $N^2$. This is due to Zeitouni and Zelditch \cite{ZZ} for a class of weights that does not contain this case, and to Butez \cite[Theorem~5.2]{ButT} in this case; see also \cite{But}. Ghosh and Nishry \cite{GN19} used the truncation of $F$ at the degree $\alpha r^2$ and the same functional to study the number of zeros in a disc, and Nishry and Wennman \cite{NW} brought the functional into the form of a Dirichlet integral with an obstacle; see also Dinh, Ghosh and Wu \cite{DGW}. An upper bound of the form $e^{-c'r^4}$ for the probabilities is stated without proof in \cite[Section~8.5]{GN19}. We prove Theorem~\ref{thm:macro} directly from the joint density of the zeros of a random polynomial.
++Theorem~\ref{thm:macro} is close to known results on random polynomials. Let $P_N$ be the Taylor polynomial of $F$ of degree $N$. The empirical measures of the zeros of $P_N(\sqrt N\,\cdot)$ satisfy a large deviation principle with speed $N^2$. This is due to Zeitouni and Zelditch \cite{ZZ} for a class of weights that does not contain this case, and to Butez \cite[Theorem~5.2]{ButT} in this case; see also \cite{But}. Ghosh and Nishry \cite{GN19} used the truncation of $F$ at the degree $\alpha r^2$ and the same functional to study the number of zeros in a disc, and Nishry and Wennman \cite{NW} brought the functional into the form of a Dirichlet integral with an obstacle; see also Dinh, Ghosh and Wu \cite{DGW}. For smooth $h$ the upper bound $\PP\{|\nbar(r,h)|>cr^2\}\le e^{-c'r^4}$ follows from a theorem of Drewitz, Liu and Marinescu on Gaussian holomorphic sections \cite[Theorem~1.2 and Example~3.5]{DLM}; a bound of this form was stated before, without proof, in \cite[Section~8.5]{GN19}. For compact manifolds the corresponding bound is due to Shiffman, Zelditch and Zrebiec \cite[Theorem~1.5]{SZZ}. We prove Theorem~\ref{thm:macro} directly from the joint density of the zeros of a random polynomial.
+ 
+ Our two correlation inequalities (Lemma~\ref{lem:corr}) are related to the following results for finite Gaussian vectors. The special case $w=0$ of the first one is due to Wei \cite{Wei}. The second one is the complex form of an inequality of Lan, Ouimet and Sun \cite{LOS}. The first one in general rests on the FKG inequality \cite{FKG}. For positive exponents a correlation inequality of Barthe and Cordero-Erausquin \cite{BCE} for plurisubharmonic functions implies that $p(s)$ is the supremum over $L$ of the expressions in Theorem~\ref{thm:p} for $s>0$ as well; we do not need this. The decomposition of $F$ into independent parts by means of white noise is due to Tsirelson \cite{Ts08,Ts19}.
+ 
+@@ -599,13 +599,13 @@
+ \[
+ \Sigma_N'=\pi^{-n}\prod_{k=0}^nk!\ e^{N^2/2}\int_{B_N}\prod_{i<j}|z_i-z_j|^2\prod_ie^{-V(z_i)}dA(z_i).
+ \]
+-Let $\E_\mu$ be the expectation if $(z_i)$ has the law $\mu$ and $\alpha$ is chosen such that $|\alpha|^2\|T\|^2$ is independent of $(z_i)$ and has the Gamma law with the parameter $K$. The measure $d\varrho=\frac1{2K}\bigl(\frac2\pi\one_{D_{\sqrt N}}-|s|\one_D\bigr)dA$ is a probability measure on $D_{\sqrt N}$, since $2N-|s||D|=2K$, and
++Let $\E_\mu$ be the expectation if $(z_i)$ has the law $\mu$ and $\alpha$ is chosen such that $|\alpha|^2\|T\|^2$ is independent of $(z_i)$ and has the Gamma law with the parameter $K$. The measure $d\varpi=\frac1{2K}\bigl(\frac2\pi\one_{D_{\sqrt N}}-|s|\one_D\bigr)dA$ is a probability measure on $D_{\sqrt N}$, since $2N-|s||D|=2K$, and
+ \[
+-s\int_D\log|\widehat T|\,dA=-\frac2\pi\int_{D_{\sqrt N}}\log|\widehat T|\,dA+2K\int\log|\widehat T|\,d\varrho=\frac{N^2}2-\sum_iV(z_i)+2K\int\log|\widehat T|\,d\varrho .
++s\int_D\log|\widehat T|\,dA=-\frac2\pi\int_{D_{\sqrt N}}\log|\widehat T|\,dA+2K\int\log|\widehat T|\,d\varpi=\frac{N^2}2-\sum_iV(z_i)+2K\int\log|\widehat T|\,d\varpi .
+ \]
+ We integrate over $\alpha$ as in Section~\ref{ssec:upper}, now with the additional factor $|\alpha|^{s|D|}=|\alpha|^{-2\beta}$, restrict the integral over $(z_i)$ to $B_N$ and use Jensen's inequality. This gives
+ \begin{equation}\label{eq:trial}
+-\E\exp\Bigl(s\int_D\log|\Fh_N|\,dA-Y\Bigr)\ge\frac{\Gamma(K)}{\Gamma(N)}\,\Sigma_N'\,\exp\Bigl(-K\,\E_\mu\Bigl[\log\|T\|^2-2\int\log|\widehat T|\,d\varrho\Bigr]-\E_\mu Y\Bigr).
++\E\exp\Bigl(s\int_D\log|\Fh_N|\,dA-Y\Bigr)\ge\frac{\Gamma(K)}{\Gamma(N)}\,\Sigma_N'\,\exp\Bigl(-K\,\E_\mu\Bigl[\log\|T\|^2-2\int\log|\widehat T|\,d\varpi\Bigr]-\E_\mu Y\Bigr).
+ \end{equation}
+ 
+ \emph{Step 3: estimates for the critical process.} We show that, with absolute constants,
+@@ -622,7 +622,7 @@
+ 
+ (i) We have $\Sigma_N'=\pi^{-n}\prod_{k\le n}k!\,e^{N^2/2}\,n!\prod_{k<n}h_k'$. We insert the lower bound for $h_k'$ and compute as in Section~\ref{ssec:upper}.
+ 
+-(ii) By the orthogonality of the monomials $\E_\mu|T(z)|^2=h_n'\sum_{k\le n}|z|^{2k}/h_k'$. So $\E_\mu\|T\|^2=h_n'\sum_{k\le n}k!/h_k'\le CN\,N^Ne^{-N}h_n'$, and $h_n'\le\pi(e^NN^{-N}n!+\log4)$.
++(ii) The product $\prod_{i<j}|z_i-z_j|^2\,|T(z)|^2$ is the square of the modulus of the Vandermonde determinant of $z_1,\dots,z_n,z$. By the orthogonality of the monomials this gives $\E_\mu|T(z)|^2=h_n'\sum_{k\le n}|z|^{2k}/h_k'$. So $\E_\mu\|T\|^2=h_n'\sum_{k\le n}k!/h_k'\le CN\,N^Ne^{-N}h_n'$, and $h_n'\le\pi(e^NN^{-N}n!+\log4)$.
+ 
+ (iii) Let $y=|z|^2$. The sum of the densities of the points $w_k$, $k<n$, is the density of the expected number of the points $z_i$, and the mean of $\log|z-w|$ over the argument of $w$ is $\log\max(|z|,|w|)$. Hence, by \eqref{eq:gammacomp},
+ \begin{align*}
+@@ -740,6 +740,8 @@
+ Here we have used \eqref{eq:sup} for the first term and the lower bound for the second one; all terms are finite. The right side is $r^2|E_j|p(-\beta_j)+o(r^2)$. We add these inequalities. Since $\cL(-w_r)\le\cL(-w^{(m)}_r)$, the upper limit of $r^{-2}\cL(-w_r)$ is at most $\int p(-w^{(m)})\,dA$, and this tends to $\int p(-w)\,dA$ as $m\to\infty$.
+ \end{proof}
+ 
++In particular, the squares in Theorem~\ref{thm:p}(a) can be replaced by other sets: we have $r^{-2}\cL(s\one_{rE})\to|E|\,p(s)$ for $-\frac2\pi\le s\le0$ and every bounded Borel set $E$. For $s>0$ the same is true if $|\partial E|=0$. This follows from Proposition~\ref{prop:reg}(b) with $w_1=\one_E$ and $w_2=0$, Lemma~\ref{lem:copy}(a) and \eqref{eq:down}.
++
+ \begin{proposition}\label{prop:upper}
+ For $-\frac4{A_-}\le\theta\le\frac4{A_+}$ we have $\limsup_{r\to\infty}r^{-2}\log\E\exp(\theta r^2\,\nbar(r,h))\le P(\theta)$.
+ \end{proposition}
+@@ -748,6 +750,12 @@
+ We may assume that $\theta\ge0$, since otherwise we can replace $h$ by $-h$. By Lemma~\ref{lem:corr}(b), $\cL(\theta f_r)\le\cL(\theta(f_+)_r)+\cL(-\theta(f_-)_r)$. Since $\theta f_-\le\frac2\pi$, Proposition~\ref{prop:neg} applies to the second term. For the first one let $0<\eps\le1$. Since $U\le\psi_\eps(\Fh)$, Proposition~\ref{prop:reg}(b) gives $\limsup r^{-2}\cL(\theta(f_+)_r)\le\int p_\eps(\theta f_+)\,dA$, and by \eqref{eq:down} the right side tends to $\int p(\theta f_+)\,dA$ as $\eps\to0$. The sum of the two limits is $P(\theta)$, because $p(0)=0$.
+ \end{proof}
+ 
++For $\theta=\frac4{A_+}$ Markov's inequality gives, uniformly in $t>0$,
++\[
++\log\PP\{r\,\nbar(r,h)\ge t\}\le-\frac{4rt}{A_+}+r^2P\Bigl(\frac4{A_+}\Bigr)+o(r^2)\qquad(r\to\infty).
++\]
++This contains the upper bound for the probabilities in Theorem~\ref{thm:known}(ii). The proof of that bound in \cite{GD} uses the interpolation theorem of \cite{SW}, which is not needed here.
++
+ \subsection{The lower bound for the probabilities}
+ We define $J$ by \eqref{eq:J}. For $\kappa>0$ the maximum is attained for some $\theta\ge0$, because $P\ge0=P(0)$. We have $0\le J(\kappa)\le\frac4{A_+}\kappa$ for $\kappa\ge0$.
+ 
+@@ -1097,6 +1105,7 @@
+ \begin{equation}\label{eq:endsI}
+ I_h(c)\sim\frac{4c}{A_+}\quad(c\to0),\qquad I_h(c)\sim\frac{c^2}{2M_+^2}\log c\quad(c\to\infty).
+ \end{equation}
++(The inequality $I_h(c)\ge\frac{4c}{A_+}$ holds for all $c$, since $\cl(v)=\frac1{2\pi}\int v\,\Delta h\,dA\le\frac{A_+}{2\pi}\int|v|\,dA\le\frac{A_+}4\,\cE(v)$ for $v\in\cV$.)
+ 
+ Suppose that the theorem is false. Then there are $\eps>0$ and $r_j\to\infty$, $t_j\to\infty$ for which the inequality fails, and $t_j\le(1-\eps)\frac{r_j^3}\pi\|h\|_{L^1}$ if $M_+=0$. We pass to a subsequence for which $t_j/r_j\to\kappa\in[0,\infty]$ and $t_j/r_j^3\to c\in[0,\infty]$. Let $\Pi_j=-\log\PP\{r_j\,\nbar(r_j,h)>t_j\}$ and $R_j=R_+(r_j,t_j)$. We show that $\Pi_j/R_j\to1$ in all cases, which is a contradiction. All probabilities below are non-increasing in $t$.
+ \begin{enumerate}
+@@ -1153,6 +1162,9 @@
+ \bibitem{DV}
+ M.~D.~Donsker, S.~R.~S.~Varadhan, \emph{Large deviations for stationary Gaussian processes}, Comm. Math. Phys. \textbf{97} (1985), no.~1-2, 187--210.
+ 
++\bibitem{DLM}
++A.~Drewitz, B.~Liu, G.~Marinescu, \emph{Gaussian holomorphic sections on noncompact complex manifolds}, J. Inst. Math. Jussieu \textbf{24} (2025), no.~4, 1197--1262. The numbers of the theorem and of the example are those of arXiv:2302.08426.
++
+ \bibitem{FKG}
+ C.~M.~Fortuin, P.~W.~Kasteleyn, J.~Ginibre, \emph{Correlation inequalities on some partially ordered sets}, Comm. Math. Phys. \textbf{22} (1971), no.~2, 89--103.
+ 
+@@ -1186,6 +1198,9 @@
+ \bibitem{SW}
+ K.~Seip, R.~Wallst\'en, \emph{Density theorems for sampling and interpolation in the Bargmann--Fock space. II}, J. Reine Angew. Math. \textbf{429} (1992), 107--113.
+ 
++\bibitem{SZZ}
++B.~Shiffman, S.~Zelditch, S.~Zrebiec, \emph{Overcrowding and hole probabilities for random zeros on complex manifolds}, Indiana Univ. Math. J. \textbf{57} (2008), no.~5, 1977--1997. The theorem number is that of arXiv:0805.2598.
++
+ \bibitem{Ts08}
+ B.~Tsirelson, \emph{Moderate deviations for random fields and random complex zeroes}, preprint, 2008, arXiv:0801.1050.
+ 

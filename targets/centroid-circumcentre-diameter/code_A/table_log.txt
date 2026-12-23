@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+c_3 in [0.597082517, 0.597082518]
+nodes: 327691, not certified: 0, time 32 s
+mass at kappa=0: 0.666666666668 (exact 2/3)  monotone: True
+(S) for 0.033<=kappa<=0.15 from the nodes: True ; for kappa<=0.033, th>=25 deg: True
+(S) for kappa<=0.033, th<=25 deg: d/dkappa V* < 0 on all boxes: True  largest upper bound -0.0214
+time 37 s

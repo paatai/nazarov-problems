@@ -1,0 +1,6 @@
+B1 factorization: 0
+B1 value - (2+(n-1)sqrt(n+2))/(n(n+1)): 0
+beta range: q(b0)= 3/4  b1= 0.449237435835438
+sqrt ratio at the ends: [1.2583137, 1.2839905]
+q(0.4493)-(1+sqrt5)/4 = 5.73722833913502e-5 (must be >0)
+real roots of 1.285^2 N - M in [0.38,0.4493]: 0  value at 0.4493: 0.000230114740372462

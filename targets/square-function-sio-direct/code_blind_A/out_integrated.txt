@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+s < 1: min over 4*10^5 triangles of F * L^(2s) (averaged), and without averaging
+  s = 0.2   eta 0.010:   33.498 | eta 0.050:    6.351 | eta 0.100:    2.974 | eta 0.400:    0.516  | raw phi: -0.133
+  s = 0.5   eta 0.010:   18.124 | eta 0.050:    3.406 | eta 0.100:    1.575 | eta 0.250:    0.498  | raw phi: -0.333
+  s = 0.8   eta 0.010:    6.759 | eta 0.050:    1.200 | eta 0.100:    0.512 | eta 0.100:    0.512  | raw phi: -0.564
+  s = 0.9   eta 0.010:    3.286 | eta 0.050:    0.521 | eta 0.100:    0.181 | eta 0.050:    0.521  | raw phi: -0.653
+s = 1: F at equally spaced collinear points 0, 1, 2 (should be < 0 for every eta), and the minimum over triangles
+  eta = 0.01 : F(0,1,2) = -0.0395 ; min F L^2 = -0.1579
+  eta = 0.05 : F(0,1,2) = -0.0383 ; min F L^2 = -0.1532
+  eta = 0.20 : F(0,1,2) = -0.0344 ; min F L^2 = -0.1375
+  eta = 0.50 : F(0,1,2) = -0.0281 ; min F L^2 = -0.1124

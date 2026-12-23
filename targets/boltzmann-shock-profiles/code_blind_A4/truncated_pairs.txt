@@ -1,0 +1,21 @@
+Curated by Paata Ivanisvili
+(A) min of E[chi] - (x0 - 4/(n|w|)) and min of x0 for |v_*| <= n/2; allowed noise 0.0089
+  n=   5.0  min diff -0.0020   min x0 0.6729   min E[chi] for |w|>=40/n: no such pair (40/n is too large)
+  n=  20.0  min diff -0.0011   min x0 0.7112   min E[chi] for |w|>=40/n: 0.7008
+  n= 100.0  min diff -0.0022   min x0 0.6905   min E[chi] for |w|>=40/n: 0.6889
+(B) max over sampled pairs of E[chi*increment]/|v|^q for |v|>=1, |v_*|<=lam|v|
+  q=2.5  lam=0.02  n=   50  max -0.1046   (untruncated, lam=0: -0.1111)
+  q=2.5  lam=0.02  n=  200  max -0.1090   (untruncated, lam=0: -0.1111)
+  q=2.5  lam=0.1  n=   50  max -0.0986   (untruncated, lam=0: -0.1111)
+  q=2.5  lam=0.1  n=  200  max -0.1029   (untruncated, lam=0: -0.1111)
+  q=3.0  lam=0.02  n=   50  max -0.1906   (untruncated, lam=0: -0.2000)
+  q=3.0  lam=0.02  n=  200  max -0.1971   (untruncated, lam=0: -0.2000)
+  q=3.0  lam=0.1  n=   50  max -0.1793   (untruncated, lam=0: -0.2000)
+  q=3.0  lam=0.1  n=  200  max -0.1882   (untruncated, lam=0: -0.2000)
+(C) min of alpha_n(v)/|v| over |xi|<=|v|/100 for a truncated Maxwellian with u=2, T
+  n=   15  T=   1  min 0.934
+  n=   15  T=  10  min 0.819
+  n=   40  T=   1  min 0.988
+  n=   40  T=  40  min 0.914
+(D) smallest inner product of e, e' with the inner normal and with e_1 (must be > 0)
+  min 0.5028, max |e.e'| 4.5e-16

@@ -1,0 +1,4 @@
+(1) K={300}, M=3.7, 294 atoms: cost^2=41.2822372 < 55.76;  int|v|^2 dmubar=71.2352631 > (1+2M)^2=70.56;  constraint 5.3e-61
+(1) K={600}, M=4.0, 588 atoms: cost^2=44.7950737 < 65.0;  int|v|^2 dmubar=90.0627961 > (1+2M)^2=81.0;  constraint 2.9e-62
+(2) identity for m<=25: exact
+(3) cost^2 = sum|alpha|^2: error 1.72e-57; flow: error 8.23e-38;  (4) |e_i(1)|=|q_i(a)|: error 5.95e-54, largest value 1.0

@@ -1,0 +1,56 @@
+== check_free_group.py
+Theorem 3.1  k=3 K=3: |S|=60, edges tested 27790, bad 0, cosets built 21781
+Theorem 3.1  k=3 K=4: |S|=262, edges tested 45733, bad 0, cosets built 37645
+Theorem 3.1  k=3 K=5: |S|=756, edges tested 63777, bad 0, cosets built 55037
+Theorem 3.1  k=4 K=4: |S|=264, edges tested 48758, bad 0, cosets built 40450
+Theorem 3.1  k=4 K=6: |S|=1736, edges tested 84721, bad 0, cosets built 75211
+Theorem 3.1  k=5 K=7: |S|=3440, edges tested 105745, bad 0, cosets built 95324
+Theorem 3.1  k=3 K=8: |S|=6150, edges tested 117763, bad 0, cosets built 109301
+Theorem 1.4(c): edges tested 36000, bad 0
+Theorem 8.2: |S_0|=16, edges tested 240000, bad 0
+ALL OK
+== check_gadgets.py
+Lemma 7.1: ok for L = 3, 5, 7; 5-cycle with chords (K_5) 3-colourable: False
+Section 6, Z/13, {1,3,4}: |Q|=13, d=3, |V(G)|=169, stabilizer trivial: True, chi(Cay)=5, chi(G)=5
+Section 6, Z/11, {1,2,3,5}: |Q|=11, d=4, |V(G)|=209, stabilizer trivial: True, chi(Cay)=6, chi(G)=6
+Section 6, A_5, {a,b,ab}: |Q|=60, d=3, |V(G)|=780, stabilizer trivial: True, chi(Cay)=4, chi(G)=4
+Section 6, A_5, {ab,b,a,abab}: |Q|=60, d=4, |V(G)|=1140, stabilizer trivial: True, chi(Cay)=5, chi(G)=5
+Section 6, S_4, {c,ct,tc}: |Q|=24, d=3, |V(G)|=312, stabilizer trivial: True, chi(Cay)=3, chi(G)=3
+Section 7, Z/3, T={0,1}, copies=1: |V|=39, connected=True, 3-colourable=True; families X: 64, extend iff (A) and (B): True, good ones 2
+Section 7, Z/4, T={0,1}, copies=1: |V|=52, connected=True, 3-colourable=True; families X: 256, extend iff (A) and (B): True, good ones 2
+Section 7, Z/3, T={0,1,2}, copies=1: |V|=69, connected=True, 3-colourable=True; families X: 512, extend iff (A) and (B): True, good ones 6
+Section 7, Z/3, T={0,1}, copies=2: |V|=105, connected=True, 3-colourable=False; families X: 4096, extend iff (A) and (B): True, good ones 0
+Section 7, Z/2, T={0,1}, copies=2: |V|=70, connected=True, 3-colourable=False; families X: 256, extend iff (A) and (B): True, good ones 0
+Section 7, Z/5, T={0,1,2}, copies=2: |V|=350, connected=True, 3-colourable=False
+Section 7, S_3, T={1,r,s}, copies=1: |V|=138, connected=True, 3-colourable=True
+Section 7, S_3, T={1,r,s}, copies=2: |V|=420, connected=True, 3-colourable=False
+ALL OK
+== check_section8.py
+Lemma 8.1: K=2, |W|=3: largest number of v with l_v=r_v is 0
+Lemma 8.1: K=3, |W|=4: largest number of v with l_v=r_v is 1
+Lemma 8.1: K=3, |W|=5: largest number of v with l_v=r_v is 1
+Lemma 8.1: K=4, |W|=5: largest number of v with l_v=r_v is 2
+Lemma 8.1: K=4, |W|=6: largest number of v with l_v=r_v is 2
+Lemma 8.1: K=4, |W|=7: largest number of v with l_v=r_v is 2
+Lemma 8.1: K=3, |W|=3: largest number of v with l_v=r_v is 3  (|W| > K is needed)
+Lemma 8.1: K=4, |W|=4: largest number of v with l_v=r_v is 4  (|W| > K is needed)
+Theorem 8.2: random actions of F_2 without fixed points of S_0, 3-colourable: {False: 200}
+Theorem 8.3, n=2: |D|=4, colouring rule, bad edges 0
+Theorem 8.3, n=3: |D|=13, colouring rule, bad edges 0
+Theorem 8.4, m=5: |S|=16, edges tested 32000, bad 0; one-point sets at least 2 (4 colours), 4 (3 colours); e_n ~ o_n': True
+Theorem 8.4, m=7: |S|=20, edges tested 40000, bad 0; one-point sets at least 2 (4 colours), 4 (3 colours); e_n ~ o_n': True
+Theorem 8.4, m=9: |S|=24, edges tested 48000, bad 0; one-point sets at least 2 (4 colours), 4 (3 colours); e_n ~ o_n': True
+Theorem 8.4, m=11: |S|=28, edges tested 56000, bad 0; one-point sets at least 2 (4 colours), 4 (3 colours); e_n ~ o_n': True
+Theorem 8.4, m=15: |S|=36, edges tested 72000, bad 0; one-point sets at least 2 (4 colours), 4 (3 colours); e_n ~ o_n': True
+Theorem 8.4, m=7: random action on 70 points, t of order 2, 4-colourable: False
+Theorem 8.4, m=7: random action on 140 points, t of order 2, 4-colourable: False
+Theorem 8.4, m=9: random action on 90 points, t of order 2, 4-colourable: False
+Theorem 8.3, n=2, m=64: action on 67 x (Z/3)^2, vertices 603, edges 154368, 3-colourable: False
+ALL OK
+== check_question4.py
+Q = N = S_4: |Q|=24, |N|=24, |T|=6, vertices 1728, degree 50, triangles at T-edges 0..1, at fibre edges 20..21, classes after fixing one fibre 1728 of 1728, Cay(Q,T) 3-colourable: True, graph 3-colourable: True
+Q = N = S_4, smaller T: |Q|=24, |N|=24, |T|=4, vertices 1728, degree 48, triangles at T-edges 0..1, at fibre edges 20..21, classes after fixing one fibre 1728 of 1728, Cay(Q,T) 3-colourable: True, graph 3-colourable: True
+Q = S_4 x C_2, N = S_4, phi not injective: |Q|=48, |N|=24, |T|=6, vertices 3456, degree 50, triangles at T-edges 0..1, at fibre edges 20..21, classes after fixing one fibre 3456 of 3456, Cay(Q,T) 3-colourable: True, graph 3-colourable: True
+Q <= S_4 x C_5, N = S_4, phi not injective: |Q|=120, |N|=24, |T|=4, vertices 8640, degree 48, triangles at T-edges 0..0, at fibre edges 20..21, classes after fixing one fibre 8640 of 8640, Cay(Q,T) 3-colourable: True, graph 3-colourable: True
+Q = N = A_5: |Q|=60, |N|=60, |T|=6, vertices 10800, degree 122, triangles at T-edges 1..2, at fibre edges 56..57, classes after fixing one fibre 10800 of 10800, Cay(Q,T) 3-colourable: False, graph 3-colourable: None
+ALL OK

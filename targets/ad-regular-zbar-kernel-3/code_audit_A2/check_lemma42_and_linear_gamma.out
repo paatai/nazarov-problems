@@ -1,0 +1,6 @@
+T5 scale 4^-1:  855 points,  828 regular; |C'| d in [0.09, 0.73]; max |S-conj z|/d at regular points 6.42, at all points 52.6
+T5 scale 4^-2:  788 points,  766 regular; |C'| d in [0.09, 0.69]; max |S-conj z|/d at regular points 7.08, at all points 29.4
+T5 scale 4^-3:  863 points,  840 regular; |C'| d in [0.11, 0.75]; max |S-conj z|/d at regular points 6.08, at all points 19.3
+T5 scale 4^-4:  926 points,  887 regular; |C'| d in [0.13, 0.81]; max |S-conj z|/d at regular points 5.83, at all points 739.7
+T6 kappa for gamma = t^k: [0, 0, s*t*(s - t), 2*s*t*(s - t)*(s + t), s*t*(s - t)*(3*s**2 + 5*s*t + 3*t**2)]
+T7 bracket identity for gamma = ct holds: True

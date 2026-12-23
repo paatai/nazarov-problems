@@ -1,3 +1,17 @@
+**22 December 2026, 22:48 PT: outdated status sentences corrected.** Section 1.2, last item: congruent convex pieces are now excluded for p and 2p with a prime p ≥ 5 (`paper/congruent-convex-pieces`, Theorem 2), not only for 5; one reference. No theorem, proof or number of a statement changed; not read by the paper auditors. `main.tex` md5 4c02451175831faf79ce2b1b25658430, `main.pdf` md5 508ea764ba16c7b77301265c186b58b3, 10 pages. Old and new text: `REVISIONS.md`.
+
+## Version 1.2 (03:09 PT, 22 December 2026): five congruent convex pieces are impossible (He, unrefereed); a withdrawn reference; the paper stays FINAL
+
+Section 1.2 no longer says that no impossibility result is known for polygonal pieces: by an unrefereed manuscript of Z. He (10 December 2026) an equilateral triangle cannot be cut into 5 congruent convex pieces. It also says that the paper [Bee26] on isosceles triangles was withdrawn, and names Bonfioli's proof. Two references added.
+No theorem, proof or number of a statement changed. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.2". 10 pages. `main.tex` md5 `7744ab67955ba885e2668c7befa7606c`, `main.pdf` md5 `2fbc027948bad3d91568f1d4f004d60b`.
+
+## Version 1.1 (01:01 PT, 22 December 2026): one credit added (Ferudun, OEIS A397706); the paper stays FINAL
+
+For connected pieces, parts (a) and (c) of Theorem A are contained in an earlier computation of A. Ferudun (sequence A397706 in the On-Line Encyclopedia of Integer Sequences, 29 September 2026), which counts the tilings of the triangle of side n by n congruent polyiamonds moved by symmetries of the grid; there are none for n = 7 and n = 11. For disconnected cell-made pieces and for tile-made pieces nothing earlier is known to us. The paragraph on credits and novelty says so; one reference added.
+No theorem, proof or number changed. The acknowledgment is the sentence prescribed for new versions, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.1".
+10 pages. `main.tex` md5 `d9dcbc7230cb5cc8b6f72803004cb328`, `main.pdf` md5 `e3bf0682412872b2c174098c316c5438`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+Version 1, the text before: `main.tex` md5 `03d44e00d34b89d14b3d333c8c6bd9fc`, `main.pdf` md5 `32b87c7b0a862d0ac9a7a5212833b228`; its record follows. The paper stays FINAL.
+
 # **FINAL (version 1; 2026-12-10 13:13 UTC)**: both paper audits confirmed revision 1 (PASS, PASS); `main.tex` md5 `03d44e00d34b89d14b3d333c8c6bd9fc`,
 # `main.pdf` md5 `32b87c7b0a862d0ac9a7a5212833b228`, 10 pages; main.pdf committed. Paper 98.
 

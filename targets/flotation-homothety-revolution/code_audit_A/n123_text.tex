@@ -1,0 +1,155 @@
+% Curated by Paata Ivanisvili
+% Sheet N123: text for Theorems 1 and 2 of targets/flotation-homothety-revolution/constructor_A.md (bodies with rotational symmetry; flotation and buoyancy).
+% PART 1 is the new item for the list in "Our progress" (after item (11)).  It uses only macros defined on the sheet.
+% PART 2 (comments) lists the changes elsewhere on the sheet: "% OLD|" = present text, "% NEW|" = new text, line by line.
+% test_sheet.py applies PART 1 and all changes marked [A] to a copy in /tmp and compiles it.
+% If the planar theorem without an axis of symmetry (text by the other auditor) also goes on the sheet, see PART 3.
+%
+% ============================================================ PART 1: new item ============================================================
+%BEGIN ITEM
+\item[(12)] \emph{One density, bodies with rotational symmetry, every dimension} (sixth pass). Let $p,q\ge1$, $n=p+q$, and let $K\subset\R^p\times\R^q$ be a
+convex body invariant under $O(p)\times O(q)$; so $K=-K$, and a homothety between $K$ and one of the bodies below is centred at $0$. No smoothness and no
+closeness to an ellipsoid is assumed.\\
+(a) If $K_\delta=\lambda K$ for one $\delta\in(0,\frac12\mathrm{vol}_n(K))$ and some $\lambda>0$, then $K$ is an ellipsoid.\\
+(b) Let $B_\delta(K)$ be the body of buoyancy: the convex body whose boundary points are the centroids of the parts of volume $\delta$ that hyperplanes cut
+off from $K$. If $B_\delta(K)=\lambda K$ for one $\delta\in(0,\mathrm{vol}_n(K))$ and some $\lambda>0$, then $K$ is an ellipsoid.\\
+For $q=1$, $n\ge3$ this is the class of origin-symmetric convex bodies of revolution. Part (b) answers Question~2 of \cite{Zaw25} for this class.
+For $n=2$, (a) answers the Question above positively for every origin-symmetric $K$ with an axis of symmetry and, by linear invariance, for every
+origin-symmetric $K$ with an \emph{affine axis of symmetry}, i.e.\ with $SK=K$ for a linear map $S\ne\pm\mathrm{Id}$ with $S^2=\mathrm{Id}$.
+
+\emph{Outline.} For unit vectors $\xi\in\R^p$, $\eta\in\R^q$ put $\theta_\varphi=(\xi\sin\varphi,\eta\cos\varphi)$,
+$\theta_\varphi'=\frac{d}{d\varphi}\theta_\varphi$; by symmetry $h(\varphi)=h_K(\theta_\varphi)$ and $\rho(\varphi)=\rho_K(\theta_\varphi)$ do not depend on
+$\xi,\eta$. By a theorem of Meyer and Reisner \cite[Theorem~3]{MR91}, valid for every convex $K=-K$, the equation in (a) gives
+$\lambda h'(\varphi)=\langle c,\theta_\varphi'\rangle$, where $c$ is the centroid of the section $S_\varphi=K\cap\{\langle x,\theta_\varphi\rangle=\lambda h(\varphi)\}$.
+If $\rho$ is nonincreasing on $[0,\frac\pi2]$, the reflection $x\mapsto x-2\langle x,\theta_\varphi'\rangle\theta_\varphi'$ maps the part of $S_\varphi$ with
+$\langle x,\theta_\varphi'\rangle>0$ into $S_\varphi$; so $h'(\varphi)\le0$, with equality only if $S_\varphi$ is mirror symmetric. The equation is invariant
+under $(y,z)\mapsto(y,\mu z)$. For the smallest $\mu$ for which $h$ is nonincreasing on $[0,\frac\pi2]$ (it exists because the support points satisfy
+two-sided linear bounds near $\varphi=0$ and $\varphi=\frac\pi2$; $\rho$ is then nonincreasing, too) a limit argument gives a zero of $h'$ in the open interval
+$(0,\frac\pi2)$. At every such zero $\varphi$ the section is mirror symmetric; so $\rho$ has the same value at $\varphi-\gamma$ and $\varphi+\gamma$, the
+directions of the ends of a chord, $0<\gamma<\frac\pi2$. Hence $\rho$ is constant between them (angles folded into $[0,\frac\pi2]$), and $h'=0$ there. An
+elementary argument with these intervals shows that $\rho$ is constant; it uses $\gamma<\frac\pi2$, i.e.\ $\lambda>0$, and must do so because of the Radon
+bodies ($\lambda\to0$). In (b) one may assume $\delta\le\frac12\mathrm{vol}_n(K)$, and the reflection is applied to the sections at all levels above the
+cutting hyperplane; \cite{MR91} is not needed.
+
+\emph{Credit.} For $\delta=\frac12\mathrm{vol}_n(K)$ part (b) is not new: then $B_\delta(K)$ is the centroid body of $K$, and that only ellipsoids are
+homothetic to their centroid body is known in the plane (Petty \cite{Pet55}; a proof is in \cite[Theorem~6.2]{BMS19}; it is the planar case of Problem~8 of
+Busemann and Petty) and near the ball for $n\ge3$ \cite[Theorem~1]{Reu26}, and it is proved in an unrefereed 2026 preprint for all bodies with an unconditional
+linear image \cite[Corollary~10.3]{Che26}, which include the bodies considered here. For planar $K$ close to the disc, symmetric or not,
+and every fixed density the statement for $B_\delta(K)$ was announced by Shaw \cite{Sha26} (lecture; we have seen the abstract only). In the class of part (a),
+the unit balls of $\ell_r^2$ were treated in \cite{WY11} for every density. Apart from this, part (a), and part (b) for $\delta\ne\frac12\mathrm{vol}_n(K)$, are
+new as far as we can tell.
+%END ITEM
+%
+% ============================================================ PART 2: changes elsewhere ======================================================
+% [A0] Header, paragraph "Our progress": first lines.
+% OLD|\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result, strengthened in a second and a third pass --- rigidity
+% OLD|near $D=\frac12$. First pass: if origin-symmetric planar convex bodies $K_n$ satisfy $K_n^{D_n}=\lambda_nK_n$ with $D_n\to\frac12$ and, after linear
+% NEW|\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial results in six passes --- rigidity near $D=\frac12$ (passes one to
+% NEW|five) and the case of a single density for bodies with rotational symmetry, in the plane for bodies with an axis of symmetry (sixth pass).
+% NEW|First pass: if origin-symmetric planar convex bodies $K_n$ satisfy $K_n^{D_n}=\lambda_nK_n$ with $D_n\to\frac12$ and, after linear
+%
+% [A1] Header, paragraph "Our progress": the last sentences.  (Items (10), (11) were missing there, so "C^m for m<4" was out of date.)
+% OLD|$\|h_{AK}-1\|_{C^4}<3.8\cdot10^{-7}$ for some $A\in GL(2)$ is an ellipse. The results of all three passes
+% OLD|are new as far as we can tell. The symmetric case for a single $D$, the same rigidity in $C^m$ for $m<4$ (in particular $m=2$), and solutions with non-smooth Radon limits such as
+% OLD|the affine-regular hexagon remain open; first pass: paper final; second pass: version~2 of the paper final; third pass: version~3 of the paper
+% OLD|final --- see the section \emph{Our progress} below.
+% NEW|$\|h_{AK}-1\|_{C^4}<3.8\cdot10^{-7}$ for some $A\in GL(2)$ is an ellipse. Fourth and fifth passes: the same in $C^3$ (item (11)). Sixth pass,
+% NEW|item (12): the homothety conjecture for a \emph{single} density, with no smoothness and no closeness assumption, for all convex bodies invariant under
+% NEW|$O(p)\times O(q)$ in $\R^{p+q}$, in particular for origin-symmetric convex bodies of revolution in $\R^n$, $n\ge3$; in the plane this answers the Question
+% NEW|below positively for all origin-symmetric bodies with an axis of symmetry; and the same for the body of buoyancy. The results of all passes are new as far
+% NEW|as we can tell, up to the credits given below. For origin-symmetric planar bodies without an (affine) axis of symmetry the following remain open: the
+% NEW|case of a single $D$, the uniform rigidity in $C^2$, and solutions with non-smooth Radon limits such as the affine-regular hexagon. Passes one to five:
+% NEW|paper final (version~5); sixth pass: not yet in the paper --- see the section \emph{Our progress} below.
+%
+% [A2] Section "Statement", last sentence.
+% OLD|Other restricted versions suggested by the same sentence (restrictions on $D$ or $\lambda$ for non-symmetric bodies; the
+% OLD|analogous questions in $\R^n$, $n\ge3$) are also open.
+% NEW|Other restricted versions suggested by the same sentence (restrictions on $D$ or $\lambda$ for non-symmetric bodies; the
+% NEW|analogous questions in $\R^n$, $n\ge3$, for bodies not covered by item (12) below) are also open.
+%
+% [A3] Section "Previous results": new bullet after the bullet "The limit D -> 1/2".
+% OLD|check suggests that these might continue to symmetric counterexamples for $D$ near $\frac12$, which Theorem~1.1 does not
+% OLD|exclude.
+% NEW|check suggests that these might continue to symmetric counterexamples for $D$ near $\frac12$, which Theorem~1.1 does not
+% NEW|exclude.
+% NEW|\item \textbf{The body of buoyancy.} Zawalski \cite[Question~2]{Zaw25} asks the same question for the body of buoyancy $B_\delta(K)$, the convex body bounded
+% NEW|by the centroids of the parts of volume $\delta$ that hyperplanes cut off from $K$. For $K=-K$ and $\delta=\frac12\mathrm{vol}_n(K)$ it is the centroid body
+% NEW|of $K$, and the answer is positive in the plane (\cite{Pet55}, \cite[Theorem~6.2]{BMS19}) and, near the ball, for $n\ge3$ \cite{Reu26}; an unrefereed 2026
+% NEW|preprint treats $3\le n\le25$, all large $n$, and, for bodies with an unconditional linear image, all $n$ \cite{Che26}, and a second one by the same author
+% NEW|claims the general case. For planar bodies close to the disc and every fixed $\delta$ a positive answer was announced in a lecture \cite{Sha26}.
+%
+% [A4] Section "Our progress", first line.
+% OLD|verified (passed hostile audit and blind reconstruction) --- partial result (two passes).
+% NEW|verified (passed hostile audit and blind reconstruction) --- partial result (six passes).
+%
+% [A5] Section "Our progress", opening sentence.
+% OLD|in the $C^9$ topology (second pass); the question for a single $D$ remains open.} Let $h_K$ and
+% NEW|in the $C^9$ topology (second pass), later in $C^3$; a positive answer for a single $D$ for bodies with an axis of symmetry (sixth pass); for the other
+% NEW|bodies the question for a single $D$ remains open.} Let $h_K$ and
+%
+% [A6] Same section, sentence before the list.
+% OLD|reconstruction): items (1)--(5) in the first pass, items (6)--(8) in the second.
+% NEW|reconstruction): items (1)--(5) in the first pass, items (6)--(8) in the second, and items (9), (10), (11), (12) in the third to the sixth.
+%
+% [A7] "Still open".
+% OLD|\noindent\emph{Still open:} the Question above, i.e.\ the symmetric case for a single $D\in(0,\frac12)$ without closeness to the disc; the
+% OLD|uniform local rigidity in $C^2$ (in $C^3$ it is item (11)), which is equivalent to excluding non-elliptic symmetric
+% OLD|solutions with $D\to\frac12$ that converge to an ellipse in $C^2$ modulo $GL(2)$; and symmetric
+% OLD|solutions with $D\to\frac12$ whose normalised support functions are not precompact in $C^2$, whose Radon limits may be non-smooth, such as the
+% OLD|affine-regular hexagon.
+% NEW|\noindent\emph{Still open:} the Question above for origin-symmetric planar bodies without an affine axis of symmetry (for the others it is answered by item
+% NEW|(12)), i.e.\ for a single $D\in(0,\frac12)$ and without closeness to the disc. For these bodies also: the uniform local rigidity in $C^2$ (in $C^3$ it is
+% NEW|item (11)), which is equivalent to excluding non-elliptic symmetric solutions with $D\to\frac12$ that converge to an ellipse in $C^2$ modulo $GL(2)$; and
+% NEW|symmetric solutions with $D\to\frac12$ whose normalised support functions are not precompact in $C^2$, whose Radon limits may be non-smooth, such as the
+% NEW|affine-regular hexagon. (By item (12) such solutions have no affine axis of symmetry, although their limit may have one.) In $\R^n$, $n\ge3$: a single
+% NEW|$\delta$, not small, for origin-symmetric bodies that are not linear images of bodies as in item (12). For the body of buoyancy: a single $\delta$ for
+% NEW|origin-symmetric bodies that are not of this kind (for $\delta=\frac12\mathrm{vol}_n(K)$ see Section~\ref{sec:prev}).
+%
+% [A7a] "Credit": the 2026 manuscript is now available in full; it concerns small delta only (and K_delta against B_delta, not K).
+% OLD|elementary. A 2026 manuscript of Rodriguez Marcondes and Stancu on infinitesimal homothety conditions in affine geometry was available to us in
+% OLD|abstract only. Numerical evidence only: on an explicit smooth non-elliptic Radon body the expansion and the identities above are confirmed, and the
+% NEW|elementary. A 2026 manuscript of Rodriguez Marcondes and Stancu \cite{RMS26} treats smooth bodies with positive Gauss curvature and small $\delta$: if
+% NEW|$K_\delta$ is homothetic to the body of buoyancy $B_\delta(K)$, then $K$ is an ellipsoid. It contains nothing on densities that are not small.
+% NEW|Numerical evidence only: on an explicit smooth non-elliptic Radon body the expansion and the identities above are confirmed, and the
+%
+% [A8] Audit record and paper.
+% OLD|Audit record: \texttt{targets/flotation-homothety/AUDIT.md} (all passes).\\
+% NEW|Audit record: \texttt{targets/flotation-homothety/AUDIT.md} (passes one to five); item (12), with the full proof:
+% NEW|\texttt{targets/flotation-homothety-revolution/} (\texttt{AUDIT.md}, \texttt{constructor\_A.md}, Sections 1--6).\\
+%
+% [A9] Bibliography: new entries.  (MR91 and Zaw25 are already on the sheet.)  The widest label stays ANRSY26.
+% OLD|\bibitem[BMT19]{BMT19} V.~Balestro, H.~Martini, R.~Teixeira, \emph{A new geometric view on Sturm--Liouville eigenvalue problems}, Monatsh.
+% NEW|\bibitem[BMS19]{BMS19} V.~Balestro, H.~Martini, E.~Shonoda, \emph{Concepts of curvatures in normed planes}, Expo. Math. \textbf{37} (2019), no.~4,
+% NEW|347--381, DOI 10.1016/j.exmath.2018.04.002; arXiv:1702.01449 (theorem number of the arXiv version).
+% NEW|\bibitem[BMT19]{BMT19} V.~Balestro, H.~Martini, R.~Teixeira, \emph{A new geometric view on Sturm--Liouville eigenvalue problems}, Monatsh.
+%
+% OLD|\bibitem[Day47]{Day47} M.~M.~Day, \emph{Some characterizations of inner-product spaces}, Trans. Amer. Math. Soc.
+% NEW|\bibitem[Che26]{Che26} S.~Chen, \emph{Rigidity and iteration of centroid bodies}, preprint (November 2026, unrefereed), DOI 10.5281/zenodo.23903157; see
+% NEW|also \emph{Classification of fixed points of the centroid body operator}, preprint (November 2026, unrefereed), DOI 10.5281/zenodo.23913896.
+% NEW|\bibitem[Day47]{Day47} M.~M.~Day, \emph{Some characterizations of inner-product spaces}, Trans. Amer. Math. Soc.
+%
+% OLD|\bibitem[Sta06]{Sta06} A.~Stancu, \emph{The floating body problem}, Bull. London Math. Soc. \textbf{38} (2006), 839--846,
+% NEW|\bibitem[Pet55]{Pet55} C.~M.~Petty, \emph{On the geometry of the Minkowski plane}, Riv. Mat. Univ. Parma \textbf{6} (1955), 269--292.
+% NEW|\bibitem[Reu26]{Reu26} C.~Reuter, \emph{Local fixed point results for centroid body operators}, Trans. Amer. Math. Soc. (published electronically
+% NEW|February 2026), DOI 10.1090/tran/9291; arXiv:2312.10574.
+% NEW|\bibitem[RMS26]{RMS26} J.~Rodriguez Marcondes, A.~Stancu, \emph{On certain infinitesimal homothetic conditions in affine geometry}, manuscript (2026),
+% NEW|Concordia University research repository, \url{https://spectrum.library.concordia.ca/id/eprint/997132}.
+% NEW|\bibitem[Sha26]{Sha26} V.~Shaw, \emph{On the homothety conjecture for the body of buoyancy in the Euclidean plane}, lecture, BIRS workshop (April 2026),
+% NEW|DOI 10.14288/1.0452427.
+% NEW|\bibitem[Sta06]{Sta06} A.~Stancu, \emph{The floating body problem}, Bull. London Math. Soc. \textbf{38} (2006), 839--846,
+%
+% ============================================================ PART 3: if the planar theorem is accepted ======================================
+% If the theorem for all origin-symmetric planar bodies goes on the sheet as item (12), this item becomes (13).  Then use [B1] and [B7] below, write (13) for
+% (12) in A0-A8, and take what A0, A1, A5 say about the Question from the text for the plane.  A3 and A9 do not change.
+% (python3 test_sheet.py /tmp/some-folder B  tests this variant with a dummy item (12).)
+%
+% [B1] In PART 1, the sentence on n = 2.
+% OLD|For $n=2$, (a) answers the Question above positively for every origin-symmetric $K$ with an axis of symmetry and, by linear invariance, for every
+% OLD|origin-symmetric $K$ with an \emph{affine axis of symmetry}, i.e.\ with $SK=K$ for a linear map $S\ne\pm\mathrm{Id}$ with $S^2=\mathrm{Id}$.
+% NEW|For $n=2$, (a) is contained in item (12) (it concerns the bodies with an axis of symmetry and their linear images); the proof given here is independent
+% NEW|of that item.
+%
+% [B7] "Still open", instead of the new text of [A7].
+% NEW|\noindent\emph{Still open:} in $\R^n$, $n\ge3$, a single $\delta$, not small, for origin-symmetric bodies that are not linear images of bodies as in item
+% NEW|(13); for the body of buoyancy, a single $\delta$ for origin-symmetric bodies, also planar ones, that are not of this kind (for
+% NEW|$\delta=\frac12\mathrm{vol}_n(K)$ see Section~\ref{sec:prev}); and restricted versions for bodies that are not origin-symmetric.

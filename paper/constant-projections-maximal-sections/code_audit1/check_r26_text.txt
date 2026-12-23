@@ -1,0 +1,31 @@
+ok   psi_1
+ok   psi_2
+ok   psi_3
+ok   psi_4
+ok   H
+ok   phi
+ok   phi''
+ok   p1
+ok   p3
+ok   p4
+     p2 <= printed bound: True
+ok   L_1
+ok   L_2
+ok   L_3
+ok   L_4
+ok   kappa
+ok   quadratic form positive
+ok   quartic form positive
+ok   majorant p1
+ok   majorant p1,p2
+ok   majorant p3
+ok   majorant p4
+ok   G(tau)
+     rests [1633.0318388825397, 3570.306217447619, 11734.24242705965]
+ok   numbers in the last proof
+     Theta(1,tau) from the law: ['0.158002448804', '0.0778475674716', '-0.0164517489347', '0.00482732599432', '-0.000873912464489']
+ok   Theta(1,tau) = (5/2048) phi
+ok   unit ball: a_tt(0,0)
+ok   unit ball: P_K(q)
+18 identities, all formulas of the text agree with the exact computation
+     2000 random polygons: max of U sum L_k N_k/(P_K-A_K)(q) = 0.3628 (proof: 13.04/14 = 0.9314), max of 14 U E/(P_K-A_K)(q) = 0.9474

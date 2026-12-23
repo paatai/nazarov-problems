@@ -1,0 +1,2 @@
+sheet, blocks n=1..7               (1) 1.0000 | (2w) 3.6675 | (2v) 0.0000 | (Sw) rel 0.0000 mid 0.0000 full 0.0000 | (Sv) rel 0.0000 mid 0.0000 full 0.0000
+expected: (2w) >= n/4 for n=7 in the normalisation with 1/2, i.e. >= 1.75

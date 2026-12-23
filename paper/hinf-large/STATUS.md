@@ -1,3 +1,14 @@
+Curated by Paata Ivanisvili
+
+## Version 2.1 (03:18 PT, 22 December 2026): the question on U(𝕋) has been answered
+
+Nazarov's question on U(𝕋), which stands in the same passage as the question on H^∞, has a positive answer: N139, `targets/coefficient-problem-u`, Theorem 1 of `paper/coefficient-problem-u`. The last sentence of "Scope" in Section 1.4 and the remark "The space U(𝕋)" in Section 10 now say so; before, they called the question "not addressed here". New: the version line, one entry of the bibliography ([CP2]), the prescribed acknowledgment.
+
+No theorem, proof or number changed. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 2.1".
+22 pages. `main.tex` md5 `e237bcb6ebe2514387ea45c25ed4222f`, `main.pdf` md5 `a640a50b7034aa2d5c5d9638cfd364aa`; clean log.
+**The paper cites Theorem 1 of the companion paper. If this number changes, the citation must be changed.**
+The record of version 2 follows; what it says on U(𝕋) describes the state of 8 December 2026.
+
 # Status — paper/hinf-large
 
 - Target: hinf-large (problem N140). Nazarov's question whether H^∞(𝔻) is large in H²(𝔻), from *The Bang solution of the
@@ -144,7 +155,7 @@ audit 2); only Appendix A refers to it.
 |---|---|---|---|---|
 | Paper audit 1 (`AUDIT_paper_1.md`, completed 2026-12-08 02:40 UTC) | version 0 (md5 27a3b64e…, 4edc9258…) | PASS WITH FIXES | M1–M4 (math), S1–S3 (scope) | all applied in revision 1 |
 | Paper audit 2 (`AUDIT_paper_2.md`) | version 0 (md5 27a3b64e…, 4edc9258…) | PASS WITH FIXES | M1, S1–S4, C1–C4, P1, the two `STATUS.md` rows | all applied in revision 1 |
-| Revision 1 (`REVISIONS.md`) | `main.tex` 35372423…, `main.pdf` 8abef5bc…, 15 pp. | — | — | awaiting confirmation |
+| Revision 1 (`REVISIONS.md`) | `main.tex` 35372423…, `main.pdf` 8abef5bc…, 15 pp. | — | — | (History) awaiting confirmation; both confirmed, see below |
 
 - In three places the two audits address the same passage, and their texts are merged:
   - Remark 6.2 (audit 1 M3, audit 2 M1);

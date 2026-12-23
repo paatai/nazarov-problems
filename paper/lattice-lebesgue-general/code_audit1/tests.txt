@@ -1,0 +1,12 @@
+(1) quadrants (claim 0.04): [0.0493, 0.0493]
+    edge kappa=0.833 (claim 0.04 for 5/6..6/5): [0.1617, 0.1617, 0.1617]
+    edge kappa=1.000 (claim 0.04 for 5/6..6/5): [0.194, 0.194, 0.194]
+    edge kappa=1.200 (claim 0.04 for 5/6..6/5): [0.1617, 0.1617, 0.1617]
+    edge kappa=0.333 (claim 0.04 for 5/6..6/5): [0.0014, 0.0014, 0.0014]
+    edge kappa=3.000 (claim 0.04 for 5/6..6/5): [0.0014, 0.0014, 0.0014]
+(2) ratio |integral| * 4 pi T^{3/2} (claim >= 1 for T delta^2 >= C_2):
+    delta=0.25: [(2, 1.98), (2, 2.01), (5, 2.0), (5, 2.0), (10, 2.0), (10, 2.0)]
+    delta=0.10: [(2, 1.98), (2, 2.01), (5, 2.0), (5, 2.0), (10, 2.0), (10, 2.0)]
+(3) r+1 <= (m'+3)/2 fails for 60 of 160 real m' in [0,40) (never for integers: True )
+    sum over the good columns minus 2 ln(J/(m'+3)), minimum over J<300 and all integers m': 0.0201
+(4) max M|T-T_0| on [-2,2]^2: 1.99 (claim <= 12); min |det A|/H^2: 0.9775 (claim >= 5/6)

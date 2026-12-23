@@ -1,0 +1,26 @@
+1. Theorem 3(b)
+   M= 8.0000 sup|theta0|/M=1.000000  |g0|^2-max|grad|^2=7.22e-03  (1/2)d_t|g|^2/|g0|^2=-0.333333  M/8-4/3=-0.333333
+   M=10.6667 sup|theta0|/M=1.000000  |g0|^2-max|grad|^2=1.28e-02  (1/2)d_t|g|^2/|g0|^2=0.000000  M/8-4/3=0.000000
+   M=12.0000 sup|theta0|/M=1.000000  |g0|^2-max|grad|^2=1.62e-02  (1/2)d_t|g|^2/|g0|^2=0.166667  M/8-4/3=0.166667
+   M=20.0000 sup|theta0|/M=1.000000  |g0|^2-max|grad|^2=4.51e-02  (1/2)d_t|g|^2/|g0|^2=1.166667  M/8-4/3=1.166667
+2. identity (5.1)
+   g.Lambda g=0.21808   Lambda|g|^2/2+D/2=0.21816
+   g.Lambda g=0.26459   Lambda|g|^2/2+D/2=0.26469
+   g.Lambda g=0.01630   Lambda|g|^2/2+D/2=0.01634
+3. formula (5.2): symbol of the right side against -xi_j xi_i^perp/|xi|
+   i=2 j=2 r=1.136: 0.17598 (imag -5.6e-20)   exact 0.17598
+   i=2 j=1 r=1.443: -2.64789 (imag 2.9e-16)   exact -2.64792
+   i=1 j=1 r=1.924: -1.75563 (imag -3.5e-17)   exact -1.75563
+   i=2 j=1 r=0.379: -0.95568 (imag 2.9e-18)   exact -0.95575
+4. winding identity of Lemma 3.3
+   -int u.grad alpha = 4.65836    2 pi psi(O) = 4.65836
+   -int u.grad alpha = 2.04798    2 pi psi(O) = 2.04798
+   -int u.grad alpha = -2.39878    2 pi psi(O) = -2.39878
+5. stability along a solution of (2.1) with kappa = 1/400, rho = 1/20 (n = 256, RK4 with 2/3 dealiasing)
+   t=  0.0  E/E(0)=1.0000  |Theta_perp|^2=0.4251 (bound 1.2566)  psi(O)=0.8924  max|grad|=28.8
+   t=  2.0  E/E(0)=0.7216  |Theta_perp|^2=0.2997 (bound 1.2566)  psi(O)=0.9315  max|grad|=31.9
+   t=  4.0  E/E(0)=0.4698  |Theta_perp|^2=0.1918 (bound 1.2566)  psi(O)=0.9465  max|grad|=19.8
+   t=  6.0  E/E(0)=0.3003  |Theta_perp|^2=0.1216 (bound 1.2566)  psi(O)=0.9502  max|grad|=16.8
+   t=  8.0  E/E(0)=0.1903  |Theta_perp|^2=0.0768 (bound 1.2566)  psi(O)=0.9525  max|grad|=11.9
+   t= 10.0  E/E(0)=0.1219  |Theta_perp|^2=0.0492 (bound 1.2566)  psi(O)=0.9511  max|grad|=8.7
+   t= 12.0  E/E(0)=0.0801  |Theta_perp|^2=0.0324 (bound 1.2566)  psi(O)=0.9471  max|grad|=6.3

@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+# python3 check_B3.py 1e-6   (depth 5; a run with depth 6 gave the norm 263.821)
+M=1 iterations=0 residual=0.0e+00 |z-z0|=0 norm=263.606 (without compensation 263.606)
+M=2 iterations=4 residual=4.6e-10 |z-z0|=1.89 norm=263.769 (without compensation 264.415)
+M=3 iterations=5 residual=3.1e-11 |z-z0|=2.74 norm=263.805 (without compensation 264.644)
+M=4 iterations=5 residual=7.0e-11 |z-z0|=2.74 norm=263.816 (without compensation 264.768)
+   Im <D_N 1,1_Q>/P(Q), averaged over log N, four Q: [-6.45 -6.45 -6.45 -5.98]  predicted (kappa->0) -5.95
+M=5 iterations=5 residual=8.4e-11 |z-z0|=2.74 norm=263.820 (without compensation 264.963)
+   Im <D_N 1,1_Q>/P(Q), averaged over log N, four Q: [-6.51 -6.51 -6.51 -5.8 ]  predicted (kappa->0) -5.95

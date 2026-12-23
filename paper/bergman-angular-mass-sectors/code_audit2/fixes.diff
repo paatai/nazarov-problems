@@ -1,0 +1,85 @@
+--- a/main.tex
++++ b/main.tex
+@@ -38,7 +38,7 @@
+ \begin{abstract}
+ For $0<\eps<\pi$ let $\Sigma_\eps$ be the set of the points $w\ne0$ of the plane with $|\arg w|<\eps$. We prove that there is $\delta(\eps)>0$ such that
+ $\int_{f^{-1}(\Sigma_\eps)}|f|\,dA\ge\delta(\eps)\int_{\D}|f|\,dA$
+-for every holomorphic function $f$ in the unit disc $\D$ with $f(0)=0$. Marshall and Smith proved this for univalent functions and asked whether univalence can be dropped; the question was repeated by Nazarov and Sodin. Together with a theorem of Hamilton and Krushkal the result implies that the arguments of an extremal dilatation $\kappa$ of the disc are dense in the unit circle, unless $\kappa=k|\varphi|/\varphi$ with a constant $k$ and an integrable holomorphic function $\varphi$. This was conjectured by Ortel and Smith. More generally, for $p>0$ and $\beta>-1$ the inequality with $|f|^p(1-|z|^2)^\beta$ in place of $|f|$ holds if and only if $p(2-2\eps/\pi)<2+\beta$, and the condition is the same for univalent functions. The proof combines a bound for the integral means of functions that omit the sector, normal families, and an average over the affine maps of a half-plane.
++for every holomorphic function $f$ in the unit disc $\D$ with $f(0)=0$. Marshall and Smith proved this for univalent functions and asked whether univalence can be dropped; the question was repeated by Nazarov and Sodin. Together with a theorem of Hamilton the result implies that the arguments of an extremal dilatation $\kappa$ of the disc are dense in the unit circle, unless $\kappa=k|\varphi|/\varphi$ with a constant $k$ and an integrable holomorphic function $\varphi$. This was conjectured by Ortel and Smith. More generally, for $p>0$ and $\beta>-1$ the inequality with $|f|^p(1-|z|^2)^\beta$ in place of $|f|$ holds if and only if $p(2-2\eps/\pi)<2+\beta$, and the condition is the same for univalent functions. The proof combines a bound for the integral means of functions that omit the sector, normal families, and an average over the affine maps of a half-plane.
+ \end{abstract}
+ 
+ \maketitle
+@@ -100,30 +100,30 @@
+ 
+ For $p=1$ and $\beta=0$ condition \eqref{e:cond} reads $2\eps/\pi>0$ and holds for every $\eps$. In general the inequality holds for every $\eps\in(0,\pi)$ if and only if $\beta\ge2p-2$; if $\beta<2p-2$, it holds exactly for $\eps>\pi\bigl(1-\frac{2+\beta}{2p}\bigr)$.
+ 
+-Our third result concerns extremal quasiconformal mappings. A \emph{dilatation} is a measurable function $\kappa$ on $\D$ with $\|\kappa\|_\infty<1$. For every dilatation $\kappa$ there is a unique quasiconformal homeomorphism $f^\kappa$ of $\D$ onto itself that fixes $1$, $i$ and $-1$ and satisfies $\bar\partial f^\kappa=\kappa\,\partial f^\kappa$. The dilatation $\kappa$ is \emph{extremal} if $\|\kappa\|_\infty\le\|\kappa_1\|_\infty$ for every dilatation $\kappa_1$ such that $f^{\kappa_1}=f^\kappa$ on $\T$.
++Our third result concerns extremal quasiconformal mappings. A \emph{dilatation} is a measurable function $\kappa$ on $\D$ with $\|\kappa\|_\infty<1$. For every dilatation $\kappa$ there is a unique homeomorphism $f^\kappa$ of $\overline\D$ onto itself that is quasiconformal in $\D$, fixes $1$, $i$ and $-1$, and satisfies $\bar\partial f^\kappa=\kappa\,\partial f^\kappa$ almost everywhere in $\D$. The dilatation $\kappa$ is \emph{extremal} if $\|\kappa\|_\infty\le\|\kappa_1\|_\infty$ for every dilatation $\kappa_1$ such that $f^{\kappa_1}=f^\kappa$ on $\T$.
+ 
+ \begin{maincor}\label{c:extremal}
+ Let $\kappa$ be an extremal dilatation, $k=\|\kappa\|_\infty>0$. Then either $\kappa=k|\varphi|/\varphi$ almost everywhere for some $\varphi\in L^1_a$, $\varphi\not\equiv0$, or for every non-empty open arc $I\subset\T$ the set $\{z\in\D:\kappa(z)\ne0,\ \kappa(z)/|\kappa(z)|\in I\}$ has positive area.
+ \end{maincor}
+ 
+-In other words, the arguments of an extremal dilatation that is not of the form $k|\varphi|/\varphi$, $\varphi\in L^1_a$, are dense in the unit circle. Ortel and Smith \cite[Theorem~1]{OS} proved the following. Let $C$ be the best constant in $\|f\|_1\le C\|\re f\|_1$, $f\in L^1_a$, $\im f(0)=0$, and let $\pi/2<\theta<\pi/2+\arctan\frac1{2C}$. If $\kappa/|\kappa|$ takes its values in $\Sigma_\theta$ at almost every point where $\kappa\ne0$, then $\kappa$ is extremal if and only if $\kappa=k|\varphi|/\varphi$ with $\varphi\in L^1_a$ and $0\le k<1$. They found it ``easy to conjecture'' that the number $\pi/2+\arctan\frac1{2C}$ may be replaced by $\pi$, ``but a proof of this is not known to us'' \cite[p.~499]{OS}. The statement with $\pi$ follows from Corollary~\ref{c:extremal}, which gives one implication, and from the theorem of Reich and Strebel \cite{RS} that the dilatations $k|\varphi|/\varphi$ are extremal. Huang \cite{Hu} replaced $\arctan\frac1{2C}$ by $\arcsin\frac1{2C-1}$ (see \cite[p.~95]{MS}). Marshall and Smith \cite[p.~95]{MS} restated the conjecture as a density statement and showed that it is equivalent to the validity of \eqref{e:MS} for all $f\in L^1_a$ with $f(0)=0$; we use only one direction of this equivalence, and we include the proof.
++In other words, the arguments of an extremal dilatation that is not of the form $k|\varphi|/\varphi$, $\varphi\in L^1_a$, are dense in the unit circle. Ortel and Smith \cite[Theorem~1]{OS} proved the following. Let $C$ be the best constant in $\|f\|_1\le C\|\re f\|_1$, $f\in L^1_a$, $\im f(0)=0$, and let $\pi/2<\theta<\pi/2+\arctan\frac1{2C}$. If $\kappa/|\kappa|$ takes its values in $\Sigma_\theta$ at almost every point where $\kappa\ne0$, then $\kappa$ is extremal if and only if $\kappa=k|\varphi|/\varphi$ with $\varphi\in L^1_a$ and $0\le k<1$. They found it ``easy to conjecture'' that the number $\pi/2+\arctan\frac1{2C}$ may be replaced by $\pi$, ``but a proof of this is not known to us'' \cite[p.~499]{OS}. The statement with $\pi$ follows from Corollary~\ref{c:extremal}, which gives one implication, and from the theorem of Reich and Strebel \cite{RS} that the dilatations $k|\varphi|/\varphi$ are extremal. Huang \cite{Hu} replaced $\arctan\frac1{2C}$ by $\arcsin\frac1{2C-1}$ (see \cite[p.~95]{MS}); in his theorem $\kappa$ may also take values outside $\Sigma_\theta\cup\{0\}$, if their modulus is at most some $k'<\|\kappa\|_\infty$ \cite[Theorem~3]{Hu2}. Marshall and Smith \cite[pp.~95--96]{MS} restated the conjecture as a density statement and showed that it is equivalent to the validity of \eqref{e:MS} for all $f\in L^1_a$ with $f(0)=0$; we use only one direction of this equivalence, and we include the proof.
+ 
+ \subsection{Earlier results}
+ For \emph{univalent} functions and all $\eps$, part~(a) of Theorem~\ref{t:weights} was known for $p=1$, $\beta\ge0$ (Ramos Fern\'andez and P\'erez-Gonz\'alez \cite[Theorem~1.2]{RP}), for $p\ge1$, $\beta>2p-1$ (\cite[Teorema~1.1]{PR1}), and for $0<p\le1$, $\beta\ge0$ (\cite[Theorem~1.2]{PR2}). In \cite[p.~18]{PR1} the authors ask, for given $\eps$, for which $p\ge1$ and $\beta>-1$ the inequality holds for all $f\in A^p_\beta$ with $f(0)=0$; Theorem~\ref{t:weights} gives the complete answer. In \cite[p.~234]{PR2} they write, with $\alpha$ in the role of our $\beta$: ``We do not know what happens for values of $\alpha$ between $2p-2$ and $2p-1$. It is another open question to see whether or not the univalence hypothesis in Theorem~A can be dropped''; their Theorem~A is Theorem~\ref{t:MS} above. Theorem~\ref{t:weights}(a) answers both questions: for $\beta\ge2p-2$ the inequality holds for all $\eps$, with or without univalence.
+ 
+-For functions that are not univalent, \eqref{e:MS} was known only for wide sectors. Marshall and Smith noted that the theorem of Ortel and Smith gives it for some $\eps<\pi/2$; explicit constants for $\eps>83.70^\circ$ are in \cite{Iva}.
++For functions that are not univalent, \eqref{e:MS} was known for every $\eps$ only under the additional condition $|f'(0)|\ge c\|f\|_1$, with $\delta$ depending on $c>0$ \cite[Observaci\'on~3.2]{PR1}, and without it only for wide sectors. Marshall and Smith noted that the theorem of Ortel and Smith gives it for some $\eps<\pi/2$; explicit constants for $\eps>83.70^\circ$ are in \cite{Iva}.
+ 
+ The failure of the inequality for $p>1$, $\beta=0$ and small $\eps$ is due to Marshall and Smith \cite[Example~4.3]{MS}, and for $p=1$, $-1<\beta<0$ and small $\eps$ to Ramos Fern\'andez and P\'erez-Gonz\'alez \cite[Section~4]{RP}. For $p\ge1$ and $\beta>-1$ the same example, the Riemann maps onto the complements of the sectors $1+\Sigma_{\eps_n}$, appears in \cite[p.~18]{PR1} with exactly the range of $\eps$ in Theorem~\ref{t:weights}(b); the estimates are stated there without details. We give a complete proof, with functions that are holomorphic across the circle, and include the remaining exponents $\frac12<p<1$.
+ 
+ As far as we know, Theorem~\ref{t:main}, Theorem~\ref{t:weights}(a) for functions that are not univalent, and Corollary~\ref{c:extremal} are new.
+ 
+ \subsection{The idea of the proof}\label{ss:idea}
+-Let $\alpha=2-2\eps/\pi$. Suppose that $f$ omits $\Sigma_\eps$. By the open mapping theorem $f$ has no zeros, so $-f=\varphi^\alpha$ with $\re\varphi\ge0$. The integral means of $\varphi$ grow at most like those of $(1-z)^{-1}$. Since $\alpha<2$, it follows that $f$ cannot carry a fixed part of its $L^1$ norm in a very thin annulus at the circle. In the general case condition \eqref{e:cond} plays the role of the inequality $\alpha<2$.
++Let $\alpha=2-2\eps/\pi$. Suppose that $f\not\equiv0$ omits $\Sigma_\eps$. By the open mapping theorem $f$ has no zeros, so $-f=\varphi^\alpha$ with $\re\varphi\ge0$. The integral means of $\varphi$ grow at most like those of $(1-z)^{-1}$. Since $\alpha<2$, it follows that $f$ cannot carry a fixed part of its $L^1$ norm in a very thin annulus at the circle. In the general case condition \eqref{e:cond} plays the role of the inequality $\alpha<2$.
+ 
+ If $f$ takes values in $\Sigma_\eps$ only on a set of small mass, then near most points and at most scales it is close, after rescaling, to a function that omits $\Sigma_\eps$. We make this precise with a local inequality (Lemma~\ref{l:local}), which is proved by normal families, and an average over all points and scales. In a half-plane the rescalings are the affine maps $w\mapsto x+yw$, and the average is an exact change of variables (Lemma~\ref{l:average}). We find that, for every $f$ and without any normalization, at least a fixed part of the mass of $f$ lies in a fixed compact disc, unless the sector carries a fixed part of the mass (Proposition~\ref{p:noescape}). The normalization $f(0)=0$ is used only at the end, where it excludes the constants.
+ 
+ \subsection{What remains open}
+-The constant $\delta(\eps)$ is obtained by compactness, and we have no explicit lower bound for it. The function $f(z)=z$ shows that $\delta(\eps)\le\eps/\pi$. We do not know the order of the best constant as $\eps\to0$.
++The constant $\delta(\eps)$ is obtained by compactness; except for the wide sectors of \cite{Iva} we have no explicit lower bound for it. The function $f(z)=z$ shows that $\delta(\eps)\le\eps/\pi$. We do not know the order of the best constant as $\eps\to0$.
+ 
+ \section{A local inequality}\label{s:local}
+ 
+@@ -361,7 +361,7 @@
+ 
+ \section{Extremal dilatations}\label{s:extremal}
+ 
+-We use the following theorem. The necessity of the condition is due to Hamilton \cite{Ha} and Krushkal \cite{Kr}, its sufficiency to Reich and Strebel \cite{RS}; compare \cite[Theorem~1.2]{MS}.
++We use the following theorem. The necessity of the condition is due to Hamilton \cite[Theorem~1]{Ha}. Krushkal \cite{Kr} found it independently, according to \cite[\S2.1]{Re} for dilatations of constant modulus. The sufficiency is due to Reich and Strebel \cite{RS}; compare \cite[Theorem~1.2]{MS}. For Corollary~\ref{c:extremal} we need only the necessity, without a restriction on the modulus.
+ 
+ \begin{quoted}[Hamilton, Krushkal; Reich and Strebel]\label{t:HK}
+ A dilatation $\kappa$ is extremal if and only if
+@@ -394,7 +394,7 @@
+ As $j\to\infty$ the left-hand side tends to $0$ and the right-hand side to $k(1-\cos\eps)\delta(\eps)>0$, a contradiction.
+ \end{proof}
+ 
+-The argument in Case~2 is that of Marshall and Smith \cite[pp.~95--96]{MS}. The first alternative cannot be omitted: a constant $\kappa\in(0,1)$ is extremal, with $\varphi\equiv1$.
++The distinction of the two cases is well known, see \cite[\S2.1]{Re}; the argument in Case~2 is that of Marshall and Smith \cite[pp.~95--96]{MS}. The first alternative cannot be omitted: a constant $\kappa\in(0,1)$ is extremal, with $\varphi\equiv1$.
+ 
+ \subsection*{Acknowledgments}
+ The proofs in this paper were generated using Grok Bot using Grok Build.
+@@ -407,6 +407,9 @@
+ \bibitem{Hu}
+ X.~Huang, \emph{The image domain of an extremal dilatation}, Adv. in Math. (China) \textbf{22} (1993), 435--440.
+ 
++\bibitem{Hu2}
++X.~Huang, \emph{On conditions for Teichm\"uller mappings of the unit disk}, RIMS K\^oky\^uroku \textbf{882} (1994), 125--131.
++
+ \bibitem{Iva}
+ Curated by Paata Ivanisvili, \emph{The angular distribution of mass by Bergman functions without univalence: explicit bounds for wide sectors}, preprint (2026).
+ 
+@@ -431,6 +434,9 @@
+ \bibitem{RP}
+ J.~C.~Ramos Fern\'andez and F.~P\'erez-Gonz\'alez, \emph{The angular distribution of mass by weighted Bergman functions}, Divulg. Mat. \textbf{12} (2004), no.~1, 65--86.
+ 
++\bibitem{Re}
++E.~Reich, \emph{Extremal quasiconformal mappings of the disk}, Handbook of Complex Analysis: Geometric Function Theory, Vol.~1, North-Holland, Amsterdam, 2002, 75--136.
++
+ \bibitem{RS}
+ E.~Reich and K.~Strebel, \emph{Extremal quasiconformal mappings with given boundary values}, Contributions to Analysis (a collection of papers dedicated to Lipman Bers), Academic Press, New York, 1974, 375--391.
+ 

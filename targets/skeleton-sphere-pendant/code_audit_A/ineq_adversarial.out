@@ -1,0 +1,6 @@
+Lemma 1: max |quadrature - coefficient formula| over 40 random psi: 5.34321864568505e-15
+lambda=0.25  max |M|/(2 pi lambda) = 0.987014  P=0.0499  2 lambda-|M|/pi=0.006493  delta(P)=0.000002
+lambda=0.50  max |M|/(2 pi lambda) = 0.999993  P=0.0023  2 lambda-|M|/pi=0.000007  delta(P)=0.000000
+lambda=0.60  max |M|/(2 pi lambda) = 0.999997  P=0.0032  2 lambda-|M|/pi=0.000003  delta(P)=0.000000
+lambda=0.70  max |M|/(2 pi lambda) = 1.000006  P=0.0252  2 lambda-|M|/pi=-0.000009  delta(P)=0.000000
+(stopped after lambda = 0.70; for lambda > 1/2 see ineq_beyond.py)

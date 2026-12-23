@@ -1,3 +1,5 @@
+Curated by Paata Ivanisvili
+
 # REVISIONS — paper/ad-regular-zbar-kernel
 
 ## Revision 1 (responds to `AUDIT_paper_1.md` and `AUDIT_paper_2.md`)
@@ -174,3 +176,35 @@ Auditor 1's confirmation of revision 1 failed on one item (C1, `AUDIT_paper_1.md
 - Optional (auditor 1): "with some $t_0>0$ \cite{CMT20}, via the $L^2$-boundedness of $T_C$, which they obtain for every measure of linear growth;".
 Reason: area measure on a square has linear growth and bounded T_{k_t}, but is not rectifiable. No other change. Clean build, 18 pp.
 
+## Version 2.1 (04:17 PT, 22 December 2026): Huovinen's set is excluded; the paper stays FINAL
+
+Reason: sheet N053, `targets/ad-regular-zbar-kernel-2/AUDIT.md` (22 December 2026): the operator is unbounded on Huovinen's set, and a measure that answers the question positively must have a very special blow-up limit.
+
+1. Version line on the first page.
+   - Old: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`
+   - New: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Version 2.1, 22 December 2026}`
+2. Abstract, last sentence.
+   - Old: `The question of Jaye and Nazarov remains open for AD-regular sets without such a self-similar structure, for instance for Huovinen-type sets with unbounded subdivision numbers.`
+   - New: `The question of Jaye and Nazarov remains open for AD-regular sets without such a self-similar structure. (Since this paper was written it has been shown that Huovinen's set, whose subdivision numbers are unbounded, is no example either; see Section~\ref{sec:open}.)`
+3. Section 1.6, sentence after Proposition H.
+   - Old: `Huovinen's set is a Moran-type set whose number of pieces per step is unbounded, so it is not covered by Theorems~\ref{thm:E} and \ref{thm:F} either.`
+   - New: `Huovinen's set is a Moran-type set whose number of pieces per step is unbounded, so it is not covered by Theorems~\ref{thm:E} and \ref{thm:F} either. For the kernel $K$ it has been settled since; see Section~\ref{sec:open}.`
+4. Section 15 (what remains open), item (1), beginning of the sentence on Huovinen's set.
+   - Old: `Huovinen's set, whose subdivision numbers are unbounded, is the natural test case: Proposition~\ref{prop:H} excludes`
+   - New: `Huovinen's set, whose subdivision numbers are unbounded, was the natural test case when this paper was written: Proposition~\ref{prop:H} excludes`
+5. Section 15, item (1), end: dated note.
+   - Old: `for instance with gaps $\delta_1(a)$ that tend to $0$ along the environment, are an intermediate case.`
+   - New: `for instance with gaps $\delta_1(a)$ that tend to $0$ along the environment, are an intermediate case.
+
+\emph{Note added in version~2.1 (December 2026).} The test case is settled \cite{N053}: $T_K$ is unbounded on $L^2(\cH|_{E_H})$, so Huovinen's set gives no positive answer to Problem~\ref{prob:JN}. More generally, let $\mu$ be AD-regular and not uniformly rectifiable, and let $T_K$ be bounded on $L^2(\mu)$. A blow-up limit of $\mu$ is a weak limit of measures $s_i^{-1}\mu(x_i+s_i\,\cdot\,)$ with $x_i\in\supp\mu$ and $s_i/\diam(\supp\mu)\to0$. Then one of the blow-up limits of $\mu$ is reflectionless for $K$, a certain quadratic density is constant on it, and its support is neither contained in a line nor piecewise $C^1$. Whether there is such a measure is not known; if there is none, the answer to Problem~\ref{prob:JN} is no.`
+6. Bibliography, new entry at the end, so that the numbers of the other references do not change.
+   - Old: `\end{thebibliography}`
+   - New: `\bibitem{N053} Curated by Paata Ivanisvili, \emph{An AD-regular purely unrectifiable measure with bounded $\bar z/z^2$ singular integral?}, problem sheet N053 (with a proof for Huovinen's set) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+
+\end{thebibliography}`
+7. Acknowledgments: standard acknowledgment sentence, `The proofs in this paper were generated using Grok Bot using Grok Build.`
+
+No theorem, proof or number of a statement changed.
+
+md5: `main.tex` 8209e6ee4b4be8ad3fafc53e6b83883e, `main.pdf` b7e88ad8843a9ef739d8ad8d6803511b. Build: pdfTeX (TeX Live), three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings and no undefined references; one overfull box of 3.09pt in Section 9.3 and one underfull vertical box, both as in version 2; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.

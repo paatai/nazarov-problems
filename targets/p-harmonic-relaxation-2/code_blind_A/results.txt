@@ -1,0 +1,95 @@
+Curated by Paata Ivanisvili
+
+== test_elliptic.py 300
+structured graphs: 240 solves, not converged: 0
+  p=2.00  largest ratio 0.6667 at ('lollipop', 4, 0.0, 1.5)
+  p=2.20  largest ratio 0.7631 at ('lollipop', 4, 0.0, 1.5)
+  p=2.50  largest ratio 0.8736 at ('lollipop', 4, 0.0, 1.5)
+  p=3.00  largest ratio 1.0000 at ('path', 8, 0.0, 1.75)
+  p=4.00  largest ratio 1.0000 at ('path', 8, 0.0, 1.75)
+random graphs: 3900 solves, not converged: 0
+  p=2.00  largest ratio 1.0000 at ('random', 1, 5, 1.0)
+  p=2.20  largest ratio 1.0000 at ('random', 1, 2, 1.0)
+  p=2.50  largest ratio 1.0000 at ('random', 1, 2, 1.0)
+  p=3.00  largest ratio 1.0000 at ('random', 1, 2, 1.0)
+  p=4.00  largest ratio 1.0000 at ('random', 1, 2, 1.0)
+
+== test_elliptic.py 300 small-p
+1<p<2: 403 solves, not converged: 4
+  p=1.30  largest ratio 0.2461 at (0, 1, 3, 1.0, 0.20206370781107094)
+  p=1.60  largest ratio 0.3433 at (0, 1, 4, 1.0, 0.1976935620701194)
+  p=1.90  largest ratio 0.5260 at (1, 3, 1, 1.33, 0.017525648839669634)
+time 120 s
+
+== test_network.py 160
+p=2.2  1421 cases:  min of 2 sum(psi lambda)/M = 1.0008 (claim >= 1); max (3.1) = 1.000  max (5.8) = 0.463  max (5.9) = 1.990  max (5.12) = 0.651
+p=2.6  1259 cases:  min of 2 sum(psi lambda)/M = 1.0009 (claim >= 1); max (3.1) = 1.000  max (5.8) = 0.433  max (5.9) = 1.963  max (5.12) = 0.509
+p=3.0  1098 cases:  min of 2 sum(psi lambda)/M = 1.0001 (claim >= 1); max (3.1) = 1.000  max (5.8) = 0.388  max (5.9) = 1.927  max (5.12) = 0.500
+p=4.0  1109 cases:  min of 2 sum(psi lambda)/M = 1.0000 (claim >= 1); max (3.1) = 1.000  max (5.8) = 0.242  max (5.9) = 1.936  max (5.12) = 0.500
+
+== test_lemmas.py 6
+averaging lemma: largest value found of Y - log-mean-exp (claim: <= 1/4 for kappa large)
+  p=1.2   kappa=5: 0.173   kappa=20: 0.046   kappa=80: 0.013
+  p=1.5   kappa=5: 0.066   kappa=20: 0.029   kappa=80: 0.008
+  p=1.8   kappa=5: 0.000   kappa=20: 0.000   kappa=80: 0.000
+  p=2.0   kappa=5: 0.000   kappa=20: 0.000   kappa=80: 0.000
+  p=2.5   kappa=5: 0.014   kappa=20: -0.000   kappa=80: 0.000
+  p=3.0   kappa=5: 0.034   kappa=20: 0.000   kappa=80: 0.003
+  p=4.0   kappa=5: 0.073   kappa=20: 0.000   kappa=80: 0.000
+  p=6.0   kappa=5: 0.080   kappa=20: 0.005   kappa=80: 0.000
+lollipop: (1 - max clique value) * n^((p+1)/(p-1)) / sweeps   (claim: bounded, every order)
+  p=2.0 random                 n=8: 4.00  n=12: 4.42  n=16: 2.94  n=24: 0.15
+  p=2.0 cyclic-from-boundary   n=8: 7.87  n=12: 10.56  n=16: 10.44  n=24: 7.40
+  p=2.0 greedy                 n=8: 10.34  n=12: 9.67
+  p=2.5 random                 n=8: 1.17  n=12: 1.26  n=16: 0.82  n=24: 0.34
+  p=2.5 cyclic-from-boundary   n=8: 2.35  n=12: 3.39  n=16: 3.64  n=24: 2.91
+  p=2.5 greedy                 n=8: 3.35  n=12: 3.56
+  p=3.0 random                 n=8: 0.66  n=12: 0.80  n=16: 0.43  n=24: 0.18
+  p=3.0 cyclic-from-boundary   n=8: 1.25  n=12: 1.78  n=16: 1.94  n=24: 1.61
+  p=3.0 greedy                 n=8: 1.85  n=12: 1.96
+
+== test_dynamics.py 3
+Theorems 1, 1' (p >= 2): largest mean ratio
+  p=2.0  n=1: 1.44  n=2: 0.75  n=4: 0.69  n=7: 0.63  n=10: 0.61
+  p=2.4  n=1: 1.44  n=2: 1.20  n=4: 0.75  n=7: 0.97  n=10: 0.87
+  p=3.0  n=1: 1.44  n=2: 1.14  n=4: 1.04  n=7: 1.22  n=10: 1.13
+  p=5.0  n=1: 1.44  n=2: 1.08  n=4: 1.14  n=7: 1.04  n=10: 1.08
+Theorem 2 (1 < p < 2): largest mean ratio
+  p=1.5  n=1: 0.50  n=2: 0.02  n=3: 0.01  n=5: 0.00
+  p=1.8  n=1: 0.84  n=2: 0.33  n=3: 0.07  n=5: 0.09
+Theorem 4 (p = 2): upper ratio max, lower ratio min (f0 = 1 on I, 0 on B, eps = 1/2)
+  upper 1.44   lower 0.55
+Theorem 6 (consensus): largest mean ratio
+  p=1.5  n=2: 0.02  n=3: 0.01  n=5: 0.00  n=8: 0.00
+  p=2.0  n=2: 0.09  n=3: 0.05  n=5: 0.04  n=8: 0.03
+  p=2.5  n=2: 0.14  n=3: 0.14  n=5: 0.12  n=8: 0.11
+  p=3.0  n=2: 0.18  n=3: 0.23  n=5: 0.25  n=8: 0.21
+  p=5.0  n=2: 0.18  n=3: 0.18  n=5: 0.21  n=8: 0.22
+
+== test_A2.py
+G1 (|B| = 1): tau / (n^(2p/(p-1)) log(1/eps)),  eps = 1/2, 1/16
+  p=1.7 random           n=12: 0.0449 0.0440   n=16: 0.0466 0.0465
+  p=1.7 cyclic           n=12: 0.0235 0.0231   n=16: 0.0248 0.0245
+  p=1.7 cyclic-reversed  n=12: 0.0242 0.0233   n=16: 0.0251 0.0246
+  p=1.7 smart            n=12: 0.0220 0.0216   n=16: 0.0234 0.0231
+  p=2.0 random           n=12: 0.1620 0.1492   n=16: 0.1469 0.1412   n=24: 0.1382 0.1351
+  p=2.0 cyclic           n=12: 0.0768 0.0726   n=16: 0.0726 0.0698   n=24: 0.0689 0.0671
+  p=2.0 cyclic-reversed  n=12: 0.0827 0.0741   n=16: 0.0757 0.0706   n=24: 0.0702 0.0675
+  p=2.0 smart            n=12: 0.0733 0.0696   n=16: 0.0700 0.0671   n=24: 0.0669 0.0650
+  p=2.5 random           n=12: 0.4682 0.4321   n=16: 0.4652 0.4121   n=24: 0.4316 0.3827
+  p=2.5 cyclic           n=12: 0.2232 0.2068   n=16: 0.2080 0.1923   n=24: 0.1902 0.1765
+  p=2.5 cyclic-reversed  n=12: 0.2538 0.2144   n=16: 0.2281 0.1974   n=24: 0.2015 0.1793
+  p=2.5 smart            n=12: 0.2228 0.2039   n=16: 0.2067 0.1895   n=24: 0.1881 0.1739
+  p=3.0 random           n=12: 0.9919 0.8015   n=16: 0.9073 0.7622   n=24: 0.8240 0.7195
+  p=3.0 cyclic           n=12: 0.4108 0.3707   n=16: 0.3889 0.3508   n=24: 0.3682 0.3294
+  p=3.0 cyclic-reversed  n=12: 0.4809 0.3882   n=16: 0.4396 0.3635   n=24: 0.4007 0.3375
+  p=3.0 smart            n=12: 0.4124 0.3717   n=16: 0.3892 0.3518   n=24: 0.3679 0.3287
+G2 (|B| = 2): tau / (n^(2p/(p-1)) eps^(-(2-p)/(p-1))),  eps = 1/8, 1/32, 1/128
+  p=1.70 random           n=12: 0.0128 0.0294 0.0382   n=16: 0.0112 0.0260 0.0340
+  p=1.70 cyclic           n=12: 0.0068 0.0155 0.0202   n=16: 0.0060 0.0138 0.0181
+  p=1.70 cyclic-reversed  n=12: 0.0068 0.0155 0.0202   n=16: 0.0060 0.0138 0.0181
+  p=1.70 smart            n=12: 0.0065 0.0149 0.0194   n=16: 0.0058 0.0133 0.0174
+  p=1.85 random           n=12: 0.0239 0.0639 0.0935   n=16: 0.0203 0.0538 0.0803
+  p=1.85 cyclic           n=12: 0.0122 0.0319 0.0470   n=16: 0.0106 0.0280 0.0415
+  p=1.85 cyclic-reversed  n=12: 0.0123 0.0320 0.0471   n=16: 0.0107 0.0281 0.0415
+  p=1.85 smart            n=12: 0.0117 0.0308 0.0454   n=16: 0.0103 0.0271 0.0401

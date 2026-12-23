@@ -1,0 +1,15 @@
+(8.1), 16 area^2 annihilated, H_v commute with E: exact
+(8.4): exact on test functions
+(8.3) for the three pairs of fields: exact on a generic cubic polynomial
+order 15, d = 56, l = 0, tau = 1.0: formula 1.1465400835e-16, quadrature 1.14653893724e-16, relative difference 1.0e-6
+order 15, d = 56, l = 1, tau = 0.5: formula 1.39721217461e-18, quadrature 1.39721217461e-18, relative difference 7.0e-13
+order 15, d = 56, l = 3, tau = 2.0: formula 1.1741411692e-20, quadrature 1.17414116919e-20, relative difference 3.6e-12
+order 15, d = 56, l = 6, tau = 5.0: formula 3.5869377427e-22, quadrature 3.5869377427e-22, relative difference 4.1e-21
+order 15, d = 30, l = 0, tau = 1.0: formula 5.14447432942e-6, quadrature 5.14446927603e-6, relative difference 9.8e-7
+order 15, d = 30, l = 1, tau = 0.5: formula 1.26579407871e-7, quadrature 1.26579407872e-7, relative difference 3.6e-12
+order 15, d = 30, l = 3, tau = 2.0: formula 3.00629924707e-8, quadrature 3.00629924711e-8, relative difference 1.5e-11
+order 15, d = 30, l = 6, tau = 5.0: formula 3.82450536353e-9, quadrature 3.82450536405e-9, relative difference 1.4e-10
+order 13, d = 30, l = 0, tau = 1.0: formula 7.33425990896e-6, quadrature 7.33425416022e-6, relative difference 7.8e-7
+order 13, d = 30, l = 1, tau = 0.5: formula 1.36975611875e-7, quadrature 1.36975611875e-7, relative difference 4.5e-12
+order 13, d = 30, l = 3, tau = 2.0: formula 1.69705343443e-8, quadrature 1.69705343443e-8, relative difference 1.5e-13
+order 13, d = 30, l = 6, tau = 5.0: formula 1.72599369584e-9, quadrature 1.72599370268e-9, relative difference 4.0e-9

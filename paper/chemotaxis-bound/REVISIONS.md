@@ -195,3 +195,22 @@ Merged the required fixes of `AUDIT_paper_1_v2.md` (R1–R6) and `AUDIT_paper_2_
 - After Proposition 10.3: audit 1 R6: the μs → ∞ remark uses h = o(s), μh → ∞.
 No other change. Clean build, 24 pp.
 
+## Version 8, revision 2 (22 December 2026, 09:16 PT): wording on the word "sharp"; no theorem changed
+
+Reason: the source believes that its bound (1.7) is "sharp", possibly up to a logarithmic correction in γ. The paper called this false without saying in which sense. It is false as a statement about all admissible data
+(Corollary S), and true as a statement about the best bound in terms of L and γ alone (Corollary Q(d)). Four places of `main.tex` differ from revision 1.
+
+1. Abstract.
+   - Old: "along explicit families with $L^2$ and $1/(\epsilon\theta)$ super-polynomially large, $\tau_C\max\{\gamma,\log(\epsilon M_0)\}/L^2\to0$, and their bound $\tau_C\lesssim L^2/\gamma+\log\gamma$ is not sharp up to any factor that depends only on $\gamma$, contrary to their belief."
+   - New: "along explicit families with $L^2$ and $1/(\epsilon\theta)$ super-polynomially large, $\tau_C\max\{\gamma,\log(\epsilon M_0)\}/L^2\to0$. So their bound $\tau_C\lesssim L^2/\gamma+\log\gamma$, which they believed to be sharp, possibly up to a logarithmic correction in $\gamma$, does not give the order of $\tau_C$ for all data, not even up to a factor that depends only on $\gamma$. As a bound in terms of $L$ and $\gamma$ alone it is best possible up to a constant factor for $L^2\ge\gamma\log\gamma$: for every large $\gamma$ and every such $L$ there are admissible data with $\tau_C>L^2/(128\gamma)$."
+2. Section 1.8, paragraph after Corollary S.
+   - Old: "So the formula fails there, and (1.7) is not sharp up to any factor that depends only on $\gamma$, contrary to the belief quoted in Section~\ref{sec:intro}."
+   - New: "So the formula fails there, and for these data (1.7) is not sharp up to any factor that depends only on $\gamma$. This contradicts the belief quoted in Section~\ref{sec:intro} if that belief is understood as a statement about all admissible data. It does not contradict the weaker reading that (1.7) cannot be improved as a bound in terms of $L$ and $\gamma$ alone. That reading is correct up to a constant factor for $L^2\ge\gamma\log\gamma$: let $\theta=\chi=\gamma^{1/2}$, $\epsilon=1$ and $M_0=B\gamma$ with $B\ge\max\{B(1),B_1(1)\}$, where $B(1)$ is the constant of Theorem~1.1 for $c=1$; then for every large $\gamma$ and every $L$ with $L^2\ge\gamma$ the hypotheses of Corollary~\ref{cor:Q}(d) hold, since $M_0/\theta=B\gamma^{1/2}<\frac\pi4e^{\gamma/8}$, and so $\tau_C>L^2/(128\gamma)$."
+3. Section 1.11, results added in version 8, (F3).
+   - Old: "(F3) The failure of the belief quoted in Section~\ref{sec:intro} follows from Corollary~\ref{cor:S};"
+   - New: "(F3) The failure of the belief quoted in Section~\ref{sec:intro}, understood as a statement about all admissible data, follows from Corollary~\ref{cor:S};"
+4. Remark 10.24(c).
+   - Old: "The failure of the belief that (1.7) is sharp up to a logarithmic correction in $\gamma$ is Corollary~\ref{cor:S}."
+   - New: "The failure of the belief that (1.7) is sharp for all data up to a logarithmic correction in $\gamma$ is Corollary~\ref{cor:S}."
+
+No theorem, proof or number changed. The new sentences were not read by the paper auditors. md5: `main.tex` 9aa8913fc4f62cbfeb6932487b727fc4, `main.pdf` d92abb39b05250f186afd60fecb1e3e2; 72 pages.

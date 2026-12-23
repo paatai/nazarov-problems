@@ -1,0 +1,16 @@
+(1) exponents and the inequality of section 4.4
+    largest relative violation over n=2..8, kappa in [-1000,1/n]: 0.0e+00 (rounding level)
+(2) radial example in the disc: mu(A) against phi(mu(C)), A = greedily minimal set with (I_T)
+    C: 0.30<|x|<0.60, theta=0.2700, delta=0.2: mu(A)=0.8826 >= phi=0.8171  ok
+    C: 0.30<|x|<0.60, theta=0.2700, delta=0.5: mu(A)=0.6555 >= phi=0.5773  ok
+    C: 0.30<|x|<0.60, theta=0.2700, delta=0.8: mu(A)=0.4389 >= phi=0.3791  ok
+    C: 0.00<|x|<0.50, theta=0.2500, delta=0.2: mu(A)=0.8435 >= phi=0.8100  ok
+    C: 0.00<|x|<0.50, theta=0.2500, delta=0.5: mu(A)=0.6209 >= phi=0.5625  ok
+    C: 0.00<|x|<0.50, theta=0.2500, delta=0.8: mu(A)=0.3959 >= phi=0.3600  ok
+    C: 0.70<|x|<0.90, theta=0.3200, delta=0.2: mu(A)=0.9489 >= phi=0.8338  ok
+    C: 0.70<|x|<0.90, theta=0.3200, delta=0.5: mu(A)=0.8005 >= phi=0.6128  ok
+    C: 0.70<|x|<0.90, theta=0.3200, delta=0.8: mu(A)=0.5578 >= phi=0.4258  ok
+    C: 0.45<|x|<0.55, theta=0.1000, delta=0.2: mu(A)=0.8470 >= phi=0.7452  ok
+    C: 0.45<|x|<0.55, theta=0.1000, delta=0.5: mu(A)=0.5973 >= phi=0.4331  ok
+    C: 0.45<|x|<0.55, theta=0.1000, delta=0.8: mu(A)=0.3070 >= phi=0.2052  ok
+(3) ball example: R^n - phi for n=1..6: 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00

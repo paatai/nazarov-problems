@@ -1,0 +1,28 @@
+1. n = 2: max over random f of the quotient C1 (value for f divided by value for 1), and the quotient for an ellipse with axes 1, 3
+   beta = 0.2: max 1.000000, ellipse 1.00000000
+   beta = 0.5: max 1.000000, ellipse 1.00000000
+   beta = 1.0: max 1.000000, ellipse 1.00000000
+   beta = 1.5: max 1.000000, ellipse 1.00000000
+   beta = 1.9: max 1.000000, ellipse 1.00000000
+   identity (I), beta = 1: |u(.+y)-u|^2 = 111.6703,  A_1 G_f(y) = 111.6701
+2. n = 3, beta = 0.4: C1/C3 max 1.000000, ellipsoid 1.0000000;  C4 max 1.000000
+2. n = 3, beta = 1.0: C1/C3 max 1.000000, ellipsoid 1.0000000;  C4 max 1.000000
+2. n = 3, beta = 1.6: C1/C3 max 1.000000, ellipsoid 1.0000000;  C4 max 1.000000
+2. n = 3, beta = 2.0: C1/C3 max 1.000000, ellipsoid 1.0000000;  C4 max 1.000000
+2. n = 4, beta = 0.4: C1/C3 max 1.000000, ellipsoid 1.0000000;  C4 max 1.000000
+2. n = 4, beta = 1.0: C1/C3 max 1.000000, ellipsoid 1.0000000;  C4 max 1.000000
+2. n = 4, beta = 1.6: C1/C3 max 1.000000, ellipsoid 1.0000000;  C4 max 1.000000
+2. n = 4, beta = 2.0: C1/C3 max 1.000000, ellipsoid 1.0000000;  C4 max 1.000000
+2. n = 5, beta = 0.4: C1/C3 max 1.000000, ellipsoid 1.0000000;  C4 max 1.000000
+2. n = 5, beta = 1.0: C1/C3 max 1.000000, ellipsoid 1.0000000;  C4 max 1.000000
+2. n = 5, beta = 1.6: C1/C3 max 1.000000, ellipsoid 1.0000000;  C4 max 1.000000
+2. n = 5, beta = 2.0: C1/C3 max 1.000000, ellipsoid 1.0000000;  C4 max 1.000000
+2. n = 5, k = 0.7 < n/2-1: C4 max 1.000000
+2. n = 6, k = 1.0 < n/2-1: C4 max 1.000000
+2. n = 8, k = 1.5 < n/2-1: C4 max 1.000000
+3. violations of the multiplier comparison: 0
+4. n = 3, k = 1: rho of I_1(I_k B) = 3.875785, formula (1/(n-1))(k/(n-k))^2 F*F = 3.875785
+4. n = 5, k = 2: rho of I_1(I_k B) = 4.386491, formula (1/(n-1))(k/(n-k))^2 F*F = 4.386491
+4. n = 7, k = 3: rho of I_1(I_k B) = 3.586168, formula (1/(n-1))(k/(n-k))^2 F*F = 3.586168
+4. n = 9, k = 4: rho of I_1(I_k B) = 2.308956, formula (1/(n-1))(k/(n-k))^2 F*F = 2.308956
+4. n = 5, k = 2, 16452 zonal bodies with I_2 K: max |I(I_2K)|/|I(I_2B_K)| = 1.000000; ellipsoid 1.000000

@@ -1,0 +1,75 @@
+(1) Mellin transform of j_l by quadrature against Lemma 3.1
+  s=1.5 d=3 l=0: at zeta=0.3i quadrature 0.5140776+1.252405j, formula 0.514077+1.252404j
+  s=1.5 d=3 l=1: at zeta=0.3i quadrature 2.059796-0.1798913j, formula 2.059796-0.1798913j
+  s=1.5 d=3 l=2: at zeta=0.3i quadrature 0.07754386-0.3437276j, formula 0.07754499-0.3437257j
+  s=1.5 d=3 l=3: at zeta=0.3i quadrature 0.01135414-0.1233139j, formula 0.01135414-0.1233139j
+  s=1.5 d=3 l=5: at zeta=0.3i quadrature 0.001187634-0.03572485j, formula 0.001187634-0.03572485j
+  s=2.0 d=3 l=0: at zeta=0.3i quadrature 0.7610686+1.615157j, formula 0.7610686+1.615157j
+  s=2.0 d=3 l=1: at zeta=0.3i quadrature 4.147317-0.4147317j, formula 4.147317-0.4147317j
+  s=2.0 d=3 l=2: at zeta=0.3i quadrature 0.1934572-0.8791727j, formula 0.19346-0.879168j
+  s=2.0 d=3 l=3: at zeta=0.3i quadrature 0.03306356-0.3706793j, formula 0.03306356-0.3706793j
+  s=2.0 d=3 l=5: at zeta=0.3i quadrature 0.004295607-0.1340707j, formula 0.004295607-0.1340707j
+  s=1.3 d=4 l=0: at zeta=0.3i quadrature 0.537947+1.574422j, formula 0.5379456+1.574419j
+  s=1.3 d=4 l=1: at zeta=0.3i quadrature 1.447325-0.08263155j, formula 1.447325-0.08263155j
+  s=1.3 d=4 l=2: at zeta=0.3i quadrature 0.04044005-0.1654408j, formula 0.04044066-0.1654397j
+  s=1.3 d=4 l=3: at zeta=0.3i quadrature 0.004678677-0.04499161j, formula 0.004678677-0.04499161j
+  s=1.3 d=4 l=5: at zeta=0.3i quadrature 0.0003406247-0.008622681j, formula 0.0003406247-0.008622681j
+  s=2.6 d=5 l=0: at zeta=0.3i quadrature 1.361596+6.335904j, formula 1.36159+6.335893j
+  s=2.6 d=5 l=1: at zeta=0.3i quadrature 8.304628-0.04671839j, formula 8.304628-0.04671839j
+  s=2.6 d=5 l=2: at zeta=0.3i quadrature 0.3239445-1.17487j, formula 0.3239492-1.174862j
+  s=2.6 d=5 l=3: at zeta=0.3i quadrature 0.04605966-0.3735227j, formula 0.04605966-0.3735227j
+  s=2.6 d=5 l=5: at zeta=0.3i quadrature 0.004336577-0.0875361j, formula 0.004336577-0.0875361j
+  s=4.4 d=7 l=0: at zeta=0.3i quadrature 1.537487+11.12872j, formula 1.537473+11.12869j
+  s=4.4 d=7 l=1: at zeta=0.3i quadrature 15.85502+0.6274079j, formula 15.85502+0.6274079j
+  s=4.4 d=7 l=2: at zeta=0.3i quadrature 0.7287204-2.358794j, formula 0.7287308-2.358776j
+  s=4.4 d=7 l=3: at zeta=0.3i quadrature 0.1142508-0.7831206j, formula 0.1142508-0.7831206j
+  s=4.4 d=7 l=5: at zeta=0.3i quadrature 0.01204571-0.1917043j, formula 0.01204571-0.1917043j
+  s=6.0 d=12 l=0: at zeta=0.3i quadrature -0.01709253+8.075661j, formula -0.01711052+8.07563j
+  s=6.0 d=12 l=1: at zeta=0.3i quadrature 6.506036+0.8862297j, formula 6.506036+0.8862297j
+  s=6.0 d=12 l=2: at zeta=0.3i quadrature 0.2347153-0.6044131j, formula 0.2347189-0.6044069j
+  s=6.0 d=12 l=3: at zeta=0.3i quadrature 0.02789445-0.1378768j, formula 0.02789445-0.1378768j
+  s=6.0 d=12 l=5: at zeta=0.3i quadrature 0.001750437-0.01769098j, formula 0.001750437-0.01769098j
+  largest relative error over all 120 values: 5.21e-04
+(2) minimum of tau Im k_l(tau) (1+tau)^{d+1-s} / min(1,tau^2) over a grid (l<=40, 1e-3<=tau<=300)
+  d=3: min = 2.3978e-07 at (s,l,tau) = (1.025, 40, 0.001)
+  d=4: min = 1.5361e-08 at (s,l,tau) = (1.0375, 40, 0.001)
+  d=5: min = 9.0246e-10 at (s,l,tau) = (1.05, 40, 0.001)
+  d=6: min = 4.9802e-11 at (s,l,tau) = (1.0625, 40, 0.001)
+  d=7: min = 2.6154e-12 at (s,l,tau) = (1.075, 40, 0.001)
+  d=8: min = 1.3176e-13 at (s,l,tau) = (1.0875, 40, 0.001)
+  d=9: min = 6.4007e-15 at (s,l,tau) = (1.1, 40, 0.001)
+  d=10: min = 3.0097e-16 at (s,l,tau) = (1.1125, 40, 0.001)
+  d=11: min = 1.3736e-17 at (s,l,tau) = (1.125, 40, 0.001)
+  random pairs (d<=40): mismatches between the sign of D_d(s) and the sign of min b_l: 0
+(3) numbers
+  s_12 = 5.354713
+  s_13 = 4.584709
+  s_14 = 4.276030
+  s_15 = 4.083648
+  s_16 = 3.947502
+  s_17 = 3.844481
+  s_20 = 3.641811
+  s_50 = 3.195509
+  s_200 = 3.044131
+  s_1000 = 3.008610
+  list of Corollary 1.3(d) agrees with D_d(n) <= 0 for all 2<=n<d<=300: True
+  -D_11(11/2) = 0.1048055925;  4log2-pi+199/420 = 0.1048055925
+  D_12(6) = 0.0161673658;  1+4log2-13016/3465 = 0.0161673658
+  n=4, d=15: left 0.386294, right 0.404548
+  n=4, d=16: left 0.386294, right 0.373973
+  n=5, d=12: left 0.666667, right 0.689755
+  n=5, d=13: left 0.666667, right 0.616667
+(4) Lemma 4.5
+  s=2.5 d=5 l=0: tau Im k_l tau^(d+1-s) at 2000: 69.2961, limit 69.2965; small-tau quotient 1.25329
+  s=2.5 d=5 l=1: tau Im k_l tau^(d+1-s) at 2000: 69.2959, limit 69.2965; small-tau quotient 0.601802
+  s=2.5 d=5 l=2: tau Im k_l tau^(d+1-s) at 2000: 69.2956, limit 69.2965; small-tau quotient 0.27362
+  s=2.5 d=5 l=5: tau Im k_l tau^(d+1-s) at 2000: 69.2942, limit 69.2965; small-tau quotient 0.00316373
+    (3.7): b_1(0) pi/c0 = 0.60180222, computed at tau=1e-4: 0.60180222
+  s=4.0 d=9 l=0: tau Im k_l tau^(d+1-s) at 2000: 959.972, limit 960; small-tau quotient 0.0231481
+  s=4.0 d=9 l=1: tau Im k_l tau^(d+1-s) at 2000: 959.964, limit 960; small-tau quotient 0.0253968
+  s=4.0 d=9 l=2: tau Im k_l tau^(d+1-s) at 2000: 959.954, limit 960; small-tau quotient 0.0101481
+  s=4.0 d=9 l=5: tau Im k_l tau^(d+1-s) at 2000: 959.914, limit 960; small-tau quotient 6.80454e-05
+    (3.7): b_1(0) pi/c0 = 0.025396825, computed at tau=1e-4: 0.025396825
+  equality case s=s_12=5.354713: tau Im k_0 / tau^4 at tau=0.1: 7.4714546e-05
+  equality case s=s_12=5.354713: tau Im k_0 / tau^4 at tau=0.01: 7.559077e-05
+  equality case s=s_12=5.354713: tau Im k_0 / tau^4 at tau=0.001: 7.5599622e-05

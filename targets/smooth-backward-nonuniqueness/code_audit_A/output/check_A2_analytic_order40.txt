@@ -1,0 +1,8 @@
+d=10..11 Gamma=5120..5393 K=1500
+  block j=2: max log||R(t)|| = -12.13 = -0.00234 Gamma_j
+  block j=3: max log||R(t)|| = -12.13 = -0.00232 Gamma_j
+  block j=4: max log||R(t)|| = -12.12 = -0.00231 Gamma_j
+  block j=5: max log||R(t)|| = -12.12 = -0.00229 Gamma_j
+worst log(relative residual) of (Ae)'+(I-cS)e = f, all derivatives of order < 39: -395.1
+max over blocks of log||R||/Gamma_j: -0.00229 (must be negative)
+(N2): T_j (||R^(m)||/(m! max||R||))^{1/m}, m=1..: 260 239 203 176 211 548 530 934 858 1258 1143 1511 1374 1706 1560 1855 1705 1966 1818 2050 1906 2111 1973 2156 2024 2188 2063 2210 2092 2224 2112 2232 2126 2235 2135 2234 2139 2230

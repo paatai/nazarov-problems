@@ -1,0 +1,5 @@
+composition identities of Lemma 2.2, failures: 0
+Lemma 1.1: max of (claimed lower bound)/(2^{-n-k}) = 0.991864 (must be <= 1)
+I=[0.1,0.2] m=7: max #k/(1+Lambda|J|)=1.99, max (sum 1/(m+k))/((1+Lambda|J|)/(1+Lambda)) <= 4.50
+I=[0.05,0.45] m=41: max #k/(1+Lambda|J|)=5.00, max (sum 1/(m+k))/((1+Lambda|J|)/(1+Lambda)) <= 6.92
+identities (3.2), failures: 0 ; monotonicity of truncated masses, failures: 0

@@ -1,0 +1,13 @@
+2j = 4.809651115391545  2 j_{2,1} = 10.271244603681366
+min of r^2 (J1^2-J0 J2) on (0,60]: 1.2499997916666842e-13 ; increasing: True
+c increasing on (0,j21): True
+rho=4.9: a=0.0529, diameter of the first loop 4.90000, J0(rho/2)=-0.0232
+rho=6.0: a=0.5350, diameter of the first loop 6.00000, J0(rho/2)=-0.2601
+rho=8.0: a=1.0907, diameter of the first loop 8.00000, J0(rho/2)=-0.3971
+rho=10.0: a=3.8139, diameter of the first loop 10.00000, J0(rho/2)=-0.1776
+n 60 normalization 0.0 | K=1: sup d*Lambda_k^2 = 1.000 | K=3: sup d*Lambda_k^2 = 1.000 | K=8: sup d*Lambda_k^2 = 1.009 | tail bound holds: True
+n 200 normalization 0.0 | K=1: sup d*Lambda_k^2 = 1.000 | K=3: sup d*Lambda_k^2 = 1.000 | K=8: sup d*Lambda_k^2 = 1.001 | tail bound holds: True
+n=16 rho=7.0: mean/n^2 = 0.0445, Var/n^2 = 0.1322
+n=24 rho=7.0: mean/n^2 = 0.0422, Var/n^2 = 0.0970
+n=36 rho=7.0: mean/n^2 = 0.0407, Var/n^2 = 0.1080
+done

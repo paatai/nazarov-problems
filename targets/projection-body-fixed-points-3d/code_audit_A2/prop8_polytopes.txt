@@ -1,0 +1,17 @@
+random points on the sphere, perturbed radii
+    20 vertices, radii +-0.0000: N between 0.6393 B and 1.0879 B, |grad h| = 0.4209, r = 0.4991
+    20 vertices, radii +-0.2000: N between 0.4774 B and 1.2301 B, |grad h| = 0.5531, r = 0.4457
+    40 vertices, radii +-0.0000: N between 0.8279 B and 1.0482 B, |grad h| = 0.3111, r = 0.3116
+    40 vertices, radii +-0.1000: N between 0.8398 B and 1.1139 B, |grad h| = 0.3475, r = 0.3301
+    80 vertices, radii +-0.0000: N between 0.9169 B and 1.0225 B, |grad h| = 0.2124, r = 0.2939
+    80 vertices, radii +-0.0500: N between 0.7597 B and 1.0675 B, |grad h| = 0.2749, r = 0.3683
+   160 vertices, radii +-0.0000: N between 0.9473 B and 1.0114 B, |grad h| = 0.1513, r = 0.2571
+   160 vertices, radii +-0.0250: N between 0.9368 B and 1.0316 B, |grad h| = 0.1748, r = 0.2477
+   320 vertices, radii +-0.0000: N between 0.9706 B and 1.0060 B, |grad h| = 0.1091, r = 0.2161
+   320 vertices, radii +-0.0125: N between 0.9265 B and 1.0176 B, |grad h| = 0.1373, r = 0.2304
+   640 vertices, radii +-0.0000: N between 0.9827 B and 1.0029 B, |grad h| = 0.0766, r = 0.1761
+   640 vertices, radii +-0.0063: N between 0.9766 B and 1.0075 B, |grad h| = 0.0907, r = 0.1827
+  1280 vertices, radii +-0.0000: N between 0.9861 B and 1.0015 B, |grad h| = 0.0556, r = 0.1579
+  1280 vertices, radii +-0.0031: N between 0.9882 B and 1.0038 B, |grad h| = 0.0636, r = 0.1515
+  2560 vertices, radii +-0.0000: N between 0.9936 B and 1.0008 B, |grad h| = 0.0395, r = 0.1354
+  2560 vertices, radii +-0.0016: N between 0.9942 B and 1.0019 B, |grad h| = 0.0453, r = 0.1292

@@ -1,0 +1,29 @@
+(i)  b_eps: max |lambda_max/lambda_min| of the Hessian = 1.36e-22
+     n=   10: mean-a=+0.0e+00, second moment-3a^2=-2.2e-16, <e^phi> >= 5.042e+00 (>= n/2)
+     n=  100: mean-a=+0.0e+00, second moment-3a^2=+0.0e+00, <e^phi> >= 5.488e+01 (>= n/2)
+     n= 1000: mean-a=+0.0e+00, second moment-3a^2=+0.0e+00, <e^phi> >= 1.450e+03 (>= n/2)
+(ii) majorant on the comb: 1433522 admissible chords (779941 centred in M), min gap = 0.00e+00
+     grid h=0.125: max(B_grid-bound) on M = 0.00e+00, max(B_grid-better bound) = 0.00e+00
+     B_grid(0,x2)+4+x2^2 for x2<1: 0.0
+     B_grid at x2=1/2, x1=0,1/8,..,1/2: [-4.25   -4.2891 -4.3359 -4.4023 -4.5   ]  bound: [-4.25   -4.2812 -4.3125 -4.3438 -4.375 ]
+     range of B_grid: -20.0 -4.0
+(d)  C=   1.0001: ln2/ln lam=69.66418 < 1/a=71.04696; |lmax/lmin|<=8.4e-16; mu=1.00995 gives B=+inf at p=70.3556
+(d)  C=     1.01: ln2/ln lam=7.307138 < 1/a=7.434081; |lmax/lmin|<=8.3e-19; mu=1.09905 gives B=+inf at p=7.37061
+(d)  C=      1.1: ln2/ln lam=2.630278 < 1/a=2.663042; |lmax/lmin|<=1.1e-20; mu=1.30045 gives B=+inf at p=2.64666
+(d)  C=      1.5: ln2/ln lam=1.520905 < 1/a=1.53135; |lmax/lmin|<=1.8e-22; mu=1.57612 gives B=+inf at p=1.52613
+(d)  C=      2.0: ln2/ln lam=1.296087 < 1/a=1.302017; |lmax/lmin|<=1.3e-22; mu=1.70607 gives B=+inf at p=1.29905
+(d)  C=      5.0: ln2/ln lam=1.084879 < 1/a=1.086576; |lmax/lmin|<=2.9e-24; mu=1.89395 gives B=+inf at p=1.08573
+(d)  C=     20.0: ln2/ln lam=1.018726 < 1/a=1.0191; |lmax/lmin|<=4.8e-25; mu=1.97456 gives B=+inf at p=1.01891
+(d)  C=   1000.0: ln2/ln lam=1.000361 < 1/a=1.000368; |lmax/lmin|<=7.4e-24; mu=1.9995 gives B=+inf at p=1.00036
+(d)  C=   1.0e+6: ln2/ln lam=1.0 < 1/a=1.0; |lmax/lmin|<=1.1e-20; mu=2.0 gives B=+inf at p=1.0
+     c_2..c_11: [0.03909, 0.00185, -0.23169, -0.80008, -1.87614, -3.6861, -6.53435, -10.83646, -17.16408, -26.30661]
+(b)  discrete inequality for 16 sqrt(uv)-4uv: 943320 chords in D, min gap = 5.16e-12
+4    xi, Phi-average, predicted (a^4/12)(xi^3-3xi)exp(-xi^2/2):
+     0.3 -1.113e-8 -1.113e-8
+     1.0 -1.618e-8 -1.617e-8
+     1.2 -1.215e-8 -1.215e-8
+     1.5 -4.868e-9 -4.87e-9
+     1.7 -5.846e-10 -5.878e-10
+     1.76 4.901e-10 4.867e-10
+     2.0 3.612e-9 3.609e-9
+     3.0 2.666e-9 2.666e-9

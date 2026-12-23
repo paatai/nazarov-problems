@@ -1,0 +1,11 @@
+n=5 k=2    J[G]/((k/n)A[G]) = 1.00000000, A[G] error 5.8e-16 | 463 functions with J < 1000 J[G]: min of ((4) left - right)/J[G] 2.71e-03, min quotient in (3) 1.000561 | min Re B(a,a)/|a|^2 7.6e-02 | relative error of the first variation 5.7e-09
+n=7 k=3    J[G]/((k/n)A[G]) = 1.00000000, A[G] error 2.8e-16 | 468 functions with J < 1000 J[G]: min of ((4) left - right)/J[G] 6.18e-04, min quotient in (3) 1.000257 | min Re B(a,a)/|a|^2 3.4e-02 | relative error of the first variation 7.9e-09
+n=3 k=1    J[G]/((k/n)A[G]) = 0.99999991, A[G] error 4.5e-08 | 480 functions with J < 1000 J[G]: min of ((4) left - right)/J[G] 1.00e-02, min quotient in (3) 1.002982 | min Re B(a,a)/|a|^2 1.9e-01 | relative error of the first variation 1.2e-09
+n=9 k=4    J[G]/((k/n)A[G]) = 1.00000000, A[G] error 1.9e-16 | 432 functions with J < 1000 J[G]: min of ((4) left - right)/J[G] 1.56e-03, min quotient in (3) 1.000357 | min Re B(a,a)/|a|^2 2.2e-02 | relative error of the first variation 2.1e-08
+n=3 k=1.4  J[G]/((k/n)A[G]) = 1.00000000, A[G] error 2.6e-11 | 485 functions with J < 1000 J[G]: min of ((4) left - right)/J[G] 2.82e-03, min quotient in (3) 1.000316 | min Re B(a,a)/|a|^2 5.7e-02 | relative error of the first variation 1.9e-10
+n=12 k=1    J[G]/((k/n)A[G]) = 0.99999991, A[G] error 4.5e-08 | 397 functions with J < 1000 J[G]: min of ((4) left - right)/J[G] 3.27e-02, min quotient in (3) 1.023169 | min Re B(a,a)/|a|^2 4.7e-02 | relative error of the first variation 1.6e-06
+n=2 k=0.6  J[G]/((k/n)A[G]) = 1.00001292, A[G] error 1.4e-05 | 482 functions with J < 1000 J[G]: min of ((4) left - right)/J[G] 1.41e-02, min quotient in (3) 1.002220 | min Re B(a,a)/|a|^2 2.5e-01 | relative error of the first variation 7.2e-11
+n=5 k=2: J[(1+eps)G]/J[G] for eps = -.01, 0, .01 with the x-integral cut at 10^2, 10^3, 10^4: (0.9756, 0.9757, 0.9757) (0.9998, 1, 1) (1.025, 1.038, 6.382e+33) 
+n=3 k=1: J[(1+eps)G]/J[G] for eps = -.01, 0, .01 with the x-integral cut at 10^2, 10^3, 10^4: (0.9728, 0.973, 0.973) (0.9991, 1, 1) (1.027, 1.169, 2.54e+35) 
+n=5 k=3: weight w at x=3: -0.183 (negative), beta = -0.250 (negative)
+n=3 k=1.8: weight w at x=3: -0.063 (negative), beta = -0.150 (negative)

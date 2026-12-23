@@ -1,0 +1,11 @@
+K= 0 edges=    1  min dist/L_(k'+1) (G1, >=0.4):     inf  min dist/d_e (G2, >=0.4):     inf  (G3, >=0.1 l_s):       inf  X/L<=1.57: 1.0000  Y/L<=0.95: 0.0000  box True
+K= 1 edges=    5  min dist/L_(k'+1) (G1, >=0.4):     inf  min dist/d_e (G2, >=0.4):  1.0000  (G3, >=0.1 l_s):    1.0000  X/L<=1.57: 1.0003  Y/L<=0.95: 0.6005  box True
+K= 2 edges=   13  min dist/L_(k'+1) (G1, >=0.4):  1.0003  min dist/d_e (G2, >=0.4):  1.0000  (G3, >=0.1 l_s):    1.0000  X/L<=1.57: 1.3605  Y/L<=0.95: 0.6005  box True
+K= 3 edges=   29  min dist/L_(k'+1) (G1, >=0.4):  0.6402  min dist/d_e (G2, >=0.4):  0.8175  (G3, >=0.1 l_s):    1.0000  X/L<=1.57: 1.3605  Y/L<=0.95: 0.8165  box True
+K= 5 edges=  125  min dist/L_(k'+1) (G1, >=0.4):  0.6400  min dist/d_e (G2, >=0.4):  0.6127  (G3, >=0.1 l_s):    1.0000  X/L<=1.57: 1.4900  Y/L<=0.95: 0.8940  box True
+K= 8 edges= 1021  min dist/L_(k'+1) (G1, >=0.4):  0.6400  min dist/d_e (G2, >=0.4):  0.5578  (G3, >=0.1 l_s):    1.0000  X/L<=1.57: 1.5531  Y/L<=0.95: 0.9219  box True
+K=11 edges= 8189  min dist/L_(k'+1) (G1, >=0.4):  0.6400  min dist/d_e (G2, >=0.4):  0.5297  (G3, >=0.1 l_s):    1.0000  X/L<=1.57: 1.5591  Y/L<=0.95: 0.9355  box True
+int_0 |Re R| (axis, up to 720) type Y:   3599.26
+int_0 |Re R| (axis, up to 720) type bend+:   3599.26
+int_0 |Re R| (axis, up to 720) type root:   3598.43
+Delta_0 about 3599.3 ; w with exp(4 w^2 Delta_0)=1.1: w = 0.00257

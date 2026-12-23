@@ -1,0 +1,9 @@
+square Z^2                       d=4  min local cut  s=2: 3, s=3: 5   -> Lemma 3 holds with s=3
+triangular 3^6                   d=6  min local cut  s=2: 7   -> Lemma 3 holds with s=2
+king graph                       d=8  min local cut  s=2: 9   -> Lemma 3 holds with s=2
+Cay(Z^2;(1,0),(0,1),(2,2))       d=6  min local cut  s=2: 5, s=3: 9   -> Lemma 3 holds with s=3
+Cay(Z^2;(1,0),(0,1),(3,3))       d=6  min local cut  s=2: 5, s=3: 9   -> Lemma 3 holds with s=3
+kagome 3.6.3.6                   d=4  min local cut  s=2: 2, s=3: 5   -> Lemma 3 holds with s=3
+3^3.4^2                          d=5  min local cut  s=2: 3, s=3: 5, s=4: 7   -> Lemma 3 holds with s=4
+3.12.12 (exceptional)            d=3  min local cut  s=2: 1, s=3: 1, s=4: 1, s=5: 1, s=6: 3   -> bound d+1 not reached
+Heisenberg, generators x,y,z     d=6  min local cut  s=2: 5, s=3: 9   -> Lemma 3 holds with s=3

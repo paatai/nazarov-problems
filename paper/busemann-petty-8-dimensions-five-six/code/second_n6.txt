@@ -1,0 +1,16 @@
+# Curated by Paata Ivanisvili
+moment constants (Lemma 3.2(b)): 85 verified 2s
+intervals of lambda: 44 cover [1,8/3]
+covering of (lambda,N): complete 2s
+record 10 failed 0 9s
+record 20 failed 0 16s
+record 30 failed 0 22s
+record 40 failed 0 29s
+record 50 failed 0 35s
+record 60 failed 0 39s
+record 70 failed 0 44s
+record 80 failed 0 52s
+record 90 failed 0 59s
+record 100 failed 0 64s
+records 0..104 of 105, failed 0, polynomial boxes 74236, other boxes 250761, 67s
+ALL VERIFIED

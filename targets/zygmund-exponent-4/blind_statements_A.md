@@ -1,0 +1,20 @@
+Curated by Paata Ivanisvili
+
+# Statements for a blind reconstruction: quantitative Zygmund theorem, multi-scale sets (problem N133)
+
+Only definitions, hypotheses and conclusions. All constants called $C$ are absolute; their values do not matter. Known facts that may be used without proof: (F1) if $|E'|>0$ and $R(\Lambda)\le R$, there is a subspace $V\subset L^2_\Lambda$ with $\dim V\le4R/|E'|$ and $\int_{E'}|h|^2\ge\frac12|E'|\|h\|^2$ for all $h\in L^2_\Lambda$, $h\perp V$; (F2) Turán's lemma on the circle: for $p(z)=\sum_{m\in G}c_mz^m$ with $|G|=N$ and measurable $S\subset\mathbb T$, $|S|>0$: $\sum|c_m|\le(\frac{16e}{\pi|S|})^{N-1}\sup_{\theta\in S}|p(e^{2\pi i\theta})|$; (F3) $\log C(J,\Lambda)\le CR/|J|$ for an arc $J$, if $R(\Lambda)\le R$, $R\ge1$.
+
+**Notation.** $\mathbb T=\mathbb R/\mathbb Z$, $|\cdot|$ is Lebesgue measure. For $\Lambda\subset\mathbb Z$, $R(\Lambda)=\sup_{r\ne0}\#\{(\lambda,\lambda')\in\Lambda^2:\lambda-\lambda'=r\}$; $L^2_\Lambda=\{f\in L^2(\mathbb T):\hat f=0\text{ outside }\Lambda\}$; for measurable $E$ with $|E|>0$, $C(E,\Lambda)$ is the best constant in $\|f\|_2^2\le C(E,\Lambda)\int_E|f|^2$, $f\in L^2_\Lambda$. $C$ denotes positive absolute constants, $C_0=64e/\pi$.
+
+**Statement A.** *There is an absolute constant $C$ with the following property. Let $L\ge1$, $d_1>\dots>d_L>0$ with $1/d_1\in\mathbb N$ and $Q_j:=d_j/d_{j+1}\in\mathbb N$ for $1\le j<L$; let $M\in\mathbb N$, $Md_1\le1$ and $I=[0,Md_1)\subset\mathbb T$. For each $1\le j\le L$ let at most one hole be given in every cell $[kd_j,(k+1)d_j)\subset I$: an interval contained in the cell, at an arbitrary position, of length at most $\rho_jd_j$, where $0\le\rho_j\le\frac1{64}$. Let $E$ be $I$ without all these holes, $\mu=|E|>0$, $A=|I|/\mu$, and let $R\ge1$, $R(\Lambda)\le R$. If $d_1\le\frac\mu4$ and $Q_j\ge8A$ for $1\le j<L$, then*
+$$\log C(E,\Lambda)\le C\Bigl[\frac R\mu\Bigl(1+A\sum_{j=1}^L\rho_j+A\sum_{j=1}^{L-1}\frac1{Q_j}\Bigr)+L\Bigr]\log\frac{2AR}\mu .$$
+
+**Statement B.** (a) *If in Statement A moreover $\sum_j\rho_j\le\frac12$ (then $A\le2$) and $Q_j\ge\max(16,L)$ for all $j<L$, then $\log C(E,\Lambda)\le C\bigl(\frac R\mu+L\bigr)\log\frac{2R}\mu$; for $L\le\frac R\mu$ this is $C\frac R\mu\log\frac{2R}\mu$, the exponent $1$ up to a logarithm.*
+(b) *In the situation of Statement A let $n\ge63$, $n\mu\ge8$, $1\le L\le n$, $\rho_j\le\frac1{n+1}$ and $Q_j\ge\max(n,8A)$ for all $j$, and $d_1\le\frac\mu4$. Then for every placement of the holes and every $\Lambda$ with $8R(\Lambda)\le n\mu$ we have $\log C(E,\Lambda)\le CA\,n\log(2An)$. If the positions of the holes are independent and uniform in their cells and $d_1\le|I|/24$, $n|I|\ge48$, then with probability at least $1-9d_1/|I|$ we have $A\le6$, $n\mu\ge8$ and $\log C(E,\Lambda)\le C\,n\log n$ for all these $\Lambda$, uniformly in the ratios $Q_j\ge n$.*
+
+**Statement C.** *Let $E\subset\mathbb T$ be measurable, $\mu=|E|>0$, $R\ge1$, $R(\Lambda)\le R$, $n=\lfloor8R/\mu\rfloor$, and let $t>0$ satisfy $\bigl|\bigcap_{k=0}^n(E-kt)\bigr|\ge\frac\mu2$. For $x\in\mathbb T\setminus E$ let $G_x$ be the set of all $l\in\mathbb Z$ that can be reached from $0$ by a finite chain $0=l_0,l_1,\dots,l_m=l$ with $x+l_it\notin E$ and $|l_i-l_{i-1}|\le n$ for all $i$. Let $N,w\in\mathbb N$ and $F=\{x\notin E:|G_x|\le N,\ G_x\subset[-w,w]\}$. Then for all $f\in L^2_\Lambda$*
+$$\int_F|f|^2\le\bigl(C_0(n+1)\bigr)^{2N-1}(2w+2n+1)\Bigl(\frac{4(n+1)}\mu+n+1\Bigr)\int_E|f|^2 .$$
+*So all points $x\notin E$ whose cluster of missing positions in the progression $x+\mathbb Zt$ has at most $N$ elements can be filled at the cost of a factor $(Cn)^{2N}$ and polynomial factors.*
+
+**Statement D (approximate recurrences).** *Let $n\ge1$, $a\in\mathbb C^{n+1}$ with $\sum_{k=0}^n|a_k|^2=1$, let $u:\mathbb Z\to\mathbb C$ and $g_l=\sum_{k=0}^na_ku_{l+k}$. Let $G\subset\mathbb Z$ be finite with $N\ge1$ elements, $W=\{l:\{l,\dots,l+n\}\cap G\ne\emptyset\}$ and $\partial G=\{l\notin G:|l-j|\le n\text{ for some }j\in G\}$. Then*
+$$\sum_{l\in G}|u_l|^2\le\bigl(C_0(n+1)\bigr)^{2N-1}\Bigl(\sum_{l\in W}|g_l|^2+(n+1)\sum_{l\in\partial G}|u_l|^2\Bigr).$$

@@ -1,0 +1,740 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The optimal exponent in the exponential concentration of the number of nodal domains of random spherical harmonics},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{maincorollary}[theorem]{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\sph}{\mathbb{S}^2}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\ba}{\mathbf{a}}
+\newcommand{\bD}{\mathbf{D}}
+\newcommand{\len}{\mathcal{H}^1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\vr}{\varrho}
+\newcommand{\vt}{\vartheta}
+\DeclareMathOperator{\avg}{avg}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\inn}{int}
+
+\begin{document}
+
+\title[The optimal exponent for the number of nodal domains]{The optimal exponent in the exponential concentration\\ of the number of nodal domains of random spherical harmonics}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 60G60; Secondary 60G15, 60F10, 33C55, 58J50}
+\keywords{Random spherical harmonics, nodal domains, concentration of measure, large deviations, relative entropy, F\"ollmer drift}
+
+\begin{abstract}
+Let $f_n$ be the Gaussian random spherical harmonic of degree $n$, and let $N(f_n)$ be the number of connected components of its zero set. Nazarov and Sodin proved that there is a constant $a>0$ such that $N(f_n)/n^2$ deviates from $a$ by more than $\varepsilon$ with probability at most $C(\varepsilon)e^{-c(\varepsilon)n}$. Their proof gives $c(\varepsilon)\gtrsim\varepsilon^{15}$, and they asked to reduce the power $15$. We show that the optimal power is $1$: for small $\varepsilon$ and $n\ge n_0(\varepsilon)$ this probability is at most $2\exp(-c\,\varepsilon n/\log^{3/2}(1/\varepsilon))$ and at least $e^{-C\varepsilon n}$, with absolute constants $c,C>0$. The upper bound follows from an inequality for the change of the mean of $N$ under a change of the law: if $\eta>0$ is small, $n\ge n_1(\eta)$, and a law on the spherical harmonics of degree $n$ has relative entropy at most $\eta(2n+1)$ with respect to the law of $f_n$, then the mean of $N$ changes by at most $C\eta\log^{3/2}(1/\eta)\,n^2$. For the proof we write $N$ as an average over the sphere of local functionals and expand to the second order along the F\"ollmer drift of the new law. The terms of order one and two at the starting point vanish by symmetry, and the third-order term is small because a spherical harmonic of degree $n$ has only $2n+1$ parameters. For the lower bound we enlarge the variance of those harmonics that are concentrated near a great circle.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{s:intro}
+
+\subsection{The question}
+The Gaussian random spherical harmonic of degree $n\ge1$ on the unit sphere $\sph\subset\R^3$ is
+\[
+f_n=\sum_{k=1}^{2n+1}\xi_kV_k ,
+\]
+where $V_1,\dots,V_{2n+1}$ is a basis of the space of real spherical harmonics of degree $n$ that is orthonormal in $L^2$ of the normalized area measure, and $\xi_1,\dots,\xi_{2n+1}$ are independent centred Gaussian variables with $\E\xi_k^2=1/(2n+1)$. The law of $f_n$ does not depend on the basis, and $\E f_n(x)f_n(y)=P_n(\cos\Theta(x,y))$, where $P_n$ is the Legendre polynomial and $\Theta(x,y)$ is the angle between $x$ and $y$. Let $N(f_n)$ be the number of connected components of $\{f_n=0\}$. Almost surely this set is a finite union of disjoint smooth closed curves, the \emph{nodal lines}, and the number of \emph{nodal domains}, the connected components of $\{f_n\ne0\}$, is $N(f_n)+1$.
+
+Nazarov and Sodin \cite{NS09} proved the following theorem, in which $f=f_n$, and added a remark.
+\begin{quote}
+\textbf{Theorem 1.1.} \emph{There exists a constant $a>0$ such that, for every $\varepsilon>0$, we have}
+\[
+\mathbb P\left\{\left|\frac{N(f)}{n^2}-a\right|>\varepsilon\right\}\le C(\varepsilon)e^{-c(\varepsilon)n}
+\]
+\emph{where $c(\varepsilon)$ and $C(\varepsilon)$ are some positive constants depending on $\varepsilon$ only.}
+
+\textbf{Remark 1.2} (Sharpness of Theorem 1.1). The exponential decay in $n$ in Theorem 1.1 cannot be improved: in Section 6 we show that, \emph{given a positive and arbitrarily small $\kappa$, $\mathbb P\{N(f)<\kappa n^2\}\ge e^{-C(\kappa)n}$.} On the other hand, our proof of Theorem 1.1 gives a very small value $c(\varepsilon)\gtrsim\varepsilon^{15}$ and it would be nice to reduce the power $15$ of $\varepsilon$ to something more reasonable.
+\end{quote}
+They repeated this wish in \cite[Section~5.4]{NS10}. We always write \cite[Theorem~1.1]{NS09} for this theorem. Let $p_*$ be the infimum of all $p$ with the following property: there are $c_0>0$ and a function $C(\eps)$ such that
+\begin{equation}\label{eq:p}
+\P\Bigl\{\Bigl|\frac{N(f_n)}{n^2}-a\Bigr|>\eps\Bigr\}\le C(\eps)\,e^{-c_0\eps^pn}\qquad(0<\eps<1,\ n\ge1).
+\end{equation}
+The proof in \cite{NS09} gives $p_*\le15$.
+
+\subsection{Results}
+Throughout the paper, $a$ is the constant of \cite[Theorem~1.1]{NS09}; it is also the limit of $\E N(f_n)/n^2$ \cite[Section~5]{NS09}.
+
+\begin{theorem}\label{thm:upper}
+There are absolute constants $c>0$ and $\eps_0\in(0,1)$, and for every $\eps\in(0,\eps_0]$ there is a number $n_0(\eps)$, such that for all $n\ge n_0(\eps)$
+\[
+\P\Bigl\{\Bigl|\frac{N(f_n)}{n^2}-a\Bigr|>\eps\Bigr\}\le2\exp\Bigl(-\frac{c\,\eps}{\log^{3/2}(1/\eps)}\,n\Bigr).
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:lower}
+There are absolute constants $C,\eps_0>0$, and for every $\eps\in(0,\eps_0]$ there is a number $n_0(\eps)$, such that for all $n\ge n_0(\eps)$
+\[
+\P\Bigl\{\frac{N(f_n)}{n^2}<a-\eps\Bigr\}\ge e^{-C\eps n}.
+\]
+\end{theorem}
+
+\begin{maincorollary}\label{cor:p}
+The bound \eqref{eq:p} holds for every $p>1$, and it does not hold for any $p<1$. So $p_*=1$.
+\end{maincorollary}
+
+\begin{proof}
+Let $p>1$. By Theorem~\ref{thm:upper} there is $c_0>0$ such that \eqref{eq:p} holds with $C(\eps)=2$ for $0<\eps\le\eps_0$ and $n\ge n_0(\eps)$. For $\eps_0<\eps<1$ the probability is at most its value for $\eps=\eps_0$; so \eqref{eq:p} holds for $n\ge n_0(\eps_0)$ after decreasing $c_0$. Finitely many $n$ are taken into account by enlarging $C(\eps)$. If \eqref{eq:p} holds for some $p$, then Theorem~\ref{thm:lower} gives $e^{-C\eps n}\le C(\eps)e^{-c_0\eps^pn}$ for all large $n$, hence $c_0\eps^p\le C\eps$ for all small $\eps$, and $p\ge1$.
+\end{proof}
+
+The number $p_*$ refers to deviations in both directions. The bound of Theorem~\ref{thm:upper} holds for each of the two tails, and by Theorem~\ref{thm:lower} the optimal power for the lower tail alone is $1$ as well. For the upper tail alone we know only that the optimal power is at most $1$. We do not know whether \eqref{eq:p} holds for $p=1$ itself. See (1) and (2) in Section~\ref{ss:open}.
+
+Theorem~\ref{thm:upper} is a consequence of the next theorem, which is about a change of the law. For two probability laws $Q$ and $\gamma$ on the same space let
+\[
+\Ent(Q\,|\,\gamma)=\int\log\frac{dQ}{d\gamma}\,dQ
+\]
+be the relative entropy, with the value $+\infty$ if $Q$ is not absolutely continuous with respect to $\gamma$.
+
+\begin{theorem}\label{thm:ent}
+There are absolute constants $C>0$ and $\eta_0\in(0,1)$, and for every $\eta\in(0,\eta_0]$ there is a number $n_1(\eta)$, with the following property. Let $n\ge n_1(\eta)$, and let $Q$ be a probability law on the space of real spherical harmonics of degree $n$ whose relative entropy with respect to the law of $f_n$ is at most $\eta(2n+1)$. Then
+\[
+|\E_QN-\E N(f_n)|\le C\,\eta\log^{3/2}(1/\eta)\,n^2,
+\]
+where $\E_QN$ is the mean of $N$ under $Q$.
+\end{theorem}
+
+The linear dependence on $\eta$ is best possible up to the logarithm (Remark~\ref{rem:sharp}). We do not try to optimize the power of the logarithm.
+
+\subsection{What was known}
+The proof in \cite{NS09} combines the stability of $N$ under small perturbations of $f_n$, outside a rare exceptional set, with the concentration of Gaussian measures. Rozenshein \cite[Theorem~1.3]{Roz17} carried the method to arithmetic random waves on the torus of dimension $d$, with $c(\eps)\gtrsim\eps^{(d+2)^2-1}$; for $d=2$ this is again the power $15$. Priya \cite[Theorems~1.6, 1.9 and~1.10]{Pri26} proved exponential concentration, with the power $16$, for the planar random wave in discs and for spherical harmonics and arithmetic random waves in balls. For general smooth Gaussian fields there are bounds for fixed $\eps$, with rates that depend on the decay of the covariance: see Beliaev, Muirhead and Rivera \cite[Corollaries~1.6 and~2.18]{BMR20} for the lower tail and McAuley \cite[Corollary~2.5]{McA26} for both tails. In \cite{Iva26} the scheme of \cite{NS09} was refined and gave
+\begin{equation}\label{eq:old}
+\P\Bigl\{\Bigl|\frac{N(f_n)}{n^2}-a_n\Bigr|>\eps\Bigr\}\le C_\kappa\,e^{-c_\kappa\eps^{3+\kappa}n}\qquad(0<\eps<1,\ n\ge1)
+\end{equation}
+for every $\kappa>0$ and every median $a_n$ of $N(f_n)/n^2$; hence $p_*\le3$. The bound \eqref{eq:old} is uniform in $n$ and its prefactor does not depend on $\eps$. So it is not contained in Theorem~\ref{thm:upper}. In the other direction only the trivial bound $p_*\ge0$ was known, which follows from the remark quoted above; the proof of this remark in \cite{NS09} does not show that $C(\kappa)\to0$ when $\kappa$ increases to $a$.
+
+The representation of the relative entropy by a drift is due to F\"ollmer \cite{Foe86}; we use it in the form given by Lehec \cite{Leh13}. The inequality for the entropies of local marginals in Lemma~\ref{lem:local} is a case of an inequality of Carlen and Cordero-Erausquin \cite{CCE09}, and the proof is Lehec's. For smooth functions, concentration inequalities that improve when the means of the first derivatives vanish were proved by Adamczak and Wolff \cite{AW15} and, for functions on the sphere that are orthogonal to the affine functions, by Bobkov, Chistyakov and G\"otze \cite{BCG17}. They do not apply here, since $N$ is not continuous. That the components of order one and two in the Wiener chaos expansion of $N(f_n)$ vanish is known \cite[Corollaries~2.18 and~2.19]{GMPPS25}. F\"ollmer's drift was used by Eldan \cite{Eld18} for large deviations of functions whose gradient has low complexity. As far as we know, Theorems~\ref{thm:upper}, \ref{thm:lower} and~\ref{thm:ent} and Proposition~\ref{prop:second} are new.
+
+\subsection{The idea of the proof}\label{ss:idea}
+Put $D=2n+1$, and scale the sphere to the radius $\sqrt{n(n+1)}$. Then the wavelength is of order one and the area is about $4\pi n^2$.
+
+\emph{Reduction to a change of the law.} If a deviation of size $\eps$ to one side has the probability $e^{-\eta D}$, then the law $Q$ of $f_n$ conditioned on this deviation has the relative entropy $\eta D$, and the mean of $N/n^2$ under $Q$ differs from $a$ by at least $\eps$. Theorem~\ref{thm:ent} says that the mean of $N/n^2$ changes by at most about $\eta$, so $\eps\lesssim\eta$ up to a logarithm. At most about $\eta n^2$ nodal lines have a diameter larger than $1/\eta$, because the total length of all nodal lines is of order $n^2$. We split the other nodal lines according to their diameter $L=1,2,4,\dots$ up to $1/\eta$; in the proof all lines of diameter up to $\log(1/\eta)$ are treated together.
+
+\emph{First order.} The number of nodal lines of diameter about $L$ is $n^2$ times the average over $x$ of a local functional $F$ of the field near $x$. It depends on about $L$ angular Fourier modes of the field at $x$. Up to rare events it is at most of order $1/L$, because a disc of radius $L$ typically contains at most about $L$ nodal lines of diameter $L$ (by Jensen's formula), and each of them is counted with the weight $L^{-2}$. There are about $n^2$ places $x$ but only $D$ parameters. Therefore the relative entropy of a single mode at $x$ is at most $\eta$ on average over $x$, and Pinsker's inequality bounds the change of the mean of $F$ by about $L^{-1}(L\eta)^{1/2}$. The sum over $L$ is of order $\eta^{1/2}$, which corresponds to the exponent $p=2$. For general functionals this is the right order: if $f_n$ is replaced by $(1+s)f_n$ with a small $s$, then the relative entropy is of order $s^2n$, while the mean area of $\{f_n>1\}$ changes by a quantity of order $s$ times the total area.
+
+\emph{Second order.} For $N$ the terms of order one and two vanish, because $N$ does not change if $f_n$ is rotated or multiplied by a constant. We represent $Q$ by a Brownian motion with a drift, whose energy is the relative entropy (F\"ollmer), and follow the gradient of the conditional mean of the average of $F$ along the path. It starts at zero and is produced by the drift itself and by a noise term of order three. So the drift acts twice, and the change of the mean is $L^{-1}\cdot L\eta=\eta$ for every $L$, up to logarithms. The noise term is controlled by $D$ times the average of $\|\Pi_x\Pi_y^*\|^3$ over $x$ and $y$, where $\Pi_x$ is the map to the modes at $x$. Away from the antipodal point $\|\Pi_x\Pi_y^*\|$ decays like the distance of $x$ and $y$ to the power $-\frac12$. So the average of its square is of order $1/n$, and that of its third power is of order $n^{-3/2}$, which is much smaller than $1/D$.
+
+\emph{Lower bound.} The lower bound in \cite{NS09} comes from the event that a zonal harmonic dominates the rest of $f_n$. For a deviation $\eps$ a zonal harmonic would have to dominate in a cap of radius about $\eps^{1/2}$, and this would cost a factor $e^{-c\eps^{1/2}n}$. It is cheaper to use a band of width $\vr\approx\eps$ around a great circle. The harmonics that are concentrated there span a space of dimension about $\vr^2n$. If their variance is enlarged by a factor of order $1/\vr$, the relative entropy is of order $\vr n$, and in most of the band the field becomes a small perturbation of a plane wave $T\cos(y_1+\theta)$. This removes most of the nodal domains from the band.
+
+\subsection{What remains open}\label{ss:open}
+\begin{itemize}
+\item[(1)] Is \eqref{eq:p} true for $p=1$, that is, can the logarithm in Theorem~\ref{thm:upper} be removed?
+\item[(2)] Is there a lower bound $e^{-C\eps n}$ for $\P\{N(f_n)>(a+\eps)n^2\}$? Theorem~\ref{thm:lower} is about the lower tail only.
+\item[(3)] Theorem~\ref{thm:upper} says nothing for $n<n_0(\eps)$. So, in contrast to \eqref{eq:old}, it gives no bound for the variance of $N(f_n)$. What is the optimal exponent for bounds that are uniform in $n$, like \eqref{eq:old}? For an explicit range of $n$ see Remark~\ref{rem:threshold}.
+\item[(4)] The proof of Theorem~\ref{thm:ent} uses that the space of spherical harmonics is irreducible under rotations. We have not treated the random plane wave and arithmetic random waves.
+\end{itemize}
+
+\subsection{Conventions}
+$C$ and $c$ denote positive absolute constants that may change from line to line; $C$ is large and $c$ is small. We write $|v|$ for the Euclidean or Hilbert space norm of a vector $v$, $\|\cdot\|$ for the norm of an operator between Hilbert spaces and $\|\cdot\|_{\HS}$ for the Hilbert--Schmidt norm of an operator or a tensor. $\gamma_d$ is the standard Gaussian measure on $\R^d$, $\len$ is length, $|A|$ is the area of a set $A$, and $s_+=\max(s,0)$, $\log^+s=\max(\log s,0)$, $\log^-s=\max(-\log s,0)$.
+
+\section{Preliminaries}\label{s:prel}
+
+\subsection{Scaling}
+Let $n\ge100$, $\nu=\sqrt{n(n+1)}$ and $D=2n+1$. Let $X\subset\R^3$ be the sphere of radius $\nu$ about the origin, with the geodesic distance $\dist$, the area measure $dx$ and the open balls $B(x,r)$; so $|X|=4\pi\nu^2$. Let $\cH$ be the space of the functions $u(x)=v(x/\nu)$ on $X$, where $v$ is a real spherical harmonic of degree $n$. Then $\dim\cH=D$ and
+\[
+\Delta u=-u\qquad(u\in\cH).
+\]
+With the inner product $\langle u,v\rangle=\frac D{|X|}\int_Xuv\,dx$ and the norm $|u|=\langle u,u\rangle^{1/2}$ the space $\cH$ has the reproducing kernel
+\[
+K(x,y)=P_n\bigl(\cos\tfrac{\dist(x,y)}\nu\bigr),\qquad u(x)=\langle u,K(x,\cdot)\rangle .
+\]
+The random function $f(x)=f_n(x/\nu)$ is a standard Gaussian vector in $\cH$. We denote its law by $\gamma$. For $u\in\cH$ let $N(u)$ be the number of connected components of $\{u=0\}$; so $N(f)=N(f_n)$. If $Q$ is a probability law on $\cH$, we write $\E_Q\Phi(f)$ for the mean of $\Phi$ under $Q$.
+
+The group $SO(3)$ acts on $\cH$ by $(gu)(x)=u(g^{-1}x)$. This action is orthogonal and irreducible. A \emph{frame} is a pair $(x,e)$ of a point $x\in X$ and a unit tangent vector $e$ at $x$. The group acts simply transitively on frames. By $\avg_x$ we denote the average over all frames $(x,e)$ with respect to the invariant probability measure. If the quantity does not depend on $e$, this is the average over $X$. An object that depends on a frame is called \emph{equivariant} if it is transported by $g$ when the frame is. If $(a^{(x,e)})$ is an equivariant family of vectors in $\cH\otimes\C$, then $|a^{(x,e)}|$ is constant, and by irreducibility
+\begin{equation}\label{eq:schur}
+\avg_x|\langle u,a^{(x,e)}\rangle|^2=\frac{|u|^2|a|^2}D\qquad(u\in\cH).
+\end{equation}
+
+\subsection{Modes}
+Fix a frame $(x,e)$, and let $(r,\varphi)$ be the geodesic polar coordinates at $x$, where the angle $\varphi$ is measured from $e$. The rotations about $x$ act on $\cH\otimes\C$ with the simple characters $e^{ik\varphi}$, $|k|\le n$. So $\cH\otimes\C$ has an orthonormal basis of the form
+\[
+Y_k(r,\varphi)=\lambda_k(r)e^{ik\varphi}\quad(|k|\le n),\qquad\lambda_k=\lambda_{-k}\ \text{real},\qquad Y_0=K(x,\cdot),
+\]
+and
+\begin{equation}\label{eq:add}
+K(z,w)=\sum_{|k|\le n}Y_k(z)\overline{Y_k(w)} .
+\end{equation}
+We write $Y_k^{(x,e)}$ if the frame matters. The numbers $a_k(u)=\langle u,Y_k\rangle$ are called the \emph{modes} of $u\in\cH$ at $(x,e)$. Thus $u=\sum_ka_kY_k$, $a_{-k}=\overline{a_k}$, $|u|^2=\sum_k|a_k|^2$ and $a_0(u)=u(x)$. For an integer $0\le K\le n$ let $d=2K+1$ and
+\[
+\Pi_x=\Pi_{x,e}^{K}:\cH\to\R^d,\qquad\Pi_xu=\bigl(a_0,\sqrt2\re a_k,\sqrt2\im a_k\bigr)_{1\le k\le K}.
+\]
+These are orthonormal coordinates, so $\Pi_x\Pi_x^*=I_d$, and for $\ba\in\R^d$ the function $\Pi_x^*\ba\in\cH$ has the coordinates $\ba$ and no modes of order larger than $K$.
+
+\begin{lemma}\label{lem:basic}
+Let $u\in\cH$, $u\ne0$.
+\begin{itemize}
+\item[(a)] $\sup_{B(z,1)}(|u|+|\nabla u|+|\nabla^2u|)^2\le C\int_{B(z,3)}u^2dx$ for all $z\in X$.
+\item[(b)] $\len(\{u=0\})\le Cn^2$.
+\item[(c)] Every connected component of $\{u\ne0\}$ has an area of at least $c_0$, where $c_0>0$ is an absolute constant.
+\item[(d)] If $1\le r\le\nu$, then at most $Cr^2$ components of $\{u=0\}$ are contained in $B(x,r)$ and are $C^1$ Jordan curves on which $\nabla u\ne0$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+After scaling, (a), (b) and (c) are Claims~2.2, 2.3 and~2.4 of \cite{NS09}. (d) Let $\Gamma$ be such a curve. Since $X\setminus B(x,r)$ is connected, one component of $X\setminus\Gamma$ is contained in $B(x,r)$; we call it $\inn\Gamma$. Since $\nabla u\ne0$ on $\Gamma$, there is exactly one component $\Omega_\Gamma\subset\inn\Gamma$ of $\{u\ne0\}$ whose boundary contains $\Gamma$. If $\Omega_\Gamma=\Omega_{\Gamma'}$ and $\Gamma\ne\Gamma'$, then $\Gamma'$ lies in the closure of $\inn\Gamma$, hence in $\inn\Gamma$, and therefore $\inn\Gamma'$ is a proper subset of $\inn\Gamma$; by symmetry $\inn\Gamma$ is a proper subset of $\inn\Gamma'$, a contradiction. So the sets $\Omega_\Gamma\subset B(x,r)$ are pairwise disjoint, and (d) follows from (c).
+\end{proof}
+
+A function $u$ is called \emph{regular} on a set $A$ if $|u|+|\nabla u|>0$ on $A$. If $u\in\cH$ is regular on $X$, then the components of $\{u=0\}$ are finitely many disjoint smooth Jordan curves, and $\{u\ne0\}$ has $N(u)+1$ components. We call the components of $\{u=0\}$ nodal lines and those of $\{u\neq0\}$ nodal domains.
+
+\begin{lemma}\label{lem:gauss}
+\textup{(a)} Let $z\in X$. Under $\gamma$ the variable $f(z)$ and the two components of $\nabla f(z)$ in an orthonormal basis are independent, with the variances $1$, $\frac12$, $\frac12$.
+
+\textup{(b)} $\gamma$-almost every $u\in\cH$ is regular on $X$.
+\end{lemma}
+
+\begin{proof}
+(a) By invariance under rotations and reflections the three variables are uncorrelated and the components of the gradient have the same variance. It is $-\frac{d^2}{dt^2}P_n(\cos\frac t\nu)|_{t=0}=P_n'(1)\nu^{-2}=\frac12$. (b) Let $R>0$ and $\delta\in(0,1)$. If $f$ is not regular and $|\nabla^2f|\le R$ on $X$, then $|f|\le R\delta^2$ and $|\nabla f|\le R\delta$ at some point of a given $\delta$-net with at most $C\nu^2\delta^{-2}$ points. By (a) the probability is at most $C\nu^2\delta^{-2}\cdot R\delta^2(R\delta)^2$. Let $\delta\to0$ and then $R\to\infty$.
+\end{proof}
+
+\begin{lemma}[modes of high order]\label{lem:high}
+There are absolute constants $c_1\in(0,1)$ and $C_1\ge1$ such that for every frame $(x,e)$, $1\le R\le c_1\nu$ and $C_1R\le|k|\le n$
+\[
+\sup_{B(x,R)}\bigl(|Y_k|+|\nabla Y_k|\bigr)\le8^{-|k|}.
+\]
+\end{lemma}
+
+\begin{proof}
+For complex $\theta$ Laplace's formula $P_n(\cos\theta)=\frac1\pi\int_0^\pi(\cos\theta+i\sin\theta\cos t)^ndt$ \cite[Section~4.8]{Sze75} gives
+\begin{equation}\label{eq:laplace}
+|P_n(\cos\theta)|\le e^{n|\im\theta|},
+\end{equation}
+because $\cos\theta+i\sin\theta\cos t$ is a convex combination of $e^{i\theta}$ and $e^{-i\theta}$. Let $0\le r\le4R$ and $s=\sin(r/\nu)$. Two points with the polar coordinates $(r,\varphi_1)$ and $(r,\varphi_2)$ have a distance $t$ with $\cos\frac t\nu=1-2s^2\sin^2\frac{\varphi_1-\varphi_2}2$. So \eqref{eq:add} gives
+\[
+P_n\bigl(1-2s^2\sin^2\tfrac\varphi2\bigr)=\sum_{|k|\le n}\lambda_k(r)^2e^{ik\varphi}.
+\]
+This holds for all complex $\varphi$. We compute the coefficient $\lambda_k(r)^2$ by integration over the segment $[0,2\pi]-10i$ if $k>0$, and $[0,2\pi]+10i$ if $k<0$. There $\zeta=s\sin\frac\varphi2$ satisfies $|\zeta|\le e^5s\le4e^5R/\nu\le\frac12$ if $c_1\le\frac18e^{-5}$. With $\theta=2\arcsin\zeta$ we have $1-2\zeta^2=\cos\theta$ and $|\theta|\le4|\zeta|\le16e^5R/\nu$. By \eqref{eq:laplace} and $n<\nu$ we get $\lambda_k(r)^2\le\exp(-10|k|+16e^5R)\le e^{-9|k|}$ if $|k|\ge16e^5R$. So $|Y_k|\le e^{-4|k|}$ on $B(x,4R)$. Now Lemma~\ref{lem:basic}(a), applied to the real and the imaginary part of $Y_k$ and to the points $z\in B(x,R)$, gives the claim if $C_1$ is large.
+\end{proof}
+
+\begin{lemma}[correlation of modes at different points]\label{lem:tau}
+Let $1\le K\le n$, and let
+\[
+\tau=\avg_x\avg_y\|\Pi_x\Pi_y^*\|^3 .
+\]
+Then $D\,\tau\le CK^{9/2}n^{-1/2}$.
+\end{lemma}
+
+\begin{proof}
+Let $(x,e)$ and $(y,e')$ be two frames and $\theta=\dist(x,y)/\nu$. The numbers $\langle Y_l^{(y,e')},Y_k^{(x,e)}\rangle$ are, up to factors of modulus one, the entries $d_{kl}^n(\theta)$ of Wigner's $d$-matrix, that is, the matrix coefficients of the irreducible representation of $SO(3)$ of dimension $D$ for the rotation by the angle $\theta$ about an axis orthogonal to $x$; see \cite[Chapter~III]{Vil68}. We have
+\[
+|d^n_{kl}(\theta)|^2=\frac2D\,w(t)\,p_m(t)^2,\qquad t=\cos\theta,\quad w(t)=(1-t)^{|k-l|}(1+t)^{|k+l|},\quad m=n-\max(|k|,|l|),
+\]
+where $p_m$ is the orthonormal polynomial of degree $m$ for the weight $w$ on $[-1,1]$. A theorem of Erd\'elyi, Magnus and Nevai \cite[Theorem~1]{EMN94} says that $(1-t^2)^{1/2}w(t)p_m(t)^2\le C(1+|k-l|+|k+l|)$ on $[-1,1]$. Hence $|d^n_{kl}(\theta)|^2\le CK/(n\sin\theta)$ for $|k|,|l|\le K$, and
+\[
+\|\Pi_x\Pi_y^*\|^2\le\sum_{|k|,|l|\le K}|d_{kl}^n(\theta)|^2\le\frac{CK^3}{n\sin\theta}.
+\]
+So $\avg_y\|\Pi_x\Pi_y^*\|^3\le CK^{9/2}n^{-3/2}\int_0^\pi(\sin\theta)^{-3/2}\sin\theta\,d\theta\le CK^{9/2}n^{-3/2}$.
+\end{proof}
+
+\section{Averages over the sphere and relative entropy}\label{s:entropy}
+
+In this section $0\le K\le n$, $d=2K+1$ and $\Pi_x=\Pi_{x,e}^K$. Schur's lemma gives
+\begin{equation}\label{eq:av}
+\avg_x\Pi_x^*\Pi_x=\frac dD\,I_\cH,\qquad\avg_x|\Pi_xu|^2=\frac dD|u|^2,\qquad\avg_x|a_k(u)|^2=\frac{|u|^2}D\quad(|k|\le n).
+\end{equation}
+Indeed, the first operator commutes with the action of $SO(3)$ and has the trace $\avg_x\tr\Pi_x\Pi_x^*=d$; the last identity is \eqref{eq:schur}.
+
+\begin{lemma}\label{lem:av}
+Let $v_x\in\R^d$ and $A_x\in\R^{d\times d}$ depend measurably and boundedly on the frame $(x,e)$. Then
+\[
+\bigl|\avg_x\Pi_x^*v_x\bigr|^2\le\frac dD\,\avg_x|v_x|^2,\qquad\bigl\|\avg_x\Pi_x^*A_x\Pi_x\bigr\|_{\HS}^2\le\frac dD\,\avg_x\|A_x\|_{\HS}^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $u\in\cH$, $|u|=1$. Then $\langle u,\avg_x\Pi_x^*v_x\rangle=\avg_x\langle\Pi_xu,v_x\rangle\le(\avg_x|\Pi_xu|^2)^{1/2}(\avg_x|v_x|^2)^{1/2}$, and \eqref{eq:av} gives the first inequality. Let $B$ be an operator on $\cH$ with $\|B\|_{\HS}=1$. Then $\tr(B^*\avg_x\Pi_x^*A_x\Pi_x)\le(\avg_x\|\Pi_xB\Pi_x^*\|_{\HS}^2)^{1/2}(\avg_x\|A_x\|_{\HS}^2)^{1/2}$. Since $\Pi_x^*$ is an isometry, $\avg_x\|\Pi_xB\Pi_x^*\|_{\HS}^2\le\avg_x\|\Pi_xB\|^2_{\HS}=\tr(B^*\avg_x(\Pi_x^*\Pi_x)B)=\frac dD$.
+\end{proof}
+
+We use two standard facts about the relative entropy. It does not increase under measurable maps, and for a measurable function $\Phi\ge0$ and $\theta>0$
+\begin{equation}\label{eq:gibbs}
+\int\Phi\,dQ\le\frac1\theta\Bigl(\Ent(Q\,|\,\gamma)+\log\int e^{\theta\Phi}d\gamma\Bigr).
+\end{equation}
+We also use F\"ollmer's drift. Let $Q$ be a probability law on $\cH$ with $\Ent(Q\,|\,\gamma)<\infty$. By \cite{Foe86}, see \cite[Theorem~2]{Leh13}, there are, on some filtered probability space, a standard Brownian motion $(W_t)_{0\le t\le1}$ in $\cH$ and an adapted process $(b_t)$ in $\cH$ such that
+\begin{equation}\label{eq:foe}
+Z_t=W_t+\int_0^tb_s\,ds,\qquad Z_1\sim Q,\qquad\frac12\,\E\int_0^1|b_t|^2dt=\Ent(Q\,|\,\gamma).
+\end{equation}
+Conversely, let $W'$ be a standard Brownian motion in $\R^m$ with respect to a filtration, and let $b'$ be an adapted process. Then the relative entropy of the law of $W'_1+\int_0^1b'_tdt$ with respect to $\gamma_m$ is at most $\frac12\E\int_0^1|b_t'|^2dt$ \cite[Proposition~1]{Leh13}.
+
+\begin{lemma}[local entropies]\label{lem:local}
+Let $\eta>0$ and $\Ent(Q\,|\,\gamma)\le\eta D$, and let $Q_x$ be the law of $\Pi_xf$ under $Q$.
+\begin{itemize}
+\item[(a)] $\avg_x\Ent(Q_x\,|\,\gamma_d)\le d\,\eta$.
+\item[(b)] If $\Phi:\R^d\to[0,\infty)$ is measurable and $\theta>0$, then $\avg_x\E_Q\Phi(\Pi_xf)\le\frac1\theta\bigl(d\,\eta+\log\int e^{\theta\Phi}d\gamma_d\bigr)$.
+\item[(c)] If $0<p<1$ and $A\subset\R^d$ is measurable with $\gamma_d(A)\le p$, then $\avg_xQ\{\Pi_xf\in A\}\le\frac2{\log(1/p)}\bigl(d\,\eta+\sqrt p\bigr)$.
+\item[(d)] $\E_Q|f|^2\le(4\eta+2)D$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) Let $W,b,Z$ be as in \eqref{eq:foe}. Then $\Pi_xZ_t=\Pi_xW_t+\int_0^t\Pi_xb_sds$, and $\Pi_xW$ is a standard Brownian motion in $\R^d$ with respect to the same filtration. So $\Ent(Q_x\,|\,\gamma_d)\le\frac12\E\int_0^1|\Pi_xb_t|^2dt$. Take the average over $x$ and use \eqref{eq:av} and \eqref{eq:foe}. (b) follows from (a) and \eqref{eq:gibbs}. (c) Take $\Phi=\one_A$ and $\theta=\frac12\log\frac1p$ in (b); $\log\int e^{\theta\Phi}d\gamma_d\le\log(1+pe^\theta)\le\sqrt p$. (d) By \eqref{eq:gibbs} with $\theta=\frac14$, $\E_Q|f|^2\le4(\eta D+\log\E_\gamma e^{|f|^2/4})=4(\eta D+\frac D2\log2)$.
+\end{proof}
+
+The next proposition is the main tool. If $|F|\le M$, then by Lemma~\ref{lem:local}(a) and Pinsker's inequality the means of $\avg_xF(\Pi_xf)$ under $Q$ and under $\gamma$ differ by at most $M\sqrt{2d\eta}$. If $F$ is homogeneous of degree zero and is first smoothed a little, there is a bound that is linear in $\eta$, apart from a term that is small for large $n$.
+
+\begin{proposition}[second-order entropy inequality]\label{prop:second}
+Let $F:\R^d\to\R$ be a Borel function with $|F|\le M$ and $F(t\ba)=F(\ba)$ for all $\ba\in\R^d$ and all real $t\ne0$. Let $0<s_0\le\frac12$ and
+\[
+\bar F(\ba)=\int F(\ba+\sqrt{s_0}\,\mathbf z)\,d\gamma_d(\mathbf z)\quad(\ba\in\R^d),\qquad\Phi(u)=\avg_x\bar F(\Pi_xu)\quad(u\in\cH).
+\]
+If $\eta>0$ and $\Ent(Q\,|\,\gamma)\le\eta D$, then, with $\tau$ from Lemma~\ref{lem:tau},
+\[
+|\E_Q\Phi(f)-\E_\gamma\Phi(f)|\le CM\sqrt{\log(2/s_0)}\,\bigl(d\,\eta+\sqrt{\eta D\tau}\,\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+Let $W,b,Z$ be as in \eqref{eq:foe}, let $G$ be a standard Gaussian vector in $\cH$, and for $0\le t\le1$ let $\sigma_t=1-t+s_0$ and
+\[
+\Phi_t(u)=\E\,\Phi(u+\sqrt{1-t}\,G)=\avg_xF_t(\Pi_xu),\qquad F_t(\ba)=\int F(\ba+\sqrt{\sigma_t}\,\mathbf z)\,d\gamma_d(\mathbf z).
+\]
+Since $\sigma_t\ge s_0$, these functions are smooth in $(t,\ba)$ and $(t,u)$, their derivatives of each positive order are bounded, and $\partial_t\Phi_t+\frac12\Delta\Phi_t=0$. Moreover, $\Phi_1=\Phi$ and $\Phi_0(0)=\E_\gamma\Phi(f)$.
+
+\emph{Bounds for the derivatives.} The tensor $\nabla^jF_t(\ba)$ has the entries $\sigma_t^{-j/2}\int F(\ba+\sqrt{\sigma_t}\,\mathbf z)H_{i_1\dots i_j}(\mathbf z)\,d\gamma_d(\mathbf z)$ with the Hermite polynomials $H_{i_1\dots i_j}$ of order $j$. The sum of the squares of these integrals is $j!$ times the squared norm of the component of order $j$ in the Hermite expansion of $\mathbf z\mapsto F(\ba+\sqrt{\sigma_t}\,\mathbf z)$. Hence
+\begin{equation}\label{eq:der}
+\|\nabla^jF_t(\ba)\|_{\HS}\le\sqrt{j!}\,\sigma_t^{-j/2}M\qquad(j=1,2,3).
+\end{equation}
+We have $\nabla\Phi_t(u)=\avg_x\Pi_x^*\nabla F_t(\Pi_xu)$ and $\nabla^2\Phi_t(u)=\avg_x\Pi_x^*\nabla^2F_t(\Pi_xu)\Pi_x$, and for $v\in\cH$ the derivative of $\nabla^2\Phi_t(u)$ in the direction $v$ is $\nabla^3\Phi_t(u)[v]=\avg_x\Pi_x^*(\nabla^3F_t(\Pi_xu)[\Pi_xv])\Pi_x$. By Lemma~\ref{lem:av}, \eqref{eq:der} and \eqref{eq:av}
+\begin{align}
+|\nabla^2\Phi_t(u)v|^2&\le\frac dD\,\avg_x\frac{2M^2}{\sigma_t^2}|\Pi_xv|^2=\frac{2M^2}{\sigma_t^2}\,\frac{d^2}{D^2}\,|v|^2,\label{eq:d2}\\
+\|\nabla^3\Phi_t(u)[v]\|_{\HS}^2&\le\frac dD\,\avg_x\frac{6M^2}{\sigma_t^3}|\Pi_xv|^2=\frac{6M^2}{\sigma_t^3}\,\frac{d^2}{D^2}\,|v|^2.\label{eq:d3}
+\end{align}
+The full tensor of order three is $\nabla^3\Phi_t(u)=\avg_x(\Pi_x^*)^{\otimes3}T_x$ with $T_x=\nabla^3F_t(\Pi_xu)$, so
+\begin{equation}\label{eq:d3full}
+\|\nabla^3\Phi_t(u)\|_{\HS}^2=\avg_x\avg_y\bigl\langle T_x,(\Pi_x\Pi_y^*)^{\otimes3}T_y\bigr\rangle\le\frac{6M^2}{\sigma_t^3}\,\tau .
+\end{equation}
+
+\emph{The start.} $\nabla\Phi_0(0)=0$ and $\nabla^2\Phi_0(0)=0$. Indeed, $F_0$ is even, so $\nabla F_0(0)=0$. The operator $\nabla^2\Phi_0(0)=\avg_x\Pi_x^*\nabla^2F_0(0)\Pi_x$ is symmetric and commutes with the action of $SO(3)$. So it is a multiple of the identity, and its trace is
+\[
+\tr\nabla^2F_0(0)=\frac1{\sigma_0}\int F(\sqrt{\sigma_0}\,\mathbf z)(|\mathbf z|^2-d)\,d\gamma_d(\mathbf z)=\frac1{\sigma_0}\int F(\mathbf z)(|\mathbf z|^2-d)\,d\gamma_d(\mathbf z)=0,
+\]
+because $F(\mathbf z)$ depends only on $\mathbf z/|\mathbf z|$, which is independent of $|\mathbf z|$ under $\gamma_d$, and $\int|\mathbf z|^2d\gamma_d=d$.
+
+\emph{Along the drift.} Let $y_1(t)=\E|\nabla\Phi_t(Z_t)|^2$ and $y_2(t)=\E\|\nabla^2\Phi_t(Z_t)\|_{\HS}^2$. All derivatives of $\Phi_t$ satisfy the same backward heat equation. So It\^o's formula gives
+\[
+d\,\nabla\Phi_t(Z_t)=\nabla^2\Phi_t(Z_t)\,dZ_t,\qquad d\,\nabla^2\Phi_t(Z_t)=\nabla^3\Phi_t(Z_t)[dZ_t],\qquad dZ_t=dW_t+b_t\,dt,
+\]
+and for almost every $t$
+\[
+y_1'=y_2+2\,\E\langle\nabla\Phi_t,\nabla^2\Phi_t\,b_t\rangle,\qquad y_2'=\E\|\nabla^3\Phi_t\|_{\HS}^2+2\,\E\langle\nabla^2\Phi_t,\nabla^3\Phi_t[b_t]\rangle_{\HS},
+\]
+where the derivatives of $\Phi_t$ are taken at $Z_t$. We use the following elementary fact: \emph{if $y\ge0$ is absolutely continuous and $y'\le\alpha+2\beta\sqrt y$ with integrable $\alpha,\beta\ge0$, then $\sqrt{y(t)}\le(y(0)+\int_0^t\alpha)^{1/2}+\int_0^t\beta$.} (Let $\kappa>0$ and $\rho(t)=(\kappa+y(0)+\int_0^t\alpha)^{1/2}+\int_0^t\beta$. Then $(\rho^2)'\ge\alpha+2\beta\rho$, so $w=y-\rho^2$ satisfies $w'\le\frac{2\beta}{\sqrt y+\rho}w$ and $w(0)=-\kappa$; hence $w<0$. Let $\kappa\to0$.) Let $e(t)=\E|b_t|^2$, so $\int_0^1e\,dt\le2\eta D$. By \eqref{eq:d3full}, \eqref{eq:d3} and the Cauchy--Schwarz inequality the fact applies to $y_2$ with $\alpha=6M^2\tau\sigma_t^{-3}$ and $\beta=\sqrt6M\frac dD\sigma_t^{-3/2}e(t)^{1/2}$. Since $\int_0^t\sigma_s^{-3}ds\le\frac12\sigma_t^{-2}$ and $y_2(0)=0$,
+\[
+\sqrt{y_2(t)}\le\frac{\sqrt3M\sqrt\tau}{\sigma_t}+\sqrt6M\,\frac dD\Bigl(\frac1{2\sigma_t^2}\Bigr)^{1/2}(2\eta D)^{1/2},\qquad\text{so}\qquad y_2(t)\le\frac{CM^2}{\sigma_t^2}\Bigl(\tau+\frac{d^2\eta}D\Bigr).
+\]
+By \eqref{eq:d2} the fact applies to $y_1$ with $\alpha=y_2$ and $\beta=\sqrt2M\frac dD\sigma_t^{-1}e(t)^{1/2}$. Since $\int_0^t\sigma_s^{-2}ds\le\sigma_t^{-1}$ and $y_1(0)=0$, we get in the same way
+\[
+y_1(t)\le\frac{CM^2}{\sigma_t}\Bigl(\tau+\frac{d^2\eta}D\Bigr).
+\]
+Finally, $d\Phi_t(Z_t)=\langle\nabla\Phi_t(Z_t),dW_t+b_t\,dt\rangle$, $Z_0=0$ and $\int_0^1\sigma_t^{-1}dt\le\log(2/s_0)$. Therefore
+\[
+|\E_Q\Phi(f)-\E_\gamma\Phi(f)|=\Bigl|\int_0^1\E\langle\nabla\Phi_t(Z_t),b_t\rangle\,dt\Bigr|\le\Bigl(\int_0^1y_1\,dt\Bigr)^{1/2}(2\eta D)^{1/2}
+\]
+is at most $CM\bigl(\log(2/s_0)\,(\tau+d^2\eta/D)\,\eta D\bigr)^{1/2}$, and the claim follows.
+\end{proof}
+
+\begin{remark}
+The homogeneity of $F$ was used only for $\nabla\Phi_0(0)=0$ and $\nabla^2\Phi_0(0)=0$. If $F$ is only bounded and even, then $\nabla^2\Phi_0(0)=\frac\varpi DI$ with $\varpi=\int\bar F(\mathbf z)(|\mathbf z|^2-d)\,d\gamma_d(\mathbf z)$, so $y_2(0)=\varpi^2/D$, and the same proof gives the inequality with the additional term $C\sqrt\eta\,|\varpi|$ on the right side.
+\end{remark}
+
+\section{Nodal lines of a given size}\label{s:local}
+
+In this section $\eta_0\in(0,e^{-1}]$ is an absolute constant, which will be decreased a few times. We always assume that
+\begin{equation}\label{eq:stand}
+\begin{gathered}
+0<\eta\le\eta_0,\qquad n\ge\eta^{-12},\qquad\Ent(Q\,|\,\gamma)\le\eta D,\qquad\ell=\log(1/\eta)\ge1,\\
+L\in\{L_0,2L_0,4L_0,\dots\},\qquad L\le2/\eta .
+\end{gathered}
+\end{equation}
+Here $L_0$ is the power of $2$ with $\ell\le L_0<2\ell$; all nodal lines of diameter up to $L_0$ are treated together. The choice $Q=\gamma$ is allowed. If $\eta_0$ is small, then $L_0\le1/\eta$, and $L$ is at most a small multiple of $\nu$.
+
+\subsection{Local functionals}
+Let $\chi:[0,\infty)\to[0,1]$ be equal to $1$ on $[0,1]$ and to $0$ on $[2,\infty)$, and linear on $[1,2]$. Let $\chi_{L_0}=\chi(\cdot/L_0)$ and $\chi_L=\chi(\cdot/L)-\chi(2\,\cdot/L)$ for $L>L_0$. Then $0\le\chi_L\le1$, $\chi_L$ vanishes outside $(\frac L2,2L)$ if $L>L_0$ and outside $[0,2L_0)$ if $L=L_0$, and
+\begin{equation}\label{eq:part}
+\sum_{L\le L_1}\chi_L=\chi(\cdot/L_1),
+\end{equation}
+where the sum is over the powers of $2$ from $L_0$ up to a power of two $L_1\ge L_0$. For a Jordan curve $\Gamma\subset X$ let
+\[
+w_\Gamma^L(x)=\frac{(1-\dist(x,\Gamma)/L)_+}{\int_X(1-\dist(z,\Gamma)/L)_+dz}.
+\]
+The integral is at least $cL^2$. So $0\le w_\Gamma^L\le C/L^2$, $\int_Xw_\Gamma^Ldx=1$, and $w_\Gamma^L(x)=0$ if $\dist(x,\Gamma)\ge L$.
+
+For $x\in X$ and $u\in\cH$ let
+\[
+\psi_x^L(u)=\sum_\Gamma\chi_L(\diam\Gamma)\,w_\Gamma^L(x)
+\]
+if $u$ is regular on the closed ball $\bar B(x,3L+2)$, where the sum is over the components $\Gamma$ of $\{u=0\}$ that are contained in $B(x,3L)$; they are smooth Jordan curves. If $u$ is not regular on this ball, let $\psi_x^L(u)=0$. A Jordan curve $\Gamma$ with $\chi_L(\diam\Gamma)w_\Gamma^L(x)\neq0$ is automatically contained in $B(x,3L)$. Hence, if $u$ is regular on $X$,
+\begin{equation}\label{eq:count}
+\int_X\psi_x^L(u)\,dx=\sum_\Gamma\chi_L(\diam\Gamma),
+\end{equation}
+where the sum is over all nodal lines of $u$. By Lemma~\ref{lem:basic}(d),
+\begin{equation}\label{eq:psibd}
+0\le\psi_x^L(u)\le C .
+\end{equation}
+Moreover, $\psi_{gx}^L(gu)=\psi_x^L(u)$ for $g\in SO(3)$ and $\psi_x^L(tu)=\psi_x^L(u)$ for real $t\ne0$.
+
+\begin{lemma}[stability]\label{lem:stab}
+Let $0<\beta\le\frac14$ and $u,v\in\cH$, and suppose that $|u|+|\nabla u|\ge\beta$ and $|v|+|\nabla v|\le\beta^4$ on $\bar B(x,3L+2)$. Then $|\psi_x^L(u+v)-\psi_x^L(u)|\le C\beta$.
+\end{lemma}
+
+\begin{proof}
+Let $\bar B=\bar B(x,3L+2)$ and $u_s=u+sv$, $0\le s\le1$. If $|u_s|\le\frac\beta4$ at a point of $\bar B$, then there $|\nabla u|\ge\beta-\frac\beta4-\beta^4$ and $|\nabla u_s|\ge\frac\beta2$. So $u_s$ is regular on $\bar B$. Consider the differential equation
+\[
+z'(s)=-\frac{v\,\nabla u_s}{|\nabla u_s|^2}(z(s)).
+\]
+Its right side is smooth near $\{u_s=0\}\cap\bar B$ and is at most $2\beta^3\le\frac1{32}$ there. If $u(z(0))=0$, then $u_s(z(s))=0$ as long as $z(s)\in\bar B$. So the solutions that start in $\{u=0\}\cap\bar B(x,3L+1)$ exist for $0\le s\le1$, and $z(0)\mapsto z(1)$ is a continuous injective map $\Lambda$ into $\{u+v=0\}$ that moves points by at most $2\beta^3$. Solving the equation backwards we see that $\{u+v=0\}\cap\bar B(x,3L+\frac12)$ is contained in the image of $\Lambda$. Let $\Gamma$ be a component of $\{u=0\}$ in $B(x,3L+\frac12)$. Then $\Gamma'=\Lambda(\Gamma)$ is a Jordan curve in $\{u+v=0\}$. Since this set is a one-dimensional manifold near $\Gamma'$, $\Gamma'$ is one of its components. In the same way every component of $\{u+v=0\}$ in $B(x,3L)$ is of the form $\Lambda(\Gamma)$ with a component $\Gamma$ of $\{u=0\}$ in $B(x,3L+\frac12)$. Hence
+\[
+\psi_x^L(u+v)-\psi_x^L(u)=\sum_{\Gamma}\Bigl(\chi_L(\diam\Gamma')w_{\Gamma'}^L(x)-\chi_L(\diam\Gamma)w_\Gamma^L(x)\Bigr),
+\]
+where the sum is over the components $\Gamma$ of $\{u=0\}$ in $B(x,3L+\frac12)$. By Lemma~\ref{lem:basic}(d) there are at most $CL^2$ of them. The diameters of $\Gamma$ and $\Gamma'$ differ by at most $4\beta^3$, their distances to any point by at most $2\beta^3$. The functions $\chi_L$ and $(1-\cdot/L)_+$ have Lipschitz constants at most $3/L$. The integral in the definition of $w_\Gamma^L$ is at least $cL^2$, and it changes by at most $CL^2\cdot\beta^3/L$. So each term of the sum is at most $C\beta^3L^{-3}$, and the sum is at most $C\beta^3/L$.
+\end{proof}
+
+In particular, $\psi_x^L$ is continuous on the open set of all $u\in\cH$ that are regular on $\bar B(x,3L+2)$, and it is a Borel function on $\cH$.
+
+\subsection{The number of nodal lines of size \texorpdfstring{$L$}{L}}
+
+\begin{lemma}\label{lem:jensen}
+There is an absolute constant $J$ such that for every $L>L_0$ there are $J$ equivariant families of geodesics $\mathbf c_j=\mathbf c_j^{(x,e)}:\R\to X$, parametrized by arc length, with $q_j=\mathbf c_j(0)\in B(x,4L)$ and the following property. For all $u\in\cH\setminus\{0\}$
+\[
+\psi_x^L(u)\le\frac C{L^2}\bigl(L+T_x(u)\bigr),\quad T_x(u)=\sum_{j=1}^J\bigl(\log^+S_j(u)+\log^-|u(q_j)|\bigr),\quad S_j(u)=e^{-16L}\sup_{t\in\C,\,|t|\le16L}|u(\mathbf c_j(t))| .
+\]
+Here $u(\mathbf c_j(t))$, $t\in\C$, denotes the entire function that extends $t\mapsto u(\mathbf c_j(t))$, $t\in\R$. Moreover, $\avg_xS_j(u)^2\le CL^2|u|^2/D$.
+\end{lemma}
+
+\begin{proof}
+The lines $\{y_1=\frac{iL}4\}$ and $\{y_2=\frac{iL}4\}$, $|i|\le12$, cut the disc $\{|y|<3L\}\subset\R^2$ into pieces of diameter at most $\frac{\sqrt2}4L$. In the normal coordinates given by the frame $(x,e)$ let $\mathbf c_j$ be the geodesics of $X$ that start at the points of these lines nearest to the origin, in the direction of these lines. Since $L/\nu$ is small, the arcs $\mathbf c_j([-8L,8L])$ are so close to the lines that they cut $B(x,3L)$ into pieces of diameter less than $\frac L2$. So every connected set in $B(x,3L)$ of diameter larger than $\frac L2$ meets one of these arcs.
+
+The function $h_j(t)=u(\mathbf c_j(t))$ is a trigonometric polynomial in $t/\nu$ and extends to an entire function. If $h_j(0)\ne0$, then by Jensen's formula it has at most
+\[
+\frac1{\log2}\log\frac{\sup_{|t|\le16L}|h_j(t)|}{|h_j(0)|}\le C\bigl(L+\log^+S_j(u)+\log^-|u(q_j)|\bigr)
+\]
+zeros in $\{|t|\le8L\}$. The curves $\Gamma$ in the sum for $\psi_x^L(u)$ with $\chi_L(\diam\Gamma)\ne0$ are disjoint, and each of them contains the point $\mathbf c_j(t)$ for a zero $t\in[-8L,8L]$ of some $h_j$. So there are at most $C(L+T_x(u))$ of them, and each contributes at most $C/L^2$. If $h_j(0)=0$ for some $j$, then $T_x(u)=\infty$ and nothing is to be proved.
+
+For $t\in\C$ let $k_t\in\cH\otimes\C$ be the analytic continuation of $K(\mathbf c_j(t),\cdot)$ from real to complex $t$. Then $h_j(t)=\langle u,\overline{k_t}\rangle$. Since $\langle K(\mathbf c_j(t),\cdot),K(\mathbf c_j(t'),\cdot)\rangle=P_n(\cos\frac{t-t'}\nu)$ for real $t,t'$, we get $|k_t|^2=P_n(\cos\frac{t-\bar t}\nu)\le e^{2|\im t|}$ by \eqref{eq:laplace}. By \eqref{eq:schur}, $\avg_x|h_j(t)|^2\le e^{2|\im t|}|u|^2/D$. Since $|h_j|^2$ is subharmonic, $S_j(u)^2\le e^{-32L}\frac1\pi\int_{|t|\le16L+1}|h_j(t)|^2dt$, where $dt$ is the area measure on $\C$. The average of the right side is at most $CL^2|u|^2/D$.
+\end{proof}
+
+\begin{lemma}[large values]\label{lem:cut}
+There is an absolute constant $A$ such that, with $M=A$ for $L=L_0$, $M=A/L$ for $L>L_0$, and $\hat\psi_x^L=\min(\psi_x^L,M)$,
+\[
+\E_Q\avg_x\bigl(\psi_x^L(f)-\hat\psi_x^L(f)\bigr)\le C\eta .
+\]
+\end{lemma}
+
+\begin{proof}
+For $L=L_0$ we have $\hat\psi_x^L=\psi_x^L$ if $A$ is at least the constant in \eqref{eq:psibd}. Let $L>L_0$, so $L\ge2\ell$, let $C_2$ be the constant in the first inequality of Lemma~\ref{lem:jensen}, and let $A\ge12JC_2$. If $\psi_x^L>M$, then $L+T_x>\frac A{C_2}L$, hence $T_x\ge\frac A{2C_2}L\ge L$ and $\psi_x^L-\hat\psi_x^L\le2C_2L^{-2}\,T_x\one\{T_x\ge6JL\}$. Since $T_x$ is a sum of $2J$ terms $T_{x,i}\ge0$, we have
+\[
+T_x\one\{T_x\ge6JL\}\le2J\sum_iT_{x,i}\one\{T_{x,i}\ge3L\}.
+\]
+Consider the terms $\log^-|f(q_j)|$. The point $q_j$ is uniformly distributed on $X$ if $(x,e)$ is a random frame, and $f(q_j)$ is the mode of order $0$ of $f$ at $q_j$. So Lemma~\ref{lem:local}(b) with $K=0$, $\theta=\frac12$ and $\Phi(z)=\log^-|z|\,\one\{\log^-|z|\ge3L\}$ gives
+\[
+\E_Q\avg_x\log^-|f(q_j)|\,\one\{\log^-|f(q_j)|\ge3L\}\le2\Bigl(\eta+\int_{|z|\le e^{-3L}}|z|^{-1/2}d\gamma_1(z)\Bigr)\le2\bigl(\eta+2e^{-3L/2}\bigr)\le6\eta ,
+\]
+because $L\ge\ell$. Consider the terms $\log^+S_j$. If $S\ge e^{3L}$, then $\log S\le S\le e^{-3L}S^2$. By Lemmas~\ref{lem:jensen} and~\ref{lem:local}(d)
+\[
+\E_Q\avg_x\log^+S_j(f)\,\one\{\log^+S_j(f)\ge3L\}\le e^{-3L}\,\frac{CL^2\,\E_Q|f|^2}D\le CL^2e^{-3L}\le Ce^{-\ell}=C\eta .\qedhere
+\]
+\end{proof}
+
+\subsection{Reduction to few modes}
+Let $C_3$ be a large absolute constant and
+\[
+K=\lceil C_3L\rceil,\qquad d=2K+1,\qquad\beta=\eta^{10},\qquad s_0=\beta^9,\qquad\bar B=\bar B(x,3L+2).
+\]
+By \eqref{eq:stand}, $K\le C/\eta\le n$ if $\eta_0$ is small. For $\ba\in\R^d$ let $u_\ba=\Pi_x^*\ba\in\cH$, and define
+\[
+F(\ba)=\hat\psi_x^L(u_\ba),\qquad\bar F(\ba)=\int F(\ba+\sqrt{s_0}\,\mathbf z)\,d\gamma_d(\mathbf z).
+\]
+By equivariance $F$ does not depend on the frame. It is a Borel function, $0\le F\le M$, and $F(t\ba)=F(\ba)$ for real $t\ne0$. We write $f=u_{\Pi_xf}+f_{>K}$; so $f_{>K}$ is the sum of the terms $a_k(f)Y_k$ with $|k|>K$. Let
+\[
+\cN=\Bigl\{\ba\in\R^d:\ \min_{\bar B}\bigl(|u_\ba|+|\nabla u_\ba|\bigr)<\beta\Bigr\}.
+\]
+This set does not depend on the frame either.
+
+\begin{lemma}\label{lem:few}
+If $C_3$ is large and $\eta_0$ is small, then the following holds.
+\begin{itemize}
+\item[(a)] $\E_Q\avg_x\sup_{\bar B}(|f_{>K}|+|\nabla f_{>K}|)^2\le C\,64^{-K}$.
+\item[(b)] $\gamma_d(\cN)\le\eta^5$.
+\item[(c)] If $\ba\notin\cN$, then $|\bar F(\ba)-F(\ba)|\le C\eta$.
+\item[(d)] $\E_Q\avg_x|\hat\psi_x^L(f)-\bar F(\Pi_xf)|\le C\eta$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) If $C_3$ is large, Lemma~\ref{lem:high} applies on $\bar B$ and on $B(x,3L+4)$ to all $k$ with $|k|>K$. So the supremum in (a) is at most $\sum_{|k|>K}8^{-|k|}|a_k(f)|$, and its square is at most $\sum_{|k|>K}8^{-|k|}\cdot\sum_{|k|>K}8^{-|k|}|a_k(f)|^2$. By \eqref{eq:av} and Lemma~\ref{lem:local}(d), $\E_Q\avg_x|a_k(f)|^2=\E_Q|f|^2/D\le C$.
+
+(b) Let $\ba$ have the law $\gamma_d$. Then $u_\ba$ has the law of $f-f_{>K}$ under $\gamma$, and $f-f_{>K}$ and $f_{>K}$ are independent. So $\E u_\ba(z)^2\le1$ for all $z\in X$. Let $z\in B(x,3L+4)$. The covariance matrix of $(f(z),\sqrt2\,\nabla f(z))$ is the identity by Lemma~\ref{lem:gauss}(a), and that of $(f_{>K}(z),\sqrt2\,\nabla f_{>K}(z))$ has a norm of at most $C\sum_{|k|>K}64^{-|k|}\le\frac12$ by Lemma~\ref{lem:high}. So $(u_\ba(z),\nabla u_\ba(z))$ has a density bounded by $C$.
+
+Let $\cN'$ be the event that $|\nabla u_\ba|+|\nabla^2u_\ba|>\eta^{-1}$ at some point of $B(x,3L+3)$. We cover this ball by at most $CL^2$ balls $B(z_i,1)$. Let $m_i=|B(z_i,3)|$. By Jensen's inequality
+\[
+\E\exp\Bigl(\frac1{4m_i}\int_{B(z_i,3)}u_\ba^2\,dz\Bigr)\le\frac1{m_i}\int_{B(z_i,3)}\E e^{u_\ba(z)^2/4}dz\le2 .
+\]
+With Lemma~\ref{lem:basic}(a) we get $\P(\cN')\le CL^2e^{-c\eta^{-2}}$. Let $\ba\in\cN$ and suppose that $\cN'$ does not occur. Take a net in $B(x,3L+3)$ of at most $CL^2(\beta\eta)^{-2}$ points such that every point of $\bar B$ has a distance of at most $\beta\eta$ from the net. Then $|u_\ba|\le2\beta$ and $|\nabla u_\ba|\le2\beta$ at some point of the net. The probability of this is at most $CL^2(\beta\eta)^{-2}\cdot\beta^3\le C\eta^{-4}\beta=C\eta^6$. So $\gamma_d(\cN)\le C\eta^6+C\eta^{-2}e^{-c\eta^{-2}}\le\eta^5$.
+
+(c) If $\sqrt{s_0}\,(|u_{\mathbf z}|+|\nabla u_{\mathbf z}|)\le\beta^4$ on $\bar B$, then $|F(\ba+\sqrt{s_0}\,\mathbf z)-F(\ba)|\le C\beta$ by Lemma~\ref{lem:stab}, since taking the minimum with $M$ does not increase differences. Otherwise the difference is at most $M$. As in (b), the $\gamma_d$-measure of the exceptional set of $\mathbf z$ is at most $CL^2\exp(-c\beta^8/s_0)=CL^2\exp(-c\eta^{-10})$. So $|\bar F(\ba)-F(\ba)|\le C\beta+CML^2\exp(-c\eta^{-10})\le C\eta$.
+
+(d) Let $\ba=\Pi_xf$. If $\ba\notin\cN$ and $|f_{>K}|+|\nabla f_{>K}|\le\beta^4$ on $\bar B$, then by Lemma~\ref{lem:stab} and (c)
+\[
+|\hat\psi_x^L(f)-\bar F(\ba)|\le|\hat\psi_x^L(u_\ba+f_{>K})-\hat\psi_x^L(u_\ba)|+|F(\ba)-\bar F(\ba)|\le C\eta .
+\]
+In all other cases the left side is at most $M$. So by (a), Chebyshev's inequality, (b) and Lemma~\ref{lem:local}(c) with $p=\eta^5$ the left side of (d) is at most
+\[
+C\eta+M\,\avg_xQ\{\Pi_xf\in\cN\}+CM\beta^{-8}64^{-K}\le C\eta+\frac{2M}{5\ell}\bigl(d\eta+\eta^{5/2}\bigr)+CA\,\eta^{-80}64^{-K}.
+\]
+Here $d\le CL$ and $ML\le2A\ell$, so the second term is at most $C\eta$. Since $L\ge\ell$, the third one is at most $\eta$ if $C_3$ is large.
+\end{proof}
+
+\begin{proposition}\label{prop:scale}
+Under the assumptions \eqref{eq:stand}, $\bigl|\E_Q\avg_x\psi_x^L(f)-\E_\gamma\avg_x\psi_x^L(f)\bigr|$ is at most $C\ell^{3/2}\eta$ if $L=L_0$, and at most $C\ell^{1/2}\eta$ if $L>L_0$.
+\end{proposition}
+
+\begin{proof}
+By Lemmas~\ref{lem:cut} and~\ref{lem:few}(d), used for $Q$ and for $\gamma$, we can replace $\psi_x^L(f)$ by $\bar F(\Pi_xf)$; the error is at most $C\eta$. Then we apply Proposition~\ref{prop:second}. Here $\log(2/s_0)\le C\ell$. Moreover, $Md\le C\ell$ if $L=L_0$, and $Md\le C$ if $L>L_0$; this gives the main term. By Lemma~\ref{lem:tau} and $K\le C/\eta$ we have $D\tau\le C\eta^{-9/2}n^{-1/2}\le C\eta^{3/2}\le\eta$. So $M\sqrt\ell\sqrt{\eta D\tau}\le CM\sqrt\ell\,\eta\le C\ell^{1/2}\eta$.
+\end{proof}
+
+\section{Proofs of Theorems~\ref{thm:ent} and~\ref{thm:upper}}\label{s:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ent}]
+Let $\eta\le\eta_0$, $n\ge\eta^{-12}$ and $\Ent(Q\,|\,\gamma)\le\eta D$, and let $L_1$ be the power of $2$ with $\frac1\eta\le L_1<\frac2\eta$. By Lemma~\ref{lem:gauss}(b), $f$ is regular on $X$ almost surely with respect to $\gamma$, hence also with respect to $Q$. By Lemma~\ref{lem:basic}(c), $N(f)\le Cn^2$ if $f$ is regular on $X$, so the means are finite. By \eqref{eq:count} and \eqref{eq:part}
+\[
+N(f)=\sum_{L_0\le L\le L_1}\int_X\psi_x^L(f)\,dx+N_>(f),\qquad N_>(f)=\sum_\Gamma\Bigl(1-\chi\Bigl(\frac{\diam\Gamma}{L_1}\Bigr)\Bigr),
+\]
+where $\Gamma$ runs over the nodal lines of $f$. A closed curve of diameter larger than $L_1$ has a length larger than $2L_1$. So $0\le N_>(f)\le\len(\{f=0\})/(2L_1)\le C\eta n^2$ by Lemma~\ref{lem:basic}(b). The mean of $\int_X\psi_x^L(f)dx$ is $|X|$ times the mean of $\avg_x\psi_x^L(f)$, and $|X|\le Cn^2$. So Proposition~\ref{prop:scale} gives
+\[
+|\E_QN-\E_\gamma N|\le Cn^2\Bigl(\ell^{3/2}\eta+\sum_{L_0<L\le L_1}\ell^{1/2}\eta\Bigr)+C\eta n^2\le C\ell^{3/2}\eta\,n^2,
+\]
+because there are at most $C\ell$ powers of $2$ up to $L_1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:upper}]
+Let $\eta=c_2\,\eps\log^{-3/2}(1/\eps)$, where $c_2>0$ is an absolute constant. If $c_2$ is small and $\eps_0$ is small depending on $c_2$, then $\eta\le\eta_0$, and the right side of the inequality in Theorem~\ref{thm:ent} is at most $\frac\eps4n^2$. Let $\mathcal A$ be one of the two events $\{N(f)>(a+\eps)n^2\}$ and $\{N(f)<(a-\eps)n^2\}$, and suppose that $\gamma(\mathcal A)>e^{-\eta D}$. The law $Q=\gamma(\,\cdot\,|\,\mathcal A)$ has the relative entropy $\log(1/\gamma(\mathcal A))<\eta D$. So $|\E_QN-\E_\gamma N|\le\frac\eps4n^2$ for $n\ge n_1(\eta)$. On the other hand, $|\E_QN-an^2|\ge\eps n^2$, and $|\E_\gamma N-an^2|\le\frac\eps4n^2$ if $n$ is large. This is a contradiction. Hence $\gamma(\mathcal A)\le e^{-\eta D}\le e^{-\eta n}$ for both events and $n\ge n_0(\eps)$.
+\end{proof}
+
+\begin{remark}[The range of $n$]\label{rem:threshold}
+The proof shows that one can take $n_1(\eta)=\eta^{-12}$ in Theorem~\ref{thm:ent}. (All conditions on $n$ in Section~\ref{s:local} follow from $n\ge\eta^{-12}$ and $\eta\le\eta_0$.) The number $n_0(\eps)$ in Theorem~\ref{thm:upper} depends in addition on the rate of the convergence $\E N(f_n)/n^2\to a$, for which \cite{NS09} gives no estimate. If $a$ is replaced by $\E N(f_n)/n^2$, the convergence is not needed, and the proof gives
+\[
+\P\bigl\{|N(f_n)-\E N(f_n)|>\eps n^2\bigr\}\le2\exp\Bigl(-\frac{c\,\eps}{\log^{3/2}(1/\eps)}\,n\Bigr)\qquad(0<\eps\le\eps_0,\ n\ge\eps^{-13}).
+\]
+\end{remark}
+
+\section{The lower bound}\label{s:lower}
+
+\subsection{Counting nodal domains by area}
+We count nodal domains by integrating the reciprocal of their area, as one counts clusters in percolation theory. Let $u\in\cH$ be regular on $X$. For $x\in X$ with $u(x)\ne0$ let $\Omega_x(u)$ be the nodal domain that contains $x$, and for $R\ge1$ let
+\[
+F_x^R(u)=\frac{\chi(\diam\Omega_x(u)/R)}{|\Omega_x(u)|}.
+\]
+By Lemma~\ref{lem:basic}(c), $0\le F_x^R\le1/c_0$.
+
+\begin{lemma}\label{lem:area}
+If $u\in\cH$ is regular on $X$ and $1\le R\le\nu$, then
+\[
+0\le N(u)+1-\int_XF_x^R(u)\,dx\le1+\frac{C_4n^2}R
+\]
+with an absolute constant $C_4$.
+\end{lemma}
+
+\begin{proof}
+The number of nodal domains is $N(u)+1$, and $\int_XF_x^R(u)dx=\sum_\Omega\chi(\diam\Omega/R)$, where the sum is over the nodal domains of $u$. So the difference is $\sum_\Omega(1-\chi(\diam\Omega/R))$. It is between $0$ and the number of nodal domains of diameter larger than $R$. Each nodal line belongs to the boundary of exactly two nodal domains. So by Lemma~\ref{lem:basic}(b) at most $Cn^2/R$ nodal domains have a boundary of length at least $R$. It remains to show that at most one nodal domain $\Omega$ with $\len(\partial\Omega)<R$ has a diameter larger than $R$. Let $\Gamma_1,\dots,\Gamma_k$ be the components of $\partial\Omega$ and $l_i$ their lengths, $\sum_il_i<R\le\nu$. A closed curve of length $l<\nu$ is contained in a closed ball of radius $l/4$. (Let $q$ and $q'$ be two points that halve the curve, let $m$ be the midpoint of a shortest arc from $q$ to $q'$, and compare a point $z$ of the curve with its image $z'$ under the rotation by $\pi$ about $m$. Since $\dist(z,m)\le\dist(z,q)+\dist(q,m)\le\frac34l<\frac\pi2\nu$, we have $2\dist(z,m)=\dist(z,z')\le\dist(z,q)+\dist(q,z')=\dist(z,q)+\dist(q',z)\le l/2$.) Let $B_i\supset\Gamma_i$ be such a ball. The set $X\setminus B_i$ is connected; let $U_i$ be the component of $X\setminus\Gamma_i$ that does not contain $X\setminus B_i$. Then $U_i\subset B_i$ and $|U_i|\le|B_i|\le l_i^2$. If $\Omega\subset U_i$ for some $i$, then $\diam\Omega\le l_i/2<R$. Otherwise $\Omega$ does not meet the closed discs $\bar U_i$. Since the boundaries of these discs are disjoint and $|U_i|+|U_j|<|X|$, any two of the discs are disjoint or one contains the other. So the complement of their union is connected; it contains $\Omega$ and does not meet $\partial\Omega$. Hence it is equal to $\Omega$, and $|\Omega|\ge|X|-\sum_il_i^2>|X|-\nu^2>\frac12|X|$. This can happen for one $\Omega$ only.
+\end{proof}
+
+We need the same functional in the plane. Let $\bD=\{y\in\R^2:|y|<3R\}$. For a continuous function $U$ on $\bar\bD$ with $U(0)\ne0$ let $\Omega_0(U)$ be the component of $\{y\in\bD:U(y)\ne0\}$ that contains $0$, and let
+\[
+F^R(U)=\frac{\chi(\diam\Omega_0(U)/R)}{\max(|\Omega_0(U)|,c_0)}\,;
+\]
+if $U(0)=0$, let $F^R(U)=0$. We have $0\le F^R\le1/c_0$.
+
+\begin{lemma}\label{lem:cont}
+Let $U$ be a $C^1$ function in a neighbourhood of $\bar\bD$ that is regular on $\bar\bD$, and let $U(0)\ne0$. If $U_j\to U$ uniformly on $\bar\bD$, then $F^R(U_j)\to F^R(U)$.
+\end{lemma}
+
+\begin{proof}
+Let $U(0)>0$. For $t<U(0)$ let $\Omega^t$ be the component of $\{y\in\bD:U(y)>t\}$ that contains $0$; so $\Omega^0=\Omega_0(U)$. If $\sup_\bD|U_j-U|<t<U(0)$, then $\Omega^t\subset\Omega_0(U_j)\subset\Omega^{-t}$. The sets $\Omega^t$ increase to $\Omega^0$ as $t\downarrow0$. So $|\Omega^t|\to|\Omega^0|$ and $\diam\Omega^t\to\diam\Omega^0$.
+
+Suppose first that the closure of $\Omega^0$ is contained in $\bD$. Then $\partial\Omega^0$ consists of finitely many $C^1$ curves on which $U=0$ and $\nabla U\ne0$. So for every small $\delta>0$ the function $U$ is negative on the set $\{y:\dist(y,\Omega^0)=\delta\}\subset\bD$. By compactness it is less than $-t$ there for some $t>0$, and then $\Omega^{-t}\subset\{y:\dist(y,\Omega^0)<\delta\}$. Therefore $|\Omega_0(U_j)|\to|\Omega^0|$ and $\diam\Omega_0(U_j)\to\diam\Omega^0$, and the claim follows. If the closure of $\Omega^0$ contains a point with $|y|=3R$, then $\diam\Omega^0\ge3R$, and $\diam\Omega_0(U_j)\ge\diam\Omega^t>2R$ for a suitable $t>0$ and all large $j$. So $F^R(U)=0=F^R(U_j)$ for large $j$.
+\end{proof}
+
+\subsection{The change of the law}
+Let $0<\vr\le1$ and $b>0$. Fix a frame $(x_0,e_0)$ and call $x_0$ the north pole. Let $Y_m=Y_m^{(x_0,e_0)}$, $|m|\le n$. The angle $\varphi$ is the longitude, which increases to the east. Let $\cH_\vr\subset\cH$ be the space of the real functions in the span of the $Y_m$ with $|m|\ge n\cos\vr$, and let $\mathcal P_\vr$ be the orthogonal projection to it. Then
+\begin{equation}\label{eq:dim}
+\mathfrak d:=\dim\cH_\vr\le2(n-n\cos\vr+1)\le\vr^2n+2 .
+\end{equation}
+Let $\xi$ be a centred Gaussian vector in $\cH$ with the covariance operator $b\,\mathcal P_\vr$, independent of $f\sim\gamma$. We study $f+\xi$.
+
+For $x\in X$, different from the two poles, let $\vt\in(-\frac\pi2,\frac\pi2)$ be the latitude of $x$, and let $e$ be the unit vector at $x$ that points to the east. For $u\in\cH$ and $y\in\bar\bD$ we write $\hat u_x(y)=u(\exp_x(y))$ in the normal coordinates of the frame $(x,e)$. Let $\omega_\theta=(\cos\theta,\sin\theta)$, let $J_0$ be the Bessel function of order $0$, and let $g$ be the random plane wave, that is, the stationary Gaussian field on $\R^2$ with the covariance
+\[
+\E g(y)g(y')=J_0(|y-y'|)=\frac1{2\pi}\int_0^{2\pi}e^{i\langle y-y',\omega_\theta\rangle}d\theta .
+\]
+
+\begin{lemma}[local limits]\label{lem:limit}
+Let $\vr,b,R$ and $\vt\in(-\frac\pi2,\frac\pi2)$ be fixed. As $n\to\infty$, the fields $\hat f_x+\hat\xi_x$ at the points $x$ of latitude $\vt$ converge in law in $C(\bar\bD)$ to $g+\xi_\vt$. Here $\xi_\vt$ is a stationary Gaussian field on $\R^2$, independent of $g$, with the covariance
+\[
+\E\xi_\vt(y)\xi_\vt(y')=\frac b{2\pi}\int_{\{\theta\in[0,2\pi):\,|\cos\theta|\ge\cos\vr/\cos\vt\}}e^{i\langle y-y',\omega_\theta\rangle}d\theta ;
+\]
+so $\xi_\vt=0$ if $|\vt|\ge\vr$. Moreover, $\E F_x^R(f+\xi)\to\E F^R(g+\xi_\vt)$.
+\end{lemma}
+
+\begin{proof}
+Let $y,y'\in\R^2$, $z=\exp_x(y)$ and $z'=\exp_x(y')$. By the Mehler--Heine formula \cite[Theorem~8.1.1]{Sze75}, $P_n(\cos\frac t\nu)\to J_0(t)$, locally uniformly in $t$. Since $X$ is asymptotically flat on bounded sets, $\E f(z)f(z')=K(z,z')\to J_0(|y-y'|)$. Consider the complex measure
+\[
+\mu_n^{z,z'}=\sum_{|m|\le n}Y_m(z)\overline{Y_m(z')}\,\delta_{m/n}
+\]
+on $[-1,1]$. By \eqref{eq:add} and the Cauchy--Schwarz inequality its total variation is at most $1$. Let $t\in\R$, and let $z_t$ be the image of $z$ under the rotation by the angle $t/n$ to the east; so $Y_m(z_t)=e^{imt/n}Y_m(z)$. In the normal coordinates at $x$ this rotation tends to the translation by $t\cos\vt\,(1,0)$, uniformly on bounded sets. So \eqref{eq:add} gives
+\[
+\int e^{its}d\mu_n^{z,z'}(s)=K(z_t,z')\to J_0(|y-y'+t\cos\vt\,(1,0)|)=\frac1{2\pi}\int_0^{2\pi}e^{i\langle y-y',\omega_\theta\rangle}e^{it\cos\vt\cos\theta}d\theta .
+\]
+The linear combinations of the functions $e^{its}$ are dense in $C([-1,1])$. Hence $\mu_n^{z,z'}$ converges weakly to the image $\mu^{z,z'}$ of the measure $\frac1{2\pi}e^{i\langle y-y',\omega_\theta\rangle}d\theta$ under the map $\theta\mapsto\cos\vt\cos\theta$. The positive measure $\mu^{z,z}$ has no atoms. So $\mu_n^{z,z}(I)$ is small for large $n$ if $I$ is a short interval about $\cos\vr$ or $-\cos\vr$. Since $|\mu_n^{z,z'}|(I)\le(\mu_n^{z,z}(I)\,\mu_n^{z',z'}(I))^{1/2}$, the same is true of $|\mu_n^{z,z'}|(I)$. Therefore
+\[
+\E\xi(z)\xi(z')=b\,\mu_n^{z,z'}(\{|s|\ge\cos\vr\})\to b\,\mu^{z,z'}(\{|s|\ge\cos\vr\}),
+\]
+which is the covariance of $\xi_\vt$. So the finite-dimensional distributions converge. The variance of $(f+\xi)(z)$ is at most $1+b$ for all $z\in X$. So by Lemma~\ref{lem:basic}(a) the mean of $\sup|\nabla(f+\xi)|^2$ over $B(x,3R+1)$ is bounded uniformly in $n$, and the laws of $\hat f_x+\hat\xi_x$ on $C(\bar\bD)$ are tight. This proves the convergence in law.
+
+In the normal coordinates distances and areas in $B(x,3R)$ change by factors $1+O(R^2/\nu^2)$. If $\Omega_x(u)$ is not contained in $B(x,\frac52R)$, then $F_x^R(u)=0=F^R(\hat u_x)$, since both diameters are at least $2R$. Otherwise $\Omega_0(\hat u_x)$ is the image of $\Omega_x(u)$ in the normal coordinates. Since $|\Omega_x(u)|\ge c_0$, it follows that $|F_x^R(u)-F^R(\hat u_x)|\le C_Rn^{-2}$ for all $u\in\cH$ that are regular on $X$ with $u(x)\ne0$, if $n$ is large. The function $F^R$ is bounded, and it is a Borel function on $C(\bar\bD)$, since $|\Omega_0(U)|$ and $\diam\Omega_0(U)$ are lower semicontinuous functions of $U$. The field $g+\xi_\vt$ is smooth, and at each point its value and its gradient have a covariance matrix that is at least the diagonal matrix with the entries $1,\frac12,\frac12$. So almost surely $(g+\xi_\vt)(0)\ne0$, and $g+\xi_\vt$ is regular on $\bar\bD$ by the argument of Lemma~\ref{lem:gauss}(b). Now the last claim follows from Lemma~\ref{lem:cont} and the convergence in law.
+\end{proof}
+
+The next lemma says that in most of the band $\{|\vt|<\vr\}$ the field $g+\xi_\vt$ has large nodal domains.
+
+\begin{lemma}\label{lem:band}
+For every $\kappa\in(0,1)$ there are $A\ge1$, $R_0\ge4$ and $\vr_0\in(0,1]$ such that, if $0<\vr\le\vr_0$ and $b=A^2/\vr$,
+\[
+\E F^R(g+\xi_\vt)\le\kappa\qquad\text{for all }R\ge R_0\text{ and }|\vt|\le(1-\kappa)\vr .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\alpha=\arccos(\cos\vr/\cos\vt)$. Then $0<\alpha\le\vr$ and
+\[
+\frac{\alpha^2}2\ge1-\cos\alpha\ge\cos\vt-\cos\vr=2\sin\frac{\vr+\vt}2\,\sin\frac{\vr-\vt}2\ge\frac2{\pi^2}(\vr^2-\vt^2)\ge\frac{2\kappa\vr^2}{\pi^2}.
+\]
+The set $\{|\cos\theta|\ge\cos\alpha\}$ consists of two arcs of half-length $\alpha$ about $0$ and $\pi$. So we can write $\xi_\vt(y)=\re(e^{iy_1}\zeta(y))$ with
+\[
+\zeta(y)=\int_{-\alpha}^\alpha e^{i(y_1(\cos\theta-1)+y_2\sin\theta)}\,d\mathbf w(\theta),
+\]
+where $\mathbf w$ is a complex Gaussian white noise with $\E|d\mathbf w|^2=\frac{2b}\pi d\theta$ and $\E(d\mathbf w)^2=0$. Put $Z=\zeta(0)$. It is a rotationally invariant complex Gaussian variable with $\E|Z|^2=\frac{4b\alpha}\pi\ge c\sqrt\kappa\,A^2$, so $\P\{|Z|\le t\}\le Ct^2\kappa^{-1/2}A^{-2}$ for $t>0$.
+
+Let $R\ge R_0\ge4$ and $T\ge1$. Since $|\cos\theta-1|$ and $|\sin\theta|$ are at most $\vr$ on $[-\alpha,\alpha]$, the variances of $\zeta-Z$ and of the derivatives of $\zeta$ of order $1$, $2$ and $3$ are at most $C(R_0)\,b\alpha\vr^2\le C(R_0)A^2\vr^2$ in $\{|y|\le R_0+1\}$. By Sobolev's inequality
+\[
+\P\Bigl\{\sup_{|y|\le R_0}(|\zeta-Z|+|\nabla\zeta|)>T\Bigr\}\le C(R_0)\,\frac{A^2\vr^2}{T^2}.
+\]
+Suppose that $|Z|\ge80T$, $\sup_{|y|\le R_0}(|g|+|\nabla g|)\le T$ and $\sup_{|y|\le R_0}(|\zeta-Z|+|\nabla\zeta|)\le T$. Then
+\[
+U:=g+\xi_\vt=|Z|\bigl(\cos(y_1+\theta_0)+h(y)\bigr),\qquad|h|+|\nabla h|\le\tfrac1{20}\quad\text{on }\{|y|\le R_0\},
+\]
+where $\theta_0$ is the argument of $Z$. We claim that $|\Omega_0(U)|\ge2R_0$. Let $U(0)>0$; the other case is the same. Then $\cos\theta_0>-\frac1{20}$. So there is $s\in(-2,2)$ with $\cos(s+\theta_0)=1$ and $|s|\le\frac\pi2+\frac1{10}$. On the segment from $(0,0)$ to $(s,0)$ the function $\cos(y_1+\theta_0)$ increases to $1$. Where it is at least $\frac1{10}$, $U$ is positive. On the initial part, where it is between $-\frac1{20}$ and $\frac1{10}$, its derivative in the direction of $(s,0)$ is at least $\frac9{10}$. So $U$ increases there, starting from $U(0)>0$. Hence $U>0$ on the whole segment. Moreover, $U>0$ on the rectangle $\{|y_1-s|\le1,\ |y_2|\le R_0/2\}$, because $\cos1>\frac1{20}$; this rectangle is contained in $\{|y|\le R_0\}$ since $9+\frac14R_0^2\le R_0^2$. So the rectangle is a subset of $\Omega_0(U)$, its area is $2R_0$, and the claim follows. Therefore
+\[
+\E F^R(g+\xi_\vt)\le\frac1{2R_0}+\frac1{c_0}\Bigl(\P\Bigl\{\sup_{|y|\le R_0}(|g|+|\nabla g|)>T\Bigr\}+\frac{CT^2}{\sqrt\kappa A^2}+C(R_0)\frac{A^2\vr^2}{T^2}\Bigr).
+\]
+Given $\kappa$ we choose first $R_0$, then $T$, then $A$ and then $\vr_0$ such that the right side is at most $\kappa$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:lower}}
+Let $\kappa\in(0,1)$ be an absolute constant with $4\pi\kappa(1+1/c_0)\le\frac a4$; here we use that $a>0$. Let $A$, $R_0$ and $\vr_0$ be given by Lemma~\ref{lem:band}. Let $\eps$ be small, $\vr=16\eps/a\le\vr_0$, $b=A^2/\vr$ and $R=C_4/\eps$; so $R\ge R_0$ for small $\eps$.
+
+\emph{The mean of $N(f+\xi)$.} We apply Lemma~\ref{lem:area} to $f+\xi$. This is almost surely regular on $X$, since its law is absolutely continuous with respect to $\gamma$. By Lemma~\ref{lem:limit} and dominated convergence
+\begin{equation}\label{eq:mean}
+\limsup_{n\to\infty}\frac{\E N(f+\xi)}{n^2}\le2\pi\int_{-\pi/2}^{\pi/2}\E F^R(g+\xi_\vt)\cos\vt\,d\vt+\eps .
+\end{equation}
+Similarly, with $\xi=0$ and $\int_XF_x^R(f)dx\le N(f)+1$, we get $4\pi\,\E F^R(g)\le\lim\E N(f_n)/n^2=a$. In \eqref{eq:mean} we use this bound for $|\vt|\ge\vr$, where $\xi_\vt=0$, Lemma~\ref{lem:band} for $|\vt|\le(1-\kappa)\vr$, and the bound $1/c_0$ for $(1-\kappa)\vr<|\vt|<\vr$. The right side of \eqref{eq:mean} is at most
+\[
+a(1-\sin\vr)+4\pi\kappa\vr+\frac{4\pi\kappa\vr}{c_0}+\eps\le a-\frac{a\vr}2+\frac{a\vr}4+\eps=a-3\eps .
+\]
+So $\E N(f+\xi)\le(a-2\eps)n^2$ for $n\ge n_0(\eps)$. Let $\mathcal S=\{u\in\cH:N(u)<(a-\eps)n^2\}$, and let $\gamma'$ be the law of $f+\xi$. Since $N\ge0$, Markov's inequality gives
+\[
+\gamma'(\mathcal S)\ge1-\frac{a-2\eps}{a-\eps}\ge\frac\eps a .
+\]
+
+\emph{Back to $\gamma$.} $\gamma'$ is the centred Gaussian law with the covariance operator $I+b\mathcal P_\vr$. So
+\[
+\frac{d\gamma}{d\gamma'}(u)=(1+b)^{\mathfrak d/2}e^{-b\,q(u)/2}\ge e^{-b\,q(u)/2},\qquad q(u)=\frac{|\mathcal P_\vr u|^2}{1+b},
+\]
+and $q$ has the $\chi^2$-law with $\mathfrak d$ degrees of freedom under $\gamma'$. Let $s=4\mathfrak d+4\log(2a/\eps)$. Then $\gamma'\{q>s\}\le e^{-s/4}\int e^{q/4}d\gamma'=e^{-s/4}2^{\mathfrak d/2}\le\frac\eps{2a}$. Therefore
+\[
+\gamma(\mathcal S)\ge e^{-bs/2}\bigl(\gamma'(\mathcal S)-\gamma'\{q>s\}\bigr)\ge\frac\eps{2a}\exp\bigl(-2b\,(\mathfrak d+\log(2a/\eps))\bigr).
+\]
+By \eqref{eq:dim}, $b\,\mathfrak d\le A^2\vr n+2A^2/\vr$. Since $\eps$, $\vr$ and $b$ are fixed, the right side is at least $e^{-3A^2\vr n}=e^{-48A^2\eps n/a}$ for $n\ge n_0(\eps)$. This proves Theorem~\ref{thm:lower}. \qed
+
+\begin{remark}\label{rem:sharp}
+The relative entropy of $\gamma'$ with respect to $\gamma$ is $\frac{\mathfrak d}2(b-\log(1+b))\le\frac12b\,\mathfrak d\le A^2\vr n$ for large $n$, and the proof shows that the mean of $N$ under $\gamma'$ is smaller than $\E N(f_n)$ by at least $c\,\vr n^2$. So for small $\eta$ and large $n$ there is a law $Q$ with $\Ent(Q\,|\,\gamma)\le\eta D$ and $|\E_QN-\E N(f_n)|\ge c\,\eta n^2$, and Theorem~\ref{thm:ent} is sharp up to the logarithm.
+\end{remark}
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem[AW15]{AW15}
+R.~Adamczak, P.~Wolff, \emph{Concentration inequalities for non-Lipschitz functions with bounded derivatives of higher order}, Probab. Theory Related Fields \textbf{162} (2015), no.~3--4, 531--586.
+
+\bibitem[BCG17]{BCG17}
+S.~G.~Bobkov, G.~P.~Chistyakov, F.~G\"otze, \emph{Second-order concentration on the sphere}, Commun. Contemp. Math. \textbf{19} (2017), no.~5, 1650058.
+
+\bibitem[BMR20]{BMR20}
+D.~Beliaev, S.~Muirhead, A.~Rivera, \emph{A covariance formula for topological events of smooth Gaussian fields}, Ann. Probab. \textbf{48} (2020), no.~6, 2845--2893. Numbering of results as in arXiv:1811.08169.
+
+\bibitem[CCE09]{CCE09}
+E.~A.~Carlen, D.~Cordero-Erausquin, \emph{Subadditivity of the entropy and its relation to Brascamp--Lieb type inequalities}, Geom. Funct. Anal. \textbf{19} (2009), no.~2, 373--405.
+
+\bibitem[Eld18]{Eld18}
+R.~Eldan, \emph{Gaussian-width gradient complexity, reverse log-Sobolev inequalities and nonlinear large deviations}, Geom. Funct. Anal. \textbf{28} (2018), no.~6, 1548--1596.
+
+\bibitem[EMN94]{EMN94}
+T.~Erd\'elyi, A.~P.~Magnus, P.~Nevai, \emph{Generalized Jacobi weights, Christoffel functions, and Jacobi polynomials}, SIAM J. Math. Anal. \textbf{25} (1994), no.~2, 602--614; erratum, \textbf{25} (1994), no.~5, 1461.
+
+\bibitem[F\"ol86]{Foe86}
+H.~F\"ollmer, \emph{Time reversal on Wiener space}, in: Stochastic processes---mathematics and physics (Bielefeld, 1984), Lecture Notes in Math., vol.~1158, Springer, Berlin, 1986, pp.~119--129.
+
+\bibitem[GMPPS25]{GMPPS25}
+L.~Gass, D.~Marinucci, G.~Peccati, F.~Pistolato, M.~Stecconi, \emph{Universal cancellations in uniform random waves}, preprint, arXiv:2512.17076, 2025.
+
+\bibitem[Iva26]{Iva26}
+Curated by Paata Ivanisvili, \emph{Exponential concentration of the number of nodal domains of random spherical harmonics: from $\varepsilon^{15}$ to $\varepsilon^{3+\gamma}$}, companion preprint, 2026.
+
+\bibitem[Leh13]{Leh13}
+J.~Lehec, \emph{Representation formula for the entropy and functional inequalities}, Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{49} (2013), no.~3, 885--899. Numbering of results as in arXiv:1006.3028.
+
+\bibitem[McA26]{McA26}
+M.~McAuley, \emph{Limit theorems for non-local functionals of smooth Gaussian fields via quasi-association}, preprint, arXiv:2601.04002, 2026.
+
+\bibitem[NS09]{NS09}
+F.~Nazarov, M.~Sodin, \emph{On the number of nodal domains of random spherical harmonics}, Amer. J. Math. \textbf{131} (2009), no.~5, 1337--1357. Numbering of results as in arXiv:0706.2409.
+
+\bibitem[NS10]{NS10}
+F.~Nazarov, M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the International Congress of Mathematicians, Vol.~III, Hindustan Book Agency, New Delhi, 2010, pp.~1450--1484.
+
+\bibitem[Pri26]{Pri26}
+M.~E.~Lakshmi Priya, \emph{Concentration for the nodal component count of Gaussian Laplace eigenfunctions}, Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{62} (2026), no.~3, 1926--1968. Numbering of results as in arXiv:2012.10302.
+
+\bibitem[Roz17]{Roz17}
+Y.~Rozenshein, \emph{The number of nodal components of arithmetic random waves}, Int. Math. Res. Not. IMRN (2017), no.~22, 6990--7027. Numbering of results as in arXiv:1604.00638.
+
+\bibitem[Sze75]{Sze75}
+G.~Szeg\H{o}, \emph{Orthogonal polynomials}, fourth ed., American Mathematical Society Colloquium Publications, vol.~23, American Mathematical Society, Providence, RI, 1975.
+
+\bibitem[Vil68]{Vil68}
+N.~J.~Vilenkin, \emph{Special functions and the theory of group representations}, Translations of Mathematical Monographs, vol.~22, American Mathematical Society, Providence, RI, 1968.
+
+\end{thebibliography}
+
+\end{document}

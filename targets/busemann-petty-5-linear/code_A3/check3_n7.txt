@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+n=7, 152 certificates
+(S): smallest eigenvalue of the matrices (l<=3000, and T1) after scaling to unit diagonal: 3.96e-06
+(P): largest value of Psi at random admissible points, certificates with c1>1: -5.33e-06; with c1=1: largest value of Psi/((rho-1)^2+(b-1)^2+(c-1)^2): -7.97e-02
+(i): body 0, rho in [0.984,1.190]: least E Psi over all certificates 5.19e-05
+(i): body 1, rho in [0.880,1.002]: least E Psi over all certificates 3.18e-06
+(i): body 2, rho in [0.803,1.024]: least E Psi over all certificates 1.63e-04
+(i): body 3, rho in [0.589,1.127]: least E Psi over all certificates 4.94e-03
+(i): body 4, rho in [0.991,1.054]: least E Psi over all certificates 2.25e-05
+(i): body 5, rho in [0.980,1.128]: least E Psi over all certificates 1.84e-05

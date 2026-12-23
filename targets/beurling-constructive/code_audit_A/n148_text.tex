@@ -1,0 +1,134 @@
+% Curated by Paata Ivanisvili
+% Text for the N148 sheet from hostile audit A of targets/beurling-constructive/constructor_A.md (md5 01ab6959ccebb53d1e9fe9a3ce8f2540).
+% Only macros of the sheet are used. Every statement that is not marked OPTIONAL is a statement of constructor_A.md (with the corrections of the
+% audit) that passed this audit, or a statement of the literature that was checked in the source.
+% LABEL = current label of the target; the disclosure sentence and the line "Audit record" are to be set by the coordinator.
+
+% ======================================================================================================================
+% (i) HEADER LINE (replaces "\textbf{Our progress:} No progress yet.")
+% ======================================================================================================================
+\textbf{Our progress:} LABEL; partly solved --- a proof of Beurling's theorem by constructive methods, for arbitrary sequences, and a quantitative
+version that is sharp for level sets of measure $\pi$ and, for small level sets, sharp only uniformly in the sequence; a form that is sharp for
+each sequence remains open --- see the section \emph{Our progress} below.
+
+% ======================================================================================================================
+% (ii) NEW ITEM for the section "Previous results", to be placed before the item "Why the status is UNCLEAR"
+% ======================================================================================================================
+\item \textbf{Regular sequences.} Under a regularity condition on $(e_n)$ the ``if'' part is older than Beurling's theorem. Bernstein
+\cite[Section~7]{Ber24} proved, by weighted polynomial approximation on the real axis, that $f$ is determined on the whole segment by its value and
+the values of its derivatives at one point if $E_n(f)<1/\varphi(n)$ for all $n$, where $\varphi(x)=\prod_j(1+x^2/\beta_j^2)$ and
+$\sum_j1/\beta_j=\infty$. He considered it probable that the divergence of $\int^\infty x^{-2}\log\varphi(x)\,dx$ is the only condition that is needed
+\cite[p.~410]{Ber24}. Mandelbrojt \cite{Man35} proved the corresponding theorem for Fourier series with coefficients $O(e^{-p(n)})$, where $tp'(t)$
+increases to $\infty$ and $\int^\infty t^{-2}p(t)\,dt=\infty$. A smooth function that vanishes on a set of positive measure has a zero of infinite
+order, so these theorems contain the ``if'' part for such sequences.
+
+% ======================================================================================================================
+% (iii) SECTION (replaces the section "Our progress")
+% ======================================================================================================================
+\section{Our progress}
+\textbf{Partial answer.} The first request of \cite[\S6.1]{BNS} is answered: Beurling's theorem has a short proof, for arbitrary sequences, that uses
+only Bernstein's inequality, Taylor's formula and Remez's inequality. The same proof gives a quantitative version. For level sets of measure $\pi$ it
+is sharp for every sequence. For small level sets it is sharp only among the bounds that hold for all sequences at once. A form that is sharp for
+each sequence remains open.
+
+\smallskip\noindent\emph{Setting.} We work on the circle $\mathbb T=\R/2\pi\Z$. Here $E_n(f)$ is the error of best uniform approximation of
+$f\in C(\mathbb T)$ by trigonometric polynomials of degree at most $n$, $\|\cdot\|$ is the maximum norm and $|E|$ is Lebesgue measure. Let $n_0\ge1$ be
+an integer and let $5\le\lambda_{n_0}\le\lambda_{n_0+1}\le\cdots\le\infty$ be \emph{any} nondecreasing sequence. For $5\le\Lambda\le\infty$ put
+\[
+S(\Lambda)=\sum_{n\ge n_0}\frac{\min(\lambda_n,\Lambda,n)}{n^2}.
+\]
+We call $f\in C(\mathbb T)$ \emph{admissible} if $\|f\|=1$ and $E_n(f)\le e^{-\lambda_n}$ for all $n\ge n_0$.
+
+\begin{quote}
+\textbf{Theorem.} There is an absolute constant $C$ such that the following holds for all $n_0$, $(\lambda_n)$ and $\Lambda$ as above.
+\begin{itemize}
+\item[(1)] If $f$ is admissible and $|f|\le e^{-\Lambda}$ on a measurable set $E$ with $|E|>0$, then
+\[
+S(\Lambda)\le C+C\log\log\frac C{|E|}\qquad\text{and}\qquad \min(\lambda_n,\Lambda)\le C\,n\log\frac C{|E|}\quad(n\ge n_0).
+\]
+\item[(2)] If $S(\Lambda)\le\frac1{10}$, there is an admissible $f$ with $|f|\le e^{-\Lambda}$ on $\{\frac\pi2\le|x|\le\pi\}$.
+\item[(3)] For every $\delta\in(0,\frac1{13}]$ there are $n_0$, $(\lambda_n)$ and an admissible $f$ such that $f=0$ on a set of measure $2\delta$ and
+$S(\infty)\ge\log\log\frac1\delta$.
+\end{itemize}
+\end{quote}
+
+\noindent The first bound in (1) says that $|\{|f|\le e^{-\Lambda}\}|\le C'\exp\bigl(-e^{c'S(\Lambda)}\bigr)$ with absolute constants $C',c'>0$. The
+second bound contains Remez's inequality ($\lambda_n=\infty$ for $n\ge n_0$), and its dependence on $|E|$ is best possible: $f(x)=\cos^{2n}(x/2)$ is a
+trigonometric polynomial of degree $n$ with $|f|\le(\delta/2)^{2n}$ for $|x-\pi|\le\delta$.
+
+\smallskip\noindent\emph{The interval.} If $f\in C[-1,1]$, then $x\mapsto f(\cos x)$ is an even function on $\mathbb T$ with the same approximation
+errors (trigonometric and algebraic, respectively), and the functions in (2) and (3) are even. So the theorem holds for $C[-1,1]$ and algebraic
+polynomials, with $[-1,0]$ in (2) and with the set $[-1,-\cos\delta]$, whose measure is at least $\delta^2/3$, in (3).
+
+\smallskip\noindent\emph{Beurling's theorem.} Let $1\ge e_n\downarrow0$ and $\ell_n=\log\frac1{e_n}$. Suppose that $\sum\ell_n/n^2=\infty$ and that some
+$f\in\mathcal F_{\{e_n\}}$ vanishes on a set of positive measure. Then (1) with $\Lambda=\infty$, applied to $f/\|f\|$ and
+$\lambda_n=\ell_n-\log\frac1{\|f\|}\ge\frac12\ell_n$ for large $n$, gives $\sum\min(\ell_n,n)/n^2<\infty$. This is impossible. If $\ell_n\le n$ for all large
+$n$, it contradicts the assumption. If $\ell_n>n$ for infinitely many $n$, then for each of them the indices $k\in[n,2n]$ contribute at least
+$\sum_{k=n}^{2n}n/k^2>\frac14$. Now suppose that $\sum\ell_n/n^2<\infty$. Take $\lambda_n=\max(\ell_n,5)$ and $n_0$ so large that $S(\infty)\le\frac1{10}$. For the function $f$ of (2) with $\Lambda=\infty$, the function
+$t\mapsto e_{n_0}f(\arccos t)$ belongs to $\mathcal F_{\{e_n\}}$ and vanishes on $[-1,0]$.
+
+\smallskip\noindent\emph{Proof in brief.} (1) \emph{Spreading.} Let $P$ be a trigonometric polynomial of degree at most $n$ with $|P|\le2$, and let
+$|P|\le e^{-\mu}$ on an arc $I$ with $|I|\le c\mu/n$. We compare $P$ on the concentric arc $3I$ with its Taylor polynomial $Q$ of degree about $\mu/5$ at
+the centre of $I$. By Bernstein's inequality $|P-Q|\le2e^{-\mu}$ on $3I$, and by Remez's inequality $Q$ grows from $I$ to $3I$ at most by the factor
+$e^{\mu/2}$. Hence $|P|\le5e^{-\mu/2}$ on $3I$.
+
+\emph{Levels.} The second bound in (1) is Remez's inequality for the polynomial of best approximation. So $m_n=\min(\lambda_n,\Lambda)$ is finite. Let
+$\mu_k=5\cdot4^k$, let $N_k$ be the first $n$ with $m_n\ge\mu_k$ (if there is one), and $q_k=\min(\mu_k/N_k,1)$. Let $P_k$ be the best approximation of $f$ of
+degree $N_k$; then $|f-P_k|\le e^{-\mu_k}$. Suppose that $|f|\le9e^{-\mu_{k+1}/2}$ on an arc $S$. Since $\mu_{k+1}=4\mu_k$, we have $|P_k|\le2e^{-\mu_k}$ on
+$S$, and spreading gives $|f|\le9e^{-\mu_k/2}$ on the arc that is longer than $S$ by $cq_k$ at both ends. The factor $2$ that is lost in the exponent is
+regained by the factor $4$ between the levels. As $\|f\|=1$, the arcs never cover the circle, so the sum of $q_k$ over these levels is at most an absolute
+constant. If $|S|$ is small compared with $q_k$, we can use the lemma only on $S$ itself, with $3I$ replaced by a longer arc, and get an arc of length at
+least $cq_k^{1/4}|S|^{3/4}$. An arc to start with, of length $c(|E|)q_k$, is found at every level by averaging. Therefore each dyadic interval
+$(2^{-i-1},2^{-i}]$ contains the numbers $q_k$ of at most $C+C\log\log\frac C{|E|}$ levels of this second kind. So $\sum_kq_k\le C+C\log\log\frac C{|E|}$, and
+$S(\Lambda)\le C+C\sum_kq_k$.
+
+(2) If $\lambda_n\le\Lambda$ for all $n$, then $f$ is an infinite convolution of normalized indicator functions of the intervals $[-e/\xi_j,e/\xi_j]$,
+$j\ge1$, divided by its maximum. Here $\xi_j$ is the first $n\ge n_0$ with $2m_n+3\log n>j-1$. The sum of the numbers $e/\xi_j$ is less than $\pi/2$,
+because $S(\Lambda)\le\frac1{10}$, and the $k$-th Fourier coefficient of the convolution is at most $e^{-2m_k}k^{-3}$ for $k\ge n_0$. Otherwise we take the Fourier
+partial sum of the convolution of degree $N-1$, where $N$ is the first $n$ with $\lambda_n>\Lambda$. (3) $f(x)=\cos^{2j}(x/2)(1-\chi(x))$, where $\chi$ is a
+cut-off function with $\chi=1$ for $|x-\pi|\le\delta$ and $\chi=0$ for $|x-\pi|\ge2\delta$. Then $E_n(f)\le\delta^{2j}$ for $n\ge j=n_0$, and already the
+indices $j\le n\le2j\log\frac1\delta$ give the bound for $S(\infty)$. Full proofs: \texttt{targets/beurling-constructive/constructor\_A.md}.
+
+\smallskip\noindent\emph{In which sense this is sharp.}
+\begin{itemize}
+\item \emph{Level sets of measure $\pi$.} For every sequence $(\lambda_n)$, an admissible $f$ with $|f|\le e^{-\Lambda}$ on a set of measure $\pi$ exists if
+$S(\Lambda)\le\frac1{10}$, and does not exist if $S(\Lambda)>C''$, where $C''$ is an absolute constant.
+\item \emph{Small level sets.} By (3) the double logarithm in (1) cannot be replaced by a function of $|E|$ of smaller order if the bound is to hold for all
+sequences. In (3) the sequence depends on $\delta$.
+\item \emph{Individual sequences.} For a given sequence and $|E|\to0$, (1) is in general far from sharp. If $\lambda_n=\beta n$, $0<\beta\le1$ (real-analytic functions), the
+first bound in (1) gives only that $\log\frac1{|E|}$ is at least of the order $\Lambda^{\beta/C}$, whereas the order $\Lambda$ is known. More generally, let
+the largest minorant of $(\lambda_n)$ that is convex as a function of $\log n$ satisfy the divergence condition. Then $f$ belongs to a quasianalytic
+Denjoy--Carleman class, and \cite[Theorem~B]{NSV} gives $\log\frac1{|E|}\ge c\Lambda$ for large $\Lambda$, with $c>0$ depending on the sequence. If
+$E_{n_j}(f)\le e^{-\beta n_j}$ with $n_{j+1}/n_j\to\infty$, then \cite[Theorem~A]{BNS} is stronger than (1) as $j\to\infty$. The source finds the estimate that
+follows from Beurling's proof essentially weaker than these two theorems. The bound (1) does not contain them either; this is why we call the answer to
+the second request partial.
+\end{itemize}
+
+% OPTIONAL (Section 7 of the audit; proved there, not covered by the blind reconstruction), as a further item of the list above:
+% \item \emph{A refinement.} Let $\beta=\sup_{n\ge n_0}\min(\lambda_n,\Lambda,n)/n\le1$. The same proof gives $S(\Lambda)\le C+C\beta\log\log\frac C{|E|}$, because
+% $q_k\le\beta$ for all $k$. For every value of $\beta$ the dependence on $|E|$ is best possible: if $\lambda_n=\beta n$, $n_0\ge5/\beta$ and
+% $f(x)=\cos^{2n_0}(x/2)$, then $|f|\le e^{-\Lambda}$ for $|x-\pi|\le\delta$ with $\Lambda=2n_0\log\frac2\delta$, and $S(\Lambda)\ge\beta\log\log\frac1\delta$. One may
+% also start the sum at any $n_1\ge n_0$, with the supremum over $n\ge n_1$. For $\lambda_n=\beta n$ this improves the order $\Lambda^{\beta/C}$ to $\Lambda^{1/C}$.
+% (If this item is used, replace "$\Lambda^{\beta/C}$" in the item "Individual sequences" by "$\Lambda^{1/C}$ (with the refinement below)".)
+
+\smallskip\noindent\emph{Credit and novelty.} The spreading step is a variant of the polynomial spreading lemma of \cite[\S2]{BNS}, which goes back to
+Nadirashvili; there $|P|\le e^{-\delta n}$ with $\delta$ bounded from below, here $\mu/n$ may tend to $0$. The idea to add up the lengths of the steps is
+that of Bang's proof of the Denjoy--Carleman theorem, see \cite[\S2]{NSV}. The truncated sequence $\min(\lambda_n,n)$ occurs in Beurling's proof, which we
+know from \cite[Section~VII.B.2--3]{Koo}. The construction in (2) is standard. For regular sequences other proofs of the ``if'' part by constructive or
+real-variable methods were known (see Section~\ref{sec:prev}, and Bang's proof in \cite[\S2]{NSV}). For $L^2$ functions whose Fourier transform is small
+with respect to a weight with a convexity property, a quantitative uniqueness theorem was proved by Jaye and Mitkovski \cite{JM} by means of
+\cite[Theorem~B]{NSV}. The constructive proof for arbitrary sequences, the first bound in (1), and its sharpness (2), (3) are new as far as we can tell.
+
+\smallskip\noindent\emph{What remains.} A quantitative version that is sharp for each sequence and for level sets of all sizes; it would have to contain
+\cite[Theorem~A]{BNS} and \cite[Theorem~B]{NSV}. A constructive proof of Beurling's more general theorem, in which polynomials are replaced by functions that
+are analytic on one side of the interval.
+
+% The coordinator adds here the standard disclosure sentence and the audit record.
+
+% ======================================================================================================================
+% (iv) BIBLIOGRAPHY ENTRIES THAT THE SHEET DOES NOT HAVE YET
+% ======================================================================================================================
+\bibitem{Ber24} S.~Bernstein, \emph{Le probl\`eme de l'approximation des fonctions continues sur tout l'axe r\'eel et l'une de ses applications}, Bull.\ Soc.\ Math.\ France \textbf{52} (1924), 399--410, DOI 10.24033/bsmf.1059.
+\bibitem{Man35} S.~Mandelbrojt, \emph{Quasi-analycit\'e des s\'eries de Fourier}, Ann.\ Scuola Norm.\ Sup.\ Pisa Cl.\ Sci.\ (2) \textbf{4} (1935), no.~3, 225--229.
+\bibitem{Koo} P.~Koosis, \emph{The logarithmic integral. I}, Cambridge Stud.\ Adv.\ Math.\ \textbf{12}, Cambridge Univ.\ Press, 1988.
+\bibitem{JM} B.~Jaye, M.~Mitkovski, \emph{Quantitative uniqueness properties for $L^2$ functions with fast decaying, or sparsely supported, Fourier transform}, Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2022}, no.~16, 12148--12179, DOI 10.1093/imrn/rnab075, arXiv:1808.02149.

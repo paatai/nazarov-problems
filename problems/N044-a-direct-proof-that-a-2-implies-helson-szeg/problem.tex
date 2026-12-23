@@ -1,11 +1,4 @@
-% Template for one problem of the Nazarov problem collection.
-% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
-% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
-%   verified (passed hostile audit and blind reconstruction)
-%   claimed, audit pending
-%   conditional on X
-%   gap found
-%   No progress yet.
+% Curated by Paata Ivanisvili
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
@@ -15,6 +8,7 @@
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
+\newtheorem*{theorem*}{Theorem}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -32,8 +26,8 @@
 
 \noindent\textbf{Area:} Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability.\\
 \textbf{Source:} F.~Nazarov, S.~Treil, A.~Volberg, \emph{Two weight estimate for the Hilbert transform and corona decomposition for non-doubling measures}, arXiv:1003.1596 (2010; unpublished preprint, according to its arXiv comment written in 2005), \S2 ``Two weight estimate for the Hilbert transform. Preliminaries.'', p.~5 \cite{NTV10}.\\
-\textbf{Literature status:} SOLVED (preprint): Grigoriadis--Paparizos--Psaromiligkos \cite{GPP26} (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Literature status:} SOLVED (preprint): yes, there is a direct proof; Grigoriadis, Paparizos and Psaromiligkos \cite[Theorem~1 and Proposition~3.1]{GPP26} (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} found already solved in the literature \cite{GPP26}; two automated readers of this project read the complete proof and found no gap. No result of our own.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -59,19 +53,52 @@ Here $I$ run over all finite intervals of the real line. It took some time to fi
 \subsection*{Precise restatement}
 Let $w>0$ a.e.\ on $\R$ with $w,w^{-1}\in L^1_{\rm loc}(\R)$, and write $\langle w\rangle_I=|I|^{-1}\int_I w\,dx$. The weight $w$ is in $A_2$ if $Q_w=\sup_I\langle w\rangle_I\langle w^{-1}\rangle_I<\infty$ (supremum over bounded intervals $I$). The Helson--Szeg\H{o} condition (HS) asks for real $u,v\in L^\infty(\R)$ with $\|v\|_\infty<\pi/2$ and $\log w=u+Hv$.
 \begin{problem*}
-Give a direct proof that every $w\in A_2$ satisfies (HS), i.e.\ one that does not pass through the weighted estimate (W) (the classical route combines the Hunt--Muckenhoupt--Wheeden theorem (HMW)$\Leftrightarrow$(W) with the Helson--Szeg\H{o} theorem (W)$\Leftrightarrow$(HS)). Ideally the proof should be constructive, producing $u$ and $v$ from $w$ with bounds depending only on $Q_w$.
+Give a direct proof that every $w\in A_2$ satisfies (HS), that is, a proof that does not pass through the weighted estimate (W). (The classical route combines the Hunt--Muckenhoupt--Wheeden theorem (HMW)$\Leftrightarrow$(W) with the Helson--Szeg\H{o} theorem (W)$\Leftrightarrow$(HS).)
 \end{problem*}
+\noindent Garnett \cite[p.~9]{Gar17} states the problem in a stricter form: ``Prove $A_2\Longrightarrow$ HS directly, without using the $L^2(w)$ boundedness of $H$ or $M$,'' where $M$ is the Hardy--Littlewood maximal operator. Neither he nor the source asks for a construction of $u$ and $v$.
 
 \section{Previous results}\label{sec:prev}
+\subsection*{Before the solution}
 \begin{itemize}
-\item \emph{Classical (indirect) equivalence.} Helson--Szeg\H{o} \cite{HS60}: (W)$\Leftrightarrow$(HS). Hunt--Muckenhoupt--Wheeden \cite{HMW73}: (W)$\Leftrightarrow$(HMW). The paper \cite{HMW73} appeared in Trans.\ Amer.\ Math.\ Soc.\ \textbf{176} in 1973 (the source dates it 1971). Together these give $A_2\Leftrightarrow$(HS), but only through the boundedness of $H$ on $L^2(w)$. The matrix-weight analogue of (W)$\Leftrightarrow A_2$ is due to Treil--Volberg \cite{TV97} and Volberg \cite{Vol97}.
-\item \emph{Direct proof (preprint).} Grigoriadis--Paparizos--Psaromiligkos \cite{GPP26} (arXiv:2610.32922, 23 October 2026, 15 pp., unrefereed) state: ``Our proof derives the Helson--Szeg\H{o} representation directly from the Muckenhoupt $\mathcal A_2$ condition, without using boundedness of $H$ on $L^2(w)$.'' They work on the unit circle $\mathbb T$ with the periodic Hilbert transform; the openness check notes that the circle and line versions are equivalent by conformal invariance of the Poisson-$A_2$ formulation. According to the openness check, the argument uses a Bellman-type superharmonic function together with a Hahn--Banach step, so it is direct but not constructive. The problem was classified UNCLEAR until the preprint had been checked independently.
-\item \emph{Independent checks (December 2026).} Two independent literature checks of the project read the whole preprint and found no gap (\texttt{catalog/recheck/B.md} and \texttt{catalog/recheck/second\_check\_N044.md}). The forward direction (A$_2\Rightarrow$ HS) is \cite[Proposition~3.1]{GPP26}. Its key estimate $|\int f\log w|\le M\|f\|_1+(\frac\pi2+\eta)\|Hf\|_1$ \cite[Proposition~2.8]{GPP26} is proved with an explicit superharmonic function glued from harmonic pieces in the style of Pichorides and Ess\'en, after the reverse H\"older inequality and the Poisson form of $A_2$; no step uses a weighted norm inequality for $H$. The functions $u,v$ then come from the Hahn--Banach theorem, so the proof is direct but not constructive. It is quantitative: $\|v\|_\infty\le\alpha(Q_w)<\pi/2$ with $\pi/2-\alpha\asymp1/Q_w$, and $\|u-\int\log w\|_\infty$ is bounded explicitly in terms of $Q_w$. The transfer from the circle to the line by the Cayley map is routine (sketched in \cite[\S1.1]{GPP26}). The authors are harmonic analysts with refereed work on weighted inequalities; the preprint discloses no use of automated tools, and no dispute or later comment was found. Under the project's policy this is an undisputed preprint by established human researchers, so the problem is SOLVED (preprint). The ``ideally constructive'' wish in the precise restatement remains unaddressed, but it is not part of the question as stated in the source.
-\item \emph{Last confirmation of openness before the solution:} the question was still posed in 2017 lecture slides of J.~Garnett, as recorded by the openness check \cite{Gar17}; the preprint \cite{GPP26} is the only claimed solution found (searches of 2026-12-06: zbMATH ``Helson-Szego A2'', OpenAlex full text ``Helson-Szeg\H{o} condition'', web search).
+\item \emph{Classical (indirect) equivalence.} Helson--Szeg\H{o} \cite{HS60}: (W)$\Leftrightarrow$(HS). Hunt--Muckenhoupt--Wheeden \cite{HMW73}: (W)$\Leftrightarrow$(HMW). The paper \cite{HMW73} appeared in 1973 (the source dates it 1971). Together these give $A_2\Leftrightarrow$(HS), but only through the boundedness of $H$ on $L^2(w)$. The matrix-weight analogue of (W)$\Leftrightarrow A_2$ is due to Treil--Volberg \cite{TV97} and Volberg \cite{Vol97}.
+\item \emph{The easy direction.} A direct proof of (HS)$\Rightarrow A_2$ was known: Garc\'{\i}a-Cuerva \cite{GC82}, who also noted, according to \cite[\S1.2]{GPP26}, that no direct proof of the converse was known.
 \end{itemize}
 
+\subsection*{The solution}
+\begin{theorem*}[Grigoriadis, Paparizos and Psaromiligkos {\cite[Theorem~1]{GPP26}}, version~1 of 23~October 2026]
+Let $\mathbb T$ be the unit circle with normalized arc length $m$, and let $H$ be the periodic Hilbert transform on $L^2(\mathbb T)$, $\widehat{Hg}(n)=-i\operatorname{sgn}(n)\,\widehat g(n)$. Let $w$ be a measurable function on $\mathbb T$ with $0<w<\infty$ almost everywhere. Then
+\[
+w,w^{-1}\in L^1(\mathbb T)\quad\text{and}\quad[w]:=\sup_I\langle w\rangle_I\langle w^{-1}\rangle_I<\infty\quad\text{(supremum over all arcs $I$)}
+\]
+if and only if there are real functions $u,v\in L^\infty(\mathbb T)$ with $\log w=u+Hv$ almost everywhere and $\|v\|_\infty<\frac\pi2$.
+\end{theorem*}
+\noindent The direction asked for in the problem is \cite[Proposition~3.1]{GPP26}. Its proof uses no weighted norm inequality, neither for $H$ nor for a maximal operator. So it also meets the stricter requirement of \cite{Gar17}.
+
+\smallskip
+\noindent\emph{From the circle to the line.} The paper treats the circle and sketches the transfer in \S1.1. It is routine: $w$ is in $A_2$ if and only if the product of the Poisson extensions of $w$ and $w^{-1}$ is bounded (\cite[Lemma~2.2]{GPP26} for the circle; the proof for the line is the same), and this condition is invariant under the Cayley map $z\mapsto\frac{z-i}{z+i}$ of the upper half-plane onto the disc. Harmonic conjugates correspond to each other up to a constant. On the line $Hv$ is defined for bounded $v$ only up to an additive constant, and this constant goes into~$u$.
+
+\smallskip
+\noindent\emph{Outline of the proof} (in our words).
+\begin{itemize}
+\item[(1)] \emph{Self-improvement.} There is $\delta>0$, depending only on $[w]$, such that $w^{1+\delta}$ is again in $A_2$. This is the reverse H\"older inequality; it is proved by a stopping-time argument.
+\item[(2)] \emph{A superharmonic function.} Let $U$, $V$, $h$ be the Poisson extensions of $w$, $w^{-1}$ and $\log w$. By Jensen's inequality $-\log V\le h\le\log U$, and $1\le UV\le K$ with $K$ depending only on $[w]$. If $R>0$ is harmonic and $Z=p+iq$ is holomorphic with $p>0$, then $p\log\frac Rp+\operatorname{Re}(Z\log Z)$ is superharmonic, lies between $p\log R-\frac\pi2|q|$ and $p\log R$, and has the boundary values $-\frac\pi2|q|$ where $p=0$. Let $F=x+iy$ be holomorphic in the disc. Use this function with $(R,Z)=(U,F)$ where $x>0$ and with $(V,-F)$ where $x<0$, subtract $M|x|$, and join the two pieces by a third expression of the same kind in a narrow cone around $x=0$. For every $\eta>0$ there is $M=M(K,\eta)$ such that one gets in this way a superharmonic function $B$ in the whole disc with
+\[
+B\ge hx-M|x|-\bigl(\tfrac\pi2+\eta\bigr)|y|,\qquad B=0\ \text{ where }F=0 .
+\]
+\item[(3)] \emph{The key estimate.} Let $f$ be a real trigonometric polynomial of mean zero, and let $F$ be the polynomial with the boundary values $f+iHf$. Then $F(0)=0$, so the mean value of $B$ over every circle about $0$ is at most $0$. Hence
+\[
+\Bigl|\int_{\mathbb T}f\log w\,dm\Bigr|\le M\|f\|_{L^1}+\bigl(\tfrac\pi2+\eta\bigr)\|Hf\|_{L^1}.
+\]
+\item[(4)] \emph{Duality.} By (3) for $w^{1+\delta}$ and $\eta=\frac{\pi\delta}4$ the functional $f\mapsto\int f\log w\,dm$ is bounded by $C\|f\|_{L^1}+\alpha\|Hf\|_{L^1}$ with $\alpha=\frac{\pi(2+\delta)}{4(1+\delta)}<\frac\pi2$. The Hahn--Banach theorem in $L^1\oplus L^1$ gives real functions $u_0$, $a_0$ with $\|a_0\|_\infty\le\alpha$, $\|u_0\|_\infty\le C$ and $\int f\log w\,dm=\int u_0f\,dm+\int a_0Hf\,dm$. Since $H^*=-H$, this says $\log w=u_0-Ha_0+\mathrm{const}$.
+\end{itemize}
+So the proof is direct, but it does not construct $u$ and $v$. It is quantitative: $\frac\pi2-\|v\|_\infty$ is at least a constant times $1/[w]$, and $\|u-\int\log w\,dm\|_\infty$ is bounded explicitly in terms of $[w]$.
+
+\smallskip
+\noindent\emph{Why this counts as solved.} The preprint \cite{GPP26} has three named authors, who have refereed work on weighted inequalities. It is not refereed. Two automated readers of this project read the complete proof line by line and found no gap, only misprints (\texttt{catalog/recheck/second\_check\_N044.md} and \texttt{catalog/recheck/deep\_check\_N044\_B.md}; the second reader had seen parts of the first report before writing the second). There is one version. No objection to it was found (December 2026). The status should be revisited if a critique appears.
+
 \section{Our progress}
-No progress yet.
+No result of our own. The problem was found already solved in the literature \cite{GPP26}; the contribution of this project is the two readings of the proof.
+This sheet and the checks reported on it were generated using Grok Bot using Grok Build; the checks do not replace refereeing.
 
 \begin{thebibliography}{99}
 \bibitem{NTV10} F.~Nazarov, S.~Treil, A.~Volberg, \emph{Two weight estimate for the Hilbert transform and corona decomposition for non-doubling measures}, arXiv:1003.1596 (2010).
@@ -79,7 +106,8 @@ No progress yet.
 \bibitem{HMW73} R.~Hunt, B.~Muckenhoupt, R.~Wheeden, \emph{Weighted norm inequalities for the conjugate function and Hilbert transform}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{176} (1973), 227--251. DOI~10.1090/S0002-9947-1973-0312139-8.
 \bibitem{TV97} S.~Treil, A.~Volberg, \emph{Wavelets and the angle between past and future}, J.\ Funct.\ Anal.\ \textbf{143} (1997), no.~2, 269--308.
 \bibitem{Vol97} A.~Volberg, \emph{Matrix $A_p$ weights via $S$-functions}, J.\ Amer.\ Math.\ Soc.\ \textbf{10} (1997), no.~2, 445--466.
-\bibitem{GPP26} C.~Grigoriadis, M.~Paparizos, G.~Psaromiligkos, \emph{A direct proof of the equivalence of the $\mathcal A_2$ and the Helson--Szeg\H{o} conditions}, arXiv:2610.32922 (October 2026), unrefereed.
-\bibitem{Gar17} J.~Garnett, lecture slides (2017), as recorded in the project's openness check; exact title not recorded.
+\bibitem{GC82} J.~Garc\'{\i}a-Cuerva, \emph{Teor\'{\i}a de pesos y funciones de oscilaci\'on media acotada}, Publ.\ Sec.\ Mat.\ Univ.\ Aut\`onoma Barcelona \textbf{26} (1982), no.~1, 111--130. DOI~10.5565/PUBLMAT\_26182\_03.
+\bibitem{Gar17} J.~Garnett, \emph{Many theorems and a few stories}, lecture slides, Seoul, 2017 (dated 5/12/17).
+\bibitem{GPP26} C.~Grigoriadis, M.~Paparizos, G.~Psaromiligkos, \emph{A direct proof of the equivalence of the $\mathcal A_2$ and the Helson--Szeg\H{o} conditions}, preprint, arXiv:2610.32922 (version~1, 23~October 2026, 15~pp.; not refereed).
 \end{thebibliography}
 \end{document}

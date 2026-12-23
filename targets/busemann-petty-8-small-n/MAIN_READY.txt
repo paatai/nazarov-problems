@@ -1,0 +1,14 @@
+Curated by Paata Ivanisvili
+N113, Problem 8 of Busemann and Petty in small dimensions. PART 1: n = 4 (complete proof, not yet audited).
+Theorem A: if K in R^4 is an origin-symmetric convex body with dS_K = C A_K^5 du, then K is an ellipsoid (no smoothness, no closeness to the ball).
+Theorem B: for every isotropic origin-symmetric convex body K in R^4, S(K)^4 (int A_K^4)^5 >= 256 pi^4 |K|^3 (int A_K^5)^4, with equality only for balls.
+Proposition 1: the opposite inequality for solutions, every n >= 3. All lemmas are stated for general n.
+Computation: 24 one-dimensional cells in ball arithmetic (code_A/p8_n4.py, 3 s; output p8_n4.txt); the stored certificates are verified again by code_A/verify_n4.py (other arithmetic and other method, about 1 minute).
+Not claimed: n >= 5.
+Time: Tue Dec 22 11:29:05 AM PST 2026
+md5 of constructor_A.md: f05faaf7c57d12653b9513a79c62e834
+md5 of blind_statements_A.md: 662b46981b4144406f7fd9837f4cdf35
+md5 of blind_hints_A.md: fc2f1825b13f8b32b9cfeb3e61d4bfb3
+md5 of code_A/p8_n4.py: b1e26310df06b54ad71a7f3aa8b02382
+md5 of code_A/p8_n4_certificates.json: 41d92b433351bce90df4748396765a5a
+(constructor_A.md is frozen. Work on n >= 5 goes to constructor_A2.md.)

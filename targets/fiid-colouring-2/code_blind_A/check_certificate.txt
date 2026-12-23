@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+d=7 q=3: removed classes 11, smallest H_kappa(1) of the others 3.753e-07
+cells: 135, covering [0,1); checked: 135; largest ratio (DG v)/v: 0.994883; smallest slack in (1),(2): 9.804e-11; ALL INEQUALITIES HOLD
+d=10 q=4: removed classes 8, smallest H_kappa(1) of the others 2.535e-07
+cells: 312, covering [0,1); checked: 312; largest ratio (DG v)/v: 0.994836; smallest slack in (1),(2): 9.798e-11; ALL INEQUALITIES HOLD

@@ -1,3 +1,4 @@
+% Curated by Paata Ivanisvili
 % Nazarov problem collection -- N152
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
@@ -61,13 +62,13 @@ Let $m,n\ge2$. Does the set of respectable functions have nonempty interior in $
 \begin{itemize}
 \item \emph{Characterization} \cite[Thm.~4.4]{BNP}. For $\Phi\in L^p\setminus H^p$ the following are equivalent: (i) $\Phi$ is respectable; (ii) $\Phi$ lies in the $L^p$-closure of the regularly approximable functions; (iii) $\Phi$ has a dual extremal function $\Psi$ with $\rank\Psi(\zeta)=1$ on a set of positive measure; (iv) the same with $\rank\Psi(\zeta)=1$ for all $\zeta\in\T$; (v) for a best approximant $Q$, $\Phi-Q$ admits a factorization $W^*\begin{pmatrix}\bar z\bar\vartheta\bar h/h^{2/q}&\boldsymbol0\\ \boldsymbol0&\Phi_\#\end{pmatrix}V^*$ with thematic $V,W^{\rm t}$, scalar inner $\vartheta$, scalar outer $h\in H^2$ and $\|\Phi_\#(\zeta)\|\le|h(\zeta)|^{2/p}$. Consequently the respectable set is closed and the weird set is open in $L^p$.
 \item \emph{Weird functions exist} \cite[\S5]{BNP}. For $m=n=2$ there is a unitary-valued weird $p$-badly approximable function $U=\bar zQ^{-1}A$ (Theorem~5.4), built from a matrix function $B$ for which no constant rank-one self-adjoint $C$ satisfies $\operatorname{trace}B(\zeta)C=1$. So the weird set is open and nonempty.
-\item \emph{Partial interior results} \cite[\S5]{BNP}. Respectability is invariant under $\Phi\mapsto\Phi-Q$, $Q\in H^\infty$, and $\Phi_0$ is an interior point of the respectable set \emph{within the set of $p$-badly approximable functions}. Nothing is known about interior points in all of $L^p(\M_{m,n})$.
+\item \emph{Partial interior results} \cite[\S5]{BNP}. Respectability is invariant under $\Phi\mapsto\Phi-Q$, $Q\in H^\infty$, and $\Phi_0$ is an interior point of the respectable set \emph{within the set of $p$-badly approximable functions}. Whether there are interior points in all of $L^p(\M_{m,n})$ is left open there.
 \item \emph{Later literature.} Among the works citing \cite{BNP}, Chiotis--Lykova--Young \cite{CLY} only restate the definitions; Bessonov \cite{Bes} and Condori \cite{Con} treat other questions. None addresses the interior question.
-\item \emph{Most recent confirmation of openness.} No paper after 2009 returns to the question (openness check of 2026-12-06); the original paper is the only statement of it.
+\item \emph{Most recent confirmation of openness.} No paper after 2009 returns to the question (search of 6 December 2026); the original paper is the only statement of it.
 \end{itemize}
 
 \section{Our progress}
-verified (passed hostile audit and blind reconstruction)
+verified (passed hostile audit and blind reconstruction) --- solved: no.
 
 \begin{quote}
 \textbf{Answer: no} (to both questions). Let $2\le p<\infty$ and $m,n\ge2$. For $0<r<1$ let $\varphi_r(z)=(z-r)/(1-rz)$ and
@@ -96,7 +97,10 @@ $W$, the sum is weird for $r$ close to $1$. For (iii), if $\Phi$ is $p$-badly ap
 singular values of $\Phi(\zeta)$ to coincide for almost every $\zeta$, and since those of $\Phi_0(\zeta)$ are $1$ and $0$, Weyl's inequality gives
 $\|\Phi(\zeta)-\Phi_0(\zeta)\|\ge\frac12$ almost everywhere.
 
-Audit record: \texttt{targets/respectable-interior/AUDIT.md}.\\
+\smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
+
+\smallskip\noindent Audit record: \texttt{targets/respectable-interior/AUDIT.md}.\\
 Paper: Curated by Paata Ivanisvili, \emph{Weird matrix functions are dense in $L^p$: on a question of Baratchart, Nazarov and Peller}
 (\texttt{paper/respectable-interior/main.pdf}, 16~pp.; paper final, passed two independent paper audits).
 

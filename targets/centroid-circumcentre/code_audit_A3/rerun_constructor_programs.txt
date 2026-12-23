@@ -1,0 +1,6 @@
+ALL VERIFIED for d >= 1000: D'' >= 0.0792 on |om| <= 0.36, D >= 0.0149 elsewhere; 28617 cells, 17 s
+enclosures: K in [0.9190, 1.0004], C_* in [0.4138, 0.4650]
+3 h 0.79611002 eps 0.61166993 rho 1.04317509 smax 0.58891291 F0-F5 (True, True, True, True, True, True) s>0 True 17 s<0 True 15 window True
+4 h 0.86205204 eps 0.55179182 rho 0.84379723 smax 0.57167575 F0-F5 (True, True, True, True, True, True) s>0 True 17 s<0 True 15 window True
+900 h 0.99988659 eps 0.10207022 rho 0.09384828 smax 0.15846432 F0-F5 (True, True, True, True, True, True) s>0 True 330 s<0 True 284 window True
+d from 3 to 999 : ALL VERIFIED ; cells 404460 ; 286 s

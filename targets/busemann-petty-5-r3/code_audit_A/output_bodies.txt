@@ -1,0 +1,8 @@
+(1) min of <grad h,grad rho> - rho(h-rho) over 20000 points: -4.72e-16
+(2) sup over isotropic measures attained: n=2 0.0e+00, n=3 0.0e+00, n=7 -1.7e-16
+    random isotropic measures, n = 2..8: max of int int |<u,v>| - p0 = -0.001
+(3) n=2: largest min h A/|K| over facet normals 0.6347, g_n = 0.6667
+(3) n=4: largest min h A/|K| over facet normals 0.7159, g_n = 0.9348
+(4) min over u of rho_{Pi K}(u)/rho_{I K}(u) = 1.0080 (>= 1)
+    ellipsoid with half-axes 1,2,3, u=(1,1,1)/sqrt3: |K cap u^perp| = 8.7256, |K|u^perp| = 12.6966
+(5) max of (27/64)|K|^2|(IK)^o| for the octahedron and random polytopes: 0.9673 (<= 1)

@@ -1,3 +1,4 @@
+% Curated by Paata Ivanisvili
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
@@ -23,7 +24,7 @@
 \sloppy
 
 \noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: Lebesgue constants of two-dimensional Fourier sums over polygons).\\
-\textbf{Source:} F.~L.~Nazarov, A.~N.~Podkorytov, \emph{On the behavior of the Lebesgue constants for two-dimensional Fourier sums over polygons}, Algebra i Analiz \textbf{7} (1995), no.~4, 214--238 (Russian; zbMATH 0846.42009, where it is titled ``\ldots double Fourier sums over rectangles''; catalogued also as P008); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{7} (1996), no.~4, 663--680; no arXiv version \cite{NP}. \S0 (Introduction), end of item~3).\\
+\textbf{Source:} F.~L.~Nazarov, A.~N.~Podkorytov, \emph{On the behavior of the Lebesgue constants for two-dimensional Fourier sums over polygons}, Algebra i Analiz \textbf{7} (1995), no.~4, 214--238 (Russian; zbMATH 0846.42009, where it is titled ``\ldots double Fourier sums over rectangles''); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{7} (1996), no.~4, 663--680; no arXiv version \cite{NP}. \S0 (Introduction), end of item~3).\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction); answer: yes, for the triangle $W_\alpha$ with
 irrationality exponent $\mu(\alpha)=2$ (the golden ratio, almost every $\alpha$) $L_\lambda(W_\alpha)/\log^2\lambda\to8/\pi^3$, and
@@ -39,7 +40,7 @@ In this paper this uncertainty will be partly overcome: we shall prove that $L_\
 \noindent --- \cite[\S0, item 3)]{NP}.
 
 \subsection*{Precise restatement}
-Let $W\subset\R^2$ be a bounded closed polygon with the origin inside. Put $\mathcal D_\lambda(t,s)=\sum_{(m,n)\in\lambda W}e^{2\pi i(mt+ns)}$, $L_\lambda=L_\lambda(W)=\iint_{[-1/2,1/2]^2}|\mathcal D_\lambda|\,dt\,ds$, and $\widetilde{\mathcal D}_\lambda(t,s)=\iint_{\lambda W}e^{2\pi i(mt+ns)}\,dm\,dn$. For the triangle $W_\alpha=\{(u,v):0\le v\le\alpha u\le\alpha\}$ and
+Let $W\subset\R^2$ be a bounded closed polygon. (The source takes the origin inside $W$, but in its main example, the triangle $W_\alpha$ below, the origin is a vertex. Theorem~1.6 below holds for every position of the origin.) Put $\mathcal D_\lambda(t,s)=\sum_{(m,n)\in\lambda W}e^{2\pi i(mt+ns)}$, $L_\lambda=L_\lambda(W)=\iint_{[-1/2,1/2]^2}|\mathcal D_\lambda|\,dt\,ds$, and $\widetilde{\mathcal D}_\lambda(t,s)=\iint_{\lambda W}e^{2\pi i(mt+ns)}\,dm\,dn$. For the triangle $W_\alpha=\{(u,v):0\le v\le\alpha u\le\alpha\}$ and
 \[
 I_\lambda(\alpha)=\int_0^1\Bigl|\sum_{0\le v\le\lambda}\{\alpha v\}e^{2\pi ivt}\Bigr|\,dt
 \]
@@ -55,7 +56,7 @@ Is there a polygon $W$ with at least one side of irrational slope for which $\li
 \item \textbf{Arbitrary polygons} \cite[\S6, Proposition~2]{NP}: $L_\lambda=\iint|\widetilde{\mathcal D}_\lambda|+\sum_j\mathcal M_{\alpha_j}I'_\lambda(\alpha_j)+o(\log^2\lambda)$, where the quantities $I'_\lambda(\alpha_j)$ satisfy analogues of (1)--(5); $\varlimsup(L_\lambda-\iint|\widetilde{\mathcal D}_\lambda|)/\log^2\lambda>0$ unless all slopes are rational.
 \item \textbf{Later work.} Kolomoitsev--Lomako \cite{KL18} (rational slopes, no parallel sides): $L(nW)=\frac{2s}{\pi^3}\log^2n+O(\log n)$ ($s$ the number of sides; attributed to Skopina), and ``if $W$ has irrational slopes of sides, then asymptotics (1.2) does not hold in general (see [13], [15])'', where [13] is \cite{NP}. Only the negative direction is known.
 \item \textbf{Relation to N136.} If the almost-sure values $\omega\le\Omega$ of $\varliminf$ and $\varlimsup$ of $I_\lambda(\alpha)/\log^2\lambda$ coincide, then the limit exists for almost every $\alpha$, which answers the present question positively.
-\item \textbf{Most recent confirmation of openness.} Kolomoitsev--Liflyand \cite{KLi21} (2021): ``The study of exactly when this is the case, as well as of the possible upper and lower limits seriously involves number theory methods and is far from being final''; ``even in the simpler case of Theorem C the final answer is still unknown; say, in 4) the intriguing problem is whether the numbers $\omega$ and $\Omega$ are equal or not.'' No later answer was found (openness check of 6 December 2026).
+\item \textbf{Most recent confirmation of openness.} Kolomoitsev--Liflyand \cite{KLi21} (2021): ``The study of exactly when this is the case, as well as of the possible upper and lower limits seriously involves number theory methods and is far from being final''; ``even in the simpler case of Theorem C the final answer is still unknown; say, in 4) the intriguing problem is whether the numbers $\omega$ and $\Omega$ are equal or not.'' No later answer was found (search of 6 December 2026).
 \end{itemize}
 
 \section{Our progress}
@@ -77,7 +78,7 @@ rational or $\mu(\alpha)=2$; it equals $6/\pi^3$ if $\alpha$ is rational and $8/
 $\frac2{\pi^3}\cdot3$ plus $\frac2{\pi^3}$ for the side of irrational slope). (Theorem~1.6) If $W$ is a polygon with $s$ sides, no two of
 them parallel, and its $s'$ sides of irrational slope all have slopes of irrationality exponent~$2$, then
 $L_\lambda(W)/\log^2\lambda\to\frac2{\pi^3}(s+s')$. This extension rests on an asymptotic formula for inhomogeneous sawtooth sums; it
-was hostile-checked and re-derived blind in the paper audits.
+was checked in the hostile audit and derived again, independently, in the paper audits.
 
 \noindent\emph{Open} (Section~9 of the paper): whether the limit fails for every polygon without parallel sides that has a side of
 slope $\alpha$ with $\mu(\alpha)>2$ (yes for the triangle $W_\alpha$; when exactly one side has such a slope and the other irrational slopes have exponent~$2$,
@@ -94,7 +95,10 @@ Boole's identity, controls the rest. For polygons, an Euler--Maclaurin formula a
 continuous analogue, sawtooth sums attached to the sides and a remainder; the contributions of sides with different slopes are
 separated by the concentration property 5) of \cite{NP} and a shear inequality stated there.
 
-Audit record: \texttt{targets/polygon-lebesgue/AUDIT.md}.\\
+\smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
+
+\smallskip\noindent Audit record: \texttt{targets/polygon-lebesgue/AUDIT.md}.\\
 Paper: Curated by Paata Ivanisvili, \emph{On two questions of Nazarov and Podkorytov on Lebesgue constants of polygons with
 irrational slopes} (\texttt{paper/polygon-lebesgue/main.pdf}, 20~pp.; paper final, passed two independent paper audits). The same paper answers N136.
 

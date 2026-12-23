@@ -1,0 +1,7 @@
+# Curated by Paata Ivanisvili
+beta 1.00: log(upper/lower) outside the window <= 4.24; inside the window log(upper/lower/log R) <= 4.94
+beta 0.10: log(upper/lower) outside the window <= 4.23; inside the window log(upper/lower/log R) <= 4.95
+beta 0.01: log(upper/lower) outside the window <= 4.61; inside the window log(upper/lower/log R) <= 5.27
+min (1-K_5)/x^2 = 0.10132, 1/pi^2 = 0.10132
+two degrees: measure at level beta*n divided by rho between 6.63 and 31.24 (claimed: 2 and 300)
+start with sin^(2n1)(x/2), beta up to 8: degrees and exponents: True

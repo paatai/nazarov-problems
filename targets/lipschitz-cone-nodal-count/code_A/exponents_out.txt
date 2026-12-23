@@ -1,0 +1,16 @@
+nu(0,0) at pi/2: 1.0
+nu(0,3) at pi/2: 7.0
+nu(5,0) at pi/2: 6.0
+nu(4,2) at pi/2: 9.0
+j= 3 delta=0.05 | pi/2-delta: A_j=7.2471074 B=8.1656888 swapped=False | pi/2+delta: B=7.8510634 A_{j+1}=8.7065177 swapped=False
+j= 3 delta=0.1 | pi/2-delta: A_j=7.5109832 B=8.3494699 swapped=False | pi/2+delta: B=7.7177083 A_{j+1}=8.4305741 swapped=False
+j= 3 delta=0.2 | pi/2-delta: A_j=8.0963882 B=8.777727 swapped=False | pi/2+delta: B=7.4937304 A_{j+1}=7.9253516 swapped=False
+j= 6 delta=0.05 | pi/2-delta: A_j=13.444141 B=14.223801 swapped=False | pi/2+delta: B=13.804674 A_{j+1}=14.521584 swapped=False
+j= 6 delta=0.1 | pi/2-delta: A_j=13.91846 B=14.478235 swapped=False | pi/2+delta: B=13.63589 A_{j+1}=14.071785 swapped=False
+j= 6 delta=0.2 | pi/2-delta: A_j=14.97085 B=15.089186 swapped=False | pi/2+delta: B=13.370927 A_{j+1}=13.248338 swapped=True
+j=12 delta=0.05 | pi/2-delta: A_j=25.838533 B=26.31289 swapped=False | pi/2+delta: B=25.739021 A_{j+1}=26.151507 swapped=False
+j=12 delta=0.1 | pi/2-delta: A_j=26.734068 B=26.681616 swapped=True | pi/2+delta: B=25.526204 A_{j+1}=25.353788 swapped=True
+j=12 delta=0.2 | pi/2-delta: A_j=28.721097 B=27.604295 swapped=True | pi/2+delta: B=25.229594 A_{j+1}=23.893467 swapped=True
+j=25 delta=0.05 | pi/2-delta: A_j=52.693269 B=52.458601 swapped=True | pi/2+delta: B=51.644031 A_{j+1}=51.349502 swapped=True
+j=25 delta=0.1 | pi/2-delta: A_j=54.50166 B=53.028188 swapped=True | pi/2+delta: B=51.381661 A_{j+1}=49.797785 swapped=True
+j=25 delta=0.2 | pi/2-delta: A_j=58.514194 B=54.534816 swapped=True | pi/2+delta: B=51.09201 A_{j+1}=46.957219 swapped=True

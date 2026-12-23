@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+(i) K = [4, 6, 8, 24, 27, 40], M = 7.710: log cost two groups 4.86384, one atom 1.79357, difference 3.07027, log D(M,6) 11.38405
+(iii) K = [6, 8, 9, 13, 15, 17, 19, 20], one atom of mass 9.882: log|v_gap| 30.33628, log cost 1.51037, log D(M,8) 15.47241
+60 random cases, 400 bits: largest log cost - log D = -0.2969, largest int|v|^2 dmubar / Psi_n(|v|^2) = 0.89008

@@ -1,0 +1,13 @@
+Check 1: min over lattice points of max over directions |a|,|b|<=S of D_ee V  (theory: >= 0)
+  depth 1 N 48, 6 trees:  S=3: -0.000   S=8: -0.000   S=20: -2.05e-14
+  depth 2 N 48, 8 trees:  S=3: -0.466   S=8: -0.000   S=20: -1.60e-14
+  depth 3 N 48, 8 trees:  S=3: -0.252   S=8: -0.000   S=20: -4.30e-15
+Check 2: max over the lattice of (G for +-1 moves) - (G for |eps|<=1 moves); N times the maximum in brackets
+  depth 1 N 12, 6 trees: 1.11e-16  (0.000)
+  depth 1 N 24, 6 trees: 1.11e-16  (0.000)
+  depth 1 N 48, 6 trees: 2.22e-16  (0.000)
+  depth 2 N 12, 6 trees: 5.55e-17  (0.000)
+  depth 2 N 24, 6 trees: 5.55e-17  (0.000)
+  depth 2 N 48, 6 trees: 2.05e-04  (0.010)
+  depth 3 N 12, 5 trees: 5.55e-17  (0.000)
+  depth 3 N 24, 5 trees: 1.11e-16  (0.000)

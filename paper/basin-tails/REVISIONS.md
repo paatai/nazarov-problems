@@ -125,3 +125,114 @@ two audit reports.
 
 ## Author line (owner's instruction, 2026-12-06)
 - The author line (`\author`) and the PDF author metadata now read exactly "Curated by Paata Ivanisvili" (no affiliation, address or e-mail); citations of the project's companion papers use the same form. Earlier mentions of the author in this file describe the state at that time. No mathematics or other text changed.
+
+## Version 1.1 (02:15 PT, 22 December 2026): the upper bound for the probability has been improved; the paper stays FINAL
+
+Reason: order of the coordinator of 22 December 2026, 02:09 PT (Section 4 of `catalog/recheck/paper_credit_updates_E.md`); `targets/basin-counts-chains/AUDIT.md`; sheet N066.
+
+1. Version line on the first page.
+   - Old: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`
+   - New: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Version 1.1, 22 December 2026}`
+2. Abstract, last sentence.
+   - Old: `The order of decay remains open, and we discuss which estimates would narrow the gap.
+\end{abstract}`
+   - New: `The order of decay remains open, and we discuss which estimates would narrow the gap. The upper bound for the probability has been improved since, to $Ce^{-cN}$ (see the note in Section~\ref{sec:gap}).
+\end{abstract}`
+3. Section 1.2, after the display with the two orders.
+   - Old: `Determining it remains open; see Section~\ref{sec:gap}.`
+   - New: `Determining it remains open; see Section~\ref{sec:gap}. (Note added in version~1.1, December 2026: Theorem~2 has been improved since, to $\P(N_0\ge N)\le Ce^{-cN}$; see the note in Section~\ref{sec:gap}.)`
+4. Section 7, dated note after the first paragraph.
+   - Old: `Nothing in this section is used elsewhere, and the statements labelled heuristic are not proved.`
+   - New: `Nothing in this section is used elsewhere, and the statements labelled heuristic are not proved.
+
+\emph{Note added in version~1.1 (December 2026).} Theorem~2 has been improved since: there are absolute constants $C,c>0$ such that $\P(N_0\ge N)\le Ce^{-cN}$ for all $N\ge1$ \cite{N066}. So $cN-\log C\le\gamma(N)\le\frac12N^2\log N+4N^2$ for $N\ge100$. The order of $\gamma(N)$, and even the power of $N$ in it, is still unknown. The proof uses neither (M1) nor (M2) below. It shows that, except with probability at most $Ce^{-cm}$, the following holds: every compact connected set that meets $[0,1]^2$ and has a point to which each of its points is joined by at most two gradient curves meets fewer than $m$ of the unit squares whose vertices have integer coordinates. This gives (M2) with $\alpha=1$, because almost surely every point of $\overline{B(a_0)}$ is joined to $a_0$ by at most two gradient curves. The rest of this section is the text of version~1, up to one reference to this note.`
+5. Section 7.3, first sentence.
+   - Old: `This dichotomy suggests two estimates, neither of which we can prove.`
+   - New: `This dichotomy suggests two estimates, neither of which is proved in this paper; for (M2) see the note at the beginning of this section.`
+6. Bibliography, new entry.
+   - Old: `\bibitem[NS10]{NS10}`
+   - New: `\bibitem[N066]{N066}
+Curated by Paata Ivanisvili, \emph{Tails of the number $N_z$ of neighbouring basins}, problem sheet N066 (with proof) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+
+\bibitem[NS10]{NS10}`
+7. Acknowledgments: standard acknowledgment sentence, `The proofs in this paper were generated using Grok Bot using Grok Build.`
+
+No theorem, proof or number of a statement changed.
+
+md5: `main.tex` 389fc87dbae404533fbd8555546e485d, `main.pdf` 99988a1a3b128f3223f35b314ddeda28. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Version 1.2 (19:35 PT, 22 December 2026): both bounds have been improved since; the paper stays FINAL
+
+1. `main.tex`, line 42
+   - Old:
+```
+\date{Version 1.1, 22 December 2026}
+```
+   - New:
+```
+\date{Version 1.2, 22 December 2026}
+```
+2. `main.tex`, line 52
+   - Old:
+```
+… which estimates would narrow the gap. The upper bound for the probability has been improved since, to $Ce^{-cN}$ (see the note in Section~\ref{sec:gap}).
+```
+   - New:
+```
+… which estimates would narrow the gap. Both bounds have been improved since, for large $N$, to $e^{-CN^{7/5}}\le\P\{N_z\ge N\}\le Ce^{-cN}$ (see the notes in Section~\ref{sec:gap}).
+```
+3. `main.tex`, line 114
+   - Old:
+```
+… open; see Section~\ref{sec:gap}. (Note added in version~1.1, December 2026: Theorem~2 has been improved since, to $\P(N_0\ge N)\le Ce^{-cN}$; see the note in Section~\ref{sec:gap}.)
+```
+   - New:
+```
+… open; see Section~\ref{sec:gap}. (Note added in version~1.1 and revised in version~1.2, December 2026: for large $N$ both theorems have been improved since, to $e^{-CN^{7/5}}\le\P(N_0\ge N)\le Ce^{-cN}$ \cite[Theorem~2]{Iva2}; see the notes in Section~\ref{sec:gap}.)
+```
+4. `main.tex`, line 516
+   - Old:
+```
+… $a_0$ by at most two gradient curves. The rest of this …
+```
+   - New:
+```
+… $a_0$ by at most two gradient curves.
+
+\emph{Note added in version~1.2 (December 2026).} For large $N$ Theorem~1 has been improved as well: there is an absolute constant $C>0$ such that $\P(N_0\ge N)\ge e^{-CN^{7/5}}$ for all $N\ge1$ \cite[Theorem~2]{Iva2}. So $cN-C\le\gamma(N)\le CN^{7/5}$ for all $N\ge1$, with absolute constants $C,c>0$. In the configuration behind the new bound the $N$ saddles and the zeros of the $N$ neighbours lie at the forks of a binary tree of curves that starts at $a_0$ and is contained in a region of area $O(N)$. The paper \cite{Iva2} also contains a complete proof of the upper bound $Ce^{-cN}$. The rest of this …
+```
+5. `main.tex`, line 516
+   - Old:
+```
+… the text of version~1, up to one reference to this note.
+```
+   - New:
+```
+… the text of version~1, up to two references to these notes.
+```
+6. `main.tex`, line 527
+   - Old:
+```
+… this paper; for (M2) see the note at the beginning …
+```
+   - New:
+```
+… this paper; for (M2) see the first note at the beginning …
+```
+7. `main.tex`, line 535
+   - Old:
+```
+… weakly favour quadratic growth for small $N$.
+```
+   - New:
+```
+… weakly favour quadratic growth for small $N$. (Note added in version~1.2: for large $N$ such configurations are cheaper than the flower, by the second note at the beginning of this section. So $\gamma(N)\asymp N^2\log N$ is excluded, while $\gamma(N)=N^{1+o(1)}$ is not.)
+```
+8. `main.tex`, line 551 (inserted)
+```
+\bibitem[Iva2]{Iva2}
+Curated by Paata Ivanisvili, \emph{Tail estimates for the basins of the gradient flow of a Gaussian entire function}, companion paper, 2026.
+```
+
+No theorem, proof or number of a statement changed. `main.tex` md5 `2c5981ac8a2d2340f6144a05aa16a2cc`, `main.pdf` md5 `e5e887532f6bfc1db9f84a3028a78219`, 14 pages.

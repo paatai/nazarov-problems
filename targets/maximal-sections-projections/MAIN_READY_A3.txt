@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+
+Folder: targets/maximal-sections-projections (problem N110), third report. Complete: 22 December 2026, 12:05 PT. It uses the lemmas of constructor_A2.md (md5 4e6fb612d4a3fa2815ff8188c901de4b), which is unchanged.
+
+1. Theorem 4. In every dimension d >= 3 there are smooth convex bodies of revolution, not balls, close to the unit ball in C^infinity, with P_K = c_2 for all directions and M_K = c_1 < c_2 for all directions
+   outside a set of arbitrarily small measure. (Part A2 covers d <= 6, with a better set of directions; new here is d >= 7.)
+2. Theorem 5. The same for sections and projections of every dimension k, 2 <= k < n, in R^n.
+
+Not claimed: that for d >= 7 the good directions can be {a_0 <= |<u,e>| <= a_1}; N110; Lemma V.
+
+md5 of constructor_A3.md: afbfba82b80d17f11e43f0edf3699b66

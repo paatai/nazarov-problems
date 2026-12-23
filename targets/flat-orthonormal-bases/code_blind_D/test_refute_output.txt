@@ -1,0 +1,41 @@
+Curated by Paata Ivanisvili
+Output of test_refute.py (floating point)
+one real frequency, multiplicity N, T=1        N=  1  S: min 0.500 mean 0.500 max 0.500   largest single 0.50   chain basis 0.50 
+one real frequency, multiplicity N, T=1        N=  2  S: min 0.250 mean 0.327 max 0.371   largest single 0.25   chain basis 0.36 
+one real frequency, multiplicity N, T=1        N=  5  S: min 0.403 mean 0.428 max 0.459   largest single 0.85   chain basis 0.48 
+one real frequency, multiplicity N, T=1        N= 10  S: min 0.354 mean 0.422 max 0.483   largest single 0.62   chain basis 0.52 
+one real frequency, multiplicity N, T=1        N= 20  S: min 0.397 mean 0.462 max 0.515   largest single 0.66   chain basis 0.56 
+one real frequency, multiplicity N, T=1        N= 40  S: min 0.436 mean 0.504 max 0.555   largest single 0.67   chain basis 0.59 
+one real frequency, multiplicity N, T=1        N= 80  S: min 0.468 mean 0.543 max 0.597   largest single 0.66   chain basis 0.61 
+one real frequency, multiplicity N, T=1        N=160  S: min 0.493 mean 0.578 max 0.637   largest single 0.65   chain basis 0.62 
+i/2 with multiplicity N, long J, T=6N          N= 10  S: min 0.714 mean 0.714 max 0.715   largest single 1.07   chain basis 1.03 
+i/2 with multiplicity N, long J, T=6N          N= 20  S: min 0.826 mean 0.831 max 0.841   largest single 1.16   chain basis 1.32 
+i/2 with multiplicity N, long J, T=6N          N= 40  S: min 0.927 mean 0.929 max 0.932   largest single 1.14   chain basis 1.67 
+i/2 with multiplicity N, long J, T=6N          N= 80  S: min 1.006 mean 1.007 max 1.008   largest single 1.24   chain basis 2.12 
+i*sigma, multiplicity 40, T=1, sigma=1         N= 40  S: min 0.506 mean 0.524 max 0.552   largest single 0.67   chain basis 0.59 
+i*sigma, multiplicity 40, T=1, sigma=10        N= 40  S: min 0.530 mean 0.538 max 0.547   largest single 0.68   chain basis 0.62 
+i*sigma, multiplicity 40, T=1, sigma=40        N= 40  S: min 0.597 mean 0.607 max 0.617   largest single 0.88   chain basis 0.82 
+i*sigma, multiplicity 40, T=1, sigma=150       N= 40  S: min 0.967 mean 0.970 max 0.973   largest single 1.43   chain basis 1.78 
+i*sigma, multiplicity 40, T=1, sigma=1000      N= 40  S: min 0.965 mean 0.968 max 0.972   largest single 1.42   chain basis 1.77 
++-i*sigma, multiplicities 20+20, sigma=5       N= 40  S: min 0.436 mean 0.504 max 0.556   largest single 0.67   chain basis 0.60 
++-i*sigma, multiplicities 20+20, sigma=60      N= 40  S: min 0.433 mean 0.571 max 0.667   largest single 0.73   chain basis 1.24 
+5 clusters of multiplicity 8, spacing 1        N= 40  S: min 0.436 mean 0.504 max 0.555   largest single 0.67   chain basis 0.59 
+5 clusters of multiplicity 8, spacing 10       N= 40  S: min 0.436 mean 0.502 max 0.552   largest single 0.67   chain basis 0.59 
+5 clusters of multiplicity 8, spacing 40       N= 40  S: min 0.452 mean 0.483 max 0.508   largest single 0.63   chain basis 0.70 
+5 clusters of multiplicity 8, spacing 200      N= 40  S: min 0.371 mean 0.466 max 0.535   largest single 0.61   chain basis 0.52 
+60 equally spaced real, spacing*T/2pi=0.02     N= 60  S: min 0.455 mean 0.527 max 0.580   largest single 0.67   chain basis 0.60 
+60 equally spaced real, spacing*T/2pi=0.3      N= 60  S: min 0.454 mean 0.521 max 0.569   largest single 0.66   chain basis 0.59 
+60 equally spaced real, spacing*T/2pi=0.7      N= 60  S: min 0.458 mean 0.494 max 0.522   largest single 0.63   chain basis 0.54 
+60 equally spaced real, spacing*T/2pi=0.95     N= 60  S: min 0.483 mean 0.491 max 0.499   largest single 0.60   chain basis 0.50 
+60 equally spaced real, spacing*T/2pi=1        N= 60  S: min 0.499 mean 0.500 max 0.501   largest single 0.50   chain basis 0.50 
+60 equally spaced real, spacing*T/2pi=1.05     N= 60  S: min 0.525 mean 0.525 max 0.525   largest single 0.61   chain basis 0.52 
+60 equally spaced real, spacing*T/2pi=1.5      N= 60  S: min 0.747 mean 0.758 max 0.767   largest single 0.80   chain basis 0.75 
+60 equally spaced real, spacing*T/2pi=5        N= 60  S: min 0.500 mean 0.503 max 0.511   largest single 0.50   chain basis 0.50 
+random, |Re|<100, |Im|<10, T=1                 N= 40  S: min 0.496 mean 0.500 max 0.506   largest single 0.62   chain basis 1.12 
+random, |Re|<100, |Im|<100, T=1                N= 40  S: min 0.677 mean 0.695 max 0.714   largest single 1.14   chain basis 1.61 
+random, |Re|<100, |Im|<1000, T=1               N= 40  S: min 0.813 mean 0.818 max 0.825   largest single 1.22   chain basis 0.87 
+lacunary i*2^j, j=0..19, T=1                   N= 20  S: min 0.544 mean 0.567 max 0.593   largest single 0.67   chain basis 0.40 
+lacunary i*2^j and -i*2^j, T=1                 N= 24  S: min 0.336 mean 0.469 max 0.555   largest single 0.64   chain basis 0.44 
+very short J: |zeta|<1, T=1e-4                 N= 40  S: min 0.436 mean 0.504 max 0.555   largest single 0.67   chain basis 0.59 
+very long J: |Re|<20, Im=0, T=400              N= 40  S: min 0.489 mean 0.498 max 0.505   largest single 0.55   chain basis 0.50 
+very long J: complex, |Im|<1, T=400            N= 40  S: min 0.822 mean 0.829 max 0.838   largest single 1.49   chain basis 1.59 

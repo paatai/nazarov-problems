@@ -1,0 +1,71 @@
+Curated by Paata Ivanisvili
+# output of: python3 exponents_audit.py
+--- parameters
+ok  kappa << b^2   exponent difference 1/3 - 20*e
+ok  Y0 << Y   exponent difference e
+ok  Y << rho   exponent difference 9*e + 2/15
+ok  b << omega   exponent difference 9*e
+ok  b^3 << kappa   exponent difference 30*e
+--- times: T1 = (1+eps) log(b/kappa)/lambda0, lambda0 >= 0.74, a = 3/4 <= (1+eps) lambda0
+T1/L <= 167/185 = 0.9027 <= 1: True
+growth of the two modes: 0.18*(1+eps)^2 = 0.18072 <= 0.19: True ; 0.19*2/3 = 0.12667 <= 0.127: True
+--- stability (M_* = kappa^(4/9) e^(0.18 a t), e^(0.18 a T1) <= kappa^(-0.127))
+ok  M_*(T1) <= kappa^0.317 <= kappa^0.3
+ok  kappa^(1/2) <= kappa^0.05 M_*
+ok  b M_*^(1/2) <= kappa^0.1 M_*
+ok  M_*^(3/2) <= kappa^0.15 M_*
+ok  b^(1/2) M_* <= kappa^0.16 M_*
+ok  second round: b M_*^(1/2)  <= kappa^0.49 e^(..)
+ok  second round: M_*^(3/2)    <= kappa^0.49 e^(..)
+ok  second round: b^(1/2) M_*  <= kappa^0.49 e^(..)
+ok  0.488 - 0.127 >= 0.36
+ok  kappa^0.36 <= b
+ok  b^2 <= kappa^(3/5)
+ok  barrier: b^3 kappa^2 >= kappa^(7/2)
+ok  barrier: 40 steps of kappa^(1/5) beat kappa^5
+--- first bound of the plateau
+ok  x_1(T1) <= kappa^(27 eps) (without log: 28 eps)   exponent difference 10*e**3 + 58*e**2/3 + 2*e/3
+--- velocity in the box (i): all << omega
+ok  kappa/Y << omega   exponent difference 1/3 - 10*e
+ok  b Y0^2 rho^-3 << omega   exponent difference 29*e + 1/15
+ok  kappa/rho << omega   exponent difference 7/15 - e
+ok  rho^2 << omega   exponent difference 1/15 - e
+ok  rho b << omega   exponent difference 9*e + 1/5
+--- velocity in the box (ii)
+ok  kappa << omega Y   exponent difference 1/3 - 10*e
+--- velocity in the box (iii): Y*Gamma <= kappa^(1/10) omega
+ok  kappa/Y << kappa^(1/10) omega   exponent difference 7/30 - 10*e
+ok  Y b Y0^2 rho^-4 << kappa^(1/10) omega   exponent difference 38*e + 1/10
+ok  Y kappa rho^-2 << kappa^(1/10) omega   exponent difference 8*e + 1/2
+ok  Y rho << kappa^(1/10) omega   exponent difference 8*e + 1/10
+ok  Y b << kappa^(1/10) omega   exponent difference 18*e + 7/30
+--- sharp plateau
+ok  lower bound of pi-|y|: Y^-1 (b/kappa)^-(1+eps)(1+eps/4) >> kappa^(1/3-18 eps)   exponent difference 5*e**3/2 + 37*e**2/3 + e/6
+ok  b << kappa^(1/3-18 eps)   exponent difference 28*e
+ok  rho Y << b   exponent difference 1/5 - e
+ok  kappa/b << omega   exponent difference 1/3 - 11*e
+ok  kappa^(3/5) << omega   exponent difference 4/15 - e
+ok  b << omega   exponent difference 9*e
+ok  b Y0^2 rho^-3 << omega   exponent difference 29*e + 1/15
+ok  kappa/Y << omega   exponent difference 1/3 - 10*e
+ok  (iii) b Y0^2 Y^-3 << kappa b / Y / kappa   exponent difference 2*e
+ok  (iii) omega << b/Y   exponent difference 1/3
+--- the front: identities for the sizes
+ok  rho Y^3 (kappa omega)^2/(kappa b) = kappa^(9 eps) b rho kappa^2
+ok  kappa^-eps omega^2 rho b kappa Y = kappa^(10 eps) b rho kappa^2
+ok  kappa^-eps omega^2 rho b h^2 = kappa^(11 eps) b rho kappa^2 R(T)/R(t)^2 (h = kappa R(T)/R(t))
+ok  rho kappa Y0^2 Y^-4 = kappa^(8/15-16 eps)
+ok  rho kappa Y0^2 Y^-4 << kappa^(1/5)   exponent difference 1/3 - 16*e
+ok  kappa Y << Y0^2   exponent difference 2/3 - 11*e
+ok  kappa Y^2 << b Y0^2   exponent difference 2/3 - 12*e
+ok  alpha_0: b Y0^2 rho/(kappa^(2 eps) b rho kappa^2) << kappa^-2   exponent difference 18*e + 2/3
+ok  R(T)^(1/2) << Y^(-7/2)   exponent difference 73*e/2 + 5/6
+--- the two bad modes (interval bounds, exact)
+ok  nu
+ok  l_N in (0.2546, 0.2547)
+ok  l_1 in (0.2094, 0.2095)
+ok  l_3 in (0.4107, 0.4108)
+ok  3 l_N/nu < 2
+ok  3 + l_3 + 9 l_1 < 5.2964
+ok  5.2964*nu/64 < 0.179^2
+failures: 0

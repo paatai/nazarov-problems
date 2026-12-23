@@ -1,0 +1,30 @@
+N=8 p=3 kappa=0.15 eta0=1.3 xi1=-2, 4 frequencies, 10 poles per arc; H1=8.7194 H2=8.2656, precision 290 bits
+step 0: error in complex time, sup on Im x=-h_i (h=8.644, 8.191): 2.188e-05 9.676e-03; largest scaled coefficient 1.442e-02 (cosine part 1.1e-03); error on the real line 1.129e-28 7.849e-25
+   matrix of the linearized problem minus identity: diagonal 5.46e-02, same family 2.94e-01, coupling of the two families 5.841e-01, maximal row sum 0.995
+   new amplitudes: at most 1.349e-02
+step 1: error in complex time, sup on Im x=-h_i (h=8.494, 8.041): 3.086e-04 9.739e-05; largest scaled coefficient 4.912e-04 (cosine part 3.3e-04); error on the real line 3.991e-29 1.028e-26
+   matrix of the linearized problem minus identity: diagonal 3.65e-01, same family 2.76e-01, coupling of the two families 2.680e-01, maximal row sum 1.178
+   new amplitudes: at most 5.118e-04
+step 2: error in complex time, sup on Im x=-h_i (h=8.344, 7.891): 1.016e-05 3.127e-08; largest scaled coefficient 9.598e-06 (cosine part 2.5e-06); error on the real line 1.545e-28 1.155e-29
+   matrix of the linearized problem minus identity: diagonal 1.04e-02, same family 2.54e-01, coupling of the two families 1.644e-01, maximal row sum 0.546
+   new amplitudes: at most 1.097e-05
+step 3: error in complex time, sup on Im x=-h_i (h=8.194, 7.741): 3.164e-08 6.871e-10; largest scaled coefficient 1.702e-08 (cosine part 2.9e-09); error on the real line 9.028e-31 9.890e-31
+   matrix of the linearized problem minus identity: diagonal 4.01e-03, same family 3.25e-02, coupling of the two families 1.496e-01, maximal row sum 0.241
+   new amplitudes: at most 1.728e-08
+step 4: error in complex time, sup on Im x=-h_i (h=8.044, 7.591): 1.748e-10 5.124e-14; largest scaled coefficient 1.791e-13 (cosine part 1.3e-14); error on the real line 3.571e-36 1.668e-35
+   matrix of the linearized problem minus identity: diagonal 1.52e-03, same family 4.94e-03, coupling of the two families 1.895e-01, maximal row sum 0.285
+   new amplitudes: at most 1.790e-13
+step 5: error in complex time, sup on Im x=-h_i (h=7.894, 7.441): 1.446e-12 4.023e-16; largest scaled coefficient 2.336e-19 (cosine part 3.7e-21); error on the real line 8.379e-41 1.157e-44
+max|z| = 5.918e-05, max|w| = 1.121e-02 on the real line; poles of w have |Im| >= 0.257; 100 pairs of poles
+functional equation: max |E[T](theta+pi)-E[T](theta)| = 4.091e-40 at 6 angles
+  phi=0.0769: chord of K   4.82877887757043147700992965097969731063256905808804318458074
+              chord of Rot K 4.82877887757043147700992965097969731063256905808804318458074; tangent segments 2.45600178 and 2.37830626
+  phi=0.1424: chord of K   4.82954292778955243799787570980403305505060378784263521493856
+              chord of Rot K 4.82954292778955243799787570980403305505060378784263521493856; tangent segments 2.48816905 and 2.35006562
+  phi=0.2078: chord of K   4.83052695346270079345485668961739949330571928099252359095339
+              chord of Rot K 4.83052695346270079345485668961739949330571928099252359095339; tangent segments 2.51451075 and 2.32554598
+  phi=0.2733: chord of K   4.83146893151304248946470729378558054856858871949714909747204
+              chord of Rot K 4.83146893151304248946470729378558054856858871949714909747204; tangent segments 2.53307670 and 2.30620720
+chords of K and Rot K on 24 tangent lines: max difference 4.509e-40; chord length between 4.828435 and 4.832285; max |R(phi)-R(phi+2 pi/N)| = 0.254946
+Fourier coefficients |q_n|: n=0 2.26e-03 n=1 1.50e-01 n=2 6.05e-03 n=3 3.08e-04 n=4 1.68e-05 n=12 6.53e-07 n=20 9.22e-08 n=28 4.14e-09 n=36 1.04e-09 n=44 2.94e-10 n=52 4.22e-11 n=60 3.65e-12 n=68 5.52e-14 n=76 4.57e-14 n=84 9.81e-15 n=92 1.23e-15 n=100 9.52e-17 n=108 3.93e-19 n=116 1.33e-18 n=124 2.33e-19
+smallest curvature of the boundary of K: 0.106230; epsilon (first sine coefficient of T-id) = 0.149749; formula (1.4): sup|rho-sec b-(eps/N) sec b tan b sin(N(phi-b)/2)| = 2.364e-03 = 0.1054 eps^2

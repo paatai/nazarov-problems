@@ -1,0 +1,13 @@
+one level, period 1/4, oblique  strips: |{M_s 1_E > 1/2}|/|E| = 2.4023
+one level, period 1/4, parallel strips: |{M_s 1_E > 1/2}|/|E| = 5.0000
+one level, period 1/8, oblique  strips: |{M_s 1_E > 1/2}|/|E| = 2.2021
+one level, period 1/8, parallel strips: |{M_s 1_E > 1/2}|/|E| = 4.9707
+one level, period 1/16, oblique  strips: |{M_s 1_E > 1/2}|/|E| = 2.1013
+one level, period 1/16, parallel strips: |{M_s 1_E > 1/2}|/|E| = 4.9463
+two levels, periods 32 and 4 pixels, side 64: t|{M_s 1_E > t}|/|E| = 1.1333 (t=1/2), 1.6191 (t=1/4)
+two levels, periods 32 and 4 pixels, side 128: t|{M_s 1_E > t}|/|E| = 1.1290 (t=1/2), 1.3066 (t=1/4)
+two levels, periods 32 and 4 pixels, side 192: t|{M_s 1_E > t}|/|E| = 1.1277 (t=1/2), 1.2038 (t=1/4)
+
+real	0m15.091s
+user	0m2.062s
+sys	0m0.004s

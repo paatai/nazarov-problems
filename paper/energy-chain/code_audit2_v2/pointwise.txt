@@ -1,0 +1,10 @@
+kappa=1e+10 Lambda=2.05e+03 B=3.16e+04: xi=1: sup Lambda*F (b<B) =    4.724 (<=200), sup F/(Lambda K b) (b>=B) =  2.017 (<=91); xi=-9: sup F/Lambda (b<B) =  112.643, sup F/(Lambda K b) =  2.017 (<=91)  ok
+kappa=1e+10 Lambda=1e+05 B=3.16e+04: xi=1: sup Lambda*F (b<B) =    4.364 (<=200), sup F/(Lambda K b) (b>=B) =  2.017 (<=91); xi=-9: sup F/Lambda (b<B) =  112.623, sup F/(Lambda K b) =  2.017 (<=91)  ok
+kappa=1e+16 Lambda=2.05e+03 B=1.58e+07: xi=1: sup Lambda*F (b<B) =    4.724 (<=200), sup F/(Lambda K b) (b>=B) =  2.008 (<=91); xi=-9: sup F/Lambda (b<B) =  112.643, sup F/(Lambda K b) =  2.008 (<=91)  ok
+kappa=1e+16 Lambda=1e+08 B=1.58e+07: xi=1: sup Lambda*F (b<B) =    0.000 (<=200), sup F/(Lambda K b) (b>=B) =  2.008 (<=91); xi=-9: sup F/Lambda (b<B) =  112.623, sup F/(Lambda K b) =  2.008 (<=91)  ok
+kappa=1e+24 Lambda=2.05e+03 B=6.31e+10: xi=1: sup Lambda*F (b<B) =    4.724 (<=200), sup F/(Lambda K b) (b>=B) =  2.005 (<=91); xi=-9: sup F/Lambda (b<B) =  112.643, sup F/(Lambda K b) =  2.005 (<=91)  ok
+kappa=1e+24 Lambda=1e+09 B=6.31e+10: xi=1: sup Lambda*F (b<B) =    0.000 (<=200), sup F/(Lambda K b) (b>=B) =  2.005 (<=91); xi=-9: sup F/Lambda (b<B) =  112.623, sup F/(Lambda K b) =  2.005 (<=91)  ok
+kappa=1e+40 Lambda=2.05e+03 B=1.00e+18: xi=1: sup Lambda*F (b<B) =    4.724 (<=200), sup F/(Lambda K b) (b>=B) =  2.003 (<=91); xi=-9: sup F/Lambda (b<B) =  112.643, sup F/(Lambda K b) =  2.003 (<=91)  ok
+kappa=1e+40 Lambda=1e+09 B=1.00e+18: xi=1: sup Lambda*F (b<B) =    0.000 (<=200), sup F/(Lambda K b) (b>=B) =  2.003 (<=91); xi=-9: sup F/Lambda (b<B) =  112.623, sup F/(Lambda K b) =  2.003 (<=91)  ok
+(7.7) on 3000 random states: largest relative residual 2.6e-14
+ALL OK

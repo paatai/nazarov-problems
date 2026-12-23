@@ -1,0 +1,15 @@
+A = (x-1.1)^4
+  eps=0.08: H/eps^3 without B 4.44013;   H/eps^5 with B 400.00851
+  eps=0.04: H/eps^3 without B 2.65586;   H/eps^5 with B 564.50852
+  eps=0.02: H/eps^3 without B 2.00293;   H/eps^5 with B 582.85196
+  eps=0.01: H/eps^3 without B 1.83102;   H/eps^5 with B 586.13315
+A = (x-1.1)^4 (x+0.5)^4
+  eps=0.08: H/eps^3 without B 52.16195;   H/eps^5 with B 6422.39953
+  eps=0.04: H/eps^3 without B 50.75940;   H/eps^5 with B 9672.09214
+  eps=0.02: H/eps^3 without B 39.44436;   H/eps^5 with B 8996.58166
+  eps=0.01: H/eps^3 without B 36.78720;   H/eps^5 with B 8212.66527
+A = x^4
+  eps=0.08: H/eps^3 without B 4.38216;   H/eps^5 with B 613.01834
+  eps=0.04: H/eps^3 without B 1.82777;   H/eps^5 with B 893.88076
+  eps=0.02: H/eps^3 without B 0.81359;   H/eps^5 with B 1038.61391
+  eps=0.01: H/eps^3 without B 0.50719;   H/eps^5 with B 1092.03049

@@ -1,0 +1,1 @@
+largest relative differences: (Def)-(2.1) 6e-12; int G = 1, E'(0) = 0, (8.4) 3e-42; (2.3), (7.1), (7.2) against automatic differentiation 1e-82; (8.1)-(8.3) 6e-77; quotient formula of the audit 4e-39

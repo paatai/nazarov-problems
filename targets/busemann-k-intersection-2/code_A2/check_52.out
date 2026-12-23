@@ -1,0 +1,30 @@
+  T=0 a=1.000000 b=0.999961 a^2k b^beta=0.999961 T1=1.000000 minU=0.693
+n=5 k=2 beta=1 amp=0.15: 149 bodies, max a^{2k}b^beta=0.99992, max a=0.99999 (U>0: 0.99999), max b=0.99997, max T1=0.99995, U>0 in 149
+  T=0 a=1.000000 b=0.999961 a^2k b^beta=0.999961 T1=1.000000 minU=0.693
+n=5 k=2 beta=1 amp=0.4: 149 bodies, max a^{2k}b^beta=0.99886, max a=0.99984 (U>0: 0.99984), max b=0.99948, max T1=0.99926, U>0 in 129
+  T=0 a=1.000000 b=0.999961 a^2k b^beta=0.999961 T1=1.000000 minU=0.693
+n=5 k=2 beta=1 amp=0.8: 149 bodies, max a^{2k}b^beta=0.99804, max a=0.99974 (U>0: 0.99974), max b=0.99906, max T1=0.99874, U>0 in 102
+  T=0 a=1.000000 b=0.999940 a^2k b^beta=0.999940 T1=1.000000 minU=0.675
+n=7 k=3 beta=1 amp=0.15: 149 bodies, max a^{2k}b^beta=0.99995, max a=1.00000 (U>0: 1.00000), max b=0.99998, max T1=0.99996, U>0 in 147
+  T=0 a=1.000000 b=0.999940 a^2k b^beta=0.999940 T1=1.000000 minU=0.675
+n=7 k=3 beta=1 amp=0.4: 149 bodies, max a^{2k}b^beta=0.99970, max a=0.99997 (U>0: 0.99997), max b=0.99988, max T1=0.99978, U>0 in 123
+  T=0 a=1.000000 b=0.999940 a^2k b^beta=0.999940 T1=1.000000 minU=0.675
+n=7 k=3 beta=1 amp=0.8: 149 bodies, max a^{2k}b^beta=0.99940, max a=0.99994 (U>0: 0.99994), max b=0.99975, max T1=0.99957, U>0 in 95
+  T=0 a=1.000000 b=0.999919 a^2k b^beta=0.999919 T1=1.000000 minU=0.666
+n=9 k=4 beta=1 amp=0.15: 149 bodies, max a^{2k}b^beta=0.99998, max a=1.00000 (U>0: 1.00000), max b=0.99999, max T1=0.99999, U>0 in 139
+  T=0 a=1.000000 b=0.999919 a^2k b^beta=0.999919 T1=1.000000 minU=0.666
+n=9 k=4 beta=1 amp=0.4: 149 bodies, max a^{2k}b^beta=0.99996, max a=1.00000 (U>0: 1.00000), max b=0.99997, max T1=0.99999, U>0 in 97
+  T=0 a=1.000000 b=0.999919 a^2k b^beta=0.999919 T1=1.000000 minU=0.666
+n=9 k=4 beta=1 amp=0.8: 149 bodies, max a^{2k}b^beta=0.99985, max a=0.99999 (U>0: 0.99999), max b=0.99992, max T1=0.99992, U>0 in 75
+  T=0 a=1.000000 b=0.999996 a^2k b^beta=0.999995 T1=nan minU=0.719
+n=5 k=1.8 beta=1.4 amp=0.15: 149 bodies, max a^{2k}b^beta=0.99990, max a=0.99999 (U>0: 0.99999), max b=0.99996, max T1=-, U>0 in 149
+  T=0 a=1.000000 b=0.999996 a^2k b^beta=0.999995 T1=nan minU=0.719
+n=5 k=1.8 beta=1.4 amp=0.4: 149 bodies, max a^{2k}b^beta=0.99853, max a=0.99980 (U>0: 0.99980), max b=0.99945, max T1=-, U>0 in 139
+  T=0 a=1.000000 b=0.999996 a^2k b^beta=0.999995 T1=nan minU=0.719
+n=5 k=1.8 beta=1.4 amp=0.8: 149 bodies, max a^{2k}b^beta=0.99742, max a=0.99967 (U>0: 0.99967), max b=0.99900, max T1=-, U>0 in 106
+  T=0 a=1.000000 b=0.999998 a^2k b^beta=0.999998 T1=nan minU=0.702
+n=7 k=2.7 beta=1.6 amp=0.15: 149 bodies, max a^{2k}b^beta=0.99992, max a=0.99999 (U>0: 0.99999), max b=0.99997, max T1=-, U>0 in 149
+  T=0 a=1.000000 b=0.999998 a^2k b^beta=0.999998 T1=nan minU=0.702
+n=7 k=2.7 beta=1.6 amp=0.4: 149 bodies, max a^{2k}b^beta=0.99958, max a=0.99996 (U>0: 0.99996), max b=0.99988, max T1=-, U>0 in 130
+  T=0 a=1.000000 b=0.999998 a^2k b^beta=0.999998 T1=nan minU=0.702
+n=7 k=2.7 beta=1.6 amp=0.8: 149 bodies, max a^{2k}b^beta=0.99916, max a=0.99992 (U>0: 0.99992), max b=0.99975, max T1=-, U>0 in 102

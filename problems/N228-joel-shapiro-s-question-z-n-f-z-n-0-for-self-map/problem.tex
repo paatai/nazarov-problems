@@ -1,3 +1,4 @@
+% Curated by Paata Ivanisvili
 % Nazarov problem collection, problem N228 (catalog id W001-Q10).
 % Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
 %   verified (passed hostile audit and blind reconstruction)
@@ -39,7 +40,7 @@ Proposition~2.1 (catalog id P044-Q1; problem N166 of this collection).\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction); solved --- yes: $c_n(f)=[z^n]\,f(z)^n\to0$ for every analytic
 $f:\mathbb D\to\overline{\mathbb D}$ that is not a rotation, so the rotations $z\mapsto\omega z$ with $\omega\ne1$ are the only exceptions to the question
-as literally stated; this is the case $k=0$ of the WAT conjecture, which holds for every $k$ (problem N166); paper final --- see the section
+as literally stated; this is the case $k=0$ of the WAT conjecture, which holds for every $k$ (problem N166), and the two problems rest on one proof; paper final --- see the section
 \emph{Our progress} below.
 
 \section{Statement}
@@ -103,7 +104,7 @@ coefficients of $\log(z(w)/w)$ are $o(1/n)$.
 push-forward $\psi_*(m|_E)$ whose Fourier coefficients do not tend to $0$.
 \item \emph{Most recent confirmation of openness:} Abi-Khuzam \cite[\S1]{AK19} (2019): ``At present, it is not known if
 (1.1) is true, even when $k=0$'', where (1.1) is $\lim_nb_{n,n-k}=0$; Shayya \cite{Shayya} (2011) also states the
-one-dimensional conjecture as open. A recheck in December 2026 of the 21 works citing \cite{NS} (OpenAlex) found no proof
+one-dimensional conjecture as open. A recheck in December 2026 of the 21 works citing \cite{NS} in a citation index found no proof
 and no counterexample, for $k=0$ or in general.
 \item \emph{Best known results now:} the special cases and the mean versions above; the strongest quantitative statement
 is the decay of order $1/(\log N\log\log N)$ of the averages of $|b_{n,n-k}|^2$, uniformly in $k$ \cite{AK18,AK19}. The verified
@@ -138,6 +139,7 @@ $m$.
 
 \emph{Credit.} The reduction to absolute continuity is due to Nazarov and Shapiro \cite{NS}, and all ingredients are classical. As far as we can tell,
 the result is new: no work citing \cite{NS} that we found claims the conjecture or the case $k=0$, and \cite{AK19} describes it as open.
+A later proof by another method is due to A.~Kravatskiy \cite{Kra26} (22~December 2026, 04:18~PT; not refereed, not checked by us); it shows directly that the measure with the Fourier coefficients $c_n(f)$ is absolutely continuous.
 
 \noindent\emph{Still open:} rates of decay of $c_n(f)$, which the theorem does not give (they are exponential when $\beta>1$ everywhere on $\mathbb T$);
 whether for every sequence $\varepsilon_n\to0$ there is a non-rotation $f$ with $|c_n(f)|\ge\varepsilon_n$ for infinitely many $n$; conditions on $f$
@@ -145,7 +147,10 @@ near $\{\beta\le1\}$ that imply $|c_n(f)|=O(n^{-\gamma})$ for some $\gamma>0$; a
 $a\in\mathbb D\setminus\{0\}$ (no rate is uniform over the maps with $f(0)=0$: for $f(z)=z(z+t)/(1+tz)$, $0<t<1$, one has $c_n(f)=t^n$).
 \end{quote}
 
-{\raggedright
+\smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
+
+{\raggedright\smallskip\noindent
 Audit record: \texttt{targets/wat-conjecture/AUDIT.md}.\\
 Paper: Curated by Paata Ivanisvili, \emph{The WAT conjecture for composition operators} (\texttt{paper/wat-conjecture/main.pdf}, 12~pp.; paper final, passed two independent paper audits).\par}
 
@@ -163,5 +168,6 @@ no.~10, 3633--3643; DOI~10.1090/S0002-9939-2011-10867-0.
 operators}, Anal.\ Math.\ Phys.\ \textbf{9} (2019), no.~4, 1753--1760 (online 2018); DOI~10.1007/s13324-018-0272-2.
 \bibitem{AK19} F.~F.~Abi-Khuzam, \emph{Decay estimates connected with Toeplitzness of composition operators},
 arXiv:1909.06634 (2019).
+\bibitem{Kra26} A.~Kravatskiy, \emph{The Nazarov--Shapiro conjecture on weak asymptotic Toeplitzness (2005)}, note (not refereed; automated assistance disclosed by the author), 22~December 2026, 04:18~PT, \url{https://github.com/alexlegeartis/MathNotSlop/blob/1917e2d21d/results/analysis-and-dynamical-systems/nazarov-shapiro-wat-conjecture/proof.md}.
 \end{thebibliography}
 \end{document}

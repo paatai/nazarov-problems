@@ -1,0 +1,72 @@
+d=3: eta=0.796110022746, c_d in [0.59708251705929,0.59708251705930], k=2.776380, delta=0.611670, sigma_1=0.360
+  values and first derivatives at (0,1), zero by Lemma 7 of the text: computed enclosures contain 0: yes, largest modulus 4.4e-12
+  near (0,1): |sigma|<=0.050, a>=0.996331: half of d^2/dsigma^2 at a=1: sigma>=0 >= 2.7702, sigma<=0 >= 0.7522; d/da: sigma>=0 <= -9.562, sigma<=0 <= -10.101; side conditions and signs: ok
+  A, 0<=sigma<=1/k, eta<=a<=1: verified, 588 boxes (19 inside the neighbourhood), 2299 cells, at most 13 bisections, 0.0 s
+  A near, 0<=sigma<=s0, u<=u_c: verified, 4 boxes (0 inside the neighbourhood), 20 cells, at most 0 bisections, 0.0 s
+  B, a<=h: verified, 50 boxes (0 inside the neighbourhood), 359 cells, at most 2 bisections, 0.0 s
+  B, a>=h: verified, 20706 boxes (17 inside the neighbourhood), 394558 cells, at most 17 bisections, 1.4 s
+  B near, -s0<=sigma<=0, u<=u_c: verified, 4 boxes (0 inside the neighbourhood), 24 cells, at most 0 bisections, 0.0 s
+  C, -delta<=sigma<=-sigma_1, a>=h: verified, 2864 boxes (0 inside the neighbourhood), 37503 cells, at most 7 bisections, 0.1 s
+d=3: ALL CONDITIONS VERIFIED
+d=4: eta=0.862052044015, c_d in [0.68964163521226,0.68964163521226], k=2.923790, delta=0.551792, sigma_1=0.360
+  values and first derivatives at (0,1), zero by Lemma 7 of the text: computed enclosures contain 0: yes, largest modulus 1.1e-11
+  near (0,1): |sigma|<=0.050, a>=0.997428: half of d^2/dsigma^2 at a=1: sigma>=0 >= 3.5288, sigma<=0 >= 0.9759; d/da: sigma>=0 <= -13.588, sigma<=0 <= -14.425; side conditions and signs: ok
+  A, 0<=sigma<=1/k, eta<=a<=1: verified, 474 boxes (10 inside the neighbourhood), 2328 cells, at most 12 bisections, 0.0 s
+  A near, 0<=sigma<=s0, u<=u_c: verified, 4 boxes (0 inside the neighbourhood), 20 cells, at most 0 bisections, 0.0 s
+  B, a<=h: verified, 54 boxes (0 inside the neighbourhood), 491 cells, at most 2 bisections, 0.0 s
+  B, a>=h: verified, 20226 boxes (31 inside the neighbourhood), 406781 cells, at most 17 bisections, 1.5 s
+  B near, -s0<=sigma<=0, u<=u_c: verified, 4 boxes (0 inside the neighbourhood), 24 cells, at most 0 bisections, 0.0 s
+  C, -delta<=sigma<=-sigma_1, a>=h: verified, 2770 boxes (0 inside the neighbourhood), 36408 cells, at most 7 bisections, 0.1 s
+d=4: ALL CONDITIONS VERIFIED
+d=5: eta=0.897748620382, c_d in [0.74812385031872,0.74812385031872], k=3.076621, delta=0.511257, sigma_1=0.360
+  values and first derivatives at (0,1), zero by Lemma 7 of the text: computed enclosures contain 0: yes, largest modulus 2.2e-11
+  near (0,1): |sigma|<=0.050, a>=0.998058: half of d^2/dsigma^2 at a=1: sigma>=0 >= 4.1797, sigma<=0 >= 1.0586; d/da: sigma>=0 <= -17.492, sigma<=0 <= -18.709; side conditions and signs: ok
+  A, 0<=sigma<=1/k, eta<=a<=1: verified, 522 boxes (20 inside the neighbourhood), 2600 cells, at most 12 bisections, 0.0 s
+  A near, 0<=sigma<=s0, u<=u_c: verified, 4 boxes (0 inside the neighbourhood), 28 cells, at most 0 bisections, 0.0 s
+  B, a<=h: verified, 70 boxes (0 inside the neighbourhood), 892 cells, at most 3 bisections, 0.0 s
+  B, a>=h: verified, 22620 boxes (38 inside the neighbourhood), 497305 cells, at most 16 bisections, 2.0 s
+  B near, -s0<=sigma<=0, u<=u_c: verified, 4 boxes (0 inside the neighbourhood), 30 cells, at most 0 bisections, 0.0 s
+  C, -delta<=sigma<=-sigma_1, a>=h: verified, 2782 boxes (0 inside the neighbourhood), 35638 cells, at most 7 bisections, 0.1 s
+d=5: ALL CONDITIONS VERIFIED
+d=6: eta=0.919797044376, c_d in [0.78839746660820,0.78839746660821], k=3.220245, delta=0.481218, sigma_1=0.360
+  values and first derivatives at (0,1), zero by Lemma 7 of the text: computed enclosures contain 0: yes, largest modulus 5.5e-11
+  near (0,1): |sigma|<=0.050, a>=0.998459: half of d^2/dsigma^2 at a=1: sigma>=0 >= 4.7495, sigma<=0 >= 1.0296; d/da: sigma>=0 <= -21.205, sigma<=0 <= -22.876; side conditions and signs: ok
+  A, 0<=sigma<=1/k, eta<=a<=1: verified, 482 boxes (11 inside the neighbourhood), 2942 cells, at most 12 bisections, 0.0 s
+  A near, 0<=sigma<=s0, u<=u_c: verified, 4 boxes (0 inside the neighbourhood), 38 cells, at most 0 bisections, 0.0 s
+  B, a<=h: verified, 100 boxes (0 inside the neighbourhood), 1258 cells, at most 3 bisections, 0.0 s
+  B, a>=h: verified, 26578 boxes (41 inside the neighbourhood), 640083 cells, at most 16 bisections, 2.8 s
+  B near, -s0<=sigma<=0, u<=u_c: verified, 4 boxes (0 inside the neighbourhood), 44 cells, at most 0 bisections, 0.0 s
+  C, -delta<=sigma<=-sigma_1, a>=h: verified, 2114 boxes (0 inside the neighbourhood), 25994 cells, at most 7 bisections, 0.1 s
+d=6: ALL CONDITIONS VERIFIED
+d=7: eta=0.934619712564, c_d in [0.81779224849318,0.81779224849319], k=3.353120, delta=0.457662, sigma_1=0.360
+  values and first derivatives at (0,1), zero by Lemma 7 of the text: computed enclosures contain 0: yes, largest modulus 6.3e-11
+  near (0,1): |sigma|<=0.050, a>=0.998734: half of d^2/dsigma^2 at a=1: sigma>=0 >= 5.2530, sigma<=0 >= 0.9005; d/da: sigma>=0 <= -24.670, sigma<=0 <= -26.863; side conditions and signs: ok
+  A, 0<=sigma<=1/k, eta<=a<=1: verified, 514 boxes (22 inside the neighbourhood), 3607 cells, at most 11 bisections, 0.0 s
+  A near, 0<=sigma<=s0, u<=u_c: verified, 4 boxes (0 inside the neighbourhood), 44 cells, at most 0 bisections, 0.0 s
+  B, a<=h: verified, 128 boxes (0 inside the neighbourhood), 1623 cells, at most 4 bisections, 0.0 s
+  B, a>=h: verified, 31392 boxes (45 inside the neighbourhood), 850112 cells, at most 15 bisections, 3.9 s
+  B near, -s0<=sigma<=0, u<=u_c: verified, 8 boxes (0 inside the neighbourhood), 159 cells, at most 1 bisections, 0.0 s
+  C, -delta<=sigma<=-sigma_1, a>=h: verified, 1840 boxes (0 inside the neighbourhood), 24770 cells, at most 6 bisections, 0.1 s
+d=7: ALL CONDITIONS VERIFIED
+d=8: eta=0.945192227216, c_d in [0.84017086863639,0.84017086863640], k=3.476119, delta=0.438462, sigma_1=0.360
+  values and first derivatives at (0,1), zero by Lemma 7 of the text: computed enclosures contain 0: yes, largest modulus 1.4e-10
+  near (0,1): |sigma|<=0.050, a>=0.998933: half of d^2/dsigma^2 at a=1: sigma>=0 >= 5.6990, sigma<=0 >= 0.6761; d/da: sigma>=0 <= -27.838, sigma<=0 <= -30.613; side conditions and signs: ok
+  A, 0<=sigma<=1/k, eta<=a<=1: verified, 504 boxes (11 inside the neighbourhood), 4283 cells, at most 11 bisections, 0.0 s
+  A near, 0<=sigma<=s0, u<=u_c: verified, 6 boxes (0 inside the neighbourhood), 113 cells, at most 1 bisections, 0.0 s
+  B, a<=h: verified, 166 boxes (0 inside the neighbourhood), 2533 cells, at most 5 bisections, 0.0 s
+  B, a>=h: verified, 40740 boxes (51 inside the neighbourhood), 1172019 cells, at most 15 bisections, 5.7 s
+  B near, -s0<=sigma<=0, u<=u_c: verified, 20 boxes (0 inside the neighbourhood), 440 cells, at most 2 bisections, 0.0 s
+  C, -delta<=sigma<=-sigma_1, a>=h: verified, 1488 boxes (0 inside the neighbourhood), 18587 cells, at most 5 bisections, 0.1 s
+d=8: ALL CONDITIONS VERIFIED
+ALL VERIFIED
+d=9: eta=0.953070366145, c_d in [0.85776332953082,0.85776332953083], k=3.590491, delta=0.422367, sigma_1=0.270
+  values and first derivatives at (0,1), zero by Lemma 7 of the text: computed enclosures contain 0: yes, largest modulus 2.0e-10
+  near (0,1): |sigma|<=0.030, a>=0.999083: half of d^2/dsigma^2 at a=1: sigma>=0 >= 6.2457, sigma<=0 >= 1.4502; d/da: sigma>=0 <= -32.940, sigma<=0 <= -36.017; side conditions and signs: ok
+  A, 0<=sigma<=1/k, eta<=a<=1: verified, 714 boxes (15 inside the neighbourhood), 5517 cells, at most 14 bisections, 0.0 s
+  A near, 0<=sigma<=s0, u<=u_c: verified, 4 boxes (0 inside the neighbourhood), 74 cells, at most 0 bisections, 0.0 s
+  B, a<=h: verified, 62 boxes (0 inside the neighbourhood), 598 cells, at most 2 bisections, 0.0 s
+  B, a>=h: verified, 20766 boxes (51 inside the neighbourhood), 583193 cells, at most 17 bisections, 3.0 s
+  B near, -s0<=sigma<=0, u<=u_c: verified, 12 boxes (0 inside the neighbourhood), 279 cells, at most 2 bisections, 0.0 s
+  C, -delta<=sigma<=-sigma_1, a>=h: verified, 5110 boxes (0 inside the neighbourhood), 74390 cells, at most 7 bisections, 0.4 s
+d=9: ALL CONDITIONS VERIFIED
+ALL VERIFIED

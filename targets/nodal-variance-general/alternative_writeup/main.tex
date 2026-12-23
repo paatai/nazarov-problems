@@ -1,0 +1,820 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The variance of the number of nodal components of Gaussian ensembles on closed manifolds},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=2em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Sph}{\mathbb{S}}
+\newcommand{\RP}{\mathbb{RP}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\Good}{\mathsf{G}}
+\newcommand{\Two}{\mathsf{T}}
+\newcommand{\jj}{\mathsf{j}}
+\newcommand{\NC}{\mathsf{N}}
+\newcommand{\cond}[1]{\langle #1\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vrho}{\varrho}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\hess}{D^2\hspace{-1pt}}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\inj}{inj}
+
+\begin{document}
+
+\title[Variance of the number of nodal components]{The variance of the number of nodal components\\ of Gaussian ensembles on closed manifolds}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\subjclass[2020]{Primary 60G60; Secondary 60F05, 60G15, 58J50, 14P25}
+\keywords{Gaussian fields, nodal sets, number of connected components, variance, central limit theorem, Kostlan's ensemble, band-limited functions, random trigonometric polynomials}
+
+\begin{abstract}
+Let $f_L$, $L\to\infty$, be Gaussian random functions on a closed Riemannian manifold of dimension $m\ge2$ that look at the scale $1/L$ like stationary Gaussian fields on $\R^m$. Nazarov and Sodin proved a law of large numbers for the number $N(f_L)$ of the connected components of the zero set and asked for an asymptotic formula, or a decent estimate, for its variance. We prove that $\Var N(f_L)\le CB_LL^m$, where $B_L$ is the constant in a Bessel inequality for the reproducing kernel space of $f_L$; it is bounded if, roughly speaking, the spectral density of $f_L$ is bounded. If $B_L$ is bounded, the correlations of distant points are small in the mean square sense, and almost all local limits have a spectral measure that is bounded below on some open set, then $\Var N(f_L)\sim\sigma^2L^m$ with $0<\sigma^2<\infty$, and $N(f_L)$ is asymptotically normal. This applies to Kostlan's ensemble, to random real algebraic hypersurfaces, to random band-limited functions on every closed manifold, with sharp cut-offs, and to random trigonometric polynomials with frequencies in dilates of a cube, of a ball or of any other symmetric Jordan measurable set. For the class of all tame ensembles in the sense of Nazarov and Sodin we show that $\Var N(f_L)=o(L^{2m})$ under a weak additional condition and that no better bound holds for the whole class. A tool of independent interest is the following fact about stationary Gaussian fields whose spectral measure is bounded below on some open set: a saddle point at the level zero does not join two different unbounded components of the set where the field is positive.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{s:intro}
+
+\subsection{The question}
+Nazarov and Sodin \cite{NS16} study the number $N(f_L)$ of the connected components of the zero set of Gaussian random functions $f_L$ on an $m$-dimensional manifold $X$ which depend on a parameter $L\to\infty$ and converge at the scale $1/L$ to stationary Gaussian fields. Their law of large numbers \cite[Theorem~3]{NS16} is followed by this remark \cite[\S1.5.2]{NS16}.
+\begin{quote}
+If the manifold $X$ is compact, we can apply the conclusion of Theorem~3 to $\varphi\equiv1$ and to obtain the asymptotics $(n_\infty(X)+o(1))L^m$ for the typical (and the mean) total number of nodal components of $f_L$ on $X$ as $L\to\infty$. Of course, this asymptotic law is really useful only when $n_\infty(X)>0$. Finding an asymptotic formula (or even a decent estimate) for the variance of the total number of nodal components in such regimes remains an open problem.
+\end{quote}
+The two examples in \cite[Section~2]{NS16} are random trigonometric polynomials and Kostlan's ensemble of random homogeneous polynomials. We prove an asymptotic formula and a central limit theorem for a class of ensembles that contains both examples (Theorems~\ref{t:main} and~\ref{t:ex}), an upper bound that is valid under weak conditions (Theorem~\ref{t:upper}), and we show what is true for all ensembles considered in \cite{NS16} (Theorem~\ref{t:tame}).
+
+\subsection{Setting}\label{ss:setting}
+$X$ is a closed $C^\infty$ Riemannian manifold of dimension $m\ge2$ with distance $d$ and volume measure $\vol$. It need not be connected; $d=\infty$ between different components. $\vrho_0$ is half the injectivity radius. $L$ runs through an unbounded subset of $[1,\infty)$. For every $L$, $f_L$ is a centred Gaussian random section of a real line bundle $\ell_L\to X$ with a metric; for the trivial bundle it is a random function. $Z(f)$ is the zero set of $f$ and $N(f)$ the number of its connected components.
+
+\emph{Local fields.} We fix finitely many disjoint open sets in $X$, each contained in a geodesic ball of radius $\vrho_0$, whose union has full measure, and on each of them a smooth orthonormal frame of the tangent bundle and a unit section of $\ell_L$. So for almost every $p\in X$ we have a linear isometry $I_p\colon\R^m\to T_pX$ and a unit section $e_p$ of $\ell_L$ near $p$, which depend smoothly on $p$; for the other $p$ we choose $I_p$ and $e_p$ arbitrarily. Put
+\[
+E_p(v)=\exp_p(I_pv/L),\qquad F_{L,p}(v)=\langle f_L(E_pv),e_p(E_pv)\rangle\qquad(|v|<\vrho_0L),
+\]
+$d_L=L\,d$, $V_L=L^m\vol$, $U_L(p)=(F_{L,p}(0),\nabla F_{L,p}(0))\in\R^{m+1}$ and $K_L(p,q)=\E F_{L,p}(0)F_{L,q}(0)$. Another choice of the frames replaces $F_{L,p}$ by $\pm F_{L,p}\circ O$ with an orthogonal map $O$ and changes the sign of $K_L(p,q)$; nothing below depends on it.
+
+\emph{The Bessel constant.} The reproducing kernel space $\cH_L$ consists of the sections $h=\E[\zeta f_L]$, $\zeta$ in the closed linear span of the values of $f_L$ in $L^2(\P)$, with the norm $\|h\|=(\E\zeta^2)^{1/2}$. A set $\cP\subset X$ is \emph{separated} if $d_L(p,q)\ge1$ for different $p,q\in\cP$. $B_L$ is the smallest number with
+\begin{equation}\label{e:bessel}
+\sum_{p\in\cP}\ \sup_{d_L(p,q)\le1}|h(q)|^2\le B_L\|h\|^2\qquad\text{for all }h\in\cH_L\text{ and all separated }\cP .
+\end{equation}
+
+\emph{Hypotheses.} $A,a>0$ are constants.
+\begin{itemize}
+\item[(H1)$_k$] The derivatives $\partial_v^\alpha\partial_w^\beta\,\E F_{L,p}(v)F_{L,p}(w)$, $|\alpha|,|\beta|\le k$, exist, are continuous, and are bounded by $A^2$ for all $L$, $p$ and $|v|,|w|\le1$.
+\item[(H2)] $\Cov U_L(p)\ge a^2I$, and $\Var\bigl(\partial_v\partial_wF_{L,p}(0)\,\big|\,U_L(p)\bigr)\ge a^2$ for all $L$, $p$ and all unit vectors $v,w$.
+\item[(H3)] $\sup_LB_L<\infty$.
+\item[(H4)] For almost every $p\in X$ there is a function $k_p$ on $\R^m$ with $\E F_{L,p}(v)F_{L,p}(w)\to k_p(v-w)$ for all $v,w\in\R^m$ as $L\to\infty$. We denote by $F_p$ the stationary Gaussian field with covariance $k_p$ and by $\rho_p$ its spectral measure, $k_p(u)=\int e^{iu\cdot\xi}d\rho_p(\xi)$.
+\item[(H5)] For almost every $p$ there are $\eps_p>0$ and a non-empty open set $O_p\subset\R^m$ with $\rho_p\ge\eps_p\one_{O_p}d\xi$.
+\item[(H6)] $\displaystyle\lim_{b\to\infty}\limsup_{L\to\infty}\,L^{-m}\iint_{d_L(p,q)\ge b}K_L(p,q)^2\,dV_L(p)\,dV_L(q)=0.$
+\end{itemize}
+If the correlations are integrable, uniformly in $L$, then (H3), (H5) and (H6) follow from the other hypotheses (Lemma~\ref{l:short}). By \eqref{e:bessel} for $h=K_L(p,\cdot)$ and Fatou's lemma, (H3) and (H4) imply $\int k_p^2\le C$. So (H6) says that no part of the $L^2$ norm of $K_L$ is lost in the local limits; it holds if and only if $L^{-m}\iint K_L^2\,dV_LdV_L\to\int_X\int_{\R^m}k_p(u)^2du\,d\!\vol(p)$. It cannot be dropped in Theorem~\ref{t:main}, see Remark~\ref{r:H6}.
+
+\subsection{Results}
+\begin{theorem}[upper bound]\label{t:upper}
+Assume \textup{(H1)}$_3$ and \textup{(H2)}. There are $C$ and $L_0$, which depend only on $X$, $A$ and $a$, such that for $L\ge L_0$ $\E N(f_L)^2<\infty$ and $\Var N(f_L)\le C\,B_L\,L^m$.
+\end{theorem}
+
+\begin{corollary}\label{c:upper}
+Assume \textup{(H1)}$_3$ and \textup{(H2)}.
+\begin{itemize}
+\item[(a)] If $|K_L(p,q)|\le A(1+d_L(p,q))^{-\beta}$ for all $L,p,q$, then for large $L$ $\Var N(f_L)$ is at most $CL^m$ if $\beta>m$, at most $CL^m\log(2L)$ if $\beta=m$, and at most $CL^{2m-\beta}$ if $0<\beta<m$.
+\item[(b)] Let $f_T=D_T^{-1/2}\sum_{j\in W_T}\xi_j\varphi_j$ with independent $\xi_j\sim\mathcal N(0,1)$ and $D_T$ orthonormal real eigenfunctions $\varphi_j$ of the Laplacian with eigenvalues at most $A^2T^2$. Then $\Var N(f_T)\le CT^{2m}/D_T$ for large $T$.
+\end{itemize}
+\end{corollary}
+
+\begin{theorem}[asymptotic formula and central limit theorem]\label{t:main}
+Assume \textup{(H1)}$_4$ and \textup{(H2)--(H6)}. Then there is $\sigma^2\in(0,\infty)$ such that, as $L\to\infty$,
+\[
+L^{-m}\Var N(f_L)\longrightarrow\sigma^2,\qquad L^{-m/2}\bigl(N(f_L)-\E N(f_L)\bigr)\Longrightarrow\mathcal N(0,\sigma^2),
+\]
+and $\sigma^2=\int_X\sigma^2(F_p)\,d\!\vol(p)$, where $\sigma^2(F)$ depends only on the law of $F$ and is defined in \eqref{e:sigmaF}. The same holds, with the same $\sigma^2$, for the number of the nodal domains, i.e.\ the components of $X\setminus Z(f_L)$. If $\pi\colon\tilde X\to X$ is a covering with $n_0<\infty$ sheets and $N_\pi(f_L)$ is the number of the components of $\pi^{-1}(Z(f_L))$, then the same holds for $N_\pi(f_L)$ with $n_0^2\sigma^2$ in place of $\sigma^2$.
+\end{theorem}
+
+The Bargmann--Fock field is the stationary field on $\R^m$ with the covariance $e^{-|x|^2/2}$; let $\sigma_{BF}^2(m)$ be the number $\sigma^2(F)$ for this field.
+
+\begin{theorem}[examples]\label{t:ex}
+In all these examples the variance converges to that of the limit law, and the same is true, with the same constants, for the numbers of nodal domains.
+\begin{itemize}
+\item[(a)] \emph{Kostlan's ensemble.} Let $f_n$ be the random homogeneous polynomial of degree $n$ on the unit sphere $\Sph^m$, $m\ge2$, with the covariance $(x\cdot y)^n$, and let $N_n$ be the number of the components of its zero set in $\RP^m$. As $n\to\infty$,
+\[
+n^{-m/4}\bigl(N(f_n)-\E N(f_n)\bigr)\Rightarrow\mathcal N\bigl(0,2\vol(\Sph^m)\,\sigma_{BF}^2(m)\bigr),\qquad n^{-m/4}\bigl(N_n-\E N_n\bigr)\Rightarrow\mathcal N\bigl(0,\tfrac12\vol(\Sph^m)\,\sigma_{BF}^2(m)\bigr).
+\]
+\item[(b)] \emph{Real algebraic hypersurfaces.} Let $\mathcal X$ be a smooth real projective manifold of complex dimension $m\ge2$ with real locus $\R\mathcal X\ne\emptyset$, $(\mathcal L,h)$ a real Hermitian holomorphic line bundle on $\mathcal X$ with positive curvature $R^h$, and $s_d$ the standard Gaussian vector in $\R H^0(\mathcal X,\mathcal L^d)$ for the $L^2$ product defined by $h^d$ and a smooth real volume form. Let $N_d$ be the number of the components of $Z(s_d)\cap\R\mathcal X$. Then $d^{-m/4}(N_d-\E N_d)\Rightarrow\mathcal N(0,\vol_g(\R\mathcal X)\,\sigma_{BF}^2(m))$ as $d\to\infty$, where $g=\frac i2R^h(\cdot,J\cdot)$ and $J$ is the complex structure.
+\item[(c)] \emph{Spectral multipliers and band-limited functions.} Let $X$ be connected, $V\in C^\infty(X)$ real, $(-\Delta+V)\varphi_j=\mu_j\varphi_j$ a real orthonormal eigenbasis of $L^2(X)$, $c_V=\max(1,1-\min V)$, and let $\chi_T$, $T\ge1$, be real functions on $[0,\infty)$ that vanish outside a fixed interval $[0,A]$, are bounded by $A$, have total variation at most $A$, and converge almost everywhere as $T\to\infty$ to a function $\chi$ that does not vanish almost everywhere. Let
+\[
+f_T=\sum_j\chi_T\Bigl(\frac{(\mu_j+c_V)^{1/2}}T\Bigr)\xi_j\varphi_j,\qquad\xi_j\sim\mathcal N(0,1)\text{ independent}.
+\]
+There is $\sigma_\chi^2>0$, which depends only on $m$ and $\chi$, such that $T^{-m/2}(N(f_T)-\E N(f_T))\Rightarrow\mathcal N(0,\sigma_\chi^2\vol(X))$. In particular this holds for $f_T=\sum_{\alpha^2T^2\le\mu_j\le T^2}\xi_j\varphi_j$, $0\le\alpha<1$, with $\chi=\one_{[\alpha,1]}$.
+\item[(d)] \emph{Trigonometric polynomials.} Let $m\ge2$ and let $\chi\colon\R^m\to\R$ be even, bounded, continuous almost everywhere, with compact support, and not zero almost everywhere. Let
+\[
+f_L(x)=\sum_{k\in\Z^m}\chi(k/L)(\xi_k\cos k\cdot x+\eta_k\sin k\cdot x),\qquad x\in\T^m=\R^m/2\pi\Z^m,
+\]
+with independent $\xi_k,\eta_k\sim\mathcal N(0,1)$. There is $\sigma^2>0$ with $L^{-m/2}(N(f_L)-\E N(f_L))\Rightarrow\mathcal N(0,\sigma^2)$. In particular this holds for the frequencies in $L\Lambda$, where $\Lambda=-\Lambda$ is a bounded Jordan measurable set of positive measure, for example for the cube $|k|_\infty\le L$ and the ball $|k|\le L$.
+\end{itemize}
+\end{theorem}
+
+\emph{Tame ensembles} \cite[Definitions~2--6]{NS16} are ensembles of Gaussian functions $f_L$ on $X$ with $\E f_L^2=1$ whose covariance kernels are bounded in $C^{2,2}$ in the scale $1/L$, for which the covariance matrices of $L^{-1}\nabla f_L(x)$ are bounded below, uniformly in $x$ and $L$, and which have at almost every point a translation invariant local limit as in (H4), with a spectral measure without atoms. By \cite[Theorem~3]{NS16}, applied to the function $1$,
+\begin{equation}\label{e:LLN}
+L^{-m}N(f_L)\longrightarrow n_\infty(X)\qquad\text{in }L^1(\P),\qquad n_\infty(X)=\int_X\nu(F_p)\,d\!\vol(p),
+\end{equation}
+where $\nu(F)$ is the mean number of nodal components of $F$ per unit volume.
+
+\begin{theorem}[all tame ensembles]\label{t:tame}
+\begin{itemize}
+\item[(a)] Let $(f_L)$ be a tame ensemble on $X$ that satisfies \textup{(H1)}$_3$ and \textup{(H2)}. Then $\Var N(f_L)=o(L^{2m})$.
+\item[(b)] Let $m\ge2$ and let $\eps(L)>0$ with $\eps(L)\to0$ as $L\to\infty$. There is a tame ensemble $(f_L)_{L\in\NN}$ on $\T^m$ that satisfies \textup{(H1)}$_k$ for every $k$, with $n_\infty(\T^m)>0$ and $\Var N(f_L)\ge\eps(L)L^{2m}$ for all large $L$.
+\item[(c)] Let $m\ge4$. On every closed connected $X$ of dimension $m$ there is a tame ensemble with $\Var N(f_L)=\infty$ for all large $L$.
+\end{itemize}
+\end{theorem}
+
+\begin{theorem}[a saddle at the level $0$ does not join two unbounded components]\label{t:saddle}
+Let $F$ be a stationary Gaussian field on $\R^m$, $m\ge2$, with $C^3$ paths, whose spectral measure $\rho$ satisfies $\rho\ge\eps_0\one_Od\xi$ for some $\eps_0>0$ and some non-empty open set $O$. Let $G$ be $F$ conditioned on $F(0)=0$, $\nabla F(0)=0$. Almost surely the following does not happen: $\hess G(0)$ has exactly one positive eigenvalue, and the two components of $\{G>0\}$ near $0$ belong to two different unbounded components of $\{G>0\}$.
+\end{theorem}
+
+No decay of correlations and no ergodicity is assumed in Theorem~\ref{t:saddle}. By the symmetry $F\mapsto-F$ the same is true for $\{G<0\}$.
+
+\subsection{Known results}
+\emph{Stationary fields.} For stationary fields on $\R^m$ and counts in growing domains much is known. Beliaev, McAuley and Muirhead \cite{BMM24} prove a central limit theorem with a variance of volume order, for the components of level and excursion sets, for fields that are obtained from white noise by convolution with a rapidly decaying kernel. In \cite{BMM25} they derive a formula for the variance in terms of pairs of critical points and show that the variance divided by the volume converges if the covariance is integrable. McAuley \cite{McA26} (unrefereed preprint) proves central limit theorems for integrable covariances and mentions ensembles on manifolds as a possible extension \cite[\S2.5]{McA26}. Uniqueness of the unbounded component of excursion sets is known if the spectral density is positive near the origin \cite{Sev24}.
+
+\emph{Closed manifolds.} For the number of nodal components on closed manifolds we know of the following bounds. Nazarov and Sodin \cite{NS20} prove $\Var N(f_L)\ge L^\sigma$ with some $\sigma>0$ for isotropic ensembles on $\Sph^2$ with correlations that have a power decay. Upper bounds with a small gain over $L^{2m}$ follow from exponential concentration for random spherical harmonics \cite{NS09} and for arithmetic random waves \cite{Roz17}. For local functionals such as the volume of the zero set or the number of critical points there are precise results, for instance for Kostlan's ensemble \cite{Let19,AL21,AADL22,AGLS25} and for band-limited functions \cite{ST26} (the last two are unrefereed preprints). The number of components is not a local functional. An asymptotic formula for its variance, or a limit theorem, on a closed manifold of dimension at least $2$ seems not to be in the literature. As far as we know, the theorems above are new.
+
+\emph{The method.} The idea to compute the variance by moving the field and to count the changes at singular zeros with the Kac--Rice formula, and the bounds for two nearby critical points, are those of \cite{BMR20,BMM25}. The localisation of the changes is also used there and in \cite{McA26}; there only components inside a cube are counted, so that a saddle which joins two unbounded components does not matter. For the central limit theorem we use Stein's method on Gaussian spaces \cite{NP12,NPR09}. The proof of Theorem~\ref{t:saddle} follows the pattern of Burton and Keane \cite{BK89} for the uniqueness of infinite clusters, combined with a mass transport argument; compare also \cite{AKN87,GGR88}.
+
+\subsection{Ideas of the proofs}
+Let $f=f_L$, let $f'$ be an independent copy, and $S_t(f)=\E[N(\sqrt t f+\sqrt{1-t}f')\,|\,f]$. By the chaos expansion $\Var N(f)=\int_0^1t^{-1}\E\|DS_t(f)\|^2dt$ with the gradient $D$ in $\cH_L$. If a function is moved in the direction $h$, the number of its nodal components changes only when a singular zero occurs, each time by at most $1$. So
+\[
+\langle DS_t(f),h\rangle=\sqrt t\int_X\theta_t(p)\,h(p)\,dV_L(p),
+\]
+where $\theta_t(p)$ is the conditional density, given $f$, of the critical points of $\sqrt tf+\sqrt{1-t}f'$ with the critical value $0$, each counted with the change of $N$ that it causes. By duality and \eqref{e:bessel} the norm of $DS_t(f)$ is at most $(CtB_L\sum_Q(\int_Q|\theta_t|dV_L)^2)^{1/2}$, where $Q$ runs through cells of diameter about $1/L$. So only pairs of critical points in the same cell matter, and Theorem~\ref{t:upper} follows. For Theorem~\ref{t:main} we approximate $\theta_t$ by functions of finitely many values of $f$ near $p$. This is possible because the change of $N$ caused by a singular zero is determined by the field nearby, unless a saddle joins two components that both reach far; by Theorem~\ref{t:saddle} this has a small probability. The operator with the kernel $K_L$ is bounded on $L^2$ by (H3), so the approximation costs little. The approximating functions are odd, hence have mean zero, and by the Gaussian Poincar\'e inequality and \eqref{e:bessel} they are almost orthogonal at distant points. This gives the limit of the variance and, by Stein's method and once more the Poincar\'e inequality, the central limit theorem. If $\sigma^2$ were $0$, the smoothed count of a local limit would not change under translations of the field by functions $h$ with spectrum in $O_p$; but a plane wave with a large amplitude in a large cube destroys most nodal components in this cube.
+
+\subsection{Open questions}
+The exact order of the variance is not known if $B_L$ is unbounded, for instance for random spherical harmonics, for monochromatic random waves and for arithmetic random waves. (For random spherical harmonics of degree $n$ on $\Sph^2$ it lies between $cn$ and $Cn^{5/2}$ by the companion papers \cite{Iv1,Iv2}.) Theorem~\ref{t:main} contains no rate, and we have no formula from which $\sigma^2$ can be computed. We do not know how much of the hypotheses in Theorem~\ref{t:tame}(a) is needed; by part (c) the definition of tame ensembles alone is not enough if $m\ge4$.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\section{The derivative of the smoothed count and the upper bound}\label{s:upper}
+
+\subsection{Conventions}
+$C,c$ are positive constants that depend on $X$, $A$, $a$ and on the quantities in subscripts, not on $L$ and on points; $L\ge L_0$ with a large $L_0$ of this kind. $B_r$ is the open ball of radius $r$ about $0$ in $\R^m$. A \emph{singular zero} of a function or section is a common zero of it and of its derivative; it is non-degenerate if the Hessian there is invertible. In the chart $E_p$ the metric $L^2g$ of $X$ differs from the Euclidean one by at most $C|v|^2L^{-2}$, with all derivatives small as well. So the derivatives of order at most $4$ at a point $q=E_p(v)$, $|v|\le C$, computed in the chart $E_p$ or in the chart $E_q$, differ by a linear map that is close to an orthogonal one. We use this without comment. The Hessian of a section at a singular zero $p$ is that of its local function $v\mapsto\langle f(E_pv),e_p(E_pv)\rangle$ at $v=0$; we write $\hess f(p)$.
+
+We use freely \emph{Bulinskaya's lemma} (a $C^1$ random field with values in $\R^{n+1}$ and with bounded one-point densities on a compact set of dimension $n$ has almost surely no zero), the \emph{Kac--Rice formula} for zeros of Gaussian fields, also for zeros counted with marks \cite[Chapter~6]{AW09}, and the \emph{isotopy principle}: if $g_\tau$, $0\le\tau\le1$, is a $C^1$ path of $C^2$ functions near a compact manifold $D$ with boundary, and for no $\tau$ the functions $g_\tau|_D$ and $g_\tau|_{\partial D}$ have a singular zero, then the sets $Z(g_\tau)\cap D$ are related by an isotopy of $D$ that preserves $\partial D$ and carries the sets $\{g_\tau>0\}$ along. $D$ may be cut along finitely many disjoint hypersurfaces on which $g_\tau$ has no singular zero either.
+
+\emph{Cells.} Let $\delta_0\in(0,1)$ be a small constant, to be fixed in Lemma~\ref{l:two}, and let $X=\bigsqcup_aQ_a$ be a partition into Borel sets of $d_L$-diameter at most $\delta_0$ with $V_L(Q_a)\ge c$. There are at most $CL^m$ of them. For every $b\ge0$ the cells can be distributed into $C_b$ families such that a choice of one point in the $b$-neighbourhood of each cell of a family gives a separated set. Hence, for $h\in\cH_L$,
+\begin{equation}\label{e:cells}
+\sum_a\ \sup\bigl\{|h(q)|^2:\dist_{d_L}(q,Q_a)\le b\bigr\}\le C_bB_L\|h\|^2 .
+\end{equation}
+Taking $h=K_L(p,\cdot)$ in \eqref{e:bessel} we see that $B_L\ge a^2$, and $B_L\le CL^m$ since $|h|^2\le A^2\|h\|^2$.
+
+\subsection{Reduction to finite-dimensional ensembles}\label{ss:nice}
+We call $f_L$ \emph{nice} if $f_L=\sum_{i\le D}\xi_iY_i$ with independent $\xi_i\sim\mathcal N(0,1)$ and $C^\infty$ sections $Y_i$ such that the Gaussian vector $(U_L(p),U_L(q))$ is non-degenerate for all $p\ne q$ in $X$.
+
+\begin{lemma}\label{l:nice}
+Let $k\ge3$, let $f_L$ satisfy \textup{(H1)}$_k$ and \textup{(H2)}, and fix $L$. There are nice sections $f^{(n)}$, $n\ge1$, on one probability space with $f_L$, such that for large $n$ they satisfy \textup{(H1)}$_k$ and \textup{(H2)} with $2A$ and $a/2$, their Bessel constants are at most $3B_L+1$, their covariance kernels converge to that of $f_L$ uniformly on $X\times X$ with all derivatives of order at most $k$ in each variable, and almost surely $N(f^{(n)})=N(f_L)<\infty$ for all large $n$.
+\end{lemma}
+
+\begin{proof}
+Let $(h_i)$ be an orthonormal basis of $\cH_L$. As the covariance kernel is of class $C^{k,k}$, $h_i\in C^k$ and $\sum_i|\partial^\alpha h_i|^2=\E|\partial^\alpha f_L|^2$ in local charts for $|\alpha|\le k$; by Dini's theorem the convergence is uniform on $X$. By Kolmogorov's criterion $f_L$ is a random element of $C^{k-1}(X)$, and $f_L=\sum_i\xi_ih_i$ with convergence in $C^{k-1}(X)$ almost surely (It\^o--Nisio). There is a finite-dimensional space of $C^\infty$ sections with a basis $P_1,\dots,P_\kappa$ such that for all $p\ne q$ the pairs of the values and first derivatives at $p$ and $q$ of its elements are arbitrary: embed $X$ into some $\R^M$, take finitely many smooth sections $s_1,\dots,s_r$ without common zero, and let the space be spanned by the products of the $s_i$ and the polynomials of degree at most $3$ on $\R^M$; for $p\ne q$ some combination of the $s_i$ vanishes neither at $p$ nor at $q$. Choose $C^\infty$ sections $h_i^{(n)}$ with $\|h_i^{(n)}-h_i\|_{C^k}\le2^{-n-i}$ and put
+\[
+f^{(n)}=\sum_{i\le n}\xi_ih_i^{(n)}+\frac1n\sum_{j\le\kappa}\xi_j'P_j
+\]
+with further independent $\xi_j'\sim\mathcal N(0,1)$. The covariance matrix of the values and first derivatives at $p\ne q$ is at least that of the second sum, so $f^{(n)}$ is nice. By the uniform convergence of $\sum_i|\partial^\alpha h_i|^2$ and the Cauchy--Schwarz inequality the kernels converge as claimed. An element of norm at most $1$ of the reproducing kernel space of $f^{(n)}$ is $\sum_{i\le n}c_ih_i+\sum_{i\le n}c_i(h_i^{(n)}-h_i)+\frac1n\sum_jc_j'P_j$ with $|c|^2+|c'|^2\le1$; the first sum has norm at most $1$ in $\cH_L$, the other ones tend to $0$ uniformly on $X$, uniformly in $c,c'$, and for fixed $L$ a separated set has a bounded number of elements. This gives the claim on the Bessel constants. Finally $f^{(n)}\to f_L$ almost surely in $C^1(X)$, and $f_L$ has almost surely no singular zero by Bulinskaya's lemma. So $Z(f_L)$ is a closed hypersurface, and for large $n$ no section on the segment from $f_L$ to $f^{(n)}$ has a singular zero.
+\end{proof}
+
+\begin{lemma}\label{l:trunc}
+Let $Z_n\ge0$ be random variables, $Z_n\to Z<\infty$ almost surely, and $\Var\min(Z_n,K)\le v$ for all $n$ and $K$. Then $\sup_n\E Z_n^2<\infty$, $\E Z_n\to\E Z$ and $\Var Z\le\liminf_n\Var Z_n\le v$.
+\end{lemma}
+
+\begin{proof}
+Choose $t$ with $\P(Z\le t)>\frac12$. Then $\P(Z_n\le t+1)>\frac12$ for large $n$, and by Chebyshev's inequality $\E\min(Z_n,K)\le t+1+(2v)^{1/2}$ for $K\ge t+1$. So $\E Z_n^2\le v+(t+1+(2v)^{1/2})^2$ for large $n$, and similarly for the other $n$. The rest is uniform integrability and Fatou's lemma.
+\end{proof}
+
+\subsection{The smoothed count}
+Let $f=f_L$ be nice. For $x\in\R^D$ let $f_x=\sum_ix_iY_i$; so $f_L=f_\xi$ with a standard Gaussian vector $\xi$, $\cH_L=\{f_x\}$ and $\|f_x\|\le|x|$. Let $Y(p)\in\R^D$ be the vector with $\langle Y(p),x\rangle=\langle f_x(p),e_p(p)\rangle$. Then $\langle Y(p),Y(q)\rangle=K_L(p,q)$. For a Borel function $\varphi$ on $X$ with $\int|\varphi|dV_L<\infty$, by duality and \eqref{e:cells},
+\begin{equation}\label{e:dual}
+\Bigl|\int_X\varphi\,Y\,dV_L\Bigr|^2=\sup_{|x|\le1}\Bigl(\int_X\varphi(p)\langle Y(p),x\rangle dV_L(p)\Bigr)^2\le CB_L\sum_a\Bigl(\int_{Q_a}|\varphi|\,dV_L\Bigr)^2\le CB_L\int_X\varphi^2dV_L .
+\end{equation}
+The left side is $\iint K_L(p,q)\varphi(p)\varphi(q)dV_LdV_L$. So the integral operator $\cK_L$ with the kernel $K_L$ on $L^2(X,V_L)$ is positive and has a norm of at most $CB_L$.
+
+\emph{Counts.} Let $\NC$ be one of the functions $N$, $N_\pi$, $N_\pi-n_0N$ on the set of the $C^2$ sections of $\ell_L$ without singular zeros, where $\pi\colon\tilde X\to X$ is a covering with $n_0$ sheets. $\NC$ is finite and, by the isotopy principle, locally constant in the $C^1$ topology. Let the section $A$ of class $C^2$ have exactly one singular zero $p$, and let it be non-degenerate. If $h$ is a section with $\langle h(p),e_p\rangle>0$, then for small $\eps>0$
+\begin{equation}\label{e:jump}
+\sigma_p(A)=\NC(A+\eps h)-\NC(A-\eps h)
+\end{equation}
+depends only on $A$ and the sign of $e_p$. This follows from the isotopy principle outside a small ball about $p$ and from Morse theory inside. For $\NC=N$ the zero set changes near $p$ as follows, when $A$ is increased (relative to $e_p$): a small sphere appears or disappears if the Hessian is definite; two arcs are replaced by two other ones with the same end points if $m=2$ and the Hessian is indefinite; if $m\ge3$ and the Hessian has exactly one positive eigenvalue, then two sheets are replaced by a tube with the same boundary, and conversely for exactly one negative eigenvalue; in the other cases a connected piece is replaced by a connected one with the same boundary. Hence $\sigma_p(A)\in\{-1,0,1\}$ for $\NC=N$. For $N_\pi$ this happens in $n_0$ disjoint balls, which can be treated one after the other, so $|\sigma_p(A)|\le n_0$. In all cases $|\sigma_p(A)|\le2n_0$, and $\sigma_p(-A)=-\sigma_p(A)$, because $\NC(-A)=\NC(A)$. For $K\in\NN$ let $\NC^K=\max(-K,\min(\NC,K))$, and let $\sigma_p^K(A)$ be defined by \eqref{e:jump} with $\NC^K$ in place of $\NC$; $|\sigma_p^K|\le|\sigma_p|$.
+
+\emph{Smoothing.} Let $0<s<1$, $s'=(1-s^2)^{1/2}$, let $\xi'$ be an independent copy of $\xi$, and $(P_s\psi)(x)=\E\psi(sx+s'\xi')$ for functions $\psi$ on $\R^D$; we write $\NC(x)$ for $\NC(f_x)$. For $x\in\R^D$ let $A=f_{sx+s'\xi'}$, and for a random variable $Z$ let $\cond Z_p$ be the density at $0$ of the value and the gradient at $v=0$ of the local function of $A$ at $p$, times the conditional mean of $Z$ under the condition that these are $0$. The density is at most $C_s$. Under this condition $p$ is almost surely the only singular zero of $A$, and it is non-degenerate. Indeed, for $q\ne p$ the value and the gradient of $A$ at $q$ are non-degenerate given the condition, because $f$ is nice; and $v\mapsto\hess A(p)v$ is on the unit sphere of dimension $m-1$ a field with values in $\R^m$ that is non-degenerate by (H2). So Bulinskaya's lemma applies to both. Let
+\[
+\theta_s^K(p;x)=\cond{\sigma_p^K(A)\,|\det\hess A(p)|}_p,\qquad\theta_s(p;x)=\cond{\sigma_p(A)\,|\det\hess A(p)|}_p,\qquad g_s(p;x)=\cond{|\det\hess A(p)|}_p .
+\]
+We often omit $x$; when expectations are taken, $x=\xi$. By Jensen's inequality
+\begin{equation}\label{e:Jen}
+\E|\cond Z_p|^r\le C_{s,r}\,\E\bigl[|Z|^r\,\big|\,U_A(p)=0\bigr]\qquad(r\ge1),
+\end{equation}
+$U_A(p)$ being the value and the gradient of the local function of $A$ at $p$ and $A=f_{s\xi+s'\xi'}$, which has the law of $f_L$.
+
+\begin{proposition}\label{p:grad}
+Let $f_L$ be nice.
+\textup{(a)} For $0<s<1$ $P_s\NC^K$ is a smooth function on $\R^D$, and
+\[
+\nabla P_s\NC^K(x)=s\int_X\theta_s^K(p;x)\,Y(p)\,dV_L(p)\qquad(x\in\R^D).
+\]
+\textup{(b)} Let $\Psi^K(t)=\E\bigl|\int_X\theta_{\sqrt t}^K(p;\xi)\,Y(p)\,dV_L(p)\bigr|^2$ for $0<t<1$. Then
+\[
+\Var\NC^K(\xi)=\int_0^1\Psi^K(t)\,dt,\qquad\E|\NC^K(\xi)-P_s\NC^K(\xi)|^2\le\int_{s^2}^1\Psi^K(t)\,dt .
+\]
+\end{proposition}
+
+\begin{proof}
+(a) $P_s\NC^K$ is the convolution of a bounded function with a Gaussian density. Let $x,y\in\R^D$, $\eps>0$, and $A_u=f_{s(x+uy)+s'\xi'}$, $0\le u\le\eps$, a path that moves in the direction $sf_y$. The derivative of the map $(u,p)\mapsto$ (value, gradient) of the local function of $A_u$ at a singular zero $p$ of $A_u$ has the determinant $\pm s\langle f_y(p),e_p\rangle\det\hess A_u(p)$. The values of this map at two points $(u,p)$, $(u,q)$, $p\ne q$, are jointly non-degenerate. So almost surely the singular zeros $(u,p)$ on the path are finitely many, non-degenerate in the sense that this determinant is not $0$, belong to different $u$, and $A_0$, $A_\eps$ have none (\cite[Proposition~6.5]{AW09} and Bulinskaya's lemma, for the pairs $(u,p,q)$ with $p\ne q$). Between them $\NC^K(A_u)$ is constant, and at $(u,p)$ it changes by $\sigma_p^K(A_u)\sgn\langle f_y(p),e_p\rangle$. By the Kac--Rice formula with marks
+\[
+P_s\NC^K(x+\eps y)-P_s\NC^K(x)=\int_0^\eps s\int_X\theta_s^K(p;x+uy)\,\langle f_y(p),e_p\rangle\,dV_L(p)\,du .
+\]
+For fixed $p$ the conditional law of $sx+s'\xi'$ is a Gaussian measure on an affine subspace with a mean value that depends continuously on $x$; so $\theta_s^K(p;x)$ is continuous in $x$, and it is locally bounded, uniformly in $p$. Divide by $\eps$ and let $\eps\to0$.
+
+(b) Let $\NC^K(\xi)=\sum_{q\ge0}\psi_q$ be the expansion into Hermite polynomials of degree $q$. Then $P_s\NC^K=\sum s^q\psi_q$ and $\E|\nabla P_s\NC^K|^2=\sum_qq\,s^{2q}\E\psi_q^2$. So by (a) $\Psi^K(t)=\sum_{q\ge1}q\,t^{q-1}\E\psi_q^2$, and both claims follow, the second one from $(1-s^q)^2\le1-s^{2q}=\int_{s^2}^1q\,t^{q-1}dt$.
+\end{proof}
+
+\subsection{Two singular zeros in one cell}
+\begin{lemma}\label{l:two}
+Assume \textup{(H1)}$_3$ and \textup{(H2)}, and let $f_L$ be nice. If $\delta_0$ is small, depending only on $X,A,a$, then for every Borel set $Q\subset X$ of $d_L$-diameter at most $\delta_0$ and all $0<t<1$
+\[
+\E\Bigl(\int_Qg_{\sqrt t}(p;\xi)\,dV_L(p)\Bigr)^2\le C\omega(t),\qquad\omega(t)=(1-t)^{-1/2}\log\frac e{1-t} .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\xi,\xi',\xi''$ be independent standard Gaussian vectors, $A=f_{\sqrt t\xi+\sqrt{1-t}\xi'}$, $A'=f_{\sqrt t\xi+\sqrt{1-t}\xi''}$. The two sections are independent given $\xi$. So $\E g_{\sqrt t}(p;\xi)g_{\sqrt t}(q;\xi)=I_t(p,q)$, the density of $(U_A(p),U_{A'}(q))$ at $0$ times $\E[|\det\hess A(p)||\det\hess A'(q)|\,|\,U_A(p)=0,U_{A'}(q)=0]$. The conditional mean is at most $C$, because the entries of the Hessians have the conditional mean $0$ and conditioning does not increase their variances. The covariance matrix of $(U_A(p),U_{A'}(q))$ has the diagonal blocks $\Cov U_L(p)$, $\Cov U_L(q)$ and the off-diagonal block $t\,\E U_L(p)U_L(q)^T$; so its determinant is
+\[
+\det\Cov U_L(p)\,\det\Cov U_L(q)\,\prod_{i=1}^{m+1}(1-t^2\rho_i^2),
+\]
+where $1\ge\rho_1\ge\dots\ge\rho_{m+1}\ge0$ are the canonical correlations of $U_L(p)$ and $U_L(q)$. \emph{We have $1-\rho_2^2\ge c\,d_L(p,q)^2$ for $d_L(p,q)\le\delta_0$.} By the principle of Courant and Fischer $\rho_2^2$ is at most the maximum of $\Var\E[Z|U_L(p)]/\Var Z$ over the $m$-dimensional space of the variables $Z=v\cdot\nabla F_{L,p}(w)$, $v\in\R^m$, where $q=E_p(w)$. By Taylor's formula and (H1)$_3$ $Z=v\cdot\nabla F_{L,p}(0)+\partial_w\partial_vF_{L,p}(0)+r$ with $(\E r^2)^{1/2}\le C|v||w|^2$. By (H2) the conditional variance of the second term given $U_L(p)$ is at least $a^2|v|^2|w|^2$; so $\Var(Z|U_L(p))\ge\frac14a^2|v|^2|w|^2$ if $|w|$ is small, and $\Var Z\le C|v|^2$.
+Hence
+\[
+I_t(p,q)\le C(1-t^2)^{-1/2}\bigl(1-t^2+c\,t^2d_L(p,q)^2\bigr)^{-m/2}.
+\]
+For $t\le\frac12$ this is bounded. For $t\ge\frac12$ integrate over $p,q\in Q$: with $\eta=1-t^2$
+\[
+\iint_{Q\times Q}I_t\,dV_LdV_L\le C\eta^{-1/2}\int_0^{\delta_0}(\eta+c\vrho^2)^{-m/2}\vrho^{m-1}d\vrho\le C\eta^{-1/2}\Bigl(1+\log^+\frac1\eta\Bigr).\qedhere
+\]
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{t:upper}}
+Let $f_L$ be nice. By Proposition~\ref{p:grad}, \eqref{e:dual}, $|\theta_s^K|\le2n_0g_s$ and Lemma~\ref{l:two}, for all $K$ and $0<t<1$
+\begin{equation}\label{e:Psi}
+\Psi^K(t)\le CB_L\sum_a\E\Bigl(\int_{Q_a}|\theta_{\sqrt t}^K|\,dV_L\Bigr)^2\le CB_LL^m\omega(t).
+\end{equation}
+Since $\int_0^1\omega<\infty$, $\Var\NC^K(\xi)\le CB_LL^m$ for every $K$. For $\NC=N$ and general $f_L$ apply this to the sections $f^{(n)}$ of Lemma~\ref{l:nice} and use Lemma~\ref{l:trunc}. \qed
+
+\begin{remark}\label{r:K}
+Let $f_L$ be nice. Then $\E\NC(\xi)^2<\infty$, since this holds for $N$ and $N_\pi\le n_0N$. As $K\to\infty$, $\NC^K\to\NC$ and $P_s\NC^K\to P_s\NC$ in $L^2$, and $\theta_s^K\to\theta_s$ pointwise with $|\theta_s^K|\le2n_0g_s$. So Proposition~\ref{p:grad} holds for $\NC$, $\theta_s$ and $\Psi(t)=\E|\int\theta_{\sqrt t}Y\,dV_L|^2$ in place of $\NC^K$, $\theta_s^K$, $\Psi^K$; the gradient is that of the Gaussian Sobolev space. By \eqref{e:Psi}
+\begin{equation}\label{e:smooth}
+\Psi(t)\le CB_LL^m\omega(t),\qquad\E|\NC-P_s\NC|^2\le\delta(s)B_LL^m,\qquad\delta(s)=C\int_{s^2}^1\omega(t)\,dt\to0\quad(s\to1).
+\end{equation}
+\end{remark}
+
+\begin{lemma}\label{l:schur}
+For $p,q\in X$ let $K_L^*(p,q)=\sup\{|K_L(p',q')|:d_L(p,p')\le2,\,d_L(q,q')\le2\}$. Then $B_L\le C\sup_p\int_XK_L^*(p,q)\,dV_L(q)$.
+\end{lemma}
+
+\begin{proof}
+Let $\cP$ be separated, $d_L(p,q_p)\le1$ for $p\in\cP$, and $h\in\cH_L$, $\|h\|\le1$. By duality $\sum_p|h(q_p)|^2$ is at most the norm of the matrix $(K_L(q_p,q_{p'}))_{p,p'\in\cP}$, hence at most $\sup_p\sum_{p'}|K_L(q_p,q_{p'})|\le C\sup_p\int K_L^*(p,q)dV_L(q)$, because the balls of $d_L$-radius $\frac12$ about the points $p'$ are disjoint and have a volume of at least $c$.
+\end{proof}
+
+\begin{lemma}\label{l:ell}
+Let $V\in C^\infty(X)$ be real, let $-\Delta+V$ have the real orthonormal eigenbasis $(\varphi_j)$ with the eigenvalues $\mu_j$, and let $J$ be a finite set of indices with $|\mu_j|\le A_1L^2$ for $j\in J$. For $h=\sum_{j\in J}c_j\varphi_j$, every separated set $\cP$ and $L\ge L_0$
+\[
+\sum_{p\in\cP}\ \sup_{d_L(p,q)\le1}|h(q)|^2\le C_{V,A_1}\,L^m\sum_{j\in J}c_j^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $h_i=(L^{-2}(-\Delta+V))^ih$. In the charts $E_p$ the operator $L^{-2}(-\Delta+V)$ is uniformly elliptic with bounded smooth coefficients. So by elliptic regularity and Sobolev's inequality $\sup_{d_L(p,q)\le1}|h(q)|^2\le C\sum_{i\le m}\int_{d_L(p,q)\le2}h_i^2\,dV_L(q)$. Sum over $\cP$ and use $\int_Xh_i^2dV_L=L^m\sum_j(L^{-2}\mu_j)^{2i}c_j^2$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{c:upper}]
+(a) By Lemma~\ref{l:schur} $B_L\le C\int_0^{CL}(1+\vrho)^{-\beta}\vrho^{m-1}d\vrho$; pairs of points in different components of $X$, for which $K_L=0$, do not contribute. (b) An element of norm at most $1$ of the reproducing kernel space of $f_T$ is $D_T^{-1/2}\sum_{j\in W_T}c_j\varphi_j$ with $|c|\le1$. So $B_T\le CT^m/D_T$ by Lemma~\ref{l:ell}. Use Theorem~\ref{t:upper}.
+\end{proof}
+
+\section{The change of the count at a saddle with a short arm}\label{s:jump}
+
+For $R>0$ let $\mathcal C_R$ be the space of the functions $g\in C^2(\bar B_R)$ with $g(0)=0$, $\nabla g(0)=0$, with the $C^2$ norm. We call $g\in\mathcal C_R$ \emph{$R$-regular} if $\hess g(0)$ is invertible and neither $g|_{\bar B_R\setminus\{0\}}$ nor $g|_{\partial B_R}$ has a singular zero. If $\hess g(0)$ has exactly one positive eigenvalue, then for small $r$ the set $\{g>0\}\cap B_r$ has two components $\mathsf D_1,\mathsf D_2$ (``cones''). Let $\Two_R$ be the set of the $R$-regular functions $g$ of this kind for which $\mathsf D_1$ and $\mathsf D_2$ lie in different components of $\{g>0\}\cap\bar B_R$, both of which meet $\partial B_R$, and let
+\[
+\Good_R=\{g\in\mathcal C_R:\ g\text{ is $R$-regular},\ g\notin\Two_R,\ -g\notin\Two_R\}.
+\]
+If $R<R'$ and $g$ is regular for both radii, then $g\in\Two_{R'}$ implies $g\in\Two_R$, because a path from $\mathsf D_i$ to $\partial B_{R'}$ meets $\partial B_R$. So
+\begin{equation}\label{e:mono}
+g\in\Good_R\ \Longrightarrow\ g\in\Good_{R'}.
+\end{equation}
+
+\begin{lemma}\label{l:jump}
+There is a function $\jj_R\colon\Good_R\to\{-1,0,1\}$ with $\jj_R(-g)=-\jj_R(g)$ and the following properties.
+\begin{itemize}
+\item[(a)] Let $A$ be a $C^2$ section of $\ell_L$ whose only singular zero is $p$, let $R<\vrho_0L$, and suppose that the restriction $g$ of its local function at $p$ to $\bar B_R$ belongs to $\Good_R$. Then $\sigma_p(A)$ is equal to $\jj_R(g)$ for $\NC=N$, to $n_0\jj_R(g)$ for $\NC=N_\pi$, and to $0$ for $\NC=N_\pi-n_0N$.
+\item[(b)] Let $g\in C^2(\R^m)$ have no singular zero except $0$, let $g|_{\bar B_R}\in\Good_R$, and let $\mathcal D\supset\bar B_R$ be a bounded open set. If $g$ is increased slightly near $0$, the number of the components of $Z(g)$ that are contained in $\mathcal D$ changes by $\jj_R(g)$, in the sense of \eqref{e:jump}.
+\item[(c)] If $R<R'$, $g\in\Good_R$ and $g$ is $R'$-regular, then $\jj_{R'}(g)=\jj_R(g)$.
+\item[(d)] $\Good_R$ and the sets $\{\jj_R=j\}$ are open in $\mathcal C_R$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+Let $V$ be a small ball about $0$, $b\ge0$ a smooth function with support in $V$ and $b(0)>0$, $\eps>0$ small, and $Z^\pm=Z(g\pm\eps b)$. Outside $V$ both sets coincide with $Z(g)$. We describe the change from $Z^-$ to $Z^+$. Let $n_+$ be the number of the positive eigenvalues of $\hess g(0)$. By the isotopy principle outside $V$ and the Morse lemma in $V$ the components of $\{g>0\}\cap\bar B_R$ and of $\{g-\eps b>0\}\cap\bar B_R$ correspond to each other.
+
+\emph{The case $m\ge3$.} If $n_+=0$, a small sphere appears, and if $n_+=m$, one disappears; $\jj_R=1$, respectively $-1$. If $2\le n_+\le m-2$, then $Z^\pm\cap V$ are connected with the same boundary, and the number of components does not change; $\jj_R=0$. Let $n_+=1$. Then $Z^-\cap V$ consists of two sheets, which bound $\mathsf D_1$ and $\mathsf D_2$, and $Z^+\cap V$ is a tube with the same boundary. Let $S_i$ be the component of $Z^-\cap\bar B_R$ that contains the $i$-th sheet. If $S_1=S_2$, nothing changes, $\jj_R=0$. Let $S_1\ne S_2$. \emph{Then $S_1$ and $S_2$ do not both meet $\partial B_R$.} Otherwise, $S_1$ divides $\bar B_R$ into two parts. The set $\{g-\eps b<0\}\cap V$ is connected and touches both sheets. So it lies, together with $\mathsf D_2$, on one side of $S_1$, and $\mathsf D_1$ on the other side. The component of $\{g-\eps b>0\}\cap\bar B_R$ that contains $\mathsf D_i$ contains a one-sided neighbourhood of $S_i$, so it meets $\partial B_R$. Hence $g\in\Two_R$, a contradiction. So one of the two sets, say $S_1$, is a component of the zero set that is contained in $B_R$, and in $Z^+$ it is joined to another component; the number decreases by one, $\jj_R=-1$. For $n_+=m-1$ apply this to $-g$; $\jj_R=0$ or $1$.
+
+\emph{The case $m=2$.} The cases $n_+=0,2$ are as before. Let $n_+=1$. $Z(g)\cap\partial V$ consists of four points $1,2,3,4$ in cyclic order, with $\mathsf D_1$ between $1$ and $2$ and $\mathsf D_2$ between $3$ and $4$. Inside $V$, $Z^-$ joins $1$ with $2$ and $3$ with $4$, and $Z^+$ joins $2$ with $3$ and $4$ with $1$. The arcs of $Z(g)\cap(\bar B_R\setminus V)$ that start at these points end on $\partial B_R$ or at another one of the points, necessarily at a neighbour. If all four ended on $\partial B_R$, then $g\in\Two_R$. So two neighbours are joined in $\bar B_R\setminus V$. If these are $1,2$ or $3,4$, then $Z^-$ has a closed curve in $B_R$ which in $Z^+$ is joined to another component, and $\jj_R=-1$; if they are $2,3$ or $4,1$, it is the other way round, and $\jj_R=1$; the other two arcs do not matter.
+
+In all cases only the behaviour of $g$ in $\bar B_R$ was used, and the components that are joined, created or removed are contained in $B_R$ with at most one exception; whether the exceptional one is contained in $\mathcal D$ does not change. This gives (a) for $N$ and (b). In a covering the ball $E_p(\bar B_R)$ has $n_0$ disjoint copies, and the singular zeros in them can be treated one after the other; each time the number of components changes by $\jj_R(g)$. This gives (a) for the other two counts. (c) follows from (b). For (d) let $g_n\to g$ in $\mathcal C_R$ and let $g$ be $R$-regular. For large $n$ $g_n$ is $R$-regular, the same ball $V$ and the same $\eps$ can be used for all $g_n$, and by the isotopy principle the sets $Z(g_n\pm\eps b)$ and $\{g_n-\eps b>0\}$ in $\bar B_R$ are isotopic to those of $g$. Finally, $\jj_R(-g)=-\jj_R(g)$ is clear from the definition.
+\end{proof}
+
+\emph{Stationary fields.} Let $F$ be a stationary Gaussian field on $\R^m$ with $C^3$ paths and a spectral measure $\rho$ that is at least $\eps_0\one_Od\xi$ for some $\eps_0>0$ and an open set $O\neq\emptyset$. Finitely many derivatives of $F$ of order at most $3$ at finitely many different points are linearly independent, since a sum $\sum_jP_j(\xi)e^{ix_j\cdot\xi}$ with polynomials $P_j$ that vanishes on $O$ vanishes identically. In particular $U_F(x)=(F(x),\nabla F(x))$ is non-degenerate, and we can define
+\[
+G=F-\E[F(\cdot)U_F(0)^T]\,\Cov(U_F(0))^{-1}U_F(0),
+\]
+the field $F$ conditioned on $U_F(0)=0$. By Bulinskaya's lemma $G$ is almost surely $R$-regular for every fixed $R$. By Theorem~\ref{t:saddle}, \eqref{e:mono} and the symmetry of the law
+\begin{equation}\label{e:good}
+\P(G\in\Good_R)\to1\qquad(R\to\infty,\ R\in\NN),
+\end{equation}
+because $g\in\Two_R$ for all $R\in\NN$ means that the two cones lie in two different unbounded components of $\{g>0\}$. So almost surely $G\in\Good_R$ for all large $R\in\NN$, and by Lemma~\ref{l:jump}(c) $\jj_\infty(G)=\lim_{R\to\infty}\jj_R(G)$ is defined.
+
+For $0<s<1$, $s'=(1-s^2)^{1/2}$, let $A=sF+s'F'$ with an independent copy $F'$ of $F$, and define $\cond Z_u$ for $u\in\R^m$ as in Section~\ref{s:upper}: the density of $U_A(u)$ at $0$ given $F$, times the conditional mean of $Z$ given $F$ and $U_A(u)=0$. Let
+\begin{equation}\label{e:thetaF}
+\theta_s^F(u)=\cond{\jj_\infty(A(u+\cdot))\,|\det\hess A(u)|}_u,\qquad\theta_s^{F,R}(u)=\cond{\jj_R(A(u+\cdot))\one\{A(u+\cdot)\in\Good_R\}\,|\det\hess A(u)|}_u .
+\end{equation}
+Under the condition $U_A(u)=0$, and averaged over $F$, $A(u+\cdot)$ has the law of $G$. So these are stationary fields with moments of all orders, odd functionals of $F$, and $\theta_s^{F,R}(0)\to\theta_s^F(0)$ in $L^2$ as $R\to\infty$ by \eqref{e:Jen} and \eqref{e:good}.
+
+\section{The limit of the variance}\label{s:var}
+
+\subsection{Reduction}\label{ss:red}
+It is enough to prove Theorem~\ref{t:main} for nice $f_L$ and for the counts $N$ and $N_\pi$. In general apply for each $L$ Lemma~\ref{l:nice} and choose $f_L'=f^{(n)}$ with $n=n(L)$ so large that $\P(\NC(f_L')\ne\NC(f_L))\le\frac1L$, $|\E\NC(f_L')-\E\NC(f_L)|\le1$, $\Var\NC(f_L)\le\Var\NC(f_L')+1$ (Lemma~\ref{l:trunc} with \eqref{e:Psi}), and that the covariance kernels differ by at most $L^{-m-1}$, with the derivatives of order at most $4$. The hypotheses hold for $(f_L')$ with the same limit fields. If the theorem holds for $f_L'$, then the central limit theorem holds for $f_L$; so $\liminf L^{-m}\Var\NC(f_L)\ge\sigma^2$ by Fatou's lemma, and $\limsup L^{-m}\Var\NC(f_L)\le\sigma^2$ by the choice of $n(L)$. \emph{Nodal domains.} For a section $f$ without singular zeros the exact homology sequence of the pair $(X,Z(f))$ with coefficients in $\Z/2$ and Lefschetz duality show that the number of the components of $X\setminus Z(f)$ is $b_0(X)+N(f)-\operatorname{rank}(H_{m-1}(Z(f))\to H_{m-1}(X))$. So it differs from $N(f)$ by at most a constant that depends only on $X$, and the theorem for nodal domains follows from that for $N$.
+
+From now on until the end of Section~\ref{s:clt} $f_L$ is nice and satisfies the hypotheses of Theorem~\ref{t:main}, $s\in(0,1)$ is fixed, $\NC=N$ unless something else is said, and $\theta_L(p)=\theta_s(p;\xi)$. By \eqref{e:Jen} $\E|\theta_L(p)|^r\le C_{s,r}$.
+
+\subsection{Local convergence}
+\begin{lemma}\label{l:loc}
+For almost every $p\in X$ the fields $F_{L,p}$ and $F_p$ can be coupled for each sequence $L\to\infty$ such that $F_{L,p}\to F_p$ in $C^3(\bar B_b)$ for every $b$, almost surely, and then $\theta_L(E_pu)\to\theta_s^{F_p}(u)$ in $L^2$ for every $u\in\R^m$.
+\end{lemma}
+
+\begin{proof}
+By (H1)$_4$ the covariance kernels of the $F_{L,p}$ are bounded in $C^{4,4}(\bar B_b\times\bar B_b)$, so they converge in $C^{3,3}$, and by Kolmogorov's criterion the laws are tight in $C^3(\bar B_b)$. So $F_{L,p}\to F_p$ in law in $C^3(\bar B_b)$ for every $b$, and the coupling exists by Skorokhod's theorem (extend $F_{L,p}$ outside a large ball in some way). In particular $F_p$ has $C^3$ paths. Let $p$ be a point of one of the open sets in Section~\ref{ss:setting}, $q=E_pu$. As $L\to\infty$, $I_q\to I_p$ in the chart, and $E_q^{-1}\circ E_p(u+\cdot)\to\mathrm{id}$ in $C^4$ on compact sets. So $F_{L,q}\to F_p(u+\cdot)$ in $C^3(\bar B_R)$ almost surely for every $R$. Let $\theta_L^R(q)$ be defined as $\theta_L(q)$, with $\jj_R(g)\one\{g\in\Good_R\}$ in place of $\sigma_q(A)$, $g$ the restriction to $\bar B_R$ of the local function of $A$ at $q$. It is a functional of $F_{L,q}|_{\bar B_R}$. By (H2) the covariance matrices of $U_L(q)$ are bounded below, so the conditional laws of the local functions of $A$ at $q$ given $F_{L,q}$ and the condition converge in $C^3(\bar B_R)$; the limits, which are the conditional laws for $F_p$ at $u$, are concentrated on $R$-regular functions, on which $\jj_R\one_{\Good_R}$ is continuous by Lemma~\ref{l:jump}(d). (An $R$-regular function in $\Two_R$ or $-\Two_R$ has a neighbourhood in this set, by the same proof.) The determinants have moments of all orders. Hence $\theta_L^R(q)\to\theta_s^{F_p,R}(u)$ in $L^2$. By Lemma~\ref{l:jump}(a) and \eqref{e:Jen} $\E|\theta_L(q)-\theta_L^R(q)|^2\le C_s\P(G_{L,q}\notin\Good_R)^{1/2}$, where $G_{L,q}$ is $F_{L,q}$ under the condition $U_L(q)=0$; and $\limsup_L\P(G_{L,q}\notin\Good_R)\le\P(G_p\notin\Good_R)$ with the field $G=G_p$ for $F=F_p$, since $G_{L,q}\to G_p$ in law and $\Good_R$ is open. Let $L\to\infty$ and then $R\to\infty$ and use \eqref{e:good}.
+\end{proof}
+
+\begin{lemma}\label{l:appr}
+Let $\eps>0$. There are $n\in\NN$, points $v_1,\dots,v_n\in\R^m$, bounded odd functions $h_1,\dots,h_n\in C^\infty(\R^n)$ with bounded first derivatives, and disjoint Borel sets $X_1,\dots,X_n\subset X$ with $\vol(X\setminus\bigcup X_i)\le\eps$ such that for
+\[
+\tilde\theta_L(p)=h_i\bigl(F_{L,p}(v_1),\dots,F_{L,p}(v_n)\bigr)\quad(p\in X_i),\qquad\tilde\theta_L(p)=0\quad\Bigl(p\notin\bigcup X_i\Bigr)
+\]
+we have $\limsup_{L\to\infty}\int_X\E|\theta_L-\tilde\theta_L|^2d\!\vol\le\eps$, and $\E|\theta_s^{F_p}(0)-h_i(F_p(v_1),\dots,F_p(v_n))|^2\le\eps$ for $p\in X_i$.
+\end{lemma}
+
+\begin{proof}
+$\theta_s^{F_p}(0)$ is a square integrable odd functional of $F_p$. The variables $h(F_p(v_1),\dots,F_p(v_l))$, $l\in\NN$, $v_i\in\Q^m$, $h\in C_c^\infty(\R^l)$, are dense in the space of the square integrable functionals of $F_p$, and a countable set of such data $(v^{(i)},h^{(i)})$ is enough for all $p$. Replace the $h^{(i)}$ by their odd parts; this does not increase the distance to an odd functional. For $\eps'>0$ and almost every $p$ let $i(p)$ be the first $i$ with $\E|\theta_s^{F_p}(0)-h^{(i)}(F_p(v^{(i)}))|^2\le\eps'$, and let $X_i=\{i(p)=i\}$ for $i\le n'$ with a large $n'$. By Lemma~\ref{l:loc} with $u=0$, for almost every $p\in X_i$ $\limsup_L\E|\theta_L(p)-h^{(i)}(F_{L,p}(v^{(i)}))|^2\le\eps'$. As $\E\theta_L(p)^2\le C_s$, the claim follows from Fatou's lemma if $\eps'$ is small and $n'$ is large. Take one common finite set of points for all $i\le n'$.
+\end{proof}
+
+\subsection{Almost orthogonality}
+The \emph{Gaussian Poincar\'e inequality} says $\Var\psi(\xi)\le\E|\nabla\psi(\xi)|^2$.
+
+\begin{lemma}\label{l:poin}
+Let $\tilde\theta_L$ be as in Lemma~\ref{l:appr}, and let $C_\eps$ denote constants that depend also on the data in this lemma. For $\varphi\in L^2(X,V_L)$
+\[
+\E\Bigl|\int_X\varphi\,\tilde\theta_L\,dV_L\Bigr|^2\le C_\eps B_L\int_X\varphi^2\,dV_L,\qquad\text{and}\qquad\iint_{X\times X}\bigl(\E\tilde\theta_L(p)\tilde\theta_L(q)\bigr)^2dV_LdV_L\le C_\eps B_LL^m .
+\]
+\end{lemma}
+
+\begin{proof}
+The random variable $\Upsilon=\int\varphi\tilde\theta_LdV_L$ is an odd function of $\xi$, so $\E\Upsilon=0$. For $x\in\R^D$, $|x|\le1$, the derivative of $\tilde\theta_L(p)$ in the direction $x$ is at most $C_\eps\max_j|f_x(E_pv_j)|$. Hence by the Cauchy--Schwarz inequality and \eqref{e:cells}, with $b=\max|v_j|$,
+\begin{equation}\label{e:Dtheta}
+|\langle\nabla\Upsilon,x\rangle|\le C_\eps\sum_a\int_{Q_a}|\varphi|\,dV_L\ \sup_{\dist_{d_L}(q,Q_a)\le b+1}|f_x(q)|\le C_\eps B_L^{1/2}\Bigl(\int_X\varphi^2dV_L\Bigr)^{1/2} .
+\end{equation}
+The first claim is the Poincar\'e inequality. It says that the positive integral operator on $L^2(X,V_L)$ with the kernel $\E\tilde\theta_L(p)\tilde\theta_L(q)$ has a norm of at most $C_\eps B_L$. Its trace is $\int\E\tilde\theta_L^2dV_L\le C_\eps L^m$, and the square of the Hilbert--Schmidt norm of a positive operator is at most the product of its norm and its trace.
+\end{proof}
+
+\subsection{Stationary fields}\label{ss:stat}
+Let $F$ be as in Section~\ref{s:jump}, $k$ its covariance and $\cH_F$ its reproducing kernel space, and suppose that its \emph{Bessel constant} $B_F$ is finite: $\sum_{z\in\cP}\sup_{|u-z|\le1}|h(u)|^2\le B_F\|h\|^2$ for $h\in\cH_F$ and sets $\cP\subset\R^m$ with mutual distances at least $1$. As in \eqref{e:dual}, for functions $\varphi$ with compact support
+\begin{equation}\label{e:dualF}
+\Bigl\|\int\varphi(u)k(u-\cdot)\,du\Bigr\|^2_{\cH_F}=\iint k(u-u')\varphi(u)\varphi(u')\,du\,du'\le CB_F\int\varphi^2du .
+\end{equation}
+With $h=k$ in the definition of $B_F$ we get $\int k^2\le CB_Fk(0)$. Let $\mathsf C_T=[-\frac T2,\frac T2]^m$.
+
+\begin{lemma}\label{l:psi}
+\textup{(a)} The limit
+\[
+\psi(s;F)=\lim_{T\to\infty}T^{-m}\,\E\iint_{\mathsf C_T\times\mathsf C_T}k(u-u')\,\theta_s^F(u)\theta_s^F(u')\,du\,du'
+\]
+exists, and $0\le\psi(s;F)\le CB_F\,\E\theta_s^F(0)^2$. \textup{(b)} Let $\tilde\theta(u)=h(F(u+v_1),\dots,F(u+v_n))$ with a bounded odd function $h\in C^\infty(\R^n)$ with bounded first derivatives, and $\tilde r(u)=\E\tilde\theta(0)\tilde\theta(u)$. Then $\tilde r\in L^2(\R^m)$, and
+\[
+\Bigl|\psi(s;F)-\int_{\R^m}k\,\tilde r\,du\Bigr|\le CB_F\bigl(\|\theta_s^F(0)\|_{L^2}+\|\tilde\theta(0)\|_{L^2}\bigr)\|\theta_s^F(0)-\tilde\theta(0)\|_{L^2} .
+\]
+\end{lemma}
+
+\begin{proof}
+As in Lemma~\ref{l:poin}, $\E|\int\varphi\tilde\theta du|^2\le C_{h,v}B_F\int\varphi^2du$. So the convolution with $\tilde r$ is a bounded operator on $L^2(\R^m)$, the spectral measure of the stationary field $\tilde\theta$ has a bounded density, which is integrable, and $\tilde r\in L^2$ by Plancherel's theorem. Hence $k\tilde r\in L^1$, and the expression in (a) with $\tilde\theta$ in place of $\theta_s^F$ tends to $\int k\tilde r$. By \eqref{e:dualF} replacing $\tilde\theta$ by $\theta_s^F$ changes this expression by at most the right side in (b), for every $T$. The functionals $\tilde\theta(0)$ approximate $\theta_s^F(0)$ in $L^2$; so the limit in (a) exists, and both claims follow.
+\end{proof}
+
+We define
+\begin{equation}\label{e:sigmaF}
+\sigma^2(F)=\int_0^1\psi(\sqrt t;F)\,dt .
+\end{equation}
+
+\begin{remark}\label{r:BMM}
+If $k$ is integrable, then $\psi(\sqrt t;F)=\int k(u)\,\E[\theta_{\sqrt t}^F(0)\theta_{\sqrt t}^F(u)]\,du$, and $\E[\theta_{\sqrt t}^F(0)\theta_{\sqrt t}^F(u)]$ is the density at $0$ of $(U_F(0),U_{F^t}(u))$ times the conditional mean of $\jj_\infty(F)\jj_\infty(F^t(u+\cdot))|\det\hess F(0)||\det\hess F^t(u)|$, $F^t=tF+(1-t^2)^{1/2}F'$. So $\sigma^2(F)$ is then given by the formula of Beliaev, McAuley and Muirhead \cite[Theorem~3 and its proof]{BMM25} for the limiting variance per unit volume of the number of nodal components in large cubes. We do not use this.
+\end{remark}
+
+\subsection{The limit}
+For almost every $p$ the Bessel constant of $F_p$ is at most $C\sup_LB_L$. Indeed, for finitely many points $u_i$ in different unit balls with separated centres the matrix $(k_p(u_i-u_j))$ is, up to signs, the limit of $(K_L(E_pu_i,E_pu_j))$, whose norm is at most $CB_L$ by duality. So Section~\ref{ss:stat} applies to $F_p$.
+
+\begin{proposition}\label{p:lim}
+Let $\Psi_L(t)=\E|\int_X\theta_{\sqrt t}(p;\xi)Y(p)\,dV_L(p)|^2$ as in Remark~\ref{r:K}. For every $t\in(0,1)$
+\[
+\lim_{L\to\infty}L^{-m}\Psi_L(t)=\int_X\psi(\sqrt t;F_p)\,d\!\vol(p)\le C\omega(t),
+\]
+and $L^{-m}\Var N(f_L)\to\int_X\sigma^2(F_p)\,d\!\vol(p)<\infty$ as $L\to\infty$.
+\end{proposition}
+
+\begin{proof}
+Let $s=\sqrt t$ and let $C$ depend on $s$ and $\sup B_L$. $\Psi_L(t)=\E\iint K_L\theta_L(p)\theta_L(q)dV_LdV_L$. Let $\eps>0$ and $\tilde\theta_L$ be as in Lemma~\ref{l:appr}. By \eqref{e:dual} the replacement of $\theta_L$ by $\tilde\theta_L$ changes $L^{-m}\Psi_L(t)$ by at most $C\eps^{1/2}$ for large $L$. Let $b\ge1$, $\kappa_L(b)=L^{-m}\iint_{d_L(p,q)\ge b}K_L^2dV_LdV_L$ and $\kappa(b)=\limsup_L\kappa_L(b)$. By Lemma~\ref{l:poin} and the Cauchy--Schwarz inequality
+\begin{equation}\label{e:far}
+L^{-m}\Bigl|\iint_{d_L(p,q)\ge b}K_L(p,q)\,\E\tilde\theta_L(p)\tilde\theta_L(q)\,dV_LdV_L\Bigr|\le C_\eps\,\kappa_L(b)^{1/2} .
+\end{equation}
+The part with $d_L(p,q)<b$ is $\int_Xd\!\vol(p)\int_{d_L(p,q)<b}K_L(p,q)\E\tilde\theta_L(p)\tilde\theta_L(q)dV_L(q)$. For almost every $p\in X_i$ put $q=E_p(u)$. Then $dV_L(q)=(1+o(1))du$, $K_L(p,E_pu)\to k_p(u)$, by Lebesgue's density theorem $E_p(u)\in X_i$ except for a set of $u\in B_b$ whose measure tends to $0$, and, by the convergence of the local fields in Lemma~\ref{l:loc}, $\E\tilde\theta_L(p)\tilde\theta_L(E_pu)\to\tilde r_p(u)$ for the other $u$, where $\tilde r_p$ is the function $\tilde r$ in Lemma~\ref{l:psi} for $F_p$ and $h=h_i$. So this part tends to $\sum_i\int_{X_i}\int_{B_b}k_p\tilde r_p\,du\,d\!\vol(p)$. For $p\in X_i$ $|\int k_p\tilde r_p-\psi(s;F_p)|\le C\eps^{1/2}$ by Lemma~\ref{l:psi}(b), $\|\tilde r_p\|_{L^2}\le C_\eps$, and $\int_X\int_{|u|\ge b}k_p^2du\,d\!\vol(p)\le\kappa(b)$ by Fatou's lemma. As $\psi(s;F_p)\le C$ and $\vol(X\setminus\bigcup X_i)\le\eps$, we get
+\[
+\limsup_{L\to\infty}\Bigl|L^{-m}\Psi_L(t)-\int_X\psi(s;F_p)\,d\!\vol(p)\Bigr|\le C\eps^{1/2}+C\eps+C_\eps\,\kappa(b)^{1/2} .
+\]
+Let $b\to\infty$, using (H6), and then $\eps\to0$. By \eqref{e:smooth} $L^{-m}\Psi_L(t)\le C\sup B_L\,\omega(t)$ with $C$ independent of $t$. So the first claim holds, and as $\int_0^1\omega<\infty$, the second one follows from Proposition~\ref{p:grad}(b) (Remark~\ref{r:K}) by dominated convergence.
+\end{proof}
+
+\emph{Coverings.} Let $\theta_L^\pi$ be the function $\theta_L$ for $\NC=N_\pi-n_0N$. Let $g$ be the local function of $A$ at $p$. By Lemma~\ref{l:jump}(a) $|\theta_L^\pi(p)|$ is at most $2n_0\cond{|\det\hess A(p)|\one\{g\notin\Good_R\}}_p$. As in the proof of Lemma~\ref{l:loc}, $\int_X\E|\theta_L^\pi|^2d\!\vol\to0$. So by \eqref{e:dual} $L^{-m}\Psi_L^\pi(t)\to0$ for the corresponding function $\Psi_L^\pi$, and with \eqref{e:smooth}
+\begin{equation}\label{e:cov}
+\Var\bigl(N_\pi(f_L)-n_0N(f_L)\bigr)=o(L^m).
+\end{equation}
+Hence Theorem~\ref{t:main} for $N_\pi$ follows from the theorem for $N$.
+
+\begin{remark}\label{r:H6}
+(H6) cannot be dropped. Let $f_L$, $L\in\NN$, be the trigonometric polynomials of Theorem~\ref{t:ex}(d) for $\chi=\one_{[-1,1]^m}$, but for odd $L$ use only the frequencies $k$ with even first coordinate, multiplied by $\sqrt2$. All hypotheses except (H6) hold, and all local limits are the same. But for odd $L$ $f_L$ is invariant under the translation by $\pi e_1$. So $f_L=f_L'\circ\pi$ for the covering $\pi$ of the quotient torus $X'$, $n_0=2$, $\vol(X')=\frac12\vol(\T^m)$; (H6) holds on $X'$ (the proof is that of Theorem~\ref{t:ex}(d)), and by Theorem~\ref{t:main} $L^{-m}\Var N(f_L)$ tends to $4\cdot\frac12\sigma^2=2\sigma^2$ along the odd $L$, and to $\sigma^2$ along the even $L$.
+\end{remark}
+
+\section{The central limit theorem}\label{s:clt}
+
+\begin{proposition}\label{p:clt}
+Let $f_L$ be nice and satisfy \textup{(H1)}$_4$ and \textup{(H2)--(H5)}, and suppose that $v_L:=\Var N(f_L)\ge cL^m$ for some $c>0$ and all large $L$. Then $v_L^{-1/2}(N(f_L)-\E N(f_L))\Rightarrow\mathcal N(0,1)$ as $L\to\infty$.
+\end{proposition}
+
+Note that (H6) is not assumed; Lemmas~\ref{l:loc}--\ref{l:poin} do not use it. Together with Proposition~\ref{p:lim} and Proposition~\ref{p:pos} below this proves Theorem~\ref{t:main}.
+
+\begin{proof}
+Fix $s<1$, let $S=P_sN$, $\bar\theta_L=\int_0^1P_r\theta_Ldr$ and
+\[
+\Gamma=\int_0^1\langle\nabla S,P_r\nabla S\rangle\,dr=s^2\iint K_L(p,q)\,\theta_L(p)\bar\theta_L(q)\,dV_L(p)dV_L(q) .
+\]
+$C$ depends on $s$ and $\sup B_L$. For $\phi\in C^1(\R)$ with bounded derivative
+\begin{equation}\label{e:stein}
+\E[(S-\E S)\phi(S)]=\E[\phi'(S)\,\Gamma]
+\end{equation}
+\cite[Theorem~2.9.1]{NP12}; in particular $\E\Gamma=\Var S$.
+
+\emph{Claim: $L^{-m}\E|\Gamma-\E\Gamma|\to0$.} Let $\eps>0$, let $\tilde\theta_L$ be as in Lemma~\ref{l:appr}, $\bar{\tilde\theta}_L=\int_0^1P_r\tilde\theta_Ldr$, and let $\tilde\Gamma$ be formed with these functions. As $P_r$ is a contraction in $L^2$, \eqref{e:dual} gives $\E|\Gamma-\tilde\Gamma|\le C\eps^{1/2}L^m$ for large $L$. For $x\in\R^D$, $|x|\le1$, the derivatives of $\tilde\theta_L(p)$ and of $\bar{\tilde\theta}_L(p)$ in the direction $x$ are at most $C_\eps\max_j|f_x(E_pv_j)|$. So, as in \eqref{e:Dtheta},
+\[
+|\langle\nabla\tilde\Gamma,x\rangle|\le C_\eps B_L^{1/2}\bigl(\|\cK_L\bar{\tilde\theta}_L\|_{L^2(V_L)}+\|\cK_L\tilde\theta_L\|_{L^2(V_L)}\bigr).
+\]
+By the Poincar\'e inequality and the bound $CB_L$ for the norm of $\cK_L$
+\[
+\Var\tilde\Gamma\le\E|\nabla\tilde\Gamma|^2\le C_\eps B_L^3\,\E\int_X\bigl(\tilde\theta_L^2+\bar{\tilde\theta}{}_L^2\bigr)dV_L\le C_\eps L^m .
+\]
+So $L^{-m}\E|\Gamma-\E\Gamma|\le C\eps^{1/2}+C_\eps L^{-m/2}$ for large $L$. This proves the claim.
+
+Let $\bar S=v_L^{-1/2}(S-\E S)$. By \eqref{e:smooth} $\E|\bar S-v_L^{-1/2}(N-\E N)|^2\le C_0\delta(s)$ with $C_0$ independent of $s$ and $L$. So $w_L=\Var\bar S$ satisfies $|w_L-1|\le C_0'\delta(s)^{1/2}$. By \eqref{e:stein} and the claim $\E[\bar S\phi(\bar S)]-w_L\E\phi'(\bar S)\to0$ for $\phi\in C_c^\infty(\R)$. If $\bar S\Rightarrow\mathsf Z$ and $w_L\to w$ along a subsequence, then $\E\mathsf Z\phi(\mathsf Z)=w\,\E\phi'(\mathsf Z)$ for these $\phi$, and by approximation for $\phi(x)=e^{i\lambda x}$. So the characteristic function of $\mathsf Z$ solves $\varphi'=-w\lambda\varphi$, and $\mathsf Z\sim\mathcal N(0,w)$. Hence every weak limit of $v_L^{-1/2}(N-\E N)$ along a subsequence has a coupling with $\mathcal N(0,1)$ with an $L^2$ distance of at most $C_0''\delta(s)^{1/2}$, for every $s<1$. Let $s\to1$.
+\end{proof}
+
+\section{Positivity}\label{s:pos}
+
+\begin{proposition}\label{p:pos}
+Let $F$ be a stationary Gaussian field on $\R^m$, $m\ge2$, with $C^3$ paths, a finite Bessel constant and a spectral measure $\rho\ge\eps_0\one_Od\xi$, $\eps_0>0$, $O\ne\emptyset$ open. Then $\psi(s;F)>0$ for every $s\in(0,1)$. In particular $\sigma^2(F)>0$.
+\end{proposition}
+
+\begin{proof}
+As $\rho$ is symmetric, we may assume $O=-O$. Suppose that $\psi(s;F)=0$ for some $s$, and write $\theta=\theta_s^F$.
+
+\emph{Step 1: $\int\theta(u)h(u)du=0$ almost surely for every real function $h$ with $\hat h\in C_c^\infty(O)$.} $\theta$ is a stationary field, continuous in mean square, since translations act continuously on the square integrable functionals of $F$. Let $\mu_\theta$ be its spectral measure and $\kappa_T(\xi)=\int_{\mathsf C_T}e^{iu\cdot\xi}du$. By Lemma~\ref{l:psi}(a), Parseval's formula and Fatou's lemma
+\begin{align*}
+\psi(s;F)&=\lim_{T\to\infty}T^{-m}\iint|\kappa_T(\xi+\eta)|^2\,d\mu_\theta(\eta)\,d\rho(\xi)\\
+&\ge\eps_0\int\liminf_{T\to\infty}\Bigl(T^{-m}\int_O|\kappa_T(\xi+\eta)|^2d\xi\Bigr)d\mu_\theta(\eta)\ge\eps_0(2\pi)^m\mu_\theta(O),
+\end{align*}
+because $T^{-m}|\kappa_T|^2$ has the integral $(2\pi)^m$ and concentrates at $0$. So $\mu_\theta(O)=0$, and $\E|\int\theta h\,du|^2$ is a constant times $\int|\hat h|^2d\mu_\theta=0$.
+
+\emph{Step 2: a limit of changes of the count.} Let $h$ be as in Step~1. $h$ is a Schwartz function and belongs to $\cH_F$. Let $A=sF+s'F'$, $A_\tau=A+\tau h$, $0\le\tau\le1$, and let $N_T(B)$ be the number of the components of $Z(B)$ that are contained in the ball $B_T$. \emph{Then $\lim_{T\to\infty}\E[N_T(A+h)-N_T(A)]=0$.} Along the path $A_\tau$ the number $N_T$ changes only if $A_\tau$ has a singular zero $x\in B_T$ or $A_\tau|_{\partial B_T}$ has a singular zero (then the zero set touches the sphere), each time by at most $1$, and almost surely all these events are non-degenerate and happen at different times. By the Kac--Rice formula the mean number of the events on $\partial B_T$ is at most $C_h\int_{\partial B_T}|h|\to0$, and
+\begin{equation}\label{e:NT}
+\E[N_T(A+h)-N_T(A)]=\int_0^1\int_{B_T}h(x)\,p_{U_{A_\tau}(x)}(0)\,\E\bigl[\sigma_x^T(A_\tau)|\det\hess A_\tau(x)|\,\big|\,U_{A_\tau}(x)=0\bigr]dx\,d\tau+o(1),
+\end{equation}
+where $\sigma_x^T(A_\tau)\in\{-1,0,1\}$ is the change of $N_T$ if $A_\tau$ is increased near $x$. As $h\in\cH_F$, the law of $A_\tau(x+\cdot)$ under the condition $U_{A_\tau}(x)=0$ is absolutely continuous with respect to the law of $G$. So by \eqref{e:good} and Lemma~\ref{l:jump}(b) $\sigma_x^T(A_\tau)\to\jj_\infty(A_\tau(x+\cdot))$ almost surely as $T\to\infty$. By dominated convergence the right side of \eqref{e:NT} tends to
+\[
+\int_0^1\E\int_{\R^m}h(x)\,\theta(x)\big[F+\tfrac\tau sh\big]\,dx\,d\tau,
+\]
+where $\theta(x)[F+\frac\tau sh]$ is the functional $\theta(x)$ evaluated at the field $F+\frac\tau sh$, whose law is absolutely continuous with respect to the law of $F$. By Step~1 this is $0$.
+
+\emph{Step 3: a function $h$ for which the limit is negative.} Let $k_0\in O\setminus\{0\}$, $r_0>0$ with $B(\pm k_0,2r_0)\subset O$, and let $\eta_0$ be a real function with $\hat\eta_0\in C_c^\infty(B_{r_0})$ and $\int\eta_0=1$. For $a,M\ge1$ let
+\[
+h(x)=a\,(\one_{\mathsf C_M}*\eta_0)(x)\cos(k_0\cdot x).
+\]
+Then $\hat h\in C_c^\infty(O)$. For every $n$ the derivatives of order at most $3$ of $h-a\cos(k_0\cdot x)$ at $x\in\mathsf C_M$ are at most $C_na(1+\dist(x,\partial\mathsf C_M))^{-n}$, and those of $h$ at $x\notin\mathsf C_M$ are at most $C_na(1+\dist(x,\mathsf C_M))^{-n}$. Let $l=l(a)\ge1$ be such that these bounds are at most $1$ at distance $l$, for some fixed $n>m$, and let $\mathsf C'=\mathsf C_{M-2l}$, $\mathsf C''=\mathsf C_{M+2l}$. Let $N'(B)$ be the number of the components of $Z(B)$ contained in the interior of $\mathsf C'$.
+
+(i) $\E N'(A+h)\le C(1+a)^Ce^{-ca^2}M^m$. Let $e\perp k_0$ be a unit vector; here $m\ge2$ is used. On every component of $Z(A+h)$ in the interior of $\mathsf C'$ there is a point $x$ at which $e\cdot x$ is maximal. There $A+h=0$, and the derivatives of $A+h$ in all directions orthogonal to $e$ vanish. These are $m$ equations. The density at $0$ of the corresponding Gaussian vector at $x$ is at most $C\exp(-c(h(x)^2+(k_0\cdot\nabla h(x))^2))\le Ce^{-ca^2+C}$, since $h-a\cos(k_0\cdot x)$ and its gradient are bounded by $1$ on $\mathsf C'$. The conditional mean of the Jacobian is at most $C(1+a)^C$. Use the Kac--Rice formula.
+
+(ii) $\E N'(A)\ge c_2(M-2l)^m$ for $M-2l\ge C$, with $c_2>0$ depending only on $F$. The functions $g$ with $\hat g\in C_c^\infty(O)$ belong to $\cH_F$ and are dense in $C(\bar B_1)$: a measure on $\bar B_1$ that annihilates them has a Fourier transform that vanishes on $O$, hence everywhere, since it is analytic. So with positive probability $A>0$ at $0$ and $A<0$ on $\partial B_1$, and then $B_1$ contains a component of $Z(A)$. Take disjoint balls in $\mathsf C'$.
+
+(iii) Let $\beta$ be a smooth function, $0\le\beta\le1$, $|\partial^\alpha\beta|\le C$ for $|\alpha|\le3$, $\beta=1$ on $\mathsf C_M$, $\beta=0$ outside $\mathsf C''$, and $h_1=\beta h$. Let $T$ be so large that $\mathsf C''\subset B_{T/2}$. As in Step~2, with the path from $A+h_1$ to $A+h$, $\E|N_T(A+h)-N_T(A+h_1)|\le C_a\int_{\R^m\setminus\mathsf C_M}|h|dx+C_a\int_{\partial B_T}|h|\le C_aM^{m-1}$ for large $T$. The functions $A+h_1$ and $A$ coincide outside $\mathsf C''$, so they have the same components that do not meet $\mathsf C''$. A component that meets $\mathsf C''$ and is not contained in the interior of $\mathsf C'$ meets $\mathsf C''\setminus\operatorname{int}\mathsf C'$, which is covered by at most $C_aM^{m-1}$ unit cubes. The mean number of the components of $Z(A)$ or $Z(A+h_1)$ that meet a given unit cube is at most $C_a$, because it is at most a constant plus the number of the critical points of the function in the cube and along its open faces (Lemma~\ref{l:cube}). As $h_1=h$ on $\mathsf C'$, for all large $T$
+\[
+\E[N_T(A+h)-N_T(A)]\le\E N'(A+h)-\E N'(A)+C_aM^{m-1}\le C(1+a)^Ce^{-ca^2}M^m+C_aM^{m-1}-c_2(M-2l)^m .
+\]
+Choose first $a$ and then $M$ large; the right side is at most $-\frac{c_2}2M^m$. This contradicts Step~2.
+\end{proof}
+
+\begin{lemma}\label{l:cube}
+Let $\mathsf q$ be a cube and $g$ a $C^2$ function near $\mathsf q$ such that neither $g$ nor its restrictions to the open faces of $\mathsf q$ have a singular zero, and $g\ne0$ at the vertices. The number of the components of $Z(g)$ that meet $\mathsf q$ is at most $1+2^m$ plus the number of the critical points of $g$ in the interior of $\mathsf q$ and of its restrictions to the open faces of positive dimension.
+\end{lemma}
+
+\begin{proof}
+A component that is contained in the interior bounds a region in it; the component of $\{g\ne0\}$ that is adjacent to it from inside contains an extremum of $g$, and different components give different regions. A component that meets $\partial\mathsf q$ contains a component of $Z(g)\cap\partial\mathsf q$. As $\partial\mathsf q$ is homeomorphic to $\Sph^{m-1}$, the number of these is at most the number of the components of $\{g\ne0\}\cap\partial\mathsf q$ (for $m\ge3$ a closed hypersurface with $n$ components divides the sphere into $n+1$ parts; for $m=2$ count points on a closed curve), and each of these contains a point where $|g|$ is maximal on it, i.e.\ a vertex or a critical point along an open face.
+\end{proof}
+
+\section{A saddle at the level zero: proof of Theorem~\ref{t:saddle}}\label{s:saddle}
+
+Let $F$, $O$, $\eps_0$, $G$ be as in Theorem~\ref{t:saddle}; we may assume $O=-O$. For $f\in C^2(\R^m)$ let $\mathsf E_f=\{f\ge0\}$ and $U_f(x)=(f(x),\nabla f(x))$. $|A|$ is the volume of a set $A$, $\mathsf q=[0,1)^m$, and $B(x,r)$ is the open ball. $\cH$ is the reproducing kernel space of $F$ and $K$ its covariance.
+
+\emph{Idea.} If the theorem were false, then with positive density there would be saddles of $F$ with small positive values at which a slight lowering of $F$ cuts an unbounded component of $\mathsf E_F$ into two unbounded parts. A count as in \cite{BK89} shows that these saddles are arranged along bi-infinite chains. If we cut one of them by adding to $F$ a small function in $\cH$, we get a half-infinite chain, which has a first link; this contradicts the mass transport principle.
+
+\subsection{Tools}\label{ss:tools}
+\emph{(T0) Two points.} For every $r>0$ there is $c_r>0$ with $\Cov(U_F(x),U_F(y))\ge c_rI$ for $|x-y|\ge r$. Indeed, $F$ is in law the sum of two independent fields, one of which has the spectral measure $\eps_0\one_Od\xi$. For this one the covariance matrix is non-degenerate for $x\ne y$ (Section~\ref{s:jump}), it is continuous in $x-y$, and it tends to a non-degenerate one as $|x-y|\to\infty$ by the Riemann--Lebesgue lemma. It follows that $G$ has almost surely no singular zero except $0$, that $\hess G(0)$ is invertible, and that the density of $U_G(x)$ is bounded for $|x|\ge r$.
+
+\emph{(T1) A local shift.} Choose an even function $\hat\psi\in C_c^\infty(O)$, $\hat\psi\ge0$, $\int\hat\psi=1$, and let $\psi(x)=\int e^{ix\cdot\xi}\hat\psi(\xi)d\xi$. This is a real, even Schwartz function, $\psi(0)=1$, $\nabla\psi(0)=0$, $|\psi|\le1$, and $\psi\in\cH$, because $\one_Od\xi\le\eps_0^{-1}\rho$. Fix $r_1>0$ with $\psi\ge\frac34$ on $B(0,2r_1)$. Fix also $\beta\in C_c^\infty(B(0,1))$, $0\le\beta\le1$, $\beta=1$ on $B(0,\frac12)$.
+
+\emph{(T2) At infinity.} Let $k=2m+1$. \emph{Almost surely there is $c>0$ with $|F(x)|+|\nabla F(x)|\ge c|x|^{-k}$ for all large $|x|$, and the same holds for $G$.} Let $z\in\Z^m$ and $\eta=|z|^{-k}$. If the left side is at most $\eta$ at a point of $z+\mathsf q$ and $|\nabla F|+|\hess F|\le|z|$ near this cube, then $|F|+|\nabla F|\le C\eta$ at a point of a net with at most $C(|z|/\eta)^m$ points. As the density of $U_F(x)$ is bounded, this has a probability of at most $C(|z|/\eta)^m\eta^{m+1}=C|z|^{m-k}$, which is summable over $z$. The other event has a summable probability by Gaussian tails. Use the Borel--Cantelli lemma; for $G$ the proof is the same.
+
+\emph{(T3) Stability.} \emph{Let $f_\tau=f_0+w_\tau$, $0\le\tau\le1$, where $f_0\in C^2(\R^m)$ and $w_\tau$ is $C^1$ in $\tau$ with values in $C^2$. Suppose that no $f_\tau$ has a singular zero, and that for large $|x|$ and all $\tau$ $|f_\tau|+|\nabla f_\tau|\ge c|x|^{-k}$ and $|\dot w_\tau|\le C|x|^{-2k-1}$. Then there is a homeomorphism $\Phi$ of $\R^m$ with $\sup|\Phi(x)-x|<\infty$ and $\Phi(\mathsf E_{f_0})=\mathsf E_{f_1}$. If $D$ is a component of $\mathsf E_{f_0}$, then $\Phi(D)\setminus D\subset\{|f_1|\le\int_0^1|\dot w_\tau|d\tau\}$.} Let $\Phi_\tau$ be the flow of the vector field $-\chi(f_\tau/\omega)\,\dot w_\tau\nabla f_\tau/|\nabla f_\tau|^2$ with a cut-off function $\chi\in C_c^\infty((-1,1))$, $\chi=1$ near $0$, and a smooth function $\omega>0$ with $\omega=c'|x|^{-k}$ for large $|x|$, so small that $|\nabla f_\tau|\ge c''(1+|x|)^{-k}$ where $|f_\tau|\le\omega$. The vector field is bounded and $C^1$ in $x$. Along its trajectories $f_\tau$ stays $0$ if it is $0$ at some time. So $\Phi_\tau$ maps $\{f_0=0\}$ onto $\{f_\tau=0\}$ and preserves the sign, and $\Phi=\Phi_1$ has the first property. Let $\zeta\in\Phi(D)\setminus D$. If $f_\tau(\zeta)\ge0$ for all $\tau$, then $\tau\mapsto\Phi_\tau^{-1}(\zeta)$ is a path in $\mathsf E_{f_0}$ from $\zeta$ to a point of $D$, a contradiction. So $f_\tau(\zeta)<0\le f_1(\zeta)$ for some $\tau$.
+
+\emph{(T4) Good saddles.} Fix $\vartheta\in(0,1)$. For $f\in C^3$ let $\cS_\vartheta(f)$ be the set of the critical points $x$ of $f$ at which $\hess f(x)$ has exactly one positive eigenvalue, all eigenvalues have a modulus larger than $\vartheta$, $|\hess f(x)|<1/\vartheta$, and $|D^3f|<1/\vartheta$ on $\bar B(x,1)$. Let $\cS_\vartheta'(f)\supset\cS_\vartheta(f)$ be defined in the same way with $\vartheta/2$ in place of $\vartheta$ and $\bar B(x,\frac12)$ in place of $\bar B(x,1)$. There are $r\le\min(r_1/4,\frac18)$ and $\delta_0>0$, which depend only on $\vartheta$, $m$, $\beta$ and $\psi$, such that for $0<\delta\le\delta_0$ and $x\in\cS_\vartheta'(f)$ the following elementary facts hold by Taylor's formula and the Morse lemma.
+\begin{itemize}
+\item[(i)] $x$ is the only critical point of $f$ in $\bar B(x,2r)$, and $|\nabla f(y)|\ge\frac\vartheta4|y-x|$ there.
+\item[(ii)] Let $w=-\delta\bigl[c_1\beta(\frac{\cdot-x}r)+c_2\beta(\frac{\cdot-x'}r)+c_3\psi\bigr]$ with $c_1,c_2,c_3\in[0,4]$ and $|x'-x|\le\frac r8$. Then $f+w$ has exactly one critical point in $B(x,2r)$, it lies in $B(x,\frac r4)$, and its critical value is $f(x)+w(x)+O(\delta^2)$. (On $B(x,\frac{3r}8)$ $w$ is a constant minus $c_3\delta\psi$; on the rest of $B(x,2r)$ $|\nabla f|\ge\frac{3\vartheta r}{32}$ is larger than $|\nabla w|\le C\delta/r$.)
+\item[(iii)] For $0<f(x)<2\delta$ let $f^x=f-3\delta\beta(\frac{\cdot-x}r)$; we say that $f$ is \emph{closed at $x$}. Then $\mathsf E_f\cap\bar B(x,r)$ is connected, $\mathsf E_{f^x}\cap\bar B(x,r)$ has exactly two components $P_1(x),P_2(x)$, both meet $\partial B(x,r)$, and $\mathsf E_f$ and $\mathsf E_{f^x}$ agree on $\partial B(x,r)$.
+\end{itemize}
+
+For $\delta\le\delta_0$ let $\cO(f)=\{x\in\cS_\vartheta(f):0<f(x)<\delta\}$ and $\cO'(f)=\{x\in\cS_\vartheta'(f):0<f(x)<2\delta\}$. The balls $B(x,r)$, $x\in\cO'(f)$, are disjoint by (i), so $f$ can be closed at several points. If $x\in\cO'(f)$ lies in the component $D$ of $\mathsf E_f$ and $f$ is closed at $x$, then $D$ is replaced by at most two components, those that contain $P_1(x)$ and $P_2(x)$; indeed a path in $D$ from a point of $D\setminus B(x,r)$ to $x$ first reaches $\partial B(x,r)$ in $P_1(x)\cup P_2(x)$. We call $x\in\cO'(f)$ a \emph{bridge} if $x\in\cO(f)$ and these are two different unbounded components, and a \emph{cut point} if they are different and exactly one of them is bounded; this one is denoted by $D(x)$. Let $\cB(f)$ and $\cC(f)$ be the sets of the bridges and of the cut points.
+
+\subsection{If the theorem is false, there are bridges}
+Let $\mathcal E$ be the event in Theorem~\ref{t:saddle}, and suppose that $\P(\mathcal E)>0$. Choose $\vartheta$ so small that
+\[
+\lambda:=p_{U_F(0)}(0)\,\E\bigl[|\det\hess G(0)|;\ \mathcal E,\ 0\in\cS_\vartheta(G)\bigr]>0 .
+\]
+
+\begin{lemma}\label{l:bridges}
+There is $\delta_1\in(0,\delta_0]$ with $\E\#(\cB(F)\cap\mathsf q)\ge\frac12\lambda\delta$ for $\delta\le\delta_1$.
+\end{lemma}
+
+\begin{proof}
+By the Kac--Rice formula the left side is $\int_0^\delta p_{U_F(0)}(b,0)\,\E[\one\{0\in\cB(F)\}|\det\hess F(0)|\,|\,U_F(0)=(b,0)]\,db$. Under this condition $F$ has the law of $G+bK/K(0)=(G+b\varphi)+b\psi$ with $\varphi=K/K(0)-\psi\in\cH$. As $\varphi$ and $\nabla\varphi$ vanish at $0$, $\varphi$ belongs to the reproducing kernel space of $G$, and the law of $G+b\varphi$ tends to the law of $G$ in total variation as $b\to0$. The determinants are uniformly integrable. So by Fatou's lemma it is enough to show: \emph{if $\mathcal E$ occurs and $0\in\cS_\vartheta(G)$, then for small $\delta$ and all $b\in(0,\delta)$ the point $0$ is a bridge of $G+b\psi$}; how small $\delta$ has to be may depend on the realization. $0$ is a critical point of $G+b\psi$ with the value $b$, and it belongs to $\cS_\vartheta(G+b\psi)$ for small $b$. Since $G$ has no singular zero except $0$, by (T2) and compactness $G+\tau b\psi$, $0\le\tau\le1$, has none outside $B(0,r)$ if $b$ is small, and the bound at infinity in (T3) holds. In $B(0,r)$ the functions $G+\tau b\psi-3\delta\beta(\cdot/r)$ have only one critical point, with a negative value, by (ii). So (T3) applies to this path. $\mathsf E_{G-3\delta\beta(\cdot/r)}$ has the parts $P_1(0)$ and $P_2(0)$ in two different unbounded components, because $\mathcal E$ occurs. The homeomorphism in (T3) moves the points near $0$ by a small distance only. So the same is true for $G+b\psi$ closed at $0$.
+\end{proof}
+
+\subsection{Bridges form bi-infinite chains}
+
+\begin{lemma}\label{l:chain}
+Almost surely the following holds for every component $D$ of $\mathsf E_F$ that contains a bridge. The bridges in $D$ can be enumerated as $e_i$, $i\in\Z$, such that, if $F$ is closed at all of them, $D$ is replaced by bounded components $V_i$, $i\in\Z$, where $V_{i-1}$ and $V_i$ contain the two parts $P_1(e_i)$, $P_2(e_i)$. If $F$ is closed at $e_0$ and $e_i$ only, $i\ge1$, then one of the resulting components is bounded, and it is the union of $V_0,\dots,V_{i-1}$ and the sets $\mathsf E_F\cap\bar B(e_j,r)$, $1\le j<i$.
+\end{lemma}
+
+\begin{proof}
+\emph{Finite trees.} Let $n\in\NN$, $\Lambda=[-n,n]^m$, and close $F$ at all bridges in $D\cap\Lambda$. If a bridge is closed after some others, its two parts still belong to different components. So $D$ splits into one more component than there are bridges in $D\cap\Lambda$. These components are the vertices of a finite tree $\mathcal T_D$ whose edges are the bridges. A leaf of $\mathcal T_D$ is one side of a single bridge, so it is unbounded. If $\mathcal T_D$ has an edge, every unbounded vertex comes within distance $1$ of $\Lambda$, so it meets the boundary of $\Lambda'=[-n-1,n+1]^m$, where $F$ was not changed. Different vertices contain different components of $\mathsf E_F\cap\partial\Lambda'$. The number $Y_n$ of these components is at most the number of the vertices of $\Lambda'$ and of the critical points of $F$ along its open faces, so $\E Y_n\le Cn^{m-1}$. Hence all trees $\mathcal T_D$ together have at most $Y_n$ leaves and at most $Y_n$ unbounded vertices. In a finite tree with an edge the sum of the degrees different from $2$ is at most four times the number of leaves. Call a vertex \emph{special} if it is unbounded or if its degree is not $2$. The sum of the degrees of all special vertices is at most $6Y_n$. So for $j\in\NN$ all bridges $x\in\Lambda$ except at most $6jY_n$ have the property that on each side of $x$ the first $j$ vertices are not special.
+
+\emph{Infinite volume.} Say that a bridge $x\in D$ has the property $\mathcal A_j$ if on each side of $x$ there are at least $j$ bridges $y\in D$ such that the part of $D$ between $x$ and $y$ is bounded, that is: if $F$ is closed at $x$ and $y$, the component that contains a part of $x$ and a part of $y$ is bounded. A bridge in $\Lambda$ with the property at the end of the last paragraph has the property $\mathcal A_j$. So the mean number of the bridges in $\Lambda$ without $\mathcal A_j$ is at most $6j\,\E Y_n\le Cjn^{m-1}$. By stationarity it is $(2n)^m$ times the density of these bridges, which is therefore $0$. So almost surely all bridges have the property $\mathcal A_j$ for all $j$.
+
+\emph{Order.} Let $x\in D$ be a bridge, let $D_x$ be one of the two components into which $D$ splits if $F$ is closed at $x$, and for a bridge $y\in D_x$ let $D_{xy}$ be the part of $D_x$ between $x$ and $y$. Let $\cZ$ be the set of the bridges $y\in D_x$ with bounded $D_{xy}$; it is infinite. Let $y,z\in\cZ$ be different. If $z\notin D_{xy}$, then $D_{xy}\subset D_{xz}$, because $D_{xy}$ is connected, contains the part next to $x$ and does not reach $z$. If $z\in D_{xy}$, then the far side of $z$ in $D_x$, which is unbounded, must contain $y$; so $y\notin D_{xz}$ and $D_{xz}\subset D_{xy}$. So $\cZ$ is ordered by inclusion of the bounded sets $D_{xy}$, each of which contains finitely many bridges: $\cZ=\{z_1,z_2,\dots\}$ with $D_{xz_1}\subset D_{xz_2}\subset\cdots$ and $|z_i|\to\infty$. A path in $D_x$ from the part next to $x$ to a point outside all $D_{xz_i}$ would pass near all $z_i$; so $D_x=\bigcup_iD_{xz_i}$. If $y\in D_x$ is a bridge, then $y\in D_{xz_i}$ for some $i$, the far side of $y$ contains $z_i$ because it is unbounded, and so $D_{xy}\subset D_{xz_i}$ is bounded. Hence $\cZ$ contains all bridges in $D_x$. Put $e_0=x$, $e_i=z_i$ on one side, and $e_{-i}$ on the other side.
+\end{proof}
+
+\subsection{Mass transport}
+Let $\mathcal X$ be a point process and $\mathsf m(\zeta,x)\ge0$ a measurable function of $\zeta\in\R^m$, $x\in\mathcal X$ and $F$, both defined from $F$ in a translation invariant way. Then
+\begin{equation}\label{e:mtp}
+\E\sum_{x\in\mathcal X\cap\mathsf q}\int_{\R^m}\mathsf m(\zeta,x)\,d\zeta=\E\int_{\mathsf q}\sum_{x\in\mathcal X}\mathsf m(\zeta,x)\,d\zeta,
+\end{equation}
+as one sees by dividing $\R^m$ into the cubes $z+\mathsf q$, $z\in\Z^m$, and using stationarity.
+
+\emph{Cut points.} Let $\mathcal X=\cC(F)$ and $\mathsf m(\zeta,x)=|D(x)|^{-1}\one\{\zeta\in D(x)\}$. The left side of \eqref{e:mtp} is $\E\#(\cC(F)\cap\mathsf q)<\infty$. So almost surely
+\begin{equation}\label{e:cut}
+\sum_{x\in\cC(F):\ \zeta\in D(x)}|D(x)|^{-1}<\infty\qquad\text{for almost every }\zeta\in\R^m .
+\end{equation}
+
+\emph{Growth along the chains.} For a bridge $e=e_i$ and $I\in\NN$ let $\Sigma_I(e)=\sum_{i-I\le j\le i+I-1}|V_j|$. Let $\mathcal X=\cB(F)$ and $\mathsf m(\zeta,e)=1$ if $\zeta$ lies in one of the $2I$ sets $V_j$ of this sum, and $0$ otherwise. A point $\zeta\in V_j$ contributes to $2I$ bridges. So $\E\sum_{e\in\cB(F)\cap\mathsf q}\Sigma_I(e)\le2I$. For $M_0>0$ let $\mathcal U$ be the property of $e$ that $\Sigma_{2^i}(e)\le M_02^i$ for infinitely many $i$. By Markov's inequality and Fatou's lemma
+\begin{equation}\label{e:grow}
+\E\#\{e\in\cB(F)\cap\mathsf q:\ e\text{ does not have }\mathcal U\}\le\frac2{M_0} .
+\end{equation}
+
+\subsection{The contradiction}
+Let $\vartheta,\lambda,r$ be as above. We now fix $\delta$. For $e\in\cO(F)\cap B(0,r_1)$ let $\mathcal K(e)$ be the event that for some $\tau\in[0,1]$ the function $F-4\tau\delta\psi$ has a singular zero $x$ with $|x-e|\ge r$. By the Kac--Rice formula for the triples $(e,x,\tau)$ and (T0)
+\[
+\E\#\{e\in\cO(F)\cap B(0,r_1):\mathcal K(e)\}\le C_\vartheta\,|B(0,r_1)|\cdot\delta\cdot4\delta\int|\psi|\,dx .
+\]
+Here the factor $\delta$ comes from the condition $F(e)\in(0,\delta)$, and $4\delta|\psi(x)|$ is the modulus of the derivative in $\tau$ at the point $x$. Choose $\delta\le\delta_1$ so small that the right side is at most $\frac18\lambda\delta|B(0,r_1)|$, and $M_0=16/(\lambda\delta)$. By Lemma~\ref{l:bridges} and \eqref{e:grow} the mean number of the bridges $e\in B(0,r_1)$ with $\mathcal U$ and without $\mathcal K(e)$ is at least $(\frac12-\frac18-\frac18)\lambda\delta|B(0,r_1)|>0$. So with positive probability there is such a bridge. We fix a realization for which this is the case and for which the almost sure statements above hold, put $e_0=e$ in Lemma~\ref{l:chain}, and consider
+\[
+F'=F-4\delta\psi .
+\]
+
+\emph{(1) $\mathsf E_{F'}$ is $\mathsf E_F$ closed at $e_0$.} Let $f_\tau=F-(1-\tau)3\delta\beta(\frac{\cdot-e_0}r)-4\tau\delta\psi$. Outside $B(e_0,r)$ $f_\tau=F-4\tau\delta\psi$ has no singular zero, because $\mathcal K(e_0)$ does not occur. In $B(e_0,r)$ it has one critical point, with the value $F(e_0)-(1-\tau)3\delta-4\tau\delta\psi(e_0)+O(\delta^2)\le\delta-3\delta+O(\delta^2)<0$, since $4\psi(e_0)\ge3$. So by (T3), with (T2) at infinity, there is a homeomorphism with bounded displacement that maps $\mathsf E_{F^{e_0}}$, $F^{e_0}$ being $F$ closed at $e_0$, onto $\mathsf E_{F'}$. By Lemma~\ref{l:chain} the side of $e_0$ with the bridges $e_1,e_2,\dots$ is an unbounded component $D_1$ of $\mathsf E_{F^{e_0}}$.
+
+\emph{(2) The points $e_i$ become cut points.} Let $i\ge i_0$ with a large $i_0$. As $|e_i|\to\infty$ and $\psi$ is a Schwartz function, $F'$ has a critical point $e_i'$ close to $e_i$, and $e_i'\in\cO'(F')$: the conditions on the derivatives of order $2$ and $3$ hold because $e_i\in\cS_\vartheta(F)$; $F'(e_i')<2\delta$; and $F'(e_i')>0$, because the critical value of $F-4\tau\delta\psi$ near $e_i$ is positive for $\tau=0$ and never $0$. Now let $f_\tau$ be the linear interpolation between $f_0$, which is $F$ closed at $e_0$ and $e_i$, and $f_1$, which is $F'$ closed at $e_i'$. As in (1), and because the critical value near $e_i$ is at most $\delta-3\delta+4\delta\sup_{B(e_i,2r)}|\psi|+O(\delta^2)<0$ by (T4)(ii), no $f_\tau$ has a singular zero. So (T3) gives a homeomorphism $\Phi_i$ with bounded displacement from $\mathsf E_{f_0}$ onto $\mathsf E_{f_1}$. By Lemma~\ref{l:chain} closing $e_i$ splits $D_1$ into an unbounded component and the bounded component $W_i$ that consists of $V_0,\dots,V_{i-1}$ and the sets $\mathsf E_F\cap\bar B(e_j,r)$, $1\le j<i$. $\Phi_i$ moves the points near $e_i$ only a little, because $\psi$ is small there and $e_i'$ is close to $e_i$; so the two parts of $F'$ at $e_i'$ lie in the images of these two components. So $e_i'\in\cC(F')$ and $D(e_i')=\Phi_i(W_i)$.
+
+\emph{(3) Volumes.} By the last claim in (T3) $|D(e_i')|\le|W_i|+M_1$ with $M_1=|\{|F|\le8\delta|\psi|\}|+3|B(0,2r)|$: outside the balls of radius $2r$ about $e_0$ and $e_i$ we have $f_1=F-4\delta\psi$ and $|\dot w_\tau|=4\delta|\psi|$. $M_1$ does not depend on $i$, and $M_1<\infty$ almost surely, because $\E|\{|F|\le8\delta|\psi|\}|\le C\delta\int|\psi|$. Moreover $|W_i|\le\Sigma_i(e_0)+i|B(0,r)|$. By $\mathcal U$ there are infinitely many $j$ with $|D(e_i')|\le(M_0+C)2^j+M_1$ for all $i_0\le i\le2^j$. For such $j$ the sum of $|D(e_i')|^{-1}$ over $2^{j-1}<i\le2^j$ is at least a constant $c>0$. So
+\[
+\sum_{i\ge i_0}|D(e_i')|^{-1}=\infty .
+\]
+
+\emph{(4) Conclusion.} Let $i>i_0$. In the interpolation of (2) the critical point near $e_{i_0}$ moves from $e_{i_0}\in W_i$ to $e_{i_0}'$, and its value stays positive. As in the proof of (T3), it stays in the image of $W_i$; so $e_{i_0}'\in D(e_i')$. A small ball about $e_{i_0}'$ in $\{F'>0\}\cap B(e_{i_0}',r)$ does not meet the balls $B(e_i',r)$, and it is contained in all $D(e_i')$, $i>i_0$. So for all $\zeta$ in this ball the sum in \eqref{e:cut}, formed for $F'$, is infinite. We have shown that this happens with positive probability. But $4\delta\psi\in\cH$, so the law of $F'$ is absolutely continuous with respect to the law of $F$, and by \eqref{e:cut} the event has probability $0$. This contradiction proves Theorem~\ref{t:saddle}. \qed
+
+\section{Examples: proof of Theorem~\ref{t:ex}}\label{s:ex}
+
+The hypotheses are needed for large $L$ only. In each example the number $\sigma^2$ in Theorem~\ref{t:main} is positive by that theorem.
+
+\begin{lemma}[integrable correlations]\label{l:short}
+Let $K_L^*$ be as in Lemma~\ref{l:schur} and
+\[
+M_L(b)=\sup_p\int_{d_L(p,q)\ge b}K_L^*(p,q)\,dV_L(q)\qquad(b\ge0).
+\]
+Assume \textup{(H1)}$_4$, \textup{(H2)}, \textup{(H4)}, that $M_L(0)$ is bounded, and that $\limsup_{L\to\infty}M_L(b)\to0$ as $b\to\infty$. Then \textup{(H3)}, \textup{(H5)} and \textup{(H6)} hold.
+\end{lemma}
+
+\begin{proof}
+(H3) is Lemma~\ref{l:schur}, and (H6) follows from $K_L^2\le A^2K_L^*$. By Fatou's lemma $k_p\in L^1(\R^m)$, so $\rho_p$ has a continuous density; it is not identically $0$, since $k_p(0)\ge a^2$.
+\end{proof}
+
+\begin{lemma}\label{l:unif}
+Suppose that there is a stationary field with covariance $k$ and a spectral measure $\rho\ge\eps_0\one_Od\xi$, $\eps_0>0$, $O\neq\emptyset$ open, such that for a choice of the frames and for every $b$ $\E F_{L,p}(v)F_{L,p}(w)\to k(v-w)$ with all derivatives, uniformly for $p\in X$, $|v|,|w|\le b$. Then for large $L$ \textup{(H1)}$_k$ for every $k$, \textup{(H2)}, \textup{(H4)} and \textup{(H5)} hold with $F_p=F$ for all $p$, $F$ the field with covariance $k$.
+\end{lemma}
+
+\begin{proof}
+Only (H2) needs a proof. By the linear independence in Section~\ref{s:jump} $\Cov U_F(0)$ is invertible and $\Var(\partial_v\partial_wF(0)|U_F(0))>0$ for all unit vectors $v,w$. Use the compactness of the unit sphere and the uniform convergence.
+\end{proof}
+
+\subsection{Kostlan's ensemble}
+Let $X=\RP^m=\Sph^m/\{\pm1\}$ with the metric of the unit sphere and $L=\sqrt n$. A homogeneous polynomial of degree $n$ is a section of a real line bundle over $\RP^m$ (the $n$-th power of the dual of the tautological bundle). With a lift $\tilde p\in\Sph^m$ of $p$ the local field is $f_n(\exp_{\tilde p}(I_pv/\sqrt n))$. As $\exp_{\tilde p}(I_pv/\sqrt n)\cdot\exp_{\tilde p}(I_pw/\sqrt n)=1-\frac{|v-w|^2}{2n}+O(n^{-2})$ with all derivatives, its covariance tends to $e^{-|v-w|^2/2}$ with all derivatives, uniformly on compact sets and, by symmetry, in $p$. So Lemma~\ref{l:unif} applies. If $d\in[0,\frac\pi2]$ is the distance of $p,q$ in $\RP^m$, then $|K_L(p,q)|=\cos^nd\le e^{-nd^2/2}=e^{-d_L(p,q)^2/2}$, and Lemma~\ref{l:short} applies. By Theorem~\ref{t:main} $n^{-m/2}\Var N_n\to\vol(\RP^m)\sigma_{BF}^2(m)=\frac12\vol(\Sph^m)\sigma_{BF}^2(m)$, with the central limit theorem. The covering $\Sph^m\to\RP^m$ has $n_0=2$ sheets, and $N(f_n)=N_\pi$. This proves (a).
+
+\subsection{Real algebraic hypersurfaces}
+Let $X=\R\mathcal X$ with the metric $g$, $L=\sqrt d$ and $\ell_L=\R\mathcal L^d|_X$. The covariance of $s_d$ at real points is the Bergman kernel $P_d$ of $\mathcal L^d$, because an orthonormal basis of $\R H^0(\mathcal X,\mathcal L^d)$ is one of $H^0(\mathcal X,\mathcal L^d)$. Let $b_0>0$ be the density of the volume form of $\frac i2R^h$ with respect to the given volume form, multiplied by a suitable constant. By the asymptotic expansion of the Bergman kernel \cite{DLM06} the kernels of the local fields of $f_L=d^{-m/2}b_0^{-1/2}s_d$, in the charts $E_p$ and real unit frames, tend to $e^{-|v-w|^2/2}$ with all derivatives, uniformly on compact sets and in $p\in X$. (In coordinates that are orthonormal for $g$ at $p$ the local weight of $h$ is $e^{-|z|^2}$ up to higher order terms, and for real $v,w$ the model kernel $e^{z\bar w-|z|^2/2-|w|^2/2}$ is $e^{-|v-w|^2/2}$.) $f_L$ and $s_d$ have the same zeros. By \cite{MM15} $|P_d(x,y)|\le Cd^me^{-c\sqrt d\,\dist(x,y)}$. The distance in $\mathcal X$ of two points of $X$ is at least $c\min(1,d(p,q))$; so $M_L(b)\le Ce^{-cb}+Cd^{m/2}e^{-c\sqrt d}$ for $b\ge5$. Lemmas~\ref{l:unif} and~\ref{l:short} and Theorem~\ref{t:main} give (b).
+
+\subsection{Spectral multipliers}
+Let $P=-\Delta+V+c_V\ge1$ and $\tau_j=(\mu_j+c_V)^{1/2}$, so $P\varphi_j=\tau_j^2\varphi_j$. We use the following fact: for $\Phi\in C_c^\infty(\R)$ and every $b$
+\begin{equation}\label{e:fc}
+T^{-m}\sum_j\Phi(\tau_j^2/T^2)\,\varphi_j(E_pv)\varphi_j(E_pw)\longrightarrow(2\pi)^{-m}\int_{\R^m}\Phi(|\xi|^2)e^{i\xi\cdot(v-w)}d\xi\qquad(T\to\infty)
+\end{equation}
+with all derivatives in $v,w$, uniformly for $p\in X$, $|v|,|w|\le b$; here $E_p(v)=\exp_p(I_pv/T)$. Indeed, the left side is $T^{-m}$ times the kernel of $\Phi(T^{-2}P)$, and this operator is a semiclassical pseudodifferential operator with parameter $1/T$ and principal symbol $\Phi(|\xi|^2)$ \cite[Section~14.3]{Zwo12}.
+
+\begin{lemma}\label{l:sharp}
+Let $w_T$, $T\ge1$, be functions on $[0,\infty)$ that vanish outside $[0,A]$, are bounded by $A$, have a total variation of at most $A$, and converge almost everywhere to $w$ as $T\to\infty$. Then, with all derivatives, uniformly for $p\in X$, $|v|,|w'|\le b$,
+\[
+T^{-m}\sum_jw_T(\tau_j/T)\,\varphi_j(E_pv)\varphi_j(E_pw')\longrightarrow(2\pi)^{-m}\int_{\R^m}w(|\xi|)e^{i\xi\cdot(v-w')}d\xi .
+\]
+\end{lemma}
+
+\begin{proof}
+Extend $w_T$ to an even function on $\R$, let $w_T^\delta$ be its convolution with an even smooth probability density supported in $[-\delta,\delta]$, and let $\nu_T$ be the variation measure of the even extension; $\nu_T(\R)\le C$. Then $|w_T-w_T^\delta|(\tau)\le\nu_T([\tau-\delta,\tau+\delta])$. By \eqref{e:fc} with $v=w$ for suitable $\Phi\ge0$, for every multiindex $\gamma$ and $T\ge T(\delta,\gamma)$
+\[
+T^{-m}\sum_{|\tau_j/T-\tau|\le\delta}|\partial_v^\gamma\varphi_j(E_pv)|^2\le C_\gamma\delta\qquad(0\le\tau\le A+1,\ p\in X,\ |v|\le b);
+\]
+a finite number of functions $\Phi$ is enough. Integrate this over $\nu_T(d\tau)$ and use the Cauchy--Schwarz inequality for the sum over $j$: the replacement of $w_T$ by $w_T^\delta$ changes the left side in the lemma and its derivatives by at most $C\delta$ for large $T$. For fixed $\delta$ $w_T^\delta\to w^\delta$ uniformly, and this replacement costs $o(1)$ as $T\to\infty$ by the same bound for $\delta=A+1$. The function $w^\delta$ is even and smooth with compact support, so $w^\delta(\tau)=\Phi(\tau^2)$ with $\Phi\in C_c^\infty(\R)$, and \eqref{e:fc} applies. Finally $\int|w-w^\delta|(|\xi|)d\xi\to0$ as $\delta\to0$.
+\end{proof}
+
+Consider $T^{-m/2}f_T$ with $L=T$ and the covariance kernel $K_T(x,y)=T^{-m}\sum_j\chi_T(\tau_j/T)^2\varphi_j(x)\varphi_j(y)$. By Lemma~\ref{l:sharp} for $w_T=\chi_T^2$ the local kernels converge to $k_\chi(v-w)$, $k_\chi(u)=(2\pi)^{-m}\int\chi(|\xi|)^2e^{i\xi\cdot u}d\xi$, as in Lemma~\ref{l:unif}. By Helly's theorem $\chi$ is almost everywhere equal to a function of bounded variation, which does not vanish at some point of continuity in $(0,\infty)$; so $\chi(|\xi|)^2\ge\eps_0>0$ almost everywhere on some open set. Hence (H1)$_k$ for all $k$, (H2), (H4), (H5) hold for large $T$, with one isotropic limit field $F_\chi$ for all $p$. An element of norm at most $1$ of the reproducing kernel space is $T^{-m/2}\sum_j\chi_T(\tau_j/T)c_j\varphi_j$ with $|c|\le1$; so $B_T\le C$ by Lemma~\ref{l:ell}, which is (H3). For (H6) we compute
+\[
+T^{-m}\iint K_T^2\,dV_TdV_T=T^{-m}\sum_j\chi_T(\tau_j/T)^4\longrightarrow(2\pi)^{-m}\vol(X)\int_{\R^m}\chi(|\xi|)^4d\xi=\vol(X)\int_{\R^m}k_\chi(u)^2du
+\]
+by Lemma~\ref{l:sharp} for $w_T=\chi_T^4$ with $v=w'=0$, integrated over $p\in X$, and by Plancherel's theorem. As noted after the hypotheses, this is equivalent to (H6), since the part $d_T(p,q)<b$ of the double integral, multiplied by $T^{-m}$, tends to $\vol(X)\int_{B_b}k_\chi^2$. So Theorem~\ref{t:main} applies, and $\sigma^2=\sigma_\chi^2\vol(X)$ with $\sigma_\chi^2=\sigma^2(F_\chi)$. For the band-limited functions $\alpha^2T^2\le\mu_j\le T^2$ means $a_T\le\tau_j/T\le b_T$ with $a_T=(\alpha^2+c_VT^{-2})^{1/2}$, $b_T=(1+c_VT^{-2})^{1/2}$, and $\one_{[a_T,b_T]}\to\one_{[\alpha,1]}$ almost everywhere. This proves (c).
+
+\subsection{Trigonometric polynomials}
+Let $w=\chi^2$. The covariance kernel of $L^{-m/2}f_L$ is $K_L(x,y)=L^{-m}\sum_kw(k/L)\cos(k\cdot(x-y))$, $k\in\Z^m$. The function $w$ is bounded with compact support and continuous almost everywhere, hence Riemann integrable. So the local kernels converge to $k(v-w')$, $k(u)=\int w(\xi)\cos(\xi\cdot u)d\xi$, with all derivatives, uniformly as in Lemma~\ref{l:unif}, and $w\ge\eps_0>0$ on some open set, since $\chi$ does not vanish at some point of continuity. This gives (H1)$_k$ for all $k$, (H2), (H4) and (H5). (H3) follows from Lemma~\ref{l:ell} with $V=0$, because an element of norm at most $1$ of the reproducing kernel space is a combination of orthonormal eigenfunctions $\pi^{-m/2}2^{(1-m)/2}\cos k\cdot x$, $\pi^{-m/2}2^{(1-m)/2}\sin k\cdot x$, $|k|\le CL$ (and a constant), whose coefficients have a sum of squares of at most $CL^{-m}$. By Parseval's formula and Riemann sums
+\[
+L^{-m}\iint K_L^2\,dV_LdV_L=(2\pi)^{2m}L^{-m}\sum_kw(k/L)^2\longrightarrow(2\pi)^{2m}\int w^2d\xi=\vol(\T^m)\int_{\R^m}k(u)^2du,
+\]
+which is (H6). Theorem~\ref{t:main} gives (d). For the frequencies in $L\Lambda$ take $\chi=\one_\Lambda$; the boundary of $\Lambda$ has measure $0$. \qed
+
+\section{All tame ensembles: proof of Theorem~\ref{t:tame}}\label{s:tame}
+
+\subsection{Proof of (a)}
+Let $r_1>0$ be a small constant, cover $X$ by balls $\mathsf B_i$ of $d_L$-radius $r_1/2$ with centres $p_i$, $i\le n$, $cL^m\le n\le CL^m$, and let $N_i$ be the number of the components of $Z(f_L)$ that meet $\mathsf B_i$. So $L^{-m}N(f_L)\le Cn^{-1}\sum_iN_i$, and $(L^{-m}N(f_L))^2\le Cn^{-1}\sum_iN_i^2$. \emph{Claim: the variables $N_i^2$, $i\le n(L)$, $L\ge L_0$, are uniformly integrable.} Then the averages $n^{-1}\sum_iN_i^2$ are uniformly integrable, hence also $(L^{-m}N(f_L))^2$. So the convergence \eqref{e:LLN} to a constant holds in $L^2(\P)$, and $\Var(L^{-m}N(f_L))\to0$.
+
+\emph{A bound by critical points.} Let $F=F_{L,p_i}$, let $C_i$ be the number of the critical points of $F$ in $B_{r_1}$ and $C_i'$ that of $F|_{\partial B_{r_1}}$. Then almost surely $N_i\le C_i+C_i'$. Indeed, a component of $Z(F)$ contained in $B_{r_1}$ bounds a region in it, and the nodal domain adjacent to it from inside contains an extremum of $F$; different components give different domains. A component that meets $\mathsf B_i$ and is not contained in the ball $E_{p_i}(B_{r_1})$ contains a component of $Z(F)\cap\partial B_{r_1}$. The number of these is at most the number of the nodal domains of $F|_{\partial B_{r_1}}$ (as in the proof of Lemma~\ref{l:cube}), each of which contains an extremum of $F|_{\partial B_{r_1}}$.
+
+\emph{Second moments.} For $x,y\in\bar B_{2r_1}$, $x\ne y$, put $e=(y-x)/|y-x|$. As in the proof of Lemma~\ref{l:two}, by (H1)$_3$ and (H2) $\Var(v\cdot\nabla F(y)|\nabla F(x))\ge c|v|^2|x-y|^2$; so the density of $(\nabla F(x),\nabla F(y))$ at $0$ is at most $C|x-y|^{-m}$. The variance of $\nabla F(y)-\nabla F(x)-\hess F(x)(y-x)$ is at most $C|x-y|^4$. Under the condition $\nabla F(x)=\nabla F(y)=0$ the variances do not increase; so then all moments of $|x-y|^{-1}|\hess F(x)e|$ are bounded, and also those of $|x-y|^{-1}|\det\hess F(x)|$, and the same for $y$. By the Kac--Rice formula the two-point intensity of the critical points of $F$ is at most $C|x-y|^{2-m}$. For $F|_{\partial B_{r_1}}$ the same argument gives the bound $C|x-y|^{3-m}$; its Hessian is the restriction of $\hess F$ to the tangent space minus $r_1^{-1}\partial_\nu F\,I$, $\nu$ the outer normal, and (H2) is a statement on conditional variances given $U_L$. Both bounds are integrable.
+
+\emph{Uniform integrability.} For each fixed $L$ there are finitely many variables $N_i$, and $\E N_i^2<\infty$. So if the claim were false, there would be $\eps>0$ and local fields $F_n=F_{L_n,q_n}$, $L_n\to\infty$, with $\E[(C_n+C_n')^2;C_n+C_n'>n]\ge\eps$ for the numbers $C_n$, $C_n'$ of the critical points of $F_n$ in $B_{r_1}$ and along $\partial B_{r_1}$. By (H1)$_3$ the laws are tight in $C^2(\bar B_{2r_1})$. After passing to a subsequence we may assume by Skorokhod's theorem that $F_n\to F$ in $C^2(\bar B_{2r_1})$ almost surely. The limit $F$ satisfies the conclusions of the last paragraph. Almost surely the critical points of $F$ in $\bar B_{r_1}$ and of $F|_{\partial B_{r_1}}$ are non-degenerate, and none of the former lies on $\partial B_{r_1}$; so $C_n\to C_\infty$ and $C_n'\to C_\infty'$ almost surely. The one- and two-point intensities converge pointwise and have integrable majorants; so $\E C_n\to\E C_\infty$, $\E C_n(C_n-1)\to\E C_\infty(C_\infty-1)$, and the same for $C_n'$. Hence $C_n^2$ and $C_n'^2$ converge in $L^1(\P)$, and $(C_n+C_n')^2$ is uniformly integrable, a contradiction.
+
+\subsection{Proof of (b)}
+For $M\in\NN$ let $\Lambda_M=\{k\in\Z^m:|k|\le M\}$, and let $h_M$ be the Gaussian trigonometric polynomial on $\T^m=\R^m/2\pi\Z^m$ with the covariance $(\#\Lambda_M)^{-1}\sum_{k\in\Lambda_M}\cos k\cdot(x-y)$. Let
+\[
+f_L(x)=h_M(nx),\qquad n=\lfloor L/M\rfloor,
+\]
+where $M=M(L)\le L^{1/2}$ tends to $\infty$ slowly and will be chosen below.
+
+\emph{$(f_L)$ is tame.} $\E f_L^2=1$. The frequencies of $f_L$ are $nk$ with $|nk|\le L$, so all derivatives of the covariance kernels are bounded in the scale $1/L$. $\E\partial_if_L\partial_jf_L=\delta_{ij}\frac{n^2}m(\#\Lambda_M)^{-1}\sum_{k\in\Lambda_M}|k|^2\ge cL^2\delta_{ij}$. The local kernels are translation invariant and converge to $|B_1|^{-1}\int_{B_1}e^{i\xi\cdot(v-w)}d\xi$, because $nM/L\to1$. The spectral measure of the limit field $F$ has no atoms. As in (ii) in Step~3 of the proof of Proposition~\ref{p:pos}, the unit ball contains a nodal component of $F$ with positive probability. So $\nu(F)>0$ and $n_\infty(\T^m)>0$.
+
+\emph{The variance.} The map $\pi_n(x)=nx$ is a covering of $\T^m$ by itself with the group $(\Z/n)^m$. For a component $\mathsf Z$ of $Z(h_M)$ the number of the components of $\pi_n^{-1}(\mathsf Z)$ is the index of the image of $\pi_1(\mathsf Z)\to\pi_1(\T^m)=\Z^m\to(\Z/n)^m$. It is $n^m$ if $\pi_1(\mathsf Z)\to\Z^m$ is trivial, and at most $|v|_\infty n^{m-1}$ if the image in $\Z^m$ contains a vector $v\ne0$ with $|v|_\infty<n$. For fixed $M$ the coefficient vectors for which $h_M$ has no singular zero form a semialgebraic set of full measure with finitely many components, and on each of them $Z(h_M)$ does not change up to isotopy. So with the number $N_0$ of the components $\mathsf Z$ of the first kind
+\[
+N(f_L)=n^mN_0(h_M)+\mathsf R,\qquad0\le\mathsf R\le C_Mn^{m-1},\qquad N_0(h_M)\le C_M .
+\]
+$v_M:=\Var N_0(h_M)>0$, because $N_0=0$ for the coefficients close to those of the constant $1$, and $N_0=1$ for the coefficients close to those of $\cos x_1+\dots+\cos x_m-m+\frac1{10}$, whose zero set is a small sphere; both are open sets of coefficients. So for $n\ge n_M$ $\Var N(f_L)\ge\frac14n^{2m}v_M\ge e_ML^{2m}$ with $e_M=\frac14v_M(2M)^{-2m}>0$. Choose $L_1<L_2<\cdots$ with $L_M\ge M^2$, $L_M\ge2Mn_M$ and $\eps(L)\le e_M$ for $L\ge L_M$, and let $M(L)$ be the largest $M$ with $L_M\le L$. Then $\Var N(f_L)\ge\eps(L)L^{2m}$ for $L\ge L_1$. \qed
+
+\subsection{Proof of (c)}
+Let $m\ge4$. Let $g_L$ be a tame ensemble on $X$ with $C^\infty$ kernels, for instance the band-limited functions $\sum_{\mu_j\le L^2}\xi_j\varphi_j$ in Theorem~\ref{t:ex}(c), divided by their standard deviation at each point; by Lemma~\ref{l:sharp} this is almost constant with all derivatives in the scale $1/L$. Let $x_0\in X$ and $v=L\exp_{x_0}^{-1}(x)\in\R^m$. Let $\eta_0,\eta'=(\eta_1,\dots,\eta_m),\eta_{m+1}$ be independent standard normal variables, independent of $g_L$, let $\phi\in C_c^2(B_1)$ be a function that does not depend on $L$ and is chosen below, and
+\[
+\ell(v)=\frac{\eta_0+\eta'\cdot v+\eta_{m+1}\phi(v)}{(1+|v|^2+\phi(v)^2)^{1/2}},\qquad f_L=\cos\alpha(v)\,g_L+\sin\alpha(v)\,\ell(v),\qquad\alpha=\tfrac\pi2\chi(v),
+\]
+with $\chi\in C_c^\infty(B_2)$, $0\le\chi\le1$, $\chi=1$ on $B_1$. Then $\E f_L^2=1$, and the kernels are bounded in $C^{2,2}$ in the scale $1/L$. As $\E g_L\nabla g_L=\E\ell\nabla\ell=0$, in the variable $v$
+\[
+\Cov\nabla f_L=\cos^2\alpha\,\Cov\nabla g_L+\sin^2\alpha\,\Cov\nabla\ell+\nabla\alpha\otimes\nabla\alpha\ge cI,
+\]
+because $\Cov\nabla\ell$ is the first fundamental form of the immersion $v\mapsto(1,v,\phi(v))/|(1,v,\phi(v))|$ into $\Sph^{m+1}$. For $x\ne x_0$ the local kernels are those of $g_L$ for large $L$. So $(f_L)$ is tame. In $B_1$ the zero set of $f_L$ is that of $\eta_0+\eta'\cdot v+\eta_{m+1}\phi$.
+
+\emph{Choice of $\phi$.} For $j\ge j_0$ let $r_j=2^{-j}$, $b_j=1/j$, and let $\mathsf D_j\subset B_1$ be disjoint balls with centres $c_j$ and radii $\vrho_j=c/j^2$. Let $v_{j,i}$ be the points of a cubic lattice of mesh $2r_j$ with $B(v_{j,i},r_j)\subset\mathsf D_j$, let $\psi_0\in C_c^\infty(B_1)$, $0\le\psi_0\le1$, $\psi_0(0)=1$, and $\phi=\sum_{j,i}r_j^2b_j\psi_0((v-v_{j,i})/r_j)$. As $b_j\to0$, $\phi\in C^2$.
+
+\emph{Many small components.} Let $\eta_{m+1}\in[1,2]$, $\kappa_j=c_1r_jb_j$ with $c_1\le\frac1{16}$, $\frac12\kappa_j\le|\eta'|<\kappa_j$, and $\mathsf a(v)=\eta_0+\eta'\cdot v$. If $-\frac12r_j^2b_j\le\mathsf a(v_{j,i})\le-\frac14r_j^2b_j$, then $\mathsf a+\eta_{m+1}\phi>0$ at $v_{j,i}$, and on $\partial B(v_{j,i},r_j)$, where $\phi=0$, it is at most $-\frac14r_j^2b_j+\kappa_jr_j<0$; so there is a component of $Z(f_L)$ in $B(v_{j,i},r_j)$. The condition on $\mathsf a(v_{j,i})$ describes a slab of width between $\frac{r_j}{4c_1}\ge4r_j$ and $\frac{r_j}{2c_1}$. If $|\eta_0+\eta'\cdot c_j|\le\frac14|\eta'|\vrho_j$, it contains at least $c(\vrho_j/r_j)^{m-1}$ of the points $v_{j,i}$. For different $j$ these events are disjoint, since $\kappa_{j+1}<\frac12\kappa_j$, and the event for $j$ has a probability of at least $c\kappa_j^m\cdot\kappa_j\vrho_j$. Hence
+\[
+\E N(f_L)^2\ge c\sum_j\Bigl(\frac{\vrho_j}{r_j}\Bigr)^{2m-2}\kappa_j^{m+1}\vrho_j\ge c\sum_j\vrho_j^{2m-1}b_j^{m+1}r_j^{3-m}=\infty,
+\]
+since $m\ge4$. As $\E N(f_L)<\infty$ for large $L$ by \eqref{e:LLN}, $\Var N(f_L)=\infty$ for these $L$. \qed
+
+\begin{thebibliography}{AGLS25}
+
+\bibitem[AADL22]{AADL22} D.~Armentano, J.-M.~Aza\"is, F.~Dalmao and J.~R.~Le\'on, \emph{Central limit theorem for the volume of the zero set of Kostlan--Shub--Smale random polynomial systems}, J. Complexity \textbf{72} (2022), 101668.
+
+\bibitem[AGLS25]{AGLS25} M.~Ancona, L.~Gass, T.~Letendre and M.~Stecconi, \emph{Zeros and critical points of Gaussian fields: cumulants asymptotics and limit theorems}, unrefereed preprint, arXiv:2501.10226 (2025).
+
+\bibitem[AKN87]{AKN87} M.~Aizenman, H.~Kesten and C.~M.~Newman, \emph{Uniqueness of the infinite cluster and continuity of connectivity functions for short and long range percolation}, Comm. Math. Phys. \textbf{111} (1987), no.~4, 505--531.
+
+\bibitem[AL21]{AL21} M.~Ancona and T.~Letendre, \emph{Roots of Kostlan polynomials: moments, strong law of large numbers and central limit theorem}, Ann. H. Lebesgue \textbf{4} (2021), 1659--1703; arXiv:1911.12182.
+
+\bibitem[AW09]{AW09} J.-M.~Aza\"is and M.~Wschebor, \emph{Level Sets and Extrema of Random Processes and Fields}, John Wiley \& Sons, Hoboken, NJ, 2009.
+
+\bibitem[BK89]{BK89} R.~M.~Burton and M.~Keane, \emph{Density and uniqueness in percolation}, Comm. Math. Phys. \textbf{121} (1989), no.~3, 501--505.
+
+\bibitem[BMM24]{BMM24} D.~Beliaev, M.~McAuley and S.~Muirhead, \emph{A central limit theorem for the number of excursion set components of Gaussian fields}, Ann. Probab. \textbf{52} (2024), no.~3, 882--922; arXiv:2205.09085.
+
+\bibitem[BMM25]{BMM25} D.~Beliaev, M.~McAuley and S.~Muirhead, \emph{A covariance formula for the number of excursion set components of Gaussian fields and applications}, Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{61} (2025), no.~1, 713--745; arXiv:2303.07823.
+
+\bibitem[BMR20]{BMR20} D.~Beliaev, S.~Muirhead and A.~Rivera, \emph{A covariance formula for topological events of smooth Gaussian fields}, Ann. Probab. \textbf{48} (2020), no.~6, 2845--2893; arXiv:1811.08169.
+
+\bibitem[DLM06]{DLM06} X.~Dai, K.~Liu and X.~Ma, \emph{On the asymptotic expansion of Bergman kernel}, J. Differential Geom. \textbf{72} (2006), no.~1, 1--41; arXiv:math/0404494.
+
+\bibitem[GGR88]{GGR88} A.~Gandolfi, G.~Grimmett and L.~Russo, \emph{On the uniqueness of the infinite cluster in the percolation model}, Comm. Math. Phys. \textbf{114} (1988), no.~4, 549--552.
+
+\bibitem[Iv1]{Iv1} Curated by Paata Ivanisvili, \emph{Lower bounds for the variance of the number of nodal components of Gaussian fields}, companion preprint, 2026.
+
+\bibitem[Iv2]{Iv2} Curated by Paata Ivanisvili, \emph{The variance of the number of nodal and level components of random waves: an upper bound and exact asymptotics}, companion preprint, 2026.
+
+\bibitem[Let19]{Let19} T.~Letendre, \emph{Variance of the volume of random real algebraic submanifolds}, Trans. Amer. Math. Soc. \textbf{371} (2019), no.~6, 4129--4192; arXiv:1608.05658.
+
+\bibitem[McA26]{McA26} M.~McAuley, \emph{Limit theorems for non-local functionals of smooth Gaussian fields via quasi-association}, unrefereed preprint, arXiv:2601.04002 (2026).
+
+\bibitem[MM15]{MM15} X.~Ma and G.~Marinescu, \emph{Exponential estimate for the asymptotics of Bergman kernels}, Math. Ann. \textbf{362} (2015), no.~3--4, 1327--1347; arXiv:1310.3776.
+
+\bibitem[NP12]{NP12} I.~Nourdin and G.~Peccati, \emph{Normal Approximations with Malliavin Calculus}, Cambridge Tracts in Mathematics, vol.~192, Cambridge University Press, Cambridge, 2012.
+
+\bibitem[NPR09]{NPR09} I.~Nourdin, G.~Peccati and G.~Reinert, \emph{Second order Poincar\'e inequalities and CLTs on Wiener space}, J. Funct. Anal. \textbf{257} (2009), no.~2, 593--609.
+
+\bibitem[NS09]{NS09} F.~Nazarov and M.~Sodin, \emph{On the number of nodal domains of random spherical harmonics}, Amer. J. Math. \textbf{131} (2009), no.~5, 1337--1357; arXiv:0706.2409.
+
+\bibitem[NS16]{NS16} F.~Nazarov and M.~Sodin, \emph{Asymptotic laws for the spatial distribution and the number of connected components of zero sets of Gaussian random functions}, J. Math. Phys. Anal. Geom. \textbf{12} (2016), no.~3, 205--278; arXiv:1507.02017.
+
+\bibitem[NS20]{NS20} F.~Nazarov and M.~Sodin, \emph{Fluctuations in the number of nodal domains}, J. Math. Phys. \textbf{61} (2020), no.~12, 123302; arXiv:2006.07730.
+
+\bibitem[Roz17]{Roz17} Y.~Rozenshein, \emph{The number of nodal components of arithmetic random waves}, Int. Math. Res. Not. IMRN \textbf{2017}, no.~22, 6990--7027; arXiv:1604.00638.
+
+\bibitem[Sev24]{Sev24} F.~Severo, \emph{Uniqueness of unbounded component for level sets of smooth Gaussian fields}, Int. Math. Res. Not. IMRN \textbf{2024}, no.~11, 9002--9009; arXiv:2208.04340.
+
+\bibitem[ST26]{ST26} M.~Stecconi and A.~P.~Todino, \emph{Statistics on Yau's conjecture: variance asymptotics}, unrefereed preprint, arXiv:2607.09946 (2026).
+
+\bibitem[Zwo12]{Zwo12} M.~Zworski, \emph{Semiclassical Analysis}, Graduate Studies in Mathematics, vol.~138, American Mathematical Society, Providence, RI, 2012.
+
+\end{thebibliography}
+
+\end{document}

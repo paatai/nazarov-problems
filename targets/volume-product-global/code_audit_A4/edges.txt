@@ -1,0 +1,9 @@
+# Curated by Paata Ivanisvili
+polytope 0, 12 facets, f = e^phi r d: grids 250/500/1000: 1.753569e+00 1.754919e+00 1.753983e+00 | edge integral 1.753893e+00
+polytope 0, 12 facets, f = e^{3.5 psi+2.0 phi}: grids 250/500/1000: 7.299699e+01 7.298096e+01 7.299558e+01 | edge integral 7.299587e+01
+polytope 1, 20 facets, f = e^phi r d: grids 250/500/1000: 1.084728e+00 1.084700e+00 1.084644e+00 | edge integral 1.084511e+00
+polytope 1, 20 facets, f = e^{4.9 psi+2.4 phi}: grids 250/500/1000: 6.946562e+01 6.947406e+01 6.947065e+01 | edge integral 6.947479e+01
+polytope 2, 32 facets, f = e^phi r d: grids 250/500/1000: 5.352840e+00 5.352936e+00 5.356077e+00 | edge integral 5.355658e+00
+polytope 2, 32 facets, f = e^{-1.2 psi-3.1 phi}: grids 250/500/1000: 7.424933e-02 7.424536e-02 7.424969e-02 | edge integral 7.421372e-02
+polytope 3,  8 facets, f = e^phi r d: grids 250/500/1000: 4.679009e+00 4.695101e+00 4.697866e+00 | edge integral 4.696305e+00
+polytope 3,  8 facets, f = e^{-4.3 psi-3.1 phi}: grids 250/500/1000: -5.789492e+00 1.030186e+00 -1.509973e-02 | edge integral 2.843729e-01

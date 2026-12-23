@@ -1,0 +1,26 @@
+Curated by Paata Ivanisvili
+Output of: python3 robust_1d.py 90 -20 1e-3,1e-4,1e-5 k/8 for k = 0, 2, 4, 6 (pair a = sqrt2-1, b = a^(42/23))
+   last survivor: s = 2.0711, x in [0.69025,0.69125]
+R 90 s in [0.465,14.071] s0idx 0/8 eps 1.0e-03: iterations 34, total measure 0.0000, min row measure 0.0000, components per row 0..0, longest min/max 0.0000/0.0000
+   last survivor: s = 0.4647, x in [0.73876,0.73876]
+R 90 s in [0.465,14.071] s0idx 0/8 eps 1.0e-04: iterations 47, total measure 0.0000, min row measure 0.0000, components per row 0..0, longest min/max 0.0000/0.0000
+   last survivor: s = 2.4142, x in [0.78549,0.78549]
+R 90 s in [0.465,14.071] s0idx 0/8 eps 1.0e-05: iterations 62, total measure 0.0000, min row measure 0.0000, components per row 0..0, longest min/max 0.0000/0.0000
+   last survivor: s = 4.3308, x in [0.81457,0.81649]
+R 90 s in [0.469,14.207] s0idx 2/8 eps 1.0e-03: iterations 33, total measure 0.0000, min row measure 0.0000, components per row 0..0, longest min/max 0.0000/0.0000
+   last survivor: s = 4.6758, x in [0.71199,0.71205]
+R 90 s in [0.469,14.207] s0idx 2/8 eps 1.0e-04: iterations 50, total measure 0.0000, min row measure 0.0000, components per row 0..0, longest min/max 0.0000/0.0000
+   last survivor: s = 4.5000, x in [0.83829,0.83831]
+R 90 s in [0.469,14.207] s0idx 2/8 eps 1.0e-05: iterations 67, total measure 0.0000, min row measure 0.0000, components per row 0..0, longest min/max 0.0000/0.0000
+   last survivor: s = 4.3725, x in [0.15813,0.15894]
+R 90 s in [0.474,14.343] s0idx 4/8 eps 1.0e-03: iterations 33, total measure 0.0000, min row measure 0.0000, components per row 0..0, longest min/max 0.0000/0.0000
+   last survivor: s = 4.0499, x in [0.20163,0.20172]
+R 90 s in [0.474,14.343] s0idx 4/8 eps 1.0e-04: iterations 53, total measure 0.0000, min row measure 0.0000, components per row 0..0, longest min/max 0.0000/0.0000
+   last survivor: s = 0.7795, x in [0.57649,0.57649]
+R 90 s in [0.474,14.343] s0idx 4/8 eps 1.0e-05: iterations 69, total measure 0.0000, min row measure 0.0000, components per row 0..0, longest min/max 0.0000/0.0000
+   last survivor: s = 4.4146, x in [0.68819,0.68831]
+R 90 s in [0.478,14.481] s0idx 6/8 eps 1.0e-03: iterations 33, total measure 0.0000, min row measure 0.0000, components per row 0..0, longest min/max 0.0000/0.0000
+   last survivor: s = 0.9532, x in [0.59727,0.59742]
+R 90 s in [0.478,14.481] s0idx 6/8 eps 1.0e-04: iterations 49, total measure 0.0000, min row measure 0.0000, components per row 0..0, longest min/max 0.0000/0.0000
+   last survivor: s = 0.9174, x in [0.60027,0.60028]
+R 90 s in [0.478,14.481] s0idx 6/8 eps 1.0e-05: iterations 66, total measure 0.0000, min row measure 0.0000, components per row 0..0, longest min/max 0.0000/0.0000

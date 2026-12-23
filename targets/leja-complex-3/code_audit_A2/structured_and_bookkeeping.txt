@@ -1,0 +1,17 @@
+Curated by Paata Ivanisvili
+(A) x_j = (-r)^{j-1}, j = 1..q, bent; log I_tau/log(D/Delta), q = 40
+  tau 1.0  straight               r = 1.2, 1.5, 2, 3, 1+1/tau: -0.9760 0.4270 0.5850 0.2619 0.5850
+  tau 1.0  bent at x_0            r = 1.2, 1.5, 2, 3, 1+1/tau: -0.9855 0.4229 0.5806 0.2595 0.5806
+  tau 1.0  bent, other half only  r = 1.2, 1.5, 2, 3, 1+1/tau: -0.9855 0.4229 0.5806 0.2595 0.5806
+  tau 0.5  straight               r = 1.2, 1.5, 2, 3, 1+1/tau: 0.9577 1.3293 1.1234 0.9090 0.9090
+  tau 0.5  bent at x_0            r = 1.2, 1.5, 2, 3, 1+1/tau: 0.9482 1.3252 1.1212 0.9066 0.9066
+  tau 0.5  bent, other half only  r = 1.2, 1.5, 2, 3, 1+1/tau: 0.9482 1.3252 1.1212 0.9066 0.9066
+  tau 0.1  straight               r = 1.2, 1.5, 2, 3, 1+1/tau: 3.7707 2.9848 2.2758 1.6697 1.0212
+  tau 0.1  bent at x_0            r = 1.2, 1.5, 2, 3, 1+1/tau: 3.7615 2.9812 2.2737 1.6685 1.0207
+  tau 0.1  bent, other half only  r = 1.2, 1.5, 2, 3, 1+1/tau: 3.7615 2.9812 2.2737 1.6685 1.0207
+  corner at 7e-01: exponent 0.5808 (straight: 0.5850)
+  corner at 3e+00: exponent 0.5809 (straight: 0.5850)
+  corner at 1e+03: exponent 0.5819 (straight: 0.5850)
+  corner at 1e+06: exponent 0.5830 (straight: 0.5850)
+(B) 6000 configurations (4136 with two references, 2728 in Case II, 1800 also by enumeration of all outcomes): all inequalities of the proof hold
+    max E log Pi_N/(1+L) = 0.680, max (E|N|+1)/(1+L) = 3.406, max log I_1/(1+log(D/Delta)) = 0.678;  C_2 = 8.00, C_3 = 26.0, log C_0 = 26.4

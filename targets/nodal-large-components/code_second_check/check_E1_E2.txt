@@ -1,0 +1,11 @@
+E1: sup |t_kl|^2 D over D>=16K, |k|,|l|<=K;  (E1): sup tau D/K, sup kappa^2 D/K^2 over all D>=1
+  n=100: 0.638   1.434   2.677
+  n=300: 0.639   1.432   2.668
+  n=600: 0.639   1.435   2.669
+E2: max over symmetric isotropic Phi of |<T^{(x)q} Phi,Phi>| / (kappa^{q-2} tau |Phi|^2)
+  q=2 K=4 (dimension 5): 0.996
+  q=3 K=3 (dimension 8): 0.737
+  q=4 K=1 (dimension 3): 0.750
+  q=4 K=2 (dimension 8): 0.703
+  q=4 K=3 (dimension 18): 0.787
+  q=5 K=2 (dimension 12): 0.629

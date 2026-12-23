@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+Output of checks.py (evidence only; about two minutes)
+
+1. period of the flow of b on Gamma_E: 2.72040915, 2 pi/|B'| from the area: 2.72040916
+   Lemma 3.4: densities (formula, finite differences): ['(0.04183, 0.04183)', '(0.03191, 0.03191)'] number of sheets 2
+2. Lemma 9.1(c): relative error 9.8e-08; means over great circles: error 8.9e-16
+3. orbit averages of f and of the averaged function: ['eps=0.04: 1.03359, 0.99319, quotient of the difference and eps 1.010', 'eps=0.02: 1.01430, 0.99414, quotient of the difference and eps 1.008', 'eps=0.01: 1.00462, 0.99456, quotient of the difference and eps 1.007']
+4. (2.9): order h^0: 0  order h^1: 0
+   (5.6): 0
+5. Remark 10.3: eikonal 0  divergence [0, 0]  A_1^2/beta_1 - (1/beta_1+1/beta_2)/4 = 0
+6. Lemma 7.1: components of {F != 0} in P at most l_+ - l_- + 1 in all 40 examples; largest quotient 1.00

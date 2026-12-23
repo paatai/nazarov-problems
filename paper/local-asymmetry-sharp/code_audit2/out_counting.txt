@@ -1,0 +1,12 @@
+kappa=    8: sum A^(1/2)/(k^2 log k) = 0.982;  L*sum a/(k^2 log k) = 2.829;  L*sum a/(k^2 log^2 k) = 1.360;  A(root)=64
+kappa=   16: sum A^(1/2)/(k^2 log k) = 0.910;  L*sum a/(k^2 log k) = 3.471;  L*sum a/(k^2 log^2 k) = 1.252;  A(root)=256
+kappa=   32: sum A^(1/2)/(k^2 log k) = 0.875;  L*sum a/(k^2 log k) = 4.152;  L*sum a/(k^2 log^2 k) = 1.198;  A(root)=1024
+kappa=   64: sum A^(1/2)/(k^2 log k) = 0.856;  L*sum a/(k^2 log k) = 4.854;  L*sum a/(k^2 log^2 k) = 1.167;  A(root)=4096
+kappa=  128: sum A^(1/2)/(k^2 log k) = 0.843;  L*sum a/(k^2 log k) = 5.566;  L*sum a/(k^2 log^2 k) = 1.147;  A(root)=16384
+kappa=  256: sum A^(1/2)/(k^2 log k) = 0.834;  L*sum a/(k^2 log k) = 6.283;  L*sum a/(k^2 log^2 k) = 1.133;  A(root)=65536
+kappa=  512: sum A^(1/2)/(k^2 log k) = 0.828;  L*sum a/(k^2 log k) = 7.004;  L*sum a/(k^2 log^2 k) = 1.123;  A(root)=262144
+kappa= 1024: sum A^(1/2)/(k^2 log k) = 0.822;  L*sum a/(k^2 log k) = 7.726;  L*sum a/(k^2 log^2 k) = 1.115;  A(root)=1048576
+
+real	0m16.770s
+user	0m4.721s
+sys	0m0.315s

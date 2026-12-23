@@ -1,0 +1,2 @@
+# Curated by Paata Ivanisvili
+400 random (rho0,h,M,lambda), in 150 of them min G < -0.001: smallest (minimum over polygons) - min(0, min G) = 9.93e-10

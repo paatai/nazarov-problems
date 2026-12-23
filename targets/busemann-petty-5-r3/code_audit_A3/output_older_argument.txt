@@ -1,0 +1,13 @@
+log(left/right) to second order = -V*n*(-n + 2*q - 1)/2
+n = 3, q = 0.0: log(left/right)/Var A in [5.71, 6.36], predicted 6.00
+n = 3, q = 1.5: log(left/right)/Var A in [1.33, 1.66], predicted 1.50
+n = 3, q = 2.5: log(left/right)/Var A in [-1.60, -1.41], predicted -1.50
+n = 3, q = 4.0: log(left/right)/Var A in [-6.62, -5.46], predicted -6.00
+n = 5, q = 0.0: log(left/right)/Var A in [14.12, 15.96], predicted 15.00
+n = 5, q = 2.5: log(left/right)/Var A in [2.10, 2.95], predicted 2.50
+n = 5, q = 3.5: log(left/right)/Var A in [-2.71, -2.37], predicted -2.50
+n = 5, q = 6.0: log(left/right)/Var A in [-18.45, -13.16], predicted -15.00
+n = 8, q = 0.0: log(left/right)/Var A in [32.26, 39.08], predicted 36.00
+n = 8, q = 4.0: log(left/right)/Var A in [2.58, 5.75], predicted 4.00
+n = 8, q = 5.0: log(left/right)/Var A in [-4.33, -3.64], predicted -4.00
+n = 8, q = 9.0: log(left/right)/Var A in [-46.06, -27.16], predicted -36.00

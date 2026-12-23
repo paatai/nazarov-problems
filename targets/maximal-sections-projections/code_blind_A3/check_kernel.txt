@@ -1,0 +1,12 @@
+d=4: identity 1.5625 = 1.5625
+      sup |N| on the test points (0.2 <= x < y < S <= 0.95): 11.111
+d=6: identity 2.188510895 = 2.188510895
+      sup |N| on the test points (0.2 <= x < y < S <= 0.95): 53.502
+d=7: identity 2.211755292 = 2.211754857
+      sup |N| on the test points (0.2 <= x < y < S <= 0.95): 39.551
+d=8: identity 2.128702194 = 2.128702194
+      sup |N| on the test points (0.2 <= x < y < S <= 0.95): 45.574
+d=9: identity 1.982648149 = 1.982648157
+      sup |N| on the test points (0.2 <= x < y < S <= 0.95): 47.371
+d=10: identity 1.803659924 = 1.803659925
+      sup |N| on the test points (0.2 <= x < y < S <= 0.95): 54.763

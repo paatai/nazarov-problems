@@ -1,0 +1,16 @@
+Curated by Paata Ivanisvili
+Target nodal-upper-tail-high-dimension (N095). Report: constructor_A.md; statements: blind_statements_A.md; level 2 hints: blind_hints_A.md.
+ANSWER: positive. The upper tail of the number of nodal components holds at the natural speed in every dimension m >= 2.
+Theorem 1: P{N(F-l;RS) > (nu(l)+eps) vol(RS)} <= C exp(-c R^m), every level l, for the Bargmann-Fock field and all spectral densities between two Gaussians.
+Theorem 2: P{N(f-l) >= E N(f-l) + eps L^m} <= C exp(-c L^m), every level: Kostlan (L^m = n^{m/2}), trigonometric ensembles on T^m, band-limited ensembles on S^m.
+Theorem 3: the same at level 0 on [0,R]^m for stationary fields with a bounded, compactly supported spectral density that is bounded below on a ball.
+Theorem 7: the same as Theorem 1 for the fields q*W holomorphic in a strip (sheet item (25), first part).
+Corollary 4: with the recorded lower tails, two-sided exponential concentration at the natural speed.
+Theorem 5: -log P{at least k components in a fixed bounded open set} = k^{1+1/m} up to powers of log k (fields of Theorems 1 and 7, every level).
+Theorem 6: core estimate, at the speed of the volume. New tool: Lemma 2.1 (number of large singular values of an evaluation map at two degrees, no separation of the nodes).
+Used from audited files: the passage from Theorem 6 to the upper tails (bulk by isoperimetry) and the recorded lower tails.
+Not claimed: constants, item (12) without the condition of (25), finite-range C^infinity kernels, real sections of L^d.
+Time: Tuesday 22 December 2026, 04:21 PT
+md5 constructor_A.md: 787f0bdc6da11fdc647491c8c8d28988
+md5 blind_statements_A.md: 1d9688302affafd93623a846baf9f532
+md5 blind_hints_A.md: fcd654f61efd1ee4e9a4252c7b159797

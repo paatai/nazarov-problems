@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+(a) chain model of the (S_w)-alone example
+  N=   20: 1=1  2_w=1.596  2_v=1  S_w=3.474  S_v=1.38   S_w/log N = 1.160
+  N=  256: 1=1  2_w=1.641  2_v=1  S_w=10.72  S_v=2.975   S_w/log N = 1.934
+  N= 2048: 1=1  2_w=1.644  2_v=1  S_w=18.28  S_v=3.605   S_w/log N = 2.398
+  N= 8192: 1=1  2_w=1.645  2_v=1  S_w=23.62  S_v=3.798   S_w/log N = 2.621
+(b) E3 example: w = 2^N on [0,2^-N), v = 2^N on [2^-N,2^-N+1), a_{I_k} = 2^-k N^-1/2 on the chain
+  p=3 N= 4: primal testing const = 1.0000, dual testing const = 1.0000, ||T_+(w)||_{L^p(v)}/||1||_{L^p(w)} = 1.0000  ((N-2)/sqrt N = 1.0000)
+  p=3 N= 8: primal testing const = 1.0000, dual testing const = 1.0000, ||T_+(w)||_{L^p(v)}/||1||_{L^p(w)} = 2.1213  ((N-2)/sqrt N = 2.1213)
+  p=3 N=12: primal testing const = 1.0000, dual testing const = 1.0000, ||T_+(w)||_{L^p(v)}/||1||_{L^p(w)} = 2.8868  ((N-2)/sqrt N = 2.8868)
+  p=4 N= 4: primal testing const = 1.0000, dual testing const = 1.0000, ||T_+(w)||_{L^p(v)}/||1||_{L^p(w)} = 1.0000  ((N-2)/sqrt N = 1.0000)
+  p=4 N= 8: primal testing const = 1.0000, dual testing const = 1.0000, ||T_+(w)||_{L^p(v)}/||1||_{L^p(w)} = 2.1213  ((N-2)/sqrt N = 2.1213)
+  p=4 N=12: primal testing const = 1.0000, dual testing const = 1.0000, ||T_+(w)||_{L^p(v)}/||1||_{L^p(w)} = 2.8868  ((N-2)/sqrt N = 2.8868)

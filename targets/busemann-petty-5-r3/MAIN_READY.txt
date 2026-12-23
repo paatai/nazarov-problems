@@ -1,0 +1,12 @@
+Curated by Paata Ivanisvili
+
+Target busemann-petty-5-r3 (N112, n = 3). Ready: 22 December 2026, 12:12 PT.
+Problem 5 in R^3 is NOT solved. Proved partial results (constructor_A.md), for all solutions K in R^3 of h_K |K cap u^perp| = C, no closeness or smoothness assumed:
+  A. If S_K has a density f_K with f_K h_K^4 <= (3/2)(C/pi)^2 (ellipsoids: equality with 1 instead of 3/2), then K is an ellipsoid. (Gauss curvature at least 2/3 of the value for ellipsoids, one-sided.)
+  B. For every symmetric convex K in R^n: min h_K |K cap u^perp| <= ((2+(n-1)sqrt(n+2))/(2(n+1))) |K|; in R^3 (1+sqrt5)/4 = 0.809. For solutions in R^3: 3/4 |K| <= C < 0.8091 |K| (before 0.886), and an ellipsoid E with E in K in 1.285 E (before 1.3).
+  C. The linear symmetry group of a solution that is not an ellipsoid is finite, of order at most an absolute constant.
+  D. I(K^o) in Pi K^o in (pi^2/C)K, C^2|K^o| <= pi^2|K|; two integral conditions.
+NOTE.md: exact obstruction, three candidate inequalities (B), (T), (I), each would solve the problem; tested, not proved; list of false candidates.
+md5 constructor_A.md: 2fd9d770433d27508d1224dfbc47c053
+md5 blind_statements_A.md: 45229a4e784a4751b24f06c1c77bd87e
+md5 blind_hints_A.md: 3ae1890d7c91146ada97bc8e7e281ee0

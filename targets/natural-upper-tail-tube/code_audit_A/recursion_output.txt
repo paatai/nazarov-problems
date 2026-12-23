@@ -1,0 +1,4 @@
+d=2 p=1.333 C_p=3.429: claim g<=C_p w^p for t>=T: True; max (sum g)/(explicit bound) = 0.527
+d=3 p=1.500 C_p=4.757: claim g<=C_p w^p for t>=T: True; max (sum g)/(explicit bound) = 0.384
+d=4 p=1.600 C_p=5.897: claim g<=C_p w^p for t>=T: True; max (sum g)/(explicit bound) = 0.316
+d=6 p=1.714 C_p=7.668: claim g<=C_p w^p for t>=T: True; max (sum g)/(explicit bound) = 0.251

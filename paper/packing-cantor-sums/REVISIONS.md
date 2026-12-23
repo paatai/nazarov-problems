@@ -67,3 +67,34 @@ The instructions for revision 1 allow only the required fixes, so these are not 
 - audit 1 O1–O8. O1 would align the §7 sentence "for four irrational pairs with $s<0.8$" with R2. That sentence is
   accurate as it stands, since it does not say "the four".
 - audit 2 O1–O4.
+
+## Version 1.1 (23:26 PT, 21 December 2026): credit
+
+Reason: `catalog/recheck/paper_credit_updates_B.md`.
+
+1. Section 1.5. Inserted: "For irrational $\theta$, Anttila and Fraser \cite[Theorem~2.1]{AF} (unrefereed preprint) proved that $C_a+\lambda C_b$ has Assouad dimension $1$ for every $\lambda\ne0$; so, if $d_a+d_b<1$, the quotients $\nu(B(x,r))/r^{d_a+d_b}$ of the measure $\nu=\mu_a*\mu_b$ are unbounded in $x\in C_a+C_b$ and $0<r<1$, but this does not decide the question, because the packing measure depends on the lower densities of $\nu$ at typical points."
+2. Acknowledgments. Old: "This work was done with ..." New: "The proofs in this paper were generated using Grok Bot using Grok Build."
+3. Version line "Version 1.1, 21 December 2026" on the first page; bibliography as described in `STATUS.md`.
+
+md5: `main.tex` a9b546860b5de23076a6422fc83ab359, `main.pdf` f8ca43ffc67bb2ecf51379aa14918d4e. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Version 1.2 (01:57 PT, 22 December 2026): a note on pairs with a very Liouville ratio (sheet N191, item (10)); the paper stays FINAL
+
+Reason: order of the coordinator of 22 December 2026 (second part of the status sentences that recent results made outdated); list `outdated_N191.md`; `targets/packing-cantor-sums-2/AUDIT.md`; sheet N191, item (10).
+
+1. Version line on the first page.
+   - Old: `\date{Version 1.1, 21 December 2026}`
+   - New: `\date{Version 1.2, 22 December 2026}`
+2. Section 6, paragraph after the proof of Proposition 6.4.
+   - Old: `since they form a null set, and we do not know the answer for any of them; a proof of $\cP^s(C_a+C_b)>0$ for such a pair by Lemma~\ref{lem:criterion}(i) would have to use the lower limit, not a bound valid for all small $r$. So a proof of a positive answer for every irrational $\theta$ cannot rest on bounds for $\cE$ that are uniform in the scale.`
+   - New: `since they form a null set, and we do not know the answer for any explicit one; a proof of $\cP^s(C_a+C_b)>0$ for such a pair by Lemma~\ref{lem:criterion}(i) has to use the lower limit, not a bound valid for all small $r$. So a proof of a positive answer for every irrational $\theta$ cannot rest on bounds for $\cE$ that are uniform in the scale. (Note added in version~1.2, December 2026: for every $a$ the set of all $b\in(0,b^*(a))$ such that $\alpha$ is irrational, $\beta(\alpha)=\infty$ and $\cP^s(C_a+C_b)>0$ is comeager in $(0,b^*(a))$ \cite[item~(10)]{N191}. Hence $\beta(\alpha)=\infty$ alone does not force the packing measure to vanish.)`
+3. Bibliography, new entry.
+   - Old: `\bibitem[NPS]{NPS}`
+   - New: `\bibitem[N191]{N191}
+Curated by Paata Ivanisvili, \emph{Packing measure of $C_a+C_b$ in the subcritical case}, problem sheet N191 (with proof) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+
+\bibitem[NPS]{NPS}`
+
+No theorem, proof or number of a statement changed; the acknowledgment is unchanged.
+
+md5: `main.tex` e537bc1e88ae40d3fbf6adb88dd4fb4d, `main.pdf` 8f51f68968c3686944d4e4a89e71defd. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.

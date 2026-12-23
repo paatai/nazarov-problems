@@ -1,0 +1,4 @@
+1. Lemma 3, table: all 11 sums > 0, smallest [0.02013 +/- 4.76e-6]
+   largest constant in Lemma 3: 0.1884; the argument of Section 4 needs c(d-1) >= 1, so d >= 6.31
+2. (2.2) against quadrature: 1.5e-11;  Lemma 1, smallest difference 5.1e-11
+3. coefficients of Section 4 positive for 7 <= d < 1000; Lemma 4, smallest difference 1.1e-05

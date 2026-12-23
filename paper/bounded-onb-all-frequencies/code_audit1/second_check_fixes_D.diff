@@ -1,0 +1,23 @@
+--- a/main.tex
++++ b/main.tex
+@@ -825,6 +825,6 @@
+ \begin{proof}
+-By Bernstein's inequality there is a number $C'\ge1$ that depends only on $M$, such that $\max_M|\nabla f|\le C'\Lambda\max_M|f|$ for $f\in E_\Lambda$; see \cite[Theorem~2.2]{FM} and \cite[formula~(4)]{OCP}. Let $\eta=1/(2C')$, and let $Y$ be a maximal subset of $M$ whose points have mutual distances of at least $\eta/\Lambda$. Every point of $M$ has a distance less than $\eta/\Lambda$ from a point of $Y$. So $\max_M|f|\le2\max_Y|f|$ for $f\in E_\Lambda$. By the inequality of Plancherel and P\'olya for separated sets \cite[Theorem~3]{OCP} there is a number $C''\ge1$ that depends only on $M$, such that $\sum_{y\in Y}|f(y)|^2\le C''\dim E_\Lambda\int_Mf^2$ for $f\in E_\Lambda$. So Proposition~\ref{prop:spaces} can be applied to $V$, with $A_1=C''\dim E_\Lambda/\dim V$ and $A_2=2$.
++By Bernstein's inequality there is a number $C'\ge1$ that depends only on $M$, such that $\max_M|\nabla f|\le C'\Lambda\max_M|f|$ for $f\in E_\Lambda$; see \cite[Theorem~2.2]{FM} and \cite[formula~(4) of the arXiv version]{OCP}. Let $\eta=1/(2C')$, and let $Y$ be a maximal subset of $M$ whose points have mutual distances of at least $\eta/\Lambda$. Every point of $M$ has a distance less than $\eta/\Lambda$ from a point of $Y$. So $\max_M|f|\le2\max_Y|f|$ for $f\in E_\Lambda$. By the inequality of Plancherel and P\'olya for separated sets \cite[Theorem~3 of the arXiv version]{OCP} there is a number $C''\ge1$ that depends only on $M$, such that $\sum_{y\in Y}|f(y)|^2\le C''\dim E_\Lambda\int_Mf^2$ for $f\in E_\Lambda$. So Proposition~\ref{prop:spaces} can be applied to $V$, with $A_1=C''\dim E_\Lambda/\dim V$ and $A_2=2$.
+ \end{proof}
+ 
+-For $V=E_\Lambda$ the bound does not depend on $\Lambda$. For compact two-point homogeneous manifolds, in particular for spheres, Marzo and Ortega-Cerd\`a \cite{MOC} found orthonormal systems in $E_\Lambda$ that have a uniform bound and at least $(1-\eps)\dim E_\Lambda$ elements, and for spheres full bases are contained in \cite{DR}. By Weyl's law $\dim E_{2\Lambda}\le C\dim(E_{2\Lambda}\ominus E_\Lambda)$ for large $\Lambda$. So $L^2(M)$ has an orthonormal basis of real functions with a uniform bound, each of which belongs to one of the spaces $E_1$ and $E_{2^{i+1}}\ominus E_{2^i}$, $i\ge0$.
++For $V=E_\Lambda$ the bound does not depend on $\Lambda$. For compact two-point homogeneous manifolds, in particular for spheres, Marzo and Ortega-Cerd\`a \cite{MOC} found for every $\eps>0$ orthonormal systems in $E_\Lambda$ that have a bound independent of $\Lambda$ and at least $(1-\eps)\dim E_\Lambda$ elements, and for spheres full bases are contained in \cite{DR}. For one function in place of a basis there are earlier results. On the torus $(\R/2\pi\Z)^m$ every subspace of $E_\Lambda$ of dimension at least $\eps\dim E_\Lambda$ contains a normalized function with a bound that depends only on $\eps$ and $m$; see \cite[Theorem~2.3 of the arXiv version]{DTU}. For homogeneous manifolds this is shown in an unrefereed preprint of Kushpel \cite{Kus} with an additional logarithmic factor. By Weyl's law $\dim E_{2\Lambda}\le C\dim(E_{2\Lambda}\ominus E_\Lambda)$ for large $\Lambda$. So $L^2(M)$ has an orthonormal basis of real functions with a uniform bound, each of which belongs to one of the spaces $E_1$ and $E_{2^{i+1}}\ominus E_{2^i}$, $i\ge0$.
+ 
+@@ -883,2 +883,5 @@
+ 
++\bibitem{DTU}
++D.~D\~ung, V.~Temlyakov and T.~Ullrich, \emph{Hyperbolic Cross Approximation}, Advanced Courses in Mathematics, CRM Barcelona, Birkh\"auser/Springer, Cham, 2018; arXiv:1601.03978.
++
+ \bibitem{Er}
+@@ -922,2 +925,5 @@
+ 
++\bibitem{Kus}
++A.~Kushpel, \emph{Polynomials with small norm on compact Riemannian homogeneous manifolds}, preprint, arXiv:1505.02182.
++
+ \bibitem{LTY}

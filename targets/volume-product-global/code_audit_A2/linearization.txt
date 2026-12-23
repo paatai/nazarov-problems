@@ -1,0 +1,13 @@
+# Curated by Paata Ivanisvili
+n= 5 k=2: f_K -5.9999 (theory -6); A_K^(n+1) -5.99993 (theory -6.00000); quotient 1.00000
+n= 5 k=4: f_K -23.9995 (theory -24); A_K^(n+1) 2.99997 (theory 3.00000); quotient -0.12500
+n= 5 k=6: f_K -49.9985 (theory -50); A_K^(n+1) -1.87496 (theory -1.87500); quotient 0.03750
+n=10 k=2: f_K -10.9998 (theory -11); A_K^(n+1) -10.99983 (theory -11.00000); quotient 1.00000
+n=10 k=4: f_K -38.9991 (theory -39); A_K^(n+1) 2.99997 (theory 3.00000); quotient -0.07692
+n=10 k=6: f_K -74.9976 (theory -75); A_K^(n+1) -1.15382 (theory -1.15385); quotient 0.01538
+n=20 k=2: f_K -20.9996 (theory -21); A_K^(n+1) -20.99963 (theory -21.00000); quotient 1.00000
+n=20 k=4: f_K -68.9986 (theory -69); A_K^(n+1) 2.99997 (theory 3.00000); quotient -0.04348
+n=20 k=6: f_K -124.9972 (theory -125); A_K^(n+1) -0.65217 (theory -0.65217); quotient 0.00522
+n=60 k=2: f_K -60.9988 (theory -61); A_K^(n+1) -60.99883 (theory -61.00000); quotient 1.00000
+n=60 k=4: f_K -188.9980 (theory -189); A_K^(n+1) 2.99999 (theory 3.00000); quotient -0.01587
+n=60 k=6: f_K -324.9978 (theory -325); A_K^(n+1) -0.23809 (theory -0.23810); quotient 0.00073

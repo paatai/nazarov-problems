@@ -1,0 +1,40 @@
+A. Lemma 2.1
+   p=1 beta=0 eps=0.3: q=1.809 s=1.809 sigma=0.191, sup of (mean)(1-r)^{1+beta-sigma}/|phi(0)|^q = 2.031
+   p=1 beta=0 eps=0.02: q=1.987 s=1.987 sigma=0.013, sup of (mean)(1-r)^{1+beta-sigma}/|phi(0)|^q = 1.998
+   p=2 beta=1 eps=0.8: q=2.981 s=2.981 sigma=0.019, sup of (mean)(1-r)^{1+beta-sigma}/|phi(0)|^q = 2.526
+   p=0.5 beta=-0.5 eps=0.5: q=0.841 s=1.050 sigma=0.460, sup of (mean)(1-r)^{1+beta-sigma}/|phi(0)|^q = 2.264
+   p=1 beta=-0.5 eps=1: q=1.363 s=1.363 sigma=0.137, sup of (mean)(1-r)^{1+beta-sigma}/|phi(0)|^q = 2.626
+   p=3 beta=2.5 eps=1: q=4.090 s=4.090 sigma=0.410, sup of (mean)(1-r)^{1+beta-sigma}/|phi(0)|^q = 4.179
+B. Lemma 3.1 and the averaged identity
+   p=1 beta=0: max relative difference 2.4e-09 (full mass), 1.4e-03 (mass in the sector; discontinuous integrand)
+   p=0.7 beta=-0.6: max relative difference 1.3e-08 (full mass), 1.6e-04 (mass in the sector; discontinuous integrand)
+   p=2.3 beta=1.4: max relative difference 2.0e-13 (full mass), 1.2e-04 (mass in the sector; discontinuous integrand)
+C. functions omitting the sector: M(s_0)/M(1) against (1-r)^sigma
+   p=1 beta=0 eps=0.5 sigma=0.318: M(s_0)/(M(1)(1-r)^sigma) for r=.5,.8,.9,.97,.99: 0.494  0.364  0.291  0.197  0.139
+   p=1 beta=0 eps=0.2 sigma=0.127: M(s_0)/(M(1)(1-r)^sigma) for r=.5,.8,.9,.97,.99: 0.755  0.667  0.609  0.521  0.453
+   p=1.5 beta=1.5 eps=0.4 sigma=0.882: M(s_0)/(M(1)(1-r)^sigma) for r=.5,.8,.9,.97,.99: 0.102  0.042  0.022  0.008  0.003
+D. Section 5
+   (5.1): 17985 points of the sector, 0 violations; (5.2): max error 8.3e-16
+   eps=1.571 p=2 beta=0 q=2.000 q=2+beta: ratio for 1-r=1e-2,1e-4,..,1e-10: 0.1205 (m=9.41)  0.0577 (m=23.6)  0.0365 (m=38.1)  0.0265 (m=52.6)  0.0208 (m=67)
+   eps=0.785 p=1 beta=-0.5 q=1.500 q=2+beta: ratio for 1-r=1e-2,1e-4,..,1e-10: 0.1246 (m=18.8)  0.0668 (m=35.7)  0.0452 (m=52.8)  0.0342 (m=69.9)  0.0275 (m=87)
+   eps=1.047 p=1.5 beta=0 q=2.000 q=2+beta: ratio for 1-r=1e-2,1e-4,..,1e-10: 0.0866 (m=11.3)  0.0398 (m=25.6)  0.0254 (m=40)  0.0187 (m=54.5)  0.0147 (m=69)
+   eps=0.700 p=2 beta=0 q=3.109 q>2+beta: ratio for 1-r=1e-2,1e-4,..,1e-10: 0.0020 (m=283)  0.0000 (m=4.75e+04)  0.0000 (m=7.84e+06)  0.0000 (m=1.29e+09)  0.0000 (m=2.14e+11)
+   eps=0.300 p=0.8 beta=-0.7 q=1.447 q>2+beta: ratio for 1-r=1e-2,1e-4,..,1e-10: 0.0464 (m=39.9)  0.0180 (m=104)  0.0081 (m=231)  0.0039 (m=482)  0.0019 (m=975)
+   control of the quadrature (eps=1, p=1, beta=0, r=1/2) by random points: total 1.5133 / 1.5137, sector 0.4712 / 0.4711
+E. Remark 4.1: F = -(1-iw)^{-a}, ratio of the masses in H
+   p=1 beta=0 eps=0.500: q=1.682, 2+beta=2; a = max(alpha,(2+beta)/p)+h, h=.3,.1,.03,.01,.001 (closed form/quadrature): 0.1900/0.1905  0.1720/0.1728  0.1634/0.1637  0.1606/0.1610  0.1593/0.1594
+   p=2 beta=0 eps=1.571: q=2.000, 2+beta=2; a = max(alpha,(2+beta)/p)+h, h=.3,.1,.03,.01,.001 (closed form/quadrature): 0.1066/0.1066  0.0581/0.0586  0.0238/0.0238  0.0091/0.0091  0.0010/0.0010
+   p=1 beta=-0.5 eps=0.785: q=1.500, 2+beta=1.5; a = max(alpha,(2+beta)/p)+h, h=.3,.1,.03,.01,.001 (closed form/quadrature): 0.2327/0.2316  0.1818/0.1824  0.1191/0.1187  0.0740/0.0744  0.0245/0.0247
+   p=1.5 beta=1 eps=0.942: q=2.100, 2+beta=3; a = max(alpha,(2+beta)/p)+h, h=.3,.1,.03,.01,.001 (closed form/quadrature): 0.1332/0.1324  0.1177/0.1187  0.1117/0.1123  0.1099/0.1093  0.1091/0.1087
+F. f = 1-(1-z)^{-alpha}, p=1, beta=0: ratio of the masses, predicted limit of ratio/eps^2 = 2(log 2 + 3/4)/pi^2 = 0.2924
+   eps=0.7854: ratio=1.467e-01, ratio/eps^2=0.2378, (eps/pi)=2.500e-01, norm*eps=5.0544 (limit pi^2/2=4.9348)
+   eps=0.5236: ratio=6.794e-02, ratio/eps^2=0.2478, (eps/pi)=1.667e-01, norm*eps=5.0716 (limit pi^2/2=4.9348)
+   eps=0.2000: ratio=1.080e-02, ratio/eps^2=0.2701, (eps/pi)=6.366e-02, norm*eps=5.0044 (limit pi^2/2=4.9348)
+   eps=0.1000: ratio=2.802e-03, ratio/eps^2=0.2802, (eps/pi)=3.183e-02, norm*eps=4.9708 (limit pi^2/2=4.9348)
+   eps=0.0500: ratio=7.151e-04, ratio/eps^2=0.2861, (eps/pi)=1.592e-02, norm*eps=4.9530 (limit pi^2/2=4.9348)
+   eps=0.0200: ratio=1.159e-04, ratio/eps^2=0.2898, (eps/pi)=6.366e-03, norm*eps=4.9421 (limit pi^2/2=4.9348)
+   eps=0.0050: ratio=7.295e-06, ratio/eps^2=0.2918, (eps/pi)=1.592e-03, norm*eps=4.9366 (limit pi^2/2=4.9348)
+   control at eps=pi/6 by random points: mass in the sector 0.6581 (quadrature 0.6580)
+G. pointwise inequalities of Section 6
+   max of re(kappa psi) - k|psi| cos(eps) = -2.23e-03 (must be <= 0)
+   optional version: max of re(kappa psi) - (k - r^2/(4k))|psi| where |kappa-k e^{it0}|>=r: -7.76e-04 (must be <= 0)

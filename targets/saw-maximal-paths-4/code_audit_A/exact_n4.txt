@@ -1,0 +1,10 @@
+25 sites, 36 paths, 33554432 configurations
+p_1=0.300: P(N_4>=1)=0.124400, theta_4=0.117764
+p_1=0.500: P(N_4>=1)=0.426084, theta_4=0.421449
+p_1=0.700: P(N_4>=1)=0.691205, theta_4=0.690948
+p_1=0.900: P(N_4>=1)=0.899906, theta_4=0.899906
+p_1=0.970: P(N_4>=1)=0.969999, theta_4=0.969999
+p_1=0.999: P(N_4>=1)=0.999000, theta_4=0.999000
+(1) 648 inequalities without a factor for the number of maximal paths: OK, smallest quotient 3.635
+(2) low maximum, n=4 sites: OK, smallest quotient 1.000
+ALL CHECKS PASSED

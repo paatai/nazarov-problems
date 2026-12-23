@@ -1,0 +1,33 @@
+--- a/problem.tex
++++ b/problem.tex
+@@ -129,10 +129,10 @@
+   and Dembo \cite[Theorem~2.1]{BD97} and Bercu, Gamboa and Rouault \cite{BGR97} prove the principle with the Legendre transform of the limit of the exponential moments as the rate
+   function also in cases where this limit is not steep; then the rate function has a linear part. The logarithm and weights that vary in space are not treated there.
+ \item \emph{What remained before our work:} sharp results for every $t\gtrsim r$. No lower bounds for the probabilities were
+-  stated in the literature, and the only upper bounds were the Offord-type estimate and the remark of \cite[\S8.5]{GN19},
+-  stated without proof; for $t\gtrsim r^3$ the indicator results above imply some bounds, which are not stated in the
++  stated in the literature, and the only upper bounds were the Offord-type estimate, the remark of \cite[\S8.5]{GN19},
++  stated without proof, and, for $t=cr^3$ and smooth $h$, the bound $e^{-c'r^4}$ that follows from \cite[Theorem~1.2 and Example~3.5]{DLM25}; for $t\gtrsim r^3$ the indicator results above imply some bounds, which are not stated in the
+   literature.
+-\item \emph{Most recent confirmation of openness:} the survey sentence quoted above. No later unconditional large or huge
++\item \emph{Most recent confirmation of openness:} the survey sentence quoted above. Apart from \cite{DLM25}, no later unconditional large or huge
+   deviation result for smooth linear statistics of GEF zeros was found (GN 2019, the Ghosh--Nishry survey \cite{GN18}, OpenAlex,
+   arXiv, zbMATH and web searches, 2026-12-06; repeated on 2026-12-21 and 2026-12-22).
+ \end{itemize}
+@@ -362,7 +362,7 @@
+ 
+ \smallskip\noindent\emph{Credit for the second and third pass.} \emph{Theorem ($t=cr^3$).} The large deviation principle for polynomials is due to Zeitouni--Zelditch and Butez; truncation at degree $\alpha r^2$ and the
+ functional are used by Ghosh and Nishry \cite{GN19}; its form with an obstacle is due to Nishry and Wennman \cite{NW24} and, on compact surfaces, to Dinh, Ghosh and Wu
+-\cite{DGW24}. An upper bound of order $e^{-c'r^4}$ for the probabilities is stated without proof in \cite[\S8.5]{GN19}. The existence of the limit for unconditioned linear statistics,
++\cite{DGW24}. An upper bound of order $e^{-c'r^4}$ for the probabilities follows from \cite[Theorem~1.2]{DLM25} and is stated without proof in \cite[\S8.5]{GN19}. The existence of the limit for unconditioned linear statistics,
+ its value and the properties of $J_h$ are new as far as we can tell; the proof combines known tools. (b) is new as far as we can tell, apart from the standard
+ tools and the cited interpolation theorem. In the second pass, the upper bound for the probabilities in the polynomial-scale case $\lambda=\tau r^\beta$ follows in one line
+ from the statement of Krishnapur's overcrowding theorem \cite[Theorem~3]{Kri06}, whose proof of that half is omitted in the arXiv text, and for $h\ge0$ the whole
+@@ -394,6 +394,7 @@
+ \bibitem{But17} R.~Butez, \emph{Random polynomials, Coulomb gas and random matrices}, thesis, Universit\'e Paris-Dauphine (PSL), 2017;
+ \url{https://theses.hal.science/tel-01827548}.
+ \bibitem{CE05} D.~Cordero-Erausquin, \emph{On Berndtsson's generalization of Pr\'ekopa's theorem}, Math.\ Z.\ \textbf{249} (2005), 401--410; DOI 10.1007/s00209-004-0704-6.
++\bibitem{DLM25} A.~Drewitz, B.~Liu and G.~Marinescu, \emph{Gaussian holomorphic sections on noncompact complex manifolds}, J. Inst. Math. Jussieu \textbf{24} (2025), no.~4, 1197--1262; arXiv:2302.08426.
+ \bibitem{DGW24} T.-C.~Dinh, S.~Ghosh and H.~Wu, \emph{Hole event for random holomorphic sections on compact Riemann surfaces}, preprint (2024);
+ arXiv:2402.11672.
+ \bibitem{DV85} M.~D.~Donsker and S.~R.~S.~Varadhan, \emph{Large deviations for stationary Gaussian processes}, Comm.\ Math.\ Phys.\ \textbf{97} (1985), 187--210;

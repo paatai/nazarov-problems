@@ -1,0 +1,10 @@
+Lemma 9.1: beta(0.54) = -0.0054769921  r(0.54) = 0.5778049
+Lemma 9.3: s0 = 0.56211892  8a(-1/4)*16 = 5.5906769  b(-1/4)/(1/4) = 0.19357807  8a(-s0)/s0^2 = 1.1656671  b(-s0)/s0 = -0.64526117
+           v1 = 0.45158271  (8+8v1-6v1^2)^(1/2) = 3.2232127  |b(v1)|/v1 = 2.8479347
+           8a > b^2 on a grid of 40000 points: True  smallest (8a-b^2)/v^2 = 0.74930515 at v = -0.56211892  monotone for v<0: True
+Remark 9.7: largest admissible c' (grid) = 0.024684906  so c_1 = c'/4 = 0.0061712265
+(P3): both sides and int 1/h - 2 pi agree for 20000 polygons, largest relative difference 2.0e-12
+Lemma 9.4: 15965 polygons with per = 2 pi and h >= 0.57, largest (per(M°)-2pi)/int(h'/h)^2 = 0.7220 (< 1)
+Lemma 9.8, zonotope with 3 segments: 51.525271 = 51.525161;  nu(S^2) = 3.599266, 4 avg N = 3.599266
+Lemma 9.8, zonotope with 4 segments: 32.136055 = 32.136174;  nu(S^2) = 4.579019, 4 avg N = 4.579019
+Lemma 9.8, zonotope with 7 segments: 27.747609 = 27.747609;  nu(S^2) = 5.708973, 4 avg N = 5.708973

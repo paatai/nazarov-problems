@@ -1,0 +1,2 @@
+(1), (2): closure = circle in all 300 cases; |dust| for theta = 1/16, L = 200: 4.8e-06
+(3): H c cl_theta(F u dust(H)) in all 300 cases; in 300 of them H is not contained in cl_theta(F)

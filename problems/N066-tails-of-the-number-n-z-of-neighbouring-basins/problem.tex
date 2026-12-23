@@ -35,9 +35,9 @@
 Geom.\ Funct.\ Anal.\ \textbf{17} (2007), no.~3, 887--935; arXiv:math/0510654; DOI 10.1007/s00039-007-0613-z~\cite{NSV07},
 Section~12.3 ``Statistics of the basins'', Question~12.4 (p.~52 of the arXiv v3 PDF).\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial:
-$e^{-\frac12N^2\log N-4N^2}\le\P\{N_z\ge N\}\le Ce^{-c\sqrt N(\log N)^{3/2}}$ for $N\ge100$; the exact order of decay is open; paper final
-(passed two independent paper audits). See the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial:
+$e^{-CN^{7/5}}\le\P\{N_z\ge N\}\le Ce^{-cN}$ for all $N\ge1$, with absolute constants $C,c>0$ (both bounds are new, December 2026); the order of decay is open.
+A paper with the earlier, weaker bounds $e^{-\frac12N^2\log N-4N^2}$ ($N\ge100$) and $Ce^{-c\sqrt N(\log N)^{3/2}}$ is final (passed two independent paper audits). See the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -65,22 +65,17 @@ $ce^{-C\phi(N)}\le\P\{N_z>N\}\le Ce^{-c\phi(N)}$ for large $N$.
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
-\item \emph{Nothing is proved about the tails of $N_z$.} Even the mean is not established: the heuristic value $\E N_z=8/3$
-  (problem N065) rests on the saddle density $\frac4{3\pi}$, proved for the GEF by Abreu~\cite[Theorem~1]{Ab22}, and on an
-  identity that Abreu explicitly leaves open \cite[Remark~6]{Ab22}.
+\item \emph{In the literature nothing is proved about the tails of $N_z$,} and the mean is not determined there: the heuristic value
+  $\E N_z=8/3$ rests on the saddle density $\frac4{3\pi}$, proved for the GEF by Abreu~\cite[Theorem~1]{Ab22}, and on an
+  identity that Abreu explicitly leaves open \cite[Remark~6]{Ab22}. In fact the mean is smaller than $8/3$; see problem N065 of this
+  collection.
 \item \emph{Related tails} \cite{NSV07} (theorem numbers of arXiv v3). Basin diameter:
-  $ce^{-CR(\log R)^{3/2}}\le\P\{\operatorname{diam}B_z>R\}\le Ce^{-cR(\log R)^{3/2}}$ (Theorem~1.3). Distance to the sink:
-  $ce^{-CR^{8/5}}\le\P\{|z-a_z|>R\}\le Ce^{-cR^{8/5}}$ (Theorem~1.5). Overcrowding of zeros (Krishnapur~\cite{Kr06}): for fixed
+  $ce^{-CR(\log R)^{3/2}}\le\P\{\operatorname{diam}B_z>R\}\le Ce^{-cR(\log R)^{3/2}}$ (Theorem~1.3). Distance to the sink $a_z$, the zero in $B_z$:
+  $ce^{-CR^{8/5}}\le\P\{|z-a_z|>R\}\le Ce^{-cR^{8/5}}$ (Theorem~1.5). Area far from the sink: for fixed $\varepsilon\in(0,\pi)$ the probability that
+  $B_z\setminus D(a_z,R)$ has area at least $\varepsilon$ is $e^{-\Theta(R^4)}$ (Theorem~1.6); here $D(w,R)$ is the disc with centre $w$ and radius $R$. Overcrowding of zeros (Krishnapur~\cite{Kr06}): for fixed
   $r$, $\P\{\#(\mathcal{Z}_f\cap r\mathbb{D})\ge m\}=\exp\bigl(-(\tfrac12+o(1))m^2\log m\bigr)$ as $m\to\infty$.
-\item \emph{Heuristics} (recorded in the project's openness check; unverified, not published results).
-  (a) A zero surrounded by about $N$ zeros at distance $\approx1$ (a $z(z^N-1)$-type overcrowding) costs about
-  $e^{-\frac12N^2\log N}$, suggesting $\P\{N_z\ge N\}\ge e^{-CN^2\log N}$.
-  (b) If long basins (diameter $\asymp R$, probability $e^{-R(\log R)^{3/2}}$) have $\asymp R$ neighbours along their
-  ``tentacles'', one would get the much larger lower bound $e^{-CN(\log N)^{3/2}}$.
-  (c) No upper bound is known; one would have to show that many boundary saddle points force a long basin or a basin of large
-  perimeter.
 \item \emph{Openness.} No paper studies the question; the 71 works citing~\cite{NSV07} and the 11 citing~\cite{Ab22} in
-  OpenAlex were screened (2026-12-06), and web searches found nothing relevant.
+  OpenAlex were screened (2026-12-06), and web searches found nothing relevant (repeated on 2026-12-21 and 2026-12-22). An unrefereed manuscript of December 2026 on the mean of $N_z$ (cited in problem N065) says that it asserts nothing about the tail.
 \item \emph{Most recent confirmation of openness:} only the source, \cite[Question~12.4]{NSV07} (2007); no later mention was
   found.
 \end{itemize}
@@ -89,36 +84,91 @@ $ce^{-C\phi(N)}\le\P\{N_z>N\}\le Ce^{-c\phi(N)}$ for large $N$.
 verified (passed hostile audit and blind reconstruction)
 
 \begin{quote}
-\textbf{Partial answer.} There are absolute constants $C,c>0$ such that, for every $z\in\C$,
+\textbf{Partial answer.} There are absolute constants $C,c>0$ such that, for every $z\in\C$ and every $N\ge1$,
 \[
-\exp\bigl(-\tfrac12N^2\log N-4N^2\bigr)\ \le\ \P\{N_z\ge N\}\ \le\ C\exp\bigl(-c\sqrt N(\log N)^{3/2}\bigr)\qquad(N\ge100).
+\exp\bigl(-CN^{7/5}\bigr)\ \le\ \P\{N_z\ge N\}\ \le\ Ce^{-cN}.
 \]
-The upper bound holds for all $N\ge2$, and the lower bound holds for all $N\ge2$ if $4N^2$ is replaced by $C'N^2$ with an absolute
-constant $C'$. Hence $c\sqrt N(\log N)^{3/2}-O(1)\le-\log\P\{N_z>N\}\le\frac12N^2\log N+O(N^2)$.
+Hence $cN-O(1)\le-\log\P\{N_z\ge N\}\le CN^{7/5}$. The constants are not explicit, and $C$ is very large. An older lower bound is explicit, but weaker for large $N$:
+$\P\{N_z\ge N\}\ge\exp(-\frac12N^2\log N-4N^2)$ for $N\ge100$. (The upper bound replaces $C\exp(-c\sqrt N(\log N)^{3/2})$, proved earlier by the project.)
 
-\textbf{Open:} the order of decay asked for in Question~12.4. The exponent is only known to lie between $\sqrt N(\log N)^{3/2}$ and
-$N^2\log N$, up to constant factors.
+\textbf{Open:} the order of decay asked for in Question~12.4. No superlinear lower bound for $-\log\P\{N_z\ge N\}$ is known, so the power of $N$ in the exponent is only known to lie between $1$ and $7/5$.
 \end{quote}
-Mechanism (for $z=0$; the law of $N_z$ does not depend on $z$). \emph{Lower bound:} put $g(w)=w(w^N-2^{-N})$ and
+Mechanism (for $z=0$; the law of $N_z$ does not depend on $z$).
+
+\emph{Upper bound.} Let $a$ be the zero whose basin contains $0$, and let $B(b_1),\dots,B(b_N)$ be neighbours of $B(a)$. Almost surely, for every $k$ there is a saddle $s_k$ such that of the two gradient curves that start at $s_k$ one ends at $a$ and the other at $b_k$
+(problem N065). The union $K$ of these $2N$ curves and of the gradient curve from $0$ to $a$ is connected, contains $N+1$ zeros, and every point of $K$ is joined to $a$ by at most two gradient curves. \emph{Theorem on chains: the probability that a compact connected set $K$ meets
+$[0,1]^2$, contains at least $N$ zeros, and has a point $o$ to which each of its points is joined by at most two gradient curves, is at most $Ce^{-cN}$.} (In fact the number of unit cells that such a set meets has an exponential tail, whether or not it contains many zeros. The number two can be replaced by any fixed number, but some bound is necessary: without it every two zeros can be joined.) The proof is described in problem N067, part (b), where the point $o$ is a local maximum. In brief: either $K$ meets few cells of a large constant side
+$R$, and these contain too many zeros; or it meets at least $\eta N$ of them. Then, up to $25$ exceptions, each of them is crossed by a gradient curve of diameter at least $R/2$, along which the function $|f'-\bar zf|e^{-|z|^2/2}=|\nabla e^U|$ is small in the mean. This has a small probability for each cell, almost independently for
+separated cells, and the probability beats the number of connected sets of cells.
+
+\emph{Lower bound.} Let $N=2^n-1$. The proof constructs an entire function $F$ with a zero $a$, whose basin contains $0$, and with $N$ saddles, each joined by its two descending separatrices to $a$ and to a zero $b_k$, with different $b_1,\dots,b_N$, and shows that this picture survives small perturbations. If $f$ is such a perturbation, then almost surely the basins of the $N$ zeros are neighbours of the basin that contains $0$.
+\begin{itemize}
+\item \emph{Crests.} A crest is a curve along which $U$ has a constant slope $g$ and across which $U$ decreases like $-(\text{distance})^2$. Gradient curves, followed in the direction in which $U$ increases, are attracted by it. A crest starts at $a$. At its end there is a \emph{fork}: in a coordinate $\omega$ of scale $1/g$ the function $F$ looks like
+$M(\omega)=e^\omega\bigl(1+2e^{3\omega}\cos(r\omega+i\lambda)\bigr)$, $r=2^{-1/10}$, with a small real parameter $\lambda$. $M$ has a zero $b$ near the axis of the crest, and in front of it a saddle with one descending separatrix that ends at $b$ and another one that runs down the crest; to the left and to the right of $b$ two new crests start. Iteration gives a binary tree with $N$ forks. The longest edges have length of order $N^{1/2}$, an edge of length $L$ has slope of order $L^{1/5}$, and the tree lies in a region of area $O(N)$.
+\item \emph{Position of the forks.} As $\Delta U=-2$ off the zeros, the curves that leave $a$ and have run for the time $t$ along the tree fill only a channel of width of order $e^{-2t}$. So each fork has to be placed with precision $e^{-CT}$, where $T=O(N^{2/5})$ is the largest travel time; otherwise the separatrix that runs down from it does not end at $a$. That all $N$ forks can be placed correctly at the same time follows from the theorem of Poincar\'e--Miranda, with the parameter $\lambda$ of each fork as one coordinate.
+\item \emph{Stability.} Use the angle at which a curve leaves $a$ as a coordinate near the tree. Along a gradient curve of a perturbed function $f$ it changes very slowly, so the $N$ connections persist if $|f-F|e^{-|z|^2/2}$ is smaller than $e^{-CT}$ in the region of area $O(N)$, and smaller than $e^{-3D}$ within distance $O(g)$ of the edges whose depth $D\approx gL$ exceeds $CT$.
+\item \emph{Cost.} To prescribe $f$ in a disc of radius $\varrho$ with precision $e^{-\varrho^2}$ (in the same weighted sense) costs a factor $e^{-C\varrho^4}$ in probability (\v{S}id\'ak's inequality for the Taylor coefficients at the centres of the discs), and the passage from $0$ to $F$ costs $e^{-\|F\|^2}$ (shift of the Gaussian measure). In the exponent this gives $N\cdot T$ for the whole region and $LD^{3/2}$ for an edge, while $\|F\|^2=O(N^{1.03})$. For the longest edges $L\approx N^{1/2}$, $T\approx L/g$ and $D\approx gL$; both terms are of order $N^{7/5}$ if $g=N^{1/10}$, and this is the best choice of $g$.
+\end{itemize}
+There are two proofs with different constructions of $F$: with crests that are integrals of the functions $e^{z\bar w-|w|^2/2}$ over segments of points $w$ and one parameter for each fork, and with chains of single functions of this kind and free phases between neighbouring ones.
+
+\emph{The explicit bound for $N\ge100$:} put $g(w)=w(w^N-2^{-N})$ and
 $\lambda_N=((N+1)!)^{-1/2}$. A direct estimate of the Taylor coefficients of $f$ shows that
 $\sup_{|w|\le1}|f(w)-\lambda_Ng(w)|\le\lambda_N2^{-N-1}/(100N)$ with probability at least $\exp(-\frac12N^2\log N-4N^2)$. Every such
 $f$ is a robust ``flower'': it has exactly one zero $o$ in $\{|w|\le\frac14\}$, this disc lies in the basin of $o$, and there are $N$
 saddles, each with one descending separatrix ending at $o$ and the other at a different zero near the circle $|w|=\frac12$; almost
-surely, such saddles make the basins of these $N$ zeros neighbours of the basin of $o$. \emph{Upper bound:} the basin $B_0$ and its
-$N_0$ neighbours are disjoint, have area $\pi$ \cite[Theorem~1.2]{NSV07}, and their closures meet the closure of $B_0$. So on
-$\{N_0\ge N\}$ some basin whose closure meets $\{|w|\le\frac12\sqrt N\}$ has diameter larger than $\frac12\sqrt N$, and the
-long-gradient-curve theorem \cite[Theorem~1.4]{NSV07}, with a union bound over translated squares, bounds the probability of this by
-$C\exp(-c\sqrt N(\log N)^{3/2})$. Monte Carlo simulations reported in \texttt{paper/gef-basins/} (numerical evidence only, not proof)
+surely, such saddles make the basins of these $N$ zeros neighbours of the basin of $o$.
+
+Monte Carlo simulations reported in \texttt{paper/gef-basins/} (numerical evidence only, not proof)
 give, for the basin of a typical zero, frequencies $\approx0.096$, $0.003$ and $1.7\cdot10^{-5}$ of exactly $4$, $5$ and $6$
 neighbours, and no basin with more: decay faster than exponential, over a range far too short to decide the order.
 
-\noindent Audit record: \texttt{targets/basin-tails/AUDIT.md}.\\
-Paper: Curated by Paata Ivanisvili, \emph{Tails of the number of neighbouring basins for the gradient flow of the Gaussian entire
-function potential} (\texttt{paper/basin-tails/main.pdf}, 13~pp.; paper final, passed two independent paper audits).
+\noindent\emph{Credit.} The upper bound uses the idea of the proof of the long gradient curve theorem \cite[Section~6]{NSV07}: a long gradient curve makes the gradient small in many separated places. New as far as we can tell: the theorem on chains, i.e.\ the
+use of $e^U$ and of cells of constant size, which allows trees of curves, and the resulting upper bound; the tree of crests, the simultaneous choice of the positions of its $N$ forks, and the lower bound $e^{-CN^{7/5}}$; the flower. A single crest with a small slope, and the balance between its depth and the contraction of the flow along it, are in \cite[Section~9.2]{NSV07}; there they give the exponent $8/5$ for the distance to the sink.
+
+\smallskip\noindent\textbf{Remark: a sampled version of $N_z$ with the exact exponent.} Let $|\cdot|$ denote the area. For $m\in\Z^2$ let $u_m$ be uniformly distributed in $m+[0,1)^2$, all $u_m$ and $f$ independent, and let
+$X_z$ be the number of $m$ with $u_m\in B_z$. There are absolute constants $C,c>0$ such that for all $z\in\C$ and $N\ge1$
+\[
+ce^{-CN^{7/5}}\ \le\ \P\{X_z\ge N\}\ \le\ Ce^{-cN^{7/5}} .
+\]
+So for $X_z$ the exponent $7/5$ of the lower bound above is exact. This proves nothing about $N_z$: given $f$, the events $u_m\in B_z$ are independent, and for the saddles joined to $a_z$ no such independence is available.
+(It matters that there is one sample point in each unit square: the number of points of an independent Poisson process of intensity $1$ in $B_z$ has the Poisson law with mean $\pi$.)
+The proof uses the area of the part of a basin that is far from its zero: for $R\ge2$ and $1\le T\le R^2/\log R$
+\[
+ce^{-CR^4T^{-3/2}}\ \le\ \P\bigl\{|B_z\setminus D(a_z,R)|\ge e^{-T}\bigr\}\ \le\ Ce^{-cR^4T^{-3/2}} ,
+\]
+and for $T\ge R^2/\log R$ the exponent stays of order $R(\log R)^{3/2}$. This connects three theorems of \cite{NSV07}: $T=1$ gives the exponent of Theorem~1.6, $T=R^2/\log R$ that of Theorem~1.3, and $T=R^{8/5}$ that of Theorem~1.5,
+because $\P\{|z-a_z|>R\}=\frac1\pi\E|B_z\setminus D(a_z,R)|$.
+
+\emph{Upper bounds.} The flow of $-\nabla U$ expands areas by the factor $e^{2t}$ in the time $t$, so the points of $B_z$ whose travel time to $a_z$ is at least $\frac32T$ have total area at most $\pi e^{-3T}<e^{-T}$. Hence, if
+$B_z\setminus D(a_z,R)$ has area at least $e^{-T}$, it contains a point with a shorter travel time. By the Cauchy--Schwarz inequality $U$ decreases by at least $R^2/(6T)$ along the gradient curve from this point until it enters $D(a_z,R/2)$. So,
+unless $U$ is unusually large at this point, the rest of the curve has diameter at least $R/2$, and $U\le-cR^2/T$ on it. If $T\le c_0R^2/\log R$ with a small constant $c_0$, then such a curve exists in a given disc of radius $R$ only with probability at most
+$Ce^{-cR(R^2/T)^{3/2}}$, and by Theorem~1.3 of \cite{NSV07} it is enough to consider polynomially many discs. For larger $T$ the bound is that theorem itself, since the diameter of $B_z$ is at least $R$. For $X_z$ take $R=\frac14N^{1/2}$ and
+$T=N^{2/5}$, $N$ large: $D(a_z,R)$ meets at most $N/2$ of the squares $m+[0,1)^2$, so if $X_z\ge N$, then at least $N/2$ sample points lie in $B_z\setminus D(a_z,R)$. If the area of this set is less than $e^{-T}$, then the conditional probability of this, given $f$, is at most $e^{-TN/2}$.
+
+\emph{Lower bounds.} For the area one crest is enough, of length of order $R$ and with slope $10R/T$. For $X_z$ one takes the tree above: near each of its $N$ forks the basin has area at least $e^{-CN^{2/5}}$, so given $f$ the probability of $N$ hits is at least $e^{-CN^{7/5}}$.
+
+\emph{Credit.} The estimate for long curves on which $U$ is small is \cite[Theorem~4.3]{NSV07}; it is stated there for $U\le-\log^2R$, and the range of $T$ close to $R^2/\log R$ needs a small extension. The upper bound for the area follows the argument in
+\cite[Section~8.2]{NSV07}, where $T=R^{2-\delta}$ with a free parameter $\delta\in(0,2]$; the lower bound for $T=R^{2-\delta}$, $0<\delta<1$, is in substance in \cite[Section~9.2]{NSV07}. For the gravitational allocation to Poisson points in
+dimension $d\ge3$ the analogous probabilities were found, up to $R^{o(1)}$ in the exponent, by Chatterjee, Peled, Peres and Romik \cite[Theorem~1.2]{CPPR10}. New as far as we can tell: the bounds in this uniform form (in substance,
+the lower bound for $1<T\le R$ and the range of $T$ close to $R^2/\log R$), and the result on $X_z$.
+
+\smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
+
+\noindent Audit records: \texttt{targets/neighbour-tail-lower/AUDIT.md} for the lower bound $e^{-CN^{7/5}}$;\\
+\texttt{targets/basin-counts-chains/AUDIT.md} for the upper bound;\\
+\texttt{targets/basin-tails/AUDIT.md} for the explicit lower bound and the earlier upper bound;\\
+\texttt{targets/basin-far-area/AUDIT.md} for the remark on the sampled version.\\
+Paper (explicit lower bound and earlier upper bound): Curated by Paata Ivanisvili, \emph{Tails of the number of neighbouring basins for the gradient flow of the Gaussian entire
+function potential} (\texttt{paper/basin-tails/main.pdf}, version~1.2, 14~pp.; paper final, passed two independent paper audits; versions~1.1 and~1.2 add notes on the two better bounds above, which are proved in the next paper).\\
+Paper (both bounds of the partial answer, and the remark on the sampled version): Curated by Paata Ivanisvili, \emph{Tail estimates for the basins of the gradient flow
+of a Gaussian entire function} (\texttt{paper/allocation-tails/main.pdf}, 29~pp.; paper final, passed two independent paper audits).
 
 \begin{thebibliography}{99}
 \bibitem{Ab22} L.~D.~Abreu, \emph{Local maxima of white noise spectrograms and Gaussian entire functions}, J.\ Fourier Anal.\
 Appl.\ \textbf{28} (2022); DOI 10.1007/s00041-022-09979-7; arXiv:2210.06721.
+\bibitem{CPPR10} S.~Chatterjee, R.~Peled, Y.~Peres and D.~Romik, \emph{Phase transitions in gravitational allocation}, Geom.\ Funct.\ Anal.\
+\textbf{20} (2010), no.~4, 870--917; DOI 10.1007/s00039-010-0090-7; arXiv:0903.4647.
 \bibitem{Kr06} M.~Krishnapur, \emph{Overcrowding estimates for zeroes of planar and hyperbolic Gaussian analytic functions},
 J.\ Stat.\ Phys.\ \textbf{124} (2006), 1399--1423; arXiv:math/0510588.
 \bibitem{NSV07} F.~Nazarov, M.~Sodin and A.~Volberg, \emph{Transportation to random zeroes by the gradient flow}, Geom.\

@@ -1,37 +1,62 @@
-# STATUS — paper/energy-chain
+Curated by Paata Ivanisvili
 
-`main.tex` / `main.pdf` (23 pages, author line "Curated by Paata Ivanisvili"): "On Nazarov's $L^\infty$ problem for a forced energy-preserving chain". The paper quotes Nazarov's problem 7 verbatim (Wayback capture of 2008-08-28) and states in the abstract and the introduction that the uniform bound remains open; it presents partial results only. Main theorems: A (existence, uniqueness among locally bounded solutions, positivity, $\sup_j u_j\le\rho(1+\rho t)$, and $1/(1-t)$ for $t<1$), B ($\sup_j u_j(t)\le\min\{1+t,\frac34+\sqrt{\frac9{16}+c_*t}\}$ with $c_*=1.1218706\ldots<1.122$ certified by exact root isolation, interval arithmetic and a Sturm certificate), C (weighted relative-entropy identity with the exact partial-sum identity), D ($u_k\le1+1.2\sqrt{k+5}$ for all time and every forcing, so $u_k\le100$ for $k\le6801$), E (constant forcing, with the cone wording $j\le vt$, $v<c/\ln2$), F ($2^{-k}$-weighted contraction, credited to Barbato–Flandoli–Morandin, with the forcing term and general weights added).
+# STATUS — paper/energy-chain, version 2
 
-Section 6, "Further structural facts", is now an ordinary section; the removal toggle and its scaffolding are gone. It contains the wake lemma, the unweighted contraction under a no-drop condition, the second Lyapunov functional, dam regress and records (constant $U^2/16$), the absence of an orthant order, and the reformulation ML-T. The steps that the blind reconstruction found missing are now written out:
-- C2′ extends the rescaled forcing by 0 past $\tau=QT$ before applying Theorem D, and states the consequence for integers $k$.
-- C4(c) writes out the boundary term at $k=K$ of the truncated weight, absorbed because $\sigma_{K+1}\ge\sigma_{K-1}/2$.
-- C4(d) proves that $u_k'$ is $C^1$ and justifies termwise differentiation; the time-shift argument is kept as a credited remark.
-- C6 uses explicit data in $\{0,1\}$ for both sign cases, assumes no regularity of the $\varphi_j$, and cites the Kamke sign condition.
+Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-The verdicts of `targets/energy-chain/literature.md` are incorporated. A new Section 1.4, "Relation to the literature", replaces the old novelty sentence:
-- **Partially known:** positivity is standard (BFM C. R. 2010, Lemma 2.2; Kiselev–Zlatoš, Proposition 2.2), and the global theory was known for unforced finite-energy data (BFM, Corollary 2.4).
-- **Credited to earlier work:**
-  - Theorem F(b) is due to BFM (the proof of their Theorem 2.1); the C. R. numbering was checked against the published note.
-  - In Theorem C, ratio ½ is the BFM identity and ratio 1 is the $\lambda=1$ form of Cheskidov–Friedlander–Pavlović 2010.
-  - E(a) follows from BFM, and E(d) is the $\lambda=1$ form of the Cheskidov–Friedlander–Pavlović estimate.
-  - Proposition 6.6 is an instance of the Kamke sign condition (Smith 1995).
-- **New as far as we can tell:** B, D and Proposition 6.1, E(b)(c), the variants in Propositions 6.2–6.3, Lemma 6.4 and Proposition 6.5, Proposition 6.7, and the fronts at $\lambda=1$. The fronts are compared with Dombre–Gilson 1998, Mailybaev 2012 and Sprenger et al. 2024. The invariant-region bounds of Barbato–Morandin–Romito 2011 ($\lambda=2^\beta$, $\beta\in(2,\frac52]$) and Barbato–Morandin 2013 ($\beta\ge1$) are contrasted in the introduction.
-- **Bibliography:** Nazarov's note is cited under its web-page title. There are 24 references, all checked against publisher records, DOI metadata, arXiv or the web-archive index.
+- **Title:** A uniform bound for Nazarov's forced energy-preserving chain. 18 pages, 28 references, `amsart`. Merged 22 December 2026, 07:04 PT.
+- **Problem:** N235 (F. Nazarov, "Unsolved problems", problem 7, quoted verbatim in Section 1.1). Answer: yes, with an absolute constant. The value 100 is not proved; the abstract, Section 1.1, the text after Theorem 1 and Section 1.5 say so.
+- **Version 2 replaces version 1** ("On Nazarov's L^∞ problem for a forced energy-preserving chain", 23 pages, final since 6 December 2026). Version 1 was written before the theorem. Its results remain correct; the sentences that call the question open are outdated. It is kept in `version_1/`. There only the acknowledgment sentence (`main.tex`, line 815) was replaced by the present one, and `main.pdf` was rebuilt (md5 before this change: `main.tex` 656042bd6ac81ec66360740bad0f030b, `main.pdf` 14c5b45525200f7b93fed988d51e5096).
+- `AUDIT_paper_1.md`, `AUDIT_paper_2.md` and `code/` belong to version 1 (identical files are in `version_1/`). Of `code/`, only `chain_numerics.py` is used for version 2: front and largest value in Section 13.
 
-Section 8.3 now says, as a heuristic only, that the numerics support stability of the travelling front, with relaxation behind it. Round-4 material (`constructor_D.md`, unaudited) is not included, and the unaudited $U^2/8$ improvement is not used.
+| File | md5 |
+|---|---|
+| `main.tex` (1020 lines) | `8f7fd1f81f1ceb5944294b3ce3d0f0b9` |
+| `main.pdf` (18 pages) | `525ae30683cea41cfc77de9bd5d57fb9` |
+| `AUDIT_paper_v2_1.md` (ACCEPT WITH FIXES; 0 FATAL, 0 MAJOR, 7 MINOR) | `86367106183a37739487435fd856bd19` |
+| `AUDIT_paper_v2_2.md` (ACCEPT WITH FIXES; 0 FATAL, 0 MAJOR, 8 MINOR) | `37a1bf37a212128db5d27974d65fd06d` |
+| `code_audit1_v2/fixes.diff`, `code_audit1_v2/optional.diff` | `e5132a6201413fff2ef70298b055ea42`, `72513dde91ece03009496c6d5929245a` |
+| `code_audit2_v2/fixes.diff`, `code_audit2_v2/optional_windows.diff` | `6575a86b02308d7af0ef73002005b3e2`, `d08ec3feeb8ca3f31a17428665b355b0` |
+| audited draft 1, `main_v2.tex`, `main_v2.pdf` (in the git history: commit `d268581c`) | `328c1e6c087fa19c20bbf808199a7f37`, `3ae9908437ba8d0912d40da8feba0752` |
+| `version_1/main.tex`, `version_1/main.pdf` (with the new acknowledgment sentence) | `c26a9e68c374dc3c6d4405572c6d9d6c`, `4e750d92d13ccd89f64aae38d21286d0` |
 
-Build: three pdflatex runs with no warnings, no undefined references and no overfull boxes; `latexmk -c` has been run. Scripts and outputs are in `code/` (see `code/commands.txt`).
-- Paper audit 1: PASS WITH MINOR REVISIONS (2026-12-06 06:28 PT; R1 l. 178/180: [CFP2] fixes λ = 2^{5/2}, not 'λ > 1'; R2 l. 36: ML-Ψ is a
-  uniform-in-time bound for a window functional, not 'time-averaged'; 9 optional). Paper audit 2: PASS WITH MINOR REVISIONS (R1 as audit 1's R1;
-  R2 l. 806: the 'faster cones' claim for ratios θ < 1/2 is false; M1 as audit 1's R2; M2 l. 147 wording; 5 optional).
-- **Revisions applied, awaiting confirmation by both auditors.** All required and recommended items and the cheap optional items are applied; each item, with the exact change and its line number, is in `REVISIONS.md`. The changes are:
-  - l. 178/180: [CFP2] at λ = 2^{5/2} (the three-dimensional scaling).
-  - Abstract: ML-Ψ is "a uniform-in-time bound for a window functional".
-  - Remark 8.3 rewritten: ratios θ < 1/2 give cone speed at most 2c(1−θ)/ln(1/θ) < c/ln 2, still below 2c.
-  - l. 147: "on the whole region j ≤ ct/ln 2".
-  - Smaller corrections: the ranges credited to Barbato–Morandin and Barbato–Morandin–Romito, H₊ in BFM Corollary 2.4, "for c ≤ 1" where Theorem F is applied with g ≡ c², the root-isolation wording, B = 0.732495…, "appears to be very generous", 6801, script availability, the parameter range of Nazarov's note, and u₅₉(60).
-  - Not applied: the sharper D(b), which the proof already records, and the [Ob] issue number, kept because it agrees with Waleffe's reference list.
-  - Code: `constants_check.py` (the Remark 8.3 rate check) and `identities_sympy.py` (C6 now checks the paper's {0,1} data); outputs regenerated.
-  - Files: `main.tex` md5 `b7029bb41170705fb21bcfc3c0e6a904`; `main.pdf` md5 `230c75d14a48fc22acbbae279a6a9f9b`, 23 pages.
-- Paper audit 1 re-review: **PASS** (2026-12-06 07:05 PT). Paper audit 2 re-review: **PASS** (2026-12-06 07:06 PT).
-- Status: **FINAL** (passed two independent paper audits).
+Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`: no errors, no warnings, no undefined references, no overfull or underfull boxes; auxiliary files removed. The new PDF was read once from the beginning to the end as page images.
+
+## Results, and who has checked what
+
+| Statement | Checks |
+|---|---|
+| **Theorem 1** (0 ≤ u_j(t) ≤ C), **Corollary 2** (scaling, chain on ℤ), Sections 3–9 | hostile audit and blind reconstruction of the target; both paper audits, line by line |
+| **Proposition 3** (ring) | target (recorded on the sheet); both paper audits |
+| Lemma 2.2 (u_k(t) ≤ 1 + 1.2√(k+5); so 100 for k ≤ 6801) | version 1; the new shorter proof: both paper audits |
+| **Proposition 4, Lemma 10.1** (sharp leading term: Σ u_k² ≤ n + C n^{99/100} over n sites) | Found in the hostile audit of the target (`audit_hostile_A.md`, Section 8). **Checked completely by the second paper auditor:** the lemma, and the use in the proof of the present paper. The text of Section 10 was written by the second paper auditor and has had no further reader. Theorem 1 does not depend on it. |
+| Proposition 12.1 (contraction, constant forcing), Proposition 12.2 (u_j(t) ≤ 3/4 + √(9/16 + 2t); so 100 for t ≤ 4925) | Weaker than or equal to statements of version 1. The short proofs were written by the first paper auditor and checked line by line by the second (`code_audit2_v2/complements.py`: identities exact, bounds tested on computed solutions). Theorem 1 does not depend on them. |
+
+## Paper audits and merge
+
+Both audits: every statement of the draft is correct as printed, and every proof is complete. The merge changed no statement and no step of a proof of the draft; it removed Remark 3.2 and Remark 1.1(a) (2n + C n^{99/100}), which Proposition 4 replaces. `REVISIONS.md` lists all changes.
+
+Deviations from the audits (all points are answered; here the text differs from a patch):
+1. "No functional has to be monotone in time, and none is": the wording of audit 2 is used. Audit 1 proposed "The argument does not use a functional that is monotone in time", but (G2) uses that G(−1,·) is monotone.
+2. Volterra lattice: the wording of audit 1 (the invariant sets also exhaust the positive states).
+3. Goodman–Lax: the exact sentence of audit 1 on their scheme; Tadmor's terminology from audit 2.
+4. Audit 1 wanted a note "superseded" at the top of `version_1/STATUS.md`. It is given above instead, because in `version_1/` only the acknowledgment was to be changed.
+5. The long windows have a section of their own (Section 10; Section 9.1 in the patch). `optional_constant_forcing.diff` is not used, because Proposition 12.1(b) contains it.
+
+Not carried over from version 1: the constant 1.12187… instead of 2 in Proposition 12.2 (it gives the value 100 for t ≤ 8779), general weights, convergence on cones as a separate statement, the wake lemma and the other structural facts. They stay in `version_1/`.
+
+## Sources
+
+`targets/energy-chain-2/`: `constructor_A.md` 38b65aa95ec11266d085a15616fd5f90; `audit_hostile_A.md` 08f3613d20568303296cc6770f58ab63 (VALID, no required fixes); `blind_reconstruction_A.md` 12fdbbf1c3dd3078b50d51bb35312176; `AUDIT.md` da9a3481c887d058acffcd994e0d1333. Version 1: `targets/energy-chain/AUDIT.md`.
+
+Two proofs are combined. The frame is the one-scale proof of the constructor. The cone estimate (Proposition 5.1) has the shorter proof of the blind reconstruction (exponential kernel, two-variable function Θ). Its error is C ℓ^{23/25} instead of C ℓ^{82/100}; the later stages only need an exponent below 98/100.
+
+## Checks by computer (evidence, not part of the proofs)
+
+- Identities of Sections 1, 2, 5, 6 and 12: exact, residual 0 (`code_audit1_v2/check_algebra.py`, `code_audit2_v2/identities.py`, `complements.py`). (7.7) with all boundary terms on random states: relative residual at most 3·10⁻¹⁴.
+- Lemma 6.1 for κ from 10¹⁰ to 10⁴⁰: ΛF₁ ≤ 4.8 for b < B (proved: 200); F ≤ 2.02 Λ𝒦b for b ≥ B (proved: 91). Lemma 10.1: `code_audit2_v2/inflow.py`.
+- Section 13: front and largest value: `code/chain_numerics.py`, `code_audit2_v2/random_data.py`; window averages: `targets/energy-chain-2/code_A/window_averages.txt`, `code_audit2_v2/simulate.py`; random initial values: `code_audit2_v2/random_data.txt`.
+
+## Open
+
+An explicit constant of moderate size, for instance 100. For the value 100 only the sites k ≥ 6802 at the times t > 4925 are left (with version 1: t > 8779).

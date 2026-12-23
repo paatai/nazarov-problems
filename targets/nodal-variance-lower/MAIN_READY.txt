@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+Claims (constructor_A.md): for every rotation- and scale-invariant functional F of the random spherical harmonic f_n, Var F(f_n) >= D_F(w)^2 / Int_{SO(3)} (cosh<w,gw> - 1 - <w,gw>^2/2) dg with D_F(w) = E F(f_n+w) - E F(f_n); for zonal w of energy s^2 this is >= n^2 D_F(s)^2/(C s^8 e^{s^2} log n). Consequence: Var N(f_n) >= n^{2-4 eps} if one zonal harmonic of energy <= eps log n changes E N by at least n^{-eps} (hypothesis not proved here). Unconditional bounds: work in progress, constructor_A2.md.
+Time: Monday 21 December 2026, 21:39 PT
+md5 of constructor_A.md: ec43f563a9c4ebbf84c6d77e02f50cb8

@@ -1,0 +1,17 @@
+OK   Lemma A.2: ||T|| <= C n/(tau ell)   largest value of ||T|| tau ell/n = 1.996
+OK   Theorem 7: two quadrant events, 144 cases
+OK   Remark 6.2: J_0(1)>0>J_0(3)
+OK   Corollary 5(iii): Fourier transform   max error 5.6e-17
+OK   Corollary 5(iii): max(1,r^2/8) >= (1+r^2)/9 and 1+(r/2-1)^2 >= r^2/8
+OK   Lemma 8.1: log2 a1 = -17 chi, chi=1
+OK   Lemma 8.3: a1^(5 chi) is the smaller bound, exponent 340 chi^2
+OK   Lemma 8.1: log2 a1 = -17 chi, chi=3/2
+OK   Lemma 8.3: a1^(5 chi) is the smaller bound, exponent 340 chi^2
+OK   Lemma 8.1: log2 a1 = -17 chi, chi=7
+OK   Lemma 8.3: a1^(5 chi) is the smaller bound, exponent 340 chi^2
+OK   Appendix A: Phi_{Kr} <= (1-delta/2) Phi_r in both cases
+OK   Lemma A.8, p=2: angles and sizes
+OK   Lemma A.8, p=10: angles and sizes
+OK   Lemma A.8, p=100: angles and sizes
+OK   Section 4: positive cosine expansion of P_n
+ALL OK

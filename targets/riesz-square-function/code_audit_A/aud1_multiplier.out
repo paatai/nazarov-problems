@@ -1,0 +1,79 @@
+d= 2 s=1.01      worst relative difference 4.57e-25   (6 s)
+d= 2 s=1.5       worst relative difference 7.21e-22   (10 s)
+d= 2 s=1.99      worst relative difference 4.17e-20   (14 s)
+d= 3 s=1.0001    worst relative difference 3.83e-26   (19 s)
+d= 3 s=1.5       worst relative difference 5.87e-25   (25 s)
+d= 3 s=2.0       worst relative difference 1.14e-39   (29 s)
+d= 3 s=2.999     worst relative difference 4.24e-20   (34 s)
+d= 4 s=2.0       worst relative difference 4.28e-26   (38 s)
+d= 4 s=2.5       worst relative difference 5.74e-25   (44 s)
+d= 4 s=3.0       worst relative difference 4.25e-40   (48 s)
+d= 5 s=2.0       worst relative difference 8.8e-40   (52 s)
+d= 5 s=3.0       worst relative difference 5.0e-26   (57 s)
+d= 6 s=3.0       worst relative difference 5.16e-40   (60 s)
+d= 7 s=3.0       worst relative difference 1.67e-30   (65 s)
+d= 8 s=4.0       worst relative difference 2.21e-30   (70 s)
+d= 9 s=4.0       worst relative difference 7.68e-39   (75 s)
+d=10 s=5.0       worst relative difference 3.06e-39   (80 s)
+d=11 s=5.5       worst relative difference 6.82e-34   (85 s)
+d=11 s=5.0       worst relative difference 5.38e-35   (91 s)
+d=12 s=5.0       worst relative difference 2.37e-38   (95 s)
+   non-positive value: d=12 s=6.0 l=0 tau=1.0e-6 b=-7.6152492e-14
+   non-positive value: d=12 s=6.0 l=0 tau=0.001 b=-7.6152301e-8
+   non-positive value: d=12 s=6.0 l=0 tau=0.1 b=-0.00074262764
+   non-positive value: d=12 s=6.0 l=0 tau=0.7 b=-0.0079303624
+d=12 s=6.0       worst relative difference 6.99e-35   (101 s)
+d=12 s=5.35      worst relative difference 8.34e-37   (107 s)
+d=15 s=4.0       worst relative difference 9.92e-36   (113 s)
+   non-positive value: d=16 s=4.0 l=0 tau=1.0e-6 b=-1.2722623e-14
+   non-positive value: d=16 s=4.0 l=0 tau=0.001 b=-1.2722591e-8
+   non-positive value: d=16 s=4.0 l=0 tau=0.1 b=-0.00012403468
+   non-positive value: d=16 s=4.0 l=0 tau=0.7 b=-0.0013559851
+d=16 s=4.0       worst relative difference 7.2e-35   (118 s)
+d=30 s=3.0       worst relative difference 1.95e-31   (122 s)
+   non-positive value: d=30 s=15.0 l=0 tau=1.0e-6 b=-3.8830789e-16
+   non-positive value: d=30 s=15.0 l=0 tau=0.001 b=-3.8830743e-10
+   non-positive value: d=30 s=15.0 l=0 tau=0.1 b=-3.837251e-6
+   non-positive value: d=30 s=15.0 l=0 tau=0.7 b=-0.00011641776
+   non-positive value: d=30 s=15.0 l=0 tau=1.0 b=-0.00016131067
+   non-positive value: d=30 s=15.0 l=0 tau=3.0 b=-9.1477553e-5
+   non-positive value: d=30 s=15.0 l=0 tau=10.0 b=-7.4197991e-7
+   non-positive value: d=30 s=15.0 l=0 tau=30.0 b=-1.2572745e-11
+   non-positive value: d=30 s=15.0 l=1 tau=3.0 b=-1.5836682e-5
+   non-positive value: d=30 s=15.0 l=1 tau=10.0 b=-4.6849099e-7
+   non-positive value: d=30 s=15.0 l=1 tau=30.0 b=-7.9869645e-12
+   non-positive value: d=30 s=15.0 l=2 tau=10.0 b=-2.4471557e-7
+   non-positive value: d=30 s=15.0 l=2 tau=30.0 b=-4.4224074e-12
+   non-positive value: d=30 s=15.0 l=3 tau=10.0 b=-1.0798502e-7
+   non-positive value: d=30 s=15.0 l=3 tau=30.0 b=-1.7639857e-12
+d=30 s=15.0      worst relative difference 1.94e-34   (127 s)
+d= 9 s=3.152422  worst relative difference 7.37e-35   (131 s)
+d=10 s=6.997361  worst relative difference 3.91e-30   (137 s)
+d= 4 s=2.14516   worst relative difference 9.49e-26   (142 s)
+d= 7 s=3.895268  worst relative difference 3.86e-29   (147 s)
+d=12 s=9.913208  worst relative difference 1.96e-25   (152 s)
+d=13 s=11.37141  worst relative difference 2.54e-24   (156 s)
+d= 5 s=3.232644  worst relative difference 1.84e-25   (161 s)
+d=12 s=7.866313  worst relative difference 2.94e-30   (166 s)
+d= 9 s=3.941508  worst relative difference 6.56e-34   (171 s)
+d= 7 s=6.435026  worst relative difference 3.73e-22   (178 s)
+d= 2 s=1.576062  worst relative difference 1.41e-21   (183 s)
+d= 5 s=1.299289  worst relative difference 4.44e-30   (188 s)
+d=12 s=10.01111  worst relative difference 3.22e-25   (194 s)
+   non-positive value: d=12 s=5.45095 l=0 tau=1.0e-6 b=-2.0782511e-14
+   non-positive value: d=12 s=5.45095 l=0 tau=0.001 b=-2.0782384e-8
+   non-positive value: d=12 s=5.45095 l=0 tau=0.1 b=-0.00019529379
+d=12 s=5.450948  worst relative difference 1.89e-36   (200 s)
+closed form against the series (S): 1920 values, worst relative difference 4.24e-20, non-positive values 26
+b_1(0): 3 1.5 0.666666666666667 0.666666666666667
+b_1(0): 4 2.0 1.5707963267949 1.5707963267949
+b_1(0): 11 5.5 2.69878001133167 2.69878001133167
+large tau: 3 1.5 0 7.83321335424 7.83321335822
+large tau: 3 1.5 1 7.83321335071 7.83321335822
+large tau: 3 1.5 5 7.83321330136 7.83321335822
+large tau: 4 2.0 0 56.5486677022 56.5486677646
+large tau: 4 2.0 1 56.5486676598 56.5486677646
+large tau: 4 2.0 5 56.5486672074 56.5486677646
+large tau: 11 5.5 0 742760.201677 742760.217411
+large tau: 11 5.5 1 742760.19852 742760.217411
+large tau: 11 5.5 5 742760.17958 742760.217411

@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+N213, p > 2: PARTIAL / OBSTRUCTION, the conjecture is not settled. Proved: E HNH + D_{2/p}(|H|) >= d E H^2 for tails of level d (H = sgn(f)|f|^{p/2}), which reduces the conjecture to one inequality for nonnegative functions (ED);
+linear rate 2(p-1)/(p^2-2p+2) d for all tails whose modulus is a product function (also on the leaves of a shallow decision tree); K-closedness of tails in (L^2,L^infty) fails exponentially in d, so the route of lead 11 is closed.
+Smallest missing lemma: (ED), sum_j dist(R,R^s P_j)^2 <= C E RNR for all R >= 0 and one s in (0,1); numerically true with C = 1.
+Time: 2026-12-22 03:27 PT
+md5 constructor_A.md: cb1ba6763e1a3de1908dad1b553edf84
+md5 blind_statements_A.md: 7e0578f3fa0f7744c6edfba36da5b980

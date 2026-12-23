@@ -1,0 +1,12 @@
+beta 0.3
+T=  8  |x|<=1.5 sqrt T: weighted mean of ln R -0.0272, weighted sd 0.2219, max dev 0.6299;  sd of ln Z 0.418 | velocity 0.25: mean 0.2014 sd 0.2005
+T= 16  |x|<=1.5 sqrt T: weighted mean of ln R -0.0845, weighted sd 0.1352, max dev 0.4286;  sd of ln Z 0.358 | velocity 0.25: mean 0.1167 sd 0.0961
+T= 32  |x|<=1.5 sqrt T: weighted mean of ln R -0.0983, weighted sd 0.0912, max dev 0.2934;  sd of ln Z 0.361 | velocity 0.25: mean 0.0716 sd 0.0595
+T= 64  |x|<=1.5 sqrt T: weighted mean of ln R -0.1002, weighted sd 0.0691, max dev 0.2332;  sd of ln Z 0.366 | velocity 0.25: mean 0.0499 sd 0.0526
+T=128  |x|<=1.5 sqrt T: weighted mean of ln R -0.1021, weighted sd 0.0525, max dev 0.1609;  sd of ln Z 0.370 | velocity 0.25: mean 0.0500 sd 0.0373
+beta 0.6
+T=  8  |x|<=1.5 sqrt T: weighted mean of ln R -0.1345, weighted sd 0.4351, max dev 1.4507;  sd of ln Z 0.845 | velocity 0.25: mean 0.3791 sd 0.3860
+T= 16  |x|<=1.5 sqrt T: weighted mean of ln R -0.2123, weighted sd 0.2879, max dev 0.8598;  sd of ln Z 0.760 | velocity 0.25: mean 0.1951 sd 0.2189
+T= 32  |x|<=1.5 sqrt T: weighted mean of ln R -0.2416, weighted sd 0.1965, max dev 0.5775;  sd of ln Z 0.742 | velocity 0.25: mean 0.0866 sd 0.1451
+T= 64  |x|<=1.5 sqrt T: weighted mean of ln R -0.2454, weighted sd 0.1596, max dev 0.4794;  sd of ln Z 0.756 | velocity 0.25: mean 0.0338 sd 0.1180
+T=128  |x|<=1.5 sqrt T: weighted mean of ln R -0.2584, weighted sd 0.1231, max dev 0.3962;  sd of ln Z 0.774 | velocity 0.25: mean 0.0296 sd 0.0825

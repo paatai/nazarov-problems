@@ -1,0 +1,12 @@
+Curated by Paata Ivanisvili
+
+MAIN READY (second part), 12:57 PT, 22 December 2026. Complete, re-read once as a hostile referee, not audited.
+Claim A: for every d >= 2 there is q_0(d) > 0 such that (Sat) holds for site percolation in Z^d with closed density 0 < q <= q_0(d): P(1 <= N_n <= 2^{delta n}) <= e^{-delta n}. The confined case is included.
+Claim B: with the verified equivalence S14': the full conjecture of N210 in every dimension d >= 2 for every finite law with P(max) >= 1-q_0(d).
+Claim C (deterministic lemmas): exact surgery (Lemma 4.1), no large empty ball without bumps and free turns (Lemma 5.1), a place at a flat face (Lemma 5.2).
+Not covered: d >= 3 with p_c <= P(max) < 1-q_0(d). No value of q_0(d) is claimed.
+Supersedes the weaker Theorem 1(b) and Corollary 2 of constructor_A.md.
+Tests (evidence only): code_A/surgery_test.py, surgery_test.txt.
+md5 of constructor_A2.md: 715ce314a25120b5c0987390402833e8
+md5 of blind_statements_A2.md: 031bdd7426ce8759517f45472a1aebee
+md5 of blind_hints_A2.md: 5579f9298b35458fe434dd40c832ec01

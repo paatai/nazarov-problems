@@ -1,0 +1,10 @@
+(1) cones over (cos a cos th, cos a sin th, sin a cos m th, sin a sin m th)
+   alpha=0.6 m=2: int B = -8.31e-07 (int |B| = 13.922);  J/|link| = 2.85128026   (n-1)(u(w)-u(0)) = 2.85128876
+   alpha=1.0 m=2: int B = -1.30e-06 (int |B| = 16.681);  J/|link| = 4.54404730   (n-1)(u(w)-u(0)) = 4.54406089
+   alpha=0.7 m=3: int B = -1.77e-06 (int |B| = 16.430);  J/|link| = 6.52241153   (n-1)(u(w)-u(0)) = 6.52243027
+   alpha=0.9 m=5: int B = -2.64e-06 (int |B| = 31.394);  J/|link| = 14.61543366   (n-1)(u(w)-u(0)) = 14.61546074
+(2) Kowalski-Preiss cone: C_1(x,s) constant, and (n-1)kappa/|x| = (n+1) int |(x-y).nu|^2 rho^-6 + H.grad U
+   |x|=1.0 s=1.0: C_1=9.86960403  kappa=0.00000025  2kappa/|x|=0.00000050   4 I_2 + H.grad U = -0.00000000
+   |x|=1.0 s=0.5: C_1=9.86960421  kappa=0.00000011  2kappa/|x|=0.00000022   4 I_2 + H.grad U = -0.00000000
+   |x|=2.0 s=0.7: C_1=9.86960427  kappa=0.00000009  2kappa/|x|=0.00000009   4 I_2 + H.grad U = -0.00000000
+   |x|=0.5 s=1.0: C_1=9.86960365  kappa=0.00000081  2kappa/|x|=0.00000324   4 I_2 + H.grad U = -0.00000000

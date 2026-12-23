@@ -1,0 +1,3 @@
+l=0.0: peaks per unit square, frequency of k=1..7: [58, 0, 0, 0, 0, 0, 0] (of 4860 squares), mean 0.0119
+l=1.0: peaks per unit square, frequency of k=1..7: [171, 0, 0, 0, 0, 0, 0] (of 4860 squares), mean 0.0352
+exit 0

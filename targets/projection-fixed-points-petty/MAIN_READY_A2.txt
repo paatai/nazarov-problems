@@ -1,0 +1,16 @@
+Curated by Paata Ivanisvili
+
+Target projection-fixed-points-petty (N108, d = 3), report 2. Ready: 22 December 2026, 09:49 PT.
+constructor_A2.md is self-contained and replaces constructor_A.md for the main statement:
+  Theorem A: every prism (parallelepipeds included) has a Banach-Mazur neighbourhood in which every solution of Pi^2K = cK is a prism. Section 3: short proof for bases that are not parallelograms; Sections 4-9: parallelepipeds.
+  Theorem B: absolute eps0, delta0 > 0: a solution that is not a prism has distance >= 1+eps0 from all prisms, and c <= (8-delta0)|K|.
+  Corollary (uses the ninth pass): modulo GL(3) the solutions that are neither ellipsoids nor prisms form a compact set (possibly empty).
+  Lemma 1: 8|K|^2-|Pi K| = (64/9) times an explicit nonnegative sixfold integral. Lemma 2: variation identity at a solution.
+Quoted facts: eighth pass (S_K, S_{Pi K} vanish on great circles for solutions that are not prisms); equality case of Saroglou's bound c <= 8|K|; ninth pass (corollary only).
+Not claimed: that the compact set is empty (classification).
+constructor_A2.md md5: a6840e797ab2e42f4f05b40ed6965c6c
+blind_statements_A2.md md5: 41446eab4cee3fcee13bb52d81468c77
+
+Wording and credits (constructor_A2.md itself is not changed, because it may be under audit):
+1. "Isolated" in the title and in the corollary means: every solution close to a prism is a prism (prisms over neighbouring bases are solutions, too).
+2. The four-fold formula for h_{Pi^2K} and the reduction of Pi^2K in 8|K|K to an inequality for four vectors are in Saroglou, arXiv:1409.4347, (12), (15), Lemma 4.1. Lemma 1 adds the exact remainder and its integral.

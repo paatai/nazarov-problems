@@ -1,0 +1,5 @@
+1. Theorem 6(a): 400 exact cases, violations 0, strict in 338 cases with J != {0,...,k-1}
+2. Proposition 8.1: Delta positive definite on {1,...,12}: {'1/100': True, '1/2': True, '3': True, '20': True, '90': True}
+3. Theorem 6(b): 400 cases (d <= 5), violations 0, largest log cost^2/log D^2 = 1.0, equality for d = 1 and K != {1..n}: 0
+4. g_z against Gamma(1-z)U(1-z,1,-t): rel. error 6.62e-23; min Im N on the real line 3.815e-13, in the upper half-plane 0.004342; V_x increasing: True
+5. k = 7: 29/30, 29/15, 32/5, 128/15, 383/30, 10 ; smallest number for k <= 6: 492/5 > 98: True

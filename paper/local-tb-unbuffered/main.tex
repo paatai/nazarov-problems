@@ -1,0 +1,1293 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{tikz}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The local Tb theorem without buffer: the sharp range of exponents},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{quoted}{Theorem}
+\renewcommand{\thequoted}{\Alph{quoted}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=2em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\bu}{\mathbf{u}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\e}{\mathsf{e}}
+\newcommand{\he}{\hat{\mathsf{e}}}
+\newcommand{\av}[2]{\langle #1\rangle_{#2}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\aS}{S}
+\newcommand{\aZ}{Z}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\inter}{int}
+
+\begin{document}
+
+\title[The local $Tb$ theorem without buffer]{The local $Tb$ theorem without buffer:\\ the sharp range of exponents}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42B20; Secondary 42B25, 60G42}
+\keywords{Local $Tb$ theorem, singular integral, Calder\'on--Zygmund operator, accretive system, testing condition, Hofmann's problem, stopped random walk}
+
+\begin{abstract}
+Hyt\"onen and Nazarov proved that a singular integral operator $T$ is bounded on $L^2(\R^d)$ if every dyadic cube $Q$ supports two functions $b^1_Q$ and $b^2_Q$ of mean one such that $b^1_Q$, $b^2_Q$, $Tb^1_Q$ and $T^*b^2_Q$ are bounded, in the normalized sense, in $L^p(Q)$, $L^q(Q)$, $L^{q'}(2Q)$ and $L^{p'}(2Q)$; here $p,q\in(1,\infty)$ are arbitrary. In the original problem of Hofmann the last two conditions are assumed on $Q$ only. We show that these weaker conditions are sufficient for all $p,q$ if $d\le2$, and that for $d\ge3$ they are sufficient if and only if $\frac1p+\frac1q\le\frac d{d-1}$. For the positive part we multiply the test functions by cut-offs that do not vary where the test functions are concentrated. For $d\ge3$ and $\frac1p+\frac1q>\frac d{d-1}$ we construct kernels with uniform standard estimates and uniform test functions, but with arbitrarily large norms. The coarse part of these operators comes from a stopped random walk. The fine part carries the large values of $Tb^1_Q$ out of $Q$ along chains of small balls; this is possible because a curve has codimension $d-1$. If $p,q<2$, the test functions can be given on all cubes. We also show that, in every dimension, the conditions $b_Q,\one_QTb_Q,\one_QT^*b_Q\in L^s$ do not imply boundedness if $s<2$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question}
+Let $d\ge1$, and let $K$ be a \emph{standard kernel} on $\R^d$. This means that there are $\alpha\in(0,1]$ and $C_K<\infty$ with
+\begin{gather}
+|K(x,y)|\le\frac{C_K}{|x-y|^d}\qquad(x\ne y),\label{eq:size}\\
+|K(x,y)-K(x',y)|+|K(y,x)-K(y,x')|\le C_K\frac{|x-x'|^\alpha}{|x-y|^{d+\alpha}}\qquad\bigl(|x-x'|<\tfrac12|x-y|\bigr).\label{eq:smooth}
+\end{gather}
+As in \cite{HN}, we assume that $K$ is also bounded, but only qualitatively: the number $\sup|K|$ enters no estimate. For integrable $f$ with bounded support let
+\[
+Tf(x)=\int_{\R^d}K(x,y)f(y)\,dy,
+\]
+and let $T^*$ be the operator with the kernel $K(y,x)$. All cubes have sides parallel to the axes. We write $\ell(Q)$ for the side length of $Q$, $\lambda Q$ for the concentric cube with side length $\lambda\ell(Q)$, $\av fQ=|Q|^{-1}\int_Qf$, and $\cD$ for the family of the standard dyadic cubes. As usual, $p'=p/(p-1)$.
+
+Let $p,u\in(1,\infty)$. A \emph{$(p,u)$-accretive system} for $T$ with constant $C_1$ is a family of functions $b_Q$, $Q\in\cD$, such that
+\begin{equation}\label{eq:system}
+\supp b_Q\subset Q,\qquad\av{b_Q}Q=1,\qquad\|b_Q\|_{L^p}\le C_1|Q|^{1/p},\qquad\|\one_QTb_Q\|_{L^u}\le C_1|Q|^{1/u}.
+\end{equation}
+The system is called \emph{buffered} if the last condition is replaced by the stronger condition $\|\one_{2Q}Tb_Q\|_{L^u}\le C_1|Q|^{1/u}$. These definitions are taken from \cite[Definition~2.3]{HN}. Page and theorem numbers of \cite{HN} refer to version~2 of the arXiv paper, unless we say otherwise.
+
+\begin{quoted}[Hyt\"onen and Nazarov {\cite[Theorem~2.10]{HN}}]\label{thm:HN1}
+Let $p,q\in(1,\infty)$. Suppose that $T$ has a buffered $(p,q')$-accretive system and $T^*$ has a buffered $(q,p')$-accretive system, both with constant $C_1$. Then $\|T\|_{L^2\to L^2}\le C(d,\alpha,p,q,C_K,C_1)$.
+\end{quoted}
+
+This is a solution, with a buffer, of a problem which Hofmann posed in 2008 \cite[Section~3.3.1]{Ho2}; see \cite[p.~2]{HN}. In Hofmann's problem the systems are not buffered: for all $Q$ one only has
+\begin{equation}\label{eq:H}
+b^1_Q\in L^p,\qquad b^2_Q\in L^q,\qquad\one_QTb^1_Q\in L^{q'},\qquad\one_QT^*b^2_Q\in L^{p'}
+\end{equation}
+with the normalization of \eqref{eq:system}. If $\frac1p+\frac1q\le1$, then such systems are buffered automatically, by Hardy's inequality \cite[Remark~2.11]{HN}. For the other exponents the question was left open. In the first version of \cite{HN} the authors write, after the theorem which is Theorem~\ref{thm:HN1} here \cite[arXiv version~1, Remark~2.10, p.~3]{HN}:
+\begin{quote}
+Whether one can remove the word `buffered' from Theorem 2.9 for general exponents remains open.
+\end{quote}
+In the final version the remark ends with the sentence ``Our argument still requires the buffering for general exponents'' \cite[Remark~2.11, p.~4]{HN}. We answer this question for all $d$, $p$ and $q$.
+
+\subsection{Results}
+
+\begin{theorem}\label{thm:pos}
+Let $d\ge1$ and $p,q\in(1,\infty)$. If $d\ge3$, assume in addition that
+\begin{equation}\label{eq:range}
+\frac1p+\frac1q\le\frac d{d-1}.
+\end{equation}
+\begin{enumerate}
+\item[(a)] Let $K$ be a bounded standard kernel. Suppose that $T$ has a $(p,q')$-accretive system and $T^*$ has a $(q,p')$-accretive system, both with constant $C_1$ and not necessarily buffered. Then $\|T\|_{L^2\to L^2}\le C$, where $C=C(d,\alpha,p,q,C_K,C_1)$.
+\item[(b)] Let $K$ be a standard kernel, not necessarily bounded, let $\eps>0$ and $T_\eps f(x)=\int_{|x-y|>\eps}K(x,y)f(y)\,dy$. Suppose that $T_\eps$ has a $(p,q')$-accretive system and $(T_\eps)^*$ has a $(q,p')$-accretive system, both with constant $C_1$ and not necessarily buffered. Then $\|T_\eps\|_{L^2\to L^2}\le C$, where $C=C(d,\alpha,p,q,C_K,C_1)$ does not depend on $\eps$.
+\end{enumerate}
+\end{theorem}
+
+So for $d=1$ and $d=2$ the buffer is not needed, whatever the exponents are. For $d\ge3$ the condition \eqref{eq:range} cannot be weakened.
+
+\begin{theorem}\label{thm:neg}
+Let $d\ge3$, and let $p,q\in(1,\infty)$ satisfy $\frac1p+\frac1q>\frac d{d-1}$. There is a constant $C=C(d,p,q)$ with the following property. For every $M<\infty$ there is a real kernel $K\in C_c^\infty(\R^d\times\R^d)$ with
+\begin{equation}\label{eq:kernel}
+|K(x,y)|\le\frac C{|x-y|^d},\qquad|\nabla_xK(x,y)|+|\nabla_yK(x,y)|\le\frac C{|x-y|^{d+1}}\qquad(x\ne y),
+\end{equation}
+such that $T$ has a $(p,q')$-accretive system and $T^*$ has a $(q,p')$-accretive system, both with constant $C$, but $\|T\|_{L^2\to L^2}\ge M$.
+
+If $p,q<2$, then the functions $b^1_Q$ and $b^2_Q$ with these properties can be given for \emph{every} cube $Q\subset\R^d$, not only for the dyadic ones. For $d=3$ the hypothesis implies that $p,q<2$.
+\end{theorem}
+
+By \eqref{eq:kernel}, $K$ satisfies \eqref{eq:smooth} for every $\alpha\in(0,1]$, with a constant that depends only on $d,p,q$. The two theorems answer the question. The proof of Theorem~\ref{thm:neg} gives more: for every $u<\infty$ one can also achieve that $\int_Q|Tb^1_Q|^u+\int_Q|T^*b^2_Q|^u\le C|Q|$, where $C$ depends on $d,p,q$ and $u$. So a stronger testing condition on $Q$ does not replace the buffer.
+
+\begin{corollary}\label{cor:answer}
+Let $d\ge1$ and $p,q\in(1,\infty)$. Theorem~\ref{thm:HN1} remains true without the word ``buffered'' if and only if $d\le2$ or $\frac1p+\frac1q\le\frac d{d-1}$.
+\end{corollary}
+
+The kernels of Theorem~\ref{thm:neg} can be combined into one operator.
+
+\begin{corollary}\label{cor:one}
+Let $d\ge3$, $p,q\in(1,\infty)$ and $\frac1p+\frac1q>\frac d{d-1}$. There is a standard kernel $K\in C^\infty(\R^d\times\R^d)$ with $|K|\le1$ such that $T$ has a $(p,q')$-accretive system and $T^*$ has a $(q,p')$-accretive system, but $T$ is not bounded on $L^2(\R^d)$. If $p,q<2$, the functions of the two systems can be given for every cube.
+\end{corollary}
+
+The coarse part of the operators in Theorem~\ref{thm:neg} is of interest by itself. It exists in every dimension.
+
+\begin{theorem}\label{thm:ss}
+Let $d\ge1$ and $1<s<2$. There is a constant $C=C(d,s)$ such that for every $M<\infty$ there are a real kernel $K\in C_c^\infty(\R^d\times\R^d)$ with \eqref{eq:kernel} and $K(x,y)=K(y,x)$, and for every cube $Q\subset\R^d$ a function $b_Q$ with
+\[
+\supp b_Q\subset Q,\qquad\av{b_Q}Q=1,\qquad\|b_Q\|_{L^s}\le C|Q|^{1/s},\qquad\|\one_QTb_Q\|_{L^s}\le C|Q|^{1/s},
+\]
+but $\|T\|_{L^2\to L^2}\ge M$.
+\end{theorem}
+
+So $(s,s)$-accretive systems for $T$ and $T^*$ do not imply boundedness if $s<2$. A buffer does not help here: by Hardy's inequality \cite[Remark~2.11]{HN} all $(s,s)$-accretive systems are buffered. For $s\ge2$ they do imply boundedness, by Theorem~\ref{thm:HN1}: then $s\ge s'$, so these systems are $(s,s')$-accretive systems, which are buffered automatically. If $T$ and $T^*$ are replaced by their maximal truncations, then $(s,s)$-systems are sufficient for every $s>1$; this is the main theorem of \cite{HN}, see Theorem~\ref{thm:HN2} below.
+
+\subsection{What was known}\label{ss:known}
+Local $Tb$ theorems go back to Christ \cite{Ch}; see \cite{NTV} for test functions in $L^\infty$ with images in BMO. For perfect dyadic operators the conditions \eqref{eq:H} are sufficient for all exponents, by a theorem of Auscher, Hofmann, Muscalu, Tao and Thiele \cite[Theorem~6.8 and the remarks after its proof]{AHMTT}, which they write down in dimension one. They remark that the dual exponents are necessary to control expressions like $\int b^2_Q\,Tb^1_Q$; compare Theorem~\ref{thm:ss}. For singular integrals and $\frac1p+\frac1q\le1$ the conditions \eqref{eq:H} are sufficient by a theorem of Auscher and Yang \cite{AY}, which was preceded by \cite{Ho1}; direct proofs are due to Auscher and Routin \cite{AR} and to Lacey and V\"ah\"akangas \cite{LV2}. For $\frac1p+\frac1q>1$ Auscher and Routin \cite[Theorem~3.1]{AR} assume the buffered conditions and two further conditions. They wrote ``we think that the statement proposed in \cite{Ho2} is not correct for exponents close to $1$, due to the inapplicability of Hardy inequalities, without a further hypothesis'' \cite[arXiv version~2, p.~2]{AR}. We see that this is so for $d\ge3$, but not for $d\le2$.
+
+The first results without buffer beyond duality are due to Martikainen, Mourgoglou and Tolsa \cite{MMT}. They proved Cotlar inequalities for $T$ and $T^*$ that do not need the buffer if
+\begin{equation}\label{eq:MMT}
+p,q\in(1,2],\qquad\frac1p+\frac1q<1+\frac1{d\max\{p,q\}},
+\end{equation}
+and a local $Tb$ theorem in this range for antisymmetric kernels, where $p=q$ \cite[Theorems~3.1 and~4.6]{MMT}. In an unrefereed preprint Merlo, Mourgoglou and Puliatti \cite[Corollary~1.5]{MMP} removed the antisymmetry. In both papers the Lebesgue measure is replaced by more general measures with growth of degree $n$, with $n$ instead of $d$ in \eqref{eq:MMT}, and the testing conditions are assumed for all truncations $T_\eps$ with the same test functions. For $d=1$ the range \eqref{eq:MMT} consists of all $p,q\in(1,2]$. For $d\ge2$ it is a proper part of the range in Theorem~\ref{thm:pos}, because $\frac1{d\max\{p,q\}}<\frac1{d-1}$. In \cite[p.~10]{MMP} the authors say that they do not know whether the theorem without buffer holds in their generality in the full range of exponents. A preprint that claimed boundedness for $(s,s)$-accretive systems, $1<s<\infty$, was withdrawn \cite{LV}; by Theorem~\ref{thm:ss} there is no such theorem for $s<2$.
+
+As far as we know, Theorems~\ref{thm:pos}, \ref{thm:neg} and~\ref{thm:ss} are new. The proof of Theorem~\ref{thm:pos} is short, because we use the two theorems of Hyt\"onen and Nazarov.
+
+\subsection{The ideas of the proofs}\label{ss:ideas}
+\emph{Theorem~\ref{thm:pos}.} Let $b=b^1_Q$, and let $0\le\varphi\le1$ be a cut-off function that vanishes outside $Q$. Then
+\[
+T(\varphi b)(x)=\varphi(x)\,Tb(x)+\int_QK(x,y)(\varphi(y)-\varphi(x))\,b(y)\,dy .
+\]
+In the first term only the values of $Tb$ on $Q$ matter. So $\varphi b$, divided by its mean, is a \emph{buffered} test function if we can estimate the last integral. If $\varphi$ is a Lipschitz function that does not depend on $b$, then we have to estimate a fractional integral of order one of $|b|$ in $\R^d$, and this works for $\frac1p+\frac1q\le1+\frac1d$. We do better with a cut-off $\varphi(x)=\prod_j\varphi_j(x_j)$ that depends on $b$: the factor $\varphi_j$ is constant on those intervals for which $b$ is concentrated near the hyperplanes $x_j=\mathrm{const}$. Then we need a fractional integral of order one in $\R^{d-1}$ only, and $1+\frac1d$ is replaced by $1+\frac1{d-1}$. The worst case is a function $b$ that is concentrated along a curve which connects the middle of $Q$ with the boundary.
+
+\emph{Theorem~\ref{thm:neg}.} This worst case is realized by the counterexample. Let first $p,q<2$ and $s=\max\{p,q\}$. We write $T=\aS+\aZ$. The operator $\aS$ is the operator of Theorem~\ref{thm:ss}. It is a sum of averaging operators at very different scales, whose coefficients follow a random walk. The walk goes away as far as we like, but most of its paths come back. This makes $\|\aS\|$ large, although there are functions $g_Q$ of mean one such that $g_Q$ and $A_Q\approx\aS g_Q$ are bounded in $L^s$. For $s<2$ this is not a contradiction, since a product of two functions in $L^s$ need not be integrable.
+
+The operator $\aZ$ is bounded and lives at much smaller scales. It has to cancel the surplus $A_Q$ of $\aS g_Q$ on $Q$. We divide $Q$ into tiny cells. In every cell the surplus is collected in a small ball, and then it is carried out of $Q$ along a chain of still smaller balls of radius $\rho$ on a curve. On the chain the test functions $b^1_Q$ and $b^2_Q$ are large, of the size $\rho^{-\kappa}$ and $\rho^{-\kappa'}$. This costs nothing in $L^p$ and $L^q$ if $\kappa<\frac{d-1}p$ and $\kappa'<\frac{d-1}q$, because the chain is the $\rho$-neighbourhood of a curve. A kernel of the size $\rho^{-d}$ can carry the surplus from one ball to the next one if $\kappa+\kappa'\ge d$. Such $\kappa$ and $\kappa'$ exist if and only if $(d-1)(\frac1p+\frac1q)>d$. The chain leaves $Q$, and the surplus is unloaded outside $Q$, where $Tb^1_Q$ is not tested. In dimension $d\ge3$ the chains of the different cells need not cross.
+
+If $p<2\le q$, two different surpluses $\aS g_Q$ and $\aS^*h_Q$ have to be controlled, one of them in $L^q$. For this purpose the walk gets additional steps, and at the exits from $Q$ some amount has to be exchanged between the chains of different cells (Section~\ref{s:all}).
+
+\subsection{What we do not treat}\label{ss:open}
+Theorem~\ref{thm:neg} concerns the problem in the form of \cite{HN}: one operator with a qualitatively bounded kernel, and bounds that do not depend on the size of the kernel. For $d\ge3$ and $\frac1p+\frac1q>\frac d{d-1}$ we do not treat the following three cases.
+\begin{enumerate}
+\item[(i)] The testing conditions hold for all truncations $T_\eps$, uniformly in $\eps$ and with the same test functions, as in \cite{MMT,MMP}. In our examples this is not so, see Section~\ref{ss:trunc}.
+\item[(ii)] The kernel is antisymmetric.
+\item[(iii)] $\max\{p,q\}\ge2$, and the test functions are given on all cubes. This case occurs only for $d\ge4$.
+\end{enumerate}
+The positive result covers (i)--(iii) in the range \eqref{eq:range}. We also do not treat measures other than the Lebesgue measure.
+
+\subsection{Organization and notation}
+Section~\ref{s:pos} contains the proof of Theorem~\ref{thm:pos}. The other sections do not depend on it. Section~\ref{s:walk} treats the random walk, Section~\ref{s:coarse} the operator $\aS$ and Section~\ref{s:fine} the operator $\aZ$. In Section~\ref{s:small} we list the order of all choices and prove Theorem~\ref{thm:neg} for $p,q<2$ and dyadic cubes; Section~\ref{s:all} contains the changes for the other exponents. In Section~\ref{s:cubes} we prove Theorem~\ref{thm:ss} and the part of Theorem~\ref{thm:neg} about all cubes, and in Section~\ref{s:cons} Corollary~\ref{cor:one}.
+
+We write $\ip fg=\int fg$. The letters $C$ and $c$ denote positive constants which may change from line to line. In Sections~\ref{s:walk}--\ref{s:cubes} they depend only on $d$, $p$, $q$ (and on some fixed smooth functions), and on no other parameter of the construction. For a kernel $K$ let $T_K$ be the operator with this kernel; its transpose $T_K^*$ has the kernel $K(y,x)$. The unit vectors of the coordinate axes are $\bu_1,\dots,\bu_d$.
+
+\section{The positive result}\label{s:pos}
+
+\subsection{Cut-offs}
+We first show what a cut-off has to satisfy. In the next lemma the kernel need not be smooth.
+
+\begin{lemma}\label{lem:buffer}
+Let $p,u\in(1,\infty)$ and $C_1\ge1$. Let $k$ be a bounded measurable kernel with $|k(x,y)|\le C_K|x-y|^{-d}$, and let $Q$ be a cube. Suppose that
+\[
+\supp b\subset Q,\qquad\av bQ=1,\qquad\|b\|_{L^p}\le C_1|Q|^{1/p},\qquad\|\one_QT_kb\|_{L^u}\le C_1|Q|^{1/u}.
+\]
+Let $\varphi\colon\R^d\to[0,1]$ be a measurable function with $\varphi=0$ outside $Q$ and $|\{x\in Q:\varphi(x)\ne1\}|\le(2C_1)^{-p'}|Q|$, and put
+\begin{equation}\label{eq:E}
+E(x)=\int_Q\frac{|\varphi(x)-\varphi(y)|}{|x-y|^d}\,|b(y)|\,dy .
+\end{equation}
+If $\|E\|_{L^u(2Q)}\le C_2|Q|^{1/u}$, then $\tilde b=\varphi b/\av{\varphi b}Q$ satisfies
+\[
+\supp\tilde b\subset Q,\qquad\av{\tilde b}Q=1,\qquad|\tilde b|\le2|b|,\qquad\|\one_{2Q}T_k\tilde b\|_{L^u}\le2(C_1+C_KC_2)|Q|^{1/u}.
+\]
+\end{lemma}
+
+\begin{proof}
+By H\"older's inequality $|1-\av{\varphi b}Q|\le|Q|^{-1}\int_Q(1-\varphi)|b|\le C_1\bigl((2C_1)^{-p'}\bigr)^{1/p'}=\frac12$. So $\tilde b$ is well defined, and $|\tilde b|\le2|b|$. All integrals converge absolutely. Hence
+\[
+T_k(\varphi b)(x)=\varphi(x)\,T_kb(x)+\int_Qk(x,y)(\varphi(y)-\varphi(x))\,b(y)\,dy .
+\]
+The first term is at most $\one_Q|T_kb|$ in modulus, because $\varphi=0$ outside $Q$. The second one is at most $C_KE(x)$.
+\end{proof}
+
+\begin{proposition}\label{prop:cut}
+Let $p,u\in(1,\infty)$, $0<\vartheta<\frac14$ and $C_1\ge1$. If $d\ge3$, let also $\frac1u\ge\frac1p-\frac1{d-1}$. Let $Q$ be a cube, $b\in L^p$, $\supp b\subset Q$ and $\|b\|_{L^p}\le C_1|Q|^{1/p}$. Then there is a measurable function $\varphi\colon\R^d\to[0,1]$ with $\varphi=0$ outside $Q$ and $|\{x\in Q:\varphi(x)\ne1\}|\le2d\vartheta|Q|$ such that the function \eqref{eq:E} satisfies $\|E\|_{L^u(2Q)}\le C(d,p,u,\vartheta,C_1)|Q|^{1/u}$.
+\end{proposition}
+
+\begin{proof}
+The statement is invariant under translations and dilations, so let $Q=[0,1]^d$. In this proof the constants $C$ may depend on $d,p,u,\vartheta,C_1$.
+
+Let $d=1$, and let $\varphi(x)=\min\{1,\dist(x,Q^c)/\vartheta\}$. Then $E\le\vartheta^{-1}\int_Q|b|\le C$.
+
+Let $d\ge2$. We put $\varphi(x)=\prod_{j=1}^d\varphi_j(x_j)$. We define $\varphi_1$; the other factors are defined in the same way. Let us write $x=(\xi,x')$ and $y=(t,y')$ with $\xi,t\in\R$ and $x',y'\in\R^{d-1}$, and let
+\[
+b^*(\xi,y')=\sup_{h>0}\frac1{2h}\int_{\xi-h}^{\xi+h}|b(t,y')|\,dt,\qquad m(\xi)=\|b^*(\xi,\cdot)\|_{L^p(\R^{d-1})}.
+\]
+By the maximal theorem on lines, $\|m\|_{L^p(\R)}\le C$. For almost every $y'$ the function $b^*(\cdot,y')$ is lower semicontinuous, as a supremum of continuous functions. So $m$ is lower semicontinuous by Fatou's lemma. Hence there is a number $\lambda\le C$ such that the open set $O=\{m>\lambda\}$ has measure at most $\vartheta/2$. We define $\varphi_1=0$ outside $[0,1]$ and
+\[
+\varphi_1(\xi)=\min\Bigl\{1,\ \frac2\vartheta\bigl|[0,\xi]\setminus O\bigr|,\ \frac2\vartheta\bigl|[\xi,1]\setminus O\bigr|\Bigr\}\qquad(0\le\xi\le1).
+\]
+Then $\varphi_1=1$ on $[\vartheta,1-\vartheta]$, so $|\{x\in Q:\varphi(x)\ne1\}|\le1-(1-2\vartheta)^d\le2d\vartheta$. Moreover
+\begin{equation}\label{eq:lip}
+|\varphi_1(\xi)-\varphi_1(t)|\le\frac2\vartheta\bigl|[\xi,t]\setminus O\bigr|\le\frac2\vartheta|\xi-t|\qquad(\xi<t).
+\end{equation}
+In particular $\varphi_1$ is constant on the closure of every component of $O$.
+
+Since $|\varphi(x)-\varphi(y)|\le\sum_j|\varphi_j(x_j)-\varphi_j(y_j)|$, it is enough to estimate
+\[
+E_1(x)=\int_Q\frac{|\varphi_1(\xi)-\varphi_1(t)|}{|x-y|^d}\,|b(y)|\,dy
+\]
+on $2Q=[-\frac12,\frac32]^d$. Let first $\xi\in[-1,2]\setminus O$. With $r=|x'-y'|$ we have, by \eqref{eq:lip},
+\[
+\frac{|\varphi_1(\xi)-\varphi_1(t)|}{|x-y|^d}\le C(|\xi-t|+r)^{1-d}.
+\]
+The right side is an even function of $\xi-t$ that decreases in $|\xi-t|$. Its integral over $|\xi-t|\le2$ is at most $Ck(r)$, where $k(r)=r^{2-d}$ if $d\ge3$ and $k(r)=1+\log^+\frac1r$ if $d=2$. So
+\[
+E_1(\xi,x')\le C\int_{[0,1]^{d-1}}k(|x'-y'|)\,b^*(\xi,y')\,dy' .
+\]
+We claim that
+\begin{equation}\label{eq:slice}
+\|E_1(\xi,\cdot)\|_{L^u([-\frac12,\frac32]^{d-1})}\le C\,m(\xi)\le C\lambda\le C\qquad(\xi\in[-1,2]\setminus O).
+\end{equation}
+Let $d\ge3$. Then the integral is a fractional integral of order one in $\R^{d-1}$. Choose $p_1\in(1,p]$ with $p_1<d-1$ and $\frac1u\ge\frac1{p_1}-\frac1{d-1}=:\frac1w$; we can take $p_1=p$ if $p<d-1$, and $p_1$ close to $d-1$ otherwise, because $u<\infty$. The Hardy--Littlewood--Sobolev inequality gives the bound from $L^{p_1}$ to $L^w$, and \eqref{eq:slice} follows with H\"older's inequality on the bounded sets $[0,1]^{d-1}$ and $[-\frac12,\frac32]^{d-1}$. Let $d=2$. We may assume that $u\ge p$. The function $k(|\cdot|)$ belongs to $L^w(-2,2)$ for every $w<\infty$, and \eqref{eq:slice} follows from Young's inequality with $1+\frac1u=\frac1w+\frac1p$.
+
+Let now $\xi\in O\cap[-\frac12,\frac32]$, and let $(\xi_-,\xi_+)$ be the component of $O$ that contains $\xi$. Since $|O|\le\frac18$, the points $\xi_\pm$ belong to $[-1,2]\setminus O$, and $\varphi_1(\xi)=\varphi_1(\xi_\pm)$. The points $y$ with $\xi_-\le t\le\xi_+$ contribute nothing to $E_1(\xi,x')$. If $t<\xi_-$, then $|\xi_--t|\le|\xi-t|$; if $t>\xi_+$, then $|\xi_+-t|\le|\xi-t|$. Hence
+\[
+E_1(\xi,x')\le E_1(\xi_-,x')+E_1(\xi_+,x'),
+\]
+and by \eqref{eq:slice} the norm of $E_1(\xi,\cdot)$ in $L^u([-\frac12,\frac32]^{d-1})$ is at most $C$ for \emph{every} $\xi\in[-\frac12,\frac32]$. We integrate over $\xi$ and obtain $\|E_1\|_{L^u(2Q)}\le C$.
+\end{proof}
+
+\subsection{\texorpdfstring{Proof of Theorem~\ref{thm:pos}(a)}{Proof of Theorem 1(a)}}
+Let $\{b^1_Q\}$ and $\{b^2_Q\}$ be the systems for $T$ and $T^*$. The condition \eqref{eq:range} is the same as $\frac1{q'}\ge\frac1p-\frac1{d-1}$, and the same as $\frac1{p'}\ge\frac1q-\frac1{d-1}$. So we can apply Proposition~\ref{prop:cut} to $b^1_Q$ with the exponents $(p,q')$, and to $b^2_Q$ with the exponents $(q,p')$; we choose $\vartheta$ so small that $2d\vartheta\le(2C_1)^{-\max\{p',q'\}}$. By Lemma~\ref{lem:buffer}, applied to $K(x,y)$ and to $K(y,x)$, we obtain a buffered $(p,q')$-accretive system for $T$ and a buffered $(q,p')$-accretive system for $T^*$. Theorem~\ref{thm:HN1} completes the proof.\qed
+
+\subsection{\texorpdfstring{Proof of Theorem~\ref{thm:pos}(b)}{Proof of Theorem 1(b)}}
+The kernel of $T_\eps$ is bounded and satisfies \eqref{eq:size}, but not \eqref{eq:smooth}. Therefore we use the theorem of Hyt\"onen and Nazarov for maximal truncations. For a standard kernel $K$ let $T_\#f=\sup_{t>0}|T_tf|$, with $T_t$ as in Theorem~\ref{thm:pos}(b).
+
+\begin{quoted}[Hyt\"onen and Nazarov {\cite[Theorem~2.13]{HN}}]\label{thm:HN2}
+Let $K$ be a bounded standard kernel, and let $p_0\in(1,\infty)$ and $u\in(0,\infty)$. Suppose that there are families $\{b^1_Q\}_{Q\in\cD}$ and $\{b^2_Q\}_{Q\in\cD}$ which satisfy \eqref{eq:system} with $p_0$ in place of $p$ and with $T_\#$, respectively $(T^*)_\#$, in place of $T$. Then $\|T\|_{L^2\to L^2}\le C(d,\alpha,p_0,u,C_K,C_1)$.
+\end{quoted}
+
+Let $\{b^1_Q\}$ and $\{b^2_Q\}$ be the systems for $T_\eps$ and $(T_\eps)^*$. In this proof the constants $C$ depend on $d,\alpha,p,q,C_K,C_1$. Lemma~\ref{lem:buffer} and Proposition~\ref{prop:cut} apply to the kernels of $T_\eps$ and $(T_\eps)^*$. They give a buffered $(p,q')$-accretive system $\{\tilde b^1_Q\}$ for $T_\eps$ and a buffered $(q,p')$-accretive system $\{\tilde b^2_Q\}$ for $(T_\eps)^*$, with constants $C$.
+
+Let $\psi_0\colon[0,\infty)\to[0,1]$ be smooth, $\psi_0=0$ on $[0,1]$ and $\psi_0=1$ on $[2,\infty)$, and let $T^\eps$ be the operator with the kernel $K^\eps(x,y)=K(x,y)\psi_0(|x-y|/\eps)$. This kernel is bounded, and it is standard with the same $\alpha$ and a constant $C$. Let $M$ be the maximal operator over all cubes that contain the given point, and $M_vf=(M|f|^v)^{1/v}$. We claim that for every $Q\in\cD$ and every $x_0\in Q$
+\begin{equation}\label{eq:cotlar}
+(T^\eps)_\#\tilde b^1_Q(x_0)\le C\bigl(M_p\tilde b^1_Q(x_0)+M_{q'}(\one_QT_\eps\tilde b^1_Q)(x_0)\bigr).
+\end{equation}
+
+\begin{proof}[Proof of \eqref{eq:cotlar}]
+This is the argument of \cite[Lemma~3.2]{HN}. Put $f=\tilde b^1_Q$ and $t_1=16\sqrt d\,\eps$. For $t\ge2\eps$ the $t$-truncation of $T^\eps$ is $T_t$. For $0<t<t_1$ it differs from $T_{t_1}$ only by an integral over $\eps\le|x_0-y|\le t_1$, which is at most $C\,Mf(x_0)$. So it is enough to estimate $T_tf(x_0)$ for $t\ge t_1$. We may assume that $t<\diam Q$, since otherwise $T_tf(x_0)=0$. Let $R$ be the dyadic cube with $x_0\in R$ and $\frac t8<\diam R\le\frac t4$. Then $R\subset Q$ and $2R\subset B(x_0,t)$. If $x\in R$ and $y\notin2R$, then $|x-y|\ge\frac12\ell(R)>t/(16\sqrt d)\ge\eps$. Hence for $x\in R$
+\begin{multline*}
+T_tf(x_0)-T_\eps(f\one_{(2R)^c})(x)\\
+=\int_{|x_0-y|>t}(K(x_0,y)-K(x,y))f(y)\,dy-\int_{(2R)^c\cap B(x_0,t)}K(x,y)f(y)\,dy .
+\end{multline*}
+Here $|x-x_0|\le\frac t4$, so by \eqref{eq:smooth} and \eqref{eq:size} both integrals are at most $C\,Mf(x_0)$. We multiply by $|R|^{-1}\tilde b^2_R(x)$ and integrate over $R$. Since $\av{\tilde b^2_R}R=1$ and $\av{|\tilde b^2_R|}R\le C$, we get
+\[
+|T_tf(x_0)|\le C\,Mf(x_0)+\frac1{|R|}\Bigl|\int_R\tilde b^2_R\,T_\eps f\Bigr|+\frac1{|R|}\Bigl|\int_{2R}f\,(T_\eps)^*\tilde b^2_R\Bigr| .
+\]
+In the last term we have used Fubini's theorem; the kernel of $T_\eps$ is bounded, and both functions are integrable and have bounded support. By H\"older's inequality the second term is at most $C\,M_{q'}(\one_QT_\eps f)(x_0)$, and the third one is at most $C\,M_pf(x_0)$, because the system $\{\tilde b^2_R\}$ is buffered.
+\end{proof}
+
+The operators $M_p$ and $M_{q'}$ map $L^p$ to $L^{p,\infty}$ and $L^{q'}$ to $L^{q',\infty}$. So \eqref{eq:cotlar} implies that $\|\one_Q(T^\eps)_\#\tilde b^1_Q\|_{L^u}\le C|Q|^{1/u}$ for every $u<\min\{p,q'\}$, with $C$ depending also on $u$. The hypotheses are symmetric in $(T_\eps,p,q)$ and $((T_\eps)^*,q,p)$. Hence $\|\one_Q((T^\eps)^*)_\#\tilde b^2_Q\|_{L^u}\le C|Q|^{1/u}$ for every $u<\min\{q,p'\}$. We apply Theorem~\ref{thm:HN2} to $T^\eps$ with $p_0=\min\{p,q\}$ and some $u\in(1,\min\{p,q,p',q'\})$, and obtain $\|T^\eps\|_{L^2\to L^2}\le C$. Finally $|T_\eps f-T^\eps f|\le C\,Mf$, so $\|T_\eps\|_{L^2\to L^2}\le C$.\qed
+
+\begin{remark}
+In \cite[Remark~3.3]{HN} it is mentioned that $T$ is assumed to be bounded on $L^2$, qualitatively. This is no restriction for our applications of Theorems~\ref{thm:HN1} and~\ref{thm:HN2}. Let $\chi_0\colon[0,\infty)\to[0,1]$ be smooth and nonincreasing, $\chi_0=1$ on $[0,1]$ and $\chi_0=0$ on $[2,\infty)$. For $n\ge1$ let $T^{(n)}$ be the operator with the kernel $K(x,y)\chi_0(|x-y|/n)$. This kernel is standard, uniformly in $n$, and $T^{(n)}$ is bounded on $L^2$ by Schur's test. Since $\chi_0(t)=\int_t^\infty(-\chi_0')$, every truncation of $T^{(n)}$ is an average of differences of two truncations of $T$, so $(T^{(n)})_\#f\le2T_\#f$. A buffered $(p,q')$-accretive system for $T$ and a buffered $(q,p')$-accretive system for $T^*$ satisfy the hypotheses of Theorem~\ref{thm:HN2} \cite[Proposition~2.12]{HN}. Hence they satisfy them also for $T^{(n)}$, and Theorem~\ref{thm:HN2} for $T^{(n)}$ gives a bound which does not depend on $n$. Now let $n\to\infty$.
+\end{remark}
+
+\begin{remark}
+The kernel has to be bounded, or truncated, because we use Fubini's theorem. If $K$ is unbounded and $\frac1p+\frac1q>1$, the identity $\int\beta\,Tf=\int f\,T^*\beta$ can fail for $f\in L^p$ and $\beta\in L^q$, even if both integrals converge absolutely. An example with $p,q<2$ is the Hilbert transform $Hf(x)=\frac1\pi\,\mathrm{p.v.}\!\int_{-1}^1\frac{f(y)}{x-y}\,dy$ on $(-1,1)$ with $f(x)=(\frac{1+x}{1-x})^{1/2}$ and $\beta(x)=(1-x^2)^{-1/2}$: here $Hf=-1$ and $H\beta=0$ on $(-1,1)$.
+\end{remark}
+
+\section{A stopped random walk}\label{s:walk}
+
+In this section $s\in(1,2)$ is fixed. Let $\mu=2^{-\nu}$ with an integer $\nu=\nu(s)\ge3$, which is chosen in \eqref{eq:nu}, and let $r=4/\mu$. Let $N\ge1$ be an arbitrary integer, $L=2^N$, and
+\[
+\delta(j,n)=2^{N-n}r^{-j}\qquad(j,n=0,1,2,\dots).
+\]
+The constants $C$ depend only on $s$. It is essential that they do not depend on $N$.
+
+\subsection{The moves}\label{ss:moves}
+A \emph{state} is a quintuple $X=(a,\sigma,j,n;W)$ with $a,W\in\R$, $\sigma\in\{1,-1\}$ and integers $j\ge0$, $0\le n\le N$. We call $W$ the position, $a$ the \emph{base}, and $a+\sigma\delta(j,n)$ the \emph{node} of $X$. The walk starts in the state $X_0=(0,1,0,0;0)$. It moves according to Table~\ref{tab:moves}, where we write $\delta=\delta(j,n)$. The last column will be explained in Section~\ref{ss:pairs}.
+
+\begin{table}[ht]
+\caption{The moves of the walk. In a run $|c|\le1$, and $c$ has the sign of $a+\sigma\delta-W$.}\label{tab:moves}
+\setlength{\tabcolsep}{4.6pt}
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+move&condition&probability&base, direction&$(j,n)$&$W$&pair $(g,A)$\\
+\midrule
+step of a run&$W\ne a+\sigma\delta$&$1$&$a,\ \sigma$&$(j,n)$&$W+c$&$(g,\,A+cg)$\\
+toward&$W=a+\sigma\delta$, $\delta>1$&$1-\mu$&$a,\ \sigma$&$(j+1,n+1)$&$W$&$(g_-,\,A)$\\
+away&$W=a+\sigma\delta$, $\delta>1$, $j\ge1$&$\mu$&$a,\ \sigma$&$(j-1,n+1)$&$W$&$(g_+,\,A)$\\
+exit&$W=a+\sigma\delta$, $\delta>1$, $j=0$&$\mu$&$W,\ -\sigma$&$(0,n+1)$&$W$&$(g_+,\,A)$\\
+stop&$W=a+\sigma\delta$, $\delta\le1$&$1$&\multicolumn{4}{l}{nothing changes any more}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In words: the position $W$ runs to the node, in steps of length one; only the last step of a run may be shorter. At a node with distance $\delta>1$ from the base a coin is tossed. With the large probability $1-\mu$ the next node is much closer to the base, at the distance $\delta/(2r)$. With the small probability $\mu$ it is farther away, at the distance $\delta r/2$, if $j\ge1$. If $j=0$, there is no farther node. Then the walk takes its present position as its new base and turns round; the first node of the new base has the distance $\delta/2$. The walk stops at a node whose distance from the base is at most one. Figure~\ref{fig:walk} shows three paths.
+
+\begin{figure}[ht]
+\begin{tikzpicture}[x=1cm,y=3cm]
+\draw[->] (0,0)--(14.4,0);
+\node[below] at (14.1,0){\small time};
+\draw[->] (0,-0.05)--(0,1.2) node[right]{\small $W$};
+\draw[dotted] (0,1)--(6.75,1);
+\draw[dotted] (0,.5)--(6.75,.5);
+\node[left] at (0,1){\small $L$};
+\node[left] at (0,.5){\small $\frac L2$};
+\node[left] at (0,0){\small $0$};
+\draw[thick] (0,0)--(3.2,1)--(6.2,.06)--(6.4,.06)--(6.6,.015);
+\fill (6.6,.015) circle(1.6pt);
+\draw[thick,dashed] (3.2,1)--(4.8,.5)--(6.22,.965)--(6.4,.965)--(6.6,.99);
+\fill (6.6,.99) circle(1.6pt);
+\draw[thick,densely dotted] (4.8,.5)--(5.6,.75)--(6.35,.515)--(6.6,.505);
+\fill (6.6,.505) circle(1.6pt);
+\fill (3.2,1) circle(1.6pt);
+\fill (4.8,.5) circle(1.6pt);
+\fill (5.6,.75) circle(1.6pt);
+\node[above] at (3.2,1.01){\small first node};
+\node[right] at (6.8,1){\small exit at the first node (probability $\mu$), new base $L$};
+\node[right] at (6.8,.5){\small exit also at the second node, new base $\frac L2$};
+\node[right] at (6.8,.1){\small toward at the first node (probability $1-\mu$), base $0$};
+\end{tikzpicture}
+\caption{Three paths of the walk (schematic; after a toward move the distance from the base is smaller by the factor $1/(2r)$). Most of the paths return to their base.}\label{fig:walk}
+\end{figure}
+
+The integer $n$ counts the coin tosses. Since $\delta(j,n)\le2^{N-n}$, there are at most $N$ tosses, hence at most $N+1$ runs, and the length of a run is at most $L$. So the walk stops after at most
+\begin{equation}\label{eq:kstar}
+k_*=(N+2)(L+2)
+\end{equation}
+moves. A state is called \emph{reachable} if the walk that starts in $X_0$ is in this state with positive probability at some time. The reachable states include those in the middle of a run.
+
+The walk will be used as follows. An operator $\aS$ is a sum of averaging operators $\aS_k$ at very different scales, and $\aS_k$ acts on slowly varying functions like the multiplication by the $k$-th increment of $W$. Then $\aS1$ is the final value of $W$, and the partial sums of $\aS1$ are as large as $L$.
+
+\subsection{Companion pairs}\label{ss:pairs}
+A \emph{companion pair} $(g,A)$ consists of two real numbers that change with the walk as in the last column of Table~\ref{tab:moves}, where
+\begin{equation}\label{eq:gpm}
+g_-=\frac A{W-a},\qquad g_+=\frac{g-(1-\mu)g_-}\mu .
+\end{equation}
+Here $g$ stands for the mean of a test function $b$ over a small cube, and $A$ for the corresponding partial sum of $\aS b$. We have
+\begin{equation}\label{eq:mart}
+(1-\mu)g_-+\mu g_+=g,
+\end{equation}
+so the expectation of $g$ does not change at a coin toss. The value $g_-$ is chosen such that after a toward move
+\begin{equation}\label{eq:frozen}
+A=g\cdot(W-a).
+\end{equation}
+In a run $A$ changes by $g$ times the change of $W$. So \eqref{eq:frozen} remains true in the runs that follow, and at the following coin tosses $g_-=g_+=g$. We see that after the first toward move $g$ is constant and \eqref{eq:frozen} holds until the next exit; at this exit $g$ does not change either. In particular, if the walk stops, then $|W-a|\le1$ and $|A|\le|g|$: when the walk returns to its base, $A$ returns to zero.
+
+\emph{An example.} Suppose that the walk is at its first node, $W=L$, and that the pair starts there with $(g,A)=(1,0)$. This is the situation of a small cube on which a partial sum of $\aS1$ is equal to $L$. If $g$ were equal to $1$ on all paths, then $A$ would be close to $-L$ at the end of most paths, because they return to $0$. By \eqref{eq:gpm} we have $g_-=0$ and $g_+=1/\mu$ instead. So $g=A=0$ on the paths that return to $0$. With the probability $\mu$ there is an exit. Then the new base is $L$, the pair is $(1/\mu,0)$, and $|A|\le1/\mu$ at the end of those paths that return to $L$. The price is that $\E|g|^s$ is of the order $\mu^{1-s}$. This is a large number, but it does not depend on $L$.
+
+\begin{lemma}\label{lem:walk}
+Let $s\in(1,2)$. If $\nu=\nu(s)$ is large enough, there is a constant $C=C(s)$ such that for every $N$, every reachable state $X$ and every $A_0\in[-1,1]$ the following holds. If the walk starts in $X$ and the pair starts with $(g,A)=(1,A_0)$, then the final values satisfy
+\[
+\E\bigl(|g_{\mathrm{end}}|^s+|A_{\mathrm{end}}|^s\bigr)\le C.
+\]
+\end{lemma}
+
+\subsection{One visit}\label{ss:visit}
+A \emph{visit} is a maximal period with a constant base $a$ and a constant direction $\sigma$. At the beginning of a visit, its \emph{entrance}, we have $W=a$ and $j=0$. Let $\Lambda=2^{N-n}$ with the value of $n$ at the entrance. So the first node is $a+\sigma\Lambda$, and $\Lambda\ge1$, because an exit is possible only at a node of distance $2\Lambda>1$. Let $(g,A)$ be the pair at the entrance. We describe it by the numbers
+\begin{equation}\label{eq:vw}
+w=-\frac{\sigma A}\Lambda,\qquad v=g-w;\qquad\text{so}\quad g=v+w,\quad A=-\sigma\Lambda w .
+\end{equation}
+
+\begin{table}[ht]
+\caption{A visit which is entered with the data $(v,w)$. The new data are those at the entrance of the next visit.}\label{tab:visit}
+\begin{tabular}{@{}llll@{}}
+\toprule
+&event&probability&result\\
+\midrule
+(V1)&$\Lambda=1$: stop at the first node&$1$&$|g_{\mathrm{end}}|=|v+w|$, $|A_{\mathrm{end}}|=|v|$\\
+(V2)&$\Lambda>1$: exit at the first node&$\mu$&new data $(w/\mu-v,\ 2v)$\\
+(V3)&$\Lambda>1$: first toward, exit at a later node&$\le2\mu^2$&new data $(-v,\ 2v)$\\
+(V4)&$\Lambda>1$: first toward, and stop in this visit&$\le1$&$|g_{\mathrm{end}}|=|v|$, $|A_{\mathrm{end}}|\le|v|$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Table~\ref{tab:visit}]
+At the first node $W-a=\sigma\Lambda$, and the pair is $(g,A+\sigma\Lambda g)=(v+w,\sigma\Lambda v)$. This proves (V1). By \eqref{eq:gpm}
+\begin{equation}\label{eq:firstnode}
+g_-=v,\qquad g_+=v+\frac w\mu .
+\end{equation}
+
+(V2) The new base is $a+\sigma\Lambda$, the new direction is $\sigma_1=-\sigma$, the new $\Lambda$ is $\Lambda_1=\Lambda/2$, and the new pair is $(g_1,A_1)=(v+w/\mu,\sigma\Lambda v)$. So $w_1=-\sigma_1A_1/\Lambda_1=2v$ and $v_1=g_1-w_1=w/\mu-v$.
+
+(V3) After the toward move $j=1$. The number $j$ makes steps $+1$ with probability $1-\mu$ and $-1$ with probability $\mu$, and an exit means that $j$ would become $-1$. A walk with these steps gets from $1$ to $-1$ with probability at most $(\frac\mu{1-\mu})^2$; that it may be stopped earlier decreases this number. So (V3) has at most the probability $(1-\mu)(\frac\mu{1-\mu})^2\le2\mu^2$. Let the exit happen at a node of distance $2\Lambda_1$; then $\Lambda_1$ is the new $\Lambda$. By \eqref{eq:frozen} and the remarks after it, $g_1=v$ and $A_1=v\cdot\sigma\cdot2\Lambda_1$. So $w_1=-\sigma_1A_1/\Lambda_1=2v$ and $v_1=v-2v=-v$.
+
+(V4) follows from $g_-=v$ and the remarks after \eqref{eq:frozen}.
+\end{proof}
+
+\subsection{\texorpdfstring{Proof of Lemma~\ref{lem:walk}}{Proof of Lemma 3.1}}\label{ss:prooflemma}
+\emph{Step 1: from one entrance to the next one.} By (V2) an exit multiplies $w$ by $1/\mu$, with probability $\mu$; this alone would multiply the $s$-th moment by $\mu^{1-s}>1$. But then the large number is the first component of the new data. It becomes a second component only at the next exit, which has again the probability $\mu$ and multiplies it by a factor $2$ only. Two exits together contribute the factor $2^s\mu^{2-s}$, which is small. This is where $s<2$ is used. To make it precise we take the function
+\[
+\Phi(v,w)=|v|^s+2^s\mu^{1-s}|w|^s .
+\]
+Let $(v,w)$ be the data at an entrance and $(v_1,w_1)$ those at the next one. By Table~\ref{tab:visit} and $|x+y|^s\le2^{s-1}(|x|^s+|y|^s)$,
+\begin{align*}
+\E\bigl[\Phi(v_1,w_1);\text{ there is a next visit}\bigr]
+&\le\mu\bigl(2^{s-1}\mu^{-s}|w|^s+2^{s-1}|v|^s+2^{2s}\mu^{1-s}|v|^s\bigr)+2\mu^2\bigl(1+2^{2s}\mu^{1-s}\bigr)|v|^s\\
+&=\tfrac12\cdot2^s\mu^{1-s}|w|^s+\bigl(2^{s-1}\mu+2^{2s}\mu^{2-s}+2\mu^2+2^{2s+1}\mu^{3-s}\bigr)|v|^s .
+\end{align*}
+Since $s<2$, all exponents of $\mu$ in the last bracket are positive. We choose $\nu=\nu(s)$ so large that
+\begin{equation}\label{eq:nu}
+2^{s-1}\mu+2^{2s}\mu^{2-s}+2\mu^2+2^{2s+1}\mu^{3-s}\le\tfrac12 .
+\end{equation}
+Then the expectation above is at most $\frac12\Phi(v,w)$. Hence the sum of $\E\Phi$ over the entrances of all visits after a given entrance with the data $(v,w)$, this one included, is at most $2\Phi(v,w)$. By (V1) and (V4) the final values are at most $|v|+|w|$, where $(v,w)$ are the data of the last visit. So we have proved: \emph{if the walk is at an entrance with the data $(v,w)$, then}
+\begin{equation}\label{eq:entr}
+\E\bigl(|g_{\mathrm{end}}|^s+|A_{\mathrm{end}}|^s\bigr)\le C\,\Phi(v,w)\le C(|v|^s+|w|^s).
+\end{equation}
+
+\emph{Step 2: the first visit, if $j=0$.} Let $X=(a,\sigma,0,n;W)$ be a reachable state, $\Lambda=2^{N-n}$ and $W=a+\sigma x$. Then $\Lambda\ge1$ and $0\le x\le\Lambda$, because $W$ lies between the node and the base, or between the node and the preceding node, whose distance from the base is $\delta(1,n-1)=\frac2r\Lambda$. A pair which is $(1,A_0)$ in $X$ behaves in this visit like a pair which has entered the visit with $g=1$ and $A=A_0-\sigma x$. For the data \eqref{eq:vw} this means $|w|\le(1+x)/\Lambda\le2$ and $|v|\le3$. So Table~\ref{tab:visit} and \eqref{eq:entr} give the claim.
+
+\emph{Step 3: the first visit, if $j\ge1$.} Let $X=(a,\sigma,j,n;W)$ be reachable, $j\ge1$, $\delta=\delta(j,n)$ and $W=a+\sigma x$. The preceding node has the distance $\delta(j-1,n-1)=2r\delta$ or $\delta(j+1,n-1)=2\delta/r$ from the base. So $0\le x\le2r\delta$. If $\delta\le1$, then the walk stops at the next node with $g=1$ and $|A|\le1+|\delta-x|\le1+2r$. Let $\delta>1$. As long as there is no toward move, let the nodes number $0,1,2,\dots$ be the next node and the following ones; they are reached by away moves, and their distances from the base are $\delta_i=\delta\cdot(r/2)^i$. When the walk arrives at the node number $i$, let $g_i$ be the value of $g$, $q_i=A/(W-a)$ and $\Delta_i=g_i-q_i$. Then $g_0=1$ and
+\[
+|q_0|=\frac{|\sigma A_0+\delta-x|}\delta\le2+2r .
+\]
+By \eqref{eq:gpm}, $g_-=q_i$ and $g_{i+1}=g_+=q_i+\Delta_i/\mu$. The quantity $g(W-a)-A$ does not change in a run. Before the run it is $(g_{i+1}-q_i)\sigma\delta_i=\sigma\delta_i\Delta_i/\mu$, after the run it is $\sigma\delta_{i+1}\Delta_{i+1}$. Hence
+\[
+\Delta_{i+1}=\frac{\delta_i}{\delta_{i+1}}\cdot\frac{\Delta_i}\mu=\frac2{r\mu}\Delta_i=\frac12\Delta_i,\qquad g_{i+1}-g_i=\Bigl(\frac1\mu-1\Bigr)\Delta_i .
+\]
+Therefore $|g_i|+|q_i|\le C$ for all $i$. So $|g|\le C$ as long as there is no toward move, and also after it, since then $g=q_i$ and \eqref{eq:frozen} holds. If the visit ends because the walk stops, this happens after a toward move, and $|A_{\mathrm{end}}|\le|g_{\mathrm{end}}|\le C$. If it ends by an exit at a node with the distance $2\Lambda_1$, then the new pair satisfies $|g_1|\le C$ and $|A_1|\le C\cdot2\Lambda_1$. So the data at the next entrance are at most $C$, and \eqref{eq:entr} gives the claim.\qed
+
+\begin{lemma}\label{lem:first}
+For the walk that starts in $X_0$ we have $W=L$ after $L$ moves, and $\{|W_{\mathrm{end}}|\le1\}$ has at least the probability $1-\mu-2\mu^2$.
+\end{lemma}
+
+\begin{proof}
+The first run goes from $0$ to $\delta(0,0)=L$. By Table~\ref{tab:visit} the walk stops during the first visit with probability at least $1-\mu-2\mu^2$, and then its distance from the base $0$ is at most one.
+\end{proof}
+
+\section{The coarse operator}\label{s:coarse}
+
+In this section $d\ge1$ and $s\in(1,2)$. Let $\mu$, $N$, $L$ and $k_*$ be as in Section~\ref{s:walk}, with $\nu=\nu(s)$ from Lemma~\ref{lem:walk}. The constants $C$ depend only on $d$ and $s$.
+
+\subsection{Construction}\label{ss:coarse}
+Let $Q_0=[0,1)^d$, and let $\cD_n$ be the family of the dyadic cubes with side length $2^{-n}$. We write $x_P$ for the centre of a cube $P$. Let $\eta\in(0,\frac1{100})$ and let
+\begin{equation}\label{eq:scales}
+0=n_0<m_1<n_1<m_2<n_2<\dots<m_{k_*}<n_{k_*}=:n_*
+\end{equation}
+be integers. These numbers are chosen in \eqref{eq:choice}. For $1\le k\le k_*$ and $P\in\cD_{n_{k-1}}$, the \emph{children} of $P$ are the cubes of $\cD_{n_k}$ in $P$, and the \emph{core} of $P$ is $P^\circ=(1-3\eta)P$. Let $\psi\in C_c^\infty(B(0,1))$ be even and nonnegative with $\int\psi=1$, and $\psi_m(x)=2^{md}\psi(2^mx)$. For $P\in\cD_{n_{k-1}}$ let $\zeta_P\in C_c^\infty(P)$ with $0\le\zeta_P\le1$, $\zeta_P=1$ on $(1-2\eta)P$ and $|\nabla\zeta_P|\le C/(\eta\,\ell(P))$.
+
+Every cube $P\subset Q_0$ of $\cD_{n_0}\cup\cD_{n_1}\cup\dots\cup\cD_{n_*}$ gets a \emph{status}: it is dead, or it carries a state of the walk. Then it is called living. The cube $Q_0$ carries the state $X_0$. The step number $k$, $1\le k\le k_*$, defines for all $P\in\cD_{n_{k-1}}$, $P\subset Q_0$, an operator $\aS_k^P$ and the status of the children of $P$. There are three cases.
+\begin{itemize}
+\item[(R)] \emph{The next move of the state of $P$ is a step $c$ of a run.} Let $\aS_k^P$ have the kernel
+\[
+c\,\zeta_P(x)\,\psi_{m_k}(x-y)\,\zeta_P(y).
+\]
+The children that are contained in $P^\circ$ get the state after this move, in which $W$ is replaced by $W+c$. The other children are dead.
+\item[(B)] \emph{The next move of the state of $P$ is a coin toss.} Let $\aS_k^P=0$. We divide $P$ into the cubes of $\cD_{n_k-\nu}$. Each of them contains $2^{\nu d}$ children of $P$; exactly $\mu2^{\nu d}$ of these get the state after the move ``away'' or ``exit'', and the others get the state after the move ``toward''.
+\item[(S)] \emph{$P$ is dead, or its state has stopped.} Let $\aS_k^P=0$. The children inherit the status of $P$.
+\end{itemize}
+We put $\aS_k=\sum_P\aS_k^P$ and $\aS=\sum_{k=1}^{k_*}\aS_k$. So a random walk is written into the cubes: if we choose a child at random at every step, then, as long as the cube is living, the state moves exactly as in Section~\ref{s:walk}. The dead cubes fill a very small part of $Q_0$. They are only needed because the averaging operators have to be localized.
+
+If $2^{-m_k}\le\frac14\eta2^{-n_{k-1}}$, then in case (R)
+\begin{equation}\label{eq:tau}
+\aS_k^P1=c\,\tau_P,\qquad0\le\tau_P\le1,\qquad\tau_P=1\text{ on }P^\circ,\qquad|\nabla\tau_P|\le C2^{m_k},
+\end{equation}
+where $\tau_P=\zeta_P\cdot(\psi_{m_k}*\zeta_P)$. The kernel $K_k$ of $\aS_k$ satisfies
+\begin{equation}\label{eq:Kk}
+|K_k|\le C2^{m_kd},\qquad|\nabla_xK_k|+|\nabla_yK_k|\le C2^{m_k(d+1)},\qquad K_k(x,y)=0\ \text{ if }|x-y|\ge2^{-m_k},
+\end{equation}
+because the sets $P\times P$ are disjoint. The numbers $m_k$ are different integers. Therefore the kernel of $\aS$ satisfies \eqref{eq:kernel} with a constant $C=C(d)$. It is symmetric, it belongs to $C_c^\infty(\R^d\times\R^d)$, and it vanishes outside $Q_0\times Q_0$.
+
+\subsection{Pairs on cubes}\label{ss:pairscubes}
+Let $0\le k\le k_*$, $P\in\cD_{n_k}$, $P\subset Q_0$ and $A_0\in[-1,1]$. We define numbers $g(P_1)$ and $A(P_1)$ for all cubes $P_1\subset P$ of $\cD_{n_k}\cup\dots\cup\cD_{n_*}$, step by step. Let $(g(P),A(P))=(1,A_0)$. If the pair is defined for $P_1\in\cD_{n_{l-1}}$, and $P_2$ is a child of $P_1$, let
+\begin{itemize}
+\item[(R)] $g(P_2)=g(P_1)$ and $A(P_2)=A(P_1)+g(P_1)\,(\aS_l^{P_1}1)(x_{P_2})$;
+\item[(B)] $A(P_2)=A(P_1)$, and $g(P_2)=g_-$ or $g(P_2)=g_+$, computed from $(g(P_1),A(P_1))$ and the state of $P_1$ by \eqref{eq:gpm}, according to the state of $P_2$;
+\item[(S)] $(g(P_2),A(P_2))=(g(P_1),A(P_1))$.
+\end{itemize}
+By \eqref{eq:tau} this is the rule of Table~\ref{tab:moves} as long as the cubes are living. The values on the cubes of $\cD_{n_*}$ define two functions on $P$, which we denote by $g_{P,A_0}$ and $A_{P,A_0}$. They are constant on the cubes of $\cD_{n_*}$.
+
+In case (B) we have $|W-a|>1$, hence $|g_-|\le|A|$ and $|g_+|\le(|g|+|A|)/\mu$. It follows that there is a number $G\ge1$ with
+\begin{equation}\label{eq:G}
+|g(P_1)|+|A(P_1)|\le G
+\end{equation}
+for all these pairs. It depends on $N$ and $s$, but not on $\eta$ and not on the scales \eqref{eq:scales}. Now we choose
+\begin{equation}\label{eq:choice}
+\eta=\frac{c_d}{k_*G^s},\qquad2^{-m_k}\le\tfrac14\eta2^{-n_{k-1}},\qquad n_k\ge n_{k-1}+\nu,\qquad k_*G\,2^{m_k-n_k}\le1\qquad(1\le k\le k_*),
+\end{equation}
+where $c_d$ is a small constant that depends only on $d$. The numbers $m_1,n_1,m_2,n_2,\dots$ are chosen one after another.
+
+\begin{lemma}\label{lem:cube}
+Let $P\in\cD_{n_k}$, $P\subset Q_0$, $A_0\in[-1,1]$, $g=g_{P,A_0}$ and $A=A_{P,A_0}$. We extend $g$ by zero outside $P$. Then
+\begin{enumerate}
+\item[(a)] $\av g{P_1}=g(P_1)$ for every cube $P_1\subset P$ of $\cD_{n_k}\cup\dots\cup\cD_{n_*}$; in particular $\av gP=1$;
+\item[(b)] $\int_P(|g|^s+|A|^s)\le C|P|$;
+\item[(c)] $\bigl|A_0+\sum_{l>k}\aS_lg-A\bigr|\le C$ on $P$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) In the cases (R) and (S) all children have the same value of $g$ as the cube. In the case (B) the mean of $g$ over the children is $(1-\mu)g_-+\mu g_+=g(P_1)$.
+
+(b) If $P$ is dead or its state has stopped, then $g=1$ and $A=A_0$. Let $P$ carry the state $X$. This state is reachable. Let $R\subset P$ be a cube of $\cD_{n_*}$. If $R$ is living, then the statuses of the cubes between $P$ and $R$ describe a path of the walk that starts in $X$, and $(g(R),A(R))$ are the final values of the pair that starts with $(1,A_0)$. For a given path the cubes $R$ with this path have together at most the measure $|P|$ times the probability of the path. So by Lemma~\ref{lem:walk} the living cubes contribute at most $C|P|$. In one step at most the part $C_d\eta$ of a cube dies. So the dead cubes in $P$ have at most the measure $C_d\eta k_*|P|$. By \eqref{eq:G} they contribute at most $2G^sC_d\eta k_*|P|\le|P|$, if $c_d$ is small.
+
+(c) Let $l>k$, $P_1\in\cD_{n_{l-1}}$, $P_1\subset P$, let $P_2$ be a child of $P_1$ and $x\in P_2$. Then $\aS_lg(x)=\aS_l^{P_1}g(x)$. In the cases (B) and (S) this is zero, and $A(P_2)=A(P_1)$. In the case (R) all children of $P_1$ have the value $g(P_1)$, so by (a) the function $g-g(P_1)$ has mean zero on every child of $P_1$. By \eqref{eq:Kk} the kernel of $\aS_l$ varies on a child by at most $C2^{m_l(d+1)-n_l}$, as a function of $y$. Since it vanishes for $|x-y|\ge2^{-m_l}$ and $|g|\le G$,
+\[
+\bigl|\aS_l^{P_1}g(x)-g(P_1)\,\aS_l^{P_1}1(x)\bigr|\le CG\,2^{m_l-n_l}.
+\]
+By \eqref{eq:tau} we have $|\aS_l^{P_1}1(x)-\aS_l^{P_1}1(x_{P_2})|\le C2^{m_l-n_l}$. Hence $\aS_lg(x)=A(P_2)-A(P_1)+O(G2^{m_l-n_l})$ in all cases. We take the sum over $l$. By \eqref{eq:choice} the sum of the errors is at most $C$.
+\end{proof}
+
+\subsection{The functions for dyadic cubes}
+Let $\cQ$ be the family of all dyadic cubes $Q\subset Q_0$ with $\ell(Q)\ge2^{-n_*}$.
+
+\begin{lemma}\label{lem:coarse}
+For every $Q\in\cQ$ there are functions $g_Q$ and $A_Q$ on $Q$ which are constant on the cubes of $\cD_{n_*}$ and satisfy
+\begin{equation}\label{eq:coarse}
+\av{g_Q}Q=1,\qquad\int_Q(|g_Q|^s+|A_Q|^s)\le C|Q|,\qquad|\aS g_Q-A_Q|\le C\ \text{ on }Q,\qquad|g_Q|+|A_Q|\le G.
+\end{equation}
+Moreover:
+\begin{enumerate}
+\item[(a)] $|\aS\one_Q|\le C$ for every cube $Q$ with $\ell(Q)\le2^{-n_*}$, dyadic or not.
+\item[(b)] There is a cube $P_*\in\cQ$ such that $|\aS\one_{P_*}|\ge L-C$ on a set $E\subset P_*$ with $|E|\ge\frac12|P_*|$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For $Q=Q_0$ let $g_Q=g_{Q_0,0}$ and $A_Q=A_{Q_0,0}$. For the other $Q\in\cQ$ let $k=k(Q)\ge1$ be the number with $2^{-n_k}\le\ell(Q)<2^{-n_{k-1}}$, and let $P'\in\cD_{n_{k-1}}$ be the cube that contains $Q$. For every $P\in\cD_{n_k}$, $P\subset Q$, let
+\[
+A_0(P)=(\aS_k\one_Q)(x_P),\qquad g_Q=g_{P,A_0(P)}\ \text{ and }\ A_Q=A_{P,A_0(P)}\ \text{ on }P.
+\]
+Since $|\aS_k\one_Q|\le\int\psi_{m_k}=1$, we have $A_0(P)\in[-1,1]$. The first two relations in \eqref{eq:coarse} follow from Lemma~\ref{lem:cube}, and the last one is \eqref{eq:G}.
+
+Let $x\in P\subset Q$ as above. If $l<k$, then $|\aS_lg_Q(x)|\le C2^{m_ld}\int_Q|g_Q|\le C2^{m_ld}|Q|$. As $\ell(Q)<2^{-n_{k-1}}\le2^{-m_{k-1}}$, and as the $m_l$ are different integers, $\sum_{l<k}|\aS_lg_Q(x)|\le C$. Next, $g_Q-\one_Q$ has mean zero on every $P$. As in the proof of Lemma~\ref{lem:cube}(c), it follows that $\aS_kg_Q(x)=\aS_k\one_Q(x)+O(G2^{m_k-n_k})=A_0(P)+O(1)$. By Lemma~\ref{lem:cube}(c) $\sum_{l>k}\aS_lg_Q(x)=A_Q(x)-A_0(P)+O(1)$. The sum of these relations is the third relation in \eqref{eq:coarse}. For $Q=Q_0$ it is Lemma~\ref{lem:cube}(c).
+
+(a) We have $|\aS\one_Q|\le C\sum_{l=1}^{k_*}2^{m_ld}|Q|\le C$.
+
+(b) By Lemma~\ref{lem:first} the state of every living cube of $\cD_{n_L}$ has the position $W=L$. Let $P_*$ be such a cube. As above, $\sum_{l\le L}|\aS_l\one_{P_*}|\le C$ on $P_*$. Let $R\subset P_*$ be a living cube of $\cD_{n_*}$, with the final position $W_R$, and let $x\in R$. If $l>L$, then $\aS_l\one_{P_*}(x)$ is the $l$-th increment of the position on the way to $R$, by \eqref{eq:tau}. So $\aS\one_{P_*}(x)=W_R-L+O(1)$. By Lemma~\ref{lem:first} and since the dead cubes fill at most the part $\frac18$ of $P_*$, we have $|W_R|\le1$ on a part of $P_*$ of measure at least $(1-\mu-2\mu^2-\frac18)|P_*|\ge\frac12|P_*|$.
+\end{proof}
+
+By (b), $\|\aS\|_{L^2\to L^2}\ge(L-C)/\sqrt2$. So the operators $\aS$ have the properties in Theorem~\ref{thm:ss}, as far as the cubes in $\cQ$ are concerned. The other cubes are treated in Section~\ref{ss:Scubes}.
+
+\section{The fine operator}\label{s:fine}
+
+In Sections~\ref{s:fine} and~\ref{s:small} we assume that $d\ge3$, $p,q\in(1,2)$ and $\frac1p+\frac1q>\frac d{d-1}$. Let $s=\max\{p,q\}$, and let $\aS$ be the operator of Section~\ref{s:coarse}. The constants $C$ depend on $d,p,q$ only. We fix numbers $\kappa,\kappa'$ with
+\begin{equation}\label{eq:kappa}
+0<\kappa<\frac{d-1}p,\qquad0<\kappa'<\frac{d-1}q,\qquad\kappa+\kappa'>d .
+\end{equation}
+They exist because $(d-1)(\frac1p+\frac1q)>d$. This is the only place where the hypothesis $\frac1p+\frac1q>\frac d{d-1}$ is used.
+
+\subsection{Kernels of finite rank}
+The operator $\aZ$ is a sum of operators which have prescribed values on a few functions. The next lemma says when such an operator exists. The number $F_a$ measures the size of $f_a$.
+
+\begin{lemma}\label{lem:rank}
+Let $\rho>0$, and let $U\subset\R^d$ be a bounded open set with $\diam U\le C_0\rho$. Let $f_a$ $(1\le a\le k)$ and $f'_b$ $(1\le b\le k')$ be bounded functions on $U$, let $F_a,F'_b>0$, and let $n_a,n'_b,\gamma_a,\gamma'_b\in C_c^\infty(U)$ satisfy $\ip{n_a}{f_c}=\delta_{ac}$, $\ip{n'_b}{f'_c}=\delta_{bc}$ and, for $i\in\{0,1\}$,
+\begin{gather*}
+|\nabla^in_a|\le C_0\rho^{-d-i}/F_a,\qquad|\nabla^in'_b|\le C_0\rho^{-d-i}/F'_b,\\
+|\nabla^i\gamma_a|\le C_0\rho^{-i}F_a,\qquad|\nabla^i\gamma'_b|\le C_0\rho^{-i}F'_b,\qquad|\ip{\gamma_a}{f'_b}|\le C_0\rho^dF_aF'_b .
+\end{gather*}
+Suppose that
+\begin{equation}\label{eq:compat}
+\ip{\gamma_a}{f'_b}=\ip{f_a}{\gamma'_b}\qquad\text{for all }a,b.
+\end{equation}
+Then the kernel
+\[
+K(x,y)=\sum_a\gamma_a(x)n_a(y)+\sum_bn'_b(x)\gamma'_b(y)-\sum_{a,b}\ip{\gamma_a}{f'_b}\,n'_b(x)n_a(y)
+\]
+belongs to $C_c^\infty(U\times U)$, satisfies $|\nabla^iK|\le C\rho^{-d-i}$ for $i\in\{0,1\}$ with $C=C(C_0,k,k')$, and
+\[
+T_Kf_a=\gamma_a,\qquad T_K^*f'_b=\gamma'_b\qquad\text{for all }a,b.
+\]
+\end{lemma}
+
+\begin{proof}
+We have $T_Kf_c=\gamma_c+\sum_bn'_b\ip{\gamma'_b}{f_c}-\sum_b\ip{\gamma_c}{f'_b}n'_b=\gamma_c$ by \eqref{eq:compat}, and $T_K^*f'_c=\sum_an_a\ip{\gamma_a}{f'_c}+\gamma'_c-\sum_a\ip{\gamma_a}{f'_c}n_a=\gamma'_c$. The estimates are obvious.
+\end{proof}
+
+The condition \eqref{eq:compat} is also necessary, since $\ip{T_Kf_a}{f'_b}=\ip{f_a}{T_K^*f'_b}$. We call it the \emph{compatibility condition}.
+
+\subsection{Cells and chains}\label{ss:cells}
+Let $m_*>n_*$ be an integer and $\ell=2^{-m_*}$. The cubes $I\in\cD_{m_*}$ with $I\subset Q_0$ are called \emph{cells}. Let $\cI$ be the set of the cells, and let $x_I$ be the centre of $I$. Let $J\ge1$ be an integer. It will be chosen last. For $i\ge1$ put $\bar\imath=\min\{i,J\}$ and
+\begin{equation}\label{eq:heights}
+\rho_i=2^{-\bar\imath-5}\ell,\qquad a_i=c_02^{\kappa\bar\imath},\qquad a'_i=c_02^{\kappa'\bar\imath},
+\end{equation}
+where $c_0=c_0(d,p,q)\in(0,1)$ is a small constant. Since $\kappa+\kappa'>d$,
+\begin{equation}\label{eq:key}
+a_ia'_i\,\rho_i^d\ge c\,\ell^d\qquad(i\ge1).
+\end{equation}
+This inequality makes the transport possible. Moreover $a_i\le a_{i+1}\le Ca_i$, $a'_i\le a'_{i+1}\le Ca'_i$ and $\rho_{i+1}\le\rho_i\le2\rho_{i+1}$.
+
+\emph{Balls in a cell.} For $I\in\cI$ let
+\[
+B_0^I=B\bigl(x_I-\tfrac\ell8\bu_d,\tfrac\ell{32}\bigr),\qquad B_i^I=B\bigl(x_I+8\rho_i\bu_d,\rho_i\bigr)\quad(1\le i\le J).
+\]
+These balls are disjoint, and they are contained in $\frac12I$.
+
+\emph{Arcs.} For $I\in\cI$ let $R_1(I)\subset R_2(I)\subset\dots\subset R_{n_*+1}(I)=Q_0$ be the cubes of $\cQ$ that contain $I$. So $R_1(I)\in\cD_{n_*}$, and $R_{j+1}(I)$ is the dyadic parent of $R_j(I)$.
+
+\begin{lemma}\label{lem:arcs}
+There are pairwise disjoint simple smooth arcs $\Gamma_I$, $I\in\cI$, with the following properties.
+\begin{enumerate}
+\item[(a)] $\Gamma_I$ starts at $x_I$, and $\Gamma_I\cap\frac12I$ is the segment from $x_I$ to $x_I+\frac\ell4\bu_1$. If $I'\ne I$ is a cell, then $\Gamma_I$ does not meet $\frac12I'$.
+\item[(b)] $\Gamma_I$ crosses the boundary of each cube $R_j(I)$ exactly once. The crossing point $z_j(I)$ is a relatively interior point of a face, and near $z_j(I)$ the arc is a segment that is orthogonal to this face. The points $z_1(I),\dots,z_{n_*+1}(I)$ are different, and they are passed in this order.
+\item[(c)] $\Gamma_I$ ends in $\frac32Q_0\setminus\overline{Q_0}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We construct the arcs one after another. Let $Y$ be the union of the arcs which are already constructed, and let $H$ be the union of the closed cubes $\frac12I'$, $I'\in\cI$. Since $R_{j+1}(I)$ is the parent of $R_j(I)$, the cube $R_j(I)$ has a face whose relative interior lies in the interior of $R_{j+1}(I)$. The faces of the cubes of $\cQ$ consist of faces of cells, so they do not meet $H$, and $Y$ has finite length. So we can choose a point $z_j(I)\notin Y$ in the relative interior of such a face for $j\le n_*$, and of a face of $Q_0$ for $j=n_*+1$. For $j\ge2$ we choose it outside $\overline{R_{j-1}(I)}$; this is possible, because $R_{j-1}(I)$ is only one of the $2^{d-1}$ dyadic children of $R_j(I)$ which touch the face. The open sets $\inter R_1(I)\setminus H$ and $\inter R_{j+1}(I)\setminus(\overline{R_j(I)}\cup H)$ are connected, because they consist of parts of cells which are connected through the common faces of adjacent cells. They remain connected if we remove $Y$. Indeed, if $x$ and $y$ lie outside $Y$ in a small ball in one of these sets, then for almost every $z$ in this ball the segments $[x,z]$ and $[z,y]$ do not meet $Y$, because the cone with the vertex $x$ over $Y$ has dimension at most $2<d$. The arc $\Gamma_I$ begins with the segment from $x_I$ to $x_I+\frac\ell4\bu_1$, which does not meet $Y$. We join the end of this segment to $z_1(I)$, then $z_1(I)$ to $z_2(I)$, and so on, in these sets without $Y$, and we can arrange that the arc is simple and smooth and has the required form near the points $z_j(I)$. From $z_{n_*+1}(I)$ we go a short way out of $Q_0$.
+\end{proof}
+
+\emph{Chains.} The arcs do not depend on $J$. If $J$ is large enough, we can choose for every $I\in\cI$ balls
+\[
+B_i^I=B(c_i^I,\rho_J),\qquad J<i\le M_I,
+\]
+with centres on $\Gamma_I$, in the order of the arc, such that: consecutive centres, beginning with $x_I$, have a distance between $3\rho_J$ and $6\rho_J$; all balls $B_i^I$, $I\in\cI$, $0\le i\le M_I$, are pairwise disjoint; the balls with $i>J$ do not meet the boundaries of the cubes $R_j(I)$; and only the last ball $B_{M_I}^I$ lies outside $Q_0$. We call $B_0^I,B_1^I,\dots,B_{M_I}^I$ the \emph{chain} of $I$. See Figure~\ref{fig:chain}.
+
+\begin{figure}[ht]
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw (0,0) rectangle (4,4);
+\draw[dotted] (1,1) rectangle (3,3);
+\fill (2,2) circle(1pt);
+\draw[fill=gray!35] (2,1.42) circle(.22);
+\node[right] at (2.25,1.42){\small $B_0$};
+\draw[fill=gray!35] (2,2.72) circle(.13);
+\node[right] at (2.12,2.74){\small $B_1$};
+\draw[fill=gray!35] (2,2.36) circle(.075);
+\node[right] at (2.06,2.37){\small $B_2$};
+\draw[fill=gray!35] (2,2.18) circle(.045);
+\foreach \x in {2.14,2.32,...,7.0}{\draw[fill=gray!35] (\x,2) circle(.05);}
+\foreach \x in {7.18,7.36,...,10.4}{\draw[fill=gray!35] (\x,2) circle(.05);}
+\draw[thick] (7.09,0)--(7.09,4);
+\draw[thick] (9.79,0)--(9.79,4);
+\node[above] at (7.09,4){\small $\partial R_1$};
+\node[above] at (9.79,4){\small $\partial R_2$};
+\node[above left] at (7.1,2.05){\small $B_i$};
+\node[above right] at (7.08,2.05){\small $B_{i+1}$};
+\node[below right] at (0.05,3.95){\small $I$};
+\node[above right] at (.95,2.95){\small $\frac12I$};
+\node[below] at (5.55,1.9){\small balls of radius $\rho_J$};
+\node[below] at (5.55,1.45){\small on the arc $\Gamma_I$};
+\node at (5.6,3.6){\small inside $R_1$};
+\node at (8.42,3.6){\small outside $R_1$};
+\end{tikzpicture}
+\caption{The chain of a cell $I$ (schematic). The balls shrink inside $\frac12I$ and have a constant radius on the arc. At the exit from $R_1$ the link between $B_i$ and $B_{i+1}$ is changed.}\label{fig:chain}
+\end{figure}
+
+Let $\cN$ be the union of all balls $B_i^I$ with $I\in\cI$ and $i>J$. The number of these balls is at most $C'2^J$, where $C'$ depends on the arcs, but not on $J$. By \eqref{eq:kappa} we have $\kappa p<d-1$ and $\kappa'q<d-1$. Hence
+\begin{equation}\label{eq:small}
+2^J\rho_J^d\,\bigl(1+a_J^p+(a'_J)^q\bigr)\longrightarrow0\qquad(J\to\infty),
+\end{equation}
+if everything else is fixed. We write $o(1)$ for quantities that tend to zero if $J\to\infty$ and all other parameters are fixed.
+
+For $R\in\cQ$ with $I\subset R$ let $i_R(I)$ be the index with
+\begin{equation}\label{eq:exitindex}
+B_i^I\subset R\ \text{ for }i\le i_R(I),\qquad B_i^I\cap R=\emptyset\ \text{ for }i>i_R(I).
+\end{equation}
+By Lemma~\ref{lem:arcs}(b), $J<i_{R_1}(I)<i_{R_2}(I)<\dots$ if $J$ is large: the chain leaves the cubes one after the other.
+
+\subsection{The functions on a chain}\label{ss:functions}
+Fix a radial function $\theta\in C_c^\infty(B(0,1))$ with $0\le\theta\le1$, $\theta\not\equiv0$. For a ball $B=B(z,\rho)$ let $\theta_B(x)=\theta(\frac{x-z}\rho)$, $\tilde\theta_B(x)=\frac{(x-z)\cdot\bu_1}\rho\,\theta_B(x)$ and $\sigma_B(x)=\sgn((x-z)\cdot\bu_1)$.
+
+For $I\in\cI$ we define four functions $\e_1^I,\e_2^I,\e_1'^I,\e_2'^I$ on $\R^d$. Let
+\[
+\e_1^I=\begin{cases}a_i&\text{on }B_i^I,\ 1\le i\le M_I,\\\varpi&\text{on }I\setminus(\cN\cup\bigcup_{i=1}^JB_i^I),\\0&\text{elsewhere,}\end{cases}
+\qquad
+\e_2^I=\begin{cases}a_i\sigma_{B_i^I}&\text{on }B_i^I,\ 1\le i\le M_I,\\\sigma_{B_0^I}&\text{on }B_0^I,\\0&\text{elsewhere.}\end{cases}
+\]
+Here $\varpi\in[\frac12,2]$ is the constant for which the function $\varpi\one_{I\setminus\bigcup_{i\le J}B_i^I}+\sum_{i\le J}a_i\one_{B_i^I}$ has mean one over $I$. It exists if $c_0$ is small, because $\kappa<d$. The functions $\e_1'^I$ and $\e_2'^I$ are defined in the same way with $a'_i$ and a constant $\varpi'$ instead of $a_i$ and $\varpi$. So, up to the small set $\cN$, the functions $\e_1^I$ and $\e_1'^I$ have mean one over $I$, and $\e_2^I$ and $\e_2'^I$ have mean zero. The functions for different cells have disjoint supports. By \eqref{eq:small}, and since $\kappa p<d$ and $\kappa'q<d$,
+\begin{equation}\label{eq:enorm}
+\int\bigl(|\e_1^I|^p+|\e_2^I|^p\bigr)\le C|I|+o(1),\qquad\int\bigl(|\e_1'^I|^q+|\e_2'^I|^q\bigr)\le C|I|+o(1).
+\end{equation}
+
+\emph{Dual functions.} We omit the index $I$. On $B=B_i$ we put $n_{i,1}=\theta_B/\ip{\theta_B}{\e_1}$, $n_{i,2}=\tilde\theta_B/\ip{\tilde\theta_B}{\e_2}$, $n'_{i,1}=\theta_B/\ip{\theta_B}{\e'_1}$ and $n'_{i,2}=\tilde\theta_B/\ip{\tilde\theta_B}{\e'_2}$. By symmetry,
+\begin{equation}\label{eq:dual}
+\ip{n_{i,a}}{\e_b}=\delta_{ab},\quad\ip{n'_{i,a}}{\e'_b}=\delta_{ab},\quad|\nabla^mn_{i,a}|\le\frac{C\rho_i^{-d-m}}{a_i},\quad|\nabla^mn'_{i,a}|\le\frac{C\rho_i^{-d-m}}{a'_i}\qquad(m=0,1),
+\end{equation}
+where $\rho_0=\ell$ and $a_0=a'_0=1$. By \eqref{eq:key} it follows for $i\ge1$ that
+\begin{equation}\label{eq:parcel}
+|I|\,|\nabla^mn'_{i,a}|\le C\rho_i^{-m}a_i,\qquad|I|\,|\nabla^mn_{i,a}|\le C\rho_i^{-m}a'_i\qquad(m=0,1).
+\end{equation}
+So the function $|I|n'_{i,1}$, which will be the value of an operator on $\e_2$, is not larger than $\e_2$ on $B_i$. It is a parcel that can be handed on from ball to ball.
+
+\subsection{Ordinary links}\label{ss:links}
+Fix $\chi\in C_c^\infty((-\frac58,\frac58)^d)$ with $0\le\chi\le1$ and $\sum_{z\in\Z^d}\chi(x-z)=1$, and let $\chi_I(x)=\chi((x-x_I)/\ell)$. Then $\supp\chi_I\subset2I$ and $\chi_I=1$ on $\frac12I$. Let
+\begin{equation}\label{eq:beta}
+\begin{aligned}
+\beta_0&=|I|n'_{1,1}-\chi_I,&\qquad\beta_i&=|I|(n'_{i+1,1}-n'_{i,1})\quad(1\le i<M_I),\\
+\beta'_0&=|I|n_{1,1}-\chi_I,&\beta'_i&=|I|(n_{i+1,1}-n_{i,1})\quad(1\le i<M_I).
+\end{aligned}
+\end{equation}
+The \emph{ordinary link} number $i$ of the cell $I$, $0\le i<M_I$, is the kernel
+\begin{equation}\label{eq:link}
+K_i(x,y)=\beta_i(x)\,n_{i,2}(y)+n'_{i,2}(x)\,\beta'_i(y).
+\end{equation}
+Let $U_0=2I$ and $U_i=B_i\cup B_{i+1}$ for $i\ge1$; these sets have a diameter at most $C\rho_i$. By \eqref{eq:dual} and \eqref{eq:parcel}
+\begin{equation}\label{eq:linksize}
+K_i\in C_c^\infty(U_i\times U_i),\qquad|\nabla^mK_i|\le C\rho_i^{-d-m}\quad(m=0,1).
+\end{equation}
+
+For $i\ge1$ the link $K_i$ moves a parcel from $B_i$ to $B_{i+1}$:
+\begin{equation}\label{eq:linkvalues}
+T_{K_i}\e_1=0,\qquad T_{K_i}\e_2=\beta_i,\qquad T_{K_i}^*\e'_1=0,\qquad T_{K_i}^*\e'_2=\beta'_i .
+\end{equation}
+This follows from \eqref{eq:dual}, because $\ip{\beta'_i}{\e_1}=|I|-|I|=0$, $\ip{\beta'_i}{\e_2}=0$, $\ip{\beta_i}{\e'_1}=0$ and $\ip{\beta_i}{\e'_2}=0$.
+
+The link $K_0$ collects the parcel. Its support is not contained in $I\times I$, so we need periodic functions. Let $\he_a$, $a=1,2$, be the function on $\R^d$ which on every cube $I'\in\cD_{m_*}$ is given by the formula for $\e_a^{I'}$, but without the set $\cN$; that is, $\he_1=\varpi$ on $I'\setminus\bigcup_{i\le J}B_i^{I'}$. The functions $\he'_a$ are defined in the same way. They are periodic. Then
+\begin{equation}\label{eq:link0}
+T_{K_0}\he_1=0,\qquad T_{K_0}\he_2=\beta_0,\qquad T_{K_0}^*\he'_1=0,\qquad T_{K_0}^*\he'_2=\beta'_0 .
+\end{equation}
+Indeed, by periodicity $\ip{\chi_I}{\he_1}=\int_I\he_1\sum_{z\in\Z^d}\chi_I(\cdot-\ell z)=\int_I\he_1=|I|$ and $\ip{\chi_I}{\he_2}=\int_I\he_2=0$, and the same holds for $\he'_1$ and $\he'_2$. So $\ip{\beta'_0}{\he_1}=|I|-|I|=0$, and so on.
+
+\subsection{Exit links}\label{ss:exit}
+For $Q\in\cQ$ the test function $b^1_Q$ will be, up to a factor close to one, the function
+\begin{equation}\label{eq:f}
+f_Q^1=\one_Q\sum_{I\in\cI,\,I\subset Q}\bigl(g_Q(I)\,\e_1^I+A_Q(I)\,\e_2^I\bigr),\qquad f_Q^2=\one_Q\sum_{I\in\cI,\,I\subset Q}\bigl(g_Q(I)\,\e_1'^I+A_Q(I)\,\e_2'^I\bigr).
+\end{equation}
+Here $g_Q$ and $A_Q$ are the functions of Lemma~\ref{lem:coarse}, which are constant on the cells. By \eqref{eq:exitindex} the restriction of $f_Q^1$ to the chain of $I$ is $g_Q(I)\e_1+A_Q(I)\e_2$ on the balls with $i\le i_Q(I)$ and zero on the other ones. The sum of the ordinary links with $i<i_Q(I)$ maps it to $A_Q(I)(|I|n'_{i_Q(I),1}-\chi_I)$: the surplus $A_Q(I)$ on $I$ is cancelled, and a parcel lies in the last ball of the chain in $Q$. The link between this ball and the next one must unload the parcel outside $Q$. So this link has to satisfy one more condition.
+
+\begin{lemma}\label{lem:exit}
+Let $J<i<M_I$ and $(g,A)\in\R^2$, $(g,A)\ne(0,0)$. There is a kernel $K$ with \eqref{eq:linksize} and \eqref{eq:linkvalues} such that
+\begin{equation}\label{eq:exit}
+\begin{aligned}
+T_K\bigl((g\e_1+A\e_2)\one_{B_i}\bigr)&=-A|I|n'_{i,1}+\xi,\\
+T_K^*\bigl((g\e'_1+A\e'_2)\one_{B_i}\bigr)&=-A|I|n_{i,1}+\xi',
+\end{aligned}
+\qquad\xi,\xi'\in C_c^\infty(B_{i+1}).
+\end{equation}
+The constant in \eqref{eq:linksize} depends only on $d,p,q$, and not on $(g,A)$.
+\end{lemma}
+
+\begin{proof}
+We use Lemma~\ref{lem:rank} with $U=U_i$, $\rho=\rho_J$, the functions
+\[
+f_1=\e_1,\quad f_2=\e_2,\quad f_3=(g\e_1+A\e_2)\one_{B_i},\qquad f'_1=\e'_1,\quad f'_2=\e'_2,\quad f'_3=(g\e'_1+A\e'_2)\one_{B_i},
+\]
+and the values
+\begin{align*}
+\gamma_1&=0,&\gamma_2&=\beta_i,&\gamma_3&=-A|I|n'_{i,1}+\xi,&\xi&=|I|(A\,n'_{i+1,1}-g\,n'_{i+1,2}),\\
+\gamma'_1&=0,&\gamma'_2&=\beta'_i,&\gamma'_3&=-A|I|n_{i,1}+\xi',&\xi'&=|I|(A\,n_{i+1,1}-g\,n_{i+1,2}).
+\end{align*}
+We check the compatibility conditions with \eqref{eq:dual}. For $a,b\le2$ both sides of \eqref{eq:compat} are zero, as in Section~\ref{ss:links}. Moreover
+\begin{align*}
+\ip{\gamma_1}{f'_3}&=0,&\ip{f_1}{\gamma'_3}&=-A|I|+A|I|=0,\\
+\ip{\gamma_2}{f'_3}&=-|I|\ip{n'_{i,1}}{f'_3}=-g|I|,&\ip{f_2}{\gamma'_3}&=\ip{\e_2}{\xi'}=-g|I|,\\
+\ip{\gamma_3}{f'_3}&=-A|I|\ip{n'_{i,1}}{f'_3}=-Ag|I|,&\ip{f_3}{\gamma'_3}&=-A|I|\ip{f_3}{n_{i,1}}=-Ag|I|,
+\end{align*}
+and the conditions for $(a,b)=(3,1)$ and $(3,2)$ hold by symmetry. The condition for $(3,3)$ holds because the pair $(g,A)$ is the same in $f_3$ and in $f'_3$.
+
+Let $|V|=(g^2+A^2)^{1/2}$, $F_1=F_2=a_J$, $F'_1=F'_2=a'_J$, $F_3=a_J|V|$ and $F'_3=a'_J|V|$. The dual functions are $n_1=n_{i+1,1}$, $n_2=n_{i+1,2}$ and
+\[
+n_3=|V|^{-2}\bigl(g(n_{i,1}-n_{i+1,1})+A(n_{i,2}-n_{i+1,2})\bigr).
+\]
+Then $\ip{n_1}{f_3}=\ip{n_2}{f_3}=0$, since $f_3=0$ on $B_{i+1}$, and $\ip{n_3}{\e_1}=\ip{n_3}{\e_2}=0$, $\ip{n_3}{f_3}=|V|^{-2}(g^2+A^2)=1$. The functions $n'_b$ are defined in the same way. By \eqref{eq:dual} and \eqref{eq:parcel} all size conditions of Lemma~\ref{lem:rank} hold; for the last one we use $|I|\le Ca_Ja'_J\rho_J^d$, that is, \eqref{eq:key}.
+\end{proof}
+
+\subsection{The operator \texorpdfstring{$\aZ$}{Z}}
+For $I\in\cI$ and $0\le i<M_I$ let $K_i^I$ be the following kernel. If $i=i_R(I)$ for a cube $R\in\cQ$ with $I\subset R$ and $(g_R(I),A_R(I))\ne(0,0)$, let $K_i^I$ be the kernel of Lemma~\ref{lem:exit} with $(g,A)=(g_R(I),A_R(I))$. This cube $R$ is unique, because the chain leaves the cubes $R_j(I)$ at different places. Otherwise let $K_i^I$ be the ordinary link \eqref{eq:link}. We define
+\[
+\aZ=\sum_{I\in\cI}\sum_{i=0}^{M_I-1}T_{K_i^I} .
+\]
+
+\begin{lemma}\label{lem:fine}
+\begin{enumerate}
+\item[(a)] The kernel of $\aZ$ is in $C_c^\infty(\R^d\times\R^d)$, vanishes outside $2Q_0\times2Q_0$ and satisfies \eqref{eq:kernel} with a constant $C(d,p,q)$.
+\item[(b)] $\sum_{I,i}\int|K_i^I(x,y)|\,dy\le C$ for all $x$ and $\sum_{I,i}\int|K_i^I(x,y)|\,dx\le C$ for all $y$. So $|\aZ f|\le C\|f\|_\infty$ and $\|\aZ\|_{L^2\to L^2}\le C$.
+\item[(c)] Let $Q\in\cQ$, and let $X_Q$ be the set of all points of $Q$ whose distance from the boundary of some cube of $\cD_{n_*}$ is at most $3\sqrt d\,\ell$. Then, as $J\to\infty$,
+\[
+\aZ f_Q^1=-A_Q+o(1)\ \text{ on }Q\setminus X_Q,\qquad|\aZ f_Q^1|\le CG+o(1)\ \text{ on }X_Q,
+\]
+uniformly in $x$. The same holds for $\aZ^*f_Q^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a), (b) The kernel $K_i^I$ vanishes outside $U_i\times U_i$ and satisfies \eqref{eq:linksize}. Every point of $\R^d$ belongs to at most $C$ of the sets $U_i$ of all cells. This implies (a) and (b).
+
+(c) Let $x\in Q$, let $I\in\cI$, and let $f=f_Q^1$.
+
+\emph{Let first $I\not\subset Q$.} Then $I\cap Q=\emptyset$, and $f=0$ on all balls of the chain of $I$. So $T_{K_i^I}f=0$ for $i\ge1$. Since $n_{0,2}$ and $n'_{0,2}$ are supported in $B_0^I\subset I$, \eqref{eq:link} shows that $T_{K_0^I}f$ is supported in $B_0^I$. So the cell contributes nothing on $Q$.
+
+\emph{Let now $I\subset Q$}, $g=g_Q(I)$, $A=A_Q(I)$ and $i_0=i_Q(I)$. For $1\le i<i_0$ we have $f=g\e_1+A\e_2$ on $U_i$, and \eqref{eq:linkvalues} gives $T_{K_i^I}f=A\beta_i$; this holds also if $K_i^I$ is the exit link of another cube $R\ne Q$. For $i=i_0$ we have $f=(g\e_1+A\e_2)\one_{B_{i_0}}$ on $U_{i_0}$, and by \eqref{eq:exit} $T_{K_{i_0}^I}f=-A|I|n'_{i_0,1}$ on $Q$, since $\xi=0$ outside $B_{i_0+1}$ and this ball does not meet $Q$. (If $(g,A)=(0,0)$, then $f=0$ on $U_{i_0}$.) For $i>i_0$ the set $U_i$ does not meet $Q$, so $T_{K_i^I}f=0$ on $Q$. We take the sum over $i$ with \eqref{eq:beta}:
+\begin{equation}\label{eq:telescope}
+\sum_{i=1}^{M_I-1}T_{K_i^I}f=A|I|(n'_{i_0,1}-n'_{1,1})-A|I|n'_{i_0,1}=-A|I|n'_{1,1}\qquad\text{on }Q.
+\end{equation}
+
+It remains to consider $K_0^I$. Suppose first that all cubes of $\cD_{m_*}$ which meet $2I$ lie in the same cube of $\cD_{n_*}$ as $I$. Then $g_Q$ and $A_Q$ are constant on their union, and $f=g\he_1+A\he_2$ on $2I\setminus\cN$. By \eqref{eq:small} the integral of $|f|+|\he_1|+|\he_2|$ over $\cN$ is $o(1)$. So by \eqref{eq:link0}
+\[
+T_{K_0^I}f=A\beta_0+o(1)=A|I|n'_{1,1}-A\chi_I+o(1),
+\]
+and together with \eqref{eq:telescope} the contribution of $I$ on $Q$ is $-A_Q(I)\chi_I+o(1)$. If the condition on $I$ is not satisfied, then $I$ is close to the boundary of a cube of $\cD_{n_*}$. In this case \eqref{eq:linksize} and $\int_{2I}|f|\le CG|I|+o(1)$ show that $|T_{K_0^I}f|\le CG+o(1)$, and this function is supported in $2I$. So is the function \eqref{eq:telescope}, which is at most $CG$ by \eqref{eq:parcel}.
+
+Every point lies in at most $C$ of the sets $2I$. This proves the second estimate in (c). If $x\in Q\setminus X_Q$, then all cells $I$ with $x\in2I$ satisfy the condition, and they lie in the same cube of $\cD_{n_*}$ as $x$. So $\aZ f(x)=-A_Q(x)\sum_I\chi_I(x)+o(1)=-A_Q(x)+o(1)$.
+
+The statement for $\aZ^*f_Q^2$ is proved in the same way, because all formulas for $T_K$ and $T_K^*$ are symmetric.
+\end{proof}
+
+\section{Small exponents and dyadic cubes}\label{s:small}
+
+\subsection{The order of the choices}\label{ss:order}
+The construction has many parameters. They are chosen in the order of Table~\ref{tab:order}. Every choice depends only on the lines above it. The constants $C$ depend only on the first line; in particular they do not depend on $N$.
+
+\begin{table}[ht]
+\caption{The parameters in the order in which they are chosen.}\label{tab:order}
+\begin{tabular}{@{}lll@{}}
+\toprule
+&parameters&conditions\\
+\midrule
+1&$\nu$, hence $\mu=2^{-\nu}$ and $r=4/\mu$; $\kappa,\kappa'$; $c_0$&\eqref{eq:nu}, \eqref{eq:kappa}; depend only on $d,p,q$\\
+2&$N$, hence $L=2^N$, $k_*$ and $G$&$N$ is arbitrary; in the end $N\to\infty$\\
+3&$\eta$&\eqref{eq:choice}\\
+4&$m_1,n_1,m_2,n_2,\dots,m_{k_*},n_{k_*}=n_*$, one after another&\eqref{eq:choice}\\
+5&$m_*$, hence $\ell=2^{-m_*}$ and the cells&\eqref{eq:mstar}\\
+6&the arcs $\Gamma_I$&Lemma~\ref{lem:arcs}\\
+7&$J$, hence the chains and $\cN$&$J$ is large\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+After the fourth choice the operator $\aS$ is fixed. Let $D_\aS$ be the maximum of $|\nabla_xK_\aS|+|\nabla_yK_\aS|$, where $K_\aS$ is the kernel of $\aS$, and let $u\ge\max\{p',q'\}$ be a fixed number, for instance $u=\max\{p',q'\}$. From now on the constants $C$ may depend also on $u$. We choose $m_*$ so large that
+\begin{equation}\label{eq:mstar}
+D_\aS\,G\,\ell\le1\qquad\text{and}\qquad G^u\,2^{n_*-m_*}\le1.
+\end{equation}
+
+\subsection{\texorpdfstring{Proof of Theorem~\ref{thm:neg} for $p,q<2$ and dyadic cubes}{Proof of Theorem 2 for small exponents and dyadic cubes}}\label{ss:proofsmall}
+Let $T=\aS+\aZ$. By Section~\ref{ss:coarse} and Lemma~\ref{lem:fine}(a) its kernel is real, belongs to $C_c^\infty(\R^d\times\R^d)$ and satisfies \eqref{eq:kernel} with $C=C(d,p,q)$. It vanishes outside $2Q_0\times2Q_0$.
+
+\emph{Cubes $Q\in\cQ$.} Let $f_Q^1$ and $f_Q^2$ be the functions \eqref{eq:f}. They vanish outside $Q$. By \eqref{eq:enorm} and \eqref{eq:small}
+\[
+\int_Q|f_Q^1|^p\le C\sum_{I\subset Q}|I|\bigl(|g_Q(I)|^p+|A_Q(I)|^p\bigr)+o(1)=C\int_Q(|g_Q|^p+|A_Q|^p)+o(1)\le C|Q|+o(1);
+\]
+in the last step we have used \eqref{eq:coarse}, $p\le s$ and H\"older's inequality. In the same way $\int_Q|f_Q^2|^q\le C|Q|+o(1)$. On a cell $I\subset Q$ and outside $\cN$ the function $f_Q^1-g_Q$ is $g_Q(I)(\he_1-1)+A_Q(I)\he_2$, and this function has mean zero over $I$ and is at most $CG|I|$ in $L^1(I)$. The integral of $|f_Q^1|+|g_Q|$ over $\cN$ is $o(1)$ by \eqref{eq:small}. This has two consequences. First, $\av{f_Q^1}Q=1+o(1)$. Second, for all $x$
+\[
+|\aS f_Q^1(x)-\aS g_Q(x)|\le D_\aS\,\sqrt d\,\ell\cdot CG|Q|+o(1)\le C+o(1),
+\]
+so $\aS f_Q^1=A_Q+O(1)$ on $Q$ by \eqref{eq:coarse}, if $J$ is large. We add Lemma~\ref{lem:fine}(c): if $J$ is large, then
+\[
+|Tf_Q^1|\le C\ \text{ on }Q\setminus X_Q,\qquad|Tf_Q^1|\le CG\ \text{ on }X_Q .
+\]
+Since $|X_Q|\le C2^{n_*-m_*}|Q|$, we get $\int_Q|Tf_Q^1|^u\le C|Q|+CG^u2^{n_*-m_*}|Q|\le C|Q|$ by \eqref{eq:mstar}. All these relations are symmetric in the two families of functions, because $\aS$ is symmetric and the coefficients in $f_Q^1$ and $f_Q^2$ are the same. Hence also $\int_Q|T^*f_Q^2|^u\le C|Q|$. We put $b_Q^1=f_Q^1/\av{f_Q^1}Q$ and $b_Q^2=f_Q^2/\av{f_Q^2}Q$. As $q'\le u$ and $p'\le u$, these functions have all properties in \eqref{eq:system}. The family $\cQ$ is finite, so one $J$ is large enough for all $Q\in\cQ$.
+
+\emph{The other dyadic cubes.} Let $Q\in\cD\setminus\cQ$. If $\ell(Q)<2^{-n_*}$ or $Q\cap Q_0=\emptyset$, let $b_Q^1=b_Q^2=\one_Q$. By Lemma~\ref{lem:coarse}(a) and Lemma~\ref{lem:fine}(b), $|T\one_Q|+|T^*\one_Q|\le C$ on $Q$; if $Q\cap Q_0=\emptyset$, then $\aS\one_Q=0$. Otherwise $Q_0\subset Q$ and $Q\ne Q_0$. Then $Q\cap2Q_0$ is contained in a cube with side length $\frac32\le\frac34\ell(Q)$, so $|Q\setminus2Q_0|\ge(1-(\frac34)^d)|Q|$. Let $b_Q^1=b_Q^2$ be the multiple of $\one_{Q\setminus2Q_0}$ with mean one. Then $Tb_Q^1=T^*b_Q^2=0$.
+
+\emph{The norm.} Let $P_*$ and $E$ be as in Lemma~\ref{lem:coarse}(b). By Lemma~\ref{lem:fine}(b), $|T\one_{P_*}|\ge L-C$ on $E$, so $\|T\|_{L^2\to L^2}\ge(L-C)/\sqrt2$. All constants $C$ are independent of $N$, and $L=2^N$ is as large as we like. This proves the first part of Theorem~\ref{thm:neg} for $p,q<2$.\qed
+
+\begin{remark}\label{rem:outside}
+These systems are not buffered, as it must be by Theorem~\ref{thm:HN1}. On the ball $B_{i+1}^I$ with $i=i_Q(I)$, which lies outside $Q$, the function $Tb^1_Q$ contains the term $\xi$ of Lemma~\ref{lem:exit}. It is of the size $|g_Q(I)|\,|I|/(a'_J\rho_J^d)$, and since $\kappa'q<d-1$, the integral of its $q'$-th power is at least $c\,|g_Q(I)|^{q'}|I|\,2^{Jq'/q}$.
+\end{remark}
+
+\section{All exponents}\label{s:all}
+
+Let $d\ge3$, $p,q\in(1,\infty)$ and $\frac1p+\frac1q>\frac d{d-1}$. Then one of the exponents is smaller than $2$. If both are, as is always the case for $d=3$, the first part of Theorem~\ref{thm:neg} is proved. We can exchange $T$ and $T^*$, so let now $p<2\le q$. The constants $C$ depend on $d,p,q$ only. We describe what has to be changed in Sections~\ref{s:walk}--\ref{s:small}.
+
+The operator $\aS$ will not be symmetric, and there will be two different companion pairs, $(g,A)$ for $\aS$ and $(h,B)$ for $\aS^*$. The second pair has to be bounded in $L^q$ with $q\ge2$. For this purpose the walk gets additional moves (Section~\ref{ss:reset}). Then the test functions $b^1_Q$ and $b^2_Q$ have different coefficients, and the compatibility condition at the exits fails. We repair it by an exchange between the chains of different cells (Section~\ref{ss:exchange}).
+
+\subsection{The walk with resets}\label{ss:reset}
+The inequality $\frac1p+\frac1q>1$ is equivalent to $(p-1)(q-1)<1$. So there is a rational number $\vartheta$ with $p-1<\vartheta<\frac1{q-1}\le1$. We write $\vartheta=\frac{k_2}{k_1+k_2}$ with integers $k_1,k_2\ge1$. Then $k_1(1-p)+k_2(2-p)=(k_1+k_2)(\vartheta-(p-1))>0$ and $k_1+k_2(2-q)=(k_1+k_2)(1-\vartheta(q-1))>0$. We choose $k_1$ and $k_2$ so large that
+\begin{equation}\label{eq:k1k2}
+k_1(1-p)+k_2(2-p)>\frac p2,\qquad k_1+k_2(2-q)>\frac q2 .
+\end{equation}
+
+The visits of a path are numbered $1,2,3,\dots$. A visit is called \emph{plain} if its number is congruent to one of $1,\dots,2k_2$ modulo $k_1+2k_2$; otherwise it is called a \emph{reset visit}. A plain visit is a visit as in Section~\ref{s:walk}. A reset visit begins, at its entrance, with $\Lambda^2$ additional moves, the \emph{reset moves}; here $\Lambda=2^{N-n}$ as in Section~\ref{ss:visit}. In a reset move the position does not change, and a random number $z\in[-1,1]$ is drawn, independently of the past. The law of $z$ is that of $\cos(2\pi\Theta)$, where $\Theta$ is uniformly distributed on $\{(i-\frac12)/M_1:1\le i\le M_1\}$ and $M_1\ge4$ is an even number which may depend on the number of the move. So $\E z=0$. After the reset moves the visit goes on as in Section~\ref{s:walk}. The number of the visit and the number of the remaining reset moves belong to the state. The walk stops after at most $k_*=(N+2)(L^2+L+2)$ moves.
+
+Both pairs $(g,A)$ and $(h,B)$ follow the rules of Table~\ref{tab:moves} in the runs and at the coin tosses. In a reset move, let $t$ be the number of the remaining reset moves, this one included; then
+\begin{equation}\label{eq:resetmove}
+(g,A)\ \to\ (g,\,A+zg),\qquad(h,B)\ \to\ \bigl(h+ez,\,B+\tfrac12e\bigr),\qquad e=-\frac{2B}t .
+\end{equation}
+Since $B+\frac12e=B(1-\frac1t)$, the number $e$ is the same in all reset moves of one visit, and $B=0$ after the last one. This is their purpose. The price is that $A$ changes by a random amount of the order $g\Lambda$. The numbers $g$ and $h$ are still martingales.
+
+\begin{lemma}\label{lem:walk2}
+If $\nu=\nu(p,q)$ is large enough, there is a constant $C=C(p,q)$ such that for every $N$, every reachable state $X$ and all $A_0,B_0\in[-1,1]$ the pairs which start in $X$ with $(1,A_0)$ and $(1,B_0)$ satisfy
+\[
+\E\bigl(|g_{\mathrm{end}}|^p+|A_{\mathrm{end}}|^p\bigr)\le C,\qquad\E\bigl(|h_{\mathrm{end}}|^q+|B_{\mathrm{end}}|^q\bigr)\le C .
+\]
+\end{lemma}
+
+\begin{proof}
+In this proof $C$ does not depend on $\mu$, while $C_\mu$ may depend on $\mu$. Let $V=(v,w)$ be the data \eqref{eq:vw} of $(g,A)$ at an entrance, and let $V'=(v',w')$ be those of $(h,B)$, that is, $w'=-\sigma B/\Lambda$ and $v'=h-w'$; in a reset visit we mean the values before the reset moves. Let $V_1$ and $V_1'$ be the data at the next entrance. Expectations of functions of $V_1$ and $V_1'$ are taken over the event that there is a next visit. For $\varrho\in(1,\infty)$ let $|V|_\varrho^\varrho=|v|^\varrho+|w|^\varrho$ and $\Phi_\varrho(V)=|v|^\varrho+\mu^{-\varrho/2}|w|^\varrho$.
+
+\emph{Plain visits.} Table~\ref{tab:visit} holds for both pairs. So for every $\varrho\in(1,\infty)$
+\begin{equation}\label{eq:plain}
+\E\,\Phi_\varrho(V_1)\le C\mu\bigl(\mu^{-\varrho}|w|^\varrho+|v|^\varrho+\mu^{-\varrho/2}|v|^\varrho\bigr)+C\mu^2\bigl(1+\mu^{-\varrho/2}\bigr)|v|^\varrho\le C\mu^{1-\varrho/2}\,\Phi_\varrho(V),
+\end{equation}
+and the same is true for $V'$.
+
+\emph{Reset visits.} Let $\zeta$ be the sum of the $\Lambda^2$ numbers $z$ of this visit, and let $Y=\zeta/\Lambda$. The numbers $z$ are independent, bounded by one and have mean zero. Hence $\E|Y|^m\le C_m$ for all $m$. By \eqref{eq:resetmove} the pairs after the reset moves are $(g,A+g\zeta)$ and $(h+e\zeta,0)$ with $e=-2B/\Lambda^2=2\sigma w'/\Lambda$. So the visit goes on like a plain visit that is entered with the data
+\begin{equation}\label{eq:afterreset}
+V_*=(v+\sigma gY,\ w-\sigma gY),\qquad V'_*=(h+2\sigma w'Y,\ 0),\qquad g=v+w,\ h=v'+w' .
+\end{equation}
+By Table~\ref{tab:visit}
+\begin{equation}\label{eq:resetgrowth}
+\E|V_1|_p^p\le C\mu^{1-p}\,\E|V_*|_p^p\le C\mu^{1-p}|V|_p^p,\qquad\E|V'_1|_q^q\le C\mu\,\E|V'_*|_q^q\le C\mu|V'|_q^q .
+\end{equation}
+In the second estimate there is no factor $\mu^{-q}$, because the second component of $V'_*$ is zero.
+
+\emph{Periods.} Consider $k_1+2k_2$ consecutive visits which begin with a visit whose number is $1$ modulo $k_1+2k_2$. We have $|V|_\varrho^\varrho\le\Phi_\varrho(V)\le\mu^{-\varrho/2}|V|_\varrho^\varrho$. So \eqref{eq:plain}, used $2k_2$ times, and \eqref{eq:resetgrowth}, used $k_1$ times, show that during these visits the expectations of $|V|_p^p$ and $|V'|_q^q$ are multiplied at most by
+\[
+C\mu^{-p/2+2k_2(1-p/2)+k_1(1-p)}=C\mu^{k_1(1-p)+k_2(2-p)-p/2}\quad\text{and}\quad C\mu^{-q/2+2k_2(1-q/2)+k_1}=C\mu^{k_1+k_2(2-q)-q/2}.
+\]
+By \eqref{eq:k1k2} both exponents are positive. We choose $\nu$ so large that both factors are at most $\frac12$. In a single visit the expectations are multiplied at most by $C_\mu$. Hence, if we start at an entrance with the data $V,V'$, the sums of the expectations of $|V|_p^p$ and of $|V'|_q^q$ over all following entrances are at most $C_\mu|V|_p^p$ and $C_\mu|V'|_q^q$. By (V1), (V4) and \eqref{eq:afterreset} the final values are controlled in the same way by the data of the last visit.
+
+\emph{The first visit.} If no reset moves remain in the state $X$, then Steps~2 and~3 in Section~\ref{ss:prooflemma} apply to both pairs. Suppose that $t\ge1$ reset moves remain. Then $W=a$ and $t\le\Lambda^2$. After these moves the pairs are $(1,A_0+\zeta')$ and $(1-2B_0\zeta'/t,0)$, where $\zeta'$ is the sum of the remaining numbers $z$. We have $\E|\zeta'|^p\le C\Lambda^p$ and $|2B_0\zeta'/t|\le2$. So the data at this moment have bounded moments, and the visit goes on like a plain visit.
+\end{proof}
+
+\subsection{The coarse operator}\label{ss:coarse2}
+We use the construction of Section~\ref{s:coarse} with the new walk and the new number $k_*$. Now we choose $\psi$ such that in addition
+\begin{equation}\label{eq:psi2}
+\int\psi(x)\cos(2\pi x_1)\,dx=\int\psi(x)\cos(4\pi x_1)\,dx=0 .
+\end{equation}
+An example is the convolution of an even nonnegative function in $C_c^\infty(B(0,\frac12))$ with the uniform distribution on the segment $\{\tau\bu_1:|\tau|\le\frac12\}$. In \eqref{eq:choice} we replace $G^s$ by $G^q$ and require also $n_k\ge m_k+2$. There is a fourth case for the step number $k$ and $P\in\cD_{n_{k-1}}$.
+\begin{itemize}
+\item[(E)] \emph{The next move of the state of $P$ is a reset move.} Let $\aS_k^P$ have the kernel
+\[
+\zeta_P(x)\,\cos(2\pi2^{m_k}x_1)\,\psi_{m_k}(x-y)\,\zeta_P(y).
+\]
+Every child $P'$ of $P$ gets the number $z_{P'}=\cos(2\pi2^{m_k}(x_{P'})_1)$. A child is living if it is contained in a cube of $\cD_{m_k}$ that is contained in the core $P^\circ$; then it gets the state after the reset move with $z=z_{P'}$. The other children are dead.
+\end{itemize}
+In every cube of $\cD_{m_k}$ the numbers $2^{m_k}(x_{P'})_1$ are, modulo one, the numbers $(i-\frac12)/M_1$ with $M_1=2^{n_k-m_k}$, and all $i$ occur equally often. So the numbers $z_{P'}$ have the law which is required for $z$, and
+\begin{equation}\label{eq:zmean}
+\sum_{P'}z_{P'}=0,
+\end{equation}
+where the sum is taken over all children of $P$. The estimates \eqref{eq:Kk} remain true. If $x\in P^\circ$, then $\zeta_P=1$ on $B(x,2^{-m_k})$, and \eqref{eq:psi2} gives
+\begin{equation}\label{eq:Evalues}
+\aS_k^P1(x)=\cos(2\pi2^{m_k}x_1),\qquad(\aS_k^P)^*1(x)=0,\qquad(\aS_k^P)^*\bigl(\cos(2\pi2^{m_k}(\cdot)_1)\bigr)(x)=\tfrac12 ;
+\end{equation}
+for the last relation we use $\cos^2t=\frac12(1+\cos2t)$. So $\aS_k^P$ acts on a function with the mean $g$ like the multiplication by $gz$, and $(\aS_k^P)^*$ maps $h+ez$ to $\frac12e$. This is \eqref{eq:resetmove}.
+
+\emph{Pairs on cubes.} For $P\in\cD_{n_k}$ and $A_0,B_0\in[-1,1]$ we define $(g,A)$ and $(h,B)$ on the cubes $P_1\subset P$ of $\cD_{n_k}\cup\dots\cup\cD_{n_*}$, beginning with $(1,A_0)$ and $(1,B_0)$. In the cases (R), (B) and (S) both pairs follow the rules of Section~\ref{ss:pairscubes}; the operators $\aS_l^{P_1}$ are symmetric there. Let (E) hold for $P_1\in\cD_{n_{l-1}}$, let $t$ be the number of its remaining reset moves, $e=-2B(P_1)/t$, and let $P_2$ be a child of $P_1$. Then
+\[
+g(P_2)=g(P_1),\qquad A(P_2)=A(P_1)+g(P_1)\,(\aS_l^{P_1}1)(x_{P_2}),\qquad h(P_2)=h(P_1)+e\,z_{P_2},
+\]
+and $B(P_2)=B(P_1)+\frac12e$ if $P_2$ is living, while $B(P_2)=B(P_1)+(\aS_l^{P_1})^*\bigl(h(P_1)+e\sum_{P'}z_{P'}\one_{P'}\bigr)(x_{P_2})$ if $P_2$ is dead. Let $G$ be a bound for $|g|+|A|+|h|+|B|$; it depends only on $N$, $p$ and $q$.
+
+\begin{lemma}\label{lem:coarse2}
+For every $Q\in\cQ$ there are functions $g_Q,A_Q,h_Q,B_Q$ on $Q$ which are constant on the cubes of $\cD_{n_*}$ and satisfy
+\begin{gather*}
+\av{g_Q}Q=\av{h_Q}Q=1,\qquad\int_Q\bigl(|g_Q|^p+|A_Q|^p+|h_Q|^q+|B_Q|^q\bigr)\le C|Q|,\\
+|\aS g_Q-A_Q|+|\aS^*h_Q-B_Q|\le C\ \text{ on }Q,\qquad|g_Q|+|A_Q|+|h_Q|+|B_Q|\le CG
+\end{gather*}
+and
+\begin{equation}\label{eq:flux0}
+\int_Q(h_QA_Q-g_QB_Q)=0 .
+\end{equation}
+Moreover (a) of Lemma~\ref{lem:coarse} holds for $\aS$ and $\aS^*$, and (b) holds for $\aS$.
+\end{lemma}
+
+\begin{proof}
+We repeat the proofs of Lemmas~\ref{lem:cube} and~\ref{lem:coarse}, with Lemma~\ref{lem:walk2} in place of Lemma~\ref{lem:walk}. The start values on the cubes $P\in\cD_{n_k}$ in $Q$ are $A_0(P)=(\aS_k\one_Q)(x_P)$ and $B_0(P)=(\aS_k^*\one_Q)(x_P)$. By \eqref{eq:zmean} the mean of $h$ over the children of a cube is preserved in the case (E). The only new point is Lemma~\ref{lem:cube}(c) in the case (E). Let $x\in P_2\subset P_1$ as above. The function $g-g(P_1)$ has mean zero on every child of $P_1$, so $\aS_lg(x)=g(P_1)\aS_l^{P_1}1(x_{P_2})+O(G2^{m_l-n_l})$ as before. The function $h-h(P_1)-e\sum_{P'}z_{P'}\one_{P'}$ has mean zero on every child, so
+\[
+\aS_l^*h(x)=(\aS_l^{P_1})^*\Bigl(h(P_1)+e\sum_{P'}z_{P'}\one_{P'}\Bigr)(x_{P_2})+O(G2^{m_l-n_l}).
+\]
+If $P_2$ is living, this is $\frac12e+O(G2^{m_l-n_l})$ by \eqref{eq:Evalues}, because $|z_{P'}-\cos(2\pi2^{m_l}y_1)|\le C2^{m_l-n_l}$ for $y\in P'$. Lemma~\ref{lem:first} remains true, since the first visit is plain. On the event in that lemma the walk stops in the first visit, so there are no reset moves, and the proof of Lemma~\ref{lem:coarse}(b) applies to $\aS$.
+
+This gives functions with all properties except \eqref{eq:flux0}. Let $\alpha_Q=|Q|^{-1}\int_Q(g_QB_Q-h_QA_Q)$. Since $\int h_Q\,\aS g_Q=\int g_Q\,\aS^*h_Q$, we have $|\alpha_Q|\le C\av{|g_Q|+|h_Q|}Q\le C$. We replace $A_Q$ by $A_Q+\alpha_Q$. Then all other properties remain true, and \eqref{eq:flux0} holds because $\int_Qh_Q=|Q|$.
+\end{proof}
+
+\subsection{Exchange between the chains}\label{ss:exchange}
+The cells, the arcs $\Gamma_I$, the chains, the functions $\e_1^I,\e_2^I,\e_1'^I,\e_2'^I$ and the ordinary links are the same as in Section~\ref{s:fine}; there we have used only \eqref{eq:kappa}. If we take the coefficients $(g,A)=(g_Q(I),A_Q(I))$ for $f^1_Q$ and $(h,B)=(h_Q(I),B_Q(I))$ for $f^2_Q$, then in the proof of Lemma~\ref{lem:exit} the two sides of the compatibility condition for $(a,b)=(3,3)$ become $-Ah|I|$ and $-gB|I|$. Their difference is $-N_Q(I)|I|$, where
+\[
+N_Q=h_QA_Q-g_QB_Q .
+\]
+By \eqref{eq:flux0} the sum of the numbers $N_Q(I)|I|$ over all cells in $Q$ is zero. So the cells of $Q$ can exchange these amounts. For this we need new chains inside $Q$ which connect the exits.
+
+\emph{New arcs.} For $Q\in\cQ$ let $I^1,\dots,I^m$ be the cells in $Q$, $m=m(Q)\ge2$. Let $z^l$ be the point where $\Gamma_{I^l}$ crosses the boundary of $Q$, and let
+\begin{equation}\label{eq:F}
+F_l=\sum_{i=1}^l|I^i|N_Q(I^i)\quad(0\le l\le m),\qquad\text{so}\quad F_0=F_m=0,\quad|F_l|\le CG^2 .
+\end{equation}
+For $1\le l<m$ we choose a smooth arc $\Gamma^Q_l$ from $z^l$ to $z^{l+1}$, whose other points lie in the interior of $Q$. Since $d\ge3$, we can choose these arcs for all $Q\in\cQ$, one after another as in the proof of Lemma~\ref{lem:arcs}, such that they do not meet the cubes $\frac12I$, $I\in\cI$, and such that all arcs $\Gamma_I$ and $\Gamma^Q_l$ are pairwise disjoint, except that $\Gamma^Q_{l-1}$, $\Gamma^Q_l$ and $\Gamma_{I^l}$ have the common point $z^l$. Near $z^l$ these three arcs are segments with three different directions, which form fixed angles. The arcs do not depend on $J$.
+
+\emph{New balls.} If $J$ is large, we put balls of radius $\rho_J$ on every arc $\Gamma^Q_l$ as we did on the arcs $\Gamma_I$. The first and the last one have the distance $C_7\rho_J$ from $z^l$ and from $z^{l+1}$, where $C_7=C_7(d)$ is so large that all balls on all arcs are pairwise disjoint and that the balls on $\Gamma^Q_l$ are contained in $Q$. Let $\Pi_Q$ be the union of the balls on $\Gamma^Q_1,\dots,\Gamma^Q_{m-1}$. For $1<l\le m$ let $H^-_l$ be the last ball on $\Gamma^Q_{l-1}$, and for $1\le l<m$ let $H_l^+$ be the first ball on $\Gamma^Q_l$. From now on $\cN$ is the union of all balls $B_i^I$, $i>J$, and of all sets $\Pi_Q$, $Q\in\cQ$; the functions $\e_a^I$ and $\e_a'^I$ are zero on the new balls. The relation \eqref{eq:small} and its consequences remain true. We put
+\begin{equation}\label{eq:f2}
+\begin{aligned}
+f_Q^1&=\one_Q\sum_{I\subset Q}\bigl(g_Q(I)\,\e_1^I+A_Q(I)\,\e_2^I\bigr)+a_J\one_{\Pi_Q},\\
+f_Q^2&=\one_Q\sum_{I\subset Q}\bigl(h_Q(I)\,\e_1'^I+B_Q(I)\,\e_2'^I\bigr)+a'_J\one_{\Pi_Q}.
+\end{aligned}
+\end{equation}
+So $f_Q^1$ and $f_Q^2$ vanish on $\Pi_R$ for $R\ne Q$.
+
+For a ball $H\subset\Pi_Q$ let $n_H=\theta_H/(a_J\int\theta_H)$ and $n'_H=\theta_H/(a'_J\int\theta_H)$. Since $\kappa+\kappa'>d$, the product $a_Ja'_J\rho_J^d$ tends to infinity with $J$. Hence, if $J$ is large,
+\begin{equation}\label{eq:Fsize}
+|F_l|\,|\nabla^mn'_H|\le\rho_J^{-m}a_J\qquad(m=0,1).
+\end{equation}
+
+\emph{Exchange links.} For two consecutive balls $H,H^+$ on $\Gamma^Q_l$ let
+\begin{equation}\label{eq:exlink}
+K(x,y)=F_l\,\bigl(n'_{H^+}(x)-n'_H(x)\bigr)\,n_H(y).
+\end{equation}
+By \eqref{eq:Fsize} we have $|\nabla^mK|\le C\rho_J^{-d-m}$ for $m=0,1$. Moreover
+\begin{equation}\label{eq:exlinkvalues}
+T_K(a_J\one_{H\cup H^+})=F_l(n'_{H^+}-n'_H),\qquad T_K^*(a'_J\one_{H\cup H^+})=0 .
+\end{equation}
+
+\begin{lemma}\label{lem:exit2}
+Let $Q\in\cQ$, $I=I^l$, $i=i_Q(I)$, $(g,A)=(g_Q(I),A_Q(I))$, $(h,B)=(h_Q(I),B_Q(I))$ and $U=B_i\cup B_{i+1}\cup H^-_l\cup H^+_l$. There is a kernel $K\in C_c^\infty(U\times U)$ with $|\nabla^mK|\le C\rho_J^{-d-m}$ for $m=0,1$ which satisfies \eqref{eq:linkvalues} and
+\begin{equation}\label{eq:exit2}
+\begin{aligned}
+T_Kf_Q^1&=-A|I|n'_{i,1}-F_{l-1}n'_{H_l^-}+F_ln'_{H_l^+}+\xi,\\
+T_K^*f_Q^2&=-B|I|n_{i,1}+\xi',
+\end{aligned}
+\qquad\xi,\xi'\in C_c^\infty(B_{i+1}).
+\end{equation}
+If $l=1$ or $l=m$, then $H_1^-$, respectively $H_m^+$, and the corresponding terms have to be omitted.
+\end{lemma}
+
+\begin{proof}
+We apply Lemma~\ref{lem:rank} with $f_1=\e_1$, $f_2=\e_2$, $f_3=f_Q^1$, $f'_1=\e'_1$, $f'_2=\e'_2$ and $f'_3=f^2_Q$, restricted to $U$. So
+\[
+f_3=(g\e_1+A\e_2)\one_{B_i}+a_J\one_{H_l^-\cup H_l^+},\qquad f'_3=(h\e'_1+B\e'_2)\one_{B_i}+a'_J\one_{H_l^-\cup H_l^+}.
+\]
+The values $\gamma_a,\gamma'_b$ for $a,b\le2$ are the same as in the proof of Lemma~\ref{lem:exit}, and $\gamma_3$, $\gamma'_3$ are the right sides of \eqref{eq:exit2} with
+\[
+\xi=|I|(A\,n'_{i+1,1}-g\,n'_{i+1,2}),\qquad\xi'=|I|(B\,n_{i+1,1}-h\,n_{i+1,2}).
+\]
+The functions $\e_a$ and $\e'_a$ vanish on $H_l^\pm$. As in Lemma~\ref{lem:exit} we see that both sides of \eqref{eq:compat} are $0$ for $(a,b)=(1,3)$ and $(3,1)$, $-h|I|$ for $(2,3)$ and $-g|I|$ for $(3,2)$. For $(3,3)$ we have
+\[
+\ip{\gamma_3}{f'_3}=-Ah|I|-F_{l-1}+F_l,\qquad\ip{f_3}{\gamma'_3}=-gB|I|,
+\]
+and these numbers are equal, because $F_l-F_{l-1}=|I|N_Q(I)=|I|(hA-gB)$ by \eqref{eq:F}.
+
+Let $|V|=(g^2+A^2)^{1/2}$ and $F_3=a_J(1+|V|)$. The dual functions are $n_1=n_{i+1,1}$, $n_2=n_{i+1,2}$, and
+\[
+n_3=|V|^{-2}\bigl(g(n_{i,1}-n_{i+1,1})+A(n_{i,2}-n_{i+1,2})\bigr)\ \text{ if }|V|>1,\qquad n_3=n_H\ \text{ if }|V|\le1,
+\]
+where $H$ is one of the balls $H_l^\pm$; at least one of them exists, since $m\ge2$. The functions $n'_b$ and the number $F'_3$ are defined in the same way with $(h,B)$. By \eqref{eq:dual}, \eqref{eq:parcel}, \eqref{eq:Fsize} and \eqref{eq:key} all size conditions hold.
+\end{proof}
+
+\subsection{\texorpdfstring{End of the proof of the first part of Theorem~\ref{thm:neg}}{End of the proof of the first part of Theorem 2}}\label{ss:endall}
+Let $\aZ$ be the sum of the following operators: the operators with the kernels of Lemma~\ref{lem:exit2} for all $Q\in\cQ$ and all cells $I\subset Q$; the ordinary links $K_i^I$ for all other pairs $(I,i)$ with $I\in\cI$ and $0\le i<M_I$; and the operators with the kernels \eqref{eq:exlink} for all $Q\in\cQ$, $1\le l<m(Q)$ and all pairs of consecutive balls on $\Gamma^Q_l$. As before, every point belongs to at most $C$ of the sets on which these kernels live. So (a) and (b) of Lemma~\ref{lem:fine} hold. We claim that also (c) holds in the form
+\[
+\aZ f_Q^1=-A_Q+o(1),\quad\aZ^*f_Q^2=-B_Q+o(1)\ \text{ on }Q\setminus X_Q,\qquad|\aZ f_Q^1|+|\aZ^*f_Q^2|\le CG+o(1)\ \text{ on }X_Q .
+\]
+
+We go through the proof of Lemma~\ref{lem:fine}(c). Let $I\in\cI$. If $K_i^I$ is the exit link of a cube $R\ne Q$, then $f_Q^1$ vanishes on the balls of $\Pi_R$. So on the set $U$ of this link $f_Q^1$ equals $g_Q(I)\e_1+A_Q(I)\e_2$ if $R\subset Q$, and it is zero if $I\not\subset Q$ or $Q\subset R$. Hence \eqref{eq:linkvalues} gives the same values as for an ordinary link. The exchange links of $R$ give zero. So nothing changes, except that the exit links and the exchange links of $Q$ itself produce new terms on $\Pi_Q$. By \eqref{eq:exit2} and \eqref{eq:exlinkvalues} the sum of these terms in $\aZ f_Q^1$ is
+\[
+\sum_{l=2}^m\bigl(-F_{l-1}n'_{H_l^-}\bigr)+\sum_{l=1}^{m-1}F_ln'_{H_l^+}+\sum_{l=1}^{m-1}F_l\bigl(n'_{H_{l+1}^-}-n'_{H_l^+}\bigr)=0;
+\]
+the third sum is the telescoping sum of the exchange links on the arcs $\Gamma^Q_l$. In $\aZ^*f_Q^2$ there are no such terms. This proves the claim.
+
+The rest is as in Section~\ref{ss:proofsmall}, with $(h_Q,B_Q)$ and $\aS^*$ in place of $(g_Q,A_Q)$ and $\aS$ in the statements about $f_Q^2$ and $T^*$. The values $a_J$ and $a'_J$ on $\Pi_Q$ contribute only $o(1)$ to all norms and mean values, by \eqref{eq:small}. This completes the proof of the first part of Theorem~\ref{thm:neg}.\qed
+
+\section{Test functions on all cubes}\label{s:cubes}
+
+In this section we prove the second part of Theorem~\ref{thm:neg}, and Theorem~\ref{thm:ss}. In Sections~\ref{ss:geometry}--\ref{ss:proofcubes} we assume $d\ge3$, $p,q\in(1,2)$ and $\frac1p+\frac1q>\frac d{d-1}$, and $s=\max\{p,q\}$. In Section~\ref{ss:Scubes} it is enough that $d\ge1$ and $s\in(1,2)$.
+
+For the family of all cubes we cannot change one link of a chain for every cube that is left by the chain. If the chain of a cell $I$ is cut at the same link, or at neighbouring links, for two cubes $Q$ and $Q'$, then the compatibility condition for $b^1_Q$ and $b^2_{Q'}$ says that the vectors $(g_Q(I),A_Q(I))$ and $(g_{Q'}(I),A_{Q'}(I))$ are parallel. So these vectors must be determined by the place where the chain is cut. This can be achieved, because a cell needs only $k_*$ different vectors, and because the scales \eqref{eq:scales} are very different.
+
+\subsection{Test functions for the coarse operator}\label{ss:Scubes}
+Let $M_0\ge1$ be a number, which will be chosen after $G$ and before the scales. In \eqref{eq:choice} we require in addition
+\begin{equation}\label{eq:M0}
+2^{n_k-m_k}\ge M_0\qquad(1\le k\le k_*).
+\end{equation}
+For $P\in\cD_{n_k}$, $P\subset Q_0$, let $g_P=g_{P,0}$ and $A_P=A_{P,0}$ be the functions of Section~\ref{ss:pairscubes} for the pair which starts on $P$ with $(1,0)$. By Lemma~\ref{lem:cube}
+\begin{equation}\label{eq:gP}
+\av{g_P}P=1,\qquad\int_P(|g_P|^s+|A_P|^s)\le C|P|,\qquad\Bigl|\sum_{l>k}\aS_lg_P-A_P\Bigr|\le C\ \text{ on }P .
+\end{equation}
+
+Let $Q$ be a cube with $\ell(Q)\ge M_02^{-n_*}$. Let $k(Q)=1$ if $\ell(Q)\ge M_02^{-n_1}$, and otherwise let $k(Q)=k\in\{2,\dots,k_*\}$ be the number with
+\begin{equation}\label{eq:kQ}
+M_02^{-n_k}\le\ell(Q)<M_02^{-n_{k-1}}.
+\end{equation}
+With $k=k(Q)$ let $\mathcal P_Q$ be the family of all $P\in\cD_{n_k}$ with $P\subset Q\cap Q_0$. For every $P\in\mathcal P_Q$ we choose a number $\iota(P)\in\{k,k+1\}$, with $\iota(P)=k$ if $k=k_*$. If $\iota(P)=k$, let $(F_Q,A^*_Q)=(g_P,A_P)$ on $P$. If $\iota(P)=k+1$, let $(F_Q,A_Q^*)=(g_{P'},A_{P'})$ on every $P'\in\cD_{n_{k+1}}$ with $P'\subset P$. Let $(F_Q,A_Q^*)=(1,0)$ on $Q\setminus Q_0$, and $(F_Q,A_Q^*)=(0,0)$ on all remaining points of $\R^d$.
+
+\begin{lemma}\label{lem:Scubes}
+For every choice of the numbers $\iota(P)$,
+\[
+\av{F_Q}Q=1+O\Bigl(\frac1{M_0}\Bigr),\qquad\int_Q(|F_Q|^s+|A^*_Q|^s)\le C|Q|,\qquad|\aS F_Q-A_Q^*|\le C\ \text{ on }Q,\qquad|F_Q|+|A_Q^*|\le G .
+\]
+\end{lemma}
+
+\begin{proof}
+The second and the fourth relation follow from \eqref{eq:gP} and \eqref{eq:G}. The function $F_Q$ has mean one on every $P\in\mathcal P_Q$ and on $Q\setminus Q_0$. The other points of $Q$ have at most the distance $\sqrt d2^{-n_k}$ from the boundary of $Q$. They form a set of measure at most $C2^{-n_k}\ell(Q)^{d-1}\le C|Q|/M_0$. This proves the first relation.
+
+If $x\in Q\setminus Q_0$, then $\aS F_Q(x)=0$. Let $x\in Q\cap Q_0$. If $k\ge2$, then \eqref{eq:kQ} and \eqref{eq:M0} give
+\[
+\sum_{l<k}|\aS_lF_Q(x)|\le C\sum_{l<k}2^{m_ld}\int_Q|F_Q|\le C2^{m_{k-1}d}|Q|\le C\bigl(M_02^{m_{k-1}-n_{k-1}}\bigr)^d\le C .
+\]
+The kernel of $\aS_k$ is at most $C2^{m_kd}$ and vanishes for $|x-y|\ge2^{-m_k}$. The ball $B(x,2^{-m_k})$ is covered by cubes of $\cD_{n_k}$ with a total measure at most $C2^{-m_kd}$, and the integral of $|F_Q|$ over each of these cubes is at most $C$ times its measure. So $|\aS_kF_Q(x)|\le C$. For $l>k$ the value $\aS_lF_Q(x)$ depends only on the restriction of $F_Q$ to the cube $P\in\cD_{n_k}$ that contains $x$. If $P\notin\mathcal P_Q$, then $F_Q=0$ on $P$ and $\aS_lF_Q(x)=0$. If $P\in\mathcal P_Q$ and $\iota(P)=k$, then $\sum_{l>k}\aS_lF_Q(x)=A_P(x)+O(1)$ by \eqref{eq:gP}. Let finally $\iota(P)=k+1$ and $x\in P'\subset P$, $P'\in\cD_{n_{k+1}}$. The function $F_Q$ has mean one on every cube of $\cD_{n_{k+1}}$ in $P$. As in the proof of Lemma~\ref{lem:cube}(c), $\aS_{k+1}F_Q(x)=\aS_{k+1}^P1(x)+O(1)=O(1)$. By \eqref{eq:gP} for $P'$, $\sum_{l>k+1}\aS_lF_Q(x)=A_{P'}(x)+O(1)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ss}]
+Let $d\ge1$ and $1<s<2$. We take a constant $M_0=M_0(d,s)$ for which the mean values in Lemma~\ref{lem:Scubes} are at least $\frac12$. Let $K$ be the kernel of $\aS$. It is symmetric and satisfies \eqref{eq:kernel} with $C=C(d)$, see Section~\ref{ss:coarse}. For cubes $Q$ with $\ell(Q)\ge M_02^{-n_*}$ let $b_Q=F_Q/\av{F_Q}Q$, with $\iota(P)=k(Q)$ for all $P$. By Lemma~\ref{lem:Scubes} this function has the required properties. If $\ell(Q)<M_02^{-n_*}$, let $b_Q=\one_Q$. By \eqref{eq:M0} we have $\ell(Q)\le2^{-m_{k_*}}$, so $|\aS\one_Q|\le C\sum_l2^{m_ld}|Q|\le C$. By Lemma~\ref{lem:coarse}(b) $\|\aS\|_{L^2\to L^2}\ge(L-C)/\sqrt2$, and $L=2^N$ is as large as we like.
+\end{proof}
+
+\subsection{The geometry of the chains}\label{ss:geometry}
+Let $\omega=d^{-1/2}(1,\dots,1)$. All arcs will have approximately this direction. Then every cube is left only once, through one of its upper faces. Let $\bu^*$ be a unit vector that is orthogonal to $\omega$. Since the orthogonal complement of $\omega$ has the dimension $d-1\ge2$, we can choose for all cells $I\in\cI$ unit vectors $\omega_I$ which are orthogonal to $\omega$, pairwise different, and satisfy $\omega_I\cdot\bu^*\le0$. Let $\phi\colon[0,\infty)\to[0,1]$ be smooth and nondecreasing, $\phi=0$ on $[0,1]$ and $\phi=1$ on $[2,\infty)$. Let $c_2=2\sqrt d\sup\phi'$, and let $c_1=c_1(d)>0$ be a small constant.
+
+The definitions in Section~\ref{ss:cells} are changed as follows. In \eqref{eq:heights} let $\rho_i=2^{-\bar\imath-5}c_1\ell$. The balls in the cell $I$ are
+\[
+B_0^I=B\bigl(x_I-\tfrac{c_1\ell}8\omega,\tfrac{c_1\ell}{32}\bigr),\qquad B_i^I=B\bigl(x_I+8\rho_i\bu^*,\rho_i\bigr)\quad(1\le i\le J).
+\]
+They are contained in $B(x_I,\frac14c_1\ell)$. The arcs are explicit:
+\begin{equation}\label{eq:arc}
+\Gamma_I(\tau)=x_I+\tau\omega+c_1\ell\,\phi\Bigl(\frac\tau{c_2c_1\ell}\Bigr)\omega_I\qquad\bigl(0\le\tau\le4\sqrt d\,M_02^{-n_1}\bigr).
+\end{equation}
+By the choice of $c_2$, every coordinate of $\Gamma_I(\tau)$ increases with a speed between $\frac1{2\sqrt d}$ and $\frac3{2\sqrt d}$.
+
+\emph{The arcs are pairwise disjoint, and $\Gamma_I$ does not meet the closures of the balls $B_i^{I'}$, $I'\in\cI$, $0\le i\le J$.} To see this, let $I\ne I'$, and let $\pi$ be the orthogonal projection along $\omega$. We have $x_I-x_{I'}=\ell z$ with $z\in\Z^d$, and $|\pi z|^2=|z|^2-\frac1d(\sum z_i)^2$ is a multiple of $\frac1d$. So either $|\pi x_I-\pi x_{I'}|\ge\ell/\sqrt d$, or $\pi x_I=\pi x_{I'}$. In the first case the arc $\Gamma_I$ and the balls of $I$ do not meet those of $I'$, since their projections are contained in balls of radius $c_1\ell$ with the centres $\pi x_I$ and $\pi x_{I'}$. In the second case $|x_I-x_{I'}|\ge\sqrt d\,\ell$. The projection of $\Gamma_I$ is the segment from $\pi x_I$ to $\pi x_I+c_1\ell\omega_I$. Since $\omega_I$ and $\omega_{I'}$ are different unit vectors, the projections of $\Gamma_I$ and $\Gamma_{I'}$ have only the point $\pi x_I$ in common. The points of $\Gamma_I$ whose projection has a distance less than $c_1\ell$ from $\pi x_I$ lie in $B(x_I,\frac\ell4)$, because $\tau<2c_2c_1\ell$ for these points and $c_1$ is small. The same holds for $\Gamma_{I'}$. So the arcs are disjoint, and $\Gamma_I$ does not meet $B(x_{I'},\frac12c_1\ell)$. Finally, let $\varrho=8\rho_i$. A point of $\Gamma_I$ is $x_I+\tau\omega+\lambda\omega_I$ with $\tau,\lambda\ge0$. Its distance from the centre $x_I+\varrho\bu^*$ of $B_i^I$, $i\ge1$, is at least $\varrho$, because $\omega_I\cdot\bu^*\le0$, and its distance from the centre of $B_0^I$ is at least $\frac18c_1\ell$.
+
+\emph{Chains.} Let $C_5=6\sqrt d$. For $i>J$ let $B_i^I$ be the ball with the radius $\rho_J$ and the centre $\Gamma_I((i-J)C_5\rho_J)$, as long as this parameter is in the interval in \eqref{eq:arc}; let $M_I$ be the last index. If $J$ is large, then all balls $B_i^I$, $I\in\cI$, $0\le i\le M_I$, are pairwise disjoint. By \eqref{eq:M0} and \eqref{eq:choice} we have $M_02^{-n_1}\le2^{-m_1}\le\frac14\eta$, so the chains are contained in $2Q_0$, if $c_d$ is small. The number of all balls is at most $C'2^J$, and \eqref{eq:small} holds. We define $\cN$, the functions $\e_a^I,\e_a'^I$, the dual functions and the ordinary links as in Section~\ref{s:fine}, with $\theta_B$, $\tilde\theta_B$ and $\sigma_B$ as before.
+
+\emph{The place where a cube is left.} Let $Q$ be a cube and let $I\subset Q$ be a cell. Let $c(I,Q)\in\{J,\dots,M_I\}$ be the largest index such that $B_i^I\subset Q$ for all $i$ with $J<i\le c(I,Q)$. Then
+\begin{equation}\label{eq:leave}
+B_i^I\cap Q=\emptyset\qquad\text{for all }i\ge c(I,Q)+2 .
+\end{equation}
+Indeed, every coordinate of the centres increases by at least $C_5\rho_J/(2\sqrt d)=3\rho_J$ from one ball to the next one, beginning with the point $x_I\in Q$. So the ball with the index $c(I,Q)+1$ is not contained in $Q$ because it exceeds an upper face of $Q$, and then the next balls lie beyond this face.
+
+Let $f_1,\dots,f_d$ be the coordinates of the upper faces of $Q$, and for $x\in Q$ let $\Delta_Q(x)=\sqrt d\,\min_i(f_i-x_i)$. By \eqref{eq:arc} the $i$-th coordinate of $\Gamma_I(\tau)$ is $(x_I)_i+\tau/\sqrt d+O(\ell)$. So if $c(I,Q)<M_I$, then the parameter of the first ball that is not contained in $Q$ satisfies
+\begin{equation}\label{eq:Delta}
+\bigl|(c(I,Q)+1-J)C_5\rho_J-\Delta_Q(x_I)\bigr|\le C\ell .
+\end{equation}
+
+\emph{Zones.} Let $\tau_1=\infty$, $\tau_k=2\sqrt d\,M_02^{-n_{k-1}}$ for $2\le k\le k_*$, and $\tau_{k_*+1}=0$. The ball $B_i^I$, $i>J$, belongs to the \emph{zone} $k\in\{1,\dots,k_*\}$ if $\tau_{k+1}\le(i-J)C_5\rho_J<\tau_k$. So the chain passes first through zone $k_*$ and finally through zone $1$. If $J$ is large, every zone of every chain contains at least $20$ balls. Let $z(I,Q)$ be the zone of the ball number $c(I,Q)+1$, and let $z(I,Q)=1$ if $c(I,Q)=M_I$. We have
+\begin{equation}\label{eq:zone}
+z(I,Q)\ge k(Q).
+\end{equation}
+For $k(Q)=1$ this is trivial. If $k=k(Q)\ge2$, then $\Delta_Q(x_I)\le\sqrt d\,\ell(Q)<\frac12\tau_k$ by \eqref{eq:kQ}. The arcs have the length $2\tau_2\ge2\tau_k$ in the parameter $\tau$. So $c(I,Q)<M_I$, and the chain leaves $Q$ at a parameter smaller than $\tau_k$ by \eqref{eq:Delta}.
+
+\subsection{Zone kernels}\label{ss:zones}
+For a cell $I$ and $1\le k\le k_*$ let $V_k(I)=(g_P(I),A_P(I))$, where $P\in\cD_{n_k}$ is the cube that contains $I$. In the zone $k$ the chain of $I$ is prepared for test functions with coefficients parallel to $V_k(I)$. Let $(v_1,v_2)$ be a unit vector with $V_k(I)=|V_k(I)|(v_1,v_2)$. On the balls of the zone $k$ we use the functions
+\[
+f_V=v_1\e_1+v_2\e_2,\quad f_U=-v_2\e_1+v_1\e_2,\qquad f'_V=v_1\e'_1+v_2\e'_2,\quad f'_U=-v_2\e'_1+v_1\e'_2
+\]
+and the dual functions $n_i^V=v_1n_{i,1}+v_2n_{i,2}$, $n_i^U=-v_2n_{i,1}+v_1n_{i,2}$, $n'^V_i=v_1n'_{i,1}+v_2n'_{i,2}$, $n'^U_i=-v_2n'_{i,1}+v_1n'_{i,2}$. Let $B_a,\dots,B_b$ be the balls of the zone, and put $n_i^V=n_i^U=n'^V_i=n'^U_i=0$ if $i\notin\{a,\dots,b\}$. The \emph{zone kernel} is
+\begin{equation}\label{eq:zonekernel}
+K(x,y)=|I|\sum_{i=a}^b\Bigl(n'^U_i(x)\bigl(n^V_{i-1}(y)-n^V_{i-2}(y)\bigr)+n'^V_i(x)\bigl(n^U_{i+1}(y)-n^U_{i+2}(y)\bigr)\Bigr).
+\end{equation}
+By \eqref{eq:dual} and \eqref{eq:parcel} we have $|\nabla^mK|\le C\rho_J^{-d-m}$, $m=0,1$, and $K(x,y)=0$ if $|x-y|\ge C\rho_J$. The sums telescope. For $a\le c\le b$ and $E_c=B_a\cup\dots\cup B_c$ we get
+\begin{gather}
+T_K(f_V\one_{E_c})=|I|(n'^U_{a+1}-n'^U_{c+2}),\qquad T_K^*(f'_V\one_{E_c})=|I|(n^U_{a+1}-n^U_{c+2}),\label{eq:zoneV}\\
+T_K(f_U\one_{E_b})=|I|n'^V_{b-1},\qquad T_K^*(f'_U\one_{E_b})=|I|n^V_{b-1}.\label{eq:zoneU}
+\end{gather}
+So, if $f_V$ is cut after the ball $B_c$, then a new parcel appears only in the ball $B_{c+2}$.
+
+\emph{Connecting kernels.} At the beginning of the zone $k_*$, that is, on $B_J\cup B_{J+1}\cup B_{J+2}$, and between two consecutive zones, that is, on the last two balls of the inner zone and the first two balls of the outer zone, we add one more kernel. It has to cancel the terms which the neighbouring kernels produce at this place. Let $X=x_1\e_1+x_2\e_2=x_Vf_V+x_Uf_U$ and $X'=x'_1\e'_1+x'_2\e'_2=x'_Vf'_V+x'_Uf'_U$. There are three kinds of such terms $r(X)$ for $T_K$ and $r'(X')$ for $T_K^*$:
+\begin{itemize}
+\item[(1)] the sum of the ordinary links with $0\le i<J$ leaves $r(X)=x_2|I|n'_{J,1}$ and $r'(X')=x'_2|I|n_{J,1}$ on $B_J$, by \eqref{eq:linkvalues} and \eqref{eq:beta};
+\item[(2)] the end of a zone leaves $r(X)=x_U|I|n'^V_{b-1}$ and $r'(X')=x'_U|I|n^V_{b-1}$, by \eqref{eq:zoneU};
+\item[(3)] the beginning of a zone leaves $r(X)=x_V|I|n'^U_{a+1}$ and $r'(X')=x'_V|I|n^U_{a+1}$, by \eqref{eq:zoneV} with $c=b$.
+\end{itemize}
+The numbers $\ip{r(X)}{X'}-\ip X{r'(X')}$ are
+\[
+|I|(x_2x'_1-x_1x'_2)\ \text{ in case (1)},\qquad|I|(x_Ux'_V-x_Vx'_U)\ \text{ in case (2)},\qquad|I|(x_Vx'_U-x_Ux'_V)\ \text{ in case (3)}.
+\]
+The bilinear form $x_2x'_1-x_1x'_2$ does not change if the same rotation is applied to $(x_1,x_2)$ and to $(x'_1,x'_2)$. So the number in case (2) is the same as in case (1), and the number in case (3) is its negative. At every connection a term of the kind (1) or (2) meets a term of the kind (3). Hence, if $r$ and $r'$ now denote the sums of the two terms, then $\ip{r(X)}{X'}=\ip X{r'(X')}$. This is the compatibility condition for the functions $\e_1,\e_2$ and $\e'_1,\e'_2$ with the values $-r(\e_a)$ and $-r'(\e'_b)$, and Lemma~\ref{lem:rank} gives the connecting kernel. The size conditions follow from \eqref{eq:dual}, \eqref{eq:parcel} and \eqref{eq:key}. At the end of the zone $1$ we do not add anything.
+
+For $I\in\cI$ let $\aZ_I$ be the sum of the operators with the following kernels: the ordinary links $K_i^I$, $0\le i<J$, the $k_*$ zone kernels and the $k_*$ connecting kernels. Let $\aZ=\sum_I\aZ_I$. As before, (a) and (b) of Lemma~\ref{lem:fine} hold for $\aZ$.
+
+\begin{lemma}\label{lem:cut}
+Let $I$ be a cell, $1\le k\le k_*$ and $(g,A)=V_k(I)$. Let $c$ be the index of a ball in the zone $k$ which is not one of the first five and not one of the last five balls of this zone; if $k=1$, the last five balls are allowed. Let $f$ be a function with $f=g\he_1+A\he_2$ on $2I\setminus\cN$, $f=g\e_1^I+A\e_2^I$ on $B_i^I$ for $J<i\le c$, $f=0$ on $B_i^I$ for $i>c$, and $\int_{2I\cap\cN}|f|=o(1)$. Then
+\[
+\aZ_If=-A\chi_I+\xi+o(1)\qquad\text{with }\xi\in C_c^\infty(B_{c+2}^I),\quad\xi=0\text{ if }c+2>M_I .
+\]
+If $f$ is as above with $\he'_a,\e_a'^I$ in place of $\he_a,\e_a^I$, then $\aZ_I^*f=-A\chi_I+\xi'+o(1)$ with $\xi'$ of the same kind.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:link0} and \eqref{eq:linkvalues} the ordinary links give $A(|I|n'_{J,1}-\chi_I)+o(1)$. In the zones before the zone $k$, and at the connections before this zone, $f$ is not cut. So the term on $B_J$ and all terms at these connections cancel with the values of the connecting kernels. In the zone $k$ we have $f=(g^2+A^2)^{1/2}f_V$ up to the ball $B_c$. By \eqref{eq:zoneV} this gives a term at the beginning of the zone, which is cancelled by the connecting kernel, and the term $\xi=-(g^2+A^2)^{1/2}|I|n'^U_{c+2}$. The connection after the zone $k$ and the later zones do not see $f$, because $c\le b-5$ if $k\ge2$. The proof for $\aZ_I^*$ is the same.
+\end{proof}
+
+\subsection{\texorpdfstring{Proof of the second part of Theorem~\ref{thm:neg}}{Proof of the second part of Theorem 2}}\label{ss:proofcubes}
+Let $u$ be as in Section~\ref{ss:order} and
+\begin{equation}\label{eq:M0choice}
+M_0=C_4G^u
+\end{equation}
+with a large constant $C_4=C_4(d,p,q)$. The order of the choices is that of Table~\ref{tab:order}; $M_0$ is chosen after $G$, and \eqref{eq:M0} is added in line~4. Let $T=\aS+\aZ$. As before the kernel of $T$ satisfies \eqref{eq:kernel} with $C=C(d,p,q)$, and $\|T\|_{L^2\to L^2}\ge(L-C)/\sqrt2$.
+
+If $\ell(Q)<M_02^{-n_*}$, let $b_Q^1=b^2_Q=\one_Q$. As in the proof of Theorem~\ref{thm:ss}, $|\aS\one_Q|\le C$, and $|\aZ\one_Q|+|\aZ^*\one_Q|\le C$ by Lemma~\ref{lem:fine}(b).
+
+Let $Q$ be a cube with $\ell(Q)\ge M_02^{-n_*}$, and let $k=k(Q)$. We define the numbers $\iota(P)$, $P\in\mathcal P_Q$, by
+\[
+\iota(P)=k+1\ \text{ if }k<k_*\text{ and }z(I,Q)\ge k+1\text{ for all cells }I\subset P,\qquad\iota(P)=k\ \text{ otherwise.}
+\]
+Let $F_Q$ and $A_Q^*$ be the functions of Section~\ref{ss:Scubes}. On a cell $I\subset P\in\mathcal P_Q$ they are constant, and $(F_Q,A_Q^*)=V_{\iota(P)}(I)$. A cell $I$ with $I\cap Q\ne\emptyset$ is called \emph{regular} if
+\begin{itemize}
+\item[(r1)] $I\subset P$ for a cube $P\in\mathcal P_Q$, and $z(I,Q)=\iota(P)$;
+\item[(r2)] $c(I,Q)$ is an index as in Lemma~\ref{lem:cut} with the zone $z(I,Q)$ in place of $k$;
+\item[(r3)] all cubes of $\cD_{m_*}$ which meet $2I$ lie in the same cube of $\cD_{n_*}$ as $I$.
+\end{itemize}
+Otherwise $I$ is irregular. We put
+\[
+f_Q^1=F_Q\ \text{ on }Q\setminus\cN\text{ outside the regular cells},\qquad f_Q^1=F_Q(I)\,\e_1^I+A_Q^*(I)\,\e_2^I\ \text{ on }(I\setminus\cN)\cup\bigcup_{J<i\le c(I,Q)}B_i^I
+\]
+for all regular cells $I$, and $f_Q^1=0$ elsewhere. In the same way let $f_Q^2$ be defined with $\e_1'^I,\e_2'^I$ in place of $\e_1^I,\e_2^I$. By the definition of $c(I,Q)$ both functions vanish outside $Q$.
+
+\begin{lemma}\label{lem:irregular}
+If $m_*$ and $J$ are large enough, the irregular cells have together at most the measure $C|Q|/M_0$, for every cube $Q$ with $\ell(Q)\ge M_02^{-n_*}$.
+\end{lemma}
+
+\begin{proof}
+Let $I$ be an irregular cell and $x=x_I$. By \eqref{eq:Delta} and the definition of the zones, $\Delta_Q(x)<\tau_l+C\ell$ if $z(I,Q)\ge l$, and $\Delta_Q(x)\ge\tau_l-C\ell$ if $z(I,Q)<l$; the second statement is true also if $c(I,Q)=M_I$, because the length of the arcs is $2\tau_2$. At least one of the following cases occurs.
+\begin{itemize}
+\item[(i)] The distance of $I$ from the boundary of $Q$ is at most $C2^{-n_k}$. This is so for all cells which meet $Q$ and are not contained in a cube of $\mathcal P_Q$.
+\item[(ii)] $I\subset P\in\mathcal P_Q$, $\iota(P)=k<k_*$ and $z(I,Q)\ge k+1$. Then there is a cell $I'\subset P$ with $z(I',Q)=k$. Since $|x_I-x_{I'}|\le\sqrt d2^{-n_k}$, we have $|\Delta_Q(x)-\tau_{k+1}|\le C2^{-n_k}$.
+\item[(iii)] $I\subset P\in\mathcal P_Q$, $\iota(P)=k+1$ and $z(I,Q)\ge k+2$. Then $\Delta_Q(x)<\tau_{k+2}+C\ell$.
+\item[(iv)] (r2) is not satisfied. Then $|\Delta_Q(x)-\tau_l|\le C\ell$ for some $l\in\{2,\dots,k_*+1\}$.
+\item[(v)] (r3) is not satisfied. Then the distance of $I$ from the boundary of some cube of $\cD_{n_*}$ is at most $C\ell$.
+\end{itemize}
+For all $\tau\ge0$ and $\delta>0$ the set $\{y\in Q:|\Delta_Q(y)-\tau|\le\delta\}$ has at most the measure $C\delta\,\ell(Q)^{d-1}$. So the cells in (i) and (ii) have together at most the measure $C2^{-n_k}\ell(Q)^{d-1}\le C|Q|/M_0$ by \eqref{eq:kQ}. In case (iii) the measure is at most $C(\tau_{k+2}+\ell)\ell(Q)^{d-1}\le C(2^{n_k-n_{k+1}}+\ell2^{n_k})|Q|$, and $2^{n_k-n_{k+1}}\le2^{m_{k+1}-n_{k+1}}\le1/M_0$ by \eqref{eq:M0}. The cells in (iv) and (v) have together at most the measure $C(k_*+1)\ell\,\ell(Q)^{d-1}+C\ell2^{n_*}|Q|\le C(k_*+2)2^{n_*}\ell|Q|$. If $m_*$ is large, all terms that contain $\ell$ are at most $|Q|/M_0$.
+\end{proof}
+
+\emph{Verification.} In the following $o(1)$ is uniform in $Q$. This is true because $|\cN|$ and the integrals of $\one_\cN a_J^p$ and $\one_\cN(a'_J)^q$ do not depend on $Q$, and because $|Q|$ is bounded from below by $(M_02^{-n_*})^d$.
+
+By Lemma~\ref{lem:Scubes}, \eqref{eq:enorm} and \eqref{eq:small}, $\int_Q|f_Q^1|^p\le C|Q|$ and $\int_Q|f_Q^2|^q\le C|Q|$ if $J$ is large. On every cell, and outside $\cN$, the function $f_Q^1-F_Q$ is zero or $F_Q(I)(\he_1-1)+A_Q^*(I)\he_2$, which has mean zero over $I$. So $\av{f_Q^1}Q=\av{F_Q}Q+o(1)\in[\frac12,\frac32]$, if $C_4$ and $J$ are large. As in Section~\ref{ss:proofsmall} it follows that $\aS f_Q^1=\aS F_Q+O(1)=A^*_Q+O(1)$ on $Q$.
+
+Let $X_Q$ be the set of all $x\in Q$ which belong to $6I$ for an irregular cell $I$, or whose distance from the boundary of $Q$ is at most $6\sqrt d\,\ell$. By Lemma~\ref{lem:irregular} $|X_Q|\le C|Q|/M_0$, if $m_*$ is large. We show that
+\begin{equation}\label{eq:Zcubes}
+\aZ f_Q^1=-A_Q^*+O(1)\ \text{ on }Q\setminus X_Q,\qquad|\aZ f_Q^1|\le CG\ \text{ on }X_Q .
+\end{equation}
+Let $I$ be a regular cell, and suppose that all cells which meet $2I$ are regular. By (r3) they lie in the same cube of $\cD_{n_*}$ as $I$. So they lie in the same cube $P\in\mathcal P_Q$, and $F_Q$ and $A_Q^*$ have on them the same values $(g,A)=V_{\iota(P)}(I)$ as on $I$. Thus $f_Q^1$ is a function as in Lemma~\ref{lem:cut} with $c=c(I,Q)$. By \eqref{eq:leave} the ball $B^I_{c+2}$ does not meet $Q$. Hence $\aZ_If_Q^1=-A_Q^*(I)\chi_I+o(1)$ on $Q$. If $I$ is regular and some cell that meets $2I$ is irregular, then only the values of $f_Q^1$ on $2I\setminus I$ are different, and only the link $K_0^I$ sees them. So on $Q$ the function $\aZ_If_Q^1$ is still supported in $2I$, up to $o(1)$, and it is at most $CG$, since $\int_{2I}|f_Q^1|\le CG|I|+o(1)$. If $I$ is an irregular cell, or a cell that does not meet $Q$, then $f_Q^1$ is constant on $I\setminus\cN$, at most $G$ in modulus there, and zero on the balls $B_i^I$ with $i>J$. Then the zone kernels and the connecting kernels between two zones give zero, because they live on balls $B_i^I$ with $i>J$. The other kernels of $\aZ_I$ live on $2I\times2I$, if $J$ is large. So $\aZ_If_Q^1$ is supported in $2I$ and at most $CG$. Since every point belongs to at most $C$ of the sets $2I$, this proves the second relation in \eqref{eq:Zcubes}. Let $x\in Q\setminus X_Q$. If a cell $I$ satisfies $x\in2I$, then $I\cap Q\ne\emptyset$, and $I$ and all cells which meet $2I$ are regular, because otherwise $x\in X_Q$. If $x\in Q_0$, it follows that $\aZ f_Q^1(x)=-A_Q^*(x)\sum_I\chi_I(x)+o(1)=-A_Q^*(x)+o(1)$. If $x\notin Q_0$, there is no such cell by (r3), and $\aZ f_Q^1(x)=o(1)$. This proves \eqref{eq:Zcubes}.
+
+Altogether $|Tf_Q^1|\le C$ on $Q\setminus X_Q$ and $|Tf_Q^1|\le CG$ on $X_Q$, hence
+\[
+\int_Q|Tf_Q^1|^u\le C|Q|+CG^u\frac{|Q|}{M_0}\le C|Q|
+\]
+by \eqref{eq:M0choice}. All formulas are symmetric in the two families of functions, so the same is true for $T^*f_Q^2$. The functions $b_Q^1=f_Q^1/\av{f_Q^1}Q$ and $b_Q^2=f_Q^2/\av{f_Q^2}Q$ have all the required properties. This completes the proof of Theorem~\ref{thm:neg}.\qed
+
+\section{One operator, and truncations}\label{s:cons}
+
+\subsection{\texorpdfstring{Proof of Corollary~\ref{cor:one}}{Proof of Corollary 4}}
+For $j\ge1$ let $K_j$ be the kernel of Theorem~\ref{thm:neg} for $M=j$. By the construction it vanishes outside $2Q_0\times2Q_0$. We put rescaled copies of these kernels far away from each other. Choose integers $\lambda_1<\lambda_2<\dots$ and points $y_j\in2^{\lambda_j}\Z^d$, one after another, such that
+\begin{gather*}
+\lambda_{j+1}\ge\lambda_j+3,\qquad2^{-\lambda_jd}\sup|K_j|\le1,\\
+\dist(2Q_i,2Q_j)\ge8\sqrt d\,2^{\lambda_j}\quad(i<j),\qquad\text{where }Q_j=y_j+2^{\lambda_j}Q_0 .
+\end{gather*}
+Let
+\[
+K(x,y)=\sum_{j=1}^\infty2^{-\lambda_jd}K_j\bigl(2^{-\lambda_j}(x-y_j),\,2^{-\lambda_j}(y-y_j)\bigr).
+\]
+The term number $j$ vanishes outside $2Q_j\times2Q_j$. The cubes $2Q_j$ are pairwise disjoint, and a bounded set meets only finitely many of them. The estimates \eqref{eq:kernel} are invariant under dilations and translations. Hence $K\in C^\infty(\R^d\times\R^d)$, $|K|\le1$, and $K$ satisfies \eqref{eq:kernel} with the constant of Theorem~\ref{thm:neg}. On functions with support in $2Q_j$ the operator $T$ has at least the norm $j$. So $T$ is not bounded on $L^2(\R^d)$.
+
+We construct the test functions. Let $Q$ be a dyadic cube, or, if $p,q<2$, any cube.
+
+\emph{Case 1: $Q$ meets no set $2Q_j$.} Let $b_Q^1=b_Q^2=\one_Q$. Then $T\one_Q=T^*\one_Q=0$.
+
+\emph{Case 2: $Q$ meets exactly one set $2Q_j$, and $\ell(Q)\le2^{\lambda_j}$ if $Q$ is a dyadic cube.} Let $Q'=2^{-\lambda_j}(Q-y_j)$. If $Q$ is dyadic, then so is $Q'$, because $y_j\in2^{\lambda_j}\Z^d$. We take the functions of the systems for $K_j$ and the cube $Q'$, and transport them to $Q$. On $Q$ only the term number $j$ of $K$ matters. So the functions have the required properties, with the constant of Theorem~\ref{thm:neg}.
+
+\emph{Case 3: all other cubes.} Let $j$ be the largest index such that $Q$ meets $2Q_j$. If $Q$ meets two of the sets, then $\sqrt d\,\ell(Q)\ge8\sqrt d\,2^{\lambda_j}$, so $\ell(Q)\ge8\cdot2^{\lambda_j}$ and $|Q\cap2Q_j|\le4^{-d}|Q|$. If $Q$ meets only one of the sets, then $Q$ is dyadic and $\ell(Q)\ge2\cdot2^{\lambda_j}$. In every coordinate the interval of $Q_j$ is then contained in the interval of $Q$ or disjoint from it, and we see that the double of the interval of $Q_j$ covers at most $\frac34$ of the interval of $Q$. So $|Q\cap2Q_j|\le(\frac34)^d|Q|$. In both cases the sets $2Q_i$ with $i<j$ have together at most the measure
+\[
+\sum_{i<j}2^{(\lambda_i+1)d}\le\sum_{m\ge1}2^{(\lambda_j+1-3m)d}\le2\cdot8^{-d}|Q| .
+\]
+As $d\ge3$, the set $Q\setminus\bigcup_i2Q_i$ has at least the measure $\frac12|Q|$. Let $b_Q^1=b_Q^2$ be the multiple of its indicator function with mean one. Then $|b_Q^1|\le2$ and $Tb_Q^1=T^*b_Q^2=0$.\qed
+
+\subsection{All truncations at once}\label{ss:trunc}
+In Theorem~\ref{thm:neg} the test functions belong to the operator $T$, but not to all its truncations $T_\eps$ at the same time. Let us look at the cube $Q_0$ and at $\eps=2^{-m_{L+1}}$. The kernels of $\aS_l$ with $l>L$ and of $\aZ$ vanish for $|x-y|\ge\eps$. By Lemma~\ref{lem:first} we have $\sum_{l\le L}\aS_lf_{Q_0}^1=L+O(1)$ on the living cubes of $\cD_{n_L}$. Since $\eps$ is much smaller than $2^{-m_l}$ for $l\le L$, the truncation changes these terms only by $O(1)$. So $|T_\eps b^1_{Q_0}|\ge L-C$ on most of $Q_0$, although $Tb^1_{Q_0}=O(1)$ on most of $Q_0$. This is in accordance with Theorem~\ref{thm:HN2}: the functions $T_\#b^1_Q$ and $(T^*)_\#b^2_Q$ cannot both satisfy a testing condition with constants that do not depend on $N$.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem{AHMTT} P.~Auscher, S.~Hofmann, C.~Muscalu, T.~Tao and C.~Thiele, \emph{Carleson measures, trees, extrapolation, and $T(b)$ theorems}, Publ. Mat. \textbf{46} (2002), 257--325.
+
+\bibitem{AR} P.~Auscher and E.~Routin, \emph{Local $Tb$ theorems and Hardy inequalities}, J. Geom. Anal. \textbf{23} (2013), 303--374; arXiv:1011.1747.
+
+\bibitem{AY} P.~Auscher and Q.~X. Yang, \emph{BCR algorithm and the $T(b)$ theorem}, Publ. Mat. \textbf{53} (2009), 179--196.
+
+\bibitem{Ch} M.~Christ, \emph{A $T(b)$ theorem with remarks on analytic capacity and the Cauchy integral}, Colloq. Math. \textbf{60/61} (1990), 601--628.
+
+\bibitem{Ho1} S.~Hofmann, \emph{A proof of the local $Tb$ theorem for standard Calder\'on--Zygmund operators}, arXiv:0705.0840 (2007).
+
+\bibitem{Ho2} S.~Hofmann, \emph{Local $T(b)$ theorems and applications in PDE}, in: Harmonic Analysis and Partial Differential Equations, Contemp. Math. \textbf{505}, Amer. Math. Soc., Providence, RI, 2010, 29--52.
+
+\bibitem{HN} T.~Hyt\"onen and F.~Nazarov, \emph{The local $Tb$ theorem with rough test functions}, Adv. Math. \textbf{372} (2020), 107306; arXiv:1206.0907.
+
+\bibitem{LV} M.~Lacey and A.~V\"ah\"akangas, \emph{On the local $Tb$ theorem under minimal integrability}, arXiv:1206.2861 (2012), withdrawn.
+
+\bibitem{LV2} M.~Lacey and A.~V\"ah\"akangas, \emph{On the local $Tb$ theorem: a direct proof under the duality assumption}, Proc. Edinb. Math. Soc. (2) \textbf{59} (2016), 193--222; arXiv:1209.4161.
+
+\bibitem{MMT} H.~Martikainen, M.~Mourgoglou and X.~Tolsa, \emph{Improved Cotlar's inequality in the context of local $Tb$ theorems}, J. Funct. Anal. \textbf{274} (2018), 1255--1275; arXiv:1512.02950.
+
+\bibitem{MMP} A.~Merlo, M.~Mourgoglou and C.~Puliatti, \emph{Local $Tb$ theorems with applications to the Neumann problem and caloric measure}, unrefereed preprint (2026), arXiv:2610.40135v2.
+
+\bibitem{NTV} F.~Nazarov, S.~Treil and A.~Volberg, \emph{Accretive system $Tb$-theorems on nonhomogeneous spaces}, Duke Math. J. \textbf{113} (2002), 259--312.
+
+\end{thebibliography}
+
+\end{document}

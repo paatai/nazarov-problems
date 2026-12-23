@@ -1,0 +1,3 @@
+Y     minimum of dist(sector, star) over 4000 points z1: 1.170096189  (must be >= 1.15)
+bend  minimum of dist(sector, star) over 4000 points z1: 1.150000000  (must be >= 1.15)
+end   minimum of dist(sector, star) over 4000 points z1: 1.150000000  (must be >= 1.15)

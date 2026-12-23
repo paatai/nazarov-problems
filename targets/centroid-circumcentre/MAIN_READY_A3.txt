@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+N121, supplement A3 (Theorem 10): for every d >= 3 and EVERY convex body K in R^d, |g-o| < c_d R, where g is the centroid, o the circumcentre, R the circumradius and c_d the constant of constructor_A.md; c_d is optimal. So the conjecture C_d = c_d of constructor_A.md, Section 11, is proved in every dimension (d = 2: Dutkevich 1976, Scott 1989). Last step: ball arithmetic for one explicit function of one variable: code_A3/one_sided.py (3 <= d < 1000, about 5 minutes) and code_A3/large_d_one_sided.py (all d >= 1000 at once, half a minute). code_A3/test_cells.py is a random test and is not used.
+Time: Tue Dec 22 06:14:42 AM PST 2026
+md5 of constructor_A3.md: 31100391422b5e78ab7aaed74c0179e9
+md5 of blind_statements_A3.md: 3ee21e0bba592671a0ebd35cb7a62baf
+md5 of code_A3/one_sided.py: b57a1382a91354c7c87d7db343b62810
+md5 of code_A3/large_d_one_sided.py: d29442d9faf38b4e3fca55378513ec38

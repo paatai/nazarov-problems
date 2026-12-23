@@ -1,0 +1,19 @@
+Lemma 6.2: largest quotient |int Phi |D|phi - pi phi(0)|/int phi/(1+x^2) =6.684 at a=0.01 b=1.70
+(4.2) eps=0.3 x=0.2: 1.5384615  1.5384615
+(4.2) eps=1.0 x=2.0: 0.4000000  0.4000000
+(4.2) eps=0.1 x=5.0: 0.1999200  0.1999200
+(4.9): max difference on |x|<4: 3.5e-03 (periodization error of order 1/L^2)
+(7.1): B=1  E(m_B)=8.79  E/B=8.79  bound of the proof 84.0
+(7.1): B=2  E(m_B)=24.74  E/B=12.37  bound of the proof 110.3
+(7.1): B=4  E(m_B)=62.32  E/B=15.58  bound of the proof 163.0
+(7.1): B=8  E(m_B)=140.98  E/B=17.62  bound of the proof 268.3
+E(k_j) j^2: j=4  15.9
+E(k_j) j^2: j=8  22.1
+E(k_j) j^2: j=16  27.8
+E(k_j) j^2: j=24  30.1
+E(k_j) j^2: j=32  31.4
+energy of loglog: s=0.90 inner integral 0.0109 <= log^2+log^3=0.0123
+energy of loglog: s=0.50 inner integral 0.4348 <= log^2+log^3=0.8135
+energy of loglog: s=0.10 inner integral 4.0741 <= log^2+log^3=17.5100
+energy of loglog: s=0.01 inner integral 13.8774 <= log^2+log^3=118.8722
+so E(v)<=8(pi^2/3+6 zeta(3))=84.0

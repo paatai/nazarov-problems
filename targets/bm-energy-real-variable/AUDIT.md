@@ -43,4 +43,4 @@ Mashreghi–Nazarov–Havin and Vasilyev (a majorant with Lipschitz Hilbert tran
 NEW AS FAR AS WE CAN TELL. **Theorem A** (one-sided class V_β^→ ⊋ V_β gives full admissibility) — verified, KNOWN IN SUBSTANCE (reduces to BM1 /
 Vasilyev by a one-sided envelope). **Hostile only:** Theorem 1′ (known: Baranov–Havin 2006), Theorem D (quantized test for log-spike weights; new,
 modest; minor fixes), Proposition F, Theorem R; the §8 example as written is wrong (corrected by the hostile audit). **N151 PARTIAL (modest,
-negative)** in the repository; the question (a real-variable proof of the energy theorem) remains open; the missing lemma (QN) is identified.
+negative)** in the repository; the question (a real-variable proof of the energy theorem) remains open; the missing lemma (QN) is identified. (22 December 2026: solved, see `../beurling-malliavin-real-variable/AUDIT.md`.)

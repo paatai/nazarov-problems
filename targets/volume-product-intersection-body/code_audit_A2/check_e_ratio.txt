@@ -1,0 +1,4 @@
+   162 facets: roundness 0.00896, e(K)/||grad phi||^2 = 0.4024
+   642 facets: roundness 0.00227, e(K)/||grad phi||^2 = 0.4008
+  2562 facets: roundness 0.00057, e(K)/||grad phi||^2 = 0.4013
+ 10242 facets: roundness 0.00014, e(K)/||grad phi||^2 = 0.4001

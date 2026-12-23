@@ -1,0 +1,9 @@
+4 I(square [-1,1]^2)=15.1424   4 I(disc)=10.6667
+square N=20  Var/N^3=15.1570
+square N=40  Var/N^3=15.1465
+square N=80  Var/N^3=15.1436
+square N=160  Var/N^3=15.1428
+disc R=20  Var/R^3=10.6785
+disc R=80  Var/R^3=10.6676
+disc R=320  Var/R^3=10.6667
+disc R=1280  Var/R^3=10.6667

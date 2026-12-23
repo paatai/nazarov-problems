@@ -1,0 +1,14 @@
+Section 9.3 (vertex of degree two): for the two saddles, the end points of the descending curves, and whether the inner ascending curve comes from the maximum near 0
+  N= 4: 6 of 6 configurations (the exact one and 5 perturbations) have the asserted structure; |U(s+)-U(s-)| in the last one 3.1e-06
+  N= 5: 6 of 6 configurations (the exact one and 5 perturbations) have the asserted structure; |U(s+)-U(s-)| in the last one 4.3e-06
+  N= 7: 6 of 6 configurations (the exact one and 5 perturbations) have the asserted structure; |U(s+)-U(s-)| in the last one 1.1e-06
+  N=12: 6 of 6 configurations (the exact one and 5 perturbations) have the asserted structure; |U(s+)-U(s-)| in the last one 1.7e-05
+Section 9.4 (loop saddle): the unit circle is invariant, U is monotone on both half-circles, type of the critical point s=-1
+  N=13: max|dU/dr| on the circle 9.7e-14, min dU/dtheta on (0,pi) 5.91e-04 > 0: True, at s: radial 0.4976, tangential -6.998  (limit of the radial one for eps->0: 0.5000)
+  N=14: max|dU/dr| on the circle 9.6e-14, min dU/dtheta on (0,pi) 5.91e-04 > 0: True, at s: radial 0.0333, tangential -6.998  (limit of the radial one for eps->0: 0.0357)
+  N=15: max|dU/dr| on the circle 1.3e-13, min dU/dtheta on (0,pi) 4.01e-04 > 0: True, at s: radial 1.4976, tangential -8.998  (limit of the radial one for eps->0: 1.5000)
+  N=16: max|dU/dr| on the circle 1.3e-13, min dU/dtheta on (0,pi) 4.01e-04 > 0: True, at s: radial 1.0288, tangential -8.998  (limit of the radial one for eps->0: 1.0312)
+  N=17: max|dU/dr| on the circle 9.5e-14, min dU/dtheta on (0,pi) 2.84e-04 > 0: True, at s: radial 2.7476, tangential -11.248  (limit of the radial one for eps->0: 2.7500)
+  N=18: max|dU/dr| on the circle 9.5e-14, min dU/dtheta on (0,pi) 2.84e-04 > 0: True, at s: radial 2.2753, tangential -11.248  (limit of the radial one for eps->0: 2.2778)
+  N=19: max|dU/dr| on the circle 2.3e-13, min dU/dtheta on (0,pi) 2.20e-04 > 0: True, at s: radial 4.2475, tangential -13.748  (limit of the radial one for eps->0: 4.2500)
+  N=20: max|dU/dr| on the circle 2.3e-13, min dU/dtheta on (0,pi) 2.20e-04 > 0: True, at s: radial 3.7725, tangential -13.748  (limit of the radial one for eps->0: 3.7750)

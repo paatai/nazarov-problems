@@ -1,0 +1,2 @@
+(a) max of v_0(h_{k-1}) e^k: part (1) 1.000000, part (2) 0.998454 (both must be <= 1)
+(b) Theorem 1.1: 1500 polynomials with all zeros in [0,1]; largest zeros/degree = 0.667 at (zeros, n_f, l) = (2, 3, 0.695)

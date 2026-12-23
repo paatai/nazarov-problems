@@ -1,0 +1,23 @@
+log2=[0.693147180559945307,0.693147180559945312] pi=[3.141592653589793229,3.141592653589793249] B=[1.490188239869415180,1.490188239869415191]
+[0.5,0.53] ok  boxes so far 11693
+[0.53,0.539] ok  boxes so far 54131
+[0.539,0.55] ok  boxes so far 106451
+[0.55,0.564] ok  boxes so far 158799
+[0.564,0.582] ok  boxes so far 207609
+[0.582,0.6] ok  boxes so far 256131
+[0.6,0.618] ok  boxes so far 294385
+[0.618,0.636] ok  boxes so far 353903
+[0.636,0.66] ok  boxes so far 397523
+[0.66,0.684] ok  boxes so far 442129
+[0.684,0.708] ok  boxes so far 480593
+[0.708,0.732] ok  boxes so far 528761
+[0.732,0.756] ok  boxes so far 584365
+[0.756,0.78] ok  boxes so far 643081
+[0.78,0.804] ok  boxes so far 695369
+[0.804,0.828] ok  boxes so far 747721
+[0.828,0.852] ok  boxes so far 814681
+[0.852,0.876] ok  boxes so far 869631
+[0.876,0.9] ok  boxes so far 930393
+[0.9,0.9197] ok  boxes so far 996483
+range covered: yes
+ALL CELLS VERIFIED (second program)

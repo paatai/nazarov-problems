@@ -201,3 +201,140 @@ Merged the required fixes of `AUDIT_paper_1_v2.md` (R1–R6) and `AUDIT_paper_2_
 - Problem highdim: audit 2 R2 (positive results under (I2) at every point for products, and under (H_T) at boundary points for K2's class).
 No other change. Clean build, 24 pp.
 
+## Version 3 (22 December 2026, PT): the case of dimension at least two
+
+Input: version 2 (`main.tex` md5 001e140df6081f847c3ef6f132bc2916, 24 pp.); `targets/dilation-transport-2/` (`AUDIT.md`, `constructor_A.md` with errata, `audit_hostile_A.md`,
+`blind_reconstruction_A.md`); sheet N105. Version 3: 31 pp. Not yet read by a paper auditor.
+
+**New results**
+- Theorem 1.5 (n ≥ 2: the density of A on all initial pieces of all transport segments does not imply the sharp inequality; Knothe map on the cube; Brenier map on the cube, on the disc, on a disc times a cube)
+  and Corollary 1.6, with the new Section 9 (complete proofs, no other file needed).
+- Proposition 9.6: hypothesis (b) of Proposition 8.10 (old K2) cannot be dropped, even if (I_T) is required at all points of C.
+- These two results answer Problems 10.1 and 10.2 of version 2 in the negative. Since (I_T) implies (H_T), the second half of Problem 10.3 of version 2 (Knothe map of the uniform measure on a convex body in ℝⁿ) is
+  answered too, for the cube, n ≥ 2 and κ ≤ 1/n; this is one sentence in Sections 1.5, 7.4 and Problem 11.3.
+
+**Rewritten**
+- Abstract; Section 1. New order: the question, the two conditions (H_T) and (I_T) for all n (Section 1.3; before: Sections 1.6 and 7.1), dimension one (Theorem 1.2, Corollary 1.3, Theorem 1.4), dimension at least two
+  (Theorem 1.5, Corollary 1.6, what it does not say, idea of the proof), the second proof in dimension one (Theorem 1.7), further results, credits and novelty.
+- The quotation from Bobkov–Nazarov is shortened to its second paragraph (verbatim); the invitation of Nazarov, Sodin and Volberg is no longer quoted.
+- The paragraph on how the results were checked is removed from the paper (it is in `STATUS_v2.md`); "new as far as we know" is said once, in Section 1.8.
+- Section 11 (open problems): new texts of all three problems.
+- Acknowledgment: the sentence prescribed for new versions.
+
+**Numbers**
+
+| version 2 | version 3 |
+|---|---|
+| Theorem 1.2 (model transport) | Theorem 1.7 |
+| Theorem 1.3 (whole segments do not suffice) | Theorem 1.4 |
+| Theorem 1.4, Corollary 1.5 (one plan suffices) | Theorem 1.2, Corollary 1.3 |
+| (1.5), (1.6) | (1.5), (1.7); (1.6) is now the implication (I_T) ⟹ μ(A) ≥ φ(μ(C)) |
+| Sections 2–8 and everything in them | unchanged |
+| Section 9 (further remarks), Propositions 9.1, 9.2, Corollary 9.3, Remark 9.4, (9.1) | Section 10, 10.1, 10.2, 10.3, 10.4, (10.1) |
+| Section 10 (open problems), Problems 10.1–10.3 | Section 11, Problems 11.1–11.3 |
+
+**Edits in the old Sections 2–9** (all proofs are unchanged; a line-by-line comparison of the two files shows only these differences)
+- Section 7.1: shortened, because (H_T) is now defined in Section 1.3. Section 7.4, last sentences: "We have not tried to extend …" replaced by the new facts. Section 7.3(b): one cross-reference.
+- Section 8, first paragraph: the notation Δ_{x,y} and the one-dimensional form of (I_T) moved here from Section 1. After Proposition 8.7: "in dimension one" added.
+- Section 8.6: first sentence shortened; reference to Proposition 9.6 before Proposition 8.10.
+- Remark 8.12: "both checks of the second pass carried them out" replaced by the reason why the approximation steps are not written out (the inequality is Theorem 1.1; the remark is not used); the last sentence adapted.
+- References: [CGS] added (data checked in Crossref and arXiv); the others were compared with Crossref, no change.
+
+**Code.** `p7_check.py`: "Theorem 1.3" → "Theorem 1.4" in the docstring and in one printed line; rerun. New: `h7_plane_check.py` with its output, a numerical illustration of Section 9 (the paper does not refer to it).
+
+## Version 3, final (22 December 2026, 03:40 PT): fixes of the two paper audits
+
+Input: `main.tex` md5 edcae6a4830b5f27ff35aaf742467f41 (31 pp.), `AUDIT_paper_3.md` (first auditor, called A here) and `AUDIT_paper_2_v3.md` (second auditor, called B). Both: ACCEPT WITH FIXES,
+0 fatal, 0 major, 6 minor. Every proof of version 3 is unchanged. 32 pp.
+
+**Findings of A**
+
+| No. | Finding | Answer |
+|---|---|---|
+| 1 | Abstract: *gap* not defined; too long for arXiv | A's wording ("by increasing maps from an extremal measure"); 1918 characters after all changes (limit 1920) |
+| 2 | Reference to Bobkov–Melbourne 2016 | added in Section 1.1. Checked in the source: the paragraph after their Theorem 1.3 says that all proofs reduce the inequality to dimension one by the localization theorem or its modifications |
+| 3 | (9.5): N depends on δ | done |
+| 4 | *cell* used without a definition (Section 9.4) | defined |
+| 5 | "wave length" | "wavelength" |
+| 6 | Problem 11.3 has a short answer | new Section 7.5 with Proposition 7.3 (see below); the problem and the reference to it in Section 7.4 are deleted |
+
+**Findings of B**
+
+| No. | Finding | Answer |
+|---|---|---|
+| F1 | Section 1.3 speaks of Borel sets C, Theorem 1.2 of relatively closed ones | Section 1.4 says after Theorem 1.2 that the hypothesis can be dropped, with a proof at the end of Section 8.2 (B's optional diff, see below); Section 1.3: "for all Borel sets C", "even for compact C" |
+| F2 | Section 1.5 describes Proposition 8.10 inexactly | B's wording |
+| F3 | Problem 11.1: "Two possibilities remain" is too exclusive | "This leaves at least the following two possibilities" |
+| F4 | Section 8.6: segments "lie on lines" | "are parallel" |
+| F5 | "The known proofs use localization" | "All proofs … that we know"; merged with A 2 in one sentence |
+| F6 | A map for which (1.6) holds exists for n ≥ 2 (needles); say so | B's two sentences in Section 1.5 and Remark 8.12 |
+
+**Optional changes that were made**
+1. *Proposition 7.3 (answer to Problem 11.3): on the line the density of A on the whole transport segments never suffices.* Both auditors found an answer independently, with different constructions. The paper has A's version, because it is
+   stronger: it holds for every value s of μ(C) and gives μ(A) < max{s, 1−δ}+ε, where B's version has μ(C) close to 1. B checked A's proof line by line: VALID (`SECOND_CHECK_problem_11_3.md`, 03:20 PT);
+   the text printed is the one prepared there, `code_audit2_v3/problem_11_3_insert.py` (A's text with small corrections of wording).
+   The writer of this version also checked the proof line by line and tested the construction with a program of his own in exact arithmetic. One remark is added to A's proof: at the largest point of C the image T(x) can be infinite.
+   Adapted: abstract, Sections 1.4, 1.8, 7.1, 7.4, 8.4. Theorem 1.4 stays, because it needs one gap only.
+2. *Theorem 1.2 for all Borel sets C* (`code_audit2_v3/optional_borel_C.diff`): one paragraph at the end of Section 8.2 and one sentence after Theorem 1.2. Proof by B; checked line by line by the writer of this version
+   (continuity of T on K; density points; F_C−F has the derivative −p almost everywhere on K∖C; the three cases of the proof of Theorem 1.2 for the gaps of the closure).
+
+**Optional changes that were not made**
+1. `code_audit3/optional_2.diff` (Proposition 8.10: hypothesis (a) reduced to injectivity). A gives it low priority. It would change a proposition that has been checked four times in its present form, and Proposition 9.6 and Problem 11.2, which refer to (a).
+2. A, Section 5(c) (one gap suffices for every κ < 1) and B's remark on products after his proposition: not needed, and checked by one reader only.
+3. A, Section 5(d) (drop Theorem 1.4): not done, see above.
+
+## Version 4 (22 December 2026, PT): Monge's map in every dimension
+
+Input: version 3 (`main.tex` md5 2cc9a5ce357e019d58ff7f80274c8571, 32 pp.); `targets/dilation-needle-plan/` (`constructor_A.md` with errata, `audit_hostile_A.md`, `blind_reconstruction_A.md`, `AUDIT.md`). Version 4, draft of 07:30 PT (`main.tex` md5 612149d660355a602bbb15f22b837a21): 37 pp. The fixes of the two paper audits are listed in the next section.
+
+**New results**
+- Theorem 1.7 and Corollary 1.8 (new Section 1.6), with complete proofs in the new Section 11: for every κ-concave probability measure on ℝⁿ, κ ≤ 1, and every Borel set C the density of A on the initial pieces of the segments of Monge's map (cost |x−y|, monotone on transport rays) implies the sharp inequality. No smoothness, no moments, supports of every dimension.
+- Proposition 11.5: uniqueness of the potential and of the map, without a moment condition.
+- Remark 11.6: an example with equality; for Monge's map, too, the density on whole segments does not suffice (from Corollary 7.2). Remark 11.7: relation to localization, and credits.
+
+**Changed**
+- Abstract: the question is asked for three maps; the numbers of Theorem 1.5 and the clause on Proposition 9.6 are left out (length). A version line and a note on version 4 (end of Section 1.9).
+- Section 1.1: Klartag states the sharp inequality on manifolds himself (memoir, Section 5.3, (2)); checked in the published version on the author's page, the passage is not in the arXiv version.
+- Section 1.3: last sentence, and one sentence on the third map. Section 1.5: "Whether (1.4) has a proof by transference plans for n ≥ 2 remains open … it is a localization argument" is replaced by a reference to Theorem 1.7; what stays open is said in Section 1.6.
+- Section 1.8: one clause. Section 1.9: a paragraph on Monge's map (credits of Section 5 of the hostile audit); Theorem 1.7(b) in the list of new results.
+- Remark 8.12: before, the needle argument for smooth densities with a finite first moment and the discussion of Tsuji's work; now four sentences that refer to Section 11. The discussion is in Remark 11.7.
+- Remark 10.4: refers to Section 11.
+- Problem 12.1 (before: 11.1): asks for a proof without needles; part (a) unchanged; part (b): Theorem 1.7(b) without needles, and other maps.
+- References: Amb, CFM, EG, FM, TW, Vil added (data from the sheet N105, where they were compared with Crossref; Vil, Theorem 1.14: checked in the text of the book). Kla: the note on the numbering names the published version for Section 5.3.
+
+**Numbers**
+
+| version 3 | version 4 |
+|---|---|
+| Theorem 1.7 (model transport) | Theorem 1.9 |
+| Sections 1.6, 1.7, 1.8 | Sections 1.7, 1.8, 1.9 |
+| Section 11, Problems 11.1, 11.2 | Section 12, Problems 12.1, 12.2 |
+| everything else, also (1.1)–(1.8) and Sections 2–10 | unchanged |
+
+All proofs of version 3 are unchanged.
+
+## Version 4, final (22 December 2026, 07:55 PT): fixes of the two paper audits
+
+Input: `main.tex` md5 612149d660355a602bbb15f22b837a21 (37 pp.), `AUDIT_v4_1.md` (first auditor, F1–F11) and `AUDIT_v4_2.md` (second auditor, nos. 1–9). Both: ACCEPT WITH FIXES, 0 fatal, 0 major, 11 and 9 minor. No theorem, no proof step and no number of a statement or formula has changed; Proposition 11.5(b) has a slightly weaker hypothesis (F2). 37 pp. The merger is the second auditor.
+
+| No. | Finding | Answer |
+|---|---|---|
+| F1, 5 | Means with exponents above 1 are used but not defined; ∞-concave functions are constant only on relatively open sets | Section 1.1 defines M_κ for all κ in [−∞,∞]; Section 11.1: "on a relatively open convex set" |
+| F2 | The map of Theorem 1.7 is monotone on a ray only outside a null set; Proposition 11.5(b) must allow this | done in Section 11.5, in Proposition 11.5(b), in the text after it, and in the last lines of its proof |
+| F3 | Section 1.3 announces the result on Monge's map without saying that its proof is a localization argument | one sentence at the end of Section 1.3 |
+| F4 | Section 1.3: "Two of them are classical" | "Two classical examples are the following" |
+| F5, 3 | Remark 10.4: the map depends on C | "for every source set C they are the transport rays of one map from μ_C to μ, and this map satisfies the implication (1.6)" |
+| F6, 2 | Remark 8.12: probability measures, disjoint segments | "κ-concave probability measures on pairwise disjoint segments" |
+| F7 | Problem 12.1(b): "in this way" is unclear | "without such a decomposition" |
+| F8, 7 | Remark 11.6: why the maps are Monge's maps | reference to Proposition 11.5 in (a) and in (b) |
+| F9, 1 | Section 1.1: class CD(0,N); "in this way" is our understanding only | "Klartag states the sharp inequality also on weighted Riemannian manifolds of class CD(0,N) [§5.3, (2)]; see Remark 11.7(c)" |
+| F10 | Lemma 11.2(c): λ_I(B) is defined almost everywhere only (so in Theorem 1.4 of the memoir); proof of Theorem 1.7 for μ(C) = 1: part (a) not mentioned | done |
+| F11 | Section 1.5: "this information" is ambiguous | "the density on the initial pieces is sufficient" |
+| 4 | Section 11: the exponents α, β are not the end points of K | said in the first paragraph |
+| 6 | Proof of Lemma 11.4(b): "(a)" is ambiguous | "part (a)" |
+| 8 | Remark 11.6(b), last sentence: reason missing | "So, by Corollary 7.2, for no n ≥ 2 …, already for κ = 0" |
+| 9 | Section 1.9: Sudakov's work on the decomposition of measures along the segments | one clause and the reference [Sud] |
+
+**Optional changes that were not made** (first auditor): deleting Remark 8.12; the new Remark 11.8 on weighted manifolds (`code_audit_v4_1/optional_manifolds.diff`), because it has one check only.
+
+**Sheet N105:** the sentence on the paper names version 4; "up to null sets" is added to the sentence on monotone maps (F2).

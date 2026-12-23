@@ -1,0 +1,10 @@
+d= 5: 390 random points, max |A - B| = 6.0e-11, max |A| = 1.55, min A = 7.96e-01
+d= 6: 395 random points, max |A - B| = 8.9e-16, max |A| = 2.13, min A = 4.96e-01
+d= 7: 397 random points, max |A - B| = 4.6e-10, max |A| = 2.73, min A = 2.93e-01
+d= 8: 387 random points, max |A - B| = 1.8e-15, max |A| = 3.32, min A = 1.61e-01
+d= 9: 389 random points, max |A - B| = 1.1e-10, max |A| = 3.97, min A = 1.52e-01
+d=10: 390 random points, max |A - B| = 2.7e-15, max |A| = 4.64, min A = 1.97e-01
+d=11: 389 random points, max |A - B| = 2.6e-11, max |A| = 4.94, min A = 3.38e-02
+d=12: 391 random points, max |A - B| = 1.8e-15, max |A| = 5.88, min A = 2.51e-02
+d=15: 391 random points, max |A - B| = 4.3e-10, max |A| = 7.25, min A = 1.81e-02
+d=20: 391 random points, max |A - B| = 7.1e-15, max |A| = 9.39, min A = 6.30e-03

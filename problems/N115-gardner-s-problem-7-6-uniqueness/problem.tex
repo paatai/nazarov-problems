@@ -1,3 +1,4 @@
+% Curated by Paata Ivanisvili
 % Template for one problem of the Nazarov problem collection.
 % Copy to problems/<id>-<slug>/problem.tex and fill in every section.
 % Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
@@ -33,12 +34,16 @@
 \noindent\textbf{Area:} Convex and geometric analysis.\\
 \textbf{Source:} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, V.~Yaskin, \emph{Analysis and geometry near the unit ball:
 proofs, counterexamples, and open questions}, in: Harmonic Analysis and Convexity (A.~Koldobsky, A.~Volberg, eds.), Adv.
-Anal. Geom. \textbf{9}, De Gruyter, Berlin, 2023, 445--468, DOI 10.1515/9783110775389-011; no arXiv version; \S7,
-Problem~4, p.~22 (page numbers of the authors' preprint) \cite{ANRY23}. The problem is from R.~J.~Gardner,
+Anal. Geom. \textbf{9}, De Gruyter, Berlin, 2023, 445--468, DOI 10.1515/9783110775389-011; no arXiv version (authors' preprint:
+\url{https://www.math.ualberta.ca/~vladyaskin/papers/SurveyANRY.pdf}); \S7, Problem~4, p.~22 of the
+preprint \cite{ANRY23}. The problem is from R.~J.~Gardner,
 \emph{Geometric Tomography}, 2nd ed., Problem~7.6, p.~289 \cite{Gar06}.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result (modest) --- local uniqueness for bodies
-$C^2$-close to the ball (shared with problem N114); the question itself remains open; paper final (passed two independent paper audits) --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- disproved: the perimeters of the central sections do not
+determine an origin-symmetric convex body in $\R^3$. There are origin-symmetric convex bodies $K_1$, $K_2$ with $C^\infty$ boundaries of positive curvature whose central
+sections have equal perimeters, such that $K_1$ is a body of revolution and $K_2$ is not; there are also such pairs with $K_2=UK_1\ne K_1$, $U$ a rotation.
+Near the ball, a case that the source mentions separately, uniqueness does hold if one of the two bodies is $C^2$-close to the ball and the other one is close to it in the Hausdorff metric (problem N114). A ball is determined by the perimeters of its central sections among all origin-symmetric convex bodies (problem N114; computer-assisted proof). Open: two bodies that are both close to
+the ball in the Hausdorff metric only; the analogous questions in $\R^n$, $n\ge4$, except that an unrefereed text gives a negative answer for the mean widths of the central hyperplane sections (see \emph{Credits} below). Paper final (passed two independent paper audits) --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -58,9 +63,9 @@ $\mathrm{per}_K(u)=\int_{S^2\cap u^\perp}\sqrt{\rho_K^2+(\partial_\tau\rho_K)^2}
 derivative along the great circle $S^2\cap u^\perp$.
 \begin{problem*}
 If $K_1,K_2\subset\R^3$ are origin-symmetric convex bodies with $\mathrm{per}_{K_1}(u)=\mathrm{per}_{K_2}(u)$ for every
-$u\in S^2$, must $K_1=K_2$? The question is open also when both bodies are close to the unit ball.
+$u\in S^2$, must $K_1=K_2$?
 \end{problem*}
-Ryabogin and Yaskin state the problem in the same form \cite[Question~1.1]{RY13}, and Ryabogin--Yaskin--Zvavitch
+The source asks this also for bodies close to the unit ball. Ryabogin and Yaskin state the problem in the same form \cite[Question~1.1]{RY13}, and Ryabogin--Yaskin--Zvavitch
 \cite[Question~1]{RYZ12} pose the general version: for $1\le i\le k\le n-1$, do $V_i(K\cap H)=V_i(L\cap H)$ for all
 $H\in G(n,k)$ imply $K=L$ for origin-symmetric convex bodies $K,L\subset\R^n$? ($V_i$ is the $i$-th intrinsic volume;
 Gardner's problem is $n=3$, $k=2$, $i=1$.) For $i=k=n-1$ (volumes of central hyperplane sections) the answer is
@@ -68,63 +73,138 @@ positive by Funk's theorem \cite[Corollary~7.2.7]{Gar06}.
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
-\item \textbf{Bodies of revolution.} Howard, Nazarov, Ryabogin and Zvavitch \cite{HNRZ} solved the problem in the class of
-$C^1$ star bodies of revolution (as reported in \cite{RYZ12}).
-\item \textbf{Infinitesimal version.} Rusu \cite{Rus08} settled the case in which one of the bodies is the Euclidean ball
-and the other is a one-parameter analytic deformation of it (as reported in \cite{RYZ12}).
+\item \textbf{Bodies of revolution.} Howard, Nazarov, Ryabogin and Zvavitch \cite{HNRZ} (unpublished) solved the problem in the class of
+$C^1$ star bodies of revolution, as reported in \cite{RYZ12} and \cite{Gar26}; \cite[\S1]{Yas10} reports it for the case in which one of the bodies is a ball.
+\item \textbf{Infinitesimal version.} Rusu \cite[Theorem~7]{Rus08} settled the case in which one of the bodies is the Euclidean ball
+and the other one belongs to a one-parameter analytic family of origin-symmetric star bodies that starts at the ball and has the same
+section perimeters.
 \item \textbf{Polytopes.} Yaskin \cite{Yas10}: the answer is affirmative in the class of origin-symmetric convex
 polytopes in $\R^n$, where for $n\ge4$ the perimeter is replaced by the surface area of the central hyperplane sections.
 \item \textbf{Without symmetry.} Ryabogin--Yaskin \cite{RY13}: the question has a negative answer in the class of general
 (not necessarily origin-symmetric) convex bodies containing the origin in their interiors.
-\item \textbf{Local version.} Open \cite[\S7]{ANRY23}; the perimeter involves derivatives of $\rho_K$, so the problem
-near the ball is not a small perturbation of the (injective on even functions) spherical Radon transform.
+\item \textbf{A comparison problem (another question).} K\"onig and Koldobsky \cite[Introduction]{KK19} ask: if $K_1,K_2\subset\R^n$ are origin-symmetric convex bodies and for every $u$
+the surface area of $K_1\cap u^\perp$ (for $n=3$: its perimeter) is at most that of $K_2\cap u^\perp$, is the surface area of $K_1$ at most that of $K_2$? They prove that the answer is no for $n\ge14$ \cite[Theorem~12]{KK19};
+Gardner reports on this question under Problem~7.6 \cite{Gar26}. By two unrefereed manuscripts of December 2026 the answer is no for every $n\ge3$: Eriksson \cite[Theorem~1.1]{Eri26}, with a computer-assisted proof
+for $3\le n\le99$ and an explicit pair of bodies of revolution for $n=3$ \cite[Theorem~1.4]{Eri26}, and Tao \cite[Theorem~1.1, Corollary~1.2]{Tao26}, by a first variation argument (automated assistance disclosed by the author).
+We did not check the proofs; a numerical computation confirms the pair for $n=3$. These results concern inequalities only and do not bear on the question of this sheet.
+\item \textbf{Local version.} Listed as open in \cite[\S7]{ANRY23}; the perimeter involves derivatives of $\rho_K$, so for bodies that are close to the ball
+only in the Hausdorff metric the problem is not a small perturbation of the (injective on even functions) spherical Radon transform.
 \item \textbf{Most recent confirmation of openness:} Gardner's update \cite{Gar26} (Version 3.0, September 14, 2026),
 report on Problem~7.6: ``The problem as stated, in all its versions, is still open.''
 \end{itemize}
 
 \section{Our progress}
-Notation: $\rho$ the radial function of an origin-symmetric star body, $\mathrm{per}_\rho(u)=\int_0^{2\pi}\sqrt{\rho^2+\rho_t^2}\,dt$ along the great
-circle $S^2\cap u^\perp$, $\nabla,\nabla^2$ the gradient and covariant Hessian on $S^2$.
+verified (passed hostile audit and blind reconstruction) --- disproved: the answer to the question is no. Two different proofs were found independently.
+
+\begin{quote}
+\textbf{Theorem.} (a) There are origin-symmetric convex bodies $K_1,K_2\subset\R^3$ with $C^\infty$ boundaries of positive Gauss curvature such that
+$\mathrm{per}_{K_1}(u)=\mathrm{per}_{K_2}(u)$ for every $u\in S^2$, $K_1$ is a body of revolution, and $K_2$ is not a body of revolution.\\
+(b) There are an origin-symmetric convex body $K\subset\R^3$ with $C^\infty$ boundary of positive Gauss curvature and a rotation $U$ such that $UK\ne K$ and
+$\mathrm{per}_{UK}(u)=\mathrm{per}_K(u)$ for every $u\in S^2$.\\
+In both cases there are uncountably many such pairs, in (a) even uncountably many of which no two are dilates of each other, and for every $m$ the two bodies can be chosen arbitrarily close to each other in $C^m$.
+\end{quote}
+
+\noindent By (a) the two bodies need not even be congruent. This is also a negative answer to \cite[Question~1]{RYZ12} for $n=3$, $k=2$, $i=1$. Part (b) follows from (a): $\mathrm{per}_{K_2}$ is
+invariant under the rotations about the axis of $K_1$, and $K_2$ is not. The body $K$ in (b) is not a body of revolution, and it cannot be one: otherwise $\mathrm{per}_K$
+would be invariant under the rotations about two different axes, hence constant, and $K$ would be a ball by the result on bodies of revolution below.
+
+\smallskip\noindent\emph{Main ideas of the proof.} \emph{1. The linearization.} We describe $K$ by its gauge function $\Gamma$ (even, homogeneous of degree~$1$, $K=\{\Gamma\le1\}$).
+Then the derivative of the map $\Gamma\mapsto\mathrm{per}$ is $-T_\Gamma$,
+\[
+T_\Gamma g(u)=\int_{S^2\cap u^\perp}\frac{D^2\Gamma(\theta)[\eta,\eta]}{\bigl(\Gamma(\theta)^2+(d\Gamma(\theta)\eta)^2\bigr)^{3/2}}\,g(\theta)\,d\theta,
+\qquad\eta\perp\theta\ \text{the unit tangent vector of the circle}.
+\]
+No derivative of $g$ occurs. This is a Funk transform with a positive weight, so an elliptic operator of order $-\frac12$ and index~$0$ on even functions (compare \cite{GS77,Qui80}).
+If $K$ is a body of revolution, $T_\Gamma$ splits into operators of index~$0$ on the spaces $\mathcal M_j=\{h(z)\cos j\chi\}$, where $\chi$ is the longitude, $j$ is even and $h$ is even.
+On $\mathcal M_0$ it is always injective (a Volterra equation).
+
+\emph{2. Bifurcation.} Let $\Gamma_\tau$ be a path of bodies of revolution along which the determinant that belongs to $\mathcal M_4$ has opposite signs at the two ends; after a small change of the path the operator on each
+$\mathcal M_j$ is singular for finitely many $\tau$ only. Let $n$ be the largest multiple of $4$ for which the
+determinant that belongs to $\mathcal M_n$ changes its sign an odd number of times. Then the determinant of $T_{\Gamma_\tau}$ on the space spanned by $\mathcal M_0,\mathcal M_n,\mathcal M_{2n},\dots$ changes
+its sign at some $\tau$. By a Lyapunov--Schmidt reduction, for which we use the theorem of Nash and Moser \cite{Ham82}, and by the invariance of the Brouwer degree, for some $\tau$ the equation
+$\mathrm{per}_{\Gamma_\tau+g}=\mathrm{per}_{\Gamma_\tau}$ has arbitrarily small smooth solutions $g\ne0$ in this space. The body $\{\Gamma_\tau+g\le1\}$ is not a body of revolution, because $T$ is injective on $\mathcal M_0$.
+
+\emph{3. The change of sign.} In cylindrical coordinates write $g=\rho\,a(z/\rho)\cos4\chi$. For the body bounded by the surface $\rho\,G(z/\rho)=1$ the equation $T_\Gamma g=0$ is a Volterra equation for
+$a=a(v)$, $v>0$. We take long bodies: cylinders of length $2c$ with spherical ends, whose side is bent a little, $G=1+c^{-2}q$, $q''=\psi\ge0$ with compact support. As $c\to\infty$, the equation on the side becomes
+\[
+\int_0^P\frac{a(v)\,T_4(v/P)}{(1+P^2-v^2)^{3/2}}\,\frac{dv}{\sqrt{P^2-v^2}}=0\qquad(P>0),\qquad T_4(\cos x)=\cos4x .
+\]
+It has a two-dimensional space of solutions, and all of them are integrable. A Wronskian argument for their Laplace transforms shows that $\int_0^\infty a\,dv$ does not vanish on the whole space; let $A_*\ne0$ be the
+solution, unique up to a factor, with $\int_0^\infty A_*\,dv=0$. A solution on the side can be continued over the spherical ends only if two moment conditions hold there (after a conformal map of the sphere they are the
+consistency conditions of the Radon transform for the frequency~$4$). In the limit $c\to\infty$ these conditions become $\int_0^\infty a\,dv=0$ and $\int_0^\infty\psi a\,dv=0$. Since $A_*$ takes both signs,
+$\int_0^\infty\psi A_*\,dv$ can be made positive or negative with $\psi\ge0$. So the determinant that belongs to $\mathcal M_4$ changes its sign along a path of convex bodies of revolution.
+
+\smallskip\noindent\emph{A second proof} (from the blind reconstruction, found from the statement alone). It uses radial functions $\rho$. After an integration by parts along the circles the map $\rho\mapsto\mathrm{per}_\rho$ is
+real-analytic from the Sobolev space $H^k$ of even functions to $H^{k+1/2}$ for large $k$, and its derivative is a Fredholm operator of index~$0$ between these spaces; so no derivatives are lost, and the
+implicit function theorem in Banach spaces suffices for the bifurcation. The path consists of long ellipsoids of revolution with the semi-axes $1,1,\sqrt{1+N^2}$, whose radial function is changed by the relative amount
+$tN^{-2}$, $|t|\le1$, in a fixed zone near the equator. In suitable variables the kernel of the operator on $\mathcal M_4$ is symmetric for the ellipsoid; therefore the condition of regularity at the poles is a $2\times2$ matrix
+$\mathcal W(t)$ of integrals over products of two solutions of Volterra equations, and $N^{10}\det\mathcal W(t)\to c\,t$ with $c\ne0$ as $N\to\infty$.
+
+\smallskip\noindent\emph{An example} (numerical; not used in the proofs). Let $K_1=\{\sqrt{\rho^2+a^2}+\sqrt{z^2/9+a^2}\le a+\sqrt{1+a^2}\}$. For $a=0.1554362$ there is a convex body $K_2$ with fourfold, but not full,
+rotational symmetry at the relative distance $10^{-3}$ from $K_1$; the perimeters of the central sections lie between $6.28$ and $12.79$ and agree up to $6\cdot10^{-14}$ (independent program, exponential convergence in the resolution).
+
+\smallskip\noindent\emph{Credits.} The theorem is new as far as we can tell. The tools are known: weighted Funk transforms as elliptic operators, the theorem of Nash and Moser, consistency conditions of the Radon transform. The change of
+sign along a path of bodies of revolution and the analysis of long bodies are new as far as we can tell.
+A later proof, also by bifurcation from a long body of revolution, is due to A.~V\'azquez Velasco \cite{Vaz26a} (22~December 2026, 09:19~PT; two non-congruent bodies with boundaries of class $C^8$). For every $n\ge4$ he gives two non-congruent origin-symmetric convex bodies in $\R^n$ whose central hyperplane sections have
+equal mean widths \cite{Vaz26b} (22~December 2026, 12:30~PT); this is the case $k=n-1$, $i=1$ of \cite[Question~1]{RYZ12}. Both texts are not refereed, and we have not checked them.
+
+\smallskip\noindent\textbf{Earlier results: uniqueness near the ball, bodies of revolution} (shared with problem N114).
+Notation: $\rho$ is the radial function of an origin-symmetric star body, $\mathrm{per}_\rho(u)=\int_0^{2\pi}\sqrt{\rho^2+\rho_t^2}\,dt$ along the great
+circle $S^2\cap u^\perp$, and $\nabla$, $\nabla^2$ are the gradient and the covariant Hessian on $S^2$.
 \begin{itemize}
-\item[(i)] \emph{Uniqueness and rigidity in $C^2$ near the ball.} If $\rho_1,\rho_2$ are even, positive and $C^2$, with $\|\nabla\rho_i\|_\infty\le0.1m$ and
+\item[(i)] \emph{Uniqueness in $C^2$ near the ball.} If $\rho_1,\rho_2$ are even, positive and $C^2$, with $\|\nabla\rho_i\|_\infty\le0.1m$ and
 $\|\nabla^2\rho_i\|_\infty\le0.1m$ ($m=\min_i\min\rho_i$), and $\mathrm{per}_{\rho_1}=\mathrm{per}_{\rho_2}$, then $\rho_1=\rho_2$, with a stability estimate
-$\|\rho_1-\rho_2\|_{L^2}\le C\|\mathrm{per}_{\rho_1}-\mathrm{per}_{\rho_2}\|_{H^{1/2}}$. In particular a body with $\|\rho/r-1\|_{C^2}\le0.09$ for some $r>0$
-and constant section perimeters $c$ is the ball $\frac c{2\pi}B$, and $C^2$-continuous families of such bodies through the ball are trivial.
-Mechanism: the difference of the perimeters is $R(\rho_1-\rho_2)+I[V(\rho_1-\rho_2)]$, after an integration by parts along each closed great circle
-that removes every derivative of $\rho_1-\rho_2$ ($R$ the Funk transform, $I$ the X-ray transform on the unit tangent bundle, $V$ a small weight
-controlled by $\nabla\rho_i,\nabla^2\rho_i$); $I$ gains half a derivative (an explicit estimate on $SO(3)$ via Peter--Weyl), and $R$ is inverted on even
-functions.
+$\|\rho_1-\rho_2\|_{L^2}\le C\|\mathrm{per}_{\rho_1}-\mathrm{per}_{\rho_2}\|_{H^{1/2}}$. The proof writes the difference of the perimeters as $R(\rho_1-\rho_2)+I[V(\rho_1-\rho_2)]$, without derivatives of $\rho_1-\rho_2$; here
+$R$ is the Funk transform, $I$ the X-ray transform on the unit tangent bundle, which gains half a derivative, and $V$ a small weight. This does not contradict the theorem above: its bodies are far from the ball.
 \item[(ii)] \emph{Bodies of revolution.} Every origin-symmetric convex body of revolution (no smoothness assumed), and every star body of revolution
-with $C^1$ radial function, whose central sections all have the same perimeter is a ball (the $C^1$ case was known, Howard--Nazarov--Ryabogin--Zvavitch).
-\item[(iii)] \emph{Convexity is needed.} For every $\varepsilon>0$ there is a non-convex origin-symmetric Lipschitz star body of revolution, not a ball,
+with $C^1$ radial function, whose central sections all have the same perimeter is a ball (the $C^1$ case was known, Howard--Nazarov--Ryabogin--Zvavitch). Two origin-symmetric bodies of revolution about the same axis, with $C^\infty$ boundaries of
+positive curvature and equal section perimeters, coincide (contained in the theorem of Howard, Nazarov, Ryabogin and Zvavitch as reported in \cite{RYZ12}).
+\item[(iii)] \emph{Without convexity.} For every $\varepsilon>0$ there is a non-convex origin-symmetric Lipschitz star body of revolution, not a ball,
 with $(1-\varepsilon)B\subset K\subset(1+\varepsilon)B$ and all central sections of perimeter $2\pi$.
 \end{itemize}
-\noindent\emph{Still open:} the problem for convex bodies that are only Hausdorff-close to the ball (the missing step is an a priori curvature
-bound for convex near-solutions), and the global question.
+\noindent Statement (i), the convex case of (ii) and (iii) are new as far as we can tell; the smoothing method for $I$ is standard.
+More generally, two origin-symmetric convex bodies near the unit ball with equal section perimeters coincide as soon as one of them is $C^2$-close to the ball; the other one need only be close to it in the Hausdorff metric, and then
+$\|\rho_1-\rho_2\|_{L^2}$ and $\|\mathrm{per}_{K_1}-\mathrm{per}_{K_2}\|_{H^{1/2}}$ are comparable (Theorem~2 on the sheet of problem N114, and Theorem~2 of the second paper named below; audit record \texttt{targets/central-section-perimeters-3/AUDIT.md}).
+If one of the two bodies is a ball, then no closeness is needed: an origin-symmetric convex body in $\R^3$ whose central sections all have the same perimeter is a ball (Main Theorem on the sheet of problem N114; computer-assisted proof, same audit record). So the theorem above cannot be extended to pairs in which one body is a ball.
 
-\noindent\emph{Credits.} Statement (i), the convex case of (ii) and (iii) are new as far as we can tell; the smoothing method for $I$ is standard.
+\smallskip\noindent\textbf{What remains open.} (1) Uniqueness for two convex bodies that are both close to the ball in the Hausdorff metric only. (2) The analogous questions of \cite[Question~1]{RYZ12} in $\R^n$, $n\ge4$, for the intrinsic volumes $V_i$ of the central sections of
+dimension $k$, $i<k$. For $k=n-1$, $i=1$ a negative answer is given in the unrefereed text \cite{Vaz26b}; as far as we know, all other cases are open, among them the surface areas of the central hyperplane sections.
 
-Audit record: \texttt{targets/central-section-perimeters/AUDIT.md} (shared by problems N114 and N115).\\
-Paper: Curated by Paata Ivanisvili, \emph{Perimeters of central sections near the ball: local uniqueness, bodies of revolution, and non-convex examples}
-(\texttt{paper/central-section-perimeters/main.pdf}, 18~pp.; paper final, passed two independent paper audits).
+The proofs in this section were generated using Grok Bot using Grok Build.
+All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
+
+Audit records: \texttt{targets/central-section-perimeters-2/AUDIT.md} (the theorem, with complete proofs in the same folder), \texttt{targets/central-section-perimeters/AUDIT.md} (earlier results; shared by problems N114 and N115).\\
+Paper: Curated by Paata Ivanisvili, \emph{Origin-symmetric convex bodies are not determined by the perimeters of their central sections}
+(\texttt{paper/section-perimeters-nonuniqueness/main.pdf}, 22~pp.; paper final, passed two independent paper audits).\\
+Paper on the results near the ball and on the earlier results: Curated by Paata Ivanisvili, \emph{Perimeters of central sections near the ball: local uniqueness, bodies of revolution, and non-convex examples}
+(\texttt{paper/central-section-perimeters/main.pdf}, version~2.1, 24~pp.; paper final, passed two independent paper audits).
 
 \begin{thebibliography}{ANRY23}
 \bibitem[ANRY23]{ANRY23} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, V.~Yaskin, \emph{Analysis and geometry near the unit
 ball: proofs, counterexamples, and open questions}, in: Harmonic Analysis and Convexity, Adv. Anal. Geom. \textbf{9}, De
 Gruyter, Berlin, 2023, 445--468, DOI 10.1515/9783110775389-011.
+\bibitem[Eri26]{Eri26} L.~Eriksson, \emph{Complete negative resolution of the Busemann--Petty problem for surface area in all dimensions $n\ge3$}, unrefereed manuscript in a public
+repository, 15~December 2026, \url{https://github.com/lluiseriksson/busemann-petty-surface-area}.
 \bibitem[Gar06]{Gar06} R.~J.~Gardner, \emph{Geometric Tomography}, 2nd ed., Encyclopedia Math. Appl. \textbf{58},
 Cambridge Univ. Press, Cambridge, 2006.
 \bibitem[Gar26]{Gar26} R.~J.~Gardner, \emph{Geometric Tomography, Second Edition: Corrections and Update}, Version 3.0
 (September 14, 2026).
+\bibitem[GS77]{GS77} V.~Guillemin, S.~Sternberg, \emph{Geometric Asymptotics}, Math. Surveys \textbf{14}, Amer. Math. Soc., Providence, RI, 1977.
 \bibitem[HNRZ]{HNRZ} R.~Howard, F.~Nazarov, D.~Ryabogin, A.~Zvavitch, \emph{Determining starlike bodies by the perimeters
 of their central sections}, preprint.
+\bibitem[Ham82]{Ham82} R.~S.~Hamilton, \emph{The inverse function theorem of Nash and Moser}, Bull. Amer. Math. Soc. (N.S.) \textbf{7} (1982), 65--222.
+\bibitem[KK19]{KK19} H.~K\"onig, A.~Koldobsky, \emph{On the maximal perimeter of sections of the cube}, Adv. Math. \textbf{346} (2019), 773--804, DOI 10.1016/j.aim.2019.02.017; arXiv:1806.08659.
+\bibitem[Qui80]{Qui80} E.~T.~Quinto, \emph{The dependence of the generalized Radon transform on defining measures}, Trans. Amer. Math. Soc. \textbf{257} (1980), 331--346.
 \bibitem[Rus08]{Rus08} A.~Rusu, \emph{Determining starlike bodies by their curvature integrals}, Ph.D. thesis, University
-of South Carolina, 2008.
+of South Carolina, 2008, \url{https://people.math.sc.edu/howard/Theses/rusu.pdf}.
 \bibitem[RY13]{RY13} D.~Ryabogin, V.~Yaskin, \emph{On counterexamples in questions of unique determination of convex
 bodies}, Proc. Amer. Math. Soc. \textbf{141} (2013), 2869--2874, DOI 10.1090/S0002-9939-2013-11539-X; arXiv:1201.0544.
 \bibitem[RYZ12]{RYZ12} D.~Ryabogin, V.~Yaskin, A.~Zvavitch, \emph{Harmonic analysis and uniqueness questions in convex
 geometry}, in: Recent Advances in Harmonic Analysis and Applications, Springer Proc. Math. Stat., Springer, New York,
 2013, 327--337, DOI 10.1007/978-1-4614-4565-4\_26.
+\bibitem[Tao26]{Tao26} J.~Tao, \emph{On the Busemann--Petty problem for quermassintegrals}, unrefereed preprint, 20~December 2026, arXiv:2612.32832.
+\bibitem[Vaz26a]{Vaz26a} A.~V\'azquez Velasco, \emph{Two different origin-symmetric convex bodies in $\mathbb R^3$ with equal perimeters of all central sections}, research draft (not refereed; automated assistance disclosed by the author), 22~December 2026, 09:19~PT, file \texttt{gardnerperim/PROOF.md} of the commit \url{https://github.com/aadrianvv/kiwi-math-slopdrop/commit/73d8872955}.
+\bibitem[Vaz26b]{Vaz26b} A.~V\'azquez Velasco, \emph{Different origin-symmetric convex bodies in $\mathbb R^n$ $(n\ge4)$ whose central hyperplane sections all have equal mean width}, research draft (not refereed; automated assistance disclosed by the author), 22~December 2026, 12:30~PT, file \texttt{gardnersections/PROOF.md} of the commit \url{https://github.com/aadrianvv/kiwi-math-slopdrop/commit/b438ad6507}.
 \bibitem[Yas10]{Yas10} V.~Yaskin, \emph{On perimeters of sections of convex polytopes}, J. Math. Anal. Appl. \textbf{371}
 (2010), 447--453, DOI 10.1016/j.jmaa.2010.05.050.
 \end{thebibliography}

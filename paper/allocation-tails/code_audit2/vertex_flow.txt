@@ -1,0 +1,10 @@
+1/g^2=0 lambda=-0.010 ytilde=+0.04195 (+4.19 lambda0) wrong exits=0 exit Re in [25.658,25.768] sep exits 25.678+6.0i 25.768-6.0i  max(time-log(1/|y-yt|)/6)=11.73
+1/g^2=0 lambda=-0.003 ytilde=+0.01258 (+1.26 lambda0) wrong exits=0 exit Re in [25.658,25.736] sep exits 25.709+6.0i 25.736-6.0i  max(time-log(1/|y-yt|)/6)=11.69
+1/g^2=0 lambda=+0.000 ytilde=+0.00000 (+0.00 lambda0) wrong exits=0 exit Re in [25.658,25.723] sep exits 25.723+6.0i 25.723-6.0i  max(time-log(1/|y-yt|)/6)=11.67
+1/g^2=0 lambda=+0.003 ytilde=-0.01258 (-1.26 lambda0) wrong exits=0 exit Re in [25.658,25.736] sep exits 25.736+6.0i 25.709-6.0i  max(time-log(1/|y-yt|)/6)=11.69
+1/g^2=0 lambda=+0.010 ytilde=-0.04195 (-4.19 lambda0) wrong exits=0 exit Re in [25.658,25.768] sep exits 25.768+6.0i 25.678-6.0i  max(time-log(1/|y-yt|)/6)=11.73
+1/g^2=0.001 lambda=-0.010 ytilde=+0.04245 (+4.24 lambda0) wrong exits=0 exit Re in [25.825,25.934] sep exits 25.844+6.0i 25.934-6.0i  max(time-log(1/|y-yt|)/6)=11.77
+1/g^2=0.001 lambda=-0.003 ytilde=+0.01273 (+1.27 lambda0) wrong exits=0 exit Re in [25.825,25.902] sep exits 25.875+6.0i 25.902-6.0i  max(time-log(1/|y-yt|)/6)=11.74
+1/g^2=0.001 lambda=+0.000 ytilde=+0.00000 (+0.00 lambda0) wrong exits=0 exit Re in [25.825,25.889] sep exits 25.889+6.0i 25.889-6.0i  max(time-log(1/|y-yt|)/6)=11.72
+1/g^2=0.001 lambda=+0.003 ytilde=-0.01273 (-1.27 lambda0) wrong exits=0 exit Re in [25.825,25.902] sep exits 25.902+6.0i 25.875-6.0i  max(time-log(1/|y-yt|)/6)=11.74
+1/g^2=0.001 lambda=+0.010 ytilde=-0.04245 (-4.24 lambda0) wrong exits=0 exit Re in [25.825,25.934] sep exits 25.934+6.0i 25.844-6.0i  max(time-log(1/|y-yt|)/6)=11.77

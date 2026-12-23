@@ -1,0 +1,13 @@
+2 clusters 8+8, distance 200       N= 16 spread/N=  12.5 groups= 2 sum diam/N=  0.0 (<=40) | |v|^2_I <= 0.982 <v,v>_* , <v,v>_* <= 1.001 |v|^2_3I | sup_I: raw 0.74 random 1.31 found 0.57
+2 clusters 8+8, distance 128       N= 16 spread/N=   8.0 groups= 1 sum diam/N=  8.0 (<=40) | |v|^2_I <= 0.984 <v,v>_* , <v,v>_* <= 1.001 |v|^2_3I | sup_I: raw 0.76 random 1.29 found 0.57
+0, 2^i (mult 2^i/40), i<=9         N= 26 spread/N=  19.7 groups= 5 sum diam/N=  1.2 (<=40) | |v|^2_I <= 1.000 <v,v>_* , <v,v>_* <= 1.001 |v|^2_3I | sup_I: raw 0.74 random 1.50 found 0.59
+0, 2^i (mult 2^i/20), i<=8         N= 26 spread/N=   9.8 groups= 1 sum diam/N=  9.8 (<=40) | |v|^2_I <= 1.000 <v,v>_* , <v,v>_* <= 1.001 |v|^2_3I | sup_I: raw 0.79 random 1.50 found 0.60
+Cantor 2^4, base 24, ratio 2.2     N= 16 spread/N=  28.0 groups= 6 sum diam/N= 15.6 (<=40) | |v|^2_I <= 0.462 <v,v>_* , <v,v>_* <= 0.854 |v|^2_3I | sup_I: raw 0.66 random 1.73 found 0.65
+Cantor 2^5, base 24, ratio 2.2     N= 32 spread/N=  31.6 groups=13 sum diam/N= 14.7 (<=40) | |v|^2_I <= 0.462 <v,v>_* , <v,v>_* <= 0.861 |v|^2_3I | sup_I: raw 0.66 random 1.83 found 0.89
+Cantor 2^4, base 32, ratio 3       N= 16 spread/N=  80.0 groups=16 sum diam/N=  0.0 (<=40) | |v|^2_I <= 0.427 <v,v>_* , <v,v>_* <= 0.849 |v|^2_3I | sup_I: raw 0.63 random 1.54 found 0.63
+random N=16, mean gap 24           N= 16 spread/N=  22.9 groups= 4 sum diam/N= 11.6 (<=40) | |v|^2_I <= 0.806 <v,v>_* , <v,v>_* <= 0.998 |v|^2_3I | sup_I: raw 0.71 random 1.66 found 0.70
+random N=32, mean gap 24           N= 32 spread/N=  21.5 groups= 3 sum diam/N= 16.5 (<=40) | |v|^2_I <= 0.829 <v,v>_* , <v,v>_* <= 0.998 |v|^2_3I | sup_I: raw 0.75 random 1.77 found 0.75
+AP with step 28, N=24              N= 24 spread/N=  26.8 groups=12 sum diam/N= 14.0 (<=40) | |v|^2_I <= 0.455 <v,v>_* , <v,v>_* <= 0.862 |v|^2_3I | sup_I: raw 0.64 random 1.64 found 0.73
+AP with step 22, N=24              N= 24 spread/N=  21.1 groups= 1 sum diam/N= 21.1 (<=40) | |v|^2_I <= 0.500 <v,v>_* , <v,v>_* <= 0.900 |v|^2_3I | sup_I: raw 0.67 random 1.72 found 0.73
+tiny and huge gaps                 N= 12 spread/N= 127.5 groups= 4 sum diam/N=  3.3 (<=40) | |v|^2_I <= 0.939 <v,v>_* , <v,v>_* <= 1.000 |v|^2_3I | sup_I: raw 0.76 random 1.45 found 0.62
+time 308 s

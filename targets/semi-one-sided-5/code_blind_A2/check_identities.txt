@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+Statement 1, q, n <= 12, exact: True True
+Statement 5, (6.1) and C_k(1) = L_k(a), k, l <= 12, exact: True True
+Statement 2: max |sum|alpha_i|^2 - cost^2| = 1.4e-79
+Statement 3: max |difference quotient - right side| = 3.2e-36
+(7.1): max |c' - 2J + 2c| = 3.9e-35
+Statement 4: hypothesis satisfied on the grid in 12 of 12 random cases, violations of the conclusion: 0

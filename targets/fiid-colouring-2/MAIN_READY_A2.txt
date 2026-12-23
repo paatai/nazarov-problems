@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+
+N193, second report (constructor_A2.md): ready 07:18 PT, 22 December 2026. Status: OBSTRUCTION; no further value of chi_IID(T_d) is decided.
+md5 of constructor_A2.md: 7fef943e218104ae0764eafb8192bba0
+
+Proved: Theorem 1 (every invariant proper k-colouring of T_d with k <= 1+d/2 has two colour classes with an infinite connected union), Proposition 2 (no overlap gap for 2 and 3 coupled copies in the edge-vertex entropy, for the pairs (5,3),(8,4),(9,4),(11,5),(12,5),(13,5)), Proposition 3 (upper bounds for the density of FIID independent sets in T_d and lower bounds for the average degree of the rest, d=5,7,...,13).
+Open statement (A), with numerical evidence for its hypotheses: it would give chi_IID(T_d) for d=8,11,12,15,16,20.

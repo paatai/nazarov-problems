@@ -1,0 +1,15 @@
+beta,gamma,nu,lam,K,B,kappa,cM = (0.5, 2.5, 4, 32, 2, 4, 0.1, 2.0)
+  stage 1: sup|g|/A_1 = 0.004  at p=1.40e-06; largest k 2048
+  stage 2: sup|g|/A_2 = 0.004  at p=6.86e-08; largest k 32768
+  stage 3: sup|g|/A_3 = 0.004  at p=4.29e-09; largest k 524288
+  stage 4: sup|g|/A_4 = 0.004  at p=2.68e-10; largest k 8388608
+beta,gamma,nu,lam,K,B,kappa,cM = (0.5, 2.5, 4, 64, 4, 4, 0.05, 2.0)
+  stage 1: sup|g|/A_1 = 0.001  at p=6.86e-08; largest k 8192
+  stage 2: sup|g|/A_2 = 0.001  at p=4.29e-09; largest k 131072
+  stage 3: sup|g|/A_3 = 0.001  at p=2.68e-10; largest k 2097152
+  stage 4: sup|g|/A_4 = 0.001  at p=1.68e-11; largest k 33554432
+beta,gamma,nu,lam,K,B,kappa,cM = (0.8, 2.5, 4, 32, 2, 4, 0.1, 2.0)
+  stage 1: sup|g|/A_1 = 0.000  at p=2.81e-05; largest k 128
+  stage 2: sup|g|/A_2 = 0.000  at p=3.93e-06; largest k 1024
+  stage 3: sup|g|/A_3 = 0.000  at p=8.48e-07; largest k 4096
+  stage 4: sup|g|/A_4 = 0.000  at p=1.10e-07; largest k 32768

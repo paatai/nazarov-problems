@@ -1,0 +1,12 @@
+progression          n =    10: weights of the lemma 1.46;  equal weights 1.47;  n max p = 1.00;  mass 1.0001
+progression          n =   100: weights of the lemma 2.78;  equal weights 2.80;  n max p = 1.01;  mass 1.0001
+progression          n =  1000: weights of the lemma 4.44;  equal weights 4.52;  n max p = 1.01;  mass 1.0001
+progression          n =  6000: weights of the lemma 5.83;  equal weights 6.00;  n max p = 1.01;  mass 1.0001
+random gaps 1/2..3   n =    10: weights of the lemma 1.25;  equal weights 1.25;  n max p = 1.00;  mass 1.0001
+random gaps 1/2..3   n =   100: weights of the lemma 2.04;  equal weights 2.05;  n max p = 1.01;  mass 1.0001
+random gaps 1/2..3   n =  1000: weights of the lemma 3.08;  equal weights 3.10;  n max p = 1.01;  mass 1.0001
+random gaps 1/2..3   n =  6000: weights of the lemma 3.87;  equal weights 3.92;  n max p = 1.01;  mass 1.0001
+two far clusters     n =    10: weights of the lemma 1.52;  equal weights 1.53;  n max p = 1.02;  mass 1.0001
+two far clusters     n =   100: weights of the lemma 3.59;  equal weights 3.66;  n max p = 1.02;  mass 1.0001
+two far clusters     n =  1000: weights of the lemma 6.50;  equal weights 6.79;  n max p = 1.02;  mass 1.0001
+two far clusters     n =  6000: weights of the lemma 8.94;  equal weights 9.61;  n max p = 1.02;  mass 1.0001

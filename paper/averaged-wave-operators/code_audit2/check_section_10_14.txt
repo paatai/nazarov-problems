@@ -1,0 +1,10 @@
+36 K = [[0, -11, 3, 8], [-82, 0, 30, 52], [51, 9, 0, -60], [31, 2, -33, 0]]  row sums ['0', '0', '0', '0']  column sums ['0', '0', '0', '0']
+sum sgn * K = -11/9
+rank of D Lambda(z0) = 7   determinant = -2310
+formula (11.4), random family: largest error 2.1e-17  size of k 6.0e-02
+predicted value -(pi/16)(11/9) = -0.23998
+n=3 kappa=0.01: iterations 40, residual 5e-07, |E_n s_n| 1e-07, |z-z0|/delta 64.13, norm of X_n 1.699, 4th singular value/1st 1e-16, levels [-0.1595, -0.2767, -0.4173], locality quotient 16.74
+n=4 kappa=0.0025: iterations 24, residual 2e-12, |E_n s_n| 6e-13, |z-z0|/delta 74.38, norm of X_n 1.291, 4th singular value/1st 8e-16, levels [-0.1947, -0.2594, -0.2695, -0.3231], locality quotient 7.74
+n=4 kappa=0.001: iterations 16, residual 1e-12, |E_n s_n| 3e-13, |z-z0|/delta 75.33, norm of X_n 1.137, 4th singular value/1st 8e-16, levels [-0.2104, -0.2545, -0.2588, -0.2914], locality quotient 4.70
+n=4 kappa=0.0003: iterations 12, residual 2e-13, |E_n s_n| 7e-14, |z-z0|/delta 76.56, norm of X_n 1.026, 4th singular value/1st 8e-16, levels [-0.2234, -0.2491, -0.2505, -0.2678], locality quotient 2.49
+n=4 kappa=5e-05: iterations 8, residual 4e-13, |E_n s_n| 2e-13, |z-z0|/delta 78.14, norm of X_n 0.951, 4th singular value/1st 7e-16, levels [-0.2332, -0.2441, -0.2444, -0.2513], locality quotient 0.99

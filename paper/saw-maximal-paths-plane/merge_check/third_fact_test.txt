@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+Output of third_fact_test.py (seeds 1, 2, 3; 20000 configurations each)
+seed 1, 20000 configurations: {'does not separate': 10146, 'facts 1 or 2 fail': 8049, 'link found': 10146, 'longest link': 86, 'separates, minimum 0': 369, 'separates, minimum 1': 1436}
+seed 2, 20000 configurations: {'does not separate': 10166, 'facts 1 or 2 fail': 8026, 'link found': 10166, 'longest link': 91, 'separates, minimum 0': 341, 'separates, minimum 1': 1467}
+seed 3, 20000 configurations: {'does not separate': 10149, 'facts 1 or 2 fail': 8054, 'link found': 10149, 'longest link': 84, 'separates, minimum 0': 356, 'separates, minimum 1': 1441}

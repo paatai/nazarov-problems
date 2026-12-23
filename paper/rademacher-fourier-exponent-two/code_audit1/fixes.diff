@@ -1,0 +1,84 @@
+--- a/main.tex
++++ b/main.tex
+@@ -47,7 +47,7 @@
+ \keywords{Rademacher Fourier series, logarithmic integrability, Tur\'an lemma, uncertainty principle, lacunary series, relative entropy}
+ 
+ \begin{abstract}
+-Let $\xi_m$ be independent random signs and let $f=\sum_m\xi_ma_me^{2\pi im\theta}$ be a Rademacher Fourier series, regarded as a function on the product $Q$ of the probability space and the circle with the product measure $\mu$. Nazarov, Nishry and Sodin proved that $\int_Q|f|^2d\mu\le\exp\bigl(C\log^6\frac2{\mu(E)}\bigr)\int_E|f|^2d\mu$ for every set $E\subset Q$ of positive measure and showed that the power $6$ cannot be replaced by any number less than $2$. We prove the inequality with the power $2$. On the right-hand side $f$ may be replaced by $f-b$, where $b$ is a function on the probability space that is small compared with the norm of $f$. If $f$ has norm one, it follows that $\int_Q|\log|f||^p\,d\mu\le(Cp)^{2p}$ for $p\ge1$. Both results are sharp up to the value of $C$. The proof gives the power $2$ also for Fourier series with Hadamard gaps, for which Nazarov had obtained the power $10$. Apart from textbook facts, the only result that we use without proof is Nazarov's version of the Tur\'an lemma. The new ingredients are a bound, by relative entropy, for the number of directions in which $f$ can be small on $E$, linear relations between shifts of $f$ that involve only a large part of an arithmetic progression, and an averaged choice of an approximate spectrum that loses only an exponential factor.
++Let $\xi_m$ be independent random signs and let $f=\sum_m\xi_ma_me^{2\pi im\theta}$ be a Rademacher Fourier series, regarded as a function on the product $Q$ of the probability space and the circle with the product measure $\mu$. Nazarov, Nishry and Sodin proved that $\int_Q|f|^2d\mu\le\exp\bigl(C\log^6\frac2{\mu(E)}\bigr)\int_E|f|^2d\mu$ for every set $E\subset Q$ of positive measure and showed that the power $6$ cannot be replaced by any number less than $2$. We prove the inequality with the power $2$. On the right-hand side $f$ may be replaced by $f-b$, where $b$ is a function on the probability space that is small compared with the norm of $f$. If $f$ has norm one, it follows that $\int_Q|\log|f||^p\,d\mu\le(Cp)^{2p}$ for $p\ge1$. Both results are sharp up to the value of $C$. The proof gives the power $2$ also for Fourier series with Hadamard gaps, for which Nazarov had obtained the power $10$. Apart from textbook facts, the only result that we use without proof is Nazarov's version of the Tur\'an lemma. The new ingredients are a short proof, by relative entropy, of a bound for the number of directions in which $f$ can be small on $E$, linear relations between shifts of $f$ that involve only a large part of an arithmetic progression, and an averaged choice of an approximate spectrum that loses only an exponential factor.
+ \end{abstract}
+ 
+ \maketitle
+@@ -80,7 +80,7 @@
+ for every $f\in\RF$, every random constant $b$ with $\|b\|_\infty<\frac1{20}\|f\|$, and every measurable $E\subset Q$ with $\mu(E)>0$.
+ \end{theorem}
+ 
+-The condition on $b$ is taken from \cite{NNS}. The number $\frac1{20}$ may be replaced by any number less than $1$ if $C$ is allowed to depend on it; some condition is necessary, since $f=b=\xi_0$ is possible otherwise.
++The condition on $b$ is taken from \cite{NNS}. The number $\frac1{20}$ may be replaced by any number $\beta<1$ if $C$ is allowed to depend on $\beta$: the condition enters only through the bound $\int_\T|f-b|^2\,d\theta\ge(1-\beta)^2\|f\|^2$, for almost every $\omega$, in the proof of Proposition~\ref{p:step}. Some condition is necessary, since $f=b=\xi_0$ is possible otherwise, as is noted in \cite{NNS}.
+ 
+ \begin{theorem}\label{t:log}
+ \begin{enumerate}
+@@ -88,7 +88,7 @@
+ \[
+ \mu\{|f-b|<e^{-\lambda}\}\le2e^{-c\sqrt\lambda}\quad(\lambda\ge0),\qquad\int_Q\bigl|\log|f-b|\bigr|^p\,d\mu\le(Cp)^{2p}\quad(p\ge1).
+ \]
+-\item[(b)] Theorem~\textup{\ref{t:main}} and part \textup{(a)} are sharp up to the values of the constants, already for $b=0$. There are absolute constants $c',C'>0$ such that for every $\nu\in(0,\frac12]$ there are $f\in\RF$ and $E\subset Q$ with $\mu(E)=\nu$, $f\ne0$ and
++\item[(b)] Theorem~\textup{\ref{t:main}} and part \textup{(a)} are sharp up to the values of the constants, already for $b=0$. There are absolute constants $c',C'>0$ such that for every $\nu\in(0,\frac12]$ there are $f\in\RF$, $f\ne0$, and $E\subset Q$ with $\mu(E)=\nu$ and
+ \[
+ \int_Q|f|^2\,d\mu\ge\exp\Bigl(c'\log^2\frac2\nu-C'\Bigr)\int_E|f|^2\,d\mu ;
+ \]
+@@ -111,9 +111,9 @@
+ 
+ In \cite{Iva} the power $6$ was replaced by $3$, up to a factor $\max\{1,\log\log\frac2{\mu(E)}\}$ in the exponent, and by $2$ for several classes of sets $E$, among them the product sets. Theorem~\ref{t:main} answers several questions left open there; see Section~\ref{s:questions}.
+ 
+-The method of \cite{NNS} goes back to Nazarov's work \cite{Na} on exponential sums and lacunary series. For series with Hadamard gaps he proved in an unpublished note \cite{Na95} the inequality of Theorem~\ref{t:hadamard} with $\log^{10}\frac2{|E|}$ in the exponent, and he remarked: ``The power 10 isn't, of course, the best possible one, but it cannot be replaced by any number less than 2 even for arcs $E$.''
++The method of \cite{NNS} goes back to Nazarov's work \cite{Na} on exponential sums and lacunary series. For lacunary series an inequality of this kind, with an unspecified constant that depends on $E$ and on the spectrum, is due to Zygmund; see \cite[p.~16]{Ni}. For series with Hadamard gaps Nazarov proved in an unpublished note \cite{Na95} the inequality of Theorem~\ref{t:hadamard} with $\log^{10}\frac2{|E|}$ in the exponent and with a constant that depends on $\Lambda_0$, and he remarked: ``The power 10 isn't, of course, the best possible one, but it cannot be replaced by any number less than 2 even for arcs $E$.''
+ 
+-As far as we know, Theorems~\ref{t:main}--\ref{t:hadamard} are new, apart from the example in Theorem~\ref{t:log}(b).
++As far as we know, Theorems~\ref{t:main}--\ref{t:hadamard} are new, apart from the example in Theorem~\ref{t:log}(b) and the last statement of Theorem~\ref{t:hadamard}, which is stated without proof in \cite{Na95}.
+ 
+ \subsection{The idea of the proof}\label{ss:idea}
+ Let $L=\log\frac2{\mu(E)}$. As in \cite{Na,NNS} we enlarge $E$ step by step. In each step the measure of the set grows at least by a fixed factor, and the integral of $|f-b|^2$ over it grows at most by a factor $e^{CL}$. Since there are at most $CL$ steps, this gives $e^{CL^2}$. A step has the following ingredients. Let $n$ be a large multiple of $L$.
+@@ -169,7 +169,7 @@
+ \end{quoted}
+ 
+ \begin{lemma}\label{l:turan}
+-There is an absolute constant $C_1$ with the following property. Let $n\ge1$, let $I\subset\T$ be an arc, $|I|\le1$, let $S\subset I$ with $|S|\ge\frac12|I|$, let $F\in L^2(I)$ and $b\in\C$, and let $p(\theta)=\sum_{\lambda\in\Lambda}c_\lambda e(\lambda\theta)$ with $|\Lambda|=2n+1$. Then
++There is an absolute constant $C_1$ with the following property. Let $n\ge1$, let $I\subset\T$ be an arc, $|I|\le1$, let $S\subset I$ with $|S|\ge\frac12|I|$, let $F\in L^2(I)$ and $b\in\C$, and let $p(\theta)=\sum_{\lambda\in\Lambda}c_\lambda e(\lambda\theta)$ with $\Lambda\subset\Z$, $|\Lambda|=2n+1$. Then
+ \[
+ \int_I|F-b|^2\,d\theta\le e^{C_1n}\Bigl(\int_S|F-b|^2\,d\theta+\int_I|F-p|^2\,d\theta\Bigr).
+ \]
+@@ -214,7 +214,7 @@
+ \end{proof}
+ 
+ \begin{remark}\label{r:unimodular}
+-The proposition holds, with the same constant, if the $\xi_m$ are independent complex random variables with $|\xi_m|=1$ and mean zero, for example if they are uniformly distributed on the unit circle. In Step~1 the conditional relative entropy of $\xi_{m_j}$ is then at least $\frac12|y_j|^2$ by Pinsker's inequality, and the rest is the same. So Theorem~\ref{t:main} and Theorem~\ref{t:log}(a) hold for such coefficients as well.
++The proposition holds, with the same constant, if the $\xi_m$ are independent complex random variables with $|\xi_m|=1$ and mean zero, for example if they are uniformly distributed on the unit circle. In Step~1 the conditional relative entropy of $\xi_{m_j}$ is then at least $\frac12|y_j|^2$ by Pinsker's inequality, and the rest is the same. So Theorem~\ref{t:main} and Theorem~\ref{t:log}(a) hold for such coefficients as well. The extension to other random variables is suggested as a problem in \cite[p.~51]{Ni}.
+ \end{remark}
+ 
+ Entropy is used in a similar way in \cite{IMR}, in a proof of Chang's inequality for the large Fourier coefficients of a set. In \cite{Iva} Proposition~\ref{p:signs} was proved with the Hanson--Wright inequality; in \cite{NNS} there is a weaker bound, with $\log^2\frac2{\mu(E)}$ in place of $\log\frac2{\mu(E)}$.
+@@ -611,11 +611,11 @@
+ \section{Questions}\label{s:questions}
+ 
+ \subsection{Questions of the earlier paper}
+-Theorem~\ref{t:main} answers the following questions from \cite{Iva}. Let $D(\nu)$ be the best constant in $\|f\|^2\le D(\nu)\int_E|f-b|^2\,d\mu$ for all $f$ and $b$ as in Theorem~\ref{t:main} and all $E$ with $\mu(E)\ge\nu$.
++Theorem~\ref{t:main} answers the following questions from \cite{Iva}. Let $D_*(\nu)$ be the best constant in $\|f\|^2\le D_*(\nu)\int_E|f-b|^2\,d\mu$ for all $f$ and $b$ as in Theorem~\ref{t:main} and all $E$ with $\mu(E)\ge\nu$.
+ \begin{enumerate}
+-\item[(1)] \emph{Is $\log D(\nu)=O(\log^2\frac2\nu)$?} Yes. By Theorem~\ref{t:log}(b) this is the exact order of $\log D(\nu)$ as $\nu\to0$.
+-\item[(2)] \emph{Is there a doubling inequality $D(\nu)\le\exp(A_0\log^2\frac2\nu)\,D(\min\{(1+c)\nu,\frac9{10}\})$?} Yes, since $D\ge1$.
+-\item[(3)] \emph{Does the inequality with the power $2$, known for product sets, extend to the twisted sets $\{(\omega,\theta):\omega\in\Omega_1,\ \theta-\phi(\omega)\in G\}$ with an arbitrary measurable $\phi\colon\Omega\to\T$?} Yes, because there is no condition on $E$ in Theorem~\ref{t:main}. The measure of this set is $\PP(\Omega_1)|G|$. If $\phi(\omega)$ is chosen such that $\int_{G+\phi(\omega)}|f(\omega,\theta)|^2\,d\theta$ is almost minimal, we find that
++\item[(1)] \emph{Is $\log D_*(\nu)=O(\log^2\frac2\nu)$?} Yes. By Theorem~\ref{t:log}(b) this is the exact order of $\log D_*(\nu)$ as $\nu\to0$.
++\item[(2)] \emph{Is there a doubling inequality $D_*(\nu)\le\exp(A_0\log^2\frac2\nu)\,D_*(\min\{(1+c)\nu,\frac9{10}\})$?} Yes, by~(1), since $D_*\ge1$.
++\item[(3)] \emph{Does the inequality with the power $2$, known for product sets, extend to the twisted sets $\{(\omega,\theta):\omega\in\Omega_1,\ \theta-\phi(\omega)\in G\}$ with an arbitrary measurable $\phi\colon\Omega\to\T$?} Yes, because there is no condition on $E$ in Theorem~\ref{t:main}. The measure of this set is $\PP(\Omega_1)|G|$. The integral $\int_{G+t}|f(\omega,\theta)|^2\,d\theta$ is a continuous function of $t$. So we can choose $\phi(\omega)$ measurably, with rational values, such that this integral is almost minimal for $t=\phi(\omega)$, and we find that
+ \[
+ \int_{\Omega_1}\inf_{t\in\T}\int_{G+t}|f(\omega,\theta)|^2\,d\theta\,d\PP(\omega)\ge\exp\Bigl(-C\log^2\frac2{\PP(\Omega_1)|G|}\Bigr)\|f\|^2 .
+ \]
+@@ -628,7 +628,7 @@
+ \int_{\Omega_1}\inf_{t\in\T}\int_{G+t}|f(\omega,\theta)|^2\,d\theta\,d\PP(\omega)\ge\exp\Bigl(-C\log\frac2{\PP(\Omega_1)}\log\frac2{|G|}\Bigr)\|f\|^2 .
+ \]
+ This is open even if $\Omega_1=\Omega$ and $G$ is an arc.
+-\item[(2)] \emph{Exceptional events.} Nazarov, Nishry and Sodin \cite[p.~3]{NNS} note that the example does not exclude a better inequality after an event of small probability has been discarded. Our proof gives nothing in this direction.
++\item[(2)] \emph{Exceptional events.} Nazarov, Nishry and Sodin \cite[Section~1.2]{NNS} note that the example does not exclude a better inequality after an event of small probability has been discarded. Our proof gives nothing in this direction.
+ \item[(3)] \emph{Other spectra.} For which sets $\Lambda_0\subset\Z$ does the inequality of Theorem~\ref{t:hadamard} hold? By Theorem~\ref{t:general} it is sufficient that the functions with spectrum in $\Lambda_0$ have few bad directions. We have not studied the growth of $C(q)$ as $q\to1$.
+ \end{enumerate}
+ 

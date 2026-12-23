@@ -40,7 +40,10 @@ satisfy $F(x)\le\gamma x^{2\ell-1}$ with $\ell=\lceil2/(1-p)\rceil-1\ge4$; with 
 holds for every dilate of a union of up to about $n^{1-p-\varepsilon}$ arcs, with sharp exponents for arcs and periodized arcs; at a fixed
 confidence level, large sets, every fixed set and dilates of unions of up to about $n^{2(1-p)-\varepsilon}$ arcs are covered; second pass: every
 fixed set uniformly and at a polynomial rate without Bourgain's theorem, polynomial-size deterministic families, and at every confidence level all
-bounded-rank Bohr-type sets, which settles the paper's open test family of rank-2 boxes; general (adaptive) sets remain open; paper final, version~2
+bounded-rank Bohr-type sets, which settles the paper's open test family of rank-2 boxes; third pass: for polynomials with few terms (at most
+$s_n$ terms, where $s_n\to\infty$ slowly) the question is equivalent, except for one value of $p$, to a deterministic small-ball estimate for
+polynomials on tori, and for polynomials with few terms the inequality holds for all $E$ with $\mu(E)>1-1/k$, $k=\lfloor1/(1-p)\rfloor+1$; general
+(adaptive) sets remain open; paper final, version~2
 with the second pass (passed two independent paper audits) --- see the section
 \emph{Our progress} below.
 
@@ -80,6 +83,7 @@ every $\varepsilon>0$,
 \[
 C(E,\Lambda)\ \le\ \exp\Bigl\{\frac{B(\varepsilon,R(\Lambda))}{\mu(E)^{2+\varepsilon}}\Bigr\}.
 \]
+(The $\varepsilon$ can be dropped, here and below; see problem N133.)
 Kovrizhkin \cite{Kov} summarizes: ``Moreover, Nazarov showed [9] that actually $C(E,\Lambda)$ can be replaced with
 $C(|E|,R)$''.
 \item \emph{The range $p<\frac12$} (remark of this project's openness check). With high probability every non-zero
@@ -88,7 +92,10 @@ $F(x)=\exp(-B/x^{2+\varepsilon})$. This explains the restriction $\frac12<p<1$.
 \item \emph{The case $p=1$} (openness check): the statement is false (Fej\'er kernels).
 \item \emph{The range $\frac12<p<1$.} The difference multiplicities are unbounded (about $n^{2p-1}$ on average), so
 \cite{Naz93} does not apply. By Bourgain's theorem \cite{Bou}, $A_n$ is a $\Lambda(q)$ set for every $q<2/p$, with
-constants independent of $n$ (with high probability). This handles $|E|$ close to $2\pi$: by H\"older's inequality,
+a constant independent of $n$, at every fixed confidence level. Burstein, Iosevich and Krause \cite[Corollary~1.2]{BIK} (September 2026;
+preprint, unrefereed) give polynomial failure probabilities: for every $q>2$ and $B>0$, a uniformly random set of $\lceil n^{2/q}\rceil$ elements of
+$\{1,\dots,n\}$ has a $\Lambda(q)$ constant bounded by $C_{q,B}$ with probability at least $1-n^{-B}$. As $p<2/q$, the set $A_n$ can be
+realized as a random subset of such a set, so the same holds for $A_n$. This handles $|E|$ close to $2\pi$: by H\"older's inequality,
 $\int_{[0,2\pi]\setminus E}|P|^2\le C\,|[0,2\pi]\setminus E|^{1-2/q}\int_0^{2\pi}|P|^2$. No estimate uniform in small $|E|$ is
 known for $\Lambda(q)$ sets.
 \item \emph{Related open problems.} Whether the $\Lambda(p)$ property implies uniform estimates of this kind is the
@@ -96,7 +103,7 @@ Kislyakov-type conjecture in Nazarov's note \cite[p.~122 of the Russian original
 the quantitative Zygmund theorem for a union of two Zygmund-lacunary spectra is posed in \cite[\S3.4]{Naz93} (problem N132,
 catalog id P005-Q3). Both are still open (checked December 2026). Problem W001-Q5 is a random special case of these
 uniformity questions.
-\item \emph{Literature.} No work on this random model was found (searches of 6~Dec 2026 in arXiv and OpenAlex full text).
+\item \emph{Literature.} No work on this random model was found (searches of 6 and 22~December 2026 in arXiv, OpenAlex and the web).
 \item \emph{Most recent confirmation of openness:} indirect only --- the neighbouring deterministic questions P004-Q3 and
 P005-Q3 are still open (December 2026); nothing specific to the random model was found.
 \item \emph{Best known results now:} for $p<\frac12$ a positive answer with $F(x)=\exp(-B/x^{2+\varepsilon})$; for
@@ -131,11 +138,32 @@ and every set $E=\{x:Dx\in F\}$ with $D\in\N$ and $F$ a union of at most $\kappa
 $\kappa'_\eta(m,n)\ge a_\eta(m)\,n^{2(1-p)-\varepsilon}$ for large $n$ and $c_*(m)>0$ is explicit (exponentially small in $m^{-3}$).
 \item[(vii)] \emph{Fixed sets, uniformly} (second pass). For $s(1-p)>p$ and every measurable $E$ chosen independently of $A_n$ with $\mu(E)\ge m$, $C(E,A_n)\le2/c_s(m)$ with probability $1-O(n^{p-s(1-p)}\log^{3s}n)$, uniformly in $E$ and without Bourgain's theorem (decoupling and a matrix Bernstein inequality for random principal submatrices); for $s=\lfloor1/(1-p)\rfloor$ the exponent $2s-1$ of $m$ is attained by an arc when $1/(1-p)\notin\Z$. The same holds simultaneously for every deterministic family of at most $n^{A_0}$ sets when $s(1-p)-p>A_0$, e.g.\ Boolean combinations of boundedly many periodized arcs with moduli at most $n^{C_0}$ (for fixed $m$, or uniformly for $m\ge n^{-\theta}$; not for all $m\in(0,1]$ at once, by short arcs). (The qualitative statement for each fixed set was in (v).)
 \item[(viii)] \emph{Bohr-type sets of bounded rank} (second pass). For fixed $K$ and $0<\varepsilon<1-p$, at every confidence level below $1$, $C(E,A_n)$ is bounded in terms of $\mu(E)$, uniformly over all sets $E=\{x:(D_1x,\dots,D_Kx)\in B\}$ with $D\in\Z^K$ and $B$ a union of cells of a product partition of $\mathbb T^K$ into at most $\asymp n^{(1-p-\varepsilon)/K}$ arcs per coordinate (using Bourgain's theorem as in the paper). This settles the concrete test family left open in the paper (rank $2$, boxes).
+\item[(ix)] \emph{Polynomials with few terms} (third pass). For $\beta\in(0,1]$ let $(D_\beta)$ be the statement
+\[
+\sup\ \bigl|\{y\in\mathbb T^t:\ |Q(y)|\le\eta\|Q\|_2\}\bigr|\ \longrightarrow\ 0\qquad(\eta\to0),
+\]
+where $|\cdot|$ is the normalized measure, and the supremum is over all $t\in\N$, all finite $M\subset\Z^t$ with $\operatorname{rank}Y\ge\beta\,\#Y$
+for every $Y\subset M$, and all $Q(y)=\sum_{v\in M}c_ve^{2\pi i\langle v,y\rangle}\ne0$. (For $\beta=1/k$ these $M$ are exactly the unions of $k$
+linearly independent sets, by a theorem of Horn \cite{Horn}.) This statement contains no random set, and it becomes weaker when $\beta$ grows. Let
+$\beta^*$ be the infimum of all $\beta$ for which $(D_\beta)$ holds; then $\beta^*\le\frac12$, by \cite[Theorem~3.6]{Naz93}.
+\begin{itemize}
+\item[--] If $p<1-\beta^*$, there is $F>0$ such that, with probability tending to $1$, the inequality of the question holds for all $P$ with spectrum
+in $A_n$ and at most $(\log n)^{1/3}$ terms, and all $E$ of positive measure.
+\item[--] If $p>1-\beta^*$, the question has a negative answer: for every $F$ and every $s_n\to\infty$, with probability tending to $1$ the inequality
+fails for some $P$ with spectrum in $A_n$ and at most $s_n$ terms, and some $E$.
+\end{itemize}
+So for polynomials with few terms the question is equivalent, except for the one value $p=1-\beta^*$, to a deterministic small-ball estimate for
+polynomials on tori. In particular, a positive answer to the question for one $p\in(\frac12,1)$ would imply $(D_{1/2})$, a small-ball estimate that is
+uniform over all Laurent polynomials whose exponents form a union of two linearly independent sets; a positive answer to problem N132 for two spectra
+with $R\le1$ would also imply $(D_{1/2})$. \emph{Unconditionally:} with probability tending to $1$, all $P$ with spectrum in $A_n$ and at most
+$c(p)(\log n/\log\log n)^{1/2}$ terms satisfy $\int_{\mathbb T}|P|^2\le M(p,\mu(E))\int_E|P|^2$ for all $E$ with $\mu(E)>1-\frac1k$,
+$k=\lfloor1/(1-p)\rfloor+1$. (For all polynomials this was known only when $\mu(E)$ is close to $1$, see (v).)
 \end{itemize}
 
 \noindent\emph{Open:} the question itself, for general sets $E$, which may be chosen after $A_n$. By (i) and (iii) it remains to treat
 unions of more than about $n^{1-p-\varepsilon}$ and at most $n-1$ arcs that are not dilates of unions of fewer arcs (at a fixed confidence
-level, by (vi), unions of more than about $n^{2(1-p)-\varepsilon}$ arcs).
+level, by (vi), unions of more than about $n^{2(1-p)-\varepsilon}$ arcs). For polynomials with few terms the answer depends, except for one value of
+$p$, only on the number $\beta^*\in[0,\frac12]$ in (ix), which is not known; $(D_\beta)$ is open for every $\beta\le\frac12$.
 \end{quote}
 Mechanism: for a fixed spectrum in $\{1,\dots,n\}$ the worst set of given measure is a sublevel set of $|P|^2$, a trigonometric polynomial
 of degree at most $n-1$, which gives (i). A progression $a+d\{0,\dots,\ell-1\}$ in $A_n$ carries the polynomial $e^{iat}(e^{idt}-1)^{\ell-1}$,
@@ -144,9 +172,22 @@ $\ell(1-p)<2$, which gives (ii). For (iii) and (iv), with high probability every
 contains at most $s$ points of $A_n$; this splits $A_n$ into bounded clusters, each cluster is controlled by Nazarov's form of Tur\'an's
 lemma \cite[Theorem~1.4]{Naz93}, and the interaction between clusters is bounded by a Schur test.
 
-Audit record: \texttt{targets/random-sparse-zygmund/AUDIT.md} (first and second pass).\\
+For (ix): with high probability every small set $S\subset A_n$ has few independent linear relations with bounded integer coefficients. Modulo these
+relations $S$ becomes a set of exponents in some $\Z^t$ whose subsets $Y$ have rank at least $(1-p-\varepsilon)\#Y$, and the distribution of $|P|$ on
+$\mathbb T$ is close to that of a polynomial on $\mathbb T^t$ with these exponents. Conversely, if the subsets $Y$ of a finite $M\subset\Z^t$ have rank at
+least $\beta\,\#Y$ with some $\beta>1-p$, then $A_n$ contains, with probability tending to $1$, affine images $\{\langle v,\theta\rangle+\theta_0:v\in M\}$ of $M$ for which
+the distribution of $|P|$ on $\mathbb T$ is almost the same as that of $|Q|$ on $\mathbb T^t$. This is a second-moment argument; the existence of such
+images is known in substance, see \cite[Theorem~1.2]{RSZ}. For $\beta>\frac12$ every nonzero difference of two elements of $M$ has at most $1/(2\beta-1)$ representations, so that
+\cite[Theorem~3.6]{Naz93} applies. For the unconditional statement, Horn's theorem splits $S$ into $k$ sets with $R\le1$, and one uses
+the bound for unions of $k$ such spectra on sets of measure larger than $1-\frac1k$ (\texttt{paper/zygmund-union-large-sets}).
+
+The proofs in this section were generated using Grok Bot using Grok Build.
+All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
+
+Audit records: \texttt{targets/random-sparse-zygmund/AUDIT.md} (first and second pass),\\
+\texttt{targets/random-spectra-small-ball/AUDIT.md} for (ix).\\
 Paper: Curated by Paata Ivanisvili, \emph{On Nazarov's question about polynomials with random sparse spectrum}
-(\texttt{paper/random-sparse-zygmund/main.pdf}, 26~pp., version~2 with the second pass, items (vii), (viii); paper final, passed two independent paper audits).
+(\texttt{paper/random-sparse-zygmund/main.pdf}, 26~pp., version~2.1 with the second pass, items (vii), (viii); paper final, passed two independent paper audits).
 
 \begin{thebibliography}{99}
 \bibitem{Naz} F.~Nazarov, \emph{Unsolved problems}, web page, Department of Mathematics, University of
@@ -160,7 +201,13 @@ POMI \textbf{201} (1992), 117--123 (Russian); English transl.: J.\ Math.\ Sci.\ 
 195--198; DOI~10.1007/BF02366034.
 \bibitem{Kov} O.~Kovrizhkin, \emph{The uncertainty principle for relatively dense sets and lacunary spectra},
 arXiv:math/0212129 (2002).
+\bibitem{BIK} W.~Burstein, A.~Iosevich, B.~Krause, \emph{Bourgain's $\Lambda(p)$ selection theorem: a greedy proof with polynomial
+failure bounds}, arXiv:2609.12566v1 (11 September 2026).
 \bibitem{Bou} J.~Bourgain, \emph{Bounded orthogonal systems and the $\Lambda(p)$-set problem}, Acta Math.\ \textbf{162}
 (1989), 227--245; DOI~10.1007/BF02392838.
+\bibitem{RSZ} J.~Ru\'e, C.~Spiegel, A.~Zumalac\'arregui, \emph{Threshold functions and Poisson convergence for systems of equations in random sets},
+Math.\ Z.\ \textbf{288} (2018), no.~1--2, 333--360, DOI~10.1007/s00209-017-1891-2, arXiv:1212.5496.
+\bibitem{Horn} A.~Horn, \emph{A characterization of unions of linearly independent sets}, J.\ London Math.\ Soc.\ \textbf{30} (1955), 494--496,
+DOI~10.1112/jlms/s1-30.4.494.
 \end{thebibliography}
 \end{document}

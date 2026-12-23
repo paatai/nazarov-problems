@@ -1,0 +1,69 @@
+--- a/problems/N081-remove-the-loss-in-the-local-asymmetry-bound-on/problem.tex
++++ b/problems/N081-remove-the-loss-in-the-local-asymmetry-bound-on/problem.tex
+@@ -38,4 +38,6 @@
+ surface there is $a=a(g)>0$ with $\operatorname{Area}(S_+(\lambda)\cap D)\ge\frac a{\log\lambda}\operatorname{Area}(D)$ for every $\lambda\ge3$ and
+-every metric disc $D$ whose half $\frac12D$ meets $S_+(\lambda)$, and the companion form for Schr\"odinger equations holds as well --- see the section
+-\emph{Our progress} below.
++every metric disc $D$ whose half $\frac12D$ meets $S_+(\lambda)$, and the companion form for Schr\"odinger equations holds as well; further result
++(verified): if $A$ is measurable, bounded and uniformly elliptic, then every nonconstant solution $u$ of $\operatorname{div}(A\nabla u)=0$ in $\mathbb D$
++with $u(0)=0$ satisfies $\operatorname{Area}\{|z|<\frac14,\ u>0\}\ge c/\log(3+\beta)$, where $\beta$ is a growth exponent of $u$ and $c$ depends only on
++the ellipticity constant --- see the section \emph{Our progress} below.
+ 
+@@ -114,3 +116,3 @@
+ general is only H\"older.'' Logunov--Malinnikova \cite{LM19} also attribute the loss to the method. A bi-Lipschitz
+-factorization (problem N082) would remove it as well \cite[\S7.1]{NPS}; the proof in Section~\ref{sec:our} does not need one.
++factorization (problem N082) would remove it as well \cite[\S7.1]{NPS}; the proofs in Section~\ref{sec:our} do not need one.
+ \item \emph{Fixed scale}: for a fixed radius $r$ the ratio is $\ge\mathrm{const}(r)$ for real-analytic metrics
+@@ -176,4 +178,40 @@
+ 
++\textbf{Further result: measurable coefficients.} \emph{Theorem.} For every $K\ge1$ there is $c(K)>0$ such that for every nonconstant
++$K$-quasiregular map $w=u+iv$ in $\mathbb D$ with $u(0)=0$,
++\[
++\operatorname{Area}\{|z|<\tfrac14,\ u>0\}\ \ge\ \frac{c(K)}{\log(3+\beta)},\qquad
++\beta=\log\frac{\sup_{|z|<3/4}|u|}{\sup_{|z|<1/8}|u|}.
++\]
++Consequently, let $A$ be a measurable real $2\times2$ matrix function on $\mathbb D$, not necessarily symmetric, with
++$\langle A\xi,\xi\rangle\ge\Lambda^{-1}|\xi|^2$ and $|A\xi|\le\Lambda|\xi|$ for all $\xi\in\R^2$. Then the same bound, with a constant that depends only on
++$\Lambda$, holds for every real continuous nonconstant weak solution $u\in W^{1,2}_{loc}(\mathbb D)$ of $\operatorname{div}(A\nabla u)=0$ with $u(0)=0$. If $A$ is
++symmetric, it also holds, with $\beta$ formed with $F$, for every real continuous weak solution $F\in W^{1,2}_{loc}(\mathbb D)$, $F\not\equiv0$, $F(0)=0$, of
++$\operatorname{div}(A\nabla F)+qF=0$ with real $q$, $\|q\|_\infty\le\varepsilon(\Lambda)$. The order $1/\log\beta$ is sharp already for harmonic functions
++\cite[Thm.~6.1]{NPS}. If one writes $w=W\circ h$ with $W$ analytic and $h$ quasiconformal and transports the area by $h$, the area distortion theorem
++\cite{Ast} gives only $c\,(\log(3+\beta))^{-K}$.
++
++\emph{Proof in brief.} Constants $C,c$ depend only on $K$; a growth exponent is the logarithm of the quotient of the suprema over two fixed concentric
++discs. Let $\mathcal N(r)$ be the supremum over $s\in\R$ of the number of solutions of $w(z)=is$ in $\{|z|<r\}$, counted with multiplicity. By Jensen's
++formula and Mori's theorem $\mathcal N\le C(1+{}$growth exponent of $u)$; by Jensen's formula averaged over $s$, the growth exponent of $w-is$ is at most
++$C\mathcal N$ for every real $s$ (with slightly different discs on the two sides). \emph{Key step:} if $0<\rho\le r$, $r+5\rho<1$ and
++$\mathcal N(r+5\rho)\le2\nu$ with $\nu=\mathcal N(r)\ge1$, then $\{u>0\}$ has area at least $c\rho^2$ in the annulus $r-\rho\le|z|\le r+\rho$. Indeed, for a
++suitable level $s$, close to one at which the supremum is attained, $w-is$ has exactly $\nu$ zeros in $\{|z|<r\}$, all simple. For almost every
++$t\in(-\frac\pi2,\frac\pi2)$ the branches of the inverse of $w-is$ at these zeros can be continued along the ray of direction $e^{it}$ until the resulting
++curve leaves every compact subset of $\mathbb D$. In the coordinate $\log(w-is)$ this gives $\nu$ disjoint $K$-quasiconformal images of domains in the strip
++$|t|<\frac\pi2$; they lie in $\{u>0\}$, and their curves start in $\{|z|<r\}$ and leave it. A minimum modulus estimate on continua shows that $\log|w-is|$
++changes by at most $C\nu$ while such a curve makes a step of length $\rho/2$ in the annulus. So, by the length--area inequality, each image has area at least
++$c\rho^2/\nu$ in the annulus, and there are $\nu$ of them. Now let $\{|z|<\frac14,\ u>0\}$ have area $\varepsilon$. On a chain of annuli of width comparable
++to $\varepsilon$ between the radii $\frac18$ and $\frac14$ the number $\mathcal N$ has to double at least $c/\varepsilon$ times, while
++$\mathcal N(\frac18)\ge1$ and $\mathcal N(\frac14)\le C(1+\beta)$. Hence $\varepsilon\ge c/\log(3+\beta)$. The dilatation $K$ enters only through constants,
++because areas are never transported by $h$. A solution of $\operatorname{div}(A\nabla u)=0$ is the real part of a quasiregular map, also for nonsymmetric $A$
++\cite[\S1.3]{AN09}; the zero order term is removed by dividing by a positive solution close to~$1$.
++
++\emph{Credit.} The scheme ``the complexity doubles from one radius to the next unless $\{u>0\}$ has area comparable to the square of the step'' is that of
++\cite[\S2]{NPS} and \cite{NS04} for analytic functions. The factorization, Mori's theorem, the growth of $p$-valent functions, the continuation of inverse
++branches along almost all rays (the elementary part of the star theorem of Gross) and the length--area method are classical. New, as far as we can tell, are the
++count of solutions of $w=is$ as the measure of complexity, the area estimate for the disjoint images, and the theorem for measurable coefficients. For
++$\operatorname{div}(\varphi^2\nabla u)=0$ with $\varphi\approx1$ this argument is the second proof of the Schr\"odinger form mentioned above.
++
+ \noindent\emph{What remains:} nothing for the question as stated. On discs of radius $R\ge\lambda^{-1/2}$ the bound improves by a factor of order
+-$1+\log\min(R\sqrt\lambda,\log\lambda)$, see problem N083. The existence of a bi-Lipschitz factorization (problem N082) and the analogue in higher
++$1+(\log\min(R\sqrt\lambda,\log\lambda))^2$, see problem N083. The existence of a bi-Lipschitz factorization (problem N082) and the analogue in higher
+ dimensions (problem N084) are separate questions.
+@@ -184,3 +222,4 @@
+ {\raggedright
+-Audit record: \texttt{targets/local-asymmetry-sharp/AUDIT.md}. Complete proofs: \texttt{targets/local-asymmetry-sharp/constructor\_A.md}, \S\S3--6.\par}
++Audit record: \texttt{targets/local-asymmetry-sharp/AUDIT.md}. Complete proofs: \texttt{targets/local-asymmetry-sharp/constructor\_A.md}, \S\S3--6;
++further result: \texttt{targets/local-asymmetry-sharp/audit\_hostile\_B.md}, \S2.\par}
+ 
+@@ -207,2 +246,4 @@
+ (2015), no.~4, 766--789; arXiv:1404.2496.
++\bibitem{AN09} G.~Alessandrini, V.~Nesi, \emph{Beltrami operators, non-symmetric elliptic equations and quantitative Jacobian bounds}, Ann.\ Acad.\ Sci.\
++Fenn.\ Math.\ \textbf{34} (2009), 47--67; arXiv:0707.0727.
+ \end{thebibliography}

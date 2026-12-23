@@ -1,0 +1,18 @@
+Curated by Paata Ivanisvili
+
+N203, constructor A, part 2 (trace-reconstruction-order). Filed 2026-12-22 07:02 PT. Status OBSTRUCTION (worth recording:
+rigorous statements in two models; no new bound for T(n) with unrestricted estimators).
+
+1. Theorem O1 [proved]. Rigid motif sigma in {-1,0,1}^L, sigma != 0, under a hidden shift Bin(N,1/2): one- or two-point
+   differences of the negative places are >= c/N (c absolute, N >= N_0(L)); one-point ones alone can be N^{-(s+1)/2}.
+2. Lemma O2 [proved]. Traces of w^k and w^{k+1} (|w| = m) overlap by at most 4(2k+1)q/(mp): hiding one copy costs ~m^2 p/q.
+3. Prop. O3 / Cor. O4 [proved, model M = independent binomial shifts]. With killed singletons, some 2^b leaves have
+   coefficient >= prod_j (c/(2N_j))^{2^{b-j}}; the surrogate chi^2 is >= S_b^{-d-2(b+1)}: a depth-b step certifies <= d + 2(b+1).
+4. Prop. O3' / Cor. O4' [proved, model M' = shared offsets V + H as in QLB; identical forced subtrees give a square]:
+   same cap d + 2(b+2) per step. Hence compositions certify log T(n) <= (6 + o(1)) (log n) log_2 log n in these models.
+5. Not claimed: anything about T(n) itself, or that QLB's own step obeys the cap (it fits M' up to details).
+
+md5 constructor_A2.md        3e47ae20fe9c01bca982612e5ff6b1d4
+md5 blind_statements_A2.md   3918f863717c3595de8d4ee68041f47b
+md5 code_A/check_O1.py       97c4eed3c00cbd110407373dea8331fb
+md5 code_A/check_O3prime.py  448a7a01c2c46b13d691a821060edc70

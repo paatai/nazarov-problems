@@ -1,0 +1,9 @@
+exact  n = 1e3   lemma   7.27   equal weights   7.49   mass ratio 1.00000   model   6.76
+exact  n = 1e4   lemma   9.30   equal weights   9.79   mass ratio 1.00000   model   8.83
+exact  n = 1e5   lemma  11.19   equal weights  12.09   mass ratio 1.00000   model  10.75
+exact  n = 1e6   lemma  12.91   equal weights  14.39   mass ratio 1.00000   model  12.52
+model  n = 1e10  lemma  17.90   equal weights  23.03
+model  n = 1e20  lemma  23.00   equal weights  46.05
+model  n = 1e40  lemma  23.98   equal weights  92.10
+model  n = 1e80  lemma  24.00   equal weights 184.21
+model  n = 1e160 lemma  24.00   equal weights 368.41

@@ -1,0 +1,18 @@
+(1) n=2, poor nodes in front: tree sum / ln^2 >= 0.0313, bound of Theorem 3.1 (without C_0) 0.0020
+(2) matrix, change of variables, balls and horns under T: 60 random cases, no violation
+(2) V = W: largest ||P|| - ||R|| = -7.37, largest ||R|| = 12.65
+(2) V = complement: largest ||P|| - ||R|| = -11.61, largest ||R|| = 17.15
+(3) N=   10000: tree sum / ln N = 9.23 (grows)
+(3) N=  100000: tree sum / ln N = 11.60 (grows)
+(3) N= 1000000: tree sum / ln N = 13.95 (grows)
+(4) n=1: S_a = Z^n cap lambda U_a in 184 points, 0 differences
+(4) n=2: S_a = Z^n cap lambda U_a in 4450 points, 0 differences
+(4) n=2: S_a = Z^n cap lambda U_a in 4450 points, 0 differences
+(5) construction of Z: identity verified for the primes used
+(6) places, window and lower bound in 120 cases, smallest difference 1.231
+(7) porous set, lambda=   243: number / lambda^{1-eta} = 1.34 with eta = 0.369
+(7) porous set, lambda=  2187: number / lambda^{1-eta} = 1.21 with eta = 0.369
+(7) porous set, lambda= 19683: number / lambda^{1-eta} = 1.33 with eta = 0.369
+(7) thin in one direction, alpha=1.0: number / ((s_0+lambda^-alpha) lambda^2) = 0.80, 0.80, 0.80
+(7) thin in one direction, alpha=0.5: number / ((s_0+lambda^-alpha) lambda^2) = 0.80, 0.80, 0.80
+(8) smallest norm / weighted tree sum with random complex coefficients: 0.784 (> 0)

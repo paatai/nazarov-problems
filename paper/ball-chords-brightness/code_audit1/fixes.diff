@@ -1,0 +1,127 @@
+--- a/main.tex	2026-12-22 17:45:26.656251064 +0000
++++ b/main.tex	2026-12-22 17:45:26.664251069 +0000
+@@ -7,7 +7,6 @@
+ \newtheorem{theorem}{Theorem}[section]
+ \newtheorem{lemma}[theorem]{Lemma}
+ \newtheorem{corollary}[theorem]{Corollary}
+-\newtheorem*{question}{Question}
+ \theoremstyle{remark}
+ \newtheorem{remark}[theorem]{Remark}
+ \numberwithin{equation}{section}
+@@ -83,10 +82,10 @@
+ Let $K\subset\R^3$ be a convex body that is not a ball, and suppose that its inner section function and its brightness function are constant. Then there is no point of $\inter K$ through which all chords of $K$ have the same length, and no point of $\inter K$ through which all plane sections of $K$ have the same area.
+ \end{corollary}
+ 
+-For sections of lower dimension we have a local result. Let $B$ be the closed unit ball of $\R^d$.
++For sections of lower dimension we have a local result. Let $\mathbb B$ be the closed unit ball of $\R^d$.
+ 
+ \begin{theorem}\label{thm:local}
+-Let $d\ge3$ and let $k$ be an integer with $\frac{d-1}2<k\le d-1$. There is $\eps>0$, depending only on $d$, with the following property. If $K\subset\R^d$ is a convex body with $(1-\eps)B\subset K\subset(1+\eps)B$, if all sections of $K$ by $k$-dimensional subspaces have the same $k$-volume, and if all orthogonal projections of $K$ on hyperplanes have the same $(d-1)$-volume, then $K$ is a ball with centre $o$.
++Let $d\ge3$ and let $k$ be an integer with $\frac{d-1}2<k\le d-1$. There is $\eps>0$, depending only on $d$, with the following property. If $K\subset\R^d$ is a convex body with $(1-\eps)\mathbb B\subset K\subset(1+\eps)\mathbb B$, if all sections of $K$ by $k$-dimensional subspaces have the same $k$-volume, and if all orthogonal projections of $K$ on hyperplanes have the same $(d-1)$-volume, then $K$ is a ball with centre $o$.
+ \end{theorem}
+ 
+ The second-order form of Theorem~\ref{thm:local} for $k=d-1$ is a statement about functions on the sphere. For $u\in S^{d-1}$ let $C_u=S^{d-1}\cap u^\perp$, with its $(d-2)$-dimensional surface measure, and for a function $\ph$ of class $C^1$ and $\theta\in C_u$ let $\partial_u\ph(\theta)=\ip{\nabla\ph(\theta)}u$.
+@@ -98,11 +97,11 @@
+ As far as we know, these results are new.
+ 
+ \subsection{What was known}
+-\emph{Two conditions on projections, sections or chords.} A convex body in $\R^3$ of constant width and constant brightness is a ball. For bodies with a boundary of class $C^2_+$ this was proved by Nakajima \cite{Nak26}, and in general by Howard \cite{How06}. Howard and Hug \cite{HH07a,HH07b} and Hug \cite{Hug08} proved that a convex body in $\R^d$ is a ball if its projections on subspaces of the dimensions $i$ and $j$ have constant volumes, where $1\le i<j\le d-2$ and $(i,j)\ne(1,d-2)$. Question~11 in \cite{RYZ12} concerns the pairs $(d-2,d-1)$ and $(1,d-1)$ for $d\ge4$. A convex body of constant width with an equichordal point, that is, an interior point through which all chords have the same length, is a ball \cite[Theorem~4]{PC70}. For other theorems on equichordal points of a body in $\R^3$ and of its projections or sections see \cite{AAJM26}.
++\emph{Two conditions on projections, sections or chords.} A convex body in $\R^3$ of constant width and constant brightness is a ball. For bodies with a boundary of class $C^2_+$ this was proved by Nakajima \cite{Nak26}, and in general by Howard \cite{How06}. Howard and Hug \cite{HH07a,HH07b} and Hug \cite{Hug08} proved that a convex body in $\R^d$ is a ball if its projections on subspaces of the dimensions $i$ and $j$ have constant volumes, where $1\le i<j\le d-2$ and $(i,j)\ne(1,d-2)$. Question~11 in \cite{RYZ12} concerns the pairs $(d-2,d-1)$ and $(1,d-1)$ for $d\ge4$. A convex body of constant width with an equichordal point, that is, an interior point through which all chords have the same length, is a ball \cite[Theorem~4]{PC70}. For sections through $o$ the corresponding statement is elementary: if all sections of $K$ by $i$-dimensional subspaces have the same $i$-volume, and if the same is true for some $j\ne i$ in place of $i$, then $K$ is a ball with centre $o$ \cite[Theorem~5.9]{GV94}, \cite[Section~7.2]{Gar06}. For other theorems on equichordal points of a body in $\R^3$ and of its projections or sections see \cite{AAJM26}.
+ 
+ \emph{Bonnesen's question.} If the inner section function and the brightness function are equal to the same constant, then $K$ is a ball; see \cite[Section~7]{RYZ12}, where a simple proof is credited to Nazarov. Convex bodies that are not balls and have a constant inner section function were constructed in \cite{NRZ13} for $d=4$ and in \cite{NRZ14} for all $d\ge3$; this answered a question of Klee \cite{Kle69}. The question of Bonnesen is Problem~1 in the survey \cite{ANRY23}, where the authors write that they do not know the answer even in a small neighbourhood of the ball. A counterexample has no mirror hyperplane \cite{Iv}.
+ 
+-\emph{Two bodies.} There are two convex bodies that are not congruent and have the same volumes of all sections by hyperplanes through $o$ and of all projections on hyperplanes \cite[Corollary~2.3]{RY13}. So Theorem~\ref{thm:sections} is a property of the ball.
++\emph{Two bodies.} There are two convex bodies that are not congruent and have the same volumes of all sections by hyperplanes through $o$ and of all projections on hyperplanes \cite[Corollary~2.3]{RY13}. So Theorem~\ref{thm:sections} is a property of the ball. Inequalities that hold at the same time for all central sections and all projections of two bodies are studied in \cite{Zva26}.
+ 
+ \subsection{The idea of the proofs}\label{ss:idea}
+ We describe the case of Theorem~\ref{thm:sections}; let $n=d-1$. Let $\rho$ be the radial function of $K$. After a dilatation the hypothesis on the sections becomes $\rho(\theta)^n+\rho(-\theta)^n=2$. The hypothesis on the projections says that $s(\nu)+s(-\nu)$ is constant, where $s$ is the product of the principal radii of curvature of $\partial K$ as a function of the outer normal $\nu$ (Lemma~\ref{l:regular}). So both hypotheses are pointwise relations between antipodal points; the first one is a relation for directions, the second one for normals. Let $h$ be the support function of $K$. If $K$ is not the unit ball, we consider
+@@ -127,7 +126,7 @@
+ \[
+ \frac1p\int_{\Sn\cap E}\rho_K^p\,d\cH^{p-1}=\frac1{2p}\int_{\Sn\cap E}(\rho_K^p+\rho_L^p)\,d\cH^{p-1}.
+ \]
+-So the continuous even function $\rho_K^p+\rho_L^p$ has the same integral over $\Sn\cap E$ for all $p$-dimensional subspaces $E$, and by averaging also over $\Sn\cap u^\perp$ for all $u$. As the spherical Radon transform is injective on continuous even functions (see \cite[Appendix~C]{Gar06}), this function is constant. In both cases we may assume, after a dilatation, that
++So the continuous even function $\rho_K^p+\rho_L^p$ has the same integral over $\Sn\cap E$ for all $p$-dimensional subspaces $E$, and by averaging also over $\Sn\cap u^\perp$ for all $u$. As the spherical Radon transform is injective on continuous even functions (see \cite[Section~7.2 and Appendix~C]{Gar06}), this function is constant. In both cases we may assume, after a dilatation, that
+ \begin{equation}\label{eq:H1}
+ \rho_K(\theta)^p+\rho_L(\theta)^p=2\qquad(\theta\in\Sn).
+ \end{equation}
+@@ -139,7 +138,7 @@
+ \begin{equation}\label{eq:hh}
+ h_K(\nu)^p+h_L(\nu)^p\ge2\qquad(\nu\in\Sn).
+ \end{equation}
+-The minimum of $h_K$ on $\Sn$ is the largest $r$ with $rB\subset K$; so $\min h_K=\min\rho_K$. We put
++The minimum of $h_K$ on $\Sn$ is the largest $r$ with $r\mathbb B\subset K$; so $\min h_K=\min\rho_K$. We put
+ \[
+ r_0=\min\rho_K=\min h_K,\qquad D=r_0^{\,p}.
+ \]
+@@ -465,7 +464,7 @@
+ $n$&left side, $j=2,3,\dots$&right side, $j=2,3,\dots$\\\hline
+ $2$&$3,\,10,\,13,\,16,\,19,\,\dots$&$2,\,5.6,\,7.7,\,7.2,\,5,\,\dots$\\
+ $3$&$6,\,28,\,45,\,66,\,91,\,120,\,\dots$&$3,\,13.5,\,30.4,\,45.6,\,51.3,\,46.2,\,\dots$\\
+-$4$&$10,\,60,\,115,\,196,\,308,\,456,\,645,\,\dots$&$4,\,25.5,\,81,\,171.8,\,273.4,\,348,\,369,\,\dots$\\
++$4$&$10,\,60,\,115,\,196,\,308,\,456,\,645,\,\dots$&$4,\,25.5,\,81,\,171.8,\,273.3,\,347.9,\,368.9,\,\dots$\\
+ $5$&$15,110,245,476,840,1380,2145,3190,4576,\dots$&$5,41.7,173.7,482.3,1004.7,1674.5,2325.7,2768.7,2884.1,\dots$
+ \end{tabular}
+ \end{center}
+@@ -487,7 +486,7 @@
+ \end{lemma}
+ 
+ \begin{proof}
+-Let $\rho_K(-e)=r_0$. The ball $r_0B$ is contained in $K$ and touches $\partial K$ at $-r_0e$. So $K\subset\{y:\ip ye\ge-r_0\}$; also $|y|\le(2-D)^{1/n}$ for $y\in K$. Let $u\in\Sn$, $u\perp e$. The projection $K|u^\perp$ is contained in the union of a half-ball and a layer of height $r_0$, hence
++Let $\rho_K(-e)=r_0$. The ball $r_0\mathbb B$ is contained in $K$ and touches $\partial K$ at $-r_0e$. So $K\subset\{y:\ip ye\ge-r_0\}$; also $|y|\le(2-D)^{1/n}$ for $y\in K$. Let $u\in\Sn$, $u\perp e$. The projection $K|u^\perp$ is contained in the union of a half-ball and a layer of height $r_0$, hence
+ \begin{equation}\label{eq:halfball}
+ \vr\le\frac{2-D}2+\frac{\beta_{n-1}}{\beta_n}\,(2-D)^{(n-1)/n}\,r_0 .
+ \end{equation}
+@@ -554,7 +553,7 @@
+ \]
+ With $\rho=e^{-F}$ and $\Psi=\frac12(1-e^{-2F})$ we have $\int_\Omega|\nabla\rho|^2=\int_\Omega\nabla\Psi\cdot\nabla F=\int_\Omega\Psi\,(-\Delta F)\le c\int_\Omega(1-\rho^2)$. The integrand $2(1-e^{-F})^2+c(1-e^{-2F})$ is a non-decreasing function of $F$, and Lemma~\ref{l:levels}(b) gives $\vr-1\le\Lambda(c)$.
+ 
+-(b) As in the proof of Lemma~\ref{l:geom} let $\rho_K(-e)=r_0$. Then $K\subset\{y:\ip ye\ge-r_0\}$ and $K\subset(2-r_0)B$ by \eqref{eq:H1}. For $u\perp e$ the projection $K|u^\perp$ is contained in the union of a half-disc of radius $2-r_0$ and a rectangle with the sides $r_0$ and $2(2-r_0)$. So $\pi\vr\le\frac\pi2(2-r_0)^2+2r_0(2-r_0)$.
++(b) As in the proof of Lemma~\ref{l:geom} let $\rho_K(-e)=r_0$. Then $K\subset\{y:\ip ye\ge-r_0\}$ and $K\subset(2-r_0)\mathbb B$ by \eqref{eq:H1}. For $u\perp e$ the projection $K|u^\perp$ is contained in the union of a half-disc of radius $2-r_0$ and a rectangle with the sides $r_0$ and $2(2-r_0)$. So $\pi\vr\le\frac\pi2(2-r_0)^2+2r_0(2-r_0)$.
+ 
+ (c) If $\ip\theta e=\cos\vartheta>0$, then $\rho_K(-\theta)\le r_0/\cos\vartheta$ and $\rho_K(\theta)\ge2-r_0/\cos\vartheta$. We take $\cos\vartheta=(r_0/2)^{1/3}$. Then the projection $K|e^\perp$ contains the disc with centre $o$ and radius $\sin\vartheta\,(2-r_0/\cos\vartheta)=2(1-(r_0/2)^{2/3})^{3/2}$. Together with (b),
+ \[
+@@ -613,7 +612,7 @@
+ By Lemma~\ref{l:chordsupper} we have $a\ge r_0\ge a_Q:=\max(4^{-c(Q)},r_*)$. Note that $a_Q=r_*$ for $Q\ge Q_*:=32.17\ldots$, and $a_Q=4^{-c(Q)}$ for $Q\le Q_*$. We take $\mu=1$ for $4.9\le Q\le10.5$ and $\mu=1.3$ for $Q>10.5$. The following facts reduce the comparison to finitely many numbers.
+ 
+ \begin{enumerate}
+-\item[(i)] Let $R(Q)=(2-a_Q)^3J(Q,a_Q)$. As $q<\frac23$, the function $(2-a)^3J^+(Q,a)$ is non-increasing in $a$. So the hypothesis of Lemma~\ref{l:mu} holds for all $a\ge a_Q$ if $2\mu^3Qa_Q^2\ge R(Q)$. The function $R$ is increasing in $Q$, because $q$ and $a_Q$ are non-increasing.
++\item[(i)] Let $R(Q)=(2-a_Q)^3J(Q,a_Q)$. As $q<\frac23$, the function $(2-a)^3J^+(Q,a)$ is non-increasing in $a$. So the hypothesis of Lemma~\ref{l:mu} holds for all $a\ge a_Q$ if $2\mu^3Qa_Q^2\ge R(Q)$. The number $J(Q,a_Q)$ is increasing in $Q$, because $q$ and $a_Q$ are non-increasing, and it is positive for $Q=4.9$. So $R$ is positive and increasing in $Q$.
+ \item[(ii)] $T_\mu(Q,a)$ is increasing in $a\in[a_Q,1]$. Indeed $a\,\partial_aT_\mu\ge2Qa^2-\mu^{-3}a(2-a)^3(3\mu-2+qa)$. For $\mu=1$ the subtracted term is at most $\max_{0\le a\le1}a(2-a)^3(1+0.452\,a)<2.1$, and $2Qa_Q^2>2.14$. For $\mu=1.3$ it is at most $\frac{27}{16}\cdot\frac{1.9+0.31}{2.197}<1.7$, and $2Qa_Q^2>3$.
+ \item[(iii)] $Qa_Q^2$ is increasing for $4.9\le Q\le\frac{27}{2\log2}=19.4\ldots$, decreasing between this number and $Q_*$, and increasing for $Q\ge Q_*$. For $Q\le9$ this follows from $Qa_Q^2=(4^{q-1}/q)^2$ and $q<\frac1{\log4}$, and for $9\le Q\le Q_*$ from $Qa_Q^2=\frac Q4\,2^{-2Q/27}$.
+ \item[(iv)] The second term of $T_\mu(Q,a_Q)$ is increasing for $Q\le Q_*$. To see this, we write $a'$ and $q'$ for the derivatives of $a_Q$ and $q$ with respect to $Q$. The derivative of $(2-a_Q)^4(3\mu-2+qa_Q)$ is $(2-a_Q)^3$ times
+@@ -681,12 +680,12 @@
+ \[
+ \Phi(a,0)\ge a^m+b^m-n\eta\,a\,(b^{m-1}-a^{m-1})+(1-C\eps)\,n(n+1)\,\eta^2 .
+ \]
+-For $1<m<2$ all coefficients of $\alpha^2,\alpha^4,\dots$ in $(1-\alpha)^m+(1+\alpha)^m$ are positive. So $a^m+b^m\ge2+m(m-1)\alpha^2$. Moreover $a\,(b^{m-1}-a^{m-1})\le2(1+C\eps)(m-1)\alpha$. Therefore, for $\eps'\to0$,
++For $1<m<2$ all coefficients of $\alpha^2,\alpha^4,\dots$ in $(1-\alpha)^m+(1+\alpha)^m$ are positive. So $a^m+b^m\ge2+m(m-1)\alpha^2$. Moreover $a\,(b^{m-1}-a^{m-1})\le2(1+C\eps)(m-1)\alpha$. Therefore
+ \begin{align*}
+-2\vr&\ge2+(m-1)\big[m\alpha^2-2(1+C\eps)\,n\eta\alpha\big]+(1-C\eps)\,n(n+1)\,\eta^2\\
++2\vr+\eps'&\ge2+(m-1)\big[m\alpha^2-2(1+C\eps)\,n\eta\alpha\big]+(1-C\eps)\,n(n+1)\,\eta^2\\
+ &\ge2-(1+C\eps)\,\frac{m-1}m\,n^2\eta^2+(1-C\eps)\,n(n+1)\,\eta^2\ge2+\big(n(1+p)-C\eps\big)\eta^2 ,
+ \end{align*}
+-because $\frac{m-1}mn^2=n(n-p)$. Since $2p>n$, we have $n(1+p)>n(1+n-p)$. For small $\eps$ this contradicts \eqref{eq:localupper}, as $\eta>0$. There are only finitely many $p$ for given $n$. So $\eps$ depends only on $d$, and Theorem~\ref{thm:local} is proved.\qed
++because $\frac{m-1}mn^2=n(n-p)$. The last bound does not depend on $\theta$, so we may let $\eps'\to0$. Since $2p>n$, we have $n(1+p)>n(1+n-p)$. For small $\eps$ this contradicts \eqref{eq:localupper}, as $\eta>0$. There are only finitely many $p$ for given $n$. So $\eps$ depends only on $d$, and Theorem~\ref{thm:local} is proved.\qed
+ 
+ \begin{remark}\label{r:half}
+ Theorem~\ref{thm:local} is also true for $k=\frac{d-1}2$ if $d$ is odd; for $d=3$ this is a part of Theorem~\ref{thm:chords}. To see this, let $\psi$ be the solution of $-\Delta\psi=n$ in the open half-sphere with the centre $e$ that vanishes on the boundary; it is a function of the distance $\vartheta$ from $e$, namely $\psi=n\int_\vartheta^{\pi/2}\frac V{V'}$ with the function $V$ in the proof of Lemma~\ref{l:levels}. Let $\lambda_n$ be its mean value over the half-sphere. We extend $\psi$ to an odd function on $\Sn$. The argument in the proof of Lemma~\ref{l:area} gives $\lambda_n\le1$, and equality would imply that $\psi$ is an eigenfunction of $-\Delta$ with the eigenvalue $n$. As $-\Delta\psi$ is constant in the half-sphere, this is not the case, and $\lambda_n<1$. By \eqref{eq:tal} with $c=\eta$ we have $\int_\Omega F\,d\sigma\le\frac12\lambda_n\eta\,\omega$. So the right side of \eqref{eq:localupper} can be replaced by $2+(1+C\eps)\lambda_n\,n(1+n-p)\,\eta^2$. The proof of the lower bound is valid for $1<m\le2$. For $p=\frac n2$ we have $n(1+p)=n(1+n-p)$, and the two bounds contradict each other.
+@@ -746,6 +745,9 @@
+ \bibitem[Gar06]{Gar06}
+ R.~J.~Gardner, \emph{Geometric Tomography}, 2nd ed., Encyclopedia of Mathematics and its Applications~58, Cambridge University Press, New York, 2006, doi:10.1017/CBO9781107341029.
+ 
++\bibitem[GV94]{GV94}
++R.~J.~Gardner and A.~Vol\v{c}i\v{c}, \emph{Tomography of convex and star bodies}, Adv. Math. \textbf{108} (1994), no.~2, 367--399, doi:10.1006/aima.1994.1075.
++
+ \bibitem[How06]{How06}
+ R.~Howard, \emph{Convex bodies of constant width and constant brightness}, Adv. Math. \textbf{204} (2006), no.~1, 241--261, doi:10.1016/j.aim.2005.05.015.
+ 
+@@ -794,6 +796,9 @@
+ \bibitem[Tal76]{Tal76}
+ G.~Talenti, \emph{Elliptic equations and rearrangements}, Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4) \textbf{3} (1976), no.~4, 697--718.
+ 
++\bibitem[Zva26]{Zva26}
++A.~Zvavitch, \emph{Simultaneous Busemann--Petty and Shephard volume comparisons}, preprint, August 2026, arXiv:2608.29505.
++
+ \end{thebibliography}
+ \endgroup
+ 

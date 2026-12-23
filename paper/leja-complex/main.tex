@@ -37,6 +37,7 @@
 \title[Lebesgue constants for Leja points on circles and discs]{Polynomial Lebesgue constants for Leja points on circles and discs via a M\"obius transfer}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
 
+\date{Version 3.5, 22 December 2026}
 \subjclass[2020]{Primary 41A05; Secondary 30C85, 31A15, 41A10, 11J70}
 \keywords{Leja points, Lebesgue constants, Lagrange interpolation, M\"obius transformations, Green function, uniformly perfect sets, Sudler products}
 
@@ -45,6 +46,7 @@ Andrievskii and Nazarov proved that the Lebesgue constants $\Lambda_n$ of Leja a
 \end{abstract}
 
 \maketitle
+\enlargethispage{3pt}
 
 \section{Introduction}\label{sec:intro}
 
@@ -154,6 +156,17 @@ Examples are the closed disc $\Dbar$, closed annuli $\{\rho\le|z|\le1\}$ contain
 \smallskip
 \emph{Novelty.} As far as we can tell, polynomial bounds for Lebesgue constants of Leja and $\tau$-Leja sequences were known only on subsets of the real line \cite{AN,Po} and for Leja sequences ($\tau=1$) of the closed unit disc started on the unit circle \cite{CP,Ch13,Ch15,Ou}; for general compact sets in the plane only subexponential growth was known \cite{TT,To}. For other point sets in the plane, Calvi and Phung \cite{CP} and Irigoyen \cite[Theorem~1.3 and Corollary~1.4]{Ir} proved polynomial bounds (in \cite{Ir}, $\Lambda_N=O(N^{1+2A/\log2})$ with $A$ depending on $K$) for the images $\Phi(x_0),\Phi(x_1),\dots$ of a Leja sequence of $\Dbar$ started on $\T$, where $\partial K$ is an Alper-smooth Jordan curve and $\Phi$ maps $\Cbar\setminus\Dbar$ conformally onto $\Cbar\setminus K$; these points are in general not a Leja sequence of $K$. In particular, as far as we can tell, the polynomial bounds of Theorems~\ref{thm:A}--\ref{thm:C} for $\tau$-Leja sequences on $\T$ with $\tau<1$, for Leja and $\tau$-Leja sequences on circular arcs, finite unions of arcs and uniformly perfect subsets of circles, and for Leja sequences of the disc started at $a\in\D\setminus\{0\}$, are new. The identity $|\varphi(z)-\varphi(w)|^2=|\varphi'(z)||\varphi'(w)||z-w|^2$ is classical; we have not found its use for the quotient $I_\tau$ in the literature.
 
+\smallskip
+\emph{Note added in version~3.5 (December 2026).} Some of the questions that this paper leaves open have been answered since.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item For every $\tau\in(0,1]$ there is a constant $C_\tau$, depending only on $\tau$, such that $\Lambda_n\le n^{C_\tau}$ for all $n\ge2$ and every $\tau$-Leja sequence, with any starting point, of every compact set $K$ with $\T\subset K\subset\Dbar$ \cite[Theorem~1]{LP}. The proof also gives $\prod_{j<n,\,j\ne k}|x_k-x_j|\ge n^{-C_\tau}$ for all $k<n$; it does not use $I_\tau$. For these $K$ we have $\diam(K)\,e^{nG(\delta)}/(\tau\delta)\ge4n/\tau$ for every $\delta>0$, so Question~\ref{q:main} has a positive answer for them. In particular, the exponent for Leja sequences of the disc need not depend on the starting point, and Problem~\ref{prob:disc} and the second question of Problem~\ref{prob:exp} have positive answers.
+\item If the Green function of $K$ is H\"older continuous, in particular if $K$ is uniformly perfect, then $\Lambda_n\le\exp(C\sqrt n\,\log n)$ for all $n\ge2$ and every $\tau$-Leja sequence of $K$, where $C$ depends only on $K$ and $\tau$ \cite[Theorem~3]{LP}.
+\item Let $\Gamma$ be, up to a rigid motion, the graph of a convex function on a compact interval, and let the directions of its chords lie in an angle of size at most $\pi/4$; corners are allowed. For points of $\Gamma$ the Key Lemma holds with other constants, also without mutual separation, and $\Lambda_n$ grows at most polynomially for every $\tau$-Leja sequence of every uniformly perfect $K\subset\Gamma$ \cite[Theorem~2]{LP}. This answers Problem~\ref{prob:curve} positively for analytic arcs of this kind.
+\item If the outer boundary of $K$ is a finite union of pairwise disjoint smooth Jordan curves and arcs, then $\Lambda_n$ grows at most polynomially for Leja sequences of $K$, and for $\tau$-Leja sequences whose points after the first one lie on the outer boundary \cite{N162}. This includes ellipses and unions of disjoint circles or discs. The proof does not decide Problems~\ref{prob:2c} and~\ref{prob:curve}.
+\end{enumerate}
+Question~\ref{q:main} and Problem~\ref{prob:ckl} remain open for general $K$, and so do Problem~\ref{prob:2c} and, for other curves, Problem~\ref{prob:curve}. The theorems and proofs of this paper are unchanged.
+
+\newpage
 \subsection{Related work}\label{sec:intro-known}
 \begin{itemize}[leftmargin=*]
 \item \emph{The real line.} Besides \eqref{eq:AN}, Andrievskii and Nazarov prove that every configuration of real points satisfies $I_\tau(x_0,\dots,x_q)\le\tau^{-1}(2/\tau)^{q-1}$, and they give a real configuration for which $I_\tau$ grows exponentially in $q$, so that no bound for $I_\tau$ in terms of $q$ alone is subexponential; in this configuration $D/\Delta$ also grows exponentially in $q$ \cite[\S\S3, 5]{AN}. Pouchol \cite{Po} (an unrefereed 2026 preprint) states the Key Lemma with the exponent $\gamma_\tau=\gamma^\star+\frac2\lambda\log\frac1\tau$, $\gamma^\star\approx0.6304$ \cite[Lemma~1.1]{Po}, observes that for $\tau=1$ no exponent below $\log_2\frac32\approx0.585$ is possible \cite[Remark~1.1]{Po}, and obtains $\Lambda_n=O(n^{1+\gamma_\tau})$ on finite unions of intervals when $\gamma_\tau<1$ \cite[Theorem~1.2]{Po}. He also states the lower bound $\limsup_n\Lambda_n\sqrt{W_n(K)/n}\ge1/\sqrt2$ for every $\tau$-Leja sequence on every non-polar compact $K\subset\C$, where $W_n(K)$ is the Widom factor \cite[Theorem~1.1]{Po}, and writes that an extension of the upper bounds to more general regular compact sets $K\subset\C$ ``requires significantly new ideas''.
@@ -473,7 +486,7 @@ and (iii) follows from (ii).
 \end{proof}
 
 \begin{remark}\label{rem:C}
-(1) The proof of (ii) gives $|Q(a)|\ge\|Q\|_\T^{1-1/\tau_a}$, which is the only source of the factor $1/\tau_a$ in the exponent of (iii). In the computations of Section~\ref{sec:numerics}, $|Q(a)|$ stays between $0.7$ and $7.6$; a bound $|Q(a)|\ge n^{-C}$ would lower the exponent in (iii) to $1+2\kappa_a+C$. (2) Theorem~\ref{thm:C} uses $\tau=1$: for $\tau<1$ the points of a $\tau$-Leja sequence of $\Dbar$ need not lie on $\T$. For instance, the first $k=2^m$ points $x_0,\dots,x_{k-1}$ of a Leja sequence of $\Dbar$ started at $1$ are the $k$-th roots of unity \cite{BCC}, so that $\prod_{j<k}|z-x_j|=|z^k-1|$. Then $\prod_{j<k}|0-x_j|=1=\frac12\max_{\Dbar}\prod_{j<k}|z-x_j|$, and for $\tau\le\frac12$ the sequence can be continued as a $\tau$-Leja sequence by $x_k=0$. For every $\tau<1$, points of $\D$ close to a point of maximum on $\T$ are admissible, by continuity.
+(1) The proof of (ii) gives $|Q(a)|\ge\|Q\|_\T^{1-1/\tau_a}$, which is the only source of the factor $1/\tau_a$ in the exponent of (iii). In the computations of Section~\ref{sec:numerics}, $|Q(a)|$ stays between $0.7$ and $7.6$; a bound $|Q(a)|\ge n^{-C}$ would lower the exponent in (iii) to $1+2\kappa_a+C$. (Such a bound holds, with an absolute constant $C$; see item~(1) of the note in Section~\ref{sec:intro-results}.) (2) Theorem~\ref{thm:C} uses $\tau=1$: for $\tau<1$ the points of a $\tau$-Leja sequence of $\Dbar$ need not lie on $\T$. For instance, the first $k=2^m$ points $x_0,\dots,x_{k-1}$ of a Leja sequence of $\Dbar$ started at $1$ are the $k$-th roots of unity \cite{BCC}, so that $\prod_{j<k}|z-x_j|=|z^k-1|$. Then $\prod_{j<k}|0-x_j|=1=\frac12\max_{\Dbar}\prod_{j<k}|z-x_j|$, and for $\tau\le\frac12$ the sequence can be continued as a $\tau$-Leja sequence by $x_k=0$. For every $\tau<1$, points of $\D$ close to a point of maximum on $\T$ are admissible, by continuity.
 \end{remark}
 
 \section{A separated complex Key Lemma, and the Key Lemma without mutual separation}\label{sec:sep}
@@ -585,8 +598,6 @@ The minimum $f_\alpha(N)$ can be computed exactly, up to rounding, by the recurs
 \end{remark}
 
 \section{The separated Key Lemma fails in the plane}\label{sec:fail}
-The proofs in this section were generated using Grok Bot using Grok Build.
-
 We show that $\mathrm{CKL}_{\rm sep}(\tau;A,C)$ fails on the closed unit disc for every $\tau\in(0,1]$, $A\ge0$ and $C>0$ (Theorem~\ref{thm:fail}), and that under its hypotheses $I_1$ can be as large as $\exp(c(\log(D/\Delta))^2)$ (Theorem~\ref{thm:quant}). No hypothesis on Sudler products is used. The configurations consist of the centre $0$ and of $L$ copies of the first $2^p$ Leja points of $\T$ in bit-reversal order, placed on the circles of radii $3^{k-L}$, $1\le k\le L$.
 
 Let $y=(y_0,\dots,y_q)$ consist of pairwise distinct points of $\C$, and let $\bn$ be a switching sequence. For $0\le j\le q-1$ let $\nu(j)$ be the smallest switching point $n_l$ with $n_l>j$, so that $X_j=y_{\nu(j)}$ in \eqref{eq:Xj}. Pairing the numerator factor of $j$ in \eqref{eq:Xj} with the denominator factor of $j+1$ gives
@@ -736,9 +747,9 @@ Since $\log q=p\log2+\log p\le2p$, also $I_1(Y_p)\ge\exp(\frac{\log2}8(\log q)^2
 \[
 r_1|P(x_{k+1})|\ge\tau\max_{\Dbar}|zP(z)|=\tau\max_\T|P|\ge\tau|P(x_{k+1})|>0,
 \]
-so $3^{1-L}\ge\tau$. Hence, if $3^{1-L}<\tau$, no stack $Y_{L,3}(w)$, for which $q\ge2$, is of the form $(x_k,\dots,x_{n-1},x)$ of Lemma~\ref{lem:R1} for a $\tau$-Leja sequence of $\Dbar$. The argument uses only $\max_K|zP(z)|\ge\max_\T|P|$, so the same holds for $\tau$-Leja sequences of every compact set $K\supset\T$; for other compact sets the conclusion can fail, see (4). Theorem~\ref{thm:fail} refutes the separated Key Lemma as a statement about all mutually separated configurations. It does not bear on a Key Lemma restricted to the configurations $(x_k,\dots,x_{n-1},x)$ generated by $\tau$-Leja sequences of a fixed compact set $K\supset\T$, which is all that Lemma~\ref{lem:R1} needs for such $K$ (Problem~\ref{prob:ckl}). Question~\ref{q:main} and Problem~\ref{prob:disc} remain open.
+so $3^{1-L}\ge\tau$. Hence, if $3^{1-L}<\tau$, no stack $Y_{L,3}(w)$, for which $q\ge2$, is of the form $(x_k,\dots,x_{n-1},x)$ of Lemma~\ref{lem:R1} for a $\tau$-Leja sequence of $\Dbar$. The argument uses only $\max_K|zP(z)|\ge\max_\T|P|$, so the same holds for $\tau$-Leja sequences of every compact set $K\supset\T$; for other compact sets the conclusion can fail, see (4). Theorem~\ref{thm:fail} refutes the separated Key Lemma as a statement about all mutually separated configurations. It does not bear on a Key Lemma restricted to the configurations $(x_k,\dots,x_{n-1},x)$ generated by $\tau$-Leja sequences of a fixed compact set $K\supset\T$, which is all that Lemma~\ref{lem:R1} needs for such $K$ (Problem~\ref{prob:ckl}). It decides neither Question~\ref{q:main} nor Problem~\ref{prob:disc}; the latter has been answered since, see item~(1) of the note in Section~\ref{sec:intro-results}.
 
-(2) \emph{Leja sequences of the disc.} For a Leja sequence ($\tau=1$) of $\Dbar$ the points $x_k$ with $k\ge1$ lie on $\T$, by the maximum principle as in the proof of Theorem~\ref{thm:C}(i), and $\Lambda_n$ is a maximum over $\T$. So the configurations $(x_k,\dots,x_{n-1},x)$ with $k\ge1$ that matter lie on $\T$, where $\mathrm{CKL}_{\rm sep}$ holds (Proposition~\ref{prop:ckl-known}(ii)). Theorem~\ref{thm:fail} concerns configurations with points inside the disc, as they can occur for $\tau<1$ (Remark~\ref{rem:C}(2)). Leja sequences of $\Dbar$ have polynomially bounded Lebesgue constants, with an exponent that depends on the starting point (Theorem~\ref{thm:C} and \cite{Ou}), by proofs that do not use $\mathrm{CKL}_{\rm sep}$ on $\Dbar$. Whether Question~\ref{q:main} has a positive answer for $K=\Dbar$ is open: for $\tau<1$ this is Problem~\ref{prob:disc}, and for $\tau=1$ the exponent in Theorem~\ref{thm:C} depends on the starting point.
+(2) \emph{Leja sequences of the disc.} For a Leja sequence ($\tau=1$) of $\Dbar$ the points $x_k$ with $k\ge1$ lie on $\T$, by the maximum principle as in the proof of Theorem~\ref{thm:C}(i), and $\Lambda_n$ is a maximum over $\T$. So the configurations $(x_k,\dots,x_{n-1},x)$ with $k\ge1$ that matter lie on $\T$, where $\mathrm{CKL}_{\rm sep}$ holds (Proposition~\ref{prop:ckl-known}(ii)). Theorem~\ref{thm:fail} concerns configurations with points inside the disc, as they can occur for $\tau<1$ (Remark~\ref{rem:C}(2)). Leja sequences of $\Dbar$ have polynomially bounded Lebesgue constants, with an exponent that depends on the starting point (Theorem~\ref{thm:C} and \cite{Ou}), by proofs that do not use $\mathrm{CKL}_{\rm sep}$ on $\Dbar$. The results of this paper do not answer Question~\ref{q:main} for $K=\Dbar$: for $\tau<1$ this is Problem~\ref{prob:disc}, and for $\tau=1$ the exponent in Theorem~\ref{thm:C} depends on the starting point. The answer is positive; see item~(1) of the note in Section~\ref{sec:intro-results}.
 
 (3) \emph{Finitely many circles.} The stacks $Y_{L,3}(V_{2^p})$, $p\ge1$, lie in the set $E_L=\{0\}\cup\bigcup_{k=1}^L3^{k-L}\T$, the centre together with $L$ concentric circles. The proof of Theorem~\ref{thm:fail} shows that $\mathrm{CKL}_{\rm sep}(\tau;A,C)$ fails on $E_L$ whenever $A<L$. So every exponent $A$ for which $\mathrm{CKL}_{\rm sep}(\tau;A,C)$ holds on $E_L$ with some $C$ satisfies $A\ge L$, whereas on one circle the exponent $2\kappa(\tau)$ suffices (Proposition~\ref{prop:ckl-known}(ii)). The construction needs the common centre and an unbounded number of circles; it does not bear on two circles or on a single analytic curve (Problems~\ref{prob:2c} and~\ref{prob:curve}).
 
@@ -794,15 +805,17 @@ By Proposition~\ref{prop:ckl-P} a positive answer would give polynomial growth f
 \begin{problem}[Analytic curves]\label{prob:curve}
 Does $\mathrm{CKL}_{\rm sep}$ hold on a fixed analytic Jordan curve or arc, for instance an ellipse?
 \end{problem}
-For a conformal map $f$ the identity \eqref{eq:distortion} holds only up to factors $1+O(|z-w|^2)$, with constants controlled by the Schwarzian derivative of $f$, and these factors accumulate over the $q$ factors of $R_\bn$. A localization principle for $I_\tau$, with a bounded cost for each dyadic scale around $y_0$, would give a bound $C(D/\Delta)^A$, because there are about $\log_2(D/\Delta)$ such scales between $\Delta$ and $D$. By Theorem~\ref{thm:fail}, no such principle holds in the plane, even under mutual separation. We do not know whether it holds on a single analytic curve or on the union of two circles; the construction of Section~\ref{sec:fail} needs the centre and an unbounded number of concentric circles. On these sets such a principle would be one route to Problems~\ref{prob:2c} and~\ref{prob:curve}.
+For a conformal map $f$ the identity \eqref{eq:distortion} holds only up to factors $1+O(|z-w|^2)$, with constants controlled by the Schwarzian derivative of $f$, and these factors accumulate over the $q$ factors of $R_\bn$. A localization principle for $I_\tau$, with a bounded cost for each dyadic scale around $y_0$, would give a bound $C(D/\Delta)^A$, because there are about $\log_2(D/\Delta)$ such scales between $\Delta$ and $D$. By Theorem~\ref{thm:fail}, no such principle holds in the plane, even under mutual separation. We do not know whether it holds on a single analytic curve or on the union of two circles; the construction of Section~\ref{sec:fail} needs the centre and an unbounded number of concentric circles. On these sets such a principle would be one route to Problems~\ref{prob:2c} and~\ref{prob:curve}. (Note added in version~3.5: for analytic convex arcs of turning at most $\pi/4$ the answer to Problem~\ref{prob:curve} is yes; see item~(3) of the note in Section~\ref{sec:intro-results}.)
 
 \begin{problem}[$\tau$-Leja sequences of the disc]\label{prob:disc}
 Are the Lebesgue constants of $\tau$-Leja sequences of $\Dbar$, $\tau<1$, polynomially bounded? Here the points need not lie on $\T$ (Remark~\ref{rem:C}(2)), and $\mathrm{CKL}_{\rm sep}$ fails on $\Dbar$ (Theorem~\ref{thm:fail}), so a proof must use the $\tau$-Leja property beyond the separation of Lemma~\ref{lem:R2}, for instance through a positive answer to Problem~\ref{prob:ckl} for $K=\Dbar$. The configurations of Section~\ref{sec:fail} with $3^{1-L}<\tau$ are not tails of $\tau$-Leja sequences of $\Dbar$ (Remark~\ref{rem:fail-scope}(1)), so they do not answer this problem.
 \end{problem}
+(Note added in version~3.5: the answer is yes, also with an exponent that depends only on $\tau$; see item~(1) of the note in Section~\ref{sec:intro-results}.)
 
 \begin{problem}[Exponents]\label{prob:exp}
 Can the exponent $2\kappa$ in Theorem~\ref{thm:B}(i) be replaced by $\kappa$ (Remark~\ref{rem:2kappa})? Is $|Q(a)|\ge n^{-C}$ in Theorem~\ref{thm:C} (Remark~\ref{rem:C}(1))? In the range computed, the values in Table~\ref{tab:lebesgue} grow much more slowly than the upper bounds of Theorems~\ref{thm:A}--\ref{thm:C}.
 \end{problem}
+(Note added in version~3.5: the answer to the second question is yes; see item~(1) of the note in Section~\ref{sec:intro-results}.)
 
 \subsection*{Acknowledgments}
 The proofs in this paper were generated using Grok Bot using Grok Build.
@@ -836,8 +849,14 @@ M.~Hauke, \emph{On extreme values for the Sudler product of quadratic irrational
 \bibitem[Ir17]{Ir}
 A.~Irigoyen, \emph{A uniform bound for the Lagrange polynomials of Leja points for the unit disk}, Ann. Polon. Math. \textbf{119} (2017), no.~1, 23--47; arXiv:1411.5527.
 
+\bibitem[LP26]{LP}
+Curated by Paata Ivanisvili, \emph{Lebesgue constants of Leja points in the plane: the disc, convex arcs and general compact sets}, preprint, 2026.
+
 \bibitem[Le57]{Le}
 F.~Leja, \emph{Sur certaines suites li\'ees aux ensembles plans et leur application \`a la repr\'esentation conforme}, Ann. Polon. Math. \textbf{4} (1957), 8--13.
+
+\bibitem[N162]{N162}
+Curated by Paata Ivanisvili, \emph{Lebesgue constants of Leja points in the complex plane}, problem sheet N162 (with proofs) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
 
 \bibitem[Ou17]{Ou}
 M.~Ouna\"\i es, \emph{A sharp bound on the Lebesgue constant for Leja points in the unit disk}, J. Approx. Theory \textbf{213} (2017), 70--77; arXiv:1607.02006.

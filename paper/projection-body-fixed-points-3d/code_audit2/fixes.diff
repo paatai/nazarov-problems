@@ -1,0 +1,151 @@
+--- a/main.tex	2026-12-22 11:27:26.886090210 +0000
++++ b/main.tex	2026-12-22 11:29:13.946140853 +0000
+@@ -16,7 +16,6 @@
+ \emergencystretch=1.5em
+ 
+ \newcommand{\R}{\mathbb{R}}
+-\newcommand{\Q}{\mathbb{Q}}
+ \newcommand{\PP}{\mathbb{P}}
+ \newcommand{\EE}{\mathbb{E}}
+ \newcommand{\bS}{\mathbb{S}}
+@@ -25,7 +24,6 @@
+ \newcommand{\cF}{\mathcal{F}}
+ \newcommand{\GL}{\mathrm{GL}}
+ \newcommand{\OO}{\mathrm{O}}
+-\newcommand{\eps}{\varepsilon}
+ \newcommand{\ph}{\varphi}
+ \newcommand{\Ent}{H}
+ \DeclareMathOperator{\supp}{supp}
+@@ -60,7 +58,7 @@
+ \begin{equation}\label{eq:FP}
+ \Pi K=TK\qquad\text{for some }T\in\GL(d).
+ \end{equation}
+-In their paper on the intersection body operator, Fish, Nazarov, Ryabogin and Zvavitch write \cite[p.~2631]{FNRZ11}, where [W] is our \cite{Wei71}:
++In their paper on the intersection body operator, Fish, Nazarov, Ryabogin and Zvavitch write \cite[Section~1]{FNRZ11}, where [W] is our \cite{Wei71}:
+ \begin{quote}
+ We also note that a similar question for projection bodies [\dots] is much better understood. It is quite easy to observe that the projection body of a cube is again (a dilation of) a cube. W.~Weil (see [W]) described the polytopes that are stable under the projection body operation. Still the general question of the description of all fixed points remains open.
+ \end{quote}
+@@ -68,7 +66,7 @@
+ \begin{equation}\label{eq:P2}
+ \Pi^2K=cK\qquad\text{for some }c>0 .
+ \end{equation}
+-Equation \eqref{eq:FP} implies \eqref{eq:P2} with $c=|\det T|$; see Lemma~\ref{lem:FP}. By an inequality of Schneider \cite{Sch87}, \cite[pp.~570--571]{Sch14}, the ratio $|\Pi K|\,|K|^{1-d}$ does not increase when $K$ is replaced by $\Pi K$, and it stays the same if and only if $\Pi^2K$ is homothetic to $K$. So all minimisers of this ratio, which by a conjecture of Petty are the ellipsoids, satisfy \eqref{eq:P2} after a translation. Weil asked for the solutions of \eqref{eq:P2} in \cite[Problem~1.44]{AIM}, and Milman, Shabelman and Yehudayoff write that it is ``very interesting to classify'' them \cite[Section~9.2]{MSY25}. For $d=2$ one has $\Pi^2K=4K$ for every $K=-K$; so the question starts in dimension $d=3$, which is the subject of this paper.
++Equation \eqref{eq:FP} implies \eqref{eq:P2} with $c=|\det T|$; see Lemma~\ref{lem:FP}. By an inequality of Schneider \cite{Sch87}, \cite[pp.~570--571]{Sch14}, the ratio $|\Pi K|\,|K|^{1-d}$ does not increase when $K$ is replaced by $\Pi K$, and it stays the same if and only if $\Pi^2K$ is homothetic to $K$. So all minimisers of this ratio satisfy \eqref{eq:P2} after a translation; for $d\ge3$ Petty conjectured that the minimisers are the ellipsoids. Weil asked for the solutions of \eqref{eq:P2} in \cite[Problem~1.44]{AIM}, and Milman, Shabelman and Yehudayoff write that it is ``very interesting to classify'' them \cite[Section~9.2]{MSY25}. For $d=2$ one has $\Pi^2K=4K$ for every $K=-K$; so the question starts in dimension $d=3$, which is the subject of this paper.
+ 
+ \subsection{Results}
+ A \emph{prism} is a set $A(C\times[-1,1])$ with $A\in\GL(3)$ and a convex body $C\subset\R^2$, $C=-C$. Every prism $K$ satisfies $\Pi^2K=8|K|K$; see Section~\ref{sec:facts}. A convex body is \emph{strictly convex} if its boundary contains no segment, and \emph{smooth} if it has exactly one outer unit normal at every boundary point.
+@@ -118,15 +116,15 @@
+ \end{maincorollary}
+ 
+ \subsection{Known results}\label{sec:known}
+-\emph{Polytopes.} Weil \cite{Wei71} proved that a polytope $K\subset\R^d$ is homothetic to $\Pi^2K$ if and only if it is a linear image of a cartesian product of segments and centrally symmetric polygons (as stated in \cite[Section~1]{SZ17}). For $d=3$ these are the prisms over polygons, so Theorem~\ref{thm:main} is known for polytopes.
++\emph{Polytopes.} Weil \cite{Wei71} proved that a polytope $K\subset\R^d$ is homothetic to $\Pi^2K$ if and only if it is, up to a translation, a linear image of a cartesian product of segments and centrally symmetric polygons (as stated in \cite[Section~1]{SZ17}). For $d=3$ these are the prisms over polygons, so Theorem~\ref{thm:main} is known for polytopes.
+ 
+ \emph{Finitely many atoms.} For $\Pi K=TK$ in $\R^3$ the conclusion that $K$ is a prism or strictly convex was proved in \cite[Theorem~A]{Iv1} under the assumption that $S_{\Pi K}$ has finitely many atoms, that is, $\Pi K$ has finitely many two-dimensional faces. That proof used computer-generated certificates for the insolvability of polynomial systems. Theorem~\ref{thm:main} contains Theorems A, A$'$ and B of \cite{Iv1}.
+ 
+-\emph{The constant.} Every solution of \eqref{eq:P2} is a zonoid. Saroglou \cite[Theorems~1.2 and 1.4]{Sar15} proved that $6|K|\le c\le8|K|$ for $d=3$, with $c=8|K|$ only for prisms. So $c<8|K|$ in case (b). As $c=|\Pi K|/|K|$ by \eqref{eq:D}, Petty's conjectured inequality, which is proved for $d=3$ in the unrefereed preprint \cite{CFLXX26}, would give $c\ge\frac{3\pi^2}4|K|$, with equality only for ellipsoids.
++\emph{The constant.} Every solution of \eqref{eq:P2} is a zonoid. Saroglou \cite[Theorems~1.2 and 1.4]{Sar15} proved that $6|K|\le c\le8|K|$ for $d=3$, with $c=8|K|$ only for prisms. So $c<8|K|$ in case (b). As $c=|\Pi K|/|K|$ by \eqref{eq:D}, Petty's conjectured inequality would give $c\ge\frac{3\pi^2}4|K|$, with equality only for ellipsoids; for $d=3$ a proof of this inequality is given in the unrefereed preprint \cite{CFLXX26}, which we have not checked.
+ 
+ \emph{Bodies of revolution, and bodies near the ball.} For every $d\ge3$ the bodies of revolution that satisfy \eqref{eq:P2} are exactly the ellipsoids of revolution and the circular cylinders with centre at the origin \cite[Theorem~3]{Iv2}. Near the ball, in suitable norms of the curvature function or of the support function, ellipsoids are the only solutions, by theorems of Saroglou and Zvavitch \cite{SZ17} and of Ivaki \cite{Iva18}; for related Minkowski valuations see \cite{OMS21}.
+ 
+-\emph{Intersection bodies.} For the intersection body operator $I$ and $d\ge3$, the equation $I^2K=cK$ holds only for ellipsoids \cite{MSY25}; for related operators see the unrefereed preprint \cite{LT26}. Nothing corresponds to the prisms there.
++\emph{Intersection bodies and polar projection bodies.} For the intersection body operator $I$ and $d\ge3$, the star bodies with $I^2K=cK$ are exactly the ellipsoids with centre at the origin \cite{MSY25}; for related operators see the unrefereed preprint \cite{LT26}. The unrefereed preprint \cite{Che26} has the same result for the operator $K\mapsto(\Pi K)^\circ$, where $\circ$ denotes the polar body; for the equation $\Pi K=cK^\circ$ see also the unrefereed preprint \cite{Zha26}. Nothing corresponds to the prisms there.
+ 
+ As far as we know, Theorem~\ref{thm:main} and Corollaries \ref{cor:FP} and \ref{cor:rot} are new. Theorem~\ref{thm:entropy} and Proposition~\ref{prop:normal} are elementary; we have not found them in the literature.
+ 
+@@ -136,7 +134,7 @@
+ We use two such inequalities. In the first one (Section~\ref{sec:types}) a point has the value $0$ if it is an atom of $M$, the value $1$ if it is not an atom but lies on a line that carries a positive non-atomic mass, and the value $2$ otherwise. The sum of the values of the sides of a random triangle is at least the sum of the values of its vertices. The case of equality leaves three possibilities: $K$ is a prism, or $M$ and $N$ are purely atomic, or $M$ and $N$ charge no line and no point. The second inequality is Theorem~\ref{thm:entropy}. It shows that in the purely atomic case $K$ is a prism (Section~\ref{sec:atomic}); there we have to prove first that the entropies are finite, which is not obvious if there are infinitely many atoms. In the last case the supports of $M$ and $N$ are closed under joining points and intersecting lines, hence they are everything, and strict convexity and smoothness follow (Section~\ref{sec:nocharge}).
+ 
+ \subsection{What stays open}
+-By Theorem~\ref{thm:main}, the description of the fixed points in $\R^3$ is reduced to the question whether every strictly convex solution of \eqref{eq:P2} is an ellipsoid. This is known only for bodies of revolution and near the ball. Our inequalities say nothing in this case: all points have the same value, and there are no atoms. In dimension $d\ge4$ the solutions are known only among polytopes, among bodies of revolution and near the ball. The proof of Theorem~\ref{thm:main} uses the duality between points and lines of the projective plane. Note also that by the formula $\Pi(K_1\times K_2)=|K_2|\,\Pi K_1\times|K_1|\,\Pi K_2$, with $\Pi[-a,a]=[-1,1]$ in dimension one, products of solutions of \eqref{eq:FP} are again solutions; so for $d\ge4$ there are more solutions that are not strictly convex.
++By Theorem~\ref{thm:main}, the description of the fixed points in $\R^3$ is reduced to the question whether every strictly convex solution of \eqref{eq:P2} is an ellipsoid. This is known only for bodies of revolution and near the ball. Our inequalities say nothing in this case: all points have the same value, and there are no atoms. In dimension $d\ge4$ the solutions are known only among polytopes, among bodies of revolution and near the ball. The proof of Theorem~\ref{thm:main} uses the duality between points and lines of the projective plane. Note also that by the formula $\Pi(K_1\times K_2)=|K_2|\,\Pi K_1\times|K_1|\,\Pi K_2$, with $\Pi[-a,a]=[-1,1]$ in dimension one, products of solutions of \eqref{eq:FP} are again solutions; so for $d\ge4$ there are solutions that are neither strictly convex nor linear images of products of segments and planar bodies, for instance $B\times[-1,1]\subset\R^4$ with the unit ball $B\subset\R^3$.
+ 
+ \section{Points, lines and two random triangles}\label{sec:prelim}
+ 
+@@ -156,7 +154,7 @@
+ All measures are finite Borel measures. A set of points is \emph{degenerate} if it is contained in $\ell\cup\{x\}$ for some line $\ell$ and some point $x$, and a measure on $\cP$ is degenerate if it is concentrated on a degenerate set. Dually, a measure on $\cP^*$ is degenerate if it is concentrated on $x^*\cup\{\ell\}$ for some $x$ and $\ell$.
+ 
+ \subsection{Facts from convex geometry}\label{sec:facts}
+-The following facts are standard; see \cite{Sch14}, in particular Sections 1.7, 4.2, 7.2, 8.1 and 8.2 there.
++The following facts are standard; see \cite{Sch14}, in particular Sections 1.7, 4.2, 7.2, 8.1, 8.2 and 10.9 there.
+ \begin{enumerate}
+ \item[(F1)] If $K_i\to K$ in the Hausdorff metric and $K$ has interior points, then $S_{K_i}\to S_K$ weakly.
+ \item[(F2)] (Minkowski) Let $d\ge2$. If an even measure $\rho$ on $\bS^{d-1}$ is not concentrated on a great subsphere, then there is exactly one convex body $C=-C\subset\R^d$ with $S_C=\rho$.
+@@ -250,7 +248,7 @@
+ \item $d(x)=1$ if $x$ is not an atom and lies on a charged line;
+ \item $d(x)=2$ otherwise.
+ \end{itemize}
+-The type $d(\ell)\in\{0,1,2\}$ of a line $\ell$ is defined in the same way from $N$: atoms of $N$ have the type $0$, lines that are not atoms and lie in a \emph{charged pencil}, that is, in a pencil $z^*$ with $N'(z^*)>0$, have the type $1$, and all other lines have the type $2$. We note two facts.
++Let $N'$ be the restriction of $N$ to the complement of the set of its atoms. The type $d(\ell)\in\{0,1,2\}$ of a line $\ell$ is defined in the same way from $N$: atoms of $N$ have the type $0$, lines that are not atoms and lie in a \emph{charged pencil}, that is, in a pencil $z^*$ with $N'(z^*)>0$, have the type $1$, and all other lines have the type $2$. We note two facts.
+ 
+ (3.a) \emph{For every line $k$ the set of the points of type $2$ on $k$ is an $M$-null set.} If $k$ is charged, there are no such points, and otherwise $M'(k)=0$.
+ 
+@@ -317,9 +315,9 @@
+ \begin{proof}
+ By Lemma~\ref{lem:T} and Lemma~\ref{lem:laws},
+ \[
+-0\le\EE\,\mathcal T(X,Y,Z)=3\Bigl(\int d\,dm'-\int d\,dm\Bigr).
++0\le\EE\,\mathcal T(X,Y,Z)=3\Bigl(\int d(\ell)\,dm'(\ell)-\int d(x)\,dm(x)\Bigr).
+ \]
+-Since $c^2M=\Phi(N)$, and $c^2M$ and $M$ define the same types, Lemmas \ref{lem:table} and \ref{lem:T} hold for lines in place of points. So for the triple $(A,B,C)$ we get $0\le3(\int d\,dm-\int d\,dm')$. Hence both expectations are $0$, and $\mathcal T(X,Y,Z)=0$ almost surely; the same holds for the dual expression in $A,B,C$.
++Since $c^2M=\Phi(N)$, and $c^2M$ and $M$ define the same types, Lemmas \ref{lem:table} and \ref{lem:T} hold for lines in place of points. So for the triple $(A,B,C)$ we get $0\le3\bigl(\int d(x)\,dm(x)-\int d(\ell)\,dm'(\ell)\bigr)$. Hence both expectations are $0$, and $\mathcal T(X,Y,Z)=0$ almost surely; the same holds for the dual expression in $A,B,C$.
+ 
+ \emph{There are no charged lines and no charged pencils.} Suppose that $\ell$ is a charged line. By the second part of Lemma~\ref{lem:T},
+ \[
+@@ -332,6 +330,8 @@
+ 
+ \section{Closed configurations}
+ 
++The next lemma is known in substance. The points that one obtains from four points in general position by joining and intersecting form a projective plane over the rational numbers, a \emph{M\"obius net}, which is dense in the real projective plane \cite[Lemma~1]{HS96}. For finite sets in the affine plane see \cite{IR04} and \cite[Corollary~1.4]{HR06}. We give a short proof for our situation. The body $K$ plays no role in this section and in the next one.
++
+ \begin{lemma}\label{lem:dense}
+ Let $P\subset\cP$ and $\cL\subset\cP^*$ be such that $x\vee y\in\cL$ for all $x\ne y$ in $P$ and $\ell\wedge k\in P$ for all $\ell\ne k$ in $\cL$. If $P$ is not degenerate, then $P$ is dense in $\cP$ and $\cL$ is dense in $\cP^*$.
+ \end{lemma}
+@@ -350,7 +350,7 @@
+ 
+ \section{The entropy inequality}\label{sec:entropy}
+ 
+-In this section we prove Theorem~\ref{thm:entropy}. We identify the index $j$ with the point $\pm w_j$ and write $P\subset\cP$ for the set of these points. So $X,Y,Z$ are random points of $P$ which almost surely are not on one line, and $XY=X\vee Y$. As the $w_j$ do not lie in one plane, $\PP(X=x)>0$ for every $x\in P$. The law of $(X,Y,Z)$ is invariant under permutations. We use the following standard facts on discrete random variables with finite entropies \cite[Chapter~2]{CT06}: $\Ent(\xi,\eta)=\Ent(\xi)+\Ent(\eta\,|\,\xi)$; and the conditional mutual information $I(\xi;\eta\,|\,\zeta)=\Ent(\xi\,|\,\zeta)-\Ent(\xi\,|\,\zeta,\eta)$ is non-negative, and it is $0$ if and only if $\xi$ and $\eta$ are independent for given $\zeta$.
++In this section we prove Theorem~\ref{thm:entropy}, and $\PP$ is the probability in that theorem. We identify the index $j$ with the point $\pm w_j$ and write $P\subset\cP$ for the set of these points. So $X,Y,Z$ are random points of $P$ which almost surely are not on one line, and $XY=X\vee Y$. As the $w_j$ do not lie in one plane, $\PP(X=x)>0$ for every $x\in P$. The law of $(X,Y,Z)$ is invariant under permutations. We use the following standard facts on discrete random variables with finite entropies \cite[Chapter~2]{CT06}: $\Ent(\xi,\eta)=\Ent(\xi)+\Ent(\eta\,|\,\xi)$; and the conditional mutual information $I(\xi;\eta\,|\,\zeta)=\Ent(\xi\,|\,\zeta)-\Ent(\xi\,|\,\zeta,\eta)$ is non-negative, and it is $0$ if and only if $\xi$ and $\eta$ are independent for given $\zeta$.
+ 
+ If $y\ne z$ and $\ell=y\vee z$, then by \eqref{eq:det}
+ \[
+@@ -429,7 +429,7 @@
+ \[
+ A(n)=\sum_{x\in P}m(\{x\})\,t_n(\alpha(x)),\qquad B(n)=\sum_{\ell\in\cL}m'(\{\ell\})\,t_n(\gamma(\ell)).
+ \]
+-Both are at most $n$. We show that they are bounded. The letter $C$ denotes constants that do not depend on $n$; its value may change. Note that $t_n$ is non-decreasing, $t_n(s)\le s$ and $t_n(s+s')\le t_n(s)+t_n(s')$ for $s,s'\ge0$. By \eqref{eq:atoms} and its dual,
++Both are at most $n$. We show that they are bounded. The letter $C$ denotes constants that do not depend on $n$; its value may change. We write $\EE$ and $\EE^*$ for the expectations with respect to $\PP$ and $\PP^*$, and $\EE[\xi;F]=\EE[1_F\,\xi]$ for an event $F$. Note that $t_n$ is non-decreasing, $t_n(s)\le s$ and $t_n(s+s')\le t_n(s)+t_n(s')$ for $s,s'\ge0$. By \eqref{eq:atoms} and its dual,
+ \begin{equation}\label{eq:ag}
+ \gamma(x\vee y)\le\alpha(x)+\alpha(y)+\log\frac1{|x\times y|}+C,\qquad\alpha(\ell\wedge k)\le\gamma(\ell)+\gamma(k)+\log\frac1{|\ell\times k|}+C
+ \end{equation}
+@@ -566,12 +566,20 @@
+ 
+ \bibitem[CFLXX26]{CFLXX26} S.~Chen, Y.~Feng, Y.~Li, D.~Xi and L.~Xu, \emph{Petty's conjectured projection inequality in dimension three}, preprint, 2026, \url{https://doi.org/10.5281/zenodo.21828435}.
+ 
++\bibitem[Che26]{Che26} S.~Chen, \emph{Fixed points of the polar projection body operator and its square}, preprint, hexagon:2611.00401, 2026; \url{https://hexagonmath.org/2611.00401}.
++
+ \bibitem[CT06]{CT06} T.~M.~Cover and J.~A.~Thomas, \emph{Elements of Information Theory}, 2nd ed., Wiley-Interscience, Hoboken, NJ, 2006.
+ 
+ \bibitem[dBE48]{dBE48} N.~G.~de Bruijn and P.~Erd\H{o}s, \emph{On a combinatorial problem}, Indag. Math. \textbf{10} (1948), 421--423.
+ 
+ \bibitem[FNRZ11]{FNRZ11} A.~Fish, F.~Nazarov, D.~Ryabogin and A.~Zvavitch, \emph{The unit ball is an attractor of the intersection body operator}, Adv. Math. \textbf{226} (2011), no.~3, 2629--2642; arXiv:1003.4056.
+ 
++\bibitem[HR06]{HR06} C.~J.~Hillar and D.~L.~Rhea, \emph{A result about the density of iterated line intersections in the plane}, Comput. Geom. \textbf{33} (2006), no.~3, 106--114; arXiv:math/0507472. The number of the corollary refers to the arXiv version.
++
++\bibitem[HS96]{HS96} H.~Havlicek and K.~Svozil, \emph{Density conditions for quantum propositions}, J. Math. Phys. \textbf{37} (1996), no.~11, 5337--5341.
++
++\bibitem[IR04]{IR04} D.~Ismailescu and R.~Radoi\v{c}i\'c, \emph{A dense planar point set from iterated line intersections}, Comput. Geom. \textbf{27} (2004), no.~3, 257--267.
++
+ \bibitem[Iv1]{Iv1} Curated by Paata Ivanisvili, \emph{Fixed points of the projection body operator in $\R^3$: finitely many atoms, bodies of revolution and a scalar equation}, preprint, 2026.
+ 
+ \bibitem[Iv2]{Iv2} Curated by Paata Ivanisvili, \emph{The fifth and eighth Busemann--Petty problems and fixed points of the projection body operator for bodies of revolution}, preprint, 2026.
+@@ -594,6 +602,8 @@
+ 
+ \bibitem[Wei71]{Wei71} W.~Weil, \emph{\"Uber die Projektionenk\"orper konvexer Polytope}, Arch. Math. (Basel) \textbf{22} (1971), 664--672.
+ 
++\bibitem[Zha26]{Zha26} Y.~Zhang, \emph{A solution to Petty's polar projection problem}, preprint, 2026, arXiv:2611.17926.
++
+ \end{thebibliography}
+ 
+ \end{document}

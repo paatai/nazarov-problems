@@ -94,3 +94,5 @@ required changes of both paper audits and most optional ones are applied; every 
   I′(0⁺) = 9|c|/5). Awaiting audit 2's confirmation.
 - 2026-12-06 14:55 PT: audit 2 re-review: **PASS** (three fixes correct; c ≠ 0 example confirmed; §10 numbers reproduce). **FINAL**: both paper
   audits PASS on the current version (14 pp.).
+
+**Acknowledgments (22 December 2026, 21:59 PT).** The earlier acknowledgment sentence is replaced by the standard one. Nothing else changed: the texts of the old and the new PDF were compared word by word. `main.tex` md5 fbb5bf49c3c862f448a5200a1fb4f145 (before: 788ff474be55ba50e316fcf59a0dcd6c), `main.pdf` 14 pages, md5 aed8e70e6e258bd76f07b958574b48db (before: aa975bd7544826a11cd598b77905138c); four runs, clean log. Checksums further up belong to earlier versions. The paper stays FINAL.

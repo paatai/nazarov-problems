@@ -1,0 +1,12 @@
+Curated by Paata Ivanisvili
+
+constructor_A2.md is final (statements: blind_statements_B.md).
+Claims: (Theorem 5) for EVERY finite multiset of real frequencies there is an inner product between C^{-1}||.||^2_{L^2(I)} and
+C||.||^2_{L^2(3I)} with an orthonormal basis bounded by C on I, C absolute: full positive answer to N187 for a general inner
+product (the wording of the source). (Theorem 6) splitting of a frequency set into groups with sum of diameters <= CN/eps and
+two-sided L^2 decoupling. (Theorem 7, Corollary 8) with the inner product of L^2(3I) itself: constant C(K)k for frequencies in k
+intervals of total length <= KN; two polynomial clusters of any sizes at any distance.
+Not claimed: an inner product given by a weight for general frequency sets.
+Time: 23:35 PT, 21 December 2026
+md5 of constructor_A2.md: 80e45797a6a337d2419abbbff9b737de
+md5 of blind_statements_B.md: c6e8db13a94ab8db7a9777f863947d28

@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+Target radial-multipliers-decoupling (N157; consequences for N160, N159(b), N219), constructor A. Time: Mon Dec 21 11:15:52 PM PST 2026
+Claims (blind_statements_A.md, all proved in constructor_A.md; only deep input: Bourgain-Demeter, Ann. of Math. 182 (2015), Theorem 1.2):
+U: d >= 3, 1 < p < 2(d+1)/(d+3): for radial m supported in a fixed annulus, T_m is bounded on L^p iff F^{-1}m is in L^p (equivalent norms); and for all bounded radial m the L^p operator norm of T_m is comparable to sup_t t^{d/p} ||T_m[eta(t.)]||_p.
+G: every d >= 2: the annulus inequality at one exponent p_2 < 2d/(d+1) implies this characterization for all bounded radial m and all 1 < p < p_2.
+S: d >= 4, 1 <= p < 2(d+1)/(d+3): the convolution inequality for spherical measures with arbitrary coefficients h(y,r), i.e. Hypothesis Sph(p,d) (N160).
+W (d >= 4, from S and published theorems of Heo-Nazarov-Seeger): weak type endpoint for cone multipliers (N159(b)), 1 < p < 2(d+1)/(d+3); endpoint local smoothing (N219), q > 2(d+1)/(d-1).
+Not claimed: U for p >= 2(d+1)/(d+3) or d = 2; any consequence for N159(b), N160, N219 when d = 3.
+Status: proved by the constructor, awaiting hostile audit and blind reconstruction.
+md5 constructor_A.md: 24810d8d821585bda67767f7e20e61fe
+md5 blind_statements_A.md: 1123b501104779ccc87ed2fde37073d1

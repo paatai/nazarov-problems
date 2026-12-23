@@ -1,0 +1,106 @@
+--- a/main.tex
++++ b/main.tex
+@@ -39,7 +39,7 @@
+ \keywords{Logarithmic capacity, sublevel set, logarithmic potential, Bernstein--Walsh inequality, two-constants theorem, Green capacity}
+ 
+ \begin{abstract}
+-Let $u$ be the logarithmic potential of a positive measure of total mass at most one, plus a constant, such that $u\le0$ on the unit disc $\D$, and let $u\le-\delta$ on a set $E\subset\D$ of positive logarithmic capacity. Borichev, Nazarov and Sodin asked for a lower bound for the capacity of $\{z\in\D:u(z)\le-c\delta\}$, $0<c<1$, as a version of their question on the length of sublevel sets on an interval. We prove that this capacity is at least $k\,(\cpt E)^c\min\{1,\delta/\log(1/\cpt E)\}^{1-c}$, with an absolute constant $k>0$, for all $c$, $\delta$ and $E$. Consequently it is at least $(\cpt E)^{c+\eps}$ if $\delta\ge\delta_0$ and $\cpt E$ is small in terms of $\eps$ and $\delta_0$. We find the order of the best lower bound for all values of $\delta$ and $\cpt E$, up to a factor that depends only on $c$. In particular, the `ideal' bound $(\cpt E)^c$ is false for every fixed $\delta$, even up to a constant factor, and no bound $\kappa(\cpt E)^\gamma$ with $\gamma<1$ holds uniformly in $\delta>0$. The examples are the functions $m\log|\ph_a|$, where $\ph_a$ is a M\"obius automorphism of the disc. For the Green capacity of the disc the ideal bound is true, for all subharmonic functions $u\le0$ on $\D$.
++Let $u$ be the logarithmic potential of a positive measure of total mass at most one, plus a constant, such that $u\le0$ on the unit disc $\D$, and let $u\le-\delta$ on a set $E\subset\D$ of positive logarithmic capacity. Borichev, Nazarov and Sodin asked for a lower bound for the capacity of $\{z\in\D:u(z)\le-c\delta\}$, $0<c<1$, as a version of their question on the length of sublevel sets on an interval. We prove that this capacity is at least $k\,(\cpt E)^c\min\{1,\delta/\log(1/\cpt E)\}^{1-c}$, with an absolute constant $k>0$, for all $c$, $\delta$ and $E$. Consequently it is at least $(\cpt E)^{c+\eps}$ if $\delta\ge\delta_0$ and $\cpt E$ is small in terms of $\eps$ and $\delta_0$. We find the order of the best lower bound for all values of $c$, $\delta$ and $\cpt E$, up to an absolute constant factor. In particular, the `ideal' bound $(\cpt E)^c$ is false for every fixed $\delta$, even up to a constant factor, and no bound $\kappa(\cpt E)^\gamma$ with $\gamma<1$ holds uniformly in $\delta>0$. The examples are the functions $m\log|\ph_a|$, where $\ph_a$ is a M\"obius automorphism of the disc, and sums of such functions. For the Green capacity of the disc the ideal bound is true, for all subharmonic functions $u\le0$ on $\D$.
+ \end{abstract}
+ 
+ \maketitle
+@@ -123,9 +123,12 @@
+ \cpt A_{c\delta}\ \le\ \frac Cc\,\eps^c\rho(\delta,\eps)^{1-c}.
+ \]
+ If $c\delta\ge\rho(\delta,\eps)$, then $\cpt A_{c\delta}\le C\eps^c\rho(\delta,\eps)^{1-c}$.
++\item[(c)] For every $\eps\in(0,1)$, every $\delta\in(0,\log(1/\eps)]$ and every $c\in(0,1)$ there is an admissible triple $(u,E,\delta)$ with $\cpt E=\eps$ and $\cpt A_{c\delta}\le C\eps^c\rho(\delta,\eps)^{1-c}$.
+ \end{enumerate}
+ \end{theorem}
+ 
++In (b) one triple serves all $c$, and $u$ is a multiple of $\log|\ph_a|$ for a M\"obius automorphism $\ph_a$ of $\D$. In (c) the triple depends on $c$.
++
+ If $\delta$ is fixed and $\eps\to0$, then $\rho(\delta,\eps)=(1+o(1))\,\delta/\log(1/\eps)$, which is the factor in \eqref{eq:main}. If $\delta\le\eps$, then $\rho(\delta,\eps)$ is comparable to $\eps$, and part (a) has the order of the trivial bound \eqref{eq:trivial}. These facts are contained in Lemma~\ref{lem:rho}.
+ 
+ \begin{corollary}[the ideal bound fails]\label{cor:ideal}
+@@ -150,7 +153,7 @@
+ Conversely, for every $\eps\in(0,1)$ and every $\delta\ge\log(1/\eps)$ there is an admissible triple $(u,E,\delta)$ with $\cpt E=\eps$ and $\cpt A_{c\delta}=\min\{1,e^{(1-c)\delta}\eps\}$ for every $c\in(0,1)$.
+ \end{proposition}
+ 
+-So the order of the infimum of $\cpt A_{c\delta}$ over all admissible triples $(u,E,\delta)$ with a given $\delta$ and a given value $\eps\in(0,1)$ of $\cpt E$ is known in all cases, up to a factor that depends only on $c$: it is $\eps^c\rho(\delta,\eps)^{1-c}$ if $\delta\le\log(1/\eps)$, and $\min\{1,e^{(1-c)\delta}\eps\}$ if $\delta\ge\log(1/\eps)$. If $u$ is normalized by $\sup_\D u=0$, then $\delta\le\log(1/\cpt E)+\log2$ (see \eqref{eq:CDL} below), so the case of large $\delta$ is relevant only for functions that are not normalized.
++So the order of the infimum of $\cpt A_{c\delta}$ over all admissible triples $(u,E,\delta)$ with a given $\delta$ and a given value $\eps\in(0,1)$ of $\cpt E$ is known in all cases, up to an absolute constant factor: it is $\eps^c\rho(\delta,\eps)^{1-c}$ if $\delta\le\log(1/\eps)$, and $\min\{1,e^{(1-c)\delta}\eps\}$ if $\delta\ge\log(1/\eps)$. If $u$ is normalized by $\sup_\D u=0$, then $\delta\le\log(1/\cpt E)+\log2$ (see \eqref{eq:CDL} below), so the case of large $\delta$ is relevant only for functions that are not normalized.
+ 
+ \subsection{Further results}\label{sec:further}
+ The first result is the disc version of the spreading lemma, for arbitrary potentials.
+@@ -204,7 +207,7 @@
+ 
+ \emph{Two sublevel sets.} In pluripotential theory there is an inequality between the capacities of two sublevel sets relative to a fixed domain, due to Ko{\l}odziej \cite{Ko}; see \cite[Corollary~2.5]{BGZ} and Remark~\ref{rem:known}. It corresponds to Theorem~\ref{thm:green} and says nothing about the logarithmic capacity of sets near the circle. We found no comparison of the logarithmic capacities of two sublevel sets in the literature.
+ 
+-The tools of this paper are classical: the Bernstein--Walsh inequality, the two-constants theorem (for its forms in terms of capacity see \cite[Section~III.9]{GM} and \cite{Ma}), Frostman's theorem and the truncation of potentials. As far as we know, the results of Sections~\ref{sec:results} and~\ref{sec:further}, except Theorem~\ref{thm:green}, are new. The first version of this paper contained Theorem~\ref{thm:green}, Corollary~\ref{cor:inner} and the examples of Section~\ref{sec:examples}; there the inequality \eqref{eq:main}, with a constant depending on $c$, and Corollary~\ref{cor:eps} were stated as problems.
++The tools of this paper are classical: the Bernstein--Walsh inequality, the two-constants theorem (for its forms in terms of capacity see \cite[Section~III.9]{GM} and \cite{Ma}), Frostman's theorem and the truncation of potentials. As far as we know, the results of Sections~\ref{sec:results} and~\ref{sec:further}, except Theorem~\ref{thm:green}, are new. The first version of this paper contained Theorem~\ref{thm:green}, Corollary~\ref{cor:inner} and the functions $u_a$ of Section~\ref{sec:examples}; there the inequality \eqref{eq:main}, with a constant depending on $c$, and Corollary~\ref{cor:eps} were stated as problems.
+ 
+ \section{Preliminaries}\label{sec:prelim}
+ 
+@@ -468,6 +471,52 @@
+ \]
+ \end{proof}
+ 
++\begin{proof}[Proof of Theorem~\ref{thm:order}(c)]
++Let $0<\eps<1$, $0<\delta\le\log(1/\eps)$, $0<c<1$ and $\rho=\rho(\delta,\eps)$. If $c\delta\ge\rho$, we take the triple of part~(b). Let $c\delta<\rho$. For the functions $u_a$ the factor $\frac1c$ in (b) is really present in this case, for example if $\delta=m\le c$. We replace the single atom by many small atoms close to the circle, and we show that there is an admissible triple $(u,E,\delta)$ with
++\begin{equation}\label{eq:many}
++\cpt E=\eps\qquad\text{and}\qquad\cpt A_{c\delta}\le240\,\rho .
++\end{equation}
++This is sufficient: by Lemma~\ref{lem:rho}(i) we have $\log\frac\rho\eps\le\log(1+\frac\delta\eps)=\frac\delta\rho$, so $(\rho/\eps)^c\le e^{c\delta/\rho}\le e$ and $\rho\le e\,\eps^c\rho^{1-c}$.
++
++If $60\rho>1$, then \eqref{eq:many} holds for every admissible triple with $\cpt E=\eps$. Let $\ell=60\rho\le1$ and $m=2\rho$, let $n$ be an integer with $n>\frac{2m}{c\delta}$, and let
++\[
++d=\frac\ell n,\qquad a_j=(1-d)e^{\mathrm i\,jd}\quad(1\le j\le n),\qquad u=\frac mn\sum_{j=1}^n\log|\ph_{a_j}|\quad\text{on }\D,
++\]
++where $\ph_a(z)=\frac{z-a}{1-\bar az}$. Since $c\delta<\rho=\frac m2$, we have $n>4$ and $d<\frac14$.
++
++\emph{Step 1: $u$ is a potential.} For $a\in\D$ let $P_a(\zeta)=\frac{1-|a|^2}{|\zeta-a|^2}$, $\zeta\in\T$. By Lemma~\ref{lem:moebius}(i) and a rotation, $\log|\ph_a|=U_{\delta_a}-U_{P_a\sigma}$ on $\D$, since $U_\sigma=0$ on $\D$. So $u=U_\mu$ on $\D$, where
++\[
++\mu=\frac mn\sum_{j=1}^n\delta_{a_j}+\Bigl(1-\frac mn\sum_{j=1}^nP_{a_j}\Bigr)\sigma
++\]
++has the total mass $1$. We have to show that $\mu$ is positive, that is, $\sum_jP_{a_j}\le\frac nm$ on $\T$. Let $\zeta=e^{\mathrm i\theta}$, and let $t_j\in[0,\pi]$ be the distance from $\theta-jd$ to $2\pi\mathbb Z$. Then $|\zeta-a_j|\ge d$, so $\frac2\pi t_j\le|\zeta-e^{\mathrm i\,jd}|\le|\zeta-a_j|+d\le2|\zeta-a_j|$, and $|\zeta-a_j|\ge\max\{d,\frac{t_j}\pi\}$. For every integer $q\ge0$ there are at most two numbers $j$ with $qd\le t_j<(q+1)d$, because $nd\le1$. Since $1-|a_j|^2\le2d$, we obtain
++\[
++\sum_{j=1}^nP_{a_j}(\zeta)\le2\cdot2d\cdot\frac1{d^2}\Bigl(4+\sum_{q\ge4}\frac{\pi^2}{q^2}\Bigr)\le\frac4d\Bigl(4+\frac{\pi^2}3\Bigr)<\frac{30}d=\frac{30n}\ell=\frac nm .
++\]
++
++\emph{Step 2: the set $E$.} Let $s_0=\frac d2e^{-n\delta/m}$, and for $0<s\le s_0$ let $E_s=\bigcup_{j=1}^n\Dc(a_j,s)$, a subset of $\D$. If $|z-a_j|\le s_0$, then $|1-\bar a_jz|\ge1-|a_j|^2-|z-a_j|\ge d-s_0\ge\frac d2$, so $|\ph_{a_j}(z)|\le e^{-n\delta/m}$. The other terms of the sum $u$ are negative. So $u\le-\delta$ on $E_{s_0}$.
++
++For $j\ne q$ we have $|a_j-a_q|=2(1-d)\sin\frac{|j-q|d}2\ge\frac1\pi|j-q|d$. Let $\nu$ be the mean of the normalized arc lengths on the circles $|z-a_j|=s_0$, $1\le j\le n$. By (F4), used twice,
++\[
++I(\nu)\le\frac1n\log\frac1{s_0}+\frac1{n^2}\sum_{j\ne q}\log\frac1{|a_j-a_q|}\le\frac\delta m+\frac1n\log\frac2d+\frac1{n^2}\sum_{j\ne q}\log\frac\pi{|j-q|d} .
++\]
++For every $j$ we have $\sum_{q\ne j}\log\frac n{|j-q|}\le2\sum_{i=1}^n\log\frac ni=2\log\frac{n^n}{n!}\le2n$. Since $nd=\ell$, this gives
++\[
++I(\nu)\le\frac\delta m+\frac1n\log\frac{2n}\ell+\frac{n-1}n\log\frac\pi\ell+2\le\frac\delta m+\log\frac1\ell+\log\pi+\frac{\log n}n+2<\frac\delta m+\log\frac{60}\ell .
++\]
++Let $y=\delta/\eps$. Then $\rho=\frac{\eps y}{\log(1+y)}$ and $\frac\delta m=\frac\delta{2\rho}=\frac12\log(1+y)$. Moreover, $\log(1+y)\le y(1+y)^{-1/2}$; this is the inequality $2x\le2\sinh x$ for $1+y=e^{2x}$. So Lemma~\ref{lem:energy} gives
++\[
++\cpt E_{s_0}\ge\frac\ell{60}\,e^{-\delta/m}=\rho\,(1+y)^{-1/2}=\frac{\eps y}{\log(1+y)}\,(1+y)^{-1/2}\ge\eps .
++\]
++
++We now choose $s\in(0,s_0]$ with $\cpt E_s=\eps$. If $\lambda$ is a probability measure on $E_s$ and $2s<1$, then one of the $n$ discs has $\lambda$-measure at least $\frac1n$, so $I(\lambda)\ge\frac1{n^2}\log\frac1{2s}-\log2$. Hence $\cpt E_s\to0$ as $s\to0$. Let $0<s'<s\le s_0$, and let $T:E_s\to E_{s'}$ be the map $a_j+w\mapsto a_j+\frac{s'}sw$, $|w|\le s$. Then $|Tz-Tz'|\ge\frac{s'}s|z-z'|$ for all $z,z'\in E_s$. This is clear if $z$ and $z'$ lie in the same disc. If $z\in\Dc(a_j,s)$ and $z'\in\Dc(a_q,s)$ with $j\ne q$, then $Tz-Tz'=\frac{s'}s(z-z')+(1-\frac{s'}s)(a_j-a_q)$, and the scalar product of the vectors $z-z'$ and $a_j-a_q$ is positive, because $2s\le de^{-n\delta/m}<de^{-2}<|a_j-a_q|$. Therefore $\frac{s'}s\cpt E_s\le\cpt E_{s'}\le\cpt E_s$. So $\cpt E_s$ is a continuous function of $s$, and it takes the value $\eps$. For this $s$ let $E=E_s$. Then $(u,E,\delta)$ is an admissible triple.
++
++\emph{Step 3: the set $A_{c\delta}$.} Let $z\in\D$ and $|z-1|\ge4\ell$. Since $|a_j-1|\le d+jd\le2\ell$, we have $|z-a_j|\ge\frac12|z-1|$. From $|1-\bar az|^2=|z-a|^2+(1-|z|^2)(1-|a|^2)$ and $\log(1+x)\le x$ we get
++\[
++\log\frac1{|\ph_{a_j}(z)|}\le\frac{(1-|z|^2)(1-|a_j|^2)}{2|z-a_j|^2}\le\frac{2|z-1|\cdot2d}{\frac12|z-1|^2}=\frac{8d}{|z-1|}\le\frac{2d}\ell=\frac2n .
++\]
++So $u(z)\ge-\frac{2m}n>-c\delta$. Hence $A_{c\delta}\subset D(1,4\ell)$, and $\cpt A_{c\delta}\le4\ell=240\rho$.
++\end{proof}
++
+ \begin{proof}[Proof of Corollary~\ref{cor:ideal}]
+ (i) By Lemma~\ref{lem:rho}(iii), $\rho(\delta,\eps)\le\min\{c\delta,\,2\delta/\log(1/\eps)\}$ and $\delta\le\log(1/\eps)$ if $\eps$ is small. So the inequality follows from the second bound in Theorem~\ref{thm:order}(b). Since $\log(1/\eps)\to\infty$ as $\eps\to0$, the two other statements follow.
+ 
+@@ -571,9 +620,7 @@
+ 
+ \section{Open questions}\label{sec:open}
+ 
+-\emph{Constants.} For fixed $c$ and $\delta$ let $\Phi(\eps)$ be the infimum of $\cpt A_{c\delta}$ over all admissible triples $(u,E,\delta)$ with $\cpt E=\eps$. By Theorem~\ref{thm:order}, the quotient of $\Phi(\eps)$ and $\eps^c(\delta/\log(1/\eps))^{1-c}$ lies between two positive absolute constants if $\eps$ is small in terms of $c$ and $\delta$. Does this quotient have a limit as $\eps\to0$, and what is the limit? For the functions of Section~\ref{sec:examples} in place of the infimum the limit is $4^{1-c}$, by \eqref{eq:capAt}.
+-
+-If $c\delta<\rho(\delta,\eps)$, then the two bounds in Theorem~\ref{thm:order} differ by a factor of the order $1/c$. For the functions of Section~\ref{sec:examples} this factor is really present, for example if $\delta=m\le c$. We expect that it can be removed with other examples, in which many small atoms near the circle replace the single atom, but we do not prove this here.
++\emph{Constants.} For fixed $c$ and $\delta$ let $\Phi(\eps)$ be the infimum of $\cpt A_{c\delta}$ over all admissible triples $(u,E,\delta)$ with $\cpt E=\eps$. By Theorem~\ref{thm:order}, the quotient of $\Phi(\eps)$ and $\eps^c(\delta/\log(1/\eps))^{1-c}$ lies between two positive absolute constants if $\eps$ is small in terms of $c$ and $\delta$. Does this quotient have a limit as $\eps\to0$, and what is the limit? For the functions $u_a$ of Section~\ref{sec:examples} in place of the infimum the limit is $4^{1-c}$, by \eqref{eq:capAt}.
+ 
+ \emph{Area.} Suppose that $E$ has positive area $|E|$. What is the best lower bound for the area of $A_{c\delta}$? Since the sets $A_t$ of Section~\ref{sec:examples} are discs, these examples lose a factor of the order $(\delta/\log(1/|E|))^{2(1-c)}$ against $|E|^c$, for fixed $c$ and $\delta$. Proposition~\ref{prop:spread} and the stopping time argument of \cite[Section~3]{Iv} suggest that this is the right order. We do not prove this here either.
+ 

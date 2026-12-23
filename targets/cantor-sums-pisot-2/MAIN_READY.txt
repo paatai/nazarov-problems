@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+N190(b), wave 2, constructor A: READY 04:53 PT, Tuesday 22 December 2026. Status PARTIAL (structure theorem for (b); no open pair decided).
+Claims (0 < a, b < 1/2, log b/log a irrational, D(lambda) = C_a + lambda C_b, lambda in R\{0}):
+1. Theorem 1 [proved]: each of {Leb D = 0}, {D contains no interval}, {nu^lambda singular} is invariant under multiplication by a, b, -1, is a G_delta, and is either empty or a dense G_delta.
+2. Corollary 2 [proved]: an interval (or positive measure) for all lambda in one nonempty open set implies it for every lambda != 0.
+3. Corollary 3 [proved, uses Shmerkin-Solomyak Theorem E]: if d_a + d_b > 1, either Leb D > 0 for every lambda != 0, or the null lambda form a dense G_delta of Hausdorff dimension 0.
+4. Corollary 4 [proved, last part uses Theorem B(i) of the sheet]: a pair with one null lambda has no recurrent compact set in the sense of Moreira-Yoccoz; so none for independent integers p, q >= 3 (option (1) of the task is impossible by this method).
+5. [numerical, Section 5] No recurrent set found for three Pisot pairs with thickness products 0.994-0.998, nor for three non-Pisot pairs with product 0.994; q = 5, 6, 7 with 1+sqrt2 stay undecided.
+md5(constructor_A.md) = 2fc4b787cb7c7b5ed18068ba170571cc

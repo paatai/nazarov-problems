@@ -1,0 +1,30 @@
+ok    (P1): BB' is longer than AB, AZ, YZ
+ok    (P2) formulas
+ok    (P3) formulas
+ok    (P4) abdec
+ok    (P4) abedc
+ok    (P4) abecd
+ok    (P4) abdce
+ok    (P4) abcde
+ok    (P4) abced
+ok    (P4) the numerical inequalities
+ok    Lemma 6.2, (60,60,90,150)
+ok    Lemma 6.2, (60,40,160,100)
+ok    Section 8.1: area, (8.1)-(8.5)
+ok    (60,90,90,120)
+ok    (60,30,150,120)
+ok    (30,90,120,120)
+ok    eta for (60, 90, 120, 90)
+ok    eta for (60, 30, 120, 150)
+ok    eta for (60, 150, 120, 30)
+ok    eta for (60, 60, 120, 120)
+ok    eta for (60, 90, 90, 120)
+ok    eta for (60, 30, 150, 120)
+ok    eta for (30, 90, 120, 120)
+ok    Section 7: p, 2p, 4p are neither squares nor three times squares
+ok    N_1 N_-1 = 3n: only {3,p} for n = p, nothing for n = 2p
+ok    theta = 80: N^2(x-y) = 3n(x+y) has no solution with 2(x+|y|) <= n []
+ok    theta = 30, 90, dependent case: no solution of lambda^2 = 3n(x^2-y^2) with x+|y| < n []
+ok    independent case: |M| = p or |M'| = p, both odd; solutions for p = 5, 7: [(-5, -1), (-5, 3), (-3, 5), (-1, -5), (1, 5), (3, -5), (5, -3), (5, 1)] [(-7, -1), (-7, 3), (-3, 7), (-1, -7), (1, 7), (3, -7), (7, -3), (7, 1)]
+ok    (9.2), (9.3): fewer than p bases on a side are impossible unless p divides g and h (primes up to 19)
+ALL OK

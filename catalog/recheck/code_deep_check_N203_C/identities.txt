@@ -1,0 +1,13 @@
+(i) coefficients and generating identity, largest error 6.280369834735101e-16
+(ii) n,m,k= 6 2 1 largest relative error, number of interleavings: (1.5719907619737974e-16, 3) bound (mk)^(mk)= 4
+(ii) n,m,k= 6 2 2 largest relative error, number of interleavings: (1.226418970079687e-17, 13) bound (mk)^(mk)= 256
+(ii) n,m,k= 6 3 1 largest relative error, number of interleavings: (2.4727068705673905e-16, 13) bound (mk)^(mk)= 27
+(ii) n,m,k= 5 2 3 largest relative error, number of interleavings: (2.6674661917536612e-17, 63) bound (mk)^(mk)= 46656
+(ii) n,m,k= 6 4 1 largest relative error, number of interleavings: (6.4940742315456385e-16, 75) bound (mk)^(mk)= 256
+(ii) n,m,k= 5 3 2 largest relative error, number of interleavings: (7.174576061648412e-17, 409) bound (mk)^(mk)= 46656
+(iii) 3000 random connected multigraphs without assignment: 0
+(iv) contour identity, m=1 and m=2, 40 random cases: largest error 2.587985199812341e-10
+(v) n=5 d=2 k=1: direct 2.9682602186+0.0017975908j, contour/interleavings 2.9682602186+0.0017975908j, difference 3.4e-13
+(v) n=4 d=1 k=2: direct -0.4051917298-0.1318792703j, contour/interleavings -0.4051917298-0.1318792703j, difference 8.7e-14
+(v) n=5 d=2 k=2: direct -0.0510434474-0.0048354902j, contour/interleavings -0.0510434474-0.0048354902j, difference 3.6e-15
+(v) n=5 d=3 k=2: direct 2.0480579217-0.2229880719j, contour/interleavings 2.0480579216-0.2229880719j, difference 1.9e-13

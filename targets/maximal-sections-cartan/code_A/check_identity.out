@@ -1,0 +1,4 @@
+m=1  l_m(Psi)=2.40e-15   (l_m of the absolute values: 4.31e+00)   l_m on 1, s^2, s^4, ...: 1.0000 -1.0000 -0.3333 -0.2000 -0.1429 -0.1111
+m=2  l_m(Psi)=-3.87e-14   (l_m of the absolute values: 1.79e+00)   l_m on 1, s^2, s^4, ...: 1.0000 -2.0000 -0.0000 -0.0000 -0.0000 -0.0000
+m=4  l_m(Psi)=5.32e-14   (l_m of the absolute values: 1.09e+00)   l_m on 1, s^2, s^4, ...: 1.0000 -4.0000 2.6667 0.0000 0.0000 0.0000
+m=8  l_m(Psi)=-2.24e-13   (l_m of the absolute values: 6.12e-01)   l_m on 1, s^2, s^4, ...: 1.0000 -8.0000 16.0000 -12.8000 3.6571 0.0000

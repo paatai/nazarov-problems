@@ -1,0 +1,12 @@
+D(tau) as printed: ok
+W(0.529) = 0.00021082296698696754  W'(0.529) = -0.013466070238894153
+min W'' on [0,0.529] >= 0.6634115725971418  so W is convex and decreasing, W>0: m_+/m_- < 1.69
+n=2: sharp constant in f(0)^2 int s^2 f <= n^2/(2(n+1)(n+2)): c_n=sqrt(6 n^2/((n+1)(n+2))) = 1.4142; John sqrt(n) = 1.4142; sqrt 6 = 2.4495
+n=3: sharp constant in f(0)^2 int s^2 f <= n^2/(2(n+1)(n+2)): c_n=sqrt(6 n^2/((n+1)(n+2))) = 1.6432; John sqrt(n) = 1.7321; sqrt 6 = 2.4495
+n=4: sharp constant in f(0)^2 int s^2 f <= n^2/(2(n+1)(n+2)): c_n=sqrt(6 n^2/((n+1)(n+2))) = 1.7889; John sqrt(n) = 2.0000; sqrt 6 = 2.4495
+n=5: sharp constant in f(0)^2 int s^2 f <= n^2/(2(n+1)(n+2)): c_n=sqrt(6 n^2/((n+1)(n+2))) = 1.8898; John sqrt(n) = 2.2361; sqrt 6 = 2.4495
+n=6: sharp constant in f(0)^2 int s^2 f <= n^2/(2(n+1)(n+2)): c_n=sqrt(6 n^2/((n+1)(n+2))) = 1.9640; John sqrt(n) = 2.4495; sqrt 6 = 2.4495
+n=7: sharp constant in f(0)^2 int s^2 f <= n^2/(2(n+1)(n+2)): c_n=sqrt(6 n^2/((n+1)(n+2))) = 2.0207; John sqrt(n) = 2.6458; sqrt 6 = 2.4495
+n=10: sharp constant in f(0)^2 int s^2 f <= n^2/(2(n+1)(n+2)): c_n=sqrt(6 n^2/((n+1)(n+2))) = 2.1320; John sqrt(n) = 3.1623; sqrt 6 = 2.4495
+n=100: sharp constant in f(0)^2 int s^2 f <= n^2/(2(n+1)(n+2)): c_n=sqrt(6 n^2/((n+1)(n+2))) = 2.4133; John sqrt(n) = 10.0000; sqrt 6 = 2.4495
+random polytopes, 6000 pairs (K,u), h_K A_K/|K| in [0.542,1.417]: min(m/m_- - 1) = 8.90e-04, min(1 - m/m_+) = 6.41e-02 (both must be >= 0)

@@ -1,0 +1,2 @@
+no violation; Theorem 1.5: case 1 26339 times, case 2 373661 times; |S_delta|/(r/32) <= 0.500 (7/8), |S|/delta <= 0.178 max(...) (2)
+Corollary 1.4: theta(E) <= 2.732 y^(1/3) (3); Remark 4.4: sum <= 1.732 m|E|^(1/2) (2)

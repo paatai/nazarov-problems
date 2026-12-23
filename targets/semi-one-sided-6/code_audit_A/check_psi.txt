@@ -1,0 +1,26 @@
+seed 1 cases 60 - all assertions hold; largest value of (left side - right side), logarithms:
+  (1.1)-type bound: log cost^2 >= 0                -0.00014732
+  ||C_n||^2 <= rho^{-2(1-nu)}                      -0.0026617
+  cost([1,L]) <= 2^L rho^{-2(1-nu)}                -1.3922
+  Lemma 2.4 second bound                           6.223e-61
+  Lemma 2.4 first bound                            9.3345e-61
+  second <= first                                  6.223e-61
+  Lemma 2.5 (quotient of the two bounds)           -1.8884
+  Lemma 2.5 upper                                  -9.8814e-16
+  Lemma 2.5 lower                                  -1.6287
+  Theorem 4                                        -0.098871
+  Corollary 5 (p=0: Corollary 3)                   -1.4233
+  Theorem 1, first inequality                      -0.0012638
+seed 2 cases 60 - all assertions hold; largest value of (left side - right side), logarithms:
+  (1.1)-type bound: log cost^2 >= 0                -0.012338
+  ||C_n||^2 <= rho^{-2(1-nu)}                      -0.035594
+  cost([1,L]) <= 2^L rho^{-2(1-nu)}                -1.6268
+  Lemma 2.4 second bound                           6.223e-61
+  Lemma 2.4 first bound                            7.7788e-62
+  second <= first                                  3.1115e-61
+  Lemma 2.5 (quotient of the two bounds)           -1.5112
+  Lemma 2.5 upper                                  -1.9767e-13
+  Lemma 2.5 lower                                  -1.4373
+  Theorem 4                                        -0.20184
+  Corollary 5 (p=0: Corollary 3)                   -0.23498
+  Theorem 1, first inequality                      3.1115e-61

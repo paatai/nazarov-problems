@@ -1,0 +1,11 @@
+A: d 2 entries up to 30 carried on levels 0..5 [1.0, 0, 1.0, 0, 1.0, 0] bounds [1, 0.5, 1, 0.75, 1, 1] ok
+A: d 3 entries up to 400 carried on levels 0..5 [1.0, 0.5, 1.0, 0.75194, 0.99575, 0.75194] bounds [1, 0.75, 1, 0.9375, 1, 1] ok
+A: d 4 entries up to 60 carried on levels 0..5 [1.0, 0.6682, 1.0, 0.77932, 0.78155, 0.66923] bounds [1, 0.83333, 1, 0.97222, 1, 1] ok
+A: d 5 entries up to 18 carried on levels 0..5 [1.0, 0.75146, 1.0, 0.81341, 0.80727, 0.6579] bounds [1, 0.875, 1, 0.98438, 1, 1] ok
+B: d 3 m 30 carried [1.0, 0.907242, 1.422074, 1.603479, 1.979379, 1.603479] eps*|D_m| = 231 not < 1: m is too small for this flow
+B: d 3 m 90 carried [1.0, 0.685449, 1.24218, 1.226137, 1.594585, 1.226137] eps*|D_m| = 426 not < 1: m is too small for this flow
+B: d 3 m 300 carried [1.0, 0.5, 1.017991, 0.751938, 1.051435, 0.751938] eps*|D_m| = 123 not < 1: m is too small for this flow
+B: d 3 m 900 carried [1.0, 0.5, 1.000002, 0.751938, 1.000006, 0.751938] eps*|D_m| = 0.0438 < 1
+B: d 3 m 2000 carried [1.0, 0.5, 1.0, 0.751938, 1.0, 0.751938] eps*|D_m| = 3.83e-09 < 1
+B: d 3 m 4000 carried [1.0, 0.5, 1.0, 0.751938, 1.0, 0.751938] eps*|D_m| = 0 < 1
+B: d 3 m 6000 carried [1.0, 0.5, 1.0, 0.751938, 1.0, 0.751938] eps*|D_m| = 0 < 1

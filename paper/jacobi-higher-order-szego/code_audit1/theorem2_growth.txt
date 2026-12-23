@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+x0=1.2, other zeros []: kappa_0/2 = 0.17553; slopes for J: [0.17576 0.17584 0.17572 0.17565]; slopes for J': [1.0e-04 1.4e-04 7.0e-05 4.0e-05]
+x0=0, other zeros []: kappa_0/2 = 0.06250; slopes for J: [0.06266 0.06262 0.06257 0.06254]; slopes for J': [2.4e-04 1.2e-04 6.0e-05 3.0e-05]
+x0=-0.7, other zeros [2.0, 2.0]: kappa_0/2 = 0.41033; slopes for J: [0.41246 0.41168 0.41107 0.41078]; slopes for J': [0.0017  0.00087 0.00043 0.00025]

@@ -1,0 +1,9 @@
+n = 4  Phi_0 coefficients: ['18797/10000', '-469/2000', '-1597/5000', '161/1000', '183/10000', '147/1250', '211/10000', '-103/625', '491/10000', '1097/10000']  beta (upper half): [('1643/10000', '1791/2500'), ('-909/2000', '5997/10000')]  scale^2 = 0.9999854091017863
+1. 2(1-x)*prod(denominators)*G(x): degree 13 ; roots in [-1,1] (Sturm): 0 ; value at 0: 0.07209563334400906 ; denominators positive: True
+   G(-1) - 2 Phi'(-1)^2 = 0.05751518485284474 >0: True
+   univalence: min |(Phi(z)-Phi(w))/(z-w)| on the grid 0.1183, Lipschitz error 0.0249 -> univalent on the closed disc
+   VERIFIED: loop saddle with exactly 4 zeros in the bulb
+2. boundary of the bulb, direct evaluation: max |normal derivative of U_g|/max |tangential derivative| = 4.7e-14; tangential derivative (from s=Phi(-1) towards a) has constant sign: True
+   at s: |grad U| = 6.7e-16, |w| = 1.064624, second derivative of U in the normal direction 0.064624, in the tangential direction -2.064624
+   zeros of g inside: images of beta; |Phi(beta)-Phi(1)| >= 1.772
+   transversal amplification along each half of the boundary: exp(585.8)  (the loop is structurally stable, but only for perturbations smaller than about the inverse of this factor)

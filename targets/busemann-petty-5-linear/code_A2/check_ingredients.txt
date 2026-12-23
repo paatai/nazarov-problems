@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+n=6 polygonal            min(s-D) -2.0e-04 | convexity (n-1)E(t-rho)_+/rho-E[y;rho<t]: min 1.85e-03 max 5.66e-01 | Rp series-direct 4.6e-05 | E<grad p,grad b> -0.016708 = -0.016708
+n=6 ball with caps cut   min(s-D) -1.6e-04 | convexity (n-1)E(t-rho)_+/rho-E[y;rho<t]: min 3.85e-08 max 1.00e-06 | Rp series-direct 2.1e-06 | E<grad p,grad b> 0.000000 = 0.000000
+n=6 l3-type              min(s-D) -1.4e-05 | convexity (n-1)E(t-rho)_+/rho-E[y;rho<t]: min 5.84e-02 max 4.34e-01 | Rp series-direct 8.3e-09 | E<grad p,grad b> -0.113238 = -0.113238
+n=7 polygonal            min(s-D) -2.0e-04 | convexity (n-1)E(t-rho)_+/rho-E[y;rho<t]: min 1.48e-03 max 6.69e-01 | Rp series-direct 7.6e-07 | E<grad p,grad b> -0.021201 = -0.021201
+n=7 ball with caps cut   min(s-D) -1.6e-04 | convexity (n-1)E(t-rho)_+/rho-E[y;rho<t]: min 1.31e-08 max 5.31e-07 | Rp series-direct 9.5e-07 | E<grad p,grad b> 0.000000 = 0.000000
+n=7 l3-type              min(s-D) -1.4e-05 | convexity (n-1)E(t-rho)_+/rho-E[y;rho<t]: min 7.91e-02 max 5.61e-01 | Rp series-direct 1.4e-08 | E<grad p,grad b> -0.172766 = -0.172766

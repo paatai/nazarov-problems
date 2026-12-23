@@ -19,9 +19,13 @@
 \newtheorem{remark}[theorem]{Remark}
 \numberwithin{equation}{section}
 \raggedbottom
+\emergencystretch=1em
 
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\DD}{\mathbb{D}}
+\newcommand{\TT}{\mathbb{T}}
 \newcommand{\Chat}{\widehat{\mathbb{C}}}
 \newcommand{\Rhat}{\widehat{\mathbb{R}}}
 \newcommand{\eps}{\varepsilon}
@@ -33,6 +37,7 @@
 \DeclareMathOperator{\re}{Re}
 \DeclareMathOperator{\im}{Im}
 \DeclareMathOperator{\intr}{int}
+\DeclareMathOperator{\supp}{supp}
 \renewcommand{\Re}{\re}
 \renewcommand{\Im}{\im}
 
@@ -40,10 +45,13 @@
 
 \title[Skeletons of gravitational allocation on the sphere]{Skeletons of gravitational allocation for random points on the sphere}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
-\date{}
+\date{Version 3, 22 December 2026}
+
+\subjclass[2020]{Primary 60D05; Secondary 30C15, 30C20, 31A15, 37C10, 05C10}
+\keywords{Gravitational allocation, gradient flow, random points on the sphere, plane graphs, separatrices, Neumann problem, narrow escape}
 
 \begin{abstract}
-Let $a_1,\dots,a_N$ be distinct points of the unit sphere $S^2$ and $U(x)=\sum_i\log|x-a_i|$. The basins of the points $a_i$ under the gradient flow of $U$ form the gravitational allocation of Holden, Peres and Zhai. Nazarov, Sodin and Volberg asked for a description of all skeletons of this flow that are realised with positive probability when the points are independent and uniform; the skeleton is the graph whose vertices are the local maxima of $U$ and whose edges are the boundary curves of the basins. We give a partial answer. For every Morse--Smale configuration the skeleton is a connected multigraph embedded in $S^2$ whose faces are the $N$ basins, which are open discs of area $4\pi/N$ (the area statement is due to Holden, Peres and Zhai); the numbers $M$ of maxima and $S$ of saddles satisfy $S=N+M-2$; an edge is an isthmus exactly when both descending separatrices of its saddle end at the same point $a_i$; and a vertex of degree two carrying a loop occurs only for $N=2$. In a stereographic chart the critical points of $U$ are the fixed points of the anti-holomorphic map $z\mapsto\overline{R(z)}$ with $R=p'/(Np-zp')$, $p(z)=\prod_i(z-a_i)$, and a nondegenerate critical point is a maximum exactly when it is attracting. An argument of Khavinson--Neumann type gives $M\le2N-4$, $S\le3N-6$ and at most $5N-10$ critical points for $N\ge3$; these bounds are attained for $N=3$ and by the vertices of the regular tetrahedron, octahedron and icosahedron. The realised skeletons are determined for $N\le2$; for $N=3$ the figure-eight and the theta graph are realised, and every realised skeleton is one of five explicit maps. For $N=3$ we use that $z\mapsto z-Np(z)/p'(z)$, which sends $z$ to Laguerre's centre of mass of the points with respect to $z$, is conjugate to $w\mapsto1/w^2$: we locate all critical points on a parameter ball, show that the dumbbell graph is never a skeleton, prove that almost every configuration of three points is Morse--Smale, and reduce the remaining question to the absence of saddle connections on an explicit connected open set of parameters. We also realise dipole graphs, the $1$-skeletons of the tetrahedron, cube and dodecahedron, and bouquets of loops of two kinds. Whether almost every configuration of $N\ge4$ points is Morse--Smale, and the complete answer for $N\ge3$, remain open.
+Let $a_1,\dots,a_N$ be distinct points of the unit sphere $S^2$ and $U(x)=\sum_i\log|x-a_i|$. The basins of the points $a_i$ under the gradient flow of $U$ form the gravitational allocation of Holden, Peres and Zhai. The skeleton of the flow is the graph on the sphere whose vertices are the local maxima of $U$ and whose edges are the boundary curves of the basins. Nazarov, Sodin and Volberg asked for a description of all skeletons that occur with positive probability when the points are independent and uniformly distributed. We answer the question for $N\le3$. For three points exactly two skeletons occur: the figure-eight, if $U$ has one local maximum, and the theta graph, if it has two. The reason is that, for almost every configuration of three points, the two gradient curves that descend from a saddle end at the two points nearest to the saddle. For every $N\ge2$, almost surely at least two edges end at every local maximum, so there is no vertex of degree one. This follows from a theorem on the Neumann problem: on a simply connected domain of the sphere of area at most $2\pi$, the solution of $\Delta V=-1$ with zero normal derivative and one point sink on the boundary has no critical point. The bound $2\pi$ for the area is best possible. With positive probability there are local maxima at which exactly two edges end, for every $N\ge4$, and saddles whose two descending curves end at the same point, for every $N\ge13$; when there are no saddle connections, such saddles correspond to the isthmuses of the skeleton. We also show that the skeleton is connected and that its faces are the basins, which are discs of area $4\pi/N$; that for $N\ge3$ there are at most $2N-4$ local maxima and at most $5N-10$ critical points, with equality for the vertices of the regular tetrahedron, octahedron and icosahedron; and that several infinite families of skeletons occur. A complete list for $N\ge4$ is not known.
 \end{abstract}
 
 \maketitle
@@ -66,7 +74,7 @@ V(z)=\sum_i\log|z-a_i|-\frac N2\log(1+|z|^2)\,.
 \textsc{Question 12.6.} \emph{Describe all possible skeletons of the gradient flow on $\Chat$ of the potential $V$ that are realized with positive probability.}
 \end{quote}
 
-Holden, Peres and Zhai note that their estimate of the expected number of local maxima ``addresses a question of Nazarov, Sodin, and Volberg [NSV07, Question 12.6], who, in the context of gravitational allocation to the zero set of a Gaussian analytic function, ask about properties of the graph whose vertices are maxima for the potential $U$ and whose edges formed by allocation cell boundaries''~\cite[Section~1.1]{HPZ21}. This paper is about Question~12.6. We prove a structure theorem for the skeleton, a linear bound on the number of its vertices and edges, attained for $N=3,4,6,12$, and realisation results for small $N$ and for several infinite families. For $N=3$ we exclude one of the six candidate maps, prove that almost every configuration is Morse--Smale, and reduce the remaining question to an explicit statement about saddle connections. We do not obtain a complete description.
+Holden, Peres and Zhai note that their estimate of the expected number of local maxima ``addresses a question of Nazarov, Sodin, and Volberg [NSV07, Question 12.6], who, in the context of gravitational allocation to the zero set of a Gaussian analytic function, ask about properties of the graph whose vertices are maxima for the potential $U$ and whose edges formed by allocation cell boundaries''~\cite[Section~1.1]{HPZ21}. This paper is about Question~12.6. We answer it for $N\le3$, and for larger $N$ we prove necessary conditions and realisation results. For three points exactly two skeletons occur, the figure-eight and the theta graph (Theorems~\ref{thm:small} and~\ref{thm:three}). For every $N\ge2$ the skeleton has no vertex of degree one (Theorem~\ref{thm:degree}); this rests on a theorem on the Neumann problem with a point sink on the boundary of a simply connected domain of the sphere (Theorem~\ref{thm:sink}). Local maxima of degree two occur with positive probability for every $N\ge4$, and loop saddles, which correspond to isthmuses when there are no saddle connections, for every $N\ge13$ (Theorem~\ref{thm:small-degree}). We also prove a structure theorem for the skeleton, a linear bound for the number of its vertices and edges, which is attained for $N=3,4,6,12$, and we realise several infinite families of skeletons. A complete description for $N\ge4$ remains open.
 
 \subsection{Setting}\label{sec:setting}
 Let $S^2\subset\R^3$ be the unit sphere with its round metric, area measure $\Area$, gradient $\nabla_S$ and Laplacian $\Delta_S$. We identify $S^2$ with $\Chat$ by the stereographic projection $x\mapsto(x_1+ix_2)/(1-x_3)$, which maps the north pole $e_3$ to $\infty$. Rotations of $S^2$ act on $\Chat$ by M\"obius maps, and the chordal distance satisfies
@@ -80,7 +88,7 @@ Let $N\ge1$. A \emph{configuration} is an $N$-tuple $A=(a_1,\dots,a_N)$ of disti
 \[
 U_A(x)=\sum_{i=1}^N\log|x-a_i|,\qquad x\in S^2 .
 \]
-We write $X_A=-\nabla_SU_A$, a real-analytic vector field on $S^2\setminus A$, and call its trajectories \emph{gradient curves}. The \emph{basin} of $a_i$ is the set $B(a_i)$ consisting of $a_i$ and of all points whose gradient curve reaches $a_i$ (in finite time, see Lemma~\ref{lem:trap}). A critical point of $U_A$ is \emph{nondegenerate} if its Hessian is invertible; a nondegenerate critical point is either a local maximum or a saddle, because $U_A$ has no local minima (Section~\ref{sec:formulas}). For a nondegenerate saddle $s$, the gradient curves that converge to $s$ as $t\to-\infty$ are the two \emph{descending separatrices} $\delta_1(s),\delta_2(s)$ of $s$, and those that converge to $s$ as $t\to+\infty$ are its two \emph{ascending separatrices} $\sigma_1(s),\sigma_2(s)$. A \emph{saddle connection} is a gradient curve that converges to saddles as $t\to-\infty$ and as $t\to+\infty$.
+We write $X_A=-\nabla_SU_A$, a real-analytic vector field on $S^2\setminus A$, and call its trajectories \emph{gradient curves}. The \emph{basin} of $a_i$ is the set $B(a_i)$ consisting of $a_i$ and of all points whose gradient curve reaches $a_i$ (in finite time, see Lemma~\ref{lem:trap}). A critical point of $U_A$ is \emph{nondegenerate} if its Hessian is invertible; a nondegenerate critical point is either a local maximum or a saddle, because $U_A$ has no local minima (Section~\ref{sec:formulas}). For a nondegenerate saddle $s$, the gradient curves that converge to $s$ as $t\to-\infty$ are the two \emph{descending separatrices} $\delta_1(s),\delta_2(s)$ of $s$, and those that converge to $s$ as $t\to+\infty$ are its two \emph{ascending separatrices} $\sigma_1(s),\sigma_2(s)$. A \emph{saddle connection} is a gradient curve that converges to saddles as $t\to-\infty$ and as $t\to+\infty$. If both descending separatrices of $s$ reach the same point $a_i$, then $s$ is called a \emph{loop saddle} at $a_i$, and $J_s=\delta_1(s)\cup\delta_2(s)\cup\{s,a_i\}$ is a Jordan curve (see the proof of Lemma~\ref{lem:graph}). If all critical points of $U_A$ are nondegenerate, the \emph{degree} $\deg m$ of a local maximum $m$ is the number of ascending separatrices that converge to $m$ as $t\to-\infty$.
 \end{definition}
 
 By~\eqref{eq:chordal}, if no $a_i$ equals $e_3$, then $U_A(z)=V(z)+C(A)$ in the chart, with $V$ as in the quotation and a constant $C(A)$. The gradients of $V$ for the spherical and for the Euclidean metric of the chart differ by a positive factor, so they have the same trajectories; hence the gradient flow in Question~12.6 is the flow of $X_A$ up to the direction of time, and the basins and the skeleton do not depend on the choice of metric.
@@ -91,7 +99,7 @@ A configuration $A$ is \emph{Morse--Smale} if all critical points of $U_A$ are n
 e_s=\sigma_1(s)\cup\{s\}\cup\sigma_2(s),\qquad \delta(s)=\delta_1(s)\cup\{s\}\cup\delta_2(s).
 \]
 \begin{enumerate}
-\item[(i)] The \emph{skeleton} $K_A$ is the multigraph whose vertices are the local maxima of $U_A$ and whose edges are the curves $e_s$, one for each saddle $s$, the edge $e_s$ joining $m_1(s)$ and $m_2(s)$. We also write $K_A$ for the subset of $S^2$ formed by the vertices and the edges.
+\item[(i)] The \emph{skeleton} $K_A$ is the multigraph whose vertices are the local maxima of $U_A$ and whose edges are the curves $e_s$, one for each saddle $s$, the edge $e_s$ joining $m_1(s)$ and $m_2(s)$. We also write $K_A$ for the subset of $S^2$ formed by the vertices and the edges. The degree of a vertex $m$, loops counted twice, is $\deg m$.
 \item[(ii)] The \emph{zero graph} $G_A$ is the multigraph with vertex set $A$ and one edge $\delta(s)$ for each saddle $s$, joining $a_{j_1(s)}$ and $a_{j_2(s)}$.
 \item[(iii)] Two Morse--Smale configurations $A,A'$ have the same \emph{type} if there is a homeomorphism $h$ of $S^2$ with $h(K_A)=K_{A'}$ that maps the vertices of $K_A$ onto those of $K_{A'}$ (and hence the edges onto the edges). For $N\ge1$ we let $\cT_N$ be the set of types $T$ such that, for $N$ independent uniform points, the probability that the configuration is Morse--Smale of type $T$ is positive.
 \end{enumerate}
@@ -100,12 +108,13 @@ e_s=\sigma_1(s)\cup\{s\}\cup\sigma_2(s),\qquad \delta(s)=\delta_1(s)\cup\{s\}\cu
 \begin{remark}\label{rem:def}
 (a) Theorem~\ref{thm:structure} below shows that, for Morse--Smale configurations, $K_A$ is the graph described in the quotation: a connected graph embedded in the sphere whose vertices are the local maxima and whose edges are the boundary curves of the basins. We read ``all possible skeletons'' as ``all types''. Allowing orientation-reversing homeomorphisms loses nothing: the uniform law on $(S^2)^N$ is invariant under reflections, and a reflection maps $K_A$ onto $K_{A'}$ for the reflected configuration $A'$, so the set of types up to orientation-preserving homeomorphisms that are realised with positive probability is closed under mirror images.
 
-(b) We restrict to Morse--Smale configurations because the skeleton is defined above only for them. If almost every configuration is Morse--Smale, which we prove for $N\le3$ (Theorems~\ref{thm:small} and~\ref{thm:three}) and only conditionally for $N\ge4$ (Corollary~\ref{cor:conditional}), the restriction is immaterial. By Proposition~\ref{prop:realise}, $\cT_N$ is exactly the set of types of Morse--Smale configurations of $N$ points.
+(b) We restrict to Morse--Smale configurations because the skeleton is defined above only for them. If almost every configuration is Morse--Smale, which we prove for $N\le3$ (Theorem~\ref{thm:small}) and only conditionally for $N\ge4$ (Corollary~\ref{cor:conditional}), the restriction is immaterial. By Proposition~\ref{prop:realise}, $\cT_N$ is exactly the set of types of Morse--Smale configurations of $N$ points.
 \end{remark}
 
 We use the language of embedded graphs from~\cite{Die17,MT01}. A multigraph embedded in $S^2$ is a finite set of points (vertices) together with finitely many arcs and Jordan curves (edges) such that each arc joins two vertices, each Jordan curve passes through exactly one vertex (a \emph{loop}), and the interiors of the edges are disjoint from each other and from the vertices. Its \emph{faces} are the connected components of the complement. An \emph{isthmus} (or cut edge) is an edge whose removal increases the number of connected components. A \emph{map} is a connected multigraph embedded in $S^2$, considered up to homeomorphisms of $S^2$; the type of $A$ is the map represented by $K_A$.
 
-\subsection{Main results}
+
+\subsection{The structure of the skeleton}
 Our first theorem collects the structural properties of the skeleton.
 
 \begin{theorem}[Structure of the skeleton]\label{thm:structure}
@@ -114,17 +123,12 @@ Let $N\ge2$, let $A$ be a Morse--Smale configuration, and let $M$ and $S$ be the
 \item[(a)] $S=N+M-2$. This holds whenever all critical points of $U_A$ are nondegenerate.
 \item[(b)] $K_A$ is a connected multigraph embedded in $S^2$ with $M$ vertices and $S$ edges. Its faces are exactly the basins $B(a_1),\dots,B(a_N)$, and each basin is homeomorphic to an open disc. The zero graph $G_A$ is the geometric dual of $K_A$: each face $B(a_i)$ of $K_A$ contains exactly one vertex of $G_A$, namely $a_i$; for each saddle $s$ the edge $\delta(s)$ of $G_A$ meets $K_A$ only at the point $s$, where it crosses $e_s$; and the faces of $K_A$ on the two sides of $e_s$ are $B(a_{j_1(s)})$ and $B(a_{j_2(s)})$.
 \item[(c)] Each basin has area $4\pi/N$. This holds for every configuration~\cite[Proposition~1]{HPZ21}.
-\item[(d)] For a saddle $s$ the following are equivalent: $e_s$ is an isthmus of $K_A$; the same face of $K_A$ lies on both sides of $e_s$; $j_1(s)=j_2(s)$. In this case we call $s$ a \emph{loop saddle}, since $\delta(s)$ is then a loop of $G_A$. If $s\ne t$ are saddles that are not loop saddles, then removing the edges $e_s$ and $e_t$ disconnects $K_A$ if and only if $\{j_1(s),j_2(s)\}=\{j_1(t),j_2(t)\}$, that is, if and only if $\delta(s)$ and $\delta(t)$ are parallel edges of $G_A$.
-\item[(e)] Let $m$ be a vertex of degree $1$ and let $e_s$ be the edge at $m$. Then $s$ is a loop saddle, and $J=\delta(s)\cup\{a_i\}$ is a Jordan curve, where $a_i$ is the common endpoint of $\delta_1(s)$ and $\delta_2(s)$. The component $D$ of $S^2\setminus J$ that contains $m$ contains no point of $A$, and
-\[
-\Area(D)=\frac{2\theta}{N},
-\]
-where $\theta\in(0,2\pi)$ is the angle at $a_i$, measured inside $D$, between the directions in which $\delta_1(s)$ and $\delta_2(s)$ arrive at $a_i$.
-\item[(f)] Let $e_s$ be a loop at a vertex $m$. Then each of the two components of $S^2\setminus\overline{e_s}$ contains a point of $A$. If $\deg m=2$, then $N=2$ and $K_A=\overline{e_s}$. If $\deg m=3$, then the edge at $m$ other than $e_s$ is an isthmus.
+\item[(d)] For a saddle $s$ the following are equivalent: $e_s$ is an isthmus of $K_A$; the same face of $K_A$ lies on both sides of $e_s$; $s$ is a loop saddle, that is, $j_1(s)=j_2(s)$. If $s\ne t$ are saddles that are not loop saddles, then removing the edges $e_s$ and $e_t$ disconnects $K_A$ if and only if $\{j_1(s),j_2(s)\}=\{j_1(t),j_2(t)\}$, that is, if and only if $\delta(s)$ and $\delta(t)$ are parallel edges of $G_A$.
+\item[(e)] Let $e_s$ be a loop at a vertex $m$. Then each of the two components of $S^2\setminus\overline{e_s}$ contains a point of $A$. If $\deg m=2$, then $N=2$ and $K_A=\overline{e_s}$. If $\deg m=3$, then the edge at $m$ other than $e_s$ is an isthmus.
 \end{enumerate}
 \end{theorem}
 
-By (f), for $N\ge3$ a vertex that carries a loop has degree at least $4$ or is incident with an isthmus. This parallels a statement for the planar flow of the Gaussian entire function~\cite[Theorem~1.4]{Iva3}. By (e) and (d), a vertex of degree $1$ hangs, through a loop saddle, inside a region without points of $A$ whose area is controlled by an angle.
+By (e), for $N\ge3$ a vertex that carries a loop has degree at least $4$ or is incident with an isthmus. This parallels a statement for the planar flow of the Gaussian entire function~\cite[Theorem~1.4]{Iva3}.
 
 The next two propositions concern genericity and realisation.
 
@@ -138,6 +142,7 @@ This is a special case of a theorem of Sun~\cite[Theorem~1.4]{Sun15} on critical
 The set of Morse--Smale configurations is open in $\Conf_N$, and the type is locally constant on it. Consequently a type belongs to $\cT_N$ if and only if it is the type of at least one Morse--Smale configuration, and then it is the type of every configuration in a nonempty open set.
 \end{proposition}
 
+\subsection{Critical points}
 To count critical points we use a fixed-point formulation. Let $A$ be a configuration, written in a stereographic chart, and put
 \begin{equation}\label{eq:pR}
 p(z)=\prod_{a_i\ne\infty}(z-a_i),\qquad R(z)=\frac{p'(z)}{Np(z)-zp'(z)}.
@@ -159,13 +164,15 @@ M\le2N-4,\qquad S\le3N-6,\qquad M+S\le5N-10 .
 
 The word ``nondegenerate'' cannot be dropped from the second sentence of (b): for the configuration $\{\pm1/\sqrt3,\pm i\}$ the point $0$ is a degenerate local maximum with $|R'(0)|=1$ (Remark~\ref{rem:degmax}). Since $2S=\sum_v\deg v$ and $S=N+M-2$, the bound $M\le2N-4$ says that the average degree of a vertex of $K_A$ is at least $3$.
 
-For small $N$ and for several families we can identify realised types.
 
-\begin{theorem}[Small $N$]\label{thm:small}
+\subsection{Few points, and some families}
+For at most three points the question is answered by the following theorem.
+
+\begin{theorem}[At most three points]\label{thm:small}
 \begin{enumerate}
 \item[(a)] For $N=1$ every configuration is Morse--Smale and its skeleton is a single vertex. Thus $\cT_1$ consists of this single type.
 \item[(b)] For $N=2$ a configuration is Morse--Smale if and only if its two points are not antipodal, and then its skeleton is one vertex with one loop. Thus $\cT_2$ consists of this single type.
-\item[(c)] For $N=3$ the figure-eight (one vertex with two loops) and the theta graph (two vertices joined by three edges) belong to $\cT_3$, and every element of $\cT_3$ is one of the six maps of Figure~\ref{fig:six}.
+\item[(c)] For $N=3$ almost every configuration is Morse--Smale. The skeleton of a Morse--Smale configuration of three points is the figure-eight \textup{(}one vertex with two loops\textup{)} if $U_A$ has one local maximum, and the theta graph \textup{(}two vertices joined by three edges\textup{)} if $U_A$ has two; there are no other cases, and $\cT_3$ consists of these two types.
 \end{enumerate}
 \end{theorem}
 
@@ -210,9 +217,13 @@ For small $N$ and for several families we can identify realised types.
 \node at (0,-1.3) {(6)};
 \end{scope}
 \end{tikzpicture}
-\caption{The six maps with three faces and at most two vertices: (1) the figure-eight, (2) the theta graph, (3) the digon with a loop, (4) the dumbbell, and (5), (6) the figure-eight with a pendant edge, which lies in the face bounded by both loops in (5) and in a face bounded by one loop in (6). Theorem~\ref{thm:small} shows that (1) and (2) are realised for $N=3$; maps (3)--(6) have a zero graph with a loop or a pair of parallel edges. Theorem~\ref{thm:three} shows that the dumbbell (4) is not realised, and Conjecture~\ref{conj:three} asserts that none of the maps (3)--(6) is realised.}
+\caption{The six maps with three faces and at most two vertices: (1) the figure-eight, (2) the theta graph, (3) the digon with a loop, (4) the dumbbell, and (5), (6) the figure-eight with a pendant edge, which lies in the face bounded by both loops in (5) and in a face bounded by one loop in (6). For $N=3$ exactly (1) and (2) are realised.}
 \label{fig:six}
 \end{figure}
+
+By Theorem~\ref{thm:structure} and the bound $M\le2$ of Theorem~\ref{thm:crit}(c), the skeleton of a Morse--Smale configuration of three points is one of the six maps in Figure~\ref{fig:six} (Section~\ref{sec:sixmaps}). Maps (5) and (6) have a vertex of degree one, and maps (4)--(6) have an isthmus. The digon with a loop, map (3), has the right numbers of vertices, edges and faces, no isthmus and no vertex of degree one; so it satisfies all the conditions that we prove for general $N$ in Theorems~\ref{thm:structure}, \ref{thm:crit} and~\ref{thm:degree}, and still it does not occur for $N=3$.
+
+For $N\ge4$ we can realise the following types.
 
 \begin{theorem}[Families]\label{thm:families}
 The following types belong to $\cT_N$.
@@ -226,31 +237,87 @@ The following types belong to $\cT_N$.
 
 For $N=3$ the dipole is the theta graph and both bouquets are the figure-eight. For $N=4$, Theorem~\ref{thm:families} gives four types: the nested bouquet, the bouquet of three petals, $D_4$ and $K_4$.
 
-For three points we obtain more.
+For three points we have the following more precise result, which implies Theorem~\ref{thm:small}(c).
 
 \begin{theorem}[Three points]\label{thm:three}
-Let $N=3$.
+Let $A=(a_1,a_2,a_3)$ be a configuration of three points with three different mutual distances, and suppose that all critical points of $U_A$ are nondegenerate.
 \begin{enumerate}
-\item[(a)] If a Morse--Smale configuration has one local maximum, its skeleton is the figure-eight. The dumbbell is not the skeleton of any Morse--Smale configuration, and $\cT_3$ is contained in the set of maps (1), (2), (3), (5) and (6) of Figure~\ref{fig:six}.
-\item[(b)] Almost every configuration of three points is Morse--Smale, and Conjecture~\ref{conj:P} below holds for $N=3$.
-\item[(c)] Suppose that no configuration of three points with two local maxima, with three distinct mutual distances and not contained in a great circle has a saddle connection. Then Conjecture~\ref{conj:three} holds, that is, $\cT_3$ consists of the figure-eight and the theta graph.
+\item[(a)] Let $s$ be a saddle of $U_A$. Then the distances $|s-a_1|$, $|s-a_2|$, $|s-a_3|$ are different, and the two descending separatrices of $s$ end at the two points of $A$ that are nearest to $s$, one at each of them.
+\item[(b)] $A$ is Morse--Smale. If $U_A$ has one local maximum, then $G_A$ is the path whose two edges join the end points of the two shorter sides of the triangle $a_1a_2a_3$, and $K_A$ is the figure-eight. If $U_A$ has two local maxima, then $G_A$ is a triangle and $K_A$ is the theta graph.
 \end{enumerate}
 \end{theorem}
 
-Theorem~\ref{thm:three} is proved in Section~\ref{sec:three}. A point $x$ is a critical point of $U_A$ exactly when $h_A(x)$ is its antipode, where $h_A(z)=z-Np(z)/p'(z)$ is Laguerre's centre of mass of $A$ with respect to $z$ (Proposition~\ref{prop:gradient}). For $N=3$ the map $h_A$ is conjugate to $w\mapsto1/w^2$, and the configurations modulo rotations are parametrised by the open unit ball $B^3$ (Proposition~\ref{prop:ball}). On a chamber of a group of order $12$ acting on $B^3$ we locate all critical points (Theorem~\ref{thm:A}); the parameters with two maxima form a connected open set $\Omega$. Part~(c) is part of a reduction (Proposition~\ref{prop:reduction}): the absence of saddle connections on $\Omega$, which we prove near parts of the boundary of $\Omega$ (Proposition~\ref{prop:walls}) and which is supported numerically (Remark~\ref{rem:n3numerics}), implies Conjecture~\ref{conj:three}.
+Almost every configuration of three points satisfies the hypotheses. The proof is elementary. It uses that the gradient curves cross the great circle through a critical point and a point of $A$ in one direction only, except that the direction changes at the critical point and at one further point, which can be located. If $A$ does not lie on a great circle, this gives, for every saddle $s$, two invariant spherical triangles with the vertex $s$, each of which contains one descending separatrix of $s$ and exactly one point of $A$. If $A$ lies on a great circle, then the descending separatrices of all saddles run along this circle (Lemma~\ref{lem:circle}). If two of the distances are equal and larger than the third one, there may be a saddle connection (Remark~\ref{rem:isosceles}). In Section~\ref{sec:pos} we also describe the positions of the critical points for $N=3$.
+
+\subsection{Vertices of small degree}\label{sec:introdeg}
+A vertex of degree one is compatible with plane topology and with the areas of the basins, but it does not occur.
+
+\begin{theorem}\label{thm:degree}
+Let $N\ge2$, and let $A$ be a configuration for which all critical points of $U_A$ are nondegenerate; by Proposition~\textup{\ref{prop:generic}} this holds for almost every configuration.
+\begin{enumerate}
+\item[(a)] If $s$ is a loop saddle, then each of the two components of $S^2\setminus J_s$ contains a point of $A$.
+\item[(b)] Every local maximum of $U_A$ has degree at least two.
+\end{enumerate}
+In particular, every vertex of the skeleton of a Morse--Smale configuration has degree at least two.
+\end{theorem}
+
+For the zeros of the Gaussian entire function in the plane the corresponding statement is~\cite[Theorem~1.6]{Iva3}, and the idea of the proof is the same. The gradient curves that come from a local maximum of degree at most one, or that stay on one side of the curve $J_s$ of a loop saddle, would fill a simply connected domain $D$ without points of $A$, in which $U_A$ solves $\Delta_SU_A=-N/2$ with vanishing normal derivative and with one point sink on the boundary; and $D$ has at most the area $4\pi/N\le2\pi$. So the theorem follows from the next one, in which $\DD$ is the unit disc and $\TT$ the unit circle. We prescribe the position of the sink by a point of $\TT$, that is, by a prime end of $D$; so nothing has to be assumed about $\partial D$. The \emph{hyperbolic geodesics} of $D$ are the images under a conformal map $\DD\to D$ of the diameters of $\DD$ and of the circular arcs in $\DD$ that are orthogonal to $\TT$.
+
+\begin{theorem}[One sink]\label{thm:sink}
+Let $D\subset S^2$ be a simply connected domain whose complement has more than one point, let $\Phi:\DD\to D$ be a conformal bijection, $s_0\in\TT$ and $k>0$, and let $\varrho\,dA$ be the pull-back of the area measure of $S^2$ under $\Phi$.
+\begin{enumerate}
+\item[(a)] There is a function $V\in C^\infty(D)$, unique up to an additive constant, such that $v=V\circ\Phi$ belongs to $W^{1,1}(\DD)$ and
+\begin{equation}\label{eq:weak}
+\int_\DD\nabla v\cdot\nabla\eta\,dA=k\int_\DD\eta\varrho\,dA-k\Area(D)\,\eta(s_0)\qquad\text{for all }\eta\in C^1(\overline\DD).
+\end{equation}
+It satisfies $\Delta_SV=-k$ in $D$.
+\item[(b)] If $\Area(D)\le2\pi$, then $V$ is strictly decreasing along every hyperbolic geodesic of $D$ that ends at the sink, that is, along $\Phi(\gamma)$ for every geodesic $\gamma$ of $\DD$ that ends at $s_0$. In particular, $V$ has no critical point in $D$.
+\item[(c)] Let $D$ be a spherical cap. If $\Area(D)\le3\pi$, then the conclusions of (b) hold. If $\Area(D)>3\pi$, then $V$ has a critical point in $D$.
+\item[(d)] The constant $2\pi$ in (b) is best possible: for every $\eps>0$ there are a simply connected domain $D\subset S^2$ with $2\pi<\Area(D)<2\pi+\eps$ and a point $s_0\in\TT$ such that $V$ has a critical point in $D$.
+\end{enumerate}
+\end{theorem}
+
+Condition~\eqref{eq:weak} is the weak form of the following problem: $\Delta_SV=-k$ in $D$, the normal derivative of $V$ vanishes on $\partial D$, and the whole flux $k\Area(D)$ leaves $D$ through a point sink on the boundary. For Jordan domains whose boundary is a $C^1$ curve except at the sink, classical solutions are covered by Proposition~\ref{prop:classical}. In the plane, with the Euclidean metric, the analogue of (b) holds for all simply connected domains of finite area, by an identity for the Taylor coefficients of $\Phi$ \cite[Theorem~1.5]{Iva3}; it uses that the density $|\Phi'|^2$ is the squared modulus of a holomorphic function. More generally, it holds for all metrics of nonpositive curvature and finite area on the disc \cite[Remark~2.7]{Iva3}. On the sphere the density is $4|\Phi'|^2(1+|\Phi|^2)^{-2}$, and by (c) and (d) a condition on the area is needed; the second statement of (c) is also in~\cite[Proposition~2.5(c)]{Iva3}. Part (a), Lemma~\ref{lem:comparison} and Proposition~\ref{prop:classical} are proved as in~\cite[Section~2]{Iva3}, with this density in place of $|\Phi'|^2$. The new ingredient is the inequality
+\[
+\Bigl|\int_\DD\Bigl(\frac1\eta+\bar\eta\Bigr)\rho\,dA\Bigr|<2\int_\DD\rho\,dA,\qquad\rho=\frac{|\psi'|^2}{(1+|\psi|^2)^2},
+\]
+for nonconstant meromorphic functions $\psi$ in $\DD$ with $\int_\DD\rho\,dA\le\frac\pi2$ (Proposition~\ref{prop:ineq}). The domains in part~(d) are sectors of the chart whose angle is slightly larger than $\pi$. By (d) and the proof of (b), the constant $\frac\pi2$ in the last condition is best possible as well, even for injective functions $\psi$.
+
+The following theorem shows that Theorem~\ref{thm:degree} cannot be improved for all $N$.
+
+\begin{theorem}\label{thm:small-degree}
+\begin{enumerate}
+\item[(a)] Let $N\ge4$. There is a nonempty open set $\mathcal O\subset\Conf_N$ such that, for every $A\in\mathcal O$ whose critical points are all nondegenerate, $U_A$ has a local maximum of degree two, and the two saddles at which its ascending separatrices end have descending separatrices that end at the same two points of $A$.
+\item[(b)] Let $N\ge13$. There is a nonempty open set of configurations $A\in\Conf_N$ for which $U_A$ has a loop saddle.
+\end{enumerate}
+\end{theorem}
+
+Both parts are proved with explicit configurations. For (a) we take the zeros of a real polynomial of degree four, for which two saddles and a local maximum almost collide, together with $N-4$ points near $\infty$; for (b) we take a configuration for which the unit circle is formed by a point of $A$, a saddle and its two descending separatrices. By Proposition~\ref{prop:generic}, local maxima of degree two and loop saddles occur with positive probability for these $N$. For $N=4$ the open set in (a) contains a Morse--Smale configuration (Remark~\ref{rem:four}), so $\cT_4$ contains a map with a vertex of degree two. For $N\ge5$, and for (b), our proof does not show that the open sets contain Morse--Smale configurations. If almost every configuration is Morse--Smale, then for $N\ge4$ there are maps in $\cT_N$ with a vertex of degree two, and for $N\ge13$ there are maps in $\cT_N$ with an isthmus. For Morse--Smale configurations of three points neither is possible, by Theorem~\ref{thm:small}(c).
 
 \subsection{Relation to known results}\label{sec:known}
-Holden, Peres and Zhai~\cite{HPZ21} proved that every basin has area $4\pi/N$ (their Proposition~1, which is Theorem~\ref{thm:structure}(c); for completeness we include a short proof which, like theirs, is based on Liouville's formula), that the expected number of local maxima lies between $N/(C\log N)$ and $CN/\log N$~\cite[Theorem~4]{HPZ21}, and bounds on the cost of the allocation. Nazarov, Sodin and Volberg~\cite{NSV07} studied the planar flow for the Gaussian entire function; a planar analogue of Theorem~\ref{thm:structure} for that flow is proved in~\cite{Iva3}, and in the plane pairs of saddles joining the same two zeros and loops of the skeleton occur with positive probability~\cite[Theorem~B]{Iva1}. The planar arguments use that the skeleton is infinite and that the basins are bounded; on the sphere the skeleton is finite, which leads to Euler-type constraints such as Theorem~\ref{thm:structure}(a) and~(f).
+Holden, Peres and Zhai~\cite{HPZ21} proved that every basin has area $4\pi/N$ (their Proposition~1, which is Theorem~\ref{thm:structure}(c); for completeness we include a short proof which, like theirs, is based on Liouville's formula), that the expected number of local maxima lies between $N/(C\log N)$ and $CN/\log N$~\cite[Theorem~4]{HPZ21}, and bounds on the cost of the allocation. Nazarov, Sodin and Volberg~\cite{NSV07} studied the planar flow for the Gaussian entire function. Planar analogues of Theorems~\ref{thm:structure} and~\ref{thm:degree} for that flow are proved in~\cite[Theorems~1.4 and~1.6]{Iva3}; there isthmuses and vertices of degree two occur with positive probability~\cite[Theorem~1.7]{Iva3}, and so do pairs of saddles joining the same two zeros and loops of the skeleton~\cite[Theorem~B]{Iva1}. The planar arguments use that the skeleton is infinite and that the basins are bounded; on the sphere the skeleton is finite, which leads to Euler-type constraints such as Theorem~\ref{thm:structure}(a) and~(e).
 
-Proposition~\ref{prop:generic} is a special case of~\cite[Theorem~1.4]{Sun15}. Proposition~\ref{prop:realise} is the standard consequence of Peixoto's structural stability theorem~\cite{Pei62}. The fixed-point formulation of Theorem~\ref{thm:crit}(a) and the criterion~(b) are elementary; an equivalent local criterion for maxima, in terms of the coefficients of the Majorana polynomial, appears in the study of the Husimi function of spin states~\cite[Theorem~2]{CGS18}. For a rational function $r$ of degree $n\ge2$, Khavinson and Neumann~\cite{KhN06} proved that $r(z)-\bar z$ has at most $5n-5$ zeros, by applying Fatou's theorem to the anti-holomorphic map $z\mapsto\overline{r(z)}$. They also proved that at most $2n-2$ of these zeros satisfy $|r'|\le1$~\cite[Proposition~1]{KhN06}, and their proof gives at most $3n-3$ zeros with $|r'|>1$ when no zero has $|r'|=1$ and $r(\infty)\ne\infty$. Luce, S\`ete and Liesen~\cite[Theorem~1.1]{LSL15} pointed out a gap in one step of the original proof (the change of variables $w=1/z$ used there can create zeros with $|r'|=1$), gave a new proof that avoids it, and stated the bound of at most $3n-3$ zeros with $|r'|>1$ for every $r$. Applied with $r=R$ and $n=N-1$, these results imply Theorem~\ref{thm:crit}(c) (and, for every configuration, the bounds in Remark~\ref{rem:general}(a)); we include a self-contained proof in the nondegenerate case. For $N=3$ and $N=4$ the bound $M+S\le5N-10$ also follows from the bound $(N-1)^2+1$ for the number of critical points, which is immediate from Theorem~\ref{thm:crit}(a) and appears in Kidambi's thesis on vortex motion on the sphere~\cite[Proposition~4.1]{Kid99} (the critical points of $U_A$ are the stagnation points of $N$ point vortices of equal strength at the points of $A$; see also~\cite{KiN00}); Proposition~4.3 of~\cite{Kid99} describes the possible numbers of nondegenerate stagnation points for three vortices. The Platonic configurations are equilibria of identical point vortices, and their stagnation points, which are the critical points of $U_A$, may be known in the point-vortex literature, which we have not searched exhaustively. Part~(a) of Theorem~\ref{thm:structure} is a direct consequence of the Poincar\'e--Hopf theorem, and parts~(a) and~(b) of Theorem~\ref{thm:small} are elementary. As far as we can tell, Theorem~\ref{thm:crit}(c) is new for this potential when $N\ge5$, and part~(f) of Theorem~\ref{thm:structure}, Theorem~\ref{thm:small}(c) and Theorem~\ref{thm:families} are new.
+In symplectic geometry the same graph is known as a \emph{Weinstein skeleton}. Let $\mathsf s$ be a section of $\mathcal O(N)$ over $\mathbb{CP}^1$ with the simple zeros $a_1,\dots,a_N$, and let $|\mathsf s|$ be its norm for the Fubini--Study metric; then $\log|\mathsf s|=U_A+\mathrm{const}$. The Weinstein skeleton of $\mathbb{CP}^1\setminus A$ is the union of the critical points of $-\log|\mathsf s|$ and of its gradient lines that join two critical points. For a Morse--Smale configuration these lines are the ascending separatrices of the saddles, so this union is $K_A$. Tyurin studies it in his special Bohr--Sommerfeld geometry \cite{Tyu15,Tyu23,Tyu25}. (Remark~\ref{rem:jordan} below, on the areas bounded by the cycles of $K_A$, corresponds to the Bohr--Sommerfeld condition there.) He describes the skeleton for $N=2$, as in Theorem~\ref{thm:small}(b), and for $N\ge3$ equally spaced points on a great circle, where it consists of two vertices joined by $N$ edges \cite[Section~3]{Tyu15} (for $N=3$ see also \cite{Tyu25}). So the dipole in Theorem~\ref{thm:families}(a), and in particular the theta graph, are his examples. He also writes that for a generic polynomial of degree $N$ one should get ``essentially the same picture'' as for equally spaced points \cite[Section~3]{Tyu15}, and that for a generic section of $\mathcal O(3)$ the skeleton is ``a 3-valent graph on the 2-sphere with two vertices and three edges'' \cite[Section~4, Example]{Tyu23}, that is, the theta graph. By Theorem~\ref{thm:small}(c) the latter is true exactly for those Morse--Smale configurations for which $U_A$ has two local maxima; the figure-eight occurs with positive probability as well. For every $N\ge3$, skeletons with only one vertex occur with positive probability (Theorem~\ref{thm:families}(c),(d)). We have not found in these papers a bound for the number of critical points or a discussion of the other graphs that occur.
 
-For Section~\ref{sec:three}: the map $h_A$ is Laguerre's centre of mass, which is classical in the theory of the polar derivative~\cite[Section~13]{Mar66}, \cite[Theorem~1.1.6]{Pra04}. The gradient formula of Proposition~\ref{prop:gradient} is known in substance: it follows from B\^ocher's description of force fields on the sphere~\cite[Theorems~I and~II]{Boc04} together with Laguerre's centre of mass, although we have not found it stated. The conjugacy of Lemma~\ref{lem:conj} is a direct consequence of the M\"obius covariance of the centre of mass. That the number of critical points for $N=3$ is three or five in the nondegenerate case follows from Kidambi's count of the stagnation points of three vortices~\cite[Proposition~4.3]{Kid99}, since $U_A$ has a local maximum. Kidambi and Newton~\cite{KiN00} classified streamline topologies for the motion of three vortices; these concern level curves of a stream function, which is a different question from the structure of the skeleton. As far as we can tell, Theorem~\ref{thm:A}, Theorem~\ref{thm:types}, Theorem~\ref{thm:P3} and Proposition~\ref{prop:walls} are new.
+The analogous question for rational functions, without randomness and without the term $-\frac N2\log(1+|z|^2)$, has been answered. Let $f$ be a rational function whose numerator has a larger degree than its denominator. The trajectories of $-\nabla\log|f|$ are those of the Newton flow $\dot z=-f(z)/f'(z)$, with sinks at the zeros and sources at the poles of $f$. If this flow is structurally stable, then the zeros of $f$ and the descending separatrices of the saddles, with the saddles, form a connected plane multigraph $G(f)$, and each of its bounded faces contains exactly one pole. So $G(f)$ corresponds to the zero graph $G_A$, the poles correspond to the local maxima of $U_A$, and the dual of $G(f)$ corresponds to the skeleton. If $f$ is a polynomial, then $G(f)$ is a plane tree, and every plane tree occurs; this answer to a question of Smale is due to Marin~\cite{Mar87} and to Shub, Tischler and Williams~\cite{STW88}. For rational functions Jongen, Jonker and Twilt~\cite[Theorems~1.1, A and~B]{JJT91} proved that a connected plane multigraph with more than two vertices is, up to homeomorphisms of the plane, such a graph $G(f)$ if and only if every cycle $C$ satisfies
+\[
+n(C)<r(C)<n(C)+l(C),
+\]
+where $n(C)$ and $r(C)$ are the numbers of vertices and of faces inside $C$, and $l(C)$ is the number of vertices on $C$. In particular, $G(f)$ has no loops. These inequalities express that the flux from the poles inside $C$ is absorbed by the zeros inside $C$ and on $C$. In Question~12.6 the source of the flow is the uniform measure on the sphere instead of finitely many points of given strength. So the number of the local maxima is not prescribed, the balance of the flux only determines the areas of the basins, and it gives no such inequality; loop saddles, which are impossible for structurally stable Newton flows as above, do occur for large $N$ (Theorem~\ref{thm:small-degree}(b)). Hence the theorem of~\cite{JJT91} does not answer Question~12.6, and the results of this paper are not contained in it. For three points there is a planar analogue of Theorem~\ref{thm:three}(b) and Remark~\ref{rem:isosceles}: if the zeros of a cubic polynomial $f$ do not lie on a line, then its Newton flow is structurally stable if and only if the triangle of the zeros has exactly one longest side~\cite[Example~3.1]{JJT88}.
+
+Proposition~\ref{prop:generic} is a special case of~\cite[Theorem~1.4]{Sun15}. Proposition~\ref{prop:realise} is the standard consequence of Peixoto's structural stability theorem~\cite{Pei62}. The fixed-point formulation of Theorem~\ref{thm:crit}(a) and the criterion~(b) are elementary; an equivalent local criterion for maxima, in terms of the coefficients of the Majorana polynomial, appears in the study of the Husimi function of spin states~\cite[Theorem~2]{CGS18}. For a rational function $r$ of degree $n\ge2$, Khavinson and Neumann~\cite{KhN06} proved that $r(z)-\bar z$ has at most $5n-5$ zeros, by applying Fatou's theorem to the anti-holomorphic map $z\mapsto\overline{r(z)}$. They also proved that at most $2n-2$ of these zeros satisfy $|r'|\le1$~\cite[Proposition~1]{KhN06}, and their proof gives at most $3n-3$ zeros with $|r'|>1$ when no zero has $|r'|=1$ and $r(\infty)\ne\infty$. Luce, S\`ete and Liesen~\cite[Theorem~1.1]{LSL15} pointed out a gap in one step of the original proof (the change of variables $w=1/z$ used there can create zeros with $|r'|=1$), gave a new proof that avoids it, and stated the bound of at most $3n-3$ zeros with $|r'|>1$ for every $r$. Applied with $r=R$ and $n=N-1$, these results imply Theorem~\ref{thm:crit}(c) (and, for every configuration, the bounds in Remark~\ref{rem:general}(a)); we include a self-contained proof in the nondegenerate case. For $N=3$ and $N=4$ the bound $M+S\le5N-10$ also follows from the bound $(N-1)^2+1$ for the number of critical points, which is immediate from Theorem~\ref{thm:crit}(a) and appears in Kidambi's thesis on vortex motion on the sphere~\cite[Proposition~4.1]{Kid99} (the critical points of $U_A$ are the stagnation points of $N$ point vortices of equal strength at the points of $A$; see also~\cite{KiN00}); Proposition~4.3 of~\cite{Kid99} describes the possible numbers of nondegenerate stagnation points for three vortices. The Platonic configurations are equilibria of identical point vortices, and their stagnation points, which are the critical points of $U_A$, may be known in the point-vortex literature, which we have not searched exhaustively. Part~(a) of Theorem~\ref{thm:structure} is a direct consequence of the Poincar\'e--Hopf theorem, and parts~(a) and~(b) of Theorem~\ref{thm:small} are elementary.
+
+The function $V$ of Theorem~\ref{thm:sink} is a multiple of the Neumann Green's function of $D$ with pole on the boundary. Up to an increasing affine change it is the leading non-constant term of the mean first passage time of Brownian motion in $D$ to a small absorbing window at the sink, the narrow escape problem; for simply connected domains on the sphere this term can be computed by a stereographic projection and a conformal map onto the disc~\cite{SSH06}. We have not found a statement on its critical points. A result of the same kind is known for Brownian motion in a simply connected planar domain of finite area that is killed at the boundary and conditioned to end at a given boundary point: its expected lifetime is strictly monotone in the starting point along every hyperbolic geodesic that ends at this point~\cite[Theorem~2.1]{GMV93}; there, too, the proof is an inequality for Taylor coefficients. A related but different problem is the hot spots conjecture. For simply connected Lipschitz domains of the sphere whose closure lies in an open hemisphere and whose first positive Neumann eigenvalue is larger than $2$, the eigenfunctions of this eigenvalue have no interior critical point, according to the unrefereed preprint~\cite{DJYZ26}. This does not imply Theorem~\ref{thm:sink}.
+
+For Section~\ref{sec:pos}: the map $h_A$ is Laguerre's centre of mass, which is classical in the theory of the polar derivative~\cite[Section~13]{Mar66}, \cite[Theorem~1.1.6]{Pra04}. The gradient formula of Proposition~\ref{prop:gradient} is known in substance: it follows from B\^ocher's description of force fields on the sphere~\cite[Theorems~I and~II]{Boc04} together with Laguerre's centre of mass, although we have not found it stated. The conjugacy of Lemma~\ref{lem:conj} is a direct consequence of the M\"obius covariance of the centre of mass. That the number of critical points for $N=3$ is three or five in the nondegenerate case follows from Kidambi's count of the stagnation points of three vortices~\cite[Proposition~4.3]{Kid99}, since $U_A$ has a local maximum. Kidambi and Newton~\cite{KiN00} classified streamline topologies for the motion of three vortices; these concern level curves of a stream function, which is a different question from the structure of the skeleton.
+
+As far as we can tell, the following results are new: Theorem~\ref{thm:crit}(c) for this potential when $N\ge5$, Theorem~\ref{thm:structure}(e), Theorem~\ref{thm:small}(c), Theorem~\ref{thm:families} apart from the examples of Tyurin mentioned above, Theorems~\ref{thm:three}, \ref{thm:degree}, \ref{thm:sink}(b),(d) and~\ref{thm:small-degree}, Proposition~\ref{prop:ineq} and Theorem~\ref{thm:A}.
 
 \subsection{Open problems and numerical evidence}
-Three questions are left open (Section~\ref{sec:open}). First, for $N\ge4$ we do not know whether almost every configuration is Morse--Smale; this would follow from the statement that no saddle connection persists on an open set of configurations (Conjecture~\ref{conj:P} and Corollary~\ref{cor:conditional}), which we prove for $N=3$ (Theorem~\ref{thm:three}(b)). Second, for $N=3$ we conjecture that $\cT_3$ consists of the figure-eight and the theta graph (Conjecture~\ref{conj:three}); by Theorem~\ref{thm:three} it remains to exclude maps (3), (5) and (6), and this would follow from the absence of saddle connections on an explicit connected open set of parameters. Third, we ask for which $N$ the zero graph is simple for every Morse--Smale configuration, and for which $N$ the realised types are exactly the duals of the connected simple maps on $N$ vertices (Question~\ref{q:simple}). In random samples with $3\le N\le8$ we never observed a zero graph with a loop or a pair of parallel edges (Section~\ref{sec:numerics}); these computations are evidence only and are not used in any proof.
+For $N\ge4$ we do not know whether almost every configuration is Morse--Smale; this would follow from the statement that no saddle connection persists on an open set of configurations (Conjecture~\ref{conj:P} and Corollary~\ref{cor:conditional}). We also do not know which maps occur for $N\ge4$. These and other questions are discussed in Section~\ref{sec:open}. In random samples with $3\le N\le8$ we never observed a loop saddle, two saddles joined to the same two points of $A$, or a local maximum of degree two (Section~\ref{sec:numerics}); by Theorem~\ref{thm:small-degree} the last two phenomena exist for every $N\ge4$, and loop saddles exist for $N\ge13$, where we did not take random samples. These computations are evidence only and are not used in any proof.
 
 \subsection{Organisation}
-Section~\ref{sec:prelim} collects formulas for $U_A$, a polynomial vector field with the same trajectories as $X_A$, the local behaviour of gradient curves at the points of $A$, and facts from plane topology. Section~\ref{sec:generic} proves Propositions~\ref{prop:generic} and~\ref{prop:realise} and discusses saddle connections. Section~\ref{sec:structure} proves Theorem~\ref{thm:structure}, Section~\ref{sec:crit} proves Theorem~\ref{thm:crit}(a)--(c), Section~\ref{sec:small} proves Theorem~\ref{thm:small}, and Section~\ref{sec:families} proves Theorem~\ref{thm:families} and Theorem~\ref{thm:crit}(d). Section~\ref{sec:three} treats three points and proves Theorem~\ref{thm:three}. Section~\ref{sec:numerics} reports numerical experiments and Section~\ref{sec:open} lists open problems.
+Section~\ref{sec:prelim} collects formulas for $U_A$, a polynomial vector field with the same trajectories as $X_A$, the local behaviour of gradient curves at the points of $A$, and facts from plane topology. Section~\ref{sec:generic} proves Propositions~\ref{prop:generic} and~\ref{prop:realise} and discusses saddle connections. Section~\ref{sec:structure} proves Theorem~\ref{thm:structure}, Section~\ref{sec:crit} proves Theorem~\ref{thm:crit}(a)--(c), Section~\ref{sec:small} contains the proofs for $N\le2$ and two examples for $N=3$, and Section~\ref{sec:families} proves Theorem~\ref{thm:families} and Theorem~\ref{thm:crit}(d). Section~\ref{sec:sink} is about the Neumann problem and proves Theorem~\ref{thm:sink}; it does not depend on the rest of the paper. Section~\ref{sec:degree} proves Theorem~\ref{thm:degree} and Theorem~\ref{thm:small-degree}. Section~\ref{sec:three} treats three points and proves Theorems~\ref{thm:three} and~\ref{thm:small}(c), and Section~\ref{sec:pos} describes the positions of the critical points for $N=3$. Section~\ref{sec:numerics} reports numerical experiments, and Section~\ref{sec:open} lists open problems.
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -350,7 +417,7 @@ We use the following facts.
 \item[(P2)] A domain $D\subsetneq S^2$ homeomorphic to an open disc has connected boundary. Indeed, if $\phi$ is a homeomorphism of the unit disc onto $D$, then $\partial D$ is the intersection of the decreasing family of compact connected sets $\overline{\phi(\{r<|z|<1\})}$, $0<r<1$.
 \item[(P3)] \cite[Lemma~4.2.2]{Die17} An edge of a multigraph embedded in $S^2$ lies on the boundary of exactly two faces if it lies on a cycle, and on the boundary of exactly one face otherwise. Euler's formula $V-E+F=2$ holds for a connected multigraph embedded in $S^2$ with $V$ vertices, $E$ edges and $F$ faces~\cite[Theorem~4.2.9]{Die17}.
 \end{enumerate}
-The results cited in (P3) are stated in~\cite{Die17} for graphs in the plane whose edges are polygonal arcs. Multigraphs reduce to graphs by subdividing edges, a graph in $S^2$ that misses a point is a graph in the plane after a stereographic projection from that point, and the proofs use only the Jordan curve theorem and the local structure near interior points of edges and near vertices; they apply to the graphs considered here, whose edges are smooth away from their endpoints (compare~\cite[Section~2.4]{Iva3}). An edge $e$ is an isthmus if and only if it lies on no cycle. If $e$ is a smooth open arc, $q\in e$ and $\Delta$ is a small disc centred at $q$, then $\Delta\setminus e$ has two components; choosing them consistently along $e$, the faces containing them do not depend on $q$, and we call them the \emph{faces on the two sides of $e$}.
+The results cited in (P3) are stated in~\cite{Die17} for graphs in the plane whose edges are polygonal arcs. Multigraphs reduce to graphs by subdividing edges, a graph in $S^2$ that misses a point is a graph in the plane after a stereographic projection from that point, and the proofs use only the Jordan curve theorem and the local structure near interior points of edges and near vertices; they apply to the graphs considered here, whose edges are smooth away from their endpoints (compare~\cite[Section~3.4]{Iva3}). An edge $e$ is an isthmus if and only if it lies on no cycle. If $e$ is a smooth open arc, $q\in e$ and $\Delta$ is a small disc centred at $q$, then $\Delta\setminus e$ has two components; choosing them consistently along $e$, the faces containing them do not depend on $q$, and we call them the \emph{faces on the two sides of $e$}.
 
 \begin{lemma}\label{lem:cutedge}
 Let $e$ be an edge of a multigraph $\Gamma$ embedded in $S^2$, and assume that $e$ is a smooth open arc. Then $e$ is an isthmus of $\Gamma$ if and only if the faces on the two sides of $e$ coincide.
@@ -399,7 +466,7 @@ Let $\mathcal G\subset\Conf_N$ be the open set of configurations whose critical 
 Let $A_1\in C$, let $\gamma=\delta(A_1)=\sigma(A_1)$ and $q\in\gamma$. Choose a flow box $\mathcal B$ for $Y_{A_1}$ around $q$, a closed square in which the orbits are parallel segments entering through one side and leaving through the opposite side, such that $U_{A_1}<U_{A_1}(q)-\eta$ on the exit side for some $\eta>0$, and a compact real-analytic arc $\Sigma$ (for instance a short arc of a great circle), contained in the interior of $\mathcal B$, with $q$ in its relative interior and transversal to $Y_{A_1}$, that each of these segments crosses at most once and on which $U_{A_1}>U_{A_1}(q)-\eta/4$. By continuity, for $A$ in a small connected neighbourhood $\mathcal V_1\subset\mathcal V$ of $A_1$, the field $Y_A$ is transversal to $\Sigma$, the forward orbit of $Y_A$ through each point of $\Sigma$ leaves $\mathcal B$ through the exit side without meeting $\Sigma$ again, $U_A<U_A(q)-\eta/2$ on the exit side and $U_A>U_A(q)-\eta/2$ on $\Sigma$. Then an orbit of $Y_A$ crosses $\Sigma$ at most once: after crossing $\Sigma$ it leaves $\mathcal B$ through the exit side, and afterwards $U_A<U_A(q)-\eta/2$ along it. The local unstable manifold of $s(A)$ and the local stable manifold of $s'(A)$ depend real-analytically on $A$. This follows from~\cite[Remark~1 after Theorem~1.1]{CFL03}, applied to the time-one map of $Y_A$ (for the stable manifold) and to its inverse (for the unstable manifold); these maps are real-analytic in $(x,A)$, and before applying the result we use a real-analytic change of coordinates, depending on $A$, that moves the saddle to the origin and its eigenlines to the coordinate axes. Flowing for a bounded time, $\delta(A)$ and $\sigma(A)$ cross $\Sigma$ at points $u(A)$ and $v(A)$ that depend real-analytically on $A\in\mathcal V_1$, after shrinking $\mathcal V_1$. Let $\Delta(A)$ be the signed distance from $u(A)$ to $v(A)$ along $\Sigma$. Since $\delta(A)$ and $\sigma(A)$ are single orbits and an orbit crosses $\Sigma$ at most once, $A\in C\cap\mathcal V_1$ if and only if $\Delta(A)=0$. If $\Delta$ vanished identically on $\mathcal V_1$, then $\delta(A)=\sigma(A)$ for all $A$ in the connected open set $\mathcal V_1$, contrary to Conjecture~\ref{conj:P} applied to $\mathcal W=\mathcal V_1$. So $\Delta$ is a nonzero real-analytic function on the connected set $\mathcal V_1$, and its zero set $C\cap\mathcal V_1$ is null. By Lindel\"of's theorem countably many such sets $\mathcal V_1$ cover $C$, so $C$ is null.
 \end{proof}
 
-For $N=3$, Conjecture~\ref{conj:P} holds, and almost every configuration is Morse--Smale without any hypothesis (Theorem~\ref{thm:P3}); the proof uses the explicit description of the critical points in Section~\ref{sec:three}. For $N\ge4$ we do not know how to prove Conjecture~\ref{conj:P}. The first variation of $\Delta$ under motions of the points of $A$ is a Melnikov-type integral along the connecting orbit; since $A$ moves in a finite-dimensional space, it gives only finitely many linear conditions, and we have not been able to show that they cannot all vanish. Without Conjecture~\ref{conj:P}, the skeleton of a configuration that is not Morse--Smale is not defined in this paper, and Question~12.6 is answered here for Morse--Smale configurations only; by Proposition~\ref{prop:realise} this does not affect which types occur with positive probability among Morse--Smale configurations.
+For $N=3$ almost every configuration is Morse--Smale by Theorem~\ref{thm:small}(c). In particular Conjecture~\ref{conj:P} holds for $N=3$, because a nonempty open set $\mathcal W$ contains a Morse--Smale configuration. For $N\ge4$ we do not know how to prove Conjecture~\ref{conj:P}. The first variation of $\Delta$ under motions of the points of $A$ is a Melnikov-type integral along the connecting orbit; since $A$ moves in a finite-dimensional space, it gives only finitely many linear conditions, and we have not been able to show that they cannot all vanish. The skeleton of a configuration that is not Morse--Smale is not defined in this paper, and for $N\ge4$ our results on the types of skeletons concern Morse--Smale configurations only; by Proposition~\ref{prop:realise} this does not affect which types occur with positive probability among Morse--Smale configurations.
 
 \section{Proof of the structure theorem}\label{sec:structure}
 
@@ -488,17 +555,16 @@ Suppose first that $\{j_1(s),j_2(s)\}=\{j_1(t),j_2(t)\}=\{i,i'\}$ with $i\ne i'$
 
 Conversely, suppose that $K-e_s-e_t$ is disconnected, so that $e_t$ is an isthmus of the connected graph $K-e_s$. The faces of $K-e_s$ are the components of $(S^2\setminus K)\cup e_s$. The set $F=B(a_{j_1(s)})\cup e_s\cup B(a_{j_2(s)})$ is open by Lemma~\ref{lem:sides}(b) and connected, so the faces of $K-e_s$ are $F$ and the basins $B(a_c)$ with $c\notin\{j_1(s),j_2(s)\}$. The faces of $K-e_s$ on the two sides of $e_t$ are the faces containing $B(a_{j_1(t)})$ and $B(a_{j_2(t)})$, and by Lemma~\ref{lem:cutedge} they coincide. As $j_1(t)\ne j_2(t)$, both basins must lie in $F$, that is, $\{j_1(t),j_2(t)\}=\{j_1(s),j_2(s)\}$.
 
-\emph{(e)} Since $\deg m=1$, exactly one ascending separatrix of $s$ starts at $m$; call it $\sigma$, and let $\sigma'$ be the other one, which starts at a vertex $m'\ne m$. Deleting $e_s$ leaves $\{m\}$ as a component, so $e_s$ is an isthmus, and by (d) $j_1(s)=j_2(s)=:i$. The set $J=\delta(s)\cup\{a_i\}$ is a Jordan curve by Lemma~\ref{lem:graph}(c), and $J\cap K=\{s\}$. As in the proof of (d), $\sigma$ and $\sigma'$ lie in different components of $S^2\setminus J$; let $D$ be the one containing $\sigma\cup\{m\}$. Since $K$ is connected and $e_s$ is an isthmus, $K-e_s$ has exactly two components, $\{m\}$ and a connected set $K''\ni m'$. As $K''\cap J=\emptyset$ and $m'\notin\overline D$, we get $K''\cap D=\emptyset$, hence $D\cap K=\sigma\cup\{m\}$.
-
-The multigraph $\Gamma=J\cup\sigma\cup\{m\}$, with vertices $s,a_i,m$ and edges $\delta_1(s),\delta_2(s),\sigma$, is connected and embedded in $S^2$, so by Euler's formula (P3) it has $2-3+3=2$ faces. One of them is the component $S^2\setminus\overline D$ of $S^2\setminus J$, so the other is $D\setminus(\sigma\cup\{m\})$, which is therefore connected. It is disjoint from $K$, so it lies in one basin, and by Lemma~\ref{lem:sides}(a) its points close to $s$ lie in $B(a_{j_1(s)})\cup B(a_{j_2(s)})=B(a_i)$. Hence $D\setminus(\sigma\cup\{m\})\subset B(a_i)$. A point $a_k\in D$ would lie in $B(a_i)$, so $k=i$; but $a_i\in J$. Thus $D\cap A=\emptyset$.
-
-For the area, choose a chart with $a_i=0$, and for small $\eps>0$ let $D_\eps=\{|z|\le\eps\}\subset D_i$, with $D_i$ as in Lemma~\ref{lem:trap}. The final arcs of $\delta_1(s)$ and $\delta_2(s)$ in $D_\eps$ are gradient curves arriving at $0$ in two distinct directions (Lemma~\ref{lem:trap}(b)), and they cut $D_\eps\setminus\{0\}$ into two open sectors, each a union of final arcs of gradient curves. By (P1), applied at a point of $\delta_1(s)$, the two sectors lie in different components of $S^2\setminus J$; so exactly one of them, $\Sigma_\eps$, lies in $D$, and $D\cap D_\eps=\Sigma_\eps$. The directions of arrival of the gradient curves in $\Sigma_\eps$ form an open arc of the circle of directions, independent of $\eps$, between the directions of $\delta_1(s)$ and $\delta_2(s)$; its length is the angle $\theta\in(0,2\pi)$ of the statement. The domain $\Omega_\eps=D\setminus D_\eps$ is bounded by the piecewise smooth Jordan curve formed by $J\setminus\intr D_\eps$, which is smooth through $s$ by Lemma~\ref{lem:limits}(c), and the arc $C_\eps=\partial D_\eps\cap\overline{\Sigma_\eps}$. The function $U$ is smooth on $\overline{\Omega_\eps}$, since $\overline{D}\cap A=\{a_i\}$. On $J\setminus\{s,a_i\}$ the gradient of $U$ is tangent to $J$, so the flux of $\nabla U$ through $J\setminus\intr D_\eps$ vanishes. On $C_\eps$ the outer normal of $\Omega_\eps$ points towards $0$, and by the conformal invariance of the flux and $U=\log|z|+h$ the flux through $C_\eps$ equals $-\int_{C_\eps}(\eps^{-1}+O(1))\eps\,d\phi=-\theta_\eps+O(\eps)$, where $\theta_\eps$ is the angular length of $C_\eps$. The endpoints of $C_\eps$ are the points where $\delta_1(s)$ and $\delta_2(s)$ cross $\partial D_\eps$, whose arguments converge to the directions of arrival; hence $\theta_\eps\to\theta$. Green's formula and $\Delta_SU=-N/2$ give $-\frac N2\Area(\Omega_\eps)=-\theta_\eps+O(\eps)$, and letting $\eps\to0$ we get $\Area(D)=2\theta/N$.
-
-\emph{(f)} Let $C=\overline{e_s}=e_s\cup\{m\}$, a Jordan curve, and let $\Omega$ be a component of $S^2\setminus C$. Since $C$ consists of two gradient curves and two critical points, $\Omega$ is invariant under the flow $\Phi_t$ of $X_A$. Suppose that $\Omega\cap A=\emptyset$. Then $\overline\Omega\cap A=\emptyset$, as $C\cap A=\emptyset$, so $X_A$ is smooth on the compact set $\overline\Omega$ and $\Phi_t$ is defined on $\Omega$ for all $t\ge0$. It maps $\Omega$ injectively into $\Omega$, and by Liouville's formula and $\operatorname{div}_SX_A=N/2$ it multiplies areas by $e^{Nt/2}$. Hence $\Area(\Omega)\ge\Area(\Phi_t(\Omega))=e^{Nt/2}\Area(\Omega)$ for all $t>0$, which is impossible since $0<\Area(\Omega)<\infty$. So both components of $S^2\setminus C$ contain points of $A$.
+\emph{(e)} Let $C=\overline{e_s}=e_s\cup\{m\}$, a Jordan curve, and let $\Omega$ be a component of $S^2\setminus C$. Since $C$ consists of two gradient curves and two critical points, $\Omega$ is invariant under the flow $\Phi_t$ of $X_A$. Suppose that $\Omega\cap A=\emptyset$. Then $\overline\Omega\cap A=\emptyset$, as $C\cap A=\emptyset$, so $X_A$ is smooth on the compact set $\overline\Omega$ and $\Phi_t$ is defined on $\Omega$ for all $t\ge0$. It maps $\Omega$ injectively into $\Omega$, and by Liouville's formula and $\operatorname{div}_SX_A=N/2$ it multiplies areas by $e^{Nt/2}$. Hence $\Area(\Omega)\ge\Area(\Phi_t(\Omega))=e^{Nt/2}\Area(\Omega)$ for all $t>0$, which is impossible since $0<\Area(\Omega)<\infty$. So both components of $S^2\setminus C$ contain points of $A$.
 
 If $\deg m=2$, both ends of edges at $m$ belong to the loop $e_s$, so every other edge has both endpoints different from $m$. Then $C$ and the union of the other vertices and closed edges are disjoint closed sets whose union is $K$; as $K$ is connected and every vertex has degree at least $1$, there are no other vertices or edges. So $K=C$, $M=S=1$, and $N=S-M+2=2$ by (a).
 
 If $\deg m=3$, the third end at $m$ belongs to an edge $e_t$, $t\ne s$, which is not a loop. A cycle through $e_t$ would pass through $m$ and use a second end at $m$ belonging to an edge different from $e_t$ and joining $m$ to another vertex; the only other ends at $m$ belong to the loop $e_s$. Hence $e_t$ lies on no cycle and is an isthmus. \qed
+
+
+\begin{remark}\label{rem:jordan}
+Let $A$ be Morse--Smale and let $C\subset K_A$ be a Jordan curve formed by closed edges, for example a loop. Each basin is connected and disjoint from $C$, so it lies in the component of $S^2\setminus C$ that contains its point of $A$, and $K_A$ has zero area. By Theorem~\ref{thm:structure}(b),(c), each component of $S^2\setminus C$ has area $4\pi k/N$, where $k\ge1$ is the number of points of $A$ in it (Theorem~\ref{thm:structure}(e) gives $k\ge1$ for loops). For $N=3$ a loop therefore bounds a disc of area $4\pi/3$ containing exactly one point of $A$.
+\end{remark}
 
 \section{Critical points}\label{sec:crit}
 
@@ -619,7 +685,7 @@ Let $C$ be as in Lemma~\ref{lem:sym}(c), and let $\alpha\subset C$ be an open ar
 By Lemma~\ref{lem:sym}(c) each $\alpha_k$ is a single gradient curve, along which $U_A$ is strictly monotone. In case (i), $U_A\to-\infty$ at the endpoint of $\alpha_k$ in $A$, so $U_A$ decreases from $s$ towards that endpoint; thus $\alpha_k$ converges to $s$ as $t\to-\infty$, so it is a descending separatrix of $s$, and it reaches the endpoint. In case (ii), $U_A<U_A(m)$ near the endpoint $m$ of $\alpha_k$, a strict local maximum, so $U_A$ increases from $s$ towards $m$; thus $\alpha_k$ converges to $s$ as $t\to+\infty$ and to $m$ as $t\to-\infty$. In both cases $\alpha_1\ne\alpha_2$, and $s$ has exactly two separatrices of each kind.
 \end{proof}
 
-\subsection{Proof of Theorem~\ref{thm:small}}
+\subsection{Proof of Theorem~\ref{thm:small}\textup{(a)} and~\textup{(b)}}
 
 \emph{(a)} Let $N=1$ and rotate so that $a_1=0$. By Lemma~\ref{lem:formulas}(a), $2\partial_zU_A=\frac1z-\frac{\bar z}{1+|z|^2}=\frac{1}{z(1+|z|^2)}\ne0$ on $\C\setminus\{0\}$, and in the chart $w=1/z$ we have $U_A=-\frac12\log(1+|w|^2)+C$, which has a nondegenerate maximum at $w=0$. So the only critical point is the antipode of $a_1$, a nondegenerate maximum; there is no saddle, $A$ is Morse--Smale, and $K_A$ is a single vertex.
 
@@ -627,9 +693,10 @@ By Lemma~\ref{lem:sym}(c) each $\alpha_k$ is a single gradient curve, along whic
 \[
 U_A=\log|1-r^2w^2|-\log(1+|w|^2)+C=-(1+r^2)\xi^2-(1-r^2)\eta^2+O(|w|^4)+C,
 \]
-a nondegenerate maximum. With one saddle there is no saddle connection, so $A$ is Morse--Smale with $M=S=1$, and $K_A$ is one vertex with one edge, which is a loop. (In fact $K_A$ is the imaginary great circle, by Lemma~\ref{lem:arc}(ii) applied to the mirror circle $i\Rhat$ of $z\mapsto-\bar z$.) By Proposition~\ref{prop:realise}, $\cT_2$ consists of this type.
+a nondegenerate maximum. With one saddle there is no saddle connection, so $A$ is Morse--Smale with $M=S=1$, and $K_A$ is one vertex with one edge, which is a loop. (In fact $K_A$ is the imaginary great circle, by Lemma~\ref{lem:arc}(ii) applied to the mirror circle $i\Rhat$ of $z\mapsto-\bar z$.) By Proposition~\ref{prop:realise}, $\cT_2$ consists of this type. \qed
 
-\emph{(c), the family.} Let $N=3$ and $A_t=\{t,-t,\infty\}$ with $t>0$, so that $p=z^2-t^2$, $Np-zp'=z^2-3t^2$ and
+\subsection{Two types for three points}\label{sec:twotypes}
+We show that the figure-eight and the theta graph belong to $\cT_3$. Let $N=3$ and $A_t=\{t,-t,\infty\}$ with $t>0$, so that $p=z^2-t^2$, $Np-zp'=z^2-3t^2$ and
 \[
 R(z)=\frac{2z}{z^2-3t^2},\qquad R'(z)=-\frac{2z^2+6t^2}{(z^2-3t^2)^2}.
 \]
@@ -644,21 +711,22 @@ If $t^2>2/3$, then $M=1$ and $S=2$, and $K_{A_t}$ is one vertex with two loops. 
 
 If $t^2<2/3$, the ascending separatrices of $0$ are the arcs $(0,iy_0)$ and $(-iy_0,0)$ of $i\Rhat$, by Lemma~\ref{lem:arc}(ii), since these arcs contain no other critical point. The ascending separatrices of $x_0$ cross $\Rhat$ transversally at $x_0$ (Lemma~\ref{lem:limits}(c)), so one of them enters the upper half-plane and the other the lower one. These half-planes are invariant (Lemma~\ref{lem:sym}(c)) and contain the maxima $iy_0$ and $-iy_0$, respectively, so by (M2) the separatrices start at $iy_0$ and at $-iy_0$. The same holds for $-x_0$. Hence $K_{A_t}$ has two vertices $\pm iy_0$ joined by three edges: it is the theta graph. By Proposition~\ref{prop:realise}, both types belong to $\cT_3$.
 
-\emph{(c), the six maps.} Let $A$ be a Morse--Smale configuration of three points. By Theorem~\ref{thm:crit}(c) and Theorem~\ref{thm:structure}(a),(b), $K_A$ is a connected multigraph embedded in $S^2$ with $M\le2$ vertices, $S=M+1$ edges and three faces, each a disc; so it is determined by its rotation system. If $M=1$, it is the figure-eight, as above. If $M=2$, with vertices $u,v$, then the edges joining $u$ to $v$ number $k\in\{1,2,3\}$, and the remaining $3-k$ edges are loops. The corners of the faces at a vertex correspond to the pairs of consecutive darts in the cyclic order there, and adding a loop or a pendant edge inside a face, attached at a corner, amounts to inserting its darts in the cyclic order between the two darts of that corner. So a map obtained in this way is determined by the smaller map and the corner. The smaller maps below are identified by Euler's formula.
+\subsection{The six maps}\label{sec:sixmaps}
+We show that the skeleton of a Morse--Smale configuration of three points is one of the six maps in Figure~\ref{fig:six}. This is not used in the proof of Theorem~\ref{thm:small}(c). Let $A$ be a Morse--Smale configuration of three points. By Theorem~\ref{thm:crit}(c) and Theorem~\ref{thm:structure}(a),(b), $K_A$ is a connected multigraph embedded in $S^2$ with $M\le2$ vertices, $S=M+1$ edges and three faces, each a disc; so it is determined by its rotation system. If $M=1$, it is the figure-eight, as above. If $M=2$, with vertices $u,v$, then the edges joining $u$ to $v$ number $k\in\{1,2,3\}$, and the remaining $3-k$ edges are loops. The corners of the faces at a vertex correspond to the pairs of consecutive darts in the cyclic order there, and adding a loop or a pendant edge inside a face, attached at a corner, amounts to inserting its darts in the cyclic order between the two darts of that corner. So a map obtained in this way is determined by the smaller map and the corner. The smaller maps below are identified by Euler's formula.
 \begin{itemize}
 \item $k=3$: of the two rotation systems of three edges joining $u$ and $v$, only that of the plane theta graph has three faces.
 \item $k=2$ with a loop at $u$: removing the loop leaves the digon, whose two faces each have one corner at $u$ and are exchanged by a reflection that fixes $u$ and $v$ and preserves the digon. The loop lies in one of these faces and is attached at its corner at $u$; this is the digon with a loop.
 \item $k=1$ with one loop at each vertex: removing the loops leaves a single edge, with one face; this is the dumbbell.
 \item $k=1$ with two loops at $u$: removing $v$ and the edge $uv$ leaves a connected map with one vertex, two edges and three faces, which is the figure-eight. The vertex $v$ and the edge $uv$ lie in one face of it. If this face is the one bounded by both loops, it has two corners at $u$, which are exchanged by a reflection that preserves each loop; if it is bounded by one loop, it has one corner. This gives maps (5) and (6) of Figure~\ref{fig:six}, which are distinct since their faces are bounded by closed walks of lengths $1,1,4$ and $1,2,3$, respectively.
 \end{itemize}
-This gives the six maps of Figure~\ref{fig:six}. In map (3) the two edges joining $u$ and $v$ form an edge cut and neither is an isthmus, so by Theorem~\ref{thm:structure}(d) the zero graph has a pair of parallel edges; maps (4)--(6) have an isthmus, hence a loop saddle. \qed
+This gives the six maps of Figure~\ref{fig:six}. In map (3) the two edges joining $u$ and $v$ form an edge cut and neither is an isthmus, so by Theorem~\ref{thm:structure}(d) the zero graph has a pair of parallel edges; maps (4)--(6) have an isthmus, hence a loop saddle.
 
 \section{Families}\label{sec:families}
 
 We prove Theorem~\ref{thm:families} and the remaining part of Theorem~\ref{thm:crit}(d). Throughout, $\omega_n=e^{2\pi i/n}$. We use that a local maximum $m$ is a hyperbolic source of $Y_A$ whose linear part is symmetric and positive definite in a conformal chart centred at $m$ (Lemma~\ref{lem:Y}(b)); hence $\frac{d}{dt}|z|^2>0$ along $Y_A$ for small $z\ne0$, and every ascending separatrix starting at $m$ crosses each small circle centred at $m$ exactly once.
 
 \subsection{Dipoles}
-Let $N\ge3$, $r>0$ and $A=\{r\omega_N^k:0\le k<N\}$. Then $p=z^N-r^N$, $Np-zp'=-Nr^N$ and $R(z)=-z^{N-1}/r^N$. The equation $\bar z=R(z)$ has the solution $z=0$, with $R'(0)=0$, and, for $z=\rho e^{i\phi}\ne0$, it reads $\rho^{N-2}=r^N$ and $e^{iN\phi}=-1$; this gives $N$ points $s_k=\rho_*e^{i\pi(2k+1)/N}$, $\rho_*=r^{N/(N-2)}$, with $|R'(s_k)|=(N-1)\rho_*^{N-2}r^{-N}=N-1>1$. Since $\sum_ia_i=0$, $\infty$ is also critical; the rotation $z\mapsto1/z$ maps $A$ to the configuration of the same form with $r$ replaced by $1/r$ and $\infty$ to $0$, so $\infty$ is a nondegenerate maximum as well. Thus the critical points are the maxima $0,\infty$ and the saddles $s_0,\dots,s_{N-1}$, all nondegenerate (Lemma~\ref{lem:hess}).
+For equally spaced points on the equator the following description of the skeleton is due to Tyurin \cite[Section~3]{Tyu15}. Let $N\ge3$, $r>0$ and $A=\{r\omega_N^k:0\le k<N\}$. Then $p=z^N-r^N$, $Np-zp'=-Nr^N$ and $R(z)=-z^{N-1}/r^N$. The equation $\bar z=R(z)$ has the solution $z=0$, with $R'(0)=0$, and, for $z=\rho e^{i\phi}\ne0$, it reads $\rho^{N-2}=r^N$ and $e^{iN\phi}=-1$; this gives $N$ points $s_k=\rho_*e^{i\pi(2k+1)/N}$, $\rho_*=r^{N/(N-2)}$, with $|R'(s_k)|=(N-1)\rho_*^{N-2}r^{-N}=N-1>1$. Since $\sum_ia_i=0$, $\infty$ is also critical; the rotation $z\mapsto1/z$ maps $A$ to the configuration of the same form with $r$ replaced by $1/r$ and $\infty$ to $0$, so $\infty$ is a nondegenerate maximum as well. Thus the critical points are the maxima $0,\infty$ and the saddles $s_0,\dots,s_{N-1}$, all nondegenerate (Lemma~\ref{lem:hess}).
 
 The reflection $z\mapsto\omega_N^{2k+1}\bar z$ preserves $A$, and its mirror circle contains the half-meridian $L_k$ from $0$ to $\infty$ through $s_k$. The open arcs $(0,s_k)$ and $(s_k,\infty)$ of $L_k$ contain no critical point, so by Lemma~\ref{lem:arc}(ii) they are the ascending separatrices of $s_k$, and $\overline{e_{s_k}}=L_k$. The open sector between $L_{k-1}$ and $L_k$ is bounded by invariant curves, so it is invariant, and it contains exactly one point of $A$, namely $r\omega_N^k$. A descending separatrix of $s_k$ enters one of the two sectors adjacent to $L_k$ (it crosses $L_k$ transversally) and stays there. It cannot converge to a saddle, since the ascending separatrices of all saddles lie on the half-meridians; so by Lemma~\ref{lem:limits}(b) it reaches the point of $A$ in its sector. Hence $A$ is Morse--Smale, $K_A=L_0\cup\dots\cup L_{N-1}$ is the dipole $D_N$, and $G_A$ is the cycle $a_0a_1\cdots a_{N-1}a_0$ with $a_k=r\omega_N^k$. This proves Theorem~\ref{thm:families}(a).
 
@@ -706,9 +774,495 @@ Let $N\ge3$, let $b_1<\dots<b_N$ be real numbers with $\sum_ib_i\ne0$, and let $
 
 Let $\Delta$ be a small closed disc centred at $m$ such that each $\gamma_k$ crosses $\partial\Delta$ exactly once, at a point $c_k$, and $\partial\Delta$ meets $\Rhat$ at two points $\ell$ and $\varrho'$, where $\ell$ lies on the side of $m$ from which $\eps b_1$ is reached without passing the other points of $A_\eps$. For each $k$, the multigraph $\Theta_k=\Rhat\cup\gamma_k$ has two vertices $m,s_k$ and three edges, so it has three faces by (P3): the lower half-plane and two faces $P_k^L,P_k^R$ in $H_+$, where the boundary of $P_k^L$ consists of $\gamma_k$ and the arc of $\Rhat$ from $s_k$ to $m$ through $\eps b_1$, and that of $P_k^R$ of $\gamma_k$ and the arc through $\eps b_N$. For $j>k$, $\gamma_j\setminus\{m\}$ is connected, disjoint from $\Theta_k$ except at $s_j$, and $s_j$ lies on the second arc, so $\gamma_j\setminus\{m,s_j\}\subset P_k^R$; similarly $\gamma_j\setminus\{m,s_j\}\subset P_k^L$ for $j<k$. The open arc of $\partial\Delta\cap H_+$ from $\ell$ to $c_k$ is connected, disjoint from $\Theta_k$ and adjacent to $\ell$, so it lies in $P_k^L$; the arc from $c_k$ to $\varrho'$ lies in $P_k^R$. Hence $c_1,\dots,c_{N-1}$ appear in this order on $\partial\Delta\cap H_+$ from $\ell$ to $\varrho'$, and by symmetry $\bar c_1,\dots,\bar c_{N-1}$ appear in this order on the lower arc from $\ell$ to $\varrho'$. So the cyclic order at $m$ is $c_1,\dots,c_{N-1},\bar c_{N-1},\dots,\bar c_1$, and the ends $c_k,\bar c_k$ of $C_k$ are separated, on the side of $\ell$, exactly by the ends of $C_1,\dots,C_{k-1}$. This is the nested bouquet, which proves Theorem~\ref{thm:families}(d).
 
-\section{Three points}\label{sec:three}
+\section{The Neumann problem with one sink}\label{sec:sink}
 
-This section proves Theorem~\ref{thm:three}. Section~\ref{sec:laguerre} holds for every $N$; from Section~\ref{sec:ball} on, $N=3$.
+Let $\DD=\{|\zeta|<1\}$ and $\TT=\partial\DD$, and let $dA$ be the Euclidean area measure of the plane. For a meromorphic function $\psi$ in $\DD$ put
+\begin{equation}\label{eq:rho}
+\rho_\psi=\frac{|\psi'|^2}{(1+|\psi|^2)^2} .
+\end{equation}
+This is a smooth function, also at the poles of $\psi$, since it does not change if $\psi$ is replaced by $1/\psi$; and $4\rho_\psi\,dA$ is the pull-back of the area measure of $S^2$ under $\psi$. In this section $D\subset S^2$ is a simply connected domain whose complement contains more than one point, $\Phi:\DD\to D$ is a conformal bijection, written in the chart as a meromorphic function, $\varrho=4\rho_\Phi$, $s_0\in\TT$ and $k>0$. So $\int_\DD\varrho\,dA=\Area(D)$.
+
+\subsection{An inequality for meromorphic functions}
+
+\begin{proposition}\label{prop:ineq}
+Let $\psi$ be a nonconstant meromorphic function in $\DD$ with $\int_\DD\rho_\psi\,dA\le\frac\pi2$. Then
+\begin{equation}\label{eq:ineq}
+\Bigl|\int_\DD\Bigl(\frac1\eta+\bar\eta\Bigr)\rho_\psi(\eta)\,dA(\eta)\Bigr|<2\int_\DD\rho_\psi\,dA .
+\end{equation}
+\end{proposition}
+
+The hypothesis says that the image of $\psi$, counted with multiplicity, has at most the area $2\pi$ of a hemisphere. The proof uses that $4\rho_\psi$ is the Laplacian of $\log(1+|\psi|^2)$, a function that may be changed by harmonic functions: we multiply $(1,\psi)$ by an outer function such that the product has norm one on $\TT$, and compare Taylor coefficients.
+
+\begin{proof}
+\emph{Step 1: normalisation.} Write $\psi=g_1/g_0$ with holomorphic functions $g_0,g_1$ in $\DD$ without common zeros, and let $L=\log(|g_0|^2+|g_1|^2)\in C^\infty(\DD)$. Then $\frac14\Delta L=|g_0g_1'-g_1g_0'|^2(|g_0|^2+|g_1|^2)^{-2}=\rho_\psi$. Fix $0<r<1$. The function $\theta\mapsto-\frac12L(re^{i\theta})$ is real-analytic, so it is the real part on $\TT$ of a function $H$ that is holomorphic in a neighbourhood of $\overline\DD$. Put
+\[
+F(\eta)=e^{H(\eta)}\bigl(g_0(r\eta),g_1(r\eta)\bigr)=\sum_{n\ge0}f_n\eta^n,\qquad f_n\in\C^2 ,
+\]
+and let $\ip ab=a_1\bar b_1+a_2\bar b_2$ and $\|a\|^2=\ip aa$ for $a,b\in\C^2$. Since $\log\|F(\eta)\|^2=L(r\eta)+2\Re H(\eta)$, we have
+\[
+\|F\|=1\ \text{on }\TT,\qquad F\ne0\ \text{on }\overline\DD,\qquad\tfrac14\Delta\log\|F\|^2=\rho_r\ \text{in }\DD,\qquad\rho_r(\eta)=r^2\rho_\psi(r\eta).
+\]
+Comparing the Fourier coefficients in $\|F(e^{i\theta})\|^2=1$ we get
+\begin{equation}\label{eq:unitary}
+\sum_{n\ge0}\|f_n\|^2=1,\qquad\sum_{n\ge0}\ip{f_{n+1}}{f_n}=0 .
+\end{equation}
+Let $P=1-\|f_0\|^2=\sum_{n\ge1}\|f_n\|^2$. Then $P>0$, since otherwise $F$, and hence $\psi$, would be constant.
+
+\emph{Step 2: two formulas.} Let $\lambda=\frac1\pi\int_\DD\rho_r\,dA$, $\mathcal M=\frac1\pi\int_\DD(\frac1\eta+\bar\eta)\rho_r\,dA$ and $\beta=\ip{f_1}{f_0}/\|f_0\|^2$. We claim that
+\begin{equation}\label{eq:two}
+\lambda=\sum_{n\ge1}n\|f_n\|^2,\qquad\mathcal M=2\sum_{n\ge1}n\ip{f_{n+1}}{f_n}-\beta .
+\end{equation}
+Let $B=\log\|F\|^2$. On $\TT$ we have $B=0$ and $\partial_nB=\partial_n\|F\|^2=\sum_{n,m\ge0}(n+m)\ip{f_n}{f_m}e^{i(n-m)\theta}$. The first formula follows from $\pi\lambda=\frac14\int_\TT\partial_nB\,ds$. The function $\kappa(\eta)=\frac1\eta+\bar\eta$ is harmonic in $\DD\setminus\{0\}$, and $\kappa=2e^{-i\theta}$ on $\TT$. By Green's formula in $\{\eps<|\eta|<1\}$,
+\[
+\pi\mathcal M=\frac14\int_\TT2e^{-i\theta}\partial_nB\,ds-\lim_{\eps\to0}\frac14\int_{|\eta|=\eps}\bigl(\kappa\,\partial_{|\eta|}B-B\,\partial_{|\eta|}\kappa\bigr)ds .
+\]
+The first term is $\pi\sum_{m\ge0}(2m+1)\ip{f_{m+1}}{f_m}$, which equals $2\pi\sum_{m\ge1}m\ip{f_{m+1}}{f_m}$ by~\eqref{eq:unitary}. Near $0$ we have $B(\eta)=B(0)+2\Re(\beta\eta)+O(|\eta|^2)$, and on $|\eta|=\eps$ we have $\kappa=\eps^{-1}e^{-i\theta}+O(\eps)$ and $\partial_{|\eta|}\kappa=-\eps^{-2}e^{-i\theta}+O(1)$. So $\int\kappa\,\partial_{|\eta|}B\,ds$ and $-\int B\,\partial_{|\eta|}\kappa\,ds$ both tend to $\int_0^{2\pi}2\Re(\beta e^{i\theta})e^{-i\theta}d\theta=2\pi\beta$, and the second term is $-\pi\beta$. This proves~\eqref{eq:two}.
+
+\emph{Step 3: the estimate.} Suppose that $\lambda\le\frac12$. We show that
+\begin{equation}\label{eq:delta}
+2\lambda-|\mathcal M|\ge\delta(P),\qquad\delta(P)=2-\sqrt{1-2P}-\sqrt{\frac{1+P}{1-P}} .
+\end{equation}
+First, $P\le\sum_{n\ge1}n\|f_n\|^2=\lambda\le\frac12$. By the Cauchy--Schwarz inequality and $\sum_{n\ge1}n\|f_{n+1}\|^2=\sum_{n\ge1}(n-1)\|f_n\|^2=\lambda-P$,
+\[
+\Bigl|\sum_{n\ge1}n\ip{f_{n+1}}{f_n}\Bigr|\le\sqrt{\lambda(\lambda-P)} .
+\]
+Secondly, by~\eqref{eq:unitary}, $\ip{f_1}{f_0}=-\sum_{n\ge1}\ip{f_{n+1}}{f_n}$ has modulus at most $\frac12\sum_{n\ge1}(\|f_{n+1}\|^2+\|f_n\|^2)=P-\frac12\|f_1\|^2$, and $\|f_1\|\ge|\ip{f_1}{f_0}|/\|f_0\|$. Since $|\ip{f_1}{f_0}|=(1-P)|\beta|$, this gives $(1-P)|\beta|\le P-\frac12(1-P)|\beta|^2$, that is, $(1+|\beta|)^2\le\frac{1+P}{1-P}$. With~\eqref{eq:two} we obtain
+\[
+2\lambda-|\mathcal M|\ge2\lambda-2\sqrt{\lambda(\lambda-P)}+1-\sqrt{\frac{1+P}{1-P}} .
+\]
+Here $2\lambda-2\sqrt{\lambda(\lambda-P)}=2P/(1+\sqrt{1-P/\lambda})$ is a decreasing function of $\lambda$, so it is at least its value $1-\sqrt{1-2P}$ at $\lambda=\frac12$. This is~\eqref{eq:delta}.
+
+The function $\delta$ is increasing on $[0,\frac12]$, because $\delta'(P)=(1-2P)^{-1/2}-(1-P)^{-3/2}(1+P)^{-1/2}$ and $(1-P)^3(1+P)=1-2P+2P^3-P^4>1-2P$ for $0<P<1$. Since $\delta(0)=0$, it is positive on $(0,\frac12]$.
+
+\emph{Step 4: $r\to1$.} Now we write $\lambda_r$, $\mathcal M_r$ and $P_r$. Since $\pi\lambda_r=\int_{|\eta|<r}\rho_\psi\,dA\le\frac\pi2$, we have $2\lambda_r-|\mathcal M_r|\ge\delta(P_r)$. Moreover
+\[
+1-P_r=\|F(0)\|^2=\exp\Bigl(L(0)-\frac1{2\pi}\int_0^{2\pi}L(re^{i\theta})\,d\theta\Bigr),
+\]
+and $L$ is subharmonic, so $P_r$ does not decrease with $r$. Hence $2\lambda_r-|\mathcal M_r|\ge\delta(P_{1/2})>0$ for $\frac12\le r<1$. As $r\to1$, $\pi\lambda_r\to\int_\DD\rho_\psi\,dA$ and $\pi\mathcal M_r=\int_{|\zeta|<r}(\frac r\zeta+\frac{\bar\zeta}r)\rho_\psi(\zeta)\,dA(\zeta)\to\int_\DD(\frac1\zeta+\bar\zeta)\rho_\psi\,dA$ by dominated convergence. This proves~\eqref{eq:ineq}.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:sink}}
+For $\zeta,w\in\DD$ put
+\begin{equation}\label{eq:kernel}
+G(\zeta,w)=-\frac1{2\pi}\bigl(\log|\zeta-w|+\log|1-\bar w\zeta|\bigr)+\frac1\pi\log|\zeta-s_0| .
+\end{equation}
+
+\begin{lemma}\label{lem:kernel}
+There is an absolute constant $C$ such that $\int_\DD\bigl(|G(\zeta,w)|+|\nabla_\zeta G(\zeta,w)|\bigr)\,dA(\zeta)\le C$ for all $w\in\DD$. Moreover
+\[
+\int_\DD\nabla_\zeta G(\zeta,w)\cdot\nabla\eta(\zeta)\,dA(\zeta)=\eta(w)-\eta(s_0)\qquad(w\in\DD,\ \eta\in C^1(\overline\DD)).
+\]
+\end{lemma}
+
+\begin{proof}
+Since $|1-\bar w\zeta|^2-|\zeta-w|^2=(1-|\zeta|^2)(1-|w|^2)\ge0$, we have $|\zeta-w|\le|1-\bar w\zeta|\le2$. Hence $|\log|1-\bar w\zeta||\le\log2+|\log|\zeta-w||$ and $|\nabla_\zeta\log|1-\bar w\zeta||=|w|/|1-\bar w\zeta|\le1/|\zeta-w|$. The integrals of $|\zeta-p|^{-1}$ and of $|\log|\zeta-p||$ over $\DD$ are bounded uniformly in $p\in\overline\DD$; this proves the first claim. For $|\zeta|=1$ we have $\bar w\zeta/(1-\bar w\zeta)=\bar w/(\bar\zeta-\bar w)$, so the outward normal derivative of $E=\log|\zeta-w|+\log|1-\bar w\zeta|$ is $\Re\frac\zeta{\zeta-w}-\Re\frac{\bar w}{\bar\zeta-\bar w}=1$. Green's formula gives $\int_\DD\nabla E\cdot\nabla\eta\,dA=\int_\TT\eta\,ds-2\pi\eta(w)$. The normal derivative of $\log|\zeta-s_0|$ on $\TT\setminus\{s_0\}$ is $\Re\frac\zeta{\zeta-s_0}=\frac12$. In $\DD\setminus\overline{D(s_0,\eps)}$ there is an additional boundary arc of length $(\pi+o(1))\eps$, on which the normal derivative is $-1/\eps$; so $\int_\DD\nabla\log|\zeta-s_0|\cdot\nabla\eta\,dA=\frac12\int_\TT\eta\,ds-\pi\eta(s_0)$. The second claim follows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sink}]
+\emph{Existence.} Put
+\begin{equation}\label{eq:v}
+v(\zeta)=k\int_\DD G(\zeta,w)\,\varrho(w)\,dA(w).
+\end{equation}
+By Lemma~\ref{lem:kernel} and Fubini's theorem, $v\in W^{1,1}(\DD)$ and $\int_\DD\nabla v\cdot\nabla\eta\,dA=k\int_\DD(\eta(w)-\eta(s_0))\varrho(w)\,dA(w)$ for $\eta\in C^1(\overline\DD)$, which is~\eqref{eq:weak}. With $\eta\in C_c^\infty(\DD)$ this says that $\Delta v=-k\varrho$ in the sense of distributions. The right-hand side is smooth, so $v\in C^\infty(\DD)$. Hence $V=v\circ\Phi^{-1}\in C^\infty(D)$, and $\Delta_SV=-k$ because $\Delta_S$ corresponds to $\varrho^{-1}\Delta$.
+
+\emph{Uniqueness.} Let $h\in W^{1,1}(\DD)$ be the difference of two solutions, so that $\int_\DD\nabla h\cdot\nabla\eta\,dA=0$ for all $\eta\in C^1(\overline\DD)$. By Weyl's lemma $h$ is harmonic, $h(re^{i\theta})=\sum_{n\in\Z}c_nr^{|n|}e^{in\theta}$. For $n\ne0$ take $\eta=r^{|n|}e^{-in\theta}$, a harmonic polynomial. Then
+\[
+0=\lim_{r\to1}\int_{|\zeta|<r}\nabla h\cdot\nabla\eta\,dA=\lim_{r\to1}\int_{|\zeta|=r}h\,\partial_n\eta\,ds=2\pi|n|c_n .
+\]
+So $h$ is constant. This proves (a).
+
+\emph{Conformal invariance.} Let $T$ be an automorphism of $\DD$. It is a diffeomorphism of $\overline\DD$, and $\int\nabla\cdot\nabla$ is conformally invariant. So if $v$ satisfies~\eqref{eq:weak}, then for $\eta\in C^1(\overline\DD)$
+\[
+\int_\DD\nabla(v\circ T)\cdot\nabla\eta\,dA=\int_\DD\nabla v\cdot\nabla(\eta\circ T^{-1})\,dA=k\int_\DD\eta\,(\varrho\circ T)|T'|^2\,dA-k\Area(D)\,\eta(T^{-1}(s_0)).
+\]
+Since $(\varrho\circ T)|T'|^2=4\rho_{\Phi\circ T}$, $v\circ T$ is the solution for the conformal map $\Phi\circ T$ and the point $T^{-1}(s_0)$. In particular, $V$ depends only on $D$, on $k$ and on the prime end that corresponds to $s_0$.
+
+\emph{Part~\textup{(b)}.} Let $\Area(D)\le2\pi$. We may assume that $v$ is given by~\eqref{eq:v}. Since $2\partial_\zeta\log|\zeta-p|=1/(\zeta-p)$ and $2\partial_\zeta\log|1-\bar w\zeta|=-\bar w/(1-\bar w\zeta)$, we have $2\partial_\zeta G(0,w)=\frac1{2\pi}(\frac1w+\bar w-2\overline{s_0})$. We may differentiate~\eqref{eq:v} at $\zeta=0$ under the integral sign, because $\varrho$ is smooth near $0$ and the kernel is smooth in $\zeta$ near $0$, uniformly for $w$ outside a neighbourhood of $0$. So the derivative of $v$ at $0$ in the direction $s_0$ is
+\begin{equation}\label{eq:slope}
+\Re\bigl(2\partial_\zeta v(0)\,s_0\bigr)=\frac{2k}\pi\Bigl(\Re\Bigl(s_0\int_\DD\Bigl(\frac1w+\bar w\Bigr)\rho_\Phi\,dA\Bigr)-2\int_\DD\rho_\Phi\,dA\Bigr).
+\end{equation}
+Since $\int_\DD\rho_\Phi\,dA=\frac14\Area(D)\le\frac\pi2$, this is negative by Proposition~\ref{prop:ineq}. Now let $\zeta_0\in\DD$, let $T$ be an automorphism of $\DD$ with $T(0)=\zeta_0$, and let $s_1=T^{-1}(s_0)$. By what we have just proved, applied to $\Phi\circ T$ and $s_1$, the function $t\mapsto v(T(ts_1))$ has a negative derivative at $t=0$. The curve $t\mapsto T(ts_1)$, $-1<t<1$, is the hyperbolic geodesic through $\zeta_0$ that ends at $s_0$. As $\zeta_0$ is arbitrary, $v$ is strictly decreasing along every geodesic that ends at $s_0$, and it has no critical point.
+
+\emph{Part~\textup{(c)}.} Let $D$ be the cap $\Phi(\DD)$ with $\Phi(\zeta)=c\zeta$, $c>0$, so that $\varrho=4c^2(1+c^2|\zeta|^2)^{-2}=\Delta\log(1+c^2|\zeta|^2)$ and $\Area(D)=4\pi c^2/(1+c^2)$, and let $s_0=1$. The function
+\[
+v(\zeta)=-k\log(1+c^2|\zeta|^2)+\frac{4kc^2}{1+c^2}\log|\zeta-1|
+\]
+satisfies $\Delta v=-k\varrho$ in $\DD$ and $\partial_nv=0$ on $\TT\setminus\{1\}$, and by the computation in the proof of Lemma~\ref{lem:kernel} it satisfies~\eqref{eq:weak}. We use the coordinate $u=x+iy=\frac{1+\zeta}{1-\zeta}$, which maps $\DD$ onto the half-plane $\mathbb H=\{x>0\}$ and the point $s_0=1$ to $\infty$. The hyperbolic geodesics that end at the sink are the half-lines $\{x>0,\ y=\mathrm{const}\}$, directed towards $x=+\infty$. Let $\beta=\frac{1-c^2}{1+c^2}$, so that $\Area(D)=2\pi(1-\beta)$. Since $1-\zeta=\frac2{1+u}$ and $1+c^2|\zeta|^2=(1+c^2)\frac{1+2\beta x+|u|^2}{|1+u|^2}$, we have, up to a constant, $v=k\bigl(2\beta\log|1+u|-\log(1+2\beta x+|u|^2)\bigr)$, and
+\[
+\frac{\partial v}{\partial x}=-\frac{2k(1-\beta)\,x\,\bigl((1+x)(1+2\beta+x)+y^2\bigr)}{|1+u|^2\,(1+2\beta x+|u|^2)} .
+\]
+If $\Area(D)\le3\pi$, then $\beta\ge-\frac12$, and this is negative in $\mathbb H$. If $\Area(D)>3\pi$, then $-1<\beta<-\frac12$, and it vanishes at the point $x=-1-2\beta$, $y=0$. This is a critical point, because $v$ is symmetric about the real axis.
+
+\emph{Part~\textup{(d)}.} We keep the coordinate $u$ and the sink $u=\infty$. Let $1<\alpha<2$ and $0\le\tau\le1$, and let $D_\tau=\{z\in\C:|\arg(z+\tau)|<\frac{\alpha\pi}2\}$, a sector in the chart. The map $u\mapsto u^\alpha-\tau$ (principal branch) is a conformal bijection $\mathbb H\to D_\tau$, and in the coordinate $u$ the area measure of $S^2$ has the density
+\[
+\varrho_\tau(u)=\frac{4\alpha^2|u|^{2\alpha-2}}{(1+|u^\alpha-\tau|^2)^2}\le C\min\bigl(|u|^{2\alpha-2},|u|^{-2\alpha-2}\bigr),
+\]
+where $C$ does not depend on $\tau$ and $u$. If $u$ and $u'$ are the coordinates of $\zeta$ and $w$, then~\eqref{eq:kernel} becomes $G(\zeta,w)=-\frac1{2\pi}\log\bigl(|u-u'||u+\bar u'|\bigr)+\frac1\pi\log|1+u'|$. Hence, on the half-line $\{u=x>0\}$,
+\[
+v'(x)=-\frac k{2\pi}\int_{\mathbb H}\Re\Bigl(\frac1{x-u}+\frac1{x+u}\Bigr)\varrho_\tau(u)\,dA(u)=-\frac{kx}\pi\int_{\mathbb H}\Re\Bigl(\frac1{x^2-u^2}\Bigr)\varrho_\tau(u)\,dA(u).
+\]
+For $u\in\mathbb H$ we have $|x+u|\ge\max(x,|u|)$. In the disc $\{|u-x|<\frac x2\}$ we have $|x^2-u^2|\ge x|x-u|$, and the integral of $1/(x|x-u|)$ over this disc is $\pi$; so it contributes at most $C'\min(x^{2\alpha-2},x^{-2\alpha-2})$ to the last integral. Outside this disc $|x^2-u^2|\ge\frac14\max(x,|u|)^2$. By dominated convergence
+\[
+\lim_{x\to\infty}x\,v'(x)=-\frac k\pi\Area(D_\tau),\qquad\lim_{x\to0}\frac{v'(x)}x=\frac k\pi I(\tau),\qquad I(\tau)=\int_{\mathbb H}\Re(u^{-2})\,\varrho_\tau(u)\,dA(u) ;
+\]
+the integral $I(\tau)$ converges absolutely, because $\alpha>1$. The density $\varrho_0$ is radial and $\int_{-\pi/2}^{\pi/2}\cos2\phi\,d\phi=0$, so $I(0)=0$. The derivative $\partial_\tau\varrho_\tau$ has a bound of the same form as $\varrho_\tau$, so we may differentiate under the integral sign, and
+\[
+I'(0)=16\alpha^2\int_0^\infty\frac{r^{3\alpha-3}}{(1+r^{2\alpha})^3}\,dr\int_{-\pi/2}^{\pi/2}\cos2\phi\,\cos\alpha\phi\,d\phi>0,
+\]
+because the second integral is equal to $2\alpha\sin(\frac{\alpha\pi}2)/(4-\alpha^2)$. So for small $\tau>0$ we have $I(\tau)>0$. Then $v'(x)$ is positive for small $x$ and negative for large $x$, and $v'(x_0)=0$ for some $x_0>0$. Since $\varrho_\tau(\bar u)=\varrho_\tau(u)$, $v$ is symmetric about the real axis; so $x_0$ is a critical point of $v$. Finally $\Area(D_\tau)\to\Area(D_0)=2\alpha\pi$ as $\tau\to0$, where $\alpha$ is as close to $1$ as we like, and $\Area(D_\tau)>2\pi$ by (b).
+\end{proof}
+
+\subsection{Solutions given on the domain}
+Theorem~\ref{thm:sink} describes the solution by its weak form on the disc. The next lemma identifies functions that are given on $D$. We say that $\eta\in C^\infty(\C)$ \emph{vanishes near $s_0$} if it vanishes in a neighbourhood of $s_0$.
+
+\begin{lemma}[Comparison]\label{lem:comparison}
+Suppose that $\overline D\ne S^2$, and let $a\in\partial D$. Let $V\in C^2(D)$ be a real function, $v=V\circ\Phi$, and suppose that
+\begin{enumerate}
+\item[(i)] $|V(x)|\le C(1+|\log|x-a||)$ for $x\in D$, with a constant $C$;
+\item[(ii)] $v\in W^{1,1}(\DD\setminus D(s_0,r))$ for every $r>0$, and $\int_\DD\nabla v\cdot\nabla\eta\,dA=k\int_\DD\eta\varrho\,dA$ for every $\eta\in C^\infty(\C)$ that vanishes near $s_0$.
+\end{enumerate}
+Then $V$ is, up to an additive constant, the function of Theorem~\textup{\ref{thm:sink}(a)}.
+\end{lemma}
+
+\begin{proof}
+Rotate the sphere such that $\infty\notin\overline D$. Then $D$ is a bounded domain in $\C$, $\varrho\le4|\Phi'|^2$, and $|x-a|$ is comparable to the Euclidean distance in the chart. Let $v_1$ be the function~\eqref{eq:v} and $h=v-v_1$. By (ii), with $\eta\in C_c^\infty(\DD)$, and Weyl's lemma, $h$ is harmonic in $\DD$. We show that it is constant.
+
+\emph{Growth.} We claim that
+\begin{equation}\label{eq:growth}
+|h(\zeta)|\le C\Bigl(1+\log\frac1{1-|\zeta|}\Bigr)\qquad(\zeta\in\DD).
+\end{equation}
+By the Koebe distortion theorem~\cite[Theorem~1.3, Corollary~1.4]{Pom92}, $|\Phi(\zeta)-a|\ge\operatorname{dist}(\Phi(\zeta),\partial D)\ge\frac14(1-|\zeta|^2)|\Phi'(\zeta)|\ge c(1-|\zeta|)^2$ with $c>0$; so (i) gives this bound for $v$. For $v_1$, note that $|1-\bar w\zeta|$ and $|\zeta-s_0|$ lie between $1-|\zeta|$ and $2$. Let $\eps=(1-|\zeta|)/2$. On $\{|w-\zeta|\ge\eps\}$ we have $|\log|\zeta-w||\le\log2+\log\frac1\eps$. For $|w-\zeta|<\eps$ the disc $D(w,\eps)$ lies in $\DD$, so $|\Phi'(w)|^2\le C\eps^{-2}$ by the mean value property of $\Phi'$ and since $D$ has finite Euclidean area, and $\int_{|w-\zeta|<\eps}|\log|\zeta-w||\,dA(w)\le\pi\eps^2(1+\log\frac1\eps)$. So the bound holds for $v_1$ as well.
+
+\emph{Reflection.} The map $\omega=\mathcal C(\zeta)=(s_0+\zeta)/(s_0-\zeta)$ maps $\DD$ onto the half-plane $\mathbb H=\{\Re\omega>0\}$ and $\overline\DD\setminus\{s_0\}$ diffeomorphically onto $\overline{\mathbb H}$. Let $\tilde h=h\circ\mathcal C^{-1}$ on $\mathbb H$ and $\tilde h(-\bar\omega)=\tilde h(\omega)$. By (ii) and $v_1\in W^{1,1}(\DD)$, $\tilde h\in W^{1,1}(\mathbb H\cap D(0,R))$ for every $R$, so the even extension $\tilde h$ belongs to $W^{1,1}_{\rm loc}(\C)$. Let $\tau\in C_c^\infty(\C)$ and $\tau^*(\omega)=\tau(-\bar\omega)$. Since $\tau+\tau^*$ has compact support, $\eta=(\tau+\tau^*)\circ\mathcal C$ is a smooth function on $\C$ that vanishes near $s_0$. By (ii) for $v$ and~\eqref{eq:weak} for $v_1$,
+\[
+\int_\C\nabla\tilde h\cdot\nabla\tau\,dA=\int_{\mathbb H}\nabla\tilde h\cdot\nabla(\tau+\tau^*)\,dA=\int_\DD\nabla h\cdot\nabla\eta\,dA=0 .
+\]
+By Weyl's lemma, $\tilde h$ is harmonic in $\C$.
+
+\emph{Liouville's theorem.} Let $\omega=te^{i\varphi}$ with $t\ge1$ and $|\varphi|<\pi/2$, and let $\zeta=\mathcal C^{-1}(\omega)$. Then
+\[
+2(1-|\zeta|)\ge1-|\zeta|^2=\frac{4\Re\omega}{|1+\omega|^2}\ge\frac{\cos\varphi}t ,
+\]
+so~\eqref{eq:growth} gives $\int_0^{2\pi}|\tilde h(te^{i\varphi})|\,d\varphi\le C(1+\log t)$, because $\log(1/\cos\varphi)$ is integrable. If $\tilde h=\Re\sum_{j\ge0}\gamma_j\omega^j$, then $|\gamma_j|t^j\le\frac1\pi\int_0^{2\pi}|\tilde h(te^{i\varphi})|\,d\varphi\le C(1+\log t)$ for $j\ge1$. So $\gamma_j=0$ for $j\ge1$, and $h$ is constant.
+\end{proof}
+
+\begin{proposition}[Classical solutions]\label{prop:classical}
+Let $D\subset S^2$ be a Jordan domain with $\Area(D)\le2\pi$, and let $a\in\partial D$. Suppose that every point of $\partial D\setminus\{a\}$ has a neighbourhood in which, after a rotation of the sphere and in the chart, $D$ is the set above the graph of a $C^1$ function. Let $V\in C^2(D)\cap C^1(\overline D\setminus\{a\})$ be a real function with $\Delta_SV=-k$ in $D$ for a constant $k>0$, with vanishing normal derivative on $\partial D\setminus\{a\}$ and with $|V(x)|\le C(1+|\log|x-a||)$ in $D$. Then $V$ has no critical point in $D$.
+\end{proposition}
+
+\begin{proof}
+We have $\overline D\ne S^2$ by the Jordan curve theorem. The map $\Phi$ extends to a homeomorphism $\overline\DD\to\overline D$ by Carath\'eodory's theorem~\cite[Theorem~2.6]{Pom92}. Let $s_0=\Phi^{-1}(a)$. We check (ii) of Lemma~\ref{lem:comparison}; then the claim follows from Theorem~\ref{thm:sink}(b). Rotate such that $\infty\notin\overline D$, and use the Euclidean metric of the chart. There $-\Delta V\,dA$ is $k$ times the spherical area measure $\mu$, and the normal derivative vanishes for this metric as well. Let $\eta\in C^\infty(\C)$ vanish near $s_0$. The function $\hat\eta=\eta\circ\Phi^{-1}$ belongs to $C(\overline D)\cap C^\infty(D)$, its support is a compact subset of $\overline D\setminus\{a\}$, and $\int_D|\nabla\hat\eta|^2dA=\int_\DD|\nabla\eta|^2dA<\infty$. Using a partition of unity we write $\hat\eta=g_0+g_1+\dots+g_l$, where $g_0$ has compact support in $D$ and, for $i\ge1$, $g_i$ has compact support in an open set $B_i$ with $a\notin\overline{B_i}$ in which, in suitable coordinates that differ from those of the chart by a rotation of the sphere, $D=\{y>\gamma_i(x)\}$ with $\gamma_i\in C^1$; every $g_i$ is a bounded function in $C^\infty(D)$ with $\nabla g_i\in L^2(D)$. Both sides of the identity that we want to prove are conformally invariant, so for $g_i$ we may use these coordinates. For $i\ge1$ and small $\tau>0$ let $D_\tau=\{(x,y)\in B_i:y>\gamma_i(x)+\tau\}$. By Green's formula
+\[
+\int_{D_\tau}\nabla V\cdot\nabla g_i\,dA=\int_{y=\gamma_i(x)+\tau}g_i\,\partial_nV\,ds+k\int_{D_\tau}g_i\,d\mu .
+\]
+The outward normal at $(x,\gamma_i(x)+\tau)$ is the one at $(x,\gamma_i(x))$, where $\partial_nV=0$, and $\nabla V$ is uniformly continuous on compact subsets of $\overline D\setminus\{a\}$. So the boundary integral tends to $0$ as $\tau\to0$, and $\int_D\nabla V\cdot\nabla g_i\,dA=k\int_Dg_i\,d\mu$. For $i=0$ this holds by Green's formula. Summation over $i$ and the change of variables $z=\Phi(\zeta)$ give the identity in (ii). The same change of variables shows that $v\in W^{1,2}(\DD\setminus D(s_0,r))$ for every $r>0$, because $V$ and $\nabla V$ are bounded on $\Phi(\DD\setminus D(s_0,r))$.
+\end{proof}
+
+\section{Vertices of small degree and loop saddles}\label{sec:degree}
+
+In Sections~\ref{sec:loopside} and~\ref{sec:degmax} let $N\ge2$, let $A$ be a configuration for which all critical points of $U=U_A$ are nondegenerate, and put $k=N/2$, so that $\Delta_SU=-k$ on $S^2\setminus A$. Let $\mu$ be the area measure of $S^2$.
+
+\subsection{Both sides of a loop saddle}\label{sec:loopside}
+
+\begin{proof}[Proof of Theorem~\ref{thm:degree}\textup{(a)}]
+Let $s$ be a loop saddle at $a\in A$ and suppose that a component $D$ of $S^2\setminus J_s$ contains no point of $A$.
+
+\emph{The area of $D$.} Choose a chart with $a=0$, and for small $\eps>0$ let $D_\eps=\{|z|\le\eps\}$ be contained in the disc of Lemma~\ref{lem:trap}. By that lemma each of $\delta_1(s)$ and $\delta_2(s)$ meets $\partial D_\eps$ exactly once. So $D\setminus D_\eps$ is bounded by an arc of $\partial D_\eps$ and by a part of $\delta_1(s)\cup\{s\}\cup\delta_2(s)$, which is a smooth curve by Lemma~\ref{lem:limits}(c), and to which $\nabla_SU$ is tangent. Since $U=\log|z|+h$ with a smooth function $h$ near $0$, Green's formula gives
+\[
+k\,\mu(D\setminus D_\eps)=-\int_{D\setminus D_\eps}\Delta_SU\,d\mu=\int_{D\cap\partial D_\eps}\partial_{|z|}U\,|dz|\le2\pi+O(\eps).
+\]
+As $\eps\to0$ we get $\Area(D)\le2\pi/k=4\pi/N\le2\pi$.
+
+\emph{The contradiction.} We check the hypotheses of Proposition~\ref{prop:classical} for $D$, $a$ and $V=U$. The curve $J_s\setminus\{a\}$ is smooth, and by (P1) $D$ lies locally on one side of it. Since $\overline D\cap A=\{a\}$, $U$ is smooth in a neighbourhood of $\overline D\setminus\{a\}$, and $|U(x)|\le C(1+|\log|x-a||)$ in $D$. The normal derivative of $U$ vanishes on $J_s\setminus\{a\}$, because $\nabla_SU$ is tangent to $\delta_1(s)$ and $\delta_2(s)$ and vanishes at $s$. So $U$ has no critical point in $D$. On the other hand, the ascending separatrices of $s$ do not meet $J_s$, and together with $s$ they form a smooth curve that crosses $J_s$ transversally at $s$ (Lemma~\ref{lem:limits}(c)); so one of them, $\sigma$, lies in $D$. By Lemma~\ref{lem:limits}(a) it converges, as $t\to-\infty$, to a critical point $c$ with $U(c)>U(s)$. We have $c\in\overline D$, and $U\le U(s)$ on $J_s$; hence $c\in D$, a contradiction.
+\end{proof}
+
+\subsection{The degree of a local maximum}\label{sec:degmax}
+
+\begin{proof}[Proof of Theorem~\ref{thm:degree}\textup{(b)}]
+Let $m$ be a local maximum of $U$ and suppose that $\deg m\le1$. We apply the theorem on one sink to the set of all points that come from $m$.
+
+\emph{The domain $W$.} Let $\varphi_t$ be the flow of the field $Y_A$ on $S^2$, and let $W$ be the set of all points $x$ with $\varphi_t(x)\to m$ as $t\to-\infty$. By Lemma~\ref{lem:Y}, $m$ is a hyperbolic source of $Y_A$. So there is a closed disc $Q$ around $m$ with smooth boundary $\Gamma$, disjoint from $A$ and without other critical points, such that $Y_A$ points strictly out of $Q$ on $\Gamma$ and $W=\bigcup_{t\ge0}\varphi_t(\intr Q)$. This is an increasing union of open discs. So $W$ is a simply connected domain, and $W\cap A=\emptyset$; in particular, the complement of $W$ has more than one point. Every orbit in $W\setminus\{m\}$ crosses $\Gamma$ exactly once; for $q\in\Gamma$ let $T(q)$ be the part of the gradient curve through $q$ that begins at $q$ and runs in the direction of $X_A$.
+
+\emph{The end points.} By Lemma~\ref{lem:limits}(b), $T(q)$ reaches a point of $A$, unless $q$ lies on an ascending separatrix; this happens for exactly $\deg m$ points $q\in\Gamma$. The basins are open. If $\deg m=0$, it follows that $\Gamma$ lies in one basin $B(a)$. Since $B(a)$ is homeomorphic to $\R^2$ (Lemma~\ref{lem:basin}), $\Gamma$ then bounds a closed disc in $B(a)$; but each of the two components of $S^2\setminus\Gamma$ contains a point outside $B(a)$, namely $m$ and a point of $A\setminus\{a\}$. So $\deg m=1$. Let $q_*$ be the exceptional point. All curves $T(q)$ with $q\in\Gamma\setminus\{q_*\}$ reach the same point $a\in A$. If $b\in A\setminus\{a\}$, then the open set $B(b)$ does not meet $W$. Hence $\overline W\cap A=\{a\}$, and $\overline W\ne S^2$ because $N\ge2$.
+
+\emph{Near $a$.} Choose a chart with $a=0$ and $\eps_0>0$ such that the discs $D_\eps=\{|z|\le\eps\}$, $0<\eps\le\eps_0$, are contained in the disc of Lemma~\ref{lem:trap} and do not meet $Q$. By that lemma, $T(q_*)\cap D_{\eps_0}=\emptyset$, and for $q\in\Gamma\setminus\{q_*\}$ the curve $T(q)$ crosses $\partial D_\eps$ exactly once, transversally, and stays in $D_\eps$ afterwards. The point of crossing depends continuously on $q$, and different $q$ have different points of crossing. So $I_\eps=W\cap\partial D_\eps$ is an open arc of the circle $\partial D_\eps$, and $W\cap D_\eps$ and $W\setminus D_\eps$ are connected.
+
+\emph{The flux.} Let $g\in C^1(W)$ be a bounded function with finite Dirichlet integral. Then, for $0<\eps\le\eps_0$,
+\begin{equation}\label{eq:flux}
+\int_{W\setminus D_\eps}\nabla U\cdot\nabla g=k\int_{W\setminus D_\eps}g\,d\mu-\int_{I_\eps}g\,\partial_{|z|}U\,|dz| ,
+\end{equation}
+where the first integral is taken with respect to any conformal metric. To see this, let $\Gamma'$ be a compact subarc of $\Gamma\setminus\{q_*\}$ and let $W'$ be the interior of $Q\cup\bigcup_{q\in\Gamma'}(T(q)\setminus D_\eps)$. This domain is bounded by $\Gamma\setminus\Gamma'$, by arcs of two gradient curves, on which the normal derivative of $U$ vanishes, and by a subarc of $I_\eps$. We apply Green's formula in $W'$ and let $\Gamma'$ increase to $\Gamma\setminus\{q_*\}$. The domains $W'$ exhaust $W\setminus D_\eps$ up to the null set $T(q_*)$. Since $\overline W\cap A=\{a\}$, $\nabla_SU$ is bounded on $W\setminus D_\eps$; so the integrals converge, and the contribution of $\Gamma\setminus\Gamma'$ tends to $0$. This proves~\eqref{eq:flux}. For $g=1$ the last integral is at most $2\pi+O(\eps)$, and with $\eps\to0$ we get $\Area(W)\le2\pi/k=4\pi/N\le2\pi$.
+
+\emph{The sink is one prime end.} Let $\Phi:\DD\to W$ be conformal, and let $\ell(\eps)$ be the length of the curve $\Phi^{-1}(I_\eps)$. By the Cauchy--Schwarz inequality,
+\[
+\int_0^{\eps_0}\ell(\eps)^2\,\frac{d\eps}\eps\le2\pi\int_{W\cap D_{\eps_0}}|(\Phi^{-1})'|^2\,dA\le2\pi^2 .
+\]
+So there is a sequence $\eps_j\to0$ with $\ell_j=\ell(\eps_j)\to0$. The end points of $I_{\eps_j}$ do not belong to $W$, so $\Phi^{-1}(I_{\eps_j})$ leaves every compact subset of $\DD$ at both of its ends, and since it has finite length, it converges there to points of $\TT$. Let $p_j$ be one of them; then $\Phi^{-1}(I_{\eps_j})\subset\overline{D(p_j,\ell_j)}$. For large $j$ the connected set $\DD\setminus\overline{D(p_j,\ell_j)}$ contains $\Phi^{-1}(m)$; it does not meet $\Phi^{-1}(I_{\eps_j})$, so it is contained in $\Phi^{-1}(W\setminus D_{\eps_j})$. Hence $E_j=\Phi^{-1}(W\cap D_{\eps_j})$ is contained in $\overline{D(p_j,\ell_j)}$. The sets $E_j$ decrease, and their diameters tend to $0$. So there is a point $s_0\in\TT$ such that every neighbourhood of $s_0$ contains $E_j$ for all large $j$.
+
+\emph{Conclusion.} We check the hypotheses of Lemma~\ref{lem:comparison} for the domain $W$, the point $a$ and the function $V=U|_W$. Since $U$ is bounded on $W\setminus D_{\eps_0}$ and $U-\log|z|$ is bounded near $a$, (i) holds. Let $v=U\circ\Phi$. On $\DD\setminus E_j$ the function $v$ is bounded, and $\int_{\DD\setminus E_j}|\nabla v|^2dA=\int_{W\setminus D_{\eps_j}}|\nabla U|^2<\infty$; so $v\in W^{1,1}(\DD\setminus D(s_0,r))$ for every $r>0$. Let $\eta\in C^\infty(\C)$ vanish near $s_0$. For large $j$ the function $g=\eta\circ\Phi^{-1}$ vanishes on $W\cap D_{\eps_j}$, and~\eqref{eq:flux} with $\eps=\eps_j$ gives $\int_\DD\nabla v\cdot\nabla\eta\,dA=k\int_\DD\eta\varrho\,dA$. So (ii) holds. By Lemma~\ref{lem:comparison}, $U$ is on $W$ the function of Theorem~\ref{thm:sink}(a), up to a constant. As $\Area(W)\le2\pi$, it has no critical point in $W$, by Theorem~\ref{thm:sink}(b). But $m\in W$, a contradiction.
+\end{proof}
+
+\subsection{A vertex of degree two}\label{sec:degtwo}
+
+\begin{proof}[Proof of Theorem~\ref{thm:small-degree}\textup{(a)}]
+Let $N\ge4$, $B=\frac18N(N-2)$ and $b=N\bigl(\frac{N-2}6\bigr)^{1/2}$, so that $9b^2=12NB$, and for small $\eta>0$ let
+\[
+F(z)=1-\Bigl(\frac N2-\eta\Bigr)z^2+bz^3-Bz^4 .
+\]
+We consider first the four zeros of $F$ together with the point $\infty$, counted $N-4$ times. The corresponding potential is, up to a constant,
+\[
+U(z)=\log|F(z)|-\frac N2\log(1+|z|^2),\qquad z=x+iy .
+\]
+It is an even function of $y$. We shall see that $0$ is a local maximum of degree two. In what follows, constants do not depend on $\eta$, and $\eta$ is as small as necessary.
+
+\emph{The real axis.} We have $F'(z)=-z(N-2\eta-3bz+4Bz^2)$, and the discriminant $9b^2-16B(N-2\eta)=N(N-2)(4\eta-\frac N2)$ of the quadratic factor is negative. So $F$ increases on $(-\infty,0)$ and decreases on $(0,\infty)$; it has exactly two real zeros $x_-<0<x_+$, and they are simple. For $x_-<x<x_+$ the derivative $U_x(x,0)=F'(x)/F(x)-Nx/(1+x^2)$ has the sign of $-x$. As $\eta\to0$, $x_\pm$ converge to the real zeros of $F$ for $\eta=0$.
+
+\emph{Coordinates near the segment $[x_-,x_+]$.} As in Lemma~\ref{lem:trap}, there is $r>0$ such that every gradient curve that meets $D_\pm\setminus\{x_\pm\}$, $D_\pm=\{|z-x_\pm|\le r\}$, stays in $D_\pm$ and reaches $x_\pm$; so $D_\pm$ contains no critical point. Let $\Sigma=[x_-+\frac r2,x_+-\frac r2]\times[-y_1,y_1]$ with a small number $y_1>0$. By the previous paragraph and since $U_{xx}(0)=-2N+2\eta$, there are a smooth even function $\xi$ on $[-y_1,y_1]$ with $\xi(0)=0$ and a smooth function $\ell\ge c_0>0$ on $\Sigma$ such that $U_x=-(x-\xi(y))\,\ell$. Since $U$ is even in $y$, we have $U_y=y\,\kappa(x,y)$ with a smooth function $\kappa$. We use the coordinates $X=x-\xi(y)$ and $y$ and write $K(y)=\kappa(\xi(y),y)$ and $\kappa=K+X\,\mathsf m$, where $|\mathsf m|\le C_1$ on $\Sigma$.
+
+\emph{Critical points in $\Sigma$.} Expanding $\log F$ and $\log(1+|z|^2)$ we find, if $x$ has weight $2$ and $y$ has weight $1$,
+\[
+U(z)-U(0)=-Nx^2-\eta y^2-3bxy^2-2By^4+\eta\,O(x^2+y^4)+O(|x|^3+y^6).
+\]
+Hence $\xi(y)=-\frac{3b}{2N}y^2+O(\eta y^2+y^4)$ and, as $\frac{9b^2}{4N}=3B$,
+\[
+U(\xi(y),y)-U(0)=-\eta y^2+By^4+O(\eta y^4+y^6).
+\]
+The derivative of the left-hand side is $yK(y)$, so $K(y)=-2\eta+4By^2+O(\eta y^2+y^4)$ and $K'(y)=8By+O(\eta y+y^3)$. For small $y_1$ and $\eta$ the function $K$ is therefore increasing on $[0,y_1]$ and has there exactly one zero $y_\eta$, and $y_\eta^2=\frac\eta{2B}(1+o(1))$ as $\eta\to0$. The critical points in $\Sigma$ are the points with $X=0$ and $yK(y)=0$, that is, $0$ and $s^\pm=(\xi(y_\eta),\pm y_\eta)$. At $0$ we have $U_{xx}<0$, $U_{yy}=-2\eta$ and $U_{xy}=0$, so $0$ is a nondegenerate local maximum. In the coordinates $(X,y)$ the Hessian of $U$ at $s^+$ is diagonal with the entries $-\ell<0$ and $y_\eta K'(y_\eta)>0$; so $s^+$ and $s^-$ are nondegenerate saddles.
+
+\emph{The descending separatrices.} Up to the parametrisation, gradient curves in $\Sigma$ satisfy $\dot x=X\ell$ and $\dot y=-y(K+X\mathsf m)$, that is,
+\[
+\dot X=X(\ell+\xi'y\,\mathsf m)+\xi'yK,\qquad\dot y=-y(K+X\mathsf m).
+\]
+Let $C_2=4C_1/c_0$ and fix $X_1>0$ such that the points of $\Sigma$ with $X=X_1$ and small $|y|$ belong to $D_+$. Let
+\[
+\mathcal G=\bigl\{0\le X\le X_1,\ y_\eta e^{-C_2X}\le y\le y_\eta e^{C_2X}\bigr\} .
+\]
+In $\mathcal G$ we have $|K(y)|\le Cy_\eta^2X$ and $|\xi'y|\le Cy_\eta^2$, hence $\dot X\ge\frac12c_0X$. On the upper boundary curve of $\mathcal G$ we have $K\ge0$, so $\frac d{dt}(\log y-C_2X)\le C_1X-2C_1X<0$ for $X>0$; on the lower one $K\le0$ and $\frac d{dt}(\log y+C_2X)\ge-C_1X+2C_1X>0$. So a gradient curve can leave $\mathcal G$ only through $\{X=X_1\}$. Linearising at $s^+$ we see that the unstable direction $(1,\sigma)$ satisfies $\mu_+\sigma=-y_\eta\mathsf m-y_\eta K'(y_\eta)\sigma$, where the unstable eigenvalue $\mu_+$ is at least $\frac12c_0$ for small $\eta$; hence $|\sigma|\le2C_1y_\eta/c_0=\frac12C_2y_\eta$. Since the boundary curves of $\mathcal G$ have the slopes $\pm C_2y_\eta$ at $s^+$, the descending separatrix of $s^+$ in $\{X>0\}$ enters $\mathcal G$. It leaves $\mathcal G$ at a point with $X=X_1$ and $0<y\le y_\eta e^{C_2X_1}$, which lies in $D_+$ if $\eta$ is small; so it ends at $x_+$. In the same way the other descending separatrix of $s^+$ ends at $x_-$. By symmetry this holds for $s^-$ as well.
+
+\emph{The degree of $0$.} Let $J$ be the Jordan curve formed by $s^\pm$, $x_\pm$ and these four separatrices. It is contained in $\Sigma\cup D_+\cup D_-$, a set with connected complement. So one of the components of $S^2\setminus J$, which we call $\mathcal Q$, is contained in $\Sigma\cup D_+\cup D_-$. The curve $J$ meets the curve $\{X=0\}$ in $\Sigma$ only at $s^+$ and $s^-$, and crosses it there; the part of $\{X=0\}$ with $y_\eta<y\le y_1$ leads to the boundary of $\Sigma$, so it lies outside $\mathcal Q$, and the part between $s^-$ and $s^+$, which contains $0$, lies in $\mathcal Q$. So $0$ is the only critical point in $\mathcal Q$, and $\mathcal Q$ contains no zero of $F$. The domain $\mathcal Q$ is invariant under the flow. Each of the saddles $s^\pm$ has exactly one ascending separatrix in $\mathcal Q$. As $t\to-\infty$ it converges to a critical point in $\overline{\mathcal Q}$. This point is neither $s^+$ nor $s^-$, because the descending separatrices of these two saddles lie on $J$; so it is $0$. Conversely, an ascending separatrix that starts at $0$ stays in $\mathcal Q$ and converges to $s^+$ or $s^-$. So exactly two ascending separatrices start at $0$.
+
+\emph{Perturbation.} Fix $\eta$. Let $A'$ be a configuration of $N$ points, four of which are close to the zeros of $F$ and $N-4$ of which are close to $\infty$. As $A'$ tends to this limit, $U_{A'}$, suitably normalised, converges to $U$ in $C^2$ on every compact set that contains neither $\infty$ nor a zero of $F$, and for $A'$ close to the limit the discs $D_\pm$ still have the property above, with the points of $A'$ close to $x_\pm$ in place of $x_\pm$. The nondegenerate critical points $0$ and $s^\pm$ have unique continuations, and by continuous dependence on initial values and parameters the descending separatrices of the continuations of $s^\pm$ enter the discs $D_\pm$ as before. They bound a domain close to $\mathcal Q$ that contains no point of $A'$ and only one critical point, the continuation of $0$, because $\nabla U\ne0$ on the compact set that remains when small neighbourhoods of $0,s^+,s^-$ and the discs $D_\pm$ are removed from a neighbourhood of $\overline{\mathcal Q}$. As in the previous paragraph, this critical point has degree two. The configurations $A'$ in question contain a nonempty open subset of $\Conf_N$.
+\end{proof}
+
+\begin{remark}[Four points]\label{rem:four}
+\emph{For $N=4$ and small $\eta>0$ the configuration of the four zeros of $F$ is Morse--Smale. Its skeleton has two vertices; one of them has degree two.} Here $B=1$ and $b=4/\sqrt3$. By the proof above, the critical points in $\Sigma\cup D_+\cup D_-$ are the maximum $0$, of degree two, and the saddles $s^\pm$, whose descending separatrices end at $x_+$ and $x_-$. We determine the other critical points for $\eta=0$. The sum of the zeros of $F$ is $b\ne0$, so $\infty$ is not critical (Lemma~\ref{lem:fixed}(c)). As $F'=-4z(1-\sqrt3z+z^2)$ and $4F-zF'=4(1-z^2+z^3/\sqrt3)$, the critical points are the solutions of
+\[
+E(z):=\bar z\Bigl(1-z^2+\frac{z^3}{\sqrt3}\Bigr)+z\bigl(1-\sqrt3z+z^2\bigr)=0 .
+\]
+Let $x=\Re z$ and $\rho=|z|^2$. Inserting $\bar z=2x-z$ and $z^2=2xz-\rho$ we get $E=\mathsf az+\mathsf b$ with the real numbers
+\[
+\mathsf a=4x^2-2\rho+\frac{2x(\rho-3)}{\sqrt3},\qquad\mathsf b=2x(1-\rho)-\frac{\rho(\rho-3)}{\sqrt3} .
+\]
+\emph{Real solutions.} For real $z=x$ the equation is $x(x^3-3x+2\sqrt3)=0$. The cubic polynomial is positive at its critical points $\pm1$ and at $-2$; so it has exactly one real zero $x_0$, and $x_0<-2$. \emph{Other solutions.} If $z$ is not real, then $\mathsf a=\mathsf b=0$. Inserting $(\rho-3)/\sqrt3=2x(1-\rho)/\rho$ into $\mathsf a=0$ we get $2x^2=\rho^2$, and then $\rho-3=\pm\sqrt6(1-\rho)$ for $x=\pm\rho/\sqrt2$. Only the upper sign gives a positive number, $\rho=\frac{3+\sqrt6}{1+\sqrt6}\in(1.57,1.58)$. So there are exactly two solutions that are not real, $t^\pm=\frac\rho{\sqrt2}\pm i\bigl(\rho-\frac{\rho^2}2\bigr)^{1/2}$.
+
+\emph{Nondegeneracy.} Since $E=(1-z^2+z^3/\sqrt3)(\bar z-R)$, a critical point is nondegenerate if and only if it is a regular zero of $E$ (Lemma~\ref{lem:hess}). At $x_0$ we have $\partial_xE=\sqrt3\,x_0(x_0^2-1)\ne0$ and $\partial_yE=i\,\mathsf a=2i(x_0^2-2)\ne0$. Off the real axis $(x,\rho)$ are local coordinates, and at $t^\pm$ we have $\partial(\mathsf a,\mathsf b)/\partial(x,\rho)=-8-4\sqrt6\ne0$. As in Lemma~\ref{lem:trap}, there is no critical point near the zeros of $F$, uniformly in $\eta$. So for small $\eta>0$ the critical points of $U$ other than $0$ and $s^\pm$ are three nondegenerate points close to $x_0$, $t^+$ and $t^-$. The last two are complex conjugate, so they are of the same kind, and by Theorem~\ref{thm:structure}(a) they are saddles and the first one is a maximum.
+
+\emph{No saddle connection.} At a critical point $z$ we have $F'(z)(1+|z|^2)=4\bar zF(z)$ by~\eqref{eq:dU}, so for $\eta=0$
+\[
+U(t^\pm)=\log\frac{|1-\sqrt3\,t^\pm+(t^\pm)^2|}{1+\rho}=\log\frac{|1-\rho+(\sqrt2\rho-\sqrt3)t^\pm|}{1+\rho}<0=U(0),
+\]
+because $|1-\rho|+(\sqrt2\rho-\sqrt3)\sqrt\rho<(\rho-1)+1<1+\rho$. As $\eta\to0$, $U(s^\pm)$ tends to $U(0)$. Hence for small $\eta$ the value of $U$ at the two saddles close to $t^\pm$ is smaller than $U(s^\pm)$, and it is the same for both. A saddle connection would lead from one of these two saddles, since the descending separatrices of $s^\pm$ end at zeros of $F$, to a saddle at which $U$ is smaller; there is none.
+\end{remark}
+
+\subsection{A family with a loop saddle}\label{sec:loopfamily}
+
+\begin{proof}[Proof of Theorem~\ref{thm:small-degree}\textup{(b)}]
+Let $N\ge13$, $n=\lfloor\frac{N-1}2\rfloor$ and $m_0=N-1-2n\in\{0,1\}$; so $n\ge6$. We construct a configuration for which the unit circle consists of a point of $A$, of a saddle and of its two descending separatrices.
+
+\emph{The configuration.} Let $P_j$ be the Legendre polynomials, $P_j(1)=1$, let $p=\sum(2j+1)P_j$, where the sum runs over the numbers $0\le j\le n$ with $j\equiv n$ modulo $2$, and for $\eps>0$ let
+\[
+h(x)=\int_0^x\bigl(p(t)^2+\eps\bigr)\,dt .
+\]
+This is an odd polynomial of degree $2n+1$, so $h(x)=x\,R(1-2x^2)$ with a real polynomial $R$ of degree $n$. Since $h'>0$, we have $R>0$ on $[-1,1]$. If $\eps$ is replaced by $\eps'$, then $R$ changes by the constant $\eps'-\eps$; so for all but finitely many $\eps$ the zeros of $R$ are simple, and we assume this. The zeros of $R$ lie in $\C\setminus[-1,1]$, so they can be written as $\frac12(\beta_j+\beta_j^{-1})$ with $0<|\beta_j|<1$, $1\le j\le n$. The numbers $\beta_j$ are distinct, and the set of these numbers is symmetric about the real axis. As
+\[
+\cos\theta-\tfrac12(\beta+\beta^{-1})=-\tfrac1{2\beta}(e^{i\theta}-\beta)(e^{-i\theta}-\beta),
+\]
+it follows that $R(\cos\theta)=C\prod_j|e^{i\theta}-\beta_j|^2$ with a constant $C>0$. Let $\varsigma=(\frac N{n+1/2}-1)^{1/2}$, and let $A$ consist of the points $\varsigma^{-1}$, $\varsigma^{-1}\beta_j$, $\varsigma^{-1}\bar\beta_j^{-1}$, $1\le j\le n$, and, if $m_0=1$, of $\infty$. In the variable $z=\varsigma\zeta$, where $\zeta$ is the variable of the chart, its potential is, up to a constant,
+\[
+U=\log|z-1|+\sum_{j=1}^n\log\bigl(|z-\beta_j||1-\bar\beta_jz|\bigr)-\frac N2\log\Bigl(1+\frac{|z|^2}{\varsigma^2}\Bigr).
+\]
+
+\emph{The circle $|z|=1$ is invariant.} For $|z|=1$, $z\ne1$, we have $\Re\frac z{z-1}=\frac12$ and $\Re\bigl(\frac z{z-\beta}-\frac{\bar\beta z}{1-\bar\beta z}\bigr)=\Re\frac{z}{z-\beta}-\Re\frac{\beta}{z-\beta}=1$. So the radial derivative of $U$ on this circle is $\frac12+n-\frac N{1+\varsigma^2}=0$.
+
+\emph{$U$ on the circle.} Let $z=e^{i\theta}$ and $x=\sin\frac\theta2$, $0\le\theta\le2\pi$. Then $|z-1|=2x$, $\cos\theta=1-2x^2$ and $|1-\bar\beta_jz|=|z-\beta_j|$, so $U=\log h(x)+\mathrm{const}$ on the circle. Since $h'>0$, $U$ increases along both open half-circles from $z=1$, where it is $-\infty$, to $z=-1$. So the only critical point on the circle is $s=-1$, and the two open half-circles are gradient curves that lead from $s$ to the point $z=1$ of $A$.
+
+\emph{The saddle.} At $s$ we have $\partial_\theta^2U=\frac{h'(1)}{h(1)}\cdot(-\frac14)$ and $\partial_\theta\partial_{|z|}U=0$. Moreover $\Delta U=-2N\varsigma^2(\varsigma^2+|z|^2)^{-2}$ in the variable $z$, and $1+\varsigma^2=N/(n+\frac12)$; so
+\[
+\partial_{|z|}^2U(s)=\frac{h'(1)}{4h(1)}-\Lambda,\qquad\Lambda=\frac{2N\varsigma^2}{(1+\varsigma^2)^2}=(2n+1)\Bigl(1-\frac{2n+1}{2N}\Bigr).
+\]
+By the orthogonality relations, $\int_0^1p^2\,dt=\frac12\int_{-1}^1p^2\,dt=\sum(2j+1)=p(1)=\frac12(n+1)(n+2)$. So as $\eps\to0$, $h'(1)/h(1)$ tends to $p(1)^2/p(1)=\frac12(n+1)(n+2)$. For $N=2n+1$ we have $\frac18(n+1)(n+2)-\Lambda=\frac18(n^2-5n-2)>0$, and for $N=2n+2$ we have $\frac18(n+1)(n+2)-\Lambda=\frac18(n+1)(n-6)+\frac1{4(n+1)}>0$, because $n\ge6$. Hence for small $\eps$ the second derivative of $U$ at $s$ is positive in the radial and negative in the tangential direction. So $s$ is a nondegenerate saddle, its descending separatrices are the two half-circles, and $s$ is a loop saddle.
+
+\emph{Perturbation.} If $A'$ is a configuration close to $A$, then $U_{A'}$ has a nondegenerate saddle close to $s$, and by Lemma~\ref{lem:trap} and by continuous dependence on initial values and parameters both of its descending separatrices end at the point of $A'$ that is close to the point $z=1$ of $A$. So $A$ is an interior point of the set of configurations with a loop saddle.
+\end{proof}
+
+\section{Three points: the separatrices}\label{sec:three}
+
+In this section $N=3$ and $A=(a_1,a_2,a_3)$; we prove Theorems~\ref{thm:three} and~\ref{thm:small}(c). The proof is elementary. Its main point is that the flow crosses the great circle through a critical point and a point of $A$ in one direction only, except that the direction changes at the critical point and at one further point, which can be located.
+
+\subsection{A critical point at infinity}
+Since $\log|x-a|=\frac12\log(2-2x\cdot a)$, we have
+\begin{equation}\label{eq:Xvec}
+X_A(x)=\frac12\sum_{i=1}^3\frac{P_x(a_i)}{1-x\cdot a_i},\qquad P_x(y)=y-(x\cdot y)x .
+\end{equation}
+Let $p\in S^2\setminus A$. We rotate the sphere such that $p=\infty$ and $-p=0$ in the chart, denote the variable of the chart by $w$ and the points of $A$ by $w_1,w_2,w_3\in\C$. By~\eqref{eq:chordal}, $|p-a_i|=2(1+|w_i|^2)^{-1/2}$; so $a_i$ is closer to $p$ than $a_j$ if and only if $|w_i|>|w_j|$. In the variable $\omega=1/w$ near $p$, Lemma~\ref{lem:formulas}(a) gives, up to a constant,
+\[
+U_A=\sum_i\log|1-w_i\omega|-\frac32\log(1+|\omega|^2)=-\Re\Bigl(\omega\sum_iw_i\Bigr)-\frac12\Re(\tau\omega^2)-\frac32|\omega|^2+O(|\omega|^3),\qquad\tau=\sum_iw_i^2 .
+\]
+So $p$ is a critical point if and only if
+\begin{equation}\label{eq:centroid}
+w_1+w_2+w_3=0 .
+\end{equation}
+In this case $p$ is nondegenerate if and only if $|\tau|\ne3$, a local maximum if $|\tau|<3$, and a saddle if $|\tau|>3$.
+
+\begin{lemma}[One-way lines]\label{lem:oneway}
+Let $p=\infty$ be a critical point, $\{i,j,k\}=\{1,2,3\}$ and $w_k\ne0$, and suppose that $a_i$ does not lie on the great circle $L_k=\R w_k\cup\{\infty\}$ through $p$ and $a_k$. Then $a_i$ and $a_j$ lie on different sides of $L_k$. If $|w_i|\ne|w_j|$, then the gradient curves cross $L_k\setminus A$ at the points $\lambda w_k$ with $\lambda>-\frac12$ to the side of that one of the points $a_i$, $a_j$ that is farther from $p$, and at the points with $\lambda<-\frac12$ to the side of the nearer one.
+\end{lemma}
+
+\begin{proof}
+We rotate such that $w_k=\gamma>0$, and write $w_i=u+iv$ with $v\ne0$; by~\eqref{eq:centroid}, $w_j=-\gamma-u-iv$. In the chart $X_A$ is a positive multiple of $-\nabla U_A=-\overline{\sum_l(w-w_l)^{-1}}+3w/(1+|w|^2)$. At a real point $w=y$ the last term and the term with $l=k$ are real, so the imaginary part of this vector is
+\[
+\Im\Bigl(\frac1{y-w_i}+\frac1{y-w_j}\Bigr)=\frac{v\,(|y-w_j|^2-|y-w_i|^2)}{|y-w_i|^2|y-w_j|^2}=\frac{v\,(\gamma+2u)(2y+\gamma)}{|y-w_i|^2|y-w_j|^2} .
+\]
+Since $\gamma(\gamma+2u)=|w_j|^2-|w_i|^2$, it has for $y=\lambda\gamma$ the sign of $v\,(|w_j|-|w_i|)(\lambda+\frac12)$, and $v>0$ if and only if $a_i$ lies in the upper half-plane.
+\end{proof}
+
+In the plane of the chart, $0$ is the centroid of the triangle $w_1w_2w_3$ by~\eqref{eq:centroid}, the lines $\R w_k$ are its medians, and the direction of the crossing changes at $p$ and at the midpoint $-\frac12w_k$ of the side opposite to $w_k$.
+
+\subsection{Two invariant triangles}
+In this subsection we assume that the distances $|a_1-a_2|$, $|a_2-a_3|$, $|a_3-a_1|$ are different, that $A$ does not lie on a great circle, and that all critical points of $U=U_A$ are nondegenerate. So $a_1,a_2,a_3$ are linearly independent. Let
+\[
+\mathcal T=\{\lambda_1a_1+\lambda_2a_2+\lambda_3a_3\in S^2:\ \lambda_1,\lambda_2,\lambda_3>0\}
+\]
+be the open spherical triangle with vertices $a_1,a_2,a_3$.
+
+\begin{lemma}\label{lem:triangle}
+\begin{enumerate}
+\item[(a)] At every point of an open side of $\mathcal T$, $X_A$ points strictly into $\mathcal T$.
+\item[(b)] If $p$ is a critical point of $U$, then the distances $|p-a_1|$, $|p-a_2|$, $|p-a_3|$ are different, and $-p\notin A$.
+\item[(c)] Every saddle lies in $\mathcal T$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $x$ be a point of the side between $a_i$ and $a_j$, and let $n$ be the unit vector orthogonal to $a_i$ and $a_j$ with $n\cdot a_k>0$. By~\eqref{eq:Xvec}, $n\cdot X_A(x)=\frac12\,n\cdot a_k/(1-x\cdot a_k)>0$.
+
+(b) Let $p=\infty$ in the chart and suppose that $|w_i|=|w_j|$ with $i\ne j$. By~\eqref{eq:centroid}, $\Re\bigl(w_k\overline{(w_i-w_j)}\bigr)=-\Re\bigl((w_i+w_j)\overline{(w_i-w_j)}\bigr)=|w_j|^2-|w_i|^2=0$. So the reflection in the line through $0$ orthogonal to $w_i-w_j$ interchanges $w_i$ and $w_j$ and fixes $w_k$. It is an isometry of $S^2$; hence $|a_k-a_i|=|a_k-a_j|$, a contradiction. If $w_k=0$, then $|w_i|=|w_j|$ by~\eqref{eq:centroid}, so this is excluded as well.
+
+(c) Let $p=\infty$ be a critical point and $\vartheta_i=(1-p\cdot a_i)^{-1}=\frac12(1+|w_i|^2)$. By~\eqref{eq:Xvec} the vector $\sum_i\vartheta_ia_i$ is a multiple $\kappa p$ of $p$, and $\kappa=\sum_i\vartheta_i\,p\cdot a_i=\sum_i(\vartheta_i-1)=\frac12\bigl(\sum_i|w_i|^2-3\bigr)$. If $p$ is a saddle, then $3<|\tau|\le\sum_i|w_i|^2$. So $\kappa>0$ and $p=\kappa^{-1}\sum_i\vartheta_ia_i\in\mathcal T$.
+\end{proof}
+
+Let $p\in\mathcal T$ be a critical point. We number the points of $A$, depending on $p$, such that
+\[
+|p-a_1|<|p-a_2|<|p-a_3| ,
+\]
+and call $a_1=a_1(p)$ and $a_2=a_2(p)$ the \emph{nearest} and the \emph{second nearest} point. For $k=1,2$, the great-circle arc from $a_k$ to $p$, continued beyond $p$, leaves $\mathcal T$ at a point $q_k$ of the open side opposite to $a_k$. Let $\Delta_1(p)$ be the closed spherical triangle with vertices $p,a_1,q_2$ and $\Delta_2(p)$ the one with vertices $p,a_2,q_1$; see Figure~\ref{fig:triangles}. Both are contained in $\overline{\mathcal T}$. Since $q_2$ lies between $a_1$ and $a_3$ and $q_1$ between $a_2$ and $a_3$, we have $\Delta_1(p)\cap A=\{a_1\}$ and $\Delta_2(p)\cap A=\{a_2\}$; and $\Delta_1(p)\cap\Delta_2(p)=\{p\}$, because at $p$ the two triangles fill opposite angles between the great circles through $p,a_1$ and through $p,a_2$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.15,every node/.style={font=\small}]
+\coordinate (a1) at (0,0); \coordinate (a2) at (4,0); \coordinate (a3) at (1.5,4.2); \coordinate (p) at (1.35,0.95);
+\coordinate (q1) at (2.819,1.984); \coordinate (q2) at (0.454,1.271);
+\fill[gray!25] (p)--(a1)--(q2)--cycle; \fill[gray!25] (p)--(a2)--(q1)--cycle;
+\draw[thick] (a1)--(a2)--(a3)--cycle; \draw (a1)--(q1); \draw (a2)--(q2);
+\draw[->,thick] (0.790,0.311)--(0.560,0.639); \draw[->,thick] (0.969,1.298)--(0.835,0.922); \draw[->,thick] (0.039,0.703)--(0.415,0.569);
+\draw[->,thick] (2.608,0.287)--(2.742,0.663); \draw[->,thick] (1.970,1.631)--(2.200,1.303); \draw[->,thick] (3.582,1.094)--(3.238,0.890);
+\draw[very thick,dashed] (p) .. controls (0.85,0.98) and (0.35,0.72) .. (a1);
+\draw[very thick,dashed] (p) .. controls (2.1,1.05) and (3.1,0.75) .. (a2);
+\fill (a1) circle (1.6pt) node[below left] {$a_1$}; \fill (a2) circle (1.6pt) node[below right] {$a_2$};
+\fill (a3) circle (1.6pt) node[above] {$a_3$}; \fill (p) circle (1.6pt) node[below=3pt] {$p$};
+\fill (q1) circle (1.2pt) node[right=2pt] {$q_1$}; \fill (q2) circle (1.2pt) node[left=2pt] {$q_2$};
+\end{tikzpicture}
+\caption{The triangles $\Delta_1(p)$ and $\Delta_2(p)$ (shaded) in the spherical triangle $\mathcal T$ (schematic); $a_1$ is the point of $A$ nearest to the critical point $p$, and $a_3$ the farthest one. The arrows show the direction of the flow. If $p$ is a saddle, its descending separatrices (dashed) lie in the two shaded triangles.}
+\label{fig:triangles}
+\end{figure}
+
+\begin{lemma}\label{lem:deltas}
+Let $p\in\mathcal T$ be a critical point and $i\in\{1,2\}$. Then $X_A$ points strictly into $\Delta_i(p)$ at every point of $\partial\Delta_i(p)\setminus\{p,a_i(p)\}$. Consequently, every gradient curve that starts at a point of $\Delta_i(p)\setminus A$ stays in $\Delta_i(p)$.
+\end{lemma}
+
+\begin{proof}
+Let $p=\infty$ in the chart, so $|w_1|>|w_2|>|w_3|$. Let $k\in\{1,2\}$. The open arc from $a_k$ to $p$ consists of the points $\lambda w_k$ with $\lambda>1$. We claim that the half-open arc $(p,q_k]$ consists of points $\lambda w_k$ with $\lambda<-\frac12$. Let $a_i,a_j$ be the end points of the side opposite to $a_k$. The great circle through them does not contain $p$, so in the chart it is a circle, and the open disc bounded by it contains $0$, which is $-p$. This disc is convex and contains the midpoint $\frac12(w_i+w_j)=-\frac12w_k$ of a chord. So the half-line $\{\lambda w_k:\lambda\le0\}$ leaves the disc after this midpoint, and $q_k=\lambda w_k$ with $\lambda<-\frac12$. This proves the claim.
+
+Consider $\Delta_1(p)$. On the open side between $a_1$ and $p$ the flow is directed towards the farther one of $a_2,a_3$, that is, to the side of $a_3$, by Lemma~\ref{lem:oneway}; and $\Delta_1(p)$ lies on this side, because $q_2$ lies between $a_1$ and $a_3$. On $(p,q_2]$ the flow is directed towards the nearer one of $a_1,a_3$, that is, to the side of $a_1$, which is the side of $\Delta_1(p)$. The third side is a part of the side of $\mathcal T$ between $a_1$ and $a_3$; there we use Lemma~\ref{lem:triangle}(a). The same argument applies to $\Delta_2(p)$: on the open side between $a_2$ and $p$ the flow is directed towards the farther one of $a_1,a_3$, that is, to the side of $a_3$ and of $q_1$; on $(p,q_1]$ towards the nearer one of $a_2,a_3$, that is, to the side of $a_2$; and on the third side into $\mathcal T$. (By Lemma~\ref{lem:triangle}(b) and since $p\in\mathcal T$, the hypotheses of Lemma~\ref{lem:oneway} are satisfied.)
+
+For the last statement, suppose that a gradient curve $\gamma$ satisfies $\gamma(0)\in\Delta_i(p)$ and $\gamma(t_1)\notin\Delta_i(p)$ for some $t_1>0$, and let $t_0<t_1$ be the last time before $t_1$ at which it is in $\Delta_i(p)$. Then $\gamma(t_0)\in\partial\Delta_i(p)\setminus\{p,a_i(p)\}$, and since $X_A$ points strictly into $\Delta_i(p)$ there, $\gamma(t)\in\Delta_i(p)$ for $t>t_0$ close to $t_0$, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:onlyp}
+Let $p\in\mathcal T$ be a critical point and $i\in\{1,2\}$. For almost every $x\in\Delta_i(p)$ the gradient curve through $x$ reaches $a_i(p)$. The triangle $\Delta_i(p)$ contains no critical point other than $p$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:deltas} and Lemma~\ref{lem:limits}(b), the gradient curve through a noncritical point $x\in\Delta_i(p)\setminus A$ reaches the only point $a_i(p)$ of $A$ in $\Delta_i(p)$, unless $x$ lies on one of the finitely many ascending separatrices. This proves the first statement. Suppose that $\Delta_i(p)$ contains a critical point $p'\ne p$. By Lemma~\ref{lem:deltas} it lies in the interior of $\Delta_i(p)$, hence in $\mathcal T$, and the first statement holds for $p'$ as well. The triangles $\Delta_1(p')$ and $\Delta_2(p')$ have interior points arbitrarily close to $p'$, and these belong to $\Delta_i(p)$. For almost every such point in $\Delta_l(p')$, $l\in\{1,2\}$, the gradient curve reaches both $a_i(p)$ and $a_l(p')$. So $a_1(p')=a_i(p)=a_2(p')$, a contradiction.
+\end{proof}
+
+\subsection{Points on a great circle}
+Triples on a great circle are simpler, because the circle is invariant under the flow.
+
+\begin{lemma}[Points on a great circle]\label{lem:circle}
+Let $A$ be a configuration of three points on a great circle $C$, and suppose that all critical points of $U_A$ are nondegenerate. Then every saddle $s$ lies on $C$. Its two neighbours in $A$ on the circle $C$ are nearer to $s$ than the third point of $A$, and the descending separatrices of $s$ are the open arcs of $C$ between $s$ and these two points. In particular, $A$ is Morse--Smale.
+\end{lemma}
+
+\begin{proof}
+Let $s=\infty$ in the chart, and suppose that $s\notin C$. Then $C$ has in the chart an equation $|w|^2+2\Re(\bar\kappa w)=1$ with $\kappa\in\C$. We insert $w_1,w_2,w_3$ and add the three equations. By~\eqref{eq:centroid} we get $\sum_i|w_i|^2=3$, and so $|\tau|\le3$. But $|\tau|>3$, since $s$ is a saddle. So $s\in C$, and after a rotation $C=\Rhat$. The numbers $w_1,w_2,w_3$ are real, and we may assume that $w_1>w_2>w_3$. As their sum is $0$, we have $w_1>0>w_3$ and $|w_2|<\min(w_1,|w_3|)$. So $a_1$ and $a_3$ are the neighbours of $s$, and they are nearer to $s$ than $a_2$. Let $\alpha$ be the open arc of $C$ between $a_3$ and $a_1$ that contains $s$. If $t$ is the arc length on $C$ and $t_i$ the parameter of $a_i$, then $U_A=\sum_i\log|2\sin\frac{t-t_i}2|$ on $C$. The second derivative $-\frac14\sum_i\sin^{-2}\frac{t-t_i}2$ of this function is negative, so $s$ is the only critical point on $\alpha$. The reflection in the plane of $C$ fixes the points of $A$, and the claim follows from Lemma~\ref{lem:arc}(i).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:three}\textup{(a)}]
+Let $s$ be a saddle. Suppose first that $A$ lies on a great circle. In the notation of the proof of Lemma~\ref{lem:circle} we have $|w_2|<\min(w_1,|w_3|)$. If $w_1=|w_3|$, then $w_2=0$; so $a_2$ is the antipode of $s$, and $|a_1-a_2|=|a_3-a_2|$, which is excluded. So the distances are different, and the claim follows from Lemma~\ref{lem:circle}.
+
+Now suppose that $A$ does not lie on a great circle. By Lemma~\ref{lem:triangle}, $s\in\mathcal T$, and its distances from the points of $A$ are different. Let $i\in\{1,2\}$, and let $x_n$ be points of the interior of $\Delta_i(s)$ that converge to $s$ and do not lie on the ascending separatrices of $s$. By the Hartman--Grobman theorem the gradient curves that start at $x_n$ leave a fixed neighbourhood of $s$ along the descending separatrices; so for one of them, $\delta$, every point of $\delta$ is a limit of points of these curves, after passing to a subsequence. As $\Delta_i(s)$ is closed, Lemma~\ref{lem:deltas} shows that $\delta\subset\Delta_i(s)$. Since $\Delta_1(s)\cap\Delta_2(s)=\{s\}$, the separatrices that we obtain for $i=1$ and $i=2$ are different. So one descending separatrix of $s$ lies in $\Delta_1(s)$ and the other one in $\Delta_2(s)$. They do not converge to $s$, because $U$ decreases strictly along them, and by Lemma~\ref{lem:onlyp} there is no other critical point in $\Delta_i(s)$. By Lemma~\ref{lem:limits}(b) they end at $a_1(s)$ and at $a_2(s)$.
+\end{proof}
+
+\subsection{Counting saddles by their farthest points}
+\begin{proof}[Proof of Theorem~\ref{thm:three}\textup{(b)}]
+By part~(a) no descending separatrix converges to a saddle; so $A$ is Morse--Smale. From now on the numbering of the points is fixed, such that
+\[
+|a_1-a_2|<|a_1-a_3|<|a_2-a_3| .
+\]
+For $k=1,2,3$ let $\Lambda_k$ be the set of all $x\in S^2$ that are farther from $a_k$ than from the two other points of $A$. The three planes $\{x\cdot(a_i-a_j)=0\}$ are different, since $a_1,a_2,a_3$ do not lie on a line, and they have a line in common. So $\Lambda_1,\Lambda_2,\Lambda_3$ are open lunes with the same two vertices, bounded by halves of the great circles $\{|x-a_i|=|x-a_j|\}$, and their closures cover $S^2$.
+
+\emph{The flow on the bisecting circles.} If $|x-a_i|=|x-a_j|$, then the terms of $a_i$ and $a_j$ in~\eqref{eq:Xvec} cancel in the direction $a_i-a_j$, and
+\[
+(a_i-a_j)\cdot X_A(x)=\frac{(a_i-a_j)\cdot a_k}{2(1-x\cdot a_k)}=\frac{|a_j-a_k|^2-|a_i-a_k|^2}{4(1-x\cdot a_k)}\ne0 .
+\]
+So there is no critical point on this circle, and the gradient curves cross it to the side of that one of $a_i,a_j$ that is closer to $a_k$. By our numbering, they cross from $\Lambda_1$ to $\Lambda_2$, from $\Lambda_1$ to $\Lambda_3$ and from $\Lambda_2$ to $\Lambda_3$. So $X_A$ points strictly into $\Lambda_3$ on $\partial\Lambda_3$ and strictly out of $\Lambda_1$ on $\partial\Lambda_1$. Moreover $a_1,a_2\in\Lambda_3$ and $a_3\in\Lambda_2$.
+
+\emph{Counting.} Let $M_k$ and $S_k$ be the numbers of local maxima and saddles in $\Lambda_k$. The field $Y_A$ of Lemma~\ref{lem:Y} has, in addition to the critical points, zeros of index $1$ at the points of $A$. By the Poincar\'e--Hopf theorem for the closed discs $\overline{\Lambda_3}$ and $\overline{\Lambda_1}$ (after rounding their two corners), $2+M_3-S_3=1$ and $M_1-S_1=1$. As $3+M-S=2$ by Theorem~\ref{thm:structure}(a), we get $1+M_2-S_2=0$.
+
+\emph{All local maxima lie in $\Lambda_1$.} Let $m$ be a local maximum, and let $m=\infty$ in the chart. Put $x_i=|w_i|^2$, $G=x_1+x_2+x_3$ and $y_i=x_i-\frac G3$. By~\eqref{eq:centroid} we have $2\Re(w_i\overline{w_j})=x_k-x_i-x_j$ and $|w_i-w_j|^2=2x_i+2x_j-x_k=2G-3x_k$ for $\{i,j,k\}=\{1,2,3\}$. The first identity gives
+\[
+|\tau|^2=\sum_ix_i^2+\sum_{i<j}2\Re(w_i^2\overline{w_j}^{\,2})=\sum_ix_i^2+\sum_{i<j}\bigl((x_k-x_i-x_j)^2-2x_ix_j\bigr)=6\sum_iy_i^2 .
+\]
+Since $m$ is a nondegenerate local maximum, $|\tau|<3$, so $\sum_iy_i^2<\frac32$; and $\sum_iy_i=0$ implies $y_k^2\le\frac23\sum_iy_i^2<1$ for every $k$. By~\eqref{eq:chordal} and the second identity,
+\[
+|a_i-a_j|^2=\frac{4(2G-3x_k)(1+x_k)}{(1+x_1)(1+x_2)(1+x_3)},
+\]
+and therefore $|a_j-a_k|^2-|a_i-a_k|^2$ is a positive multiple of
+\[
+(2G-3x_i)(1+x_i)-(2G-3x_j)(1+x_j)=(x_i-x_j)(2G-3-3x_i-3x_j)=3(x_i-x_j)(y_k-1).
+\]
+As $y_k<1$, $a_i$ is farther from $m$ than $a_j$, that is, $x_i<x_j$, if and only if $|a_j-a_k|>|a_i-a_k|$. So the point of $A$ farthest from $m$ is the one opposite to the longest side, which is $a_1$. Hence $m\in\Lambda_1$.
+
+\emph{Conclusion.} We have $M_2=M_3=0$ and $M_1=M$, so $S_3=S_2=1$ and $S_1=M-1$. By part~(a), the descending separatrices of a saddle in $\Lambda_k$ end at the two points of $A$ different from $a_k$. By Theorem~\ref{thm:crit}(c), $M\le2$.
+
+If $M=1$, there is one saddle in $\Lambda_3$ and one in $\Lambda_2$, so $G_A$ is the path $a_2a_1a_3$. The skeleton has one vertex and two loops, and the only rotation system of two loops at one vertex with three faces is the one in which the two ends of each loop are adjacent; so $K_A$ is the figure-eight.
+
+If $M=2$, there is one saddle in each lune, so $G_A$ is a triangle. The skeleton has two vertices and three edges. Suppose that an edge $e_s$ is a loop. Then the Jordan curve $\overline{e_s}$ meets $G_A$ only at $s$, where it crosses $\delta(s)$, by Theorem~\ref{thm:structure}(b). So the end points of $\delta(s)$ lie on different sides of $\overline{e_s}$; but they are joined by the two other edges of the triangle $G_A$, a contradiction. So the three edges of $K_A$ join its two vertices, and since $K_A$ has three faces, it is the theta graph.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:small}\textup{(c)}]
+The configurations of three points with two equal distances form a null set, and by Proposition~\ref{prop:generic} so do the configurations with a degenerate critical point. So almost every configuration satisfies the hypotheses of Theorem~\ref{thm:three} and is Morse--Smale. Let $A$ be an arbitrary Morse--Smale configuration of three points. By Proposition~\ref{prop:realise} all configurations close to $A$ are Morse--Smale of the type of $A$; in particular they have the same number of local maxima. Among them there are configurations that satisfy the hypotheses of Theorem~\ref{thm:three}. So $K_A$ is the figure-eight if $U_A$ has one local maximum and the theta graph if it has two, and there are no other cases. By Section~\ref{sec:twotypes} both types occur, so they form $\cT_3$.
+\end{proof}
+
+\begin{remark}[Two equal distances]\label{rem:isosceles}
+The hypothesis on the distances cannot be omitted in Theorem~\ref{thm:three}. \emph{Let $A$ be a configuration of three points with $|a_1-a_2|<|a_1-a_3|=|a_2-a_3|$, and suppose that all critical points of $U_A$ are nondegenerate and that there is only one local maximum. Then there is a saddle connection.} \textup{(}By Lemma~\ref{lem:circle}, such points do not lie on a great circle.\textup{)} Suppose that there is none. Then $A$ is Morse--Smale, and all configurations $A'$ close to $A$ are Morse--Smale and have one local maximum. By Lemma~\ref{lem:trap} and by continuous dependence on initial values and parameters, the descending separatrices of the saddles of $U_{A'}$ end at the points of $A'$ that correspond to those for $A$. So the pairs of indices $\{i,j\}$ for which $a_i$ and $a_j$ are joined by an edge of the zero graph are the same for all $A'$ close to $A$. But arbitrarily close to $A$ there are configurations with three different distances for which the side $a_1a_3$ is shorter than the side $a_2a_3$, and others for which it is longer. By Theorem~\ref{thm:three}(b) the zero graph is the path $a_2a_1a_3$ for the former and $a_1a_2a_3$ for the latter, a contradiction.
+
+An example is $A_\eps=\{i\eps,-i\eps,\alpha\}$ with $\alpha>0$ and small $\eps>0$; here one can see the saddle connection. The hypothesis on the distances is clear. As $\eps\to0$, the potential converges, off $0$ and $\alpha$, to the one with the triple of points $\{0,0,\alpha\}$. For it, \eqref{eq:dU} with $p(z)=z^2(z-\alpha)$ gives the equation $\bar z=\frac2z-\frac3\alpha$ for the critical points. So they are real, and they are the solutions $z_-<0<z_+$ of $z^2+\frac3\alpha z-2=0$. As $z_+z_-=-2$, $z_++z_-<0$ and the derivative of $\frac2z-\frac3\alpha$ is $-\frac2{z^2}$, we have $z_+<\sqrt2<|z_-|$, and as in Lemma~\ref{lem:hess} $z_+$ is a nondegenerate saddle and $z_-$ a nondegenerate local maximum; moreover $z_+<\alpha$. Near $0$ we write $z=\eps w$; then the potential is $\log|w^2+1|$ up to a constant and a function that tends to $0$ in $C^2$ on compact sets without $\pm i$, and for $C\eps\le|z|\le1/C$ its gradient does not vanish if $C$ is large. So for small $\eps$ there are exactly three critical points, the maximum close to $z_-$, a saddle $s$ close to $z_+$ and a saddle $s'$ close to $0$. They are nondegenerate, and by symmetry they are real. On $\Rhat$, which is invariant, $U_{A_\eps}$ tends to $-\infty$ at $\alpha$ and has a nondegenerate local minimum at $s'$, because $\log|w^2+1|$ has one at $w=0$ on the real axis. Between $s'$ and $\alpha$ there is no critical point except $s$. So $U_{A_\eps}$ decreases on the interval from $s$ to $s'$, and this interval is a gradient curve that joins two saddles.
+\end{remark}
+
+\section{Three points: the positions of the critical points}\label{sec:pos}
+
+For three points one can also say where the critical points are. We first prove a gradient formula that holds for every $N$ (Proposition~\ref{prop:gradient}). For $N=3$ we use it in a normal form: up to rotations, the configurations of three points are parametrised by the open unit ball $B^3$, on which a group of order $12$ acts by relabelling and reflection (Proposition~\ref{prop:ball}). Theorem~\ref{thm:A} locates all critical points for the parameters in a chamber of this group and shows that the parameters in the chamber for which there are two local maxima form a connected open set; Corollary~\ref{cor:ends} gives the end points of the separatrices in this normal form. The results of this section are not used in the rest of the paper. Section~\ref{sec:laguerre} holds for every $N$; from Section~\ref{sec:ball} on, $N=3$.
 
 \subsection{The centre-of-mass map}\label{sec:laguerre}
 Let $A$ be a configuration, written in a chart with $\infty\notin A$, and let $p$ and $R$ be as in~\eqref{eq:pR}. Put
@@ -749,7 +1303,7 @@ Let $D\subset S^2$ be an open spherical cap of radius less than $\pi/2$. If $x\i
 Write $D=\{y\in S^2:n\cdot y>\kappa\}$ with a unit vector $n$ and $0<\kappa<1$, so that $n\cdot x=\kappa$, and let $y=h_A(x)$, so that $n\cdot y\ge\kappa$. By Proposition~\ref{prop:gradient}, $y\ne x$, so $1-x\cdot y>0$, and $n\cdot P_x(y)=n\cdot y-\kappa\,(x\cdot y)\ge\kappa(1-x\cdot y)>0$. By~\eqref{eq:gradient}, $n\cdot X_A(x)>0$.
 \end{proof}
 
-\subsection{Three points: the parameter ball}\label{sec:ball}
+\subsection{The parameter ball}\label{sec:ball}
 From now on $N=3$. Let $\omega=e^{2\pi i/3}$ and $\zeta_k=\omega^{k-1}$ for $k=1,2,3$. We identify $\Chat$ with $S^2$ by the inverse of the chart, $W(w)=(2\Re w,2\Im w,|w|^2-1)/(|w|^2+1)$, and use the same letter for a point $w\in\Chat$ and the point $W(w)$; so $0$ is the south pole, $\infty$ the north pole, the points $\zeta_k$ lie on the equator, and $c\cdot w$ means $c\cdot W(w)$ for $c\in\R^3$. Let $Z=\{\zeta_1,\zeta_2,\zeta_3\}$.
 
 \begin{lemma}\label{lem:conj}
@@ -827,7 +1381,7 @@ If $c\in\Pi_C$, then $T$ in Lemma~\ref{lem:symc} for $g(w)=1/\bar w$ is an orien
 
 \emph{Sectors.} For $j=0,\dots,5$ let $S_j=\{w:\ j\pi/3<\arg w<(j+1)\pi/3\}$, $S_j^{\mathrm{in}}=S_j\cap\{|w|<1\}$ and $S_j^{\mathrm{out}}=S_j\cap\{|w|>1\}$. The mirror circles cut $S^2$ into these twelve regions. The six open half-lines $\{\arg w=j\pi/3\}$ are the \emph{rays} at $0^\circ,60^\circ,\dots,300^\circ$. The points of $Z$ are $1$ (on $C_0$ and the ray at $0^\circ$), $\omega$ (ray at $120^\circ$) and $\omega^2$ (ray at $240^\circ$).
 
-\subsection{The critical points}\label{sec:critthree}
+\subsection{Critical points in the chamber}\label{sec:critthree}
 For $\xi\in S^2$ and $y\ne\xi$ in the closed unit ball put $F_\xi(y)=P_\xi(y)/(1-\xi\cdot y)$.
 
 \begin{lemma}[Chords]\label{lem:chord}
@@ -965,163 +1519,21 @@ Let $c\in\mathrm{Ch}$, and let $M(c)$ be the number of local maxima of $U_c$, de
 (iv) By (b), $\Omega$ is the set of $c\in\mathrm{Ch}$ for which $S_0^{\mathrm{in}}$ contains a nondegenerate local maximum; it is disjoint from $\Sigma_0$, all critical points of its parameters are nondegenerate, and it is open, because a nondegenerate maximum persists. It is nonempty by (ii). By Lemma~\ref{lem:chord}, $c\in\Omega$ if and only if $c=(1-\lambda)w+\lambda h_0(w)$ for some $w\in S_0^{\mathrm{in}}$ and $0<\lambda<1/(1+k(w))$. So $\Omega$ is the image under a continuous map of the open set $D_2$ of pairs $(w,\lambda)$ with these properties for which $(1-\lambda)w+\lambda h_0(w)\in\mathrm{Ch}$. For each $w\in S_0^{\mathrm{in}}$ the fibre of $D_2$ over $w$ is an interval, since $\mathrm{Ch}$ is convex, and it is nonempty, since $c^*(w)\in\mathrm{Ch}$ by Lemma~\ref{lem:fold} and $\mathrm{Ch}$ is open. An open set whose projection onto the connected set $S_0^{\mathrm{in}}$ is onto and whose fibres are connected is connected (the projection is an open map). Hence $D_2$ and $\Omega$ are connected.
 \end{proof}
 
-\subsection{Separatrices}\label{sec:sep}
-
-\begin{lemma}\label{lem:FI}
-Let $c\in\mathrm{Ch}$ and let $D$ be a down-set as in the proof of Lemma~\ref{lem:counts}. Then every gradient curve of $U_c$ starting at a point of $D\setminus Z$ stays in $D$ for all positive times for which it is defined, and a gradient curve contained in $D$ meets $\partial D$ at most at points of $Z$.
-\end{lemma}
-
-\begin{proof}
-Let $\gamma(0)\in D\setminus Z$ and suppose that $\gamma(t_1)\notin D$. Let $t_0=\sup\{t\le t_1:\gamma(t)\in D\}<t_1$. Then $\gamma(t_0)\in\partial D\setminus Z$, and since $X_c(\gamma(t_0))$ points strictly into $D$, $\gamma(t)\in D$ for $t>t_0$ close to $t_0$, a contradiction. If a gradient curve contained in $D$ passed through $q\in\partial D\setminus Z$ at time $t_q$, it would lie outside $D$ at times $t<t_q$ close to $t_q$, for the same reason.
-\end{proof}
-
-The next lemma is valid for every $N$.
-
-\begin{lemma}[Tube lemma]\label{lem:tube}
-Let $A$ be a configuration whose critical points are nondegenerate, and let $R\subset S^2$ be a closed set such that (i) every gradient curve starting at a point of $R\setminus A$ stays in $R$ for all positive times for which it is defined; (ii) $R$ contains exactly one critical point $s$, which is a saddle lying in the interior of $R$; (iii) $S^2\setminus R$ is connected. Then the two descending separatrices of $s$ end at two different points of $R\cap A$.
-\end{lemma}
-
-\begin{proof}
-Points of $\delta_k(s)$ close to $s$ lie in the interior of $R$, so $\delta_k(s)\subset R$ by (i). By Lemma~\ref{lem:limits}(b), $\delta_k(s)$ either reaches a point $a_k\in A$, which lies in $R$ since $R$ is closed, or converges to a saddle in $R$ other than $s$, which (ii) excludes. Suppose that $a_1=a_2=a$. Then $J=\delta(s)\cup\{a\}$ is a Jordan curve (as in Lemma~\ref{lem:graph}(c)) contained in $R$. The connected set $S^2\setminus R$ lies in one component of $S^2\setminus J$; let $\Delta$ be the other one, so that $\Delta\subset R\setminus J$. The ascending separatrices of $s$ do not meet $J$, and by Lemma~\ref{lem:limits}(c) and (P1) they start on different sides of $J$; let $\sigma\subset\Delta$ be the one in $\Delta$. By Lemma~\ref{lem:limits}(a), $\sigma$ converges as $t\to-\infty$ to a critical point $p$ with $U_A(p)>U_A(s)$, and $p\in\overline\Delta\subset\Delta\cup J$. On $J$ we have $U_A\le U_A(s)$, so $p\in\Delta\subset R$ and $p\ne s$, which contradicts (ii).
-\end{proof}
-
-\begin{corollary}\label{cor:sep}
-Let $c\in\mathrm{Ch}\setminus\Sigma_0$.
-\begin{enumerate}
-\item[(a)] The descending separatrices of $s_2$ end at $\omega$ and $\omega^2$, and those of $s_5$ at $1$ and $\omega^2$. The arcs $\alpha_2=\overline{\delta(s_2)}$ and $\alpha_5=\overline{\delta(s_5)}$ lie in $R_2=\overline{S_2^{\mathrm{in}}\cup S_3^{\mathrm{in}}}$ and $R_5=\overline{S_3^{\mathrm{in}}\cup S_4^{\mathrm{in}}\cup S_5^{\mathrm{in}}}$, respectively, they meet $\partial R_2$ and $\partial R_5$ only at their endpoints, and $\alpha_2\cap\alpha_5=\{\omega^2\}$.
-\item[(b)] If $M(c)=1$, then $c$ is Morse--Smale, its zero graph is the path $\omega\,\omega^2\,1$, and its skeleton is the figure-eight.
-\item[(c)] If $M(c)=2$, then every saddle connection of $U_c$ is a descending separatrix of $s'$ that converges to $s_2$ or to $s_5$.
-\end{enumerate}
+\begin{corollary}[End points of the separatrices]\label{cor:ends}
+Let $c\in\mathrm{Ch}\setminus\Sigma_0$. Then $c$ is Morse--Smale. The descending separatrices of $s_2$ end at $\omega$ and $\omega^2$, those of $s_5$ at $1$ and $\omega^2$, and, if $c\in\Omega$, those of $s'$ at $1$ and $\omega$.
 \end{corollary}
 
 \begin{proof}
-(a) By Lemma~\ref{lem:FI}, the down-sets $R_2$ and $R_5$ satisfy (i) of Lemma~\ref{lem:tube}; by Theorem~\ref{thm:A} and Lemma~\ref{lem:exclusion} they contain only the critical points $s_2$ and $s_5$, respectively, in their interiors; and their complements are open discs. Since $R_2\cap Z=\{\omega,\omega^2\}$ and $R_5\cap Z=\{1,\omega^2\}$, Lemma~\ref{lem:tube} gives the endpoints. The closures are arcs as in Lemma~\ref{lem:graph}(c), the statement about the boundaries is the second part of Lemma~\ref{lem:FI}, and $\alpha_2\cap\alpha_5=\{\omega^2\}$ because $\delta(s_2)\cap\delta(s_5)=\emptyset$.
-
-(b) The critical points are $m_0,s_2,s_5$, all nondegenerate. By (a) all descending separatrices end at points of $Z$, so there is no saddle connection, and the zero graph has the edges $\delta(s_2)$ and $\delta(s_5)$. With $M=1$ and $S=2$ the skeleton is the figure-eight, as in the proof of Theorem~\ref{thm:small}(c).
-
-(c) A saddle connection is a descending separatrix of a saddle converging to another saddle. By (a) it is not one of $s_2$ or $s_5$, so it is a descending separatrix of $s'$, and it converges to $s_2$ or to $s_5$.
-\end{proof}
-
-\begin{lemma}\label{lem:T0}
-Let $c\in\Omega$ be Morse--Smale, let $\mathbb D=\{|w|<1\}$, and let $T_0$ be the component of $\mathbb D\setminus(\alpha_2\cup\alpha_5)$ that contains the set $Q=\{w:0<|w|<1,\ 0<\arg w<2\pi/3\}$.
-\begin{enumerate}
-\item[(a)] $T_0$ contains $m'$ and $s'$, no other critical point and no point of $Z$; its boundary lies in $C_0\cup\alpha_2\cup\alpha_5$; and every gradient curve starting at a point of $T_0$ stays in $T_0$ for all positive times for which it is defined.
-\item[(b)] The descending separatrices of $s'$ lie in $T_0$ and end at points $x_1,x_2\in Z$, and the type of $c$ is determined by $\{x_1,x_2\}$:
+Let $A$ be a configuration with $c(A)=c$, and let $\mu=\mu_A$. By Remark~\ref{rem:walls} its three distances are different, and all critical points of $U_A$ are nondegenerate, since $c\notin\Sigma_0$. So Theorem~\ref{thm:three} applies to $A$. Let $w$ be a saddle of $U_c$. The descending separatrices of the saddle $\mu(w)$ of $U_A$ end at the two points $a_k=\mu(\zeta_k)$ other than the one farthest from $\mu(w)$. By Proposition~\ref{prop:ball}(a), $|\mu(w)-a_k|^2$ is, up to a factor that does not depend on $k$, equal to $|w-\zeta_k|^2/(1-c\cdot\zeta_k)$, with chordal distances. By Lemma~\ref{lem:chord}(a), $c=(1-\lambda)w+\lambda h_0(w)$ with $0<\lambda<1$, and $1-x\cdot y=\frac12|x-y|^2$ for $x,y\in S^2$; so $2(1-c\cdot\zeta_k)=(1-\lambda)|w-\zeta_k|^2+\lambda|h_0(w)-\zeta_k|^2$. Hence $|\mu(w)-a_k|$ is the larger, the smaller the quotient $|h_0(w)-\zeta_k|/|w-\zeta_k|$ of chordal distances is. By~\eqref{eq:chordal} this quotient is, up to a factor that does not depend on $k$, equal to
 \[
-\{1,\omega\}\mapsto\text{(2), the theta graph};\quad \{1,\omega^2\},\{\omega,\omega^2\}\mapsto\text{(3)};\quad \{\omega^2,\omega^2\}\mapsto\text{(5)};\quad \{1,1\},\{\omega,\omega\}\mapsto\text{(6)}.
+\frac{|w^{-2}-\zeta_k|}{|w-\zeta_k|}=\frac{|1-(w/\zeta_k)^2|}{|w|^2|w-\zeta_k|}=\frac{|w+\zeta_k|}{|w|^2}
 \]
-\item[(c)] The type of $c$ is not the dumbbell (4).
-\end{enumerate}
-\end{lemma}
-
-\begin{proof}
-(a) The set $Q$ is connected and disjoint from $R_2\cup R_5\supset\alpha_2\cup\alpha_5$, so $T_0$ is well defined. It contains $S_0^{\mathrm{in}}\ni m',s'$. The other critical points are not in $\mathbb D\setminus(\alpha_2\cup\alpha_5)$: $m_0\notin\mathbb D$, $s_2\in\alpha_2$ and $s_5\in\alpha_5$; and $Z\subset C_0$. The boundary of a component of $\mathbb D\setminus(\alpha_2\cup\alpha_5)$ lies in $C_0\cup\alpha_2\cup\alpha_5$. A gradient curve starting in $T_0$ does not meet $\alpha_2\cup\alpha_5$ except at a point of $Z$ at its end (distinct gradient curves are disjoint, and $s_2,s_5$ are not reached in finite time), and it does not meet $C_0\setminus Z$, because by~\eqref{eq:directions} a gradient curve through a point of $C_0\setminus Z$ comes from $\{|w|>1\}$. So it stays in $\mathbb D\setminus(\alpha_2\cup\alpha_5)$, and by connectedness in $T_0$.
-
-(b) Points of $\delta_k(s')$ close to $s'$ lie in $T_0$, so $\delta_k(s')\subset T_0$ by (a), and since $c$ is Morse--Smale, $\delta_k(s')$ ends at a point $x_k\in Z$ (Lemma~\ref{lem:MS}). The zero graph has the edges $\delta(s_2)$, $\delta(s_5)$ and $\delta(s')$, joining $\omega,\omega^2$, then $1,\omega^2$, then $x_1,x_2$. By Theorem~\ref{thm:structure}(d), $e_s$ is an isthmus if and only if $s$ is a loop saddle, and two edges $e_s,e_t$ with $s,t$ not loop saddles form a cut if and only if $\delta(s),\delta(t)$ are parallel. Among the maps (2)--(6) of Figure~\ref{fig:six}, which are the maps with two vertices by the proof of Theorem~\ref{thm:small}(c), the theta graph has no isthmus and no cut of two edges, map (3) has no isthmus and such a cut, and maps (4)--(6) have exactly one isthmus. If $\{x_1,x_2\}=\{1,\omega\}$, the zero graph is a triangle, and the type is (2). If $\{x_1,x_2\}$ is $\{1,\omega^2\}$ or $\{\omega,\omega^2\}$, the zero graph has one pair of parallel edges and no loop, and the type is (3). If $x_1=x_2=x$, then $s'$ is the only loop saddle, and the type is (4), (5) or (6); (4) is excluded by (c). In maps (5) and (6) the two loops are then $e_{s_2}$, with the basins of $\omega$ and $\omega^2$ on its sides, and $e_{s_5}$, with those of $1$ and $\omega^2$, so the face bounded by both loops is the basin of $\omega^2$; the pendant edge $e_{s'}$ has the basin of $x$ on both sides, so it lies in the face bounded by both loops if $x=\omega^2$, which is map (5), and in a face bounded by one loop if $x\in\{1,\omega\}$, which is map (6).
-
-(c) Suppose that $x_1=x_2=x$, and let $J=\delta(s')\cup\{x\}$, a Jordan curve contained in $T_0\cup\{x\}$. We claim that $F=S^2\setminus(T_0\cup\{x\})$ is connected. It contains $L=\big((S^2\setminus\mathbb D)\cup\alpha_2\cup\alpha_5\big)\setminus\{x\}$, which is connected, since $(S^2\setminus\mathbb D)\setminus\{x\}$ is connected and $\alpha_2\setminus\{x\}$ and $\alpha_5\setminus\{x\}$ are connected and each contains an endpoint on $C_0$ different from $x$. Every other point of $F$ lies in a component $T\ne T_0$ of $\mathbb D\setminus(\alpha_2\cup\alpha_5)$; the set $T\cup(\partial T\setminus\{x\})$ is connected, as it lies between $T$ and $\overline T$, and $\partial T\setminus\{x\}$ is nonempty and contained in $L$. So $F$ is connected. As $F\cap J=\emptyset$, $F$ lies in one component of $S^2\setminus J$, and the other component $\Delta$ satisfies $\Delta\subset T_0$, so it contains no point of $Z$.
-
-In the dumbbell, both components of $S^2\setminus J$ contain a point of $Z$ other than $x$. Indeed, the isthmus is $e_{s'}$, and removing it leaves two vertices $u,v$, each with a loop, $\ell_u$ and $\ell_v$. The ascending separatrices of $s'$ start on different sides of $J$ (Lemma~\ref{lem:limits}(c) and (P1)) and lead to $u$ and to $v$ without meeting $J$, because $K_A\cap J=\{s'\}$ by Theorem~\ref{thm:structure}(b); so $u$ and $v$ lie on different sides of $J$. The Jordan curve $\overline{\ell_u}$ does not meet $J$. By Theorem~\ref{thm:structure}(f), both components of $S^2\setminus\overline{\ell_u}$ contain a point of $Z$; the component $Q'$ that does not contain the connected set $J$ satisfies that $\overline{Q'}=Q'\cup\overline{\ell_u}$ is connected and disjoint from $J$, so it lies on the side of $J$ that contains $u$, and its point of $Z$ is not $x$. The same holds for $v$. This contradicts $\Delta\cap Z=\emptyset$.
+with Euclidean distances, because $\zeta_k=\zeta_k^{-2}$. So the farthest point is the $a_k$ for which $-\zeta_k$ is nearest to $w$. We have $-\zeta_1=-1$, $-\zeta_2=e^{-i\pi/3}$ and $-\zeta_3=e^{i\pi/3}$. By Theorem~\ref{thm:A}, $5\pi/6<\arg s_2<\pi$, $-\pi/3<\arg s_5<0$ and $0<\arg s'<\pi/3$; so the farthest points for $s_2$, $s_5$ and $s'$ are $a_1$, $a_2$ and $a_3$. Since $\mu$ maps the gradient curves of $U_c$ onto those of $U_A$, this proves the claims.
 \end{proof}
-
-\begin{theorem}\label{thm:types}
-Let $A$ be a Morse--Smale configuration of three points. If $U_A$ has one local maximum, the skeleton of $A$ is the figure-eight. If it has two, the skeleton is the theta graph, the digon with a loop (3) or one of the maps (5) and (6) of Figure~\ref{fig:six}. In particular the dumbbell is not the skeleton of any Morse--Smale configuration, and $\cT_3$ is contained in the set of maps (1), (2), (3), (5) and (6).
-\end{theorem}
-
-\begin{proof}
-By Proposition~\ref{prop:realise}, the Morse--Smale configurations of the type of $A$ form an open set, and by Proposition~\ref{prop:ball}(c) its image under $c$ is open; since the four planes are nowhere dense, it contains a parameter off the planes, and applying an element of $\mathcal D$ we obtain a Morse--Smale parameter $c\in\mathrm{Ch}$ of the type of $A$, with the same number of maxima. Then $c\notin\Sigma_0$. If $M(c)=1$, Corollary~\ref{cor:sep}(b) applies; if $M(c)=2$, then $c\in\Omega$ and Lemma~\ref{lem:T0} applies.
-\end{proof}
-
-\subsection{Conjecture~\ref{conj:P} for three points}\label{sec:P3}
-On $\Omega$ the five critical points are nondegenerate and depend real-analytically on $c$. Let
-\[
-E=\{c\in\Omega:\ U_c\text{ has a saddle connection}\};
-\]
-by Corollary~\ref{cor:sep}(c), $c\in E$ if and only if a descending separatrix of $s'$ converges to $s_2$ or to $s_5$, and $\Omega\setminus E$ is the set of Morse--Smale parameters in $\Omega$.
-
-\begin{lemma}[Passage near $s_2$ and $s_5$]\label{lem:passage}
-Let $c_0\in\Omega$ and let $s(c)$ be $s_2(c)$ or $s_5(c)$. There are a neighbourhood $\mathcal N$ of $c_0$ and, for each of the two ascending separatrices $\sigma_j(c)$ of $s(c)$, labelled continuously on $\mathcal N$, a family of compact arcs $\Sigma_j(c)$ transversal to $X_c$ and depending real-analytically on $c\in\mathcal N$, such that $\Sigma_j(c)$ meets $\sigma_j(c)$ in exactly one point $v_j(c)$, which depends real-analytically on $c$, and every gradient curve of $U_c$, $c\in\mathcal N$, that crosses $\Sigma_j(c)$ at a point other than $v_j(c)$ reaches a point of $Z$.
-\end{lemma}
-
-\begin{proof}
-By~\cite[Remark~1 after Theorem~1.1]{CFL03}, used as in the proof of Corollary~\ref{cor:conditional}, the local stable and unstable curves of $s(c)$ depend real-analytically on $c$. Writing them as graphs over the eigenlines of the linear part, we obtain real-analytic coordinates $(a,b)$ centred at $s(c)$, depending real-analytically on $c$, in which the local unstable curve is $\{a=0\}$ and the local stable curve is $\{b=0\}$. As these curves are invariant, the field $Y_c$ of Lemma~\ref{lem:counts} has the form $(a\,\alpha,\,b\,\beta)$ with real-analytic $\alpha,\beta$, and for some $\eps_2>0$ we have $\alpha<0<\beta$ on $[-\eps_2,\eps_2]^2$ for all $c$ near $c_0$. In this square $|a|$ decreases, $|b|$ increases at an exponential rate, and the signs of $a$ and $b$ are preserved; so a gradient curve entering the square at a point $(\pm\eps_1,b)$ with $0<|b|\le\eps_2$ leaves it through a point $(a',\eps_2\operatorname{sign}b)$ with $|a'|\le\eps_1$. The points $(0,\pm\eps_2)$ lie on the descending separatrices of $s(c_0)$, which reach points of $Z$ by Corollary~\ref{cor:sep}(a). Reaching a point of $Z$ is an open condition in the initial point and the parameter, because the trapping discs work for all nearby parameters. Hence there are $\eps_1\in(0,\eps_2]$ and a neighbourhood $\mathcal N$ of $c_0$ such that for $c\in\mathcal N$ the gradient curves through all points $(a',\pm\eps_2)$ with $|a'|\le\eps_1$ reach $Z$. Take $\Sigma_j(c)=\{(\pm\eps_1,b):|b|\le\eps_2\}$ and $v_j(c)=(\pm\eps_1,0)$, with the sign that corresponds to $\sigma_j$.
-\end{proof}
-
-\begin{theorem}\label{thm:P3}
-The set $E$ is a null set with empty interior. The configurations of three points that are not Morse--Smale form a null set, and Conjecture~\ref{conj:P} holds for $N=3$. In particular the conclusion of Corollary~\ref{cor:conditional} holds for $N=3$ without any hypothesis.
-\end{theorem}
-
-\begin{proof}
-\emph{Step 1: $E$ is closed in $\Omega$.} Let $c\in\Omega\setminus E$. Both descending separatrices of $s'(c)$ reach points of $Z$, and they enter the trapping discs around these points, which can be used for all parameters near $c$. For $c'$ near $c$, the local unstable curve of $s'(c')$ is close to that of $s'(c)$, so by continuous dependence on initial conditions and parameters both descending separatrices of $s'(c')$ enter the same trapping discs and reach the same points of $Z$. So $c'\notin E$, and the pair of endpoints of the descending separatrices of $s'$ is locally constant on $\Omega\setminus E$. The same argument applies to every saddle at a parameter in $B^3$ whose critical points are nondegenerate.
-
-\emph{Step 2: local structure.} Let $c_0\in E$, and label the descending separatrices $\delta_1,\delta_2$ of $s'$ continuously near $c_0$. Let $P$ be the set of $k$ such that $\delta_k(c_0)$ converges to a saddle; for $k\in P$ this saddle is $s_{i(k)}(c_0)$ with $i(k)\in\{2,5\}$, and $\delta_k(c_0)$ is one of its ascending separatrices, $\sigma_{j(k)}$. For $k\notin P$, $\delta_k(c)$ reaches a point of $Z$ for all $c$ near $c_0$, as in Step~1. For $k\in P$, take $\Sigma_{j(k)}(c)$ and $v_{j(k)}(c)$ from Lemma~\ref{lem:passage} for the saddle $s_{i(k)}$. The curve $\delta_k(c_0)$ crosses $\Sigma_{j(k)}(c_0)$ transversally at $v_{j(k)}(c_0)$. By the real-analytic dependence of the local unstable curve of $s'$ on the parameter~\cite[Remark~1 after Theorem~1.1]{CFL03} and the implicit function theorem for the crossing time, for $c$ near $c_0$ the curve $\delta_k(c)$ crosses $\Sigma_{j(k)}(c)$ at a point $u_k(c)$ that depends real-analytically on $c$. Let $\Delta_k(c)$ be the coordinate $b$ of $u_k(c)$ in the coordinates of Lemma~\ref{lem:passage}, a real-analytic function. If $\Delta_k(c)=0$, then $u_k(c)=v_{j(k)}(c)$ and $\delta_k(c)=\sigma_{j(k)}(c)$, a saddle connection; if $\Delta_k(c)\ne0$, then $\delta_k(c)$ reaches a point of $Z$ by Lemma~\ref{lem:passage}. So near $c_0$, $\delta_k(c)$ can converge to a saddle only along the continuation of $\sigma_{j(k)}$, and there is a ball $\mathcal N$ centred at $c_0$ with
-\[
-E\cap\mathcal N=\bigcup_{k\in P}\{c\in\mathcal N:\Delta_k(c)=0\},\qquad 1\le|P|\le2 .
-\]
-
-\emph{Step 3: $V=\intr E$ is open and closed in $\Omega$.} Let $c_0\in\Omega$ be in the closure of $V$. By Step~1, $c_0\in E$; with $\mathcal N$ as in Step~2, the nonempty open set $V\cap\mathcal N$ is contained in the union of at most two closed sets $\{\Delta_k=0\}$, so one of them contains a nonempty open set. That $\Delta_k$ vanishes on the ball $\mathcal N$ by the identity theorem, so $\mathcal N\subset E$ and $c_0\in V$. Since $\Omega$ is connected (Theorem~\ref{thm:A}), $V=\emptyset$ or $V=\Omega$.
-
-\emph{Step 4: $V\ne\Omega$.} The point $c_{\mathrm{ax}}=(0,0,t)$, $0<t<1$, is the parameter of a dipole, which is Morse--Smale (Theorem~\ref{thm:families}(a)) with two maxima. By Proposition~\ref{prop:realise} and Proposition~\ref{prop:ball}(c), all parameters in a neighbourhood $\mathcal N_0$ of $c_{\mathrm{ax}}$ are Morse--Smale, and if $\mathcal N_0$ is small, they have two local maxima. Hence $\emptyset\ne\mathcal N_0\cap\mathrm{Ch}\subset\Omega\setminus E$. So $V=\emptyset$.
-
-\emph{Conclusion.} By Steps~3 and~4, $V=\emptyset$, so no $\Delta_k$ of Step~2 vanishes identically on the ball $\mathcal N$ (otherwise $\mathcal N\subset E$); hence $E\cap\mathcal N$ is a finite union of zero sets of nonzero real-analytic functions on a ball, which are null; by Lindel\"of's theorem countably many such balls cover $E$, so $E$ is null. A configuration that is not Morse--Smale has a degenerate critical point, or a parameter on one of the four planes, or a parameter in $g(E)$ for some $g\in\mathcal D$: indeed, a parameter off the planes is mapped into $\mathrm{Ch}$ by an element of $\mathcal D$, and a parameter in $\mathrm{Ch}\setminus\Sigma_0$ that is not Morse--Smale lies in $E$ by Corollary~\ref{cor:sep}(b),(c). The first set is null by Proposition~\ref{prop:generic}, and the others are preimages of null sets under the submersion $c$, hence null. Finally, a nonempty open set $\mathcal W$ as in Conjecture~\ref{conj:P} has positive measure, so it contains a Morse--Smale configuration, at which no descending separatrix of $s(A)$ is an ascending separatrix of $s'(A)$.
-\end{proof}
-
-\subsection{The remaining maps}\label{sec:B}
-By Theorem~\ref{thm:types}, Conjecture~\ref{conj:three} asks to exclude maps (3), (5) and (6). For $c\in\Omega\setminus E$ the descending separatrices of $s'$ end at points of $Z$, and by Lemma~\ref{lem:T0} these endpoints determine the type. Consider the following statements.
-\begin{itemize}
-\item[(B)] For every $c\in\Omega$ the two descending separatrices of $s'$ end at $1$ and at $\omega$.
-\item[(B$'$)] $E=\emptyset$, that is, no parameter in $\Omega$ has a saddle connection.
-\end{itemize}
-
-\begin{proposition}\label{prop:reduction}
-Statements (B) and (B$'$) are equivalent, and they imply Conjecture~\ref{conj:three}. Conjecture~\ref{conj:three} is equivalent to the statement that the descending separatrices of $s'$ end at $1$ and $\omega$ for every $c\in\Omega\setminus E$.
-\end{proposition}
-
-\begin{proof}
-(B) implies (B$'$) by definition. Assume (B$'$). By Step~1 of the proof of Theorem~\ref{thm:P3}, the pair of endpoints of the descending separatrices of $s'$ is then locally constant on $\Omega$, hence constant, as $\Omega$ is connected. For the dipole $c_{\mathrm{ax}}$ the saddle on the ray at $60^\circ$ has its descending separatrices in the two sectors between the rays at $-60^\circ$, $60^\circ$ and $180^\circ$ (Section~\ref{sec:families}), which contain $1$ and $\omega$; for $c\in\mathrm{Ch}$ near $c_{\mathrm{ax}}$, the saddle $s'$ is its continuation (proof of Theorem~\ref{thm:A}), and its descending separatrices end at $1$ and $\omega$ by the argument of Step~1, applied at $c_{\mathrm{ax}}$. So (B) holds.
-
-Let $T\in\cT_3$. As in the proof of Theorem~\ref{thm:types}, $T$ is the type of all parameters in a nonempty open subset of $\mathrm{Ch}\setminus\Sigma_0$ consisting of Morse--Smale parameters. If they have one maximum, $T$ is the figure-eight. Otherwise the open set lies in $\Omega\setminus E$, and if the descending separatrices of $s'$ end at $1$ and $\omega$ there, $T$ is the theta graph by Lemma~\ref{lem:T0}. With Theorem~\ref{thm:small}(c), this shows that the statement about $\Omega\setminus E$, and hence (B), implies Conjecture~\ref{conj:three}. Conversely, assume Conjecture~\ref{conj:three}. The pair of endpoints is locally constant on the open set $\Omega\setminus E$, by Step~1 of the proof of Theorem~\ref{thm:P3}. If it were not $\{1,\omega\}$ at some point, it would be different from $\{1,\omega\}$ on a nonempty open set of Morse--Smale parameters, whose type is not the theta graph by Lemma~\ref{lem:T0}; its preimage under $c$ is a nonempty open set of configurations, so this type would belong to $\cT_3$, a contradiction.
-\end{proof}
-
-We do not know whether Conjecture~\ref{conj:three} implies (B): at a point of $E$ where a function $\Delta_k$ of Theorem~\ref{thm:P3} vanishes without changing sign, the parameters on both sides could be of type theta.
-
-\begin{proof}[Proof of Theorem~\ref{thm:three}]
-Part~(a) is Theorem~\ref{thm:types} and part~(b) is Theorem~\ref{thm:P3}. For~(c), let $c\in\Omega$ and let $A$ be a configuration with $c(A)=c$. Since $c$ lies on none of the four planes, $A$ has three distinct mutual distances and does not lie on a great circle (Remark~\ref{rem:walls}). Since $U_A\circ\mu_A=U_c+C(A)$ (Proposition~\ref{prop:ball}(b)), $U_A$ has two local maxima. By the hypothesis of~(c), $U_A$ has no saddle connection, and hence neither has $U_c$, because $\mu_A$ maps the gradient curves of $U_c$ onto those of $U_A$. So $E=\emptyset$, that is, (B$'$) holds, and Conjecture~\ref{conj:three} follows from Proposition~\ref{prop:reduction}.
-\end{proof}
-
-The next proposition proves (B) near parts of the boundary of $\Omega$. Let $c$ be a point of the closure of $\Omega$ in $B^3$ at which all critical points of $U_c$ are nondegenerate. Then, for a small ball $\mathcal N$ centred at $c$, each critical point of $c$ has a continuation on $\mathcal N$, and every parameter in $\mathcal N$ has no other critical points; since $c$ is a limit of parameters with five critical points, $c$ has five, and $\mathcal N\cap\mathrm{Ch}\subset\Omega$. On the connected set $\mathcal N\cap\mathrm{Ch}$ the continuations stay in fixed regions, so we may call the critical points of $c$ $m_0,m',s',s_2,s_5$; they lie in the closures of $S_0^{\mathrm{out}}$, $S_0^{\mathrm{in}}$, $S_0^{\mathrm{in}}$, $S_2^{\mathrm{in}}\cap\{\arg w\ge5\pi/6\}$ and $S_5^{\mathrm{in}}$, respectively, and have the same types as for $c\in\Omega$.
-
-\begin{proposition}\label{prop:walls}
-Let $c$ be as above.
-\begin{enumerate}
-\item[(a)] If $c\in\Pi_C$ and $c$ lies on none of the planes $\Pi_0,\Pi_{60},\Pi_{120}$, then $c$ is Morse--Smale of type theta.
-\item[(b)] If $c\in\Pi_0\setminus\Pi_C$ and $c$ is not on the vertical axis, then either $s_5$ is the image of $s'$ under $w\mapsto\bar w$, or $c$ is not Morse--Smale. In the first case, if $c$ is Morse--Smale, then its type is theta.
-\item[(c)] If $c\in\Pi_{60}\setminus\Pi_C$ and $c$ is not on the vertical axis, then $m',s',m_0$ lie on the ray at $60^\circ$, in this order from $0$ to $\infty$, and $s_2,s_5$ are exchanged by $w\mapsto\omega\bar w$. If $c$ is Morse--Smale, its type is theta or map (5).
-\end{enumerate}
-Consequently, (B) holds on a neighbourhood in $\Omega$ of every point as in (a) and of every Morse--Smale point as in (b).
-\end{proposition}
-
-\begin{proof}
-For each of the four planes that does not contain $c$, the parameter $c$ lies on the same side of it as $\mathrm{Ch}$, so by Lemma~\ref{lem:crossing} the corresponding mirror circle carries no critical point and is crossed as in~\eqref{eq:directions}. If $c$ is Morse--Smale, then by Proposition~\ref{prop:realise} the parameters in $\mathcal N\cap\mathrm{Ch}$ are Morse--Smale of the type of $c$ (after shrinking $\mathcal N$), and by Step~1 of the proof of Theorem~\ref{thm:P3} the descending separatrices of $s'$, $s_2$ and $s_5$ end at the same points for them as for $c$; so Corollary~\ref{cor:sep}(a) and Lemma~\ref{lem:T0}(b) apply to $c$. Let $g$ be the reflection of the wall containing $c$, and $L$ its mirror circle. Since $gc=c$, we have $U_c\circ g=U_c$, so $g$ permutes the critical points of $U_c$ and preserves their types, and the proof of Lemma~\ref{lem:sym}(c), which uses only this invariance, shows that $L$ is invariant under the flow and that at critical points on $L$ the tangent line of $L$ is an eigenline of the Hessian. On an open arc of $L$ whose endpoints are in $Z$, the critical points of the restriction $U_c|_L$ are the critical points of $U_c$ on the arc, and they are nondegenerate for $U_c|_L$; since $U_c|_L\to-\infty$ at the endpoints, its local maxima and minima alternate, starting and ending with a maximum. A saddle of $U_c$ on $L$ that is a local maximum of $U_c|_L$ has its descending separatrices along $L$; a saddle that is a local minimum of $U_c|_L$ has its ascending separatrices along $L$ and its descending eigenline across $L$.
-
-(a) Here $g(w)=1/\bar w$, $L=C_0$, and $g$ maps each sector $S_j$ onto itself. The only critical point in $S_2$ is $s_2$, the only one in $S_5$ is $s_5$, and the only saddle in $S_0$ is $s'$; so $g$ fixes them, and they lie on $C_0$. By Remark~\ref{rem:walls}, $\mu_A(C_0)$ is a great circle containing $A$, for any $A$ with parameter $c$. Along it, with arc length $\theta$, $U_A=\sum_j\log(2|\sin\frac{\theta-\theta_j}2|)$ is strictly concave on each arc between consecutive points of $A$. So $U_c|_{C_0}$ has exactly one critical point on each of the arcs of $C_0$ from $1$ to $\omega$, from $\omega$ to $\omega^2$ and from $\omega^2$ to $1$; these are $s'$, $s_2$ and $s_5$, whose arguments lie in $(0,\pi/3)$, $[5\pi/6,\pi)$ and $(5\pi/3,2\pi)$. By Lemma~\ref{lem:arc}(i), applied to $A$ and the reflection in its great circle, the descending separatrices of $s'$, $s_2$ and $s_5$ are the half-arcs, ending at $1,\omega$, at $\omega,\omega^2$ and at $\omega^2,1$. So there is no saddle connection, $c$ is Morse--Smale, and the descending separatrices of $s'$ end at $1$ and $\omega$; by Lemma~\ref{lem:T0}(b) its type is theta.
-
-(b) Here $g(w)=\bar w$, $L=\Rhat$, and $C_0,\ell_{60},\ell_{120}$ carry no critical points. The saddle $g(s_2)$ has argument in $[\pi,7\pi/6]$, where $s_2$ is the only critical point, so $s_2=g(s_2)\in(-1,0)$. The maximum $g(m_0)$ lies in the closure of $S_5^{\mathrm{out}}$, which meets the closure of $S_0^{\mathrm{out}}$ only on the ray at $0^\circ$ and the closure of $S_0^{\mathrm{in}}$ only at $1$; so $g(m_0)=m_0\in(1,\infty)$, and similarly $g(m')=m'\in(0,1)$. Either $g(s')=s_5$, which is the first case, or $g(s')=s'$ and $g(s_5)=s_5$, so that $s',s_5\in(0,1)$. In the second case the open arc $\Rhat\setminus\{1\}$ carries, from $1$ through $\infty$ and $0$ back to $1$, the points $m_0$, $s_2$ and then $m',s',s_5$ in some order. By the alternation, the pattern is maximum, minimum, maximum, minimum, maximum, so one of the saddles $s',s_5$ is in the third or fifth position, a local maximum of $U_c|_L$, and its descending separatrix along $L$ towards the fourth point converges to the saddle there: this is a saddle connection. In the first case, if $c$ is Morse--Smale, the descending separatrices of $s_5$ end at $1$ and $\omega^2$ (Corollary~\ref{cor:sep}(a)), so $\delta(s')=g(\delta(s_5))$ ends at $g(1)=1$ and $g(\omega^2)=\omega$, and the type is theta by Lemma~\ref{lem:T0}(b).
-
-(c) Here $g(w)=\omega\bar w$, which maps $\arg w$ to $2\pi/3-\arg w$, exchanges $S_0$ with $S_1$ and $S_2$ with $S_5$, and fixes the ray at $60^\circ$; the circles $C_0,\ell_0,\ell_{120}$ carry no critical points. The maximum $g(m_0)$ lies in the closure of $S_1^{\mathrm{out}}$, which meets the closure of $S_0^{\mathrm{in}}$ only on $C_0$; so $g(m_0)=m_0$, on the ray at $60^\circ$ outside $C_0$. Similarly $g(m')=m'$. The saddle $g(s')$ lies in the closure of $S_1^{\mathrm{in}}$, so it is not $s_2$, whose argument is at least $5\pi/6$, and not $s_5$, since the closures of $S_5^{\mathrm{in}}$ and $S_1^{\mathrm{in}}$ meet only at $0$; so $g(s')=s'$. As $s_2\notin L$, $g(s_2)=s_5$. On the open arc $L\setminus\{\omega^2\}$ the critical points are $m'$, $s'$, $m_0$, with $m_0$ outside $C_0$ and none on the ray at $240^\circ$, so the alternation forces the order $m',s',m_0$ from $0$ to $\infty$, and $s'$ is a local minimum of $U_c|_L$. Hence the descending eigenline of $s'$ is across $L$, and its two descending separatrices are exchanged by $g$. If $c$ is Morse--Smale, they end at points $z$ and $g(z)$ of $Z$, and since $g$ exchanges $1$ and $\omega$ and fixes $\omega^2$, the endpoints are $\{1,\omega\}$ or $\{\omega^2,\omega^2\}$; Lemma~\ref{lem:T0}(b) gives theta or map (5).
-
-The last statement follows from Proposition~\ref{prop:realise} and Lemma~\ref{lem:T0}(b): near a Morse--Smale point of type theta, all parameters are Morse--Smale of type theta, and in $\Omega$ this means that the descending separatrices of $s'$ end at $1$ and $\omega$.
-\end{proof}
-
-Since $\partial\Omega\cap\mathrm{Ch}\subset\Sigma_0$ (a parameter of $\mathrm{Ch}\setminus\Sigma_0$ with one maximum has three nondegenerate critical points, and so have the parameters near it) and $\Pi_{120}$ meets the closure of $\mathrm{Ch}$ only on the vertical axis, a hypothetical open set of parameters in $\Omega\setminus E$ of type (3), (5) or (6) can approach the boundary of $\Omega$ only at $\Sigma_0$, at points of $\Pi_{60}$ (where map (5) is not excluded), at points of $\Pi_0$ that are not Morse--Smale, at boundary points with a degenerate critical point or on two planes, or at the sphere $\partial B^3$, where two points of the configuration collide.
-
-\begin{remark}[Numerical evidence for (B)]\label{rem:n3numerics}
-The following computations are evidence only; they are not used in any proof, and no interval arithmetic was used. Four independently written programs computed the endpoints of the descending separatrices of $s'$ for more than $8000$ parameters in $\Omega$: parameters of configurations of three independent uniform points ($137$, $179$ and $89$ parameters with two maxima among $3000$, $4000$ and $2000$ configurations), parameters of clustered configurations, parameters sampled uniformly in a chamber and kept when $M=2$, parameters sampled through the parametrisation in step~(iv) of the proof of Theorem~\ref{thm:A} with extra weight near $\Sigma_0$ and near $\partial\mathrm{Ch}$, and $800$ parameters next to $\Sigma_0$. In every conclusive case the endpoints were $1$ and $\omega$, that is, the type was theta; the only inconclusive sample lay at relative distance about $10^{-5}$ from $\Sigma_0$, where the root finder merged $m'$ and $s'$. On the wall $\Pi_{60}$, where Proposition~\ref{prop:walls}(c) leaves map (5) open, a grid of $150\times150$ parameters contained $17\,678$ parameters with five critical points; for all of them the order on the ray at $60^\circ$ was $m',s',m_0$ and the type was theta. In $300$ of $300$ samples in $\Omega$ the value of $U_c$ at $s'$ exceeded its values at $s_2$ and $s_5$, so a comparison of critical values cannot exclude the saddle connections of Corollary~\ref{cor:sep}(c).
-\end{remark}
 
 \section{Numerical evidence}\label{sec:numerics}
 
-The computations in this section were made with two independently written programs. They are evidence only and are not used in any proof. Computations for three points related to Section~\ref{sec:three} are described in Remark~\ref{rem:n3numerics}.
+The computations in this section were made with two independently written programs. They are evidence only and are not used in any proof.
 
 \emph{Method.} In the first program the critical points are the solutions of $\bar z=R(z)$, computed as roots of the polynomial equation $R^*(R(z))=z$ of degree $(N-1)^2+1$ in several random charts and polished by Newton's method; a configuration is accepted only if the numbers of maxima and saddles, classified by $|R'|\lessgtr1$ (Lemma~\ref{lem:hess}), satisfy $S-M=N-2$. Separatrices are integrated on $S^2\subset\R^3$ with an adaptive Runge--Kutta method until they enter small discs around the maxima or the points of $A$ on whose boundaries the flow was checked to point inward. The rotation system at each maximum is read off from the crossing points of the separatrices with these discs (near-ties are resolved using the face labels), and a sample is accepted only if the resulting map has exactly $N$ faces, each containing exactly one point of $A$, consistently with the endpoints of the descending separatrices. The second program finds critical points both by Newton's method on $S^2$ from a Fibonacci grid and by the polynomial method, integrates separatrices with a Dormand--Prince method of order $8$, and performs the same consistency checks. Samples are either uniform or \emph{clustered}, that is, a random subset of a uniform sample is shrunk towards one of its points. Clustered samples have fewer maxima than uniform ones; for instance, for $N=5$ the first program found $M\ge2$ in $280$ of $9999$ accepted clustered samples and in $2104$ of $15000$ uniform samples.
 
@@ -1143,7 +1555,7 @@ $N$ & samples & rejected & $M$ histogram (uniform samples) & types seen & non-si
 \label{tab:mc}
 \end{table}
 
-\emph{Results.} Table~\ref{tab:mc} summarises the first program. In about $10^5$ accepted configurations with $3\le N\le8$ we found no loop saddle, no pair of saddles joining the same two points of $A$, and no local maximum of degree $1$ or $2$; that is, the zero graph was always simple. For $N=3$ only the figure-eight and the theta graph occurred. For $N=4$ exactly six types occurred, the duals of the six connected simple maps on four vertices: besides the four types of Theorem~\ref{thm:families}, the map with two vertices of degrees $3$ and $5$ (three parallel edges and a loop; its dual is a triangle with a pendant edge) and the map with three vertices of degrees $3,3,4$ (the dual of $K_4$ minus an edge). The second program, run on $3000$ configurations with $N=3$ and $2000$ with $N=4$ ($70\%$ uniform, $30\%$ clustered), found only types that the first program had found: all $80$ configurations with $N=3$ and $M=2$ gave the theta graph, and the $123$ configurations with $N=4$ and $M\ge2$ gave $D_4$ ($92$ times), the map with degrees $3,5$ ($29$ times) and the dual of $K_4$ minus an edge ($2$ times); here $25$ of the $203$ configurations were first flagged for near-ties of crossing angles and were classified after a re-run with other numerical settings. The second program also made a small search for configurations with many maxima, for $4\le N\le20$, starting from four perturbations of each of the configurations produced by three runs of a minimisation of the logarithmic energy. It found no violation of $M\le2N-4$, and the largest values of $M$ found were
+\emph{Results.} Table~\ref{tab:mc} summarises the first program. In about $10^5$ accepted configurations with $3\le N\le8$ we found no loop saddle, no pair of saddles joining the same two points of $A$, and no local maximum of degree $1$ or $2$; that is, the zero graph was always simple. For $N\ge4$ this is not true for all configurations, by Theorem~\ref{thm:small-degree}: local maxima of degree two exist for every $N\ge4$, but they are too rare to be seen in samples of this size. (Loop saddles exist for $N\ge13$, where we did not take random samples.) For $N=3$ only the figure-eight and the theta graph occurred, in agreement with Theorem~\ref{thm:small}(c). For $N=4$ exactly six types occurred, the duals of the six connected simple maps on four vertices: besides the four types of Theorem~\ref{thm:families}, the map with two vertices of degrees $3$ and $5$ (three parallel edges and a loop; its dual is a triangle with a pendant edge) and the map with three vertices of degrees $3,3,4$ (the dual of $K_4$ minus an edge). The second program, run on $3000$ configurations with $N=3$ and $2000$ with $N=4$ ($70\%$ uniform, $30\%$ clustered), found only types that the first program had found: all $80$ configurations with $N=3$ and $M=2$ gave the theta graph, and the $123$ configurations with $N=4$ and $M\ge2$ gave $D_4$ ($92$ times), the map with degrees $3,5$ ($29$ times) and the dual of $K_4$ minus an edge ($2$ times); here $25$ of the $203$ configurations were first flagged for near-ties of crossing angles and were classified after a re-run with other numerical settings. The second program also made a small search for configurations with many maxima, for $4\le N\le20$, starting from four perturbations of each of the configurations produced by three runs of a minimisation of the logarithmic energy. It found no violation of $M\le2N-4$, and the largest values of $M$ found were
 \[
 \begin{array}{c|ccccccccccccccccc}
 N&4&5&6&7&8&9&10&11&12&13&14&15&16&17&18&19&20\\\hline
@@ -1154,34 +1566,32 @@ so that $M=2N-4$ was attained only for the Platonic values $N=4,6,12$.
 
 \section{Open problems}\label{sec:open}
 
-The main open problem behind Question~12.6 is whether almost every configuration of $N\ge4$ points is Morse--Smale; by Corollary~\ref{cor:conditional} this would follow from Conjecture~\ref{conj:P}, which holds for $N=3$ (Theorem~\ref{thm:P3}). The next problem is the exact list for $N=3$.
+For $N\le3$, Theorem~\ref{thm:small} answers Question~12.6. For $N\ge4$ the following questions remain.
 
-\begin{conjecture}\label{conj:three}
-$\cT_3$ consists of the figure-eight and the theta graph.
-\end{conjecture}
+\subsection*{Genericity} \emph{Is almost every configuration of $N\ge4$ points Morse--Smale?} By Corollary~\ref{cor:conditional} this would follow from Conjecture~\ref{conj:P}, which holds for $N=3$.
 
-By Theorem~\ref{thm:small}(c), Conjecture~\ref{conj:three} is equivalent to the statement that for $N=3$ and $M=2$ the skeleton has no loop, since the four other maps of Figure~\ref{fig:six} have loops and theta is the only loopless map among the six. By Theorem~\ref{thm:three}(a) the dumbbell does not occur, so it remains to exclude maps (3), (5) and (6). By Proposition~\ref{prop:reduction} this is equivalent to the statement that for every parameter $c\in\Omega$ without saddle connection the descending separatrices of the saddle $s'$ end at $1$ and $\omega$, and it would follow from the absence of saddle connections on $\Omega$ (statement (B$'$) of Section~\ref{sec:B}). This absence holds near the parts of the boundary of $\Omega$ described in Proposition~\ref{prop:walls}, and it is supported by the computations in Remark~\ref{rem:n3numerics}. A proof by continuation from these parts of the boundary would require control of the separatrices of $s'$ near the fold surface $\Sigma_0$, near the wall $\Pi_{60}$ and near the boundary sphere of $B^3$; the computations in Remark~\ref{rem:n3numerics} indicate that a comparison of critical values would not suffice. The following elementary fact may be useful.
-
-\begin{remark}\label{rem:jordan}
-Let $A$ be Morse--Smale and let $C\subset K_A$ be a Jordan curve formed by closed edges, for example a loop. Each basin is connected and disjoint from $C$, so it lies in the component of $S^2\setminus C$ that contains its point of $A$, and $K_A$ has zero area. By Theorem~\ref{thm:structure}(b),(c), each component of $S^2\setminus C$ has area $4\pi k/N$, where $k\ge1$ is the number of points of $A$ in it (Theorem~\ref{thm:structure}(f) gives $k\ge1$ for loops). For $N=3$ a loop therefore bounds a disc of area $4\pi/3$ containing exactly one point of $A$.
-\end{remark}
-
-The numerical evidence of Section~\ref{sec:numerics} suggests the following question.
-
-\begin{question}\label{q:simple}
-For which $N\ge3$ is the zero graph $G_A$ simple for every Morse--Smale configuration of $N$ points, that is, without loop saddles and without two saddles joining the same two points of $A$? For which $N$ is $\cT_N$ equal to the set of duals of connected simple maps on $N$ vertices?
+\subsection*{The maps that occur}
+\begin{question}\label{q:maps}
+Which maps belong to $\cT_N$ for $N\ge4$?
 \end{question}
 
-By Theorem~\ref{thm:structure}(d), $G_A$ is simple if and only if $K_A$ has no isthmus and no edge cut of size two, that is, $K_A$ is $3$-edge-connected. This would imply that every vertex of $K_A$ has degree at least $3$ (a vertex of degree $2$ without a loop is cut off by its two edges, and a vertex of degree $2$ with a loop forces $N=2$ by Theorem~\ref{thm:structure}(f)), hence $M\le2N-4$ (Remark~\ref{rem:general}(c)), and it would give Conjecture~\ref{conj:three} and $|\cT_4|\le6$. For the planar flow of the Gaussian entire function, pairs of saddles joining the same two zeros occur with positive probability~\cite[Theorem~B]{Iva1}. Configurations of $N$ points on the sphere that imitate the planar example at a small scale might produce such pairs when $N$ is large, so we do not expect a positive answer for all $N$. For $N=4$, Theorem~\ref{thm:families} realises four of the six duals of connected simple maps, and the other two were observed numerically; a proof that they are realised, and that no other type occurs, would determine $\cT_4$.
+By Theorems~\ref{thm:structure}, \ref{thm:crit} and~\ref{thm:degree} such a map has $N$ faces and at most $2N-4$ vertices, and all its vertices have degree at least two. The digon with a loop has these properties for $N=3$ and does not occur; so further conditions are needed. In random samples only maps occurred whose dual is simple, that is, has neither loops nor parallel edges (Section~\ref{sec:numerics}). By Theorem~\ref{thm:structure}(d), $G_A$ is simple if and only if $K_A$ has no isthmus and no edge cut of size two, that is, $K_A$ is $3$-edge-connected; then every vertex of $K_A$ has degree at least three. By Theorem~\ref{thm:three} and since types are locally constant, $G_A$ is simple for every Morse--Smale configuration of three points, and $\cT_3$ consists of the duals of the two connected simple maps on three vertices. For $N\ge4$ there are open sets of configurations for which two saddles have descending separatrices that end at the same two points of $A$ (Theorem~\ref{thm:small-degree}(a)); for $N=4$ this happens for a Morse--Smale configuration (Remark~\ref{rem:four}), so $G_A$ is not always simple, and if almost every configuration is Morse--Smale, then this holds for every $N\ge4$. For $N=4$, Theorem~\ref{thm:families} realises four of the six duals of connected simple maps on four vertices, and the other two were observed numerically.
+
+\begin{question}\label{q:isthmus}
+For which $N$ do loop saddles occur?
+\end{question}
+
+For Morse--Smale configurations with $N\le3$ they do not occur, and by Theorem~\ref{thm:small-degree}(b) they occur for every $N\ge13$. The case $4\le N\le12$ is not treated here.
 
 \begin{question}\label{q:max}
 For which $N\ge5$ is there a Morse--Smale configuration with $M=2N-4$, that is, one for which the vertices of $K_A$ have average degree $3$? Equality holds for $N=3,4,6,12$ (Theorem~\ref{thm:crit}(d)), and the numerical search of Section~\ref{sec:numerics} found it for no other $N\le20$.
 \end{question}
 
-Finally, Holden, Peres and Zhai showed that the expected number of maxima is of order $N/\log N$~\cite[Theorem~4]{HPZ21}. By Markov's inequality, $2(N+M-2)/M$, which is the average degree $2S/M$ of the vertices of $K_A$ when $A$ is Morse--Smale, therefore tends to infinity in probability as $N\to\infty$. It would be interesting to describe the typical local structure of the skeleton, for instance the distribution of the degree of a typical vertex, as $N\to\infty$.
+\subsection*{Many points}
+By~\cite[Theorem~4]{HPZ21} the expected number of maxima is of order $N/\log N$. When $A$ is Morse--Smale, the average degree of the vertices of $K_A$ is $2S/M=2(N+M-2)/M$. So, by Markov's inequality, this quantity tends to infinity in probability as $N\to\infty$. It would be interesting to describe the typical local structure of the skeleton, for instance the distribution of the degree of a typical vertex, as $N\to\infty$.
 
 \subsection*{Acknowledgments}
-This work was done with Grok Bot and Cursor agents.
+The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \begin{thebibliography}{PdM82}
 
@@ -1197,6 +1607,12 @@ C. Chryssomalakos, E. Guzm\'an-Gonz\'alez and E. Serrano-Ens\'astiga, \emph{Geom
 \bibitem[Die17]{Die17}
 R. Diestel, \emph{Graph theory}, 5th ed., Grad. Texts in Math., vol.~173, Springer, Berlin, 2017.
 
+\bibitem[DJYZ26]{DJYZ26}
+H. Deng, X. Jiang, X. Yang and J. Zou, \emph{Strict hot spots of second Neumann eigenfunctions on simply connected Lipschitz domains in two-dimensional space forms}, unrefereed preprint, 2026, arXiv:2611.38451.
+
+\bibitem[GMV93]{GMV93}
+P.~S. Griffin, T.~R. McConnell and G. Verchota, \emph{Conditioned Brownian motion in simply connected planar domains}, Ann. Inst. H. Poincar\'e Probab. Statist. \textbf{29} (1993), no.~2, 229--249.
+
 \bibitem[Hat02]{Hat02}
 A. Hatcher, \emph{Algebraic topology}, Cambridge University Press, Cambridge, 2002.
 
@@ -1208,6 +1624,12 @@ Curated by Paata Ivanisvili, \emph{Neighbouring basins of the gradient flow of t
 
 \bibitem[Iva3]{Iva3}
 Curated by Paata Ivanisvili, \emph{On the topology of the skeleton of the gradient flow of the Gaussian entire function potential}, preprint, 2026.
+
+\bibitem[JJT88]{JJT88}
+H.~Th. Jongen, P. Jonker and F. Twilt, \emph{The continuous, desingularized Newton method for meromorphic functions}, Acta Appl. Math. \textbf{13} (1988), no.~1--2, 81--121.
+
+\bibitem[JJT91]{JJT91}
+H.~Th. Jongen, P. Jonker and F. Twilt, \emph{On the classification of plane graphs representing structurally stable rational Newton flows}, J. Combin. Theory Ser. B \textbf{51} (1991), no.~2, 256--270.
 
 \bibitem[KhN06]{KhN06}
 D. Khavinson and G. Neumann, \emph{On the number of zeros of certain rational harmonic functions}, Proc. Amer. Math. Soc. \textbf{134} (2006), no.~4, 1077--1085.
@@ -1224,6 +1646,9 @@ R. Luce, O. S\`ete and J. Liesen, \emph{A note on the maximum number of zeros of
 \bibitem[Mar66]{Mar66}
 M. Marden, \emph{Geometry of polynomials}, 2nd ed., Math. Surveys, no.~3, Amer. Math. Soc., Providence, RI, 1966.
 
+\bibitem[Mar87]{Mar87}
+A. Marin, \emph{Les arbres de Shub--Smale}, Publ. D\'ep. Math. (Lyon) (1987), no.~4B, 1--7.
+
 \bibitem[Mil06]{Mil06}
 J. Milnor, \emph{Dynamics in one complex variable}, 3rd ed., Ann. of Math. Stud., vol.~160, Princeton University Press, Princeton, NJ, 2006.
 
@@ -1239,12 +1664,31 @@ J. Palis and W. de Melo, \emph{Geometric theory of dynamical systems. An introdu
 \bibitem[Pei62]{Pei62}
 M.~M. Peixoto, \emph{Structural stability on two-dimensional manifolds}, Topology \textbf{1} (1962), no.~2, 101--120.
 
+\bibitem[Pom92]{Pom92}
+Ch. Pommerenke, \emph{Boundary behaviour of conformal maps}, Grundlehren Math. Wiss., vol.~299, Springer, Berlin, 1992.
+
 \bibitem[Pra04]{Pra04}
 V.~V. Prasolov, \emph{Polynomials}, Algorithms Comput. Math., vol.~11, Springer, Berlin, 2004.
+
+\bibitem[SSH06]{SSH06}
+A. Singer, Z. Schuss and D. Holcman, \emph{Narrow escape, Part III: Non-smooth domains and Riemann surfaces}, J. Stat. Phys. \textbf{122} (2006), no.~3, 491--509.
+
+\bibitem[STW88]{STW88}
+M. Shub, D. Tischler and R.~F. Williams, \emph{The Newtonian graph of a complex polynomial}, SIAM J. Math. Anal. \textbf{19} (1988), no.~1, 246--256.
 
 \bibitem[Sun15]{Sun15}
 J. Sun, \emph{Critical points of holomorphic sections of line bundles and a spherical Gauss--Lucas theorem}, J. Geom. Anal. \textbf{25} (2015), no.~1, 269--280, arXiv:1303.5349.
 
+\bibitem[Tyu15]{Tyu15}
+N.~A. Tyurin, \emph{Special Bohr--Sommerfeld geometry}, preprint, 2015, arXiv:1508.06804.
+
+\bibitem[Tyu23]{Tyu23}
+N.~A. Tyurin, \emph{Special Bohr--Sommerfeld geometry: variations}, Izv. Math. \textbf{87} (2023), no.~3, 595--615, arXiv:2104.12461.
+
+\bibitem[Tyu25]{Tyu25}
+N.~A. Tyurin, \emph{Special Bohr--Sommerfeld geometry}, Russian Math. Surveys \textbf{80} (2025), no.~2, 299--334.
+
 \end{thebibliography}
 
 \end{document}
+

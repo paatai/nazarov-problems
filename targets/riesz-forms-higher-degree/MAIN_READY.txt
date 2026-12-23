@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+Target riesz-forms-higher-degree (N037, N041, N045, N050, N056): obstructions. No new pair (s,d) is solved.
+Theorem 1: s>=62, d-s>=36 or s>=32, d-s>=60: no proof of degree three (sums of squares, non-negative kernels, growth, weights; at most three points per term) bounds the oscillation of the density by the Riesz transform. Uses the audited certificates of riesz-null-forms-integer/constructor_A2.md.
+Theorem 2: k < s+2 points, d-s >= floor(k/2)-1: no proof of degree k bounds the Wolff energy by the Riesz transform and the density differences. Self-contained for k <= 5.
+Theorem 3: for every 1 < s < d a non-negative remainder N in a three-point identity with positive semi-definite kernels is zero; in the range of Theorem 1 the identity is trivial.
+Known, only quoted: Wolff energy ~ density differences for non-integer s (Chousionis-Prat-Tolsa 2016, N222). An earlier version of this file claimed a weaker form as new; corrected.
+Files: constructor_A.md, SKETCH.md, blind_statements_A.md (R1-R4), blind_hints_A.md, code_A/ (evidence only).
+Time: Tuesday 22 December 2026, 05:51 PT
+md5 of constructor_A.md: 665db3966a4f5d0c0fff640996122454

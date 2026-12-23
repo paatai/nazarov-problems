@@ -1,0 +1,45 @@
+== (1), q = 2 (integers only)
+ 3^0.7 < 2.16, 4^0.7 < 2.64: ok
+ 2(19/40)^2 3^0.7 + (1/20)^2 4^0.7 < 0.9813 < 1, so D(mu) > 0.7: ok
+ log2/log3 > 0.63: ok
+ sum of squares (19/20)^2 * 3/8 = 1083/3200: ok
+ log(3200/1083)/log3 < 0.987: ok
+== (2)
+ 100^(-log2/log3) = 0.054719295 < 0.055 < 0.057 < 1-sqrt(8/9) = 0.057190958: ok
+ (1-0.055)^2 > 8/9 (exact): ok
+== (1), general q: bound (B) at weight eps of the third map, and D_q(mu)+D_q(mu')
+  q=1.01  eps=2^-11: bound 0.990749 < 1 < 1.2652
+  q=1.1   eps=2^-8: bound 0.980118 < 1 < 1.27868
+  q=1.5   eps=2^-6: bound 0.962202 < 1 < 1.2992
+  q=2.0   eps=2^-5: bound 0.950587 < 1 < 1.31735
+  q=3.0   eps=2^-4: bound 0.932956 < 1 < 1.34916
+  q=5.0   eps=2^-3: bound 0.926798 < 1 < 1.41326
+  q=10.0  eps=2^-2: bound 0.991791 < 1 < 1.5439
+  q=50.0  eps=2^-2: bound 0.911009 < 1 < 1.52906
+== (3): constants
+ s=0.44121719737 s'=0.218104291986 delta=0.177013779639 s+s'=0.659321489355
+ (4*24^-s)^2 = 1-delta^2: ok
+ bound s+s'-log(9(1-delta^2)/8)/(2 log 24) = 0.645799416689 (< 0.6458: ok)
+== (3), Step 4: all pairs (w,v), exact rational positions
+ n=2: squares counted in the text 48, true number 48 (all orders together 48); lower bound holds for every order: ok; = 8^n Z_n: ok; bound from the text 0.70959083 = formula: ok; bound from the true numbers 0.70959083
+ n=4: squares counted in the text 3072, true number 3072 (all orders together 3072); lower bound holds for every order: ok; = 8^n Z_n: ok; bound from the text 0.68696047 = formula: ok; bound from the true numbers 0.68696047
+ n=6: squares counted in the text 208896, true number 208896 (all orders together 209472); lower bound holds for every order: ok; = 8^n Z_n: ok; bound from the text 0.67623768 = formula: ok; bound from the true numbers 0.67609327
+== generating function: coefficients of 2/(3 sqrt(1-t)-1) against Z_{2k}; growth 9/8
+ k=0..12 agree: ok
+ Z_202/Z_200 = 1.124999997, Z_402/Z_400 = 1.125
+  bound with words of length n=6: 0.67623768
+  bound with words of length n=8: 0.66993495
+  bound with words of length n=20: 0.65644526
+  bound with words of length n=50: 0.65015527
+  bound with words of length n=200: 0.64688994
+  bound with words of length n=400: 0.64634468
+== (3), other q: weights with p_i^q lambda_i^(-tau) = 1/4
+  q=1.2: 2p16+2p36=1 ok; D_q(mu)=0.4370318 <= s: ok; formula for the sum of q-th powers: ok; Z_n^(q) > 1 first for n=852; 1-(1-1/rho)^2 = 0.995211 < 1
+  q=1.5: 2p16+2p36=1 ok; D_q(mu)=0.4378606 <= s: ok; formula for the sum of q-th powers: ok; Z_n^(q) > 1 first for n=82; 1-(1-1/rho)^2 = 0.970563 < 1
+  q=2.0: 2p16+2p36=1 ok; D_q(mu)=0.4386942 <= s: ok; formula for the sum of q-th powers: ok; Z_n^(q) > 1 first for n=12; 1-(1-1/rho)^2 = 0.888889 < 1
+  q=3.0: 2p16+2p36=1 ok; D_q(mu)=0.439532 <= s: ok; formula for the sum of q-th powers: ok; Z_n^(q) > 1 first for n=2; 1-(1-1/rho)^2 = 0.64 < 1
+  q=6.0: 2p16+2p36=1 ok; D_q(mu)=0.4403733 <= s: ok; formula for the sum of q-th powers: ok; Z_n^(q) > 1 first for n=2; 1-(1-1/rho)^2 = 0.117539 < 1
+== planar remark: words of length 4 with two letters of each kind, projection orthogonal to (lam R - 1)t
+ linear part lam^4 without rotation: ok
+ multiplicities of the six projected images: [4, 2]
+ (4^2+1+1)/16^2 = 9/128 and 128/9 < 16: ok

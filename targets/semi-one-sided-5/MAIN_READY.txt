@@ -1,0 +1,19 @@
+Curated by Paata Ivanisvili
+
+MAIN_READY - target semi-one-sided-5 (N134), 09:28 PT, 22 December 2026. Status: PARTIAL (a reduction to one inequality; N134 itself stays open).
+
+Frozen files (md5):
+  constructor_A.md        66daa992f71c400f6029ebe323692742
+  blind_statements_A.md   ef7e3e96bc3b4ab90dd934cbff05c9d7
+  blind_hints_A.md        7d96f26f5a4557f311e2e2b5e7f03041
+
+Claims (all proved in constructor_A.md):
+  Theorem 1. If cost_mu(K) <= c0 exp(B|K| + A mu(T)) for all mu = l chi_E dm with |E| = beta and some A < (1-beta)/beta, then the missing lemma
+             (L*) holds for |F| >= 1-beta and N134 has an affirmative answer (via the verified reduction in the paper, Proposition 8.1(c)).
+  Corollary 1.1. Conjecture X (cost_mu(K) <= D(mu(T),|K|)) would give (L*) with C = 4 sqrt2, theta = 1/6, and N134 with every C > 48 log(4 sqrt2).
+  Theorem 2. Conjecture X holds for the heads {1,...,n}, with equality for point masses.
+  Proposition 3. cost^2 = det B[K]/det B[K-1]; sum over translates of log cost^2 <= 2 mu(T)|K|; first variation in the measure; extremal
+             measures: |v| is maximal on the support.
+  Proposition 4 (conditional). Inequality (S), int |v|^2 dmubar <= Psi_n(|v|^2) for the minimizers, implies Conjecture X.
+Not claimed: Conjecture X, (S), N134. Numerics (no proof uses it): no violation of Conjecture X or (S) in all searches.
+Re-read as a hostile referee before freezing. Later results of this pass go to separate files.

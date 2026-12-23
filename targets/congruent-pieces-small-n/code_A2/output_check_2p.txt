@@ -1,0 +1,31 @@
+Curated by Paata Ivanisvili
+
+trapezoid [60, 90, 90, 120] closed; eta [1, -I, -1, 1] ell 3*l/2 - sqrt(3)*I*l/2 A l*(l/2 + 2*x)
+trapezoid [60, 30, 150, 120] closed; eta [1, I, -1, 1] ell 3*l + sqrt(3)*I*l A l*(2*l + 2*x)
+trapezoid [60, 150, 30, 120] closed; eta [1, I, -1, 1] ell sqrt(3)*I A 2*x + 1
+60,60,90,150 [60, 60, 90, 150] closed; eta [1, 1, -I, 1] ell None A None
+30,90,120,120 [30, 90, 120, 120] closed; eta [1, -I, I, -I] ell -3*I*x + sqrt(3)*z A -x**2 + 2*x*z + z**2
+30,120,90,120 [30, 120, 90, 120] closed; eta [1, -1, I, -I] ell sqrt(3)*(-I*x + y) A x**2 + 2*sqrt(3)*x*y + y**2
+cyclic 90 [60, 90, 120, 90] closed; eta [1, -I, I, 1] ell T - I*q A T**2/3 - q**2/3
+cyclic 30 [60, 30, 120, 150] closed; eta [1, I, -I, 1] ell T + I*q A T**2/3 - q**2/3
+cyclic 150 [60, 150, 120, 30] closed; eta [1, I, -I, 1] ell T + I*q A T**2/3 - q**2/3
+cyclic 90 modulo Y: a/b = (3 - sqrt(3))**2/6  d/b = 1
+cyclic 30 modulo Y: a/b = sqrt(3)*(3 - sqrt(3))/3  d/b = 1
+cyclic 150 modulo Y: a/b = (1 - sqrt(3))/2  d/b = 1
+discriminants of 4.6 and 4.9: correct
+x in 4.7 and 4.8: correct
+P2 [60, 90, 120, 150, 120] closed; eta [1, -I, I, -1, 1] ell None A None
+P3 [60, 90, 150, 120, 120] closed; eta [1, -I, 1, -1, 1] ell None A None
+P4 abdec [30, 90, 135, 165, 120] closed; eta - ell None A None
+P4 abedc [30, 90, 165, 135, 120] closed; eta - ell None A None
+P4 abecd [30, 90, 165, 120, 135] closed; eta - ell None A None
+P4 abdce [30, 90, 135, 120, 165] closed; eta - ell None A None
+n 10 angles (12, 72, 96) distance of L from the sums of at most n sides 0.10304
+n 10 angles (60, 48, 72) distance of L from the sums of at most n sides 0.026524
+n 10 angles (120, 24, 36) distance of L from the sums of at most n sides 0.072212
+n 10 angles (120, 12, 48) distance of L from the sums of at most n sides 0.0089114
+n 14 angles (120, 60/7, 360/7) distance of L from the sums of at most n sides 0.071808
+n 14 angles (120, 120/7, 300/7) distance of L from the sums of at most n sides 0.040489
+n 14 angles (120, 180/7, 240/7) distance of L from the sums of at most n sides 0.026828
+n 22 angles (120, 300/11, 360/11) distance of L from the sums of at most n sides 0.02289
+all checks passed

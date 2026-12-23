@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+(17,60): P(X_l,.) > 0 for l <= 80 (root isolation); Gamma formula / polynomial formula - 1 = 5.3e-86; vertex sum OK
+(19,60): P(X_l,.) > 0 for l <= 80 (root isolation); Gamma formula / polynomial formula - 1 = 5.4e-86; vertex sum OK
+(21,60): P(X_l,.) > 0 for l <= 80 (root isolation); Gamma formula / polynomial formula - 1 = 8.9e-86; vertex sum OK
+(23,60): P(X_l,.) > 0 for l <= 80 (root isolation); Gamma formula / polynomial formula - 1 = 4.4e-86; vertex sum OK
+(25,60): P(X_l,.) > 0 for l <= 80 (root isolation); Gamma formula / polynomial formula - 1 = 1.2e-85; vertex sum OK
+(27,60): P(X_l,.) > 0 for l <= 80 (root isolation); Gamma formula / polynomial formula - 1 = 2.4e-84; vertex sum OK
+(31,60): P(X_l,.) > 0 for l <= 80 (root isolation); Gamma formula / polynomial formula - 1 = 1.1e-82; vertex sum OK

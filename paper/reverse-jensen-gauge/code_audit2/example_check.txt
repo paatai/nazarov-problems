@@ -1,0 +1,12 @@
+L= 1 ||T||/b=1.9759 ||T0||/b=1.2287  kappa>=0.592 | rho=1/2 mean=0.3585 gauge(x)=1.71883 gauge(v0)=2.05845 log(gauge)/mean=1.511 | rho=9/10 mean=0.6453 gauge(x)=7.48458 gauge(v0)=10.5594 log(gauge)/mean=3.119
+L= 2 ||T||/b=2.0915 ||T0||/b=1.6626  kappa>=0.687 | rho=1/2 mean=0.2480 gauge(x)=1.49954 gauge(v0)=2.08303 log(gauge)/mean=1.634 | rho=9/10 mean=0.4465 gauge(x)=5.52829 gauge(v0)=10.8684 log(gauge)/mean=3.830
+L= 3 ||T||/b=2.4041 ||T0||/b=2.1078  kappa>=0.851 | rho=1/2 mean=0.1838 gauge(x)=1.37317 gauge(v0)=2.11017 log(gauge)/mean=1.725 | rho=9/10 mean=0.3309 gauge(x)=4.41547 gauge(v0)=11.2859 log(gauge)/mean=4.488
+L= 4 ||T||/b=2.7408 ||T0||/b=2.5225  kappa>=0.978 | rho=1/2 mean=0.1455 gauge(x)=1.29927 gauge(v0)=2.15615 log(gauge)/mean=1.799 | rho=9/10 mean=0.2620 gauge(x)=3.78547 gauge(v0)=11.9891 log(gauge)/mean=5.082
+L= 5 ||T||/b=3.0601 ||T0||/b=2.8939  kappa>=1.174 | rho=1/2 mean=0.1213 gauge(x)=1.25413 gauge(v0)=2.22228 log(gauge)/mean=1.867 | rho=9/10 mean=0.2183 gauge(x)=3.42525 gauge(v0)=13.016 log(gauge)/mean=5.639
+L= 6 ||T||/b=3.3494 ||T0||/b=3.2204  kappa>=1.307 | rho=1/2 mean=0.1051 gauge(x)=1.22553 gauge(v0)=2.30721 log(gauge)/mean=1.936 | rho=9/10 mean=0.1891 gauge(x)=3.22586 gauge(v0)=14.3884 log(gauge)/mean=6.193
+L= 7 ||T||/b=3.6065 ||T0||/b=3.5048  kappa>=1.523 | rho=1/2 mean=0.0937 gauge(x)=1.20706 gauge(v0)=2.40988 log(gauge)/mean=2.009 | rho=9/10 mean=0.1686 gauge(x)=3.13111 gauge(v0)=16.1414 log(gauge)/mean=6.770
+L= 8 ||T||/b=3.8327 ||T0||/b=3.7517  kappa>=1.736 | rho=1/2 mean=0.0853 gauge(x)=1.19516 gauge(v0)=2.52986 log(gauge)/mean=2.089 | rho=9/10 mean=0.1536 gauge(x)=3.11119 gauge(v0)=18.3286 log(gauge)/mean=7.389
+L=12 ||T||/b=4.4904 ||T0||/b=4.4547  kappa>=2.352 | rho=1/2 mean=0.0672 gauge(x)=1.18236 gauge(v0)=3.19227 log(gauge)/mean=2.494 | rho=9/10 mean=0.1209 gauge(x)=3.56601 gauge(v0)=33.2858 log(gauge)/mean=10.515
+L=16 ||T||/b=4.8855 ||T0||/b=4.8680  kappa>=2.817 | rho=1/2 mean=0.0591 gauge(x)=1.19805 gauge(v0)=4.21085 log(gauge)/mean=3.057 | rho=9/10 mean=0.1064 gauge(x)=4.90175 gauge(v0)=66.55 log(gauge)/mean=14.938
+L=24 ||T||/b=5.2987 ||T0||/b=5.2932  kappa>=3.495 | rho=1/2 mean=0.0521 gauge(x)=1.28477 gauge(v0)=7.98191 log(gauge)/mean=4.812 | rho=9/10 mean=0.0937 gauge(x)=13.5541 gauge(v0)=314.311 log(gauge)/mean=27.809
+all exact assertions hold

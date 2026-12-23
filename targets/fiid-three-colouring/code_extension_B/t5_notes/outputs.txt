@@ -1,0 +1,121 @@
+== pair_ogp.py
+d=4
+  alpha=0.3333  Psi=0.57536  (err 2.8e-17)
+  alpha=0.3808  Psi=0.57441  (err 3.8e-14)
+  alpha=0.4282  Psi=0.57176  (err 2.3e-14)
+  alpha=0.4756  Psi=0.56760  (err 3.1e-14)
+  alpha=0.5231  Psi=0.56204  (err 4.0e-14)
+  alpha=0.5705  Psi=0.55506  (err 5.4e-14)
+  alpha=0.6179  Psi=0.54658  (err 2.8e-14)
+  alpha=0.6654  Psi=0.53640  (err 4.3e-14)
+  alpha=0.7128  Psi=0.52420  (err 2.7e-14)
+  alpha=0.7603  Psi=0.50942  (err 5.1e-14)
+  alpha=0.8077  Psi=0.49120  (err 4.4e-14)
+  alpha=0.8551  Psi=0.46801  (err 4.8e-14)
+  alpha=0.9026  Psi=0.43698  (err 6.9e-14)
+  alpha=0.9500  Psi=0.39138  (err 6.4e-14)
+  alpha=0.9700  Psi=0.36345  (err 6.0e-14)
+  alpha=0.9900  Psi=0.32328  (err 4.6e-14)
+  alpha=0.9990  Psi=0.29351  (err 5.5e-14)
+  alpha=1.0000  Psi=0.28768  (err 0.0e+00)
+d=5
+  alpha=0.3333  Psi=0.16990  (err 2.8e-17)
+  alpha=0.3808  Psi=0.16995  (err 3.8e-14)
+  alpha=0.4282  Psi=0.17026  (err 2.3e-14)
+  alpha=0.4756  Psi=0.17100  (err 3.1e-14)
+  alpha=0.5231  Psi=0.17223  (err 4.0e-14)
+  alpha=0.5705  Psi=0.17395  (err 5.4e-14)
+  alpha=0.6179  Psi=0.17610  (err 2.8e-14)
+  alpha=0.6654  Psi=0.17852  (err 4.3e-14)
+  alpha=0.7128  Psi=0.18093  (err 2.7e-14)
+  alpha=0.7603  Psi=0.18289  (err 5.1e-14)
+  alpha=0.8077  Psi=0.18363  (err 4.4e-14)
+  alpha=0.8551  Psi=0.18182  (err 4.8e-14)
+  alpha=0.9026  Psi=0.17484  (err 6.9e-14)
+  alpha=0.9500  Psi=0.15628  (err 6.4e-14)
+  alpha=0.9700  Psi=0.14077  (err 6.0e-14)
+  alpha=0.9900  Psi=0.11372  (err 4.6e-14)
+  alpha=0.9990  Psi=0.09009  (err 5.5e-14)
+  alpha=1.0000  Psi=0.08495  (err 0.0e+00)
+d=6
+  alpha=0.3333  Psi=-0.23557  (err 2.8e-17)
+  alpha=0.3808  Psi=-0.23451  (err 3.8e-14)
+  alpha=0.4282  Psi=-0.23123  (err 2.3e-14)
+  alpha=0.4756  Psi=-0.22561  (err 3.1e-14)
+  alpha=0.5231  Psi=-0.21758  (err 4.0e-14)
+  alpha=0.5705  Psi=-0.20715  (err 5.4e-14)
+  alpha=0.6179  Psi=-0.19438  (err 2.8e-14)
+  alpha=0.6654  Psi=-0.17937  (err 4.3e-14)
+  alpha=0.7128  Psi=-0.16234  (err 2.7e-14)
+  alpha=0.7603  Psi=-0.14365  (err 5.1e-14)
+  alpha=0.8077  Psi=-0.12394  (err 4.4e-14)
+  alpha=0.8551  Psi=-0.10436  (err 4.8e-14)
+  alpha=0.9026  Psi=-0.08731  (err 6.9e-14)
+  alpha=0.9500  Psi=-0.07882  (err 6.4e-14)
+  alpha=0.9700  Psi=-0.08190  (err 6.0e-14)
+  alpha=0.9900  Psi=-0.09585  (err 4.6e-14)
+  alpha=0.9990  Psi=-0.11334  (err 5.5e-14)
+  alpha=1.0000  Psi=-0.11778  (err 0.0e+00)
+
+== revealed.py (population 10^5, 2 runs each)
+d=5
+  r=0.00  alpha=0.3333  Phi=0.08495  H(v|obs)=1.0986
+  r=0.02  alpha=0.6811  Phi=0.08699  H(v|obs)=0.5312
+  r=0.05  alpha=0.9053  Phi=0.05886  H(v|obs)=0.1483
+  r=0.10  alpha=0.9295  Phi=0.05789  H(v|obs)=0.1065
+  r=0.20  alpha=0.9506  Phi=0.05243  H(v|obs)=0.0723
+  r=0.30  alpha=0.9630  Phi=0.04177  H(v|obs)=0.0534
+  r=0.40  alpha=0.9713  Phi=0.03484  H(v|obs)=0.0409
+  r=0.50  alpha=0.9779  Phi=0.02501  H(v|obs)=0.0313
+  r=0.60  alpha=0.9839  Phi=0.01898  H(v|obs)=0.0227
+  r=0.70  alpha=0.9888  Phi=0.01356  H(v|obs)=0.0156
+  r=0.80  alpha=0.9930  Phi=0.00943  H(v|obs)=0.0098
+  r=0.90  alpha=0.9968  Phi=0.00453  H(v|obs)=0.0045
+d=4
+  r=0.00  alpha=0.3333  Phi=0.28768  H(v|obs)=1.0986
+  r=0.02  alpha=0.3950  Phi=0.26611  H(v|obs)=0.9926
+  r=0.05  alpha=0.4767  Phi=0.24127  H(v|obs)=0.8517
+  r=0.10  alpha=0.5917  Phi=0.19436  H(v|obs)=0.6559
+  r=0.20  alpha=0.7652  Phi=0.13363  H(v|obs)=0.3676
+  r=0.30  alpha=0.8639  Phi=0.10301  H(v|obs)=0.2067
+  r=0.40  alpha=0.9136  Phi=0.07706  H(v|obs)=0.1275
+  r=0.50  alpha=0.9422  Phi=0.05434  H(v|obs)=0.0836
+  r=0.60  alpha=0.9608  Phi=0.04256  H(v|obs)=0.0560
+  r=0.70  alpha=0.9744  Phi=0.03110  H(v|obs)=0.0361
+  r=0.80  alpha=0.9851  Phi=0.02092  H(v|obs)=0.0208
+  r=0.90  alpha=0.9930  Phi=0.00804  H(v|obs)=0.0097
+d=6
+  r=0.00  alpha=0.3333  Phi=-0.11778  H(v|obs)=1.0986
+  r=0.02  alpha=0.9766  Phi=0.02761  H(v|obs)=0.0334
+  r=0.05  alpha=0.9776  Phi=0.02223  H(v|obs)=0.0319
+  r=0.10  alpha=0.9792  Phi=0.01983  H(v|obs)=0.0296
+  r=0.20  alpha=0.9827  Phi=0.01775  H(v|obs)=0.0245
+  r=0.30  alpha=0.9856  Phi=0.01399  H(v|obs)=0.0203
+  r=0.40  alpha=0.9884  Phi=0.01792  H(v|obs)=0.0163
+  r=0.50  alpha=0.9904  Phi=0.01101  H(v|obs)=0.0134
+  r=0.60  alpha=0.9928  Phi=0.00769  H(v|obs)=0.0101
+
+== hsk_mc.py (arguments 5 6 40000)
+d=5 k=1: H(S_k)=4.52127 +- 0.00084   (d-1)^k ln3=4.39445   ratio 1.02886 +- 0.00019
+d=5 k=2: H(S_k)=18.13981 +- 0.00221   (d-1)^k ln3=17.57780   ratio 1.03197 +- 0.00013
+d=5 k=3: H(S_k)=72.59573 +- 0.00469   (d-1)^k ln3=70.31119   ratio 1.03249 +- 0.00007
+d=5 k=4: H(S_k)=290.38411 +- 0.00949   (d-1)^k ln3=281.24475   ratio 1.03250 +- 0.00003
+d=5 k=5: H(S_k)=1161.60011 +- 0.01895   (d-1)^k ln3=1124.97898   ratio 1.03255 +- 0.00002
+d=5 k=6: H(S_k)=4646.45421 +- 0.03803   (d-1)^k ln3=4499.91593   ratio 1.03256 +- 0.00001
+(exact enumeration for k=2: H(S_2) = 18.13775)
+
+== anneal (arguments d k n T bmax seed)
+d=5 k=3 n=100000 T=100 bmax=8.0: start 0.82972  end 0.032290 monochromatic edges per vertex
+d=5 k=3 n=100000 T=1000 bmax=8.0: start 0.82972  end 0.012800 monochromatic edges per vertex
+d=5 k=3 n=100000 T=10000 bmax=8.0: start 0.82972  end 0.005190 monochromatic edges per vertex
+d=4 k=3 n=100000 T=1000 bmax=8.0: start 0.66567  end 0.000310 monochromatic edges per vertex
+d=6 k=3 n=100000 T=1000 bmax=8.0: start 0.99652  end 0.063630 monochromatic edges per vertex
+
+== asym (random search over controls with unequal colours; best B/S reached before the cascades become critical)
+d=5: symmetric or mixed starts: 2.41; starting with one colour only: 1.156 (300 restarts, 3000 local moves each)
+d=4: B/S < 0 is reached (first restart)
+
+== smart_greedy (d k n K cap seed; K random candidates per step, smallest forced cascade chosen)
+d=5 k=3 n=100000 K=1 cap=50: monochromatic edges 0.06984 n
+d=5 k=3 n=100000 K=10 cap=50: monochromatic edges 0.09541 n
+d=5 k=3 n=100000 K=100 cap=50: monochromatic edges 0.10725 n

@@ -1,0 +1,6 @@
+m=3 r/delta=60: count/(r/delta)^(m-1): min 0.0289 mean 0.0418; max of l+h on the cube boundaries -0.029
+m=3 r/delta=120: count/(r/delta)^(m-1): min 0.0353 mean 0.0469; max of l+h on the cube boundaries -0.052
+m=3 r/delta=240: count/(r/delta)^(m-1): min 0.0364 mean 0.0505; max of l+h on the cube boundaries -0.035
+m=4 r/delta=60: count/(r/delta)^(m-1): min 0.0050 mean 0.0077; max of l+h on the cube boundaries -0.037
+m=4 r/delta=90: count/(r/delta)^(m-1): min 0.0065 mean 0.0095; max of l+h on the cube boundaries -0.042
+m=4 r/delta=130: count/(r/delta)^(m-1): min 0.0073 mean 0.0104; max of l+h on the cube boundaries -0.031

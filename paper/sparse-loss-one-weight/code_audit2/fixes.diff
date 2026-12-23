@@ -1,0 +1,72 @@
+--- a/main.tex
++++ b/main.tex
+@@ -86,7 +86,7 @@
+ \end{equation}
+ These are the sparse families: \eqref{e:carl} holds if and only if there are disjoint sets $E_R\subset R$, $R\in\cS$, with $|E_R|\ge\Lambda^{-1}|R|$ \cite[Section~6.1]{LN}.
+ 
+-Let $1<p<\infty$ and $p'=\frac p{p-1}$. A weight is a locally integrable function $w>0$; we write $w(E)=\int_Ew$ and $\|f\|_{L^p(w)}^p=\int|f|^pw$, and $\|T\|_{L^p(w)}$ is the norm of an operator $T$ on $L^p(w)$. Let
++Let $1<p<\infty$ and $p'=\frac p{p-1}$. A weight is a locally integrable function $w>0$; we write $w(E)=\int_Ew$ and $\|f\|_{L^p(w)}^p=\int|f|^pw$, and $\|T\|_{L^p(w)}$ is the norm of an operator $T$ on $L^p(w)$, that is, the smallest $A\le\infty$ such that $\|Tf\|_{L^p(w)}\le A\|f\|_{L^p(w)}$ for all bounded functions $f$ with compact support. Let
+ \[
+ \sigma=w^{1-p'},\qquad[w]_{A_p}=\sup_Q\av wQ\av\sigma Q^{p-1},
+ \]
+@@ -158,7 +158,7 @@
+ \end{enumerate}
+ \end{corollary}
+ 
+-The first sentence of (b) and statement (d) are due to Janson \cite[Corollary~4 and the remark after it]{Jan77}. For $p=2$ the loss is $[w]_{A_2}^{1/2}$ for one Riesz transform in dimension $n\ge2$, and $[w]_{A_2}^{1/4}$ for $H$ and for all Riesz transforms together. By (a) and (b) the best exponent of $[w]_{A_p}$ is known for every single operator with \ND, unless $n=2$ and the kernel is complex. For such kernels both cases of the dichotomy occur. The operator $R_1+iR_2$ satisfies \tEE{} and \tJ, so Theorem~\ref{t:up}(c) applies to it. The Beurling--Ahlfors transform, with the kernel $-\frac1{\pi z^2}$, satisfies \tEE, but its kernel is even and \tJ{} fails. If \ND{} and \tJ{} hold but \tEE{} does not, as for $\Omega(u)=u_1^2(u_1+iu_2)$, then we do not know the best exponent; see Sections~\ref{s:char} and~\ref{s:open}.
++The first sentence of (b) and statement (d) are due to Janson \cite[Corollary~4 and the remark after it]{Jan77}; he has real multipliers in place of real kernels, and the argument is the same. For $p=2$ the loss is $[w]_{A_2}^{1/2}$ for one Riesz transform in dimension $n\ge2$, and $[w]_{A_2}^{1/4}$ for $H$ and for all Riesz transforms together. By (a) and (b) the best exponent of $[w]_{A_p}$ is known for every single operator with \ND, unless $n=2$ and the kernel is complex. For such kernels both cases of the dichotomy occur. The operator $R_1+iR_2$ satisfies \tEE{} and \tJ, so Theorem~\ref{t:up}(c) applies to it. The Beurling--Ahlfors transform, with the kernel $-\frac1{\pi z^2}$, satisfies \tEE, but its kernel is even and \tJ{} fails. If \ND{} and \tJ{} hold but \tEE{} does not, as for $\Omega(u)=u_1^2(u_1+iu_2)$, then we do not know the best exponent; see Sections~\ref{s:char} and~\ref{s:open}.
+ 
+ The kernel of one Riesz transform vanishes on a hyperplane, so Theorem~\ref{t:up}(b) does not apply to it. The next results concern such operators.
+ 
+@@ -187,20 +187,20 @@
+ \subsection{What was known}\label{ss:known}
+ \emph{One operator.} For $n=1$, $p=2$ and $\cT=\{H\}$ Theorems~\ref{t:up}(c) and~\ref{t:sharp}(b) are \eqref{e:SIL}. The example in \cite{SIL} develops an idea of Lacey, Sawyer and Uriarte-Tuero \cite{LSU12} and of Reguera and Scurry \cite{RS}, who put mass at the zeros of the Hilbert transform of a Cantor measure in order to separate $H$ from the maximal function in two-weight inequalities; our example for $p\ne2$ is a further modification. For all Calder\'on--Zygmund operators together nothing is lost, and for all martingale transforms, or for all operators with $T1=T^*1=0$, at most one logarithm; see \cite{SIL} and the references given there.
+ 
+-\emph{Lower bounds for the norm.} That $\|T\|_{L^p(w)}<\infty$ implies $w\in A_p$ for one non-degenerate operator $T$ is due to Stein \cite[p.~210]{Ste93}. Nieraeth \cite[Proposition~3.4]{Nie} has a general version with explicit dependence, which contains Theorem~\ref{t:char}(a); see Section~\ref{ss:nie}. Hyt\"onen and P\'erez \cite[(1.5)]{HP13} observed that the inequality $[w]_{A_2}\le C\|T\|_{L^2(w)}$ is false for every fixed Calder\'on--Zygmund operator $T$.
++\emph{Lower bounds for the norm.} That $\|T\|_{L^p(w)}<\infty$ implies $w\in A_p$ for one non-degenerate operator $T$ is due to Stein \cite[p.~210]{Ste93}. Nieraeth \cite[Proposition~3.4]{Nie} has a general version with explicit dependence, which contains Theorem~\ref{t:char}(a) for a single operator; see Section~\ref{ss:nie}. Hyt\"onen and P\'erez \cite[(1.5)]{HP13} observed that the inequality $[w]_{A_2}\le C\|T\|_{L^2(w)}$ is false for every fixed Calder\'on--Zygmund operator $T$.
+ 
+ \emph{Mixed bounds and $A_\infty$ constants.} Let $[w]_{A_\infty}'=\sup_Qw(Q)^{-1}\int_QM(w\one_Q)$, where $M$ is the maximal function. The bound
+ \begin{equation}\label{e:mixedCZ}
+ \|T\|_{L^p(w)}\le C\,[w]_{A_p}^{1/p}\bigl(([\sigma]_{A_\infty}')^{1/p}+([w]_{A_\infty}')^{1/p'}\bigr)
+ \end{equation}
+-for Calder\'on--Zygmund operators is due to Hyt\"onen and P\'erez \cite[Theorem~1.3]{HP13} for $p=2$ and to Hyt\"onen and Lacey \cite[Theorem~1.1]{HL12} for all $p$; its analogue for sparse operators is standard. That the constant $[w]_{A_\infty}'$ can be computed from the Riesz transforms of $w\one_Q$ is due to Fujii \cite{Fuj78}, see \cite[Remark~2.7]{Tsu14}. Lemma~\ref{l:J} below is an inequality of this kind for all families with \tJ. Janson's proof of the necessity of \tJ{} uses functions that depend on one variable only; so do our examples for Theorem~\ref{t:sharp}(a).
++for Calder\'on--Zygmund operators is due to Hyt\"onen and P\'erez \cite[Theorem~1.3]{HP13} for $p=2$ and to Hyt\"onen and Lacey \cite[Theorem~1.1]{HL12} for all $p$; its analogue for sparse operators is standard. That the constant $[w]_{A_\infty}'$ is comparable to the supremum of the numbers $w(Q)^{-1}\sum_k\int_{2Q}|R_k(w\one_Q)|$ is due to Fujii \cite{Fuj78}, see \cite[Remark~2.7]{Tsu14}. Lemma~\ref{l:J} below is an inequality of this kind for all families with \tJ. Janson's proof of the necessity of \tJ{} uses functions that depend on one variable only; so do our examples for Theorem~\ref{t:sharp}(a).
+ 
+-\emph{Related questions of a different kind.} Cen \cite{Cen26} found the exact logarithmic loss between the norms of Calder\'on--Zygmund operators, also of $H$ or of one Riesz transform alone, and certain mixed characteristics of the weight. Rule \cite{Rul26} deduces sparse form bounds for an operator from its boundedness for all weights. (Both are unrefereed preprints.)
++\emph{A related question of a different kind.} Cen \cite{Cen26} (an unrefereed preprint) found the exact logarithmic loss between the norms of Calder\'on--Zygmund operators, also of $H$ or of one Riesz transform alone, and certain mixed characteristics of the weight.
+ 
+ As far as we know, Theorems~\ref{t:up}, \ref{t:sharp}, \ref{t:char}(b), (c) and~\ref{t:riesz} are new, except for the case \eqref{e:SIL} and for Theorem~\ref{t:up}(b) in the case of one operator. The latter is contained in a theorem of Nieraeth, which we discuss now; our proof is different.
+ 
+ \subsection{On a theorem of Nieraeth}\label{ss:nie}
+-Nieraeth \cite{Nie} studies singular integrals on Banach function spaces $X$ over $\R^d$. We refer to the third version of the preprint (15~September 2025), including its page numbers; we have not seen the text of the journal version. In \cite{Nie} an operator $T$ is called non-degenerate if there is a constant $c>0$ such that for all $\ell>0$ there is $x_\ell\in\R^d$ with $|Tf|\ge c\,\av fQ$ on $(Q+x_\ell)\cup(Q-x_\ell)$ for all cubes $Q$ of side $\ell$ and all $0\le f\in L^1(Q)$. A single operator with \ND{} has this property. Theorem~A of \cite{Nie} says that, on an order-continuous space $X$ with the Fatou property, the boundedness of one non-degenerate linear operator $T$ is equivalent to the uniform boundedness of all sparse operators (and to further conditions). It continues as follows (p.~4):
++Nieraeth \cite{Nie} studies singular integrals on Banach function spaces $X$ over $\R^d$. We refer to the third version of the preprint (15~September 2025), including its page numbers; we have not seen the text of the journal version. In \cite{Nie} an operator $T$ is called non-degenerate if there is a constant $c>0$ such that for all $\ell>0$ there is $x_\ell\in\R^d$ with $|Tf|\ge c\,\av fQ$ on $(Q+x_\ell)\cup(Q-x_\ell)$ for all cubes $Q$ of side $\ell$ and all $0\le f\in L^1(Q)$. A single operator with \ND{} has this property. Theorem~A of \cite{Nie} says that, on an order-continuous space $X$ with the Fatou property, the boundedness of one non-degenerate linear operator $T$ is equivalent to the uniform boundedness of all sparse operators (and to further conditions). For $p$-convex and $q$-concave spaces with $p,q\in(1,\infty)$, and under a condition also on $T^*$, results of this kind are due to Rutsky \cite{Rut14}. Theorem~A continues as follows (p.~4):
+ \begin{quote}
+ Moreover, in this case we have
+ \[
+@@ -1026,7 +1026,7 @@
+ 
+ \section{One Riesz transform}\label{s:riesz}
+ 
+-In this section we prove Theorem~\ref{t:riesz}. We may assume that $n\ge2$ and $R=R_1$, with the kernel $K(x)=c_nx_1|x|^{-n-1}$, $c_n>0$. We write $N=\|R_1\|_{L^p(w)}$, and $R$ denotes cubes from now on. The constants $C$, $c$ depend only on $n$ and $p$, unless other parameters are indicated.
++In this section we prove Theorem~\ref{t:riesz}. We may assume that $R=R_1$, with the kernel $K(x)=c_nx_1|x|^{-n-1}$, $c_n>0$. We write $N=\|R_1\|_{L^p(w)}$, and $R$ denotes cubes from now on. The constants $C$, $c$ depend only on $n$ and $p$, unless other parameters are indicated.
+ 
+ \subsection{Reduction}\label{ss:red}
+ Let $\bA$ be the supremum of $\|\cA_\cS\|_{L^p(w)}$ over all finite $\frac12$-thin families $\cS$ in all dyadic lattices. By Lemmas~\ref{l:mixed} and~\ref{l:packND} $\bA$ is finite for $w\in A_p$, and by Lemma~\ref{l:thin} $\|\cA_\cS\|_{L^p(w)}\le(2\Lambda+1)\bA$ for every $\Lambda$-Carleson family. We shall show that for every $K_0\ge1$ and every finite $\frac12$-thin family $\cS$
+@@ -1169,7 +1169,7 @@
+ \section{Open questions}\label{s:open}
+ 
+ \begin{enumerate}
+-\item[1.] \emph{Families with \tJ{} and \ND{} but without \tEE.} The best exponent of $[w]_{A_p}$ is not known for them. Let $p=2$. By \eqref{e:Jmix}, Lemma~\ref{l:good} and Theorem~\ref{t:char}(a) we have $\|\cA_\cS\|\le C[w]_{A_2}^{1/2}\|\cT\|^{1/2}\le C[w]_{A_2}^{3/8}\|\cT\|$ on $L^2(w)$. So by Theorem~\ref{t:sharp}(b) the best exponent lies in $[\frac14,\frac38]$. By Theorem~\ref{t:char}(c) the first inequality in Theorem~\ref{t:up}(c) is false for such families.
++\item[1.] \emph{Families with \tJ{} and \ND{} but without \tEE.} The best exponent of $[w]_{A_p}$ is not known for them. Let $p=2$. By \eqref{e:Jmix}, Lemma~\ref{l:good} and Theorem~\ref{t:char}(a) we have $\|\cA_\cS\|\le C[w]_{A_2}^{1/2}\|\cT\|^{1/2}\le C[w]_{A_2}^{3/8}\|\cT\|$ on $L^2(w)$. So by Theorem~\ref{t:sharp}(b) the best exponent lies in $[\frac14,\frac38]$. If $\Omega_j(u)=\Omega_j(-u)=0$ for all $j$ and some $u$, then by Theorem~\ref{t:char}(c) the first inequality in Theorem~\ref{t:up}(c) is false.
+ \item[2.] \emph{The logarithm.} Can the logarithm in Theorem~\ref{t:riesz} be omitted? By Remark~\ref{r:bfs} it is enough to consider $p=2$; a positive answer for $p=2$ would give the exponent $2$ in Theorem~A of \cite{Nie} for one Riesz transform on all spaces $X$.
+ \item[3.] \emph{Other operators with zeros.} For other single operators $T$ with \ND{} whose kernel vanishes on a line, Theorems~\ref{t:up}(a) and~\ref{t:char}(a) give $\|\cA_\cS\|_{L^2(w)}\le C\|T\|_{L^2(w)}^3$. The exponent cannot be smaller than $2$, by Theorem~\ref{t:char}(c). We do not know the best one, except for the operators in Remark~\ref{r:sign}.
+ \item[4.] \emph{Other operators.} We have used that the kernels are smooth and homogeneous. For general Calder\'on--Zygmund operators we do not know what takes the place of condition \tJ. For degenerate operators the loss can be larger; for one-sided operators on the line the norms of the sparse operators are not bounded by any nondecreasing function of $\|T\|_{L^2(w)}$ alone \cite[Remark~9.4]{SIL}.
+@@ -1200,7 +1200,7 @@
+ \bibitem{Nie} Z.~Nieraeth, \emph{The Muckenhoupt condition}, J.\ Funct.\ Anal.\ \textbf{290} (2026), no.~1, 111209; numbering and quotations from arXiv:2405.20907v3.
+ \bibitem{Pet07} S.~Petermichl, \emph{The sharp bound for the Hilbert transform on weighted Lebesgue spaces in terms of the classical $A_p$ characteristic}, Amer.\ J.\ Math.\ \textbf{129} (2007), no.~5, 1355--1375.
+ \bibitem{RS} M.~C. Reguera and J.~Scurry, \emph{On joint estimates for maximal functions and singular integrals on weighted spaces}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{141} (2013), no.~5, 1705--1717.
+-\bibitem{Rul26} D.~Rule, \emph{Rubio de Francia's extrapolation theorem and sparse bounds}, unrefereed preprint (2026), arXiv:2608.22988.
++\bibitem{Rut14} D.~V. Rutsky, \emph{$A_1$-regularity and boundedness of Calder\'on--Zygmund operators}, Studia Math.\ \textbf{221} (2014), no.~3, 231--247.
+ \bibitem{Ste70} E.~M. Stein, \emph{Singular Integrals and Differentiability Properties of Functions}, Princeton Mathematical Series \textbf{30}, Princeton University Press, Princeton, NJ, 1970.
+ \bibitem{Ste93} E.~M. Stein, \emph{Harmonic Analysis: Real-Variable Methods, Orthogonality, and Oscillatory Integrals}, Princeton Mathematical Series \textbf{43}, Princeton University Press, Princeton, NJ, 1993.
+ \bibitem{Tre15} S.~Treil, \emph{A remark on two weight estimates for positive dyadic operators}, in: Operator-related function theory and time-frequency analysis, Abel Symp.\ \textbf{9}, Springer, 2015, pp.~185--195; numbering of arXiv:1201.1455.

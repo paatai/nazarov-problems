@@ -1,0 +1,40 @@
+--- a/main.tex
++++ b/main.tex
+@@ -98,7 +98,7 @@
+ \end{enumerate}
+ \end{theorem}
+ 
+-For $p=1$ and $\beta=0$ condition \eqref{e:cond} reads $2\eps/\pi>0$ and holds for every $\eps$. In general the inequality holds for every $\eps\in(0,\pi)$ if and only if $\beta\ge2p-2$; if $\beta<2p-2$, it holds exactly for $\eps>\pi\bigl(1-\frac{2+\beta}{2p}\bigr)$.
++For $p=1$ and $\beta=0$ condition \eqref{e:cond} reads $2\eps/\pi>0$ and holds for every $\eps$. In general the inequality holds for every $\eps\in(0,\pi)$ if and only if $\beta\ge2p-2$; if $\beta<2p-2$, it holds exactly for $\eps>\pi\bigl(1-\frac{2+\beta}{2p}\bigr)$. The hypothesis $f\in A^p_\beta$ in~(a) can be omitted: if $f$ is holomorphic in $\D$, $f(0)=0$ and $m(f;\D)=\infty$, then \eqref{e:cond} implies $m\bigl(f;f^{-1}(\Sigma_\eps)\bigr)=\infty$ (Remark~\ref{r:infinite}).
+ 
+ Our third result concerns extremal quasiconformal mappings. A \emph{dilatation} is a measurable function $\kappa$ on $\D$ with $\|\kappa\|_\infty<1$. For every dilatation $\kappa$ there is a unique quasiconformal homeomorphism $f^\kappa$ of $\D$ onto itself that fixes $1$, $i$ and $-1$ and satisfies $\bar\partial f^\kappa=\kappa\,\partial f^\kappa$. The dilatation $\kappa$ is \emph{extremal} if $\|\kappa\|_\infty\le\|\kappa_1\|_\infty$ for every dilatation $\kappa_1$ such that $f^{\kappa_1}=f^\kappa$ on $\T$.
+ 
+@@ -300,6 +300,28 @@
+ If $1-r$ and then $\gamma$ are small enough, this gives $M\le\frac12M+CM_\Sigma$, and $M<\infty$.
+ 
+ On the other hand, if $q>2+\beta$, then the function $F(w)=-(1-iw)^{-\alpha}$ omits $\Sigma_\eps$, because $\re(1-iw)>0$ in $\H$ and so $|\arg F|>\pi-\alpha\frac\pi2=\eps$; and $\int_\H|1-iw|^{-q}(\im w)^\beta\dA(w)<\infty$. So the inequality in $\H$ fails for this $F$. This explains the threshold in \eqref{e:cond}.
++
++The inequality in $\H$ fails also for $q=2+\beta$. Let $\alpha<s<\min\{2,\frac32\alpha\}$ and $F_s(w)=-(1-iw)^{-s}$, and write $1-iw=\tau e^{i\phi}$. Then $\tau>1$, $|\phi|<\frac\pi2$, $\im w=\tau\cos\phi-1$, and $F_s(w)\in\Sigma_\eps$ if and only if $s|\phi|>\pi-\eps=\frac{\alpha\pi}2$. In this case $|\phi|>\frac\pi3$ and
++\[
++0<\im w<\tau\cos\phi\le\tau\Bigl(\frac\pi2-|\phi|\Bigr)\le\frac{\pi\tau}{2s}(s-\alpha) .
++\]
++With $\im w$ as a variable in place of $\phi$ we see that the integral of $|F_s|^p(\im w)^\beta$ over $F_s^{-1}(\Sigma_\eps)$ is at most
++\[
++C\int_1^\infty\tau^{-sp}\bigl(\tau(s-\alpha)\bigr)^{1+\beta}\,d\tau=\frac{C(s-\alpha)^{1+\beta}}{sp-2-\beta} ,
++\]
++where $C$ does not depend on $s$. The integral over $\H$ is finite, because $sp>q=2+\beta$, and the points with $\tau\ge4$ and $|\phi|\le\frac\pi4$ show that it is at least $c/(sp-2-\beta)$. So the quotient of the two integrals tends to $0$ as $s\to\alpha$. Altogether, the inequality in $\H$ holds if and only if \eqref{e:cond} does.
++\end{remark}
++
++\begin{remark}[functions of infinite norm]\label{r:infinite}
++\emph{Assume \eqref{e:cond}. If $f$ is holomorphic in $\D$, $f(0)=0$ and $m(f;\D)=\infty$, then $m(f;E)=\infty$ for $E=f^{-1}(\Sigma_\eps)$.} Indeed, Theorem~\ref{t:weights}(a) for the function $z\mapsto f(\rho z)$, $0<\rho<1$, and the substitution $w=\rho z$ give
++\[
++I(\rho):=\int_{\D_\rho\cap E}|f(w)|^p\Bigl(1-\frac{|w|^2}{\rho^2}\Bigr)^\beta\dA(w)\ge\delta\int_{\D_\rho}|f(w)|^p\Bigl(1-\frac{|w|^2}{\rho^2}\Bigr)^\beta\dA(w) .
++\]
++If $\beta\ge0$, let $\rho\to1$ and use monotone convergence. If $\beta<0$, then the right-hand side is at least $\delta\int_{\D_\rho}|f|^p(1-|w|^2)^\beta\dA$, so that $I(\rho)\to\infty$ as $\rho\to1$. On the other hand, let $0<s<\frac14$, $w\in\D$ and $d=1-|w|$. For $|w|<\rho$ we have $1-\frac{|w|^2}{\rho^2}\ge\rho-|w|$. If $d\ge4s$ and $1-2s\le\rho\le1-s$, then $\rho-|w|\ge\frac d2$. If $d<4s$, then
++\[
++\frac1s\int_{1-2s}^{1-s}(\rho-|w|)^\beta\,\one_{\{|w|<\rho\}}\,d\rho\le\frac1s\int_0^dx^\beta\,dx=\frac{d^{1+\beta}}{(1+\beta)s}\le\frac{4d^\beta}{1+\beta} .
++\]
++By Tonelli's theorem the mean value of $I$ over $[1-2s,1-s]$ is at most $C\int_E|f|^p(1-|w|)^\beta\dA\le C'm(f;E)$, where $C$ and $C'$ depend only on $\beta$. Let $s\to0$.
+ \end{remark}
+ 
+ \section{Proof of Theorem~\ref{t:weights}(b)}\label{s:sharp}

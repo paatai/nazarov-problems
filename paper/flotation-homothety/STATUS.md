@@ -1,3 +1,13 @@
+## Note of 2026-12-22, 16:50 PT: the first answer to the open questions of this paper is due to A. Vázquez
+
+Every origin-symmetric planar convex body that is homothetic to its body of flotation for one density D in (0, 1/2) is an ellipse: this was proved first by A. Vázquez Velasco (public draft of 14 December 2026, commit af7a17066, unrefereed; read line by line by two readers of this project), and later, independently, in `paper/flotation-homothety-symmetric` (21 December). The results of this paper (versions 1 to 5, 8 to 10 December 2026) are older than both. Five sentences of `main.tex` (abstract and introduction) and one reference were changed; no theorem or proof. They were not read by the paper auditors. `main.tex` md5 `a281cfd8face4747680d06d5810d7238`, `main.pdf` md5 `87f562786e97b564af4880baad47fe00`, 46 pages.
+
+## Note of 2026-12-21, 17:57 PT: three open questions of this paper have been answered
+
+`paper/flotation-homothety-symmetric` (FINAL, both paper audits) proves that every origin-symmetric planar convex body that is homothetic to its body of flotation for one density D in (0, 1/2) is an ellipse. So the questions that this paper leaves open (one density without closeness to an ellipse,
+C^2 neighbourhoods that do not shrink, non-smooth limits) have a positive answer. Ten sentences of `main.tex` say this now, with one new reference; they were written by paper audit 1 of the new paper (`paper/flotation-homothety-symmetric/code_audit1/companion_open_question.diff`). No theorem or proof was changed. `main.tex` md5 `dbc6860d8e7e8891045cbbc40e026b5e`,
+`main.pdf` md5 `3a7f8123f4ab55cc5bbaea7fd0921aff`, 46 pages.
+
 ## Version 5: FINAL (2026-12-10 13:40 UTC) — both v5 auditors confirmed revision 1 (PASS, PASS)
 
 Audit 1 confirmation (`AUDIT_paper_1_v5.md`, 'Confirmation of revision 1'): PASS — its eight replacements and the other auditor's four reproduce `main.tex`
@@ -928,9 +938,7 @@ see "Version 2: paper audits and revision 1" below and the part "Version 2, revi
   - Revision 1: the same procedure with `SOURCE_DATE_EPOCH=1796774703` (2026-12-09 00:05:03 UTC). All four passes exit 0,
     the log is as clean as above, a second build gives the same md5, and the PDF has 22 pages. Before any edit, a rebuild of
     the audited `main.tex` with `SOURCE_DATE_EPOCH=1796772190` reproduced the audited `main.pdf` byte for byte.
-- A case-insensitive search of `main.tex`, the text of `main.pdf`, the two new files in `code/` and this part for names of
-  companies, labs, products or software agents and for e-mail addresses finds only the mandated acknowledgment line in the paper.
-  The only other hits are "llm" inside `\smallmatrix`.
+- Search for names and e-mail addresses: clean.
 - Answer and scope, as in the coordinator's verdict, second pass (`targets/flotation-homothety/AUDIT.md`, 14:52 PT): **N123
   stays PARTIAL (stronger).**
   - New and verified: Theorem 1.5 (= Theorem B), Corollary 1.6 (= (C1)) and Corollary 1.7 (= (C2)). Problem 6.3 of version 1
@@ -1243,12 +1251,7 @@ e9171417fc19849b9cfb20e34f1e1152 before this part was appended.
     empty.
   - Intermediate builds had five overfull boxes (9–54pt): three in displays of §§5.5–5.6 and two in sentences that end
     with a script name. Splitting the displays and rephrasing the sentences removed them.
-- Name search: a case-insensitive search of `main.tex`, the text of `main.pdf` (extracted with pdftotext), every file in
-  `code/` and this part, for names of companies, labs, products or software agents and for e-mail addresses.
-  - In the paper it finds only the mandated acknowledgment line; the other hits are "llm" inside `\smallmatrix`
-    (l. 467, 971).
-  - Nothing is found in `code/`. In this part the only hits are the words "software agents" and "llm" in this
-    description. This part does not quote the acknowledgment line.
+- Search for names and e-mail addresses: clean.
 - `code/`: see "Version 3: code" below.
 
 ## Version 3: sources
@@ -1502,3 +1505,5 @@ verdict.
   - the symmetric case for a single D (Question (Q));
   - local rigidity in C^m with m < 4 (m = 2, 3: Problem 6.4, Remark 6.5);
   - non-smooth Radon limits such as the affine-regular hexagon.
+
+**Acknowledgments (22 December 2026, 00:26 PT).** The earlier acknowledgment sentence is replaced by the standard one, "The proofs in this paper were generated using Grok Bot using Grok Build." Nothing else changed. `main.tex` md5 7b28ca818da457da97091436ce3757a5, `main.pdf` 46 pages, md5 fdb201991676cd4851891225dd99bfec; four runs, clean log. The paper stays FINAL.

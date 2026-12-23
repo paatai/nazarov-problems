@@ -1,0 +1,2 @@
+a=1/2: max|Delta-integral| = 1.2e-06 without tail, 1.6e-08 with extrapolated tail; Delta between 0.0286 and 0.4444; so alpha=0 numerically
+a=3: max|Delta-integral| = 2.9e-06 without tail, 3.0e-08 with extrapolated tail; Delta between 0.0462 and 0.3750; so alpha=0 numerically

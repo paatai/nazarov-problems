@@ -1,0 +1,16 @@
+region: B_Q x 0.9            REJECTED
+region: B_sigma x 0.9        REJECTED
+region: C' - 2%              REJECTED
+region: gamma x 1.1          REJECTED
+region: lambda_1 = 1.012     REJECTED
+region: kappa = 0.9          REJECTED
+cell F: C' - 1%              REJECTED
+cell F: m0 x 4               REJECTED
+cell F: T x 0.95             REJECTED
+cell F (steps): st + 0.01    REJECTED
+cell F: alpha + 0.001        REJECTED
+cell D: D1 x 1.1             REJECTED
+cell: K_4 x 0.97             REJECTED
+empty: lambda_a - 0.02       REJECTED
+cell: b x 0.8                REJECTED
+one lambda interval removed   ('NOT PROVED', ['GAP in lambda at 1.0179124999999998'])

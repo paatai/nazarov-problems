@@ -1,0 +1,5 @@
+Lemma 3.1: full families of staircases for d = 2, 6 <= m <= 60
+Lemma 3.1: full families of staircases for d = 3, 11 <= m <= 56
+Lemma 3.1: full families of staircases for d = 4, 17 <= m <= 19
+Theorem 3.2: d = 2, M = 60, 300 runs, up to 240 live ends, at most 5 double steps, no failure
+Theorem 3.2: d = 3, M = 56, 12 runs, up to 12546 live ends, at most 10 double steps, no failure

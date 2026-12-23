@@ -1,0 +1,46 @@
+Curated by Paata Ivanisvili
+delta=1.700e-01 kappa=3.3838e-01 type +1 D=3.0e+00 gap=6 w=4.0e-01
+start   zeta_X=6.54e-02  sup|E'|=3.139e-10  osc(E)/2=4.996e-11
+place 1 pass 1  zeta_b=1.43e-02  sup|bhat'|=1.37e-08  sup|nu|=4.93e-04  -> next window: sup|E'|=2.631e-11  osc(E)/2=3.577e-12  factor=7.16e-02  factor/zeta_b=5.02e+00  flux/osc=1.6e-05
+place 1 pass 2  zeta_b=1.43e-02  sup|bhat'|=9.39e-10  sup|nu|=4.97e-04  -> next window: sup|E'|=2.177e-12  osc(E)/2=2.592e-13  factor=7.24e-02  factor/zeta_b=5.07e+00  flux/osc=8.0e-07
+place 2 pass 1  zeta_b=1.87e-03  sup|bhat'|=5.92e-10  sup|nu|=8.93e-04  -> next window: sup|E'|=7.630e-14  osc(E)/2=3.572e-15  factor=1.38e-02  factor/zeta_b=7.35e+00  flux/osc=1.9e-06
+place 3 pass 1  zeta_b=2.46e-04  sup|bhat'|=5.54e-11  sup|nu|=4.55e-03  -> next window: sup|E'|=7.030e-15  osc(E)/2=1.527e-16  factor=4.27e-02  factor/zeta_b=1.74e+02  flux/osc=3.2e-05
+place 4 pass 1  zeta_b=3.23e-05  sup|bhat'|=2.04e-11  sup|nu|=9.85e-02  -> next window: sup|E'|=5.397e-11  osc(E)/2=6.025e-11  factor=3.95e+05  factor/zeta_b=1.22e+10  flux/osc=nan
+
+delta=1.700e-01 kappa=3.3838e-01 type -1 D=3.0e+00 gap=6 w=4.0e-01
+start   zeta_X=9.33e-02  sup|E'|=1.114e-12  osc(E)/2=1.773e-13
+place 1 pass 1  zeta_b=2.03e-02  sup|bhat'|=3.42e-11  sup|nu|=6.13e-07  -> next window: sup|E'|=1.335e-13  osc(E)/2=1.844e-14  factor=1.04e-01  factor/zeta_b=5.11e+00  flux/osc=4.0e-08
+place 2 pass 1  zeta_b=2.67e-03  sup|bhat'|=2.55e-11  sup|nu|=2.26e-05  -> next window: sup|E'|=2.220e-15  osc(E)/2=2.561e-16  factor=1.39e-02  factor/zeta_b=5.20e+00  flux/osc=1.7e-08
+place 3 pass 1  zeta_b=3.51e-04  sup|bhat'|=3.02e-12  sup|nu|=1.33e-04  -> next window: sup|E'|=6.871e-18  osc(E)/2=5.073e-19  factor=1.98e-03  factor/zeta_b=5.65e+00  flux/osc=1.4e-08
+place 4 pass 1  zeta_b=4.60e-05  sup|bhat'|=3.50e-14  sup|nu|=1.01e-04  -> next window: sup|E'|=1.225e-20  osc(E)/2=4.568e-22  factor=9.00e-04  factor/zeta_b=1.96e+01  flux/osc=3.1e-10
+
+delta=2.000e-01 kappa=3.9738e-01 type +1 D=3.0e+00 gap=6 w=4.0e-01
+start   zeta_X=1.18e-01  sup|E'|=2.012e-08  osc(E)/2=3.203e-09
+place 1 pass 1  zeta_b=1.97e-02  sup|bhat'|=5.07e-07  sup|nu|=6.50e-03  -> next window: sup|E'|=2.713e-09  osc(E)/2=3.470e-10  factor=1.08e-01  factor/zeta_b=5.49e+00  flux/osc=2.9e-05
+place 1 pass 2  zeta_b=1.97e-02  sup|bhat'|=5.30e-08  sup|nu|=6.74e-03  -> next window: sup|E'|=3.099e-10  osc(E)/2=3.187e-11  factor=9.18e-02  factor/zeta_b=4.66e+00  flux/osc=4.1e-05
+place 1 pass 3  zeta_b=1.97e-02  sup|bhat'|=5.59e-09  sup|nu|=6.75e-03  -> next window: sup|E'|=5.121e-11  osc(E)/2=3.486e-12  factor=1.09e-01  factor/zeta_b=5.55e+00  flux/osc=4.3e-06
+place 1 pass 4  zeta_b=1.97e-02  sup|bhat'|=5.22e-10  sup|nu|=6.75e-03  -> next window: sup|E'|=1.240e-11  osc(E)/2=5.287e-13  factor=1.52e-01  factor/zeta_b=7.69e+00  flux/osc=1.7e-06
+place 1 pass 5  zeta_b=1.97e-02  sup|bhat'|=8.11e-11  sup|nu|=6.75e-03  -> next window: sup|E'|=5.345e-12  osc(E)/2=1.264e-13  factor=2.39e-01  factor/zeta_b=1.21e+01  flux/osc=8.5e-07
+place 2 pass 1  zeta_b=1.81e-03  sup|bhat'|=1.93e-10  sup|nu|=2.87e-04  -> next window: sup|E'|=6.309e-13  osc(E)/2=7.258e-15  factor=5.74e-02  factor/zeta_b=3.17e+01  flux/osc=3.0e-06
+
+delta=2.000e-01 kappa=3.9738e-01 type -1 D=3.0e+00 gap=6 w=4.0e-01
+start   zeta_X=1.19e-01  sup|E'|=1.005e-10  osc(E)/2=1.599e-11
+place 1 pass 1  zeta_b=1.99e-02  sup|bhat'|=2.54e-09  sup|nu|=3.16e-05  -> next window: sup|E'|=1.100e-11  osc(E)/2=1.665e-12  factor=1.04e-01  factor/zeta_b=5.23e+00  flux/osc=5.7e-08
+place 1 pass 2  zeta_b=1.99e-02  sup|bhat'|=2.49e-10  sup|nu|=3.04e-05  -> next window: sup|E'|=1.953e-12  osc(E)/2=1.861e-13  factor=1.12e-01  factor/zeta_b=5.61e+00  flux/osc=9.1e-07
+place 2 pass 1  zeta_b=1.84e-03  sup|bhat'|=2.97e-10  sup|nu|=4.08e-04  -> next window: sup|E'|=3.078e-14  osc(E)/2=2.306e-15  factor=1.24e-02  factor/zeta_b=6.75e+00  flux/osc=1.2e-11
+place 3 pass 1  zeta_b=1.69e-04  sup|bhat'|=5.12e-11  sup|nu|=5.95e-03  -> next window: sup|E'|=4.220e-15  osc(E)/2=1.151e-16  factor=4.99e-02  factor/zeta_b=2.95e+02  flux/osc=9.2e-05
+
+delta=2.500e-01 kappa=4.9493e-01 type -1 D=3.0e+00 gap=6 w=4.0e-01
+start   zeta_X=2.46e-01  sup|E'|=1.701e-08  osc(E)/2=2.707e-09
+place 1 pass 1  zeta_b=2.66e-02  sup|bhat'|=2.52e-07  sup|nu|=1.09e-03  -> next window: sup|E'|=2.790e-09  osc(E)/2=3.950e-10  factor=1.46e-01  factor/zeta_b=5.49e+00  flux/osc=6.7e-06
+place 1 pass 2  zeta_b=2.66e-02  sup|bhat'|=3.61e-08  sup|nu|=1.03e-03  -> next window: sup|E'|=6.667e-10  osc(E)/2=6.464e-11  factor=1.64e-01  factor/zeta_b=6.16e+00  flux/osc=1.7e-04
+place 1 pass 3  zeta_b=2.66e-02  sup|bhat'|=5.31e-09  sup|nu|=1.01e-03  -> next window: sup|E'|=1.568e-10  osc(E)/2=1.292e-11  factor=2.00e-01  factor/zeta_b=7.53e+00  flux/osc=4.5e-06
+place 1 pass 4  zeta_b=2.66e-02  sup|bhat'|=1.22e-09  sup|nu|=1.01e-03  -> next window: sup|E'|=9.314e-11  osc(E)/2=3.515e-12  factor=2.72e-01  factor/zeta_b=1.02e+01  flux/osc=4.2e-05
+place 2 pass 1  zeta_b=1.36e-03  sup|bhat'|=4.53e-09  sup|nu|=6.99e-03  -> next window: sup|E'|=2.103e-11  osc(E)/2=2.993e-13  factor=8.52e-02  factor/zeta_b=6.24e+01  flux/osc=2.0e-03
+
+smallness condition violated on purpose:
+delta=2.000e-01 kappa=3.9738e-01 type -1 D=3.0e+00 gap=6 w=4.0e-01
+start   zeta_X=5.96e-02  sup|E'|=1.005e-10  osc(E)/2=1.599e-11
+place 1 pass 1  zeta_b=9.96e-03  sup|bhat'|=5.26e-09  sup|nu|=2.64e-04  -> next window: sup|E'|=6.495e-12  osc(E)/2=8.416e-13  factor=5.26e-02  factor/zeta_b=5.28e+00  flux/osc=9.2e-06
+place 2 pass 1  zeta_b=9.18e-04  sup|bhat'|=2.86e-09  sup|nu|=1.54e-02  -> next window: sup|E'|=5.367e-13  osc(E)/2=4.063e-14  factor=4.83e-02  factor/zeta_b=5.26e+01  flux/osc=9.8e-05
+place 3 pass 1  zeta_b=8.52e-05  sup|bhat'|=1.57e-09  sup|nu|=9.90e-01  -> next window: sup|E'|=8.069e-08  osc(E)/2=-1.000e+30  factor=-2.46e+43  factor/zeta_b=-2.89e+47  flux/osc=nan

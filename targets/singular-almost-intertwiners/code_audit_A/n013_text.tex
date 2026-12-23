@@ -1,0 +1,82 @@
+% Curated by Paata Ivanisvili
+% N013: pieces for the sheet from the hostile audit A of targets/singular-almost-intertwiners/constructor_A.md
+% (md5 3df0b55655405a8236ed15e35098aa13). NOT to be used before the blind reconstruction has confirmed the report.
+% No new macros are needed (macro of the sheet used: \C). Each piece starts at a line "%%% PIECE" that says where it goes.
+% Replace the word LABEL by the label of AUDIT.md.
+% Two sentences are marked SUPPLEMENT: they are not among the constructor's claims; short proofs are in audit_hostile_A.md, Section 7.
+% If they are not wanted, replace "=4" by "\le4" in the second statement and delete the other marked sentence.
+
+%%% PIECE 1: replaces the lines "Literature status" and "Our progress" of the header
+\textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} LABEL --- partial: the source fixes no target; we disprove, for commutators of every rank $r\ge3$, Kapustin's conjecture that the averaged wave operators of the past and of the future are asymptotically equal for singular unitary operators (for $r\le2$ this is a theorem of Bessonov), and we show that one of them can exist without the other --- see the section \emph{Our progress} below.
+
+%%% PIECE 2: in Section "Previous results", replaces the item "Why UNCLEAR"
+\item \emph{Averaged wave operators.} Let $U_1,U_2$ be unitary operators with purely singular spectral measures, let $X:\mathcal H_1\to\mathcal H_2$ be bounded, and let $K=XU_1-U_2X$. The operators $U_2^{n}XU_1^{-n}$ need not converge, even in dimension one. The substitute for the wave operators that has been studied is the pair of averages
+\[
+W_N^{-}=\frac1N\sum_{n=1}^{N}U_2^{n}XU_1^{-n}\ \ \text{(past)},\qquad
+W_N^{+}=\frac1N\sum_{n=1}^{N}U_2^{-n}XU_1^{n}\ \ \text{(future)},\qquad N\to\infty,
+\]
+in the weak operator topology. Every weak limit point $Y$ of these averages is an exact intertwiner: $YU_1=U_2Y$.
+\item \emph{Rank one} (Kapustin). Let $\mu,\nu$ be finite measures on $\mathbb T$ and let $X:L^2(\mu)\to L^2(\nu)$ be bounded with $X(zf)-zXf=(f,\varphi)\psi$. Then $X$ is the sum of a multiplication operator and of a Cauchy transform $f\mapsto\psi\,\mathcal C(f\bar\varphi\mu)$, understood in the sense of angular boundary values, and the singular parts of $\mu$ on $\{\varphi\ne0\}$ and of $\nu$ on $\{\psi\ne0\}$ are mutually singular \cite{Ka05}. If $U_1,U_2$ are singular and $\operatorname{rank}K=1$, then $W_N^-$ and $W_N^+$ converge weakly, with the same limit \cite[Theorem~7.1 and its proof]{Ka10}. In the notation of the question: if $ZU_1-U_2Z=(\cdot,a)b$, then $Z=\tilde Z+T$, where $\tilde Z$ is an exact intertwiner, the common limit of the averages for $X=Z$, and $T$ is a Cauchy transform from $L^2(\mu_a)$ to $L^2(\nu_b)$; here $\mu_a$ and $\nu_b$, the spectral measures of $a$ and $b$, are mutually singular. The boundedness of such transforms is the two-weight problem mentioned above.
+\item \emph{Rank two.} For every unitary operator $U$ with a nontrivial singular continuous part there is a unitary operator $U_*$ with $\operatorname{rank}(U_*-U)=2$ for which the averages of $U^nU_*^{-n}$, $n\ge0$, have no weak limit (Kapustin \cite{Ka12}). Nevertheless, for singular $U_1,U_2$ and $\operatorname{rank}K\le2$ one has $W_N^--W_N^+\to0$ weakly (Bessonov \cite[Theorem~1]{Be12}), so the averaged wave operators of the past and of the future exist or fail to exist together.
+\item \emph{Kapustin's conjecture} \cite[Conjecture~1.2]{Ka10}, \cite{BK15}: \emph{if $U_1,U_2$ are singular and $\operatorname{rank}K<\infty$, then $W_N^--W_N^+\to0$ in the weak operator topology.} Bessonov and Kapustin \cite{BK15} call the question open for rank three and higher; they point out that the conjecture contains the assertion that one of the averaged wave operators exists as soon as the other does; and they prove the conclusion for Hilbert--Schmidt commutators $K=XU-UX$ on $L^2(\mu)$, where $\mu$ has no atoms and $U$ is the multiplication by $z$, if the kernel $k$ of $K$ is antisymmetric up to a multiplier, $\gamma(z)k(\xi,z)=-\gamma(\xi)k(z,\xi)$ with $\gamma\ne0$ a.e. (In \cite{Ka10} Abel means are used; for bounded sequences this makes no difference, by a theorem of Hardy and Littlewood.)
+\item \emph{Status.} The question of the source is an open-ended research direction without a precise target, so no theorem can settle it as stated. The case of rank one is understood in the sense above. For higher rank, Kapustin's conjecture is the precise question that we found in the literature; we found no work on it after \cite{BK15}.
+
+%%% PIECE 3: replaces the section "Our progress"
+\section{Our progress}
+LABEL
+
+\medskip
+Scalar products are linear in the first variable, and $W_N^\pm$ are the averages defined in Section~\ref{sec:prev}.
+\begin{quote}
+\textbf{Kapustin's conjecture is false for every rank $r\ge3$.} There are a singular continuous probability measure $\mu$ on $\mathbb T$, a bounded operator $X$ on $L^2(\mu)$ and integers $N_m\to\infty$ such that, for the operator $U$ of multiplication by $z$ on $L^2(\mu)$, $\operatorname{rank}(XU-UX)=3$ and
+\[
+\frac1{N_m}\sum_{n=1}^{N_m}\bigl((U^nXU^{-n}-U^{-n}XU^n)z,1\bigr)\longrightarrow-\frac{64}{15\pi}\qquad(m\to\infty).
+\]
+Direct sums with diagonal unitary matrices of finite size give such examples for every rank $r\ge3$.
+
+\smallskip
+\textbf{One averaged wave operator can exist without the other.} There are $\mu$, $U$ and $X$ of the same kind with $\operatorname{rank}(XU-UX)=4$ such that $W_N^+\to0$ weakly, while $W_N^-$ does not converge: $(W_N^-z,1)$ has the limit points $-2\pi$ and $0$. Direct sums give such examples for every rank $r\ge4$.
+\end{quote}
+% "=4": SUPPLEMENT (the constructor states "\le4").
+
+\noindent\emph{What this says about the question.} The question of the source has no fixed target; the results decide a precise conjecture that was made about it later. Let $U_1,U_2$ be singular and $K=XU_1-U_2X$. If $\operatorname{rank}K=1$, the averages produce an exact intertwiner $\tilde Z$, the same for the past and for the future, and this is a natural singular substitute for the wave operators (Kapustin). For $\operatorname{rank}K=2$ the limits need not exist (Kapustin), but the averages of the past and of the future are still asymptotically equal (Bessonov). From rank three on this, too, is false in general; in particular it is false in general for compact $K$, for trace class $K$ and for Hilbert--Schmidt $K$. These are negative results: they say which statements about $Z$ fail. They do not describe the operators $Z$ for which $ZU_1-U_2Z$ has rank two or more, and in this sense the question of the source remains open.
+
+\medskip\noindent\emph{Outline of the proofs.} Let $k$ be the kernel of $K=XU-UX$, $(Kf)(\zeta)=\int k(\zeta,z)f(z)\,d\mu(z)$. Off the diagonal, $X$ has the kernel $k(\zeta,z)/(z-\zeta)$, and summation of geometric progressions shows that $W_N^+-W_N^-$ differs in norm by at most $2\|X\|/N$ from the integral operator with the kernel
+\[
+\bar z\,F_N(z\bar\zeta)\,k(\zeta,z),\qquad F_N(e^{it})=\frac1N\Bigl(\frac{\sin(Nt/2)}{\sin(t/2)}\Bigr)^2 .
+\]
+This is a case of a formula of Bessonov (\cite[Lemmas~4 and~5]{Be12}, numbering of the arXiv version). So the conjecture concerns the mean of $k$ near the diagonal at the scale $1/N$. In rank two $k$ is antisymmetric up to multipliers, and the mean tends to $0$. In rank three, $k(\zeta,z)=c(z)-c(\zeta)+b(\zeta)(a(z)-a(\zeta))$ can have a mean of one sign near the diagonal; the difficulty is to keep $X$ bounded.
+
+\emph{One scale.} Let $s_1<\dots<s_M$ be the quantiles of the orders $(j-\frac12)/M$ of the semicircle law $\rho(s)=\frac1{2\pi}\sqrt{4-s^2}$ on $[-2,2]$, let $y_j=(-1)^js_j$, and put
+\[
+a(y)=y^2+y,\quad b(y)=y^2-y,\quad c(y)=-\tfrac12y^4-y^3+\tfrac12y^2+2y,\quad k(p,q)=c(q)-c(p)+b(p)\bigl(a(q)-a(p)\bigr).
+\]
+The matrices $T_M=\bigl(k(y_j,y_l)/(M(s_l-s_j))\bigr)_{j\ne l}$ are bounded uniformly in $M$, by Hilbert's inequality. The mean squares of their row sums and of their column sums tend to $0$: in the limit these sums become combinations of the principal value integrals $\int g(u)\rho(u)(u-s)^{-1}du$ for $g=1,u^2,u^4$, which are $-\frac s2$, $s-\frac{s^3}2$, $s+s^3-\frac{s^5}2$, and for the polynomials chosen above the combinations vanish identically. On the other hand, $k(p,q)$ is $\frac12(p-q)^2$ plus terms that are small near the diagonal or cancel in the mean, and $\frac12(y_j-y_l)^2$ is about $2s_j^2$ if $s_l\approx s_j$ and $j-l$ is odd. Therefore
+\[
+\frac1{M^2}\sum_{j,l}K_R(s_l-s_j)\,k(y_j,y_l)\longrightarrow2\pi\int s^2\rho(s)^2\,ds=\frac{64}{15\pi},\qquad K_R(v)=R\Bigl(\frac{\sin(Rv/2)}{Rv/2}\Bigr)^2,
+\]
+if $M,R\to\infty$ and $R/M\to0$.
+
+\emph{All scales.} Let $z=e^{ix}$ with $x=\sum_m\lambda_ms^{(m)}_{\omega_m}$, where the digits $\omega_m$ are independent and uniformly distributed on $\{1,\dots,M_m\}$, $s^{(m)}$ is the pattern for $M=M_m$, the $M_m$ are large, and $\lambda_m$ decreases extremely fast. The law $\mu$ of $z$ is singular and has no atoms, and $\omega$ is a function of $z$. Put $\kappa_m=\lambda_mM_1\cdots M_{m-1}$, let $a_m,b_m,c_m$ be the values of $a,b,c$ at $y^{(m)}_{\omega_m}$, and let
+\[
+\mathbf a=\sum_m\kappa_m^{1/2}a_m,\qquad \mathbf b=\sum_m\kappa_m^{1/2}b_m,\qquad
+\mathbf c=\sum_m\Bigl(\kappa_mc_m-\kappa_m^{1/2}a_m\sum_{m'<m}\kappa_{m'}^{1/2}b_{m'}\Bigr).
+\]
+The kernel $\mathbf k(\omega',\omega)=\mathbf c(\omega)-\mathbf c(\omega')+\mathbf b(\omega')(\mathbf a(\omega)-\mathbf a(\omega'))$ has rank three. If the first digits in which $\omega'$ and $\omega$ differ are $\omega'_m=j$ and $\omega_m=l$, then $\mathbf k(\omega',\omega)$ equals $\kappa_mk(y_j,y_l)$ up to a very small error; this is the purpose of the second term in $\mathbf c$. Hence the kernel $\mathbf k(\omega',\omega)/(z(\omega)-z(\omega'))$ defines an operator $X=\bar z\,(-i\sum_mG_m+{}$Hilbert--Schmidt$)$, where $G_m$ averages over the digits after the $m$th one and acts on the $m$th digit as the matrix $T_{M_m}$. Since the row and column sums of $T_{M_m}$ are small, $G_m$ is close to its compression to the martingale differences of order $m$; these compressions are mutually orthogonal and uniformly bounded, so $X$ is bounded, and $XU-UX$ has the kernel $\mathbf k$. For $N_m\approx M_m^{1/2}/\lambda_m$ the Fej\'er kernel sees only the pairs that differ first in the $m$th digit, and the limit follows from the computation on one scale.
+
+\emph{The second example} has the same structure, with $M$ equidistant points and the Toeplitz matrix $\bigl((e^{i\theta(l-j)}-e^{i\vartheta(l-j)})/(l-j)\bigr)_{j\ne l}$, $\theta=M^{-1/2}$, $\vartheta=M^{-1/4}$, on each scale. Up to a uniformly small term, the symbol of this matrix is $-2\pi i$ times the indicator of the arc $\{e^{i\phi}:-\vartheta<\phi<-\theta\}$, which lies on one side of $1$. On the scale $m$ the averages of the future involve the values of the symbol (smoothed by a Fej\'er kernel) at $\phi=R\lambda_m/M_m$, $1\le R\le N$, and the averages of the past those at $\phi=-R\lambda_m/M_m$, $0\le R<N$. The mean of the former is small for every $N$; the mean of the latter is close to $-2\pi i$ for $N\approx\vartheta M_m/\lambda_m$ and small for $N\ge M_m/\lambda_m$. The part of $X$ that comes from finitely many scales is compact and does not contribute to the limits, by Wiener's theorem. Density and the uniform bound $\|W_N^+\|\le\|X\|$ give $W_N^+\to0$ for all pairs of vectors.
+
+\medskip\noindent\emph{Remarks.} The conjecture fails for Abel means as well. The commutator of the first example is not a finite sum of commutators $X_\nu U-UX_\nu$, with $X_\nu$ bounded, whose kernels are antisymmetric up to a multiplier in the sense of \cite{BK15}; so for this measure $\mu$ such commutators do not span all commutators of finite rank, nor all those of trace class or of Hilbert--Schmidt class. This answers a question of \cite{BK15} in the negative.
+% SUPPLEMENT (Remark 5.1 of the constructor has "at least one of the two"):
+If the $\lambda_m$ decrease fast enough, neither of the two averaged wave operators exists in the first example.
+As far as we can tell, both examples are new; the results on ranks one and two are those of Kapustin and Bessonov quoted in Section~\ref{sec:prev}.
+
+\medskip\noindent\emph{Open.} (a) Does every unitary operator with a nontrivial singular continuous part admit an $X$ as in the first statement? (b) Can both averaged wave operators exist and be different? (c) Can one of them exist without the other if the commutator has rank three? (d) The version without averages for Rajchman measures, suggested in \cite{BK15}. (e) A description of the operators $Z$ with $\operatorname{rank}(ZU_1-U_2Z)\ge2$ for singular $U_1,U_2$.
+
+%%% PIECE 4: bibliography entries to add
+\bibitem{Ka05} V.~V. Kapustin, \emph{Boundary values of Cauchy type integrals}, Algebra i Analiz \textbf{16} (2004), no.~4, 114--131; English transl., St.\ Petersburg Math.\ J. \textbf{16} (2005), no.~4, 691--702; DOI 10.1090/S1061-0022-05-00873-3.
+\bibitem{Ka10} V.~V. Kapustin, \emph{On wave operators on the singular spectrum}, Zap.\ Nauchn.\ Sem.\ POMI \textbf{376} (2010), 48--63; English transl., J. Math.\ Sci.\ \textbf{172} (2011), no.~2, 207--214; DOI 10.1007/s10958-010-0193-6.
+\bibitem{Ka12} V.~V. Kapustin, \emph{Averaged wave operators on singular spectrum}, Funktsional.\ Anal.\ i Prilozhen.\ \textbf{46} (2012), no.~2, 24--36; English transl., Funct.\ Anal.\ Appl.\ \textbf{46} (2012), no.~2, 100--109; DOI 10.1007/s10688-012-0016-2.
+\bibitem{Be12} R.~V. Bessonov, \emph{The past and future wave operators on the singular spectrum}, Zap.\ Nauchn.\ Sem.\ POMI \textbf{389} (2011), 5--20; English transl., J. Math.\ Sci.\ \textbf{182} (2012), no.~5, 587--594; DOI 10.1007/s10958-012-0763-x; arXiv:1106.5203.
+\bibitem{BK15} R.~Bessonov and V.~Kapustin, \emph{Averaged wave operators and complex-symmetric operators}, Complex Anal.\ Oper.\ Theory \textbf{10} (2016), no.~6, 1213--1226; DOI 10.1007/s11785-015-0496-1; arXiv:1504.03820.

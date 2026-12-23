@@ -1,3 +1,12 @@
+**Text changes after Version 2.2 (16:21 and 16:31 PT, 22 December 2026).** Section 1: credit for the first of the four questions (a bump on only one weight): an example of Muckenhoupt, published in 1999 by Cruz-Uribe and Pérez, Section 4, answers it by duality; one sentence and one reference added. Introduction, item (1): one sentence says that this answer is not new. No theorem, proof or number of a statement changed; the new sentence was not read by the paper auditors. `main.tex` md5 3a8a8015652a73e6ea42fa09245282c6, `main.pdf` md5 7ba3505e3a6f86a50b2ebf5e04696f71; the md5 values elsewhere in this file belong to earlier versions.
+
+## Version 2.2 (01:31 PT, 22 December 2026): the one-sided (separated) bump conjecture is proved; the paper stays FINAL
+
+The paragraph on the separated bump conjecture in Section 1, "Scope and novelty", called the conjecture open in the refereed literature and Zhou's proof unchecked. It has now the wording and the references of the sheets N020 and N021 (Y. Zhou; M. Pavlov; the independent proof on the sheet N020); entry [Zho] updated, entries [N020] and [Pav] added. Proposition 1.1 concerns a different question and is not affected. The bibliography runs over to a tenth page.
+No theorem, proof or number of a statement changed. The author line and the acknowledgment are unchanged, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 2.2".
+10 pages. `main.tex` md5 `05acc92e18ced697129cf410f2b85cc8`, `main.pdf` md5 `6b117fcea10ce1cc7b5d9d2045cdd038`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+The version before: `main.tex` md5 `21ab4cc26732d44e9188c428023762fd`, `main.pdf` md5 `c3bc723abec9f0606d902069fc2898a8`; its record follows.
+
 # Status — paper/mini-observations
 
 - Results: O1, O2′, O4, O5 of targets/mini-observations (verified: hostile audit + blind reconstruction; AUDIT.md).
@@ -65,3 +74,14 @@
 - Build: four pdflatex passes in a scratch directory, with a clean log: no warnings, no over- or underfull boxes,
   and no undefined references or citations. [AP] and [SLP] resolve at all their citations. PDF metadata: Author
   "Curated by Paata Ivanisvili", Title unchanged, Creator and Producer empty.
+
+## Version 2.1 (status of the range 1 < p < n/(n−2) in §3)
+
+- 2026-12-21 21:50 PT: **Version 2.1 (one sentence only).** §3 "Scope and novelty" said that the full range 1 < p < n/(n−2) of Lerner's
+  inequality for the centered maximal function is, as far as we know, open. The inequality has been proved there since, for every centrally
+  symmetric convex body, with a constant independent of the body (sheet N023; `targets/centered-lerner-inequality/AUDIT.md`: hostile audit
+  and blind reconstruction VALID). The sentence now says so and cites the sheet as [N023] (one new bibliography entry). No theorem, proof or
+  number changed; the endpoint result, Proposition 3.1, is unchanged. Exact old and new text: `REVISIONS.md`, section "Version 2.1".
+  `main.tex` md5 19b5867b52c91009a069ed8b1fcae276, `main.pdf` 9 pages, md5 fa734ae1f14c1aee89209243c0fee2e0; clean log. The paper stays FINAL.
+
+**Acknowledgments (22 December 2026, 00:26 PT).** The earlier acknowledgment sentence is replaced by the standard one, "The proofs in this paper were generated using Grok Bot using Grok Build." Nothing else changed. `main.tex` md5 21ab4cc26732d44e9188c428023762fd, `main.pdf` 9 pages, md5 c3bc723abec9f0606d902069fc2898a8; four runs, clean log. The paper stays FINAL.

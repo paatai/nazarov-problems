@@ -1,0 +1,5 @@
+J= 10 grid=407: sup over intervals of <w><sigma>^3 = 1.152e+06, /J^5 = 11.51823, /J^3 = 1151.823;   ||A_S|| >= 9.223e+02, /J^3 = 0.9223
+J= 20 grid=1023: sup over intervals of <w><sigma>^3 = 6.256e+07, /J^5 = 19.54875, /J^3 = 7819.500;   ||A_S|| >= 9.414e+03, /J^3 = 1.1768
+J= 40 grid=2587: sup over intervals of <w><sigma>^3 = 2.623e+09, /J^5 = 25.61403, /J^3 = 40982.444;   ||A_S|| >= 8.447e+04, /J^3 = 1.3199
+J= 80 grid=5923: sup over intervals of <w><sigma>^3 = 9.696e+10, /J^5 = 29.59012, /J^3 = 189376.738;   ||A_S|| >= 7.192e+05, /J^3 = 1.4046
+J=160 grid=13887: sup over intervals of <w><sigma>^3 = 3.354e+12, /J^5 = 31.98496, /J^3 = 818814.861;   ||A_S|| >= 5.954e+06, /J^3 = 1.4537

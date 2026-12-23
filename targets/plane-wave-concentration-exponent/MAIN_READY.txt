@@ -1,0 +1,12 @@
+Curated by Paata Ivanisvili
+
+Target plane-wave-concentration-exponent (N225, item (1)). Main proof complete and re-read by the constructor: 03:52 PT, Tuesday 22 December 2026.
+N(R) = number of nodal components of the random plane wave in the disc of radius R, kappa = lim N(R)/(pi R^2).
+1. Theorem 1: P{|N(R)/(pi R^2) - kappa| > eps} <= 2 exp(-c eps R / log^{5/2}(1/eps)) for R >= R_0(eps).
+2. Theorem 2: P{N(R)/(pi R^2) < kappa - eps} >= exp(-C eps R) for R >= R_0(eps).
+3. Corollary 3: the optimal exponent of eps is 1.
+Uses targets/nodal-concentration-exponent (N087, under review: Prop. 3.4 and Section 4) for Theorem 1, and
+targets/nodal-variance-cubic (Lemmas 4.3, 4.4, Corollaries 3.3, 4.5) for both; Theorem 2 does not use the N087 file.
+md5 constructor_A.md:      24a40f92a803c3733c156f41523bb26a
+md5 blind_statements_A.md: 224d1624bad95a7d46a20289a85baef3
+md5 blind_hints_A.md:      5dfbf717c37a8287ea347cd3fba1fb2b

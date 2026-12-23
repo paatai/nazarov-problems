@@ -1,0 +1,4 @@
+n = 20. Potential: largest violation of (a) 2.2e-16
+   smallest mu(A) - phi over 8 sets C and 320 sets A: 0.017 at (trial, mu(C), mu(A), delta*) = [0, 0.297, 0.492, 0.683]; pixel size 0.050
+n = 30. Potential: largest violation of (a) 1.4e-16
+   smallest mu(A) - phi over 8 sets C and 320 sets A: 0.019 at (trial, mu(C), mu(A), delta*) = [0, 0.293, 0.42, 0.8]; pixel size 0.033

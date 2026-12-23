@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+
+Folder: targets/maximal-sections-cartan (problem N110), second report. Complete: 22 December 2026, 12:20 PT. It uses constructor_A.md (md5 832951492ca7398cd0c36d4324e37073), which is unchanged.
+
+1. Theorem 5. Let m = 1, 2, 4, 8. There is eps > 0 such that every invariant convex body K in R^{3m+2} (no smoothness) with (1-eps)B in K in (1+eps)B and with P_K and M_K constant is a ball.
+2. Corollary 6. No convex body whose symmetry group has an orbit of codimension <= 1 in the sphere, and which satisfies (1-eps)B in K in (1+eps)B, is a counterexample to N110; closeness is needed only for
+   d = 5, 8, 14, 26.
+
+Not claimed: invariant bodies that are not close to the ball in these four dimensions; N110; Lemma V.
+
+md5 of constructor_A2.md: 0e0177aacc8d85c78c97429bca66650f

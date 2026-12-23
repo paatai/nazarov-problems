@@ -1,0 +1,16 @@
+% Curated by Paata Ivanisvili
+% Text for the sheet N012. Replaces the present Proposition and its proof (between Theorem 1 and Theorem 2). No new macros, no new bibliography items.
+% When compiled in the sheet: 17 lines (the present text has 10).
+\smallskip\noindent\textbf{Proposition.} \emph{Let all internal moves from points of $\Omega$ be admissible. There may be other admissible moves, and the gains need not be
+additive. Let $g$ be finite in $\Omega$. If $B$ is finite on $D$ \textup(local bounds are not needed\textup), then \textup{(P)} has a solution $V\le B$.}
+\emph{Proof.} At the points of $\Omega$ admit the internal moves only, with the gains $G_0(x,\alpha)=\min\{G(x,\alpha),\int_{-1}^1(1-|t|)f(x+t\alpha,\alpha)\,dt\}$ and
+$H_0(x,\beta)=\min\{H(x,\beta),\int_0^1h(x-t\beta,\beta)\,dt\}$; at the points of $D\setminus\Omega$ change nothing. The new Bellman function $B_0$ satisfies $B_0\le B$, and
+$B_0\ge g>-\infty$ in $\Omega$. If $y\in D\setminus\Omega$, stop the branches of a tree from $y$ with value $>-\infty$ at their first positions in $\Omega$; so $B_0(y)>-\infty$.
+\emph{$B_0$ is locally bounded in $\Omega$:} let $\alpha_1,\dots,\alpha_d\in\mathcal C$ be a basis of $\R^d$, $u(t)=B_0(x_0+\sum t_i\alpha_i)$, $t\in I^d$, $I=(-\delta,\delta)$, $\delta$ small.
+Chords in this box are internal, so $u$ is midpoint concave in each $t_i$. Each open box $W\subset I^{d-k}$ contains an open box $U$ such that $u$ is bounded from below on
+$U\times(-\eta,\eta)^k$ for some $\eta>0$: for $k=0$ by Baire's theorem, since $u\ge g$ and the closed sets $\{g\ge-n\}$ cover $\Omega$; if it holds for $k$ and $W\subset I^{d-k-1}$, take
+such boxes $U_1\times(a,b)\subset W\times(0,\delta)$ and $U_2\times(c,e)\subset U_1\times(-\delta,0)$; by dyadic convex combinations $u$ is bounded from below on
+$U_2\times(c,b)\times(-\eta,\eta)^k$, and $c<0<b$. For $k=d$: $u\ge-M$ near $0$, $M\ge0$, and $2^du(0)\ge\sum_\pm u(\pm t_1,\dots,\pm t_d)$ gives $u(t)\le2^d(u(0)+M)$.
+The new gains are additive, and since $f$, $h$ are continuous and homogeneous, $G_0\ge f-o(|\alpha|^2)$ and $H_0\ge h-o(|\beta|)$.
+By Theorem~1, $V=B_0$ is the least solution of (P) for the new problem. But (P1)--(P4) involve only $g$, $f$, $h$, the internal moves,
+and the moves from $D\setminus\Omega$ with their gains, so they are the same for both problems.

@@ -1,0 +1,6 @@
+(A) half lines, 5 correlations, 11x6 levels: min of log(product)/log(P) = 1.126  (>= 1 required)
+(B) 4000 random triples (3312 with a negative correlation): min of log P - (c2/c1) log(1/8) = 0.744  (>= 0 required)
+(C) 500 random cases: smallest eigenvalue of T - p diag(K..K), relative = -1.3e-15  (>= 0 up to rounding)
+(D) b=2.0: corr(X+,X-) for eps=0.4,0.2,0.1,0.05: -0.8538 -0.9608 -0.9900 -0.9975
+(D) b=2.5: corr(X+,X-) for eps=0.4,0.2,0.1,0.05: +0.0676 +0.0525 +0.0486 +0.0476
+(E) b=2: P(both events) for eps=0.2,0.05,0.0125: 0.0447 0.0113 0.0028

@@ -1,0 +1,19 @@
+d= 8   1 sign intervals: min of the bracket (g-Ag)^2 =   1.0721, sup|Ag| =   2.661, |Var - target| <= 1.8e-07
+d= 8   4 sign intervals: min of the bracket (g-Ag)^2 =   1.0721, sup|Ag| =   0.818, |Var - target| <= 1.3e-04
+d= 8  12 sign intervals: min of the bracket (g-Ag)^2 =   1.0721, sup|Ag| =   0.277, |Var - target| <= 2.3e-04
+d= 8  40 sign intervals: min of the bracket (g-Ag)^2 =   1.0721, sup|Ag| =   0.070, |Var - target| <= 1.3e-04
+d=10   1 sign intervals: min of the bracket (g-Ag)^2 =   1.0934, sup|Ag| =   2.424, |Var - target| <= 1.6e-07
+d=10   4 sign intervals: min of the bracket (g-Ag)^2 =   1.0934, sup|Ag| =   0.787, |Var - target| <= 2.2e-04
+d=10  12 sign intervals: min of the bracket (g-Ag)^2 =   1.0918, sup|Ag| =   0.261, |Var - target| <= 3.1e-04
+d=10  40 sign intervals: min of the bracket (g-Ag)^2 =   1.0934, sup|Ag| =   0.064, |Var - target| <= 1.2e-04
+d=12   1 sign intervals: min of the bracket (g-Ag)^2 =   1.1149, sup|Ag| =   2.257, |Var - target| <= 1.7e-07
+d=12   4 sign intervals: min of the bracket (g-Ag)^2 =   1.1149, sup|Ag| =   0.773, |Var - target| <= 3.1e-04
+d=12  12 sign intervals: min of the bracket (g-Ag)^2 =   1.0479, sup|Ag| =   0.254, |Var - target| <= 3.5e-04
+d=12  40 sign intervals: min of the bracket (g-Ag)^2 =   1.1149, sup|Ag| =   0.061, |Var - target| <= 1.1e-04
+d=16   1 sign intervals: min of the bracket (g-Ag)^2 =   1.1588, sup|Ag| =   2.030, |Var - target| <= 1.9e-07
+d=16   4 sign intervals: min of the bracket (g-Ag)^2 =   1.1588, sup|Ag| =   0.766, |Var - target| <= 4.3e-04
+d=16  12 sign intervals: min of the bracket (g-Ag)^2 =   1.0220, sup|Ag| =   0.251, |Var - target| <= 3.9e-04
+d=16  40 sign intervals: min of the bracket (g-Ag)^2 =   1.1588, sup|Ag| =   0.057, |Var - target| <= 1.0e-04
+refinement of the grid (is the difference an error of the trapezoidal rule at the jumps?)
+d= 8  12 sign intervals: |Var - target| for n = 12000, 24000, 48000: 2.3e-04 1.1e-04 5.7e-05
+d=16   4 sign intervals: |Var - target| for n = 12000, 24000, 48000: 4.3e-04 2.1e-04 1.1e-04

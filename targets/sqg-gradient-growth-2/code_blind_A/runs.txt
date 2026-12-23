@@ -1,0 +1,49 @@
+Curated by Paata Ivanisvili
+
+python3 slit_winding.py 256 1.2 2e-4 12
+t=  0.000 grad=  3.331 stab=0.5000 A=0.42704 psi0=0.19801 ident=0.19802 |u(O)|=3.0e-17 u2wall=1.6e-16 tail=1.1e-04
+t=  0.746 grad=  3.523 stab=0.4967 A=0.42839 psi0=0.20114 ident=0.20115 |u(O)|=4.7e-17 u2wall=1.8e-16 tail=2.3e-04
+t=  1.493 grad=  4.145 stab=0.4881 A=0.43232 psi0=0.21005 ident=0.21006 |u(O)|=5.2e-17 u2wall=1.7e-16 tail=9.2e-04
+t=  2.239 grad=  5.101 stab=0.4752 A=0.43824 psi0=0.22374 ident=0.22375 |u(O)|=5.2e-17 u2wall=1.8e-16 tail=2.0e-03
+t=  2.985 grad=  6.130 stab=0.4594 A=0.44542 psi0=0.24149 ident=0.24150 |u(O)|=9.6e-17 u2wall=2.3e-16 tail=2.9e-03
+t=  3.731 grad=  6.959 stab=0.4423 A=0.45310 psi0=0.26307 ident=0.26309 |u(O)|=7.5e-17 u2wall=2.4e-16 tail=6.7e-03
+t=  4.478 grad=  7.611 stab=0.4252 A=0.46062 psi0=0.28868 ident=0.28870 |u(O)|=1.1e-16 u2wall=1.7e-16 tail=1.1e-02
+t=  5.224 grad=  7.814 stab=0.4094 A=0.46747 psi0=0.31838 ident=0.31840 |u(O)|=1.7e-16 u2wall=2.2e-16 tail=1.6e-02
+t=  5.970 grad=  7.752 stab=0.3956 A=0.47328 psi0=0.35153 ident=0.35163 |u(O)|=9.3e-17 u2wall=1.9e-16 tail=1.9e-02
+t=  6.717 grad=  7.586 stab=0.3844 A=0.47791 psi0=0.38775 ident=0.38771 |u(O)|=2.7e-16 u2wall=2.1e-16 tail=2.3e-02
+t=  7.463 grad=  7.572 stab=0.3756 A=0.48139 psi0=0.42183 ident=0.42205 |u(O)|=3.5e-16 u2wall=2.4e-16 tail=2.8e-02
+t=  8.209 grad=  7.228 stab=0.3691 A=0.48389 psi0=0.45341 ident=0.45350 |u(O)|=1.3e-16 u2wall=2.6e-16 tail=2.9e-02
+t=  8.955 grad=  7.151 stab=0.3642 A=0.48564 psi0=0.47868 ident=0.47883 |u(O)|=1.2e-15 u2wall=2.8e-16 tail=3.0e-02
+t=  9.702 grad=  8.157 stab=0.3606 A=0.48686 psi0=0.49777 ident=0.49796 |u(O)|=2.1e-15 u2wall=3.9e-16 tail=3.0e-02
+t= 10.448 grad= 10.421 stab=0.3577 A=0.48771 psi0=0.51064 ident=0.51088 |u(O)|=2.2e-15 u2wall=4.4e-16 tail=2.9e-02
+t= 11.194 grad= 13.569 stab=0.3554 A=0.48829 psi0=0.51482 ident=0.51526 |u(O)|=2.9e-15 u2wall=4.4e-16 tail=2.9e-02
+t= 11.941 grad= 18.199 stab=0.3535 A=0.48863 psi0=0.51264 ident=0.51314 |u(O)|=4.9e-15 u2wall=4.9e-16 tail=3.3e-02
+initial gradient 3.331, largest recorded 18.199, ratio 5.463
+
+python3 sqg_slits.py 256 0.12 1.4 1.6 1e-4 14
+t=  0.000 max|grad|=   1.000 perp/(sqrt2*|p|)=0.4269 A=0.952813 max=1.0306 min=-0.9694 tail=5.80e-05
+t=  0.581 max|grad|=   1.023 perp/(sqrt2*|p|)=0.4243 A=0.952773 max=1.0306 min=-0.9693 tail=8.80e-05
+t=  1.163 max|grad|=   1.040 perp/(sqrt2*|p|)=0.4175 A=0.952755 max=1.0305 min=-0.9692 tail=2.60e-04
+t=  1.744 max|grad|=   1.091 perp/(sqrt2*|p|)=0.4086 A=0.952749 max=1.0304 min=-0.9692 tail=9.48e-04
+t=  2.326 max|grad|=   1.129 perp/(sqrt2*|p|)=0.3995 A=0.952744 max=1.0304 min=-0.9692 tail=1.69e-03
+t=  2.907 max|grad|=   1.154 perp/(sqrt2*|p|)=0.3914 A=0.952731 max=1.0304 min=-0.9693 tail=5.45e-03
+t=  3.488 max|grad|=   1.219 perp/(sqrt2*|p|)=0.3848 A=0.952710 max=1.0304 min=-0.9694 tail=7.43e-03
+t=  4.070 max|grad|=   1.358 perp/(sqrt2*|p|)=0.3797 A=0.952680 max=1.0304 min=-0.9699 tail=8.52e-03
+t=  4.651 max|grad|=   1.496 perp/(sqrt2*|p|)=0.3757 A=0.952645 max=1.0307 min=-0.9702 tail=1.26e-02
+t=  5.233 max|grad|=   1.641 perp/(sqrt2*|p|)=0.3724 A=0.952605 max=1.0305 min=-0.9702 tail=1.58e-02
+t=  5.814 max|grad|=   1.803 perp/(sqrt2*|p|)=0.3696 A=0.952563 max=1.0304 min=-0.9705 tail=2.73e-02
+t=  6.395 max|grad|=   1.995 perp/(sqrt2*|p|)=0.3672 A=0.952518 max=1.0305 min=-0.9704 tail=3.62e-02
+t=  6.977 max|grad|=   2.152 perp/(sqrt2*|p|)=0.3652 A=0.952472 max=1.0302 min=-0.9702 tail=4.05e-02
+t=  7.558 max|grad|=   2.289 perp/(sqrt2*|p|)=0.3635 A=0.952424 max=1.0302 min=-0.9717 tail=4.70e-02
+t=  8.140 max|grad|=   2.376 perp/(sqrt2*|p|)=0.3619 A=0.952376 max=1.0317 min=-0.9736 tail=5.56e-02
+t=  8.721 max|grad|=   2.492 perp/(sqrt2*|p|)=0.3605 A=0.952326 max=1.0317 min=-0.9735 tail=8.20e-02
+t=  9.303 max|grad|=   2.621 perp/(sqrt2*|p|)=0.3593 A=0.952275 max=1.0317 min=-0.9730 tail=1.06e-01
+t=  9.884 max|grad|=   2.623 perp/(sqrt2*|p|)=0.3581 A=0.952224 max=1.0339 min=-0.9750 tail=1.10e-01
+t= 10.465 max|grad|=   2.822 perp/(sqrt2*|p|)=0.3571 A=0.952172 max=1.0363 min=-0.9769 tail=1.12e-01
+t= 11.047 max|grad|=   2.815 perp/(sqrt2*|p|)=0.3561 A=0.952120 max=1.0343 min=-0.9747 tail=1.19e-01
+t= 11.628 max|grad|=   2.946 perp/(sqrt2*|p|)=0.3552 A=0.952068 max=1.0323 min=-0.9771 tail=1.38e-01
+t= 12.210 max|grad|=   2.785 perp/(sqrt2*|p|)=0.3543 A=0.952015 max=1.0302 min=-0.9818 tail=1.49e-01
+t= 12.791 max|grad|=   2.878 perp/(sqrt2*|p|)=0.3535 A=0.951962 max=1.0321 min=-0.9813 tail=1.51e-01
+t= 13.372 max|grad|=   2.956 perp/(sqrt2*|p|)=0.3527 A=0.951908 max=1.0302 min=-0.9800 tail=1.48e-01
+t= 13.954 max|grad|=   3.124 perp/(sqrt2*|p|)=0.3520 A=0.951855 max=1.0309 min=-0.9801 tail=1.45e-01
+initial gradient 1.000, largest recorded gradient 3.124, ratio 3.124

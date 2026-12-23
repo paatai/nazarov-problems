@@ -1,0 +1,14 @@
+Curated by Paata Ivanisvili
+
+d=3 x=0.35  A: 1.1029774239  predicted 1.1029774239 | M-A: 0.083140682275  predicted 0.083140682276 | P with e from (4.1): -2.0e-16
+d=3 x=0.80  A: 1.7131582262  predicted 1.7131582262 | M-A: 0.084234895502  predicted 0.084234895502 | P with e from (4.1): -1.5e-15
+d=4 x=0.35  A: 2.3933760946  predicted 2.3933760946 | M-A: 0.0042378063479  predicted 0.0042378063478 | P with e from (4.1): -1.2e-15
+d=4 x=0.80  A: 2.7816856496  predicted 2.7816856496 | M-A: 0.095923429731  predicted 0.095923429731 | P with e from (4.1): -1.4e-14
+d=5 x=0.35  A: 3.9721015045  predicted 3.9721015045 | M-A: -0.21300135158  predicted -0.21300135158 | P with e from (4.1): -2.7e-15
+d=5 x=0.80  A: 4.0550941988  predicted 4.0550941988 | M-A: 0.092979569142  predicted 0.092979569142 | P with e from (4.1): -4.2e-14
+d=6 x=0.35  A: 5.5105246905  predicted 5.5105246905 | M-A: -0.50583956602  predicted -0.50583956602 | P with e from (4.1): -4.0e-15
+d=6 x=0.80  A: 5.2475863778  predicted 5.2475863778 | M-A: 0.068282335161  predicted 0.068282335161 | P with e from (4.1): -8.4e-14
+d=7 x=0.35  A: 6.6897569132  predicted 6.6897569132 | M-A: -0.79504091374  predicted -0.79504091374 | P with e from (4.1): -4.9e-15
+d=7 x=0.80  A: 6.1053716914  predicted 6.1053716914 | M-A: 0.024241451259  predicted 0.024241451259 | P with e from (4.1): -1.3e-13
+(S) identity (4.4): True ; solution: True
+(B) ball: True

@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+N121, diameter, dimension three: supplement (constructor_A_supplement.md).
+S1: the planar inequality for d = 3 that constructor_A.md quotes from the sheet is proved again from Lemma 3 (table, and the sign of a second derivative in ball arithmetic); so Theorem 1 depends on no earlier result of the project, except for the sharpness examples.
+S2: soundness test of the covering program, no violation. S3: numbers and leads for d = 4, no claim.
+Time: Tue Dec 22 01:05:13 PM PST 2026
+md5 of constructor_A_supplement.md: a7c5285c479d9e9c70d32c9dacd022ee
+md5 of code_A/planar_zero.py: b005c359f9ad9f3c93efe023b433a19d
+md5 of code_A/soundness_check.py: b02c43d9d3300633f591b4a5afd0a802

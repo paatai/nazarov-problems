@@ -1,0 +1,22 @@
+Curated by Paata Ivanisvili -- output of density_checks.py (evidence only)
+Lemma 7.2: worst ratio lhs/rhs over 1500 examples: 0.9992 (max over 48 points of the circle in place of the maximum, so slightly above 1 would not contradict)
+Lemma 7.4: smallest eigenvalue of I+E, boxes of different radii (m = 1, 2), clustered nodes
+  m=1 L=1.0: 0.000000
+  m=1 L=1.5: 0.000013
+  m=1 L=2.0: 0.030121
+  m=1 L=3.0: 1.000000
+  m=1 L=4.0: 1.000000
+  m=2 L=1.0: 0.048158
+  m=2 L=1.5: 0.268863
+  m=2 L=2.0: 0.960208
+  m=2 L=3.0: 1.000000
+  m=2 L=4.0: 1.000000
+Lemma 7.1: X = (-1/2 log det Cov - 2(m+1) sum l_r - (m+1) k^2 log(1+k/r^2))/k^2 must stay bounded above (= log C_1)
+  m=1 uniform: -2.60; line: -2.53; tiny cluster: -2.52; tiny line: -2.52; multi-scale: -2.60; Cantor: -2.55
+  m=2 uniform: -3.94; line: -4.48; circle: -3.82; tiny cluster: -8.57; tiny line: -8.51; multi-scale: -4.12; Cantor: -4.09
+  m=3 uniform: -5.74; line: -5.45; circle: -4.60; tiny cluster: -14.48; tiny line: -14.53; multi-scale: -5.79; Cantor: -5.76
+Lemma 7.1, m=2, r=sqrt(k): X for growing k
+  k=8: uniform: -6.10 (-1/2 log det = 15, 6 sum l = 273); line: -6.11 (-1/2 log det = 87, 6 sum l = 345); circle: -5.34 (-1/2 log det = 38, 6 sum l = 246); tiny line: -13.77 (-1/2 log det = 2551, 6 sum l = 3299)
+  k=16: uniform: -6.88 (-1/2 log det = 59, 6 sum l = 1288); line: -6.37 (-1/2 log det = 392, 6 sum l = 1492); circle: -5.67 (-1/2 log det = 44, 6 sum l = 963); tiny line: -14.64 (-1/2 log det = 10773, 6 sum l = 13990)
+  k=24: uniform: -6.97 (-1/2 log det = 86, 6 sum l = 2906); line: -6.65 (-1/2 log det = 793, 6 sum l = 3424); circle: -5.93 (-1/2 log det = 178, 6 sum l = 2395); tiny line: -14.91 (-1/2 log det = 24531, 6 sum l = 31920)
+  k=32: uniform: -7.01 (-1/2 log det = 124, 6 sum l = 5176); line: -6.76 (-1/2 log det = 1347, 6 sum l = 6139); circle: -5.94 (-1/2 log det = 249, 6 sum l = 4202); tiny line: -15.03 (-1/2 log det = 43774, 6 sum l = 57032)

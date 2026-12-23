@@ -1,0 +1,4 @@
+(1) max ratio, K not {0..n-1}: relative to ||T_n||: 0.9776373893 ; relative to L_{n-1}(-(b-a)): 0.9776373893
+    entrywise: max |(R(a)R(b)^{-1})_{mi}|/E_{i-m}(b-a): 1.0
+(2) max of |Q(a)|^2/(n ||Q||_a^2): 1.0
+(3) K = {0..n-1}: max |ratio-1|: 9.33e-61

@@ -1,0 +1,12 @@
+segments  beta/pi=0.9474 tau=1.0  Lambda_n: 6.67 8.41 11.7 12.4 22   exponents log Lambda_n/log n: 0.82 0.71 0.67 0.58 0.61
+segments  beta/pi=0.9474 tau=0.5  Lambda_n: 15.3 7.21 14.3 17.8 31.6   exponents log Lambda_n/log n: 1.18 0.66 0.72 0.66 0.68
+segments  beta/pi=0.9474 tau=0.1  Lambda_n: 22.2 86.8 102 78.3 970   exponents log Lambda_n/log n: 1.35 1.49 1.25 1.00 1.36
+segments  beta/pi=0.7500 tau=1.0  Lambda_n: 6.22 8.1 13.2 10.1 32.7   exponents log Lambda_n/log n: 0.79 0.70 0.70 0.53 0.69
+segments  beta/pi=0.7500 tau=0.5  Lambda_n: 8.28 19.8 9.88 41.9 50.4   exponents log Lambda_n/log n: 0.92 1.00 0.62 0.85 0.77
+segments  beta/pi=0.7500 tau=0.1  Lambda_n: 18.6 25.6 156 265 138   exponents log Lambda_n/log n: 1.27 1.08 1.37 1.27 0.97
+Cantor    beta/pi=0.9474 tau=1.0  Lambda_n: 3.89 6.66 8.71 19.5 14.6   exponents log Lambda_n/log n: 0.59 0.63 0.59 0.68 0.53
+Cantor    beta/pi=0.9474 tau=0.5  Lambda_n: 7.75 6.46 12.5 27.4 48.6   exponents log Lambda_n/log n: 0.89 0.62 0.68 0.76 0.77
+Cantor    beta/pi=0.9474 tau=0.1  Lambda_n: 7.18 40.2 55.1 47 165   exponents log Lambda_n/log n: 0.86 1.23 1.09 0.88 1.01
+Cantor    beta/pi=0.7500 tau=1.0  Lambda_n: 5.14 10.6 7.9 17.6 17.4   exponents log Lambda_n/log n: 0.71 0.79 0.56 0.65 0.56
+Cantor    beta/pi=0.7500 tau=0.5  Lambda_n: 6.02 13.7 17.3 25.7 23.2   exponents log Lambda_n/log n: 0.78 0.87 0.77 0.74 0.62
+Cantor    beta/pi=0.7500 tau=0.1  Lambda_n: 59.1 21.4 41.7 226 158   exponents log Lambda_n/log n: 1.77 1.02 1.01 1.24 1.00

@@ -1,0 +1,29 @@
+--- a/section_EF.tex	2026-12-22 21:47:58.062686679 +0000
++++ b/section_EF.tex	2026-12-22 21:47:58.078686707 +0000
+@@ -38,7 +38,7 @@
+ \]
+ \end{proposition}
+ 
+-This is close to the example of Yan \cite{Yan26}. Up to a rotation of the circle and a constant factor of modulus $1$ he has the same critical points and the same sequence with the exponent $\frac3{20}$ in place of $\frac16$, and he remarks that the exponent must be at most $\frac16$. The converse implication fails as well. Let $A$ and $\alpha'$ be as in \cite[Theorem~6(a)]{I}, with the exponent $s=\frac16$. Then $\alpha'\in\ell^p$ for all $p>6$, the integral in (i) is finite for the weight $4\sin^2\!\theta\,A(2\cos\theta)$, but $\alpha'$ has no decomposition \eqref{eq:lukic} for the critical points of this weight.
++For small $c_0$ this is also contained in \cite[Theorem~6(a)]{I}, with $A=(x-\sqrt2)^6$ and $s=\frac16$, because $4\sin^2\!\theta\,A(2\cos\theta)$ is at most $256$ times the weight in the proposition; we give a direct proof. The example is close to that of Yan \cite{Yan26}. Up to a rotation of the circle and a constant factor of modulus $1$ he has the same critical points and the same sequence with the exponent $\frac3{20}$ in place of $\frac16$, and he remarks that the exponent must be at most $\frac16$. The converse implication fails as well. Let $A$ and $\alpha'$ be as in \cite[Theorem~6(a)]{I}, with the exponent $s=\frac16$. Then $\alpha'\in\ell^p$ for all $p>6$, the integral in (i) is finite for the weight $4\sin^2\!\theta\,A(2\cos\theta)$, but $\alpha'$ has no decomposition \eqref{eq:lukic} for the critical points of this weight.
+ 
+ Now let $A\ge0$ be a polynomial with $A(\pm2)\ne0$ whose zeros in $[-2,2]$ are $2\cos\theta_1,\dots,2\cos\theta_K$, $K\ge1$, $0<\theta_k<\pi$, with the multiplicities $2m_k$, where $m_k\ge1$ are arbitrary integers. Let $\Omega$, $m_\omega$ and $b$ be defined as in Section~\ref{ss:line}, and let
+ \[
+@@ -70,7 +70,7 @@
+ Then $\Lambda_A(J)<\infty$ if and only if $\ y_j+3y_{j+2}+3y_{j+4}+y_{j+6}\in\ell^2$.
+ \end{corollary}
+ 
+-\emph{Known results.} If all multiplicities are at most $2$, Theorem~\ref{thm:circle6} is contained in Theorem~\ref{thm:circle}; the earlier results in this case are listed in the introduction. For $\alpha\in\ell^4$ and all multiplicities it is due to Golinskii and Zlato\v{s} \cite[Theorem~1.4]{GZ}. For $\alpha\in\ell^6$ it was known for all even weights that have at $\theta=0$ a critical point of multiplicity at least $2$, under the additional assumption $(S-1)\alpha\in\ell^3$ \cite[Theorem~5.9]{Du}. For one critical point the implication (ii)$\,\Rightarrow\,$(i) holds without any assumption on $\alpha$ \cite{Yan18}, and the converse is claimed in \cite{Pi}. The equivalence of (ii) and (iii) is in substance contained in \cite[Theorem~2.1]{Lu13} and \cite[Theorems~2.1 and 2.4]{BSZ}. As far as we know, Theorem~\ref{thm:circle6} is new if at least one multiplicity is at least $3$, apart from these cases, and Theorem~\ref{thm:line6} is new if $A$ has a zero of multiplicity at least $6$.
++\emph{Known results.} If all multiplicities are at most $2$, Theorem~\ref{thm:circle6} is contained in Theorem~\ref{thm:circle}; the earlier results in this case are listed in the introduction. For $\alpha\in\ell^4$ and all multiplicities it is due to Golinskii and Zlato\v{s} \cite[Theorem~1.4]{GZ}. For $\alpha\in\ell^6$ the preprint \cite[Theorem~5.9]{Du} contains it for all even weights that have at $\theta=0$ a critical point of multiplicity at least $2$, under the additional assumption $(S-1)\alpha\in\ell^3$. For one critical point the equivalence of (i) and (ii) is known, also for $\alpha\notin\ell^6$, if $(S-e^{-i\theta_1})\alpha\in\ell^2$ \cite[Theorem~1.1]{Lu16}; the implication (ii)$\,\Rightarrow\,$(i) holds without any assumption on $\alpha$ \cite{Yan18}, and the converse is claimed in \cite{Pi}. The equivalence of (ii) and (iii) is in substance contained in \cite[Theorem~2.1]{Lu13} and \cite[Theorems~2.1 and 2.4]{BSZ}. As far as we know, Theorem~\ref{thm:circle6} is new if at least one multiplicity is at least $3$, apart from these cases, and Theorem~\ref{thm:line6} is new if $A$ has a zero of multiplicity at least $6$.
+ 
+ \subsection{An interpolation inequality}
+ Let $\Delta=S-1$.
+@@ -97,7 +97,7 @@
+ \begin{equation}\label{eq:K3}
+ \kappa_4\ \text{ has order at least }2m_k-2\text{ at }x=0 .
+ \end{equation}
+-Indeed, by the proof of Lemma~\ref{lem:orders} $8\kappa_4=\sum_iW(\varphi_i)+uu'\cot\frac u2\cot\frac{u'}2\int_0^1\!\int_0^1W''(\varphi_c-tu-t'u')\,dt\,dt'$, and $W''$ has a zero of order $2m_k-2$ at $\theta_k$.
++Indeed, by the proof of Lemma~\ref{lem:orders} we have $8\kappa_4=\sum_iW(\varphi_i)+uu'\cot\frac u2\cot\frac{u'}2\int_0^1\!\int_0^1W''(\varphi_c-tu-t'u')\,dt\,dt'$, and $W''$ has a zero of order $2m_k-2$ at $\theta_k$.
+ 
+ Let $\delta_0$, $P_k$, $\beta_k=P_k\alpha$, $v=\alpha-\sum_k\beta_k$ and $\partial$ be as in Section~\ref{s:slow}, and let
+ \[

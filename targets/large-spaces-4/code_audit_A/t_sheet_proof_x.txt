@@ -1,0 +1,6 @@
+max of f(x+h)+f(x-h)-2f(x)-2h^2/D^2 = 4.11e-15 (must be <= 0 up to rounding)
+Step 2: 2989 stages, 3468 correction steps; max of (mean of Phi - (Phi - mu/2))/mu = -0.3024 (must be <= 0); max cost / (6 V^(1/4)) = 0.435 (<= 1)
+second bound, eps=1e-08: T_I = 0.8001 >= 1-2 delta = 0.8000; ln ln(1/M_I) = 47.6 > ln ln(2m/eta^2) = 1.74
+second bound, eps=1e-12: T_I = 0.9368 >= 1-2 delta = 0.9368; ln ln(1/M_I) = 1.43e+03 > ln ln(2m/eta^2) = 2.26
+second bound, eps=1e-16: T_I = 0.9800 >= 1-2 delta = 0.9800; ln ln(1/M_I) = 4.51e+04 > ln ln(2m/eta^2) = 10
+first bound: multiples of K in the doubling phase stay <= 20 * 2^i; kappa = ln2/ln(3/2) = 1.70951

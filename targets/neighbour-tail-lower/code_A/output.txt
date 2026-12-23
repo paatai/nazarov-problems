@@ -1,0 +1,47 @@
+Curated by Paata Ivanisvili
+
+== vertex.py
+r=0.9000 x_s=1.5009 x_b=1.7483  V_yy(s)=16.567  alpha'(0)=-4.3619  measured y(-4)/lambda = -4.3621, -4.3621  right separatrix ok:True ends at x=17.78
+r=0.9330 x_s=1.4397 x_b=1.6869  V_yy(s)=16.588  alpha'(0)=-4.1949  measured y(-4)/lambda = -4.1951, -4.1951  right separatrix ok:True ends at x=17.15
+r=0.9600 x_s=1.3928 x_b=1.6400  V_yy(s)=16.604  alpha'(0)=-4.0666  measured y(-4)/lambda = -4.0668, -4.0668  right separatrix ok:True ends at x=16.67
+r=1.0000 x_s=1.3281 x_b=1.5752  V_yy(s)=16.627  alpha'(0)=-3.8882  measured y(-4)/lambda = -3.8884, -3.8884  right separatrix ok:True ends at x=16.00
+
+== check_tree.py
+ n   G    mu   sup|h|/(..)   sup|eta|/(..)   G^2 * the latter   lengths L_j
+ 2   3    24       0.280        7.37985         66.419       [24.  29.5 60.4]
+ 2   6   100       0.741        1.89148         68.093       [100.  123.1 251.6]
+ 2   9   150       0.887        0.99604         80.679       [150.  184.7 377.4]
+ 2  13   220       0.960        0.51010         86.207       [220.  270.9 553.5]
+ 2  18   320       0.987        0.27332         88.555       [320. 394. 805.]
+ 3   9   150       0.899        1.00014         81.012       [150.  184.7 377.4 464.6]
+ 4   9   150       0.913        1.00362         81.293       [150.  184.7 377.4 464.6 872. ]
+ 6   9   150       0.938        1.00061         81.049       [ 150.   184.7  377.4  464.6  872.  1073.5 1921.7]
+
+== check_geometry.py
+n=5 G=3 mu=1000: min dist/mu_M = 0.8123; max count/2^(M+2) = 0.906; f_n/2^(n/2)/mu = 2.030
+n=8 G=3 mu=1000: min dist/mu_M = 0.8123; max count/2^(M+2) = 0.988; f_n/2^(n/2)/mu = 3.097
+n=9 G=1e-06 mu=1.0: min dist/mu_M = 0.8123; max count/2^(M+2) = 0.994; f_n/2^(n/2)/mu = 2.696
+
+== tree3.cpp (g++ -O2 -march=native -ffp-contract=off -lquadmath)
+g = 3.0000 3.2153 3.4461, L = 24.00 29.55 60.38, T1 = 8.190, T2 = 16.520
+root saddle at 53.898563 +0.0e+00 i, box coordinate 1.4252
+  mu = -2.000000e-02: saddle at box coordinate 1.42284 +0.02131 i, expanding eigenvalue/g^2 = 14.455
+    its lower separatrix ends near z = 50.8793 +13.3815 i (class -1, 287 steps, smallest distance to the root saddle 1.37e+01)
+  mu = 2.000000e-02: saddle at box coordinate 1.42284 -0.02131 i, expanding eigenvalue/g^2 = 14.455
+    its lower separatrix ends near z = 69.8751 +13.3815 i (class 1, 287 steps, smallest distance to the root saddle 1.80e+01)
+after 55 bisections: mu* = -3.307343138240770377148307448428e-06, class 0
+  mu = -3.307343e-06: saddle at box coordinate 1.42284 +0.00000 i, expanding eigenvalue/g^2 = 14.455
+    its lower separatrix ends near z = 0.0011 +0.0007 i (class 0, 1061 steps, smallest distance to the root saddle 2.11e-08)
+width of the window of mu: 2.5309e-20 = exp(-45.123);  -2(T1+T2) = -49.420
+zero a at 1.681e-72 +0.000e+00 i
+theta/pi = 0.0104  arrival time 22.1346
+theta/pi = 0.1354  arrival time 22.1220
+theta/pi = 0.2604  arrival time 22.1240
+theta/pi = 0.3854  arrival time 22.1317
+theta/pi = 0.5104  arrival time 22.1454
+theta/pi = 0.6354  arrival time 22.1672
+theta/pi = 0.7604  arrival time 22.2025
+theta/pi = 0.8854  arrival time 22.2703
+theta/pi = 0.9896  arrival time 22.5074
+int_0^pi e^{-2t} dtheta = 1.7307e-19; |y'(0)| = 4.1949 for g = infinity, 6.8271 for the actual slope g_1
+predicted width of the window 2.5350e-20 (with the actual rate); measured/predicted = 0.9984

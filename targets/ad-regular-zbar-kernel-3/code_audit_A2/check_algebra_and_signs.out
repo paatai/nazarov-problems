@@ -1,0 +1,4 @@
+T1 g' = -(zC)': 3.9e-16;  P(t) = 2i sin(pi t): 8.1e-15;  -G/P = pi cot(pi t) - 1/t: 8.8e-15
+T2 dI_j/dzeta = j dI_{j-1}/dt - (j/t) I_{j-1}, j <= 4: relative error 2.3e-09
+T3 G_l(w(1)) = sum eps_k g(Z_k)^l, l = 0..3, 48 values: max error 9.7e-15
+T4 moments 7.4e-16; |C(p0)|/m = 6.88, |C(p1)|/m = 8.27; the branch P ends at p1 (error 4.7e-16) with net sign -1; the other branch ends at (0.096+0.053j) with net sign +1

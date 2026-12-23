@@ -1,0 +1,49 @@
+--- a/main.tex
++++ b/main.tex
+@@ -104,7 +104,11 @@
+ In the third theorem the condition on $\hat f$ is in distribution, and $f$ is small off an interval.
+ 
+ \begin{theorem}\label{thm:interval}
+-Let $f\in L^2(\R)$, $f\not\equiv0$, and $C>\pi^2$. Then $e^{Cab}(\TT_f(a)+\beta_f(b))\to\infty$ as $a,b\to\infty$.
++Let $f\in L^2(\R)$, $f\not\equiv0$. There are numbers $K$ and $N$ such that for all $a,b\ge N$
++\begin{equation}\label{eq:interval}
++\TT_f(a)+\beta_f(b)\ge\exp\bigl(-\pi^2ab-K(a+\sqrt b\,\log a)\bigr).
++\end{equation}
++In particular, $e^{Cab}(\TT_f(a)+\beta_f(b))\to\infty$ as $a,b\to\infty$ for every $C>\pi^2$.
+ \end{theorem}
+ 
+ Let $\mathcal D_f(a,b)$ be one of the sums above, for example $\alpha_f(a)+\sigma_f(b)$. We call a real number $C$ \emph{admissible} for this sum if, for every $f\in L^2(\R)$, $\liminf_{a,b\to\infty}e^{Cab}\mathcal D_f(a,b)=0$ implies $f\equiv0$. Then all larger constants are admissible, too. We call the infimum of the admissible constants the critical constant.
+@@ -147,7 +151,7 @@
+ For Theorem~\ref{thm:interval} let $\varphi$ be the Fourier transform of $f\one_I$, $|I|\le a$. This is an entire function of exponential type $\pi a$. It is of size $e^{-M}$ on $\Rm\setminus\Sigma$, where $|\Sigma|\le b$. We estimate $\log|\varphi|$ along a random walk on the real line that is stopped when it leaves $\Sigma\cup(0,\rho)$. The densities of the steps decrease with the distance. Therefore the bound does not become smaller if we move the parts of $\Sigma$ together, and $\Sigma=(-b,0)$ is the extremal case, in which the bound can be computed.
+ 
+ \subsection{What stays open}
+-We do not know whether there are admissible constants for $\alpha_f(a)+\beta_f(b)$ and for $A_f(a)+\beta_f(b)$. If there are, it is possible that the critical constants are $4\pi^2$ and $\pi^2$ again. The first method above needs the tail of $\hat f$, because it uses the analytic extension of $f$ to a half-plane, and the second one needs the analytic extension of $\hat f$. If $\hat f$ is small only on $\Rm\setminus\Sigma$, then $f$ is close to a function with the spectrum in $\Sigma\cup(0,\infty)$, and there is no control of its extension if $\Sigma$ is far from $0$. We also do not know whether the constant $\pi^2$ itself is admissible for $\TT_f(a)+\beta_f(b)$ or for $T_f(a)+\beta_f(b)$.
++We do not know whether there are admissible constants for $\alpha_f(a)+\beta_f(b)$ and for $A_f(a)+\beta_f(b)$. If there are, it is possible that the critical constants are $4\pi^2$ and $\pi^2$ again. The first method above needs the tail of $\hat f$, because it uses the analytic extension of $f$ to a half-plane, and the second one needs the analytic extension of $\hat f$. If $\hat f$ is small only on $\Rm\setminus\Sigma$, then $f$ is close to a function with the spectrum in $\Sigma\cup(0,\infty)$, and there is no control of its extension if $\Sigma$ is far from $0$. We also do not know whether the constant $\pi^2$ itself is admissible for $\TT_f(a)+\beta_f(b)$ or for $T_f(a)+\beta_f(b)$; the second term in \eqref{eq:interval} has the wrong sign for this conclusion.
+ 
+ \section{The basic estimates}
+ 
+@@ -422,17 +426,19 @@
+ \end{proof}
+ 
+ \subsection{End of the proof}
+-Suppose that Theorem~\ref{thm:interval} fails for some $f$ and some $C>\pi^2$. We may assume that $\|f\|=1$. There are $a_k,b_k\to\infty$ such that $e^{Ca_kb_k}(\TT_f(a_k)+\beta_f(b_k))$ is bounded. Let $\pi^2<C'<C$ and $M_k=\frac12C'a_kb_k$. For all large $k$ there are intervals $I_k$ of length at most $a_k$ and sets $\Sigma_k\subset\Rm$ with $|\Sigma_k|\le b_k$ such that
++Let $f\not\equiv0$. If $m\ge0$ and $g(x)=e^{2\pi imx}f(x)$, then $\hat g(\xi)=\hat f(\xi-m)$, so $\TT_g=\TT_f$ and $\beta_g\le\beta_f$. Hence it is enough to prove \eqref{eq:interval} for one of these functions $g$, and we may assume that $\hat f$ does not vanish almost everywhere on $(0,\infty)$. If we multiply $f$ by a constant, it is enough to increase $K$, so we may also assume that $\|f\|=1$. Let $X>0$ be so large that $\hat f$ does not vanish almost everywhere on $(0,X)$. We show that \eqref{eq:interval} holds with $K=2\pi^2(X+2)$ and some $N$.
++
++Suppose that this is false. For $a_k,b_k>1$ let $L_k=a_k+\sqrt{b_k}\,\log a_k$. There are $a_k,b_k\to\infty$ such that $\TT_f(a_k)+\beta_f(b_k)<\exp(-\pi^2a_kb_k-KL_k)$. Let $M_k=\frac{\pi^2}2a_kb_k+\frac K4L_k$. For all large $k$ there are intervals $I_k$ of length at most $a_k$ and sets $\Sigma_k\subset\Rm$ with $|\Sigma_k|\le b_k$ such that
+ \[
+ \int_{\R\setminus I_k}|f|^2\,dx+\int_{\Rm\setminus\Sigma_k}|\hat f|^2\,d\xi\le\frac14\,e^{-2M_k}.
+ \]
+-Let $c_k$ be the centre of $I_k$ and $\varphi_k(\xi)=\int_{I_k}f(x)e^{-2\pi i(x-c_k)\xi}\,dx$. This is an entire function with $|\varphi_k(\xi+i\eta)|\le a_k^{1/2}e^{\pi a_k|\eta|}$. On the real line $|\varphi_k|$ is the modulus of the Fourier transform of $f\one_{I_k}$, whose distance from $\hat f$ in $L^2(\R)$ is at most $\frac12e^{-M_k}$. Hence $\int_{\Rm\setminus\Sigma_k}|\varphi_k|^2d\xi\le e^{-2M_k}$. Let $D_k=\{\xi<0:|\varphi_k(\xi)|>e^{-M_k}\}$. This is an open set, and $|D_k\setminus\Sigma_k|\le1$ by Chebyshev's inequality. So $|D_k|\le b_k+1$. The norm of $\varphi_k$ in $L^2(\R)$ tends to $1$, so $\varphi_k\not\equiv0$ for large $k$. For $x>0$ we apply Lemma~\ref{lem:walk} with $\varphi=\varphi_k$, $a=a_k$, $\Lambda=\max(1,a_k^{1/2})$, $D_-=D_k$, $b=b_k+1$, $M=M_k$ and $\rho=x+1$. For large $k$ it gives
++Let $c_k$ be the centre of $I_k$ and $\varphi_k(\xi)=\int_{I_k}f(x)e^{-2\pi i(x-c_k)\xi}\,dx$. This is an entire function with $|\varphi_k(\xi+i\eta)|\le a_k^{1/2}e^{\pi a_k|\eta|}$. On the real line $|\varphi_k|$ is the modulus of the Fourier transform of $f\one_{I_k}$, whose distance from $\hat f$ in $L^2(\R)$ is at most $\frac12e^{-M_k}$. Hence $\int_{\Rm\setminus\Sigma_k}|\varphi_k|^2d\xi\le e^{-2M_k}$. Let $D_k=\{\xi<0:|\varphi_k(\xi)|>e^{-M_k}\}$. This is an open set, and $|D_k\setminus\Sigma_k|\le1$ by Chebyshev's inequality. So $|D_k|\le b_k+1$. The norm of $\varphi_k$ in $L^2(\R)$ tends to $1$, so $\varphi_k\not\equiv0$ for large $k$. For $0<x\le X$ we apply Lemma~\ref{lem:walk} with $\varphi=\varphi_k$, $a=a_k$, $\Lambda=\max(1,a_k^{1/2})$, $D_-=D_k$, $b=b_k+1$, $M=M_k$ and $\rho=x+1$. Let $B_k=b_k+X+2$. Since $b_k+1+x\le B_k$ and $b_k+2+x\le B_k$, we get for large $k$
+ \[
+-\log|\varphi_k(x)|\le\frac12\log a_k+\pi a_k(b_k+1+x)^{1/2}-\frac{C'}\pi\cdot\frac{a_kb_k}{(b_k+2+x)^{1/2}} .
++\log|\varphi_k(x)|\le\frac12\log a_k+\pi a_kB_k^{1/2}-\frac{2M_k}{\pi B_k^{1/2}}=\frac12\log a_k+\frac{\pi(X+2)a_k}{B_k^{1/2}}-\frac{KL_k}{2\pi B_k^{1/2}} .
+ \]
+-Since $C'>\pi^2$, the right side tends to $-\infty$ as $k\to\infty$, uniformly for $x$ in a bounded subset of $(0,\infty)$. On the other hand, $|\varphi_k|\to|\hat f|$ in $L^2(\R)$. So $\hat f=0$ almost everywhere on $(0,\infty)$.
++By the choice of $K$ and $L_k$ the right side is equal to $\bigl(\frac12-\pi(X+2)(b_k/B_k)^{1/2}\bigr)\log a_k$. It does not depend on $x$ and tends to $-\infty$ as $k\to\infty$. On the other hand, $|\varphi_k|\to|\hat f|$ in $L^2(\R)$. So $\hat f=0$ almost everywhere on $(0,X)$. This is a contradiction, and \eqref{eq:interval} is proved.
+ 
+-Let $m>0$ and $g(x)=e^{2\pi imx}f(x)$. Then $\hat g(\xi)=\hat f(\xi-m)$, so $\TT_g=\TT_f$ and $\beta_g\le\beta_f$. Therefore the same argument applies to $g$ and shows that $\hat g=0$ on $(0,\infty)$, that is, $\hat f=0$ on $(-m,\infty)$. Since $m$ is arbitrary, $f\equiv0$. This contradiction proves Theorem~\ref{thm:interval}.\qed
++If $C>\pi^2$, then $(C-\pi^2)ab-K(a+\sqrt b\,\log a)\to\infty$ as $a,b\to\infty$. So the last assertion of Theorem~\ref{thm:interval} follows from \eqref{eq:interval}.\qed
+ 
+ \subsection*{Acknowledgments}
+ The proofs in this paper were generated using Grok Bot using Grok Build.

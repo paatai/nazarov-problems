@@ -1,0 +1,4 @@
+(I) floor((3/2)^j), j<=400: least r = 4 ; Fibonacci (300 terms): least r = 3 ; R(3)=1 R(2)=2 R(8/5)=3 R(3/2)=3 R(5/4)=8
+    3000 random theta-lacunary sequences: least r <= R(theta) always, equality in 2850 cases
+(II) 3481 random spectral sets with a far part, 15604 lattice points, largest head 19: (a), (b), (c), k_1 >= theta' L/2 and the hypothesis of Theorem 2 hold in all cases
+(III) Proposition 6: 400 random cases, violations 0, largest ratio to the bound 1.0000

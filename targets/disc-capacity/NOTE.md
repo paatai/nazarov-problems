@@ -123,3 +123,5 @@ whose capacity is comparable to their trace on $\mathbb T$, and the constraint $
 - Theorem A: the equality case needs E = A_δ (blind). Theorem B: increasing compacts; Remark B2: scope argument. Other fixes: `audit_hostile.md` §7.
 - Literature: Theorem A known in substance (Kołodziej 2005); Theorem B routine; Prop. C and Lemma S new as far as we can tell.
 
+## Added 22 December 2026 (00:21 PT)
+Q-δ₀ and Q-log, which are called open above, have been proved: `targets/disc-capacity-2/AUDIT.md`, sheet N147. The paper `paper/disc-capacity` says so since version 1.1.

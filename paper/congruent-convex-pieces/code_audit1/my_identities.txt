@@ -1,0 +1,27 @@
+ok    n=3, theta=90, u^3 n=3: L^2 = nA, P l + R lbar = 3L; P = (3+0j), R = 0j
+ok    n=3, theta=60, u^3 n=3: L^2 = nA, P l + R lbar = 3L; P = (3-0j), R = 0j
+ok    (60,90,90,120), m=1 n=6: L^2 = nA, P l + R lbar = 3L; P = (3-0j), R = (3-0j)
+ok       L = g + h/sqrt3 and the formula for x, x = 1.0000, g = 6, h = 0
+ok    (60,90,90,120), m=2 n=24: L^2 = nA, P l + R lbar = 3L; P = (6-0j), R = (6-0j)
+ok       L = g + h/sqrt3 and the formula for x, x = 1.0000, g = 12, h = -0
+ok    theta=47 n=3: multiplier consistent, N_1 = 3, N_-1 = 3, product 3n
+ok    theta=47 n=12: multiplier consistent, N_1 = 6, N_-1 = 6, product 3n
+ok    theta=47 n=12 (mirrored copies): multiplier consistent, N_1 = 6, N_-1 = 6, product 3n
+ok    theta=47 n=27 (mirrored copies): multiplier consistent, N_1 = 9, N_-1 = 9, product 3n
+ok    theta=47 n=48 (mirrored copies): multiplier consistent, N_1 = 12, N_-1 = 12, product 3n
+ok    theta=73 n=3: multiplier consistent, N_1 = 3, N_-1 = 3, product 3n
+ok    theta=73 n=12: multiplier consistent, N_1 = 6, N_-1 = 6, product 3n
+ok    theta=73 n=12 (mirrored copies): multiplier consistent, N_1 = 6, N_-1 = 6, product 3n
+ok    theta=73 n=27 (mirrored copies): multiplier consistent, N_1 = 9, N_-1 = 9, product 3n
+ok    theta=73 n=48 (mirrored copies): multiplier consistent, N_1 = 12, N_-1 = 12, product 3n
+ok    theta=90 n=3: multiplier consistent, N_1 = 3, N_-1 = 3, product 3n
+ok       theta=90, u^3 n=3: L^2 = nA, P l + R lbar = 3L; P = (3+0j), R = 0j
+ok    theta=90 n=12: multiplier consistent, N_1 = 6, N_-1 = 6, product 3n
+ok       theta=90, u^3 n=12: L^2 = nA, P l + R lbar = 3L; P = (6+0j), R = 0j
+ok    theta=90 n=12 (mirrored copies): multiplier consistent, N_1 = 6, N_-1 = 6, product 3n
+ok       theta=90, u^3 n=12: L^2 = nA, P l + R lbar = 3L; P = (6+0j), R = 0j
+ok    theta=90 n=27 (mirrored copies): multiplier consistent, N_1 = 9, N_-1 = 9, product 3n
+ok       theta=90, u^3 n=27: L^2 = nA, P l + R lbar = 3L; P = (9+0j), R = 0j
+ok    theta=90 n=48 (mirrored copies): multiplier consistent, N_1 = 12, N_-1 = 12, product 3n
+ok       theta=90, u^3 n=48: L^2 = nA, P l + R lbar = 3L; P = (12+0j), R = 0j
+ALL OK

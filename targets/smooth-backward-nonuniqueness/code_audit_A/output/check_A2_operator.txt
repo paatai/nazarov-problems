@@ -1,0 +1,4 @@
+a0=0.274176 |r0|/a0=4.76e-03 <= c/8=1.56e-02
+worst relative residual of (Ae)' = -(I-P)e, derivatives of order < 7: 2.0e-264
+sup ||P_2|| at the sample points (eps_k = exp(-3 mu_k), mu_k ~ 4.04): 3.96e-03
+worst relative residual of the phi_0 part of the nonlinear equation: 1.0e-265

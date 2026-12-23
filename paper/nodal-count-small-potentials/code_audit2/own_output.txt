@@ -1,0 +1,146 @@
+Curated by Paata Ivanisvili
+Output of own_test.py (independent test for audit 2; evidence only). d = (-1,0,1), eps as given, full operator -Delta+tV on degrees n-L..n+L; t = 0 means Pi_n V Pi_n.
+
+$ own_test.py count 40 6 1 0 1 36
+n=40 L=6 t=1.0 eps=0.0: 81 functions in the cluster (2n+1=81), E in [-0.4830,0.4830] [0s]
+   all: D/n^2 mean 0.2476 max 0.4050; D/n mean 9.90; unresolved area 0.034; exact crossings per function 386 [14s]
+      E in [-0.483,-0.322]:  11 functions, D/n^2 mean 0.0847 max 0.1862, D/n mean 3.39
+      E in [-0.322,-0.185]:  11 functions, D/n^2 mean 0.2075 max 0.2575, D/n mean 8.30
+      E in [-0.185,-0.074]:  11 functions, D/n^2 mean 0.2725 max 0.3025, D/n mean 10.90
+      E in [-0.074,+0.000]:  11 functions, D/n^2 mean 0.3131 max 0.3725, D/n mean 12.52
+      E in [+0.000,+0.074]:  11 functions, D/n^2 mean 0.3722 max 0.4050, D/n mean 14.89
+      E in [+0.074,+0.185]:  11 functions, D/n^2 mean 0.3515 max 0.3825, D/n mean 14.06
+      E in [+0.185,+0.322]:  11 functions, D/n^2 mean 0.2744 max 0.3425, D/n mean 10.98
+      E in [+0.322,+0.483]:  11 functions, D/n^2 mean 0.1180 max 0.2188, D/n mean 4.72
+$ own_test.py count 80 6 1 0 5 36
+n=80 L=6 t=1.0 eps=0.0: 161 functions in the cluster (2n+1=161), E in [-0.4913,0.4913] [0s]
+   all: D/n^2 mean 0.2300 max 0.3638; D/n mean 18.40; unresolved area 0.121; exact crossings per function 1442 [17s]
+      E in [-0.491,-0.328]:   5 functions, D/n^2 mean 0.0767 max 0.1437, D/n mean 6.14
+      E in [-0.328,-0.190]:   5 functions, D/n^2 mean 0.1856 max 0.2278, D/n mean 14.85
+      E in [-0.190,-0.077]:   5 functions, D/n^2 mean 0.2617 max 0.2963, D/n mean 20.93
+      E in [-0.077,+0.000]:   5 functions, D/n^2 mean 0.3133 max 0.3344, D/n mean 25.07
+      E in [+0.000,+0.077]:   5 functions, D/n^2 mean 0.3490 max 0.3638, D/n mean 27.92
+      E in [+0.077,+0.190]:   5 functions, D/n^2 mean 0.3339 max 0.3500, D/n mean 26.71
+      E in [+0.190,+0.328]:   5 functions, D/n^2 mean 0.2611 max 0.3075, D/n mean 20.88
+      E in [+0.328,+0.491]:   5 functions, D/n^2 mean 0.1069 max 0.2066, D/n mean 8.55
+$ own_test.py count 160 6 1 0 17 36
+n=160 L=6 t=1.0 eps=0.0: 321 functions in the cluster (2n+1=321), E in [-0.4956,0.4956] [1s]
+   all: D/n^2 mean 0.2333 max 0.3545; D/n mean 37.33; unresolved area 0.190; exact crossings per function 5892 [73s]
+      E in [-0.496,-0.340]:   3 functions, D/n^2 mean 0.0636 max 0.1205, D/n mean 10.18
+      E in [-0.340,-0.205]:   2 functions, D/n^2 mean 0.1794 max 0.1962, D/n mean 28.71
+      E in [-0.205,-0.094]:   2 functions, D/n^2 mean 0.2511 max 0.2666, D/n mean 40.17
+      E in [-0.094,-0.011]:   3 functions, D/n^2 mean 0.3056 max 0.3306, D/n mean 48.90
+      E in [-0.011,+0.060]:   3 functions, D/n^2 mean 0.3446 max 0.3545, D/n mean 55.14
+      E in [+0.060,+0.162]:   2 functions, D/n^2 mean 0.3480 max 0.3539, D/n mean 55.69
+      E in [+0.162,+0.288]:   2 functions, D/n^2 mean 0.3007 max 0.3197, D/n mean 48.11
+      E in [+0.288,+0.436]:   3 functions, D/n^2 mean 0.1546 max 0.2273, D/n mean 24.74
+$ own_test.py count 40 6 1 1.0 1 36
+n=40 L=6 t=1.0 eps=1.0: 81 functions in the cluster (2n+1=81), E in [-0.1162,0.4835] [0s]
+   all: D/n^2 mean 0.0604 max 0.0875; D/n mean 2.42; unresolved area 0.009; exact crossings per function 72 [8s]
+      E in [-0.116,-0.022]:  11 functions, D/n^2 mean 0.0521 max 0.0775, D/n mean 2.08
+      E in [-0.022,+0.073]:  11 functions, D/n^2 mean 0.0645 max 0.0788, D/n mean 2.58
+      E in [+0.073,+0.160]:  11 functions, D/n^2 mean 0.0696 max 0.0825, D/n mean 2.78
+      E in [+0.160,+0.236]:  11 functions, D/n^2 mean 0.0714 max 0.0825, D/n mean 2.85
+      E in [+0.236,+0.295]:  11 functions, D/n^2 mean 0.0646 max 0.0850, D/n mean 2.58
+      E in [+0.295,+0.331]:  11 functions, D/n^2 mean 0.0652 max 0.0875, D/n mean 2.61
+      E in [+0.331,+0.367]:  11 functions, D/n^2 mean 0.0540 max 0.0850, D/n mean 2.16
+      E in [+0.367,+0.484]:  11 functions, D/n^2 mean 0.0461 max 0.0800, D/n mean 1.84
+$ own_test.py count 80 6 1 1.0 5 36
+n=80 L=6 t=1.0 eps=1.0: 161 functions in the cluster (2n+1=161), E in [-0.1206,0.4915] [0s]
+   all: D/n^2 mean 0.0293 max 0.0431; D/n mean 2.34; unresolved area 0.070; exact crossings per function 134 [16s]
+      E in [-0.121,-0.026]:   5 functions, D/n^2 mean 0.0213 max 0.0294, D/n mean 1.70
+      E in [-0.026,+0.070]:   5 functions, D/n^2 mean 0.0275 max 0.0334, D/n mean 2.20
+      E in [+0.070,+0.158]:   5 functions, D/n^2 mean 0.0302 max 0.0381, D/n mean 2.42
+      E in [+0.158,+0.234]:   5 functions, D/n^2 mean 0.0318 max 0.0400, D/n mean 2.54
+      E in [+0.234,+0.294]:   5 functions, D/n^2 mean 0.0346 max 0.0431, D/n mean 2.77
+      E in [+0.294,+0.332]:   5 functions, D/n^2 mean 0.0355 max 0.0431, D/n mean 2.84
+      E in [+0.332,+0.368]:   5 functions, D/n^2 mean 0.0267 max 0.0394, D/n mean 2.14
+      E in [+0.368,+0.491]:   5 functions, D/n^2 mean 0.0256 max 0.0394, D/n mean 2.05
+$ own_test.py count 160 6 1 1.0 17 36
+n=160 L=6 t=1.0 eps=1.0: 321 functions in the cluster (2n+1=321), E in [-0.1228,0.4957] [1s]
+   all: D/n^2 mean 0.0130 max 0.0187; D/n mean 2.08; unresolved area 0.121; exact crossings per function 214 [63s]
+      E in [-0.123,-0.033]:   3 functions, D/n^2 mean 0.0085 max 0.0138, D/n mean 1.36
+      E in [-0.033,+0.058]:   2 functions, D/n^2 mean 0.0123 max 0.0157, D/n mean 1.97
+      E in [+0.058,+0.144]:   2 functions, D/n^2 mean 0.0152 max 0.0166, D/n mean 2.43
+      E in [+0.144,+0.219]:   3 functions, D/n^2 mean 0.0154 max 0.0184, D/n mean 2.46
+      E in [+0.219,+0.281]:   3 functions, D/n^2 mean 0.0182 max 0.0187, D/n mean 2.90
+      E in [+0.281,+0.324]:   2 functions, D/n^2 mean 0.0100 max 0.0107, D/n mean 1.61
+      E in [+0.324,+0.356]:   2 functions, D/n^2 mean 0.0156 max 0.0175, D/n mean 2.50
+      E in [+0.356,+0.439]:   3 functions, D/n^2 mean 0.0109 max 0.0133, D/n mean 1.74
+$ own_test.py count 80 6 10 1.0 5 36
+n=80 L=6 t=10.0 eps=1.0: 161 functions in the cluster (2n+1=161), E in [-0.1206,0.4915] [0s]
+   all: D/n^2 mean 0.0309 max 0.0431; D/n mean 2.47; unresolved area 0.071; exact crossings per function 151 [19s]
+      E in [-0.121,-0.026]:   5 functions, D/n^2 mean 0.0201 max 0.0294, D/n mean 1.61
+      E in [-0.026,+0.070]:   5 functions, D/n^2 mean 0.0259 max 0.0338, D/n mean 2.08
+      E in [+0.070,+0.158]:   5 functions, D/n^2 mean 0.0339 max 0.0409, D/n mean 2.71
+      E in [+0.158,+0.234]:   5 functions, D/n^2 mean 0.0393 max 0.0413, D/n mean 3.14
+      E in [+0.234,+0.294]:   5 functions, D/n^2 mean 0.0386 max 0.0431, D/n mean 3.09
+      E in [+0.294,+0.332]:   5 functions, D/n^2 mean 0.0355 max 0.0431, D/n mean 2.84
+      E in [+0.332,+0.368]:   5 functions, D/n^2 mean 0.0267 max 0.0394, D/n mean 2.14
+      E in [+0.368,+0.492]:   5 functions, D/n^2 mean 0.0289 max 0.0394, D/n mean 2.31
+$ own_test.py count 80 6 0.001 1.0 5 36
+n=80 L=6 t=0.001 eps=1.0: 161 functions in the cluster (2n+1=161), E in [-0.1206,0.4915] [1s]
+   all: D/n^2 mean 0.0299 max 0.0431; D/n mean 2.39; unresolved area 0.052; exact crossings per function 132 [20s]
+      E in [-0.121,-0.026]:   5 functions, D/n^2 mean 0.0256 max 0.0381, D/n mean 2.05
+      E in [-0.026,+0.070]:   5 functions, D/n^2 mean 0.0299 max 0.0362, D/n mean 2.40
+      E in [+0.070,+0.158]:   5 functions, D/n^2 mean 0.0312 max 0.0373, D/n mean 2.50
+      E in [+0.158,+0.234]:   5 functions, D/n^2 mean 0.0320 max 0.0397, D/n mean 2.56
+      E in [+0.234,+0.294]:   5 functions, D/n^2 mean 0.0302 max 0.0431, D/n mean 2.42
+      E in [+0.294,+0.332]:   5 functions, D/n^2 mean 0.0355 max 0.0431, D/n mean 2.84
+      E in [+0.332,+0.368]:   5 functions, D/n^2 mean 0.0267 max 0.0394, D/n mean 2.14
+      E in [+0.368,+0.491]:   5 functions, D/n^2 mean 0.0248 max 0.0394, D/n mean 1.98
+$ own_test.py bp 120 10 3 36
+V_0 with mean b_10, Pi_n V_0 Pi_n
+n=120 L=0 t=0.0 eps=0.0: 241 functions in the cluster (2n+1=241), E in [-0.9996,0.9996] [0s]
+   all: D/n^2 mean 0.0205 max 0.0331; D/n mean 2.46; unresolved area 0.000; exact crossings per function 239 [178s]
+      E in [-1.000,-0.894]:  11 functions, D/n^2 mean 0.0201 max 0.0331, D/n mean 2.41
+      E in [-0.894,-0.653]:  11 functions, D/n^2 mean 0.0191 max 0.0306, D/n mean 2.29
+      E in [-0.653,-0.333]:  11 functions, D/n^2 mean 0.0208 max 0.0292, D/n mean 2.49
+      E in [-0.333,+0.000]:  11 functions, D/n^2 mean 0.0212 max 0.0267, D/n mean 2.55
+      E in [+0.000,+0.333]:  11 functions, D/n^2 mean 0.0212 max 0.0267, D/n mean 2.55
+      E in [+0.333,+0.653]:  11 functions, D/n^2 mean 0.0208 max 0.0292, D/n mean 2.49
+      E in [+0.653,+0.894]:  11 functions, D/n^2 mean 0.0191 max 0.0306, D/n mean 2.29
+      E in [+0.894,+1.000]:  11 functions, D/n^2 mean 0.0193 max 0.0331, D/n mean 2.32
+
+$ own_test.py bp 60 10 1 36
+V_0 with mean b_10, Pi_n V_0 Pi_n
+n=60: all 121 functions, E in [-0.9985,0.9985]: D/n^2 mean 0.0402 max 0.0656; D/n mean 2.41; exact crossings per function 116
+
+$ own_test.py weinstein 1.0   and   $ own_test.py amp 150 6 1 1.0 3 50 -0.25 -0.05
+n=  20 t= 0.001: number 41; mean of E^m minus mean of Vbar^m, m=1..4, times n: -0.0000 +0.0010 +0.0008 +0.0002
+n=  20 t= 1.000: number 41; mean of E^m minus mean of Vbar^m, m=1..4, times n: -0.0000 +0.0012 +0.0009 +0.0003
+n=  20 t=10.000: number 41; mean of E^m minus mean of Vbar^m, m=1..4, times n: -0.0000 +0.0031 +0.0021 +0.0010
+n=  40 t= 0.001: number 81; mean of E^m minus mean of Vbar^m, m=1..4, times n: -0.0000 +0.0005 +0.0004 +0.0001
+n=  40 t= 1.000: number 81; mean of E^m minus mean of Vbar^m, m=1..4, times n: -0.0000 +0.0006 +0.0005 +0.0002
+n=  40 t=10.000: number 81; mean of E^m minus mean of Vbar^m, m=1..4, times n: -0.0000 +0.0016 +0.0011 +0.0005
+n=  80 t= 0.001: number 161; mean of E^m minus mean of Vbar^m, m=1..4, times n: +0.0000 +0.0003 +0.0002 +0.0001
+n=  80 t= 1.000: number 161; mean of E^m minus mean of Vbar^m, m=1..4, times n: -0.0000 +0.0003 +0.0002 +0.0001
+n=  80 t=10.000: number 161; mean of E^m minus mean of Vbar^m, m=1..4, times n: -0.0000 +0.0008 +0.0006 +0.0003
+n= 160 t= 0.001: number 321; mean of E^m minus mean of Vbar^m, m=1..4, times n: +0.0000 +0.0001 +0.0001 +0.0000
+n= 160 t= 1.000: number 321; mean of E^m minus mean of Vbar^m, m=1..4, times n: -0.0000 +0.0002 +0.0001 +0.0000
+n= 160 t=10.000: number 321; mean of E^m minus mean of Vbar^m, m=1..4, times n: -0.0000 +0.0004 +0.0003 +0.0001
+  n=150 t=1.0 eps=1.0 E=+0.1283: median rel. residual 0.025; fitted/predicted amplitude: median 1.000, 10-90% [0.996,1.003]; log ratio a1/a2: correlation 0.999, slope 1.025
+  n=150 t=1.0 eps=1.0 E=+0.2103: median rel. residual 0.023; fitted/predicted amplitude: median 1.000, 10-90% [0.997,1.004]; log ratio a1/a2: correlation 0.999, slope 0.987
+  n=150 t=1.0 eps=1.0 E=+0.2771: median rel. residual 0.033; fitted/predicted amplitude: median 1.000, 10-90% [0.996,1.005]; log ratio a1/a2: correlation 0.998, slope 0.998
+n=150 t=1.0 eps=1.0 ALL 150 points: residual median 0.025; amplitude quotient median 1.000, 10-90% [0.996,1.004]; ratio: corr 0.999 slope 1.001
+
+amplitudes for shifts above the saddle value (window +0.05..+0.30):
+$ own_test.py amp 100 8 1 1.0 3 50
+  n=100 t=1.0 eps=1.0 E=+0.4302: median rel. residual 0.033; fitted/predicted amplitude: median 1.005, 10-90% [0.971,1.068]; log ratio a1/a2: correlation 0.949, slope 1.235
+  n=100 t=1.0 eps=1.0 E=+0.4539: median rel. residual 0.026; fitted/predicted amplitude: median 1.004, 10-90% [0.974,1.060]; log ratio a1/a2: correlation 0.859, slope 1.164
+  n=100 t=1.0 eps=1.0 E=+0.4795: median rel. residual 0.024; fitted/predicted amplitude: median 1.028, 10-90% [1.017,1.043]; log ratio a1/a2: correlation 0.949, slope 3.573
+n=100 t=1.0 eps=1.0 ALL 150 points: residual median 0.026; amplitude quotient median 1.018, 10-90% [0.979,1.055]; ratio: corr 0.905 slope 1.248
+$ own_test.py amp 100 8 10 1.0 3 50
+  n=100 t=10.0 eps=1.0 E=+0.4302: median rel. residual 0.034; fitted/predicted amplitude: median 1.005, 10-90% [0.972,1.070]; log ratio a1/a2: correlation 0.951, slope 1.210
+  n=100 t=10.0 eps=1.0 E=+0.4539: median rel. residual 0.027; fitted/predicted amplitude: median 1.005, 10-90% [0.973,1.063]; log ratio a1/a2: correlation 0.856, slope 1.148
+  n=100 t=10.0 eps=1.0 E=+0.4796: median rel. residual 0.024; fitted/predicted amplitude: median 1.028, 10-90% [1.017,1.043]; log ratio a1/a2: correlation 0.949, slope 3.572
+n=100 t=10.0 eps=1.0 ALL 150 points: residual median 0.026; amplitude quotient median 1.017, 10-90% [0.978,1.057]; ratio: corr 0.905 slope 1.225
+$ own_test.py amp 100 8 0.001 1.0 3 50
+  n=100 t=0.001 eps=1.0 E=+0.4302: median rel. residual 0.034; fitted/predicted amplitude: median 1.005, 10-90% [0.972,1.070]; log ratio a1/a2: correlation 0.950, slope 1.208
+  n=100 t=0.001 eps=1.0 E=+0.4539: median rel. residual 0.027; fitted/predicted amplitude: median 1.006, 10-90% [0.973,1.063]; log ratio a1/a2: correlation 0.855, slope 1.146
+  n=100 t=0.001 eps=1.0 E=+0.4795: median rel. residual 0.024; fitted/predicted amplitude: median 1.028, 10-90% [1.017,1.043]; log ratio a1/a2: correlation 0.949, slope 3.573
+n=100 t=0.001 eps=1.0 ALL 150 points: residual median 0.026; amplitude quotient median 1.018, 10-90% [0.978,1.057]; ratio: corr 0.904 slope 1.223
+$ own_test.py amp 200 6 10 1.0 2 40
+  n=200 t=10.0 eps=1.0 E=+0.4271: median rel. residual 0.015; fitted/predicted amplitude: median 1.001, 10-90% [0.982,1.024]; log ratio a1/a2: correlation 0.983, slope 1.045
+  n=200 t=10.0 eps=1.0 E=+0.4631: median rel. residual 0.009; fitted/predicted amplitude: median 1.001, 10-90% [0.980,1.014]; log ratio a1/a2: correlation 0.877, slope 0.899
+n=200 t=10.0 eps=1.0 ALL 80 points: residual median 0.012; amplitude quotient median 1.001, 10-90% [0.982,1.023]; ratio: corr 0.972 slope 1.028

@@ -1,0 +1,9 @@
+m=2 amplitude 0.1: density M 0.0e+00; 2F/((1/8)tr(psi*psi)^3) = 1.00069;  2F/((1/8)tr S^3) = 1.0693
+m=2 amplitude 0.05: density M 0.0e+00; 2F/((1/8)tr(psi*psi)^3) = 1.00017;  2F/((1/8)tr S^3) = 1.0687
+m=2 amplitude 0.025: density M 0.0e+00; 2F/((1/8)tr(psi*psi)^3) = 1.00004;  2F/((1/8)tr S^3) = 1.0686
+m=3 amplitude 0.1: density M 0.0e+00; 2F/((1/8)tr(psi*psi)^3) = 1.00139;  2F/((1/8)tr S^3) = 1.1175
+m=3 amplitude 0.05: density M 0.0e+00; 2F/((1/8)tr(psi*psi)^3) = 1.00034;  2F/((1/8)tr S^3) = 1.1164
+m=3 amplitude 0.025: density M 0.0e+00; 2F/((1/8)tr(psi*psi)^3) = 1.00009;  2F/((1/8)tr S^3) = 1.1161
+continuum limit e=0.1: 2F/e^5 / integral = 0.98075   (with c=0: 1.07323; predicted for c=0: 1.08645)
+continuum limit e=0.05: 2F/e^5 / integral = 0.99521   (with c=0: 1.08313; predicted for c=0: 1.08645)
+continuum limit e=0.025: 2F/e^5 / integral = 0.99881   (with c=0: 1.08562; predicted for c=0: 1.08645)

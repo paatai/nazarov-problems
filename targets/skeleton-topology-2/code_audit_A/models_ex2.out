@@ -1,0 +1,6 @@
+example 2: 6 saddles, 1 maxima, 2 zeros in the window, bad cells 0; maximum near 0 at 2.2e-15, |w| 0.950000, DEGREE 2; its saddles: (-0.00000+0.23508i, zeros -1.0000 and 1.0000) (-0.00000-0.23508i, zeros 1.0000 and -1.0000)
+all saddles in |z|<1.4: -0.8089+0.3277i -0.8089-0.3277i -0.0000+0.2351i -0.0000-0.2351i 0.8089+0.3277i 0.8089-0.3277i
+example 2, f = g + 1e-04 * (GEF), 40 samples: degree of the maximum nearest to 0:  2: 40   (0 = no maximum in D(0,1))
+example 2, f = g + 1e-03 * (GEF), 40 samples: degree of the maximum nearest to 0:  2: 18  3: 5  4: 16  6: 1   (0 = no maximum in D(0,1))
+example 2, f = g + 3e-03 * (GEF), 40 samples: degree of the maximum nearest to 0:  2: 9  3: 2  4: 25  6: 4   (0 = no maximum in D(0,1))
+example 2, f = g + 1e-02 * (GEF), 40 samples: degree of the maximum nearest to 0:  0: 19  2: 5  3: 1  4: 10  5: 1  6: 4   (0 = no maximum in D(0,1))

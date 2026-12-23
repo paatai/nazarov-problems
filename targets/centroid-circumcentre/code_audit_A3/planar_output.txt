@@ -1,0 +1,9 @@
+d 3 grid: max of (n d) V = -0.00025 at s=-0.0165 tau=0.9999 chi2=1.6045 (limit 0 at s=0, tau=1)
+d 4 grid: max of (n d) V = -0.00033 at s=0.0060 tau=1.0000 chi2=1.5596 (limit 0 at s=0, tau=1)
+d 5 grid: max of (n d) V = -0.00037 at s=0.0090 tau=1.0000 chi2=1.5551 (limit 0 at s=0, tau=1)
+d 10 grid: max of (n d) V = -0.00013 at s=-0.0015 tau=1.0000 chi2=1.5730 (limit 0 at s=0, tau=1)
+d 40 grid: max of (n d) V = -0.00098 at s=-0.0018 tau=1.0000 chi2=1.5730 (limit 0 at s=0, tau=1)
+d 200 grid: max of (n d) V = -0.00016 at s=0.2390 tau=0.9710 chi2=1.2899 (limit 0 at s=0, tau=1)
+d 3 polygons: largest (mean of l - gamma) d = -0.03738 at s=0.1302 tau=0.9915, 2 free vertices
+d 4 polygons: largest (mean of l - gamma) d = -0.06641 at s=0.1834 tau=0.9740, 3 free vertices
+d 8 polygons: largest (mean of l - gamma) d = -0.02588 at s=0.0208 tau=0.9987, 5 free vertices

@@ -1,0 +1,774 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Zygmund's inequality for unions of spectra: large sets, and sums with few digits},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\G}{\mathbb{G}}
+\newcommand{\E}{\mathbf{E}}
+\newcommand{\Pb}{\mathbf{P}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\ovl}{\overline}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\spec}{spec}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\re}{Re}
+
+\begin{document}
+
+\title[Zygmund's inequality for unions of spectra]{Zygmund's inequality for unions of spectra:\\ large sets, and sums with few digits}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42A55; Secondary 42A16, 42A61, 60E15}
+\keywords{Lacunary Fourier series, Zygmund's theorem, uncertainty principle, Sidon sets, small-ball estimates, decoupling}
+
+\begin{abstract}
+For a set $\Lambda$ of integers let $R(\Lambda)$ be the largest number of representations of a nonzero integer as a difference of two elements of $\Lambda$. Nazarov proved in 1993 that, if $R(\Lambda)<\infty$, then $\|f\|_2^2\le C\int_E|f|^2$ for all $f\in L^2(\T)$ with spectrum in $\Lambda$ and all sets $E$ of positive measure, where $C$ depends only on $R(\Lambda)$ and on the measure of $E$. He asked whether there is a bound of this kind if $\Lambda$ is a union of two such sets. We prove it for all sets $E$ of measure larger than $1/2$, and for unions of $J$ such sets if the measure of $E$ is larger than $1-1/J$. For smaller sets the question remains open. The known positive results for special unions rest on a splitting of the spectrum into pieces with a bounded interaction. We show that such a splitting does not exist in general, not even for unions of two Sidon sets. The examples are sums of at most two terms of a sequence $N_1<N_2<\cdots$. We then prove the estimate, for all sets $E$ of positive measure and without any condition on $R(\Lambda)$, for sets of integers that have a bounded number of nonzero digits, of bounded size, with respect to such a sequence, if the sequence grows fast enough, or if $N_j$ divides $N_{j+1}$ and the quotients are not too small. The proof uses a small-ball estimate for polynomials on $\T^n$ with constants that do not depend on $n$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{s:intro}
+
+\subsection{The question}
+Let $\T=\R/\Z$ with Lebesgue measure $\mu$, let $e(x)=e^{2\pi ix}$, and let $\|\cdot\|$ be the norm of $L^2(\T)$. For $f\in L^2(\T)$ let $\hat f(r)=\int_\T f(x)e(-rx)\,d\mu(x)$, $r\in\Z$, and $\spec f=\{r:\hat f(r)\ne0\}$. For $\Lambda\subset\Z$ put $L^2_\Lambda=\{f\in L^2(\T):\spec f\subset\Lambda\}$ and
+\[
+R(\Lambda)=\sup_{r\ne0}\#\{(\lambda,\lambda')\in\Lambda\times\Lambda:\ \lambda-\lambda'=r\}.
+\]
+For a measurable set $E\subset\T$ with $\mu(E)>0$ let $C(E,\Lambda)\in[1,\infty]$ be the best constant in
+\begin{equation}\label{eq:C}
+\|f\|^2\le C(E,\Lambda)\int_E|f|^2\,d\mu\qquad(f\in L^2_\Lambda).
+\end{equation}
+By a theorem of Zygmund, $C(E,\Lambda)<\infty$ for all these $E$ if $R(\Lambda)<\infty$; see \cite{Zyg} and \cite[Section~3.4]{N93}. Nazarov \cite[Theorem~3.6]{N93} proved that the constant can be chosen to depend only on $R(\Lambda)$ and $\mu(E)$: for every $\eps>0$,
+\begin{equation}\label{eq:naz}
+C(E,\Lambda)\le\exp\Bigl\{\frac{B(\eps,R(\Lambda))}{\mu(E)^{2+\eps}}\Bigr\}.
+\end{equation}
+Then he writes:
+\begin{quote}
+Unfortunately, condition (3.1) plays the same crucial role in our proof as it did in original Zygmund's proof. It remains unclear, for example, whether the estimate of the constant $C(E,\Lambda)$ depending only on the measure of $E$ is possible if $\Lambda$ is a union of two spectra, each of them satisfying (3.1).
+\end{quote}
+Here (3.1) is the condition $R(\Lambda)<\infty$. A union of two sets with this property need not have it; an example is $\Lambda_1\cup(\Lambda_1+1)$ with an infinite set $\Lambda_1$. For each fixed set $E$ the constant $C(E,\Lambda_1\cup\Lambda_2)$ is finite, because $\Lambda_1\cup\Lambda_2$ is a $\Lambda(4)$-set and Mikheev's theorem \cite{Mik} applies, see \cite[Section~3.4]{N93}. (For $p>2$ a set $\Lambda$ is called a $\Lambda(p)$-set if $\|f\|_p\le C\|f\|$ for all trigonometric polynomials $f$ with $\spec f\subset\Lambda$, with a constant $C$.) So the question is whether there is a bound that depends on $E$ only through $\mu(E)$. It does not matter whether one asks this for each pair $\Lambda_1,\Lambda_2$ separately or asks for a bound that depends only on $\mu(E)$ and on a number $R$ with $R(\Lambda_1),R(\Lambda_2)\le R$: the two forms are equivalent \cite[Theorem~1.1]{Iv1}.
+
+The question remains open. We answer it in the affirmative for all sets $E$ with $\mu(E)>\frac12$. For smaller sets we show that the method behind the known positive results does not reach all unions, and we prove the estimate for a class of spectra that contains the examples which we use for this purpose.
+
+\subsection{Sets of large measure}
+\begin{theorem}\label{thm:large}
+For all $J,R\in\N$ and all $m$ with $1-\frac1J<m\le1$ there is a number $M_{J,R}(m)<\infty$ with the following property. If $\Lambda\subset\Gamma_1\cup\dots\cup\Gamma_J$, where $\Gamma_j\subset\Z$ and $R(\Gamma_j)\le R$ for all $j$, and if $\mu(E)\ge m$, then $C(E,\Lambda)\le M_{J,R}(m)$. One can take
+\begin{equation}\label{eq:MJR}
+M_{J,R}(m)=\exp\Bigl\{\frac{A\,J^2R^2}{s^5}\log\frac{2JR}s\Bigr\},\qquad s=m-1+\frac1J,
+\end{equation}
+with an absolute constant $A$.
+\end{theorem}
+
+For $J=2$ the theorem says that $C(E,\Lambda_1\cup\Lambda_2)$ is bounded by a function of $R$ and $\mu(E)$ for all $\Lambda_1,\Lambda_2$ with $R(\Lambda_i)\le R$ and all $E$ with $\mu(E)>\frac12$. Since $C(E,\Lambda)$ does not increase if $E$ is replaced by a larger set, what remains of the question is exactly the case $\mu(E)\le\frac12$. Before, a bound of this kind was known for all unions only if $\mu(E)\ge1-\frac1{16(1+R)}$ \cite[Lemma~2.2]{Iv1}. For $J=1$ the theorem is a weaker form of \eqref{eq:naz}.
+
+\begin{corollary}\label{cor:ball}
+Let $J,R\in\N$ and $0<\eps<\frac1J$. There is $\delta=\delta(J,R,\eps)>0$ such that
+\[
+\mu\{x\in\T:\ |f(x)|<\delta\|f\|\}<1-\frac1J+\eps
+\]
+for all $\Lambda$ as in Theorem~\ref{thm:large} and all $f\in L^2_\Lambda$.
+\end{corollary}
+
+So a function whose spectrum lies in a union of two sets with $R\le R_0$ cannot be very small, in terms of $R_0$, on much more than one half of the circle. In Section~\ref{ss:threshold} we explain why the number $1-\frac1J$ appears.
+
+\subsection{Unions without bounded clusters}
+In \cite{Iv1} a bound for $C(E,\Lambda_1\cup\Lambda_2)$ in terms of $\mu(E)$ was proved, for all $E$ of positive measure, for special unions: for subsets of boundedly many translates of one spectrum \cite[Theorem~1.2]{Iv1}, and for disjoint sets $\Lambda_1,\Lambda_2$ that admit an \emph{anchoring} \cite[Theorem~1.3]{Iv1}, that is, a map $\varphi:\Lambda_2\to\Lambda_1$ such that every $r$ has boundedly many representations $r=\lambda-\lambda'$ with $\lambda\in\Lambda_1$, $\lambda'\in\Lambda_2$ and $\varphi(\lambda')\ne\lambda$. The second class contains all unions of two lacunary sequences. Both proofs split $\Lambda$ into \emph{clusters}, that is, into disjoint sets $C_\alpha$ with a common bound for the numbers $R(C_\alpha)$ such that every $r\ne0$ has boundedly many representations $r=\lambda-\lambda'$ with $\lambda$ and $\lambda'$ in different clusters. The next theorem shows that unions of two sets with $R\le1$ do not have such a structure in general. Sets $\Lambda$ with $R(\Lambda)\le1$ are also called Sidon sets (this is not the notion of a Sidon set in harmonic analysis).
+
+A graph is always simple, that is, without loops and multiple edges.
+
+\begin{theorem}\label{thm:clusters}
+Let $\cG=(V,\cE)$ be a finite graph without $4$-cycles, $V\ne\emptyset$, and let $A=2|\cE|/|V|$ be its average degree. Let $r_v$, $v\in V$, be positive integers which, in increasing order, grow at each step by a factor of at least $10$, and let
+\begin{equation}\label{eq:pair}
+\Lambda_1=\{r_u+r_v:\ uv\in\cE\},\qquad\Lambda_2=\{r_v:\ v\in V\}.
+\end{equation}
+Then $\Lambda_1\cap\Lambda_2=\emptyset$, $R(\Lambda_1)\le1$ and $R(\Lambda_2)\le1$. Moreover:
+\begin{enumerate}
+\item[(a)] If $\Lambda_1\cup\Lambda_2$ is a disjoint union of sets $C_\alpha$ with $R(C_\alpha)\le R'$ such that every $r\ne0$ has at most $K$ representations $r=\lambda-\lambda'$ with $\lambda,\lambda'\in\Lambda_1\cup\Lambda_2$ in different sets $C_\alpha$, then $A\le R'+2K$.
+\item[(b)] For every map $\varphi:\Lambda_2\to\Lambda_1$ some $r\ne0$ has at least $A-1$ representations $r=\lambda-\lambda'$ with $\lambda\in\Lambda_1$, $\lambda'\in\Lambda_2$ and $\varphi(\lambda')\ne\lambda$. For every map $\varphi:\Lambda_1\to\Lambda_2$ some $r\ne0$ has at least $A/2$ representations $r=\lambda-\lambda'$ with $\lambda\in\Lambda_1$, $\lambda'\in\Lambda_2$ and $\varphi(\lambda)\ne\lambda'$.
+\item[(c)] If $\Lambda_1\cup\Lambda_2$ is contained in the union of $J$ translates of a set $G\subset\Z$, then all but at most $J^2$ vertices of $\cG$ have degree at most $J^2R(G)$.
+\end{enumerate}
+\end{theorem}
+
+For a prime $q$ let $\cG_q$ be the incidence graph of the points and the lines of the projective plane over the field with $q$ elements. It has $2(q^2+q+1)$ vertices, all of degree $q+1$, and no $4$-cycle, because two points lie on exactly one common line. So the average degree can be arbitrarily large, and no numbers $R'$, $K$, $J$ work for all unions of two Sidon sets.
+
+\subsection{Sums with few digits}
+The set $\Lambda_1\cup\Lambda_2$ of Theorem~\ref{thm:clusters} consists of sums of at most two terms of a lacunary sequence. For $d,D\in\N$ and a sequence $N=(N_1<N_2<\cdots)$ of positive integers let
+\[
+\Sigma_{d,D}(N)=\Bigl\{\sum_jk_jN_j:\ k_j\in\Z,\ |k_j|\le D\text{ for all }j,\text{ and at most $d$ of the numbers $k_j$ are different from $0$}\Bigr\}.
+\]
+For $d\ge2$ we have $R(\Sigma_{d,D}(N))=\infty$, because $N_1-N_2=(N_1+N_j)-(N_2+N_j)$ for all $j\ge3$. In the next two theorems there is no hypothesis on $R(\Lambda)$.
+
+\begin{theorem}\label{thm:digits}
+Let $d,D\in\N$.
+\begin{enumerate}
+\item[(a)] For every $m\in(0,1]$ there are $Q\in\N$ and $F<\infty$, depending only on $d$, $D$ and $m$, such that $C(E,\Lambda)\le F$ whenever $\mu(E)\ge m$, $N_{j+1}\ge QN_j$ for all $j$, and $\Lambda\subset s+\Sigma_{d,D}(N)$ for some $s\in\Z$.
+\item[(b)] Suppose that $j^{-d}\log(N_{j+1}/N_j)\to\infty$ as $j\to\infty$. Then for every $m\in(0,1]$ there is $F<\infty$, depending only on $N$, $d$, $D$ and $m$, such that $C(E,\Lambda)\le F$ whenever $\mu(E)\ge m$ and $\Lambda\subset s+\Sigma_{d,D}(N)$ for some $s\in\Z$.
+\item[(c)] Suppose that $\log(N_{j+1}/N_j)\ge\kappa_0j^{d+\kappa}$ for all $j$, with $\kappa_0,\kappa>0$. Then there are $C,c>0$, depending only on $d$, $D$, $\kappa_0$ and $\kappa$, such that for all $f$ with $\|f\|=1$ and $\spec f\subset s+\Sigma_{d,D}(N)$, $s\in\Z$,
+\begin{equation}\label{eq:dist}
+\mu\{|f|\le e^{-t}\}\le C\exp\bigl(-c\,t^{\kappa/(d+\kappa)}\bigr)\qquad(t\ge0),
+\end{equation}
+and for all $\Lambda\subset s+\Sigma_{d,D}(N)$ and all $E$ with $\mu(E)>0$
+\begin{equation}\label{eq:Cexp}
+C(E,\Lambda)\le\frac2{\mu(E)}\exp\Bigl(C\log^{(d+\kappa)/\kappa}\frac C{\mu(E)}\Bigr).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+In part~(a) the ratio $Q$ depends on $m$. If each $N_j$ divides $N_{j+1}$, this is not necessary.
+
+\begin{theorem}\label{thm:chain}
+For all $d,D\in\N$ there is a function $F_{d,D}:(0,1]\to[1,\infty)$ such that $C(E,\Lambda)\le F_{d,D}(\mu(E))$ for all $E$ with $\mu(E)>0$ whenever $N_j\mid N_{j+1}$ and $N_{j+1}\ge(2D+2)N_j$ for all $j$, and $\Lambda\subset s+\Sigma_{d,D}(N)$ for some $s\in\Z$.
+\end{theorem}
+
+For example, one can take $N_j=10^j$ and $D=4$. The proof of Theorem~\ref{thm:chain} is by compactness and gives no explicit function $F_{d,D}$.
+
+If the numbers $r_v$ in Theorem~\ref{thm:clusters} are different terms of the sequence $N_j=10^j$, then $\Lambda_1\cup\Lambda_2\subset\Sigma_{2,1}(N)$, and Theorem~\ref{thm:chain} bounds $C(E,\Lambda_1\cup\Lambda_2)$ by $F_{2,1}(\mu(E))$ for every graph $\cG$. With a sequence that grows faster we get an explicit bound.
+
+\begin{corollary}\label{cor:pair}
+There are $\Lambda_1,\Lambda_2\subset\N$ with $R(\Lambda_1)=R(\Lambda_2)=1$, where $\Lambda_2$ is a sequence with ratios at least $10$, such that:
+\begin{enumerate}
+\item[(i)] for all $R',K,J\in\N$ the set $\Lambda_1\cup\Lambda_2$ has no splitting into sets $C_\alpha$ as in Theorem~\ref{thm:clusters}\textup{(a)}; there is no map $\varphi$ from $\Lambda_2$ to $\Lambda_1$ or from $\Lambda_1$ to $\Lambda_2$ for which the number of representations in Theorem~\ref{thm:clusters}\textup{(b)} is at most $K$ for all $r\ne0$; and $\Lambda_1\cup\Lambda_2$ is not contained in $J$ translates of a set $G$ with $R(G)\le R'$;
+\item[(ii)] for every $\kappa>0$ there is $C_\kappa$ such that for all $E$ with $\mu(E)>0$
+\[
+C(E,\Lambda_1\cup\Lambda_2)\le\frac2{\mu(E)}\exp\Bigl(C_\kappa\log^{1+2/\kappa}\frac{C_\kappa}{\mu(E)}\Bigr).
+\]
+\end{enumerate}
+\end{corollary}
+
+\subsection{A small-ball estimate}
+Theorem~\ref{thm:digits} is based on an estimate for polynomials in many independent variables, and the proof of Theorem~\ref{thm:chain} uses a more general form of it (Proposition~\ref{prop:top}). Let $\Pb$ be the Haar probability measure on $\T^n$, regarded as the set of all $z=(z_1,\dots,z_n)\in\C^n$ with $|z_1|=\dots=|z_n|=1$, and let $z^k=z_1^{k_1}\cdots z_n^{k_n}$ for $k\in\Z^n$.
+
+\begin{theorem}\label{thm:ball}
+For all $d,D\in\N$ there are $C,c>0$ such that the following holds for every $n$. Let $\cK\subset\Z^n$ be a finite set of vectors $k$ with $|k_j|\le D$ for all $j$ and with at most $d$ nonzero coordinates, and let $f(z)=\sum_{k\in\cK}c_kz^k$ with $\sum_{k\in\cK}|c_k|^2=1$. Then
+\[
+\Pb(|f|\le\eps)\le C\eps^c\qquad(0<\eps\le1).
+\]
+\end{theorem}
+
+The point is that $C$ and $c$ do not depend on $n$. The exponent has to depend on $D$: for the normalized polynomial $f(z)=a\,z^{-D}(1+z)^{2D}$, $n=1$, the probability is of the order $\eps^{1/(2D)}$.
+
+\subsection{What was known}\label{ss:known}
+\emph{One spectrum.} In \eqref{eq:naz} the number $\eps$ can be replaced by a logarithm: Kovrizhkin \cite[Lemma~1]{Kov2} gives, with a sketch of the proof, the bound $C(E,\Lambda)\le(CR/\mu(E))^{(CR/\mu(E))^2}$ for $R(\Lambda)\le R$, $R\ge1$, with an absolute constant $C$. Better bounds are known under additional hypotheses on $\Lambda$; see \cite[Theorem~4.3]{Sar} and the references there. All of them assume that $R(\Lambda)<\infty$. On the real line there are analogues for thickened spectra: Kovrizhkin \cite[Theorem~2]{Kov} proved an estimate for functions with spectrum in $\bigcup_{\lambda\in\Lambda}[\lambda-\frac12,\lambda+\frac12]$ and periodic sets $E$, with a constant that depends only on $R(\Lambda)$ and on the density of $E$, and Saucedo and Tikhonov \cite{ST} treat relatively dense sets and positive frequencies, under a condition on the differences that is stronger than Zygmund's. We found no result on general unions of spectra besides \cite{Iv1}.
+
+\emph{Theorem~\ref{thm:large}.} The scheme of the proof (few exceptional directions, linear relations between translates of $f$, growth of the set $E$ in small steps) and the count of exceptional directions for one spectrum are those of Nazarov's proof of \eqref{eq:naz}. The passage from the sets $\Gamma_j$ to their union is standard as well. It is a case of the inequality $\|T\|\le\sum_j\|T_{jj}\|$ for positive semidefinite block operators $T=(T_{ij})$, see \cite[p.~217, Problem~22]{HJ} and \cite[inequality~(5)]{Aud}. A criterion of the same kind for the union of two $\Lambda(2)$-sets is in \cite[Section~1, Remark~5]{Fou}.
+
+\emph{Theorem~\ref{thm:clusters}.} The relation between graphs without $4$-cycles and Sidon sets is well known. We have not seen it used for clusters.
+
+\emph{Theorem~\ref{thm:ball}.} The method of the proof (decoupling by the Cauchy--Schwarz inequality, then conditioning on one group of variables after another) is standard for polynomials in independent random variables; see for example \cite{CTV}. With $C\log^{-c}(1/\eps)$ in the place of $C\eps^c$ the estimate follows from the inequality of Carbery and Wright \cite[Theorem~2]{CW} for polynomials on a cube, if one replaces the exponentials by Taylor polynomials (one uses the case $q=1$, in which the constant does not grow with the degree), and this would be enough for qualitative forms of Theorem~\ref{thm:digits}. For linear sums $\sum_ja_jz_j$ the estimate is known, also with vectors $a_j$: Ullrich \cite{Ull} proved a logarithmic form, and Favorov \cite{Fav} bounded negative moments, which gives a power of $\eps$. Ullrich also noted the logarithmic form for sums over two or more independent sequences of variables; there he applies the inequality for vectors in a space of random variables, which is the idea of Lemma~\ref{lem:forms} below. For trigonometric polynomials in Gaussian variables an estimate of this kind, with a constant that does not depend on the number of variables, was stated in 2020; its author restricted it in 2021 to sums with a bounded number of terms \cite{Zel}.
+
+\emph{Theorems~\ref{thm:digits} and~\ref{thm:chain}.} For $d=1$ and sequences with $N_{j+1}\ge(2D+2)N_j$ the numbers $R(\Lambda)$ are bounded in terms of $D$, and the estimates follow from \eqref{eq:naz}. Sums with more digits were studied by Bonami \cite{Bon}, for fixed sets $E$. Let $\Lambda$ be the set of all sums $\pm N_{j_1}\pm\dots\pm N_{j_d}$ with $j_1>\dots>j_d$. If $N_{j+1}\ge2N_j$ for all $j$, then $\Lambda$ is a $\Lambda(p)$-set for every $p>2$ \cite[Chapter~II, Corollary~4]{Bon}; the proof uses Riesz products and an average over phases, as our proof of Lemma~\ref{lem:four}. If $N_{j+1}\ge3N_j$ for all $j$, then $C(E,\Lambda)<\infty$ for every $E$ with $\mu(E)>0$ \cite[Chapter~IV, Theorem~5]{Bon}, and there is an analogue for polynomials in infinitely many variables $z_j$ \cite[Chapter~IV, Theorem~6]{Bon}; Bonami writes that this chapter owes much to Y.~Meyer. Our proof of Lemma~\ref{lem:unique} follows the same pattern: induction on the number of digits, and small translations of $E$. In general the sets $\Lambda$ in Theorem~\ref{thm:chain} are $\Lambda(4)$-sets (Lemma~\ref{lem:four}), and for each fixed $E$ the finiteness of $C(E,\Lambda)$ follows from Mikheev's theorem; see \cite{Hare} for extensions of this theorem to other groups. The point of Theorems~\ref{thm:digits} and~\ref{thm:chain} is that the bound depends on $E$ only through $\mu(E)$.
+
+Apart from what is said in this section, the results of the paper are new as far as we know.
+
+\subsection{Ideas of the proofs}
+\emph{Theorem~\ref{thm:large}.} Write $f=\sum_jf_j$ with $\spec f_j\subset\Gamma_j$. By Nazarov's count $\int_S|f_j|^2\le(\mu(S)+\eta)\|f_j\|^2$ for all $f_j$ outside a subspace of bounded dimension. So for $S=\T\setminus E$ the integral of $|f|^2\le J\sum_j|f_j|^2$ over $S$ is at most $J(\mu(S)+\eta)\|f\|^2$, again up to a subspace of bounded dimension $N$, and $J\mu(S)<1$ if and only if $\mu(E)>1-\frac1J$. If $f$ is small on $E$, then $N+1$ translates of $f$ are small on the intersection of the corresponding translates of $E$. If this intersection is still large, then these translates of $f$ are almost linearly dependent, and we solve the linear relation for one of them. This shows that $f$ is small on a larger set. After boundedly many steps the set is so large that $\|f\|$ has to be small as well.
+
+\emph{Theorem~\ref{thm:ball}.} We divide the variables into $d$ groups. By the Cauchy--Schwarz inequality, $\Pb(|f|\le\eps)^{2^d}$ is at most the probability that an alternating sum of $2^d$ copies of $f$, in which every group of variables is taken from one of two independent samples, is at most $2^d\eps$ in modulus. Only the monomials with exactly one variable from every group survive in this sum. Conditioning on one group after another leads to sums of independent random vectors, which a Gaussian projection reduces to sums of independent real variables.
+
+\emph{Theorem~\ref{thm:digits}.} If the ratios $N_{j+1}/N_j$ are large, then for all $\theta_1,\dots,\theta_n$ there is a translation $x\mapsto x+y$ of $\T$ for which $N_jy$ is close to $\theta_j$ modulo $1$ for all $j$. So $f(x+y)$ is, for fixed $x$, close to a polynomial in the variables $e(\theta_j)$ as in Theorem~\ref{thm:ball}. In parts (b) and (c) we do not touch the first digits. They contribute few frequencies, and for these we use Tur\'an's lemma.
+
+\emph{Theorem~\ref{thm:chain}.} We suppose that the theorem fails and consider a sequence of functions $f_n$ for which the constants tend to infinity. We look at the positions of the nonzero digits. If for a part of the terms of $f_n$ the digits split into groups that are far from each other, then $f_n$ behaves like a polynomial in independent variables, each of which carries fewer than $d$ digits, and we use induction on $d$ and the method of Theorem~\ref{thm:ball}. Otherwise the digits of most terms stay together. If no position is preferred, then $f_n$ behaves like a sum of many small independent terms, and we use the Berry--Esseen theorem. If a fixed part of the terms has its digits near one position, then $f_n$ has a limit on a compact group, and we show directly that a nonconstant function of the limiting form cannot be constant on a set of positive measure.
+
+\subsection{What remains open}
+Nazarov's question for sets $E$ with $\mu(E)\le\frac12$ is open, already for unions of two Sidon sets. For $J\ge2$ we do not know how the best bound in Theorem~\ref{thm:large} behaves as $\mu(E)$ decreases to $1-\frac1J$. We also do not know whether the divisibility can be omitted in Theorem~\ref{thm:chain}, and whether a bound in terms of $\mu(E)$ holds for all unions of a lacunary sequence and a Sidon set.
+
+\subsection{Organization}
+Theorem~\ref{thm:large} is proved in Section~\ref{s:large}, Theorem~\ref{thm:clusters} in Section~\ref{s:clusters}, Theorem~\ref{thm:ball} in Section~\ref{s:ball}, and Theorem~\ref{thm:digits} with Corollary~\ref{cor:pair} in Section~\ref{s:digits}. Section~\ref{s:cube} contains a consequence for a model on $\T^n$ in which one may look for a negative answer. Theorem~\ref{thm:chain} is proved in Section~\ref{s:chain}, which can be read independently of Sections~\ref{s:large}, \ref{s:clusters} and~\ref{s:cube}.
+
+\section{Sets of large measure}\label{s:large}
+
+In this section $J,R\in\N$, $1-\frac1J<m<1$, and $\Lambda\subset\Gamma_1\cup\dots\cup\Gamma_J$ with $R(\Gamma_j)\le R$. For $\mu(E)=1$ we have $C(E,\Lambda)=1$, so there is nothing to prove for $m=1$. We put
+\begin{equation}\label{eq:param}
+s=m-1+\tfrac1J\in(0,\tfrac1J),\qquad m'=m-\tfrac s2,\qquad c_0=\tfrac{Js}4,\qquad N=\Bigl\lfloor\frac{4JR}{s^2}\Bigr\rfloor,\qquad\kappa=\frac1{16J^2R}.
+\end{equation}
+Since $s<\frac1J$, we have $N\ge4J^3R$.
+
+\subsection{Two estimates}
+We write $\Lambda$ as a disjoint union of sets $\Lambda_j\subset\Gamma_j$, $1\le j\le J$; then $R(\Lambda_j)\le R$. For $f\in L^2_\Lambda$ let $f_j$ be the part of $f$ with spectrum in $\Lambda_j$, so $f=\sum_jf_j$ and $\|f\|^2=\sum_j\|f_j\|^2$. For a measurable set $S\subset\T$ let $A_j(S)$ be the compression to $L^2_{\Lambda_j}$ of the multiplication by $\one_S-\mu(S)$. In the basis of the exponentials $e(\lambda x)$, $\lambda\in\Lambda_j$, its matrix is $0$ on the diagonal and has the entries $\widehat{\one_S}(\lambda'-\lambda)$ off the diagonal. So Parseval's formula gives, as in \cite{N93}, for the Hilbert--Schmidt norm
+\begin{equation}\label{eq:hs}
+\|A_j(S)\|_{\mathrm{HS}}^2\le R\sum_{r\ne0}|\widehat{\one_S}(r)|^2=R\,\mu(S)(1-\mu(S)).
+\end{equation}
+By the Cauchy--Schwarz inequality $|f|^2\le J\sum_j|f_j|^2$. Hence for $f\in L^2_\Lambda$
+\begin{equation}\label{eq:cs}
+\int_S|f|^2d\mu\le J\sum_{j=1}^J\int_S|f_j|^2d\mu=J\Bigl(\mu(S)\|f\|^2+\sum_{j=1}^J\ip{A_j(S)f_j}{f_j}\Bigr).
+\end{equation}
+
+\begin{lemma}\label{lem:two}
+\textup{(a)} If $\mu(E)\ge1-\kappa$, then $\int_E|f|^2d\mu\ge\frac12\|f\|^2$ for all $f\in L^2_\Lambda$.
+
+\textup{(b)} If $\mu(E')\ge m'$, then there is a subspace $W\subset L^2_\Lambda$ with $\dim W\le N$ such that $\int_{E'}|f|^2d\mu\ge c_0\|f-P_Wf\|^2$ for all $f\in L^2_\Lambda$, where $P_W$ is the orthogonal projection onto $W$.
+\end{lemma}
+\begin{proof}
+(a) Let $S=\T\setminus E$. By \eqref{eq:hs}, $\|A_j(S)\|\le(R\kappa)^{1/2}=\frac1{4J}$. So \eqref{eq:cs} gives $\int_S|f|^2\le(J\kappa+\frac14)\|f\|^2\le\frac12\|f\|^2$.
+
+(b) Let $S=\T\setminus E'$ and $\eta=\frac s4$, so that
+\begin{equation}\label{eq:c0}
+J(\mu(S)+\eta)\le J(1-m'+\eta)=J\bigl(\tfrac1J-\tfrac s4\bigr)=1-c_0 .
+\end{equation}
+By \eqref{eq:hs} the compact self-adjoint operator $A_j(S)$ has at most $R/(4\eta^2)=4R/s^2$ eigenvalues larger than $\eta$, counted with multiplicity. Let $V$ be the span of the corresponding eigenvectors for all $j$; so $\dim V\le N$. If $g\in L^2_\Lambda$ is orthogonal to $V$, then $\ip{A_j(S)g_j}{g_j}\le\eta\|g_j\|^2$ for all $j$, and \eqref{eq:cs}, \eqref{eq:c0} give $\int_S|g|^2\le(1-c_0)\|g\|^2$, that is, $\int_{E'}|g|^2\ge c_0\|g\|^2$. Let $T$ be the compression to $L^2_\Lambda$ of the multiplication by $\one_{E'}$, and let $W$ be its spectral subspace for the interval $[0,c_0)$. For $0\ne g\in W$ we have $\ip{Tg}g<c_0\|g\|^2$. So no such $g$ is orthogonal to $V$, and therefore $\dim W\le\dim V\le N$. Since $T$ commutes with $P_W$ and $T\ge c_0$ on the orthogonal complement of $W$ in $L^2_\Lambda$, we get $\int_{E'}|f|^2=\ip{Tf}f\ge c_0\|f-P_Wf\|^2$.
+\end{proof}
+
+\subsection{A self-contained proof of the first statement of Theorem~\ref{thm:large}}\label{ss:self}
+Let $c=\frac s{8N}$. For $t\in\T$ let $E-t=\{x:x+t\in E\}$. We note that $Nc<m-m'$, and that $c\le m'\kappa$, because $N\ge4J^3R$ and $m'\ge\frac s2$.
+
+\emph{Step 1: choice of shifts.} Let $m\le\mu(E)\le1-\kappa$. There are $t_0=0$ and $t_1,\dots,t_N\in\T$ such that the sets $E_k=\bigcap_{i=0}^{k-1}(E-t_i)$ satisfy
+\begin{equation}\label{eq:shifts}
+\mu(E_k\setminus(E-t_k))=c\quad(1\le k\le N),\qquad\mu(E_k)=\mu(E)-(k-1)c\ge m'\quad(1\le k\le N+1).
+\end{equation}
+Indeed, if $t_0,\dots,t_{k-1}$ have been found, let $g(t)=\mu(E_k\setminus(E-t))$. This is a continuous function on $\T$ with $g(0)=0$, and by Fubini's theorem $\int_\T g\,d\mu=\mu(E_k)(1-\mu(E))\ge m'\kappa\ge c$. By the intermediate value theorem $g(t_k)=c$ for some $t_k$, and then $\mu(E_{k+1})=\mu(E_k)-c$.
+
+\emph{Step 2: enlargement of $E$.} We show that there is a number $C_1\ge1$, which depends only on $N$ and $c_0$, such that the following holds. Let $m\le\mu(E)\le1-\kappa$, $f\in L^2_\Lambda$, $\|f\|=1$ and $\int_E|f|^2\le\theta$, where $0<\theta\le1$. Then there is a set $\widetilde E\supset E$ with
+\begin{equation}\label{eq:enlarge}
+\mu(\widetilde E)=\mu(E)+c,\qquad\int_{\widetilde E}|f|^2d\mu\le C_1\theta^{1/(N+1)} .
+\end{equation}
+Take the shifts of Step~1 and let $f_i(x)=f(x+t_i)$, $0\le i\le N$. Then $f_i\in L^2_\Lambda$, $\|f_i\|=1$ and $\int_{E-t_i}|f_i|^2\le\theta$. For $1\le k\le N$ the set $\widetilde E=E\cup(E_k+t_k)$ has measure $\mu(E)+c$ by \eqref{eq:shifts}, and $\int_{E_k+t_k}|f|^2=\int_{E_k}|f_k|^2$. So we have to find $k\ge1$ such that $f_k$ is small on $E_k$. Let $\rho=\theta^{1/(2(N+1))}$. Below, $C$ stands for numbers that depend only on $N$ and $c_0$. We may assume that $\rho$ is smaller than such a number, since otherwise $\int_{\widetilde E}|f|^2\le1\le C_1\rho^2=C_1\theta^{1/(N+1)}$ for every $k$.
+
+The set $E_{N+1}$ is contained in $E-t_i$ for $0\le i\le N$, and $\mu(E_{N+1})\ge m'$. So by Lemma~\ref{lem:two}(b) with $E'=E_{N+1}$ we have $\|f_i-P_Wf_i\|\le(\theta/c_0)^{1/2}$ for all $i$, with one space $W$ of dimension at most $N$. The $N+1$ vectors $P_Wf_i$ are linearly dependent. Hence there is $a\in\C^{N+1}$ with $\sum_i|a_i|^2=1$ and $\|\sum_ia_if_i\|\le C\theta^{1/2}=C\rho^{N+1}$. Let $k$ be the largest index with $|a_k|\ge(N+1)^{-1/2}\rho^k$. It exists, because $\sum_i|a_i|^2=1$ and $\rho<1$. For $i>k$ we have $|a_i|\le\rho^{i-k}|a_k|$. With $b_i=a_i/a_k$ we obtain
+\[
+f_k=-\sum_{i<k}b_if_i+h,\qquad|b_i|\le C\rho^{-N},\qquad\|h\|\le C\rho .
+\]
+Here $h$ consists of the terms with $i>k$, whose norm is at most $\sum_{i>k}\rho^{i-k}$, and of $a_k^{-1}\sum_ia_if_i$, whose norm is at most $C\rho^{N+1-k}$. If $k=0$, then $1=\|f_0\|\le C\rho$, which is impossible for small $\rho$. So $k\ge1$. For $i<k$ we have $E_k\subset E-t_i$, so the norm of $f_i$ in $L^2(E_k)$ is at most $\theta^{1/2}=\rho^{N+1}$. Hence the norm of $f_k$ in $L^2(E_k)$ is at most $C\rho^{-N}\rho^{N+1}+C\rho\le C\rho$, and $\int_{\widetilde E}|f|^2\le\theta+C\rho^2\le C_1\theta^{1/(N+1)}$.
+
+\emph{Step 3: conclusion.} Let $\mu(E)\ge m$, $f\in L^2_\Lambda$, $\|f\|=1$ and $\int_E|f|^2\le\theta$ with $0<\theta\le1$. We apply Step~2 to $E$, then to $\widetilde E$, and so on, as long as the measure of the set is at most $1-\kappa$. After at most $\lceil1/c\rceil$ applications we have a set of measure larger than $1-\kappa$ on which the integral of $|f|^2$ is at most $\Psi(\theta)$, where $\Psi$ is the $\lceil1/c\rceil$-fold iterate of the non-decreasing map $\theta\mapsto\min\{1,C_1\theta^{1/(N+1)}\}$ of $(0,1]$ into itself, whose values are at least $\theta$. By Lemma~\ref{lem:two}(a), $\Psi(\theta)\ge\frac12$. Now $\Psi$ depends only on $J$, $R$ and $m$, and $\Psi(\theta)\to0$ as $\theta\to0$. So $\theta\ge\theta_*$ for some $\theta_*=\theta_*(J,R,m)>0$, and therefore $\int_E|f|^2\ge\theta_*$ and $C(E,\Lambda)\le1/\theta_*$.\qed
+
+\subsection{The explicit bound}
+The numbers $1/\theta_*$ of the preceding proof are very large, because the exponent $\frac1{N+1}$ is iterated. The bound \eqref{eq:MJR} follows if we replace Steps~1 and~2 by the corresponding step in Nazarov's paper, which we now quote.
+
+\begin{lemma}[{\cite[Corollary~3.5$'$]{N93}}]\label{lem:naz}
+There is an absolute constant $A_0\ge1$ with the following property. Let $n\in\N$, $0<\tau\le1$, $\kappa_1,\kappa_2>0$, and let $G\subset\T$ be a measurable set with $0<\mu(G)<1$ and $\nu:=\mu(G\setminus(G+n\tau))>0$. Let $f\in L^2(\T)$ satisfy $\int_{\T\setminus G}|f|^2d\mu\le\kappa_2^2$, and suppose that for every $t\in(0,\tau)$ there are $a_0,\dots,a_n\in\C$ with $\sum_k|a_k|^2=1$ and $\|\sum_{k=0}^na_kf(\cdot+kt)\|\le\kappa_1$. Then there is a set $G'\subset G$ with
+\[
+\mu(G')\ge\frac\nu2,\qquad\int_{(\T\setminus G)\cup G'}|f|^2d\mu\le\Bigl(\frac{A_0n^3\mu(G)^2}{\nu^2}\Bigr)^{2n}(\kappa_1^2+\kappa_2^2).
+\]
+\end{lemma}
+
+\begin{proof}[Proof of \eqref{eq:MJR}]
+Let $f\in L^2_\Lambda$, $\eps>0$ and $m\le\mu(E)<1-\kappa$. The function $\psi(t)=\mu(E\setminus(E+t))$, $t\in[0,1]$, is continuous, $\psi(0)=0$, and
+\begin{equation}\label{eq:psi}
+\mu(E\setminus(E-t))=\psi(t)=\mu(G\setminus(G+t)),\qquad G=\T\setminus E .
+\end{equation}
+Moreover $\int_0^1\psi\,dt=\mu(E)(1-\mu(E))\ge s\kappa=\frac s{16J^2R}\ge\nu_0:=\frac s{4N}$, because $m\ge s$ and $N\ge4J^2R$. Let $\sigma\in(0,1]$ be the smallest number with $\psi(\sigma)=\nu_0$, and $\tau=\sigma/N$. Let $0<t<\tau$ and $E'=\bigcap_{k=0}^N(E-kt)$. By \eqref{eq:psi} and the choice of $\sigma$, $\mu(E')>\mu(E)-N\nu_0\ge m-\frac s4\ge m'$. Let $W$ be the space of Lemma~\ref{lem:two}(b) for $E'$. The $N+1$ functions $f(\cdot+kt)$, $0\le k\le N$, belong to $L^2_\Lambda$, and $\dim W\le N$. So there is $a\in\C^{N+1}$ with $\sum_k|a_k|^2=1$ such that $g=\sum_ka_kf(\cdot+kt)$ is orthogonal to $W$. As $|g|^2\le\sum_k|f(\cdot+kt)|^2$ and $E'+kt\subset E$,
+\[
+\|g\|^2\le\frac1{c_0}\int_{E'}|g|^2d\mu\le\frac{N+1}{c_0}\int_E|f|^2d\mu .
+\]
+We apply Lemma~\ref{lem:naz} with $n=N$, $G=\T\setminus E$, $\nu=\psi(\sigma)=\nu_0$, $\kappa_2^2=\int_E|f|^2+\eps$ and $\kappa_1^2=\frac{N+1}{c_0}\kappa_2^2$. We obtain a set $\widetilde E\supset E$ with
+\begin{equation}\label{eq:step}
+\mu(\widetilde E)\ge\mu(E)+\frac s{8N},\qquad\int_{\widetilde E}|f|^2d\mu\le Y\Bigl(\int_E|f|^2d\mu+\eps\Bigr),\qquad Y=\Bigl(\frac{16A_0N^5}{s^2}\Bigr)^{2N}\Bigl(1+\frac{N+1}{c_0}\Bigr).
+\end{equation}
+We repeat this until the measure of the set is at least $1-\kappa$. This takes at most $L=\lceil8N/s\rceil$ steps. By Lemma~\ref{lem:two}(a), and since $Y\ge1$, $\|f\|^2\le2Y^L(\int_E|f|^2+L\eps)$. Letting $\eps\to0$ we get $C(E,\Lambda)\le2Y^L$, and this holds also if $\mu(E)\ge1-\kappa$. Let $X=2JR/s\ge2$. Then $\frac1s\le\frac X2$ and $N\le\frac{2X}s\le X^2$, so $\log Y\le C\,N\log X$ and
+\[
+\log(2Y^L)\le C\,\frac{N^2}s\log X\le16\,C\,\frac{J^2R^2}{s^5}\log\frac{2JR}s
+\]
+with absolute constants $C$.
+\end{proof}
+
+This completes the proof of Theorem~\ref{thm:large}.
+
+\begin{proof}[Proof of Corollary~\ref{cor:ball}]
+Let $m=1-\frac1J+\eps$ and $\delta=(2M_{J,R}(m))^{-1/2}$. For $f=0$ the set in the corollary is empty. Let $f\ne0$, and suppose that $E=\{|f|<\delta\|f\|\}$ has measure at least $m$. By Theorem~\ref{thm:large}, $\|f\|^2\le M_{J,R}(m)\int_E|f|^2\le M_{J,R}(m)\,\delta^2\|f\|^2=\frac12\|f\|^2$, a contradiction.
+\end{proof}
+
+Conversely, the corollary implies the first statement of Theorem~\ref{thm:large}: if $\mu(E)\ge1-\frac1J+2\eps$, then $|f|\ge\delta\|f\|$ on a part of $E$ of measure at least $\eps$, and $\int_E|f|^2\ge\eps\delta^2\|f\|^2$.
+
+\subsection{The threshold}\label{ss:threshold}
+The hypothesis $\mu(E)>1-\frac1J$ is used only in Lemma~\ref{lem:two}(b), which says that there are few exceptional directions. The proof of this lemma works on every compact abelian group with its Haar probability measure, for functions with spectrum in a union of $J$ subsets $\Gamma_j$ of the dual group with $R(\Gamma_j)\le R$. In this generality the threshold cannot be lowered. Consider the group $\T\times\Z/J$ with the dual group $\Z\times\Z/J$, let $\Gamma\subset\Z$ be an infinite set with $R(\Gamma)\le R$, and let $\Gamma_j=\Gamma\times\{j\}$. Then $R(\Gamma_j)\le R$. The functions $g(x)\one_{\{p=0\}}$ of $(x,p)\in\T\times\Z/J$, with $g\in L^2_\Gamma$, have their spectrum in $\Gamma_1\cup\dots\cup\Gamma_J$ and vanish on a set of measure $1-\frac1J$, and they form a space of infinite dimension. So an extension of Lemma~\ref{lem:two}(b) to sets of measure at most $1-\frac1J$ has to use a property that distinguishes $\Z$ from $\Z\times\Z/J$, for example that $\Z$ is torsion free. This example is not evidence for a negative answer on $\T$.
+
+\section{Unions without bounded clusters}\label{s:clusters}
+
+\begin{proof}[Proof of Theorem~\ref{thm:clusters}]
+Since the numbers $r_v$ grow by factors of at least $10$, a sum $\sum_vk_vr_v$ with $k_v\in\{-1,0,1\}$ determines the numbers $k_v$: if $\sum_va_vr_v=0$ with $|a_v|\le2$ and $r_w$ is the largest $r_v$ with $a_v\ne0$, then $r_w\le2r_w(\frac1{10}+\frac1{100}+\cdots)<r_w$, a contradiction. Hence $\Lambda_1\cap\Lambda_2=\emptyset$ and $R(\Lambda_2)\le1$. Let $r=(r_a+r_b)-(r_c+r_e)\ne0$ with edges $ab$ and $ce$. If the edges are disjoint, then $r$ determines both of them. If they have a common vertex, say $b=e$, then $r=r_a-r_c$ determines $a$ and $c$, and $b$ is a common neighbour of $a$ and $c$; there is only one, because $\cG$ has no $4$-cycle. The two cases have different vectors $(k_v)$. So $R(\Lambda_1)\le1$.
+
+Let $u$ and $v$ be the vertices of an edge. The pair $(r_u+r_v,r_u)\in\Lambda_1\times\Lambda_2$ has the difference $r_v$, and the pair $(r_u+r_v,r_v)$ has the difference $r_u$. In this way the edges give $2|\cE|=A|V|$ different pairs, and there are $|V|$ possible differences.
+
+(a) We call a pair \emph{internal} if its elements lie in the same set $C_\alpha$. If both pairs of the edge $uv$ are internal, then $r_u+r_v$, $r_u$ and $r_v$ lie in the same set $C_\alpha$. For a given $v$ this is the set that contains $r_v$, and the pair $(r_u+r_v,r_u)$ is a representation of $r_v$ in this set. So there are at most $R'$ such edges at $v$, and at most $\frac12R'|V|$ such edges in total. Every other edge has a pair that is not internal, and for each $v$ at most $K$ pairs with the difference $r_v$ are not internal. Hence $\frac12A|V|=|\cE|\le(\frac12R'+K)|V|$.
+
+(b) Let $\varphi:\Lambda_2\to\Lambda_1$. For each $u$ at most one of the pairs $(r_u+r_v,r_u)$ has $\varphi(r_u)=r_u+r_v$. So at least $A|V|-|V|$ pairs satisfy $\varphi(\lambda')\ne\lambda$, and some difference $r_v$ occurs for at least $A-1$ of them. Let $\varphi:\Lambda_1\to\Lambda_2$. For each edge at most one of its two pairs has $\varphi(\lambda)=\lambda'$. So at least $|\cE|=\frac12A|V|$ pairs satisfy $\varphi(\lambda)\ne\lambda'$, and some difference occurs for at least $\frac12A$ of them.
+
+(c) Let $\Lambda_1\cup\Lambda_2\subset\bigcup_{j=1}^J(G+s_j)$. At most $J^2$ vertices $v$ satisfy $r_v=s_i-s_j$ for some $i,j$. Let $v$ be another vertex. For every neighbour $u$ of $v$ choose $i,j$ with $r_u+r_v\in G+s_i$ and $r_u\in G+s_j$. Then $(r_u+r_v-s_i)-(r_u-s_j)=r_v-s_i+s_j\ne0$ is a difference of two elements of $G$. For fixed $(i,j)$ different $u$ give different representations, so there are at most $R(G)$ of them. Hence the degree of $v$ is at most $J^2R(G)$.
+\end{proof}
+
+\section{Small balls for polynomials in independent variables}\label{s:ball}
+
+\subsection{The setting}\label{ss:setting}
+Let $\xi_1,\dots,\xi_n$ be independent random elements. For each $j$ let $\cL_j$ be a linear space of square integrable complex functions of $\xi_j$ with mean zero, which contains with every function its complex conjugate. We write $\|v\|_p$ for the norm of $v(\xi_j)$ in $L^p$. We suppose that there are $K\ge1$ and a non-decreasing function $\psi:(0,\infty)\to[0,1]$ such that for all $j$ and all real-valued $v\in\cL_j$, $v\ne0$,
+\begin{equation}\label{eq:hyp}
+\|v\|_4\le K\|v\|_2,\qquad\Pb(|v-w|\le u\|v\|_2)\le\psi(u)\quad\text{for all }w\in\R,\ u>0 .
+\end{equation}
+Functions of several of the variables are treated as elements of tensor products of the spaces $\cL_j$. For a Hilbert space $H$ the elements of $\cL_j\otimes H$ are the finite sums $\sum_iv_i(\xi_j)x_i$ with $v_i\in\cL_j$, $x_i\in H$.
+
+\begin{lemma}[sums]\label{lem:sums}
+There is an absolute constant $C_0$ with the following property. Let $v_j\in\cL_j$ be real-valued, $S=\sum_jv_j(\xi_j)$, $\sigma^2=\sum_j\|v_j\|_2^2>0$ and $0<u\le1$.
+\begin{enumerate}
+\item[(a)] If $\|v_j\|_2\le u\sigma$ for all $j$, then $\Pb(|S-w|\le u\sigma)\le C_0K^2u$ for all $w\in\R$. Here only the first condition in \eqref{eq:hyp} is used.
+\item[(b)] In general $\Pb(|S-w|\le u\sigma)\le\chi(u):=\min\{1,\psi(\sqrt u)+C_0K^2\sqrt u\}$ for all $w\in\R$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) We have $\E|v_j|^3\le\|v_j\|_2\|v_j\|_4^2\le K^2\|v_j\|_2^3\le K^2u\sigma\|v_j\|_2^2$, so $\sum_j\E|v_j|^3\le K^2u\sigma^3$. By the Berry--Esseen theorem the distribution function of $S/\sigma$ differs from that of the standard normal law by at most $CK^2u$ at every point. So the probability is at most $u+2CK^2u$.
+
+(b) If $\|v_j\|_2\ge\sqrt u\,\sigma$ for some $j$, fix the other variables and use \eqref{eq:hyp}; since $u\sigma\le\sqrt u\,\|v_j\|_2$, the probability is at most $\psi(\sqrt u)$. Otherwise use (a) with $\sqrt u$ in the place of $u$.
+\end{proof}
+
+We put $\chi(u)=1$ for $u>1$. Then $\chi$ is non-decreasing on $(0,\infty)$, and $\chi(u)\to0$ as $u\to0$ if $\psi(u)\to0$.
+
+\begin{lemma}[vector-valued sums]\label{lem:vector}
+Let $H$ be a finite-dimensional Hilbert space, $V_j\in\cL_j\otimes H$, $X=\sum_jV_j(\xi_j)$ and $\sigma^2=\E\|X\|^2=\sum_j\E\|V_j\|^2>0$. Then
+\[
+\Pb(\|X\|\le u\sigma)\le\chi_1(u):=6u+2\chi(3\sqrt u)\qquad(u>0).
+\]
+\end{lemma}
+\begin{proof}
+Let $g$ be a standard complex Gaussian vector in $H$ that is independent of $\xi_1,\dots,\xi_n$. For $x\in H$, $|\ip xg|^2$ has the law of $\|x\|^2\mathcal T$, where $\mathcal T$ is exponentially distributed with mean $1$. If $\|x\|\le u\sigma$, then $|\ip xg|\le2u\sigma$ with probability at least $1-e^{-4}\ge\frac12$. Hence $\Pb(\|X\|\le u\sigma)\le2\,\Pb(|\ip Xg|\le2u\sigma)$.
+
+Fix $g$, and let $v_j=\ip{V_j}g\in\cL_j$ and $A(g)^2=\sum_j\|v_j\|_2^2$. The mean of $\sum_j\|\re(\bar\omega v_j)\|_2^2$ over $|\omega|=1$ is $\frac12A(g)^2$. So for some $\omega=\omega(g)$ the real functions $\re(\bar\omega v_j)\in\cL_j$ satisfy $\sum_j\|\re(\bar\omega v_j)\|_2^2\ge\frac12A(g)^2$. If $A(g)>0$, then by Lemma~\ref{lem:sums}(b) the conditional probability of $|\ip Xg|\le2u\sigma$, given $g$, is at most $\chi(2\sqrt2\,u\sigma/A(g))$.
+
+Now $A(g)^2=\sum_is_i\mathcal T_i$, where the numbers $s_i\ge0$ are the eigenvalues of a positive operator on $H$ with trace $\sum_j\E\|V_j\|^2=\sigma^2$, and the $\mathcal T_i$ are independent and exponentially distributed with mean $1$. So
+\[
+\Pb(A(g)^2\le u\sigma^2)\le e\,\E\exp\Bigl(-\frac{A(g)^2}{u\sigma^2}\Bigr)=e\prod_i\Bigl(1+\frac{s_i}{u\sigma^2}\Bigr)^{-1}\le e\Bigl(1+\frac1u\Bigr)^{-1}\le eu .
+\]
+If $A(g)^2>u\sigma^2$, then $2\sqrt2\,u\sigma/A(g)\le3\sqrt u$. The lemma follows.
+\end{proof}
+
+\begin{lemma}[decoupled forms]\label{lem:forms}
+Let $B_1,\dots,B_s$ be disjoint sets of indices, $s\ge1$, let $H$ be a finite-dimensional Hilbert space, and let
+\[
+\Phi=\sum_{(j_1,\dots,j_s)\in B_1\times\dots\times B_s}\Phi_{j_1\dots j_s}(\xi_{j_1},\dots,\xi_{j_s}),\qquad\Phi_{j_1\dots j_s}\in\cL_{j_1}\otimes\dots\otimes\cL_{j_s}\otimes H .
+\]
+If $\sigma^2=\E\|\Phi\|^2>0$, then $\Pb(\|\Phi\|\le u\sigma)\le\chi_s(u)$ for $u>0$, where $\chi_s(u)=\chi_{s-1}(\sqrt u)+\chi_1(\sqrt u)$ for $s\ge2$.
+\end{lemma}
+\begin{proof}
+For $s=1$ this is Lemma~\ref{lem:vector}. Let $s\ge2$ and $\sigma=1$. If we fix the variables with indices in $B_2\cup\dots\cup B_s$, then $\Phi=\sum_{j\in B_1}V_j(\xi_j)$ with $V_j\in\cL_j\otimes H$. The numbers $\sum_{j\in B_1}\E_{\xi_j}\|V_j\|^2$ are the values of $\|\Phi'\|^2$, where $\Phi'=(V_j)_{j\in B_1}$ is a form of the same kind for the $s-1$ sets $B_2,\dots,B_s$ with values in a finite-dimensional subspace of $\bigoplus_{j\in B_1}\cL_j\otimes H$, and $\E\|\Phi'\|^2=1$. By Lemma~\ref{lem:vector} the conditional probability of $\|\Phi\|\le u$ is at most $\chi_1(u/\|\Phi'\|)$. Hence $\Pb(\|\Phi\|\le u)\le\Pb(\|\Phi'\|\le\sqrt u)+\chi_1(\sqrt u)$, and the lemma follows by induction on $s$.
+\end{proof}
+
+\begin{lemma}[decoupling]\label{lem:CS}
+Let $\xi'=(\xi_1',\dots,\xi_n')$ be an independent copy of $\xi=(\xi_1,\dots,\xi_n)$, and let $\{1,\dots,n\}$ be the disjoint union of $B_1,\dots,B_s$. For $T\subset\{1,\dots,s\}$ let $\xi^T$ have the coordinates $\xi_j'$ for $j\in\bigcup_{i\in T}B_i$ and the coordinates $\xi_j$ for the other $j$. Then for every bounded measurable function $p\ge0$
+\[
+\bigl(\E\,p(\xi)\bigr)^{2^s}\le\E\prod_{T\subset\{1,\dots,s\}}p(\xi^T).
+\]
+\end{lemma}
+\begin{proof}
+We prove this for disjoint unions $\{1,\dots,n\}=B_0\cup B_1\cup\dots\cup B_s$, where the coordinates with indices in $B_0$ are never exchanged, by induction on $s$. For $s=0$ there is equality. Let $s\ge1$. Given the coordinates of both copies with indices outside $B_1$, the product of the factors with $1\notin T$ is a function of $(\xi_j)_{j\in B_1}$, and the product of the factors with $1\in T$ is the same function of $(\xi_j')_{j\in B_1}$. So the right side is $\E\,G^2\ge(\E\,G)^2$, where $G$ is the conditional expectation of $\prod_{T\not\ni1}p(\xi^T)$. By the case $s-1$ with $B_0\cup B_1$ in the place of $B_0$, $\E\,G\ge(\E\,p(\xi))^{2^{s-1}}$.
+\end{proof}
+
+\begin{proposition}\label{prop:top}
+Let $s\ge1$. There is a non-decreasing function $\Psi:(0,\infty)\to(0,\infty)$, which depends only on $s$, $K$ and $\psi$, with the following properties.
+\begin{enumerate}
+\item[(i)] Let $F=\sum_{|S|\le s}F_S$, where $S$ runs over the subsets of $\{1,\dots,n\}$ with at most $s$ elements, $F_S$ is a square integrable function of $(\xi_j)_{j\in S}$, and $F_S\in\bigotimes_{j\in S}\cL_j$ if $|S|=s$. If $\tau^2=\sum_{|S|=s}\|F_S\|_2^2>0$, then $\Pb(|F|\le u\tau)\le\Psi(u)$ for all $u>0$.
+\item[(ii)] If $\psi(u)\to0$ as $u\to0$, then $\Psi(u)\to0$ as $u\to0$. If $\psi(u)\le Cu^c$ for all $u>0$ with $C,c>0$, then one can take $\Psi(u)=C'u^{c'}$ with $C',c'>0$ that depend only on $s$, $K$, $C$ and $c$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Let $\xi'$ be an independent copy of $\xi$. The pairs $(\xi_j,\xi_j')$ are independent, and the spaces $\widetilde{\cL}_j=\{v(\xi_j)-v(\xi_j'):v\in\cL_j\}$ of functions of these pairs satisfy \eqref{eq:hyp} with $\sqrt2K$ and $\psi(\sqrt2u)$ in the place of $K$ and $\psi(u)$. Indeed, if $\tilde v=v(\xi_j)-v(\xi_j')$ is real, then $v$ is real, because its imaginary part is constant and has mean zero. We have $\|\tilde v\|_2=\sqrt2\,\|v\|_2$ and $\|\tilde v\|_4\le2\|v\|_4\le2K\|v\|_2$, and for the second condition one fixes $\xi_j'$. Let $\chi_s$ be the function of Lemma~\ref{lem:forms} for these pairs and spaces.
+
+We put every index at random, independently and with equal probabilities, into one of $s$ groups. A set $S$ with $s$ elements meets every group with the probability $s!/s^s$. So there is a partition of $\{1,\dots,n\}$ into sets $B_1,\dots,B_s$ for which the sum of $\|F_S\|_2^2$ over the sets $S$ with $|S|=s$ that meet every $B_i$ is at least $s!\,s^{-s}\tau^2$. With the notation of Lemma~\ref{lem:CS} let
+\[
+\Delta=\sum_{T\subset\{1,\dots,s\}}(-1)^{|T|}F(\xi^T).
+\]
+If $S$ does not meet $B_i$, then $F_S$ takes the same value at $\xi^T$ and at $\xi^{T'}$ if $T$ and $T'$ differ only by the element $i$; so $F_S$ does not contribute to $\Delta$. A set $S$ with $|S|\le s$ that meets every $B_i$ has exactly one element $j_i$ in each $B_i$, and a product $\prod_iv_i(\xi_{j_i})$ with $v_i\in\cL_{j_i}$ contributes $\prod_i(v_i(\xi_{j_i})-v_i(\xi_{j_i}'))$. So $\Delta$ is a form as in Lemma~\ref{lem:forms} for the pairs $(\xi_j,\xi_j')$ and $H=\C$, and $\E|\Delta|^2\ge2^ss!\,s^{-s}\tau^2=:c_s^2\tau^2$. If $|F(\xi^T)|\le u\tau$ for all $T$, then $|\Delta|\le2^su\tau$. By Lemma~\ref{lem:CS}, applied to the function $p$ with $p(\xi)=1$ if $|F(\xi)|\le u\tau$ and $p(\xi)=0$ otherwise,
+\[
+\Pb(|F|\le u\tau)^{2^s}\le\Pb(|\Delta|\le2^su\tau)\le\chi_s(2^su/c_s).
+\]
+This is (i) with $\Psi(u)=\chi_s(2^su/c_s)^{2^{-s}}$, and (ii) follows from the definitions of $\chi$, $\chi_1$ and $\chi_s$; for $u\ge1$ the bound $C'u^{c'}$ is trivial if $C'\ge1$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:ball}}
+We shall use Nazarov's form of Tur\'an's lemma \cite[Theorem~1.4]{N93}: if $p(x)=\sum_{i=1}^nc_ie(m_ix)$ with different integers $m_i$, and if $G\subset\T$ is a measurable set with $\mu(G)>0$, then $\sum_i|c_i|\le(14/\mu(G))^{n-1}\sup_G|p|$. We apply this with $G=\{|p|\le\delta\|p\|\}$. Since $\|p\|\le\sum_i|c_i|$, we get for every trigonometric polynomial $p\ne0$ with at most $n$ frequencies, $n\ge2$,
+\begin{equation}\label{eq:turan}
+\mu\{|p|\le\delta\|p\|\}\le14\,\delta^{1/(n-1)}\qquad(0<\delta\le1).
+\end{equation}
+
+Let $\xi_j=z_j$ be independent and uniformly distributed on the unit circle, and let $\cL_j$ be the space of the functions $\sum_{1\le|\kappa|\le D}a_\kappa z_j^\kappa$. For $v\in\cL_j$ we have $|v|^2\le2D\|v\|_2^2$, so the first condition in \eqref{eq:hyp} holds with $K=(2D)^{1/4}$. If $v$ is real-valued and $w\in\R$, then $v-w$ has at most $2D+1$ frequencies and $\|v-w\|_2\ge\|v\|_2$. By \eqref{eq:turan} the second condition holds with $\psi(u)=\min\{1,14u^{1/(2D)}\}$. Let $\Psi_s$ be the functions of Proposition~\ref{prop:top} for these spaces; we have $\Psi_s(u)\le Cu^c$, where here and below $C,c>0$ depend only on $s$ and $D$, or on $d$ and $D$.
+
+Let $\Theta_d(\eps)$ be the supremum of $\Pb(|f|\le\eps)$ over all $n$ and all $f$ as in Theorem~\ref{thm:ball}, for the given $D$, and let $\Theta_d(\eps)=1$ for $\eps>1$. We show by induction on $d\ge0$ that $\Theta_d(\eps)\le C\eps^c$. For $d=0$, $|f|=1$ and $\Theta_0(\eps)=0$ for $\eps<1$. Let $d\ge1$ and $0<\eps\le\frac12$. Let $f_d$ be the part of $f$ that contains the vectors $k$ with exactly $d$ nonzero coordinates, and $\tau=\|f_d\|_2$. If $\tau\ge\eps^{1/2}$, then we apply Proposition~\ref{prop:top} with $s=d$, where $F_S$ is the part of $f$ that contains the vectors $k$ with $\{j:k_j\ne0\}=S$, and get
+\[
+\Pb(|f|\le\eps)\le\Psi_d(\eps/\tau)\le\Psi_d(\eps^{1/2})\le C\eps^c .
+\]
+If $\tau<\eps^{1/2}$, then $\|f-f_d\|_2^2=1-\tau^2\ge\frac12$, and by Chebyshev's inequality
+\[
+\Pb(|f|\le\eps)\le\Pb(|f_d|>\eps^{1/4})+\Pb(|f-f_d|\le2\eps^{1/4})\le\eps^{1/2}+\Theta_{d-1}(2\sqrt2\,\eps^{1/4})\le C\eps^c .
+\]
+For $\frac12<\eps\le1$ there is nothing to prove.\qed
+
+\begin{remark}\label{rem:exponent}
+The assertion on the exponent after Theorem~\ref{thm:ball} is clear: $|f(z)|$ is of the order $|1+z|^{2D}$, and $\Pb(|1+z|\le t)$ is of the order $t$ for $0<t\le1$.
+\end{remark}
+
+\section{Sums with few digits}\label{s:digits}
+
+In this section $d,D\in\N$ are fixed, and $C,c>0$ depend only on $d$ and $D$, unless we say otherwise. We choose $C\ge1$ and $c\le1$ such that Theorem~\ref{thm:ball} holds with these numbers. Then for every $f\ne0$ as in this theorem, but without the normalization, and for all $\eps>0$
+\begin{equation}\label{eq:ball}
+\Pb(|f|\le\eps\|f\|_2)\le C\eps^c .
+\end{equation}
+For $y\in\R$ let $|y|_\Z$ be the distance of $y$ from the nearest integer; so $|e(y)-e(y')|\le2\pi|y-y'|_\Z$. For $k\in\Z^n$ and positive integers $N_1,\dots,N_n$ let $k\cdot N=\sum_jk_jN_j$.
+
+\subsection{Translations that imitate rotations}
+\begin{lemma}\label{lem:trans}
+Let $0\le J<n$ and $\rho\ge2$, and let $N_1<\dots<N_n$ be positive integers with $N_{j+1}\ge\rho N_j$ for $\max(J,1)\le j<n$. For every $\theta=(\theta_{J+1},\dots,\theta_n)\in[0,1)^{n-J}$ there is a number $y=y(\theta)\in\R$, which is a Borel function of $\theta$, with
+\[
+|N_jy|_\Z\le\frac1{2(\rho-1)}\quad(1\le j\le J),\qquad|N_jy-\theta_j|_\Z\le\frac1{2(\rho-1)}\quad(J<j\le n).
+\]
+\end{lemma}
+\begin{proof}
+Let $y_J=0$. For $j=J+1,\dots,n$ let $\delta_j$ be the number in $(-\frac1{2N_j},\frac1{2N_j}]$ for which $N_j(y_{j-1}+\delta_j)-\theta_j$ is an integer, and let $y_j=y_{j-1}+\delta_j$. Let $y=y_n$. For $j>J$ the number $N_jy-\theta_j$ differs from an integer by $N_j\sum_{i>j}\delta_i$, and $|N_j\sum_{i>j}\delta_i|\le\frac12\sum_{l\ge1}\rho^{-l}=\frac1{2(\rho-1)}$. For $1\le j\le J$ we have $|N_jy|\le N_J\sum_{i>J}|\delta_i|$, which has the same bound.
+\end{proof}
+
+\begin{proposition}\label{prop:transfer}
+Let $J$, $\rho$, $N_1,\dots,N_n$ be as in Lemma~\ref{lem:trans}. Let $\cK\subset\Z^n$ be a finite set of vectors $k$ with $|k_j|\le D$ for all $j$ and with at most $d$ nonzero coordinates, for which the numbers $k\cdot N$, $k\in\cK$, are different, and let
+\[
+f(x)=\sum_{k\in\cK}c_ke((k\cdot N)x),\qquad\sum_{k\in\cK}|c_k|^2=1 .
+\]
+We write $k=(k',k'')$ with $k'=(k_1,\dots,k_J)$, $k''=(k_{J+1},\dots,k_n)$, and put
+\[
+P_{k''}(x)=\sum_{k':\,(k',k'')\in\cK}c_{(k',k'')}\,e\bigl((k_1N_1+\dots+k_JN_J)x\bigr),\qquad W(x)=\sum_{k''}|P_{k''}(x)|^2 .
+\]
+Then $\int_\T W\,d\mu=1$, and for $0<\eps,\eta\le1$
+\begin{equation}\label{eq:transfer}
+\mu\{|f|\le\eps\}\le\mu\{W<\eta^2\}+C\Bigl(\frac{2\eps}\eta\Bigr)^c+\Bigl(\frac{\pi dD}{(\rho-1)\eps}\Bigr)^2 .
+\end{equation}
+For $J=0$ we have $W=1$ identically.
+\end{proposition}
+\begin{proof}
+For fixed $k''$ the frequencies of $P_{k''}$ are different, so $\int W=\sum|c_k|^2=1$. For $\theta\in[0,1)^{n-J}$ let $y=y(\theta)$ be as in Lemma~\ref{lem:trans}, let $k''\cdot\theta=\sum_{j>J}k_j\theta_j$, and
+\[
+F_x(\theta)=\sum_{k\in\cK}c_ke((k\cdot N)x)e(k''\cdot\theta)=\sum_{k''}e(k''\cdot\theta)\,e\bigl((k_{J+1}N_{J+1}+\dots+k_nN_n)x\bigr)P_{k''}(x).
+\]
+By Lemma~\ref{lem:trans}, $|(k\cdot N)y-k''\cdot\theta|_\Z\le\frac{dD}{2(\rho-1)}$. Since the numbers $k\cdot N$ are different, Parseval's formula gives for every $\theta$
+\[
+\int_\T|f(x+y(\theta))-F_x(\theta)|^2d\mu(x)=\sum_{k\in\cK}|c_k|^2\,|e((k\cdot N)y(\theta))-e(k''\cdot\theta)|^2\le\Bigl(\frac{\pi dD}{\rho-1}\Bigr)^2 .
+\]
+Let $\theta$ be uniformly distributed. Translations preserve $\mu$. So by Chebyshev's inequality
+\[
+\mu\{|f|\le\eps\}=(\mu\times\Pb)\{|f(x+y(\theta))|\le\eps\}\le(\mu\times\Pb)\{|F_x(\theta)|\le2\eps\}+\Bigl(\frac{\pi dD}{(\rho-1)\eps}\Bigr)^2 .
+\]
+For fixed $x$, $F_x(\theta)$ is a polynomial in the variables $e(\theta_j)$, $J<j\le n$, as in Theorem~\ref{thm:ball}, with $\|F_x\|_2^2=W(x)$. If $W(x)\ge\eta^2$, then \eqref{eq:ball} gives $\Pb(|F_x|\le2\eps)\le C(2\eps/\eta)^c$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:digits}}
+\emph{From small balls to $C(E,\Lambda)$.} Let $0<m\le1$ and $\eps>0$, and suppose that $\mu\{|f|\le\eps\}\le\frac m2$ for all trigonometric polynomials $f$ with $\spec f\subset\Lambda$ and $\|f\|=1$. Then
+\begin{equation}\label{eq:toC}
+C(E,\Lambda)\le\frac2{m\eps^2}\qquad\text{for all $E$ with $\mu(E)\ge m$.}
+\end{equation}
+Indeed, $\int_E|f|^2\ge\eps^2(\mu(E)-\frac m2)\ge\frac m2\eps^2$ for these $f$, and by approximation $\int_E|f|^2\ge\frac m2\eps^2\|f\|^2$ for all $f\in L^2_\Lambda$.
+
+Let $\Lambda\subset s+\Sigma_{d,D}(N)$. A multiplication of $f$ by $e(-sx)$ does not change $|f|$, so we may assume that $s=0$. For every $\lambda\in\Lambda$ we choose one representation $\lambda=k\cdot N$ as in the definition of $\Sigma_{d,D}(N)$. Then every trigonometric polynomial $f$ with $\spec f\subset\Lambda$ and $\|f\|=1$ has the form required in Proposition~\ref{prop:transfer}, for every sufficiently large $n$.
+
+(a) Let $N_{j+1}\ge QN_j$ for all $j$, $Q\ge2$. By Proposition~\ref{prop:transfer} with $J=0$, $\eta=1$ and $\rho=Q$,
+\[
+\mu\{|f|\le\eps\}\le C(2\eps)^c+\Bigl(\frac{\pi dD}{(Q-1)\eps}\Bigr)^2 .
+\]
+First we choose $\eps=\eps(d,D,m)$ such that the first term is at most $\frac m4$, and then $Q=Q(d,D,m)$ such that the second one is at most $\frac m4$. By \eqref{eq:toC} the claim holds with $F=2/(m\eps^2)$.
+
+(b), (c) For $J\in\N$ let $\rho_J=\inf_{j\ge J}N_{j+1}/N_j$, and let $n_J$ be the number of vectors $k'\in\Z^J$ with $|k_j|\le D$ and at most $d$ nonzero coordinates. Such a vector is given by $d$ entries from a set with $2DJ+1$ elements (``none'', or a position with a value), so $n_J\le(3DJ)^d$. Let $\gamma=\frac1{2n_J}$. A trigonometric polynomial $p\ne0$ with at most $n_J$ frequencies satisfies
+\begin{equation}\label{eq:negative}
+\int_\T\Bigl(\frac{|p|}{\|p\|}\Bigr)^{-\gamma}d\mu\le1+\int_1^\infty\mu\bigl\{|p|\le t^{-1/\gamma}\|p\|\bigr\}\,dt\le1+14\int_1^\infty t^{-2}dt=15 .
+\end{equation}
+This follows from \eqref{eq:turan} if $n_J\ge2$, because $\frac1{\gamma(n_J-1)}\ge2$; for polynomials with one frequency it is trivial. The function $t\mapsto t^{-\gamma/2}$ is convex on $(0,\infty)$. With the weights $w_{k''}=\|P_{k''}\|^2$, whose sum is $1$, we obtain for the function $W$ of Proposition~\ref{prop:transfer}, where only the $k''$ with $w_{k''}>0$ are used,
+\[
+\int_\T W^{-\gamma/2}d\mu\le\sum_{k''}w_{k''}\int_\T\Bigl(\frac{|P_{k''}|}{\|P_{k''}\|}\Bigr)^{-\gamma}d\mu\le15 ,\qquad\mu\{W<\eta^2\}\le15\,\eta^\gamma .
+\]
+So, if $\rho_J\ge2$, Proposition~\ref{prop:transfer} with $\rho=\rho_J$ gives for $0<\eps,\eta\le1$
+\begin{equation}\label{eq:three}
+\mu\{|f|\le\eps\}\le15\,\eta^{1/(2n_J)}+C\Bigl(\frac{2\eps}\eta\Bigr)^c+\Bigl(\frac{\pi dD}{(\rho_J-1)\eps}\Bigr)^2 .
+\end{equation}
+
+\emph{Proof of \textup{(b)}.} Let $\omega_J=\inf_{j\ge J}j^{-d}\log(N_{j+1}/N_j)$, so $\omega_J\to\infty$ and $\rho_J\ge\exp(\omega_JJ^d)$. Given $m$, choose $\delta\in(0,1]$ with $C\delta^c\le\frac m8$, and for $J\in\N$ put $\eta_J=(m/120)^{2n_J}$ and $\eps_J=\frac12\delta\eta_J$. With $\eta=\eta_J$ and $\eps=\eps_J$ each of the first two terms in \eqref{eq:three} is at most $\frac m8$. The third one is at most $\frac m4$ if
+\[
+\rho_J-1\ge\frac{2\pi dD}{\sqrt m\,\eps_J}=\frac{4\pi dD}{\delta\sqrt m}\Bigl(\frac{120}m\Bigr)^{2n_J}.
+\]
+The logarithm of the right side is at most a number that depends on $d$, $D$ and $m$ times $J^d$. So the condition holds for some $J=J(m)$, because $\omega_J\to\infty$. For this $J$, \eqref{eq:toC} gives $C(E,\Lambda)\le2/(m\eps_J^2)$ if $\mu(E)\ge m$.
+
+\emph{Proof of \textup{(c)}.} Now $C,c>0$ may depend on $d$, $D$, $\kappa_0$ and $\kappa$ and may change from line to line. Let first $f$ be a trigonometric polynomial and $t\ge1$. We use \eqref{eq:three} with $\eps=e^{-t}$, $\eta=e^{-t/2}$ and $J=\lceil(2t/\kappa_0)^{1/(d+\kappa)}\rceil$. By hypothesis $\log\rho_J\ge\kappa_0J^{d+\kappa}\ge2t\ge2$, so $\rho_J-1\ge\frac12e^{2t}$, and the third term in \eqref{eq:three} is at most $Ce^{-2t}$. The second one is at most $Ce^{-ct}$. Since $J\le Ct^{1/(d+\kappa)}$, we have $n_J\le Ct^{d/(d+\kappa)}$, and the first term is $15\exp(-t/(4n_J))\le15\exp(-ct^{\kappa/(d+\kappa)})$. This proves \eqref{eq:dist} for $t\ge1$; for $t<1$ it holds if $C$ is large enough. For general $f$ with $\|f\|=1$ let $f_M$ be the normalized partial sums of its Fourier series. Then $\mu\{|f|\le e^{-t}\}\le\mu\{|f_M|\le2e^{-t}\}+\mu\{|f-f_M|>e^{-t}\}$, and the last term tends to $0$ as $M\to\infty$. So \eqref{eq:dist} holds for $f$ with other constants.
+
+Let $\mu(E)>0$, and choose $t$ with $C\exp(-ct^{\kappa/(d+\kappa)})=\frac12\mu(E)$, where $C\ge1$ and $c$ are the constants in \eqref{eq:dist}. Then $|f|>e^{-t}$ on a part of $E$ of measure at least $\frac12\mu(E)$, so $\int_E|f|^2\ge\frac12\mu(E)e^{-2t}$ if $f\in L^2_\Lambda$, $\|f\|=1$. Since $t=(c^{-1}\log(2C/\mu(E)))^{(d+\kappa)/\kappa}$, this is \eqref{eq:Cexp} with another constant.\qed
+
+\begin{remark}\label{rem:log}
+By \eqref{eq:dist}, under the hypothesis of Theorem~\ref{thm:digits}(c) the integrals $\int_\T\log^p(1+1/|f|)\,d\mu$ are bounded for every $p>0$, uniformly in all $f$ with $\|f\|=1$ and $\spec f\subset s+\Sigma_{d,D}(N)$, $s\in\Z$.
+\end{remark}
+
+\subsection{Proof of Corollary~\ref{cor:pair}}
+Let $\cG$ be the disjoint union of the graphs $\cG_q$ over all primes $q$, let $v_1,v_2,\dots$ be its vertices, and let $r_{v_j}=N_j$ with $N_j=2^{4^j}$. Define $\Lambda_1$, $\Lambda_2$ by \eqref{eq:pair}. The ratios $N_{j+1}/N_j=2^{3\cdot4^j}$ are at least $10$. A relation between elements of $\Lambda_1\cup\Lambda_2$ involves finitely many vertices, and $\cG$ has no $4$-cycle, so the proof of Theorem~\ref{thm:clusters} gives $R(\Lambda_1),R(\Lambda_2)\le1$; both numbers are $1$, because the sets are infinite.
+
+(i) Consider the parts $\Lambda_1^q,\Lambda_2^q$ of $\Lambda_1,\Lambda_2$ that belong to $\cG_q$. A splitting of $\Lambda_1\cup\Lambda_2$ as in Theorem~\ref{thm:clusters}(a) induces one of $\Lambda_1^q\cup\Lambda_2^q$ with the same bounds $R'$ and $K$, so $q+1\le R'+2K$ for all $q$, which is impossible. If $\varphi$ is a map from $\Lambda_2$ to $\Lambda_1$ or from $\Lambda_1$ to $\Lambda_2$, then the argument for Theorem~\ref{thm:clusters}(b), applied to the pairs that belong to the edges of $\cG_q$, gives a number $r\ne0$ with at least $q$, respectively $\frac12(q+1)$, representations. If $\Lambda_1\cup\Lambda_2$ is contained in $J$ translates of $G$ and $R(G)\le R'$, then by Theorem~\ref{thm:clusters}(c) all but at most $J^2$ of the $2(q^2+q+1)$ vertices of $\cG_q$ have degree $q+1\le J^2R'$, for every $q$, which is impossible.
+
+(ii) We have $\Lambda_1\cup\Lambda_2\subset\Sigma_{2,1}(N)$, and for every $\kappa>0$ there is $\kappa_0>0$ with $\log(N_{j+1}/N_j)=3\cdot4^j\log2\ge\kappa_0j^{2+\kappa}$ for all $j$. So Theorem~\ref{thm:digits}(c) with $d=2$, $D=1$, $s=0$ gives the bound, since $(2+\kappa)/\kappa=1+2/\kappa$.\qed
+
+\section{A model on \texorpdfstring{$\T^n$}{T\textasciicircum n}}\label{s:cube}
+A negative answer to Nazarov's question could perhaps be found in the following model. Let $b\ge2$, let $\Lambda_1,\Lambda_2\subset\{0,\dots,b-1\}^n$ with $R(\Lambda_1),R(\Lambda_2)\le R$, where the differences are taken in $\Z^n$, and consider functions $f=\sum_kc_kz^k$ on $\T^n$ with spectrum in $\Lambda_1\cup\Lambda_2$. If $N_1,N_2,\dots$ grow fast enough, then the map $k\mapsto k\cdot N$ carries these sets to sets of integers with the same numbers $R$, and, by the argument of Proposition~\ref{prop:transfer}, the function $\sum_kc_ke((k\cdot N)x)$ on $\T$ has almost the same distribution as $f$. For fixed $b$, $R$ and $p>0$ one looks for a family of such unions, with $n\to\infty$, for which the best constants in
+\begin{equation}\label{eq:cube}
+\|f\|_2^2\le C\int_E|f|^2d\Pb\qquad\text{for all $E\subset\T^n$ with $\Pb(E)\ge p$}
+\end{equation}
+are unbounded. There are two restrictions. The first one follows from Theorem~\ref{thm:ball} and does not need a condition on $R$.
+
+\begin{corollary}\label{cor:cube}
+For all $b,d\in\N$ and $p\in(0,1]$ there is a number $C$ such that \eqref{eq:cube} holds for all $n$ and all finite sums $f=\sum_kc_kz^k$ on $\T^n$ whose frequencies lie in $\{0,\dots,b-1\}^n$ and differ from one point $a$ of this set in at most $d$ coordinates.
+\end{corollary}
+\begin{proof}
+If $b=1$, then $|f|$ is constant. Let $b\ge2$. The function $z^{-a}f$ has the same modulus as $f$, and its frequencies $k-a$ have at most $d$ nonzero coordinates, all of modulus at most $b-1$. By \eqref{eq:ball} with $D=b-1$ there is $\eps=\eps(b,d,p)>0$ with $\Pb(|f|\le\eps\|f\|_2)\le\frac p2$. Hence $\int_E|f|^2d\Pb\ge\frac p2\eps^2\|f\|_2^2$ if $\Pb(E)\ge p$.
+\end{proof}
+
+So for fixed $b$ and $p$ a family of unions for which the best constants in \eqref{eq:cube} are unbounded is not contained in Hamming balls of bounded radius. The second restriction concerns the other extreme. If any two different points of $\Lambda_1\cup\Lambda_2$ differ in at least $\beta n$ coordinates, $\beta>0$, and $R(\Lambda_1),R(\Lambda_2)\le R$, then \cite[Theorem~5]{Iv2} gives $\Pb(|f|\le\eps\|f\|_2)\le32(1+R)\eps^\gamma$ for $0<\eps\le1$ with $\gamma=\beta/(4(b-1)\log3)$. (In \cite{Iv2} the right side is $8\lambda^4\eps^\gamma$ with the best constant $\lambda$ in $\|f\|_4\le\lambda\|f\|_2$ for these spectra. For $g$ with spectrum in $\Lambda_i$, Parseval's formula for $|g|^2$ and the Cauchy--Schwarz inequality give $\|g\|_4^4\le(1+R)\|g\|_2^4$, and therefore $\lambda^4\le4(1+R)$.) So for fixed $b$, $R$ and $p$ a family with unbounded constants must contain pairs of different points for which the proportion of the coordinates in which they differ is arbitrarily small.
+
+\section{Sequences whose terms divide each other}\label{s:chain}
+
+In this section we prove Theorem~\ref{thm:chain}. The number $D\in\N$ is fixed, and $Q_0=2D+2$. A \emph{chain} is a finite or infinite sequence $N=(N_1<N_2<\cdots)$ of positive integers with $N_j\mid N_{j+1}$ and $N_{j+1}\ge Q_0N_j$ for all $j$. A \emph{digit vector} is a family $k=(k_j)$ of integers with $|k_j|\le D$, indexed by the positions $j$ of the chain, with finitely many nonzero entries, which we call the digits of $k$; $\supp k$ is the set of the positions of the digits. We write $k\cdot N=\sum_jk_jN_j$ also for other finitely supported families of integers. For $d\ge0$ let $\cP_d$ be the set of all trigonometric polynomials
+\begin{equation}\label{eq:Pd}
+f(x)=\sum_kc_ke((k\cdot N)x),
+\end{equation}
+where $N$ is a chain and the sum is over finitely many digit vectors with at most $d$ digits. If $f\in\cP_d$, $a\in\C$ and $w\in\C$, then $af-w$, $\bar f$ and $\re f$ belong to $\cP_d$.
+
+\subsection{Digits, fourth moments, blocks}
+\begin{lemma}\label{lem:digits}
+Let $N$ be a chain, and let $a=(a_j)\ne0$ be a finitely supported family of integers with $|a_j|\le2D$.
+\begin{enumerate}
+\item[(a)] If $p$ is the largest index with $a_p\ne0$, then $|a\cdot N|\ge N_p/(2D+1)$.
+\item[(b)] If $q$ is the smallest index with $a_q\ne0$ and the chain has a term $N_{q+1}$, then $N_{q+1}$ does not divide $a\cdot N$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) We have $\sum_{j<p}N_j\le N_p\sum_{l\ge1}Q_0^{-l}=N_p/(2D+1)$, so $|a\cdot N|\ge N_p-2DN_p/(2D+1)$. (b) $N_{q+1}$ divides $a\cdot N-a_qN_q$, and $0<|a_qN_q|\le2DN_q<N_{q+1}$.
+\end{proof}
+
+By (a), applied to the difference of two digit vectors, the numbers $k\cdot N$ are different for different digit vectors $k$. So $\|f\|^2=\sum_k|c_k|^2$ in \eqref{eq:Pd}.
+
+\begin{lemma}\label{lem:four}
+For every $d$ there is $K_d$ with $\|f\|_4\le K_d\|f\|$ for all $f\in\cP_d$.
+\end{lemma}
+\begin{proof}
+Let $f$ be as in \eqref{eq:Pd}, with positions at most $n$. The function $P(t)=1+D^{-1}\sum_{\kappa=1}^D\cos2\pi\kappa t=1+(2D)^{-1}\sum_{1\le|\kappa|\le D}e(\kappa t)$ is nonnegative. For $\omega\in\T^n$ let $\nu_\omega(x)=\prod_{j=1}^nP(N_jx+\omega_j)\ge0$. This is the sum of $(2D)^{-|\supp k|}e(k\cdot\omega)e((k\cdot N)x)$ over all digit vectors $k$ with positions at most $n$, and the frequencies $k\cdot N$ are different. Hence $\int_\T\nu_\omega d\mu=1$, and $f$ is the convolution of $\nu_\omega$ and
+\[
+g_\omega(x)=\sum_kc_k(2D)^{|\supp k|}e(-k\cdot\omega)e((k\cdot N)x).
+\]
+So $\|f\|_4\le\|g_\omega\|_4$ for every $\omega$, and $\|f\|_4^4\le\int_\T\int_{\T^n}|g_\omega(x)|^4d\omega\,d\mu(x)$. For fixed $x$, $g_\omega(x)$ is a polynomial in the variables $e(\pm\omega_j)$ of degree at most $dD$, and the sum of the squares of the moduli of its coefficients is at most $(2D)^{2d}\|f\|^2$. By Weissler's theorem on the hypercontractivity of the Poisson semigroup on the circle \cite{Wei}, applied in each variable, its norm in $L^4(d\omega)$ is at most $3^{dD/2}(2D)^d\|f\|$.
+\end{proof}
+
+\begin{lemma}[blocks]\label{lem:blocks}
+Let $f$ be as in \eqref{eq:Pd}, with at most $d$ digits in each $k$ and $\|f\|\le1$. Let $1=p_1<\dots<p_M$ be positions of the chain, and let $g\ge1$ be an integer such that no $k$ in the sum has a digit at a position $j$ with $p_a-g\le j<p_a$, $2\le a\le M$. The \emph{block} $a$ consists of the positions $j$ with $p_a\le j<p_{a+1}$, where $p_{M+1}=\infty$. Let
+\[
+q_a(k)=\sum_{j\text{ in block }a}k_j\frac{N_j}{N_{p_a}}\in\Z,\qquad F_x(\theta)=\sum_kc_ke((k\cdot N)x)\,e\bigl(q_1(k)\theta_1+\dots+q_M(k)\theta_M\bigr)
+\]
+for $x\in\T$, $\theta\in[0,1)^M$. If $\theta$ is uniformly distributed, then for $\eps>0$
+\begin{equation}\label{eq:blocks}
+\mu\{|f|\le\eps\}\le(\mu\times\Pb)\{|F_x(\theta)|\le2\eps\}+\Bigl(\frac{2\pi dD}{Q_0^g\,\eps}\Bigr)^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $y_0=0$. For $a=1,\dots,M$ let $\delta_a$ be the number in $(-\frac1{2N_{p_a}},\frac1{2N_{p_a}}]$ for which $N_{p_a}(y_{a-1}+\delta_a)-\theta_a$ is an integer, and $y_a=y_{a-1}+\delta_a$. Let $y=y_M$. If $j$ is a position in block $a$, then $N_j/N_{p_a}$ is an integer, and therefore
+\[
+N_jy\equiv\frac{N_j}{N_{p_a}}\theta_a+N_j\sum_{b>a}\delta_b\pmod1,\qquad\Bigl|N_j\sum_{b>a}\delta_b\Bigr|\le\frac12\sum_{b>a}\frac{N_j}{N_{p_b}}\le\frac{N_j}{N_{p_{a+1}}}\le Q_0^{-g}
+\]
+if $a<M$ and $j<p_{a+1}-g$; for $a=M$ the sum is empty. So $|(k\cdot N)y-\sum_aq_a(k)\theta_a|_\Z\le dDQ_0^{-g}$ for all $k$ in the sum. As in the proof of Proposition~\ref{prop:transfer}, Parseval's formula gives $\int_\T|f(x+y(\theta))-F_x(\theta)|^2d\mu(x)\le(2\pi dDQ_0^{-g})^2$ for every $\theta$, and \eqref{eq:blocks} follows by Chebyshev's inequality.
+\end{proof}
+
+For fixed $a$ the numbers $N_j/N_{p_a}$, $j$ in block $a$, form a chain, so $q_a(k)$ determines the digits of $k$ in block $a$. Hence $F_x$ is a function of the independent variables $\theta_1,\dots,\theta_M$ whose norm in $L^2(d\theta)$ is $\|f\|$ for every $x$, and for fixed $a$ all its frequencies in the variable $\theta_a$ are sums with digit vectors over one chain.
+
+\subsection{Limits of chains}\label{ss:limits}
+Let $N^{(n)}$, $n\in\N$, be infinite chains, and let $i_n\in\N$ be positions. We pass to a subsequence for which $i_n$ converges in $\N\cup\{\infty\}$. Let $I$ be the set of all $l\in\Z$ with $i_n+l\ge1$ for all large $n$; so $l\in I$ for $l\ge0$. For a finitely supported family $a=(a_l)_{l\in I}$ of integers let $a\cdot N^{(n)}=\sum_la_lN^{(n)}_{i_n+l}$, for all $n$ for which the positions exist. We pass to a further subsequence such that for each $a$ either $a\cdot N^{(n)}=0$ for all large $n$ or $a\cdot N^{(n)}\ne0$ for all large $n$. Let $\cR$ be the group of the families $a$ of the first kind, and let
+\[
+\G=\Bigl\{\zeta\in\T^I:\ \sum_la_l\zeta_l=0\text{ for all }a\in\cR\Bigr\},
+\]
+a compact abelian group. Let $\nu$ be its Haar probability measure, and $\chi_a(\zeta)=e(\sum_la_l\zeta_l)$. The characters of $\G$ are the functions $\chi_a$, and $\chi_a=\chi_b$ if and only if $a-b\in\cR$. We need the following facts.
+
+(L1) If $ja\in\cR$ with $j\in\N$, then $a\in\cR$. So the dual group of $\G$ is torsion free.
+
+(L2) For every finite set $I'\subset I$ the law of $(N^{(n)}_{i_n+l}x)_{l\in I'}$ with respect to $\mu$ converges weakly to the law of $(\zeta_l)_{l\in I'}$ with respect to $\nu$. Indeed, for each $a$ supported in $I'$ the integral of $e((a\cdot N^{(n)})x)$ is, for large $n$, equal to $\int\chi_a\,d\nu$: both are $1$ if $a\in\cR$, and $0$ otherwise.
+
+(L3) Let $a-b\in\cR$, $|a_l|\le2D$ for all $l$, and $b_l=0$ for $|l|>A$. Then $a_l=0$ for $l<-A$ and for $l>A+B$, where $B$ depends only on $D$ and $\max_l|b_l|$. To see this let $n$ be large, so that $a\cdot N^{(n)}=b\cdot N^{(n)}$, and let $a\ne0$. If the largest $p$ with $a_p\ne0$ is larger than $A$, then Lemma~\ref{lem:digits}(a) gives $Q_0^{p-A}N^{(n)}_{i_n+A}\le N^{(n)}_{i_n+p}\le(2D+1)|b\cdot N^{(n)}|\le2(2D+1)\max_l|b_l|\,N^{(n)}_{i_n+A}$, which bounds $p-A$. If the smallest $q$ with $a_q\ne0$ is smaller than $-A$, then $N^{(n)}_{i_n+q+1}$ divides $b\cdot N^{(n)}$ but, by Lemma~\ref{lem:digits}(b), not $a\cdot N^{(n)}$, a contradiction.
+
+(L4) By Lemma~\ref{lem:digits}(a), different digit vectors $\kappa$ on $I$ give different characters $\chi_\kappa$. Let $\Omega_d$ be the set of the $\chi_\kappa$ for the digit vectors $\kappa$ on $I$ with at most $d$ digits, and let $L^2_{\Omega_d}$ be the closed subspace of $L^2(\G,\nu)$ that is spanned by $\Omega_d$. Then
+\begin{equation}\label{eq:four}
+\|G\|_4\le K_d\|G\|_2\qquad(G\in L^2_{\Omega_d}).
+\end{equation}
+For finite sums $G$ this follows from Lemma~\ref{lem:four} and (L2), and then for all $G$ by approximation.
+
+\begin{lemma}\label{lem:unique}
+Let $d\ge0$, and let $E\subset\G$ be a measurable set with $\nu(E)>0$. There is $c>0$ with $\int_E|G|^2d\nu\ge c\,\|G\|_2^2$ for all $G\in L^2_{\Omega_d}$.
+\end{lemma}
+\begin{proof}
+We use induction on $d$. For $d=0$ the functions $G$ are constant. Let $d\ge1$, and let $c'>0$ be the constant for $d-1$ and the same set $E$.
+
+\emph{Step 1. If $G_n\in L^2_{\Omega_d}$, $\|G_n\|_2=1$ and $G_n\to0$ weakly, then $\liminf_n\int_E|G_n|^2d\nu\ge c'$.} Let $\eps>0$, and let $\phi$ be a trigonometric polynomial on $\G$ with $0\le\phi\le1$ and $\|\one_E-\phi\|_2\le\eps$. By the Cauchy--Schwarz inequality and \eqref{eq:four},
+\begin{equation}\label{eq:phi}
+\Bigl|\int_\G(\one_E-\phi)|G|^2d\nu\Bigr|\le\eps K_d^2\|G\|_2^2\qquad(G\in L^2_{\Omega_d}).
+\end{equation}
+The function $\phi$ is a linear combination of finitely many characters $\chi_b$. Let $A$ be so large that $b_l=0$ for $|l|>A$ for all these $b$, and let $A'=A+B$ with a number $B$ that is suitable in (L3) for all of them. We write every digit vector on $I$ in the form $\kappa=\lambda+\eta$, where $\lambda_l=\kappa_l$ for $-A\le l\le A'$ and $\lambda_l=0$ for the other $l$. If $\kappa$ and $\kappa'$ are digit vectors with $\int\phi\,\chi_\kappa\ovl{\chi_{\kappa'}}\,d\nu\ne0$, then $\kappa-\kappa'+b\in\cR$ for one of the $b$, and by (L3) $\kappa_l=\kappa_l'$ for $l<-A$ and for $l>A'$, that is, $\eta=\eta'$. Let
+\[
+G_n=\sum_\kappa\hat G_n(\kappa)\chi_\kappa=\sum_\eta\chi_\eta L_{n,\eta},\qquad L_{n,\eta}=\sum_\lambda\hat G_n(\lambda+\eta)\chi_\lambda .
+\]
+Then $\int\phi|G_n|^2d\nu=\sum_\eta\int\phi|L_{n,\eta}|^2d\nu$ and $\sum_\eta\|L_{n,\eta}\|_2^2=1$. There are finitely many $\lambda$, so $\|L_{n,0}\|_2\to0$ by the weak convergence. If $\eta\ne0$, then the $\lambda$ that occur have at most $d-1$ digits, so $L_{n,\eta}\in L^2_{\Omega_{d-1}}$, and by \eqref{eq:phi} $\int\phi|L_{n,\eta}|^2d\nu\ge(c'-\eps K_d^2)\|L_{n,\eta}\|_2^2$. Using \eqref{eq:phi} for $G_n$ as well, we get for $\eps K_d^2<c'$
+\[
+\int_E|G_n|^2d\nu\ge(c'-\eps K_d^2)(1-\|L_{n,0}\|_2^2)-\eps K_d^2 .
+\]
+We let first $n\to\infty$ and then $\eps\to0$.
+
+\emph{Step 2. If $G\in L^2_{\Omega_d}$ vanishes almost everywhere on $E$, then $G=0$.} Suppose that $G\ne0$. For $m\in\N$ there is a neighbourhood $U_m$ of $0$ in $\G$ such that for $h\in U_m$ the set $E_h=\bigcap_{i=0}^m(E-ih)$ satisfies $\nu(E\setminus E_h)\le\frac1m$. For $h\in U_m$ the functions $G(\cdot+ih)$, $0\le i\le m$, belong to $L^2_{\Omega_d}$ and vanish on $E_h$.
+
+Suppose that for infinitely many $m$ there is $h\in U_m$ for which these $m+1$ functions are linearly independent. Then their span contains a function $G_m$ with $\|G_m\|_2=1$ that is orthogonal to the first $m$ elements of an orthonormal basis of $L^2_{\Omega_d}$, which we fix independently of $m$. So $G_m\to0$ weakly. But by \eqref{eq:four}, $\int_E|G_m|^2d\nu=\int_{E\setminus E_h}|G_m|^2d\nu\le\nu(E\setminus E_h)^{1/2}K_d^2\to0$, which contradicts Step~1.
+
+So there is $m$ such that for every $h\in U_m$ there is $(a_0,\dots,a_m)\ne0$ with $\sum_ia_iG(\cdot+ih)=0$. Then $\sum_ia_i\chi(h)^i=0$ for every character $\chi$ with $\hat G(\chi)\ne0$, and so $\chi(h)$ takes at most $m$ values on the spectrum of $G$. If the spectrum had $m+1$ different elements $\chi^0,\dots,\chi^m$, then $U_m$ would be contained in the union of the sets $\{h:\chi^i(h)=\chi^j(h)\}$, $i<j$. By (L1) the character $\chi^i\ovl{\chi^j}$ maps $\G$ onto the circle, so these sets are closed subgroups of infinite index and have measure $0$, while $\nu(U_m)>0$. Hence $G$ is a trigonometric polynomial. By (L1) the characters in its spectrum generate a free abelian group of some rank $q$. So $G$ is the composition of a continuous homomorphism of $\G$ onto $\T^q$ and a nonzero trigonometric polynomial on $\T^q$, whose zeros form a set of measure $0$. This contradicts $\nu(E)>0$.
+
+\emph{Step 3. Conclusion.} If there is no $c$ as in the lemma, then there are $G_n\in L^2_{\Omega_d}$ with $\|G_n\|_2=1$ and $\int_E|G_n|^2d\nu\to0$. We may assume that $G_n\to G$ weakly. Then $\int_E|G|^2d\nu\le\liminf_n\int_E|G_n|^2d\nu=0$, and $G=0$ by Step~2. This contradicts Step~1.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:chain}}
+For $d\ge0$ and $u>0$ let $\psi_d(u)=\sup\mu\{|f|\le u\|f\|\}$, where the supremum is over all $f\in\cP_d$, $f\ne0$. We show by induction on $d$ that
+\begin{equation}\label{eq:psid}
+\psi_d(u)\to0\qquad(u\to0).
+\end{equation}
+This implies the theorem. Indeed, given $m\in(0,1]$ choose $\eps>0$ with $\psi_d(\eps)\le\frac m2$; after a multiplication by $e(-sx)$ the trigonometric polynomials with spectrum in $\Lambda$ belong to $\cP_d$, and \eqref{eq:toC} gives $C(E,\Lambda)\le2/(m\eps^2)$ if $\mu(E)\ge m$.
+
+We have $\psi_0(u)=0$ for $u<1$. Let $d\ge1$, and suppose that \eqref{eq:psid} holds for $d-1$ and does not hold for $d$. Then there are $m>0$, chains $N^{(n)}$, which we may assume to be infinite, and functions
+\[
+f_n(x)=\sum_kc_k^{(n)}e((k\cdot N^{(n)})x)\in\cP_d,\qquad\|f_n\|=1,\qquad\mu\{|f_n|\le\tfrac1n\}\ge m\qquad(n\in\N).
+\]
+We shall pass to subsequences without changing the notation. The letter $\omega_n$ stands for positive numbers that tend to $0$; they may change from line to line. For a set $\mathcal A$ of digit vectors let $M_n(\mathcal A)=\sum_{k\in\mathcal A}|c_k^{(n)}|^2$. If we change $f_n$ by functions whose norms tend to $0$, for example if we omit the terms with $k\in\mathcal A_n$, where $M_n(\mathcal A_n)\to0$, then Chebyshev's inequality shows that we still have
+\begin{equation}\label{eq:keep}
+\liminf_{n\to\infty}\mu\{|f_n|\le\omega_n\}\ge m
+\end{equation}
+with some $\omega_n\to0$. In the sequel we use only \eqref{eq:keep}, $\|f_n\|\le1$ and $\|f_n\|\to1$. By Lemma~\ref{lem:blocks}, if positions $p_a$ and numbers $g=g_n\to\infty$ satisfy the hypothesis of this lemma for $f_n$, then for the corresponding functions $F_{n,x}$
+\begin{equation}\label{eq:keepF}
+\liminf_{n\to\infty}\,(\mu\times\Pb)\{|F_{n,x}(\theta)|\le\omega_n\}\ge m .
+\end{equation}
+
+The \emph{first digit} of a digit vector is the one at the smallest position. The \emph{gaps} of a digit vector are the differences of consecutive positions of its digits; there are at most $d-1$ of them. If a number $r$ is given, we divide the digits of $k$ into \emph{clusters}: two consecutive digits belong to the same cluster if their distance is at most $r$. We shall choose the blocks as follows. For given $\ell\in\N$ and $o\in\{1,\dots,\ell\}$ let the blocks begin at the positions $1$ and $o,o+\ell,o+2\ell,\dots,o+q\ell$, where $q$ is so large that all digits of the terms of $f_n$ lie before the last block. We say that a cluster is \emph{well placed} if it is contained in one block and has no digit among the last $r$ positions of this block. A cluster with first position $j$ and last position $j'$ is well placed unless one of the points $o,o+\ell,\dots$ lies in $(j,j'+r]$. Since $j'-j\le(d-1)r$, this interval contains at most $dr$ integers. So a given cluster is not well placed for at most $dr$ values of $o$. If we take the mean over $o$, we see that for some $o$
+\begin{equation}\label{eq:place}
+M_n\{k:\text{ some cluster of $k$ is not well placed}\}\le\frac{d^2r}\ell .
+\end{equation}
+
+Let
+\[
+L=\lim_{r\to\infty}\limsup_{n\to\infty}M_n\{k:\ k\text{ has a gap larger than }r\}.
+\]
+
+\emph{Case 1: $L>0$.} Then $d\ge2$. For $t\in\N$ let $r_1=t$ and $r_{i+1}=2^{r_i}$, $1\le i\le t$. There are infinitely many $n$ with $M_n\{k$ has a gap larger than $r_{t+1}\}\ge\frac L2$. Since $k$ has less than $d$ gaps, the sum over $i\le t$ of $M_n\{k$ has a gap in $(r_i,r_{i+1}]\}$ is less than $d$, so one of these numbers is less than $\frac dt$. We let $t\to\infty$ and pass to a subsequence. In this way we find $r_n\to\infty$ such that with $R_n=2^{r_n}$
+\[
+M_n\{k\text{ has a gap in }(r_n,R_n]\}\to0,\qquad M_n\{k\text{ has a gap larger than }R_n\}\ge\tfrac L2 .
+\]
+We omit the $k$ with a gap in $(r_n,R_n]$, and form the clusters with $r=r_n$. Then the distance of different clusters of the same $k$ is larger than $R_n$. We choose the blocks with $\ell=\lfloor R_n/2\rfloor$ and a good number $o$, and omit the $k$ with a cluster that is not well placed; by \eqref{eq:place} their mass $M_n$ tends to $0$. Now every cluster is contained in one block, different clusters of the same $k$ are contained in different blocks, and the hypothesis of Lemma~\ref{lem:blocks} holds with $g=r_n$. For $0\le i\le d$ let $F_{n,x}^{(i)}$ be the sum of the terms of $F_{n,x}$ that belong to the $k$ with exactly $i$ clusters. Its norm in $L^2(d\theta)$ does not depend on $x$. Let $s$ be the largest $i$ for which this norm does not tend to $0$ as $n\to\infty$. The remaining $k$ with a gap larger than $R_n$ have at least two clusters, so $s\ge2$. We pass to a subsequence for which the norm of $F_{n,x}^{(s)}$ is at least $\tau>0$. Then \eqref{eq:keepF} holds also for $\sum_{i\le s}F_{n,x}^{(i)}$ in the place of $F_{n,x}$.
+
+If $k$ has exactly $s\ge2$ clusters, then each of them has at most $d-1$ digits. So we can apply Proposition~\ref{prop:top} to $\sum_{i\le s}F_{n,x}^{(i)}$ with the independent variables $\xi_a=\theta_a$, where $\cL_a$ is the space of all trigonometric polynomials in $\theta_a$ with mean zero whose frequencies are sums with at most $d-1$ digits over the chain that belongs to block $a$. If $v\in\cL_a$ is real-valued and $w\in\R$, then $v-w\in\cP_{d-1}$ and $\|v-w\|\ge\|v\|$. So \eqref{eq:hyp} holds with $K=K_{d-1}$ and $\psi=\psi_{d-1}$, and $\psi(u)\to0$ as $u\to0$ by the induction hypothesis. We obtain a function $\Psi$ with $\Psi(u)\to0$, which does not depend on $n$ and $x$, such that $\Pb(|\sum_{i\le s}F_{n,x}^{(i)}|\le\omega_n)\le\Psi(\omega_n/\tau)\to0$. This contradicts \eqref{eq:keepF}.
+
+\emph{Case 2: $L=0$.} Then $M_n\{k$ has a gap larger than $r_n\}\to0$ for every sequence $r_n\to\infty$. Let $\pi_n(i)$ be the mass $M_n$ of the set of all $k\ne0$ whose first digit is at the position $i$.
+
+\emph{Case 2a: $\sup_i\pi_n(i)\to0$ for a subsequence.} If $\liminf_n\sum_i\pi_n(i)=0$, then, for a subsequence, $f_n$ differs from a constant of modulus tending to $1$ by a function whose norm tends to $0$, which contradicts \eqref{eq:keep}. So we may assume that $\sum_i\pi_n(i)\ge\beta$ for all $n$ with some $\beta>0$. We choose integers $W_n\to\infty$ with $W_n\sup_i\pi_n(i)\to0$, and put $r_n=\lfloor W_n^{1/2}\rfloor$. We omit the $k$ with a gap larger than $r_n$; the other $k\ne0$ have one cluster. We choose the blocks with $\ell=W_n$ and a good number $o$, and omit the $k$ whose cluster is not well placed. By \eqref{eq:place} the omitted mass tends to $0$. Lemma~\ref{lem:blocks} applies with $g=r_n$, and
+\[
+F_{n,x}(\theta)=c_0^{(n)}+\sum_a\phi_a(\theta_a),
+\]
+where the functions $\phi_a\in\cP_d$, which depend on $n$ and $x$, have mean zero, $\sum_a\|\phi_a\|^2\ge\frac\beta2$ for large $n$, and $\max_a\|\phi_a\|^2\le W_n\sup_i\pi_n(i)\to0$. As in the proof of Lemma~\ref{lem:vector} there is $\omega$ with $|\omega|=1$ such that the functions $v_a=\re(\bar\omega\phi_a)$ satisfy $\sigma^2=\sum_a\|v_a\|^2\ge\frac\beta4$. By Lemma~\ref{lem:four} and Lemma~\ref{lem:sums}(a), with $u=\max\{\omega_n,\max_a\|v_a\|\}/\sigma\to0$,
+\[
+\Pb(|F_{n,x}|\le\omega_n)\le\Pb\Bigl(\Bigl|\sum_av_a+\re(\bar\omega c_0^{(n)})\Bigr|\le u\sigma\Bigr)\le C_0K_d^2u\to0
+\]
+uniformly in $x$. This contradicts \eqref{eq:keepF}.
+
+\emph{Case 2b: there are $\pi_0>0$ and positions $i_n$ with $\pi_n(i_n)\ge\pi_0$ for all large $n$.} We pass to a subsequence as in Section~\ref{ss:limits}, and use the notation introduced there. For a digit vector $\kappa$ on $I$ let $c_\kappa^{(n)}$ be the coefficient of $f_n$ that belongs to the digit vector with the digits $\kappa_l$ at the positions $i_n+l$. We may assume that $c_\kappa^{(n)}\to c_\kappa$ for every $\kappa$. Then $\sum_\kappa|c_\kappa|^2\le1$. Let
+\[
+G=\sum_{\kappa\ne0}c_\kappa\chi_\kappa\in L^2_{\Omega_d}.
+\]
+For each $r$ there are finitely many $\kappa$ whose first digit is at the position $0$ and which have no gap larger than $r$, and $\sum|c_\kappa|^2$ over these $\kappa$ is at least $\pi_0-\limsup_nM_n\{k$ has a gap larger than $r\}$. Letting $r\to\infty$ we get $\|G\|_2^2\ge\pi_0$. In particular, $G$ is not constant.
+
+For $A\in\N$ let $\alpha_n(A)$ be the mass $M_n$ of the set of all $k\ne0$ that have a digit in $[i_n-3A,i_n+3A]$, but do not have all digits in $[i_n-A,i_n+A]$. We claim that $\lim_{A\to\infty}\limsup_{n\to\infty}\alpha_n(A)=0$. If such a $k$ has no gap larger than $r$, then its first digit is at a position $i_n+l$ with $A-dr<|l|\le3A+dr$. For fixed $A$ and $r$ this leaves finitely many $\kappa$. So $\limsup_n\alpha_n(A)$ is at most the sum of $|c_\kappa|^2$ over the $\kappa\ne0$ whose first position $l$ satisfies $|l|>A-dr$, plus $\limsup_nM_n\{k$ has a gap larger than $r\}$. This is small if first $r$ and then $A$ is chosen large.
+
+Consequently there are $A_n\to\infty$, growing so slowly that $\alpha_n(A_n)\to0$ and that $\sum|c_\kappa^{(n)}-c_\kappa|^2$ over all $\kappa$ with $\supp\kappa\subset[-A_n,A_n]$ tends to $0$. We omit the $k$ counted in $\alpha_n(A_n)$. Then
+\[
+f_n=c_0^{(n)}+G_n+H_n,
+\]
+where $G_n$ contains the $k\ne0$ with all digits in $[i_n-A_n,i_n+A_n]$ and $H_n$ those without digits in $[i_n-3A_n,i_n+3A_n]$. The law of $G_n$ converges weakly to that of $G$: for fixed $A$ the functions $\sum c_\kappa e((\kappa\cdot N^{(n)})x)$ over all $\kappa\ne0$ with $\supp\kappa\subset[-A,A]$ converge in law, by (L2), to the corresponding partial sum of $G$, and the $L^2$ norm of the difference between $G_n$ and this function has a limit superior of at most $(\sum|c_\kappa|^2)^{1/2}$, where the sum is over the $\kappa$ with $\supp\kappa\not\subset[-A,A]$.
+
+We apply Lemma~\ref{lem:blocks} with the blocks that begin at the positions $1$, $i_n-2A_n$ and $i_n+2A_n$ (the second one is used only if $i_n-2A_n>1$) and with $g=A_n-1$. The digits of the terms of $G_n$ lie in the block that contains $i_n$; let $\theta_a$ be the variable of this block and $P=N^{(n)}_{p_a}$. The digits of the terms of $H_n$ lie in the other blocks. So $F_{n,x}=c_0^{(n)}+\widetilde G_{n,x}(\theta_a)+\widetilde H_{n,x}$, where $\widetilde H_{n,x}$ depends only on the other variables. If $k$ is one of the vectors in $G_n$, then $k\cdot N^{(n)}=q_a(k)P$. Hence $G_n(x)=\widetilde G_{n,0}(Px)$ and $\widetilde G_{n,x}(\theta_a)=\widetilde G_{n,0}(\theta_a+Px)$, and for every $x$ the law of $\widetilde G_{n,x}(\theta_a)$ is the law of $G_n$. By independence and \eqref{eq:keepF} there are $w_n\in\C$ with
+\[
+\mu\{|G_n-w_n|\le\omega_n\}\ge\tfrac m2\qquad\text{for all large }n .
+\]
+Since $\|G_n\|\le1$, the numbers $w_n$ are bounded, and we may assume that $w_n\to w$. For every $\delta>0$ the weak convergence of the laws gives $\nu\{|G-w|\le\delta\}\ge\frac m2$, and so $\nu\{G=w\}\ge\frac m2>0$. The function $G-w$ belongs to $L^2_{\Omega_d}$ and is not $0$, because $G$ is not constant. This contradicts Lemma~\ref{lem:unique}.
+
+So \eqref{eq:psid} holds for $d$, and Theorem~\ref{thm:chain} is proved.\qed
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem{Aud}
+K.~M.~R.~Audenaert, \emph{A norm compression inequality for block partitioned positive semidefinite matrices}, Linear Algebra Appl. \textbf{413} (2006), no.~1, 155--176; arXiv:math/0505680.
+
+\bibitem{Bon}
+A.~Bonami, \emph{\'Etude des coefficients de Fourier des fonctions de $L^p(G)$}, Ann. Inst. Fourier (Grenoble) \textbf{20} (1970), no.~2, 335--402.
+
+\bibitem{CW}
+A.~Carbery and J.~Wright, \emph{Distributional and $L^q$ norm inequalities for polynomials over convex bodies in $\R^n$}, Math. Res. Lett. \textbf{8} (2001), no.~3, 233--248.
+
+\bibitem{CTV}
+K.~P.~Costello, T.~Tao and V.~Vu, \emph{Random symmetric matrices are almost surely nonsingular}, Duke Math. J. \textbf{135} (2006), no.~2, 395--413.
+
+\bibitem{Iv1}
+Curated by Paata Ivanisvili, \emph{On Nazarov's question about unions of two Zygmund spectra}, companion preprint, version~2, 2026.
+
+\bibitem{Iv2}
+Curated by Paata Ivanisvili, \emph{Small values of functions with lacunary spectrum: two counterexamples}, companion preprint, 2026.
+
+\bibitem{Fav}
+S.~Yu.~Favorov, \emph{A generalized Kahane--Khinchin inequality}, Studia Math. \textbf{130} (1998), no.~2, 101--107.
+
+\bibitem{Fou}
+J.~J.~F.~Fournier, \emph{Uniformizable $\Lambda(2)$ sets and uniform integrability}, Colloq. Math. \textbf{51} (1987), no.~1, 119--129.
+
+\bibitem{Hare}
+K.~E.~Hare, \emph{Strict-2-associatedness for thin sets}, Colloq. Math. \textbf{56} (1988), no.~2, 367--381.
+
+\bibitem{HJ}
+R.~A.~Horn and C.~R.~Johnson, \emph{Topics in Matrix Analysis}, Cambridge University Press, Cambridge, 1991.
+
+\bibitem{Kov}
+O.~Kovrizhkin, \emph{The uncertainty principle for relatively dense sets and lacunary spectra}, Harmonic Analysis at Mount Holyoke, Contemp. Math., vol.~320, Amer. Math. Soc., Providence, RI, 2003, pp.~249--257; arXiv:math/0212129.
+
+\bibitem{Kov2}
+O.~Kovrizhkin, \emph{A version of the uncertainty principle for functions with lacunary Fourier transforms}, J. Math. Anal. Appl. \textbf{288} (2003), no.~2, 606--633.
+
+\bibitem{Mik}
+I.~M.~Mikheev, \emph{On lacunary series}, Mat. Sb. (N.S.) \textbf{98(140)} (1975), no.~4, 538--563 (Russian); English transl., Math. USSR-Sb. \textbf{27} (1975), no.~4, 481--502.
+
+\bibitem{N93}
+F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl., St. Petersburg Math. J. \textbf{5} (1994), no.~4, 663--717.
+
+\bibitem{Sar}
+A.~Sartori, \emph{Asymptotic nodal length and log-integrability of toral eigenfunctions}, Comm. Math. Phys. \textbf{402} (2023), no.~2, 1513--1549; arXiv:2101.06985.
+
+\bibitem{ST}
+M.~Saucedo and S.~Tikhonov, \emph{A Logvinenko--Sereda theorem for lacunary spectra}, J. Geom. Anal. \textbf{36} (2026), no.~9, Paper No.~308; arXiv:2603.21950.
+
+\bibitem{Ull}
+D.~C.~Ullrich, \emph{An extension of the Kahane--Khinchine inequality}, Bull. Amer. Math. Soc. (N.S.) \textbf{18} (1988), no.~1, 52--54.
+
+\bibitem{Wei}
+F.~B.~Weissler, \emph{Logarithmic Sobolev inequalities and hypercontractive estimates on the circle}, J. Funct. Anal. \textbf{37} (1980), no.~2, 218--234.
+
+\bibitem{Zel}
+G.~I.~Zelenov, \emph{On distributions of trigonometric polynomials in Gaussian random variables}, Izv. Irkutsk. Gos. Univ. Ser. Mat. \textbf{37} (2021), 77--92.
+
+\bibitem{Zyg}
+A.~Zygmund, \emph{Trigonometric Series}, Vols.~I, II, 2nd ed., Cambridge University Press, New York, 1959.
+
+\end{thebibliography}
+
+\end{document}

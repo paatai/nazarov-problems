@@ -212,3 +212,5 @@ stored in the repository; the book pages consulted for the revision 1 citations 
 company names other than the prescribed acknowledgment line in `main.tex` and publisher names in bibliography entries
 (as in the project's other papers), and no e-mail addresses. Computations ran with at most 2 cores at `nice -n 10`
 under `timeout 600`.
+
+**Acknowledgments (22 December 2026, 21:59 PT).** The earlier acknowledgment sentence is replaced by the standard one. Nothing else changed: the texts of the old and the new PDF were compared word by word. `main.tex` md5 5178cd33309c871fcadc8e74eb570860 (before: 12a446493582d2457513a7a0253985e3), `main.pdf` 16 pages, md5 b785781b80ca75dbaa39bb9c872cc7c3 (before: 7a1818b8d10be502af444d99ed64ae73); four runs, clean log. Checksums further up belong to earlier versions. The paper stays FINAL.

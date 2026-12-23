@@ -1,0 +1,215 @@
+--- a/main.tex	2026-12-22 11:27:51.538101109 +0000
++++ b/main.tex	2026-12-22 11:28:31.470119757 +0000
+@@ -40,7 +40,7 @@
+ \keywords{Projection body, zonoid, fixed point, prism, surface area measure, cone-volume measure, random triangle, Shannon entropy, de Bruijn--Erd\H{o}s theorem}
+ 
+ \begin{abstract}
+-Let $\Pi K$ be the projection body of a convex body $K$. Fish, Nazarov, Ryabogin and Zvavitch pointed out that the description of all fixed points of $\Pi$, up to linear maps, is open. We show that every convex body $K\subset\R^3$ with $\Pi^2K=cK$ for some $c>0$ is either a linear image of a prism $C\times[-1,1]$, where $C=-C$ is a planar convex body, or strictly convex and smooth. In the second case $\Pi K$ is strictly convex and smooth, too, and the surface area measures of $K$ and $\Pi K$ vanish on every great circle and have full support. The result applies to all $K\subset\R^3$ with $\Pi K=TK$, $T\in\GL(3)$. For polytopes this is a theorem of Weil; here nothing is assumed about the faces of $K$. The proof compares two random triangles in the projective plane. A vertex has the same law in both of them, and so has a side; these two laws are the normalised cone-volume measures of $K$ and $\Pi K$. One of the two inequalities that we use is an entropy analogue of the theorem of de Bruijn and Erd\H{o}s on the number of lines determined by $n$ points. For the equation $\Pi K=TK$ we also give a normal form in all dimensions. It remains open whether every strictly convex solution in $\R^3$ is an ellipsoid.
++Let $\Pi K$ be the projection body of a convex body $K$. Fish, Nazarov, Ryabogin and Zvavitch pointed out that the description of all fixed points of $\Pi$, up to linear maps, is open. We show that every convex body $K\subset\R^3$ with $\Pi^2K=cK$ for some $c>0$ is either a linear image of a prism $C\times[-1,1]$, where $C=-C$ is a planar convex body, or strictly convex and smooth. In the second case $\Pi K$ is strictly convex and smooth, too, and the surface area measures of $K$ and $\Pi K$ vanish on every great circle and have full support. The result applies to all $K\subset\R^3$ with $\Pi K=TK$, $T\in\GL(3)$. For polytopes this is a theorem of Weil; here nothing is assumed about the faces of $K$. The proof compares two random triangles in the projective plane. A vertex has the same law in both of them, and so has a side; these two laws are the normalised cone-volume measures of $K$ and $\Pi K$. One of the two inequalities that we use is an entropy analogue of the theorem of de Bruijn and Erd\H{o}s on the number of lines determined by $n$ points. For the equation $\Pi K=TK$ we also give a normal form in all dimensions, and we extend Weil's theorem in all dimensions from polytopes to bodies with purely atomic surface area measure. It remains open whether every strictly convex solution in $\R^3$ is an ellipsoid.
+ \end{abstract}
+ 
+ \maketitle
+@@ -119,6 +119,8 @@
+ \end{enumerate}
+ \end{maincorollary}
+ 
++If the surface area measure is purely atomic, the method works in all dimensions $d\ge3$. Theorem~\ref{thm:alld} in Section~\ref{sec:alld} says that a body $K\subset\R^d$ with $\Pi^2K=cK$ and purely atomic $S_K$ is a linear image of a product of segments and planar convex bodies $C=-C$.
++
+ \subsection{Known results}\label{sec:known}
+ \emph{Polytopes.} Weil \cite{Wei71} proved that a polytope $K\subset\R^d$ is homothetic to $\Pi^2K$ if and only if it is a linear image of a cartesian product of segments and centrally symmetric polygons (as stated in \cite[Section~1]{SZ17}). For $d=3$ these are the prisms over polygons, so Theorem~\ref{thm:main} is known for polytopes. According to Bourgain and Lindenstrauss \cite[Section~1]{BL88}, Weil counts faces: a zonotope with $m$ pairwise non-parallel summands has at least $2m$ facets, and the case of equality is settled by results on arrangements of points and hyperplanes in projective space. They remark that this method does not extend to general convex bodies. For $d=3$ the count is the theorem of de Bruijn and Erd\H{o}s, with the directions of the summands as points and the pairs of opposite facets as lines. We replace it by inequalities for random triangles, which make sense for all measures.
+ 
+@@ -130,15 +132,15 @@
+ 
+ \emph{Intersection bodies.} For the intersection body operator $I$ and $d\ge3$, the equation $I^2K=cK$ holds only for ellipsoids \cite{MSY25}; for related operators see the unrefereed preprint \cite{LT26}. Nothing corresponds to the prisms there.
+ 
+-As far as we know, Theorem~\ref{thm:main} and Corollaries \ref{cor:FP} and \ref{cor:rot} are new. Theorem~\ref{thm:entropy} and Proposition~\ref{prop:normal} are elementary; we have not found them in the literature.
++As far as we know, Theorem~\ref{thm:main}, Corollaries \ref{cor:FP} and \ref{cor:rot} and, for bodies that are not polytopes, Theorem~\ref{thm:alld} are new. Theorem~\ref{thm:entropy} and Proposition~\ref{prop:normal} are elementary; we have not found them in the literature.
+ 
+ \subsection{Idea of the proof}
+ Let $M$ and $N$ be the surface area measures of $K$ and $\Pi K$, considered as measures on the set of points and on the set of lines of the projective plane: a unit vector $v$ stands for the point $\pm v$, and a unit vector $n$ for the line $n^\perp$. The equation $\Pi^2K=cK$ says that $N=\Phi(M)$ and $c^2M=\Phi(N)$, where $\Phi(M)$ is the image of the measure $|v\times w|\,dM(v)\,dM(w)$ under the map that sends two points to the line through them. Choose the three vertices of a triangle at random, with density proportional to $|\det(v_1,v_2,v_3)|$ with respect to $M^3$, and choose the three sides of another triangle at random, with density proportional to $|\det(n_1,n_2,n_3)|$ with respect to $N^3$. The equation implies that a vertex has the same law in both triangles, and so has a side (Lemma~\ref{lem:laws}). Hence every inequality which says that ``sides are more complicated than vertices'', and which holds for all measures $M$, must be an equality for a solution, because it can be applied to $M$ and to $N$.
+ 
+ We use two such inequalities. In the first one (Section~\ref{sec:types}) a point has the value $0$ if it is an atom of $M$, the value $1$ if it is not an atom but lies on a line that carries a positive non-atomic mass, and the value $2$ otherwise; later this number is called the type of the point. The sum of the values of the sides of a random triangle is at least the sum of the values of its vertices. The case of equality leaves three possibilities: $K$ is a prism, or $M$ and $N$ are purely atomic, or $M$ and $N$ charge no line and no point. The second inequality is Theorem~\ref{thm:entropy}. It shows that in the purely atomic case $K$ is a prism (Section~\ref{sec:atomic}); there we have to prove first that the entropies are finite, which is not obvious if there are infinitely many atoms. In the last case the supports of $M$ and $N$ are closed under joining points and intersecting lines, hence they are everything, and strict convexity and smoothness follow (Section~\ref{sec:nocharge}).
+ 
+-\subsection{What stays open}
+-By Theorem~\ref{thm:main}, the solutions of \eqref{eq:P2} in $\R^3$ that remain to be described are strictly convex and smooth. The question is whether all of them are ellipsoids. For \eqref{eq:FP} this is what is left of \cite[Conjecture~1.3]{Iv1} in dimension three; Brauner and Ortega-Moreno \cite[Section~1]{BO25} mention the conjecture that ellipsoids are the only smooth fixed points of $\Pi^2$. The answer is known only for bodies of revolution and near the ball. Our inequalities say nothing in this case: all points have the same value, and there are no atoms. In dimension $d\ge4$ the solutions are known only among polytopes, among bodies of revolution and near the ball. The proof of Theorem~\ref{thm:main} uses the duality between points and lines of the projective plane. Note also that by the formula $\Pi(K_1\times K_2)=|K_2|\,\Pi K_1\times|K_1|\,\Pi K_2$, with $\Pi[-a,a]=[-1,1]$ in dimension one, products of solutions of \eqref{eq:FP} are again solutions; so for $d\ge4$ there are more solutions that are not strictly convex.
++\subsection{What stays open}\label{sec:open}
++By Theorem~\ref{thm:main}, the solutions of \eqref{eq:P2} in $\R^3$ that remain to be described are strictly convex and smooth. The question is whether all of them are ellipsoids. For \eqref{eq:FP} this is what is left of \cite[Conjecture~1.3]{Iv1} in dimension three; Brauner and Ortega-Moreno \cite[Section~1]{BO25} mention the conjecture that ellipsoids are the only smooth fixed points of $\Pi^2$. The answer is known only for bodies of revolution and near the ball. Our inequalities say nothing in this case: all points have the same value, and there are no atoms. In dimension $d\ge4$ the solutions are known only among bodies with purely atomic surface area measure, among bodies of revolution and near the ball. The proof of Theorem~\ref{thm:main} uses the duality between points and lines of the projective plane. Note also that by the formula $\Pi(K_1\times K_2)=|K_2|\,\Pi K_1\times|K_1|\,\Pi K_2$, with $\Pi[-a,a]=[-1,1]$ in dimension one, products of solutions of \eqref{eq:FP} are again solutions; so for $d\ge4$ there are more solutions that are not strictly convex.
+ 
+ \section{Points, lines and two random triangles}\label{sec:prelim}
+ 
+@@ -557,6 +559,175 @@
+ 
+ The prisms $K'=C\times[-t,t]$ with $4t^2=|C|$, which are excluded in the corollary, also satisfy (ii), with $n=2$: by Section~\ref{sec:facts}, $\Pi K'=4t\,R_{\pi/2}K'$ with the axis $\R e_3$, and $R_\pi K'=K'$.
+ 
++\section{Purely atomic solutions in all dimensions}\label{sec:alld}
++
++In this section we extend Proposition~\ref{prop:atomic} to all dimensions.
++
++\begin{theorem}\label{thm:alld}
++Let $d\ge3$, and let $K\subset\R^d$ be a convex body with $\Pi^2K=cK$ for some $c>0$ whose surface area measure is purely atomic. Then $K$ is a linear image of a cartesian product of segments and of planar convex bodies $C=-C$.
++\end{theorem}
++
++For polytopes this is the theorem of Weil \cite{Wei71}. Conversely, segments $[-a,a]$ and planar bodies $C=-C$ satisfy \eqref{eq:FP}, so by the product formula in Section~\ref{sec:open} and Lemma~\ref{lem:FP} all these products satisfy \eqref{eq:P2}.
++
++\subsection{Points and hyperplanes}
++Let $d\ge3$. Now $\cP$ is the set of pairs $\pm v$, $v\in\bS^{d-1}$, and $\cP^*$ is the set of all hyperplanes $h$ through the origin; $h$ is identified with its unit normal $\pm n_h$. The two-dimensional linear subspaces are called \emph{lines}, and $x\vee y$ is the line through the points $x\ne y$. Let $|x_1\wedge\dots\wedge x_k|$ be the $k$-dimensional volume of the parallelepiped spanned by unit vectors that represent $x_1,\dots,x_k$. If $x_1,\dots,x_{d-1}$ are linearly independent, let $[x_1,\dots,x_{d-1}]$ be the hyperplane spanned by them. Then
++\begin{equation}\label{eq:detd}
++|\det(x_1,\dots,x_d)|=|x_1\cdot n_h|\,|x_2\wedge\dots\wedge x_d|,\qquad h=[x_2,\dots,x_d].
++\end{equation}
++For a measure $\mu$ on $\cP$ let $\Phi(\mu)$ be $\frac2{(d-1)!}$ times the image of $|x_1\wedge\dots\wedge x_{d-1}|\,d\mu(x_1)\cdots d\mu(x_{d-1})$ under the map $(x_1,\dots,x_{d-1})\mapsto[x_1,\dots,x_{d-1}]$. With this definition Lemma~\ref{lem:zonoid} holds for measures that are not concentrated on a hyperplane, with the same proof: the two faces of the zonotope $\sum_i[-\frac12a_iw_i,\frac12a_iw_i]$ with the normals $\pm n$ have together the volume $2\sum a_{i_1}\cdots a_{i_{d-1}}|w_{i_1}\wedge\dots\wedge w_{i_{d-1}}|$, where the sum is taken over all sets of $d-1$ indices with $w_{i_1},\dots,w_{i_{d-1}}\perp n$.
++
++Let $K\subset\R^d$ be a convex body with $\Pi^2K=cK$, let $M$ be the image of $S_K$ in $\cP$ and $N$ the image of $S_{\Pi K}$ in $\cP^*$. As in Section~\ref{sec:equation}, $N=\Phi(M)$, $c^{d-1}M=\Phi(N)$, and
++\[
++h_{\Pi K}(u)=\tfrac12\int|u\cdot v|\,dM(v),\qquad c\,h_K(u)=\tfrac12\int|u\cdot n|\,dN(n).
++\]
++Let $m$ and $m'$ be the probability measures proportional to $h_K\,dM$ and $h_{\Pi K}\,dN$. Let $\PP$ be the law of a random $d$-tuple $(X_1,\dots,X_d)$ of points with density proportional to $|\det(x_1,\dots,x_d)|$ with respect to $M^d$, and let $\PP^*$ be the law of a random $d$-tuple $(A_1,\dots,A_d)$ of hyperplanes with density proportional to $|\det(n_{h_1},\dots,n_{h_d})|$ with respect to $N^d$. By \eqref{eq:detd} the pair $(X_1,[X_2,\dots,X_d])$ under $\PP$ and the pair $(A_2\cap\dots\cap A_d,A_1)$ under $\PP^*$ have the same law, proportional to $|x\cdot n_h|\,dM(x)\,dN(h)$. So, as in Lemma~\ref{lem:laws}, we have the following statements for $i=1,\dots,d$.
++\begin{equation}\label{eq:lawsd}
++\begin{gathered}
++\text{Under $\PP$, the point $X_i$ has the law $m$, and the hyperplane $[X_j:j\ne i]$ has the law $m'$.}\\
++\text{Under $\PP^*$, the hyperplane $A_i$ has the law $m'$, and the point $\textstyle\bigcap_{j\ne i}A_j$ has the law $m$.}
++\end{gathered}
++\end{equation}
++As in Section~\ref{sec:equation} there are constants $0<c_1\le C_1$ with
++\begin{equation}\label{eq:boundsd}
++c_1|\det(x_1,\dots,x_d)|\,dm^d\le d\PP\le C_1|\det(x_1,\dots,x_d)|\,dm^d,
++\end{equation}
++and such that the density of $(X_1,\dots,X_{d-1})$ with respect to $m^{d-1}$ lies between $c_1|x_1\wedge\dots\wedge x_{d-1}|$ and $C_1|x_1\wedge\dots\wedge x_{d-1}|$. In particular, for $i\ne j$ and for atoms of $M$, linearly independent in the second inequality,
++\begin{equation}\label{eq:atomsd}
++\begin{gathered}
++\PP(X_i=x,\,X_j=y)\le C_1\,m(\{x\})\,m(\{y\}),\\
++m'(\{[x_1,\dots,x_{d-1}]\})\ge c_1|x_1\wedge\dots\wedge x_{d-1}|\,m(\{x_1\})\cdots m(\{x_{d-1}\}).
++\end{gathered}
++\end{equation}
++The dual statements hold for $\PP^*$, $N$ and $m'$.
++
++We say that a set $P\subset\cP$ is \emph{irreducible} if every line through two different points of $P$ contains a third point of $P$.
++
++\subsection{The entropy inequality}
++
++\begin{proposition}\label{prop:entropyd}
++Let $d\ge3$, let $P\subset\cP$ be a finite or countable set that spans $\R^d$, and let $b_x>0$ for $x\in P$ with $\sum_xb_x<\infty$. Let $(X_1,\dots,X_d)$ be a random $d$-tuple of points of $P$ such that $\PP(X_1=x_1,\dots,X_d=x_d)$ is proportional to $b_{x_1}\cdots b_{x_d}|\det(x_1,\dots,x_d)|$, and let $V=[X_2,\dots,X_d]$. If $\Ent(X_1)<\infty$, then $\Ent(V)\ge\Ent(X_1)$. If moreover $P$ is irreducible, then $\Ent(V)>\Ent(X_1)$.
++\end{proposition}
++
++\begin{proof}
++We use induction on $d$. For $d=3$ the inequality is Theorem~\ref{thm:entropy}. In the case of equality all points of $P$ except one point $x_0$ lie on one line, and a line through $x_0$ and another point of $P$ contains no third point of $P$; so $P$ is not irreducible.
++
++Let $d\ge4$, and suppose that the proposition holds in dimension $d-1$. All entropies below are finite, since $\Ent(X_1,\dots,X_d)\le d\,\Ent(X_1)$. Let $L=X_1\vee X_2$. By \eqref{eq:detd}, $X_1$ and $(X_2,\dots,X_d)$ are independent for given $V$. If $X_1=x$ and $V=h$ are given, then $x\notin h$, and the map $y\mapsto x\vee y$ is injective on $h$. Since the law of $(X_1,\dots,X_d)$ is invariant under permutations, we get
++\[
++\Ent(X_2\,|\,V)=\Ent(X_2\,|\,V,X_1)=\Ent(L\,|\,V,X_1)\le\Ent(L\,|\,X_1)=\Ent(L\,|\,X_2),
++\]
++and therefore
++\begin{equation}\label{eq:stepd}
++\Ent(V)-\Ent(X_1)=\Ent(V)-\Ent(X_2)=\Ent(V\,|\,X_2)-\Ent(X_2\,|\,V)\ge\Ent(V\,|\,X_2)-\Ent(L\,|\,X_2).
++\end{equation}
++Fix $x\in P$. For $y\in P\setminus\{x\}$ let $\pi(y)$ be the orthogonal projection of the unit vector $y$ to $x^\perp$ and $\bar y=\pm\pi(y)/|\pi(y)|$. The set $\bar P$ of all points $\bar y$ spans $x^\perp$. For $p\in\bar P$ let $\bar b_p$ be the sum of $b_y|\pi(y)|$ over all $y$ with $\bar y=p$. Since $|\det(y_1,x,y_3,\dots,y_d)|$ is the absolute value of the determinant of $\pi(y_1),\pi(y_3),\dots,\pi(y_d)$ in $x^\perp$, the $(d-1)$-tuple $(\bar X_1,\bar X_3,\dots,\bar X_d)$ has for given $X_2=x$ the law of the proposition for the set $\bar P$ and the weights $\bar b_p$ in $x^\perp$. For given $X_2=x$ the line $L$ and the point $\bar X_1$ determine each other, and so do $V$ and the hyperplane $[\bar X_3,\dots,\bar X_d]$ of $x^\perp$. So by the induction hypothesis $\Ent(V\,|\,X_2=x)\ge\Ent(L\,|\,X_2=x)$, and \eqref{eq:stepd} gives $\Ent(V)\ge\Ent(X_1)$.
++
++Let $P$ be irreducible. Then $\bar P$ is irreducible: if $\bar y\ne\bar z$, then $x$, $y$, $z$ are linearly independent, so $\pi$ is injective on $y\vee z$; and if $u\in P$ is a third point on $y\vee z$, then $\bar u$ is a third point on $\bar y\vee\bar z$. So $\Ent(V\,|\,X_2=x)>\Ent(L\,|\,X_2=x)$ for all $x\in P$, and $\Ent(V)>\Ent(X_1)$.
++\end{proof}
++
++\subsection{Decomposition}
++From now on let $K$ be as in Theorem~\ref{thm:alld}. Then $M$ and $N=\Phi(M)$ are purely atomic. Let $P$ and $\cL$ be the sets of the atoms of $M$ and $N$. The set $P$ and the set of the normals of the hyperplanes in $\cL$ span $\R^d$. By \eqref{eq:atomsd} and its dual,
++\begin{equation}\label{eq:closedd}
++[x_1,\dots,x_{d-1}]\in\cL,\qquad h_1\cap\dots\cap h_{d-1}\in P
++\end{equation}
++for linearly independent $x_1,\dots,x_{d-1}\in P$ and for $h_1,\dots,h_{d-1}\in\cL$ with linearly independent normals. We also have
++\begin{equation}\label{eq:modular}
++(x\vee y)\cap h\in P\qquad\text{for all }x\ne y\text{ in }P\text{ and }h\in\cL\text{ with }x\vee y\not\subset h .
++\end{equation}
++To see this, complete $x,y$ by $z_3,\dots,z_d\in P$ to a basis of $\R^d$, and let $h_i\in\cL$ be the hyperplane spanned by all basis vectors except $z_i$. Then $x\vee y=h_3\cap\dots\cap h_d$. Since $x\vee y\not\subset h$, the normals of $h_3,\dots,h_d,h$ are linearly independent, and \eqref{eq:closedd} applies.
++
++\begin{lemma}\label{lem:decomp}
++There are linear subspaces $E_1,\dots,E_k$ with $\R^d=E_1\oplus\dots\oplus E_k$ such that $P\subset E_1\cup\dots\cup E_k$ and all sets $P\cap E_i$ are irreducible.
++\end{lemma}
++
++\begin{proof}
++For $x,y\in P$ we write $x\sim y$ if $x=y$ or if $x\vee y$ contains a third point of $P$. We show that this is an equivalence relation. Let $x\sim y$ and $y\sim z$ with three different points. If $z\in x\vee y$, then $x\sim z$. Otherwise $x,y,z$ are linearly independent, and with suitable representing vectors $P$ contains points $u=x+ay$ and $v=z+by$ with $a,b\ne0$. Complete $x,y,z$ by points of $P$ to a basis of $\R^d$, and let $h\in\cL$ be spanned by all basis vectors except $y$. Then $u\notin h$, and by \eqref{eq:modular} the point $(u\vee v)\cap h$ belongs to $P$. It is represented by $bu-av=bx-az$, so it is a third point on $x\vee z$, and $x\sim z$.
++
++Let $B\subset P$ be a basis of $\R^d$. Let $p\in P\setminus B$ and $p=\sum_{b\in S}c_bb$ with $S\subset B$ and $c_b\ne0$ for $b\in S$; then $S$ has at least two elements. Let $b\in S$ and let $h\in\cL$ be the hyperplane spanned by $B\setminus\{b\}$. Then $p,b\notin h$, and by \eqref{eq:modular} the point $(p\vee b)\cap h$, which is represented by $p-c_bb\ne0$, belongs to $P$. Hence $p\sim b$ for all $b\in S$. So every equivalence class $Q$ lies in the span of $B\cap Q$. There are finitely many classes $Q_1,\dots,Q_k$, and the spaces $E_i=\operatorname{span}Q_i=\operatorname{span}(B\cap Q_i)$ satisfy $\R^d=E_1\oplus\dots\oplus E_k$. A point of $P\cap E_i$ is equivalent to an element of $B\cap Q_i$, so $P\cap E_i=Q_i$. By the definition of $\sim$ this set is irreducible.
++\end{proof}
++
++\begin{lemma}\label{lem:split}
++Let $E_1,\dots,E_k$ be as in Lemma~\ref{lem:decomp} and $r_i=\dim E_i$. Then $K=A(K_1\times\dots\times K_k)$ with $A\in\GL(d)$ and convex bodies $K_i=-K_i\subset\R^{r_i}$ that satisfy $\Pi^2K_i=c_iK_i$ with $c_i>0$. If $r_i\ge2$, then $S_{K_i}$ is purely atomic, and the set of its atoms is irreducible.
++\end{lemma}
++
++\begin{proof}
++The outer normals of $AK$ are the vectors $A^{-t}n/|A^{-t}n|$, where $n$ is a normal of $K$ at the corresponding point. Linear maps preserve irreducibility. So we may replace $K$ by a linear image, which changes only the constant $c$, and assume that the $E_i$ are the coordinate subspaces of $\R^{r_1}\times\dots\times\R^{r_k}$. The restriction $\rho_i$ of $S_K$ to the unit sphere of $E_i$ is not concentrated on a proper subspace of $E_i$, because $S_K$ is not concentrated on a hyperplane. If $r_i\ge2$, let $C_i=-C_i\subset E_i$ be the convex body with $S_{C_i}=\rho_i$ and put $\beta_i=1$. If $r_i=1$, let $C_i=[-1,1]$, and let $\beta_i$ be the mass of $\rho_i$ at each of the two unit vectors; so $\rho_i=\beta_iS_{C_i}$. For $s_1,\dots,s_k>0$ the measure $S_{s_1C_1\times\dots\times s_kC_k}$ is the sum of the measures
++\[
++\Bigl(\prod_{j\ne i}s_j^{r_j}|C_j|\Bigr)s_i^{r_i-1}S_{C_i}=\frac{\tau}{s_i|C_i|}\,S_{C_i},\qquad\tau=\prod_js_j^{r_j}|C_j| .
++\]
++We want $s_i=\tau/(\beta_i|C_i|)$ for all $i$. With these $s_i$ the definition of $\tau$ becomes $\tau=\kappa\tau^d$ with a constant $\kappa>0$, and this has a solution $\tau>0$. Then $S_{s_1C_1\times\dots\times s_kC_k}=S_K$, and $K=s_1C_1\times\dots\times s_kC_k$ by (F2). Let $K_i=s_iC_i$. By the product formula, $\Pi^2K$ is a product of positive multiples of the bodies $\Pi^2K_i$. As it is equal to $cK$, we get $\Pi^2K_i=c_iK_i$. If $r_i\ge2$, then $S_{K_i}$ is a multiple of $\rho_i$, and its atoms are the points of $P\cap E_i$.
++\end{proof}
++
++\begin{remark}\label{rem:weil}
++If $K$ is a polytope, then $P$ is finite. By the theorem of Sylvester and Gallai, which is also proved in \cite{dBE48}, a finite irreducible set is contained in a line. So $r_i\le2$ for all $i$, and Lemmas \ref{lem:decomp} and \ref{lem:split} give a short proof of Weil's theorem in all dimensions. The rest of this section is needed for infinite sets $P$.
++\end{remark}
++
++\subsection{Finite entropies}
++
++\begin{lemma}\label{lem:finited}
++If $P$ is irreducible, then the entropies of $m$ and $m'$ are finite.
++\end{lemma}
++
++\begin{proof}
++We follow the proof of Lemma~\ref{lem:finite} and use its notation $\alpha$, $\gamma$, $t_n$, $A(n)$, $B(n)$ and $C$. By \eqref{eq:atomsd} and its dual,
++\begin{equation}\label{eq:agd}
++\begin{gathered}
++\gamma([x_1,\dots,x_{d-1}])\le\sum_i\alpha(x_i)+\log\frac1{|x_1\wedge\dots\wedge x_{d-1}|}+C,\\
++\alpha(h_1\cap\dots\cap h_{d-1})\le\sum_i\gamma(h_i)+\log\frac1{|n_{h_1}\wedge\dots\wedge n_{h_{d-1}}|}+C .
++\end{gathered}
++\end{equation}
++The logarithms of $1/|X_1\wedge\dots\wedge X_{d-1}|$ and of $1/|\det(X_1,\dots,X_d)|$ have finite expectations under $\PP$, and dually for $\PP^*$.
++
++\emph{Step 1.} By \eqref{eq:lawsd} and \eqref{eq:agd}, $B(n)\le(d-1)A(n)+C$ and $A(n)\le(d-1)B(n)+C$.
++
++\emph{Step 2.} Let $\cF\subset\cL$ be a finite set with $(d-1)^2(d-2)C_1\,m'(\cL\setminus\cF)\le\frac14$. Let $\Lambda$ be the finite set of all lines that are intersections of $d-2$ hyperplanes of $\cF$ with linearly independent normals, and let $P_\Lambda$ be the set of all points of $P$ on the lines of $\Lambda$. If $A_1\cap\dots\cap A_{d-1}\notin P_\Lambda$, then at least two of the hyperplanes $A_1,\dots,A_{d-1}$ are not in $\cF$. So by \eqref{eq:lawsd}, \eqref{eq:agd}, the dual of \eqref{eq:atomsd} and Step~1
++\begin{align*}
++\sum_{x\in P\setminus P_\Lambda}m(\{x\})\,t_n(\alpha(x))&\le\sum_{i=1}^{d-1}\ \sum_{j\le d-1,\,j\ne i}\EE^*\bigl[t_n(\gamma(A_i));\,A_j\notin\cF\bigr]+C\\
++&\le(d-1)(d-2)C_1\,m'(\cL\setminus\cF)\,B(n)+C\le\tfrac14A(n)+C,
++\end{align*}
++and hence
++\begin{equation}\label{eq:maind}
++\sum_{x\in P_\Lambda}m(\{x\})\,t_n(\alpha(x))\ge\tfrac34A(n)-C .
++\end{equation}
++
++\emph{Step 3.} Let $L\in\Lambda$. There are two points of $P$ on $L$: complete the normals of $d-2$ hyperplanes of $\cF$ with the intersection $L$ by the normals of two hyperplanes $k,k'\in\cL$ to a basis of $\R^d$; the points $L\cap k$ and $L\cap k'$ are in $P$ by \eqref{eq:closedd}, and they are different, because the intersection of all $d$ hyperplanes is $\{0\}$. The function
++\[
++F_L(x)=\int_{x_2,\dots,x_d\notin L}|\det(x,x_2,\dots,x_d)|\,dm(x_2)\cdots dm(x_d)
++\]
++is continuous on the compact set of the points $x\in L$. Suppose that $F_L(x)=0$. Then $x$ and $P\setminus L$ lie in a hyperplane $h$. As $P$ spans $\R^d$, we have $L\not\subset h$ and $L\cap h=\{x\}$, and there is a point $z\in P\setminus L$. Let $y\ne x$ be a point of $P$ on $L$. As $P$ is irreducible, $y\vee z$ contains a third point of $P$. This point is neither on $L$ nor in $h$, which contradicts $P\subset L\cup h$. So $F_L>0$, and by \eqref{eq:boundsd} there is $\delta\in(0,1]$ such that
++\[
++\PP(X_2,\dots,X_d\notin L\mid X_1=x)\ge2\delta\qquad\text{for all }L\in\Lambda\text{ and }x\in P\cap L .
++\]
++
++\emph{Step 4: $B(n)\ge(1+\frac\delta2)A(n)-C$.} Let $G\subset P$ be a finite set with $8(d-1)C_1\,m(P\setminus G)\le\delta$. By \eqref{eq:atomsd}, for all $x\in P$,
++\begin{equation}\label{eq:Gd}
++\PP(X_j\notin G\text{ for some }j\ge2\mid X_1=x)\le\tfrac\delta8 .
++\end{equation}
++Let $H_i=[X_j:j\ne i]$, let $U$ be the event $\{X_1\notin G,\ X_2,\dots,X_d\in G\}$ and $W=\sum_{i=2}^dt_n(\gamma(H_i))$. The $d$ events that we obtain from $U$ by exchanging $X_1$ with $X_i$, $i=1,\dots,d$, are disjoint. So by \eqref{eq:lawsd} and symmetry $d\,B(n)=\EE\sum_{i=1}^dt_n(\gamma(H_i))\ge d\,\EE[1_UW]$.
++
++Let $x_1^*,\dots,x_d^*$ be the dual basis of unit vectors that represent $X_1,\dots,X_d$, and let $D=|\det(X_1,\dots,X_d)|$. Then $n_{H_i}=\pm x_i^*/|x_i^*|$, $|x_i^*|\le1/D$ and $|x_2^*\wedge\dots\wedge x_d^*|=1/D$, so $|n_{H_2}\wedge\dots\wedge n_{H_d}|\ge D^{d-2}$. As $X_1=H_2\cap\dots\cap H_d$, \eqref{eq:agd} gives
++\begin{equation}\label{eq:W1d}
++W\ge t_n(\alpha(X_1))-(d-2)\log\frac1D-C .
++\end{equation}
++
++For every $x\in P_\Lambda$ choose a line $L(x)\in\Lambda$ through $x$, and let $U'\subset U$ be the event that $X_1\in P_\Lambda$ and $X_2,\dots,X_d\notin L(X_1)$. On $U'$ let $L=L(X_1)$, and let $e\in L$ be a unit vector orthogonal to $X_1$, $e=\sum_jc_jX_j$. For $i\ge2$ we have $L\not\subset H_i$ if and only if $c_i\ne0$. There are at least two such $i$: since $e\notin\R X_1$, there is one, and if there were only one, then $X_i\in L$. Let $i\ge2$ and $L\not\subset H_i$. For every line of $\Lambda$ we fix $d-2$ hyperplanes $k_1,\dots,k_{d-2}\in\cF$ with independent normals and this intersection. Then $X_1=k_1\cap\dots\cap k_{d-2}\cap H_i$. As the normals of the $k_j$ span $L^\perp$ and $n_{H_i}\perp X_1$,
++\[
++|n_{k_1}\wedge\dots\wedge n_{k_{d-2}}\wedge n_{H_i}|=|n_{k_1}\wedge\dots\wedge n_{k_{d-2}}|\,|n_{H_i}\cdot e|,\qquad|n_{H_i}\cdot e|\ge|\det(e,X_1,(X_j)_{j\ne1,i})| ;
++\]
++the inequality follows from \eqref{eq:detd}. The last determinant is not $0$, since $L\not\subset H_i$. Its absolute value depends only on $L$ and on the points $X_j$, $j\ne1,i$, because $e$ and $X_1$ form an orthonormal basis of $L$. Since $\Lambda$ and $G$ are finite, it is bounded from below by a positive constant. So \eqref{eq:agd} gives $\alpha(X_1)\le\gamma(H_i)+C$ for at least two indices $i\ge2$, and
++\begin{equation}\label{eq:W2d}
++W\ge2t_n(\alpha(X_1))-C\qquad\text{on }U'.
++\end{equation}
++Exactly as in Step~4 of the proof of Lemma~\ref{lem:finite}, \eqref{eq:W1d} on $U\setminus U'$, \eqref{eq:W2d} on $U'$, \eqref{eq:maind}, \eqref{eq:Gd} and Step~3 give
++\[
++B(n)\ge\bigl(1-\tfrac\delta8\bigr)A(n)+\tfrac34\delta A(n)-C\ge\bigl(1+\tfrac\delta2\bigr)A(n)-C .
++\]
++
++\emph{Step 5.} The part of Step~4 without $U'$ holds with points and hyperplanes exchanged and gives $A(n)\ge(1-\frac\delta8)B(n)-C$. As in Lemma~\ref{lem:finite}, $A(n)$ and $B(n)$ are bounded.
++\end{proof}
++
++\subsection{Proof of Theorem~\ref{thm:alld}}
++By Lemma~\ref{lem:split} it is enough to show that $r_i\le2$ for all $i$. Suppose that $r_i\ge3$ for some $i$. We replace $K$ by $K_i$ and $d$ by $r_i$. So we have a convex body $K\subset\R^d$, $d\ge3$, that satisfies \eqref{eq:P2}, and $S_K$ is purely atomic with an irreducible set $P$ of atoms. By Lemma~\ref{lem:finited} the entropies $\Ent(m)$ and $\Ent(m')$ are finite. We apply Proposition~\ref{prop:entropyd} to the set $P$ with the weights $M(\{x\})$. By \eqref{eq:lawsd} it gives $\Ent(m')>\Ent(m)$. Then we apply it to the set of the normals of the hyperplanes in $\cL$ with the weights $N(\{h\})$. The hyperplane spanned by the normals of $A_2,\dots,A_d$ is the orthogonal complement of the point $A_2\cap\dots\cap A_d$. So \eqref{eq:lawsd} gives $\Ent(m)\ge\Ent(m')$, a contradiction.\qed
++
+ \subsection*{Acknowledgments}
+ The proofs in this paper were generated using Grok Bot using Grok Build.
+ 

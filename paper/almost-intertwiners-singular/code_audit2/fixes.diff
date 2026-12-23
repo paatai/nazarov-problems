@@ -1,0 +1,102 @@
+--- a/main.tex	2026-12-22 00:56:22.047346220 +0000
++++ b/main.tex	2026-12-22 00:56:22.047346220 +0000
+@@ -65,13 +65,13 @@
+ \end{equation}
+ In this paper all limits of operators are taken in the weak operator topology, unless we say otherwise. If $A_N^+(X)$ converges as $N\to\infty$, the limit is called the averaged wave operator of the future; the limit of $A_N^-(X)$, if it exists, is the averaged wave operator of the past. On the singular spectrum the averaging cannot be omitted: if $H_1$ and $H_2$ have dimension one, then $U_2^{-n}XU_1^n=\omega^nX$ with a number $\omega$ of modulus one. Since $\|U_2^{-1}A_N^\pm(X)U_1-A_N^\pm(X)\|\le2\|X\|/N$, every limit point $W$ of the averages satisfies $WU_1=U_2W$. So the averaged wave operators, if they exist, are exact intertwiners.
+ 
+-Let $U_1$ and $U_2$ be singular and let $K$ have finite rank. If $\rank K\le1$, then both averaged wave operators exist and are equal. This is due to Kapustin \cite{K05}, \cite[Theorem~7.1]{K11}; in Appendix~\ref{s:rankone} we give a short proof. If $\rank K=2$, they need not exist: for every unitary operator $U_1$ with a singular continuous spectral measure there is a unitary operator $U_2$, a perturbation of $U_1$ of rank two, such that the averages of $U_2^nU_1^{-n}$ do not converge (Kapustin \cite[Main Theorem]{K12}; see \cite[p.~2]{BK}). But in this case the averages of the past and of the future still have the same behaviour.
++Let $U_1$ and $U_2$ be singular and let $K$ have finite rank. If $\rank K\le1$, then both averaged wave operators exist and are equal. The existence is due to Kapustin \cite{K05}, \cite[Theorem~7.1]{K11}, and the equality is contained in Theorem~\ref{thm:Be} below; in Appendix~\ref{s:rankone} we give a short proof of both. If $\rank K=2$, they need not exist: for every unitary operator $U_1$ with a singular continuous spectral measure there is a unitary operator $U_2$, a perturbation of $U_1$ of rank two, such that the averages of $U_2^nU_1^{-n}$ do not converge (Kapustin \cite[Main Theorem]{K12}; see \cite[p.~2]{BK}). But in this case the averages of the past and of the future still have the same behaviour.
+ 
+ \begin{quoted}[Bessonov {\cite[Theorem~1]{Be}}]\label{thm:Be}
+ If $U_1$, $U_2$ are singular and $\rank K\le2$, then $A_N^-(X)-A_N^+(X)\to0$ in the weak operator topology.
+ \end{quoted}
+ 
+-Bessonov's theorem covers a class of summation methods that contains the Ces\`aro means and the Abel means. It confirms a special case of a conjecture of Kapustin. In \cite[Conjecture~1.2]{K11} it is stated for the case $U_1=U_2$, for commutators of finite rank or of trace class, and for the Abel means. We quote the version of \cite[p.~2]{BK}. (We use the numbering and the page numbers of the arXiv versions of \cite{Be} and \cite{BK}, and the numbering of the Russian originals of \cite{K11} and \cite{K12}.)
++Bessonov's theorem covers a class of summation methods that contains the Ces\`aro means and the Abel means. It confirms a special case of a conjecture of Kapustin. In \cite[Conjecture~1.2]{K11} the conjecture is stated for the case $U_1=U_2$, for commutators of finite rank or of trace class, and for the Abel means. We quote the version of \cite[p.~2]{BK}. (We use the numbering and the page numbers of the arXiv versions of \cite{Be} and \cite{BK}, and those of the Russian originals of \cite{K11} and \cite{K12}.)
+ 
+ \begin{conjecture}
+ Assume that $U_1$, $U_2$ are unitary operators, whose spectral measures are singular with respect to the Lebesgue measure, and the commutator $K=XU_1-U_2X$ has finite rank. Then the Ces\`aro means of the sequence
+@@ -133,7 +133,7 @@
+ \subsection{The idea of the proof}\label{ss:idea}
+ \emph{One scale.} Let $D$ be a finite set of real numbers and let $\kappa$ be a function on $D\times D$ that vanishes on the diagonal. For a small number $\ell>0$ let $\mu$ consist of equal masses at the points $z_a=e^{i\ell a}$, $a\in D$. Let $X$ be the operator with the kernel $\kappa(a,b)/(z_a-z_b)$, where $a$ is the input variable. Then $XU-UX$ has the kernel $\kappa(a,b)$, and $X$ is close to $-i\ell^{-1}M$, where $M(a,b)=\kappa(a,b)/(a-b)$. The kernel of $U^{-n}XU^n$ is the kernel of $X$ multiplied by $(z_a/z_b)^n=e^{in\ell(a-b)}$. So for $n=x/\ell$ the number $(U^{-n}XU^n1,1)$ is close to $-i\ell^{-1}e(x)$, where $e(x)$ is the mean of $M(a,b)e^{ix(a-b)}$ over $D\times D$. The future corresponds to $x>0$ and the past to $x<0$. For commutators of rank two we may think of an antisymmetric function $\kappa$, by \eqref{eq:anti}. Then $M$ is symmetric and $e$ is even, so that past and future contribute equally. In rank three there are functions $\kappa$ for which $e$ is not even.
+ 
+-The role of the symmetry can also be seen from a formula of Bessonov \cite[Lemmas~4 and~5]{Be}. If $XU-UX$ has a bounded kernel $\kappa(z,z')$, then up to an operator of norm at most $2\|X\|/N$ the difference $A_N^-(X)-A_N^+(X)$ is the integral operator with the kernel $-\bar z\mathcal F_N(z/z')\kappa(z,z')$, where $\mathcal F_N(e^{it})=\frac1N(\sin\frac{Nt}2/\sin\frac t2)^2$ is the Fej\'er kernel. So its limit points are determined by the mean values of $\kappa$ near the diagonal. If $\mu$ is singular and $XU-UX$ has finite rank, then $\kappa$ vanishes on the diagonal \cite[Theorem~6.1]{K11}. If $\kappa$ is also antisymmetric, then the mean values near the diagonal tend to zero. In rank three this need not be the case.
++The role of the symmetry can also be seen from a formula of Bessonov \cite[Lemmas~4 and~5]{Be}. If $XU-UX$ has a bounded kernel $\kappa(z,z')$, then up to an operator of norm at most $2\|X\|/N$ the difference $A_N^-(X)-A_N^+(X)$ is the integral operator with the kernel $-\bar z\mathcal F_N(z/z')\kappa(z,z')$, where $\mathcal F_N(e^{it})=\frac1N(\sin\frac{Nt}2/\sin\frac t2)^2$ is the Fej\'er kernel. So its limit points are determined by the mean values of $\kappa$ near the diagonal. If $\mu$ is singular and $XU-UX$ has finite rank, so that $\kappa(z,z')=\sum_ku_k(z)v_k(z')$ is a finite sum, then $\kappa$ vanishes on the diagonal: $\sum_ku_kv_k=0$ $\mu$-almost everywhere \cite[Theorem~6.1]{K11}. If $\kappa$ is also antisymmetric, then the mean values near the diagonal tend to zero. In rank three this need not be the case.
+ 
+ \emph{Many scales.} On a finite set the averages of the past and of the future have the same limit as $N\to\infty$, for every function $\kappa$. To obtain a singular measure without atoms and an effect that persists we use a sequence of scales $\ell_1,\ell_2,\dots$ that decreases very fast, and we place a copy of $D$ on every scale. The averages up to the time $N=\rho/\ell_j$ see only the $j$th scale: the coarser scales have been averaged out, and on the finer scales the phases are still almost constant. Two things have to be arranged. First, the sum of the operators that belong to the single scales has to be bounded, although their norms do not decrease. This is the case if all row and column sums of $M$ vanish. Then the operators of different scales act between martingale differences of different levels, and they are orthogonal to each other. Second, the commutator must have rank three on the whole space and not only on every scale. For this we add up the functions that define $\kappa$ over all scales, and we correct one of them in such a way that the interaction between the scales cancels. This is the content of Theorem~\ref{thm:glue}.
+ 
+@@ -143,11 +143,11 @@
+ We do not know the answers to the following questions.
+ \begin{enumerate}
+ \item Does every singular measure $\mu$ without atoms admit a bounded operator $X$ on $L^2(\mu)$ with $\rank(XU-UX)=3$ for which the Ces\`aro means of \eqref{eq:seq} do not tend to zero? The theorem of Kapustin \cite{K12} quoted above, about the divergence of the averages in rank two, holds for every operator $U_1$ with a singular continuous spectral measure.
+-\item Can both averaged wave operators exist and be different, if $U_1$, $U_2$ are singular and $K$ has finite rank?
++\item Can both averaged wave operators exist and be different, if $U_1$, $U_2$ are singular and $K$ has finite rank? Kapustin \cite[p.~50]{K11} expected that they are equal whenever both exist.
+ \item Does Theorem~\ref{thm:onesided} hold for $r=3$?
+-\item A Rajchman measure is a measure on $\T$ whose Fourier coefficients tend to zero. Let $U_1$, $U_2$ be singular, let $K$ have finite rank, and suppose that the spectral measure of $U_1$ is absolutely continuous with respect to a Rajchman measure. Bessonov and Kapustin \cite[p.~4]{BK} expect that then the sequence \eqref{eq:seq} itself tends to zero, without averaging. Is this true, or is it true at least with averaging?
++\item A Rajchman measure is a measure on $\T$ whose Fourier coefficients tend to zero. Let $U_1$, $U_2$ be singular, let $K$ have finite rank, and suppose that the spectral measure of $U_1$ is absolutely continuous with respect to a Rajchman measure. Bessonov and Kapustin \cite[p.~4]{BK} expect that then the sequence \eqref{eq:seq} itself tends to zero, without averaging. Is this true, or is it true at least with averaging? The measure $\mu$ in our proof of Theorem~\ref{thm:main} is not a Rajchman measure: for $n_j=12N_1N_2\cdots N_j$ the numbers $n_j\ell_k$ with $k\le j$ are multiples of $2\pi$, and $n_j\sum_{k>j}\ell_k\to0$, so that $\int z^{n_j}\,d\mu\to1$.
+ \end{enumerate}
+-Our results are negative. They do not describe the operators $X$ for which $K$ has a given rank $r\ge2$, and in this sense the question of Nazarov and Volberg remains open.
++Our results are negative. They do not describe the operators $X$ for which $K$ has a given rank $r\ge2$, and in this sense the question of Nazarov and Volberg remains open. For rank two Kapustin \cite{K13} studied the averaged wave operators by means of truncated Toeplitz operators. He also proved that an operator $K\in\fS_2$ on $L^2(\mu)$ with the kernel $k$ has the form $XU-UX$ with a bounded operator $X$ if and only if the integral operators with the kernels $(\bar\xi-\bar z)(|\xi-z|^2+\eps^2)^{-1}k(\xi,z)$ are bounded uniformly in $\eps>0$ \cite[Theorem~1.1]{K15}.
+ 
+ \subsection{Notation}
+ The scalar product $(\cdot,\cdot)$ is linear in the first variable. The first variable of a kernel is the input variable: the operator with the kernel $k$ maps $f$ to $\int k(\xi,\cdot)f(\xi)\,d\mu(\xi)$. We write $\N=\{1,2,\dots\}$.
+@@ -582,7 +582,7 @@
+ \appendix
+ \section{Commutators of rank one}\label{s:rankone}
+ 
+-Nazarov and Volberg stressed the case of rank one. In this case the structure of $X$ is known. Kapustin \cite{K05} proved that a bounded operator from $L^2(\mu)$ to $L^2(\nu)$ whose commutator with the multiplication by the independent variable has rank one is the sum of a multiplication operator and a Cauchy transform, understood in the sense of angular boundary values. The singularity in part (a) of the following proposition is the case of one term in \cite[Theorem~6.1]{K11}. The convergence in part (c) is \cite[Theorem~7.1]{K11}, which is deduced there from the case of mutually singular spectral measures \cite[Theorem~5.1]{K11}. The block form in part (b) is an immediate consequence of (a). We include a short proof, which does not use boundary values and does not assume that the spectra are simple.
++Nazarov and Volberg stressed the case of rank one. In this case the structure of $X$ is known. Kapustin \cite{K05} proved that a bounded operator from $L^2(\mu)$ to $L^2(\nu)$ whose commutator with the multiplication by the independent variable has rank one is the sum of a multiplication operator and a Cauchy transform, understood in the sense of angular boundary values. The mutual singularity in part (a) of the following proposition is assertion~4) of the main theorem of \cite{K05}; it is also the case of one term in \cite[Theorem~6.1]{K11}. The convergence in part (c) is \cite[Theorem~7.1]{K11}, which is deduced there from the case of mutually singular spectral measures \cite[Theorem~5.1]{K11}. In that case the averages tend to zero for every bounded operator $X$ \cite[Lemma~5.1]{K13}, and our proof of (c) uses the argument of that lemma. The block form in part (b) is an immediate consequence of (a). We include a short proof, which does not use boundary values and does not assume that the spectra are simple.
+ 
+ \begin{proposition}\label{prop:rankone}
+ Let $U_1$, $U_2$ be unitary operators on separable Hilbert spaces $H_1$, $H_2$ with spectral measures $E_1$, $E_2$, and suppose that at least one of them is singular. Let $X\colon H_1\to H_2$ be bounded and
+@@ -601,7 +601,7 @@
+ \end{enumerate}
+ \end{proposition}
+ 
+-So $X$ is the sum of an exact intertwiner and a two-weight Cauchy transform between mutually singular measures. This is the relation to the two-weight Hilbert transform that was noted in \cite{NV}. The pairs of measures for which the Hilbert transform is bounded were characterized by Lacey, Sawyer, Shen and Uriarte-Tuero \cite{LSSU}, Lacey \cite{L} and Hyt\"onen \cite{Hy}.
++So $X$ is the sum of an exact intertwiner and a two-weight Cauchy transform between mutually singular measures. This is the relation to the two-weight Hilbert transform that was noted in \cite{NV}. The pairs of measures for which the Hilbert transform is bounded were characterized by Lacey, Sawyer, Shen and Uriarte-Tuero \cite{LSSU}, Lacey \cite{L} and Hyt\"onen \cite{Hy}. The operator $X$ can be unitary: if $U_1$ and $U_2$ are singular unitary operators with simple spectrum, if their spectral measures are mutually singular, and if the spectrum of each of them is $\T$, then $XU_1-U_2X$ has rank one for some unitary operator $X$, by a theorem of Poltoratski \cite[Theorem~1]{P}. In this case $W=0$. Bounded operators that intertwine a singular unitary operator with a rank-one perturbation of another one were studied by Gamal' \cite{G} in terms of multipliers between model spaces.
+ 
+ \begin{proof}
+ (a) Let $z_0$ be the centre of $I$. Then $\|(U_k-z_0)E_k(I)\|\le|I|/2$ for $k=1,2$. Hence
+@@ -644,6 +644,9 @@
+ \bibitem{BK}
+ R.~Bessonov and V.~Kapustin, \emph{Averaged wave operators and complex-symmetric operators}, Complex Anal. Oper. Theory \textbf{10} (2016), no.~6, 1213--1226; arXiv:1504.03820.
+ 
++\bibitem{G}
++M.~F.~Gamal', \emph{One-dimensional perturbations of unitaries that are quasiaffine transforms of singular unitaries, and multipliers between model spaces}, Studia Math. \textbf{251} (2020), no.~1, 1--29; arXiv:1709.02981.
++
+ \bibitem{H}
+ G.~H.~Hardy, \emph{Divergent Series}, Clarendon Press, Oxford, 1949.
+ 
+@@ -651,13 +654,19 @@
+ T.~P.~Hyt\"onen, \emph{The two-weight inequality for the Hilbert transform with general measures}, Proc. Lond. Math. Soc. (3) \textbf{117} (2018), no.~3, 483--526; arXiv:1312.0843.
+ 
+ \bibitem{K05}
+-V.~V.~Kapustin, \emph{Boundary values of Cauchy-type integrals}, Algebra i Analiz \textbf{16} (2004), no.~4, 114--131 (Russian); English transl., St. Petersburg Math. J. \textbf{16} (2005), no.~4, 691--702.
++V.~V.~Kapustin, \emph{Boundary values of Cauchy type integrals}, Algebra i Analiz \textbf{16} (2004), no.~4, 114--131 (Russian); English transl., St. Petersburg Math. J. \textbf{16} (2005), no.~4, 691--702.
+ 
+ \bibitem{K11}
+ V.~V.~Kapustin, \emph{On wave operators on the singular spectrum}, Zap. Nauchn. Sem. POMI \textbf{376} (2010), 48--63 (Russian); English transl., J. Math. Sci. (N.Y.) \textbf{172} (2011), no.~2, 207--214.
+ 
+ \bibitem{K12}
+-V.~V.~Kapustin, \emph{Averaged wave operators on the singular spectrum}, Funktsional. Anal. i Prilozhen. \textbf{46} (2012), no.~2, 24--36 (Russian); English transl., Funct. Anal. Appl. \textbf{46} (2012), no.~2, 100--109.
++V.~V.~Kapustin, \emph{Averaged wave operators on singular spectrum}, Funktsional. Anal. i Prilozhen. \textbf{46} (2012), no.~2, 24--36 (Russian); English transl., Funct. Anal. Appl. \textbf{46} (2012), no.~2, 100--109.
++
++\bibitem{K13}
++V.~V.~Kapustin, \emph{Cauchy-type integrals and singular measures}, Algebra i Analiz \textbf{24} (2012), no.~5, 72--93 (Russian); English transl., St. Petersburg Math. J. \textbf{24} (2013), no.~5, 743--757.
++
++\bibitem{K15}
++V.~Kapustin, \emph{Commutators on $L^2$-spaces}, Publ. Inst. Math. (Beograd) (N.S.) \textbf{97(111)} (2015), 125--137.
+ 
+ \bibitem{L}
+ M.~T.~Lacey, \emph{Two-weight inequality for the Hilbert transform: a real variable characterization, II}, Duke Math. J. \textbf{163} (2014), no.~15, 2821--2840; arXiv:1301.4663.
+@@ -668,6 +677,9 @@
+ \bibitem{NV}
+ F.~Nazarov and A.~Volberg, \emph{The Bellman function, the two-weight Hilbert transform, and embeddings of the model spaces $K_\theta$}, J. Anal. Math. \textbf{87} (2002), 385--414.
+ 
++\bibitem{P}
++A.~G.~Poltoratski, \emph{Equivalence up to a rank one perturbation}, Pacific J. Math. \textbf{194} (2000), no.~1, 175--188.
++
+ \bibitem{W}
+ N.~Wiener, \emph{The quadratic variation of a function and its Fourier coefficients}, J. Math. and Phys. \textbf{3} (1924), no.~2, 72--94.
+ 

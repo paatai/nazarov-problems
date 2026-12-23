@@ -1,0 +1,11 @@
+n= 4 B  : norms for eps = typical rho_0..rho_n: 0.25 0.75 1.09 1.10 1.02
+n= 4 g=0: norms for eps = typical rho_0..rho_n: 0.00 0.25 0.50 0.67 0.81
+n= 4 B3 : norms for eps = typical rho_0..rho_n: 0.25 0.63 0.95 1.09 1.06
+n= 6 B  : norms for eps = typical rho_0..rho_n: 0.25 0.75 1.09 1.10 1.14 1.14 1.03
+n= 6 g=0: norms for eps = typical rho_0..rho_n: 0.00 0.25 0.50 0.67 0.81 0.92 1.05
+n= 6 B3 : norms for eps = typical rho_0..rho_n: 0.25 0.63 0.95 1.09 1.08 1.13 1.10
+n= 8 B  : norms for eps = typical rho_0..rho_n: 0.25 0.75 1.09 1.10 1.14 1.14 1.19 1.19 1.03
+n= 8 g=0: norms for eps = typical rho_0..rho_n: 0.00 0.25 0.50 0.67 0.81 0.92 1.05 1.15 1.25
+n= 8 B3 : norms for eps = typical rho_0..rho_n: 0.25 0.63 0.95 1.09 1.08 1.13 1.14 1.14 1.11
+n=10 B  : norms for eps = typical rho_0..rho_n: 0.25 0.75 1.09 1.10 1.14 1.14 1.19 1.19 1.21 1.20 1.03
+n=10 g=0: norms for eps = typical rho_0..rho_n: 0.00 0.25 0.50 0.67 0.81 0.92 1.05 1.15 1.25 1.33 1.42

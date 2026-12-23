@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+Third file of this target (local count): constructor_A3.md, statements in blind_statements_C.md.
+Theorem C: for every fixed rho > 2j (j the first zero of J_0) the number N_rho(f_n) of nodal components of diameter <= rho/n satisfies c n^2 <= Var N_rho(f_n) <= C n^2 (log n)^5 for n >= n_0(rho).
+Theorem C': Var N_rho(R;F) >= c R^2 for the random plane wave in the disc of radius R.
+Not claimed: anything about all components, uniformity in rho, the exact power of log n.
+Time: Monday 21 December 2026, 23:58 PT
+md5 constructor_A3.md: 7c4bcf536e76d9cc27965a18b9317c82
+md5 blind_statements_C.md: 8b3549a4107c1951c097b0e847fdf929

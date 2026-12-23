@@ -1,0 +1,6 @@
+(1) 1500 polytopes: smallest ratio of the volume products: general 1.056451, close to prisms 1.045303, inscribed in the sphere 1.087346
+(2) 90 polytopes: largest b(Pi K)/b(K) = 0.944162
+
+real	9m31.968s
+user	1m24.787s
+sys	0m0.251s

@@ -1,0 +1,15 @@
+Mach 1.50: 118 points, 85565 collisions, correlation of W(w,w') and W(w',w) 0.743, collision invariants 3 [3]
+  end states: flux defects 7e-16 1e-15, densities 0.585 1.026 (continuum 0.603 1.034), T+/T- = 1.495
+  retraction r(F): defect of the fluxes of y 2e-16, violations 0 of 2000 [0]
+  steps 3000, change 6e-06, 131 s; flux defect inside 4.4e-03; min F 3.3e-12; total entropy production 0.0843, H(M-)-H(M+) = 0.0941; largest increase of the entropy flux 5.8e-04
+  sup m2/P = 2.207 (ends 1.429 2.207), sup m4/(P a^2) = 3.358, rho from 0.585 to 1.026, largest m2/rho / a^2 = 1.164
+Mach 2.00: 78 points, 24419 collisions, correlation of W(w,w') and W(w',w) 0.633, collision invariants 3 [3]
+  end states: flux defects 9e-16 2e-14, densities 0.522 1.117 (continuum 0.523 1.195), T+/T- = 2.078
+  retraction r(F): defect of the fluxes of y 1e-15, violations 0 of 2000 [0]
+  steps 3000, change 5e-06, 32 s; flux defect inside 6.7e-03; min F 1.9e-13; total entropy production 0.2709, H(M-)-H(M+) = 0.2923; largest increase of the entropy flux 9.0e-04
+  sup m2/P = 2.337 (ends 1.281 2.337), sup m4/(P a^2) = 3.170, rho from 0.522 to 1.117, largest m2/rho / a^2 = 1.117
+Mach 3.00: 66 points, 14627 collisions, correlation of W(w,w') and W(w',w) 0.576, collision invariants 3 [3]
+  end states: flux defects 4e-15 1e-14, densities 0.498 1.353 (continuum 0.485 1.455), T+/T- = 3.667
+  retraction r(F): defect of the fluxes of y 3e-15, violations 0 of 2000 [0]
+  steps 3000, change 3e-06, 23 s; flux defect inside 1.1e-02; min F 2.2e-42; total entropy production 1.0551, H(M-)-H(M+) = 1.1158; largest increase of the entropy flux 9.5e-04
+  sup m2/P = 2.491 (ends 1.125 2.491), sup m4/(P a^2) = 2.963, rho from 0.498 to 1.353, largest m2/rho / a^2 = 1.028

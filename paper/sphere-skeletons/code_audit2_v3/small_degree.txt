@@ -1,0 +1,24 @@
+(a) N = 4, eta = 0.02, perturbation 0.0: M = 2, S = 4, complete True, |m| = 0.0000, degree 2, zero pairs of its two saddles [(0, 3), (0, 3)], |s| / y_eta = [0.977, 0.977], unresolved separatrices 0
+(a) N = 5, eta = 0.02, perturbation 0.0: M = 2, S = 5, complete True, |m| = 0.0003, degree 2, zero pairs of its two saddles [(0, 3), (0, 3)], |s| / y_eta = [0.982, 0.986], unresolved separatrices 0
+(a) N = 6, eta = 0.02, perturbation 0.0: M = 3, S = 7, complete True, |m| = 0.0057, degree 2, zero pairs of its two saddles [(0, 3), (0, 3)], |s| / y_eta = [0.931, 1.03], unresolved separatrices 0
+(a) N = 9, eta = 0.02, perturbation 0.0: M = 3, S = 10, complete True, |m| = 0.0122, degree 2, zero pairs of its two saddles [(0, 3), (0, 3)], |s| / y_eta = [0.779, 1.121], unresolved separatrices 0
+(a) N = 4, eta = 0.02, perturbation 1e-06: M = 2, S = 4, complete True, |m| = 0.0001, degree 2, zero pairs of its two saddles [(0, 3), (0, 3)], |s| / y_eta = [0.976, 0.977], unresolved separatrices 0
+(a) N = 5, eta = 0.02, perturbation 1e-06: M = 2, S = 5, complete True, |m| = 0.0043, degree 2, zero pairs of its two saddles [(0, 3), (0, 3)], |s| / y_eta = [0.956, 1.016], unresolved separatrices 0
+(a) N = 7, eta = 0.02, perturbation 1e-06: M = 3, S = 8, complete True, |m| = 0.0063, degree 2, zero pairs of its two saddles [(0, 3), (0, 3)], |s| / y_eta = [0.917, 1.05], unresolved separatrices 0
+part (a), maximum of degree two whose two saddles have a common pair of zeros, in all cases: True
+(b) exact: p(1) = int_0^1 p^2 = (n+1)(n+2)/2 for n <= 40; (n+1)(n+2)/8 - Lambda is as in the paper and positive exactly for n >= 6
+(b) N = 13, n = 6, eps = 1.344: min distance of the points 0.642, normal component of X on the circle 1e-15, |X(s)| = 2e-16, second derivatives at s: formula 0.1908, -6.6908, computed 0.1908, -6.6908; log10(amplification) = 12.0
+(b) N = 14, n = 6, eps = 0.089: min distance of the points 0.582, normal component of X on the circle 3e-15, |X(s)| = 4e-16, second derivatives at s: formula 0.0142, -6.9785, computed 0.0142, -6.9785; log10(amplification) = 39.6
+(b) N = 15, n = 7, eps = 4.469: min distance of the points 0.309, normal component of X on the circle 1e-15, |X(s)| = 7e-16, second derivatives at s: formula 0.5337, -8.0337, computed 0.5337, -8.0337; log10(amplification) = 11.7
+(b) N = 16, n = 7, eps = 2.886: min distance of the points 0.259, normal component of X on the circle 2e-15, |X(s)| = 1e-15, second derivatives at s: formula 0.3819, -8.3506, computed 0.3819, -8.3506; log10(amplification) = 13.2
+(b) N = 17, n = 8, eps = 9.000: min distance of the points 0.560, normal component of X on the circle 1e-15, |X(s)| = 4e-16, second derivatives at s: formula 0.9167, -9.4167, computed 0.9167, -9.4167; log10(amplification) = 13.7
+(b) N = 18, n = 8, eps = 7.051: min distance of the points 0.543, normal component of X on the circle 2e-15, |X(s)| = 2e-15, second derivatives at s: formula 0.7877, -9.7599, computed 0.7877, -9.7599; log10(amplification) = 14.6
+(b) N = 19, n = 9, eps = 15.162: min distance of the points 0.349, normal component of X on the circle 1e-15, |X(s)| = 5e-16, second derivatives at s: formula 1.3326, -10.8326, computed 1.3326, -10.8326; log10(amplification) = 15.9
+(b) N = 20, n = 9, eps = 12.810: min distance of the points 0.329, normal component of X on the circle 3e-15, |X(s)| = 2e-15, second derivatives at s: formula 1.2247, -11.1997, computed 1.2247, -11.1997; log10(amplification) = 16.6
+(b) N = 21, n = 10, eps = 23.180: min distance of the points 0.500, normal component of X on the circle 1e-15, |X(s)| = 5e-16, second derivatives at s: formula 1.7762, -12.2762, computed 1.7762, -12.2762; log10(amplification) = 18.6
+(b) N = 22, n = 10, eps = 20.387: min distance of the points 0.489, normal component of X on the circle 2e-15, |X(s)| = 1e-15, second derivatives at s: formula 1.6877, -12.6650, computed 1.6877, -12.6650; log10(amplification) = 19.3
+part (b), s is a nondegenerate saddle and the circle is invariant, in all cases: True
+eps_max for n = 5 (N = 11, 12), not claimed: [-1.0, -2.606]
+(b) N = 13, eps = 1.344, 40 digits, perturbation 0e+00: |s' + 1| = 9.2e-41, the descending separatrices of s' end at the points with indices [0, 0] (0 is the point close to 1)
+(b) N = 13, eps = 1.344, 40 digits, perturbation 1e-15: |s' + 1| = 1.9e-15, the descending separatrices of s' end at the points with indices [0, 0] (0 is the point close to 1)
+(b) N = 13, eps = 1.344, 40 digits, perturbation 1e-06: |s' + 1| = 4.1e-06, the descending separatrices of s' end at the points with indices [10, 9] (0 is the point close to 1)

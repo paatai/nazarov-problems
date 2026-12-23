@@ -1,0 +1,67 @@
+sample 50
+sample 100
+sample 150
+sample 200
+sample 250
+sample 300
+sample 350
+sample 400
+sample 450
+sample 500
+sample 550
+sample 600
+alpha=0.8 samples=600
+--- LS level 0.0: nu = 0.00322, c = -nu' = -0.00046
+   square R=  25.1: Var N/area = 0.00130 (+-0.00004)  Cov(N,I)/Var I = -0.00006  Var I/area =   0.542  c^2 Var I/area = 0.00000  rest = 0.00130  skew  0.788 exc.kurt  0.362
+   square R=  50.3: Var N/area = 0.00195 (+-0.00006)  Cov(N,I)/Var I = -0.00006  Var I/area =   0.233  c^2 Var I/area = 0.00000  rest = 0.00195  skew  0.294 exc.kurt  0.005
+   square R= 100.5: Var N/area = 0.00233 (+-0.00007)  Cov(N,I)/Var I =  0.00183  Var I/area =   0.105  c^2 Var I/area = 0.00000  rest = 0.00233  skew  0.126 exc.kurt -0.045
+   square R= 201.1: Var N/area = 0.00243 (+-0.00007)  Cov(N,I)/Var I =  0.00159  Var I/area =   0.054  c^2 Var I/area = 0.00000  rest = 0.00243  skew  0.075 exc.kurt -0.148
+   disc   R=  25.1: Var N/area = 0.00126 (+-0.00004)  Cov(N,I)/Var I = -0.00011  Var I/area =   0.480  c^2 Var I/area = 0.00000  rest = 0.00126  skew  0.897 exc.kurt  0.432
+   disc   R=  50.3: Var N/area = 0.00192 (+-0.00006)  Cov(N,I)/Var I = -0.00020  Var I/area =   0.260  c^2 Var I/area = 0.00000  rest = 0.00192  skew  0.351 exc.kurt  0.079
+   disc   R= 100.5: Var N/area = 0.00229 (+-0.00007)  Cov(N,I)/Var I = -0.00224  Var I/area =   0.113  c^2 Var I/area = 0.00000  rest = 0.00229  skew  0.120 exc.kurt -0.037
+   disc   R= 201.1: Var N/area = 0.00248 (+-0.00007)  Cov(N,I)/Var I =  0.00076  Var I/area =   0.057  c^2 Var I/area = 0.00000  rest = 0.00248  skew  0.077 exc.kurt -0.217
+--- LS level 0.5: nu = 0.01088, c = -nu' = -0.01641
+   square R=  25.1: Var N/area = 0.00400 (+-0.00012)  Cov(N,I)/Var I = -0.00824  Var I/area =   0.542  c^2 Var I/area = 0.00015  rest = 0.00386  skew  0.108 exc.kurt -0.233
+   square R=  50.3: Var N/area = 0.00488 (+-0.00014)  Cov(N,I)/Var I = -0.00710  Var I/area =   0.233  c^2 Var I/area = 0.00006  rest = 0.00482  skew -0.046 exc.kurt -0.047
+   square R= 100.5: Var N/area = 0.00528 (+-0.00015)  Cov(N,I)/Var I = -0.00909  Var I/area =   0.105  c^2 Var I/area = 0.00003  rest = 0.00525  skew -0.102 exc.kurt -0.036
+   square R= 201.1: Var N/area = 0.00542 (+-0.00016)  Cov(N,I)/Var I = -0.00543  Var I/area =   0.054  c^2 Var I/area = 0.00001  rest = 0.00541  skew -0.079 exc.kurt -0.059
+   disc   R=  25.1: Var N/area = 0.00392 (+-0.00011)  Cov(N,I)/Var I = -0.01335  Var I/area =   0.480  c^2 Var I/area = 0.00013  rest = 0.00379  skew  0.156 exc.kurt -0.291
+   disc   R=  50.3: Var N/area = 0.00490 (+-0.00014)  Cov(N,I)/Var I = -0.01401  Var I/area =   0.260  c^2 Var I/area = 0.00007  rest = 0.00483  skew -0.044 exc.kurt -0.059
+   disc   R= 100.5: Var N/area = 0.00534 (+-0.00015)  Cov(N,I)/Var I = -0.01487  Var I/area =   0.113  c^2 Var I/area = 0.00003  rest = 0.00531  skew -0.063 exc.kurt -0.025
+   disc   R= 201.1: Var N/area = 0.00545 (+-0.00016)  Cov(N,I)/Var I = -0.01239  Var I/area =   0.057  c^2 Var I/area = 0.00002  rest = 0.00543  skew -0.092 exc.kurt -0.037
+--- LS level 1.0: nu = 0.01521, c = -nu' = -0.00038
+   square R=  25.1: Var N/area = 0.00322 (+-0.00009)  Cov(N,I)/Var I = -0.00162  Var I/area =   0.542  c^2 Var I/area = 0.00000  rest = 0.00322  skew -0.093 exc.kurt  0.079
+   square R=  50.3: Var N/area = 0.00298 (+-0.00009)  Cov(N,I)/Var I =  0.00068  Var I/area =   0.233  c^2 Var I/area = 0.00000  rest = 0.00298  skew -0.100 exc.kurt  0.082
+   square R= 100.5: Var N/area = 0.00286 (+-0.00008)  Cov(N,I)/Var I = -0.00160  Var I/area =   0.105  c^2 Var I/area = 0.00000  rest = 0.00286  skew -0.056 exc.kurt  0.092
+   square R= 201.1: Var N/area = 0.00280 (+-0.00008)  Cov(N,I)/Var I = -0.00394  Var I/area =   0.054  c^2 Var I/area = 0.00000  rest = 0.00280  skew -0.037 exc.kurt  0.291
+   disc   R=  25.1: Var N/area = 0.00329 (+-0.00010)  Cov(N,I)/Var I = -0.00976  Var I/area =   0.480  c^2 Var I/area = 0.00000  rest = 0.00329  skew -0.116 exc.kurt  0.032
+   disc   R=  50.3: Var N/area = 0.00299 (+-0.00009)  Cov(N,I)/Var I = -0.00529  Var I/area =   0.260  c^2 Var I/area = 0.00000  rest = 0.00299  skew -0.121 exc.kurt  0.065
+   disc   R= 100.5: Var N/area = 0.00290 (+-0.00008)  Cov(N,I)/Var I = -0.00263  Var I/area =   0.113  c^2 Var I/area = 0.00000  rest = 0.00290  skew -0.095 exc.kurt  0.114
+   disc   R= 201.1: Var N/area = 0.00278 (+-0.00008)  Cov(N,I)/Var I =  0.00060  Var I/area =   0.057  c^2 Var I/area = 0.00000  rest = 0.00278  skew -0.087 exc.kurt  0.137
+--- ES level 0.0: nu = 0.00164, c = -nu' = -0.01109
+   square R=  25.1: Var N/area = 0.00080 (+-0.00002)  Cov(N,I)/Var I = -0.00238  Var I/area =   0.542  c^2 Var I/area = 0.00007  rest = 0.00074  skew  1.484 exc.kurt  2.229
+   square R=  50.3: Var N/area = 0.00136 (+-0.00004)  Cov(N,I)/Var I = -0.00189  Var I/area =   0.233  c^2 Var I/area = 0.00003  rest = 0.00133  skew  0.677 exc.kurt  0.502
+   square R= 100.5: Var N/area = 0.00180 (+-0.00005)  Cov(N,I)/Var I = -0.00026  Var I/area =   0.105  c^2 Var I/area = 0.00001  rest = 0.00179  skew  0.350 exc.kurt  0.055
+   square R= 201.1: Var N/area = 0.00212 (+-0.00006)  Cov(N,I)/Var I =  0.00203  Var I/area =   0.054  c^2 Var I/area = 0.00001  rest = 0.00212  skew  0.247 exc.kurt  0.200
+   disc   R=  25.1: Var N/area = 0.00077 (+-0.00002)  Cov(N,I)/Var I = -0.00304  Var I/area =   0.480  c^2 Var I/area = 0.00006  rest = 0.00071  skew  1.681 exc.kurt  2.819
+   disc   R=  50.3: Var N/area = 0.00133 (+-0.00004)  Cov(N,I)/Var I = -0.00318  Var I/area =   0.260  c^2 Var I/area = 0.00003  rest = 0.00130  skew  0.764 exc.kurt  0.640
+   disc   R= 100.5: Var N/area = 0.00178 (+-0.00005)  Cov(N,I)/Var I = -0.00437  Var I/area =   0.113  c^2 Var I/area = 0.00001  rest = 0.00177  skew  0.403 exc.kurt  0.146
+   disc   R= 201.1: Var N/area = 0.00216 (+-0.00006)  Cov(N,I)/Var I =  0.00464  Var I/area =   0.057  c^2 Var I/area = 0.00001  rest = 0.00216  skew  0.236 exc.kurt  0.181
+--- ES level 0.5: nu = 0.01083, c = -nu' = -0.01678
+   square R=  25.1: Var N/area = 0.00404 (+-0.00012)  Cov(N,I)/Var I = -0.00840  Var I/area =   0.542  c^2 Var I/area = 0.00015  rest = 0.00389  skew  0.108 exc.kurt -0.241
+   square R=  50.3: Var N/area = 0.00496 (+-0.00014)  Cov(N,I)/Var I = -0.00714  Var I/area =   0.233  c^2 Var I/area = 0.00007  rest = 0.00489  skew -0.046 exc.kurt -0.052
+   square R= 100.5: Var N/area = 0.00537 (+-0.00015)  Cov(N,I)/Var I = -0.00896  Var I/area =   0.105  c^2 Var I/area = 0.00003  rest = 0.00534  skew -0.101 exc.kurt -0.049
+   square R= 201.1: Var N/area = 0.00554 (+-0.00016)  Cov(N,I)/Var I = -0.00477  Var I/area =   0.054  c^2 Var I/area = 0.00002  rest = 0.00553  skew -0.067 exc.kurt -0.062
+   disc   R=  25.1: Var N/area = 0.00396 (+-0.00011)  Cov(N,I)/Var I = -0.01350  Var I/area =   0.480  c^2 Var I/area = 0.00014  rest = 0.00382  skew  0.156 exc.kurt -0.299
+   disc   R=  50.3: Var N/area = 0.00497 (+-0.00014)  Cov(N,I)/Var I = -0.01417  Var I/area =   0.260  c^2 Var I/area = 0.00007  rest = 0.00490  skew -0.043 exc.kurt -0.061
+   disc   R= 100.5: Var N/area = 0.00544 (+-0.00016)  Cov(N,I)/Var I = -0.01491  Var I/area =   0.113  c^2 Var I/area = 0.00003  rest = 0.00541  skew -0.063 exc.kurt -0.031
+   disc   R= 201.1: Var N/area = 0.00557 (+-0.00016)  Cov(N,I)/Var I = -0.01130  Var I/area =   0.057  c^2 Var I/area = 0.00002  rest = 0.00555  skew -0.089 exc.kurt -0.018
+--- ES level 1.0: nu = 0.01521, c = -nu' = -0.00038
+   square R=  25.1: Var N/area = 0.00323 (+-0.00009)  Cov(N,I)/Var I = -0.00163  Var I/area =   0.542  c^2 Var I/area = 0.00000  rest = 0.00323  skew -0.093 exc.kurt  0.078
+   square R=  50.3: Var N/area = 0.00298 (+-0.00009)  Cov(N,I)/Var I =  0.00068  Var I/area =   0.233  c^2 Var I/area = 0.00000  rest = 0.00298  skew -0.100 exc.kurt  0.082
+   square R= 100.5: Var N/area = 0.00286 (+-0.00008)  Cov(N,I)/Var I = -0.00157  Var I/area =   0.105  c^2 Var I/area = 0.00000  rest = 0.00286  skew -0.057 exc.kurt  0.091
+   square R= 201.1: Var N/area = 0.00280 (+-0.00008)  Cov(N,I)/Var I = -0.00389  Var I/area =   0.054  c^2 Var I/area = 0.00000  rest = 0.00280  skew -0.039 exc.kurt  0.305
+   disc   R=  25.1: Var N/area = 0.00329 (+-0.00010)  Cov(N,I)/Var I = -0.00976  Var I/area =   0.480  c^2 Var I/area = 0.00000  rest = 0.00329  skew -0.116 exc.kurt  0.032
+   disc   R=  50.3: Var N/area = 0.00299 (+-0.00009)  Cov(N,I)/Var I = -0.00529  Var I/area =   0.260  c^2 Var I/area = 0.00000  rest = 0.00299  skew -0.121 exc.kurt  0.064
+   disc   R= 100.5: Var N/area = 0.00290 (+-0.00008)  Cov(N,I)/Var I = -0.00263  Var I/area =   0.113  c^2 Var I/area = 0.00000  rest = 0.00290  skew -0.095 exc.kurt  0.114
+   disc   R= 201.1: Var N/area = 0.00278 (+-0.00008)  Cov(N,I)/Var I =  0.00071  Var I/area =   0.057  c^2 Var I/area = 0.00000  rest = 0.00278  skew -0.090 exc.kurt  0.154

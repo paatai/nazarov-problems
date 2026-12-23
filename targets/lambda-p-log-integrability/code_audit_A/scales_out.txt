@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+K_s({0,1}), s=2: value at (1-z)/sqrt2, exact quadrature: 1.3832
+independent model (four-term Steinhaus sums), E log^2(1+1/|X|): (1,1,0,0) 1.385, (1,1,.1,0) 1.183, (1,1,.3,.3) 0.992, (1,1,1,1) 0.959
+  f=   9 n=  19 m=    191 grid 2^12: best value 1.9689, excess over K_s({0,1}) = +0.5857; |coefficients| [0.067 0.    0.738 0.671]
+  f=  30 n=  61 m=   1892 grid 2^15: best value 1.6142, excess over K_s({0,1}) = +0.2310; |coefficients| [0.022 0.    0.718 0.696]
+  f= 100 n= 201 m=  20302 grid 2^18: best value 1.4665, excess over K_s({0,1}) = +0.0833; |coefficients| [0.007 0.    0.711 0.704]

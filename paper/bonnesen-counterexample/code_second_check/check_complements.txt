@@ -1,0 +1,16 @@
+Curated by Paata Ivanisvili
+A1 (9.12) with (9.14) is the equation for w: True
+A2 solution y(1-y^2)^(-d/2): True
+A3 (9.9), i=1 j=1: True
+A3 (9.9), i=1 j=2: True
+A3 (9.9), i=2 j=3: True
+B  d=3 x=0.35: central 0.38645560737 / 0.38645560751, maximal 0.25657881198 / 0.25657881201 (volumes / formula)
+B  d=3 x=0.8: central 0.77760701329 / 0.77760701362, maximal 0.33537129891 / 0.33537129896 (volumes / formula)
+B  d=5 x=0.35: central 0.40738825026 / 0.40738825043, maximal 0.41713035495 / 0.41713035507 (volumes / formula)
+B  d=5 x=0.8: central 0.78007774095 / 0.7800777405, maximal 0.59271317094 / 0.59271317054 (volumes / formula)
+B  d=7 x=0.35: central 0.41861535624 / 0.41861535634, maximal 0.3720945698 / 0.37209456993 (volumes / formula)
+B  d=7 x=0.8: central 0.58817666717 / 0.58817666611, maximal 0.54372606886 / 0.54372606787 (volumes / formula)
+C  d=4 k=2: largest relative difference so far 3.4e-15
+C  d=5 k=2: largest relative difference so far 3.4e-15
+C  d=5 k=3: largest relative difference so far 4.7e-15
+exit 0

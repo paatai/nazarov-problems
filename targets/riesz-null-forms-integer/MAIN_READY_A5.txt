@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+constructor_A5.md (Theorem 12): every pair (s,d) with s <= 14 or d-s <= 14 is positive, s > 1 real, every dimension d (before: <= 13). New integer cases of N037, N046, N050: n = 14 (d >= 58 on the sheets) and n = d-14; for N041, N045, N056 the non-integer s with 13 < s < 14 or 13 < d-s < 14.
+Idea: a kernel of order 15 that is NOT positive in all dimensions becomes positive after integration over one additional variable.
+Uses constructor_A.md (Lemmas 2.1-2.4, 3.1-3.3, Theorems 1(a), 3) and, for the codimension, constructor_A4.md (Theorem 8(a), Lemmas 4, 6, 7; not yet audited).
+Exact computation: code_A5/verify_order14.py (standard library, 3 seconds), second program code_A5/crosscheck.py (other algorithm), data code_A5/form15.json; numerical test of the formulas: code_A5/check_series.py. Outputs in the same folder.
+Files: constructor_A5.md, blind_statements_A5.md, blind_hints_A5.md, code_A5/.
+Time: Tue Dec 22 08:21:03 AM PST 2026
+md5 of constructor_A5.md: 2a6d49a15ef953ca0acefcdf28a8ecfe

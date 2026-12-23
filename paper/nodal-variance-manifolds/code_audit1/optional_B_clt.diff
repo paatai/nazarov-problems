@@ -1,0 +1,103 @@
+--- a/main.tex
++++ b/main.tex
+@@ -128,7 +128,7 @@
+ Here $\sigma^2(F_p)\in(0,\infty)$ is the limit of $S^{-m}\Var N_S(F_p)$ as $S\to\infty$, where $N_S(F_p)$ is the number of the components of $Z(F_p)$ that are contained in the open cube $(-\frac S2,\frac S2)^m$. The same is true, with the same $\sigma^2$, for the number of nodal domains of $f_L$. If $\pi:\tilde X\to X$ is a covering with $n_0<\infty$ sheets and $N_\pi(f_L)$ is the number of components of $\pi^{-1}(Z(f_L))$, then the same is true for $N_\pi(f_L)$ with $n_0^2\sigma^2$ in place of $\sigma^2$, and $\Var(n_0N(f_L)-N_\pi(f_L))=o(L^m)$.
+ \end{theorem}
+ 
+-If $|K_L(p,q)|\le A(1+d_L(p,q))^{-\beta}$ with some $\beta>m$, then (H3) holds, and the condition on the spectral measure in (H4) follows from the convergence of the kernels and (H2) (Lemma~\ref{l:criteria}). So all short-range ensembles with local limits are covered. But the correlations need not be integrable, see parts (c) and (d) of the next theorem. The second part of (H3) cannot be dropped: there are ensembles that satisfy all other hypotheses, with the same local limit at every point and for all $L$, for which $L^{-m}\Var N(f_L)$ has two different limit points (Section~\ref{ss:drop}).
++If $|K_L(p,q)|\le A(1+d_L(p,q))^{-\beta}$ with some $\beta>m$, then (H3) holds, and the condition on the spectral measure in (H4) follows from the convergence of the kernels and (H2) (Lemma~\ref{l:criteria}). So all short-range ensembles with local limits are covered. But the correlations need not be integrable, see parts (c) and (d) of the next theorem. The second part of (H3) cannot be dropped: there are ensembles that satisfy all other hypotheses, with the same local limit at every point and for all $L$, for which $L^{-m}\Var N(f_L)$ has two different limit points (Section~\ref{ss:drop}). But it is not needed for asymptotic normality: if $B_L$ is bounded and (H1)$_4$, (H2) and (H4) hold, then $(N(f_L)-\E N(f_L))/(\Var N(f_L))^{1/2}$ converges in law to $\cN(0,1)$ as soon as $\Var N(f_L)\ge cL^m$ for large $L$ (Proposition~\ref{p:cltB}), for instance if $K_L(p,q)\to0$ uniformly as $d_L(p,q)\to\infty$ and $L\to\infty$ (Remark~\ref{r:pos}).
+ 
+ Let $\sigma_\BF^2(m)$ be the number $\sigma^2(F)$ for the Bargmann--Fock field $F$ on $\R^m$, the stationary field with covariance $e^{-|x|^2/2}$. That this limit exists and is positive is known from \cite[Theorems~1.2 and~1.3]{BMM24}.
+ 
+@@ -598,7 +598,7 @@
+ where $\hat F_{L,p}$ is the local field $F_{L,p}$ conditioned on $U_L(p)=0$. For the second bound note that $\E\vr_g^\bad(p)=\E[\bad_R(f_L,p)|\det D^2f_L(p)|\delta(U_p(f_L))]\le C\,\P(\hat F_{L,p}\text{ is not good on }\bar B_R)^{1/2}$ and use H\"older's inequality, $\E Y^2\le(\E Y)^{1/2}(\E Y^3)^{1/2}$.
+ 
+ \subsection{Local limits}\label{ss:limits}
+-From now on we assume (H1)$_4$, (H2), (H3), (H4). For a stationary Gaussian field $F$ on $\R^m$ with reproducing kernel space $\cH_F$ let the Bessel constant $B_F$ be defined by \eqref{eq:bessel} with $\R^m$, the Euclidean distance and $\cH_F$ in place of $X$, $d_L$, $\cH_L$.
++From now on we assume (H1)$_4$, (H2), (H4) and $\sup_LB_L<\infty$. The second part of (H3) is used only in Lemma~\ref{l:near} and Proposition~\ref{p:var}. For a stationary Gaussian field $F$ on $\R^m$ with reproducing kernel space $\cH_F$ let the Bessel constant $B_F$ be defined by \eqref{eq:bessel} with $\R^m$, the Euclidean distance and $\cH_F$ in place of $X$, $d_L$, $\cH_L$.
+ 
+ \begin{lemma}\label{l:limits}
+ For almost every $p\in X^\circ$ the following holds.
+@@ -656,7 +656,7 @@
+ 
+ \section{The asymptotic formula and the central limit theorem}\label{s:clt}
+ 
+-We keep the assumptions (H1)$_4$, (H2), (H3), (H4).
++We keep the assumptions (H1)$_4$, (H2), (H4) and $\sup_LB_L<\infty$.
+ 
+ \subsection{Decorrelation}
+ \begin{lemma}\label{l:decor}
+@@ -682,7 +682,7 @@
+ For $0<t<1$ let $\cI_L(t)=L^{-m}\,\E\|DN_t(f_L)\|^2$.
+ 
+ \begin{lemma}\label{l:near}
+-Let $\tilde\Theta_g$ be as in \eqref{eq:tilde}. Then
++Assume \textup{(H3)}, and let $\tilde\Theta_g$ be as in \eqref{eq:tilde}. Then
+ \[
+ \lim_{L\to\infty}L^{-m}\,\E\Bigl\|\int_XK_L(p,\cdot)\,\tilde\Theta_g(p)\,dV_L(p)\Bigr\|^2=\sum_i\int_{X_i}\int_{\R^m}k_p(x)\,\alpha_p(x)\,dx\,d\vol(p),
+ \]
+@@ -698,7 +698,7 @@
+ \end{proof}
+ 
+ \begin{proposition}\label{p:var}
+-For $0<t<1$ the limit $\cI(t)=\lim_{L\to\infty}\cI_L(t)$ exists, and as $L\to\infty$
++Assume \textup{(H3)}. For $0<t<1$ the limit $\cI(t)=\lim_{L\to\infty}\cI_L(t)$ exists, and as $L\to\infty$
+ \[
+ L^{-m}\Var N(f_L)\to\sigma^2:=\int_0^1t^{-1}\cI(t)\,dt<\infty .
+ \]
+@@ -740,11 +740,11 @@
+ Fix $s\in(0,1)$ and let $Y_L=L^{-m/2}(N_s(f_L)-\E N(f_L))$.
+ 
+ \begin{lemma}\label{l:stein}
+-As $L\to\infty$, $Y_L\Rightarrow\cN(0,\sigma_s^2)$ with $\sigma_s^2=\int_0^st^{-1}\cI(t)\,dt$.
++If $Y_L\Rightarrow Y$ and $\Var Y_L\to v$ along a sequence $L\to\infty$, then $Y\sim\cN(0,v)$.
+ \end{lemma}
+ 
+ \begin{proof}
+-By \eqref{eq:var} and Proposition~\ref{p:var} $\Var Y_L\to\sigma_s^2$. For $\phi\in C^1(\R)$ with bounded $\phi$ and $\phi'$ we have \cite[Theorem~2.9.1]{NP12}
++For $\phi\in C^1(\R)$ with bounded $\phi$ and $\phi'$ we have \cite[Theorem~2.9.1]{NP12}
+ \begin{equation}\label{eq:stein}
+ \E[Y_L\phi(Y_L)]=\E[\phi'(Y_L)\,\cT_L],\qquad\cT_L=\tfrac12L^{-m}\int_0^su^{-1}\la DN_s(f_L),DN_u(f_L)\ra\,du ,
+ \end{equation}
+@@ -760,15 +760,28 @@
+ \[
+ \Var\tilde\tau_L\le\E\|D\tilde\tau_L\|^2\le C_*L^{-2m}\int_XdV_L(p)\le C_*L^{-m}\to0 .
+ \]
+-This proves \eqref{eq:TL}. The variables $Y_L$ are bounded in $L^2$. If $Y_L\Rightarrow Y$ along a subsequence, then \eqref{eq:stein} and \eqref{eq:TL} give $\E[Y\phi(Y)]=\sigma_s^2\E\phi'(Y)$. With $\phi(y)=\cos(\xi y)$ and $\phi(y)=\sin(\xi y)$ we see that the characteristic function $\varphi_Y$ satisfies $\varphi_Y'(\xi)=-\sigma_s^2\xi\varphi_Y(\xi)$. So $Y\sim\cN(0,\sigma_s^2)$.
++This proves \eqref{eq:TL}. The variables $Y_L$ are bounded in $L^2$. So \eqref{eq:stein} and \eqref{eq:TL} give $\E[Y\phi(Y)]=v\,\E\phi'(Y)$. With $\phi(y)=\cos(\xi y)$ and $\phi(y)=\sin(\xi y)$ we see that the characteristic function $\varphi_Y$ satisfies $\varphi_Y'(\xi)=-v\,\xi\,\varphi_Y(\xi)$. So $Y\sim\cN(0,v)$.
+ \end{proof}
+ 
+-\begin{proof}[End of the proof of Theorem~\ref{t:clt}]
+ By \eqref{eq:var} and \eqref{eq:DMt}
++\begin{equation}\label{eq:YL}
++\E\bigl|L^{-m/2}\bigl(N(f_L)-\E N(f_L)\bigr)-Y_L\bigr|^2\le C\int_s^1\frac1{\sqrt{1-t}}\log\frac e{1-t}\,dt\qquad(L\ge L_0),
++\end{equation}
++and this tends to $0$ as $s\to1$.
++
++\begin{proof}[End of the proof of Theorem~\ref{t:clt}]
++By \eqref{eq:var} and Proposition~\ref{p:var} $\Var Y_L\to\sigma_s^2:=\int_0^st^{-1}\cI(t)\,dt$. The variables $Y_L$ are bounded in $L^2$. So every sequence $L\to\infty$ has a subsequence along which they converge in law, and by Lemma~\ref{l:stein} $Y_L\Rightarrow\cN(0,\sigma_s^2)$. As $\sigma_s^2\to\sigma^2$ for $s\to1$, \eqref{eq:YL} implies the central limit theorem for $N(f_L)$. By the last claim of Proposition~\ref{p:var} it follows for $N_\pi(f_L)$. By Lemma~\ref{l:domains} the number of nodal domains differs from $N(f_L)$ by a bounded number. The formula for $\sigma^2$ was proved in Section~\ref{ss:const}.
++\end{proof}
++
++\begin{proposition}\label{p:cltB}
++Assume \textup{(H1)}$_4$, \textup{(H2)}, \textup{(H4)} and $\sup_LB_L<\infty$. If $\Var N(f_L)\ge cL^m$ with some $c>0$ for all large $L$, then
+ \[
+-\E\bigl|L^{-m/2}\bigl(N(f_L)-\E N(f_L)\bigr)-Y_L\bigr|^2\le C\int_s^1\frac1{\sqrt{1-t}}\log\frac e{1-t}\,dt
++\bigl(N(f_L)-\E N(f_L)\bigr)/(\Var N(f_L))^{1/2}\Rightarrow\cN(0,1)\qquad(L\to\infty).
+ \]
+-for all $L\ge L_0$. This tends to $0$ as $s\to1$, and $\sigma_s^2\to\sigma^2$. So Lemma~\ref{l:stein} implies the central limit theorem for $N(f_L)$. By the last claim of Proposition~\ref{p:var} it follows for $N_\pi(f_L)$. By Lemma~\ref{l:domains} the number of nodal domains differs from $N(f_L)$ by a bounded number. The formula for $\sigma^2$ was proved in Section~\ref{ss:const}.
++\end{proposition}
++
++\begin{proof}
++Let $v_L=L^{-m}\Var N(f_L)$, and let $Y_L^{(i)}$ be the variable $Y_L$ for $s=1-\frac1i$, $i\ge2$. By Theorem~\ref{t:upper} and the assumption $c\le v_L\le C$. So every sequence $L\to\infty$ has a subsequence along which $v_L$ tends to a number $v>0$ and, for all $i$, $\Var Y_L^{(i)}$ converges to a number $v^{(i)}$ and $Y_L^{(i)}$ converges in law. The limit laws are $\cN(0,v^{(i)})$ by Lemma~\ref{l:stein}. By \eqref{eq:YL} $v^{(i)}\to v$ as $i\to\infty$, and $L^{-m/2}(N(f_L)-\E N(f_L))\Rightarrow\cN(0,v)$ along the subsequence. Divide by $v_L^{1/2}$.
+ \end{proof}
+ 
+ \section{Examples}\label{s:examples}
+@@ -1074,7 +1087,7 @@
+ \end{proof}
+ 
+ \begin{remark}\label{r:pos}
+-Theorem~\ref{t:lower} gives a second proof of $\sigma^2>0$ in Theorem~\ref{t:clt}, which does not use \cite[Theorem~4]{IvL}, if the correlations tend to $0$ uniformly at large distances. Let (H1)$_4$, (H2), (H3), (H4) hold. The variance function $K_L(p,p)$ is bounded below and bounded in $C^4$ in the scale $1/L$, and near almost every $p$ it converges to $k_p(0)$; so we may assume that $f_L$ is normalized. Then $\kappa_L\le CL^{-m}$ by \eqref{eq:tail}. For almost every $p$ the reproducing kernel space of $F_p$ is dense in $C^1$ on compact sets (see Section~\ref{ss:tameb}); so $F_p$ has with positive probability a nodal component in $B_1$, and (i) of Theorem~\ref{t:lower} holds. Suppose that $|K_L(p,q)|$ is small, uniformly in $p$ and $q$, if $d_L(p,q)$ and $L$ are large. By interpolation the same is true for the derivatives of order at most $1$. For $r\le|x|\le b$ the matrix $\Cov(U_L(p),U_L(E_p(x)))$ converges for almost every $p$ to $\Cov(U_{F_p}(0),U_{F_p}(x))$, uniformly in $x$ up to the choice of the frame at $E_p(x)$, and the limit is bounded below by Lemma~\ref{l:limits}(a). So (ii) holds as well, and $\Var N(f_L)\ge cL^m$ for large $L$.
++Let (H1)$_4$, (H2), (H4) hold, let $B_L$ be bounded, and suppose that $|K_L(p,q)|$ is small, uniformly in $p$ and $q$, if $d_L(p,q)$ and $L$ are large. Then $\Var N(f_L)\ge cL^m$ for large $L$, and by Proposition~\ref{p:cltB} $N(f_L)$ is asymptotically normal. For the proof note that the variance function $K_L(p,p)$ is bounded below and bounded in $C^4$ in the scale $1/L$, and near almost every $p$ it converges to $k_p(0)$; so we may assume that $f_L$ is normalized. Then $\kappa_L\le CL^{-m}$ by \eqref{eq:tail}. For almost every $p$ the reproducing kernel space of $F_p$ is dense in $C^1$ on compact sets (see Section~\ref{ss:tameb}); so $F_p$ has with positive probability a nodal component in $B_1$, and (i) of Theorem~\ref{t:lower} holds. By interpolation the derivatives of $K_L(p,q)$ of order at most $1$ in each variable are also small if $d_L(p,q)$ and $L$ are large. For $r\le|x|\le b$ the matrix $\Cov(U_L(p),U_L(E_p(x)))$ converges for almost every $p$ to $\Cov(U_{F_p}(0),U_{F_p}(x))$, uniformly in $x$ up to the choice of the frame at $E_p(x)$, and the limit is bounded below by Lemma~\ref{l:limits}(a). So (ii) holds as well, and Theorem~\ref{t:lower} applies. If also (H3) holds, this is a second proof of $\sigma^2>0$ in Theorem~\ref{t:clt} for such ensembles, which does not use \cite[Theorem~4]{IvL}.
+ \end{remark}
+ 
+ \section{Ensembles with a concentrated spectrum}\label{s:conc}

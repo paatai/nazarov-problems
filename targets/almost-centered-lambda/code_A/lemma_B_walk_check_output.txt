@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+s=0.016666666666666666 c=0.05 t=0: min W>=0? True; d*W*max(delta,s)^2: core [52.74,80.01], |x|<1.5 [43.65,80.01], max on G 80.01; exit mass 1.0000
+s=0.016666666666666666 c=0.05 t=1: min W>=0? True; d*W*max(delta,s)^2: core [49.42,72.55], |x|<1.5 [43.65,72.55], max on G 72.55; exit mass 1.0000
+s=0.016666666666666666 c=0.5 t=0: min W>=0? True; d*W*max(delta,s)^2: core [52.74,80.01], |x|<1.5 [43.65,80.01], max on G 80.01; exit mass 1.0000
+s=0.016666666666666666 c=0.5 t=1: min W>=0? True; d*W*max(delta,s)^2: core [5.11,19.54], |x|<1.5 [5.11,52.93], max on G 52.93; exit mass 1.0000
+s=0.0033333333333333335 c=0.05 t=0: min W>=0? True; d*W*max(delta,s)^2: core [51.89,78.61], |x|<1.5 [43.79,78.61], max on G 78.61; exit mass 1.0000
+s=0.0033333333333333335 c=0.05 t=1: min W>=0? True; d*W*max(delta,s)^2: core [48.59,71.18], |x|<1.5 [43.79,71.18], max on G 71.18; exit mass 1.0000
+s=0.0033333333333333335 c=0.5 t=0: min W>=0? True; d*W*max(delta,s)^2: core [51.89,78.61], |x|<1.5 [43.79,78.61], max on G 78.61; exit mass 1.0000
+s=0.0033333333333333335 c=0.5 t=1: min W>=0? True; d*W*max(delta,s)^2: core [4.15,18.85], |x|<1.5 [4.15,53.01], max on G 53.01; exit mass 1.0000
+s=0.0005 c=0.05 t=0: min W>=0? True; d*W*max(delta,s)^2: core [47.66,72.07], |x|<1.5 [43.45,72.07], max on G 72.07; exit mass 1.0000
+s=0.0005 c=0.05 t=1: min W>=0? True; d*W*max(delta,s)^2: core [44.40,64.72], |x|<1.5 [43.37,64.72], max on G 64.72; exit mass 1.0000
+s=0.0005 c=0.5 t=0: min W>=0? True; d*W*max(delta,s)^2: core [47.66,72.07], |x|<1.5 [43.45,72.07], max on G 72.07; exit mass 1.0000
+s=0.0005 c=0.5 t=1: min W>=0? False; d*W*max(delta,s)^2: core [-1.46,15.07], |x|<1.5 [-1.46,52.06], max on G 52.06; exit mass 1.0000

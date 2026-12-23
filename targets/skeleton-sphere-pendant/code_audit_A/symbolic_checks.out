@@ -1,0 +1,11 @@
+(2-4P+P^2)^2-4(1-P)^2(1-2P) = P**4
+5-2P-(1+P)/(1-P) times (1-P)/2 = P**2 - 4*P + 2
+delta' - claimed = -(sqrt(-1/(P - 1))*(1 - P)**(5/2)*sqrt(P + 1) + sqrt(-1/(P - 1))*(1 - P**2)**(3/2) + 2*(P - 1)*sqrt(P + 1))/(2*(1 - P)**(5/2)*(P + 1))
+(1-P)^3(1+P)-(1-2P) = -P**3*(P - 2)
+delta at 1/2 = 2 - sqrt(3) ; series at 0: P**4/4 + P**5/2 + O(P**6)
+bracket 0.367544467966324 0.367544467966324
+bracket 0.107179676972449 0.107179676972449
+bracket 1.11589474494052 1.11589474494052
+cap: numerator of d/dx v(-x): c**2*(x - 1)*(c**2*x - x - 2)
+cap: -Laplace v = 2 rho: 0  area = 4 int rho = 4*pi*c**2/(c**2 + 1)
+normal derivative on the circle: 0

@@ -1,17 +1,11 @@
-% Template for one problem of the Nazarov problem collection.
-% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
-% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
-%   verified (passed hostile audit and blind reconstruction)
-%   claimed, audit pending
-%   conditional on X
-%   gap found
-%   No progress yet.
+% Curated by Paata Ivanisvili
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdfauthor={Curated by Paata Ivanisvili}}
 \usepackage{xcolor}
+\newtheorem*{theorem*}{Theorem}
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
@@ -31,9 +25,11 @@
 \sloppy
 
 \noindent\textbf{Area:} Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability.\\
-\textbf{Source:} T.~Hyt\"onen, F.~Nazarov, \emph{The local $Tb$ theorem with rough test functions}, Adv.\ Math.\ \textbf{372} (2020), Article~107306, 35~pp., DOI~10.1016/j.aim.2020.107306; arXiv:1206.0907; Abstract and Introduction (pp.~1--2), and Remark~2.3 in \S2 (p.~4) \cite{HN20}.\\
+\textbf{Source:} T.~Hyt\"onen, F.~Nazarov, \emph{The local $Tb$ theorem with rough test functions}, Adv.\ Math.\ \textbf{372} (2020), Article~107306, 35~pp., DOI~10.1016/j.aim.2020.107306; arXiv:1206.0907; Abstract and Introduction (pp.~1--2), and Remark~2.11 in \S2 (p.~4) \cite{HN20}. Page and theorem numbers of \cite{HN20} are those of arXiv version~2 throughout.\\
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- solved: for $d\le2$ the buffer is not needed, for any $p,q\in(1,\infty)$; for $d\ge3$ it can be dropped
+if and only if $\frac1p+\frac1q\le\frac d{d-1}$. Beyond this line there are kernels with uniform constants, and uniform systems on the dyadic cubes that are not buffered, for which $\|T\|_{L^2\to L^2}$ is arbitrarily large; if $p,q<2$, such systems exist even on all cubes at once. The positive part
+also holds for truncated operators, uniformly in the truncation. See Section~\ref{sec:ours}.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -46,9 +42,9 @@ for any $p,q\in(1,\infty)$, where the different $L^r$ norms are appropriately sc
 \begin{equation*}\tag{H2}
 b^1_Q\in L^p,\quad b^2_Q\in L^q,\quad 1_{2Q}Tb^1_Q\in L^{q'},\quad 1_{2Q}T^*b^2_Q\in L^{p'}
 \end{equation*}
-[\dots] In the sub-duality case $1/p+1/q\leq 1$, the buffered assumption (H2) already follows from the seemingly weaker (H1) (cf.\ Remark 2.3). In a recent work of Martikainen, Mourgoglou and Tolsa \cite{MMT18}, the buffering is shown to be redundant in a slightly bigger range of exponents, but their main result for local $Tb$ theorems \cite[Theorem 4.6]{MMT18}, while also allowing more general underlying measures, is restricted to antisymmetric kernels, $K(x,y)=-K(y,x)$.
+[\dots] In the sub-duality case $1/p+1/q\leq 1$, the buffered assumption (H2) already follows from the seemingly weaker (H1) (cf.\ Remark 2.11). In a recent work of Martikainen, Mourgoglou and Tolsa \cite{MMT18}, the buffering is shown to be redundant in a slightly bigger range of exponents, but their main result for local $Tb$ theorems \cite[Theorem 4.6]{MMT18}, while also allowing more general underlying measures, is restricted to antisymmetric kernels, $K(x,y)=-K(y,x)$.
 \end{quote}
-\noindent\hfill --- \cite[Introduction, p.~2]{HN20}; Remark~2.3 ends: ``Our argument still requires the buffering for general exponents.''
+\noindent\hfill --- \cite[Introduction, p.~2]{HN20}, where (H1) and (H2) have the numbers (1.1) and (1.2); Remark~2.11 ends: ``Our argument still requires the buffering for general exponents.'' Version~1 of the preprint (2012, Remark~2.10, p.~3) says at this place: ``Whether one can remove the word `buffered' from Theorem~2.9 for general exponents remains open.'' (Theorem~2.9 there is Theorem~2.10 of version~2.)
 
 \subsection*{Precise restatement}
 Let $T$ be an operator on $\R^d$ with a standard Calder\'on--Zygmund kernel $K$: $|x-y|^d|K(x,y)|\lesssim1$ and $|x-y|^{d+\alpha}|K(x,y)-K(x',y)|+|x-y|^{d+\alpha}|K(x,y)-K(x,y')|\lesssim(|x-x'|+|y-y'|)^\alpha$ for $|x-x'|+|y-y'|<\frac12|x-y|$, some $\alpha\in(0,1]$ ($K$ qualitatively bounded, as in \cite{HN20}, so that $T$ is defined; only quantitative bounds matter). For $p\in[1,\infty]$, $u\in[0,\infty]$, a \emph{$(p,u)$-accretive system} for $T$ is a family $\{b_Q\}$ indexed by dyadic cubes with $\operatorname{supp}b_Q\subseteq Q$, $\frac1{|Q|}\int_Qb_Q=1$, $(\frac1{|Q|}\int_Q|b_Q|^p)^{1/p}\lesssim1$ and $(\frac1{|Q|}\int_Q|Tb_Q|^u)^{1/u}\lesssim1$; it is \emph{buffered} if the last condition is strengthened to $(\frac1{|2Q|}\int_{2Q}|Tb_Q|^u)^{1/u}\lesssim1$.
@@ -59,25 +55,166 @@ Let $p,q\in(1,\infty)$ with $1/p+1/q>1$. Suppose $T$ has a (not necessarily buff
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
 \item \emph{Origin and dyadic models:} the problem is posed in Hofmann's El Escorial survey \cite[Section~3.3.1]{Hof10}; for perfect dyadic model operators it was solved for all $p,q\in(1,\infty)$ by Auscher--Hofmann--Muscalu--Tao--Thiele \cite{AHMTT02}.
-\item \emph{Sub-duality range $1/p+1/q\le1$:} Auscher--Yang \cite{AY09} (after Hofmann's case $b^i_Q\in L^2$, $Tb^i_Q\in L^{2+\varepsilon}$ \cite{Hof07}) and Auscher--Routin \cite{AR13}; there unbuffered systems are automatically buffered by a Hardy inequality \cite[Remark~2.3]{HN20}. Auscher--Routin also treat $1/p+1/q>1$ under extra weak-boundedness-type side conditions.
-\item \emph{Buffered testing, full range:} Hyt\"onen--Nazarov \cite[Theorem~2.2]{HN20}: buffered systems suffice for all $p,q\in(1,\infty)$; this follows from their local $Tb$ theorem for maximal truncations \cite[Theorem~2.6]{HN20} ($1_QT_\#b^1_Q$, $1_Q(T^*)_\#b^2_Q$ uniformly in $L^0$).
+\item \emph{Sub-duality range $1/p+1/q\le1$:} Auscher--Yang \cite{AY09} (after Hofmann's case $b^i_Q\in L^2$, $Tb^i_Q\in L^{2+\varepsilon}$ \cite{Hof07}) and, by direct proofs, Auscher--Routin \cite{AR13} and Lacey--V\"ah\"akangas \cite{LV16}; there unbuffered systems are automatically buffered by a Hardy inequality \cite[Remark~2.11]{HN20}.
+\item \emph{Auscher--Routin beyond duality:} for $1/p+1/q>1$ their Theorem~3.1 \cite{AR13} assumes the buffered condition and two further conditions of weak boundedness type ((3.4) and (3.5) there). They thought that the statement without buffer ``is not correct for exponents close to 1, due to the inapplicability of Hardy inequalities, without a further hypothesis'' (arXiv version~2, p.~2). This is so for $d\ge3$, but not for $d=1$ and $d=2$; see Section~\ref{sec:ours}.
+\item \emph{Buffered testing, full range:} Hyt\"onen--Nazarov \cite[Theorem~2.10]{HN20}: buffered systems suffice for all $p,q\in(1,\infty)$; this follows from their local $Tb$ theorem for maximal truncations \cite[Theorem~2.13]{HN20} ($1_QT_\#b^1_Q$, $1_Q(T^*)_\#b^2_Q$ uniformly in $L^0$).
 \item \emph{Unbuffered testing beyond duality:} Martikainen--Mourgoglou--Tolsa \cite{MMT18} proved an improved Cotlar inequality: for measures of order $n$ on $\R^d$ (for Lebesgue measure $n=d$) and $p,q\in(1,2]$, the buffer can be dropped in the testing of $Tb^1_Q$ if $\frac1p+\frac1q<1+\frac1{nq}$ and in the testing of $T^*b^2_Q$ if $\frac1p+\frac1q<1+\frac1{np}$; in particular unbuffered testing suffices when $\frac1p+\frac1q<1+\frac1{n\max\{p,q\}}$. This is all of $p,q\in(1,2]$ when $n=1$, and $p,q\in[2-\varepsilon(n),2]$ in general. Their local $Tb$ theorem assumes antisymmetric kernels.
-\item \emph{Removal of antisymmetry:} Merlo--Mourgoglou--Puliatti \cite{MMP26} (arXiv:2610.40135, October 2026, unrefereed) extend the buffered and unbuffered fixed-truncation criteria above (same ranges) to kernels that are not necessarily antisymmetric, for non-doubling measures of polynomial growth on geometrically doubling metric spaces, and resolve the maximal-truncation version of Hofmann's problem for all $1<p,q\le\infty$.
-\item \emph{What remains:} the unbuffered fixed-truncation theorem in the rest of the super-duality range $1/p+1/q>1$, i.e.\ outside the region $p,q\in(1,2]$, $\frac1p+\frac1q<1+\frac1{d\max\{p,q\}}$ (for Lebesgue measure on $\R^d$), for general Calder\'on--Zygmund operators.
-\item \emph{Most recent confirmation of openness:} Merlo--Mourgoglou--Puliatti \cite{MMP26}: ``We do not know whether the unbuffered fixed-truncation theorem holds in this generality for the full range $1<p,q\leq\infty$.''
+\item \emph{Removal of antisymmetry:} Merlo--Mourgoglou--Puliatti \cite{MMP26} (arXiv:2610.40135, October 2026, unrefereed; automated assistance in editing and in checking the proofs disclosed by the authors) extend the buffered and unbuffered fixed-truncation criteria above (same ranges) to kernels that are not necessarily antisymmetric, for non-doubling measures of polynomial growth on geometrically doubling metric spaces, and resolve the maximal-truncation version of Hofmann's problem for all $1<p,q\le\infty$.
+\item \emph{A withdrawn claim:} a proof for all exponents, for operators that are bounded a priori, was announced in \cite{LV12} and withdrawn four days later (``The argument fails, due to a casual use of the classical Cotlar inequality''). It was to use only $(u,u)$-accretive systems, $u>1$; for $u<2$ these do not suffice, see Step~1 of the proof of (b) in Section~\ref{sec:ours}.
+\item \emph{What these results leave open:} for Lebesgue measure on $\R^d$, the unbuffered theorem in the rest of the super-duality range $1/p+1/q>1$, i.e.\ outside the region $p,q\in(1,2]$, $\frac1p+\frac1q<1+\frac1{d\max\{p,q\}}$. Section~\ref{sec:ours} settles this.
+\item \emph{Most recent statement on the full range:} Merlo--Mourgoglou--Puliatti \cite{MMP26}, for measures of polynomial growth: ``We do not know whether the unbuffered fixed-truncation theorem holds in this generality for the full range $1<p,q\leq\infty$.'' In \cite{MMT18} and \cite{MMP26} the same test functions serve for all truncations of $T$; for this version see ``What remains'' in Section~\ref{sec:ours}.
 \end{itemize}
 
-\section{Our progress}
-No progress yet.
+\section{Our progress}\label{sec:ours}
+\begin{theorem*}[Answer to the problem]
+Let $d\ge1$ and $p,q\in(1,\infty)$.
+
+\textup{(a)} If $d\le2$, or if $d\ge3$ and $\frac1p+\frac1q\le\frac d{d-1}$, then the answer is yes: if $T$ is as in the restatement
+above, $T$ has a $(p,q')$-accretive system and $T^*$ has a $(q,p')$-accretive system, not necessarily buffered, then $T$ is bounded
+on $L^2(\R^d)$, with norm controlled by $d,\alpha,p,q$ and the implied constants.
+
+\textup{(b)} If $d\ge3$ and $\frac1p+\frac1q>\frac d{d-1}$, then the answer is no: there is a constant $C$, and for every $\Lambda$
+there is a kernel $K\in C_c^\infty(\R^d\times\R^d)$, such that $K$ satisfies the kernel estimates with constant $C$ (for every
+$\alpha\in(0,1]$), $T$ has a $(p,q')$-accretive system and $T^*$ has a $(q,p')$-accretive system, both with constant $C$, and
+$\|T\|_{L^2\to L^2}\ge\Lambda$. There is also a single standard kernel $K$ with $|K|\le1$ for which $T$ and $T^*$ have such systems and
+$T$ is not bounded on $L^2(\R^d)$.
+\end{theorem*}
+\noindent So the word ``buffered'' in \cite[Theorem~2.10]{HN20} can be removed for all $p,q$ if $d\le2$, and exactly for
+$\frac1p+\frac1q\le\frac d{d-1}$ if $d\ge3$. No pair $(p,q)$ is left open.
+
+\smallskip\noindent\textbf{Dyadic cubes and all cubes.} As in \cite{HN20}, the systems are indexed by the dyadic cubes. Part (a) needs no other cubes, so it holds also if test functions are given on all
+cubes with sides parallel to the axes. In (b) the test functions are given on the dyadic cubes. If $p,q<2$, which is always the case for $d=3$, then there are operators as in (b) that have such test functions, with uniform constants, on all cubes with sides parallel to the axes at once.
+For $d\ge4$ and $\max\{p,q\}\ge2$ we claim (b) for systems on the dyadic cubes only. There is a construction for all cubes also in this case, but so far its proof has only been checked twice, and there is no independent reconstruction.
+
+\subsection*{Proof of (a)}
+We multiply the test functions by cut-offs which do not vary where the test functions are concentrated. This makes them buffered. The constants in $\lesssim$ depend only on
+$d,\alpha,p,q$ and the implied constants.
+
+\emph{Step 1 (what has to be shown).} Let $b=b^1_Q$, and let $\varphi:\R^d\to[0,1]$ be measurable, $\varphi=0$ outside $Q$ and $|\{x\in Q:\varphi(x)\ne1\}|\le\kappa|Q|$. If
+$\kappa$ is small, depending on $p$ and on the bound for $b$ in $L^p$, then by H\"older's inequality the mean value $m$ of $\varphi b$ over $Q$ satisfies $|m-1|\le\frac12$. We have
+\[
+T(\varphi b)(x)=\varphi(x)\,Tb(x)+\int_QK(x,y)\bigl(\varphi(y)-\varphi(x)\bigr)b(y)\,dy .
+\]
+Since $\varphi=0$ outside $Q$, only the values of $Tb$ on $Q$ matter in the first term. So $\varphi b/m$ is a buffered test function for $T$ as soon as
+\begin{equation*}\tag{1}
+\|E\|_{L^{q'}(2Q)}\lesssim|Q|^{1/q'},\qquad\text{where}\quad E(x)=\int_Q\frac{|\varphi(x)-\varphi(y)|}{|x-y|^d}\,|b(y)|\,dy .
+\end{equation*}
+If there is such a $\varphi$ for every $Q$, then $T$ has a buffered $(p,q')$-accretive system. The hypotheses are symmetric in $(T,p,q)$ and $(T^*,q,p)$, so $T^*$ has a
+buffered $(q,p')$-accretive system, and $T$ is bounded by \cite[Theorem~2.10]{HN20}. It remains to find $\varphi$ with (1). By translation and scaling we may assume $Q=[0,1]^d$. We
+fix $\theta\in(0,\frac14)$ with $2d\theta\le\kappa$; the constants in $\lesssim$ may depend on $\theta$.
+
+\emph{Step 2 (the cut-off).} If $d=1$, let $\varphi(x)=\min(1,\operatorname{dist}(x,Q^c)/\theta)$. Then $E\le\theta^{-1}\int_Q|b|\lesssim1$. Let $d\ge2$. We put
+$\varphi(x)=\prod_{j=1}^d\varphi_j(x_j)$ and define $\varphi_1$; the other factors are defined in the same way. Write $x=(s,x')$, $y=(t,y')$ with $s,t\in\R$, let $b=0$ outside $Q$, and let
+\[
+b^*(s,y')=\sup_{h>0}\frac1{2h}\int_{s-h}^{s+h}|b(t,y')|\,dt,\qquad\mu(s)=\|b^*(s,\cdot)\|_{L^p(\R^{d-1})} .
+\]
+By the maximal theorem on lines, $\|\mu\|_{L^p(\R)}\lesssim\|b\|_p\lesssim1$. Moreover $\mu$ is lower semicontinuous. So there is $\lambda\lesssim1$ such that the open set
+$O=\{\mu>\lambda\}$ has measure at most $\theta/2$. Let $\varphi_1=0$ outside $[0,1]$ and
+\[
+\varphi_1(s)=\min\Bigl\{1,\ \frac2\theta\bigl|[0,s]\setminus O\bigr|,\ \frac2\theta\bigl|[s,1]\setminus O\bigr|\Bigr\},\qquad0\le s\le1 .
+\]
+Then $\varphi_1=1$ on $[\theta,1-\theta]$, so $|\{x\in Q:\varphi(x)\ne1\}|\le2d\theta$. Also $|\varphi_1(s)-\varphi_1(t)|\le\frac2\theta|s-t|$, and $\varphi_1$ is constant on the closure of every
+component of $O$.
+
+\emph{Step 3 (proof of \textup{(1)} for $d\ge2$).} Since $|\varphi(x)-\varphi(y)|\le\sum_j|\varphi_j(x_j)-\varphi_j(y_j)|$, it suffices to estimate
+$E_1(x)=\int_Q|\varphi_1(s)-\varphi_1(t)|\,|x-y|^{-d}|b(y)|\,dy$. First let $s\in[-1,2]\setminus O$. With $r=|x'-y'|$ we have
+$|\varphi_1(s)-\varphi_1(t)|\,|x-y|^{-d}\lesssim(|s-t|+r)^{1-d}$. This is an even decreasing function of $s-t$. Its integral over $|s-t|\le2$ is $\lesssim k(r)$, where $k(r)=r^{2-d}$ if $d\ge3$ and
+$k(r)=1+\log^+\frac1r$ if $d=2$. Hence
+\[
+E_1(s,x')\lesssim\int_{[0,1]^{d-1}}k(|x'-y'|)\,b^*(s,y')\,dy' .
+\]
+For $d\ge3$ this is a fractional integral of order one in $\R^{d-1}$, and $\frac1{q'}\ge\frac1p-\frac1{d-1}$ by hypothesis. So the Hardy--Littlewood--Sobolev inequality (Young's inequality if $d=2$)
+and H\"older's inequality on bounded sets show that the norm of $E_1(s,\cdot)$ in $L^{q'}([-\frac12,\frac32]^{d-1})$ is $\lesssim\mu(s)\le\lambda\lesssim1$.
+
+Now let $s\in O\cap[-\frac12,\frac32]$, and let $(s_-,s_+)$ be the component of $O$ that contains $s$. Then $s_\pm\in[-1,2]\setminus O$ and $\varphi_1(s)=\varphi_1(s_\pm)$. The points $y$ with
+$s_-\le t\le s_+$ contribute nothing to $E_1(s,x')$. If $t<s_-$, then $|s_--t|\le|s-t|$; if $t>s_+$, then $|s_+-t|\le|s-t|$. Hence $E_1(s,x')\le E_1(s_-,x')+E_1(s_+,x')$, and the estimate of the
+first case holds, with twice the constant, for every $s\in[-\frac12,\frac32]$. We integrate the power $q'$ of this norm over $s$ and get (1). \hfill$\square$
+
+\smallskip\noindent\textbf{Truncations.} Part (a) also holds for $T_\delta f(x)=\int_{|x-y|>\delta}K(x,y)f(y)\,dy$, where $K$ is standard and not necessarily bounded, if $T_\delta$ and $(T_\delta)^*$ have such systems; the bound does not
+depend on $\delta$. Steps 1--3 use only that the kernel is bounded and $\lesssim|x-y|^{-d}$. So they give buffered systems $\{\tilde b^1_Q\}$ for $T_\delta$ and $\{\tilde b^2_Q\}$ for
+$(T_\delta)^*$. The kernel of $T_\delta$ is not standard. But for truncation levels $\varepsilon\ge16\sqrt d\,\delta$ the proof of the Cotlar inequality \cite[Lemma~3.2]{HN20} applies to $T_\delta$, because
+there the kernel is used only at distances larger than $\delta$, and for $\delta<\varepsilon<16\sqrt d\,\delta$ a trivial estimate is enough. Let $T^\delta$ be the operator with the kernel
+$K(x,y)\psi(|x-y|/\delta)$, where $\psi$ is smooth, $\psi=0$ on $[0,1]$ and $\psi=1$ on $[2,\infty)$. This kernel is bounded, and it is standard uniformly in $\delta$. It follows that $\{\tilde b^1_Q\}$ and
+$\{\tilde b^2_Q\}$ are accretive systems for the maximal truncations of $T^\delta$ and $(T^\delta)^*$, with an exponent $u>1$ in the testing condition, and $T^\delta$ is bounded by \cite[Theorem~2.13]{HN20}.
+Finally $|T_\delta f-T^\delta f|$ is at most a constant times the maximal function of $f$.
+
+\smallskip\noindent\textbf{Remark (a Cotlar inequality without buffer).} A second proof of (a) replaces the Cotlar inequality of \cite[Lemma~3.2]{HN20} by $1_QT_\#b^1_Q\lesssim M_pb^1_Q+M_{q'}(1_QTb^1_Q)$, where $M_rf=(M|f|^r)^{1/r}$ and $M$ is the
+maximal operator, and uses \cite[Theorem~2.13]{HN20}. One tests on small cubes $R\subset Q$ with $\eta b^2_R$ in place of $b^2_R$, where the cut-off $\eta$ is a function of the distance to $R^c$, measured along paths that may pass for free through the cubes in which
+$|b^1_Q|^p+|b^2_R|^q$ has a large mass in comparison with their side. The same argument works for $T_\delta$ and truncation levels $\varepsilon\ge\delta$: the smoothness of $K$ is needed only at distances larger than $\varepsilon$, where $T_\delta$ and $T$ have the same kernel. This gives a second proof of the statement
+on truncations. The complete texts are kept with the audit records.
+
+\smallskip\noindent\textbf{Remark (bounded kernels).} That $K$ is bounded, or truncated, is used in the proof of (a) (Fubini's theorem), but the bound does not enter the estimates. If $K$ is unbounded and $T$ is only known to be
+bounded on $L^2$, then for $\frac1p+\frac1q>1$ the identity $\int\beta\,Tf=\int f\,T^*\beta$ can fail for $f\in L^p$, $\beta\in L^q$, even if both integrals converge absolutely. An example is the Hilbert transform
+$Hf(x)=\frac1\pi\,\mathrm{p.v.}\!\int_{-1}^1\frac{f(y)}{x-y}\,dy$ on $(-1,1)$ with $f(x)=(\frac{1+x}{1-x})^{1/2}$ and $\beta(x)=(1-x^2)^{-1/2}$: here $Hf=-1$ and $H\beta=0$. We claim nothing for such operators.
+
+\subsection*{Proof of (b): the main ideas}
+Let first $p,q<2$ and $s=\max\{p,q\}$; let $Q_0=[0,1)^d$ and $L=2^N$, where $N$ is large.
+
+\emph{Step 1 (a large operator with test functions in $L^s$).} We take scales $1\gg2^{-m_1}\gg2^{-n_1}\gg2^{-m_2}\gg2^{-n_2}\gg\cdots$ that decrease very fast, and
+\[
+T_0f=\sum_k\sum_Pc_P\,\zeta_P\,\bigl(\phi_k*(\zeta_Pf)\bigr),\qquad|c_P|\le1 .
+\]
+Here $P$ runs over the dyadic cubes of side $2^{-n_{k-1}}$ in $Q_0$ ($n_0=0$), the smooth function $\zeta_P$ is $1$ on most of $P$ and $0$ outside $P$, and $\phi_k$ is an even approximate identity at the scale $2^{-m_k}$. The kernel is symmetric, and it
+satisfies the kernel estimates with a constant that does not depend on the number of scales.
+
+We regard $k$ as time and choose a point of $Q_0$ at random. Let $P$ be the cube of side $2^{-n_k}$ that contains it, and let $f$ be a test function, supported in some dyadic cube $Q$. Then the mean value $g$ of $f$ over $P$ is a martingale. Let $W$ be the sum of
+the numbers $c$ up to time $k$, and let $A$ be the sum of the numbers $cg$, so that $dA=g\,dW$. If the scales are sufficiently different, then at the end $T_01=W+O(1)$ and $T_0f=A+O(1)$, up to a small set. The numbers $c_P$ are chosen such that $W$ performs
+the following walk. Fix a small number $\pi=2^{-\nu}$ and $r=4/\pi$. A \emph{visit} belongs to a point $a$: it begins at $W=a$, and $W$ runs to a point at the distance $\Lambda$ from $a$. When $W$ has arrived at a point at the distance $\delta$ from $a$ with $\delta>1$, the subcubes are divided into two classes. In the first class (proportion $1-\pi$) $W$ then runs
+towards $a$, to the distance $\delta/(2r)$. In the second class $W$ runs away from $a$, to the distance $r\delta/2$; but if the visit has made as many moves away from $a$ as towards $a$, then the visit ends, and a new one begins, with $a'=W$, in the opposite direction, and with a distance $\Lambda'$ that is half of the last $\delta$. The walk stops if $\delta\le1$. The first visit has $a=0$ and $\Lambda=L$.
+
+At each division the test function is changed as follows: $g$ becomes $g_-=A/(W-a)$ in the first class and $g_+=(g-(1-\pi)g_-)/\pi$ in the second one. This does not change the mean value, and in the first class $A=g_-(W-a)$ from now on, so $|A|\le|g_-|$ at the end if the visit is not left. At the beginning of a visit write
+$|w|=|A|/\Lambda$ (with a suitable sign of $w$) and $v=g-w$. A computation shows that the next visit begins with $(w/\pi-v,\,2v)$ in place of $(v,w)$, with probability $\pi$, or with $(-v,2v)$, with probability at most $2\pi^2$. Hence the expectation of $|v|^s+2^s\pi^{1-s}|w|^s$ is halved, at least, in each visit, if $\pi^{2-s}$ is small. \emph{This is the only place where $s<2$ is
+used.} So at the end $|g|^s+|A|^s$ has a bounded expectation, uniformly in $N$, and the same is true if one starts with $g=1$, $|A|\le1$ at any time of the walk. This means that every dyadic cube $Q\subset Q_0$ has a test function $b^0_Q$ with mean one for which $b^0_Q$ and $1_QT_0b^0_Q$ are bounded in $L^s$ (normalized), although
+$|T_01_P|\ge L-C$ on half of the cube $P$ that is reached when $W=L$ for the first time. In particular $(s,s)$-accretive systems for $T$ and $T^*$ do not suffice if $s<2$, in any dimension, not even if they are given on all cubes.
+
+\emph{Step 2 (transport along curves).} Write $g_Q=b^0_Q$ and $T_0b^0_Q=A_Q+O(1)$ on $Q$. Now we correct $T_0$ at a scale $\ell$ that is much smaller than all scales of Step~1. On each dyadic cube $P\subset Q_0$ of side $\ell$ we want functions $e_1,e_1'$ of mean one and $e_2,e_2'$ of mean zero, and an operator $T_1$ with bounded constants, such that $T_1e_1=0$, $T_1e_2=-1$, $T_1^*e_1'=0$, $T_1^*e_2'=-1$ on
+$P$. Then
+\[
+b^1_Q=\sum_{P\subset Q}(g_Qe_1+A_Qe_2),\qquad b^2_Q=\sum_{P\subset Q}(g_Qe'_1+A_Qe'_2)
+\]
+satisfy $(T_0+T_1)b^1_Q=O(1)$ and $(T_0+T_1)^*b^2_Q=O(1)$ on $Q$. Since $\langle T_1e_2,e_1'\rangle=-|P|$ and $\langle e_2,T_1^*e_1'\rangle=0$, such functions cannot live on $P$ alone: an amount $|P|$ has to be carried from $P$ to the exterior of $Q$. This is done by a chain of balls of radius $\rho=\rho_0\ell$ along a curve; for $d\ge3$ the curves of
+different cubes $P$ can be chosen disjoint. On the balls $|e_1|=|e_2|=E$ and $|e_1'|=|e_2'|=E'$. A kernel of size $\rho^{-d}$ between neighbouring balls carries at most $CEE'\rho^d$, so we need $EE'\rho_0^d\ge c$. On the other hand, the chains have no influence on the norms in $L^p$ and $L^q$ if $E^p\rho_0^{d-1}\to0$ and
+$(E')^q\rho_0^{d-1}\to0$ as $\rho_0\to0$. \emph{Both are possible if and only if $(d-1)(\frac1p+\frac1q)>d$.} The kernels between neighbouring balls are given by an explicit formula of finite rank. The kernel of $T_1$ satisfies the kernel estimates with a constant $C(d,p,q)$, and $\|T_1\|_{L^2\to L^2}\le C(d,p,q)$.
+
+\emph{Step 3 (the boundary of $Q$).} We cut $b^1_Q$ and $b^2_Q$ off where the chain of $P$ leaves $Q$. Each curve crosses the boundary of each of the dyadic cubes $Q\ni P$ of Step~1 exactly once, at different points for different $Q$. On the link where the chain of $P$ leaves $Q$ the kernel is changed such that $T_1$ and $T_1^*$ have the right values on $Q$ also
+for the functions that are cut off. This is possible because $b^1_Q$ and $b^2_Q$ have the same coefficients $g_Q,A_Q$. On the first ball outside $Q$ the function $Tb^1_Q$ is very large; the systems are not buffered. For all other dyadic cubes multiples of indicator functions will do. So $T=T_0+T_1$ satisfies the hypotheses with constants that do not depend on $N$, and
+$\|T\|\ge\|T_0\|-\|T_1\|\ge cL-C$.
+
+\emph{Step 4 (all exponents).} Let $p<2\le q$; the case $q<2\le p$ is symmetric. For the exponent $q$ the scheme of Step~1 fails. Now there are two pairs, $(g,A)$ for $T_0$ and $(h,B)$ for $T_0^*$. At the beginning of some of the visits we insert steps in which $c_P$ is replaced by the function $\cos(2\pi2^{m_k}x_1)$ on one side of the kernel. In such a step $A$ changes by $gz$, where $z$ has mean zero, and $B$ changes by the mean value of
+$hz$; so $B$ can be brought to zero by small changes of $h$. The visits without such steps multiply the relevant moments of order $p$ and $q$ by $\pi^{1-p/2}$ and $\pi^{1-q/2}$, the other ones by $\pi^{1-p}$ and $\pi$ (up to constants). With a suitable periodic pattern both moments decrease; it exists because $(p-1)(q-1)<1$, that is, $\frac1p+\frac1q>1$. The coefficients of
+$b^1_Q$ and $b^2_Q$ are now different, and at the point where the chain of $P$ leaves $Q$ an amount $(h_QA_Q-g_QB_Q)|P|$ is left over. The sum over $P\subset Q$ is zero if a suitable bounded constant is added to $A_Q$, because $\int_Qb^2\,T_0b^1=\int_Qb^1\,T_0^*b^2$ for functions on $Q$. So further chains inside $Q$, which join the points where the chains leave $Q$, can redistribute it.
+
+\emph{Step 5 (one operator).} Let $T_j$ be such operators with $\|T_j\|\ge j$. We move them by dilations and translations to dyadic cubes $Q_j$ which are so large that the kernels are at most $1$, and which are far apart in comparison with their size, and we add them. For a dyadic cube that strictly contains some $Q_j$ the test function is a multiple of the indicator of the part that is not
+close to any of the $Q_i$.
+
+\emph{Test functions on all cubes, $p,q<2$.} Here the curves are almost parallel to the vector $(1,\dots,1)$. So they leave every cube only once, and the coefficients used on the chain of $P$ depend only on the distance from $P$; this is possible since the scales $2^{-n_k}$ are very different.
+
+\smallskip\noindent\textbf{Paper with complete proofs.} Curated by Paata Ivanisvili, \emph{The local $Tb$ theorem without buffer: the sharp range of exponents} (\texttt{paper/local-tb-unbuffered/main.pdf}, 27~pp.; paper final, passed two independent paper audits). Part (a) and the statement on truncations are Theorem~1
+there, part (b) is Theorem~2 and Corollary~4, the answer to the problem is Corollary~3, and the statement on $(s,s)$-accretive systems is Theorem~5.
+
+\smallskip\noindent\textbf{Credit and novelty.} Part (a) rests on the theorem of Hyt\"onen and Nazarov for buffered systems \cite{HN20}, which is used as a black box. A Cotlar inequality without buffer was first proved by Martikainen, Mourgoglou and Tolsa \cite{MMT18}; they choose a cube near whose boundary $|b^1_Q|^p$ has little mass, and
+do not change the test functions. Known before without buffer: $\frac1p+\frac1q\le1$ \cite{AY09,AR13}, and $p,q\in(1,2]$ with $\frac1p+\frac1q<1+\frac1{d\max\{p,q\}}$ (\cite{MMT18} for antisymmetric kernels,
+\cite{MMP26}, unrefereed, in general). For $d=1$ the latter is all $p,q\in(1,2]$, so the gain for $d=1$ is small. That the statement may fail for exponents close to $1$ was expected by Auscher and Routin \cite{AR13}, and after the proof of Theorem~6.8 in the arXiv version of \cite{AHMTT02} it is remarked, without an example, that dual
+exponents are necessary to control $\langle Tb^1_Q,b^2_Q\rangle$. We found no counterexample in the literature. The theorem is new as far as we can tell, apart from the known cases of (a).
+
+\smallskip\noindent\textbf{What remains.} Nothing for the problem as stated. For $d\ge3$ and $\frac1p+\frac1q>\frac d{d-1}$ two variants with stronger hypotheses are open: the same functions $b_Q$ satisfy the testing conditions for all truncations $T_\varepsilon$ with uniform constants, as in \cite{MMT18,MMP26}
+(in our example this is not so); the kernel is antisymmetric. In \cite{MMT18} the problem is stated with test functions on every cube, not only on the dyadic ones. In this form the positive half (a) is the same, and the negative half is proved here for $p,q<2$. For $d\ge4$, $\max\{p,q\}\ge2$ and $\frac1p+\frac1q>\frac d{d-1}$ there is a proof as well; it has been checked completely twice, but there is no independent reconstruction, and we do not count this form as settled.
+
+\smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
+
+\smallskip\noindent Audit records: \texttt{targets/local-tb-unbuffered/AUDIT.md}.
 
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
-\bibitem{HN20} T.~Hyt\"onen, F.~Nazarov, \emph{The local $Tb$ theorem with rough test functions}, Adv.\ Math.\ \textbf{372} (2020), Article~107306, 35~pp.; arXiv:1206.0907.
+\bibitem{HN20} T.~Hyt\"onen, F.~Nazarov, \emph{The local $Tb$ theorem with rough test functions}, Adv.\ Math.\ \textbf{372} (2020), Article~107306, 35~pp.; arXiv:1206.0907 (version~2, 2020; version~1 has a weaker main theorem).
 \bibitem{AHMTT02} P.~Auscher, S.~Hofmann, C.~Muscalu, T.~Tao, C.~Thiele, \emph{Carleson measures, trees, extrapolation, and $T(b)$ theorems}, Publ.\ Mat.\ \textbf{46} (2002), no.~2, 257--325.
 \bibitem{Hof10} S.~Hofmann, \emph{Local $T(b)$ theorems and applications in PDE}, in: Harmonic Analysis and Partial Differential Equations, Contemp.\ Math.\ \textbf{505}, Amer.\ Math.\ Soc., Providence, RI, 2010, 29--52.
 \bibitem{Hof07} S.~Hofmann, \emph{A proof of the local $Tb$ theorem for standard Calder\'on--Zygmund operators}, unpublished manuscript (2007), arXiv:0705.0840.
 \bibitem{AY09} P.~Auscher, Q.~X.~Yang, \emph{BCR algorithm and the $T(b)$ theorem}, Publ.\ Mat.\ \textbf{53} (2009), no.~1, 179--196.
-\bibitem{AR13} P.~Auscher, E.~Routin, \emph{Local $Tb$ theorems and Hardy inequalities}, J.\ Geom.\ Anal.\ \textbf{23} (2013), no.~1, 303--374.
+\bibitem{AR13} P.~Auscher, E.~Routin, \emph{Local $Tb$ theorems and Hardy inequalities}, J.\ Geom.\ Anal.\ \textbf{23} (2013), no.~1, 303--374; arXiv:1011.1747.
 \bibitem{MMT18} H.~Martikainen, M.~Mourgoglou, X.~Tolsa, \emph{Improved Cotlar's inequality in the context of local $Tb$ theorems}, J.\ Funct.\ Anal.\ \textbf{274} (2018), no.~5, 1255--1275. DOI~10.1016/j.jfa.2017.12.013; arXiv:1512.02950.
 \bibitem{MMP26} A.~Merlo, M.~Mourgoglou, C.~Puliatti, \emph{Local $Tb$ theorems with applications to the Neumann problem and caloric measure}, arXiv:2610.40135 (October 2026, v2 November 2026), unrefereed.
+\bibitem{LV12} M.~T.~Lacey, A.~V.~V\"ah\"akangas, \emph{On the local $Tb$ theorem under minimal integrability}, arXiv:1206.2861 (13~June 2012), withdrawn on 17~June 2012.
+\bibitem{LV16} M.~T.~Lacey, A.~V.~V\"ah\"akangas, \emph{On the local $Tb$ theorem: a direct proof under the duality assumption}, Proc.\ Edinb.\ Math.\ Soc.\ (2) \textbf{59} (2016), no.~1, 193--222; arXiv:1209.4161.
 \end{thebibliography}
 \end{document}

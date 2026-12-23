@@ -1,0 +1,22 @@
+--- forms for all dimensions (Proposition 4.1); only beta is read
+s= 5: vertex sum = 8 p_s; (K2) with K=0: True; deg Pi = (2,1); no zero of lc_e, Pi(x,0), disc_e for x >= {'lc_e': 0, 'Pi(x,0)': 2}; Pi(x_n,e)>0 on e>=0 for n=0..59 one by one: True => for all n; second proof for real x>=1/2 (Bernstein, 1 boxes): True
+s= 7: vertex sum = 12 p_s; (K2) with K=0: True; deg Pi = (3,1); no zero of lc_e, Pi(x,0), disc_e for x >= {'lc_e': 0, 'Pi(x,0)': 2}; Pi(x_n,e)>0 on e>=0 for n=0..59 one by one: True => for all n; second proof for real x>=1/2 (Bernstein, 1 boxes): True
+s= 9: vertex sum = 16 p_s; (K2) with K=0: True; deg Pi = (4,2); no zero of lc_e, Pi(x,0), disc_e for x >= {'lc_e': 0, 'Pi(x,0)': 2, 'disc_e': 2}; Pi(x_n,e)>0 on e>=0 for n=0..59 one by one: True => for all n; second proof for real x>=1/2 (Bernstein, 35 boxes): True
+s=11: vertex sum = 20 p_s; (K2) with K=0: True; deg Pi = (5,2); no zero of lc_e, Pi(x,0), disc_e for x >= {'lc_e': 0, 'Pi(x,0)': 2, 'disc_e': 2}; Pi(x_n,e)>0 on e>=0 for n=0..59 one by one: True => for all n; second proof for real x>=1/2 (Bernstein, 31 boxes): True
+s=13: vertex sum = 24 p_s; (K2) with K=1: True; deg Pi = (8,4); no zero of lc_e, Pi(x,0), disc_e for x >= {'lc_e': 0, 'Pi(x,0)': 3, 'disc_e': 159810}; Pi(x_n,e)>0 on e>=0 for n=0..319621 one by one: True => for all n
+--- fixed dimension (Proposition 5.1)
+s=15, d=56: vertex sum = 28 p_s; Sum_u beta(u,0)=0; P(X_l,e)>0 on e>=0 for l=0..19 one by one: True; for all X>=X_8, e>=0: True (triangles 17, depth 7, degree 7)  [208s]
+s=17, d=56: vertex sum = 32 p_s; Sum_u beta(u,0)=0; P(X_l,e)>0 on e>=0 for l=0..19 one by one: True; for all X>=X_8, e>=0: True (triangles 27, depth 10, degree 8)  [208s]
+s=19, d=56: vertex sum = 36 p_s; Sum_u beta(u,0)=0; P(X_l,e)>0 on e>=0 for l=0..19 one by one: True; for all X>=X_8, e>=0: True (triangles 55, depth 10, degree 9)  [208s]
+s=21, d=53: vertex sum = 40 p_s; Sum_u beta(u,0)=0; P(X_l,e)>0 on e>=0 for l=0..19 one by one: True; for all X>=X_8, e>=0: True (triangles 49, depth 10, degree 10)  [208s]
+s=23, d=53: vertex sum = 44 p_s; Sum_u beta(u,0)=0; P(X_l,e)>0 on e>=0 for l=0..19 one by one: True; for all X>=X_8, e>=0: True (triangles 45, depth 10, degree 11)  [208s]
+s=25, d=53: vertex sum = 48 p_s; Sum_u beta(u,0)=0; P(X_l,e)>0 on e>=0 for l=0..19 one by one: True; for all X>=X_8, e>=0: True (triangles 33, depth 10, degree 12)  [209s]
+s=27, d=53: vertex sum = 52 p_s; Sum_u beta(u,0)=0; P(X_l,e)>0 on e>=0 for l=0..19 one by one: True; for all X>=X_8, e>=0: True (triangles 31, depth 10, degree 13)  [209s]
+s=29, d=53: vertex sum = 56 p_s; Sum_u beta(u,0)=0; P(X_l,e)>0 on e>=0 for l=0..19 one by one: True; for all X>=X_8, e>=0: True (triangles 19, depth 7, degree 14)  [209s]
+s=31, d=53: vertex sum = 60 p_s; Sum_u beta(u,0)=0; P(X_l,e)>0 on e>=0 for l=0..19 one by one: True; for all X>=X_8, e>=0: True (triangles 19, depth 7, degree 15)  [209s]
+s=33, d=53: vertex sum = 64 p_s; Sum_u beta(u,0)=0; P(X_l,e)>0 on e>=0 for l=0..19 one by one: True; for all X>=X_8, e>=0: True (triangles 15, depth 6, degree 16)  [210s]
+s=35, d=53: vertex sum = 68 p_s; Sum_u beta(u,0)=0; P(X_l,e)>0 on e>=0 for l=0..19 one by one: True; for all X>=X_8, e>=0: True (triangles 7, depth 3, degree 17)  [211s]
+s=37, d=53: vertex sum = 72 p_s; Sum_u beta(u,0)=0; P(X_l,e)>0 on e>=0 for l=0..19 one by one: True; for all X>=X_8, e>=0: True (triangles 1, depth 0, degree 18)  [212s]
+s=43, d=57: vertex sum = 84 p_s; Sum_u beta(u,0)=0; P(X_l,e)>0 on e>=0 for l=0..19 one by one: True; for all X>=X_8, e>=0: True (triangles 1, depth 0, degree 21)  [215s]
+s=49, d=57: vertex sum = 96 p_s; Sum_u beta(u,0)=0; P(X_l,e)>0 on e>=0 for l=0..19 one by one: True; for all X>=X_8, e>=0: True (triangles 1, depth 0, degree 24)  [220s]
+ALL VERIFIED

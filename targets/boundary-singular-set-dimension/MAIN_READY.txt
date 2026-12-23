@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+
+READY: targets/boundary-singular-set-dimension (follow-up to N099)
+Time: Tuesday 22 December 2026, 01:50 PT
+Claims: (1) h harmonic in a C^1 domain, zero on an open piece of the boundary: the set of boundary points near which h changes sign has upper Minkowski dimension <= d-2 (sharp); this answers, for C^1 domains and the Laplace operator, the first of the further questions of Gallegos (2023); (2) Lipschitz domains with constant tau: <= d-2+eps(d,tau), eps -> 0; (3) the set of boundary points with doubling index tending to infinity has dimension <= d-2 in C^1 domains.
+constructor_A.md      md5 7085f4dcdb309645f13de6cb0683e041   (frozen; later remarks go to constructor_A2.md)
+blind_statements_A.md md5 0b4241bd9f98675e26f33bcac72bec50
+blind_hints_A.md      md5 a3ab65fa595ad3ec5b16e4f495c2c985   (level 2)
+Changes with respect to the version of 01:24 PT (md5 c592131e31d5027da896c7bc6b464889): title; header (not claimed, credit); Theorem 1 without the superfluous uniform continuity; Lemma 2.1 iteration stated for j>=1; one sentence in section 5 (common choice of parameters); section 7 items 1, 4, 5; Lemma number in the quotation of Theorem KN; reference [Cai]. No change in the mathematics.
+Read once line by line by a second reader: no error in the proofs. Weakest step: section 4 (Proposition 4.1).

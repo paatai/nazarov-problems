@@ -1,0 +1,30 @@
+% Curated by Paata Ivanisvili
+% Audit A, proposed text for problem N029 (sheet version md5 2a3610c918b99a6a592ca8a56c68f878, which already contains item (ix)).
+% Five places change: T1 (heading paragraph), T2 (item (v)), T3 (new item (x), after (ix)), T4 ("Still open"), T5 (credits, audit record). Only macros of the sheet are used.
+
+% ---------------------------------------------------------------- T1: in the paragraph "Our progress" of the first page
+% Replace the sentence that begins "Question~(b): if $n\ge3$ and $1<p<\frac n{n-2}$, ..." and the sentence "Open: ..." by:
+Question~(b): for every symmetric convex body, every $n\ge1$ and every $p>1$ we have $\varepsilon^*(n,p,\lambda)\ge c(n,p)\lambda^2$ for $0<\lambda\le1$, with a constant that does not depend on the body. The order as $\lambda\to0$ is now known for balls and every $p\ne\frac n{n-2}$: there is no decay if $n\le2$ or $p<\frac n{n-2}$ (this holds for every symmetric convex body, by the theorem in problem N023), and $\varepsilon^*(n,p,\lambda)$ is comparable to $\lambda^2$ if $n\ge3$ and $p>\frac n{n-2}$; for balls and $p=\frac n{n-2}$ it lies between multiples of $\lambda^2$ and $\lambda$. Open: the sharp constant for cubes, $n\ge2$ and $\lambda=1$, and the sharp constants for $\lambda<1$; cubes at fixed $\lambda<1$ and large $p$; the order as $\lambda\to0$ for balls and $p=\frac n{n-2}$, and for bodies that are not ellipsoids when $n\ge3$ and $p$ is large. See the section \emph{Our progress} below.
+
+% ---------------------------------------------------------------- T2: in item (v), after "previously $(1+\lambda)^n-1$."
+For fixed $n$ and $p$ the order is improved to $\lambda^2$ in (x).
+
+% ---------------------------------------------------------------- T3: new item, after item (ix)
+\item[(x)] \emph{Question (b): the order in $\lambda$.} \emph{For all $n\ge1$ and $1<p<\infty$ there is $c=c(n,p)>0$ such that
+\[
+\|M_\lambda f\|_p^p\ge(1+c\lambda^2)\,\|f\|_p^p
+\]
+for every symmetric convex body $K\subset\R^n$, every $\lambda\in(0,1]$ and every $0\le f\in L^p(\R^n)$. For Euclidean balls, $n\ge3$ and $p>\frac n{n-2}$ the order $\lambda^2$ is exact: $c_1\lambda^2\le\varepsilon^*(n,p,\lambda)\le c_2\lambda^2$ for $0<\lambda\le1$, where $c_1,c_2>0$ depend only on $n$ and $p$.} Together with the inequality for $M_0$ (Zbarsky \cite{Zb} for $n\le2$, problem N023 for $n\ge3$) this gives the order of $\varepsilon^*(n,p,\lambda)$ as $\lambda\to0$ for balls and every $p\ne\frac n{n-2}$: it is $1$ if $n\le2$ or $p<\frac n{n-2}$, and $\lambda^2$ if $n\ge3$ and $p>\frac n{n-2}$. The same is true for the best constant that serves all symmetric convex bodies of $\R^n$ at once. For balls, $n\ge3$ and $p=\frac n{n-2}$ we know only $c\lambda^2\le\varepsilon^*(n,p,\lambda)\le(1+\lambda)^n-1$.
+
+\emph{Lower bound (idea).} By linear invariance we may assume $B\subset K\subset nB$, where $B$ is the Euclidean unit ball. \emph{One scale:} let $0\le g\le1$ and let the mean of $M_\lambda g-g$ over $4K$ be at most $\eta\lambda^2$. A mollification $u$ of $g$ has the same property up to a constant. Compare $u(y)$ with the average of $u$ over the translate of $\sqrt\eta\,\lambda K$ whose centre is $y+\sqrt\eta\,\lambda^2\,\nabla u(y)/|\nabla u(y)|$: the first order term is $\sqrt\eta\,\lambda^2|\nabla u(y)|$ and all other terms are $O(\eta\lambda^2)$. So $|\nabla u|\le C\sqrt\eta$, and $g$ is nearly constant on $2K$ if $\eta$ is small. \emph{All scales:} let $2^k<f(x)\le2^{k+1}$, $f_k=\min(f,2^{k+1})$, and let $r$ be a radius for which the average of $f_k$ over $x+rK$ is $\frac34\,2^k$. Either the mean of $M_\lambda f_k-f_k$ over $x+4rK$ is at least $\eta\lambda^22^{k+1}$, or $f$ is close to $\frac34\,2^k$ on most of $x+2rK$, and then points like $x$ are rare in this set. Two covering arguments of Vitali type and a summation over $k$ show that the points of the first kind carry at most $C\lambda^{-2}\int\big((M_\lambda f)^p-f^p\big)$ and the points of the second kind at most $\frac12\int f^p$.
+
+\emph{Upper bound.} Let $\frac np<\alpha<n-2$ and $f(x)=(1+|x|^2)^{-\alpha/2}$; then $f\in L^p(\R^n)$ and $-\Delta f\ge c\,(1+|x|^2)^{-1}f$. Let $\varrho=r(1+|x|^2)^{-1/2}$. The average of $f$ over a ball of radius $r$ whose centre has distance at most $\lambda r$ from $x$ is at most $(1+\alpha\lambda\varrho-c'\varrho^2+C\lambda^2\varrho^2)f(x)$ if $\varrho\le\frac14$, and at most $(1+\lambda)^n(1-c'')f(x)$ if $\varrho>\frac14$, because $f$ is superharmonic. Hence $M_\lambda f\le(1+C'\lambda^2)f$ for small $\lambda$. (The function $\min(1,|x|^{2-n})$ used in (v) is harmonic for $|x|>1$; then the term $-c'\varrho^2$ is missing and the first order in $\lambda$ remains.) For $p=\frac n{n-2}$ the upper bound follows from the functions $\min(1,|x|^{-(n-2+\tau)})$, $\tau\to0$.
+
+% ---------------------------------------------------------------- T4: in "Still open"
+% Replace "in question (b), for balls, $n\ge3$ and $p\ge\frac n{n-2}$, a quantitative lower bound as $\lambda\to0$;" by:
+in question (b), for balls, $n\ge3$ and $p=\frac n{n-2}$, the order of $\varepsilon^*(n,p,\lambda)$ as $\lambda\to0$ (between $\lambda^2$ and $\lambda$, see (x)); the exact order for bodies that are not ellipsoids when $n\ge3$ and $p$ is large; the joint dependence on $n$ and $\lambda$ (the constants in (x) depend on $n$);
+
+% ---------------------------------------------------------------- T5: at the end of "Credits", and in the list of audit records
+(x) is new as far as we can tell. Its lower bound replaces the compactness lemma of the source \cite[Lemma~1]{IJN17} (either a gain at one scale, or $M_\lambda f$ is large on most of the body) by a quantitative statement; the superharmonic functions in the upper bound are classical.
+
+% \noindent Audit record of (x): \texttt{targets/almost-centered-lambda/AUDIT.md}.\\

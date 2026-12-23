@@ -1,0 +1,6 @@
+d= 5  lower bound for Delta_d: [0.389484 +/- 3.78e-7]
+d= 6  lower bound for Delta_d: [0.419267 +/- 4.51e-7]
+d= 7  lower bound for Delta_d: [0.440008 +/- 3.13e-7]
+d=19  lower bound for Delta_d: [0.520150 +/- 1.47e-7]
+d=23  lower bound for Delta_d: [0.529249 +/- 1.91e-7]
+Delta_d > c_d/2 for 5 <= d <= 23 and r_23 > sqrt(3)/2, so for all d >= 5: verified with the simple body

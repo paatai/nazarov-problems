@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+d=7 q=3 J=100, 116 intervals, 390 classes of positive probability; 406 iterations, error 9.7e-13, 141 s
+weights: 111 iterations, largest 23.2, 263 s
+subsolutions: True
+supersolutions: True
+contraction factors: largest 0.994455 on [0.010640,0.010867]; boxes ordered: True
+RESULT: verified (283 s)

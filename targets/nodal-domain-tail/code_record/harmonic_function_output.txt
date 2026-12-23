@@ -1,0 +1,5 @@
+test 0: H Gamma(6-eta)/U = 1, largest error: 1.3e-15
+eta = 0.157764320676, eta/(2-eta) = 0.085637425464
+test 1: largest relative error of the martingale identity: 1.7e-28
+test 2: positive at random states: True; at a dead state: 3.2e-29; homogeneous: -9.9e-32
+test 3: P(sigma reaches T) T^eta for T = 10^2..10^8: 0.992 0.992 0.990 0.991 0.990 0.987 0.990

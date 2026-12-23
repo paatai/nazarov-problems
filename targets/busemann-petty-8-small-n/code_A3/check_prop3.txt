@@ -1,0 +1,19 @@
+# Curated by Paata Ivanisvili
+A = 1.1, P = 0              left 1.001870  right 1.001876  ok
+A = 1.1, P = 3 (1-x)_+^2    left 1.002151  right 1.002159  ok
+A = 1.1, P = (1-x)^2/(2x)   left 1.002013  right 1.002020  ok
+A = 1.3, P = 0              left 1.013932  right 1.014274  ok
+A = 1.3, P = 3 (1-x)_+^2    left 1.016223  right 1.016668  ok
+A = 1.3, P = (1-x)^2/(2x)   left 1.014873  right 1.015257  ok
+A = 1.7, P = 0              left 1.056016  right 1.061957  ok
+A = 1.7, P = 3 (1-x)_+^2    left 1.066557  right 1.074640  ok
+A = 1.7, P = (1-x)^2/(2x)   left 1.059327  right 1.065940  ok
+A = 2.5, P = 0              left 1.166454  right 1.229202  ok
+A = 2.5, P = 3 (1-x)_+^2    left 1.203878  right 1.295493  ok
+A = 2.5, P = (1-x)^2/(2x)   left 1.175823  right 1.245798  ok
+A = 0.8, P = 0              left 1.010733  right 1.010927  ok
+A = 0.8, P = 3 (1-x)_+^2    left 1.015655  right 1.015994  ok
+A = 0.8, P = (1-x)^2/(2x)   left 1.011857  right 1.012084  ok
+A = 0.5, P = 0              left 1.114366  right 1.136647  ok
+A = 0.5, P = 3 (1-x)_+^2    left 1.197461  right 1.243571  ok
+A = 0.5, P = (1-x)^2/(2x)   left 1.135448  right 1.163774  ok

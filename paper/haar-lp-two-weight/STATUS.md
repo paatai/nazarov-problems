@@ -225,3 +225,4 @@ The quadratic A_p constant is not computed: it is a supremum over sequences.
 - 2026-12-07 06:21 PT: re-review by paper audit 1 (round 1): **PASS** (its R1, R2, O1–O5 applied; sign corrections in Lemmas 7.1 and 8.2 correct under
   Δ_I f = ⟨f⟩_{I₋} − ⟨f⟩_{I₊} and consistent with the rest of each proof; the new [NTV99] quotation verbatim; clean build). Paper marked FINAL.
 
+**Acknowledgments (22 December 2026, 21:59 PT).** The earlier acknowledgment sentence is replaced by the standard one. Nothing else changed: the texts of the old and the new PDF were compared word by word. `main.tex` md5 16bbf9f916ffb76467b77a323a3249d1 (before: 4ba251285e303b0e294b368172d04d6a), `main.pdf` 16 pages, md5 7ccac35dd6bca0f572e15855c4dd7b5d (before: 427405a6f1a2b0f6c857443b26f1221b); four runs, clean log. Checksums further up belong to earlier versions. The paper stays FINAL.

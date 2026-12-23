@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+Output of two_block_search.py
+blocks (60,) q=6: largest 0.7147, genuinely several blocks 0.0000
+blocks (60,) q=8: largest 0.7982, genuinely several blocks 0.0000
+blocks (20, 20) q=6: largest 0.7045, genuinely several blocks 0.7045
+blocks (20, 20) q=8: largest 0.7795, genuinely several blocks 0.7795
+blocks (1, 30) q=6: largest 1.0000, genuinely several blocks 0.7229
+blocks (1, 30) q=8: largest 1.0000, genuinely several blocks 0.7967
+blocks (10, 10, 10) q=6: largest 0.6942, genuinely several blocks 0.6942
+blocks (1, 12, 12) q=8: largest 1.0000, genuinely several blocks 0.7891

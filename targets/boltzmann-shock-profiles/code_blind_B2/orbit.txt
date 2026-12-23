@@ -1,0 +1,12 @@
+velocities 156 quadruples 805908 min kernel 7.756223863493813e-20
+Mach number about 1.79; boundary conditions: 75 + 77 + 3 fluxes + 1 phase = 156, N = 156
+Newton step 0 residual 1.31e-01  min G/E_max 8.3e-07
+Newton step 1 residual 1.47e-03  min G/E_max 7.2e-05
+Newton step 2 residual 3.91e-06  min G/E_max 7.1e-05
+Newton step 3 residual 1.18e-11  min G/E_max 7.1e-05
+Newton step 4 residual 1.01e-15  min G/E_max 7.1e-05
+positive: True  H decreasing: True  H(-L)=0.07903 H(L)=-0.07793; H(E_-)=0.07903 H(E_+)=-0.07793
+fluxes, max deviation 6.661338147750939e-16
+distance to the equilibria at the ends (relative) 1.3716589527630335e-05 0.0006493839980120545
+rho(s): [1.1866 1.1866 1.1867 1.1869 1.1882 1.1961 1.2522 1.5212 1.94   2.1862
+ 2.2838 2.3192 2.3321 2.3371 2.3391 2.3399]

@@ -1,0 +1,39 @@
+Outputs of the programs in this folder, 22 December 2026 (PT). Evidence only, except for touching_check.py (complete finite check).
+
+== surgery_check
+6 x 6: 15199 instances with a unique longest filling (up to 36 sites); lemma confirmed for 3686 single surgeries and 0 pairs of surgeries; no failure
+   controls: additional contact outside the segment: 2888 of 4387 predictions fail; r not unique: 521 of 1750 fail; neighbours of U not closed: 3471 of 3686 fail
+7 x 7: 4114 instances with a unique longest filling (up to 44 sites); lemma confirmed for 1384 single surgeries and 0 pairs of surgeries; no failure
+   controls: additional contact outside the segment: 883 of 1241 predictions fail; r not unique: 703 of 1285 fail; neighbours of U not closed: 1308 of 1378 fail
+12 x 5: 7220 instances with a unique longest filling (up to 50 sites); lemma confirmed for 2934 single surgeries and 122 pairs of surgeries; no failure
+   controls: additional contact outside the segment: 1448 of 2035 predictions fail; r not unique: 3272 of 4221 fail; neighbours of U not closed: 2739 of 2884 fail
+10 x 6: 3568 instances with a unique longest filling (up to 50 sites); lemma confirmed for 1366 single surgeries and 24 pairs of surgeries; no failure
+   controls: additional contact outside the segment: 779 of 1069 predictions fail; r not unique: 1427 of 1960 fail; neighbours of U not closed: 1288 of 1339 fail
+
+== touching_check.py
+100 <= rho < 160: 6173 positions of xi with a >= b >= 0 (a-b = 0: 43, 1: 42, >= 2: 6088), all correct; 77 of them have rho < 101
+rho < 100: the argument fails only for (a,b) in [(1, 0), (1, 1), (2, 1), (2, 2), (3, 2), (4, 3)]
+
+== corridor_check
+N = 2500, shortest paths, R = 800: 6 paths (mean length 6631); inner boundaries of 6 components of F, not connected with diagonals: 0
+  541 corridors complete and correct with rule B (59 positions skipped); mean |C|+20 = 2349, mean j-i = 797, |C|+20 >= j-i in 541 cases; |a-b| <= 1 at the first touching site: 4
+  rule A (text): in 541 of 541 corridors some allowed room touches another part of U; with the five sites in the middle of the piece still in 2
+N = 2500, depth-first paths, R = 800: 6 paths (mean length 22670); inner boundaries of 7 components of F, not connected with diagonals: 0
+  568 corridors complete and correct with rule B (32 positions skipped); mean |C|+20 = 2421, mean j-i = 2096, |C|+20 >= j-i in 390 cases; |a-b| <= 1 at the first touching site: 4
+  rule A (text): in 568 of 568 corridors some allowed room touches another part of U; with the five sites in the middle of the piece still in 0
+N = 3000, depth-first paths, R = 1200: 5 paths (mean length 39305); inner boundaries of 13 components of F, not connected with diagonals: 0
+  469 corridors complete and correct with rule B (31 positions skipped); mean |C|+20 = 4428, mean j-i = 1915, |C|+20 >= j-i in 462 cases; |a-b| <= 1 at the first touching site: 7
+  rule A (text): in 469 of 469 corridors some allowed room touches another part of U; with the five sites in the middle of the piece still in 5
+N = 1500, depth-first paths, R = 400: 10 paths (mean length 14019); inner boundaries of 37 components of F, not connected with diagonals: 0
+  541 corridors complete and correct with rule B (59 positions skipped); mean |C|+20 = 952, mean j-i = 2781, |C|+20 >= j-i in 14 cases; |a-b| <= 1 at the first touching site: 0
+  rule A (text): in 541 of 541 corridors some allowed room touches another part of U; with the five sites in the middle of the piece still in 10
+
+== room_conflict_example.py
+boxes [(3, 0), (3, 1), (3, 2), (4, -1), (4, 0)] common sides 4
+u = (81, 60) ; Gamma has 196 sites
+piece (82, 25)..(82, 36) at distance 24 from u, five sites from number 1 on: D contains 5 sites of lambda
+piece (82, 25)..(82, 36) at distance 24 from u, five sites from number 2 on: D contains 5 sites of lambda
+piece (82, 25)..(82, 36) at distance 24 from u, five sites from number 3 on: D contains 5 sites of lambda
+piece (82, 25)..(82, 36) at distance 24 from u, five sites from number 4 on: D contains 5 sites of lambda
+piece (82, 25)..(82, 36) at distance 24 from u, five sites from number 5 on: D contains 5 sites of lambda
+piece (82, 25)..(82, 36) at distance 24 from u, five sites from number 6 on: D contains 5 sites of lambda

@@ -1,0 +1,14 @@
+u ~ n^-0.2, v ~ n^-0.3, slow phase n^0.0: H = 6.0154 6.3291 6.5676 6.7488 | ratios of increments 0.760 0.760 | predicted finite (ratios -> 4^(1-min(6s,4t)) = 0.758)
+u ~ n^-0.2, v ~ n^-0.3, slow phase n^0.6: H = 1.8904 1.9989 2.0805 2.1479 | ratios of increments 0.752 0.826 | predicted finite (ratios -> 4^(1-min(6s,4t)) = 0.758)
+u ~ n^-0.3, v ~ n^-0.22, slow phase n^0.0: H = 18.4408 23.4823 29.3719 36.2696 | ratios of increments 1.168 1.171 | predicted infinite (ratios -> 4^(1-min(6s,4t)) = 1.181)
+u ~ n^-0.14, v ~ n^-0.3, slow phase n^0.0: H = 6.1776 6.5393 6.8421 7.1070 | ratios of increments 0.837 0.875 | predicted infinite (ratios -> 4^(1-min(6s,4t)) = 1.248)
+u ~ n^-0.3, v ~ n^-0.22, slow phase n^0.6: H = 5.8353 7.6061 9.7377 12.2438 | ratios of increments 1.204 1.176 | predicted infinite (ratios -> 4^(1-min(6s,4t)) = 1.181)
+v = 0, u = 0.5 n^-s (only the edge 2 moves), and u = 0, v = 0.5 n^-t (only the edge -2 moves)
+u exponent 0.14, v exponent None: H = 0.55876 0.60520 0.66941 0.75364 | ratios 1.3827 1.3117 | expected 1.2483
+u exponent 0.19, v exponent None: H = 0.42832 0.42537 0.42458 0.42493 | ratios 0.2657 -0.4403 | expected 0.8236
+u exponent None, v exponent 0.22: H = 18.51700 23.58434 29.49344 36.40590 | ratios 1.1661 1.1698 | expected 1.1810
+u exponent None, v exponent 0.28: H = 7.35015 7.98948 8.52708 8.98005 | ratios 0.8409 0.8426 | expected 0.8467
+
+real	0m18.756s
+user	0m4.193s
+sys	0m0.487s

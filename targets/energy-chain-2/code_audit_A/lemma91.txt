@@ -1,0 +1,9 @@
+Largest values of (left - right)/scale; all must be <= 0 (up to rounding). Step 2 / (9.6) / Step 3; smallest phi_{k1-1}/max phi
+short windows, kappa=1e+04 Lambda=    30: -1.38e-08  -2.59e+01  -4.55e-05
+short windows, kappa=1e+06 Lambda=   100: -1.66e-13  -1.21e+03  -9.05e-08
+short windows, kappa=1e+06 Lambda=  1000: -1.46e-13  -1.20e+03  -1.96e-08
+short windows, kappa=1e+08 Lambda=  2048: -5.96e-15  -7.64e+04  -1.26e-10
+short windows, kappa=1e+10 Lambda=  2048: 5.13e-19  -5.48e+06  -5.58e-13
+long windows,  kappa=1e+04 Lambda=    30: -6.38e-06  -1.24e-01  -1.57e-05   smallest weight at the left end 1.1e-05
+long windows,  kappa=1e+04 Lambda=   100: -6.16e-07  -1.51e-01  -3.18e-06   smallest weight at the left end 8.7e-06
+long windows,  kappa=3e+04 Lambda=   100: -2.05e-07  -1.30e-01  -1.10e-06   smallest weight at the left end 1.4e-05

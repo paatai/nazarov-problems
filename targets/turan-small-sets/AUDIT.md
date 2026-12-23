@@ -96,3 +96,26 @@ s ≍ m ≍ √n (the window s/x ≪ D ≪ e^{Cs}); **Theorem VW** (vector Lemma
 positions with gaps γ ≥ C(s + w + 1)) and **Corollary G in the restricted form** (classes with γ ≥ γ_1, or with comparable gaps
 ω_k − ω_1 ≤ κ′(k − 1)γ). NEW AS FAR AS WE CAN TELL. **N234 stays PARTIAL (stronger):** frequency sets without scale separation (e.g. quadratic
 or Cantor-type) and sparse clusters with Λ < D < CΛ remain open. Paper: version 2 of `paper/turan-small-sets/`.
+
+## Propositions P4 and P5 without a hypothesis (2026-12-22 00:40 PT)
+P4 and P5 (Propositions 10.2 and 10.3 of the paper: E an interval, E a union of at most m intervals) were recorded above as conditional on the
+inequality (Z) of a preprint of 2026. The sweep of 21 December 2026 observed (`catalog/recheck/sheet_update_geometry.md`, item 4) that Theorem 1 of
+G. Halász (Studies in Pure Mathematics, Birkhäuser, 1983, 259–269) can be used instead: |f(0)| ≤ 30n² e^{6n√a} max_{a≤x≤a+1}|f(x)|, 0 < a ≤ 1.
+- **Second check of the deduction: VALID** (`targets/halasz-gap-inequality/audit_hostile_A.md`, Section 8, md5 1635129775322c532422ac2e056b6eba). For a union E of at most m
+  intervals with |E| ≤ x and η = 3(4x)^{1/m} ≤ 1/4: sup_I|P| ≤ 30n² e^{6√η n} sup_{I∖E}|P|. So for fixed m the answer to N234 is yes on this class,
+  with B(x) = 6√3 (4x)^{1/(2m)} and ε_n = log(30n²). First check of the combinatorial part: `audit_hostile.md` (6 December 2026).
+- With Halász's theorem P4 needs δ ≤ 1/2 in (i) and δ ≤ 1/3 in (ii); the constants are 30n² e^{6n√(δ/(1−δ))} and 30n² e^{6n√(2δ/(1−δ))}.
+- Only the statement of Halász's theorem was seen (publisher's preview). A complete proof of an inequality of the same form, with a better exponent,
+  is in L. Lorch, D. Russell, *On some contributions of Halász to the Turán power-sum theory, II* (Varna 1987; Sofia 1988, 297–304); it was checked.
+- Direct application of the theorem at every point (same report, Section 8, improvement 2), now under "Previous results" of the sheet: it is enough that every
+  point of E has a free interval J with dist(t,J) ≤ ρ|J|; the rate is 6√ρ. This replaces the sentence that many short intervals are not covered,
+  which was wrong for equally spaced intervals (ρ = x/(1−x)).
+- P3 (frequencies on a lattice) still rests on Nazarov's theorem of 2000, whose proof was not checked here.
+- Not verified by a second person, therefore not on the sheet: the better rate (30n²)^m exp(6n√(m(m+1)x/(1−x))) for unions of at most m intervals
+  (same report, Section 8, improvement 1).
+- Sheet N234: item (vi), md5 of `problem.tex` ba25c1c005abbbe0616a93e65bd4f212. **N234 stays PARTIAL.** The paper (version 2) is corrected separately.
+
+## Later additions (01:41 PT, 22 December 2026)
+- The paper is corrected: version 2.1 of `paper/turan-small-sets/` states Propositions 10.2 and 10.3 without a hypothesis (10.2 (i) for δ ≤ 1/2, (ii) for δ ≤ 1/3). The printed Section 10.2 was read line by line by an independent reader (`paper/turan-small-sets/READING_10_2.md`): correct; four small corrections, applied in version 2.1, revision 1 (01:53 PT). For real frequencies the inequality of Halász, with the same constants, also follows from Corollary 2.1 of Lorch and Russell, so nothing rests on his unread proof.
+- Sheet N234, item (vii): a linear rate for all measurable E in the middle of I, from the inequality across a gap in the middle (`targets/halasz-gap-inequality/AUDIT.md`). N234 stays PARTIAL.
+- Third pass (06:30 PT, 22 December 2026; `targets/turan-small-sets-3/AUDIT.md`): for all real frequencies the answer is yes for unions of at most m intervals with m|E| → 0, and for all measurable E if Λ|E|² = o(n). A family of counterexamples now needs Λ|E|² ≥ κn and at least c/|E| components of E. N234 stays PARTIAL.

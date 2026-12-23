@@ -1,0 +1,9 @@
+1. sup V/(2 pi L sqrt M) <= 0.167; |V^(d)|/bound <= 0.167; the same for |x|>=eps (d<=2) <= 0.002
+2. measure of {b != 0} <= 0.484 eta in 200000 random cases, lambda>=1, T>=3
+3. lambda=1.0: max |psi V(lam t) - b - sum gamma_q ...| = 3.4e-07  (sup V = 390, max of the remainder 4.6e-04)
+3. lambda=1.37: max |psi V(lam t) - b - sum gamma_q ...| = 1.0e-06  (sup V = 390, max of the remainder 5.1e-02)
+3. lambda=53.2: max |psi V(lam t) - b - sum gamma_q ...| = 1.7e-06  (sup V = 390, max of the remainder 6.2e-03)
+3. lambda=4001.7: max |psi V(lam t) - b - sum gamma_q ...| = 7.1e-08  (sup V = 390, max of the remainder 8.0e-04)
+4. parents stand before children; p_N lies in A_{N-1} and A_N has the stated form for N<400: True
+5. sup over all windows of |Q cap W| / (omega(R)/2), R>=rho_1/2, for 51 points up to 2^2405: 0.980
+real	1m32.088s

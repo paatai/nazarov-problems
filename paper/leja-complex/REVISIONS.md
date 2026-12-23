@@ -200,3 +200,24 @@ replaces the earlier acknowledgment sentence. The older exception at line 67 app
 - Build: three runs of `TZ=America/Los_Angeles pdflatex` in /tmp. 0 warnings, no undefined references, no over/underfull
   boxes; aux files removed. Author "Curated by Paata Ivanisvili", Creator and Producer empty. The pdftotext output differs
   from revision 3.3 only in the acknowledgments line.
+
+## Revision 3.5 (2026-12-22 07:23 PT): dated note on later results; the paper stays FINAL
+Three questions of this paper are settled by `paper/leja-plane` (cited as [LP26]; final, two paper audits) and by the sheet N162
+(cited as [N162]). No theorem, proof, number or label of this paper changed. The new sentences were not read by the paper auditors of
+this paper; the statements quoted are those of [LP26], Theorems 1–3, and of result (b) of the sheet. List of the outdated sentences:
+`targets/leja-complex-2/audit_hostile_A.md`, Section 10.
+- Version line on page 1.
+- Section 1.4, after "Novelty": "Note added in version 3.5 (December 2026)" with four items: (1) discs, all τ, every starting point;
+  Question 1.1 is answered for 𝕋 ⊂ K ⊂ 𝔻̄, Problem 10.4 and the second question of Problem 10.5 are answered; (2) the rate
+  exp(C√n log n) for Hölder continuous Green functions; (3) convex arcs of turning at most π/4, which answers Problem 10.3 for analytic
+  arcs of this kind; (4) smooth outer boundaries. It ends with a sentence on what is still open.
+- Remark 6.1(1): the bound |Q(a)| ≥ n^(−C) holds.
+- Remark 8.9(1), last sentence: "Question 1.1 and Problem 10.4 remain open" is replaced.
+- Remark 8.9(2), last sentence: "Whether Question 1.1 has a positive answer for K = 𝔻̄ is open" is replaced.
+- Problems 10.3, 10.4, 10.5: one sentence each, with a pointer to the note.
+- Two references: [LP26], [N162]. Layout: `\enlargethispage{3pt}` on page 1, `\newpage` before Section 1.5.
+- Unchanged on purpose: the last sentences of the abstract and of "A missing lemma …" (both are still true), and the paragraph "Novelty"
+  (true when the paper was written; the note follows it directly).
+- Before (revision 3.4): main.tex md5 0e2a464f28ca80e9e730026f4fdb413f, main.pdf md5 86b530b19c9e015c9232b10bb5278114, 20 pp. After:
+  main.tex md5 6a2bb6d10cb8ed0e24014af23028b4a3, main.pdf md5 c56144059b7b47d508a4185ee5cc3f0e, 21 pp.
+- Build: three runs of `TZ=America/Los_Angeles pdflatex` in /tmp. 0 warnings, no undefined references, no over- or underfull boxes.

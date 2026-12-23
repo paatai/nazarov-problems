@@ -1,0 +1,29 @@
+Curated by Paata Ivanisvili
+delta=0.1 c=+1 kappa=0.1997, start zeta=1.844e-02, 2048 nodes, 300 bits, stages 10 units apart
+stage  0 zeta_b=5.56e-03  factor 2.450e-02  factor/zeta_b=    4.40  mean frequency after    1.26  relative tail 1.7e-30  log10(total factor)=-1.61
+stage  1 zeta_b=7.56e-04  factor 7.626e-03  factor/zeta_b=   10.09  mean frequency after    2.28  relative tail 1.0e-27  log10(total factor)=-3.73
+stage  2 zeta_b=1.03e-04  factor 2.308e-03  factor/zeta_b=   22.50  mean frequency after    5.86  relative tail 9.4e-25  log10(total factor)=-6.37
+stage  3 zeta_b=1.39e-05  factor 7.996e-04  factor/zeta_b=   57.40  mean frequency after   12.82  relative tail 4.9e-22  log10(total factor)=-9.46
+stage  4 zeta_b=1.89e-06  factor 2.001e-04  factor/zeta_b=  105.81  mean frequency after   21.48  relative tail 4.8e-20  log10(total factor)=-13.16
+stage  5 zeta_b=2.57e-07  factor 3.880e-05  factor/zeta_b=  151.06  mean frequency after   31.63  relative tail 3.2e-18  log10(total factor)=-17.57
+stage  6 zeta_b=3.49e-08  factor 6.860e-06  factor/zeta_b=  196.69  mean frequency after   43.33  relative tail 1.2e-16  log10(total factor)=-22.74
+stage  7 zeta_b=4.74e-09  factor 1.159e-06  factor/zeta_b=  244.65  mean frequency after   56.38  relative tail 3.2e-15  log10(total factor)=-28.67
+stage  8 zeta_b=6.43e-10  factor 1.924e-07  factor/zeta_b=  299.19  mean frequency after   70.72  relative tail 6.0e-14  log10(total factor)=-35.39
+stage  9 zeta_b=8.73e-11  factor 3.428e-08  factor/zeta_b=  392.57  mean frequency after   86.41  relative tail 9.2e-13  log10(total factor)=-42.85
+stage 10 zeta_b=1.19e-11  factor 5.723e-09  factor/zeta_b=  482.70  mean frequency after  103.51  relative tail 1.1e-11  log10(total factor)=-51.10
+stage 11 zeta_b=1.61e-12  factor 8.888e-10  factor/zeta_b=  552.08  mean frequency after  122.05  relative tail 1.2e-10  log10(total factor)=-60.15
+delta=0.05 c=-1 kappa=0.1000, start zeta=9.113e-03, 2048 nodes, 300 bits, stages 10 units apart
+stage  0 zeta_b=5.00e-03  factor 2.148e-02  factor/zeta_b=    4.29  mean frequency after    1.14  relative tail 3.7e-30  log10(total factor)=-1.67
+stage  1 zeta_b=1.84e-03  factor 1.249e-02  factor/zeta_b=    6.79  mean frequency after    1.77  relative tail 3.7e-28  log10(total factor)=-3.57
+stage  2 zeta_b=6.78e-04  factor 1.133e-02  factor/zeta_b=   16.72  mean frequency after    4.77  relative tail 2.5e-25  log10(total factor)=-5.52
+stage  3 zeta_b=2.49e-04  factor 1.304e-02  factor/zeta_b=   52.28  mean frequency after   12.28  relative tail 2.3e-22  log10(total factor)=-7.40
+stage  4 zeta_b=9.18e-05  factor 9.473e-03  factor/zeta_b=  103.22  mean frequency after   21.51  relative tail 2.5e-20  log10(total factor)=-9.43
+stage  5 zeta_b=3.38e-05  factor 4.949e-03  factor/zeta_b=  146.50  mean frequency after   31.75  relative tail 1.7e-18  log10(total factor)=-11.73
+stage  6 zeta_b=1.24e-05  factor 2.369e-03  factor/zeta_b=  190.57  mean frequency after   43.41  relative tail 6.2e-17  log10(total factor)=-14.36
+stage  7 zeta_b=4.58e-06  factor 1.088e-03  factor/zeta_b=  237.79  mean frequency after   56.41  relative tail 1.7e-15  log10(total factor)=-17.32
+stage  8 zeta_b=1.68e-06  factor 4.892e-04  factor/zeta_b=  290.56  mean frequency after   70.68  relative tail 3.1e-14  log10(total factor)=-20.63
+stage  9 zeta_b=6.20e-07  factor 2.372e-04  factor/zeta_b=  382.80  mean frequency after   86.26  relative tail 4.8e-13  log10(total factor)=-24.25
+stage 10 zeta_b=2.28e-07  factor 1.064e-04  factor/zeta_b=  466.68  mean frequency after  103.18  relative tail 5.9e-12  log10(total factor)=-28.23
+stage 11 zeta_b=8.39e-08  factor 4.477e-05  factor/zeta_b=  533.40  mean frequency after  121.44  relative tail 6.1e-11  log10(total factor)=-32.58
+stage 12 zeta_b=3.09e-08  factor 1.841e-05  factor/zeta_b=  596.07  mean frequency after  141.00  relative tail 5.2e-10  log10(total factor)=-37.31
+stage 13 zeta_b=1.14e-08  factor 7.784e-06  factor/zeta_b=  684.63  mean frequency after  161.79  relative tail 3.8e-09  log10(total factor)=-42.42

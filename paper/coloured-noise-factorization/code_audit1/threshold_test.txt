@@ -1,0 +1,26 @@
+Curated by Paata Ivanisvili
+Output of threshold_test.py (evidence only, for optional.diff)
+d=3  critical gamma=2.4674011
+   lam=1e-2  G^=19.987827  scaled=1.9987827
+   lam=1e-3  G^=64.610861  scaled=2.0431748
+   lam=1e-4  G^=205.74547  scaled=2.0574547
+   lam=1e-5  G^=652.05996  scaled=2.0619946
+   lam=1e-6  G^=2063.4327  scaled=2.0634327
+   lam=1e-8  G^=20640.316  scaled=2.0640316
+   lam=1e-10  G^=206409.15  scaled=2.0640915
+d=4  critical gamma=5.783186
+   lam=1e-2  G^=79.889166  scaled=3.6790321
+   lam=1e-3  G^=579.11691  scaled=4.0003979
+   lam=1e-4  G^=4520.6816  scaled=4.1637016
+   lam=1e-5  G^=37046.062  scaled=4.2650855
+   lam=1e-6  G^=313778.7  scaled=4.3350129
+   lam=1e-8  G^=24025179.0  scaled=4.4256014
+   lam=1e-10  G^=1.9464154e+9  scaled=4.4817872
+d=5  critical gamma=9.8696044
+   lam=1e-2  G^=172.67103  scaled=1.7267103
+   lam=1e-3  G^=1655.0628  scaled=1.6550628
+   lam=1e-4  G^=16319.212  scaled=1.6319212
+   lam=1e-5  G^=162455.41  scaled=1.6245541
+   lam=1e-6  G^=1622219.4  scaled=1.6222194
+   lam=1e-8  G^=1.621247e+8  scaled=1.621247
+   lam=1e-10  G^=1.6211497e+10  scaled=1.6211497

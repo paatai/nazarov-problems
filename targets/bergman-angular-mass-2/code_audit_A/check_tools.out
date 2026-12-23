@@ -1,0 +1,18 @@
+(a) max |map-text| = 2.7755575615628914e-16  min over [-1/2,1/2] = 0.19058887156118862  1/6 = 0.16666666666666666
+(b) max of d_HD(ih1,3i/4)-log(1/h1) = 0.0
+(c) min H on |z|>=lam: 0.5000134093460971   max of H*lam/|z|: 0.9463368011277863   8/pi = 2.5464790894703255
+    quad 0.19217938159727743  formula 0.19217938159727743
+    quad 0.8231457168713933  formula 0.8231457168713932
+    quad 0.0352621484081285  formula 0.03526214840812847
+(d) k=1 n0=6 max overlap found 48, bound N=63
+(d) k=2 n0=7 max overlap found 128, bound N=153
+(d) k=3 n0=8 max overlap found 256, bound N=363
+(d) k=4 n0=9 max overlap found 448, bound N=845
+(e) beta=-0.9: omega/v^beta in [0.1543,0.5359]
+(e) beta=-0.5: omega/v^beta in [0.1455,0.7071]
+(e) beta=0.0: omega/v^beta in [0.1353,1.0000]
+(e) beta=1.0: omega/v^beta in [0.1170,2.0000]
+(e) beta=3.0: omega/v^beta in [0.0875,8.0000]
+(f) beta=-0.9: sup of mean/(1-x^2)^beta = 17.295
+(f) beta=-0.5: sup of mean/(1-x^2)^beta = 2.588
+(f) beta=-0.1: sup of mean/(1-x^2)^beta = 1.141

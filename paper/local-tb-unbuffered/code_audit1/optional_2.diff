@@ -1,0 +1,29 @@
+--- a/main.tex
++++ b/main.tex
+@@ -113,7 +113,7 @@
+ If $p,q<2$, then the functions $b^1_Q$ and $b^2_Q$ with these properties can be given for \emph{every} cube $Q\subset\R^d$, not only for the dyadic ones. For $d=3$ the hypothesis implies that $p,q<2$.
+ \end{theorem}
+ 
+-By \eqref{eq:kernel}, $K$ satisfies \eqref{eq:smooth} for every $\alpha\in(0,1]$, with a constant that depends only on $d,p,q$. The two theorems answer the question.
++By \eqref{eq:kernel}, $K$ satisfies \eqref{eq:smooth} for every $\alpha\in(0,1]$, with a constant that depends only on $d,p,q$. The two theorems answer the question. The proof gives more: for every given $u<\infty$ the functions $\one_QTb^1_Q$ and $\one_QT^*b^2_Q$ are bounded, in the normalized sense, in $L^u(Q)$, if $C$ may depend also on $u$. So a stronger testing condition on $Q$ does not replace the buffer.
+ 
+ \begin{corollary}\label{cor:answer}
+ Let $d\ge1$ and $p,q\in(1,\infty)$. Theorem~\ref{thm:HN1} remains true without the word ``buffered'' if and only if $d\le2$ or $\frac1p+\frac1q\le\frac d{d-1}$.
+@@ -833,7 +833,7 @@
+ \end{tabular}
+ \end{table}
+ 
+-After the fourth choice the operator $\aS$ is fixed. Let $D_\aS$ be the maximum of $|\nabla_xK_\aS|+|\nabla_yK_\aS|$, where $K_\aS$ is the kernel of $\aS$, and let $u=\max\{p',q'\}$. We choose $m_*$ so large that
++After the fourth choice the operator $\aS$ is fixed. Let $D_\aS$ be the maximum of $|\nabla_xK_\aS|+|\nabla_yK_\aS|$, where $K_\aS$ is the kernel of $\aS$, and let $u=\max\{p',q'\}$, or any larger number. We choose $m_*$ so large that
+ \begin{equation}\label{eq:mstar}
+ D_\aS\,G\,\ell\le1\qquad\text{and}\qquad G^u\,2^{n_*-m_*}\le1.
+ \end{equation}
+@@ -1174,7 +1174,7 @@
+ \end{proof}
+ 
+ \subsection{\texorpdfstring{Proof of the second part of Theorem~\ref{thm:neg}}{Proof of the second part of Theorem 2}}\label{ss:proofcubes}
+-Let $u=\max\{p',q'\}$ and
++Let $u$ be as in Section~\ref{ss:order} and
+ \begin{equation}\label{eq:M0choice}
+ M_0=C_4G^u
+ \end{equation}

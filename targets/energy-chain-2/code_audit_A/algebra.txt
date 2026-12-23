@@ -1,0 +1,36 @@
+(4.1)                                                      0
+(4.2)                                                      0
+(F2) W' - claim (data equal to c from site 7 on)           0
+7, Step 3                                                  0
+L(q): maximum of q p - 2 p^{3/2} at p = q^2/9              0
+continuity at 2: S                                         0
+continuity at 2: Sp                                        0
+continuity at 2: q                                         0
+continuity at 2: g                                         0
+D, a,b <= 2                                                0
+D, a,b > 2                                                 0
+D, b <= 2 < a                                              0
+D, a <= 2 < b (expansion)                                  0
+D, a <= 2 < b (remainder)                                  0
+(8.4)                                                      0
+8.4, P                                                     0
+8.4, II                                                    0
+Section 3 identity                                         0
+8.6, W'/v^2 = U                                            0
+8.6, W(2) + 1/2                                            0
+8.6, U(2) + 1/2                                            0
+8.6, v^4 U'                                                0
+(9.7), window of 3 sites, S, q, g arbitrary                0
+
+exponents of l (all must be < 1, those of Section 7 at most 41/50):
+  h                       4/5
+  N0 T l h^-2             41/50 0.82
+  l^2 T h^-1 N0^-4        31/50
+  T l h^-2                21/50
+  l^2/T                   49/50
+  T/Lambda                49/50
+  Lambda B^-3 l T         737/1000 0.737
+  kappa (times log)       49/50
+  Lambda h1               47/50
+  Lambda B^-3 l^2         717/1000 0.717
+  Lambda <= kappa^(1/2)?  True  T > l? True  h < h1 < 1? True

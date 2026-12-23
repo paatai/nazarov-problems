@@ -1,0 +1,81 @@
+Curated by Paata Ivanisvili
+arcs [(0.0, 0.1)] l = 20 (M = 2.00) block of  2 at A =    0: log cost    2.500, log D(M,s)    2.541, n+M   4.00
+arcs [(0.0, 0.1)] l = 20 (M = 2.00) block of  2 at A =    2: log cost    0.036, log D(M,s)    2.541, n+M   4.00
+arcs [(0.0, 0.1)] l = 20 (M = 2.00) block of  2 at A =    8: log cost    0.018, log D(M,s)    2.541, n+M   4.00
+arcs [(0.0, 0.1)] l = 20 (M = 2.00) block of  2 at A =   32: log cost    0.000, log D(M,s)    2.541, n+M   4.00
+arcs [(0.0, 0.1)] l = 20 (M = 2.00) block of  5 at A =    0: log cost    4.977, log D(M,s)    5.137, n+M   7.00
+arcs [(0.0, 0.1)] l = 20 (M = 2.00) block of  5 at A =    5: log cost    0.155, log D(M,s)    5.137, n+M   7.00
+arcs [(0.0, 0.1)] l = 20 (M = 2.00) block of  5 at A =   20: log cost    0.019, log D(M,s)    5.137, n+M   7.00
+arcs [(0.0, 0.1)] l = 20 (M = 2.00) block of  5 at A =   80: log cost    0.002, log D(M,s)    5.137, n+M   7.00
+arcs [(0.0, 0.1)] l = 20 (M = 2.00) block of 10 at A =    0: log cost    7.884, log D(M,s)    8.347, n+M  12.00
+arcs [(0.0, 0.1)] l = 20 (M = 2.00) block of 10 at A =   10: log cost    0.101, log D(M,s)    8.347, n+M  12.00
+arcs [(0.0, 0.1)] l = 20 (M = 2.00) block of 10 at A =   40: log cost    0.016, log D(M,s)    8.347, n+M  12.00
+arcs [(0.0, 0.1)] l = 20 (M = 2.00) block of 10 at A =  160: log cost    0.001, log D(M,s)    8.347, n+M  12.00
+arcs [(0.0, 0.1)] l = 20 (M = 2.00) block of 20 at A =    0: log cost   11.738, log D(M,s)   13.120, n+M  22.00
+arcs [(0.0, 0.1)] l = 20 (M = 2.00) block of 20 at A =   20: log cost    0.134, log D(M,s)   13.120, n+M  22.00
+arcs [(0.0, 0.1)] l = 20 (M = 2.00) block of 20 at A =   80: log cost    0.015, log D(M,s)   13.120, n+M  22.00
+arcs [(0.0, 0.1)] l = 20 (M = 2.00) block of 20 at A =  320: log cost    0.001, log D(M,s)   13.120, n+M  22.00
+arcs [(0.0, 0.1)] l = 20 (M = 2.00) block of 40 at A =    0: log cost   15.728, log D(M,s)   20.091, n+M  42.00
+arcs [(0.0, 0.1)] l = 20 (M = 2.00) block of 40 at A =   40: log cost    0.128, log D(M,s)   20.091, n+M  42.00
+arcs [(0.0, 0.1)] l = 20 (M = 2.00) block of 40 at A =  160: log cost    0.014, log D(M,s)   20.091, n+M  42.00
+arcs [(0.0, 0.1)] l = 20 (M = 2.00) block of 40 at A =  640: log cost    0.001, log D(M,s)   20.091, n+M  42.00
+arcs [(0.0, 0.1)] l = 40 (M = 4.00) block of  2 at A =    0: log cost    3.670, log D(M,s)    3.709, n+M   6.00
+arcs [(0.0, 0.1)] l = 40 (M = 4.00) block of  2 at A =    2: log cost    1.105, log D(M,s)    3.709, n+M   6.00
+arcs [(0.0, 0.1)] l = 40 (M = 4.00) block of  2 at A =    8: log cost    0.025, log D(M,s)    3.709, n+M   6.00
+arcs [(0.0, 0.1)] l = 40 (M = 4.00) block of  2 at A =   32: log cost    0.003, log D(M,s)    3.709, n+M   6.00
+arcs [(0.0, 0.1)] l = 40 (M = 4.00) block of  5 at A =    0: log cost    7.303, log D(M,s)    7.437, n+M   9.00
+arcs [(0.0, 0.1)] l = 40 (M = 4.00) block of  5 at A =    5: log cost    0.443, log D(M,s)    7.437, n+M   9.00
+arcs [(0.0, 0.1)] l = 40 (M = 4.00) block of  5 at A =   20: log cost    0.040, log D(M,s)    7.437, n+M   9.00
+arcs [(0.0, 0.1)] l = 40 (M = 4.00) block of  5 at A =   80: log cost    0.004, log D(M,s)    7.437, n+M   9.00
+arcs [(0.0, 0.1)] l = 40 (M = 4.00) block of 10 at A =    0: log cost   11.671, log D(M,s)   12.035, n+M  14.00
+arcs [(0.0, 0.1)] l = 40 (M = 4.00) block of 10 at A =   10: log cost    0.303, log D(M,s)   12.035, n+M  14.00
+arcs [(0.0, 0.1)] l = 40 (M = 4.00) block of 10 at A =   40: log cost    0.024, log D(M,s)   12.035, n+M  14.00
+arcs [(0.0, 0.1)] l = 40 (M = 4.00) block of 10 at A =  160: log cost    0.002, log D(M,s)   12.035, n+M  14.00
+arcs [(0.0, 0.1)] l = 40 (M = 4.00) block of 20 at A =    0: log cost   17.834, log D(M,s)   18.862, n+M  24.00
+arcs [(0.0, 0.1)] l = 40 (M = 4.00) block of 20 at A =   20: log cost    0.233, log D(M,s)   18.862, n+M  24.00
+arcs [(0.0, 0.1)] l = 40 (M = 4.00) block of 20 at A =   80: log cost    0.032, log D(M,s)   18.862, n+M  24.00
+arcs [(0.0, 0.1)] l = 40 (M = 4.00) block of 20 at A =  320: log cost    0.002, log D(M,s)   18.862, n+M  24.00
+arcs [(0.0, 0.1)] l = 40 (M = 4.00) block of 40 at A =    0: log cost   25.792, log D(M,s)   28.812, n+M  44.00
+arcs [(0.0, 0.1)] l = 40 (M = 4.00) block of 40 at A =   40: log cost    0.250, log D(M,s)   28.812, n+M  44.00
+arcs [(0.0, 0.1)] l = 40 (M = 4.00) block of 40 at A =  160: log cost    0.022, log D(M,s)   28.812, n+M  44.00
+arcs [(0.0, 0.1)] l = 40 (M = 4.00) block of 40 at A =  640: log cost    0.002, log D(M,s)   28.812, n+M  44.00
+arcs [(0.0, 0.05), (0.37, 0.42)] l = 30 (M = 3.00) block of  2 at A =    0: log cost    1.048, log D(M,s)    3.209, n+M   5.00
+arcs [(0.0, 0.05), (0.37, 0.42)] l = 30 (M = 3.00) block of  2 at A =    2: log cost    0.292, log D(M,s)    3.209, n+M   5.00
+arcs [(0.0, 0.05), (0.37, 0.42)] l = 30 (M = 3.00) block of  2 at A =    8: log cost    0.004, log D(M,s)    3.209, n+M   5.00
+arcs [(0.0, 0.05), (0.37, 0.42)] l = 30 (M = 3.00) block of  2 at A =   32: log cost    0.003, log D(M,s)    3.209, n+M   5.00
+arcs [(0.0, 0.05), (0.37, 0.42)] l = 30 (M = 3.00) block of  5 at A =    0: log cost    3.384, log D(M,s)    6.432, n+M   8.00
+arcs [(0.0, 0.05), (0.37, 0.42)] l = 30 (M = 3.00) block of  5 at A =    5: log cost    0.795, log D(M,s)    6.432, n+M   8.00
+arcs [(0.0, 0.05), (0.37, 0.42)] l = 30 (M = 3.00) block of  5 at A =   20: log cost    0.008, log D(M,s)    6.432, n+M   8.00
+arcs [(0.0, 0.05), (0.37, 0.42)] l = 30 (M = 3.00) block of  5 at A =   80: log cost    0.002, log D(M,s)    6.432, n+M   8.00
+arcs [(0.0, 0.05), (0.37, 0.42)] l = 30 (M = 3.00) block of 10 at A =    0: log cost    5.879, log D(M,s)   10.405, n+M  13.00
+arcs [(0.0, 0.05), (0.37, 0.42)] l = 30 (M = 3.00) block of 10 at A =   10: log cost    0.130, log D(M,s)   10.405, n+M  13.00
+arcs [(0.0, 0.05), (0.37, 0.42)] l = 30 (M = 3.00) block of 10 at A =   40: log cost    0.030, log D(M,s)   10.405, n+M  13.00
+arcs [(0.0, 0.05), (0.37, 0.42)] l = 30 (M = 3.00) block of 10 at A =  160: log cost    0.003, log D(M,s)   10.405, n+M  13.00
+arcs [(0.0, 0.05), (0.37, 0.42)] l = 30 (M = 3.00) block of 20 at A =    0: log cost    9.998, log D(M,s)   16.299, n+M  23.00
+arcs [(0.0, 0.05), (0.37, 0.42)] l = 30 (M = 3.00) block of 20 at A =   20: log cost    0.228, log D(M,s)   16.299, n+M  23.00
+arcs [(0.0, 0.05), (0.37, 0.42)] l = 30 (M = 3.00) block of 20 at A =   80: log cost    0.024, log D(M,s)   16.299, n+M  23.00
+arcs [(0.0, 0.05), (0.37, 0.42)] l = 30 (M = 3.00) block of 20 at A =  320: log cost    0.002, log D(M,s)   16.299, n+M  23.00
+arcs [(0.0, 0.05), (0.37, 0.42)] l = 30 (M = 3.00) block of 40 at A =    0: log cost   14.949, log D(M,s)   24.892, n+M  43.00
+arcs [(0.0, 0.05), (0.37, 0.42)] l = 30 (M = 3.00) block of 40 at A =   40: log cost    0.209, log D(M,s)   24.892, n+M  43.00
+arcs [(0.0, 0.05), (0.37, 0.42)] l = 30 (M = 3.00) block of 40 at A =  160: log cost    0.025, log D(M,s)   24.892, n+M  43.00
+arcs [(0.0, 0.05), (0.37, 0.42)] l = 30 (M = 3.00) block of 40 at A =  640: log cost    0.001, log D(M,s)   24.892, n+M  43.00
+arcs [(0.0, 0.02), (0.3, 0.32), (0.61, 0.63), (0.8, 0.84)] l = 40 (M = 4.00) block of  2 at A =    0: log cost    1.878, log D(M,s)    3.709, n+M   6.00
+arcs [(0.0, 0.02), (0.3, 0.32), (0.61, 0.63), (0.8, 0.84)] l = 40 (M = 4.00) block of  2 at A =    2: log cost    1.023, log D(M,s)    3.709, n+M   6.00
+arcs [(0.0, 0.02), (0.3, 0.32), (0.61, 0.63), (0.8, 0.84)] l = 40 (M = 4.00) block of  2 at A =    8: log cost    0.105, log D(M,s)    3.709, n+M   6.00
+arcs [(0.0, 0.02), (0.3, 0.32), (0.61, 0.63), (0.8, 0.84)] l = 40 (M = 4.00) block of  2 at A =   32: log cost    0.012, log D(M,s)    3.709, n+M   6.00
+arcs [(0.0, 0.02), (0.3, 0.32), (0.61, 0.63), (0.8, 0.84)] l = 40 (M = 4.00) block of  5 at A =    0: log cost    3.493, log D(M,s)    7.437, n+M   9.00
+arcs [(0.0, 0.02), (0.3, 0.32), (0.61, 0.63), (0.8, 0.84)] l = 40 (M = 4.00) block of  5 at A =    5: log cost    0.816, log D(M,s)    7.437, n+M   9.00
+arcs [(0.0, 0.02), (0.3, 0.32), (0.61, 0.63), (0.8, 0.84)] l = 40 (M = 4.00) block of  5 at A =   20: log cost    0.092, log D(M,s)    7.437, n+M   9.00
+arcs [(0.0, 0.02), (0.3, 0.32), (0.61, 0.63), (0.8, 0.84)] l = 40 (M = 4.00) block of  5 at A =   80: log cost    0.005, log D(M,s)    7.437, n+M   9.00
+arcs [(0.0, 0.02), (0.3, 0.32), (0.61, 0.63), (0.8, 0.84)] l = 40 (M = 4.00) block of 10 at A =    0: log cost    6.044, log D(M,s)   12.035, n+M  14.00
+arcs [(0.0, 0.02), (0.3, 0.32), (0.61, 0.63), (0.8, 0.84)] l = 40 (M = 4.00) block of 10 at A =   10: log cost    0.708, log D(M,s)   12.035, n+M  14.00
+arcs [(0.0, 0.02), (0.3, 0.32), (0.61, 0.63), (0.8, 0.84)] l = 40 (M = 4.00) block of 10 at A =   40: log cost    0.031, log D(M,s)   12.035, n+M  14.00
+arcs [(0.0, 0.02), (0.3, 0.32), (0.61, 0.63), (0.8, 0.84)] l = 40 (M = 4.00) block of 10 at A =  160: log cost    0.003, log D(M,s)   12.035, n+M  14.00
+arcs [(0.0, 0.02), (0.3, 0.32), (0.61, 0.63), (0.8, 0.84)] l = 40 (M = 4.00) block of 20 at A =    0: log cost    9.855, log D(M,s)   18.862, n+M  24.00
+arcs [(0.0, 0.02), (0.3, 0.32), (0.61, 0.63), (0.8, 0.84)] l = 40 (M = 4.00) block of 20 at A =   20: log cost    0.682, log D(M,s)   18.862, n+M  24.00
+arcs [(0.0, 0.02), (0.3, 0.32), (0.61, 0.63), (0.8, 0.84)] l = 40 (M = 4.00) block of 20 at A =   80: log cost    0.039, log D(M,s)   18.862, n+M  24.00
+arcs [(0.0, 0.02), (0.3, 0.32), (0.61, 0.63), (0.8, 0.84)] l = 40 (M = 4.00) block of 20 at A =  320: log cost    0.001, log D(M,s)   18.862, n+M  24.00
+arcs [(0.0, 0.02), (0.3, 0.32), (0.61, 0.63), (0.8, 0.84)] l = 40 (M = 4.00) block of 40 at A =    0: log cost   15.349, log D(M,s)   28.812, n+M  44.00
+arcs [(0.0, 0.02), (0.3, 0.32), (0.61, 0.63), (0.8, 0.84)] l = 40 (M = 4.00) block of 40 at A =   40: log cost    0.352, log D(M,s)   28.812, n+M  44.00
+arcs [(0.0, 0.02), (0.3, 0.32), (0.61, 0.63), (0.8, 0.84)] l = 40 (M = 4.00) block of 40 at A =  160: log cost    0.022, log D(M,s)   28.812, n+M  44.00
+arcs [(0.0, 0.02), (0.3, 0.32), (0.61, 0.63), (0.8, 0.84)] l = 40 (M = 4.00) block of 40 at A =  640: log cost    0.001, log D(M,s)   28.812, n+M  44.00

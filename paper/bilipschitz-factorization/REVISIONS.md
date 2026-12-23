@@ -399,3 +399,47 @@ table, prints the unrounded $2048^2$ values to four decimals and no rounded tabl
     unchanged.
   - `beltrami_fft_grid.py 4 8` 174.7 s and `beltrami_fft_grid.py 16 32` 190.0 s. Their combined output replaced the
     committed one (item 3).
+
+## Version 2.1 (23:08 PT, 21 December 2026): the name of the theorem of [LMNN]
+
+Reason: the paper spoke of "the proof of the Landis conjecture in the plane". Logunov, Malinnikova, Nadirashvili and Nazarov proved the weak form for real potentials; the exponential form is false (sheet N097). Places of `main.tex` that differ from version 2:
+
+1. §1, after the quotation from [LM].
+   - Old: "for instance in the proof of the Landis conjecture in the plane \cite{LMNN}."
+   - New: "for instance in the proof of the weak form of Landis' conjecture for real potentials in the plane \cite{LMNN}."
+2. Acknowledgments: the sentence prescribed for new versions (`targets/ROLES.md`, lines 7–9) replaces the earlier one.
+
+No theorem, proof or number changed.
+Build: four pdflatex passes in a scratch directory, `TZ=America/Los_Angeles`; no warnings, no overfull boxes, no undefined references. 20 pages, metadata unchanged.
+md5: `main.tex` 87a61de3e0df339dd66791d991835510, `main.pdf` 3562a43efac7ce67dd0cebe8ba08a6dc.
+
+## Version 2.2 (20:49 PT, 22 December 2026): what has been proved since about a function φ given before F
+
+1. Preamble, page layout (the text block is a little longer, so that the number of pages stays 20).
+   - Old: `\usepackage[margin=1in]{geometry}`
+   - New: `\usepackage[margin=1in,bottom=0.9in]{geometry}`
+2. Abstract, shortened (it was longer than 1920 characters).
+   - Old: `$G$ a polynomial; for $G=1+w+\dots+w^{N-1}$ its value at $w=1$ is $1-H_N$, where $H_N$ is the $N$-th harmonic number. The one-sided statement uses this formula together with a lower bound, uniform in $N$, for the local scale factor of the map at the centre of a blow-up; the lower bound comes from a comparison with an exactly solvable model and a modulus estimate.`
+   - New: `$G$ a polynomial. The one-sided statement uses this formula together with a uniform lower bound for the local scale factor of the map at the centre of a blow-up.`
+3. Section 1, "What this says about the question", end.
+   - Old: `do not show that the double logarithm in \cite[Theorems~1.4 and~3.2]{NPS} is necessary.`
+   - New: `do not show that the double logarithm in \cite[Theorems~1.4 and~3.2]{NPS} is necessary. (Added on 22 December 2026: it is not necessary, as has been shown since without a map $h$ \cite{IvA}. If $\varphi$ is given before $F$, then the answer to the question is no; see the note after Problem~\ref{prob:bl}.)`
+4. Paragraph after the problem on (BL), (Lip), (C^1).
+   - Old: `We do not know whether some amplitude in Theorem~\ref{thm:D} gives maps that are uniformly bi-Lipschitz, or uniformly Lipschitz, on $\half\D$.`
+   - New: `We do not know whether some amplitude in Theorem~\ref{thm:D} gives maps that are uniformly Lipschitz on $\half\D$. \emph{Added on 22 December 2026:} no amplitude gives uniformly bi-Lipschitz maps. If $q\not\equiv0$ in $\half\D$, then for every positive solution $\varphi$ and every $L<\infty$ there is a solution $F$ such that $F=\varphi\cdot(U\circ h)$, $U$ harmonic, holds for no homeomorphism $h$ of $\D$ onto a plane domain that is $L$-bi-Lipschitz on $\half\D$ \cite[Part~A]{N082}. So in (BL) the function $\varphi$ itself must be adapted to $F$; then the question is open.`
+5. Bibliography, two new entries.
+   - Old: `\bibitem[LM]{LM}`
+   - New: `\bibitem[Iv]{IvA}
+Curated by Paata Ivanisvili, \emph{The sharp local asymmetry bound for Laplace eigenfunctions on smooth surfaces}, companion paper, December 2026.
+
+\bibitem[LM]{LM}`
+6. Bibliography, two new entries.
+   - Old: `\bibitem[NPS]{NPS}`
+   - New: `\bibitem[N082]{N082}
+Curated by Paata Ivanisvili, problem sheet N082 (with proofs) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+
+\bibitem[NPS]{NPS}`
+
+No theorem, proof or number of a statement changed.
+
+md5: `main.tex` e5a8cbc7de9bd6b0c4390576bceb5e7f, `main.pdf` 15bbf5d244c7049abc343c46d8b0b1a0. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull boxes; only `main.tex` and `main.pdf` were copied here. 20 pages.

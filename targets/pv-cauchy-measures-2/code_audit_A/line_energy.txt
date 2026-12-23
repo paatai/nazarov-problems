@@ -1,0 +1,13 @@
+delta=0.01 Phi~0.01 constant: iiint S / (A^2 mu) = 2.2336   sup |T mu|/A near the middle = 0.0990
+delta=0.01 Phi~0.01 zigzag  : iiint S / (A^2 mu) = 2.1888   sup |T mu|/A near the middle = 0.1028
+delta=0.01 Phi~0.001 constant: iiint S / (A^2 mu) = 2.4336   sup |T mu|/A near the middle = 0.0990
+delta=0.01 Phi~0.001 zigzag  : iiint S / (A^2 mu) = 2.4244   sup |T mu|/A near the middle = 0.1028
+delta=0.01 Phi~0.0001 constant: iiint S / (A^2 mu) = 2.4630   sup |T mu|/A near the middle = 0.0990
+delta=0.01 Phi~0.0001 zigzag  : iiint S / (A^2 mu) = 2.4618   sup |T mu|/A near the middle = 0.0953
+delta=0.001 Phi~0.01 constant: iiint S / (A^2 mu) = 2.2336   sup |T mu|/A near the middle = 0.0990
+delta=0.001 Phi~0.01 zigzag  : iiint S / (A^2 mu) = 2.1485   sup |T mu|/A near the middle = 0.0994
+delta=0.001 Phi~0.001 constant: iiint S / (A^2 mu) = 2.4336   sup |T mu|/A near the middle = 0.0990
+delta=0.001 Phi~0.001 zigzag  : iiint S / (A^2 mu) = 2.4266   sup |T mu|/A near the middle = 0.0994
+delta=0.001 Phi~0.0001 constant: iiint S / (A^2 mu) = 2.4630   sup |T mu|/A near the middle = 0.0990
+delta=0.001 Phi~0.0001 zigzag  : iiint S / (A^2 mu) = 2.4615   sup |T mu|/A near the middle = 0.0994
+pi^2/4 = 2.4674011002723395

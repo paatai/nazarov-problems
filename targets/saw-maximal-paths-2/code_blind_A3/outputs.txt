@@ -1,0 +1,20 @@
+R=120 rooms=64 frame=2736 |r|=8976=open sites of D, |r|/R^2=0.6233, rooms>frame: no
+R=480 rooms=1444 frame=11376 |r|=158376=open sites of D, |r|/R^2=0.6874, rooms>frame: no
+R=3600 rooms=88804 frame=86256 |r|=9143976=open sites of D, |r|/R^2=0.7056, rooms>frame: yes
+R=6000 rooms=144000 frame=143856 |r|=29808144=open sites of D, |r|/R^2=0.8280, rooms>frame: yes
+
+link_test (K p depth trials seed [largest number of open sites in property (P)]):
+K=120 p=0.900 seed 11, arcs with at most 5 open sites: curves 30, mean T(J) 179, largest number of ports 196, links 8820 (level 1: 2502), maximal links with two disjoint paths to the far side 4642 of 4642, failures 0
+K=160 p=0.800 seed 12, arcs with at most 5 open sites: curves 40, mean T(J) 126, largest number of ports 146, links 8154 (level 1: 2305), maximal links with two disjoint paths to the far side 4375 of 4375, failures 0
+K=240 p=0.700 seed 13, arcs with at most 5 open sites: curves 60, mean T(J) 68, largest number of ports 88, links 6734 (level 1: 1849), maximal links with two disjoint paths to the far side 3726 of 3726, failures 0
+K=160 p=0.800 seed 15, arcs with at most 0 open sites: curves 40, mean T(J) 249, largest number of ports 272, links 13777 (level 1: 2095), maximal links with two disjoint paths to the far side 606 of 618, failures 1039
+K=160 p=0.800 seed 15, arcs with at most 1 open sites: curves 40, mean T(J) 213, largest number of ports 234, links 13926 (level 1: 3905), maximal links with two disjoint paths to the far side 1890 of 1941, failures 889
+K=160 p=0.800 seed 15, arcs with at most 2 open sites: curves 40, mean T(J) 175, largest number of ports 194, links 11534 (level 1: 3289), maximal links with two disjoint paths to the far side 5290 of 5438, failures 197
+K=160 p=0.800 seed 15, arcs with at most 3 open sites: curves 40, mean T(J) 155, largest number of ports 174, links 10216 (level 1: 2874), maximal links with two disjoint paths to the far side 5321 of 5350, failures 29
+K=160 p=0.800 seed 15, arcs with at most 4 open sites: curves 40, mean T(J) 141, largest number of ports 154, links 9278 (level 1: 2590), maximal links with two disjoint paths to the far side 4945 of 4949, failures 4
+K=160 p=0.800 seed 15, arcs with at most 5 open sites: curves 40, mean T(J) 126, largest number of ports 148, links 8189 (level 1: 2279), maximal links with two disjoint paths to the far side 4333 of 4333, failures 0
+
+rerouting_test (K p depth1 depth2 trials seed):
+side of Q 150, p=0.90, start depths 8 38, seed 21: verified reroutings 58 (skipped 1), largest numbers of pieces 104 (s) and 55 (u), mean of |s2 in Q|/|u in Q| 0.632
+side of Q 300, p=0.85, start depths 12 95, seed 22: verified reroutings 24 (skipped 0), largest numbers of pieces 166 (s) and 58 (u), mean of |s2 in Q|/|u in Q| 0.427
+side of Q 400, p=0.80, start depths 12 140, seed 23: verified reroutings 8 (skipped 0), largest numbers of pieces 113 (s) and 33 (u), mean of |s2 in Q|/|u in Q| 0.646

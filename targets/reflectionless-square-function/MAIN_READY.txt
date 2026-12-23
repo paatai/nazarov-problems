@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+Target reflectionless-square-function (problems N052(a), N055, N047). Main proof complete: 02:37 PT, 22 December 2026. It will not be changed any more; corrections go to errata_A.md.
+constructor_A.md      md5 5b7bfee3ee863cacacdef634796fd4ee
+blind_statements_A.md md5 372dd10820dda346bbd44a9047553cc9  (level 1: definitions, facts, statements)
+blind_hints_A.md      md5 1f1c24f7184adfab5d453b56463bd31f  (level 2: hints)
+
+Claims (d >= 3; nice: mu(B(x,r)) <= C r^s for all balls):
+1. N052(a): every nice reflectionless measure for the s-Riesz transform is 0 if 1 < s < 4/3 (Theorem 1), also if s = 4/3 and if 4/3 < s < 4/3 + eta_d for some eta_d > 0 that is not explicit (Theorem 5).
+2. N047: the maximum principle for the same s (Theorems 3 and 5).
+3. N055: growth and dimension of non-zero nice reflectionless measures for non-integer s in (1,d-1) if s <= 3, or s >= d-3, or d <= 11 (Theorem 2).
+4. The cubic identity with two exponents (Theorem 4) and the estimate with respect to 2-planes for 1 < s < 2 (Theorem 5(b)).
+Independent parts: Theorem 1 = Sections 3-6 and 7.1. Theorem 2 adds 4.5 and 7.2. Theorem 5 adds Section 7B.
+Not claimed: integer s; N052(a) for non-integer s >= 4/3 + eta_d.

@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+Target skeleton-configurations (N068). Claims: every finite plane multigraph occurs with positive probability as a finite subgraph of the skeleton of the Gaussian entire function (Theorem 1), almost surely infinitely often (Corollary 2), and in a stable deterministic form (Theorem 3).
+Time of this file: Tue Dec 22 02:21:35 AM PST 2026 (constructor_A.md and blind_statements_A.md were finished earlier and are unchanged)
+md5 constructor_A.md       5c8e9b16431bf6731cf4dd942e459446
+md5 blind_statements_A.md  8b0df822951938890fdfc7e42e1e8bb9
+md5 constructor_A2.md      384f78e64e179172de7b1cad6f87306b

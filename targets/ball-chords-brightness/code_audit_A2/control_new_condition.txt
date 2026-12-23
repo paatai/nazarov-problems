@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+
+d=3: with the new condition min quotient 1.975 (eta=0.330, a=0.400, x=0);  without it 1.112 (eta=0.416, a=0.315, x=2.38)
+d=4: with the new condition min quotient 1.958 (eta=0.394, a=0.170, x=0);  without it 0.543 (eta=0.426, a=0.147, x=6.05)
+d=5: with the new condition min quotient 1.711 (eta=0.445, a=0.059, x=0);  without it -0.328 (eta=0.419, a=0.069, x=14.2)
+d=6: with the new condition min quotient 1.353 (eta=0.481, a=0.018, x=0);  without it -1.353 (eta=0.409, a=0.033, x=32.2)
+d=7: with the new condition min quotient 0.996 (eta=0.495, a=0.006, x=0);  without it -2.416 (eta=0.392, a=0.017, x=70.2)
+d=8: with the new condition min quotient 0.695 (eta=0.505, a=0.002, x=0);  without it -3.373 (eta=0.324, a=0.017, x=66.7)

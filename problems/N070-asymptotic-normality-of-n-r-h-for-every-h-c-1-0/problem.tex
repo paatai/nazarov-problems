@@ -1,11 +1,4 @@
-% Template for one problem of the Nazarov problem collection.
-% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
-% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
-%   verified (passed hostile audit and blind reconstruction)
-%   claimed, audit pending
-%   conditional on X
-%   gap found
-%   No progress yet.
+% Curated by Paata Ivanisvili
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
@@ -89,13 +82,13 @@ Does $n(R,h)$ have asymptotically normal fluctuations for every real $h\in C^1_0
   $\sigma(R,h)>R^{-\alpha+\varepsilon}$ for some $\varepsilon>0$ and all large $R$, then $n(R,h)$ is asymptotically normal
   \cite[Theorem~1.2]{NS11}. (iii) Consequently every $h\in C^\alpha_0$ with $\alpha>1$ gives normal fluctuations
   \cite[Corollary~1.3]{NS11}. For $h\in C^1_0$, (ii) applies when $\sigma(R,h)>R^{-1+\varepsilon}$.
-\item \emph{What remains open:} $h\in C^1_0\setminus W^2_2$ with $\sigma(R,h)=R^{-1+o(1)}$, i.e.\ no power gain over the
-  universal lower bound.
-\item \emph{Reduction and test cases} (recorded in the project's openness check; not refereed). By the variance estimate,
+\item \emph{Open in the literature:} $h\in C^1_0\setminus W^2_2$ with $\sigma(R,h)=R^{-1+o(1)}$, i.e.\ no power gain over the
+  universal lower bound. The next section settles this case.
+\item \emph{Reduction and test cases} (elementary observations, not from the literature). By the variance estimate,
   $R^2\sigma(R,h)^2\gtrsim\int_{|\lambda|\le R}|\widehat h|^2|\lambda|^4\,dA\to\infty$ when $h\notin W^2_2$; so the question
   is the case $\alpha=1$ of problem N071 restricted to $C^1_0$. For $h(x)=|x|(\log\frac1{|x|})^{-1/2}\psi(x)\in C^1_0$, with
   $\psi$ a smooth cut-off equal to $1$ near $0$, one gets $\sigma^2\asymp R^{-2}\log\log R$; the Lipschitz (not $C^1$) function
-  $|x|\psi(x)$ gives $\sigma^2\asymp R^{-2}\log R$. Normality is not known in such cases.
+  $|x|\psi(x)$ gives $\sigma^2\asymp R^{-2}\log R$. The results quoted above do not cover such cases.
 \item \emph{Contrast for $\alpha<1$} \cite[Section~1.6]{NS11}, \cite[Section~1.3.2]{NS10}: for $0<\alpha<1$, $h_\alpha=|x|^\alpha\psi$
   has $\sigma(R,h_\alpha)\simeq R^{-\alpha}$ and abnormal fluctuations (only a neighbourhood of the origin containing a bounded
   number of zeros contributes to the variance), so Theorem~1.2 is sharp on a rough power scale.
@@ -103,7 +96,7 @@ Does $n(R,h)$ have asymptotically normal fluctuations for every real $h\in C^1_0
   general stationary point processes \cite[Theorem~4.5]{KY26} under the same hypothesis $\operatorname{Var}\ge
   CL^{-2\alpha+\varepsilon}$, and write: ``we cannot yet claim that Theorem 4.5 is a generalization of [NS11, Theorem 1.2], as
   it remains to verify condition (4.3) for zeros of the Gaussian entire function, see Example 4.9 below. The variance lower
-  bound assumption need not hold always''. No other work citing~\cite{NS11} or~\cite{NS10} goes below the power-gain threshold
+  bound assumption need not hold always''. (The sum rules behind condition (4.3) have since been proved by X.~Zhu and F.~Guo, preprint, arXiv:2610.23697, October 2026; that paper contains no central limit theorem, and the power gain in the hypothesis remains.) No other work citing~\cite{NS11} or~\cite{NS10} goes below the power-gain threshold
   (OpenAlex screening, 2026-12-06).
 \end{itemize}
 
@@ -130,6 +123,9 @@ $\sigma(R,h)^2$ times powers of $[h]_\alpha R^{-\alpha}$. No block decomposition
 required in \cite[Theorem~1.2]{NS11} disappears. The blind reconstruction proved the cumulant bound by a different route (sum
 rules for the cumulants of the zero process).
 
+\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
+
 \noindent Audit record: \texttt{targets/gef-normality/AUDIT.md}.\\
 Paper: Curated by Paata Ivanisvili, \emph{Asymptotic normality of linear statistics of random complex zeroes for rough test functions} (\texttt{paper/gef-normality/main.pdf}, 18~pp.; paper final, passed two independent paper audits).
 
@@ -137,7 +133,7 @@ Paper: Curated by Paata Ivanisvili, \emph{Asymptotic normality of linear statist
 \bibitem{FH99} P.~J.~Forrester and G.~Honner, \emph{Exact statistical properties of the zeros of complex random polynomials},
 J.\ Phys.\ A \textbf{32} (1999), 2961--2981.
 \bibitem{KY26} M.~Krishnapur and D.~Yogeshwaran, \emph{Stationary random measures: covariance asymptotics, variance bounds and
-central limit theorems}, Indian J.\ Pure Appl.\ Math.\ (2026); DOI 10.1007/s13226-026-01080-9; arXiv:2411.08848.
+central limit theorems}, Indian J.\ Pure Appl.\ Math.\ \textbf{57} (2026), no.~6, 2639--2677; DOI 10.1007/s13226-026-01080-9; arXiv:2411.08848.
 \bibitem{NS10} F.~Nazarov and M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the International
 Congress of Mathematicians (Hyderabad, 2010), Vol.~III, Hindustan Book Agency, New Delhi, 2010, 1450--1484; arXiv:1003.4237.
 \bibitem{NS11} F.~Nazarov and M.~Sodin, \emph{Fluctuations in random complex zeroes: asymptotic normality revisited}, Int.\

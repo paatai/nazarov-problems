@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+Target barker-larman-analytic (N116). Main proof complete and re-read once as a hostile referee: 02:17 PT, 22 December 2026.
+Claims:
+A. For all even N >= 4, 1 <= p < N/2 coprime to N, all k >= 2 and eps > 0 there is a convex body K with real-analytic boundary of positive curvature, eps-close in C^k to the disc of radius sec(pi p/N), invariant under the rotation by 4 pi/N, different from its rotation by 2 pi/N, and with equal chords K and its rotation on every tangent line of the unit circle.
+B. Two different centrally symmetric bodies of this kind near every disc of radius r >= 1.
+C. Addendum: a family K_delta whose radial functions are holomorphic and within C delta of the constant in a fixed complex strip.
+Quoted: paper/barker-larman-counterexample/main.tex (md5 c9571e2afa4d85a2b49484b9a7139d30), Lemma 2.1, Theorem 2, Lemma 9.1 with its proof.
+md5 of constructor_A.md: 73a90dac3fc8c76562d4ef1d615bcf3f

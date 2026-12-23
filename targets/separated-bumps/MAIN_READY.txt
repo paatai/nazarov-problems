@@ -1,0 +1,3 @@
+Curated by Paata Ivanisvili
+Claims (N020, N021): for 1<p<infinity and all Young functions with the natural integrability at infinity (p=2: int^infty dt/Phi < infty), the two separated bump conditions imply the two-weight L^p bound for every Calderon-Zygmund operator (Theorems 1, 2), and one of them implies the weak type (p,p) bound (Theorem 3). Theorem and method: Y. Zhou, arXiv:2610.35949v2 (outline for general Phi and p); complete proof: constructor_A.md.
+constructor_A.md ready: Mon Dec 21 09:37:09 PM PST 2026; md5 921c8fd713edf7754d0ffd481501bc64

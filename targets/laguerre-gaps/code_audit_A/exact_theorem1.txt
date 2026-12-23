@@ -1,0 +1,10 @@
+(1) 1580 cases (k<=45): r(a)^2 <= |r|^2 in all, strict in all 1367 cases with J != {0..k-1}; smallest ratio |r|^2/r(a)^2 = 1+2.00e-03 at k=1, |J|=0, a=1/1000
+    distance^2 strictly increasing on a grid of 79 values of a in (0,44] for 60 random (k,J): violations 0
+(2) a=1/1000: Delta on {1..40} positive definite (exact), smallest pivot 1.813e-03, largest 1.996e-03
+(2) a=1/10: Delta on {1..40} positive definite (exact), smallest pivot 7.173e-04, largest 1.653e-01
+(2) a=1: Delta on {1..40} positive definite (exact), smallest pivot 5.379e-10, largest 5.000e-01
+(2) a=3: Delta on {1..40} positive definite (exact), smallest pivot 8.355e-17, largest 3.750e-01
+(2) a=10: Delta on {1..40} positive definite (exact), smallest pivot 2.121e-29, largest 1.653e-01
+(2) a=40: Delta on {1..40} positive definite (exact), smallest pivot 2.964e-53, largest 4.759e-02
+(2) a=150: Delta on {1..40} positive definite (exact), smallest pivot 2.344e-86, largest 1.316e-02
+(3) 700 random (K,M), one atom: cost^2 <= D^2 always, equality exactly for K={1..n} (115 cases); largest cost^2/D^2 otherwise 0.999317

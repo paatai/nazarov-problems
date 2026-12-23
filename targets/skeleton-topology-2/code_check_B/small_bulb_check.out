@@ -1,0 +1,10 @@
+bulb4.json: n = 4, area/pi = 4.5000; zeros inside the disc: True
+  min of 2(1-x)F(x) over [-1,1] (interval arithmetic) >= 0.00003: positive = True
+  F(-1) - 2 Phi'(-1)^2 in [0.057515, 0.057515] > 0: True
+  univalence: min |Phi(z)-Phi(w)|/|z-w| on the grid 0.1184 > Lipschitz error 0.0332: True
+  ==> loop saddle with exactly 4 zeros in the bulb: True
+bulb2.json: n = 2, area/pi = 2.5000; zeros inside the disc: True
+  min of 2(1-x)F(x) over [-1,1] (interval arithmetic) >= 0.00008: positive = True
+  F(-1) - 2 Phi'(-1)^2 in [0.006335, 0.006335] > 0: True
+  univalence: min |Phi(z)-Phi(w)|/|z-w| on the grid 0.1783 > Lipschitz error 0.0421: True
+  ==> loop saddle with exactly 2 zeros in the bulb: True

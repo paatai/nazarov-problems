@@ -1,0 +1,37 @@
+sign condition: C>0 <=> abar'(z0) delta''(z0) > 0.  abar'(z0)=(S1 P+S2 Q)/z0, delta''(z0)=2(P+Q)/z0^2
+   d= 3  S1=-0.036364 S2=-0.021896  S1-S2=-0.014467   degree 7 (Q=0) fails
+   d= 4  S1=-0.000000 S2=+0.000000  S1-S2=-0.000000   degree 7 (Q=0) fails
+   d= 5  S1=+0.016142 S2=+0.008645  S1-S2=+0.007497   degree 7 (Q=0) works
+   d= 6  S1=+0.025000 S2=+0.012500  S1-S2=+0.012500   degree 7 (Q=0) works
+   d= 7  S1=+0.030108 S2=+0.014056  S1-S2=+0.016052   degree 7 (Q=0) works
+   d= 8  S1=+0.033038 S2=+0.014426  S1-S2=+0.018612   degree 7 (Q=0) works
+   d= 9  S1=+0.034632 S2=+0.014180  S1-S2=+0.020452   degree 7 (Q=0) works
+   d=10  S1=+0.035377 S2=+0.013620  S1-S2=+0.021757   degree 7 (Q=0) works
+   d=11  S1=+0.035574 S2=+0.012914  S1-S2=+0.022660   degree 7 (Q=0) works
+   d=12  S1=+0.035412 S2=+0.012155  S1-S2=+0.023258   degree 7 (Q=0) works
+   d=13  S1=+0.035017 S2=+0.011393  S1-S2=+0.023624   degree 7 (Q=0) works
+d=3 z0=0.70 P=1 Q=-1.05: abar'(z0)=-0.0191 delta''(z0)=-0.2041  C=0.09361
+   z=0.7281  I(alpha y)=1.18995687381  abar I(y)=1.18995687381  relative difference 2.24e-15
+   z=0.8500  I(alpha y)=0.725440697147  abar I(y)=0.725440697147  relative difference -2.69e-14
+   z=0.9500  I(alpha y)=0.562888389289  abar I(y)=0.562888389289  relative difference -9.66e-14
+   z=1.0000  I(alpha y)=0.49508803374  abar I(y)=0.49508803374  relative difference -1.57e-13
+d=3 z0=0.80 P=1 Q=-1.02: abar'(z0)=-0.01754 delta''(z0)=-0.0625  C=0.2806
+   z=0.8842  I(alpha y)=0.77702123651  abar I(y)=0.777021236608  relative difference -1.27e-10
+   z=0.9000  I(alpha y)=0.712631235514  abar I(y)=0.712631235626  relative difference -1.58e-10
+   z=0.9500  I(alpha y)=0.578345162186  abar I(y)=0.578345162357  relative difference -2.96e-10
+   z=1.0000  I(alpha y)=0.502538036486  abar I(y)=0.502538036757  relative difference -5.39e-10
+d=5 z0=0.70 P=1 Q=0: abar'(z0)=0.02306 delta''(z0)=4.082  C=0.01695
+   z=0.7051  I(alpha y)=0.000509417406108  abar I(y)=0.000509417406108  relative difference 4.26e-16
+   z=0.8500  I(alpha y)=0.109927095339  abar I(y)=0.109927095339  relative difference 6.56e-15
+   z=0.9500  I(alpha y)=0.155879944595  abar I(y)=0.155879944595  relative difference 1.58e-14
+   z=1.0000  I(alpha y)=0.177717202503  abar I(y)=0.177717202503  relative difference 2.31e-14
+d=7 z0=0.70 P=1 Q=0: abar'(z0)=0.04301 delta''(z0)=4.082  C=0.05269
+   z=0.7158  I(alpha y)=6.76269500846e-06  abar I(y)=6.76269500846e-06  relative difference -3.51e-15
+   z=0.8500  I(alpha y)=0.0118253430397  abar I(y)=0.0118253430397  relative difference -1.10e-14
+   z=0.9500  I(alpha y)=0.0329281090364  abar I(y)=0.0329281090364  relative difference -1.24e-14
+   z=1.0000  I(alpha y)=0.0465138675432  abar I(y)=0.0465138675432  relative difference -1.30e-14
+d=6 z0=0.70 P=1 Q=0: abar'(z0)=0.03571 delta''(z0)=4.082  C=0.035
+   z=0.7105  I(alpha y)=5.1883077388e-05  abar I(y)=5.1883077388e-05  relative difference 1.18e-15
+   z=0.8500  I(alpha y)=0.037236934796  abar I(y)=0.037236934796  relative difference -9.13e-15
+   z=0.9500  I(alpha y)=0.0730230776934  abar I(y)=0.0730230776934  relative difference -1.25e-14
+   z=1.0000  I(alpha y)=0.0921148264839  abar I(y)=0.0921148264839  relative difference -1.34e-14

@@ -1,0 +1,5 @@
+60 runs (5 triples (c,K,q), real and complex), 484 steps: all assertions hold; largest mu w/(actual decrease) = 0.654, smallest |z_j+x_j(F)|/(K^{-r}a_j/2) = 128.00
+
+real	0m7.275s
+user	0m1.685s
+sys	0m0.011s

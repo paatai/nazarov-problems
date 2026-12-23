@@ -1,0 +1,2 @@
+S3 systems 250 violations 0 systems with an active constraint 30 min |x_j|/(beta^2 a_j) = 1.2133 max ||h_k||/r_k = 0.9609 beta in [0.0714,0.595]
+S4 systems 250 violations 0 systems with an active constraint 17 min |x_j|/(beta^2 a_j) = 1.2766 max ||h_k||/r_k = 0.9922 beta in [0.0755,0.606]

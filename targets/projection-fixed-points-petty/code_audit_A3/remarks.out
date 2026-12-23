@@ -1,0 +1,5 @@
+two parallelograms         w in the plane of two generators: Lemma 4 1.000000 1.000000 1.000000 | definition, c_L = 16|L|^2: 1.000000 1.000000 1.000000
+hexagon + parallelogram    w in the plane of two generators: Lemma 4 1.333333 1.333333 1.333333 | definition, c_L = 16|L|^2: 1.333333 1.333333 1.333333
+two hexagons               w in the plane of two generators: Lemma 4 1.777778 1.777778 1.777778 | definition, c_L = 16|L|^2: 1.777778 1.777778 1.777778
+hexagonal prism + segment, w in the plane of the two segments: 1.000000 1.000000 1.000000
+Lemma 1, m = 3, four segments: e1, e2, e3, e1+e2+e3: 1.5000 | other lengths: 1.0550 1.1538 1.3158 1.2000 1.0645

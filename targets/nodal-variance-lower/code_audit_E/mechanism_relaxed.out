@@ -1,0 +1,19 @@
+n=24 c1=2.0 delta=0.0833 tau=0.144 seed=1: near-critical points (|f1|<6 delta, half sphere) 121, saddles in the window 13, marked k=5 (signs [-1, -1, -1, -1, 1]), rank P=5
+   predicted gain 2 sum(pi_p(1)-pi_p(0)) = 0.315; leading term 2 tau sum|theta|phi(theta) = 0.332
+   (0.93 s per sample)
+   300 samples: mean 2 sum J_p = 0.287 +- 0.045; mean D = 0.250 +- 0.083; mean number of other events 0.993 +- 0.083
+   samples in which the grid resolves all critical values (|c|>0.002): 54; |D-2 sum J|<=number of other events in 53 of them; no other event in 53 of them, D=2 sum J in 52; of these with sum J != 0: 5, D=2 sum J in 4
+n=24 c1=2.0 delta=0.0833 tau=0.144 seed=2: near-critical points (|f1|<6 delta, half sphere) 105, saddles in the window 13, marked k=9 (signs [1, 1, -1, -1, -1, -1, 1, -1, 1]), rank P=7
+   predicted gain 2 sum(pi_p(1)-pi_p(0)) = 0.424; leading term 2 tau sum|theta|phi(theta) = 0.572
+   (0.65 s per sample)
+Traceback (most recent call last):
+  File "/agent/repos/nazarov-problems/targets/nodal-variance-lower/code_audit_E/mechanism.py", line 129, in <module>
+    a2 = rng.normal(size=2 * n + 1); g2 = BI.T @ (A @ (BI @ a2)); U0 = alpha * F1 + delta * synth(a2); U1 = U0 + delta * tau * synth(g2)
+                                                                                                                               ^^^^^^^^^
+  File "/agent/repos/nazarov-problems/targets/nodal-variance-lower/code_audit_E/mechanism.py", line 61, in synth
+    c[:, 1:n + 1] = (q[1:] * (a[1:n + 1] - 1j * a[n + 1:])[:, None]).T / sqrt(2); return np.fft.irfft(c * Np, Np, axis=1)
+                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/numpy/fft/_pocketfft.py", line 116, in _fft_dispatcher
+    def _fft_dispatcher(a, n=None, axis=None, norm=None, out=None):
+    
+KeyboardInterrupt

@@ -1,0 +1,10 @@
+configuration                          n    -logdet/2   sum log coth       L(n)
+two points, e_1, 1e-2                  2       23.742          6.373    -16.807
+two points, e_1, 1e-6                  2       69.793         15.583    -35.227
+two points, e_2, 1e-2                  2       26.024          6.373    -15.665
+two points, e_2, 1e-6                  2       72.076         15.583    -34.086
+line e_1, spacing 0.1, n=6             6      149.835         50.613    -50.947
+line e_2, spacing 0.1, n=6             6      170.335         50.613    -47.530
+grid 3x3, spacing 0.1                  9      226.689        131.089   -105.902
+random in [0,1]^2, n=8                 8       98.488         68.000    -64.189
+random in [0,1]^2, n=12               12      218.165        165.934   -106.270

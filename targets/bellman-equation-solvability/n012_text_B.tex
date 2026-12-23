@@ -1,0 +1,30 @@
+% Curated by Paata Ivanisvili
+% Text for the sheet N012. Insert after Theorem 1 and before Theorem 2. No new macros, no new bibliography items. Nine lines when compiled.
+\smallskip\noindent\textbf{Proposition} (solvability is necessary). \emph{Let all internal moves from points of $\Omega$ be admissible, perhaps also
+others. Reduced problem: from $\Omega$ only the internal moves, with the gains
+$\min\{G,\int_{-1}^1(1-|t|)f(x+t\alpha,\alpha)\,dt\}$ and $\min\{H,\int_0^1h(x-t\beta,\beta)\,dt\}$; moves from $D\setminus\Omega$ as before. Let its
+Bellman function $B_0$ be $>-\infty$ on $D$ and locally bounded from below in $\Omega$ (true if $g$ is finite on $D$ and locally bounded from below in
+$\Omega$). If $B$ is finite on $D$ and locally bounded in $\Omega$, then \textup{(P)} has a solution $V\le B$; the least one is $B_0$.}
+\emph{Proof.} Fewer moves, smaller gains: $B_0\le B$. By continuity and homogeneity the integrals are $f(x,\alpha)+o(|\alpha|^2)$,
+$h(x,\beta)+o(|\beta|)$, so Theorem~1 applies to the reduced problem. (P1)--(P4) are the same for both problems: (P1), (P2) contain only $g,f,h$, (P3)
+only internal moves, (P4) only moves from $D\setminus\Omega$.
+
+% ---------------------------------------------------------------------------------------------------------------------
+% REPLACEMENT 1 (headline, "Our progress:" in the header block).
+% Replace
+%   in general a solution need not give the estimate, and the Bellman function need not be a solution --- see the section
+% by
+%   in general the estimate still implies that the equation has a solution below the Bellman function (if all moves that run inside the state space
+%   are admissible and the bonus is finite and locally bounded from below), but the Bellman function itself need not be a solution, and a solution
+%   need not give the estimate --- see the section
+%
+% REPLACEMENT 2 (paragraph "Answer").
+% Replace
+%   In general a solution need not give the estimate, and the Bellman function need not
+%   be a solution.
+% by
+%   In general only one implication remains: if all moves that run inside the state space are admissible and the bonus is finite and locally bounded
+%   from below, then solvability is necessary, that is, the estimate implies that the equation, with the same side conditions, has a solution
+%   $V\le B$ (Proposition below). But the least solution belongs to a smaller problem, with internal moves and additive gains only; $B$ itself need
+%   not be a solution, and a solution need not give the estimate (Theorem~2).
+% ---------------------------------------------------------------------------------------------------------------------

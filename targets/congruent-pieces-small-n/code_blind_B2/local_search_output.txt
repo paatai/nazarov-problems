@@ -1,0 +1,14 @@
+pentagons 30, 90, 120, 135, 165: all 12 cyclic orders
+                             (30, 90, 120, 135, 165)                    ALL BRANCHES DIE (nodes 14)
+                             (30, 90, 120, 165, 135)                    ALL BRANCHES DIE (nodes 22)
+                             (30, 90, 135, 120, 165)                    ALL BRANCHES DIE (nodes 38)
+                             (30, 90, 135, 165, 120)                    ALL BRANCHES DIE (nodes 46)
+                             (30, 90, 165, 120, 135)                    ALL BRANCHES DIE (nodes 54)
+                             (30, 90, 165, 135, 120)                    ALL BRANCHES DIE (nodes 28)
+                             (30, 120, 90, 135, 165)                    ALL BRANCHES DIE (nodes 126)
+                             (30, 120, 90, 165, 135)                    alive: alive (nodes 51)
+                             (30, 120, 135, 90, 165)                    ALL BRANCHES DIE (nodes 30)
+                             (30, 120, 165, 90, 135)                    ALL BRANCHES DIE (nodes 8)
+                             (30, 135, 90, 120, 165)                    ALL BRANCHES DIE (nodes 4)
+                             (30, 135, 120, 90, 165)                    ALL BRANCHES DIE (nodes 4)
+orders in which all branches die: 11 of 12

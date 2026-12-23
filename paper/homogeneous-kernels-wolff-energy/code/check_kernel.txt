@@ -1,0 +1,10 @@
+(1) max error relative to 4/(pqr)^2: 3.2e-16
+(2) s= 3.5  max relative error 4.3e-15
+(2) s= 4.5  max relative error 4.2e-15
+(2) s= 8.3  max relative error 4.5e-15
+(2) s=15.5  max relative error 5.4e-15
+(3) quadrature / formula, E and 2cE
+    d= 4  l=0..4, tau=0.3,1,2.7,6: max relative error 2.1e-09 (E), 8.6e-10 (b_l);   transform of E at l=0, tau=0 divided by 2|S|: 1.0000000000
+    d= 5  l=0..4, tau=0.3,1,2.7,6: max relative error 3.1e-09 (E), 1.3e-09 (b_l);   transform of E at l=0, tau=0 divided by 2|S|: 1.0000000000
+    d= 7  l=0..4, tau=0.3,1,2.7,6: max relative error 4.9e-09 (E), 1.9e-09 (b_l);   transform of E at l=0, tau=0 divided by 2|S|: 1.0000000000
+    d=12  l=0..4, tau=0.3,1,2.7,6: max relative error 3.9e-09 (E), 1.5e-09 (b_l);   transform of E at l=0, tau=0 divided by 2|S|: 1.0000000000

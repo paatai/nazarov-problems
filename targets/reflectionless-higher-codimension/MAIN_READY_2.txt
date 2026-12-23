@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+Target reflectionless-higher-codimension, part 2 (N051, N052(b)): constructor_A2.md is frozen. Status: PARTIAL. It builds on constructor_A.md (md5 155356b7b1629b2feb2654d17df8f5ab).
+Proved for good pairs (given Theorems 5-7 of part 1): a non-flat measure has a singular set S of Hausdorff dimension at least n-1+alpha, alpha > 0, in every ball centred on S, and S is large at all large scales, so S bounded or o(R)-close to an (n-1)-plane implies flat (Thm 8); the regularity scale of the support is comparable to dist(x,S) (Thm 9); if a non-flat measure exists, there is one with a line in S on which the potential is linear with the smallest slope, so the open case is equivalent to excluding sheets below their own boundary (Thm 10).
+Proved for all 2 <= n <= d-1: regular pieces of the support minimize the integral of |grad u| among chains modulo 2 with the same boundary (Thm 11).
+Not proved: flatness in general for 2 <= n <= d-2.
+Time: Tue Dec 22 04:18:33 AM PST 2026
+md5 of constructor_A2.md: b8f1f851d4c02a179701dba4ddfb341c
+md5 of blind_statements_A2.md: f0595527cb33a290e104120588591f0f

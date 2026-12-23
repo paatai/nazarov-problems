@@ -1,0 +1,9 @@
+K =
+   ['0', '6', '5', '-11']
+   ['-255', '0', '220', '35']
+   ['-420', '444', '0', '-24']
+   ['675', '-450', '-225', '0']
+row and column sums (times 1/4): ['0', '0', '0', '0', '0', '0', '0', '0']
+S = -462
+rank of the derivative (12 parameters): 7
+rank of the numerator n_ij + diagonal zero, as a sum a*1 - 1*(a+gh) + g*h: at most 3 by its form

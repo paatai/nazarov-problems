@@ -1,3 +1,4 @@
+% Curated by Paata Ivanisvili
 % Nazarov problem collection -- N177
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
@@ -8,6 +9,8 @@
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
+\newtheorem*{theorem*}{Theorem}
+\emergencystretch=2em
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -24,8 +27,10 @@
 
 \noindent\textbf{Area:} Operator theory and partial differential equations.\\
 \textbf{Source:} P.~V.~Gordon, V.~Moroz, F.~Nazarov, \emph{Gelfand-type problem for turbulent jets}, J.\ Differential Equations \textbf{269} (2020), no.~7, 5959--5996; arXiv:1905.11504, DOI 10.1016/j.jde.2020.04.026 \cite{GMN}. Location: \S1, paragraph before Theorem~1.3, p.~3 of arXiv v1.\\
-\textbf{Literature status:} SOLVED (preprint) \cite{CMTY} (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Literature status:} SOLVED (preprint): yes. For every admissible $f$ and all large $\alpha$ one has $u^*_\alpha(0)\le2A$ with
+$f'(A)=C\log\alpha$, and there is a lower bound of the same form; Czemerinski, Mikheyenko, Tannas and Yao \cite[Theorems~1.1 and~1.2]{CMTY}, July 2026
+(see Section~\ref{sec:prev}). If $f'$ grows very slowly, the two bounds do not determine $u^*_\alpha(0)$ up to a constant factor.\\
+\textbf{Our progress:} found already solved in the literature \cite{CMTY}; the proofs were checked independently twice by automated readers of this project.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -40,7 +45,8 @@ implies
 \[
 (1-c_0)f'(t_2)\ge f'(t_1).
 \]
-Then, $u^*_\alpha(0)\le cA$, where $A$ is the solution of $f'(A)=c\log\alpha$ and $c>0$ is some constant independent of $\alpha$. [\dots]
+Then, $u^*_\alpha(0)\le cA$, where $A$ is the solution of $f'(A)=c\log\alpha$ and $c>0$ is some constant independent of $\alpha$. Moreover,
+$\int_B(u^*_\alpha(x))^pdx\to0$ as $\alpha\to\infty$, for any $1\le p<\infty$.
 \end{quote}
 \hfill --- \cite[\S1, p.~3]{GMN}
 
@@ -55,52 +61,58 @@ Find a reasonable upper bound for $u^*_\alpha(0)$, uniform as $\alpha\to\infty$,
 \end{problem*}
 
 \section{Previous results}\label{sec:prev}
-\begin{itemize}
-\item \emph{In the source} \cite{GMN}: $\lambda^*(\alpha)\sim2K\alpha/\log\alpha$ (Theorem~1.1); $u^*_\alpha(0)\to\infty$ while $u^*_\alpha\to0$ on $B\setminus\{0\}$ (Theorem~1.2); Theorem~1.3 under its hypothesis, which holds for $e^u$, $(1+u)^p$ ($p>1$), and $C^2$ functions with $f',f''>0$ and $f''$ strictly increasing (Remark~1.1). For $f=e^u$: $u^*_\alpha(0)=O(\log\log\alpha)$ (Remark~1.2), with the lower bound $\frac12\log\log\alpha-c\le u^*_\alpha(0)$ (Lemma~5.3). For general $f$, semi-stability controls $f'(u^*_\alpha)$ at $r=\alpha^{-1/2}$; the missing step was the inner region $r\le\alpha^{-1/2}$.
-\item \emph{Solution (preprint).} A.~Czemerinski, A.~Mikheyenko, N.~Tannas, P.~Yao \cite{CMTY} (arXiv, July 2026, v1,
-unrefereed) treat the same admissible class, with no growth-regularity hypothesis. Their paper is a 2026 undergraduate
-research project at Kent State University, carried out under the guidance of P.~Gordon and F.~Nazarov.
-\begin{itemize}
-\item Theorem~1.1: there are $\alpha_0,c,C$ such that $u^*_\alpha(0)\le cA$ with $f'(A)=C\log\alpha$, for all
-$\alpha\ge\alpha_0$.
-\item Theorem~1.2: the lower bound $u^*_\alpha(0)\ge\tilde c\tilde A$ with $f'(\tilde A)=\tilde C\log\alpha$.
-\item The constants depend on $f,\varphi,\psi$ but not on~$\alpha$. The proofs give $c=2$ and $C=8/(IK)$, with $I>0$
-depending only on~$\psi$; and $\tilde c=\frac12$ with any $\tilde C<1/(kK)$, with $k$ depending only on $\varphi,\psi$.
-\end{itemize}
-Upper bound: a logarithmic cut-off in the semi-stability inequality keeps $f(u^*_\alpha)$ nearly constant near the
-centre, and the radial equation gives $\lambda^*f(u^*_\alpha(0))/(4\alpha)\le u^*_\alpha(0)/I$. Convexity and
-$\lambda^*\sim2K\alpha/\log\alpha$ \cite[Theorem~1.1]{GMN} then finish. Lower bound: if $f'(2u^*_\alpha(0))$ were
-smaller, a Hardy-type inequality and a shooting argument would produce a classical solution with $\lambda>\lambda^*$,
-contradicting \cite[Proposition~1.1]{GMN}.
+\subsection*{In the source}
+For every admissible $f$, $\lambda^*(\alpha)\sim2K\alpha/\log\alpha$ \cite[Theorem~1.1]{GMN}, and $u^*_\alpha(0)\to\infty$ while $u^*_\alpha\to0$ on
+$B\setminus\{0\}$ \cite[Theorem~1.2]{GMN}. The hypothesis of Theorem~1.3 holds for $e^u$, for $(1+u)^p$ ($p>1$), and for all $C^2$ functions with $f',f''>0$
+and strictly increasing $f''$ \cite[Remark~1.1]{GMN}. For $f=e^u$ one has $\frac12\log\log\alpha-c\le u^*_\alpha(0)=O(\log\log\alpha)$ \cite[Remark~1.2 and
+Lemma~5.3]{GMN}. For general~$f$, semi-stability controls $f'(u^*_\alpha)$ at $r=\alpha^{-1/2}$; the missing step was the inner region $r\le\alpha^{-1/2}$.
 
-An independent line-by-line check of both proofs (\texttt{catalog/recheck/second\_check\_N177.md}, December 2026)
-found no gap, only typos, wrong cross-references and a harmless factor~$2$ in Lemma~4.2.
-\item \emph{Why this counts as solved.} The authors are undergraduates and the preprint is unrefereed (v1 only, no
-citing works). It has not been disputed in the five months since it appeared. We count it as SOLVED (preprint) for two
-reasons: the work was done under the documented guidance of two of the three authors of the source, and both proofs
-passed an independent complete check. The status should be revisited if a critique or a refereed version appears.
-\item \emph{Caveats.}
-\begin{itemize}
-\item[(i)] ``Matching'' means $f'(u^*_\alpha(0)/2)\lesssim\log\alpha\lesssim f'(2u^*_\alpha(0))$. When $f'$ grows at
-least polynomially, this determines $u^*_\alpha(0)$ up to a constant factor: $u^*_\alpha(0)\asymp\log\log\alpha$ for
-$e^u$, and $\asymp(\log\alpha)^{1/(p-1)}$ for $(1+u)^p$. It does not for very slowly growing $f'$: for
-$f(u)\approx u\log^2u$ it gives only $\log u^*_\alpha(0)\asymp(\log\alpha)^{1/2}$.
-\item[(ii)] The source poses no explicit question. This item follows the form of \cite[Theorem~1.3]{GMN}.
-\end{itemize}
-\item \emph{Best known bounds.} For every admissible $f$ and large $\alpha$: $f'(u^*_\alpha(0)/2)\le C\log\alpha$ and
-$f'(2u^*_\alpha(0))\ge\tilde C\log\alpha$ \cite{CMTY}.
+\subsection*{The solution}
+\begin{theorem*}[Czemerinski--Mikheyenko--Tannas--Yao {\cite[Theorems~1.1 and~1.2]{CMTY}}, 24~July 2026]
+Let $f,\varphi,\psi$ be admissible (see Section~1). There are constants $\alpha_0,C,\tilde C>0$, which depend on $f,\varphi,\psi$ but not on $\alpha$, such that
+for all $\alpha\ge\alpha_0$
+\[
+f'\bigl(\tfrac12u^*_\alpha(0)\bigr)\le C\log\alpha\qquad\text{and}\qquad f'\bigl(2u^*_\alpha(0)\bigr)\ge\tilde C\log\alpha .
+\]
+\end{theorem*}
+\noindent So $u^*_\alpha(0)\le2A$ for the largest solution $A$ of $f'(A)=C\log\alpha$, and $u^*_\alpha(0)\ge\frac12\tilde A$ for the smallest solution $\tilde A$
+of $f'(\tilde A)=\tilde C\log\alpha$. This is the bound of Theorem~1.3 of the source without its hypothesis on the growth of~$f$, and a lower bound of the same form.
+The proofs give $C=8/(IK)$, where $I>0$ depends only on~$\psi$, and every $\tilde C<1/(kK)$, where $k$ depends only on $\varphi$ and~$\psi$.
 
-The following consequence is not stated in \cite{CMTY}. By \cite[Lemma~4.3]{GMN}, $u^*_\alpha(0)\le\alpha^{\gamma}$ for
-every $\gamma>0$ and large~$\alpha$. So the argument of \cite[\S5]{GMN} gives $\int_B(u^*_\alpha)^p\,dx\to0$ for all
-$p<\infty$ and all admissible~$f$.
-\end{itemize}
+\smallskip\noindent\emph{Outline of the proofs.} Upper bound: a logarithmic cut-off in the semi-stability inequality shows that $f(u^*_\alpha)$ is nearly constant near
+the centre, and the radial equation gives $\lambda^*f(u^*_\alpha(0))/(4\alpha)\le u^*_\alpha(0)/I$. Convexity of $f$ and $\lambda^*\sim2K\alpha/\log\alpha$
+then finish the proof. Lower bound: if $f'(2u^*_\alpha(0))$ were smaller, a Hardy-type inequality and a shooting argument would produce a classical solution with
+$\lambda>\lambda^*$, which contradicts \cite[Proposition~1.1]{GMN}.
+
+\smallskip\noindent\emph{In which sense this answers the question.} The source poses no explicit question; the form of the bound is that of its Theorem~1.3. When $f'$ grows
+at least like a power, the two bounds determine $u^*_\alpha(0)$ up to a constant factor: $u^*_\alpha(0)\asymp\log\log\alpha$ for $e^u$, and
+$u^*_\alpha(0)\asymp(\log\alpha)^{1/(p-1)}$ for $(1+u)^p$. For very slowly growing $f'$ they do not: for $f(u)\approx u\log^2u$ they give only
+$\log u^*_\alpha(0)\asymp(\log\alpha)^{1/2}$.
+
+\smallskip\noindent\emph{Why this counts as solved.} The preprint \cite{CMTY} is not refereed; version~1 is the only version. It is an undergraduate research project of 2026 at
+Kent State University, carried out under the guidance of P.~Gordon and F.~Nazarov, two of the three authors of the source. Two automated readers of this project read both proofs
+completely, line by line and independently of each other, and found no gap (\texttt{catalog/\allowbreak recheck/\allowbreak second\_check\_N177.md}, 20~December 2026, and
+\texttt{deep\_check\_N177\_B.md}, 22~December 2026); the repairs needed are of one line each: a factor~$2$ lost in the proof of Lemma~4.2 (harmless), two interchanged references to lemmas, and a few missing justifications. No objection to the preprint was found (22~December 2026). The status should be
+revisited if a critique appears.
 
 \section{Our progress}
-No progress yet.
+The question was found already solved in the literature \cite{CMTY}; the contribution of this project is the two independent checks of the proofs, and the following small
+remark, which is not stated in \cite{CMTY}: \emph{the second conclusion of Theorem~1.3 of the source also holds for every admissible $f$, that is,
+$\int_B(u^*_\alpha)^p\,dx\to0$ as $\alpha\to\infty$ for every $1\le p<\infty$.}
+
+\begin{proof}
+Let $A$ be the largest solution of $f'(A)=C\log\alpha$. By convexity $f(A)\le f(0)+Af'(A)$, so $f(A)/A\le2C\log\alpha$ for large~$\alpha$. By \cite[Lemma~4.3]{GMN},
+$A\le\alpha^\gamma$ for every fixed $\gamma>0$ and all large $\alpha$; hence $u^*_\alpha\le u^*_\alpha(0)\le2\alpha^\gamma$. Let $0<\delta<\frac14$. By
+\cite[Lemma~4.1]{GMN}, $u^*_\alpha(x)\le c_\delta(1+\log\frac1{|x|})/\log\alpha$ if $|x|\ge\alpha^{-1/2+2\delta}$. So the integral over this region tends to~$0$, and the
+integral over the disc $|x|\le\alpha^{-1/2+2\delta}$ is at most $\pi\alpha^{-1+4\delta}(2\alpha^\gamma)^p$, which tends to~$0$ if $4\delta+p\gamma<1$.
+\end{proof}
+
+\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
 
 \small
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
-\bibitem{GMN} P.~V.~Gordon, V.~Moroz, F.~Nazarov, \emph{Gelfand-type problem for turbulent jets}, J.\ Differential Equations \textbf{269} (2020), 5959--5996; arXiv:1905.11504.
-\bibitem{CMTY} A.~Czemerinski, A.~Mikheyenko, N.~Tannas, P.~Yao, \emph{Gelfand-type problem for turbulent jets: sharp $L^\infty$ bound on extremal solutions}, arXiv:2607.22306 (2026).
+\bibitem{GMN} P.~V.~Gordon, V.~Moroz, F.~Nazarov, \emph{Gelfand-type problem for turbulent jets}, J.\ Differential Equations \textbf{269} (2020), no.~7, 5959--5996; arXiv:1905.11504.
+\bibitem{CMTY} A.~Czemerinski, A.~Mikheyenko, N.~Tannas, P.~Yao, \emph{Gelfand-type problem for turbulent jets: sharp $L^\infty$ bound on extremal solutions}, arXiv:2607.22306 (version~1, 24~July 2026; preprint, not refereed).
 \end{thebibliography}
 \end{document}

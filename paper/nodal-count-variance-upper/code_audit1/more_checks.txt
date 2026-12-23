@@ -1,0 +1,25 @@
+== Lemma 6.1: integral formula for E_k^(n) and rate of convergence of the modes
+max |difference of the two sides| = 1.4e-13
+n=50  sum_k |lambda_k(6)-J_k(6)| = 1.68e-02   times n: 0.84
+n=200  sum_k |lambda_k(6)-J_k(6)| = 1.06e-03   times n: 0.21
+n=800  sum_k |lambda_k(6)-J_k(6)| = 6.67e-05   times n: 0.05
+== Lemma 2.3 for random isotropic tensors, q=2,3,4, finite n
+n=30 K=2 D=4.6 kappa=0.994 tau=0.497 | q=2: max corr 0.4456 <= 0.4974; q=3: max corr 0.1822 <= 0.4944; q=4: max corr 0.2445 <= 0.4914
+n=30 K=2 D=11.9 kappa=0.657 tau=0.140 | q=2: max corr 0.1372 <= 0.1404; q=3: max corr 0.0558 <= 0.0923; q=4: max corr 0.0332 <= 0.0607
+n=30 K=2 D=28.4 kappa=0.384 tau=0.066 | q=2: max corr 0.0551 <= 0.0656; q=3: max corr 0.0120 <= 0.0252; q=4: max corr 0.0053 <= 0.0097
+n=60 K=3 D=6.0 kappa=1.000 tau=0.500 | q=2: max corr 0.4610 <= 0.5004; q=3: max corr 0.1688 <= 0.5002; q=4: max corr 0.2727 <= 0.5000
+n=60 K=3 D=17.9 kappa=0.704 tau=0.138 | q=2: max corr 0.1268 <= 0.1382; q=3: max corr 0.0409 <= 0.0973; q=4: max corr 0.0355 <= 0.0684
+n=60 K=3 D=47.4 kappa=0.456 tau=0.052 | q=2: max corr 0.0496 <= 0.0522; q=3: max corr 0.0122 <= 0.0238; q=4: max corr 0.0068 <= 0.0109
+n=60 K=4 D=12.0 kappa=0.961 tau=0.275 | q=2: max corr 0.2491 <= 0.2753; q=3: max corr 0.1072 <= 0.2645; q=4: max corr 0.1221 <= 0.2542
+n=60 K=4 D=29.0 kappa=0.665 tau=0.110 | q=2: max corr 0.0998 <= 0.1098; q=3: max corr 0.0288 <= 0.0730; q=4: max corr 0.0274 <= 0.0485
+largest quotient correlation/bound: {2: np.float64(0.978), 3: np.float64(0.605), 4: np.float64(0.622)}
+== ||h_n||^2 = 576 n^2 log n + O(n^2)
+n=25  ||h_n||^2/n^2 - 576 log n = 1675.6
+n=100  ||h_n||^2/n^2 - 576 log n = 1574.8
+n=400  ||h_n||^2/n^2 - 576 log n = 1543.4
+n=1600  ||h_n||^2/n^2 - 576 log n = 1534.0
+== Lemma 5.2: mean square of the Fourier transform of a square over directions, chord formula and size
+R=10 r=0.5 direct 753.8 chord 753.8   M r^2.5/R^1.5 = 4.214
+R=10 r=1.5 direct 36.938 chord 36.938   M r^2.5/R^1.5 = 3.219
+R=40 r=0.3 direct 4124.2 chord 4124.2   M r^2.5/R^1.5 = 0.804
+R=40 r=1 direct 494.13 chord 494.13   M r^2.5/R^1.5 = 1.953

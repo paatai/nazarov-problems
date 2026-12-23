@@ -1,0 +1,12 @@
+Curated by Paata Ivanisvili
+
+Folder: targets/maximal-sections-projections (problem N110). Main proof complete: 22 December 2026, 10:17 PT.
+
+1. Theorem 1. In R^4 there are smooth convex bodies of revolution (axis Re), not balls, arbitrarily close to the unit ball in C^infinity, with P_K = c_2 for all directions and
+   M_K(u) = c_1 < c_2 for all u with a_0 <= |<u,e>| <= a_1, for any given 0 < a_0 < a_1 < 1. So both conditions of Bonnesen's question hold, with c_1 < c_2, outside a set of directions of arbitrarily small measure.
+2. Proposition 2. For every body of revolution M_K = P_K at u = +-e and at u orthogonal to e; so these directions cannot be included.
+3. Theorem 3. In every R^d, d >= 4, the same for sections and projections of dimension 3.
+
+Not claimed: N110 itself, Lemma V, hyperplane sections in R^3 or in R^d, d >= 5.
+
+md5 of constructor_A.md: 93b39104439bca98d309b4e1e4ff73fb

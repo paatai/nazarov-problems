@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+Output of verify_direct.py
+n = 1: identity (3.4) holds exactly for 200 random integer-valued functions; F(g) >= 0, Theorems 1 and 3 not violated
+n = 2: identity (3.4) holds exactly for 200 random integer-valued functions; F(g) >= 0, Theorems 1 and 3 not violated
+n = 3: identity (3.4) holds exactly for 60 random integer-valued functions; F(g) >= 0, Theorems 1 and 3 not violated
+n = 4: identity (3.4) holds exactly for 12 random integer-valued functions; F(g) >= 0, Theorems 1 and 3 not violated
+ALL CHECKS PASSED

@@ -1,0 +1,16 @@
+Lemma 2.1: (ii) min E(|xi'|+|xi*'|)/r = 0.990 [>=1 up to sampling]; (v) max ratio to 4/(s+2) S^(s/2): s=3 1.002, s=4 1.004 [<=1]
+Lemma 2.2: sup over tau of integral/K(tau): s=2 1.75, s=5 1.75, s=20 1.75 [bounded, not increasing in s]
+Lemma 9.2: sup of ratio to K_0(tau) = 1.22 [bounded]
+(i) in Lemma 5.2: min of [production - g^2/4]/(xi^2+xi*^2) = -1.99 [bounded below]
+Section 11, mean over the angle: sup of ratio = 0.7 [bounded]
+Lemma 10.4: (1/2)int sin(th) sin(th/2)^(-3/2) = 4.000; int 4 s^(-1/2)(1-s^2)^(-3/4) ds = 14.833 [finite]
+  Jacobian of v*->v': 0.171333, formula 0.171333
+  Jacobian of v*->v*': 0.181670, formula 0.181670
+Lemma 10.6: 1.3292+0.0013i against 1.3312-0.0057i; |zeta+ . zeta-| max 1.5e-16
+  Mach  1.0100: T+/T- =    1.0100, formula    1.0100; H_inf/j = 0.00000 [>0]; E j/P^2 = 1.5624; a^2/u_-^2 = 2.522 [<=2.56]
+  Mach  1.5000: T+/T- =    1.4948, formula    1.4948; H_inf/j = 0.06398 [>0]; E j/P^2 = 1.4543; a^2/u_-^2 = 1.604 [<=2.56]
+  Mach  1.9389: T+/T- =    1.9999, formula    1.9999; H_inf/j = 0.24005 [>0]; E j/P^2 = 1.3371; a^2/u_-^2 = 1.345 [<=2.56]
+  Mach  3.0000: T+/T- =    3.6667, formula    3.6667; H_inf/j = 0.85031 [>0]; E j/P^2 = 1.1719; a^2/u_-^2 = 1.138 [<=2.56]
+  Mach 10.0000: T+/T- =   32.1231, formula   32.1231; H_inf/j = 3.84763 [>0]; E j/P^2 = 1.0178; a^2/u_-^2 = 1.012 [<=2.56]
+  Mach 100.0000: T+/T- = 3125.8750, formula 3125.8750; H_inf/j = 10.68521 [>0]; E j/P^2 = 1.0002; a^2/u_-^2 = 1.000 [<=2.56]
+threshold sqrt((9+4 sqrt 6)/5) = 1.93897

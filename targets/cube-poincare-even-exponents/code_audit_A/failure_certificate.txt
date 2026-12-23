@@ -1,0 +1,3 @@
+Curated by Paata Ivanisvili
+Output of failure_certificate.py
+p = 1115/1000, 480 cells on [0,6]: int|phi'|^p / (int|phi|^p - |int phi|^p) <= [0.999468849268 +/- 2.67e-14] < 1

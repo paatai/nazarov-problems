@@ -1,0 +1,535 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The quantitative Zygmund theorem for sets with holes at many scales},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cY}{\mathcal{Y}}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\nb}[2]{#1^{(#2)}}
+\providecommand{\doi}[1]{doi:\href{https://doi.org/#1}{#1}}
+
+\begin{document}
+
+\title[Zygmund's theorem for sets with holes at many scales]{The quantitative Zygmund theorem\\ for sets with holes at many scales}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42A55; Secondary 42A05, 26D05}
+\keywords{Lacunary Fourier series, Zygmund's theorem, uncertainty principle, Tur\'an's lemma, multi-scale sets}
+
+\begin{abstract}
+Let $R\ge1$, and let $\Lambda$ be a set of integers such that every nonzero integer has at most $R$ representations as a difference of two elements of $\Lambda$. By a theorem of Nazarov, $\|f\|_2^2\le C(E,\Lambda)\int_E|f|^2$ for all $f\in L^2(\T)$ with spectrum in $\Lambda$ and all sets $E\subset\T$ of positive measure, where $\log C(E,\Lambda)$ is at most of the order $|E|^{-2-\eps}$ for every $\eps>0$. The power $2$ cannot be replaced by a number smaller than $1$, and it is not known whether it can be lowered at all. We consider sets $E$ that are obtained from an arc by removing, at each of finitely many scales $d_1>d_2>\cdots$, one interval of length at most $\rho_jd_j$ from every cell of length $d_j$, at an arbitrary place. We assume that the holes are small or that the scales are separated: all $\rho_j$ are smaller than a certain absolute constant, or $\rho_j\le\frac1{64}$ and $d_j/d_{j+1}\ge8$ for all $j$, or $\rho_j\le\frac12$ and $d_j/d_{j+1}\ge256$ for all $j$. Then
+\[
+\log C(E,\Lambda)\le C\,\frac R{|E|}\Bigl(1+\log\frac{2R}{|E|}\sum_j\rho_j\Bigr)
+\]
+with an absolute constant $C$. The bound does not depend on the number of scales, on their ratios, on the places of the holes or on the density of $E$ in the arc. This answers a question about holes at random places at about $R/|E|$ scales. The bound for general sets is not improved.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{s:intro}
+
+\subsection{The question}\label{ss:question}
+Let $\T=\R/\Z$ with Lebesgue measure $|\cdot|$, and let $\|\cdot\|$ be the norm of $L^2(\T)$. For $\Lambda\subset\Z$ let $L^2_\Lambda$ be the space of all $f\in L^2(\T)$ with $\hat f(r)=0$ for $r\notin\Lambda$, and let
+\[
+R(\Lambda)=\sup_{r\ne0}\#\{(\lambda,\lambda')\in\Lambda\times\Lambda:\ \lambda-\lambda'=r\}.
+\]
+For a measurable set $E\subset\T$ with $|E|>0$ let $C(E,\Lambda)\in[1,\infty]$ be the best constant in the inequality
+\begin{equation}\label{eq:C}
+\|f\|^2\le C(E,\Lambda)\int_E|f|^2\dd x\qquad(f\in L^2_\Lambda).
+\end{equation}
+By a theorem of Zygmund, $C(E,\Lambda)<\infty$ for all these $E$ if $R(\Lambda)<\infty$; see \cite{Zy} and \cite[Section~3.4]{Na}. Nazarov \cite[Theorem~3.6]{Na} proved that the constant can be bounded in terms of $R(\Lambda)$ and $|E|$: for every $\eps>0$
+\begin{equation}\label{eq:naz}
+\log C(E,\Lambda)\le\frac{B(\eps,R(\Lambda))}{|E|^{2+\eps}} .
+\end{equation}
+He also noted that the power of $1/|E|$ cannot be smaller than $1$, even if $E$ is an arc. The optimal power is not known. The number $\eps$ can be omitted in \eqref{eq:naz}: if $R\ge1$ and $R(\Lambda)\le R$, then
+\begin{equation}\label{eq:two}
+\log C(E,\Lambda)\le C\,\frac{R^2}{|E|^2}
+\end{equation}
+with an absolute constant $C$ \cite{N133}. With an additional logarithm this is due to Kovrizhkin \cite[Lemma~1]{Ko}. So the question is whether the power $2$ can be lowered.
+
+For an arc $J$ this is possible: we have $\log C(J,\Lambda)\le CR/|J|$ if $R\ge1$ and $R(\Lambda)\le R$ (Lemma~\ref{lem:arc}). Up to the dependence on $R(\Lambda)$ this follows from a theorem of Mandelbrojt, which is stated in \cite[Section~4.3]{Na}; see also \cite[Remark~4.4]{Iv}. With this dependence on $R$ it is the case $K=1$ of \eqref{eq:arcs} \cite{N133}; Lemma~\ref{lem:arc} has a short proof. For unions of $K$ arcs the bound
+\begin{equation}\label{eq:arcs}
+\log C(E,\Lambda)\le C\,\frac R{|E|}\log(2K)\qquad(R\ge1,\ R(\Lambda)\le R)
+\end{equation}
+holds \cite{N133}; a similar bound is \cite[Corollary~4.3]{Iv}. So if the power $2$ cannot be lowered, then this can be seen only on sets that consist of extremely many arcs. The following test case was proposed in \cite[Problem~8.4]{Iv}. There $R$ is a positive integer, $\cZ_R$ is the set of all $\Lambda$ with $R(\Lambda)\le R$, and $n=\lfloor8R/|E|\rfloor$.
+\begin{quote}
+Let $E$ be obtained from an arc $I$ by removing, at each of $L\asymp n$ levels $d_j=d_1Q^{1-j}$, one hole of length $\rho d_j$, $\rho=\frac1{n+1}$, in each $d_j$-cell, at independent uniformly random positions. Is $\log C(E,\Lambda)=o(n^2)$, with high probability and uniformly in $Q$ and $\Lambda\in\cZ_R$?
+\end{quote}
+A positive answer is necessary for an improvement of the power $2$. We prove that the answer is positive. The bound is $O(n\log n)$, and it holds for all places of the holes.
+
+\subsection{Results}\label{ss:results}
+Let $I\subset\T$ be a half-open arc or $I=\T$. Let $L\ge1$, and let $d_1>\dots>d_L>0$ be numbers such that $|I|/d_1$ and all ratios $d_j/d_{j+1}$ are integers. For $1\le j\le L$ we divide $I$ into $|I|/d_j$ half-open arcs of length $d_j$, the \emph{cells of level $j$}. (If $I=\T$, any such division can be taken for every $j$.) In every cell of level $j$ we choose at most one interval, at an arbitrary place in the cell and of length at most $\rho_jd_j$, where $0\le\rho_j<1$. These intervals are called \emph{holes of level $j$}. Let $E$ be the set $I$ without all holes of the levels $1,\dots,L$. We say that $E$ is \emph{dust} in $I$ with the \emph{scales} $d_j$ and the \emph{hole sizes} $\rho_j$.
+
+\begin{theorem}\label{thm:main}
+There are absolute constants $c_0\in(0,1)$ and $C$ with the following property. Let $E$ be dust in $I$ with scales $d_1,\dots,d_L$ and hole sizes $\rho_1,\dots,\rho_L$, and let $|E|>0$. Suppose that
+\begin{enumerate}
+\item[(a)] $\rho_j\le c_0$ for all $j$, or
+\item[(b)] $\rho_j\le\frac1{64}$ for all $j$ and $d_j/d_{j+1}\ge8$ for all $j<L$, or
+\item[(c)] $\rho_j\le\frac12$ for all $j$ and $d_j/d_{j+1}\ge256$ for all $j<L$.
+\end{enumerate}
+Let $R\ge1$ and $R(\Lambda)\le R$. Then
+\begin{equation}\label{eq:main}
+\log C(E,\Lambda)\le C\,\frac R{|E|}\Bigl(1+\log\frac{2R}{|E|}\sum_{j=1}^L\rho_j\Bigr).
+\end{equation}
+More precisely, if $\mu_j$ is the measure of $I$ without the holes of the levels $1,\dots,j$, then
+\begin{equation}\label{eq:mainmu}
+\log C(E,\Lambda)\le C\,R\Bigl(\frac1{|I|}+\log\frac{2R}{|E|}\sum_{j=1}^L\frac{\rho_j}{\mu_j}\Bigr).
+\end{equation}
+\end{theorem}
+
+So the power is $1$ up to a logarithm if $\sum_j\rho_j$ is bounded, and there is no logarithm if $\sum_j\rho_j\le1/\log\frac{2R}{|E|}$. The number $L$ of scales does not occur, and neither do the ratios of the scales, the places of the holes and the quotient $|I|/|E|$. A set as in Theorem~\ref{thm:main} is a union of arcs whose number $K$ can be of the order $|I|/d_L$. So $\log(2K)$ in \eqref{eq:arcs} is not bounded in terms of $|E|$ and $\sum_j\rho_j$. We have not tried to find the best numbers in (b) and (c). Weaker forms of Theorem~\ref{thm:main}, with additional factors $|I|/|E|$ in the hypotheses and in the bound, are contained in \cite{N133}: for $\rho_j\le\frac1{64}$, $d_1\le\frac14|E|$ and $d_j/d_{j+1}\ge16\,|I|/|E|$, with an additional term $\sum_{j<L}d_{j+1}/d_j$ in the bound, and for $\rho_j\le c\,|E|/|I|$ with an absolute constant $c>0$ and arbitrary integer ratios.
+
+\begin{corollary}\label{cor:n}
+There is an absolute constant $C$ with the following property. Let $K\ge1$, and let $n\ge1$ be an integer. Let $E$ be dust with at most $Kn$ scales and with hole sizes $\rho_j\le\frac1{n+1}$. If $1\le R\le Kn|E|$ and $R(\Lambda)\le R$, then
+\[
+\log C(E,\Lambda)\le CK^2\,n\log(2Kn).
+\]
+\end{corollary}
+
+This answers the question quoted above, for every choice of the places. (If $n=\lfloor8R/|E|\rfloor$ as in \cite{Iv}, then $R\le\frac18(n+1)|E|\le n|E|$, and $K$ is a bound for $L/n$. As in \cite[Definition~5.1]{Iv}, $Q\ge2$ is an integer and $I$ is a union of cells of length $d_1$.) For holes at periodic places, at most $n$ scales and hole sizes at most $\frac1{n+1}$ the power $1$, up to a logarithm, was proved in \cite[Corollary~5.9]{Iv}, with explicit constants and under some side conditions; for small periodic holes at any number of scales see \cite{N133}.
+
+If $|E|$ is much smaller than $|I|$, then $\sum_j\rho_j$ is large. But in \eqref{eq:mainmu} the first levels have a small weight. This gives the following bound, in which the hole sizes do not occur.
+
+\begin{corollary}\label{cor:full}
+Let $E$, $R$ and $\Lambda$ be as in Theorem~\textup{\ref{thm:main}}, and suppose that \textup{(b)} or \textup{(c)} holds. Let $0<\kappa\le1$, and suppose that for all $j$ every cell of level $j$ that does not meet the holes of the levels $1,\dots,j-1$ contains a hole of level $j$ of length at least $\kappa\rho_jd_j$. Then
+\[
+\log C(E,\Lambda)\le\frac C\kappa\,\frac R{|E|}\log\frac{2R}{|E|}
+\]
+with an absolute constant $C$.
+\end{corollary}
+
+For example, let $0<\rho\le\frac12$, and let $Q$ be an integer with $Q\ge256$ or, if $\rho\le\frac1{64}$, with $Q\ge8$. Let $E_L$ be the set that remains if for $j=1,\dots,L$ an interval of length $\rho Q^{-j}$ is removed from every cell $[kQ^{-j},(k+1)Q^{-j})$. Then $|E_L|\to0$ as $L\to\infty$. Corollary~\ref{cor:full} gives the power $1$, up to a logarithm, for all these sets, with a constant that depends neither on $L$ nor on $Q$ and $\rho$. (If $Q$ and $\rho$ are fixed, then such a bound, with a constant that depends on $Q$ and $\rho$, follows also from \eqref{eq:arcs}.)
+
+As far as we can tell, the results are new. The term $R/|I|$ in \eqref{eq:mainmu} cannot be omitted in general: we have $C(E,\Lambda)\ge C(I,\Lambda)$, and for every arc $I$ with $|I|\le\frac1{6\pi e^2}$ there is a set $\Lambda$ with $R(\Lambda)=1$ and $\log C(I,\Lambda)\ge c/|I|$, where $c>0$ is an absolute constant \cite[Proposition~6.2 and Remark~5.10]{Iv}. We do not know whether the logarithm in \eqref{eq:main} is needed.
+
+\subsection{The idea of the proof}\label{ss:idea}
+Nazarov's proof of \eqref{eq:naz} starts with the following observation (Lemma~\ref{lem:rel}). Let $F\subset\T$, $n=\lfloor8R/|F|\rfloor$ and $f\in L^2_\Lambda$. If $t$ is so small that at least one half of $F$ remains in $F$ under all shifts by $t,2t,\dots,nt$, then there is a unit vector $(a_0,\dots,a_n)$ such that the norm of $\sum_ka_kf(\cdot+kt)$ is bounded in terms of $\int_F|f|^2$. So along every progression $x+\Z t$ the values of $f$ satisfy an approximate recurrence of order $n$.
+
+We fill the holes from the finest scale to the coarsest one. If only $N$ positions of the progression $x+\Z t$ near $x$ are unknown, then the recurrence and Tur\'an's lemma control $f(x)$ at the cost of a factor $(Cn)^{2N}$, no matter how the unknown positions are arranged (Lemma~\ref{lem:rec}). Holes of total length $m$ in the relevant part of the line contain about $m/t$ positions. So we have to count lengths. We average over $t\in[\frac\tau2,\tau]$; then very small holes are missed by most progressions. With $\tau$ of the order $d_j/n$ the holes of level $j$ cost a factor of about $(Cn)^{Cn\rho_j}$. If many consecutive levels together have hole sizes with a sum of at most $c/n$, they are filled in one step, which costs only a power of $n$. This is the reason why the number of scales does not occur.
+
+The difficulty is that a hole which is close to a hole of a coarser level cannot be filled before this one. We attach such holes to the coarser ones and fill them later. In this way trees of holes arise. (Two holes of the same level that are close to each other are filled together.) Two facts make the argument work. First, only the holes themselves count as unknown, not the neighbourhoods in which they lie, and there is a good bound for the total length of all holes that are attached to a given hole, directly or through other holes (Lemma~\ref{lem:tree}). This is the reason why the ratios of the scales do not occur. Secondly, many holes may be covered by coarser holes, and those that are not covered can be counted in terms of the measure of the set that is left (Lemma~\ref{lem:count}). This is the reason why the density of $E$ in $I$ does not occur.
+
+\subsection{What remains open}\label{ss:open}
+The bound for general sets is not improved. The following observation shows what is missing. Let $E\ne\emptyset$ be a union of dyadic intervals $[k2^{-L},(k+1)2^{-L})$. Then $E$ is dust in $\T$ with $d_j=2^{1-j}$ and $\rho_j=\frac12$, $1\le j\le L$; here $d_j/d_{j+1}=2$. The holes of level $j$ are the dyadic intervals of length $2^{-j}$ that do not meet $E$ and are contained in a dyadic interval of length $2^{1-j}$ that meets $E$. With $\mu_0=1$ and $\mu_j$ as in Theorem~\ref{thm:main} let
+\[
+\bar\rho_j=\frac{\mu_{j-1}-\mu_j}{\mu_{j-1}} .
+\]
+This is the mean relative size of the holes of level $j$ in those cells of level $j$ that are not contained in a hole of a coarser level. We have
+\[
+\sum_{j=1}^L\frac{\bar\rho_j}{\mu_j}=\sum_{j=1}^L\Bigl(\frac1{\mu_j}-\frac1{\mu_{j-1}}\Bigr)=\frac1{|E|}-1 .
+\]
+So if \eqref{eq:mainmu} were true for these sets with $\bar\rho_j$ in place of $\rho_j$, then we would have $\log C(E,\Lambda)\le C\frac R{|E|}\log\frac{2R}{|E|}$ for them and, by approximation, for all measurable sets $E$. There are two differences from Theorem~\ref{thm:main}. In the theorem the largest relative size of the holes of every level enters, not the mean relative size. And large holes are allowed only if the scales are separated. So the theorem says nothing about sets which have large holes in a small part of the cells at many levels with bounded ratios.
+
+We also do not know whether \eqref{eq:main} holds for all dust with hole sizes $\rho_j\le\frac12$ and arbitrary ratios of the scales.
+
+\section{Preliminaries}\label{s:prelim}
+
+Functions on $\T$ are regarded as $1$-periodic functions on $\R$. For $F\subset\T$ and $s\in\R$ let $F-s=\{x:x+s\in F\}$. For a closed set $Y$ let $\nb Ye$ be the set of all points whose distance from $Y$ is at most $e$. The letters $C$, $c$ denote positive absolute constants, which may change from one occurrence to the next.
+
+\begin{lemma}[relations between shifts, Nazarov]\label{lem:rel}
+Let $F\subset\T$ be measurable, $R\ge1$, $R(\Lambda)\le R$, $n\ge1$ an integer and $t\in\R$. Suppose that $F'=\bigcap_{k=0}^n(F-kt)$ satisfies $|F'|>\frac{4R}{n+1}$. Then for every $f\in L^2_\Lambda$ there is $a\in\C^{n+1}$ with $\sum_k|a_k|^2=1$ such that $g=\sum_{k=0}^na_kf(\cdot+kt)$ satisfies
+\[
+\|g\|^2\le\frac{2(n+1)}{|F'|}\int_F|f|^2\dd x .
+\]
+\end{lemma}
+
+\begin{proof}
+In the basis of the exponentials $e^{2\pi i\lambda x}$, $\lambda\in\Lambda$, the quadratic form $\int_{F'}|h|^2$ on $L^2_\Lambda$ has a matrix with the diagonal entries $|F'|$. The off-diagonal part defines a self-adjoint operator $T$ whose Hilbert--Schmidt norm satisfies $\|T\|_{HS}^2\le R\sum_{r\ne0}|\widehat{\one_{F'}}(r)|^2\le R|F'|$. So at most $4R/|F'|$ eigenvalues of $T$, counted with multiplicity, are smaller than $-\frac12|F'|$. Let $V$ be the span of their eigenvectors. Then $\dim V\le n$, and $\int_{F'}|h|^2\ge\frac12|F'|\|h\|^2$ for all $h\in L^2_\Lambda$ with $h\perp V$. The $n+1$ functions $f(\cdot+kt)$ belong to $L^2_\Lambda$. So there is a unit vector $a$ such that $g\perp V$. If $x\in F'$, then $x+kt\in F$ for $0\le k\le n$. Hence
+\[
+\tfrac12|F'|\|g\|^2\le\int_{F'}|g|^2\dd x\le\int_{F'}\sum_{k=0}^n|f(x+kt)|^2\dd x\le(n+1)\int_F|f|^2\dd x .\qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Tur\'an's lemma on the circle, {\cite[Theorem~1.4]{Na}}]\label{lem:turan}
+Let $G\subset\Z$ have $N\ge1$ elements, let $p(\theta)=\sum_{m\in G}c_me^{2\pi im\theta}$, and let $S\subset\T$ be measurable with $|S|>0$. Then
+\[
+\sum_{m\in G}|c_m|\le\Bigl(\frac{16e}{\pi|S|}\Bigr)^{N-1}\sup_{\theta\in S}|p(\theta)| .
+\]
+\end{lemma}
+
+\begin{lemma}[one arc]\label{lem:arc}
+Let $J\subset\T$ be an arc, $R\ge1$ and $R(\Lambda)\le R$. Then $\log C(J,\Lambda)\le CR/|J|$.
+\end{lemma}
+
+\begin{proof}
+We may assume that $J=[0,\ell]$ with $\ell<1$. Let $f\in L^2_\Lambda$, $n=\lfloor8R/\ell\rfloor\ge8$ and $t=\frac\ell{4n}$. We show that
+\begin{equation}\label{eq:arcstep}
+\int_\ell^{\min(5\ell/4,\,1)}|f|^2\dd x\le C^n\int_0^\ell|f|^2\dd x .
+\end{equation}
+Then we can replace $\ell$ by $\min(\frac54\ell,1)$, and we repeat this until the length is $1$. The total cost is at most a factor $\exp\bigl(C\sum_{i\ge0}\frac{8R}{(5/4)^i\ell}\bigr)\le\exp(CR/\ell)$.
+
+The set $\bigcap_{k=0}^n(J-kt)$ contains $[0,\frac34\ell]$. By Lemma~\ref{lem:rel} there is a unit vector $a$ such that $g=\sum_ka_kf(\cdot+kt)$ satisfies $\|g\|^2\le\frac{4(n+1)}\ell\int_J|f|^2$. Let $p(z)=\sum_ka_kz^k=\gamma\prod_{i=1}^m(z-z_i)$, $\gamma\ne0$, $m\le n$. We replace every factor $z-z_i$ with $|z_i|>1$ by $1-\bar z_iz$. This gives a polynomial $\tilde p$ with $|\tilde p|=|p|$ on the unit circle. The function $\tilde g$ that is formed with the coefficients of $\tilde p$ instead of $a$ has the Fourier coefficients $\tilde p(e^{2\pi i\lambda t})\hat f(\lambda)$, so $\|\tilde g\|=\|g\|$. The leading coefficient $\tilde\gamma$ of $\tilde p$ satisfies $|\tilde\gamma|=|\gamma|\prod_i\max(1,|z_i|)$. Since $|z-z_i|\le2\max(1,|z_i|)$ for $|z|=1$, and since the mean value of $|p|^2$ on the unit circle is $1$, we get $1\le2^m|\tilde\gamma|$. So $q=\tilde p/\tilde\gamma$ has the form $q(z)=\prod_{i=1}^m(z-w_i)=\sum_{k=0}^mq_kz^k$ with $|w_i|\le1$, and
+\[
+h=\sum_{k=0}^mq_kf(\cdot+kt)\qquad\text{satisfies}\qquad\|h\|^2\le4^n\|g\|^2 .
+\]
+
+Let $x\in\R$, $u_l=f(x+lt)$ for $l\ge0$ and $u_l=0$ for $l<0$, and let $v_l=\sum_kq_ku_{l+k}$. Then $v_l=h(x+lt)$ for $l\ge0$ and $v_l=0$ for $l<-m$. For $-m\le l<0$ the number $v_l$ is a linear combination of $u_0,\dots,u_{m-1}$ with coefficients of modulus at most $2^m$. Let $\prod_i(1-w_iz)^{-1}=\sum_{s\ge0}b_sz^s$. The coefficient $b_s$ is a sum of $\binom{s+m-1}s$ products of the numbers $w_i$; so $|b_s|\le2^{s+m}$. As $q(z)=z^m\prod_i(1-w_i/z)$, and as $u$ and $v$ vanish near $-\infty$, we have $u_l=\sum_{s\ge0}b_sv_{l-m-s}$. For $l=2n$ this gives
+\[
+|f(x+2nt)|^2\le C^n\Bigl(\sum_{0\le k<n}|f(x+kt)|^2+\sum_{0\le s\le2n}|h(x+st)|^2\Bigr).
+\]
+Let $x=y-2nt$ with $\ell\le y\le\min(\frac54\ell,1)$. Then $x+kt\in[\frac\ell2,\ell]$ for $0\le k\le n$, since $2nt=\frac\ell2$. We integrate over $y$ and obtain \eqref{eq:arcstep}, because $\|h\|^2\le C^n\frac1\ell\int_J|f|^2$ and $\frac1\ell\le n$.
+\end{proof}
+
+\begin{lemma}\label{lem:steps}
+Let $S\subset\R$ be measurable and $\tau>0$. Then
+\[
+\int_{\tau/2}^\tau\#\{l\in\Z\setminus\{0\}:\ lt\in S\}\dd t\le2|S| .
+\]
+\end{lemma}
+
+\begin{proof}
+The terms with $l\ge1$ give, with $s=lt$, the integral over $s\in S\cap(0,\infty)$ of the sum of $\frac1l$ over all integers $l\ge1$ with $\frac s\tau\le l\le\frac{2s}\tau$. Let $m$ be the smallest of these $l$, if there is one. Then $m\ge\frac s\tau$, and the sum is at most $\frac1m+\log\frac{2s}{\tau m}\le1+\log2<2$. The terms with $l\le-1$ are treated in the same way.
+\end{proof}
+
+\section{Unknown positions in an approximate recurrence}\label{s:rec}
+
+\begin{lemma}\label{lem:rec}
+Let $n\ge1$, $a\in\C^{n+1}$, $\sum_k|a_k|^2=1$, let $u:\Z\to\C$ and $g_l=\sum_{k=0}^na_ku_{l+k}$. Let $G\subset\Z$ be a set with $N\ge1$ elements, and let
+\[
+W=\{l:\{l,\dots,l+n\}\cap G\ne\emptyset\},\qquad\partial G=\{l\notin G:\ |l-m|\le n\text{ for some }m\in G\}.
+\]
+Then, with $C_0=64e/\pi$,
+\[
+\sum_{l\in G}|u_l|^2\le\bigl(C_0(n+1)\bigr)^{2N-1}\Bigl(\sum_{l\in W}|g_l|^2+(n+1)\sum_{l\in\partial G}|u_l|^2\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $S$ be the last bracket. Let $v=u$ on $G$ and $v=0$ off $G$, and let $h_l=\sum_ka_kv_{l+k}$. Then $h_l=0$ for $l\notin W$. For $l\in W$
+\[
+h_l=g_l-\sum_{k:\,l+k\notin G}a_ku_{l+k},
+\]
+and all indices $l+k$ in this sum belong to $\partial G$. By the Cauchy--Schwarz inequality the square of the modulus of the sum is at most $\sum_{k:\,l+k\notin G}|u_{l+k}|^2$, and every element of $\partial G$ occurs for at most $n+1$ values of $l$. So $\sum_l|h_l|^2\le2S$. Let $q(\theta)=\sum_ka_ke^{2\pi ik\theta}$ and $V(\theta)=\sum_{m\in G}v_me^{-2\pi im\theta}$. Then $\sum_lh_le^{-2\pi il\theta}=q(\theta)V(\theta)$, and Parseval's formula gives $\int_\T|q|^2|V|^2\le2S$. As $\int_\T|q|^2=1$ and $|q|^2\le n+1$, the set $U=\{|q|^2\ge\frac12\}$ has measure at least $\frac1{2(n+1)}$, and $\int_U|V|^2\le4S$. By Chebyshev's inequality there is $U'\subset U$ with $|U'|\ge\frac12|U|\ge\frac1{4(n+1)}$ and
+\[
+|V|^2\le\frac2{|U|}\int_U|V|^2\le16(n+1)S\qquad\text{on }U' .
+\]
+By Lemma~\ref{lem:turan} for $V$ and $U'$
+\[
+\sum_{l\in G}|u_l|^2\le\Bigl(\sum_{m\in G}|v_m|\Bigr)^2\le\bigl(C_0(n+1)\bigr)^{2N-2}\cdot16(n+1)S,
+\]
+and $16\le C_0$.
+\end{proof}
+
+\begin{lemma}[filling]\label{lem:fill}
+Let $F\subset\T$ be measurable, $|F|>0$, $R\ge1$, $R(\Lambda)\le R$, $n=\lfloor8R/|F|\rfloor$ and $\tau>0$. Suppose that $|\bigcap_{k=0}^n(F-kt)|\ge\frac12|F|$ for all $t\in[\frac\tau2,\tau]$. For $x\notin F$ and $t\in[\frac\tau2,\tau]$ let $G_{x,t}$ be the set of all $l\in\Z$ for which there is a chain $0=l_0,l_1,\dots,l_m=l$ of integers with $|l_i-l_{i-1}|\le n$ and $x+l_it\notin F$ for all $i$. Let $N,w\ge1$ be real numbers, and let $A\subset\T\setminus F$ be a measurable set such that for every $x\in A$ the set
+\begin{equation}\label{eq:good}
+\bigl\{t\in[\tfrac\tau2,\tau]:\ \#G_{x,t}\le N,\ G_{x,t}\subset[-w,w]\bigr\}
+\end{equation}
+has measure at least $\frac\tau4$. Then for all $f\in L^2_\Lambda$
+\[
+\int_A|f|^2\dd x\le2\bigl(C_0(n+1)\bigr)^{2N-1}(2w+2n+1)\Bigl(\frac{4(n+1)}{|F|}+n+1\Bigr)\int_F|f|^2\dd x .
+\]
+\end{lemma}
+
+\begin{proof}
+Fix $t\in[\frac\tau2,\tau]$, and let $A_t$ be the set of all $x\in A$ for which $t$ belongs to the set \eqref{eq:good}. Whether this is the case depends only on which of the points $x+lt$, $|l|\le w+n$, belong to $F$. So the set of all $(x,t)$ with $x\in A_t$ is measurable. As $\frac{4R}{|F|/2}<n+1$, Lemma~\ref{lem:rel} gives a unit vector $a$ such that $g=\sum_ka_kf(\cdot+kt)$ satisfies $\|g\|^2\le\frac{4(n+1)}{|F|}\int_F|f|^2$. Let $x\in A_t$ and $G=G_{x,t}$; note that $0\in G$. If $l\in\partial G$, then $x+lt\in F$, because otherwise a chain to an element of $G$ could be continued to $l$. Moreover, $W\cup\partial G\subset[-w-n,w+n]$. So Lemma~\ref{lem:rec} for $u_l=f(x+lt)$ gives
+\[
+|f(x)|^2\le\bigl(C_0(n+1)\bigr)^{2N-1}\sum_{|l|\le w+n}\Bigl(|g(x+lt)|^2+(n+1)\one_F(x+lt)|f(x+lt)|^2\Bigr).
+\]
+We integrate over $x\in A_t$ and obtain the assertion with $A_t$ in place of $A$ and without the factor $2$. The bound does not depend on $t$. By Fubini's theorem $\frac\tau4\int_A|f|^2\dd x\le\int_{\tau/2}^\tau\int_{A_t}|f|^2\dd x\dd t$, and the lemma follows.
+\end{proof}
+
+\section{Blocks of levels, and trees of holes}\label{s:trees}
+
+In Sections~\ref{s:trees} and~\ref{s:proof} we prove Theorem~\ref{thm:main}. Let $E$, $I$, $d_j$, $\rho_j$, $\mu_j$ and $R$ be as in the theorem, let $\mu_0=|I|$ and $X=2R/|E|\ge2$.
+
+\subsection{Conventions}\label{ss:conv}
+We omit all holes of length $0$ and replace the other ones by their closures. This changes $E$ only by a null set, and it does not change the numbers $\mu_j$. Then we delete every hole of a level $j$ that is contained in the union of the holes of the levels $1,\dots,j-1$. This changes neither $E$ nor the numbers $\mu_j$. In the following a \emph{hole} is one of the remaining holes. If $I\ne\T$, let $Y_0$ be the closure of $\T\setminus I$; if $I=\T$, let $Y_0=\emptyset$. For $0\le i\le L$ let $N(i)$ be the number of the holes of the levels $1,\dots,i$ plus one.
+
+A closed interval of length $q$ meets at most $\frac q{d_j}+2$ of the closed cells of level $j$. So it meets at most $\frac q{d_j}+2$ holes of level $j$.
+
+We treat the three cases of the theorem together. The following constants are used.
+\begin{equation}\label{eq:const}
+\begin{array}{l|cccccccc}
+ & Q & M & m_0 & \gamma & \lambda & \omega & \eta & \alpha\\[2pt]\hline\rule{0pt}{12pt}
+\text{case (a)} & 2 & 2^{10} & 10 & \frac52 & \frac{25}{24} & \frac1{1000} & \frac1{1000} & \frac{13}3\\[3pt]
+\text{case (b)} & 8 & 8 & 1 & \frac52 & \frac{25}{24} & \frac{19}{16} & \frac5{16} & \frac{13}{12}\\[3pt]
+\text{case (c)} & 256 & 256 & 1 & 4 & \frac{21}{10} & 7 & \frac1{30} & \frac{13}{384}
+\end{array}
+\end{equation}
+The constant $c_0$ of case (a) is $10^{-7}$. We have $d_j/d_{j+1}\ge Q$ for all $j<L$, $Q^{m_0}=M$ and $\alpha=\frac{26}{3Q}$. For $0\le g<i\le L$
+\begin{equation}\label{eq:geo}
+\sum_{g<j\le i}\frac1{d_j}\le\frac{Q}{Q-1}\cdot\frac1{d_i}\le\frac2{d_i} .
+\end{equation}
+Let $\theta_0\in(0,10^{-7}]$ be an absolute constant, which will be chosen in the proof of Lemma~\ref{lem:onestep}.
+
+\subsection{Blocks}\label{ss:blocks}
+We divide the levels $L,L-1,\dots,1$, from the finest to the coarsest one, into blocks of consecutive levels. The blocks are numbered in this order. So a \emph{later} block, that is, a block with a larger number, contains coarser levels. Let $i_1=L$ and $\vartheta_0=0$. Suppose that $i=i_b\ge1$ and $\vartheta_{b-1}\ge0$ are given, $b\ge1$. Let
+\[
+e_b=d_i,\qquad\nu_b=\frac{10R}{\mu_i}\ge10,
+\]
+and let $g_b$ be the smallest integer $g$ with $0\le g<i$ and
+\begin{equation}\label{eq:light}
+\nu_b\Bigl(\sum_{g<j\le i}\rho_j+\vartheta_{b-1}\Bigr)\le\theta_0 .
+\end{equation}
+If there is no such $g$, let $g_b=i$.
+\begin{itemize}
+\item If $g_b<i$ and $d_{g_b+1}\ge M^2e_b$, the block $b$ is \emph{light}, and $h_b=g_b$.
+\item Otherwise the block $b$ is \emph{heavy}, and $h_b$ is the largest integer $h$ with $1\le h<i$ and $d_h\ge Me_b$, or $h_b=0$ if there is no such $h$.
+\end{itemize}
+The block $b$ consists of the levels $j$ with $h_b<j\le i_b$. Let $m_b=i_b-h_b\ge1$ be their number, $\sigma_b$ the sum of the $\rho_j$ over these levels, and $D_b=d_{h_b+1}$ the largest scale of the block. Let $u_b=D_b/M$ if $b$ is light and $u_b=e_b$ if $b$ is heavy, and let
+\[
+r_b=\tfrac16u_b,\qquad\vartheta_b=\alpha\sigma_b+\tfrac58\vartheta_{b-1} .
+\]
+If $h_b=0$, then $b$ is the last block, and we put $B=b$. Otherwise $i_{b+1}=h_b$; so $e_{b+1}=d_{h_b}$. We shall use the following properties.
+
+\smallskip\noindent
+\emph{(P1) $e_{b+1}\ge QD_b$ for $b<B$. If $b$ is heavy, then $D_b\le Me_b$ and $m_b\le m_0$; in particular, in cases \textup{(b)} and \textup{(c)} a heavy block has only one level. If $b$ is light, then $D_b\ge\max(M^2,Q^{m_b-1})e_b$.} Indeed, in a heavy block $D_b=e_b$ or $D_b<Me_b$. So $Q^{m_b-1}<M=Q^{m_0}$.
+
+\smallskip\noindent
+\emph{(P2) $u_b\le D_b\le Mu_b$, and $u_b\ge Mu_{b-1}$ for $b\ge2$.} The first claim is clear. Let $b\ge2$. If $b$ is light, then $u_b\ge Me_b\ge MD_{b-1}\ge Mu_{b-1}$. If $b$ is heavy, then $u_b=e_b=d_{h_{b-1}}$. This is at least $Me_{b-1}=Mu_{b-1}$ if $b-1$ is heavy, and at least $D_{b-1}=Mu_{b-1}$ if $b-1$ is light.
+
+\smallskip\noindent
+\emph{(P3) In case \textup{(a)}, and for light blocks in all cases, the holes of the block $b$ have length at most $\frac1{1000}r_b$.} In a light block $\rho_j\le\theta_0/\nu_b\le10^{-8}$, and in case (a) $\rho_j\le10^{-7}$. Moreover, $D_b\le6Mr_b\le6\cdot2^{10}r_b$.
+
+\smallskip\noindent
+\emph{(P4) $\vartheta_b\le\frac1{20}$ for all $b$.} We have $\vartheta_b\le\frac83\alpha\max_{a\le b}\sigma_a$. Here $\sigma_a\le10^{-6}$ in case (a) and in light blocks. In a heavy block $\sigma_a\le\frac1{64}$ in case (b) and $\sigma_a\le\frac12$ in case (c). In both cases $\frac83\alpha\sigma_a\le\frac{13}{288}$.
+
+\subsection{Counting holes}\label{ss:count}
+
+\begin{lemma}\label{lem:count}
+Let $1\le b\le B$, $i=i_b$ and $h=h_b$.
+\begin{enumerate}
+\item[(i)] For every level $j$ of the block $b$ there are at most $\frac{\mu_h}{d_j}+2(N(h)-1)$ holes of level $j$, and
+\[
+\mu_{j-1}-\mu_j\le\rho_jd_j\Bigl(\frac{\mu_h}{d_j}+2(N(h)-1)\Bigr)\le\tfrac72\rho_j\mu_h .
+\]
+\item[(ii)] $\mu_h\le\lambda\mu_i$ and $N(i)\le\gamma\mu_i/e_b$. If $b$ is light, then $\mu_h\le\frac{25}{24}\mu_i$ also in case \textup{(c)}.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We use induction from the last block $B$ to the first one. If $b<B$, let the lemma hold for the block $b+1$.
+
+(i) Let $H$ be a hole of level $j$, and let $c$ be its half-open cell. If $c$ does not meet the holes of the levels $1,\dots,h$, then $c$ is contained in the set $I$ without these holes, whose measure is $\mu_h$. There are at most $\mu_h/d_j$ such cells. Now let $c$ meet a hole $H'$ of a level at most $h$. Then $c\not\subset H'$, because otherwise $H\subset H'$, and $H$ would have been deleted. So $c$ contains an end point of $H'$. As there are $N(h)-1$ holes of the levels $1,\dots,h$ and the cells of level $j$ are disjoint, there are at most $2(N(h)-1)$ such cells. This is the first claim, and the first inequality for $\mu_{j-1}-\mu_j$ follows. If $h=0$, then $N(h)-1=0$. If $h\ge1$, then $N(h)\le\gamma\mu_h/e_{b+1}$ by (ii) for the block $b+1$, and $d_j\le D_b\le e_{b+1}/Q$. So the bracket is at most
+\begin{equation}\label{eq:bracket}
+\Bigl(1+\frac{2\gamma}Q\Bigr)\frac{\mu_h}{d_j}\le\frac72\cdot\frac{\mu_h}{d_j} .
+\end{equation}
+
+(ii) First let $h=0$. By (i) $\mu_0-\mu_i\le\sigma_b\mu_0$. Moreover, $N(i)e_b\le e_b+\sum_{j\le i}\mu_0e_b/d_j\le2\mu_0$, because $e_b\le2^{1-i}d_1\le2^{1-i}\mu_0$ and $\sum_{j\le i}e_b/d_j\le2-2^{1-i}$. Since $\sigma_b\le\frac1{64}$ in cases (a), (b) and in light blocks, and $\sigma_b\le\frac12$ in case (c), all claims follow.
+
+Now let $h\ge1$. By (i) and \eqref{eq:bracket} $\mu_h-\mu_i\le(1+\frac{2\gamma}Q)\sigma_b\mu_h$. In case (a) and in light blocks this is at most $10^{-5}\mu_h$. In a heavy block it is at most $\frac{13}8\cdot\frac1{64}\mu_h\le\frac1{25}\mu_h$ in case (b) and at most $\frac{33}{32}\cdot\frac12\mu_h=\frac{33}{64}\mu_h$ in case (c). This gives the bounds for $\mu_h$. Further, by (i) and by (ii) for the block $b+1$
+\[
+N(i)e_b\le(1+2m_b)N(h)e_b+\sum_j\frac{\mu_he_b}{d_j}\le(1+2m_b)\,\frac{\gamma e_b}{e_{b+1}}\,\mu_h+\mu_h\sum_j\frac{e_b}{d_j} ,
+\]
+where the sums extend over the levels of the block $b$. If $b$ is heavy, then $e_{b+1}\ge Me_b$ and $m_b\le m_0$. So the right-hand side is at most $(\frac{21}{1024}\cdot\frac52+2)\mu_h$, $(\frac38\cdot\frac52+1)\mu_h$ and $(\frac3{256}\cdot4+1)\mu_h$ in the cases (a), (b) and (c). If $b$ is light, then $e_{b+1}\ge Q\max(M^2,Q^{m_b-1})e_b$. So the first term is at most $\frac1{10}\mu_h$, and the last sum is at most $2$. We have shown that $N(i)e_b\le\frac{21}{20}\mu_h$ if $b$ is heavy in case (c), and $N(i)e_b\le\frac{21}{10}\mu_h$ otherwise. With the bounds for $\mu_h$ this gives $N(i)e_b\le\gamma\mu_i$.
+\end{proof}
+
+\subsection{Clusters and trees}\label{ss:trees}
+Let $b$ be a block. If $b$ is heavy in case (b) or (c), then it has only one level, and $e_b=6r_b$. In this case we join two holes of the block if their distance is at most $r_b$. No hole can be joined with two others. Indeed, they would lie in the two neighbouring cells, on different sides of the hole. As the length of the hole is at most $\frac12e_b$, the length of its cell would be at most $\frac12e_b+2r_b<e_b$. A \emph{cluster} of the block $b$ is the union of two joined holes, or a hole that is not joined with another one. It lies in an interval of length $\omega r_b$, since $\omega=12\cdot\frac1{64}+1$ in case (b) and $\omega=12\cdot\frac12+1$ in case (c). In case (a), and for light blocks in all cases, the clusters of the block $b$ are its holes. By (P3) they also have length at most $\omega r_b$. The holes that form a cluster have the same level.
+
+Let $H$ be a cluster of the block $b$. If $Y_0\ne\emptyset$ has distance at most $r_b$ from $H$, or if a cluster of a later block has distance at most $r_b$ from $H$, we choose one of these sets and call it the \emph{parent} of $H$. Otherwise $H$ is called \emph{free}. If we pass from a cluster to its parent, then to the parent of this cluster, and so on, we arrive at a free cluster or at $Y_0$. All sets that we meet on this way after $H$ are called \emph{ancestors} of $H$. The clusters from $H$ on up to an ancestor $Y$ of $H$, including $H$ and without $Y$, form the \emph{path} from $H$ to $Y$. They belong to different blocks.
+
+Let $1\le b\le B+1$, and let $Y$ be $Y_0$ (if $Y_0\ne\emptyset$) or a cluster of a block with a number at least $b$. Let $T_b(Y)$ be the union of $Y$ and of all clusters $H$ such that $Y$ is an ancestor of $H$ and all clusters on the path from $H$ to $Y$ belong to blocks with numbers smaller than $b$. So $T_1(Y)=Y$.
+
+\begin{lemma}\label{lem:tree}
+\textup{(i)} Let $\delta_b=(1+\omega)\sum_{a<b}r_a$. Then $T_b(Y)\subset\nb Y{\delta_b}$, and $\delta_b\le\eta r_b$ for $b\le B$.
+
+\textup{(ii)} $|T_b(Y)\setminus Y|\le\vartheta_{b-1}e_b$ for $b\le B$.
+
+\textup{(iii)} If $I\ne\T$, then the complement of $T_{B+1}(Y_0)$ contains an arc of length at least $\frac1{10}|I|$.
+\end{lemma}
+
+\begin{proof}
+(i) Every point of a cluster of a block $a$ has distance at most $(1+\omega)r_a$ from the parent of this cluster, and the clusters on a path belong to different blocks. This gives the first claim. By (P2) $\sum_{a<b}r_a\le\frac1{M-1}r_b$, and $\frac{1+\omega}{M-1}\le\eta$.
+
+(ii) We use induction on $b$. For $b=1$ the claim is trivial. Let it hold for some $b<B$, and let $Y$ be $Y_0$ or a cluster of a block with a number larger than $b$. The set $T_{b+1}(Y)$ is the union of $T_b(Y)$ and of the sets $T_b(H)$, where $H$ runs over the clusters of the block $b$ whose parent is $Y$. Such a cluster $H$ contains a hole $H'$ whose distance from $Y$ is at most $r_b$. We have $H'\not\subset Y$: for $Y\ne Y_0$ because $H'$ has not been deleted, and for $Y=Y_0$ because $H'$ is an interval of positive length in the closure of $I$. Since $Y$ is an arc or the union of two closed intervals, $H'$ meets one of at most four closed intervals of length $r_b$ that are adjacent to the components of $Y$.
+
+First let the clusters of the block $b$ be its holes. Then there are at most $4(\frac{r_b}{d_j}+2)$ such holes $H=H'$ of level $j$. By the induction hypothesis, by \eqref{eq:geo} and since $r_b\le\frac16D_b$
+\begin{align*}
+|T_{b+1}(Y)\setminus Y|&\le\vartheta_{b-1}e_b+\sum_j4\Bigl(\frac{r_b}{d_j}+2\Bigr)\bigl(\rho_jd_j+\vartheta_{b-1}e_b\bigr)\\
+&\le\tfrac{26}3D_b\sigma_b+\vartheta_{b-1}\bigl((1+8m_b)e_b+8r_b\bigr),
+\end{align*}
+where the sum extends over the levels of the block $b$. Here $\frac{26}3D_b\le\frac{26}{3Q}e_{b+1}=\alpha e_{b+1}$. If $b$ is heavy, then we are in case (a), and $(1+8m_b)e_b+8r_b\le(81+\frac43)e_b\le\frac58e_{b+1}$, because $e_{b+1}\ge Me_b$. If $b$ is light, then $8r_b=\frac43\cdot\frac{D_b}M\le\frac1{12}e_{b+1}$ and
+\[
+(1+8m_b)e_b\le\frac{1+8m_b}{\max(M^2,Q^{m_b-1})}\cdot\frac{e_{b+1}}Q\le\tfrac12e_{b+1} .
+\]
+So $|T_{b+1}(Y)\setminus Y|\le\vartheta_be_{b+1}$.
+
+Now let $b$ be heavy in case (b) or (c), and let $i$ be its level. Two holes that meet the same closed interval of length $r_b$ are joined. So there are at most four clusters $H$ of the block $b$ whose parent is $Y$, and $|H|\le2\rho_ie_b$. Hence
+\[
+|T_{b+1}(Y)\setminus Y|\le\vartheta_{b-1}e_b+4(2\rho_ie_b+\vartheta_{b-1}e_b)=8\sigma_be_b+5\vartheta_{b-1}e_b\le\vartheta_be_{b+1},
+\]
+because $e_{b+1}\ge Me_b$, $M=Q\ge8$ and $\frac8Q\le\alpha$.
+
+(iii) As in (i), $T_{B+1}(Y_0)\subset\nb{Y_0}{\delta_{B+1}}$ and $\delta_{B+1}\le(1+\omega)\frac M{M-1}r_B$. By (P2) $r_B\le\frac16D_B=\frac16d_1$. So $\delta_{B+1}\le\frac5{12}d_1$ in cases (a) and (b), and the complement of $T_{B+1}(Y_0)$ contains an arc of length $|I|-\frac56d_1\ge\frac16|I|$. In case (c) $\delta_{B+1}\le\frac{27}{20}d_1$, and if $B$ is light, then $r_B=\frac1{6M}d_1$ and $\delta_{B+1}\le\frac5{12}d_1$ again. So the claim holds if $B$ is light or $|I|\ge3d_1$. It remains to consider case (c) with $B$ heavy and $|I|\le2d_1$. Then $1$ is the only level of the block $B$. The set $T_{B+1}(Y_0)$ is the union of $T_B(Y_0)$ and of sets $T_B(H)$ with clusters $H$ of the block $B$. So by (i) it is contained in the $\delta_B$-neighbourhood of the union of $Y_0$ and of the holes of level $1$. A cell of level $1$ contains at most one of these holes, and the length of the hole is at most $\frac12d_1$. So the cell contains an open interval of length $\frac14d_1$ that meets neither $Y_0$ nor the holes of level $1$. Since $\delta_B\le\frac1{30}r_B\le\frac1{180}d_1$, the complement of $T_{B+1}(Y_0)$ contains an arc of length $\frac14d_1-\frac1{90}d_1\ge\frac15d_1\ge\frac1{10}|I|$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{s:proof}
+
+\subsection{One step}\label{ss:step}
+For $1\le b\le B+1$ let $\cD_b$ be the union of the sets $T_b(Y)$, where $Y$ runs over $Y_0$ (if $Y_0\ne\emptyset$) and over all clusters of the blocks with numbers at least $b$. Let $E_b=\T\setminus\cD_b$. The set $\cD_1$ is the union of $Y_0$ and of all holes, so $E_1=E$ up to a null set. If a cluster $H$ of the block $b$ has a parent $Y$, then $T_b(H)\subset T_{b+1}(Y)$. Hence
+\begin{equation}\label{eq:chain}
+E_b\subset E_{b+1},\qquad E_{b+1}\setminus E_b\subset\bigcup_{H_0}T_b(H_0)\qquad(1\le b\le B),
+\end{equation}
+where $H_0$ runs over the free clusters of the block $b$.
+
+\begin{lemma}\label{lem:geom}
+Let $1\le b\le B$ and $i=i_b$.
+\begin{enumerate}
+\item[(i)] $|E_b|\ge\frac45\mu_i$. So $n_b:=\lfloor8R/|E_b|\rfloor$ satisfies $8\le n_b\le\nu_b$.
+\item[(ii)] Let $H_0$ be a free cluster of the block $b$ and $W=\nb{H_0}{3r_b/5}$. Let $\cY$ be the set of all clusters of the block $b$ whose distance from $H_0$ is at most $r_b$. Then $\cD_b\cap W$ is contained in the union of the sets $T_b(Y)$, $Y\in\cY$, and
+\[
+|\cD_b\cap W|\le C(\sigma_b+\vartheta_{b-1})\,r_b .
+\]
+If $b$ is heavy in case \textup{(b)} or \textup{(c)}, then $\cY=\{H_0\}$. Otherwise $\cY$ consists of holes, and at most $\frac{3r_b}{d_j}+2$ of them have level $j$.
+\item[(iii)] If $0<t\le10^{-4}\frac{r_b}{n_b}$, then $\bigl|\bigcap_{k=0}^{n_b}(E_b-kt)\bigr|\ge\frac12|E_b|$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The set $\cD_b$ is the union of $Y_0$, of the holes of the levels $1,\dots,i$ and of the sets $T_b(Y)\setminus Y$. The measure of the complement of $Y_0$ and of these holes is $\mu_i$. There are at most $N(i)$ sets $Y$. By Lemma~\ref{lem:tree}, Lemma~\ref{lem:count} and (P4) the sets $T_b(Y)\setminus Y$ have a total measure of at most $N(i)\vartheta_{b-1}e_b\le\frac\gamma{20}\mu_i\le\frac15\mu_i$. So $|E_b|\ge\frac45\mu_i$ and $8R/|E_b|\le10R/\mu_i=\nu_b$.
+
+(ii) Let $y\in\cD_b\cap W$, $y\in T_b(Y)$. By Lemma~\ref{lem:tree} the distance of $Y$ and $H_0$ is at most $\frac35r_b+\delta_b\le(\frac35+\frac5{16})r_b<r_b$. Since $H_0$ is free, $Y$ is neither $Y_0$ nor a cluster of a later block; so $Y\in\cY$. If $b$ is heavy in case (b) or (c), then two different clusters of the block $b$ have distance larger than $r_b$; so $\cY=\{H_0\}$, and
+\[
+|\cD_b\cap W|\le|T_b(H_0)|\le2\sigma_be_b+\vartheta_{b-1}e_b=(12\sigma_b+6\vartheta_{b-1})r_b .
+\]
+Otherwise $\cY$ consists of holes that meet the interval $\nb{H_0}{r_b}$, whose length is at most $3r_b$ by (P3). This gives the bound for their number. So
+\[
+|\cD_b\cap W|\le\sum_j\Bigl(\frac{3r_b}{d_j}+2\Bigr)\bigl(\rho_jd_j+\vartheta_{b-1}e_b\bigr)\le(3r_b+2D_b)\sigma_b+\vartheta_{b-1}(6r_b+2m_be_b),
+\]
+where the sum extends over the levels of the block $b$. Here $D_b\le6Mr_b$. Moreover, by (P1) $m_be_b\le10\cdot6r_b$ in a heavy block, and $m_be_b\le D_b$ in a light block.
+
+(iii) Let $x\in E_b$ be a point such that $x+kt\in\cD_b$ for some $1\le k\le n_b$. Then $x+kt\in T_b(Y)\subset\nb Y{\delta_b}$ for one of the sets $Y$ in the definition of $\cD_b$. So $x+kt\in\nb{Y'}{\delta_b}$, where $Y'$ is $Y_0$ or one of the holes that form $Y$, and $x\notin Y'$. For given $Y'$ the measure of the set of these $x$ is at most
+\begin{equation}\label{eq:perhole}
+2\delta_b+n_bt\le(2\eta+10^{-4})r_b .
+\end{equation}
+
+First we consider $Y_0$ and the holes $Y'$ of the later blocks. If $h_b=0$, only $Y_0$ is possible. As $r_b\le\frac16D_b\le\frac16|I|\le\frac\lambda6\mu_i$, the measure is at most $\frac\lambda6(2\eta+10^{-4})\mu_i\le\frac19\mu_i$. If $h_b\ge1$, then there are at most $N(h_b)\le\gamma\mu_{h_b}/e_{b+1}$ such sets, and $r_b\le\frac16D_b\le\frac1{6Q}e_{b+1}$. So the measure is at most $\frac{\gamma\lambda}{6Q}(2\eta+10^{-4})\mu_i\le\frac19\mu_i$.
+
+Now we consider the holes $Y'$ of the block $b$. If $b$ is heavy, then there are at most $N(i)\le\gamma\mu_i/e_b$ of them, and $r_b=\frac16e_b$. So the measure is at most $\frac\gamma6(2\eta+10^{-4})\mu_i\le\frac4{15}\mu_i$. If $b$ is light, then these holes are clusters, and for every $Y=Y'$ the measure is at most $n_b|T_b(Y)|$. By Lemma~\ref{lem:count}, Lemma~\ref{lem:tree} and \eqref{eq:light} the sum over all these $Y$ is at most
+\[
+n_b\bigl(\tfrac72\sigma_b\mu_{h_b}+N(i)\vartheta_{b-1}e_b\bigr)\le5\nu_b(\sigma_b+\vartheta_{b-1})\mu_i\le5\theta_0\mu_i .
+\]
+In all cases the measure of the set of all exceptional $x$ is at most $(\frac19+\frac4{15})\mu_i<\frac25\mu_i\le\frac12|E_b|$.
+\end{proof}
+
+\begin{lemma}\label{lem:onestep}
+Let $1\le b\le B$ and $f\in L^2_\Lambda$. Then
+\[
+\int_{E_{b+1}}|f|^2\dd x\le X^{C(1+P_b)}\int_{E_b}|f|^2\dd x,\qquad P_b=\nu_b(\sigma_b+\vartheta_{b-1}).
+\]
+\end{lemma}
+
+\begin{proof}
+We use Lemma~\ref{lem:fill} with $F=E_b$, $n=n_b$, $\tau=10^{-4}r_b/n_b$ and $A=E_{b+1}\setminus E_b$. By Lemma~\ref{lem:geom}~(iii) its first hypothesis is satisfied. Let $x\in A$. By \eqref{eq:chain} $x\in T_b(H_0)$ for a free cluster $H_0$ of the block $b$. Let $W$ and $\cY$ be as in Lemma~\ref{lem:geom}~(ii). By Lemma~\ref{lem:tree} $x\in\nb{H_0}{\delta_b}$.
+
+The set $W$ is contained in an arc of length at most $(\omega+\frac65)r_b\le10r_b$. The length of this arc is also smaller than $1$: if $H_0$ is a single hole, then it is at most $|H_0|+\frac65r_b\le\frac12D_b+\frac15D_b$; if $H_0$ consists of two holes, then $e_b\le\frac12$, $r_b\le\frac1{12}$ and $\omega+\frac65<12$. So we can regard this arc as an interval of $\R$ that contains $x$, and we regard the points $x+lt$ as points of $\R$.
+
+For $t\in[\frac\tau2,\tau]$ let $z_t$ be the number of all $l\in\Z\setminus\{0\}$ with $x+lt\in\cD_b\cap W$. By Lemma~\ref{lem:steps} the integral of $z_t$ over $[\frac\tau2,\tau]$ is at most $2|\cD_b\cap W|$. So by Chebyshev's inequality and Lemma~\ref{lem:geom}
+\begin{equation}\label{eq:Z}
+z_t\le\frac{8\,|\cD_b\cap W|}\tau\le C_1P_b
+\end{equation}
+for all $t\in[\frac\tau2,\tau]$ outside a set of measure at most $\frac\tau4$. Here $C_1$ is an absolute constant that does not depend on $\theta_0$. Let $t$ be such that \eqref{eq:Z} holds. Note that $n_bt\le10^{-4}r_b$.
+
+\emph{Light blocks.} Now we choose $\theta_0<1/C_1$. Then $z_t<1$ by \eqref{eq:light}, so $z_t=0$. For $0<|l|\le n_b$ the point $x+lt$ belongs to $W$, because $\delta_b+10^{-4}r_b<\frac35r_b$. So $x+lt\in E_b$ for these $l$, and therefore $G_{x,t}=\{0\}$.
+
+\emph{Heavy blocks.} We claim that $x+lt\in W$ for all $l\in G_{x,t}$. Consider a chain as in the definition of $G_{x,t}$. The points $x+l_it$ belong to $\cD_b$, consecutive points have distance at most $10^{-4}r_b$, and the first one is $x\in\nb{H_0}{\delta_b}$. It is sufficient to show the following: if the first points of the chain, up to some index, lie in $W$, then they lie in $\nb{H_0}{r_b/2}$. Then the next point also lies in $W$, and the claim follows by induction. In cases (b) and (c) we have $\cD_b\cap W\subset T_b(H_0)\subset\nb{H_0}{\delta_b}$ by Lemma~\ref{lem:geom}~(ii), and $\delta_b\le\frac5{16}r_b$. In case (a) $\cD_b\cap W$ is covered by the intervals $\nb Y{\delta_b}$, $Y\in\cY$. By \eqref{eq:geo} their number is at most $\frac{6r_b}{e_b}+2m_0=21$, and by (P3) their lengths are at most $\frac3{1000}r_b$. So the points of the chain, as long as they lie in $W$, have distance at most $21(\frac3{1000}+10^{-4})r_b\le\frac1{10}r_b$ from $x$, and distance at most $\frac1{10}r_b+\delta_b\le\frac12r_b$ from $H_0$. This proves the claim.
+
+By the claim $\#G_{x,t}\le1+z_t\le1+C_1P_b$. Moreover, $|l|t\le10r_b$ for $l\in G_{x,t}$. So $|l|\le w:=20r_b/\tau\le Cn_b$.
+
+In both cases Lemma~\ref{lem:fill} can be applied with $N=1+C_1P_b$ and this number $w$. Since $n_b\le\nu_b\le5X$ and $1/|E_b|\le1/|E|\le X$, the factor in Lemma~\ref{lem:fill} is at most $X^{C(1+P_b)}$.
+\end{proof}
+
+\subsection{The sum of the costs}\label{ss:sum}
+Let $S=\sum_{j=1}^L\rho_j/\mu_j$. We show that
+\begin{equation}\label{eq:sum}
+\sum_{b=1}^B(1+P_b)\le2+CRS .
+\end{equation}
+If $j$ is a level of the block $b$, then $\mu_j\le\mu_{h_b}\le\lambda\mu_{i_b}$ by Lemma~\ref{lem:count}. If $j$ is a level of a block $a<b$, then $\mu_j\le\mu_{i_b}$. Since $\vartheta_{b-1}=\alpha\sum_{a<b}(\frac58)^{b-1-a}\sigma_a$, it follows that
+\begin{equation}\label{eq:sumP}
+\sum_{b=1}^BP_b=\sum_{b=1}^B\frac{10R}{\mu_{i_b}}(\sigma_b+\vartheta_{b-1})\le CRS .
+\end{equation}
+
+It remains to estimate the number $B$ of the blocks. First we consider the blocks $b$ with $g_b\ge1$. By the choice of $g_b$
+\begin{equation}\label{eq:notlight}
+\nu_b\Bigl(\sum_{g_b\le j\le i_b}\rho_j+\vartheta_{b-1}\Bigr)>\theta_0 .
+\end{equation}
+We claim that the levels $g_b,\dots,i_b$ belong to the blocks $b$, $b+1$ and $b+2$. If $b$ is light, this is clear, since $g_b=h_b=i_{b+1}$. If $b$ is heavy and $b=B$, it is also clear. Let $b$ be heavy and $b<B$. Then $e_{b+1}\ge Me_b$. If the block $b+1$ is heavy, it contains all levels $j\le i_{b+1}$ with $d_j<Me_{b+1}$. If it is light, it contains all levels $j\le i_{b+1}$ with $d_j\le M^2e_{b+1}$. So in both cases
+\begin{equation}\label{eq:twoblocks}
+\text{all levels }j\le i_b\text{ with }d_j<M^2e_b\text{ belong to the blocks }b\text{ and }b+1 .
+\end{equation}
+As $b$ is heavy, $g_b=i_b$ or $d_{g_b+1}<M^2e_b$. So the levels $j$ with $g_b<j\le i_b$ belong to the blocks $b$ and $b+1$, and the next level $g_b$ belongs to one of the blocks $b$, $b+1$, $b+2$. This proves the claim. By Lemma~\ref{lem:count} $\mu_j\le\lambda^3\mu_{i_b}$ for all levels $j$ of these three blocks. So \eqref{eq:notlight} gives
+\[
+1\le\frac{CR}{\theta_0}\Bigl(\sum_{j}\frac{\rho_j}{\mu_j}+\frac{\vartheta_{b-1}}{\mu_{i_b}}\Bigr),
+\]
+where $j$ runs over the levels of the blocks $b$, $b+1$, $b+2$. We sum over $b$ and use \eqref{eq:sumP}. So the number of blocks with $g_b\ge1$ is at most $CRS$. Now let $g_b=0$. If $b$ is light, then $h_b=0$ and $b=B$. If $b$ is heavy, then $d_1<M^2e_b$, and $b\ge B-1$ by \eqref{eq:twoblocks}. So there are at most two blocks with $g_b=0$. This proves \eqref{eq:sum}.
+
+\subsection{Conclusion}\label{ss:end}
+By Lemma~\ref{lem:onestep} and \eqref{eq:sum}
+\[
+\int_{E_{B+1}}|f|^2\dd x\le X^{C(1+RS)}\int_E|f|^2\dd x\qquad(f\in L^2_\Lambda).
+\]
+The complement of $E_{B+1}$ is $T_{B+1}(Y_0)$, or it is empty if $I=\T$. So by Lemma~\ref{lem:tree}~(iii) $E_{B+1}$ contains an arc of length at least $\frac1{10}|I|$, or it is equal to $\T$. Lemma~\ref{lem:arc} gives
+\begin{equation}\label{eq:almost}
+\log C(E,\Lambda)\le\frac{CR}{|I|}+C(1+RS)\log X .
+\end{equation}
+It remains to estimate the single term $\log X$. If $j$ is a level of the block $b$, then $\mu_{j-1}-\mu_j\le\frac72\rho_j\mu_{h_b}\le\frac72\lambda\rho_j\mu_{i_b}\le8\rho_j\mu_{j-1}$ by Lemma~\ref{lem:count}. So
+\[
+\frac1{|E|}-\frac1{|I|}=\sum_{j=1}^L\frac{\mu_{j-1}-\mu_j}{\mu_{j-1}\mu_j}\le8S .
+\]
+If $|E|\le\frac12|I|$, then $S\ge\frac1{16|E|}\ge\frac1{16}$, and $\log X\le16RS\log X$. If $|E|>\frac12|I|$, then $\log X\le\log\frac{4R}{|I|}\le\frac{4R}{|I|}$. So \eqref{eq:almost} gives \eqref{eq:mainmu}. As $|I|\ge|E|$ and $\mu_j\ge|E|$, \eqref{eq:main} follows. This completes the proof of Theorem~\ref{thm:main}.\qed
+
+\section{Proofs of the corollaries}\label{s:cor}
+
+\begin{proof}[Proof of Corollary~\ref{cor:n}]
+We have $R/|E|\le Kn$ and $\sum_j\rho_j\le\frac{Kn}{n+1}\le K$. If $\frac1{n+1}\le c_0$, then (a) holds, and \eqref{eq:main} gives $\log C(E,\Lambda)\le CKn(1+K\log(2Kn))$. If $n+1<\frac1{c_0}$, we use the bound \eqref{eq:two}. Its right-hand side is at most $CK^2n^2\le\frac C{c_0}K^2n$. (The published bound \cite[Lemma~1]{Ko} with a logarithm is also sufficient.)
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:full}]
+We use the conventions and the constants $Q$, $\gamma$ of Section~\ref{ss:conv}. First we show that
+\begin{equation}\label{eq:single}
+N(j)\le\gamma\,\frac{\mu_j}{d_j}\qquad(1\le j\le L).
+\end{equation}
+As in the proof of Lemma~\ref{lem:count}~(i), there are at most $\frac{\mu_{j-1}}{d_j}+2(N(j-1)-1)$ holes of level $j$. For $j=1$ this gives $N(1)\le1+\frac{|I|}{d_1}\le\frac{2|I|}{d_1}$ and $\mu_1\ge(1-\rho_1)|I|$. So \eqref{eq:single} holds for $j=1$. Let $j\ge2$, and let \eqref{eq:single} hold for $j-1$ in place of $j$. As $d_j\le\frac1Qd_{j-1}$, there are at most $(1+\frac{2\gamma}Q)\frac{\mu_{j-1}}{d_j}$ holes of level $j$. So
+\[
+\mu_j\ge\Bigl(1-\rho_j\Bigl(1+\frac{2\gamma}Q\Bigr)\Bigr)\mu_{j-1},\qquad N(j)d_j\le3N(j-1)d_j+\mu_{j-1}\le\Bigl(1+\frac{3\gamma}Q\Bigr)\mu_{j-1} .
+\]
+In case (b) this gives $\mu_j\ge\frac{24}{25}\mu_{j-1}$ and $N(j)d_j\le2\mu_{j-1}\le\frac52\mu_j$. In case (c) it gives $\mu_j\ge\frac{31}{64}\mu_{j-1}$ and $N(j)d_j\le\frac{21}{20}\mu_{j-1}\le4\mu_j$.
+
+Let $j\ge2$. The set $I$ without the holes of the levels $1,\dots,j-1$ has the measure $\mu_{j-1}$ and is a union of at most $N(j-1)$ arcs. An arc of length $q$ contains at least $\frac q{d_j}-2$ cells of level $j$. So at least
+\[
+\frac{\mu_{j-1}}{d_j}-2N(j-1)\ge\Bigl(1-\frac{2\gamma}Q\Bigr)\frac{\mu_{j-1}}{d_j}\ge\frac{\mu_{j-1}}{4d_j}
+\]
+cells of level $j$ do not meet the holes of the levels $1,\dots,j-1$. For $j=1$ there are $|I|/d_1$ such cells. Each of these cells contains a hole of level $j$ of length at least $\kappa\rho_jd_j$. Hence $\mu_{j-1}-\mu_j\ge\frac\kappa4\rho_j\mu_{j-1}$, that is, $\frac{\rho_j}{\mu_j}\le\frac4\kappa\bigl(\frac1{\mu_j}-\frac1{\mu_{j-1}}\bigr)$. So $\sum_j\frac{\rho_j}{\mu_j}\le\frac4{\kappa|E|}$, and the corollary follows from \eqref{eq:mainmu}.
+\end{proof}
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{N133}
+
+\bibitem[Iv]{Iv}
+Curated by Paata Ivanisvili, \emph{On the optimal exponent in Nazarov's quantitative Zygmund theorem}, preprint, 2026.
+
+\bibitem[Ko]{Ko}
+O. Kovrizhkin, \emph{A version of the uncertainty principle for functions with lacunary Fourier transforms}, J. Math. Anal. Appl. \textbf{288} (2003), no.~2, 606--633. \doi{10.1016/j.jmaa.2003.09.015}
+
+\bibitem[N133]{N133}
+Curated by Paata Ivanisvili, \emph{Optimal exponent $\beta^*$ in the quantitative Zygmund theorem}, problem sheet N133 (with proofs) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+
+\bibitem[Na]{Na}
+F.~L. Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl., St. Petersburg Math. J. \textbf{5} (1994), no.~4, 663--717.
+
+\bibitem[Zy]{Zy}
+A. Zygmund, \emph{On a theorem of Hadamard}, Ann. Soc. Polon. Math. \textbf{21} (1948), 52--69.
+
+\end{thebibliography}
+
+\end{document}

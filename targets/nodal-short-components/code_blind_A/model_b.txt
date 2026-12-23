@@ -1,0 +1,17 @@
+w_k, k=2..12: 12.3 5.54 0.967 0.0911 0.00541 0.000221 6.62e-06 1.51e-07 2.72e-09 3.95e-11 4.75e-13
+sharp constraint a_1=...=a_K=0: b/nu = -K(K+1)/6 (K even), -(K^2-K-1)/6 (K odd)
+eta=4.0e+00 K= 3 E a0^2=  5.31  b/nu=  -0.216 +- 0.003  sharp-K value   -0.83   (b/nu)/(log/loglog)^2=nan  [scaling identity -0.001]
+eta=2.0e+00 K= 3 E a0^2=  6.17  b/nu=  -0.583 +- 0.003  sharp-K value   -0.83   (b/nu)/(log/loglog)^2=nan  [scaling identity -0.002]
+eta=1.0e+00 K= 3 E a0^2=  7.01  b/nu=  -1.039 +- 0.003  sharp-K value   -0.83   (b/nu)/(log/loglog)^2=nan  [scaling identity -0.003]
+eta=5.0e-01 K= 4 E a0^2=  7.78  b/nu=  -1.567 +- 0.005  sharp-K value   -3.33   (b/nu)/(log/loglog)^2=nan  [scaling identity -0.003]
+eta=2.0e-01 K= 4 E a0^2=  8.68  b/nu=  -2.280 +- 0.007  sharp-K value   -3.33   (b/nu)/(log/loglog)^2=-0.199  [scaling identity -0.005]
+eta=1.0e-01 K= 4 E a0^2=  9.30  b/nu=  -2.719 +- 0.008  sharp-K value   -3.33   (b/nu)/(log/loglog)^2=-0.357  [scaling identity -0.007]
+eta=3.0e-02 K= 5 E a0^2= 10.30  b/nu=  -3.255 +- 0.009  sharp-K value   -3.17   (b/nu)/(log/loglog)^2=-0.417  [scaling identity 0.011]
+eta=1.0e-02 K= 5 E a0^2= 11.10  b/nu=  -3.768 +- 0.011  sharp-K value   -3.17   (b/nu)/(log/loglog)^2=-0.414  [scaling identity 0.011]
+eta=1.0e-03 K= 6 E a0^2= 12.67  b/nu=  -5.773 +- 0.008  sharp-K value   -7.00   (b/nu)/(log/loglog)^2=-0.452  [scaling identity 0.006]
+eta=1.0e-04 K= 7 E a0^2= 14.09  b/nu=  -6.907 +- 0.013  sharp-K value   -6.83   (b/nu)/(log/loglog)^2=-0.401  [scaling identity 0.013]
+eta=1.0e-06 K= 8 E a0^2= 16.67  b/nu= -10.621 +- 0.014  sharp-K value  -12.00   (b/nu)/(log/loglog)^2=-0.384  [scaling identity -0.018]
+eta=1.0e-08 K= 9 E a0^2= 19.06  b/nu= -12.571 +- 0.013  sharp-K value  -11.83   (b/nu)/(log/loglog)^2=-0.314  [scaling identity 0.035]
+eta=1.0e-12 K=11 E a0^2= 23.33  b/nu= -19.574 +- 0.039  sharp-K value  -18.17   (b/nu)/(log/loglog)^2=-0.282  [scaling identity 0.013]
+eta=1.0e-16 K=13 E a0^2= 27.26  b/nu= -27.249 +- 0.054  sharp-K value  -25.83   (b/nu)/(log/loglog)^2=-0.261  [scaling identity -0.023]
+eta=1.0e-24 K=17 E a0^2= 34.75  b/nu= -45.480 +- 0.097  sharp-K value  -45.17   (b/nu)/(log/loglog)^2=-0.240  [scaling identity -0.006]

@@ -1,0 +1,28 @@
+n= 3: divided by mu^2*(order 2 of D(K)):  z=0: -0.7798   max over t6: +3.4174 at t6 = -2.778   max over t6,t8: +3.7427   exact (t6 only): 14355733/4200768
+n= 4: divided by mu^2*(order 2 of D(K)):  z=0: -0.6555   max over t6: +3.4901 at t6 = -2.576   max over t6,t8: +3.5816   exact (t6 only): 6544/1875
+n= 5: divided by mu^2*(order 2 of D(K)):  z=0: -0.6995   max over t6: +3.1958 at t6 = -2.580   max over t6,t8: +3.2084   exact (t6 only): 120449353/37690224
+n= 6: divided by mu^2*(order 2 of D(K)):  z=0: -0.8054   max over t6: +2.8689 at t6 = -2.662   max over t6,t8: +2.8693
+n= 7: divided by mu^2*(order 2 of D(K)):  z=0: -0.9182   max over t6: +2.5699 at t6 = -2.778   max over t6,t8: +2.5823
+n= 8: divided by mu^2*(order 2 of D(K)):  z=0: -1.0174   max over t6: +2.3080 at t6 = -2.910   max over t6,t8: +2.3400
+n= 9: divided by mu^2*(order 2 of D(K)):  z=0: -1.0972   max over t6: +2.0811 at t6 = -3.048   max over t6,t8: +2.1334
+n=10: divided by mu^2*(order 2 of D(K)):  z=0: -1.1575   max over t6: +1.8844 at t6 = -3.186   max over t6,t8: +1.9554
+n=11: divided by mu^2*(order 2 of D(K)):  z=0: -1.2002   max over t6: +1.7134 at t6 = -3.323   max over t6,t8: +1.8003
+n=12: divided by mu^2*(order 2 of D(K)):  z=0: -1.2279   max over t6: +1.5639 at t6 = -3.456   max over t6,t8: +1.6641
+n=13: divided by mu^2*(order 2 of D(K)):  z=0: -1.2433   max over t6: +1.4328 at t6 = -3.584   max over t6,t8: +1.5436
+n=14: divided by mu^2*(order 2 of D(K)):  z=0: -1.2486   max over t6: +1.3170 at t6 = -3.708   max over t6,t8: +1.4363
+n=15: divided by mu^2*(order 2 of D(K)):  z=0: -1.2459   max over t6: +1.2144 at t6 = -3.827   max over t6,t8: +1.3402
+n=16: divided by mu^2*(order 2 of D(K)):  z=0: -1.2368   max over t6: +1.1231 at t6 = -3.941   max over t6,t8: +1.2537
+n=17: divided by mu^2*(order 2 of D(K)):  z=0: -1.2228   max over t6: +1.0415 at t6 = -4.049   max over t6,t8: +1.1755
+n=18: divided by mu^2*(order 2 of D(K)):  z=0: -1.2050   max over t6: +0.9683 at t6 = -4.153   max over t6,t8: +1.1046
+n=19: divided by mu^2*(order 2 of D(K)):  z=0: -1.1843   max over t6: +0.9024 at t6 = -4.252   max over t6,t8: +1.0401
+n=20: divided by mu^2*(order 2 of D(K)):  z=0: -1.1615   max over t6: +0.8428 at t6 = -4.347   max over t6,t8: +0.9811
+n=21: divided by mu^2*(order 2 of D(K)):  z=0: -1.1372   max over t6: +0.7888 at t6 = -4.438   max over t6,t8: +0.9271
+n=22: divided by mu^2*(order 2 of D(K)):  z=0: -1.1118   max over t6: +0.7398 at t6 = -4.524   max over t6,t8: +0.8775
+n=23: divided by mu^2*(order 2 of D(K)):  z=0: -1.0858   max over t6: +0.6950 at t6 = -4.607   max over t6,t8: +0.8318
+n=24: divided by mu^2*(order 2 of D(K)):  z=0: -1.0594   max over t6: +0.6542 at t6 = -4.686   max over t6,t8: +0.7896
+n=25: divided by mu^2*(order 2 of D(K)):  z=0: -1.0329   max over t6: +0.6167 at t6 = -4.762   max over t6,t8: +0.7505
+n=26: divided by mu^2*(order 2 of D(K)):  z=0: -1.0065   max over t6: +0.5824 at t6 = -4.835   max over t6,t8: +0.7143
+n=27: divided by mu^2*(order 2 of D(K)):  z=0: -0.9804   max over t6: +0.5507 at t6 = -4.904   max over t6,t8: +0.6807
+n=28: divided by mu^2*(order 2 of D(K)):  z=0: -0.9546   max over t6: +0.5215 at t6 = -4.971   max over t6,t8: +0.6494
+n=29: divided by mu^2*(order 2 of D(K)):  z=0: -0.9293   max over t6: +0.4946 at t6 = -5.035   max over t6,t8: +0.6203
+n=30: divided by mu^2*(order 2 of D(K)):  z=0: -0.9045   max over t6: +0.4696 at t6 = -5.097   max over t6,t8: +0.5930

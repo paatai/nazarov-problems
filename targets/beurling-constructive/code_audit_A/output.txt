@@ -1,0 +1,94 @@
+Curated by Paata Ivanisvili
+
+== check_constants_iv.py
+ok   L2: (16/pi) sqrt2 <= 8:  7.20253 <= 8
+ok   (1.2): log(2/(1-e^-5)) <= log 128 (n>=1, kappa<=1):  0.699908 <= 4.85203
+ok   (1.2): 256 pi <= 805:  804.248 <= 805
+ok   nu_k >= 0.86 mu_k: log 2 <= 0.14*5:  0.693147 <= 0.7
+ok   T is not k-good: 9 e^{-5/2} < 1:  0.738765 <= 0.999
+ok   (ii): 9 e^{-mu_k} <= 1:  0.0606415 <= 1
+ok   (iii): 5 sqrt2 + e^{-mu_k/2} <= 9:  7.15315 <= 9
+ok   (G1): 144 e <= 400:  391.433 <= 400
+ok   (G1): l < 2 pi:  0.000342698 <= 6.28319
+ok   (G2): 66*81 <= 5400:  5346 <= 5400
+ok   (G2): log 12 <= 0.83*3:  2.48491 <= 2.49
+ok   (G2): 16 e*0.83 <= 37:  36.0988 <= 37
+ok   (G2): 37/66 <= 1:  0.560606 <= 1
+ok   (G3): 16 e*27*log 12 <= 5400:  2918.02 <= 5400
+ok   3.4: 3.7 <= log(5400/132):  3.7 <= 3.71135
+ok   3.4: 1/(66 c_2) <= (12/kappa)^3:  0.207076 <= 23.76
+ok   3.4: 1/log(4/3) <= 3.48:  3.47606 <= 3.48
+ok   3.4: 1 <= log log 12 / 0.91 (positivity):  0.91 <= 0.910235
+ok   3.4: 1+5400 pi+4 <= 17000:  16969.6 <= 17000
+ok   3.4: 2*3.48 <= 7:  6.96 <= 7
+ok   3.5: 8/0.86 <= 10:  9.30233 <= 10
+ok   3.5: log 4+1/5 <= 7.5*0.215:  1.58629 <= 1.6125
+ok   3.5: 25/12 <= 2.1:  2.08333 <= 2.1
+ok   (1.1): 2.1+17.5*17000 <= 3e5:  297502 <= 300000
+ok   (1.1): 17.5*7 <= 123:  122.5 <= 123
+ok   (1.1): 24 pi <= 76:  75.3982 <= 76
+ok   4(a): 5*sum_{n>=5} n^-2 >= 1:  1 <= 1.10661
+ok   4(a): 1/4 > 1/10:  0.1 <= 0.25
+ok   4(a): total length e(0.2+(3 log 49+4)/49) <= pi/2:  1.41325 <= 1.5708
+ok   4(a): eta <= 1/pi-1/4 for N>=50, Lambda>=5:  3.00942e-09 <= 0.0683099
+ok   4(a): pi/(2 pi n^2) <= 1:  0.0002 <= 1
+ok   4(a): 4/(2 pi n^2) <= 1, n>=49:  0.000265148 <= 1
+ok   4(b): 2 log 13 >= 5:  5 <= 5.1299
+ok   4(c): 2 log 26 >= 5:  5 <= 6.51619
+ok   4(b): supports, 2 delta <= pi:  0.153846 <= 3.14159
+ok   4(b) on [-1,1]: d^2/24 <= 1/6:  0.000246548 <= 0.166667
+ok   4(b) on [-1,1]: log 3 <= log(1/d):  1.09861 <= 2.56495
+ok   sharper form: 1+5400 pi+8 <= 17000:  16973.6 <= 17000
+ok   sharper form: 17.5*4*3.48 <= 245:  243.6 <= 245
+number of failures: 0
+
+== check_lemmas.py
+1. Lemma 2: max of log(LHS)-log(RHS) = -2.275 (must be <= 0)
+2. Lemma 1: max of log|P| on RI - log(5e^{-mu/2}) = -4.628 (must be <= 0)
+3. counting 3.4: max of (sum qb_k until the arc covers the circle)/(17000+7 loglog) = 0.9976 (must be <= 1)
+4. f=cos^{2j}(x/2): j, Lambda, S(Lambda), log(76/|E|), S/loglog(76/|E|)
+       10         5    0.907        3.058    0.811
+       10        50    3.205        5.443    1.891
+       10       500    5.507        27.94    1.654
+       10      5000    7.810        252.9    1.411
+       10     50000   10.113         2503    1.292
+       10    500000   12.415      2.5e+04    1.226
+       10   5000000   15.301      2.5e+05    1.231
+      100         5    0.270        2.646    0.278
+      100        50    1.332        3.058    1.192
+      100       500    3.573        5.443    2.109
+      100      5000    5.875        27.94    1.764
+      100     50000    8.178        252.9    1.478
+      100    500000   10.480         2503    1.339
+      100   5000000   13.367      2.5e+04    1.320
+     1000         5    0.083        2.539    0.089
+     1000        50    0.410        2.646    0.421
+     1000       500    1.408        3.058    1.259
+     1000      5000    3.639        5.443    2.147
+     1000     50000    5.941        27.94    1.784
+     1000    500000    8.244        252.9    1.490
+     1000   5000000   11.130         2503    1.422
+    10000         5    0.026        2.507    0.028
+    10000        50    0.129        2.539    0.139
+    10000       500    0.439        2.646    0.451
+    10000      5000    1.427        3.058    1.277
+    10000     50000    3.657        5.443    2.158
+    10000    500000    5.960        27.94    1.790
+    10000   5000000    8.846        252.9    1.599
+   largest S/loglog = 2.158 (Theorem 1 allows 3e5+123 loglog)
+
+== check_theorem2.py
+(a) lambda=5: n0=75 Lambda=inf S=0.0671 sum a_j=0.9587 (<=pi/2) count ok=True  max ratio in (4.1)=4.05e-09  N=None  max E_n bound/e^-lambda_n=9.71e-17  sup_(|x|>=pi/2)|f|=6.13e-16 (target 0.00e+00; rounding level 1e-16)  ||g||=3.794 (>=1/pi)
+(a) lambda=n^.5: n0=567 Lambda=inf S=0.0830 sum a_j=0.5618 (<=pi/2) count ok=True  max ratio in (4.1)=6.13e-40  N=None  max E_n bound/e^-lambda_n=3.42e-58  sup_(|x|>=pi/2)|f|=2.02e-15 (target 0.00e+00; rounding level 1e-16)  ||g||=15.656 (>=1/pi)
+(a) lambda=n^.5, finite Lambda: n0=567 Lambda=30 S=0.0507 sum a_j=0.3833 (<=pi/2) count ok=True  max ratio in (4.1)=6.42e-27  N=901  max E_n bound/e^-lambda_n=2.82e-49  sup_(|x|>=pi/2)|f|=1.47e-15 (target 9.36e-14; rounding level 1e-16)  ||g||=16.442 (>=1/pi)
+(a) lambda jumps to infinity at n=400: n0=120 Lambda=12 S=0.0594 sum a_j=0.7259 (<=pi/2) count ok=True  max ratio in (4.1)=6.01e-11  N=400  max E_n bound/e^-lambda_n=3.5e-19  sup_(|x|>=pi/2)|f|=7.85e-16 (target 6.14e-06; rounding level 1e-16)  ||g||=5.777 (>=1/pi)
+(a) N=n0 (lambda=inf from the start): n0=200 Lambda=9 S=0.0451 sum a_j=0.5083 (<=pi/2) count ok=True  max ratio in (4.1)=1.02e-11  N=200  max E_n bound/e^-lambda_n=0  sup_(|x|>=pi/2)|f|=8.53e-16 (target 1.23e-04; rounding level 1e-16)  ||g||=8.450 (>=1/pi)
+(b) S(infinity)>=log(2Y) and the interval version: ok
+
+== check_refinement.py
+beta=1: sums for log(1/kappa)=1,50,1e4,1e8,1e40,1e200: [16966.0, 16977.0, 16995.0, 17027.0, 17283.0, 18564.0]
+beta=0.1: sums for log(1/kappa)=1,50,1e4,1e8,1e40,1e200: [16964.8, 16965.8, 16967.6, 16970.8, 16996.5, 17124.5]
+beta=0.01: sums for log(1/kappa)=1,50,1e4,1e8,1e40,1e200: [16964.62, 16964.72, 16964.9, 16965.22, 16967.79, 16980.59]
+beta=0.001: sums for log(1/kappa)=1,50,1e4,1e8,1e40,1e200: [16964.6, 16964.61, 16964.63, 16964.66, 16964.92, 16966.2]
+max of sum/(17000+14 beta loglog) = 0.9979 (must be <=1)
+example lambda_n=beta n: S(Lambda)>=beta loglog(1/delta): ok

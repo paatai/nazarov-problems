@@ -1,0 +1,57 @@
+Curated by Paata Ivanisvili
+d=3
+   P  (0<=sigma<=1/g) verified: 566 boxes, smallest relative side 2.0e-03, 0s
+   NE (-s1<=sigma<0, rho<=he) verified: 70 boxes, smallest relative side 6.2e-02, 0s
+   NI (-s1<=sigma<0, rho>=he) verified: 26716 boxes, smallest relative side 1.2e-04, 7s
+   PL (-delta<=sigma<=-s1, unweighted) verified: 3682 boxes, smallest relative side 3.9e-03, 0s
+   NP+ (near region, 0<=sigma<=s0) verified: 4 boxes, smallest relative side 5.0e-01, 0s
+   NP- (near region, -s0<=sigma<=0) verified: 4 boxes, smallest relative side 5.0e-01, 0s
+d=3 far region: VERIFIED
+d=4
+   P  (0<=sigma<=1/g) verified: 426 boxes, smallest relative side 2.0e-03, 0s
+   NE (-s1<=sigma<0, rho<=he) verified: 78 boxes, smallest relative side 6.2e-02, 0s
+   NI (-s1<=sigma<0, rho>=he) verified: 26026 boxes, smallest relative side 1.2e-04, 7s
+   PL (-delta<=sigma<=-s1, unweighted) verified: 2728 boxes, smallest relative side 7.8e-03, 0s
+   NP+ (near region, 0<=sigma<=s0) verified: 4 boxes, smallest relative side 5.0e-01, 0s
+   NP- (near region, -s0<=sigma<=0) verified: 4 boxes, smallest relative side 5.0e-01, 0s
+d=4 far region: VERIFIED
+d=5
+   P  (0<=sigma<=1/g) verified: 456 boxes, smallest relative side 2.0e-03, 0s
+   NE (-s1<=sigma<0, rho<=he) verified: 106 boxes, smallest relative side 3.1e-02, 0s
+   NI (-s1<=sigma<0, rho>=he) verified: 28594 boxes, smallest relative side 2.4e-04, 10s
+   PL (-delta<=sigma<=-s1, unweighted) verified: 2556 boxes, smallest relative side 7.8e-03, 0s
+   NP+ (near region, 0<=sigma<=s0) verified: 4 boxes, smallest relative side 5.0e-01, 0s
+   NP- (near region, -s0<=sigma<=0) verified: 4 boxes, smallest relative side 5.0e-01, 0s
+d=5 far region: VERIFIED
+d=6
+   P  (0<=sigma<=1/g) verified: 464 boxes, smallest relative side 2.0e-03, 0s
+   NE (-s1<=sigma<0, rho<=he) verified: 138 boxes, smallest relative side 3.1e-02, 0s
+   NI (-s1<=sigma<0, rho>=he) verified: 32862 boxes, smallest relative side 2.4e-04, 15s
+   PL (-delta<=sigma<=-s1, unweighted) verified: 1838 boxes, smallest relative side 7.8e-03, 0s
+   NP+ (near region, 0<=sigma<=s0) verified: 4 boxes, smallest relative side 5.0e-01, 0s
+   NP- (near region, -s0<=sigma<=0) verified: 4 boxes, smallest relative side 5.0e-01, 0s
+d=6 far region: VERIFIED
+d=7
+   P  (0<=sigma<=1/g) verified: 482 boxes, smallest relative side 2.0e-03, 0s
+   NE (-s1<=sigma<0, rho<=he) verified: 170 boxes, smallest relative side 3.1e-02, 0s
+   NI (-s1<=sigma<0, rho>=he) verified: 38820 boxes, smallest relative side 2.4e-04, 23s
+   PL (-delta<=sigma<=-s1, unweighted) verified: 2592 boxes, smallest relative side 7.8e-03, 0s
+   NP+ (near region, 0<=sigma<=s0) verified: 4 boxes, smallest relative side 5.0e-01, 0s
+   NP- (near region, -s0<=sigma<=0) verified: 8 boxes, smallest relative side 2.5e-01, 0s
+d=7 far region: VERIFIED
+d=8
+   P  (0<=sigma<=1/g) verified: 490 boxes, smallest relative side 2.0e-03, 0s
+   NE (-s1<=sigma<0, rho<=he) verified: 214 boxes, smallest relative side 1.6e-02, 0s
+   NI (-s1<=sigma<0, rho>=he) verified: 53618 boxes, smallest relative side 1.2e-04, 30s
+   PL (-delta<=sigma<=-s1, unweighted) verified: 2192 boxes, smallest relative side 7.8e-03, 1s
+   NP+ (near region, 0<=sigma<=s0) verified: 4 boxes, smallest relative side 5.0e-01, 0s
+   NP- (near region, -s0<=sigma<=0) verified: 14 boxes, smallest relative side 2.5e-01, 0s
+d=8 far region: VERIFIED
+d=9
+   P  (0<=sigma<=1/g) verified: 676 boxes, smallest relative side 9.8e-04, 0s
+   NE (-s1<=sigma<0, rho<=he) verified: 76 boxes, smallest relative side 6.2e-02, 0s
+   NI (-s1<=sigma<0, rho>=he) verified: 30654 boxes, smallest relative side 1.2e-04, 20s
+   PL (-delta<=sigma<=-s1, unweighted) verified: 4608 boxes, smallest relative side 3.9e-03, 1s
+   NP+ (near region, 0<=sigma<=s0) verified: 4 boxes, smallest relative side 5.0e-01, 0s
+   NP- (near region, -s0<=sigma<=0) verified: 10 boxes, smallest relative side 2.5e-01, 0s
+d=9 far region: VERIFIED

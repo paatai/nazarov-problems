@@ -1,0 +1,8 @@
+cert_1_3_23-25.json    m = 2   E f^3 L f - lam E f^4 = 1.5813710724e+03   certificate side = 1.5813710724e+03   relative difference 2.9e-16
+cert_1_3_23-25.json    m = 3   E f^3 L f - lam E f^4 = 5.7871452885e+03   certificate side = 5.7871452885e+03   relative difference 3.1e-16
+cert_2_4_44-25.json    m = 2   E f^3 L f - lam E f^4 = 7.6229616022e+04   certificate side = 7.6229616022e+04   relative difference 1.9e-16
+cert_2_4_44-25.json    m = 3   E f^3 L f - lam E f^4 = 2.1136389867e+05   certificate side = 2.1136389867e+05   relative difference 5.5e-16
+cert_1_5_89-100.json   m = 2   E f^3 L f - lam E f^4 = 3.3244886875e+05   certificate side = 3.3244886875e+05   relative difference 5.3e-16
+cert_3_5_257-100.json  m = 2   E f^3 L f - lam E f^4 = 3.2380746637e+04   certificate side = 3.2380746637e+04   relative difference 1.1e-15
+cert_4_6_84-25.json    m = 2   E f^3 L f - lam E f^4 = 6.3780303027e+06   certificate side = 6.3780303027e+06   relative difference 2.2e-15
+cert_5_7_41-10.json    m = 2   E f^3 L f - lam E f^4 = 1.1139476254e+07   certificate side = 1.1139476254e+07   relative difference 1.7e-16

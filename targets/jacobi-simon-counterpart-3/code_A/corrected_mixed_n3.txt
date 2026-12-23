@@ -1,0 +1,12 @@
+H (gap at -1), lowest terms:
+  t^6: 18*(2*b*c**2 + e)**2
+  t^8: 6*(2*b*c**2 + e)*(8*b**3*c**2 - 2*b**2*e + 6*b*c**4 + 3*c**2*e)
+top edge E_+ - 2 :
+  t^2: -4*b**2
+  t^4: 16*b**2*c**2
+  t^6: 16*b*c**2*(b**3 - 2*b*c**2 - e)
+  t^8: 16*b*(3*b**5*c**2 - 28*b**3*c**4 - 7*b**2*c**2*e + 6*b*c**6 - b*e**2 + 3*c**4*e)/3
+bottom edge E_- + 2 :
+  t^6: 16*c**6/9
+  t^8: 16*c**4*(33*b**2*c**2 + 36*b*e + 10*c**4)/27
+with e = kappa b c^2: t^6 coefficient: 18*b**2*c**4*(kappa + 2)**2   roots kappa: [-2]

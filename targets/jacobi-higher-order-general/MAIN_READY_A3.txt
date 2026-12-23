@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+Target jacobi-higher-order-general (problem N149), constructor A, third result (A3). Time: 22 December 2026, 11:57 PT.
+Main result: constructor_A3.md (md5 d68995861563d503de4b7ddbcae9e5c9). Uses the audited constructor_A2.md; independent of constructor_A.md.
+
+Claims (complete proofs; black boxes: parts of constructor_A2.md listed in Section 2, Geronimus, truncation, Gagliardo-Nirenberg, Theorem 10(a) of the sheet):
+E. Circle: for alpha in l^6 (complex), any critical points with ANY multiplicities m_k: int W log w > -infinity iff prod (S-w_k)^{m_k} alpha in l^2 and prod_{m_k>=2} (S-w_k)^{m_k} alpha in l^4, iff Lukic's decomposition exists. So Lukic's modified conjecture holds on l^6; it fails on the intersection of all l^p, p > 6 (Theorem 10(a) of the sheet).
+F. Line: A >= 0, A(+-2) != 0, zeros of ANY multiplicities in (-2,2), all J with dj in l^6 (eigenvalues allowed): Lambda_A(J) < infinity iff b_A(S)(dj-Q(dj)) in l^2 and b_{>=2}(S)(dj-Q(dj)) in l^4, Q an explicit finite-range quadratic expression. For multiplicities <= 4, dj in l^6 is necessary (A2), so this is then a characterization without assumption.
+Not claimed: dj not in l^6 for multiplicity >= 6; zeros at +-2.
+
+Other files: SKETCH_A3.md, blind_statements_A3.md, blind_hints_A3.md, code_A3/ (evidence only).

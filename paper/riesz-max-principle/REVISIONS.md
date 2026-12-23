@@ -27,3 +27,17 @@
   removed.
 - Unchanged: the author line, the PDF metadata (Author "Curated by Paata Ivanisvili", empty Creator and Producer) and the
   acknowledgment.
+
+## Version 1.1 (00:27 PT, 22 December 2026): one passage on the state of two related questions
+
+Reason: the David–Semmes problem N046 is solved in the literature; N045 is solved in part; see `catalog/recheck/paper_credit_updates_C.md`.
+
+1. Section 1.1, end of the paragraph on the motivation. Inserted: `Since version~1 of this paper, progress on both extensions has been made without a maximum principle. For AD-regular measures and all integers $1<n<d-1$ the David--Semmes question is answered positively in an unrefereed preprint \cite[Theorem~1.3]{UR26}. The extension to noninteger $s$ to which the first quotation refers is proved in part in \cite{N045}. Neither result settles the maximum principle.`
+2. Acknowledgment.
+   - Old: the earlier acknowledgment line
+   - New: `The proofs in this paper were generated using Grok Bot using Grok Build.`
+3. Reference [N045]. Inserted: `\bibitem[N045]{N045} Curated by Paata Ivanisvili, \emph{Unboundedness of the $s$-Riesz transform of $s$-dimensional measures for non-integer $s\in(1,d-1)$}, problem sheet N045 (with proof) of a collection of open problems found in the papers of F.~Nazarov, December 2026.`
+4. Reference [UR26]. Inserted: `\bibitem[UR26]{UR26} \emph{Riesz transforms and uniform rectifiability in higher codimension}, preprint dated 24 September 2026, released 6 October 2026, \href{https://doi.org/10.83295/x64v-efgw}{doi:10.83295/x64v-efgw} (unrefereed; no human author is named; automated assistance disclosed by the authors).`
+5. Version line "Version 1.1, 22 December 2026" on the first page.
+
+md5: `main.tex` d45f5bf1b5b4b7c8e22a0d8bcdee7516, `main.pdf` 2b86d6793a4ac13b2aa06b28746adb2b. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.

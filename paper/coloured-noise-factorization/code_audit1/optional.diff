@@ -1,0 +1,164 @@
+--- a/main.tex	2026-12-22 13:23:38.301776513 +0000
++++ b/main.tex	2026-12-22 13:23:38.317776505 +0000
+@@ -138,6 +138,8 @@
+ Let $|\beta|\le\beta_1$ and $|\theta|\le\tau_1$. The limits $Z^{\infty,(\theta)}_{x,s}$ and $Z^{y,t,(\theta)}_{-\infty}$ exist in $L^2$ and have mean $1$. For $T\ge1$ the $L^2$ norms of $Z^{T,(\theta)}_{x,s}-Z^{\infty,(\theta)}_{x,s}$ and $\hat Z^{T,(\theta)}_{y,t}-Z^{y,t,(\theta)}_{-\infty}$ are at most $CT^{-\gamma/2}$, and the $L^2$ norms of $Z^{\infty,(\theta)}_{x,s}-Z^\infty_{x,s}$ and $Z^{y,t,(\theta)}_{-\infty}-Z^{y,t}_{-\infty}$ are at most $C|\theta|^\vartheta$.
+ \end{theorem}
+ 
++These limits are positive almost surely (Proposition~\ref{prop:pos}).
++
+ \begin{theorem}[Factorization]\label{thm:fact}
+ Let $|\beta|\le\beta_1$, $T=t-s\ge1$, $v=(y-x)/T$ and $|v-m|\le c_1$, where $m$ and $\theta(v)$ are as in Theorem~\textup{\ref{thm:mean}}.
+ \begin{itemize}
+@@ -153,11 +155,11 @@
+ 
+ For instance, the theorems hold for every stationary field that has an exponential moment and a finite range of dependence in space and time; then $q$ is arbitrary (Proposition~\ref{prop:F}(a)). If $q>d\ne4$, we can take $\gamma=\frac{d-2}2$. Then the exponent in \eqref{eq:main} is $\frac12\min\{\frac12,1-\sigma\}$ for $d=3$ and $\min\{\frac12,1-\sigma\}$ for $d\ge5$. We did not try to find the best exponents.
+ 
+-Theorem~\ref{thm:fact} differs from \eqref{eq:hknn} in two points. In general the first change is necessary; for the second one we show that in general the drift is not $0$.
++Theorem~\ref{thm:fact} differs from \eqref{eq:hknn} in two points. In general both changes are necessary.
+ 
+ (i) \emph{The mean.} For fields correlated in time $\la Z^{y,t}_{x,s}\ra$ is in general not a multiple of the heat kernel, not even asymptotically and for $|y-x|=O(\sqrt{t-s})$, and for $|y-x|\gg(t-s)^{3/4}$ it is not close to any Gaussian kernel. The Gaussian field with covariance $e^{-|t|}e^{-|x|^2/2}$ is an example (Proposition~\ref{prop:nec}(b), (c)). In the range $|y-x-mT|=o(T^{2/3})$, $T=t-s$, one can replace $\la Z^{y,t}_{x,s}\ra$ by the Gaussian kernel $a(0)\,e^{\lambda(0)T}\,\gG_{T\Sigma}(y-x-mT)$ of Theorem~\ref{thm:mean}(c), and the error still tends to $0$ in $L^1$.
+ 
+-(ii) \emph{The drift.} In general $m\ne0$ (Proposition~\ref{prop:nec}(a)). As $m\to0$ for $\beta\to0$, part (a) of the theorem covers all end points with $|y-x|\le c_1(t-s)/2$ if $\beta$ is small. So for $m\ne0$ and $|y-x|\le(t-s)^\sigma$ the formula holds with the two limits tilted by $\theta(v)$, $v=(y-x)/(t-s)$.
++(ii) \emph{The drift.} In general $m\ne0$, and there are fields for which the formula with the two untilted limits is false for $y=x$ (Proposition~\ref{prop:nec}(a), (d)). As $m\to0$ for $\beta\to0$, part (a) of the theorem covers all end points with $|y-x|\le c_1(t-s)/2$ if $\beta$ is small. So for $m\ne0$ and $|y-x|\le(t-s)^\sigma$ the formula holds with the two limits tilted by $\theta(v)$, $v=(y-x)/(t-s)$.
+ 
+ The condition $q>2$ is natural. For Gaussian noise that is white in time, with a non-negative spatial covariance of exact order $|x|^{-q}$, weak disorder holds for small $\beta$ if $d\ge3$ and $q>2$, but for no $\beta\ne0$ if $q<2$ (Lacoin \cite[Theorem~1.2]{Lac11}).
+ 
+@@ -175,7 +177,7 @@
+ Hence, if $\delta^{y,t}_{x,s}=Z^{y,t}_{x,s}/p_{t-s}(y-x)-Z^\infty_{x,s}Z^{y,t}_{-\infty}$, then for every $b<\sqrt{\lambda_1}$ the mean $\la|\delta^{y,t}_{x,s}|\ra$ tends to $\infty$ exponentially fast as $t-s\to\infty$, uniformly for $|y-x|\le b(t-s)$.
+ \end{theorem}
+ 
+-For $\beta<\bL$ the formula holds in $L^1$ with a polynomial rate \cite{CNN22,CF26}. For all $\beta<\beta_c$ it holds, with a polynomial rate in $L^1$, if the two infinite limits are replaced by the functions $Z^{\sqrt T}_{x,s}$ and $\hat Z^{\sqrt T}_{y,t}$, $T=t-s$ \cite[Theorem~3]{GS26}; so $\delta^{y,t}_{x,s}\to0$ in probability for $|y-x|\le(t-s)^\sigma$, $\sigma<1$. The reason for the failure in $L^1$ is that both infinite limits depend on the noise in the whole time interval $(s,t)$. Remark~\ref{rem:lattice} contains the same statement for the lattice model \eqref{eq:lattice}. So $\alpha_d\lambda_\beta<1$ in \eqref{eq:hknn} cannot be replaced by weak disorder. For the lattice model it is known that the $L^2$ threshold is strictly smaller than the critical value (Birkner and Sun \cite{BS10} for $d\ge4$, Berger and Toninelli \cite{BT10} for $d=3$; see \cite[Theorem~B]{JL24}). For the model \eqref{eq:white} this is expected \cite[Section~1.2]{CNN22}; we do not prove it.
++For $\beta<\bL$ the formula holds in $L^1$ with a polynomial rate \cite{CNN22,CF26}. If $\bL<\beta_c$, then for $\beta=\bL$ it still holds in $L^1$ if $d\ge4$, but not if $d=3$ (Proposition~\ref{prop:threshold}). For all $\beta<\beta_c$ it holds, with a polynomial rate in $L^1$, if the two infinite limits are replaced by the functions $Z^{\sqrt T}_{x,s}$ and $\hat Z^{\sqrt T}_{y,t}$, $T=t-s$ \cite[Theorem~3]{GS26}; so $\delta^{y,t}_{x,s}\to0$ in probability for $|y-x|\le(t-s)^\sigma$, $\sigma<1$. The reason for the failure in $L^1$ is that both infinite limits depend on the noise in the whole time interval $(s,t)$. Remark~\ref{rem:lattice} contains the same statement for the lattice model \eqref{eq:lattice}. So $\alpha_d\lambda_\beta<1$ in \eqref{eq:hknn} cannot be replaced by weak disorder. For the lattice model it is known that the $L^2$ threshold is strictly smaller than the critical value (Birkner and Sun \cite{BS10} for $d\ge4$, Berger and Toninelli \cite{BT10} for $d=3$; see \cite[Theorem~B]{JL24}). For the model \eqref{eq:white} this is expected \cite[Section~1.2]{CNN22}; we do not prove it.
+ 
+ \subsection{What was known}\label{ss:known}
+ \emph{Independent environments.} For the lattice model see the beginning of this introduction; beyond the $L^2$ region the factorization, with factors on disjoint time windows, was first proved by Junk \cite[Corollary~1.6]{Ju25}, for $\sigma<\frac34$ and if the point-to-line functions are bounded in $L^p$ for some $p>1+\frac2d$. For $\|x-y\|=O(\sqrt{t-s})$ and all $\beta$ in the weak disorder region, including the critical value, it is due to Junk and Lacoin \cite{JL26}. For continuous time and discrete space, and noise that is white in time, Hurth, Khanin and Navarro Lameda \cite[Theorem~2.4]{HKN26b} proved the formula for every $\sigma<1$ and small $\beta$. In the fully continuous setting Kifer \cite[Theorem~6.1]{Kif} treated the diffusive scale for noise that is independent on disjoint time intervals. For the model \eqref{eq:white} Comets, Cosco and Mukherjee \cite[Lemma~2.3]{CCM20} proved the factorization at the diffusive scale, and Cosco, Nakajima and Nakashima \cite[Theorem~B.1]{CNN22} proved it with a polynomial rate for $\sigma<\frac34$, both in the whole $L^2$ region. In \cite[Remark~B.2]{CNN22} the range $|y-x|=o(t-s)$ is stated; this range, with rates for every $\sigma<1$, is treated in \cite{CF26}. For noise that is white in time, with a smooth spatial covariance that decays exactly like $|x|^{-\kappa}$, $2<\kappa<d$, Gerolla, Hairer and Li \cite[Theorem~1.5]{GHL26} proved the formula with the two infinite limits in every $L^p$, $p<\infty$, if $\beta$ is small depending on $p$. Their error is at most of order $T^{-\mu}(1+T^{-1/2}|y-x|)$ with $T=t-s\ge1$ and $\mu=\frac12-\frac1\kappa$; so it tends to $0$ with a polynomial rate for $|y-x|\le T^\sigma$, $\sigma<1-\frac1\kappa$. For Brownian polymers in a Poisson environment Vargas \cite[Theorem~2.9]{Var06} proved the factorization at the diffusive scale in the $L^2$ region; with factors on disjoint time windows, the unrefereed preprint \cite[Theorem~1.3]{Sh26} states it for $|y-x|=o(t-s)$ in the whole region of weak disorder. In all these models $\la Z^{y,t}_{x,s}\ra$ is the transition kernel of the free path. In \cite{CF26} the noise is invariant in law under the shears $(r,w)\mapsto(r,w+ru)$, so that every end point can be moved to $y=x$. For fields that are correlated in time both properties fail in general.
+@@ -198,10 +200,10 @@
+ \emph{Factorization.} Let $X=Z^{y,t}_{x,s}/\la Z^{y,t}_{x,s}\ra$, and let $Y$ be the product of the two point-to-line functions, tilted by $\theta(v)$, on the first and on the last third of the time interval. We expand $\la(X-Y)^2\ra$. Interactions far from both ends contribute $O(T^{-\gamma})$. In all other terms there is a long gap in the middle in which the two paths do not interact. The factors of a path of $X$ and of a path of $Y$ in this gap are nearly equal by the local limit theorem, and the expansion contains the product of two such differences, one for each path. This gives $\la(X-Y)^2\ra\le CT^{-\vartheta}$. The tilt takes the place of the shear invariance: it changes the weight of a path by a function of its end points only. A similar computation removes the tilt.
+ 
+ \subsection{What remains open}
+-For fields correlated in time we do not treat: all $\beta$ in the $L^2$ region, or weak disorder with factors on finite time windows; fields that are not Gaussian, have an infinite range in time and satisfy only a mixing condition; decay in time like a power. We do not know whether the limits in Theorem~\ref{thm:limits} are positive almost surely. For the model \eqref{eq:white} the case $\beta=\bL$ is open.
++For fields correlated in time we do not treat: all $\beta$ in the $L^2$ region, or weak disorder with factors on finite time windows; fields that are not Gaussian, have an infinite range in time and satisfy only a mixing condition; decay in time like a power. For the model \eqref{eq:white} we do not know whether $\bL<\beta_c$.
+ 
+ \subsection*{Organization}
+-Section~\ref{sec:prelim} contains preliminaries and Section~\ref{sec:exp} the expansion in time. Theorem~\ref{thm:mean} is proved in Section~\ref{sec:one}. Sums over interacting clusters are estimated in Section~\ref{sec:two}. Theorem~\ref{thm:limits} is proved in Sections~\ref{sec:lim} and~\ref{sec:tilt}, and Theorem~\ref{thm:fact} in Sections~\ref{sec:fact} and~\ref{sec:tilt}. Section~\ref{sec:ex} contains the examples, and Section~\ref{sec:fail} the proof of Theorem~\ref{thm:fail}.
++Section~\ref{sec:prelim} contains preliminaries and Section~\ref{sec:exp} the expansion in time. Theorem~\ref{thm:mean} is proved in Section~\ref{sec:one}. Sums over interacting clusters are estimated in Section~\ref{sec:two}. Theorem~\ref{thm:limits} is proved in Sections~\ref{sec:lim} and~\ref{sec:tilt}, and Theorem~\ref{thm:fact} in Sections~\ref{sec:fact} and~\ref{sec:tilt}. Section~\ref{sec:ex} contains the examples, and Section~\ref{sec:fail} the proof of Theorem~\ref{thm:fail} and the case $\beta=\bL$.
+ 
+ \section{Preliminaries}\label{sec:prelim}
+ 
+@@ -543,6 +545,26 @@
+ \end{equation}
+ The function $\hat Z^{T,(\theta)}_{y,t}$ is $Z^{T,(-\theta)}_{y,-t}$ for the field $\xi(-t,x)$. The assumptions of the three classes are symmetric in time, so this field belongs to the same class. This gives the statements for $\hat Z^{T,(\theta)}_{y,t}$. The last statement of Theorem~\ref{thm:limits} is proved in Section~\ref{sec:tilt}.
+ 
++\begin{proposition}[Positivity]\label{prop:pos}
++For $|\beta|\le\beta_1$ and $|\theta|\le\tau_1$ the limits $Z^{\infty,(\theta)}_{x,s}$ and $Z^{y,t,(\theta)}_{-\infty}$ are positive almost surely.
++\end{proposition}
++
++\begin{proof}
++By time reversal it is enough to treat $Z_{x,s}:=Z^{\infty,(\theta)}_{x,s}$. The constant in \eqref{eq:tail} does not depend on $x$. So for every finite measure $\nu$ on $\R^d$ the convergence holds in $L^2$ of the product of $\nu$ and the probability space, and we can choose $Z_{x,s}$ jointly measurable in $x$ and the random parameter.
++
++\emph{Step 1.} By the Markov property of Brownian motion we have, for large $T$, almost surely
++\[
++Z^{T,(\theta)}_{x,s}=\frac{F_\theta(T-1)}{F_\theta(T)}\int e^{\theta\cdot(z-x)}\,Z^{z,s+1}_{x,s}\,Z^{T-1,(\theta)}_{z,s+1}\,dz .
++\]
++By \eqref{eq:mom} and Minkowski's inequality $\|Z^{z,s+1}_{x,s}\|_2\le C\,p_1(z-x)$, and $F_\theta(T-1)/F_\theta(T)\to e^{-\lambda(\theta)}$ by \eqref{eq:transform}. So by \eqref{eq:tail} and the Cauchy--Schwarz inequality we can let $T\to\infty$ in $L^1$ and get
++\begin{equation}\label{eq:cocycle}
++Z_{x,s}=e^{-\lambda(\theta)}\int e^{\theta\cdot(z-x)}\,Z^{z,s+1}_{x,s}\,Z_{z,s+1}\,dz\qquad\text{almost surely.}
++\end{equation}
++By Fubini's theorem it holds almost surely that, for almost every $z$, $\int_s^{s+1}|\xi(r,B_r)|\,dr<\infty$ for almost every path of the Brownian bridge from $(x,s)$ to $(z,s+1)$, and then $Z^{z,s+1}_{x,s}>0$. Let $E_s$ be the event that $Z_{z,s}=0$ for almost every $z$. By \eqref{eq:cocycle}, $\{Z_{x,s}=0\}$ and $E_{s+1}$ are equal up to a null set, for every $x$. So $E_s=E_{s+1}$ up to a null set, again by Fubini's theorem. Hence all events $E_{s+k}$, $k\in\N$, are equal up to null sets, and $\{Z_{x,s}=0\}$ has the same probability $\mathsf p$ as $E_s$.
++
++\emph{Step 2.} The event $E_{s+k}$ arises from $E_s$ if the field (in class (M) the sequence $(\xi_i)$) is shifted in time by $k$. Let $\kappa>0$. There is a continuous function $f$ with $0\le f\le1$ of finitely many values of the field (in class (M) of finitely many values of $\xi_0,\dots,\xi_M$ for some $M$) such that $\la|\one_{E_s}-f|\ra\le\kappa$. Let $f_k$ be the same function of the field shifted by $k$. Then $\la|\one_{E_s}-f_k|\ra=\la|\one_{E_{s+k}}-f_k|\ra\le\kappa$, and so $|\mathsf p-\la ff_k\ra|\le2\kappa$. Moreover $\la ff_k\ra\to\la f\ra^2$ as $k\to\infty$: in the classes (F) and (M) $f$ and $f_k$ are independent for large $k$, and in class (G) the covariances between the Gaussian variables in $f$ and those in $f_k$ tend to $0$. It follows that $|\mathsf p-\mathsf p^2|\le4\kappa$ for every $\kappa>0$. So $\mathsf p\in\{0,1\}$, and $\mathsf p=0$ because $\la Z_{x,s}\ra=1$.
++\end{proof}
++
+ \section{Factorization with tilted limits}\label{sec:fact}
+ 
+ In this section we prove Theorem~\ref{thm:fact}(a). Let $\theta=\theta(v)$; then $v_\theta=v$ and $y-x=vT$. For bounded $T$ the left side of the inequality is at most $1+\|Z^{\infty,(\theta)}_{x,s}\|_2\|Z^{y,t,(\theta)}_{-\infty}\|_2\le C$. So let $T=t-s=Nh$ be large, with $N=\lfloor T/h_0\rfloor$. Let
+@@ -702,6 +724,8 @@
+ \textup{(b)} There are no numbers $c_T>0$ such that $\bigl\la\bigl|Z^{y,T}_{0,0}/(c_Tp_T(y))-Z^\infty_{0,0}Z^{y,T}_{-\infty}\bigr|\bigr\ra\to0$ as $T\to\infty$, both for $y=0$ and for some $y=y_T$ with $|y_T|=\sqrt T$.
+ 
+ \textup{(c)} Let $\sigma>\frac34$. There are no numbers $c_T>0$ and positive definite matrices $M_T$ such that $\la Z^{y,T}_{0,0}\ra=(1+o(1))\,c_T\,\gG_{M_T}(y)$ as $T\to\infty$, uniformly for $|y|\le T^\sigma$.
++
++\textup{(d)} Let $0<|w|\le1$, and let $\beta\ne0$ be small, depending on $w$. For the field $\xi_w$ there are no numbers $c_T>0$ such that $\bigl\la\bigl|c_T^{-1}Z^{0,T}_{0,0}-Z^\infty_{0,0}Z^{0,T}_{-\infty}\bigr|\bigr\ra\to0$ as $T\to\infty$.
+ \end{proposition}
+ 
+ \begin{proof}
+@@ -722,6 +746,22 @@
+ \tfrac12\,y\cdot\bigl(M_T^{-1}-T^{-1}\Sigma^{-1}\bigr)y+T^{-3}\Lambda_4(\Sigma^{-1}y)\to0\qquad\text{uniformly for }|y|\le T^\sigma .
+ \]
+ Let $e$ be a unit vector, let $\mathsf A_T$ and $\mathsf B_T=T^{4\sigma-3}\Lambda_4(\Sigma^{-1}e)$ be the two terms for $y=T^\sigma e$. For $y=\frac12T^\sigma e$ the two terms are $\frac14\mathsf A_T$ and $\frac1{16}\mathsf B_T$. So $\mathsf A_T+\mathsf B_T\to0$ and $\frac14\mathsf A_T+\frac1{16}\mathsf B_T\to0$, hence $\mathsf B_T\to0$. But $\mathsf B_T\to\infty$, a contradiction.
++
++(d) By (a) we have $m\ne0$, and $|m|\le c_1$ if $\beta$ is small. Let $\theta_0=\theta(0)$. So $\nabla\lambda(\theta_0)=0$ and $\theta_0\ne0$. Let $\mathsf F_1=Z^{\infty,(\theta_0)}_{0,0}$, $\mathsf F_2=Z^\infty_{0,0}$, $\mathsf G_1^T=Z^{0,T,(\theta_0)}_{-\infty}$ and $\mathsf G_2^T=Z^{0,T}_{-\infty}$.
++
++\emph{Step 1.} Suppose that there are such numbers $c_T$. By Theorem~\ref{thm:fact}(a) with $v=0$ we have $\la|\varrho_T\mathsf F_1\mathsf G_1^T-\mathsf F_2\mathsf G_2^T|\ra\to0$, where $\varrho_T=\la Z^{0,T}_{0,0}\ra/c_T$. The variable $\mathsf G_i^T$ is $\mathsf G_i^0$ for the field shifted in time by $T$, and the covariance of the Gaussian field $\xi_w$ tends to $0$ in time. So $\la Y\mathsf G_i^T\ra\to\la Y\ra\la\mathsf G_i^0\ra=\la Y\ra$ as $T\to\infty$ for all $Y\in L^2$. We use this for $Y=Y'\mathsf F_i$ with a bounded random variable $Y'$. For $Y'=1$ we get $\varrho_T\to1$, and then $\la Y'\mathsf F_1\ra=\la Y'\mathsf F_2\ra$ for all bounded $Y'$. Hence $\mathsf F_1=\mathsf F_2$ almost surely. We show that this is not true.
++
++\emph{Step 2.} For $\theta\in\{0,\theta_0\}$ let $\mathsf Q^\theta_T$ be the probability measure on the paths $\omega$ on $[0,T]$ with $\omega_0=0$ whose density with respect to the law of Brownian motion is proportional to $e^{\theta\cdot\omega_T}\la W_{[0,T]}(\omega)\ra$. We claim that for $0<r\le T$ and $|\sigma|\le\tau_1$
++\begin{equation}\label{eq:pathmoment}
++\int e^{\sigma\cdot\omega_r}\,d\mathsf Q^\theta_T(\omega)\le C\,e^{(\lambda(\theta+\sigma)-\lambda(\theta))r}\le C\,e^{\sigma\cdot v_\theta r+|\sigma|^2r},\qquad v_\theta=\nabla\lambda(\theta).
++\end{equation}
++Let $T=Nh$, and let $r$ belong to the closure of block $k$. By \eqref{eq:id1} $\la W_{[0,T]}(\omega)\ra$ is the sum of $A[(-\infty,k-1];\omega]\,A[[k+1,\infty);\omega]$ and of the numbers $A[(-\infty,\min J-1];\omega]\,\varphi_J(\omega)\,A[[\max J+1,\infty);\omega]$ for the intervals $J\ni k$. We multiply by $e^{\theta\cdot\omega_T+\sigma\cdot\omega_r}$ and integrate. The factors $A$ are estimated by Lemma~\ref{lem:gen}, for $\theta+\sigma$ before the time $r$ and for $\theta$ after it. For the blocks of $J$, and for the block $k$ in the first term, we use \eqref{eq:phi} and $\sE e^{\theta'\cdot B_t}=e^{|\theta'|^2t/2}\le e^{(\lambda(\theta')+\eps)t}$. So the term with $J$ is at most $Ce^{-c_2|J|/2}e^{\lambda(\theta+\sigma)r+\lambda(\theta)(T-r)}$, and there are at most $|J|$ intervals $J\ni k$ of a given length. As $F_\theta(T)\ge ce^{\lambda(\theta)T}$, the first inequality follows. The second one holds because $\nabla^2\lambda\le2$. By Chebyshev's inequality $\mathsf Q^\theta_T(|\omega_r-v_\theta r|\ge\eta r)\le Ce^{-c\eta^2r}$ for $0<\eta\le1$.
++
++\emph{Step 3.} For $u\ge1$ let $\mathsf D_u=\{x:|x-mu|\le\frac12|m|u\}$ and $\Xi_u=\int_{\mathsf D_u}\xi_w(u,x)\,dx$. As the field is Gaussian, $\la W_{[0,T]}(\omega)\,\xi_w(u,x)\ra$ is the product of $\beta\la W_{[0,T]}(\omega)\ra$ and the integral over $r\in[0,T]$ of the covariance of $\xi_w(r,\omega_r)$ and $\xi_w(u,x)$. So
++\[
++\la Z^{T,(\theta)}_{0,0}\,\Xi_u\ra=\beta\int_0^Te^{-|u-r|}\int\Bigl(\int_{\mathsf D_u}e^{-|x-\omega_r-(u-r)w|^2/2}\,dx\Bigr)d\mathsf Q^\theta_T(\omega)\,dr .
++\]
++The integral over $\mathsf D_u$ is at most $(2\pi)^{d/2}$. Let first $T\to\infty$ and then $u\to\infty$. The $r$ with $|r-u|>\sqrt u$ do not contribute to the limit, and by Step~2 we may assume that $|\omega_r-v_\theta r|\le\eta r$ with an arbitrarily small $\eta>0$. For $\theta=0$ we have $v_\theta=m$, and then the integral over $\mathsf D_u$ tends to $(2\pi)^{d/2}$; so $\la\mathsf F_2\,\Xi_u\ra\to2\beta(2\pi)^{d/2}$. For $\theta=\theta_0$ we have $v_\theta=0$, and then it tends to $0$; so $\la\mathsf F_1\,\Xi_u\ra\to0$. Hence $\mathsf F_1\ne\mathsf F_2$ with positive probability.
+ \end{proof}
+ 
+ \section{Failure in \texorpdfstring{$L^1$}{L1} beyond the \texorpdfstring{$L^2$}{L2} region}\label{sec:fail}
+@@ -785,6 +825,57 @@
+ 
+ The proof uses only that $\beta>\bL$ and that the family $(Z^T_{0,0})_{T>0}$ is uniformly integrable.
+ 
++\begin{proposition}[The $L^2$ threshold]\label{prop:threshold}
++Let $\beta=\bL$ in the model \eqref{eq:white}, suppose that $\bL<\beta_c$, and let $\delta^{y,t}_{x,s}$ be as in Theorem~\textup{\ref{thm:fail}}.
++\begin{itemize}
++\item[(a)] If $d\ge4$, then $\la|\delta^{y,t}_{x,s}|\ra\to0$ as $t-s\to\infty$, uniformly in every range $|y-x|=o(t-s)$.
++\item[(b)] If $d=3$, then for every $A<\infty$ there are $c>0$ and $T_0$ such that $\la|\delta^{y,t}_{x,s}|\ra\ge c$ if $t-s\ge T_0$ and $|y-x|\le A\sqrt{t-s}$.
++\end{itemize}
++\end{proposition}
++
++\begin{proof}
++We may assume $x=0$, $s=0$. We use the notation of the last proof, now with $\gamma=\bL^2$. Let $R(z)=0$ for $|z|>\varrho$.
++
++\emph{Step 1: $\gamma\|\mathsf K\|=1$.} By Step~3 of the last proof the series \eqref{eq:series} converges if $\gamma'\|\mathsf K\|<1$. The operator $\mathsf K$ is compact and non-negative, and its kernel is positive on $\{R>0\}^2$. So $\|\mathsf K\|$ is a simple eigenvalue with a normalized eigenfunction $u_0$ that is positive almost everywhere on $\{R>0\}$ and $0$ elsewhere. With $k_0$ as in \eqref{eq:series}, $\int\mathsf K^{k_0}(\sqrt R\,g)\cdot\mathsf K^{k-1-k_0}\sqrt R$ is $\|\mathsf K\|^{k-1-k_0}$ times a number that tends to $\int\mathsf K^{k_0}(\sqrt R\,g)\,u_0\cdot\int\sqrt R\,u_0>0$ as $k\to\infty$. So the series diverges if $\gamma'\|\mathsf K\|\ge1$. By \eqref{eq:ZT2} this means $\bL^2=1/\|\mathsf K\|$.
++
++\emph{Step 2: the resolvent.} For $0<\lambda\le\frac12$ let $g_\lambda$ be the kernel of $(\lambda-\Delta)^{-1}$ and $\mathsf K_\lambda=\sqrt R\,(\lambda-\Delta)^{-1}\sqrt R$. For $|x|\le2\varrho$
++\begin{equation}\label{eq:gl}
++g(x)-g_\lambda(x)=\int_0^\infty(1-e^{-\lambda r})\,p_{2r}(x)\,dr\ge c\int_1^\infty\min\{\lambda r,1\}\,r^{-d/2}\,dr\ge c\,\varsigma(\lambda),
++\end{equation}
++where $\varsigma(\lambda)=\lambda^{1/2}$ for $d=3$, $\varsigma(\lambda)=\lambda\log\frac1\lambda$ for $d=4$ and $\varsigma(\lambda)=\lambda$ for $d\ge5$. As $\lambda\to0$, $\int_{|x|\le2\varrho}(g-g_\lambda)\,dx\to0$ by dominated convergence, so $\|\mathsf K-\mathsf K_\lambda\|\to0$ by Schur's test. Let $\kappa_\lambda=\|\mathsf K_\lambda\|$, and let $u_\lambda\ge0$ be a normalized eigenfunction of $\mathsf K_\lambda$ for the eigenvalue $\kappa_\lambda$. Then $u_\lambda\to u_0$ in $L^2$, so $\int\sqrt R\,u_\lambda\ge c$ for small $\lambda$, and by \eqref{eq:gl}
++\[
++\|\mathsf K\|\ge\la u_\lambda,\mathsf Ku_\lambda\ra_{L^2}\ge\kappa_\lambda+c\,\varsigma(\lambda)\Bigl(\int\sqrt R\,u_\lambda\Bigr)^2,\qquad\text{so that}\quad1-\gamma\kappa_\lambda\ge c\,\varsigma(\lambda).
++\]
++As $\|\sqrt R\,(-\Delta)^{-1/2}\|^2=\|\mathsf K\|=1/\gamma$, \eqref{eq:hardy} holds, and the spectrum of $\mathsf H$ is contained in $(-\infty,0]$. The resolvent identity gives $\sqrt R(\lambda-\mathsf H)^{-1}\sqrt R=\mathsf K_\lambda(1-\gamma\mathsf K_\lambda)^{-1}$. Let $\mathsf S(t)=\int_0^t\la R,e^{r\mathsf H}R\ra_{L^2}\,dr$; the integrand is non-negative. Then
++\begin{equation}\label{eq:laplace}
++e^{-1}\,\mathsf S(1/\lambda)\le\int_0^\infty e^{-\lambda r}\la R,e^{r\mathsf H}R\ra_{L^2}\,dr=\bigl\la\sqrt R,\mathsf K_\lambda(1-\gamma\mathsf K_\lambda)^{-1}\sqrt R\bigr\ra_{L^2}\le\frac C{1-\gamma\kappa_\lambda}\le\frac C{\varsigma(\lambda)} .
++\end{equation}
++So for large $t$ we have $\mathsf S(t)\le Ct^{1/2}$ if $d=3$, $\mathsf S(t)\le Ct/\log t$ if $d=4$, and $\mathsf S(t)\le Ct$ if $d\ge5$.
++
++\emph{Step 3: the mean of the product.} As $\bL<\beta_c$, \eqref{eq:prodmean} holds. For bounded functions $f$ we have $e^{\int_0^tf}=1+\int_0^tf+\iint_{r_1<r_2}f(r_1)\,e^{\int_{r_1}^{r_2}f}f(r_2)$. We take $f(r)=\gamma R(X_r-Y_r)$ and the mean. The variable $X_r-Y_r$ has the density $z\mapsto p_t(y+z)$. Let $r_1<r_2$ and $r=r_2-r_1$. The difference of $X_{r_2}-Y_{r_2}$ and $X_{r_1}-Y_{r_1}$ and the arithmetic mean of these two variables are independent, with the covariance matrices $2r\Id$ and $(t-\frac r2)\Id$, and the second one has the mean $-y$. Given the two variables, $X-Y$ is on $[r_1,r_2]$ a Brownian bridge with covariance matrix $2\Id$. So, as in \eqref{eq:qt},
++\begin{multline}\label{eq:threshold}
++\la Z^\infty_{0,0}Z^{y,t}_{-\infty}\ra=1+\gamma t\int R(z)\,p_t(y+z)\,dz\\
+++\gamma^2\int_0^t(t-r)\iint R(z)\,q_r(z,z')\,R(z')\,p_{t-r/2}\Bigl(y+\frac{z+z'}2\Bigr)\,dz\,dz'\,dr .
++\end{multline}
++As $p_{t-r/2}\le(\pi t)^{-d/2}$ for $r\le t$, we get $0\le\la Z^\infty_{0,0}Z^{y,t}_{-\infty}\ra-1\le Ct^{1-d/2}(1+\mathsf S(t))$ for all $y$. For $d\ge4$ the right side tends to $0$ as $t\to\infty$, by Step~2.
++
++(a) Let $\Pi=Z^\infty_{0,0}Z^{y,t}_{-\infty}$ and $\Pi_t=Z^{\sqrt t}_{0,0}\hat Z^{\sqrt t}_{y,t}$. By \cite[Theorem~3]{GS26} $\la|Z^{y,t}_{0,0}/p_t(y)-\Pi_t|\ra\to0$ uniformly for $|y|=o(t)$. The laws of the pairs $(Z^{\sqrt t}_{0,0},Z^\infty_{0,0})$ and $(\hat Z^{\sqrt t}_{y,t},Z^{y,t}_{-\infty})$ do not depend on $y$, and the martingales converge in $L^1$. So $\Pi_t-\Pi\to0$ in probability as $t\to\infty$, uniformly in $y$. The two factors of $\Pi_t$ are independent for $t\ge4$, so all variables $\Pi_t$ together are uniformly integrable. As $0\le(\Pi_t-\Pi)_+\le\Pi_t$, it follows that $\la(\Pi_t-\Pi)_+\ra\to0$, and
++\[
++\la|\Pi-\Pi_t|\ra=\la\Pi\ra-\la\Pi_t\ra+2\la(\Pi_t-\Pi)_+\ra=\la\Pi\ra-1+2\la(\Pi_t-\Pi)_+\ra\to0
++\]
++uniformly in $y$, by Step~3.
++
++(b) Let $d=3$. Then $g(x)-g_\lambda(x)=(1-e^{-\sqrt\lambda|x|})/(4\pi|x|)\le\sqrt\lambda$, so
++\[
++1-\gamma\kappa_\lambda\le\gamma\bigl(\|\mathsf K\|-\la u_0,\mathsf K_\lambda u_0\ra_{L^2}\bigr)=\gamma\la u_0,(\mathsf K-\mathsf K_\lambda)u_0\ra_{L^2}\le C\sqrt\lambda .
++\]
++The middle part of \eqref{eq:laplace} is at least $\kappa_\lambda(1-\gamma\kappa_\lambda)^{-1}\bigl(\int\sqrt R\,u_\lambda\bigr)^2\ge c_3\lambda^{-1/2}$ for small $\lambda$. It is also equal to $\lambda\int_0^\infty e^{-\lambda r}\mathsf S(r)\,dr$. As $\mathsf S(r)\le C(1+r)^{1/2}$ for all $r$, the part of this integral over $r\ge M/\lambda$ contributes at most $C'e^{-M/2}\lambda^{-1/2}$, and the other part contributes at most $\mathsf S(M/\lambda)$. We choose $M$ with $C'e^{-M/2}\le\frac12c_3$ and see that $\mathsf S(t)\ge c\,t^{1/2}$ for large $t$. If $|y|\le A\sqrt t$, $|z|,|z'|\le\varrho$ and $r\le\frac t2$, then $p_{t-r/2}(y+\frac{z+z'}2)\ge c\,t^{-3/2}$ with $c$ depending on $A$. So by \eqref{eq:threshold}
++\[
++\la|\delta^{y,t}_{0,0}|\ra\ge\la Z^\infty_{0,0}Z^{y,t}_{-\infty}\ra-1\ge\gamma^2\,\frac t2\,c\,t^{-3/2}\,\mathsf S\Bigl(\frac t2\Bigr)\ge c>0
++\]
++for large $t$.
++\end{proof}
++
+ \begin{remark}[the lattice model]\label{rem:lattice}
+ Consider \eqref{eq:lattice} with $\alpha_d\lambda_\beta>1$, and suppose that the point-to-line functions are uniformly integrable. \emph{Then $\la|\delta^{x,s+2n}_{x,s}|\ra\to\infty$ exponentially fast as $n\to\infty$.} As in Step~1, $\la Z^\infty_{x,s}Z^{y,t}_{-\infty}\ra$ is the mean of the product of $\sum_zZ^{z,t}_{x,s}$ and $\sum_zZ^{y,t}_{z,s}$. Both sums are at least $Z^{y,t}_{x,s}$, so $\la Z^\infty_{x,s}Z^{y,t}_{-\infty}\ra\ge\mathsf a_{t-s}(y-x)$ with $\mathsf a_n(z)=\la(Z^{x+z,s+n}_{x,s})^2\ra$. For two independent walks $S,S'$ with $S_0=S'_0=0$
+ \[

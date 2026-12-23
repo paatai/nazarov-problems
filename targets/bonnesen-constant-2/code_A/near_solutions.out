@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+
+J=   6 lambda=   100: V/pi in [0.691, 1.233] at 60 random u, in [0.051, 1.864] at critical u
+J=  18 lambda=   200: V/pi in [0.841, 1.226] at 60 random u, in [0.681, 1.422] at critical u
+J=  54 lambda=   400: V/pi in [0.836, 1.126] at 60 random u, in [0.823, 1.259] at critical u
+J= 162 lambda=   800: V/pi in [0.860, 1.136] at 60 random u, in [0.869, 1.141] at critical u

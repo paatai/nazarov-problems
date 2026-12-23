@@ -1,0 +1,5 @@
+4 mean of the integrand -0.469554098327   sum of the forms -0.469554098327
+5 mean of the integrand 2.998475435617   sum of the forms 2.998475435617
+6 mean of the integrand 2.416006414546   sum of the forms 2.416006414546
+7 mean of the integrand 1.094628097657   sum of the forms 1.094628097657
+8 mean of the integrand 2.574775826945   sum of the forms 2.574775826945

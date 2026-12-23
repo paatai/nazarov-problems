@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+constructor_A2.md (Theorems 4, 5, 6): if both s and d-s are large (s>=62 and d-s>=36, or s>=32 and d-s>=60), the only decomposition of p_s into positive semi-definite three-point kernels is the trivial one; so no sequence of positive pairs has s -> infinity and d-s -> infinity. Exact dual certificates for (31,91), (61,97), (101,202): code_A2/verify_dual.py (standard library, about 4 minutes on a loaded machine).
+Files: constructor_A2.md, blind_statements_A2.md, blind_hints_A2.md, code_A2/.
+Time: Tue Dec 22 03:03:45 AM PST 2026
+md5 of constructor_A2.md: 7dfffb7b1eceac96108353e47723d468

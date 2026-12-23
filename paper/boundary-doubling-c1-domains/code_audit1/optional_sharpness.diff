@@ -1,0 +1,175 @@
+--- a/main.tex
++++ b/main.tex
+@@ -52,7 +52,7 @@
+ \keywords{Harmonic function, doubling index, unique continuation at the boundary, $C^1$ domain, Lipschitz domain, Dini condition, frequency function}
+ 
+ \begin{abstract}
+-Let $h$ be a nonzero harmonic function in a domain $\Omega\subset\mathbb R^d$ that vanishes continuously on an open piece of the boundary. If the boundary is of class $C^{1,\mathrm{Dini}}$, the doubling index of $h$ over balls centred on this piece is uniformly bounded. Logunov, Malinnikova, Nadirashvili and Nazarov remarked that they did not know whether this is still true for Lipschitz domains. We show that it is not, in any dimension $d\ge3$: there are $C^1$ domains, with arbitrarily small Lipschitz constant, and harmonic functions vanishing on the boundary whose doubling index at a boundary point tends to infinity at small scales. The function vanishes to infinite order there, so strong unique continuation at boundary points fails for $C^1$ domains. On the other hand, the Dini condition is not necessary. In a $C^1$ domain whose normal has modulus of continuity $\omega$, the doubling index at a boundary point is either bounded or larger than $c/\omega(Cr)-C$ at all small scales $r$, and it is uniformly bounded if $\omega(r)\log(1/r)$ is smaller than an absolute constant for small $r$. Finally, in every $C^1$ domain the set of boundary points near which $h$ changes sign has Minkowski dimension at most $d-2$. This set contains all points with unbounded doubling index. The bound answers a question of Gallegos for $C^1$ domains.
++Let $h$ be a nonzero harmonic function in a domain $\Omega\subset\mathbb R^d$ that vanishes continuously on an open piece of the boundary. If the boundary is of class $C^{1,\mathrm{Dini}}$, the doubling index of $h$ over balls centred on this piece is uniformly bounded. Logunov, Malinnikova, Nadirashvili and Nazarov remarked that they did not know whether this is still true for Lipschitz domains. We show that it is not, in any dimension $d\ge3$: there are $C^1$ domains, with arbitrarily small Lipschitz constant, and harmonic functions vanishing on the boundary whose doubling index at a boundary point tends to infinity at small scales. The function vanishes to infinite order there, so strong unique continuation at boundary points fails for $C^1$ domains. On the other hand, the Dini condition is not necessary. In a $C^1$ domain whose normal has modulus of continuity $\omega$, the doubling index at a boundary point is either bounded or larger than $c/\omega(Cr)-C$ at all small scales $r$, and it is uniformly bounded if $\omega(r)\log(1/r)$ is smaller than an absolute constant for small $r$. Finally, in every $C^1$ domain the set of boundary points near which $h$ changes sign has Minkowski dimension at most $d-2$. This set contains all points with unbounded doubling index. The bound answers a question of Gallegos for $C^1$ domains. It fails for Lipschitz domains with a small constant, and in $C^1$ domains this set need not have $\sigma$-finite $(d-2)$-dimensional measure.
+ \end{abstract}
+ 
+ \maketitle
+@@ -130,7 +130,19 @@
+ Let $f\in C^1$. Every $p\in\partial\Omega\cap B_{1/4}$ with $\limsup_{r\to0}N_h(p,r)=\infty$ belongs to $\cZ(h)$. So the set of these points has upper Minkowski dimension at most $d-2$.
+ \end{corollary}
+ 
+-By translation, scaling and a finite covering, the bounds of Theorem~\ref{thm:dim} hold as well for the points of any compact subset of $\partial\Omega\cap B_1$; this is the form of the question in \cite{Ga}. The function $h=y_1y_d$ in a half-space shows that the bound in Theorem~\ref{thm:dim}(a) is sharp. As far as we know, Theorems~\ref{thm:main}, \ref{thm:dich}, \ref{thm:bdd} and~\ref{thm:dim} are new.
++By translation, scaling and a finite covering, the bounds of Theorem~\ref{thm:dim} hold as well for the points of any compact subset of $\partial\Omega\cap B_1$; this is the form of the question in \cite{Ga}. The function $h=y_1y_d$ in a half-space shows that the bound in Theorem~\ref{thm:dim}(a) is sharp. For $d\ge3$ much more is true.
++
++\begin{theorem}\label{thm:sharp}
++Let $d\ge3$ and $\tau>0$.
++
++\textup{(a)} There are a Lipschitz function $f$ with $\Lip f\le\tau$ and a function $h$ as in Theorem~\textup{\ref{thm:dim}} such that the Hausdorff dimension of $\cZ(h)$ is larger than $d-2$.
++
++\textup{(b)} There are a function $f\in C^1$ with $\Lip f\le\tau$ and a function $h$ as in Theorem~\textup{\ref{thm:dim}} such that $\cZ(h)$ does not have $\sigma$-finite $(d-2)$-dimensional Hausdorff measure. In particular, $\cZ(h)$ is not countably $(d-2)$-rectifiable.
++\end{theorem}
++
++So the number $\eps$ in Theorem~\ref{thm:dim}(b) cannot be omitted. This answers two more questions of Gallegos \cite[Further questions]{Ga}: in Lipschitz domains with a small constant the dimension of $\cZ(h)$ can be larger than $d-2$, and already in $C^1$ domains $\cZ(h)$ need not be rectifiable. In $C^{1,\mathrm{Dini}}$ domains the set is rectifiable and has finite $(d-2)$-dimensional measure \cite{KZ1}.
++
++As far as we know, Theorems~\ref{thm:main}, \ref{thm:dich}, \ref{thm:bdd}, \ref{thm:dim} and~\ref{thm:sharp} are new.
+ 
+ \subsection{What was known}
+ Bounded doubling at the boundary is known for $C^{1,\mathrm{Dini}}$ domains (Adolfsson and Escauriaza \cite{AE}, Kukavica and Nystr\"om \cite{KN}, Banerjee and Garofalo \cite{BG}) and for convex domains (Adolfsson, Escauriaza and Kenig \cite{AEK}). For quasiconvex Lipschitz domains, a class that contains all $C^1$ domains and all convex domains, Zhu and Zhuge \cite{ZZ} proved almost monotonicity of the doubling index, and they note that it is bounded if the modulus in their one-sided condition is of Dini type. Kriventsov and Li \cite[Theorem~1.3]{KL} proved that at a conical boundary point the doubling index has a limit, which is either one of the values of homogeneous solutions in the tangent cone or $+\infty$, and they noted that their theorem does not exclude the second case. Theorem~\ref{thm:main} shows that it occurs, with a half-space as the tangent cone. In Step~1 of their proof they show, by compactness, that the index cannot pass a value which is not attained by homogeneous solutions, below a scale that depends on this value and on the domain. Lemma~\ref{l:nocross} below is a quantitative version for flat boundary points, uniform in the degree.
+@@ -152,8 +164,10 @@
+ 
+ For Theorem~\ref{thm:dim} consider a set $E$ of boundary points at which the doubling index has nearly the same large value $2n\log2$ on a long range of scales. After a normalization $|h(x)|\le|x-w|^ne^{o(n)}$ for all $w\in E$, and for $q\in E$ and every large $\rho$ there is a point $x_*$ with $|x_*-q|=\rho$ and $|h(x_*)|\ge\rho^ne^{-o(n)}$. So $q$ is almost the point of $E$ nearest to $x_*$. If the projection of $q$ to $\R^{d-1}$ lies well inside the convex hull of the projection of $E$, then $x_*$ must lie almost vertically above $q$, far from the boundary, and near $x_*$ the function $h$ is concentrated near the vertical axis in all horizontal directions. This is impossible for a harmonic function that grows like $|x-q|^n$ in the vertical direction, by a Carleman inequality. So $E$ lies near the boundary of a convex set in $\R^{d-1}$, a set of dimension $d-2$. As the doubling index is almost monotone, it is nearly constant on long ranges of scales at most scales, and a counting argument gives the theorem.
+ 
++For Theorem~\ref{thm:sharp} let $d=3$ and suppose that near a boundary point the boundary is flat and $\cZ(h)$ is a smooth curve. At a small scale $s$ this curve is almost straight. We put a row of bumps of height $\eps s$ on the boundary, along the curve, on one side of it and at distance about $s$ from it. This bends the curve with slopes of order $\eps$, so its length grows by a factor $1+c\eps^2$. Near the new curve the boundary is still flat, and we repeat the step at a much smaller scale. The bumps of different steps have disjoint supports, so the Lipschitz constant does not grow. With a fixed $\eps$ we get a set of dimension larger than $1$, and with $\eps_k\to0$, $\sum\eps_k^2=\infty$, a $C^1$ boundary and a set of infinite length.
++
+ \subsection{Open questions}
+-What is the optimal condition on $\omega$ for $d\ge3$? By Corollary~\ref{cor:log} the modulus $c/\log(1/r)$ is safe if $c$ is small. The proof of Theorem~\ref{thm:main} gives no rate for the modulus of continuity of $\nabla f$, and we do not know any explicit modulus for which the doubling index can be unbounded, for instance $C/\log(1/r)$ with a large $C$; see also Remark~\ref{rem:W}. What is the largest possible dimension of the set of boundary points with unbounded doubling index in a $C^1$ domain? By Corollary~\ref{cor:bad} and Remark~\ref{rem:set} it lies between $d-3$ and $d-2$. Is the bound $d-2$ in Theorem~\ref{thm:dim} true for Lipschitz domains with a fixed small constant? Is the $(d-2)$-dimensional measure of $\cZ(h)$ finite for $C^1$ domains?
++What is the optimal condition on $\omega$ for $d\ge3$? By Corollary~\ref{cor:log} the modulus $c/\log(1/r)$ is safe if $c$ is small. The proof of Theorem~\ref{thm:main} gives no rate for the modulus of continuity of $\nabla f$, and we do not know any explicit modulus for which the doubling index can be unbounded, for instance $C/\log(1/r)$ with a large $C$; see also Remark~\ref{rem:W}. What is the largest possible dimension of the set of boundary points with unbounded doubling index in a $C^1$ domain? By Corollary~\ref{cor:bad} and Remark~\ref{rem:set} it lies between $d-3$ and $d-2$. For which moduli $\omega$ is the $(d-2)$-dimensional measure of $\cZ(h)$ finite? The Dini condition is sufficient \cite{KZ1}, and by Theorem~\ref{thm:sharp}(b) the condition $\omega(0+)=0$ is not.
+ 
+ \subsection*{Acknowledgments}
+ The proofs in this paper were generated using Grok Bot using Grok Build.
+@@ -883,6 +897,130 @@
+ By the maximum principle the closure of every nodal domain of the function $h$ constructed in Section~\ref{s:proof} contains a point of the unit sphere with $h\ne0$. So $h$ has at most as many nodal domains as $u_{X_1}^{\pi/2}$ has on the hemisphere, namely $j_1+1$, although it vanishes to infinite order at the origin. In the plane a bound for the number of nodal domains gives a bound for the order of vanishing.
+ \end{remark}
+ 
++\section{Sharpness of Theorem~\ref{thm:dim}}\label{s:sharp}
++
++In this section we prove Theorem~\ref{thm:sharp}. Until the last paragraph $d=3$. We identify $\R^2$ with $\R^2\times\{0\}$ and write $N_\varrho(\gamma)=\{y'\in\R^2:\operatorname{dist}(y',\gamma)<\varrho\}$. $C\ge1$ and $c>0$ denote absolute constants, which may change from line to line. For a Lipschitz function $F\ge0$ on $\R^2$ with $\Lip F\le\frac12$ and $F(y')=0$ for $|y'|\ge\frac14$ we define $\Omega_F$ and $S_F$ as in the introduction, also if $F(0)\ne0$, and we let $h_F\in C(\overline{\Omega_F})$ be the harmonic function in $\Omega_F$ with $h_F=0$ on $\overline{S_F}$ and $h_F=h_*$ on $\partial\Omega_F\cap\{|y|=1\}$, where
++\[
++h_*(y)=y_3\bigl(\tfrac1{64}-|y'|^2+\tfrac23y_3^2\bigr).
++\]
++The polynomial $h_*$ is harmonic, so $h_F=h_*$ for $F=0$. If $0\le F\le\hat F$, then $\Omega_{\hat F}\subset\Omega_F$.
++
++\subsection{A periodic model}
++Let $\chi_1\in C_c^\infty((1,2))$ and $\chi_2\in C_c^\infty((0,1))$ be nonnegative with $\chi_1\not\equiv0$ and $\int\chi_2(t)e^{-2\pi it}dt\ne0$. Let $\phi(z_1,z_2)=\chi_1(z_1)\sum_{j\in\Z}\chi_2(z_2-j)$ and $D_\eps=\{z\in\R^3:z_3>\eps\phi(z_1,z_2)\}$.
++
++\begin{lemma}\label{l:model}
++There are absolute constants $\eps_0,c_0\in(0,1)$ such that the following holds for $0<\eps\le\eps_0$. There is exactly one bounded function $v_\eps\in C(\overline{D_\eps})$ that is harmonic in $D_\eps$ and equal to $-z_1z_3$ on $\partial D_\eps$, and $|v_\eps|\le C\eps$. The function $w_\eps=v_\eps/z_3$ extends to a real-analytic function on $\{|z_1|<1\}$, even in $z_3$ and $1$-periodic in $z_2$, and $|\partial^\alpha w_\eps|\le C\eps\le\frac1{20}$ for $|z_1|\le\frac34$ and $|\alpha|\le3$. The zeros of $z_1+w_\eps(z_1,z_2,0)$ with $|z_1|\le\frac34$ form a graph $z_1=\eta_\eps(z_2)$, where $|\eta_\eps|+|\eta_\eps'|\le\frac14$ and $\int_0^1(1+\eta_\eps'^2)^{1/2}dt\ge1+3c_0\eps^2$.
++\end{lemma}
++\begin{proof}
++On $\partial D_\eps$ we have $|z_1z_3|\le C\eps$. Existence follows by exhaustion. As $D_\eps\subset\{z_3>0\}$, a bounded harmonic function in $D_\eps$ with boundary values $0$ vanishes (Phragm\'en--Lindel\"of). So $v_\eps$ is unique, $1$-periodic in $z_2$ and bounded by $C\eps$. In $\{|z_1|<1\}$ the boundary is the plane $z_3=0$, and $v_\eps=0$ there. So $v_\eps$ extends by odd reflection to a harmonic function in the slab $\{|z_1|<1\}$, and $w_\eps(z)=\int_0^1\partial_3v_\eps(z_1,z_2,tz_3)\,dt$. This proves the statements on $w_\eps$. Let $v_0$ be the bounded harmonic function in $\{z_3>0\}$ with the boundary values $-z_1\phi$. Its derivatives are bounded. So $|v_\eps-\eps v_0|\le C\eps^2$ on $\partial D_\eps$ and hence in $D_\eps$, and $|\partial^\alpha(w_\eps-\eps v_0/z_3)|\le C\eps^2$ for $|z_1|\le\frac34$, $|\alpha|\le3$. By Poisson's formula
++\[
++u_0(z_2):=-\partial_3v_0(0,z_2,0)=\frac1{2\pi}\int_{\R^2}\frac{x_1\,\phi(x)}{(x_1^2+(z_2-x_2)^2)^{3/2}}\,dx .
++\]
++Since $\int_\R e^{-i\xi t}x_1(x_1^2+t^2)^{-3/2}dt=2|\xi|K_1(|\xi|x_1)>0$ for $x_1>0$, $\xi\ne0$, with the Bessel function $K_1$, the first Fourier coefficient of the periodic function $u_0$ is not zero. So $u_0$ is not constant. By the implicit function theorem $\eta_\eps$ exists for small $\eps$ and $\eta_\eps=\eps u_0+O(\eps^2)$ in $C^1$. Hence $\int_0^1(1+\eta_\eps'^2)^{1/2}\ge1+\frac12\eps^2\int_0^1u_0'^2-C\eps^3$, and the last claim holds with $c_0=\frac18\int_0^1u_0'^2$ if $\eps_0$ is small.
++\end{proof}
++
++\subsection{States}
++\begin{definition}
++A \emph{state} is a triple $(F,\gamma,\rho)$ with the following properties; $h=h_F$ and $\nabla'$ is the gradient in $y'$.
++\begin{itemize}
++\item[(S1)] $F\in C^\infty(\R^2)$, $F\ge0$, $\Lip F\le\frac12$ and $F(y')=0$ for $|y'|\ge\frac14$; $\gamma\subset\{|y'|<\frac3{16}\}$ is a closed Jordan curve of class $C^\infty$, $0<\rho\le\frac18$ and $F=0$ on $N_\rho(\gamma)$. So for $p\in\gamma$ the function $h$ extends by odd reflection to a harmonic function in $B(p,\rho)$, and $W=h/y_3$ extends to a real-analytic function in $B(p,\rho)$ that is even in $y_3$.
++\item[(S2)] For $p\in\gamma$ we have $W(p)=0$, $a(p):=\nabla'W(p)\ne0$ and $|D^2W|\le|a(p)|/\rho$ in $B(p,\frac\rho2)$.
++\item[(S3)] $|a(q)|\le2|a(p)|(1+|p-q|/\rho)^{1/2}$ for $p,q\in\gamma$.
++\item[(S4)] $\operatorname{length}(\gamma\cap B(p,r))\le10\,r\,(r/\rho)^{1/4}$ for $p\in\gamma$ and $r\ge\rho$.
++\end{itemize}
++\end{definition}
++
++For example, $(0,\{|y'|=\frac18\},\frac18)$ is a state; here $h=h_*$, $a(p)=-2p$ and $|D^2W|\le2$.
++
++Let $(F,\gamma,\rho)$ be a state. As $W$ is even in $y_3$, (S2) gives for $p\in\gamma$ and $|y-p|<\frac\rho2$
++\begin{equation}\label{eq:Wlin}
++|W(y)-a(p)\cdot(y'-p)|\le\frac{|a(p)|}{2\rho}|y-p|^2,\qquad|\nabla W(y)-(a(p),0)|\le\frac{|a(p)|}\rho|y-p| .
++\end{equation}
++So the zeros of $W$ in the plane disc of radius $\frac\rho4$ about $p$ form one arc, a graph over the tangent line of $\gamma$ at $p$ with slope at most $\frac13$, and $\gamma\cap B(p,\frac\rho4)$ is this arc. Let $\gamma(\sigma)$, $\sigma\in\R/\ell\Z$, be a parametrization by arclength. The vector $\nu=a/|a|$ is a unit normal of $\gamma$. Differentiating $W(\gamma(\sigma))=0$ twice we see that the curvature of $\gamma$ is at most $\frac1\rho$. So $\ell\ge2\pi\rho$, and $X(\sigma,n)=\gamma(\sigma)+n\,\nu(\gamma(\sigma))$ is a diffeomorphism of $(\R/\ell\Z)\times(-\frac\rho{16},\frac\rho{16})$ onto $N_{\rho/16}(\gamma)$.
++
++\subsection{One step}
++Let $(F,\gamma,\rho)$ be a state, $0<\eps\le\eps_0$ and $s=\ell/N\le\frac\rho{64}$ with an integer $N$. Put
++\[
++g(X(\sigma,n))=\eps s\,\phi\bigl(\tfrac ns,\tfrac\sigma s\bigr)\ \text{ for }|n|<\tfrac\rho{16},\qquad g=0\ \text{ elsewhere},\qquad\hat F=F+g .
++\]
++As $\phi$ is $1$-periodic in the second variable, $g$ is well defined and smooth. It is supported in $\{X(\sigma,n):s\le n\le2s\}$, where $F=0$, and $|\nabla g|\le C_3\eps$ with an absolute constant $C_3$. We decrease $\eps_0$ such that $C_3\eps_0\le\frac12$ and $\eps_0\sup\phi\le\frac12$. Then
++\begin{equation}\label{eq:gradF}
++|\nabla\hat F|\le\max(|\nabla F|,C_3\eps),\qquad0\le g\le\tfrac s2 .
++\end{equation}
++Let $\hat h=h_{\hat F}$, let $\beta(X(\sigma,n))=|a(\gamma(\sigma))|$ for $|n|\le3s$ and $\beta=0$ elsewhere, and let $P[\beta](y)=\frac1{2\pi}\int_{\R^2}y_3\,\beta(x)(|y'-x|^2+y_3^2)^{-3/2}dx$ be the Poisson integral. We claim that
++\begin{equation}\label{eq:vP}
++|\hat h-h|\le C\eps s^2P[\beta]\ \text{ in }\Omega_{\hat F},\qquad P[\beta](y)\le C|a(p)|\ \text{ for }p\in\gamma,\ |y-p|\le\tfrac\rho8,\ y_3>0 .
++\end{equation}
++The function $\hat h-h$ is harmonic in $\Omega_{\hat F}$, and its boundary values are $0$ except at the points $y=(y',g(y'))$ with $g(y')>0$, where they are $-h(y)$. Let $y$ be such a point, $y'=X(\sigma,n)$ and $q=\gamma(\sigma)$. By \eqref{eq:Wlin}, $|h(y)|=g(y')|W(y)|\le C\eps s^2|a(q)|$. In the disc of radius $s$ about $y'$ we have $\beta\ge\frac12|a(q)|$, again by \eqref{eq:Wlin}, and $0<y_3\le\frac s2$; so $P[\beta](y)\ge c|a(q)|$. The first part of \eqref{eq:vP} follows by the maximum principle. For the second part note that $\beta\le2|a(p)|$ in the disc of radius $\frac\rho4$ about $p$. By (S3) and (S4), for $j\ge0$ we have $\beta(x)\le C2^{j/2}|a(p)|$ if $2^{j-2}\rho\le|x-p|<2^{j-1}\rho$, and the part of this ring where $\beta\ne0$ has area at most $Cs\,2^j\rho\,2^{j/4}$. So the contribution of $|x-p|\ge\frac\rho4$ to $P[\beta](y)$ is at most $C|a(p)|\,y_3\sum_{j\ge0}(2^j\rho)^{-3}2^{j/2}s2^{5j/4}\rho\le C|a(p)|$.
++
++For $p=\gamma(\sigma_0)$ let $R_p$ be the orthogonal map with $R_pe_1=\nu(p)$, $R_pe_2=\gamma'(\sigma_0)$ and $R_pe_3=e_3$, and let $\hat W=\hat h/y_3$.
++
++\begin{lemma}\label{l:near}
++For $\eps\in(0,\eps_0]$ and $\delta>0$ there is $\Lambda$ such that for every state, every $s\le\rho/\Lambda$ as above and every $p=\gamma(\sigma_0)$
++\[
++\hat W(p+sR_pz)=s|a(p)|\bigl(z_1+w_\eps(z+\tfrac{\sigma_0}se_2)+e(z)\bigr),\qquad|\partial^\alpha e|\le\delta\quad(|\alpha|\le2),
++\]
++for $|z_1|\le\frac34$, $|z_2|\le3$, $|z_3|\le\frac12$.
++\end{lemma}
++\begin{proof}
++If this is false, there are states $(F_i,\gamma_i,\rho_i)$, numbers $s_i\le\rho_i/i$ and points $p_i=\gamma_i(\sigma_i)$ for which it fails with the given $\eps$ and $\delta$. Let $U_i(z)=h_i(p_i+s_iR_{p_i}z)/(s_i^2|a_i(p_i)|)$, define $\hat U_i$ in the same way with $\hat h_i$, and let $v_i=\hat U_i-U_i$. We may assume that $\sigma_i/s_i$ converges modulo $1$ to some $t_0$. By \eqref{eq:Wlin}, $U_i\to z_1z_3$ in $C^1$ on compact subsets of $\{z_3\ge0\}$. By \eqref{eq:vP}, $|v_i|\le C\eps$ on every compact set if $i$ is large. The curvature of $\gamma_i$ is at most $1/\rho_i$. So $s_i^{-1}R_{p_i}^{-1}(X_i(\sigma_i+s_i\zeta,s_in)-p_i)\to(n,\zeta)$ in $C^1$ on compact sets, and in the coordinates $z$ the boundary of $\Omega_{\hat F_i}$ is locally the graph of a function that converges uniformly on compact sets to $\eps\phi(z_1,z_2+t_0)$, with bounded gradients. The boundary values of $v_i$ on this graph are those of $-U_i$. By the uniform exterior cone condition the $v_i$ are equicontinuous on compact sets. So a subsequence converges locally uniformly to a bounded function that is harmonic above the graph of $\eps\phi(z_1,z_2+t_0)$ and equal to $-z_1z_3$ on it. By Lemma~\ref{l:model} the limit is $v_\eps(z+t_0e_2)$. Hence $\hat U_i\to z_1z_3+v_\eps(z+t_0e_2)$ locally uniformly. For large $i$ we have $\hat F_i=0$ at the points that correspond to $|z_1|<\frac78$, $|z_2|<4$. So $\hat U_i$ extends to $\{|z_1|<\frac78,|z_2|<4,|z_3|<1\}$ by odd reflection, the convergence holds there with all derivatives, and division by $z_3$ gives a contradiction.
++\end{proof}
++
++\begin{lemma}\label{l:newstate}
++For every $\eps\in(0,\eps_0]$ there is $\Lambda(\eps)\ge\frac1{c_0\eps^2}$ such that the following holds for every state $(F,\gamma,\rho)$ and every $s=\ell/N\le\rho/\Lambda(\eps)$. The zeros of $\hat W$ in $N_{3s/4}(\gamma)$ form a closed Jordan curve $\hat\gamma$. With $\hat a=\nabla'\hat W$ there is a homeomorphism $T:\gamma\to\hat\gamma$ such that for $p\in\gamma$ and $\sigma_0\in\R$
++\begin{equation}\label{eq:T}
++|T(p)-p|\le\tfrac s4,\qquad|\hat a(T(p))|\le2|a(p)|,\qquad\operatorname{length}T(\gamma([\sigma_0,\sigma_0+s]))\ge(1+2c_0\eps^2)s .
++\end{equation}
++If $\hat\gamma\subset\{|y'|<\frac3{16}\}$, then $(\hat F,\hat\gamma,\frac s2)$ is a state.
++\end{lemma}
++\begin{proof}
++Let $s\le\rho/\Lambda$, where $\Lambda$ is the number of Lemma~\ref{l:near} for a small $\delta\le\frac1{100}$; below, $\delta$ is taken small and $\Lambda$ large, depending on $\eps$. Let $p=\gamma(\sigma_0)$ and use the coordinates $z$ of Lemma~\ref{l:near}. In the region considered there, $\partial_{z_1}\hat W/(s|a(p)|)$ lies between $\frac9{10}$ and $\frac{11}{10}$. The normal of $\gamma$ at $p$ is the $z_1$-axis. So there is exactly one zero $T(p)$ of $\hat W$ on it with $|z_1|\le\frac34$, and $|T(p)-p|\le\frac s4$. As $X$ is a diffeomorphism, the zeros of $\hat W$ in $N_{3s/4}(\gamma)$ form a closed Jordan curve $\hat\gamma$, a graph over $\gamma$ in the coordinates $(\sigma,n)$, which is smooth by the implicit function theorem. For $|z_2|\le2$ it is a graph $z_1=\hat\eta(z_2)$, and $\hat\eta$ is as close as we want to $\eta_\eps(\,\cdot+\frac{\sigma_0}s)$ in $C^1$ if $\delta$ is small. The curvature of $\gamma$ is at most $\frac1\rho\le\frac1{\Lambda s}$. So if also $\Lambda$ is large, then the map $\zeta\mapsto T(\gamma(\sigma_0+s\zeta))$, $|\zeta|\le1$, is in the coordinates $z$ close in $C^1$ to $\zeta\mapsto(\eta_\eps(\zeta+\frac{\sigma_0}s),\zeta)$. By Lemma~\ref{l:model} this gives the third part of \eqref{eq:T} and
++\begin{equation}\label{eq:Tlip}
++\operatorname{length}T(I)\le\tfrac{11}{10}\operatorname{length}I\quad\text{for every arc }I\subset\gamma .
++\end{equation}
++Moreover $\frac9{10}|a(p)|\le|\hat a(\hat p)|\le\frac{11}{10}|a(p)|$ for $\hat p=T(p)$, and more generally $|\hat a(\hat q)|\le\frac{11}{10}|a(p)|$ if $\hat q\in\hat\gamma$ lies in the region of Lemma~\ref{l:near}.
++
++Now we check that $(\hat F,\hat\gamma,\frac s2)$ is a state. (S1) holds because $N_{s/2}(\hat\gamma)\subset N_{3s/4}(\gamma)$, where $F=g=0$. (S2) holds because $|D^2\hat W|\le s^{-1}|a(p)|\le2s^{-1}|\hat a(\hat p)|$ in $B(\hat p,\frac s4)$, by Lemma~\ref{l:near} and the bounds for $w_\eps$. For (S3) let $p,q\in\gamma$, $\hat p=T(p)$ and $\hat q=T(q)$. If $|p-q|\le2s$, then $|\hat a(\hat q)|\le\frac{11}{10}|a(p)|\le2|\hat a(\hat p)|$. If $|p-q|>2s$, then $|\hat p-\hat q|\ge\frac34|p-q|$, and (S3) for $\gamma$ gives
++\[
++|\hat a(\hat q)|\le\tfrac{11}9\cdot2|\hat a(\hat p)|\Bigl(1+\frac{|p-q|}\rho\Bigr)^{1/2}\le2|\hat a(\hat p)|\Bigl(1+\frac{|\hat p-\hat q|}{s/2}\Bigr)^{1/2} .
++\]
++For (S4) let $r\ge\frac s2$. By \eqref{eq:T} and \eqref{eq:Tlip}, $\operatorname{length}(\hat\gamma\cap B(\hat p,r))\le\frac{11}{10}\operatorname{length}(\gamma\cap B(p,2r))$. If $2r<\frac\rho4$, then $\gamma\cap B(p,2r)$ is a graph with slope at most $\frac13$, so we get at most $10r$. If $2r\ge\frac\rho4$, then (S4) for $\gamma$ and the radius $8r$ gives at most $88\,r(8r/\rho)^{1/4}\le10\,r(2r/s)^{1/4}$ if $\Lambda$ is larger than an absolute constant.
++\end{proof}
++
++\subsection{Proof of Theorem~\ref{thm:sharp}}
++Let $\eps_0\ge\eps_1\ge\eps_2\ge\dots>0$ with $C_3\eps_1\le\tau$. In (a) let $\eps_k=\eps_1$ for all $k$; in (b) let $\eps_k\to0$ and $\sum\eps_k^2=\infty$. Put $\Lambda_k=\max_{j\le k}\Lambda(\eps_j)$, where $\Lambda(\cdot)$ is the function of Lemma~\ref{l:newstate}; we may assume that $\Lambda_1$ is larger than any given absolute constant. Let $(F_0,\gamma_0,\rho_0)=(0,\{|y'|=\frac18\},\frac18)$. We apply Lemma~\ref{l:newstate} again and again, in step $k+1$ with $\eps=\eps_{k+1}$ and
++\[
++s=s_{k+1}=\ell_k/N_{k+1},\qquad\frac{\rho_k}{2\Lambda_{k+1}}\le s_{k+1}\le\frac{\rho_k}{\Lambda_{k+1}} ,
++\]
++where $\ell_k\ge2\pi\rho_k$ is the length of $\gamma_k$. We obtain states $(F_k,\gamma_k,\rho_k)$ with $\rho_k=\frac{s_k}2$ for $k\ge1$, maps $T_{k+1}:\gamma_k\to\gamma_{k+1}$, and $g_{k+1}=F_{k+1}-F_k$, $h_k=h_{F_k}$, $W_k$, $a_k$. For $m>k$ the composition of $T_{k+1},\dots,T_m$ moves the points of $\gamma_k$ by at most $\frac14\sum_{j>k}s_j\le\frac12s_{k+1}$. So all curves lie in $\{|y'|<\frac3{16}\}$, and the procedure does not stop. The maps $T_k\circ\dots\circ T_1$ converge uniformly on $\gamma_0$. Let $\Gamma$ be the image of the limit, a compact set. Each point of $\Gamma$ has distance at most $\frac12s_{k+1}$ from $\gamma_k$, and conversely.
++
++\emph{The domain.} Let $F=\lim F_k=\sum_kg_k$. The function $g_{k+1}$ is supported in $N_{3s_{k+1}}(\gamma_k)$, and $F_k=0$ on $N_{\rho_k}(\gamma_k)$. So the sets $\{g_k\ne0\}$ are disjoint, $F$ is smooth off $\Gamma$, $F=0$ on $\Gamma$, and by \eqref{eq:gradF}, $|\nabla F_m|\le C_3\eps_{k+1}$ on $N_{\rho_k}(\gamma_k)$ for all $m\ge k$. Hence $\Lip F\le C_3\eps_1\le\tau$. In case (b) $F$ has the Lipschitz constant $C_3\eps_{k+1}\to0$ on the discs contained in $N_{\rho_k}(\gamma_k)$, so $F\in C^1(\R^2)$ and $\nabla F=0$ on $\Gamma$. Also $F(0)=0$.
++
++\emph{The function.} By \eqref{eq:vP} and \eqref{eq:T}, $|h_{m+1}-h_m|\le Cs_{m+1}^2\max|a_m|\le C2^ms_{m+1}^2$ in $\Omega_{F_{m+1}}\supset\Omega_F$. So the $h_k$ converge uniformly on $\overline{\Omega_F}$ to a function $h\in C(\overline{\Omega_F})$ that is harmonic in $\Omega_F$ and equal to $h_*$ on $\partial\Omega_F\cap\{|y|=1\}$. Every point of the graph of $F$ lies on the graph of $F_k$ for all large $k$. So $h=0$ on $\overline{S_F}$. Thus $F$ and $h$ are as in Theorem~\ref{thm:dim}.
++
++\emph{We have $\Gamma\subset\cZ(h)$.} Let $x\in\Gamma$ and $k\ge1$. Choose $p\in\gamma_k$ with $|x-p|\le\frac12s_{k+1}$ and let $t=\frac{\rho_k}8$ and $y^\pm=(p\pm t\,a_k(p)/|a_k(p)|,\,t)$. By \eqref{eq:Wlin}, $\pm h_k(y^\pm)\ge\frac12t^2|a_k(p)|$. For $m\ge k$ let $\beta_m$ be the function $\beta$ in step $m+1$. If $\beta_m(x')\ne0$, then $\beta_m(x')=|a_m(q_m)|$, where $q_m$ is the image of some $q\in\gamma_k$ under $T_m\circ\dots\circ T_{k+1}$ and $|q-p|\le|x'-p|+\rho_k$. By \eqref{eq:T} and (S3), $\beta_m(x')\le2^{m-k+1}|a_k(p)|(2+|x'-p|/\rho_k)^{1/2}$, so $P[\beta_m](y^\pm)\le C2^{m-k}|a_k(p)|$. By \eqref{eq:vP}
++\[
++|h-h_k|(y^\pm)\le C\sum_{m\ge k}s_{m+1}^2\,2^{m-k}|a_k(p)|\le Cs_{k+1}^2|a_k(p)|\le C\Lambda_1^{-2}\rho_k^2|a_k(p)|<\tfrac12t^2|a_k(p)|,
++\]
++as $\Lambda_1$ is large. So $h(y^+)>0>h(y^-)$. The segment $[y^-,y^+]$ lies in $\Omega_F$, since $F\le\sum_{m>k}s_m\le2s_{k+1}<t$ on $N_{\rho_k}(\gamma_k)$. So $h$ has a zero in $\Omega_F\cap B(x,\rho_k)$. As $k$ is arbitrary, $x\in\cZ(h)$.
++
++\emph{A measure on $\Gamma$.} For $k\ge0$ we divide $\gamma_k$ into $N_{k+1}$ arcs of length $s_{k+1}$, the cells of order $k$. If $I$ is a cell of order $k$, then by \eqref{eq:T} $T_{k+1}(I)$ is an arc of $\gamma_{k+1}$ whose length is at least $(1+2c_0\eps_{k+1}^2)s_{k+1}$. So it contains at least
++\[
++(1+2c_0\eps_{k+1}^2)\frac{s_{k+1}}{s_{k+2}}-2\ge(1+c_0\eps_{k+1}^2)\frac{s_{k+1}}{s_{k+2}}
++\]
++cells of order $k+1$, because $\frac{s_{k+1}}{s_{k+2}}\ge2\Lambda_{k+2}\ge2\Lambda_{k+1}\ge\frac2{c_0\eps_{k+1}^2}$. We call them the children of $I$. Give the mass $1$ to a fixed cell $I_0$ of order $0$, and divide the mass of every cell equally among its children. If $I_{k+1}$ is a child of $I_k$ for all $k\ge0$, then the arcs $I_k$ converge to a point of $\Gamma$ that has distance at most $2s_{k+1}$ from $I_k$. So we obtain a probability measure $\mu$ on $\Gamma$. The mass of a cell of order $k$ is at most $\frac{s_{k+1}}{s_1L_k}$ with $L_k=\prod_{j=1}^k(1+c_0\eps_j^2)$.
++
++Let $B(x,r)$ be a disc with $s_{k+1}\le r<s_k$, $k\ge1$. If the limit of a sequence $(I_j)$ lies in $B(x,r)$, then $I_k\subset B(x,4r)$. By (S4) and the description of $\gamma_k\cap B(p,\frac{\rho_k}4)$, the length of $\gamma_k\cap B(x,4r)$ is at most $Cr$. So at most $Cr/s_{k+1}$ cells of order $k$ lie in $B(x,4r)$, and
++\begin{equation}\label{eq:mu}
++\mu(B(x,r))\le\frac{C\,r}{s_1L_k}\qquad(s_{k+1}\le r<s_k).
++\end{equation}
++
++(a) Here $L_k=(1+c_0\eps_1^2)^k$, and $s_{k+1}\ge s_k/(4\Lambda_1)$ gives $r\ge s_{k+1}\ge(4\Lambda_1)^{-k}s_1$. With $\alpha=\log(1+c_0\eps_1^2)/\log(4\Lambda_1)>0$ we get $L_k\ge(s_1/r)^\alpha$ and $\mu(B(x,r))\le C(r/s_1)^{1+\alpha}$ for $r<s_1$. By the mass distribution principle the Hausdorff dimension of $\Gamma$ is at least $1+\alpha$.
++
++(b) Here $L_k\to\infty$. So $\sup_x\mu(B(x,r))/r\to0$ as $r\to0$. If $A\subset\Gamma$ has finite $1$-dimensional Hausdorff measure, we cover $A$ by sets of small diameters whose sum is bounded, and see that $\mu(A)=0$. As $\mu(\Gamma)=1$, $\Gamma$ is not a countable union of such sets. A countably $1$-rectifiable set is such a union.
++
++\emph{Higher dimensions.} Let $d\ge4$ and define $\tilde f$ and $\tilde h$ by $F$ and $h$ as in Section~\ref{ss:high}. With $K=\{x\in\R^{d-3}:|x|\le\frac18\}$ the set $\Gamma\times K\times\{0\}$ is contained in $\cZ(\tilde h)$. The product $\tilde\mu$ of $\mu$ and the Lebesgue measure on $K$ satisfies $\tilde\mu(B(\cdot,r))\le Cr^{d-3}\sup_x\mu(B(x,r))$. So the arguments in (a) and (b) give the theorem, with dimension at least $d-2+\alpha$ in (a). \qed
++
+ \begin{thebibliography}{99}
+ 
+ \bibitem{AE} V.~Adolfsson and L.~Escauriaza, \emph{$C^{1,\alpha}$ domains and unique continuation at the boundary}, Comm.\ Pure Appl.\ Math.\ \textbf{50} (1997), no.~10, 935--969.

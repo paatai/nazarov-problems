@@ -54,7 +54,8 @@ Determine $\mathbb B(x)$ for $1<x<\sqrt3$: give a formula, or describe the extre
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
 \item \emph{Left of the interval} \cite{NVV}: $\mathbb B=1-\mathfrak A^{-1}$ on $[0,1]$, where $\mathfrak A$ is the ``dyadic suspension bridge'' function (\S2.7); this function has jumps of the first derivative at a dense subset of $[0,1]$ (Abstract), and at binary-rational values of $\mathbb B$ explicit finite Haar sums are extremal (\S2.8). In particular $\mathbb B(1)=\frac12$.
-\item \emph{Right of the interval} \cite{NVV}, \S2.6: $\mathbb B=c\,\Phi$ on $[\sqrt3,\infty)$, a $C^\infty$ function; $\Phi$ satisfies the Bellman inequality for $x\ge\sqrt3$ and fails it for small $\tau$ when $0\le x<\sqrt3$.
+\item \emph{Right of the interval} \cite{NVV}, \S2.6: $\mathbb B=c\,\Phi$ on $[\sqrt3,\infty)$, a $C^\infty$ function; $\Phi$ satisfies the Bellman inequality for $x\ge\sqrt3$ and fails it for small $\tau$ when $0\le x<\sqrt3$. The inequality for $x\ge\sqrt3$ is already in Bobkov, G\"otze and Houdr\'e \cite[proof of Theorem~4.2]{BGH}, and the computation there also shows the failure below $\sqrt3$.
+\item \emph{The same problem with constant weights.} In terms of probability, $\mathbb B(x)$ is the supremum of $\P\{\sum_iv_i\varepsilon_i\ge x\}$, where the $\varepsilon_i$ are independent random signs, the weight $v_i$ is a function of $\varepsilon_1,\dots,\varepsilon_{i-1}$, and $\sum_iv_i^2\le1$. For constant weights the sharp comparison with the Gaussian tail is a theorem of Bentkus and Dzindzalieta \cite[Theorem~1.1]{BD15}; its constant is smaller than $c$ (problem N033), so it does not describe $\mathbb B$.
 \item \emph{Global constraints} \cite{NVV}: $\mathbb B\circ\Phi^{-1}$ is concave and $\mathbb B/\Phi$ is non-decreasing on $\R$ (\S2.4; for smooth supersolutions this is the differential inequality $B''+xB'\le0$); $\mathbb B\le1/(1+x^2)$ (\S2.5). This tail problem sharpens the Chang--Wilson--Wolff estimate \cite{CWW}; for general filtrations, sharp moment and exponential estimates (not the dyadic tail) are in \cite{SVZZ}.
 \item \emph{Numerics (coarse and tentative, from the project's openness check, not a literature result):} at most points of $(1,\sqrt3)$ the Bellman inequality is nearly active only for small $\tau$ (the local regime $B''+xB'=0$, solved by $\alpha\Phi+\beta$); a long jump is also nearly active at some points, e.g.\ $x\approx1.4$ with $\tau\approx0.60$; at $x=1$ the extremal move is $\tau\to1$.
 \item \emph{Most recent confirmation of openness:} the source itself, quoted above; no work citing \cite{NVV} was found (openness check, 2026-12-06).
@@ -76,12 +77,17 @@ Part (A) rules out, on every subinterval of $(0,\sqrt3)$, the local regime ($\ma
 
 \emph{Numerical evidence only} (extremal splittings of $W_*$, computed in floating point): on $(1,\sqrt3)$, six intervals of length at least $10^{-3}$ carry long-jump extremal splittings. The farthest jump occurs for $x\in[1.4053,1.4077]$, which splits into $X(x,-\tau)=1$ and $X(x,\tau)\in[2.595,2.648]$, with $\tau\approx0.63$. Between $1$ and this interval, and between the first few such intervals, the largest kinks of $W_*\circ\Phi^{-1}$ form cascades arranged as in the construction of $\mathfrak A$.
 
+The proofs in this section were generated using Grok Bot using Grok Build.
+All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
+
 Audit record: \texttt{targets/cww-constant/AUDIT.md}.\\
-Paper: Curated by Paata Ivanisvili, \emph{On the Gaussian constant of a Bellman function associated with the Chang--Wilson--Wolff theorem} (\texttt{paper/cww-constant/main.pdf}, 17~pp.; paper final, passed two independent paper audits).
+Paper: Curated by Paata Ivanisvili, \emph{On the Gaussian constant of a Bellman function associated with the Chang--Wilson--Wolff theorem} (\texttt{paper/cww-constant/main.pdf}, version~1.1, 18~pp.; paper final, passed two independent paper audits; version~1.1 adds credits only).
 
 \begin{thebibliography}{99}
 \bibitem{NVV} F.~Nazarov, V.~Vasyunin and A.~Volberg, \emph{On a Bellman function associated with the Chang--Wilson--Wolff theorem: a case study}, St.\ Petersburg Math.\ J. \textbf{33} (2022), no.~4, 633--659; DOI 10.1090/spmj/1719; arXiv:2204.01336.
 \bibitem{CWW} S.-Y.~A. Chang, J.~M. Wilson and T.~H. Wolff, \emph{Some weighted norm inequalities concerning the Schr\"odinger operators}, Comment.\ Math.\ Helv.\ \textbf{60} (1985), 217--246.
+\bibitem{BGH} S.~G. Bobkov, F.~G\"otze and C.~Houdr\'e, \emph{On Gaussian and Bernoulli covariance representations}, Bernoulli \textbf{7} (2001), no.~3, 439--451; DOI 10.2307/3318495.
+\bibitem{BD15} V.~K. Bentkus and D.~Dzindzalieta, \emph{A tight Gaussian bound for weighted sums of Rademacher random variables}, Bernoulli \textbf{21} (2015), no.~2, 1231--1237; DOI 10.3150/14-BEJ603; arXiv:1307.3451.
 \bibitem{SVZZ} D.~Stolyarov, V.~Vasyunin, P.~Zatitskiy and I.~Zlotnikov, \emph{Sharp moment estimates for martingales with uniformly bounded square functions}, Math.\ Z. \textbf{302} (2022), no.~1, 181--217; DOI 10.1007/s00209-022-03064-x; arXiv:2102.11568.
 \end{thebibliography}
 \end{document}

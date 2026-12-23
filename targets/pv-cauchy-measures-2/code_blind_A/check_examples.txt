@@ -1,0 +1,4 @@
+E in R, three intervals: |mass-|E||, max|Cnu-2sinh(b/2)|, max|p.v.|, total variation: ['4.60e-14', '4.23e-13', '1.45e-11', '1.90e+00']
+graph with slope up to 0.05, two arcs: ['8.87e-13', '5.75e-13', '2.76e-11', '1.90e+00']
+graph with slope up to 0.20, two arcs: ['8.92e-13', '5.89e-13', '2.74e-11', '1.91e+00']
+graph with slope up to 0.60, two arcs: ['8.61e-13', '5.67e-13', '2.61e-11', '1.98e+00']

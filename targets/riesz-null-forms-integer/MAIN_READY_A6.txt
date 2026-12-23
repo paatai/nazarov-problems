@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+constructor_A6.md (Theorem 13): (n,d) is positive for all integers 1 < n < d <= 59 (before: d <= 53), and (s,d) for all real s with d <= 57 (before: d <= 51); the pairs (s1,60), s1 = 17,19,...,43, are positive.
+Uses: constructor_A.md (Lemmas 2.1, 2.4, Theorem 3), constructor_A3.md (pairs (49,65), (61,76)), constructor_A4.md (Theorem 8, Theorem 10), constructor_A5.md (Theorem 12).
+Exact computation: code_A6/verify_fd.py (standard library, 1-5 minutes), data code_A6/certificates_fd6.json; second program code_A6/crosscheck.py; bookkeeping code_A6/ranges6.py. Outputs in the same folder.
+Files: constructor_A6.md, blind_statements_A6.md, blind_hints_A6.md, code_A6/.
+Time: Tue Dec 22 08:49:55 AM PST 2026
+md5 of constructor_A6.md: cdec3fae960b76faefb4111bd3fc7260

@@ -1,0 +1,22 @@
+--- a/main.tex	2026-12-22 13:08:39.999355444 +0000
++++ b/main.tex	2026-12-22 13:08:40.003355448 +0000
+@@ -200,7 +200,7 @@
+ \begin{enumerate}
+ \item Conjecture~\ref{c:naz} for general bounded sets, already for $n=2$ and also for bounded open sets. By Corollary~\ref{c:window} a counterexample $W$ must be irregular near every point $q$ with the property \eqref{e:exposed}, for $V=W$ and for $V=\R^n\setminus W$, even after changes on sets of upper Minkowski dimension less than $n$. The model case is a domain with exponentially thin cusps, inwards and outwards, at all places and at all scales. The set $W=[0,1)^n\cup Z$ in Theorem~\ref{t:lattice} is neither open nor closed; we do not know whether the conjecture for open sets, or for closed sets, is equivalent to the general case.
+ \item Every bounded open set $W$ is a superlevel set of a Lipschitz function with compact support: $W=\{F>u\}$ with $u>0$ and $F(x)=\max(u-\dist(x,W),0)+\dist(x,\R^n\setminus W)$. So Theorem~\ref{t:levels} for every level would be the conjecture for all bounded open sets. Similarly, for $\theta=0$ the set in Theorem~\ref{t:quasi} is $\Z^n\cap N\{F>0\}$. We do not know what happens for other frequencies $\theta$ without \eqref{e:dioph}.
+-\item Bounded sets with interior points that are definable in an o-minimal expansion of the real field which is not polynomially bounded, for $n\ge3$. (For $n=2$ version~3, Corollary~7.8, contains the case of closed sets that are bounded by finitely many regular $C^2$ arcs.)
++\item Bounded sets with interior points that are definable in an o-minimal expansion of the real field which is not polynomially bounded, for $n\ge3$. For $n=2$ see Remark~\ref{r:plane}.
+ \item Can the constant $c(W)$ in the conjecture be replaced by a constant that depends only on $n$?
+ \end{enumerate}
+ 
+@@ -462,6 +462,10 @@
+ Let $U=\interior W\ne\emptyset$. For $1\le i<n$ let $X=\{y\in\R^i:U_y\ne\emptyset\}$ and $g(y)=\rho_i(U;y)$. As $U$ is open, $g>0$ on $X$. The set $X$ and the function $g$ are definable. So Lemma~\ref{l:loja} gives (T1) for $U$, with $\lambda=N$ and with constants that do not depend on $N$ and $b$. (T2) is clear. By Theorem~\ref{t:crit} the set $U$ satisfies \eqref{e:N}. The set $W\setminus U$ is definable and has no interior points. By Lemma~\ref{l:grid} the set $N(W\setminus U)+b$ contains at most $CN^{n-1}\le N^{n-1/2}$ lattice points for large $N$. Theorem~\ref{t:stable} with $\eps=\frac12$ completes the proof.
+ \end{proof}
+ 
++\begin{remark}\label{r:plane}
++For $n=2$ Theorem~\ref{t:tame}(2) holds for every o-minimal expansion of the real field. The proof of Lemma~\ref{l:grid} uses only o-minimality. So by Theorem~\ref{t:stable} we may replace $W$ by the interior $W'$ of the closure of $\interior W$; the two sets differ by a set without interior points. The boundary of $W'$ is the union of finitely many points and finitely many disjoint $C^2$ arcs without their end-points, and near every point of an arc $W'$ is one of the two sides of the arc. If one of the arcs is not contained in a line, then Theorem~\ref{t:exposed} applies to $W'$ and a point $q$ with nonzero curvature on this arc; $V$ is the side that is convex near $q$. Otherwise $\partial W'$ is contained in finitely many lines. Then $W'$ differs from a polyhedron only in points of these lines, and we can use Theorem~\ref{t:tame}(1) and Theorem~\ref{t:stable}.
++\end{remark}
++
+ \section{Domains}\label{s:domains}
+ 
+ \begin{proof}[Proof of Theorem~\ref{t:domains}]

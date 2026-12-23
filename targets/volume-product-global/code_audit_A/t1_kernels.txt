@@ -1,0 +1,8 @@
+(a) multipliers of K1, K2 agree with E_k lam_k^2, E_k^2 lam_k^2 to 1e-20: True
+(b) gamma_{m,k} >= 0: True
+    exact gamma against quadrature: True
+    n=12 k=4: c_n*partial sum/(E_k lam_k^2) = 0.999999781602
+    n=20 k=6: c_n*partial sum/(E_k lam_k^2) = 0.999999999998
+    n=50 k=4: c_n*partial sum/(E_k lam_k^2) = 1.0
+(c) Taylor coefficients of order >= 1 positive: K1 (n>=6): True  K2 (n>=10): True ; n=9, m=1: -9
+(d) a_{k+2} < a_k for k >= 4, n >= 8: True

@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+Target boltzmann-shock-profiles (problem N183), fifth report: smoothness and exponential convergence of the hard-sphere profile.
+MAIN CLAIM (Theorem 8). At every Mach number the hard-sphere profile f is in C^infinity(R x R^3), and for every b < b_0 there is delta > 0 with |d_x^i d_v^beta (f - M_pm)| <= C exp(-delta |x| - b |v|^2) for pm x >= 0, all i, beta.
+Conditional on Theorem 2 of the paper draft (Gaussian tails, bounded density, L^1 convergence); with moment bounds only, the same proof gives polynomial weights.
+Key steps: 3.1 (all x-derivatives in L^1 with Gaussian weight), 4.1 (Liouville theorem for the linearized equation on the whole line in L^1), 4.2 (exponential convergence by normalization at contact points), 5.2 (pointwise bounds from the closed inequality for sup_x f), 6.1-6.2 (gain of one v-derivative).
+Quoted: Grad's kernel estimates and the spectral gap for the linearized hard-sphere operator.
+Not claimed: uniqueness, monotonicity, stability, explicit rates, other kernels.
+Suggested blind target: blind_statements_A5.md (Propositions 4.1 and 4.2 as a separate target).
+Time: 06:23 PT, 22 December 2026
+md5 of constructor_A5.md: a647a4b5f42e72ae7c30cf7bf1473820

@@ -1,0 +1,78 @@
+a=0.1 b=0.13 d_a=0.3010 d_b=0.3397 s=0.6408 alpha=log a/log b=1.128596
+lambda=1.0000  12800 balls: violations R1 0, Lemma2(a) 0, Lemma2(b) 0, (4.3) 0; smallest ratio to the R1 bound 2.104
+     lambda^{d_b} * min_{r in [a^8,a^4]} density: quantiles 5% 0.2164  25% 0.2164  50% 0.2380  75% 0.2602  95% 0.2618
+     same with r in [a^8,a^5] only:                          5% 0.2164  25% 0.2164  50% 0.2380  75% 0.2602  95% 0.2618
+lambda=0.6000  12800 balls: violations R1 0, Lemma2(a) 0, Lemma2(b) 0, (4.3) 0; smallest ratio to the R1 bound 2.127
+     lambda^{d_b} * min_{r in [a^8,a^4]} density: quantiles 5% 0.2315  25% 0.2406  50% 0.2531  75% 0.2630  95% 0.3163
+     same with r in [a^8,a^5] only:                          5% 0.2324  25% 0.2531  50% 0.2630  75% 0.2630  95% 0.3163
+lambda=1.7000  12800 balls: violations R1 0, Lemma2(a) 0, Lemma2(b) 0, (4.3) 0; smallest ratio to the R1 bound 1.917
+     lambda^{d_b} * min_{r in [a^8,a^4]} density: quantiles 5% 0.1971  25% 0.1971  50% 0.2168  75% 0.2385  95% 0.3449
+     same with r in [a^8,a^5] only:                          5% 0.1971  25% 0.1971  50% 0.2168  75% 0.3942  95% 0.4336
+lambda=3.1000  12800 balls: violations R1 0, Lemma2(a) 0, Lemma2(b) 0, (4.3) 0; smallest ratio to the R1 bound 1.967
+     lambda^{d_b} * min_{r in [a^8,a^4]} density: quantiles 5% 0.2023  25% 0.2023  50% 0.2432  75% 0.2659  95% 0.4045
+     same with r in [a^8,a^5] only:                          5% 0.2211  25% 0.2417  50% 0.2643  75% 0.2763  95% 0.4834
+lambda=0.3700  12800 balls: violations R1 0, Lemma2(a) 0, Lemma2(b) 0, (4.3) 0; smallest ratio to the R1 bound 1.910
+     lambda^{d_b} * min_{r in [a^8,a^4]} density: quantiles 5% 0.1965  25% 0.1965  50% 0.2567  75% 0.2824  95% 0.3929
+     same with r in [a^8,a^5] only:                          5% 0.2148  25% 0.2348  50% 0.2567  75% 0.3087  95% 0.5337
+a=0.1 b=0.13 d_a=0.3010 d_b=0.3397 s=0.6408 alpha=log a/log b=1.128596
+lambda=1.0000  22400 balls: violations R1 0, Lemma2(a) 0, Lemma2(b) 0, (4.3) 0; smallest ratio to the R1 bound 1.913
+     lambda^{d_b} * min_{r in [a^11,a^4]} density: quantiles 5% 0.1967  25% 0.1967  50% 0.2164  75% 0.2380  95% 0.2618
+     same with r in [a^11,a^8] only:                          5% 0.1967  25% 0.1967  50% 0.2586  75% 0.3554  95% 0.3934
+lambda=0.6000  22400 balls: violations R1 0, Lemma2(a) 0, Lemma2(b) 0, (4.3) 0; smallest ratio to the R1 bound 1.922
+     lambda^{d_b} * min_{r in [a^11,a^4]} density: quantiles 5% 0.1976  25% 0.2174  50% 0.2174  75% 0.2391  95% 0.2630
+     same with r in [a^11,a^8] only:                          5% 0.1976  25% 0.2174  50% 0.2174  75% 0.2391  95% 0.3458
+lambda=1.7000  22400 balls: violations R1 0, Lemma2(a) 0, Lemma2(b) 0, (4.3) 0; smallest ratio to the R1 bound 1.917
+     lambda^{d_b} * min_{r in [a^11,a^4]} density: quantiles 5% 0.1971  25% 0.1971  50% 0.2168  75% 0.2385  95% 0.2815
+     same with r in [a^11,a^8] only:                          5% 0.2356  25% 0.2448  50% 0.2575  75% 0.2815  95% 0.2991
+lambda=3.1000  22400 balls: violations R1 0, Lemma2(a) 0, Lemma2(b) 0, (4.3) 0; smallest ratio to the R1 bound 1.967
+     lambda^{d_b} * min_{r in [a^11,a^4]} density: quantiles 5% 0.2023  25% 0.2076  50% 0.2417  75% 0.2496  95% 0.2746
+     same with r in [a^11,a^8] only:                          5% 0.2076  25% 0.2465  50% 0.2496  75% 0.2669  95% 0.2746
+lambda=0.3700  22400 balls: violations R1 0, Lemma2(a) 0, Lemma2(b) 0, (4.3) 0; smallest ratio to the R1 bound 1.910
+     lambda^{d_b} * min_{r in [a^11,a^4]} density: quantiles 5% 0.1965  25% 0.1965  50% 0.2348  75% 0.2567  95% 0.2668
+     same with r in [a^11,a^8] only:                          5% 0.2017  25% 0.2425  50% 0.2440  75% 0.2668  95% 0.2880
+a=0.1 b=0.13 d_a=0.3010 d_b=0.3397 s=0.6408 alpha=log a/log b=1.128596
+lambda=1.0000  32000 balls: violations R1 0, Lemma2(a) 0, Lemma2(b) 0, (4.3) 0; smallest ratio to the R1 bound 1.913
+     lambda^{d_b} * min_{r in [a^14,a^4]} density: quantiles 5% 0.1967  25% 0.1967  50% 0.2164  75% 0.2380  95% 0.2618
+     same with r in [a^14,a^11] only:                          5% 0.2221  25% 0.2443  50% 0.2570  75% 0.2671  95% 0.3121
+lambda=0.6000  32000 balls: violations R1 0, Lemma2(a) 0, Lemma2(b) 0, (4.3) 0; smallest ratio to the R1 bound 1.922
+     lambda^{d_b} * min_{r in [a^14,a^4]} density: quantiles 5% 0.1976  25% 0.1976  50% 0.2174  75% 0.2391  95% 0.2582
+     same with r in [a^14,a^11] only:                          5% 0.2161  25% 0.2362  50% 0.2582  75% 0.2840  95% 0.3247
+lambda=1.7000  32000 balls: violations R1 0, Lemma2(a) 0, Lemma2(b) 0, (4.3) 0; smallest ratio to the R1 bound 1.788
+     lambda^{d_b} * min_{r in [a^14,a^4]} density: quantiles 5% 0.1954  25% 0.1971  50% 0.2168  75% 0.2212  95% 0.2433
+     same with r in [a^14,a^11] only:                          5% 0.1954  25% 0.2212  50% 0.2350  75% 0.2676  95% 0.2676
+lambda=3.1000  32000 balls: violations R1 0, Lemma2(a) 0, Lemma2(b) 0, (4.3) 0; smallest ratio to the R1 bound 1.835
+     lambda^{d_b} * min_{r in [a^14,a^4]} density: quantiles 5% 0.1887  25% 0.2023  50% 0.2076  75% 0.2284  95% 0.2643
+     same with r in [a^14,a^11] only:                          5% 0.1887  25% 0.2192  50% 0.2270  75% 0.3410  95% 0.4246
+lambda=0.3700  32000 balls: violations R1 0, Lemma2(a) 0, Lemma2(b) 0, (4.3) 0; smallest ratio to the R1 bound 1.783
+     lambda^{d_b} * min_{r in [a^14,a^4]} density: quantiles 5% 0.1965  25% 0.1965  50% 0.2017  75% 0.2205  95% 0.2567
+     same with r in [a^14,a^11] only:                          5% 0.2004  25% 0.2004  50% 0.2205  75% 0.3313  95% 0.4409
+a=0.111111 b=0.333333 d_a=0.3155 d_b=0.6309 s=0.9464 alpha=log a/log b=2.000000
+lambda=1.0000  9600 balls: violations R1 0, Lemma2(a) 0, Lemma2(b) 0, (4.3) 0; smallest ratio to the R1 bound 2.968
+     lambda^{d_b} * min_{r in [a^6,a^3]} density: quantiles 5% 0.2352  25% 0.4022  50% 0.5182  75% 0.9243  95% 1.6404
+     same with r in [a^6,a^3] only:                          5% 0.2352  25% 0.4022  50% 0.5182  75% 0.9243  95% 1.6404
+lambda=1.7000  9600 balls: violations R1 0, Lemma2(a) 0, Lemma2(b) 0, (4.3) 0; smallest ratio to the R1 bound 3.240
+     lambda^{d_b} * min_{r in [a^6,a^3]} density: quantiles 5% 0.2351  25% 0.3245  50% 0.5489  75% 0.7547  95% 1.1684
+     same with r in [a^6,a^3] only:                          5% 0.2351  25% 0.3245  50% 0.5489  75% 0.7547  95% 1.1684
+lambda=2.3000  9600 balls: violations R1 0, Lemma2(a) 0, Lemma2(b) 0, (4.3) 0; smallest ratio to the R1 bound 3.169
+     lambda^{d_b} * min_{r in [a^6,a^3]} density: quantiles 5% 0.2430  25% 0.3291  50% 0.4267  75% 0.6279  95% 0.9966
+     same with r in [a^6,a^3] only:                          5% 0.2430  25% 0.3291  50% 0.4267  75% 0.6279  95% 0.9966
+a=0.111111 b=0.333333 d_a=0.3155 d_b=0.6309 s=0.9464 alpha=log a/log b=2.000000
+lambda=1.0000  19200 balls: violations R1 0, Lemma2(a) 0, Lemma2(b) 0, (4.3) 0; smallest ratio to the R1 bound 2.968
+     lambda^{d_b} * min_{r in [a^9,a^3]} density: quantiles 5% 0.2284  25% 0.4101  50% 0.4909  75% 0.9273  95% 1.5595
+     same with r in [a^9,a^6] only:                          5% 0.3360  25% 0.5182  50% 0.9477  75% 1.8273  95% 3.7091
+lambda=1.7000  19200 balls: violations R1 0, Lemma2(a) 0, Lemma2(b) 0, (4.3) 0; smallest ratio to the R1 bound 3.156
+     lambda^{d_b} * min_{r in [a^9,a^3]} density: quantiles 5% 0.2351  25% 0.2535  50% 0.5327  75% 0.6451  95% 1.0143
+     same with r in [a^9,a^6] only:                          5% 0.2351  25% 0.3566  50% 0.6030  75% 0.8975  95% 1.5247
+lambda=2.3000  19200 balls: violations R1 0, Lemma2(a) 0, Lemma2(b) 0, (4.3) 0; smallest ratio to the R1 bound 3.169
+     lambda^{d_b} * min_{r in [a^9,a^3]} density: quantiles 5% 0.2278  25% 0.2802  50% 0.3955  75% 0.5384  95% 0.9394
+     same with r in [a^9,a^6] only:                          5% 0.2393  25% 0.3539  50% 0.4838  75% 0.8388  95% 1.2525
+a=0.111111 b=0.333333 d_a=0.3155 d_b=0.6309 s=0.9464 alpha=log a/log b=2.000000
+lambda=1.0000  28800 balls: violations R1 0, Lemma2(a) 0, Lemma2(b) 0, (4.3) 0; smallest ratio to the R1 bound 2.968
+     lambda^{d_b} * min_{r in [a^12,a^3]} density: quantiles 5% 0.2318  25% 0.4311  50% 0.6388  75% 0.9545  95% 1.8545
+     same with r in [a^12,a^9] only:                          5% 0.4636  25% 0.9545  50% 1.8545  75% 3.7027  95% 7.8232
+lambda=1.7000  28800 balls: violations R1 0, Lemma2(a) 0, Lemma2(b) 0, (4.3) 0; smallest ratio to the R1 bound 3.114
+     lambda^{d_b} * min_{r in [a^12,a^3]} density: quantiles 5% 0.2351  25% 0.2498  50% 0.4533  75% 0.6170  95% 0.9944
+     same with r in [a^12,a^9] only:                          5% 0.2351  25% 0.4760  50% 0.6907  75% 1.0369  95% 1.7195
+lambda=2.3000  28800 balls: violations R1 0, Lemma2(a) 0, Lemma2(b) 0, (4.3) 0; smallest ratio to the R1 bound 3.169
+     lambda^{d_b} * min_{r in [a^12,a^3]} density: quantiles 5% 0.2249  25% 0.2692  50% 0.3463  75% 0.4364  95% 0.8649
+     same with r in [a^12,a^9] only:                          5% 0.2393  25% 0.3539  50% 0.5346  75% 0.8436  95% 1.3809

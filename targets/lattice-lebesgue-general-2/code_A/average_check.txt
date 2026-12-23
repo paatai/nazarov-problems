@@ -1,0 +1,7 @@
+d =  6, j = 3: max ratio 208.0
+d =  6, j = 6: max ratio 215.2
+d =  8, j = 5: max ratio 204.6
+d = 10, j = 4: max ratio 216.6
+d =  8, j = 8: max ratio 5.7
+d = 12, j = 3: max ratio 199.9
+overall max ratio 216.6 (claimed bound 4000)

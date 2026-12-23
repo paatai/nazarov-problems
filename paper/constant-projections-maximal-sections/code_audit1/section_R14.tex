@@ -1,0 +1,235 @@
+\section{Dimension 14: proof of Theorem \ref{t:far}}\label{s:far}
+
+We use the notation of Section~\ref{ss:cubic} for $\FF=\HH$, that is, $m=4$, $n=13$, $E=\R^{14}$ and $G=Sp(3)$, and the notation of Section~\ref{s:eight} in the plane $\Sigma$. Let $K\subset\R^{14}$ be an invariant convex body, and let $dg$ be the normalized Haar measure on $G$. Weyl's integration formula is now, with another constant $k>0$,
+\begin{equation}\label{e:weyl4}
+\begin{gathered}
+\int_Kf(x)\dd x=k\int_\Omega\int_Gf(g\cdot x)\dd g\,\Pi(x)^4\dd\xi\dd\eta,\\
+\int_{\partial K}f(x,N(x))\dd\cH^{13}(x)=k\int_{\partial'\Omega}\int_Gf(g\cdot x,g\cdot N)\dd g\,\Pi(x)^4\dd l .
+\end{gathered}
+\end{equation}
+The plan is the one of Section~\ref{s:eight}, but we need Taylor polynomials of order four. Apart from estimates the proof uses only integrals of polynomials and of rational functions of two variables.
+
+\subsection{The boundary curve}
+At almost every point of $\partial'\Omega$ the normal $N=N_1q+N_2q'$ belongs to $\cD$, that is, $|N_2|\le\frac1{\sqrt3}N_1$. So $\eta$ is strictly monotone along $\partial'\Omega$, and this curve is the graph of a function $\xi(\eta)$, $\eta_-<\eta<\eta_+$. Its end points are on the walls $\xi=\sqrt3|\eta|$. Hence $\eta_-<0<\eta_+$, $\Omega=\{\eta_-\le\eta\le\eta_+,\ \sqrt3|\eta|\le\xi\le\xi(\eta)\}$, and
+\begin{equation}\label{e:graph}
+|\xi'|\le\tfrac1{\sqrt3},\qquad(N_1,N_2)\dd l=(1,-\xi')\dd\eta .
+\end{equation}
+From now on $z=z(\eta)=\xi(\eta)^2-3\eta^2$. This function is Lipschitz, positive on $(\eta_-,\eta_+)$, and $z(\eta_\pm)=0$. Integrals $\int\dots\dd\eta$ without limits are over $(\eta_-,\eta_+)$. Let
+\begin{equation}\label{e:omega}
+\omega=\xi\xi'+\eta=\tfrac12z'+4\eta .
+\end{equation}
+As $\omega=\frac12\frac{\dd}{\dd\eta}(\xi^2+\eta^2)$, the body $K$ is a ball if and only if $\omega=0$ almost everywhere.
+
+\subsection{A formula for the sections}
+Let $u=\diag(u_1,u_2,u_3)\in\Sigma$ with $b_1=u_1-u_2>0$ and $b_2=u_2-u_3>0$. For functions $f$ on $R=[0,b_1]\times[0,b_2]$ let
+\[
+I[f]=\int_0^{b_1}\int_0^{b_2}f(\alpha,\beta)\,W(\alpha,\beta)\dd\beta\dd\alpha,\qquad W(\alpha,\beta)=\alpha\beta(b_1-\alpha)(b_2-\beta)(b_1+\beta)(b_2+\alpha).
+\]
+For $x=\xi q+\eta q'$ we put $\ell=\sqrt{\frac32}\,\eta$.
+
+\begin{lemma}\label{l:law}
+Let $x=\xi q+\eta q'\in\cD$, and let $g\in G$ be random with the law $dg$. Then $\ip u{g\cdot x}$ has the same law as
+\begin{equation}\label{e:law}
+\tfrac1{\sqrt2}\,\xi\,(\alpha+\beta)\,c-\ell\,(2u_2+\alpha-\beta),
+\end{equation}
+where $(\alpha,\beta)\in R$ has the density $120\,(\alpha+\beta)\,W(\alpha,\beta)\,(b_1b_2(b_1+b_2))^{-3}$, and $c\in[-1,1]$ is independent of $(\alpha,\beta)$ and has the density $\frac34(1-c^2)$.
+\end{lemma}
+
+\begin{proof}
+Let $X=g^{-1}\cdot u$, and let $\lambda_1\ge\lambda_2\ge\lambda_3$ be the diagonal entries of $x$. As $\tr X=0$,
+\[
+\ip u{g\cdot x}=\ip Xx=\sum_i\lambda_iX_{ii}=\tfrac1{\sqrt2}\,\xi\,(X_{11}-X_{33})-\ell\,(X_{11}+X_{33}).
+\]
+Let $X'$ be the $2\times2$ block of $X$ with the indices $1$ and $3$, and let $\mu_1\ge\mu_2$ be its eigenvalues. $X'$ is the compression of $u$ to the orthogonal complement of a vector $v$ that is uniformly distributed on the unit sphere of $\HH^3$. So $\mu_1,\mu_2$ are the zeros of the polynomial $\sum_jw_j\prod_{i\ne j}(\mu-u_i)$, where $w_j=|v_j|^2$. Hence $u_1\ge\mu_1\ge u_2\ge\mu_2\ge u_3$. We write $\mu_1=u_2+\alpha$, $\mu_2=u_2-\beta$ and get
+\[
+w_1=\frac{(b_1-\alpha)(b_1+\beta)}{b_1(b_1+b_2)},\quad w_2=\frac{\alpha\beta}{b_1b_2},\quad w_3=\frac{(b_2-\beta)(b_2+\alpha)}{b_2(b_1+b_2)},\qquad\Big|\frac{\partial(w_1,w_2)}{\partial(\alpha,\beta)}\Big|=\frac{\alpha+\beta}{b_1b_2(b_1+b_2)} .
+\]
+The vector $(w_1,w_2,w_3)$ has the density $120\,w_1w_2w_3$ on the simplex, with respect to $\dd w_1\dd w_2$. This gives the law of $(\alpha,\beta)$; it is a special case of a formula of Dixon and Anderson, see \cite{FW08}. The law of $X$ is invariant under conjugation by the elements of the subgroup $Sp(2)$ that acts on the coordinates $1$ and $3$. So we can assume that $X'=h\diag(\mu_1,\mu_2)h^*$, where $h\in Sp(2)$ is independent of $(\mu_1,\mu_2)$ and its law is the Haar measure. Then $X_{11}+X_{33}=\mu_1+\mu_2=2u_2+\alpha-\beta$ and $X_{11}-X_{33}=(\mu_1-\mu_2)\,c$ with $c=|h_{11}|^2-|h_{12}|^2$. As $(h_{11},h_{12})$ is uniformly distributed on $\bS^7$, $c$ has the density $\frac34(1-c^2)$.
+\end{proof}
+
+\begin{lemma}\label{l:sec14}
+Let $t$ be an interior point of the interval $\{\ip ux:x\in K\}$, and let $T=t+2\ell u_2$. Then
+\begin{equation}\label{e:sec14}
+a_u(t)=\frac{720\sqrt2\,k}{(b_1b_2(b_1+b_2))^3}\int\int_0^{z/2}p^4\,I\big[(p-\gamma)_+\big]\dd p\dd\eta,\qquad\gamma=\frac{(T+\ell(\alpha-\beta))^2}{(\alpha+\beta)^2}-\ell^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The number $a_u(t)$ is the density at $t$ of the image of the volume on $K$ under the map $x\mapsto\ip ux$. Let $x=\xi q+\eta q'\in\Omega$ and $p=\frac12(\xi^2-3\eta^2)=\frac12\xi^2-\ell^2$. For given $\alpha$ and $\beta$ the value of \eqref{e:law} is $t$ if $c=\frac{\sqrt2\,(T+\ell(\alpha-\beta))}{\xi(\alpha+\beta)}$, and then $1-c^2=\frac2{\xi^2}(p-\gamma)$. So the density of $\ip u{g\cdot x}$ at $t$ is $180\sqrt2\,\xi^{-3}(b_1b_2(b_1+b_2))^{-3}I[(p-\gamma)_+]$. We multiply it by $\Pi(x)^4=4\xi^4p^4$, integrate over $\Omega$, and use that $\dd p=\xi\dd\xi$ for fixed $\eta$. By \eqref{e:weyl4} this gives \eqref{e:sec14} for almost every $t$. Both sides are continuous functions of $t$ in the interior of the interval: the left side by the Brunn--Minkowski theorem, and the right side by dominated convergence, because $W|\gamma|$ is bounded.
+\end{proof}
+
+\subsection{The sections near \texorpdfstring{$q$}{q}}
+Let $S=\sin\eps$. For $u=u_\eps$ we have $T=t+2\eta S$ and
+\begin{equation}\label{e:bS}
+b_{1,2}=\tfrac1{\sqrt2}(\cos\eps\mp\sqrt3\,S),\quad b_1+b_2=\sqrt2\cos\eps,\quad b_1b_2=\tfrac12(1-4S^2),\quad\ell(b_1-b_2)=-3\eta S .
+\end{equation}
+As in Section~\ref{s:eight} let $a(\eps,t)=a_{u_\eps}(t)$.
+
+\begin{lemma}\label{l:taylor}
+As $(\eps,t)\to(0,0)$,
+\begin{multline}\label{e:taylor}
+a(\eps,t)=\frac{3k}{32\cos^3\eps}\int\Big\{\frac5{48}(3-4S^2)z^6-\big[2t^2+4\eta tS-(1-4S^2)\eta^2\big]z^5+5(t+2\eta S)^4z^4\Big\}\dd\eta\\
++O\big((|\eps|+|t|)^5\big).
+\end{multline}
+\end{lemma}
+
+\begin{proof}
+We write $(p-\gamma)_+=(p-\gamma)+(\gamma-p)_+$ in \eqref{e:sec14}. By elementary integration (the logarithms cancel)
+\[
+\begin{gathered}
+I[1]=\tfrac1{144}(b_1b_2)^3(b_1+2b_2)(2b_1+b_2),\qquad I\big[(\alpha+\beta)^{-2}\big]=\tfrac1{12}(b_1b_2)^3,\\
+I\big[(\alpha-\beta)(\alpha+\beta)^{-2}\big]=\tfrac1{36}(b_1b_2)^3(b_1-b_2),\qquad I\big[\alpha\beta(\alpha+\beta)^{-2}\big]=\tfrac1{72}(b_1b_2)^4 .
+\end{gathered}
+\]
+We have $(\alpha+\beta)^2\gamma=T^2+2\ell T(\alpha-\beta)-4\ell^2\alpha\beta$, $\int_0^{z/2}p^5\dd p=\frac{z^6}{384}$, $\int_0^{z/2}p^4\dd p=\frac{z^5}{160}$, and by \eqref{e:bS} $(b_1+2b_2)(2b_1+b_2)=2(b_1+b_2)^2+b_1b_2=\frac32(3-4S^2)$. Hence
+\[
+\int_0^{z/2}p^4\,I[p-\gamma]\dd p=(b_1b_2)^3\Big\{\frac{(3-4S^2)z^6}{36864}-\frac{z^5}{3840}\big[2t^2+4\eta tS-(1-4S^2)\eta^2\big]\Big\} .
+\]
+As $720\sqrt2\,k\,(b_1+b_2)^{-3}=360\,k\cos^{-3}\eps$, this gives the first two terms of \eqref{e:taylor}. For the third term we show that, uniformly in $\eta$,
+\begin{equation}\label{e:quartic}
+\int_0^{z/2}p^4\,I\big[(\gamma-p)_+\big]\dd p=\frac{(b_1b_2)^2}{1536}\,z^4T^4+O(|T|^5)\qquad(T\to0).
+\end{equation}
+Let $T>0$; for $T<0$ we change the signs of $T$ and $\ell$. For $p'>0$ let $r=(p'+\ell^2)^{1/2}$. As $r>|\ell|$, we have $\gamma>p'$ if and only if $(r-\ell)\alpha+(r+\ell)\beta<T$. This is a triangle whose legs have the product $T^2/(r^2-\ell^2)=T^2/p'$, and the integral of $\alpha\beta$ over it is $\frac{T^4}{24\,p'^2}$. So
+\[
+\int_0^\infty\int_0^\infty\alpha\beta\,(\gamma-p)_+\dd\alpha\dd\beta=\int_p^\infty\frac{T^4}{24\,p'^2}\dd p'=\frac{T^4}{24\,p} .
+\]
+For $p'\ge p$ the triangle is contained in $\{\alpha,\beta\le C_0T/p\}$, because $r-|\ell|\ge(p+\ell^2)^{1/2}-|\ell|\ge p/C_0$. On $R$ we have $W=\alpha\beta\big((b_1b_2)^2+O(\alpha+\beta)\big)$. So $I[(\gamma-p)_+]\le CT^4/p$, and if $p\ge C_1T$ with a large constant $C_1$, then the triangles are contained in $R$ and $I[(\gamma-p)_+]=\frac{(b_1b_2)^2T^4}{24\,p}+O(T^5/p^2)$. We multiply by $p^4$ and integrate over $(0,\frac z2)$. The interval $p\le C_1T$ contributes only $O(T^8)$, and \eqref{e:quartic} follows. We have $\frac{360}{1536\,b_1b_2}=\frac{15}{32}+O(S^2)$ by \eqref{e:bS}, so \eqref{e:quartic} gives the third term of \eqref{e:taylor}.
+\end{proof}
+
+\subsection{The projection in the direction \texorpdfstring{$q$}{q}}
+Let $\Theta_\eps(x)=\int_G|\ip{u_\eps}{g\cdot x}|\dd g$ and $\Theta=\Theta_0$. These functions are invariant and homogeneous of degree $1$. On $\Sigma$ we write $\Theta_\eps(\xi,\eta)$ for $\Theta_\eps(\xi q+\eta q')$. By \eqref{e:weyl4} and \eqref{e:graph}, and since $\Pi^4=\frac14\xi^4z^4$ on $\partial'\Omega$,
+\begin{equation}\label{e:pro14}
+P_K(u_\eps)=\frac12\int_{\partial K}|\ip{u_\eps}N|\dd\cH^{13}=\frac k8\int\xi^4z^4\,\Theta_\eps(1,-\xi')\dd\eta .
+\end{equation}
+
+\begin{lemma}\label{l:diff14}
+$\displaystyle(P_K-A_K)(q)\ge\frac{3k}{320}\int\xi^2z^4\omega^2\dd\eta$.
+\end{lemma}
+
+\begin{proof}
+For $x\ne0$ the analytic function $g\mapsto\ip q{g\cdot x}$ on the connected group $G$ is not identically $0$, because $E$ is an irreducible representation of $G$. So its zero set has measure $0$. Hence $\Theta$ is of class $C^1$ outside the origin, and $\nabla\Theta(x)=\int_G\sgn\ip{g\cdot q}x\;g\cdot q\dd g$. For $u\in\bS^{13}$ the divergence theorem for the constant vector field $u$ in the two halves $\{x\in K:\pm\ip ux>0\}$ of $K$ gives $\int_{\partial K}\sgn\ip ux\,\ip u{N(x)}\dd\cH^{13}(x)=2A_K(u)$. We put $u=g\cdot q$ and take the mean over $g$. So $A_K(q)=\frac12\int_{\partial K}\ip{\nabla\Theta(x)}{N(x)}\dd\cH^{13}(x)$, and
+\begin{equation}\label{e:diff14}
+(P_K-A_K)(q)=\frac12\int_{\partial K}\big[\Theta(N(x))-\ip{\nabla\Theta(x)}{N(x)}\big]\dd\cH^{13}(x) .
+\end{equation}
+
+For $u=q$ we have $u_2=0$ and $b_1=b_2=\frac1{\sqrt2}$. In Lemma~\ref{l:law} we replace $\alpha,\beta$ by $\frac\alpha{\sqrt2},\frac\beta{\sqrt2}$. So for $|\tau|\le\frac1{\sqrt3}$ the law of $\ip q{g\cdot(q+\tau q')}$ is the law of $\frac12(\alpha+\beta)(c-\zeta)$ with $\zeta=\sqrt3\,\tau\,\frac{\alpha-\beta}{\alpha+\beta}\in[-1,1]$, where $(\alpha,\beta)\in[0,1]^2$ has the density $15(\alpha+\beta)w$, $w=\alpha\beta(1-\alpha^2)(1-\beta^2)$. Since $\int_{-1}^1|c-\zeta|(1-c^2)\dd c=\frac12+\zeta^2-\frac16\zeta^4$,
+\[
+\Theta(1,\tau)=\frac{45}8\int_0^1\!\!\int_0^1w\Big[\frac{(\alpha+\beta)^2}2+3\tau^2(\alpha-\beta)^2-\frac{3\tau^4}2\,\frac{(\alpha-\beta)^4}{(\alpha+\beta)^2}\Big]\dd\alpha\dd\beta=\frac{139+66\tau^2-9\tau^4}{640}=:f(\tau).
+\]
+So $\Theta(\xi,\eta)=\xi f(\eta/\xi)$ in $\cD$. On $\partial'\Omega$ let $\sigma=\frac\eta\xi$ and $\tau=-\xi'$. Both numbers belong to $[-\frac1{\sqrt3},\frac1{\sqrt3}]$, and by \eqref{e:graph}
+\[
+\big[\Theta(N)-\ip{\nabla\Theta(x)}N\big]\dd l=\big[f(\tau)-f(\sigma)-(\tau-\sigma)f'(\sigma)\big]\dd\eta=\frac{(\tau-\sigma)^2}{640}\big[66-9(\tau^2+2\tau\sigma+3\sigma^2)\big]\dd\eta .
+\]
+This is at least $\frac3{40}(\tau-\sigma)^2\dd\eta=\frac3{40}\,\omega^2\xi^{-2}\dd\eta$. Now the claim follows from \eqref{e:diff14} and \eqref{e:weyl4}.
+\end{proof}
+
+\subsection{A relation of order four}
+For a function $w$ with an expansion $w(\eps)=\sum_{j=0}^4w_jS^j+o(S^4)$, $S=\sin\eps\to0$, let
+\[
+\mathcal L(w)=w_0-\tfrac{260}{729}\,w_2+\tfrac8{243}\,w_4 .
+\]
+As $F(u_\eps)=-\sin3\eps=4S^3-3S$, this is the functional $\ell_4$ of \eqref{e:ell}, and the following lemma contains the relation $\ell_4(P_K-A_K)=0$ for every invariant convex body. We give a direct proof, which does not use Proposition~\ref{p:bodies}(b) and (c).
+
+\begin{lemma}\label{l:rel14}
+The functions $\eps\mapsto A_K(u_\eps)$ and $\eps\mapsto P_K(u_\eps)$ have such expansions, and
+\[
+\mathcal L\big(A_K(u_\eps)\big)=\mathcal L\big(P_K(u_\eps)\big)=\frac{20\,k}{729}\int\xi^4z^4\dd\eta .
+\]
+\end{lemma}
+
+\begin{proof}
+For $A_K(u_\eps)=a(\eps,0)$ we use \eqref{e:taylor}. As $\cos^{-3}\eps=1+\frac32S^2+\frac{15}8S^4+\dots$,
+\[
+\mathcal L\big((3-4S^2)\cos^{-3}\eps\big)=\tfrac{2048}{729},\qquad\mathcal L\big((1-4S^2)\cos^{-3}\eps\big)=\tfrac{1280}{729},\qquad\mathcal L\big(80S^4\cos^{-3}\eps\big)=\tfrac{1920}{729}.
+\]
+So $\mathcal L(A_K(u_\eps))=\frac{3k}{32}\cdot\frac{640}{2187}\int z^4(z^2+6z\eta^2+9\eta^4)\dd\eta$, and $z+3\eta^2=\xi^2$.
+
+For $P_K$ it is sufficient, by \eqref{e:pro14}, to prove that $\Theta_\eps(1,\tau)$ has an expansion with an error $O(|S|^5)$ that is uniform in $|\tau|\le\frac1{\sqrt3}$, and that $\mathcal L(\Theta_\eps(1,\tau))=\frac{160}{729}$ for all these $\tau$. By Lemma~\ref{l:law}
+\[
+\Theta_\eps(1,\tau)=\frac{90}{\sqrt2\,(b_1b_2(b_1+b_2))^3}\,I\big[(\alpha+\beta)^2j(\zeta)\big],\qquad\zeta=\sqrt3\,\tau\,\frac{2u_2+\alpha-\beta}{\alpha+\beta},
+\]
+\[
+j(\zeta)=\int_{-1}^1|c-\zeta|(1-c^2)\dd c=\tfrac12+\zeta^2-\tfrac16\zeta^4+\tfrac16(|\zeta|-1)_+^3(|\zeta|+3).
+\]
+We have $|\zeta|\le\frac{2|u_2|+|\alpha-\beta|}{\alpha+\beta}$. So if $|\zeta|>1$, then $\min(\alpha,\beta)<|u_2|$ and $|\zeta|-1\le\frac{2|u_2|}{\alpha+\beta}$. As $W\le C\alpha\beta$, it follows that $(\alpha+\beta)^2W(|\zeta|-1)_+^3(|\zeta|+3)\le C|u_2|^4$, and this function is $0$ outside a set of measure at most $C|u_2|$. So the last term of $j$ contributes only $O(|S|^5)$. The other terms lead to the integrals (note that $3u_2=b_2-b_1$)
+\begin{align*}
+I\big[(\alpha+\beta)^2\big]&=\tfrac1{1800}(b_1b_2)^3\big[10(b_1^4+b_2^4)+35b_1b_2(b_1^2+b_2^2)+49b_1^2b_2^2\big],\\
+I\big[(2u_2+\alpha-\beta)^2\big]&=\tfrac1{16200}(b_1b_2)^3\big[10(b_1^4+b_2^4)+35b_1b_2(b_1^2+b_2^2)+9b_1^2b_2^2\big],\\
+I\big[(2u_2+\alpha-\beta)^4(\alpha+\beta)^{-2}\big]&=\tfrac1{48600}(b_1b_2)^3\big[190(b_1^4+b_2^4)-535b_1b_2(b_1^2+b_2^2)+771b_1^2b_2^2\big].
+\end{align*}
+With \eqref{e:bS} we obtain $\Theta_\eps(1,\tau)=f(\tau)+f_2(\tau)S^2+f_4(\tau)S^4+O(|S|^5)$, where
+\[
+f_2(\tau)=\frac{-7+342\tau^2-483\tau^4}{1280},\qquad f_4(\tau)=\frac{53-1218\tau^2-18743\tau^4}{5120}.
+\]
+In $f-\frac{260}{729}f_2+\frac8{243}f_4$ the coefficients of $\tau^2$ and $\tau^4$ are $0$, and the constant term is $\frac{160}{729}$.
+\end{proof}
+
+\subsection{The maximal sections near \texorpdfstring{$q$}{q}}
+Let
+\[
+Z=\int z^5\dd\eta>0,\qquad h=\frac1Z\int\eta z^5\dd\eta,\qquad J=\int z^4\big[(2\eta-h)^4-16\eta^4\big]\dd\eta .
+\]
+
+\begin{lemma}\label{l:max14}
+We have $M_K(q)=A_K(q)$ and, as $\eps\to0$,
+\[
+M_K(u_\eps)-A_K(u_\eps)=\frac{3k}{32\cos^3\eps}\big(2h^2Z\,S^2+5J\,S^4\big)+O(|\eps|^5).
+\]
+\end{lemma}
+
+\begin{proof}
+As $-q\in Gq$, the function $a(0,\cdot)$ is even. By the Brunn--Minkowski theorem $a(0,\cdot)^{1/13}$ is concave on its support, and $a(0,t)=a(0,0)-\frac{3k}{16}Zt^2+O(t^4)$ by \eqref{e:taylor}. So $0$ is the only maximum point of $a(0,\cdot)$. Hence $M_K(q)=A_K(q)$, and the maximum points $t_\eps$ of $a(\eps,\cdot)$ tend to $0$ as $\eps\to0$. By \eqref{e:taylor}
+\[
+\frac{32\cos^3\eps}{3k}\big(a(\eps,t)-a(\eps,0)\big)=-2Zt^2-4hZtS+5\int z^4\big[(t+2\eta S)^4-16\eta^4S^4\big]\dd\eta+O\big((|\eps|+|t|)^5\big).
+\]
+For $t=t_\eps$ the left side is nonnegative, so $|t_\eps|\le C|\eps|$. We put $t=\tau S$ with bounded $\tau$. Then the right side is
+\[
+S^2\big[2h^2Z-2Z(\tau+h)^2\big]+5S^4\int z^4\big[(\tau+2\eta)^4-16\eta^4\big]\dd\eta+O(|S|^5).
+\]
+The integral is $J+O(|\tau+h|)$, and $-2ZS^2(\tau+h)^2+CS^4|\tau+h|\le C'S^6$. So the maximum over $\tau$ is at most $2h^2ZS^2+5JS^4+O(|S|^5)$, and $\tau=-h$ gives the same lower bound.
+\end{proof}
+
+\subsection{End of the proof}
+
+\begin{proof}[Proof of Theorem \ref{t:far}]
+Let $P_K-M_K$ be equal to a constant $c_0$ in a neighbourhood of $Gq=\{u\in\bS^{13}:\tr u^3=0\}$. By Lemma~\ref{l:max14} $c_0=(P_K-A_K)(q)$, and $P_K(u_\eps)-A_K(u_\eps)=c_0+\big(M_K(u_\eps)-A_K(u_\eps)\big)$ for small $|\eps|$. We apply $\mathcal L$. By Lemma~\ref{l:rel14} the left side gives $0$. So by Lemma~\ref{l:max14}
+\begin{equation}\label{e:B}
+(P_K-A_K)(q)=\frac{3k}{32}\Big[\frac{260}{729}\cdot2h^2Z-\frac8{243}\big(3h^2Z+5J\big)\Big]=\frac k{972}\,\mathcal B,\qquad\mathcal B=56\,h^2Z-15J .
+\end{equation}
+
+\emph{Step 1: another form of $\mathcal B$.} If $\phi$ is a Lipschitz function on $[\eta_-,\eta_+]$, then the integral of $(z^5\phi)'$ is $0$. As $z'=2\omega-8\eta$, this gives
+\begin{equation}\label{e:parts}
+\int z^4\eta\,\phi\dd\eta=\frac14\int z^4\omega\,\phi\dd\eta+\frac1{40}\int z^5\phi'\dd\eta .
+\end{equation}
+For $\phi=z$ we get $hZ=\frac14\int z^5\omega\dd\eta$, and for $\phi=\eta^2$ we get $\int z^4\eta^3\dd\eta=\frac14\int z^4\omega\eta^2\dd\eta+\frac1{20}hZ$. Since $16\eta^4-(2\eta-h)^4=32h\eta^3-h^2\big[(h-4\eta)^2+8\eta^2\big]$,
+\begin{equation}\label{e:B2}
+\mathcal B=80\,h^2Z+120\,h\int z^4\omega\eta^2\dd\eta-15\,h^2\int z^4\big[(h-4\eta)^2+8\eta^2\big]\dd\eta .
+\end{equation}
+
+\emph{Step 2: a moment inequality.} We claim that
+\begin{equation}\label{e:m4}
+\int z^4\,\frac{\eta^4}{\xi^2}\dd\eta\le\frac1{64}\,Z .
+\end{equation}
+Let $\sigma=\frac\eta\xi$ and $R_j=\int\xi^2z^4|\sigma|^j\dd\eta$. Then $Z=R_0-3R_2$, and the left side of \eqref{e:m4} is $R_4$. The integrals of $(z^5\eta)'$ and $(z^5\eta^3\xi^{-2})'$ are $0$. With $z'=2\xi\xi'-6\eta$ this gives
+\[
+33R_2=R_0+10\int\xi^2z^4\xi'\sigma\dd\eta,\qquad39R_4=3R_2+\int\xi^2z^4\xi'(8\sigma^3+6\sigma^5)\dd\eta .
+\]
+Since $|\xi'|\le\frac1{\sqrt3}$ and $|\sigma|\le\frac1{\sqrt3}$, the Cauchy--Schwarz inequality implies
+\[
+33R_2\le R_0+\tfrac{10}{\sqrt3}(R_0R_2)^{1/2},\qquad37R_4\le3R_2+\tfrac8{\sqrt3}(R_2R_4)^{1/2}.
+\]
+From these quadratic inequalities for $(R_2/R_0)^{1/2}$ and $(R_4/R_2)^{1/2}$ we get $R_2\le\frac2{25}R_0$ and $R_4\le\frac17R_2$. Hence $Z\ge\frac{19}{25}R_0$ and $R_4\le\frac2{175}R_0\le\frac2{133}Z$.
+
+\emph{Step 3: conclusion.} Let $D=\int\xi^2z^4\omega^2\dd\eta$. As $z\le\xi^2$, the Cauchy--Schwarz inequality and \eqref{e:m4} give
+\begin{gather*}
+4|h|Z=\Big|\int z^5\omega\dd\eta\Big|\le D^{1/2}\Big(\int\frac{z^6}{\xi^2}\dd\eta\Big)^{1/2}\le(DZ)^{1/2},\\
+\Big|\int z^4\omega\eta^2\dd\eta\Big|\le D^{1/2}\Big(\int z^4\,\frac{\eta^4}{\xi^2}\dd\eta\Big)^{1/2}\le\frac18(DZ)^{1/2}.
+\end{gather*}
+So $h^2Z\le\frac D{16}$. The last term of \eqref{e:B2} is not positive, and therefore $\mathcal B\le5D+120\cdot\frac14\cdot\frac18D=\frac{35}4D$. By Lemma~\ref{l:diff14} and \eqref{e:B}
+\[
+\frac{3k}{320}\,D\le(P_K-A_K)(q)=\frac k{972}\,\mathcal B\le\frac{35\,k}{3888}\,D .
+\]
+As $\frac{35}{3888}<\frac3{320}$, we have $D=0$. So $\omega=0$ almost everywhere, and $K$ is a ball.
+\end{proof}
+
+By the proof of Theorem~\ref{t:coh} an invariant body under a group $\Gamma\subset O(14)$ with an orbit of codimension at most one is, up to an isometry, $Sp(3)$-invariant if it is not covered by the cases of even $g$ and of $g=1$. So the condition of closeness in Theorem~\ref{t:coh}(b) is not needed for $d=14$.

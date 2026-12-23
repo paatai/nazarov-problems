@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+Output of ../recheck.py anc/certificates.json (exact arithmetic): the eight kernels in dimension 60 and the dual certificates
+s = 15, d = 60: OK (l1 = 10, 37 differences)
+s = 17, d = 60: OK (l1 = 35, 33 differences)
+s = 19, d = 60: OK (l1 = 25, 35 differences)
+s = 21, d = 60: OK (l1 = 30, 37 differences)
+s = 23, d = 60: OK (l1 = 35, 39 differences)
+s = 25, d = 60: OK (l1 = 35, 41 differences)
+s = 27, d = 60: OK (l1 = 40, 43 differences)
+s = 31, d = 60: OK (l1 = 35, 47 differences)
+dual (s,d) = (31,91): OK (l1 = 120, 55 differences)
+dual (s,d) = (61,97): OK (l1 = 100, 31 differences)
+ALL CERTIFICATES CONFIRMED

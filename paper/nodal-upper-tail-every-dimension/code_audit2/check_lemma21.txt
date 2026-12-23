@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+violations: 0
+largest ratio trig          0.114
+largest ratio alg           0.057
+largest ratio trig_noconst  3.500
+largest ratio linear        1.000

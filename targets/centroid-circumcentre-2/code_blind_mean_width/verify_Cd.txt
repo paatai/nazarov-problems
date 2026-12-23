@@ -1,0 +1,6 @@
+phi_2.txt d=2 VERIFIED: Phi > 0. Boxes 22263 (positive 2080, positive with multiplier 6913, outside of the Gram domain 2139), depth 33, smallest certified lower bound 5.7e-09, self-tests 22
+phi_3.txt d=3 VERIFIED: Phi > 0. Boxes 28713 (positive 2584, positive with multiplier 8921, outside of the Gram domain 2852), depth 40, smallest certified lower bound 5.2e-08, self-tests 28
+phi_4.txt d=4 VERIFIED: Phi > 0. Boxes 25507 (positive 2274, positive with multiplier 8228, outside of the Gram domain 2252), depth 33, smallest certified lower bound 1.2e-06, self-tests 25
+phi_5.txt d=5 VERIFIED: Phi > 0. Boxes 30171 (positive 2496, positive with multiplier 10098, outside of the Gram domain 2492), depth 34, smallest certified lower bound 2.1e-07, self-tests 30
+phi_6.txt d=6 VERIFIED: Phi > 0. Boxes 29499 (positive 2376, positive with multiplier 10018, outside of the Gram domain 2356), depth 34, smallest certified lower bound 1.6e-06, self-tests 29
+phi_4_0.71.txt d=4 VERIFIED: Phi > 0. Boxes 9559 (positive 949, positive with multiplier 2944, outside of the Gram domain 887), depth 27, smallest certified lower bound 1.6e-05, self-tests 9

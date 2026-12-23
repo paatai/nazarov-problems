@@ -1,0 +1,724 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The Bellman equation of a dyadic estimate: necessity and sufficiency in the viscosity sense},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\Om}{\Omega}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\BB}{\mathbb{B}}
+\newcommand{\ff}{\mathbf{f}}
+\newcommand{\gf}{\mathbf{g}}
+\newcommand{\av}[1]{\langle #1\rangle}
+
+\begin{document}
+
+\title[The Bellman equation of a dyadic estimate]{The Bellman equation of a dyadic estimate:\\ necessity and sufficiency in the viscosity sense}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42B20, 49L25; Secondary 35D40, 42B35, 49L20, 60G42}
+\keywords{Bellman function, Bellman equation, viscosity solution, dyadic harmonic analysis, main inequality, supersolution, Carleson embedding theorem, inverse H\"older inequality, Burkholder's inequality}
+
+\begin{abstract}
+Nazarov, Treil and Volberg left open whether the solvability of the Bellman equation of a problem in dyadic harmonic analysis, interpreted so that it is not satisfied trivially, is necessary and whether it is sufficient for the estimate that the problem encodes. We read the equation as they propose: the supremum is zero and is attained at a non-zero control. For functions that are not smooth we use the viscosity sense. Suppose that the admissible moves are exactly those that run inside the state space, for instance that the state space is convex and all moves in it are admissible, and that a long move gains at most as much as the infinitesimal moves along the same segment. Then the estimate holds if and only if the equation, with natural side conditions, has a solution, and the Bellman function, smooth or not, is the least solution. If one of the two hypotheses is dropped, a solution need not give the estimate, and the Bellman function need not be a solution. In four of the five problems treated by Nazarov, Treil and Volberg the Bellman function is the least solution. In the fifth, the inverse H\"older inequality with a given exponent, there can be a smooth solution with the required bounds although the inequality is false.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question}\label{ss:question}
+Nazarov, Treil and Volberg \cite{NTV01} compare the Bellman function method of harmonic analysis with stochastic optimal control. In stochastic control a diffusion $dx^s=\sigma(\alpha_s,x^s)\,dw^s+b(\alpha_s,x^s)\,ds$ with control $\alpha_s\in A$ and profit density $f^\alpha(x)$ has a Bellman function $v$, the supremum of the expected profit, and formally
+\begin{equation}\label{eq:NTV18}
+\sup_{\alpha\in A}\bigl[L^\alpha(x)v(x)+f^\alpha(x)\bigr]=0,\qquad L^\alpha=\sum_kb_k(\alpha,x)\partial_k+\sum_{i,j}a^{ij}(\alpha,x)\partial_i\partial_j,\quad a^{ij}=\tfrac12\sum_k\sigma^{ik}\sigma^{jk}.
+\end{equation}
+This is the Bellman equation (1.8) of \cite{NTV01}. In a dyadic problem the Bellman function $B(x)$ is the supremum of a dyadic sum over all functions, or weights, whose averages over the top interval are the coordinates of $x$. It satisfies a discrete inequality of concavity type, the \emph{main inequality}. The infinitesimal form of the main inequality is a differential inequality, and the corresponding Bellman equation is, for Theorem~2.1 of \cite{NTV01},
+\begin{equation}\label{eq:NTV27}
+\sup_{\alpha\in\R^2}\Bigl[\frac12\sum_{j,k=1}^2\frac{\partial^2B(x)}{\partial x_j\partial x_k}\,\alpha_j\alpha_k+4\,\frac{\alpha_2^2}{x_2^2}\Bigr]=0.
+\end{equation}
+Here the control $\alpha$ is the jump: the averages over the two halves of an interval are $x\pm\alpha$. In \eqref{eq:NTV27} the value $\alpha=0$ is allowed, so every function that satisfies the differential inequality solves the equation. The fifth item of the conclusions of \cite[Section~5]{NTV01} says the following (page numbers refer to the preprint of \cite{NTV01}; this is p.~30).
+\begin{quote}
+The Bellman equation is best to interpret as a system of inequalities. There are several reasons for that. First of all, if we just formally write the equation (1.8), in our situation any supersolution, i.\,e.\ any function satisfying the inequalities satisfies the equation as well (supremum is attained and equal $0$ at $\alpha = 0$). So something else is needed to get the equation: for example one can require that the supremum is attained at some non-zero $\alpha$.
+
+Moreover, if we find a way to interpret the equation, its solvability is not equivalent to our original problem. We do not know if it is necessary, because we do not know apriori that $B$ is smooth, and we do not know if it is sufficient.
+\end{quote}
+
+We study two questions for the interpretation that is proposed in this quotation. \emph{Necessity:} is the true Bellman function, which need not be smooth, a solution? \emph{Sufficiency:} does the existence of a solution imply the estimate, and does a solution identify the Bellman function? The word ``necessary'' has this meaning in \cite[Section~2.3.4]{NTV01}, where it is noted that, under some additional assumption, a $C^2$-smooth Bellman function must satisfy the equation.
+
+Both answers are positive if the admissible moves are exactly those that run inside the state space and if long moves gain at most as much as the infinitesimal moves that they replace; this is Theorem~\ref{thm:main}. The first condition holds, for instance, if the state space is convex and all moves in it are admissible. In general both answers are negative; this is Theorem~\ref{thm:counter}. Theorem~\ref{thm:source} concerns the five problems that are treated in \cite{NTV01}.
+
+\subsection{The setting}\label{ss:setting}
+Let $D\subset\R^d$ be a set with non-empty interior $\Om$; it is called the \emph{state space}. Let $\cC\subset\R^d$ be a closed set that spans $\R^d$ and satisfies $s\alpha\in\cC$ for $\alpha\in\cC$, $s\in\R$. Let $\cK\subset\R^d$ be a closed set that contains $0$ and satisfies $s\beta\in\cK$ for $\beta\in\cK$, $s\ge0$. In many problems $\cC=\R^d$ and $\cK=\{0\}$. There are two kinds of moves.
+\begin{itemize}
+\item A \emph{chord} leads from $x$ to $x+\alpha$ or to $x-\alpha$, with probability $\frac12$ each. Here $0\ne\alpha\in\cC$ and $x,x+\alpha,x-\alpha\in D$. It has a gain $G(x,\alpha)\in[0,\infty)$.
+\item A \emph{drift} leads from $x$ to $x-\beta$. Here $0\ne\beta\in\cK$ and $x,x-\beta\in D$. It has a gain $H(x,\beta)\in[0,\infty)$.
+\end{itemize}
+A set of \emph{admissible} moves is given, and a function $g\colon D\to[-\infty,\infty)$, the \emph{bonus}. A \emph{strategy} that starts at $x$ is a finite tree of admissible moves with root $x$: at every node one either stops or makes an admissible move. Its \emph{value} is the expected sum of the gains plus the expectation of $g$ at the leaves. The \emph{Bellman function} $B(x)$ is the supremum of the values of all strategies that start at $x$. Since one may stop at once, $B\ge g$.
+
+In a dyadic problem the position that belongs to a dyadic interval $J$ is the vector of the averages over $J$. The passage from $J$ to its halves is a chord, and a drift describes a term that is added at $J$ itself. For the five problems of \cite{NTV01} the function $B$ is the Bellman function defined there; see Section~\ref{s:source}.
+
+The \emph{infinitesimal gains} are continuous functions $f\colon\Om\times\cC\to[0,\infty)$ and $h\colon\Om\times\cK\to[0,\infty)$ such that $f(x,s\alpha)=s^2f(x,\alpha)$ for $s\in\R$ and $h(x,s\beta)=s\,h(x,\beta)$ for $s\ge0$. A move that starts at a point $x\in\Om$ is \emph{internal} if the open segments from $x$ to its end points lie in $\Om$, that is, if $x+s\alpha\in\Om$ for $|s|<1$, respectively $x-s\beta\in\Om$ for $0\le s<1$. If $D$ is convex, then all moves that start in $\Om$ are internal. We shall use the following hypotheses, for all $x\in\Om$.
+\begin{itemize}
+\item[(I)] The admissible moves that start at $x$ are exactly the internal ones.
+\item[(G1)] $G(x,\alpha)\ge f(x,\alpha)-o(|\alpha|^2)$ as $\alpha\to0$ in $\cC$, and $H(x,\beta)\ge h(x,\beta)-o(|\beta|)$ as $\beta\to0$ in $\cK$.
+\item[(G2)] The gains are \emph{additive}: for all internal moves that start at $x$
+\begin{equation}\label{eq:G2}
+G(x,\alpha)\le\int_{-1}^1(1-|t|)\,f(x+t\alpha,\alpha)\,dt,\qquad H(x,\beta)\le\int_0^1h(x-t\beta,\beta)\,dt .
+\end{equation}
+\end{itemize}
+The right sides in \eqref{eq:G2} may be infinite. The first one is the limit of the expected gain of a symmetric random walk on the segment $[x-\alpha,x+\alpha]$ that starts at $x$, stops at the end points, and makes small steps $\pm\tau\alpha$ with the gain $\tau^2f(\cdot,\alpha)$. Indeed, $1-|t|$ is the density of the expected time, suitably scaled, that this walk spends near $x+t\alpha$. So (G2) says that a long move gains at most as much as the infinitesimal moves along the same segment. This is the case if there are no gains, and also if $G=f$ and $H=h$ do not depend on $x$.
+
+\subsection{The equation, and its viscosity solutions}\label{ss:equation}
+For $x\in\Om$, $p\in\R^d$ and a symmetric matrix $A$ let
+\begin{equation}\label{eq:M}
+\cM(x;p,A)=\max\Bigl\{\max_{\alpha\in\cC,\,|\alpha|=1}\bigl[\tfrac12A\alpha\cdot\alpha+f(x,\alpha)\bigr],\ \max_{\beta\in\cK,\,|\beta|=1}\bigl[-p\cdot\beta+h(x,\beta)\bigr]\Bigr\};
+\end{equation}
+the second maximum is omitted if $\cK=\{0\}$. For a $C^2$ function $\phi$ we write $\cM[\phi](x)=\cM(x;\nabla\phi(x),D^2\phi(x))$. The interpreted Bellman equation is
+\begin{equation}\label{eq:E}
+\cM[V]=0 .
+\end{equation}
+This is the reading proposed in Section~\ref{ss:question}. Indeed, for a control $(\alpha,\beta)\in\cC\times\cK$ the expression in \eqref{eq:NTV18} is $q(\alpha)+l(\beta)$ with $q(\alpha)=\frac12D^2V\alpha\cdot\alpha+f(x,\alpha)$ and $l(\beta)=-\nabla V\cdot\beta+h(x,\beta)$. Here $q$ is homogeneous of degree $2$ and $l$ is positively homogeneous of degree $1$. If the supremum of $q+l$ is $0$, then $q\le0$ and $l\le0$; it is attained at some $(\alpha,\beta)\ne(0,0)$ if and only if $q(\alpha)=0$ for some $\alpha\ne0$ or $l(\beta)=0$ for some $\beta\ne0$. By homogeneity this is \eqref{eq:E}. In the terminology of Krylov \cite[Chapter~6]{Kry}, \eqref{eq:E} is a \emph{normed} Bellman equation: the expression for the control $\alpha$ is multiplied by $|\alpha|^{-2}$, the one for $\beta$ by $|\beta|^{-1}$. For $\cC=\R^d$, $\cK=\{0\}$ and $f=0$ the equation says that the largest eigenvalue of $D^2V$ is $0$.
+
+The Bellman function need not be differentiable, so we have to say what \eqref{eq:E} means for a continuous function. The idea is to replace the derivatives of $V$ by those of smooth functions that touch the graph of $V$ from one side.
+
+\begin{definition}\label{def:visc}
+Let $U\subset\Om$ be open and $V\in C(U)$. A function $\phi$ \emph{touches $V$ from below} at $x_0\in U$ if $\phi$ is of class $C^2$ near $x_0$, $\phi(x_0)=V(x_0)$, and $\phi\le V$ near $x_0$. It \emph{touches $V$ from above} at $x_0$ if the last condition is replaced by $\phi\ge V$ near $x_0$. The function $V$ is
+\begin{itemize}
+\item a \emph{viscosity supersolution} of \eqref{eq:E} in $U$ if $\cM[\phi](x_0)\le0$ whenever $\phi$ touches $V$ from below at a point $x_0\in U$;
+\item a \emph{viscosity subsolution} of \eqref{eq:E} in $U$ if $\cM[\phi](x_0)\ge0$ whenever $\phi$ touches $V$ from above at a point $x_0\in U$;
+\item a \emph{viscosity solution} of \eqref{eq:E} in $U$ if it is both.
+\end{itemize}
+\end{definition}
+
+If $V$ itself is $C^2$ and $\phi$ touches $V$ from below at $x_0$, then $\nabla\phi(x_0)=\nabla V(x_0)$ and $D^2\phi(x_0)\le D^2V(x_0)$. Since $\cM$ is non-decreasing in $A$, a $C^2$ function is a viscosity supersolution if and only if $\cM[V]\le0$, a subsolution if and only if $\cM[V]\ge0$, and a solution if and only if it satisfies \eqref{eq:E} at every point. At a point where no $C^2$ function touches $V$ from below, nothing is required of a supersolution; for example, a concave function is not touched from below at a corner. (The signs are chosen as in \cite{NTV01}, where supersolutions are majorants. In \cite{CIL} the equation would be written as $-\cM[V]=0$; the notions are the same.)
+
+Here are two examples with $\cC=\R^d$, $\cK=\{0\}$ and $f=0$. On $\R$ the function $-|t|$ is a viscosity supersolution, but not a viscosity solution, since $-t^2$ touches it from above at $0$. On $\R^2$ the function $-|x_1|$ is a viscosity solution of \eqref{eq:E} although it is not smooth: if $\phi$ touches it from above at a point with $x_1=0$, then $\partial_2^2\phi\ge0$ at this point.
+
+By homogeneity $\cM[\phi](x_0)\le0$ is the same as
+\begin{equation}\label{eq:ineq}
+\tfrac12D^2\phi(x_0)\alpha\cdot\alpha+f(x_0,\alpha)\le0\quad(\alpha\in\cC),\qquad -\nabla\phi(x_0)\cdot\beta+h(x_0,\beta)\le0\quad(\beta\in\cK).
+\end{equation}
+So the viscosity supersolutions are the supersolutions of \cite{NTV01}, without the smoothness. The subsolution property is the additional information: if $\phi$ touches $V$ from above at $x_0$, then the inequalities \eqref{eq:ineq} with $\alpha\ne0$, $\beta\ne0$ are not all strict.
+
+We add side conditions, since the bonus and the boundary of $D$ do not enter \eqref{eq:E}. \emph{Problem} (P) is to find a function $V\colon D\to\R$, continuous in $\Om$, such that
+\begin{itemize}
+\item[(P1)] $V\ge g$ on $D$;
+\item[(P2)] $V$ is a viscosity supersolution of \eqref{eq:E} in $\Om$ and a viscosity solution of \eqref{eq:E} in $\{x\in\Om:V(x)>g(x)\}$;
+\item[(P3)] $\liminf_{s\uparrow1}V(x+s(y-x))\ge V(y)$ whenever an internal admissible move leads from a point $x\in\Om$ to a point $y\in D\setminus\Om$;
+\item[(P4)] the main inequality holds for the admissible moves that start at points $x\in D\setminus\Om$, that is,
+\begin{equation}\label{eq:main}
+V(x)\ge\tfrac12\bigl(V(x+\alpha)+V(x-\alpha)\bigr)+G(x,\alpha),\qquad V(x)\ge V(x-\beta)+H(x,\beta).
+\end{equation}
+\end{itemize}
+Where $V=g$ it may be best to stop, and one cannot expect more than a supersolution there. In the five problems of \cite{NTV01} one has $B>g$ in all of $\Om$. In most of the examples below no admissible move starts in $D\setminus\Om$, and then (P4) is void.
+
+\subsection{The main theorem}\label{ss:main}
+\begin{theorem}\label{thm:main}
+Suppose that $g$ is upper semicontinuous in $\Om$, that $B>-\infty$ on $D$, that $B$ is locally bounded from below in $\Om$, and that \textup{(I)}, \textup{(G1)} and \textup{(G2)} hold. Then the following are equivalent.
+\begin{enumerate}
+\item[(a)] $B<\infty$ on $D$, and $B$ is locally bounded from above in $\Om$.
+\item[(b)] Problem \textup{(P)} has a solution.
+\item[(c)] There is a function $V\colon D\to\R$, continuous in $\Om$, that is a viscosity supersolution of \eqref{eq:E} in $\Om$ and satisfies \textup{(P1)}, \textup{(P3)} and \textup{(P4)}.
+\end{enumerate}
+If these conditions hold, then $B$ is a solution of \textup{(P)}, and $B\le V$ on $D$ for every $V$ as in \textup{(c)}. In particular $B$ is the least solution of \textup{(P)}.
+
+Consequently, if $m\colon D\to\R$ is locally bounded from above in $\Om$, then the estimate $B\le m$ holds on $D$ if and only if \textup{(P)} has a solution $V\le m$. If $\cC=\R^d$ and \textup{(a)} holds, then $B$ is locally concave in $\Om$, and at almost every point of $\{x\in\Om:B(x)>g(x)\}$ it has a second order Taylor expansion and satisfies \eqref{eq:E} literally.
+\end{theorem}
+
+Condition (a) is the qualitative form of the estimate; the last paragraph of the theorem gives the form with a prescribed bound $m$. No smoothness of $B$ is assumed. The assumptions on $B$ from below hold, for instance, if $g$ is finite on $D$ and locally bounded from below in $\Om$. If $D$ is convex and all moves with positions in $D$ are admissible, then (I) holds. So on convex state spaces, and for additive gains, the interpreted equation is both necessary and sufficient. A solution gives the estimate, but only the least solution is the Bellman function: Problem (P) can have many solutions, even with the same values on $D\setminus\Om$ (Remark~\ref{rem:nonunique}).
+
+\subsection{The hypotheses (I) and (G2)}\label{ss:counter}
+Neither of the two hypotheses can be omitted. The next theorem gives, for each of them, an example in which (P) has a solution but the estimate is false, and an example in which $B$ is finite and bounded but is not a solution. We write $\av{\varphi}_J$ for the average of $\varphi$ over an interval $J$, and $\av{\varphi}=\av{\varphi}_{[0,1)}$. A \emph{dyadic step function} is a function on $[0,1)$ that is constant on the dyadic intervals of some generation.
+
+\begin{theorem}\label{thm:counter}
+In \textup{(a)}--\textup{(c)} all chords with positions in $D$ are admissible, $\cC=\R^d$, $\cK=\{0\}$ and $f=0$, so \eqref{eq:E} is the equation $\max_{|\alpha|=1}D^2V\alpha\cdot\alpha=0$. In \textup{(a)} and \textup{(b)} all hypotheses of Theorem~\ref{thm:main} hold except \textup{(I)}, and $G=0$. In \textup{(c)} all of them hold except \textup{(G2)}.
+\begin{enumerate}
+\item[(a)] \emph{Long chords; a solution does not give the estimate.} Let $\sqrt2\log2<\eps<1$, let $D=\{x\in\R^2:x_1^2\le x_2<x_1^2+\eps^2\}$, and let $g(x)=e^{x_1}$ if $x_2=x_1^2$ and $g(x)=-\infty$ otherwise. So $B(x)=\sup\av{e^\varphi}$ over the dyadic step functions $\varphi$ with $(\av{\varphi},\av{\varphi^2})=x$ and $\av{\varphi^2}_J-\av{\varphi}_J^2<\eps^2$ for all dyadic $J$. The function
+\begin{equation}\label{eq:beps}
+b_\eps(x)=\frac{1-r}{1-\eps}\,e^{x_1+r-\eps},\qquad r=(\eps^2-x_2+x_1^2)^{1/2},
+\end{equation}
+is continuous on $D$ and $C^\infty$ in $\Om$, and it solves \textup{(P)}. But $B(a,3a^2)=\infty$ for $\log2\le a<\eps/\sqrt2$, and these are points of $\Om$.
+\item[(b)] \emph{Long chords; $B$ is bounded, but it is not a solution.} Let $D=O\cup Q\cup T\subset\R^2$ be the comb with
+\[
+O=\{2\le|x_1|\le3,\ 0\le x_2\le1\},\quad Q=\{|x_1|\le\tfrac12,\ 0\le x_2<1\},\quad T=\{|x_1|\le3,\ 1\le x_2\le2\},
+\]
+and let $g(x)=-|x|^2$ on $O$ and $g=-20$ on $D\setminus O$. Then $-20\le B\le-4$ on $D$, and
+\begin{equation}\label{eq:combbound}
+B(x)\le-4-x_2^2-(1-x_2)^2|x_1|\qquad(x\in Q),
+\end{equation}
+with equality for $x_1=0$. So at the points $(0,y)$, $0<y<1$, one has $B>g$, but $B$ is not a viscosity subsolution there.
+\item[(c)] \emph{Gains that are not additive.} Let $D=[-1,1]$ and $g=0$. If $G(x,\alpha)=\alpha^4(1-|x|)^{-4}$ for $|x|<1$, then $V=1$ solves \textup{(P)}, but $B=\infty$ in $(-1,1)$. If $G(x,\alpha)=\alpha^4$, then $0<B(x)\le1-x^2$ in $(-1,1)$, but $B$ does not solve \textup{(P)}.
+\item[(d)] \emph{A natural example.} For $x\in\R$ let $\BB(x)=\sup|\{\varphi\ge x\}|$ over all $\varphi$ on $[0,1]$ with mean $0$ and dyadic square function $S\varphi\le1$, and let $B(x,t)=\BB(x/\sqrt t)$, $t>0$. The interpreted Bellman equation of $B$ is $\frac12B_{xx}-B_t=0$. In no non-empty open subset of $\{(x,t):0<x<\sqrt3\,\sqrt t\}$ is $B$ a viscosity solution of it.
+\end{enumerate}
+\end{theorem}
+
+In (b), in the second example of (c), and in (d) we show that \emph{the Bellman function} is not a solution. We do not say that (P) has no solution. In (b) the function $-4-x_2^2$ solves (P), and in both examples of (c) the function $V=1$ does. So the general answer is this: without (I) or (G2) a solution need not give the estimate, and the Bellman function need not be a solution.
+
+In (d) a chord in the variable $x$ and a drift in the variable $t$ are made together, so this problem is not literally of the form of Section~\ref{ss:setting}. The mechanism is that of the second example in (c): one step of finite length is better than many short steps, and the equation does not see this. The number $\sqrt3$ is natural here: for $x\ge\sqrt3\,\sqrt t$ the function $B$ is a multiple of $\int_{x/\sqrt t}^\infty e^{-y^2/2}\,dy$ \cite[Section~2.6]{NVV}, and this is a classical solution.
+
+\subsection{The problems of the source}\label{ss:five}
+The paper \cite{NTV01} treats five problems: Theorem~2.1 there, a two-weight inequality (Section~3.1), the inverse H\"older inequality (Section~3.2), the Carleson embedding theorem (Section~3.3), and Burkholder's inequality (Section~4.1).
+
+\begin{theorem}\label{thm:source}
+In \textup{(a)} and \textup{(b)} all moves with positions in $D$ are admissible.
+\begin{enumerate}
+\item[(a)] \emph{Theorem~2.1 of \cite{NTV01} and the two-weight inequality.} Let $\cC=\R^2$, $\cK=\{0\}$, $g=0$, and let either
+\begin{align}
+&D=\{x:e^{x_1}\le x_2\le Ce^{x_1}\},\ 1<C\le\infty,&& G(x,\alpha)=f(x,\alpha)=4\,\alpha_2^2/x_2^2,\label{eq:P1data}\\
+\text{or}\quad&D=\{(u,v):u,v\ge0,\ uv\le1\},&& G(x,\alpha)=f(x,\alpha)=4|\alpha_1\alpha_2| .\label{eq:P2data}
+\end{align}
+Then $B=8(\log x_2-x_1)$, respectively $B=16\sqrt{uv}-4uv$, on $D$. This function is a classical solution of \eqref{eq:E} in $\Om$, and $V\ge B$ in $\Om$ for every continuous viscosity supersolution $V\ge0$ of \eqref{eq:E} in $\Om$.
+\item[(b)] \emph{Carleson embedding and Burkholder's inequality.} Let either
+\begin{equation}\label{eq:Carldata}
+\begin{gathered}
+D=\{x=(F,\ff,M):\ff^2\le F,\ 0\le M\le1\},\qquad\cC=\R^3,\qquad\cK=\{(0,0,\mu):\mu\ge0\},\\
+G=0,\qquad H(x,(0,0,\mu))=\mu\ff^2,\qquad g=0,
+\end{gathered}
+\end{equation}
+or let $1<p<\infty$ and
+\begin{equation}\label{eq:Burkdata}
+\begin{gathered}
+D=\{x=(\ff,\gf,F):|\ff|^p\le F\},\qquad\cC=\{\alpha\in\R^3:|\alpha_1|=|\alpha_2|\},\qquad\cK=\{0\},\\
+G=0,\qquad g(x)=|\gf|^p .
+\end{gathered}
+\end{equation}
+Then the hypotheses of Theorem~\ref{thm:main} and condition \textup{(a)} of that theorem hold, and $B>g$ in $\Om$. So $B$ is the least solution of \textup{(P)}, and it is a viscosity solution of \eqref{eq:E} in all of $\Om$. For the Carleson embedding \eqref{eq:E} is
+\begin{equation}\label{eq:Carleq}
+\max\Bigl\{\max_{|\alpha|=1}\tfrac12D^2B\alpha\cdot\alpha,\ \ff^2-\frac{\partial B}{\partial M}\Bigr\}=0,
+\end{equation}
+and the supersolution $V_0=4\bigl(F-\ff^2/(1+M)\bigr)$ of Nazarov and Treil \cite[Section~1.3]{NT} is another solution of \textup{(P)}.
+\item[(c)] \emph{The inverse H\"older inequality.} Let $c>1$ and $\Om_c=\{x\in\R^2:1\le x_1e^{-x_2}\le c\}$. Let $a\in(0,1)$ and $\lambda\in(1,2)$ be the solutions of
+\begin{equation}\label{eq:alam}
+(1-a)e^a=\frac1c=\lambda(2-\lambda).
+\end{equation}
+Then $1<\frac{\log2}{\log\lambda}<\frac1a$. Let $\frac{\log2}{\log\lambda}<p<\frac1a$. Then there are constants $K$ and $c'>c$ and a continuous function $V$ on $\{1\le x_1e^{-x_2}<c'\}\supset\Om_c$ with the following properties: it is $C^\infty$ and satisfies $\max_{|\alpha|=1}D^2V\alpha\cdot\alpha=0$ where $x_1e^{-x_2}>1$, it equals $x_1^p$ where $x_1e^{-x_2}=1$, and it satisfies the bounds $x_1^p\le V\le Kx_1^p$ that are required in \cite{NTV01}. But the supremum of $\av{w^p}$ over the positive dyadic step functions $w$ with $(\av{w},\av{\log w})=x$ and
+\begin{equation}\label{eq:Ainf}
+\av{w}_J\le c\,\exp\av{\log w}_J\qquad\text{for all dyadic }J
+\end{equation}
+is infinite at some interior points $x$ of $\Om_c$.
+\end{enumerate}
+\end{theorem}
+
+The gains in (a) are additive: in \eqref{eq:P2data} $f$ does not depend on $x$, and in \eqref{eq:P1data} one uses Jensen's inequality and the convexity of $s\mapsto s^{-2}$. But the state spaces in (a) are not convex, except for $C=\infty$, and long chords are admissible whose segments leave $D$. An example for \eqref{eq:P2data} is the chord from $(1,v)$ to $(2,\frac v2)$ and $(0,\frac{3v}2)$ with $\frac89<v<1$. So (I) fails. Still $B$ is the least solution of (P); see the end of Section~\ref{ss:twoweight}. In (b) the state spaces are convex. Equation \eqref{eq:Carleq} is (3.11) of \cite{NTV01}, with the gain $\ff^2\alpha_4$, which is missing in the preprint, and with the sign of the drift corrected. The authors of \cite{NTV01} write (p.~24): ``we did not prove that the Bellman Equation in this sense (supremum is attained at non-zero $\alpha$) is necessary''. By (b) it is, and it holds literally almost everywhere in $\Om$. They also say there that $V_0$ does not satisfy the equation. In the literal reading it does: $V_0$ is a supersolution and is affine in $F$, so the supremum is $0$ and is attained at $\alpha=(1,0,0)$ without drift. But $V_0$ is not the Bellman function; as is observed there, the two functions differ on the boundary $F=\ff^2$. In (c), for the given exponent $p$, the equation is not sufficient: it has a smooth solution with the right boundary values and bounds, but the inverse H\"older inequality $\av{w^p}\le K\av{w}^p$ is false for every $K$. In terms of (P): on the domain without its upper boundary, that is on $\{1\le x_1e^{-x_2}<c\}$, the function $V$ solves (P). On the closed domain moves start also at the upper boundary, and (P4) is an additional discrete condition; see Remark~\ref{rem:closed}.
+
+\subsection{Earlier work}\label{ss:earlier}
+\emph{The source.} That a $C^2$-smooth Bellman function satisfies the equation, under some additional assumption, is noted in \cite[Section~2.3.4]{NTV01}, together with the remark that smoothness is usually hard to prove. That solutions are not unique is observed in \cite[Section~2.3.5]{NTV01}. On a convex state space a smooth supersolution gives the main inequality, and hence the estimate, by integration. For the Carleson embedding, whose state space is convex, Nazarov and Treil \cite[Section~1.1.4]{NT} state that the main inequality is equivalent to the infinitesimal inequalities, with derivatives that ``can be understood in any reasonable sense''; in \cite[p.~22]{NTV01} this is repeated for derivatives in the sense of distributions. So on convex state spaces the part of Theorem~\ref{thm:main} that concerns supersolutions is known in substance, and the question of \cite{NTV01} concerns the equation. On the non-convex state spaces of \cite{NTV01} additional arguments are used (pp.~17 and~19). For the inverse H\"older inequality it is noted there that $D^2V\le0$ on $\Om_c$ does not imply the main inequality, and a function with $D^2V\le0$ on the larger set $\Om_{c^2}$ is used. Theorem~\ref{thm:source}(c) shows that this enlargement cannot be replaced by an arbitrarily small one. That the \emph{discrete} main inequality with the obstacle $g$ has a solution if and only if the estimate holds is classical, and $B$ is then its least solution; see Burkholder \cite{Bur} for martingale transforms, \cite[Section~2.3]{NTV01}, and \cite[Section~2.3]{NVV} and Holmes and Volberg \cite{HV} for the square function. For smooth solutions on convex domains see also Vasyunin and Volberg \cite[Section~5]{VVB}, and for the relation of the method to stochastic control their book \cite[Chapter~2]{VVK}.
+
+\emph{Viscosity solutions.} The method of Theorem~\ref{thm:main} is standard in the theory of viscosity solutions: that value functions are viscosity solutions of their Bellman equations, and the local modification of a supersolution in Section~\ref{s:main}, can be found in the guide of Crandall, Ishii and Lions \cite{CIL}. The normed form of the Bellman equation for unbounded sets of controls is due to Krylov \cite{Kry}. Without gains and drifts Theorem~\ref{thm:main} is close to known results on convex envelopes. That a continuous function is convex if and only if its Hessian is non-negative in the viscosity sense was proved by Alvarez, Lasry and Lions \cite[Lemma~1]{ALL}; for convexity in given directions see \cite[Lemma~2.11]{OR}. For $f=0$ the concavity in Lemma~\ref{lem:integrated}(a) is the corresponding statement for open sets. Oberman \cite{Obe} proved that the convex envelope of a function $g$ is the viscosity solution of an obstacle problem for the smallest eigenvalue of the Hessian. Oberman and Ruan \cite[Theorem~2.13]{OR} proved this, with uniqueness, for envelopes that are convex in the directions of a given symmetric spanning set, on bounded domains and under a condition at the boundary. This includes the equation of Burkholder's inequality, up to the boundary conditions. See also Blanc and Rossi \cite{BR} for games that lead to equations for the eigenvalues of the Hessian. As far as we know, Theorem~\ref{thm:main} with gains, drifts and long moves is new, and viscosity solutions have not been used before for the question of \cite{NTV01}.
+
+\emph{Non-convex state spaces.} For $\eps\le\delta<1$, the functions $b_\delta$ of \eqref{eq:beps} are due to Slavin and Vasyunin \cite{SV}. They proved that $b_\eps$ is the Bellman function for $\sup\av{e^\varphi}$ on $\mathrm{BMO}$ with constant $\eps$, if the condition is imposed on \emph{all} intervals. For the dyadic $\mathrm{BMO}$ the Bellman function is $b_{\delta(\eps)}$ with some $\delta(\eps)>\eps$ if $\eps<\sqrt2\log2$, and it is infinite off the lower boundary if $\eps\ge\sqrt2\log2$. So Theorem~\ref{thm:counter}(a) is known in substance; what we add is its reading as a statement on the equation. For the dyadic problem Slavin and Vasyunin \cite{SV2} replaced local concavity by a stronger condition that takes long chords into account. For the problems with all intervals on parabolic strips, and more generally on simple non-convex planar domains, the Bellman function is the minimal locally concave function, and it is described by a homogeneous Monge--Amp\`ere equation: see Paata Ivanisvili, Osipov, Stolyarov, Vasyunin and Zatitskiy \cite{IOSVZ}, Stolyarov and Zatitskiy \cite{SZ}, and Paata Ivanisvili, Stolyarov, Vasyunin and Zatitskiy \cite{ISVZ}. These results give necessity and sufficiency within those classes. The Bellman function $\BB$ in Theorem~\ref{thm:counter}(d) was studied by Nazarov, Vasyunin and Volberg \cite{NVV}. That the main inequality for $\BB$ implies the concavity of $\BB\circ\Phi^{-1}$, where $\Phi(s)=\int_s^\infty e^{-y^2/2}\,dy$, is shown in \cite[Section~2.4]{NVV} without smoothness, and the computation that is decisive for (d) is in \cite[Section~2.6]{NVV}.
+
+\emph{The problems of the source.} The formula $B=8(\log x_2-x_1)$ is in \cite[Section~2.3.5]{NTV01}, and $B=16\sqrt{uv}-4uv$ is due to Vasyunin and Volberg \cite{VV}. The Bellman function of the Carleson embedding theorem was found by Melas \cite{Mel} and, from the Monge--Amp\`ere equation, by Vasyunin and Volberg \cite{VVC}; the one of Burkholder's inequality is due to Burkholder \cite{Bur}, see also \cite{VVB}. So in these two cases the equation could also be checked on the formula. The function $V$ in Theorem~\ref{thm:source}(c) is the Bellman function of Vasyunin \cite[Theorem~$2_\infty$]{Vas} for weights that satisfy \eqref{eq:Ainf} on \emph{all} intervals, with $c'$ in place of $c$. For the weights that satisfy \eqref{eq:Ainf} on all intervals the inverse H\"older inequality is true if $p<1/a$, and this bound is sharp \cite[Theorem~$1_\infty$]{Vas}. So $V$ solves the equation of the dyadic problem, but it is the Bellman function of another problem.
+
+\subsection{The idea of the proof}\label{ss:idea}
+\emph{From the equation to the estimate.} For a smooth supersolution one integrates \eqref{eq:ineq} along the segment $[x-\alpha,x+\alpha]$. By (G2) this gives the main inequality, and induction over the tree gives $B\le V$. For a viscosity supersolution one first has to show that its restriction to a line is a viscosity supersolution of the restricted equation (Lemma~\ref{lem:lines}). This is not obvious, since a test function on the line has to be extended to an open set in such a way that it stays below the supersolution. The remedy is a penalization of the directions orthogonal to the line. Hypothesis (I) is needed because the equation is only given in $\Om$.
+
+\emph{From the estimate to the equation.} The main inequality for short moves shows that $B$ is a supersolution. Suppose that $B$ is not a subsolution at a point $x_0$ with $B(x_0)>g(x_0)$. Then one can lower $B$ a little near $x_0$ and still have a supersolution $v$ with the same side conditions. There are admissible moves from points near $x_0$ to points far away, and for them the main inequality for $v$ is not clear from the construction. But it follows from the equation, by the first part of the proof. So $B\le v$, a contradiction. In this way the proof of necessity uses sufficiency, and therefore the same hypotheses.
+
+\subsection{What stays open}\label{ss:open}
+Theorem~\ref{thm:main} answers the two questions of Section~\ref{ss:question} for the interpretation \eqref{eq:E} in the viscosity sense. If (I) or (G2) fails, we do not discuss whether (P) still has some solution whenever the estimate holds. The question in \cite{NTV01} is about a method and does not fix a class of problems. We do not know for which non-convex state spaces the equation characterizes the dyadic Bellman function; by Theorem~\ref{thm:counter}(a) and Theorem~\ref{thm:source}(a) both cases occur. We also do not know in which classes of functions the solution of (P) is unique.
+
+\section{Viscosity supersolutions on lines}\label{s:lines}
+
+The first lemma concerns functions of one variable. ``Touches from below'' is defined as in Definition~\ref{def:visc}, with $d=1$.
+
+\begin{lemma}\label{lem:onevar}
+Let $T\subset\R$ be an open interval and $w\in C(T)$.
+\begin{enumerate}
+\item[(a)] If $\psi''(t_0)\le0$ whenever $\psi$ touches $w$ from below at a point $t_0\in T$, then $w$ is concave.
+\item[(b)] If $\psi'(t_0)\ge0$ whenever $\psi$ touches $w$ from below at a point $t_0\in T$, then $w$ is non-decreasing.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $w$ is not concave, there are points $q_1<q<q_2$ in $T$ and an affine function $\ell$ with $\ell(q_1)=w(q_1)$, $\ell(q_2)=w(q_2)$ and $w(q)<\ell(q)$. For small $\eta>0$ the function $\psi(t)=\ell(t)+\eta(t-q_1)(t-q_2)$ still satisfies $w(q)<\psi(q)$, and $\psi=w$ at $q_1$ and $q_2$. So the minimum of $w-\psi$ over $[q_1,q_2]$ is negative and is attained at an interior point $t_0$. Then $\psi+(w-\psi)(t_0)$ touches $w$ from below at $t_0$, but its second derivative is $2\eta>0$.
+
+(b) If $w$ is not non-decreasing, there are $t_1<t_2$ in $T$ with $w(t_1)>w(t_2)$. Choose $t_3\in T$ with $t_3>t_2$, and put
+\[
+\psi(t)=-\eta t-L\max(t-t_2,0)^3,\qquad\eta,L>0 .
+\]
+This is a $C^2$ function with $\psi'<0$. If $\eta(t_2-t_1)<w(t_1)-w(t_2)$, then $(w-\psi)(t_2)<(w-\psi)(t_1)$. If $L$ is large, then also $(w-\psi)(t_2)<(w-\psi)(t_3)$. So $w-\psi$ attains its minimum over $[t_1,t_3]$ at an interior point $t_0$. Then $\psi+(w-\psi)(t_0)$ touches $w$ from below at $t_0$, but its derivative there is negative.
+\end{proof}
+
+\begin{lemma}[Restriction to lines]\label{lem:lines}
+Let $v\in C(\Om)$ be a viscosity supersolution of \eqref{eq:E} in $\Om$. Let $z,e\in\R^d$, $e\ne0$, let $T$ be an open interval with $z+te\in\Om$ for $t\in T$, and let $u(t)=v(z+te)$, $t\in T$. If $\psi$ touches $u$ from below at $t_0\in T$, then
+\begin{align}
+\tfrac12\psi''(t_0)+f(z+t_0e,e)&\le0&&\text{if }e\in\cC,\label{eq:linechord}\\
+-\psi'(t_0)+h(z+t_0e,e)&\le0&&\text{if }e\in\cK.\label{eq:linedrift}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Subtract $(t-t_0)^4$ from $\psi$. This changes neither $\psi'(t_0)$ nor $\psi''(t_0)$, and now $\psi(t)<u(t)$ for $0<|t-t_0|\le\varrho$, if $\varrho>0$ is small. We choose $\varrho$ so small that in addition $\psi$ is of class $C^2$ near $[t_0-\varrho,t_0+\varrho]\subset T$ and that the compact set
+\[
+Z=\{z+te+y:\ |t-t_0|\le\varrho,\ y\cdot e=0,\ |y|\le\varrho\}
+\]
+is contained in $\Om$. For $\eta>0$ let
+\[
+\Psi_\eta(z+te+y)=\psi(t)-\tfrac1\eta|y|^2\qquad(y\cdot e=0).
+\]
+This is a $C^2$ function near $Z$. Let $z_\eta=z+t_\eta e+y_\eta$ be a point of $Z$ at which $v-\Psi_\eta$ attains its minimum over $Z$. The minimum is at most the value at $z+t_0e$, which is $u(t_0)-\psi(t_0)=0$. Hence
+\begin{equation}\label{eq:pen}
+v(z_\eta)-\psi(t_\eta)+\tfrac1\eta|y_\eta|^2\le0 .
+\end{equation}
+Since $v$ and $\psi$ are bounded on the compact sets in question, $|y_\eta|^2\le c\,\eta$ with a constant $c$ that does not depend on $\eta$. So $y_\eta\to0$ as $\eta\to0$. If $t^*$ is a limit point of $t_\eta$ as $\eta\to0$, then \eqref{eq:pen} and the continuity of $v$ give $u(t^*)\le\psi(t^*)$, so $t^*=t_0$. Therefore $z_\eta\to z+t_0e$, and $z_\eta$ is an interior point of $Z$ if $\eta$ is small. Then $\Psi_\eta+(v-\Psi_\eta)(z_\eta)$ touches $v$ from below at $z_\eta$, and \eqref{eq:ineq} holds for $\phi=\Psi_\eta$ at the point $z_\eta$. On the lines parallel to $e$ the function $\Psi_\eta$ is equal to $\psi(t)$ plus a constant, so
+\[
+\nabla\Psi_\eta(z_\eta)\cdot e=\psi'(t_\eta),\qquad D^2\Psi_\eta(z_\eta)e\cdot e=\psi''(t_\eta).
+\]
+Thus $\frac12\psi''(t_\eta)+f(z_\eta,e)\le0$ if $e\in\cC$, and $-\psi'(t_\eta)+h(z_\eta,e)\le0$ if $e\in\cK$. Let $\eta\to0$. Since $f$ and $h$ are continuous, \eqref{eq:linechord} and \eqref{eq:linedrift} follow.
+\end{proof}
+
+\begin{lemma}[Integrated inequalities]\label{lem:integrated}
+Let $v\in C(\Om)$ be a viscosity supersolution of \eqref{eq:E} in $\Om$.
+\begin{enumerate}
+\item[(a)] Let $\alpha\in\cC$, let $T$ be an open interval with $x+t\alpha\in\Om$ for $t\in T$, and let $P\in C^2(T)$ satisfy $P''(t)=2f(x+t\alpha,\alpha)$. Then $t\mapsto v(x+t\alpha)+P(t)$ is concave on $T$. In particular, if $s>0$ and $x+t\alpha\in\Om$ for $|t|\le s$, then
+\begin{equation}\label{eq:intchord}
+v(x)\ge\tfrac12\bigl(v(x+s\alpha)+v(x-s\alpha)\bigr)+\int_{-s}^s(s-|t|)\,f(x+t\alpha,\alpha)\,dt .
+\end{equation}
+\item[(b)] If $\beta\in\cK$, $s>0$ and $x-t\beta\in\Om$ for $0\le t\le s$, then
+\begin{equation}\label{eq:intdrift}
+v(x)\ge v(x-s\beta)+\int_0^sh(x-t\beta,\beta)\,dt .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) We may assume $\alpha\ne0$. Let $u(t)=v(x+t\alpha)$, and let $\chi$ touch $u+P$ from below at $t_0\in T$. Then $\chi-P$ is $C^2$ near $t_0$ and touches $u$ from below at $t_0$. By \eqref{eq:linechord}, $\frac12(\chi''-P'')(t_0)+f(x+t_0\alpha,\alpha)\le0$, that is, $\chi''(t_0)\le0$. By Lemma~\ref{lem:onevar}(a), $u+P$ is concave.
+
+If $x+t\alpha\in\Om$ for $|t|\le s$, there is an open interval $T\supset[-s,s]$ as above. By concavity
+\[
+u(0)\ge\tfrac12\bigl(u(s)+u(-s)\bigr)+\tfrac12\bigl(P(s)+P(-s)\bigr)-P(0),
+\]
+and Taylor's formula with the remainder in integral form gives $\frac12(P(s)+P(-s))-P(0)=\frac12\int_{-s}^s(s-|t|)P''(t)\,dt$. This is \eqref{eq:intchord}.
+
+(b) We may assume $\beta\ne0$. Let $z=x-s\beta$. Choose a compact interval $T'$ that contains $[0,s]$ in its interior and satisfies $z+t\beta\in\Om$ for $t\in T'$. Let $u(t)=v(z+t\beta)$ and $k(t)=h(z+t\beta,\beta)$ for $t\in T'$. The function $k$ is only continuous, so we approximate it. Let $\delta>0$. By the theorem of Weierstrass there is a polynomial $P$ with $k-\delta\le P'\le k$ on $T'$. Let $\chi$ touch $u-P$ from below at an interior point $t_0$ of $T'$. Then $\chi+P$ touches $u$ from below at $t_0$, and \eqref{eq:linedrift} gives $-\chi'(t_0)-P'(t_0)+k(t_0)\le0$. Hence $\chi'(t_0)\ge0$. By Lemma~\ref{lem:onevar}(b), $u-P$ is non-decreasing. So
+\[
+v(x)-v(x-s\beta)=u(s)-u(0)\ge P(s)-P(0)\ge\int_0^sk(t)\,dt-s\delta .
+\]
+Let $\delta\to0$ and substitute $t\mapsto s-t$.
+\end{proof}
+
+For $\cC=\R^d$ and $f=0$ part (a) says that a viscosity supersolution is locally concave.
+
+\section{Proof of Theorem~\ref{thm:main}}\label{s:main}
+
+\subsection{Three lemmas}
+A function $v\colon D\to(-\infty,\infty]$ is called a \emph{discrete supersolution} if $v\ge g$ on $D$ and \eqref{eq:main} holds, with $V=v$, for all admissible moves, those that start in $\Om$ included.
+
+\begin{lemma}\label{lem:principle}
+\textup{(a)} If $B>-\infty$ on $D$, then $B$ is a discrete supersolution. \textup{(b)} If $v$ is a discrete supersolution, then $B\le v$ on $D$.
+\end{lemma}
+
+\begin{proof}
+(a) We know that $B\ge g$. An admissible move, followed by strategies that start at its end points, is a strategy. Taking the suprema over the latter we get \eqref{eq:main} for $B$. (b) We show by induction on the depth of the tree that every strategy that starts at $x$ has a value $\le v(x)$. For depth $0$ the value is $g(x)\le v(x)$. If the first move is a chord, then by the induction hypothesis the value is at most $G(x,\alpha)+\frac12(v(x+\alpha)+v(x-\alpha))\le v(x)$. If it is a drift, the value is at most $H(x,\beta)+v(x-\beta)\le v(x)$.
+\end{proof}
+
+\begin{lemma}\label{lem:comparison}
+Suppose that every admissible move that starts in $\Om$ is internal and that \textup{(G2)} holds. Let $V\colon D\to\R$ be continuous in $\Om$, let it be a viscosity supersolution of \eqref{eq:E} in $\Om$, and let it satisfy \textup{(P3)}. Then \eqref{eq:main} holds for all admissible moves that start in $\Om$.
+\end{lemma}
+
+\begin{proof}
+Let $x\in\Om$, and let an admissible chord lead from $x$ to $x\pm\alpha$. It is internal, so \eqref{eq:intchord} holds for $v=V$ and all $0<s<1$. Let $s\uparrow1$. Since $f\ge0$, the integrals increase to $\int_{-1}^1(1-|t|)f(x+t\alpha,\alpha)\,dt$, which is at least $G(x,\alpha)$ by (G2). Moreover $\liminf_{s\uparrow1}V(x\pm s\alpha)\ge V(x\pm\alpha)$, by continuity if $x\pm\alpha\in\Om$ and by (P3) if not. This gives the first inequality in \eqref{eq:main}. For a drift one lets $s\uparrow1$ in \eqref{eq:intdrift} in the same way.
+\end{proof}
+
+\begin{lemma}\label{lem:B}
+Suppose that all internal moves that start in $\Om$ are admissible, that \textup{(G1)} holds, that $B$ is finite on $D$, and that it is locally bounded in $\Om$. Then
+\begin{enumerate}
+\item[(a)] $B$ is concave on every segment in $\Om$ whose direction belongs to $\cC$, and $B$ is locally Lipschitz in $\Om$;
+\item[(b)] $B$ satisfies \textup{(P3)};
+\item[(c)] $B$ is a viscosity supersolution of \eqref{eq:E} in $\Om$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:principle}(a), \eqref{eq:main} holds for $V=B$ and all admissible moves.
+
+(a) Consider a segment in $\Om$ with direction $e\in\cC$. The chords with both ends on it are internal, hence admissible. Since $G\ge0$, \eqref{eq:main} says that $B$ is midpoint concave on the segment. A locally bounded midpoint concave function of one variable is concave. A concave function on $[-\varrho,\varrho]$ with absolute value at most $m$ satisfies $|b(s)-b(0)|\le2m|s|/\varrho$. So $B$ is Lipschitz in the directions of $\cC$, with constants that are locally uniform in $\Om$. The set $\cC$ contains a basis of $\R^d$. Changing one coordinate with respect to this basis at a time, we see that $B$ is locally Lipschitz.
+
+(b) Let an internal chord lead from $x\in\Om$ to $y=x+\alpha\in D\setminus\Om$. Put $b(s)=B(x+s\alpha)$, $0\le s\le1$. For $0\le s<1$ the chord with centre $x+\frac12(1+s)\alpha$ and end points $x+s\alpha$ and $y$ is internal, hence admissible, and so $b(\frac12(1+s))\ge\frac12(b(s)+b(1))$. For $s_n=1-2^{-n}$ this gives
+\[
+b(s_n)-b(1)\ge2^{-n}\bigl(b(0)-b(1)\bigr)\qquad(n\ge0).
+\]
+By (a), $b$ is concave on $[0,1)$, so $\lim_{s\uparrow1}b(s)$ exists in $[-\infty,\infty)$. By the last inequality it is at least $b(1)=B(y)$. The other end point is treated in the same way. If an internal drift leads from $x\in\Om$ to $y=x-\beta\in D\setminus\Om$, then for $0\le s<1$ the drift from $x-s\beta$ to $y$ is internal, hence admissible, and $B(x-s\beta)\ge B(y)$ by \eqref{eq:main}.
+
+(c) Let $\phi$ touch $B$ from below at $x_0\in\Om$. Let $\alpha\in\cC$, $|\alpha|=1$. For small $\tau>0$ the chord from $x_0$ to $x_0\pm\tau\alpha$ is internal, hence admissible. By \eqref{eq:main} and (G1)
+\[
+\phi(x_0)=B(x_0)\ge\tfrac12\bigl(\phi(x_0+\tau\alpha)+\phi(x_0-\tau\alpha)\bigr)+\tau^2f(x_0,\alpha)-o(\tau^2).
+\]
+Divide by $\tau^2$ and let $\tau\to0$: we get $\frac12D^2\phi(x_0)\alpha\cdot\alpha+f(x_0,\alpha)\le0$. Similarly, for $\beta\in\cK$ with $|\beta|=1$ we have $\phi(x_0)\ge\phi(x_0-\tau\beta)+\tau h(x_0,\beta)-o(\tau)$, which gives $-\nabla\phi(x_0)\cdot\beta+h(x_0,\beta)\le0$. So $\cM[\phi](x_0)\le0$.
+\end{proof}
+
+\subsection{Proof of the equivalence}
+\emph{\textup{(b)} implies \textup{(c)}.} This is trivial, since a solution of (P) has all properties required in (c).
+
+\smallskip\emph{\textup{(c)} implies \textup{(a)}, and $B\le V$.} Let $V$ be as in (c). By Lemma~\ref{lem:comparison} and (P4), \eqref{eq:main} holds for all admissible moves. With (P1) this says that $V$ is a discrete supersolution. By Lemma~\ref{lem:principle}(b), $B\le V$ on $D$. Since $V$ is finite on $D$ and continuous in $\Om$, (a) follows.
+
+\smallskip\emph{\textup{(a)} implies \textup{(b)}, and $B$ is a solution of \textup{(P)}.} Assume (a). With the standing assumptions, $B$ is finite on $D$ and locally bounded in $\Om$. By Lemma~\ref{lem:principle}(a) it satisfies (P1) and (P4). By Lemma~\ref{lem:B} it is continuous in $\Om$, satisfies (P3) and is a viscosity supersolution of \eqref{eq:E} in $\Om$. So $B$ is a function as in (c). It remains to show that $B$ is a viscosity subsolution of \eqref{eq:E} in the set $U=\{x\in\Om:B(x)>g(x)\}$, which is open because $B$ is continuous and $g$ is upper semicontinuous in $\Om$.
+
+Let $\phi$ touch $B$ from above at $x_0\in U$, and suppose that $\cM[\phi](x_0)<0$. Add $|x-x_0|^4$ to $\phi$. This changes neither the gradient nor the Hessian at $x_0$, and now $\phi(x)>B(x)$ for $0<|x-x_0|\le\varrho$, if $\varrho>0$ is small. The maxima in \eqref{eq:M} are taken over compact sets, so $\cM$ is continuous, and $\cM[\phi]$ is continuous near $x_0$. Hence we can choose $\varrho$ so small that the closed ball $N=\{|x-x_0|\le\varrho\}$ is contained in $U$, that $\phi$ is of class $C^2$ near $N$, and that $\cM[\phi]<0$ on $N$. The function $B-g$ is positive and lower semicontinuous on $N$, so $B-g\ge c_0$ on $N$ with a constant $c_0>0$. Let $0<\eps<c_0$ be smaller than the minimum of $\phi-B$ over $\{\varrho/2\le|x-x_0|\le\varrho\}$. Put
+\[
+v=\min(B,\phi-\eps)\ \text{ on }N,\qquad v=B\ \text{ on }D\setminus N .
+\]
+We claim that $v$ is again a function as in (c).
+\begin{itemize}
+\item We have $v\le B$ on $D$, and $v=B$ outside the open ball $N'=\{|x-x_0|<\varrho/2\}$. So $v$ is real valued and continuous in $\Om$.
+\item $v$ satisfies (P1), because $\phi-\eps\ge B-\eps>g$ on $N$.
+\item $v$ is a viscosity supersolution in $\Om$. This is a local property. Near a point outside the closure of $N'$ we have $v=B$. Let $\chi$ touch $v$ from below at an interior point $z$ of $N$. If $v(z)=B(z)$, then $\chi$ touches $B$ from below at $z$, and $\cM[\chi](z)\le0$. If $v(z)=\phi(z)-\eps$, then $\chi$ touches the smooth function $\phi-\eps$ from below at $z$. So $\nabla\chi(z)=\nabla\phi(z)$ and $D^2\chi(z)\le D^2\phi(z)$, and $\cM[\chi](z)\le\cM[\phi](z)<0$, since $\cM$ is non-decreasing in $A$.
+\item $v$ satisfies (P3), because $N$ is a compact subset of $\Om$ and so $v=B$ near every point of $D\setminus\Om$.
+\item $v$ satisfies (P4): for $x\in D\setminus\Om$ we have $v(x)=B(x)$, while $v\le B$ at the end points of the moves.
+\end{itemize}
+By the implication already proved, $B\le v$ on $D$. But $v(x_0)\le\phi(x_0)-\eps=B(x_0)-\eps$. This contradiction shows that $\cM[\phi](x_0)\ge0$. So $B$ is a solution of (P), and it is the least one, since every solution of (P) is a function as in (c).
+
+\subsection{The remaining statements}
+Let $m\colon D\to\R$ be locally bounded from above in $\Om$. If $B\le m$ on $D$, then (a) holds, so $V=B$ is a solution of (P) with $V\le m$. Conversely, if $V\le m$ solves (P), then $B\le V\le m$.
+
+Let $\cC=\R^d$ and suppose that (a) holds. By Lemma~\ref{lem:B}(a), $B$ is concave on every ball in $\Om$. By Aleksandrov's theorem \cite[Theorem~A.2]{CIL}, for almost every $x_0\in\Om$ there are $p\in\R^d$ and a symmetric matrix $A$ such that
+\[
+B(x)=T(x)+o(|x-x_0|^2),\qquad T(x)=B(x_0)+p\cdot(x-x_0)+\tfrac12A(x-x_0)\cdot(x-x_0).
+\]
+(The theorem is stated for semiconvex functions on $\R^d$, and we apply it to $-B$. A concave function on a ball is Lipschitz on a smaller concentric ball and extends from there to a concave function on $\R^d$, the infimum of its supporting affine functions.) For every $\eta>0$ the function $T+\eta|x-x_0|^2$ touches $B$ from above at $x_0$, and $T-\eta|x-x_0|^2$ touches $B$ from below. If $B(x_0)>g(x_0)$, then $\cM(x_0;p,A+2\eta I)\ge0\ge\cM(x_0;p,A-2\eta I)$. Let $\eta\to0$: $\cM(x_0;p,A)=0$. This completes the proof of Theorem~\ref{thm:main}. \qed
+
+\begin{remark}\label{rem:nonunique}
+Let $D=\{x\in\R^2:x_2\ge x_1^2\}$, $\cC=\R^2$, $\cK=\{0\}$, $G=f=0$, and let $g=0$ where $x_2=x_1^2$ and $g=-\infty$ in $\Om$. Let all chords with positions in $D$ be admissible. From every point of $\Om$ one chord leads to the parabola, so $B=0$. But $V=\kappa(x_2-x_1^2)$ solves (P) for every $\kappa\ge0$: the eigenvalues of $D^2V$ are $-2\kappa$ and $0$, $V$ is continuous on $D$, and no chord starts on the parabola, because it is the boundary of a strictly convex set. All these solutions have the same values on $D\setminus\Om$.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:counter}}\label{s:counter}
+
+\subsection{Part (a)}
+Let $\Gamma=\{x_2=x_1^2\}$. Then $D\setminus\Om=\Gamma$ and $\Om=\{x_1^2<x_2<x_1^2+\eps^2\}$.
+
+\emph{The formula for $B$.} A strategy of value $>-\infty$ stops only on $\Gamma$. Assign the interval $[0,1)$ to the root of the tree and the two halves of $J$ to the end points of a chord, if $J$ was assigned to its starting point. Let $\varphi$ be equal, on the interval of a leaf, to the first coordinate of the leaf. Then the position that belongs to $J$ is $(\av{\varphi}_J,\av{\varphi^2}_J)$, and the value is $\av{e^\varphi}$. Conversely, let $\varphi$ be a dyadic step function as in the theorem. It defines a strategy in the same way; if the positions of the two halves of $J$ coincide, one makes no move and continues with the better half. The value of this strategy is at least $\av{e^\varphi}$. So $B$ is the supremum in the theorem.
+
+\emph{The hypotheses.} From $x=(m,m^2+s^2)\in\Om$, $s>0$, the chord to the points $(m\pm s,(m\pm s)^2)\in\Gamma$ is admissible. So $B(x)\ge\frac12(e^{m+s}+e^{m-s})\ge e^{x_1}$ in $\Om$, while $B\ge g=e^{x_1}$ on $\Gamma$. Hence $B$ is positive on $D$. The other hypotheses except (I) are clear, since $G=f=0$. Hypothesis (I) fails, as we shall see.
+
+\emph{The equation.} In $\Om$ we have $0<r<\eps$. Put $c=e^{-\eps}/(1-\eps)$ and $w=x_1+r$, so $b_\eps=c(1-r)e^w$. From $r^2=\eps^2-x_2+x_1^2$ we get $\partial_1r=x_1/r$, $\partial_2r=-1/(2r)$, $\partial_1w=w/r$, $\partial_2w=-1/(2r)$. Hence
+\[
+\partial_1b_\eps=c\,e^w\Bigl[(1-r)\Bigl(1+\frac{x_1}r\Bigr)-\frac{x_1}r\Bigr]=c\,(1-w)e^w,\qquad
+\partial_2b_\eps=c\,e^w\Bigl[-\frac{1-r}{2r}+\frac1{2r}\Bigr]=\frac c2\,e^w .
+\]
+Both derivatives are functions of $w$ only. Differentiating again we obtain
+\begin{equation}\label{eq:hessb}
+D^2b_\eps\,\alpha\cdot\alpha=-\frac{c\,e^w}{r}\Bigl(w\alpha_1-\frac{\alpha_2}2\Bigr)^2\le0,
+\end{equation}
+with equality for $\alpha=(1,2w)\neq0$. So $b_\eps$ satisfies \eqref{eq:E} in $\Om$. On $\Gamma$ we have $r=\eps$ and $b_\eps=e^{x_1}=g$, which gives (P1). The function $b_\eps$ is continuous on $D$, which gives (P3). If $x\in\Gamma$ and $x\pm\alpha\in D$, then $x_2\pm\alpha_2\ge(x_1\pm\alpha_1)^2$, and the sum of these two inequalities is $x_2\ge x_1^2+\alpha_1^2$. So $\alpha_1=0$, then $\alpha_2=0$. Thus no chord starts on $\Gamma$, and (P4) is void. We have shown that $b_\eps$ solves (P).
+
+\emph{The estimate is false.} Let $\log2\le a<\eps/\sqrt2$; such $a$ exist since $\eps>\sqrt2\log2$. For $k\ge0$ let
+\[
+S_k=\bigl(ka,\,k^2a^2\bigr)\in\Gamma,\qquad P_k=\bigl((k+1)a,\,(k+1)^2a^2+2a^2\bigr).
+\]
+At $P_k$ we have $x_2-x_1^2=2a^2\in(0,\eps^2)$, so $P_k\in\Om$. Moreover $P_k=\frac12(S_k+P_{k+1})$, because $\frac12(k^2+(k+2)^2+2)=(k+1)^2+2$. So a chord leads from $P_k$ to $S_k$ or $P_{k+1}$. Let $n\ge1$. Start at $P_0=(a,3a^2)$. For $k=0,\dots,n-1$ use this chord at $P_k$, and stop if $S_k$ is reached. At $P_n$ use the chord to $\Gamma$ described above. The value of this strategy is at least
+\[
+\sum_{k=0}^{n-1}2^{-k-1}g(S_k)=\sum_{k=0}^{n-1}2^{-k-1}e^{ka}\ge\frac n2,
+\]
+since $e^a\ge2$. Hence $B(a,3a^2)=\infty$. The corresponding functions are $\varphi=ka$ on $[2^{-k-1},2^{-k})$, $0\le k<n$, with two further values on the halves of $[0,2^{-n})$. By Theorem~\ref{thm:main} hypothesis (I) must fail; in fact at the midpoint of the segment $[P_k,P_{k+1}]$ one has $x_2-x_1^2=\frac94a^2\ge\frac94(\log2)^2>1>\eps^2$. \qed
+
+\subsection{Part (b)}
+The set $D$ is compact and connected. The function $g$ is upper semicontinuous on $D$, since $O$ is closed and $-|x|^2\ge-10>-20$ on $O$. The hypotheses of Theorem~\ref{thm:main} except (I) hold, since $G=f=0$ and $B\ge g\ge-20$. Let
+\[
+V_0(x)=-\max(4,x_1^2)-x_2^2,
+\]
+a concave function on $\R^2$, and define $V$ on $D$ by
+\[
+V=V_0\ \text{ on }O\cup T,\qquad V(x)=-4-x_2^2-(1-x_2)^2\,\frac{|x_1|}{1-|x_1|}\ \text{ on }Q .
+\]
+Then $V\le V_0\le-4$ on $D$. We have $V\ge g$: on $O$ both functions are equal to $-|x|^2$, on $T\setminus O$ we have $V\ge-9-4$, and on $Q$ we have $V\ge-4-1-1$. We claim that
+\begin{equation}\label{eq:combmain}
+V(x)\ge\tfrac12\bigl(V(x+\alpha)+V(x-\alpha)\bigr)\qquad\text{whenever }x,x+\alpha,x-\alpha\in D .
+\end{equation}
+
+\emph{Case 1: $x\in O\cup T$.} Then $V(x)=V_0(x)\ge\frac12(V_0(x+\alpha)+V_0(x-\alpha))\ge\frac12(V(x+\alpha)+V(x-\alpha))$.
+
+\emph{Case 2: $x\in Q$, and both ends $y=x\pm\alpha$ satisfy $|y_1|<1$.} The ends lie in $Q\cup T$. On $(Q\cup T)\cap\{|y_1|<1\}$ we have
+\[
+V(y)=-5+2\omega-\frac{(\omega_+)^2}{1-|y_1|}-(\omega_-)^2,\qquad\omega=1-y_2,\quad\omega_\pm=\max(\pm\omega,0);
+\]
+indeed $-4-y_2^2=-5+2\omega-\omega^2$, and $\omega\le0$ on $T$. The function $(\omega,s)\mapsto(\omega_+)^2/s$ is convex on $\R\times(0,\infty)$ and non-increasing in $s$, and $1-|y_1|$ is concave. So the right side of the last formula is a concave function on the strip $\{|y_1|<1\}$, and \eqref{eq:combmain} follows.
+
+\emph{Case 3: $x\in Q$, and an end $y$ satisfies $|y_1|\ge1$.} By symmetry we may assume $0\le x_1\le\frac12$. Put $\omega=1-x_2\in(0,1]$ and $\theta=x_1/(1-x_1)$; then $0\le\theta\le2x_1\le1$ and $V(x)=-4-x_2^2-\theta\omega^2$. Since $V\le V_0$ and $V_0(y)=-4-y_2^2-\max(y_1^2-4,0)$, the right side of \eqref{eq:combmain} is at most
+\begin{equation}\label{eq:case3}
+-4-x_2^2-\alpha_2^2-\tfrac12\sum_\pm\max\bigl((x_1\pm\alpha_1)^2-4,0\bigr).
+\end{equation}
+If $|\alpha_2|\ge\omega$, then $\alpha_2^2\ge\omega^2\ge\theta\omega^2$, and \eqref{eq:combmain} holds. Let $|\alpha_2|<\omega$. Then both ends have a second coordinate $<1$, so they lie in $O\cup Q$. The end $y$ lies in $O$, so $|y_1|\ge2$. The first coordinate of the other end is $2x_1-y_1$. Its absolute value is at least $1$, so this end lies in $O$ too. The first coordinates of the two ends have absolute values $\ge2$ and the mean $x_1\le\frac12$, so they have different signs, and the positive one is at least $2x_1+2$. Therefore the last term in \eqref{eq:case3} is at most $-\frac12((2x_1+2)^2-4)\le-4x_1\le-\theta\omega^2$, and \eqref{eq:combmain} holds.
+
+\smallskip By \eqref{eq:combmain} and Lemma~\ref{lem:principle}(b), $B\le V$. So $-20\le g\le B\le-4$ on $D$, and \eqref{eq:combbound} holds, since $|x_1|/(1-|x_1|)\ge|x_1|$. For $0\le y<1$ the chord from $(0,y)$ to $(\pm2,y)\in O$ gives $B(0,y)\ge-4-y^2$. This is equality in \eqref{eq:combbound}.
+
+Now let $0<y<1$ and $x_0=(0,y)\in\Om$. Then $B(x_0)=-4-y^2>-20=g(x_0)$. The function $\phi(x)=-4-x_2^2-x_1^2$ satisfies $\phi(x_0)=B(x_0)$. By \eqref{eq:combbound} it satisfies $\phi\ge B$ at all points of $Q$ with $|x_1|\le(1-x_2)^2$, hence near $x_0$. So $\phi$ touches $B$ from above at $x_0$. But $\cM[\phi](x_0)=\max_{|\alpha|=1}(-|\alpha|^2)=-1<0$. So $B$ is not a viscosity subsolution at $x_0$. \qed
+
+\smallskip The function $-4-x_2^2$ solves (P) in this example. It is at least $g$ on $D$, because $|x_1|\ge2$ on $O$ and $-4-x_2^2\ge-8$. It is concave, which gives (P4), continuous, and its Hessian has the eigenvalues $0$ and $-2$.
+
+\subsection{Part (c)}
+Here $D$ is convex, so (I) holds, and (G1) holds because $G\ge0=f$. Equation \eqref{eq:E} is $V''=0$, and no chord in $[-1,1]$ starts at $\pm1$. So $V=1$ solves (P) in both examples.
+
+\emph{The first example.} From $x\in(-1,1)$ the chord with $\alpha=\frac12(1-|x|)$ leads to points of $(-1,1)$, and its gain is $\frac1{16}$. A strategy that makes $n$ generations of such moves has the value $n/16$. So $B=\infty$ in $(-1,1)$.
+
+\emph{The second example.} For all chords in $[-1,1]$ we have $|\alpha|\le1$, so $G(x,\alpha)=\alpha^4\le\alpha^2$. The function $W(x)=1-x^2$ satisfies $W(x)-\frac12(W(x+\alpha)+W(x-\alpha))=\alpha^2$ and $W\ge0=g$. By Lemma~\ref{lem:principle}(b), $B\le1-x^2$. The chord with $\alpha=1-|x|$ shows that $B(x)\ge(1-|x|)^4>0$ in $(-1,1)$. By Lemma~\ref{lem:B}(a), $B$ is continuous in $(-1,1)$. If $B$ solved (P), it would be a viscosity solution of $V''=0$ in $(-1,1)$. By Lemma~\ref{lem:onevar}(a), applied to $B$ and to $-B$, it would be affine there. (If $\psi$ touches $-B$ from below, then $-\psi$ touches $B$ from above.) Since $0<B(x)\le1-x^2\to0$ as $x\to\pm1$, an affine $B$ would vanish. This is a contradiction. \qed
+
+\subsection{Part (d)}
+For $\varphi=\sum_Ja_Jh_J$, where $h_J$ is $-1$ and $1$ on the two halves of the dyadic interval $J$ and $0$ off $J$, the square function is $S\varphi=(\sum_Ja_J^2\mathbf 1_J)^{1/2}$. By scaling, $B(x,t)=\sup|\{\varphi\ge x\}|$ over all $\varphi$ with mean $0$ and $(S\varphi)^2\le t$. A step with coefficient $\alpha$ leads from $(x,t)$ to $(x\pm\alpha,t-\alpha^2)$ and has no gain. Its generator is $\alpha^2(\frac12\partial_x^2-\partial_t)$. So the supremum over $\alpha$ is $0$ and is attained at some $\alpha\ne0$ if and only if $\frac12B_{xx}-B_t=0$. Viscosity solutions of this equation are defined as in Definition~\ref{def:visc}. We use the following facts from \cite{NVV}. Let $\Phi(s)=\int_s^\infty e^{-y^2/2}\,dy$.
+\begin{itemize}
+\item[(N1)] $\BB(x)\ge\frac12\Bigl[\BB\Bigl(\dfrac{x+\tau}{\sqrt{1-\tau^2}}\Bigr)+\BB\Bigl(\dfrac{x-\tau}{\sqrt{1-\tau^2}}\Bigr)\Bigr]$ for $x\in\R$, $|\tau|<1$ \cite[Section~2.3, (1)]{NVV}.
+\item[(N2)] $\BB$ is continuous on $\R$, and it is strictly decreasing on $[0,\infty)$ \cite[Sections~2.2, 2.5]{NVV}.
+\end{itemize}
+
+\emph{Step 1.} Suppose that $B$ is a viscosity solution of $\frac12B_{xx}-B_t=0$ in a non-empty open set $U\subset\{0<x<\sqrt3\,\sqrt t\}$. Fix $(x_0,t_0)\in U$ and put $s_0=x_0/\sqrt{t_0}\in(0,\sqrt3)$. Let $\vartheta=\BB\circ\Phi^{-1}$, a continuous function on $(0,\sqrt{2\pi})$. Let $s_1$ be close to $s_0$, and let $\kappa$ touch $\vartheta$ from below at $\Phi(s_1)$. Then $\phi(x,t)=\kappa(\Phi(x/\sqrt t))$ touches $B$ from below at $(s_1\sqrt{t_0},t_0)\in U$. With $s=x/\sqrt t$ and $\chi=\kappa\circ\Phi$ we have
+\begin{equation}\label{eq:heat}
+\tfrac12\phi_{xx}-\phi_t=\frac{\chi''(s)+s\chi'(s)}{2t}=\frac{\kappa''(\Phi(s))\,e^{-s^2}}{2t},
+\end{equation}
+because $\Phi''=-s\Phi'$ and $(\Phi')^2=e^{-s^2}$. Hence $\kappa''(\Phi(s_1))\le0$. In the same way $\kappa''(\Phi(s_1))\ge0$ if $\kappa$ touches $\vartheta$ from above. By Lemma~\ref{lem:onevar}(a), applied to $\vartheta$ and $-\vartheta$, the function $\vartheta$ is affine near $\Phi(s_0)$. So $\BB=q_1\Phi+q_0$ on an open interval $J$ with $s_0\in J\subset(0,\sqrt3)$. By (N2), $\BB$ is strictly decreasing on $J$, and so is $\Phi$. Hence $q_1>0$.
+
+\emph{Step 2.} We show that this is impossible. Let $u(x,t)=\Phi(x/\sqrt t)$. By \eqref{eq:heat} with $\kappa(\sigma)=\sigma$ we have $u_t=\frac12u_{xx}$. For small $\tau$ the points $(s_0\pm\tau)/\sqrt{1-\tau^2}$ lie in $J$, and (N1) gives
+\[
+u(s_0,1)\ge\tfrac12\bigl[u(s_0+\tau,1-\tau^2)+u(s_0-\tau,1-\tau^2)\bigr].
+\]
+By Taylor's formula the right side is, with all derivatives taken at $(s_0,1)$,
+\[
+u+\tau^2\bigl(\tfrac12u_{xx}-u_t\bigr)+\tau^4\bigl(\tfrac12u_{tt}-\tfrac12u_{xxt}+\tfrac1{24}u_{xxxx}\bigr)+O(\tau^6)=u-\tfrac1{12}\tau^4u_{xxxx}+O(\tau^6),
+\]
+since $u_{xxt}=\frac12u_{xxxx}$ and $u_{tt}=\frac14u_{xxxx}$. From $u_x(x,1)=-e^{-x^2/2}$ we get $u_{xxxx}(x,1)=(x^3-3x)e^{-x^2/2}$, which is negative for $0<x<\sqrt3$. So the right side is larger than $u(s_0,1)$ for small $\tau\ne0$, a contradiction. \qed
+
+\section{Proof of Theorem~\ref{thm:source}}\label{s:source}
+
+\subsection{Part (a): Theorem 2.1 of \texorpdfstring{\cite{NTV01}}{[NTV01]}}
+Here $x_1=\av{\log w}_J$ and $x_2=\av{w}_J$ for a weight $w$ with $\av{w}_J\le C\exp\av{\log w}_J$, and the gain at $J$ is $(\av{w}_{J_+}-\av{w}_{J_-})^2/\av{w}_J^2$, where $J_\pm$ are the halves of $J$. Every partial sum of the dyadic sum is at most the value of a strategy, and a leaf at $x$ with interval $J$ is completed by the weight with the two values $x_2\pm(x_2^2-e^{2x_1})^{1/2}$ on $J_\pm$, which does not decrease the sum. So $B$ is the Bellman function of \cite[Section~2.3]{NTV01}. Let
+\[
+W(x)=8(\log x_2-x_1).
+\]
+Then $\frac12D^2W\alpha\cdot\alpha+4\alpha_2^2/x_2^2=0$ for all $\alpha$, so $W$ is a classical solution of \eqref{eq:E}.
+
+\emph{$B\le W$.} If $x,x+\alpha,x-\alpha\in D$, then
+\[
+W(x)-\tfrac12\bigl(W(x+\alpha)+W(x-\alpha)\bigr)=-4\log\bigl(1-\alpha_2^2/x_2^2\bigr)\ge4\,\alpha_2^2/x_2^2=G(x,\alpha),
+\]
+and $W\ge0=g$ on $D$. By Lemma~\ref{lem:principle}(b), $B\le W$.
+
+\emph{Minimality.} Let $V\ge0$ be a continuous viscosity supersolution of \eqref{eq:E} in $\Om$. Let $x\in\Om$, $\varkappa=x_2e^{-x_1}\in(1,C)$ and $e=(1,x_2)$. At the point $x+se=(x_1+s,x_2(1+s))$ the quotient of the second coordinate and the exponential of the first one is $\varkappa(1+s)e^{-s}$. The strictly convex function $e^s-\varkappa(1+s)$ is negative at $s=0$ and positive at $s=-1$ and for large $s$. Let $s_-\in(-1,0)$ and $s_+>0$ be its zeros. For $s_-<s<s_+$ the quotient lies in $(1,\varkappa]$, since $(1+s)e^{-s}\le1$. So $x+se\in\Om$. Here $f(x+se,e)=4/(1+s)^2$. Let $P(s)=-8\log(1+s)$; then $P''(s)=2f(x+se,e)$. By Lemma~\ref{lem:integrated}(a), $s\mapsto V(x+se)+P(s)$ is concave on $(s_-,s_+)$, and it is at least $P(s)$, since $V\ge0$. Let $\lambda_\pm\ge0$ be such that $\lambda_-+\lambda_+=1$ and $\lambda_-s_-+\lambda_+s_+=0$. Using concavity on $[s',s'']$ with $s'\downarrow s_-$, $s''\uparrow s_+$, and $\log(1+s_\pm)=s_\pm-\log\varkappa$, we get
+\[
+V(x)\ge\lambda_-P(s_-)+\lambda_+P(s_+)=-8\sum_\pm\lambda_\pm(s_\pm-\log\varkappa)=8\log\varkappa=W(x).
+\]
+
+\emph{$B=W$.} We have $0\le B\le W$, all internal chords are admissible, and (G1) holds. By Lemma~\ref{lem:B}, $B$ is a continuous viscosity supersolution of \eqref{eq:E} in $\Om$. By the minimality just proved, $B\ge W$ in $\Om$. If $x_2=e^{x_1}$, then $W(x)=0\le B(x)$. If $x_2=Ce^{x_1}$, then $x\pm s(1,x_2)\in\Om$ for small $s>0$, and by \eqref{eq:main}
+\[
+B(x)\ge\tfrac12\bigl(W(x+s(1,x_2))+W(x-s(1,x_2))\bigr)\to W(x)\qquad(s\to0).
+\]
+So $B=W$ on $D$. \qed
+
+\subsection{Part (a): the two-weight inequality}\label{ss:twoweight}
+Here $(u,v)$ are the averages of two weights over $J$, whose product is at most $1$ for all dyadic $J$, and the gain at $J$ is the product of the absolute values of the differences of the averages over $J_+$ and $J_-$. A leaf at $(u,v)$ is completed by constant weights. Let $m=\sqrt{uv}$ and $W=16\sqrt{uv}-4uv=16m-4m^2$.
+
+\emph{$W$ is a classical solution.} In $\Om=\{u,v>0,\ uv<1\}$ put $a_1=\alpha_1/u$, $a_2=\alpha_2/v$. Then
+\[
+\tfrac12D^2W\alpha\cdot\alpha+4|\alpha_1\alpha_2|=-2m(a_1-a_2)^2-4m^2a_1a_2+4m^2|a_1a_2| .
+\]
+If $a_1a_2\ge0$, this is $-2m(a_1-a_2)^2\le0$, and it is $0$ for $\alpha=(u,v)$. If $a_1a_2<0$, then $(a_1-a_2)^2\ge4|a_1a_2|$, and the expression is at most $-8m(1-m)|a_1a_2|<0$.
+
+\emph{$B\le W$.} Let $x=(u,v)$ and $x\pm\alpha$ lie in $D$. The function $-4uv$ contributes $4\alpha_1\alpha_2$ to $\Delta=W(x)-\frac12(W(x+\alpha)+W(x-\alpha))$. If $\alpha_1\alpha_2\ge0$, then $\Delta\ge4\alpha_1\alpha_2=G$, because $\sqrt{uv}$ is concave. If $\alpha_1\alpha_2<0$, then $uv>0$. The mean of the products of the coordinates at $x+\alpha$ and $x-\alpha$ is $uv-|\alpha_1\alpha_2|$, so
+\[
+\sqrt{uv}-\tfrac12\Bigl(\sqrt{(u+\alpha_1)(v+\alpha_2)}+\sqrt{(u-\alpha_1)(v-\alpha_2)}\Bigr)\ge\sqrt{uv}-\sqrt{uv-|\alpha_1\alpha_2|}\ge\frac{|\alpha_1\alpha_2|}{2\sqrt{uv}}\ge\tfrac12|\alpha_1\alpha_2| ,
+\]
+and $\Delta\ge8|\alpha_1\alpha_2|-4|\alpha_1\alpha_2|=G$. Since $W\ge0=g$ on $D$, Lemma~\ref{lem:principle}(b) gives $B\le W$. (This argument is from \cite[Section~3.1]{NTV01}.)
+
+\emph{Minimality.} Let $V\ge0$ be a continuous viscosity supersolution of \eqref{eq:E} in $\Om$. The function $f$ does not depend on $x$, so \eqref{eq:intchord} with $s=1$ gives
+\begin{equation}\label{eq:twoweight}
+V(x)\ge\tfrac12\bigl(V(x+\alpha)+V(x-\alpha)\bigr)+4|\alpha_1\alpha_2|\qquad\text{if }[x-\alpha,x+\alpha]\subset\Om .
+\end{equation}
+For $0<m<1$ let $V_*(m)=\inf\{V(u,v):u,v>0,\ uv=m^2\}$ and $b(m)=V_*(m)+4m^2$. Then $b\ge0$.
+
+First let $\alpha=\frac qm(u,v)$ with $uv=m^2$ and $0<q<\min(m,1-m)$. The point $x+t\alpha$ has the parameter $\sqrt{uv}=m+tq$, so the chord lies in $\Om$, and $|\alpha_1\alpha_2|=q^2$. By \eqref{eq:twoweight}, $V(x)\ge\frac12(V_*(m+q)+V_*(m-q))+4q^2$. Taking the infimum over $x$ we get $b(m)\ge\frac12(b(m+q)+b(m-q))$. So $b$ is midpoint concave and bounded from below on $(0,1)$. Hence $b$ is concave.
+
+Next let $\alpha=\tau(u,-v)$ with $uv=m^2$ and $0<\tau<1$. At $x+t\alpha$ the product of the coordinates is $m^2(1-t^2\tau^2)$. So the chord lies in $\Om$, both ends have the parameter $m'=m\sqrt{1-\tau^2}$, and $|\alpha_1\alpha_2|=\tau^2m^2=m^2-m'^2$. By \eqref{eq:twoweight}, $V_*(m)\ge V_*(m')+4(m^2-m'^2)$, that is,
+\[
+b(m)-b(m')\ge8(m^2-m'^2)\qquad(0<m'<m<1).
+\]
+Let $0<q<q'<m'<m<1$. By concavity the difference quotient of $b$ on $[q,q']$ is at least the one on $[m',m]$, hence at least $8(m+m')$. Let $m'\to1$: we get $b(q')-b(q)\ge16(q'-q)$. Since $b(q)\ge0$, letting $q\to0$ we get $b(q')\ge16q'$ for $0<q'<1$. So $V(u,v)\ge V_*(m)\ge16m-4m^2=W(u,v)$.
+
+\emph{$B=W$.} As before, $B$ is a continuous viscosity supersolution in $\Om$ by Lemma~\ref{lem:B}, and $B\ge0$. So $B\ge W$ in $\Om$. If $uv=0$, then $W=0\le B$. If $uv=1$, the chords $\alpha=\tau(u,-v)$ give $B(u,v)\ge16\sqrt{1-\tau^2}-4(1-\tau^2)+4\tau^2\to12=W(u,v)$ as $\tau\to0$. So $B=W$ on $D$. \qed
+
+\smallskip\emph{Relation to \textup{(P)}.} In both problems of part (a), $B$ is continuous on $D$, it satisfies \eqref{eq:main}, and it is a classical solution of \eqref{eq:E}. So $B$ solves (P). Let $V$ be a function as in Theorem~\ref{thm:main}(c). Then $V\ge g=0$, so $V\ge B$ in $\Om$. At the points of $D\setminus\Om$ with $B=0$ this holds as well. At the other points of $D\setminus\Om$ we use (P4) for the short chords from the last step of each proof; their ends lie in $\Om$, where $V\ge B$, and letting $\alpha\to0$ we get $V\ge B$. So $B$ is the least solution of (P).
+
+\subsection{Part (b): Carleson embedding}
+Let $I$ be a dyadic interval, $\varphi\in L^2(I)$, and let $\mu_J\ge0$ be numbers with $|L|^{-1}\sum_{J\subset L}\mu_J\le1$ for all dyadic $L\subset I$. The problem is to estimate $|I|^{-1}\sum_{J\subset I}\mu_J\av{\varphi}_J^2$. The Bellman function of \cite[Section~3.3]{NTV01} is the supremum of this quantity for given
+\[
+F=\av{\varphi^2}_I,\qquad\ff=\av{\varphi}_I,\qquad M=\frac1{|I|}\sum_{J\subset I}\mu_J .
+\]
+At an interval $J$ one first makes the drift by $\mu=\mu_J/|J|$, with gain $\mu\,\ff^2$, and then the chord to the positions of the two halves. If the positions of the two halves coincide, one makes no chord and continues with the better half. So every partial sum is at most the value of a strategy. Conversely, a strategy defines the numbers $\mu_J$ and the averages of $\varphi$. A leaf at $(F,\ff,M)$ with interval $J$ is completed by a function $\varphi$ on $J$ with the averages $\ff$ and $F$, for example with two values, and by adding $M|J|$ to $\mu_J$. This does not decrease the sum and keeps the Carleson condition. So $B$ is the Bellman function of \cite{NTV01}.
+
+\emph{The hypotheses of Theorem~\ref{thm:main}.} The set $D$ is convex, so (I) holds. The coordinate $\ff$ is constant along a drift. So (G1) and (G2) hold, with $f=0$ and $h=H$. We have $B\ge g=0$.
+
+\emph{The function $V_0=4(F-\ff^2/(1+M))$.} Here $\ff^2/(1+M)$ is a convex function of $(\ff,M)$ for $M>-1$. So $V_0$ is concave, $V_0\ge0$ on $D$, and $\partial V_0/\partial M=4\ff^2/(1+M)^2\ge\ff^2$ for $0\le M\le1$. Hence \eqref{eq:main} holds for $V_0$ and all moves in $D$, and $B\le V_0\le4F$ by Lemma~\ref{lem:principle}(b). This is the proof of the embedding theorem in \cite[Section~1]{NT} and \cite[Section~3.3]{NTV01}. In particular condition (a) of Theorem~\ref{thm:main} holds. Moreover $V_0$ is a classical solution of \eqref{eq:Carleq}: it satisfies $\cM[V_0]\le0$, and $D^2V_0\alpha\cdot\alpha=0$ for $\alpha=(1,0,0)$. Since $V_0$ is continuous on $D$ and satisfies \eqref{eq:main}, it solves (P).
+
+\emph{$B>0$ in $\Om=\{\ff^2<F,\ 0<M<1\}$.} If $\ff\ne0$, the drift by $M$ gives $B\ge M\ff^2>0$. If $\ff=0$, one first makes a short chord in the direction $(0,1,0)$. So Theorem~\ref{thm:main} shows that $B$ is the least solution of (P), and that it satisfies \eqref{eq:Carleq} in $\Om$ in the viscosity sense and, since $\cC=\R^3$, literally almost everywhere.
+
+\emph{$V_0\ne B$.} The sum $|I|^{-1}\sum\mu_J\av{\varphi}_J^2$ is the square of the norm of the sequence $(\av{\varphi}_J)_J$ in a weighted $\ell^2$ space. Write $\varphi=\ff+(\varphi-\ff)$ and use Minkowski's inequality and $B\le4F$ for the function $\varphi-\ff$. This gives
+\[
+B\le\bigl(|\ff|\sqrt M+2\sqrt{F-\ff^2}\,\bigr)^2 .
+\]
+As $F\to\ff^2$, the right side tends to $M\ff^2$, while $V_0\to4M\ff^2/(1+M)$. The latter is larger if $M\ff\ne0$. So $V_0$ is a second solution of (P). \qed
+
+\subsection{Part (b): Burkholder's inequality}
+Let $\varphi\in L^p(I)$ for a dyadic interval $I$, and let $\psi$ be obtained from it by changing the signs of some of its Haar coefficients and replacing its mean by another number. The positions are $(\ff,\gf,F)=(\av{\varphi}_J,\av{\psi}_J,\av{|\varphi|^p}_J)$, and the Bellman function of \cite[Section~4.1]{NTV01} is the supremum of $\av{|\psi|^p}_I$ for given values of these averages for $J=I$. For a chord from the position of $J$ to those of its halves we have $|\alpha_1|=|\alpha_2|$.
+
+\emph{$B$ is this supremum.} Let a strategy have a leaf at $(\ff,\gf,F)$ with $|\ff|^p<F$. Choose $\delta>0$ with $\frac12(|\ff+\delta|^p+|\ff-\delta|^p)=F$. The chord to the points $(\ff\pm\delta,\gf\pm\delta,|\ff\pm\delta|^p)$ is admissible, and it does not decrease the value, because $|t|^p$ is convex. So it suffices to consider strategies that stop only where $F=|\ff|^p$. They correspond to finite Haar sums $\varphi$ and their transforms $\psi$, and the value is $\av{|\psi|^p}_I$. Conversely, let $\varphi$ and $\psi$ be given. If one stops at the intervals of the $n$-th generation, the expected bonus tends to $\av{|\psi|^p}_I$ as $n\to\infty$, by the martingale convergence theorem. As before, halves with coinciding positions are skipped, which does not decrease the value.
+
+\emph{The hypotheses of Theorem~\ref{thm:main}.} The set $\cC$ is closed, $\R\cC=\cC$, and $\cC$ contains $(1,1,0)$, $(1,-1,0)$ and $(0,0,1)$, so it spans $\R^3$. The set $D$ is convex, so (I) holds. There are no gains, so (G1) and (G2) hold with $f=0$. The function $g=|\gf|^p$ is continuous, and $B\ge g\ge0$. By Burkholder's theorem \cite{Bur}, $\|\psi-\gf\|_p\le(p^*-1)\|\varphi-\ff\|_p$ with $p^*=\max(p,\frac p{p-1})$, for the norms with respect to the normalized measure on $I$. Since $\|\varphi-\ff\|_p\le2F^{1/p}$, we get
+\[
+B\le\bigl(|\gf|+2(p^*-1)F^{1/p}\bigr)^p .
+\]
+So condition (a) of Theorem~\ref{thm:main} holds.
+
+\emph{$B>g$ in $\Om=\{|\ff|^p<F\}$.} A short chord $\alpha=(\delta,\delta,0)$ gives $B\ge\frac12(|\gf+\delta|^p+|\gf-\delta|^p)>|\gf|^p$, because $|t|^p$ is strictly convex.
+
+So by Theorem~\ref{thm:main}, $B$ is the least solution of (P), and $\max\{D^2B\alpha\cdot\alpha:|\alpha_1|=|\alpha_2|,\ |\alpha|=1\}=0$ in $\Om$ in the viscosity sense. Condition (P4) is void: if $F=|\ff|^p$ and $F\pm\alpha_3\ge|\ff\pm\alpha_1|^p$, then $\alpha_1=0$ by strict convexity, hence $\alpha_2=0$, and then $\alpha_3=0$. \qed
+
+\subsection{Part (c): the inverse H\"older inequality}
+\emph{The exponents.} The function $(1-t)e^t$ decreases from $1$ to $0$ on $[0,1]$, and $t(2-t)$ decreases from $1$ to $0$ on $[1,2]$. So $a$ and $\lambda$ are well defined, and $\lambda<2$ gives $\log2/\log\lambda>1$. The inequality $\log2/\log\lambda<1/a$ says that $2^a<\lambda$. Since $1<2^a<2$, this is equivalent to $2^a(2-2^a)>\lambda(2-\lambda)=(1-a)e^a$. We show that
+\begin{equation}\label{eq:expineq}
+2\cdot2^t-4^t-(1-t)e^t>0\qquad(0<t<1).
+\end{equation}
+Let $L=\log2$. The left side is $\sum_{n\ge2}c_nt^n$ with $n!\,c_n=n-1-\sigma_n$, $\sigma_n=(2^n-2)L^n$; the terms with $n=0$ and $n=1$ vanish. We use $0.6931<L<0.6932$. Then $\sigma_2=2L^2<1$ and $\sigma_3=6L^3<2$, so $c_2,c_3>0$. Further $\sigma_4=14L^4>3$ and, for $n\ge4$,
+\[
+\sigma_{n+1}-\sigma_n=(2L)^n(2L-1)+2L^n(1-L)>(2L)^4(2L-1)>1 .
+\]
+So $\sigma_n>n-1$ and $c_n<0$ for all $n\ge4$. The function $q(t)=\sum_{n\ge2}c_nt^{n-2}$ therefore satisfies $q''\le0$ on $[0,1]$. Moreover $q(0)=c_2>0$ and $q(1)=4-4-0=0$. By concavity $q(t)\ge(1-t)c_2>0$ for $0\le t<1$, and \eqref{eq:expineq} follows.
+
+\emph{The function $V$.} Let $1<p<1/a$. The solution $a'\in(0,1)$ of $(1-a')e^{a'}=1/c'$ depends continuously on $c'>1$. So we can fix $c'>c$ with $p<1/a'$. The function $(1+\sigma)e^{-\sigma}$ has the derivative $-\sigma e^{-\sigma}>0$ for $\sigma<0$, and it increases from $1/c'$ to $1$ on $[-a',0]$. So for every $x$ with $1\le x_1e^{-x_2}<c'$ there is exactly one $\sigma=\sigma(x)\in[-a',0)$ with
+\begin{equation}\label{eq:sigma}
+c'(1+\sigma)e^{-\sigma}=x_1e^{-x_2}.
+\end{equation}
+It depends continuously on $x$, it is a $C^\infty$ function where $1<x_1e^{-x_2}<c'$, and $\sigma=-a'$ if and only if $x_1e^{-x_2}=1$. Let
+\begin{equation}\label{eq:Vdef}
+V(x)=\Lambda\,(1+p\sigma)\,e^{p(x_2-\sigma)},\qquad\Lambda=\frac{e^{-pa'}}{1-pa'}>0 .
+\end{equation}
+If $x_1=e^{x_2}$, then $\sigma=-a'$ and $V=e^{px_2}=x_1^p$.
+
+\emph{The equation.} Put $\rho=x_2-\sigma$. By \eqref{eq:sigma}, $x_1=c'(1+\sigma)e^\rho$, $x_2=\rho+\sigma$, and $V=\Lambda(1+p\sigma)e^{p\rho}$. Therefore
+\[
+dx_1=c'e^\rho\bigl((1+\sigma)\,d\rho+d\sigma\bigr),\qquad dx_2=d\rho+d\sigma,\qquad dV=\Lambda p\,e^{p\rho}\bigl((1+p\sigma)\,d\rho+d\sigma\bigr).
+\]
+From the first two equations, $\sigma\,d\rho=\frac{e^{-\rho}}{c'}dx_1-dx_2$. Comparing coefficients in $dV=V_{x_1}dx_1+V_{x_2}dx_2$ we get
+\[
+V_{x_1}=\frac{\Lambda p^2}{c'}\,e^{(p-1)\rho},\qquad V_{x_2}=-\Lambda p(p-1)e^{p\rho}.
+\]
+Both depend on $\rho$ only. Differentiating once more,
+\begin{equation}\label{eq:hessV}
+D^2V\alpha\cdot\alpha=\frac{\Lambda p^2(p-1)e^{p\rho}}{\sigma}\Bigl(\alpha_2-\frac{e^{-\rho}}{c'}\alpha_1\Bigr)^2\le0,
+\end{equation}
+since $\sigma<0$ and $p>1$, with equality for $\alpha=(c'e^\rho,1)$. So $\max_{|\alpha|=1}D^2V\alpha\cdot\alpha=0$ where $1<x_1e^{-x_2}<c'$. This set contains the interior of $\Om_c$ and its upper boundary.
+
+\emph{The bounds.} We have $V/x_1^p=\Lambda c'^{-p}\,(1+p\sigma)(1+\sigma)^{-p}$. The derivative of $(1+p\sigma)(1+\sigma)^{-p}$ with respect to $\sigma$ is $-p(p-1)\sigma(1+\sigma)^{-p-1}>0$ for $-a'\le\sigma<0$. So $V/x_1^p$ increases with $\sigma$ from its value $1$ at $\sigma=-a'$, and it is less than its limit at $\sigma=0$, which is
+\[
+K=\Lambda c'^{-p}=\frac{(1-a')^p}{1-pa'} .
+\]
+Hence $x_1^p\le V\le Kx_1^p$.
+
+\emph{The inequality is false.} Let $p>\log2/\log\lambda$. Then $\lambda^p>2$, and we can choose $\mu\in(1,\lambda)$ with $\mu^p\ge2$. For $k\ge0$ let
+\[
+S_k=\bigl(\mu^k,\ k\log\mu\bigr),\qquad P_k=\Bigl(\frac{\mu^k}{2-\mu},\ (k+1)\log\mu\Bigr).
+\]
+Then $S_k$ lies on the curve $x_1=e^{x_2}$, and at all points $P_k$ we have $x_1e^{-x_2}=1/(\mu(2-\mu))$. This number lies in $(1,c)$, since $1<\mu<\lambda$ and $\lambda(2-\lambda)=1/c$. So the $P_k$ are interior points of $\Om_c$. Moreover $P_k=\frac12(S_k+P_{k+1})$. For $n\ge1$ define the weight $w_n$ on $[0,1)$ by
+\[
+w_n=\mu^k\ \text{ on }[2^{-k-1},2^{-k}),\ 0\le k<n,\qquad w_n=m\pm\sqrt{m^2-e^{2\nu}}\ \text{ on the two halves of }[0,2^{-n}),
+\]
+where $(m,\nu)=P_n$; here $m>e^\nu$. The two values on $[0,2^{-n})$ have the mean $m$ and the product $e^{2\nu}$. So $(\av{w_n}_J,\av{\log w_n}_J)=P_n$ for $J=[0,2^{-n})$, and by induction it is $P_k$ for $J=[0,2^{-k})$, $0\le k\le n$. On all other dyadic intervals $w_n$ is constant. So $w_n$ satisfies \eqref{eq:Ainf}, its averages over $[0,1)$ are the coordinates of $P_0=(\frac1{2-\mu},\log\mu)$, and
+\[
+\av{w_n^p}\ge\sum_{k=0}^{n-1}2^{-k-1}\mu^{kp}\ge\frac n2 .
+\]
+Since $n$ is arbitrary, the supremum in the theorem is infinite at the interior point $P_0$ of $\Om_c$. \qed
+
+\begin{remark}\label{rem:closed}
+Consider the problem of part (c) in the setting of Section~\ref{ss:setting}: chords in all directions, no gains, and the bonus $g=x_1^p$. A leaf at $(m,\nu)$ with $m>e^\nu$ can be followed by the chord to the points $(m\pm\delta,\log(m\pm\delta))$, $\delta=\sqrt{m^2-e^{2\nu}}$, and this increases the value, because $t^p$ is strictly convex. So $B>g$ in $\Om$, and $B(x)$ is the supremum of $\av{w^p}$ over the positive dyadic step functions $w$ with $(\av{w},\av{\log w})=x$ whose positions lie in $D$. By Fatou's lemma, applied to the averages over the intervals of the $n$-th generation, the supremum over all weights with these two properties is the same. For $D=\Om_c$ this is the Bellman function of \cite[Section~3.2]{NTV01}.
+
+(i) Let $D=\{1\le x_1e^{-x_2}<c\}$. Then $D\setminus\Om$ is the curve $x_1=e^{x_2}$, and no chord starts there, because $\exp$ is strictly convex. So (P4) is void, and $V$ solves (P). But $B(P_0)=\infty$, by the same weights $w_n$.
+
+(ii) Let $D=\Om_c$. Now chords start also on the upper boundary $x_1e^{-x_2}=c$, and (P4) is a discrete condition there. For $p>\log2/\log\lambda$ no function $V\colon D\to\R$ satisfies (P1) and (P4). Indeed, for $\mu=\lambda$ the points $P_k$ lie on the upper boundary, and $V(P_k)\ge\frac12(V(S_k)+V(P_{k+1}))$ with $V(S_k)\ge\lambda^{kp}$ and $V\ge0$ would give $V(P_0)\ge\sum_{k<n}2^{-k-1}\lambda^{kp}$ for all $n$. The right side is unbounded, since $\lambda^p>2$. So for the closed domain the statement that solvability is not sufficient refers to the equation with the boundary values and bounds of \cite{NTV01}, as in Theorem~\ref{thm:source}(c), and not to (P).
+\end{remark}
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem{ALL}
+O.~Alvarez, J.-M. Lasry and P.-L. Lions, \emph{Convex viscosity solutions and state constraints}, J. Math. Pures Appl. \textbf{76} (1997), no.~3, 265--288; DOI 10.1016/S0021-7824(97)89952-7.
+
+\bibitem{BR}
+P.~Blanc and J.~D. Rossi, \emph{Games for eigenvalues of the Hessian and concave/convex envelopes}, J. Math. Pures Appl. \textbf{127} (2019), 192--215; DOI 10.1016/j.matpur.2018.08.007.
+
+\bibitem{Bur}
+D.~L. Burkholder, \emph{Boundary value problems and sharp inequalities for martingale transforms}, Ann. Probab. \textbf{12} (1984), no.~3, 647--702; DOI 10.1214/aop/1176993220.
+
+\bibitem{CIL}
+M.~G. Crandall, H.~Ishii and P.-L. Lions, \emph{User's guide to viscosity solutions of second order partial differential equations}, Bull. Amer. Math. Soc. (N.S.) \textbf{27} (1992), no.~1, 1--67; DOI 10.1090/S0273-0979-1992-00266-5.
+
+\bibitem{HV}
+I.~Holmes and A.~Volberg, \emph{Obstacle problems generated by the estimates of square function}, in: Geometric Aspects of Harmonic Analysis, Springer INdAM Ser., Springer, Cham, 2021, 425--453; DOI 10.1007/978-3-030-72058-2\_12; arXiv:1809.06469.
+
+\bibitem{IOSVZ}
+Paata Ivanisvili, N.~N. Osipov, D.~M. Stolyarov, V.~I. Vasyunin and P.~B. Zatitskiy, \emph{Bellman function for extremal problems in BMO}, Trans. Amer. Math. Soc. \textbf{368} (2016), no.~5, 3415--3468; DOI 10.1090/tran/6460.
+
+\bibitem{ISVZ}
+Paata Ivanisvili, D.~M. Stolyarov, V.~I. Vasyunin and P.~B. Zatitskiy, \emph{Bellman functions on simple non-convex domains in the plane}, Mem. Eur. Math. Soc. (2026); DOI 10.4171/mems/30; arXiv:2305.03523.
+
+\bibitem{Kry}
+N.~V. Krylov, \emph{Controlled Diffusion Processes}, Applications of Mathematics \textbf{14}, Springer, New York, 1980; DOI 10.1007/978-1-4612-6051-6.
+
+\bibitem{Mel}
+A.~D. Melas, \emph{The Bellman functions of dyadic-like maximal operators and related inequalities}, Adv. Math. \textbf{192} (2005), no.~2, 310--340; DOI 10.1016/j.aim.2004.04.013.
+
+\bibitem{NT}
+F.~L. Nazarov and S.~R. Treil, \emph{The hunt for a Bellman function: applications to estimates for singular integral operators and to other classical problems of harmonic analysis}, Algebra i Analiz \textbf{8} (1996), no.~5, 32--162; English transl. St. Petersburg Math. J. \textbf{8} (1997), no.~5, 721--824.
+
+\bibitem{NTV01}
+F.~Nazarov, S.~Treil and A.~Volberg, \emph{Bellman function in stochastic control and harmonic analysis}, in: Systems, Approximation, Singular Integral Operators, and Related Topics (Bordeaux, 2000), Oper. Theory Adv. Appl. \textbf{129}, Birkh\"auser, Basel, 2001, 393--423; DOI 10.1007/978-3-0348-8362-7\_16.
+
+\bibitem{NVV}
+F.~Nazarov, V.~Vasyunin and A.~Volberg, \emph{On a Bellman function associated with the Chang--Wilson--Wolff theorem: a case study}, St. Petersburg Math. J. \textbf{33} (2022), no.~4, 633--659; DOI 10.1090/spmj/1719; arXiv:2204.01336.
+
+\bibitem{Obe}
+A.~M. Oberman, \emph{The convex envelope is the solution of a nonlinear obstacle problem}, Proc. Amer. Math. Soc. \textbf{135} (2007), no.~6, 1689--1694; DOI 10.1090/S0002-9939-07-08887-9.
+
+\bibitem{OR}
+A.~M. Oberman and Y.~Ruan, \emph{A partial differential equation for the rank one convex envelope}, Arch. Ration. Mech. Anal. \textbf{224} (2017), no.~3, 955--984; DOI 10.1007/s00205-017-1092-5; arXiv:1605.03155.
+
+\bibitem{SV}
+L.~Slavin and V.~Vasyunin, \emph{Sharp results in the integral-form John--Nirenberg inequality}, Trans. Amer. Math. Soc. \textbf{363} (2011), no.~8, 4135--4169; DOI 10.1090/S0002-9947-2011-05112-3; arXiv:0709.4332.
+
+\bibitem{SV2}
+L.~Slavin and V.~Vasyunin, \emph{Inequalities for BMO on $\alpha$-trees}, Int. Math. Res. Not. IMRN \textbf{2016}, no.~13, 4078--4102; DOI 10.1093/imrn/rnv258; arXiv:1501.00097.
+
+\bibitem{SZ}
+D.~M. Stolyarov and P.~B. Zatitskiy, \emph{Theory of locally concave functions and its applications to sharp estimates of integral functionals}, Adv. Math. \textbf{291} (2016), 228--273; DOI 10.1016/j.aim.2015.11.048.
+
+\bibitem{Vas}
+V.~Vasyunin, \emph{The sharp constant in the reverse H\"older inequality for Muckenhoupt weights}, St. Petersburg Math. J. \textbf{15} (2004), no.~1, 49--79; DOI 10.1090/S1061-0022-03-00802-1.
+
+\bibitem{VV}
+V.~Vasyunin and A.~Volberg, \emph{The Bellman functions for a certain two-weight inequality: a case study}, Algebra i Analiz \textbf{18} (2006), no.~2, 24--56; English transl. St. Petersburg Math. J. \textbf{18} (2007), 201--222; DOI 10.1090/S1061-0022-07-00953-3.
+
+\bibitem{VVC}
+V.~Vasyunin and A.~Volberg, \emph{Monge--Amp\`ere equation and Bellman optimization of Carleson embedding theorems}, in: Linear and Complex Analysis, Amer. Math. Soc. Transl. Ser.~2 \textbf{226}, Amer. Math. Soc., Providence, RI, 2009, 195--238; DOI 10.1090/trans2/226/16; arXiv:0803.2247.
+
+\bibitem{VVB}
+V.~Vasyunin and A.~Volberg, \emph{Burkholder's function via Monge--Amp\`ere equation}, Illinois J. Math. \textbf{54} (2010), no.~4, 1393--1428; DOI 10.1215/ijm/1348505534; arXiv:1006.2633.
+
+\bibitem{VVK}
+V.~Vasyunin and A.~Volberg, \emph{The Bellman Function Technique in Harmonic Analysis}, Cambridge Studies in Advanced Mathematics \textbf{186}, Cambridge University Press, Cambridge, 2020; DOI 10.1017/9781108764469.
+
+\end{thebibliography}
+
+\end{document}

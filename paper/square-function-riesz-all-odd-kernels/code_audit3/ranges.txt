@@ -1,0 +1,10 @@
+(a) min(s,d-s)<=14: all real s, checked for d<=82; from the order 14 alone nothing else for d>=30: True
+(b) all real s in (1,d): d in 2,...,58
+(c) all integers: d in 3,...,59
+(d) d=60: all odd integers; integers that are not covered: [16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44]
+d=59, covered s: (1,14] u {15} u {16} u {17} u {18} u {19} u {20} u {21} u {22} u {23} u {24} u {25} u {26} u {27} u {28} u {29} u {30} u {31} u {32} u {33} u {34} u {35} u {36} u {37} u {38} u {39} u {40} u {41} u {42} u {43} u {44} u [45,59)
+d=60, covered s: (1,14] u {15} u {17} u {19} u {21} u {23} u {25} u {27} u {29} u {31} u {33} u {35} u {37} u {39} u {41} u {43} u {45} u [46,60)
+d=61, covered s: (1,14] u [47,61)
+d=58, from (a) and (R3) alone: (1,14] u [15,16] u [17,18] u [19,20] u [21,22] u [23,24] u [25,26] u [27,28] u [29,30] u [31,32] u [33,34] u [35,36] u [37,38] u [39,40] u [41,42] u [43,58)
+   each missing s has 58-s covered: True
+ALL CHECKS PASSED

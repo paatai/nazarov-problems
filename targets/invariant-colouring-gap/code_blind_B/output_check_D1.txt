@@ -1,0 +1,7 @@
+(1) R_n has trivial automorphism group for n = 5..40; R_4 has 2
+[small] K=3 m=2: generator pairs of S_0: 3, triangles in S_0: 0, rank of Gamma: 20, |S| = 78, ordered triangles at 1: 108, predicted 108
+[full K=3] K=3 m=27: generator pairs of S_0: 28, triangles in S_0: 0, rank of Gamma: 520, |S| = 2128, ordered triangles at 1: 3108, predicted 3108
+(4) triangle classes at 1: number, number of different rooted isomorphism types, sizes: (574, 574, [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34])
+(5a) violated edges of c_0 on F_2: 0
+(5b) violated edges of the 3-colouring of Cay(Gamma, S): 0
+[K=4, m=8] K=4 m=8: generator pairs of S_0: 17, triangles in S_0: 0, rank of Gamma: 223, |S| = 918, ordered triangles at 1: 1326, predicted 1326

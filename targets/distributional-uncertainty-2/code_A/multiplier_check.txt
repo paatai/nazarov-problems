@@ -1,0 +1,4 @@
+a=1.0 b=1.0 L=19.74: mass left of -(A+a): 2.26e-04 ; freq tail beyond -b: 2.571e-20 = e^{-45.11}, predicted e^{-2L}*tail(F)=e^{-45.11}; sup|O-1| on |xi|<.5: 1.100 ; ||F'-F||=0.385
+a=1.0 b=2.0 L=39.48: mass left of -(A+a): 3.71e-07 ; freq tail beyond -b: 8.796e-39 = e^{-87.63}, predicted e^{-2L}*tail(F)=e^{-87.63}; sup|O-1| on |xi|<.5: 0.453 ; ||F'-F||=0.228
+a=2.0 b=2.0 L=78.96: mass left of -(A+a): 2.33e-06 ; freq tail beyond -b: 4.506e-73 = e^{-166.58}, predicted e^{-2L}*tail(F)=e^{-166.58}; sup|O-1| on |xi|<.5: 0.883 ; ||F'-F||=0.357
+a=1.5 b=3.0 L=88.83: mass left of -(A+a): 3.21e-06 ; freq tail beyond -b: 1.492e-82 = e^{-188.41}, predicted e^{-2L}*tail(F)=e^{-188.41}; sup|O-1| on |xi|<.5: 0.425 ; ||F'-F||=0.225

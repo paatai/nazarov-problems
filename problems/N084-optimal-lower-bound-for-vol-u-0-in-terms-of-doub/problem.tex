@@ -35,8 +35,13 @@ Amer.\ J.\ Math.\ \textbf{127} (2005), no.~4, 879--910; arXiv:math/0402412, DOI~
 Section~7.4 ``What happens in higher dimensions?'' (p.~32 of the arXiv v2 PDF); catalog id P034-Q4. The attributed
 entry ATT-nps-higher-dim-positivity-volume has the same origin; its attributing source is Z.~Wang, \emph{Sharp lower
 bounds for the volumes of nodal and positivity sets of harmonic functions}, arXiv:2609.11444 (2026), \S1 and abstract.\\
-\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Literature status:} PARTIALLY SOLVED (preprint; the proof was checked independently twice by automated readers of this project). Part~(a), the question on harmonic
+functions, is solved by Z.~Wang \cite[Thm.~1.6, Prop.~6.6]{Wang} (version~2 of 22~September 2026; unrefereed; automated assistance disclosed by the author):
+$\Phi_n(\beta)$ has the exact order $(\log\beta)^{1-n}$ for every $n\ge3$. Part~(b), on eigenfunctions, is not treated there; see Section~\ref{sec:prev}.\\
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); part~(b) solved for real-analytic metrics --- on every metric ball $D$ such that
+$\{f_\lambda>0\}$ meets $\frac12D$, the ratio is at least $a(M,g)(\log\lambda)^{1-n}$, and this order is optimal for the class of real-analytic manifolds --- and
+open for all other smooth metrics. Part~(a) was solved first by Wang \cite{Wang}; we have later proofs (21~December 2026) that use no statement of
+\cite{Wang} --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -82,47 +87,140 @@ D,u),3)$ for harmonic $u$ on the unit disc with $u(0)=0$, and harmonic polynomia
 with $P_N(0)=0$ and $\operatorname{Area}(\{\operatorname{Re}P_N>0\}\cap\mathbb D)\le c/\log N$ show that the order
 $1/\log\beta$ is sharp. The proof uses one-dimensional complex analysis, which is not available for $n\ge3$.
 \item \emph{Refereed bound for $n\ge3$}: $\Phi_n(\beta)\ge c\,\beta^{-(n-1)}$ (Carleman-type argument, \cite[\S7.4]{NPS}).
-\item \emph{Claimed solution} (the reason for the status UNCLEAR): Zhehui Wang \cite{Wang}, arXiv:2609.11444 v2 (22 Sep
-2026). Claimed theorem \cite[Thm.~1.6]{Wang}: for $n\ge3$ and the unit ball $B=B(p,1)\subset\R^n$, every nonzero
-harmonic $u$ on $B$ with $u(p)=0$ satisfies
+\item \emph{Solution of part~(a).} Z.~Wang \cite[Thm.~1.6]{Wang} (version~2; version~1 treats only the nodal volume) proves: for $n\ge3$ and the unit ball $B=B(p,1)\subset\R^n$, every nonzero harmonic $u$ on $B$ with $u(p)=0$ satisfies
 \[
-\mathcal H^n\bigl(\{u>0\}\cap\tfrac12B\bigr)\ \ge\ c\,(\log(1+\mathcal N))^{1-n},\qquad
+\mathcal H^n\bigl(\{u>0\}\cap\tfrac12B\bigr)\ \ge\ c_n\,(\log(1+\mathcal N))^{1-n},\qquad
 \mathcal N=\log_2\frac{\sup_B|u|}{\sup_{B/2}|u|},
 \]
-and this order is attained (the abstract states both main results for $u$ harmonic on $4B$). After rescaling and monotonicity of the doubling index this would give
-$\Phi_n(\beta)\asymp_n(\log\beta)^{1-n}$: it would confirm the belief of \cite{NPS} that $\beta^{-(n-1)}$ is far from
-sharp, while showing that the answer is \emph{not} $1/\log\beta$ when $n\ge3$. The same paper claims \cite[Thm.~1.4]{Wang} the nodal
-volume bound $\mathcal H^{n-1}(\{u=0\}\cap2B)\ge c\,\mathcal N$ for $u$ harmonic on $4B$ with $u(p)=0$, which is
-Conjecture~1.3 of Logunov--Priya--Sartori \cite{LPS}. Not counted as solved: the
-43-page preprint is unrefereed, discloses AI assistance (``principally an AI tool''; the author states that he
-verified all proofs), and has no citations (OpenAlex: 0), no zbMATH review and no
-independent check as of Dec~6, 2026. Greilhuber, Logunov and Sodin are thanked for pointing out the positivity-set
-extension.
-\item \emph{Eigenfunctions, $n\ge3$} (part (b)): not addressed by \cite{Wang}; nothing newer was found. Reference bound:
-Mangoubi \cite{Man08}, ratio $\gtrsim\lambda^{-(n-1)/2}$. A natural target, if Wang's theorem holds, is the ratio
-$\gtrsim(\log\lambda)^{1-n}$ (catalog suggestion, not a result).
-\item \emph{Related question} (attributed note, not checked): problem~1 of Nazarov's archived ``Unsolved problems'' web
-page (University of Wisconsin, archived copy of Aug.~2008) asks: ``Let $P$ be a harmonic polynomial of degree $N>0$
-in $\R^3$ such that $P(0)>0$. Is it true that, for every $d>0$, there exists $c_d>0$ such that the measure of the set of
-points $x$ in the unit ball satisfying $P(x)>0$ is at least $c_dN^{-d}$?'' Wang's claimed bound $c(\log N)^{-2}$ in
-$\R^3$ would answer this affirmatively, at least when $P$ vanishes well inside the ball.
-\item \emph{Most recent confirmation of openness}: before Wang's preprint, only \cite[\S7.4]{NPS} (``we believe that this
-estimate is very far from being sharp''); no 2023--2026 statement of openness was found. Part (b) is open by default
-(nothing found).
+and this order is attained \cite[Prop.~6.6]{Wang}: there are harmonic functions $u_R$ in $\R^n$, for all large $R$, with $u_R(0)=0$, for which the left side is at most
+$C_nR^{1-n}$, while $\log(1+\mathcal N)=3R+O(1)$. The proof gives the same bound for $\operatorname{Vol}(\{u_R>0\}\cap\mathbb B)$. Since
+$\beta(\mathbb B,u)=\mathcal N\log2$, it follows that $\Phi_n(\beta)\asymp_n(\log\beta)^{1-n}$. So $\Phi_n(\beta)\ge\beta^{-o(1)}$ is true, the belief of \cite{NPS} that $\beta^{-(n-1)}$ is
+far from sharp is confirmed, and $\Phi_n(\beta)\gtrsim1/\log\beta$ is false for every $n\ge3$.
+\item \emph{Why part~(a) counts as solved.} The preprint is unrefereed; the author states that he verified all proofs. The
+proof of Theorem~1.6 and of its sharpness was read completely, line by line, by two automated readers of this project, independently of each other (December 2026; the reports are named on the sheet of problem N227). Both found
+the same small discrepancy and no other gap: the estimate \cite[Prop.~5.11]{DF88} is stated in its source for ``a suitable cube'', but it is used for other cubes. A change
+of the base points repairs this. The main result of \cite{Wang} on nodal sets
+\cite[Thm.~1.4]{Wang}, $\mathcal H^{n-1}(\{u=0\}\cap2B)\ge c\,\mathcal N$ for $u$ harmonic on $4B$ with $u(p)=0$, is Conjecture~1.3 of
+Logunov--Priya--Sartori \cite{LPS}; it is not needed here.
+\item \emph{Eigenfunctions, $n\ge3$} (part (b)): not addressed by \cite{Wang} (``No result for general variable-coefficient equations is asserted
+here'', in both versions). Mangoubi \cite[Thm.~1.2]{Man08}: for every smooth metric the ratio is at least $c_g\lambda^{-(n-1)/2}$ on every ball $D$
+with $\{f_\lambda=0\}\cap\frac12D\ne\varnothing$. For real-analytic metrics and a fixed ball $D$ the ratio is at least a positive constant for
+$\lambda\ge\Lambda(D)$ (Donnelly and Fefferman, \cite[(1.3)]{NPS}). For the bound $(\log\lambda)^{1-n}$ on all balls see
+Section~\ref{sec:our}. Logunov and Nazarov have announced joint work on the distribution of the sign of Laplace eigenfunctions and on the question of
+\cite[\S7.2]{NPS} at which scale quasi-symmetry breaks down (abstracts of lectures of Logunov at the University of Zurich, 2~December 2022, and at MIT,
+16~April 2024). According to \cite[\S1.1]{MW} it extends quasi-symmetry to all smooth closed surfaces (this also follows from the bound for the mean doubling
+exponent on the sheet of problem N086). We have not seen this work, and we do not know whether it contains results for $n\ge3$.
+\item \emph{Related question} (problem N227): problem~1 of Nazarov's archived ``Unsolved problems'' web page asks whether the set where a harmonic polynomial $P$ of
+degree $N$ in $\R^3$ with $P(0)>0$ is positive has measure at least $c_dN^{-d}$ in the unit ball, for every $d>0$. The answer is yes, by \cite[Thm.~1.6]{Wang} and a
+short reduction.
+\item \emph{Openness.} Part~(b) is open for smooth metrics that are not real-analytic; we found nothing in the literature that settles it (22~December 2026).
 \end{itemize}
 
-\section{Our progress}
-No progress yet.
+\section{Our progress}\label{sec:our}
+verified (passed hostile audit and blind reconstruction) --- part~(b) solved for real-analytic metrics, open for all other
+smooth metrics; part~(a) is solved in \cite{Wang}, and a later proof of our own follows here.
+
+\begin{quote}
+\textbf{Part (b), real-analytic metrics.} \emph{Theorem 1.} Let $n\ge3$ and let $(M^n,g)$ be a compact connected real-analytic Riemannian
+manifold without boundary. There is $a=a(M,g)>0$ such that for every $\lambda\ge3$, every real $f_\lambda\not\equiv0$ with
+$\Delta_gf_\lambda+\lambda f_\lambda=0$ and every metric ball $D$ of radius less than the injectivity radius with
+$\{f_\lambda>0\}\cap\frac12D\ne\varnothing$,
+\[
+\operatorname{Vol}(\{f_\lambda>0\}\cap D)\ \ge\ \frac a{(\log\lambda)^{n-1}}\,\operatorname{Vol}(D).
+\]
+The order is optimal as a bound for this class of manifolds: on the round sphere $\mathbb S^n$ there are eigenfunctions $f_i$ with eigenvalues
+$\lambda_i\to\infty$ and balls $D_i$ centred at zeros of $f_i$ for which the ratio is at most $C_n(\log\lambda_i)^{1-n}$. The radii of the
+$D_i$ tend to $0$ and are not controlled.
+
+The point of Theorem~1 is that it holds for all balls at once. If the metric is real-analytic and the ball $D$ is fixed, then more is known: the
+ratio is at least a positive constant for all $\lambda\ge\Lambda(D)$, by Donnelly and Fefferman (\cite[\S7]{DF88}; see \cite[(1.3)]{NPS}).
+
+\textbf{Part (a).} \emph{Theorem 2.} Let $n\ge3$, let $u\not\equiv0$ be harmonic in $\mathbb B\subset\R^n$ and continuous on
+$\overline{\mathbb B}$ with $u(0)=0$, and let $\beta=\beta(\mathbb B,u)$. Then
+\[
+\operatorname{Vol}(\{u>0\}\cap\tfrac12\mathbb B)\ \ge\ c_n\,(\log(3+\beta))^{1-n}.
+\]
+Conversely, for every $N\ge2$ there is a harmonic polynomial $P\not\equiv0$ of degree at most $N$ with $P(0)=0$ and
+$\operatorname{Vol}(\{P>0\}\cap\mathbb B)\le C_n(\log N)^{1-n}$; by Chebyshev's inequality $\beta(\mathbb B,P)\le N\log(2+\sqrt3)$. Hence
+$\Phi_n(\beta)\asymp_n(\log\beta)^{1-n}$ for $\beta\ge2$, as in \cite{Wang}.
+
+\emph{Proof in brief.} Constants depend only on $n$; those with an index $g$ depend on $(M,g)$.
+
+\emph{(i) Reduction.} Consider the ball of radius $\eta\lambda^{-1/2}$ about a zero of $f_\lambda$, with a small $\eta=\eta(M,g)$. There the
+equation of $f_\lambda$ has a positive solution $\varphi$ close to~$1$, and $w=f_\lambda/\varphi$ satisfies
+$\operatorname{div}(\varphi^2\nabla w)=0$ \cite[\S3]{NPS}. For $n\ge3$ this means that $w$ is harmonic for the metric
+$\varphi^{4/(n-2)}g$. In rescaled normal coordinates this metric, together with its holomorphic extension to a complex ball of fixed size, is
+as close to the Euclidean one as we wish. Hence the frequency $\mathcal N(r)$ of $w$ on the sphere of radius $r$ is almost monotone. By the doubling
+estimate of Donnelly and Fefferman \cite[Thm.~4.2]{DF88}, $\mathcal N(2)\le C_g\sqrt\lambda$.
+
+\emph{(ii) Layers.} Let $\delta_j$ be the length of the interval of those $r\in[1,2)$ for which $\mathcal N(r)$ is, up to a harmless factor
+close to~$1$, in $[2^j,2^{j+1})$. Then $\sum_j\delta_j=1$, and at most $C_g\log\lambda$ of these intervals are not empty. The layers with
+$2^j\delta_j\le C(1+\log\frac1{\delta_j})$ and $j\ge j_0(n)$ have total width at most $\frac14$. If the layers with $j<j_0$ have total width at
+least $\frac14$, then the growth of $w$ is bounded, and by Harnack's inequality $w>0$ on a ball of radius $c$.
+
+\emph{(iii) One layer.} In any other layer put $K=2^j\delta_j$, and let $x_0$ be a maximum point of $|w|$ on its middle sphere. Around $x_0$,
+at distances comparable to $\delta_j$, the maximum of $|w|$ over $|x|\le r$ grows in $r$ at the exponential rate $K/\delta_j$, up to constant factors.
+Extend $w$ holomorphically and restrict it to lines parallel to $x_0$. Let $F$ be such a restriction. A compactness argument for $K^{-1}\log|F|$ (zeros
+are reflected into one half-plane; if the normalized logarithmic derivative is small on most of an interval, the limit is constant there) shows that
+$|\nabla w|\ge c\,\frac K{\delta_j}|w|$ on a fixed proportion of a ball of radius comparable to $\delta_j$ about $x_0$. On the other hand, for every
+$A$, outside a set of arbitrarily small proportion, $|w|\le C(A)|w(x)|$ on the ball of radius $A\delta_j/K$ about~$x$. This is proved
+first on lines, and then in all directions at once by a Remez inequality. If $x$ has both properties, then by Harnack's inequality $w$ has a zero at
+distance at most $C\delta_j/K$ from $x$, and $w>0$ on a ball of radius $c\,\delta_j/K$ at a comparable distance from $x$. A covering argument shows
+that $\{w>0\}$ has volume at least $c\,\delta_j^n$ in the layer.
+
+\emph{(iv) Summation.} The layers in (iii) have total width at least $\frac12$, and there are at most $C_g\log\lambda$ of them. By H\"older's
+inequality $\sum\delta_j^n\ge c_g(\log\lambda)^{1-n}$. This proves Theorem~1 for small balls centred at zeros. The general case follows because the
+nodal set is $C_g\lambda^{-1/2}$-dense. For the Euclidean metric, steps (ii)--(iv) prove Theorem~2.
+
+\emph{(v) Examples.} Let $E$ be the entire function of \cite[\S6.1]{NPS}: $E(z)=\exp\exp z+O(1)$ in the half-strip $\operatorname{Re}z\ge0$,
+$|\operatorname{Im}z|\le\frac\pi2$, and $E=O(1)$ elsewhere. For $x=(x_1,x')\in\R\times\R^{n-1}$ let $U(x)$ be the mean value of
+$\operatorname{Re}E(x_1+i\langle\omega,x'\rangle)$ over $\omega\in\mathbb S^{n-2}$. Then $U$ is harmonic, $U(x_1,0)=\exp\exp x_1+O(1)$ for $x_1\ge0$, and a
+change of the path of integration gives $|U(x)|\le C_n(1+|x|)^n$ for $|x'|\ge2$. So for large $R$ the function $U(x+Re_1)-U(Re_1)$ is positive in the
+ball $|x|<R$ only in the tube $|x'|<2$, which fills a fraction at most $C_nR^{1-n}$ of the ball. The same holds for its Taylor polynomial of degree $N$ if
+$R=\frac1{10}\log N$. These polynomials are transplanted to a small neighbourhood of a pole of $\mathbb S^n$ as in \cite[\S6.2]{NPS}.
+
+\emph{Credit.} Theorem~2 and its sharpness are due to Wang \cite[Thm.~1.6, Prop.~6.6]{Wang}; the observation that the method applies to positivity sets is credited there to Greilhuber, Logunov
+and Sodin. The proof above was written with the outline of \cite{Wang} at hand and has the same scheme:
+frequency layers as in \cite{LPS} (for $n=2$ already in \cite[\S2]{NPS}), a compactness lemma with reflected zeros, bounded doubling at the scale of the inverse frequency as in
+\cite[\S5]{DF88}, and rotational averages of the function of \cite{NPS}. All steps are proved in full, and no statement of \cite{Wang} is
+used; unlike \cite{Wang}, the argument needs no estimate of the volume of the nodal set. So nothing in part~(a) is new except the proof. Wang makes no claim for variable
+coefficients or eigenfunctions. Part~(b) for real-analytic metrics is ours: Theorem~1, that is, the
+scheme for almost Euclidean real-analytic metrics with constants that depend only on~$n$, combined with the reduction~(i), is new as far as we can tell (searches up to
+22~December 2026). We have not found the examples on $\mathbb S^n$ in the literature, but they are an immediate transplantation of the Euclidean ones, as in \cite[\S6.2]{NPS}. Another
+automated reader of this project proved Theorems~1 and~2 by a different method, before the proofs in \cite{Wang} were read; the idea is on the sheet of problem N227.
+
+\emph{Related refereed results, $n\ge3$.} For every smooth metric the ratio is at least $c_g\lambda^{-(n-1)/2}$ \cite[Thm.~1.2]{Man08}. For a
+single component of $\{f_\lambda\ne0\}\cap D$ and a real-analytic metric, Mangoubi \cite{Man10} found the sharp power of $\lambda$ on
+balls of radius less than $\lambda^{-1/2}$, up to a logarithmic factor. For every smooth metric, each nodal domain contains a ball of radius
+$c_g\lambda^{-1/2}(\log\lambda)^{-(n-2)/2}$ \cite{CM24}. The last two results concern single nodal domains and do not give Theorem~1.
+
+\noindent\emph{Still open:} part~(b) for smooth metrics that are not real-analytic. The best bound we know there is $c_g\lambda^{-(n-1)/2}$
+\cite{Man08}. The proof above uses the holomorphic extension of $w$ in step~(iii). Also not settled here: whether the power of the logarithm is
+necessary on each manifold, and on balls of radius comparable to $\lambda^{-1/2}$ (for surfaces see problem N083).
+\end{quote}
+
+\smallskip
+\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
+
+\noindent Audit record: \texttt{targets/positivity-volume-analytic/AUDIT.md}.
 
 \begin{thebibliography}{99}
 \bibitem{NPS} F.~Nazarov, L.~Polterovich, M.~Sodin, \emph{Sign and area in nodal geometry of Laplace eigenfunctions},
 Amer.\ J.\ Math.\ \textbf{127} (2005), no.~4, 879--910; arXiv:math/0402412.
 \bibitem{Car} T.~Carleman, \emph{Extension d'un th\'eor\`eme de Liouville}, Acta Math.\ \textbf{48} (1926), 363--366.
 \bibitem{Wang} Z.~Wang, \emph{Sharp lower bounds for the volumes of nodal and positivity sets of harmonic functions},
-arXiv:2609.11444 (2026), unrefereed preprint.
+arXiv:2609.11444v2 (22 September 2026), unrefereed preprint.
 \bibitem{LPS} A.~Logunov, L.~Priya, A.~Sartori, \emph{Almost sharp lower bound for the nodal volume of harmonic
-functions}, Comm.\ Pure Appl.\ Math.\ (2024); arXiv:2303.07165.
+functions}, Comm.\ Pure Appl.\ Math.\ \textbf{77} (2024), no.~12, 4328--4389; arXiv:2303.07165.
 \bibitem{Man08} D.~Mangoubi, \emph{Local asymmetry and the inner radius of nodal domains}, Comm.\ Partial Differential
 Equations \textbf{33} (2008), no.~9, 1611--1621.
+\bibitem{DF88} H.~Donnelly, C.~Fefferman, \emph{Nodal sets of eigenfunctions on Riemannian manifolds}, Invent.\ Math.\ \textbf{93} (1988),
+no.~1, 161--183.
+\bibitem{Man10} D.~Mangoubi, \emph{The volume of a local nodal domain}, J.\ Topol.\ Anal.\ \textbf{2} (2010), no.~2, 259--275;
+arXiv:0806.3327.
+\bibitem{CM24} P.~Charron, D.~Mangoubi, \emph{The inner radius of nodal domains in high dimensions}, Adv.\ Math.\ \textbf{452} (2024), 109787;
+arXiv:2306.00159.
+\bibitem{MW} S.~Muirhead, I.~Wigman, \emph{Sign-balance of random Laplace eigenfunctions}, preprint, 2026, arXiv:2604.22567v2.
 \end{thebibliography}
 \end{document}

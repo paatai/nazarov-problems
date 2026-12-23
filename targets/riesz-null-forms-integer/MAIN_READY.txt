@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+Claims: (1) the pair (s,d) has a positive form (int |R^s mu|^2 dmu = sum of non-negative square functions, all multipliers b_l(tau)>0) for every real s<=13 and every d>s, for every d<=50 and every s in (1,d), and for 14 further rectangles; so the results of targets/riesz-square-function (N037, N041, N045, N046, N050, N056) hold for these pairs. (2) Integration over extra dimensions: (s,d) positive implies (s-j,d-k) positive for real j>=1, integers k>=j, and (s,d-1) positive.
+Exact rational certificates: code_A/verify_alldim.py, code_A/verify_fd.py (standard library, under one minute).
+Time: Tue Dec 22 01:09:11 AM PST 2026
+md5 of constructor_A.md: 96d1d9280f082fae825d4fba130ea6fe

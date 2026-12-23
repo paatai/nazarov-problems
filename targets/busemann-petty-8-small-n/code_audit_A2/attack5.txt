@@ -1,0 +1,22 @@
+n = 5, lambda in [1.0004, 1.0487], 200 bodies found in their cell; max E Gamma/(V/v-1) = -0.0232
+   smallest slack: 1-|E a - 1|: 1.0e+00, (F5) lower: 3.5e-09, (F5) upper: 1.9e-03, Lemma 6: h/q - chi*: 3.1e-04, rho <= h: 6.6e-07, Lemma 8 p=1: 1.9e-02, Lemma 8 p=3: 7.2e-02, Lemma 8 p=4: 2.1e-01, Lemma 8 p=6: 7.0e-01, Lemma 8 p=8: 1.7e+00, Lemma 8 p=12: 8.6e+00, Theorem B: V/v-1-E Gamma: 4.6e-03, Lemma 7 in the cell: 1.1e-04
+n = 3, lambda in [1.0004, 1.0602]; max E Gamma/(V/v-1) = -0.0106
+   smallest slack: 1-|E a - 1|: 1.0e+00, (F5) lower: 3.5e-09, (F5) upper: 2.1e-04, Lemma 6: h/q - chi*: 3.1e-04, rho <= h: 9.9e-08, Lemma 8 p=1: 1.2e-02, Lemma 8 p=3: 4.3e-02, Lemma 8 p=4: 1.1e-01, Lemma 8 p=6: 3.5e-01, Lemma 8 p=8: 7.4e-01, Lemma 8 p=12: 2.4e+00, Theorem B: V/v-1-E Gamma: 5.3e-03
+n = 4, lambda in [1.0011, 1.0546]; max E Gamma/(V/v-1) = -0.0536
+   smallest slack: 1-|E a - 1|: 1.0e+00, (F5) lower: 3.5e-09, (F5) upper: 1.1e-03, Lemma 6: h/q - chi*: 3.5e-04, rho <= h: 4.6e-07, Lemma 8 p=1: 1.6e-02, Lemma 8 p=3: 6.0e-02, Lemma 8 p=4: 1.7e-01, Lemma 8 p=6: 5.5e-01, Lemma 8 p=8: 1.2e+00, Lemma 8 p=12: 5.2e+00, Theorem B: V/v-1-E Gamma: 1.2e-02
+n = 6, lambda in [1.0022, 1.0434]; max E Gamma/(V/v-1) = -0.0806
+   smallest slack: 1-|E a - 1|: 1.0e+00, (F5) lower: 3.5e-09, (F5) upper: 4.9e-03, Lemma 6: h/q - chi*: 4.1e-04, rho <= h: 7.0e-08, Lemma 8 p=1: 2.1e-02, Lemma 8 p=3: 8.2e-02, Lemma 8 p=4: 2.4e-01, Lemma 8 p=6: 8.3e-01, Lemma 8 p=8: 2.1e+00, Lemma 8 p=12: 1.2e+01, Theorem B: V/v-1-E Gamma: 1.3e-02
+n = 7, lambda in [1.0012, 1.0390]; max E Gamma/(V/v-1) = -0.0376
+   smallest slack: 1-|E a - 1|: 1.0e+00, (F5) lower: 3.5e-09, (F5) upper: 2.4e-03, Lemma 6: h/q - chi*: 4.4e-04, rho <= h: 8.5e-08, Lemma 8 p=1: 2.3e-02, Lemma 8 p=3: 9.0e-02, Lemma 8 p=4: 2.6e-01, Lemma 8 p=6: 9.4e-01, Lemma 8 p=8: 2.4e+00, Lemma 8 p=12: 1.7e+01, Theorem B: V/v-1-E Gamma: 6.8e-03
+ellipsoids: min of E Gamma - (V/v-1) and of A - e - 1: 6.86e-05
+n = 5, maximisation of E Gamma/(V/v-1), start 0 (5 points): -0.0678
+n = 5, maximisation of E Gamma/(V/v-1), start 1 (3 points): -0.2489
+n = 5, maximisation of E Gamma/(V/v-1), start 2 (4 points): -0.0665
+n = 5, maximisation of E Gamma/(V/v-1), start 3 (2 points): -0.2489
+n = 5, maximisation of E Gamma/(V/v-1), start 4 (5 points): -0.2489
+n = 5, maximisation of E Gamma/(V/v-1), start 5 (4 points): -0.0678
+n = 5, maximisation of E Gamma/(V/v-1), start 6 (2 points): -0.2489
+n = 5, maximisation of E Gamma/(V/v-1), start 7 (5 points): -0.2489
+n = 5, maximisation of E Gamma/(V/v-1), start 8 (3 points): -0.2489
+n = 5, maximisation of E Gamma/(V/v-1), start 9 (5 points): -0.0679
+largest quotient found: -0.0665 (must be < 1)

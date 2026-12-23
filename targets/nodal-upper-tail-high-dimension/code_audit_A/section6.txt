@@ -1,0 +1,8 @@
+sphere, m = 2, degree 7, deg G <= 9 (n + 2 = 9): 11 zeros;  (6.4) relative error 3.6e-05; gradient 9.6e-12; |L_x(x') - delta| <= 1.9e-12
+sphere, m = 2, degree 9, deg G <= 11 (n + 2 = 11): 19 zeros;  (6.4) relative error 7.4e-06; gradient 4.2e-12; |L_x(x') - delta| <= 6.0e-13
+sphere, m = 3, degree 4, deg G <= 6 (n + 2 = 6): 4 zeros;  (6.4) relative error 3.4e-07; gradient 7.4e-12; |L_x(x') - delta| <= 5.5e-15
+torus, m = 2, degree 5, deg G <= 7 (n + 2 = 7): 7 zeros;  (6.4) relative error 2.8e-07; gradient 9.9e-12; |L_x(x') - delta| <= 6.4e-15
+Kostlan test functions, m = 2, n = 24: largest error of values, gradients and homogeneity 5.5e-08
+Kostlan test functions, m = 3, n = 17: largest error of values, gradients and homogeneity 4.4e-09
+Lemma 3.3, R^2, entire function that is not a polynomial: 44 solutions of grad phi = xi, |L_x(x') - delta| <= 1.1e-13
+Lemma 3.3, R^3, entire function that is not a polynomial: 87 solutions of grad phi = xi, |L_x(x') - delta| <= 4.5e-10

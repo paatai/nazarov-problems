@@ -1,0 +1,3 @@
+kappa 0.25  max(Re g+6 pi s) = -0.038211  min |u|/max term = 0.46622
+kappa 0.9  max(Re g+6 pi s) = -0.046039  min |u|/max term = 0.86209
+largest relative residual of the equation: 1.2898e-51   largest |q| met: 0.0029676

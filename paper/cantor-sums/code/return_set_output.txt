@@ -1,0 +1,14 @@
+Curated by Paata Ivanisvili
+Output of return_set.py (Proposition 4.2 of the paper), exact arithmetic
+
+python3 return_set.py 2826 2826 3755 3755 10000
+rectangle [2826,2826]/10000 x [3755,3755]/10000: slabs 9602, mu from 30119421/100000000 to 166028969/50000000 (= 0.30119421, 3.32057938), rounds 22, intervals 16907
+check 1 of (P): True; every R_k contains an interval of length at least 0.20167534; over mu=1 the set R contains |c| <= 0.99982323
+check 2 of (P): boxes 136397, boxes without an image inside R: 0
+VERIFIED
+
+python3 return_set.py 28077 28079 37608 37610 100000
+rectangle [28077,28079]/100000 x [37608,37610]/100000: slabs 9602, mu from 30119421/100000000 to 166028969/50000000 (= 0.30119421, 3.32057938), rounds 19, intervals 19094
+check 1 of (P): True; every R_k contains an interval of length at least 0.20044561; over mu=1 the set R contains |c| <= 0.99979462
+check 2 of (P): boxes 285944, boxes without an image inside R: 0
+VERIFIED

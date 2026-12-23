@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+u=0.20 delta=0.50 delta'=0.42 M=60: |A|=0.5111, u^delta=0.4472, sharp n=1 bound 0.6000; min of log nu(A) - delta log nu(D) = 0.00e+00 at z=1.000, s(z-u)=-148.5, nu(D)=1.00e+00
+u=0.05 delta=0.50 delta'=0.42 M=60: |A|=0.2860, u^delta=0.2236, sharp n=1 bound 0.5250; min of log nu(A) - delta log nu(D) = 0.00e+00 at z=1.000, s(z-u)=-871.3, nu(D)=1.00e+00
+u=0.50 delta=0.30 delta'=0.24 M=80: |A|=0.8484, u^delta=0.8123, sharp n=1 bound 0.8500; min of log nu(A) - delta log nu(D) = 0.00e+00 at z=1.000, s(z-u)=-42.0, nu(D)=1.00e+00
+u=0.02 delta=0.70 delta'=0.60 M=60: |A|=0.0963, u^delta=0.0647, sharp n=1 bound 0.3140; min of log nu(A) - delta log nu(D) = 0.00e+00 at z=1.000, s(z-u)=-1860.0, nu(D)=1.00e+00

@@ -1,0 +1,529 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Lebesgue constants of Leja points on polygons and on sets with doubling equilibrium measure},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Chat}{\widehat{\mathbb{C}}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\Dc}{\overline{D}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\capa}{\operatorname{cap}}
+\newcommand{\supp}{\operatorname{supp}}
+
+\begin{document}
+
+\title[Leja points on polygons]{Lebesgue constants of Leja points on polygons\\ and on sets with doubling equilibrium measure}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 41A05; Secondary 30C85, 31A15, 41A10}
+\keywords{Leja points, Lebesgue constants, Lagrange interpolation, equilibrium measure, doubling measures, harmonic measure, polygons, distribution of nodes}
+
+\begin{abstract}
+Let $K\subset\C$ be a compact set whose outer boundary $\Gamma$ is uniformly perfect and whose equilibrium measure is doubling on $\Gamma$. This holds, for example, if $\Gamma$ is a Jordan polygon. We prove that the Lebesgue constants of every Leja sequence of $K$ that starts at a point of $\Gamma$ satisfy $\Lambda_n\le\exp(C(\log n)^q)$, where $q$ depends only on the constants in the two hypotheses. For the boundary of a square the best bound that we know from earlier work is $\exp(C\sqrt n\log n)$. We also obtain lower bounds of the corresponding order for the nodal polynomials away from the nodes and for their derivatives at the nodes, and a local law for the nodes: for every window of indices, the number of nodes in a disc of radius at least $n^{-\kappa}$ is the number predicted by the equilibrium measure, up to a factor $3$ in the radius and an error $C(\log n)^q$. All results hold for $\tau$-Leja sequences on $\Gamma$. In the proof the nodal polynomial at a point is compared with its values at random reference points, which are distributed by the harmonic measure of small discs about all later nodes. The squares of the costs of this comparison have a sum of order at most $\log^2n$, for every separated sequence of nodes. Polynomial growth of $\Lambda_n$, which is known for uniformly perfect sets on the line, remains open for the boundary of a square.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Leja points and Lebesgue constants}
+Let $K\subset\C$ be an infinite compact set and let $\|f\|=\max_K|f|$. For points $x_0,x_1,\dots$ of $K$ we put $w_0=1$ and $w_m(z)=\prod_{j<m}(z-x_j)$ for $m\ge1$. Let $0<\tau\le1$. The sequence $(x_j)_{j\ge0}$ is a \emph{$\tau$-Leja sequence} of $K$ if $x_0\in K$ is arbitrary and
+\begin{equation}\label{eq:leja}
+|w_m(x_m)|\ge\tau\,\|w_m\|\qquad(m\ge1).
+\end{equation}
+For $\tau=1$ this is a \emph{Leja sequence}. The points of a $\tau$-Leja sequence are pairwise distinct. The fundamental Lagrange polynomials of the nodes $x_0,\dots,x_{n-1}$ and the Lebesgue constant are
+\[
+L_{k,n}(z)=\prod_{j<n,\ j\ne k}\frac{z-x_j}{x_k-x_j}=\frac{w_n(z)}{(z-x_k)\,w_n'(x_k)},\qquad \Lambda_n=\max_{z\in K}\sum_{k<n}|L_{k,n}(z)| ,
+\]
+and $\Lambda_n$ is the norm of the interpolation operator $f\mapsto\sum_{k<n}f(x_k)L_{k,n}$ on $C(K)$.
+
+Andrievskii and Nazarov \cite{AN} proved that $\Lambda_n$ grows at most polynomially for every $\tau$-Leja sequence of a uniformly perfect compact set $K\subset\R$. Their main tool is a Key Lemma for points of the real line. They write \cite[Section~2]{AN}:
+\begin{quote}
+The disadvantage of our technique is that it is unclear how to generalize it to the complex setting. The main obstacle is that the Key Lemma (Lemma~2) fails for complex points and we do not know a good substitute for it.
+\end{quote}
+For general uniformly perfect sets $K\subset\C$ polynomial growth of $\Lambda_n$ is an open question. The bound
+\begin{equation}\label{eq:sqrt}
+\Lambda_n\le\exp(C\sqrt n\,\log n)
+\end{equation}
+holds for all $K$ with a H\"older continuous Green function, in particular for all uniformly perfect $K$ \cite[Theorem~3]{PL}. We improve it for a class of sets that contains the boundary of a square.
+
+\subsection{Results}
+Let $K$ have positive capacity, let $\Omega$ be the unbounded component of $\C\setminus K$, and let $\Gamma=\partial\Omega$ be the \emph{outer boundary} of $K$. The equilibrium measure $\mu$ of $K$ is a probability measure on $\Gamma$. We write $D(a,r)=\{z:|z-a|<r\}$. We assume that there are constants $c_0\in(0,1)$ and $B\ge1$ such that for all $a\in\Gamma$ and $0<r\le\diam\Gamma$
+\begin{align}
+&\text{there is a point }z\in\Gamma\text{ with }c_0r\le|z-a|\le r,\label{eq:UP}\\
+&\mu(D(a,2r))\le B\,\mu(D(a,r)).\label{eq:doub}
+\end{align}
+Condition \eqref{eq:UP} says that $\Gamma$ is uniformly perfect. It holds, with some $c_0$, if $K$ is uniformly perfect. Indeed, let $a\in\Gamma$ and let an annulus $\{s<|z-a|<r\}$ contain no point of $\Gamma$. Then it is contained in $\Omega$ or disjoint from $\Omega$. The second case is impossible, because $\Omega$ is connected and unbounded and has points near $a$. In the first case the annulus contains no point of $K$. Condition \eqref{eq:UP} also holds, with $c_0=1/2$, if $\Gamma$ is connected. Condition \eqref{eq:doub} says that $\mu$ is doubling on $\Gamma$; this is the essential hypothesis.
+
+For $0\le s<t$ and $E\subset\C$ let $N_{s,t}(E)$ be the number of indices $i$ with $s\le i<t$ and $x_i\in E$.
+
+\begin{theorem}\label{thm:main}
+Let $K$ satisfy \eqref{eq:UP} and \eqref{eq:doub}, let $0<\tau\le1$, and let $(x_j)$ be a $\tau$-Leja sequence of $K$ with $x_j\in\Gamma$ for all $j\ge0$. There is an exponent $q\ge1$ that depends only on $c_0$ and $B$, and for every $\kappa\ge1$ there is a constant $C$ that depends only on $K$, $\tau$ and $\kappa$, such that the following holds for all $n\ge2$, with $E_n=\exp(C(\log n)^q)$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item $|w_n(z)|\ge\|w_n\|/E_n$ for every $z\in K$ with $|z-x_j|\ge n^{-\kappa}$ for all $j<n$.
+\item $|w_n'(x_k)|\ge\|w_n\|/E_n$ for $0\le k<n$.
+\item $\Lambda_n\le E_n$.
+\item For all $0\le s<t\le n$, $z\in\C$ and $r\ge n^{-\kappa}$
+\begin{align*}
+N_{s,t}(D(z,r))&\le(t-s)\,\mu(D(z,3r))+C(\log n)^q,\\
+N_{s,t}(D(z,3r))&\ge(t-s)\,\mu(D(z,r))-C(\log n)^q.
+\end{align*}
+\end{enumerate}
+\end{theorem}
+
+For $\tau=1$ the condition on the nodes concerns only $x_0$. Indeed, $\C\setminus\Omega$ is compact with the boundary $\Gamma\subset K$, so by the maximum principle $|w_m|<\|w_m\|$ on $K\setminus\Gamma$ for $m\ge1$, and $x_m\in\Gamma$. In fact the starting point may be any point of $K$; see Proposition~\ref{prop:start}. We made no attempt to find a good value of $q$. Part (iv) is a local law for the distribution of the nodes, for all windows of indices and at all scales down to $n^{-\kappa}$.
+
+\begin{corollary}\label{cor:poly}
+Conditions \eqref{eq:UP} and \eqref{eq:doub} hold if $\Gamma$ is a Jordan polygon, that is, a simple closed polygonal curve. Hence, if the outer boundary of $K$ is a Jordan polygon, for instance if $K$ is the boundary of a square or a closed square, then every Leja sequence of $K$ that starts at a point of $\Gamma$ satisfies $\Lambda_n\le\exp(C(\log n)^q)$ for all $n\ge2$, where $C$ and $q$ depend only on $K$.
+\end{corollary}
+
+In Section~\ref{sec:sets} we also discuss polygonal arcs and quasicircles, for which \eqref{eq:doub} holds, and the letter T, for which it fails.
+
+\subsection{Previous work}
+For every $\tau$ and every compact $K$ of positive capacity, $\Lambda_n^{1/n}\to1$ by a theorem of Totik \cite{To}. For $\tau=1$ and sets with piecewise $C^2$ outer boundary, in particular for polygons, this is due to Taylor and Totik \cite{TT}; for quasiconformal arcs see Andrievskii \cite{An} and Bia{\l}as-Cie\.z, Kosek and Stawiska \cite[Theorem~3.9]{BKS}. These theorems give no rate. Polynomial bounds are known for uniformly perfect subsets of the line (\cite{AN}; better exponents are in the unrefereed preprint \cite{Po}) and of circles \cite{PC}, for all compact sets between a circle and the closed disc bounded by it, and for uniformly perfect subsets of convex arcs whose chord directions lie in an angle of size at most $\pi/4$ \cite{PL}. For Leja sequences of the closed disc that start on the circle, $\Lambda_n\le n$ by a theorem of Ouna\"ies \cite{Ou}, which improves bounds of Calvi and Phung and of Chkifa quoted there. For sets with a H\"older continuous Green function, \cite{PL} contains, besides \eqref{eq:sqrt}, the bound $\|w_n\|\le(\capa K)^n\exp(C\log^2n)$, and it shows that for most pairs $k<n\le N$ the norm of $L_{k,n}$ is at most a power of $N$ \cite[Theorem~4]{PL}; this does not bound the largest of these norms.
+
+On the distribution of Leja points, Pritsker \cite[Corollaries~2.3 and~2.5]{Pr} proved for sets with a H\"older continuous Green function that the power sums of $n$ Leja points differ from their expected values by at most $O((n\log n)^{1/2})$, and G\"otz \cite{Goe} estimated the discrepancy of Leja points on quasiconformal curves.
+
+As far as we know, Theorem~\ref{thm:main} is new, apart from those of the cases above in which polynomial bounds are known. The change of reference points in the proof is from \cite{AN}; a random choice between two reference points, as a reformulation of the averaging argument of \cite{AN}, was used by Pouchol \cite[Section~3.1]{Po}. New are the reference points that are distributed by the harmonic measure of discs about all later nodes, the bound \eqref{eq:squares} for the squares of the costs, and the estimate of the deficit in terms of itself.
+
+\subsection{Idea of the proof}
+Let $g$ be the Green function of $\Omega$ with pole at $\infty$, extended by $0$. The \emph{deficit} $h_m=\log\|w_m\|+mg-\log|w_m|$ is nonnegative by the Bernstein--Walsh inequality. Let $H$ be the supremum of $h_m$ over all $m\le n$ and all points of distance at least $\delta=n^{-\mathrm{const}}$ from the nodes. Theorem~\ref{thm:main} follows from $H\le C(\log n)^q$. The measure $2\pi(\sum_{s\le i<t}\delta_{x_i}-(t-s)\mu)$ is the Laplacian of $h_s-h_t$; so the local law (iv) holds with an error $O(H+1)$ in place of $C(\log n)^q$.
+
+To bound $h_m(z_0)$ one splits off the factors of $w_m$ one after the other, from the last one to the first one, as in \cite{AN}. When the factor $z-x_j$ is split off, the current reference point may be replaced by a point near $x_j$, where $|w_j|$ is almost maximal. On the line one keeps two reference points, one on each side of $z_0$. We take a random one: the point at which a Brownian motion from $z_0$ first meets one of the discs of radius $\delta$ about the nodes $x_i$ with $j<i<m$ or about a point where $|w_m|$ is maximal. The expected cost of the node $x_j$ is then at most a constant times $G_j(x_j)$, where $G_j$ is the Green function with pole $z_0$ of the complement of these discs. When the disc about $x_j$ is added, the Robin constant at $z_0$ falls by at least $cG_j(x_j)^2/\log n$. In total it can fall only by $O(\log n)$. Hence $\sum_jG_j(x_j)^2\le C\log^2n$ for every separated sequence of nodes. With the Cauchy--Schwarz inequality this gives \eqref{eq:sqrt} once more.
+
+The doubling property gives locality. By the local law, the last $2^k$ nodes are dense in $\Gamma$ near $z_0$ at every scale at which $\mu$ predicts more than $(H+1)(\log n)^{C}$ of them. Discs about a dense set of nodes stop a Brownian motion with a fixed probability at each scale. So among the $2^k$ nodes that precede the last $2^k$ ones only $(H+1)(\log n)^{C}$ matter; for the other ones the sum of the costs is small, because it is at most $6H$ as seen from any point away from the nodes (Lemma~\ref{lem:block}). By the Cauchy--Schwarz inequality $H\le C(\log n)^{C}(H+1)^{1/2}+\frac12H$, and this gives the bound for $H$.
+
+\subsection{Open questions}
+(a) Is $\Lambda_n$ bounded by a power of $n$ for the Leja sequences of the boundary of a square? (b) Does a bound $\Lambda_n\le\exp(C(\log n)^C)$ hold for all uniformly perfect $K\subset\C$? The letter T is a simple case that is not covered by Theorem~\ref{thm:main}. In Section~\ref{sec:limits} we explain where the proof loses powers of $\log n$.
+
+\section{Preliminaries}\label{sec:prelim}
+
+From now on $K$ satisfies \eqref{eq:UP} and \eqref{eq:doub}. We put $d=\diam\Gamma$, $\beta=\log_2B$ and $\ell=\log(1/\tau)$, and we write $\Dc(a,r)$ for the closed disc. Since $\Gamma\subset K\subset\C\setminus\Omega$, also $\diam K=d$. By $C$ and $c>0$ we denote constants that depend only on $K$, $\tau$ and $\kappa$, and that may change from line to line. If a constant depends on less, we say so. For a domain $W$ in the sphere $\Chat$ with nonpolar boundary, $G_W$ is the Green function and $\omega_W(z,\cdot)$ the harmonic measure at $z\in W$, that is, the law of the point at which a Brownian motion started at $z$ leaves $W$. We use Brownian motion only as a language for harmonic measure.
+
+\subsection{The equilibrium measure and the Green function}
+Since $\mu(D(a,r))=1$ for $a\in\Gamma$ and $r>d$, \eqref{eq:doub} holds for all $r>0$. Hence
+\begin{equation}\label{eq:D}
+\mu(D(a,tr))\le(2t)^\beta\,\mu(D(a,r))\qquad(a\in\Gamma,\ r>0,\ t\ge1).
+\end{equation}
+In particular $\mu(D(a,r))>0$ for $a\in\Gamma$ and $r>0$, so $\supp\mu=\Gamma$.
+
+\begin{lemma}\label{lem:alpha}
+There is $\alpha\in(0,\frac12]$, depending only on $c_0$ and $B$, such that
+\begin{equation}\label{eq:alpha}
+\mu(D(a,s))\le2\Bigl(\frac sr\Bigr)^\alpha\mu(D(a,r))\qquad(a\in\Gamma,\ 0<s\le r\le2d).
+\end{equation}
+In particular $\mu(D(z,s))\le2(s/d)^\alpha$ for all $z\in\C$ and $0<s\le d$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:UP} there is $z\in\Gamma$ with $\frac12c_0r\le|z-a|\le\frac12r$. Let $\eta=c_0/4$. The discs $D(a,\eta r)$ and $D(z,\eta r)$ are disjoint and lie in $D(a,r)$. By \eqref{eq:D}, $\mu(D(z,\eta r))\ge\varepsilon\,\mu(D(z,\frac32r))\ge\varepsilon\,\mu(D(a,r))$ with some $\varepsilon\in(0,\frac12]$ that depends only on $c_0$ and $B$. So $\mu(D(a,\eta r))\le(1-\varepsilon)\mu(D(a,r))$. Iteration gives \eqref{eq:alpha} with $\alpha=\log\frac1{1-\varepsilon}/\log\frac1\eta$; the constant is $\eta^{-\alpha}=\frac1{1-\varepsilon}\le2$, and $\alpha\le\frac12$ since $\eta\le\frac14$. If $D(z,s)$ contains a point $a\in\Gamma$, then $D(z,s)\subset D(a,2s)$, and \eqref{eq:alpha} with $r=2d$ gives the last claim.
+\end{proof}
+
+\begin{lemma}\label{lem:green}
+The function $g(z)=\int\log|z-\zeta|\,d\mu(\zeta)-\log\capa K$ is continuous on $\C$ and nonnegative. It vanishes on $\C\setminus\Omega$, in particular on $K$, and in $\Omega$ it is the Green function with pole at $\infty$. In the sense of distributions $\Delta g=2\pi\mu$ on $\C$. There is a constant $A$ that depends only on $K$ such that
+\begin{equation}\label{eq:hold}
+g(z)\le A\dist(z,K)^\alpha\qquad\text{if }\dist(z,K)\le d .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:alpha}, $\int_{D(z,s)}|\log|z-\zeta||\,d\mu(\zeta)\to0$ as $s\to0$, uniformly in $z$. So $g$ is continuous. By Frostman's theorem $g\ge0$ on $\C$, and $g=0$ on $K$ outside a polar set, which has $\mu$-measure $0$. By continuity $g=0$ on $\supp\mu=\Gamma$. Since $g$ is harmonic in $\C\setminus\Gamma$ and $g(z)=\log|z|-\log\capa K+o(1)$ as $z\to\infty$, it is the Green function in $\Omega$; and since $\partial(\C\setminus\Omega)=\Gamma$, the maximum principle gives $g=0$ on $\C\setminus\Omega$. The formula for $\Delta g$ is clear.
+
+Let $z\in\Omega$, $s=\dist(z,K)\le d$ and $s=|z-a|$ with $a\in K$. Then $a\in\Gamma$ and
+\[
+g(z)=g(z)-g(a)\le\int\log\Bigl(1+\frac s{|a-\zeta|}\Bigr)d\mu(\zeta)=\int_0^\infty\mu(D(a,t))\,\frac{s\,dt}{t(t+s)}\le\int_0^{2d}2\Bigl(\frac t{2d}\Bigr)^\alpha\frac{s\,dt}{t(t+s)}+\frac s{2d},
+\]
+and the right side is at most $As^\alpha$.
+\end{proof}
+
+By Lemma~\ref{lem:green} and the maximum principle, every polynomial $p$ of degree at most $m$ satisfies the Bernstein--Walsh inequality
+\begin{equation}\label{eq:BW}
+|p(z)|\le\|p\|\,e^{mg(z)}\qquad(z\in\C).
+\end{equation}
+
+\subsection{Parameters}\label{ss:par}
+Let $\kappa\ge1$. We put
+\[
+\kappa'=\max(\kappa,2/\alpha),\qquad\kappa_1=\kappa'+\frac2\alpha+2,\qquad\delta=n^{-\kappa_1}.
+\]
+Until the end of Section~\ref{sec:H} we assume that $n\ge n_0$, unless we say otherwise; here $n_0\ge3$ depends only on $K$, $\tau$ and $\kappa$, and it is so large that finitely many inequalities below hold. The first of them is
+\begin{equation}\label{eq:small}
+m\,g(z)\le1\qquad\text{if }m\le n\text{ and }\dist(z,K)\le9\delta;
+\end{equation}
+it follows from \eqref{eq:hold}, because $\alpha\kappa_1>2$.
+
+\begin{lemma}\label{lem:flat}
+Let $p$ be a polynomial of degree at most $n$, $x\in K$ and $|p(x)|\ge\tau\|p\|$. Then $|p|\ge\frac12|p(x)|$ on $\Dc(x,8\delta)$.
+\end{lemma}
+
+\begin{proof}
+Let $\varrho=n^{-2/\alpha}$. By \eqref{eq:hold} and \eqref{eq:BW}, $|p|\le e\|p\|$ at distance at most $2\varrho$ from $K$. So $|p'|\le e\|p\|/\varrho$ at distance at most $\varrho$ from $K$, by Cauchy's estimate, and $|p(z)-p(x)|\le8\delta e\|p\|/\varrho\le\frac\tau2\|p\|\le\frac12|p(x)|$ for $|z-x|\le8\delta$.
+\end{proof}
+
+Let $(x_j)$ be a $\tau$-Leja sequence of $K$. The nodes may lie anywhere in $K$ until we say otherwise. Lemma~\ref{lem:flat} with $p=w_j$ and $x=x_j$ gives
+\begin{equation}\label{eq:sep}
+|x_i-x_j|>8\delta\quad(0\le i<j<n),\qquad|w_j|\ge\tfrac\tau2\|w_j\|\ \text{ on }\Dc(x_j,8\delta)\quad(1\le j<n).
+\end{equation}
+
+\subsection{The deficit and the local law}
+For $0\le m\le n$ let $b_m=\log\|w_m\|$ and
+\begin{equation}\label{eq:h}
+h_m=b_m+mg-\log|w_m| .
+\end{equation}
+By \eqref{eq:BW}, $h_m\ge0$ on $\C$; moreover $h_0=0$, and $h_m$ is continuous away from the nodes $x_l$, $l<m$, with a finite limit at $\infty$. We put
+\[
+H=\max_{0\le m\le n}\sup\bigl\{h_m(z):z\in\C,\ |z-x_l|\ge\delta\text{ for all }l<m\bigr\}.
+\]
+Let $L\ge0$ be the smallest number such that for all $0\le s<t\le n$, $z\in\C$ and $r\ge n^{-\kappa'}$
+\begin{equation}\label{eq:L}
+\begin{aligned}
+N_{s,t}(D(z,r))&\le(t-s)\,\mu(D(z,3r))+L,\\
+N_{s,t}(D(z,3r))&\ge(t-s)\,\mu(D(z,r))-L.
+\end{aligned}
+\end{equation}
+
+\begin{lemma}\label{lem:law}
+$L\le C(H+1)$ with an absolute constant $C$.
+\end{lemma}
+
+\begin{proof}
+Let $\chi=\sum_{s\le i<t}\delta_{x_i}$. By \eqref{eq:h}, $\log|w_t|-\log|w_s|=(b_t-b_s)+(t-s)g-h_t+h_s$, and hence
+\begin{equation}\label{eq:lap}
+2\pi\bigl(\chi-(t-s)\mu\bigr)=\Delta(h_s-h_t).
+\end{equation}
+Let $\varphi\in C_c^\infty(D(z,3r))$ with $0\le\varphi\le1$, $\varphi=1$ on $D(z,r)$ and $|\Delta\varphi|\le C/r^2$. Then
+\[
+\Bigl|\int\varphi\,d\chi-(t-s)\int\varphi\,d\mu\Bigr|\le\frac C{r^2}\int_{D(z,3r)}(h_s+h_t)\,dA .
+\]
+Let $m\in\{s,t\}$. Outside the discs $D(x_l,\delta)$, $l<m$, we have $h_m\le H$. In $D(x_l,\delta)$ the function $\log|w_m(y)/(y-x_l)|$ is harmonic by \eqref{eq:sep}, and on the boundary circle it is at least $b_m-H-\log\delta$. So $h_m(y)\le1+H+\log(\delta/|y-x_l|)$ in this disc, by \eqref{eq:small}, and the integral of $h_m$ over the disc is at most $\pi\delta^2(H+2)$. There are at most $n$ such discs, and $n\delta^2\le r^2$. Hence the right side is at most $C(H+1)$. Since $\varphi$ lies between the indicators of $D(z,r)$ and $D(z,3r)$, both inequalities in \eqref{eq:L} hold with $C(H+1)$ in place of $L$.
+\end{proof}
+
+\section{Random reference points}\label{sec:ref}
+
+\begin{lemma}\label{lem:ref}
+Let $1\le m\le n$, let $\zeta\in K$ with $|w_m(\zeta)|=\|w_m\|$, and let $z_0\in\C$ with $\dist(z_0,K)\le5\delta$, $|z_0-\zeta|\ge2\delta$ and $|z_0-x_i|\ge2\delta$ for all $i<m$. For $-1\le j\le m-1$ let
+\[
+W_j=\Chat\setminus\Bigl(\Dc(\zeta,\delta)\cup\bigcup_{j<i<m}\Dc(x_i,\delta)\Bigr)\qquad\text{and}\qquad G_j(x)=G_{W_j}(z_0,x).
+\]
+Then
+\begin{align}
+h_m(z_0)&\le2+(\ell+3)\sum_{j=0}^{m-1}G_j(x_j),\label{eq:cost}\\
+\sum_{j=0}^{m-1}G_j(x_j)^2&\le C\log^2n .\label{eq:squares}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:flat} with $p=w_m$ and $x=\zeta$, $w_m$ has no zeros in $\Dc(\zeta,8\delta)$. With \eqref{eq:sep} this shows that the centres of the discs have mutual distances larger than $8\delta$. So the discs are disjoint, $W_{m-1}\supset W_{m-2}\supset\dots\supset W_{-1}$ are domains, $x_j\in W_j$, and $D(z_0,\delta)\subset W_{-1}$. Start a Brownian motion at $z_0$ and let $X_j$ be the point at which it leaves $W_j$. We use the same path for all $j$. So for $1\le j<m$ either $X_{j-1}=X_j$, or the path meets $\Dc(x_j,\delta)$ before it leaves $W_j$, and then $X_{j-1}\in\partial D(x_j,\delta)$.
+
+\emph{Costs.} The function $y\mapsto\log|y-x_j|+G_{W_j}(y,x_j)-G_{W_j}(y,\infty)$ is harmonic in $W_j$, since the singularities at $x_j$ and at $\infty$ cancel, and it is continuous up to the boundary. Hence
+\begin{equation}\label{eq:exact}
+\E\log|X_j-x_j|-\log|z_0-x_j|=G_j(x_j)-G_j(\infty)\le G_j(x_j)\qquad(0\le j<m).
+\end{equation}
+
+\emph{Changes.} Let $1\le j<m$. Since $D(x_j,3\delta)\subset W_j$, the function $G_{W_j}(\cdot,x_j)$ is at least $\log3>1$ on $\partial D(x_j,\delta)$. So the maximum principle in $W_{j-1}$ gives $\P(X_{j-1}\ne X_j)=\omega_{W_{j-1}}(z_0,\partial D(x_j,\delta))\le G_j(x_j)$. If $X_{j-1}\ne X_j$, then $\log|w_j(X_{j-1})|\ge b_j-\ell-\log2$ by \eqref{eq:sep}. Always $\log|w_j(X_j)|\le b_j+1$ by \eqref{eq:BW} and \eqref{eq:small}, because $X_j$ has distance at most $\delta$ from $K$. So
+\[
+\E\log|w_j(X_j)|\le\E\log|w_j(X_{j-1})|+(\ell+2)\,G_j(x_j)\qquad(1\le j<m).
+\]
+
+\emph{Summation.} Since $w_{j+1}(z)=(z-x_j)w_j(z)$, going down from $j=m-1$ to $j=0$ we get
+\[
+\E\log|w_m(X_{m-1})|\le\sum_{j<m}\E\log|X_j-x_j|+(\ell+2)\sum_{1\le j<m}G_j(x_j).
+\]
+The left side is at least $b_m-\log2$ by Lemma~\ref{lem:flat}, because $X_{m-1}\in\partial D(\zeta,\delta)$. We subtract $\log|w_m(z_0)|=\sum_{j<m}\log|z_0-x_j|$ and use \eqref{eq:exact}. This gives $b_m-\log|w_m(z_0)|\le\log2+(\ell+3)\sum_{j<m}G_j(x_j)$, and with $mg(z_0)\le1$ we obtain \eqref{eq:cost}.
+
+\emph{Squares.} Let $\gamma_j=\lim_{y\to z_0}(G_j(y)+\log|y-z_0|)$ for $-1\le j<m$, and let $0\le j<m$. The function $G_j-G_{j-1}$ is harmonic in $W_{j-1}$, also at $z_0$. On $\partial W_{j-1}$ it is equal to $G_j$ on $\partial D(x_j,\delta)$ and to $0$ elsewhere. So
+\[
+\gamma_j-\gamma_{j-1}=\int_{\partial D(x_j,\delta)}G_j\,d\omega_{W_{j-1}}(z_0,\cdot).
+\]
+In $D(x_j,2\delta)$, which does not contain $z_0$, the function $G_j$ is positive and harmonic; so $G_j\ge\frac13G_j(x_j)$ on $\partial D(x_j,\delta)$ by Harnack's inequality. Let $M_j$ be the maximum of $G_{W_j}(\cdot,x_j)$ on $\partial D(x_j,\delta)$. By the maximum principle in $W_{j-1}$, $G_j(x_j)\le M_j\,\omega_{W_{j-1}}(z_0,\partial D(x_j,\delta))$. Hence
+\[
+\gamma_j-\gamma_{j-1}\ge\frac{G_j(x_j)^2}{3M_j}.
+\]
+Since $W_j\subset\Chat\setminus\Dc(\zeta,\delta)$, on $\partial D(x_j,\delta)$ we have
+\[
+G_{W_j}(y,x_j)\le\log\left|\frac{\delta^2-(y-\zeta)\overline{(x_j-\zeta)}}{\delta(y-x_j)}\right|\le\log\frac{\delta^2+(d+1)^2}{\delta^2}\le C\log n .
+\]
+For the same reason $\gamma_{m-1}=\log\frac{|z_0-\zeta|^2-\delta^2}\delta\le C\log n$, and $\gamma_{-1}\ge\log\delta$ because $D(z_0,\delta)\subset W_{-1}$. Summation over $j$ gives $\sum_jG_j(x_j)^2\le3\max_jM_j\,(\gamma_{m-1}-\gamma_{-1})\le C\log^2n$.
+\end{proof}
+
+The proof of \eqref{eq:squares} uses only that the points $\zeta,x_0,\dots,x_{m-1}$ of $K$ have mutual distances larger than $8\delta$; the Leja property was used for the changes. With the Cauchy--Schwarz inequality the two bounds give $h_m(z_0)\le C\sqrt m\,\log n$.
+
+\section{Blocks of nodes}\label{sec:blocks}
+
+Fix $1\le m\le n$. For $k\ge0$ let
+\[
+J_k=\{j:0\le j<m,\ 2^k\le m-j<2^{k+1}\}.
+\]
+These blocks are disjoint, their union is $\{0,\dots,m-1\}$, and $J_0=\{m-1\}$. Let $k\ge1$ and $J_k\ne\emptyset$. Then $J_k$ and $J_{k-1}$ are the sets of integers in $[s,t)$ and in $[t,u)$, where $0\le s<t<u\le m$ and $u-t=2^{k-1}$, and $|J_k|\le2|J_{k-1}|$. Let
+\[
+U_k=\Chat\setminus\bigcup_{i\in J_{k-1}}\Dc(x_i,\delta).
+\]
+In the situation of Lemma~\ref{lem:ref}, for $j\in J_k$ all $i\in J_{k-1}$ satisfy $j<i<m$; so $W_j\subset U_k$ and
+\begin{equation}\label{eq:mono}
+G_j(x_j)\le G_{U_k}(z_0,x_j)\qquad(j\in J_k).
+\end{equation}
+
+\begin{lemma}\label{lem:block}
+Let $k\ge1$, $J_k\ne\emptyset$, and let $y\in\C$ with $|y-x_i|\ge\delta$ for all $i<m$ and $y\in U_k$. Then
+\[
+S_k(y):=\sum_{j\in J_k}G_{U_k}(y,x_j)\le6H .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $X$ be distributed according to $\omega_{U_k}(y,\cdot)$, and for a function $f$ put $[f]=\E f(X)-f(y)$. As in \eqref{eq:exact}, $[\log|\cdot-x_j|]=G_{U_k}(y,x_j)-G_{U_k}(y,\infty)$ for $j\in J_k$. For $i\in J_{k-1}$ we have $x_i\notin U_k$, and $[\log|\cdot-x_i|]=-G_{U_k}(y,\infty)$. Let $\lambda=|J_k|/|J_{k-1}|\le2$ and $f=\log|w_t/w_s|-\lambda\log|w_u/w_t|$. The terms with $G_{U_k}(y,\infty)$ cancel, and we get $S_k(y)=[f]$. By \eqref{eq:h} and $t-s=\lambda(u-t)$,
+\[
+f=h_s+\lambda h_u-(1+\lambda)h_t+\mathrm{const}.
+\]
+All values of $h_s$, $h_t$, $h_u$ at $y$ and at $X$ lie in $[0,H]$, since $X$ has distance at least $\delta$ from all nodes by \eqref{eq:sep}. Hence $S_k(y)\le\E h_s(X)+\lambda\,\E h_u(X)+(1+\lambda)h_t(y)\le2(1+\lambda)H\le6H$.
+\end{proof}
+
+\section{Dense nodes stop the Brownian motion}\label{sec:stop}
+
+\begin{lemma}\label{lem:stop}
+There is $p_0\in(0,1)$ that depends only on $c_0$ and $B$ such that the following holds for $n\ge n_0$. Let $a_0\in\Gamma$, $0<\rho\le d$ and $\eta=\rho(\log n)^{-2/\alpha}\ge\delta$. Let $Y\subset\C$ be a finite set that meets $D(a,3\eta)$ for every $a\in\Gamma\cap D(a_0,\rho)$. Then a Brownian motion started at any point of $\Dc(a_0,2\rho)$ meets $\bigcup_{x\in Y}\Dc(x,\delta)$ before it leaves $D(a_0,8\rho)$ with probability at least $p_0$.
+\end{lemma}
+
+\begin{proof}
+Let $D^*=D(a_0,8\rho)$ and $M=\mu(D(a_0,\rho))$, and let $\{a_i\}$ be a maximal set of points of $\Gamma\cap\Dc(a_0,\rho/2)$ with mutual distances at least $8\eta$. For every $i$ choose $y_i\in Y\cap D(a_i,3\eta)$. Split $\Gamma\cap\Dc(a_0,\rho/2)$ into disjoint Borel sets $V_i\subset D(a_i,8\eta)$. Let $m_i=\mu(V_i)/M$, let $\sigma_i$ be the uniform probability measure on $\partial D(y_i,\delta)$, and let
+\[
+u(z)=\sum_im_i\int G_{D^*}(z,\xi)\,d\sigma_i(\xi)\qquad(z\in D^*).
+\]
+
+\emph{Lower bound.} All points $\xi$ in these integrals satisfy $|\xi-a_0|\le\frac\rho2+3\eta+\delta\le\rho$. If $|z-a_0|\le2\rho$, then the strong form of the triangle inequality for the pseudohyperbolic distance in $D^*$, applied to $z$, $a_0$ and $\xi$, shows that the distance of $z$ and $\xi$ is at most $(\frac14+\frac18)/(1+\frac1{32})<e^{-1}$; so $G_{D^*}(z,\xi)\ge1$. Hence $u(z)\ge\sum_im_i\ge\mu(D(a_0,\rho/2))/M\ge1/B$.
+
+\emph{Upper bound.} Since $G_{D^*}(z,\xi)\le\log\frac{16\rho}{|z-\xi|}$, the $i$-th integral is at most $\log\frac{16\rho}{\max(|z-y_i|,\delta)}$. The points $y_i$ have mutual distances at least $2\eta$. Let $z\in D^*$ and let $y_{i_0}$ be the nearest of them. For $i\ne i_0$ we have $|z-y_i|\ge\eta\ge\delta$, and $|z-\xi|\le|z-y_i|+11\eta\le12|z-y_i|$ for $\xi\in V_i$. Hence
+\[
+u(z)\le m_{i_0}\log\frac{16\rho}\delta+\frac1M\int_{\Dc(a_0,\rho/2)}\log^+\frac{192\rho}{|z-\xi|}\,d\mu(\xi).
+\]
+If $0<s\le\rho$ and $D(z,s)$ contains a point $a\in\Gamma\cap\Dc(a_0,\rho/2)$, then \eqref{eq:alpha} and \eqref{eq:doub} give
+\begin{equation}\label{eq:frac}
+\mu(D(z,s))\le\mu(D(a,2s))\le2\Bigl(\frac s\rho\Bigr)^\alpha\mu(D(a,2\rho))\le2B^2\Bigl(\frac s\rho\Bigr)^\alpha M,
+\end{equation}
+because $D(a,2\rho)\subset D(a_0,4\rho)$. So the last integral, divided by $M$, is at most
+\[
+\int_0^\rho2B^2\Bigl(\frac s\rho\Bigr)^\alpha\frac{ds}s+\log192=\frac{2B^2}\alpha+\log192 ,
+\]
+and by \eqref{eq:frac} with $z=a_{i_0}$ and $s=8\eta$ the first term is at most $C(\eta/\rho)^\alpha\log n\le C(\log n)^{-1}\le1$ for $n\ge n_0$. Therefore $u\le C'$ in $D^*$, where $C'$ depends only on $c_0$ and $B$.
+
+\emph{Conclusion.} The function $u$ is continuous in $D^*$, harmonic outside the circles $\partial D(y_i,\delta)$ and zero on $\partial D^*$. By the maximum principle the probability in question is at least $u(z)/C'\ge1/(BC')$ if the starting point $z\in\Dc(a_0,2\rho)$ lies outside the discs, and otherwise it is $1$.
+\end{proof}
+
+\section{The bound for the deficit}\label{sec:H}
+
+\subsection{The main estimate}
+Let $p_0$ be as in Lemma~\ref{lem:stop} and
+\[
+\nu=\frac{3\log4}{\log\frac1{1-p_0}},\qquad q'=\beta\Bigl(\nu+\frac2\alpha\Bigr),\qquad q=q'+3 .
+\]
+These numbers depend only on $c_0$ and $B$.
+
+\begin{proposition}\label{prop:main}
+Let $1\le m\le n$, $a_0\in\Gamma$ and $z_0\in\C$ with $|z_0-a_0|\le5\delta$ and $|z_0-x_i|\ge2\delta$ for all $i<m$. Then
+\begin{equation}\label{eq:main}
+h_m(z_0)\le C+C(\log n)^{q/2}(L+1)^{1/2}+C(\log n)^{-2}H .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $\zeta\in K$ with $|w_m(\zeta)|=\|w_m\|$. If $|z_0-\zeta|<2\delta$, then $h_m(z_0)\le1+\log2$ by Lemma~\ref{lem:flat} and \eqref{eq:small}. Otherwise Lemma~\ref{lem:ref} applies. By \eqref{eq:cost} we have to bound $\sum_{j<m}G_j(x_j)$. We use the blocks of Section~\ref{sec:blocks}. The block $J_0$ contributes at most $C\log n$ by \eqref{eq:squares}. Let $k\ge1$ with $J_k\ne\emptyset$; there are at most $\log_2n$ such $k$. Put
+\[
+Q=\bigl(4(\log n)^{2/\alpha}\bigr)^\beta,\qquad r_k=\inf\bigl\{\rho>0:2^{k-1}\mu(D(a_0,\rho))\ge(L+1)Q\bigr\},\qquad R_k=r_k(\log n)^\nu,
+\]
+with $r_k=\infty$ if there is no such $\rho$. We shall call every node $x_j$, $j\in J_k$, either near or far.
+
+\emph{Near nodes.} If $r_k=\infty$, then $2^{k-1}<(L+1)Q$. We call all nodes of $J_k$ near; there are at most $2^k\le2(L+1)Q$ of them. Let $r_k<\infty$. Then $r_k\le d$, because $\mu(D(a_0,\rho))=1$ for $\rho>d$. The function $\rho\mapsto\mu(D(a_0,\rho))$ is continuous from the left, so
+\begin{equation}\label{eq:rk}
+2^{k-1}\mu(D(a_0,r_k))\le(L+1)Q .
+\end{equation}
+For $r_k<\rho\le d$ we have $1\le(L+1)Q\le n\,\mu(D(a_0,\rho))\le2n(\rho/d)^\alpha$ by Lemma~\ref{lem:alpha}. Hence
+\begin{equation}\label{eq:rklow}
+r_k\ge d(2n)^{-1/\alpha}\ge n^{-\kappa'}(\log n)^{2/\alpha}\qquad(n\ge n_0),
+\end{equation}
+since $\kappa'\ge2/\alpha$. If $R_k\ge d$, we again call all nodes of $J_k$ near. As $\Gamma\subset D(a_0,3R_k)$, \eqref{eq:D} and \eqref{eq:rk} show that there are at most
+\[
+2^k\mu(D(a_0,3R_k))\le2\bigl(6(\log n)^\nu\bigr)^\beta(L+1)Q
+\]
+of them. If $R_k<d$, we choose $R\in[R_k,2R_k]$ such that all nodes $x_i$, $i<m$, have distance larger than $\delta$ from the circle $|y-a_0|=R$. This is possible, because the excluded values of $R$ form a set of length at most $2n\delta<R_k$. We call $x_j$, $j\in J_k$, near if $|x_j-a_0|<R$, and far otherwise. By \eqref{eq:L}, \eqref{eq:D} and \eqref{eq:rk} the number of near nodes is at most
+\[
+|J_k|\,\mu(D(a_0,3R))+L\le2\bigl(12(\log n)^\nu\bigr)^\beta(L+1)Q+L .
+\]
+So in all cases there are at most $C(\log n)^{q'}(L+1)$ near nodes in $J_k$. By the Cauchy--Schwarz inequality for the sum over all near nodes of all blocks, and by \eqref{eq:squares}, these nodes contribute to $\sum_{j<m}G_j(x_j)$ at most
+\[
+\bigl[C(\log n)^{q'+1}(L+1)\bigr]^{1/2}\,C\log n\le C(\log n)^{q/2}(L+1)^{1/2}.
+\]
+
+\emph{Far nodes.} They occur only if $r_k\le R_k<d$. Let $r_k<\rho\le d$, $\eta=\rho(\log n)^{-2/\alpha}$ and $a\in\Gamma\cap D(a_0,\rho)$. By \eqref{eq:rklow}, $\eta\ge n^{-\kappa'}\ge\delta$. Since $D(a_0,\rho)\subset D(a,2\rho)$, \eqref{eq:D} gives $\mu(D(a_0,\rho))\le(4\rho/\eta)^\beta\mu(D(a,\eta))=Q\,\mu(D(a,\eta))$. By \eqref{eq:L} the number of nodes $x_i$, $i\in J_{k-1}$, in $D(a,3\eta)$ is at least
+\[
+2^{k-1}\mu(D(a,\eta))-L\ge\frac{2^{k-1}\mu(D(a_0,\rho))}Q-L\ge(L+1)-L>0 .
+\]
+So Lemma~\ref{lem:stop} applies to $Y=\{x_i:i\in J_{k-1}\}$ for each of these $\rho$. We use it for $\rho_i=2\cdot4^ir_k$, $0\le i\le i_1$, where $i_1$ is the largest $i$ with $8\rho_i\le R$; then $\rho_{i_1}\le R/8\le R_k/4<d$. We have $|z_0-a_0|\le5\delta\le2\rho_0$ and $D(a_0,8\rho_i)=D(a_0,2\rho_{i+1})$. So, by the strong Markov property, a Brownian motion from $z_0$ leaves $D(a_0,R)$ before it meets one of the discs $\Dc(x_i,\delta)$, $i\in J_{k-1}$, with probability at most
+\[
+(1-p_0)^{i_1+1}=\bigl(4^{i_1+1}\bigr)^{-3/\nu}\le\Bigl(\frac{16r_k}{R_k}\Bigr)^{3/\nu}=16^{3/\nu}(\log n)^{-3},
+\]
+because $16\cdot4^{i_1+1}r_k=8\rho_{i_1+1}>R\ge R_k$. If $8\rho_0>R$ and there is no such $i_1$, then the right side is larger than $1$, and the bound is trivial. For a far node $x_j$ the function $G_{U_k}(\cdot,x_j)$ is harmonic in $U_k\cap D(a_0,R)$ and zero on $\partial U_k$. So \eqref{eq:mono} and Lemma~\ref{lem:block}, applied on the circle $|y-a_0|=R$, give
+\[
+\sum_{x_j\ \mathrm{far},\ j\in J_k}G_j(x_j)\le\sum_{x_j\ \mathrm{far},\ j\in J_k}G_{U_k}(z_0,x_j)\le16^{3/\nu}(\log n)^{-3}\max_{|y-a_0|=R}S_k(y)\le C(\log n)^{-3}H .
+\]
+The sum over $k$ is at most $C(\log n)^{-2}H$. Together with \eqref{eq:cost} this proves \eqref{eq:main}.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:main}}
+Let now $x_j\in\Gamma$ for all $j\ge0$, and let first $n\ge n_0$.
+
+\emph{The bound for $H$.} Let $1\le m\le n$. The function $h_m$ is subharmonic in $\Chat\setminus\{x_l:l<m\}$, because $\Delta g\ge0$ and $h_m$ is harmonic near $\infty$ with a finite limit. So its supremum over the points of distance at least $\delta$ from $x_0,\dots,x_{m-1}$ is attained at a point $z$ with $|z-x_l|=\delta$ for some $l<m$. By \eqref{eq:sep} the function $\log|w_m/(\cdot-x_l)|$ is harmonic in $D(x_l,8\delta)$. Hence
+\[
+-\log|w_m(z)|\le\log3+\max_{|z_0-x_l|=3\delta}\bigl(-\log|w_m(z_0)|\bigr),
+\]
+and with \eqref{eq:small}
+\begin{equation}\label{eq:push}
+h_m(z)\le1+\log3+\max_{|z_0-x_l|=3\delta}h_m(z_0).
+\end{equation}
+By \eqref{eq:sep}, the points $z_0$ on this circle satisfy the hypotheses of Proposition~\ref{prop:main} with $a_0=x_l\in\Gamma$. Since $h_0=0$, Proposition~\ref{prop:main} and Lemma~\ref{lem:law} give
+\[
+H\le C+C(\log n)^{q/2}(H+1)^{1/2}+C(\log n)^{-2}H .
+\]
+For $n\ge n_0$ the last term is at most $\frac12H$. Since $H$ is finite, it follows that
+\begin{equation}\label{eq:Hbound}
+H\le C(\log n)^q\qquad\text{and}\qquad L\le C(\log n)^q .
+\end{equation}
+
+\emph{The four claims.} (i) If $z\in K$ and $|z-x_j|\ge n^{-\kappa}\ge\delta$ for all $j<n$, then $g(z)=0$ and $\log|w_n(z)|=b_n-h_n(z)\ge b_n-H$.
+
+(ii) The function $\log|w_n/(\cdot-x_k)|$ is harmonic in a neighbourhood of $\Dc(x_k,\delta)$, and on the circle $|z-x_k|=\delta$ it is at least $b_n-H+\log\frac1\delta\ge b_n-H$. At $x_k$ its value is $\log|w_n'(x_k)|$. So $|w_n'(x_k)|\ge\|w_n\|e^{-H}$.
+
+(iii) Let $z\in K$. If $|z-x_k|\ge\delta$, then $|w_n(z)/(z-x_k)|\le\|w_n\|/\delta$. By the maximum principle in $D(x_k,\delta)$, \eqref{eq:BW} and \eqref{eq:small}, $|w_n(z)/(z-x_k)|\le e\|w_n\|/\delta$ for all $z\in K$. With (ii), $|L_{k,n}|\le e^{1+H}/\delta$ on $K$, and $\Lambda_n\le n\,e^{1+H}n^{\kappa_1}$.
+
+(iv) This is \eqref{eq:L} with \eqref{eq:Hbound}, because $\kappa'\ge\kappa$.
+
+\emph{Small $n$.} Let $2\le n<n_0$. As in the proof of Lemma~\ref{lem:flat} there is $\sigma>0$, depending only on $K$, $\tau$ and $n_0$, with $|x_i-x_j|\ge\sigma$ for $0\le i<j<n_0$. So $\|w_n\|$, $1/|w_n'(x_k)|$, $\Lambda_n$, the numbers $N_{s,t}(E)$, and $1/|w_n(z)|$ for the points $z$ in (i) are bounded by constants that depend only on $K$, $\tau$ and $\kappa$. Since $(\log n)^q\ge(\log2)^q>0$, all claims hold if $C$ is large. \qed
+
+\subsection{The starting point}\label{ss:start}
+\begin{proposition}\label{prop:start}
+Theorem~\ref{thm:main} remains true if $x_0\in K$ is arbitrary and $x_j\in\Gamma$ for all $j\ge1$. In particular, for $\tau=1$ it holds for every Leja sequence of $K$.
+\end{proposition}
+
+\begin{proof}
+All that precedes the proof of Theorem~\ref{thm:main} holds for arbitrary nodes in $K$. In that proof the condition $x_j\in\Gamma$ was used only for the bound of $H$. So for $n\ge n_0$ it suffices to show
+\begin{equation}\label{eq:HG}
+H\le H_\Gamma+C\log n ,
+\end{equation}
+where $H_\Gamma$ is the supremum of $h_m(z_0)$ over all $1\le m\le n$ and all $z_0$ that satisfy $\dist(z_0,\Gamma)\le5\delta$ and $|z_0-x_i|\ge2\delta$ for all $i<m$. For then Proposition~\ref{prop:main} and Lemma~\ref{lem:law} give $H\le C(\log n)^{q/2}(H+1)^{1/2}+C(\log n)^{-2}H+C\log n$, and \eqref{eq:Hbound} follows.
+
+Let $1\le m\le n$ and let $z\in\C$ with $|z-x_l|\ge\delta$ for all $l<m$. We call a node $x_l$, $l<m$, \emph{close} if $\dist(x_l,\Gamma)\le3\delta$. All nodes except possibly $x_0$ are close. If $|z-x_l|<2\delta$ for a close node $x_l$, then as in \eqref{eq:push}
+\[
+h_m(z)\le1+\log2+\max_{|z_0-x_l|=2\delta}h_m(z_0)\le2+H_\Gamma ,
+\]
+because these $z_0$ have distance at most $5\delta$ from $\Gamma$ and at least $2\delta$ from all nodes.
+
+Let now $|z-x_l|\ge2\delta$ for all close nodes. If $x_0$ is not close, then it has distance larger than $3\delta$ from $\Gamma$ and, by \eqref{eq:sep}, larger than $6\delta$ from the circles $|y-x_l|=2\delta$ about the close nodes. So in all cases $h_m\le H_\Gamma$ on these circles and at all points of $\Gamma$ that have distance at least $2\delta$ from the close nodes. If $z$ is a point of this kind, we are done. Otherwise let $O$ be the component of $\Chat\setminus\Gamma$ that contains $z$, and let $O'$ be the set of all points of $O$ that have distance larger than $2\delta$ from all close nodes. Then $z\in O'$, and $h_m\le H_\Gamma$ on $\partial O'$. If all nodes in $O$ are close, then $h_m$ is harmonic in $O'$, and $h_m(z)\le H_\Gamma$ by the maximum principle. Otherwise $x_0$ lies in $O$ and is not close. Since $x_0\in K$, $O$ is a bounded component of $\C\setminus\Gamma$, and $g=0$ in $O$. So $h_m+\log|\cdot-x_0|$ is harmonic in $O'$, and on $\partial O'$ it is at most $H_\Gamma+\log(d+1)$. Hence $h_m(z)\le H_\Gamma+\log(d+1)+\log\frac1\delta$. This proves \eqref{eq:HG}. For $2\le n<n_0$ nothing changes.
+\end{proof}
+
+\section{Polygons and other sets}\label{sec:sets}
+
+\subsection{Proof of Corollary~\ref{cor:poly}}
+Let $\Gamma$ be a Jordan polygon with the vertices $v_1,\dots,v_N$, let $\pi\theta_i$ be the angle of $\Omega$ at $v_i$, and let $\vartheta_i=\frac1{\theta_i}-1$. Since $0<\theta_i<2$, $\vartheta_i>-\frac12$.
+
+\emph{Condition \eqref{eq:UP}.} For $a\in\Gamma$ the function $|z-a|$ takes on the connected set $\Gamma$ all values between $0$ and its maximum, which is at least $d/2$. So it takes the value $\min(r,d/2)\in[r/2,r]$ for $0<r\le d$.
+
+\emph{The density of $\mu$.} Let $\Phi$ be the conformal map of $\Omega\cup\{\infty\}$ onto $\{|w|>1\}\cup\{\infty\}$ with $\Phi(\infty)=\infty$. It extends to a homeomorphism of the closures, and $\mu(E)=|\Phi(E)|/2\pi$ for Borel sets $E\subset\Gamma$, where $|\cdot|$ is the length. Near $v_i$ the set $\Omega$ is a sector of angle $\pi\theta_i$. The map $\xi=(z-v_i)^{1/\theta_i}$ takes this sector to a half-disc. By the reflection principle $\Phi$, as a function of $\xi$, extends to an analytic and injective function near $\xi=0$. So near $v_i$ the density $d\mu/ds$ of $\mu$ with respect to arc length is comparable to $|z-v_i|^{1/\theta_i-1}$. In the same way, with $\theta=1$, the density is continuous and positive on the open sides. Hence on $\Gamma$
+\begin{equation}\label{eq:dens}
+\frac{d\mu}{ds}(z)\quad\text{is comparable to}\quad\prod_{i=1}^N|z-v_i|^{\vartheta_i}.
+\end{equation}
+
+\emph{Condition \eqref{eq:doub}.} In this part $C$ and $c>0$ depend only on $\Gamma$. Let $r_1>0$ be small, $a\in\Gamma$ and $0<r\le r_1$. Let $v$ be a vertex nearest to $a$, and let $\vartheta$ be its exponent.
+
+If $|a-v|\ge4r$, then for every $i$ the distances $|z-v_i|$, $z\in D(a,2r)$, are comparable to $|a-v_i|$, because $|a-v_i|\ge4r$. The length of $\Gamma\cap D(a,2r)$ is at most $4Nr$, and that of $\Gamma\cap D(a,r)$ is at least $r$. So $\mu(D(a,2r))\le C\mu(D(a,r))$ by \eqref{eq:dens}.
+
+If $|a-v|<4r$, then $D(a,2r)\subset D(v,6r)$, and for small $r_1$ the set $\Gamma\cap D(v,6r)$ consists of two segments with the end point $v$. By \eqref{eq:dens}, $\mu(D(a,2r))\le C\int_0^{6r}s^\vartheta\,ds\le Cr^{1+\vartheta}$, since $\vartheta>-1$. The point $a$ lies on one of these two sides, and $D(a,r)$ contains the segment of length $r$ of this side that starts at $a$ and leads away from $v$. On the second half of this segment $\frac r2\le|z-v|\le5r$. So $\mu(D(a,r))\ge cr^{1+\vartheta}$, and again $\mu(D(a,2r))\le C\mu(D(a,r))$.
+
+Finally, let $r_1<r\le d$. The function $a\mapsto\mu(D(a,r_1))$ is positive and lower semicontinuous on the compact set $\Gamma$, so $\mu(D(a,r))\ge\mu(D(a,r_1))\ge c$, while $\mu(D(a,2r))\le1$. This proves \eqref{eq:doub}. The last claim of the corollary is Theorem~\ref{thm:main}\,(iii) for $\tau=1$. \qed
+
+\subsection{Other sets}
+
+\begin{remark}[Polygonal arcs]\label{rem:arc}
+Conditions \eqref{eq:UP} and \eqref{eq:doub} also hold if $K=\Gamma$ is a polygonal Jordan arc, for instance a bent segment $[e^{i\varphi},0]\cup[0,1]$ with $0<\varphi\le\pi$. The proof is the same, with the end points counted as vertices and with the following changes. At an interior vertex $v$ the set $\Omega=\C\setminus\Gamma$ consists near $v$ of two sectors with angles $\pi\theta^+$ and $\pi\theta^-$, $\theta^++\theta^-=2$, and at an end point it is one sector of angle $2\pi$. The map $\Phi$ extends continuously to each side of $\Gamma$, the argument above applies to each sector, and $d\mu/ds$ is the sum of the contributions of the two sides. So \eqref{eq:dens} holds with the exponent $\frac1{\max(\theta^+,\theta^-)}-1\in(-\frac12,0]$ at an interior vertex and $-\frac12$ at an end point. In the proof of \eqref{eq:doub}, if $v$ is an end point, then $\Gamma\cap D(v,6r)$ is one segment instead of two. Here $K=\Gamma$, so Theorem~\ref{thm:main} applies to all $\tau$-Leja sequences of $K$. For $\frac{3\pi}4\le\varphi\le\pi$ polynomial growth of $\Lambda_n$ is known \cite[Theorem~2]{PL}.
+\end{remark}
+
+\begin{remark}[Quasicircles]\label{rem:quasi}
+Let $\Gamma$ be a quasicircle, for instance the von Koch snowflake curve. By a theorem of Jerison and Kenig \cite[Theorem~2.7]{JK}, \cite[Theorem~VII.3.5]{GM}, the harmonic measures of both complementary domains of $\Gamma$ are doubling. For $\mu$ this means that $\mu(I)\le C\mu(J)$ for all adjacent subarcs $I$, $J$ of $\Gamma$ with $\diam I\le\diam J$. This implies \eqref{eq:doub}. Indeed, by Ahlfors' condition the subarc of smaller diameter between two points $z,w\in\Gamma$ has diameter at most $A_0|z-w|$. Let $a\in\Gamma$ and let $r$ be small. The set $\Gamma\cap D(a,2r)$ is contained in the union of two arcs that start at $a$ and have diameter at most $2A_0r$. Let $I$ be one of them that is not contained in $D(a,r)$, and let $J$ be its part from $a$ to the first point at distance $r/2$ from $a$. We divide the rest of $I$ into consecutive arcs, each of which ends at the first point at distance $r/4$ from its starting point; the last one may be shorter. These arcs have diameter at most $r/2$. The points of division have mutual distances at least $r/(4A_0)$, so their number is bounded in terms of $A_0$. Each of these arcs is adjacent to the union of $J$ and the preceding arcs, and this union has diameter at least $\diam J\ge r/2$. Applying the doubling property to these pairs one after the other, we get $\mu(I)\le C\mu(J)\le C\mu(D(a,r))$. If one of the two arcs is contained in $D(a,r)$, then its measure is at most $\mu(D(a,r))$. The sum of the bounds for the two arcs proves \eqref{eq:doub} for small $r$, and for the other $r$ it follows by compactness. So Theorem~\ref{thm:main} applies to every $K$ whose outer boundary is a quasicircle.
+\end{remark}
+
+\begin{remark}[The letter T]\label{rem:T}
+Condition \eqref{eq:doub} is a restriction. Let $K=[-1,1]\cup[-i,0]$. Near $0$ the set $\Omega$ consists of a half-disc above the bar $[-1,1]$ and of two sectors of angle $\pi/2$ on the two sides of the stem $[-i,0]$. As in the proof of Corollary~\ref{cor:poly}, the density $d\mu/ds$ is comparable to the distance from $0$ on the stem near $0$, but it is bounded below on the bar. For $a=-is$ with small $s>0$ this gives $\mu(D(a,s/2))\le Cs^2$ and $\mu(D(a,2s))\ge cs$. So $\mu$ is not doubling, and Theorem~\ref{thm:main} does not apply. The best bound for $\Lambda_n$ that we know for this set is \eqref{eq:sqrt}.
+\end{remark}
+
+\section{Limits of the method}\label{sec:limits}
+
+\subsection{Where powers of \texorpdfstring{$\log n$}{log n} are lost}
+The proof loses powers of $\log n$ at three places. In \eqref{eq:exact} we drop the term $-G_j(\infty)$, so that all costs are nonnegative, and we sum the costs of the near nodes with the Cauchy--Schwarz inequality. The discs have a radius $\delta$ that is a power of $1/n$; therefore Lemma~\ref{lem:stop} needs nodes that are dense on the scale $\rho(\log n)^{-2/\alpha}$, and not only on the scale $\rho$. And the number of nodes in a disc is known only up to the error $L$, which we control by $H$ itself.
+
+The following consideration is heuristic. For points with spacing $s$ on a line, discs of radius $\delta$ about these points stop a Brownian motion with a fixed probability only on scales that are at least of the order $s\log(s/\delta)$. So in most of the blocks $J_k$ about $\log n$ nodes should have a cost $G_j(x_j)$ that is bounded below, and the right side of \eqref{eq:cost} should be at least of the order $\log^2n$. For this reason we do not expect that the proof in its present form, with nonnegative costs, can give a better bound than $\Lambda_n\le\exp(C\log^2n)$. If the terms $-G_j(\infty)$ are kept, then the costs of a block cancel on the average, as in Lemma~\ref{lem:block}; but to use this one would need the local law with a much smaller error.
+
+\subsection{Comparisons without loss}
+On the line, in \cite{AN}, only the changes of the reference point cost something, and this leads to polynomial bounds. For points $x_0,\dots,x_p$ with $x_j\ne x_0$ for $j\ge1$ let, as in \cite[(3.1)]{AN},
+\[
+I_\tau(x_0,\dots,x_p)=\min\ \tau^{-m}\,\frac{\prod_{l=0}^{m-1}\prod_{n_l\le j<n_{l+1}}|x_{n_{l+1}}-x_j|}{\prod_{j=1}^p|x_0-x_j|},
+\]
+where the minimum is over all $m\ge1$ and all $0=n_0<n_1<\dots<n_m=p$. For $\tau$-Leja sequences in the plane $|L_{k,n}(x)|\le I_\tau(x_k,\dots,x_{n-1},x)$ for $x\in K\setminus\{x_k\}$; see \cite[Section~3]{AN} and \cite[Lemma~4.1]{PL}. Let $0<\Delta\le D$. If $x_0,\dots,x_p$ are distinct points of $\R$ with $|x_j-x_0|\le D$ for $1\le j\le p$ and $|x_j-x_0|\ge\Delta$ for $1\le j<p$, then the Key Lemma \cite[Lemma~2]{AN} says that $I_\tau(x_0,\dots,x_p)\le\frac2{\tau^2}(D/\Delta)^{\psi(\tau)}$ with an explicit exponent $\psi(\tau)$. The same is true if $x_0$ is the vertex of an angle and the other points lie on its sides.
+
+\begin{proposition}\label{prop:vertex}
+Let $R_1$ and $R_2$ be two segments that have the common end point $x_0$ and no other common point, and let $0<\Delta\le D$. Let $x_1,\dots,x_p\in R_1\cup R_2$ be distinct points different from $x_0$, with $|x_j-x_0|\le D$ for $1\le j\le p$ and $|x_j-x_0|\ge\Delta$ for $1\le j<p$. Then $I_\tau(x_0,\dots,x_p)\le\frac2{\tau^2}(D/\Delta)^{\psi(\tau)}$.
+\end{proposition}
+
+\begin{proof}
+Let $t_0=0$, $t_j=|x_j-x_0|$ if $x_j\in R_1$, and $t_j=-|x_j-x_0|$ if $x_j\in R_2$. Then $|x_i-x_j|\le|t_i-t_j|$ for all $i,j$. There is equality if $x_i$ and $x_j$ lie on the same segment or if one of them is $x_0$; and if they lie on different segments, then $|x_i-x_j|\le|x_i-x_0|+|x_j-x_0|=|t_i-t_j|$. So passing from the $x_j$ to the $t_j$ does not change the denominator of $I_\tau$, and it does not decrease the numerators. Hence $I_\tau(x_0,\dots,x_p)\le I_\tau(t_0,\dots,t_p)$, and the Key Lemma applies to the distinct real points $t_0,\dots,t_p$.
+\end{proof}
+
+Proposition~\ref{prop:vertex} gives no bound for $\Lambda_n$ on polygons. For a base point $x_0$ in the interior of a side, the choice with equal weights between two reference points on this side, close to $x_0$ and at equal distances from it, has a positive cost at all distant nodes that are seen from $x_0$ under an angle between $\pi/4$ and $3\pi/4$ with the side; see the remark at the end of \cite[Section~4]{PL}. On the boundary of a square all nodes on the opposite side are of this kind. We do not know how to compare without loss in this situation.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem{An} V. V. Andrievskii, \emph{On Lebesgue constants for interpolation points on a quasiconformal arc}, J. Approx. Theory \textbf{217} (2017), 57--63; arXiv:1612.00519.
+
+\bibitem{AN} V. Andrievskii, F. Nazarov, \emph{A simple upper bound for Lebesgue constants associated with Leja points on the real line}, J. Approx. Theory \textbf{275} (2022), Art.~105699; arXiv:2111.04607.
+
+\bibitem{BKS} L. Bia{\l}as-Cie\.z, M. Kosek, M. Stawiska, \emph{On Lagrange polynomials and the rate of approximation of planar sets by polynomial Julia sets}, J. Math. Anal. Appl. \textbf{464} (2018), 507--530; arXiv:1709.06630.
+
+\bibitem{GM} J. B. Garnett, D. E. Marshall, \emph{Harmonic measure}, New Mathematical Monographs \textbf{2}, Cambridge University Press, Cambridge, 2005.
+
+\bibitem{Goe} M. G\"otz, \emph{On the distribution of Leja--G\'orski points}, J. Comput. Anal. Appl. \textbf{3} (2001), 223--241.
+
+\bibitem{PC} Curated by Paata Ivanisvili, \emph{Polynomial Lebesgue constants for Leja points on circles and discs via a M\"obius transfer}, preprint, 2026.
+
+\bibitem{PL} Curated by Paata Ivanisvili, \emph{Lebesgue constants of Leja points in the plane: the disc, convex arcs and general compact sets}, preprint, 2026.
+
+\bibitem{JK} D. S. Jerison, C. E. Kenig, \emph{Boundary behavior of harmonic functions in non-tangentially accessible domains}, Adv. Math. \textbf{46} (1982), 80--147.
+
+\bibitem{Ou} M. Ouna\"ies, \emph{A sharp bound on the Lebesgue constant for Leja points in the unit disk}, J. Approx. Theory \textbf{213} (2017), 70--77; arXiv:1607.02006.
+
+\bibitem{Po} C. Pouchol, \emph{Lebesgue constants of Leja sequences: a universal lower bound and improved upper bounds on the real line}, arXiv:2607.01836v2 (2026).
+
+\bibitem{Pr} I. E. Pritsker, \emph{Equidistribution of points via energy}, Ark. Mat. \textbf{49} (2011), 149--173; arXiv:1307.6076.
+
+\bibitem{TT} R. Taylor, V. Totik, \emph{Lebesgue constants for Leja points}, IMA J. Numer. Anal. \textbf{30} (2010), 462--486.
+
+\bibitem{To} V. Totik, \emph{The Lebesgue constants for Leja points are subexponential}, J. Approx. Theory \textbf{287} (2023), Art.~105863.
+
+\end{thebibliography}
+
+\end{document}

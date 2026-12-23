@@ -1,0 +1,24 @@
+--- 7.2: angles that are multiples of 20, character m -> (-1)^m
+(20, 80, 120, 140) eta [1, -1, 1, 1] norm of A(v0) = -72  only primes 2,3: True  pivots ok: True
+(20, 80, 140, 120) eta [1, -1, -1, 1] norm of A(v0) = -72  only primes 2,3: True  pivots ok: True
+(20, 120, 80, 140) eta [1, -1, 1, 1] norm of A(v0) = -8  only primes 2,3: True  pivots ok: True
+(60, 40, 160, 100) eta [1, -1, 1, 1] norm of A(v0) = 72  only primes 2,3: True  pivots ok: True
+--- 7.3, Lemma 7.2: multiples of 15, character e^{i15m} -> zeta_8^m
+(15, 90, 120, 135) eta exponents [0, 6, 2, 5]  some resultant norm is +-2^a3^b: True  ( 5 of 6 ) pivots ok: True
+(15, 90, 135, 120) eta exponents [0, 6, 1, 5]  some resultant norm is +-2^a3^b: True  ( 3 of 6 ) pivots ok: True
+(15, 120, 90, 135) eta exponents [0, 4, 2, 5]  some resultant norm is +-2^a3^b: True  ( 4 of 6 ) pivots ok: True
+(30, 45, 120, 165) eta exponents [0, 1, 5, 6]  some resultant norm is +-2^a3^b: True  ( 3 of 6 ) pivots ok: True
+(30, 45, 165, 120) eta exponents [0, 1, 2, 6]  some resultant norm is +-2^a3^b: True  ( 2 of 6 ) pivots ok: True
+(30, 120, 45, 165) eta exponents [0, 4, 5, 6]  some resultant norm is +-2^a3^b: True  ( 4 of 6 ) pivots ok: True
+--- 8.4, Lemma 8.5 (i)
+abdec kappa 1  gcd of numerators of the resultants: 1  only 2,3: True  denominators ok: True  pivots ok: True
+abdec kappa 2  gcd of numerators of the resultants: 1  only 2,3: True  denominators ok: True  pivots ok: True
+abedc kappa 1  gcd of numerators of the resultants: 1  only 2,3: True  denominators ok: True  pivots ok: True
+abedc kappa 2  gcd of numerators of the resultants: 1  only 2,3: True  denominators ok: True  pivots ok: True
+--- 8.4, Lemma 8.5 (ii)
+abecd  differences: 130  bad: []  pivots ok: True
+abdce  differences: 130  bad: []  pivots ok: True
+
+real	0m0.869s
+user	0m0.420s
+sys	0m0.020s

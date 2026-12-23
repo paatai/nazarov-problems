@@ -1,0 +1,7 @@
+angles/pi [0.2228 0.6048]  max |F - bound| = 3.0e-14
+angles/pi [0.191 0.382]  max |F - bound| = 1.1e-13
+angles/pi [0.3333 0.6667]  max |F - bound| = 6.3e-15
+angles/pi [0.25 0.5 ]  max |F - bound| = 4.3e-14
+angles/pi [0.1273 0.2546 0.382 ]  max |F - bound| = 1.0e-11
+angles/pi [0.1429 0.4286 0.7143]  max |F - bound| = 8.9e-14
+angles/pi [0.1592 0.3501 0.7321]  max |F - bound| = 2.7e-13

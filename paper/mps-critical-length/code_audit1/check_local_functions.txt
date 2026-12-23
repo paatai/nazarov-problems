@@ -1,0 +1,12 @@
+K=3 eta=0.5: 146 points, 102 outside Z, 20 clusters with at most 6 points; C0=10.12, error on Lambda_0 1e-08, end points 1e-15
+K=1 eta=0.5: 152 points, 100 outside Z, 51 clusters with at most 2 points; C0=2.31, error on Lambda_0 1e-08, end points 2e-15
+K=2 eta=1.0: 142 points, 98 outside Z, 51 clusters with at most 2 points; C0=5.22, error on Lambda_0 6e-09, end points 1e-15
+K=2 eta=1.0: 146 points, 108 outside Z, 55 clusters with at most 2 points; C0=5.30, error on Lambda_0 1e-08, end points 2e-15
+K=3 eta=0.34: 149 points, 115 outside Z, 20 clusters with at most 9 points; C0=10.56, error on Lambda_0 6e-09, end points 1e-15
+K=2 eta=1.0: 137 points, 99 outside Z, 50 clusters with at most 2 points; C0=2.77, error on Lambda_0 5e-14, end points 2e-15
+K=2 eta=0.34: 136 points, 103 outside Z, 23 clusters with at most 6 points; C0=6.07, error on Lambda_0 8e-09, end points 1e-15
+K=3 eta=0.5: 145 points, 102 outside Z, 20 clusters with at most 6 points; C0=10.46, error on Lambda_0 3e-09, end points 1e-15
+K=1 eta=1.0: 138 points, 96 outside Z, 96 clusters with at most 1 points; C0=2.15, error on Lambda_0 1e-11, end points 2e-15
+K=3 eta=1.0: 112 points, 66 outside Z, 25 clusters with at most 3 points; C0=10.56, error on Lambda_0 1e-08, end points 1e-15
+K=3 eta=1.0: 140 points, 105 outside Z, 37 clusters with at most 3 points; C0=10.40, error on Lambda_0 2e-08, end points 1e-15
+K=1 eta=0.34: 158 points, 122 outside Z, 43 clusters with at most 3 points; C0=2.49, error on Lambda_0 9e-09, end points 2e-15

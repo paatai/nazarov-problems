@@ -1,0 +1,12 @@
+Curated by Paata Ivanisvili
+jumps=False K=8: smallest feasible theta = 0.489404
+jumps=False K=16: smallest feasible theta = 0.497385
+jumps=False K=32: smallest feasible theta = 0.499348
+jumps=False K=64: smallest feasible theta = 0.499837
+jumps=False K=128: smallest feasible theta = 0.499959
+jumps=True K=8: smallest feasible theta = 0.754682
+jumps=True K=16: smallest feasible theta = 0.756745
+jumps=True K=32: smallest feasible theta = 0.757214
+jumps=True K=64: smallest feasible theta = 0.757298
+jumps=True K=128: smallest feasible theta = 0.757300
+4/(8-e) = 0.757329

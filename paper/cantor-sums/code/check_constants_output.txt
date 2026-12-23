@@ -1,0 +1,32 @@
+Curated by Paata Ivanisvili
+Output of check_constants.py
+ok     Lambda((3+sqrt13)/2) = 3/(13-2 sqrt13) < 0.519
+ok     Lambda(2+sqrt5) = 4/(20-4 sqrt5) < 0.362
+ok     sums below 1
+ok     (3+sqrt13)/2 < 3.303, 2+sqrt5 < 4.237
+ok     d(3)+d(5.2) > 1.05
+ok     d(3.303)+d(4.237) > 1.06
+ok     d(3.303)+d(5) > 1.01
+ok     1/2+1/sqrt5 < 1 and d(3)+d(3+sqrt5) > 1
+ok     d(1+sqrt2)+d(q) > 1 for q = 25, < 1 for q = 26
+ok     (2+sqrt2)/4+1/7 < 1 < (2+sqrt2)/4+1/6
+ok     (sqrt2-1)(q-2) <= 1 for q = 4, > 1 for q = 5
+ok     a = 1413/5000, b = 751/2000, product of thicknesses 353721/360884 = 0.980...
+ok     751 is prime and divides none of 1413, 2000, 5000
+ok     1/theta in (0.28077,0.28079), 1/rho in (0.37608,0.37610)
+ok     rho = 2.6589..., 2/rho < 1
+ok     x^3-2x^2-x-2 < 0 at (2-sqrt7)/3
+ok     no rational zero of the cubic and of x^2-3x-2
+ok     P_6(1/0.28079) < 0
+ok     a, b > 1/4 on Q_1 and product of thicknesses < 0.973
+ok     2.17^2 < 5, 2.07 > 2, (3/2)(2.17+1) <= 5
+ok     2.07^(-1/2) < 7/10, 625*2.07^(-20) < 1/3000, 0.7^4 < 1/4
+ok     h_1 < 0.15 < 0.36 < log(2.07)/2
+ok     5 gamma/(1-gamma) <= 1/500 for gamma = 1/3000
+ok     d(2.17)+d(M) > 1 for 3 <= M <= 722
+ok     (0.07)(M-2) > 1 for M = 17
+ok     d(2.17)/2 + d_b > 1 for b = 0.2854
+ok     bounds in the remark on transcendental a*
+ok     d(3)+d(6) > 1, d(3)+d(7) < 1, d(4)+d(5) < 1
+ok     2 pi/7 < 1
+ALL CHECKS PASSED

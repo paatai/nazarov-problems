@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+vertex    weakly reversible  networks 400  violations 0  min normalized inward velocity 0.0286
+vertex    planar             networks 400  violations 0  min normalized inward velocity 0.0500
+infinity  weakly reversible  networks 400  violations 0  min normalized inward velocity 0.0125
+infinity  planar             networks 400  violations 0  min normalized inward velocity 0.0250
+strip     weakly reversible  networks 400  violations 0  min normalized inward velocity 0.0077

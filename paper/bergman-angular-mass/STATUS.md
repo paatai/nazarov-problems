@@ -1,3 +1,17 @@
+## Version 1.2 (17:03 PT, 22 December 2026): credit for the first answer to the Question; the paper stays FINAL
+
+The Question was first answered by A. Vázquez Velasco (public text of 18 December 2026, not refereed; https://github.com/aadrianvv/kiwi-math-slopdrop, commit 28440f42b0; read completely by two readers of this project: `catalog/recheck/deep_check_N062_A.md`, `catalog/recheck/deep_check_N062_B.md`), three days before the proof in `bergman-angular-mass-sectors`. Changed: the last sentence of the abstract, one sentence after the Question, the dated note at the end of Section 7; reference [Vaz26] added. No theorem, proof or number of a statement changed. The results of this paper are of 9 December 2026 and are not contained in his text. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`.
+12 pages, as before. `main.tex` md5 `db4fb55a0dc82b5713ed6b6c29ed3ded`, `main.pdf` md5 `5aebe9b3ebb7a92ff33d972513087706`. Build: pdfTeX, four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch folder; no warnings, no undefined references, no overfull boxes; two slightly underfull lines in the list of programs in Section 9, the same as before.
+
+## Version 1.1 (01:34 PT, 22 December 2026): the Question of the paper is answered; the paper stays FINAL
+
+The Question of Marshall and Smith and of Nazarov and Sodin has the answer yes, for every sector (sheet N062; paper `bergman-angular-mass-sectors`, Theorem 1). Changed: the end of the abstract, one sentence after the Question, the first sentence of Section 7; a dated note at the end of Section 7; reference [Iv26] added. 12 pages, 11 before.
+No theorem, proof or number of a statement changed. The author line is unchanged, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.1".
+Acknowledgments: standard acknowledgment sentence.
+Added at 01:41 PT: Section 1.4 said that none of the works citing Marshall and Smith treats functions that are not univalent; this is not correct (two results of Pérez-González and Ramos Fernández, see Section 1.3 of `bergman-angular-mass-sectors`), and the sentence is corrected (before: `main.tex` md5 `cf5b481513b24cc4bb4581ed39f45e4b`, `main.pdf` md5 `df39acf2cdfda6b14cced67e166e1426`).
+12 pages. `main.tex` md5 `9fe749ffc4b53bb34a7482da0e6eaeee`, `main.pdf` md5 `a630f1bd845ce5b3ffbdc4c14472a5b3`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull boxes; two slightly underfull lines in the list of programs in Section 9, the same as in version 1; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+The version before: `main.tex` md5 `d374b9de67ecdb06faa28a6a0439b1d4`, `main.pdf` md5 `c2e3342360a4ca893b180534670ad5cb`; its record follows.
+
 # STATUS — paper/bergman-angular-mass
 
 Status: **FINAL (version 1; 2026-12-09 11:57 PT). Version 1, revision 1 passed both paper audits: audit 1 (`AUDIT_paper_1.md`) PASS WITH FIXES → confirmation PASS; audit 2 (`AUDIT_paper_2.md`) PASS WITH FIXES → confirmation PASS (sections "Confirmation round (revision 1)").** Paper 91. Earlier status line: Version 1, revision 1: the fixes of both paper audits applied (2026-12-09, 19:39–19:50 UTC).
@@ -13,7 +27,7 @@ unless they say otherwise.
 - Title: *The angular distribution of mass by Bergman functions without univalence: explicit bounds for wide sectors*
 - Problem: N062. Nazarov–Sodin (Mat. Fiz. Anal. Geom. 11 (2004), §1) and Marshall–Smith (Rev. Mat. Iberoam. 15 (1999), p. 94) ask
   whether μ_f(Σ_ε) ≥ δ(ε)‖f‖₁ holds for every f ∈ L¹_a with f(0) = 0, without univalence. The question is **not** answered
-  (AUDIT.md: PARTIAL, modest, incremental). The paper proves Theorem 1 (C₀₀ ≤ g(α), C₀ < 5.0543), Theorem 2 (the sharp form of the
+  in this paper (AUDIT.md: PARTIAL, modest, incremental); it has been answered since, see the entry on version 1.1 above. The paper proves Theorem 1 (C₀₀ ≤ g(α), C₀ < 5.0543), Theorem 2 (the sharp form of the
   Ortel–Smith bound, δ(ε) > 0 explicitly for ε > 83.70°, δ(π/2) ≥ 0.098927, Table 1), Proposition 3 (two opposite sectors),
   Proposition 4 (linear-moment arguments cannot reach ε ≤ 30°), Proposition 5 (bounded degree, bounded doubling), Remark 6.1
   (conditional duality route), Proposition 7.1 (half-plane model), and states the half-plane lemma as Problem 7.2. The numerics are

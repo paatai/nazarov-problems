@@ -1,0 +1,7 @@
+modes  136 (J=8,K=8): largest growth rate / a = 0.0536   (bound of Lemma 5.2: 0.179)
+modes  300 (J=12,K=12): largest growth rate / a = 0.0347   (bound of Lemma 5.2: 0.179)
+modes  528 (J=16,K=16): largest growth rate / a = 0.0181   (bound of Lemma 5.2: 0.179)
+modes  820 (J=20,K=20): largest growth rate / a = 0.0000   (bound of Lemma 5.2: 0.179)
+modes 1176 (J=24,K=24): largest growth rate / a = 0.0000   (bound of Lemma 5.2: 0.179)
+alpha_1' : [np.float64(0.048344), np.float64(-0.031831)]  paper [np.float64(0.048344), np.float64(-0.031831)]
+beta_1'  : [np.float64(-0.125), np.float64(-0.375), np.float64(0.051343), np.float64(-0.078536)]  paper [-0.125, -0.375, np.float64(0.051343), np.float64(-0.078536)]

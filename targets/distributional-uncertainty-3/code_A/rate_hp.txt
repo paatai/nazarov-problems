@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+Output of: python3 rate_hp.py 192
+intervals .7   |E||S|=0.490 M=26.31 ratio 53.69 ||f||=9.84 (log2 delta=-40)
+intervals 1    |E||S|=1.000 M=44.09 ratio 44.09 ||f||=9.64 (log2 delta=-65)
+2x2 gap1       |E||S|=1.000 M=25.88 ratio 25.88 ||f||=9.55 (log2 delta=-39)
+2x2 gap .5     |E||S|=1.000 M=40.01 ratio 40.01 ||f||=9.86 (log2 delta=-59)
+interval .8    |E||S|=0.640 M=31.36 ratio 49.00 ||f||=9.57 (log2 delta=-47)
+comb4 sp .4    |E||S|=0.640 M=27.11 ratio 42.36 ||f||=9.53 (log2 delta=-41)
+comb4 sp .8    |E||S|=0.640 M=9.51 ratio 14.86 ||f||=8.75 (log2 delta=-16)
+comb2 x int    |E||S|=0.640 M=25.93 ratio 40.52 ||f||=9.62 (log2 delta=-39)
+shift .3       |E||S|=0.640 M=28.96 ratio 45.24 ||f||=9.91 (log2 delta=-43)

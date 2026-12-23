@@ -1,3 +1,13 @@
+Curated by Paata Ivanisvili
+
+## Version 1.1 (00:21 PT, 22 December 2026): status sentences; the paper stays FINAL
+
+The question about the disc (Question 4) is answered on the problem sheet N147 (`targets/disc-capacity-2/AUDIT.md`). Changed: half a sentence on the scope in Section 1.4; a dated note at the end of Section 7 states the result and compares it with the interval. Reference [N147] added.
+
+No theorem, proof or number changed. The acknowledgment is the sentence prescribed for new versions, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.1".
+12 pages. `main.tex` md5 `bd288f777b535d9d055f91abf015f6d3`, `main.pdf` md5 `c123a46b7121e4a392875bde25f1ec2c`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+Version 1, the audited text: `main.tex` md5 `c20309c00fe36f407fc6477ae105fd59`, `main.pdf` md5 `546ed67c61ef1d2f2f2f11aa73783fb4`; its record follows.
+
 # Status — paper/sublevel-logarithmic-potentials
 
 - Target: sublevel-logarithmic-potentials (problem N146; the second pass recorded in `targets/mini-observations/AUDIT.md`).

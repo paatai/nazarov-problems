@@ -1,0 +1,37 @@
+# Curated by Paata Ivanisvili
+{'range': 51, 'empty': 7, 'F': 12, 'Fb': 96, 'D': 146, 'Db': 56}
+unchanged Fb                     accepted
+unchanged F                      accepted
+unchanged D                      accepted
+unchanged Db                     accepted
+unchanged empty                  accepted
+Fb: C'' - 3%                     REJECTED
+Fb: delta x 0                    REJECTED
+Fb: beta changes its sign        REJECTED
+Fb: c + 20%                      REJECTED
+Fb: c' + 20%                     REJECTED
+Fb: m1 of F + 5%                 REJECTED
+Fb: multipliers of F - 3%        REJECTED
+Fb: weights of F x 1.3           REJECTED
+Fb: weights of F x 0             REJECTED
+Fb: N0 + 5%                      REJECTED
+Fb: w0 + 0.1                     REJECTED
+Fb: lambda_b + 1%                REJECTED
+Fb: N_b + 1%                     REJECTED
+Fb: N_a - 1%                     REJECTED
+Fb: negative multiplier          REJECTED
+Fb: certificate F removed        REJECTED
+F: C'' - 3%                      accepted
+F: multipliers of F + 5%         REJECTED
+F: theta x 0.5                   REJECTED
+D: multipliers of D - 20%        REJECTED
+D: m1 of T + 50%                 REJECTED
+D: lambda_a - 1%                 REJECTED
+Db: multipliers of T - 5%        REJECTED
+Db: weights of T x 0             REJECTED
+empty: N_b + 2%                  REJECTED
+empty: m1 + 10%                  REJECTED
+one lambda interval                          ALL PROVED []
+the same without its third cell              NOT PROVED ['GAP in N: lambda [1.004596,1.0054748], N = 1.001295056569951']
+the same without the first cell              NOT PROVED ['GAP in N at the lower end, lambda 1.004596', 'GAP in N: lambda [1.004596,1.0054748], N = 1.000716919484784']
+two lambda intervals without the one between NOT PROVED ['GAP in lambda after 1.0045959999999998']

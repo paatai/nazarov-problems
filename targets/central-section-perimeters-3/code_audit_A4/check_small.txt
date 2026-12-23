@@ -1,0 +1,4 @@
+(a) (sqrt2-1)/2 * M_*^2 = 0.30390872 < 0.56^2 = 0.3136
+    max of rho0*zeta_max over the parameters: 0.30391
+(b) P x V < 0 in 15806 cases: min of T_+ + beta'/sin w = 1.9971 (must be >= 0); P x V >= 0: min of T_+ - (2.1) = 5.50e-04 (must be >= 0)
+(c) half perimeter of Pi_c for 0<=c<=3: max 3.129775 at c=0.1324, largest step between grid points 3.1e-06; pi = 3.141593; c>=3: bound of the text 2.979

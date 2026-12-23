@@ -1,0 +1,66 @@
+Curated by Paata Ivanisvili
+Outputs of the scripts in this folder (paper audit 1; draft 1 of the paper); check_cross.py takes about 9 minutes
+
+== check_constants.py
+Sec. 4.7 Step 2: min over [-2,2] of phi5'(x-2)-phi5'(x+2) = 0.02882 (>= 0.028)
+(4.5): 1-e^{-4/5} = 0.5507 (>= .55), m_0(1) = 0.6827 (>= .68)
+(5.5): inf L_j/(mu 2^{j/2}) = 0.871 (>= .4), sup H_j/(mu 2^{j/2}) = 4.130 (<= 5)
+(5.6) for G = 10, mu = 1e8 G^2: min ratios right/left side 1.74e+04, 8.7e+04 (>= 1), j < 300
+(5.6) for G = 100, mu = 1e8 G^2: min ratios right/left side 1.74e+05, 8.71e+03 (>= 1), j < 300
+Lemma 2.3: sup r^2/(1-(1-r^2)^2 e^{-r^2}) on (0,sqrt 2] = 2.313 (finite)
+Lemma 5.10: max b cot b on (0,pi/2) = 1.000000 (< 1)
+Lemma 6.2: log(3/2)/log 24 = 0.12758 (> 1/8);  Step 2: 1/200+9/400 = 0.02750 <= 1/36 = 0.02778;  1/36-.99/8 = -0.09597 <= -1/12
+
+== check_jets.py
+p = 2: 3 components, rank 3 (non-degenerate);  p = 3: 6 components, rank 4 (degenerate)
+
+== check_fork.py
+(1) x_s = 1.43967 (> 1.32), x_b = 1.68694, nu = 16.5876 in [7,17], y'(0) = -4.1949 in [-4.2871,-1.0718]
+    min of |.|^2 V_y/(sh ch) = 3.677 (paper: >= 2.9);  min V_y/tanh(ry) = 0.933 (>= 0.7)
+    min of Q/sh^2 on x = x_s: 15.927 (paper: >= 14)
+(2) lambda      y~ (inner separatrix at Re w = -X1)   -y~/lambda   exit of the ascending separatrices (upper, lower)
+   -0.0090   +0.037857   4.206   Re = 12.828 (Im +3.0), Re = 12.910 (Im -3.0)
+        time in the box minus (1/6) log(1/|y-y~|): between 5.81 and 7.29
+   -0.0045   +0.018929   4.206   Re = 12.849 (Im +3.0), Re = 12.889 (Im -3.0)
+        time in the box minus (1/6) log(1/|y-y~|): between 5.81 and 7.29
+   +0.0000   +0.000000     -     Re = 12.869 (Im +3.0), Re = 12.869 (Im -3.0)
+        time in the box minus (1/6) log(1/|y-y~|): between 5.81 and 7.28
+   +0.0045   -0.018929   4.206   Re = 12.889 (Im +3.0), Re = 12.849 (Im -3.0)
+        time in the box minus (1/6) log(1/|y-y~|): between 5.81 and 7.29
+   +0.0090   -0.037857   4.206   Re = 12.910 (Im +3.0), Re = 12.828 (Im -3.0)
+        time in the box minus (1/6) log(1/|y-y~|): between 5.81 and 7.29
+
+== check_tree.py
+G 6 mu 900: Lemma 5.7(b) max |eta|/(size (1+|w|^2)) * g_j^2: trunk 0.9025, children 0.8954 0.8998;  (a) max |h|/bound: 0.0557, 0.03003 (middle: |h| < 1.6e-55);  (c) max |eta_0| = 1.26e-58
+G 12 mu 3000: Lemma 5.7(b) max |eta|/(size (1+|w|^2)) * g_j^2: trunk 0.9449, children 0.9414 0.939;  (a) max |h|/bound: 0.05359, 0.05491 (middle: |h| < 1.2e-54);  (c) max |eta_0| = 1.03e-58
+G 24 mu 12000: Lemma 5.7(b) max |eta|/(size (1+|w|^2)) * g_j^2: trunk 0.9571, children 0.9599 0.9528;  (a) max |h|/bound: 0.06049, 0.03036 (middle: |h| < 1.9e-53);  (c) max |eta_0| = 8.91e-59
+
+== check_crest.py
+   R      T        s      max err/min(1,s)   flux    curves in Q'   min |X| at t_1  / R   log(area)+T
+     2     1.00   16.000   0.0000             1.806    True           1.223              0.475
+     2     2.40    6.660   0.0000             1.788    True           1.322              1.478
+     2     5.77    2.773   0.0001             1.755    True           1.497              3.891
+     5     1.00   40.000   0.0000             1.815    True           1.138              0.480
+     5     3.94   10.149   0.0000             1.798    True           1.190              2.595
+     5    15.53    2.575   0.0001             1.751    True           1.329              10.940
+    20     1.00  160.000   0.0000             1.819    True           1.114              0.482
+    20    11.56   13.847   0.0000             1.804    True           1.131              8.097
+    20   133.52    1.198   0.0001             1.707    True           1.252              96.130
+   100     1.00  800.000   0.0000             1.820    True           1.111              0.483
+   100    46.60   17.168   0.0000             1.807    True           1.115              33.408
+   100  2171.47    0.368   0.0002             1.638    True           1.215              1567.941
+
+== check_figure.py
+zero on the axis: 1.423 (figure 1.42), saddle: 1.062 (figure 1.06)
+h = 0.07: end (2.37, 2.50) (figure (2.37, 2.50)); distance of the curve from the plotted point (1.41, 0.64): 0.011
+h = 0.25: end (2.37, 2.50) (figure (2.37, 2.50)); distance of the curve from the plotted point (1.41, 0.64): 0.007
+h = 0.55: end (2.37, 2.50) (figure (2.37, 2.50)); distance of the curve from the plotted point (1.42, 0.65): 0.008
+h = 0.95: end (2.37, 2.50) (figure (2.37, 2.50)); distance of the curve from the plotted point (1.42, 0.65): 0.012
+
+== check_cross.py
+kappa 1.0e-5 h 1.0 n 47 kappa^(1/2) n = 0.149: (a) max normal component/beta -1.9985; (b) max U_x/(kappa phi5(x)) = -1.4283; (c) max sgn(y)U_y/(kappa' phi5(|y|-2)) = -0.7959; no root: 0
+kappa 1.0e-5 h 2.1 n 47 kappa^(1/2) n = 0.149: (a) max normal component/beta -1.9958; (b) max U_x/(kappa phi5(x)) = -1.4285; (c) max sgn(y)U_y/(kappa' phi5(|y|-2)) = -0.9227; no root: 0
+kappa 1.0e-5 h 3.0 n 47 kappa^(1/2) n = 0.149: (a) max normal component/beta -1.9931; (b) max U_x/(kappa phi5(x)) = -1.4285; (c) max sgn(y)U_y/(kappa' phi5(|y|-2)) = -1.0015; no root: 0
+kappa 1.0e-7 h 1.0 n 65 kappa^(1/2) n = 0.021: (a) max normal component/beta -2.0000; (b) max U_x/(kappa phi5(x)) = -1.4285; (c) max sgn(y)U_y/(kappa' phi5(|y|-2)) = -0.7849; no root: 0
+kappa 1.0e-7 h 2.1 n 65 kappa^(1/2) n = 0.021: (a) max normal component/beta -1.9999; (b) max U_x/(kappa phi5(x)) = -1.4286; (c) max sgn(y)U_y/(kappa' phi5(|y|-2)) = -0.9116; no root: 0
+kappa 1.0e-7 h 3.0 n 65 kappa^(1/2) n = 0.021: (a) max normal component/beta -1.9999; (b) max U_x/(kappa phi5(x)) = -1.4286; (c) max sgn(y)U_y/(kappa' phi5(|y|-2)) = -0.9807; no root: 0

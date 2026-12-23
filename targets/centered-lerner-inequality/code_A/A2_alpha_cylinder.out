@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+test with one radius only (c = 0.3 and c = 1.0), n = 13: alpha should be n-2 = 11: ['11.0000', '11.0003']
+n= 4  alpha <= 1.8816   n-2-alpha = 0.1184   needed for p_0 < q_0: > 2/(n-1) = 0.6667   no gap seen
+n= 5  alpha <= 2.8508   n-2-alpha = 0.1492   needed for p_0 < q_0: > 2/(n-1) = 0.5000   no gap seen
+n= 7  alpha <= 4.8331   n-2-alpha = 0.1669   needed for p_0 < q_0: > 2/(n-1) = 0.3333   no gap seen
+n= 9  alpha <= 6.8224   n-2-alpha = 0.1776   needed for p_0 < q_0: > 2/(n-1) = 0.2500   no gap seen
+n=10  alpha <= 7.8173   n-2-alpha = 0.1827   needed for p_0 < q_0: > 2/(n-1) = 0.2222   no gap seen
+n=11  alpha <= 8.8132   n-2-alpha = 0.1868   needed for p_0 < q_0: > 2/(n-1) = 0.2000   no gap seen
+n=12  alpha <= 9.8096   n-2-alpha = 0.1904   needed for p_0 < q_0: > 2/(n-1) = 0.1818   gap
+n=13  alpha <= 10.8066   n-2-alpha = 0.1934   needed for p_0 < q_0: > 2/(n-1) = 0.1667   gap
+n=15  alpha <= 12.8017   n-2-alpha = 0.1983   needed for p_0 < q_0: > 2/(n-1) = 0.1429   gap
+n=20  alpha <= 17.7947   n-2-alpha = 0.2053   needed for p_0 < q_0: > 2/(n-1) = 0.1053   gap
+n=31  alpha <= 28.7851   n-2-alpha = 0.2149   needed for p_0 < q_0: > 2/(n-1) = 0.0667   gap

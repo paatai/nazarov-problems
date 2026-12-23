@@ -1,0 +1,12 @@
+k= 1  b/b_crit=0.5  tan(b)*mu_k=0.929 : N at large scales - mu_k = -0.6780 (exact -0.6931), sup N - mu_k = -0.4151 (limit at 0: -0.4159)  crossing: False
+k= 1  b/b_crit=0.9  tan(b)*mu_k=1.766 : N at large scales - mu_k = -0.6619 (exact -0.6931), sup N - mu_k = -0.0954 (limit at 0: -0.0990)  crossing: False
+k= 1  b/b_crit=1.1  tan(b)*mu_k=2.251 : N at large scales - mu_k = -0.6518 (exact -0.6931), sup N - mu_k = +0.1157 (limit at 0: +0.1094)  crossing: True
+k= 4  b/b_crit=0.5  tan(b)*mu_k=0.667 : N at large scales - mu_k = -0.6843 (exact -0.6931), sup N - mu_k = -0.3654 (limit at 0: -0.3670)  crossing: False
+k= 4  b/b_crit=0.9  tan(b)*mu_k=1.208 : N at large scales - mu_k = -0.6766 (exact -0.6931), sup N - mu_k = -0.0712 (limit at 0: -0.0770)  crossing: False
+k= 4  b/b_crit=1.1  tan(b)*mu_k=1.482 : N at large scales - mu_k = -0.6726 (exact -0.6931), sup N - mu_k = +0.0882 (limit at 0: +0.0790)  crossing: True
+k=16  b/b_crit=0.5  tan(b)*mu_k=0.577 : N at large scales - mu_k = -0.6853 (exact -0.6931), sup N - mu_k = -0.3501 (limit at 0: -0.3519)  crossing: False
+k=16  b/b_crit=0.9  tan(b)*mu_k=1.040 : N at large scales - mu_k = -0.6789 (exact -0.6931), sup N - mu_k = -0.0646 (limit at 0: -0.0713)  crossing: False
+k=16  b/b_crit=1.1  tan(b)*mu_k=1.271 : N at large scales - mu_k = -0.6757 (exact -0.6931), sup N - mu_k = +0.0818 (limit at 0: +0.0717)  crossing: True
+k=48  b/b_crit=0.5  tan(b)*mu_k=0.556 : N at large scales - mu_k = -0.6855 (exact -0.6931), sup N - mu_k = -0.3464 (limit at 0: -0.3484)  crossing: False
+k=48  b/b_crit=0.9  tan(b)*mu_k=1.000 : N at large scales - mu_k = -0.6794 (exact -0.6931), sup N - mu_k = -0.0633 (limit at 0: -0.0700)  crossing: False
+k=48  b/b_crit=1.1  tan(b)*mu_k=1.222 : N at large scales - mu_k = -0.6763 (exact -0.6931), sup N - mu_k = +0.0801 (limit at 0: +0.0701)  crossing: True

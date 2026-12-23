@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+Output of soft_layer_2d.py
+
+recursion and sections disagree at 0 of 200000 points;  sections with 0 < a < 1: 0
+N =   32: int |hat 1_W| over [-N/2,N/2]^2 =  11.453 <= mean of the norms =  16.464;  least norm  16.212, divided by ln^2 N: 1.350
+N =   64: int |hat 1_W| over [-N/2,N/2]^2 =  15.297 <= mean of the norms =  23.766;  least norm  23.335, divided by ln^2 N: 1.349
+N =  128: int |hat 1_W| over [-N/2,N/2]^2 =  20.894 <= mean of the norms =  34.810;  least norm  34.605, divided by ln^2 N: 1.470
+N =  256: int |hat 1_W| over [-N/2,N/2]^2 =  31.647 <= mean of the norms =  50.525;  least norm  50.204, divided by ln^2 N: 1.633

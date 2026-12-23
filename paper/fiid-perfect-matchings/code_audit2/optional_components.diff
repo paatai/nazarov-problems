@@ -1,0 +1,13 @@
+--- a/main.tex
++++ b/main.tex
+@@ -426,6 +426,10 @@
+ Let $\eps\in(0,1)$. Let $\delta=\eps/24$, let $k$ and $R$ be as in Proposition~\ref{prop:correction2}, and let $\nu$ be the number from Lemma~\ref{lem:exceptional} for $\kappa=\eps/16$. Let $M$ be a Borel matching with $\mu(U(M))\le\nu$, and let $\eta>0$. For the function $z$ from Proposition~\ref{prop:correction2} the number $\beta$ in Proposition~\ref{prop:rounding} is at most $3\delta+2\eps/16=\eps/4$, because the sums in (iii$'$) are at most $2$ for all $x$. So, as in the proof of Proposition~\ref{prop:stability}, there is a Borel matching $M'$ with $\mu(U(M'))\le\eta$ that differs from $M$ on a set of measure at most $\eps$. By (a) and (b), the function $w$ satisfies (i) and (ii). So the proof of Theorem~\ref{thm:transitive} applies, with $w$ in place of the constant $1/d$ in the first step.
+ \end{proof}
+ 
++\begin{remark}\label{rem:components}
++In Theorem~\ref{thm:general} the numbers $c$ and $L$ may depend on the component. More precisely, let $w$ be a Borel function on the edges of $\cG$ with values in $(0,1]$ such that almost every component has the property (a) and, for some $c\in(0,1)$ and $L\in\N$ with $w\ge c$ on its edges, the properties (b) and (c). For $n\ge2$ let $X_n$ be the union of the components for which one can take $c=1/n$ and $L=n$. These sets are Borel, because the finite subsets of the components can be listed by countably many Borel maps. They increase with $n$, and their union has full measure. So it is enough to apply the theorem to the restrictions of $\cG$ to those of the sets $X_2$ and $X_n\sm X_{n-1}$, $n\ge3$, that have positive measure.
++\end{remark}
++
+ \begin{remark}\label{rem:varying}
+ The components need not be isomorphic to one fixed graph. Let $\cG$ be a hyperfinite graphing whose components are almost surely one-ended and vertex-transitive. Then $\cG$ has a measurable perfect matching. Indeed, the degree $d$ of a component, the length $L$ of its shortest odd cycle ($L=\infty$ if the component is bipartite), and the alternative in Lemma~\ref{lem:cuts}(b) that holds for it are Borel functions on $X$ that are constant on the components and take countably many values. So we may assume that they are constant. If $L=\infty$, we use \cite[Corollary~1.2]{BKS}. If $L<\infty$ and the second alternative holds, then the edges that are not contained in a clique with $d$ vertices form a measurable perfect matching. Otherwise we apply Theorem~\ref{thm:general} with $w=c=1/d$.
+ \end{remark}

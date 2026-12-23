@@ -1,0 +1,9 @@
+# Curated by Paata Ivanisvili
+# test_rounding.cpp, test_rounding.py: violations of the enclosures of verify4.cpp (must be 0); certificates of parts A4 (n = 9, 10, 11) and A3 (n = 5, 7, 8)
+n=9: powers -24..46: 28000 intervals, largest relative width at points 1.2e-14; nu_l: 115 values up to l=70000; (P): 2712 boxes, 8136 exact evaluations with gradients; smallest (bound - exact value) at points 5.5e-18; violations: 0
+n=10: powers -24..46: 28000 intervals, largest relative width at points 1.1e-14; nu_l: 115 values up to l=70000; (P): 1356 boxes, 4068 exact evaluations with gradients; smallest (bound - exact value) at points 7.4e-17; violations: 0
+n=11: powers -24..46: 28000 intervals, largest relative width at points 1.2e-14; nu_l: 115 values up to l=70000; (P): 1368 boxes, 4104 exact evaluations with gradients; smallest (bound - exact value) at points 4.3e-17; violations: 0
+n=5: powers -24..46: 28000 intervals, largest relative width at points 1.1e-14; nu_l: 115 values up to l=70000; (P): 900 boxes, 2700 exact evaluations with gradients; smallest (bound - exact value) at points 3.0e-17; violations: 0
+n=7: powers -24..46: 28000 intervals, largest relative width at points 1.2e-14; nu_l: 115 values up to l=70000; (P): 912 boxes, 2736 exact evaluations with gradients; smallest (bound - exact value) at points 1.6e-17; violations: 0
+n=8: powers -24..46: 28000 intervals, largest relative width at points 1.1e-14; nu_l: 115 values up to l=70000; (P): 1224 boxes, 3672 exact evaluations with gradients; smallest (bound - exact value) at points 5.3e-18; violations: 0
+control: the same test of the n = 10 certificates (226 boxes) with rounding to nearest in verify4.cpp gives 120190 violations

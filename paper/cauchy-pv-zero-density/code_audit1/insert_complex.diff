@@ -1,0 +1,175 @@
+--- a/main.tex
++++ b/main.tex
+@@ -41,7 +41,7 @@
+ \keywords{Cauchy transform, principal value, rectifiability, linear density, logarithmic potential, subharmonic function, critical measure, $S$-property}
+ 
+ \begin{abstract}
+-We study finite positive Borel measures $\mu$ in the plane whose Cauchy transform, understood in the principal value sense, vanishes $\mu$-almost everywhere. We prove that, for every finite positive measure $\mu$ and every function $h$ holomorphic in an open set, the points at which $\mu$ has zero linear density and the principal value exists and equals $h$ form a set of $\mu$-measure zero. No growth, curvature or maximal function hypothesis is needed. Together with a theorem of Tolsa this implies that a finite positive measure without atoms whose principal-value Cauchy transform vanishes almost everywhere is carried by countably many rectifiable curves and is absolutely continuous with respect to arc length. In particular, such a measure is zero if it is purely unrectifiable. We reformulate the condition in terms of the one-sided gradients of the logarithmic potential, which have to be opposite at almost every point, and we extend the results to complex measures that are locally the product of a positive measure and a zero-free holomorphic function. For complex measures without atoms whose maximal Cauchy transform is, off a finite set, locally integrable with respect to the measure, we show that the principal value vanishes almost everywhere if and only if the square of the Cauchy transform is a rational function that has at most simple poles, all in the finite set, and vanishes to second order at infinity. The main tool is a lower bound for the integral of $\log|\nabla W|$ with respect to the Riesz measure of a smooth subharmonic function $W$ of logarithmic growth. It is related to formulas used by Carleson and by Jones and Wolff in the study of harmonic measure. A full characterization of these measures is not known, even in the positive case.
++We study finite positive Borel measures $\mu$ in the plane whose Cauchy transform, understood in the principal value sense, vanishes $\mu$-almost everywhere. We prove that, for every finite positive measure $\mu$ and every function $h$ holomorphic in an open set, the points at which $\mu$ has zero linear density and the principal value exists and equals $h$ form a set of $\mu$-measure zero. No growth, curvature or maximal function hypothesis is needed. Together with a theorem of Tolsa this implies that a finite positive measure without atoms whose principal-value Cauchy transform vanishes almost everywhere is carried by countably many rectifiable curves and is absolutely continuous with respect to arc length. In particular, such a measure is zero if it is purely unrectifiable. We reformulate the condition in terms of the one-sided gradients of the logarithmic potential, which have to be opposite at almost every point. By a duality argument we show that the statement on points of zero linear density holds for all finite complex measures. The statement on rectifiable curves holds for complex measures whose upper linear density is finite almost everywhere, and for those that are locally the product of a positive measure and a zero-free holomorphic function. For complex measures without atoms whose maximal Cauchy transform is, off a finite set, locally integrable with respect to the measure, we show that the principal value vanishes almost everywhere if and only if the square of the Cauchy transform is a rational function that has at most simple poles, all in the finite set, and vanishes to second order at infinity. The main tool is a lower bound for the integral of $\log|\nabla W|$ with respect to the Riesz measure of a smooth subharmonic function $W$ of logarithmic growth. It is related to formulas used by Carleson and by Jones and Wolff in the study of harmonic measure. A full characterization of these measures is not known, even in the positive case.
+ \end{abstract}
+ 
+ \maketitle
+@@ -68,7 +68,7 @@
+ \end{equation}
+ satisfies $C(\omega_0)=0$ on $(-1,1)$. More generally, let $E\subset\R$ be a compact set of positive length and let $\omega$ be the harmonic measure of $\C\setminus E$ with pole at infinity; if $\omega$ is absolutely continuous with respect to length, then $C(\omega)=0$ $\omega$-almost everywhere \cite[Theorem~5.4]{MPV}. In \cite{MPV,MFR} the measures without atoms that satisfy $C(\nu)=0$ $|\nu|$-almost everywhere are called reflectionless. This word has a different meaning in \cite{JN1,JN2}, where $\omega_0$ is not reflectionless \cite[Remark~10.3]{JN2}. We shall not use it.
+ 
+-This paper contains a partial answer. We show that the positive solutions without atoms live on rectifiable curves, and we describe the complex solutions under additional hypotheses. A full characterization is not known; see Section~\ref{s:remarks}.
++This paper contains a partial answer. We show that no solution charges the set of its points of zero linear density and that the positive solutions without atoms live on rectifiable curves. We also describe the complex solutions under additional hypotheses. A full characterization is not known; see Section~\ref{s:remarks}.
+ 
+ \subsection{Positive measures}\label{ss:positive}
+ Unless we call it complex, a measure is a finite positive Borel measure on $\C$. A measure $\mu$ has \emph{zero linear density} at $z$ if $\mu(B(z,r))/r\to0$ as $r\to0$. We write $\cH$ for the one-dimensional Hausdorff measure. A rectifiable curve is a curve of finite length. Our first result is the following.
+@@ -77,7 +77,7 @@
+ Let $\mu$ be a finite positive Borel measure on $\C$, let $\Omega\subset\C$ be open, and let $h$ be holomorphic in $\Omega$. Then the set of all points $z\in\Omega$ such that $\mu$ has zero linear density at $z$, $C(\mu)(z)$ exists and $C(\mu)(z)=h(z)$ has $\mu$-measure zero.
+ \end{theorem}
+ 
+-The main case is $h=0$, $\Omega=\C$. The statement concerns a part of $\mu$, and nothing is assumed about $\mu$ at the other points. The hypothesis on the density cannot be dropped, as \eqref{eq:arcsine} shows, and ``holomorphic'' cannot be replaced by ``real-analytic'' (Section~\ref{ss:sharp}). For the part of $\mu$ that is absolutely continuous with respect to area, Theorem~\ref{thm:zero} with $h=0$ is known, even for complex measures; see \cite[Theorem~1]{TV}, \cite[Corollary~4.4]{MPV} and, for functions on $\R^N$ whose Laplacian is a measure, \cite[Theorem~1.1]{APR}. What Theorem~\ref{thm:zero} adds is the singular part of a positive measure.
++The main case is $h=0$, $\Omega=\C$. The statement concerns a part of $\mu$, and nothing is assumed about $\mu$ at the other points. The hypothesis on the density cannot be dropped, as \eqref{eq:arcsine} shows, and ``holomorphic'' cannot be replaced by ``real-analytic'' (Section~\ref{ss:sharp}). For the part of $\mu$ that is absolutely continuous with respect to area, Theorem~\ref{thm:zero} with $h=0$ is known, even for complex measures; see \cite[Theorem~1]{TV}, \cite[Corollary~4.4]{MPV} and, for functions on $\R^N$ whose Laplacian is a measure, \cite[Theorem~1.1]{APR}. What Theorem~\ref{thm:zero} adds is the singular part of a positive measure. In Section~\ref{s:complexm} we extend Theorem~\ref{thm:zero} to all finite complex measures (Theorem~\ref{thm:zeroC}).
+ 
+ \begin{theorem}\label{thm:struct}
+ Let $\mu$ be a finite positive Borel measure on $\C$ without atoms such that $C(\mu)(z)$ exists for $\mu$-almost every $z$ and $C(\mu)$ takes only countably many values $\mu$-almost everywhere. This holds in particular if $C(\mu)=0$ $\mu$-almost everywhere. Then there are rectifiable curves $\Gamma_1,\Gamma_2,\dots$ and functions $0\le g_i\in L^1(\cH|_{\Gamma_i})$ such that
+@@ -126,9 +126,9 @@
+ Let $\nu$ be a finite complex Borel measure on $\C$ without atoms. Suppose that every point of $\C$ is the centre of an open disc $D$ such that $\nu=h\mu$ on $D$, where $\mu$ is a finite positive Borel measure on $D$ and $h$ is holomorphic and zero-free in a neighbourhood of the closure of $D$. If $C(\nu)(z)$ exists and equals $0$ for $|\nu|$-almost every $z$, then there are rectifiable curves $\Gamma_i$ and functions $0\le g_i\in L^1(\cH|_{\Gamma_i})$ such that $|\nu|=\sum_ig_i\,\cH|_{\Gamma_i}$. If, in addition, $|\nu|$ has zero linear density at $|\nu|$-almost every point, then $\nu=0$.
+ \end{theorem}
+ 
+-The hypothesis holds, for instance, for finite sums $\nu=\sum_kc_k\mu_k$ with $c_k\in\C\setminus\{0\}$ and positive measures $\mu_k$ carried by pairwise disjoint compact sets.
++The hypothesis holds, for instance, for finite sums $\nu=\sum_kc_k\mu_k$ with $c_k\in\C\setminus\{0\}$ and positive measures $\mu_k$ carried by pairwise disjoint compact sets. By Theorem~\ref{thm:zeroC} the last assertion of Theorem~\ref{thm:phase} holds for all finite complex measures. The first assertion also holds, without a hypothesis on the phase, if the upper linear density of $|\nu|$ is finite $|\nu|$-almost everywhere (Theorem~\ref{thm:structC}).
+ 
+-The last theorem is independent of the previous ones. It describes all solutions, complex measures included, for which the maximal function $C_*\nu$ is locally $|\nu|$-integrable off a finite set. For a segment $[a_1,a_2]\subset\C$, $a_1\ne a_2$, the arcsine measure of $[a_1,a_2]$ is the image of $\omega_0$ under the affine map that sends $-1$ to $a_1$ and $1$ to $a_2$.
++The next theorem is independent of the previous ones. It describes all solutions, complex measures included, for which the maximal function $C_*\nu$ is locally $|\nu|$-integrable off a finite set. For a segment $[a_1,a_2]\subset\C$, $a_1\ne a_2$, the arcsine measure of $[a_1,a_2]$ is the image of $\omega_0$ under the affine map that sends $-1$ to $a_1$ and $1$ to $a_2$.
+ 
+ \begin{theorem}\label{thm:finite}
+ Let $\nu$ be a finite complex Borel measure on $\C$ without atoms, let $F=\{a_1,\dots,a_n\}$ be a set of $n\ge0$ distinct points, and let $Q(z)=\prod_{k=1}^n(z-a_k)$. The following are equivalent.
+@@ -167,9 +167,9 @@
+ 
+ Theorem~\ref{thm:struct} has the following predecessors. Mattila \cite{Ma1} proved that $\mu$ is concentrated on countably many rectifiable curves if $C(\mu)$ exists and $\liminf_{r\to0}\mu(B(z,r))/r>0$ for $\mu$-almost every $z$. Jones and Poltoratski \cite[Corollary~1.5]{JP} proved that in this case $\mu$ is the sum of a discrete measure and a measure that is absolutely continuous with respect to arc length. Tolsa \cite{To1,To2} removed the density assumption, at the price of a part with zero linear density. If the upper linear density is positive $\mu$-almost everywhere, then the conclusion of Theorem~\ref{thm:struct} is contained in \cite[Corollary~1.2]{To2}, whatever the values of $C(\mu)$ are.
+ 
+-As far as we know, the following is new: the lower bound \eqref{eq:introentropy} for arbitrary smooth subharmonic functions of logarithmic growth, Theorem~\ref{thm:zero} for the singular part of $\mu$, Theorem~\ref{thm:struct} without a density hypothesis, and the consequences of these results in Theorems~\ref{thm:grad} and~\ref{thm:phase}. In Theorem~\ref{thm:finite} the new points are, as far as we know, the equivalence of (i) and (ii) for complex measures and the bound (a).
++As far as we know, the following is new: the lower bound \eqref{eq:introentropy} for arbitrary smooth subharmonic functions of logarithmic growth, Theorem~\ref{thm:zero} for the singular part of $\mu$, Theorem~\ref{thm:struct} without a density hypothesis, and the consequences of these results in Theorems~\ref{thm:grad} and~\ref{thm:phase} and in Section~\ref{s:complexm}. In Theorem~\ref{thm:finite} the new points are, as far as we know, the equivalence of (i) and (ii) for complex measures and the bound (a).
+ 
+-Section~\ref{s:prelim} contains notation and elementary formulas. The inequality \eqref{eq:introentropy} is proved in Section~\ref{s:entropy}, the estimate for the smeared measures in Section~\ref{s:smear}, and Theorem~\ref{thm:zero} in Section~\ref{s:zero}. Theorems~\ref{thm:struct}--\ref{thm:finite} are proved in Sections~\ref{s:struct}--\ref{s:finite}. Section~\ref{s:remarks} contains remarks on sharpness, on complex measures and on open questions.
++Section~\ref{s:prelim} contains notation and elementary formulas. The inequality \eqref{eq:introentropy} is proved in Section~\ref{s:entropy}, the estimate for the smeared measures in Section~\ref{s:smear}, and Theorem~\ref{thm:zero} in Section~\ref{s:zero}. Theorems~\ref{thm:struct}--\ref{thm:finite} are proved in Sections~\ref{s:struct}--\ref{s:finite}. Section~\ref{s:complexm} treats general complex measures. Section~\ref{s:remarks} contains remarks on sharpness and on open questions.
+ 
+ \section{Preliminaries}\label{s:prelim}
+ 
+@@ -665,56 +665,79 @@
+ Let $\nu\ge0$ be as in (d). By \cite[Lemma~5.5]{MFR} the support of $\nu$ is a union of analytic arcs, which are trajectories of the quadratic differential $-(P/Q)\,dz^2$, and it has finitely many connected components. For complex measures there are many more solutions, already for $n=2$. Let $s$ be the branch of $((z-a_1)(z-a_2))^{-1/2}$ in $\C\setminus[a_1,a_2]$ and let $G$ be a Jordan domain with rectifiable boundary that contains $[a_1,a_2]$. Then the square of $s'=s(1-2\cdot\one_G)$ is $1/Q$, and $\dbar s'$ is a finite measure, because $s$ is smooth near $\partial G$ and $\cH(\partial G)<\infty$. So $\pi^{-1}\dbar s'$ is a solution by Theorem~\ref{thm:finite}.
+ \end{remark}
+ 
+-\section{Remarks and open questions}\label{s:remarks}
++\section{Complex measures}\label{s:complexm}
+ 
+-\subsection{The hypotheses of Theorem~\ref{thm:zero}}\label{ss:sharp}
+-\emph{The density.} The arcsine measure $\omega_0$ in \eqref{eq:arcsine} shows that the hypothesis of zero linear density cannot be dropped. For $z\in\C\setminus[-1,1]$ we have $\cC\omega_0(z)=(z^2-1)^{-1/2}$, with the branch that behaves like $1/z$ at infinity. Its boundary values at $x\in(-1,1)$ from the upper and from the lower half-plane are $-i(1-x^2)^{-1/2}$ and $i(1-x^2)^{-1/2}$. By \eqref{eq:circ}, for almost every small $\eps$, and by continuity for every small $\eps$, $C_\eps\omega_0(x)$ is the mean of $\cC\omega_0$ over the circle $|z-x|=\eps$. So $C(\omega_0)(x)=0$ for every $x\in(-1,1)$. The linear density of $\omega_0$ at $x$ is $\lim_{r\to0}\omega_0(B(x,r))/r=2\pi^{-1}(1-x^2)^{-1/2}>0$.
++We now remove the positivity assumption from Theorem~\ref{thm:zero}.
+ 
+-\emph{The right-hand side.} In Theorem~\ref{thm:zero} ``holomorphic'' cannot be replaced by ``real-analytic''. Let $\mu$ be the restriction of $A$ to the unit disc. Then $C(\mu)(z)=\pi\bar z$ for every $z$ in the disc, and $\mu$ has zero linear density everywhere.
++\begin{theorem}\label{thm:zeroC}
++Let $\nu$ be a finite complex Borel measure on $\C$, let $\Omega\subset\C$ be open, and let $h$ be holomorphic in $\Omega$. Then the set of all points $z\in\Omega$ such that $|\nu|$ has zero linear density at $z$, $C(\nu)(z)$ exists and $C(\nu)(z)=h(z)$ has $|\nu|$-measure zero.
++\end{theorem}
+ 
+-\emph{A weaker density hypothesis.} If one uses Theorem~\ref{thm:tolsa}, then ``zero linear density at $z$'' can be replaced in Theorem~\ref{thm:zero} by the condition $\liminf_{r\to0}\mu(B(z,r))/r=0$. Indeed, let $X$, $\mu_d$, $\mu_r$ and $\mu_0$ be as in Theorem~\ref{thm:tolsa}. The points of $\supp\mu$ at which $C(\mu)$ exists belong to $X$. By the proof of Lemma~\ref{lem:tolsa}, $\mu$ has zero linear density at $\mu_0$-almost every point. The lower density of $\mu$ is infinite at the atoms and is at least that of $\mu_r$, which is positive $\mu_r$-almost everywhere. So at $\mu$-almost every point of $X$ with $\liminf_{r\to0}\mu(B(z,r))/r=0$ the measure $\mu$ has zero linear density.
++In particular, $\nu=0$ if $|\nu|$ has zero linear density and $C(\nu)$ exists $|\nu|$-almost everywhere, and $C(\nu)$ takes only countably many values $|\nu|$-almost everywhere. The main step is a localized form of the theorem of Rad\'o \cite{Ra}, which says that a continuous function is holomorphic if it is holomorphic off its zero set.
+ 
+-\emph{The quantitative form.} Let $\nu$ be a positive measure with a smooth density, supported in a fixed disc and with a fixed mass. By \eqref{eq:quant}, the Cauchy transform of $\nu$ can be small on a set of fixed $\nu$-measure only if it is very large on some other part of the support of $\nu$.
++\begin{theorem}\label{thm:rado}
++Let $f$ be a continuous complex function on an open set $\Omega\subset\C$ such that $\dbar f=\pi\nu$ with a complex measure $\nu$ of locally finite variation in $\Omega$. Then $|\nu|(\{f=0\})=0$.
++\end{theorem}
+ 
+-\subsection{Complex measures}
+-Theorem~\ref{thm:zero} is stated and proved here for positive measures; Theorem~\ref{thm:phase} extends it to complex measures with a locally holomorphic phase. The argument of Section~\ref{s:zero} does not apply to general complex measures, and not even to real measures of variable sign: the potential then has local maxima, the components of the sets $\{W>t\}$ enter the computation in Section~\ref{s:entropy} with the opposite sign, and we get no lower bound. The smearing of Section~\ref{s:smear}, however, works for complex measures. With $\delta=0$ it reduces the analogue of Theorem~\ref{thm:zero} with $h=0$ to measures with a continuous Cauchy transform.
++If $\nu$ is carried by $\{f=0\}$, then $f$ is holomorphic off this closed set, and $\nu=0$ by Rad\'o's theorem. For real $\nu$ this also follows from the theorem of Kr\'al \cite{Kr} that a real $C^1$ function is harmonic if it is harmonic off its critical set, applied to local potentials $U$ with $2\partial U=f$; see \cite{GS} for subharmonic functions. In Theorem~\ref{thm:rado} only a part of $\nu$ is assumed to live on $\{f=0\}$. It is not enough to assume that the real part of $\dbar f$ is a measure \cite[Example~1.1]{APR}. We deduce the theorem from Theorem~\ref{thm:zero}, for positive measures and general $h$, by a duality argument. Duality is a standard tool in the theory of analytic capacity; see the survey \cite{Kh}.
+ 
+-\begin{proposition}\label{prop:rado}
+-The following two statements are equivalent.
+-\begin{enumerate}
+-\item[(A)] For every finite complex Borel measure $\nu$ on $\C$, the set of all points $z$ such that $|\nu|$ has zero linear density at $z$ and $C(\nu)(z)$ exists and equals $0$ is a $|\nu|$-null set.
+-\item[(B)] For every finite complex Borel measure $\nu$ on $\C$ such that $\cC\nu$ coincides $A$-almost everywhere with a continuous function $f$ on $\C$, $|\nu|(\{f=0\})=0$.
+-\end{enumerate}
+-\end{proposition}
++\begin{lemma}\label{lem:dual}
++Let $E\subset\C$ be compact, let $V\supset E$ be open and bounded, and let $\beta\ge0$ be a bounded Borel function on $V$. Suppose that $\mu(E)=0$ for every positive Radon measure $\mu$ on an open set $D$ with $E\subset D\subset V$ for which there is a measurable function $G$ on $D$ with $|G|\le\beta$ and $\dbar G=\pi\mu$. Let $\nu$ be a finite complex measure on $V$, and let $f$ be a measurable function with $\dbar f=\pi\nu$ in $V$, $|f|\le\beta$ $A$-almost everywhere in $V$ and $f=0$ $A$-almost everywhere on $E$. Then $|\nu|(E)=0$.
++\end{lemma}
+ 
+ \begin{proof}
+-(A)$\Rightarrow$(B). Let $\nu$ and $f$ be as in (B). It suffices to show that $|\nu|$ has zero linear density and $C(\nu)(z)=f(z)$ at $|\nu|$-almost every $z$. By \eqref{eq:gauss}, for every $z$ and almost every $\eps>0$,
++For an open set $D$ with $E\subset D\subset V$ let $\mathcal P(D)$ be the nonempty convex set of all complex functions $\psi\in C_c^\infty(D)$ with $\re\psi\ge0$ in $D$ and $\re\psi\ge1$ on $E$. We claim that
++\begin{equation}\label{eq:inf}
++\inf_{\psi\in\mathcal P(D)}\int_D\beta\,|\dbar\psi|\,dA=0 .
++\end{equation}
++Suppose that the infimum is $\alpha>0$. Then the convex set $\{\beta\,\dbar\psi:\psi\in\mathcal P(D)\}$ does not meet the open ball of radius $\alpha$ about $0$ in $L^1(D)$. By the Hahn--Banach theorem for the real Banach space $L^1(D)$ there is $g\in L^\infty(D)$ with $\|g\|_\infty=1$ and $-\re\int_Dg\beta\,\dbar\psi\,dA\ge\alpha$ for all $\psi\in\mathcal P(D)$. So the distribution $T=\dbar(g\beta)$ satisfies $\re T(\psi)\ge\alpha$ for $\psi\in\mathcal P(D)$. If $\psi_0\in C_c^\infty(D)$ and $\re\psi_0\ge0$, then $\psi+t\psi_0\in\mathcal P(D)$ for $\psi\in\mathcal P(D)$ and $t>0$, and therefore $\re T(\psi_0)\ge0$. For $\psi_0=\pm i\eta$ with real $\eta$ this shows that $T(\eta)$ is real, and for $\psi_0=\eta\ge0$ it shows that $T(\eta)\ge0$. So $T=\pi\mu$ with a positive Radon measure $\mu$ on $D$, and $\mu(E)=0$ by the hypothesis with $G=g\beta$. But $\pi\int\eta\,d\mu\ge\alpha$ for all $\eta\in C_c^\infty(D)$ with $0\le\eta\le1$ and $\eta=1$ on $E$, and hence $\pi\mu(E)\ge\alpha$. This contradiction proves \eqref{eq:inf}.
++
++For large $j$ the set $D_j=\{\dist(\cdot,E)<1/j\}$ is contained in $V$. By \eqref{eq:inf} there is $\psi_j\in\mathcal P(D_j)$ with $\int_{D_j}\beta\,|\dbar\psi_j|\,dA\le j^{-2}$. The function $\theta_j(w)=jw/(1+jw)$ is holomorphic for $\re w>-1/j$, and $\theta_j(0)=0$. For $\re w\ge0$ we have $|\theta_j(w)|\le1$, $|\theta_j'(w)|=j\,|1+jw|^{-2}\le j$ and $|1-\theta_j(w)|=|1+jw|^{-1}\le(1+j\re w)^{-1}$. So $\chi_j=\theta_j\circ\psi_j$ is in $C_c^\infty(D_j)$, $|\chi_j|\le1$, $\chi_j\to\one_E$ pointwise, and $\int\beta\,|\dbar\chi_j|\,dA\le1/j$ because $\dbar\chi_j=\theta_j'(\psi_j)\,\dbar\psi_j$. We test $\dbar f=\pi\nu$ with $\varphi\chi_j$, where $\varphi\in C_c^\infty(\C)$:
+ \[
+-|\nu(B(z,\eps))|=\Bigl|\frac\eps{2\pi}\int_0^{2\pi}\bigl(f(z+\eps e^{i\theta})-f(z)\bigr)e^{i\theta}\,d\theta\Bigr|\le\eps\max_{|\zeta-z|=\eps}|f(\zeta)-f(z)| .
++\pi\int\varphi\chi_j\,d\nu=-\int f\varphi\,\dbar\chi_j\,dA-\int f\chi_j\,\dbar\varphi\,dA .
+ \]
+-For $|\nu|$-almost every $z$ we have $|\nu|(B(z,\eps))\le2|\nu(B(z,\eps))|$ for small $\eps$, by the last statement in Section~\ref{ss:diff}. So $|\nu|(B(z,\eps))=o(\eps)$ as $\eps\to0$ outside a set of radii of measure zero, and then for all $\eps$, since $|\nu|(B(z,\eps))$ is monotone in $\eps$. Let $z$ be such a point. By \eqref{eq:circ}, $C_\eps\nu(z)\to f(z)$ as $\eps\to0$ outside a set of measure zero. For every $t>0$ there is $\eps\in(t,2t)$ outside this set, and $|C_t\nu(z)-C_\eps\nu(z)|\le|\nu|(B(z,2t))/t\to0$. So $C(\nu)(z)=f(z)$.
++As $j\to\infty$, the left side tends to $\pi\int_E\varphi\,d\nu$, the first integral on the right is at most $\sup|\varphi|/j$ in absolute value, and the second one tends to $\int_Ef\,\dbar\varphi\,dA=0$. So $\nu|_E=0$.
++\end{proof}
+ 
+-(B)$\Rightarrow$(A). Suppose that (A) fails for $\nu$. As in Section~\ref{s:zero} there is a compact set $K$ with $|\nu|(K)>0$ such that $\sup_{e\in K}\sup_{0<t\le r}(|C_t\nu(e)|+\Theta(e,t))\to0$ as $r\to0$. Then \eqref{eq:SK} holds. We use the notation of Section~\ref{s:smear} with $\delta=0$, so that $\Phi=\frac12d$, and put
+-\[
++\begin{proof}[Proof of Theorem~\ref{thm:rado}]
++It suffices to show that $|\nu|(E)=0$ for every compact set $E\subset\{f=0\}$. Let $V\supset E$ be open and bounded with closure in $\Omega$. We apply Lemma~\ref{lem:dual} with $\beta=|f|$. Let $D$, $G$ and $\mu$ be as in the lemma, let $D'\supset E$ be open with compact closure in $D$, and regard $\mu'=\mu|_{D'}$ as a finite measure on $\C$. By \eqref{eq:dbar}, $\cC\mu'-G$ is annihilated by $\dbar$ in $D'$. So $\cC\mu'=G+H$ $A$-almost everywhere in $D'$ with a holomorphic function $H$ in $D'$. Let $e\in E$ and $m(r)=\max_{B(e,r)}|f|$; then $m(r)\to0$ as $r\to0$. As $\int_0^{2\pi}H(e+\eps e^{i\theta})e^{i\theta}\,d\theta=0$, \eqref{eq:gauss} gives $\mu'(B(e,\eps))\le\eps\,m(\eps)$ for almost every small $\eps$, and hence $\mu'(B(e,r))\le2r\,m(2r)$ for every small $r$. By \eqref{eq:disc} and the mean value property of $H$, $|C_r\mu'(e)-H(e)|\le m(r)+\mu'(B(e,r))/r\to0$. So $\mu'$ has zero linear density at every $e\in E$, and $C(\mu')(e)=H(e)$. By Theorem~\ref{thm:zero}, with $D'$ and $H$ in place of $\Omega$ and $h$, $\mu(E)=\mu'(E)=0$.
++\end{proof}
++
++\begin{proof}[Proof of Theorem~\ref{thm:zeroC}]
++Suppose that the set in question has positive $|\nu|$-measure. As in Section~\ref{s:zero} we may assume that $h$ is holomorphic in a neighbourhood of $B(0,4)$ and that there is a compact subset $K\subset B(0,1)$ of this set with $|\nu|(K)>0$ and $\sup_{e\in K}\sup_{0<t\le r}(|C_t\nu(e)-h(e)|+\Theta(e,t))\to0$ as $r\to0$. Then \eqref{eq:SK} holds. We use the notation of Section~\ref{s:smear} with $\delta=0$, so that $\Phi=\frac12d$, and put
++\begin{equation}\label{eq:nu0}
+ \nu_0=\nu|_K+\rho_0\,dA,\qquad\rho_0(z)=\int_{\C\setminus K}\psi_{\Phi(w)}(z-w)\,d\nu(w).
+-\]
++\end{equation}
+ By Fubini's theorem $\int|\rho_0|\,dA\le|\nu|(\C)$, so $\nu_0$ is a finite complex measure. If $z\in K$ and $w\notin K$, then $|z-w|\ge d(w)>\Phi(w)$. So $\rho_0=0$ on $K$, and $\nu_0|_K=\nu|_K$.
+ 
+-Let $z\notin K$. We have $\int\psi_s(\zeta-w)|z-\zeta|^{-1}dA(\zeta)\le c/\max(s,|z-w|)$. So by the first part of \eqref{eq:kbound} and Fubini's theorem the integral defining $\cC\nu_0(z)$ converges absolutely, and
+-\[
+-\cC\nu_0(z)=f(z):=\int k_{\Phi(w)}(z-w)\,d\nu(w)\qquad(z\in\C\setminus K).
+-\]
+-For fixed $w$ the function $z\mapsto k_{\Phi(w)}(z-w)$ is continuous on $\C\setminus K$. By the second part of \eqref{eq:kbound} and dominated convergence, $f$ is continuous on $\C\setminus K$. By \eqref{eq:smallrho} with $\rho=d(z)$ and by the choice of $K$, $f(z)\to0$ as $d(z)\to0$. So $f$ becomes a continuous function on $\C$ if we put $f=0$ on $K$.
++Let $f(z)=\int k_{\Phi(w)}(z-w)\,d\nu(w)$ for $z\notin K$. As $\int\psi_s(\zeta-w)|z-\zeta|^{-1}dA(\zeta)\le c/\max(s,|z-w|)$, the first part of \eqref{eq:kbound} and Fubini's theorem give $\cC\nu_0=f$ on $\C\setminus K$. For fixed $w$ the function $z\mapsto k_{\Phi(w)}(z-w)$ is continuous on $\C\setminus K$; by the second part of \eqref{eq:kbound} and dominated convergence, so is $f$. By \eqref{eq:smallrho} with $\rho=d(z)$ and by the choice of $K$, $f(z)-h(e)\to0$ as $d(z)\to0$, uniformly for all $e\in K$ with $|z-e|=d(z)$. So $f$ becomes a continuous function on $\C$ if we put $f=h$ on $K$. By \eqref{eq:L1}, $\int|e-w|^{-1}d|\nu|(w)<\infty$ for $A$-almost every $e\in K$. For such $e$ we have $k_{\Phi(w)}(e-w)=1/(e-w)$ if $w\notin K$, by \eqref{eq:ks}, and Fubini's theorem gives $\cC\nu_0(e)=\int(e-w)^{-1}d\nu(w)=C(\nu)(e)=h(e)=f(e)$. So $\cC\nu_0=f$ $A$-almost everywhere, and $\dbar f=\pi\nu_0$. Theorem~\ref{thm:rado}, applied to $f-h$ in $\{|z|<4\}$, gives $|\nu|(K)=|\nu_0|(K)=0$, a contradiction.
++\end{proof}
+ 
+-It remains to consider the points of $K$. By \eqref{eq:L1}, $\int|e-w|^{-1}d|\nu|(w)<\infty$ for $A$-almost every $e\in K$. For such $e$ the integral defining $\cC\nu_0(e)$ converges absolutely as well, by the same estimate for $\psi_s$. If $w\notin K$, then $|e-w|\ge d(w)>\Phi(w)$ and $k_{\Phi(w)}(e-w)=1/(e-w)$ by \eqref{eq:ks}. So Fubini's theorem gives
+-\[
+-\cC\nu_0(e)=\int_K\frac{d\nu(w)}{e-w}+\int_{\C\setminus K}k_{\Phi(w)}(e-w)\,d\nu(w)=\int\frac{d\nu(w)}{e-w}=C(\nu)(e)=0=f(e).
+-\]
++\begin{theorem}\label{thm:structC}
++Let $\nu$ be a finite complex Borel measure on $\C$ such that $C(\nu)$ exists $|\nu|$-almost everywhere and takes only countably many values $|\nu|$-almost everywhere. If $\limsup_{r\to0}|\nu|(B(z,r))/r<\infty$ for $|\nu|$-almost every $z$, then there are rectifiable curves $\Gamma_i$ and functions $0\le g_i\in L^1(\cH|_{\Gamma_i})$ such that $|\nu|=\sum_ig_i\,\cH|_{\Gamma_i}$.
++\end{theorem}
++
++For positive measures without atoms the condition on the upper density is automatically satisfied, by Theorem~\ref{thm:struct}. We do not know whether the same is true for complex measures without atoms.
+ 
+-So $\cC\nu_0=f$ $A$-almost everywhere, $f$ is continuous and vanishes on $K$, and $|\nu_0|(K)=|\nu|(K)>0$. This contradicts (B).
++\begin{proof}
++Let $N$ be the Borel set of all $z$ such that $C(\nu)(z)$ exists and $0<\limsup_{r\to0}|\nu|(B(z,r))/r<\infty$. By Theorem~\ref{thm:zeroC}, $|\nu|(\C\setminus N)=0$. By \cite[Theorem~6.9]{Ma2}, $N$ is a countable union of Borel sets of finite measure $\cH$, and a Borel subset of $N$ is $|\nu|$-null if and only if it is $\cH$-null. Let $R$ be a countable union of rectifiable curves for which $|\nu|(R)$ is as large as possible, and let $N_u=N\setminus R$. Then $|\nu|(N_u\cap\Gamma)=0$, and hence $\cH(N_u\cap\Gamma)=0$, for every rectifiable curve $\Gamma$. By the Radon--Nikodym theorem it suffices to show that $|\nu|(N_u)=0$. Otherwise there is a compact set $K\subset N_u$ with $|\nu|(K)>0$ and $\cH(K)<\infty$ on which $C_*\nu$ and $\sup_{t>0}\Theta(\cdot,t)$ are bounded. So the number $S$ in \eqref{eq:SK} is finite, and $A(K)=0$. Let $\nu_0$ be as in \eqref{eq:nu0} and $f=\cC\nu_0$. As in the preceding proof, $\nu_0|_K=\nu|_K$ and $f(z)=\int k_{\Phi(w)}(z-w)\,d\nu(w)$ for $z\notin K$, so $|f|\le M:=(1+2c_2)S$ off $K$ by \eqref{eq:smear}. We apply Lemma~\ref{lem:dual} to $\nu_0$ and $f$ with $E=K$ and $\beta=M$. It gives $|\nu|(K)=|\nu_0|(K)=0$, a contradiction.
++
++It remains to verify the hypothesis of the lemma. Let $D$, $G$ and $\mu$ be as there, with $|G|\le M$, and let $D'$, $\mu'$ and $H$ be as in the proof of Theorem~\ref{thm:rado}. Then $\cC\mu'=G+H$ is bounded near $K$. So \eqref{eq:gauss} and \eqref{eq:disc} show that $\mu'(B(e,r))/r$ and $|C_r\mu'(e)|$ are bounded for $e\in K$ and small $r$. Hence $C_*\mu'<\infty$ on $K$, and by Theorem~\ref{thm:tolsa} the measure $\mu'|_K$ is the sum of the restrictions to $K$ of $\mu_d$, $\mu_r$ and the measures $\sigma_i$. The first one is zero because $\mu'$ has no atoms in $K$, the second one because $\cH(K\cap\Gamma)=0$ for every rectifiable curve $\Gamma$, and the others by \cite[Theorem~6.9]{Ma2}, because $\cH(K)<\infty$ and $\sigma_i$ has zero linear density $\sigma_i$-almost everywhere. So $\mu(K)=0$.
+ \end{proof}
+ 
+-Statement (B) is a localized form of Rad\'o's theorem \cite{Ra}, which says that a continuous function is holomorphic if it is holomorphic off its zero set. Indeed, if $f=0$ at $|\nu|$-almost every point, then $\nu$ is carried by the closed set $\{f=0\}$, so $f$ is holomorphic off this set. By Rad\'o's theorem $f$ is entire, and $\nu=\pi^{-1}\dbar f=0$. For real $\nu$ this also follows from the theorem of Kr\'al \cite{Kr} that a real $C^1$ function is harmonic if it is harmonic off its critical set, applied to local potentials $U$ with $2\partial U=f$; see \cite{GS} for subharmonic functions. In (B) only a part of $\nu$ is assumed to live on $\{f=0\}$. By Theorem~\ref{thm:zero} and the first part of the proof above, the conclusion of (B) holds if $\nu$ is positive. We do not treat (B) for general complex measures here.
++\section{Remarks and open questions}\label{s:remarks}
++
++\subsection{The hypotheses of Theorem~\ref{thm:zero}}\label{ss:sharp}
++\emph{The density.} The arcsine measure $\omega_0$ in \eqref{eq:arcsine} shows that the hypothesis of zero linear density cannot be dropped. For $z\in\C\setminus[-1,1]$ we have $\cC\omega_0(z)=(z^2-1)^{-1/2}$, with the branch that behaves like $1/z$ at infinity. Its boundary values at $x\in(-1,1)$ from the upper and from the lower half-plane are $-i(1-x^2)^{-1/2}$ and $i(1-x^2)^{-1/2}$. By \eqref{eq:circ}, for almost every small $\eps$, and by continuity for every small $\eps$, $C_\eps\omega_0(x)$ is the mean of $\cC\omega_0$ over the circle $|z-x|=\eps$. So $C(\omega_0)(x)=0$ for every $x\in(-1,1)$. The linear density of $\omega_0$ at $x$ is $\lim_{r\to0}\omega_0(B(x,r))/r=2\pi^{-1}(1-x^2)^{-1/2}>0$.
++
++\emph{The right-hand side.} In Theorem~\ref{thm:zero} ``holomorphic'' cannot be replaced by ``real-analytic''. Let $\mu$ be the restriction of $A$ to the unit disc. Then $C(\mu)(z)=\pi\bar z$ for every $z$ in the disc, and $\mu$ has zero linear density everywhere.
++
++\emph{A weaker density hypothesis.} If one uses Theorem~\ref{thm:tolsa}, then ``zero linear density at $z$'' can be replaced in Theorem~\ref{thm:zero} by the condition $\liminf_{r\to0}\mu(B(z,r))/r=0$. Indeed, let $X$, $\mu_d$, $\mu_r$ and $\mu_0$ be as in Theorem~\ref{thm:tolsa}. The points of $\supp\mu$ at which $C(\mu)$ exists belong to $X$. By the proof of Lemma~\ref{lem:tolsa}, $\mu$ has zero linear density at $\mu_0$-almost every point. The lower density of $\mu$ is infinite at the atoms and is at least that of $\mu_r$, which is positive $\mu_r$-almost everywhere. So at $\mu$-almost every point of $X$ with $\liminf_{r\to0}\mu(B(z,r))/r=0$ the measure $\mu$ has zero linear density.
++
++\emph{The quantitative form.} Let $\nu$ be a positive measure with a smooth density, supported in a fixed disc and with a fixed mass. By \eqref{eq:quant}, the Cauchy transform of $\nu$ can be small on a set of fixed $\nu$-measure only if it is very large on some other part of the support of $\nu$.
++
++\subsection{Complex measures}
++The argument of Section~\ref{s:zero} does not apply directly to complex measures, and not even to real measures of variable sign: the potential then has local maxima, the components of the sets $\{W>t\}$ enter the computation in Section~\ref{s:entropy} with the opposite sign, and we get no lower bound. In the proof of Theorem~\ref{thm:rado} the entropy inequality is applied to a positive measure that comes from the dual extremal problem.
+ 
+ \subsection{Positive measures on rectifiable sets}
+ Theorem~\ref{thm:grad} reduces the description of the positive measures without atoms that satisfy $C(\mu)=0$ $\mu$-almost everywhere to a question on rectifiable sets: which sets $E$ and weights $g$ satisfy condition (b)? If $C_*\mu$ is locally $\mu$-integrable off a finite set, then Theorem~\ref{thm:finite} and \cite[Section~5]{MFR} describe the possible measures. Many other solutions on the real line are known \cite[Section~5]{MPV}. Mart\'inez-Finkelshtein and Rakhmanov conjecture that every positive solution of finite logarithmic energy is a critical measure in their sense, with respect to some set of zero capacity \cite[Conjecture~5.13]{MFR}. We do not have an intrinsic description of the sets and weights in the general case.
+@@ -766,6 +789,9 @@
+ \bibitem{JW}
+ P.~W.~Jones and T.~H.~Wolff, \emph{Hausdorff dimension of harmonic measures in the plane}, Acta Math. \textbf{161} (1988), 131--144.
+ 
++\bibitem{Kh}
++S.~Ya.~Khavinson, \emph{Duality relations in the theory of analytic capacity}, St. Petersburg Math. J. \textbf{15} (2004), no.~1, 1--40.
++
+ \bibitem{Kr}
+ J.~Kr\'al, \emph{Some extension results concerning harmonic functions}, J. London Math. Soc. (2) \textbf{28} (1983), no.~1, 62--70.
+ 

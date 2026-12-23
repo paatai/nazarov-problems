@@ -1,0 +1,7 @@
+delta=0.1000 cells=1144: N^2=    282.3  N^2*delta= 28.23  N^2*delta/log(1/delta)= 12.26 | w_-:  27.36 w_+:  28.23 (N^2*delta) | <w><1/w> on the square=       2.2  *delta^2= 0.022 | [w]/N^2 >=   0.008  [w]/N^4*1e4 >=   0.274
+delta=0.0500 cells=1320: N^2=    533.2  N^2*delta= 26.66  N^2*delta/log(1/delta)=  8.90 | w_-:  25.89 w_+:  26.66 (N^2*delta) | <w><1/w> on the square=       4.4  *delta^2= 0.011 | [w]/N^2 >=   0.008  [w]/N^4*1e4 >=   0.154
+delta=0.0250 cells=1496: N^2=   1021.2  N^2*delta= 25.53  N^2*delta/log(1/delta)=  6.92 | w_-:  24.83 w_+:  25.53 (N^2*delta) | <w><1/w> on the square=      10.9  *delta^2= 0.007 | [w]/N^2 >=   0.011  [w]/N^4*1e4 >=   0.105
+delta=0.0125 cells=1672: N^2=   1981.0  N^2*delta= 24.76  N^2*delta/log(1/delta)=  5.65 | w_-:  24.10 w_+:  24.76 (N^2*delta) | <w><1/w> on the square=      32.8  *delta^2= 0.005 | [w]/N^2 >=   0.017  [w]/N^4*1e4 >=   0.084
+delta=0.0063 cells=1760: N^2=   3883.6  N^2*delta= 24.27  N^2*delta/log(1/delta)=  4.78 | w_-:  23.67 w_+:  24.27 (N^2*delta) | <w><1/w> on the square=     111.2  *delta^2= 0.004 | [w]/N^2 >=   0.029  [w]/N^4*1e4 >=   0.074
+delta=0.0031 cells=1936: N^2=   7682.1  N^2*delta= 24.01  N^2*delta/log(1/delta)=  4.16 | w_-:  23.42 w_+:  24.01 (N^2*delta) | <w><1/w> on the square=     406.6  *delta^2= 0.004 | [w]/N^2 >=   0.053  [w]/N^4*1e4 >=   0.069
+delta=0.0016 cells=2112: N^2=  15211.6  N^2*delta= 23.77  N^2*delta/log(1/delta)=  3.68 | w_-:  23.19 w_+:  23.77 (N^2*delta) | <w><1/w> on the square=    1550.8  *delta^2= 0.004 | [w]/N^2 >=   0.102  [w]/N^4*1e4 >=   0.067

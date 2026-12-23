@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+Output of check_conics.py, 22 December 2026
+xi=1pi/4, n0=2: max number of real solutions  q=2: 2,  q=4: 4,  q=6: 6
+xi=1pi/3, n0=3: max number of real solutions  q=3: 2,  q=6: 4,  q=9: 6
+xi=1pi/6, n0=3: max number of real solutions  q=3: 2,  q=6: 4,  q=9: 6
+xi=1pi/8, n0=4: max number of real solutions  q=4: 2,  q=8: 4,  q=12: 6
+xi=3pi/8, n0=4: max number of real solutions  q=4: 2,  q=8: 4,  q=12: 6
+xi=1pi/5, n0=5: max number of real solutions  q=5: 2,  q=10: 4,  q=15: 6
+xi=2pi/5, n0=5: max number of real solutions  q=5: 2,  q=10: 4,  q=15: 6
+xi=1pi/10, n0=5: max number of real solutions  q=5: 2,  q=10: 4,  q=15: 6

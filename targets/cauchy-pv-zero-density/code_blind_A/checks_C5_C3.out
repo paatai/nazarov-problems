@@ -1,0 +1,19 @@
+(A) complex example, n = 2
+   z = 0.047+4.678j  inside circle: False   |C(nu)^2 - P/Q| = 2.78e-17
+   z = -1.423+4.666j  inside circle: False   |C(nu)^2 - P/Q| = 6.94e-18
+   z = -0.753+1.252j  inside circle: False   |C(nu)^2 - P/Q| = 1.00e-16
+   z = 1.311+1.160j  inside circle: False   |C(nu)^2 - P/Q| = 6.94e-17
+   z = 0.198-1.321j  inside circle: False   |C(nu)^2 - P/Q| = 1.19e-16
+   PV at (0.765+3.644j) : ['5.73e-03', '6.25e-04', '1.57e-03']
+   PV at (-0.971+3.239j) : ['8.05e-03', '8.49e-04', '8.02e-04']
+   PV at (0.3+0j) : ['2.22e-02', '2.26e-03', '1.75e-03']
+   PV at (-0.8+0j) : ['2.51e-01', '2.38e-02', '1.71e-03']
+(B) positive example, n = 4, P = z^2, Q = (z^2-1)(z^2-9)
+   z = (0.4+0.3j)   |C(nu)^2 - P/Q| = 3.98e-18
+   z = (2+1j)   |C(nu)^2 - P/Q| = 2.86e-17
+   z = (-1-2j)   |C(nu)^2 - P/Q| = 1.40e-17
+   PV at (1.5+0j) : ['1.04e-02', '1.07e-03', '6.84e-04']
+   PV at (-2.2+0j) : ['1.44e-02', '1.30e-03', '8.66e-04']
+(C) one-sided gradients: segment direction tau = exp(i a), n = i tau, density g(x)
+   side 1  gradU - conj(PV) = (-1.9936+2.9151j)   +-pi g n = (-1.9956+2.917j)
+   side -1  gradU - conj(PV) = (1.9946-2.9145j)   +-pi g n = (1.9956-2.917j)

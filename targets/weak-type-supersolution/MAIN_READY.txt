@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+Target: weak-type-supersolution (N027, source (a), and the weak form of source (b)). Status: PROVED, ready for audit and blind reconstruction.
+Time: 21 December 2026, 23:28 PT
+Claims: Theorem 1 (explicit supersolution B of size K(Q)F/lambda, K(Q)=84(Q+1)log(1+Q)+4Q <= 174 Q log(1+Q), one-step inequality for all splittings with |d lambda|<=|d f|, m=min), obstacle Lemma 4 (N_0<=B), Corollary 2 (weak-type bound, also for |psi|>=lambda).
+Not claimed: exact Bellman function, exact C(Q), novelty of the order Q log Q.
+Statements-only brief: blind_statements_A.md
+md5 constructor_A.md: 1909e241604e0d6d01a13ddbc9c379d9
+md5 blind_statements_A.md: abe12641c711e4d6988d69fdf449af96
+md5 code_A/verify_supersolution.py: 93068dfd3d3f5f4ed5b4dce9e0035bbd

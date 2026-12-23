@@ -15,6 +15,8 @@
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
+\newtheorem*{theorem*}{Theorem}
+\newtheorem{thm}{Theorem}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -34,8 +36,15 @@
 \textbf{Source:} A.~Arman, A.~Bondarenko, F.~Nazarov, A.~Prymak, D.~Radchenko, \emph{Small volume bodies of constant
 width}, Int. Math. Res. Not. IMRN \textbf{2025}, no.~4, rnaf020, DOI 10.1093/imrn/rnaf020, arXiv:2405.18501; \S1
 (Introduction), p.~1 of the arXiv version~2 \cite{ABNPR25}.\\
-\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Literature status:} PARTIALLY SOLVED: the case $n=3$, Meissner's conjecture, is solved \cite{Liu26} (preprint; the
+proof was checked independently twice by automated readers of this project). For every $n\ge4$ the problem is open (see
+Section~\ref{sec:prev}).\\
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial, for large $n$ only. Let $r_n$ be the
+smallest effective radius of a body of constant width $2$ in $\R^n$ (defined below). Then $r_\infty=\lim_{n\to\infty}r_n$ exists; this is
+the first half of a problem of Schramm (1988). Moreover $0.7919<r_\infty<0.8908$, where the upper bound is known \cite{ABNPR25}.
+Among the bodies with the symmetries of a regular simplex, and among the bodies that are invariant under all permutations of the
+coordinates, the exponential rate is exactly $0.89071\ldots$, that of the known examples.
+Nothing is proved here about the volume for a fixed $n\ge4$.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -57,65 +66,293 @@ For $n\ge3$, determine $m_n(w)$ and the minimizers. For $n=3$ this is Meissner's
 Meissner tetrahedra, of volume
 $\frac{\pi}{12}\bigl(8-3\sqrt3\arccos\frac13\bigr)w^3=0.419860045965\ldots w^3$.
 \end{problem*}
-For $n=2$ the minimizer is the Reuleaux triangle (Blaschke--Lebesgue theorem).
+For $n=2$ the minimizer is the Reuleaux triangle (Blaschke--Lebesgue theorem). A \emph{Meissner tetrahedron} of width one is
+obtained from the intersection of the four unit balls centred at the vertices of a regular tetrahedron of side one: from each
+of the three pairs of opposite edges one edge is rounded and the other one is kept. The three edges that are kept meet at a
+vertex or bound a face. This gives two bodies up to congruence, and they have the same volume.
 
 \section{Previous results}\label{sec:prev}
+\subsection*{The case $n=3$: Meissner's conjecture is true}
+\begin{theorem*}[M.~Liu {\cite[Theorem~1.1]{Liu26}}, preprint of 12~December 2026]
+Every convex body $K\subset\R^3$ of constant width $w>0$ satisfies
+\[
+\mathrm{Vol}(K)\;\ge\;\frac{\pi}{12}\Bigl(8-3\sqrt3\,\arccos\frac13\Bigr)w^3 .
+\]
+Equality holds precisely when $w^{-1}K$ is congruent to one of the two Meissner tetrahedra of width one.
+\end{theorem*}
+\noindent So $m_3(w)$ and all minimizers are known. No regularity or symmetry of $K$ is assumed. In the proof it is shown that
+every minimizer of width one contains four points at pairwise distance one \cite[Theorem~1.2]{Liu26}.
+
+\smallskip
+\noindent\emph{Idea of the proof.} Let $w=1$. By Blaschke's identity the volume is $\frac12A-\frac\pi3$, where $A$ is the
+surface area. So one can minimize $A$.
 \begin{itemize}
-\item \textbf{Lower bounds in $\R^3$.} Chakerian \cite{Cha66}: $\mathrm{Vol}(K)\ge\frac\pi3(3\sqrt6-7)w^3=0.364916\ldots
+\item \emph{Comparison of opposite boundary patches.} Suppose that $K$ contains points $p_\pm,q_\pm$ with $|p_i-q_j|=1$ for all
+four choices of signs. Then the support function of $K$ and its gradient are known on the boundary of a spherical rectangle of
+directions, and on the opposite rectangle. The support function inside may be changed, as long as the width stays constant. The
+total area of the two boundary patches is least exactly when a circular arc in $\partial K$ joins the ends of the shorter of the
+two segments $p_-p_+$, $q_-q_+$ (of either one, if the lengths are equal). If $K$ contains the vertices of a regular tetrahedron
+of side one, there are three such pairs of rectangles. The $2^3$ choices give the two Meissner tetrahedra and no other body.
+\item \emph{A measure on the diameters.} Let $K$ be a minimizer. Move every boundary point $p$ by all vectors of a small convex set
+$\varepsilon W(p)$, rescale the result to diameter at most one, and complete it to a body of width one. Its volume is at least that
+of $K$. This gives a positive symmetric measure of total mass $2\pi-A$ on the pairs of points of $K$ at distance one, with an
+inequality for every continuous family of convex sets $W(p)$.
+\item \emph{Counting.} Since $A$ is at most the area of the Meissner tetrahedra, this measure gives more than a certain multiple
+of the solid angle to three or four of the vertices of $K$ (the points with a normal cone of positive solid angle). If $K$ contains
+no regular tetrahedron of side one, only three patterns of unit distances between these vertices are possible, possibly with
+one further vertex. Each pattern is excluded by estimates for the measure.
+\end{itemize}
+
+\noindent\emph{Status of the proof.} The manuscript is a preprint (version~1, not refereed); automated assistance is disclosed by
+the author. It contains a complete human-readable proof. Its numerical statements are finitely many comparisons of explicit
+constants. Two automated readers of this project read the proof line by line, independently of each other, and recomputed all estimates;
+they found no gap (records: \texttt{catalog/\allowbreak recheck/\allowbreak deep\_check\_N122\_A.md} and
+\texttt{deep\_check\_N122\_B.md}). No objection was found (22~December 2026). The status should be revisited if a critique appears.
+
+\subsection*{Earlier results for $n=3$}
+\begin{itemize}
+\item \textbf{Lower bounds}, now contained in the theorem. Chakerian \cite{Cha66}: $\mathrm{Vol}(K)\ge\frac\pi3(3\sqrt6-7)w^3=0.364916\ldots
 w^3$. Nishioka \cite{Nis27}: $\mathrm{Vol}(K)\ge\frac{4\pi}{33}w^3=0.380799\ldots w^3$ (support function, spherical
 harmonics and Bochner's formula). An unpublished manuscript (August 2026), cited in \cite{Jia26}, announces the certified
 bound $0.411040473721188\ldots w^3$. Jiang \cite[Theorem~1.1]{Jia26}: $\mathrm{Vol}(K)\ge\frac{1651}{4000}w^3=0.41275\,w^3$,
-with an analytic proof and no computer-assisted certificate. Hence
-$0.41275\le m_3(w)/w^3\le0.419860045965\ldots$
-\item \textbf{Structure of minimizers.} Partial structural results in $\R^3$ (the restricted problem for bodies of
-revolution, regularity of the smooth parts of minimizers, Meissner polyhedra) are surveyed in \cite[\S1]{Jia26}. In all
-dimensions, Duan--Zhang \cite{DZ26} prove a necessary condition: for almost every antipodal pair of points of a volume
-minimizer, one point is non-regular and at the other the minimal principal curvature equals $1/w$; they conjecture that
-iterating the dimension-raising construction of Lachand-Robert and Oudet, starting from a segment, yields minimizers in
-all dimensions.
-\item \textbf{High dimensions.} Schramm \cite{Sch88}: $r_n\ge\sqrt{3+\frac2{n+1}}-1$. Arman--Bondarenko--Nazarov--Prymak--Radchenko
+with an analytic proof. A manuscript without an author's name \cite{CWV26} (23~September 2026; a formal proof was added in November;
+not refereed, not checked by us) has $\mathrm{Vol}(K)>\frac{259}{625}w^3=0.4144\,w^3$.
+\item \textbf{Structure.} Partial results (the restricted problem for bodies of revolution, regularity of the smooth parts of
+minimizers, Meissner polyhedra) are surveyed in \cite[\S1]{Jia26}.
+\item \textbf{Bodies with the rotations of a regular tetrahedron.} In an unrefereed note \cite{Sym26} (16~December 2026; automated
+assistance disclosed; not checked by this project) the minimizer in this smaller class is determined. Its volume is
+$0.420434\ldots w^3$, larger than $m_3(w)$. This agrees with the theorem, since a Meissner tetrahedron has only the
+rotations of order three about one axis.
+\item \textbf{Stability near a Meissner tetrahedron.} An older unrefereed manuscript \cite{Loc26} (28~November 2026; automated generation
+disclosed; its curator states that he has not verified the proofs, and we have not checked them) has an estimate that is not in \cite{Liu26}: for each Meissner
+tetrahedron $M$ of width one there is $c>0$ with $\mathrm{Vol}(K)-\mathrm{Vol}(M)\ge c\,\delta(K,M)^{3/2}$ for all bodies $K$ of width one
+that are close enough to $M$, where $\delta$ is the Hausdorff distance up to rigid motions; the exponent $\frac32$ is best possible \cite[Theorems~1.1, 1.2]{Loc26}.
+\end{itemize}
+
+\subsection*{All dimensions}
+\begin{itemize}
+\item \textbf{Structure of minimizers.} Duan--Zhang \cite{DZ26} prove a necessary condition: for almost every antipodal pair of
+points of a volume minimizer, one point is non-regular and at the other the minimal principal curvature equals $1/w$. They
+conjecture that iterating the dimension-raising construction of Lachand-Robert and Oudet, starting from a segment, yields
+minimizers in all dimensions.
+\item \textbf{High dimensions.} Schramm \cite{Sch88}: $r_n\ge\sqrt{3+\frac2{n+1}}-1$. He asked whether the sequence $(r_n)$ is
+decreasing \cite[Problem~1]{Sch88} and wrote: ``Show that $\lim_{n\to\infty}r_n$ exists and compute it'' \cite[Problem~2]{Sch88}. In August
+2026 the existence of the limit was still recorded as not known \cite[\S1]{HPS26}; see Section~\ref{sec:our}. Arman--Bondarenko--Nazarov--Prymak--Radchenko
 \cite{ABNPR25}: for all sufficiently large $n$ there is a body of constant width $2$ with volume $<0.9^n\,\mathrm{Vol}(\mathbb
 B^n)$; more precisely $r_n\le\frac12(n+1)^{1/n}s$, where $\frac12s=0.89071\ldots$ is the least positive root of
 $8x^6-76x^4+54x^2+1=0$; consequently there is $\varepsilon>0$ with $r_n\le1-\varepsilon$ for all $n\ge2$, answering
-Schramm's question. Thus $\sqrt3-1\le\liminf r_n\le\limsup r_n\le0.89071\ldots$; the openness check found no improvement
-of Schramm's lower bound.
-\item \textbf{Claimed solution for $n=3$ (why UNCLEAR).} M.~Liu \cite{Liu26} (preprint, 12~December 2026, 61~pp.), Theorem~1.1:
-every convex body $K\subset\R^3$ of constant width $w$ has $\mathrm{Vol}(K)\ge\frac\pi{12}\bigl(8-3\sqrt3\arccos\frac13\bigr)w^3$, with
-equality exactly for the two Meissner bodies, i.e.\ Meissner's conjecture. The record declares a mix of human-written and
-AI-generated text; the author states that AI models assisted throughout and that he checked the proofs. It is unrefereed and has not
-been checked independently, so under the project's policy it is not counted (literature re-check of 21~December 2026). Further
-AI-generated items from November--December 2026 claim the local minimality of the Meissner bodies, the minimizer among
-tetrahedrally symmetric bodies, and non-sharp bounds for $n=4$. For $n\ge4$ nothing beyond the bounds above is claimed.
-\item \textbf{Most recent confirmation of openness} (for $n=3$ before the claim above; for $n\ge4$ still current): Jiang \cite[\S1]{Jia26} (2026): ``The theorem does not identify a
-minimizer and does not prove the Meissner conjecture.'' Nishioka \cite{Nis27} (abstract): ``the corresponding
-three-dimensional problem remains open and is also known as Meissner's conjecture.''
+Schramm's question. We found no earlier improvement of Schramm's lower bound for large $n$.
+\item \textbf{The sphere.} For $0<w<\pi$ let $\sigma_n(w)$ be the infimum of $(\mu_n(K)/\mu_n(B_n(w/2)))^{1/n}$ over all spherical bodies
+$K\subset S^n$ of constant width $w$; here $\mu_n$ is the rotation invariant measure on $S^n$ and $B_n(w/2)$ is a ball of radius $w/2$.
+Hall--Prymak--Sujsuntinukul \cite[Theorem~1.1]{HPS26} prove $0<\liminf\sigma_n(w)\le\limsup\sigma_n(w)<1$ for every $w$ and remark that the
+existence of the limit is not known. For $w=\frac\pi2$ the minimum of $\mu_n(K)/\mu_n(S^n)$ is $2^{-n-1}$, attained by orthants: Radchenko
+\cite{Rad26} (unrefereed; not checked by this project).
+\item \textbf{Dimension $4$.} An unrefereed, computer-assisted preprint \cite{Wan26} (December 2026; automated assistance disclosed;
+not checked by this project) states $0.206553<m_4(1)<0.221836$. The upper bound comes from a body with the symmetries of a regular
+simplex.
+\item \textbf{The simplex-symmetric bodies $U_n$ are not minimizers.} Let $U_n$ be the body of constant width with the symmetries of a regular $n$-simplex that was
+introduced in \cite{ABPR25}. Two older manuscripts of H.~Wang (October 2026, unrefereed, automated assistance disclosed, not checked by us) treat it. In \cite[Theorem~1.1]{Wan26a} the
+volumes of several explicit four-dimensional bodies are put in order by a certified computation, and that of $U_4$ is the smallest. By \cite[Theorem~1.1]{Wan26b} the
+body $U_4$ is not even a local minimizer: there are bodies of the same width and with the same symmetries, arbitrarily close to it, of smaller volume. An appendix gives a theorem of
+A.~Prymak which says the same for $U_n$ and every $n\ge4$ \cite[Theorem~A.1]{Wan26b}.
 \end{itemize}
 
-\section{Our progress}
-No progress yet.
+\subsection*{What remains open}
+For every $n\ge4$: the value of $m_n(w)$ and the minimizers. For large $n$: the value of $r_\infty=\lim r_n$, which exists and
+satisfies $0.7919<r_\infty<0.8908$ (Section~\ref{sec:our}), and whether $(r_n)$ is decreasing. By Theorem~\ref{thm:sym} an example with a rate
+below $0.89071\ldots$ cannot have the symmetries used so far. The proof in \cite{Liu26} is three-dimensional, and nothing is
+claimed there for $n\ge4$.
+
+\smallskip
+\noindent\emph{Most recent confirmation of openness.} Duan--Zhang \cite[\S1]{DZ26} (October 2026): ``For dimensions $n\geq 3$,
+however, the problem remains open to the present day.'' For $n=3$ this was written before \cite{Liu26}; for $n\ge4$ it is current.
+
+\section{Our progress}\label{sec:our}
+verified (passed hostile audit and blind reconstruction); partial result --- for large $n$ the exponential rate of the minimal volume
+exists, and it is larger than Schramm's lower bound; for bodies with the symmetries of a regular simplex the rate is determined.
+
+\smallskip
+Let $\kappa_n=\mathrm{Vol}(\mathbb B^n)$; so $r_n^n\kappa_n$ is the smallest volume of a body of constant width $2$ in $\R^n$. For such
+a body $K$ let $F_K(y)=\max_{q\in K}|y-q|$, $y\in\R^n$. Then $K=\{F_K\le2\}$.
+\begin{thm}
+$r_{kn}\le(8n)^{1/n}r_n$ for all integers $n,k\ge1$. The limit $r_\infty=\lim_{n\to\infty}r_n$ exists, and $r_\infty\le(8n)^{1/n}r_n$
+for every $n$.
+\end{thm}
+\begin{thm}
+$r_\infty\ge\frac{14\sqrt2}{25}=0.7919\ldots$
+\end{thm}
+\begin{thm}
+For every $w\in(0,\pi)$ the limit of $\sigma_n(w)$ as $n\to\infty$ exists ($\sigma_n(w)$ is defined in Section~\ref{sec:prev}).
+\end{thm}
+\begin{thm}
+$\displaystyle r_\infty=\inf_{n\ge1}\,\inf_K\,\Bigl(\frac n{2\pi e}\Bigr)^{1/2}\inf_{t>0}\Bigl(\int_{\R^n}e^{t(4-F_K(y)^2)}\,dy\Bigr)^{1/n}$,
+where $K$ runs over the bodies of constant width $2$ in $\R^n$.
+\end{thm}
+\noindent So the minimal volume is $(r_\infty+o(1))^n\kappa_n$ with $0.7919<r_\infty<0.8908$, and Schramm's lower bound
+$\sqrt3-1=0.7320\ldots$ is not the exponential rate. By Theorem~4 every single body in any dimension gives an upper bound for $r_\infty$.
+
+\smallskip
+\noindent\emph{Proof of Theorem 1.} Let $K\subset\R^n$ have constant width $2$ and volume $r_n^n\kappa_n$. Let $F=F_K$ and $R=\min F$. We may
+assume that the smallest ball containing $K$ is centred at $0$; then $F(0)=R$, and $1\le R<\sqrt2$ by Jung's theorem. $F$ is convex. By the
+Brunn--Minkowski inequality $\log\mathrm{Vol}\{F\le s\}$ is a concave function of $s>R$. Let $\theta$ be its right derivative at $s=2$. If
+$F(x)\le2+\tau$ and $\lambda=\frac{2-R}{2-R+\tau}$, then $F(\lambda x)\le\lambda(2+\tau)+(1-\lambda)R=2$. So
+$\mathrm{Vol}\{F\le2+\tau\}\le\lambda^{-n}\mathrm{Vol}(K)$ and $\theta\le\frac n{2-R}\le1.71\,n$. By concavity
+$\mathrm{Vol}\{F\le s\}\le e^{\theta(s-2)}\mathrm{Vol}(K)$ for all $s>R$. With $t=\theta+\frac12$ we get
+\begin{equation}\label{eq:mgf}
+\int_{\R^n}e^{t(2-F(y))}dy=\int_R^\infty te^{t(2-s)}\,\mathrm{Vol}\{F\le s\}\,ds\le2t\,e^{(2-R)/2}\,\mathrm{Vol}(K)\le8n\,\mathrm{Vol}(K).
+\end{equation}
+\emph{Products.} The set $P=k^{-1/2}(K\times\dots\times K)\subset\R^{kn}$ has diameter $2$. By a classical theorem (Meissner, Jessen) it is
+contained in a body $L$ of constant width $2$. We do not know $L$, but every $X=k^{-1/2}(y_1,\dots,y_k)\in L$ has distance at most $2$ from
+every point of $P$. The maximum of the distance splits over the factors, so $\sum_iF(y_i)^2\le4k$ and hence $\sum_iF(y_i)\le2k$. By
+\eqref{eq:mgf} and the exponential Chebyshev inequality
+\[
+\mathrm{Vol}(L)\le k^{-kn/2}\int_{(\R^n)^k}\prod_{i=1}^ke^{t(2-F(y_i))}\,dy\le k^{-kn/2}\bigl(8n\,r_n^n\kappa_n\bigr)^k\le(8n)^k\,r_n^{kn}\,\kappa_{kn}.
+\]
+The last step holds because $k^{-1/2}(\mathbb B^n\times\dots\times\mathbb B^n)\subset\mathbb B^{kn}$. So $r_{kn}\le(8n)^{1/n}r_n$.
+
+\noindent\emph{Other dimensions.} Let $K\subset\R^M$ have constant width $2$ and volume $r_M^M\kappa_M$, and let $L\supset K\times\{0\}$ have
+constant width $2$ in $\R^{M+1}$. Every $(x,z)\in L$ satisfies $F_K(x)^2+z^2\le4$, so $L\subset K\times[-2,2]$ and
+$r_{M+1}^{M+1}\le4\frac{\kappa_M}{\kappa_{M+1}}r_M^M\le2\sqrt{M+2}\;r_M^M$. For $N=kn+j$ with $0\le j<n$ this gives
+$r_N^N\le(2\sqrt{N+2})^n(8n)^kr_n^{kn}$. For $N\to\infty$ we obtain $\limsup_Nr_N\le(8n)^{1/n}r_n$. This holds for every $n$, and
+$(8n)^{1/n}\to1$. \hfill$\square$
+
+\smallskip
+\noindent\emph{Main steps for Theorem 2.} Let the smallest ball containing $K$ be centred at $0$, so $|q|^2\le2$ for $q\in K$. Let $h$ be the
+support function of $K$, and let $p(u)$ be the point of $K$ with outer normal $u\in S^{n-1}$. Then $p$ is Lipschitz, $p(-u)=p(u)-2u$, and
+the principal radii of curvature $\rho_i(u)\in[0,2]$ at $p(u)$ and at $p(-u)$ add up to $2$. Put $\alpha=\frac{14}{25}$, $\beta=\frac7{25}$ and
+$S(u)=\alpha u+\beta p(u)$.
+\begin{itemize}
+\item There is an absolute $\varepsilon>0$ such that $S(u)\in K$ whenever $|h(u)-1|\le\varepsilon$. One has to show $|S(u)-q|\le2$ for $q\in K$.
+This follows from $|q|^2\le2$, $|p(u)-q|\le2$ and $|u-zq|\le|u-zp(u)|+2z$ with
+$z=\frac1s\bigl(1-(2+s)\sqrt{(s-1)/(12s-4-s^2)}\,\bigr)\in[0,1]$, where $s=\max(|p(u)|^2,1)\le2$. In the end one polynomial of degree four in
+$s$ has to be positive for $1\le s\le2$, and it is.
+\item The mean of $h$ over the sphere is $1$, and $|\nabla h|\le\sqrt2$. So by the Poincar\'e inequality $|h(u)-1|\le\varepsilon$ holds outside a
+set of measure $O(1/n)$, which is symmetric.
+\item $S(u)$ is the boundary point of $\alpha\mathbb B^n+\beta K$ with outer normal $u$. So the volume of the set of all $\lambda S(u)$,
+$0\le\lambda\le1$, $|h(u)-1|\le\varepsilon$, is at least $\frac\alpha n\int\prod_i(\alpha+\beta\rho_i(u))\,du$. We combine $u$ with $-u$ and use
+$(\alpha+\beta\rho)(\alpha+2\beta-\beta\rho)\ge\alpha^2+2\alpha\beta$ for $0\le\rho\le2$. This gives
+$\mathrm{Vol}(K)\ge c\,(\alpha^2+2\alpha\beta)^{n/2}\kappa_n$ with an absolute $c>0$, and $\alpha^2+2\alpha\beta=\bigl(\frac{14\sqrt2}{25}\bigr)^2$.
+\end{itemize}
+For $\beta=0$ this is Schramm's bound. The gain comes from the second summand.
+
+\smallskip
+\noindent\emph{On Theorems 3 and 4.} In Theorem~4 the inequality $\le$ follows from the same estimate of $\mathrm{Vol}(L)$ with $\sum_iF(y_i)^2\le4k$ in
+place of $\sum_iF(y_i)\le2k$, from Stirling's formula and from Theorem~1; the inequality $\ge$ follows from $4-F^2\le4(2-F)$, \eqref{eq:mgf} and
+Theorem~1. For Theorem~3 let $w\le\frac\pi2$ first. A closed set $K\subset S^n$ has constant width $w$ if and only if
+$K=\{x\in S^n:\langle x,q\rangle\ge\cos w\text{ for all }q\in K\}$. The points $k^{-1/2}(q_1,\dots,q_k)$ with $q_i\in K$ form a set of diameter $w$ on a sphere,
+and the proof of Theorem~1 works with the concave function $\min_{q\in K}\langle y,q\rangle-|y|\cos w$ and the Gaussian measure. For $w>\frac\pi2$ one
+passes to the polar body, which has constant width $\pi-w$.
+
+\subsection*{Symmetric bodies: the exact exponential rate}
+For $v\in\R^n$ let $v_+$ and $v_-$ be the vectors of the positive and of the negative parts of the coordinates, $v=v_+-v_-$. The body of
+constant width $2$ in \cite{ABNPR25} is $M_n=\{v\in\R^n:|v_+|^2+(|v_-|+\sqrt2)^2\le4\}$. Its effective radius tends to $r_0=0.89071\ldots$, the
+constant of \cite[Remark~1]{ABNPR25}. The body $U_n$ of \cite{ABPR25} is the projection of $M_{n+1}$ to the hyperplane $\{\sum x_i=0\}$.
+
+Let $\{1,\dots,n\}$ be divided into $k$ blocks of sizes $n_1,\dots,n_k$, and let $G$ be the group of all permutations of the coordinates that
+preserve every block. For $x\in\R^n$ let $\mathrm{gap}_G(x)$ be the product, over all blocks, of the differences of neighbouring numbers in the
+ordered list of the coordinates of $x$ in the block.
+\begin{thm}\label{thm:sym}
+(a) Every $G$-invariant body $K\subset\R^n$ of constant width $2$ satisfies $\max_K\mathrm{gap}_G\ge\max_{M_n}\mathrm{gap}_G$. This holds for every $n$
+and every division into blocks.
+
+(b) If the number of blocks is $k_n$ with $k_n(\log n)/n\to0$, then $\mathrm{Vol}(K)\ge e^{-o(n)}\,\mathrm{Vol}(M_n)$ for these bodies, where $o(n)$ does
+not depend on $K$. So the smallest effective radius in this class tends to $r_0$. This includes the bodies that are invariant under all permutations.
+
+(c) The smallest effective radius of a body of constant width $2$ in $\R^n$ with the symmetries of a regular $n$-simplex tends to $r_0$.
+\end{thm}
+\noindent Arman, Bondarenko, Prymak and Radchenko ask: ``Is $U_n$ the minimizer of the volume among all bodies of constant width in $\mathbb E^n$ having
+symmetries of a regular simplex?'' \cite[Question~1.3]{ABPR25}. For $n=2$ the answer is yes (Reuleaux triangle). According to unrefereed texts it is
+yes for $n=3$ \cite{Sym26} and no for every fixed $n\ge4$ \cite[Theorems~1.1, A.1]{Wan26b}. By (c) the answer is yes on the exponential scale. Danzer conjectured
+that a minimizer among all bodies of constant width has the symmetries of a regular simplex (see \cite[\S1]{ABPR25}); this is false for $n=3$
+\cite{Liu26}. If it were true for infinitely many $n$, then Theorem~1 and (c) would give $r_\infty=r_0$.
+
+\smallskip
+\noindent\emph{Proof of \textup{(a)}.} Let $C$ be the set of all $x$ whose coordinates are strictly increasing in every block, and let
+$E=\log\mathrm{gap}_G$ on $C$, a concave function. Let $X\in K\cap C$ be a point where $E$ is largest on $K\cap C$, $N=\nabla E(X)$ and $w=N/|N|$. (If all blocks have
+size $1$, there is nothing to prove.) Then $X$ is the point of $K$ with outer normal $w$, and $Z=X-2w$ is the point of $K$ with outer normal $-w$. Since $K$ is
+invariant under transpositions inside the blocks, $w$ is nondecreasing and $P=-Z$ is nondecreasing in every block. Let $\bar P$ be $P$ with
+the order reversed in every block. Then $-\bar P\in K$, so $|P-\bar P|\le2$.
+
+If $Q\in C$ and $|Q-Z|\le2$, then $\langle Q-X,w\rangle\le0$, because $X-Z=2w$. Hence $E(Q)\le E(X)$ by concavity. So for a given $y\in M_n\cap C$ it is enough to find
+such a $Q$ with $E(Q)\ge E(y)$. In every block we pair the largest coordinate with the smallest one, the second largest with the second smallest, and so on. Let the pairs
+of $P$ be $a_j\pm s_j$ and those of $y$ be $\alpha_j\pm\sigma_j$, with $s_j,\sigma_j\ge0$; a middle coordinate counts as a pair with $s_j=\sigma_j=0$. Since $P$ is
+nondecreasing, $|a_i-a_j|\le|s_i-s_j|$ within a block. So $a_j=A(s_j)$ with a function $A:\R\to\R$ of Lipschitz constant $1$ (one function for each block). Let
+$Q$ have the pairs $-A(\alpha_j)\pm\sigma_j$. Since $|\alpha_i-\alpha_j|<|\sigma_i-\sigma_j|$ for $i\ne j$, $Q$ is increasing in every block. Two neighbouring pairs of $Q$ give
+two gaps with the product $(\Delta\sigma)^2-(\Delta A)^2\ge(\Delta\sigma)^2-(\Delta\alpha)^2$, and the right side is the product for $y$; the gap inside
+an innermost pair is the same for $Q$ and $y$. So $E(Q)\ge E(y)$. Finally
+\begin{align*}
+|Q-Z|^2=|Q+P|^2&\le\sum_j\bigl(2(s_j+\sigma_j)^2+2(s_j-\alpha_j)^2\bigr)=|y|^2+4\sum_js_j^2+4\sum_js_j(\sigma_j-\alpha_j)\\
+&\le|y|^2+2+2\sqrt2\,|y_-|=|y_+|^2+(|y_-|+\sqrt2)^2\le4 .
+\end{align*}
+Here the sums run over all pairs of all blocks (for a middle coordinate half of the term is taken), $8\sum s_j^2=|P-\bar P|^2\le4$, and $\alpha_j-\sigma_j$ is the
+smaller coordinate of $y$ in the pair. \hfill$\square$
+
+\smallskip
+\noindent\emph{On \textup{(b)} and \textup{(c)}.} Let $\varrho\mathbb B^n\subset K\subset R\,\mathbb B^n$ be convex and $G$-invariant, with $k_n(\log n)/n\to0$. Then
+$\mathrm{Vol}(K)=e^{n+o(n)}\,\prod_bn_b!\;\max_K\mathrm{gap}_G$, uniformly in $K$. For the upper bound, $\langle N,x\rangle\le\langle N,X\rangle$ puts $K\cap C$ into the product of a
+cube of dimension $k_n$ and a simplex. For the lower bound one counts the points whose ordered coordinates are close to those of $X$. With (a) this gives (b). In (c) the bodies lie in the
+hyperplane $\{\sum x_i=0\}$ of $\R^{n+1}$. The gaps do not change if a multiple of $(1,\dots,1)$ is added, so the proof of (a) works there with the comparison body $M_{n+1}$.
+
+\smallskip
+\noindent\emph{Novelty.} All this is new as far as we can tell, except that for $w=\frac\pi2$ Theorem~3 is contained in \cite{Rad26}. The questions are
+Schramm's and those of the authors of \cite{ABPR25}; the case $\beta=0$ of the proof of Theorem~2 is Schramm's, and the extremal bodies in Theorem~\ref{thm:sym} are those of \cite{ABNPR25} and \cite{ABPR25}.
+
+\smallskip
+\noindent\emph{Dimension three.} For $n=3$ the contribution of this project is the two independent checks of the proof in \cite{Liu26}.
+
+\smallskip
+\noindent Audit records: \texttt{targets/constant-width-minimal/AUDIT.md}.
+
+\smallskip
+\noindent Paper: Curated by Paata Ivanisvili, \emph{The smallest volume of bodies of constant width in high dimensions}
+(\texttt{paper/\allowbreak constant-width-minimal-volume/\allowbreak main.pdf}, 14~pp.; paper final, passed two independent paper audits). It contains complete
+proofs of all five theorems, Theorem~1 with the better factor $(6\sqrt n)^{1/n}$. In addition it shows that for every $n\ge2$ the body $M_n$ is not even a local minimizer of the
+volume among the bodies of constant width $2$ that are invariant under all permutations of the coordinates (Remark~6.5).
+
+\smallskip
+\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
 
 \begin{thebibliography}{ABNPR25}
 \bibitem[ABNPR25]{ABNPR25} A.~Arman, A.~Bondarenko, F.~Nazarov, A.~Prymak, D.~Radchenko, \emph{Small volume bodies of
 constant width}, Int. Math. Res. Not. IMRN \textbf{2025}, no.~4, rnaf020, DOI 10.1093/imrn/rnaf020; arXiv:2405.18501.
+\bibitem[ABPR25]{ABPR25} A.~Arman, A.~Bondarenko, A.~Prymak, D.~Radchenko, \emph{Small volume bodies of constant width with tetrahedral symmetries}, SIGMA
+\textbf{21} (2025), Paper No.~109, 8~pp., DOI 10.3842/SIGMA.2025.109.
 \bibitem[CFG91]{CFG91} H.~T.~Croft, K.~J.~Falconer, R.~K.~Guy, \emph{Unsolved Problems in Geometry}, Problem Books in
 Mathematics, Springer-Verlag, New York, 1991 (corrected reprint 1994).
 \bibitem[CG83]{CG83} G.~D.~Chakerian, H.~Groemer, \emph{Convex bodies of constant width}, in: Convexity and its
 Applications, Birkh\"auser, Basel, 1983, 49--96.
+\bibitem[CWV26]{CWV26} \emph{A self-contained proof of the $0.4144$ constant-width volume bound}, manuscript, first public version 23~September 2026,
+\url{https://github.com/lowrank/3d-blaschke-lebesgue}, commit \texttt{416b35cb3}.
 \bibitem[Cha66]{Cha66} G.~D.~Chakerian, \emph{Sets of constant width}, Pacific J. Math. \textbf{19} (1966), 13--21, DOI
 10.2140/pjm.1966.19.13.
 \bibitem[DZ26]{DZ26} B.~Duan, D.~Zhang, \emph{On the $n$-dimensional Blaschke--Lebesgue problem}, arXiv:2610.38257 (2026).
 \bibitem[Gru07]{Gru07} P.~M.~Gruber, \emph{Convex and Discrete Geometry}, Grundlehren Math. Wiss. \textbf{336}, Springer,
 Berlin, 2007.
+\bibitem[HPS26]{HPS26} A.~Hall, A.~Prymak, C.~Sujsuntinukul, \emph{Exponential bounds for the spherical Blaschke--Lebesgue problem},
+arXiv:2606.30960v2 (11~August 2026).
 \bibitem[Jia26]{Jia26} Y.~Jiang, \emph{A $0.41275$ lower bound for the three-dimensional Blaschke--Lebesgue problem},
 arXiv:2610.13964 (2026).
-\bibitem[Liu26]{Liu26} M.~Liu, \emph{The minimum volume of a body of constant width in three dimensions}, preprint (2026),
-Zenodo, DOI 10.5281/zenodo.25122121; AI-assisted, unrefereed.
+\bibitem[Liu26]{Liu26} M.~Liu, \emph{The minimum volume of a body of constant width in three dimensions}, preprint, version~1
+(12~December 2026), Zenodo, DOI 10.5281/zenodo.25122121; unrefereed.
+\bibitem[Loc26]{Loc26} \emph{Local volume minimality of Meissner's bodies}, note curated by A.~Prymak, Hexagon preprint 2611.01235v1
+(28~November 2026), 15~pp.; unrefereed.
 \bibitem[MMO19]{MMO19} H.~Martini, L.~Montejano, D.~Oliveros, \emph{Bodies of Constant Width. An Introduction to Convex
 Geometry with Applications}, Birkh\"auser/Springer, Cham, 2019.
 \bibitem[Nis27]{Nis27} A.~Nishioka, \emph{An improved lower bound for the three-dimensional Blaschke--Lebesgue problem from
 spectral and dual perspectives}, J. Math. Anal. Appl. \textbf{566} (2027), no.~1, 131038, DOI 10.1016/j.jmaa.2026.131038;
 arXiv:2606.01754.
+\bibitem[Rad26]{Rad26} D.~Radchenko, \emph{The solid angle of a self-dual cone}, Hexagon preprint 2612.02091v1 (14~December 2026), 4~pp.;
+unrefereed.
 \bibitem[Sch88]{Sch88} O.~Schramm, \emph{On the volume of sets having constant width}, Israel J. Math. \textbf{63} (1988),
 178--182.
+\bibitem[Sym26]{Sym26} \emph{The minimum volume of a body of constant width with tetrahedral symmetry}, note curated by A.~Prymak,
+Hexagon preprint 2612.02994v1 (16~December 2026); unrefereed.
+\bibitem[Wan26]{Wan26} H.~Wang, \emph{Volume bounds and simplex symmetry in the four-dimensional Blaschke--Lebesgue problem},
+Hexagon preprint 2612.03774v1 (December 2026); unrefereed.
+\bibitem[Wan26a]{Wan26a} H.~Wang, \emph{Volume computation and comparison for four-dimensional bodies of constant width}, Hexagon preprint 2610.00561
+(26~October 2026; v2, 28~October 2026), 22~pp.; unrefereed.
+\bibitem[Wan26b]{Wan26b} H.~Wang, \emph{Symmetric volume descent from $U_4$ and a four-dimensional lower bound}, Hexagon preprint 2610.00650
+(29~October 2026; v2, 1~December 2026), 21~pp.; unrefereed.
 \end{thebibliography}
 \end{document}

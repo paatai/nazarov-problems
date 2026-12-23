@@ -1,0 +1,1 @@
+exact for 60 random (k,J,a), k<=12: block form of G^{-1}MG^{-1}, G^{-1}, and |r|^2-r(a)^2=x^T M x>0

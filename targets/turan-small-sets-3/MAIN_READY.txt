@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+MAIN READY (PARTIAL), 04:27 PT; final version 04:34 PT (Corollary C2 added), 22 December 2026; md5 list updated 04:45 PT
+Target: N234 (Turán's lemma with exponent B(|E|)n, B(0+) = 0). The question for all frequencies and all measurable E stays OPEN.
+Proved (re-read once as a hostile referee):
+- Theorem C: if |N_δ(E)| ≤ r/32, δ ≤ r ≤ 1/4, then sup_I|P| ≤ C n^(5/2)(r/δ)^(1/2) exp(6√(2r)n + Cn|E|/δ) sup_(I∖E)|P| for all real frequencies.
+- Corollary C1: E a union of at most m intervals, m|E| ≤ c: B = C(m|E|)^(1/3), uniformly in m. Corollary C2: B ≤ C(|N_δ(E)|^(1/2) + |E|/δ).
+- Theorem D: for all measurable E, B = C max(|E|^(1/6), (Λ(P)|E|²/n)^(1/12)); so counterexamples need Λ(P)|E|² ≥ κn (D1).
+- Proposition R: the question is equivalent to its two-sided central version on [-1,1].
+General case (Λ(P)|E|² ≥ κn, dust-like E): stopped, reasons in SKETCH.md.
+constructor_A.md      md5 b4f4863de040f83fcbaf67657bcb0f4b
+blind_statements_A.md md5 65b76f3282c18581a54151d093a7184b

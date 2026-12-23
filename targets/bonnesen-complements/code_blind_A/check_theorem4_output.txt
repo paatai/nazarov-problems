@@ -1,0 +1,18 @@
+Curated by Paata Ivanisvili
+(1) identity: True
+    solution C y (1-y^2)^(-d/2): True
+(2) largest absolute errors of the formulas (central differences, step 2e-3)
+    d=3  d_l A: 2.5e-07  d_l M: 2.5e-07  d_s d_t A: 1.5e-05  d_s d_t M: 1.2e-05
+    d=4  d_l A: 4.1e-07  d_l M: 4.1e-07  d_s d_t A: 7.5e-06  d_s d_t M: 2.3e-05
+    d=5  d_l A: 4.5e-07  d_l M: 4.5e-07  d_s d_t A: 1.6e-05  d_s d_t M: 2.9e-05
+    d=6  d_l A: 3.7e-07  d_l M: 3.7e-07  d_s d_t A: 3.2e-05  d_s d_t M: 3.0e-05
+(3) d=3  error 2.0e-10
+(3) d=5  error 3.7e-05
+(4) k = 2 in R^4 against the body in R^3
+    <u,e>=0.0000  M_2=3.36710746  M(3-dim)=3.36710746   P_2=3.36710746  P(3-dim)=3.36710746
+    <u,e>=1.0000  M_2=3.14159265  M(3-dim)=3.14159265   P_2=3.14159265  P(3-dim)=3.14159265
+    <u,e>=0.2988  M_2=3.34785805  M(3-dim)=3.34785805   P_2=3.35567579  P(3-dim)=3.35567579
+    <u,e>=0.9424  M_2=3.17063755  M(3-dim)=3.17063755   P_2=3.17580793  P(3-dim)=3.17580793
+    <u,e>=0.7167  M_2=3.26052886  M(3-dim)=3.26052886   P_2=3.27550999  P(3-dim)=3.27550999
+    <u,e>=0.6003  M_2=3.29300075  M(3-dim)=3.29300075   P_2=3.30896237  P(3-dim)=3.30896237
+    largest difference 9.8e-12

@@ -1,0 +1,20 @@
+--- a/main.tex
++++ b/main.tex
+@@ -116,6 +116,8 @@
+ Let $-\infty<\kappa\le1$ and $\delta\in(0,1)$, and let $\mu$, $K$, $C$ and $T$ be as above. If $A$ is a Borel set with $C\subset A\subset K$ that satisfies \eqref{eq:I2}, then $\mu(A)\ge\varphi_{\kappa,\delta}(\mu(C))$.
+ \end{theorem}
+ 
++The hypothesis that $C$ is relatively closed can be dropped; see the end of \S\ref{sec:single-proof}.
++
+ \begin{corollary}\label{cor:Rprime}
+ Let $\mu$ and $K$ be as above, let $A\subset K$ be a Borel set and $\delta\in(0,1)$ with $\mu(A_\delta)>0$, and let $\Ac\supset A_\delta$ be the closed core of $A$ (\S\ref{sec:core}). If $\mu(\Ac)<1$, then $C=\Ac$ and the set $A\cup\Ac$ satisfy the hypotheses of Theorem~\ref{thm:R}, and
+ \[
+@@ -667,6 +669,8 @@
+ By Lemma~\ref{lem:core}, $\Ac$ is closed in $K$, $|\Ac\setminus A|=0$ and $\mu(\Ac)=\mu(A_\delta)\in(0,1)$. Put $C=\Ac$ and $A'=A\cup\Ac$. Then $C\subset A'$, and \eqref{eq:I2} holds for $A'$, because $C$ is contained in the closed core of $A$ and hence in that of $A'$ (\S\ref{sec:single-plan}). Theorem~\ref{thm:R} gives $\mu(A)=\mu(A')\ge\varphi(\mu(\Ac))=\varphi(\mu(A_\delta))$. By Lemma~\ref{lem:I2reduction} and the proof of Theorem~\ref{thm:R}, the only information about $A$ that is used, besides Lemma~\ref{lem:core} (which makes $\Ac$ a closed source set and gives $\mu(A')=\mu(A)$, through the $\delta$-property of the points of $\Ac$ on short intervals centred at them), is the $\delta$-property of the endpoints of the gaps of $\Ac$ on the initial pieces of their transport segments that lie in the closures of the gaps.
+ \end{proof}
+ 
++\emph{Source sets that are not closed.} Theorem~\ref{thm:R} holds for every Borel set $C\subset K$ with $s=\mu(C)\in(0,1)$, with the map $T=F^{-1}\circ F_C$. Indeed, let $\overline C$ be the closure of $C$ in $K$. As $T$ is continuous on $K$, the inequality in \eqref{eq:I2} holds for all $x\in\overline C$ as well. This implies $\mu(B\cap\overline C)=0$: at almost every $x\in B$ the set $A$ has density $0$, whereas for $x\in\overline C$ with $T(x)\ne x$ its lower density on one side of $x$ is at least $1-\delta$; and $\{x\in K\setminus C:T(x)=x\}$ is a null set, because $F_C-F$ vanishes on it and has the derivative $-p(x)\ne0$ at almost every point $x$ of $K\setminus C$. So $\mu(B)$ is the sum of $\mu(B\cap J)$ over the gaps $J$ of $\overline C$. For these gaps the proof of Theorem~\ref{thm:R} applies word for word, with $F_C$, $\Gamma^-$ and $\Gamma^+$ defined by means of $C$: it uses only that $\mu(C\cap J)=0$, that the inequality in \eqref{eq:I2} holds at the endpoints of $J$ in $K$, and that $\Gamma^-+m+\Gamma^+=\mu(K\setminus C)=1-s$. It gives $\mu(B)\le\omega(1-s)\,\mu(K\setminus\overline C)\le\chi(1-s)$.
++
+ \begin{remark}[Theorem~\ref{thm:R} and the proof of Theorem~\ref{thm:T1}]\label{rem:RvsT1}
+ (a) \emph{What is the same.} Both proofs bound each piece of a gap by Proposition~\ref{prop:boundary} for a normalized restriction of $\mu$ to a half-line, and both combine these bounds through the star-shapedness of $\chi$ (Lemma~\ref{lem:psi}), the inequality $\chi(u)\le\frac uU\chi(U)$ behind the superadditivity of $\chi$ in Lemma~\ref{lem:phi}(b). In both proofs every piece is estimated through an increasing map from $\nu_\kappa$. Let $\Theta$ denote the map of Lemma~\ref{lem:T} for $\mu$, and for $y\in K$ let $\eta_y=\Theta^{-1}(y)$. By the identity $S(\eta+(1-\kappa\eta)\xi)=S(\eta)S(\xi)$ (for $\kappa=0$, $S(\eta+\xi)=S(\eta)S(\xi)$), the map of Lemma~\ref{lem:T} for the normalized restriction of $\mu$ to $(y,\beta)$ is $\xi\mapsto\Theta(\eta_y+(1-\kappa\eta_y)\xi)$, and similarly for left half-lines with the map for the reflection of $\mu$. So in either proof all estimates can be read in the coordinates of one map from $\nu_\kappa$ to $\mu$ and of its mirror image; compare Remark~\ref{rem:centre}(b).
+ 

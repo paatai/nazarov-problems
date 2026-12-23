@@ -1,0 +1,31 @@
+   21s start 0: Q=0.6618 (finer grid 0.6604) c=0.406 delta=6.804 Lambda=4.044 cap A=0.6602 n=1 comps=[('0.98016', '0.00063', '0.0175')]
+  197s start 1: Q=0.6563 (finer grid 0.6550) c=0.920 delta=62.99 Lambda=5.027 cap A=0.6549 n=11 comps=[('0.99824', '-0.00947', '1.57e-09'), ('0.99945', '0.04426', '4.01e-09'), ('0.99721', '-0.00311', '0.00135'), ('0.99922', '-0.00754', '4.01e-06'), ('0.99691', '-0.01062', '3.45e-09'), ('0.99899', '0.04930', '1.04e-07'), ('0.99001', '-0.00911', '3.95e-10'), ('0.99011', '-0.01455', '1.03e-10'), ('0.99954', '0.04388', '1.9e-09'), ('0.99323', '-0.00255', '9.91e-11'), ('0.99381', '-0.01024', '2.13e-10')]
+  230s start 2: Q=0.6639 (finer grid 0.6625) c=0.411 delta=7.078 Lambda=4.193 cap A=0.6448 n=2 comps=[('0.98654', '0.17847', '0.0101'), ('0.98511', '0.15699', '0.00803')]
+Traceback (most recent call last):
+  File "/agent/repos/nazarov-problems/targets/disc-capacity-2/code_audit_A/climb.py", line 116, in <module>
+    [("%.5f" % abs(z), "%.5f" % np.angle(z), "%.3g" % r) for z, r in comps]), flush=True)
+^^
+  File "/agent/repos/nazarov-problems/targets/disc-capacity-2/code_audit_A/climb.py", line 94, in main
+    fail = 0
+             
+  File "/agent/repos/nazarov-problems/targets/disc-capacity-2/code_audit_A/climb.py", line 18, in Q
+    e = Env(comps, delta)
+         ^^^^^^^^^^^^^^^^^
+  File "/agent/repos/nazarov-problems/targets/disc-capacity-2/code_audit_A/envelope_attack.py", line 75, in cap_level
+    return cap_sublevel(f, self.feats, self.fsize, eps=eps, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/agent/repos/nazarov-problems/targets/disc-capacity-2/code_audit_A/potcap.py", line 269, in cap_sublevel
+    t = Tree(f, feats, fsize, eps=eps, base=base, box=box, **kw)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/agent/repos/nazarov-problems/targets/disc-capacity-2/code_audit_A/potcap.py", line 212, in __init__
+    val[ins] = self.f(P[ins])
+               ^^^^^^^^^^^^^^
+  File "/agent/repos/nazarov-problems/targets/disc-capacity-2/code_audit_A/envelope_attack.py", line 72, in f
+    v = self.u(z) + t
+        ^^^^^^^^^
+  File "/agent/repos/nazarov-problems/targets/disc-capacity-2/code_audit_A/envelope_attack.py", line 67, in u
+    return np.log(np.maximum(1.0, np.abs(np.asarray(z).ravel()))) + self.all.potsum(z, self.dq) - self.M
+                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/agent/repos/nazarov-problems/targets/disc-capacity-2/code_audit_A/potcap.py", line 63, in potsum
+    _lib.potsum(len(x), np.ascontiguousarray(x.real), np.ascontiguousarray(x.imag), len(self.p), *self._args(),
+KeyboardInterrupt

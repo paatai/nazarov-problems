@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+Output of: python3 lemma11_check.py
+largest relative error of the identity: 3.39e-13; all g_{kl} > 0
+singular values of the Laplacian: [26.7241 19.3511 18.2186  0.    ]

@@ -20,7 +20,7 @@
 | Lemmas 2.1–2.3 | genus-0 factorization with Jensen applied to g = f/z^m, i.e. to n − m; smoothed counting function H, φ = log H(e^u), with (H3) stated as the identity H(t) = m + Σ_k min{1, t/\|a_k\|}; measurability of {arg f ∈ Ω} and Borel measurability of s ↦ X(s) | verified; audit fixes F2, F4 applied; (H3) identity and one-line proof added in the revision (paper audit 1 O7) |
 | Lemma 3.1 | counting with bounded variation (Koksma type), parts (a)–(c), full proof | verified |
 | Lemma 3.2 | per-circle lemma, δ = μ/η + 2μ/(1−η−β) + 12ημ/(1−η−β)² + V₀/λ², full proof in six steps | verified; fixes F1 (full-circle case), F5 (V₀/λ²), F6 (variation of the far series) applied |
-| Prop. 3.4 | sharpness of the order μ on one circle: m zeros at 0 and M aligned zeros at (1−d)e^{iθ_j} give liminf_{d→0}(1 − X(1)) ≥ μ/(2+μ) | new in the revision (paper audit 1 R4/O10, paper audit 2 R2); full proof; awaiting confirmation by both auditors |
+| Prop. 3.4 | sharpness of the order μ on one circle: m zeros at 0 and M aligned zeros at (1−d)e^{iθ_j} give liminf_{d→0}(1 − X(1)) ≥ μ/(2+μ) | new in the revision (paper audit 1 R4/O10, paper audit 2 R2); full proof; confirmed by both auditors and by a blind check (see below) |
 | Lemma 4.1, §4.3 | good circles; averaging over log r with weight 2e^{−2u} | verified |
 | Thm. B (§5) | 1 − κ*(ρ) ≥ c₀(ρ) > 0 for every ρ ∈ (0,1), and ≥ exp(−3.85/ρ − 3.5) for 0 < ρ ≤ 1/2 (Fryntov-type function tested on the complement of a thin sector) | verified; κ* < 1 credited as implicit in NS04 (§1.4, Remark 5.3(ii)); only the explicit bound is claimed new, as elementary |
 | Remark 5.3 | openings ≤ π; NS04's example for ρ > 1/2; T = e^{1/ρ} nearly optimizes the bound of this argument (limit constant 3.8387…); for T = 10, ρ = 1/2 the flat discs are much larger than the discs D_k of the proof | — |
@@ -76,3 +76,5 @@ All files are < 1 MB; every output is `.txt`. Nothing in `code/` is used in the 
   (audit 2 + blind). Awaiting audit 1's re-review.
 - 2026-12-06 14:58 PT: audit 1 re-review: **PASS** (R1–R4 resolved; Proposition 3.4 correct and complete). **FINAL**: both paper audits PASS on the
   current version (13 pp.).
+
+**Acknowledgments (22 December 2026, 21:59 PT).** The earlier acknowledgment sentence is replaced by the standard one. Nothing else changed: the texts of the old and the new PDF were compared word by word. `main.tex` md5 cb07277c65082157956390a3d1152a2f (before: 5e0b5fdbafb3eb4fb9f28ac37eac21a2), `main.pdf` 13 pages, md5 2543909c58e83387e274e3b55ddac488 (before: 979a8a1055ef9696ff72a1ac99d89d16); four runs, clean log. Checksums further up belong to earlier versions. The paper stays FINAL.

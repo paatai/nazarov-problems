@@ -1,0 +1,4 @@
+l=2: numerical 0.00000   formula 0.00000
+l=4: numerical 2.62499   formula 2.62500
+l=6: numerical 4.43508   formula 4.43510
+l=8: numerical 6.07089   formula 6.07092

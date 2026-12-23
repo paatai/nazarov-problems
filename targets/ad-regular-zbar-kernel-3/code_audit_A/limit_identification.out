@@ -1,0 +1,5 @@
+N =  250 per segment: |difference| for t^0..t^3, part without j: 5.9e-06 1.9e-03 7.3e-03 7.1e-03; part with j: 1.8e-11 1.3e-03 3.2e-02 3.3e-02
+N =  500 per segment: |difference| for t^0..t^3, part without j: 1.5e-06 9.4e-04 3.6e-03 3.5e-03; part with j: 1.8e-11 6.2e-04 1.6e-02 1.6e-02
+N = 1000 per segment: |difference| for t^0..t^3, part without j: 3.7e-07 4.7e-04 1.8e-03 1.8e-03; part with j: 1.8e-11 3.1e-04 7.9e-03 8.2e-03
+N = 2000 per segment: |difference| for t^0..t^3, part without j: 9.2e-08 2.3e-04 9.1e-04 8.9e-04; part with j: 1.8e-11 1.6e-04 4.0e-03 4.1e-03
+sizes of the coefficients: 2.15 1.80 1.18 0.40; 0.00 0.82 4.49 1.48

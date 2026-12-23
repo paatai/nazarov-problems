@@ -1,0 +1,5 @@
+dP dQ dR / (dlam dt dC) = 8*exp(6*lam) ; 16Area^2 = 1 - C**2 * 4 p^2 q^2
+(-a,-b) [u,v]-(u-v) = 0 ; adjoint identity residual = 0
+(a,-c) [u,v]-(u-v) = 0 ; adjoint identity residual = 0
+(b,c) [u,v]-(u-v) = 0 ; adjoint identity residual = 0
+(X+s)(X1+s) - (Es^2-H_x^2) = 0

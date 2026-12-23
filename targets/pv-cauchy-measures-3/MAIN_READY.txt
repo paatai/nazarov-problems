@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+MAIN RESULT READY, 07:37 PT, Tuesday 22 December 2026. Problem N054, target pv-cauchy-measures-3.
+constructor_A.md md5 ee91454daf0ba98d5265ca7f1de45c26; blind_statements_A.md md5 c39500be89215296481ac8693f3ef5a4. Proofs written out and re-read line by line as a hostile referee.
+
+Theorem 1. A complex measure without atoms has C(nu)=0 nu-a.e. if and only if it is a limit in total variation of explicit ones (finitely many disjoint C^1 arcs, Cnu = P(z) prod((z-a_i)(z-b_i))^(-1/2), deg P < number of arcs). With atoms: rational functions in place of P, and C(nu)=0 at each atom. On the line: intervals, real P for real nu.
+Corollary 2. For a fixed rectifiable set E of finite length this describes all densities g with C(g H^1|_E)=0 a.e. on E.
+Theorem 3. Positive solutions on the line: (a) explicit formula with two free sets E, F; (b) geometric criterion for the domain int Cnu dz, {u>H(v)}: limsup (H(v')-H(v))/|v'-v| <= 0 for a.e. v (answers the Question of Melnikov-Poltoratski-Volberg 2008, Section 5, p. 306); (c) norm limits of positive finite-gap solutions of the same mass.
+Theorem 4. One Lipschitz graph: linear bijection with pairs of Smirnov functions with equal boundary values; positive solutions = a cone.
+Open: positive solutions off a line by positive explicit ones; which sets carry positive solutions.

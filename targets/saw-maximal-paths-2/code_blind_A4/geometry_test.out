@@ -1,0 +1,12 @@
+K2, radius of the empty disc 12.3: 5738 pairs (xi,y,sign) correct, 822 of them in the diagonal case
+K2, radius of the empty disc 15.7: 21184 pairs (xi,y,sign) correct, 2844 of them in the diagonal case
+K2, radius of the empty disc 25.2: 46982 pairs (xi,y,sign) correct, 5072 of them in the diagonal case
+K2, radius of the empty disc 101.5: 58 pairs (xi,y,sign) correct, 0 of them in the diagonal case
+   the second neighbour s_(m+-2) of c occurs in 3166 cases
+K2, empty disc of radius 100.41 around xi: 48 pairs (y,sign) correct, 48 of them in the diagonal case
+K2, empty disc of radius 101.82 around xi: 50 pairs (y,sign) correct, 50 of them in the diagonal case
+K2, empty disc of radius 106.07 around xi: 346 pairs (y,sign) correct, 60 of them in the diagonal case
+K2, empty disc of radius 101.12 around xi: 412 pairs (y,sign) correct, 116 of them in the diagonal case
+K2, empty disc of radius 102.53 around xi: 110 pairs (y,sign) correct, 110 of them in the diagonal case
+   the second neighbour s_(m+-2) of c occurs in 158 cases
+6.1: 292 cases correct (induced path, two ears), at least 0.383 l^2 sites (l >= 150)

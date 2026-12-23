@@ -1,0 +1,2 @@
+# Curated by Paata Ivanisvili
+n=6, 1484 points: largest relative difference V2: 1.9e-09, V1: 1.0e-08

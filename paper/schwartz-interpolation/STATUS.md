@@ -226,3 +226,4 @@ including the new Remark 8.2, verified by both referees).
   all required changes applied in full (l. 232: Satz 1.4's hypothesis — exact sequences of nuclear Fréchet spaces; l. 117: the absolute-convergence
   condition of [CR, Cor. 4.2] restored); clean build, PDF current, metadata fine. Status: **FINAL** (passed two independent paper audits).
 
+**Acknowledgments (22 December 2026, 21:59 PT).** The earlier acknowledgment sentence is replaced by the standard one. Nothing else changed: the texts of the old and the new PDF were compared word by word. `main.tex` md5 b6b1eab8abd4c4dc8591a151df16eded (before: 3fd4b061f80db89b2baa4704ecdea1f5), `main.pdf` 20 pages, md5 f0d1ee3460fbca2d7274d2b49a092685 (before: 0b39d05307f189723c2973d69e16b929); four runs, clean log. Checksums further up belong to earlier versions. The paper stays FINAL.

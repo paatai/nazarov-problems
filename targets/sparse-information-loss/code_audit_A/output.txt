@@ -1,0 +1,102 @@
+== ntv_check.py 11
+Two weights (sigma_N, w_N): all entries are constants for norm^2; the last two are the sparse operator
+N= 3  A2 1.000 | square functions 0.417 3.672 | T0 testing 4.080 1.670 || sparse testing 5.80 (dual 4.95), /(N+1)^2: 0.363
+N= 4  A2 1.000 | square functions 0.419 3.836 | T0 testing 4.535 0.943 || sparse testing 9.35 (dual 5.66), /(N+1)^2: 0.374
+N= 5  A2 1.000 | square functions 0.421 3.918 | T0 testing 4.791 0.501 || sparse testing 13.51 (dual 5.97), /(N+1)^2: 0.375
+N= 6  A2 1.000 | square functions 0.421 3.959 | T0 testing 4.927 0.258 || sparse testing 18.26 (dual 6.08), /(N+1)^2: 0.373
+N= 7  A2 1.000 | square functions 0.422 3.979 | T0 testing 4.997 0.131 || sparse testing 23.58 (dual 6.10), /(N+1)^2: 0.368
+N= 8  A2 1.000 | square functions 0.422 3.990 | T0 testing 5.032 0.066 || sparse testing 29.48 (dual 6.08), /(N+1)^2: 0.364
+N= 9  A2 1.000 | square functions 0.422 3.995 | T0 testing 5.050 0.033 || sparse testing 35.98 (dual 6.06), /(N+1)^2: 0.360
+N=10  A2 1.000 | square functions 0.422 3.997 | T0 testing 5.059 0.017 || sparse testing 43.10 (dual 6.04), /(N+1)^2: 0.356
+N=11  A2 1.000 | square functions 0.422 3.999 | T0 testing 5.063 0.008 || sparse testing 50.83 (dual 6.03), /(N+1)^2: 0.353
+One weight (Section 8.3), w=1/sigma: everything divided by K^2=4^N (the size of [w]_{A_2})
+N= 3  A2 0.258 | square functions 2.510 1.646 | T0 testing 7.663 5.020 || sparse testing 2.28 (dual 1.26), /(N+1)^2: 0.142
+N= 4  A2 0.252 | square functions 2.805 1.721 | T0 testing 8.738 5.497 || sparse testing 4.13 (dual 1.38), /(N+1)^2: 0.165
+N= 5  A2 0.250 | square functions 2.959 1.932 | T0 testing 9.232 5.704 || sparse testing 6.31 (dual 1.45), /(N+1)^2: 0.175
+N= 6  A2 0.250 | square functions 3.038 2.079 | T0 testing 9.465 5.973 || sparse testing 8.74 (dual 1.51), /(N+1)^2: 0.178
+N= 7  A2 0.250 | square functions 3.077 2.253 | T0 testing 9.576 6.116 || sparse testing 11.39 (dual 1.58), /(N+1)^2: 0.178
+N= 8  A2 0.250 | square functions 3.097 2.360 | T0 testing 9.630 6.199 || sparse testing 14.28 (dual 1.66), /(N+1)^2: 0.176
+N= 9  A2 0.250 | square functions 3.107 2.468 | T0 testing 9.657 6.309 || sparse testing 17.45 (dual 1.74), /(N+1)^2: 0.174
+N=10  A2 0.250 | square functions 3.112 2.528 | T0 testing 9.670 6.366 || sparse testing 20.91 (dual 1.80), /(N+1)^2: 0.173
+N=11  A2 0.250 | square functions 3.115 2.589 | T0 testing 9.677 6.395 || sparse testing 24.67 (dual 1.85), /(N+1)^2: 0.171
+
+== hilbert_check.py
+(A) pair (sigma_N, w_N); the chain has N+1 cubes
+  J=1 N= 3: norm of H  2.172   quadratic mean of |H sigma|/a^j on P_N  0.901   (sparse sum 4; 8 pieces)
+  J=1 N= 4: norm of H  2.229   quadratic mean of |H sigma|/a^j on P_N  1.072   (sparse sum 5; 16 pieces)
+  J=1 N= 5: norm of H  2.260   quadratic mean of |H sigma|/a^j on P_N  1.166   (sparse sum 6; 32 pieces)
+  J=1 N= 6: norm of H  2.277   quadratic mean of |H sigma|/a^j on P_N  1.215   (sparse sum 7; 64 pieces)
+  J=1 N= 7: norm of H  2.285   quadratic mean of |H sigma|/a^j on P_N  1.240   (sparse sum 8; 128 pieces)
+  J=1 N= 8: norm of H  2.289   quadratic mean of |H sigma|/a^j on P_N  1.253   (sparse sum 9; 256 pieces)
+  J=1 N= 9: norm of H  2.292   quadratic mean of |H sigma|/a^j on P_N  1.260   (sparse sum 10; 512 pieces)
+  J=1 N=10: norm of H  2.293   quadratic mean of |H sigma|/a^j on P_N  1.263   (sparse sum 11; 1024 pieces)
+  J=2 N= 3: norm of H  2.226   quadratic mean of |H sigma|/a^j on P_N  0.895   (sparse sum 4; 43 pieces)
+  J=2 N= 4: norm of H  2.282   quadratic mean of |H sigma|/a^j on P_N  1.072   (sparse sum 5; 211 pieces)
+  J=2 N= 5: norm of H  2.303   quadratic mean of |H sigma|/a^j on P_N  1.169   (sparse sum 6; 931 pieces)
+  J=2 N= 6: norm of H  2.309   quadratic mean of |H sigma|/a^j on P_N  1.219   (sparse sum 7; 3907 pieces)
+(B) modified pair, chain of m cubes, ratio of consecutive cubes at most 2^(r+2)
+  J=1 r=3 m=  8: norm of H  2.111   quadratic mean of |H sigma|/a^j on E_P  1.316   (sparse sum >= 8; 54 pieces)
+  J=1 r=4 m= 16: norm of H  2.113   quadratic mean of |H sigma|/a^j on E_P  1.338   (sparse sum >= 16; 234 pieces)
+  J=1 r=5 m= 32: norm of H  2.112   quadratic mean of |H sigma|/a^j on E_P  1.344   (sparse sum >= 32; 978 pieces)
+  J=2 r=3 m=  8: norm of H  2.123   quadratic mean of |H sigma|/a^j on E_P  1.324   (sparse sum >= 8; 2810 pieces)
+  J=2 r=4 m= 16: norm of H  2.113   quadratic mean of |H sigma|/a^j on E_P  1.345   (sparse sum >= 16; 54290 pieces)
+    the same with m much larger than 2^r: |H sigma| grows like m/2^r
+  J=1 r=3 m=  8: quadratic mean of |H sigma|/a^j on E_P  1.316   m/2^r = 1.00
+  J=1 r=3 m= 16: quadratic mean of |H sigma|/a^j on E_P  1.569   m/2^r = 2.00
+  J=1 r=3 m= 24: quadratic mean of |H sigma|/a^j on E_P  1.818   m/2^r = 3.00
+  J=1 r=3 m= 32: quadratic mean of |H sigma|/a^j on E_P  2.066   m/2^r = 4.00
+  J=1 r=3 m= 40: quadratic mean of |H sigma|/a^j on E_P  2.314   m/2^r = 5.00
+  J=1 r=4 m= 40: quadratic mean of |H sigma|/a^j on E_P  1.713   m/2^r = 2.50
+  J=1 r=5 m= 40: quadratic mean of |H sigma|/a^j on E_P  1.407   m/2^r = 1.25
+
+== lemma_checks.py
+(1) Lemma 6: min over sampled (x,y) of [sum_k 1_E 1_E K_k - sparse kernel] (must be >= 0), and max |int phi_Q^k|/|Q|
+   r=3: 5 cubes, min difference 0.000, cancellation error 1.1e-16
+   r=3: 6 cubes, min difference 0.000, cancellation error 5.6e-17
+   r=3: 5 cubes, min difference 0.000, cancellation error 2.2e-16
+   r=4: 8 cubes, min difference 0.000, cancellation error 1.7e-16
+   r=4: 13 cubes, min difference 0.000, cancellation error 1.7e-16
+   r=4: 9 cubes, min difference 0.000, cancellation error 1.1e-16
+   r=5: 13 cubes, min difference 0.000, cancellation error 1.7e-16
+   r=5: 13 cubes, min difference 0.000, cancellation error 1.7e-16
+   r=5: 6 cubes, min difference 0.000, cancellation error 2.2e-16
+(2) Lemma 7: sup |K||x-y|, sup |K(x,y)-K(x',y)||x-y|^2/|x-x'|, max |int K dx|
+   coefficients that change with u
+   3 scales: 0.176  1.340  0.0e+00
+   4 scales: 0.165  1.642  0.0e+00
+   5 scales: 0.153  1.818  0.0e+00
+   6 scales: 0.127  1.818  0.0e+00
+   7 scales: 0.113  1.784  0.0e+00
+   coefficients that depend on the interval only
+   3 scales: 0.328  1.538  0.0e+00
+   4 scales: 0.314  1.703  0.0e+00
+   5 scales: 0.340  1.818  0.0e+00
+   6 scales: 0.398  1.877  0.0e+00
+   7 scales: 0.348  1.907  0.0e+00
+(3) A_2 characteristic of the example of Section 8.3 divided by 4^N (all intervals between break points)
+   N=3, 1 levels: 0.279  (26 break points)
+   N=3, 2 levels: 0.286  (116 break points)
+   N=3, 3 levels: 0.286  (566 break points)
+   N=4, 1 levels: 0.262  (50 break points)
+   N=4, 2 levels: 0.267  (596 break points)
+   N=5, 1 levels: 0.255  (98 break points)
+   N=5, 2 levels: 0.258  (2708 break points)
+   N=6, 1 levels: 0.253  (194 break points)
+
+== hilbert_one_weight.py (supplement B)
+kap=N^2, kap1=N^3 (parameters of the proof)
+  N   [w]_A2/kap1   |H|^2/kap1   sparse^2/(kap1 N)   M^2/(kap1 N)   sparse/|H|   M/|H|   two-weight |H: gamma->lambda|
+  2     14.771    101.239      3.380            2.975        0.258     0.242        5.743
+  3     13.997     83.640      2.986            2.510        0.327     0.300        5.748
+  4     13.539     77.086      2.845            2.335        0.384     0.348        5.762
+  5     13.733     73.917      2.778            2.248        0.434     0.390        5.759
+  6     13.834     71.864      2.740            2.196        0.478     0.428        5.758
+  7     13.893     70.429      2.715            2.161        0.519     0.463        5.758
+kap=N, kap1=N^2
+  N   [w]_A2/kap1   |H|^2/kap1   sparse^2/(kap1 N)   M^2/(kap1 N)   sparse/|H|   M/|H|   two-weight |H: gamma->lambda|
+  2     17.723    142.547      4.052            3.564        0.238     0.224        5.743
+  3     18.686    125.343      3.637            3.060        0.295     0.271        5.748
+  4     19.148    117.416      3.450            2.835        0.343     0.311        5.762
+  5     19.939    115.060      3.351            2.714        0.382     0.343        5.759
+  6     20.519    113.286      3.285            2.636        0.417     0.374        5.758
+  7     20.968    111.890      3.239            2.581        0.450     0.402        5.758

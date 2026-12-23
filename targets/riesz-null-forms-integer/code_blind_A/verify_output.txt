@@ -1,0 +1,27 @@
+all_d_s11.json | s = 11, exponents in [-7,1], all d >= 15, l >= 8 in one piece and l = 0,...,7 one by one: VERIFIED | Gamma check, relative error 1.0e-57
+all_d_s13.json | s = 13, exponents in [-9,2], all d >= 19, l >= 20 in one piece and l = 0,...,19 one by one: VERIFIED | Gamma check, relative error 1.7e-59
+all_d_s3.json | s = 3, exponents in [-3,1], all d >= 7, l >= 4 in one piece and l = 0,...,3 one by one: VERIFIED | Gamma check, relative error 3.5e-61
+all_d_s5.json | s = 5, exponents in [-4,1], all d >= 9, l >= 4 in one piece and l = 0,...,3 one by one: VERIFIED | Gamma check, relative error 1.1e-58
+all_d_s7.json | s = 7, exponents in [-5,1], all d >= 11, l >= 4 in one piece and l = 0,...,3 one by one: VERIFIED | Gamma check, relative error 4.7e-60
+all_d_s9.json | s = 9, exponents in [-6,1], all d >= 13, l >= 4 in one piece and l = 0,...,3 one by one: VERIFIED | Gamma check, relative error 2.0e-59
+d53_s15.json | s = 15, exponents in [-10,2], d = 53, l >= 8 in one piece and l = 0,...,7 one by one: VERIFIED | Gamma check, relative error 2.9e-59
+d53_s17.json | s = 17, exponents in [-11,2], d = 53, l >= 8 in one piece and l = 0,...,7 one by one: VERIFIED | Gamma check, relative error 4.1e-59
+d53_s19.json | s = 19, exponents in [-12,2], d = 53, l >= 8 in one piece and l = 0,...,7 one by one: VERIFIED | Gamma check, relative error 1.2e-56
+d53_s21.json | s = 21, exponents in [-13,2], d = 53, l >= 8 in one piece and l = 0,...,7 one by one: VERIFIED | Gamma check, relative error 8.7e-58
+d53_s23.json | s = 23, exponents in [-14,2], d = 53, l >= 8 in one piece and l = 0,...,7 one by one: VERIFIED | Gamma check, relative error 5.3e-53
+d53_s25.json | s = 25, exponents in [-15,2], d = 53, l >= 8 in one piece and l = 0,...,7 one by one: VERIFIED | Gamma check, relative error 1.1e-55
+d53_s27.json | s = 27, exponents in [-16,2], d = 53, l >= 8 in one piece and l = 0,...,7 one by one: VERIFIED | Gamma check, relative error 1.6e-53
+d53_s29.json | s = 29, exponents in [-17,2], d = 53, l >= 8 in one piece and l = 0,...,7 one by one: VERIFIED | Gamma check, relative error 2.8e-53
+d53_s31.json | s = 31, exponents in [-18,2], d = 53, l >= 8 in one piece and l = 0,...,7 one by one: VERIFIED | Gamma check, relative error 2.4e-50
+d53_s33.json | s = 33, exponents in [-19,2], d = 53, l >= 8 in one piece and l = 0,...,7 one by one: VERIFIED | Gamma check, relative error 6.8e-54
+d53_s35.json | s = 35, exponents in [-20,2], d = 53, l >= 8 in one piece and l = 0,...,7 one by one: VERIFIED | Gamma check, relative error 2.3e-53
+d53_s37.json | s = 37, exponents in [-21,2], d = 53, l >= 8 in one piece and l = 0,...,7 one by one: VERIFIED | Gamma check, relative error 3.8e-51
+d53_s39.json | s = 39, exponents in [-22,2], d = 53, l >= 16 in one piece and l = 0,...,15 one by one: VERIFIED | Gamma check, relative error 2.9e-47
+d53_s41.json | s = 41, exponents in [-23,2], d = 53, l >= 16 in one piece and l = 0,...,15 one by one: VERIFIED | Gamma check, relative error 9.2e-49
+d53_s43.json | s = 43, exponents in [-24,2], d = 53, l >= 16 in one piece and l = 0,...,15 one by one: VERIFIED | Gamma check, relative error 1.5e-47
+d53_s45.json | s = 45, exponents in [-25,2], d = 53, l >= 8 in one piece and l = 0,...,7 one by one: VERIFIED | Gamma check, relative error 3.6e-43
+d53_s47.json | s = 47, exponents in [-26,2], d = 53, l >= 16 in one piece and l = 0,...,15 one by one: VERIFIED | Gamma check, relative error 7.8e-42
+
+real	5m56.442s
+user	1m14.007s
+sys	0m0.052s

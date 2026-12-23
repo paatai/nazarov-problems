@@ -1,0 +1,4 @@
+3000 configurations
+mean number of holes / bound 2(1+log 2)N|E|/r        : at most 0.591
+probability of an outer hole / bound 2|N_delta(E)|/r : at most 0.691
+mean of |E cap L_s^+| / bound 2 l|E|/r               : at most 1.001

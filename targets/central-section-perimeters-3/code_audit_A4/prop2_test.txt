@@ -1,0 +1,2 @@
+seed 11 box 0: 700 cases; best arcs of type (A) 590, (B) 110, with a corner on the line (*) 0, OTHER 0
+seed 12 box 1: 700 cases; best arcs of type (A) 536, (B) 158, with a corner on the line (*) 6, OTHER 0

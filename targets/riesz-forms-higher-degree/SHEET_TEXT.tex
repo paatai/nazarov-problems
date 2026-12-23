@@ -1,0 +1,42 @@
+% Curated by Paata Ivanisvili
+% Ready text for the sheets N037, N041, N045, N050, N056: limits of three-point arguments.
+% Source: targets/riesz-forms-higher-degree/AUDIT.md (audit and independent reconstruction VALID, 22 December 2026).
+% Not a stand-alone document. State on 22 December 2026: none of the five sheets contains this text.
+%
+% HOW TO USE
+% 1. Paste BLOCK B into the paragraph "What remains".
+%    N041: in place of the bracket "(Kernels whose form is non-negative only for positive measures are not excluded.)".
+%    N037, N045, N050, N056: after the sentence "... This limits the method and is no evidence against ...".
+%    Order and dimension are written \ord and \dimn. Replace them, or define before the paragraph:
+%       N037:              \newcommand{\ord}{m}\newcommand{\dimn}{n}
+%       N041, N045, N056:  \newcommand{\ord}{s}\newcommand{\dimn}{d}
+%       N050:              \newcommand{\ord}{n}\newcommand{\dimn}{d}
+% 2. BLOCK A is for non-integer s only: one item for "Previous results" on N041 (N045, N056: "see problem N041").
+%    It is a theorem from the literature, not a result of this project. Not for N037, N050.
+% 3. BLOCK C: bibliography entry for BLOCK A. Far99 is already on N037 and N041.
+% 4. Do not write "there is no proof of degree three" or "no three-point proof exists". What is proved is stated in BLOCK B.
+% 5. If the range of positive pairs changes, nothing in these blocks changes.
+
+% ===== BLOCK A (N041, Previous results) =====
+\item \emph{Density differences.} Chousionis, Prat and Tolsa \cite[Theorem~1.1]{CPT16} proved for every non-integer $s\in(0,d)$ and every Radon measure $\mu$ on $\R^d$ that
+$\int\!\int_0^\infty\bigl(\frac{\mu(B(x,r))}{r^s}\bigr)^2\frac{dr}r\,d\mu(x)$ is comparable with
+$\int\!\int_0^\infty\bigl|\frac{\mu(B(x,r))}{r^s}-\frac{\mu(B(x,2r))}{(2r)^s}\bigr|^2\frac{dr}r\,d\mu(x)$; this answered a question of Nazarov. Hence the conjecture is equivalent to the following
+statement on the oscillation of the density: if $R^s_\mu$ is bounded on $L^2(\mu)$, then the second integral, taken for the restriction of $\mu$ to a cube $Q$, is at most $C\mu(Q)$ for all $Q$.
+
+% ===== BLOCK B (all five sheets, What remains) =====
+Two facts show what an argument with three points of the measure has to use for the remaining pairs. Let $\mathsf M$ and $\mathsf m$ be the largest and the smallest of the distances of $x,y,z$.
+\emph{First, a non-negative remainder does not help.} Let $1<\ord<\dimn$. If a multiple of the sum of $K(x-y)\cdot K(x-z)$ over the three vertices equals the sum over the vertices of kernels
+$B_x(y,z)$ that are positive semi-definite in $(y,z)$, plus a function $N(x,y,z)\ge0$, all of them continuous functions of the three distances,
+homogeneous of degree $-2\ord$ and of size at most $C\,\mathsf M^{-\ord-1}\mathsf m^{1-\ord}$, then $N=0$.
+(The function $\operatorname{area}(x,y,z)^{-(\dimn-\ord)}$ is positive, positive semi-definite about every vertex, and orthogonal to that sum.)
+\emph{Secondly, symmetry, positivity and growth are not enough.} If $\ord\ge62$, $\dimn-\ord\ge36$, or if $\ord\ge32$, $\dimn-\ord\ge60$, there are functions $\rho_2(x,y)\ge0$ and
+$\rho_3(x,y,z)\ge0$ with the following properties of the correlation functions of a random measure $\mu$ that satisfies $\mu(B(x,r))\le\Lambda r^{\ord}$: they are symmetric and invariant under
+translations; they are positive semi-definite about every point; and the integral of $\rho_{j+1}$ in the last variable over any ball of radius $r$ is at most $\Lambda r^{\ord}\rho_j$ ($\rho_1=1$).
+Computed with $\rho_2$ and $\rho_3$, the truncated Riesz transforms have bounded mean square, uniformly in the truncations, but the density $\mu(B(x,r))/r^{\ord}$ oscillates by a fixed amount at every
+scale. So for these pairs a bound for the oscillation of the density by the Riesz transform does not follow from these properties of pairs and triples alone.
+This does not say that no argument with three points exists: other uses of the growth condition (for instance, a square multiplied by $\Lambda r^{\ord}-\mu(B(a,r))$ at a point $a$ that need not belong to
+the support), kernels whose form is non-negative only for positive measures, and arguments with four or more points are not excluded. It is no evidence against the statement of the problem.
+
+% ===== BLOCK C (bibliography, N041) =====
+\bibitem{CPT16} V.~Chousionis, L.~Prat, X.~Tolsa, \emph{Square functions of fractional homogeneity and Wolff potentials}, Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2016}, no.~8, 2295--2319;
+DOI~10.1093/imrn/rnv202, arXiv:1410.5272.

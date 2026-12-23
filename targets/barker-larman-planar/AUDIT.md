@@ -147,3 +147,5 @@ Constructor G (bc-6be64b4e) attacked (H_F): `constructor_G.md` (md5 43646c43…,
 PARTIAL (modest)**; the sheet is unchanged. The attack on N116 is paused: the Stokes risk suggests the analytic route may not
 close, and capacity goes to the seventh-pass targets unless the planner ranks N116 again. Wherever F3 is cited later,
 G0's correction applies.
+
+*Credit, added on 22 December 2026, 17:15 PT:* the equality of the rotation numbers and the even denominator in Proposition 2 were proved, by the same conservation of area, by A. Kravatskiy, `results/geometry/barker-larman-even-period/solution.md`, commit b85eef11a2, 7 December 2026, 21:03 PT, 16 hours before `constructor_A.md`, and again by A. Vázquez Velasco, `barker-larman-poncelet-parity.md`, commit 16ceb71f9, 17 December, 12:05 PT. Both texts are not refereed and not checked by us. Proposition 2 was never called new here.

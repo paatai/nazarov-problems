@@ -1,0 +1,12 @@
+1. (2.2) exact: True
+2. Lemma 3.3: True
+3. div T: True  uniqueness identity: True  T:DX in Section 7: True
+4. squares of F': 9*z/4 -z**2   zero rays (degrees): [60, 180, 300]
+5. |q'-y|/t <= 1.00125 (claimed 1.1);  |y'|/delta_1 <= 0.0781 (claimed <0.1);  Lipschitz const of g <= 0.1005 (claimed 1/9)
+   flux, d=2: 0.44399 0.44399
+   flux, d=3: 0.46651 0.46651
+6. K(x).K(y)+K(x-y).K(x)+K(y-x).K(y) = c^2/2: True
+   decomposition of J on a random discrete measure: 14.9109029822 14.9109029822
+   line at distance 1 from 0 in R^3, N=  50: J=1.4041 (bounded in N),  int m c^2=36.7408 (limit 4 pi^2=39.4784)
+   line at distance 1 from 0 in R^3, N= 200: J=1.4966 (bounded in N),  int m c^2=38.7848 (limit 4 pi^2=39.4784)
+   line at distance 1 from 0 in R^3, N= 800: J=1.5200 (bounded in N),  int m c^2=39.3044 (limit 4 pi^2=39.4784)

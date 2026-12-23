@@ -1,0 +1,4 @@
+(A) reduction to one word, exact: (length, vectors, worst quotient <= 1): (40, 741, 0.15089003971403636) (40, 7770, 0.15983546721818392) (65, 2080, 0.06665687995733334)
+(B) motion (configurations tested, exceptional or of measure 0): (18932, 1068) (5747, 253) (5803, 197)
+(C) f = sum f_R, f_R = 0 for |R| > k, |f_R| <= 2^|R|: ok
+(D) identity (6.1) for all m and all pairs of places, n = 7: ok

@@ -1,0 +1,25 @@
+Curated by Paata Ivanisvili
+Target: constructor_A4.md of the folder nodal-variance-general (sheet N225, Question 2 of Sodin's lecture notes: spectral measures that Theorem C does not cover). All results for cubes and for balls, both counts (level sets, excursion sets), every level.
+Files: constructor_A4.md (Theorems 15, 20, 21, 22, Proposition 16, Corollaries 17-19, complete proofs); blind_statements_A4.md (hypotheses, claims, facts that may be used; self-contained); code_A4/ (numerical tests, evidence only); second_reading_E1.md (second reading of Section 6 of audit_hostile_A3.md: Theorem C for balls and without the lower bound for the density; VALID).
+
+Claims
+Theorem 15: F stationary Gaussian on R^m, m >= 2, C^3 paths, K and its derivatives of order <= 2 tend to 0, non-degenerate jets. B(R) = Bessel constant of a cube of side R. Var N_R <= C B(R) R^m. If B(R) -> infinity: Var N_R = c^2 Var(int F) + (1/2) Q_R + o(B(R) R^m), Q_R explicit with a function phi in L^2(mu); central limit theorem if the two terms are of the order B(R) R^m.
+Corollary 18: regularly varying covariance of index alpha in (0,m): Var N_R ~ nu'(l)^2 Var(int F) and central limit theorem if nu'(l) is not 0; o(Var(int F)) otherwise.
+Corollary 19: spectral measures with a part on a surface of dimension k: R^(k-2m) Var N_R converges, explicit limit. Isotropic monochromatic wave in every dimension: Var N_R = (1/2) l^2 c^2 iint K^2 + o(R^(m+1)).
+Theorem 20: nodal components of the sum of two independent isotropic monochromatic waves with different wave numbers: variance of exact order R^(m+1), explicit constant, central limit theorem, for a set of positive measure of the ratio of the intensities. So the assumptions of Theorem 1 of the lecture notes do not give the volume order, even for isotropic fields.
+Theorem 21: second moment of the number of saddles in a ball of radius r that join (at their own level) two components which both reach the distance r from the saddle: at most C r^(2m-2).
+Theorem 22: K ~ |x|^(-alpha), regular spectral density. alpha < 1: two-term expansion at every level; if nu'(l) = 0 and nu''(l) is not 0 (possible for the nodal set, examples for all m, alpha) the variance has the order R^(2m-2alpha) and the limit law is not Gaussian. 1 <= alpha < 2: Var <= R^(2m-2+eps) at levels with nu'(l) = 0; in the plane this is sharp up to R^eps.
+
+What the proof uses
+(1) nothing that is under check.
+(2) verified: Theorem B of sheet N225 (lower bound; Theorem 22(e), Corollary 17); Section 4 of constructor_A3.md (Corollary 17 only, which is Theorem C of the sheet).
+(3) in print: Beliaev-McAuley-Muirhead 2025, Lemmas 1, 2 (effect of a critical point in a box); Estrade-Fournier 2016 (second moment of the number of critical points); Dobrushin-Major, Taqqu 1979 (limit law in Theorem 22(c)); textbook facts.
+
+Not claimed: the order of the variance for the isotropic monochromatic wave at the nodal level; the exact order for alpha >= 1 at levels with nu'(l) = 0 in dimension m >= 3; that nu''(0) is not 0 for a given field; rates.
+Numerics: the tests of Theorem 20(c) agree with the theorem. Theorem 22(b): the simplest test (regression on int F^2 for the full field, squares of side <= 384) is not conclusive at these sizes; a direct measurement of phi at low frequencies and a test with a separated slow part agree with the theorem (Section 10).
+Priority for a hostile reader: Section 9 (Lemmas 9.1, 9.2, Section 9.5), then Lemma 1.4(a), Section 7. Section 13 lists the points.
+Changes since the version of 05:43 PT: balls included; Theorem 22 for alpha < 1 instead of alpha < 2/3 with a new proof, part (e) new; Section 1 proves the noise bound directly, so that [II] is not used any more; Proposition 16 without the sentence that used [I]. The file is frozen now.
+Time: Tuesday 22 December 2026, 06:22 PT
+md5 constructor_A4.md: eaba58f513f85c605dfb86549cedea7a
+md5 blind_statements_A4.md: 351eb477f9673d9419a9cbea6e5c60ec
+md5 second_reading_E1.md: 9b9d0c8577b8eb60f7c86777352afbc4

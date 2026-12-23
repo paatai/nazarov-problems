@@ -1,0 +1,81 @@
+% Curated by Paata Ivanisvili
+% N127: exact old and new text for problems/N127-*/problem.tex, written against the sheet with md5 35d3dcce6a49b0fcd110d222aafde04e.
+% Result of supplement_S.md (Theorem S): ONE Lambda(4)-set with (c)_p for all p>2 that is not a Lambda(q)-set for any q>4.
+% Only macros and packages of the sheet are used. The same changes as a patch: n127_sheet_S.diff (patch -p1 from the repository root).
+% The words "verified (passed hostile audit and blind reconstruction)" of the sheet cover the new text only after the blind reconstruction S has passed.
+%
+% NOT CHANGED, and checked to remain correct: "Literature status"; the remark "(For $q>4$ the second implication is false for every $p$ ...)" in the
+% precise restatement; "Best known results now"; items (1)-(5), (6)(a)-(c), (7); the paragraph "Still open" (= what remains): it lists only
+% (b)_p => (c)_q, the range q<=4 and the Lambda(2)-set question, and never listed the dependence of the set on q; the disclosure sentence; audit records.
+
+% ====================================================================================================
+% S1. Line "Our progress" at the top of the sheet (statement).
+% --- OLD (occurs exactly once)
+partial result --- direction (ii) is false for every $p>4$: for each $q>4$
+there is a set that satisfies (c)$_p$ for every $p>2$ and is not a $\Lambda(q)$-set. Direction (i) remains open,
+% --- NEW
+partial result --- direction (ii) is false for every $p>4$: there is
+one $\Lambda(4)$-set that satisfies (c)$_p$ for every $p>2$ and is not a $\Lambda(q)$-set for any $q>4$. Direction (i) remains open,
+
+% ====================================================================================================
+% S2. First paragraph of the section "Our progress" (statement).
+% --- OLD (occurs exactly once)
+necessary conditions, and a
+counterexample to direction (ii) for every $p>4$, see (6);
+% --- NEW
+necessary conditions, and
+one set that refutes direction (ii) for all $p>4$, see (6);
+
+% ====================================================================================================
+% S3. Item (6): new part (d) after part (c) (statement).
+% --- OLD (occurs exactly once)
+(c)$_p\Rightarrow{}$(b)$_q$ holds for some $q\le4$, then $\lambda_q$ can be exponentially large in a power of $K_p$.
+% --- NEW
+(c)$_p\Rightarrow{}$(b)$_q$ holds for some $q\le4$, then $\lambda_q$ can be exponentially large in a power of $K_p$.
+
+(d) The set in (a) depends on $q$. There is also one set for all $q>4$: a $\Lambda(4)$-set $\Lambda$ of positive integers that satisfies the bound for
+$\mu\{|f|\le e^{-u}\}$ in (a), hence (c)$_p$ for every $p>2$, and is not a $\Lambda(q)$-set for any $q>4$. The construction gives no bound for $R(\Lambda)$,
+and we do not know whether a set with these properties can satisfy $R(\Lambda)<\infty$.
+
+% ====================================================================================================
+% S4. "Proof in brief": new paragraph (6d) after (6c) (outline).
+% --- OLD (occurs exactly once)
+the map of
+(5) turns $\{0,1\}^d$ into a set of integers.
+% --- NEW
+the map of
+(5) turns $\{0,1\}^d$ into a set of integers.
+
+(6d) Let $B=\{0,1\}^r$. By Minkowski's inequality $\lambda_s(B)=(\|1+z\|_s/\sqrt2)^r$ for $s\ge2$, so $\lambda_4(B)^2=(3/2)^{r/2}$. Let $F\subset B$ contain
+each point independently with probability $\lambda_4(B)^{-2}$; this is the endpoint $\alpha=\log_4(8/3)$ of the family in (5), and $|F|$ is close to
+$(4/\sqrt6)^r$. The main point is that $\E\lambda_4(F)^2$ is bounded
+in $r$. By duality $\lambda_4(F)^2$ is the supremum of $\sum_{m\in F}|\hat h(m)|^2$ over all functions $h$ on $\mathbb T^r$ with
+$\|h\|_{4/3}\le1$. We cut $h$ at the height $|h|=2^{\beta r}$, $\beta=0.55$. For the small values of $h$ we interpolate between $L^{4/3}$ and $L^\infty$ and use $\lambda_s(B)$ with some $s<4$. This
+improves the trivial bound for the sum over $B$ by a factor that is exponentially small in $r$, and then Talagrand's theorem \cite[Theorem~1.3]{Tal} gives
+a bound that does not depend on $r$. The large values are treated by the method of Gin\'e and Zinn \cite{GZ}. The first step works for $\beta<0.5859$, the
+second one for $\beta>0.5307$. On average there are only few pairs of points of $F$ that differ in less than $r/25$ coordinates. We remove one point of each
+such pair and get, for all large $r$, sets $F_r$ with $|F_r|\ge\frac14(4/\sqrt6)^r$ and bounded $\lambda_4(F_r)$, to which (6b) applies with $n=2$ and
+$\kappa=\frac1{25}$. The test function $\prod_j|1+z_j|^{q-2}(1+z_j)$ shows that $\lambda_q(F_r)\ge\frac12(\|1+z\|_q/\|1+z\|_4)^r$ for every $q>4$, and this
+tends to infinity. We glue the sets $F_r$ as in (6a). All digits are $0$ or $1$ and $Q_{l+1}/Q_l\ge4$, so sums of two elements of $\Lambda$ have no carries,
+and $\|f\|_4$ is the same as for independent variables. Hence
+$\|f\|_4^4=\sum_j\|f_j\|_4^4+2\sum_{i\ne j}\|f_i\|_2^2\|f_j\|_2^2\le C\|f\|_2^4$, and $\Lambda$ is a $\Lambda(4)$-set.
+
+% ====================================================================================================
+% S5. Paragraph "Credit" (credits).
+% --- OLD (occurs exactly once)
+Rudin's sets do not refute direction (ii): by (3) they violate (c)$_p$ for every $p>4$.
+% --- NEW
+Rudin's sets do not refute direction (ii): by (3) they violate (c)$_p$ for every $p>4$.
+The boundedness of $\E\lambda_4(F)^2$ in (6d) is also a special case of a theorem of Demeter, Jung and Ryou \cite[Theorem~5.2(b)]{DJR} on random subsets of
+orthonormal systems. Away from the endpoint, theorems of this type are due to Bourgain \cite[Theorem~4]{BouSq}.
+
+% ====================================================================================================
+% S6. Bibliography: three new entries after the entry [Tal].
+% --- OLD (occurs exactly once)
+\bibitem{Tal} M.~Talagrand, \emph{Sections of smooth convex bodies via majorizing measures}, Acta Math.\ \textbf{175} (1995), no.~2, 273--300.
+% --- NEW
+\bibitem{Tal} M.~Talagrand, \emph{Sections of smooth convex bodies via majorizing measures}, Acta Math.\ \textbf{175} (1995), no.~2, 273--300.
+\bibitem{GZ} E.~Gin\'e, J.~Zinn, \emph{Some limit theorems for empirical processes}, Ann.\ Probab.\ \textbf{12} (1984), no.~4, 929--989.
+\bibitem{DJR} C.~Demeter, H.~Jung, D.~Ryou, \emph{Maximal $\Lambda(p)$-subsets of manifolds}, Mathematika \textbf{71} (2025), no.~3, Paper No.~e70026; arXiv:2411.04248.
+\bibitem{BouSq} J.~Bourgain, \emph{On $\Lambda(p)$-subsets of squares}, Israel J.\ Math.\ \textbf{67} (1989), no.~3, 291--311.
+

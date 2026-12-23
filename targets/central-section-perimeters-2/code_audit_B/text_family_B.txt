@@ -1,0 +1,21 @@
+defining equation, residuals: [0.00000000e+00 0.00000000e+00 0.00000000e+00 2.22044605e-16
+ 0.00000000e+00]
+lmax = 60: critical a = 0.1554211026   (text: 0.15542059)
+lmax = 80: critical a = 0.1554205964   (text: 0.15542059)
+lmax = 100: critical a = 0.1554205918   (text: 0.15542059)
+lmax = 120: critical a = 0.1554205917   (text: 0.15542059)
+    unknowns 312, normals 610, points per half circle 350; two smallest singular values at a0: 7.18e-11 4.65e-02
+    it 0  a = 0.155420591730  max over the grid |difference of perimeters| = 3.807e-04, projected residual 6.11e-05
+    it 1  a = 0.155575623789  max over the grid |difference of perimeters| = 1.150e-06, projected residual 1.29e-07
+    it 2  a = 0.155576213148  max over the grid |difference of perimeters| = 7.619e-11, projected residual 2.02e-12
+    it 3  a = 0.155576213169  max over the grid |difference of perimeters| = 7.620e-11, projected residual 6.96e-16
+type b, eps = 0.0031: a = 0.15557621
+    mode  0: max of |h_j| = 6.4e-05
+    mode  4: max of |h_j| = 3.0e-03
+    mode  8: max of |h_j| = 9.3e-05
+    mode 12: max of |h_j| = 5.8e-06
+    mode 16: max of |h_j| = 5.8e-07
+    mode 20: max of |h_j| = 7.2e-08
+    mode 24: max of |h_j| = 1.0e-08
+    mode 28: max of |h_j| = 1.6e-09
+    test with 40 random planes: perimeters from 6.361 to 12.788; max |difference| 3.96e-11 (spectral), 3.96e-11 (chords); min curvature of the sections 0.022; max |g|/Gamma 3.15e-03

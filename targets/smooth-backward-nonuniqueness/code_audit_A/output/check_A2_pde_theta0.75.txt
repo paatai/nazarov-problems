@@ -1,0 +1,24 @@
+theta=0.7500 (Gevrey order s=1.5000) kappa=0.300
+(0) two contours: relative difference 10^-124.8 ; against the vertical line Re lambda = 1/tau: 10^-77.3
+(0) two contours: relative difference 10^-68.2
+(1) tau=0.120: log10 |W_tau+W_yy|/|W_yy| = -10.3
+(1) tau=0.0500: log10 |W_tau+W_yy|/|W_yy| = -7.2
+(1) tau=0.00: log10|W(tau,1)| on the lines Re lambda = 10, 100, 400: ['-108', '-111', '-121']
+(1) tau=-0.02: log10|W(tau,1)| on the lines Re lambda = 10, 100, 400: ['-87', '-91', '-104']
+(2) [log|W| - leading term]/|r|^{1-theta} in [-24.246, 24.908] at 150 points (tau real and complex, |y| <= 6.1): bounded, no zeros
+(3) tau=0.060 x=2.3 (u-equation): log10 residual -31.4 ; |coupling term|/|principal term| = 5.81e-02
+(3) tau=0.060 x=-2.45 (u-equation): log10 residual -31.4 ; |coupling term|/|principal term| = 2.16e-01
+(3) tau=0.060 x=-0.9 (v-equation): log10 residual -31.5 ; |coupling term|/|principal term| = 3.28e-02
+(3) tau=0.045 x=2.3 (u-equation): log10 residual -27.6 ; |coupling term|/|principal term| = 3.35e-02
+(3) tau=0.045 x=-2.45 (u-equation): log10 residual -27.6 ; |coupling term|/|principal term| = 1.25e-01
+(3) tau=0.045 x=-0.9 (v-equation): log10 residual -27.6 ; |coupling term|/|principal term| = 1.89e-02
+(3) worst log10 of the relative residual of the two equations: -27.6 (6 points with an active coupling)
+(4) tau=0.080 sqrt(r)=87.9  log max|q| = -2.67  = 0.101 * (-kappa sqrt r)
+(4) tau=0.060 sqrt(r)=156.2  log max|q| = -19.08  = 0.407 * (-kappa sqrt r)
+(4) tau=0.050 sqrt(r)=225.0  log max|q| = -36.77  = 0.545 * (-kappa sqrt r)
+(4) tau=0.040 sqrt(r)=351.6  log max|q| = -69.96  = 0.663 * (-kappa sqrt r)
+(4) tau=0.030 sqrt(r)=625.0  log max|q| = -144.85  = 0.773 * (-kappa sqrt r)
+(4) tau=0.080 (|d_t^m q|/(m!)^s)^{1/m}:  1: 493.2  2: 1114.1  4: 1109.3  8: 698.2  12: 468.6  16: 339.9
+(4) tau=0.060 (|d_t^m q|/(m!)^s)^{1/m}:  1: 1.4  2: 21.7  4: 74.7  8: 179.3  12: 251.4  16: 263.8
+(4) tau=0.050 (|d_t^m q|/(m!)^s)^{1/m}:  1: 0.0  2: 0.6  4: 15.9  8: 68.6  12: 100.0  16: 131.5
+(4) tau=0.040 (|d_t^m q|/(m!)^s)^{1/m}:  1: 0.0  2: 0.0  4: 0.1  8: 5.8  12: 23.9  16: 45.6

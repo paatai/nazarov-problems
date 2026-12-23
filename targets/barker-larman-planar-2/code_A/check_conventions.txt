@@ -1,0 +1,15 @@
+Curated by Paata Ivanisvili
+(3.1) second coefficient c_s: ['0.0', '0.0']
+(3.6) w0_-(y)+w0_+(-y): 0.0
+type s arrives, s= 1: image on the curve 6.26e-52, first coordinate m(y) 8.35e-52
+(2.7) type -s leaves: image on the curve 8.35e-52, first coordinate moves by m_{-s}^{-1}: 8.35e-53
+Lemma 10(a): leaving curve of (pi/2,0): 4.91e-52, v moves by m_s^{-1}: 5.43e-52, (9.3): 6.26e-52
+type s arrives, s=-1: image on the curve 1.96e-51, first coordinate m(y) 2.51e-51
+(2.7) type -s leaves: image on the curve 2.03e-51, first coordinate moves by m_{-s}^{-1}: 2.09e-52
+Lemma 10(a): leaving curve of (pi/2,0): 1.83e-51, v moves by m_s^{-1}: 2.26e-51, (9.3): 1.96e-51
+u=0.013: stable curve 2.67e-51 |u'|/|u|=0.67247 ; unstable curve 2.67e-51 |u'|/|u|=1.4891
+u=-0.013: stable curve 0.0 |u'|/|u|=0.67173 ; unstable curve 0.0 |u'|/|u|=1.4866
+lambda=0.67208
+U(0+)=stable curve: 0.0 ; L(pi/2-)=stable curve: 0.0
+U(pi/2-)=unstable curve: 0.0 ; L(0+)=unstable curve: 0.0
+(3.8) a_1/((1-lam) zeta) at 1e-6: 0.64970083, 2c_+/kappa: 0.64970069

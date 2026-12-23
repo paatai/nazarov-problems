@@ -1,0 +1,25 @@
+/workspace/targets/central-section-perimeters/code_hostile_A/h3_fold_independent.py:127: IntegrationWarning: The occurrence of roundoff error is detected, which prevents 
+  the requested tolerance from being achieved.  The error may be 
+  underestimated.
+  val, _ = quad(integrand, zs, z, limit=400, epsabs=1e-13, epsrel=1e-12)
+/workspace/targets/central-section-perimeters/code_hostile_A/h3_fold_independent.py:127: IntegrationWarning: The algorithm does not converge.  Roundoff error is detected
+  in the extrapolation table.  It is assumed that the requested tolerance
+  cannot be achieved, and that the returned result (if full_output = 1) is 
+  the best which can be obtained.
+  val, _ = quad(integrand, zs, z, limit=400, epsabs=1e-13, epsrel=1e-12)
+ z*=0.5 eps=0.05 N=200: max_s|per-2pi|=7.92e-05 (at s=1.000); max|G|=2.03e-05; sup|R-1|=0.1883; min R=0.8117; max R=1.0000; min (zR)'=-1.1229; max|R'|=4.000; R(1)=0.86375
+ z*=0.5 eps=0.05 N=400: max_s|per-2pi|=1.98e-05 (at s=1.000); max|G|=5.08e-06; sup|R-1|=0.1883; min R=0.8117; max R=1.0000; min (zR)'=-1.1227; max|R'|=4.000; R(1)=0.86374
+ z*=0.5 eps=0.05 N=800: max_s|per-2pi|=4.95e-06 (at s=1.000); max|G|=1.27e-06; sup|R-1|=0.1883; min R=0.8117; max R=1.0000; min (zR)'=-1.1227; max|R'|=4.000; R(1)=0.86374
+ z*=0.3 eps=0.01 N=800: max_s|per-2pi|=1.06e-05 (at s=1.000); max|G|=2.24e-06; sup|R-1|=0.0655; min R=0.9345; max R=1.0000; min (zR)'=-1.0555; max|R'|=6.667; R(1)=0.95600
+ z*=0.8 eps=0.01 N=800: max_s|per-2pi|=1.95e-08 (at s=1.000); max|G|=8.65e-09; sup|R-1|=0.0248; min R=0.9752; max R=1.0000; min (zR)'=-1.0233; max|R'|=2.500; R(1)=0.98038
+ z*=0.5 eps=0.1 N=800: max_s|per-2pi|=1.24e-05 (at s=1.000); max|G|=3.30e-06; sup|R-1|=0.3516; min R=0.6484; max R=1.0000; min (zR)'=-1.1646; max|R'|=4.000; R(1)=0.73317
+ z*=0.5 eps=0.002 N=1600: max_s|per-2pi|=2.92e-08 (at s=1.000); max|G|=7.23e-09; sup|R-1|=0.0080; min R=0.9920; max R=1.0000; min (zR)'=-1.0078; max|R'|=4.000; R(1)=0.99462
+control: all '+' (must give the unit sphere)
+[control] z*=0.5 eps=0.05 N=400: max_s|per-2pi|=0.00e+00 (at s=0.003); max|G|=0.00e+00; sup|R-1|=0.0000; min R=1.0000; max R=1.0000; min (zR)'=+1.0000; max|R'|=0.000; R(1)=1.00000
+two folds (branch switches - + - +)
+[two folds] z*=0.4 eps=0.02 N=800: max_s|per-2pi|=7.62e-06 (at s=1.000); max|G|=1.89e-06; sup|R-1|=0.1224; min R=0.8776; max R=1.0000; min (zR)'=-1.0767; max|R'|=5.000; R(1)=0.89344
+/workspace/targets/central-section-perimeters/code_hostile_A/h3_fold_independent.py:127: IntegrationWarning: Extremely bad integrand behavior occurs at some points of the
+  integration interval.
+  val, _ = quad(integrand, zs, z, limit=400, epsabs=1e-13, epsrel=1e-12)
+fold attached directly at z*=0.05 (near the equator)
+ z*=0.05 eps=0.005 N=1600: max_s|per-2pi|=7.38e-04 (at s=1.000); max|G|=1.31e-04; sup|R-1|=0.1884; min R=0.8116; max R=1.0000; min (zR)'=-1.1240; max|R'|=40.000; R(1)=0.85431

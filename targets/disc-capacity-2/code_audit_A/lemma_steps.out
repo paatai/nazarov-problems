@@ -1,0 +1,7 @@
+(a) Lemma 1: max of u - log|z| outside D over 400 random measures: -5.127e-09 (<= 0 up to the sampling of M)
+(d) Lemma 4: sup |z'-y|/|z-y| = 1.4999 (claimed <= 3.5);  sup |z-y|/max(h/2,|y-b|) = 4.9965 (claimed <= 5)
+(g) spreading: min over 80 random K of r_fail/((cap K)^c min(1,delta/Lam)^{1-c}) = 1.0288 (claimed >= 1/(2e^2) = 0.0677); r_fail = smallest r >= size of K with u_K > -c delta somewhere on D n D(z0,r)
+(f) max of u - u_K for 80 random admissible u (<= 0 up to the mesh error of u_K): 2.730e-04
+(b) (4.1): max of u_K - [R - delta + delta (L-U)/(L-l)] over 80 random K: -1.772e-05 (must be <= 0)
+(c) Lemma 3: max of log 1/cap S - T: -0.0053 (must be <= 0 up to 2%); S outside B(0,1+R): 0 times
+(e) Prop. 5: max of I(nu') - T - 2 log 5: -2.9853 (must be <= 0)

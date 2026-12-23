@@ -1,0 +1,56 @@
+Curated by Paata Ivanisvili -- output of checks.py (evidence only)
+(1) Lemma 7.1, m=2: C = (-1/2 logdet - 6 sum l_r)/k^2, and -1/2 logdet, 6 sum l_r
+2 1.0 uniform -1.6906 4.71251 11.4747
+2 1.0 line -1.3222 0.208994 5.49774
+2 1.0 cluster -4.6985 68.4671 87.2612
+2 1.0 pairs -6.6687 107.871 134.546
+2 1.0 multi -1.6602 3.66048 10.3013
+4 1.5 uniform -3.6026 20.2636 77.9047
+4 1.5 line -2.6264 8.30419 50.3271
+4 1.5 cluster -14.797 292.623 529.381
+4 1.5 pairs -5.2643 205.568 289.796
+4 1.5 multi -4.1606 40.8528 107.422
+6 2.0 uniform -3.7311 17.1126 151.433
+6 2.0 line -3.2431 25.5671 142.318
+6 2.0 cluster -21.706 622.233 1403.67
+6 2.0 pairs -5.2883 321.049 511.429
+6 2.0 multi -6.7733 145.367 389.204
+9 3.0 uniform -4.6086 39.6613 412.96
+9 3.0 line -3.9184 53.6097 371.0
+9 3.0 cluster -26.372 1253.08 3389.21
+9 3.0 pairs -5.2173 413.621 836.219
+9 3.0 multi -11.054 481.055 1376.43
+12 3.5 uniform -4.5647 24.7737 682.096
+12 3.5 line -4.1643 110.212 709.876
+12 3.5 cluster -29.174 2067.9 6268.92
+12 3.5 pairs -5.4626 657.573 1444.19
+12 3.5 multi -15.389 1124.58 3340.56
+(2) Lemma 7.2: max of |P(tau)| / bound over random examples (must be <= 1)
+   worst ratio 0.96138
+(3) Lemma 7.4: two or three boxes, clustered points; smallest eigenvalue of I+E
+  L=1.5 cluster scale 1  lambda_min=0.682972
+  L=1.5 cluster scale 0.001  lambda_min=0.986688
+  L=2 cluster scale 1  lambda_min=1.000000
+  L=2 cluster scale 0.001  lambda_min=0.999901
+  L=3 cluster scale 1  lambda_min=1.000000
+  L=3 cluster scale 0.001  lambda_min=1.000000
+  L=4 cluster scale 1  lambda_min=1.000000
+  L=4 cluster scale 0.001  lambda_min=1.000000
+  L=6 cluster scale 1  lambda_min=1.000000
+  L=6 cluster scale 0.001  lambda_min=1.000000
+(4) Lemma 6.1 (m=2, A0 replaced by 1, r=1): ratio of the lower bound (6.2) to K^{1/2} max(lambda_B, avg l)
+  uniform                            ratio 1.5908  (lambda_B 1.46, avg l 1.78)
+  one tiny cluster                   ratio 1.9833  (lambda_B 1.46, avg l 69.77)
+  half in a tiny cluster             ratio 2.5859  (lambda_B 1.46, avg l 18.87)
+  sqrt(K) points in a tiny cluster   ratio 1.5386  (lambda_B 1.46, avg l 1.89)
+  hier 2, .5                         ratio 1.8054  (lambda_B 1.46, avg l 3.04)
+  hier 2, .1                         ratio 1.5260  (lambda_B 1.46, avg l 4.34)
+  hier 4, 1e-2                       ratio 1.6282  (lambda_B 1.46, avg l 3.82)
+  hier 8, 1e-3                       ratio 1.8533  (lambda_B 1.46, avg l 3.03)
+  nested halves                      ratio 1.1984  (lambda_B 1.46, avg l 3.67)
+  nested t^-1                        ratio 1.0152  (lambda_B 1.43, avg l 3.97)
+(4b) Lemma 6.1, critical nested clusters (ultrametric model): share eta_t = (t+1)^(-m/(m+1)) of all points within 2^-t, t < T
+     ratio s / avg l with s = max_t avg[eta_t^(1/m) (1+2t)], avg l = sum_t g(t), g(t) = eta_t^2 (nested); must stay bounded below as T grows
+   m=2  0.8516 0.6733 0.6056 0.5777 0.5656 0.5601
+   m=3  0.9522 0.8247 0.7842 0.7715 0.7674 0.7662
+   m=5  1.0492 0.9688 0.9481 0.9432 0.9421 0.9419

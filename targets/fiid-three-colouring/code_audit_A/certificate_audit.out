@@ -1,0 +1,25 @@
+generator, S, h, B: enumeration of one exposure agrees with the formulas of Sections 7 and 8
+(d,k) = (4,3): (H) CONFIRMED.  B(end) in [-0.004397503, -0.004397503], widest component 1.1e-41
+   activate (4, 3), length 1/100  : S >= 3.92060, h >= 3.76512, z_T >= 0.95096
+   activate (3, 2), length 9/5    : S >= 0.10713, h >= 0.04432, z_T >= 0.00688
+   mean offspring of the uncoloured components at the end: 0.95895
+(d,k) = (5,4): (H) CONFIRMED.  B(end) in [-0.009982802, -0.009982802], widest component 5.0e-41
+   activate (5, 4), length 1/100  : S >= 4.90075, h >= 4.89882, z_T >= 0.94118
+   activate (4, 3), length 21/20  : S >= 0.60013, h >= 0.30846, z_T >= 0.00576
+   activate (3, 2), length 19/50  : S >= 0.28066, h >= 0.20108, z_T >= 0.00424
+   mean offspring of the uncoloured components at the end: 0.96443
+(d,k) = (6,4): (H) CONFIRMED.  B(end) in [-0.006668916, -0.006668916], widest component 9.9e-39
+   activate (6, 4), length 1/100  : S >= 5.88090, h >= 5.87472, z_T >= 0.93162
+   activate (5, 3), length 107/100: S >= 0.69192, h >= 0.15065, z_T >= 0.00495
+   activate (4, 2), length 33/100 : S >= 0.35762, h >= 0.14267, z_T >= 0.00480
+   activate (3, 2), length 21/50  : S >= 0.15439, h >= 0.09540, z_T >= 0.00500
+   mean offspring of the uncoloured components at the end: 0.95681
+closed form (4,3), started directly with type (3,2): S >= 0.10929, h >= 0.04418 on [0,9/5], z_32 > 0 on (0,9/5]; B(9/5) in [-0.002728459, -0.002728459]; max g = 0.89047
+k = 2: k(1-1/k)^(d/2) < 1 at d = 3 (value^2 = 0.5000), but >= 1 at d = 2 (value^2 = 1.0000)
+k = 3: k(1-1/k)^(d/2) < 1 at d = 6 (value^2 = 0.7901), but >= 1 at d = 5 (value^2 = 1.1852)
+k = 4: k(1-1/k)^(d/2) < 1 at d = 10 (value^2 = 0.9010), but >= 1 at d = 9 (value^2 = 1.2014)
+k = 5: k(1-1/k)^(d/2) < 1 at d = 15 (value^2 = 0.8796), but >= 1 at d = 14 (value^2 = 1.0995)
+
+real	1m0.052s
+user	0m9.784s
+sys	0m0.007s

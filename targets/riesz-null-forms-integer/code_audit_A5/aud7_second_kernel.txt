@@ -1,0 +1,2 @@
+(1) vertex sum = 26 p_14, 91 coefficients, 256 monomials in B
+(2) 6960 points (n,eta), n in 0..79 and up to 5001, 0.001 <= eta <= 2000: m_n > 0 certified at all points: True; smallest normalized value 0.060 at n=33, eta=12.75  [55 s]

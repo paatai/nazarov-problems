@@ -1,0 +1,10 @@
+T1 s=17: P(X_l,0)>0 and no zero in [0,oo) for l=0,...,99: True
+T1 s=19: P(X_l,0)>0 and no zero in [0,oo) for l=0,...,99: True
+T1 s=21: P(X_l,0)>0 and no zero in [0,oo) for l=0,...,99: True
+T1 s=31: P(X_l,0)>0 and no zero in [0,oo) for l=0,...,99: True
+T1 s=33: P(X_l,0)>0 and no zero in [0,oo) for l=0,...,99: True
+T1 s=35: P(X_l,0)>0 and no zero in [0,oo) for l=0,...,99: True
+T1 s=37: P(X_l,0)>0 and no zero in [0,oo) for l=0,...,99: True
+T2 certificates, (s,l,tau): quadrature/formula - 1: [(17, 0, 2.0, 2.6e-08), (17, 1, 1.0, 3.4e-08), (17, 3, 6.0, 5.2e-08), (19, 2, 3.0, -1.4e-06), (21, 2, 4.0, -2.7e-06)]
+T2 single elements of the class (the formula is linear in beta), (H,K,element,l,tau): [(16, 1, [(1, 5, 0), (1, 3, 0)], 0, 1.0, -1.2e-07), (16, 1, [(1, 5, 0), (1, 3, 0)], 3, 4.0, -8.6e-09), (16, 1, [(1, 10, 7)], 0, 1.0, -3.3e-16), (16, 1, [(1, 10, 7)], 3, 4.0, -1.6e-14), (16, 1, [(1, 16, 1)], 0, 1.0, -1.8e-07), (16, 1, [(1, 16, 1)], 3, 4.0, 5.1e-15), (16, 1, [(0, 9, 6)], 0, 1.0, 4e-15), (16, 1, [(0, 9, 6)], 3, 4.0, -9.8e-15), (17, 1, [(1, 17, 0), (1, 1, 0)], 0, 1.0, -1.3e-07), (17, 1, [(1, 17, 0), (1, 1, 0)], 3, 4.0, 1.9e-10), (17, 1, [(1, 12, 6)], 0, 1.0, -1.4e-15), (17, 1, [(1, 12, 6)], 3, 4.0, -1.8e-14), (18, 0, [(0, 13, 5)], 0, 1.0, 9.3e-15), (18, 0, [(0, 13, 5)], 3, 4.0, -3.2e-14), (19, 0, [(0, 19, 0), (0, 1, 0)], 0, 1.0, -1.3e-07), (19, 0, [(0, 19, 0), (0, 1, 0)], 3, 4.0, 1.3e-10), (19, 0, [(0, 8, 7)], 0, 1.0, 1.6e-14), (19, 0, [(0, 8, 7)], 3, 4.0, -2.2e-15)]
+T3: all integer pairs 1<n<d<=59 and all pairs with s in (1/16)Z, d<=57 are covered; real s follow since all intervals of coverage are closed with integer end points. Not covered for d=58, real s, e.g.: [(14.5, 58), (16.5, 58), (18.5, 58), (20.5, 58)]

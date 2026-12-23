@@ -1,0 +1,6 @@
+1  cases 1106, min T = 0 (claim >= 0), min T in the second part = 1 (claim >= 1)
+2  400 sets: min H(XY)-H(X) = -3.33e-15, max |difference - I(XY;YZ|X)| = 3.5e-15; near-pencils (128): max |difference| = 3.3e-15; others: min = 3.37e-07
+3  200 oblique prisms: errors of D = 6|Pi K| = 6c|K|: 5.3e-13, of c^2 M = Phi(N): 1.5e-13, of the laws m, m': 3.5e-13
+4  200 random zonotopes: error in Remark 5.2: 6.1e-15
+5  200 solutions Pi K = TK: error in the normal form Pi K' = lambda V K', V^2 K' = K': 3.1e-11
+6  363 sets in case (a): max |P(X=x)-1/n| = 3.1e-14, min H(XY)-log n = 9.81e-02; 37 sets in case (b); violations: 0

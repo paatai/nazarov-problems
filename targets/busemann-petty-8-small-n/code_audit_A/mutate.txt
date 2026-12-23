@@ -1,0 +1,10 @@
+original: ALL PROVED: lambda in [1,2], 21 cells, 3 empty cells, min m 
+cell 1: m x 3                    NOT PROVED:  | not proved near 1.59409947: value -2.3431e-09
+cell 1: N1-1 halved              NOT PROVED:  | not proved near 1.08508080: value 3.1992e-09
+cell 9: m x 3                    NOT PROVED:  | not proved near 1.63467974: value -1.21418e-08
+cell 9: v halved                 NOT PROVED:  | not proved near 1.24899573: value -9.6277e-10
+cell 9: B x 0.8                  NOT PROVED:  | not proved near 1.19624308: value -1.60261e-09
+cell 21: p8 multiplier removed   NOT PROVED:  | not proved near 2.10268612: value -14.4111
+region I: N1-1 x 0.9             NOT PROVED:  | not proved near 1.04479971: value 4.16356e-10
+empty cell 1: eta x 0.9          NOT PROVED:  | not proved near 0.95035486: value 5.81085e-08
+gap between cells                NOT PROVED:  | ['GAP at 1.0221']

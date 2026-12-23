@@ -1,0 +1,22 @@
+Curated by Paata Ivanisvili
+N113, Problem 8 of Busemann and Petty in small dimensions. PART 3: n = 6 (complete proof, not yet audited).
+Theorem A_6: if K in R^6 is an origin-symmetric convex body with dS_K = C A_K^7 du, then K is an ellipsoid (no smoothness, no closeness to the ball).
+Proposition 3: a master inequality for solutions with free functions M, P, gamma, every n >= 3 (all linear positions). Lemmas 10, 11, 12: stated for general n.
+Computation:
+  code_A3/p8_n6.py: 55 intervals for 1.003 <= lambda <= 8/3, 313 cells, all closed, 665 s (output p8_n6.txt; multipliers p8_n6_certificates.json)
+  code_A3/region_n6.py: 1 <= lambda <= 1.003 with the routine of n = 5 in ball arithmetic, 3 s (region_n6.txt)
+  code_A3/verify_n6.py: independent program, interval arithmetic with outward rounding, computes every bound again: 368 of 368 records, covering complete, 234 s (verify_n6.txt)
+  code_A3/verify_region_n6.py: independent check of 1 <= lambda <= 1.003, 3 s (verify_region_n6.txt)
+  Commands: python3 region_n6.py; python3 verify_region_n6.py; python3 verify_n6.py p8_n6_certificates.json
+Uses Sections 2-5 of constructor_A.md and Sections 2-4, 6 of constructor_A2.md (both frozen and audited). Not claimed: n >= 7.
+Time: Tue Dec 22 03:20:23 PM PST 2026
+md5 of constructor_A3.md: 4ecdb1df347fccd8f0dc783a60d84775
+md5 of blind_statements_A3.md: 975f542dce901d0f6e6e12ff398e7fc3
+md5 of blind_hints_A3.md: b56d34bacfea083757cff023a1f36e85
+md5 of code_A3/p8_n6.py: afb255aee076db98eb3b8a30b8ed9d69
+md5 of code_A3/p8_n6_certificates.json: f639076dedeff55bc6f844c8a628c87b
+md5 of code_A3/region_n6.py: 7980c55dc3316e7e480d048eba3c67bf
+md5 of code_A3/region_n6.json: 169662395d62000dbf5dc377c0541775
+md5 of code_A3/verify_n6.py: 3f9658f1c575480c5c4851eb1596e07f
+md5 of code_A3/verify_region_n6.py: ccc1cc8187d1e047078aa9c0e2e9416d
+(All these files are frozen. Corrections go to errata_A3.md.)

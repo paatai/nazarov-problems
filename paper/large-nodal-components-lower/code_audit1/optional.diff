@@ -1,0 +1,82 @@
+--- a/main.tex
++++ b/main.tex
+@@ -35,7 +35,7 @@
+ \keywords{random spherical harmonics, random plane wave, nodal components, nodal domains, percolation, crossing probabilities, four-arm events, averages of Gaussian functionals}
+ 
+ \begin{abstract}
+-Let $f_n$ be the Gaussian random spherical harmonic of degree $n$ on the two-dimensional sphere. Nazarov and Sodin asked for the mean number of components of the nodal set whose diameter is comparable to $n^{-\alpha}$, $0<\alpha<1$. Percolation heuristics suggest the order $n^{2\alpha+o(1)}$. We prove lower bounds. If, with probability at least $\eta>0$, a closed curve in $\{f_n>0\}$ surrounds a given disc of radius $r$ in an annulus of fixed ratio, then on average at least $c\,\eta\,r^{-2}$ nodal components have a diameter between $c\,\eta\,r$ and $C\,r$; here $\eta$ may tend to zero like $(nr)^{-x}$, $x<1$. Such curves exist with a probability bounded below if, for one $\tau>1$, four nodal arcs cross an annulus of ratio $\tau$ with probability at most $1/(30\tau)$. Neither of these conditions is known for $f_n$. Without any hypothesis we prove that, with probability close to one, the nodal components of diameter at least $r$ come close to most points of the sphere and contain at least $c\,r^{-2}$ disjoint arcs whose end points have distance $r$; so their total length is at least $c/r$. For stationary Gaussian fields on the plane, in particular for the random plane wave, the same condition on four arcs, at arbitrarily large scales, implies that all nodal domains are bounded; for the random plane wave this condition is not known either. Positive association is not used. The main tool is that averages of events over many positions concentrate, uniformly in the scale and in the complexity of the events.
++Let $f_n$ be the Gaussian random spherical harmonic of degree $n$ on the two-dimensional sphere. Nazarov and Sodin asked for the mean number of components of the nodal set whose diameter is comparable to $n^{-\alpha}$, $0<\alpha<1$. Percolation heuristics suggest the order $n^{2\alpha+o(1)}$. We prove lower bounds. If, with probability at least $\eta>0$, a closed curve in $\{f_n>0\}$ surrounds a given disc of radius $r$ in an annulus of fixed ratio, then on average at least $c\,\eta\,r^{-2}$ nodal components have a diameter between $c\,r/\log\frac2\eta$ and $C\,r$; here $\eta$ may be as small as $e^{-c\sqrt{nr}}$. Such curves exist with a probability bounded below if, for one $\tau>1$, four nodal arcs cross an annulus of ratio $\tau$ with probability at most $1/(30\tau)$. Neither of these conditions is known for $f_n$. Without any hypothesis we prove that, with probability close to one, the nodal components of diameter at least $r$ come close to most points of the sphere and contain at least $c\,r^{-2}$ disjoint arcs whose end points have distance $r$; so their total length is at least $c/r$. For stationary Gaussian fields on the plane, in particular for the random plane wave, the same condition on four arcs, at arbitrarily large scales, implies that all nodal domains are bounded; for the random plane wave this condition is not known either. Positive association is not used. The main tool is that averages of events over many positions concentrate, uniformly in the scale and in the complexity of the events.
+ \end{abstract}
+ 
+ \maketitle
+@@ -128,17 +128,20 @@
+ \subsection{Exponential error terms}
+ The proofs of Theorems~\ref{thm:circ} and \ref{thm:free} use a bound for the variance of averages (Lemma~\ref{lem:var}). It can be replaced by a bound for exponential moments, which is a case of the geometric Brascamp--Lieb inequality.
+ 
+-\begin{remark}[exponential error terms]\label{rem:exp}
+-There is an absolute constant $C$ with the following properties. The proofs are in Section~\ref{sec:exp}.
++\begin{theorem}[exponential error terms]\label{rem:exp}
++There is an absolute constant $C$ with the following properties.
+ \begin{itemize}
+ \item[(a)] In Theorem~\ref{thm:free} the bounds for the probabilities can be replaced by $1-C(e^{-\lambda/C}+e^{-nr/C})$ in \textup{(a)} and by $1-C(e^{-1/(Cr)}+e^{-nr/C})$ in \textup{(b)}.
+-\item[(b)] Let $n\ge2$, $K>1$ and $C\frac{\log^2n}n\le r\le\frac1{CK}$. Then
++\item[(b)] Let $K>1$, $0<\eta\le p_n(r,Kr)$, $r\le\frac1{CK}$ and $nr\ge C\log^2\frac2\eta$. Then
+ \[
+-\E\,N_n\Bigl[\frac r{C\log n},2Kr\Bigr]\ge\frac7{8K^2}\,r^{-2}\bigl(p_n(r,Kr)-n^{-10}\bigr).
++\E\,N_n\Bigl[\frac r{C\log(2/\eta)},2Kr\Bigr]\ge\frac{7\,\eta}{8K^2}\,r^{-2}.
+ \]
++In particular $\E\,N_n\bigl[\frac r{C\log n},2Kr\bigr]\ge\frac7{8K^2}\,r^{-2}\bigl(p_n(r,Kr)-n^{-10}\bigr)$ if $n\ge2$ and $C\frac{\log^2n}n\le r\le\frac1{CK}$.
+ \item[(c)] Let $0<\alpha<1$, $B\ge1$, $n\ge n_0(\alpha)$ and $\E\,N_n[n^{-\alpha},\infty)\le B$. Then $p_n(r,Kr)\le2BK^2r^2$ for all $K>1$ and $Cn^{-\alpha}\log n\le r\le\frac1{CK}$.
+ \end{itemize}
+-\end{remark}
++\end{theorem}
++
++The proofs are in Section~\ref{sec:exp}.
+ 
+ So, up to a constant factor and a logarithm in the range of the diameters, the mean number of nodal components at the scale $r$ is at least $r^{-2}$ times the probability of a circuit. For instance, let $x>0$, $K>1$ and $\frac x{2+x}<\beta<1$, and suppose that $p_n(n^{-\beta},Kn^{-\beta})\ge n^{-x(1-\beta)}$ for all large $n$, that is, circuits at the distance of $R=n^{1-\beta}$ units of length $\frac1n$ have probability at least $R^{-x}$. Then $\E\,N_n[n^{-\alpha},\infty)\to\infty$ for every $\alpha\in(\beta,1)$, by (b).
+ 
+@@ -172,7 +175,7 @@
+ 
+ Crossing estimates at the level $0$ are known for positively correlated planar fields with sufficiently fast decay of correlations \cite{BG17,RV19}, for the Kostlan ensemble \cite{BMW21}, and in an abstract form for planar percolation models with positive association \cite{KST23}. For the fields in \cite{BG17,RV19,BMW21} the probability of a circuit in an annulus of fixed ratio is bounded below at the level $0$; this corresponds to the hypothesis of Theorem~\ref{thm:circ} with a constant $\eta$. Beliaev, Muirhead and Rivera \cite{BMR20} proved a covariance formula and mixing estimates for topological events. For the random plane wave these estimates say nothing about two discs of radius $R$ at a distance comparable to $R$. The mechanism used here is different: averages of events over many positions have small variance. For one fixed local observable of the random plane wave this is known, with the exact order (\cite{GPS26,BH26}, unrefereed preprints). We need a bound that is uniform in the scale and in the observable; in this form it was used in \cite{N091} for the upper bound; for functionals that are invariant under rotations it is in \cite[Lemma~2.4]{IvU}.
+ 
+-Joining crossings by the uniqueness of a crossing cluster, as in the proof of Theorem~\ref{thm:four}, is a standard step in static renormalization \cite{Pis96,AP96}; it does not need positive association. That circuits with probability bounded below along a sequence of scales exclude unbounded components of the other sign is the box lemma of Gandolfi, Keane and Russo \cite{GKR88}; it is used in the same way in \cite{MRV23}. Smooth planar Gaussian fields without positive correlations whose nodal domains are bounded are described in \cite{Mui22,NDB}. Theorems~\ref{thm:circ}--\ref{thm:free} and \ref{thm:plane} and Remark~\ref{rem:exp} are new as far as we know.
++Joining crossings by the uniqueness of a crossing cluster, as in the proof of Theorem~\ref{thm:four}, is a standard step in static renormalization \cite{Pis96,AP96}; it does not need positive association. That circuits with probability bounded below along a sequence of scales exclude unbounded components of the other sign is the box lemma of Gandolfi, Keane and Russo \cite{GKR88}; it is used in the same way in \cite{MRV23}. Smooth planar Gaussian fields without positive correlations whose nodal domains are bounded are described in \cite{Mui22,NDB}. Theorems~\ref{thm:circ}--\ref{thm:free}, \ref{rem:exp} and \ref{thm:plane} are new as far as we know.
+ 
+ \subsection{Ideas of the proofs}
+ \emph{Averages.} Up to an exponentially small error, the restriction of $f_n$ to a disc of radius $\rho$ about $x$ depends only on the projection $\Pi_xf_n$ of $f_n$ onto the spherical harmonics of order at most $Cn\rho$ about $x$. This projection has rank about $n\rho$, while $\dim\cH_n=2n+1$. If the points $x$ of a finite set $X$ have mutual distances at least $\frac\rho3$ and fill a disc of radius $S$, then the norm of $\sum_{x\in X}\Pi_x$ is at most $CS/\rho$, much smaller than $|X|\approx(S/\rho)^2$. So the average over $x\in X$ of functionals of $\Pi_xf_n$ has a variance of order at most $\rho/S$, whatever the functionals are (Section~\ref{sec:few}). For two fixed discs there is no such statement in general; Proposition~\ref{prop:dec} is a result for events that are invariant under rotations.
+@@ -184,7 +187,7 @@
+ \emph{Four arcs.} Suppose that circuits are rare. Then all annuli $A(z;r,Kr)$ in a closed chain around $x$ are crossed by $\{f_n>0\}$. If in none of them there are four arcs, crossings of neighbouring annuli belong to the same component, and together they contain a circuit around $x$.
+ 
+ \subsection{What remains open}
+-We do not know the order of $\E\,N_n[n^{-\alpha},2n^{-\alpha}]$, and for no $\alpha<1$ do we have a lower bound for $\E\,N_n[n^{-\alpha},\infty)$ that tends to infinity and needs no hypothesis. Suppose that circuits at the distance of $R$ units of length $\frac1n$ have probability at least $R^{-x}$. If $x<1$, then Theorem~\ref{thm:circ} gives such a bound for all $\alpha>\frac{3x}{2+x}$ (take $r=n^{-\beta}$ with $\beta$ slightly larger than $\frac x{2+x}$); by Remark~\ref{rem:exp} every $x>0$ is allowed, and $\alpha>\frac x{2+x}$ is sufficient. We only know that this probability is at least $e^{-CR}$ (Section~\ref{sec:barrier}). The arguments of this paper use only few properties of the field: its law is invariant under rotations and under the change of sign, and averages concentrate. They do not exclude, for instance, that thin neighbourhoods of a spanning tree and of its dual tree carry the two signs, with few interfaces that visit almost all places; compare the treelike random fields of Alexander \cite{Ale96}.
++We do not know the order of $\E\,N_n[n^{-\alpha},2n^{-\alpha}]$, and for no $\alpha<1$ do we have a lower bound for $\E\,N_n[n^{-\alpha},\infty)$ that tends to infinity and needs no hypothesis. Suppose that circuits at the distance of $R$ units of length $\frac1n$ have probability at least $R^{-x}$. If $x<1$, then Theorem~\ref{thm:circ} gives such a bound for all $\alpha>\frac{3x}{2+x}$ (take $r=n^{-\beta}$ with $\beta$ slightly larger than $\frac x{2+x}$); by Theorem~\ref{rem:exp} every $x>0$ is allowed, and $\alpha>\frac x{2+x}$ is sufficient. We only know that this probability is at least $e^{-CR}$ (Section~\ref{sec:barrier}). The arguments of this paper use only few properties of the field: its law is invariant under rotations and under the change of sign, and averages concentrate. They do not exclude, for instance, that thin neighbourhoods of a spanning tree and of its dual tree carry the two signs, with few interfaces that visit almost all places; compare the treelike random fields of Alexander \cite{Ale96}.
+ 
+ \section{Preliminaries}\label{sec:prelim}
+ 
+@@ -490,7 +493,7 @@
+ 
+ There are at least $c(\frac nR)^2$ points $x$ for which the discs $\bar B(x,t_2)$ are pairwise disjoint, and different discs give different components. This proves the proposition.\qed
+ 
+-\section{Exponential error terms: proof of Remark~\ref{rem:exp}}\label{sec:exp}
++\section{Exponential error terms: proof of Theorem~\ref{rem:exp}}\label{sec:exp}
+ 
+ The next lemma is a case of the geometric Brascamp--Lieb inequality \cite{Bar98}. We include the short proof by the heat semigroup.
+ 
+@@ -521,13 +524,13 @@
+ 
+ \subsection*{Part (a)} In Lemma~\ref{lem:mean}(b) the bound can be replaced by $C(e^{-\lambda/C}+e^{-nr})$. Indeed, $|X|\ge c\lambda^2$, $\frac M\Lambda\ge c\lambda$ and $\E\tilde\sigma_r(x)=0$; so by \eqref{eq:ch1}, for $\tilde\sigma_r$ and $-\tilde\sigma_r$, $\P(|\bs'|\ge\frac12)\le2e^{-c\lambda}$. The event $|\bs-\bs'|\ge\frac12$ has probability at most $Ce^{-3nr}$ as before. This gives the statement on Theorem~\ref{thm:free}(a). For Theorem~\ref{thm:free}(b) apply \eqref{eq:ch1} to the variables $1-\tilde J(x_i)$. Their mean is at most $\frac13$, and here $M\ge c\,r^{-2}$, $\frac M\Lambda\ge\frac cr$. So $\P(\frac1M\sum_i\tilde J(x_i)<\frac7{12})\le e^{-c/r}$, and the rest of the proof is unchanged.
+ 
+-\subsection*{Part (b)} Let $\eta=p_n(r,Kr)$. If $\eta\le n^{-10}$, there is nothing to prove. Otherwise $\log\frac2\eta\le11\log n$. Repeat the proof of \eqref{eq:G1} and \eqref{eq:G2} with
++\subsection*{Part (b)} Repeat the proof of \eqref{eq:G1} and \eqref{eq:G2} with
+ \[
+-\lambda=C_1\log\frac2\eta,\qquad\rho_0=\frac r\lambda\ge\frac r{11C_1\log n} .
++\lambda=C_1\log\frac2\eta,\qquad\rho_0=\frac r\lambda,\qquad\text{so}\quad n\rho_0=\frac{nr}{C_1\log(2/\eta)}\ge\frac C{C_1}\log\frac2\eta .
+ \]
+-By the improved form of Lemma~\ref{lem:mean}(b) $\P(J(x)=0)\le C'(e^{-\lambda/C'}+e^{-n\rho_0})\le\frac\eta8$, if $C_1$ is large and then $C$ is large; for the second term note that $n\rho_0\ge\frac{C\log^2n}{11C_1\log n}\ge\frac C{121C_1}\log\frac2\eta$. So \eqref{eq:G1} holds, the statement after it holds with the new $\rho_0$, and \eqref{eq:G2} gives $\E\,N_n[\rho_0,2Kr]\ge\frac{7\eta}{8K^2}r^{-2}$.
++By the improved form of Lemma~\ref{lem:mean}(b) $\P(J(x)=0)\le C'(e^{-\lambda/C'}+e^{-n\rho_0})\le\frac\eta8$, if $C_1$ is large and then $C$ is large. So \eqref{eq:G1} holds, the statement after it holds with the new $\rho_0$, and \eqref{eq:G2} gives $\E\,N_n[\rho_0,2Kr]\ge\frac{7\eta}{8K^2}r^{-2}$. This is the first claim. For the second one let $\eta=p_n(r,Kr)$. If $\eta\le n^{-10}$, there is nothing to prove. Otherwise $\log\frac2\eta\le11\log n$, and the first claim applies, if the constant $C$ is large compared with the one that is needed there.
+ 
+-\subsection*{Part (c)} Let $\eta=p_n(r,Kr)$. If $\eta\le n^{-10}$, then $\eta\le r^2\le2BK^2r^2$, because $r\ge\frac1n$. Otherwise the hypothesis on $r$, with a large constant and for $n\ge n_0(\alpha)$, implies the one in (b), and $\frac r{11C_1\log n}\ge n^{-\alpha}$. So the last inequality of the proof of (b) gives $B\ge\frac{7\eta}{8K^2}r^{-2}$, and $\eta\le2BK^2r^2$.\qed
++\subsection*{Part (c)} Let $\eta=p_n(r,Kr)$. If $\eta\le n^{-10}$, then $\eta\le r^2\le2BK^2r^2$, because $r\ge\frac1n$. Otherwise $\log\frac2\eta\le11\log n$. The hypothesis on $r$, with a constant that is large compared with the one in (b), implies for $n\ge n_0(\alpha)$ that $nr\ge C\log^2\frac2\eta$ and $\frac r{C\log(2/\eta)}\ge n^{-\alpha}$ with the constant $C$ of (b). So (b) gives $B\ge\frac{7\eta}{8K^2}r^{-2}$, and $\eta\le2BK^2r^2$.\qed
+ 
+ \section{Events at two places}\label{sec:dec}
+ 

@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+x - Q(x) blocks 2^12..2^19: 2.394e-02 1.966e-02 1.619e-02 1.341e-02 1.115e-02 9.311e-03 7.805e-03 6.566e-03 | ratios 0.821 0.824 0.828 0.831 0.835 0.838 0.841
+x alone  blocks 2^12..2^19: 3.827e+00 4.381e+00 5.017e+00 5.750e+00 6.592e+00 7.560e+00 8.672e+00 9.951e+00 | ratios 1.145 1.145 1.146 1.146 1.147 1.147 1.147
+all terms allowed by E (z_0^2 and cubic terms, n^{-0.6}) give the ratio 2^{-0.2} = 0.871; a surviving n^{-1/2} wave would give 1; without Q: n^{-0.4}, 2^{0.2} = 1.149
+n = 2^13: n^(1/2)*amplitude at w of x-Q(x)-Gamma_1 alpha: 0.1655;  of b_A(S)(x-Q(x)): 3.50e-11
+n = 2^16: n^(1/2)*amplitude at w of x-Q(x)-Gamma_1 alpha: 0.1891;  of b_A(S)(x-Q(x)): 3.48e-11
+n = 2^19: n^(1/2)*amplitude at w of x-Q(x)-Gamma_1 alpha: 0.1974;  of b_A(S)(x-Q(x)): 3.75e-11

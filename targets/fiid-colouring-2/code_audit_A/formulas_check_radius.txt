@@ -1,0 +1,2 @@
+d=7 q=3: spectral radius of M(x(t),t), full matrix, 45 values of t: maximum 0.94441 at t = 0.0140
+d=10 q=4: spectral radius of M(x(t),t), full matrix, 45 values of t: maximum 0.97636 at t = 0.0139

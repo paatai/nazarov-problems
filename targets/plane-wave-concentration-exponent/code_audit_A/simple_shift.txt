@@ -1,0 +1,9 @@
+R=1e+03 W=300 A=3.0: q=0.1000  sup|h/sqrt(C0) - e^(i x1) g(x2)| = 0.0604  sup|d_2 h|/sqrt(C0) = 0.0090;  |h|_H^2/(C0 W) = 0.9238 (bound (1/2W) int g^2 = 0.9238)
+R=1e+04 W=3000 A=3.0: q=0.0100  sup|h/sqrt(C0) - e^(i x1) g(x2)| = 0.0079  sup|d_2 h|/sqrt(C0) = 0.0008;  |h|_H^2/(C0 W) = 0.9238 (bound (1/2W) int g^2 = 0.9238)
+R=1e+05 W=30000 A=3.0: q=0.0010  sup|h/sqrt(C0) - e^(i x1) g(x2)| = 0.0008  sup|d_2 h|/sqrt(C0) = 0.0001;  |h|_H^2/(C0 W) = 0.9238 (bound (1/2W) int g^2 = 0.9238)
+R=1e+05 W=30000 A=10.0: q=0.0111  sup|h/sqrt(C0) - e^(i x1) g(x2)| = 0.0071  sup|d_2 h|/sqrt(C0) = 0.0003;  |h|_H^2/(C0 W) = 0.9771 (bound (1/2W) int g^2 = 0.9771)
+disc R=360, W=90: C0=  2.0: cost |h|^2/2 =   81.8 = 0.227 R; mean N 1748 against 1923: loss = 0.29 * kappa*4WR; relative loss/(eta) = 0.00189
+disc R=360, W=90: C0=  4.0: cost |h|^2/2 =  163.5 = 0.454 R; mean N 1541 against 1923: loss = 0.62 * kappa*4WR; relative loss/(eta) = 0.00207
+disc R=360, W=90: C0=  8.0: cost |h|^2/2 =  327.1 = 0.909 R; mean N 1371 against 1923: loss = 0.90 * kappa*4WR; relative loss/(eta) = 0.00149
+disc R=360, W=90: C0= 16.0: cost |h|^2/2 =  654.1 = 1.817 R; mean N 1295 against 1923: loss = 1.03 * kappa*4WR; relative loss/(eta) = 0.00085
+disc R=360, W=90: C0= 32.0: cost |h|^2/2 = 1308.2 = 3.634 R; mean N 1249 against 1923: loss = 1.10 * kappa*4WR; relative loss/(eta) = 0.00046

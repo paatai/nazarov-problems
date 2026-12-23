@@ -1,0 +1,6 @@
+direct two-point integral in the plane: 28.690756
+d=3: sum over even l<=400: 28.691236, tail (power 2.99) 0.000117, total 28.691353; first terms [19.73921  7.4022   0.92528  0.28915]
+d=4: sum over even l<=400: 28.691119, tail (power 2.99) 0.000234, total 28.691353; first terms [15.91492 10.25094  1.44596  0.48037]
+d=5: sum over even l<=400: 28.691004, tail (power 2.98) 0.000351, total 28.691354; first terms [13.81745 11.67903  1.76949  0.61362]
+d=7: sum over even l<=400: 28.690774, tail (power 2.97) 0.000583, total 28.691357; first terms [11.59287 13.04567  2.13653  0.78285]
+d=11: sum over even l<=400: 28.690321, tail (power 2.95) 0.001045, total 28.691366; first terms [ 9.72264 14.03481  2.44716  0.94659]

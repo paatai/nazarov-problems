@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+order  5, k=1: pair (7,12); largest relative difference 6.3e-07 over l in (0, 1, 2, 3, 6), tau in (0.6, 2.0, 5.0); smallest multiplier 0.0722
+order  5, k=2: pair (9,14); largest relative difference 1.1e-06 over l in (0, 1, 2, 3, 6), tau in (0.6, 2.0, 5.0); smallest multiplier 0.671
+order  7, k=1: pair (9,16); largest relative difference 6.1e-07 over l in (0, 1, 2, 3, 6), tau in (0.6, 2.0, 5.0); smallest multiplier 0.0157
+order  7, k=3: pair (13,20); largest relative difference 1.6e-06 over l in (0, 1, 2, 3, 6), tau in (0.6, 2.0, 5.0); smallest multiplier 2.13
+order  9, k=2: pair (13,22); largest relative difference 6.8e-07 over l in (0, 1, 2, 3, 6), tau in (0.6, 2.0, 5.0); smallest multiplier 0.0291
+order 11, k=1: pair (13,24); largest relative difference 2.6e-07 over l in (0, 1, 2, 3, 6), tau in (0.6, 2.0, 5.0); smallest multiplier 0.000179

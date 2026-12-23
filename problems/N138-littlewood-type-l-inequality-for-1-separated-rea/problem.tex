@@ -1,18 +1,25 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
+\usepackage[T2A,T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian,english]{babel}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdfauthor={Curated by Paata Ivanisvili}}
 \usepackage{xcolor}
 \newtheorem*{problem*}{Problem}
-\newtheorem*{conjecture*}{Conjecture}
-\newtheorem*{question*}{Question}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{theoremC}{Theorem C}
+\newtheorem*{theoremD}{Theorem D}
+\newtheorem*{theoremE}{Theorem E}
+\newtheorem*{theoremF}{Theorem F}
 \newcommand{\R}{\mathbb{R}}
-\newcommand{\C}{\mathbb{C}}
+% the T2A font encoding (Cyrillic quotes) predefines \C
+\renewcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\N}{\mathbb{N}}
-\newcommand{\E}{\mathbb{E}}
-\renewcommand{\P}{\mathbb{P}}
+\DeclareMathOperator{\re}{Re}
 
 \title{N138. Littlewood-type $L^1$ inequality for 1-separated real frequencies on an interval of length exactly 1}
 \author{Curated by Paata Ivanisvili}
@@ -23,24 +30,31 @@
 \sloppy
 
 \noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: Littlewood conjecture and non-harmonic Fourier series).\\
-\textbf{Source:} F.~L.~Nazarov, \emph{On a proof of the Littlewood conjecture by McGehee, Pigno and Smith}, Algebra i Analiz \textbf{7} (1995), no.~2, 106--120 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{7} (1996), no.~2, 265--275; no arXiv version \cite{N95}. (The author's draft is titled ``Some remarks on the Smith--Pigno--McGehee proof of Littlewood's conjecture''.) \S1 (``Smith--Pigno--McGehee inequality for `well-separated' exponents''), first paragraphs.\\
+\textbf{Source:} F.~L.~Nazarov, \emph{On a proof of the Littlewood conjecture by McGehee, Pigno and Smith}, Algebra i Analiz \textbf{7} (1995), no.~2, 106--120 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{7} (1996), no.~2, 265--275; no arXiv version \cite{N95}. \S1, p.~107 of the Russian original. (The author's English draft is titled ``Some remarks on the Smith--Pigno--McGehee proof of Littlewood's conjecture''.)\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial, the question remains open: it is equivalent to
-$\lim_{\Delta\downarrow1}c(\Delta)>0$ for Nazarov's best constants $c(\Delta)$; any admissible constant at $\Delta=1$ satisfies
-$c\le\frac1{2\pi}$; Nazarov's diagonal-dominance step fails at $\Delta=1$; second pass: the inequality holds at $\Delta=1$ with an absolute constant for
-sets made of two blocks, each in one coset of $\Z$, and for unions of $k$ lattice runs with constant $\ge1/(260k)$; third round: sets whose twist varies logarithmically, and slowly twisted
-segments are protected; paper version~3 final, with the third round (passed two independent paper audits). See the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: at $\Delta=1$ the inequality holds
+(A)~for all coefficients whose arguments lie in a fixed arc of length $2\alpha<\pi$, with the constant $c\cos\alpha$ (also without separation of the frequencies and, with the constant $cL\cos\alpha$, on every interval $[-\frac L2,\frac L2]$); in particular $\int_{-1/2}^{1/2}|\sum_{j\le N}e^{2\pi i\lambda_jt}|\,dt\ge c\log N$ with an absolute constant $c>0$ (Littlewood's case $a_j=1$); real coefficients of both signs are not covered;
+(D)~for all complex coefficients, if the frequencies are 1-separated and for some coset $\theta+\Z$ any $K+1$ consecutive frequencies outside $\theta+\Z$ span at least $K+\eta$, with fixed $K\ge1$ and $0<\eta\le1$; up to $K'$ further runs of consecutive frequencies in other cosets of $\Z$ may be added. The constant depends only on $K$, $K'$ and $\eta$; the number and the lengths of the runs in $\theta+\Z$ are arbitrary. This contains the 1-separated sets that are locally sparser than the integers (at most $\vartheta R_0$ points in every interval of length $R_0$, with fixed $\vartheta<1$ and $R_0$), and the sets in which among any $K+1$ consecutive frequencies at least one lies in $\theta+\Z$;
+(E)~for all complex coefficients, if the frequencies are 1-separated, $\lambda_j-\lambda_1\le Qj$, and they form a chain of runs of consecutive frequencies in arbitrary cosets of $\Z$, where from the second run on the rank of the first element grows at least by the factor $1+\kappa$ from run to run. The constant depends only on $Q$ and $\kappa$, not on the number of the runs. An example is a chain of dyadic blocks that lie alternately in $\Z$ and in $\frac12+\Z$;
+(F)~for all complex coefficients, if the frequencies are 1-separated, $\lambda_j-\lambda_1\le Qj$, and their residues modulo $1$ lie in one arc of length $\eta<\frac12$. The constant depends only on $Q$ and $\eta$; the number, the lengths and the positions of the runs are arbitrary. This contains all such subsets of $\Z\cup(\theta+\Z)$ if $\theta\notin\frac12+\Z$.
+The result is partial because the question is asked for all 1-separated sets and all complex coefficients; in this generality it remains open. The letters refer to the theorems in the section \emph{Our progress}.
 
 \section{Statement}
 \subsection*{Verbatim statement}
 \begin{quote}
-It was conjectured by Littlewood that $\displaystyle\int_{-1/2}^{1/2}\biggl|\sum_{j=1}^Ne^{2\pi im_jt}\biggr|\,dt\ge c\,\log N$, where $m_1<m_2<\dots\in\mathbb Z$ are arbitrary different integers. It was proved independently by Koniagin [1] and Smith, Pinio and McGehee [2]. In [2] essentially more general result was obtained:
+\begin{otherlanguage}{russian}
+Известная гипотеза Литтлвуда состояла в том, что
 \[
-\int_{-1/2}^{1/2}\biggl|\sum_{j=1}^Na_je^{2\pi im_jt}\biggr|\,dt\ge c\sum_{j=1}^N\frac{|a_j|}{j}\qquad(a_j\in\mathbb C)
+\int_{-1/2}^{1/2}\biggl|\sum_{j=1}^Ne^{2\pi i\lambda_jt}\biggr|\,dt\ge c\log N,
 \]
-We are going to show that the same inequality is true for arbitrary exponential polynomial $\displaystyle p(t)=\sum_{j=1}^Na_je^{2\pi i\lambda_jt}$ with real exponents $\lambda_j\in\mathbb R$ satisfying $\lambda_{j+1}-\lambda_j\ge1$ if we replace the integral over $[-1/2,1/2]$ by that over $I=[-\Delta/2,\Delta/2]$ with any $\Delta>1$, the constant $c$ in the right hand part depending on $\Delta$ only (unfortunately I don't know whether it is possible to take $\Delta=1$).
+где $\lambda_1<\lambda_2<\dots\in\mathbb Z$ --- произвольные целые числа. Она была доказана (независимо) Конягиным [1] и Мак Ги, Пиньо и Смитом [2]; в [2] получен значительно более общий результат:
+\begin{equation*}
+\int_{-1/2}^{1/2}\biggl|\sum_{j=1}^Na_je^{2\pi i\lambda_jt}\biggr|\,dt\ge c\sum_{j=1}^N\frac{|a_j|}{j}\qquad(a_j\in\mathbb C).\tag{1}
+\end{equation*}
+Сейчас мы покажем, что \emph{неравенство} (1) \emph{сохраняет силу и для любых вещественных показателей $\lambda_j$, если $\lambda_{j+1}-\lambda_j\ge1$, а интеграл по отрезку $[-1/2,1/2]$ заменен на интеграл по отрезку $I=[-\Delta/2,\Delta/2]$ с произвольным $\Delta>1$, причем константа в правой части зависит лишь от~$\Delta$.} (К сожалению, нам неизвестно, можно ли взять $\Delta=1$).
+\end{otherlanguage}
 \end{quote}
-\noindent --- \cite[\S1]{N95}; [1] $=$ \cite{Kon}, [2] $=$ \cite{MPS}.
+\noindent --- \cite[p.~107]{N95}; the source's references [1] and [2] are \cite{Kon} and \cite{MPS}. \emph{Translation of the last lines:} Now we shall show that inequality (1) remains true for arbitrary real exponents $\lambda_j$ with $\lambda_{j+1}-\lambda_j\ge1$, if the integral over $[-1/2,1/2]$ is replaced by the integral over $I=[-\Delta/2,\Delta/2]$ with any $\Delta>1$; the constant on the right-hand side then depends on $\Delta$ only. (Unfortunately, we do not know whether one can take $\Delta=1$.) In the author's English draft: ``(unfortunately I don't know whether it is possible to take $\Delta=1$)''.
 
 \subsection*{Precise restatement}
 \begin{problem*}
@@ -48,69 +62,322 @@ Is there an absolute constant $c>0$ such that
 \[
 \int_{-1/2}^{1/2}\Bigl|\sum_{j=1}^Na_je^{2\pi i\lambda_jt}\Bigr|\,dt\ge c\sum_{j=1}^N\frac{|a_j|}j
 \]
-for all $N$, all real $\lambda_1<\dots<\lambda_N$ with $\lambda_{j+1}-\lambda_j\ge1$, and all $a_j\in\C$? In particular, is $\int_{-1/2}^{1/2}|\sum_{j=1}^Ne^{2\pi i\lambda_jt}|\,dt\ge c\log N$ for such $\lambda_j$?
+for all $N$, all real $\lambda_1<\dots<\lambda_N$ with $\lambda_{j+1}-\lambda_j\ge1$, and all $a_j\in\C$?
 \end{problem*}
-\noindent By rescaling, this is the case $T\gamma=1$ of the inequality on an interval of length $T$ for $\gamma$-separated frequencies, the critical length in Ingham's $L^2$ theory.
+\noindent The source asks this for all $a_j\in\C$ and singles out no special case. For $a_j=1$ it is Littlewood's problem for real frequencies: is the left-hand side at least $c\log N$? This case is settled in the section \emph{Our progress}. By rescaling, the question is the case $T\gamma=1$ of the inequality on an interval of length $T$ for $\gamma$-separated frequencies, the critical length in Ingham's $L^2$ theory.
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
 \item \textbf{Integer frequencies.} The inequality holds on $[-1/2,1/2]$ when all $\lambda_j\in\Z$ (McGehee--Pigno--Smith \cite{MPS}; Konyagin \cite{Kon} independently proved the bound $c\log N$).
 \item \textbf{In the source.} For every $\Delta>1$ the inequality holds on $[-\Delta/2,\Delta/2]$ with $c=c(\Delta)>0$ \cite[\S1]{N95}. The proof uses a smooth cutoff supported in $(-\delta/2,\delta/2)$, $\delta=\Delta-1$, and the constant obtained degenerates as $\Delta\to1$.
 \item \textbf{Explicit constants.} Jaming--Kellay--Saba \cite{JKS}: $\frac1T\int_{-T/2}^{T/2}|\sum_ka_ke^{2\pi i\lambda_kt}|\,dt\ge C(T)\sum_k\frac{|a_k|}{k+1}$ for 1-separated real $\lambda_k$, with $C(T)=1/122$ for $T\ge72$ \cite[Theorem~1.1(iii)]{JKS}; they write that ``the question of the validity of this result when $T=1$ is open.'' For $1<T\le2$ the constant obtained is of order $(T-1)^{15/2}$, and the survey \cite{JS} notes that $\delta^{15/2}$ ($\delta=T-1$) can be replaced by $\delta^{7+\eta}$.
+\item \textbf{$L^2$ theory.} Let $D^+(\Lambda)=\lim_{r\to\infty}\sup_{x}\#(\Lambda\cap[x,x+r])/r$ be the upper uniform density. If $\Lambda\subset\R$ is separated and $J$ is an interval of length greater than $D^+(\Lambda)$, then $\int_J|\sum_{\lambda\in\Lambda}c_\lambda e^{2\pi i\lambda t}|^2\,dt\ge A\sum|c_\lambda|^2$ for all finite sums, with some $A=A(\Lambda,|J|)>0$; this fails if $|J|<D^+(\Lambda)$ (Kahane \cite[Th\'eor\`eme~4]{Kah}). For 1-separated sets and $|J|>1$ this is Ingham's inequality \cite{Ing}. We found no inequality for the $L^1$ norm with the weights $\frac1j$ under a condition on the density.
 \item \textbf{Survey question.} Jaming--Saba \cite[\S5, Question~2]{JS}: ``Is the condition $T>1$ necessary in Nazarov's Theorem. If yes, what is the right behaviour of the constants.'' In view of Ingham's $L^2$ counterexample at the critical length \cite{Ing}, they find it ``tempting to conjecture that $T>1$ is requested''.
 \item \textbf{Integer case, recent claim.} An unrefereed preprint of December 2026 \cite{Als} claims $\|\widehat{\mathbf 1_A}\|_1\ge(\frac4{\pi^2}-o(1))\log N$ for $A\subset\Z$, $|A|=N$. It concerns integer frequencies only.
-\item \textbf{Most recent confirmation of openness.} Jaming--Kellay--Saba--Wang \cite{JKSW} (2024/2025): ``Also its validity for $T=1/\gamma$ is an open question''; and \cite[Question~2]{JS}. Best known now: $C(T)>0$ for every $T>1$, with the explicit forms above; for $T=1$ and real frequencies nothing is known (openness check of 6 December 2026).
+\item \textbf{Nonnegative coefficients.} For $a_j\ge0$, arbitrary real $\lambda_j$, all $T>0$ and all positive integers $q$, Weber \cite[Theorem~1]{Web} proved $\frac1{2T}\int_{-T}^T|\sum_ja_je^{i\lambda_jt}|^{2q}\,dt\ge c_q(\sum_ja_j^2)^q$. We found no result of this kind for the $L^1$ norm. The case $\Delta=1$ does not follow from $\Delta>1$ by comparing the two intervals: by Bonami--R\'ev\'esz \cite[Theorem~5]{BR} there are, for every $\varepsilon>0$, sums $f=\sum a_je^{2\pi i\lambda_jt}$ with $a_j\ge0$ and $\lambda_{j+1}-\lambda_j\ge\frac32$ such that $\int_{-1/2}^{1/2}|f|\le\varepsilon\int_{-1}^1|f|$.
+\item \textbf{Short intervals in any position.} Borwein--Erd\'elyi \cite{BE} and Erd\'elyi--Khodjasteh--Viola \cite{EKV} bound the $L^1$ norm on an arbitrary interval of length $a$ from below by $\exp(-c/a)$, for sums with first coefficient $1$ and an upper bound for the other coefficients. These bounds do not grow with $N$.
+\item \textbf{Most recent confirmation of openness.} Jaming--Kellay--Saba--Wang \cite{JKSW} (2024/2025): ``Also its validity for $T=1/\gamma$ is an open question''; and \cite[Question~2]{JS}. If $\lambda_{k+1}-\lambda_k\to\infty$, every $T>0$ is allowed, with a constant that depends on the sequence \cite[Theorem~1.5]{JKSW}; the proof is by compactness, and the authors ask for an estimate of the constant. For all 1-separated real frequencies $C(T)>0$ is known for $T>1$, with the explicit forms above, and we found no result for $T=1$, also not for $a_j\ge0$ (searches of 6 and 22 December 2026).
 \end{itemize}
 
 \section{Our progress}
-verified (passed hostile audit and blind reconstruction)
+Write $e(x)=e^{2\pi ix}$ and $I=[-\frac12,\frac12]$. For $\Delta\ge1$ let $C(\Delta)$ be the largest $c$ such that $\int_I|\sum_ja_je(\lambda_jt)|\,dt\ge c\sum_j|a_j|/j$ for all finite sequences $\lambda_1<\lambda_2<\cdots$ of real numbers with $\lambda_{j+1}-\lambda_j\ge\Delta$ and all $a_j\in\C$. By rescaling, the best constant in Nazarov's inequality on $[-\frac\Delta2,\frac\Delta2]$ is $c(\Delta)=\Delta\,C(\Delta)$. The question is whether $C(1)>0$.
 
-\begin{quote}
-\textbf{Partial results; Nazarov's question remains open.} For $\Delta\ge1$ let $C(\Delta)$ be the largest $c$ such that
-$\int_{-1/2}^{1/2}|\sum_{j=1}^Na_je^{2\pi i\lambda_jt}|\,dt\ge c\sum_{j=1}^N|a_j|/j$ for all $N$, all real
-$\lambda_1<\dots<\lambda_N$ with $\lambda_{j+1}-\lambda_j\ge\Delta$ and all $a_j\in\C$; let $C_N(\Delta)$ be the same for fixed $N$,
-and let $C_\Z$ be the McGehee--Pigno--Smith constant (all $\lambda_j\in\Z$). By rescaling, the best constant in Nazarov's inequality on
-$[-\frac\Delta2,\frac\Delta2]$ is $c(\Delta)=\Delta\,C(\Delta)$, and the question asks whether $C(1)>0$.
+\subsection*{Coefficients with arguments in an arc of length less than $\pi$: the answer is yes}
+\begin{theoremA}
+There is an absolute constant $c_0>0$ such that for all $L>0$, all $N\ge1$, all real $\lambda_1<\dots<\lambda_N$, all $\omega\in\C$ with $|\omega|=1$, and all $a_1,\dots,a_N\in\C$ with $\re(\bar\omega a_j)\ge0$,
+\[
+\int_{-L/2}^{L/2}\Bigl|\sum_{j=1}^Na_je(\lambda_jt)\Bigr|\,dt\ \ge\ c_0\,L\sum_{j=1}^N\frac{\re(\bar\omega a_j)}j .
+\]
+\end{theoremA}
+\noindent No separation of the frequencies is assumed. In particular:
 \begin{itemize}
-\item[(i)] \emph{Reduction to $\Delta\downarrow1$.} $C_N(1)\ge1/(2H_N)$, $H_N=\sum_{j=1}^N\frac1j$; this is a direct consequence of
-Ingham's inequality $\int_{-1/2}^{1/2}|\sum_ja_je^{2\pi i\lambda_jt}|\,dt\ge\frac12\max_j|a_j|$ for $1$-separated $\lambda_j$
-\cite{Ing50}. The functions $C$ and $C_N$ are non-decreasing and right-continuous in $\Delta$, and $C(\Delta)\le C_\Z$. Hence
-$C(1)=\lim_{\Delta\downarrow1}C(\Delta)=\lim_{\Delta\downarrow1}c(\Delta)$: the answer is positive if and only if Nazarov's constants
-$c(\Delta)$ stay bounded away from $0$ as $\Delta\downarrow1$. (These facts are elementary.)
-\item[(ii)] \emph{Upper bounds.} $C(\Delta)\le\frac1{2\pi}$ for $1\le\Delta<2$; so if the inequality holds at $\Delta=1$ with a
-constant $c$, then $c\le\frac1{2\pi}$. Also $C_\Z\le\frac1\pi$, a quantitative form of the classical sharpness of the constant $\pi$
-in Hardy's inequality \cite{Du}. In the Littlewood case $a_j=1$, the progression $\lambda_j=j(2-2/\log N)$ gives
-$\int_{-1/2}^{1/2}|\sum_{j=1}^Ne^{2\pi i\lambda_jt}|\,dt\le\frac2{\pi^2}\log N+O(\log\log N)$, about half the $L^1$ norm of the
-Dirichlet kernel; so a bound $c\log N$ at $\Delta=1$ would force $c\le\frac2{\pi^2}$.
-\item[(iii)] \emph{Nazarov's diagonal-dominance step fails at $\Delta=1$.} For $\Delta>1$ his proof starts from a window $\varphi$ on
-$[-\frac\Delta2,\frac\Delta2]$ with $\hat\varphi(0)=1$ and
-$\sum_{j\ne j_0}|\hat\varphi(\lambda_j-\lambda_{j_0})|\,\frac{j_0}{j}\le1-\eta$ for every $j_0$ (frequencies labelled
-$J+1,\dots,J+N$), with $\eta>0$ independent of the frequencies. At $\Delta=1$ this fails on the $1$-separated sets
-$\{0,1,\dots,M-1\}\cup\{M+\theta,\dots,2M-1+\theta\}$, $0<\theta<1$: for every $\eta>0$ and $B\ge1$ there is $M_0$ such that it
-fails for all $M\ge M_0$, all $J\ge0$ and all windows $\varphi$ on $[-\frac12,\frac12]$ with $\hat\varphi(0)=1$ and
-$\|\varphi\|_\infty\le B$; in particular it fails for every fixed window. This concerns one step of one proof; it does not show that
-$C(1)=0$.
-\item[(iv)] \emph{Two blocks} (second pass). If $\Lambda=\Lambda_1\cup\Lambda_2$ is $1$-separated with every element of $\Lambda_1$ below every element of $\Lambda_2$, $\Lambda_1\subset\alpha+\Z$ and $\Lambda_2\subset\beta+\Z$, then $\int_{-1/2}^{1/2}|f_{\Lambda,a}|\ge W(a)/313.5$, uniformly in $\alpha,\beta$, the sizes of the blocks and their sparsity. This answers Question~7.1 of the first version of our paper.
-\item[(v)] \emph{Protected runs} (second pass). If $\Gamma\subset\Lambda$ is a lattice run (consecutive elements of $\Lambda$ in one coset of $\Z$) and $R(\lambda)$ is the rank of $\lambda$ in $\Lambda$, then $\sum_{\lambda\in\Gamma}|a_\lambda|/R(\lambda)\le260.1\int_{-1/2}^{1/2}|f_{\Lambda,a}|$, whatever the other frequencies are. Hence a union of $k$ lattice runs has $\rho\ge1/(260.1k)$, and a family with $\rho\to0$ (a negative answer) needs unboundedly many non-integer gaps. The proofs use Ingham's inequality at the critical length, McGehee--Pigno--Smith dual functions cut off at the endpoint, and a contour identity controlling the leakage onto the other frequencies.
-\item[(vi)] \emph{Slowly twisted sets} (third round). Write $\|x\|$ for the distance from $x$ to $\Z$. If $\Lambda=\{\lambda_1<\dots<\lambda_N\}$ is $1$-separated and $\|\lambda_k-\lambda_i\|\le\kappa\log(k/i)$ for all $i<k$, then $\int_{-1/2}^{1/2}|f|\ge c_G(\kappa)\sum_j|a_j|/j$, with $c_G(10^{-3})\ge1/167$ (every gap may be non-integer, and the twist may be unbounded, e.g.\ $\lambda_j=n_j+\kappa\log j$). More generally, a segment of consecutive elements whose fractional parts vary at most logarithmically in the rank is protected: its weighted coefficient sum is at most $584\int|f|$. Hence if $\int|f|\le\rho\sum|a_j|/j$, then $\Lambda$ has at least $1/(584\rho)-1$ gaps with $\|\lambda_{l+1}-\lambda_l\|>10^{-3}\log(1+1/l)$: a negative answer needs unboundedly many fast twist changes. Numerically, the best configurations found are tapered dilations with ratio about half of the integer case, and no counterexample was found.
+\item[(a)] If the arguments of the nonzero $a_j$ lie in an arc of length $2\alpha<\pi$, then $\int_{-L/2}^{L/2}|\sum_ja_je(\lambda_jt)|\,dt\ge c_0L\cos\alpha\sum_j|a_j|/j$. For $L=1$ this is the inequality of the question, for these coefficients.
+\item[(b)] \emph{Littlewood's case.} $\int_I|\sum_{j=1}^Ne(\lambda_jt)|\,dt\ge c_0\log N$ for all real $\lambda_1<\dots<\lambda_N$. By (ii) below, the smallest value of this integral over all 1-separated sets of $N$ frequencies is at most $\frac2{\pi^2}\log N+O(\log\log N)$. So its order is $\log N$.
+\item[(c)] If $a_j=|a_j|e^{i\theta_j}e(-\lambda_j\tau)$ with $|\tau|<\frac12$ and all $\theta_j$ in an interval of length $2\alpha<\pi$, then $\int_I|\sum_ja_je(\lambda_jt)|\,dt\ge c_0(1-2|\tau|)\cos\alpha\sum_j|a_j|/j$, because $I-\tau$ contains the interval of length $1-2|\tau|$ centred at $0$.
 \end{itemize}
-\textbf{Open:} Nazarov's question, whether $C(1)>0$, and its Littlewood case; we do not even know whether the infimum of
-$\int_{-1/2}^{1/2}|\sum_{j=1}^Ne^{2\pi i\lambda_jt}|\,dt$ over $1$-separated $N$-point sets tends to infinity (Ingham's inequality
-gives $\ge\frac12$).
-\end{quote}
-Mechanism: for a $1$-periodic $P$ and $g=2-2\varepsilon$, $0<\varepsilon\le\frac12$, one has
-$\int_{-1/2}^{1/2}|P(gt)|\,dt=\frac1g\bigl[\int_0^1|P|+\int_{\varepsilon\le|s|\le1/2}|P(s)|\,ds\bigr]$, so dilating by $g$ close
-to $2$ a polynomial whose $L^1$ mass concentrates near $s=0$ (the Dirichlet kernel, or the square of
-$\sum_{k<N}(k+1)^{-1/2}e^{2\pi iks}$, which is near-extremal for Hardy's inequality) roughly halves the ratio. Item (iii) rests on
-an endpoint lemma: a measure $\mu$ on $[-\frac12,\frac12]$ with $\sum_k|\hat\mu(k)|<\infty$ and $\sum_{n\ge1}|\hat\mu(n+\theta)|<\infty$
-for some $\theta\notin\Z$ satisfies $|\hat\mu(0)|\le\sum_{k\ne0}|\hat\mu(k)|$, so the margin $\eta$ is lost in the limit $M\to\infty$.
-Numerical minimization of the ratio $\int_{-1/2}^{1/2}|\sum_ja_je^{2\pi i\lambda_jt}|\,dt\big/\sum_j|a_j|/j$ over $1$-separated
-sets with $N\le128$ (evidence only, not proof) gives smallest values that decrease slowly, from about $0.43$ ($N=8$) to about $0.26$
-($N=128$), attained by tapered dilations of the integers with gaps between $1.58$ and $1.98$; these values are compatible both with
-$C(1)>0$ and with $C(1)=0$.
+The theorem does not answer the question for all coefficients in a half-plane, because its right-hand side contains $\re(\bar\omega a_j)$ and not $|a_j|$: real $a_j$ of both signs satisfy the hypothesis only with $\omega=\pm i$, and then the right-hand side is $0$. By (G1) below, the case of these coefficients is equivalent to the whole question. The interval has to be centred at $0$: for $\lambda_j=j$ and $a_j=1$ the integral over $[\frac14,\frac34]$ is less than $1$ for all $N$. The factor $L$ is right (take $N=1$). For $L<1$ the theorem does not extend to all complex coefficients: for $\lambda_j=j$ and $a_j=(-1)^{j-1}\binom n{j-1}$, $1\le j\le n+1$, the integral is at most $(2\sin\frac{\pi L}2)^n$, while $\sum_j|a_j|/j=(2^{n+1}-1)/(n+1)$; the quotient tends to $0$ as $n\to\infty$.
 
-\noindent Audit record: \texttt{targets/mps-inequality/AUDIT.md} (first and second pass).\\
-Paper: Curated by Paata Ivanisvili, \emph{On a question of Nazarov about the McGehee--Pigno--Smith inequality at the critical length} (\texttt{paper/mps-inequality/main.pdf}, 25~pp., version~3 with items (iv)--(vi); paper final, passed two independent paper audits).
+\begin{proof}[Proof of Theorem A]
+\emph{Reductions.} The substitution $t=Ls$ replaces $\lambda_j$ by $L\lambda_j$; so let $L=1$. Let $f=\sum_ja_je(\lambda_j\,\cdot\,)$ and $b_j=\re(\bar\omega a_j)\ge0$. Then $\tilde f(t)=\frac12\bigl(\bar\omega f(t)+\overline{\bar\omega f(-t)}\bigr)=\sum_jb_je(\lambda_jt)$ and $\int_I|\tilde f|\le\int_I|f|$. Let $m_1<\dots<m_R$ be the distinct values of the integers $n_j=\lfloor\lambda_j\rfloor$, let $B_r=\sum_{j:\,n_j=m_r}b_j$ and $W=\sum_{r=1}^RB_r/r$. If $n_j=m_r$, then $r\le j$. So $W\ge\sum_jb_j/j$, and it is enough to prove $\int_I|\tilde f|\ge c_0W$.
+
+\emph{The dual function of McGehee, Pigno and Smith for the integers $m_r$.} Let $\kappa=2+\sqrt2$ and $0<\varepsilon\le1$. For $n\in\Z$ let $\rho(n)$ be the number of $r$ with $m_r<n$; let $M(m_r)=\frac1r$ for $1\le r\le R$ and $M(n)=0$ for all other $n\in\Z$. We construct $F$ on $I$ with
+\begin{equation}\label{eq:dual}
+|F|\le\frac2\varepsilon,\qquad\Bigl|\int_IF(t)e(nt)\,dt-M(n)\Bigr|\le\frac{4\kappa\varepsilon}{\rho(n)+1}\qquad(n\in\Z).\tag{2}
+\end{equation}
+For $q\ge0$ let $J_q=\{r\le R:2^q\le r<2^{q+1}\}$ and $f_q=\sum_{r\in J_q}\frac1r\,e(-m_rt)$. Then $|f_q|\le1$, and $\|f_q\|_2^2\le2^{-q}$ in $L^2(I)$. Let $h_q$ be the function on $\R/\Z$ with real part $|f_q|$ whose Fourier series contains only $e(st)$ with $s\ge0$ and has a real constant term; then $\|h_q\|_2\le\sqrt2\,\|f_q\|_2$. Put $G_q=\exp(-\varepsilon\sum_{l>q}h_l)$ and $F=\sum_qf_qG_q$. The harmonic extension of $\re h_l=|f_l|$ to the disc is nonnegative. Hence $G_q$ is the boundary function of a bounded analytic function, and its Fourier series contains only $e(st)$ with $s\ge0$. Moreover $|G_q|=\exp(-\varepsilon\sum_{l>q}|f_l|)$, and $\|G_q-1\|_2\le\varepsilon\sum_{l>q}\|h_l\|_2\le\kappa\varepsilon2^{-q/2}$, because $|e^{-w}-1|\le|w|$ for $\re w\ge0$. By concavity $x\le(1-e^{-\varepsilon x})/(1-e^{-\varepsilon})$ on $[0,1]$. With $x=|f_q|$ the sum $\sum_q|f_q||G_q|$ is bounded by a telescoping sum, and $|F|\le1/(1-e^{-\varepsilon})\le2/\varepsilon$. The difference in \eqref{eq:dual} is $\sum_q\int_If_q(G_q-1)e(nt)\,dt$. The $q$-th integrand contains only the frequencies $n-m_r+s$ with $r\in J_q$, $s\ge0$. So its integral is $0$ unless $m_r\ge n$ for some $r\in J_q$, and then $\rho(n)+1\le r<2^{q+1}$. These integrals are at most $\|f_q\|_2\|G_q-1\|_2\le\kappa\varepsilon2^{-q}$, and the sum over these $q$ gives \eqref{eq:dual}.
+
+\emph{A multiplier with nonnegative Fourier transform.} Let $\varphi(t)=2(1-2|t|)$ on $I$. Then $\hat\varphi(y)=\int_I\varphi(t)e(yt)\,dt=\bigl(\frac{\sin(\pi y/2)}{\pi y/2}\bigr)^2\ge0$, and $\sum_{n\in\Z}\hat\varphi(y-n)=\varphi(0)=2$ for every $y\in\R$; this is the Fourier series of the $1$-periodic extension of $\varphi(t)e(yt)$ at $t=0$. The $1$-periodic extension of $\tilde f\varphi$ is continuous with Fourier coefficients $g_n=\sum_jb_j\hat\varphi(\lambda_j-n)\ge0$, and $\sum_ng_n<\infty$. Hence
+\[
+\int_I\tilde f\varphi F\,dt=\sum_{n\in\Z}g_n\int_IF(t)e(nt)\,dt .
+\]
+
+\emph{Main term.} We have $\hat\varphi(y)\ge\frac4{\pi^2}$ for $0\le y\le1$, and all terms are nonnegative. So $\sum_ng_nM(n)=\sum_r\frac{g_{m_r}}r\ge\sum_r\frac1r\sum_{j:\,n_j=m_r}b_j\hat\varphi(\lambda_j-m_r)\ge\frac4{\pi^2}W$.
+
+\emph{Error term.} Let $n_j=m_r$. If $n\ge m_r-\frac r2$, then $\rho(n)+1\ge\frac r2$, because at most $m_r-n$ of the numbers $m_s<m_r$ are $\ge n$. If $n=m_r-i$ with $i>\frac r2$, then $\hat\varphi(\lambda_j-n)\le\frac4{\pi^2i^2}$. Since $\sum_{i>r/2}i^{-2}\le\frac2r$,
+\[
+\sum_{n\in\Z}\frac{\hat\varphi(\lambda_j-n)}{\rho(n)+1}\le\frac2r\cdot2+\frac4{\pi^2}\cdot\frac2r<\frac5r .
+\]
+By \eqref{eq:dual} the error term is at most $4\kappa\varepsilon\sum_r\frac5rB_r=20\kappa\varepsilon W$. For $\varepsilon=1/(10\pi^2\kappa)$ this is $\frac2{\pi^2}W$. Therefore $\frac2{\pi^2}W\le\bigl|\int_I\tilde f\varphi F\,dt\bigr|\le2\cdot\frac2\varepsilon\int_I|\tilde f|$, that is, $\int_I|\tilde f|\ge\frac\varepsilon{2\pi^2}W$. So $c_0=\frac1{20\pi^4\kappa}>\frac1{7000}$ is admissible.
+\end{proof}
+
+\noindent\emph{Credit.} The scheme is Nazarov's, after McGehee, Pigno and Smith. The essential change is the cutoff $\varphi$. For general coefficients he needs $\varphi$ on $[-\frac\Delta2,\frac\Delta2]$ with $\sum_{j\ne j_0}|\hat\varphi(\lambda_j-\lambda_{j_0})|\frac{j_0}j\le1-\eta$ for all $j_0$, and this is where he uses $\Delta>1$. For the bound in Theorem~A it is enough that $\hat\varphi\ge0$. The second change, integer parts in the dual function in place of the $\lambda_j$, shortens the proof and makes separation unnecessary. As far as we can tell Theorem~A is new, also for $L<1$ and for frequencies without separation.
+
+\noindent\emph{An elementary bound.} For $a_j\ge0$ and arbitrary real $\lambda_1<\dots<\lambda_N$, the test function $\operatorname{sgn}(t)(1-2|t|)$ gives $\int_I|\sum_ja_je(\lambda_jt)|\,dt\ge\frac1\pi\sum_{j\ge2}a_j\frac{1-\operatorname{sinc}(\lambda_j-\lambda_1)}{\lambda_j-\lambda_1}$ with $\operatorname{sinc}x=\frac{\sin\pi x}{\pi x}$. This is the sawtooth function of the classical proof of Hardy's inequality. The weights depend on the frequency and not on the rank $j$; for gaps between $1$ and $G$ and $a_j=1$ it gives the explicit bound $\frac{0.87}{\pi G}\sum_{j<N}\frac1j$.
+
+\subsection*{Arbitrary coefficients, frequencies that are locally sparser than the integers}
+\begin{theoremB}
+For all $L>0$, $0<\rho<\frac L2$ and $A>0$ there is a constant $c=c(L,\rho,A)>0$ with the following property. If $\lambda_1<\dots<\lambda_N$ are real and
+\begin{equation}\label{eq:L2}
+\int_{-L/2+\rho}^{L/2-\rho}\Bigl|\sum_{j=1}^Nc_je(\lambda_jt)\Bigr|^2dt\ \ge\ A\sum_{j=1}^N|c_j|^2\qquad\text{for all }c_1,\dots,c_N\in\C,\tag{3}
+\end{equation}
+then
+\[
+\int_{-L/2}^{L/2}\Bigl|\sum_{j=1}^Na_je(\lambda_jt)\Bigr|\,dt\ \ge\ c\sum_{j=1}^N\frac{|a_j|}j\qquad\text{for all }a_1,\dots,a_N\in\C.
+\]
+\end{theoremB}
+\noindent In short: an $L^2$ lower bound on a shorter interval implies the $L^1$ inequality. The constant does not depend on $N$ or on the $\lambda_j$. For arbitrary complex $a_j$ and $f=\sum_ja_je(\lambda_j\,\cdot\,)$ we get:
+\begin{itemize}
+\item[(B1)] \emph{The critical length.} Let $R_0\ge1$ and $0<\theta<1$. If $\lambda_{j+1}-\lambda_j\ge1$ for all $j$ and every interval of length $R_0$ contains at most $\theta R_0$ of the $\lambda_j$, then $\int_I|f|\ge c\sum_j|a_j|/j$ with $c=c(R_0,\theta)>0$. This is the inequality of the question for these sets. For instance, it holds with $c=c(M,\delta)$ for all 1-separated sets with $\lambda_{k+M}-\lambda_k\ge M+\delta$ for all $k$, in particular if among any $M$ consecutive gaps there is one of length at least $1+\delta$.
+\item[(B2)] \emph{Additional lattice runs.} Let the finite 1-separated set $\Lambda$ be the disjoint union of a set $S$ as in (B1) and of $K$ lattice runs, that is, sets of consecutive elements of $\Lambda$ in one coset of $\Z$. Then $\int_I|f|\ge c\sum_j|a_j|/j$ with $c=c(R_0,\theta,K)>0$.
+\item[(B3)] \emph{Other lengths.} If $\Lambda$ is separated and $D^+(\Lambda)<L$, then $\int_{-L/2}^{L/2}|f|\ge c\sum_j|a_j|/j$ for all finite subsets $\{\lambda_1<\dots<\lambda_N\}$ of $\Lambda$, with $c=c(\Lambda,L)>0$.
+\item[(B4)] \emph{Constants.} If $\lambda_{k+1}-\lambda_k\to\infty$, then (B3) is the theorem of Jaming, Kellay, Saba and Wang quoted above, now with a constant that depends only on $L$ and on the $L^2$ constant $A$ of the sequence on $[-\frac L4,\frac L4]$; a quantitative version is asked for in \cite[\S5, Question~3]{JS}. For $\lambda_{j+1}-\lambda_j\ge1$ and $1<\Delta\le2$ the proof gives $c(\Delta)\ge c_1(\Delta-1)^3$ in Nazarov's inequality, with an absolute constant $c_1>0$, in place of the exponents $\frac{15}2$ and $7+\eta$. (The exponent $3$ was checked by the hostile audit and by both paper audits.)
+\end{itemize}
+
+\begin{proof}[Proof of Theorem B]
+The letter $C$ denotes constants that depend only on $L$, $\rho$ and $A$. Let $I_\rho=[-\frac L2+\rho,\frac L2-\rho]$, let $\|\cdot\|_2$ be the norm of $L^2(-\frac L2,\frac L2)$, and $\hat\psi(y)=\int\psi(t)e(yt)\,dt$. The coefficients $1,-1$ at two frequencies in \eqref{eq:L2} show that $\lambda_k-\lambda_j\ge\gamma(k-j)$ for $k>j$, with $\gamma=\gamma(L,A)>0$.
+
+\emph{Biorthogonal functions.} By \eqref{eq:L2}, for every $b\in\C^N$ the functional $\sum_jc_je(\lambda_j\,\cdot\,)\mapsto\sum_jb_jc_j$ on the span of the $e(\lambda_j\,\cdot\,)$ in $L^2(I_\rho)$ is well defined and has norm at most $A^{-1/2}|b|$. Hence there are $q_1,\dots,q_N\in L^2(I_\rho)$ with $\hat q_j(\lambda_k)=\delta_{jk}$ and $\|\sum_jb_jq_j\|_2\le A^{-1/2}|b|$ for all $b$. Fix $g\in C_c^\infty(-\rho,\rho)$ with $g\ge0$ and $\int g=1$, and put $\psi_j(t)=\int q_j(t-s)\,e(-\lambda_js)\,g(s)\,ds$. Then $\psi_j\in C_c^\infty(-\frac L2,\frac L2)$ and $\hat\psi_j(y)=\hat q_j(y)\,\hat g(y-\lambda_j)$. So
+\begin{equation}\label{eq:psi}
+\hat\psi_j(\lambda_k)=\delta_{jk},\qquad|\psi_j|\le C,\qquad|\hat\psi_j(y)|\le\frac C{1+|y-\lambda_j|^2},\qquad\Bigl\|\sum_jb_j\psi_j\Bigr\|_2\le A^{-1/2}|b|.\tag{4}
+\end{equation}
+The last bound is Minkowski's inequality for $\sum_jb_j\psi_j=\int g(s)\bigl[\sum_jb_je(-\lambda_js)\,q_j(\,\cdot\,-s)\bigr]ds$. Thus the smoothing keeps the functions exactly biorthogonal, and it localizes $\hat\psi_j$ near $\lambda_j$.
+
+\emph{The dual function.} Let $u_j=\bar a_j/|a_j|$ ($u_j=1$ if $a_j=0$), $J_q=\{j\le N:2^q\le j<2^{q+1}\}$ and $f_q=\sum_{j\in J_q}\frac{u_j}j\psi_j$. By \eqref{eq:psi}, $|f_q|\le C_1$ and $\|f_q\|_2\le C2^{-q/2}$. Let $h_q$ be the $L$-periodic function with real part $|f_q|/C_1$ whose Fourier series contains only $e(st/L)$ with $s\ge0$ and has a real constant term. For $0<\varepsilon\le1$ put $G_q=\exp(-\varepsilon\sum_{l>q}h_l)$ and $F=\sum_qf_qG_q$. As in the proof of Theorem~A, $|F|\le2C_1/\varepsilon$, $\|G_q-1\|_2\le C\varepsilon2^{-q/2}$, and the Fourier series of $G_q$ contains only $e(st/L)$ with $s\ge0$.
+
+\emph{Pairings.} Let $k\in J_m$. By \eqref{eq:psi}, $\hat f_m(\lambda_k)=\frac{u_k}k$ and $\hat f_q(\lambda_k)=0$ for $q\ne m$. So $\hat F(\lambda_k)-\frac{u_k}k=\sum_qd_q$ with $d_q=\int f_q(G_q-1)e(\lambda_kt)\,dt$. For $q\ge m-1$ we have $|d_q|\le\|f_q\|_2\|G_q-1\|_2\le C\varepsilon2^{-q}$, and these terms add up to at most $C\varepsilon/k$. Let $q\le m-2$ and $G_q-1=\sum_{s\ge0}\gamma_se(st/L)$. Then $d_q=\sum_{s\ge0}\gamma_s\hat f_q(\lambda_k+\frac sL)$. For $j\in J_q$ we have $j<2^{m-1}\le\frac k2$, so $\lambda_k+\frac sL-\lambda_j\ge\frac{\gamma k}2+\frac sL$, and $|\hat f_q(\lambda_k+\frac sL)|\le C(k+s)^{-2}$ by \eqref{eq:psi}. By the Cauchy--Schwarz inequality $|d_q|\le C\|G_q-1\|_2\,k^{-3/2}\le C\varepsilon2^{-q/2}k^{-3/2}$. (Only frequencies $\lambda_k+\frac sL$ with $s\ge0$ occur; they move away from the block $J_q$.) Altogether $|\hat F(\lambda_k)-\frac{u_k}k|\le C_2\varepsilon/k$ for all $k$.
+
+\emph{Conclusion.} Let $\varepsilon=\min\{1,\frac1{2C_2}\}$. Then $\frac12\sum_k\frac{|a_k|}k\le\re\sum_ka_k\hat F(\lambda_k)=\re\int_{-L/2}^{L/2}Ff\,dt\le\frac{2C_1}\varepsilon\int_{-L/2}^{L/2}|f|\,dt$.
+\end{proof}
+
+\begin{proof}[Proof of \textup{(B1)--(B3)}]
+(B3) By Kahane's theorem \eqref{eq:L2} holds for all finite subsets of $\Lambda$ if $D^+(\Lambda)<L-2\rho$.
+
+(B1) Let $L=1$ and $\rho=\frac{1-\theta}4$, so that the interval in \eqref{eq:L2} has length $\frac{1+\theta}2>\theta$. By Theorem~B it is enough to find $A>0$ that depends only on $R_0$ and $\theta$. Suppose that there is none. Then there are sets $\Lambda_1,\Lambda_2,\dots$ as in (B1) whose best constants $A_n$ in \eqref{eq:L2} tend to $0$. These constants do not change if $\Lambda_n$ is translated. Take translates at mutual distances greater than $R_0+1$. Their union $\Lambda$ is 1-separated, and every interval of length $R_0$ still contains at most $\theta R_0$ points, so $D^+(\Lambda)\le\theta$. By Kahane's theorem \eqref{eq:L2} holds for all finite subsets of $\Lambda$ with one $A>0$, and $A_n\ge A$ for all $n$, a contradiction. (There is also a direct argument, without Kahane's theorem and with an effective constant: the set is a union of at most $\theta R_0$ sets with gaps at least $R_0$; one applies Ingham's inequality to each of them and convolves biorthogonal functions.) For the example, let $s$ points lie in an interval of length $R$; we may assume $s\ge M+1$. Then $\lfloor\frac{s-1}M\rfloor(M+\delta)\le R$, so $s\le\frac M{M+\delta}R+M+1$. This is at most $\theta R$ for $\theta=\frac12(1+\frac M{M+\delta})$ and all large $R$.
+
+(B2) Let $j$ be the rank of $\lambda_j$ in $\Lambda$. We construct $\psi_j$ only for $\lambda_j\in S$, with $L=1$ and the $A$ and $\rho$ of (B1), and sum in $f_q$ only over these $j$. As $\lambda_k-\lambda_j\ge k-j$ for all $j<k$, the estimates for $d_q$ hold for all $\lambda_k\in\Lambda$. So $|\hat F(\lambda_k)-\frac{u_k}k|\le C\varepsilon/k$ for $\lambda_k\in S$. For $\lambda_k\notin S$ we get $|\hat F(\lambda_k)|\le C/k$, because $\sum_q|\hat f_q(\lambda_k)|\le C\sum_{j\ge1}\frac1j\,\frac1{1+(k-j)^2}\le\frac Ck$. Therefore $\frac12\sum_{\lambda_k\in S}\frac{|a_k|}k\le C\int_I|f|+C\sum_{\lambda_k\notin S}\frac{|a_k|}k$, and by (v) below the last sum is at most $260.1\,K\int_I|f|$.
+\end{proof}
+
+\noindent\emph{Credit.} The dual function is that of McGehee, Pigno and Smith in Nazarov's form. Nazarov multiplies it by a cutoff and needs diagonal dominance; here this step is replaced by functions that are exactly biorthogonal to the exponentials, and the length of the interval enters only through \eqref{eq:L2}. On intervals longer than the density, biorthogonal functions with quadratically decaying Fourier transforms occur already in the proof of Kahane's theorem \cite[Lemme~6]{Kah}. As far as we can tell Theorem~B and (B1)--(B3) are new, except for gaps tending to infinity \cite{JKSW}. The argument is short, and it may be known to specialists.
+
+\subsection*{Arbitrary coefficients, one lattice coset with short interruptions}
+\begin{theoremC}
+For every integer $K\ge0$ there is a constant $c=c(K)>0$ with the following property. Let $\lambda_1<\dots<\lambda_N$ be real numbers with $\lambda_{j+1}-\lambda_j\ge1$, and suppose that there is a $\theta\in\R$ such that among any $K+1$ consecutive $\lambda_j$ at least one lies in $\theta+\Z$. Then
+\[
+\int_{-1/2}^{1/2}\Bigl|\sum_{j=1}^Na_je(\lambda_jt)\Bigr|\,dt\ \ge\ c\sum_{j=1}^N\frac{|a_j|}j\qquad\text{for all }a_1,\dots,a_N\in\C.
+\]
+\end{theoremC}
+\noindent The constant does not depend on $N$ and $\theta$, on the number and the lengths of the runs in $\theta+\Z$, or on the positions of the other frequencies. For $K=0$ this is the theorem of McGehee, Pigno and Smith. Examples are the sets obtained from sets of integers by inserting points such that the set stays 1-separated and at most $K$ consecutive elements are inserted points, and the 1-separated sets $\Lambda\subset\Z\cup(\varphi+\Z)$ whose runs in $\varphi+\Z$ have at most $K$ elements. In contrast to (B2) and (v) the number of runs is not bounded. More generally:
+
+\smallskip
+\noindent\textbf{Criterion.} \emph{Let $\Lambda=\{\lambda_1<\dots<\lambda_N\}$ be 1-separated, $\theta\in\R$, $R=\Lambda\cap(\theta+\Z)$, $S=\Lambda\setminus R$ and $K_1,K_2,K_3\ge1$. Suppose that there is a strictly increasing map $m:S\to(\theta+\Z)\setminus R$ such that for all $\lambda\in S$}
+\begin{equation}\label{eq:M}
+|m(\lambda)-\lambda|\le K_1,\qquad\Bigl|\sum_{\mu\in S,\,\mu\le\lambda}(m(\mu)-\mu)\Bigr|\le K_2,\qquad\operatorname{dist}\bigl(\lambda,(\theta+\Z)\setminus(R\cup m(S))\bigr)\le K_3 .\tag{5}
+\end{equation}
+\emph{Then the inequality of Theorem~C holds with a constant $c=c(K_1,K_2,K_3)>0$.}
+
+\begin{proof}[Proof of Theorem C from the criterion]
+Let $\theta=0$ and $K\ge1$. Let $B$ be a maximal set of consecutive elements of $\Lambda$ outside $\Z$; so $|B|\le K$. Let $H_B$ be the set of the integers in $[\lfloor\min B\rfloor,\lceil\max B\rceil]$. Elements of $R$ have distance at least $1$ from $B$. So $H_B\cap R=\emptyset$, and the sets $H_B$ are disjoint. Moreover $|H_B|\ge|B|+1$, as $\lceil\max B\rceil-\lfloor\min B\rfloor>|B|-1$. For $0\le p\le|B|$ let $m_p$ round the $p$ largest elements of $B$ up and the others down. This is a strictly increasing map $B\to H_B$. The $|B|+1$ numbers $\sum_{\beta\in B}(m_p(\beta)-\beta)$ increase by steps of $1$ from a negative to a positive value. Going through the sets $B$ from left to right we can therefore choose $p$ in each of them such that $\sum_{\mu\in S,\,\mu\le\max B}(m(\mu)-\mu)\in[-\frac12,\frac12]$ for every $B$. This defines $m$, and \eqref{eq:M} holds with $K_1=1$ and $K_2=K+1$. Let $\lambda\in B$ and let $W$ be the set of the $2K+2$ integers in $[\lambda-K-1,\lambda+K+1]$. As $H_B$ and $W$ are sets of consecutive integers that contain $\lfloor\lambda\rfloor$ and $\lceil\lambda\rceil$, the set $H_B\cap W$ is $W$ or $H_B$ or has at least $K+2$ elements. So it has more than $|B|$ elements, and one of them is not in $m(S)$. Hence $K_3=K+1$ is possible.
+\end{proof}
+
+\begin{proof}[Proof of the criterion]
+Let $\theta=0$. Constants $C$ depend only on $K_1$, $K_2$, $K_3$. Let $r(\lambda)$ be the rank of $\lambda$ in $\Lambda$, and let $R_q$, $S_q$ be the sets of the elements of $R$, $S$ with $2^q\le r(\lambda)<2^{q+1}$. As above, $\hat\psi(y)=\int_I\psi(t)e(yt)\,dt$ and $u_\lambda=\bar a_j/|a_j|$ for $\lambda=\lambda_j$.
+
+\emph{Step 1: functions that vanish on $R$ and are biorthogonal on $S$.} For $\lambda\in S$ let $n(\lambda)$ be an integer nearest to $\lambda$; it is not in $\Lambda$. Let $\sigma(\lambda)=n(\lambda)$ if $n(\lambda)\notin m(S)$; otherwise let $\sigma(\lambda)$ be an element of $\Z\setminus(R\cup m(S))$ with $|\sigma(\lambda)-\lambda|\le K_3$. Put
+\[
+E_\lambda(y)=\frac{c_\lambda\sin(\pi y)\,\Phi_\lambda(y)}{(y-m(\lambda))(y-\sigma(\lambda))},\qquad\Phi_\lambda(y)=\prod_{\mu\in S\setminus\{\lambda\}}\frac{y-\mu}{y-m(\mu)},
+\]
+with $c_\lambda$ such that $E_\lambda(\lambda)=1$. The function $E_\lambda(y)/\sin(\pi y)$ is $O(y^{-2})$ at infinity and has only simple poles, at integers. By partial fractions $E_\lambda=\hat\Psi_\lambda$ for a trigonometric polynomial $\Psi_\lambda$ with frequencies in $\Z$. We have $\hat\Psi_\lambda(n)=0$ for $n\in R$ and $\hat\Psi_\lambda(\mu)=\delta_{\lambda\mu}$ for $\mu\in S$. We claim that
+\begin{equation}\label{eq:Psi}
+|\hat\Psi_\lambda(y)|\le\frac C{1+|y-\lambda|^2}\ (y\in\R),\qquad|\Psi_\lambda|\le C,\qquad\Bigl\|\sum_{\lambda\in S}b_\lambda\Psi_\lambda\Bigr\|_2\le C|b| .\tag{6}
+\end{equation}
+Let $y\in\R$ and $\delta_\mu=m(\mu)-\mu$. If $|y-m(\mu)|\ge2K_1+1$, then $\log\bigl|\frac{y-\mu}{y-m(\mu)}\bigr|=\frac{\delta_\mu}{y-m(\mu)}+O\bigl(\frac{K_1^2}{(y-m(\mu))^2}\bigr)$. The numbers $m(\mu)$ are increasing in $\mu$, and the sums of $\delta_\mu$ over consecutive elements of $S\setminus\{\lambda\}$ are at most $2K_2+K_1$ in modulus. So Abel summation on each side of $y$ shows that the product of all these factors lies between $e^{-C}$ and $e^C$. There are at most $4K_1+3$ other factors, and each of them is at most $1+2K_1$ if $|y-m(\mu)|\ge\frac12$. At most one of the integers in $m(S)\cup\{\sigma(\lambda)\}$ has distance less than $\frac12$ from $y$, and this pole is compensated by the factor $\sin(\pi y)$. Because of the two poles $m(\lambda)$, $\sigma(\lambda)$ near $\lambda$ we get $|E_\lambda(y)|\le C|c_\lambda|(1+|y-\lambda|^2)^{-1}$. In the same way $|\Phi_\lambda(\lambda)|\ge\frac1C$, since $|\lambda-\mu|\ge1$, and even $|\Phi_\lambda(\lambda)|\ge\frac1{C|\lambda-n(\lambda)|}$ if $n(\lambda)=m(\mu)$ with $\mu\ne\lambda$. Now
+\[
+|c_\lambda|=\frac{|\lambda-m(\lambda)|\,|\lambda-\sigma(\lambda)|}{|\sin(\pi\lambda)|\,|\Phi_\lambda(\lambda)|},\qquad|\sin(\pi\lambda)|\ge2|\lambda-n(\lambda)| .
+\]
+If $n(\lambda)$ is $m(\lambda)$ or $\sigma(\lambda)$, the numerator contains the factor $|\lambda-n(\lambda)|$; otherwise $n(\lambda)=m(\mu)$ with $\mu\ne\lambda$. In both cases $|c_\lambda|\le C$. This proves the first bound in \eqref{eq:Psi}. The coefficient of $e(-nt)$ in $\Psi_\lambda$ is $\hat\Psi_\lambda(n)$, so the other two follow by summation and by Schur's test.
+
+\emph{Step 2: the lattice part and its values on $S$.} Let $0<\varepsilon\le1$, $f_q=\sum_{n\in R_q}\frac{u_n}{r(n)}e(-nt)$, and let $G_q$ and $F_R=\sum_qf_qG_q$ be formed as in the proof of Theorem~A. The argument there gives $\sum_q|f_q||G_q|\le\frac2\varepsilon$ and $|\hat F_R(n)-\frac{u_n}{r(n)}|\le\frac{4\kappa\varepsilon}{r(n)}$ for $n\in R$. The numbers $t_\lambda=\hat F_R(\lambda)$, $\lambda\in S$, are in general not small compared with $1/r(\lambda)$. But
+\begin{equation}\label{eq:leak}
+\Bigl(\sum_{\lambda\in S_q}|t_\lambda|^2\Bigr)^{1/2}\le\frac C\varepsilon\,2^{-q/2}\qquad(q\ge0).\tag{7}
+\end{equation}
+Let $V_l=f_lG_l$, so $\|V_l\|_2\le2^{-l/2}$. For $l\ge q-1$ we use the inequality $\sum_{\lambda\in S}|\hat V(\lambda)|^2\le2\|V\|_2^2$, valid for 1-separated sets (large sieve). Let $l\le q-2$, $\lambda\in S_q$ and $n_l=\max R_l$. Then $X=\lambda-n_l>2^{q-1}$, and $e(n_lt)V_l(t)=\sum_{s\ge0}w_se(st)$ has the bounded analytic extension $W_l(z)=\sum w_sz^s$. Since $\int_Ie((X+s)t)\,dt=(-1)^s\frac{\sin\pi X}{\pi(X+s)}$,
+\[
+\hat V_l(\lambda)=\frac{\sin\pi X}\pi\int_0^\infty e^{-X\tau}\,W_l(-e^{-\tau})\,d\tau .
+\]
+$|W_l|$ is at most the Poisson integral of $|f_l||G_l|$. Summing over $l$ inside this integral we get $\sum_{l\le q-2}|\hat V_l(\lambda)|\le\frac1\pi\int_0^\infty e^{-2^{q-1}\tau}\,\frac2\varepsilon\,d\tau=\frac4{\pi\varepsilon2^q}$. As $S_q$ has at most $2^q$ elements, \eqref{eq:leak} follows.
+
+\emph{Step 3: damped sums of the $\Psi_\lambda$.} Let $b=(b_\lambda)_{\lambda\in S}$ with $(\sum_{\lambda\in S_q}|b_\lambda|^2)^{1/2}\le\beta2^{-q/2}$ for all $q$, and $0<\eta\le1$. Then there is a function $F_b$ on $I$ with
+\begin{equation}\label{eq:Fb}
+|F_b|\le\frac{C\beta}\eta,\qquad|\hat F_b(\lambda)-b_\lambda|\le\frac{C\eta\beta}{r(\lambda)}\ (\lambda\in S),\qquad|\hat F_b(n)|\le\frac{C\eta\beta}{r(n)}\ (n\in R).\tag{8}
+\end{equation}
+Indeed, let $p_q=\sum_{\lambda\in S_q}b_\lambda\Psi_\lambda$. By \eqref{eq:Psi} and the Cauchy--Schwarz inequality $|p_q|\le C\beta$ and $\|p_q\|_2\le C\beta2^{-q/2}$. Form $G_q$ from $|p_q|/(C\beta)$ with $\eta$ in place of $\varepsilon$, and $F_b=\sum_qp_qG_q$. The part \emph{Pairings} of the proof of Theorem~B with $L=\gamma=1$ applies to all $\lambda\in\Lambda$, because \eqref{eq:Psi} replaces \eqref{eq:psi}.
+
+\emph{Conclusion.} Apply \eqref{eq:Fb} to $b'_\lambda=t_\lambda$ with $\beta=C/\varepsilon$ and $\eta=\eta'$, and to $b''_\lambda=u_\lambda/r(\lambda)$ with $\beta=1$ and $\eta=\eta''$. Let $F=F_R-F_{b'}+F_{b''}$. Then $|\hat F(\lambda)-\frac{u_\lambda}{r(\lambda)}|\le(4\kappa\varepsilon+C\frac{\eta'}\varepsilon+C\eta'')\frac1{r(\lambda)}$ for all $\lambda\in\Lambda$. Choose $\varepsilon$, then $\eta'$ and $\eta''$ so small that the bracket is at most $\frac12$. Then $|F|\le C$, and $\frac12\sum_j|a_j|/j\le\re\int_IF\sum_ja_je(\lambda_jt)\,dt\le C\int_I|\sum_ja_je(\lambda_jt)|\,dt$.
+\end{proof}
+
+\noindent\emph{Credit.} The lattice part $F_R$ is the dual function of McGehee, Pigno and Smith. Its values on $S$ are too large to be absorbed; they are removed by the functions $\Psi_\lambda$, which vanish on $R$ and at the end points $\pm\frac12$. Such products belong to the theory of exponential Riesz bases, and conditions on averaged displacements like the second one in \eqref{eq:M} occur in Avdonin's theorem \cite{Avd}. As far as we can tell Theorem~C and the criterion are new. By \eqref{eq:Psi} the exponentials with frequencies in $\Lambda$ also satisfy a lower $L^2$ bound on $I$ itself, with a constant $c(K_1,K_2,K_3)$. For sets with two long runs in cosets that differ by about $\frac12$ such a bound fails (Ingham); such sets do not satisfy \eqref{eq:M} with fixed constants.
+
+\subsection*{One lattice coset, sparse pieces, and boundedly many other runs}
+\begin{theoremD}
+For all integers $K\ge1$, $K'\ge0$ and all $0<\eta\le1$ there is a constant $c=c(K,K',\eta)>0$ with the following property. Let $\Lambda=\{\lambda_1<\dots<\lambda_N\}$ be 1-separated, let $\theta\in\R$, and let $\Lambda$ be the disjoint union of a set $\Lambda_0$ and of at most $K'$ lattice runs of $\Lambda$ that do not meet $\theta+\Z$. Suppose that any $K+1$ consecutive elements of $\Lambda_0$, none of which lies in $\theta+\Z$, span at least $K+\eta$; that is, the largest and the smallest of them differ by at least $K+\eta$. Then
+\[
+\int_{-1/2}^{1/2}\Bigl|\sum_{j=1}^Na_je(\lambda_jt)\Bigr|\,dt\ \ge\ c\sum_{j=1}^N\frac{|a_j|}j\qquad\text{for all }a_1,\dots,a_N\in\C.
+\]
+\end{theoremD}
+\noindent As in (B2), a lattice run of $\Lambda$ is a set of consecutive elements of $\Lambda$ in one coset of $\Z$. For $K'=0$ the set $\Lambda$ may contain any number of runs in $\theta+\Z$, of any lengths. Between them there are pieces that have at most $K$ elements or are longer and sparse, for instance with a gap of length at least $1+\eta$ among any $K$ consecutive gaps. If no $K+1$ consecutive elements avoid $\theta+\Z$, this is Theorem~C. If $\theta$ is chosen such that $\Lambda$ does not meet $\theta+\Z$, we get (B1) and (B2): if every interval of length $R_0$ contains at most $\vartheta R_0$ elements of $\Lambda_0$, $\vartheta<1$, take for $K$ the integer part of $\vartheta R_0$ and $\eta=\min\{1,R_0-K\}$. Theorem~B itself, with other lengths and with $L^2$ conditions, is not contained in Theorem~D. The proof gives $c(K,K',\eta)=c'(K,\eta)/(1+K')$.
+
+\begin{proof}
+Let $\theta=0$, $R=\Lambda_0\cap\Z$ and $S=\Lambda_0\setminus\Z$. The letter $C$ denotes constants that depend only on $K$ and $\eta$.
+
+\emph{Step 1: the case $K'=0$.} We construct a map $m$ with \eqref{eq:M} for $\Lambda_0$. Let $B$ run through the maximal sets of consecutive elements of $\Lambda_0$ outside $\Z$, and let $H_B$ be the set of the integers in $[\lfloor\min B\rfloor,\lceil\max B\rceil]$. As in the proof of Theorem~C, $H_B\cap R=\emptyset$, the sets $H_B$ are disjoint, and $|H_B|\ge|B|+1$. We go through $S$ in increasing order and put $m(\beta)=\lfloor\beta\rfloor+b$, where $b\in\{0,1\}$ may change on the way. Let $D$ be the sum of $m(\mu)-\mu$ over the elements $\mu$ of $S$ that have already been treated. Before the first element of a set $B$ we put $b=1$ if $D\le0$, and $b=0$ if $D>0$. Before every other element $\beta\in B$, with the predecessor $\beta'\in B$, we change $b$ in two cases: from $1$ to $0$ if $D\ge1$ and $\lfloor\beta\rfloor\ge\lfloor\beta'\rfloor+2$, and from $0$ to $1$ if $D\le-1$. Then $m$ maps $B$ into $H_B$ and is strictly increasing, since $\lfloor\beta\rfloor\ge\lfloor\beta'\rfloor+1$ always. So $K_1=1$ is possible.
+
+We claim that $-2<D<G+2$ with $G=K\lceil1/\eta\rceil$. Each step changes $D$ by less than $1$, upwards if $b=1$ and downwards if $b=0$. A downward step starts from $D>-1$. Suppose that $D\ge1$ is reached with $b=1$ at some element of $B$; then $D<2$. If at least $G$ elements of $B$ follow, then the next $G$ of them and the present one span at least $\lceil1/\eta\rceil(K+\eta)\ge G+1$. So one of the $G$ increments of the integer part is at least $2$, and there $b$ becomes $0$. If fewer elements of $B$ follow, then $b=0$ at the beginning of the next set. In both cases $D$ grows during at most $G$ further steps. This proves the claim, and $K_2=G+2$ is possible.
+
+Let $\rho=(K+1)(K+4)/\eta$ and $\beta\in B$. An interval of length $\ell$ contains fewer than $K+1+\frac{K\ell}{K+\eta}$ elements of $B$. If $\beta+\rho\le\lceil\max B\rceil$, then $[\beta,\beta+\rho]$ contains more than $\rho-1$ integers. They all lie in $H_B$, and fewer than $K+1+\frac{K(\rho+2)}{K+\eta}\le\rho-1$ of them belong to $m(B)$. The interval $[\beta-\rho,\beta]$ is treated in the same way if $\beta-\rho\ge\lfloor\min B\rfloor$. In the remaining case $H_B\subset[\beta-\rho,\beta+\rho]$, and $|H_B|>|B|$. So there is always an integer in $H_B\setminus m(B)$ at distance at most $\rho$ from $\beta$; it is not in $R\cup m(S)$. Hence $K_3=\rho$ is possible, and the criterion proves the theorem for $K'=0$.
+
+\emph{Step 2: the dual function at the points of the other runs.} Let $K'\ge1$, let $R'$ be the union of the other runs, and let $r(\lambda)$ be the rank of $\lambda$ in $\Lambda$. The proof of the criterion works for $\Lambda_0$ with these ranks, because it uses only that at most $2^q$ elements have a rank in $[2^q,2^{q+1})$ and that $\lambda-\lambda'\ge r(\lambda)-r(\lambda')$ for $\lambda>\lambda'$. We get $F=F_R-F_{b'}+F_{b''}$ with $|F|\le C$ and $|\hat F(\lambda)-\frac{u_\lambda}{r(\lambda)}|\le\frac1{2r(\lambda)}$ for $\lambda\in\Lambda_0$. For $y\in R'$ let $d_y\ge1$ be the distance from $y$ to $R$, and $\log^+=\max\{\log,0\}$. We claim that
+\begin{equation}\label{eq:run}
+|\hat F(y)|\le\frac C{r(y)}\Bigl(1+\log^+\frac{r(y)}{d_y}\Bigr)+C\sum_{\lambda\in S}\frac{|t_\lambda|}{1+|y-\lambda|^2}\qquad(y\in R').\tag{9}
+\end{equation}
+Let $2^q\le r(y)<2^{q+1}$. The terms $V_l$, $l\le q-2$, of $F_R$ contribute at most $C/r(y)$, by the integral formula in Step~2 of the proof of the criterion, which holds for every $y\in\Lambda\setminus\Z$. For $l\ge q-1$ we write $V_l=f_l+f_l(G_l-1)$. The second parts contribute at most $\sum_{l\ge q-1}\|f_l\|_2\|G_l-1\|_2\le C/r(y)$. The first parts contribute at most $\sum\frac1{\pi r(n)|y-n|}$, summed over the $n\in R$ with $r(n)\ge\frac14r(y)$. The $n$ with $|n-y|\le r(y)$ give at most $\frac C{r(y)}(1+\log^+\frac{r(y)}{d_y})$, and all other $n$ give at most $C/r(y)$, since $|n-y|\ge|r(n)-r(y)|$. For $b=b'$ or $b''$ the function $F_b=\sum_qp_qG_q$ is treated in the same way: the products $p_q(G_q-1)$ contribute at most $C/r(y)$ by the part \emph{Pairings} of the proof of Theorem~B, and $\sum_q|\hat p_q(y)|\le C\sum_{\lambda\in S}|b_\lambda|(1+|y-\lambda|^2)^{-1}$ by \eqref{eq:Psi}. For $b''$ this sum is at most $C/r(y)$, because $|b''_\lambda|=1/r(\lambda)$ and $|y-\lambda|\ge|r(y)-r(\lambda)|$. This proves \eqref{eq:run}.
+
+\emph{Step 3: the sum over one run.} Let $\Gamma=\{y_0<\dots<y_k\}$ be one of the runs in $R'$. Its elements are consecutive in $\Lambda$, so $r(y_i)=r(y_0)+i$, and all elements of $\Lambda_0$ lie outside $[y_0,y_k]$. We show that the sum of the right side of \eqref{eq:run} without the term $\frac C{r(y)}$ over $y\in\Gamma$ is at most $C$. For $\lambda\in S$ let $D_\lambda\ge1$ be the distance from $\lambda$ to $[y_0,y_k]$. Then $\sum_{y\in\Gamma}(1+|y-\lambda|^2)^{-1}\le2/D_\lambda$ and $\sum_{\lambda\in S}D_\lambda^{-2}\le\frac{\pi^2}3$. By \eqref{eq:leak} and the Cauchy--Schwarz inequality for each $S_q$ the sums with the $t_\lambda$ add up to at most $C\sum_q2^{-q/2}\le C$. Moreover $d_{y_i}\ge1+\min(i,k-i)$. Let $r_0=r(y_0)$. The terms $\frac1{r(y_i)}\log^+\frac{r(y_i)}{d_{y_i}}$ with $i\le\frac k2$ are at most $\frac1{r_0}\log\frac{2r_0}{i+1}$ if $i<r_0$ and at most $\frac{r_0}{i^2}$ if $i\ge r_0$. For $i>\frac k2$ the ranks lie between $\rho'=r_0+\frac k2$ and $2\rho'$, and the terms are at most $\frac1{\rho'}\log\frac{2\rho'}{k-i+1}$. All these sums are bounded by absolute constants.
+
+\emph{Conclusion.} Let $f=\sum_ja_je(\lambda_j\,\cdot\,)$, let $a_\lambda$ be the coefficient of $\lambda$ and $A=\int_I|f|$. By (v) below $\sum_{y\in R'}|a_y|/r(y)\le260.1\,K'A$, and $\max_j|a_j|\le2A$ by Ingham \cite{Ing50}. So $\sum_{y\in R'}|a_y||\hat F(y)|\le CK'A$ by Steps 2 and 3. The theorem follows from the first of these bounds and from
+\[
+\frac12\sum_{\lambda\in\Lambda_0}\frac{|a_\lambda|}{r(\lambda)}\le\re\sum_{\lambda\in\Lambda_0}a_\lambda\hat F(\lambda)\le\Bigl|\int_IfF\,dt\Bigr|+\sum_{y\in R'}|a_y||\hat F(y)|\le C(1+K')A .\qedhere
+\]
+\end{proof}
+\noindent\emph{Credit.} The proof combines the criterion with the bound (v) for single runs. There is a second proof without the map $m$: the functions biorthogonal to $S$ get one additional complex zero for every group of elements of $S$ with consecutive integer parts. As far as we can tell Theorem~D is new.
+
+\subsection*{Arbitrary coefficients, chains of lattice runs in arbitrary cosets}
+\begin{theoremE}
+For all $Q\ge1$ and $0<\kappa\le1$ there is a constant $c=c(Q,\kappa)>0$ with the following property. Let $\lambda_1<\dots<\lambda_N$ be 1-separated with $\lambda_j-\lambda_1\le Qj$ for all $j$. Suppose that $\Lambda=\{\lambda_1,\dots,\lambda_N\}$ is the disjoint union of lattice runs $\Gamma_1,\dots,\Gamma_s$, in increasing order and in arbitrary cosets of $\Z$, such that the ranks $r_i$ of $\min\Gamma_i$ satisfy $r_{i+1}\ge(1+\kappa)r_i$ for $2\le i<s$. Then
+\[
+\int_{-1/2}^{1/2}\Bigl|\sum_{j=1}^Na_je(\lambda_jt)\Bigr|\,dt\ \ge\ c\sum_{j=1}^N\frac{|a_j|}j\qquad\text{for all }a_1,\dots,a_N\in\C.
+\]
+\end{theoremE}
+\noindent The constant does not depend on $N$, on the number $s$ of the runs, on their lengths or on their cosets. In particular there is an absolute constant for the sets $\bigcup_{i=1}^m(\theta_i+\{2^i,2^i+1,\dots,2^{i+1}-2\})$ with arbitrary $m$ and $\theta_1,\dots,\theta_m\in[0,1)$, for instance for $\theta_i$ alternating between $0$ and $\frac12$. Here $r_i=2^i-i$, so $r_{i+1}\ge2r_i$, and $\lambda_j-\lambda_1\le2j$. For alternating $\theta_i$ these sets are not covered by Theorems~B, C and~D, and (v) gives only the constant $\frac c m$.
+
+\smallskip
+\noindent\emph{Idea of the proof.} We may assume $\lambda_1=1$; then $j\le\lambda_j\le(Q+1)j$. Let $r(\lambda)$ be the rank of $\lambda\in\Lambda$, $J_k=\{\lambda\in\Lambda:2^k\le r(\lambda)<2^{k+1}\}$ and $p_i=\min\Gamma_i$. The constants $C$ depend only on $Q$ and $\kappa$. \emph{Main step: for all $b_\lambda\in\C$, $\lambda\in J_k$, with $|b_\lambda|\le2^{-k}$ there is a continuous function $T_k$ on $I$, $T_k(\pm\frac12)=0$, with
+\[
+\hat T_k(\lambda)=b_\lambda\ (\lambda\in J_k),\quad\hat T_k(\lambda)=0\ (\lambda\in\Lambda\setminus J_k),\quad|T_k|\le C,\quad\|T_k\|_2\le C2^{-k/2},
+\]
+and $\bigl(\sum_{l=0}^\infty|\hat T_k(y+l)|^2\bigr)^{1/2}\le C2^{2k}y^{-5/2}$ for $y\ge(Q+1)2^{k+2}$.} For $b_\lambda=u_\lambda/r(\lambda)$ we form $F=\sum_kT_kG_k$ with the damping factors $G_k$ of the proof of Theorem~A, now for $|T_k|/C$. Then $|F|\le\frac C\varepsilon$, and as in the part \emph{Pairings} of the proof of Theorem~B, with the last bound for $\hat T_k$ in place of \eqref{eq:psi}, we get $|\hat F(\lambda)-b_\lambda|\le C\varepsilon/r(\lambda)$ for all $\lambda\in\Lambda$. Different runs do not interact, because $\hat T_k$ vanishes on $\Lambda\setminus J_k$. The theorem follows as there.
+
+The functions $T_k$ come from an entire function $S$ of exponential type $\pi$ with simple real zeros, which contain $\Lambda$:
+\[
+\hat T_k(y)=S(y)\sum_{\lambda\in J_k}\frac{b_\lambda}{S'(\lambda)(y-\lambda)} .
+\]
+The zeros in $[p_i,p_{i+1})$ are the points $p_i,p_i+1,\dots,p_{i+1}-g_{i+1}$ with $g_{i+1}\in(\frac14,\frac54]$. So near the change $p_i$ of the coset $S$ behaves like $|y-p_i|^{\alpha_i}$ with $\alpha_i=1-g_i\in[-\frac14,\frac34)$. These powers would accumulate from run to run. They are compensated on the half-axis below $\lambda_1$, where there are no frequencies: the zeros $-n$ are replaced by $-n-\beta(n)$, where $\beta$ changes by $\alpha_i$ between $\frac{p_i}2$ and $2p_i$, and grows by $2$ between $2^{k-1}$ and $2^{k+1}$ (with small changes if $p_i$ or $2^k$ is small). If $S$ is suitably normalized, then by Stirling's formula and a comparison of sums with integrals
+\[
+|S(y)|\approx\delta(y)\,w(y)\,(1+2^{-k}|y|)^{-2},\qquad w(y)=\prod_{y/2\le p_i\le2y}\Bigl(\frac{1+|y-p_i|}{1+y}\Bigr)^{\alpha_i}\quad(y>0),
+\]
+and $w(y)=1$ for $y\le0$. Here $\delta(y)$ is the distance from $y$ to the zeros, and the constants do not depend on $s$. As the $p_i$ grow geometrically, at most one factor of $w(y)$ is not of the order $1$. For data that are bounded by $2^{-k}$ the bounds for $T_k$ need only that $w^2$ and $1/w$ are summable near the $p_i$, that is, $-\frac12<\alpha_i<1$. This interval is longer than $1$, and $\alpha_i$ is determined only modulo $1$; so every change of the coset is allowed. (For arbitrary data in $\ell^2$ one needs $|\alpha_i|<\frac12$, and the change by $\frac12$ is critical.)
+
+\smallskip
+\noindent\emph{Credit.} The dual function is that of McGehee, Pigno and Smith in Nazarov's form. Interpolation by means of entire functions that behave like powers $|y-p|^\alpha$ is standard in the theory of Paley--Wiener spaces, see \cite{LS}. As far as we can tell Theorem~E is new. There is a second proof, with a function $S$ that is a polynomial divided by two Gamma functions and depends only on the runs near $J_k$.
+
+\subsection*{Arbitrary coefficients, residues modulo $1$ in an arc of length less than $\frac12$}
+\begin{theoremF}
+For all $0\le\eta<\frac12$ and $Q\ge1$ there is a constant $c=c(\eta,Q)>0$ with the following property. Let $\lambda_1<\dots<\lambda_N$ be 1-separated with $\lambda_j-\lambda_1\le Qj$ for all $j$, and suppose that the residues of $\lambda_1,\dots,\lambda_N$ modulo $1$ lie in one arc of $\R/\Z$ of length $\eta$. Then
+\[
+\int_{-1/2}^{1/2}\Bigl|\sum_{j=1}^Na_je(\lambda_jt)\Bigr|\,dt\ \ge\ c\sum_{j=1}^N\frac{|a_j|}j\qquad\text{for all }a_1,\dots,a_N\in\C.
+\]
+\end{theoremF}
+\noindent The number, the lengths and the positions of the lattice runs are arbitrary. In particular, for every $\theta\notin\frac12+\Z$ the inequality holds with a constant $c(\theta,Q)>0$ for all 1-separated subsets of $\Z\cup(\theta+\Z)$ with $\lambda_j-\lambda_1\le Qj$, because $0$ and $\theta$ lie in an arc of length less than $\frac12$. The proof gives $c=c_0(\frac12-\eta)^2/(1+Q)$ with an absolute constant $c_0>0$; it says nothing about $\eta=\frac12$. Without the condition $\lambda_j-\lambda_1\le Qj$ it gives the inequality with the smaller weights $1/(1+\lambda_j-\lambda_1)$ in place of $1/j$.
+
+\begin{proof}
+The letter $C$ denotes absolute constants, $\|\cdot\|_2$ is the norm of $L^2(I)$, and $\hat T(y)=\int_IT(t)e(yt)\,dt$ for $T\in L^2(I)$. Let $f=\sum_ja_je(\lambda_j\,\cdot\,)$, $\Lambda=\{\lambda_1,\dots,\lambda_N\}$, $\ell=\frac\eta2<\frac14$ and $A=(\cos\pi\ell-\sin\pi\ell)^{-1}$. Then $1\le A\le(1-2\eta)^{-1}$.
+
+\emph{Step 1: completion of $\Lambda$.} Let the arc be the image of $[a,a+\eta]$. Multiplication of $f$ by $e(-\beta t)$ with $\beta\in a+\ell+\Z$ changes neither $|f|$ nor the differences $\lambda_j-\lambda_1$. So we may assume that $\lambda_j=n_j+\delta_j$ with $n_j\in\Z$, $|\delta_j|\le\ell$ and $n_1=1$. As $n_{j+1}-n_j\ge1-2\ell>0$, the integers $n_j$ are strictly increasing. Let $\mu_n=\lambda_j$ if $n=n_j$, and $\mu_n=n$ for all other $n\in\Z$. Then $|\mu_n-n|\le\ell<\frac14$ for all $n$, and $\mu_n=n$ for $n\le0$. By Kadec's theorem (\cite{Kad}; see \cite[Chapter~1, Theorem~14]{You} and its proof) $\|\sum_nc_ne(\mu_n\,\cdot\,)\|_2\ge A^{-1}|c|$ for all finite sums. This is the only place where $\eta<\frac12$ is used. By duality there is for every $b\in\ell^2(\Z)$ a function $T\in L^2(I)$ with
+\begin{equation}\label{eq:kad}
+\hat T(\mu_n)=b_n\quad(n\in\Z),\qquad\|T\|_2\le A|b|.\tag{10}
+\end{equation}
+
+\emph{Step 2: a multiplier.} Let $k\ge0$, $D=2^k$, $w_m=1-\frac{|m|}D$ for integers $|m|<D$, $w_m=0$ for $|m|\ge D$, and
+\[
+V_k(y)=\sum_{|m|<D}\frac{w_m}{y+2D+m}\ \cdot\sum_{|m|<D}\frac{w_m}{y+5D+m}.
+\]
+The two sums have no common pole. So $V_k$ is a rational function with simple poles, which are negative integers. We claim that
+\begin{equation}\label{eq:V}
+\begin{aligned}
+\Bigl(\frac D{y+6D}\Bigr)^2\le V_k(y)&\le\Bigl(\frac D{y+D}\Bigr)^2&&(y\ge0),\\
+|V_k(y)|&\le C\Bigl(\frac D{D+|y|}\Bigr)^2\Bigl(1+\frac1{\operatorname{dist}(y,\Z)}\Bigr)&&(y<0,\ y\notin\Z).
+\end{aligned}\tag{11}
+\end{equation}
+The first line holds because $\sum_mw_m=D$. For the second line consider one of the two sums, and let $x=y+2D$ or $x=y+5D$. If $|x|\ge2D$, then $|x+m|\ge\frac12|x|$ for $|m|<D$, and the sum is at most $\frac{2D}{|x|}\le\frac{8D}{D+|y|}$. Let $|x|<2D$. Then $|y|<7D$ and $\frac D{D+|y|}>\frac18$. Let $-p$ be an integer nearest to $x$ and $\tau=x+p$; then $|\tau|\le\frac12$ and $|p|\le2D$. The terms with $m=p\pm j$, $j\ge1$, add up to
+\[
+\sum_{1\le j<3D}\Bigl[\frac{w_{p+j}-w_{p-j}}{\tau+j}+w_{p-j}\Bigl(\frac1{\tau+j}+\frac1{\tau-j}\Bigr)\Bigr],\qquad|w_{p+j}-w_{p-j}|\le\frac{2j}D,\quad\Bigl|\frac1{\tau+j}+\frac1{\tau-j}\Bigr|\le\frac1{j^2-\frac14},
+\]
+and this is at most $12+2$. The remaining term $\frac{w_p}\tau$ is at most $1/\operatorname{dist}(y,\Z)$, and it is not $0$ only if the integer nearest to $y$ is a pole of the sum. This is the case for at most one of the two sums, and \eqref{eq:V} follows.
+
+\emph{Step 3: functions that are exactly biorthogonal.} Let $u_\lambda=\bar a_j/|a_j|$ for $\lambda=\lambda_j$ ($u_\lambda=1$ if $a_j=0$), $J_0=\{\lambda\in\Lambda:\lambda<2\}$ and $J_k=\{\lambda\in\Lambda:2^k\le\lambda<2^{k+1}\}$ for $k\ge1$. We claim that for every $k\ge0$ there is a continuous function $T_k$ on $\R$, which vanishes outside $I$, with $\hat T_k(\lambda)=\frac{u_\lambda}\lambda$ for $\lambda\in J_k$, $\hat T_k(\lambda)=0$ for $\lambda\in\Lambda\setminus J_k$, and
+\begin{equation}\label{eq:Tk}
+|T_k|\le CA,\qquad\|T_k\|_2\le CA2^{-k/2},\qquad\Bigl(\sum_{l=0}^\infty|\hat T_k(\lambda+l)|^2\Bigr)^{1/2}\le CA2^{-k/2}\Bigl(\frac{2^k}\lambda\Bigr)^2\quad(\lambda\ge2^{k+1}).\tag{12}
+\end{equation}
+By \eqref{eq:kad} there is an $S\in L^2(I)$ such that $\hat S(\lambda)=\frac{u_\lambda}{\lambda V_k(\lambda)}$ for $\lambda\in J_k$ and $\hat S(\mu_n)=0$ for all other $n\in\Z$. We have $\lambda\ge\lambda_1\ge\frac34$, so $J_k$ has at most $2^{k+1}$ elements, $\frac1\lambda\le\frac432^{-k}$ on $J_k$, and $V_k(\lambda)\ge\frac1{64}$ by \eqref{eq:V}. Hence $\|S\|_2\le CA2^{-k/2}$. The function $\hat S$ vanishes at $0,-1,-2,\dots$, in particular at the poles of $V_k$. So $E=V_k\hat S$ is an entire function, and its exponential type is at most $\pi$, because $V_k$ is bounded near infinity. It has the prescribed values on $\Lambda$. If $n\ge0$ and $|y+n|\le\frac12$, then $\bigl|\frac{\hat S(y)}{y+n}\bigr|\le\sup_{|s+n|\le1/2}|\hat S'(s)|$. So \eqref{eq:V} gives
+\[
+\int_\R\Bigl(1+\frac{|y|}D\Bigr)^4|E(y)|^2\,dy\le C\int_\R|\hat S|^2\,dy+C\sum_{n\ge0}\ \sup_{|s+n|\le1/2}|\hat S'(s)|^2\le C\|S\|_2^2 .
+\]
+The last step uses $\sup_K|g|^2\le2\int_K(|g|^2+|g'|^2)$ for intervals $K$ of length $1$ and Plancherel's identity for $\hat S$, $\hat S'$ and $\hat S''$. By the theorem of Paley and Wiener $E=\hat T_k$ with $T_k\in L^2(I)$ and $\|T_k\|_2\le C\|S\|_2$. By the Cauchy--Schwarz inequality $\int_\R|E|\le C2^{k/2}\|S\|_2\le CA$. So $T_k$ is continuous on $\R$ and $|T_k|\le CA$. Finally, for $\lambda\ge2^{k+1}$ and $l\ge0$ we have $|E(\lambda+l)|\le(\frac{2^k}\lambda)^2|\hat S(\lambda+l)|$ by \eqref{eq:V}, and $\sum_{l\in\Z}|\hat S(\lambda+l)|^2=\|S\|_2^2$. This proves \eqref{eq:Tk}.
+
+\emph{Conclusion.} Let $B=CA\ge1$ be a common constant in \eqref{eq:Tk}. Let $0<\varepsilon\le1$, and form $G_k$ and $\Phi=\sum_kT_kG_k$ as $G_q$ and $F$ in the proof of Theorem~A, with $|T_k|/B$ in place of $|f_q|$. Then $|\Phi|\le\frac{2B}\varepsilon$, $\|G_k-1\|_2\le4\varepsilon2^{-k/2}$ and $G_k-1=\sum_{l\ge0}g_{k,l}e(lt)$. For $\lambda\in J_m$
+\[
+\hat\Phi(\lambda)-\frac{u_\lambda}\lambda=\sum_k\int_IT_k(G_k-1)e(\lambda t)\,dt=\sum_k\sum_{l\ge0}g_{k,l}\hat T_k(\lambda+l).
+\]
+The terms with $k\ge m$ are at most $\|T_k\|_2\|G_k-1\|_2\le4\varepsilon B2^{-k}$, and those with $k<m$ are at most $4\varepsilon B2^k\lambda^{-2}$ by \eqref{eq:Tk}. Since $\lambda<2^{m+1}$, and $\lambda\ge2^m$ if $m\ge1$, they add up to at most $20\varepsilon B/\lambda$. For $\varepsilon=\frac1{40B}$ this is $\frac1{2\lambda}$. Therefore
+\[
+\frac12\sum_j\frac{|a_j|}{\lambda_j}\le\re\sum_ja_j\hat\Phi(\lambda_j)=\re\int_I\Phi f\,dt\le80B^2\int_I|f|\,dt .
+\]
+Since $\lambda_1\le\frac54$, we have $\lambda_j\le\frac54(1+\lambda_j-\lambda_1)$ and $\lambda_j\le\frac54(1+Q)j$. This gives the theorem and the remark on the weights, with $c=c_0(\frac12-\eta)^2/(1+Q)$.
+\end{proof}
+\noindent\emph{Credit.} The dual function is that of McGehee, Pigno and Smith in Nazarov's form. Kadec's theorem gives functions that are exactly biorthogonal to the exponentials on an interval of the critical length $1$. The decay of $\hat T_k$ above the block $J_k$, which in Theorem~B comes from the spare length of the interval, comes here from the multiplier $V_k$, that is, from the half-axis below $\lambda_1$, where there are no frequencies. As far as we can tell Theorem~F is new.
+
+\subsection*{General coefficients}
+\begin{itemize}
+\item[(G1)] \emph{It is enough to treat real coefficients.} Let $C_\R$ be the best constant for $\Delta=1$ and real $a_j$ of any sign. Then $\frac2\pi C_\R\le C(1)\le C_\R$. Indeed, the numbers $\re(\bar\omega a_j)$ are the coefficients of the function $\tilde f$ in the proof above, so $C_\R\sum_j|\re(\bar\omega a_j)|/j\le\int_I|f|$ for every $|\omega|=1$, and the mean of $|\re(\bar\omega a_j)|$ over $\omega$ is $\frac2\pi|a_j|$. (Checked by the hostile audit and by both paper audits.)
+\item[(G2)] \emph{Real coefficients times a linear phase.} Let $a_j=\omega v_je(-\lambda_j\tau)$ with $v_j\in\R$ of any sign, $|\omega|=1$ and $0<|\tau|\le\frac12$. Then for 1-separated $\lambda_j$ the inequality of the question holds with the constant $\frac12c(1+2|\tau|)>0$. Indeed, $\int_I|f|=\int_{I-\tau}|g|$ for $g=\sum_jv_je(\lambda_j\,\cdot\,)$. As $|g|$ is even, this is also $\int_{I+\tau}|g|$, and the two intervals cover $[-\frac12-|\tau|,\frac12+|\tau|]$. Now use Nazarov's inequality. The case $\tau=0$ is the open question. (Checked by the hostile audit only.)
+\item[(G3)] \emph{Phases that change with the scale.} Let $0<\rho\le\frac12$, $K\in\N$, $0\le\alpha<\frac\pi2$. Let $\lambda_1<\dots<\lambda_N$ be 1-separated, and divide $\{1,\dots,N\}$ into intervals $Q_1,Q_2,\dots$ such that at most $K$ of them meet any dyadic block $\{2^m,\dots,2^{m+1}-1\}$. Suppose that for every $i$ there are $\tau_i$ with $|\tau_i|\le\frac12-\rho$ and $\vartheta_i\in\R$ such that the numbers $a_je(\lambda_j\tau_i)$, $j\in Q_i$, $a_j\ne0$, have arguments in $[\vartheta_i-\alpha,\vartheta_i+\alpha]$. Then $\int_I|f|\ge c(\rho,K,\alpha)\sum_j|a_j|/j$. Here $\tau_i$ and $\vartheta_i$ may depend on $i$ in any way. The cutoff on $Q_i$ is moved to $\tau_i$. The interaction of different intervals is summable, and Ingham's inequality $\max_j|a_j|\le2\int_I|f|$ \cite{Ing50} absorbs it. More generally, $e(\lambda_j\tau_i)$ can be replaced by $\int e(\lambda_j\tau)\,d\mu_i(\tau)$, where the $\mu_i$ are complex measures on $[-\frac12+\rho,\frac12-\rho]$ of total variation at most $M$ and these integrals have modulus at least $\frac1M$; then $c$ depends on $M$ too. (Checked by the hostile audit only.)
+\item[(G4)] \emph{One centre, end points included.} If the $\lambda_j$ are 1-separated and $a_j=|a_j|e^{i\theta_j}e(-\lambda_j\tau)$ with one $\tau\in[-\frac12,\frac12]$ and $|\theta_j-\vartheta|\le\alpha<\frac\pi2$, then $\int_I|f|\ge c(\alpha)\sum_j\frac{|a_j|}{1+\lambda_j-\lambda_1}$; if all gaps are at most $G$, this is at least $\frac{c(\alpha)}G\sum_j|a_j|/j$. The test function has one jump, at $\tau$. (Checked by the hostile audit only.)
+\item[(G5)] \emph{Where this method stops.} For $A,B>0$ let $\mathcal W$ be the set of functions $\varphi$ on $I$ with $|\varphi|\le A$ and $|\hat\varphi(y)|\le B|y|^{-3/2}$. Suppose that $|u_j|=1$ and that there are $\varphi_0,\varphi_1,\dots\in\mathcal W$ and $\eta>0$ with $\re\,\bar u_k\sum_j\frac{u_j}j\hat\varphi_{m(j)}(\lambda_k-\lambda_j)\ge\frac\eta k$ for all $k$, where $m(j)=\lfloor\log_2j\rfloor$. Then $\int_I|f|\ge c(A,B,\eta)\sum_j|a_j|/j$ for all $a_j=|a_j|\bar u_j$ and 1-separated $\lambda_j$. But for $\lambda_j=j$ and $u_j=(-1)^j$ there are no such $\varphi_m$ if $N>\exp(240B/\eta)$: the functions in $\mathcal W$ are continuous (up to a null set) and vanish at $\pm\frac12$, where $\sum_j\frac{(-1)^j}je(-jt)$ is large. The inequality itself is true for these frequencies, by \cite{MPS}. So the general case needs another idea.
+\end{itemize}
+
+\subsection*{Special frequency sets, arbitrary coefficients}
+For a finite set $\Lambda=\{\lambda_1<\dots<\lambda_N\}$ let $f=\sum_ja_je(\lambda_j\,\cdot\,)$ and $W(a)=\sum_j|a_j|/j$. The following is proved in our first paper, \texttt{paper/mps-inequality}.
+\begin{itemize}
+\item[(i)] \emph{Reduction to $\Delta\downarrow1$.} $C$ is non-decreasing and right-continuous. Hence $C(1)=\lim_{\Delta\downarrow1}c(\Delta)$: the answer is positive if and only if Nazarov's constants stay bounded away from $0$ as $\Delta\downarrow1$. For $N$ frequencies the constant at $\Delta=1$ is at least $\frac12\bigl(\sum_{j\le N}\frac1j\bigr)^{-1}$, by Ingham's inequality \cite{Ing50}. (These facts are elementary.)
+\item[(ii)] \emph{Upper bounds.} $C(\Delta)\le\frac1{2\pi}$ for $1\le\Delta<2$, and the best constant for integer frequencies is at most $\frac1\pi$, a quantitative form of the sharpness of the constant $\pi$ in Hardy's inequality \cite{Du}. The examples have nonnegative coefficients, so $c_0\le\frac1{2\pi}$ in Theorem~A. In Littlewood's case, $\lambda_j=j(2-2/\log N)$ gives $\int_I|\sum_{j\le N}e(\lambda_jt)|\,dt\le\frac2{\pi^2}\log N+O(\log\log N)$, about half the $L^1$ norm of the Dirichlet kernel.
+\item[(iii)] \emph{Nazarov's condition on the cutoff cannot be satisfied at $\Delta=1$.} For all $\eta>0$, $B\ge1$ and $0<\theta<1$ the condition quoted under \emph{Credit} (for frequencies with the labels $J+1,\dots,J+N$, any $J\ge0$) fails on the set $\{0,1,\dots,M-1\}\cup\{M+\theta,\dots,2M-1+\theta\}$ for all large $M$ and all $\varphi$ on $I$ with $\hat\varphi(0)=1$ and $\|\varphi\|_\infty\le B$. This concerns one step of one proof; it does not show that $C(1)=0$.
+\item[(iv)] \emph{Two blocks.} If $\Lambda=\Lambda_1\cup\Lambda_2$ is 1-separated, $\Lambda_1$ lies below $\Lambda_2$, and each $\Lambda_i$ lies in one coset of $\Z$, then $\int_I|f|\ge W(a)/313.5$, uniformly in the cosets, the sizes and the sparsity of the blocks.
+\item[(v)] \emph{Lattice runs.} If $\Gamma$ consists of consecutive elements of the 1-separated set $\Lambda$ and lies in one coset of $\Z$, then $\sum_{\lambda_j\in\Gamma}|a_j|/j\le260.1\int_I|f|$, whatever the other frequencies are. Hence $\int_I|f|\ge W(a)/(260.1k)$ for unions of $k$ such runs.
+\item[(vi)] \emph{Slowly varying fractional parts.} Let $\|x\|$ be the distance from $x$ to $\Z$. If $\Lambda$ is 1-separated and $\|\lambda_k-\lambda_i\|\le10^{-3}\log(k/i)$ for all $i<k$, then $\int_I|f|\ge W(a)/66.46$. For a set of consecutive elements of $\Lambda$ with this property (with the ranks in $\Lambda$), the sum of $|a_j|/j$ over the set is at most $272.68\int_I|f|$, whatever the other frequencies are. So if $\int_I|f|\le\rho W(a)$, then $\Lambda$ has at least $1/(272.68\rho)-1$ gaps with $\|\lambda_{l+1}-\lambda_l\|>10^{-3}\log(1+1/l)$.
+\end{itemize}
+\emph{Numerics} (evidence only). Minimization of $\int_I|f|/W(a)$ over 1-separated sets and coefficients gives values that decrease slowly, from about $0.43$ for $N=8$ to about $0.23$ for $N=512$. They are attained by tapered dilations of the integers with gaps below $2$ and with coefficients of almost constant argument. By Theorem~A the ratio is at least $c_0\cos\alpha$ whenever the arguments of the coefficients lie in an arc of length $2\alpha<\pi$. So such configurations cannot give $C(1)=0$, and very small ratios need arguments that do not fit into an arc of length much less than $\pi$.
+
+\subsection*{What remains open}
+The question as it is asked, for arbitrary complex coefficients: is $C(1)>0$? By (G1) this is the same question for real coefficients of both signs. By (v) and (vi) a negative answer needs frequency sets with unboundedly many gaps at which the fractional part changes fast. By Theorem~D it needs more: for all $K$, $K'$ and $\eta$ and for every $\theta\in\R$ these sets must contain, also after the removal of any $K'$ lattice runs outside $\theta+\Z$, $K+1$ consecutive elements outside $\theta+\Z$ that span less than $K+\eta$. So for every coset of $\Z$ there must be arbitrarily long stretches outside of it in which all gaps are smaller than $1+\eta$. By Theorem~E they must also contain, for all $Q\ge1$ and $0<\kappa\le1$, an element with $\lambda_j-\lambda_1>Qj$ or two changes of the coset at ranks $r<r'<(1+\kappa)r$. By Theorem~F they must also contain, for all $Q\ge1$ and $\eta<\frac12$, an element with $\lambda_j-\lambda_1>Qj$ or elements whose residues modulo $1$ do not lie in one arc of length $\eta$. The simplest case that we cannot decide is still a 1-separated union of $n$ runs of $L$ consecutive elements each, alternately in $\Z$ and in $\frac12+\Z$, where both $n$ and $L$ tend to infinity, with arbitrary coefficients. Changes of the coset by $\frac12$ are not the only obstacle: we also cannot decide the case of $n$ such runs in which all gaps between consecutive runs are equal to $\frac53$, so that the runs lie in $\Z$, $\frac23+\Z$, $\frac13+\Z$, $\Z$, and so on.
+
+\medskip
+\noindent Audit records: \texttt{targets/mps-critical-length/AUDIT.md} (Theorems~A--D, (B1)--(B4), the criterion, the elementary bound, (G1)--(G5)), \texttt{targets/mps-alternating-cosets/AUDIT.md} (Theorems~E and~F), \texttt{targets/mps-inequality/AUDIT.md} ((i)--(vi)).\\
+Paper with Theorems~A--F, (B1)--(B4) and~(G1): Curated by Paata Ivanisvili, \emph{Biorthogonal functions and the McGehee--Pigno--Smith inequality for real frequencies} (\texttt{paper/mps-critical-length/main.pdf}, version~2, 22~pp.; paper final, passed two independent paper audits; the additions of version~2 passed two more). It has the constant $c_0(\rho A)^{3/2}/L^2$ in Theorem~B, and it proves Theorem~D by the second method mentioned above, without the map~$m$. Section~9 contains complete proofs of Theorems~E and~F.\\
+Paper with (i)--(vi): Curated by Paata Ivanisvili, \emph{On a question of Nazarov about the McGehee--Pigno--Smith inequality at the critical length} (\texttt{paper/mps-inequality/main.pdf}, version~5, 25~pp.; paper final, passed two independent paper audits; version~5 refers to the other paper where its discussion was outdated).\\
+Theorem~E answers Question~9.2 of \texttt{paper/mps-inequality}. Theorem~F answers Question~9.4(a) of \texttt{paper/mps-inequality} for every $\theta\ne\frac12$, for sets with $\lambda_j-\lambda_1\le Qj$ (the question is asked there without this condition).
+
+\medskip
+\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
 
 \begin{thebibliography}{99}
 \bibitem{N95} F.~L.~Nazarov, \emph{On a proof of the Littlewood conjecture by McGehee, Pigno and Smith}, Algebra i Analiz \textbf{7} (1995), no.~2, 106--120 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{7} (1996), no.~2, 265--275.
@@ -118,10 +385,19 @@ Paper: Curated by Paata Ivanisvili, \emph{On a question of Nazarov about the McG
 \bibitem{Kon} S.~V.~Konyagin, \emph{On the Littlewood problem}, Izv.\ Akad.\ Nauk SSSR Ser.\ Mat.\ \textbf{45} (1981), no.~2, 243--265 (Russian).
 \bibitem{Ing} A.~E.~Ingham, \emph{Some trigonometrical inequalities with applications to the theory of series}, Math.\ Z.\ \textbf{41} (1936), 367--379.
 \bibitem{Ing50} A.~E.~Ingham, \emph{A further note on trigonometrical inequalities}, Proc.\ Cambridge Philos.\ Soc.\ \textbf{46} (1950), no.~4, 535--537.
+\bibitem{Kah} J.-P.~Kahane, \emph{Sur les fonctions moyenne-p\'eriodiques born\'ees}, Ann.\ Inst.\ Fourier (Grenoble) \textbf{7} (1957), 293--314, DOI 10.5802/aif.72.
+\bibitem{Avd} S.~A.~Avdonin, \emph{On the question of Riesz bases of exponential functions in $L^2$}, Vestnik Leningrad.\ Univ.\ \textbf{13} (1974), 5--12 (Russian); English transl.\ Vestnik Leningrad Univ.\ Math.\ \textbf{7} (1979), 203--211.
+\bibitem{Kad} M.~I.~Kadec, \emph{The exact value of the Paley--Wiener constant}, Dokl.\ Akad.\ Nauk SSSR \textbf{155} (1964), 1253--1254 (Russian); English transl.\ Soviet Math.\ Dokl.\ \textbf{5} (1964), 559--561.
+\bibitem{You} R.~M.~Young, \emph{An Introduction to Nonharmonic Fourier Series}, Pure and Applied Mathematics, Academic Press, New York, 1980; revised first edition, San Diego, 2001.
+\bibitem{LS} Yu.~I.~Lyubarskii, K.~Seip, \emph{Complete interpolating sequences for Paley--Wiener spaces and Muckenhoupt's $(A_p)$ condition}, Rev.\ Mat.\ Iberoamericana \textbf{13} (1997), no.~2, 361--376, DOI 10.4171/RMI/224.
 \bibitem{JKS} P.~Jaming, K.~Kellay, C.~Saba, \emph{The Littlewood problem and non-harmonic Fourier series}, Math.\ Ann.\ \textbf{389} (2024), no.~2, 1939--1961, DOI 10.1007/s00208-023-02692-w, arXiv:2303.10919.
 \bibitem{JKSW} P.~Jaming, K.~Kellay, C.~Saba, Y.~Wang, \emph{On $L^1$-norms for non-harmonic trigonometric polynomials with sparse frequencies}, J.\ Fourier Anal.\ Appl.\ \textbf{31} (2025), Paper No.~23, DOI 10.1007/s00041-025-10156-9, arXiv:2409.07093.
 \bibitem{JS} P.~Jaming, C.~Saba, \emph{From Ingham to Nazarov's inequality: a survey on some trigonometric inequalities}, Adv.\ Pure Appl.\ Math.\ \textbf{15} (2024), no.~3, 12--76, arXiv:2311.17714.
 \bibitem{Als} A.~E.~Alsalem, \emph{A proof of the inverse and strong Littlewood conjectures}, arXiv:2612.03970 (2026), unrefereed preprint.
+\bibitem{Web} M.~Weber, \emph{On mean values of Dirichlet polynomials}, Math.\ Inequal.\ Appl.\ \textbf{14} (2011), no.~3, 529--534, DOI 10.7153/mia-14-45, arXiv:0907.4767.
+\bibitem{BR} A.~Bonami, Sz.~Gy.~R\'ev\'esz, \emph{Failure of Wiener's property for positive definite periodic functions}, C.~R.\ Math.\ Acad.\ Sci.\ Paris \textbf{346} (2008), no.~1--2, 39--44, DOI 10.1016/j.crma.2007.11.013, arXiv:0711.0676.
+\bibitem{BE} P.~Borwein, T.~Erd\'elyi, \emph{Littlewood-type problems on subarcs of the unit circle}, Indiana Univ.\ Math.\ J.\ \textbf{46} (1997), no.~4, 1323--1346, DOI 10.1512/iumj.1997.46.1435.
+\bibitem{EKV} T.~Erd\'elyi, K.~Khodjasteh, L.~Viola, \emph{The size of exponential sums on intervals of the real line}, Constr.\ Approx.\ \textbf{35} (2012), no.~1, 123--136, DOI 10.1007/s00365-011-9135-x, arXiv:1006.4323.
 \bibitem{Du} P.~L.~Duren, \emph{Theory of $H^p$ Spaces}, Pure and Applied Mathematics, vol.~38, Academic Press, New York and London, 1970.
 \end{thebibliography}
 \end{document}

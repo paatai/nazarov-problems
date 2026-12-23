@@ -1,0 +1,28 @@
+# Curated by Paata Ivanisvili
+0 n=6 delta = 0.000488281: PROVED, L = 256, 13021 boxes
+1 n=6 delta = 0.000488281: PROVED, L = 256, 9868 boxes
+n = 6: 124 sets of multipliers, 124 proved, 76521 boxes, largest L = 256, 9 s
+0 n=7 delta = 0.00195312: PROVED, L = 128, 1538 boxes
+1 n=7 delta = 0.00195312: PROVED, L = 128, 1635 boxes
+2 n=7 delta = 0.00195312: PROVED, L = 128, 1515 boxes
+n = 7: 152 sets of multipliers, 152 proved, 75347 boxes, largest L = 128, 9 s
+0 n=8 delta = 0.00195312: PROVED, L = 64, 1428 boxes
+1 n=8 delta = 0.00195312: PROVED, L = 64, 1479 boxes
+2 n=8 delta = 0.00195312: PROVED, L = 64, 1297 boxes
+n = 8: 204 sets of multipliers, 204 proved, 96246 boxes, largest L = 64, 11 s
+0 n=10 delta = 0.00390625: PROVED, L = 64, 1053 boxes
+1 n=10 delta = 0.00390625: PROVED, L = 64, 1059 boxes
+n = 10: 113 sets of multipliers, 113 proved, 88228 boxes, largest L = 1024, 10 s
+0 n=11 delta = 0.00390625: PROVED, L = 64, 1085 boxes
+1 n=11 delta = 0.00390625: PROVED, L = 64, 1042 boxes
+n = 11: 114 sets of multipliers, 114 proved, 136636 boxes, largest L = 1024, 14 s
+0 n=9 delta = 0.00195312: PROVED, L = 64, 1431 boxes
+1 n=9 delta = 0.00195312: PROVED, L = 64, 1528 boxes
+2 n=9 delta = 0.00195312: PROVED, L = 64, 1636 boxes
+n = 9: 226 sets of multipliers, 226 proved, 182784 boxes, largest L = 512, 19 s
+0 n=12 delta = 0.00390625: PROVED, L = 64, 1120 boxes
+1 n=12 delta = 0.00390625: PROVED, L = 64, 1126 boxes
+n = 12: 128 sets of multipliers, 128 proved, 249143 boxes, largest L = 1024, 25 s
+0 n=5 delta = 0.000244141: PROVED, L = 4096, 206852 boxes
+1 n=5 delta = 0.000244141: PROVED, L = 4096, 123251 boxes
+n = 5: 150 sets of multipliers, 150 proved, 629160 boxes, largest L = 4096, 93 s

@@ -8,6 +8,7 @@
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
+\newtheorem*{theorem*}{Theorem}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -25,7 +26,10 @@
 \noindent\textbf{Area:} Approximation theory and Fourier analysis.\\
 \textbf{Source:} F.~Nazarov, F.~Peherstorfer, A.~Volberg, P.~Yuditskii, \emph{Asymptotics of the best polynomial approximation of $|x|^p$ and of the best Laurent polynomial approximation of $\operatorname{sgn}(x)$ on two symmetric intervals}, Constr.\ Approx.\ \textbf{29} (2009), no.~1, 23--39; arXiv:0903.3652, DOI 10.1007/s00365-008-9007-1 \cite{NPVY}. Location: \S1 ``Introduction'', paragraph after (1.1), with (1.2), pp.~1--2 of the arXiv version.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result, no closed form --- the behaviour of $\mu(p)$ as a
+function of $p$: a term of type $p\log p$ at $p=0$, real-analyticity of the normalized constant on $(0,\infty)$, and the exact size of its distance to the
+largest eigenvalue of an explicit integral operator as $p\to\infty$. So $\mu(p)$ is on no interval of exponents an algebraic expression in functions such as $\Gamma(ap+b)$, $\zeta(ap+b)$,
+$c^p$, $\sin cp$. Nothing is proved about a single value such as $\mu(1)$; see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -53,27 +57,121 @@ Determine $\mu(p)$ in closed form (in terms of known functions and constants), i
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
 \item \emph{Numerics.} Varga and Carpenter \cite{VC} computed
-$\beta\approx0.28016\,94990\,23869\,13303\,64364\,91230\,67200\,00424\,82139\,81236$ (50 digits), which disproved Bernstein's guess $\beta=1/(2\sqrt\pi)$. They wrote: ``It remains an open question whether the constant $\beta$ \dots\ can be expressed in terms of known mathematical functions and/or constants.''
-\item \emph{Certified enclosure.} A 2026 computer certificate of H.~Yang \cite{Yang} gives $0.280169499016595460711186\le\beta\le0.28016949904799999998$ (ten certified digits).
-\item \emph{Representations and surveys.} Lubinsky \cite{Lu04,Lu07} studied representations of the Bernstein constants; his 2017 survey \cite{Lu17} poses ``Problem 2.1. Give an explicit representation for $\Lambda_1$'' (Bernstein's constant). Colbrook--Drysdale \cite{CD} treat convex Bernstein-type limits; this is not a closed form.
+$\beta\approx0.28016\,94990\,23869\,13303\,64364\,\allowbreak91230\,\allowbreak67200\,\allowbreak00424\,\allowbreak82139\,\allowbreak81236$ (50 digits), which disproved Bernstein's guess $\beta=1/(2\sqrt\pi)$. They wrote: ``It remains an open question whether the constant $\beta$ \dots\ can be expressed in terms of known mathematical functions and/or constants.''
+\item \emph{Dependence on $p$.} Bernstein \cite[\S\S6--7]{Bern2} proved that $\mu$ is continuous and locally Lipschitz in $p$, that
+$\mu(p)\le\frac1\pi\Gamma(p)|\sin\frac{\pi p}2|$, that $\mu(p)>\frac1\pi\Gamma(p)|\sin\frac{\pi p}2|\bigl(1-\frac1{p-1}\bigr)$ for $p>1$, and that
+$\mu(p)\to\frac12$ as $p\to0$. By \cite{Bern3} the quotient $\pi\mu(p)/|\sin\frac{\pi p}2|$ extends to a continuous function on $(0,\infty)$, so $\mu(p)/|p-2k|$ has a limit as $p\to2k$. Carpenter and Varga \cite{CV} computed $\mu(p)$ for $16$ values of $p$ between $\frac1{16}$ and $\frac{11}2$ (to $40$ digits for
+$p\ge\frac14$); they report that they were unable to find a closed form that fits the data, and they ask ``what exactly is'' $\mu(p)$ for all $p$. For $p=2k$ the
+corresponding function is $x^{2k}\log|x|$; Ibragimov \cite[Theorem~IX$\delta$]{Ibr} proved that $\nu_1(2k)=\lim_{n\to\infty}n^{2k}E_n\bigl(x^{2k}\log|x|\bigr)$ exists; see also \cite{Bern4}.
+An unrefereed deposit of H.~Wu \cite{Wu26} treats the ratio of $\frac2\pi\Gamma(p)|\sin\frac{\pi p}2|$ (the constant of Fourier--Chebyshev sums \cite{LWW}) to $\mu(p)$: it states
+that the ratio is unimodal in $p$, and that $\mu(p)$ is given up to a relative error of order $3^{-p}$ by an eigenvalue of an explicit integral operator, with an
+expansion in powers of $1/p$.
+\item \emph{Certified enclosure.} A 2026 computer certificate of H.~Yang \cite{Yang} gives\\ $0.280169499016595460711186\le\beta\le0.28016949904799999998$ (ten certified digits).
+\item \emph{Representations and surveys.} Lubinsky \cite{Lu04,Lu07} studied representations of the Bernstein constants; his 2017 survey \cite{Lu17} poses ``Problem 2.1. Give an explicit representation for $\Lambda_1$'' (Bernstein's constant) and adds that ``something such as $\Lambda_1$ is a root of an explicit equation, or given by some explicit series, would be a real achievement''. Colbrook--Drysdale \cite{CD} treat convex Bernstein-type limits; this is not a closed form.
+\item \emph{An integral equation (heuristic).} Eremenko and Gabrielov \cite[\S4, p.~15]{EG} (project description, 2010) write that they ``derived (heuristically) a non-linear integral equation for the conformal map presumably related to the Bernstein problem'', that Bernstein's constant can be expressed in terms of its solution, and that existence and uniqueness of the solution remain to be proved. The equation is not displayed there, and we know of no later publication of it. A rigorous representation of the extremal function by a conformal map is the subject of problem N155 of this collection; an integral equation that follows from it is used in the proof of part~(3) below.
 \item \emph{Rational analogue (solved).} For best uniform rational approximation, Stahl \cite{Stahl} proved $\lim_{n\to\infty}\exp(\pi\sqrt{pn})\,E^r_n(p)=2^{2+p}|\sin(\pi p/2)|$, an explicit answer quoted in \cite{NPVY}. The structural conjecture for the extremal entire function in the polynomial case is problem N155 of this collection.
-\item \emph{Most recent confirmation of openness.} Lubinsky 2017, Problem~2.1 \cite{Lu17}; the 2026 certificate is purely numerical, and no closed form has been proposed (openness check of 2026-12-06).
+\item \emph{Neighbouring extremal problems for entire functions (solved in 2025--2026).} Two recent results show what an explicit answer might look like. For the H\"ormander--Bernhardsson problem (least $L^1(\R)$ norm of an entire function of exponential type $\pi$ with value $1$ at $0$), Bondarenko, Ortega-Cerd\`a, Radchenko and Seip \cite{BORS} describe the extremal function by a linear differential equation, and Littmann \cite[Theorem~1]{Lit} (preprint) expresses the constant through the first positive singularity of a solution of a Painlev\'e~III equation. For the analogous problem in $L^p$, Ortega-Cerd\`a, Radchenko and Seip \cite[Theorem~3.6]{ORS} (preprint) show that the extremal function determines a conformal map of the half-plane onto an explicit domain, which depends only on $p$ and on the extremal value. For $|x|^p$ in the uniform norm we know no such explicit domain.
+\item \emph{Most recent confirmation of openness.} Lubinsky 2017, Problem~2.1 \cite{Lu17}; Finch's survey \cite[\S4.4]{Fin} (version of May 2024): ``no explicit expression for it \dots\ is known'', for any exponent; the 2026 certificate is purely numerical, and no closed form has been proposed (openness check of 2026-12-06).
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+No closed form is found, neither for the function $\mu(p)$ nor for a single value such as $\beta=\mu(1)$. What is proved are three exact statements about the function
+$p\mapsto\mu(p)$, and, as a consequence, that a natural class of formulas is impossible. For $p>0$ not an even integer put
+\[
+R(p)=\frac{\pi\,\mu(p)}{\Gamma(p)\,|\sin\frac{\pi p}2|};
+\]
+by Bernstein's bounds $0<R\le1$, and $R(p)\to1$ both as $p\to\infty$ and as $p\to0$.
+
+\begin{theorem*}
+With $R$ as above the following holds.
+\begin{enumerate}
+\item As $p\to0+$,
+\[
+\mu(p)=\frac12+\frac p4\log\frac{2p}{e}+O\Bigl(p^2\log^2\frac1p\Bigr).
+\]
+\item $R$ extends to a positive real-analytic function on $(0,\infty)$, also through the even integers. Hence $\mu$ is real-analytic on every interval $(2k,2k+2)$,
+$k\ge0$, and $M(p)=\frac1\pi\Gamma(p)\sin(\frac{\pi p}2)R(p)$, for which $|M|=\mu$, is real-analytic on $(0,\infty)$.
+\item Let $\lambda(p)$ be the largest eigenvalue of the positive integral operator on $L^2(0,\infty)$ with the kernel
+$\frac2{\Gamma(p)}\,\frac{(xy)^{p/2}e^{-(x+y)/2}}{x+y}$, whose trace is $1$. Then
+\[
+\lim_{p\to\infty}3^p\bigl(R(p)-\lambda(p)\bigr)=\frac3{16}.
+\]
+\end{enumerate}
+\end{theorem*}
+
+\noindent\textbf{Corollary} (a class of formulas that is excluded)\textbf{.} \emph{Let $U\subset\C$ be a connected open set that contains $[0,\infty)$, and let $a_0,\dots,a_m$ be meromorphic in $U$, not all
+identically zero. Then there is no open interval $I\subset(0,\infty)$ on which $\sum_{j=0}^ma_j(p)\,\mu(p)^j=0$.} So on no interval of exponents is $\mu(p)$ an algebraic expression
+(roots included) with constant coefficients in $p$, $\Gamma(ap+b)$, $\zeta(ap+b)$, $c^p$, $\sin cp$, or in other functions that are meromorphic in the plane. The formulas known to us for
+the analogous constants are all of this kind: $2^{2+p}|\sin\frac{\pi p}2|$ for rational approximation \cite{Stahl}, formula (1.1) of \cite{NPVY} for two intervals, and the constants
+of Nikolskii and Raitsin for approximation of $|x|^p$ in $L^1$ and in $L^2$ (quoted in \cite[\S1]{Lu07}). For $\mu(p)$ no formula of this kind exists.
+\emph{Proof.} On $I\cap(2k,2k+2)$ we have $\mu=(-1)^kM$. By (2) the relation, with $(-1)^kM$ in place of $\mu$, extends from there to all of $(0,\infty)$. Near $p=0$, where $M=\mu$, Puiseux's theorem
+then shows that $\mu(p)-\frac12$ either vanishes or is asymptotic to $c\,p^r$ with $c\ne0$ and a rational $r>0$. This contradicts (1).
+
+The statement has clear limits. It does not exclude formulas that contain $\log p$, $p^p$, $\log\Gamma(p)$ or integrals depending on $p$; for example, $\frac12(2p/e)^{p/2}$ has the
+expansion in (1). And it says nothing about a single number such as $\beta=\mu(1)$.
+
+\smallskip\noindent\emph{Two remarks.} (a) By (2), $\mu(p)=\frac12\Gamma(2k)R(2k)\,|p-2k|\,\bigl(1+O(|p-2k|)\bigr)$ as $p\to2k$, $k\ge1$. The number $\frac12\Gamma(2k)R(2k)$ is the error of best
+uniform approximation of $x^{2k}\log|x|$ on $\R$ by entire functions of exponential type at most $1$, that is, Ibragimov's constant $\nu_1(2k)$. (b) By (3) the eigenvalue $\lambda(p)$
+gives $\mu(p)$ up to a relative error that is asymptotic to $\frac3{16}3^{-p}$; for $p>2$, not an even integer, $R(p)>\lambda(p)$, so it never gives the exact value. We know no closed form for
+$\lambda(p)$ either.
+
+\smallskip\noindent\emph{Proof in brief.} \emph{(1)} Let $e_0=\frac12+\frac p4\log\frac{2p}e$. Lower bound: the residues of $F(z)/((1-z^2/a^2)\sin z)$, $a^2=2p$, give a linear functional, supported on the zeros
+of the denominator, that vanishes on every entire $F$ of exponential type at most $1$ for which $F-|x|^p$ is bounded. Its value on $|x|^p$ and its norm are explicit, and they give
+$\mu(p)\ge e_0-O(p^2\log\frac1p)$. Upper bound: let $F$ be the interpolation series of exponential type $1$ for $|x|^p$ at the points $\pi k$, $k\ne0$, with the value $2e_0$ at $0$, minus $e_0\cos x$. Then
+$\sup_\R\bigl||x|^p-F\bigr|\le e_0+O(p^2\log^2\frac1p)$; the logarithm comes from $\max_{x>0}\bigl(p\log x-\frac{x^2}4\bigr)=\frac p2\log\frac{2p}e$, attained at $x^2=2p$.
+
+\emph{(2)} The factor $\Gamma(p)\sin\frac{\pi p}2$ can be removed (this goes back to \cite[(37), (38)]{Bern2}): $R(p)=2\operatorname{dist}(F_p,B)$, where $F_p(x)=p\int_1^\infty t^{-p-1}\cos(tx)\,dt$ depends analytically on $p$, also
+at the even integers, and $B$ is the space of entire functions of exponential type at most $1$ that are bounded on $\R$, with the uniform norm. By the structure theorem of problem N155 the error of the best approximation is $\frac{R(p)}2\cos\phi_p(|x|)$ with
+$\phi_p'>1$ and $\phi_p(x)=x+\pi+O(1/x)$. So it takes the values $\pm\frac{R(p)}2$ alternately at $0$ and at points $x_1(p)<x_2(p)<\dots$ (and at $-x_j(p)$) with $x_j(p)-\pi(j-1)\to0$. These equations
+define an analytic map in the Paley--Wiener space. Its derivative is a compact perturbation of the isomorphism $h\mapsto(h(\pi k))_k$, and it is injective, because an element of the kernel would have
+more zeros than Jensen's formula allows. The analytic implicit function theorem gives (2), and also that the points $x_j(p)$ are real-analytic in $p$.
+
+\emph{(3)} By N155 there are $u(x)>x$ and $v$, increasing from $0$ to $\pi$, with $L\sin v\sinh u=x^p$ for $x>0$, $L=\frac1\pi\Gamma(p)R(p)$, such that $u+iv$ is the boundary function of a conformal map. This leads to
+\[
+\tau(x)\bigl(1-e^{-2u(x)}\bigr)=\frac{2}{\pi L}\,x^pe^{-x}h(x),\qquad h(x)=\int_0^\infty\frac{\tau(t)\,dt}{t+x},
+\]
+for a positive density $\tau$. Without the factor $1-e^{-2u}$ this is the eigenvalue equation of the operator in (3). Pairing with its first eigenfunction gives an exact formula: $R/\lambda-1$ is the mean of
+$(e^{2u}-1)^{-1}$ with respect to the weight $x^pe^{-x}h\,h_0$, where $h_0$ is the function $h$ of the eigenfunction. By Laplace's method $\tau$ and the weight concentrate at $x=p$, while
+the integral of $(e^{2u}-1)^{-1}\approx e^{-2u}$ comes from $x=\frac p3$, where $u-x\approx\log\frac{p+x}{p-x}=\log2$. This gives $\frac{(2p)^2}{(4p/3)^2}\cdot\frac14\cdot3^{-p-1}=\frac3{16}3^{-p}$. Full proofs:
+\texttt{targets/bernstein-constant-exponent/constructor\_A.md}.
+
+\smallskip\noindent\emph{Numerical check} (not used in the proofs). An independent computation of $\mu(p)$, which uses only the alternation property, agrees with all digits of the table in \cite{CV}. It gives
+$3^p(R(p)-\lambda(p))=0.1380$, $0.1300$, $0.1530$, $0.1758$, $0.1783$ for $p=3,7,15,40,50$ ($\frac3{16}=0.1875$; the difference is about $0.45/p$ for large $p$), and
+$\bigl(\mu(p)-\frac12-\frac p4\log\frac{2p}e\bigr)/\bigl(\frac p2\log\frac{2p}e\bigr)^2=0.199$, $0.225$, $0.238$ for $p=10^{-3},10^{-6},10^{-12}$, so the error term in (1) has the right order.
+
+\smallskip\noindent\emph{Credit and novelty.} The value $\mu(0+)=\frac12$, the bounds for $R$, the continuity in $p$ and the normalized function $F_p$ are Bernstein's \cite{Bern2}; residue functionals and interpolation series of
+this type are standard in this subject. In Remark (a) the existence of the limit follows from \cite{Bern3}, and the constant is that of \cite{Ibr,Bern4}; we did not find it stated that the two agree. The estimate $0\le R-\lambda\le3^{-p}+(1-\lambda)e^{2-2p}$, $p>1$, is stated in \cite{Wu26}; our proof of (3) is independent of it. Parts (2) and (3) depend on the structure theorem of
+N155. New as far as we can tell: the second term in (1), the analyticity in (2), the constant $\frac3{16}$ in (3) (in particular the lower bound of the order $3^{-p}$), and the exclusion of formulas.
+
+\smallskip\noindent\emph{What remains.} The question itself: a closed form, or an explicit equation, for $\mu(p)$, already for $p=1$. The results describe how $\mu$ depends on $p$; they do not bring the number $\beta$ closer to a formula.
+
+\smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
+
+\noindent Audit record: \texttt{targets/bernstein-constant-exponent/AUDIT.md}.
 
 \small
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{NPVY} F.~Nazarov, F.~Peherstorfer, A.~Volberg, P.~Yuditskii, \emph{Asymptotics of the best polynomial approximation of $|x|^p$ and of the best Laurent polynomial approximation of $\operatorname{sgn}(x)$ on two symmetric intervals}, Constr.\ Approx.\ \textbf{29} (2009), 23--39; arXiv:0903.3652.
-\bibitem{Bern1} S.~Bernstein, \emph{Sur la meilleure approximation de $|x|$ par des polynomes des degr\'es donn\'es}, Acta Math.\ \textbf{37} (1914), 1--57.
-\bibitem{Bern2} S.~Bernstein, \emph{On the best approximation of $|x|^p$ by polynomials of very high degree}, Izv.\ Akad.\ Nauk SSSR (1938), 169--180.
+\bibitem{Bern1} S.~Bernstein, \emph{Sur la meilleure approximation de $|x|$ par des polynomes de degr\'es donn\'es}, Acta Math.\ \textbf{37} (1914), 1--57.
+\bibitem{Bern2} S.~Bernstein, \emph{Sur la meilleure approximation de $|x|^p$ par des polynomes de degr\'es tr\`es \'elev\'es}, Izv.\ Akad.\ Nauk SSSR Ser.\ Mat.\ \textbf{2} (1938), no.~2, 169--190 (Russian text 169--180, French text 181--190).
+\bibitem{Bern3} S.~N.~Bernstein, \emph{On the best approximation of $|x-c|^p$}, Dokl.\ Akad.\ Nauk SSSR \textbf{18} (1938), no.~7, 379--384 (Russian).
+\bibitem{Bern4} S.~N.~Bernstein, \emph{New derivation and generalization of some formulas of best approximation}, Dokl.\ Akad.\ Nauk SSSR \textbf{54} (1946), 667--668 (Russian).
 \bibitem{Lu04} D.~S.~Lubinsky, \emph{Towards a representation for the Bernstein constant}, in: Advances in Constructive Approximation (Vanderbilt 2003), Nashboro Press, Brentwood, TN, 2004, 325--332.
 \bibitem{Lu07} D.~S.~Lubinsky, \emph{On the Bernstein constants of polynomial approximation}, Constr.\ Approx.\ \textbf{25} (2007), 303--366.
 \bibitem{Lu17} D.~S.~Lubinsky, \emph{Scaling limits of polynomials and entire functions of exponential type}, in: Approximation Theory XV (San Antonio 2016), Springer Proc.\ Math.\ Stat.\ \textbf{201}, Springer, 2017.
 \bibitem{VC} R.~S.~Varga, A.~J.~Carpenter, \emph{On the Bernstein conjecture in approximation theory}, Constr.\ Approx.\ \textbf{1} (1985), 333--348.
-\bibitem{Yang} H.~Yang, certified numerical enclosure of the Bernstein constant, Zenodo record (2026), doi:10.5281/zenodo.22106775.
-\bibitem{CD} M.~J.~Colbrook, C.~Drysdale, \emph{Convex Bernstein limits and sharp recovery on expanding intervals}, arXiv:2610.31546 (2026).
+\bibitem{Yang} H.~Yang, certified numerical enclosure of the Bernstein constant, Zenodo record (2026), doi:10.5281/zenodo.22106775, unrefereed.
+\bibitem{CD} M.~J.~Colbrook, C.~Drysdale, \emph{Convex Bernstein limits and sharp recovery on expanding intervals}, unrefereed preprint, arXiv:2610.31546 (2026).
+\bibitem{EG} A.~Eremenko, A.~Gabrielov, \emph{Meromorphic functions and their applications}, project description, Purdue University (2010), \url{https://www.math.purdue.edu/~eremenko/dvi/nsf2010.pdf}.
+\bibitem{Fin} S.~R.~Finch, \emph{Errata and addenda to Mathematical Constants}, arXiv:2001.00578v4 (2024).
+\bibitem{BORS} A.~Bondarenko, J.~Ortega-Cerd\`a, D.~Radchenko, K.~Seip, \emph{The H\"ormander--Bernhardsson extremal function}, arXiv:2504.05205 (2025; v2, 2026).
+\bibitem{Lit} F.~Littmann, \emph{A Painlev\'e equation for the H\"ormander--Bernhardsson constant}, arXiv:2608.30212 (2026).
+\bibitem{ORS} J.~Ortega-Cerd\`a, D.~Radchenko, K.~Seip, \emph{Paley--Wiener extremals via conformal maps}, arXiv:2612.21879 (2026).
 \bibitem{Stahl} H.~Stahl, \emph{Best uniform rational approximation of $x^\alpha$ on $[0,1]$}, Acta Math.\ \textbf{190} (2003), 241--306.
+\bibitem{CV} A.~J.~Carpenter, R.~S.~Varga, \emph{Some numerical results on best uniform polynomial approximation of $x^\alpha$ on $[0,1]$}, Lecture Notes in Math.\ \textbf{1550}, Springer, 1993, 192--222, doi:10.1007/BFb0117488. (There $\beta(\alpha)=\mu(2\alpha)$.)
+\bibitem{Ibr} I.~I.~Ibragimov, \emph{Sur la valeur asymptotique de la meilleure approximation d'une fonction ayant un point singulier r\'eel}, Izv.\ Akad.\ Nauk SSSR Ser.\ Mat.\ \textbf{10} (1946), no.~5, 429--460 (Russian, French summary).
+\bibitem{LWW} W.~Liu, L.-L.~Wang, B.~Wu, \emph{Bernstein-type constants for approximation of $|x|^\alpha$ by partial Fourier--Legendre and Fourier--Chebyshev sums}, J.~Approx.\ Theory \textbf{291} (2023), 105897, doi:10.1016/j.jat.2023.105897.
+\bibitem{Wu26} H.~Wu, \emph{Unimodality of a ratio of Bernstein approximation constants}, Zenodo record (16 November 2026), doi:10.5281/zenodo.24280405, unrefereed.
 \end{thebibliography}
 \end{document}

@@ -1,0 +1,6 @@
+(a) first variation: max |finite difference + T_omega g| over 20 planes: 2.4e-09
+(b) m(A_1)=0.876705 m(A_2)=0.352359; int_0^V v^2 A_* = -2.29993 (V=120; v^3 A_*(V)=-9.6e-04), exact value -8/(pi^2 m(A_2)) = -2.30040
+    m(A_2)C_1-m(A_1)C_2 = -0.81040, exact -8/pi^2 = -0.81057
+(c) i=0: int w_i Lambda = -1.1e-07   (integral of the absolute value 2.0e+00)
+(c) i=1: int w_i Lambda = -3.2e-09   (integral of the absolute value 6.0e-01)
+(c) i=2: int w_i Lambda = -1.4e-01   (integral of the absolute value 3.6e-01)   no relation expected

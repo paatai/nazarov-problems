@@ -1,0 +1,57 @@
+== square lattice (bipartite control) r1=2 r0=-1 (r0=-1: bipartite, step (4) not tested)
+R=9 |C|=181: contact edges with J>=3: 4, explored 4, max J 3, violations (1)0 (2)0 (3)0 (4)0, |E^a|=d in 89 cases, smallest |I_{j+1}|/|I_j| 1.800
+R=10 |C|=221: contact edges with J>=3: 16, explored 16, max J 3, violations (1)0 (2)0 (3)0 (4)0, |E^a|=d in 375 cases, smallest |I_{j+1}|/|I_j| 1.800
+R=11 |C|=265: contact edges with J>=3: 36, explored 36, max J 3, violations (1)0 (2)0 (3)0 (4)0, |E^a|=d in 848 cases, smallest |I_{j+1}|/|I_j| 1.750
+R=12 |C|=313: contact edges with J>=3: 64, explored 40, max J 3, violations (1)0 (2)0 (3)0 (4)0, |E^a|=d in 941 cases, smallest |I_{j+1}|/|I_j| 1.750
+R=13 |C|=365: contact edges with J>=3: 100, explored 40, max J 4, violations (1)0 (2)0 (3)0 (4)0, |E^a|=d in 1024 cases, smallest |I_{j+1}|/|I_j| 1.593
+R=14 |C|=421: contact edges with J>=3: 144, explored 40, max J 4, violations (1)0 (2)0 (3)0 (4)0, |E^a|=d in 1023 cases, smallest |I_{j+1}|/|I_j| 1.593
+R=15 |C|=481: contact edges with J>=3: 196, explored 40, max J 5, violations (1)0 (2)0 (3)0 (4)0, |E^a|=d in 1253 cases, smallest |I_{j+1}|/|I_j| 1.509
+R=16 |C|=545: contact edges with J>=3: 256, explored 40, max J 5, violations (1)0 (2)0 (3)0 (4)0, |E^a|=d in 1460 cases, smallest |I_{j+1}|/|I_j| 1.484
+R=17 |C|=613: contact edges with J>=3: 324, explored 40, max J 5, violations (1)0 (2)0 (3)0 (4)0, |E^a|=d in 1446 cases, smallest |I_{j+1}|/|I_j| 1.444
+R=18 |C|=685: contact edges with J>=3: 400, explored 40, max J 5, violations (1)0 (2)0 (3)0 (4)0, |E^a|=d in 1794 cases, smallest |I_{j+1}|/|I_j| 1.458
+R=19 |C|=761: contact edges with J>=3: 484, explored 40, max J 5, violations (1)0 (2)0 (3)0 (4)0, |E^a|=d in 1907 cases, smallest |I_{j+1}|/|I_j| 1.449
+R=20 |C|=841: contact edges with J>=3: 576, explored 40, max J 6, violations (1)0 (2)0 (3)0 (4)0, |E^a|=d in 2373 cases, smallest |I_{j+1}|/|I_j| 1.389
+R=21 |C|=925: contact edges with J>=3: 676, explored 40, max J 6, violations (1)0 (2)0 (3)0 (4)0, |E^a|=d in 2276 cases, smallest |I_{j+1}|/|I_j| 1.410
+== Z^2 x C_11 r1=2 r0=5 (r0=-1: bipartite, step (4) not tested)
+R=7 |C|=563: contact edges with J>=2: 6, explored 6, max J 2, violations (1)0 (2)0 (3)0 (4)0, |E^a|=d in 67 cases, smallest |I_{j+1}|/|I_j| 3.200
+R=8 |C|=795: contact edges with J>=2: 34, explored 34, max J 2, violations (1)0 (2)0 (3)0 (4)0, |E^a|=d in 381 cases, smallest |I_{j+1}|/|I_j| 3.200
+R=9 |C|=1071: contact edges with J>=2: 84, explored 40, max J 3, violations (1)0 (2)0 (3)0 (4)0, |E^a|=d in 520 cases, smallest |I_{j+1}|/|I_j| 2.364
+R=10 |C|=1391: contact edges with J>=2: 192, explored 40, max J 3, violations (1)0 (2)0 (3)0 (4)0, |E^a|=d in 740 cases, smallest |I_{j+1}|/|I_j| 2.250
+R=11 |C|=1755: contact edges with J>=2: 288, explored 40, max J 3, violations (1)0 (2)0 (3)0 (4)0, |E^a|=d in 625 cases, smallest |I_{j+1}|/|I_j| 2.312
+R=12 |C|=2163: contact edges with J>=2: 384, explored 40, max J 3, violations (1)0 (2)0 (3)0 (4)0, |E^a|=d in 762 cases, smallest |I_{j+1}|/|I_j| 2.114
+R=13 |C|=2615: contact edges with J>=2: 480, explored 40, max J 3, violations (1)0 (2)0 (3)0 (4)0, |E^a|=d in 864 cases, smallest |I_{j+1}|/|I_j| 2.185
+R=14 |C|=3111: contact edges with J>=2: 576, explored 40, max J 3, violations (1)0 (2)0 (3)0 (4)0, |E^a|=d in 711 cases, smallest |I_{j+1}|/|I_j| 2.194
+== Z^2 x C_15 r1=2 r0=7 (r0=-1: bipartite, step (4) not tested)
+R=7 |C|=575: contact edges with J>=2: 6, explored 6, max J 2, violations (1)0 (2)0 (3)0 (4)0, |E^a|=d in 67 cases, smallest |I_{j+1}|/|I_j| 3.200
+R=8 |C|=831: contact edges with J>=2: 36, explored 36, max J 2, violations (1)0 (2)0 (3)0 (4)0, |E^a|=d in 403 cases, smallest |I_{j+1}|/|I_j| 3.200
+R=9 |C|=1147: contact edges with J>=2: 114, explored 40, max J 3, violations (1)0 (2)0 (3)0 (4)0, |E^a|=d in 482 cases, smallest |I_{j+1}|/|I_j| 2.600
+R=10 |C|=1523: contact edges with J>=2: 262, explored 40, max J 3, violations (1)0 (2)0 (3)0 (4)0, |E^a|=d in 687 cases, smallest |I_{j+1}|/|I_j| 2.375
+R=11 |C|=1959: contact edges with J>=2: 480, explored 40, max J 3, violations (1)0 (2)0 (3)0 (4)0, |E^a|=d in 873 cases, smallest |I_{j+1}|/|I_j| 2.344
+R=12 |C|=2455: contact edges with J>=2: 746, explored 40, max J 3, violations (1)0 (2)0 (3)0 (4)0, |E^a|=d in 998 cases, smallest |I_{j+1}|/|I_j| 2.278
+R=13 |C|=3011: contact edges with J>=2: 1036, explored 40, max J 3, violations (1)0 (2)0 (3)0 (4)0, |E^a|=d in 983 cases, smallest |I_{j+1}|/|I_j| 2.281
+R=14 |C|=3627: contact edges with J>=2: 1536, explored 40, max J 3, violations (1)0 (2)0 (3)0 (4)0, |E^a|=d in 1071 cases, smallest |I_{j+1}|/|I_j| 2.152
+R=15 |C|=4303: contact edges with J>=2: 1920, explored 40, max J 4, violations (1)0 (2)0 (3)0 (4)0, |E^a|=d in 1429 cases, smallest |I_{j+1}|/|I_j| 1.904
+R=16 |C|=5039: contact edges with J>=2: 2304, explored 40, max J 3, violations (1)0 (2)0 (3)0 (4)0, |E^a|=d in 1105 cases, smallest |I_{j+1}|/|I_j| 2.152
+R=17 |C|=5835: contact edges with J>=2: 2688, explored 40, max J 4, violations (1)0 (2)0 (3)0 (4)0, |E^a|=d in 1284 cases, smallest |I_{j+1}|/|I_j| 1.904
+== Z^2 x C_9 r1=2 r0=4 (r0=-1: bipartite, step (4) not tested)
+R=7 |C|=537: contact edges with J>=2: 4, explored 4, max J 2, violations (1)0 (2)0 (3)0 (4)0, |E^a|=d in 45 cases, smallest |I_{j+1}|/|I_j| 3.300
+R=8 |C|=745: contact edges with J>=2: 24, explored 24, max J 2, violations (1)0 (2)0 (3)0 (4)0, |E^a|=d in 293 cases, smallest |I_{j+1}|/|I_j| 3.077
+R=9 |C|=989: contact edges with J>=2: 48, explored 40, max J 2, violations (1)0 (2)0 (3)0 (4)0, |E^a|=d in 467 cases, smallest |I_{j+1}|/|I_j| 2.917
+R=10 |C|=1269: contact edges with J>=2: 72, explored 40, max J 2, violations (1)0 (2)0 (3)0 (4)0, |E^a|=d in 441 cases, smallest |I_{j+1}|/|I_j| 2.917
+R=11 |C|=1585: contact edges with J>=2: 96, explored 40, max J 2, violations (1)0 (2)0 (3)0 (4)0, |E^a|=d in 436 cases, smallest |I_{j+1}|/|I_j| 3.000
+R=12 |C|=1937: contact edges with J>=2: 120, explored 40, max J 2, violations (1)0 (2)0 (3)0 (4)0, |E^a|=d in 431 cases, smallest |I_{j+1}|/|I_j| 2.917
+R=13 |C|=2325: contact edges with J>=2: 144, explored 40, max J 2, violations (1)0 (2)0 (3)0 (4)0, |E^a|=d in 431 cases, smallest |I_{j+1}|/|I_j| 2.917
+== tricosm group t,e1 r1=4 r0=3 (r0=-1: bipartite, step (4) not tested)
+R=5 |C|=247: contact edges with J>=1: 4, explored 4, max J 1, violations (1)0 (2)0 (3)0 (4)0, |E^a|=d in 4 cases, smallest |I_{j+1}|/|I_j| 7.000
+== p3, <r,t>: triangles plus lines r1=3 r0=1 (r0=-1: bipartite, step (4) not tested)
+== Z^2, (1,0),(0,1),(4,0) r1=2 r0=2 (r0=-1: bipartite, step (4) not tested)
+R=4 |C|=109: contact edges with J>=1: 12, explored 12, max J 1, violations (1)0 (2)0 (3)0 (4)0, |E^a|=d in 10 cases, smallest |I_{j+1}|/|I_j| 11.000
+R=5 |C|=175: contact edges with J>=1: 12, explored 12, max J 1, violations (1)0 (2)0 (3)0 (4)0, |E^a|=d in 10 cases, smallest |I_{j+1}|/|I_j| 10.000
+R=6 |C|=257: contact edges with J>=1: 12, explored 12, max J 1, violations (1)0 (2)0 (3)0 (4)0, |E^a|=d in 10 cases, smallest |I_{j+1}|/|I_j| 10.000
+R=7 |C|=355: contact edges with J>=1: 12, explored 12, max J 1, violations (1)0 (2)0 (3)0 (4)0, |E^a|=d in 10 cases, smallest |I_{j+1}|/|I_j| 10.000
+R=8 |C|=469: contact edges with J>=1: 12, explored 12, max J 1, violations (1)0 (2)0 (3)0 (4)0, |E^a|=d in 10 cases, smallest |I_{j+1}|/|I_j| 10.000
+R=9 |C|=599: contact edges with J>=1: 12, explored 12, max J 1, violations (1)0 (2)0 (3)0 (4)0, |E^a|=d in 10 cases, smallest |I_{j+1}|/|I_j| 10.000
+R=10 |C|=745: contact edges with J>=1: 12, explored 12, max J 1, violations (1)0 (2)0 (3)0 (4)0, |E^a|=d in 10 cases, smallest |I_{j+1}|/|I_j| 10.000
+R=11 |C|=907: contact edges with J>=1: 12, explored 12, max J 1, violations (1)0 (2)0 (3)0 (4)0, |E^a|=d in 10 cases, smallest |I_{j+1}|/|I_j| 10.000
+R=12 |C|=1085: contact edges with J>=1: 12, explored 12, max J 1, violations (1)0 (2)0 (3)0 (4)0, |E^a|=d in 10 cases, smallest |I_{j+1}|/|I_j| 10.000
+R=13 |C|=1279: contact edges with J>=1: 12, explored 12, max J 1, violations (1)0 (2)0 (3)0 (4)0, |E^a|=d in 10 cases, smallest |I_{j+1}|/|I_j| 10.000

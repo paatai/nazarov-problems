@@ -1,0 +1,8 @@
+M=2 delta=0.5 T'=0.9500 density<=0.8000  smallest A found:  N=50: 5.53e-01  N=100: 5.53e-01  N=200: 5.53e-01  N=400: 5.53e-01  N=800: 5.53e-01
+M=4 delta=0.5 T'=0.9722 density<=0.8889  smallest A found:  N=50: 4.50e-01  N=100: 4.50e-01  N=200: 4.50e-01  N=400: 4.50e-01  N=800: 4.50e-01
+M=8 delta=0.5 T'=0.9853 density<=0.9412  smallest A found:  N=50: 3.66e-01  N=100: 3.66e-01  N=200: 3.66e-01  N=400: 3.66e-01  N=800: 3.66e-01
+M=8 delta=0.1 T'=0.9969 density<=0.9877  smallest A found:  N=50: 8.32e-01  N=100: 8.36e-01  N=200: 8.36e-01  N=400: 8.33e-01  N=800: 8.36e-01
+
+real	0m36.560s
+user	0m16.847s
+sys	0m0.297s

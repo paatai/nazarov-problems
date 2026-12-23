@@ -1,0 +1,8 @@
+pi*sigma = 1.571, eta = sup of the negative part of (hu)' = 0.325, with gamma: 0.694 < pi*sigma; min(u-Omega) = 0.00
+zeros: 99995  multiplicities at 2^j: [1, 1, 1, 2, 2, 4, 6, 10, 17, 28]  2a_j: [ 0.89  1.    1.28  1.78  2.61  4.    6.32 10.24 16.93 28.44]
+normalization constant 14.123 (part of P left out: 0.0e+00)
+eps= 1.000: sup [F + P_eps*u_0 - pi sigma eps - log+(1/eps)] =  -0.302 at x = 6.0454;  sup [the same - 2 log(2+|x|)] =  -2.437;  sup (F + u_0) = 6.54
+eps= 0.100: sup [F + P_eps*u_0 - pi sigma eps - log+(1/eps)] =  -1.468 at x = 126.8380;  sup [the same - 2 log(2+|x|)] =  -3.897;  sup (F + u_0) = 6.54
+eps= 0.010: sup [F + P_eps*u_0 - pi sigma eps - log+(1/eps)] =  -3.621 at x = 1024.0530;  sup [the same - 2 log(2+|x|)] =  -6.118;  sup (F + u_0) = 6.54
+eps= 0.001: sup [F + P_eps*u_0 - pi sigma eps - log+(1/eps)] =  -4.755 at x = 127.9986;  sup [the same - 2 log(2+|x|)] =  -8.413;  sup (F + u_0) = 6.54
+energy of g outside |xi| <= sigma/2 (+0.002): 6.117638323417144e-21  max|g| = 1.7801769239748584e-06 at x = -1.0

@@ -1,0 +1,7 @@
+body             direct    1-deficit       diff   first modes of P
+ball            1.00009      1.00000    8.9e-05   7.7e-17
+cube            0.95742      0.95620    1.2e-03   2.4e-03
+octahedron      0.95478      0.95647   -1.7e-03   2.5e-03
+cylinder        0.97730      0.97670    6.0e-04   5.4e-04
+double cone     0.97852      0.97837    1.5e-04   7.2e-04
+K0              0.99014      0.98943    7.0e-04   6.5e-04

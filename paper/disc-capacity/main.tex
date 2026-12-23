@@ -1,58 +1,45 @@
 \documentclass{amsart}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[margin=1in]{geometry}
-\usepackage[hidelinks,hypertexnames=false]{hyperref}
-\hypersetup{pdftitle={Capacity of sublevel sets of logarithmic potentials in the disc: an exact Green-capacity bound and M\"obius obstructions},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Capacity of sublevel sets of logarithmic potentials in the disc: the sharp order},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
 
 \numberwithin{equation}{section}
-\newtheorem{theorem}[equation]{Theorem}
-\newtheorem{proposition}[equation]{Proposition}
-\newtheorem{lemma}[equation]{Lemma}
-\newtheorem{corollary}[equation]{Corollary}
-\newtheorem{problem}{Problem}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{definition}
-\newtheorem{definition}[equation]{Definition}
+\newtheorem{definition}[theorem]{Definition}
 \theoremstyle{remark}
-\newtheorem{remark}[equation]{Remark}
-\newtheorem{example}[equation]{Example}
-
-\theoremstyle{plain}
-\newtheorem{innerthm}{Theorem}
-\newenvironment{thmL}[1]{\renewcommand\theinnerthm{#1}\innerthm}{\endinnerthm}
-\newtheorem{innercor}{Corollary}
-\newenvironment{corL}[1]{\renewcommand\theinnercor{#1}\innercor}{\endinnercor}
-\newtheorem{innerlem}{Lemma}
-\newenvironment{lemL}[1]{\renewcommand\theinnerlem{#1}\innerlem}{\endinnerlem}
-\newtheorem{innerprop}{Proposition}
-\newenvironment{propL}[1]{\renewcommand\theinnerprop{#1}\innerprop}{\endinnerprop}
+\newtheorem{remark}[theorem]{Remark}
+\raggedbottom
+\emergencystretch=1.5em
 
 \newcommand{\D}{\mathbb{D}}
 \newcommand{\T}{\mathbb{T}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\R}{\mathbb{R}}
-\newcommand{\cA}{\mathcal{A}}
 \newcommand{\eps}{\varepsilon}
-\newcommand{\dd}{\,d}
+\newcommand{\ph}{\varphi}
+\newcommand{\Dc}{\overline{D}}
 \newcommand{\cpt}{\operatorname{cap}}
 \newcommand{\capD}{\operatorname{cap}_{\mathbb D}}
-\newcommand{\Qideal}{\textup{(Q$_{\mathrm{ideal}}$)}}
-\newcommand{\Qkappa}{\textup{(Q$_{\kappa}$)}}
-\newcommand{\Qunif}{\textup{(Q$_{\mathrm{unif}}$)}}
-\newcommand{\Qdelta}{\textup{(Q$_{\delta_0}$)}}
-\newcommand{\Qlog}{\textup{(Q$_{\log}$)}}
-\newcommand{\QG}{\textup{(Q$_{\mathbb D}$)}}
-\raggedbottom
+\newcommand{\VD}{V_{\mathbb D}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\supp}{\operatorname{supp}}
 
 \begin{document}
 
-\title[Sublevel sets of logarithmic potentials in the disc]{Capacity of sublevel sets of logarithmic potentials in the disc: an exact Green-capacity bound and M\"obius obstructions}
+\title[Sublevel sets of logarithmic potentials in the disc]{Capacity of sublevel sets of logarithmic potentials in the disc:\\ the sharp order}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Version 2, 22 December 2026}
 
 \subjclass[2020]{Primary 31A15; Secondary 31A05, 30C85}
-\keywords{logarithmic capacity, Green capacity, sublevel sets, logarithmic potentials, two-constants theorem}
+\keywords{Logarithmic capacity, sublevel set, logarithmic potential, Bernstein--Walsh inequality, two-constants theorem, Green capacity}
 
 \begin{abstract}
-Borichev, Nazarov and Sodin asked for a version on the unit disc, with capacity in place of length, of their question on the size of the sublevel set $\{u\le-c\delta\}$ of a logarithmic potential $u\le0$ of a measure of mass at most one, given that $u\le-\delta$ on a set $E$. We state a precise form of the disc question and explain why its restrictions are forced: for $\delta\ge\delta_0$ and $\cpt E$ small, is $\cpt\{u\le-c\delta\}\ge(\cpt E)^{c+\eps}$, where $\cpt$ is logarithmic capacity? This remains open. We prove the following. For the Green capacity of the disc the ``ideal'' bound $\capD\{u\le-c\delta\}\ge(\capD E)^c$ holds for every subharmonic $u\le0$ on the disc, with equality when $u$ is a negative multiple of a Green function and $E=\{u\le-\delta\}$; this is known in substance, and we give a short proof. Consequently, in logarithmic capacity the ideal bound holds up to the factor $2^{-c}(1-r^{2c})$ for $E\subset\{|z|\le r\}$, and up to a factor of order $\eta^{1-c}$ for $E$ in a disc of radius $\eta/2$ whose centre is at distance $\eta$ from the circle; this order is sharp. The examples $u=m\log|\varphi_a|$, where $\varphi_a$ is a M\"obius automorphism of the disc and $u$ is realized as the potential of a probability measure, show that, for logarithmic capacity, no bound $\kappa(\cpt E)^\gamma$ with $\gamma<1$ holds uniformly in $\delta$, and no bound $\kappa(c)(\cpt E)^c$ holds for any fixed $\delta$. We also bound the background potential at an atom of mass $m$ by $m\log(e/m)$. The open case is that of sets $E$ near the unit circle.
+Let $u$ be the logarithmic potential of a positive measure of total mass at most one, plus a constant, such that $u\le0$ on the unit disc $\D$, and let $u\le-\delta$ on a set $E\subset\D$ of positive logarithmic capacity. Borichev, Nazarov and Sodin asked for a lower bound for the capacity of $\{z\in\D:u(z)\le-c\delta\}$, $0<c<1$, as a version of their question on the length of sublevel sets on an interval. We prove that this capacity is at least $k\,(\cpt E)^c\min\{1,\delta/\log(1/\cpt E)\}^{1-c}$, with an absolute constant $k>0$, for all $c$, $\delta$ and $E$. Consequently it is at least $(\cpt E)^{c+\eps}$ if $\delta\ge\delta_0$ and $\cpt E$ is small in terms of $\eps$ and $\delta_0$. We find the order of the best lower bound for all values of $c$, $\delta$ and $\cpt E$, up to an absolute constant factor. In particular, the `ideal' bound $(\cpt E)^c$ is false for every fixed $\delta$, even up to a constant factor, and no bound $\kappa(\cpt E)^\gamma$ with $\gamma<1$ holds uniformly in $\delta>0$. The examples are the functions $m\log|\ph_a|$, where $\ph_a$ is a M\"obius automorphism of the disc, and sums of such functions. For fixed $c$ and $\delta$ we also find the order of the best lower bound for the area. For the Green capacity of the disc the ideal bound is true, for all subharmonic functions $u\le0$ on $\D$.
 \end{abstract}
 
 \maketitle
@@ -60,475 +47,664 @@ Borichev, Nazarov and Sodin asked for a version on the unit disc, with capacity 
 \section{Introduction}\label{sec:intro}
 
 \subsection{The question}
-Borichev, Nazarov and Sodin \cite{BNS} proved a ``polynomial spreading lemma'' and a ``comparison lemma'' for the sets on which a polynomial is exponentially small, and used them to obtain lower bounds for Bernstein quasianalytic functions. In the last section of \cite{BNS} (\S6 ``Remarks and questions'', item 6.2 ``Potential theory approach''; p.~15 of arXiv:math/0301217v2, lines 732--757 of the source file) they write:
+Borichev, Nazarov and Sodin \cite{BNS} proved a ``polynomial spreading lemma'' and a ``comparison lemma'' for the sets on which a polynomial is exponentially small, and they used them to obtain lower bounds for Bernstein quasianalytic functions. In \S6.2 of their paper, ``Potential theory approach'' (pp.~57--58 of the journal version), they write:
 \begin{quote}
-A minute reflection suggests that there could be a natural generalization of the spreading lemma and comparison lemma for the logarithmic potentials of probability measures.
+A minute's reflection suggests that there could be a natural generalization of the spreading lemma and comparison lemma for the logarithmic potentials of probability measures.
 
-Let $u$ be a subharmonic function in the complex plane $\mathbb C$ with compactly supported Riesz measure $\mu$, $\mu(\mathbb C)\le 1$, and let $u\Big\vert_{[0,1]}\le 0$. Let $E\subset[0,1]$ be a subset of positive measure such that $u\Big\vert_E\le-\delta$.
+Let $u$ be a subharmonic function in the complex plane $\C$ with compactly supported Riesz measure $\mu$, $\mu(\C)\le1$, and let $u\big\vert_{[0,1]}\le0$. Let $E\subset[0,1]$ be a subset of positive measure such that $u\big\vert_E\le-\delta$.
 
 \textbf{Problem.} \emph{Given $c$, $0<c<1$, estimate from below the length of the set $\{x\in[0,1]:\,u(x)\le-c\delta\}$.}
 
-An ``ideal'' lower bound would be $|E|^c$, which is true in the trivial limiting cases $c=0$ and $c=1$. Probably, our polynomial comparison lemma (combined with a suitable atomization of the Riesz measure $\mu$) yields an ``asymptotic'' lower bound $|E|^{c+\epsilon}$. However, it seems more natural to treat this problem by means of potential theory.
+An `ideal' lower bound would be $|E|^c$, which is true in the trivial limiting cases $c=0$ and $c=1$. Probably, our polynomial comparison lemma (combined with a suitable atomization of the Riesz measure $\mu$) yields an `asymptotic' lower bound $|E|^{c+\epsilon}$. However, it seems more natural to treat this problem by means of potential theory.
 
 One can also ask a similar question replacing the unit interval by the unit disk. In this case, probably, one should deal with capacity instead of linear measure.
 \end{quote}
-This paper is about the last paragraph.
+The Problem on the interval is the subject of the companion paper \cite{Iv}. Here we answer the question of the last paragraph.
 
-For orientation we recall the comparison lemma \cite[\S3]{BNS}. For a polynomial $P$ of degree at most $n$ let $\mathcal E_P(\delta)=\{x\in[-1,1]:|P(x)|\le e^{-\delta n}\|P\|_{[-1,1]}\}$. If $\delta\ge\delta_0>0$, $0<t_0\le t<1$, $0<\gamma<1-t$, and $|\mathcal E_P(\delta)|$ is sufficiently small depending on $(\delta_0,\gamma,t_0)$, then $|\mathcal E_P(t\delta)|\ge|\mathcal E_P(\delta)|^{t+\gamma}$. For $u=\frac1n\log(|P|/\|P\|_{[-1,1]})$, which is the logarithmic potential of a measure of mass at most $1$ plus a constant, this is a statement of the above type on $[-1,1]$, with an exponent slightly larger than the ideal one and a smallness threshold that depends on a lower bound $\delta_0$ for $\delta$. On the interval the ideal bound fails even up to constant factors, by a factor at least of order $(\log(1/|E|))^{1-c}$, and, as far as we know, the asymptotic bound $|E|^{c+\eps}$ has not been proved \cite[\S2, Theorem~2.2 and Corollary~2.3]{Iv}.
-
-\subsection{The precise question}
-Let $U_\mu(z)=\int\log|z-\zeta|\dd\mu(\zeta)$, let $\D$ be the open unit disc and $\T$ the unit circle. We consider triples $(u,E,\delta)$ with $u=U_\mu-M$, where $\mu\ge0$ is compactly supported, $\mu(\C)\le1$ and $M\in\R$; $u\le0$ on $\D$; $\delta>0$; and $E\subset\D$ is a Borel set of positive logarithmic capacity with $u\le-\delta$ on $E$ (Definition~\ref{def:A}). Put $A_t=\{z\in\D:u(z)\le-t\}$. The analogue of the ``asymptotic lower bound'' is:
-\begin{quote}
-\Qdelta\ \emph{For all $c\in(0,1)$, $\eps>0$ and $\delta_0>0$ there is $\kappa=\kappa(c,\eps,\delta_0)>0$ such that $\cpt A_{c\delta}\ge(\cpt E)^{c+\eps}$ for every admissible triple with $\delta\ge\delta_0$ and $\cpt E\le\kappa$.}
-\end{quote}
-Here $\cpt$ is logarithmic capacity. In Section~\ref{sec:formulation} we explain why the three restrictions in \Qdelta\ are forced: the harmonic part of $u$ must be constant (otherwise the question is trivially false, Proposition~\ref{prop:literal}); the mass bound and the lower bound $\delta\ge\delta_0$ are both needed for any exponent below $1$ (Proposition~\ref{prop:C}); and the dependence of the threshold on $\delta_0$ is the one in the comparison lemma. We also state a stronger, logarithmically corrected conjecture \Qlog.
-
-\subsection{Results}
-\begin{itemize}
-\item \emph{Green capacity} (Theorem~\ref{thm:A}). If $u$ is subharmonic on $\D$, $u\le0$ on $\D$, and $u\le-\delta$ on $E$, then $\capD(A_{c\delta})\ge(\capD E)^c$, where $\capD$ is the Green capacity of $\D$. The bound is an equality for $u=m\log|\varphi_a|$ and $E=A_\delta$. Neither the mass bound nor the structure of $u$ outside $\D$ is used.
-\item \emph{Logarithmic capacity away from $\T$} (Theorem~\ref{thm:B}, Corollary~\ref{cor:B1}). If $E\subset\overline D(0,r)$, then $\cpt A_{c\delta}\ge2^{-c}(1-r^{2c})(\cpt E)^c$. If $E\subset\overline D(a,\eta/2)$ with $\eta=1-|a|$, then $\cpt A_{c\delta}\ge\frac c2 3^{-c}\eta^{1-c}(\cpt E)^c$, and the factor $\eta^{1-c}$ cannot be improved (Remark~\ref{rem:B1sharp}).
-\item \emph{Obstructions} (Lemma~\ref{lem:C0}, Proposition~\ref{prop:C}). The measure $\mu=m\delta_a+m(q-P(a,\cdot))\sigma$, $q=\frac{1+|a|}{1-|a|}$, has mass $mq$ and $U_\mu=m\log|\varphi_a|$ on $\overline\D$. With $mq=1$ this family shows that no bound $\cpt A_{c\delta}\ge\kappa(\cpt E)^\gamma$ with $\gamma<1$ holds uniformly over all admissible triples, and that for every fixed $\delta$ no bound $\cpt A_{c\delta}\ge\kappa(c)(\cpt E)^c$ holds. For $\delta\ge m$ the loss in this family is of order $m^{1-c}$; it is of order $(\delta/\log(1/\cpt E))^{1-c}$ exactly when $\delta/m\gtrsim\log(1/m)$, for example for fixed $\delta$ and $m\to0$.
-\item \emph{One atom} (Lemma~\ref{lem:S}). If $0<m\le1$, $m\log|z-a|+U_{\mu'}-M\le0$ on $\T$ and $\mu'(\C)\le1$, then $U_{\mu'}(a)-M\le\min\{m\log\frac1{1-|a|^2},\,m\log\frac em\}$.
-\end{itemize}
-Thus the ideal bound holds exactly for Green capacity and fails for logarithmic capacity even up to constant factors; in logarithmic capacity it holds up to a constant factor for $E$ in a fixed compact subdisc, and, for $E\subset\overline D(a,\eta/2)$ with $\eta=1-|a|$, up to the factor $\frac c23^{-c}\eta^{1-c}$, whose order $\eta^{1-c}$ is sharp. The question \Qdelta\ remains open; the open case is that of sets $E$ near $\T$ (Section~\ref{sec:open}).
-
-\emph{Credit.} Theorem~\ref{thm:A} is known in substance. It combines the two-constants theorem with the behaviour of the equilibrium potential on its own superlevel sets, and an inequality of the same type, weaker by the factor $1-c$, is due to Ko{\l}odziej \cite{Ko} (see \cite[Corollary~2.5]{BGZ} and Remark~\ref{rem:Alit}); we include a short self-contained proof. Theorem~\ref{thm:B} and Corollary~\ref{cor:B1} are routine consequences. As far as we can tell, Proposition~\ref{prop:C} and Lemma~\ref{lem:S} are new, and no published work addresses \cite[\S6.2]{BNS}.
-
-\emph{Numerical checks.} The script \texttt{code/check\_numbers.py}, which accompanies the source of this paper, checks the explicit formulas and constants of Lemma~\ref{lem:pseudo}, Propositions~\ref{prop:literal} and~\ref{prop:C}, Corollary~\ref{cor:B1}, Lemmas~\ref{lem:C0}, \ref{lem:minmass}, \ref{lem:testmeasure} and~\ref{lem:S}, Remark~\ref{rem:B1sharp} and Example~\ref{ex:atom} on grids and random samples (single-threaded, about one second). This is evidence only; no proof depends on it.
-
-\section{Notation and standard facts}\label{sec:prelim}
-
-We write $D(a,r)$ and $\overline D(a,r)$ for open and closed Euclidean discs, and $\sigma$ for normalized arc length on $\T$. Subharmonic functions are upper semicontinuous with values in $[-\infty,\infty)$, and, as in \cite{Ra}, the constant $-\infty$ is allowed. The Riesz measure of a subharmonic $u\not\equiv-\infty$ is $\frac1{2\pi}\Delta u$ (distributional Laplacian); for a finite positive measure $\mu$ with compact support, $U_\mu$ is subharmonic on $\C$ with Riesz measure $\mu$ \cite[\S3.7]{Ra}. For a function $u$ and $t>0$ let
+\subsection{Setting}\label{sec:setting}
+All measures are finite positive Borel measures with compact support in $\C$. For a measure $\mu$ let
 \[
-A_t=\{z\in\D:u(z)\le-t\}=\bigcap_{n\ge1}\{z\in\D:u(z)<-t+1/n\};
+U_\mu(z)=\int\log|z-\zeta|\,d\mu(\zeta)\qquad(z\in\C).
 \]
-if $u$ is upper semicontinuous, $A_t$ is a $G_\delta$ set, hence Borel.
-
-\emph{Logarithmic capacity.} For a probability measure $\lambda$ with compact support let
+Let $\D$ be the open unit disc. We write $\cpt$ for the logarithmic capacity: if $K$ is compact, then
 \[
-I(\lambda)=\iint\log\frac1{|z-w|}\dd\lambda(z)\dd\lambda(w)\in(-\infty,\infty].
+\cpt K=\sup_\lambda\,\exp\iint\log|z-w|\,d\lambda(z)\,d\lambda(w),
 \]
-For compact $K$ let $V(K)=\inf I(\lambda)$ over probability measures on $K$ and $\cpt K=e^{-V(K)}$. For an arbitrary set $F\subset\C$ we use inner capacity, $\cpt F=\sup\{\cpt K:K\subset F\text{ compact}\}$. Capacity is monotone, and a closed disc of radius $R$ has capacity $R$ \cite[Ch.~5]{Ra}.
+where $\lambda$ runs over the probability measures on $K$, and $\cpt B=\sup\{\cpt K:K\subset B\text{ compact}\}$ for an arbitrary set $B$. A disc of radius $r$ has capacity $r$. In particular $\cpt\D=1$, as $|[0,1]|=1$. This is the usual capacity for logarithmic potentials. If one uses the Green capacity of $\D$ instead, then the question has a simple answer, which is given in Theorem~\ref{thm:green}.
 
-\emph{Green capacity.} For $z,w\in\D$ let
+\begin{definition}\label{def:adm}
+An \emph{admissible triple} $(u,E,\delta)$ consists of
+a function $u=U_\mu-M$, where $\mu$ is a measure with $\mu(\C)\le1$ and $M\in\R$, such that $u\le0$ on $\D$;
+a number $\delta>0$;
+and a Borel set $E\subset\D$ with $\cpt E>0$ and $u\le-\delta$ on $E$.
+For $t>0$ we put
 \[
-G(z,w)=\log\Bigl|\frac{1-\bar wz}{z-w}\Bigr|=-\log|\varphi_w(z)|,\qquad \varphi_w(z)=\frac{z-w}{1-\bar wz},
+A_t=\{z\in\D:u(z)\le-t\}.
 \]
-the Green function of $\D$; $G$ is symmetric and $G>0$. For a finite positive measure $\nu$ with compact support in $\D$ let $G\nu(z)=\int G(z,w)\dd\nu(w)$ and $I_G(\nu)=\int G\nu\dd\nu\in[0,\infty]$. For compact $K\subset\D$ let $V_\D(K)=\inf I_G(\lambda)$ over probability measures $\lambda$ on $K$, and $\capD K=e^{-V_\D(K)}$. For an arbitrary $F\subset\D$ put $V_\D(F)=\inf\{V_\D(K):K\subset F\text{ compact}\}$ and $\capD F=e^{-V_\D(F)}=\sup_K\capD K$. The number $1/V_\D(K)$ is the condenser capacity of $K$ relative to $\D$. For $a\in\D$ and $0<\rho<1$ let
-\[
-\Delta(a,\rho)=\{z\in\D:|\varphi_a(z)|\le\rho\},
-\]
-a pseudo-hyperbolic disc. Finally $P(b,\zeta)=\frac{1-|b|^2}{|\zeta-b|^2}$ ($b\in\D$, $\zeta\in\T$) is the Poisson kernel: if $h$ is harmonic on a neighbourhood of $\overline\D$, then $\int h(\zeta)P(b,\zeta)\dd\sigma(\zeta)=h(b)$.
-
-We use the following standard facts.
-\begin{enumerate}
-\item[(F1)] \emph{Maximum principle} \cite[Theorem~2.3.1]{Ra}. If $\Omega\subset\C$ is a bounded domain, $s$ is subharmonic on $\Omega$, and $\limsup_{z\to\zeta,\,z\in\Omega}s(z)\le0$ for every $\zeta\in\partial\Omega$, then $s\le0$ on $\Omega$.
-\item[(F2)] \emph{Green potentials.} Let $\nu$ be a finite positive measure with compact support $S\subset\D$. Then $G\nu$ is superharmonic and nonnegative on $\D$ (in particular lower semicontinuous), harmonic on $\D\setminus S$, its Riesz measure is $\nu$, that is, $-\frac1{2\pi}\Delta(G\nu)=\nu$ (because $z\mapsto\log|1-\bar wz|$ is harmonic on $\D$), and $G\nu(z)\to0$ uniformly as $|z|\to1$. The last assertion holds because, if $S\subset\overline D(0,\rho)$ with $\rho<1$, then for $w\in S$ and $z\in\D$
-\[
-1-|\varphi_w(z)|^2=\frac{(1-|w|^2)(1-|z|^2)}{|1-\bar wz|^2}\le\frac{1-|z|^2}{(1-\rho)^2}.
-\]
-\item[(F3)] \emph{Green equilibrium measure} \cite[Ch.~II, \S5]{ST}; see also \cite[Ch.~II]{La} and \cite[Ch.~5]{AG}. Let $K\subset\D$ be compact with $V_\D(K)<\infty$. There is a probability measure $\lambda$ on $K$ with $I_G(\lambda)=V_\D(K)$, and its potential satisfies $G\lambda(z)\le V_\D(K)$ for every $z\in\D$.
-\item[(F4)] \emph{M\"obius invariance.} For $a,z,w\in\D$, $|\varphi_{\varphi_a(w)}(\varphi_a(z))|=|\varphi_w(z)|$, hence $G(\varphi_a(z),\varphi_a(w))=G(z,w)$. (Direct computation: $\varphi_a(z)-\varphi_a(w)=\frac{(1-|a|^2)(z-w)}{(1-\bar az)(1-\bar aw)}$ and $1-\overline{\varphi_a(w)}\varphi_a(z)=\frac{(1-|a|^2)(1-\bar wz)}{(1-\bar az)(1-a\bar w)}$.)
-\end{enumerate}
-
-\begin{lemma}\label{lem:riesz}
-Let $s\ge0$ be superharmonic on $\D$, suppose that its Riesz measure $\nu=-\frac1{2\pi}\Delta s$ has compact support in $\D$, and that $s(z)\to0$ as $|z|\to1$. Then $s=G\nu$.
-\end{lemma}
-
-\begin{proof}
-By (F2), $\Delta(s-G\nu)=0$ in the sense of distributions on $\D$, so by Weyl's lemma $s=G\nu+h$ almost everywhere, for some harmonic $h$ on $\D$. Both $s$ and $G\nu+h$ are superharmonic, and a superharmonic function $f$ satisfies $f(z)=\lim_{r\to0}\frac1{\pi r^2}\int_{D(z,r)}f\dd A$ at every point (the area means are $\le f(z)$ by the super-mean value property and have $\liminf\ge f(z)$ by lower semicontinuity). Hence $s=G\nu+h$ everywhere. Near $\T$ both $s$ and $G\nu$ are finite and tend to $0$ (by hypothesis and by (F2)), so $h(z)\to0$ as $|z|\to1$, and $h\equiv0$ by the maximum principle for harmonic functions.
-\end{proof}
-
-\begin{lemma}\label{lem:means}
-For $0<r<1$ and $w\in\D$, $\int G(re^{i\theta},w)\frac{d\theta}{2\pi}=\log\frac1{\max(r,|w|)}$. Consequently, if $\nu$ is a finite positive measure supported in $\overline D(0,r)$, then the mean of $G\nu$ over the circle $\{|z|=r\}$ equals $\nu(\D)\log\frac1r$.
-\end{lemma}
-
-\begin{proof}
-The mean of $\log|re^{i\theta}-w|$ is $\log\max(r,|w|)$ (Jensen's formula), and $z\mapsto\log|1-\bar wz|$ is harmonic on $\{|z|<1/|w|\}$, which contains $\overline D(0,r)$, so its mean over $\{|z|=r\}$ is its value $0$ at the origin. The second statement follows by Tonelli's theorem, since $G\ge0$.
-\end{proof}
-
-\begin{lemma}\label{lem:pseudo}
-Let $a\in\D$ and $0<\rho<1$.
-\begin{enumerate}
-\item[(i)] $\Delta(a,\rho)$ is the closed Euclidean disc with centre $\frac{(1-\rho^2)a}{1-\rho^2|a|^2}$ and radius $R=\frac{\rho(1-|a|^2)}{1-\rho^2|a|^2}$; in particular $\cpt\Delta(a,\rho)=R$.
-\item[(ii)] $|z-a|\le\frac{\rho(1-|a|^2)}{1-\rho|a|}$ for $z\in\Delta(a,\rho)$.
-\item[(iii)] $\capD\Delta(a,\rho)=\rho$.
-\end{enumerate}
-\end{lemma}
-
-\begin{proof}
-(i) For $z\in\C$, expanding $|z-a|^2\le\rho^2|1-\bar az|^2$ and dividing by $1-\rho^2|a|^2>0$ gives $|z-C|^2\le|C|^2-\frac{|a|^2-\rho^2}{1-\rho^2|a|^2}$ with $C=\frac{(1-\rho^2)a}{1-\rho^2|a|^2}$, and a direct computation shows that the right-hand side equals $R^2$. If $|z|\ge1$ and $|z-a|\le\rho|1-\bar az|$, then, since $|z-a|^2-|1-\bar az|^2=(|z|^2-1)(1-|a|^2)\ge0$, we get $|z-a|\le\rho|z-a|$, so $z=a\in\D$, a contradiction. Hence the disc $\overline D(C,R)$ lies in $\D$ and equals $\Delta(a,\rho)$.
-
-(ii) Write $z=\frac{\zeta+a}{1+\bar a\zeta}$ with $|\zeta|=|\varphi_a(z)|\le\rho$. Then $z-a=\frac{\zeta(1-|a|^2)}{1+\bar a\zeta}$ and $|1+\bar a\zeta|\ge1-\rho|a|$.
-
-(iii) By (F4), $\varphi_a$ maps $\Delta(a,\rho)$ bijectively onto $\overline D(0,\rho)$ and the push-forward of probability measures preserves $I_G$, so $V_\D(\Delta(a,\rho))=V_\D(\overline D(0,\rho))=:V_0$. Let $\sigma_\rho$ be normalized arc length on $\{|z|=\rho\}$. By Lemma~\ref{lem:means} and the symmetry of $G$, $G\sigma_\rho(w)=\log\frac1{\max(\rho,|w|)}$, so $I_G(\sigma_\rho)=\log\frac1\rho$ and $V_0\le\log\frac1\rho$. Conversely, let $\lambda_0$ be the measure of (F3) for $\overline D(0,\rho)$. Since $G\sigma_\rho\equiv\log\frac1\rho$ on $\overline D(0,\rho)$, Tonelli's theorem and (F3) give $\log\frac1\rho=\int G\sigma_\rho\dd\lambda_0=\int G\lambda_0\dd\sigma_\rho\le V_0$.
-\end{proof}
-
-\section{The precise formulation}\label{sec:formulation}
-
-\begin{definition}\label{def:A}
-An \emph{admissible triple} $(u,E,\delta)$ consists of $u=U_\mu-M$, where $\mu\ge0$ is a compactly supported Borel measure with $\mu(\C)\le1$ and $M\in\R$, such that $u\le0$ on $\D$; a number $\delta>0$; and a Borel set $E\subset\D$ with $\cpt E>0$ and $u\le-\delta$ on $E$. We write $\cA$ for the set of admissible triples.
 \end{definition}
 
-\begin{remark}\label{rem:elem}
-(a) If $(u,E,\delta)\in\cA$, then $E\subset A_\delta\subset A_{c\delta}$, so $\cpt A_{c\delta}\ge\cpt E$ always: the exponent $1$ is trivial.
-(b) For $u=U_\mu-M$, the conditions $u\le0$ on $\D$, on $\T$ and on $\overline\D$ are equivalent. If $u\le0$ on $\T$, then $u\le0$ on $\D$ by (F1), since $\limsup_{z\to\zeta}u(z)\le u(\zeta)$. Conversely, $\D$ is connected, hence non-thin at every point of $\T$ \cite[Theorem~3.8.3]{Ra}, so $u(\zeta)=\limsup_{z\to\zeta,\,z\in\D}u(z)\le0$ for $\zeta\in\T$.
-(c) \emph{Scaling.} If $(u,E,\delta)\in\cA$ and $0<\lambda\le1$, then $(\lambda u,E,\lambda\delta)\in\cA$, and $\{\lambda u\le-\lambda t\}=\{u\le-t\}$ for every $t$.
-\end{remark}
+We work with the open disc. For sets $E\subset\overline\D$ the lower bounds are the same, see Section~\ref{sec:closed}. The measure $\mu$ may charge the disc, the circle and the exterior. The sets $A_t$ are Borel sets, because $u$ is upper semicontinuous. By the Riesz decomposition theorem, the functions $u$ in the quotation are the sums of $U_\mu$ and a harmonic function on $\C$. We take this harmonic function to be a constant. One reason is that the quotation speaks of logarithmic potentials of measures. Another one is that the question has a trivial negative answer if every harmonic function is allowed; this is shown in Proposition~\ref{prop:harmonic}.
 
-Fix $c\in(0,1)$. We consider the following statements; $\kappa$ denotes a positive constant.
-\begin{itemize}
-\item[\Qideal] $\cpt A_{c\delta}\ge(\cpt E)^c$ for all $(u,E,\delta)\in\cA$.
-\item[\Qkappa] There is $\kappa=\kappa(c)$ with $\cpt A_{c\delta}\ge\kappa(\cpt E)^c$ for all $(u,E,\delta)\in\cA$.
-\item[\Qunif] There are $\gamma\in[0,1)$ and $\kappa$ with $\cpt A_{c\delta}\ge\kappa(\cpt E)^\gamma$ for all $(u,E,\delta)\in\cA$.
-\item[\Qdelta] For all $\eps>0$ and $\delta_0>0$ there is $\kappa=\kappa(c,\eps,\delta_0)$ such that $\cpt A_{c\delta}\ge(\cpt E)^{c+\eps}$ for all $(u,E,\delta)\in\cA$ with $\delta\ge\delta_0$ and $\cpt E\le\kappa$.
-\item[\Qlog] There is $\kappa=\kappa(c)$ with $\cpt A_{c\delta}\ge\kappa(\cpt E)^c\min\{1,\delta/\log(1/\cpt E)\}^{1-c}$ for all $(u,E,\delta)\in\cA$ (the minimum is $1$ if $\cpt E=1$).
-\end{itemize}
-We also consider the Green-capacity variant:
-\begin{itemize}
-\item[\QG] If $u$ is subharmonic on $\D$, $u\le0$ on $\D$, and $u\le-\delta$ on $E\subset\D$, then $\capD A_{c\delta}\ge(\capD E)^c$.
-\end{itemize}
-Theorem~\ref{thm:A} proves \QG. Proposition~\ref{prop:C} disproves \Qideal, \Qkappa\ and \Qunif. The statements \Qdelta\ and \Qlog\ are open. The following lemma records the elementary relations between them.
+The question is now: \emph{given $c\in(0,1)$, estimate $\cpt A_{c\delta}$ from below in terms of $\cpt E$ and $\delta$.} The ideal lower bound would be $(\cpt E)^c$. It is true in the limiting cases $c=0$ and $c=1$, because $\cpt\D=1$ and $E\subset A_\delta$. For every $c\in(0,1)$ we have $E\subset A_\delta\subset A_{c\delta}$, hence
+\begin{equation}\label{eq:trivial}
+\cpt A_{c\delta}\ge\cpt E .
+\end{equation}
 
-\begin{lemma}\label{lem:relations}
+\subsection{Main results}\label{sec:results}
+
+\begin{theorem}\label{thm:main}
+There is an absolute constant $k>0$ such that, for every admissible triple $(u,E,\delta)$ and every $c\in(0,1)$,
+\begin{equation}\label{eq:main}
+\cpt A_{c\delta}\ \ge\ k\,(\cpt E)^c\,\min\Bigl\{1,\frac\delta{\log(1/\cpt E)}\Bigr\}^{1-c}.
+\end{equation}
+Here the minimum is $1$ if $\cpt E=1$.
+\end{theorem}
+
+\begin{corollary}[the `asymptotic' bound]\label{cor:eps}
+For all $\eps>0$ and $\delta_0>0$ there is $\kappa>0$ such that $\cpt A_{c\delta}\ge(\cpt E)^{c+\eps}$ for all $c\in(0,1)$ and all admissible triples $(u,E,\delta)$ with $\delta\ge\delta_0$ and $\cpt E\le\kappa$.
+\end{corollary}
+
+So the `asymptotic' bound is true for the disc, and by Corollary~\ref{cor:ideal} below the `ideal' bound is false. The threshold $\kappa$ depends on a lower bound $\delta_0$ for $\delta$, as in the comparison lemma of \cite[\S3]{BNS}; by Corollary~\ref{cor:ideal}(ii) this cannot be avoided.
+
+The next theorem gives the order of the best lower bound, up to absolute constants, for all values of $c$, $\delta$ and $\cpt E$ with $\delta\le\log(1/\cpt E)$. For $\delta>0$ and $0<\eps\le1$ let
+\begin{equation}\label{eq:rho}
+\rho(\delta,\eps)=\frac\delta{\log(1+\delta/\eps)} .
+\end{equation}
+
+\begin{theorem}[the exact order]\label{thm:order}
+There are absolute constants $k,C>0$ with the following properties.
 \begin{enumerate}
-\item[(i)] \Qideal\ $\Rightarrow$ \Qkappa\ $\Rightarrow$ \Qlog\ $\Rightarrow$ \Qdelta.
-\item[(ii)] \emph{Reduction to $E=A_\delta$.} Let $c+\eps<1$ and $0<\kappa<1$. If the inequality of \Qdelta\ holds for all triples with $E=A_\delta$, $\delta\ge\delta_0$ and $\cpt A_\delta\le\kappa$, then it holds for all triples with $\delta\ge\delta_0$ and $\cpt E\le\kappa^{1/(c+\eps)}$. For \Qideal, \Qkappa, \Qunif\ and \Qlog\ the reduction to $E=A_\delta$ needs no change of constants.
-\item[(iii)] \emph{One level suffices.} If the inequality of \Qdelta\ holds, with threshold $\kappa$, for all triples with $\delta=\delta_0$, then it holds, with the same $\kappa$, for all triples with $\delta\ge\delta_0$.
+\item[(a)] If $(u,E,\delta)$ is an admissible triple with $\delta\le\log(1/\cpt E)$, then for every $c\in(0,1)$
+\[
+\cpt A_{c\delta}\ \ge\ k\,(\cpt E)^c\,\rho(\delta,\cpt E)^{1-c}.
+\]
+\item[(b)] For every $\eps\in(0,1)$ and every $\delta\in(0,\log(1/\eps)]$ there is an admissible triple $(u,E,\delta)$ with $\cpt E=\eps$ such that, for every $c\in(0,1)$,
+\[
+\cpt A_{c\delta}\ \le\ \frac Cc\,\eps^c\rho(\delta,\eps)^{1-c}.
+\]
+If $c\delta\ge\rho(\delta,\eps)$, then $\cpt A_{c\delta}\le C\eps^c\rho(\delta,\eps)^{1-c}$.
+\item[(c)] For every $\eps\in(0,1)$, every $\delta\in(0,\log(1/\eps)]$ and every $c\in(0,1)$ there is an admissible triple $(u,E,\delta)$ with $\cpt E=\eps$ and $\cpt A_{c\delta}\le C\eps^c\rho(\delta,\eps)^{1-c}$.
+\end{enumerate}
+\end{theorem}
+
+In (b) one triple serves all $c$, and $u$ is a multiple of $\log|\ph_a|$ for a M\"obius automorphism $\ph_a$ of $\D$. In (c) the triple depends on $c$.
+
+If $\delta$ is fixed and $\eps\to0$, then $\rho(\delta,\eps)=(1+o(1))\,\delta/\log(1/\eps)$, which is the factor in \eqref{eq:main}. If $\delta\le\eps$, then $\rho(\delta,\eps)$ is comparable to $\eps$, and part (a) has the order of the trivial bound \eqref{eq:trivial}. These facts are contained in Lemma~\ref{lem:rho}.
+
+\begin{corollary}[the ideal bound fails]\label{cor:ideal}
+Let $c\in(0,1)$, and let $C$ be the constant of Theorem~\ref{thm:order}.
+\begin{enumerate}
+\item[(i)] Let $\delta>0$. For all sufficiently small $\eps>0$ there is an admissible triple $(u,E,\delta)$ with $\cpt E=\eps$ and
+\[
+\cpt A_{c\delta}\le2C\,\eps^c\Bigl(\frac\delta{\log(1/\eps)}\Bigr)^{1-c}.
+\]
+So for no $\delta$ is there a number $\kappa>0$ such that $\cpt A_{c\delta}\ge\kappa(\cpt E)^c$ for all admissible triples with this $\delta$. The exponent $1-c$ of the last factor in \eqref{eq:main} cannot be replaced by a smaller one, even if $k$ may depend on $c$ and $\delta$.
+\item[(ii)] For every $\eps\in(0,\frac12]$ there is an admissible triple $(u,E,\eps)$ with $\cpt E=\eps$ and $\cpt A_{c\eps}\le\frac{2C}c\,\eps$. So there are no $\gamma<1$ and $\kappa>0$ such that $\cpt A_{c\delta}\ge\kappa(\cpt E)^\gamma$ for all admissible triples.
+\end{enumerate}
+\end{corollary}
+
+Theorem~\ref{thm:order} leaves the case $\delta>\log(1/\cpt E)$. There \eqref{eq:main} says that $\cpt A_{c\delta}\ge k(\cpt E)^c$, and more is true.
+
+\begin{proposition}[large $\delta$]\label{prop:large}
+There is an absolute constant $k>0$ such that for every admissible triple $(u,E,\delta)$ and every $c\in(0,1)$
+\[
+\cpt A_{c\delta}\ge k\,\min\bigl\{1,\,e^{(1-c)\delta}\cpt E\bigr\}.
+\]
+Conversely, for every $\eps\in(0,1)$ and every $\delta\ge\log(1/\eps)$ there is an admissible triple $(u,E,\delta)$ with $\cpt E=\eps$ and $\cpt A_{c\delta}=\min\{1,e^{(1-c)\delta}\eps\}$ for every $c\in(0,1)$.
+\end{proposition}
+
+So the order of the infimum of $\cpt A_{c\delta}$ over all admissible triples $(u,E,\delta)$ with a given $\delta$ and a given value $\eps\in(0,1)$ of $\cpt E$ is known in all cases, up to an absolute constant factor: it is $\eps^c\rho(\delta,\eps)^{1-c}$ if $\delta\le\log(1/\eps)$, and $\min\{1,e^{(1-c)\delta}\eps\}$ if $\delta\ge\log(1/\eps)$. If $u$ is normalized by $\sup_\D u=0$, then $\delta\le\log(1/\cpt E)+\log2$ (see \eqref{eq:CDL} below), so the case of large $\delta$ is relevant only for functions that are not normalized.
+
+\subsection{Further results}\label{sec:further}
+The first result is the disc version of the spreading lemma, for arbitrary potentials.
+
+\begin{proposition}[spreading]\label{prop:spread}
+There is an absolute constant $k_1>0$ with the following property. Let $(u,E,\delta)$ be an admissible triple and $c\in(0,1)$, and suppose that $E$ is contained in a disc $D(z_0,r)$ with $z_0\in\C$ and
+\[
+r\le k_1(\cpt E)^c\min\Bigl\{1,\frac\delta{\log(1/\cpt E)}\Bigr\}^{1-c}.
+\]
+Then $u\le-c\delta$ on $\D\cap D(z_0,r)$.
+\end{proposition}
+
+For fixed $c$ and $\delta$, the order of the bound for $r$ cannot be improved. Indeed, if $z_0\in\D$ and $r\le1$, then $\D\cap D(z_0,r)$ contains a disc of radius $r/2$; so the conclusion implies that $r\le2\cpt A_{c\delta}$. In the examples for Theorem~\ref{thm:order}(b) the set $E$ is a disc of radius $\cpt E$.
+
+If $P\not\equiv0$ is a polynomial of degree at most $n$ with $|P|\le1$ on $\D$, then $u=\frac1n\log|P|$ has the form required in Definition~\ref{def:adm}. So Theorem~\ref{thm:main} contains the following comparison lemma.
+
+\begin{corollary}[polynomials]\label{cor:poly}
+Let $k$ be the constant of Theorem~\ref{thm:main}. Let $P\not\equiv0$ be a polynomial of degree at most $n$, $n\ge1$, with $|P|\le1$ on $\D$, let $\delta>0$, and let $E\subset\D$ be a Borel set of positive capacity with $|P|\le e^{-\delta n}$ on $E$. Then for every $c\in(0,1)$
+\[
+\cpt\{z\in\D:|P(z)|\le e^{-c\delta n}\}\ \ge\ k\,(\cpt E)^c\min\Bigl\{1,\frac\delta{\log(1/\cpt E)}\Bigr\}^{1-c}.
+\]
+\end{corollary}
+
+The last factor is necessary here too, if the degree is not restricted; see Proposition~\ref{prop:polysharp}.
+
+There is a similar bound for the area. It follows from Proposition~\ref{prop:spread} by a covering argument. We write $|F|$ for the area of a Borel set $F\subset\C$.
+
+\begin{theorem}[area]\label{thm:area}
+There are absolute constants $k_2,C_2>0$ with the following properties. Let $(u,E,\delta)$ be an admissible triple with $|E|>0$. Then for every $c\in(0,1)$
+\[
+|A_{c\delta}|\ \ge\ k_2\,|E|^c\,\min\Bigl\{1,\frac\delta{\log(1/|E|)}\Bigr\}^{2(1-c)},
+\]
+where the minimum is $1$ if $|E|\ge1$. For fixed $c\in(0,1)$ and $\delta>0$ this order is sharp: for all sufficiently small $\eta>0$ there is an admissible triple $(u,E,\delta)$ with $|E|=\eta$ and $|A_{c\delta}|\le C_2\,\eta^c(\delta/\log(1/\eta))^{2(1-c)}$.
+\end{theorem}
+
+For the Green capacity $\capD$ of the disc, which is defined in Section~\ref{sec:green}, the ideal bound is true. No bound for the mass is needed.
+
+\begin{theorem}[Green capacity]\label{thm:green}
+Let $u$ be a subharmonic function on $\D$ with $u\le0$, let $\delta>0$, and let $E\subset\D$ be a set with $u\le-\delta$ on $E$. Then for every $c\in(0,1)$
+\[
+\capD\{z\in\D:u(z)\le-c\delta\}\ \ge\ (\capD E)^c .
+\]
+There is equality if $u=m\log|\ph_a|$ with $m>0$, $\ph_a(z)=\frac{z-a}{1-\bar az}$, $a\in\D$, and $E=\{z\in\D:u(z)\le-\delta\}$.
+\end{theorem}
+
+This is known in substance; see Remark~\ref{rem:known}. In Corollary~\ref{cor:inner} we derive from it bounds for the logarithmic capacity that hold without a bound for the mass, for sets $E$ that are not too close to the circle.
+
+\subsection{Idea of the proof, and the interval}\label{sec:idea}
+Let $K\subset E$ be compact with $\cpt K>0$, let $L=\log(1/\cpt K)$, and let $p$ be the equilibrium potential of $K$. So $p(z)=\int\log\frac1{|z-y|}\,dw(y)$ with a probability measure $w$ on $K$, and $p\le L$ on $\C$.
+
+The bound $\mu(\C)\le1$ is used only once: it gives $u(z)\le\log^+|z|$ for all $z\in\C$. So $u\le R$ on the circle $|z|=1+R$, and $p\le\log(1/R)$ there. By the maximum principle, $u\le-c\delta$ at all points of $\D$ at which $p\ge T$, where $T$ is $cL+(1-c)\log(1/R)$ plus an error term. This term is bounded if $R$ is at most of the order $\delta/L$.
+
+It remains to show that the union of $K$ and $\{z\in\D:p(z)\ge T\}$ has a capacity of at least a constant times $e^{-T}$. The measure with the potential $\min(p,T)$ is a probability measure on $K\cup\{z\in\C:p(z)\ge T\}$, and its energy is at most $T$. If $K$ is close to the circle, a part of this measure may lie outside $\D$. We move this part into $\D$: the mass at a point $z\notin\D$ is spread over a circle in $\D$ whose radius is comparable to its distance from $z$, and this distance is at most a constant times the distance from $z$ to $K$. This changes $p$ and the energy only by bounded amounts (Proposition~\ref{prop:level}).
+
+For the interval and length, the order of the best lower bound for fixed $\delta$ is $|E|^c(\log(1/|E|))^{-2(1-c)}$ \cite[Theorem~1.1]{Iv}. The first part of the proof is similar there. The power of the logarithm is different because $u$ can grow faster outside an interval: at distance $R$ from the set the best general upper bound for $u$ has the order $\sqrt R$ for the interval and the order $R$ for the disc. The second part of the proof is different, because length is not given by an energy; in \cite{Iv} a stopping time argument is used.
+
+\subsection{Earlier work}\label{sec:earlier}
+\emph{One sublevel set.} If $\mu(\C)\le1$ and $\sup_\D u=0$, then
+\begin{equation}\label{eq:CDL}
+\cpt A_t\le2e^{-t}\qquad(t>0).
+\end{equation}
+This is due to Cuyt, Driver and Lubinsky \cite[Theorem~1.1]{CDL} for polynomials and to Lubinsky \cite[Theorem~1.1]{Lub} for potentials; we recall the short proof after Lemma~\ref{lem:BW}. For several variables see \cite{Ze,GZ}. Remez-type inequalities bound the supremum of a potential in terms of the length or the area \cite{ELS,An2} or of the capacity \cite{An1} of one sublevel set.
+
+\emph{Two sublevel sets.} In pluripotential theory there is an inequality between the capacities of two sublevel sets relative to a fixed domain, due to Ko{\l}odziej \cite{Ko}; see \cite[Corollary~2.5]{BGZ} and Remark~\ref{rem:known}. It corresponds to Theorem~\ref{thm:green} and says nothing about the logarithmic capacity of sets near the circle. We found no comparison of the logarithmic capacities of two sublevel sets in the literature.
+
+The tools of this paper are classical: the Bernstein--Walsh inequality, the two-constants theorem (for its forms in terms of capacity see \cite[Section~III.9]{GM} and \cite{Ma}), Frostman's theorem and the truncation of potentials. As far as we know, the results of Sections~\ref{sec:results} and~\ref{sec:further}, except Theorem~\ref{thm:green}, are new. The first version of this paper contained Theorem~\ref{thm:green}, Corollary~\ref{cor:inner} and the functions $u_a$ of Section~\ref{sec:examples}; there the inequality \eqref{eq:main}, with a constant depending on $c$, and Corollary~\ref{cor:eps} were stated as problems.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Notation and standard facts}
+We write $D(a,r)$ and $\Dc(a,r)$ for the open and the closed disc with centre $a$ and radius $r$, $\T$ for the unit circle and $\sigma$ for the normalized arc length on $\T$. For a probability measure $\lambda$ let
+\[
+p_\lambda(z)=\int\log\frac1{|z-y|}\,d\lambda(y)=-U_\lambda(z),\qquad I(\lambda)=\int p_\lambda\,d\lambda\in(-\infty,\infty].
+\]
+So $\cpt K$ is the supremum of $e^{-I(\lambda)}$ over the probability measures $\lambda$ on $K$. We use the following facts.
+\begin{enumerate}
+\item[(F1)] \emph{Maximum principle.} Let $\Omega\subset\C$ be a bounded open set and let $s$ be subharmonic on $\Omega$. If $\limsup_{z\to\zeta,\,z\in\Omega}s(z)\le0$ for every $\zeta\in\partial\Omega$, then $s\le0$ on $\Omega$. (Apply \cite[Theorem~2.3.1]{Ra} to each component of $\Omega$.)
+\item[(F2)] \emph{Potentials.} $U_\mu$ is subharmonic on $\C$ and harmonic outside $\supp\mu$, $\frac1{2\pi}\Delta U_\mu=\mu$ in the sense of distributions, and $U_\mu(z)=\mu(\C)\log|z|+o(1)$ as $z\to\infty$ \cite[Sections~3.1 and~3.7]{Ra}.
+\item[(F3)] \emph{Frostman's theorem.} A compact set $K$ with $\cpt K>0$ carries a probability measure $w$ with $I(w)=\log(1/\cpt K)$ and $p_w\le\log(1/\cpt K)$ on $\C$ \cite[Section~3.3]{Ra}. We call $p_w$ the \emph{equilibrium potential} of $K$.
+\item[(F4)] \emph{Circle means.} The mean of $\log|z-y|$ over the circle $|z-b|=r$ is $\log\max\{r,|y-b|\}$, for all $b,y\in\C$ and $r>0$.
+\item[(F5)] \emph{Uniqueness.} Let $s_1,s_2\not\equiv\infty$ be superharmonic functions on a domain with $\Delta s_1=\Delta s_2$ in the sense of distributions. Then $s_1=s_2+h$ with a harmonic function $h$. (By Weyl's lemma this holds almost everywhere. It holds everywhere, because the value of a superharmonic function at a point is the limit of its means over small discs around this point.)
+\end{enumerate}
+
+\begin{lemma}\label{lem:energy}
+Let $B\subset\C$ be a bounded Borel set, and let $\nu$ be a probability measure with $\nu(B)=1$ and $I(\nu)<\infty$. Then $\cpt B\ge e^{-I(\nu)}$.
+\end{lemma}
+
+\begin{proof}
+Choose compact sets $F_1\subset F_2\subset\dots\subset B$ with $\nu(F_n)>0$ and $\nu(F_n)\to1$, and let $\nu_n$ be the restriction of $\nu$ to $F_n$, divided by $\nu(F_n)$. Let $b$ be a number with $\log\frac1{|z-y|}+b\ge0$ for all $z,y\in B$. By monotone convergence for the kernel $\log\frac1{|z-y|}+b$ we have $I(\nu_n)\to I(\nu)$. Since $\cpt B\ge\cpt F_n\ge e^{-I(\nu_n)}$, the claim follows.
+\end{proof}
+
+\begin{lemma}[Bernstein--Walsh inequality]\label{lem:BW}
+Let $u=U_\mu-M$ with $\mu(\C)\le1$ and $M\in\R$. Let $w$ be a probability measure on a compact set $K$, let $L\in\R$, and let $p_w\le L$ on $\C$. If $t\in\R$ and $u\le-t$ on $K$, then
+\[
+u\le-t+L-p_w\qquad\text{on }\C .
+\]
+In particular, if $u\le0$ on $\D$, then $u(z)\le\log^+|z|$ for all $z\in\C$.
+\end{lemma}
+
+\begin{proof}
+On $K$ the inequality is clear, because $L-p_w\ge0$. Let $\eta>0$ and $s=u+t-(1+\eta)(L-p_w)$, a subharmonic function on $\C\setminus K$. If $\zeta\in K$, then $\limsup_{z\to\zeta,\,z\notin K}s(z)\le u(\zeta)+t\le0$, because $u$ is upper semicontinuous and $L-p_w\ge0$. By (F2), $s(z)=(\mu(\C)-1-\eta)\log|z|+O(1)$ as $z\to\infty$, so $s<0$ outside a large disc $D(0,N)$ that contains $K$. By (F1), applied to $\Omega=D(0,N)\setminus K$, $s\le0$ on $\C\setminus K$. Let $\eta\to0$.
+
+Let $u\le0$ on $\D$ and $0<r<1$. Apply the first part to $K=\Dc(0,r)$, $t=0$, the normalized arc length $w$ on the circle $|z|=r$ and $L=\log(1/r)$. By (F4), $L-p_w(z)=\log\max\{1,|z|/r\}$. Let $r\to1$.
+\end{proof}
+
+For later use we note how \eqref{eq:CDL} follows. Let $\mu(\C)\le1$, $\sup_\D u=0$ and let $K\subset A_t$ be compact with $\cpt K>0$. Let $p$ be the equilibrium potential of $K$ and $L=\log(1/\cpt K)$. For $z\in\D$ we have $-p(z)\le\log2$, so Lemma~\ref{lem:BW} gives $0\le-t+L+\log2$, that is, $\cpt K\le2e^{-t}$.
+
+\begin{lemma}\label{lem:rho}
+Let $\delta>0$, $0<\eps\le1$ and $\rho=\rho(\delta,\eps)$.
+\begin{enumerate}
+\item[(i)] $\eps\le\rho\le\eps+\delta$.
+\item[(ii)] If $\delta\le\log(1/\eps)$, then $\dfrac\delta{2\log(1/\eps)}\le\rho\le1$.
+\item[(iii)] If $\delta$ is fixed and $\eps\to0$, then $\rho\log(1/\eps)\to\delta$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-(i) The first two implications are clear, since $\min\{\cdots\}\le1$. Assume \Qlog\ and let $\eps,\delta_0>0$, $\delta\ge\delta_0$ and $x=\cpt E$. Then $\min\{1,\delta/\log(1/x)\}\ge\min\{1,\delta_0/\log(1/x)\}$, and $\kappa(c)x^c\min\{1,\delta_0/\log(1/x)\}^{1-c}\ge x^{c+\eps}$ as soon as $x^\eps\le\kappa(c)$ and $x^\eps(\log(1/x))^{1-c}\le\kappa(c)\delta_0^{1-c}$, which holds for all sufficiently small $x$.
+(i) Put $y=\delta/\eps$ in the inequalities $\frac y{1+y}\le\log(1+y)\le y$.
 
-(ii) Let $\cpt E\le\kappa^{1/(c+\eps)}\ (\le\kappa)$. If $\cpt A_\delta\le\kappa$, then $\cpt A_{c\delta}\ge(\cpt A_\delta)^{c+\eps}\ge(\cpt E)^{c+\eps}$ because $E\subset A_\delta$. If $\cpt A_\delta>\kappa$, then $\cpt A_{c\delta}\ge\cpt A_\delta>\kappa\ge(\cpt E)^{c+\eps}$. The right-hand sides of the other four statements are nondecreasing in $\cpt E$, and $E\subset A_\delta$.
+(ii) Let $\Lambda=\log(1/\eps)\ge\delta$. Then $1+\delta e^\Lambda\le1+\Lambda e^\Lambda\le(1+\Lambda)e^\Lambda\le e^{2\Lambda}$, so $\log(1+\delta/\eps)\le2\Lambda$. On the other hand, $1+\delta e^\Lambda\ge1+\delta e^\delta\ge e^\delta$, because $e^{-\delta}\ge1-\delta$; so $\log(1+\delta/\eps)\ge\delta$.
 
-(iii) Given a triple with $\delta>\delta_0$, apply the hypothesis to $(\lambda u,E,\delta_0)$ with $\lambda=\delta_0/\delta$ (Remark~\ref{rem:elem}(c)); it has the same sets $E$ and $\{\lambda u\le-c\delta_0\}=A_{c\delta}$.
+(iii) $\log(1+\delta/\eps)=\log(1/\eps)+\log(\eps+\delta)$.
 \end{proof}
 
-\subsection*{Why the restrictions in \texorpdfstring{\Qdelta}{(Q-delta0)} are forced}
-\emph{(a) The harmonic part of $u$ must be constant.} Read literally, the hypothesis ``$u$ subharmonic in $\C$ with compactly supported Riesz measure $\mu$, $\mu(\C)\le1$'' allows $u=U_\mu+h$ with $h$ any harmonic function on $\C$. Then the disc question degenerates already for $\mu=0$:
+\section{The lower bounds}\label{sec:lower}
 
-\begin{proposition}\label{prop:literal}
-Let $c,\gamma\in(0,1)$ and $\delta>0$. For every $R\in(0,1]$ there is a real harmonic polynomial $h$ with $h<0$ on $\D$ such that $E:=\{z\in\D:h(z)\le-\delta\}$ and $A_{c\delta}=\{z\in\D:h(z)\le-c\delta\}$ satisfy
+\subsection{Superlevel sets of an equilibrium potential in the disc}
+
+\begin{lemma}[truncation]\label{lem:trunc}
+Let $w$ be a probability measure on a compact set $K$, $p=p_w$, $T\in\R$ and $S=K\cup\{z\in\C:p(z)\ge T\}$. Then $S$ is compact, and there is a probability measure $\nu$ on $S$ with $p_\nu=\min(p,T)$ on $\C$. In particular, $I(\nu)\le T$.
+\end{lemma}
+
+\begin{proof}
+Outside $K$ the function $p$ is continuous, and $p(z)\to-\infty$ as $z\to\infty$. So $S$ is bounded, and its complement $\{z\notin K:p(z)<T\}$ is open. Hence $S$ is compact.
+
+The function $q=\min(p,T)$ is superharmonic on $\C$, and on $\C\setminus S$ it is equal to the harmonic function $p$. Therefore $\nu=-\frac1{2\pi}\Delta q$ is a measure on $S$. By (F2) and (F5), $q=h-U_\nu$ with a harmonic function $h$ on $\C$. As $z\to\infty$, (F2) gives $q(z)=p(z)=-\log|z|+o(1)$ and $U_\nu(z)=\nu(\C)\log|z|+o(1)$, so
 \[
-R/2\le\cpt E\le2R,\qquad \cpt A_{c\delta}\le2R/c .
+h(z)=(\nu(\C)-1)\log|z|+o(1).
 \]
-In particular $\cpt A_{c\delta}/(\cpt E)^\gamma\le2^{1+\gamma}c^{-1}R^{1-\gamma}\to0$ as $R\to0$, with $\delta$ fixed.
+The mean of $h$ over the circle $|z|=N$ is $h(0)$ for every $N$. So $\nu(\C)=1$. Then $h(z)\to0$ as $z\to\infty$, and $h\equiv0$ by the maximum principle. Hence $p_\nu=q$, and $I(\nu)=\int\min(p,T)\,d\nu\le T$.
+\end{proof}
+
+\begin{lemma}[moving mass into the disc]\label{lem:move}
+Let $K\subset\D$ be compact and $d=\min\{\frac12,1-\max_{y\in K}|y|\}$. For $1\le|z|<\frac32$ let
+\[
+h=|z|-1+d,\qquad b=(1-h)\frac z{|z|},
+\]
+and let $\tau_z$ be the normalized arc length on the circle $C_z=\{z':|z'-b|=h/2\}$. Then $C_z\subset\D$, and
+\begin{enumerate}
+\item[(i)] $|z'-y|\le\frac72|z-y|$ for all $z'\in C_z$ and $y\in K$;
+\item[(ii)] $\displaystyle\int\log\frac1{|z'-y|}\,d\tau_z(z')\le\log5+\log\frac1{|z-y|}$ for all $y\in\C$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We have $0<d\le h<\frac12+d\le1$. So $|b|=1-h$, and $|z'|\le1-\frac h2<1$ for $z'\in C_z$. The points $z$ and $b$ lie on the same ray from $0$, so $|z-b|=|z|-1+h=2h-d\le2h$.
+
+(i) For $y\in K$ we have $|y|\le1-d$, hence $|z-y|\ge|z|-1+d=h$, and $|z'-y|\le|z'-b|+|b-z|+|z-y|\le\frac52h+|z-y|\le\frac72|z-y|$.
+
+(ii) By (F4) the left side is $-\log\max\{\frac h2,|b-y|\}$, and $|z-y|\le|z-b|+|b-y|\le4\cdot\frac h2+|b-y|\le5\max\{\frac h2,|b-y|\}$.
+\end{proof}
+
+\begin{proposition}\label{prop:level}
+Let $k_0=\frac2{175}$. Let $K\subset\D$ be a compact set with $\cpt K>0$, let $p$ be its equilibrium potential, and let $T\ge\log2$. If $B\subset\D$ is a Borel set with $K\subset B$ and $\{z\in\D:p(z)\ge T\}\subset B$, then $\cpt B\ge k_0e^{-T}$.
 \end{proposition}
 
 \begin{proof}
-Let $\eps=R/2$, $H=2\delta R$ and $g(z)=H\,\mathrm{Re}\frac1{1+\eps-z}$. Since $\mathrm{Re}(1+\eps-z)>0$ for $|z|\le1$, $g>0$ on $\overline\D$. For $s>0$ and $w=1+\eps-z\ne0$ we have $\mathrm{Re}\frac1w\ge\frac sH$ if and only if $|w|^2\le\frac Hs\mathrm{Re}\,w$, that is, $|w-\frac H{2s}|\le\frac H{2s}$. Hence
+Let $T'=T+\log\frac72$, and let $S=K\cup\{z\in\C:p(z)\ge T'\}$ and $\nu$ be as in Lemma~\ref{lem:trunc}, with $T'$ in place of $T$. If $|z|\ge\frac32$, then $|z-y|>\frac12$ for all $y\in K$, so $p(z)<\log2<T'$. Hence $S\subset D(0,\frac32)$. For $z\in S\cap\D$ let $\tau_z$ be the unit mass at $z$, and for $z\in S\setminus\D$ let $\tau_z$ be the measure of Lemma~\ref{lem:move}. Then
+\begin{equation}\label{eq:tauB}
+\tau_z(B)=1\qquad\text{for every }z\in S.
+\end{equation}
+This is clear for $z\in S\cap\D$, since then $z\in K$ or $p(z)\ge T'>T$. Let $z\in S\setminus\D$ and $z'\in C_z$. Since $z\notin K$, we have $p(z)\ge T'$, and Lemma~\ref{lem:move}(i) gives $p(z')\ge p(z)-\log\frac72\ge T$. As $z'\in\D$, we get $z'\in B$.
+
+Let $\nu'=\int\tau_z\,d\nu(z)$. (The map $z\mapsto\tau_z$ is weakly continuous on $S\cap\D$ and on $S\setminus\D$, so $z\mapsto\tau_z(A)$ is a Borel function for every Borel set $A$.) This is a probability measure on a bounded set, and $\nu'(B)=1$ by \eqref{eq:tauB}. By Lemma~\ref{lem:move}(ii),
 \[
-\{z\in\overline\D:g(z)\ge s\}=\overline\D\cap\overline D\bigl(1+\eps-\tfrac{\delta R}{s},\tfrac{\delta R}{s}\bigr).
+p_{\nu'}(y)=\iint\log\frac1{|z'-y|}\,d\tau_z(z')\,d\nu(z)\le\log5+p_\nu(y)\qquad(y\in\C).
 \]
-The Taylor series $\sum_{k\ge0}z^k(1+\eps)^{-k-1}$ of $\frac1{1+\eps-z}$ converges uniformly on $\overline\D$, so there is a polynomial $q$ with $|H\,\mathrm{Re}\,q-g|\le\eta':=c\delta/4$ on $\overline\D$. Put $h=-H\,\mathrm{Re}\,q-\eta'$. Then $-g-2\eta'\le h\le-g<0$ on $\D$, so
+We use this twice, together with the symmetry of the kernel:
 \[
-\{z\in\D:g\ge t\}\subset\{z\in\D:h\le-t\}\subset\{z\in\D:g\ge t-2\eta'\}\qquad(t>2\eta').
+I(\nu')=\int p_{\nu'}\,d\nu'\le\log5+\int p_\nu\,d\nu'=\log5+\int p_{\nu'}\,d\nu\le2\log5+I(\nu)\le2\log5+T' .
 \]
-For $t=\delta$ the left-hand set contains $\overline D(1-\frac R2,\frac R2)\setminus\{1\}$ (the disc above with $s=\delta$ has centre $1-\frac R2$ and radius $R$), whose inner capacity is $R/2$; and since $\delta-2\eta'\ge\delta/2$, the right-hand set lies in a disc of radius $\delta R/(\delta/2)=2R$. For $t=c\delta$ the right-hand set is $\{g\ge c\delta/2\}\cap\D$, which lies in a disc of radius $2R/c$.
+By Lemma~\ref{lem:energy}, $\cpt B\ge\frac1{25}e^{-T'}=k_0e^{-T}$.
 \end{proof}
 
-So under the literal reading no exponent below $1$ is possible, even for fixed $\delta$ and small $\cpt E$. The source excludes this reading twice: the question is posed for ``the logarithmic potentials of probability measures'', and the ``atomization of the Riesz measure $\mu$'' turns $u$ into $\frac1n\log|P|+\mathrm{const}$ only if $u-U_\mu$ is constant. This is why Definition~\ref{def:A} takes $u=U_\mu-M$. (Requiring $\mu(\C)=1$ instead of $\mu(\C)\le1$ would change little: adding mass $1-\mu(\C)$ at a point $\zeta_0$ with $|\zeta_0|=\rho>1$ and subtracting $(1-\mu(\C))\log\rho$ changes $u$ on $\overline\D$ by at most $(1-\mu(\C))\log\frac{\rho}{\rho-1}$, which tends to $0$ as $\rho\to\infty$.)
+\subsection{An inequality with a free parameter}
 
-\emph{(b) The mass bound and the lower bound for $\delta$.} By Remark~\ref{rem:elem}(c), the sets $E$ and $A_{c\delta}$ do not change if $u$ and $\delta$ are multiplied by the same factor $\lambda\le1$, which also multiplies the mass by $\lambda$; so small $\delta$ corresponds to a large mass relative to $\delta$. Proposition~\ref{prop:C}(i) below shows that within $\cA$ no exponent $\gamma<1$ is possible uniformly in $\delta$, even for small $\cpt E$. So every power bound with an exponent below $1$ must depend on a lower bound for $\delta$. Without the mass bound, the scaling of Remark~\ref{rem:elem}(c) would be allowed for all $\lambda>0$, any dependence on $\delta$ would disappear, and again only the trivial exponent $1$ would survive. By Lemma~\ref{lem:relations}(iii), \Qdelta\ for a given $\delta_0$ is a statement about the single level $\delta_0$. This matches the comparison lemma of \cite{BNS}, whose smallness threshold depends on $\delta_0$.
-
-\emph{(c) Which capacity.} Logarithmic capacity is, like length, an absolute size, invariant under rigid motions but not under M\"obius maps of $\D$, and it is the default meaning of capacity for logarithmic potentials. With the M\"obius-invariant Green capacity, the ideal bound holds for every subharmonic $u\le0$ (Theorem~\ref{thm:A}), without the mass bound; but the normalization $\mu(\C)\le1$ is not M\"obius invariant (by Lemma~\ref{lem:C0} and Lemma~\ref{lem:minmass}, the function $m\log|\varphi_a|$ needs mass $m\frac{1+|a|}{1-|a|}$), which is a further reason to pair it with logarithmic capacity. As in the source, the sublevel sets are measured inside the domain: $A_t\subset\D$, just as the source considers $\{x\in[0,1]:u(x)\le-c\delta\}$.
-
-We conclude that \Qdelta\ is a faithful precise form of the disc question; \Qideal, \Qkappa\ and \Qunif\ are natural stronger readings, and all three are false; \Qlog\ is a strengthening proposed here.
-
-\section{Green capacity: Theorem A}\label{sec:A}
-
-\begin{thmL}{A}\label{thm:A}
-Let $u$ be subharmonic on $\D$ with $u\le0$ on $\D$, let $\delta>0$, and let $E\subset\D$ be a set with $u\le-\delta$ on $E$. Then for every $c\in(0,1)$
-\[
-\capD(A_{c\delta})\ge(\capD E)^c,\qquad\text{equivalently}\qquad V_\D(A_{c\delta})\le c\,V_\D(E).
-\]
-Equality holds for $u=m\log|\varphi_a|$ \textup{(}$m>0$, $a\in\D$\textup{)} and $E=A_\delta$.
-\end{thmL}
-
-No mass bound and no information on $u$ outside $\D$ is used. For $u=m\log|\varphi_a|$ and a set $E\subset A_\delta$ with $\capD E<\capD A_\delta$ the inequality is strict, so the equality statement needs $E=A_\delta$ (or $\capD E=\capD A_\delta$). If $u\equiv-\infty$, then $A_{c\delta}=\D$ and there is nothing to prove; similarly if $\capD E=0$.
-
-Fix a compact set $K\subset E$ with $V:=V_\D(K)<\infty$, and let $\lambda$ be the measure of (F3) for $K$ and $p=G\lambda$, so that $p\le V$ on $\D$. By (F2), $p$ is lower semicontinuous on $\D$, harmonic (hence continuous) on $\D\setminus K$, and $p(z)\to0$ uniformly as $|z|\to1$.
-
-\begin{lemma}[two-constants comparison]\label{lem:twoconst}
-$u\le-\frac\delta Vp$ on $\D$.
+\begin{lemma}[two constants]\label{lem:two}
+Let $(u,E,\delta)$ be an admissible triple. Let $K\subset E$ be a compact set with $\cpt K>0$, let $p$ be its equilibrium potential and $L=\log(1/\cpt K)$. Let $R>0$ and $\ell=\log(1/R)<L$. Then
+\begin{equation}\label{eq:two}
+u\le R-\delta+\delta\,\frac{L-p}{L-\ell}\qquad\text{on }D(0,1+R).
+\end{equation}
+Consequently, if $0<c<1$ and $c'=c+R/\delta$, then $u(z)\le-c\delta$ at every point $z\in\D$ with $p(z)\ge c'L+(1-c')\ell$.
 \end{lemma}
 
 \begin{proof}
-On $K$ we have $u\le-\delta\le-\frac\delta Vp$ because $p\le V$. Let $\Omega$ be a component of the open set $\D\setminus K$; then $\partial\Omega\subset K\cup\T$, and $s:=u+\frac\delta Vp$ is subharmonic on $\Omega$. If $\zeta\in K$, then $\limsup_{z\to\zeta}s(z)\le u(\zeta)+\frac\delta V\sup_\D p\le-\delta+\delta=0$ by the upper semicontinuity of $u$. If $\zeta\in\T$, then $\limsup_{z\to\zeta}s(z)\le0$ because $u\le0$ on $\D$ and $p(z)\to0$. By (F1), $s\le0$ on $\Omega$.
+Let $g=(L-p)/(L-\ell)$. By (F3), $g\ge0$ on $\C$, and $g$ is harmonic outside $K$. On $K$ the inequality \eqref{eq:two} holds, because $u\le-\delta$ there. On the bounded open set $\Omega=D(0,1+R)\setminus K$ let $s=u-R+\delta-\delta g$, a subharmonic function. If $\zeta\in K$, then
+\[
+\limsup_{z\to\zeta,\,z\in\Omega}s(z)\le u(\zeta)-R+\delta\le-R<0 .
+\]
+If $|\zeta|=1+R$, then $|\zeta-y|>R$ for all $y\in K$, so $p(\zeta)\le\ell$ and $g(\zeta)\ge1$. By Lemma~\ref{lem:BW}, $u(\zeta)\le\log(1+R)\le R$. Since $u$ is upper semicontinuous and $g$ is continuous at $\zeta$, $\limsup_{z\to\zeta}s(z)\le R-R+\delta-\delta=0$. By (F1), $s\le0$ on $\Omega$. This is \eqref{eq:two}.
+
+If $p(z)\ge c'L+(1-c')\ell$, then $L-p(z)\le(1-c')(L-\ell)$, and \eqref{eq:two} gives $u(z)\le R-\delta+(1-c')\delta=R-c'\delta=-c\delta$.
 \end{proof}
 
-\begin{lemma}[superlevel sets of $p$]\label{lem:superlevel}
-For $t>0$ let $F_t=K\cup\{z\in\D:p(z)\ge t\}$.
+\begin{proposition}\label{prop:param}
+Let $(u,E,\delta)$ be an admissible triple, $0<c<1$, $0<R\le\min\{\frac12,(1-c)\delta\}$ and $c'=c+R/\delta$. Then
+\begin{equation}\label{eq:param}
+\log\frac1{\cpt A_{c\delta}}\ \le\ c'\log\frac1{\cpt E}+(1-c')\log\frac1R+\log\frac1{k_0}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $\ell=\log(1/R)\ge\log2$. Note that $c'\le1$. Let $K\subset E$ be compact with $\cpt K>0$, let $p$ be its equilibrium potential, $L=\log(1/\cpt K)$ and $T=c'L+(1-c')\ell$. We claim that
+\begin{equation}\label{eq:claimT}
+\log\frac1{\cpt A_{c\delta}}\le T+\log\frac1{k_0}.
+\end{equation}
+If $L\le\ell$, then $L\le T$, and $\cpt A_{c\delta}\ge\cpt K=e^{-L}\ge e^{-T}$ by \eqref{eq:trivial}. Let $L>\ell$. Then $T\ge\ell\ge\log2$. By Lemma~\ref{lem:two}, $\{z\in\D:p(z)\ge T\}\subset A_{c\delta}$, and $K\subset E\subset A_{c\delta}$. So Proposition~\ref{prop:level} with $B=A_{c\delta}$ gives \eqref{eq:claimT}. Since $c'$ and $\ell$ do not depend on $K$, we may let $\cpt K$ tend to $\cpt E$.
+\end{proof}
+
+\begin{remark}\label{rem:uses}
+The measure $\mu$ enters the proof of Proposition~\ref{prop:param} only through the inequality $u(z)\le\log^+|z|$ for $|z|\le\frac32$. So this proposition, and with it Theorems~\ref{thm:main} and~\ref{thm:order}(a), hold for all functions $u$ that are subharmonic in a neighbourhood of $\Dc(0,\frac32)$ and satisfy this inequality.
+\end{remark}
+
+\subsection{Proofs of the lower bounds}
+
+\begin{proof}[Proof of Theorem~\ref{thm:order}(a)]
+Let $\eps=\cpt E$, $\Lambda=\log(1/\eps)$, $0<\delta\le\Lambda$, $\rho=\rho(\delta,\eps)$ and $y=\delta/\eps$. By Lemma~\ref{lem:rho}(ii), $\rho\le1$.
+
+\emph{Case $\log(1+y)\le1$.} By Lemma~\ref{lem:rho}(i), $\rho\le\eps(1+y)\le e\eps$. So \eqref{eq:trivial} gives $\cpt A_{c\delta}\ge\eps=\eps^c\eps^{1-c}\ge e^{-1}\eps^c\rho^{1-c}$.
+
+\emph{Case $\log(1+y)>1$.} Now $\rho<\delta$. Let $R=\frac{1-c}2\rho$. Then $R\le\frac12$ and $R\le(1-c)\delta$, and we can use Proposition~\ref{prop:param}. The sum of the first two terms on the right side of \eqref{eq:param} is
+\begin{equation}\label{eq:sum}
+c\Lambda+(1-c)\log\frac1R+\frac R\delta\Bigl(\Lambda-\log\frac1R\Bigr).
+\end{equation}
+By Lemma~\ref{lem:rho}(i), $\Lambda-\log\frac1R=\log\frac R\eps\le\log\frac\rho\eps\le\log(1+y)=\frac\delta\rho$, so the last term in \eqref{eq:sum} is at most $\frac R\rho\le\frac12$. Moreover, $(1-c)\log\frac1R=(1-c)\log\frac1\rho+(1-c)\log\frac2{1-c}$, and $x\log\frac2x\le\frac2e<1$ for $0<x\le1$. Hence
+\begin{equation}\label{eq:sum2}
+c'\Lambda+(1-c')\log\frac1R\le c\Lambda+(1-c)\log\frac1\rho+\frac32 ,
+\end{equation}
+and \eqref{eq:param} gives $\cpt A_{c\delta}\ge k_0e^{-3/2}\eps^c\rho^{1-c}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $\eps=\cpt E$ and $\Lambda=\log(1/\eps)$. Let $k$ be the constant of Theorem~\ref{thm:order}(a); we may assume that $k\le1$. If $\Lambda=0$, then $\cpt A_{c\delta}\ge\cpt E=1$. If $0<\delta\le\Lambda$, then $\rho(\delta,\eps)\ge\frac\delta{2\Lambda}$ by Lemma~\ref{lem:rho}(ii), and Theorem~\ref{thm:order}(a) gives \eqref{eq:main} with the constant $k/2$.
+
+Let $\delta>\Lambda>0$ and $\lambda=\Lambda/\delta<1$. Then $(\lambda u,E,\Lambda)$ is an admissible triple, and $\{\lambda u\le-c\Lambda\}=\{u\le-c\delta\}$. By the case already proved, $\cpt A_{c\delta}\ge\frac k2\eps^c$. This is \eqref{eq:main} for $\delta>\Lambda$, with the same constant.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:eps}]
+Let $\Lambda=\log(1/\cpt E)$ and $\delta\ge\delta_0$. The last factor in \eqref{eq:main} is at least $\min\{1,\delta_0/\Lambda\}$. If $\Lambda$ is sufficiently large in terms of $\eps$ and $\delta_0$, then $k\min\{1,\delta_0/\Lambda\}\ge e^{-\eps\Lambda}=(\cpt E)^\eps$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:large}]
+Let $K\subset E$ be compact with $\cpt K>0$, let $p$ be its equilibrium potential and $L=\log(1/\cpt K)$. By Lemma~\ref{lem:BW} with $t=\delta$, $u\le-\delta+L-p$ on $\C$. So $u(z)\le-c\delta$ if $p(z)\ge L-(1-c)\delta$. Let $T=\max\{\log2,L-(1-c)\delta\}$. Proposition~\ref{prop:level} with $B=A_{c\delta}$ gives
+\[
+\cpt A_{c\delta}\ge k_0e^{-T}=k_0\min\bigl\{\tfrac12,e^{(1-c)\delta}\cpt K\bigr\}\ge\tfrac{k_0}2\min\bigl\{1,e^{(1-c)\delta}\cpt K\bigr\}.
+\]
+Let $\cpt K$ tend to $\cpt E$.
+
+Conversely, let $0<\eps<1$ and $\delta\ge\Lambda=\log(1/\eps)$. Let $u(z)=\log|z|-(\delta-\Lambda)$ and $E=\Dc(0,\eps)$. Then $u\le0$ on $\D$ and $u\le-\delta$ on $E$, so $(u,E,\delta)$ is an admissible triple. The set $A_{c\delta}$ consists of the points $z\in\D$ with $\log|z|\le(1-c)\delta-\Lambda$, so its capacity is $\min\{1,e^{(1-c)\delta}\eps\}$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:spread}]
+We take $k_1=\frac1{40}$. Let $\eps=\cpt E$ and $\Lambda=\log(1/\eps)$. Since $E\subset D(z_0,r)$, we have $\eps\le r\le k_1$, so $\Lambda>0$. If $\delta>\Lambda$, we replace $(u,E,\delta)$ by $(\frac\Lambda\delta u,E,\Lambda)$; neither the hypothesis nor the claim changes. So let $\delta\le\Lambda$ and $\rho=\rho(\delta,\eps)$. By Lemma~\ref{lem:rho}(ii), $\frac\delta\Lambda\le2\rho$, hence $r\le2k_1\eps^c\rho^{1-c}$.
+
+If $\log(1+\delta/\eps)\le1$, then $\rho\le e\eps$ as in the proof of Theorem~\ref{thm:order}(a), so $r\le2ek_1\eps\le2ek_1r<r$, a contradiction. So $\log(1+\delta/\eps)>1$. Let $R=\frac{1-c}2\rho$, $\ell=\log(1/R)$ and $c'=c+R/\delta$. By \eqref{eq:sum2},
+\[
+c'\Lambda+(1-c')\ell\le c\Lambda+(1-c)\log\frac1\rho+\frac32\le\log\frac{2k_1}r+\frac32<\log\frac1{2r},
+\]
+because $4k_1e^{3/2}<1$. So there is a compact set $K\subset E$ with $\cpt K>0$ such that $T=c'L+(1-c')\ell$ is smaller than $\log\frac1{2r}$, where $L=\log(1/\cpt K)$. As $K\subset D(z_0,r)$, we have $L\ge\log\frac1r>\log\frac1{2r}>T$, so $(1-c')(L-\ell)=L-T>0$. Since $c'\le1$, this gives $\ell<L$. Let $p$ be the equilibrium potential of $K$. If $z\in\D\cap D(z_0,r)$, then $|z-y|<2r$ for all $y\in K$, so $p(z)>\log\frac1{2r}>T$, and $u(z)\le-c\delta$ by Lemma~\ref{lem:two}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:area}]
+For $0<s\le1$ let
+\[
+f(s)=s^c\min\Bigl\{1,\frac\delta{\log(e^2/s)}\Bigr\}^{2(1-c)} .
+\]
+This function is nondecreasing, and $f\le1$. The quotient $f(s)/s$ is nonincreasing and tends to $\infty$ as $s\to0$, because it is the power $2(1-c)$ of $\min\{s^{-1/2},\delta s^{-1/2}/\log(e^2/s)\}$, and $s^{1/2}\log(e^2/s)$ is nondecreasing on $(0,1]$ and tends to $0$ as $s\to0$. Hence, for finitely or countably many numbers $s_i\in(0,1]$ and for $0<s\le1$,
+\begin{equation}\label{eq:subadd}
+\sum_if(s_i)\ge f(s)\qquad\text{if }\sum_is_i\ge s .
+\end{equation}
+This is clear if $s_i\ge s$ for some $i$. Otherwise $f(s_i)\ge\frac{s_i}sf(s)$ for all $i$.
+
+For a Borel set $F\subset\D$ let $\alpha(F)=|F|/\pi\in[0,1]$. If $\alpha(F)>0$, then $\cpt F\ge\alpha(F)^{1/2}$ \cite[Theorem~5.3.5]{Ra}. The bound for $r$ in Proposition~\ref{prop:spread} is a nondecreasing function of $\cpt E$, and $\log(1/s^{1/2})\le\log(e^2/s)$ for $0<s\le1$. So this proposition contains the following statement: if $F\subset E$ is a Borel set with $\alpha(F)>0$, $F\subset D(z_0,r)$ and $r\le k_1f(\alpha(F))^{1/2}$, then $u\le-c\delta$ on $\D\cap D(z_0,r)$.
+
+Let $E'$ be the set of all points of $E$ that are density points of $E$. Then $|E\setminus E'|=0$. For $x\in E'$ let $r(x)$ be the supremum of the numbers $r>0$ with $\alpha(E\cap D(x,r))>0$ and $r\le k_1f(\alpha(E\cap D(x,r)))^{1/2}$. All small $r>0$ have this property, because $\alpha(E\cap D(x,r))\ge\frac{r^2}2$ for small $r$ and $f(\frac{r^2}2)/r^2\to\infty$ as $r\to0$. So $0<r(x)\le k_1$. By the statement above, $u\le-c\delta$ on $\D\cap D(x,r(x))$.
+
+By Vitali's covering lemma there are finitely or countably many points $x_i\in E'$ such that, with $r_i=r(x_i)$, the discs $D(x_i,r_i)$ are disjoint and the discs $D(x_i,5r_i)$ cover $E'$. Let $s_i=\alpha(E\cap D(x_i,5r_i))$. Then $s_i>0$ and $\sum_is_i\ge\alpha(E)$. Since $5r_i>r(x_i)$, we have $25r_i^2>k_1^2f(s_i)$. The set $\D\cap D(x_i,r_i)$ contains a disc of radius $r_i/2$. By \eqref{eq:subadd},
+\[
+|A_{c\delta}|\ge\sum_i|\D\cap D(x_i,r_i)|\ge\frac\pi4\sum_ir_i^2\ge\frac{\pi k_1^2}{100}\sum_if(s_i)\ge\frac{\pi k_1^2}{100}\,f(\alpha(E)) .
+\]
+If $|E|\le e^{-1}$, then $\log(e^2/\alpha(E))=\log(1/|E|)+2+\log\pi\le5\log(1/|E|)$, so
+\[
+f(\alpha(E))\ge\frac1{25\pi}\,|E|^c\min\Bigl\{1,\frac\delta{\log(1/|E|)}\Bigr\}^{2(1-c)} .
+\]
+If $|E|>e^{-1}$, then the trivial bound $|A_{c\delta}|\ge|E|\ge e^{-1}|E|^c$ is sufficient. This proves the lower bound.
+
+For the second statement we use Theorem~\ref{thm:order}(b), which is proved in the next section. In its proof the sets $E$ and $A_{c\delta}$ are discs. So $|E|=\pi\eps^2$, and if $\eps$ is small, then $|A_{c\delta}|\le\pi C^2\eps^{2c}\rho(\delta,\eps)^{2(1-c)}$ and $\rho(\delta,\eps)\le\frac{2\delta}{\log(1/\eps)}\le\frac{4\delta}{\log(1/|E|)}$ by Lemma~\ref{lem:rho}(iii). Hence we can take $C_2=16\pi C^2$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:poly}]
+Let $\zeta_1,\dots,\zeta_j$, $j\le n$, be the zeros of $P$, counted with multiplicity, and let $b\ne0$ be its leading coefficient. Then $\frac1n\log|P|=U_\mu-M$, where $\mu=\frac1n\sum_i\delta_{\zeta_i}$ has mass $j/n\le1$ and $M=-\frac1n\log|b|$. Apply Theorem~\ref{thm:main}.
+\end{proof}
+
+\section{The examples}\label{sec:examples}
+
+For $0\le a<1$ let
+\[
+m=\frac{1-a}{1+a}\in(0,1],\qquad \ph_a(z)=\frac{z-a}{1-az},\qquad P_a(\zeta)=\frac{1-a^2}{|\zeta-a|^2}\quad(\zeta\in\T).
+\]
+The Poisson kernel $P_a$ satisfies $P_a\le\frac{1-a^2}{(1-a)^2}=\frac1m$. So
+\[
+\mu_a=m\,\delta_a+(1-mP_a)\,\sigma
+\]
+is a positive measure ($\delta_a$ is the unit mass at $a$). Its total mass is $m+1-m=1$.
+
+\begin{lemma}\label{lem:moebius}
 \begin{enumerate}
-\item[(i)] $F_t$ is a compact subset of $\D$, and $V_\D(F_t)\le t$.
-\item[(ii)] If $K\subset\overline D(0,r)$ with $0<r<1$ and $0<t\le V$, then $F_t\subset\overline D(0,r^{t/V})$.
+\item[(i)] $U_{\mu_a}=m\log|\ph_a|$ on $\D$.
+\item[(ii)] For $0<r<1$ the set $\{z\in\D:|\ph_a(z)|\le r\}$ is a closed disc of radius $\dfrac{r(1-a^2)}{1-r^2a^2}$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-(i) Since $p\to0$ uniformly at $\T$, there is $r_0<1$ with $K\subset D(0,r_0)$ and $p<t$ on $\{r_0\le|z|<1\}$; so $F_t\subset D(0,r_0)$. If $z_n\in F_t$ and $z_n\to z$, then $z\in\D$, and either $z\in K$, or $z\notin K$ and $z_n\notin K$ for large $n$, in which case $p(z)=\lim p(z_n)\ge t$ by continuity of $p$ on $\D\setminus K$. Hence $F_t$ is compact.
+(i) Let $z\in\D$. Then $\int\log|z-\zeta|\,d\sigma(\zeta)=0$ by (F4). For $\zeta\in\T$ we have $|z-\zeta|=|1-\bar z\zeta|$, and $\zeta\mapsto\log|1-\bar z\zeta|$ is harmonic in a neighbourhood of $\overline\D$. So its Poisson integral at the point $a$ is $\int\log|z-\zeta|\,P_a(\zeta)\,d\sigma(\zeta)=\log|1-\bar za|=\log|1-az|$. Therefore $U_{\mu_a}(z)=m\log|z-a|-m\log|1-az|$.
 
-The function $p_t=\min(p,t)$ is superharmonic and nonnegative on $\D$. It is constant on the open set $O_1=\{p>t\}$ (open because $p$ is lower semicontinuous) and harmonic on the open set $O_2=(\D\setminus K)\cap\{p<t\}$. A point of $\D$ outside $O_1\cup O_2$ satisfies $p\le t$ and lies in $K$ or satisfies $p\ge t$, so it lies in $F_t$. Hence the Riesz measure $\nu_t$ of $p_t$ is supported in the compact set $F_t$. Since $p_t(z)\to0$ as $|z|\to1$, Lemma~\ref{lem:riesz} gives $p_t=G\nu_t$. For $r_0<r<1$ we have $p_t=p$ on $\{|z|=r\}$, and both $\nu_t$ and $\lambda$ are supported in $D(0,r_0)$; by Lemma~\ref{lem:means}, $\nu_t(\D)\log\frac1r=\lambda(\D)\log\frac1r$, so $\nu_t$ is a probability measure on $F_t$. Finally $I_G(\nu_t)=\int p_t\dd\nu_t\le t$, so $V_\D(F_t)\le t$.
-
-(ii) On the annulus $\Omega=\{r<|z|<1\}$ the functions $p$ and $h(z)=V\log\frac1{|z|}/\log\frac1r$ are harmonic. At points of $\{|\zeta|=r\}$ we have $\limsup_{z\to\zeta}(p-h)(z)\le V-V=0$ (as $p\le V$), and at points of $\T$ both functions tend to $0$. By (F1), $p\le h$ on $\Omega$. If $r^{t/V}<|z|<1$, then $h(z)<t$, so $p(z)<t$. Since $K\subset\overline D(0,r)\subset\overline D(0,r^{t/V})$, the claim follows.
+(ii) The set is the image of $\Dc(0,r)$ under the M\"obius transformation $y\mapsto\frac{y+a}{1+ay}$, which maps $\D$ onto $\D$. So it is a closed disc in $\D$. It is symmetric about the real axis and meets it in the interval from $\frac{a-r}{1-ar}$ to $\frac{a+r}{1+ar}$. Half the length of this interval is $\frac{r(1-a^2)}{1-r^2a^2}$.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:A}]
-By Lemma~\ref{lem:twoconst}, $\{z\in\D:p(z)\ge cV\}\subset A_{c\delta}$, and $K\subset E\subset A_\delta\subset A_{c\delta}$. Hence $F_{cV}\subset A_{c\delta}$, and by Lemma~\ref{lem:superlevel}(i),
-\[
-\capD(A_{c\delta})\ge\capD(F_{cV})\ge e^{-cV}=(\capD K)^c .
-\]
-Taking the supremum over compact $K\subset E$ with $V_\D(K)<\infty$ proves the inequality.
-
-For $u=m\log|\varphi_a|=-mG(\cdot,a)$ we have $u<0$ on $\D$ and $A_t=\Delta(a,e^{-t/m})$. By Lemma~\ref{lem:pseudo}(iii), $\capD A_\delta=e^{-\delta/m}$ and $\capD A_{c\delta}=e^{-c\delta/m}=(\capD A_\delta)^c$.
-\end{proof}
-
-\begin{remark}\label{rem:Alit}
-Applied to all pairs of levels, Theorem~\ref{thm:A} says that $t\mapsto t/V_\D(A_t)$, that is, $t$ times the condenser capacity of $A_t$, is nonincreasing on $(0,\infty)$. An inequality of the same type is known in pluripotential theory: for a bounded hyperconvex domain $\Omega\subset\C^n$, a function $\varphi$ in Cegrell's class $\mathcal F(\Omega)$ and $s,t>0$,
-\[
-t^n\,\mathrm{Cap}_\Omega(\{\varphi<-s-t\})\le s^n\,\mathrm{Cap}_\Omega(\{\varphi<-s\}),
-\]
-where $\mathrm{Cap}_\Omega$ is the Bedford--Taylor capacity \cite[Corollary~2.5, inequality (2.1)]{BGZ}; for test functions it is due to Ko{\l}odziej \cite{Ko}. In dimension one $\mathrm{Cap}_\D$ is the condenser capacity (up to the normalization of $dd^c$), and with $s=c\delta$, $t=(1-c)\delta$ the inequality says that the condenser capacity of $\{\varphi<-c\delta\}$ is at least $\frac{1-c}c$ times that of $\{\varphi<-\delta\}$; Theorem~\ref{thm:A} gives the factor $\frac1c$, for all subharmonic $u\le0$. Theorem~\ref{thm:A} rests on two classical facts: the two-constants comparison of Lemma~\ref{lem:twoconst}, and the behaviour of the equilibrium potential on its own superlevel sets (the ``series rule'' for condensers, Lemma~\ref{lem:superlevel}). We therefore regard Theorem~\ref{thm:A} as known in substance, although we did not find it in print in this form. It settles the variant \QG\ completely, but not the question \Qdelta: it ignores the mass bound and gives nothing in logarithmic capacity near $\T$, where Proposition~\ref{prop:C} shows a genuine loss.
-\end{remark}
-
-\section{Logarithmic capacity away from the circle: Theorem B}\label{sec:B}
-
-\begin{lemma}\label{lem:kernel}
-Let $C\subset\D$ be compact, $\sigma_C=\sup_{z,w\in C}|1-\bar wz|$ and $\rho_C=\max_{z\in C}|z|$. Then
-\[
-\frac{\cpt C}{\sigma_C}\le\capD C\le\frac{\cpt C}{1-\rho_C^2}.
-\]
-\end{lemma}
-
-\begin{proof}
-For $z,w\in C$ we have $1-\rho_C^2\le1-|z||w|\le|1-\bar wz|\le\sigma_C$, so $\log\frac1{|z-w|}+\log(1-\rho_C^2)\le G(z,w)\le\log\frac1{|z-w|}+\log\sigma_C$. Integrating against $\lambda\otimes\lambda$ and taking the infimum over probability measures $\lambda$ on $C$ gives $V(C)+\log(1-\rho_C^2)\le V_\D(C)\le V(C)+\log\sigma_C$.
-\end{proof}
-
-\begin{thmL}{B}\label{thm:B}
-Let $u$ be subharmonic on $\D$ with $u\le0$ on $\D$, let $\delta>0$, and let $E\subset\overline D(0,r)$, $0<r<1$, be a set with $u\le-\delta$ on $E$. Put $\sigma_E=\sup_{z,w\in E}|1-\bar wz|\ (\le1+r^2\le 2)$. Then for every $c\in(0,1)$
-\[
-\cpt A_{c\delta}\ \ge\ (1-r^{2c})\,\sigma_E^{-c}\,(\cpt E)^c\ \ge\ 2^{-c}(1-r^{2c})(\cpt E)^c .
-\]
-\end{thmL}
-
-\begin{proof}
-Let $K\subset E$ be compact with $\cpt K>0$. By Lemma~\ref{lem:kernel}, $\capD K\ge\cpt K/\sigma_K>0$, so $V=V_\D(K)<\infty$, and we may use the notation of Section~\ref{sec:A}. The compact set $F=F_{cV}$ satisfies $F\subset A_{c\delta}$ (proof of Theorem~\ref{thm:A}), $F\subset\overline D(0,r^c)$ (Lemma~\ref{lem:superlevel}(ii)) and $\capD F\ge e^{-cV}$ (Lemma~\ref{lem:superlevel}(i)). By Lemma~\ref{lem:kernel} applied to $F$ and to $K$ (note $\sigma_K\le\sigma_E$),
-\[
-\cpt A_{c\delta}\ge\cpt F\ge(1-r^{2c})\capD F\ge(1-r^{2c})(\capD K)^c\ge(1-r^{2c})\sigma_E^{-c}(\cpt K)^c .
-\]
-Take the supremum over $K$. The bound $\sigma_E\le1+r^2$ follows from $|1-\bar wz|\le1+|w||z|$.
-\end{proof}
-
-\begin{corL}{B1}\label{cor:B1}
-Under the hypotheses of Theorem~\ref{thm:B} on $u$ and $\delta$, let $E\subset\overline D(a,s)$ with $\eta:=1-|a|$ and $s\le\eta/2$. Then
-\[
-\cpt A_{c\delta}\ \ge\ \frac c2\,3^{-c}\,\eta^{1-c}(\cpt E)^c .
-\]
-\end{corL}
-
-\begin{proof}
-$E\subset\overline D(0,r)$ with $r=|a|+s\le1-\eta/2$. Since $x\mapsto x^c$ is concave, $1-x^c\ge c(1-x)$ on $[0,1]$, so $1-r^{2c}\ge1-r^c\ge c(1-r)\ge c\eta/2$. For $z,w\in\overline D(a,s)$,
-\[
-|1-\bar wz|\le|1-\bar az|+|a-w||z|\le(1-|a|^2)+|a||a-z|+s\le\eta(2-\eta)+(1+|a|)s\le2\eta+\eta=3\eta,
-\]
-using $1-\bar az=(1-|a|^2)+\bar a(a-z)$. So $\sigma_E\le3\eta$, and Theorem~\ref{thm:B} gives the claim.
-\end{proof}
-
-\begin{remark}\label{rem:Bscope}
-(a) Theorem~\ref{thm:B} and Corollary~\ref{cor:B1} hold for every subharmonic $u\le0$ on $\D$; the mass bound is not used. As $r\to0$ the constant in Theorem~\ref{thm:B} tends to $1$: near the centre the ideal bound is asymptotically exact, and $u=m\log|z|$ shows that it cannot be improved there.
-(b) Theorem~\ref{thm:B} gives \Qkappa, hence \Qdelta, for sets $E$ in a fixed compact subdisc $\overline D(0,r)$, with $\kappa=2^{-c}(1-r^{2c})$. Corollary~\ref{cor:B1} gives the inequality of \Qdelta\ for $E\subset\overline D(a,\eta/2)$ as soon as $\frac c2 3^{-c}\eta^{1-c}\ge(\cpt E)^\eps$. The factor $\eta^{1-c}$ is sharp even within $\cA$ (Remark~\ref{rem:B1sharp}).
-\end{remark}
-
-\section{The M\"obius family}\label{sec:C}
-
-\begin{lemL}{C0}\label{lem:C0}
-Let $a\in\D$, $m>0$, $q=\frac{1+|a|}{1-|a|}$, and let $\nu=f\sigma$ on $\T$ with $f=m\,(q-P(a,\cdot))$. Then $f\ge0$, the measure $\mu=m\delta_a+\nu$ has mass $mq$, and $U_\mu=m\log|\varphi_a|$ on $\overline\D$; in particular $U_\nu(z)=-m\log|1-\bar az|$ on $\overline\D$.
-\end{lemL}
-
-\begin{proof}
-$P(a,\zeta)\le\frac{1-|a|^2}{(1-|a|)^2}=q$, so $f\ge0$, and $\nu(\T)=m(q-1)$ because $\int P(a,\cdot)\dd\sigma=1$. Let $z\in\D$. By Jensen's formula $\int\log|z-\zeta|\dd\sigma(\zeta)=\log\max(1,|z|)=0$. For $\zeta\in\T$ we have $|z-\zeta|=|1-\bar z\zeta|$, and $\zeta\mapsto\log|1-\bar z\zeta|$ is harmonic on $\{|\zeta|<1/|z|\}\supset\overline\D$, so $\int\log|z-\zeta|\,P(a,\zeta)\dd\sigma(\zeta)=\log|1-\bar za|=\log|1-\bar az|$. Hence $U_\nu(z)=-m\log|1-\bar az|$ and $U_\mu(z)=m\log|\varphi_a(z)|$ for $z\in\D$. Since $f$ is bounded, $U_\nu$ is continuous on $\C$, and so is $\log|1-\bar az|$ on $\overline\D$; so the identity extends to $\overline\D$.
-\end{proof}
-
-The mass $mq$ in Lemma~\ref{lem:C0} is the smallest possible:
-
-\begin{lemma}\label{lem:minmass}
-Let $\mu\ge0$ be compactly supported, $M\in\R$, $m>0$ and $a\in\D$, and suppose that $U_\mu-M=m\log|\varphi_a|$ on $\D$. Then $\mu(\C)\ge m\frac{1+|a|}{1-|a|}$. Consequently, if $\mu(\C)\le1$, then $1-|a|\ge\frac{2m}{1+m}$.
-\end{lemma}
-
-\begin{proof}
-Comparing Riesz measures on $\D$ gives $\mu|_\D=m\delta_a$, so $\mu_1:=\mu-m\delta_a$ is a positive measure on $\{|\zeta|\ge1\}$, and $U_{\mu_1}(z)=M-m\log|1-\bar az|$ for $z\in\D$ (both sides are harmonic on $\D$). For $|\zeta|\ge1$ and $z\in\D$ we have $\log|z-\zeta|=\log|\zeta|-\mathrm{Re}\sum_{k\ge1}\frac{z^k}{k\zeta^k}$, and the series is dominated by $\sum_k|z|^k/k$; integrating against $\mu_1$,
-\[
-U_{\mu_1}(z)=\int\log|\zeta|\dd\mu_1-\mathrm{Re}\sum_{k\ge1}\frac{m_k}{k}z^k,\qquad m_k:=\int\zeta^{-k}\dd\mu_1(\zeta).
-\]
-On the other hand $M-m\log|1-\bar az|=M+\mathrm{Re}\sum_{k\ge1}\frac{m\bar a^k}kz^k$. Two holomorphic functions on $\D$ with the same real part differ by a constant, so $m_k=-m\bar a^k$ for $k\ge1$. Now let $b\in\D$. For $|\zeta|\ge1$,
-\[
-\Phi_b(\zeta):=\mathrm{Re}\frac{\zeta+b}{\zeta-b}=\frac{|\zeta|^2-|b|^2}{|\zeta-b|^2}\ge\frac{|\zeta|-|b|}{|\zeta|+|b|}\ge\frac{1-|b|}{1+|b|},
-\]
-and $\frac{\zeta+b}{\zeta-b}=1+2\sum_{k\ge1}b^k\zeta^{-k}$, uniformly on $\{|\zeta|\ge1\}$. Integrating against $\mu_1$,
-\[
-\frac{1-|b|}{1+|b|}\,\mu_1(\C)\le\int\Phi_b\dd\mu_1=\mu_1(\C)-2m\,\mathrm{Re}\frac{b\bar a}{1-b\bar a}.
-\]
-If $a=0$ there is nothing to prove. Otherwise take $b=ta/|a|$, $0<t<1$: then $\frac{2t}{1+t}\mu_1(\C)\ge\frac{2mt|a|}{1-t|a|}$, and letting $t\to1$ gives $\mu_1(\C)\ge\frac{2m|a|}{1-|a|}$. Hence $\mu(\C)=m+\mu_1(\C)\ge m\frac{1+|a|}{1-|a|}$. If $\mu(\C)\le1$, this gives $m(1+|a|)\le1-|a|$, that is, $1-|a|\ge\frac{2m}{1+m}$.
-\end{proof}
-
-By Lemma~\ref{lem:pseudo}(i), for $u=m\log|\varphi_a|$ and $t>0$,
+Let $u_a=U_{\mu_a}$. By the lemma, $u_a<0$ on $\D$, and for $t>0$
 \begin{equation}\label{eq:capAt}
-\cpt A_t=\cpt\Delta(a,e^{-t/m})=\frac{e^{-t/m}(1-|a|^2)}{1-e^{-2t/m}|a|^2}.
+\cpt\{z\in\D:u_a(z)\le-t\}=\frac{e^{-t/m}(1-a^2)}{1-e^{-2t/m}a^2}.
 \end{equation}
 
-\begin{propL}{C}\label{prop:C}
-Let $0<m<1$, let $a\in\D$ with $|a|=\frac{1-m}{1+m}$, and let $\mu$ be the measure of Lemma~\ref{lem:C0}; then $\mu(\C)=1$ and $u:=U_\mu=m\log|\varphi_a|$ on $\overline\D$. Let $\delta>0$, $L=\delta/m$, $E=A_\delta$, $\beta=1-|a|^2=\frac{4m}{(1+m)^2}$, $\ell=\log\frac1\beta$ and $\Lambda=\log\frac1{\cpt E}$. Then $(u,E,\delta)\in\cA$, and for $c\in(0,1)$:
-\begin{enumerate}
-\item[(a)] For every $\gamma\in[c,1]$,
+\begin{proof}[Proof of Theorem~\ref{thm:order}(b)]
+Let $0<\eps<1$ and $0<\delta\le\log(1/\eps)$. For $0\le a<1$ put
 \[
-\frac{\cpt A_{c\delta}}{(\cpt E)^\gamma}\le\frac{e^{(\gamma-c)L}(4m)^{1-\gamma}}{1-e^{-2cL}},\qquad
-\frac{\cpt A_{c\delta}}{(\cpt E)^c}\ge\beta^{1-c}(1-e^{-2L})^c .
+r=e^{-\delta/m},\qquad N=\frac{1-a^2}{1-r^2a^2}\in(0,1].
 \]
-\item[(b)] $\displaystyle\frac{\cpt A_{c\delta}}{(\cpt E)^c}\le\Bigl(\frac{4\delta}{\Lambda}\Bigr)^{1-c}\Bigl(1+\frac m\delta\log\frac{(1+m)^2}{4m}\Bigr)^{1-c}\frac1{1-e^{-2c\delta/m}}$.
-\item[(c)] If $L\ge1$, then $0.85\,(L+\ell)\le\Lambda\le L+\ell$ and
+The number $rN$ depends continuously on $a$. For $a=0$ it is $e^{-\delta}\ge\eps$, and as $a\to1$ it tends to $0$, because $m\to0$. So we can choose $a$ with $rN=\eps$. Let $u=u_a$ and $E=A_\delta$. By \eqref{eq:capAt}, $\cpt E=\eps$, and $(u,E,\delta)$ is an admissible triple. Let $\rho=\rho(\delta,\eps)$.
+
+\emph{Step 1: $N\le6\rho$.} Since $\frac\delta\eps=\frac\delta Ne^{\delta/m}$, we have $1+\frac\delta\eps\le e^{\delta/m}(1+\frac\delta N)$, hence $\log(1+\frac\delta\eps)\le\frac\delta m+\frac\delta N$ and
 \[
-0.85\le\frac{\cpt A_{c\delta}}{(\cpt E)^c}\Big/\Bigl[\frac\delta\Lambda\Bigl(1+\frac\ell L\Bigr)\Bigr]^{1-c}\le\frac{4^{1-c}}{1-e^{-2c}} .
+\frac N\rho=\frac N\delta\log\Bigl(1+\frac\delta\eps\Bigr)\le\frac Nm+1 .
 \]
-\end{enumerate}
-Consequently:
-\begin{enumerate}
-\item[(i)] \Qunif\ is false: for every $\gamma<1$ and $\kappa>0$ there are triples in $\cA$ with $\cpt A_{c\delta}<\kappa(\cpt E)^\gamma$ and $\cpt E$ arbitrarily small.
-\item[(ii)] For every fixed $\delta>0$, \Qkappa\ fails among the triples of $\cA$ with this $\delta$: as $m\to0$, $\cpt A_{c\delta}/(\cpt E)^c\to0$, and in fact $\cpt A_{c\delta}\le(1+o(1))\,(4\delta/\log\frac1{\cpt E})^{1-c}(\cpt E)^c$.
-\item[(iii)] For $L\ge1$ the loss $\cpt A_{c\delta}/(\cpt E)^c$ is $\asymp_c m^{1-c}$, and it is $\ge0.85\,(\delta/\Lambda)^{1-c}$; it is of order $(\delta/\Lambda)^{1-c}$ if and only if $\ell/L$ is bounded, that is, when $\delta/m\gtrsim\log(1/m)$ \textup{(}e.g.\ $\delta$ fixed and $m\to0$\textup{)}. For $1\le L\ll\log(1/m)$ the loss exceeds $(\delta/\Lambda)^{1-c}$ by the unbounded factor $\asymp_c(\ell/L)^{1-c}$.
-\end{enumerate}
-\end{propL}
+If $\delta\ge m$, then $r^2\le e^{-2}<\frac15$, and $1-a^2=\frac{4m}{(1+m)^2}\le4m$, so $N\le5m$ and $N\le6\rho$. If $\delta<m$, then $r>e^{-1}$, so $N=\eps/r<e\eps\le e\rho$ by Lemma~\ref{lem:rho}(i).
 
-\begin{proof}
-Since $|a|=\frac{1-m}{1+m}$ we have $q=1/m$, so $\mu(\C)=mq=1$ by Lemma~\ref{lem:C0}, and $1-|a|^2=\frac{4m}{(1+m)^2}=\beta\in[m,4m]$. Since $u<0$ on $\D$ and $E=A_\delta$ is a closed disc of positive radius, $(u,E,\delta)\in\cA$. By \eqref{eq:capAt}, with $|a|^2=1-\beta$,
+\emph{Step 2: the first bound.} Let $x=r^2a^2\in[0,1)$. Then $r^{2c}a^2\le x^c$, because $a<1$, and $1-x^c\ge c(1-x)$, because $x\mapsto x^c$ is concave. So by \eqref{eq:capAt}
 \[
-\frac{\cpt A_{c\delta}}{(\cpt E)^\gamma}=e^{(\gamma-c)L}\beta^{1-\gamma}\,\frac{(1-e^{-2L}(1-\beta))^\gamma}{1-e^{-2cL}(1-\beta)} .
+\cpt A_{c\delta}=\frac{r^c(1-a^2)}{1-r^{2c}a^2}\le\frac{r^c(1-a^2)}{c(1-r^2a^2)}=\frac{r^cN}c=\frac1c(rN)^cN^{1-c}\le\frac6c\,\eps^c\rho^{1-c}.
 \]
-(a) For the upper bound use $(1-e^{-2L}(1-\beta))^\gamma\le1$, $\beta^{1-\gamma}\le(4m)^{1-\gamma}$ and $1-e^{-2cL}(1-\beta)\ge1-e^{-2cL}$. For the lower bound ($\gamma=c$) use $1-e^{-2L}(1-\beta)\ge1-e^{-2L}$ and $1-e^{-2cL}(1-\beta)\le1$.
 
-(b) By \eqref{eq:capAt}, $\Lambda=L+\ell+\log(1-e^{-2L}(1-\beta))\le L+\ell$, so
+\emph{Step 3: the second bound.} Let $c\delta\ge\rho$. Since $m\le1$, we have $m\le\frac{4m}{(1+m)^2}=1-a^2\le N\le6\rho\le6c\delta$. So $r^{2c}=e^{-2c\delta/m}\le e^{-1/3}<\frac34$, and
 \[
-4m=\frac{4\delta}{L}\le\frac{4\delta}{\Lambda}\cdot\frac{L+\ell}{L}=\frac{4\delta}\Lambda\Bigl(1+\frac m\delta\log\frac{(1+m)^2}{4m}\Bigr).
+\cpt A_{c\delta}\le4r^c(1-a^2)\le4r^cN=4(rN)^cN^{1-c}\le24\,\eps^c\rho^{1-c}.\qedhere
 \]
-Insert this into the upper bound of (a) with $\gamma=c$.
-
-(c) We have $\log(1-e^{-2L}(1-\beta))\ge\log(1-e^{-2})>-0.1455$ for $L\ge1$, so $\Lambda\ge L+\ell-0.1455\ge0.85L+\ell\ge0.85(L+\ell)$ (recall $\ell\ge0$, since $(1+m)^2\ge4m$). Hence $m=\frac\delta L=\frac\delta\Lambda\cdot\frac\Lambda L$ with $0.85(1+\frac\ell L)\le\frac\Lambda L\le1+\frac\ell L$. By (a), $(1-e^{-2})^cm^{1-c}\le\beta^{1-c}(1-e^{-2L})^c\le\frac{\cpt A_{c\delta}}{(\cpt E)^c}\le\frac{(4m)^{1-c}}{1-e^{-2c}}$, using $\beta\ge m$. Combining, the quotient in (c) lies between $(1-e^{-2})^c\,0.85^{1-c}\ge0.85$ and $4^{1-c}/(1-e^{-2c})$.
-
-(i) Let $\gamma\in[c,1)$, take $L=1$ (that is, $\delta=m$) and let $m\to0$. By (a) the ratio $\cpt A_{c\delta}/(\cpt E)^\gamma$ is at most $e^{\gamma-c}(4m)^{1-\gamma}/(1-e^{-2c})\to0$, while $\cpt E\le e^{-1}\beta/(1-e^{-2})\to0$ by \eqref{eq:capAt}. For $\gamma<c$ use $(\cpt E)^\gamma\ge(\cpt E)^c$ (as $\cpt E\le1$).
-
-(ii) With $\gamma=c$ and $\delta$ fixed, (a) gives the ratio $\le(4m)^{1-c}/(1-e^{-2c\delta/m})\to0$. In (b), $\frac m\delta\log\frac{(1+m)^2}{4m}\to0$ and $e^{-2c\delta/m}\to0$ as $m\to0$.
-
-(iii) By (c), since $\ell=\log\frac1m+O(1)$ (indeed $\log\frac1{4m}\le\ell\le\log\frac1m$).
 \end{proof}
 
-\begin{remark}[mechanism]\label{rem:mech}
-For $u=m\log|\varphi_a|$ and $E=A_\delta$, Theorem~\ref{thm:A} is an equality, and by Lemma~\ref{lem:pseudo} and \eqref{eq:capAt}, $\cpt A_t=\beta\capD A_t\,(1-e^{-2t/m}(1-\beta))^{-1}$. So, up to a factor between $(1-e^{-2L})^c$ and $(1-e^{-2cL})^{-1}$, the whole loss $\beta^{1-c}\asymp m^{1-c}$ comes from the conversion between Green and logarithmic capacity at the distance $\eta=1-|a|=\frac{2m}{1+m}$ from $\T$. By Lemma~\ref{lem:minmass}, the mass bound does not allow a dip $m\log|\varphi_a|$ of mass $m$ any closer to $\T$. The family is the disc counterpart of the interval example of \cite[Theorem~2.2]{Iv}, where the loss is at most $e(2m)^{1-c}$.
-\end{remark}
+\begin{proof}[Proof of Theorem~\ref{thm:order}(c)]
+Let $0<\eps<1$, $0<\delta\le\log(1/\eps)$, $0<c<1$ and $\rho=\rho(\delta,\eps)$. If $c\delta\ge\rho$, we take the triple of part~(b). Let $c\delta<\rho$. For the functions $u_a$ the factor $\frac1c$ in (b) is really present in this case, for example if $\delta=m\le c$. We replace the single atom by many small atoms close to the circle, and we show that there is an admissible triple $(u,E,\delta)$ with
+\begin{equation}\label{eq:many}
+\cpt E=\eps\qquad\text{and}\qquad\cpt A_{c\delta}\le240\,\rho .
+\end{equation}
+This is sufficient: by Lemma~\ref{lem:rho}(i) we have $\log\frac\rho\eps\le\log(1+\frac\delta\eps)=\frac\delta\rho$, so $(\rho/\eps)^c\le e^{c\delta/\rho}\le e$ and $\rho\le e\,\eps^c\rho^{1-c}$.
 
-\begin{remark}[sharpness of Corollary~\ref{cor:B1}]\label{rem:B1sharp}
-Fix $c\in(0,1)$ and $\delta>0$. For $0<\eta\le1$ let $a=1-\eta$ and $m=\frac\eta{2-\eta}$, so that $mq=1$ and $\mu$ of Lemma~\ref{lem:C0} is a probability measure; let $u=m\log|\varphi_a|$, $\rho=e^{-\delta/m}$ and $E=A_\delta=\Delta(a,\rho)$. Since $m\le\eta$, $\rho\le e^{-\delta/\eta}$, and $\rho\le1/5$ for small $\eta$. Then, by Lemma~\ref{lem:pseudo}(ii) and $1-a^2=\eta(2-\eta)\le2\eta$, $E\subset\overline D(a,\frac{2\eta\rho}{1-\rho})\subset\overline D(a,\eta/2)$, so Corollary~\ref{cor:B1} applies; and by \eqref{eq:capAt},
+If $60\rho>1$, then \eqref{eq:many} holds for the triple of part~(b), because $\cpt A_{c\delta}\le1$. Let $\ell=60\rho\le1$ and $m=2\rho$, let $n$ be an integer with $n>\frac{2m}{c\delta}$, and let
 \[
-\frac{\cpt A_{c\delta}}{(\cpt E)^c}=(1-a^2)^{1-c}\frac{(1-\rho^2a^2)^c}{1-\rho^{2c}a^2}\le\frac{(2\eta)^{1-c}}{1-\rho^{2c}}=(2\eta)^{1-c}(1+o(1))\qquad(\eta\to0).
+d=\frac\ell n,\qquad a_j=(1-d)e^{\mathrm i\,jd}\quad(1\le j\le n),\qquad u=\frac mn\sum_{j=1}^n\log|\ph_{a_j}|\quad\text{on }\D,
 \]
-So within $\cA$ and for each fixed $\delta$, the factor $\eta^{1-c}$ in Corollary~\ref{cor:B1} cannot be replaced by any $f(\eta)$ with $f(\eta)/\eta^{1-c}\to\infty$.
-\end{remark}
+where $\ph_a(z)=\frac{z-a}{1-\bar az}$. Since $c\delta<\rho=\frac m2$, we have $n>4$ and $d<\frac14$.
 
-\section{The background potential at an atom: Lemma S}\label{sec:S}
+\emph{Step 1: $u$ is a potential.} For $a\in\D$ let $P_a(\zeta)=\frac{1-|a|^2}{|\zeta-a|^2}$, $\zeta\in\T$. By Lemma~\ref{lem:moebius}(i) and a rotation, $\log|\ph_a|=U_{\delta_a}-U_{P_a\sigma}$ on $\D$, since $U_\sigma=0$ on $\D$. So $u=U_\mu$ on $\D$, where
+\[
+\mu=\frac mn\sum_{j=1}^n\delta_{a_j}+\Bigl(1-\frac mn\sum_{j=1}^nP_{a_j}\Bigr)\sigma
+\]
+has the total mass $1$. We have to show that $\mu$ is positive, that is, $\sum_jP_{a_j}\le\frac nm$ on $\T$. Let $\zeta=e^{\mathrm i\theta}$, and let $t_j\in[0,\pi]$ be the distance from $\theta-jd$ to $2\pi\mathbb Z$. Then $|\zeta-a_j|\ge d$, so $\frac2\pi t_j\le|\zeta-e^{\mathrm i\,jd}|\le|\zeta-a_j|+d\le2|\zeta-a_j|$, and $|\zeta-a_j|\ge\max\{d,\frac{t_j}\pi\}$. For every integer $q\ge0$ there are at most two numbers $j$ with $qd\le t_j<(q+1)d$, because $nd\le1$. Since $1-|a_j|^2\le2d$, we obtain
+\[
+\sum_{j=1}^nP_{a_j}(\zeta)\le2\cdot2d\cdot\frac1{d^2}\Bigl(4+\sum_{q\ge4}\frac{\pi^2}{q^2}\Bigr)\le\frac4d\Bigl(4+\frac{\pi^2}3\Bigr)<\frac{30}d=\frac{30n}\ell=\frac nm .
+\]
 
-\begin{lemL}{S}\label{lem:S}
-Let $0<m\le1$, $a\in\D$, let $\mu'\ge0$ be a compactly supported measure, $M\in\R$, and suppose that $u(z)=m\log|z-a|+U_{\mu'}(z)-M\le0$ for every $z\in\T$. Then
+\emph{Step 2: the set $E$.} Let $s_0=\frac d2e^{-n\delta/m}$, and for $0<s\le s_0$ let $E_s=\bigcup_{j=1}^n\Dc(a_j,s)$, a subset of $\D$. If $|z-a_j|\le s_0$, then $|1-\bar a_jz|\ge1-|a_j|^2-|z-a_j|\ge d-s_0\ge\frac d2$, so $|\ph_{a_j}(z)|\le e^{-n\delta/m}$. The other terms of the sum $u$ are negative. So $u\le-\delta$ on $E_{s_0}$.
+
+For $j\ne q$ we have $|a_j-a_q|=2(1-d)\sin\frac{|j-q|d}2\ge\frac1\pi|j-q|d$. Let $\nu$ be the mean of the normalized arc lengths on the circles $|z-a_j|=s_0$, $1\le j\le n$. By (F4), used twice,
+\[
+I(\nu)\le\frac1n\log\frac1{s_0}+\frac1{n^2}\sum_{j\ne q}\log\frac1{|a_j-a_q|}\le\frac\delta m+\frac1n\log\frac2d+\frac1{n^2}\sum_{j\ne q}\log\frac\pi{|j-q|d} .
+\]
+For every $j$ we have $\sum_{q\ne j}\log\frac n{|j-q|}\le2\sum_{i=1}^n\log\frac ni=2\log\frac{n^n}{n!}\le2n$. Since $nd=\ell$, this gives
+\[
+I(\nu)\le\frac\delta m+\frac1n\log\frac{2n}\ell+\frac{n-1}n\log\frac\pi\ell+2\le\frac\delta m+\log\frac1\ell+\log\pi+\frac{\log n}n+2<\frac\delta m+\log\frac{60}\ell .
+\]
+Let $y=\delta/\eps$. Then $\rho=\frac{\eps y}{\log(1+y)}$ and $\frac\delta m=\frac\delta{2\rho}=\frac12\log(1+y)$. Moreover, $\log(1+y)\le y(1+y)^{-1/2}$; this is the inequality $2x\le2\sinh x$ for $1+y=e^{2x}$. So Lemma~\ref{lem:energy} gives
+\[
+\cpt E_{s_0}\ge\frac\ell{60}\,e^{-\delta/m}=\rho\,(1+y)^{-1/2}=\frac{\eps y}{\log(1+y)}\,(1+y)^{-1/2}\ge\eps .
+\]
+
+We now choose $s\in(0,s_0]$ with $\cpt E_s=\eps$. If $\lambda$ is a probability measure on $E_s$ and $2s<1$, then one of the $n$ discs has $\lambda$-measure at least $\frac1n$, so $I(\lambda)\ge\frac1{n^2}\log\frac1{2s}-\log2$. Hence $\cpt E_s\to0$ as $s\to0$. Let $0<s'<s\le s_0$, and let $T:E_s\to E_{s'}$ be the map $a_j+w\mapsto a_j+\frac{s'}sw$, $|w|\le s$. Then $|Tz-Tz'|\ge\frac{s'}s|z-z'|$ for all $z,z'\in E_s$. This is clear if $z$ and $z'$ lie in the same disc. If $z\in\Dc(a_j,s)$ and $z'\in\Dc(a_q,s)$ with $j\ne q$, then $Tz-Tz'=\frac{s'}s(z-z')+(1-\frac{s'}s)(a_j-a_q)$, and the scalar product of the vectors $z-z'$ and $a_j-a_q$ is positive, because $2s\le de^{-n\delta/m}<de^{-2}<|a_j-a_q|$. Comparing the energies of a measure on $E_s$ and of its image under $T$ we get $\frac{s'}s\cpt E_s\le\cpt E_{s'}\le\cpt E_s$. So $\cpt E_s$ is a continuous function of $s$, and it takes the value $\eps$. For this $s$ let $E=E_s$. Then $(u,E,\delta)$ is an admissible triple.
+
+\emph{Step 3: the set $A_{c\delta}$.} Let $z\in\D$ and $|z-1|\ge4\ell$. Since $|a_j-1|\le d+jd\le2\ell$, we have $|z-a_j|\ge\frac12|z-1|$. From $|1-\bar az|^2=|z-a|^2+(1-|z|^2)(1-|a|^2)$ and $\log(1+x)\le x$ we get
+\[
+\log\frac1{|\ph_{a_j}(z)|}\le\frac{(1-|z|^2)(1-|a_j|^2)}{2|z-a_j|^2}\le\frac{2|z-1|\cdot2d}{\frac12|z-1|^2}=\frac{8d}{|z-1|}\le\frac{2d}\ell=\frac2n .
+\]
+So $u(z)\ge-\frac{2m}n>-c\delta$. Hence $A_{c\delta}\subset D(1,4\ell)$, and $\cpt A_{c\delta}\le4\ell=240\rho$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:ideal}]
+(i) By Lemma~\ref{lem:rho}(iii), $\rho(\delta,\eps)\le\min\{c\delta,\,2\delta/\log(1/\eps)\}$ and $\delta\le\log(1/\eps)$ if $\eps$ is small. So the inequality follows from the second bound in Theorem~\ref{thm:order}(b). Since $\log(1/\eps)\to\infty$ as $\eps\to0$, the two other statements follow.
+
+(ii) If $\eps\le\frac12$ and $\delta=\eps$, then $\delta\le\log2\le\log(1/\eps)$ and $\rho(\delta,\eps)=\eps/\log2\le2\eps$. So the inequality follows from the first bound in Theorem~\ref{thm:order}(b). For $\gamma<1$ we have $\eps/\eps^\gamma\to0$ as $\eps\to0$.
+\end{proof}
+
+The factor $\min\{1,\delta/\log(1/\cpt E)\}^{1-c}$ is also necessary in Corollary~\ref{cor:poly}, because the functions $u_a$ can be approximated by functions of the form $\frac1n\log|P|$.
+
+\begin{proposition}[polynomials]\label{prop:polysharp}
+Let $C$ be the constant of Theorem~\ref{thm:order}. Let $c,\eps\in(0,1)$, $0<\delta\le\log(1/\eps)$ and $\rho=\rho(\delta,\eps)$. There are a polynomial $P$ of some degree $n\ge1$ with $|P|\le1$ on $\D$ and a closed disc $E\subset\D$ of radius $\eps$ with $|P|\le e^{-\delta n}$ on $E$, such that
+\[
+\cpt\{z\in\D:|P(z)|\le e^{-c\delta n}\}\le\frac{2C}c\,\eps^c\rho^{1-c}.
+\]
+If $c\delta\ge\rho$, then the factor $\frac1c$ can be omitted.
+\end{proposition}
+
+\begin{proof}
+Let $a$, $m$ and $u=u_a$ be as in the proof of Theorem~\ref{thm:order}(b). So $E=\{z\in\D:u(z)\le-\delta\}$ is a closed disc of radius $\eps$, and $\cpt\{z\in\D:u(z)\le-c\delta\}$ has the bounds of the theorem. If $a=0$, then $u(z)=\log|z|$, and we take $P(z)=z$. Let $a>0$. By Lemma~\ref{lem:moebius}(i),
+\[
+u(z)=m\log|z-a|+g(z),\qquad g(z)=-m\log|1-az| .
+\]
+We define $u$ on $\overline\D$ by this formula; then $u=0$ on $\T$. By \eqref{eq:capAt} there is $\theta\in(0,c\delta)$ such that $\cpt\{z\in\D:u(z)\le-c\delta+\theta\}\le2\cpt\{z\in\D:u(z)\le-c\delta\}$. Since $u(z)\to-\infty$ as $z\to a$, there is $s\in(0,1)$ with $\Dc(a,s)\subset E$. It suffices to find a polynomial $P$ of some degree $n\ge1$ such that $v=\frac1n\log|P|$ satisfies
+\begin{equation}\label{eq:sandwich}
+u-\theta\le v\le u\qquad\text{on }\overline\D\setminus D(a,s).
+\end{equation}
+Indeed, then $v\le0$ on $\T$ and $v\le-\delta$ on the circle $|z-a|=s$. By the maximum principle, $v\le0$ on $\D$ and $v\le-\delta$ on $D(a,s)$, hence on $E$. If $z\in\D$ and $v(z)\le-c\delta$, then $u(z)\le-c\delta+\theta$, by \eqref{eq:sandwich} if $z\notin D(a,s)$, and because $u(z)\le-\delta$ if $z\in D(a,s)$.
+
+For $\tau>0$ let $\nu_\tau$ be the image of the measure $(1-mP_a)\sigma$ under the map $\zeta\mapsto(1+\tau)\zeta$. By the proof of Lemma~\ref{lem:moebius}(i), $U_{\nu_\tau}(z)=(1-m)\log(1+\tau)-m\log|1-\frac{az}{1+\tau}|$ for $z\in\overline\D$. We fix $\tau$ so small that $|U_{\nu_\tau}-g|\le\frac\theta8$ on $\overline\D$. For $n\ge1$ let $j=\lfloor mn\rfloor$, divide the circle $|\xi|=1+\tau$ into $n-j$ arcs of equal $\nu_\tau$-measure, and choose a point $\xi_i$ on each of them. The density $1-mP_a$ is continuous and vanishes at one point only, so the largest length of these arcs tends to $0$ as $n\to\infty$. Since $\log|z-\xi|$ is uniformly continuous for $z\in\overline\D$, $|\xi|=1+\tau$, and $\frac{n-j}n\to1-m=\nu_\tau(\C)$, the functions $g_n(z)=\frac1n\sum_i\log|z-\xi_i|$ converge to $U_{\nu_\tau}$ uniformly on $\overline\D$. If $n$ is large, then $|g_n-g|\le\frac\theta4$ on $\overline\D$, and $|(\frac jn-m)\log|z-a||\le\frac1n\log\frac2s\le\frac\theta4$ on $\overline\D\setminus D(a,s)$. Hence the polynomial
+\[
+P(z)=e^{-n\theta/2}(z-a)^j\prod_{i=1}^{n-j}(z-\xi_i)
+\]
+of degree $n$ satisfies \eqref{eq:sandwich}.
+\end{proof}
+
+\section{Green capacity}\label{sec:green}
+
+For $z,y\in\D$ let
+\[
+G(z,y)=\log\Bigl|\frac{1-\bar yz}{z-y}\Bigr|>0
+\]
+be the Green function of $\D$. For a measure $\lambda$ on a compact subset of $\D$ let $G\lambda(z)=\int G(z,y)\,d\lambda(y)$ and $I_G(\lambda)=\int G\lambda\,d\lambda$. For a compact set $K\subset\D$ let $\VD(K)$ be the infimum of $I_G(\lambda)$ over the probability measures on $K$, and let $\capD K=e^{-\VD(K)}$. For an arbitrary set $F\subset\D$ let $\capD F=\sup\{\capD K:K\subset F\text{ compact}\}$ and $\VD(F)=\log(1/\capD F)\in[0,\infty]$; for compact sets this agrees with the first definition. The number $1/\VD(K)$ is, up to normalization, the capacity of the condenser $(\D,K)$. We use the following facts.
 \begin{enumerate}
-\item[(i)] $U_{\mu'}(a)-M\le m\log\frac1{1-|a|^2}$;
-\item[(ii)] if $\mu'(\C)\le1$, then $U_{\mu'}(a)-M\le m\log\frac em$.
+\item[(G1)] A compact set $K\subset\D$ with $\VD(K)<\infty$ carries a probability measure $\lambda$ with $I_G(\lambda)=\VD(K)$ and $G\lambda\le\VD(K)$ on $\D$ \cite[Chapter~II, \S5]{ST}.
+\item[(G2)] Let $\lambda$ be a measure on a compact subset of $\D$. Then $G\lambda$ is a positive superharmonic function on $\D$, it is harmonic outside $\supp\lambda$, $-\frac1{2\pi}\Delta(G\lambda)=\lambda$, and $G\lambda(z)\to0$ as $|z|\to1$. If $\supp\lambda\subset\Dc(0,s)$, $0<s<1$, then the mean of $G\lambda$ over the circle $|z|=s$ is $\lambda(\D)\log(1/s)$. (By (F4) the mean of $\log|z-y|$ over this circle is $\log s$ for $|y|\le s$, and the mean of the harmonic function $\log|1-\bar yz|$ is its value $0$ at $z=0$.)
 \end{enumerate}
-\end{lemL}
 
-Part (i) needs no mass condition. In (ii) the total mass of $m\delta_a+\mu'$ may be as large as $1+m$; for a triple in $\cA$ with an atom of mass $m$ at $a$ one takes $\mu'=\mu-m\delta_a$, of mass at most $1-m$, and the hypothesis holds by Remark~\ref{rem:elem}(b).
-
-\begin{lemma}\label{lem:testmeasure}
-Let $0\le t\le a<1$ and $\tau_t=P(t,\cdot)\sigma$. Then $U_{\tau_t}(\zeta)=\log|\zeta-t|$ for $|\zeta|\ge1$, $U_{\tau_t}(\zeta)=\log|1-t\zeta|$ for $|\zeta|\le1$, and
-\[
-\sup_{\zeta\in\C}\bigl(\log|\zeta-a|-U_{\tau_t}(\zeta)\bigr)=\log\frac{1+a}{1+t}.
-\]
+\begin{lemma}\label{lem:greenlevel}
+Let $K\subset\D$ be compact with $V=\VD(K)<\infty$, let $\lambda$ be the measure of \textup{(G1)} and $p=G\lambda$. For $0<t\le V$ let $F_t=K\cup\{z\in\D:p(z)\ge t\}$. Then $F_t$ is a compact subset of $\D$ and $\VD(F_t)\le t$. If $K\subset\Dc(0,s)$ with $0<s<1$, then $F_t\subset\Dc(0,s^{t/V})$.
 \end{lemma}
 
 \begin{proof}
-If $|\zeta|>1$, then $z\mapsto\log|\zeta-z|$ is harmonic near $\overline\D$, so its Poisson integral at $t$ is $\log|\zeta-t|$. If $|\zeta|<1$, then $\log|\zeta-z|=\log|1-\bar\zeta z|$ for $z\in\T$, and $z\mapsto\log|1-\bar\zeta z|$ is harmonic near $\overline\D$, so $U_{\tau_t}(\zeta)=\log|1-\bar\zeta t|=\log|1-t\zeta|$. Since $\tau_t$ has a bounded density, $U_{\tau_t}$ is continuous on $\C$, and the two formulas agree on $\T$; this gives the case $|\zeta|=1$.
+Since $p$ is continuous outside $K$ and $p\to0$ at $\T$, $F_t$ is compact. The function $q=\min(p,t)$ is superharmonic on $\D$ and equal to $p$ outside $F_t$. So $\nu=-\frac1{2\pi}\Delta q$ is a measure on $F_t$. By (F5) and (G2), $q-G\nu$ is harmonic on $\D$ and tends to $0$ at $\T$, so $q=G\nu$. If $r<1$ is close to $1$, then $q=p$ on the circle $|z|=r$, and by (G2) the means over this circle give $\nu(\D)=\lambda(\D)=1$. Finally, $I_G(\nu)=\int q\,d\nu\le t$.
 
-For the supremum, the function $\frac{\zeta-a}{1-t\zeta}$ is holomorphic on $\{|\zeta|<1/t\}\supset\overline\D$, and, with $w=1/\zeta$, $\frac{\zeta-a}{\zeta-t}=\frac{1-aw}{1-tw}$ is holomorphic on $\{|w|<1/t\}\supset\overline\D$. By the maximum modulus principle the supremum is attained on $\T$, where $|1-t\zeta|=|\zeta-t|$. For $\zeta=e^{i\theta}$ and $x=\cos\theta$,
-\[
-\frac{|\zeta-a|^2}{|\zeta-t|^2}=\frac{1-2ax+a^2}{1-2tx+t^2},\qquad\frac{d}{dx}\,\frac{1-2ax+a^2}{1-2tx+t^2}=\frac{2(t-a)(1-at)}{(1-2tx+t^2)^2}\le0,
-\]
-so the maximum is at $x=-1$, where the quotient equals $(1+a)^2/(1+t)^2$.
+Let $K\subset\Dc(0,s)$. On the annulus $s<|z|<1$ the functions $p$ and $V\frac{\log|z|}{\log s}$ are harmonic, both tend to $0$ at $\T$, and $p\le V$. By (F1), $p(z)\le V\frac{\log|z|}{\log s}$ there, and this is smaller than $t$ if $|z|>s^{t/V}$. Moreover $K\subset\Dc(0,s)\subset\Dc(0,s^{t/V})$.
 \end{proof}
 
-\begin{proof}[Proof of Lemma~\ref{lem:S}]
-By a rotation we may assume $0\le a<1$. Put $v=U_{\mu'}-M$.
+\begin{proof}[Proof of Theorem~\ref{thm:green}]
+For $t>0$ let $A_t=\{z\in\D:u(z)\le-t\}$. We may assume that $u\not\equiv-\infty$. Let $K\subset E$ be compact with $V=\VD(K)<\infty$, and let $\lambda$, $p$ and $F_t$ be as in Lemma~\ref{lem:greenlevel}. Since $G$ is bounded from below by a positive constant on $K\times K$, $V>0$. We claim that
+\begin{equation}\label{eq:greentwo}
+u\le-\frac\delta V\,p\qquad\text{on }\D .
+\end{equation}
+On $K$ this holds, because $p\le V$. On $\D\setminus K$ the function $s=u+\frac\delta Vp$ is subharmonic. At the points $\zeta\in K$ its upper limit is at most $u(\zeta)+\delta\le0$, and at the points of $\T$ it is at most $0$. So \eqref{eq:greentwo} follows from (F1).
 
-(i) The function $w(z)=m\log|1-az|+v(z)$ is subharmonic on $\{|z|<1/a\}\supset\overline\D$, and $w=u\le0$ on $\T$ because $|1-az|=|z-a|$ there. Since $w$ is upper semicontinuous, (F1) gives $w\le0$ on $\D$; at $z=a$ this is $m\log(1-a^2)+v(a)\le0$.
+By \eqref{eq:greentwo}, $\{z\in\D:p(z)\ge cV\}\subset A_{c\delta}$, and $K\subset E\subset A_{c\delta}$. Hence $F_{cV}\subset A_{c\delta}$, and Lemma~\ref{lem:greenlevel} gives $\capD A_{c\delta}\ge\capD F_{cV}\ge e^{-cV}=(\capD K)^c$. Take the supremum over $K$.
 
-(ii) If $1-a^2\ge m$, then (i) gives $v(a)\le m\log\frac1m$. Let $1-a^2<m$; then $a>0$. Let $0\le t\le a$. Integrating the inequality $m\log|z-a|+U_{\mu'}(z)\le M$ ($z\in\T$) against the probability measure $\tau_t$ of Lemma~\ref{lem:testmeasure} and using Tonelli's theorem (the kernel $\log|z-\zeta|$ is bounded above on the compact set $\T\times\operatorname{supp}\mu'$) we get $m\,U_{\tau_t}(a)+\int U_{\tau_t}\dd\mu'\le M$. Since $U_{\tau_t}$ is bounded on $\operatorname{supp}\mu'$, Lemma~\ref{lem:testmeasure} and $\mu'(\C)\le1$ give
-\[
-v(a)\le\int\bigl(\log|a-\zeta|-U_{\tau_t}(\zeta)\bigr)\dd\mu'(\zeta)-m\,U_{\tau_t}(a)\le\log\frac{1+a}{1+t}+m\log\frac1{1-ta}\le(a-t)+m\log\frac1{1-ta},
-\]
-where the last step uses $\log(1+a)-\log(1+t)\le a-t$ (the derivative of $\log(1+x)$ is at most $1$ for $x\ge0$). Choose $t=(1-m)/a$; then $0\le t<a$ because $1-m<a^2$, and $1-ta=m$. Since $x\mapsto x-\frac{1-m}x$ is increasing and $a<1$, $a-t\le1-(1-m)=m$. Hence $v(a)\le m+m\log\frac1m=m\log\frac em$. In both cases, (i) and (ii) together give the minimum of the two bounds.
+For the equality we show that $\capD\{|\ph_a|\le r\}=r$ for $0<r<1$. Since $G(\ph_a(z),\ph_a(y))=G(z,y)$, we may assume that $a=0$. Let $\sigma_r$ be the normalized arc length on $|z|=r$. By (G2), $\int G\lambda\,d\sigma_r=\log(1/r)$ for every probability measure $\lambda$ on $\Dc(0,r)$. For $\lambda=\sigma_r$ this gives $\VD(\Dc(0,r))\le\log(1/r)$; for the measure $\lambda$ of (G1) it gives $\log(1/r)\le\VD(\Dc(0,r))$. Now let $u=m\log|\ph_a|$ and $E=A_\delta$. Then $\capD A_t=e^{-t/m}$ for all $t>0$, so $\capD A_{c\delta}=(\capD E)^c$.
 \end{proof}
 
-\begin{remark}\label{rem:Ssharp}
-(a) For the configuration of Proposition~\ref{prop:C} ($\mu'=\nu$ of mass $1-m$, $M=0$), Lemma~\ref{lem:C0} gives $U_\nu(a)=m\log\frac1{1-|a|^2}$, so (i) is an equality, and $m\log\frac1{1-|a|^2}=m\log\frac{(1+m)^2}{4m}\ge m\log\frac em-(1+\log4)m$. So the bound (ii) cannot be improved by more than an additive $O(m)$.
-(b) Define the local scale at the atom by $s(a)=e^{-(U_{\mu'}(a)-M)/m}$; Lemma~\ref{lem:S} says $s(a)\ge\max\{1-|a|^2,\,m/e\}$. Heuristically, if the background $U_{\mu'}-M$ is nearly constant near $a$, then $A_t$ is close to the disc $\overline D(a,s(a)e^{-t/m})$ and $\cpt A_{c\delta}/(\cpt A_\delta)^c\approx s(a)^{1-c}\ge(m/e)^{1-c}$. This is not a theorem: it needs control of the background on a disc around $a$ (a Harnack-type step) that we have not carried out.
-(c) We also solved a discretized linear program for the supremum of $U_{\mu'}(a)-M$ over measures $\mu'$ carried by $\T$. This is evidence only: the constraint is imposed at finitely many points of $\T$, so the computed value is neither an upper nor a lower bound. For $m\in\{0.2,0.05,0.01\}$ and $1-|a|=10^{-4}$ it gives $m\log\frac1m-\theta_mm$ with $\theta_m\approx0.21,\,0.35,\,0.40$, and the values for $1-|a|=10^{-3}$ and $10^{-4}$ differ by about $1\%$ or less. This suggests that for fixed $m$ the supremum tends, as $|a|\to1$, to about $m\log\frac1m-\theta_mm$ (it is bounded by Lemma~\ref{lem:S}(ii)). The script is \texttt{code/lemma\_S\_lp.py} (single-threaded, about seven seconds; output in \texttt{code/lemma\_S\_lp\_output.txt}).
+\begin{remark}\label{rem:known}
+Theorem~\ref{thm:green} says that $t\mapsto t/\VD(A_t)$ is a nonincreasing function on $(0,\infty)$ with values in $[0,\infty]$, where $t/0=\infty$ and $t/\infty=0$. Inequalities of this type are known in pluripotential theory. For a bounded hyperconvex domain $\Omega\subset\C^n$, a function $\psi$ in Cegrell's class $\mathcal F(\Omega)$ and $s,t>0$,
+\[
+t^n\,\mathrm{Cap}_\Omega\{\psi<-s-t\}\le s^n\,\mathrm{Cap}_\Omega\{\psi<-s\},
+\]
+where $\mathrm{Cap}_\Omega$ is the Bedford--Taylor capacity \cite[Corollary~2.5]{BGZ}; for test functions this is due to Ko{\l}odziej \cite{Ko}. If $n=1$ and $\Omega=\D$, then $\mathrm{Cap}_\D(K)$ is a constant multiple of $1/\VD(K)$, and with $s=c\delta$ and $t=(1-c)\delta$ one gets Theorem~\ref{thm:green} with $\frac{1-c}c$ in place of the factor $\frac1c$ in $\VD(A_{c\delta})^{-1}\ge\frac1c\VD(A_\delta)^{-1}$. We did not find Theorem~\ref{thm:green} in this form, but its proof consists of two classical steps.
 \end{remark}
 
-\section{Open problems}\label{sec:open}
+Away from the circle the Green capacity and the logarithmic capacity are comparable. This gives bounds for the logarithmic capacity that need no bound for the mass.
 
-\begin{problem}\label{prob:main}
-Prove or disprove \Qdelta: for all $c\in(0,1)$, $\eps>0$, $\delta_0>0$ there is $\kappa>0$ such that $\cpt A_{c\delta}\ge(\cpt E)^{c+\eps}$ whenever $(u,E,\delta)\in\cA$, $\delta\ge\delta_0$ and $\cpt E\le\kappa$.
-\end{problem}
+\begin{corollary}\label{cor:inner}
+Let $u$ be a subharmonic function on $\D$ with $u\le0$, let $\delta>0$ and $0<c<1$, let $E\subset\D$ be a set with $u\le-\delta$ on $E$, and let $A_{c\delta}=\{z\in\D:u(z)\le-c\delta\}$.
+\begin{enumerate}
+\item[(a)] If $E\subset\Dc(0,s)$ with $0<s<1$, then $\cpt A_{c\delta}\ge2^{-c}(1-s^{2c})(\cpt E)^c$.
+\item[(b)] If $E\subset\Dc(a,\eta/2)$ with $a\in\D$ and $\eta=1-|a|$, then $\cpt A_{c\delta}\ge\frac c2\,3^{-c}\eta^{1-c}(\cpt E)^c$.
+\end{enumerate}
+\end{corollary}
 
-By Lemma~\ref{lem:relations} one may take $E=A_\delta$ and $\delta=\delta_0$. By Theorem~\ref{thm:B} and Corollary~\ref{cor:B1} (Remark~\ref{rem:Bscope}(b)) the inequality holds if $E$ lies in a fixed compact subdisc, or in a disc $\overline D(a,\eta/2)$ with $\eta=1-|a|\ge C_c(\cpt E)^{\eps/(1-c)}$. So the open case is that of sets $E$ near $\T$: sets in discs $\overline D(a,\eta/2)$ with $\eta\ll(\cpt E)^{\eps/(1-c)}$, and sets whose diameter is large compared with their distance to $\T$. Heuristically, in the last case the sublevel sets near an atom close to $\T$ resemble half-discs, and the question contains a circle analogue of the interval question \cite[\S2]{Iv}.
-
-\begin{problem}\label{prob:log}
-Prove or disprove \Qlog: $\cpt A_{c\delta}\ge\kappa(c)(\cpt E)^c\min\{1,\delta/\log(1/\cpt E)\}^{1-c}$ for all $(u,E,\delta)\in\cA$.
-\end{problem}
-
-\Qlog\ implies \Qdelta\ (Lemma~\ref{lem:relations}), and by Proposition~\ref{prop:C}(iii) the M\"obius family satisfies it whenever $\delta/m\ge1$ (with $\kappa=0.85$); by Proposition~\ref{prop:C}(b), for fixed $\delta$ the exponent $1-c$ of $\delta/\log(1/\cpt E)$ cannot be decreased. Even the separated case $E\subset\overline D(a,\eta/2)$ with $\eta\ll\delta/\log(1/\cpt E)$ is open.
-
-The mass near $E$ must enter any proof. In the M\"obius family the mass near $E$ is small and the loss $\eta^{1-c}$ of Corollary~\ref{cor:B1} occurs. If the mass near $E$ is large, there may be no loss at all:
-
-\begin{example}\label{ex:atom}
-Let $u(z)=\log|z-1|-\log2$ (so $\mu=\delta_1$, $M=\log2$, and $u\le0$ on $\D$), let $0<\eta<1/2$, $E=\overline D(1-\eta,\eta/2)$ and $\delta=\log\frac4{3\eta}$. For $z\in E$ we have $|z-1|\le\frac32\eta$, so $u\le-\delta$ on $E$, and $(u,E,\delta)\in\cA$ with $\cpt E=\eta/2$ and $E\subset\overline D(a,\eta/2)$, $a=1-\eta$. Here $A_{c\delta}=\D\cap\overline D(1,2e^{-c\delta})$ contains $\overline D(1-r/2,r/2)\setminus\{1\}$ with $r=2e^{-c\delta}=2(3\eta/4)^c$, so $\cpt A_{c\delta}\ge r/2$ and
+\begin{proof}
+Let $E\subset\Dc(0,s)$, let $K\subset E$ be compact with $\cpt K>0$, and let $\beta$ be the maximum of $|1-\bar yz|$ for $z,y\in K$. We have $G(z,y)=\log\frac1{|z-y|}+\log|1-\bar yz|$. So $\VD(K)\le\log\frac1{\cpt K}+\log\beta$, that is, $\capD K\ge\frac1\beta\cpt K$. Let $V=\VD(K)$ and $F=F_{cV}$ as in Lemma~\ref{lem:greenlevel}. Then $F\subset\Dc(0,s^c)$, so $|1-\bar yz|\ge1-s^{2c}$ for $z,y\in F$, and therefore $\cpt F\ge(1-s^{2c})\capD F$. By the proof of Theorem~\ref{thm:green}, $F\subset A_{c\delta}$ and $\capD F\ge(\capD K)^c$. Together,
 \[
-\frac{\cpt A_{c\delta}}{(\cpt E)^c}\ge\frac{(3\eta/4)^c}{(\eta/2)^c}=\Bigl(\frac32\Bigr)^c>1,
+\cpt A_{c\delta}\ge\cpt F\ge(1-s^{2c})(\capD K)^c\ge(1-s^{2c})\beta^{-c}(\cpt K)^c .
 \]
-while Corollary~\ref{cor:B1} only gives the lower bound $\frac c23^{-c}\eta^{1-c}$. In the M\"obius family of Remark~\ref{rem:B1sharp}, $\log(1/\cpt E)\ge0.85\,\delta/m\ge0.85\,\delta/\eta$ when $\delta\ge m$ (Proposition~\ref{prop:C}(c)); here $\log(1/\cpt E)=\delta+\log\frac32$. So the position of $E$ alone does not force $\log(1/\cpt E)\gtrsim\delta/\eta$.
-\end{example}
+Since $\beta\le2$, (a) follows. In (b) we can take $s=1-\frac\eta2$. Then $1-s^{2c}\ge1-s^c\ge c(1-s)=\frac{c\eta}2$. For $z,y\in\Dc(a,\eta/2)\cap\D$ we have $1-\bar yz=(1-|a|^2)+\bar a(a-z)+(\bar a-\bar y)z$, so $\beta\le2\eta+\frac\eta2+\frac\eta2=3\eta$.
+\end{proof}
 
-A proof of \Qdelta\ near $\T$ therefore has to interpolate between the regime of small mass near $E$ (M\"obius-type loss, which the mass bound limits through Lemma~\ref{lem:minmass} and Lemma~\ref{lem:S}) and the regime of large mass near $E$ (no loss). The following lemma, if true, would be the key local step. For $z_0\in\D$ and $r\in(0,1)$ put $m_r=\mu(D(z_0,r))$.
+The order $\eta^{1-c}$ in (b) cannot be improved, even for admissible triples and for fixed $\delta$. To see this, take $u=u_a$ from Section~\ref{sec:examples}, $E=A_\delta$ and let $a\to1$. Then $r=e^{-\delta/m}\to0$, so $E\subset\Dc(a,\eta/2)$ for $a$ close to $1$, and by \eqref{eq:capAt} the quotient $\cpt A_{c\delta}/(\cpt E)^c$ is $(1+o(1))(1-a^2)^{1-c}=(1+o(1))(2\eta)^{1-c}$. In this family $\eta=(2+o(1))\,\delta/\log(1/\cpt E)$. So here the last factor in \eqref{eq:main} is the price for passing from the Green capacity to the logarithmic capacity at the distance $\eta$ from the circle.
 
-\begin{problem}[a missing lemma]\label{prob:ML}
-Is there a constant $C=C(c)$ with the following property? Let $(u,E,\delta)\in\cA$, $z_0\in A_\delta$ and $r\in(0,1)$. If $m_r\ge Cr$, then
+\section{Remarks on the hypotheses}\label{sec:hyp}
+
+\subsection{The harmonic summand}
+
+\begin{proposition}\label{prop:harmonic}
+Let $0<c<1$ and $\delta>0$. For every $R\in(0,1]$ there is a harmonic polynomial $h:\C\to\R$ with $h<0$ on $\overline\D$ such that
 \[
-\cpt\Bigl(A_{c\delta}\cap\overline D\bigl(z_0,\tfrac{m_r}C\bigr)\Bigr)\ \ge\ \frac1C\,m_r^{1-c}\,\Bigl(\cpt\bigl(A_\delta\cap\overline D(z_0,r)\bigr)\Bigr)^c .
+\frac R2\le\cpt\{z\in\D:h(z)\le-\delta\}\le2R\qquad\text{and}\qquad\cpt\{z\in\D:h(z)\le-c\delta\}\le\frac{2R}c .
 \]
-\end{problem}
+\end{proposition}
 
-For the M\"obius family of Proposition~\ref{prop:C} with $z_0=a$ one has $m_r=m$ for $r<1-|a|$, and for large $\delta/m$ the set $A_\delta$ lies in $\overline D(a,m/C)$; by Proposition~\ref{prop:C}(a) the factor $m_r^{1-c}$ can then be improved at most by a constant factor. The form of the localization ($\overline D(z_0,m_r/C)$) has been tested only on one-atom configurations and may need adjustment. The problem does not cover diffuse dips ($m_r<Cr$ at all small scales, for instance area measure), and a natural way for it to fail is that sublevel sets just outside $\D$ carry part of the capacity, so that a two-constants argument localized to a disc around $z_0$ that leaves $\D$ cannot be used directly.
+\begin{proof}
+Let $g(z)=2\delta R\,\re\frac1{1+R/2-z}$. This function is positive and harmonic in a neighbourhood of $\overline\D$. Let $s>0$ and $\omega=1+\frac R2-z\neq0$. Then $g(z)\ge s$ if and only if $|\omega|^2\le\frac{2\delta R}s\re\omega$, that is, $|\omega-\frac{\delta R}s|\le\frac{\delta R}s$. So $\{z\in\overline\D:g(z)\ge s\}$ is the intersection of $\overline\D$ with the closed disc of radius $\delta R/s$ and centre $1+\frac R2-\frac{\delta R}s$. The Taylor polynomials of $\frac1{1+R/2-z}$ at $0$ converge uniformly on $\overline\D$. So there is a harmonic polynomial $h$ with $-g-\frac{c\delta}2\le h\le-g$ on $\overline\D$, and
+\[
+\{z\in\D:g(z)\ge t\}\subset\{z\in\D:h(z)\le-t\}\subset\{z\in\D:g(z)\ge t-\tfrac{c\delta}2\}\qquad(t>\tfrac{c\delta}2).
+\]
+For $t=\delta$ the first set contains $\Dc(1-\frac R2,\frac R2)\setminus\{1\}$, whose capacity is $\frac R2$, and the last set is contained in $\{g\ge\frac\delta2\}$, hence in a disc of radius $2R$. For $t=c\delta$ the last set is contained in a disc of radius $2R/c$.
+\end{proof}
 
-\begin{problem}[a stopping-time step]\label{prob:stop}
-For $(u,A_\delta,\delta)\in\cA$ with $\cpt A_\delta$ small, find $z_0\in A_\delta$ and $r\in(0,1)$ such that $m_r\ge Cr$ (with $C$ as in Problem~\ref{prob:ML}), $\cpt(A_\delta\cap\overline D(z_0,r))\ge(\cpt A_\delta)^{1+o(1)}$ and $m_r\gtrsim\delta/\log(1/\cpt A_\delta)$, where $o(1)$ denotes a quantity that tends to $0$ as $\cpt A_\delta\to0$, uniformly over the triples with the given $\delta$.
-\end{problem}
+So, if $u=U_\mu+h$ with an arbitrary harmonic function $h$ on $\C$ were allowed, then for every fixed $\delta$ there would be no bound of the form $\kappa(\cpt E)^\gamma$ with $\gamma<1$, not even with $\mu=0$.
 
-Problems~\ref{prob:ML} and~\ref{prob:stop} together would give, for $E=A_\delta$, $\cpt A_{c\delta}\ge\kappa(c)(\delta/\log(1/\cpt E))^{1-c}(\cpt E)^{c+o(1)}$, hence \Qdelta\ by Lemma~\ref{lem:relations}. Problem~\ref{prob:stop} is the disc counterpart of the $N$-adic stopping-time rule in the proof of the comparison lemma \cite[\S3]{BNS}; a step of the same kind would be needed in the interval version.
+\subsection{The mass and the size of \texorpdfstring{$\delta$}{delta}}
+If $(u,E,\delta)$ is an admissible triple and $0<\lambda\le1$, then $(\lambda u,E,\lambda\delta)$ is an admissible triple with the same set $\{\lambda u\le-c\lambda\delta\}=A_{c\delta}$. So small values of $\delta$ correspond to large masses. If no bound for $\mu(\C)$ were assumed, then one could take every $\lambda>0$, and by Corollary~\ref{cor:ideal}(ii) no bound $\kappa(\cpt E)^\gamma$ with $\gamma<1$ would hold, for any fixed value of $\delta$.
+
+\subsection{The closed disc}\label{sec:closed}
+Let $u=U_\mu-M$ with $\mu(\C)\le1$ and $u\le0$ on $\D$, and let $E$ be a Borel subset of $\overline\D$ with $\cpt E>0$ and $u\le-\delta$ on $E$. Then \eqref{eq:main} holds, with the same constant $k$ and with the same set $A_{c\delta}\subset\D$. To see this, let $K\subset E$ be compact with $\cpt K>0$, and let $0<\eta<(1-c)\delta$. Since $u$ is upper semicontinuous, $\{u<-\delta+\eta\}$ is an open set. It contains $K$, hence it contains $sK\subset\D$ if $s<1$ is sufficiently close to $1$. So $(u,sK,\delta-\eta)$ is an admissible triple. We apply Theorem~\ref{thm:main} to it, with $\frac{c\delta}{\delta-\eta}$ in place of $c$. Since $\cpt(sK)=s\cpt K$, the claim follows if we let $s\to1$, then $\eta\to0$ and then $\cpt K\to\cpt E$. The same argument applies to Theorem~\ref{thm:order}(a) and to the lower bound in Proposition~\ref{prop:large}. The upper bounds do not change if the sublevel sets are taken in $\overline\D$: the functions $u$ in the proof of Theorem~\ref{thm:order}(b), (c) vanish on $\T$, and in the example for Proposition~\ref{prop:large} the points of $\T$ do not change the capacity.
+
+\subsection{One atom}\label{sec:atom}
+The following observation shows how the mass limits the depth of $u$ near a point. Let $u=U_\mu-M$ with $\mu(\C)\le1$ and $u\le0$ on $\D$, and suppose that $\mu$ has an atom of mass $m>0$ at a point $a\in\D$. Let $v=U_{\mu-m\delta_a}-M$. This function is subharmonic on $\C$, $u(z)=m\log|z-a|+v(z)$, and
+\[
+v(a)\le m\log\frac em .
+\]
+Indeed, on the circle $|z-a|=m$ we have $u(z)\le\log(1+m)\le m$ by Lemma~\ref{lem:BW}, so $v\le m+m\log\frac1m$ there, and $v(a)$ is at most the mean of $v$ over this circle.
+
+This suggests where the last factor in \eqref{eq:main} comes from. If $v$ is nearly constant near $a$, then $A_t$ contains approximately the disc $\Dc(a,s_t)$ with $s_t=\frac mee^{-t/m}$. For these radii $s_{c\delta}=(m/e)^{1-c}s_\delta^c$, and $m$ is of the order $\delta/\log(1/s_\delta)$ if $\delta$ is fixed and $m$ is small. This is only a heuristic argument.
+
+\section{Open questions}\label{sec:open}
+
+\emph{Constants.} For fixed $c$ and $\delta$ let $\Phi(\eps)$ be the infimum of $\cpt A_{c\delta}$ over all admissible triples $(u,E,\delta)$ with $\cpt E=\eps$. By Theorem~\ref{thm:order}, the quotient of $\Phi(\eps)$ and $\eps^c(\delta/\log(1/\eps))^{1-c}$ lies between two positive absolute constants if $\eps$ is small in terms of $c$ and $\delta$. Does this quotient have a limit as $\eps\to0$, and what is the limit? For the functions $u_a$ of Section~\ref{sec:examples} in place of the infimum the limit is $4^{1-c}$, by \eqref{eq:capAt}.
+
+\emph{Other sets.} The proof of Theorem~\ref{thm:main} uses two properties of the set $\Omega=\overline\D$. First, the Green function $g_\Omega$ of $\C\setminus\Omega$ with pole at infinity satisfies $g_\Omega(z)\le\operatorname{dist}(z,\Omega)$. Second, mass near $\Omega$ can be moved into $\Omega$ at a bounded cost. For which compact sets $\Omega$ is there an inequality like \eqref{eq:main}, with $\Omega$ in place of $\D$, with a constant $k(\Omega)$ and with the exponent $\beta(1-c)$ in place of $1-c$, and what is the best number $\beta$? If $g_\Omega(z)\le C\operatorname{dist}(z,\Omega)^\alpha$, then the first part of the proof leads to $\beta=1/\alpha$. For length on an interval and fixed $\delta$, where $\alpha=\frac12$, the number $\beta=2$ is the right one \cite{Iv}. One can ask the same question for the unit ball of $\C^n$ and plurisubharmonic functions of logarithmic growth.
 
 \subsection*{Acknowledgments}
-This work was done with Grok Bot and Cursor agents.
+The proofs in this paper were generated using Grok Bot using Grok Build.
 
-\begin{thebibliography}{BGZ}
+\begin{thebibliography}{CDL}
 
-\bibitem[AG]{AG}
-D.~H.~Armitage and S.~J.~Gardiner, \emph{Classical potential theory}, Springer Monographs in Mathematics, Springer-Verlag, London, 2001.
+\bibitem[An1]{An1}
+V.~V.~Andrievskii, \emph{A {R}emez-type inequality in terms of capacity}, Complex Variables Theory Appl. \textbf{45} (2001), no.~1, 35--46, \href{https://doi.org/10.1080/17476930108815367}{doi:10.1080/17476930108815367}.
+
+\bibitem[An2]{An2}
+V.~V.~Andrievskii, \emph{Pointwise {R}emez-type inequalities in the unit disk}, Constr. Approx. \textbf{22} (2005), no.~3, 297--308, \href{https://doi.org/10.1007/s00365-004-0590-5}{doi:10.1007/s00365-004-0590-5}.
 
 \bibitem[BGZ]{BGZ}
 S.~Benelkourchi, V.~Guedj and A.~Zeriahi, \emph{Plurisubharmonic functions with weak singularities}, in: Complex analysis and digital geometry, Acta Univ. Upsaliensis Skr. Uppsala Univ. C Organ. Hist. 86, Uppsala Universitet, Uppsala, 2009, pp.~57--74; arXiv:0802.3265.
@@ -536,20 +712,38 @@ S.~Benelkourchi, V.~Guedj and A.~Zeriahi, \emph{Plurisubharmonic functions with 
 \bibitem[BNS]{BNS}
 A.~Borichev, F.~Nazarov and M.~Sodin, \emph{Lower bounds for quasianalytic functions, {II}. {T}he {B}ernstein quasianalytic functions}, Math. Scand. \textbf{95} (2004), no.~1, 44--58, \href{https://doi.org/10.7146/math.scand.a-14448}{doi:10.7146/math.scand.a-14448}; arXiv:math/0301217.
 
+\bibitem[CDL]{CDL}
+A.~Cuyt, K.~Driver and D.~S.~Lubinsky, \emph{On the size of lemniscates of polynomials in one and several variables}, Proc. Amer. Math. Soc. \textbf{124} (1996), no.~7, 2123--2136, \href{https://doi.org/10.1090/S0002-9939-96-03293-5}{doi:10.1090/S0002-9939-96-03293-5}.
+
+\bibitem[ELS]{ELS}
+T.~Erd\'elyi, X.~Li and E.~B.~Saff, \emph{Remez- and {N}ikolskii-type inequalities for logarithmic potentials}, SIAM J. Math. Anal. \textbf{25} (1994), no.~2, 365--383, \href{https://doi.org/10.1137/S0036141092234888}{doi:10.1137/S0036141092234888}.
+
+\bibitem[GM]{GM}
+J.~B.~Garnett and D.~E.~Marshall, \emph{Harmonic measure}, New Mathematical Monographs 2, Cambridge University Press, Cambridge, 2005, \href{https://doi.org/10.1017/CBO9780511546617}{doi:10.1017/CBO9780511546617}.
+
+\bibitem[GZ]{GZ}
+V.~Guedj and A.~Zeriahi, \emph{Intrinsic capacities on compact {K}\"ahler manifolds}, J. Geom. Anal. \textbf{15} (2005), no.~4, 607--639, \href{https://doi.org/10.1007/BF02922247}{doi:10.1007/BF02922247}.
+
 \bibitem[Iv]{Iv}
-Curated by Paata Ivanisvili, \emph{Four remarks on questions of F.~Nazarov and coauthors}, companion preprint, 2026.
+Curated by Paata Ivanisvili, \emph{Sublevel sets of logarithmic potentials on an interval: the sharp order}, companion paper, 2026.
 
 \bibitem[Ko]{Ko}
-S.~Ko{\l}odziej, \emph{The complex Monge--Amp\`ere equation and pluripotential theory}, Mem. Amer. Math. Soc. \textbf{178} (2005), no.~840.
+S.~Ko{\l}odziej, \emph{The complex {M}onge--{A}mp\`ere equation and pluripotential theory}, Mem. Amer. Math. Soc. \textbf{178} (2005), no.~840, \href{https://doi.org/10.1090/memo/0840}{doi:10.1090/memo/0840}.
 
-\bibitem[La]{La}
-N.~S.~Landkof, \emph{Foundations of modern potential theory}, Grundlehren der mathematischen Wissenschaften 180, Springer-Verlag, New York--Heidelberg, 1972.
+\bibitem[Lub]{Lub}
+D.~S.~Lubinsky, \emph{Small values of polynomials and potentials with {$L_p$} normalization}, Proc. Amer. Math. Soc. \textbf{127} (1999), no.~2, 529--536, \href{https://doi.org/10.1090/S0002-9939-99-04549-9}{doi:10.1090/S0002-9939-99-04549-9}.
+
+\bibitem[Ma]{Ma}
+E.~Malinnikova, \emph{Propagation of smallness for solutions of generalized {C}auchy--{R}iemann systems}, Proc. Edinb. Math. Soc. (2) \textbf{47} (2004), no.~1, 191--204, \href{https://doi.org/10.1017/S0013091503000245}{doi:10.1017/S0013091503000245}.
 
 \bibitem[Ra]{Ra}
-T.~Ransford, \emph{Potential theory in the complex plane}, London Mathematical Society Student Texts 28, Cambridge University Press, Cambridge, 1995.
+T.~Ransford, \emph{Potential theory in the complex plane}, London Mathematical Society Student Texts 28, Cambridge University Press, Cambridge, 1995, \href{https://doi.org/10.1017/CBO9780511623776}{doi:10.1017/CBO9780511623776}.
 
 \bibitem[ST]{ST}
-E.~B.~Saff and V.~Totik, \emph{Logarithmic potentials with external fields}, Grundlehren der mathematischen Wissenschaften 316, Springer-Verlag, Berlin, 1997.
+E.~B.~Saff and V.~Totik, \emph{Logarithmic potentials with external fields}, Grundlehren der mathematischen Wissenschaften 316, Springer, Berlin, 1997, \href{https://doi.org/10.1007/978-3-662-03329-6}{doi:10.1007/978-3-662-03329-6}.
+
+\bibitem[Ze]{Ze}
+A.~Zeriahi, \emph{Volume and capacity of sublevel sets of a {L}elong class of plurisubharmonic functions}, Indiana Univ. Math. J. \textbf{50} (2001), no.~1, 671--703, \href{https://doi.org/10.1512/iumj.2001.50.2062}{doi:10.1512/iumj.2001.50.2062}.
 
 \end{thebibliography}
 

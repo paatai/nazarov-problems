@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+Problem N215. Claims: for Brownian polymers in a Poisson environment, d >= 3, in the whole L^2 region: factorization formula with L^1 error C T^{-(d-2)/(d+2)} + C (|y-x|/T)^{(d-2)/d} for |y-x| <= T = t-s (Theorem 2), tilted version at all endpoints (Theorem 1), failure along ballistic rays (Theorem 3). The rates and Theorem 3 are new as far as we can tell.
+Time: Mon Dec 21 09:53:39 PM PST 2026
+md5 of constructor_A.md: c832a5ddd3b8c1b1b715716abd0c6fbd

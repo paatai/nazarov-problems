@@ -1,0 +1,17 @@
+Curated by Paata Ivanisvili
+
+Target volume-product-intersection-body (N112, N113), constructor pass A.  Time: 22 December 2026, 10:20 PT.
+
+constructor_A.md  [PROVED]  N113, dimension 3 completely:
+  every origin-symmetric convex body K in R^3 whose surface area measure has the density C |K cap u^perp|^4 is an ellipsoid (Busemann-Petty Problem 8, n = 3; no smoothness, no closeness to the ball).
+  Main new inequality: for K in isotropic position S(K)^3 (int A_K^3)^4 >= 144 pi^2 |K|^2 (int A_K^4)^3, equality only for balls.  Uses one table with 13 rows (interval arithmetic, code_A/p8_table.py).
+  Open: n >= 4.
+
+constructor_A2.md  [PROVED, local]  N112/N113, all n >= 3:
+  Conjecture S (|IK||(IK)^o| >= |K||K^o|) near ellipsoids, no smoothness, with the sharp contraction factor (3/(n+1))^2 of the Santalo deficit; stability form of the local theorem for Problems 5 and 8;
+  Conjecture S for all bodies is equivalent to a uniform contraction.  Problem 5 itself stays open.
+
+blind_statements_A.md  statements only (Part 1: Problem 8 in R^3; Part 2: the local theorem).
+37ffcb93feaa3850c086c29df02af498  constructor_A.md
+58138fb0e6dc28a7a577471375d93e12  constructor_A2.md
+1e40d4e678b7478e816cb6740b97b0bd  blind_statements_A.md

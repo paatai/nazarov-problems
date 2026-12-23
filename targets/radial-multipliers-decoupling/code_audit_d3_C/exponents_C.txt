@@ -1,0 +1,14 @@
+38 inequalities hold; J=1004000000, tau=9.96e-16
+smallest slacks:
+   1.000e-30  top level: A^2 <= r
+   1.000e-09  q(P-P') = O(H^1.002)
+   1.000e-09  pi(z) = mu xi + O(H^.0024)
+   1.000e-09  (6.13) case beta
+   4.930e-05  error e_P
+   5.000e-05  L1 cost, top (ii)
+   5.000e-05  H_j vs radii, j<m
+   1.000e-04  top density
+   1.000e-04  cells -> (4.2)
+   1.000e-04  bad points
+   1.000e-04  distance of blocks
+   2.500e-04  L1 cost, lists

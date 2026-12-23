@@ -1,0 +1,16 @@
+n=  5 a=t*P4    t_max~0.164: eta=3.8e-01 D/eta=0.074 n*e/eta=0.114 | eta=3.4e-02 D/eta=0.062 n*e/eta=0.096 | eta=9.6e-04 D/eta=0.058 n*e/eta=0.090
+n=  5 a=t*-P4   t_max~0.131: eta=2.4e-01 D/eta=0.048 n*e/eta=0.075 | eta=2.2e-02 D/eta=0.054 n*e/eta=0.085 | eta=6.1e-04 D/eta=0.057 n*e/eta=0.088
+n=  5 a=t*P6    t_max~0.084: eta=1.5e-01 D/eta=0.046 n*e/eta=0.056 | eta=1.3e-02 D/eta=0.040 n*e/eta=0.049 | eta=3.7e-04 D/eta=0.038 n*e/eta=0.047
+n=  5 a=t*P2+P4 t_max~0.164: eta=5.7e-01 D/eta=0.048 n*e/eta=0.226 | eta=5.2e-02 D/eta=0.042 n*e/eta=0.167 | eta=1.4e-03 D/eta=0.039 n*e/eta=0.147
+n= 20 a=t*P4    t_max~0.320: eta=9.2e-02 D/eta=0.145 n*e/eta=0.305 | eta=8.3e-03 D/eta=0.074 n*e/eta=0.137 | eta=2.3e-04 D/eta=0.064 n*e/eta=0.117
+n= 20 a=t*-P4   t_max~0.205: eta=3.8e-02 D/eta=0.048 n*e/eta=0.089 | eta=3.4e-03 D/eta=0.057 n*e/eta=0.104 | eta=9.4e-05 D/eta=0.061 n*e/eta=0.112
+n= 20 a=t*P6    t_max~0.205: eta=5.2e-03 D/eta=0.100 n*e/eta=0.152 | eta=4.7e-04 D/eta=0.057 n*e/eta=0.079 | eta=1.3e-05 D/eta=0.051 n*e/eta=0.071
+n= 20 a=t*P2+P4 t_max~0.320: eta=8.8e-01 D/eta=0.030 n*e/eta=0.929 | eta=7.9e-02 D/eta=0.011 n*e/eta=0.324 | eta=2.2e-03 D/eta=0.007 n*e/eta=0.247
+n= 80 a=t*P4    t_max~0.400: eta=9.4e-03 D/eta=0.103 n*e/eta=0.236 | eta=8.4e-04 D/eta=0.069 n*e/eta=0.135 | eta=2.3e-05 D/eta=0.063 n*e/eta=0.124
+n= 80 a=t*-P4   t_max~0.205: eta=2.5e-03 D/eta=0.055 n*e/eta=0.108 | eta=2.2e-04 D/eta=0.060 n*e/eta=0.117 | eta=6.1e-06 D/eta=0.062 n*e/eta=0.121
+n= 80 a=t*P6    t_max~0.320: eta=6.0e-05 D/eta=0.063 n*e/eta=0.095 | eta=5.4e-06 D/eta=0.056 n*e/eta=0.082 | eta=1.5e-07 D/eta=0.054 n*e/eta=0.080
+n= 80 a=t*P2+P4 t_max~0.320: eta=8.2e-01 D/eta=0.010 n*e/eta=1.068 | eta=7.3e-02 D/eta=0.001 n*e/eta=0.317 | eta=2.0e-03 D/eta=0.001 n*e/eta=0.258
+n=300 a=t*P4    t_max~0.400: eta=6.8e-04 D/eta=0.069 n*e/eta=0.138 | eta=6.1e-05 D/eta=0.064 n*e/eta=0.128 | eta=1.7e-06 D/eta=0.063 n*e/eta=0.125
+n=300 a=t*-P4   t_max~0.205: eta=1.8e-04 D/eta=0.060 n*e/eta=0.119 | eta=1.6e-05 D/eta=0.062 n*e/eta=0.122 | eta=4.4e-07 D/eta=0.062 n*e/eta=0.124
+n=300 a=t*P6    t_max~0.320: eta=3.2e-07 D/eta=0.056 n*e/eta=0.083 | eta=2.9e-08 D/eta=0.055 n*e/eta=0.083 | eta=8.0e-10 D/eta=0.055 n*e/eta=0.082
+n=300 a=t*P2+P4 t_max~0.320: eta=8.2e-01 D/eta=0.001 n*e/eta=0.849 | eta=7.4e-02 D/eta=0.000 n*e/eta=0.312 | eta=2.0e-03 D/eta=0.000 n*e/eta=0.258

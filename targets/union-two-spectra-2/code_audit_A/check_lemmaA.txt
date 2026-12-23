@@ -1,0 +1,3 @@
+D=1: smallest admissible b found=4.021; decay exponent of |psi| for u=(1-cos)^D: -0.503 (theory -1/(2D)=-0.500)
+D=2: smallest admissible b found=8.082; decay exponent of |psi| for u=(1-cos)^D: -0.289 (theory -1/(2D)=-0.250)
+D=3: smallest admissible b found=12.181; decay exponent of |psi| for u=(1-cos)^D: -0.188 (theory -1/(2D)=-0.167)

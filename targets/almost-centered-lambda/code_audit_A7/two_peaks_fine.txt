@@ -1,0 +1,8 @@
+n=4 lambda=0.2: growth 11.4, 9.2 lambda, log-range 2.3+1.5, ratio of fluxes 1.0: J/lambda = 2.789 for two peaks, 2.793 for one of them
+n=4 lambda=0.1: growth 13.0, 10.9 lambda, log-range 0.6+1.3, ratio of fluxes 1.0: J/lambda = 2.583 for two peaks, 2.660 for one of them
+n=4 lambda=0.05: growth 12.4, 7.7 lambda, log-range 8.2+1.4, ratio of fluxes 1.0: J/lambda = 2.923 for two peaks, 2.882 for one of them
+n=4 lambda=0.025: growth 10.9, 7.5 lambda, log-range 10.0+7.7, ratio of fluxes 1.0: J/lambda = 2.992 for two peaks, 2.953 for one of them
+n=5 lambda=0.2: growth 7.1, 10.0 lambda, log-range 1.0+1.4, ratio of fluxes 1.0: J/lambda = 4.857 for two peaks, 4.850 for one of them
+n=5 lambda=0.1: growth 9.2, 12.3 lambda, log-range 2.8+1.4, ratio of fluxes 1.0: J/lambda = 4.691 for two peaks, 4.702 for one of them
+n=5 lambda=0.05: growth 6.5, 5.6 lambda, log-range 8.3+1.4, ratio of fluxes 1.0: J/lambda = 4.602 for two peaks, 4.362 for one of them
+n=5 lambda=0.025: growth 8.3, 7.5 lambda, log-range 12.7+8.7, ratio of fluxes 0.03: J/lambda = 4.485 for two peaks, 4.478 for one of them

@@ -1,0 +1,10 @@
+rank over Q of 1, xA, xB, yA, yB in Q(cos 10): 3 (independent iff 5)
+closing residual 2.0014830212433605e-16
+closing residual 1.2412670766236366e-16
+closing residual 4.002966042486721e-16
+closing residual 1.5700924586837752e-16
+closing residual 7.850462293418876e-17
+rank modulo Q of xA, xB, yA, yB: 2
+q(A,B) up to a factor: A**2 - B**2
+discriminant of q: 4
+rational zeros B/A: [-1, 1]

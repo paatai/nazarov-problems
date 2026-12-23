@@ -1,0 +1,4 @@
+box 0: 6000 cases, no arc found in 0, violations 0; (upper bound - best arc): smallest 0.000728, median 0.02340, largest 1.0947
+box 0: 2500 cases, no arc found in 0, violations 0; (upper bound - best arc): smallest 0.000729, median 0.01356, largest 0.9423
+box 1: 2500 cases, no arc found in 0, violations 0; (upper bound - best arc): smallest 0.001001, median 0.07396, largest 0.4583
+box 0: 6000 cases, no arc found in 0, violations 0; (upper bound - best arc): smallest 0.000969, median 0.02397, largest 1.0597

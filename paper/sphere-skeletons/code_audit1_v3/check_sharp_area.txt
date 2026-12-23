@@ -1,0 +1,26 @@
+1. dv/dx for caps minus the formula in part (c): 0
+   gradient of v(zeta)-v(u): [0, 0]
+   kernel, largest error: 1.7e-16
+   angular integral, errors: ['2.2e-16', '-2.2e-16', '-8.9e-16']
+2. I(tau) against tau*I'(0):
+   al=1.2 tau=0.00: area 2.40000 pi, I=+0.000000, tau*I'(0)=0.000000
+   al=1.2 tau=0.01: area 2.41898 pi, I=+0.069607, tau*I'(0)=0.069001
+   al=1.2 tau=0.05: area 2.49406 pi, I=+0.359104, tau*I'(0)=0.345005
+   al=1.2 tau=0.20: area 2.75929 pi, I=+1.534724, tau*I'(0)=1.380021
+   al=1.3 tau=0.00: area 2.60000 pi, I=+0.000000, tau*I'(0)=0.000000
+   al=1.3 tau=0.01: area 2.61777 pi, I=+0.075372, tau*I'(0)=0.074793
+   al=1.3 tau=0.05: area 2.68773 pi, I=+0.387331, tau*I'(0)=0.373967
+   al=1.3 tau=0.20: area 2.93096 pi, I=+1.636009, tau*I'(0)=1.495866
+   al=1.5 tau=0.00: area 3.00000 pi, I=+0.000000, tau*I'(0)=0.000000
+   al=1.5 tau=0.01: area 3.01408 pi, I=+0.089329, tau*I'(0)=0.088858
+   al=1.5 tau=0.05: area 3.06908 pi, I=+0.454828, tau*I'(0)=0.444288
+   al=1.5 tau=0.20: area 3.25525 pi, I=+1.867360, tau*I'(0)=1.777153
+3. formula (8.8): quotient int(1/z+conj z)rho / (2 int rho) - 1 at the base point x; positive means that V increases towards the sink, so (b) fails:
+   al=1.20 tau=0.50 x=5e-01: area 3.18309 pi, quotient-1 = -1.037e-01
+   al=1.20 tau=0.50 x=1e-01: area 3.18309 pi, quotient-1 = +2.877e-03
+   al=1.20 tau=0.20 x=1e-02: area 2.75929 pi, quotient-1 = +9.834e-06
+   al=1.20 tau=0.10 x=1e-03: area 2.58565 pi, quotient-1 = +6.756e-08
+   al=1.10 tau=0.20 x=2e-04: area 2.58001 pi, quotient-1 = +2.880e-09
+   al=1.12 tau=0.10 x=1e-05: area 2.43320 pi, quotient-1 = +7.083e-12
+   al=0.98 tau=0.02 x=1e-03: area 1.99999 pi, quotient-1 = -2.541e-06
+4. al=1.2, tau=0.5: V(x)-V(0) on the axis: x=0.050: +0.000913, x=0.100: +0.002927, x=0.200: +0.007198, x=0.250: +0.008081, x=0.255: +0.008085, x=0.260: +0.008070, x=0.300: +0.007227, x=0.400: -0.002339, x=1.000: -0.453437 (maximum inside, near x = 0.254)

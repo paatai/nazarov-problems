@@ -1,0 +1,24 @@
+start: midpoint of a side   n=   2  Lambda_n=     1.89  Lambda_n/n= 0.947  max_k log(||w_n||/|w_n'(x_k)|)=  0.69
+start: midpoint of a side   n=   3  Lambda_n=     2.21  Lambda_n/n= 0.737  max_k log(||w_n||/|w_n'(x_k)|)=  0.24
+start: midpoint of a side   n=  10  Lambda_n=     4.85  Lambda_n/n= 0.485  max_k log(||w_n||/|w_n'(x_k)|)=  0.19
+start: midpoint of a side   n=  50  Lambda_n=    20.14  Lambda_n/n= 0.403  max_k log(||w_n||/|w_n'(x_k)|)=  0.50
+start: midpoint of a side   n= 100  Lambda_n=    27.64  Lambda_n/n= 0.276  max_k log(||w_n||/|w_n'(x_k)|)=  0.58
+start: midpoint of a side   n= 200  Lambda_n=    36.48  Lambda_n/n= 0.182  max_k log(||w_n||/|w_n'(x_k)|)= -0.01
+start: midpoint of a side   n= 400  Lambda_n=    71.24  Lambda_n/n= 0.178  max_k log(||w_n||/|w_n'(x_k)|)= -0.06
+start: midpoint of a side   n= 800  Lambda_n=    93.63  Lambda_n/n= 0.117  max_k log(||w_n||/|w_n'(x_k)|)= -0.10
+start: corner               n=   2  Lambda_n=     1.41  Lambda_n/n= 0.707  max_k log(||w_n||/|w_n'(x_k)|)=  0.35
+start: corner               n=   3  Lambda_n=     3.00  Lambda_n/n= 1.000  max_k log(||w_n||/|w_n'(x_k)|)=  1.04
+start: corner               n=  10  Lambda_n=     4.85  Lambda_n/n= 0.485  max_k log(||w_n||/|w_n'(x_k)|)=  0.19
+start: corner               n=  50  Lambda_n=    20.15  Lambda_n/n= 0.403  max_k log(||w_n||/|w_n'(x_k)|)=  0.51
+start: corner               n= 100  Lambda_n=    27.62  Lambda_n/n= 0.276  max_k log(||w_n||/|w_n'(x_k)|)=  0.58
+start: corner               n= 200  Lambda_n=    32.02  Lambda_n/n= 0.160  max_k log(||w_n||/|w_n'(x_k)|)= -0.47
+start: corner               n= 400  Lambda_n=    70.84  Lambda_n/n= 0.177  max_k log(||w_n||/|w_n'(x_k)|)=  0.25
+start: corner               n= 800  Lambda_n=    88.37  Lambda_n/n= 0.110  max_k log(||w_n||/|w_n'(x_k)|)= -0.19
+start: generic point        n=   2  Lambda_n=     1.54  Lambda_n/n= 0.768  max_k log(||w_n||/|w_n'(x_k)|)=  0.44
+start: generic point        n=   3  Lambda_n=     2.82  Lambda_n/n= 0.939  max_k log(||w_n||/|w_n'(x_k)|)=  0.86
+start: generic point        n=  10  Lambda_n=     4.82  Lambda_n/n= 0.482  max_k log(||w_n||/|w_n'(x_k)|)=  0.29
+start: generic point        n=  50  Lambda_n=    15.07  Lambda_n/n= 0.301  max_k log(||w_n||/|w_n'(x_k)|)=  0.32
+start: generic point        n= 100  Lambda_n=    17.99  Lambda_n/n= 0.180  max_k log(||w_n||/|w_n'(x_k)|)= -0.59
+start: generic point        n= 200  Lambda_n=    37.76  Lambda_n/n= 0.189  max_k log(||w_n||/|w_n'(x_k)|)=  0.11
+start: generic point        n= 400  Lambda_n=    67.65  Lambda_n/n= 0.169  max_k log(||w_n||/|w_n'(x_k)|)=  0.01
+start: generic point        n= 800  Lambda_n=    72.23  Lambda_n/n= 0.090  max_k log(||w_n||/|w_n'(x_k)|)= -0.32

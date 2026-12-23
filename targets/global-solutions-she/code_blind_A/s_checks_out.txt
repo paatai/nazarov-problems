@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+
+S3 step1 formulas, max rel err 3.219646771412954e-15
+S3 (c) violations 0
+S3 v=cy substitution err 9.992007221626409e-16
+S4 (i) max ratio (must be <=1) 0.9862342930804344
+Lemma A.4 Mahalanobis formula err 3.774758283725532e-15

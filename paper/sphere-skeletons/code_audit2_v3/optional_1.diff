@@ -1,0 +1,58 @@
+--- a/main.tex
++++ b/main.tex
+@@ -272,7 +272,7 @@
+ \end{equation}
+ It satisfies $\Delta_SV=-k$ in $D$.
+ \item[(b)] If $\Area(D)\le2\pi$, then $V$ is strictly decreasing along every hyperbolic geodesic of $D$ that ends at the sink, that is, along $\Phi(\gamma)$ for every geodesic $\gamma$ of $\DD$ that ends at $s_0$. In particular, $V$ has no critical point in $D$.
+-\item[(c)] If $D$ is a spherical cap with $\Area(D)>3\pi$, then $V$ has a critical point in $D$.
++\item[(c)] If $D$ is a spherical cap, then $V$ has a critical point in $D$ if and only if $\Area(D)>3\pi$.
+ \end{enumerate}
+ \end{theorem}
+ 
+@@ -280,7 +280,7 @@
+ \[
+ \Bigl|\int_\DD\Bigl(\frac1\eta+\bar\eta\Bigr)\rho\,dA\Bigr|<2\int_\DD\rho\,dA,\qquad\rho=\frac{|\psi'|^2}{(1+|\psi|^2)^2},
+ \]
+-for nonconstant meromorphic functions $\psi$ in $\DD$ with $\int_\DD\rho\,dA\le\frac\pi2$ (Proposition~\ref{prop:ineq}). We do not know the largest area for which (b) is true.
++for nonconstant meromorphic functions $\psi$ in $\DD$ with $\int_\DD\rho\,dA\le\frac\pi2$ (Proposition~\ref{prop:ineq}). We do not know the largest area for which (b) is true; it is smaller than $3\pi$ (Remark~\ref{rem:alpha}).
+ 
+ The following theorem shows that Theorem~\ref{thm:degree} cannot be improved for all $N$.
+ 
+@@ -938,6 +938,28 @@
+ \]
+ The outward normal at $(x,\gamma_i(x)+\tau)$ is the one at $(x,\gamma_i(x))$, where $\partial_nV=0$, and $\nabla V$ is uniformly continuous on compact subsets of $\overline D\setminus\{a\}$. So the boundary integral tends to $0$ as $\tau\to0$, and $\int_D\nabla V\cdot\nabla g_i\,dA=k\int_Dg_i\,d\mu$. For $i=0$ this holds by Green's formula. Summation over $i$ and the change of variables $z=\Phi(\zeta)$ give the identity in (ii). The same change of variables shows that $v\in W^{1,2}(\DD\setminus D(s_0,r))$ for every $r>0$, because $V$ and $\nabla V$ are bounded on $\Phi(\DD\setminus D(s_0,r))$.
+ \end{proof}
++
++\begin{remark}[Domains of area less than $3\pi$]\label{rem:alpha}
++\emph{There are simply connected domains $D\subset S^2$ with $\Area(D)<3\pi$ for which $V$ has a critical point in $D$.} Let $\Phi(\zeta)=c\zeta-\eps\zeta^3$, where $c>0$ is close to $\sqrt3$ and $\eps\ge0$ is small. Then $\Re\Phi'>0$ on $\overline\DD$, so $\Phi$ is injective on $\overline\DD$. Let $D=\Phi(\DD)$, $s_0=1$ and $k=1$. The density $\varrho$ is smooth on $\overline\DD$ and symmetric about the real axis, so $\varrho(re^{i\varphi})=\sum_{m\ge0}\varrho_m(r)\cos m\varphi$; let $M_m=\int_0^1\varrho_m(r)r^{m+1}\,dr$. The function~\eqref{eq:v} is smooth on $\overline\DD\setminus\{1\}$, its normal derivative vanishes on $\TT\setminus\{1\}$, and it tends to $-\infty$ at $1$. For $|\zeta|=1$ we have $|1-\bar w\zeta|=|\zeta-w|$, and $\log|e^{i\theta}-re^{i\varphi}|=-\sum_{m\ge1}\frac{r^m}m\cos m(\theta-\varphi)$ for $r<1$. Hence
++\[
++v(e^{i\theta})=\sum_{m\ge1}\frac{M_m}m\cos m\theta+\frac{\Area(D)}\pi\log|e^{i\theta}-1| .
++\]
++Since $\Delta v=-\varrho$ and $\partial_nv=0$ on $\TT\setminus\{1\}$, the second normal derivative of $v$ at $-1$ is
++\[
++q=-\varrho(-1)-\partial_\theta^2v(e^{i\theta})\big|_{\theta=\pi}=-\varrho(-1)+\sum_{m\ge1}(-1)^mmM_m+\frac{\Area(D)}{4\pi} .
++\]
++If $q>0$, then $V$ has a critical point in $D$. Indeed, the function $g(x)=v(-x)$, $-1<x\le1$, satisfies $g'(1)=0$ and $g''(1)=q>0$, so $g'(x)<0$ for $x<1$ close to $1$; and $g(x)\to-\infty$ as $x\to-1$. So $g'$ has a zero in $(-1,1)$, and by symmetry it gives a critical point of $v$.
++
++For $\eps=0$ we have $\varrho=4c^2(1+c^2r^2)^{-2}$, $q=c^2(c^2-3)(1+c^2)^{-2}$ and $\Area(D)=4\pi c^2/(1+c^2)$. At $c=\sqrt3$ the values of the last two functions are $0$ and $3\pi$, and their derivatives with respect to $c$ are $\frac{3\sqrt3}8$ and $\frac{\sqrt3}2\pi$. The derivative of $\varrho$ with respect to $\eps$ at $c=\sqrt3$, $\eps=0$ is $-\mathsf f(r)\cos2\varphi$ with
++\[
++\mathsf f(r)=\frac{24}{\sqrt3}\Bigl(\frac{3r^2}{(1+3r^2)^2}-\frac{6r^4}{(1+3r^2)^3}\Bigr).
++\]
++So the derivative of $\Area(D)$ with respect to $\eps$ is $0$, and that of $q$ is
++\[
++\mathsf f(1)-2\int_0^1\mathsf f(r)r^3\,dr=\frac{3\sqrt3}4-\frac{24}{\sqrt3}\biggl[\frac{u^3}{(1+3u)^2}\biggr]_{u=0}^{1}=\frac{3\sqrt3}4-\frac{\sqrt3}2=\frac{\sqrt3}4 .
++\]
++For $c=\sqrt3-\frac\eps2$ and $\eps\to0$ this gives $\Area(D)=3\pi-\frac{\sqrt3}4\pi\eps+O(\eps^2)$ and $q=\bigl(\frac{\sqrt3}4-\frac{3\sqrt3}{16}\bigr)\eps+O(\eps^2)$. So $\Area(D)<3\pi$ and $q>0$ for small $\eps>0$.
++\end{remark}
+ 
+ \section{Vertices of small degree and loop saddles}\label{sec:degree}
+ 
+@@ -1553,7 +1575,7 @@
+ What is the largest number $\alpha$ such that Theorem~\textup{\ref{thm:sink}(b)} holds for all simply connected domains $D\subset S^2$ with $\Area(D)<\alpha$, in place of the condition $\Area(D)\le2\pi$?
+ \end{question}
+ 
+-By Theorem~\ref{thm:sink}, $2\pi\le\alpha\le3\pi$, and for spherical caps the bound $3\pi$ is exact. The numerical evaluation of~\eqref{eq:slope} for the image $D$ of the unit disc under $\Phi(\zeta)=(0.112\,\zeta+0.040\,\zeta^2+0.025\,\zeta^3)/(1-0.966\,\zeta-0.037\,\zeta^2-0.070\,\zeta^3)$, whose area is about $2.964\,\pi$, indicates that $\alpha<3\pi$.
++By Theorem~\ref{thm:sink} and Remark~\ref{rem:alpha}, $2\pi\le\alpha<3\pi$; for spherical caps the bound $3\pi$ is exact.
+ 
+ \subsection*{Many points}
+ By~\cite[Theorem~4]{HPZ21} the expected number of maxima is of order $N/\log N$. When $A$ is Morse--Smale, the average degree of the vertices of $K_A$ is $2S/M=2(N+M-2)/M$. So, by Markov's inequality, this quantity tends to infinity in probability as $N\to\infty$. It would be interesting to describe the typical local structure of the skeleton, for instance the distribution of the degree of a typical vertex, as $N\to\infty$.

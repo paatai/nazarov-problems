@@ -1,0 +1,29 @@
+A. constants and formulas
+  ok    int (1-cos s) s^-2 ds = pi
+  ok    int (a^2+t^2)^(-3/2) dt = 2/a^2
+  ok    (2.5): delta/2, log(1/delta), 2
+  ok    Lemma 3.2: 1-(6/pi)/20-1/10 >= 4/5, sqrt(4/5) >= 0.89
+  ok    |B| = 8 pi rho-8 rho^2
+  ok    Hoelder exponents 1/4+2/3+1/12 = 1
+  ok    T/(4pi^2)-3/2 = T/(8pi^2) at T = 12 pi^2; mu(2/pi)T/(8pi^2) = mu T/(4pi^3)
+  ok    1/(T log T) <= 1/20 for T = 12 pi^2
+  ok    grad alpha = perp grad g
+  ok    Theorem 3(b): f'^2 = (1+q)(1-q)^3, maximum 27/16 at q = -1/2
+  ok    Theorem 3(b): (Lambda f)' = (4/3) f' and phi'' = 1/4 at -pi/6
+B. winding identity: int_S u.grad(alpha) = -2 pi psi(O)
+  8 random stream functions: defect of the symmetries 3e-14, largest error 4e-13
+C. crossing lemma: psi = cos x2 + 0.15 cos t cos 2x1 cos x2 + 0.1 sin(0.7t) sin 2x1 sin 2x2, T = 60, rho = 0.05
+  largest clockwise winding in N1, N2: 29.82, 29.82; needed for J = 3: T/(2 pi) = 9.55
+  labels m >= 1 of points of L in Phi_T(N): 1 2 3 4 5 6 7 8 9 10
+  neighbouring points with different labels that are not separated by Phi_T(L): 0
+D. (5.1) and (5.2)
+  D from (5.1): 49.06475, from its definition: 49.06425
+  (5.2) on exponentials: largest deviation from the symbol -xi_j xi_i^perp/|xi|: 6e-05 (integrals cut at |z| = 60)
+E. optional theorem G_T = G_R
+  S =     10: sup |u[chi_S](x)| S log S/|x| over |x| <= S/2: 0.397
+  S =    100: sup |u[chi_S](x)| S log S/|x| over |x| <= S/2: 0.305
+  S =   1000: sup |u[chi_S](x)| S log S/|x| over |x| <= S/2: 0.198
+  S =  10000: sup |u[chi_S](x)| S log S/|x| over |x| <= S/2: 0.126
+  period L =  12.8: |Lambda f_L-Lambda f| in L^2(Q_L) = 1.5e-01 (times L^2: 25.1), sup |u[f_L]-u[f]| near the support = 2.9e-02
+  period L =  25.6: |Lambda f_L-Lambda f| in L^2(Q_L) = 3.7e-02 (times L^2: 24.1), sup |u[f_L]-u[f]| near the support = 2.9e-03
+  period L =  51.2: |Lambda f_L-Lambda f| in L^2(Q_L) = 9.0e-03 (times L^2: 23.6), sup |u[f_L]-u[f]| near the support = 3.4e-04

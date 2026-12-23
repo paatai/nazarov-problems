@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+
+n=4 |G|=3.560  sup h_G/(|G|/2): method I 0.47105, method II 0.47105;  1/z term 4.4e-16, value at the end points 2.7e-15
+n=3 |G|=3.423  sup h_G/(|G|/2): method I 0.57470, method II 0.57470;  1/z term 1.6e-15, value at the end points 5.0e-15
+n=5 |G|=3.980  sup h_G/(|G|/2): method I 0.52048, method II 0.52048;  1/z term 3.8e-15, value at the end points 1.3e-14
+n=2 |G|=1.986  sup h_G/(|G|/2): method I 0.53642, method II 0.53642;  1/z term 4.4e-16, value at the end points 4.4e-16
+n=1 |G|=0.383  sup h_G/(|G|/2): method I 1.00000, method II 1.00000;  1/z term 0.0e+00, value at the end points 2.8e-17
+n=3 |G|=2.873  sup h_G/(|G|/2): method I 0.62234, method II 0.62233;  1/z term 8.9e-16, value at the end points 5.0e-16
+n=4 |G|=4.641  sup h_G/(|G|/2): method I 0.42392, method II 0.42392;  1/z term 2.0e-15, value at the end points 8.2e-15
+n=2 |G|=2.781  sup h_G/(|G|/2): method I 0.55273, method II 0.55273;  1/z term 1.1e-16, value at the end points 4.7e-16
+largest ratio sup h_G/(|G|/2) in 400 random cases (method I): 1.00000 (1 for one interval)

@@ -1,0 +1,580 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A supermartingale proof of the reverse Jensen inequality for the conditional gauge},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\Om}{\Omega}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\fm}{\mathfrak{m}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\loc}{\mathrm{loc}}
+
+\begin{document}
+
+\title[Reverse Jensen inequality for the conditional gauge]{A supermartingale proof of the reverse Jensen inequality\\ for the conditional gauge}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 60J45; Secondary 35J10, 47G10, 60J55, 60J65}
+\keywords{Conditional gauge, Feynman--Kac functional, Doob transform, conditioned Brownian motion, stable process, Khas'minskii's lemma, supermartingale, quasi-metric kernel, Green function}
+
+\begin{abstract}
+Let $X$ be Brownian motion in a domain, conditioned to hit a point $y$ before it leaves the domain, and let $q\ge0$. Frazier, Nazarov and Verbitsky proved that the expectation of $\exp\int q(X_t)\,dt$ is at most the exponential of a constant times the expectation of $\int q(X_t)\,dt$, if the Green function $G$ is quasi-metrically modifiable and the integral operator with kernel $G$ has norm less than $1$ on $L^2(q\,dx)$. Their proof is analytic, and they asked whether there is a probabilistic one. We write down an explicit supermartingale of the conditioned process that ends at $\exp\int q(X_t)\,dt$ and starts at a value not larger than the right side of the inequality. The proof is a form of Khas'minskii's lemma with a scale. It also applies to isotropic $\alpha$-stable processes, $0<\alpha<2$, and to conditioned right processes with a symmetric, quasi-metrically modifiable Green function. Its general form needs neither symmetry nor a lower bound for the potential kernel, and it gives a variant for the functional up to the exit time from an arbitrary open set. A family of finite symmetric Markov chains shows that the quasi-metric hypothesis cannot simply be dropped: symmetry and a norm less than $1$ alone do not give the inequality with a constant that depends only on the norm.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question}\label{ss:question}
+Let $0<\alpha\le2$, let $\Om\subset\R^n$, $n\ge2$, be open and connected, and let $G$ be the Green function of $(-\Delta)^{\alpha/2}$ on $\Om$. For a Borel function $q\ge0$ on $\Om$ put $d\omega=q\,dx$,
+\[
+Tg(x)=\int_\Om G(x,z)g(z)\,d\omega(z),\qquad G_1=G,\quad G_j(x,y)=\int_\Om G_{j-1}(x,z)G(z,y)\,d\omega(z)\quad(j\ge2),
+\]
+and $\cG=\sum_{j\ge1}G_j$. This is the minimal Green function of $(-\Delta)^{\alpha/2}-q$. We write $\|T\|$ for the norm of $T$ on $L^2(\omega)$. The function $G$ is \emph{quasi-metrically modifiable} with constant $\kappa$ if there is a function $m\colon\Om\to(0,\infty)$ such that
+\begin{equation}\label{eq:modif}
+\varrho(u,w):=\frac{m(u)\,m(w)}{G(u,w)}\quad\text{satisfies}\quad\varrho(u,w)\le\kappa\bigl(\varrho(u,v)+\varrho(v,w)\bigr)\quad\text{for all }u,v,w .
+\end{equation}
+Examples with $\alpha<n$ are $\R^n$, balls, half-spaces, bounded $C^{1,1}$ domains, and bounded Lipschitz or non-tangentially accessible domains; see \cite[Section~1]{FNV}. Frazier, Nazarov and Verbitsky \cite[Theorem~1.2]{FNV} proved for such $G$ and $0\le q\in L^1_{\loc}(\Om)$ that
+\begin{equation}\label{eq:FNV}
+G(x,y)\,e^{c\,G_2(x,y)/G(x,y)}\le\cG(x,y)\le G(x,y)\,e^{C\,G_2(x,y)/G(x,y)}
+\end{equation}
+with a constant $c=c(\Om,\alpha)>0$, where the upper bound holds if $\|T\|<1$, with a constant $C=C(\Om,\alpha,\|T\|)$. After this theorem they write \cite[Section~1]{FNV}:
+\begin{quote}
+When $\alpha=2$, there is a precise probabilistic formula
+\[
+\cG(x,y)/G(x,y)=E_{x,y}\Bigl[e^{\int_0^{\zeta}q(X_t)\,dt}\Bigr],\tag{1.9}
+\]
+where $X_t$ is the Brownian path, with properly rescaled time, starting at $x$, and $E_{x,y}$ is the conditional expectation conditioned on the event that $X_t$ hits $y$ before exiting $\Om$, and $\zeta$ is the time when $X_t$ first hits $y$. [\dots] This probabilistic approach yields the lower bound (1.7) with $c=1$, by applying Jensen's inequality in (1.9). On the other hand, the upper estimate (1.8), which can be rewritten as
+\[
+E_{x,y}\Bigl[e^{\int_0^{\zeta}q(X_t)\,dt}\Bigr]\le e^{C\,E_{x,y}\left[\int_0^{\zeta}q(X_t)\,dt\right]},\tag{1.10}
+\]
+seems to be new. It would be interesting to see if it has a probabilistic proof.
+\end{quote}
+Here (1.7) and (1.8) are the lower and the upper bound in \eqref{eq:FNV}. In this paper the numbers (1.7)--(1.10) always refer to the formulas of the source; our own formulas have simple numbers. The left side of (1.10) is called the \emph{conditional gauge}. The question is about a method of proof; the inequality itself is a theorem. The source does not say what ``probabilistic'' should mean. We give a proof that works with the random variable $\int_0^\zeta q(X_t)\,dt$ under the conditional law and consists in the construction of an explicit supermartingale.
+
+\subsection{Results}\label{ss:results}
+Let $X$ be the process with generator $-(-\Delta)^{\alpha/2}$, that is, Brownian motion with generator $\Delta$ if $\alpha=2$ and an isotropic $\alpha$-stable process if $\alpha<2$, killed on leaving $\Om$. For $x\ne y$ in $\Om$ let $\Pb_{x,y}$ be the law of $X$ started at $x$ and conditioned to hit $y$, that is, the law of the Doob transform of $X$ with the excessive function $h=G(\cdot,y)$; see Section~\ref{ss:doob}. Let $\zeta$ be the lifetime and
+\[
+A_t=\int_0^{t\wedge\zeta}q(X_s)\,ds\qquad(0\le t\le\infty).
+\]
+
+\begin{theorem}\label{thm:main}
+Let $0<\alpha\le2$, let $\Om\subset\R^n$, $n\ge2$, be open and connected, let the Green function $G$ be not identically infinite and quasi-metrically modifiable with constant $\kappa\ge1$, and let $q\colon\Om\to[0,\infty)$ be a Borel function such that $\|T\|<1$. There is a constant $C=C(\kappa,\|T\|)<\infty$ with the following property. Let $x\ne y$ be points of $\Om$ such that $\E_{x,y}[A_\zeta]<\infty$. Then the function $\Phi\colon\Om\setminus\{y\}\to[1,\infty]$ defined in \eqref{eq:Phi} below satisfies $\Phi(x)\le\exp(C\,\E_{x,y}[A_\zeta])$, and
+\begin{equation}\label{eq:M}
+M_t=e^{A_t}\,\Phi(X_t)\quad(t<\zeta),\qquad M_t=e^{A_\zeta}\quad(t\ge\zeta)
+\end{equation}
+is a supermartingale under $\Pb_{x,y}$. Hence
+\begin{equation}\label{eq:RJ}
+\E_{x,y}\bigl[e^{A_\zeta}\bigr]\le\Phi(x)\le\exp\bigl(C\,\E_{x,y}[A_\zeta]\bigr).
+\end{equation}
+\end{theorem}
+
+If $\E_{x,y}[A_\zeta]=\infty$, the outer inequality in \eqref{eq:RJ} is trivial. The condition $\kappa\ge1$ is no restriction, since $\kappa$ may be increased. So Theorem~\ref{thm:main} contains (1.10), under the hypotheses of the source and for all $0<\alpha\le2$. (A function $q\in L^1_\loc(\Om)$ is finite after a change on a null set, which does not influence the conditioned process and its functional $A$, up to events of probability zero.)
+
+\emph{Definition of $\Phi$.} Let $h=G(\cdot,y)$, and on $\Om\setminus\{y\}$ put
+\begin{equation}\label{eq:d}
+d(w,z)=\frac{h(w)\,h(z)}{G(w,z)},\qquad \mu=h^2\omega,\qquad Ug(w)=\int\frac{g(z)}{d(w,z)}\,\mu(dz).
+\end{equation}
+Then $Ug(w)=\E_{w,y}\int_0^\zeta g(X_t)\,dA_t$, and $d(u,w)\le K\max\{d(u,v),d(v,w)\}$ with $K=4\kappa^2$ (Section~\ref{s:cond}). Let $\beta=2\log_2K$, and let $D(u,w)$ be the infimum of $\sum_{i<N}d(w_i,w_{i+1})^{1/\beta}$ over all finite chains $u=w_0,\dots,w_N=w$. Then $D$ satisfies the triangle inequality and $D^\beta\le d\le K^2D^\beta$ (Lemma~\ref{lem:metr}). Put
+\begin{equation}\label{eq:const}
+\gamma=\frac{2}{1+\|T\|}>1,\qquad\delta=2\log\gamma,\qquad c=\bigl(1-\gamma^{-2/\beta}\bigr)^{-\beta},
+\end{equation}
+and for $z\ne x$ let
+\begin{equation}\label{eq:xi}
+\xi(z)=\beta\log D(x,z),\qquad f=e^{-\xi/2}=D(x,\cdot)^{-\beta/2},\qquad\psi=\frac1f\sum_{k\ge0}\gamma^kU^kf,\qquad\nu=c\,f^2\psi\,\mu .
+\end{equation}
+The point $x$ plays no role here, since $\mu(\{x\})=0$. Finally let $\Psi(x)=\infty$ and
+\begin{equation}\label{eq:Phi}
+\Psi(w)=\psi(w)\inf_{s\ge\xi(w)}\exp\Bigl(\tfrac12\bigl(s-\xi(w)\bigr)+\nu\{\xi>s\}\Bigr)\quad(w\ne x),\qquad\Phi=1+U\Psi .
+\end{equation}
+
+The process enters only through a few general properties, so the same proof gives more.
+
+\begin{theorem}\label{thm:general}
+Let $X$ be a Borel right process on a Lusin space $E$ (right-continuous paths, strong Markov property, no branch points, Borel measurable resolvent). Let $\fm$ be a $\sigma$-finite measure on $E$, and let $G\colon E\times E\to(0,\infty]$ be a symmetric Borel function such that
+\begin{equation}\label{eq:Green}
+\E_w\int_0^\zeta g(X_t)\,dt=\int_EG(w,z)\,g(z)\,\fm(dz)\qquad(w\in E,\ g\ge0\text{ Borel}),
+\end{equation}
+such that $G(\cdot,y)$ is excessive for every $y\in E$, and such that \eqref{eq:modif} holds on $E$ with a constant $\kappa\ge1$ and a function $m\colon E\to(0,\infty)$, which need not be measurable. Let $q\colon E\to[0,\infty)$ be Borel, $\omega=q\,\fm$, $Tg=\int G(\cdot,z)g(z)\,\omega(dz)$ and $A_t=\int_0^{t\wedge\zeta}q(X_s)\,ds$. Let $h=G(\cdot,y)$ for some $y\in E$; or, more generally, let $h\colon E\to(0,\infty]$ be an excessive function that is the pointwise limit of functions $c_jG(\cdot,y_j)$ with $c_j>0$ and $y_j\in E$. For $x\in E$ with $h(x)<\infty$ let $\Pb^h_x$ be the law of the Doob transform of $X$ with $h$, started at $x$.
+\begin{enumerate}
+\item[(a)] If $\|T\|<1$, then for all $x\in E$ with $h(x)<\infty$ we have $\E^h_x[e^{A_\zeta}]\le\exp(C\,\E^h_x[A_\zeta])$ with the constant $C=C(\kappa,\|T\|)$ of Theorem~\ref{thm:main}. If $\E^h_x[A_\zeta]<\infty$, there is a universally measurable function $\Phi\colon{\{h<\infty\}}\to[1,\infty]$ with $\Phi(x)\le\exp(C\,\E^h_x[A_\zeta])$ such that \eqref{eq:M} is a supermartingale under $\Pb^h_x$.
+\item[(b)] Let $V\subset E$ be open, $\tau_V=\inf\{t>0:X_t\notin V\}\wedge\zeta$, and suppose that the operator $T_Vg(w)=\E_w\int_0^{\tau_V}g(X_t)q(X_t)\,dt$ has norm $\|T_V\|<1$ on $L^2(V,\omega)$. Nothing is assumed about $\|T\|$. Then for all $x\in V$ with $h(x)<\infty$
+\begin{equation}\label{eq:exit}
+\E^h_x\Bigl[\exp\int_0^{\tau_V}q(X_t)\,dt\Bigr]\le\exp\Bigl(C(\kappa,\|T_V\|)\;\E^h_x\Bigl[\int_0^\zeta(q\one_V)(X_t)\,dt\Bigr]\Bigr).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+In (b), the right side contains the mean of all that is collected in $V$, also after the first exit from $V$. The Green function of the process killed on leaving $V$ need not be quasi-metrically modifiable; it may even have zeros, as for Brownian motion if $V$ is not connected. The functions $h$ in the second case include Martin kernels, for instance those of Brownian motion conditioned to leave a domain at a given minimal Martin boundary point. If $h=G(\cdot,y)$ and $\{y\}$ is not polar, then $\zeta$ is the time of the last visit of the transformed process to $y$.
+
+Both theorems follow from an inequality in which symmetry plays no role and the potential kernel is only bounded from above. Let $Z$ be a right process on a Lusin space $E$ with lifetime $\zeta$, and let $A$ be a continuous additive functional of $Z$, or $A_t=\int_0^{t\wedge\zeta}q(Z_s)\,ds$ with a measurable $q\ge0$. The exact setting is given in Section~\ref{ss:setting}; there, and in the next theorem, measurable means universally measurable. The potential operator of $A$ is
+\begin{equation}\label{eq:U}
+Ug(w)=\E_w\int_0^\zeta g(Z_t)\,dA_t,\qquad U(w,B)=U\one_B(w)\qquad(w\in E).
+\end{equation}
+
+\begin{theorem}\label{thm:onesided}
+Let $\mu$ be a $\sigma$-finite measure on $E$, let $K\ge2$, and let $d\colon E\times E\to[0,\infty)$ be a Borel function with $d(u,w)\le K\max\{d(u,v),d(v,w)\}$ for all $u,v,w\in E$; it need not be symmetric. Suppose that
+\begin{equation}\label{eq:upper}
+U(w,B)\le\int_B\frac{\mu(dz)}{d(w,z)}\qquad\text{for all }w\in E\text{ and all measurable }B\subset E\qquad(1/0:=\infty),
+\end{equation}
+and that $\|Ug\|_{L^2(\mu)}\le\rho\,\|g\|_{L^2(\mu)}$ for all measurable $g\ge0$, with some $\rho<1$. Then for every $x\in E$
+\begin{equation}\label{eq:onesided}
+\E_x\bigl[e^{A_\zeta}\bigr]\le\exp\Bigl(C\int_E\frac{\mu(dz)}{d(x,z)}\Bigr),\qquad C=C_0(K,\rho):=\frac{1+\rho}{1-\rho}\,K^2\Bigl(1-\bigl(\tfrac{1+\rho}2\bigr)^{1/\log_2K}\Bigr)^{-2\log_2K}.
+\end{equation}
+If the integral is finite, there is a measurable function $\Phi\colon E\to[1,\infty]$ with $\Phi(x)\le\exp(C\int\mu(dz)/d(x,z))$ such that $M_t=e^{A_t}\Phi(Z_t)$ for $t<\zeta$, $M_t=e^{A_\zeta}$ for $t\ge\zeta$, is a supermartingale under $\Pb_x$.
+\end{theorem}
+
+The constant in Theorems~\ref{thm:main} and~\ref{thm:general} is $C(\kappa,\|T\|)=C_0(4\kappa^2,\|T\|)$, with the function $C_0$ of \eqref{eq:onesided}. We do not claim that it is optimal. The last theorem shows that some geometric hypothesis is needed.
+
+\begin{theorem}\label{thm:example}
+For every $\rho\in(0,1)$ and every $R<\infty$ there are a finite set $E$, a Markov chain on $E$ with killing that is symmetric with respect to the counting measure, a function $q\ge0$ on $E$ and two states $x,y$ such that
+\[
+\|T\|=\rho,\qquad\E_{x,y}[A_\zeta]\le4\rho,\qquad\E_{x,y}\bigl[e^{A_\zeta}\bigr]\ge R .
+\]
+Here $\Pb_{x,y}$ is the law of the Doob transform with $h=G(\cdot,y)$, started at $x$.
+\end{theorem}
+
+So for no $\rho\in(0,1)$ does (1.10) hold for all symmetric Markov processes with $\|T\|=\rho$ with a constant that depends only on $\rho$. On a finite set every Green function with values in $(0,\infty)$ satisfies \eqref{eq:modif} with $m=1$ and some $\kappa<\infty$. By Theorem~\ref{thm:general} the best $\kappa$ is unbounded in these examples, and the dependence of $C$ on $\kappa$ cannot be removed.
+
+\subsection{What was known}\label{ss:known}
+\emph{The inequality.} The upper bound in \eqref{eq:FNV}, and hence (1.10), is due to Frazier, Nazarov and Verbitsky. They prove it for quasi-metric kernels on $\sigma$-finite measure spaces \cite[Theorem~1.1]{FNV}, a class that was studied before by Kalton and Verbitsky \cite{KV}, and extend it to quasi-metrically modifiable kernels \cite[Corollary~3.3]{FNV}. In the proof each iterated kernel is estimated. Let $\widetilde D$ be the function $D$ of Lemma~\ref{lem:metr} for $\varrho$ in place of $d$. A chain of integration points is split at the places where the future minimum of $\widetilde D(x,\cdot)/\widetilde D(y,\cdot)$ jumps, and one sums over all positions of the jumps and over the length of the chain. The case of Theorem~\ref{thm:onesided} in which $d$ is symmetric and equality holds in \eqref{eq:upper} is Theorem~3.1 of \cite{FNV}, by Kac's moment formula; see \cite{FP} and the proof of Lemma~\ref{lem:blocks}(a). The argument of \cite{FNV} can be adapted to give the inequality \eqref{eq:onesided} in general. Later work on the same circle of questions uses the analytic method: Grigor'yan and Verbitsky \cite{GV}, Frazier and Verbitsky \cite{FV17,FV20}. In \cite{FV20} the two-sided exponential bound is obtained also for Brownian motion conditioned to leave a bounded uniform domain at a given boundary point. The authors note that the conditional gauge need not be bounded even if it is finite and $\|T\|<1$, so that ``the so-called Conditional Gauge Theorem fails in this setup''.
+
+\emph{Khas'minskii's lemma} \cite{Kh} says that $\sup_w\E_w[e^{A_\zeta}]\le(1-\eta)^{-1}$ if $\eta=\sup_w\E_w[A_\zeta]<1$. Stummer and Sturm \cite{SS} gave necessary and sufficient conditions for the finiteness of exponential moments, uniformly in the starting point. These results do not apply directly here, since $\E_{x,y}[A_\zeta]$ may be unbounded in $(x,y)$.
+
+\emph{Conditional gauge theorems} give the finiteness and the two-sided boundedness of the conditional gauge for potentials of Kato type; see Chung and Zhao \cite{CZ}, Chen \cite{Ch}, Chen and Song \cite{CS}. The constants depend on $q$, and there is no bound by the exponential of the mean.
+
+\emph{Forms of Khas'minskii's lemma with a scale.} Let $A_1\subset\dots\subset A_k$ be absorbing sets of a kernel, so that the kernel moves only from a slice $A_j\setminus A_{j-1}$ to slices with a smaller or equal index. If, relative to a control function, the kernel is small on each slice and bounded from slice to slice, then its Neumann series is bounded by a local constant times an exponential of the number of slices. This is a theorem of Bogdan, Hansen and Jakubowski \cite[Theorem~3.2]{BHJ}. For kernels on space-time that satisfy $\mathcal{K}q\mathcal{K}\le(\eta+Q)\mathcal{K}$ with $\eta<1$ and with a function $Q$ that is superadditive in time, see Bogdan, Jakubowski and Sydor \cite{BJS}. Both results need a scale, such as time, along which the motion is monotone. For Brownian motion conditioned by a harmonic function $h$, Cranston and McConnell \cite{CM} used the scales $\{h\approx2^m\}$ to bound the mean lifetime. In (1.10) the path may go back in the scale, and the local gauge $\psi$ is in general unbounded; the discount in $\psi$ and the infimum in \eqref{eq:Phi} deal with this.
+
+As far as we know, the probabilistic proof of (1.10) and Theorems~\ref{thm:general}(b), \ref{thm:onesided} (in this generality) and~\ref{thm:example} are new.
+
+\subsection{The idea of the proof}\label{ss:idea}
+If $\eta=\sup_w\E_w[A_\zeta]<1$, the constant $\Psi=(1-\eta)^{-1}$ satisfies $1+U\Psi\le\Psi$. For every function $\Psi$ with this property, $e^{A_t}(1+U\Psi)(Z_t)$ is a supermartingale, if its initial value is finite and if it is continued by $e^{A_\zeta}$ after the time $\zeta$ (Lemma~\ref{lem:super}). For the conditioned process no constant will do, since the path crosses infinitely many scales between $x$ and $y$ and can collect some mass in each of them. The scale is $\xi$. For $\alpha=2$ and $\Om=\R^n$, $n\ge3$, one has $\xi(z)=(n-2)\log\frac{|z-x|}{|z-y|}$ up to an additive constant if one takes $\beta=n-2$ and $D(u,w)=\frac{|u-w|}{|u-y|\,|w-y|}$, which is a metric with $d=c_nD^\beta$. The scale runs from $-\infty$ at $x$ to $+\infty$ at $y$. Two facts are used.
+
+\emph{Local gauge.} We have $\psi=1+\gamma\,e^{\xi/2}\,U(e^{-\xi/2}\psi)$. So $\psi$ is a gauge in which progress along the scale is discounted:
+\begin{equation}\label{eq:psi}
+\psi(w)=1+\gamma\,\E_{w,y}\int_0^\zeta e^{\gamma A_t-\frac12(\xi(X_t)-\xi(w))}\,dA_t .
+\end{equation}
+
+\emph{Forgetting.} If $\xi(z)>\xi(w)+\delta$, then $1/d(w,z)\le c\,f(z)^2$ by the triangle inequality for $D$. So in a set beyond this level the path from $w$ collects on average at most $cK^2$ times as much as the path from $x$.
+
+One would then try the function $\psi(w)\exp(\nu\{\xi>\xi(w)\})$: the gauge at the present scale times the exponential of what is still to be collected. The function $\Psi$ is this guess, corrected by an infimum that allows one to skip scales that carry too much mass. The inequality $1+U\Psi\le\Psi$ follows from a short computation (Proposition~\ref{prop:scale}). The hypothesis $\|T\|<1$ is used only once, through the Cauchy--Schwarz inequality, to bound $\nu(\Om)$ by a multiple of $\E_{x,y}[A_\zeta]$. The function $f$, the scale (there the ratio $\widetilde D(x,\cdot)/\widetilde D(y,\cdot)$) and the splitting into small and big steps are taken from \cite{FNV}; the supermartingale replaces the summation over chains.
+
+\subsection{In which sense this answers the question, and what stays open}\label{ss:open}
+The answer to the question is yes, if a proof by a supermartingale is accepted as probabilistic. The proof uses first-step analysis, a comparison of the mean occupation from different starting points and a supermartingale, in the manner of Khas'minskii's lemma. No bound for an iterated kernel $G_j$ is proved or used. The two hypotheses enter through analytic steps: \eqref{eq:modif} through the triangle inequality and $\|T\|<1$ through the Cauchy--Schwarz inequality. The process is not indispensable: Remark~\ref{rem:kernels} gives a short analytic proof of the upper bound in \eqref{eq:FNV} for kernels that need not belong to a Markov process.
+
+Nothing is constructed path by path. A pathwise argument, for example a decomposition of the conditioned path at the last exits from the sets $\{\xi\le k\}$ into pieces that are nearly independent, is not known to us.
+
+Sections~\ref{s:super} and~\ref{s:scale} contain the two main lemmas. Theorem~\ref{thm:onesided} is proved in Section~\ref{s:onesided}, Theorems~\ref{thm:main} and~\ref{thm:general} in Section~\ref{s:cond}, and Theorem~\ref{thm:example} in Section~\ref{s:example}. Section~\ref{s:second} contains a second proof of Theorem~\ref{thm:onesided}, by H\"older's inequality.
+
+\section{Additive functionals and supermartingales}\label{s:super}
+
+\subsection{The setting}\label{ss:setting}
+A \emph{Lusin space} is a space that is homeomorphic to a Borel subset of a compact metric space. In Sections~\ref{s:super}--\ref{s:onesided} and~\ref{s:second}, $E$ is a Lusin space and \emph{measurable} means universally measurable. Let $Z=(Z_t,\cF_t,\theta_t,\Pb_w)_{w\in E}$ be a right process on $E$ with lifetime $\zeta\in(0,\infty]$: the paths are right-continuous on $[0,\zeta)$, $\Pb_w(Z_0=w)=1$, the strong Markov property holds with respect to the usual completed right-continuous filtration $(\cF_t)$, and $w\mapsto\E_w[Y]$ is measurable for every measurable $Y\ge0$ on the path space. The functional $A$ is of one of the following two types.
+\begin{enumerate}
+\item[(A1)] $A_t=\int_0^{t\wedge\zeta}q(Z_s)\,ds$ with a measurable function $q\colon E\to[0,\infty]$.
+\item[(A2)] $A$ is a continuous additive functional: $A_0=0$, $A$ is adapted, nondecreasing, continuous and finite on $[0,\zeta)$, $A_t=A_\zeta:=\lim_{s\uparrow\zeta}A_s\le\infty$ for $t\ge\zeta$, and $A_{t+s}=A_t+A_s\circ\theta_t$ for $s,t\ge0$.
+\end{enumerate}
+Integrals $\int_0^\zeta\dots dA_t$ are extended over $(0,\zeta)$, and in the case (A1) $dA_t$ stands for $q(Z_t)\,dt$. The potential operator $U$ is defined by \eqref{eq:U}; so $U1(w)=\E_w[A_\zeta]$. In the case (A1) only the simple Markov property will be used. Let $Y\ge0$ be a measurable function on the path space and let $H\ge0$ be a progressively measurable process. Then for all $w\in E$
+\begin{equation}\label{eq:markov}
+\E_w\int_0^\zeta H_t\,(Y\circ\theta_t)\,dA_t=\E_w\int_0^\zeta H_t\,\E_{Z_t}[Y]\,dA_t .
+\end{equation}
+In the case (A1) this is Fubini's theorem and the Markov property at the fixed time $t$, since $H_tq(Z_t)\one_{\{t<\zeta\}}$ is $\cF_t$-measurable. In the case (A2) let $\sigma_u=\inf\{t:A_t>u\}$. These are stopping times, $\sigma_u<\zeta$ if and only if $u<A_\zeta$, and $\int_0^\zeta g(t)\,dA_t=\int_0^{A_\zeta}g(\sigma_u)\,du$ for measurable $g\ge0$, because $A$ is continuous. So the left side of \eqref{eq:markov} is $\int_0^\infty\E_w[H_{\sigma_u}\one_{\{\sigma_u<\zeta\}}\,Y\circ\theta_{\sigma_u}]\,du$. Now apply the strong Markov property at $\sigma_u$ and go back.
+
+\subsection{Supersolutions}
+The following lemma is the mechanism of Khas'minskii's lemma.
+
+\begin{lemma}\label{lem:super}
+Let $\Psi\colon E\to[0,\infty]$ be measurable and suppose that $\Phi:=1+U\Psi\le\Psi$ on $E$. Then $\E_w[e^{A_\zeta}]\le\Phi(w)$ for all $w\in E$. If $\Phi(w)<\infty$, then
+\[
+M_t=e^{A_t}\,\Phi(Z_t)\quad(t<\zeta),\qquad M_t=e^{A_\zeta}\quad(t\ge\zeta)
+\]
+is a supermartingale under $\Pb_w$, and $M_0=\Phi(w)$ almost surely.
+\end{lemma}
+
+\begin{proof}
+If $\Phi(w)=\infty$, there is nothing to prove. Let $\Phi(w)<\infty$. Put $\Gamma_t=\int_t^\zeta\Psi(Z_s)\,dA_s$ for $t<\zeta$ and $\Gamma_t=0$ for $t\ge\zeta$. Then $\E_w[\Gamma_0]=U\Psi(w)<\infty$, so $\Gamma_0<\infty$ almost surely, and $A_\zeta\le\Gamma_0<\infty$ almost surely because $\Psi\ge\Phi\ge1$. Hence $t\mapsto e^{A_t}$ and $t\mapsto1+\Gamma_t$ are continuous and of bounded variation, and by the product rule, for every $\tau\in[0,\infty]$,
+\begin{equation}\label{eq:product}
+e^{A_\tau}(1+\Gamma_\tau)=1+\Gamma_0+\int_0^{\tau\wedge\zeta}e^{A_s}(1+\Gamma_s)\,dA_s-\int_0^{\tau\wedge\zeta}e^{A_s}\,\Psi(Z_s)\,dA_s .
+\end{equation}
+Let $\tau$ be a stopping time with $A_\tau\le n$. We have $\Gamma_s=\Gamma_0\circ\theta_s$ for $s<\zeta$. By \eqref{eq:markov} with $H_s=\one_{\{s\le\tau\}}e^{A_s}$ and $Y=1+\Gamma_0$,
+\[
+\E_w\int_0^{\tau\wedge\zeta}e^{A_s}(1+\Gamma_s)\,dA_s=\E_w\int_0^{\tau\wedge\zeta}e^{A_s}\,\Phi(Z_s)\,dA_s\le\E_w\int_0^{\tau\wedge\zeta}e^{A_s}\,\Psi(Z_s)\,dA_s\le e^n\,\E_w[\Gamma_0]<\infty .
+\]
+So the expectation of \eqref{eq:product} gives $\E_w[e^{A_\tau}(1+\Gamma_\tau)]\le1+\E_w[\Gamma_0]=\Phi(w)$. Let $t\in[0,\infty]$ and use this for $\tau=t\wedge\inf\{s:A_s\ge n\}$. Almost surely the second time is infinite for all large $n$. By Fatou's lemma
+\begin{equation}\label{eq:fatou}
+\E_w\bigl[e^{A_t}(1+\Gamma_t)\bigr]\le\Phi(w)\qquad(0\le t\le\infty).
+\end{equation}
+For $t=\infty$ this is the first claim. For $t<\infty$ the Markov property at time $t$ gives $\E_w[e^{A_t}(1+\Gamma_t);t<\zeta]=\E_w[e^{A_t}\Phi(Z_t);t<\zeta]$, so the left side of \eqref{eq:fatou} is $\E_w[M_t]$. Thus $\E_v[M_t]\le\Phi(v)$ for all $v\in E$ and $t<\infty$; this is trivial if $\Phi(v)=\infty$. For $s,t\ge0$ we have $M_{s+t}=e^{A_s}\,(M_t\circ\theta_s)$ on $\{s<\zeta\}$ and $M_{s+t}=M_s$ on $\{s\ge\zeta\}$. By the Markov property at time $s$,
+\[
+\E_w[M_{s+t}\,|\,\cF_s]=e^{A_s}\,\E_{Z_s}[M_t]\le e^{A_s}\,\Phi(Z_s)=M_s\qquad\text{on }\{s<\zeta\}.\qedhere
+\]
+\end{proof}
+
+\section{Khas'minskii's lemma with a scale}\label{s:scale}
+
+\begin{lemma}\label{lem:tail}
+Let $\nu$ be a finite measure on $\R$ and let $s\in[-\infty,\infty)$. Then $\int_{(s,\infty)}e^{\nu((t,\infty))}\,\nu(dt)\le e^{\nu((s,\infty))}-1$.
+\end{lemma}
+
+\begin{proof}
+For $n\ge0$ the integral $\int_{(s,\infty)}\nu((t,\infty))^n\,\nu(dt)$ is the $\nu^{\otimes(n+1)}$-measure of the set of all $(t_0,\dots,t_n)\in(s,\infty)^{n+1}$ with $t_0<t_i$ for all $i\ne0$. Replace the index $0$ by $j\in\{0,\dots,n\}$. The $n+1$ sets obtained in this way are disjoint and have equal measure, so the integral is at most $\nu((s,\infty))^{n+1}/(n+1)$. Divide by $n!$ and sum over $n$.
+\end{proof}
+
+\begin{proposition}\label{prop:scale}
+Let $x\in E$, and let $E_0\subset E$ be measurable with $U(w,E\setminus E_0)=0$ for all $w\in E_0\cup\{x\}$. Let $\xi\colon E_0\to\R$ and $\psi\colon E_0\to[1,\infty]$ be measurable functions, $\pi$ a measure on $E_0$, and $\delta,\lambda\ge0$, such that for all $w\in E_0$ and all measurable $B\subset E_0$
+\begin{align}
+U(x,B)&\le\pi(B),\label{eq:H0}\\
+U\bigl(w,B\cap\{\xi>\xi(w)+\delta\}\bigr)&\le\pi(B),\label{eq:H1}\\
+1+e^{\lambda\delta}\int_{E_0}e^{-\lambda(\xi(z)-\xi(w))}\,\psi(z)\,U(w,dz)&\le\psi(w).\label{eq:H2}
+\end{align}
+Put $\Pi(s)=\int_{\{\xi>s\}}\psi\,d\pi$ for $s\in[-\infty,\infty)$, let $\Psi=\infty$ on $E\setminus E_0$ and
+\begin{equation}\label{eq:Psi}
+\Psi(w)=\psi(w)\inf_{s\ge\xi(w)}\exp\bigl(\lambda(s-\xi(w))+\Pi(s)\bigr)\qquad(w\in E_0).
+\end{equation}
+Then $\Phi:=1+U\Psi\le\Psi$ on $E$, and $\Phi(x)\le e^{\Pi(-\infty)}$. In particular, $\E_x[e^{A_\zeta}]\le\exp\bigl(\int_{E_0}\psi\,d\pi\bigr)$, and if the right side is finite, then the process $M$ of Lemma~\ref{lem:super} is a supermartingale under $\Pb_x$.
+\end{proposition}
+
+\begin{proof}
+The function $r\mapsto\inf_{s\ge r}(\lambda s+\Pi(s))$ is nondecreasing and at least $\lambda r$. So $\Psi$ is measurable and $\Psi\ge\psi\ge1$. On $E\setminus E_0$ the inequality $\Phi\le\Psi$ is trivial. Let $w\in E_0$. We have to show
+\begin{equation}\label{eq:claim}
+1+U\Psi(w)\le\psi(w)\,e^{\lambda(s-\xi(w))+\Pi(s)}
+\end{equation}
+for every $s\ge\xi(w)$, and we may assume that $\psi(w)<\infty$ and $\Pi(s)<\infty$. Since $U(w,E\setminus E_0)=0$, we have $U\Psi(w)=I_1+I_2$, where $I_1$ and $I_2$ are the integrals of $\Psi(z)\,U(w,dz)$ over $\{z\in E_0:\xi(z)\le s+\delta\}$ and over $\{z\in E_0:\xi(z)>s+\delta\}$.
+
+\emph{Small steps.} If $\xi(z)\le s+\delta$, take the value $s+\delta$ in the infimum that defines $\Psi(z)$. This gives $\Psi(z)\le\psi(z)\,e^{\lambda(s+\delta-\xi(z))+\Pi(s+\delta)}$, and by \eqref{eq:H2}
+\[
+I_1\le e^{\lambda(s-\xi(w))+\Pi(s+\delta)}\cdot e^{\lambda\delta}\int_{E_0}e^{-\lambda(\xi(z)-\xi(w))}\,\psi(z)\,U(w,dz)\le e^{\lambda(s-\xi(w))+\Pi(s+\delta)}\bigl(\psi(w)-1\bigr).
+\]
+
+\emph{Big steps.} If $\xi(z)>s+\delta$, take the value $\xi(z)$ in the infimum. This gives $\Psi(z)\le\psi(z)\,e^{\Pi(\xi(z))}$. Since $s\ge\xi(w)$, we may use \eqref{eq:H1}. Let $\nu$ be the image under $\xi$ of the finite measure $\one_{\{\xi>s\}}\psi\,\pi$. Then $\nu((t,\infty))=\Pi(t)$ for $t\ge s$, and Lemma~\ref{lem:tail} gives
+\[
+I_2\le\int_{\{\xi>s+\delta\}}e^{\Pi(\xi(z))}\,\psi(z)\,\pi(dz)=\int_{(s+\delta,\infty)}e^{\nu((t,\infty))}\,\nu(dt)\le e^{\Pi(s+\delta)}-1 .
+\]
+
+Since $e^{\lambda(s-\xi(w))}\ge1$ and $\Pi(s+\delta)\le\Pi(s)$, addition gives
+\[
+1+I_1+I_2\le e^{\Pi(s+\delta)}+e^{\lambda(s-\xi(w))+\Pi(s+\delta)}\bigl(\psi(w)-1\bigr)\le\psi(w)\,e^{\lambda(s-\xi(w))+\Pi(s)},
+\]
+which is \eqref{eq:claim}. So $\Phi\le\Psi$ on $E$.
+
+Now let $\Pi(-\infty)<\infty$; otherwise there is nothing more to prove. We have $U(x,E\setminus E_0)=0$, $U(x,\cdot)\le\pi$ on $E_0$ by \eqref{eq:H0}, and $\Psi\le\psi\,e^{\Pi(\xi)}$ on $E_0$. By Lemma~\ref{lem:tail} with $s=-\infty$ for the image of $\psi\,\pi$ under $\xi$,
+\[
+\Phi(x)=1+\int_{E_0}\Psi(z)\,U(x,dz)\le1+\int_{E_0}e^{\Pi(\xi(z))}\,\psi(z)\,\pi(dz)\le e^{\Pi(-\infty)} .
+\]
+The remaining claims follow from Lemma~\ref{lem:super}.
+\end{proof}
+
+If $\xi=0$, $\lambda=\delta=0$ and $\psi=(1-\eta)^{-1}$ with $\eta=\sup_w\E_w[A_\zeta]<1$, then \eqref{eq:H1} is void and $\Psi=\psi$; this is Khas'minskii's lemma. The point $x$ is treated separately, because in the application $\xi(x)=-\infty$.
+
+\begin{remark}\label{rem:kernels}
+In Proposition~\ref{prop:scale} the process enters only through Lemma~\ref{lem:super}. If $U(w,dz)$ is an arbitrary nonnegative kernel on $E$ that satisfies the hypotheses, the proof gives $1+U\Psi\le\Psi$. By iteration $\sum_{k\le n}U^k1\le\Psi$ for all $n$, hence $\sum_{k\ge0}U^k1(x)\le1+U\Psi(x)\le\exp(\int_{E_0}\psi\,d\pi)$. So Theorem~\ref{thm:onesided} holds for kernels, with $\sum_{k\ge0}U^k1(x)$ in place of $\E_x[e^{A_\zeta}]$. Let $\mathcal K$ be a symmetric, quasi-metrically modifiable Borel kernel with values in $(0,\infty]$ and $\omega$ a $\sigma$-finite measure on a Lusin space. Then the kernel $U(w,dz)=\frac{\mathcal K(w,z)\mathcal K(z,y)}{\mathcal K(w,y)}\,\omega(dz)$ on $\{\mathcal K(\cdot,y)<\infty\}$ and Lemma~\ref{lem:ptolemy} give in this way an analytic proof of the upper bound in \cite[Corollary~3.3]{FNV}. (If $\mathcal K(x,y)=\infty$ or $\omega\{\mathcal K(\cdot,y)=\infty\}>0$, there is nothing to prove; in the second case $\int\mathcal K(x,z)\mathcal K(z,y)\,\omega(dz)=\infty$.) This applies also to the Riesz kernels $|u-w|^{\alpha-n}$ with $2<\alpha<n$. They violate the maximum principle and are not Green functions of Markov processes, so (1.10) has no meaning for them.
+\end{remark}
+
+\section{The one-sided form}\label{s:onesided}
+
+The next lemma is Frink's metrization lemma \cite{Fr} in the form of Heinonen \cite[Proposition~14.5]{Hei}, with the constants noted in \cite[Lemma~2.4]{FNV}. We include the proof, since we need the case of a function $d$ that is not symmetric.
+
+\begin{lemma}\label{lem:metr}
+Let $K\ge2$ and let $d\colon E\times E\to[0,\infty)$ satisfy $d(u,w)\le K\max\{d(u,v),d(v,w)\}$ for all $u,v,w\in E$. Put $\beta=2\log_2K$. Let $D(u,w)$ be the infimum of the sums $\sum_{i<N}d(w_i,w_{i+1})^{1/\beta}$ over all $N\ge1$ and all chains $u=w_0,w_1,\dots,w_N=w$ in $E$. Then
+\[
+D(u,w)\le D(u,v)+D(v,w),\qquad D(u,w)^\beta\le d(u,w)\le K^2D(u,w)^\beta\qquad(u,v,w\in E).
+\]
+If $d$ is Borel, then $D(x,\cdot)$ is universally measurable for every $x\in E$.
+\end{lemma}
+
+\begin{proof}
+The triangle inequality and $D^\beta\le d$ are clear. For a chain $w_0,\dots,w_N$ let $S=\sum_{i<N}d(w_i,w_{i+1})^{1/\beta}$. We show $d(w_0,w_N)\le K^2S^\beta$ by induction on $N$. For $N=1$ this is trivial. Let $N\ge2$, and let $p\in\{0,\dots,N-1\}$ be the largest index with $\sum_{i<p}d(w_i,w_{i+1})^{1/\beta}\le S/2$. Then also $\sum_{p<i<N}d(w_i,w_{i+1})^{1/\beta}\le S/2$: this follows from the maximality of $p$ if $p<N-1$, and the sum is empty if $p=N-1$. Since $2^\beta=K^2$, the induction hypothesis gives $d(w_0,w_p)\le K^2(S/2)^\beta=S^\beta$ if $p\ge1$, and $d(w_{p+1},w_N)\le S^\beta$ if $p+1<N$. Moreover $d(w_p,w_{p+1})\le S^\beta$. At most two applications of the hypothesis on $d$, with the intermediate points $w_p$ and $w_{p+1}$, give $d(w_0,w_N)\le K^2S^\beta$.
+
+Let $d$ be Borel. The set $\{w:D(x,w)<t\}$ is the union over $N\ge1$ of the projections to the last coordinate of the Borel sets $\{(w_1,\dots,w_N)\in E^N:\sum_{i<N}d(w_i,w_{i+1})^{1/\beta}<t\}$, where $w_0=x$. So it is analytic, hence universally measurable \cite[Theorem~21.10]{Ke}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:onesided}]
+Let $x\in E$. We may assume $\int\mu(dz)/d(x,z)<\infty$. Let $\beta$ and $D$ be as in Lemma~\ref{lem:metr}, and let
+\[
+E_0=\{z:d(x,z)>0\}=\{z:D(x,z)>0\}.
+\]
+Then $\mu(E\setminus E_0)=0$, and by \eqref{eq:upper} $U(w,E\setminus E_0)=0$ for \emph{all} $w\in E$. Put $\gamma=2/(1+\rho)$, so that $\gamma>1$ and $\gamma\rho<1$, $\delta=2\log\gamma$, $\lambda=\frac12$ and $c=(1-\gamma^{-2/\beta})^{-\beta}\ge1$. On $E_0$ define, as in \eqref{eq:xi},
+\[
+\xi(z)=\beta\log D(x,z),\qquad f=e^{-\xi/2}=D(x,\cdot)^{-\beta/2},\qquad\phi=\sum_{k\ge0}\gamma^kU^kf,\qquad\psi=\frac\phi f,\qquad\pi=c\,f^2\mu,
+\]
+where $f:=0$ on $E\setminus E_0$; this set carries no mass of $\mu$ and of the measures $U(w,\cdot)$. We have $0<f<\infty$ on $E_0$ and $\psi\ge1$. We check the hypotheses of Proposition~\ref{prop:scale}.
+
+\emph{\eqref{eq:H2} holds with equality.} By monotone convergence $\phi=f+\gamma U\phi$. Divide by $f$ and note that $\gamma=e^{\lambda\delta}$ and $f(z)/f(w)=e^{-\lambda(\xi(z)-\xi(w))}$.
+
+\emph{\eqref{eq:H1}.} Let $w,z\in E_0$ and $\xi(z)>\xi(w)+\delta$, that is, $D(x,z)>\gamma^{2/\beta}D(x,w)$. By the triangle inequality $D(w,z)\ge D(x,z)-D(x,w)\ge(1-\gamma^{-2/\beta})D(x,z)$. Hence
+\begin{equation}\label{eq:forget}
+\frac1{d(w,z)}\le D(w,z)^{-\beta}\le c\,D(x,z)^{-\beta}=c\,f(z)^2 ,
+\end{equation}
+and \eqref{eq:H1} follows from \eqref{eq:upper}.
+
+\emph{\eqref{eq:H0}.} We have $1/d(x,z)\le D(x,z)^{-\beta}=f(z)^2\le c\,f(z)^2$; use \eqref{eq:upper} again.
+
+By Proposition~\ref{prop:scale} it remains to estimate $\int\psi\,d\pi$. Since $D^{-\beta}\le K^2/d$, the function $f$ is in $L^2(\mu)$. By the Cauchy--Schwarz inequality and the bound for $U$ on $L^2(\mu)$,
+\begin{equation}\label{eq:CS}
+\int_{E_0}\psi\,d\pi=c\int f\phi\,d\mu=c\,\Bigl\langle f,\sum_{k\ge0}\gamma^kU^kf\Bigr\rangle_{L^2(\mu)}\le\frac{c}{1-\gamma\rho}\int f^2\,d\mu\le\frac{c\,K^2}{1-\gamma\rho}\int_E\frac{\mu(dz)}{d(x,z)} .
+\end{equation}
+Since $\frac1{1-\gamma\rho}=\frac{1+\rho}{1-\rho}$ and $\frac2\beta=\frac1{\log_2K}$, the last factor $cK^2/(1-\gamma\rho)$ is the constant $C_0(K,\rho)$ of \eqref{eq:onesided}.
+\end{proof}
+
+\begin{remark}\label{rem:psi}
+By \eqref{eq:markov} and induction, $U^kf(w)=\E_w\int_0^\zeta\frac{A_t^{k-1}}{(k-1)!}f(Z_t)\,dA_t$ for $k\ge1$. Indeed, $U^{k+1}f(w)=\E_w\int_0^\zeta\int_s^\zeta\frac{(A_t-A_s)^{k-1}}{(k-1)!}f(Z_t)\,dA_t\,dA_s$ if this holds for $k$; now interchange the two integrations. Summation over $k$ gives \eqref{eq:psi}, with $\E_w$ and $Z$ in place of $\E_{w,y}$ and $X$. This formula is not used in the proof. It shows that $\psi$ is the gauge of $\gamma A$ with a discount for the progress along the scale.
+\end{remark}
+
+\section{Conditioned processes}\label{s:cond}
+
+\subsection{The Doob transform}\label{ss:doob}
+Let $X$ and $h$ be as in Theorem~\ref{thm:general}, and let $E_h=\{h<\infty\}$. This is a Borel subset of $E$, hence a Lusin space. That $h$ is excessive means that $\E_w[h(X_t);t<\zeta]$ is at most $h(w)$ and tends to $h(w)$ as $t\downarrow0$, for all $w\in E$. The \emph{Doob transform} of $X$ with $h$ is the Markov process on $E_h$ with the transition function $h(w)^{-1}\Pb_w(X_t\in dz,\,t<\zeta)\,h(z)$. For a Borel right process $X$ and a Borel excessive function $h$ it exists and is a Borel right process on $E_h$; see Getoor and Glover \cite[Section~5]{GG} and, for a detailed discussion of $h$-transforms, Chung and Walsh \cite[Chapter~11]{CW}. We denote its laws by $\Pb^h_w$, $w\in E_h$, and we write $\Pb_{x,y}=\Pb^h_x$ if $h=G(\cdot,y)$. For $t\ge0$ and every $\cF_t$-measurable $Y\ge0$
+\begin{equation}\label{eq:doob}
+\E^h_w[Y;\,t<\zeta]=\frac1{h(w)}\,\E_w\bigl[Y\,h(X_t);\,t<\zeta\bigr]\qquad(w\in E_h).
+\end{equation}
+From the theory of the transformed process we use only that its paths are right-continuous in $E_h$ on $[0,\zeta)$, that \eqref{eq:doob} holds, and the simple Markov property, which also follows from \eqref{eq:doob}.
+
+In \cite{GG} it is assumed that $X$ is transient, that is, that there is a Borel function $g_0>0$ on $E$ with $\mathsf Gg_0\le1$, where $\mathsf Gg(w)=\int G(w,z)g(z)\,\fm(dz)$. This holds here as soon as $h(x)<\infty$ for some $x$. Indeed, then $G(x,y)<\infty$ for some $y\in E$. So the excessive function $G(\cdot,x)$ is finite at $y$, and it is finite $\fm$-almost everywhere by the argument that leads to \eqref{eq:null} below. So there is a Borel function $g>0$ such that $u:=\mathsf Gg$ is finite at $x$, and by the same argument $u<\infty$ $\fm$-almost everywhere. Let $B_n=\{u\le n\}$. The function $\mathsf G(g\one_{B_n})$ is at most $n$ on $B_n$, and hence on $E$, by the strong Markov property at the hitting time of the finely closed set $B_n$. Put $g_0=\sum_{n\ge1}2^{-n}n^{-1}g\one_{B_n}$ on $\{u<\infty\}$ and $g_0=1$ on the $\fm$-null set $\{u=\infty\}$. Then $g_0>0$ and $\mathsf Gg_0\le1$.
+
+If $X$ is Brownian motion in $\Om$ and $h=G(\cdot,y)$, then under $\Pb_{x,y}$ the path tends to $y$ as $t\uparrow\zeta$, and $\Pb_{x,y}$ is the law of Brownian motion conditioned to hit $y$ before it leaves $\Om$; see Doob \cite{Do} and \cite[Section~5.1]{CZ}. The event has probability $0$, so \eqref{eq:doob} is the definition of the conditional law. For $\alpha<2$ see \cite[Section~2.4]{BBK} and \cite{CS}. This interpretation is not used in the proofs.
+
+\subsection{The potential operator of the transformed process}
+Let $A_t=\int_0^{t\wedge\zeta}q(X_s)\,ds$ and $\omega=q\,\fm$. Let $w\in E_h$. For each $t$ we have $\E_w[h(X_t);t<\zeta]\le h(w)<\infty$, so $\Pb_w(h(X_t)=\infty,\,t<\zeta)=0$. By \eqref{eq:Green}, $\int G(w,z)\one_{\{h=\infty\}}(z)\,\fm(dz)=0$, and since $G>0$,
+\begin{equation}\label{eq:null}
+\fm(E\setminus E_h)=0,\qquad\omega(E\setminus E_h)=0 .
+\end{equation}
+By \eqref{eq:doob}, Fubini's theorem and \eqref{eq:Green}, the potential operator of $A$ under the laws $\Pb^h_w$ is
+\begin{equation}\label{eq:Uh}
+\begin{split}
+U^hg(w)&=\E^h_w\int_0^\zeta g(X_t)\,q(X_t)\,dt=\frac1{h(w)}\int_{E_h}G(w,z)\,h(z)\,g(z)\,\omega(dz)=\int_{E_h}\frac{g(z)\,\mu(dz)}{d(w,z)},\\
+d(w,z)&:=\frac{h(w)\,h(z)}{G(w,z)},\qquad\mu:=h^2\omega .
+\end{split}
+\end{equation}
+Here $d\colon E_h\times E_h\to[0,\infty)$ is Borel because $G>0$, and $\mu$ is $\sigma$-finite on $E_h$ because $\fm$ is $\sigma$-finite and $q$, $h$ are finite there. So \eqref{eq:upper} holds for the transformed process on $E_h$, with equality. By \eqref{eq:null} and \eqref{eq:Uh} we have $h\,U^hg=T(hg)$ on $E_h$ for $g\ge0$, if $hg$ is extended by $0$. Since $\|g\|_{L^2(\mu)}=\|hg\|_{L^2(\omega)}$,
+\begin{equation}\label{eq:norm}
+\|U^hg\|_{L^2(E_h,\mu)}=\|T(hg)\|_{L^2(\omega)}\le\|T\|\,\|g\|_{L^2(E_h,\mu)} .
+\end{equation}
+
+\subsection{The quasi-metric}
+The next lemma says that on $E_h$ the function $h$ can take the place of $m$ in \eqref{eq:modif}, with the constant $4\kappa^2$. For $h=G(\cdot,y)$ this is due to Hansen and Netuka \cite[Proposition~8.1 and Corollary~8.2]{HN}; see also the end of \cite[Section~3]{FNV} and \cite[Lemma~3.4]{FV17}. The proof uses Ptolemy's inequality for quasi-metrics \cite[Lemma~2.2]{FNV}, which we prove again.
+
+\begin{lemma}\label{lem:ptolemy}
+Let \eqref{eq:modif} hold on $E$ with a constant $\kappa\ge1$, and let $h$ be as in Theorem~\ref{thm:general}. Then the function $d$ in \eqref{eq:Uh} satisfies $d(u,w)\le4\kappa^2\max\{d(u,v),d(v,w)\}$ for all $u,v,w\in E_h$.
+\end{lemma}
+
+\begin{proof}
+First we show that for any four points $u,v,w,y\in E$
+\begin{equation}\label{eq:ptolemy}
+\varrho(u,w)\,\varrho(v,y)\le4\kappa^2\max\bigl\{\varrho(u,v)\,\varrho(w,y),\ \varrho(v,w)\,\varrho(u,y)\bigr\} .
+\end{equation}
+The function $\varrho$ is symmetric, and $\varrho(p,r)\le2\kappa\max\{\varrho(p,s),\varrho(s,r)\}$ for all $p,r,s$. Consider the cycle $u,v,w,y$. On the left of \eqref{eq:ptolemy} we have the product of its two diagonals, on the right the two products of opposite sides. The symmetries of the cycle act transitively on its sides and preserve \eqref{eq:ptolemy}. So we may assume that $\varrho(u,v)$ is the smallest of the four sides. Then $\varrho(u,w)\le2\kappa\max\{\varrho(u,v),\varrho(v,w)\}=2\kappa\,\varrho(v,w)$ and $\varrho(v,y)\le2\kappa\max\{\varrho(v,u),\varrho(u,y)\}=2\kappa\,\varrho(u,y)$. Multiply.
+
+Let $h=G(\cdot,y)=m\,m(y)/\varrho(\cdot,y)$. Then $E_h=\{\varrho(\cdot,y)>0\}$, and on $E_h$
+\[
+d(u,w)=\frac{h(u)\,h(w)}{G(u,w)}=m(y)^2\,\frac{\varrho(u,w)}{\varrho(u,y)\,\varrho(w,y)} .
+\]
+Divide \eqref{eq:ptolemy} by $\varrho(u,y)\varrho(v,y)\varrho(w,y)>0$ to obtain the claim. If $h$ is multiplied by a constant, then $d$ is multiplied by a constant, and the claim remains true. Finally let $h=\lim_jh_j$ with $h_j=c_jG(\cdot,y_j)$, and let $u,v,w\in E_h$. For large $j$ the values of $h_j$ at these three points are finite, and the inequality for $h_j$ passes to the limit.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:general}}
+(a) Let $x\in E_h$. The transformed process on $E_h$, the functional $A$, the measure $\mu$, the function $d$, $K=4\kappa^2\ge4$ and $\rho=\|T\|$ satisfy the hypotheses of Theorem~\ref{thm:onesided}, by \eqref{eq:Uh}, \eqref{eq:norm} and Lemma~\ref{lem:ptolemy}. By \eqref{eq:Uh}
+\[
+\int_{E_h}\frac{\mu(dz)}{d(x,z)}=U^h1(x)=\E^h_x[A_\zeta].
+\]
+So (a) is the assertion of Theorem~\ref{thm:onesided}, with $C(\kappa,\|T\|)=C_0(4\kappa^2,\|T\|)$.
+
+(b) Let $V_h=V\cap E_h$. Under $\Pb^h_w$, $w\in V_h$, we kill the process at the time $\tau_V$. We have $\tau_V>0$ by the right continuity of the paths, $\tau_V$ is a stopping time by the d\'ebut theorem \cite[Theorem~IV.50]{DM}, and $\tau_V=t+\tau_V\circ\theta_t$ on $\{t<\tau_V\}$. So the killed process is a right process on the Lusin space $V_h$ with lifetime $\tau_V$; only its simple Markov property is needed. The potential operator of its functional $\int_0^{t\wedge\tau_V}q(X_s)\,ds$ is
+\[
+U_Vg(w)=\E^h_w\int_0^{\tau_V}g(X_t)\,q(X_t)\,dt\le U^h(\one_Vg)(w)=\int_{V_h}\frac{g(z)\,\mu(dz)}{d(w,z)}\qquad(w\in V_h).
+\]
+So \eqref{eq:upper} holds with the measure $\one_V\mu$ and with the function $d$ of \eqref{eq:Uh}, for which Lemma~\ref{lem:ptolemy} holds. Since $\{t<\tau_V\}\in\cF_t$, \eqref{eq:doob} with $Y=g(X_t)q(X_t)\one_{\{t<\tau_V\}}$ gives $h\,U_Vg=T_V(hg)$ on $V_h$, and as in \eqref{eq:norm} the norm of $U_V$ on $L^2(V_h,\mu)$ is at most $\|T_V\|<1$. Theorem~\ref{thm:onesided} with $K=4\kappa^2$ and $\rho=\|T_V\|$ yields
+\[
+\E^h_x\Bigl[\exp\int_0^{\tau_V}q(X_t)\,dt\Bigr]\le\exp\Bigl(C(\kappa,\|T_V\|)\int_{V_h}\frac{\mu(dz)}{d(x,z)}\Bigr)\qquad(x\in V_h),
+\]
+and the integral on the right is $U^h\one_V(x)=\E^h_x\int_0^\zeta(q\one_V)(X_t)\,dt$ by \eqref{eq:Uh}. Two different kernels enter here. The quasi-metric is used for the upper bound of $U_V$ by the kernel of the full process, and the norm is that of the killed operator $U_V$ itself.\qed
+
+\subsection{Proof of Theorem~\ref{thm:main}}
+We verify the hypotheses of Theorem~\ref{thm:general} for $E=\Om$ and Lebesgue measure $\fm$. The process $X$ has right-continuous paths and the strong Markov property, and it has a transition density $p_\Om(t,u,w)$ with respect to Lebesgue measure that is Borel measurable, symmetric in $u,w$ and satisfies the Chapman--Kolmogorov equations; for $\alpha=2$ see \cite[Sections~2.2 and~2.3]{CZ}, for $\alpha<2$ see \cite[Section~1.1]{BBK}. So $X$ is a Borel right process, and its Green function is $G=\int_0^\infty p_\Om(t,\cdot,\cdot)\,dt$. It is Borel, symmetric and satisfies \eqref{eq:Green}. It is positive since $\Om$ is connected. By the Chapman--Kolmogorov equations
+\[
+\E_w\bigl[G(X_t,y);\,t<\zeta\bigr]=\int_t^\infty p_\Om(s,w,y)\,ds\ \uparrow\ G(w,y)\qquad(t\downarrow0),
+\]
+so $G(\cdot,y)$ is excessive. Moreover $G(u,w)<\infty$ for $u\ne w$. For $\alpha<n$ this holds because $p_\Om(t,\cdot,\cdot)$ is at most the transition density of the process in $\R^n$, so $G$ is at most the Riesz kernel. For $\alpha=n=2$ the function $G$ is the increasing limit of the Green functions of bounded subdomains, which are harmonic in each variable off the diagonal; since $G$ is not identically infinite, it is finite off the diagonal by Harnack's inequality. Also $G(y,y)=\infty$ for all $y$, because $t^{n/\alpha}p_\Om(t,y,y)$ has a positive limit as $t\downarrow0$ and $n\ge\alpha$. So $E_h=\Om\setminus\{y\}$ for $h=G(\cdot,y)$, and $d(x,z)=0$ if and only if $z=x$. Now Theorem~\ref{thm:main} is Theorem~\ref{thm:general}(a). The function $\Phi$ constructed in the proof of Theorem~\ref{thm:onesided} is the one in \eqref{eq:Phi}: here $E_0=\Om\setminus\{x,y\}$, $\lambda=\frac12$ and $\nu=\psi\,\pi$.\qed
+
+\smallskip
+By Kac's moment formula, $\E^h_x[e^{A_\zeta}]=\sum_{k\ge0}(U^h)^k1(x)$; see \cite{FP} and the proof of Lemma~\ref{lem:blocks}(a). For $h=G(\cdot,y)$ we have $(U^h)^k1(x)=G_{k+1}(x,y)/G(x,y)$ by \eqref{eq:Uh}. So $\E_{x,y}[e^{A_\zeta}]=\cG(x,y)/G(x,y)$, which is (1.9), and $\E_{x,y}[A_\zeta]=G_2(x,y)/G(x,y)$. This shows that \eqref{eq:RJ} and the upper bound in \eqref{eq:FNV} are the same inequality. It is not used in the proofs.
+
+\section{The example}\label{s:example}
+
+\begin{proof}[Proof of Theorem~\ref{thm:example}]
+Let $L\ge1$ be an integer and $b>0$. The states are $x,v_0,\dots,v_L,y$. The jump rates are the same in both directions: the rate is $1$ between $x$ and $v_0$, it is $2^{i+1}$ between $v_i$ and $v_{i+1}$ for $0\le i<L$, it is $2^L$ between $v_L$ and $y$, and it is $L$ between $x$ and $y$. There are no other jumps. The chain is killed at $y$ with the rate $\Lambda=2^{L+1}L$ and nowhere else. It is symmetric with respect to the counting measure $\fm$. Its Green function $G$ is the inverse of the symmetric matrix $\mathsf B$ given by $\mathsf Bg(u)=\sum_va(u,v)(g(u)-g(v))+\Lambda\one_{\{u=y\}}g(u)$, where $a(u,v)$ are the rates. Let $q(v_i)=b\,2^i$ and $q(x)=q(y)=0$.
+
+\emph{The conditioning is trivial.} We have $\mathsf B(\Lambda^{-1}\one)=\one_{\{y\}}$, so $G(\cdot,y)=\Lambda^{-1}$ is constant. By \eqref{eq:doob}, $\Pb_{x,y}$ is the law $\Pb_x$ of the chain itself, started at $x$.
+
+\emph{The Green function.} Let $G^0$ be the Green function of the chain killed when it hits $y$. From every state the chain hits $y$ almost surely. By the strong Markov property, $G(w,z)=G^0(w,z)+G(y,z)=G^0(w,z)+\Lambda^{-1}$ for $w,z\ne y$. We claim that, with $r=\frac L{L+1}$,
+\begin{equation}\label{eq:G0}
+G^0(v_i,v_j)=2^{-\max(i,j)}-\frac r{1+r}\,2^{-i-j},\qquad G^0(x,v_j)=\frac1{L+1}\,G^0(v_0,v_j).
+\end{equation}
+To verify this, fix $j$, let $g$ be the right side as a function of the first variable, and $g(y)=0$. We show $\mathsf Bg(v_i)=\one_{\{i=j\}}$ and $\mathsf Bg(x)=0$. If the state $x$ is removed, the remaining states form a path from $v_0$ to $y$. For the operator $\mathsf B'$ of this path the function $g_j(v_i)=2^{-\max(i,j)}$, $g_j(y)=0$, satisfies $\mathsf B'g_j=\one_{\{v_j\}}$ on $\{v_0,\dots,v_L\}$, because $g_j$ is constant on $v_0,\dots,v_j$ and its decrease along each later edge times the rate of the edge is $1$. Since $g=g_j-\frac r{1+r}2^{-j}g_0$ on the path, $\mathsf B'g=\one_{\{v_j\}}-\frac r{1+r}2^{-j}\one_{\{v_0\}}$. The edge between $v_0$ and $x$ adds to $\mathsf Bg(v_0)$ the term $g(v_0)-g(x)=r\,g(v_0)=\frac r{1+r}2^{-j}$. So $\mathsf Bg(v_i)=\one_{\{i=j\}}$ for all $i$. Finally $\mathsf Bg(x)=(g(x)-g(v_0))+L\,g(x)=0$. These equations and $g(y)=0$ determine $g$, so $g=G^0(\cdot,v_j)$. This proves \eqref{eq:G0}. In particular
+\begin{equation}\label{eq:G0est}
+0\le G^0(v_i,v_j)\le2^{-\max(i,j)},\qquad\tfrac12\,2^{-j}\le G^0(v_0,v_j)\le2^{-j}.
+\end{equation}
+
+\emph{The norm.} Let $\omega_i=\omega(\{v_i\})=b\,2^i$. The operator $T$ on $L^2(\omega)$ is unitarily equivalent to the matrix $(\sqrt{\omega_i\omega_j}\,G(v_i,v_j))_{0\le i,j\le L}$ on $\ell^2$. The part with $G^0$ has nonnegative entries, which are at most $b\,2^{(i+j)/2-\max(i,j)}=b\,2^{-|i-j|/2}$. So its norm is at most the largest row sum, which is less than $b\,(1+2\sum_{k\ge1}2^{-k/2})=b\,(3+2\sqrt2)<5.9\,b$. The part with $\Lambda^{-1}$ has rank one and norm $\Lambda^{-1}\sum_i\omega_i\le b\,2^{L+1}/\Lambda=b/L\le b$. The entry of the full matrix with $i=j=0$ is at least $b/2$. Hence $b/2\le\|T\|\le7b$. Since $G$ does not depend on $b$, the norm is proportional to $b$. So we can choose $b$ with $\|T\|=\rho$, and then $\rho/7\le b\le2\rho$.
+
+\emph{The mean.} By \eqref{eq:G0} and \eqref{eq:G0est}
+\[
+\E_x[A_\zeta]=\sum_{j=0}^L\bigl(G^0(x,v_j)+\Lambda^{-1}\bigr)\,b\,2^j\le\frac1{L+1}\sum_{j=0}^Lb+\frac bL\le2b\le4\rho .
+\]
+
+\emph{The exponential moment.} The first jump from $x$ leads to $v_0$ with probability $\frac1{L+1}$. Let $\sigma$ be the hitting time of $y$. By the Markov property at the first jump, Jensen's inequality and \eqref{eq:G0est},
+\[
+\E_x\bigl[e^{A_\zeta}\bigr]\ge\frac1{L+1}\,\E_{v_0}\bigl[e^{A_\sigma}\bigr]\ge\frac1{L+1}\exp\Bigl(\sum_{j=0}^LG^0(v_0,v_j)\,b\,2^j\Bigr)\ge\frac{e^{b(L+1)/2}}{L+1}\ge\frac{e^{\rho(L+1)/14}}{L+1} .
+\]
+The right side tends to $\infty$ as $L\to\infty$.
+\end{proof}
+
+The chain goes from $x$ directly to $y$ with probability $L/(L+1)$. Otherwise it goes to $v_0$, and from there it collects a mean of at least $b/2$ at each of the $L+1$ states $v_i$. The mean is small because the event is rare. What fails is the property called forgetting in Section~\ref{ss:idea}. Here $\{y\}$ is not polar, and $\zeta$ is the time of the last visit to $y$. The example also works if the chain is stopped when it first hits $y$, which happens with probability one. Then $G^0$ takes the place of $G$, so $b/2\le\|T\|<5.9\,b$, the mean is at most $b$, and the estimate of the exponential moment is unchanged.
+
+\section{A second proof of the one-sided inequality}\label{s:second}
+
+We give a second proof of \eqref{eq:onesided}, with another constant. It uses H\"older's inequality to create gaps between the scales, and it does not use Lemma~\ref{lem:metr}. Let the hypotheses of Theorem~\ref{thm:onesided} hold. In the case (A1) we may assume that $q$ is bounded: replace $q$ by $\min(q,n)$, for which the hypotheses hold with the same $\mu,d,K,\rho$, and let $n\to\infty$. So $A_t<\infty$ for $t<\zeta$. For measurable $F\subset E$ let $A^F_t=\int_0^{t\wedge\zeta}\one_F(Z_s)\,dA_s$.
+
+\begin{lemma}\label{lem:blocks}
+Let $\gamma>0$, $w\in E$, and let $F,F'\subset E$ be disjoint measurable sets.
+\begin{enumerate}
+\item[(a)] If $w\in F$, then $\E_w[e^{\gamma A^F_\zeta}]\le\sum_{k\ge0}\gamma^k\,U^k\one_F(w)$.
+\item[(b)] If $g\ge0$ is measurable and $S=\sup\{Ug(v):v\in F\cup\{w\}\}$, then $\E_w\int_0^\zeta e^{\gamma A^F_t}g(Z_t)\,dA_t\le S\,\E_w[e^{\gamma A^F_\zeta}]$.
+\item[(c)] Let $\Theta(z)=\E_z[e^{\gamma A^{F\cup F'}_\zeta}]$. Then $\Theta(w)=\E_w[e^{\gamma A^F_\zeta}]+\gamma\,\E_w\int_0^\zeta e^{\gamma A^F_t}\,\one_{F'}(Z_t)\,\Theta(Z_t)\,dA_t$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For $k\ge1$ we have $\frac1{k!}(A^F_\zeta)^k=\int_0^\zeta\frac1{(k-1)!}(A^F_\zeta-A^F_t)^{k-1}\,dA^F_t$ and $A^F_\zeta-A^F_t=A^F_\zeta\circ\theta_t$ for $t<\zeta$. By \eqref{eq:markov} and induction, $\E_w[\frac1{k!}(A^F_\zeta)^k]=U_F^k1(w)$ with $U_Fg=U(\one_Fg)$; for $F=E$ this is Kac's moment formula. Now $U_F^k1\le U^k\one_F$ for $k\ge1$, and $1=\one_F(w)$. Sum over $k$.
+
+(b) We have $e^{\gamma A^F_t}=1+\gamma\int_0^te^{\gamma A^F_s}\,dA^F_s$. By Fubini's theorem and \eqref{eq:markov} the left side is
+\[
+Ug(w)+\gamma\,\E_w\int_0^\zeta e^{\gamma A^F_s}\,\one_F(Z_s)\,Ug(Z_s)\,dA_s\le S\Bigl(1+\gamma\,\E_w\int_0^\zeta e^{\gamma A^F_s}\,dA^F_s\Bigr)=S\,\E_w\bigl[e^{\gamma A^F_\zeta}\bigr].
+\]
+
+(c) Let $a=\gamma A^F$ and $a'=\gamma A^{F'}$. For $r<\zeta$ we have $e^{a_r+a'_r}-e^{a_r}=\int_0^re^{a_t}\,e^{(a_r-a_t)+(a'_r-a'_t)}\,da'_t$. Let $r\uparrow\zeta$; by monotone convergence $e^{a_\zeta+a'_\zeta}=e^{a_\zeta}+\int_0^\zeta e^{a_t}\,(e^{a_\zeta+a'_\zeta}\circ\theta_t)\,da'_t$. Take expectations and use \eqref{eq:markov}.
+\end{proof}
+
+\begin{proof}[Second proof of \eqref{eq:onesided}]
+Let $u=\int\mu(dz)/d(x,z)<\infty$ and $B(r)=\{z:d(x,z)\le r\}$. Then $\mu(B(r))\le ru<\infty$ for $r>0$, and $\mu\{d(x,\cdot)=0\}=0$. Put $\gamma=2/(1+\rho)$, and let $N\ge2$ be an integer with $\gamma(1-\frac1N)\ge1$.
+
+\emph{Gaps.} For $k\in\Z$ let $R_k=\{z:K^{k-1}<d(x,z)\le K^k\}$, and for $i\in\{0,\dots,N-1\}$ let $F_i$ be the union of all $R_k$ with $k\not\equiv i\pmod N$. Every $z$ with $d(x,z)>0$ lies in exactly $N-1$ of the sets $F_i$, and $U(x,\{d(x,\cdot)=0\})=0$ by \eqref{eq:upper}. So $\sum_iA^{F_i}_\zeta=(N-1)A_\zeta$ and $A_\zeta\le\frac\gamma N\sum_iA^{F_i}_\zeta$, $\Pb_x$-almost surely. By H\"older's inequality
+\begin{equation}\label{eq:holder}
+\E_x\bigl[e^{A_\zeta}\bigr]\le\prod_{i=0}^{N-1}\E_x\bigl[e^{\gamma A^{F_i}_\zeta}\bigr]^{1/N}.
+\end{equation}
+
+\emph{Blocks.} Fix $i$. The set $F_i$ is the disjoint union of the blocks $W_j=\{z:Ks_{j-1}<d(x,z)\le s_j\}$, $j\in\Z$, where $s_j=K^{N(j+1)+i-1}$. Let $z\in W_j$, and let $w=x$ or $w\in W_{j'}$ with $j'<j$. Then
+\begin{equation}\label{eq:sep}
+\frac1{d(w,z)}\le\frac K{d(x,z)}\le\frac{K^N}{s_j} .
+\end{equation}
+The second inequality holds since $d(x,z)>Ks_{j-1}=K^{1-N}s_j$. The first one is trivial for $w=x$. For $w\in W_{j'}$ we have $K\,d(x,w)\le Ks_{j-1}<d(x,z)\le K\max\{d(x,w),d(w,z)\}$, so the maximum is $d(w,z)$.
+
+\emph{One more block.} Fix $j_0\in\Z$. For $j\ge j_0$ let $D_j=W_{j_0}\cup\dots\cup W_j$ and $\Theta_j(w)=\E_w[e^{\gamma A^{D_j}_\zeta}]$; let $D_{j_0-1}=\emptyset$ and $\Theta_{j_0-1}=1$. By Lemma~\ref{lem:blocks}(a), $\Theta_j\le\sum_k\gamma^kU^k\one_{D_j}$ on $D_j$. The norm of $\one_{D_j}\Theta_j$ in $L^2(\mu)$ is therefore at most $(1-\gamma\rho)^{-1}\mu(D_j)^{1/2}$, and by the Cauchy--Schwarz inequality $\int_{W_j}\Theta_j\,d\mu\le(1-\gamma\rho)^{-1}\mu(B(s_j))$. With \eqref{eq:upper} and \eqref{eq:sep} we obtain
+\[
+U(\one_{W_j}\Theta_j)(w)\le\frac{K^N}{1-\gamma\rho}\cdot\frac{\mu(B(s_j))}{s_j}\qquad(w\in D_{j-1}\cup\{x\}).
+\]
+Lemma~\ref{lem:blocks}(c) and (b) with $F=D_{j-1}$, $F'=W_j$ and $g=\one_{W_j}\Theta_j$ give
+\[
+\Theta_j(x)\le\Theta_{j-1}(x)\Bigl(1+\frac{\gamma K^N}{1-\gamma\rho}\cdot\frac{\mu(B(s_j))}{s_j}\Bigr).
+\]
+
+\emph{The product.} We iterate this, starting from $\Theta_{j_0-1}(x)=1$. Since $s_{l+1}=K^Ns_l$ and $K^N\ge4$,
+\[
+\sum_{l\in\Z}\frac{\mu(B(s_l))}{s_l}=\int\sum_{l:\,s_l\ge d(x,z)}\frac1{s_l}\,\mu(dz)\le\frac43\int\frac{\mu(dz)}{d(x,z)}=\frac43\,u .
+\]
+So $\Theta_j(x)\le e^{C'u}$ with $C'=\frac43\,\gamma K^N(1-\gamma\rho)^{-1}$. Let $j_0\to-\infty$ and $j\to\infty$. By monotone convergence $\E_x[e^{\gamma A^{F_i}_\zeta}]\le e^{C'u}$ for each $i$, and \eqref{eq:holder} gives $\E_x[e^{A_\zeta}]\le e^{C'u}$.
+\end{proof}
+
+This proof also gives a supermartingale. Let $\Theta^{(i)}(w)=\E_w[e^{\gamma A^{F_i}_\zeta}]$ and $\Phi=\prod_i(\Theta^{(i)})^{1/N}$. By the Markov property the process that equals $e^{\gamma A^{F_i}_t}\Theta^{(i)}(Z_t)$ for $t<\zeta$ and $e^{\gamma A^{F_i}_\zeta}$ for $t\ge\zeta$ is a martingale under $\Pb_x$. By the conditional form of H\"older's inequality the geometric mean of these $N$ martingales is a supermartingale. Before $\zeta$ it equals $e^{\gamma(1-1/N)A_t}\Phi(Z_t)$ almost surely. If we multiply it by the nonincreasing process $e^{-(\gamma(1-1/N)-1)A_t}$, we see that $e^{A_t}\Phi(Z_t)$, continued by $e^{A_\zeta}$, is a supermartingale, and $\Phi(x)\le e^{C'u}$.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem{BBK}
+K.~Bogdan, T.~Byczkowski, T.~Kulczycki, M.~Ryznar, R.~Song and Z.~Vondra\v{c}ek, \emph{Potential Analysis of Stable Processes and its Extensions}, Lecture Notes in Mathematics, vol.~1980, Springer, Berlin, 2009.
+
+\bibitem{BHJ}
+K.~Bogdan, W.~Hansen and T.~Jakubowski, \emph{Localization and Schr\"odinger perturbations of kernels}, Potential Anal. \textbf{39} (2013), no.~1, 13--28.
+
+\bibitem{BJS}
+K.~Bogdan, T.~Jakubowski and S.~Sydor, \emph{Estimates of perturbation series for kernels}, J. Evol. Equ. \textbf{12} (2012), no.~4, 973--984; arXiv:1201.4538.
+
+\bibitem{Ch}
+Z.-Q.~Chen, \emph{Gaugeability and conditional gaugeability}, Trans. Amer. Math. Soc. \textbf{354} (2002), no.~11, 4639--4679.
+
+\bibitem{CS}
+Z.-Q.~Chen and R.~Song, \emph{General gauge and conditional gauge theorems}, Ann. Probab. \textbf{30} (2002), no.~3, 1313--1339.
+
+\bibitem{CW}
+K.~L.~Chung and J.~B.~Walsh, \emph{Markov Processes, Brownian Motion, and Time Symmetry}, second edition, Grundlehren der mathematischen Wissenschaften, vol.~249, Springer, New York, 2005.
+
+\bibitem{CZ}
+K.~L.~Chung and Z.~Zhao, \emph{From Brownian Motion to Schr\"odinger's Equation}, Grundlehren der mathematischen Wissenschaften, vol.~312, Springer, Berlin, 1995.
+
+\bibitem{CM}
+M.~Cranston and T.~R.~McConnell, \emph{The lifetime of conditioned Brownian motion}, Z. Wahrsch. Verw. Gebiete \textbf{65} (1983), no.~1, 1--11.
+
+\bibitem{DM}
+C.~Dellacherie and P.-A.~Meyer, \emph{Probabilities and Potential}, North-Holland Mathematics Studies, vol.~29, North-Holland, Amsterdam--New York, 1978.
+
+\bibitem{Do}
+J.~L.~Doob, \emph{Conditional Brownian motion and the boundary limits of harmonic functions}, Bull. Soc. Math. France \textbf{85} (1957), 431--458.
+
+\bibitem{FP}
+P.~J.~Fitzsimmons and J.~Pitman, \emph{Kac's moment formula and the Feynman--Kac formula for additive functionals of a Markov process}, Stochastic Process. Appl. \textbf{79} (1999), no.~1, 117--134.
+
+\bibitem{FNV}
+M.~Frazier, F.~Nazarov and I.~Verbitsky, \emph{Global estimates for kernels of Neumann series and Green's functions}, J. Lond. Math. Soc. (2) \textbf{90} (2014), no.~3, 903--918; arXiv:1403.3945.
+
+\bibitem{FV17}
+M.~W.~Frazier and I.~E.~Verbitsky, \emph{Positive solutions to Schr\"odinger's equation and the exponential integrability of the balayage}, Ann. Inst. Fourier (Grenoble) \textbf{67} (2017), no.~4, 1393--1425; arXiv:1509.09005.
+
+\bibitem{FV20}
+M.~W.~Frazier and I.~E.~Verbitsky, \emph{Positive solutions and harmonic measure for Schr\"odinger operators in uniform domains}, Pure Appl. Funct. Anal. \textbf{7} (2022), no.~3, 993--1024; arXiv:2011.04083.
+
+\bibitem{Fr}
+A.~H.~Frink, \emph{Distance functions and the metrization problem}, Bull. Amer. Math. Soc. \textbf{43} (1937), no.~2, 133--142.
+
+\bibitem{GG}
+R.~K.~Getoor and J.~Glover, \emph{Riesz decompositions in Markov process theory}, Trans. Amer. Math. Soc. \textbf{285} (1984), no.~1, 107--132.
+
+\bibitem{GV}
+A.~Grigor'yan and I.~Verbitsky, \emph{Pointwise estimates of solutions to semilinear elliptic equations and inequalities}, J. Anal. Math. \textbf{137} (2019), no.~2, 559--601; arXiv:1511.03188.
+
+\bibitem{HN}
+W.~Hansen and I.~Netuka, \emph{On the Picard principle for $\Delta+\mu$}, Math. Z. \textbf{270} (2012), no.~3--4, 783--807.
+
+\bibitem{Hei}
+J.~Heinonen, \emph{Lectures on Analysis on Metric Spaces}, Universitext, Springer, New York, 2001.
+
+\bibitem{KV}
+N.~J.~Kalton and I.~E.~Verbitsky, \emph{Nonlinear equations and weighted norm inequalities}, Trans. Amer. Math. Soc. \textbf{351} (1999), no.~9, 3441--3497.
+
+\bibitem{Ke}
+A.~S.~Kechris, \emph{Classical Descriptive Set Theory}, Graduate Texts in Mathematics, vol.~156, Springer, New York, 1995.
+
+\bibitem{Kh}
+R.~Z.~Khas'minskii, \emph{On positive solutions of the equation $\mathfrak AU+Vu=0$}, Theory Probab. Appl. \textbf{4} (1959), no.~3, 309--318.
+
+\bibitem{SS}
+W.~Stummer and K.-T.~Sturm, \emph{On exponentials of additive functionals of Markov processes}, Stochastic Process. Appl. \textbf{85} (2000), no.~1, 45--60.
+
+\end{thebibliography}
+
+\end{document}

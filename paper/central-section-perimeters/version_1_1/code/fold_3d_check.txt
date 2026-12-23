@@ -1,0 +1,45 @@
+# profile: revolution_branches.py 0.5 0.05 1600; polygonal lengths with M points per circle (corner chords give O(1/M) error)
+== M=400000
+angle(u, axis) =   0.00 deg: polygonal perimeter - 2 pi = -6.46e-11
+angle(u, axis) =   7.50 deg: polygonal perimeter - 2 pi = -6.46e-11
+angle(u, axis) =  15.00 deg: polygonal perimeter - 2 pi = -6.46e-11
+angle(u, axis) =  22.50 deg: polygonal perimeter - 2 pi = -6.46e-11
+angle(u, axis) =  30.00 deg: polygonal perimeter - 2 pi = -6.46e-11
+angle(u, axis) =  37.50 deg: polygonal perimeter - 2 pi = -8.83e-06
+angle(u, axis) =  45.00 deg: polygonal perimeter - 2 pi = -2.32e-05
+angle(u, axis) =  52.50 deg: polygonal perimeter - 2 pi = -3.30e-05
+angle(u, axis) =  60.00 deg: polygonal perimeter - 2 pi = -3.14e-05
+angle(u, axis) =  67.50 deg: polygonal perimeter - 2 pi = -2.61e-05
+angle(u, axis) =  75.00 deg: polygonal perimeter - 2 pi = -3.66e-05
+angle(u, axis) =  82.50 deg: polygonal perimeter - 2 pi = -1.63e-05
+angle(u, axis) =  90.00 deg: polygonal perimeter - 2 pi = -3.04e-05
+angle(u, axis) =  46.06 deg: polygonal perimeter - 2 pi = -2.20e-05
+angle(u, axis) =  85.54 deg: polygonal perimeter - 2 pi = -5.40e-05
+angle(u, axis) =  12.97 deg: polygonal perimeter - 2 pi = -6.46e-11
+angle(u, axis) =  85.38 deg: polygonal perimeter - 2 pi = -4.56e-05
+angle(u, axis) =  28.06 deg: polygonal perimeter - 2 pi = -6.46e-11
+angle(u, axis) =  38.10 deg: polygonal perimeter - 2 pi = -7.43e-06
+angle(u, axis) =  74.49 deg: polygonal perimeter - 2 pi = -3.34e-05
+worst |per - 2 pi| over 20 directions: 5.40e-05; body: sup|R-1| = 0.1883
+== M=1600000
+angle(u, axis) =   0.00 deg: polygonal perimeter - 2 pi = -4.04e-12
+angle(u, axis) =   7.50 deg: polygonal perimeter - 2 pi = -4.04e-12
+angle(u, axis) =  15.00 deg: polygonal perimeter - 2 pi = -4.04e-12
+angle(u, axis) =  22.50 deg: polygonal perimeter - 2 pi = -4.04e-12
+angle(u, axis) =  30.00 deg: polygonal perimeter - 2 pi = -4.04e-12
+angle(u, axis) =  37.50 deg: polygonal perimeter - 2 pi = -3.00e-06
+angle(u, axis) =  45.00 deg: polygonal perimeter - 2 pi = -4.82e-06
+angle(u, axis) =  52.50 deg: polygonal perimeter - 2 pi = -7.42e-06
+angle(u, axis) =  60.00 deg: polygonal perimeter - 2 pi = -7.12e-06
+angle(u, axis) =  67.50 deg: polygonal perimeter - 2 pi = -7.67e-06
+angle(u, axis) =  75.00 deg: polygonal perimeter - 2 pi = -8.49e-06
+angle(u, axis) =  82.50 deg: polygonal perimeter - 2 pi = -7.99e-06
+angle(u, axis) =  90.00 deg: polygonal perimeter - 2 pi = -1.09e-05
+angle(u, axis) =  46.06 deg: polygonal perimeter - 2 pi = -6.20e-06
+angle(u, axis) =  85.54 deg: polygonal perimeter - 2 pi = -1.14e-05
+angle(u, axis) =  12.97 deg: polygonal perimeter - 2 pi = -4.04e-12
+angle(u, axis) =  85.38 deg: polygonal perimeter - 2 pi = -9.78e-06
+angle(u, axis) =  28.06 deg: polygonal perimeter - 2 pi = -4.04e-12
+angle(u, axis) =  38.10 deg: polygonal perimeter - 2 pi = -4.23e-06
+angle(u, axis) =  74.49 deg: polygonal perimeter - 2 pi = -9.80e-06
+worst |per - 2 pi| over 20 directions: 1.14e-05; body: sup|R-1| = 0.1883

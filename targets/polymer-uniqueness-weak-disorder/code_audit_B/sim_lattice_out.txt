@@ -1,0 +1,14 @@
+beta=0.5, seed=1, beta^2 G=0.190
+T=   4  v=0.0: #x=   27 mean lnK=+0.351 sd=0.144 max-min=0.520 (sd lnZ=0.327, max-min=1.42)  |  v=0.25: #x=   27 mean lnK=+0.312 sd=0.162 max-min=0.679 (sd lnZ=0.330, max-min=1.29)
+T=   8  v=0.0: #x=   57 mean lnK=+0.443 sd=0.114 max-min=0.469 (sd lnZ=0.392, max-min=1.83)  |  v=0.25: #x=   27 mean lnK=+0.422 sd=0.085 max-min=0.262 (sd lnZ=0.334, max-min=1.24)
+T=  16  v=0.0: #x=  171 mean lnK=+0.426 sd=0.077 max-min=0.313 (sd lnZ=0.464, max-min=3.32)  |  v=0.25: #x=   57 mean lnK=+0.439 sd=0.057 max-min=0.241 (sd lnZ=0.457, max-min=2.24)
+T=  32  v=0.0: #x=  461 mean lnK=+0.410 sd=0.050 max-min=0.203 (sd lnZ=0.401, max-min=2.43)  |  v=0.25: #x=  147 mean lnK=+0.420 sd=0.038 max-min=0.175 (sd lnZ=0.402, max-min=1.82)
+T=  64  v=0.0: #x= 1357 mean lnK=+0.408 sd=0.031 max-min=0.157 (sd lnZ=0.424, max-min=2.75)  |  v=0.25: #x=  437 mean lnK=+0.394 sd=0.020 max-min=0.107 (sd lnZ=0.431, max-min=2.56)
+T= 128  v=0.0: #x= 3887 mean lnK=+0.407 sd=0.020 max-min=0.111 (sd lnZ=0.442, max-min=3.19)  |  v=0.25: #x= 1189 mean lnK=+0.383 sd=0.014 max-min=0.072 (sd lnZ=0.447, max-min=3.03)
+beta=1.0, seed=1, beta^2 G=0.758
+T=   4  v=0.0: #x=   27 mean lnK=+0.766 sd=0.271 max-min=0.986 (sd lnZ=0.623, max-min=2.88)  |  v=0.25: #x=   27 mean lnK=+0.734 sd=0.330 max-min=1.263 (sd lnZ=0.640, max-min=2.65)
+T=   8  v=0.0: #x=   57 mean lnK=+0.926 sd=0.211 max-min=0.767 (sd lnZ=0.807, max-min=3.62)  |  v=0.25: #x=   27 mean lnK=+0.926 sd=0.164 max-min=0.541 (sd lnZ=0.624, max-min=2.54)
+T=  16  v=0.0: #x=  171 mean lnK=+0.855 sd=0.145 max-min=0.640 (sd lnZ=1.017, max-min=6.98)  |  v=0.25: #x=   57 mean lnK=+0.918 sd=0.118 max-min=0.499 (sd lnZ=0.879, max-min=4.49)
+T=  32  v=0.0: #x=  461 mean lnK=+0.787 sd=0.107 max-min=0.473 (sd lnZ=0.790, max-min=4.86)  |  v=0.25: #x=  147 mean lnK=+0.920 sd=0.084 max-min=0.357 (sd lnZ=0.797, max-min=3.63)
+T=  64  v=0.0: #x= 1357 mean lnK=+0.776 sd=0.067 max-min=0.309 (sd lnZ=0.847, max-min=5.63)  |  v=0.25: #x=  437 mean lnK=+0.854 sd=0.032 max-min=0.181 (sd lnZ=0.863, max-min=5.35)
+T= 128  v=0.0: #x= 3887 mean lnK=+0.777 sd=0.041 max-min=0.208 (sd lnZ=0.938, max-min=6.58)  |  v=0.25: #x= 1189 mean lnK=+0.826 sd=0.023 max-min=0.140 (sd lnZ=0.927, max-min=6.41)

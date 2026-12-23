@@ -1,0 +1,4 @@
+(A) min over L of L*(1/e - bound), K=0: 0.02778; min of e^{-2} - bound, K=1: 0.01296 (both must be > 0)
+(B) max of (1/N) log(||P^(j)|| / (j! (96e/s)^N)) = -1.812 (must be <= 0)
+(C) min of (1-s/6)-e^{-s/4}: 8.33e-08;  max of e^{s/4}(1-s/4): 1.000000000
+(D) largest log(1/t)/(n_f+1), |{|f|<=t}| = 1/3, over 4000 functions with irregular weights: 1.614 (3 log(3*96e) = 20.0)

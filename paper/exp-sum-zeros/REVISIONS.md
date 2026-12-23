@@ -240,3 +240,71 @@ and on the case l = 1 (Voorhoeve's 1/8 via [vdP]); Theorem D's header ("already 
 acknowledgment "This work was done with ..." replaced by "The proofs in this paper were generated using Grok Bot using Grok Build."; new
 references [vdP], [Wa]. Three pdflatex passes: no warnings, no over/underfull boxes, no '??'; 15 pp.; metadata unchanged.
 main.tex md5 dda2da7f64b0e5f6027cceb9a2517049 (784 lines), main.pdf md5 74a3245bdf32edc581c8cff693c456d4.
+
+## Version 1.2 (01:03 PT, 22 December 2026): a statement on matrix integrals that would settle Problem 1 is cited; the paper stays FINAL
+
+Reason: message of the coordinator of 22 December 2026, item 3; `catalog/recheck/sheet_update_geometry.md`, sheet N125; `targets/hciz-stable-nonvanishing/NOTE.md` (the same gap, found independently).
+
+1. Section 1.2 (Known results), last paragraph, last sentence. Old: "We found no solution of Problem~1 in the literature, and it remains open." New: "A statement on matrix integrals would settle Problem~1. Novak \cite[Theorem~1.2]{Nov} (preprint) states that for some $\eps>0$ and all $n$ the integral $\Phi_\Lambda(x)$ of Theorem~E below does not vanish if $|\lambda_k|\le1$ and $|x_j|\le\eps n$. By Theorem~E, no $p\in\cE_n$ would then have $n$ zeros in a closed disc of radius $\eps n$; with Tijdeman's bound $3(n-1)+4r$ for $r>\eps n$ this gives (P$'$). The estimates for the proof are given there for Taylor coefficients of order at most $n$; we could not complete the step to orders up to a multiple of $n^2$ \cite[\S4.7]{Nov}. We found no solution of Problem~1 in the literature, and it remains open."
+2. Bibliography (layout only: more lines on page 15). Old: "\bibitem[KY]{KY}" New: "\enlargethispage{4\baselineskip}
+\bibitem[KY]{KY}"
+3. Bibliography, new entry [No]. Old: "\bibitem[RS]{RS}" New: "\bibitem[No]{Nov}
+J.~Novak, \emph{Topological expansion of oscillatory BGW and HCIZ integrals at strong coupling}, preprint, arXiv:2203.10746 (2022).
+
+\bibitem[RS]{RS}"
+4. Version line "Version 1.2, 22 December 2026" on the first page.
+
+No theorem, proof or number changed.
+
+md5: `main.tex` 09299c083aba5d1eeb46cd8ead09336a, `main.pdf` ce96a5b9e867836ffdd219b588f21893. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Version 1.3 (05:51 PT, 22 December 2026): dated note, Problem 1 is solved; the paper stays FINAL
+
+Reason: message of the coordinator of 22 December 2026. Problem 1 has a positive answer; see `paper/exponential-polynomial-zeros` (target `exponential-sum-zeros-2`; hostile audit VALID, no required fixes).
+
+1. New paragraph after the abstract, before Section 1:
+   "\noindent\emph{Note added on 22 December 2026.} Problem~1 has a positive answer: there is an absolute constant $C$ such that every exponential sum $p(z)=\sum_{k=1}^nc_ke^{i\lambda_kz}\not\equiv0$ with $|\lambda_k|\le1$ has at most $(n-1)+Cr$ zeros in every disc of radius $r$ \cite{Iv}. Up to the values of the constants, this supersedes Theorem~D; it also supersedes the statements in the abstract, in Section~\ref{sec:known} and in Section~\ref{sec:open} that Problem~1 is open. It also supersedes the discussion in Section~\ref{sec:open} of what is missing, including the question \eqref{eq:L1} on the excess in unit discs and Question~\ref{q:cluster}; both have a positive answer. Theorems~A, B, C and~E do not follow from \cite{Iv}. They give the bound $n-1$ in larger discs, and better constants near a zero of order $n-1$ or near a tight cluster of $n-1$ zeros. They also bear on a question that is still open: is there an absolute $\eps>0$ such that every disc of radius $\eps n$ contains at most $n-1$ zeros of such a $p$? The rest of the text is unchanged."
+2. Bibliography, new entry [Iv] before [KY]: "Curated by Paata Ivanisvili, \emph{The number of zeros of an exponential polynomial in a disc}, companion preprint, 2026."
+3. Version line on the first page: "Version 1.2" becomes "Version 1.3".
+
+What is superseded, in the numbering of this paper: Theorem D and Corollary 3.4 (weaker than the new bound in form; for r >= n/1500 the explicit constants of Theorem 3.3 can still be better than the new constant 3500); the statements in the abstract, at the end of Section 1.2 and at the start of Section 8 that Problem 1 is open; the reduction of Proposition 8.1, which is no longer needed; the question (8.2) on the excess in unit discs and Question 8.2, which both have a positive answer. Not superseded: Theorems A, B, C and E, Theorem 5.8 and Remark 6.2 (exact bound n-1 in larger discs, better constants near an (n-1)-fold zero or a tight cluster, the matrix-integral criterion).
+
+No theorem, proof or number of this paper changed. **The new paragraph was not read by the paper auditors.**
+
+md5: `main.tex` ac5b3c40519d224c9fa0212375db99a3, `main.pdf` c1d861f0fbb91483fac98cdc5f4adda7. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; 15 pages; metadata unchanged. Only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Version 1.4 (06:48 PT, 22 December 2026): quotation from van der Poorten's survey corrected; the paper stays FINAL
+
+Reason: order of the coordinator of 22 December 2026 (record of N125, 06:39 PT; paper audits of `paper/exponential-polynomial-zeros`). Source: A. J. van der Poorten, Enseign. Math. (2) 23 (1977), p. 28, image of the original page: "M. Voorhoeve has shown, using an idea of Hayman [8], that if sigma >= 4 then R <= 1/8 Omega implies n(F,R) <= sigma - 1".
+
+1. Abstract. Old: "the constant $1/8$ (for $n>4$)" New: "the constant $1/8$ (for $n\ge4$)".
+2. Section 1.2, item "The case $l=1$". Old: "Van der Poorten \cite[p.~29]{vdP} reports that Voorhoeve showed, using an idea of Hayman, that for $n>4$ there are at most $n-1$ zeros in discs of radius $1/(8\Delta)$, which gives $\delta=1/8$ for $l=1$ and $n>4$; we read this from a poor scan and did not see Voorhoeve's original." New: "Van der Poorten \cite[p.~28]{vdP} reports that Voorhoeve showed, using an idea of Hayman, that for $n\ge4$ there are at most $n-1$ zeros in discs of radius at most $1/(8\Delta)$, which gives $\delta=1/8$ for $l=1$ and $n\ge4$; we did not see Voorhoeve's original."
+3. Dated note after the abstract, last sentence. Old: "The rest of the text is unchanged." New: "The rest of the text is unchanged, except that the quotation from \cite{vdP} is corrected (p.~28, $n\ge4$; before: p.~29, $n>4$)."
+4. Version line: "Version 1.3" becomes "Version 1.4". Layout: "\enlargethispage{\baselineskip}" after "\maketitle", so that the paper keeps 15 pages.
+
+Checked, no change: the constant in the bound of Khovanskii and Yakovenko (Theorem 2, (1.10c), p. 108 of the original) is 2/pi, as printed in Section 1.2.
+No theorem, proof or number of this paper changed.
+
+md5: `main.tex` 51ba7844b347ba16a990111970821ccf, `main.pdf` 2a2593ffb04cbf0512bb64029f192f34. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; 15 pages; metadata unchanged. Only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Version 1.5 (20:58 PT, 22 December 2026): the abstract no longer calls the problem open
+
+1. First page, version line.
+   - Old: `\date{Version 1.4, 22 December 2026}`
+   - New: `\date{Version 1.5, 22 December 2026}`
+2. Abstract, third sentence.
+   - Old: `The problem remains open, and we prove several partial results. (1)`
+   - New: `The problem was open when this paper was written and has been solved since. We prove several partial results. (1)`
+3. Abstract, last sentence.
+   - Old: `We also discuss what is missing; already a bound, uniform in $n$, for the excess of zeros over $n-1$ in discs of radius $1$ is open.`
+   - New: ``
+4. Dated note, second sentence.
+   - Old: `it also supersedes the statements in the abstract, in Section~\ref{sec:known} and in Section~\ref{sec:open} that Problem~1 is open.`
+   - New: `it also supersedes the statements in Section~\ref{sec:known} and in Section~\ref{sec:open} that Problem~1 is open.`
+5. Dated note, last sentence.
+   - Old: `The rest of the text is unchanged, except that the quotation from \cite{vdP} is corrected`
+   - New: `The rest of the text is unchanged, except that the abstract is adapted and the quotation from \cite{vdP} is corrected`
+
+No theorem, proof or number of a statement changed.
+
+md5: `main.tex` 747e8f0b56b6552195c59e5814a29ca3, `main.pdf` 7cf2849d3d487bdd4889b78cd85671ce. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull boxes; only `main.tex` and `main.pdf` were copied here. 15 pages.

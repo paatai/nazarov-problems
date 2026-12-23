@@ -1,0 +1,15 @@
+Curated by Paata Ivanisvili
+d=2 A=1 : flat error 7.0e-09 ; max |D-T1-T2-T3| t^2 e^{(..)/2t^2}/(sin^2+sin^2) =   11.064 ; max |T1(e)-T1(f)| t^2/(sin^2's) = 0.192
+d=2 A=2 : flat error 2.3e-09 ; max |D-T1-T2-T3| t^2 e^{(..)/2t^2}/(sin^2+sin^2) =    3.498 ; max |T1(e)-T1(f)| t^2/(sin^2's) = 0.098
+d=2 A=8 : flat error 1.6e-10 ; max |D-T1-T2-T3| t^2 e^{(..)/2t^2}/(sin^2+sin^2) =    1.147 ; max |T1(e)-T1(f)| t^2/(sin^2's) = 0.025
+d=3 A=1 : flat error 5.1e-09 ; max |D-T1-T2-T3| t^2 e^{(..)/2t^2}/(sin^2+sin^2) =    1.898 ; max |T1(e)-T1(f)| t^2/(sin^2's) = 0.138
+d=3 A=2 : flat error 9.7e-10 ; max |D-T1-T2-T3| t^2 e^{(..)/2t^2}/(sin^2+sin^2) =    0.545 ; max |T1(e)-T1(f)| t^2/(sin^2's) = 0.037
+d=3 A=8 : flat error 1.8e-11 ; max |D-T1-T2-T3| t^2 e^{(..)/2t^2}/(sin^2+sin^2) =    0.124 ; max |T1(e)-T1(f)| t^2/(sin^2's) = 0.002
+d=5 A=1 : flat error 2.6e-09 ; max |D-T1-T2-T3| t^2 e^{(..)/2t^2}/(sin^2+sin^2) =    0.842 ; max |T1(e)-T1(f)| t^2/(sin^2's) = 0.066
+d=5 A=2 : flat error 1.7e-10 ; max |D-T1-T2-T3| t^2 e^{(..)/2t^2}/(sin^2+sin^2) =    0.095 ; max |T1(e)-T1(f)| t^2/(sin^2's) = 0.006
+d=5 A=8 : flat error 2.2e-13 ; max |D-T1-T2-T3| t^2 e^{(..)/2t^2}/(sin^2+sin^2) =    0.001 ; max |T1(e)-T1(f)| t^2/(sin^2's) = 0.000
+reduction to radial factors: max |S_E|/(m^2 kappa^2) for c = 1, cos(xi log r), Legendre P_m (d = 3)
+  m =  3   xi=0: 0.209  xi=1: 0.113  xi=5: 0.067
+  m =  5   xi=0: 0.210  xi=1: 0.114  xi=5: 0.068
+  m =  9   xi=0: 0.204  xi=1: 0.111  xi=5: 0.066
+  m = 15   xi=0: 0.199  xi=1: 0.108  xi=5: 0.064

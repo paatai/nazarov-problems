@@ -1,0 +1,22 @@
+Curated by Paata Ivanisvili
+Outputs (22 December 2026), evidence only.
+
+== cutoff_probabilities.py
+isotropic: (1) min p/((d+d*)/2pi) = 3.350 (>=1);  (2) max p/bound = 1.000 (<=1);  (3) max = 0.994 (<=1);  (4) q E/b_inf for q=10,40,160: 2.40, 2.91, 2.01;  (5) mean b = 1.0000, max |lambda_k| = 0.0000
+peaked: (1) min p/((d+d*)/2pi) = 3.400 (>=1);  (2) max p/bound = 0.278 (<=1);  (3) max = 0.094 (<=1);  (4) q E/b_inf for q=10,40,160: 0.47, 1.31, 2.55;  (5) mean b = 0.9997, max |lambda_k| = 0.8548
+band: (1) min p/((d+d*)/2pi) = 2.390 (>=1);  (2) max p/bound = 0.227 (<=1);  (3) max = 0.195 (<=1);  (4) q E/b_inf for q=10,40,160: 0.37, 0.00, 0.00;  (5) mean b = 1.0008, max |lambda_k| = 0.2706
+
+== lemma_checks.py
+(1) fluxes, T > 0, supersonic upstream, H_- > H_+ for z in [1.01,1.56]: True
+(2) n=8: 260 points on the curve, smallest beta 2.005, values of b with two roots: 0, max z = 1.5608 (25/16 = 1.5625), number of solutions for z=1.2, 1.45, 1.6: [2, 2, 0]
+(2) n=14: 260 points on the curve, smallest beta 2.001, values of b with two roots: 0, max z = 1.5622 (25/16 = 1.5625), number of solutions for z=1.2, 1.45, 1.6: [2, 2, 0]
+(3) change of variables: left 0.06613, right 0.06613
+(4) isotropic, x <= 0.6: worst ratio gamma=0: 1.19, gamma=1: 1.19
+(4) isotropic, x <= 0.06: worst ratio gamma=0: 1.17, gamma=1: 1.17
+(4) isotropic, x <= 0.006: worst ratio gamma=0: 1.16, gamma=1: 1.16
+(4) peaked, x <= 0.6: worst ratio gamma=0: 1.16, gamma=1: 1.16
+(4) peaked, x <= 0.06: worst ratio gamma=0: 1.14, gamma=1: 1.14
+(4) peaked, x <= 0.006: worst ratio gamma=0: 1.14, gamma=1: 1.14
+(4) band, x <= 0.6: worst ratio gamma=0: 1.02, gamma=1: 1.02
+(4) band, x <= 0.06: worst ratio gamma=0: 1.01, gamma=1: 1.01
+(4) band, x <= 0.006: worst ratio gamma=0: 1.01, gamma=1: 1.01

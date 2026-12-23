@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+
+MAIN_READY A4: maximal-sections-cartan/constructor_A4.md, Theorem 19 (R^14, Sp(3)): P_K and M_K constant => ball, no smoothness, no closeness.
+Time: 12:54 PT, 22 December 2026
+fa7406a3dab85b3f399d8974199f08ec  constructor_A4.md
+3808ad40956162af1eeabaf8ee75d826  blind_statements_A4.md
+7e4662bf9d0acc7469390051b012351d  blind_hints_A4.md
+Blind reader: blind_statements_A4.md first, blind_hints_A4.md later. No changes after this mark; corrections go into a separate file.

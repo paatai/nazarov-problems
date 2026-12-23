@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+(1) composition inequality, smallest ratio left/right over random log-concave densities: 1.000000034
+(2),(3) delta=0.2 u=0.05: |A|=0.65278 = (1-d+d r)^m = 0.65278, u^delta=0.54928, (SD) 0.8100;  min ratio in (2): 1.000000000,  min nu(A)/nu(D)^delta: 1.000000002  (Lebesgue: 1.18842)
+(2),(3) delta=0.2 u=0.3: |A|=0.81649 = (1-d+d r)^m = 0.81649, u^delta=0.78600, (SD) 0.8600;  min ratio in (2): 1.000000000,  min nu(A)/nu(D)^delta: 1.000000000  (Lebesgue: 1.03878)
+(2),(3) delta=0.2 u=0.7: |A|=0.94461 = (1-d+d r)^m = 0.94461, u^delta=0.93115, (SD) 0.9400;  min ratio in (2): 1.000000000,  min nu(A)/nu(D)^delta: 1.000000001  (Lebesgue: 1.01445)
+(2),(3) delta=0.5 u=0.05: |A|=0.33416 = (1-d+d r)^m = 0.33416, u^delta=0.22361, (SD) 0.5250;  min ratio in (2): 1.000000000,  min nu(A)/nu(D)^delta: 1.000000009  (Lebesgue: 1.49439)
+(2),(3) delta=0.5 u=0.3: |A|=0.59844 = (1-d+d r)^m = 0.59844, u^delta=0.54772, (SD) 0.6500;  min ratio in (2): 1.000000000,  min nu(A)/nu(D)^delta: 1.000000001  (Lebesgue: 1.09259)
+(2),(3) delta=0.5 u=0.7: |A|=0.86677 = (1-d+d r)^m = 0.86677, u^delta=0.83666, (SD) 0.8500;  min ratio in (2): 1.000000000,  min nu(A)/nu(D)^delta: 1.000000002  (Lebesgue: 1.03599)
+(2),(3) delta=0.8 u=0.05: |A|=0.16441 = (1-d+d r)^m = 0.16441, u^delta=0.09103, (SD) 0.2400;  min ratio in (2): 1.000000000,  min nu(A)/nu(D)^delta: 1.000000002  (Lebesgue: 1.80619)
+(2),(3) delta=0.8 u=0.3: |A|=0.43501 = (1-d+d r)^m = 0.43501, u^delta=0.38168, (SD) 0.4400;  min ratio in (2): 1.000000000,  min nu(A)/nu(D)^delta: 1.000000006  (Lebesgue: 1.13974)
+(2),(3) delta=0.8 u=0.7: |A|=0.79486 = (1-d+d r)^m = 0.79486, u^delta=0.75176, (SD) 0.7600;  min ratio in (2): 1.000000000,  min nu(A)/nu(D)^delta: 1.000000013  (Lebesgue: 1.05733)

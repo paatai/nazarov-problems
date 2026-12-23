@@ -1,11 +1,4 @@
-% Template for one problem of the Nazarov problem collection.
-% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
-% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
-%   verified (passed hostile audit and blind reconstruction)
-%   claimed, audit pending
-%   conditional on X
-%   gap found
-%   No progress yet.
+% Curated by Paata Ivanisvili
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
@@ -33,8 +26,8 @@
 \textbf{Source:} F.~Nazarov, S.~Treil and A.~Volberg, \emph{Bellman functions and two weight inequalities for Haar multipliers}, J. Amer.\ Math.\ Soc.\ \textbf{12} (1999), no.~4, 909--928; DOI 10.1090/S0894-0347-99-00310-0; arXiv:math/9711209. Location: \S10 ``Concluding remarks'', item~1), p.~35 of the arXiv PDF.\\
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction); answer: yes --- for every $1<p<\infty$ the uniform
-two-weight $L^p$ estimate for the Haar multiplier family is equivalent to the copied list (contrary to the authors' unproved 1999 remark;
-an expert reading is recommended); paper final (passed two independent paper audits) --- see the section \emph{Our progress} below.
+two-weight $L^p$ estimate for the family of all Haar multipliers $T_\sigma$ is equivalent to the list of conditions that is copied from the case $p=2$, contrary to the
+expectation of the authors, for which they gave no proof. The result is about the whole family, not about a single multiplier. Paper final (passed two independent paper audits) --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -65,8 +58,8 @@ Fix $1<p<\infty$, $p\neq2$, and consider the uniform two-weight estimate
 \item \emph{$p=2$:} completely solved in \cite{NTV} (Theorems 0.1--0.3).
 \item \emph{The authors' own later statement.} The published version \cite{NTV}, p.~911, says: ``since the main result of our paper - Sawyer type theorem for Haar multipliers - fails in any $L^p$ with $p\neq 2$, we decided not to include the corresponding pieces.'' No proof is given there.
 \item \emph{Nazarov's unpublished counterexample.} Vuorinen \cite{Vu16}, \S4, reports that Nazarov's manuscript ``fixes an exponent $1<p<\infty$, $p\neq2$, and provides an example of a certain operator related to Haar multipliers for which the Sawyer type testing conditions with the exponent $p$ do not imply the corresponding quantitative two weight estimate''. Consequently no constant bounds all well-localized operators satisfying the $L^p$ testing conditions. Vuorinen \cite{Vu17} characterizes the two-weight $L^p\to L^q$ bounds of dyadic shifts (including Haar multipliers) by \emph{quadratic} ($\ell^2$-valued, i.e.\ $\mathcal R$-bound type) testing conditions and recalls Nazarov's example; see also Hyt\"onen--Vuorinen \cite{HV} for the related $L^p(\ell^2)$ setting.
-\item \emph{Published counterexample for the Hilbert transform.} Alexis, Sawyer and Uriarte-Tuero \cite{AST} prove that the two-weight $T1$ (testing) theorem fails for the Hilbert transform when $p\neq2$. Their Remark~2 states that for general Haar multipliers the two-weight $T1$ theorem fails for all $p\neq2$, and that ``a Bellman proof can be found in an unpublished note of F. Nazarov''.
-\item \emph{Why PARTIALLY SOLVED; what remains.} The expected negative answer is supported by the authors' 1999 statement, by Nazarov's unpublished example (a single operator related to Haar multipliers, as reported in \cite{Vu16}), and by the published Hilbert-transform counterexample \cite{AST}. What remains is a published proof for the uniform family $\{T_\sigma\}$ itself, with the full copied list of conditions: neither for the testing conditions (a) nor for the list (b), copied to $L^p$, does a published counterexample for $\sup_\sigma\|T_\sigma\|$ exist, and the precise form of Nazarov's note is not in print. Whether some other finite list of simple conditions characterizes the $L^p$ estimate is also open; the quadratic testing of \cite{Vu17} is the known substitute.
+\item \emph{Published counterexample for the Hilbert transform.} Alexis, Luna-Garcia, Sawyer and Uriarte-Tuero \cite{AST} prove that the two-weight $T1$ (testing) theorem fails for the Hilbert transform when $p\neq2$. Their Remark~2 states that for general Haar multipliers the two-weight $T1$ theorem fails for all $p\neq2$, and that ``a Bellman proof can be found in an unpublished note of F. Nazarov''.
+\item \emph{Why PARTIALLY SOLVED (the literature before the result below).} The expected negative answer was supported by the authors' 1999 statement, by Nazarov's unpublished example (a single operator related to Haar multipliers, as reported in \cite{Vu16}), and by the published Hilbert-transform counterexample \cite{AST}. For the uniform family $\{T_\sigma\}$ itself there is neither a published proof nor a published counterexample, for the testing conditions (a) or for the list (b), copied to $L^p$; the precise form of Nazarov's note is not in print. The quadratic testing of \cite{Vu17} was the known substitute. In the next section we prove that the copied list does characterize the $L^p$ estimate.
 \item \emph{Most recent confirmation:} the 2025 published record \cite{AST} still refers to the unpublished note for Haar multipliers.
 \end{itemize}
 
@@ -78,9 +71,14 @@ verified (passed hostile audit and blind reconstruction)
 \[
 \sup_\sigma\|T_\sigma(\cdot\,w)\|_{L^p(w)\to L^p(v)}\ \approx_p\ C_{B1}^{1/p}+C_{B2}^{1/p}+C_{B3}^{1/p'}+C_{B4}^{1/p}+C_{B5}^{1/p'},
 \]
-where $C_{B1}$ is the joint $A_p$ constant $\sup_J\langle v\rangle_J\langle w\rangle_J^{p-1}$, $C_{B2}$, $C_{B3}$ are the best constants in the square-function
-testing conditions $\int_J(\sum_{I\subseteq J}|\Delta_Iw|^2\chi_I)^{p/2}v\le Cw(J)$ and $\int_J(\sum_{I\subseteq J}|\Delta_Iv|^2\chi_I)^{p'/2}w\le Cv(J)$, and $C_{B4}$,
-$C_{B5}$ those of the two testing conditions for the positive operator $T_0$. These conditions are also equivalent to the Sawyer-type testing
+where $C_{B1}$ is the joint $A_p$ constant $\sup_J\langle v\rangle_J\langle w\rangle_J^{p-1}$, and $C_{B2}$, $C_{B3}$ (square-function testing), $C_{B4}$, $C_{B5}$ are the best constants in the
+following four conditions, $J\in\mathcal D$:
+\begin{align*}
+\int_J\Bigl(\sum_{I\subseteq J}|\Delta_Iw|^2\chi_I\Bigr)^{p/2}v&\le C_{B2}\,w(J),&\int_J\Bigl(\sum_{I\subseteq J}|\Delta_Iv|^2\chi_I\Bigr)^{p'/2}w&\le C_{B3}\,v(J),\\
+\int_J\Bigl(\sum_{I\subseteq J}|r^v_Ir^w_I|\,\langle w\rangle_I\chi_I\Bigr)^pv&\le C_{B4}\,w(J),&\int_J\Bigl(\sum_{I\subseteq J}|r^v_Ir^w_I|\,\langle v\rangle_I\chi_I\Bigr)^{p'}w&\le C_{B5}\,v(J).
+\end{align*}
+Here $\Delta_If=\langle f\rangle_{I_-}-\langle f\rangle_{I_+}$, $r^v_I=\Delta_Iv/\langle v\rangle_I$ and $r^w_I=\Delta_Iw/\langle w\rangle_I$; the last two are the testing conditions for the positive
+operator $T_0f=\sum_I|r^v_Ir^w_I|\langle f\rangle_I\chi_I$ of \cite{NTV}. These conditions are also equivalent to the Sawyer-type testing
 conditions $\sup_\sigma\int_J|T_\sigma(\chi_Jw)|^pv\le Cw(J)$, $\sup_\sigma\int_J|T_\sigma(\chi_Jv)|^{p'}w\le Cv(J)$. So the list copied from the case $p=2$ of
 \cite{NTV} characterizes the uniform estimate for every $p$.
 
@@ -90,13 +88,21 @@ condition and a Lai--Treil adjoint testing condition (the dual statement for $p<
 Doob decomposition of the martingale $\langle v\rangle_I$ under the measure $w$, and, for (3), a Carleson estimate and a packing (or bootstrap)
 argument.
 
-This contradicts the remark of \cite{NTV} (published version, p.~911) that the Sawyer-type theorem fails for every $p\ne2$, which is stated
-there without proof. The known counterexamples concern a single operator related to Haar multipliers (Nazarov, as reported in \cite{Vu16}), the
+The published version of \cite{NTV} says on p.~911, without proof, that the Sawyer-type theorem fails for every $p\ne2$. Our theorem contradicts this sentence if it is read as a
+statement about the family $\{T_\sigma\}$ of the question. The Sawyer-type theorem in the published version is formulated for the families of all operators $\sum_I\sigma_Ia_I(f,h_I)h_I$, $\sigma_I=\pm1$, with a fixed
+sequence $a_I>0$. Our result covers $a\equiv1$ and, by convexity, every sequence with $0<\inf_Ia_I\le\sup_Ia_I<\infty$; it says nothing about other sequences. For arbitrary sequences $a$ the sentence on p.~911 is right, so it does not contradict our theorem. Example for $p>2$: let $N\ge1$, $C_0=[0,1)$, and let $C_{n+1}$ consist of the first and the
+third quarter of each component of $C_n$. Let $w=1$, $v=1+2^N\chi_{C_N}$ on $[0,1)$, $v=2$ off $[0,1)$, and $a_J=\langle v\rangle_J^{-1/p}$, except for the halves $J$ of the components of $C_0,\dots,C_{N-1}$, where $a_J=N^{-1}\langle v\rangle_J^{-1/p}$. Then the Sawyer-type testing conditions
+hold with constants that depend only on $p$; here one uses that $\langle v\rangle_{J_-}=\langle v\rangle_{J_+}$ for the components $J$ of $C_n$, $n<N$. Let $f=2^{n/p}$ on the second quarter of each component of $C_n$, $0\le n<N$, and $f=0$ elsewhere. Then $\|f\|_{L^p}^p=N/4$, but the square function
+$\bigl(\sum_Ja_J^2|\Delta_Jf|^2\chi_J\bigr)^{1/2}$ is at least $\frac14\sqrt N$ on $C_N$, and $v(C_N)\ge1$. So the uniform norm is at least $c_pN^{1/2-1/p}$ by Khintchine's inequality. For $p<2$ use duality. (That the theorem fails for arbitrary sequences was checked by two readers, with different examples, but it has no blind reconstruction. Lebesgue measure and a Cantor measure were used in this way for paraproducts by
+Lai and Treil~\cite{LT}.) The known counterexamples concern a single operator related to Haar multipliers (Nazarov, as reported in \cite{Vu16}), the
 Hilbert transform \cite{AST}, or paraproducts; none of them concerns the uniform family with uniform testing. As far as we can tell the result is
-new. Because it runs against the authors' expectation, an independent expert reading is recommended before any public claim.
+new. Because it runs against the authors' expectation, an independent reading by an expert is especially desirable.
 \end{quote}
 
-Audit record: \texttt{targets/haar-lp-two-weight/AUDIT.md}.\\
+\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
+
+\noindent Audit record: \texttt{targets/haar-lp-two-weight/AUDIT.md}.\\
 Paper: Curated by Paata Ivanisvili, \emph{Two-weight $L^p$ inequalities for the Haar multiplier family: the copied list suffices}
 (\texttt{paper/haar-lp-two-weight/main.pdf}, 16~pp.; paper final, passed two independent paper audits).
 
@@ -106,6 +112,7 @@ Paper: Curated by Paata Ivanisvili, \emph{Two-weight $L^p$ inequalities for the 
 \bibitem{Vu16} E.~Vuorinen, \emph{$L^p(\mu)\to L^q(\nu)$ characterization for well localized operators}, J. Fourier Anal.\ Appl.\ \textbf{22} (2016), 1059--1075; DOI 10.1007/s00041-015-9453-7; arXiv:1412.2127.
 \bibitem{Vu17} E.~Vuorinen, \emph{Two-weight $L^p$-inequalities for dyadic shifts and the dyadic square function}, Studia Math.\ \textbf{237} (2017), 25--56; DOI 10.4064/sm8288-9-2016; arXiv:1504.05759.
 \bibitem{HV} T.~Hyt\"onen and E.~Vuorinen, \emph{A two-weight inequality between $L^p(\ell^2)$ and $L^p$}, Mathematika \textbf{64} (2018), 284--302; DOI 10.1112/S0025579317000511.
-\bibitem{AST} M.~Alexis, E.~Sawyer and I.~Uriarte-Tuero, \emph{The $T1$ theorem for the Hilbert transform fails when $p\neq2$}, J. Anal.\ Math.\ \textbf{156} (2025), 27--33; DOI 10.1007/s11854-025-0373-4; arXiv:2301.10046.
+\bibitem{LT} J.~Lai and S.~Treil, \emph{Two weight $L^p$ estimates for paraproducts in non-homogeneous settings}, J. Funct.\ Anal.\ \textbf{275} (2018), no.~1, 45--72; DOI 10.1016/j.jfa.2017.11.008; arXiv:1507.05570.
+\bibitem{AST} M.~Alexis, J.~L. Luna-Garcia, E.~T. Sawyer and I.~Uriarte-Tuero, \emph{The $T1$ theorem for the Hilbert transform fails when $p\neq2$}, J. Anal.\ Math.\ \textbf{156} (2025), 27--33; DOI 10.1007/s11854-025-0373-4; arXiv:2301.10046.
 \end{thebibliography}
 \end{document}

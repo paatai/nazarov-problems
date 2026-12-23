@@ -1,0 +1,48 @@
+Curated by Paata Ivanisvili
+MAIN READY, part 4: central-section-perimeters-3 (N114, the global theorem in R^3; constructor A)
+Time: 22 December 2026, 12:09 PT
+constructor_A4.md md5 b3e27777e28de28585e3a8bb67743f33
+blind_statements_A4.md md5 94a0a05d0d1672342c83fc1cb11e44db
+blind_hints_A4.md md5 9fc4c6ab0b2eabd2b1d00bc1477f7183
+The file constructor_A4.md is frozen from now on; corrections go into ERRATA_A4.md (md5 9158e59b9723063e3842d5ea004354d3).
+
+Claim
+Theorem 10: every origin-symmetric convex body K in R^3 all of whose central sections have the same perimeter is a ball. No smoothness is assumed. Computer-assisted.
+Corollary 11: the same in R^n, n >= 3, for sections by two-dimensional subspaces.
+Not claimed: hyperplane sections in dimension n >= 4 (global), stability, bodies that are not origin-symmetric.
+
+Parts of the proof (all in place) and what a second reader should check
+1. A priori bounds, region Omega (Section 1, [A2] (1.3), (1.4)): proof.
+2. Identities (Section 2) and Theorem 9 (Section 4): proof. Section 2 is the one of NOTE_A4.md; Theorem 9, Step 3 (approximation of non-smooth bodies) is rewritten and needs a new reading.
+   Numerical test of the identity (2.6) with the certificate and with the functions of the program: difference 2e-14 (code_A4/check_program_terms.py).
+3. (P), upper bound: PLANAR_UPPER.md, Theorem U: proof, closed formula, no computation.
+4. (P), lower bound: PLANAR_LOWER.md, Theorem PL (a): proof, and one finite computation (291 cells, all accepted) in double precision with explicit error bounds. No second reader yet; this is the part that needs one most.
+   To be added there in Section 3, Step 4: if the edge E itself lies on the line s = -rho_0 - z, its free end point V can be moved along the line while P stays on E, so the argument of Step 1 excludes this case.
+5. (Q), the pointwise inequalities on the whole region, certificate_56c.txt (66 numbers): interval arithmetic, verified by two independent programs, code_Q2/qcheck.cpp (Q_CHECK.md) and code_A4/verify_q.py.
+
+Second route (Section 6, not needed): rho_K >= 0.62 (Lemma M, code_A4/lemma_m.c), Theorem PL (b), Proposition I of PLANAR_UPPER.md, certificate_Q.txt; (Q) again verified by both programs.
+
+md5 of the other files at this time
+PLANAR_UPPER.md 6c4c62b64b3a8ea095470e3893956ecf
+PLANAR_LOWER.md cdf7f835bef0376a927fcd99375504a1
+Q_CHECK.md f27223f2a966cb239490bc872a02382f
+code_PL/lower.cpp cbd5538c2c3ba9bed9fb4bf488ff270d
+code_PL/cells_56.txt a398e71bacea7094345eeea0fd408b83
+code_PL/out56_0.txt 41d36940e581ce1b5ea65a284e9352b8
+code_PL/out56_1.txt bc596d464e16ff4967f121b7dacf5496
+code_PL/out56_2.txt 9336193689492a78e6ff90d6c50c43d9
+code_Q2/certificate_56c.txt bf280bd7bf8de61a302713d69c2a652b
+code_Q2/lower_target_56.txt f7b344e74fa7f9e6b2c25ec9eb390869
+code_Q2/qcheck.cpp 35480101409a503f0775db20269dd44a
+code_Q2/run_56c.out 478947ceca6046bd15c2fe3f250b041f
+code_A4/verify_q.py 79b8abaaeeed63877a581c5b73d1c396
+code_A4/verify_q_56c.out 6fd6cdf30fa2bdedcf6cb2a036f65f1b
+code_A4/planar_tables_56.txt 91f1d91666aa48f6150eb7156301af2c
+code_A4/upper_56.py e898c8429aeb75c4da9d6eb051285501
+code_A4/upper_56.out 161722d88a35d49e9352c0ab58bff189
+code_A4/check_program_terms.py b2ffb8c135f13d4a9750bbcc65bfbb94
+code_A4/certificate_Q.txt 6e63648d5abed33996233a8d17210947
+code_A4/planar_tables.txt 1ca79f1801ba0df3be96c57dd51009f6
+code_A4/verify_q.out b5fcc702e1eb90ff35ea4babd8f1bf95
+code_A4/lemma_m.c 8a124e6766d0dcec83516a6e4a0f3da6
+code_A4/lemma_m.out 3ef20ee9d7a05f2f93bee6e4be1e064d

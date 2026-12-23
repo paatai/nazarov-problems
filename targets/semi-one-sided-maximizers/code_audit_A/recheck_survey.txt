@@ -1,0 +1,15 @@
+larger cost: K={2,3,4,5} M=4: gap -1.69491 (survey -1.88440), U 1.6454 (survey 1.5419), V/Lambda 0.1774, U/(1+sqrt(n/M)) 0.8227
+larger cost: K={5,6,7,8} M=0.5: gap -0.96703 (survey -1.05457), U 2.3810 (survey 2.0989), V/Lambda 0.2874, U/(1+sqrt(n/M)) 0.6219
+larger cost: K={5,6,7,8} M=1: gap -1.58734 (survey -1.80264), U 2.1877 (survey 2.2953), V/Lambda 0.1718, U/(1+sqrt(n/M)) 0.7292
+larger cost: K={5,6,7,8} M=2: gap -2.28530 (survey -2.33527), U 1.7295 (survey 1.7548), V/Lambda 0.0883, U/(1+sqrt(n/M)) 0.7164
+larger cost: K={5,6,7,8} M=4: gap -3.18628 (survey -3.20396), U 1.3958 (survey 1.4061), V/Lambda 0.0368, U/(1+sqrt(n/M)) 0.6979
+larger cost: K={1,12} M=2: gap -1.02170 (survey -1.03225), U 1.5641 (survey 1.7483), V/Lambda 0.3360, U/(1+sqrt(n/M)) 0.7820
+larger cost: K={1,3,5,9,10} M=4: gap -3.62382 (survey -3.70681), U 1.6923 (survey 1.8941), V/Lambda 0.0252, U/(1+sqrt(n/M)) 0.7990
+larger cost: K={5,16,20,21} M=4: gap -3.39647 (survey -3.67015), U 1.4092 (survey 1.2853), V/Lambda 0.0299, U/(1+sqrt(n/M)) 0.7046
+larger cost: K={2,6,7,8,9} M=2: gap -2.63727 (survey -2.65757), U 1.8513 (survey 1.7553), V/Lambda 0.0615, U/(1+sqrt(n/M)) 0.7172
+larger cost: K={2,7,9} M=4: gap -2.20584 (survey -2.34471), U 1.4510 (survey 1.3806), V/Lambda 0.1045, U/(1+sqrt(n/M)) 0.7776
+96 cases, 250291 maximizations: larger cost than in the survey in 10 cases, smaller in 2; largest U/(1+sqrt(n/M)) at my measures 1.0886
+
+real	2m25.577s
+user	0m24.873s
+sys	0m0.008s

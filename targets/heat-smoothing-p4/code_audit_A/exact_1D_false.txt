@@ -1,0 +1,9 @@
+L L_k(|x|^2/2) = 2k L_k(|x|^2/2) in the plane: checked for k=1,2,3
+p=4, degrees 4..6: f = 4*L_2+1*L_3, as a function of s: -(s**3 - 21*s**2 + 66*s - 30)/6;  E f^p = 14409;  R_p(f) = 16354/4803 = 3.404955
+   one variable, rho = 41/12 = 3.416667: powers of b: [0, 2, 4]; all coefficient forms positive definite: True; rho > R_p(f): True
+   b^0 form with c = u*a/24: a**4*(9085325*u**4 + 36360000*u**3 + 59079360*u**2 + 45527040*u + 13741056)/64
+   b^2 form: 15*a**2*(1465375*u**2 + 3223920*u + 1935648)
+   b^4: 106088400
+best small coefficients for p=6: (578588/368561, 6, 1) 1.5698568215302215
+p=6, degrees 2..4: f = 6*L_1+1*L_2, as a function of s: (s**2 - 16*s + 14)/2;  E f^p = 1842805;  R_p(f) = 578588/368561 = 1.569857
+   one variable, rho = 79/50 = 1.580000: powers of b: [0, 2, 4, 6]; all coefficient forms positive definite: True; rho > R_p(f): True

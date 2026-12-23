@@ -1,0 +1,13 @@
+4 pi^2 = 39.4784
+delta=0.5 a=b= 3  total=1.000000  ||f-f0||^2=1.17e-06   log(1/sigma)/(ab)=21.431  >= 4pi^2(1-delta)=19.739
+delta=0.5 a=b= 5  total=1.000000  ||f-f0||^2=3.74e-16   log(1/sigma)/(ab)=21.209  >= 4pi^2(1-delta)=19.739
+delta=0.5 a=b= 8  total=1.000000  ||f-f0||^2=3.98e-31   log(1/sigma)/(ab)=20.936  >= 4pi^2(1-delta)=19.739
+delta=0.5 a=b=12  total=1.000000  ||f-f0||^2=1.44e-30   log(1/sigma)/(ab)=20.255  >= 4pi^2(1-delta)=19.739
+delta=0.3 a=b= 3  total=1.000000  ||f-f0||^2=6.56e-03   log(1/sigma)/(ab)=28.462  >= 4pi^2(1-delta)=27.635
+delta=0.3 a=b= 5  total=1.000000  ||f-f0||^2=1.31e-05   log(1/sigma)/(ab)=28.193  >= 4pi^2(1-delta)=27.635
+delta=0.3 a=b= 8  total=1.000000  ||f-f0||^2=6.46e-12   log(1/sigma)/(ab)=28.083  >= 4pi^2(1-delta)=27.635
+delta=0.3 a=b=12  total=1.000000  ||f-f0||^2=1.18e-24   log(1/sigma)/(ab)=28.035  >= 4pi^2(1-delta)=27.635
+delta=0.2 a=b= 3  total=1.000000  ||f-f0||^2=5.92e-02   log(1/sigma)/(ab)=32.236  >= 4pi^2(1-delta)=31.583
+delta=0.2 a=b= 5  total=1.000000  ||f-f0||^2=3.80e-03   log(1/sigma)/(ab)=31.925  >= 4pi^2(1-delta)=31.583
+delta=0.2 a=b= 8  total=1.000000  ||f-f0||^2=8.55e-06   log(1/sigma)/(ab)=31.819  >= 4pi^2(1-delta)=31.583
+delta=0.2 a=b=12  total=1.000000  ||f-f0||^2=4.91e-11   log(1/sigma)/(ab)=31.773  >= 4pi^2(1-delta)=31.583

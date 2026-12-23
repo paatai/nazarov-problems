@@ -1,0 +1,16 @@
+n=3 p=1.3: min(<grad psi,grad phi>-(1-e^-d)) = 1.3e-11;  E r|grad phi|^2 = 0.07176 <= 0.13430
+n=3 p=1.7: min(<grad psi,grad phi>-(1-e^-d)) = 9.9e-13;  E r|grad phi|^2 = 0.00721 <= 0.01448
+n=3 p=3.0: min(<grad psi,grad phi>-(1-e^-d)) = 3.9e-12;  E r|grad phi|^2 = 0.02680 <= 0.04980
+n=3 p=8.0: min(<grad psi,grad phi>-(1-e^-d)) = 4.0e-11;  E r|grad phi|^2 = 0.16252 <= 0.25035
+n=4 p=1.3: min(<grad psi,grad phi>-(1-e^-d)) = 1.3e-11;  E r|grad phi|^2 = 0.07880 <= 0.17276
+n=4 p=1.7: min(<grad psi,grad phi>-(1-e^-d)) = 9.9e-13;  E r|grad phi|^2 = 0.00747 <= 0.01842
+n=4 p=3.0: min(<grad psi,grad phi>-(1-e^-d)) = 3.9e-12;  E r|grad phi|^2 = 0.02640 <= 0.06290
+n=4 p=8.0: min(<grad psi,grad phi>-(1-e^-d)) = 4.0e-11;  E r|grad phi|^2 = 0.16000 <= 0.31908
+n=7 p=1.3: min(<grad psi,grad phi>-(1-e^-d)) = 1.3e-11;  E r|grad phi|^2 = 0.09994 <= 0.29279
+n=7 p=1.7: min(<grad psi,grad phi>-(1-e^-d)) = 9.9e-13;  E r|grad phi|^2 = 0.00860 <= 0.03221
+n=7 p=3.0: min(<grad psi,grad phi>-(1-e^-d)) = 3.9e-12;  E r|grad phi|^2 = 0.02701 <= 0.11128
+n=7 p=8.0: min(<grad psi,grad phi>-(1-e^-d)) = 4.0e-11;  E r|grad phi|^2 = 0.15154 <= 0.54939
+n=3: min over trials of E f/[(1-B/A)(n-1)/(n+2)(pi/2)E f_-] = 1.372 (must be >= 1)
+n=5: min over trials of E f/[(1-B/A)(n-1)/(n+2)(pi/2)E f_-] = 1.512 (must be >= 1)
+n=10: min over trials of E f/[(1-B/A)(n-1)/(n+2)(pi/2)E f_-] = 1.158 (must be >= 1)
+(iii) n=3: min over random r of (right side - left side of 7(c))/||r-1||^2 = 1.2803 (must be >= 0)

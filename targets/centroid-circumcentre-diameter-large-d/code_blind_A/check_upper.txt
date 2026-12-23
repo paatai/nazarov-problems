@@ -1,0 +1,10 @@
+(1) max of norm/tau over 4000 random simplices: 1.000000 (claim <= 1); violations of N >= 1+1/tau: 0
+(2)   d    min over k, beta of d(1-gamma)+T/2      (k, beta)      min over joins
+      20    3.5110    (10, 0)      7.143
+      50    3.7655    (25, 0.01)      10.882
+     100    3.8688    (49, 0)      15.064
+     200    3.9317    (99, 0)      20.945
+     400    3.9682    (195, 0.01)      29.248
+(3) d=100 k=51: E h[r(x-l)-x] = -0.2547 (>= -C/sqrt d);  min of (3.7): +2.81e-10;  d(1-gamma)+T/2 = 3.8701
+(3) d=400 k=201: E h[r(x-l)-x] = -0.0647 (>= -C/sqrt d);  min of (3.7): +0.00e+00;  d(1-gamma)+T/2 = 3.9700
+(3) d=400 k=101: E h[r(x-l)-x] = -0.0324 (>= -C/sqrt d);  min of (3.7): +3.05e-01;  d(1-gamma)+T/2 = 5.1916

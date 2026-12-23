@@ -1,3 +1,51 @@
+Curated by Paata Ivanisvili
+
+## Version 2.6 (21:22 PT, 22 December 2026): a paper is cited in place of a problem sheet; the paper stays FINAL
+
+The notes after Problems 7.1 and 7.3 (the rate functions at t = κr and at t = cr³) and two sentences of Section 1.2 cited the problem sheet N078. They now cite `paper/gef-linear-statistics` (final), Theorems 2, 3 and 5, which has the complete proofs. Two short additions: where the exact condition for the linear part of J is, and that the sharp constant 4/A_± can also be proved without the interpolation theorem. The entry [N078] is replaced by [Iva26b]. The text was prepared by the author of `paper/gef-linear-statistics` (Section 6 of its `STATUS.md`); the theorem numbers were compared with the final version of that paper.
+No theorem, proof or number of a statement changed. The author line is unchanged. The version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 2.6".
+Acknowledgments: standard acknowledgment sentence.
+25 pages. `main.tex` md5 `d34f7f9852d7f28fe50f51147607c7ac`, `main.pdf` md5 `5c66a12a067da3b7aa48994cdba894d2`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here.
+The version before: `main.tex` md5 `503715fe6160d3c00ec99eb74f96f3cf`, `main.pdf` md5 `2e17e04a981cbd08245d21c4b0bbdd69`; its record follows.
+
+## Version 2.5 (05:51 PT, 22 December 2026): missing credit for t = cr³; the paper stays FINAL
+
+For smooth h the bound P{|n̄(r,h)| > cr²} ≤ e^(−c′r⁴) has a published proof (Drewitz, Liu, Marinescu 2025; for compact manifolds Shiffman, Zelditch, Zrebiec 2008). It was not cited. Four sentences in Section 1.3 are corrected, a dated note says so at the end of that section, and two references are added. The point was found by an audit of `paper/gef-linear-statistics` (finding 1 there).
+No theorem, proof or number of a statement changed. The author line and the acknowledgment are unchanged, and the version line is printed on the first page. **The new sentences were not read by the auditors of this paper**; they were written by an auditor of `paper/gef-linear-statistics` and compared with the sources by a second reader. Exact old and new text: `REVISIONS.md`, section "Version 2.5".
+25 pages. `main.tex` md5 `503715fe6160d3c00ec99eb74f96f3cf`, `main.pdf` md5 `2e17e04a981cbd08245d21c4b0bbdd69`. Build: pdfTeX (TeX Live), three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+The version before: `main.tex` md5 `0fb14e759d0d5e647af768bb6b45c33f`, `main.pdf` md5 `751694fa7fa371c59d0bb3ae9769df45`; its record follows.
+
+## Version 2.4 (04:17 PT, 22 December 2026): the rate function at t = κr; the paper stays FINAL
+
+Problem 7.1 (the rate function at speed r²) was called open in Section 1.2 and in the first paragraph of Section 7; both sentences are changed, and a sentence in the abstract points to the result. New: a dated note after Problem 7.1 with the free energy p, the rate function J and its behaviour. No closed formula for p is known; the note says so. The bibliography is unchanged ([N078] was already there).
+No theorem, proof or number of a statement changed. The author line is unchanged, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 2.4".
+Acknowledgments: standard acknowledgment sentence.
+25 pages. `main.tex` md5 `0fb14e759d0d5e647af768bb6b45c33f`, `main.pdf` md5 `751694fa7fa371c59d0bb3ae9769df45`. Build: pdfTeX (TeX Live), three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+The version before: `main.tex` md5 `82972c32fae2c8520e5f68fcd95e58d1`, `main.pdf` md5 `a5a8da4a0d7566bb5a6dafffc01371f1`; its record follows.
+
+## Version 2.3 (02:58 PT, 22 December 2026): the deviations of n(r) at the critical scale; the paper stays FINAL
+
+One sentence in the paragraph "Indicator statistics" of the introduction: the limit of the normalized logarithm of P{|n(r) − r²| > δr^α} is now known for every α in [1/2, 2], also for α = 1, where it is given by the rate function of a large deviation principle (no closed formula is known).
+No theorem, proof or number of a statement changed. The author line is unchanged, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 2.3".
+Acknowledgments: standard acknowledgment sentence.
+25 pages. `main.tex` md5 `82972c32fae2c8520e5f68fcd95e58d1`, `main.pdf` md5 `a5a8da4a0d7566bb5a6dafffc01371f1`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+The version before: `main.tex` md5 `272c6f7c1198aa168e2c30c5cec1c8f0`, `main.pdf` md5 `b59f471204f60b901f1220540aebea73`; its record follows.
+
+## Version 2.2 (01:30 PT, 22 December 2026): one sentence on the deviations of n(r); the paper stays FINAL
+
+The paragraph "Indicator statistics" of Section 1.2 now says that the constants are known for deviations of n(r) of size δr^α, for every α ∈ [1/2, 2], α ≠ 1 (sheet N076). Reference [N076] added. The passages on macroscopic deviations (Problem 7.3, sheet N078) were already corrected in version 2.1.
+No theorem, proof or number of a statement changed. The author line and the acknowledgment are unchanged, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 2.2".
+25 pages. `main.tex` md5 `272c6f7c1198aa168e2c30c5cec1c8f0`, `main.pdf` md5 `b59f471204f60b901f1220540aebea73`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+The version before: `main.tex` md5 `f7da614e565ae626093e489143507dbe`, `main.pdf` md5 `ba15e55293b2520f77bb423bb499bdb9`; its record follows.
+
+## Version 2.1 (00:21 PT, 22 December 2026): status sentences; the paper stays FINAL
+
+Problem 7.3 (macroscopic deviations, t = cr³) is answered on the problem sheet N078 (third pass, `targets/gef-linear-statistics-2/AUDIT.md`): the limits exist and are given by a variational problem. Changed: the last sentence of Section 1.2, the first paragraph of Section 7, half a sentence in Problem 7.3; a dated note after Problem 7.3 states the result. Reference [N078] added.
+
+No theorem, proof or number changed. The acknowledgment is the sentence prescribed for new versions, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 2.1".
+25 pages. `main.tex` md5 `f7da614e565ae626093e489143507dbe`, `main.pdf` md5 `ba15e55293b2520f77bb423bb499bdb9`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+Version 2, the audited text: `main.tex` md5 `651452d602bd0da754ebadf5fa41aa6a`, `main.pdf` md5 `265c3497a206b8c226c717a07fed5b65`; its record follows.
+
 # Status — paper/gef-deviations
 
 - Target: gef-deviations (P067-Q8; problem N078). The question is the remark of Nazarov and Sodin, *Random complex zeroes and random

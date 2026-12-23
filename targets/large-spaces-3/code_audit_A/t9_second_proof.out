@@ -1,0 +1,6 @@
+Lemma 1, E=R: max of (left-right): (a) 3.3e-16, (b) 4.4e-16 (must be <= 0)
+Lemma 1, E=C: max of (left-right): (a) -2.9e-16, (b) -2.9e-16 (must be <= 0)
+Lemma 2 (K=4/c^2 and every K>2/c^2): min of (decrease-mu w)/(D+t^2) = 8.2e-05 (must be >= 0 up to rounding)
+c=1.0: exponents gamma: text 14.26, second proof 2 ln(4/c^2)/ln(3/2) = 6.84, limit 2+4 log2(1/c) = 2.00;  C(c) of the second proof 9.4e+04
+c=0.5: exponents gamma: text 20.67, second proof 2 ln(4/c^2)/ln(3/2) = 13.68, limit 2+4 log2(1/c) = 6.00;  C(c) of the second proof 2.1e+10
+c=0.1: exponents gamma: text 36.40, second proof 2 ln(4/c^2)/ln(3/2) = 29.55, limit 2+4 log2(1/c) = 15.29;  C(c) of the second proof 8.0e+24

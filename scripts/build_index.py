@@ -84,7 +84,7 @@ def table_row(*cells):
 
 
 def link_label(s):
-    return esc(s).replace("[", "(").replace("]", ")")
+    return esc(s).replace("[", "\\[").replace("]", "\\]")
 
 
 def link_ids(text):
@@ -131,9 +131,13 @@ def paper_title(target):
     if not m:
         return None
     t = re.sub(r"\\\\|\\newline", " ", m.group(1))
-    for a, b in ((r"\gamma", "γ"), (r"\ell", "ℓ"), (r"\infty", "∞"), (r"\alpha", "α"), (r"\lambda", "λ")):
-        t = t.replace(a, b)
-    t = re.sub(r"\^\{([^{}]*)\}", r"^\1", t).replace("$", "")
+    t = re.sub(r"\\frac\s*(\d)\s*(\d)", r"\1/\2", t)
+    t = re.sub(r"\\bar\s*z", "z\u0304", t)
+    for a, b in (("gamma", "γ"), ("ell", "ℓ"), ("infty", "∞"), ("alpha", "α"), ("lambda", "λ"), ("varphi", "φ"), ("varepsilon", "ε"),
+                 ("times", " × "), ("le", " ≤ "), ("R", "ℝ"), ("pm", "±")):
+        t = re.sub(r"\\" + a + r"(?![A-Za-z])", b, t)
+    t = t.replace("\\H{o}", "ő").replace("\\ ", " ")
+    t = re.sub(r"\^\{([^{}]*)\}", lambda k: "^" + k.group(1) if k.group(1).isalnum() or len(k.group(1)) == 1 else f"^({k.group(1)})", t).replace("$", "")
     t = re.sub(r"\\texorpdfstring\{[^{}]*\}\{([^{}]*)\}", r"\1", t)
     t = re.sub(r"\\emph\{([^{}]*)\}|\\textit\{([^{}]*)\}", lambda k: k.group(1) or k.group(2), t)
     for acc, table in (('"', {"o": "ö", "a": "ä", "u": "ü", "O": "Ö", "A": "Ä", "U": "Ü"}),
@@ -150,13 +154,13 @@ def tracked(path):
                           capture_output=True).returncode == 0
 
 
-def paper_slug(p):
-    """Directory under paper/ for a problem: the optional `paper` field of problems.yaml, else its target."""
-    return p.get("paper") or p.get("target")
+def paper_slugs(p):
+    """Directories under paper/ for a problem: the optional `papers` (list) or `paper` field of problems.yaml, else its target."""
+    slugs = p.get("papers") or [p.get("paper") or p.get("target")]
+    return [s for s in slugs if s]
 
 
-def paper_info(p):
-    target = paper_slug(p)
+def paper_info_for(p, target):
     if not target or p.get("our_status", "").startswith("No progress"):
         return None
     pdf = os.path.join("paper", target, "main.pdf")
@@ -167,13 +171,20 @@ def paper_info(p):
     return paper_title(target) or "paper", pdf, final
 
 
+def paper_infos(p):
+    return [i for i in (paper_info_for(p, s) for s in paper_slugs(p)) if i]
+
+
+def paper_info(p):
+    return next(iter(paper_infos(p)), None)
+
+
 def our_paper_link(p):
-    info = paper_info(p)
-    if not info:
-        return ""
-    title, pdf, final = info
-    tag = "paper (final)" if final else "paper (in preparation)"
-    return f" — {tag}: [{link_label(title)}]({pdf})"
+    out = ""
+    for title, pdf, final in paper_infos(p):
+        tag = "paper (final)" if final else "paper (in preparation)"
+        out += f" — {tag}: [{link_label(title)}]({pdf})"
+    return out
 
 
 def counts_section(probs):
@@ -190,7 +201,7 @@ def counts_section(probs):
          "solved by others; citation, and a sheet (PDF) where our check needed one (section *Solved problems*)"),
         ("SOLVED IN THIS REPO", len(by["solved"]), "solved",
          f"answered by this project ({n_solved} solved, {n_disproved} disproved); verified: the hostile audit and the blind "
-         "reconstruction both passed"),
+         "reconstruction both passed (where a part of a result has no blind reconstruction, the entry or the sheet says how it was checked)"),
         ("PARTIALLY SOLVED IN THIS REPO", len(by["partial"]), "partial",
          "verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself "
          "is still open"),
@@ -231,11 +242,10 @@ def results_section(probs):
            "`scripts/record_dates.py`).", "",
            "| Found (verified) | ID | Problem | Keywords | Paper | Result |", "|---|---|---|---|---|---|"]
     for p in rows:
-        info = paper_info(p)
-        if info:
-            title, pdf, final = info
-            paper = f"[{link_label(title)}]({pdf}) ({'final' if final else 'in preparation'})"
-        elif paper_slug(p) and os.path.isdir(os.path.join(ROOT, "paper", paper_slug(p))):
+        infos = paper_infos(p)
+        if infos:
+            paper = "; ".join(f"[{link_label(title)}]({pdf}) ({'final' if final else 'in preparation'})" for title, pdf, final in infos)
+        elif any(os.path.isdir(os.path.join(ROOT, "paper", s)) for s in paper_slugs(p)):
             paper = "in preparation"
         else:
             paper = "—"
@@ -263,6 +273,9 @@ def main():
         "",
         "Progress labels: **verified** (passed hostile audit and blind reconstruction), **claimed, audit pending**,",
         "**conditional on X**, **gap found**, **No progress yet.**",
+        "",
+        "All audits, blind reconstructions and readings mentioned here, on the sheets and in the papers were made by automated readers",
+        "(Grok Bot using Grok Build), not by human referees. No result of this project has been refereed.",
         "",
     ]
     nonsolved = [p for p in probs if p.get("literature_status") in NONSOLVED]
@@ -298,15 +311,14 @@ def main():
     lines += [f"## Solved problems ({len(solved)})", "",
               "Problems stated in Nazarov's papers that others have solved (details in OPEN_STATUS.md; where there is a PDF, it "
               "describes the solution, its status and our checks). "
-              "Some of these PDFs name records in `targets/` and `paper/` that are not on this branch yet; they are in "
-              "[pull request #3](https://github.com/paatai/nazarov-problems/pull/3). "
               "Paper names link to the journal page (DOI) or, failing that, to arXiv.", "",
               f"| ID | Problem | Source (year) | Solution | {STATUS_TH} |", "|---|---|---|---|:-:|"]
     for p in sorted(solved, key=lambda q: q["id"]):
         sol = render_refs(p.get("solution_refs")) or esc(p.get("solution_citation"))
         pdf = f"problems/{p['id']}-{p['slug']}/problem.pdf"
         pid = f"{p['id']}<br>[PDF]({pdf})" if os.path.exists(os.path.join(ROOT, pdf)) else p["id"]
-        lines.append(table_row(pid, esc(p["title"]), f"{esc(p['source_short'])} ({p['year']})", sol, disk_img(disk(p))))
+        year = f" ({p['year']})" if p.get("year") else ""
+        lines.append(table_row(pid, esc(p["title"]), f"{esc(p['source_short'])}{year}", sol, disk_img(disk(p))))
     lines.append("")
     lines.append("## How to contribute")
     lines.append("")

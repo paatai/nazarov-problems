@@ -1,0 +1,20 @@
+# Curated by Paata Ivanisvili
+d=4: c_d < 0.6897 PROVED, so r < (d+1)/(d-1)*0.6897 = [1.14950 +/- 3e-10]
+d=5: c_d < 0.7482 PROVED, so r < (d+1)/(d-1)*0.7482 = [1.12230 +/- 3e-10]
+d=6: c_d < 0.7885 PROVED, so r < (d+1)/(d-1)*0.7885 = [1.10390 +/- 3e-10]
+d=7: c_d < 0.8179 PROVED, so r < (d+1)/(d-1)*0.8179 = [1.09053 +/- 3.34e-6]
+d=8: c_d < 0.8402 PROVED, so r < (d+1)/(d-1)*0.8402 = [1.08026 +/- 2.86e-6]
+d=9: c_d < 0.8578 PROVED, so r < (d+1)/(d-1)*0.8578 = [1.07225 +/- 3e-10]
+d=4 case 1: PROVED; A_1(-.95)=[0.226 +/- 5.68e-4], (r_d(.05)-1)/.05=[0.20125 +/- 3.11e-6], A_1'(-.95)=[-1.13 +/- 6.64e-3], A_1(-.1)=[0.1139 +/- 7.06e-5], A_1'(-.1)=[-0.0008 +/- 9.60e-5]; value at -.9: 0.01144 > 0.01006
+d=5 case 1: PROVED; A_1(-.95)=[0.249 +/- 7.01e-4], (r_d(.05)-1)/.05=[0.16750 +/- 1.38e-6], A_1'(-.95)=[-1.26 +/- 9.17e-3], A_1(-.1)=[0.1256 +/- 5.50e-5], A_1'(-.1)=[0.001 +/- 4.99e-4]; value at -.9: 0.01243 > 0.00838
+d=6 case 1: PROVED; A_1(-.95)=[0.264 +/- 6.67e-4], (r_d(.05)-1)/.05=[0.14345 +/- 3.09e-6], A_1'(-.95)=[-1.4 +/- 0.0537], A_1(-.1)=[0.1336 +/- 7.31e-5], A_1'(-.1)=[0.0031 +/- 8.99e-5]; value at -.9: 0.01310 > 0.00717
+d=7 case 1: PROVED; A_1(-.95)=[0.276 +/- 8.75e-4], (r_d(.05)-1)/.05=[0.12545 +/- 3.18e-6], A_1'(-.95)=[-1.42 +/- 7.83e-3], A_1(-.1)=[0.1393 +/- 8.04e-5], A_1'(-.1)=[0.0043 +/- 7.17e-5]; value at -.9: 0.01358 > 0.00627
+d=8 case 1: PROVED; A_1(-.95)=[0.284 +/- 5.23e-4], (r_d(.05)-1)/.05=[0.11146 +/- 1.43e-6], A_1'(-.95)=[-1.47 +/- 7.71e-3], A_1(-.1)=[0.1437 +/- 5.99e-5], A_1'(-.1)=[0.0053 +/- 8.71e-5]; value at -.9: 0.01394 > 0.00557
+d=9 case 1: PROVED; A_1(-.95)=[0.291 +/- 6.71e-4], (r_d(.05)-1)/.05=[0.10028 +/- 2.07e-6], A_1'(-.95)=[-1.51 +/- 8.30e-3], A_1(-.1)=[0.1472 +/- 8.64e-5], A_1'(-.1)=[0.006 +/- 1.24e-4]; value at -.9: 0.01422 > 0.00501
+d=4 case 2: J(tau;r) > r + c tau PROVED for 1.010063 <= r <= [1.1495 +/- 1e-9], -1+eps_d(r) <= tau <= 1; 59 intervals of r, 35400 evaluations, Lipschitz constants 4.28, 2.25; smallest proved margin 0.00436
+d=5 case 2: J(tau;r) > r + c tau PROVED for 1.008375 <= r <= [1.1223 +/- 1e-9], -1+eps_d(r) <= tau <= 1; 29 intervals of r, 17400 evaluations, Lipschitz constants 4.10, 2.29; smallest proved margin 0.00363
+d=6 case 2: J(tau;r) > r + c tau PROVED for 1.007173 <= r <= [1.1039 +/- 3e-9], -1+eps_d(r) <= tau <= 1; 25 intervals of r, 15000 evaluations, Lipschitz constants 3.99, 2.31; smallest proved margin 0.00479
+d=7 case 2: J(tau;r) > r + c tau PROVED for 1.006272 <= r <= [1.0905 +/- 4.01e-5], -1+eps_d(r) <= tau <= 1; 22 intervals of r, 13200 evaluations, Lipschitz constants 3.90, 2.33; smallest proved margin 0.00571
+d=8 case 2: J(tau;r) > r + c tau PROVED for 1.005573 <= r <= [1.0803 +/- 4.01e-5], -1+eps_d(r) <= tau <= 1; 19 intervals of r, 11400 evaluations, Lipschitz constants 3.84, 2.34; smallest proved margin 0.00642
+d=9 case 2: J(tau;r) > r + c tau PROVED for 1.005014 <= r <= [1.0723 +/- 4.01e-5], -1+eps_d(r) <= tau <= 1; 17 intervals of r, 10200 evaluations, Lipschitz constants 3.78, 2.35; smallest proved margin 0.00699
+ALL PROVED (8 s)

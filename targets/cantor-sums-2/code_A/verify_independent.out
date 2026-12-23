@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+Output of verify_independent.cpp (integer interval arithmetic with outward rounding, own search of words)
+grid 5120 x 640, cells of L: 3275104, covered: 3275104; boxes: 29332, longest word: 16, subdivision inside a cell: at most 6 times
+smallest number of cells of L in a row: 616; row(s) containing s = 1 complete: yes
+ALL CHECKS PASSED

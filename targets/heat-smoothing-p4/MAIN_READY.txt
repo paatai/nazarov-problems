@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+Target heat-smoothing-p4 (N213, p > 2), constructor A. Time: Tue Dec 22 05:41:22 AM PST 2026
+Status: OBSTRUCTION / PARTIAL. The conjecture is not decided for any p > 2.
+Claims (blind_statements_A.md, all proved in constructor_A.md):
+Thm 1 (conditional): if (1D_p) holds for some p > 2 (the best constant of e^{-tL} on Gaussian tails with degrees in [d,D] is the same in all dimensions as in one), then the heat smoothing conjecture holds in Gauss space for this p in every dimension, with constant one in front.
+Thm 2: on the cube, the conjecture for p > 2 is equivalent to a norming form (N_p): sgn(g)|g|^{2/p}, deg g <= k, stays at L^p distance >= c||g||_2^{2/p} from the tails of level Ck.
+Prop 3 (exact example): for p = 4 and f = y(6 - x^2 - y^2) every projection onto a direction has a larger ratio (89/27) than f (49/15): (1D_4) cannot be proved by projections.
+Prop 4: identities for p = 4 on the cube and for all p >= 2 in Gauss space.
+Numerical evidence (not claimed): (1D_p) holds in all tests for p = 2.5, 3, 4, 6 (dimensions 2, 3); it fails for p = 4/3, as it must.
+md5 of constructor_A.md: 6152e95cdb9cd64dd094e443388b18d1

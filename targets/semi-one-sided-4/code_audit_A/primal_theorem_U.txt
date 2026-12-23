@@ -1,0 +1,4 @@
+theta=2.4 holes l=3 q_l=32 heads=[45, 154, 415] log(1/rho)=10.93: primal maximum for M=200,400,800: 8.2701e-05, 8.3718e-05, 8.5348e-05; sqrt2||v|| = 1.2011e-04; ratio 0.711; s^q_l = 1.937e-01
+theta=2.4 dust l=3 q_l=32 heads=[45, 154, 415] log(1/rho)=9.66: primal maximum for M=200,400,800: 3.0704e-04, 3.1420e-04, 3.1941e-04; sqrt2||v|| = 4.2851e-04; ratio 0.745; s^q_l = 1.937e-01
+theta=2.0 dust l=5 q_l=64 heads=[65, 196, 457] log(1/rho)=13.79: primal maximum for M=200,400,800: 5.4351e-06, 5.8293e-06, 6.1461e-06; sqrt2||v|| = 9.4752e-06; ratio 0.649; s^q_l = 7.334e-02
+no violation

@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+
+Target nodal-short-components (N088, local version, unconditional). Main proof complete and re-read by the constructor: 03:42 PT, Tuesday 22 December 2026.
+1. For small eta, N_eta(f_n) = number of nodal components of length <= (2 pi j + eta/2)/sqrt(n(n+1)), with a continuous cut-off
+   that vanishes from (2 pi j + eta)/sqrt(n(n+1)) on: Var N_eta(f_n) = 576 b_eta^2 n^2 log n + O_eta(n^2) with b_eta < 0, and a CLT.
+2. b_eta / nu_eta(0) <= -c (log(1/eta)/log log(1/eta))^2, so it tends to -infinity as eta -> 0.
+Uses the verified Theorem 1 of targets/nodal-small-components-clt (and its proof) for the variance formula; new here: b_eta < 0.
+Not claimed: the diameter version (simulations agree), other size windows, all components.
+md5 constructor_A.md:      c7d085e3a0695a366acfe4201561f8f4
+md5 blind_statements_A.md: 80b337dc31c1cb8df4f7189b2fcbbf72
+md5 blind_hints_A.md:      5019dd5b36d2367024b8821e390eb1bd

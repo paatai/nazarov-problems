@@ -1,0 +1,53 @@
+A: max log(LHS/RHS): Lemma 3.1: -0.0048; weighted covariance in 3.2(b): -0.0091 (both must be <= 0)
+B: Lemma 6.2 exact: degree <= 2k-1 and value+gradient interpolation at all nodes (also repeated ones): True ; max sup|Lg|/(2 sup|g|) on samples: 7.42e-07 (must be <= 1)
+C: k=(4, 1), separation 1.0(r_i+r_i'), 6 random configurations (spread 1 or 1e-3): min eigenvalue of (DD^T)^{-1/2} UU^T (DD^T)^{-1/2} = 0.15908 (claim >= 0.125 for large L)
+C: k=(4, 1), separation 1.5(r_i+r_i'), 6 random configurations (spread 1 or 1e-3): min eigenvalue of (DD^T)^{-1/2} UU^T (DD^T)^{-1/2} = 0.94173 (claim >= 0.125 for large L)
+C: k=(4, 1), separation 2.0(r_i+r_i'), 6 random configurations (spread 1 or 1e-3): min eigenvalue of (DD^T)^{-1/2} UU^T (DD^T)^{-1/2} = 1.0 (claim >= 0.125 for large L)
+C: k=(9, 1, 1), separation 1.0(r_i+r_i'), 6 random configurations (spread 1 or 1e-3): min eigenvalue of (DD^T)^{-1/2} UU^T (DD^T)^{-1/2} = 0.0022077 (claim >= 0.125 for large L)
+C: k=(9, 1, 1), separation 1.5(r_i+r_i'), 6 random configurations (spread 1 or 1e-3): min eigenvalue of (DD^T)^{-1/2} UU^T (DD^T)^{-1/2} = 0.96541 (claim >= 0.125 for large L)
+C: k=(9, 1, 1), separation 2.0(r_i+r_i'), 6 random configurations (spread 1 or 1e-3): min eigenvalue of (DD^T)^{-1/2} UU^T (DD^T)^{-1/2} = 1.0 (claim >= 0.125 for large L)
+C: k=(4, 4), separation 1.0(r_i+r_i'), 6 random configurations (spread 1 or 1e-3): min eigenvalue of (DD^T)^{-1/2} UU^T (DD^T)^{-1/2} = 0.47878 (claim >= 0.125 for large L)
+C: k=(4, 4), separation 1.5(r_i+r_i'), 6 random configurations (spread 1 or 1e-3): min eigenvalue of (DD^T)^{-1/2} UU^T (DD^T)^{-1/2} = 0.97763 (claim >= 0.125 for large L)
+C: k=(4, 4), separation 2.0(r_i+r_i'), 6 random configurations (spread 1 or 1e-3): min eigenvalue of (DD^T)^{-1/2} UU^T (DD^T)^{-1/2} = 1.0 (claim >= 0.125 for large L)
+D: K= 300, r=1, uniform        : max of K^{1/m} max(lambda_0, avg ell)/min avg G over 3 samples = 1.000
+D: K= 300, r=1, one cluster    : max of K^{1/m} max(lambda_0, avg ell)/min avg G over 3 samples = 0.961
+D: K= 300, r=1, power clusters : max of K^{1/m} max(lambda_0, avg ell)/min avg G over 3 samples = 1.980
+D: K= 300, r=1, hierarchical   : max of K^{1/m} max(lambda_0, avg ell)/min avg G over 3 samples = 1.091
+D: K= 300, r=1, many pairs     : max of K^{1/m} max(lambda_0, avg ell)/min avg G over 3 samples = 0.838
+D: K= 900, r=1, uniform        : max of K^{1/m} max(lambda_0, avg ell)/min avg G over 3 samples = 1.000
+D: K= 900, r=1, one cluster    : max of K^{1/m} max(lambda_0, avg ell)/min avg G over 3 samples = 0.874
+D: K= 900, r=1, power clusters : max of K^{1/m} max(lambda_0, avg ell)/min avg G over 3 samples = 1.887
+D: K= 900, r=1, hierarchical   : max of K^{1/m} max(lambda_0, avg ell)/min avg G over 3 samples = 1.068
+D: K= 900, r=1, many pairs     : max of K^{1/m} max(lambda_0, avg ell)/min avg G over 3 samples = 1.002
+E: m=2 q= 1 components K=   1: -log P <=     186.2 ; per component  186.23 ; divided by q^{m+1}log(q+1): 268.67
+E: m=2 q= 2 components K=   4: -log P <=     412.8 ; per component  103.20 ; divided by q^{m+1}log(q+1):  46.97
+E: m=2 q= 3 components K=   9: -log P <=     820.7 ; per component   91.19 ; divided by q^{m+1}log(q+1):  21.93
+E: m=2 q= 4 components K=  16: -log P <=    1462.4 ; per component   91.40 ; divided by q^{m+1}log(q+1):  14.20
+E: m=2 q= 5 components K=  25: -log P <=    2394.3 ; per component   95.77 ; divided by q^{m+1}log(q+1):  10.69
+E: m=2 q= 6 components K=  36: -log P <=    3655.1 ; per component  101.53 ; divided by q^{m+1}log(q+1):   8.70
+E: m=2 q= 7 components K=  49: -log P <=    5320.0 ; per component  108.57 ; divided by q^{m+1}log(q+1):   7.46
+E: m=2 q= 8 components K=  64: -log P <=    7432.6 ; per component  116.13 ; divided by q^{m+1}log(q+1):   6.61
+E: m=2 q= 9 components K=  81: -log P <=   10055.0 ; per component  124.14 ; divided by q^{m+1}log(q+1):   5.99
+E: m=2 q=10 components K= 100: -log P <=   13215.9 ; per component  132.16 ; divided by q^{m+1}log(q+1):   5.51
+E: m=2 q=11 components K= 121: -log P <=   17014.7 ; per component  140.62 ; divided by q^{m+1}log(q+1):   5.14
+E: m=2 q=12 components K= 144: -log P <=   21413.6 ; per component  148.71 ; divided by q^{m+1}log(q+1):   4.83
+E: m=3 q= 1 components K=   1: -log P <=    1157.8 ; per component 1157.75 ; divided by q^{m+1}log(q+1): 1670.28
+E: m=3 q= 2 components K=   8: -log P <=    2885.1 ; per component  360.64 ; divided by q^{m+1}log(q+1): 164.13
+E: m=3 q= 3 components K=  27: -log P <=    6400.5 ; per component  237.05 ; divided by q^{m+1}log(q+1):  57.00
+E: m=3 q= 4 components K=  64: -log P <=   12614.8 ; per component  197.11 ; divided by q^{m+1}log(q+1):  30.62
+E: m=3 q= 5 components K= 125: -log P <=   22715.5 ; per component  181.72 ; divided by q^{m+1}log(q+1):  20.28
+E: m=3 q= 6 components K= 216: -log P <=   37852.2 ; per component  175.24 ; divided by q^{m+1}log(q+1):  15.01
+E: m=3 q= 7 components K= 343: -log P <=   59882.1 ; per component  174.58 ; divided by q^{m+1}log(q+1):  11.99
+E: m=3 q= 8 components K= 512: -log P <=   90161.5 ; per component  176.10 ; divided by q^{m+1}log(q+1):  10.02
+F: n= 400, 3 great 2-spheres of S^3 at distance 1/sqrt(n), 6 points on each, all in one ball, cluster size 1e-0: min eigenvalue relative to the direct sum = 0.200219
+F: n= 400, 3 great 2-spheres of S^3 at distance 1/sqrt(n), 6 points on each, all in one ball, cluster size 1e-3: min eigenvalue relative to the direct sum = 0.200076
+F: n= 400, 3 great 2-spheres of S^3 at distance 2/sqrt(n), 6 points on each, all in one ball, cluster size 1e-0: min eigenvalue relative to the direct sum = 0.794202
+F: n= 400, 3 great 2-spheres of S^3 at distance 2/sqrt(n), 6 points on each, all in one ball, cluster size 1e-3: min eigenvalue relative to the direct sum = 0.794325
+F: n= 400, 3 great 2-spheres of S^3 at distance 3/sqrt(n), 6 points on each, all in one ball, cluster size 1e-0: min eigenvalue relative to the direct sum = 0.97787
+F: n= 400, 3 great 2-spheres of S^3 at distance 3/sqrt(n), 6 points on each, all in one ball, cluster size 1e-3: min eigenvalue relative to the direct sum = 0.977764
+F: n=2500, 3 great 2-spheres of S^3 at distance 1/sqrt(n), 6 points on each, all in one ball, cluster size 1e-0: min eigenvalue relative to the direct sum = 0.206312
+F: n=2500, 3 great 2-spheres of S^3 at distance 1/sqrt(n), 6 points on each, all in one ball, cluster size 1e-3: min eigenvalue relative to the direct sum = 0.206342
+F: n=2500, 3 great 2-spheres of S^3 at distance 2/sqrt(n), 6 points on each, all in one ball, cluster size 1e-0: min eigenvalue relative to the direct sum = 0.806499
+F: n=2500, 3 great 2-spheres of S^3 at distance 2/sqrt(n), 6 points on each, all in one ball, cluster size 1e-3: min eigenvalue relative to the direct sum = 0.805896
+F: n=2500, 3 great 2-spheres of S^3 at distance 3/sqrt(n), 6 points on each, all in one ball, cluster size 1e-0: min eigenvalue relative to the direct sum = 0.983542
+F: n=2500, 3 great 2-spheres of S^3 at distance 3/sqrt(n), 6 points on each, all in one ball, cluster size 1e-3: min eigenvalue relative to the direct sum = 0.983492

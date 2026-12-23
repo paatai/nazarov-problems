@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili -- output of checks_exact.py (evidence only)
+hier  2, contraction 2^-14   K=700  ratio 1.7612  (lambda_B 1.08, avg l 12.26)
+hier  4, contraction 2^-20   K=700  ratio 2.1527  (lambda_B 1.08, avg l 7.18)
+hier  2, contraction 2^-40   K=700  ratio 1.9987  (lambda_B 1.08, avg l 29.95)
+hier  8, contraction 2^-60   K=700  ratio 3.7244  (lambda_B 1.08, avg l 8.17)
+hier  3, contraction 2^-100  K=700  ratio 2.5840  (lambda_B 1.08, avg l 36.12)
+hier 27, contraction 2^-300  K=700  ratio 8.1308  (lambda_B 1.08, avg l 9.87)

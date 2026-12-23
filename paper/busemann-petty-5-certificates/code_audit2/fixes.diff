@@ -1,0 +1,150 @@
+--- a/main.tex	2026-12-23 00:21:38.008540000 +0000
++++ b/main.tex	2026-12-23 00:27:33.620709842 +0000
+@@ -69,7 +69,7 @@
+ No smoothness of $K$ is assumed, and no closeness to an ellipsoid. The proof is computer-assisted. In Sections~\ref{s:norm}--\ref{s:cert} we show, for every $n\ge3$, that a body with \eqref{P5} is an ellipsoid if certain finite sets of numbers exist, which we call \emph{certificates}. They consist of multipliers that satisfy explicit inequalities. For $\dimcond$ such certificates are contained in the files that accompany this paper, and the inequalities are verified in interval arithmetic (Section~\ref{s:comp}). The verification was done twice, with programs that have no common code and use different arithmetic.
+ 
+ \subsection{What was known}\label{ss:known}
+-In the plane the answer is negative: the bodies that are bounded by Radon curves satisfy \eqref{P5}, and they need not be ellipses \cite{Day47}. For every $n\ge3$, Alfonseca, Nazarov, Ryabogin and Yaskin \cite{ANRY21} proved that a body with \eqref{P5} is an ellipsoid if it is sufficiently close to the Euclidean ball in the Banach--Mazur distance; see also the survey \cite{ANRY23}. An explicit neighbourhood with this property is given in \cite[item~(xiii)]{N112}; its size is of the order $n^{-2}$. The answer is positive for bodies that are invariant under $O(p)\times O(q)$ with $p+q=n\ge3$, in particular for bodies of revolution \cite[Theorem~2]{Iv2}; for bodies of revolution in even dimensions see also \cite[Theorem~H]{Iv1}. For arbitrary $K$ with \eqref{P5} and $n\ge3$, every face of $K$ is a point or a strictly convex set of dimension $n-1$ \cite[Theorem~A]{Iv1}.
++In the plane the answer is negative: the bodies that are bounded by Radon curves satisfy \eqref{P5}, and they need not be ellipses \cite{Day47}. For every $n\ge3$, Alfonseca, Nazarov, Ryabogin and Yaskin \cite{ANRY21} proved that a body with \eqref{P5} is an ellipsoid if it is sufficiently close to the Euclidean ball in the Banach--Mazur distance; see also the survey \cite{ANRY23}. An explicit neighbourhood with this property is given in \cite[item~(xiii)]{N112}; its size is of the order $n^{-2}$. Alfonseca, Ryabogin, Stancu and Yaskin \cite[Section~4]{ARSY25} proved an infinitesimal version of the problem for smooth bodies, in which the central sections are replaced by sections near the boundary. The answer is positive for bodies that are invariant under $O(p)\times O(q)$ with $p+q=n\ge3$, in particular for bodies of revolution \cite[Theorem~2]{Iv2}; for bodies of revolution in even dimensions see also \cite[Theorem~H]{Iv1}. For arbitrary $K$ with \eqref{P5} and $n\ge3$, every face of $K$ is a point or a strictly convex set of dimension $n-1$ \cite[Theorem~A]{Iv1}.
+ 
+ For all bodies the answer is positive in every dimension $n\ge n_0$, where $n_0$ is an absolute constant that is not computed \cite{Iv4}. The proof in \cite{Iv4} gives no information for a specific dimension, and the methods are different from those of the present paper.
+ 
+@@ -84,7 +84,7 @@
+ \[
+ \Delta\frac1\rho+\frac{n-1}\rho\ge0
+ \]
+-in the sense of distributions. We test this inequality with the functions $(t-\rho)_+$ and $\rho^dD^m$. The results are inequalities for means over the sphere that hold for every convex body (Proposition~\ref{prop:conv}); for example,
++in the sense of distributions. We test this inequality with the functions $(t-\rho)_+$ and $\rho^dD^m$. The results are inequalities for means over the sphere that hold for every convex body with the origin in its interior (Proposition~\ref{prop:conv}); for example,
+ \[
+ \int_{\{\rho<t\}}|\nabla\log\rho|^2\ \le\ (n-1)\int\frac{(t-\rho)_+}\rho\qquad\text{for all }t>0 .
+ \]
+@@ -92,7 +92,7 @@
+ For bodies close to the ball facts of this kind can be combined by hand; see Proposition~\ref{prop:exist} and, for an explicit neighbourhood, \cite[item~(xiii)]{N112}. For all bodies in a fixed dimension all constants matter. We take a linear combination of all identities and inequalities with multipliers. It defines a function $\Psi$ on the sphere, which depends only on $\rho$, $h$, their gradients and the constant $c$. The multipliers are chosen such that the mean of $\Psi$ is nonnegative whenever \eqref{P5} holds, while $\Psi$ is negative at every point. The first property is a condition on one $4\times4$ matrix for every degree $l$. The second one follows from inequalities between explicit functions of $\rho$, $h$ and $c$, which have to be satisfied only in the range that is allowed by a priori bounds. These bounds follow from the Brunn--Minkowski theorem (Lemma~\ref{lem:apriori}). For given bounds the search for multipliers is a problem of semidefinite programming. How the multipliers were found plays no role in the proof. For the ball itself we have $\Psi=0$, so near the ball the certificates have a slightly different form (Section~\ref{ss:near}).
+ 
+ \subsection{What remains open}\label{ss:open}
+-Problem~5 is open for $n=3$, for $n=4$, and for $\nextdim\le n<n_0$, where $n_0$ is the constant of \cite{Iv4}, except for bodies near the ellipsoids and for bodies with symmetries. Sections~\ref{s:norm}--\ref{s:cert} hold for all $n\ge3$. For every $n\ge3$ there are certificates near the ball (Proposition~\ref{prop:exist}); this gives another proof of the local theorem of \cite{ANRY21} for Problem~5. For $n=3$ and $n=4$ we do not have certificates for the whole range of $\rho$ and $h$ that is allowed by the a priori bounds, and there is numerical evidence that the method in its present form also fails for $n\ge13$; see Remark~\ref{rem:small}.
++Problem~5 is open for $n=3$, for $n=4$, and for $\nextdim\le n<n_0$, where $n_0$ is the constant of \cite{Iv4}, except for bodies near the ellipsoids and for bodies that are invariant under $O(p)\times O(q)$ with $p+q=n$. Sections~\ref{s:norm}--\ref{s:cert} hold for all $n\ge3$. For every $n\ge3$ there are certificates near the ball (Proposition~\ref{prop:exist}); this gives another proof of the local theorem of \cite{ANRY21} for Problem~5. For $n=3$ and $n=4$ we do not have certificates for the whole range of $\rho$ and $h$ that is allowed by the a priori bounds, and there is numerical evidence that the method in its present form also fails for $n\ge13$; see Remark~\ref{rem:small}.
+ 
+ \section{Normalization and a priori bounds}\label{s:norm}
+ 
+@@ -339,7 +339,7 @@
+ A set of multipliers with \eqref{eq:near}, (S) and (P$'$) is called a \emph{certificate near the ball} for $(1,c_2,r,R)$.
+ 
+ \begin{proposition}\label{prop:near}
+-If there is a certificate near the ball for $(1,c_2,r,R)$, then the unit ball is the only normalized solution $K\subset\R^n$ with $1\le c\le c_2$ and $r\le h\le R$ on $\sph$.
++If there is a certificate near the ball for $(1,c_2,r,R)$, then every normalized solution $K\subset\R^n$ with $1\le c\le c_2$ and $r\le h\le R$ on $\sph$ is the unit ball.
+ \end{proposition}
+ 
+ \begin{proof}
+@@ -365,11 +365,11 @@
+ \]
+ $\mu_1(c)=\frac6{5(n-1)}(c-1)$ and $\mu_2(c)=c-1$. We choose first $\zeta$, then $N$, and then $\delta$.
+ 
+-\emph{Condition} (S). Let $M_l'$ be the matrix $M_l$ for $N=0$, and let $m_l=(n-1)\nu_l$. As $a\tran e=n-1$,
++\emph{Condition} (S). Let $M_l'$ be the matrix $M_l$ for $N=0$, and let $p_l=(n-1)\nu_l$. As $a\tran e=n-1$,
+ \[
+-a\tran M_l'\,a=\Bigl(1+2m_l+\frac9{10}m_l^2\Bigr)+\zeta\lambda_l\Bigl(\frac12+n\,m_l-\zeta m_l^2\Bigr).
++a\tran M_l'\,a=\Bigl(1+2p_l+\frac9{10}p_l^2\Bigr)+\zeta\lambda_l\Bigl(\frac12+n\,p_l-\zeta p_l^2\Bigr).
+ \]
+-For even $l\ge4$ we have $m_l\ge-|m_6|=-\frac{15}{(n+1)(n+3)}\ge-\frac58$. So the first bracket is at least $1-\frac54+\frac9{10}\cdot\frac{25}{64}=\frac{13}{128}$. Since $m_l\to0$ for $l\to\infty$, the second bracket is positive for all $l$ larger than a number that does not depend on $\zeta$. So $a\tran M_l'\,a>0$ for all even $l\ge4$ if $\zeta$ is small, and we fix such a $\zeta$. The matrix $T^1$ is positive definite and $\lambda_l^{-1}M_l'\to T^1$. Hence $M_l'$, and also $M_l=M_l'+NP$, is positive definite for all large $l$. For each of the remaining even $l\ge4$ the quadratic form of $M_l'$ is positive on the kernel $\R a$ of $P$, so $M_l$ is positive definite if $N$ is large. The subspaces of all $x\in\R^4$ with $x_1=0$ or with $x_0=0$ do not contain $a$, so $P$ is positive definite on them. Therefore the conditions for $l=2$ and for $T^0$ are also satisfied if $N$ is large.
++For even $l\ge4$ we have $p_l\ge-|p_6|=-\frac{15}{(n+1)(n+3)}\ge-\frac58$. So the first bracket is at least $1-\frac54+\frac9{10}\cdot\frac{25}{64}=\frac{13}{128}$. Since $p_l\to0$ for $l\to\infty$, the second bracket is positive for all $l$ larger than a number that does not depend on $\zeta$. So $a\tran M_l'\,a>0$ for all even $l\ge4$ if $\zeta$ is small, and we fix such a $\zeta$. The matrix $T^1$ is positive definite and $\lambda_l^{-1}M_l'\to T^1$. Hence $M_l'$, and also $M_l=M_l'+NP$, is positive definite for all large $l$. For each of the remaining even $l\ge4$ the quadratic form of $M_l'$ is positive on the kernel $\R a$ of $P$, so $M_l$ is positive definite if $N$ is large. The subspaces of all $x\in\R^4$ with $x_1=0$ or with $x_0=0$ do not contain $a$, so $P$ is positive definite on them. Therefore the conditions for $l=2$ and for $T^0$ are also satisfied if $N$ is large.
+ 
+ \emph{Condition} (P$'$). At $\rho=c=1$, $D=0$ we have $g=0$, $\dot g=a$, $b=1$ and $Pa=0$. Hence
+ \[
+@@ -435,21 +435,21 @@
+ There is no such solution, and the cell is called empty, in each of the following cases:
+ \begin{enumerate}
+ \item[(E1)] $I'>I''$, or $v'>(c'')^n$, or $r_0>1$, or $R_0<c'$. This follows from Lemma~\ref{lem:params}(b) and Lemma~\ref{lem:apriori}.
+-\item[(E2)] There are $\xi\in(0,R_0)$ and real numbers $A_1$, $B_1$, $C_1$ with $C_1>0$ such that the function
++\item[(E2)] There are $R_1\ge R_0$, $\xi\in(0,R_1)$ and real numbers $A_1$, $B_1$, $C_1$ with $C_1>0$ such that the function
+ \begin{equation}\label{eq:descartes}
+ q(x)=A_1+B_1x^{n-1}+C_1x^n-x^{n+2}
+ \end{equation}
+-has a double zero at $\xi$ and a zero at $R_0$, and $(1+w')\,v'^3>A_1+B_1+C_1v''$.
++has a double zero at $\xi$ and a zero at $R_1$, and $(1+w')\,v'^3>A_1+B_1+C_1v''$.
+ \end{enumerate}
+-To see that (E2) is sufficient, we note that by Descartes' rule of signs $q$ has at most three positive zeros, counted with multiplicity. So it has no zeros in $(0,\infty)$ except $\xi$ and $R_0$, it changes its sign only at $R_0$, and $q\ge0$ on $(0,R_0]$, because $q(x)\to-\infty$ for $x\to\infty$. If $\rho\le R_0$, then
++To see that (E2) is sufficient, we note that by Descartes' rule of signs $q$ has at most three positive zeros, counted with multiplicity. So it has no zeros in $(0,\infty)$ except $\xi$ and $R_1$, it changes its sign only at $R_1$, and $q\ge0$ on $(0,R_1]$, because $q(x)\to-\infty$ for $x\to\infty$. If $\rho\le R_0\le R_1$, then
+ \[
+ 0\le\E\,q(\rho)=A_1+B_1+C_1v-(1+w)\,v^3\le A_1+B_1+C_1v''-(1+w')\,v'^3 .
+ \]
+ 
+-Since $\Vs\le\frac13$, all cells with $3(1+w')v'^2>n+2$ are empty by (E1). So only finitely many cells are left. For each of them the program finds out that it is empty, or it finds an element of $\mathcal C_n$ with $c_1\le c'$, $c_2\ge c''$, $r\le r_0$ and $R\ge R_0$. This proves Proposition~\ref{prop:cover}. For $\Vs$ the program uses an upper bound: it computes a number $s$ such that the function $1-st$ in the definition of $\Vs$ has a slightly larger integral $I(g)$, and then $V(g)$ by an explicit formula. The numbers $A_1$, $B_1$, $C_1$ are explicit rational functions of $\xi$ and $R_0$.
++Since $\Vs\le\frac13$, all cells with $3(1+w')v'^2>n+2$ are empty by (E1). So only finitely many cells are left. For each of them the program finds out that it is empty, or it finds an element of $\mathcal C_n$ with $c_1\le c'$, $c_2\ge c''$, $r\le r_0$ and $R\ge R_0$. This proves Proposition~\ref{prop:cover}. For $\Vs$ the program uses an upper bound: it computes a number $s$ such that the function $1-st$ in the definition of $\Vs$ has a slightly larger integral $I(g)$, and then $V(g)$ by an explicit formula. In (E2) $R_1$ is a number slightly larger than $R_0$, and $A_1$, $B_1$, $C_1$ are explicit rational functions of $\xi$ and $R_1$.
+ 
+ \subsection{Results}\label{ss:results}
+-The program \texttt{verify.cpp} proves Proposition~\ref{prop:cert}, and the program \texttt{cover.py} proves Proposition~\ref{prop:cover}. This completes the proof of Theorem~\ref{thm:main}. Table~\ref{tab:one} contains some data. The integers $a_2$ and $a_3$ are the same for all elements of $\mathcal C_n$. For each $n$ all certificates near the ball have the same number $c_2$. The column ``largest bound'' contains the largest one of the upper bounds that were accepted for the functions in \eqref{eq:P}. It is close to $0$ because these functions are small near the ball.
++The program \texttt{verify.cpp} proves Proposition~\ref{prop:cert}, and the program \texttt{cover.py} proves Proposition~\ref{prop:cover}. This completes the proof of Theorem~\ref{thm:main}. Table~\ref{tab:one} contains some data. The integers $a_2$ and $a_3$ are the same for all elements of $\mathcal C_n$. For each $n$ all certificates near the ball have the same number $c_2$. The column ``largest bound'' contains the largest one of the upper bounds that were accepted for the functions in \eqref{eq:P}, rounded upwards. It is close to $0$ because these functions are small near the ball.
+ 
+ \begin{table}[ht]
+ \centering
+@@ -457,7 +457,7 @@
+ \begin{tabular}{c|cccc|cc|ccc}
+ &\multicolumn{4}{c|}{the list $\mathcal C_n$}&\multicolumn{2}{c|}{conditions (P), (P$'$)}&\multicolumn{3}{c}{the parameters}\\
+ $n$&$a_2,\ a_3$&elements&near the ball&$c_2$ there&boxes&largest bound&$\bar c_n\le$&cells with $r_0\le1$&empty by (E2)\\\hline
+-5&$-3,\ 12$&150&2&1.004&592\,724&$-3\cdot10^{-14}$&1.5072&124\,518&53\,843\\
++\rule{0pt}{2.7ex}5&$-3,\ 12$&150&2&1.004&592\,724&$-3\cdot10^{-14}$&1.5072&124\,518&53\,843\\
+ 6&$-3,\ 12$&124&2&1.008&74\,879&$-1\cdot10^{-11}$&1.5876&156\,062&64\,002\\
+ 7&$-5,\ 17$&152&3&1.004&72\,375&$-2\cdot10^{-9}$&1.6568&220\,071&100\,085\\
+ 8&$-6,\ 20$&204&3&1.004&91\,612&$-3\cdot10^{-9}$&1.7169&295\,964&137\,454\\
+@@ -466,6 +466,8 @@
+ 11&$5,\ 18$&114&2&1.004&159\,430&$-1\cdot10^{-8}$&1.8572&507\,982&260\,861\\
+ 12&$6,\ 20$&128&2&1.004&303\,366&$-2\cdot10^{-9}$&1.8941&586\,863&307\,852
+ \end{tabular}
++
++\medskip
+ \caption{The first verification.}\label{tab:one}
+ \end{table}
+ 
+@@ -474,13 +476,13 @@
+ 
+ \emph{Condition} (S). For even $n$ we multiply the row and the column $0$ of $M_l$ by $(l+1)(l+3)\cdots(l+n-3)$. Then the leading minors are polynomials in $l$ with rational coefficients, for each of the two signs of $\nu_l$. If all coefficients of such a polynomial with respect to $l-L$ are nonnegative and the constant one is positive, then the polynomial is positive for all $l\ge L$. The finitely many smaller $l$ are treated exactly. For odd $n$ the degrees $l\le L$ are treated one by one, where $L$ is one of the numbers $64,128,\dots$. For $l>L$ we write $M_l=M^0(\nu_l)+\lambda_lM^1(\nu_l)$ with $M^0(\nu)=T^0+\nu\,(e\sigma\tran+\sigma e\tran)+\eta\,\nu^2ee\tran$ and $M^1(\nu)=T^1+\nu\,(e\tau\tran+\tau e\tran)-Z\nu^2ee\tran$. If $\eta\le Z\lambda_L$, then the quadratic forms of $M^1(\nu)$ and of $M^0(\nu)+\lambda_LM^1(\nu)$ are concave functions of $\nu$. So these matrices are positive definite for all $|\nu|\le|\nu_L|$ if they are positive definite for $\nu=\pm|\nu_L|$, and this is tested. Then $M_l=M^0(\nu_l)+\lambda_LM^1(\nu_l)+(\lambda_l-\lambda_L)M^1(\nu_l)$ is positive definite.
+ 
+-\emph{Condition} (P). On each box we put $\theta=2b\vartheta$ and $\theta'=Zb^2\vartheta'$ with constants $\vartheta,\vartheta'\ge0$. After multiplication by $c^2$ the functions in \eqref{eq:P} are polynomials in $D$ and $c$, whose coefficients are polynomials in $\rho$ and $\rho^{-1}$. They are bounded from above by means of the Bernstein coefficients with respect to $(D,c)$ and of a Taylor expansion of order $5$ with respect to $\rho$ with a bound for the remainder. In (P$'$) the condition on the second derivative is replaced by the statement for which it is used in the proof of Proposition~\ref{prop:near}, namely $\Phi_0(\rho,0,c)<0$ for $(\rho,c)\ne(1,1)$. By exact division, $\Phi_0(\rho,0,c)$ multiplied by a power of $\rho$ is written as $P_1(\rho)(\rho-1)^2+P_2(\rho)(\rho-1)(c-1)+P_3(\rho)(c-1)^2$ with polynomials $P_i$, and this quadratic form in $\rho-1$ and $c-1$ is negative definite for every $\rho$ in a neighbourhood of $1$.
++\emph{Condition} (P). On each box we put $\theta=2b\vartheta$ and $\theta'=Zb^2\vartheta'$ with constants $\vartheta,\vartheta'\ge0$. After multiplication by $c^2$ the functions in \eqref{eq:P} are polynomials in $D$ and $c$, whose coefficients are polynomials in $\rho$ and $\rho^{-1}$. They are bounded from above by means of the Bernstein coefficients with respect to $(D,c)$ and of a Taylor expansion of order $5$ with respect to $\rho$ with a bound for the remainder. In (P$'$) the set $\cN$ is replaced by a box $|\rho-1|\le\delta$, $0\le D\le\delta$, $1\le c\le1+\delta'$, where $\delta'=\delta$ or $1+\delta'=c_2$; this does not change the proof of Proposition~\ref{prop:near}. The condition on the second derivative is replaced by the statement for which it is used in that proof, namely $\Phi_0(\rho,0,c)<0$ for $(\rho,c)\ne(1,1)$. By exact division, $\Phi_0(\rho,0,c)$ multiplied by a power of $\rho$ is written as $P_1(\rho)(\rho-1)^2+P_2(\rho)(\rho-1)(c-1)+P_3(\rho)(c-1)^2$ with polynomials $P_i$, and this quadratic form in $\rho-1$ and $c-1$ is negative definite for every $\rho$ with $|\rho-1|\le\delta$.
+ 
+ \emph{The parameters.} The region
+ \[
+ 1\le c\le\Bigl(\frac{(n+1)(n+2)}6\Bigr)^{1/2},\qquad1\le v\le\Bigl(\frac{n+2}3\Bigr)^{1/2},\qquad0\le w\le\frac{n-1}3
+ \]
+-contains the parameters of all normalized solutions, because $\Vs\le\frac13$ and $\Vf\ge\Vf(\frac1n)=\frac2{(n+1)(n+2)}$. It is divided adaptively, until every box is empty or covered by one certificate. The reasons for a box to be empty are those in Section~\ref{ss:param} and two more, $v'>R_0$ and $(1+w')\,v'^3>R_0^3$; for $\rho\le R_0$ we have $v=\E\rho^n\le R_0$ and $\E\rho^{n+2}\le R_0^3$, because $\E\rho^{n-1}=1$. The inequality $q\ge0$ is proved again for each function \eqref{eq:descartes} that is used, by exact division by $(x-\xi)^2(R_0-x)$. Only certificates that were verified by \texttt{second\_verify.py} are used. Table~\ref{tab:two} contains some data.
++contains the parameters of all normalized solutions, because $\Vs\le\frac13$ and $\Vf\ge\Vf(\frac1n)=\frac2{(n+1)(n+2)}$. It is divided adaptively, until every box is empty or covered by one certificate. The reasons for a box to be empty are those in Section~\ref{ss:param} and two more, $v'>R_0$ and $(1+w')\,v'^3>R_0^3$; for $\rho\le R_0$ we have $v=\E\rho^n\le R_0$ and $\E\rho^{n+2}\le R_0^3$, because $\E\rho^{n-1}=1$. The inequality $q\ge0$ is proved again for each function \eqref{eq:descartes} that is used, by exact division by $(x-\xi)^2(R_1-x)$. Only certificates that were verified by \texttt{second\_verify.py} are used. Table~\ref{tab:two} contains some data.
+ 
+ \begin{table}[ht]
+ \centering
+@@ -488,7 +490,7 @@
+ \begin{tabular}{c|cc|cc}
+ &\multicolumn{2}{c|}{conditions (S), (P), (P$'$)}&\multicolumn{2}{c}{the parameters}\\
+ $n$&verified&boxes&boxes&certificates used\\\hline
+-5&150&237\,674&20\,979&146\\
++\rule{0pt}{2.7ex}5&150&237\,674&20\,979&146\\
+ 6&124&24\,147&26\,764&119\\
+ 7&152&18\,352&31\,462&146\\
+ 8&204&21\,914&39\,196&168\\
+@@ -497,6 +499,8 @@
+ 11&114&29\,499&47\,542&107\\
+ 12&128&47\,771&51\,300&122
+ \end{tabular}
++
++\medskip
+ \caption{The second verification.}\label{tab:two}
+ \end{table}
+ 
+@@ -511,7 +515,7 @@
+ \end{remark}
+ 
+ \begin{remark}[Other dimensions]\label{rem:small}
+-The dimension enters only through the existence of certificates. By Proposition~\ref{prop:exist} there are certificates near the ball for every $n\ge3$ if $r$ and $R$ are close enough to $1$. But the a priori bounds \eqref{eq:apriori} require fixed numbers $r$ and $R$. In numerical experiments for $n=4$, which are not a proof, the semidefinite problem with the terms of Section~\ref{ss:def} has solutions for $c$ close to $1$ only if the interval $[r,R]$ is about half as long as the one that is given by \eqref{eq:apriori}. So further inequalities for convex bodies seem to be necessary. For $n=3$ the numbers $|\nu_l|$ are larger, and we expect the same difficulty.
++The dimension enters only through the existence of certificates. By Proposition~\ref{prop:exist} there are certificates near the ball for every $n\ge3$ if $r$ and $R$ are close enough to $1$. But the a priori bounds \eqref{eq:apriori} require fixed numbers $r$ and $R$. In numerical experiments for $n=4$, which are not a proof, the semidefinite problem with the terms of Section~\ref{ss:def} has solutions for $c$ close to $1$ only if the interval $[r,R]$ is less than half as long as the one that is given by \eqref{eq:apriori}. So further inequalities for convex bodies seem to be necessary. For $n=3$ the numbers $|\nu_l|$ are larger, and we expect the same difficulty.
+ 
+ Also for large $n$ the method seems to stop. In the numerical experiments for $n=13$ and $n=14$ the semidefinite problem has solutions for $c\approx1.1$, but not for some parameters with $c$ between $1.15$ and $1.55$. For $n=17$ it has no solutions for $c=1.08$, and for $n=24$ it has no solutions even for $c$ close to $1$. The reason seems to be that the interval $[r,R]$ becomes too long; the number $\bar c_n$ in Table~\ref{tab:one}, which bounds $R/r$ in \eqref{eq:apriori}, increases with $n$. All this is numerical evidence for a failure of the method. It says nothing about bodies with \eqref{P5}.
+ \end{remark}
+@@ -527,6 +531,8 @@
+ 
+ \bibitem[ANRY23]{ANRY23} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin and V.~Yaskin, \emph{Analysis and geometry near the unit ball: proofs, counterexamples, and open questions}, in: Harmonic Analysis and Convexity, Adv. Anal. Geom. \textbf{9}, De Gruyter, Berlin, 2023, 445--468, \href{https://doi.org/10.1515/9783110775389-011}{doi:10.1515/9783110775389-011}.
+ 
++\bibitem[ARSY25]{ARSY25} M.~A.~Alfonseca, D.~Ryabogin, A.~Stancu and V.~Yaskin, \emph{Characterizations of balls and ellipsoids by infinitesimal homothetic conditions}, Acta Math. Sci. Ser. B (Engl. Ed.) \textbf{45} (2025), no.~1, 280--290, \href{https://doi.org/10.1007/s10473-025-0122-x}{doi:10.1007/s10473-025-0122-x}.
++
+ \bibitem[BP56]{BP56} H.~Busemann and C.~M.~Petty, \emph{Problems on convex bodies}, Math. Scand. \textbf{4} (1956), 88--94, \href{https://doi.org/10.7146/math.scand.a-10457}{doi:10.7146/math.scand.a-10457}.
+ 
+ \bibitem[Day47]{Day47} M.~M.~Day, \emph{Some characterizations of inner-product spaces}, Trans. Amer. Math. Soc. \textbf{62} (1947), 320--337.

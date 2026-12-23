@@ -1,0 +1,19 @@
+   lam      disc S^2/lam^2 |  square v=(1,0)lam: S^2/lam^2   v=(1,1)lam: S^2/lam^2   v=(1,.4)lam
+  0.2000       4.2535      |          5.4452                8.5664                5.8749
+  0.1000       4.0608      |          6.3279               10.1486                6.8965
+  0.0300       4.0054      |          9.1768               14.6857               10.0270
+  0.0100       4.0006      |         12.5392               19.9990               13.7039
+  0.0030       4.0001      |         16.6454               26.4831               18.1914
+  0.0010       4.0000      |         20.5757               32.6894               22.4863
+  0.0003       4.0000      |         24.9691               39.6276               27.2869
+  0.0001       4.0000      |         29.0108               46.0091               31.7030
+square v=(1,0): S^2/lam^2 ~ 3.498*log(1/lam) + -3.422, max residual 0.333
+square v=(1,1): S^2/lam^2 ~ 5.524*log(1/lam) + -5.209, max residual 0.524
+square v=(1,.4): S^2/lam^2 ~ 3.823*log(1/lam) + -3.740, max residual 0.363
+resolution check, v=(1,1), lam=1e-02: standard 19.9990, finer (levels 26, m 8, npol 18, 42 poles) 19.9980
+resolution check, v=(1,1), lam=1e-03: standard 32.6894, finer (levels 26, m 8, npol 18, 42 poles) 32.6892
+resolution check, v=(1,1), lam=1e-04: standard 46.0091, finer (levels 26, m 8, npol 18, 42 poles) 46.0088
+
+real	2m20.082s
+user	0m41.315s
+sys	0m21.797s

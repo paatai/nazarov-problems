@@ -1,0 +1,7 @@
+c_1 = 0.323066, C_0 = 4 c_1 = 1.292264
+(A) largest mean of W over t in (tau/2,tau): 0.5649 <= C_0 = 1.2923
+(B) smallest fraction of good t: 0.995 (needed 0.5); 159581 tests, max of log(1/s2)-log K = -22.49 (must be <= 0)
+(C) n=1: violations 0, identity error 6.6e-16, max log(min_Y F/eps^2) = -0.91  (proved bound 35.9)
+(C) n=2: violations 0, identity error 9.5e-16, max log(min_Y F/eps^2) = -1.62  (proved bound 58.7)
+(C) n=3: violations 0, identity error 5.9e-16, max log(min_Y F/eps^2) = -2.73  (proved bound 81.4)
+(D) violations 0, largest sup|g-p| / (|J|^r/(r-1)! mean_J|h|) = 0.180

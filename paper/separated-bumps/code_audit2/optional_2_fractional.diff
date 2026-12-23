@@ -1,0 +1,18 @@
+--- a/main.tex	2026-12-22 12:24:01.272306819 +0000
++++ b/main.tex	2026-12-22 12:24:01.276306821 +0000
+@@ -611,8 +611,14 @@
+ \]
+ As $t\le Cy$ and $y\le1$, the products $t^p\psi(w_Q)$ and $t^{p'}\psi(w_Q)$ are at most $CN^{1+\delta}$, now with $C$ depending also on $p$ and $\delta$. So the right side of \eqref{eq:rahm} is at most $C N^{(1+\delta)/\min(p,p')}$, and this is $o(N)$ as $N\to\infty$.
+ 
++A stronger condition on $\psi$ is sufficient. \emph{Let $0<\gamma<n$ and $\int_0^\infty\psi(t)^{-1/\max(p,p')}\frac{dt}t<\infty$. Then \eqref{eq:rahm} holds with a constant that depends only on $n$, $\gamma$, $p$ and $\psi$.} For the proof we may assume that $\inf\psi=1$. The proof of Lemma~\ref{lem:testing}(a) applies to every operator $\sum_Q\tau_Qg_Q\one_Q$ with $\tau_Q\ge0$. So by duality it is enough to show that
++\[
++\int_R\Bigl(\sum_{Q\in\cS,\,Q\subset R}|Q|^{\gamma/n}u_Q\one_Q\Bigr)^pv\,dx\le C\,L_1\,u(R)\qquad\text{if}\qquad\int_0^\infty\psi(t)^{-1/p}\frac{dt}t<\infty .
++\]
++For $i\in\Z$ let $\cS_i$ be the set of all $Q\in\cS$ with $Q\subset R$, $u(Q)v(Q)>0$ and $2^i\le u_Q<2^{i+1}$. The side lengths of the cubes of $\cS_i$ that contain a given point are different, and the quotient of two of them is a power of $2$. So $\sum_{Q\in\cS_i}|Q|^{\gamma/n}u_Q\one_Q\le C|Q'|^{\gamma/n}u_{Q'}$ on every maximal cube $Q'$ of $\cS_i$. The cubes $Q'$ are disjoint, and $|Q'|^{\gamma p/n}u_{Q'}^pv(Q')\le L_1\psi(u_{Q'})^{-1}u(Q')$. Hence the norm of this sum in $L^p(v)$ is at most $C(L_1m_iu(R))^{1/p}$, where $m_i=\sup\{1/\psi(t)\colon2^i\le t<2^{i+1}\}$. As in the proof of Theorem~\ref{thm:averages}, $\sum_im_i^{1/p}\le C(1+\int_0^\infty\psi(t)^{-1/p}\frac{dt}t)$. This proves the claim. For $\psi(t)=(1+|\log_2t|)^{1+\delta}$ the condition is $\delta>\max(p,p')-1$. So for $p=2$ and these functions $\psi$ the estimate \eqref{eq:rahm} is true if $\delta>1$, and false if $0<\delta<1$.
++
+ \subsection{Open points}
+-We have not considered matrix weights, or estimates from $L^p(u)$ to $L^q(v)$ with $p\ne q$. For fractional sparse operators of positive order and $p=q$ we do not know which integrability condition on $\psi$ is the right one in \eqref{eq:rahm}.
++We have not considered matrix weights, or estimates from $L^p(u)$ to $L^q(v)$ with $p\ne q$. For fractional sparse operators of positive order and $p=q\ne2$ we do not know which integrability condition on $\psi$ is the right one in \eqref{eq:rahm}.
+ 
+ \subsection*{Acknowledgments}
+ The proofs in this paper were generated using Grok Bot using Grok Build.

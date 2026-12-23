@@ -1,0 +1,63 @@
+--- a/main.tex	2026-12-22 00:02:46.682561855 +0000
++++ b/main.tex	2026-12-22 00:02:46.682561855 +0000
+@@ -152,7 +152,7 @@
+ \begin{equation}\label{eq:method}
+ |I_kK|=\frac{k^l}n\int_{(0,\infty)^{l-1}}\int_{(\R^n)^{l-1}}\one_K(x_2+\dots+x_l)\prod_{i=2}^l\one_{s_iK}(x_i)\,dx_2\cdots dx_l\;\frac{ds_2}{s_2^{\,n-k+1}}\cdots\frac{ds_l}{s_l^{\,n-k+1}} .
+ \end{equation}
+-The inner integrals do not decrease when $K$ is replaced by $B_K$, by the inequality of Brascamp, Lieb and Luttinger \cite{BLL74}. The equality cases follow from Burchard's theorem \cite{Bur96} on Riesz's inequality; we also give an elementary proof that uses only Riesz's inequality (Section~\ref{ss:elementary}).
++The inner integrals do not decrease when $K$ is replaced by $B_K$, by the inequality of Brascamp, Lieb and Luttinger \cite{BLL74}. The equality cases follow from Burchard's theorem \cite{Bur96} on Riesz's inequality; the inequality and its equality cases also follow from the sharp Young inequality (Section~\ref{ss:elementary}).
+ 
+ When $n/k$ is not an integer, we have no multilinear formula with a positive kernel for $|L|$. The first bound in Theorem~\ref{thm:3} is obtained by complex interpolation between the exponents $n/m$ with even $m$, where the multilinear formula gives the sharp constants. The second one follows from the sharp Hausdorff--Young inequality of Beckner \cite{Bec75}. The proof of Theorem~\ref{thm:4} is based on a bilinear identity for homogeneous functions on $\R^N\times\R^N$, the Cauchy--Schwarz inequality and Lieb's sharp Hardy--Littlewood--Sobolev inequality \cite{Lie83}.
+ 
+@@ -401,33 +401,18 @@
+ \]
+ then there are a centred ellipsoid $D$ and vectors $a_1,a_2$ such that, up to null sets, $A_1=a_1+\alpha_1D$, $A_2=a_2+\alpha_2D$ and $A_3=a_1+a_2+\alpha_3D$.} We apply it to \eqref{eq:three} with $s_1=s_2=s_3=1$; all three radii are $1$. The centroids of the origin-symmetric sets $K_i$ are $0$, so $a_1=a_2=0$. Two star bodies that agree up to a null set are equal, because their radial functions are continuous. Hence $K_1=K_2=K_3=D$. Applying this to every triple of indices, we see that $K_1=\dots=K_l$ is a centred ellipsoid. For the original bodies this means that they are dilates of one centred ellipsoid. This completes the proof of Theorem~\ref{thm:multi}. \qed
+ 
+-\subsection{The equality cases without Burchard's theorem}\label{ss:elementary}
+-Step~2 above can also be done by elementary means. Let $K_1,K_2,K_3$ be origin-symmetric star bodies of volume $\kappa_n$ that satisfy \eqref{eq:three}. We show that they are equal to one centred ellipsoid, using only Riesz's inequality.
+-
+-\emph{The bodies coincide and are convex.} Let $0<\lambda<1$ and take $s_1=1-\lambda$, $s_2=\lambda$, $s_3=1$ in \eqref{eq:three}. As $(1-\lambda)B+\lambda B=B$, the right side is $|(1-\lambda)B|\,|\lambda B|=|(1-\lambda)K_1|\,|\lambda K_2|$. The left side is the measure of the set of all $(x_1,x_2)\in(1-\lambda)K_1\times\lambda K_2$ with $x_1+x_2\in K_3$. So $x_1+x_2\in K_3$ for almost all such pairs. Since $K_3$ is closed and a star body is the closure of its interior, $(1-\lambda)K_1+\lambda K_2\subset K_3$. Letting $\lambda\to0$ with $x_2=0$ and $\lambda\to1$ with $x_1=0$, we get $K_1\subset K_3$ and $K_2\subset K_3$. The volumes are equal and the radial functions are continuous, so $K_1=K_2=K_3=:K$. Now $(1-\lambda)K+\lambda K\subset K$ for all $\lambda\in(0,1)$, that is, $K$ is convex. For $n=1$ this finishes the proof. Let $n\ge2$.
+-
+-\emph{Midpoints of chords.} Fix $u\in\sph$ and let $P$ be the relative interior of the orthogonal projection of $K$ to $u^\perp$. For $y\in P$ the chord $K\cap(y+\R u)$ is $\{y+\tau u:|\tau-m(y)|\le\ell(y)\}$, where $m+\ell$ is concave and $m-\ell$ is convex. So $m$ and $\ell$ are continuous on $P$, and $\ell>0$ there. As $K=-K$, $m$ is odd and $\ell$ is even. We claim that $m$ is the restriction of a linear function on $u^\perp$.
+-
+-For three intervals with centres $c_i$ and half-lengths $\ell_i>0$, the measure $d\tau_1d\tau_2$ of the set $\{\tau_1+\tau_2+\tau_3=0,\ |\tau_i-c_i|\le\ell_i\}$ is $g(c_1+c_2+c_3)$ with the even function $g=\one_{[-\ell_1,\ell_1]}*\one_{[-\ell_2,\ell_2]}*\one_{[-\ell_3,\ell_3]}$. We have $g'(c)=q(c+\ell_3)-q(c-\ell_3)$, where $q=\one_{[-\ell_1,\ell_1]}*\one_{[-\ell_2,\ell_2]}$ is even, nonincreasing in $|\tau|$, and strictly decreasing in $|\tau|$ for $|\ell_1-\ell_2|\le|\tau|\le\ell_1+\ell_2$. Hence $g'\le0$ on $(0,\infty)$, and if $|\ell_1-\ell_2|<\ell_3<\ell_1+\ell_2$, then $g'(c)<0$ for small $c>0$. So $g(c)\le g(0)$ always, and
+-\begin{equation}\label{eq:strict}
+-g(c)<g(0)\ \text{ for all }c\ne0,\quad\text{if $\ell_1,\ell_2,\ell_3$ satisfy the strict triangle inequalities.}
+-\end{equation}
+-
+-Let $S_uK=\{y+\tau u:y\in P,\ |\tau|\le\ell(y)\}$, a set of volume $|K|$. We compute $J(s_1K,s_2K,s_3K)$ by integrating first over the fibres parallel to $u$. The fibre of $s_iK$ over $y_i\in s_iP$ has centre $s_im(y_i/s_i)$ and half-length $s_i\ell(y_i/s_i)$. By what was just said and by Riesz's inequality,
+-\[
+-J(s_1K,s_2K,s_3K)\le J(s_1S_uK,s_2S_uK,s_3S_uK)\le J(s_1B,s_2B,s_3B) .
+-\]
+-By \eqref{eq:three} both inequalities are equalities. So \eqref{eq:strict} and continuity give
+-\begin{equation}\label{eq:centres}
+-s_1m(y_1/s_1)+s_2m(y_2/s_2)+s_3m(y_3/s_3)=0
++\subsection{Another proof of Theorem \ref{thm:multi}}\label{ss:elementary}
++The theorem also follows, with its equality cases, from the sharp Young inequality of Beckner \cite{Bec75} and Brascamp and Lieb \cite{BL76}. For $1<p<\infty$ let $p'=\frac p{p-1}$ and $C_p=(p^{1/p}/p'^{\,1/p'})^{1/2}$. If $1<p_1,\dots,p_l<\infty$ and $\sum_{i=1}^l1/p_i'=1$, then
++\begin{equation}\label{eq:young}
++\int_{\R^n}g_1\,(g_2*\dots*g_l)\,dx\le\prod_{i=1}^lC_{p_i}^{\,n}\,\|g_i\|_{L^{p_i}(\R^n)}\qquad\text{for nonnegative }g_i\in L^{p_i}(\R^n) .
+ \end{equation}
+-whenever $y_1+y_2+y_3=0$, $y_i\in s_iP$, and the three half-lengths $s_i\ell(y_i/s_i)$ satisfy the strict triangle inequalities. If $s_1=s_2=s_3=1$ and $y_1,y_2$ are close to $0$, the half-lengths are close to $\ell(0)>0$, and \eqref{eq:centres} gives $m(y_1+y_2)=m(y_1)+m(y_2)$. As $m$ is continuous, there are $\delta>0$ and $v\in u^\perp$ with $m(y)=v\cdot y$ for $|y|<\delta$. Now let $y\in P$ be arbitrary. Take $y_1=y$, $y_2=0$, $y_3=-y$, $s_1=1$, $s_3=t$ and $s_2=t\ell(y/t)/\ell(0)$ with large $t$. The second and the third half-length are both equal to $t\ell(y/t)\to\infty$ and the first one is $\ell(y)>0$, so the strict triangle inequalities hold for large $t$. By \eqref{eq:centres} and $m(0)=0$, $m(y)=t\,m(y/t)=v\cdot y$. This proves the claim.
++If the $g_i$ are even and not $0$, then equality holds if and only if there are numbers $a_i>0$ and one positive definite matrix $Q$ such that $g_i(x)=a_i\exp(-p_i'\,x\cdot Qx)$ for all $i$; see \cite[Theorem~4.2]{LL01} for $l=3$, from which the general case follows by induction.
+ 
+-\emph{$K$ is an ellipsoid.} By the claim, for every $u\in\sph$ there is $v\in u^\perp$ such that the linear map
++Let all $f_i$ be positive, let $K_i$ be the bodies from the proof of \eqref{eq:multi}, and let $R_i$ be the radius of $B_{K_i}$. For $u_1=1$ and $u_2,\dots,u_l>0$ put $g_i(x)=\exp(-u_i^2\|x\|_{K_i}^2)$. With $c_i=2/\Gamma(\frac{n-k_i}2)$ we have $F_i(x)=c_i\int_0^\infty\exp(-u^2\|x\|_{K_i}^2)\,u^{n-k_i-1}\,du$, and as in the proof of \eqref{eq:super} polar coordinates give
+ \[
+-\Sigma_u(y+\tau u)=y+(2v\cdot y-\tau)u ,\qquad y\in u^\perp,\ \tau\in\R,
++\int_{\sph}f_1\,(F_2*\dots*F_l)\,d\theta=\prod_{i=1}^lc_i\int_{(0,\infty)^{l-1}}\Bigl(\int_{\R^n}g_1\,(g_2*\dots*g_l)\,dx\Bigr)\prod_{i=2}^lu_i^{n-k_i-1}\,du_i .
+ \]
+-maps $K$ onto itself. It satisfies $\Sigma_u^2=I$ and $\Sigma_uu=-u$, and it fixes the hyperplane $\{y+(v\cdot y)u:y\in u^\perp\}$ pointwise. Among the centred ellipsoids $\{x:x\cdot Qx\le1\}$ that contain $K$, with $Q$ positive definite, there is exactly one of minimal volume $\kappa_n(\det Q)^{-1/2}$, because $\log\det$ is strictly concave and the set of positive semidefinite $Q$ with $x\cdot Qx\le1$ on $K$ is convex and compact. Call it $\mathcal E$. Since $|\det\Sigma_u|=1$, $\Sigma_u\mathcal E=\mathcal E$ for every $u$. Let $A\in\GL(n)$ with $A\mathcal E=B$. Then $A\Sigma_uA^{-1}$ maps $B$ onto itself, so it is orthogonal; it fixes a hyperplane pointwise and maps $Au$ to $-Au$, so it is the orthogonal reflection in the hyperplane $(Au)^\perp$. Every direction is of the form $Au/|Au|$. Hence $AK$ is invariant under all orthogonal reflections, so it is a centred ball, and $K$ is a centred ellipsoid. \qed
++For given $u_i$ we apply \eqref{eq:young} with the exponents defined by $1/p_i'=\frac{R_i^2}{u_i^2}\big/\sum_j\frac{R_j^2}{u_j^2}$. The norm $\|g_i\|_{L^{p_i}(\R^n)}$ depends only on $|K_i|$, $u_i$ and $p_i$, so it does not change if $K_i$ is replaced by $B_{K_i}$. For the balls \eqref{eq:young} is an equality, since $u_i^2/R_i^2$ is proportional to $p_i'$. So the inner integral does not decrease if all $K_i$ are replaced by $B_{K_i}$, and \eqref{eq:multi} follows. If \eqref{eq:multi} is an equality, then \eqref{eq:young} is an equality for almost all $(u_2,\dots,u_l)$. Hence all $\|\cdot\|_{K_i}^2$ are multiples of one positive definite quadratic form, that is, the $K_i$ are dilates of one centred ellipsoid. \qed
+ 
+ \section{Proofs of Theorems \ref{thm:1} and \ref{thm:2}}\label{s:proofs12}
+ 
+@@ -876,6 +861,9 @@
+ \bibitem[Bec75]{Bec75}
+ W.~Beckner, \emph{Inequalities in Fourier analysis}, Ann. of Math. (2) \textbf{102} (1975), no.~1, 159--182, \href{https://doi.org/10.2307/1970980}{doi:10.2307/1970980}.
+ 
++\bibitem[BL76]{BL76}
++H.~J.~Brascamp and E.~H.~Lieb, \emph{Best constants in Young's inequality, its converse, and its generalization to more than three functions}, Adv. Math. \textbf{20} (1976), no.~2, 151--173, \href{https://doi.org/10.1016/0001-8708(76)90184-5}{doi:10.1016/0001-8708(76)90184-5}.
++
+ \bibitem[BLL74]{BLL74}
+ H.~J.~Brascamp, E.~H.~Lieb and J.~M.~Luttinger, \emph{A general rearrangement inequality for multiple integrals}, J. Funct. Anal. \textbf{17} (1974), no.~2, 227--237, \href{https://doi.org/10.1016/0022-1236(74)90013-5}{doi:10.1016/0022-1236(74)90013-5}.
+ 

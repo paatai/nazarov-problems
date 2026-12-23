@@ -1,0 +1,7 @@
+n=   1000 c=2.0 A=1.0: positive fraction 0.1846 (all of it in the strip: True); max of u outside the strip -1.886; fraction*log(lambda) = 2.550; bound 8.1  [1s]
+n=   1000 c=3.5 A=1.4: positive fraction 0.1797 (all of it in the strip: True); max of u outside the strip -0.273; fraction*log(lambda) = 2.483; bound 8.1  [3s]
+n=  10000 c=2.0 A=1.0: positive fraction 0.1576 (all of it in the strip: True); max of u outside the strip -1.886; fraction*log(lambda) = 2.902; bound 8.1  [10s]
+
+real	0m14.908s
+user	0m12.226s
+sys	0m0.036s

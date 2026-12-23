@@ -1,0 +1,6 @@
+8|K|^2-|Pi K|: 7426.371587235248  (64/9)W: 7426.371587235597
+eps 0.01 (5,6)=(2,3): W-part/eps^2 11.240801259795013 derivative/W-part 1.0044927963068158 smallest ratio over the types -4.3433215987329516e-09
+      other (5,6): W-part/eps^2 23.109100044301872 derivative/W-part 0.502651404447044
+eps 0.001 (5,6)=(2,3): W-part/eps^2 11.284920511093555 derivative/W-part 1.0004129165135534 smallest ratio over the types 0.9999999989700843
+      other (5,6): W-part/eps^2 22.008073594605698 derivative/W-part 0.49177485557113665
+(3) largest value of (|Ddot|-2|D|)/(error terms of the table): 0.9993010721257909

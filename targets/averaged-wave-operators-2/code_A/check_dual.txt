@@ -1,0 +1,20 @@
+Curated by Paata Ivanisvili
+unitary 3.3e-14  G_mu G_nu-1 5.8e-14  4th singular value/1st 1.7e-16  Im D_N formula 3.5e-17  (R1.3) 1.2e-14
+unitary 1.5e-13  G_mu G_nu-1 1.7e-13  4th singular value/1st 8.1e-17  Im D_N formula 6.5e-18  (R1.3) 3.7e-14
+unitary 4.6e-13  G_mu G_nu-1 9.6e-14  4th singular value/1st 1.5e-16  Im D_N formula 2.6e-17  (R1.3) 1.7e-14
+pairs 40 spread 10^0 dust 0: good arcs 40 (mass 1.00), min (2/N)Pi_N/mu(J) = 0.285, median 0.489; used mass 0.10, norm T = 1.18, -Im D_N/used mass = 0.728
+pairs 40 spread 10^0 dust 0: good arcs 40 (mass 1.00), min (2/N)Pi_N/mu(J) = 0.231, median 0.502; used mass 0.12, norm T = 1.19, -Im D_N/used mass = 0.789
+pairs 40 spread 10^3 dust 0: good arcs 34 (mass 1.00), min (2/N)Pi_N/mu(J) = 0.051, median 0.549; used mass 0.10, norm T = 1.77, -Im D_N/used mass = 0.436
+pairs 40 spread 10^3 dust 0: good arcs 34 (mass 1.00), min (2/N)Pi_N/mu(J) = 0.056, median 0.554; used mass 0.14, norm T = 1.75, -Im D_N/used mass = 0.230
+pairs 40 spread 10^6 dust 0: good arcs 22 (mass 1.00), min (2/N)Pi_N/mu(J) = 0.056, median 0.525; used mass 0.00, norm T = 1.90, -Im D_N/used mass = 0.714
+pairs 40 spread 10^6 dust 0: good arcs 19 (mass 1.00), min (2/N)Pi_N/mu(J) = 0.121, median 1.071; used mass 0.23, norm T = 1.89, -Im D_N/used mass = 0.308
+pairs 100 spread 10^3 dust 0: good arcs 82 (mass 1.00), min (2/N)Pi_N/mu(J) = 0.054, median 1.008; used mass 0.03, norm T = 1.02, -Im D_N/used mass = 0.358
+pairs 100 spread 10^3 dust 0: good arcs 86 (mass 1.00), min (2/N)Pi_N/mu(J) = 0.062, median 0.704; used mass 0.01, norm T = 1.02, -Im D_N/used mass = 0.971
+pairs 100 spread 10^6 dust 0: good arcs 57 (mass 1.00), min (2/N)Pi_N/mu(J) = 0.059, median 0.582; used mass 0.09, norm T = 1.80, -Im D_N/used mass = 0.826
+pairs 100 spread 10^6 dust 0: good arcs 50 (mass 1.00), min (2/N)Pi_N/mu(J) = 0.056, median 1.281; used mass 0.13, norm T = 1.76, -Im D_N/used mass = 0.112
+pairs 40 spread 10^3 dust 60: good arcs 36 (mass 1.00), min (2/N)Pi_N/mu(J) = 0.056, median 0.896; used mass 0.01, norm T = 1.69, -Im D_N/used mass = 1.744
+pairs 40 spread 10^3 dust 60: good arcs 33 (mass 1.00), min (2/N)Pi_N/mu(J) = 0.056, median 0.866; used mass 0.06, norm T = 1.85, -Im D_N/used mass = 0.721
+pairs 100 spread 10^6 dust 100: good arcs 54 (mass 1.00), min (2/N)Pi_N/mu(J) = 0.068, median 0.515; used mass 0.01, norm T = 1.46, -Im D_N/used mass = 1.300
+pairs 100 spread 10^6 dust 100: good arcs 46 (mass 1.00), min (2/N)Pi_N/mu(J) = 0.053, median 1.203; used mass 0.08, norm T = 1.76, -Im D_N/used mass = 1.280
+pairs 200 spread 10^8 dust 0: good arcs 81 (mass 1.00), min (2/N)Pi_N/mu(J) = 0.047, median 0.658; used mass 0.08, norm T = 1.44, -Im D_N/used mass = 0.135
+pairs 200 spread 10^8 dust 0: good arcs 81 (mass 1.00), min (2/N)Pi_N/mu(J) = 0.048, median 0.645; used mass 0.00, norm T = 1.20, -Im D_N/used mass = 1.019

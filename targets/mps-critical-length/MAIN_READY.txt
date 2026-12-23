@@ -1,0 +1,12 @@
+Curated by Paata Ivanisvili
+Target: mps-critical-length (N138). Main proof complete and re-read as a hostile referee: 01:42 PT, 22 December 2026.
+Claims:
+1. Theorem 1: for every L > 0 and 0 <= alpha < pi/2 there is c(L, alpha) > 0 with int_{-L/2}^{L/2} |sum a_j e(lambda_j t)| dt >= c sum |a_j|/j for all
+   1-separated real lambda_1 < ... < lambda_N and all a_j with arguments in a common arc of half-length alpha.
+2. Corollary 1 (Littlewood part of Nazarov's question at length exactly 1): int_{-1/2}^{1/2} |sum_{j<=N} e(lambda_j t)| dt >= c log N, c absolute,
+   for every 1-separated set; the same with sum a_j/j for all a_j >= 0. (Also Corollaries 2, 3: phases centred at |tau| < L/2; integer sets.)
+3. Proposition 2 (elementary, explicit): for a_j >= 0 and arbitrary real lambda_j, the integral is >= (1/pi) sum_{j>=2} a_j (1 - sinc(lambda_j - lambda_1))/(lambda_j - lambda_1).
+4. Propositions 3, 4: a sufficient window condition for arbitrary phases (with block-dependent windows), and its failure for endpoint phases.
+Not claimed: C(1) > 0 for general complex coefficients (stays open).
+md5(constructor_A.md) = 5a90e1890826f518d6e17c2c7e096356
+Blind statements: blind_statements_A.md (R1, R2), then blind_statements_A2.md (R3, R4).

@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+Problem N218. Claims: for p >= 2, all graphs with n interior vertices, all boundary data: E tau_p(eps) <= C_p n^{beta_p} log(1/eps) (conjecture in Question 6.2 of Amir-Nazarov-Peres), sharp jointly in n and eps; for 1 < p < 2: C_p n^{2p/(p-1)} eps^{-(2-p)/(p-1)}; two-sided bound for every graph at p = 2; arbitrary (cyclic) order of updates; consensus theorem without log n (Theorems 1-6 of constructor_A.md).
+Time: Mon Dec 21 09:26:24 PM PST 2026
+md5 of constructor_A.md: 004eafcdafd86902dcff04953c4d1043

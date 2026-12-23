@@ -1,0 +1,9 @@
+ eps      max|diam-2j-2max(d_e+E_o+E_e)|/eps^3   max|length-2pi j-Q|/eps^3    max|2max(..)|/eps   (60 random directions; d_k of size eps/k)
+ 0.08         88.894                           86.231                      4.498
+ 0.04         57.060                           47.367                      4.104
+ 0.02         49.068                           38.373                      3.907
+ 0.01         45.516                           34.791                      3.810
+only odd modes (the linear term must vanish, the diameter grows quadratically):
+ 0.08   mean (diam-2j)/eps^2 = 5.2817, second order: 5.2505, min (diam-2j)/eps^2 = 0.4842
+ 0.04   mean (diam-2j)/eps^2 = 5.2509, second order: 5.2505, min (diam-2j)/eps^2 = 0.4850
+ 0.02   mean (diam-2j)/eps^2 = 5.2489, second order: 5.2505, min (diam-2j)/eps^2 = 0.4836

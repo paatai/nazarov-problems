@@ -1,0 +1,23 @@
+Curated by Paata Ivanisvili
+
+Folder: targets/busemann-petty-5-linear, part A6 (problem N112, Problem 5 of Busemann and Petty). Tuesday 22 December 2026, 16:37 PT. The files listed below are frozen; corrections only in separate files.
+
+1. Theorem 1'''' (COMPUTER-ASSISTED, interval arithmetic). Every origin-symmetric convex body K in R^13 with h_K(u) |K cap u^perp| = const is an ellipsoid. No smoothness, further symmetry or closeness to a ball is assumed.
+2. Lemma 2 (proved by hand, every n >= 3): positivity of the mean of rho^(n-1) - r^(n-1) over spheres of every radius, tested with rho^a - r^a.
+3. Proposition 2' (proved by hand, every n >= 3): certificates with these terms and with the known values of E rho^n and E rho^(n+2) exclude solutions.
+
+What is computed: 237 certificates are verified (verify6.cpp, about 1 second) and cover all parameters (check_cover6.py, a few minutes). The search (search6.py) is heuristic and not part of the proof.
+Not claimed: n = 3, n = 4, n >= 14; Problem 8. No explicit n_0. Section 4 of constructor_A6.md is evidence and heuristics.
+
+md5:
+  95985a7c76dc94fd19f52dfe8077a87a  constructor_A6.md
+  915e97f34ba54f984a48b6c61e95ee53  blind_statements_A6.md
+  05656b9aba3e3f4c7484e83caf631a79  blind_hints_A6.md
+  1372347507c5a7a3d33e549c98f04bf7  code_A6/verify6.cpp
+  d5f5e55710341200dff120dd989ea746  code_A6/check_cover6.py
+  21f9b73122d277e51bb97901e922826a  code_A6/certs_n13.txt
+  d5a7b722724de7ede8f4d393a78ac70d  code_A6/verify_n13.txt
+  8c76b405e25323e08bce60c66a529b35  code_A6/cover_n13.txt
+  3161b632a8d31bde26a3e87bef5af516  code_A6/check6.py
+  3f622da1e1c2bc01cb0bd1fec3cb3920  code_A6/check6_n13.txt
+  5a9855f34134493232bb420b85b37035  code_A6/search6.py

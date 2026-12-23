@@ -1,0 +1,46 @@
+--- a/main.tex
++++ b/main.tex
+@@ -153,7 +153,7 @@
+ \begin{theorem}\label{thm:close}
+ There are absolute constants $\eps_0\in(0,1)$ and $C$ with the following property. Let $0<\eps\le\eps_0$.
+ \begin{enumerate}
+-\item[(a)] Let $X$ be a Banach space over $\K$, and let $\{x_j\}_{j\in J}$ be a finite or countable family in $X^*$ that satisfies \eqref{eq:B} and the dual condition with the constant $1-\eps$. Then the statements (a) and (b) of Theorem~\ref{thm:main} hold with $\gamma=C\sqrt\eps$ and with $C$ in place of $C(c,\gamma)$.
++\item[(a)] Let $X$ be a Banach space over $\K$, and let $\{x_j\}_{j\in J}$ be a finite or countable family in $X^*$ that satisfies \eqref{eq:B} and the dual condition with the constant $1-\eps$. Then the statements (a) and (b) of Theorem~\ref{thm:main} and the last statement of Theorem~\ref{thm:almost} hold with $\gamma=C\sqrt\eps$ and with $C$ in place of $C(c,\gamma)$ and $C'(c,\gamma)$.
+ \item[(b)] Let $V\subset B^m$ be compact and absolutely convex, and let $d(V)\ge1-\eps$. Then
+ \begin{equation}\label{eq:closefd}
+ L(V)\le(1+C\eps^{1/8})\,(\ln(em))^{C\sqrt\eps}.
+@@ -161,7 +161,7 @@
+ \end{enumerate}
+ \end{theorem}
+ 
+-Part (a) also holds if $X$ is finitely $C_0$-large with $C_0\le1+\eps$, because then the dual condition holds with every constant smaller than $1-\eps$ (Section~\ref{ssec:finite}), and this is all that the proof uses. As in the case of Corollary~\ref{cor:fd}, the proof of (b) also gives this bound for $m$ functionals on a Banach space of infinite dimension that satisfies \eqref{eq:B} and the dual condition with the constant $1-\eps$. If the dual condition holds with every constant smaller than $1$, for example if $X$ is finitely $C$-large for every $C>1$, then nothing is lost for $\K=\R$ and $z_j=0$: the coefficient problem can be solved with $\|F\|\le C$ for every $C>1$. For finite $J$ this follows at once from \eqref{eq:approx} below. For infinite $J$ it is contained in \cite[Theorem~5.3]{LS}, applied to the space of the sequences $(x_j(f))_j$ with the quotient norm; the hypothesis of that theorem, with $M=1$, also follows from \eqref{eq:approx}, because for real scalars and a finitely supported family $(b_j)$ some family $(\pm b_j)_j$ is a limit in $\ell^2$ of families $(x_j(f))_j$ with $\|f\|\le1$.
++Part (a) also holds if $X$ is finitely $C_0$-large with $C_0\le1+\eps$, because then the dual condition holds with every constant smaller than $1-\eps$ (Section~\ref{ssec:finite}), and this is all that the proof uses. As in the case of Corollary~\ref{cor:fd}, the proof of (b) also gives this bound for $m$ functionals on a Banach space of infinite dimension that satisfies \eqref{eq:B} and the dual condition with the constant $1-\eps$. If the dual condition holds with every constant smaller than $1$, for example if $X$ is finitely $C$-large for every $C>1$, then nothing is lost for $z_j=0$: the coefficient problem can be solved with $\|F\|\le C$ for every $C>1$ (Remark~\ref{rem:one}). For $\K=\R$ this is also contained in \cite[Theorem~5.3]{LS}.
+ 
+ By Theorem~\ref{thm:close}(b) the loss is bounded by an absolute constant in all dimensions up to a doubly exponential function of $\eps^{-1/2}$.
+ 
+@@ -587,7 +587,11 @@
+ \]
+ and by \eqref{eq:geo} $t_n^{-1}\le(29\ln\frac e{a_j})^{16\eta}\le\frac32(\ln\frac e{a_j})^{16\eta}$, because $16\eta\le\frac19$ and $29^{1/9}<\frac32$. This proves Step~1.
+ 
+-\emph{Step 2.} Step~1 is \eqref{eq:loss} with $\kappa=\frac13$, $\gamma=32\eta=64\sqrt\eps$ and $\|F\|\le54$. As in Step~2 of Section~\ref{ssec:proofmain} we obtain \eqref{eq:form1} for all $a_j\ge0$ with $\sum_ja_j^2\le1$ and all $z_j\in\K$, with $\|F\|\le54/\kappa'$ and $\kappa'=\frac13e^{-1/2}(\frac32)^{-16\eta}\ge\frac16$. As in Section~\ref{ssec:results}, statement (b) of Theorem~\ref{thm:main} for this $\gamma$ follows. Both statements become weaker if $\gamma$ is replaced by a larger number. So (a) holds for every $C\ge324$.
++\emph{Step 2.} Step~1 is \eqref{eq:loss} with $\kappa=\frac13$, $\gamma=32\eta=64\sqrt\eps$ and $\|F\|\le54$. As in Step~2 of Section~\ref{ssec:proofmain} we obtain \eqref{eq:form1} for all $a_j\ge0$ with $\sum_ja_j^2\le1$ and all $z_j\in\K$, with $\|F\|\le54/\kappa'$ and $\kappa'=\frac13e^{-1/2}(\frac32)^{-16\eta}\ge\frac16$. As in Section~\ref{ssec:results}, statement (b) of Theorem~\ref{thm:main} for this $\gamma$ follows.
++
++\emph{Step 3.} Let $a_j\ge0$, $\sum_ja_j^2\le1$ and $0<s<1$, and let $n\ge0$ be the least integer with $(\frac32)^n\ge\ln\frac es$. We apply Proposition~\ref{prop:citer} with $F_0=0$, $t_0=1$ and $\rho_0=\frac1e$ to the numbers $e^{-1/2}a_j$ and to the shifts $e^{-1/2}t_nz_j$, and we put $F=e^{1/2}t_n^{-1}F_n$. As in the proof of Theorem~\ref{thm:almost} the set $S$ of all $j$ with $|z_j+x_j(F)|<a_j$ satisfies $\sum_{j\in S}a_j^2\le e\rho_n=\exp(1-(\frac32)^n)\le s$. Since $\ln\frac es>1$, we have $n\ge1$ and $(\frac32)^n\le\frac32\ln\frac es$. So by \eqref{eq:citer} and \eqref{eq:geo} $\|F\|\le54e^{1/2}t_n^{-1}\le54e^{1/2}(\frac32\ln\frac es)^{16\eta}\le324(\ln\frac es)^{16\eta}$, and this is the last statement of Theorem~\ref{thm:almost} for $\gamma=32\eta$.
++
++All three statements become weaker if $\gamma$ is replaced by a larger number. So (a) holds for every $C\ge324$.
+ 
+ (b) Let $X$ be the linear span of $V$ with the norm whose unit ball is $V$, and let $x_j(v)=v_j$. As we saw in Section~\ref{ssec:fd}, \eqref{eq:B} and the dual condition with the constant $1-\eps$ hold; so \eqref{eq:approx} holds with $\eta$. Let $a_j>0$ and $\sum_{j\le m}a_j^2=1$, let $\delta=\eta^{1/8}$, and let
+ \[
+@@ -603,6 +607,12 @@
+ \end{equation}
+ If $n\ge1$, then $\rho_{n-1}\ge\delta^2/(2m)$, that is, $(\frac32)^{n-1}\ln\frac1\eta\le\ln(2m)+\frac14\ln\frac1\eta$. Since $\ln\frac1\eta>4$, this gives $(\frac32)^{n-1}\le\frac14\ln(2m)+\frac14\le\ln(em)$, and by \eqref{eq:geo} the last factor in \eqref{eq:closeproof} is at most $(1-6\eta)^{-1}(\ln(em))^{16\eta}$. This is also true for $n=0$. Since $\delta^2=\eta^{1/4}$ and $\eta=2\sqrt\eps\le\frac1{144}$, the product of the other factors is at most $1+C\eps^{1/8}$, and \eqref{eq:closefd} follows.\qed
+ 
++\begin{remark}[all constants smaller than $1$]\label{rem:one}
++Suppose that $X$ satisfies the dual condition with every constant smaller than $1$. Then \eqref{eq:approx} holds for every $\eta>0$. Let $a_j\ge0$, $0<\sum_ja_j^2\le1$ and $0<\tau\le\frac19$. We show that there is $F\in X$ with $\|F\|\le1+65\tau$ and $|x_j(F)|\ge(1-3\tau)a_j$ for all $j\in J$. If we divide by $1-3\tau$ and choose a small $\tau$, we see that the coefficient problem can be solved with $\|F\|\le C$ for every $C>1$.
++
++We use the notation $\mathcal M_t$ for $z_j=0$. Let $I\subset J$ be a finite set with $\sum_{j\in I}a_j^2>0$ and $\sum_{j\notin I}a_j^2\le\tau^4$. Let $F_0$ be the element $f$ in \eqref{eq:approx} for $\eta=\tau^3$ and the numbers $b_j=a_j(\sum_{i\in I}a_i^2)^{-1/2}\ge a_j$ if $j\in I$, $b_j=0$ if $j\notin I$. If $j\in I$ and $|x_j(F_0)|<(1-\tau)a_j$, then $b_j-|x_j(F_0)|>\tau a_j$. So for $t_0=1-\tau$ we have $\mathcal M_{t_0}(F_0)\le\tau^4+\tau^{-2}\tau^6=2\tau^4=:\rho_0\le\frac1e$. Now we apply Lemma~\ref{lem:cstage} successively as in the proof of Proposition~\ref{prop:citer}, but in the step from $F_n$ to $F_{n+1}$ with $\eta_n=2^{-n-4}\tau\le\frac1{144}$ in place of $\eta$. For $t_{n+1}=(1-6\eta_n)t_n$ and $\rho_n=\rho_0^{(3/2)^n}$ this gives $F_1,F_2,\dots$ with \eqref{eq:citer}. Since $\sum_n6\eta_n=\frac34\tau$, we have $t_n\ge(1-\tau)^2$ for all $n$. The limit $F=\lim F_n$ exists, and $\|F\|\le1+54\rho_0^{1/4}\le1+65\tau$. Let $a_j>0$, and choose $n$ with $\rho_n<a_j^2$ and $54\rho_n^{1/4}\le\tau a_j$. By \eqref{eq:citer} $|x_j(F_n)|\ge t_na_j$ and $|x_j(F)-x_j(F_n)|\le\tau t_na_j$. Hence $|x_j(F)|\ge(1-\tau)^3a_j\ge(1-3\tau)a_j$.
++\end{remark}
++
+ \subsection{Proof of Corollary \ref{cor:close}}
+ Let $C_1$ be the constant $C$ in Theorem~\ref{thm:close}, let $\Lambda=\ln(em)\ge1$, and let $c_0\le\eps_0$ be so small that $C_1\sqrt{c_0}\le\frac\kappa2$. Let $0<\eps\le c_0$ and $d(V)\ge1-\eps$. So $L(V)\le(1+C_1)\Lambda^{C_1\sqrt\eps}$.
+ 

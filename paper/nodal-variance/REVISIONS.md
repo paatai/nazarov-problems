@@ -82,3 +82,91 @@ Both audits (`AUDIT_paper_1.md`, `AUDIT_paper_2.md`) returned PASS WITH MINOR RE
 
 ## Author line (owner's instruction, 2026-12-06)
 - The author line (`\author`) and the PDF author metadata now read exactly "Curated by Paata Ivanisvili" (no affiliation, address or e-mail); citations of the project's companion papers use the same form. Earlier mentions of the author in this file describe the state at that time. No mathematics or other text changed.
+
+## Version 1.1 (02:58 PT, 22 December 2026): better bounds for the variance are known; the paper stays FINAL
+
+Reason: order of the coordinator of 22 December 2026, 02:46 PT; part (3); commit 3d228e3a (N096, N225, N088); `targets/nodal-variance-lower/AUDIT.md`, `targets/nodal-variance-cubic/`, `targets/nodal-small-components-clt/AUDIT.md`, `targets/level-count-clt/AUDIT.md`; sheets N096, N088, N225.
+
+1. Version line on the first page.
+   - Old: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`
+   - New: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Version 1.1, 22 December 2026}`
+2. Abstract, after the sentence on the earlier bound.
+   - Old: `the conjectured order of growth is $n^2$. The proof adapts`
+   - New: `the conjectured order of growth is $n^2$. (Since then the bounds $cn\le\Var N(f_n)\le Cn^3$ have been proved; see the note at the end of the introduction.) The proof adapts`
+3. End of the introduction, dated note.
+   - Old: `a central limit theorem with volume-order normalization holds \cite{BMM24}.`
+   - New: `a central limit theorem with volume-order normalization holds \cite{BMM24}.
+
+\emph{Note added in version~1.1 (December 2026).} Theorem~\ref{thm:main} is no longer the best bound. There are absolute constants $c,C>0$ with
+\[
+c\,n\le\Var N(f_n)\le C\,n^3
+\]
+for all large $n$ \cite{N096}. The upper bound is not obtained from the identity of Theorem~\ref{thm:identity}: the components are sorted by their diameter, and the number of components of each size is expanded in Wiener chaoses. The order of growth of $\Var N(f_n)$ is still open. Let $\rho>2j$ be fixed, where $j=2.404\ldots$ is the first positive zero of $J_0$. The number of components of diameter at most $\rho/n$ has the variance $\beta_\rho n^2\log n+O(n^2)$ with a constant $\beta_\rho\ge0$; that $\beta_\rho>0$ is not proved \cite{N088}. For the random plane wave $F$ with covariance $J_0(|x-y|)$ let $\nu(\ell)$ be the mean number of components of $\{F=\ell\}$ per unit area. The variance of their number in the disc of radius $R$ is $(\frac83\ell^2\nu'(\ell)^2+o(1))R^3$ for $\ell\ne0$, and $o(R^3)$ for $\ell=0$ \cite{N225}.`
+4. Bibliography, three new entries.
+   - Old: `\bibitem[NS09]{NS09}`
+   - New: `\bibitem[N088]{N088} Curated by Paata Ivanisvili, \emph{Variance $\sim bn^2$ and Gaussian fluctuations of $N(f_n)$ (Bogomolny--Schmit)}, problem sheet N088 (with proof) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+
+\bibitem[N096]{N096} Curated by Paata Ivanisvili, \emph{Order of growth of $\operatorname{Var}N(f_n)$ (Bogomolny--Schmit: $n^{2\pm\epsilon}$)}, problem sheet N096 (with proof) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+
+\bibitem[N225]{N225} Curated by Paata Ivanisvili, \emph{Large components and component-count variance for random nodal sets (Sodin's lecture notes)}, problem sheet N225 (with proof) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+
+\bibitem[NS09]{NS09}`
+5. Acknowledgments: standard acknowledgment sentence, `The proofs in this paper were generated using Grok Bot using Grok Build.`
+
+No theorem, proof or number of a statement changed.
+
+md5: `main.tex` bebd962b747e781df1e52e75c535dc34, `main.pdf` 0b348b955ac5de83936ed05eb2bc451a. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Version 1.2 (03:01 PT, 22 December 2026): the bound for the variance is now C n^{5/2}; the paper stays FINAL
+
+Reason: order of the coordinator of 22 December 2026, 02:46 PT, part (3); record of N096, N225, N088, N094 of 02:59 PT; `targets/nodal-variance-cubic/AUDIT.md`; sheets N096 and N225.
+
+1. Version line on the first page.
+   - Old: `\date{Version 1.1, 22 December 2026}`
+   - New: `\date{Version 1.2, 22 December 2026}`
+2. Abstract, sentence in brackets.
+   - Old: `(Since then the bounds $cn\le\Var N(f_n)\le Cn^3$ have been proved;`
+   - New: `(Since then the bounds $cn\le\Var N(f_n)\le Cn^{5/2}$ have been proved;`
+3. Section 1.4, sentence on what is needed to go further.
+   - Old: `To go further one has to exploit cancellations in this kernel, i.e.\ decorrelation of pivotal events.`
+   - New: `To go further in this way one has to exploit cancellations in this kernel, i.e.\ decorrelation of pivotal events; for a different way see the note at the end of this introduction.`
+4. End of the introduction, dated note, first part.
+   - Old: `\emph{Note added in version~1.1 (December 2026).} Theorem~\ref{thm:main} is no longer the best bound. There are absolute constants $c,C>0$ with
+\[
+c\,n\le\Var N(f_n)\le C\,n^3
+\]`
+   - New: `\emph{Note added in versions~1.1 and~1.2 (December 2026).} Theorem~\ref{thm:main} is no longer the best bound. There are absolute constants $c,C>0$ with
+\[
+c\,n\le\Var N(f_n)\le C\,n^{5/2}
+\]`
+5. End of the introduction, dated note, last sentence.
+   - Old: `is $(\frac83\ell^2\nu'(\ell)^2+o(1))R^3$ for $\ell\ne0$, and $o(R^3)$ for $\ell=0$ \cite{N225}.`
+   - New: `is $(\frac83\ell^2\nu'(\ell)^2+o(1))R^3$ for $\ell\ne0$; for $\ell=0$ it lies between $c\,R$ and $C\,R^{5/2}$ for large $R$ \cite{N225}.`
+6. Acknowledgments: standard acknowledgment sentence, `The proofs in this paper were generated using Grok Bot using Grok Build.`
+
+No theorem, proof or number of a statement changed.
+
+md5: `main.tex` 3bb24b490b36561b43647940294417b3, `main.pdf` 27b683b71d45cf709f4c99bcfcda3ed3. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Version 1.3 (03:05 PT, 22 December 2026): two more facts recorded today; the paper stays FINAL
+
+Reason: order of the coordinator of 22 December 2026, 02:46 PT, part (3); sheet N088 (proposition of 03:02 PT) and sheet N225 (Theorem B); `targets/nodal-small-components-clt/AUDIT.md`, `targets/nodal-variance-lower/AUDIT.md`, part F.
+
+1. Version line on the first page.
+   - Old: `\date{Version 1.2, 22 December 2026}`
+   - New: `\date{Version 1.3, 22 December 2026}`
+2. Section 1.4, sentence on fields with integrable correlations.
+   - Old: `with an explicit constant $\sigma^2\ge0$ \cite[Theorem~3]{BMM25}; its positivity is known only for a restricted class of fields.`
+   - New: `with an explicit constant $\sigma^2\ge0$ \cite[Theorem~3]{BMM25}; its positivity was known only for a restricted class of fields when this paper was written, and is now proved for every field in that theorem \cite{N225}.`
+3. End of the introduction, dated note, heading.
+   - Old: `\emph{Note added in versions~1.1 and~1.2 (December 2026).}`
+   - New: `\emph{Note added in versions~1.1--1.3 (December 2026).}`
+4. End of the introduction, dated note, sentence on the components of bounded size.
+   - Old: `has the variance $\beta_\rho n^2\log n+O(n^2)$ with a constant $\beta_\rho\ge0$; that $\beta_\rho>0$ is not proved \cite{N088}.`
+   - New: `has the variance $\beta_\rho n^2\log n+O(n^2)$ with a constant $\beta_\rho\ge0$, which is positive at least for $\rho$ close to $2j$ \cite{N088}.`
+5. Acknowledgments: standard acknowledgment sentence, `The proofs in this paper were generated using Grok Bot using Grok Build.`
+
+No theorem, proof or number of a statement changed.
+
+md5: `main.tex` 4b78bd4559cfcafc077dfe28e0d2cab9, `main.pdf` 18c99ad46f09b9fbfda985a3cdfc29ee. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.

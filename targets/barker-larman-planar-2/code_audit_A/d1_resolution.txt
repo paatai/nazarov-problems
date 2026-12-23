@@ -1,0 +1,22 @@
+Curated by Paata Ivanisvili
+--- resolution: 24 panels x 26 nodes
+delta=1.000e-01 kappa=1.9967e-01 type -1 D=5.0e+00 gap=10 w=2.0e-01
+start   zeta_X=2.20e-02  sup|E'|=1.010e-21  osc(E)/2=1.608e-22
+place 1 pass 1  zeta_b=6.01e-03  sup|bhat'|=1.84e-19  sup|nu|=1.11e-13  -> next window: sup|E'|=3.757e-23  osc(E)/2=4.471e-24  factor=2.78e-02  factor/zeta_b=4.62e+00
+place 2 pass 1  zeta_b=8.17e-04  sup|bhat'|=3.81e-20  sup|nu|=1.27e-12  -> next window: sup|E'|=2.242e-25  osc(E)/2=1.990e-26  factor=4.45e-03  factor/zeta_b=5.45e+00
+place 3 pass 1  zeta_b=1.11e-04  sup|bhat'|=1.36e-21  sup|nu|=1.95e-12  -> next window: sup|E'|=8.719e-28  osc(E)/2=1.692e-29  factor=8.50e-04  factor/zeta_b=7.67e+00
+place 4 pass 1  zeta_b=1.51e-05  sup|bhat'|=7.40e-24  sup|nu|=5.67e-13  -> next window: sup|E'|=5.214e-28  osc(E)/2=2.095e-31  factor=1.24e-02  factor/zeta_b=8.22e+02
+--- resolution: 60 panels x 30 nodes
+delta=1.000e-01 kappa=1.9967e-01 type -1 D=5.0e+00 gap=10 w=2.0e-01
+start   zeta_X=2.20e-02  sup|E'|=1.010e-21  osc(E)/2=1.608e-22
+place 1 pass 1  zeta_b=6.01e-03  sup|bhat'|=1.84e-19  sup|nu|=1.11e-13  -> next window: sup|E'|=3.758e-23  osc(E)/2=4.471e-24  factor=2.78e-02  factor/zeta_b=4.62e+00
+place 2 pass 1  zeta_b=8.17e-04  sup|bhat'|=3.81e-20  sup|nu|=1.27e-12  -> next window: sup|E'|=2.245e-25  osc(E)/2=1.990e-26  factor=4.45e-03  factor/zeta_b=5.45e+00
+place 3 pass 1  zeta_b=1.11e-04  sup|bhat'|=1.36e-21  sup|nu|=1.95e-12  -> next window: sup|E'|=8.218e-28  osc(E)/2=1.679e-29  factor=8.44e-04  factor/zeta_b=7.61e+00
+place 4 pass 1  zeta_b=1.51e-05  sup|bhat'|=7.39e-24  sup|nu|=5.66e-13  -> next window: sup|E'|=7.772e-31  osc(E)/2=8.520e-33  factor=5.07e-04  factor/zeta_b=3.37e+01
+--- resolution: 120 panels x 30 nodes
+delta=1.000e-01 kappa=1.9967e-01 type -1 D=5.0e+00 gap=10 w=2.0e-01
+start   zeta_X=2.20e-02  sup|E'|=1.010e-21  osc(E)/2=1.608e-22
+place 1 pass 1  zeta_b=6.01e-03  sup|bhat'|=1.84e-19  sup|nu|=1.11e-13  -> next window: sup|E'|=3.758e-23  osc(E)/2=4.471e-24  factor=2.78e-02  factor/zeta_b=4.62e+00
+place 2 pass 1  zeta_b=8.17e-04  sup|bhat'|=3.81e-20  sup|nu|=1.27e-12  -> next window: sup|E'|=2.245e-25  osc(E)/2=1.990e-26  factor=4.45e-03  factor/zeta_b=5.45e+00
+place 3 pass 1  zeta_b=1.11e-04  sup|bhat'|=1.36e-21  sup|nu|=1.95e-12  -> next window: sup|E'|=8.229e-28  osc(E)/2=1.679e-29  factor=8.44e-04  factor/zeta_b=7.61e+00
+place 4 pass 1  zeta_b=1.51e-05  sup|bhat'|=7.39e-24  sup|nu|=5.66e-13  -> next window: sup|E'|=7.775e-31  osc(E)/2=8.517e-33  factor=5.07e-04  factor/zeta_b=3.37e+01

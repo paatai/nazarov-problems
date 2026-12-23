@@ -1,0 +1,119 @@
+--- a/main.tex
++++ b/main.tex
+@@ -65,7 +65,7 @@
+ \[
+ C(\mu)=\sup\Bigl\{\int_\D(d\mu f,f):\ f\in H^2(H),\ \|f\|\le1\Bigr\}\in[0,\infty],\qquad \Int(\mu)=\sup_I\frac{\|\mu(Q_I)\|}{|I|}.
+ \]
+-So $\mu$ gives an embedding of $H^2(H)$ if and only if $C(\mu)<\infty$. Nazarov, Treil and Volberg \cite{NTV} showed that Carleson's theorem does not hold for infinite dimensional $H$, and they asked \cite[Section~4, question~4]{NTV}:
++So $\mu$ gives an embedding of $H^2(H)$ if and only if $C(\mu)<\infty$. Nazarov, Treil and Volberg \cite{NTV} showed that the analogue of Carleson's theorem for averages over dyadic arcs does not hold for infinite dimensional $H$; for $H^2(H)$ this was shown in \cite{NPTV}, see Section~\ref{ss:known}. In \cite[Section~4, question~4]{NTV} the following question is asked:
+ \begin{quote}
+ How can one characterize measures, which provide an embedding for analytic vector valued functions only?
+ \end{quote}
+@@ -74,7 +74,7 @@
+ \begin{equation}\label{eq:known}
+ c\,\Int(\mu)\le C(\mu)\le C\log^2(d+1)\,\Int(\mu),
+ \end{equation}
+-and the power of the logarithm is best possible \cite{NTV,Ka,Go,NPTV}; see Section~\ref{ss:known}. The first inequality is the test on the functions $x/(1-\bar\lambda z)$, $x\in\C^d$, $\lambda\in\D$. We say that a test, or a condition on $\mu$, \emph{loses} a factor $L$ if it determines $C(\mu)$ only up to the factor $L$. So the box condition, which is the test on the reproducing kernels, loses a factor $\log^2d$, and no less. A test with a loss that does not depend on $d$ would answer the question. We ask what natural tests and natural conditions can achieve.
++and the power of the logarithm is best possible \cite{NTV,Ka,Go,NPTV}; see Section~\ref{ss:known}. The first inequality is the test on the functions $x/(1-\bar\lambda z)$, $x\in\C^d$, $\lambda\in\D$. We say that a test, or a condition on $\mu$, \emph{loses} a factor $L$ if it determines $C(\mu)$ only up to the factor $L$. So the box condition, which is the test on the reproducing kernels, loses a factor $\log^2d$, and no less. A condition on $\mu$ that is substantially simpler than the inequality $C(\mu)<\infty$ itself, and that has a loss independent of $d$, would answer the question. We ask what natural tests and natural conditions can achieve.
+ 
+ \subsection{Results}
+ In the whole paper $c$ and $C$ are absolute positive constants, which may change from line to line, and $c_\eps>0$ depends only on $\eps$.
+@@ -87,7 +87,7 @@
+ where $F$ runs over all analytic functions $F:\D\to H$ with $|F(z)|\le1$ for all $z$. It is enough to take those $F$ for which $|F|=1$ almost everywhere on $\T$.
+ \end{theorem}
+ 
+-This is an elementary consequence of the scalar theorem; we state it because it shows which class of test functions is large enough. If one takes only constant functions $F$, one gets $\Int(\mu)$. The next theorem says that between these two classes there is little room. Functions in $L^2(\T;\C^d)$ are extended to $\D$ by the Poisson integral.
++This is an elementary consequence of the scalar theorem. It does not answer the question, because the class of these test functions is not essentially smaller than the unit ball of $H^2(H)$. We state it because it shows which class of test functions is large enough. If one takes only constant functions $F$, one gets $\Int(\mu)$. The next theorem says that between these two classes there is little room. Functions in $L^2(\T;\C^d)$ are extended to $\D$ by the Poisson integral.
+ 
+ \begin{theorem}\label{thm:small}
+ For every $\eps\in(0,1)$ there is $c_\eps>0$ such that the following holds for every integer $d\ge2$. Let $T$ be a subset of the unit ball of $L^2(\T;\C^d)$ that is covered by at most $\exp(\exp(d^{1-\eps}))$ balls of radius $1/d$ in the metric
+@@ -135,7 +135,7 @@
+ \begin{equation}\label{eq:adj}
+ (J_\mu^*g)(\zeta)=\int_\D\frac{d\mu(z)g(z)}{1-\bar z\zeta},\qquad (J_\mu^*g,f)=\int(d\mu\,g,f)\quad(f\text{ a polynomial}).
+ \end{equation}
+-Let $A(\mu)$ be the least constant $A\in[0,\infty]$ such that
++We put $\|J_\mu^*g\|=\infty$ if the function \eqref{eq:adj} does not belong to $H^2(\C^d)$. Let $A(\mu)$ be the least constant $A\in[0,\infty]$ such that
+ \[
+ \|J_\mu^*(\one_{Q_I}x)\|^2\le A\,(\mu(Q_I)x,x)\qquad\text{for all arcs $I$ and all }x\in\C^d.
+ \]
+@@ -164,17 +164,17 @@
+ \subsection{What was known}\label{ss:known}
+ \emph{The estimate \eqref{eq:known}.} For averages over dyadic arcs in place of the values $f(z)$ the upper bound was proved by Nazarov, Treil and Volberg \cite{NTV} and by Katz \cite{Ka}. The proof in \cite{NTV} carries over to $H^2$; for the convenience of the reader we give it in Appendix~\ref{s:app}. In \cite{NTV} it was also shown that some dependence on $d$ is necessary, and the sharp order $\log^2d$ was found by Goldberg \cite{Go} and by Nazarov, Pisier, Treil and Volberg \cite{NPTV}; the latter paper treats Poisson extensions, see \cite[Proposition~1.2]{Ry2}. (There the square root of our $C(\mu)$ is considered.) Theorem~\ref{thm:sym}(b) contains another proof of the sharpness.
+ 
+-\emph{The examples.} Our measures are modelled on the example in \cite{Go}, which goes back to \cite{NTV}. There one has the rank one weights $|I|\,\varphi_I\varphi_I^*$, $\varphi_I=\sum_{j=0}^i\frac1{i+1-j}r_j(I)e_j$, for the dyadic arcs with $|I|=2^{-i}$, $i\le n$, where $r_j$ are the Rademacher functions and $e_0,\dots,e_n$ is a basis; the box condition follows from the boundedness of Hilbert's matrix. In Theorem~\ref{thm:sym}(b) the Rademacher functions are replaced by lacunary monomials. In the proofs of Theorems~\ref{thm:small} and~\ref{thm:N} the vectors $e_j$ are replaced as well, by random vectors that depend on the arc.
++\emph{The examples.} Our measures are modelled on the example in \cite{Go}, which goes back to \cite{NTV}. There one has the rank one weights $|I|\,\varphi_I\varphi_I^*$, $\varphi_I=\sum_{j=0}^i\frac1{i+1-j}r_j(I)e_j$, for the dyadic arcs with $|I|=2^{-i}$, $i\le n$, where $r_j$ are the Rademacher functions and $e_0,\dots,e_n$ is a basis; the box condition follows from the boundedness of Hilbert's matrix. In Theorem~\ref{thm:sym}(b) the Rademacher functions are replaced by lacunary monomials. Rydhe \cite[Theorem~1.3 and Section~4]{Ry2} did this before us, when he transferred the example of \cite{NTV} to $H^2$. His explicit measure has a density $\phi\phi^*$ of rank one with respect to the area measure with the weight $1-|z|^2$, where the analytic function $\phi$ is built from multiples of the vectors $\sum_{l<j}\frac1{j-l}\,\zeta_I^{2^l}e_l$, one for each dyadic arc $I$ with the centre $\zeta_I$ and $|I|=2^{-j}$; it shows that the box condition loses at least a factor of order $\log d$ on $H^2$. In the proofs of Theorems~\ref{thm:small} and~\ref{thm:N} the vectors $e_j$ are replaced as well, by random vectors that depend on the arc.
+ 
+ \emph{Criteria with an auxiliary function.} Treil \cite{Tr} observed that embedding operators of this kind are in essence vectorial Hankel operators. With the theorem of Page \cite{Pa}, by which such an operator is bounded if and only if it has a bounded symbol, one obtains criteria that hold in every dimension and ask for the existence of a bounded analytic operator function. Rydhe \cite{Ry1} calls such descriptions ``of an abstract nature''. They are not conditions on $\mu$ that can be tested, and we do not discuss them here.
+ 
+ \emph{Test functions.} We did not find Theorem~\ref{thm:suff} in print. For positive dyadic operators with values in Banach lattices the analogous condition, in which one tests with all functions bounded by $1$ and not only with constants, is studied by H\"anninen \cite{Ha}, who extends a result of Scurry quoted there. For another embedding, of $H^t$ into $\ell^t(H^2)$, an unrefereed preprint \cite{Ma} shows that outer functions built from finitely many Poisson kernels suffice as test functions, and that no fixed number of kernels does. We know of no earlier result like Theorems~\ref{thm:small} and~\ref{thm:N}, in which the size of the family of test functions is compared with the dimension.
+ 
+-\emph{Analytic and antianalytic functions.} By complex conjugation $C(\ovl\mu)$ is the best constant of the embedding of the antianalytic functions. Whether the embeddings of analytic and of antianalytic functions are equivalent was asked in \cite{NTV,NPTV}, and Rydhe \cite[Corollary~1.11]{Ry1} answered this in the negative, with the help of examples of Davidson and Paulsen \cite{DP}. This is part~(d) of Theorem~\ref{thm:sym}. New are the order $\log^2d$, the explicit measure, and the consequence~(c) for conditions on $\mu$.
++\emph{Analytic and antianalytic functions.} By complex conjugation $C(\ovl\mu)$ is the best constant of the embedding of the antianalytic functions. Nazarov, Treil and Volberg suspected that the embedding of the analytic functions can be bounded when that of the antianalytic functions is not, and they asked for an example \cite[Section~4, question~3]{NTV}; according to \cite{Ry1} the question is repeated in \cite{NPTV}. Rydhe \cite[Corollary~1.11]{Ry1} proved that such measures exist, with the help of results of Davidson and Paulsen \cite{DP}. This is part~(d) of Theorem~\ref{thm:sym}. The order $\log^2d$ in part~(b) is not stated there, but it can also be obtained from his proof, if one uses in it Hilbert's matrix and lacunary exponents. The consequence~(c) for conditions on $\mu$ is new as far as we know.
+ 
+ \emph{Adjoint tests.} Blasco and Pott \cite[Theorem~2.4]{BP} proved that the square of the norm of an operator-valued dyadic paraproduct is comparable to a multiplier norm of its sweep plus the square of a strong $\mathrm{BMO}$ norm. Together with \cite{NTV,Ka} this gives a dyadic analogue of the upper bound in Theorem~\ref{thm:adj}. For $H^2$ this bound is new as far as we know.
+ 
+-\emph{The bidisc.} For separately harmonic functions the measures were characterized by Chang \cite{Ch} by a condition on open sets, and the condition on rectangles is not sufficient, by an example of Carleson \cite{Ca}. Chalmoukis and Dayan \cite{CD} showed that the condition on rectangles is not sufficient for $H^2(\D^2)$ either, by symmetrization with respect to $w\mapsto\bar w$, and they write that ``a complete characterization of Carleson measures for the holomorphic Hardy spaces in higher dimensions has yet to emerge''. According to an unrefereed preprint of Limani, Perfekt and Rydhe \cite{LPR} the condition on open sets is not necessary for $H^2(\D^2)$. The measure in Theorem~\ref{thm:bidisc} is built on a binary tree whose vertices are numbered in two depth-first orders; this device is from \cite{LPR}. By Lemma~\ref{lem:sqrt2}, the qualitative part of Theorem~\ref{thm:bidisc} is a short consequence of the result in \cite{CD}.
++\emph{The bidisc.} For separately harmonic functions the measures were characterized by Chang \cite{Ch} by a condition on open sets, and the condition on rectangles is not sufficient, by an example of Carleson \cite{Ca}. Pott and Sadosky observed that the result of \cite{NTV} for infinite dimensional $H$ can be deduced from this example, see \cite[Section~1]{Ry2}. Chalmoukis and Dayan \cite{CD} showed that the condition on rectangles is not sufficient for $H^2(\D^2)$ either, by symmetrization with respect to $w\mapsto\bar w$, and they write that ``a complete characterization of Carleson measures for the holomorphic Hardy spaces in higher dimensions has yet to emerge''. According to an unrefereed preprint of Limani, Perfekt and Rydhe \cite{LPR} the condition on open sets is not necessary for $H^2(\D^2)$. The main part of the construction for Theorem~\ref{thm:bidisc} is taken from \cite[Section~4.1]{LPR}, up to the choice of the parameters: a binary tree whose vertices are numbered in two depth-first orders, and a condition on binary digits at every vertex. The estimate for rectangles and the estimate for the area of the union are \cite[Lemma~4.1]{LPR}; we include the short proofs. The passage to $H^2(\D^2)$ by symmetrization is from \cite{CD}. What we add is Lemma~\ref{lem:sqrt2}, which leads from the condition on rectangles to the test of the adjoint operator. With this lemma the qualitative part of Theorem~\ref{thm:bidisc} follows already from the result in \cite{CD}.
+ 
+ \subsection{Ideas of the proofs}
+ \emph{Theorem~\ref{thm:suff}.} Every $f\in H^2(H)$ is a product $f=hF$ of a scalar outer function $h$ with $|h|=|f|$ on $\T$ and a function $F$ bounded by $1$. So $\int(d\mu f,f)=\int|h|^2(d\mu F,F)$, and one can apply Carleson's theorem to the scalar measure $(d\mu F,F)$.
+@@ -193,12 +193,12 @@
+ The question of \cite{NTV} asks for a condition on $\mu$, and we do not give one. The results say that such a condition, with constants independent of $\dim H$, can be neither symmetric in the sense of Theorem~\ref{thm:sym}, nor a test on a small family of functions that is fixed in advance, nor the test of the adjoint operator on boxes. Tests on functions that depend on $\mu$ are not excluded. Already for the Carleson measures of $H^2(\D^2)$ no characterization is known.
+ 
+ \subsection{Organization}
+-Section~\ref{s:prel} contains conventions and standard facts. Theorem~\ref{thm:suff} is proved in Section~\ref{s:suff}. The random measure is constructed in Section~\ref{s:random}, and Theorems~\ref{thm:small}, \ref{thm:N} and Corollary~\ref{cor:examples} are proved in Section~\ref{s:small}. Sections~\ref{s:sym}, \ref{s:adj} and~\ref{s:bidisc} contain the proofs of Theorems~\ref{thm:sym}, \ref{thm:adj} and~\ref{thm:bidisc}.
++Section~\ref{s:prel} contains conventions and standard facts. Theorem~\ref{thm:suff} is proved in Section~\ref{s:suff}. The random measure is constructed in Section~\ref{s:random}, and Theorems~\ref{thm:small}, \ref{thm:N} and Corollary~\ref{cor:examples} are proved in Section~\ref{s:small}. Sections~\ref{s:sym}, \ref{s:adj} and~\ref{s:bidisc} contain the proofs of Theorems~\ref{thm:sym}, \ref{thm:adj} and~\ref{thm:bidisc}. Appendix~\ref{s:app} contains a proof of the known upper bound in \eqref{eq:known}, which is used for Theorems~\ref{thm:N} and~\ref{thm:adj}.
+ 
+ \section{Conventions and standard facts}\label{s:prel}
+ 
+ \subsection{Conventions}\label{ss:conv}
+-Let $\mu$ be an operator measure. For fixed $x$, $(\mu(\cdot)x,x)$ is a finite positive measure of total mass at most $\|\mu(\D)\||x|^2$. For polynomials $f=\sum z^jx_j$, $g=\sum z^ky_k$ with coefficients in $H$ let $(d\mu f,g)=\sum_{j,k}z^j\bar z^kd(\mu x_j,y_k)$. To see that $(d\mu f,f)$ is a positive measure we compress $\mu$ to the span $H_0$ of the coefficients of $f$. The compression is a matrix measure; it has the form $N\,d\tau$, where $\tau$ is its trace and $N\ge0$ a density, and $(d\mu f,f)=(Nf,f)\,d\tau$. For a compact set $K\subset\D$ the function $f\mapsto(\int_K(d\mu f,f))^{1/2}$ is a seminorm on the polynomials, and for $f=z^jx$ it is at most $\|\mu(\D)\|^{1/2}|x|\max_K|z|^j$. So for an analytic function $f:\D\to H$ with the Taylor polynomials $f_n$ the measures $(d\mu f_n,f_n)$ converge on every compact set in total variation; the limit is a positive measure on $\D$, which we denote by $(d\mu f,f)$. If $h$ is a scalar analytic function, then
++Let $\mu$ be an operator measure. For fixed $x$, $(\mu(\cdot)x,x)$ is a finite positive measure of total mass at most $\|\mu(\D)\||x|^2$. For polynomials $f=\sum z^jx_j$, $g=\sum z^ky_k$ with coefficients in $H$ let $(d\mu f,g)=\sum_{j,k}z^j\bar z^kd(\mu x_j,y_k)$. To see that $(d\mu f,f)$ is a positive measure we compress $\mu$ to the span $H_0$ of the coefficients of $f$. The compression is a matrix measure; it has the form $N\,d\tau$, where $\tau$ is its trace and $N\ge0$ a density, and $(d\mu f,f)=(Nf,f)\,d\tau$. For a compact set $K\subset\D$ the function $f\mapsto(\int_K(d\mu f,f))^{1/2}$ is a seminorm on the polynomials, and for $f=z^jx$ it is at most $\|\mu(\D)\|^{1/2}|x|\max_K|z|^j$. So for an analytic function $f:\D\to H$ with the Taylor polynomials $f_n$ the measures $(d\mu f_n,f_n)$ converge on every compact set in total variation; the limit is a positive measure on $\D$, which we denote by $(d\mu f,f)$. Since $\|f_n\|\le\|f\|$ for $f\in H^2(H)$, it is enough to take polynomials $f$ in the definition of $C(\mu)$. If $h$ is a scalar analytic function, then
+ \begin{equation}\label{eq:hF}
+ (d\mu\,hF,hF)=|h|^2(d\mu F,F)
+ \end{equation}
+@@ -406,7 +406,7 @@
+ So $\mu/C_2^2$ satisfies the first claim, and $C(\mu/C_2^2)\ge c\log^2n\ge c_\eps\log^2d$, because $\log n\ge\frac\eps{16}\log d$ for large $d$.\qed
+ 
+ \subsection{Proof of Theorem~\ref{thm:N}}
+-For $d<d_0(\eps)$ the measure $ee^*\delta_0$ has the stated property, because $|\Theta(0)g(0)|\le\|g\|$. Let $d\ge d_0(\eps)$, and choose $\cT_0\subset\cT$ in the same way as $T_0$ above. Let $\cN$ be a set of at most $5^{2N}$ unit vectors of $\C^N$ such that every unit vector has distance at most $\frac12$ from $\cN$. Let $\cF$ be the set of all functions $\Theta x$, $\Theta\in\cT_0$, $x\in\cN$. For large $d$ it has at most $5^{2d}\exp(\exp(d^{1-\eps}))\le\exp(2\exp(d^{1-\eps}))$ elements. Let $\mu$ be the measure of Proposition~\ref{prop:main} for $\cF$. For $\Theta\in\cT$ let $\Theta^*\mu\Theta$ be the matrix measure on $\D$ with $((\Theta^*\mu\Theta)(E)x,x)=\int_E(d\mu\,\Theta x,\Theta x)$, $x\in\C^N$. If $B\ge0$ is an $N\times N$ matrix, then $\|B\|\le4\max_{x\in\cN}(Bx,x)$, because $\|B\|^{1/2}\le\max_{x\in\cN}|B^{1/2}x|+\frac12\|B\|^{1/2}$. So (i) gives $\Int(\Theta^*\mu\Theta)\le C$ for $\Theta\in\cT_0$. If $\Theta\in\cT$ and $\Theta'\in\cT_0$ satisfy $\|\Theta-\Theta'\|\le2/d$ on $\{|z|\le1-e^{-d}\}$, then for every arc $I$ and every unit vector $x$, by (iii),
++For $d<d_0(\eps)$ the measure $ee^*\delta_0$ has the stated property, because $|\Theta(0)g(0)|\le\|g\|$. Let $d\ge d_0(\eps)$, and choose $\cT_0\subset\cT$ in the same way as $T_0$ above. Let $\cN$ be a set of at most $5^{2N}$ unit vectors of $\C^N$ such that every unit vector has distance at most $\frac12$ from $\cN$. Let $\cF$ be the set of all functions $\Theta x$, $\Theta\in\cT_0$, $x\in\cN$. If $d_0(\eps)$ is chosen large enough, it has at most $5^{2d}\exp(\exp(d^{1-\eps}))\le\exp(2\exp(d^{1-\eps}))$ elements. Let $\mu$ be the measure of Proposition~\ref{prop:main} for $\cF$. For $\Theta\in\cT$ let $\Theta^*\mu\Theta$ be the matrix measure on $\D$ with $((\Theta^*\mu\Theta)(E)x,x)=\int_E(d\mu\,\Theta x,\Theta x)$, $x\in\C^N$. If $B\ge0$ is an $N\times N$ matrix, then $\|B\|\le4\max_{x\in\cN}(Bx,x)$, because $\|B\|^{1/2}\le\max_{x\in\cN}|B^{1/2}x|+\frac12\|B\|^{1/2}$. So (i) gives $\Int(\Theta^*\mu\Theta)\le C$ for $\Theta\in\cT_0$. If $\Theta\in\cT$ and $\Theta'\in\cT_0$ satisfy $\|\Theta-\Theta'\|\le2/d$ on $\{|z|\le1-e^{-d}\}$, then for every arc $I$ and every unit vector $x$, by (iii),
+ \[
+ \Bigl(\int_{Q_I}(d\mu\,\Theta x,\Theta x)\Bigr)^{1/2}\le\Bigl(\int_{Q_I}(d\mu\,\Theta'x,\Theta'x)\Bigr)^{1/2}+\frac2d\,(10n|I|)^{1/2}\le C|I|^{1/2}.
+ \]
+@@ -431,7 +431,7 @@
+ \end{proof}
+ 
+ \begin{remark}\label{rem:kernels}
+-Let $k_\lambda^\circ=(1-|\lambda|^2)^{1/2}(1-\bar\lambda z)^{-1}$. For large $d$ the set of the functions $k^\circ_\lambda x$, $\lambda\in\D$, $|x|=1$, is covered by $\exp(Cd^2)$ balls of radius $1/d$ in the metric \eqref{eq:metric}. Indeed, let $r=1-e^{-d}$. If $1-|\lambda|\le e^{-4d}$, then $|k^\circ_\lambda|\le(2e^{-4d})^{1/2}e^d\le\frac1{2d}$ for $|z|\le r$. For $|\lambda|\le1-e^{-4d}$ the function $k^\circ_\lambda(z)$ of $\lambda$ has a Lipschitz constant at most $e^{Cd}$. So $e^{Cd}$ points $\lambda$ and $(Cd)^{2d}$ vectors $x$ suffice.
++Let $k_\lambda^\circ=(1-|\lambda|^2)^{1/2}(1-\bar\lambda z)^{-1}$. For large $d$ the set of the functions $k^\circ_\lambda x$, $\lambda\in\D$, $|x|=1$, is covered by $\exp(Cd^2)$ balls of radius $1/d$ in the metric \eqref{eq:metric}. Indeed, let $r=1-e^{-d}$. If $1-|\lambda|\le e^{-4d}$, then $|k^\circ_\lambda|\le(2e^{-4d})^{1/2}e^d\le\frac1{2d}$ for $|z|\le r$. For $|\lambda|\le1-e^{-4d}$ the function $k^\circ_\lambda(z)$ of $\lambda$ has a Lipschitz constant at most $e^{Cd}$. Moreover $|k^\circ_\lambda(z)|\le2e^{d/2}$ for $|z|\le r$, because $|1-\bar\lambda z|\ge\max(1-|\lambda|,e^{-d})\ge((1-|\lambda|)e^{-d})^{1/2}$. So $e^{Cd}$ points $\lambda$ and $e^{Cd^2}$ vectors $x$ suffice.
+ \end{remark}
+ 
+ \subsection{Proof of Corollary~\ref{cor:examples}}
+@@ -489,7 +489,7 @@
+ \[
+ \frac{\kappa_0}{36|I|}\le\re\int_{Q_I}\ovl{k(z)}\,(d\mu(z)x,x)=\re\,(J_\mu^*(\one_{Q_I}x),kx)\le(A\kappa_0)^{1/2}|I|^{-1/2},
+ \]
+-since $\|k\|^2=(1-|z_I|^2)^{-1}\le1/|I|$. Hence $\kappa_0\le CA|I|$, and
++by the reproducing property of $k$ for the function $J_\mu^*(\one_{Q_I}x)\in H^2(\C^d)$ and because $\|k\|^2=(1-|z_I|^2)^{-1}\le1/|I|$. Hence $\kappa_0\le CA|I|$, and
+ \begin{equation}\label{eq:iA}
+ \iota\le CA .
+ \end{equation}
+@@ -662,6 +662,8 @@
+ \end{proof}
+ 
+ \subsection{A tree of conditions on binary digits}
++The construction in this subsection and the two estimates \eqref{eq:U} and Lemma~\ref{lem:rect} are those of \cite[Section~4.1 and Lemma~4.1]{LPR}, up to the choice of the parameters. There the condition at a vertex concerns blocks of digits of $x$ and $y$, because the measure is also required to be a Carleson measure for $H^2(\D^2)$; for our purpose one digit of $x$ and one digit of $y$ suffice.
++
+ Let $n\ge1$. Consider the full binary tree of depth $n$; the root has depth $0$, the $2^n$ vertices of depth $n$ are the leaves, and there are $N_0=2^{n+1}-2$ vertices different from the root. We number these vertices by $1,\dots,N_0$ in two ways: $a(\cdot)$ is the depth-first order in which every vertex precedes its descendants and the left subtree precedes the right one; for $b(\cdot)$ the right subtree precedes the left one. So
+ \begin{equation}\label{eq:orders}
+ \begin{aligned}
+@@ -780,7 +782,7 @@
+ E.~Rydhe, \emph{Vectorial Hankel operators, Carleson embeddings, and notions of BMOA}, Geom. Funct. Anal. \textbf{27} (2017), no.~2, 427--451; arXiv:1604.05505 (numbering as in the arXiv version).
+ 
+ \bibitem{Ry2}
+-E.~Rydhe, \emph{Two more counterexamples to the infinite dimensional Carleson embedding theorem}, Int. Math. Res. Not. IMRN \textbf{2018}, no.~24, 7655--7680; arXiv:1608.06728 (numbering as in the arXiv version).
++E.~Rydhe, \emph{Two more counterexamples to the infinite dimensional Carleson embedding theorem}, Int. Math. Res. Not. IMRN \textbf{2018}, no.~24, 7655--7680; corrigendum, ibid., 7776; arXiv:1608.06728 (numbering as in the arXiv version).
+ 
+ \bibitem{Tr}
+ S.~R. Treil, \emph{Hankel operators, embedding theorems and bases of co-invariant subspaces of the multiple shift operator}, Algebra i Analiz \textbf{1} (1989), no.~6, 200--234; English transl., Leningrad Math. J. \textbf{1} (1990), no.~6, 1515--1548.

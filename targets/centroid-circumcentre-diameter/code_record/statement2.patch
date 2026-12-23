@@ -1,0 +1,25 @@
+Curated by Paata Ivanisvili
+Correction of part (e) of code_blind_A/planar.cpp (md5 2c9e97509c2cec595de06dd5f63b8e95); see AUDIT.md, "Third reader".
+Use: cp ../code_blind_A/planar.cpp ../code_blind_A/iv.h . ; patch planar.cpp statement2.patch ; g++ -O2 -o planar planar.cpp ; ./planar
+
+--- code_blind_A/planar.cpp
++++ planar_corrected.cpp
+@@ -44,15 +44,15 @@
+     I vm=-(vp*sn); // hypothesis v_m <= tau |v_e|
+     if((vm-T*e).lo>0) continue; vm.hi=min(vm.hi,up(tau*q.e1)); I vmp=pos(vm);
+     if((I(3)+h*vmp-l*(e+I(4)*c3())).hi<0){n1++; continue;}                       // Minkowski-Radon
+-    double df=deflo(q.e0); int N=720; double dd=2*PI/N, Pos=0, D=-9;
++    int N=q.d<6?720:5760; double dd=2*PI/N, Pos=0, D=-9; bool outside=false;
+     for(int i=0;i<N;i++){ double a=-PI+i*dd, c=a+dd; double sp=0; {double m=max(isin(a).hi,isin(c).hi); if(a<=PI/2&&c>=PI/2) m=1; sp=max(0.0,m);} // sup of sin^+ delta
+       double p=a-q.s1, r=c-q.s0; double cm; {double x=p,y=r; cm=max(icos(x).hi,icos(y).hi); if((x<=0&&y>=0)||(x<=-2*PI&&y>=-2*PI)||(x<=2*PI&&y>=2*PI)) cm=1;} if(cm<=0) continue;
+-      I af=isqrt(sq(e)+sq(vp)*I(up(cm*cm))); double a1=min(1.0,af.hi); double Dd=up((h*vm+I(K)*h*I(0,sp)-b*I(dn(1-a1))-l*I(df)).hi); D=max(D,Dd);
++      I af=isqrt(sq(e)+sq(vp)*I(up(cm*cm))); double a1=min(1.0,af.hi); double df=dn(a1*deflo(dn(q.e0/a1))); /* l*a*def(beta), sin beta=v_e/a */ double Dd=up((h*vm+I(K)*h*I(0,sp)-b*I(dn(1-a1))-l*I(df)).hi); if(Dd>0&&(c>PI/2+1e-9||a<-PI/2-1e-9)) outside=true; D=max(D,Dd);
+       if(Dd>0){double x=up(tau*sp); double A=up(up((1+x*x)*(1.5707963268+x))+x); double Im=up(0.66666666667+up(x*A)); Pos=up(Pos+up(up(Dd*Im)*up(dd)));}}
+     if(D<0){n2++; wd=max(wd,D); continue;}
+     // negative part: y in [b,1]
+     double Neg=1e9; I ch=isqrt(I(1)-sq(e)-sq(vm)), sh=isqrt(sq(e)+sq(vm)); bool good=(h*vmp+l*e-b).hi<0; int M=40; for(int i=0;i<M&&good;i++){ double y0=b.lo+(1-b.lo)*i/M,y1=min(1.0,up(b.lo+(1-b.lo)*(i+1)/M)); double om=(I(y0)*ch-isqrt(I(1)-I(y0)*I(y0))*sh).lo; if(om<=0){good=false;break;} double z=(h*l/I(3)*I(om)*(b-h*vmp*I(0.5)-I(y1)*I(0.25))).lo; Neg=min(Neg,z);}
+-    if(good&&Pos<Neg){n3++; wr=max(wr,Pos/Neg); continue;}
++    if(good&&Pos<Neg&&!outside){n3++; wr=max(wr,Pos/Neg); continue;}
+     if(q.d>12){printf("FAIL v_e=[%g,%g] sigma=[%g,%g] D=%g Pos=%g Neg=%g\n",q.e0,q.e1,q.s0,q.s1,D,Pos,Neg); return false;}
+     double me=0.5*(q.e0+q.e1),ms=0.5*(q.s0+q.s1); if(q.e1-q.e0>q.s1-q.s0){st.push_back({q.e0,me,q.s0,q.s1,q.d+1});st.push_back({me,q.e1,q.s0,q.s1,q.d+1});} else {st.push_back({q.e0,q.e1,q.s0,ms,q.d+1});st.push_back({q.e0,q.e1,ms,q.s1,q.d+1});}}
+   printf("(e) Statement 2, tau=%.2f: boxes by Minkowski-Radon %ld, by D<0 %ld (largest %.2e), by Pos<Neg %ld (largest quotient %.3f)\n",tau,n1,n2,wd,n3,wr); return true;}

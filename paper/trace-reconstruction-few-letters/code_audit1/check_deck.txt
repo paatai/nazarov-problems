@@ -1,0 +1,4 @@
+letters: length 1, agree for k = 0
+pattern of length 2 with 1 vanishing moments: words of length 2 agree for all subwords of length <= 1
+pattern of length 4 with 2 vanishing moments: words of length 8 agree for all subwords of length <= 3
+pattern of length 12 with 4 vanishing moments: words of length 96 agree for all subwords of length <= 7

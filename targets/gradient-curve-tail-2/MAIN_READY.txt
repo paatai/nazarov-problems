@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+
+N064, target gradient-curve-tail-2. Claim: there are absolute c > 0, R_0 with P{l_z > R} <= exp(-c R^{4/3}/(log R)^3) for R >= R_0; hence Lambda(R)/R -> infinity, the step the sheet names as missing. Partial answer: the exact order of Lambda (between R^{4/3-o(1)} and R^{3/2+o(1)}) stays open.
+Status: proved by the constructor, awaiting hostile audit and blind reconstruction.
+Time: Mon Dec 21 09:53:28 PM PST 2026
+md5 constructor_A.md: 9a73ba4e04f2f70a2e96b0846b9bf39b
+md5 blind_statements_A.md: 478c644c76e870a4ec05efbae343f07d

@@ -1,0 +1,9 @@
+# Curated by Paata Ivanisvili
+(1) violations: 0
+(2) lower bound for 1/|lam_k|: True | max dim lam^2/(1+k/n) = 1.000 at n=198 k=0 | E_k^2 lam_k^2 maximal at k=4 for n >= 7
+(3) n=50: max of the logarithm -1747.0
+(3) n=100: max of the logarithm -1648.7
+(3) n=200: max of the logarithm -726.3
+(3) n=1000: max of the logarithm -6159.8
+(3) n=100000: max of the logarithm -1210227.6
+(4) sufficient Q for C = 12: {1000: 420, 10000: 420, 1000000: 420}  (necessary at S = n^(-Q/2): Q >= 32(C+1) = 416)

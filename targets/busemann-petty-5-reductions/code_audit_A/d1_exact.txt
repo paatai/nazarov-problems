@@ -1,0 +1,4 @@
+cube                   identities for h_PiK and for ||.||_K exact for 3 matrices M: True;  psi: [3 I2 - I1, I2] = [['0', '96'], ['0', '320'], ['0', '544']]
+octahedron             identities for h_PiK and for ||.||_K exact for 3 matrices M: True;  psi: [3 I2 - I1, I2] = [['0', '6'], ['0', '20'], ['0', '34']]
+rhombic dodecahedron   identities for h_PiK and for ||.||_K exact for 3 matrices M: True;  psi: [3 I2 - I1, I2] = [['0', '32'], ['0', '320/3'], ['0', '544/3']]
+K0                     identities for h_PiK and for ||.||_K exact for 3 matrices M: True;  psi: [3 I2 - I1, I2] = h_K A_K not constant on the facet normals

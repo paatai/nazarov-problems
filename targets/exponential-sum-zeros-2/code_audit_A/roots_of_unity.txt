@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+n=3: first zeros at [4.233, 7.86, 11.487]; N(R)/R=0.8278 (R=180), limit 0.8270; max (N-(n-1))/r=0.8242 at r=178.36
+n=5: first zeros at [6.949, 12.293, 17.638]; N(R)/R=0.9300 (R=300), limit 0.9355; max (N-(n-1))/r=0.9304 at r=295.57
+n=8: first zeros at [11.285, 19.497, 27.707]; N(R)/R=0.9625 (R=240), limit 0.9745; max (N-(n-1))/r=0.9616 at r=232.94
+n=12: first zeros at [17.153, 29.332, 41.472]; N(R)/R=0.9972 (R=360), limit 0.9886; max (N-(n-1))/r=0.9746 at r=357.06

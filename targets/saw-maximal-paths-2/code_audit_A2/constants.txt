@@ -1,0 +1,5 @@
+Lemma 3.2 holds for q <= 10^-114
+5.3 (blocks with an open 120 x 120 neighbourhood): 81 (14400 q)^(1/25) <= 1/2 for q <= 10^-59
+Lemma 5.5: ranges overlap; largest total >= |z| - 64002; smallest total <= (0.02 + 0.02) K^2 + 2*10^6
+7.2: (1-3e)(lambda-2e) >= lambda-5e; 32 rho n <= e v for rho = e/(1000 K^2), v >= n/K^2
+7.1: 128 pi^(e/25) <= 1/2, i.e. pi_K <= 256^(-25/e)

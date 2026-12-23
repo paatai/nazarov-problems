@@ -1,0 +1,57 @@
+--- a/main.tex
++++ b/main.tex
+@@ -119,6 +119,10 @@
+ \int e^{b|v|^2}\,|f(x,v)-M_\pm(v)|\,dv\longrightarrow0\qquad(x\to\pm\infty).
+ \]
+ \item[(d)] There is a constant $C_f$ such that $\int_I\int f|\log f|\,dv\,dx\le C_f(1+|I|)$ for every interval $I$. The gain and the loss term of $Q(f,f)$ are in $L^\infty(\R;L^1(\R^3))$, and \eqref{eq:B} holds in the sense of distributions on $\R\times\R^3$.
++\item[(e)] There are constants $c_f,C_f'>0$ such that $f(x,v)\ge c_f\,e^{-C_f'|v|^2}$ for all $x\in\R$ and almost every $v$. The total entropy production is the difference of the entropy fluxes of the end states,
++\[
++\int_\R D(f(x,\cdot))\,dx=\int\xi M_-\log M_-\,dv-\int\xi M_+\log M_+\,dv .
++\]
+ \end{enumerate}
+ \end{theorem}
+ 
+@@ -817,7 +821,42 @@
+ \[
+ \int_{\{f<1\}}f\log\frac1f\,dv\le\int|v|^2f\,dv+\int_{\{f<e^{-|v|^2}\}}f\log\frac1f\,dv\le C .
+ \]
+-This completes the proof of Theorem~\ref{thm:structure}. \qed
++
++(e) \emph{The lower bound.} In this part $C,c$ may depend on $f$. We use the representative of $f$ that is continuous in $x$ for almost every $v$. Let $\langle v\rangle=(1+|v|^2)^{1/2}$, and let $C_3$ be such that $\nu(f)(x,v)\le C_3\langle v\rangle$. By \eqref{eq:B} we have for almost every $v$, all $x$ and all $t>0$
++\begin{equation}\label{eq:lowduh}
++f(x,v)\ge e^{-C_3\langle v\rangle t}f(x-t\xi,v)+\int_0^te^{-C_3\langle v\rangle t'}\,Q^+(f,f)(x-t'\xi,v)\,dt' .
++\end{equation}
++As $f>0$ almost everywhere, the first term shows that for almost every $v$ we have $f(x,v)>0$ for all $x$.
++
++\emph{For $\varrho,\delta>0$ there is $\lambda>0$ such that $|\{v:|v|\le\varrho,\ f(x,v)<\lambda\}|\le\delta$ for all $x\in\R$.} Otherwise this fails for points $x_k$ and numbers $\lambda_k\to0$. By (c) a subsequence of $f(x_k,\cdot)$ converges almost everywhere to $f(x,\cdot)$ for some $x\in\R$, to $M_-$ or to $M_+$. The limit vanishes at all points that belong to infinitely many of the exceptional sets, that is, on a set of measure at least $\delta$. This is a contradiction.
++
++Let $|v|\le2$ and $\mathcal S_v=\{(v_*,\sigma):|v_*|\le3,\ |v-v_*|\ge1,\ |\sigma\cdot\frac{v-v_*}g|\le\frac12\}$. The measure of $\mathcal S_v$ is at least an absolute constant $c'>0$, and $|v'|,|v_*'|\le4$ on $\mathcal S_v$. By the Jacobians in the proof of (d) the part of $\mathcal S_v$ on which $f(x,v')<\lambda$ or $f(x,v_*')<\lambda$ has measure at most $32\,|\{w:|w|\le4,\ f(x,w)<\lambda\}|$. For small $\lambda$ this is at most $\frac{c'}2$ for all $x$; then $Q^+(f,f)(x,v)\ge\frac{c'}2\lambda^2$. By \eqref{eq:lowduh} with $t=1$ there is $\alpha_0\in(0,1)$ with $f(x,v)\ge\alpha_0$ for all $x\in\R$ and almost every $v$ with $|v|\le2$.
++
++Suppose now that $f(x,v)\ge\alpha$ for all $x\in\R$ and almost every $v$ with $|v|\le\varrho$, and let $0<\delta\le\frac12$. If $|v|^2\le2(1-\delta)\varrho^2-1$ and $|v_*|\le1$, then $|v|^2+|v_*|^2\le2(1-\delta)\varrho^2$, and by Lemma~\ref{l:coll}(i) we have $|v'|,|v_*'|\le\varrho$ with $\sigma$-probability at least $\delta$. So $Q^+(f,f)(x,v)\ge c\,\delta\alpha^2\langle v\rangle$, and \eqref{eq:lowduh} with $t\to\infty$ gives $f(x,v)\ge c_7\,\delta\alpha^2$ for all $x\in\R$ and almost all these $v$, with $c_7\in(0,1)$. We iterate this as in \cite{PW}, starting from $\varrho_0=2$ and $\alpha_0$, with $\delta_k=2^{-k-2}$: $\varrho_{k+1}^2=2(1-\delta_k)\varrho_k^2-1$ and $\alpha_{k+1}=c_7\delta_k\alpha_k^2$. Then $\varrho_k^2\ge2^k$ and $\log\frac1{\alpha_k}\le C2^k$. If $|v|>2$ and $k$ is the least number with $|v|\le\varrho_k$, then $2^k\le2|v|^2$. This proves the lower bound.
++
++\emph{The entropy.} Let $\Lambda_1$ and $\mathcal S$ be as in the proof of (d), and $\Lambda_1>\sup M_\pm$. On $\mathcal S$ we have $g\ge\max(\eps_1,|v|-B)\ge c\,\langle v\rangle$. So the proof of (d) gives
++\begin{equation}\label{eq:wentropy}
++\int_{\{f(x,\cdot)\ge\Lambda_1\}}\langle v\rangle\,f\log f\,dv\le C\,D(f(x,\cdot))\qquad(x\in\R).
++\end{equation}
++Where $f<\Lambda_1$ we have $|\log f|\le C\langle v\rangle^2$ by the lower bound. So $\int\langle v\rangle f|\log f|(x,v)\,dv\le C(1+D(f(x,\cdot)))$. This is finite for $x$ outside a null set $\mathsf N$, and locally integrable.
++
++Let $x_1<x_2$ be outside $\mathsf N$. For $k\ge2$ let $L_k(t)=\max(-\log k,\min(\log k,\log t))$ and $\Phi_k(t)=\int_0^tL_k(t')\,dt'$, so $|\Phi_k(t)|\le t(1+|\log t|)$. Since $L_k$ is bounded and the gain and the loss term are in $L^\infty(\R;L^1(\R^3))$, we may multiply \eqref{eq:B} by $L_k(f)$ and integrate:
++\[
++\Bigl[\int\xi\,\Phi_k(f)\,dv\Bigr]_{x_1}^{x_2}=-\frac14\int_{x_1}^{x_2}\!\iiint g\,(f'f_*'-ff_*)\bigl(L_k(f')+L_k(f_*')-L_k(f)-L_k(f_*)\bigr)\,d\sigma\,dv\,dv_*\,dx .
++\]
++Let $k\to\infty$. The left side tends to $\bigl[\int\xi f\log f\,dv\bigr]_{x_1}^{x_2}$, because $\int\xi f\,dv=j$. The integrand on the right tends to $g(f'f_*'-ff_*)\log\frac{f'f_*'}{ff_*}$ almost everywhere, and its absolute value is at most $g(ff_*+f'f_*')(|\log f|+|\log f_*|+|\log f'|+|\log f_*'|)$. This function is integrable. Indeed, by symmetry it suffices to consider the terms with $ff_*$. The negative parts of $\log f'$ and $\log f_*'$ are at most $C(1+|v|^2+|v_*|^2)$ by the lower bound. For the positive part of $\log f'$ we use
++\[
++ff_*\log_+f'\le ff_*\log_+(f'f_*')+ff_*\log_+\frac1{f_*'},\qquad ff_*\log_+(f'f_*')\le ff_*\log_+(ff_*)+f'f_*' ,
++\]
++where the second inequality follows from $\log_+(st)\le\log_+s+\log_+t$ and $\log_+t\le t$; the same holds for $f_*'$. So the integral of the terms with $ff_*$ over $v,v_*,\sigma$ is at most $C\bigl(1+\int\langle v\rangle f|\log f|\,dv\bigr)$. By dominated convergence
++\begin{equation}\label{eq:entid}
++\int\xi f\log f(x_1,v)\,dv-\int\xi f\log f(x_2,v)\,dv=\int_{x_1}^{x_2}D(f(x,\cdot))\,dx\qquad(x_1<x_2,\ x_1,x_2\notin\mathsf N).
++\end{equation}
++Since $D(f)$ is integrable, there are $x_k\to-\infty$ outside $\mathsf N$ with $D(f(x_k,\cdot))\to0$. By (c) $f(x_k,\cdot)\to M_-$ in $L^1(\langle v\rangle^3dv)$ and, after passing to a subsequence, almost everywhere. The part of $\int\xi f\log f(x_k,v)\,dv$ over $\{f\ge\Lambda_1\}$ tends to $0$ by \eqref{eq:wentropy}. On $\{f<\Lambda_1\}$ we have $|\xi f\log f|\le C\langle v\rangle^3f$, so this part tends to $\int\xi M_-\log M_-\,dv$. The same holds for $M_+$ and a sequence that tends to $+\infty$. With \eqref{eq:entid} this proves (e), and the proof of Theorem~\ref{thm:structure} is complete. \qed
++
++\begin{remark}
++The approximating orbits do not break up into several pieces. By (e), \eqref{eq:totalD}, Proposition~\ref{p:rest} and Proposition~\ref{p:compact}(iii) the entropy production of $F^n$ outside of $[b_n-L,b_n+L]$ is at most $\eps$ if $L\ge L(\eps)$ and $n\ge n(\eps,L)$. So by Lemma~\ref{l:bad} and the continuity of $f^n$ in $x$, for $x\le-L-1$ all states $f^n(b_n+x,\cdot)$ are close to $M_-$ in the metric $d$, and for $x\ge L+1$ they are close to $M_+$. Hence $f^n(b_n+\cdot)\to f$ uniformly on $\R$ with respect to $d$, along the subsequence of Section~\ref{ss:piece}.
++\end{remark}
+ 
+ \section{Other kernels: proof of Theorem~\ref{thm:kernels}}\label{s:kernels}
+ 

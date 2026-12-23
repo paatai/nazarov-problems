@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+q = 2, K = 4: D=2     iso 0.913 general 0.999  D=7     iso 0.918 general 1.780  D=20    iso 0.976 general 4.021  D=100   iso 0.920 general 4.503  D=1000  iso 0.975 general 5.015
+q = 3, K = 4: D=2     iso 0.819 general 0.999  D=7     iso 0.436 general 1.779  D=20    iso 0.598 general 4.021  D=100   iso 0.527 general 4.503  D=1000  iso 0.732 general 5.015
+q = 4, K = 3: D=2     iso 0.788 general 1.000  D=7     iso 0.443 general 2.116  D=20    iso 0.591 general 3.765  D=100   iso 0.556 general 3.409  D=1000  iso 0.655 general 4.015
+n = 40, K = 6: symmetric 1619.33, program*(n+1)/n 1619.33, /(K^3(1+log_+)) 6.782
+n = 80, K = 6: symmetric 2238.89, program*(n+1)/n 2238.89, /(K^3(1+log_+)) 5.763
+n = 160, K = 6: symmetric 2879.81, program*(n+1)/n 2879.81, /(K^3(1+log_+)) 5.351
+n = 80, K = 8: symmetric 3870.10, program*(n+1)/n 3870.10, /(K^3(1+log_+)) 6.180

@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+beta/lambda: [(0.01, 39.443), (0.005, 39.45), (0.002, 39.457), (0.001, 39.462)]
+1-z(1/2): [(0, 0.001576), (0.0025, 0.001266), (0.005, 0.000955), (0.0075, 0.000644), (0.01, 0.000333), (0.0125, 2.2e-05)]
+lambda 0.0 beta 0.0 largest ratio 3.271 ratio*(1-z(1/2)) 0.00515
+lambda 0.0025 beta 0.0986 largest ratio 4.223 ratio*(1-z(1/2)) 0.00535
+lambda 0.005 beta 0.1973 largest ratio 6.34 ratio*(1-z(1/2)) 0.00606
+lambda 0.0075 beta 0.2958 largest ratio 9.86 ratio*(1-z(1/2)) 0.00635
+lambda 0.01 beta 0.3944 largest ratio 15.251 ratio*(1-z(1/2)) 0.00508

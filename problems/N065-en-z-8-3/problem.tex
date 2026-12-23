@@ -1,3 +1,4 @@
+% Curated by Paata Ivanisvili
 % Template for one problem of the Nazarov problem collection.
 % Copy to problems/<id>-<slug>/problem.tex and fill in every section.
 % Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
@@ -40,8 +41,9 @@ Vol.~III, 1450--1484; arXiv:1003.4237; DOI 10.1142/9789814324359\_0106~\cite{NS1
 (3) Attributed in L.~D.~Abreu, \emph{Local maxima of white noise spectrograms and Gaussian entire functions}, J.\ Fourier
 Anal.\ Appl.\ \textbf{28} (2022); DOI 10.1007/s00041-022-09979-7; arXiv:2210.06721~\cite{Ab22}, Section~1 and Remark~6.\\
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- answer: no, $\E N_z<8/3$; the value $8/3$ is
-the exact mean of the saddle--sink incidences counted with multiplicity; paper final (passed two independent paper audits). See the section \emph{Our
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- disproved: $\E N_z<8/3$. The value $8/3$ is
+the exact mean number of gradient curves from saddle points to $a_z$, and with positive probability two of them come from saddle points that lead to the same neighbour (computer-assisted proof).
+Open: the exact value of $\E N_z$; simulations suggest that it is smaller than $8/3$ by about $2\cdot10^{-6}$ only. Paper final (passed two independent paper audits). See the section \emph{Our
 progress} below.
 
 \section{Statement}
@@ -91,18 +93,18 @@ Prove that $\E N_z=8/3$ \textup{(}or determine $\E N_z$\textup{)}.
   maxima and $4/3$ saddle points (Abreu normalizes the zeros to have density $1$). In the normalization above the intensities
   are: saddles $\frac4{3\pi}$, local maxima $\frac1{3\pi}$, zeros $\frac1\pi$. Hence the right-hand side of the heuristic
   identity equals $2\cdot\frac{4/(3\pi)}{1/\pi}=\frac83$.
-\item \emph{The heuristic identity is not proved.} Abreu writes the heuristic as identity (1),
+\item \emph{The heuristic identity.} Abreu writes the heuristic as identity (1),
   $\E N_z=2\,\frac{\text{saddles}}{\text{zeros}}$, and states \cite[Remark~6]{Ab22}: ``To provide an answer for the questions in
-  [NSV] it is necessary to show the identities (1) and (2).'' (Identity (2) concerns local maxima; see problem N067.)
+  [NSV] it is necessary to show the identities (1) and (2).'' (Identity (2) concerns local maxima; see problem N067.) No proof was known; in fact (1) is false, see the section \emph{Our progress}.
 \item \emph{Reduction to a structural question} (observation recorded in the project's openness check; not refereed). If almost
   surely no gradient curve joins two saddle points, then by mass transport (all basins have area $\pi$, so $a_z$ is a
   Palm-typical zero) the mean number of saddle--sink incidences at $a_z$ (descending separatrices of saddles ending at $a_z$)
   is exactly $2\cdot\frac{4/(3\pi)}{1/\pi}=\frac83$. Hence $\E N_z\le\frac83$, with equality iff almost surely no saddle has both
   descending separatrices ending at the same zero and no two saddles join the same pair of zeros.
-\item \emph{What remains:} to prove identity (1), i.e.\ that almost surely there are no saddle--saddle connections (in
+\item \emph{What was missing before our work:} a proof of identity (1), i.e.\ that almost surely there are no saddle--saddle connections (in
   \cite[Section~7]{NSV07} a gradient curve is only shown to end at a zero or at a critical point), that each saddle is connected with two \emph{distinct}
-  sinks and no two saddles connect the same pair of sinks, together with the averaging argument; or else to show that such
-  configurations occur with positive probability, which would make $\E N_z<8/3$.
+  sinks and no two saddles connect the same pair of sinks, together with the averaging argument; or else a proof that such
+  configurations occur with positive probability, which makes $\E N_z<8/3$. The section \emph{Our progress} proves that there are no saddle--saddle connections and that two saddles do join the same pair of sinks with positive probability.
 \item \emph{Most recent confirmation of openness:} Abreu (2022), Remark~6 quoted above. None of the 11 works citing~\cite{Ab22}
   in OpenAlex (as of 2026-12-06; the latest is Abreu--Shirai, arXiv:2605.17296) addresses $N_z$.
 \end{itemize}
@@ -122,8 +124,8 @@ heuristic identity, with multiplicity).
 descending separatrix ending at $a$ and the other ending at $b$, for two distinct zeros $a\ne b$. Since $N(a)\le S(a)$ always,
 and $N(a_0)\le S(a_0)-1$ at a double edge, $\P(N_0<S_0)>0$ and $\E N_z=\E N_0<\frac83$ for every $z$.
 \end{itemize}
-The exact value of $\E N_z$ remains open, and so does the question whether \emph{loop saddles} (both descending separatrices of
-one saddle ending at the same zero) occur with positive probability.
+The exact value of $\E N_z$ remains open. \emph{Loop saddles} (both descending separatrices of one saddle end at the same zero) also occur
+with positive probability; this was proved later, see the sheet of N068, and it is a second reason for $\E N_z<\frac83$. The source also says that $N_z$ ``equals the number of saddle points of the potential $U$ connected with the sink $a_z$ by gradient curves''. This is a different number at double edges, but the answer is the same for it: its mean is $\frac83$ minus the mean number of loop saddles at $a_z$, hence also less than $\frac83$.
 \end{quote}
 Mechanism: (A) perturbs $f$ along lines $f+th$ with polynomial $h$. A Melnikov-type integral governs the splitting of a
 connection, Walsh's approximation theorem gives an $h$ for which it is non-zero, and quasi-invariance of the Gaussian law under
@@ -133,8 +135,14 @@ arithmetic, for every entire $f$ with $\sup_{|z|\le3}|f-g_D|\le10^{-7}$, and thi
 Simulations (numerical evidence only, not proof) find about $8\cdot10^{-7}$ double edges per saddle, suggesting
 $\frac83-\E N_z\approx2\cdot10^{-6}$, and no loop saddle among $2.5$ million saddles.
 
+\noindent The same answer, $\E N_z<\frac83$, was given later in an unrefereed manuscript of Z.~He \cite{He26} (9~December 2026; the result above was recorded on 5~December). We have seen only the abstract of this
+manuscript.
+
+\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
+
 \noindent Audit record: \texttt{targets/gef-basins/AUDIT.md}.\\
-Paper: Curated by Paata Ivanisvili, \emph{Neighbouring basins of the gradient flow of the Gaussian entire function potential} (\texttt{paper/gef-basins/main.pdf}, 23~pp.; paper final, passed two independent paper audits).
+Paper: Curated by Paata Ivanisvili, \emph{Neighbouring basins of the gradient flow of the Gaussian entire function potential} (\texttt{paper/gef-basins/main.pdf}, version~1.2, 23~pp.; paper final, passed two independent paper audits).
 
 \begin{thebibliography}{99}
 \bibitem{Ab22} L.~D.~Abreu, \emph{Local maxima of white noise spectrograms and Gaussian entire functions}, J.\ Fourier Anal.\
@@ -143,6 +151,8 @@ Appl.\ \textbf{28} (2022); DOI 10.1007/s00041-022-09979-7; arXiv:2210.06721.
 Phys.\ \textbf{252} (2004), 325--358; arXiv:math/0402326.
 \bibitem{NS10} F.~Nazarov and M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the International
 Congress of Mathematicians (Hyderabad, 2010), Vol.~III, Hindustan Book Agency, New Delhi, 2010, 1450--1484; arXiv:1003.4237.
+\bibitem{He26} Z.~He, \emph{Distinct neighbours of Gaussian entire function basins have mean strictly below eight thirds}, unrefereed manuscript, version~1.0,
+9~December 2026; DOI 10.5281/zenodo.25026503 (record removed by the repository on 18~December 2026).
 \bibitem{NSV07} F.~Nazarov, M.~Sodin and A.~Volberg, \emph{Transportation to random zeroes by the gradient flow}, Geom.\
 Funct.\ Anal.\ \textbf{17} (2007), no.~3, 887--935; arXiv:math/0510654.
 \end{thebibliography}

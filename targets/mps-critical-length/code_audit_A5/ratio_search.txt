@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+integers                                             N=15: 0.569  N=31: 0.522  N=63: 0.488  N=127: 0.463  N=255: 0.443   [36s]
+T16: Z / sparse K=2 eta=.5                           N=15: 0.484  N=31: 0.455  N=63: 0.429  N=127: 0.416  N=255: 0.401   [86s]
+T16: Z / sparse K=4 eta=.2                           N=15: 0.506  N=31: 0.477  N=63: 0.454  N=127: 0.436  N=255: 0.431   [127s]
+T16: Z / sparse K=8 eta=.1                           N=15: 0.492  N=31: 0.466  N=63: 0.446  N=127: 0.433  N=255: 0.438   [162s]
+T18: as K=4, last three odd blocks runs in 1/2+Z     N=15: 0.492  N=31: 0.465  N=63: 0.449  N=127: 0.427  N=255: 0.435   [200s]
+outside the classes: dyadic chain Z, 1/2+Z           N=15: 0.492  N=31: 0.465  N=63: 0.445  N=127: 0.431  N=255: 0.434   [244s]

@@ -1,0 +1,25 @@
+d=3 p=1.20 q=1.20  1/p+1/q-1-1/(d-1)=+0.167
+   rho=2^-8  max rel.error 1.6e-12  |K_i|rho_i^d: first link 5.98e+05, shells 2.39e+07, necklace 3.9e+05  ||e1||_p^p=2.78 ||e1'||_q^q=2.78
+   rho=2^-14  max rel.error 3.2e-15  |K_i|rho_i^d: first link 5.98e+05, shells 2.39e+07, necklace 103  ||e1||_p^p=2.73 ||e1'||_q^q=2.73
+   rho=2^-20  max rel.error 4.0e-18  |K_i|rho_i^d: first link 5.98e+05, shells 2.39e+07, necklace 0.0274  ||e1||_p^p=2.73 ||e1'||_q^q=2.73
+   rho=2^-26  max rel.error 8.8e-19  |K_i|rho_i^d: first link 5.98e+05, shells 2.39e+07, necklace 0.00676  ||e1||_p^p=2.73 ||e1'||_q^q=2.73
+d=3 p=1.10 q=1.50  1/p+1/q-1-1/(d-1)=+0.076
+   rho=2^-8  max rel.error 2.4e-11  |K_i|rho_i^d: first link 5.98e+05, shells 2.41e+07, necklace 6.87e+05  ||e1||_p^p=1.58 ||e1'||_q^q=23
+   rho=2^-14  max rel.error 1.1e-13  |K_i|rho_i^d: first link 5.98e+05, shells 2.41e+07, necklace 567  ||e1||_p^p=1.54 ||e1'||_q^q=23
+   rho=2^-20  max rel.error 6.2e-17  |K_i|rho_i^d: first link 5.98e+05, shells 2.41e+07, necklace 0.467  ||e1||_p^p=1.54 ||e1'||_q^q=23
+   rho=2^-26  max rel.error 3.5e-17  |K_i|rho_i^d: first link 5.98e+05, shells 2.41e+07, necklace 0.174  ||e1||_p^p=1.54 ||e1'||_q^q=23
+d=4 p=1.30 q=1.30  1/p+1/q-1-1/(d-1)=+0.205
+   rho=2^-8  max rel.error 1.8e-10  |K_i|rho_i^d: first link 1.91e+07, shells 7.65e+08, necklace 9.05e+06  ||e1||_p^p=11.8 ||e1'||_q^q=11.8
+   rho=2^-14  max rel.error 1.3e-14  |K_i|rho_i^d: first link 1.91e+07, shells 7.65e+08, necklace 1.27e+03  ||e1||_p^p=11.7 ||e1'||_q^q=11.7
+   rho=2^-20  max rel.error 1.1e-18  |K_i|rho_i^d: first link 1.91e+07, shells 7.65e+08, necklace 0.177  ||e1||_p^p=11.7 ||e1'||_q^q=11.7
+   rho=2^-26  max rel.error 5.1e-21  |K_i|rho_i^d: first link 1.91e+07, shells 7.65e+08, necklace 4.4e-05  ||e1||_p^p=11.7 ||e1'||_q^q=11.7
+d=3 p=1.45 q=1.45  1/p+1/q-1-1/(d-1)=-0.121
+   rho=2^-8  max rel.error 7.0e-12  |K_i|rho_i^d: first link 5.98e+05, shells 2.39e+07, necklace 2.34e+06  ||e1||_p^p=15.9 ||e1'||_q^q=15.9
+   rho=2^-14  max rel.error 1.2e-13  |K_i|rho_i^d: first link 5.98e+05, shells 2.39e+07, necklace 2.24e+04  ||e1||_p^p=15.8 ||e1'||_q^q=15.8
+   rho=2^-20  max rel.error 2.6e-13  |K_i|rho_i^d: first link 5.98e+05, shells 2.39e+07, necklace 214  ||e1||_p^p=15.8 ||e1'||_q^q=15.8
+   rho=2^-26  max rel.error 3.9e-14  |K_i|rho_i^d: first link 5.98e+05, shells 2.39e+07, necklace 214  ||e1||_p^p=15.8 ||e1'||_q^q=15.8
+d=3 p=1.60 q=1.40  1/p+1/q-1-1/(d-1)=-0.161
+   rho=2^-8  max rel.error 1.5e-11  |K_i|rho_i^d: first link 5.98e+05, shells 2.63e+07, necklace 3e+06  ||e1||_p^p=48.9 ||e1'||_q^q=11
+   rho=2^-14  max rel.error 1.6e-13  |K_i|rho_i^d: first link 5.98e+05, shells 2.63e+07, necklace 4.74e+04  ||e1||_p^p=48.9 ||e1'||_q^q=10.9
+   rho=2^-20  max rel.error 8.7e-14  |K_i|rho_i^d: first link 5.98e+05, shells 2.63e+07, necklace 746  ||e1||_p^p=48.9 ||e1'||_q^q=10.9
+   rho=2^-26  max rel.error 1.2e-13  |K_i|rho_i^d: first link 5.98e+05, shells 2.63e+07, necklace 893  ||e1||_p^p=48.9 ||e1'||_q^q=10.9

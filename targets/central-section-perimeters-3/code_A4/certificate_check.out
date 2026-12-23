@@ -1,0 +1,4 @@
+grid 61 x 33 , 60 directions, 96 nodes in phi; planar bounds weakened by 0.02 0.04
+Q0 minimum 0.01425 at rho=0.605 X=0.168
+Q1 minimum 0.004 at rho=1.136 X=3.116
+Q2 minimum 0.00774 at rho=1.136 X=0.902

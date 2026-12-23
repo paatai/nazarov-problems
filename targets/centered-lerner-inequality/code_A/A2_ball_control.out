@@ -1,0 +1,3 @@
+Curated by Paata Ivanisvili
+ball, n=13: alpha <= 10.9685, exact value 11, error 0.0315
+ball, n=20: alpha <= 17.9472, exact value 18, error 0.0528

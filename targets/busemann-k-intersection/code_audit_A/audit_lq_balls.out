@@ -1,0 +1,42 @@
+k=1, n=3: lam(1)/(n-1) - kappa_{n-1}/2 = -2.2e-16
+k=1, n=6: lam(1)/(n-1) - kappa_{n-1}/2 = -4.4e-16
+n= 3 k=1 q=1    min T_kf/lam 0.4135   control int T_kf/(lam int f) = 0.9990   |I_kK|/|I_kB_K| = 0.9845 +- 0.0020
+n= 3 k=1 q=1.5  min T_kf/lam 0.7579   control int T_kf/(lam int f) = 0.9997   |I_kK|/|I_kB_K| = 0.9977 +- 0.0007
+n= 3 k=1 q=2    min T_kf/lam 1.0000   control int T_kf/(lam int f) = 1.0000   |I_kK|/|I_kB_K| = 1.0000 +- 0.0000
+n= 3 k=1 q=4    min T_kf/lam 1.1803   control int T_kf/(lam int f) = 0.9992   |I_kK|/|I_kB_K| = 0.9942 +- 0.0011
+n= 6 k=1 q=1    min T_kf/lam 0.0306   control int T_kf/(lam int f) = 1.0004   |I_kK|/|I_kB_K| = 0.8697 +- 0.0021
+n= 6 k=1 q=1.5  min T_kf/lam 0.3357   control int T_kf/(lam int f) = 1.0021   |I_kK|/|I_kB_K| = 0.9793 +- 0.0008
+n= 6 k=1 q=2    min T_kf/lam 1.0000   control int T_kf/(lam int f) = 1.0000   |I_kK|/|I_kB_K| = 0.9998 +- 0.0000
+n= 6 k=1 q=4    min T_kf/lam 3.3096   control int T_kf/(lam int f) = 0.9984   |I_kK|/|I_kB_K| = 0.9384 +- 0.0010
+n= 6 k=2 q=1    min T_kf/lam 0.0517   control int T_kf/(lam int f) = 0.9999   |I_kK|/|I_kB_K| = 0.9326 +- 0.0043
+n= 6 k=2 q=1.5  min T_kf/lam 0.3955   control int T_kf/(lam int f) = 1.0008   |I_kK|/|I_kB_K| = 0.9876 +- 0.0012
+n= 6 k=2 q=2    min T_kf/lam 1.0000   control int T_kf/(lam int f) = 1.0000   |I_kK|/|I_kB_K| = 0.9999 +- 0.0000
+n= 6 k=2 q=4    min T_kf/lam 1.5701   control int T_kf/(lam int f) = 1.0028   |I_kK|/|I_kB_K| = 0.9607 +- 0.0016
+n= 8 k=2 q=1    min T_kf/lam 0.0063   control int T_kf/(lam int f) = 0.9997   |I_kK|/|I_kB_K| = 0.8410 +- 0.0034
+n= 8 k=2 q=1.5  min T_kf/lam 0.2035   control int T_kf/(lam int f) = 0.9994   |I_kK|/|I_kB_K| = 0.9755 +- 0.0012
+n= 8 k=2 q=2    min T_kf/lam 0.9999   control int T_kf/(lam int f) = 1.0000   |I_kK|/|I_kB_K| = 0.9998 +- 0.0000
+n= 8 k=2 q=4    min T_kf/lam 4.0781   control int T_kf/(lam int f) = 0.9995   |I_kK|/|I_kB_K| = 0.9148 +- 0.0013
+n= 9 k=3 q=1    min T_kf/lam 0.0039   control int T_kf/(lam int f) = 0.9981   |I_kK|/|I_kB_K| = 0.8753 +- 0.0081
+n= 9 k=3 q=1.5  min T_kf/lam 0.1749   control int T_kf/(lam int f) = 1.0005   |I_kK|/|I_kB_K| = 0.9774 +- 0.0017
+n= 9 k=3 q=2    min T_kf/lam 0.9999   control int T_kf/(lam int f) = 0.9999   |I_kK|/|I_kB_K| = 0.9998 +- 0.0000
+n= 9 k=3 q=4    min T_kf/lam 0.8558   control int T_kf/(lam int f) = 1.0036   |I_kK|/|I_kB_K| = 0.9199 +- 0.0017
+n=12 k=3 q=1    min T_kf/lam 0.0001   control int T_kf/(lam int f) = 1.0031   |I_kK|/|I_kB_K| = 0.7324 +- 0.0046
+n=12 k=3 q=1.5  min T_kf/lam 0.0531   control int T_kf/(lam int f) = 1.0000   |I_kK|/|I_kB_K| = 0.9536 +- 0.0015
+n=12 k=3 q=2    min T_kf/lam 0.9999   control int T_kf/(lam int f) = 0.9999   |I_kK|/|I_kB_K| = 0.9997 +- 0.0000
+n=12 k=3 q=4    min T_kf/lam 7.5490   control int T_kf/(lam int f) = 1.0033   |I_kK|/|I_kB_K| = 0.8397 +- 0.0013
+n= 5 k=2 q=1    min T_kf/lam 0.1270   control int T_kf/(lam int f) = 1.0009   |I_kK|/|I_kB_K| = 0.9699 +- 0.0046
+n= 5 k=2 q=1.5  min T_kf/lam 0.5224   control int T_kf/(lam int f) = 0.9997   |I_kK|/|I_kB_K| = 0.9976 +- 0.0013
+n= 5 k=2 q=2    min T_kf/lam 1.0000   control int T_kf/(lam int f) = 1.0000   |I_kK|/|I_kB_K| = 0.9999 +- 0.0000
+n= 5 k=2 q=4    min T_kf/lam 1.0970   control int T_kf/(lam int f) = 0.9989   |I_kK|/|I_kB_K| = 0.9862 +- 0.0017
+n= 7 k=2 q=1    min T_kf/lam 0.0188   control int T_kf/(lam int f) = 1.0022   |I_kK|/|I_kB_K| = 0.8806 +- 0.0035
+n= 7 k=2 q=1.5  min T_kf/lam 0.2884   control int T_kf/(lam int f) = 0.9998   |I_kK|/|I_kB_K| = 0.9830 +- 0.0012
+n= 7 k=2 q=2    min T_kf/lam 1.0000   control int T_kf/(lam int f) = 1.0000   |I_kK|/|I_kB_K| = 0.9999 +- 0.0000
+n= 7 k=2 q=4    min T_kf/lam 2.4604   control int T_kf/(lam int f) = 0.9976   |I_kK|/|I_kB_K| = 0.9407 +- 0.0014
+n= 7 k=3 q=1    min T_kf/lam 0.0331   control int T_kf/(lam int f) = 0.9990   |I_kK|/|I_kB_K| = 0.9588 +- 0.0068
+n= 7 k=3 q=1.5  min T_kf/lam 0.3415   control int T_kf/(lam int f) = 0.9998   |I_kK|/|I_kB_K| = 0.9940 +- 0.0020
+n= 7 k=3 q=2    min T_kf/lam 1.0000   control int T_kf/(lam int f) = 1.0000   |I_kK|/|I_kB_K| = 0.9999 +- 0.0000
+n= 7 k=3 q=4    min T_kf/lam 0.1842   control int T_kf/(lam int f) = 0.9999   |I_kK|/|I_kB_K| = 0.9757 +- 0.0021
+n= 8 k=3 q=1    min T_kf/lam 0.0120   control int T_kf/(lam int f) = 0.9976   |I_kK|/|I_kB_K| = 0.9178 +- 0.0065
+n= 8 k=3 q=1.5  min T_kf/lam 0.2481   control int T_kf/(lam int f) = 0.9995   |I_kK|/|I_kB_K| = 0.9875 +- 0.0018
+n= 8 k=3 q=2    min T_kf/lam 0.9999   control int T_kf/(lam int f) = 0.9999   |I_kK|/|I_kB_K| = 0.9999 +- 0.0000
+n= 8 k=3 q=4    min T_kf/lam 0.5147   control int T_kf/(lam int f) = 1.0031   |I_kK|/|I_kB_K| = 0.9471 +- 0.0019

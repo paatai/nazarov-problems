@@ -1,0 +1,18 @@
+pairs tested 1500  mismatches 0
+closed form at d=11, s=5.5: G = 0.104805592460 ; 4 ln2 - pi + 199/420 = 0.104805592460
+real threshold d* with G(d/2,d)=0: 11.859659649269478
+d=  12  s_d=5.354713  3+8/(d(pi^2/2-4))=3.7132  max theta at s_d minus pi = -1.11e-11  extra integer n: [4, 5, 7, 8]
+d=  13  s_d=4.584709  3+8/(d(pi^2/2-4))=3.6583  max theta at s_d minus pi = -1.02e-11  extra integer n: [4, 9]
+d=  14  s_d=4.276030  3+8/(d(pi^2/2-4))=3.6113  max theta at s_d minus pi = -9.45e-12  extra integer n: [4, 10]
+d=  15  s_d=4.083648  3+8/(d(pi^2/2-4))=3.5705  max theta at s_d minus pi = -8.79e-12  extra integer n: [4, 11]
+d=  16  s_d=3.947502  3+8/(d(pi^2/2-4))=3.5349  max theta at s_d minus pi = -8.22e-12  extra integer n: []
+d=  17  s_d=3.844481  3+8/(d(pi^2/2-4))=3.5034  max theta at s_d minus pi = -7.72e-12  extra integer n: []
+d=  18  s_d=3.763125  3+8/(d(pi^2/2-4))=3.4754  max theta at s_d minus pi = -7.27e-12  extra integer n: []
+d=  19  s_d=3.696918  3+8/(d(pi^2/2-4))=3.4504  max theta at s_d minus pi = -6.87e-12  extra integer n: []
+d=  20  s_d=3.641811  3+8/(d(pi^2/2-4))=3.4279  max theta at s_d minus pi = -6.52e-12  extra integer n: []
+d=  25  s_d=3.462321  3+8/(d(pi^2/2-4))=3.3423  max theta at s_d minus pi = -5.18e-12  extra integer n: []
+d=  30  s_d=3.362487  3+8/(d(pi^2/2-4))=3.2853  max theta at s_d minus pi = -4.29e-12  extra integer n: []
+d=  40  s_d=3.253828  3+8/(d(pi^2/2-4))=3.2139  max theta at s_d minus pi = -3.20e-12  extra integer n: []
+d=  60  s_d=3.159045  3+8/(d(pi^2/2-4))=3.1426  max theta at s_d minus pi = -2.12e-12  extra integer n: []
+d= 100  s_d=3.091164  3+8/(d(pi^2/2-4))=3.0856  max theta at s_d minus pi = -1.27e-12  extra integer n: []
+d=1000  s_d=3.008610  3+8/(d(pi^2/2-4))=3.0086  max theta at s_d minus pi = -1.26e-13  extra integer n: []

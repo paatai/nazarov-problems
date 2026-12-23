@@ -1,0 +1,23 @@
+cube                               L=0.21568 J=0.015517 L/J=  13.90 quotient=1.8230 lam=1.0999 r/minh=1.0000 max rho/bound=0.9487 e=0.0155 Et2=0.00827 ALL STEPS HOLD
+box 1 x 1 x 50                     L=0.21568 J=0.015517 L/J=  13.90 quotient=1.8230 lam=1.0999 r/minh=1.0000 max rho/bound=0.9487 e=0.0155 Et2=0.00827 ALL STEPS HOLD
+box 1 x 40 x 50                    L=0.21568 J=0.015517 L/J=  13.90 quotient=1.8230 lam=1.0999 r/minh=1.0000 max rho/bound=0.9487 e=0.0155 Et2=0.00827 ALL STEPS HOLD
+octahedron                         L=0.16773 J=0.015860 L/J=  10.58 quotient=1.5771 lam=1.0864 r/minh=0.9486 max rho/bound=1.0001 e=0.0122 Et2=0.00704 ALL STEPS HOLD
+long octahedron 1:1:100            L=0.16773 J=0.015860 L/J=  10.58 quotient=1.5771 lam=1.0864 r/minh=0.9486 max rho/bound=1.0001 e=0.0122 Et2=0.00704 ALL STEPS HOLD
+icosahedron                        L=0.06259 J=0.001560 L/J=  40.11 quotient=1.2009 lam=1.0132 r/minh=0.8292 max rho/bound=0.8313 e=0.0020 Et2=0.00079 ALL STEPS HOLD
+dodecahedron                       L=0.09381 J=0.002216 L/J=  42.34 quotient=1.3163 lam=1.0181 r/minh=0.8572 max rho/bound=0.8041 e=0.0030 Et2=0.00109 ALL STEPS HOLD
+cuboctahedron                      L=0.09982 J=0.005634 L/J=  17.72 quotient=1.3265 lam=1.0326 r/minh=0.9165 max rho/bound=0.8452 e=0.0055 Et2=0.00262 ALL STEPS HOLD
+rhombic dodecahedron               L=0.10015 J=0.003695 L/J=  27.10 quotient=1.3356 lam=1.0276 r/minh=0.8660 max rho/bound=0.8944 e=0.0042 Et2=0.00192 ALL STEPS HOLD
+hexagonal prism                    L=0.16866 J=0.010717 L/J=  15.74 quotient=1.6061 lam=1.0667 r/minh=1.0000 max rho/bound=0.8832 e=0.0106 Et2=0.00545 ALL STEPS HOLD
+hexagonal bipyramid                L=0.12166 J=0.009658 L/J=  12.60 quotient=1.3994 lam=1.0540 r/minh=0.8944 max rho/bound=1.0000 e=0.0078 Et2=0.00433 ALL STEPS HOLD
+cylinder (200-gon), long           L=0.13752 J=0.010237 L/J=  13.43 quotient=1.4650 lam=1.0603 r/minh=1.0001 max rho/bound=0.8366 e=0.0096 Et2=0.00510 ALL STEPS HOLD
+cylinder (200-gon), flat           L=0.13752 J=0.010237 L/J=  13.43 quotient=1.4650 lam=1.0603 r/minh=1.0001 max rho/bound=0.8366 e=0.0096 Et2=0.00510 ALL STEPS HOLD
+double cone (200-gon), long        L=0.09197 J=0.008845 L/J=  10.40 quotient=1.2832 lam=1.0476 r/minh=0.8660 max rho/bound=1.0000 e=0.0069 Et2=0.00397 ALL STEPS HOLD
+double cone (200-gon), flat        L=0.09197 J=0.008845 L/J=  10.40 quotient=1.2832 lam=1.0476 r/minh=0.8660 max rho/bound=1.0000 e=0.0069 Et2=0.00397 ALL STEPS HOLD
+ellipsoid 1:1:30 (3000 points)     L=0.00025 J=0.000000 L/J=    nan quotient=1.0008 lam=1.0000 r/minh=0.7752 max rho/bound=0.7076 e=0.0000 Et2=0.00000 ALL STEPS HOLD
+ellipsoid 1:20:30 (3000 points)    L=0.00025 J=0.000000 L/J=    nan quotient=1.0008 lam=1.0000 r/minh=0.7752 max rho/bound=0.7076 e=0.0000 Et2=0.00000 ALL STEPS HOLD
+cube cut to near octahedron        L=0.07336 J=0.002011 L/J=  36.47 quotient=1.2387 lam=1.0160 r/minh=0.8391 max rho/bound=0.8434 e=0.0025 Et2=0.00101 ALL STEPS HOLD
+1+0.03*cubic harmonic of degree 4  L=0.00034 J=0.000031 L/J=  11.02 quotient=1.0009 lam=1.0002 r/minh=0.7810 max rho/bound=0.7157 e=0.0000 Et2=0.00002 ALL STEPS HOLD
+1+-0.03*cubic harmonic of degree 4 L=0.00034 J=0.000031 L/J=  11.25 quotient=1.0009 lam=1.0002 r/minh=0.7842 max rho/bound=0.7129 e=0.0000 Et2=0.00002 ALL STEPS HOLD
+1+0.06*cubic harmonic of degree 4  L=0.00108 J=0.000124 L/J=   8.66 quotient=1.0029 lam=1.0007 r/minh=0.7875 max rho/bound=0.7240 e=0.0001 Et2=0.00006 ALL STEPS HOLD
+1+-0.06*cubic harmonic of degree 4 L=0.00108 J=0.000121 L/J=   8.92 quotient=1.0029 lam=1.0006 r/minh=0.7940 max rho/bound=0.7183 e=0.0001 Et2=0.00006 ALL STEPS HOLD
+fixed bodies: smallest L/J (non-balls): 8.657718232197023 violations: []

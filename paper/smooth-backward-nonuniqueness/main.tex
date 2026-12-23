@@ -1,0 +1,1015 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Smooth counterexamples to backward uniqueness for a degenerate evolution equation and for parabolic equations},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+\allowdisplaybreaks[1]
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\ran}{Ran}
+\DeclareMathOperator{\diag}{diag}
+
+\begin{document}
+
+\title[Smooth counterexamples to backward uniqueness]{Smooth counterexamples to backward uniqueness for a\\ degenerate evolution equation and for parabolic equations}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 34G20, 35A02; Secondary 35K90, 35K10, 35B60, 26E10, 47D06}
+\keywords{Backward uniqueness, degenerate evolution equation, parabolic equation, coercive non-symmetric form, Gevrey class, quasi-analytic class, Denjoy--Carleman theorem, kinetic equations}
+
+\begin{abstract}
+Nazarov and Zumbrun proved that the bounded solutions of the degenerate evolution equation $\frac{d}{dt}(Ax)=-x+\cG(x)$ in a Hilbert space are smooth and decay exponentially, if $A$ is bounded and self-adjoint and $\cG$ is smooth with bounded derivatives, $\cG(0)=0$ and $\sup\|D\cG\|\le\frac14$. They asked whether two bounded solutions that agree for all large times must agree for all positive times. We show that the answer is no, even if $\sup\|D\cG\|$ is as small as one likes and $\cG$ is of Gevrey order $s$, for any given $s>1$. More precisely, let $M$ be a sequence with $(M_l/l!)$ log-convex. Then backward uniqueness holds for all $A$ and all such $\cG$ of the Denjoy--Carleman class $C\{M\}$ if and only if this class is quasi-analytic; the positive part is proved in a companion paper. The counterexample comes from an explicit scalar parabolic equation on the circle, $u_t=(b(x)\partial_x)^2u+q(t,x)u$, where $b$ is real-analytic, complex-valued and close to $1$, and $q$ is smooth and small. It has a smooth solution that vanishes identically for $t\ge t_*$ and has no zeros for $t<t_*$. This also gives a negative answer to a question of Lions and Malgrange on parabolic equations whose coercive forms are smooth in time but not symmetric; here, too, quasi-analyticity in time is the exact condition. Finally we study how the answer depends on $A$. Backward uniqueness holds for all smooth $\cG$ as above if $A$ has few eigenvalues near $0$, for instance if $A=\diag(2^{-n})$. It fails for some $\cG$ if there are many, for instance if $A=\diag(n^{-a})$ with $a>0$, and also if $A$ is the multiplication operator of the kinetic application. We prove nothing about analytic nonlinearities, such as the quadratic one of the Boltzmann equation.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question}
+Let $\HH$ be a separable real Hilbert space and let $A$ be a bounded self-adjoint operator on $\HH$. We consider the equation
+\begin{equation}\label{eq:main}
+\frac{d}{dt}(Ax)=-x+\cG(x),\qquad t>0,
+\end{equation}
+under the condition
+\begin{equation}\label{eq:G}
+\cG\in C^\infty(\HH;\HH),\qquad\cG(0)=0,\qquad\sup_{z\in\HH}\|D\cG(z)\|\le\tfrac14,\qquad\sup_{z\in\HH}\|D^l\cG(z)\|<\infty\quad(l\ge2).
+\end{equation}
+A \emph{weak solution} is a function $x\in L^2_\loc((0,\infty);\HH)$ with $Ax\in H^1_\loc((0,\infty);\HH)$ that satisfies \eqref{eq:main} in $L^2_\loc$. Nazarov and Zumbrun \cite{NZ} studied this equation in connection with the steady Boltzmann equation. There $A$ is injective but not boundedly invertible, so that \eqref{eq:main} is not an ordinary differential equation for $x$. They proved that every weak solution in $L^\infty((0,\infty);\HH)$ is of class $C^\infty$ on $(0,\infty)$ and decays exponentially together with all its derivatives \cite[Theorem~1.3]{NZ}. In Section~5 of their paper they write:
+\begin{quote}
+A related very interesting open problem, moving toward construction of full heteroclinic orbits, is the question of backward uniqueness of solutions of \eqref{eq:main}, i.e., whether $L^\infty(0,+\infty)$ solutions agreeing on $t\ge t'>0$ must agree on $t>0$.
+\end{quote}
+We say that \emph{backward uniqueness holds} for $A$ and $\cG$ if any two weak solutions $x_1,x_2\in L^\infty((0,\infty);\HH)$ of \eqref{eq:main} that agree almost everywhere on $(t',\infty)$ for some $t'>0$ agree almost everywhere on $(0,\infty)$. This is known if $\cG$ is analytic with uniform Cauchy estimates, and for certain quasi-analytic classes \cite{Iv2}. It can fail if $\cG$ is only Lipschitz continuous, even with a small constant \cite{Iv1}. In this paper we show that it can fail for smooth $\cG$.
+
+\subsection{Results}
+We call a sequence $M=(M_l)_{l\ge0}$ of positive numbers \emph{strongly log-convex} if $M_0=1$ and the sequence $m_l:=M_l/l!$ is log-convex, that is, $m_l^2\le m_{l-1}m_{l+1}$ for $l\ge1$. A function $f$ on an interval with values in a Banach space is \emph{of class $C\{M\}$} if it is $C^\infty$ and there is a constant $C$ with $\|f^{(l)}(t)\|\le C^{l+1}M_l$ for all $t$ and all $l\ge0$. A map $\cG\in C^\infty(\HH;\HH)$ is \emph{of class $C\{M\}$} if there is a constant $C$ with $\|D^l\cG(z)\|\le C^{l+1}M_l$ for all $z\in\HH$ and all $l\ge1$. For $M_l=(l!)^s$ with $s\ge1$ we say that $f$ or $\cG$ is \emph{of Gevrey order $s$}; for $s=1$ it is then analytic. By the Denjoy--Carleman theorem \cite[Theorem~19.11]{Ru}, zero is the only scalar function of class $C\{M\}$ on $\R$ that vanishes at some point together with all its derivatives, if and only if
+\begin{equation}\label{eq:qa}
+\sum_{l\ge1}\frac{M_{l-1}}{M_l}=\infty .
+\end{equation}
+We then call $M$ and $C\{M\}$ \emph{quasi-analytic}. For $M_l=(l!)^s$ this means $s=1$.
+
+\begin{theorem}\label{thm:main}
+Let $M$ be strongly log-convex and not quasi-analytic, for instance $M_l=(l!)^s$ with $s>1$, and let $0<\gamma\le\frac14$. There are a compact, injective, positive self-adjoint operator $A$ on $\ell^2$, a map $\cG\in C^\infty(\ell^2;\ell^2)$ of class $C\{M\}$ with $\cG(0)=0$ and $\sup\|D\cG\|\le\gamma$, a time $t_*>0$, and two solutions $x_1,x_2\in C^\infty([0,\infty);\ell^2)$ of \eqref{eq:main} such that
+\[
+x_1(t)=x_2(t)\quad\text{for }t\ge t_*,\qquad x_1(t)\ne x_2(t)\quad\text{for }0\le t<t_*,
+\]
+and $\sup_{t\ge0}e^t|x_i^{(m)}(t)|<\infty$ for $i=1,2$ and all $m\ge0$.
+\end{theorem}
+
+So the answer to the question is no. If $\cG$ is replaced by $\eps\cG(\cdot/\eps)$, then $\eps x_1$ and $\eps x_2$ are solutions and $\sup\|D\cG\|$ does not change. So the solutions can be as small as one likes; the bounds for the higher derivatives of $\cG$ then depend on $\eps$. One can also have $\cG=0$ in a neighbourhood of $0$. Moreover, there is a single $\cG$ satisfying \eqref{eq:G} for which arbitrarily small solutions violate backward uniqueness; for this $\cG$ we do not claim a class $C\{M\}$ (Remark~\ref{rem:small}).
+
+\begin{corollary}\label{cor:qa}
+Let $M$ be strongly log-convex. Backward uniqueness holds for all bounded self-adjoint operators $A$ and all $\cG$ of class $C\{M\}$ satisfying \eqref{eq:G} if and only if $M$ is quasi-analytic.
+\end{corollary}
+
+The positive part is \cite[Corollary~B$_M$]{Iv2}, and the negative part is Theorem~\ref{thm:main}. The operator $A$ in Theorem~\ref{thm:main} is $1\oplus(1-\partial_x^2)^{-1}$ on $\R\oplus H^1(\T)$, and the solutions come from the following linear equation. Let $\T=\R/2\pi\mathbb Z$.
+
+\begin{theorem}\label{thm:pde}
+Let $0<\kappa<1$ and $b(x)=(1+\ii\kappa\sin x)^{-1}$. Let $M$ be strongly log-convex and not quasi-analytic, let $l_0\in\mathbb N$ and $\eps>0$. There are $t_*>0$, a function $q\in C^\infty(\R\times\T;\C)$ with $q(t,x)=0$ for $|t|\ge t_*$ and $\|q\|_{C^{l_0}}\le\eps$, and a function $u\in C^\infty([0,\infty)\times\T;\C)$ such that
+\begin{equation}\label{eq:pde}
+u_t=(b\,\partial_x)^2u+q(t,x)\,u\qquad\text{on }[0,\infty)\times\T,
+\end{equation}
+\[
+u(t,x)\ne0\quad\text{for }0\le t<t_*,\ x\in\T,\qquad u(t,x)=0\quad\text{for }t\ge t_*,\ x\in\T .
+\]
+Moreover, for every $n\ge0$ there is a constant $C_n$ with $|\partial_t^m\partial_x^nq(t,x)|\le C_n^{m+1}M_m$ for all $m\ge0$ and all $(t,x)$.
+\end{theorem}
+
+Here $(b\,\partial_x)^2u=b\,(b\,u_x)_x$. Equation \eqref{eq:pde} is strongly parabolic, because
+\begin{equation}\label{eq:reb}
+\re b^2=\frac{1-\kappa^2\sin^2x}{(1+\kappa^2\sin^2x)^2}>0,\qquad|b^2-1|\le2\kappa,\qquad|bb'|\le\kappa .
+\end{equation}
+For the real and imaginary parts of $u$ it is a system of two real equations. The terms of order two and one in \eqref{eq:pde} do not depend on $t$, and their coefficients are real-analytic and as close to those of the heat equation as one likes. If $b$ is replaced by a real-valued function without zeros, such a solution does not exist \cite[Theorem~1.1]{LM}.
+
+If we only ask that $q$ be $C^\infty$, the example is elementary. Let
+\begin{equation}\label{eq:elem}
+Y(x)=x+\ii\kappa(1-\cos x),\qquad W(\tau,y)=\tau^{-1/2}\exp\frac{(y+\ii\pi^2/\kappa)^2}{4\tau},
+\end{equation}
+and let $\zeta$ be an even $C^\infty$ function with values in $[0,1]$, $\zeta=1$ for $|x|\le\frac{2\pi}3$ and $\zeta=0$ for $|x|\ge\frac{5\pi}6$. Let $U(t,x)=\zeta(x)W(t_*-t,Y(x))$ for $|x|\le\pi$, continued periodically in $x$, and
+\[
+u(t,x)=U(t,x)+U(t,\pi-x),\qquad q=\frac{u_t-(b\,\partial_x)^2u}u\qquad(0\le t<t_*).
+\]
+In Section~\ref{s:short} we show that $u$ has no zeros and that $q$ is smooth up to $t=t_*$, where all its derivatives vanish; for small $t_*$ it is of Gevrey order $2$ in $t$ (Remark~\ref{rem:gevrey2}).
+
+The next result concerns the setting of Lions and Malgrange \cite{LM}. Let $V\subset H$ be complex Hilbert spaces, $V$ dense in $H$ with continuous embedding; $\|\cdot\|$ is the norm of $V$, and $(\cdot,\cdot)$, $|\cdot|$ are the inner product and the norm of $H$. For $0\le t\le T$ let $a(t;\cdot,\cdot)$ be a continuous sesquilinear form on $V$. We say that the family is of class $C\{M\}$ if $t\mapsto a(t;\cdot,\cdot)$ is of class $C\{M\}$ on $[0,T]$, with values in the Banach space of continuous sesquilinear forms on $V$.
+
+\begin{theorem}\label{thm:LM}
+Let $M$ be strongly log-convex. The following are equivalent.
+\begin{enumerate}
+\item[(i)] $M$ is quasi-analytic.
+\item[(ii)] Let $V$, $H$, $T$ be as above, and let $a(t;\cdot,\cdot)$, $0\le t\le T$, be a family of class $C\{M\}$ with
+\begin{equation}\label{eq:coercive}
+\re a(t;v,v)+\lambda|v|^2\ge\alpha\|v\|^2\qquad(v\in V,\ 0\le t\le T)
+\end{equation}
+for some $\lambda\in\R$ and $\alpha>0$. If $u\in L^2(0,T;V)$, $u'\in L^2(0,T;H)$, $(u'(t),\psi)+a(t;u(t),\psi)=0$ for almost every $t$ and all $\psi\in V$, and $u(T)=0$, then $u=0$.
+\end{enumerate}
+If $M$ is not quasi-analytic, then \textup{(ii)} fails for $V=H^1(\T;\C)$, $H=L^2(\T;\C)$ and the forms \eqref{eq:form} that belong to equation \eqref{eq:pde}.
+\end{theorem}
+
+Finally we ask for which operators $A$ backward uniqueness can fail. Let $\one_J(A)$ denote the spectral projection of $A$ for a Borel set $J\subset\R$, and put $e^{-\infty}=0$.
+
+\begin{theorem}\label{thm:A}
+Let $A$ be a bounded self-adjoint operator on a separable real Hilbert space $\HH$.
+\begin{enumerate}
+\item[(a)] Let $N_k=\dim\ran\one_{[2^{-k}/11,\,11\cdot2^{-k}]}(A)\in\{0,1,\dots,\infty\}$ for $k\ge1$. There is an absolute constant $C_1$ such that, if $\sum_{k\ge1}e^{-C_1N_k}=\infty$, then backward uniqueness holds for $A$ and every $\cG$ satisfying \eqref{eq:G}.
+\item[(b)] Let $0<\gamma<1$, and suppose that there are $0<\alpha_n<\beta_n$ with $(\alpha_n,\beta_n)\cap\sigma(A)=\emptyset$, $\alpha_n\to0$ and $\inf_n\frac{\beta_n-\alpha_n}{\beta_n+\alpha_n}>\gamma$. If $\cG\colon\HH\to\HH$ has Lipschitz constant at most $\gamma$, then any two weak solutions of \eqref{eq:main} that agree almost everywhere on $(t',\infty)$ for some $t'>0$ agree almost everywhere on $(0,\infty)$.
+\item[(c)] For every $\gamma\in(0,\frac14]$ there is $\varrho>1$ with the following property. If
+\begin{equation}\label{eq:many}
+\lim_{k\to\infty}\frac1{\log k}\dim\ran\one_{(\varrho^{-k-1},\,\varrho^{-k}]}(A)=\infty ,
+\end{equation}
+then there are $\cG$ satisfying \eqref{eq:G} with $\sup\|D\cG\|\le\gamma$, a time $t_*>0$, and two solutions $x_1,x_2\in C^\infty([0,\infty);\HH)$ of \eqref{eq:main}, exponentially decaying together with all their derivatives, such that $x_1(t)=x_2(t)$ if and only if $t\ge t_*$.
+\end{enumerate}
+\end{theorem}
+
+Part (a) applies if $N_k\le C_1^{-1}\log k$ for all large $k$, and if $\liminf_kN_k<\infty$; examples are $A=\diag(\varrho^{-n})$ with $\varrho>1$ and $A=\diag(e^{-n^p})$ with $p\ge1$. Part (c) applies, for every $\gamma$, to $A=\diag(n^{-a})$ with $a>0$, to $A=\diag(e^{-n^p})$ with $0<p<1$, and to every $A$ whose spectrum contains an interval $(0,\eta)$. The last case includes the multiplication by $\xi_1(1+|\xi|^2)^{-1/2}$ on $L^2(\R^3)$; up to unitary equivalence this is the operator $A$ in the form $Aw_z=Q(w,w)$ of the steady Boltzmann equation \cite[Section~4]{NZ}. The further reductions that lead from there to \eqref{eq:main} change this operator; for hard spheres part (c) applies to the reduced operator, too (Remark~\ref{rem:reduced}). The map $\cG$ is constructed for this purpose; it is not the collision operator.
+
+So for operators with regularly distributed eigenvalues the border is at about $\log k$ eigenvalues of size comparable to $2^{-k}$: a small multiple of $\log k$ is not enough for a counterexample, and a number that is large compared with $\log k$ is enough. Part (b) shows that the windows in (c) must be narrow. For instance, $A=\bigoplus_n2^{-n}I_{\R^n}$ has the gaps $(2^{-n-1},2^{-n})$ of relative size $\frac13>\frac14$, so backward uniqueness holds under \eqref{eq:G}, although $N_k\ge k$.
+
+\subsection{Known results and credit}\label{ss:known}
+\emph{The question of Lions and Malgrange.} Lions and Malgrange proved backward uniqueness for $u'+A(t)u=0$, where $A(t)$ is the operator of the form $a(t;\cdot,\cdot)$, if the form is $C^1$ in $t$ and its principal part is Hermitian and coercive \cite[Theorem~1.1]{LM}. Among the problems that they call unsolved is the following \cite[Problem~3.4, p.~285]{LM}:
+\begin{quote}
+En particulier le th\'eor\`eme 1.1 est il encore vrai si l'on suppose que $a(t;u,v)$ est suffisamment r\'eguli\`ere en $t$, mais v\'erifie seulement la condition suivante: il existe $\lambda$ tel que $\re a(t;v,v)+\lambda|v|^2\ge\alpha\|v\|^2$, $\alpha>0$, pour tout $v\in V$?
+\end{quote}
+(In particular, is Theorem~1.1 still true if one assumes that $a(t;u,v)$ is sufficiently regular in $t$, but satisfies only the following condition: there is $\lambda$ such that \dots?) For forms that do not depend on $t$ the answer is yes \cite[Remark~11]{Jo}. It is also yes for forms that are analytic in $t$, because then the solutions are analytic in $t$ \cite{KT}, and, more generally, for forms of class $C\{M\}$ if $M$ is strongly log-convex and quasi-analytic and $M_{j+l}\le C^{j+l}M_jM_l$ for all $j,l\ge0$. Indeed, the operators of such forms satisfy the bounds for resolvents under which Tanabe \cite[Theorem~3.3]{Ta} proved that the solutions are of class $C\{M\}$ on $[\delta,T]$ for every $\delta>0$, and the Denjoy--Carleman theorem applies. So for such $M$ the implication (i)$\Rightarrow$(ii) of Theorem~\ref{thm:LM} is known. The question of backward uniqueness for $u'=A(t)u$ with sectorial operators $A(t)$ is also on the problem list \cite[Problem~27]{OP}. Theorem~\ref{thm:LM} shows that for forms that are $C^\infty$, or of Gevrey order $s>1$, in $t$ the answer is no.
+
+\emph{Smooth coefficients.} For the Cauchy problem for elliptic equations with multiple complex characteristics, non-uniqueness with smooth coefficients is classical. For every finite $m$, Pli\'s \cite{Pl1} constructed an elliptic first order system in two variables without uniqueness, whose leading coefficients are constant Jordan blocks and whose other coefficients are of class $C^m$. The mechanism of our Section~\ref{s:many} is his: in each block the solution decays first slowly and then fast, and it is passed to faster and faster blocks by very small terms, infinitely often in finite time. As only positive frequencies occur in his example, it contains, after a change of notation, an example for the linear equation \eqref{eq:lin} below, with $A>0$ and a coupling of class $C^m$; this is not stated there. Pli\'s \cite{Pl2} also constructed elliptic operators with $C^\infty$ coefficients without uniqueness. We could not consult this paper; it is described in \cite{Al,Mat}. So a $C^\infty$ version, without Gevrey bounds, of our results on linear equations may be implicit there. For the operator $\partial_t^2-2\partial_x\partial_y$, which is not elliptic, H\"ormander \cite{Ho2} refined an example of Alinhac and Baouendi: uniqueness in the Cauchy problem can fail if a term $a(t,x,y)u$ is added, where $a$ belongs to every Gevrey class of order larger than~$1$. He also starts from the fundamental solution of the heat equation, with complex time, and he leaves open whether his condition on the class, which is stronger than non-quasi-analyticity, is essential.
+
+\emph{Other results.} For parabolic equations with a symmetric principal part, backward uniqueness can fail if the coefficients are only H\"older continuous in time \cite{Mi}, even with every exponent less than $1$ \cite{Ma}; the exact condition on the modulus of continuity is in \cite{DP}. Positive results are in \cite{AN1,AN2,BT,Gh,Ku}. Watanabe \cite{Wa} proved backward uniqueness for equations $u_t+(-\ii\partial_x)^{2m}u+\dots=0$ on an interval, where the dots stand for terms of lower order and the boundary conditions satisfy a regularity condition but need not be symmetric; for some other boundary conditions he shows, with a function of Tychonoff's type, that it fails. If $\mathcal A$ is positive with compact inverse and the gaps between its eigenvalues are bounded, there is a smooth bounded coupling $\Phi$, periodic in time, such that all solutions of $v'+\mathcal Av=\Phi(t)v$ decay faster than exponentially as $t\to\infty$ \cite{EKZ}. Here we need solutions that vanish in finite time. For \eqref{eq:main}, backward uniqueness is known if $A$ has closed range or $A\le0$ and the Lipschitz constant of $\cG$ is less than $1$ (these cases are contained in Theorem~\ref{thm:A}(b)), and if $A\ge0$ is injective, \eqref{eq:G} holds and $D\cG(z)$ is self-adjoint for every $z$ \cite[Theorem~1.3]{Iv1}.
+
+\emph{Tools.} The function $W$ in \eqref{eq:elem} is the heat kernel at a complex point, and the functions that replace it in Section~\ref{s:classes} are of the kind that Tychonoff \cite{Ty} used for the heat equation on the line. It is well known that operators such as $(b\partial_x)^2$, which are not normal, have approximate eigenfunctions with exponentially small errors far from the spectrum \cite{Da,DSZ}. The passage from a linear equation with a time dependent coupling to an autonomous nonlinear one by an additional unknown is standard; compare \cite{Me,EKZ}. The proof of Theorem~\ref{thm:A}(a) uses the resolvent method of Lyubi\v{c} \cite{Ly}, Agmon and Nirenberg \cite{AN1} and Friedman \cite{Fr}. Kannai and Raimondo \cite{KR} proved for parabolic differential equations with coefficients in quasi-analytic classes that the solutions are quasi-analytic in all variables, and hence unique, if the data do not grow too fast.
+
+As far as we know, Theorems~\ref{thm:main} and~\ref{thm:pde}, the implication (ii)$\Rightarrow$(i) in Theorem~\ref{thm:LM}, and Theorem~\ref{thm:A}(a) and~(c) are new. Theorem~\ref{thm:A}(b) is a simple consequence of a gap condition; such conditions are well known in the theory of inertial manifolds, see \cite{EKZ}.
+
+\subsection{Idea of the proofs}
+The difference $e=x_1-x_2$ of two solutions of \eqref{eq:main} satisfies
+\begin{equation}\label{eq:lin}
+\frac{d}{dt}(Ae)=-(I-P(t))e,\qquad P(t)=\int_0^1D\cG(x_2(t)+\vartheta e(t))\,d\vartheta .
+\end{equation}
+If $A\ge0$ is injective, and $P$ is constant or self-adjoint and $C^1$ in $t$, the decay rate of a solution cannot become infinite in finite time (see \cite[Section~6]{Iv1}). For general $P$ this can happen, and equation \eqref{eq:pde} shows it. Let $Y$ be as in \eqref{eq:elem}. As $Y'=1/b$, we have $(b\partial_x)^2[f(Y(x))]=f''(Y(x))$ for holomorphic $f$. So for every $r>0$ the function $e^{\ii\sqrt r\,Y(x)}$ is a solution of $(b\partial_x)^2f=-rf$. It is not periodic unless $\sqrt r$ is an integer, but its modulus is $e^{-\kappa\sqrt r(1-\cos x)}$, and this is much smaller at $x=\pm\pi$ than at $x=0$. Hence, up to an error that is exponentially small in $\sqrt r$, every large $r$ is an eigenvalue of $-(b\partial_x)^2$ on the circle, with an eigenfunction concentrated at $0$, and by the symmetry $x\mapsto\pi-x$ with a second one concentrated at $\pi$. We take a superposition $W(t_*-t,Y(x))$ of the solutions $e^{-rt}e^{\ii\sqrt r\,Y(x)}$ in which the dominating value of $r$ tends to infinity as $t\to t_*$. After a cut-off, the error lives away from $x=0$. There it is exponentially small compared with the second copy, which is concentrated at $\pi$. So the error is $qu$ with a small smooth function $q$. For the nonlinear equation we add $e^{-t}$ as a new unknown. It serves as a clock, so that $P(t)$ becomes a function of the state.
+
+For Theorem~\ref{thm:A}(a) we show that, if $N_k$ is not too large, the decay rate of $e$ needs a time of at least $ce^{-CN_k}$ to increase from $2^{k-1}$ to $2^{k+2}$. On a shorter time interval $P$ is constant up to an error that is small compared with $e^{-CN_k}$. The resolvent of the equation with constant $P$ is bounded by $e^{CN_k}$ on a suitable vertical line with real part between $2^k$ and $2^{k+1}$, and this excludes such an increase. As the total time is finite, $\sum_ke^{-CN_k}<\infty$ in every counterexample. For Theorem~\ref{thm:A}(c) we use Jordan blocks of length $d$. In such a block there are solutions whose decay rate increases slowly, at the cost of a coupling of size $e^{-d/4}$.
+
+\subsection{What remains open}
+(1) \emph{Analytic and bilinear nonlinearities.} Our maps $\cG$ are not analytic, and we prove nothing for analytic $\cG$. In the kinetic application $\cG(x)=B(x,x)$ with a bounded bilinear map $B$. Backward uniqueness is then known for solutions with $\sup_t|x_i(t)|<1/(48\|B\|)$ \cite[Corollary~C]{Iv2}. For large solutions it is open.
+
+(2) \emph{Other classes.} We do not know whether Corollary~\ref{cor:qa} holds for sequences $M$ that are log-convex but not strongly log-convex. Both directions are open.
+
+(3) \emph{The exact condition on $A$.} There is a gap between (a) and (c) in Theorem~\ref{thm:A}, for instance if $N_k$ is comparable to $\log k$, or if the eigenvalues are distributed irregularly.
+
+(4) \emph{Symmetric derivatives.} If $D\cG(z)$ is self-adjoint for every $z$ and $A$ takes both signs, we do not know whether backward uniqueness can fail.
+
+\subsection*{Organization and notation}
+Section~\ref{s:short} is a short complete proof of the negative answer to the question. Section~\ref{s:calc} contains facts on the classes $C\{M\}$, and Section~\ref{s:classes} completes the proofs of Theorems~\ref{thm:main} and~\ref{thm:pde} for all classes. Theorem~\ref{thm:LM} is proved in Section~\ref{s:forms}, and Theorem~\ref{thm:A} in Sections~\ref{s:few} and~\ref{s:many}.
+
+Inner products are linear in the first argument. The norm of a Hilbert space is written $|\cdot|$ and the operator norm $\|\cdot\|$; $\cL(\HH)$ is the space of bounded operators on $\HH$. For $f,g\in\HH$ let $f\otimes g$ be the operator $x\mapsto\ip xg f$, of norm $|f||g|$. Real spaces are complexified where it is needed; this does not change operator norms. $C$ denotes constants that may change from line to line.
+
+\section{A short proof that the answer is no}\label{s:short}
+
+In this section we prove Theorems~\ref{thm:pde} and~\ref{thm:main} without the bounds that define the classes $C\{M\}$: we construct $q\in C^\infty$ and $\cG$ with \eqref{eq:G}. This answers the question of Nazarov and Zumbrun.
+
+\subsection{The equation on the circle}\label{ss:circle}
+
+\begin{proposition}\label{prop:elem}
+Theorem~\textup{\ref{thm:pde}} is true if its last sentence, on the bounds for $\partial_t^m\partial_x^nq$, is omitted.
+\end{proposition}
+
+\begin{proof}
+Let $0<\kappa<1$ and $b(x)=(1+\ii\kappa\sin x)^{-1}$. We first verify \eqref{eq:reb}. With $\varsigma=\kappa\sin x$ we have $b^2=(1-\ii\varsigma)^2/(1+\varsigma^2)^2$, which gives the first formula. Next, $|b^2-1|=|\varsigma|\,|2\ii-\varsigma|/(1+\varsigma^2)\le2|\varsigma|$, since $4+\varsigma^2\le4(1+\varsigma^2)^2$. Finally $b'=-\ii\kappa\cos x\,b^2$ and $|b|\le1$.
+
+\emph{The building block.} For $|x|\le\pi$ let $Y(x)=x+\ii\kappa(1-\cos x)$. Then $Y'=1/b$, so for every holomorphic function $f$
+\begin{equation}\label{eq:chain}
+b\,\partial_x\bigl[f(Y(x))\bigr]=f'(Y(x)).
+\end{equation}
+Let $a=\pi^2/\kappa$ and $W(\tau,y)=\tau^{-1/2}\exp\bigl((y+\ii a)^2/(4\tau)\bigr)$ for $\tau>0$ and $y\in\C$, as in \eqref{eq:elem}. Then
+\begin{equation}\label{eq:heat}
+W_y=\frac{y+\ii a}{2\tau}\,W,\qquad W_{yy}=\Bigl(\frac1{2\tau}+\frac{(y+\ii a)^2}{4\tau^2}\Bigr)W=-W_\tau .
+\end{equation}
+Let $\zeta\in C^\infty(\R)$ be even, $0\le\zeta\le1$, $\zeta=1$ for $|x|\le\frac{2\pi}3$ and $\zeta=0$ for $|x|\ge\frac{5\pi}6$. For $x\in[-\pi,\pi]$ let $x^\flat\in[-\pi,\pi]$ be a point with $x^\flat\equiv\pi-x$ modulo $2\pi$. Then
+\begin{equation}\label{eq:flat}
+|x^\flat|=\pi-|x|,\qquad\cos x^\flat=-\cos x,\qquad x^\flat=x\ \text{ if }\ |x|=\tfrac\pi2 .
+\end{equation}
+
+\emph{The function $u$.} Let $t_*>0$, and for $t<t_*$ put $\tau=t_*-t$. Let $U(t,\cdot)$ be the $2\pi$-periodic function with $U(t,x)=\zeta(x)W(\tau,Y(x))$ for $|x|\le\pi$, and let $u(t,x)=U(t,x)+U(t,\pi-x)$. So
+\begin{equation}\label{eq:u}
+u(t,x)=\zeta(x)\,W(\tau,Y(x))+\zeta(x^\flat)\,W(\tau,Y(x^\flat))\qquad(|x|\le\pi).
+\end{equation}
+We compare the two terms. Let $\frac\pi2\le|x|\le\frac{5\pi}6$ and $s=|x|-\frac\pi2\in[0,\frac\pi3]$. Then
+\begin{equation}\label{eq:E}
+W(\tau,Y(x))=E\;W(\tau,Y(x^\flat)),\qquad E=e^{g(x)/(4\tau)},\qquad g(x)=(Y(x)+\ii a)^2-(Y(x^\flat)+\ii a)^2 .
+\end{equation}
+Since $\cos x=-\sin s$, $\kappa a=\pi^2$ and $\sin s\ge\frac2\pi s$, we have
+\begin{equation}\label{eq:reg}
+\begin{aligned}
+\re g(x)&=x^2-(x^\flat)^2-(a+\kappa+\kappa\sin s)^2+(a+\kappa-\kappa\sin s)^2\\
+&=2\pi s-4\kappa(a+\kappa)\sin s\le2\pi s-8\pi s=-6\pi s .
+\end{aligned}
+\end{equation}
+
+\emph{$u$ has no zeros for $t<t_*$.} As $u(t,\pi-x)=u(t,x)$, it is enough to consider $|x|\ge\frac\pi2$. Then $|x^\flat|\le\frac\pi2$ and $\zeta(x^\flat)=1$. If $|x|=\frac\pi2$, then $u=2W(\tau,Y(x))\ne0$ by \eqref{eq:flat}. If $\frac\pi2<|x|<\frac{5\pi}6$, then $u=(1+\zeta(x)E)\,W(\tau,Y(x^\flat))\ne0$, because $|E|<1$ by \eqref{eq:reg}. If $|x|\ge\frac{5\pi}6$, then $u=W(\tau,Y(x^\flat))\ne0$. So
+\[
+q:=\frac{u_t-(b\partial_x)^2u}u
+\]
+is a $C^\infty$ function on $(-\infty,t_*)\times\T$, and \eqref{eq:pde} holds for $t<t_*$.
+
+\emph{The coefficient $q$.} Let $F=U_t-(b\partial_x)^2U$. By \eqref{eq:chain} and \eqref{eq:heat} we have, for $|x|\le\pi$,
+\begin{equation}\label{eq:F}
+F(t,x)=-2b\,\zeta'\,W_y(\tau,Y(x))-\bigl((b\partial_x)^2\zeta\bigr)W(\tau,Y(x))=-\Bigl(\beta_0(x)+\frac{\beta_1(x)}\tau\Bigr)W(\tau,Y(x)),
+\end{equation}
+where $\beta_0=(b\partial_x)^2\zeta$ and $\beta_1=b\,\zeta'\,(Y+\ii a)$. So $F(t,x)=0$ for $x\in[-\pi,\pi]\setminus\cS$, where
+\[
+\cS=\{x:\tfrac{2\pi}3\le|x|\le\tfrac{5\pi}6\}.
+\]
+Since $b(\pi-x)=b(x)$, the operator $(b\partial_x)^2$ commutes with the reflection $x\mapsto\pi-x$. Hence $u_t-(b\partial_x)^2u=F(t,x)+F(t,\pi-x)$. The second term can be different from $0$ only for $\frac\pi6\le|x|\le\frac\pi3$, by \eqref{eq:flat}. Therefore
+\begin{equation}\label{eq:q}
+q(t,x)=-\Bigl(\beta_0(x)+\frac{\beta_1(x)}\tau\Bigr)\frac E{1+\zeta(x)E}\qquad(x\in\cS),
+\end{equation}
+$q(t,x)=q(t,\pi-x)$ for $\frac\pi6\le|x|\le\frac\pi3$, and $q(t,x)=0$ for all other $x\in[-\pi,\pi]$. On $\cS$ we have $s\ge\frac\pi6$, so $|E|\le e^{-\pi^2/(4\tau)}$ by \eqref{eq:reg}. Every derivative of \eqref{eq:q} with respect to $t$ and $x$ is a finite sum of terms $\beta(x)\,\tau^{-i}E^j(1+\zeta E)^{-k}$ with $j\ge1$ and smooth functions $\beta$, and $|1+\zeta E|\ge1-e^{-\pi^2/4}$ for $\tau\le1$. So for all $m,n\ge0$ there are $N$ and $C_{m,n}$, which do not depend on $t_*$, with
+\begin{equation}\label{eq:qsmooth}
+|\partial_t^m\partial_x^nq(t,x)|\le C_{m,n}\,\tau^{-N}e^{-\pi^2/(4\tau)}\qquad(0<\tau=t_*-t\le1,\ x\in\T).
+\end{equation}
+Hence $q$, extended by $0$ to $t\ge t_*$, is $C^\infty$ on $\R\times\T$. Let $h\in C^\infty(\R)$ with $0\le h\le1$, $h=0$ on $(-\infty,0]$ and $h=1$ on $[1,\infty)$. We take $t_*\le\frac12$ and replace $q(t,x)$ by $h(2+2t/t_*)\,q(t,x)$. This does not change $q$ for $t\ge0$, and now $q=0$ for $|t|\ge t_*$. By \eqref{eq:qsmooth} $\|q\|_{C^{l_0}}\to0$ as $t_*\to0$, for every $l_0$.
+
+\emph{The solution at $t=t_*$.} For $|x|\le\pi$ we have
+\[
+|W(\tau,Y(x))|=\tau^{-1/2}\exp\frac{x^2-(a+\kappa(1-\cos x))^2}{4\tau}\le\tau^{-1/2}\exp\Bigl(-\frac{a^2-\pi^2}{4\tau}\Bigr),
+\]
+and $a>\pi$. Every derivative of $U$ is a finite sum of terms $\beta(x)\,\tau^{-i}W(\tau,Y(x))$ with smooth $\beta$. So all derivatives of $u$ tend to $0$ uniformly as $t\uparrow t_*$, and $u$, extended by $0$ to $t\ge t_*$, is $C^\infty$ on $[0,\infty)\times\T$. For $t\ge t_*$ both sides of \eqref{eq:pde} are $0$.
+\end{proof}
+
+\subsection{The nonlinear equation}\label{ss:nonlinear}
+Let $h$ be as in the proof above and $\beta(\sigma)=h((4-\sigma)/3)$. So $\beta=1$ for $\sigma\le1$ and $\beta=0$ for $\sigma\ge4$. For $v$ in a real Hilbert space let $\Theta(v)=\beta(|v|^2)\,v$. Then $\Theta(v)=v$ for $|v|\le1$, $\Theta(v)=0$ for $|v|\ge2$, $|\Theta|\le2$, and all derivatives of $\Theta$ are bounded. Since $D\Theta(v)w=\beta(|v|^2)w+2\beta'(|v|^2)\ip vw v$,
+\begin{equation}\label{eq:Lambda}
+\|D\Theta(v)\|\le\Lambda:=1+8\sup|\beta'| .
+\end{equation}
+The number $\Lambda$ depends only on $h$, and not on the Hilbert space.
+
+\begin{proposition}\label{prop:nonlinear}
+Let $A$ be a bounded self-adjoint operator on a separable real Hilbert space $\HH$, let $\phi_0\in\HH$ be a unit vector with $a_0:=\ip{A\phi_0}{\phi_0}>0$, and let $f_0:=A\phi_0-a_0\phi_0$. Let $t_1\ge t_*>0$, let $P\in C^\infty(\R;\cL(\HH))$ with $P(t)=P_\infty$ for $|t|\ge t_1$, and let $e\in C^\infty([0,\infty);\HH)$ satisfy
+\[
+(Ae)'=-(I-P(t))e,\qquad\ip{e(t)}{\phi_0}=0\qquad(t\ge0),\qquad e(t)=0\ \text{ if and only if }\ t\ge t_* .
+\]
+Suppose that $|f_0|/a_0+\Lambda\sup\|P\|<\gamma\le\frac14$. Then there are $\cG$ satisfying \eqref{eq:G} with $\sup\|D\cG\|\le\gamma$ and two solutions $x_1,x_2\in C^\infty([0,\infty);\HH)$ of \eqref{eq:main} such that $x_1(t)=x_2(t)$ if and only if $t\ge t_*$, and $\sup_{t\ge0}e^{t/a_0}|x_i^{(m)}(t)|<\infty$ for all $m\ge0$.
+\end{proposition}
+
+\begin{proof}
+Let $\Phi(y)=P(-a_0\log y)$ for $y>0$ and $\Phi(y)=P_\infty$ for $y\le0$. Then $\Phi=P_\infty$ for $y\le y_0:=e^{-t_1/a_0}$ and for $y\ge1/y_0$, so $\Phi\in C^\infty(\R;\cL(\HH))$. Let $\Pi$ be the orthogonal projection onto $\phi_0^\perp$. For $r\in(0,1]$ put
+\begin{equation}\label{eq:Gdef}
+\cG(x)=-\frac{\ip x{\phi_0}}{a_0}\,f_0+\Phi(\ip x{\phi_0})\bigl[r\,\Theta(\Pi x/r)\bigr]\qquad(x\in\HH).
+\end{equation}
+This map is $C^\infty$, $\cG(0)=0$, and all its derivatives of order at least $1$ are bounded. As $|r\Theta(\cdot/r)|\le2r$, \eqref{eq:Lambda} gives $\|D\cG\|\le|f_0|/a_0+2r\sup\|\Phi'\|+\Lambda\sup\|P\|$. This is at most $\gamma$ if $r$ is small, and we fix such an $r$.
+
+Choose $\delta>0$ with $\delta\sup|e|\le r$, and for $t\ge0$ let
+\[
+y(t)=e^{-t/a_0},\qquad x_2(t)=y(t)\phi_0,\qquad x_1(t)=y(t)\phi_0+\delta e(t).
+\]
+As $e(t)\perp\phi_0$, we have $\ip{x_i}{\phi_0}=y$, $\Pi x_2=0$ and $\Pi x_1=\delta e$. Moreover $\Phi(y(t))=P(t)$ for $t\ge0$, and $r\Theta(\delta e/r)=\delta e$. Hence
+\begin{gather*}
+(Ax_2)'=-\frac y{a_0}(a_0\phi_0+f_0)=-y\phi_0-\frac y{a_0}f_0=-x_2+\cG(x_2),\\
+(Ax_1)'=(Ax_2)'-\delta(I-P(t))e=-x_1-\frac y{a_0}f_0+\delta P(t)e=-x_1+\cG(x_1).
+\end{gather*}
+The difference $x_1-x_2=\delta e$ vanishes if and only if $t\ge t_*$. The decay is clear, since $e$ is smooth and vanishes for $t\ge t_*$.
+\end{proof}
+
+\subsection{The answer to the question}\label{ss:answer}
+Let $0<\gamma\le\frac14$. Let $\cV=H^1(\T;\C)$, regarded as a real Hilbert space with the inner product $\ip v\varphi_\cV=\re\int_\T(v_x\overline{\varphi_x}+v\overline\varphi)\,dx$. Let $A_0=(1-\partial_x^2)^{-1}$ on $\cV$, that is, $\ip{A_0v}\varphi_\cV=\re\int_\T v\overline\varphi\,dx$. This operator is self-adjoint, compact, injective and positive. Let $\kappa=\gamma/(12\Lambda)$, and take $q,u,t_*$ from Proposition~\ref{prop:elem} with $\sup|q|\le\gamma/(4\Lambda)$. For $t\in\R$ define $P_0(t)\in\cL(\cV)$ by
+\begin{equation}\label{eq:P}
+\ip{P_0(t)v}\varphi_\cV=\re\int_\T\bigl((1-b^2)v_x\overline{\varphi_x}-bb'v_x\overline\varphi+q(t,\cdot)v\overline\varphi\bigr)dx .
+\end{equation}
+By \eqref{eq:reb}
+\begin{equation}\label{eq:Pbounds}
+\|P_0(t)\|\le3\kappa+\sup|q|\le\frac\gamma{2\Lambda},\qquad\|P_0^{(m)}(t)\|\le\sup_x|\partial_t^mq(t,x)|\quad(m\ge1).
+\end{equation}
+So $P_0\in C^\infty(\R;\cL(\cV))$, and $P_0$ has the same constant value for all $t$ with $|t|\ge t_*$. Let $e_0(t)=e^{-t}u(t,\cdot)$. Then $\partial_te_0=-e_0+(b\partial_x)^2e_0+qe_0$. As $(b\partial_x)^2v=(b^2v_x)_x-bb'v_x$, an integration by parts gives, for all $\varphi\in\cV$,
+\[
+\ip{(A_0e_0)'}\varphi_\cV=\re\int_\T(\partial_te_0)\overline\varphi\,dx=-\re\int_\T\bigl(e_0\overline\varphi+b^2\partial_xe_0\overline{\varphi_x}+bb'\partial_xe_0\overline\varphi-qe_0\overline\varphi\bigr)dx=-\ip{(I-P_0(t))e_0}\varphi_\cV .
+\]
+So $(A_0e_0)'=-(I-P_0(t))e_0$. Let $\HH=\R\oplus\cV$, $A=1\oplus A_0$, $P=0\oplus P_0$, $e=(0,e_0)$ and $\phi_0=(1,0)$. Then $a_0=1$ and $f_0=0$, and Proposition~\ref{prop:nonlinear} with $t_1=t_*$ gives a map $\cG$ with \eqref{eq:G} and $\sup\|D\cG\|\le\gamma$, and two bounded $C^\infty$ solutions of \eqref{eq:main} that agree for $t\ge t_*$ and at no time $t\in[0,t_*)$. Since $\HH$ is separable and infinite dimensional, we can replace it by $\ell^2$. So \emph{the answer to the question of Nazarov and Zumbrun is no}, and Theorem~\ref{thm:main} is proved, except that we have not shown that $\cG$ can be chosen of class $C\{M\}$.\qed
+
+\begin{remark}\label{rem:small}
+(a) \emph{One can have $\cG=0$ in a neighbourhood of $0$.} In the proof of Proposition~\ref{prop:nonlinear} change $\Phi(y)$ for $y\le y_0$ to $h(3y/y_0-1)P_\infty$, and then choose $r$. The new function is $P_\infty$ for $\frac23y_0\le y\le y_0$ and $0$ for $y\le\frac13y_0$. So $\Phi$ is still $C^\infty$, and $\sup\|\Phi\|$ does not increase. The equations for $x_1$ and $x_2$ remain true, because $e(t)=0$ if $y(t)<y_0$. If $f_0=0$, then $\cG(x)=0$ for $\ip x{\phi_0}\le\frac13y_0$. If $h$ and $P$ are of class $C\{M\}$, then so is the new function $\Phi$, and Lemma~\ref{lem:Gclass} below holds for the new map $\cG$.
+
+(b) \emph{There are one compact injective $A\ge0$ and one $\cG$ with \eqref{eq:G}, all of whose derivatives vanish at $0$, such that for every $\eps>0$ there are two different solutions, bounded by $\eps$, that agree for large $t$.} Let $\eps_n=2^{-n}$ and $c_n=\delta_0e^{-1/\eps_n}$ for $n\ge1$, where $\delta_0\in(0,1]$ is chosen at the end. In Subsection~\ref{ss:answer} take $\kappa=c_n$ and a function $q_n$ with $\|q_n\|_{C^n}\le c_n$ and $t_*\le\frac12$. Then the couplings $P_n$ satisfy $\sup\|P_n^{(m)}\|\le C(m)c_n$ for all $m\ge0$ and $n\ge1$, where $C(0)$ and $C(1)$ do not depend on $\delta_0$. Let $\cG_n$ be the maps of Proposition~\ref{prop:nonlinear}, modified as in (a), with $t_1=r=1$ for all $n$. Then $\sup\|D^m\cG_n\|\le C'(m)c_n$ for $m\ge1$, where $C'(1)$ does not depend on $\delta_0$. With the operators $A_n=1\oplus A_0$ on copies $\HH_n$ of $\R\oplus\cV$ let
+\[
+\HH=\bigoplus_n\HH_n,\qquad A=\bigoplus_n2^{-n}A_n,\qquad\cG\bigl((z_n)_n\bigr)=\bigl(\eps_n\cG_n(z_n/\eps_n)\bigr)_n .
+\]
+Then $\cG$ is $C^\infty$, $\sup\|D^m\cG\|\le\sup_n\eps_n^{1-m}C'(m)c_n<\infty$ for $m\ge1$, and $\sup\|D\cG\|\le\frac14$ if $\delta_0$ is small. If $x_1,x_2$ are the two solutions for $A_n$ and $\cG_n$, then $\eps_nx_1(2^nt)$ and $\eps_nx_2(2^nt)$, placed in $\HH_n$, are solutions for $A$ and $\cG$. They are bounded by $2\eps_n$.
+\end{remark}
+
+\section{Classes of smooth functions}\label{s:calc}
+
+Let $M$ be strongly log-convex, $m_l=M_l/l!$ and
+\[
+\lambda_l=\frac{M_l}{M_{l-1}}=l\,\frac{m_l}{m_{l-1}}\qquad(l\ge1).
+\]
+Then $\lambda_l/l$ is nondecreasing. So $\lambda_l$ is increasing, $\lambda_l\ge l\lambda_1$, and $M_l=\lambda_1\cdots\lambda_l$.
+
+\begin{lemma}\label{lem:calc}
+\begin{enumerate}
+\item[(a)] $\binom ljM_jM_{l-j}\le M_l$ for $0\le j\le l$, and $lM_{l-1}\le M_l/\lambda_1$ for $l\ge1$.
+\item[(b)] Let $f$ be a $C^\infty$ function on an interval $I$ with values in a Banach space and $\|f^{(k)}\|\le KB^kM_k$ for all $k\ge0$. Let $g$ be a real $C^\infty$ function on an interval, with values in $I$, and let $|g^{(j)}(y)|\le A_1B_1^j\,j!$ for all $j\ge1$ at a point $y$. Then $\|(f\circ g)^{(l)}(y)\|\le K C_2^lM_l$ for all $l\ge0$, where $C_2$ depends only on $A_1,B_1,B,M_1$.
+\item[(c)] If $M$ is not quasi-analytic, there is a nondecreasing function $h\in C^\infty(\R)$ of class $C\{M\}$ with $h=0$ on $(-\infty,0]$ and $h=1$ on $[1,\infty)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) As $m_0=1$, log-convexity gives $m_jm_{l-j}\le m_l$. The second claim is $\lambda_l\ge l\lambda_1$.
+
+(b) Let $l\ge1$. By Fa\`a di Bruno's formula
+\[
+(f\circ g)^{(l)}(y)=\sum_{k=1}^lf^{(k)}(g(y))\,\frac{l!}{k!}\sum_{j_1+\dots+j_k=l}\ \prod_{i=1}^k\frac{g^{(j_i)}(y)}{j_i!},
+\]
+where the inner sum has $\binom{l-1}{k-1}$ terms with $j_i\ge1$. So the norm is at most $K\,l!\,B_1^l\sum_k m_k\binom{l-1}{k-1}(A_1B)^k$. As $m_i/m_{i-1}\ge m_1$ for all $i\ge1$, we have $m_k\le\max(1,m_1^{-1})^{l}\,m_l$ for $k\le l$. The remaining sum is at most $(1+A_1B)^l$.
+
+(c) Let $\Sigma=\sum_l1/\lambda_l$, $\delta=\frac12\min(\lambda_1,1/\Sigma)$, $a_0=\frac12$ and $a_l=\delta/\lambda_l$ for $l\ge1$. This sequence is nonincreasing and its sum is at most $1$. By \cite[Theorem~1.3.5]{Ho} there is $g\in C_0^\infty(\R)$ with $g\ge0$, $\supp g\subset[0,1]$, $\int g=1$ and $|g^{(l)}|\le2^l(a_0\cdots a_l)^{-1}=2(2/\delta)^lM_l$ for all $l\ge0$. Put $h(x)=\int_{-\infty}^xg$ and use $M_{l-1}\le M_l/\lambda_1$.
+\end{proof}
+
+\begin{lemma}\label{lem:Gclass}
+Let $M$ be strongly log-convex. If $P$ in Proposition~\textup{\ref{prop:nonlinear}} and the function $h$ in Subsection~\textup{\ref{ss:nonlinear}} are of class $C\{M\}$, then the map $\cG$ in \eqref{eq:Gdef} is of class $C\{M\}$.
+\end{lemma}
+
+\begin{proof}
+The derivatives of $y\mapsto-a_0\log y$ of order $j\ge1$ are at most $a_0\,j!\,y_0^{-j}$ in modulus on $[y_0,1/y_0]$, so $\Phi$ is of class $C\{M\}$ by Lemma~\ref{lem:calc}(b). For a bounded symmetric $l$-linear map $T$ on a Hilbert space, $\|T\|\le\frac{l^l}{l!}\sup_{|w|=1}|T(w,\dots,w)|\le e^l\sup_{|w|=1}|T(w,\dots,w)|$ by polarization. So it is enough to bound the derivatives with respect to $\sigma$ at $\sigma=0$ of $\cG(x+\sigma w)$ for $|w|=1$. Let $v,w'$ be vectors with $|v|\le2$, $|w'|\le1$. The function $g(\sigma)=|v+\sigma w'|^2$ satisfies $|g^{(j)}(0)|\le4\,j!$ for $j\ge1$. By Lemma~\ref{lem:calc}(b) the $j$-th derivative of $\beta(g(\sigma))$ at $0$ is at most $K^{j+1}M_j$, and since $v+\sigma w'$ is affine in $\sigma$, Lemma~\ref{lem:calc}(a) gives
+\[
+\bigl|\partial_\sigma^j\Theta(v+\sigma w')|_{\sigma=0}\bigr|\le2K^{j+1}M_j+jK^jM_{j-1}\le K_1^{j+1}M_j .
+\]
+For $|v|>2$ the left side is $0$. We use this for $v=\Pi x/r$, $w'=\Pi w$ and the variable $\sigma/r$. By Leibniz' rule and Lemma~\ref{lem:calc}(a),
+\[
+\bigl|\partial_\sigma^l\cG(x+\sigma w)|_{\sigma=0}\bigr|\le\frac{|f_0|}{a_0}+\sum_{j=0}^l\binom ljK_2^{j+1}M_j\,r^{1-(l-j)}K_1^{l-j+1}M_{l-j}\le K_3^{l+1}M_l\qquad(l\ge1).\qedhere
+\]
+\end{proof}
+
+\section{All classes that are not quasi-analytic}\label{s:classes}
+
+We prove Theorems~\ref{thm:pde} and~\ref{thm:main} for every strongly log-convex $M$ that is not quasi-analytic. We repeat the construction of Subsection~\ref{ss:circle}, but we replace the elementary function $W$ by a function that depends on $M$.
+
+\subsection{The construction with another function \texorpdfstring{$W$}{W}}
+We keep $b$, $Y$, $\zeta$, $\cS$ and $x^\flat$ from Subsection~\ref{ss:circle}. For $\frac\pi2\le|x|\le\frac{5\pi}6$ and $s=|x|-\frac\pi2$ we have
+\begin{equation}\label{eq:gain}
+\im\bigl(Y(x)-Y(x^\flat)\bigr)=2\kappa\sin s\ge\frac{4\kappa}\pi\,s,\qquad|Y(x)-Y(x^\flat)|\le2s+2\kappa\sin s\le4s .
+\end{equation}
+
+\begin{proposition}\label{prop:pde}
+Let $M$ be strongly log-convex and not quasi-analytic. Let $0<\tau_1\le1$, let $\Delta\subset\C$ be open with $(0,\tau_1]\subset\Delta$, and let $W$ be a holomorphic function on $\Delta\times\C$ with $W_\tau=-W_{yy}$. Suppose that there are functions $R,\varrho\colon(0,\tau_1]\to(0,\infty)$ with $R(\tau)\ge1/\tau$, and constants $c>0$, $C\ge1$, with the following properties. For every $\tau_0\in(0,\tau_1]$ all complex $\tau$ with $|\tau-\tau_0|\le\varrho(\tau_0)$ belong to $\Delta$ and satisfy
+\begin{enumerate}
+\item[(W1)] $W(\tau,y)\ne0$ and $|W(\tau,y')|\le C|W(\tau,y)|$ if $|y|\le6$ and $|y'-y|\le1/R(\tau_0)$;
+\item[(W2)] $|W(\tau,Y(x))|\le e^{-6cR(\tau_0)s}\,|W(\tau,Y(x^\flat))|$ if $\frac\pi2\le|x|\le\frac{5\pi}6$ and $s=|x|-\frac\pi2$;
+\end{enumerate}
+and moreover
+\begin{enumerate}
+\item[(W3)] $R(\tau)^j\sup_{|x|\le\pi}|W(\tau,Y(x))|\to0$ as $\tau\to0+$, for every $j\ge0$;
+\item[(W4)] $m!\,\varrho(\tau)^{-m}e^{-cR(\tau)}\le C^{m+1}M_m$ for $0<\tau\le\tau_1$ and $m\ge0$.
+\end{enumerate}
+Then Theorem~\textup{\ref{thm:pde}} holds for $\kappa$, $M$ and all $l_0$, $\eps$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: the solution.} Let $\tau_2\in(0,\tau_1]$ be so small that $e^{-3c/\tau_2}\le\frac12$, and let $0<t_*\le\tau_2/2$. For $-t_*\le t<t_*$ put $\tau=t_*-t\in(0,\tau_2]$, and define $U$ and $u$ as in Subsection~\ref{ss:circle}, with the present function $W$. So \eqref{eq:u} holds. By (W1) and (W2), $W(\tau,Y(x))=E\,W(\tau,Y(x^\flat))$ with $|E|<1$ for $\frac\pi2<|x|\le\frac{5\pi}6$. As in Subsection~\ref{ss:circle} it follows that $u$ has no zeros. So $q:=(u_t-(b\partial_x)^2u)/u$ is $C^\infty$ on $[-t_*,t_*)\times\T$. By \eqref{eq:chain}, $W_\tau=-W_{yy}$ and the symmetry of $(b\partial_x)^2$,
+\begin{equation}\label{eq:q2}
+\begin{gathered}
+q=\frac Fu\quad(x\in\cS),\qquad\text{where}\quad u=W(\tau,Y(x^\flat))+\zeta(x)\,W(\tau,Y(x)),\\
+F=-2b\,\zeta'\,W_y(\tau,Y(x))-\bigl((b\partial_x)^2\zeta\bigr)W(\tau,Y(x)),
+\end{gathered}
+\end{equation}
+$q(t,x)=q(t,\pi-x)$ for $\frac\pi6\le|x|\le\frac\pi3$, and $q(t,x)=0$ for all other $x\in[-\pi,\pi]$.
+
+\emph{Step 2: estimates.} Let $\tau_0\in(0,\tau_2]$, let $\tau$ be complex with $|\tau-\tau_0|\le\varrho(\tau_0)$, and write $R=R(\tau_0)\ge1$. For $|x|\le\pi$ we have $|Y(x)|\le\pi+2\kappa\le6$. So (W1) and Cauchy's estimate on discs of radius $1/R$ give
+\begin{equation}\label{eq:derW}
+|\partial_y^lW(\tau,Y(x))|\le C\,l!\,R^l\,|W(\tau,Y(x))|\qquad(|x|\le\pi,\ l\ge0).
+\end{equation}
+Let $x\in\cS$, and define $F$, $u$ and $q$ for these complex $\tau$ by \eqref{eq:q2}. As $s\ge\frac\pi6\ge\frac12$, (W2) gives
+\[
+|W(\tau,Y(x))|\le e^{-3cR}\,|W(\tau,Y(x^\flat))|\le\tfrac12\,|W(\tau,Y(x^\flat))|,\qquad\text{so}\quad|u|\ge\tfrac12\,|W(\tau,Y(x^\flat))|>0 .
+\]
+By \eqref{eq:derW}, $|\partial_x^nF|\le C_nR^{n+1}|W(\tau,Y(x))|$ and $|\partial_x^nu|\le C_nR^n|W(\tau,Y(x^\flat))|$. So the quotient rule gives
+\[
+|\partial_x^nq|\le C_nR^{n+1}\,\frac{|W(\tau,Y(x))|}{|W(\tau,Y(x^\flat))|}\le C_nR^{n+1}e^{-3cR}\le C_n'e^{-2cR(\tau_0)} .
+\]
+$\partial_x^nq$ is holomorphic in $\tau$. So Cauchy's estimate in $\tau$, (W4) and $R(\tau)\ge1/\tau$ give, with constants $C_n$ that do not depend on $m$ and $t_*$,
+\begin{equation}\label{eq:qest}
+|\partial_t^m\partial_x^nq(t,x)|\le C_n\,m!\,\varrho(\tau)^{-m}e^{-2cR(\tau)}\le C_nC^{m+1}M_m\,e^{-c/\tau}\qquad(\tau=t_*-t\in(0,\tau_2]).
+\end{equation}
+This holds for all $x$, by the symmetry of $q$. So all derivatives of $q$ tend to $0$ uniformly as $t\uparrow t_*$, and $q$, extended by $0$ to $t\ge t_*$, is $C^\infty$ on $[-t_*,\infty)\times\T$. By \eqref{eq:derW} for $\tau=\tau_0$, by (W3) and by $\partial_\tau W=-\partial_y^2W$, all derivatives of $U$, and hence of $u$, tend to $0$ uniformly as $t\uparrow t_*$. So $u$, extended by $0$ to $t\ge t_*$, is $C^\infty$ on $[0,\infty)\times\T$, and it satisfies \eqref{eq:pde}.
+
+\emph{Step 3: negative times.} Let $h$ be the function of Lemma~\ref{lem:calc}(c). Replace $q(t,x)$ by $h(2+2t/t_*)\,q(t,x)$ for $t\ge-t_*$ and by $0$ for $t<-t_*$. This does not change $q$ for $t\ge0$. By \eqref{eq:qest} and Lemma~\ref{lem:calc}(a) the new $q$ satisfies the bounds in Theorem~\ref{thm:pde}, with constants $C_n$ that depend on $t_*$. For $m+n\le l_0$ we have $|\partial_t^m\partial_x^nq|\le C(l_0)\,t_*^{-l_0}e^{-c/(2t_*)}$, where $C(l_0)$ does not depend on $t_*$. So $\|q\|_{C^{l_0}}\le\eps$ if $t_*$ is small.
+\end{proof}
+
+\subsection{The function \texorpdfstring{$\omega$}{omega}}
+For $\mu>0$ let $n(\mu)=\#\{l\ge1:\lambda_l\le\mu\}$ and
+\[
+\omega(\mu)=\sup_{l\ge0}\log\frac{\mu^l}{M_l}=\sum_{l\le n(\mu)}\log\frac\mu{\lambda_l}=\int_0^\mu\frac{n(\sigma)}\sigma\,d\sigma .
+\]
+The equalities hold since $M_l=\lambda_1\cdots\lambda_l$ and $\lambda_l$ is increasing. $\omega$ is continuous, nondecreasing, and zero on $(0,\lambda_1]$.
+
+\begin{lemma}\label{lem:omega}
+\begin{enumerate}
+\item[(a)] $\int_0^\infty\omega(\mu)\mu^{-2}\,d\mu=\sum_{l\ge1}1/\lambda_l$.
+\item[(b)] If $\vartheta>0$, $\Gamma\ge1$, $\mu>0$ and $\omega(\mu)\le\vartheta\Gamma$, then $l!\,(\mu/\Gamma)^l\,e^{-\vartheta\Gamma}\le(2e^\vartheta)^lM_l$ for all $l\ge0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By Fubini's theorem both sides are equal to $\int_0^\infty n(\sigma)\sigma^{-2}\,d\sigma$.
+
+(b) If $l\le\Gamma$, then $l!\le\Gamma^l$, and the left side is at most $\mu^le^{-\omega(\mu)}\le M_l$. Let $l>\Gamma$ and $i=\lceil\Gamma\rceil\le\min(l,2\Gamma)$. Then $M_i\ge\mu^ie^{-\omega(\mu)}\ge\mu^ie^{-\vartheta\Gamma}\ge(\mu e^{-\vartheta})^i$ and $i!\le i^i$, so $m_i^{1/i}\ge\mu e^{-\vartheta}/i\ge\mu e^{-\vartheta}/(2\Gamma)$. As $\log m_l$ is convex in $l$ and $m_0=1$, $m_l^{1/l}$ is nondecreasing. So $m_l\ge(\mu e^{-\vartheta}/(2\Gamma))^l$, and this is the claim, even without the factor $e^{-\vartheta\Gamma}$.
+\end{proof}
+
+\subsection{A measure}
+Let $\kappa\in(0,1)$. If we replace $\lambda_l$ by $\min(\lambda_l,\lambda_1l^{3/2})$, the sequence $\lambda_l/l$ remains nondecreasing, $\sum1/\lambda_l$ remains finite, and $M_l=\lambda_1\cdots\lambda_l$ does not increase. So we may assume that
+\begin{equation}\label{eq:32}
+\lambda_l\le\lambda_1l^{3/2}\qquad(l\ge1).
+\end{equation}
+Then $n(\mu)\ge(\mu/\lambda_1)^{2/3}-1$, and hence $\omega(\mu)\ge c_M\mu^{2/3}$ for large $\mu$, with $c_M>0$. For $\sigma\ge1$ let
+\[
+L(\sigma)=\sup\{\mu>0:\omega(\mu)\le\tfrac\kappa6\sigma\}.
+\]
+$L$ is nondecreasing, $\lambda_1\le L(\sigma)\le C\sigma^{3/2}$, and $\omega(L(\sigma))\le\frac\kappa6\sigma$. Let $\nu$ be the measure
+\[
+d\nu(u)=\frac{9\,u^{1/2}}{L(\sqrt{u/2})}\,du\qquad\text{on }[2,\infty).
+\]
+
+\begin{lemma}\label{lem:nu}
+\textup{(i)} $\int u^{-1}d\nu(u)<\infty$. \textup{(ii)} $v^{-1/2}\,\nu([2,v])\to\infty$ as $v\to\infty$. \textup{(iii)} For $r\ge2$
+\begin{equation}\label{eq:V}
+V(r):=\int\Bigl(\frac r{r+u}\Bigr)^2d\nu(u)\ \ge\ \frac{r^{3/2}}{L(\sqrt r)} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+(i) With $u=2\sigma^2$ the integral is a constant times $\int_1^\infty d\sigma/L(\sigma)$, and
+\[
+\int_1^\infty\frac{d\sigma}{L(\sigma)}=\int_0^\infty\bigl|\{\sigma\ge1:L(\sigma)<\mu\}\bigr|\,\frac{d\mu}{\mu^2}\le\frac6\kappa\int_0^\infty\frac{\omega(\mu)}{\mu^2}\,d\mu<\infty
+\]
+by Lemma~\ref{lem:omega}(a), because $L(\sigma)<\mu$ implies $\sigma<\frac6\kappa\omega(\mu)$. (ii) The density is at least $cu^{-1/4}$. (iii) For $r\le u\le2r$ we have $r/(r+u)\ge\frac13$ and $L(\sqrt{u/2})\le L(\sqrt r)$. So $V(r)\ge L(\sqrt r)^{-1}\int_r^{2r}u^{1/2}du\ge r^{3/2}/L(\sqrt r)$.
+\end{proof}
+
+\subsection{The function \texorpdfstring{$W$}{W}}
+Let $\nu$ be a positive measure on $[1,\infty)$, finite on bounded sets, that satisfies (i) and (ii) of Lemma~\ref{lem:nu}, and let $V(r)$ be defined by \eqref{eq:V}. For $\lambda\in\C\setminus(-\infty,-1]$ let
+\[
+\Omega(\lambda)=\int\log\Bigl(1+\frac\lambda u\Bigr)d\nu(u),\qquad\text{so that}\quad\Omega'(\lambda)=\int\frac{d\nu(u)}{\lambda+u}\quad\text{and}\quad V(r)=-r^2\,\Omega''(r)\ \ (r>0).
+\]
+For instance, $d\nu=\frac{\theta\sin\pi\theta}\pi u^{\theta-1}du$ on $(0,\infty)$ with $\frac12<\theta<1$ would give $\Omega(\lambda)=\lambda^\theta$. If $|\arg w|\le\frac{3\pi}4$, then $|\log(1+w)|\le C\min(|w|,\log(2+|w|))$. So, by dominated convergence,
+\begin{equation}\label{eq:small-o}
+\Omega(\lambda)/\lambda\to0\quad\text{as }|\lambda|\to\infty,\text{ uniformly for }|\arg\lambda|\le\tfrac{3\pi}4 .
+\end{equation}
+Let $\delta=\frac\pi8$. For $\lambda_0$ with $|\arg\lambda_0|<\delta$ let $\Gamma(\lambda_0)$ be the contour $\lambda_0+\ii\sigma e^{\ii\delta\sgn\sigma}$, $\sigma\in\R$. It consists of two rays with the directions $e^{\pm5\pi\ii/8}$ and stays in $|\arg\lambda|\le\frac{5\pi}8$. For $\tau\ne0$ with $|\arg\tau|<\delta$ and $y\in\C$ put
+\[
+W(\tau,y)=\frac1{2\pi\ii}\int_{\Gamma(\lambda_0)}\exp\bigl(\lambda\tau+\ii\sqrt\lambda\,y-\Omega(\lambda)\bigr)d\lambda ,
+\]
+with the principal branch of the root. On the rays $\re(\lambda\tau)\le-c(\tau)|\lambda|$ for large $|\lambda|$, with $c(\tau)>0$ locally bounded below. By \eqref{eq:small-o} the integral converges absolutely and locally uniformly, together with all its derivatives in $\tau$ and $y$, and by Cauchy's theorem it does not depend on $\lambda_0$. So $W$ is holomorphic, and $W_\tau=-W_{yy}$.
+
+The function $\Omega'$ decreases on $[0,\infty)$ from $\Omega'(0)<\infty$ to $0$. For $0<\tau<\Omega'(0)$ let $r(\tau)>0$ be the solution of $\Omega'(r)=\tau$. Then $r(\tau)\to\infty$ as $\tau\to0+$. Moreover $V(r)\ge\frac14\nu([1,r])$, so
+\begin{equation}\label{eq:Vroot}
+V(r)/\sqrt r\to\infty\quad(r\to\infty),\qquad V(r(\tau))\le r(\tau)\,\tau,
+\end{equation}
+where the second claim follows from $(\frac r{r+u})^2\le\frac r{r+u}$.
+
+\begin{lemma}\label{lem:W}
+There is an absolute constant $\eta_0\in(0,\frac13]$ such that the following holds.
+\begin{enumerate}
+\item[(a)] Let $0<\eta\le\eta_0$ and $\mathcal R\ge1$. There is $r_*$, depending on $\nu$, $\eta$ and $\mathcal R$, such that for all $\tau_0\in(0,\Omega'(0))$ with $r_0:=r(\tau_0)\ge r_*$ and all complex $\tau$ and $y,y'$ with
+\[
+|\tau-\tau_0|\le\eta\,\frac{V(r_0)}{r_0},\qquad|y|,|y'|\le\mathcal R
+\]
+we have $|\arg\tau|<\delta$, $W(\tau,y)\ne0$ and
+\begin{equation}\label{eq:twosided}
+\Bigl|\log\frac{|W(\tau,y)|}{|W(\tau,y')|}+\sqrt{r_0}\,\im(y-y')\Bigr|\le5\eta\sqrt{r_0}\,|y-y'| .
+\end{equation}
+\item[(b)] For all $\mathcal R\ge1$ and $j\ge0$, $r(\tau)^j\sup\{|W(\tau,y)|:|y|\le\mathcal R,\ \im y\ge0\}\to0$ as $\tau\to0+$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Normalization.} Fix $\tau_0$, and write $V_0=V(r_0)$. Let $\alpha(u)=\frac{r_0}{r_0+u}\in(0,1)$, and let $dm=V_0^{-1}\alpha^2d\nu$, a probability measure. Put
+\[
+\xi=\frac{r_0(\tau-\tau_0)}{V_0},\qquad z=\frac{\sqrt{r_0}\,y}{V_0},\qquad\varpi=|\xi|+|z| .
+\]
+Let $\lambda=r_0(1+w)$. Since $r_0\tau_0=\int\alpha\,d\nu$ and $1+\frac\lambda u=(1+\frac{r_0}u)(1+\alpha w)$, we get
+\[
+\lambda\tau+\ii\sqrt\lambda\,y-\Omega(\lambda)=r_0\tau_0-\Omega(r_0)+V_0\,\Psi(w),\qquad\Psi(w)=\varphi(w)+\xi(1+w)+\ii z(1+w)^{1/2},
+\]
+\[
+\varphi(w)=\int\frac{\alpha w-\log(1+\alpha w)}{\alpha^2}\,dm,\qquad\varphi'(w)=\int\frac w{1+\alpha w}\,dm,\qquad\varphi''(w)=\int\frac{dm}{(1+\alpha w)^2} .
+\]
+So $\varphi(0)=\varphi'(0)=0$ and $\varphi''(0)=1$, and $|\varphi''|\le4$, $|\varphi'''|\le16$ wherever $|1+\alpha w|\ge\frac12$ for all $\alpha\in[0,1]$. All constants below are absolute.
+
+\emph{Critical point.} Let $\varpi\le2^{-8}$. Consider $w\mapsto w-\Psi'(w)=(w-\varphi'(w))-\xi-\frac{\ii z}2(1+w)^{-1/2}$ on $|w|\le2^{-6}$. Since $|w-\varphi'(w)|=\bigl|\int\frac{\alpha w^2}{1+\alpha w}dm\bigr|\le2|w|^2$, this map sends the disc into itself, and its derivative has modulus at most $16|w|+|z|\le\frac12$. So $\Psi$ has exactly one critical point $w_*$ in this disc, $w_*$ is a holomorphic function of $(\xi,z)$, and $|w_*|\le2\varpi$. Let $\Sigma(\xi,z)=\Psi(w_*)$. Then $\partial_z\Sigma=\ii(1+w_*)^{1/2}$, so
+\begin{equation}\label{eq:crit}
+|\partial_z\Sigma-\ii|\le2\varpi .
+\end{equation}
+
+\emph{Descent.} For $\sigma\in\R$ let $w(\sigma)=\ii\sigma e^{\ii\delta\sgn\sigma}$ and $D(\sigma)=\Psi(w_*+w(\sigma))-\Psi(w_*)$. We claim that there are $c>0$ and $\varpi_0\in(0,2^{-8}]$ such that for $\varpi\le\varpi_0$
+\begin{equation}\label{eq:descent}
+\re D(\sigma)\le-c\min(\sigma^2,|\sigma|)\qquad(\sigma\in\R).
+\end{equation}
+First let $\xi=z=0$. Then $w_*=0$. With $\chi=\alpha|\sigma|$ we have $\re(\alpha w(\sigma))=-\chi\sin\delta$ and $|1+\alpha w(\sigma)|^2=1-2\chi\sin\delta+\chi^2$. So
+\[
+\re D(\sigma)=-\int\frac{g(\alpha|\sigma|)}{\alpha^2}\,dm,\qquad g(\chi)=\chi\sin\delta+\tfrac12\log(1-2\chi\sin\delta+\chi^2),
+\]
+\[
+g(0)=0,\qquad g'(\chi)=\frac{\chi(\cos2\delta+\chi\sin\delta)}{1-2\chi\sin\delta+\chi^2}\ge c'\min(\chi,1)\qquad(\chi\ge0),\qquad c'=0.19 .
+\]
+Hence $g(\chi)\ge\frac{c'}2\min(\chi^2,\chi)$, and as $0<\alpha\le1$, $\alpha^{-2}g(\alpha|\sigma|)\ge\frac{c'}2\min(\sigma^2,|\sigma|)$. Since $m$ is a probability measure, this proves \eqref{eq:descent} with the constant $\frac{c'}2$. In general let $\Xi(w)=\Psi(w_*+w)-\Psi(w_*)-\varphi(w)$ on the two rays $\{w(\sigma)\}$. There $|1+\alpha w|\ge\cos\delta>0.92$ for all $\alpha\in[0,1]$. So the bounds for $\varphi''$ and $\varphi'''$ hold on the segments between $w$ and $w_*+w$, and
+\[
+\Xi(0)=\Xi'(0)=0,\qquad|\Xi''(w)|\le16|w_*|+|z|\le33\varpi,\qquad|\Xi'(w)|\le4|w_*|+|\xi|+|z|\le9\varpi .
+\]
+Hence $|\Xi(w(\sigma))|\le17\varpi\min(\sigma^2,|\sigma|)$, and \eqref{eq:descent} follows if $\varpi_0$ is small.
+
+\emph{Laplace's method.} Let $\varpi\le\varpi_0$ and $|\arg\tau|<\delta$. We use the contour $\Gamma(\lambda_0)$ with $\lambda_0=r_0(1+w_*)$ and substitute $\sigma=V_0^{-1/2}\varsigma$. This gives
+\begin{equation}\label{eq:Wformula}
+W(\tau,y)=\frac{r_0}{2\pi\ii\sqrt{V_0}}\,e^{r_0\tau_0-\Omega(r_0)+V_0\Sigma(\xi,z)}\,\mathcal J(\xi,z),\qquad\mathcal J(\xi,z)=\int_\R e^{V_0D(V_0^{-1/2}\varsigma)}\,\ii e^{\ii\delta\sgn\varsigma}\,d\varsigma .
+\end{equation}
+By \eqref{eq:descent} the integrand is at most $\exp(-c\min(\varsigma^2,|\varsigma|))$ if $V_0\ge1$. As $\Psi'(w_*)=0$ and $|\Psi'''|\le C$ on the segments between $w_*$ and $w_*+w(\sigma)$, $|\sigma|\le1$, we have $D(\sigma)=-\frac12\Psi''(w_*)e^{2\ii\delta\sgn\sigma}\sigma^2+O(|\sigma|^3)$ for $|\sigma|\le1$, and $|\Psi''(w_*)-1|\le\frac14$ if $\varpi_0$ is small. So, as $V_0\to\infty$, $\mathcal J$ converges to
+\[
+\int_\R\exp\bigl(-\tfrac12\Psi''(w_*)e^{2\ii\delta\sgn\varsigma}\varsigma^2\bigr)\,\ii e^{\ii\delta\sgn\varsigma}\,d\varsigma=\ii\Bigl(\frac{2\pi}{\Psi''(w_*)}\Bigr)^{1/2},
+\]
+uniformly in all parameters; for the last equality turn the two half-lines back to the real axis. In particular there is an absolute constant $V_*\ge1$ with
+\begin{equation}\label{eq:J}
+1\le|\mathcal J(\xi,z)|\le4\qquad\text{if }V_0\ge V_*\text{ and }|\xi|+|z|\le\varpi_0 .
+\end{equation}
+
+\emph{Proof of} (a). Let $\eta_0=\frac14\varpi_0$. By \eqref{eq:Vroot} $|\tau-\tau_0|\le\eta\tau_0\le\frac13\tau_0$, so $|\arg\tau|<\delta$. We have $|\xi|\le\eta$. If $r_*$ is large, then $V_0\ge V_*$ and $|z|,|z'|\le\mathcal R\sqrt{r_0}/V_0\le\eta$, where $z'=\sqrt{r_0}\,y'/V_0$. So $W(\tau,y)\ne0$ by \eqref{eq:Wformula} and \eqref{eq:J}, and
+\[
+\log\frac{|W(\tau,y)|}{|W(\tau,y')|}=V_0\re\bigl(\Sigma(\xi,z)-\Sigma(\xi,z')\bigr)+\log\frac{|\mathcal J(\xi,z)|}{|\mathcal J(\xi,z')|} .
+\]
+By \eqref{eq:crit} $V_0(\Sigma(\xi,z)-\Sigma(\xi,z'))$ differs from $\ii\sqrt{r_0}\,(y-y')$ by at most $4\eta\,V_0|z-z'|=4\eta\sqrt{r_0}\,|y-y'|$. For fixed $\xi$ the function $\mathcal J(\xi,\cdot)$ is holomorphic in $|z|<\frac12\varpi_0$ by \eqref{eq:Wformula}, and by \eqref{eq:J} $\log|\mathcal J(\xi,\cdot)|$ is a harmonic function there with values in $[0,\log4]$. So its gradient is bounded by an absolute constant $C$ for $|z|\le\frac14\varpi_0$, and the last term is at most $C|z-z'|=CV_0^{-1}\sqrt{r_0}\,|y-y'|\le\eta\sqrt{r_0}\,|y-y'|$ if $r_*$ is large. This proves \eqref{eq:twosided}.
+
+\emph{Proof of} (b). Let $\tau=\tau_0$, so $\xi=0$. As $\Sigma(0,0)=0$, \eqref{eq:crit} gives $V_0\re\Sigma(0,z)\le-\sqrt{r_0}\im y+2V_0|z|^2\le2\mathcal R^2r_0/V_0\le\sqrt{r_0}$ for small $\tau_0$. On the other hand
+\[
+\Omega(r_0)-r_0\tau_0=\int\Bigl[\log\Bigl(1+\frac{r_0}u\Bigr)-\frac{r_0}{r_0+u}\Bigr]d\nu(u)\ge\bigl(\log2-\tfrac12\bigr)\,\nu([1,r_0]),
+\]
+because $\log(1+\chi)-\frac\chi{1+\chi}$ is nonnegative and increasing in $\chi\ge0$. By (ii) of Lemma~\ref{lem:nu} this is larger than any multiple of $\sqrt{r_0}$ for small $\tau_0$, and \eqref{eq:Wformula} and \eqref{eq:J} give (b).
+\end{proof}
+
+\subsection{End of the proofs}
+\emph{Proof of Theorem~\ref{thm:pde}.} Let $M$ satisfy \eqref{eq:32}, let $\nu$ be the measure of Lemma~\ref{lem:nu}, and let $W$ be the corresponding function. We verify the hypotheses of Proposition~\ref{prop:pde} for $\Delta=\{\tau\ne0:|\arg\tau|<\delta\}$,
+\[
+R(\tau)=\sqrt{r(\tau)},\qquad\varrho(\tau)=\eta\,\frac{V(r(\tau))}{r(\tau)},\qquad\eta=\min\Bigl(\eta_0,\frac\kappa{80}\Bigr),\qquad c=\frac\kappa6 ,
+\]
+and a small $\tau_1\in(0,1]$ with $\tau_1<\Omega'(0)$. We require that $r(\tau)\ge\max(r_*,2)$ and $R(\tau)\ge1/\tau$ for $0<\tau\le\tau_1$, where $r_*$ belongs to this $\eta$ and $\mathcal R=7$ in Lemma~\ref{lem:W}(a). This is possible, since $r(\tau)\to\infty$ as $\tau\to0+$, and $\tau=\Omega'(r)\ge\nu([2,r])/(2r)\ge r^{-1/2}$ for large $r=r(\tau)$. If $|y|\le6$ and $|y'-y|\le r_0^{-1/2}$, then \eqref{eq:twosided} bounds $|\log|W(\tau,y')/W(\tau,y)||$ by $1+5\eta\le3$; this is (W1). If $\frac\pi2\le|x|\le\frac{5\pi}6$ and $s=|x|-\frac\pi2$, then \eqref{eq:gain} and \eqref{eq:twosided} give
+\[
+\log\frac{|W(\tau,Y(x))|}{|W(\tau,Y(x^\flat))|}\le-\sqrt{r_0}\,\Bigl(\frac{4\kappa}\pi-20\eta\Bigr)s\le-\kappa\sqrt{r_0}\,s,
+\]
+and this is (W2). As $\im Y\ge0$, (W3) is Lemma~\ref{lem:W}(b). By \eqref{eq:V}, $r/V(r)\le L(\sqrt r)/\sqrt r$, and Lemma~\ref{lem:omega}(b) with $\Gamma=\sqrt r$, $\mu=L(\sqrt r)$ and $\vartheta=\frac\kappa6$ gives
+\[
+m!\,\varrho(\tau)^{-m}e^{-cR(\tau)}\le\eta^{-m}\,m!\,\Bigl(\frac{L(\sqrt r)}{\sqrt r}\Bigr)^me^{-\frac\kappa6\sqrt r}\le\Bigl(\frac{2e^{\kappa/6}}\eta\Bigr)^mM_m .
+\]
+This is (W4), and Theorem~\ref{thm:pde} follows from Proposition~\ref{prop:pde}.\qed
+
+\emph{Proof of Theorem~\ref{thm:main} and Corollary~\ref{cor:qa}.} We repeat Subsection~\ref{ss:answer}, with a function $h$ of class $C\{M\}$ (Lemma~\ref{lem:calc}(c)) in Subsection~\ref{ss:nonlinear} and with $q,u,t_*$ from Theorem~\ref{thm:pde}. By \eqref{eq:Pbounds} $P$ is of class $C\{M\}$, and so is $\cG$, by Lemma~\ref{lem:Gclass}. This proves Theorem~\ref{thm:main} and the negative part of Corollary~\ref{cor:qa}. The positive part is \cite[Corollary~B$_M$]{Iv2}.\qed
+
+\begin{remark}\label{rem:gevrey2}
+The elementary function $W$ of Subsection~\ref{ss:circle} satisfies the hypotheses of Proposition~\ref{prop:pde} for $M_l=(l!)^2$, with $\Delta=\{\re\tau>0\}$, $\tau_1=1$, the principal branch of $\tau^{-1/2}$, $R(\tau)=1/\tau$ and $\varrho(\tau)=\theta\tau$ for a small $\theta\in(0,\frac12]$. So, for small $t_*$, the function $q$ of Subsection~\ref{ss:circle} is of Gevrey order $2$ in $t$, if $h$ is. Indeed, let $|\tau-\tau_0|\le\theta\tau_0$. (W1) holds since $\re\frac{(y'-y)(y'+y+2\ii a)}{4\tau}\le\frac{13+2a}2$ for $|y|\le6$ and $|y'-y|\le\tau_0\le1$. By \eqref{eq:gain} $|\im g(x)|\le Ks$ with a constant $K$, and with \eqref{eq:reg}
+\[
+\re\frac{g(x)}{4\tau}=\frac{\re g\,\re\tau+\im g\,\im\tau}{4|\tau|^2}\le\frac{-6\pi(1-\theta)+\theta K}{4|\tau|^2}\,\tau_0\,s\le-\frac{3\pi\,\tau_0\,s}{4|\tau|^2}\le-\frac{\pi s}{3\tau_0}
+\]
+if $\theta$ is small. This is (W2) with $c=\frac\pi{18}$. (W3) was shown in Subsection~\ref{ss:circle}, and (W4) holds since $\tau^{-m}e^{-c/\tau}\le(\frac m{\mathrm ec})^m\le c^{-m}m!$.
+\end{remark}
+
+\section{Coercive forms}\label{s:forms}
+
+We use the following identity. Let $A$ be bounded and self-adjoint, let $I\subset\R$ be an open interval, $w\in L^2_\loc(I;\HH)$ and $Aw\in H^1_\loc(I;\HH)$. Then $\ip{Aw}w$ is locally absolutely continuous on $I$, after a change on a null set, and
+\begin{equation}\label{eq:energy}
+\frac{d}{dt}\ip{Aw}w=2\re\ip{(Aw)'}w\quad\text{a.e.}
+\end{equation}
+This is \cite[Lemma~2.3]{NZ}; it follows by mollification in $t$.
+
+The next proposition contains the implication (i)$\Rightarrow$(ii) of Theorem~\ref{thm:LM}. For injective $A\ge0$, and under the additional condition on $M$ in Subsection~\ref{ss:known}, it also follows from \cite[Theorem~3.3]{Ta}. The proof below is an energy method as in \cite{NZ}. It uses neither the sign of $A$ nor that condition.
+
+\begin{proposition}\label{prop:forms}
+Let $M$ be strongly log-convex and quasi-analytic. Let $A$ be a bounded self-adjoint operator on a complex Hilbert space $\HH$, and let $B\in C^\infty([0,T];\cL(\HH))$ be of class $C\{M\}$ with $\re\ip{B(t)v}v\ge\alpha|v|^2$ for all $t$ and $v$, where $\alpha>0$. If $e\in L^2(0,T;\HH)$, $Ae\in H^1(0,T;\HH)$, $(Ae)'=-B(t)e$ almost everywhere, and $(Ae)(T)=0$, then $e=0$.
+\end{proposition}
+
+\begin{proof}
+Extend $e$ by $0$ to $(T,\infty)$. Then $Ae\in H^1(0,\infty)$ and $(Ae)'=-Be$ on $(0,\infty)$, where $Be:=0$ for $t>T$. Let $C\ge1$ be such that $\|B^{(l)}(t)\|\le C^{l+1}M_l$. For $\delta\ge0$ let $\|\cdot\|_\delta$ be the norm of $L^2((\delta,\infty);\HH)$.
+
+\emph{Step 1: an energy estimate} (compare \cite[Corollary~2.2]{NZ}). Let $0<t'<t$, and let $v,f\in L^2((t',\infty);\HH)$ vanish for times larger than $T$, with $Av\in H^1((t',\infty);\HH)$ and $(Av)'=-Bv+f$. Then
+\begin{equation}\label{eq:energy2}
+\|v\|_t\le\frac1\alpha\Bigl(\frac{\|Av\|_{t'}}{t-t'}+\|f\|_{t'}\Bigr).
+\end{equation}
+By \eqref{eq:energy}, $\frac d{ds}\ip{Av}v\le-2\alpha|v|^2+2|f||v|\le-\alpha|v|^2+\frac1\alpha|f|^2$. Let $X(s)=\|v\|_s^2-\alpha^{-2}\|f\|_{t'}^2$. Integration over $(s,\infty)$ gives $\alpha X(s)\le\ip{Av(s)}{v(s)}$ for almost every $s>t'$. If $X(t)\le0$, we are done. Otherwise $X\ge X(t)>0$ on $[t',t]$, and $\alpha^2X^2\le|Av|^2|v|^2=|Av|^2(-X')$, that is, $(1/X)'\ge\alpha^2|Av|^{-2}$ almost everywhere. By the Cauchy--Schwarz inequality
+\[
+\frac1{X(t)}\ge\alpha^2\int_{t'}^t\frac{ds}{|Av|^2}\ge\frac{\alpha^2(t-t')^2}{\int_{t'}^t|Av|^2ds},
+\]
+and \eqref{eq:energy2} follows.
+
+\emph{Step 2: smoothness.} We show that $e\in H^l((\delta,\infty);\HH)$ for all $l\ge0$ and $\delta>0$, and that $e_l:=e^{(l)}$ satisfies
+\begin{equation}\label{eq:el}
+(Ae_l)'=-Be_l+f_l,\quad f_l=-\sum_{j=1}^l\binom ljB^{(j)}e_{l-j},\qquad Ae_l=-Be_{l-1}+f_{l-1}\ \ (l\ge1).
+\end{equation}
+Suppose that $e\in H^l$ on all these intervals and that the first equation holds for this $l$; this is true for $l=0$, with $f_0=0$. For $0<\eta<1$ let $v=\eta^{-1}(e_l(\cdot+\eta)-e_l)$. Then $(Av)'=-Bv+f$, where $f(t)=-\eta^{-1}(B(t+\eta)-B(t))e_l(t+\eta)+\eta^{-1}(f_l(t+\eta)-f_l(t))$, and the first term is $0$ if $t+\eta>T$. As $f_l\in H^1$ on these intervals, $f$ is bounded in $L^2((\delta,\infty))$, uniformly in $\eta$, and so is $Av$, because $(Ae_l)'\in L^2$. By \eqref{eq:energy2} $v$ is bounded in $L^2((\delta,\infty))$ for every $\delta>0$. So $e_l\in H^1$ on these intervals, and we can differentiate the equation. (All functions vanish for $t>T$ and are continuous at $T$.)
+
+\emph{Step 3: bounds.} We claim that there is $K\ge1$ with
+\begin{equation}\label{eq:ind}
+\|e_l\|_\delta\le(K/\delta)^lM_l\,\|e\|_0\qquad(l\ge0,\ 0<\delta\le1).
+\end{equation}
+This is clear for $l=0$. Let $l\ge1$, and let \eqref{eq:ind} hold for smaller indices. If $K\ge2C$, Lemma~\ref{lem:calc}(a) gives
+\[
+\|f_l\|_\delta\le\sum_{j=1}^l\binom ljC^{j+1}M_j\Bigl(\frac K\delta\Bigr)^{l-j}M_{l-j}\|e\|_0\le\frac{2C^2}K\Bigl(\frac K\delta\Bigr)^lM_l\|e\|_0 ,
+\]
+and in the same way $\|f_{l-1}\|_\delta\le\frac{2C^2}K(\frac K\delta)^{l-1}M_{l-1}\|e\|_0$. So by \eqref{eq:el} $\|Ae_l\|_\delta\le2C^2(\frac K\delta)^{l-1}M_{l-1}\|e\|_0$. We apply \eqref{eq:energy2} to $v=e_l$, $f=f_l$, $t=\delta$ and $t'=\delta':=\frac l{l+1}\delta$. As $(\delta/\delta')^l\le3$ and $M_{l-1}=M_l/\lambda_l$,
+\[
+\|e_l\|_\delta\le\frac1\alpha\Bigl(\frac{l+1}\delta\,2C^2\Bigl(\frac K{\delta'}\Bigr)^{l-1}M_{l-1}+\frac{2C^2}K\Bigl(\frac K{\delta'}\Bigr)^lM_l\Bigr)\|e\|_0\le\frac{6C^2}{\alpha K}\Bigl(\frac{l+1}{\lambda_l}+1\Bigr)\Bigl(\frac K\delta\Bigr)^lM_l\|e\|_0 .
+\]
+Since $\frac{l+1}{\lambda_l}\le\frac{2l}{l\lambda_1}$, the claim holds for $l$ if $K\ge\frac{6C^2}\alpha(\frac2{\lambda_1}+1)$.
+
+\emph{Step 4: quasi-analyticity.} Let $0<\delta\le1$, $\psi\in\HH$ and $\rho\in L^2(0,1)$. The function $F(t)=\int_0^1\rho(\vartheta)\ip{e(t+\vartheta)}\psi\,d\vartheta$, $t\ge\delta$, satisfies $|F^{(l)}|\le C_\delta^{l+1}M_l$ by \eqref{eq:ind}, and $F(t)=0$ for $t>T$. Let $\tilde F(x)=F(\delta+e^x)$ for $x\in\R$. Where $e^x\le T$, all derivatives of the inner function are at most $T$. So $\tilde F$ is of class $C\{M\}$ on $\R$ by Lemma~\ref{lem:calc}(b). It vanishes on a half-line, so $\tilde F=0$. As $\rho$, $\psi$ and $\delta$ are arbitrary, $e=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:LM}}]
+(i)$\Rightarrow$(ii). If $u$ is replaced by $e^{-\lambda t}u$, the form becomes $a(t;\cdot,\cdot)+\lambda(\cdot,\cdot)$. So we may assume $\lambda=0$. Let $A$ and $B(t)$ be the operators on $V$ with
+\[
+\ip{Av}\psi_V=(v,\psi),\qquad\ip{B(t)v}\psi_V=a(t;v,\psi)\qquad(v,\psi\in V).
+\]
+$A$ is bounded and self-adjoint, $B$ is of class $C\{M\}$, and $\re\ip{B(t)v}v_V\ge\alpha\|v\|^2$. For $\psi\in V$ we have $\frac d{dt}\ip{Au}\psi_V=(u',\psi)=-\ip{B(t)u}\psi_V$ almost everywhere. So $Au\in H^1(0,T;V)$, $(Au)'=-B(t)u$ and $(Au)(T)=0$, and Proposition~\ref{prop:forms} in the space $V$ gives $u=0$.
+
+(ii)$\Rightarrow$(i), and the last assertion. Let $M$ be not quasi-analytic, and take $q,u,t_*$ from Theorem~\ref{thm:pde}. Let $T=t_*$, $V=H^1(\T;\C)$, $H=L^2(\T;\C)$ and
+\begin{equation}\label{eq:form}
+a(t;v,\psi)=\int_\T\bigl(b^2v_x\overline{\psi_x}+bb'v_x\overline\psi-q(t,\cdot)v\overline\psi\bigr)dx .
+\end{equation}
+This family is of class $C\{M\}$. By \eqref{eq:reb} there is $\alpha_0>0$ with $\re a(t;v,v)\ge\alpha_0|v_x|^2-\kappa|v_x||v|-\sup|q||v|^2$, so \eqref{eq:coercive} holds for suitable $\lambda$ and $\alpha$. As $u$ is smooth, $u\in L^2(0,T;V)$ and $u'\in L^2(0,T;H)$. An integration by parts in \eqref{eq:pde} gives $(u'(t),\psi)+a(t;u(t),\psi)=0$ for all $\psi\in V$ and all $t$. Finally $u(T)=0$, but $u\ne0$.
+\end{proof}
+
+The conditions on $u$ in (ii) are the conditions (1.1)--(1.4) of \cite{LM}: if $(u'(t),\psi)+a(t;u(t),\psi)=0$ for all $\psi\in V$, then $\psi\mapsto a(t;u(t),\psi)$ is continuous for the norm of $H$, so $u(t)$ belongs to the domain of the operator $A(t)$ of the form, and $u'(t)+A(t)u(t)=0$. The form \eqref{eq:form} satisfies $|a(t;v,\psi)+(v,\psi)-\ip v\psi_V|\le(3\kappa+\sup|q|)\|v\|\|\psi\|$. So the answer to the question of Lions and Malgrange is negative even for forms that are, up to a lower order term, arbitrarily close to a fixed inner product.
+
+\section{Operators with few eigenvalues near \texorpdfstring{$0$}{0}}\label{s:few}
+
+We prove (a) and (b) of Theorem~\ref{thm:A}. $C$ denotes absolute constants, and we work in the complexification of $\HH$.
+
+\subsection{A resolvent estimate}
+Let $\mathcal Q=\{\xi\in\C:\frac12<\re\xi<\frac52,\ |\im\xi|<90\}$ and $\xi_0=\frac32+44\ii$.
+
+\begin{lemma}\label{lem:minmod}
+Let $D$ be holomorphic in $\mathcal Q$, $|D|\le e^K$ with $K\ge0$, and $|D(\xi_0)|\ge1$. Then there is $x\in[1,2]$ with $|D(x+\ii y)|\ge e^{-CK}$ for all $y\in[-44,44]$.
+\end{lemma}
+
+\begin{proof}
+Let $\varphi$ be a conformal map of the unit disc onto $\mathcal Q$ with $\varphi(0)=\xi_0$. Choose $\varrho<1$ such that $\varphi(\{|w|\le\varrho\})$ contains $[1,2]\times[-44,44]$, and let $\varrho'=\frac{1+\varrho}2$. Let $w_1,\dots,w_n$ be the zeros of $D\circ\varphi$ in $|w|\le\varrho'$, with multiplicities. By Jensen's formula $n\log\frac1{\varrho'}\le K$. Let $B(w)=\prod_i\frac{w-w_i}{1-\overline{w_i}w}$ and $g=(D\circ\varphi)/B$. Then $|g|\le e^K$ in the unit disc, $|g(0)|\ge1$, and $g$ has no zeros in $|w|\le\varrho'$. Harnack's inequality for the nonnegative harmonic function $K-\log|g|$ gives $\log|g|\ge-CK$ on $|w|\le\varrho$. Let $\varphi(w)=x+\ii y$ with $|w|\le\varrho$, and let $\xi_i=\varphi(w_i)$. As $\varphi$ is Lipschitz continuous on $|w|\le\varrho'$,
+\[
+|B(w)|\ge\prod_i\tfrac12|w-w_i|\ge\prod_i\tfrac1C|x+\ii y-\xi_i|\ge C^{-n}\prod_i|x-\re\xi_i| .
+\]
+Since $\int_1^2\log\frac1{|x-a|}dx\le\int_{-1/2}^{1/2}\log\frac1{|s|}ds<2$ for every $a\in\R$, there is $x\in[1,2]$ with $\sum_i\log\frac1{|x-\re\xi_i|}\le2n$. For this $x$ the claim holds, as $n\le CK$.
+\end{proof}
+
+\begin{lemma}\label{lem:line}
+There is an absolute constant $C_1$ such that, with $C_0(N)=e^{C_1(N+1)}$, the following holds. Let $L>0$, let $P_*\in\cL(\HH)$ with $\|P_*\|\le\frac14$, and let $N=\dim\ran\one_{[1/(11L),\,11/L]}(A)<\infty$. Then there is $x\in[1,2]$ such that for all $y\in\R$ the operator $I-P_*-L(x+\ii y)A$ is invertible and its inverse has norm at most $C_0(N)$.
+\end{lemma}
+
+\begin{proof}
+Let $\Pi_0=\one_{[1/(11L),\,11/L]}(A)$ and $\Pi_1=I-\Pi_0$. For $\xi$ with $\frac12<\re\xi<\frac52$ let $T(\xi)=I-P_*-L\xi A$ and $T_{ij}=\Pi_iT(\xi)\Pi_j$. As $A$ commutes with $\Pi_0$ and $\Pi_1$, $T_{01}=-\Pi_0P_*\Pi_1$ and $T_{10}=-\Pi_1P_*\Pi_0$.
+
+\emph{The block $T_{11}$.} On $\ran\Pi_1$ let $\mathsf J=\one_{(-\infty,1/(11L))}(A)-\one_{(11/L,\infty)}(A)$. If $a<\frac1{11L}$, then $\re(1-L\xi a)\ge1-\frac5{22}$; if $a>\frac{11}L$, then $\re(L\xi a-1)\ge\frac92$. So $\re\ip{\mathsf JT_{11}w}w\ge(\frac{17}{22}-\frac14)|w|^2\ge\frac12|w|^2$ for $w\in\ran\Pi_1$. Hence $T_{11}$ is invertible on $\ran\Pi_1$, and $\|T_{11}^{-1}\|\le2$. If $N=0$, we are done.
+
+\emph{Schur complement.} On $\ran\Pi_0$ let $\Sigma(\xi)=T_{00}-T_{01}T_{11}^{-1}T_{10}=-\xi B+E(\xi)$, where $B$ is the restriction of $LA$ to $\ran\Pi_0$, so that $\frac1{11}\le B\le11$, and where $E$ is holomorphic in $\xi$ with $\|E\|\le1+\frac14+\frac18<2$. $T(\xi)$ is invertible if and only if $\Sigma(\xi)$ is, and $\|T^{-1}\|\le2+\frac94\|\Sigma^{-1}\|$. Let $X=B^{-1}E$. Then $\|X\|\le22$ and $\|\Sigma^{-1}\|\le11\|(\xi-X(\xi))^{-1}\|$. If $|\xi|\ge44$, then $\|(\xi-X)^{-1}\|\le\frac1{22}$. If $|\xi|\le44$, then $\|(\xi-X)^{-1}\|\le66^{N-1}/|D(\xi)|$ with $D(\xi)=\det(\xi-X(\xi))$, because $\|S^{-1}\|\le\|S\|^{N-1}/|\det S|$ for $N\times N$ matrices. In $\mathcal Q$ we have $|D|\le120^N$. As $|\xi_0|\ge44$, all singular values of $\xi_0-X(\xi_0)$ are at least $22$, so $|D(\xi_0)|\ge1$. Now Lemma~\ref{lem:minmod} with $K=N\log120$ gives an $x\in[1,2]$ with $|D(x+\ii y)|\ge e^{-CN}$ for $|y|\le44$, and the claim follows.
+\end{proof}
+
+\subsection{The passage through an octave takes time}
+Let $N_k$ be as in Theorem~\ref{thm:A}(a), and put $1/C_0(\infty)=0$.
+
+\begin{proposition}\label{prop:octave}
+Let $t_0<t_*$ and let $P\colon[t_0,\infty)\to\cL(\HH)$ be Lipschitz continuous with $\sup\|P\|\le\frac14$. Let $e\in L^2((t_0,\infty);\HH)$, $Ae\in H^1((t_0,\infty);\HH)$ and $(Ae)'=-(I-P(t))e$ almost everywhere. Suppose that $e=0$ almost everywhere on $(t_*,\infty)$, but on no interval $(t,\infty)$ with $t_0<t<t_*$. Then $\sum_{k\ge1}1/C_0(N_k)<\infty$.
+\end{proposition}
+
+\begin{proof}
+Let $K_P\ge1$ be a Lipschitz constant of $P$. For $t\ge t_0$ let $E(t)=\bigl(\int_t^\infty|e|^2\bigr)^{1/2}$. This function is continuous and nonincreasing, positive for $t<t_*$, and $0$ for $t\ge t_*$. For $\mu>0$ let $\hat t(\mu)\in[t_0,t_*)$ be a point at which $e^{\mu t}E(t)$ attains its maximum over $[t_0,\infty)$. So
+\begin{equation}\label{eq:max}
+E(t)\le e^{\mu(\hat t(\mu)-t)}E(\hat t(\mu))\qquad(t\ge t_0).
+\end{equation}
+If $\mu<\mu'$, then $\hat t(\mu)\le\hat t(\mu')$; to see this, multiply \eqref{eq:max} for $\mu$ at $t=\hat t(\mu')$ and \eqref{eq:max} for $\mu'$ at $t=\hat t(\mu)$. Moreover $\hat t(\mu)\to t_*$ as $\mu\to\infty$, since for $t_0\le t<t''<t_*$ and large $\mu$ we have $e^{\mu(t''-t)}E(t'')>E(t_0)$. Let
+\[
+s_k=\min\Bigl(\frac1{2K_PC_0(N_k)},\,t_*-t_0\Bigr),\qquad\hat t_-=\hat t(2^{k-1}),\qquad\hat t_+=\hat t(2^{k+2}).
+\]
+We claim: \emph{if $k$ is large and $C_0(N_k)\le2^{k/2}$, then $\hat t_+-\hat t_-\ge\frac14s_k$.} Suppose that this is false for some large $k$ with $C_0(N_k)\le2^{k/2}$, and let $w_-=\hat t_--\frac14s_k$ and $w_+=\hat t_++\frac14s_k$. If $k$ is large enough, then $w_-\ge t_0$. Moreover $w_+-w_-<s_k$. Let $P_*=P(\hat t_-)$. Then $\|P(t)-P_*\|\le K_Ps_k\le\frac1{2C_0(N_k)}$ on $[w_-,w_+]$. Take $x$ from Lemma~\ref{lem:line} for $L=2^k$ and $P_*$, and let $\lambda=2^kx\in[2^k,2^{k+1}]$. Let $\eta=2^{-7}s_k$, and let $\zeta\in C^\infty(\R)$ with $0\le\zeta\le1$, $\zeta=0$ outside $(w_-,w_+)$, $\zeta=1$ on $[w_-+\eta,w_+-\eta]$ and $|\zeta'|\le2/\eta$. The function $v=\zeta e^{\lambda t}e$, extended by $0$, satisfies $Av\in H^1(\R)$ and
+\[
+(Av)'=\lambda Av-(I-P_*)v+g,\qquad g=(P(t)-P_*)v+\zeta'e^{\lambda t}Ae .
+\]
+Taking Fourier transforms we get $[I-P_*-(\lambda-\ii\sigma)A]\hat v(\sigma)=\hat g(\sigma)$, so $\|v\|_{L^2}\le C_0(N_k)\|g\|_{L^2}\le\frac12\|v\|_{L^2}+C_0(N_k)\|\zeta'e^{\lambda t}Ae\|_{L^2}$. Hence
+\begin{equation}\label{eq:absorb}
+\|v\|_{L^2}\le2C_0(N_k)\,\|\zeta'e^{\lambda t}Ae\|_{L^2} .
+\end{equation}
+
+Let $\hat t=\hat t(\lambda)\in[\hat t_-,\hat t_+]$ and $m=e^{\lambda\hat t}E(\hat t)>0$. \emph{Left side of \eqref{eq:absorb}.} On $[\hat t,\hat t+\eta]$ we have $\zeta=1$, and $E(\hat t+\eta)\le e^{-\lambda\eta}E(\hat t)$ by \eqref{eq:max}. For large $k$, $\lambda\eta\ge2^{k-7}s_k\ge1$. So $\|v\|^2_{L^2}\ge e^{2\lambda\hat t}(E(\hat t)^2-E(\hat t+\eta)^2)\ge\frac12m^2$. \emph{Right side.} We have
+\[
+\|\zeta'e^{\lambda t}Ae\|_{L^2}\le\frac{2\|A\|}\eta\Bigl(e^{\lambda(w_-+\eta)}E(w_-)+e^{\lambda w_+}E(w_+-\eta)\Bigr).
+\]
+By \eqref{eq:max} for $\mu=2^{k-1}$ and then for $\mu=\lambda$,
+\[
+e^{\lambda w_-}E(w_-)\le e^{\lambda w_-+2^{k-1}(\hat t_--w_-)+\lambda(\hat t-\hat t_-)}E(\hat t)=m\,e^{-(\lambda-2^{k-1})(\hat t_--w_-)}\le m\,e^{-2^{k-3}s_k} .
+\]
+In the same way, with $\mu=2^{k+2}$, $e^{\lambda(w_+-\eta)}E(w_+-\eta)\le m\,e^{-(2^{k+2}-\lambda)(w_+-\eta-\hat t_+)}\le m\,e^{-2^{k+1}s_k/8}\le m\,e^{-2^{k-3}s_k}$. As $\lambda\eta\le2^{k-6}s_k$, the right side of \eqref{eq:absorb} is at most $C\|A\|C_0(N_k)\,s_k^{-1}\,m\,e^{-2^{k-4}s_k}$. So \eqref{eq:absorb} gives
+\[
+e^{2^{k-4}s_k}\le C\|A\|\,C_0(N_k)\,s_k^{-1} .
+\]
+But $C_0(N_k)\le2^{k/2}$, and $s_k\ge c2^{-k/2}$ for large $k$, with $c>0$ depending on $K_P$. So for large $k$ the left side is at least $\exp(c2^{k/2-4})$ and the right side is at most $C'2^k$, where $C'$ does not depend on $k$. This is a contradiction, and the claim is proved.
+
+Every point lies in at most three of the intervals $[2^{k-1},2^{k+2})$. So we can sum the claim over all $k$ to which it applies, and get $\sum s_k\le12(t_*-t_0)$ for these $k$. So $1/C_0(N_k)=2K_Ps_k$ for all but finitely many of them. For the other large $k$ we have $1/C_0(N_k)<2^{-k/2}$. Hence $\sum_k1/C_0(N_k)<\infty$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:A}(a)}]
+Let $\cG$ satisfy \eqref{eq:G}, and let $x_1\ne x_2$ be bounded weak solutions that agree on $(t',\infty)$. By \cite[Theorem~1.3]{NZ} they are $C^\infty$ on $(0,\infty)$, with derivatives that are bounded on $[t_0,\infty)$ for every $t_0>0$. The difference $e=x_1-x_2$ satisfies \eqref{eq:lin}, where $\|P\|\le\frac14$, and $P$ is Lipschitz continuous on $[t_0,\infty)$, because $D^2\cG$ is bounded. Let $t_*>0$ be the infimum of all $t>0$ with $e=0$ on $(t,\infty)$, and let $0<t_0<t_*$. By Proposition~\ref{prop:octave} $\sum_ke^{-C_1(N_k+1)}<\infty$. So backward uniqueness holds if $\sum_ke^{-C_1N_k}=\infty$.
+\end{proof}
+
+\subsection{Spectral gaps}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:A}(b)}]
+Let $g_*=\inf_n\frac{\beta_n-\alpha_n}{\beta_n+\alpha_n}-\gamma>0$ and
+\[
+\lambda_n=\frac2{\alpha_n+\beta_n},\qquad\mathsf J_n=\one_{(-\infty,\alpha_n]}(A)-\one_{[\beta_n,\infty)}(A).
+\]
+Then $\mathsf J_n^2=I$. By the spectral theorem $\mathsf J_n(I-\lambda_nA)\ge\frac{\beta_n-\alpha_n}{\beta_n+\alpha_n}I\ge(g_*+\gamma)I$ and $A\mathsf J_n\le\alpha_nI$. Let $x_1,x_2$ be weak solutions that agree for large $t$, $e=x_1-x_2$ and $f=\cG(x_1)-\cG(x_2)$, so that $|f|\le\gamma|e|$ and $(Ae)'=-e+f$. Suppose that $e$ is not $0$ almost everywhere, and let $t_*\in(0,\infty)$ be the infimum of all $t$ with $e=0$ almost everywhere on $(t,\infty)$. The function $w=e^{\lambda_nt}e$ satisfies $(Aw)'=-(I-\lambda_nA)w+e^{\lambda_nt}f$. By \eqref{eq:energy} for the bounded self-adjoint operator $A\mathsf J_n$,
+\[
+\tfrac d{dt}\ip{A\mathsf J_nw}w=-2\ip{\mathsf J_n(I-\lambda_nA)w}w+2\ip{e^{\lambda_nt}f}{\mathsf J_nw}\le-2g_*|w|^2 .
+\]
+Let $F(t)=\int_t^{t_*}|w|^2$. We integrate from $t$ to $t_*$ and get $\alpha_n|w(t)|^2\ge\ip{A\mathsf J_nw}w(t)\ge2g_*F(t)$ for almost every $t<t_*$, that is, $-F'\ge\frac{2g_*}{\alpha_n}F$. So $F(s_1)\ge e^{2g_*(s_2-s_1)/\alpha_n}F(s_2)$ for $0<s_1<s_2<t_*$. As $\lambda_n\le1/\alpha_n$,
+\[
+\int_{s_1}^{t_*}|e|^2\ge e^{-2\lambda_n(t_*-s_2)+2g_*(s_2-s_1)/\alpha_n}\int_{s_2}^{t_*}|e|^2\ge\exp\Bigl(\frac2{\alpha_n}\bigl[g_*(s_2-s_1)-(t_*-s_2)\bigr]\Bigr)\int_{s_2}^{t_*}|e|^2 .
+\]
+Fix $s_1$, and choose $s_2<t_*$ so close to $t_*$ that the bracket is positive. The last integral is positive, and $\alpha_n\to0$ gives a contradiction.
+\end{proof}
+
+\section{Operators with many eigenvalues near \texorpdfstring{$0$}{0}}\label{s:many}
+
+We prove (c) of Theorem~\ref{thm:A}. We construct a coupling $P(t)$ and a solution $e$ of $(Ae)'=-(I-P(t))e$ that vanishes exactly for $t\ge t_*$, and apply Proposition~\ref{prop:nonlinear}.
+
+\subsection{Parameters and vectors}
+Let $h$, $\beta$ and $\Lambda$ be as in Section~\ref{s:short}; we fix them once and for all. Given $\gamma\in(0,\frac14]$, let
+\[
+c=\frac\gamma{8\Lambda}\le\frac1{32},\qquad\varrho=1+\frac c8,\qquad\mu_k=\varrho^k,\qquad J_k=(\varrho^{-k-1},\varrho^{-k}],\qquad T_k=\frac1{k^2} .
+\]
+Let $A$ satisfy \eqref{eq:many} with this $\varrho$, let $n_k=\dim\ran\one_{J_k}(A)$, and let $d_k=\min(k,\inf_{i\ge k}n_i)$. Then $d_k$ is finite, $d_k\le n_k$, and $d_k/\log k\to\infty$. Hence, for all $j\ge0$ and $\delta>0$,
+\begin{equation}\label{eq:fast}
+k^je^{-d_k/4}\to0,\qquad\mu_k^je^{-\delta\mu_k/k^2}\to0\qquad(k\to\infty).
+\end{equation}
+
+Fix $k_{00}$ with $n_{k_{00}}\ge1$ and a unit vector $\phi_0\in\ran\one_{J_{k_{00}}}(A)$, and let $a_0=\ip{A\phi_0}{\phi_0}$ and $f_0=A\phi_0-a_0\phi_0$. As $a_0\ge\varrho^{-k_{00}-1}$ and $J_{k_{00}}$ has length $(\varrho-1)\varrho^{-k_{00}-1}$,
+\begin{equation}\label{eq:f0}
+|f_0|\le(\varrho-1)a_0=\tfrac c8a_0 .
+\end{equation}
+Let $k_0>k_{00}$ be a large integer, in particular so large that $d_k\ge1$ for $k\ge k_0$, and let $\eps_0\in(0,1]$; both are chosen at the end. For $k\ge k_0$ let $\eps_k=\eps_0e^{-3\mu_k}$. We divide $J_k$ into finitely many intervals of length at most $\eps_k$. The ranges of their spectral projections are orthogonal and span $\ran\one_{J_k}(A)$. So we can choose orthonormal vectors $\phi_{k,1},\dots,\phi_{k,d_k}\in\ran\one_{J_k}(A)$, each in one of these ranges, and numbers $\alpha_{k,j}\in J_k$ with
+\begin{equation}\label{eq:approx}
+A\phi_{k,j}=\alpha_{k,j}\phi_{k,j}+r_{k,j},\qquad|r_{k,j}|\le\eps_k .
+\end{equation}
+All vectors $\phi_0,\phi_{k,j}$ are orthonormal. Let $\HH_1$ be the closed span of the $\phi_{k,j}$, $k\ge k_0$, and $\Pi_1$ the orthogonal projection onto $\HH_1$. On $\HH_1$ let $S$ be the shift, $S\phi_{k,j}=\phi_{k,j+1}$ for $j<d_k$ and $S\phi_{k,d_k}=0$, and let $B\phi_{k,j}=\alpha_{k,j}\mu_k\phi_{k,j}$. As $\alpha_{k,j}\mu_k\in(\varrho^{-1},1]$,
+\begin{equation}\label{eq:B}
+\|S\|\le1,\qquad\|B\|\le1,\qquad\|I-B\|\le\tfrac c8 .
+\end{equation}
+
+In this section $C$ and $C_m$ denote constants that depend only on $c$ and $h$, and on $m$ in the case of $C_m$. They do not depend on $k$, $k_0$, $\eps_0$ or the choice of the vectors.
+
+\subsection{Time intervals}
+Let $\tau_{k_0}=0$, and for $k\ge k_0$
+\[
+\sigma_k=\tau_k+\tfrac38T_k,\qquad\tau_{k+1}=\sigma_k+\tfrac38T_{k+1},\qquad t_*=\lim_{k\to\infty}\sigma_k<\infty .
+\]
+Let $\sigma_{k_0-1}=-\frac38T_{k_0}$ and $\theta_k=\frac18T_{k+1}\le\frac18T_k$ for $k\ge k_0-1$. The intervals $[\sigma_k-\theta_k,\sigma_k+\theta_k]$ are disjoint, since $\sigma_k-\sigma_{k-1}=\frac34T_k$. The solution will live in the $k$-th block, that is, in the span of $\phi_{k,1},\dots,\phi_{k,d_k}$, essentially for $\sigma_{k-1}\le t\le\sigma_k$.
+
+\subsection{One block}
+For $k\ge k_0$ and $z\in\C$ let
+\begin{gather*}
+g_k(z)=\exp\Bigl(-\frac{c\mu_k}{2T_k}(z-\tau_k)^2\Bigr),\qquad\ell_k(z)=e^{-\mu_k(z-\tau_k)}g_k(z),\qquad Q_{k,i}=\frac{g_k^{(i)}}{(c\mu_k)^ig_k}\quad(i\ge0),\\
+\hat v_k=\sum_{j=1}^{d_k}Q_{k,d_k-j}\,\phi_{k,j},\qquad v_k=\ell_k\hat v_k .
+\end{gather*}
+
+\begin{lemma}\label{lem:block}
+\textup{(a)} $\mu_k^{-1}v_k'=-\bigl(I-cS-cQ_{k,d_k}\,\phi_{k,1}\otimes\phi_{k,d_k}\bigr)v_k$, and $\ip{v_k}{\phi_{k,d_k}}=\ell_k$.
+
+\textup{(b)} If $k_0$ is large, then for all $k\ge k_0$, $m\ge0$ and real $t$ with $|t-\tau_k|\le\frac12T_k$
+\[
+|\hat v_k^{(m)}(t)|\le C_mk^{2m},\qquad|Q_{k,d_k}^{(m)}(t)|\le C_mk^{2m}e^{-d_k/4} .
+\]
+\end{lemma}
+
+\begin{proof}
+(a) We have $v_k=e^{-\mu_k(z-\tau_k)}\sum_{j}(c\mu_k)^{-(d_k-j)}g_k^{(d_k-j)}\phi_{k,j}$. Therefore
+\[
+\mu_k^{-1}v_k'=-v_k+c\,\ell_k\sum_{j=1}^{d_k}Q_{k,d_k-j+1}\,\phi_{k,j}=-v_k+cSv_k+c\,\ell_kQ_{k,d_k}\phi_{k,1},
+\]
+because the terms with $j\ge2$ are $Q_{k,d_k-(j-1)}S\phi_{k,j-1}$. As $Q_{k,0}=1$, $\ip{v_k}{\phi_{k,d_k}}=\ell_k$, and (a) follows.
+
+(b) Let $z$ be complex with $|z-\tau_k|\le\frac9{16}T_k$, and let $1\le i\le d_k$ and $\rho=\frac{8i}{5c\mu_k}$. Since $d_k\le k$ and $\mu_kT_k=\varrho^kk^{-2}$, we have $\rho\le\frac18T_k$ for $k\ge k_0$, if $k_0$ is large. For $|\zeta-z|\le\rho$
+\[
+\Bigl|\frac{g_k(\zeta)}{g_k(z)}\Bigr|\le\exp\Bigl(\frac{c\mu_k}{2T_k}\,|\zeta-z|\,|\zeta+z-2\tau_k|\Bigr)\le\exp\Bigl(\frac{c\mu_k}{2T_k}\,\rho\cdot\frac54T_k\Bigr)=e^i .
+\]
+So Cauchy's estimate and $i!\le e\sqrt i\,(i/e)^i$ give
+\[
+|Q_{k,i}(z)|\le(c\mu_k)^{-i}\,i!\,\rho^{-i}e^i=i!\Bigl(\frac{5e}{8i}\Bigr)^i\le e\sqrt i\,\bigl(\tfrac58\bigr)^i .
+\]
+Hence $|\hat v_k(z)|\le C$ and $|Q_{k,d_k}(z)|\le Ce^{-d_k/4}$, since $\log\frac85>\frac14$. Now apply Cauchy's estimate on discs of radius $\frac1{16}T_k$ around $t$.
+\end{proof}
+
+\subsection{From one block to the next}
+Define $a_k>0$ by $a_{k_0}=1$ and $a_{k+1}\ell_{k+1}(\sigma_k)=a_k\ell_k(\sigma_k)$, and let
+\[
+D_k(t)=\log\frac{a_{k+1}\ell_{k+1}(t)}{a_k\ell_k(t)},\qquad\text{so that}\quad D_k(\sigma_k)=0 .
+\]
+We have $-\ell_k'/\ell_k=\mu_k\bigl(1+c\,\frac{t-\tau_k}{T_k}\bigr)$. If $|t-\sigma_k|\le\theta_k$, then $\frac{t-\tau_k}{T_k}\in[\frac14,\frac12]$ and $\frac{t-\tau_{k+1}}{T_{k+1}}\in[-\frac12,-\frac14]$. Therefore
+\begin{equation}\label{eq:D}
+\tfrac{3c}8\mu_k\le D_k'(t)\le c\mu_k\qquad(|t-\sigma_k|\le\theta_k),
+\end{equation}
+because $(1+\frac c4)-(1+\frac c8)(1-\frac c4)\ge\frac{3c}8$ and $(1+\frac c2)-(1+\frac c8)(1-\frac c2)\le c$. So shortly before $\sigma_k$ the $k$-th state $a_kv_k$ is much larger than the next one, and shortly after $\sigma_k$ it is much smaller.
+
+For $a<b$ let $h_{a,b}(t)=h\bigl(\frac{t-a}{b-a}\bigr)$; this is $0$ for $t\le a$ and $1$ for $t\ge b$. For $k\ge k_0$ let
+\[
+h_k^{\rm on}=h_{\sigma_k-\frac12\theta_k,\,\sigma_k-\frac14\theta_k},\qquad h_k^0=h_{\sigma_k-\frac18\theta_k,\,\sigma_k+\frac18\theta_k},\qquad h_k^{\rm off}=h_{\sigma_k+\frac14\theta_k,\,\sigma_k+\frac12\theta_k},
+\]
+and $h_{k_0-1}^{\rm on}=h_{k_0-1}^0=1$. For $k\ge k_0$ put
+\[
+\chi_k=h_{k-1}^{\rm on}(1-h_k^{\rm off}),\quad p_k=h_{k-1}^0-h_k^0,\quad\eta_k=h_{\sigma_{k-1}-\theta_{k-1},\,\sigma_{k-1}-\frac12\theta_{k-1}}\bigl(1-h_{\sigma_k+\frac12\theta_k,\,\sigma_k+\theta_k}\bigr).
+\]
+On $I_0:=[-\frac14T_{k_0},t_*)$ the following holds. We have $\sum_kp_k=1$, $\chi_k=1$ on $\supp p_k$, and $\eta_k=1$ on $\supp\chi_k$. The support of $\eta_k$ lies in $|t-\tau_k|\le\frac12T_k$. If $\chi_k'(t)\ne0$, then either $\sigma_{k-1}-\frac12\theta_{k-1}\le t\le\sigma_{k-1}-\frac14\theta_{k-1}$ and $p_{k-1}=1$ near $t$, or $\sigma_k+\frac14\theta_k\le t\le\sigma_k+\frac12\theta_k$ and $p_{k+1}=1$ near $t$. The $m$-th derivatives of $\chi_k,p_k,\eta_k$ are at most $C_mk^{2m}$. Let
+\begin{equation}\label{eq:epsi}
+e=\sum_{k\ge k_0}a_k\chi_kv_k,\qquad\psi=\sum_{k\ge k_0}\frac{p_k}{a_k\ell_k}\,\phi_{k,d_k},\qquad\text{so that}\quad\ip e\psi=\sum_kp_k\chi_k=1\quad\text{on }I_0 .
+\end{equation}
+These sums are locally finite on $I_0$.
+
+\subsection{The equation}
+Let $b_{k,j}=\ip e{\phi_{k,j}}=a_k\chi_k\ell_kQ_{k,d_k-j}$. By \eqref{eq:approx} and the definition of $B$,
+\[
+(Ae)'=\sum_{k,j}b_{k,j}'\bigl(\alpha_{k,j}\phi_{k,j}+r_{k,j}\bigr)=B\sum_k\mu_k^{-1}(a_k\chi_kv_k)'+\sum_{k,j}b_{k,j}'\,r_{k,j} .
+\]
+We insert Lemma~\ref{lem:block}(a). As $\eta_k\chi_k=\chi_k$, we get
+\begin{gather}
+(Ae)'=-B\bigl(I-cS-R(t)\bigr)e+f(t),\qquad R(t)=c\sum_k\eta_k(t)\,Q_{k,d_k}(t)\ \phi_{k,1}\otimes\phi_{k,d_k},\label{eq:R}\\
+f(t)=B\sum_k\chi_k'\,\mu_k^{-1}a_kv_k+\sum_{k,j}b_{k,j}'\,r_{k,j} .\label{eq:f}
+\end{gather}
+By \eqref{eq:epsi} $f=(f\otimes\psi)e$. The sum $R(t)$ is defined for all $t<t_*$; it vanishes for $t\le-\frac12T_{k_0}$. Put $R(t)=0$ for $t\ge t_*$. Let $\zeta_0\in C^\infty(\R)$ with $0\le\zeta_0\le1$, $\zeta_0=0$ for $t\le-\frac16T_{k_0}$ and $\zeta_0=1$ for $t\ge0$. Let $F_0=\zeta_0\,f\otimes\psi$ on $I_0$, $F_0=0$ outside $I_0$, and
+\begin{equation}\label{eq:Pdef}
+P(t)=\bigl[I-B(I-cS-R(t))\bigr]\Pi_1+F_0(t)\qquad(t\in\R).
+\end{equation}
+Then $(Ae)'=-(I-P(t))e$ on $[0,t_*)$.
+
+\subsection{Estimates}
+We take $k_0$ so large that $k^2\le\mu_k$ for $k\ge k_0-1$, and that the constants $(\log\ell_k)''$ and $D_k''$ are at most $\mu_k^2$ in modulus for $k\ge k_0$. Then the $m$-th derivatives of $\chi_k$, $p_k$ and $\hat v_k$ are at most $C_m\mu_k^m$, those of $\ell_k$ at most $C_m\mu_k^m\ell_k$, and those of $e^{\pm D_k}$ at most $C_m\mu_k^me^{\pm D_k}$; for $\hat v_k$ and $\ell_k$ this holds if $|t-\tau_k|\le\frac12T_k$, and for $e^{\pm D_k}$ if $|t-\sigma_k|\le\theta_k$.
+
+\emph{The term $R$.} At most two terms in \eqref{eq:R} are different from $0$ at the same time. By Lemma~\ref{lem:block}(b) the $m$-th derivative of the $k$-th term is at most $C_mk^{2m}e^{-d_k/4}$. By \eqref{eq:fast} all derivatives of $R$ tend to $0$ as $t\uparrow t_*$. So $R\in C^\infty(\R;\cL(\HH_1))$, and $\sup\|R\|\to0$ as $k_0\to\infty$.
+
+\emph{The first part of $f\otimes\psi$.} Suppose that $\chi_k'(t)\ne0$. In the first of the two cases above, $\psi=\phi_{k-1,d_{k-1}}/(a_{k-1}\ell_{k-1})$ near $t$, and the contribution of $\chi_k'$ to $f\otimes\psi$ is
+\[
+\chi_k'\,\mu_k^{-1}e^{D_{k-1}}\,(B\hat v_k)\otimes\phi_{k-1,d_{k-1}},\qquad D_{k-1}(t)\le-\tfrac{3c}8\mu_{k-1}\cdot\tfrac14\theta_{k-1}
+\]
+by \eqref{eq:D}. In the second case it is $\chi_k'\,\mu_k^{-1}e^{-D_k}(B\hat v_k)\otimes\phi_{k+1,d_{k+1}}$, with $-D_k(t)\le-\frac{3c}{32}\mu_k\theta_k$. So the $m$-th derivatives of these terms are at most $C_m\mu_k^{m+1}\exp(-c_1\mu_k/k^2)$ with $c_1>0$ depending only on $c$. By \eqref{eq:fast} they tend to $0$ as $k\to\infty$.
+
+\emph{The second part of $f\otimes\psi$.} On $\supp p_k$ only the blocks $i\in\{k-1,k,k+1\}$ contribute, and
+\[
+\frac{p_k}{a_k\ell_k}\,b_{i,j}'\qquad\text{contains the factor}\qquad\frac{a_i\ell_i}{a_k\ell_k}=1,\ e^{D_k},\ e^{-D_{k-1}}\quad\text{for }i=k,\ k+1,\ k-1 .
+\]
+If $\chi_{k+1}(t)\ne0$ and $t\in\supp p_k$, then $\sigma_k-\frac12\theta_k\le t\le\sigma_k+\frac18\theta_k$, so $D_k(t)\le\frac18c\mu_k\theta_k\le\mu_k$ by \eqref{eq:D}. In the same way $-D_{k-1}(t)\le\mu_k$ if $\chi_{k-1}(t)\ne0$. So the $m$-th derivative of $\frac{p_k}{a_k\ell_k}b_{i,j}'$ is at most $C_m\mu_k^{m+1}e^{\mu_k}$. There are at most $3(k+1)$ pairs $(i,j)$, and $|r_{i,j}|\le\eps_0e^{-3\mu_{k-1}}\le\eps_0e^{-2\mu_k}$. So the $m$-th derivative of this part of $f\otimes\psi$ is at most $C_m\eps_0k\mu_k^{m+1}e^{-\mu_k}$ on $\supp p_k$, and it tends to $0$ as $k\to\infty$.
+
+Together this shows that all derivatives of $F_0$ tend to $0$ as $t\uparrow t_*$. So $F_0\in C^\infty(\R;\cL(\HH))$, and $\sup\|F_0\|\le\delta(k_0)+C\eps_0$, where $\delta(k_0)\to0$ as $k_0\to\infty$. (For $t<0$ the bound holds since $|\zeta_0|\le1$.) We choose first $k_0$ and then $\eps_0$ such that $\sup\|R\|+\sup\|F_0\|\le\frac c2$. By \eqref{eq:B}
+\[
+\sup\|P\|\le\|I-B\|+c+\tfrac c2\le2c=\frac\gamma{4\Lambda} .
+\]
+So $P\in C^\infty(\R;\cL(\HH))$, and $P$ has the same constant value for $t\le-\frac12T_{k_0}$ and for $t\ge t_*$.
+
+\emph{The solution.} For $|t-\tau_k|\le\frac12T_k$ we have $\frac12\mu_k\le-\ell_k'/\ell_k\le2\mu_k$. Let $s_k=a_k\ell_k(\sigma_k)$. Then $s_{k_0}\le1$ and $s_k\le s_{k-1}\exp(-\frac38\mu_kT_k)$ for $k>k_0$. Let $k\ge k_0+2$ and $t\in\supp\chi_k$. As $t\ge\sigma_{k-1}-\frac12\theta_{k-1}$ and $\theta_{k-1}=\frac18T_k$,
+\[
+a_k\ell_k(t)\le s_{k-1}e^{\mu_k\theta_{k-1}}\le\exp\bigl(-\tfrac38\mu_{k-1}T_{k-1}+\tfrac18\mu_kT_k\bigr)\le\exp\bigl(-\tfrac15\mu_{k-1}T_{k-1}\bigr).
+\]
+The $m$-th derivative of $a_k\chi_kv_k$ is at most $C_m\mu_k^m\,a_k\ell_k(t)$. So all derivatives of $e$ tend to $0$ as $t\uparrow t_*$, by \eqref{eq:fast}. We put $e(t)=0$ for $t\ge t_*$. Then $e\in C^\infty([0,\infty);\HH)$, $(Ae)'=-(I-P(t))e$ on $[0,\infty)$, and $e(t)\ne0$ for $0\le t<t_*$ by \eqref{eq:epsi}. Moreover $e(t)\in\HH_1$ is orthogonal to $\phi_0$.
+
+\subsection{Conclusion}
+By \eqref{eq:f0}, $|f_0|/a_0+\Lambda\sup\|P\|\le\frac c8+\frac\gamma4<\gamma$. So Proposition~\ref{prop:nonlinear}, with $t_1=\max(t_*,\frac12T_{k_0})$, gives the map $\cG$ and the two solutions. This proves Theorem~\ref{thm:A}(c).\qed
+
+\subsection{The examples}
+Here $\varrho>1$ is arbitrary. Let $A=\diag(e^{-n^p})$ with $p\ge1$, or $A=\diag(\varrho^{-n})$. The numbers $n^p$, or $n\log\varrho$, have gaps that are bounded from below, and $N_k$ counts those that lie in an interval of length $2\log11$. So $N_k$ is bounded, and (a) applies. Let $A=\diag(e^{-n^p})$ with $0<p<1$. The eigenvalue $e^{-n^p}$ lies in $(\varrho^{-k-1},\varrho^{-k}]$ if $k\log\varrho\le n^p<(k+1)\log\varrho$. This holds for at least $c'k^{1/p-1}-1$ integers $n$, with $c'>0$ depending on $p$ and $\varrho$. So \eqref{eq:many} holds for every $\varrho>1$. For $A=\diag(n^{-a})$ the condition is $\varrho^{k/a}\le n<\varrho^{(k+1)/a}$, and the number of these $n$ grows exponentially. If $(0,\eta)\subset\sigma(A)$, then for large $k$ the spectral projection for $(\varrho^{-k-1},\varrho^{-k}]$ has infinite rank.
+
+\begin{remark}\label{rem:reduced}
+Theorem~\ref{thm:A}(c) also applies, for every $\gamma$, to the operator in \eqref{eq:main} to which the steady Boltzmann equation for hard spheres is reduced near a noncharacteristic equilibrium. We use the following facts \cite{PZ,Zu}. In suitable variables the equation is $Aw_z=Q(w,w)$, where $A$ is the multiplication by $a(\xi)=\xi_1(1+|\xi|^2)^{-1/2}$ on a weighted $L^2$ space on $\R^3$. The linearization of $Q$ at the equilibrium is self-adjoint and equal to $-\nu_0+K$, where $K$ is compact and $\nu_0$ is the multiplication by the function $\nu_0(\xi)=c_0(1+|\xi|^2)^{-1/2}\int_{\R^3}|\xi-\xi_*|\,m(\xi_*)\,d\xi_*$ that comes from the loss term of $Q$, with $c_0>0$ and a Maxwellian density $m$; this function is continuous, and its values lie in a compact subset of $(0,\infty)$. The kernel of the linearization has finite dimension, and the linearization is negative definite on the orthogonal complement $\mathbb V$ of this kernel; let $E$ be its restriction to $\mathbb V$. The equilibrium is noncharacteristic if the compression of $A$ to the kernel is invertible. The reduced operator is then $(-E)^{-1/2}\,\Gamma\,(-E)^{-1/2}$ on $\mathbb V$, where $\Gamma$ differs from the compression of $A$ to $\mathbb V$ by an operator of finite rank.
+
+As $\mathbb V$ has finite codimension, compression to $\mathbb V$ is multiplicative up to operators of finite rank. So, modulo compact operators, $-E$ is the compression of $\nu_0$, $(-E)^{-1/2}$ is the compression of $\nu_0^{-1/2}$ (continuous functional calculus in the Calkin algebra), and the reduced operator is the compression of the multiplication by $a/\nu_0$. By Weyl's theorem the reduced operator and this multiplication have the same essential spectrum. The function $a/\nu_0$ is continuous, vanishes for $\xi_1=0$ and is positive for $\xi_1>0$, so its range contains an interval $[0,\eta]$ with $\eta>0$. Hence, for large $k$, the interval $(\varrho^{-k-1},\varrho^{-k}]$ contains points of the essential spectrum in its interior, its spectral projection has infinite rank, and \eqref{eq:many} holds for every $\varrho>1$.
+\end{remark}
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem{AN1}
+S.~Agmon and L.~Nirenberg, \emph{Properties of solutions of ordinary differential equations in Banach space}, Comm. Pure Appl. Math. \textbf{16} (1963), 121--239.
+
+\bibitem{AN2}
+S.~Agmon and L.~Nirenberg, \emph{Lower bounds and uniqueness theorems for solutions of differential equations in a Hilbert space}, Comm. Pure Appl. Math. \textbf{20} (1967), 207--229.
+
+\bibitem{Al}
+S.~Alinhac, \emph{Op\'erateurs elliptiques et probl\`eme de Cauchy}, Journ\'ees \'Equations aux d\'eriv\'ees partielles (1981), exp. no.~7, 1--5.
+
+\bibitem{BT}
+C.~Bardos and L.~Tartar, \emph{Sur l'unicit\'e r\'etrograde des \'equations paraboliques et quelques questions voisines}, Arch. Rational Mech. Anal. \textbf{50} (1973), 10--25.
+
+\bibitem{Da}
+E.~B.~Davies, \emph{Semi-classical states for non-self-adjoint Schr\"odinger operators}, Comm. Math. Phys. \textbf{200} (1999), 35--41.
+
+\bibitem{DP}
+D.~Del Santo and M.~Prizzi, \emph{Backward uniqueness for parabolic operators whose coefficients are non-Lipschitz continuous in time}, J. Math. Pures Appl. (9) \textbf{84} (2005), 471--491.
+
+\bibitem{DSZ}
+N.~Dencker, J.~Sj\"ostrand and M.~Zworski, \emph{Pseudospectra of semiclassical (pseudo-)differential operators}, Comm. Pure Appl. Math. \textbf{57} (2004), 384--415.
+
+\bibitem{EKZ}
+A.~Eden, S.~V.~Zelik and V.~K.~Kalantarov, \emph{Counterexamples to regularity of Ma\~n\'e projections in the theory of attractors}, Russian Math. Surveys \textbf{68} (2013), 199--226.
+
+\bibitem{Fr}
+A.~Friedman, \emph{Uniqueness of solutions of ordinary differential inequalities in Hilbert space}, Arch. Rational Mech. Anal. \textbf{17} (1964), 353--357.
+
+\bibitem{Gh}
+J.-M.~Ghidaglia, \emph{Some backward uniqueness results}, Nonlinear Anal. \textbf{10} (1986), 777--790.
+
+\bibitem{Ho}
+L.~H\"ormander, \emph{The Analysis of Linear Partial Differential Operators~I}, 2nd ed., Springer-Verlag, Berlin, 1990.
+
+\bibitem{Ho2}
+L.~H\"ormander, \emph{A counterexample of Gevrey class to the uniqueness of the Cauchy problem}, Math. Res. Lett. \textbf{7} (2000), 615--624.
+
+\bibitem{Iv1}
+Curated by Paata Ivanisvili, \emph{Backward uniqueness and non-uniqueness for a degenerate evolution equation}, companion preprint, 2026.
+
+\bibitem{Iv2}
+Curated by Paata Ivanisvili, \emph{Analyticity in time and backward uniqueness for a degenerate evolution equation}, companion preprint, 2026.
+
+\bibitem{Jo}
+J.~Johnsen, \emph{Isomorphic well-posedness of the final value problem for the heat equation with the homogeneous Neumann condition}, Integral Equations Operator Theory \textbf{92} (2020), no.~5, Paper No.~43.
+
+\bibitem{KR}
+Y.~Kannai and R.~C.~Raimondo, \emph{Quasi-analytic solutions of linear parabolic equations}, J. Anal. Math. \textbf{119} (2013), 115--145.
+
+\bibitem{KT}
+T.~Kato and H.~Tanabe, \emph{On the analyticity of solution of evolution equations}, Osaka J. Math. \textbf{4} (1967), 1--4.
+
+\bibitem{Ku}
+I.~Kukavica, \emph{Log-log convexity and backward uniqueness}, Proc. Amer. Math. Soc. \textbf{135} (2007), 2415--2421.
+
+\bibitem{LM}
+J.-L.~Lions and B.~Malgrange, \emph{Sur l'unicit\'e r\'etrograde dans les probl\`emes mixtes paraboliques}, Math. Scand. \textbf{8} (1960), 277--286.
+
+\bibitem{Ly}
+Yu.~I.~Lyubi\v{c}, \emph{Conditions for the uniqueness of the solution to Cauchy's abstract problem}, Dokl. Akad. Nauk SSSR \textbf{130} (1960), 969--972 (Russian); English transl., Soviet Math. Dokl. \textbf{1} (1960), 110--113.
+
+\bibitem{OP}
+K.~R.~Madou, I.~D.~Remizov and R.~Vafadar (eds.), \emph{Open problems in one-parameter operator semigroups theory}, unrefereed preprint, arXiv:2410.00416.
+
+\bibitem{Ma}
+N.~Mandache, \emph{On a counterexample concerning unique continuation for elliptic equations in divergence form}, Math. Phys. Anal. Geom. \textbf{1} (1998), 273--292.
+
+\bibitem{Mat}
+W.~Matsumoto, \emph{Uniqueness in the Cauchy problem for partial differential equations with multiple characteristic roots}, Proc. Japan Acad. \textbf{50} (1974), 100--103.
+
+\bibitem{Me}
+G.~M\'etivier, \emph{Counterexamples to H\"olmgren's uniqueness for analytic nonlinear Cauchy problems}, Invent. Math. \textbf{112} (1993), 217--222.
+
+\bibitem{Mi}
+K.~Miller, \emph{Nonunique continuation for uniformly parabolic and elliptic equations in self-adjoint divergence form with H\"older continuous coefficients}, Arch. Rational Mech. Anal. \textbf{54} (1974), 105--117.
+
+\bibitem{NZ}
+F.~Nazarov and K.~Zumbrun, \emph{Instantaneous smoothing and exponential decay of solutions for a degenerate evolution equation with application to Boltzmann's equation}, Kinet. Relat. Models \textbf{15} (2022), no.~4, 729--752; arXiv:2203.14862.
+
+\bibitem{Pl1}
+A.~Pli\'s, \emph{Non-uniqueness in Cauchy's problem for differential equations of elliptic type}, J. Math. Mech. \textbf{9} (1960), 557--562.
+
+\bibitem{Pl2}
+A.~Pli\'s, \emph{A smooth linear elliptic differential equation without any solution in a sphere}, Comm. Pure Appl. Math. \textbf{14} (1961), 599--617.
+
+\bibitem{PZ}
+A.~Pogan and K.~Zumbrun, \emph{Stable manifolds for a class of singular evolution equations and exponential decay of kinetic shocks}, Kinet. Relat. Models \textbf{12} (2019), 1--36.
+
+\bibitem{Ru}
+W.~Rudin, \emph{Real and Complex Analysis}, 3rd ed., McGraw-Hill, New York, 1987.
+
+\bibitem{Ta}
+H.~Tanabe, \emph{On regularity of solutions of abstract differential equations of parabolic type in Banach space}, J. Math. Soc. Japan \textbf{19} (1967), 521--542.
+
+\bibitem{Ty}
+A.~Tychonoff, \emph{Th\'eor\`emes d'unicit\'e pour l'\'equation de la chaleur}, Mat. Sb. \textbf{42} (1935), 199--216.
+
+\bibitem{Wa}
+K.~Watanabe, \emph{Sur l'unicit\'e r\'etrograde dans les probl\`emes mixtes paraboliques; Cas de dimension~1}, J. Math. Soc. Japan \textbf{42} (1990), 377--386.
+
+\bibitem{Zu}
+K.~Zumbrun, \emph{Invariant manifolds for a class of degenerate evolution equations and structure of kinetic shock layers}, Theory, numerics and applications of hyperbolic problems.~II, Springer Proc. Math. Stat. \textbf{237}, Springer, Cham, 2018, pp.~691--714.
+
+\end{thebibliography}
+
+\end{document}

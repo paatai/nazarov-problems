@@ -1,0 +1,7 @@
+(a) exponent of eps: n, measured (dir e1), measured (dir e2), generic value 5n(n-1), Theorem 7: 27 n(n-1)
+   2     10.0000     10.0000      10      54
+   3     30.0000     30.0000      30     162
+   4     60.0000     60.0000      60     324
+(b) n points on the line R e_1 with step 1/2 and step 2: logdet/n
+   step 0.5 [-7.843, -10.305, -12.03, -12.97, -13.294]
+   step 2.0 [-5.624, -5.672, -5.698, -5.711, -5.716]

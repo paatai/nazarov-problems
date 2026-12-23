@@ -1,0 +1,14 @@
+(1) a_n^2 (bond n-1,n), n = 0..3: [(v + 1)**2, (u - 1)*(u + 1)*(v - 1)*(v + 1), (v - 1)**2, (u - 1)*(u + 1)*(v - 1)*(v + 1)]
+    b_{n+1} (site n), n = 0..3   : [-u*(v - 1), -u*(v + 1), -u*(v + 1), -u*(v - 1)]
+    periodic     det(E - J) = (E - 2)*(E + 2)*(E + 2*u*v)**2
+    antiperiodic det(E - J) = -(-E**2 - 2*E*u*v + 2*E*v + 2*u*v**2 + 2*u - 2*v**2 + 2)*(E**2 + 2*E*u*v + 2*E*v + 2*u*v**2 + 2*u + 2*v**2 - 2)
+    antiperiodic eigenvalues: v(1-u) -+ s1, -v(1+u) -+ s2,  s1^2 = (1+u)(2-v^2(1-u)), s2^2 = (1-u)(2-v^2(1+u))
+    s1^2 - s2^2 = 4*u
+(2) s1^2 = 8*c**4 - 2*c**2 + 4*c + 2 ;  s2^2 = 8*c**4 - 2*c**2 - 4*c + 2
+    s1^2 + s2^2 = 16*c**4 - 4*c**2 + 4 ;  s1^2 s2^2 = 64*c**8 - 32*c**6 + 36*c**4 - 24*c**2 + 4
+    (1-3c^2)^2 - (s1 s2/2)^2 = -8*c**6*(2*c**2 - 1)
+    8(1 - 2c^2(1-c^2)) - (s1^2 + s2^2 + 4(1 - 3c^2)) = 0
+    min over c = j/4000, 1 <= j <= 1000, of (G - 2 sqrt2 c^3(1-c^2))/c^5 (sanity check, should be > 0): 4.24264
+    Taylor series of the gap at -sqrt2: 2*sqrt(2)*c**3 + sqrt(2)*c**5 + sqrt(2)*c**7 + O(c**8)
+(3) Taylor series of the corrected gap at -sqrt2: sqrt(2)*c**7 + O(c**8)
+(4) Taylor series of the gap at sqrt2: 4*sqrt(2)*c + 2*sqrt(2)*c**3 + O(c**4)

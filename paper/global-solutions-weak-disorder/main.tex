@@ -1,0 +1,762 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={One force, one solution in weak disorder},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\sE}{\mathsf{E}}
+\newcommand{\sP}{\mathsf{P}}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+
+\begin{document}
+
+\title[One force, one solution in weak disorder]{One force, one solution in weak disorder:\\ global solutions of the random Hamilton--Jacobi equation\\ in dimensions three and higher}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 60H15, 82D60; Secondary 35F21, 35R60, 60J50, 60K35}
+\keywords{stochastic heat equation, random Hamilton--Jacobi equation, directed polymers, weak disorder, global solutions, one force one solution principle, Martin boundary, negative moments}
+
+\begin{abstract}
+We consider the stochastic heat equation $\partial_tu=\frac12\Delta u+\beta u\,\xi$ in dimension $d\ge3$, where the Gaussian noise $\xi$ is white in time and mollified in space by a bounded non-negative kernel of compact support, and the random Hamilton--Jacobi equation solved by $\Phi=-\ln u$. Let $0<\beta<\beta_c$, where $\beta_c$ is the critical value of weak disorder. We prove that on one event of probability one the following holds for every fixed realization of the noise and for all $b\in\R^d$ at once. Up to an additive constant there is exactly one global solution $\Phi$, defined for all times, with $\Phi(x,t_1)=b\cdot x+o(|x|)$ at one time $t_1$; solutions that anticipate the noise are included. The positive global solutions of the stochastic heat equation are the mixtures of these solutions over $b$. Solutions with data $b\cdot x+\Psi(x)$ at time $-T$, where $\Psi$ grows sublinearly, converge to the global solution as $T\to\infty$, up to constants. For data at time $0$ the solutions approach the global solution as $t\to\infty$ in probability, and almost surely if $|\Psi(x)|\le A(1+|x|)^\sigma$ with $\sigma<1$; for some $\Psi$ of sublinear growth almost sure convergence fails. This proves a conjecture of Khanin and coauthors for this class of forcings. On the way we show that all negative moments of the partition functions are bounded for every $\beta<\beta_c$, which answers a question of Bazaes, Lammers and Mukherjee, and that the point-to-point partition functions factorize with a polynomial rate.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question}
+Let $\xi$ be a random potential on $\R^d\times\R$ (space $\times$ time). The random Hamilton--Jacobi equation and the stochastic heat equation
+\begin{equation}\label{eq:HJ}
+\partial_t\Phi+\tfrac12|\nabla\Phi|^2=\tfrac12\Delta\Phi-\xi,\qquad \partial_tu=\tfrac12\Delta u+u\,\xi
+\end{equation}
+are related by $\Phi=-\ln u$. A \emph{global solution} is a solution defined for all times. Hurth, Khanin, Navarro Lameda and Nazarov \cite[Section~1]{HKNN} state the ``main conjecture about the asymptotic behavior of the solutions'':
+\begin{quote}
+For a fixed value of the average velocity $b=\langle \nabla \Phi (x, \cdot)\rangle$, which is preserved by the equation, with probability one there exists a unique (up to an additive constant) global solution. This means that solutions starting from two different initial conditions $\Phi_1(x,0)=b\cdot x +\Psi_1(x,0)$, $\Phi_2(x,0)=b\cdot x +\Psi_2(x,0)$ approach each other up to an additive constant as $t\to \infty$, provided $\Psi_1(x,0)$ and $\Psi_2(x,0)$ are functions of sublinear growth in $\|x\|$ ([BK07]).
+\end{quote}
+Here [BK07] is \cite{BK07}. They do not name a class of potentials, and they do not say in which sense the solutions approach each other; we return to this after Theorem~\ref{thm:main} and in Theorem~\ref{thm:fail}. The general form, for all potentials whose space-time correlations decay exponentially, is \cite[Conjecture~1]{BK18}. In dimensions $d\ge3$ and for small potentials one is in the regime of \emph{weak disorder} of the associated directed polymers, and \cite{HKNN} propose to prove the conjecture there by means of a factorization formula for the partition functions, in the setting of the parabolic Anderson model on $\Z^d$ (see Remark~\ref{rem:lattice}).
+
+We prove the conjecture on $\R^d$ for Gaussian potentials that are white in time and mollified in space by a bounded non-negative kernel of compact support, for every coupling below the critical value of weak disorder, for all $b$ at once, and for almost every fixed realization of the noise.
+
+\subsection{Setting}\label{sec:setting}
+Let $d\ge3$, let $W$ be a Gaussian white noise on $\R\times\R^d$ (time $\times$ space) on a probability space with probability $\P$ and expectation $\E$, and let $\phi:\R^d\to[0,\infty)$ be bounded and measurable, with compact support, not almost everywhere zero. The noise $\xi(r,x)=\int\phi(x-w)\,W(r,dw)$ is white in time and has the spatial covariance
+\[
+R(x)=\int_{\R^d}\phi(x+w)\phi(w)\,dw ,
+\]
+a continuous, even, non-negative function with compact support, $R\le R(0)$. Let $\beta\ge0$ and $p_t(x)=(2\pi t)^{-d/2}e^{-|x|^2/(2t)}$. For a continuous path $X$ on a bounded set $I$ of times put
+\begin{equation}\label{eq:Phi}
+\Xi_I(X)=\exp\Bigl(\beta\int_I\int_{\R^d}\phi(X_r-w)\,W(dr,dw)-\frac{\beta^2}2R(0)|I|\Bigr).
+\end{equation}
+For $s<t$ let
+\begin{equation}\label{eq:Z}
+Z^{y,t}_{x,s}=p_{t-s}(y-x)\,\cZ^{y,t}_{x,s},\qquad \cZ^{y,t}_{x,s}=\sE\,\Xi_{[s,t]}(X),
+\end{equation}
+where $X$ is a Brownian bridge from $(x,s)$ to $(y,t)$, independent of $W$, with expectation $\sE$. The kernel has a version that is continuous and positive on $\{s<t\}$ (Lemma~\ref{lem:local}); we use this version. The (mild, It\^o) solution of $\partial_tu=\frac12\Delta u+\beta u\,\xi$ with data $f\ge0$ at time $s$ is $u(y,t)=\int f(x)Z^{y,t}_{x,s}\,dx$, and by definition $\Phi=-\ln u$ is the (Cole--Hopf) solution of the Hamilton--Jacobi equation in \eqref{eq:HJ} with the potential $\beta\xi-\frac{\beta^2}2R(0)$.
+
+Let $Z_T=\int Z^{y,T}_{0,0}\,dy$, a non-negative martingale in $T$ with mean $1$, and let
+\[
+\beta_c=\sup\{\beta\ge0:\ (Z_T)_{T\ge0}\text{ is uniformly integrable}\}.
+\]
+For $\beta<\beta_c$ the limit $Z_\infty=\lim Z_T$ is positive almost surely (weak disorder), for $\beta>\beta_c$ it is $0$ almost surely, and $0<\beta_c\le\infty$ \cite{MSZ16}, \cite[Section~1.2]{CNN22}; in these papers $\phi$ is smooth and even, which is not needed for these facts. (The proofs below use only the first one, which is proved again in \eqref{eq:pos}.) The so-called $L^2$ region, in which $\sup_T\E Z_T^2<\infty$, contains all small $\beta$ and is contained in $\{\beta\le\beta_c\}$.
+
+\emph{Global solutions for a fixed realization.} Fix a realization $\omega$ of the noise and $-\infty<t_0\le\infty$. A \emph{positive solution on} $(-\infty,t_0)$ is a function $u:\R^d\times(-\infty,t_0)\to(0,\infty)$, Borel measurable in the space variable, with
+\begin{equation}\label{eq:sol}
+u(y,t)=\int_{\R^d}u(x,s)\,Z^{y,t}_{x,s}(\omega)\,dx\qquad\text{for all }s<t<t_0,\ y\in\R^d .
+\end{equation}
+It is a \emph{positive global solution} if $t_0=\infty$. Nothing is assumed about the way in which $u$ depends on $\omega$; so solutions that anticipate the noise are included.
+
+A \emph{one-sided polymer} ending at $(y,t)$ is the law of a random path $(X_r)_{r<t}$ such that for every $s<t$, given $(X_r)_{r\le s}$, the path $(X_r)_{s<r<t}$ is distributed as the point-to-point polymer from $(X_s,s)$ to $(y,t)$. The latter is the Markov process on $(s,t)$ whose position at time $r$ has the density $Z^{z,r}_{x,s}Z^{y,t}_{z,r}/Z^{y,t}_{x,s}$, $z\in\R^d$, for $X_s=x$, and similarly for several times.
+
+\subsection{Results}
+
+\begin{theorem}\label{thm:main}
+Let $0\le\beta<\beta_c$. There is an event of probability one such that for every $\omega$ in this event the following holds.
+\begin{enumerate}
+\item[\textup{(i)}] \emph{Existence.} For every $v\in\R^d$ there is a positive global solution $\cK_v$ with $\cK_v(0,0)=1$. The function $\cK_v(y,t)$ is continuous in $(v,y,t)$, and with $m=m(d)$ and $C(\omega)<\infty$
+\[
+\bigl|\ln\cK_v(y,t)+v\cdot y-\tfrac12|v|^2t\bigr|\le C(\omega)+m\ln(1+|v|+|y|+|t|)\qquad\text{for all }v,y,t.
+\]
+\item[\textup{(ii)}] \emph{Limits of the kernels.} $Z^{y,t}_{x,s}/Z^{0,0}_{x,s}\to\cK_v(y,t)$ as $s\to-\infty$, $x/s\to v$, locally uniformly in $(v,y,t)$.
+\item[\textup{(iii)}] \emph{All solutions.} For every $t_0\in(-\infty,\infty]$ and every positive solution $u$ on $(-\infty,t_0)$ there is exactly one Borel measure $\mu$ on $\R^d$ with $u(y,t)=\int\cK_v(y,t)\,\mu(dv)$ for all $y$ and $t<t_0$.
+\item[\textup{(iv)}] \emph{Uniqueness.} If $u$ is a positive solution on $(-\infty,t_0)$ and $-\ln u(x,t_1)=b\cdot x+o(|x|)$ as $|x|\to\infty$ for one $t_1<t_0$ and some $b\in\R^d$, then $u=c\,\cK_b$ with a constant $c>0$.
+\item[\textup{(v)}] \emph{Attraction from the remote past.} Let $b\in\R^d$, let $\Psi$ be Borel measurable, locally bounded, $\Psi(x)=o(|x|)$ as $|x|\to\infty$, and let $u_T$ be the solution with data $e^{-b\cdot x-\Psi(x)}$ at time $-T$. Then $u_T(y,t)/u_T(0,0)\to\cK_b(y,t)$ as $T\to\infty$, locally uniformly in $(y,t)$.
+\item[\textup{(vi)}] \emph{Attraction as $t\to\infty$.} Let $b\in\R^d$, let $\Psi$ be Borel measurable with $|\Psi(x)|\le A(1+|x|)^\sigma$ for some $A<\infty$, $\sigma<1$, and let $u$ be the solution with data $e^{-b\cdot x-\Psi(x)}$ at time $0$. Then
+\[
+\ln\frac{u(y,t)}{u(0,t)}-\ln\frac{\cK_b(y,t)}{\cK_b(0,t)}\to0\quad\text{as }t\to\infty,\text{ locally uniformly in }y.
+\]
+\item[\textup{(vii)}] \emph{One-sided polymers.} For all $(y,t)$ and $v$ there is exactly one one-sided polymer ending at $(y,t)$ with $X_s/s\to v$ in probability as $s\to-\infty$. Every one-sided polymer ending at $(y,t)$ is a mixture of these.
+\end{enumerate}
+\end{theorem}
+
+\noindent\emph{In terms of the conjecture.} Let $\Phi_b=-\ln\cK_b$. Almost surely, for all $b\in\R^d$ at once, $\Phi_b$ is a global solution with average velocity $b$, and every global solution $\Phi$ with $\Phi(x,t_1)=b\cdot x+o(|x|)$ at one time is $\Phi_b$ plus a constant. By (ii), $\Phi_b(\cdot,t)-\Phi_b(0,t)$ depends only on the noise before time $t$, and it is a stationary process in $t$. For solutions $\Phi_1,\Phi_2$ with data $b\cdot x+\Psi_i(x)$ let $D(y,t)=[\Phi_1(y,t)-\Phi_1(0,t)]-[\Phi_2(y,t)-\Phi_2(0,t)]$.
+\begin{itemize}
+\item If the data are given at time $-T$ and $T\to\infty$, then almost surely $D(y,t)\to0$ for all $b$ and all $\Psi_i$ as in (v) at once. Bakhtin and Khanin \cite[Section~2]{BK18} call this pullback form the real meaning of the principle.
+\item If the data are given at time $0$ and $t\to\infty$, then for fixed $b$ and $\Psi_1,\Psi_2$ as in (v), $D(y,t)\to0$ in probability. This follows from (v) by stationarity: the profile $u(\cdot,t)/u(0,t)$ for data at time $0$ has, jointly with $\cK_b(\cdot,t)/\cK_b(0,t)$, the same law as the profile at time $0$ for the same data at time $-t$, jointly with $\cK_b(\cdot,0)$. If $|\Psi_i(x)|\le A(1+|x|)^\sigma$, the convergence is almost sure by (vi).
+\end{itemize}
+Part (vii) is an analogue for positive viscosity of \cite[Conjecture~2, (1)--(3)]{BK18} on one-sided minimisers; compare \cite[Section~3]{BK18}.
+
+Almost sure convergence as $t\to\infty$ cannot be expected for all $\Psi_i$ of sublinear growth:
+
+\begin{theorem}\label{thm:fail}
+Let $0<\beta<\beta_c$ and $y\ne0$. There is $\Psi\in C^\infty(\R^d)$ with $\nabla\Psi(x)\to0$ as $|x|\to\infty$ such that for the solutions $\Phi^\Psi$ and $\Phi^0$ of the Hamilton--Jacobi equation with data $\Psi$ and $0$ at time $0$, almost surely,
+\[
+\limsup_{t\to\infty}\bigl|[\Phi^\Psi(y,t)-\Phi^\Psi(0,t)]-[\Phi^0(y,t)-\Phi^0(0,t)]\bigr|=\infty .
+\]
+\end{theorem}
+
+Theorem~\ref{thm:main} rests on three estimates for partition functions. For $a\in\R^d$ and $\tau>0$ let $Z^{+,\tau}_{x,s;a}=\sE\,\Xi_{[s,s+\tau]}(X)$ for a Brownian motion $X$ with drift $a$ that starts at $(x,s)$, and $Z^{-,\tau}_{y,t;a}=\sE\,\Xi_{[t-\tau,t]}(X)$ for a Brownian motion with drift $a$ that ends at $(y,t)$, that is, $X_r=y-a(t-r)+B_{t-r}$. We write $\|\cdot\|_p$ for the norm of $L^p(\P)$.
+
+\begin{theorem}\label{thm:W}
+Let $0\le\beta<\beta_c$. There are $p\in(1,2]$, $\theta\in(0,1]$, $C$ and $C_q$, $q<\infty$, such that for all $s<t$, $T=t-s$, all $x,y,a\in\R^d$ and $\tau>0$:
+\begin{enumerate}
+\item[\textup{(W1)}] $\|\cZ^{y,t}_{x,s}\|_p\le C$;
+\item[\textup{(W2)}] $\displaystyle\E\bigl|\cZ^{y,t}_{x,s}-Z^{+,\sqrt T}_{x,s;a}\,Z^{-,\sqrt T}_{y,t;a}\bigr|\le C\Bigl(T^{-\theta}+\Bigl|a-\frac{y-x}T\Bigr|^\theta\Bigr)$ if $T\ge16$;
+\item[\textup{(W3)}] $\E(\cZ^{y,t}_{x,s})^{-q}\le C_q$, $\E(Z^{+,\tau}_{x,s;a})^{-q}\le C_q$ and $\E(Z^{-,\tau}_{y,t;a})^{-q}\le C_q$ for every $q<\infty$.
+\end{enumerate}
+\end{theorem}
+
+In particular $\sup_T\E Z_T^{-q}<\infty$ for all $q<\infty$ and all $\beta<\beta_c$. In the $L^2$ region this is due to Comets, Cosco and Mukherjee \cite[Theorem~1.3]{CCM20}. For all $\beta<\beta_c$ Bazaes, Lammers and Mukherjee \cite[Theorem~2.3]{BLM24} proved that $\E Z_\infty^{-q}<\infty$ for some $q>0$, and they call it an open problem to prove this for all $q$ \cite[Remark~4]{BLM24}. (W2) is a factorization formula in the sense of \cite{HKNN}, with a polynomial rate, for all end points, if the drift $a$ is the velocity $(y-x)/T$. In \cite{HKNN} the factors are limits of partition functions for infinitely long paths; here they belong to the time intervals of length $\sqrt T$ at the two ends, so they are independent.
+
+\subsection{What was known}
+\emph{The conjecture.} In $d=1$ uniqueness and attraction were proved by Bakhtin, Cator and Khanin \cite{BCK} and by Bakhtin and Li \cite{BL19} by a different mechanism. For $d\ge3$ and weak forcing it is said in \cite[Section~2]{BK18} that the principle ``also can be proved''; no proof is given there. For $d\ge3$ and small coupling Kifer \cite[Theorem~2.7]{Kif} proved the existence of a stationary solution for $b=0$, which attracts solutions with stationary square integrable data; see also \cite{CCM20,CNN22}, \cite{Dun20} for $d=3$ and every coupling, and \cite{DGRZ21} for forcing that is correlated in time. For every $b$, in every dimension, Li \cite[Theorems~3.1 and~3.5]{Li26} (unrefereed preprint) proved the existence of global solutions, and of one-sided polymers with the asymptotic velocity $b$, for forcing that is white in time; uniqueness and almost sure attraction are proved there for $d=1$. For bounded data, respectively bounded second moments, there are results of Chen \cite{Ch26} and of Joseph, Khoshnevisan, Kim and Mueller \cite{JKKM26} (unrefereed preprints). For the parabolic Anderson model on $\Z^d$, $d\ge3$, with independent Brownian motions, $b=0$ and small $\beta$, Navarro Lameda \cite{NL20} and Hurth, Khanin and Navarro Lameda \cite{HKN26} (unrefereed preprint) proved attraction in probability for data with $|\ln f(x)|\le c|x|^{1-\eps}$, and the uniqueness of time-stationary global solutions with $\ln Z(x)=o(|x|^{1-\eps})$. They write that ``at present there are only few mathematical results supporting this conjecture'', and they expect the extension to continuous space, to $b\ne0$, to the whole $L^2$ region and possibly to all of weak disorder.
+
+\emph{Factorization.} After Sinai \cite{Sin} factorization formulas in the $L^2$ region were proved in \cite{Kif,Var06,HKNN}, for the parabolic Anderson model on $\Z^d$ with small $\beta$ in \cite{HKN26b} (unrefereed preprint), and in our setting in \cite[Theorem~B.1]{CNN22}. For polymers on $\Z^d$ in discrete time and an i.i.d.\ environment, Junk \cite{JunJ} and Junk and Lacoin \cite{JL26} (unrefereed preprint) proved local limit theorems beyond the $L^2$ region.
+
+\emph{Moments.} Let $p^*(\beta)=\sup\{p:\sup_T\E Z_T^p<\infty\}$. For discrete polymers $p^*\ge1+\frac2d$ in weak disorder is due to Junk \cite{Jun25} and to Junk and Lacoin \cite{JL25}, and $p^*$ is strictly decreasing up to $\beta_c$ \cite{JunJ,JL26b}; we adapt these results in Section~\ref{sec:moments}. Junk and Nakajima \cite[Theorem~1.2]{JN25} proved bounds for all negative moments of discrete polymers if $p^*>1+\frac2d$ and the environment has a concentration property. In the present model, for smooth radial $\phi$, He \cite[Theorem~1]{He26} (unrefereed preprint) states that $\P(Z_\infty>u)$ is of the order $u^{-p^*}$ with $1<p^*<\infty$ for all $0<\beta<\beta_c$, as was proved in \cite{JL25} for discrete polymers; the bound $p^*\ge1+\frac2d$ is not in that text.
+
+\emph{Ancient positive solutions.} For $\beta=0$, (iii) is the theorem of Widder \cite{Wid63}, see also \cite{LZ19}: the positive solutions of the heat equation on $\R^d\times\R$ are the mixtures of the functions $e^{-v\cdot y+|v|^2t/2}$. Chen \cite[Section~1]{Ch26} conjectures a representation of this kind for the invariant measures in weak disorder, and He \cite{He26b} (unrefereed preprint) deduces it from the existence of the stationary solutions that belong to the points of the boundary. For the directed landscape, where $d=1$, see \cite{RAS26} (unrefereed preprint).
+
+As far as we know, for $d\ge3$ parts (ii)--(vi) of Theorem~\ref{thm:main}, the uniqueness and the description of all one-sided polymers in (vii), Theorem~\ref{thm:fail}, and (W2) and (W3) for all $\beta<\beta_c$ in the present model are new.
+
+\subsection{Ideas of the proofs}
+\emph{Moments} (Section~\ref{sec:moments}). By hypercontractivity $p^*(\beta)>1+\frac2d$ for $\beta<\beta_c$. The exponent $1+\frac2d$ is exactly what makes the sum $\sum_kk^{-d(p-1)/2}$ converge, which controls the influence of the noise at times far from the end points; this gives (W2). For (W3) let $F_\gamma$ be a partition function with coupling $\gamma$ and $G(\gamma)=-\E\ln F_\gamma$. The Gaussian Poincar\'e inequality gives $\Var(\ln F_\gamma)\le\gamma G'(\gamma)$, and since $F_\gamma\ge\frac12$ with a probability bounded from below, $G^2\le C\gamma G'$ as long as $G$ is large. A function with this property cannot be large at $\beta$ and finite up to $\beta'>\beta$. So $G$ is bounded, and Gaussian concentration gives all negative moments.
+
+\emph{All velocities and all starting points at once} (Section~\ref{sec:mixing}). We have to compare $Z^{y,t}_{x,s}/Z^{0,0}_{x,s}$ for two starting points with almost the same velocity $x/s$. Only a moment of some order $p>1$ is available, which is far too little for a union bound. Consider the polymer at the dyadic distances $2^i$ from its end point. It is a Markov chain whose transition kernels do not depend on the starting point. By (W2) and (W3) the kernels at the scale $2^i$ mix, except at points that are exceptional with a small conditional probability, given the noise closer to the end point. There are about $\log_2T$ scales, and the probabilities of exceptional events multiply; so a coupling of the two chains fails only with probability $T^{-C_0}$, where $C_0$ is as large as we like. After this a union bound over a grid of parameters is possible.
+
+\emph{A deterministic argument} (Section~\ref{sec:det}). From then on the realization of the noise is fixed. If $u$ is a positive global solution, the measures $u(x,s)Z^{0,t_1}_{x,s}\,dx$, transported by $x\mapsto x/s$, are tight, and their limits as $s\to-\infty$ give the representing measure. This is Martin's method. Since only the finiteness of $u$ at later times is used, no assumption on the dependence of $u$ on the noise is needed.
+
+\subsection{Other settings and open problems}\label{sec:other}
+Sections~\ref{sec:mixing} and~\ref{sec:det} use only (W1)--(W3), the bounds of Lemma~\ref{lem:local} for bounded time intervals, the independence of the noise in disjoint time intervals and its invariance under shears and translations. Section~\ref{sec:remarks} contains remarks on kernels $\phi$ of any sign, on the parabolic Anderson model on $\Z^d$, and on Poissonian forcing. The following questions are open.
+\begin{itemize}
+\item Forcing that is correlated in time, as in the general form of the conjecture \cite[Conjecture~1]{BK18}.
+\item The critical value $\beta=\beta_c$. For discrete polymers $p^*(\beta_c)=1+\frac2d$ (see \cite[Section~1.4]{JL26b}), so that the sum above diverges.
+\item The optimal growth condition in (vi), between $|x|^\sigma$ with $\sigma<1$ and the functions of Theorem~\ref{thm:fail}.
+\end{itemize}
+
+\subsection*{Notation}
+$\la z\ra=1+|z|$. $B(x,r)$ are balls, $|A|$ is the Lebesgue measure of $A$. $C$ and $c>0$ are constants that may change from line to line; they depend on $d,\phi,\beta$ and on parameters that are fixed in the context, and $C(\omega)$ may in addition depend on $\omega$ and is almost surely finite. $\sE$, $\sP$ refer to auxiliary random paths, which are independent of $W$. If $\beta=0$, all statements are elementary statements on the heat equation; they are contained in the proofs, with $\cZ\equiv1$.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Second moments and invariance}
+For a law $\mathsf Q$ of continuous paths on a bounded set $I$ of times (always a finite union of intervals), independent of $W$, put $F[\mathsf Q]=F^\beta[\mathsf Q]=\int\Xi_I(X)\,\mathsf Q(dX)$. For fixed paths $X,X'$ on $I$ the exponents in \eqref{eq:Phi} are Gaussian, and
+\begin{equation}\label{eq:second}
+\E\,\Xi_I(X)=1,\qquad\E\,\Xi_I(X)\Xi_I(X')=\exp\Bigl(\beta^2\int_IR(X_r-X'_r)\,dr\Bigr).
+\end{equation}
+We say that \emph{the noise is removed} on $J\subset I$ if $\Xi_I(X)$ is replaced by $\Xi_{I\setminus J}(X)$; this is the conditional expectation of $\Xi_I(X)$ given the noise at the times outside $J$.
+
+The law of $W$ is invariant under translations and under the shears $(r,w)\mapsto(r,w+a(r-s_0))$, $a\in\R^d$, $s_0\in\R$. A shear maps Brownian bridges to Brownian bridges and changes drifts by $a$. So for all $a,s_0$
+\begin{equation}\label{eq:shear}
+\bigl(\cZ^{y+a(t-s_0),t}_{x+a(s-s_0),s}\bigr)_{x,y\in\R^d,\,s<t}\quad\text{has the same law as}\quad\bigl(\cZ^{y,t}_{x,s}\bigr)_{x,y\in\R^d,\,s<t}.
+\end{equation}
+In particular the law of $\cZ^{y,t}_{x,s}$ depends only on $t-s$, and the law of $Z^{\pm,\tau}_{\cdot;a}$ only on $\tau$. The heat kernel satisfies
+\begin{equation}\label{eq:heat}
+p_{t-s}(y-x)=p_{t-s}(\hat y-\hat x)\,e^{-a\cdot(\hat y-\hat x)-\frac12|a|^2(t-s)},\qquad\hat x=x-a(s-s_0),\ \hat y=y-a(t-s_0).
+\end{equation}
+We also use that the law of $W$ is invariant under time reversal.
+
+By the Markov property of the bridge, for fixed $s<r<t$ and $x,y$ almost surely
+\begin{equation}\label{eq:CK}
+Z^{y,t}_{x,s}=\int Z^{z,r}_{x,s}Z^{y,t}_{z,r}\,dz .
+\end{equation}
+By Lemma~\ref{lem:local} below and dominated convergence both sides are continuous in $(x,s,r,y,t)$. So this holds for all $s<r<t$, $x,y$ on one event of probability one, in particular at random times (see also Lemma~\ref{lem:crude}).
+
+\subsection{Gaussian tools}
+Let $\mathsf T_\rho F(W)=\E'F(\rho W+\sqrt{1-\rho^2}\,W')$, $0\le\rho\le1$, be the Mehler operators; $W'$ is an independent copy of $W$ and $\E'$ the expectation with respect to $W'$. Then
+\begin{equation}\label{eq:mehler}
+\mathsf T_\rho F^{\beta'}[\mathsf Q]=F^{\rho\beta'}[\mathsf Q].
+\end{equation}
+By Jensen's inequality $\E\,\Psi(\mathsf T_\rho F)\le\E\,\Psi(F)$ for convex $\Psi$ bounded from below, and by Nelson's hypercontractivity \cite{Nel}
+\begin{equation}\label{eq:nelson}
+\|\mathsf T_\rho F\|_q\le\|F\|_p\qquad\text{if }1<p\le q<\infty,\ q-1\le(p-1)\rho^{-2}.
+\end{equation}
+So $\|F^\beta[\mathsf Q]\|_p$ is a nondecreasing function of $\beta$, and by the criterion of de la Vall\'ee-Poussin $(Z_T)_T$ is uniformly integrable for every $\beta<\beta_c$.
+
+Let $(\cF_t)$ be the filtration generated by the noise on $(0,t)$ (or on a subset of times; completed and right-continuous). If $X$ is a random path on $[0,T]$ and $0\le\Psi\le1$ is a functional of $X$, then $N_t=\sE[\Xi_{[0,t]}(X)\Psi(X)]$ is a continuous martingale with
+\begin{equation}\label{eq:bracket}
+d\la N\ra_t=\beta^2\iint q_t(dx)\,q_t(dx')\,R(x-x')\,dt,\qquad q_t(dx)=\sE[\Xi_{[0,t]}(X)\Psi(X);X_t\in dx].
+\end{equation}
+Let $X$ be a Brownian motion from $0$, and write $Z_t[\Psi]$ for $N_t$, so $Z_t=Z_t[1]$. Since $R\ge0$, $d\la Z[\Psi]\ra_t\le d\la Z\ra_t$. So the Burkholder--Davis--Gundy inequalities and Doob's inequality give, for $p>1$ and $0\le k\le T$,
+\begin{equation}\label{eq:BDG}
+\|Z_T[\Psi]-Z_k[\Psi]\|_p\le C_p\|Z_T-Z_k\|_p .
+\end{equation}
+
+\subsection{Bounded time intervals}
+
+\begin{lemma}\label{lem:local}
+The kernel $Z^{y,t}_{x,s}$ has a version that is continuous and positive on $\{s<t\}$. Let $0<T_0<T_1<\infty$ and $q<\infty$. There are $C,c>0$ such that for all $x_0,y_0\in\R^d$, $s_0\in\R$
+\[
+\bigl\|\sup Z^{y,t}_{x,s}\bigr\|_q\le Ce^{-c|x_0-y_0|^2},\qquad \bigl\|\sup\,(Z^{y,t}_{x,s})^{-1}\bigr\|_q\le Ce^{C|x_0-y_0|^2},
+\]
+where the suprema are over $x\in B(x_0,1)$, $y\in B(y_0,1)$ and $s,t\in[s_0,s_0+T_1]$ with $t-s\ge T_0$. The first bound also holds for the Hölder seminorm of $Z^{y,t}_{x,s}$ of order $\frac1{16}$ on this set of parameters.
+\end{lemma}
+
+\begin{proof}
+On a set $I$ of times with $|I|\le T_1$ we have, for every path, $\E\,\Xi_I(X)^q\le C$ and $\E\,\Xi_I(X)^{-q}\le C$, because $\int_IR(0)\,dr\le R(0)T_1$; by Jensen's inequality the moments of order $\pm q$ of $F[\mathsf Q]$ are bounded for all $\mathsf Q$. Moreover, by Minkowski's inequality,
+(a) removing the noise on a set $J$ of times changes $F[\mathsf Q]$ in $L^q$ by at most $\sup_X\|\Xi_{I\setminus J}(X)\|_q\|\Xi_J(X)-1\|_q\le C|J|^{1/2}$ if $|J|\le 1$; and
+(b) $\|F[\mathsf Q]-F[\mathsf Q']\|_q\le C\|\mathsf Q-\mathsf Q'\|_{\mathrm{TV}}$.
+Let $X$ and $X'$ be the bridges from $(x,s)$ to $(y,t)$ and to $(y',t')$, with $t-s,t'-s\in[T_0,T_1]$, let $v=(y-x)/(t-s)$ and let $\delta=|y-y'|+\la v\ra|t-t'|$ be small. Put $r=\delta^{1/2}$, $t_*=\min(t,t')-r$, and remove the noise at the times after $t_*$; by (a) this costs $Cr^{1/2}$. The positions at time $t_*$ are Gaussian with means $m,m'$ and covariances $\varsigma^2I,\varsigma'^2I$, where $|m-m'|\le C\delta$, $|\varsigma^2-\varsigma'^2|\le C\delta$ and $\varsigma^2,\varsigma'^2\ge cr$. Given these positions, the two paths are the same bridges before $t_*$. So the laws of the paths on $[s,t_*]$ have a total variation distance at most $C(\delta r^{-1/2}+\delta r^{-1})\le C\delta^{1/2}$, and by (b) $\|\cZ^{y,t}_{x,s}-\cZ^{y',t'}_{x,s}\|_q\le C\delta^{1/4}$. The change of $(x,s)$ is treated by time reversal. Hence $\cZ$ is Hölder continuous of order $\frac14$ in $L^q$ for every $q$, with a constant $C\la x_0-y_0\ra^{1/4}$ on the sets of parameters of the lemma, and by Hölder's inequality the same is true for $1/\cZ$, with $C\la x_0-y_0\ra^{1/4}$ as well. By Kolmogorov's criterion there are continuous versions, whose suprema and Hölder seminorms of order $\frac1{16}$ on these sets are bounded in $L^q$ by $C\la x_0-y_0\ra^C$. The product of the versions of $\cZ$ and $1/\cZ$ is $1$; so $\cZ>0$. Multiply by $p_{t-s}(y-x)^{\pm1}$.
+\end{proof}
+
+For a finite measure $\nu$ on $\R^d$ and $s<t$ let $Z_{s,t}(\nu;dy)=\int\nu(dx)\,Z^{y,t}_{x,s}\,dy$ and let $Z_{s,t}(\nu)$ be its total mass, $Z_{s,t}(x)=Z_{s,t}(\delta_x)$; so $Z_T=Z_{0,T}(0)$. For a probability measure $\nu$, $t\mapsto Z_{0,t}(\nu)$ is a continuous martingale with mean $1$. The noise after a stopping time $\sigma$ is independent of $\cF_\sigma$, and $Z_{0,\sigma+t}(\nu)=Z_{\sigma,\sigma+t}(Z_{0,\sigma}(\nu;\cdot))$; we refer to this as the strong Markov property.
+
+\section{Moments: proof of Theorem~\ref{thm:W}}\label{sec:moments}
+
+Let $\beta>0$ and $p^*=p^*(\beta)=\sup\{p\ge1:\sup_T\E Z_T^p<\infty\}$.
+
+\subsection{The critical exponent}
+
+\begin{proposition}\label{prop:pstar}
+If $(Z_T)_{T\ge0}$ is uniformly integrable, then $p^*(\beta)\ge1+\frac2d$. If $0<\beta<\beta_c$, then $p^*(\beta)>1+\frac2d$.
+\end{proposition}
+
+\begin{proof}
+The second claim follows from the first one: let $\beta<\beta'<\beta_c$; for $1<p'<p^*(\beta')$ \eqref{eq:mehler} and \eqref{eq:nelson} give $\sup_T\|Z_T\|_q<\infty$ at the coupling $\beta$ for $q=1+(p'-1)(\beta'/\beta)^2$, so $p^*(\beta)-1\ge(\beta'/\beta)^2(p^*(\beta')-1)\ge(\beta'/\beta)^2\frac2d>\frac2d$.
+
+Let $(Z_T)$ be uniformly integrable. There is a convex increasing $G$ with $G(u)/u\to\infty$ and $\sup_T\E G(Z_T)<\infty$. By Jensen's inequality and translation invariance the same bound holds for $Z_{0,t}(\nu)$, for all probability measures $\nu$ and all $t$. So $Z_{0,t}(\nu)\to Z_{0,\infty}(\nu)$ almost surely and in $L^1$, and $\E Z_{0,\infty}(\nu)=1$. For every $k\in\N$ the event $\{Z_{0,\infty}(\nu)=0\}$ coincides up to null sets with $\{Z_{k,\infty}(z)=0\text{ for a.e.\ }z\}$, because $Z_{0,k}(\nu;\cdot)$ has a positive density. So it belongs to the tail $\sigma$-field of the noise, and
+\begin{equation}\label{eq:pos}
+Z_{0,\infty}(\nu)>0\quad\text{almost surely, for every probability measure }\nu .
+\end{equation}
+Let $\lambda_x$ be the uniform distribution on $B(x,1)$ and $M(\nu)=\sup_x\nu(B(x,1))$.
+
+\emph{Step 1: spread out measures.} \emph{Let $\delta(\kappa)$ be the supremum of $\P(\sup_tZ_{0,t}(\nu)\ge2)$ over all probability measures $\nu$ with $M(\nu)\le\kappa$. Then $\delta(\kappa)\to0$ as $\kappa\to0$.} Indeed $\|Z_{0,\infty}(\nu)-Z_{0,T}(\nu)\|_1\le\|Z_\infty-Z_T\|_1\to0$ as $T\to\infty$, uniformly in $\nu$. For fixed $T$, by \eqref{eq:second}, $\E(Z_{0,T}(\nu)-1)^2=\iint h_T(x-x')\,\nu(dx)\nu(dx')$ with a bounded function $h_T$ that tends to $0$ at infinity; so this tends to $0$ as $M(\nu)\to0$. Hence $\|Z_{0,\infty}(\nu)-1\|_1\to0$ as $M(\nu)\to0$, and by Doob's inequality $\P(\sup_t|Z_{0,t}(\nu)-1|\ge1)\le\|Z_{0,\infty}(\nu)-1\|_1$.
+
+\emph{Step 2: high levels are reached from concentrated measures.} Let $\tau_j=\inf\{t:Z_{0,t}(\lambda_0)\ge2^j\}$ and, on $\{\tau_j<\infty\}$, $\mu_j=2^{-j}Z_{0,\tau_j}(\lambda_0;\cdot)$, a probability measure. Fix $\kappa_0$ with $\delta(\kappa_0)\le\frac18$ and let $\ell_j=\P(\tau_j<\infty,\,M(\mu_j)>\kappa_0)$. \emph{If $p^*<p'<3$, then $\ell_j>2^{-jp'}$ for infinitely many $j$.} Suppose that $\ell_j\le2^{-jp'}$ for all large $j$. By the strong Markov property and Step~1, $\P(\tau_{j+1}<\infty)\le\ell_j+\frac18\P(\tau_j<\infty)$. As $p'<3$, it follows that $\P(\tau_j<\infty)\le C2^{-jp'}$, so $\E\sup_tZ_{0,t}(\lambda_0)^p<\infty$ for every $p<p'$. Cover $\R^d$ by balls $B(x_k,1)$, $x_k$ in a lattice. Then $Z_{1+t}\le C\sum_k\bigl(\sup_{z\in B(x_k,1)}Z^{z,1}_{0,0}\bigr)Z_{1,1+t}(\lambda_{x_k})$ with independent factors, and by Lemma~\ref{lem:local} and Minkowski's inequality $\sup_t\|Z_{1+t}\|_p<\infty$ for all $p<p'$. So $p^*\ge p'$, a contradiction.
+
+\emph{Step 3: amplification in a short time.} \emph{Let $p^*<p<3$. There are $U>1$, $S_1<\infty$ such that for every $m\in\N$ there are an event $E_m$ with $\P(E_m)\ge U^{-pm}$ and, on $E_m$, a stopping time $t_m\le mS_1$ and an $\cF_{t_m}$-measurable point $w_m$ with $Z_{0,t_m}(\lambda_0;\cdot)\ge U^m\lambda_{w_m}$.} Let $p^*<p'<p$. For $w\in\R^d$ let $\gamma(w)=|B(0,1)|\inf\{Z^{z,1}_{x,0}:x,z\in B(w,1)\}>0$. Its law does not depend on $w$; choose $\gamma_0>0$ with $\P(\gamma(w)\ge\gamma_0)\ge\frac12$. For every measure $\nu$ we have $Z_{0,1}(\nu;\cdot)\ge\gamma(w)\,\nu(B(w,1))\,\lambda_w$. By Step~2 there is $j$ with $\ell_j\ge2^{-jp'}$, $U:=\gamma_0\kappa_02^j>1$ and $2^{j(p-p')}\ge4(\gamma_0\kappa_0)^{-p}$. Choose $S_0$ with $\P(\tau_j\le S_0,M(\mu_j)>\kappa_0)\ge\frac12\ell_j$. On this event choose an $\cF_{\tau_j}$-measurable $w_1$ with $\mu_j(B(w_1,1))>\kappa_0$, and let $E_1$ be the part of the event on which the variable $\gamma(w_1)$ of the noise on $[\tau_j,\tau_j+1]$ is at least $\gamma_0$. Then $\P(E_1)\ge\frac14\ell_j\ge\frac142^{j(p-p')}2^{-jp}\ge U^{-p}$, and on $E_1$ we have $Z_{0,t_1}(\lambda_0;\cdot)\ge\gamma_0\kappa_02^j\lambda_{w_1}=U\lambda_{w_1}$ with $t_1=\tau_j+1\le S_1:=S_0+1$. Now start again at time $t_1$ from $\lambda_{w_1}$, and repeat this $m$ times; $Z_{t_1,t}(\nu;\cdot)$ is monotone in $\nu$.
+
+\emph{Step 4: the size-biased law.} Let $X$ be a Brownian motion from $0$, let $W^0$ be a white noise independent of $X$, and let $W=W^0+\beta h_X$, $h_X(r,w)=\phi(X_r-w)$ for $r>0$. Denote the law of $(W,X)$ by $\widetilde\P$. By the Cameron--Martin formula, for $G\ge0$ depending on the noise and the path up to time $T$,
+\begin{equation}\label{eq:spine}
+\widetilde\E\,G(W,X)=\E\,\sE\bigl[\Xi_{[0,T]}(X)\,G(W,X)\bigr].
+\end{equation}
+So the first marginal of $\widetilde\P$ has the density $Z_T$ with respect to $\P$ on $\cF_T$ and, by uniform integrability, the density $Z_\infty$ on $\cF_\infty$; hence
+\begin{equation}\label{eq:tight}
+\widetilde\P(Z_\infty>A)=\E[Z_\infty;Z_\infty>A]\to0\qquad(A\to\infty).
+\end{equation}
+Since $\phi\ge0$ and $\beta\ge0$, partition functions computed with $W$ are at least those computed with $W^0$.
+
+\emph{Step 5: the path meets places of high mass.} Suppose that $p^*<1+\frac2d$. Fix $p\in(p^*,1+\frac2d)$, take $U,S_1$ from Step~3, let $m\in\N$ be large, $u=U^m$ and $S=\lceil mS_1\rceil+2\le C\ln u$. Let $s_j=jS$ and $y_j=X_{s_j}$. For $j\ge0$ apply Step~3 to the noise $W$ after time $s_j+1$ and the initial measure $\lambda_{y_j}$; this gives an event $E^{(j)}$, a time $t^{(j)}\in[s_j+1,s_{j+1}]$ and a point $w^{(j)}$. Let $G_j=E^{(j)}\cap\{X_{t^{(j)}}\in B(w^{(j)},1)\}$. Up to a translation by $y_j$, under $\widetilde\P$ the event $G_j$ depends only on $W^0$ on $(s_j+1,s_{j+1})$ and on $X-y_j$ on $[s_j,s_{j+1}]$. So the $G_j$ are independent and have the same probability $\varrho$. Since $X_{s_j+1}-y_j$ has a density $\ge c$ on $B(0,1)$, \eqref{eq:spine}, applied after time $s_j+1$ and at the stopping time $t^{(j)}$, gives
+\[
+\varrho\ge c\,\E\bigl[Z_{s_j+1,t^{(j)}}\bigl(\lambda_{y_j};B(w^{(j)},1)\bigr);E^{(j)}\bigr]\ge c\,u\,\P(E_m)\ge c\,u^{1-p}.
+\]
+On $G_j$, by \eqref{eq:CK} and the choice of $t^{(j)},w^{(j)}$, $Z_\infty\ge c\,u\,\zeta'_j\zeta''_j\zeta'''_j$, where
+\[
+\zeta'_j=Z_{0,s_j}\bigl(\delta_0;B(y_j,1)\bigr),\quad\zeta''_j=\inf\{Z^{z,s_j+1}_{x,s_j}:x,z\in B(y_j,1)\},\quad\zeta'''_j=Z_{t^{(j)},\infty}(\lambda_{w^{(j)}}).
+\]
+
+\emph{Step 6: the three factors.} Let $\eps'=\frac1{30}$. We claim that there is $\eps>0$, which does not depend on $m$, such that for all $j\ge1$ the events $\{\zeta'_j\le\eps s_j^{-d/2}\}$, $\{\zeta''_j\le\eps\}$ and, on $G_j$ and given $W$ and $X$ up to time $t^{(j)}$, $\{\zeta'''_j\le\eps\}$ have $\widetilde\P$-probability at most $\eps'$. For the first one write $s=s_j$; by \eqref{eq:spine} its probability is $\E\int Z_{0,s}(\delta_0;dx)\one\{Z_{0,s}(\delta_0;B(x,1))\le\eps s^{-d/2}\}$. If a ball $D$ of radius $\frac12$ contains such a point $x$, then $Z_{0,s}(\delta_0;D)\le\eps s^{-d/2}$. So the part of the integral over $\{|x|\le A\sqrt s\}$ is at most $CA^d\eps$, and the rest has expectation $\sP(|B_s|>A\sqrt s)$; choose first $A$, then $\eps$. For the second and third one replace $W$ by $W^0$, which makes $\zeta''_j,\zeta'''_j$ smaller, and use Lemma~\ref{lem:local} and \eqref{eq:pos}; the noise $W^0$ after $t^{(j)}$ is independent of the past. This proves the claim. Moreover $\zeta'_j$ and the version of $\zeta''_j$ for $W^0$ are independent of $G_j$.
+
+\emph{Step 7: conclusion.} Let $N=\lceil2/\varrho\rceil$; then $N\varrho\le3$ and $N\le Cu^{p-1}$. With $\widetilde\P$-probability at least $1-(1-\varrho)^N\ge1-e^{-2}$ some $G_j$ with $N\le j<2N$ occurs, and the expected number of $j\in[N,2N)$ for which $G_j$ occurs together with one of the three bad events is at most $3\eps'N\varrho\le9\eps'$. So with $\widetilde\P$-probability at least $1-e^{-2}-9\eps'\ge\frac12$ there is $j\in[N,2N)$ with
+\[
+Z_\infty\ge c\,\eps^3\,u\,s_j^{-d/2}\ge c_\eps\,u\,(NS)^{-d/2}\ge c'_\eps\,u\,\bigl(u^{p-1}\ln u\bigr)^{-d/2}=c'_\eps\,u^{1-(p-1)d/2}(\ln u)^{-d/2}.
+\]
+As $(p-1)\frac d2<1$, the right side tends to infinity as $m\to\infty$. This contradicts \eqref{eq:tight}.
+\end{proof}
+
+From now on let $0<\beta<\beta_c$. By Proposition~\ref{prop:pstar} we can fix $p$ with
+\begin{equation}\label{eq:p}
+1+\tfrac2d<p\le2,\qquad p<p^*(\beta),\qquad\chi:=\tfrac d2(p-1)>1 .
+\end{equation}
+Then $(Z_T)$ is bounded in $L^p$, and by Doob's inequality $\|Z_\infty-Z_T\|_p\to0$. We use Minkowski's inequality in the form $\|\int m(dx)G_x\|_p\le\|m(\R^d)\|_p\sup_x\|G_x\|_p$ and $\|\int f(x)m(dx)\|_p\le\int f(x)\|m(dx)\|_p$ for a random measure $m$ and an independent random field $G\ge0$.
+
+\subsection{Moments of the point-to-point function: \textup{(W1)}}
+By \eqref{eq:shear}, $\E(\cZ^{y,t}_{x,s})^p=g_{t-s}$ with $g_T=\E(\cZ^{0,T}_{0,0})^p$. We show that $g$ is bounded; for discrete polymers this is in \cite{JL26}. By Jensen's inequality $g_T\le\exp(\frac12p(p-1)\beta^2R(0)T)$, so $g$ is bounded on bounded sets. Let $X$ be the bridge from $(0,0)$ to $(0,T)$, and for a functional $0\le\Psi\le1$ of $X$ put $\cZ_T[\Psi]=\sE[\Xi_{[0,T]}(X)\Psi(X)]$. If $\Psi$ depends only on $X$ up to time $T/2$, then $\cZ_T[\Psi]=\int Z_{T/2}[\Psi;dx]\,\frac{p_{T/2}(x)}{p_T(0)}\,\cZ^{0,T}_{x,T/2}$, where $Z_{T/2}[\Psi;dx]=\sE[\Xi_{[0,T/2]}(B)\Psi(B);B_{T/2}\in dx]$ for a Brownian motion $B$ from $0$. As $p_{T/2}(x)\le2^{d/2}p_T(0)$,
+\begin{equation}\label{eq:half}
+\E\,\cZ_T[\Psi]^p\le2^{dp/2}\,g_{T/2}\,\E\,Z_{T/2}[\Psi]^p .
+\end{equation}
+
+Let $\delta\in(0,\frac14)$, $\kappa=\delta^{1/4}$, $a=\frac12-\delta$, and let $J=(aT,\frac T2)$. Let $\varrho_R$ be such that $R=0$ outside $B(0,\varrho_R)$. Write $(\cZ^{0,T}_{0,0})^2=U_1+U_2$, where $U_1$ is the part of $\sE\,\Xi_{[0,T]}(X)\Xi_{[0,T]}(\widetilde X)$, with an independent copy $\widetilde X$ of $X$, on which $|X_r-\widetilde X_r|>\varrho_R$ for all $r\in J$. As $p\le2$, $g_T\le\E U_1^{p/2}+\E U_2^{p/2}$.
+
+\emph{The part $U_1$.} Take the conditional expectation given the noise at the times outside $J$. For the paths in $U_1$ the factor $\Xi_J(X)\Xi_J(\widetilde X)$ has the mean $1$ by \eqref{eq:second}. So the conditional expectation of $U_1$ is at most $Y^2$, $Y=\sE\,\Xi_{[0,T]\setminus J}(X)$, and by Jensen's inequality $\E U_1^{p/2}\le\E Y^p$. On $[0,T]\setminus J$ the law of the bridge has the density $p_{\delta T}(X_{T/2}-X_{aT})/p_T(0)\le\delta^{-d/2}$ with respect to two independent Brownian motions, one from $(0,0)$ and one that ends at $(0,T)$. Hence $Y\le\delta^{-d/2}Z^{+,aT}_{0,0;0}Z^{-,T/2}_{0,T;0}$ with independent factors, and $\E U_1^{p/2}\le C_\delta$.
+
+\emph{The part $U_2$.} Let $A$ be the event that $|X_r-X_{aT}|\ge\frac\kappa4\sqrt T$ for some $r\in J$, and for $z\in\Z^d$ let $A_z$ be the event that $X_{aT}\in\kappa\sqrt T(z+[0,2)^d)$. If $T$ is large and $|X_r-\widetilde X_r|\le\varrho_R$ for some $r\in J$, then $A$ occurs for $X$ or for $\widetilde X$, or $|X_{aT}-\widetilde X_{aT}|\le\kappa\sqrt T$ and there is $z$ such that $A_z$ occurs for both. Hence $U_2\le2\cZ_T[\one_A]\cZ^{0,T}_{0,0}+\sum_z\cZ_T[\one_{A_z}]^2$. By subadditivity of $u\mapsto u^{p/2}$, the Cauchy--Schwarz inequality and \eqref{eq:half},
+\[
+\E U_2^{p/2}\le2^{dp/2}g_{T/2}\Bigl\{2\bigl(\E Z_{T/2}[\one_A]^p\bigr)^{1/2}\bigl(\E Z_{T/2}^p\bigr)^{1/2}+\sum_z\E Z_{T/2}[\one_{A_z}]^p\Bigr\}.
+\]
+\emph{Claim: the limes superior of $\{\dots\}$ as $T\to\infty$ is at most $\eps(\delta)$ with $\eps(\delta)\to0$ as $\delta\to0$.} Then we choose $\delta$ with $2^{dp/2}\eps(\delta)\le\frac14$ and get $g_T\le C_\delta+\frac12g_{T/2}$ for all large $T$; so $g$ is bounded, and (W1) is proved.
+
+To prove the claim let $\eps_k=\sup_{T\ge k}\|Z_T-Z_k\|_p$; $\eps_k\to0$. By \eqref{eq:BDG}, $\|Z_{T/2}[\Psi]-Z_k[\Psi]\|_p\le C\eps_k$ for all $\Psi$ and $k\le T/2$. The event $A$ depends on the increments of $B$ after time $aT>k$; so $Z_k[\one_A]=Z_k\,\sP(A)$, and $\|Z_{T/2}[\one_A]\|_p\le C\sP(A)+C\eps_k$ with $\sP(A)\le Ce^{-c\kappa^2/\delta}=Ce^{-c\delta^{-1/2}}$. Next, for $T\ge8k$ the conditional density of $B_{aT}$ given $B_k$ is at most $CT^{-d/2}$, so $m'_z:=Z_k[\one_{A_z}]\le C\kappa^dZ_k$; as $\sum_zm'_z\le2^dZ_k$, $\sum_z(m'_z)^p\le C\kappa^{d(p-1)}Z_k^p$. For $\Lambda\ge1$, since $\sum_i u_i^p\le(\sum_iu_i)^p$,
+\[
+\sum_z\E Z_{T/2}[\one_{A_z}]^p\le C\sum_{|z|\le\Lambda/\kappa}\bigl(\E(m'_z)^p+\eps_k^p\bigr)+C\,\E\,Z_{T/2}\bigl[\one\{|B_{aT}|\ge(\Lambda-2\sqrt d)\sqrt T\}\bigr]^p .
+\]
+By \eqref{eq:BDG} again, the $L^p$ norm of the last partition function is at most $C\eps_k+Ce^{-c\Lambda^2}+\|Z_{0,k}(\delta_0;\{|x|>\sqrt T\})\|_p$, and the last term tends to $0$ as $T\to\infty$. So $\limsup_{T\to\infty}\{\dots\}\le C(e^{-c\delta^{-1/2}}+\eps_k)^{p/2}+C\kappa^{d(p-1)}+C(\Lambda/\kappa)^d\eps_k^p+C(\eps_k+e^{-c\Lambda^2})^p$. Let $k\to\infty$, then $\Lambda\to\infty$.\qed
+
+\subsection{Factorization with a rate: \textup{(W2)}}
+Let $Q_z=z+[0,1)^d$, $z\in\Z^d$. By (W1), $\|\int f(y)Z^{y,t}_{x,s}\,dy\|_p\le C\int f(y)p_{t-s}(y-x)\,dy$ for $f\ge0$.
+
+\begin{lemma}\label{lem:tail}
+For integers $k\ge2$ and $z\in\Z^d$, $\bigl\|\sup\{Z^{x,r}_{0,0}:x\in Q_z,\,k\le r\le k+1\}\bigr\|_p\le Ck^{-d/2}e^{-|z|^2/(Ck)}$. Moreover $\|Z_\infty-Z_T\|_p^p\le C\,T^{1-\chi}$ for $T\ge2$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:CK}, $Z^{x,r}_{0,0}\le\sum_{z'}Z_{0,k-1}(\delta_0;Q_{z'})\,G_{z'}$, $G_{z'}=\sup\{Z^{x,r}_{y,k-1}:y\in Q_{z'},x\in Q_z,k\le r\le k+1\}$; the factors are independent, and $\|G_{z'}\|_p\le Ce^{-c|z-z'|^2}$ by Lemma~\ref{lem:local}. So the norm is at most $C\sum_{z'}\int_{Q_{z'}}p_{k-1}(y)\,dy\,e^{-c|z-z'|^2}\le Ck^{-d/2}e^{-|z|^2/(Ck)}$. For the second claim we use \eqref{eq:bracket} with $\Psi=1$. As $R$ is bounded with compact support, $d\la Z\ra_r\le C\sum_zZ_{0,r}(\delta_0;Q_z)^2dr$. By the Burkholder--Davis--Gundy inequality and $(\sum u_i)^{p/2}\le\sum u_i^{p/2}$,
+\begin{equation}\label{eq:rate}
+\E|Z_\infty-Z_T|^p\le C\sum_{k\ge\lfloor T\rfloor}\sum_z\E\sup_{k\le r\le k+1}Z_{0,r}(\delta_0;Q_z)^p\le C\sum_{k\ge\lfloor T\rfloor}k^{-\frac{dp}2+\frac d2}=C\sum_{k\ge\lfloor T\rfloor}k^{-\chi}\le CT^{1-\chi}.\qedhere
+\end{equation}
+\end{proof}
+
+\begin{proof}[Proof of \textup{(W2)}]
+By \eqref{eq:shear} we may assume that $(x,s)=(0,0)$ and $(y,t)=(0,T)$; then $a$ has to be replaced by $a'=a-(y-x)/T$. Let $T\ge16$, $\tau=\sqrt T\ge4$ and $I=[0,\tau]\cup[T-\tau,T]$; $X$ is the bridge from $(0,0)$ to $(0,T)$.
+
+\emph{Step 1: removing the noise in the middle.} Let $N_r=\sE\,\Xi_{[0,r]\cup[T-\tau,T]}(X)$, $\tau\le r\le T-\tau$. This is a continuous martingale from $\sE\,\Xi_I(X)$ to $\cZ^{0,T}_{0,0}$ with the bracket \eqref{eq:bracket}, where now
+\[
+q_r(dx)=p_T(0)^{-1}\,Z^{x,r}_{0,0}\,H_r(x)\,dx,\qquad H_r(x)=\int p_{T-\tau-r}(y-x)\,Z^{0,T}_{y,T-\tau}\,dy ;
+\]
+$Z^{x,r}_{0,0}$ and $H_r$ are independent. Let $k$ be an integer with $[k,k+1]\cap[\tau,T-\tau]\ne\emptyset$, let $r$ be in this set, and $k'=\min(k,T-k)$. For these $r$ the probability that a Brownian motion moves from $y$ to $Q_z$ in the time $T-\tau-r$ is at most $C(1+T-\tau-k)^{-d/2}\exp(-|y-z|^2/(C(1+T-\tau-k)))$; note that $k\le T-\tau$. Integrate against $\|Z^{0,T}_{y,T-\tau}\|_p\le Cp_\tau(y)$: $\|\sup_r\int_{Q_z}H_r\|_p\le C(T-k)^{-d/2}e^{-|z|^2/(C(T-k))}$. With Lemma~\ref{lem:tail}
+\[
+\bigl\|\sup_rq_r(Q_z)\bigr\|_p\le C\,T^{d/2}\,k^{-d/2}(T-k)^{-d/2}\,e^{-|z|^2/(Ck')}\le C\,(k')^{-d/2}e^{-|z|^2/(Ck')} .
+\]
+As in \eqref{eq:rate}, $\E|\cZ^{0,T}_{0,0}-\sE\,\Xi_I(X)|^p\le C\sum_{\tau-1\le k\le T-\tau}\min(k,T-k)^{-\chi}\le C\tau^{1-\chi}$.
+
+\emph{Step 2: two independent ends.} On $I$ the law of $X$ has the density $\ell=(\frac T{T-2\tau})^{d/2}\exp\bigl(-\frac{|g_2-g_1|^2}{2(T-2\tau)}\bigr)$ with respect to the law of two independent Brownian motions, one from $(0,0)$ and one that ends at $(0,T)$, where $g_1,g_2$ are their positions at the times $\tau$ and $T-\tau$. So $|\ell-1|\le\frac CT(\tau+|g_1|^2+|g_2|^2)$. For the partition functions $Z^\pm=Z^{\pm,\tau}_{\cdot;0}$ of the two ends, which are independent, this gives
+\[
+\bigl\|\sE\,\Xi_I(X)-Z^+Z^-\bigr\|_p\le\frac CT\Bigl(\tau+2\int|x|^2p_\tau(x)\,dx\Bigr)\le\frac{C\tau}T=CT^{-1/2}.
+\]
+
+\emph{Step 3: the drift.} We may assume $0<h:=|a'|\le1$. Let $S=\min(\tau,1/h)$. If $2\le S<\tau$, Lemma~\ref{lem:tail} and shear invariance give $\|Z^{+,\tau}_{0,0;a'}-Z^{+,S}_{0,0;a'}\|_p\le CS^{(1-\chi)/p}=Ch^{(\chi-1)/p}$, and the same for the drift $0$; for $S=\tau$ there is nothing to do, and for $S<2$ we have $h>\frac12$ and use $\|Z^{+,\cdot}\|_p\le C$. By the Cameron--Martin formula $Z^{+,S}_{0,0;a'}-Z^{+,S}_{0,0;0}=\int(e^{a'\cdot x-\frac12h^2S}-1)Z_{0,S}(\delta_0;dx)$, and its norm is at most $C\int|e^{a'\cdot x-\frac12h^2S}-1|p_S(x)\,dx\le C(e^{h^2S}-1)^{1/2}\le Ch^{1/2}$. By time reversal the same holds for $Z^-$. Since the two ends are independent, replacing the drift $0$ by $a'$ in both changes $Z^+Z^-$ in $L^1$ by at most $C(h^{(\chi-1)/p}+h^{1/2})$.
+
+The three steps give (W2) with $\theta=\min\{\frac{\chi-1}{2p},\frac12\}$.
+\end{proof}
+
+\subsection{Negative moments: \textup{(W3)}}
+Fix $\beta'\in(\beta,\beta_c)$ and $\beta_1=\frac12(\beta+\beta')$. Let $\mathsf Q$ be the law of a Brownian bridge or of a Brownian motion with drift, forwards from a given point or backwards from a given point, on a bounded interval $I$; all constants below are independent of $\mathsf Q$. By (W1) and the boundedness of $(Z_T)$ in $L^p$, both for the coupling $\beta'$ and some $p>1$, and by shear invariance, $\|F^{\beta'}[\mathsf Q]\|_p\le C$.
+
+\emph{Finite dimensional approximation.} Let $(e_i)$ be an orthonormal basis of $L^2(\R\times\R^d)$, $\eta_i=W(e_i)$, and for a path $X$ on $I$ let $V_X=(\la h_X,e_i\ra)_{i\le n}\in\R^n$, where $h_X(r,w)=\one_I(r)\phi(X_r-w)$. For $0\le\gamma\le\beta'$ put
+\[
+F_\gamma=\E\bigl[F^\gamma[\mathsf Q]\,\big|\,\eta_1,\dots,\eta_n\bigr]=\int\exp\bigl(\gamma V_X\cdot\eta-\tfrac12\gamma^2|V_X|^2\bigr)\,\mathsf Q(dX),\qquad\eta=(\eta_1,\dots,\eta_n).
+\]
+Let $\mu_\gamma$ be the probability measure with the density $\exp(\gamma V_X\cdot\eta-\frac12\gamma^2|V_X|^2)/F_\gamma$ with respect to $\mathsf Q$, and $\cO_\gamma=|\mu_\gamma[V_X]|^2$, where $\mu_\gamma[\cdot]$ denotes the mean. Since $\|F_\gamma\|_p\le\|F^\gamma[\mathsf Q]\|_p\le\|F^{\beta'}[\mathsf Q]\|_p\le C$ and $\E F_\gamma=1$, we have $\frac12\le\E[F_\gamma;F_\gamma\ge\frac12]\le C\,\P(F_\gamma\ge\frac12)^{1-1/p}$, so
+\begin{equation}\label{eq:rho}
+\P(F_\gamma\ge\tfrac12)\ge\rho>0\qquad(0\le\gamma\le\beta'),
+\end{equation}
+with $\rho$ independent of $n$, $\gamma$ and $\mathsf Q$.
+
+\emph{A differential inequality.} Let $G(\gamma)=-\E\ln F_\gamma\ge0$. As $|V_X|$ is bounded, $G$ is smooth, and $\partial_\gamma\ln F_\gamma=\mu_\gamma[V_X\cdot\eta-\gamma|V_X|^2]$, $\nabla_\eta\ln F_\gamma=\gamma\mu_\gamma[V_X]$. Gaussian integration by parts gives $\E\,\mu_\gamma[V_X]\cdot\eta=\gamma\,\E\bigl(\mu_\gamma[|V_X|^2]-|\mu_\gamma[V_X]|^2\bigr)$, hence
+\begin{equation}\label{eq:Gprime}
+G'(\gamma)=\gamma\,\E\,\cO_\gamma\ge0 .
+\end{equation}
+By the Gaussian Poincar\'e inequality $\Var(\ln F_\gamma)\le\gamma^2\E\,\cO_\gamma=\gamma G'(\gamma)$. If $G(\gamma)\ge2\ln2$, then $\ln F_\gamma$ exceeds its mean $-G(\gamma)$ by at least $\frac12G(\gamma)$ on the event in \eqref{eq:rho}, and by Chebyshev's inequality $\rho\le4\gamma G'(\gamma)/G(\gamma)^2$, that is, $-(1/G)'(\gamma)\ge\rho/(4\beta')$. Since $G$ is nondecreasing, if $G(\beta_1)\ge2\ln2$ this holds on $[\beta_1,\beta']$, and integration gives $1/G(\beta_1)\ge\rho(\beta'-\beta_1)/(4\beta')$. In all cases
+\[
+G(\beta_1)\le C .
+\]
+So $\int_\beta^{\beta_1}\gamma\,\E\,\cO_\gamma\,d\gamma\le G(\beta_1)\le C$, and there is $\gamma\in[\beta,\beta_1]$, depending on $n$ and $\mathsf Q$, with $\E\,\cO_\gamma\le C$.
+
+\emph{Concentration.} For this $\gamma$ and a suitable constant $A$ the set $D=\{\eta\in\R^n:F_\gamma\ge\frac12,\ \cO_\gamma\le A\}$ has probability at least $\rho/2$. For $\eta,h\in\R^n$ Jensen's inequality for $\mu_\gamma$ gives
+\[
+\ln F_\gamma(\eta+h)-\ln F_\gamma(\eta)=\ln\mu_\gamma\bigl[e^{\gamma V_X\cdot h}\bigr](\eta)\ge\gamma\mu_\gamma[V_X](\eta)\cdot h\ge-\gamma|h|\,\cO_\gamma(\eta)^{1/2}.
+\]
+By the Gaussian isoperimetric inequality there is $r_0=r_0(\rho)$ with $\P(\dist(\eta,D)>r_0+r)\le e^{-r^2/2}$ for $r\ge0$. So $\P(\ln F_\gamma<-\ln2-\beta'A^{1/2}(r_0+r))\le e^{-r^2/2}$, and $\E F_\gamma^{-q}\le C_q$ for every $q<\infty$. Since $F_\beta$ is the image of $F_\gamma$ under a Mehler operator on $\R^n$ and $u\mapsto u^{-q}$ is convex, $\E F_\beta^{-q}\le C_q$, uniformly in $n$ and $\mathsf Q$. As $n\to\infty$, $F_\beta\to F^\beta[\mathsf Q]$ in $L^p$; by Fatou's lemma $\E F^\beta[\mathsf Q]^{-q}\le C_q$. This proves (W3) and completes the proof of Theorem~\ref{thm:W}.\qed
+
+\section{All starting points at once}\label{sec:mixing}
+
+In this section and the next one $\beta\ge0$ is such that (W1)--(W3) hold with some $p\in(1,2]$ and $\theta\in(0,1]$. No other property of $\beta$ is used. By averaging over the end point, (W1) gives $\|Z^{\pm,\tau}_{\cdot;a}\|_p\le C$.
+
+\subsection{Crude bounds}
+Points of the parameter space are written $z=(x,s,y,t)$.
+
+\begin{lemma}\label{lem:crude}
+There are $m_0,m_1<\infty$ depending only on $d$ such that almost surely for every $j\in\N$ there is $C_j(\omega)<\infty$ with
+\begin{equation}\label{eq:crude}
+|\ln\cZ^{y,t}_{x,s}|\le C_j(\omega)+m_0\ln\la z\ra\qquad\text{if }t-s\ge\tfrac1j,
+\end{equation}
+and, if $z,z'$ satisfy $t-s\ge\frac1j$, $t'-s'\ge\frac1j$ and $|z-z'|\le1$,
+\begin{equation}\label{eq:holder}
+|\ln\cZ^{y,t}_{x,s}-\ln\cZ^{y',t'}_{x',s'}|\le C_j(\omega)\la z\ra^{m_1}|z-z'|^{1/16}.
+\end{equation}
+Moreover \eqref{eq:CK} holds almost surely for all $s<r<t$ and $x,y$ at once.
+\end{lemma}
+
+\begin{proof}
+Let $Q$ be a closed unit cube of parameters, $Q'=Q\cap\{t-s\ge\frac1j\}\ne\emptyset$, $z_Q\in Q'$, and let $v_Q$ be the supremum of $|y-x|/(t-s)$ over $Q'$; so $v_Q\le C_j\la z_Q\ra$. Divide the $s$-interval and the $t$-interval of $Q$ into at most $2\la v_Q\ra$ pieces of length at most $\la v_Q\ra^{-1}$. For each of the at most $C_j\la z_Q\ra^2$ pairs of pieces a shear with the vector $a=(y-x)/(t-s)$, taken at one point of $Q'$ with $s,t$ in these pieces, and a translation reduce us by \eqref{eq:shear} to parameters with $|x|,|y|\le C$, $s\in[0,1]$, $t\in[T,T+1]$, $t-s\ge\frac1j$, where $T\ge0$. We claim that over this set of parameters the $L^p$ norms of $\sup\cZ$ and $\sup\cZ^{-1}$ and of the Hölder seminorm of $\cZ$ of order $\frac1{16}$ are at most $C_j$. For $T\le5$ this is Lemma~\ref{lem:local}. For $T>5$ use, by \eqref{eq:CK},
+\[
+Z^{y,t}_{x,s}=\iint Z^{x',2}_{x,s}\,Z^{y',T-1}_{x',2}\,Z^{y,t}_{y',T-1}\,dx'dy'.
+\]
+The suprema (or Hölder seminorms) of the outer kernels over $(x,s)$ and over $(y,t)$ are independent of each other and of the middle kernel, and by Lemma~\ref{lem:local} their $L^p$ norms are at most $Ce^{-c|x'|^2}$ and $Ce^{-c|y'|^2}$. By (W1) the middle kernel has an $L^p$ norm $\le CT^{-d/2}$. So $\|\sup Z\|_p\le CT^{-d/2}$, and we divide by $p_{t-s}(y-x)\ge cT^{-d/2}$. For $\cZ^{-1}$ restrict $x',y'$ to the unit ball and use Jensen's inequality for the function $u\mapsto u^{-p}$, Lemma~\ref{lem:local} and (W3). This proves the claim.
+
+By Chebyshev's inequality the probability that one of the three quantities exceeds $\la z_Q\ra^{m_0}$ for one of the pairs of pieces of $Q$ is at most $C_j\la z_Q\ra^{2-m_0p}$, and the sum over $Q$ is finite if $m_0=2d+5$, because the parameter space has dimension $2d+2$. The Borel--Cantelli lemma gives \eqref{eq:crude}. It also gives \eqref{eq:holder} with $m_1=m_1(d)$, since $|\ln u-\ln u'|\le|u-u'|/\min(u,u')$, since the shears have Lipschitz constants $\le\la v_Q\ra$, and since points of neighbouring pieces can be joined by a chain. Finally, \eqref{eq:CK} holds almost surely for all rational parameters, and by \eqref{eq:crude} both sides are continuous.
+\end{proof}
+
+\subsection{Mixing}
+A space-time point $\mathbf b=(y,t)$ will be called a base point, and we write $Z^{\mathbf b}_{x,s}=Z^{y,t}_{x,s}$. For $t_*\in\R$ and a starting point $(x,s)$, $s<t_*$, the \emph{velocity} relative to $(0,t_*)$ is $V=-x/(t_*-s)$. For two base points $\mathbf b_1,\mathbf b_2$ put $r(x,s)=Z^{\mathbf b_1}_{x,s}/Z^{\mathbf b_2}_{x,s}$.
+
+\begin{proposition}\label{prop:mix}
+For all $\varpi,\Lambda,C_0<\infty$ there are $c>0$ and $T_1<\infty$ such that the following holds for all $T\ge T_1$, $t_*\in\R$ and $|a|\le\Lambda$. Let $\mathbf b_j=(y_j,t_j)$ with $|y_j|\le\varpi$, $|t_j-t_*|\le\varpi$, $j=1,2$, and let $(x,s)$, $(x',s')$ satisfy $t_*-s,\,t_*-s'\ge2T$ and $|V-a|,\,|V'-a|\le T^{-1/2}$. Then
+\[
+\P\bigl(|\ln r(x,s)-\ln r(x',s')|>T^{-c}\bigr)\le T^{-C_0}.
+\]
+\end{proposition}
+
+\begin{proof}
+Apply the shear with the vector $a$ and $s_0=t_*$. By \eqref{eq:shear} and \eqref{eq:heat} it changes $\ln r(x,s)$ by $-a\cdot(\hat y_1-\hat y_2)-\frac12|a|^2(t_1-t_2)$, which does not depend on $(x,s)$, and it subtracts $a$ from the velocities. So we may assume $a=0$, with $\varpi(1+\Lambda)$ in place of $\varpi$. The constants below are chosen in the order $C_*,\delta,q,i_0,T_1$.
+
+\emph{The chain.} Let $i_1=\lfloor\log_2T\rfloor$ and $\vartheta_i=t_*-2^i$ for $i_0-1\le i\le i_1$, where $2^{i_0}\ge4\varpi$, and let $n=i_1-i_0+1$. The block $i$ is the time interval $[\vartheta_i,\vartheta_{i-1}]$, of length $T_i=2^{i-1}$. Put $\cZ_i(z,z')=\cZ^{z',\vartheta_{i-1}}_{z,\vartheta_i}$ and $I_i(z)=Z^{\mathbf b_2}_{z,\vartheta_i}$. Under the polymer measure from $(x,s)$ to $\mathbf b_2$ the positions $z_{i_1},z_{i_1-1},\dots,z_{i_0-1}$ at the times $\vartheta_i$ form a Markov chain with the transition kernels
+\begin{equation}\label{eq:kernels}
+P_i(z,dz')=\frac{p_{T_i}(z'-z)\,\cZ_i(z,z')\,I_{i-1}(z')}{I_i(z)}\,dz',\qquad i_0\le i\le i_1,
+\end{equation}
+\emph{which do not depend on the starting point}. Let $\sP^x$ be the law of the chain. Let $\mathcal I_i$ be the $\sigma$-field of the noise after time $\vartheta_i$. Put $D_i=\{|z|\le C_*2^{i/2}\}$ and
+\[
+A_i(z)=Z^{+,\sqrt{T_i}}_{z,\vartheta_i;0},\qquad M_i(z')=Z^{-,\sqrt{T_i}}_{z',\vartheta_{i-1};0},\qquad K_i(dz')=\one_{D_{i-1}}(z')M_i(z')I_{i-1}(z')\,dz'.
+\]
+$A_i,M_i,\cZ_i$ are functions of the noise in the block $i$, hence independent of $\mathcal I_{i-1}$, while $I_{i-1}$ is $\mathcal I_{i-1}$-measurable. For $z\in D_i$ let $L_i(z)$ and $H_i(z)$ be the sets of all $z'\in D_{i-1}$ with $\cZ_i(z,z')<\frac12A_i(z)M_i(z')$ and with $\cZ_i(z,z')>2A_i(z)M_i(z')$, respectively. We call $z\in D_i$ \emph{exceptional} if $K_i(L_i(z))>\frac14K_i(D_{i-1})$ or $P_i(z,H_i(z))>\frac14$; this event is denoted by $\mathrm{Exc}_i(z)$.
+
+\emph{Step 1: exceptional points are rare. For given $C_*,\delta$ there is $i_*$ such that $\P(\mathrm{Exc}_i(z)\,|\,\mathcal I_{i-1})\le\delta$ for all $i\ge i_*$ and $z\in D_i$.} For $z\in D_i$, $z'\in D_{i-1}$ we have $|z'-z|/T_i\le4C_*2^{-i/2}$, so by (W2) with $a=0$, $\E|\cZ_i(z,z')-A_i(z)M_i(z')|\le e_i$ with $e_i\to0$. If $z'\in L_i(z)$, then $|\cZ_i-A_iM_i|>\frac12A_iM_i$; hence for $\zeta'>0$, by (W3),
+\[
+\P(z'\in L_i(z))\le\P(A_i(z)\le\zeta')+\P(M_i(z')\le\zeta')+2e_i\zeta'^{-2}\le C\zeta'+2e_i\zeta'^{-2}.
+\]
+By Hölder's inequality $\E[K_i(L_i(z))|\mathcal I_{i-1}]\le C(C\zeta'+2e_i\zeta'^{-2})^{1-1/p}\int_{D_{i-1}}I_{i-1}$, and by Jensen's inequality and (W3) $\P(K_i(D_{i-1})\le\zeta\int_{D_{i-1}}I_{i-1}|\mathcal I_{i-1})\le C\zeta$. Choosing $\zeta$, $\zeta'$ and $i_*$ one after the other we see that the first condition for an exceptional point has conditional probability $\le\delta/2$. On $H_i(z)$ we have $\cZ_i\le2|\cZ_i-A_iM_i|$, so $\E[\int_{H_i(z)}p_{T_i}(z'-z)\cZ_iI_{i-1}dz'|\mathcal I_{i-1}]\le2e_i\int_{D_{i-1}}p_{T_i}(z'-z)I_{i-1}dz'$, while, again by Jensen's inequality and (W3), $I_i(z)\ge\zeta\int_{D_{i-1}}p_{T_i}(z'-z)I_{i-1}dz'$ with conditional probability $\ge1-C\zeta$. So for large $i$ the second condition has conditional probability $\le\delta/2$ as well.
+
+\emph{Step 2: overlap.} Call $z$ \emph{good} at level $i$ if $z\in D_i$, $z$ is not exceptional, and $P_i(z,D_{i-1}^c)\le\frac14$. \emph{If $z$ and $\tilde z$ are good at level $i$, then the measure $P_i(z,\cdot)\wedge P_i(\tilde z,\cdot)$ has mass at least $c_*:=\frac1{16}e^{-3C_*^2}$.} Splitting $I_i(z)=\int p_{T_i}(z'-z)\cZ_iI_{i-1}dz'$ into the parts over $D_{i-1}^c$, $H_i(z)$ and the rest we get $I_i(z)\le\frac14I_i(z)+\frac14I_i(z)+2A_i(z)(2\pi T_i)^{-d/2}K_i(D_{i-1})$, so $I_i(z)\le4A_i(z)(2\pi T_i)^{-d/2}K_i(D_{i-1})$. For $z'\in D_{i-1}\setminus L_i(z)$ we have $p_{T_i}(z'-z)\ge(2\pi T_i)^{-d/2}e^{-3C_*^2}$ and $\cZ_i\ge\frac12A_iM_i$. Hence $P_i(z,dz')\ge\frac18e^{-3C_*^2}K_i(dz')/K_i(D_{i-1})$ on $D_{i-1}\setminus L_i(z)$, and $D_{i-1}\setminus(L_i(z)\cup L_i(\tilde z))$ has at least half of the mass of $K_i$.
+
+\emph{Step 3: most levels are good. One can choose $C_*$ and $\delta$ such that, with an absolute constant $c_1>0$, for large $T$ and every starting point as in the proposition, with probability at least $1-T^{-C_0-1}$: $\sP^x$(for more than $n/4$ of the levels $i_0\le i\le i_1$ the point $z_i$ is not good)$\,\le T^{-c_1}$.}
+Let $\mathrm{far}_i=\{z_i\notin D_i\}$, $i_0-1\le i\le i_1$, and $\mathrm{exc}_i=\{z_i\in D_i,\ \mathrm{Exc}_i(z_i)\}$, $i_0\le i\le i_1$; let $i_0\ge i_*$. For sets $S_1,S_2$ of levels
+\begin{equation}\label{eq:multiply}
+\E\Bigl[Z^{\mathbf b_2}_{x,s}\,\sP^x\Bigl(\bigcap_{i\in S_1}\mathrm{far}_i\cap\bigcap_{i\in S_2}\mathrm{exc}_i\Bigr)\Bigr]\le\bigl(C\delta^{1-1/p}\bigr)^{|S_2|}\,p_{t_2-s}(y_2-x)\,\sP_{\mathrm{free}}\Bigl(\bigcap_{i\in S_1}\mathrm{far}_i\Bigr),
+\end{equation}
+where $\sP_{\mathrm{free}}$ is the law of the Brownian bridge from $(x,s)$ to $\mathbf b_2$. Indeed, $Z^{\mathbf b_2}_{x,s}\sP^x(dz_{i_1}\cdots dz_{i_0-1})$ has the density $Z^{z_{i_1},\vartheta_{i_1}}_{x,s}\prod_i[p_{T_i}(z_{i-1}-z_i)\cZ_i(z_i,z_{i-1})]\,I_{i_0-1}(z_{i_0-1})$. Take conditional expectations given $\mathcal I_{i_1},\mathcal I_{i_1-1},\dots$, beginning with the earliest block. The event $\mathrm{Exc}_i(z_i)$ is determined by the noise in the block $i$ and by $\mathcal I_{i-1}$. So for $i\in S_2$ the factor of the block $i$ is $\E[\cZ_i(z_i,z_{i-1})\one_{\mathrm{Exc}_i(z_i)}|\mathcal I_{i-1}]\le\|\cZ_i\|_p\,\delta^{1-1/p}$, for $i\notin S_2$ it is $1$, and the remaining factors are $\mathcal I_{i-1}$-measurable.
+
+Under $\sP_{\mathrm{free}}$ the $z_i$ are Gaussian. As $|V|\le T^{-1/2}$ and $2^i\le T$, $|\sE z_i|\le C_\varpi(1+2^iT^{-1/2})\le C_\varpi2^{i/2}$, and the covariance of $z_i,z_j$ is $\varsigma_{ij}$ times the unit matrix with $0\le\varsigma_{ij}\le2\cdot2^{\min(i,j)}$. So the covariance matrix of the variables $\hat z_i=2^{-i/2}(z_i-\sE z_i)$ has entries $\le2\cdot2^{-|i-j|/2}$ and a norm $\le C$, and $\sE\exp(c_2\sum_i|\hat z_i|^2)\le C_2^{n+1}$ with $c_2,C_2$ depending on $d$ only. If $C_*\ge2C_\varpi$, then $|\hat z_i|\ge C_*/2$ on $\mathrm{far}_i$, and $\sP_{\mathrm{free}}(\bigcap_{S_1}\mathrm{far}_i)\le C_2^{n+1}e^{-c_2C_*^2|S_1|/4}$. Let $\delta_0=\frac1{200}$. There are at most $4^{n+1}$ pairs $(S_1,S_2)$; so by \eqref{eq:multiply} and Markov's inequality
+\[
+\P\bigl(\sP^x(\#\{\mathrm{far}_i\}+\#\{\mathrm{exc}_i\}\ge\delta_0n)>T^{-1}\bigr)\le\P(\cZ^{\mathbf b_2}_{x,s}<T^{-1})+T^2(4C_2)^{n+1}\max\bigl(C\delta^{1-1/p},e^{-c_2C_*^2/4}\bigr)^{\delta_0n}.
+\]
+Since $n\ge\frac12\log_2T$ for large $T$, we can choose $C_*$ and $\delta$, depending on $C_0$, such that the last term is at most $\frac12T^{-C_0-1}$; the first one is smaller than every power of $T$ by (W3). Finally, since $\sE[e^{-\one_A}]\le e^{-(1-e^{-1})\sP(A)}$ for every event $A$, also conditionally along the chain,
+\[
+\sE^x\exp\Bigl(-\sum_{i=i_0}^{i_1}\one_{\mathrm{far}_{i-1}}+(1-e^{-1})\sum_{i=i_0}^{i_1}P_i(z_i,D_{i-1}^c)\Bigr)\le1 .
+\]
+So the event that $\sum_iP_i(z_i,D_{i-1}^c)\ge\frac n{32}$ and $\#\{\mathrm{far}_i\}\le\delta_0n$ has $\sP^x$-probability $\le e^{\delta_0n-(1-e^{-1})n/32}\le e^{-n/100}$. Outside of these events at most $\delta_0n+4\cdot\frac n{32}\le\frac n4$ levels are not good.
+
+\emph{Step 4: coupling. Let $\mathsf P,\widetilde{\mathsf P}$ be the laws of two chains with the kernels $P_i$ and arbitrary initial laws, $\Pi=\mathsf P\otimes\widetilde{\mathsf P}$, and let $o_i(z,\tilde z)$ be the mass of $P_i(z,\cdot)\wedge P_i(\tilde z,\cdot)$. For every $S>0$ the total variation distance of the laws of $z_{i_0-1}$ is at most $e^{-S/8}+\Pi(\sum_io_i(z_i,\tilde z_i)<S)^{1/2}$.} Let $\kappa=\frac18$ and $\nu_i=\kappa(P_i(z,\cdot)\wedge P_i(\tilde z,\cdot))$. As long as the two chains have not met, let them jump from $(z,\tilde z)$ to a common point with the law $\nu_i/(\kappa o_i)$ with probability $\kappa o_i$, and otherwise with the law $(P_i(z,\cdot)-\nu_i)\otimes(P_i(\tilde z,\cdot)-\nu_i)/(1-\kappa o_i)^2$; after they have met they move together. The probability that they never meet is $\sE_\Pi\prod_iG_i$, $G_i=(1-\kappa\alpha_i)(1-\kappa\tilde\alpha_i)/(1-\kappa o_i)$, where $\alpha_i,\tilde\alpha_i\in[0,1]$ are the densities of $P_i(z_i,\cdot)\wedge P_i(\tilde z_i,\cdot)$ with respect to $P_i(z_i,\cdot)$ and $P_i(\tilde z_i,\cdot)$ at the new points. Their conditional means are $o_i$. So $G_i$ has the conditional mean $1-\kappa o_i$, and $\sE_\Pi[G_i^2|\cdot]\le(1-2\kappa o_i+\kappa^2o_i)^2/(1-\kappa o_i)^2\le1$. Hence $\sE_\Pi[\prod G_i;\sum o_i\ge S]\le e^{-\kappa S}\sE_\Pi\prod\frac{G_i}{1-\kappa o_i}=e^{-\kappa S}$ and $\sE_\Pi[\prod G_i;\sum o_i<S]\le(\sE_\Pi\prod G_i^2)^{1/2}\,\Pi(\sum o_i<S)^{1/2}$.
+
+\emph{Step 5: conclusion.} With probability at least $1-2T^{-C_0-1}$ the statement of Step~3 holds for both starting points. Then with $\Pi$-probability at least $1-2T^{-c_1}$ at least $n/2$ levels are good for both chains, so $\sum o_i\ge c_*n/2$, and by Step~4 the laws of $z_{i_0-1}$ under $\sP^x$ and $\sP^{x'}$ have a total variation distance $\le e^{-c_*n/16}+(2T^{-c_1})^{1/2}\le T^{-c_3}$ for large $T$, with $c_3>0$ depending on $C_*$ only. Let $\vartheta=\vartheta_{i_0-1}$ and $\hat r(z)=Z^{\mathbf b_1}_{z,\vartheta}/Z^{\mathbf b_2}_{z,\vartheta}$. By \eqref{eq:CK} $r(x,s)=\int\hat r\,d\sP^x$, the integral over the law of $z_{i_0-1}$. For every $q\ge2$
+\[
+\E\Bigl[Z^{\mathbf b_2}_{x,s}\int(\hat r^q+\hat r^{-q})\,d\sP^x\Bigr]=\int p_{\vartheta-s}(z-x)\,\E\bigl[(Z^{\mathbf b_1}_{z,\vartheta})^q(Z^{\mathbf b_2}_{z,\vartheta})^{1-q}+(Z^{\mathbf b_1}_{z,\vartheta})^{-q}(Z^{\mathbf b_2}_{z,\vartheta})^{1+q}\bigr]dz\le C(q,i_0)\,p_{t_2-s}(y_2-x).
+\]
+Indeed $p_{\vartheta-s}(z-x)\le Ce^{C|z|}p_{t_2-s}(y_2-x)$, since $|V|\le1$ and $t_2-\vartheta$ is bounded; all moments of $\cZ$ are finite on time intervals of bounded length; and the Gaussian factors of the bracket are at most $C(q,i_0)\exp(-c(i_0)|z|^2)$ if $2^{i_0}\ge C(1+q)\varpi$, because the lengths $t_1-\vartheta$ and $t_2-\vartheta$ lie in $[2^{i_0-1}-\varpi,2^{i_0-1}+\varpi]$. With (W3) and Markov's inequality it follows for $q$ large, depending on $c_3$ and $C_0$, that with probability at least $1-T^{-C_0-1}$ we have $\int(\hat r^q+\hat r^{-q})d\sP^x\le T^{qc_3/8}$, and the same for $x'$. Then $r(x,s)\ge(\int\hat r^{-1}d\sP^x)^{-1}\ge T^{-c_3/8}$ and $\int\hat r^2d\sP^x\le T^{c_3/4}$, and with $\lambda=T^{c_3/2}$
+\[
+|r(x,s)-r(x',s')|\le2\lambda T^{-c_3}+\lambda^{-1}\int\hat r^2\,d(\sP^x+\sP^{x'})\le4T^{-c_3/4}.
+\]
+So $|r(x',s')/r(x,s)-1|\le4T^{-c_3/8}$. This proves the proposition with $c=c_3/16$, because the exceptional probabilities add up to at most $4T^{-C_0-1}\le T^{-C_0}$.
+\end{proof}
+
+\begin{lemma}\label{lem:asmix}
+Almost surely the following holds for every $K\in\N$ with some $c=c(K)>0$ and $T(\omega,K)<\infty$. Let $T\ge T(\omega,K)$, $|t_*|\le T^K$, $\mathbf b_j=(y_j,t_j)$ with $|y_j|\le K$, $|t_j-t_*|\le K$, and let $(x,s)$, $(x',s')$ have velocities relative to $(0,t_*)$ with $|V|,|V'|\le K$, $|V-V'|\le\frac12T^{-1/2}$, and $t_*-s,\,t_*-s'\ge2T$. Then $|\ln r(x,s)-\ln r(x',s')|\le T^{-c}$.
+\end{lemma}
+
+\begin{proof}
+First let $T=2^k$ and $t_*-s,t_*-s'\in[2T,8T]$. Consider the parameters $(t_*,\mathbf b_1,\mathbf b_2,x,s,x',s')$ in a lattice of mesh $T^{-C_1}$ that satisfy the conditions with $K+1$ in place of $K$, $t_*-s,t_*-s'\in[T,9T]$ and $|V-V'|\le T^{-1/2}$. Their number is at most $T^{C(K,C_1)}$. By \eqref{eq:holder} and the smoothness of $\ln p_t$, $\ln r$ changes by at most $C(\omega)T^{C(K)-C_1/16}\le T^{-1}$ between a parameter and a nearest lattice point, if $C_1=C_1(K)$ and then $T$ are large. Apply Proposition~\ref{prop:mix} to all these lattice points, with $T/2$ in place of $T$, $\varpi=\Lambda=K+1$, $a=V$ and $C_0=C(K,C_1)+1$. As $\sum_kT^{-1}<\infty$, the Borel--Cantelli lemma gives the claim in this case.
+
+In general let $2^k\le T<2^{k+1}$. Join $(x,s)$ with the points that have the same velocity $V$ and the distances $2^{l+1}$, $l\ge k$, from $t_*$. Two consecutive distances differ by a factor $\le2$; so by the first part, with $2^l$ and $2K$ in place of $T$ and $K$, $\ln r$ changes along this sequence by at most $\sum_{l\ge k}2\cdot2^{-cl}$. The same holds for $(x',s')$. At the distance $2^{k+1}$ from $t_*$ use the first part for the velocities $V$ and $V'$. Decrease $c$.
+\end{proof}
+
+\section{A deterministic argument: proof of Theorem~\ref{thm:main}}\label{sec:det}
+
+\emph{From now on $\omega$ is fixed in the event of probability one on which Lemmas~\ref{lem:crude} and~\ref{lem:asmix} hold and the kernel is continuous and positive. All arguments are deterministic, and the constants $C,c$ may depend on $\omega$.} For $s<r<t$ let $X_r$ be the position at time $r$ of the polymer from $(x,s)$ to $(y,t)$; its density is $Z^{z,r}_{x,s}Z^{y,t}_{z,r}/Z^{y,t}_{x,s}$.
+
+\subsection{Displacement and growth}
+
+\begin{lemma}\label{lem:straight}
+There is $C_*=C_*(\omega)$ such that for all $x,y$ and $s<t$, with $v=(y-x)/(t-s)$: if $D\ge1$, $D^{1/2}\ge C_*(1+\ln\la(v,y,t)\ra)$ and $t-s\ge2D$, then the polymer from $(x,s)$ to $(y,t)$ satisfies $|(y-X_{t-D})/D-v|\le7D^{-1/4}$ with probability at least $\frac12$.
+\end{lemma}
+
+\begin{proof}
+Let $E_j=2^jD$ for $0\le j\le J$, where $2E_J\le t-s<4E_J$, and let $x_j=X_{t-E_j}$, $V_j=(y-x_j)/E_j$. Put $d_J=x_J-(y-vE_J)$ and $d_j=x_j-\frac12(y+x_{j+1})$ for $j<J$. Then $V_J=v-d_J/E_J$ and $V_j=V_{j+1}-d_j/E_j$. So if $|d_i|\le E_i^{3/4}$ for all $i\ge j$, then $|V_j-v|\le\sum_{i\ge j}E_i^{-1/4}\le7E_j^{-1/4}$. For the Brownian bridge $d_j$ is, given $x_{j+1}$, a centred Gaussian vector with the covariance $\varsigma I$, $\varsigma\le E_j$. For the polymer the conditional density of $d_j$ given $x_{j+1},\dots,x_J$ has the additional factor
+\[
+\cZ^{x_j,t-E_j}_{x_{j+1},t-E_{j+1}}\,\cZ^{y,t}_{x_j,t-E_j}\big/\cZ^{y,t}_{x_{j+1},t-E_{j+1}}
+\]
+(with $(x,s)$ in place of $(x_{j+1},t-E_{j+1})$ if $j=J$). All time differences are at least $1$. If $|d_i|\le E_i^{3/4}$ for $i>j$, the parameters are at most $C E_j^2\la(v,y,t)\ra^2\la d_j\ra$, and by \eqref{eq:crude} the factor is at most $C(E_j\la(v,y,t)\ra\la d_j\ra)^C$. So the conditional probability of $|d_j|>E_j^{3/4}$ is at most $C(E_j\la(v,y,t)\ra)^C\exp(-\frac14E_j^{1/2})$. The sum over $j\ge0$ is at most $\frac12$ if $C_*$ is large.
+\end{proof}
+
+\begin{lemma}\label{lem:compare}
+Let $\vartheta<\min(t_1,t_2)$, $s<\vartheta$, $\mathbf b_i=(y_i,t_i)$, $\hat r(z)=Z^{\mathbf b_1}_{z,\vartheta}/Z^{\mathbf b_2}_{z,\vartheta}$, and let $G_1,G_2\subset\R^d$ be Borel sets such that the polymer from $(x,s)$ to $\mathbf b_i$ satisfies $X_\vartheta\in G_i$ with probability at least $\frac12$. Then $\frac12\inf_{G_2}\hat r\le Z^{\mathbf b_1}_{x,s}/Z^{\mathbf b_2}_{x,s}\le2\sup_{G_1}\hat r$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:CK} the quotient is the mean of $\hat r(X_\vartheta)$ for the polymer to $\mathbf b_2$, and its inverse is the mean of $\hat r(X_\vartheta)^{-1}$ for the polymer to $\mathbf b_1$.
+\end{proof}
+
+\begin{lemma}\label{lem:tails}
+Let $y_1,y_2\in\R^d$ and $t_1<t_2$. There are $S,C,c>0$ with $Z^{y_1,t_1}_{x,s}/Z^{y_2,t_2}_{x,s}\le Ce^{-c|x/s|^2}$ for all $s\le-S$ and all $x\in\R^d$.
+\end{lemma}
+
+\begin{proof}
+Let $V=x/s$ and $v_1=(y_1-x)/(t_1-s)$; for large $S$, $|v_1-V|\le C\la V\ra/|s|$, so $\frac12|V|-1\le|v_1|\le2|V|+1$. Let $D=C_1(1+\ln\la V\ra)^2$ with $C_1$ so large that $D\ge|t_1|$ and that Lemma~\ref{lem:straight} applies to $(y_1,t_1)$ with this $D$ if $t_1-s\ge2D$; the last condition holds if $|s|\ge4D$.
+
+\emph{Case $|s|\ge4D$.} Let $\vartheta=t_1-D$ and $G_1=\{z:|(y_1-z)/D-v_1|\le7\}$. For $z\in G_1$ put $v'=(y_1-z)/D$, $\delta=t_2-t_1$. The exponent of $p_D(y_1-z)/p_{D+\delta}(y_2-z)$ is at most $-\frac12D|v'|^2+\frac{(D|v'|+C)^2}{2(D+\delta)}\le-\frac{D\delta}{2(D+\delta)}|v'|^2+C|v'|+C\le-c|V|^2+C|V|+C$. By \eqref{eq:crude} the quotient of the factors $\cZ$ is at most $C(D\la V\ra)^C$. Use the upper bound of Lemma~\ref{lem:compare}, with $G_2=\R^d$.
+
+\emph{Case $|s|<4D$.} The exponent of $p_{t_1-s}(y_1-x)/p_{t_2-s}(y_2-x)$ is at most $-\frac12|x|^2\bigl(\frac1{t_1-s}-\frac1{t_2-s}\bigr)+C\frac{|x|}{|s|}+C\le-c|V|^2+C|V|+C$, and by \eqref{eq:crude} the quotient of the factors $\cZ$ is at most $C\la(x,s)\ra^C\le C\la V\ra^C$.
+\end{proof}
+
+\begin{lemma}\label{lem:growth}
+There is $m=m(d)$ such that for all $v,y,t$, with $L=\la(v,y,t)\ra$, and all $(x,s)$ with $-s\ge C(\omega)L^8$, $|x/s-v|\le L^{-2}$,
+\[
+\bigl|\ln\bigl(Z^{y,t}_{x,s}/Z^{0,0}_{x,s}\bigr)+v\cdot y-\tfrac12|v|^2t\bigr|\le C(\omega)+m\ln L .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $D_0=C_1L^8$ with $C_1=C_1(\omega)$ large, $\vartheta=-D_0$ and $-s\ge4D_0$. The velocities of $(x,s)$ relative to $(y,t)$ and $(0,0)$ are $v+O(L^{-2})$. Lemma~\ref{lem:straight} applies to $(y,t)$ with $D=D_0+t\in[\frac12D_0,2D_0]$ and to $(0,0)$ with $D=D_0$; so in Lemma~\ref{lem:compare} we can take for $G_1,G_2$ sets of points $z=-D_0\hat v$ with $\hat v=v+O(L^{-2})$. For these $z$ the exponent of the Gaussian part of $Z^{y,t}_{z,\vartheta}/Z^{0,0}_{z,\vartheta}$ is
+\[
+-\frac{|y+D_0\hat v|^2}{2(D_0+t)}+\frac{D_0|\hat v|^2}2=\Bigl(-y\cdot\hat v+\tfrac12|\hat v|^2t\Bigr)\frac{D_0}{D_0+t}-\frac{|y|^2}{2(D_0+t)}=-y\cdot v+\tfrac12|v|^2t+O(1),
+\]
+and its prefactor is bounded from above and below. All parameters are at most $CL^9$; so by \eqref{eq:crude} the logarithm of the quotient of the factors $\cZ$ is at most $C+m\ln L$ in absolute value.
+\end{proof}
+
+\subsection{Proof of \textup{(i)} and \textup{(ii)}}
+Apply Lemma~\ref{lem:asmix} with $K+1$ in place of $K$, $t_*=0$, $\mathbf b_1=(y,t)$ and $\mathbf b_2=(0,0)$. For given $K$, $T\ge T(\omega,K+1)$ and $|v|,|y|,|t|\le K$, all starting points with $-s\ge2T$, $|x/s-v|\le\frac14T^{-1/2}$ give values of $\ln(Z^{y,t}_{x,s}/Z^{0,0}_{x,s})$ that differ by at most $T^{-c}$. So this quotient converges as $s\to-\infty$, $x/s\to v$, uniformly for $(v,y,t)$ in compact sets. The limit $\cK_v(y,t)$ is positive, $\cK_v(0,0)=1$, and it is continuous in $(v,y,t)$ as a locally uniform limit of the continuous functions $Z^{y,t}_{vs,s}/Z^{0,0}_{vs,s}$. This is (ii). The bound in (i) is Lemma~\ref{lem:growth} for $x=vs$, $s\to-\infty$.
+
+It remains to show that $\cK_v$ is a solution. Let $s<t$, $s_0\to-\infty$, $x_0=vs_0$. By \eqref{eq:CK} $Z^{y,t}_{x_0,s_0}/Z^{0,0}_{x_0,s_0}=\int(Z^{x,s}_{x_0,s_0}/Z^{0,0}_{x_0,s_0})\,Z^{y,t}_{x,s}\,dx$. For $|x|\le|s_0|^{1/10}$ and large $|s_0|$ the bracket is at most $C\la x\ra^me^{|v||x|}$ by Lemma~\ref{lem:growth}, and for all $x$ it is at most $C|s_0|^C\la x\ra^Ce^{C|x|}$ by \eqref{eq:crude}. As $Z^{y,t}_{x,s}\le Ce^{-c|x|^2}$, the part $|x|>|s_0|^{1/10}$ tends to $0$, and by dominated convergence
+\begin{equation}\label{eq:Ksol}
+\cK_v(y,t)=\int\cK_v(x,s)\,Z^{y,t}_{x,s}\,dx\qquad\text{for all }v,y\text{ and }s<t .
+\end{equation}
+This completes the proof of (i) and (ii).\qed
+
+\smallskip
+We shall use the following law of large numbers: for all $v,y,t$ and $\eta>0$
+\begin{equation}\label{eq:LLN}
+\int_{|x/s-v|>\eta}\cK_v(x,s)\,Z^{y,t}_{x,s}\,dx\to0\qquad(s\to-\infty).
+\end{equation}
+Indeed $e^{-v\cdot x+\frac12|v|^2s}p_{t-s}(y-x)=e^{-v\cdot y+\frac12|v|^2t}p_{t-s}(x-vs-(y-vt))$; so by (i) and \eqref{eq:crude} the integral is at most $C\int_{|x-vs|>\eta|s|}\la(x,s)\ra^C\,p_{t-s}(x-vs-(y-vt))\,dx$, which tends to $0$.
+
+\subsection{Proof of \textup{(iii)}}
+\emph{Existence of $\mu$.} Let $u$ be a positive solution on $(-\infty,t_0)$ and $t_1<t_0$. For $s<\min(t_1,0)$ let $\lambda_s$ be the image of the measure $u(x,s)Z^{0,t_1}_{x,s}\,dx$ under $x\mapsto x/s$; its mass is $u(0,t_1)$. For $t<t_0$ and $s<\min(t,t_1,0)$
+\[
+u(y,t)=\int J_s(v)\,\lambda_s(dv),\qquad J_s(v)=\frac{Z^{y,t}_{vs,s}}{Z^{0,t_1}_{vs,s}}\to J(v)=\frac{\cK_v(y,t)}{\cK_v(0,t_1)}\quad\text{locally uniformly in }v .
+\]
+Choose $t_2\in(\max(t,t_1),t_0)$. By Lemma~\ref{lem:tails}, for $-s$ large and $A\ge0$,
+\[
+\int_{|v|\ge A}J_s(v)\,\lambda_s(dv)=\int_{|x/s|\ge A}\frac{Z^{y,t}_{x,s}}{Z^{0,t_2}_{x,s}}\,u(x,s)Z^{0,t_2}_{x,s}\,dx\le Ce^{-cA^2}\,u(0,t_2).
+\]
+For $(y,t)=(0,t_1)$ this says that the measures $\lambda_s$ are tight as $s\to-\infty$. Let $\lambda_{s_k}\to\lambda$ weakly, $s_k\to-\infty$. We conclude, using continuous cut-off functions in $v$, that $u(y,t)=\int J(v)\,\lambda(dv)$ for all $y$ and $t<t_0$. Put $\mu(dv)=\cK_v(0,t_1)^{-1}\lambda(dv)$.
+
+\emph{Uniqueness of $\mu$.} Let $u=\int\cK_v\,\mu(dv)$ on $(-\infty,t_0)$, $t_1<t_0$, and let $g$ be bounded and continuous on $\R^d$. Then
+\[
+\int g(x/s)\,u(x,s)Z^{0,t_1}_{x,s}\,dx=\int\mu(dv)\int g(x/s)\,\cK_v(x,s)Z^{0,t_1}_{x,s}\,dx .
+\]
+By \eqref{eq:Ksol} the inner integral is at most $\|g\|_\infty\cK_v(0,t_1)$ in absolute value, which is integrable with respect to $\mu$, and by \eqref{eq:Ksol} and \eqref{eq:LLN} it tends to $g(v)\cK_v(0,t_1)$. So the measure $\cK_v(0,t_1)\mu(dv)$ is determined by $u$, and so is $\mu$.\qed
+
+\subsection{Proof of \textup{(iv)}}
+By (iii), $u=\int\cK_v\,\mu(dv)$. Let $v_0$ be in the support of $\mu$, $\eta\in(0,1)$ and $B=B(v_0,\eta)$. By (i), $u(x,t_1)\ge\int_B\cK_v(x,t_1)\mu(dv)\ge c\,e^{-v_0\cdot x-\eta|x|}\la x\ra^{-m}$ with $c>0$. With the hypothesis, $b\cdot x+o(|x|)\le v_0\cdot x+\eta|x|+m\ln\la x\ra+C$ for all $x$. Hence $b\cdot e\le v_0\cdot e+\eta$ for all unit vectors $e$ and all $\eta$, that is, $v_0=b$. So $\mu$ is a multiple of the Dirac measure at $b$. (By (i), $\cK_b$ satisfies the hypothesis of (iv).)\qed
+
+\subsection{Proof of \textup{(v)}}
+For every $\eps>0$ there is $C_\eps$ with $|\Psi(x)|\le\eps|x|+C_\eps$. Let $|y|,|t|\le r_0$, $s=-T$ and $x=-bT+z$. For large $T$
+\[
+-b\cdot x-\frac{|y-x|^2}{2(T+t)}\le\frac{|b|^2T}2-\frac{|z|^2}{4T}+C,\qquad\eps|x|\le\eps|b|T+\frac{|z|^2}{16T}+4\eps^2T,
+\]
+and $\cZ^{y,t}_{x,-T}\le CT^C\la z\ra^C$ by \eqref{eq:crude}. Fix $\eta>0$. The part $|z|>\eta T$ of the integral $u_T(y,t)=\int e^{-b\cdot x-\Psi(x)}Z^{y,t}_{x,-T}\,dx$ is therefore at most $C_\eps T^C\exp\bigl(\frac12|b|^2T+(\eps|b|+4\eps^2-\frac18\eta^2)T\bigr)$. On the other hand $-b\cdot x-\frac{|x|^2}{2T}=\frac12|b|^2T-\frac{|z|^2}{2T}$, and integration over $|z|\le1$ gives $u_T(0,0)\ge c_\eps T^{-C}\exp(\frac12|b|^2T-\eps|b|T)$. Choose $\eps$ with $2\eps|b|+4\eps^2<\frac18\eta^2$. Then the part $|z|>\eta T$ is $o(1)\,u_T(0,0)$ as $T\to\infty$, uniformly in $|y|,|t|\le r_0$. If $|z|\le\eta T$, then $|x/s-b|\le\eta$, and by (ii) $Z^{y,t}_{x,-T}=(\cK_{x/s}(y,t)+o(1))\,Z^{0,0}_{x,-T}$ uniformly. Since $\cK_v(0,0)=1$, it follows that
+\[
+\limsup_{T\to\infty}\sup_{|y|,|t|\le r_0}\Bigl|\frac{u_T(y,t)}{u_T(0,0)}-\cK_b(y,t)\Bigr|\le\sup_{|y|,|t|\le r_0}\ \sup_{|v-b|\le\eta}|\cK_v(y,t)-\cK_b(y,t)| .
+\]
+The right side tends to $0$ as $\eta\to0$, because $\cK_v(y,t)$ is continuous in $(v,y,t)$.\qed
+
+\subsection{Proof of \textup{(vi)}}
+We may assume $\sigma\ge0$. Let $f(x)=e^{-b\cdot x-\Psi(x)}$, $|y|\le\varpi$, $t\to\infty$, and $x=-bt+z$. Then
+\[
+-b\cdot x-\frac{|y-x|^2}{2t}=\frac{|b|^2t}2-b\cdot y-\frac{|y-z|^2}{2t},\qquad|\ln f(x)+b\cdot x|\le C(t^\sigma+|z|^\sigma).
+\]
+Let $\gamma=\frac{3+\sigma}4<1$. As $2\gamma-1=\frac{1+\sigma}2>\sigma$ and $\gamma(2-\sigma)>1$, for $|z|\ge t^\gamma$ and large $t$ we have $C(t^\sigma+|z|^\sigma)\le\frac{|z|^2}{8t}$ and $\frac{|y-z|^2}{2t}\ge\frac{|z|^2}{4t}$. With \eqref{eq:crude}, the part $|z|>t^\gamma$ of $u(y,t)=\int f(x)Z^{y,t}_{x,0}\,dx$ is at most $\exp(\frac12|b|^2t-b\cdot y-\frac1{16}t^{2\gamma-1})$ for large $t$, while the part $|z|\le t^{1/2}$ is at least $ct^{-C}\exp(\frac12|b|^2t-b\cdot y-Ct^\sigma)$. So, uniformly in $|y|\le\varpi$,
+\begin{equation}\label{eq:main-part}
+u(y,t)=(1+o(1))\int_{|z|\le t^\gamma}f(x)\,Z^{y,t}_{x,0}\,dx .
+\end{equation}
+
+Now use Lemma~\ref{lem:asmix} with $t_*=t$, $\mathbf b_1=(y,t)$, $\mathbf b_2=(0,t)$ and $T_1=\frac14t^{2(1-\gamma)}$ in place of $T$; $t\le T_1^K$ if $K$ and $t$ are large. The velocity of $(x,0)$ relative to $(0,t)$ is $-x/t=b-z/t$, and $|z|/t\le t^{\gamma-1}=\frac12T_1^{-1/2}$. So for $r(x)=Z^{y,t}_{x,0}/Z^{0,t}_{x,0}$ we get $|\ln r(x)-\ln r(-bt)|\le T_1^{-c}$ for $|z|\le t^\gamma$, and with \eqref{eq:main-part} for $y$ and for $0$
+\[
+\ln\frac{u(y,t)}{u(0,t)}=\ln r(-bt)+o(1).
+\]
+On the other hand $\cK_b(y,t)/\cK_b(0,t)$ is the limit of $Z^{y,t}_{bs_0,s_0}/Z^{0,t}_{bs_0,s_0}$ as $s_0\to-\infty$, and for fixed $t$ the velocity of $(bs_0,s_0)$ relative to $(0,t)$ tends to $b$. So, again by Lemma~\ref{lem:asmix}, $|\ln(\cK_b(y,t)/\cK_b(0,t))-\ln r(-bt)|\le T_1^{-c}$.\qed
+
+\subsection{Proof of \textup{(vii)}}
+Fix $(y,t)$. For $r_1<\dots<r_n<t$ put $(x_{n+1},r_{n+1})=(y,t)$ and
+\begin{equation}\label{eq:Pv}
+\text{density of }(X_{r_1},\dots,X_{r_n})\text{ at }(x_1,\dots,x_n):=\frac{\cK_v(x_1,r_1)}{\cK_v(y,t)}\prod_{i=1}^nZ^{x_{i+1},r_{i+1}}_{x_i,r_i}.
+\end{equation}
+By \eqref{eq:CK} and \eqref{eq:Ksol} these densities are consistent; let $\sP^v$ be the corresponding law of a path. Its paths are continuous, because the law of a point-to-point polymer is absolutely continuous with respect to a Brownian bridge. The quotients of the densities show that $\sP^v$ is a one-sided polymer ending at $(y,t)$, and by \eqref{eq:LLN} $X_s/s\to v$ in probability.
+
+Let $\mathsf Q$ be any one-sided polymer ending at $(y,t)$, and let $\nu_s$ be the law of $X_s$. For $s<r<t$ put $h(z,r)=\int\nu_s(dx)\,Z^{z,r}_{x,s}/Z^{y,t}_{x,s}$. By \eqref{eq:crude} the integrand is bounded in $x$, since $p_{r-s}(z-x)/p_{t-s}(y-x)\le Ce^{-c|x|^2}$; so $0<h<\infty$. By the definition of a one-sided polymer $X_r$ has the density $h(z,r)Z^{y,t}_{z,r}$. For $s'<s<r$ this and \eqref{eq:CK} show that $h(z,r)$ is the same for $s'$ and $s$. So $h$ does not depend on $s$, and $h(z,r)=\int h(x,s)Z^{z,r}_{x,s}\,dx$; that is, $h$ is a positive solution on $(-\infty,t)$. By (iii), $h=\int\cK_v\,\mu(dv)$. The density of $(X_{r_1},\dots,X_{r_n})$ under $\mathsf Q$ is $h(x_1,r_1)\prod_iZ^{x_{i+1},r_{i+1}}_{x_i,r_i}$. So $\mathsf Q=\int\sP^v\,\varrho(dv)$ with $\varrho(dv)=\cK_v(y,t)\mu(dv)$, a probability measure. By \eqref{eq:LLN} the law of $X_s/s$ under $\mathsf Q$ converges weakly to $\varrho$ as $s\to-\infty$. So $X_s/s\to v_0$ in probability forces $\mathsf Q=\sP^{v_0}$. This completes the proof of Theorem~\ref{thm:main}.\qed
+
+\section{Almost sure convergence can fail: proof of Theorem~\ref{thm:fail}}\label{sec:fail}
+
+Let $0<\beta<\beta_c$ and $y\ne0$. For $v\in\R^d$ let $\varrho_v(t)=\cK_v(y,t)/\cK_v(0,t)$. By Theorem~\ref{thm:main}(ii), $\varrho_v(t)$ is the limit of $Z^{y,t}_{x,s}/Z^{0,t}_{x,s}$ as $s\to-\infty$ and $x/s\to v$; so $(\varrho_v(t),\varrho_0(t))_{t\in\R}$ is stationary. At time $t$ the data $\Psi$ constructed below look like a linear function $v(t)\cdot x$ with $v(t)\to0$. For fixed $v\ne0$ the difference $\ln\varrho_v-\ln\varrho_0$ has unbounded fluctuations. If $v(t)$ decreases slowly enough, large fluctuations occur at arbitrarily late times.
+
+\begin{lemma}\label{lem:unbounded}
+$\P(|\ln\varrho_v(0)-\ln\varrho_0(0)|>M)>0$ for every $v\ne0$ and $M<\infty$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1.} Fix $\omega$ in the event of Theorem~\ref{thm:main} and Lemma~\ref{lem:crude} and put
+\[
+A(x)=\cK_v(x,-1),\quad B(x)=\cK_0(x,-1),\quad P(x)=Z^{y,0}_{x,-1},\quad Q(x)=Z^{0,0}_{x,-1}.
+\]
+For a bounded continuous $g:\R^d\to\R$ let
+\[
+\mathcal J(g)=\ln\frac{\int Ae^gP\cdot\int Be^gQ}{\int Ae^gQ\cdot\int Be^gP}.
+\]
+By \eqref{eq:Ksol} $\mathcal J(0)=\ln\varrho_v(0)-\ln\varrho_0(0)$. We show that $\mathcal J$ is unbounded on the space $C_0(\R^d)$ of continuous functions that tend to $0$ at infinity. By approximation (put $g=\ln(1+\lambda F)$ with $F\in C_c(\R^d)$, $F\ge0$, $\lambda\to\infty$) it is enough to consider in place of $e^g$ the measures $B(x_1)^{-1}Q(x_1)^{-1}\delta_{x_1}+\kappa B(x_2)^{-1}Q(x_2)^{-1}\delta_{x_2}$ with $x_1,x_2\in\R^d$ and $\kappa>0$. For these the quotient in the definition of $\mathcal J$ is
+\begin{equation}\label{eq:cross}
+\frac{(1+\kappa\alpha\zeta)(1+\kappa)}{(1+\kappa\alpha)(1+\kappa\zeta)},\qquad\alpha=\frac{A(x_2)B(x_1)}{A(x_1)B(x_2)},\quad\zeta=\frac{P(x_2)Q(x_1)}{P(x_1)Q(x_2)}.
+\end{equation}
+By Theorem~\ref{thm:main}(i), $\ln(A(x)/B(x))=-v\cdot x+O(\ln\la x\ra)$, and by \eqref{eq:crude}, $\ln(P(x)/Q(x))=y\cdot x+O(\ln\la x\ra)$. Take $x_1=-\ell e$, $x_2=\ell e$ with a unit vector $e$ and $\ell\to\infty$. If $v$ is not a positive multiple of $y$, there is $e$ with $v\cdot e<0<y\cdot e$; then $\alpha\to\infty$ and $\zeta\to\infty$, and for $\kappa=(\alpha\zeta)^{-1/2}$ the quotient \eqref{eq:cross} is at least $\sqrt{\alpha\zeta}\,\big/\,\bigl(4\max(\sqrt{\alpha/\zeta},\sqrt{\zeta/\alpha})\bigr)=\frac14\min(\alpha,\zeta)\to\infty$. If $v$ is a positive multiple of $y$, take $e$ with $v\cdot e>0$; then $\alpha\to0$ and $\zeta\to\infty$. With $\kappa'=\kappa\alpha$ and $\alpha'=1/\alpha$ the quotient \eqref{eq:cross} is
+\[
+\frac{(1+\kappa'\zeta)(1+\kappa'\alpha')}{(1+\kappa')(1+\kappa'\alpha'\zeta)},
+\]
+the inverse of an expression of the same form with $\alpha',\zeta\to\infty$; so it can be made arbitrarily small.
+
+\emph{Step 2.} Let $\check\phi(x)=\phi(-x)$, and for $h\in C_c(\R^d)$ let $g_h(x)=\int\phi(x-w)h(w)\,dw$. The functions $g_h$ are dense in $C_0(\R^d)$: if a finite signed measure $\nu$ annihilates them, then $\check\phi*\nu=0$, so the product of the Fourier transforms of $\check\phi$ and $\nu$ vanishes; the first one is real analytic and not identically zero, so $\nu=0$. Since $\mathcal J$ is continuous with respect to uniform convergence, Step 1 shows that for almost every $\omega$ there is $h$ in a fixed countable dense subset of $C_c(\R^d)$ with $|\mathcal J(g_h)|>M$. So for one of these $h$ we have $\P(|\mathcal J(g_h)|>M)>0$.
+
+\emph{Step 3.} For this $h$ and $\epsilon\in(0,1)$ let $W^\epsilon=W+(\beta\epsilon)^{-1}\one_{(-1-\epsilon,-1)}(r)h(w)$. By the Cameron--Martin theorem the laws of $W^\epsilon$ and $W$ are equivalent. We show that $\ln\varrho_v(0)-\ln\varrho_0(0)$, computed with $W^\epsilon$, tends to $\mathcal J(g_h)$ in probability as $\epsilon\to0$; so for small $\epsilon$ it exceeds $M$ in absolute value with positive probability, and the lemma follows.
+
+The change of the noise multiplies the weight of a path $X$ by $\exp(\epsilon^{-1}\int_{-1-\epsilon}^{-1}g_h(X_r)\,dr)$. Let $A_\epsilon(x')=\cK_v(x',-1-\epsilon)/\cK_v(0,-1-\epsilon)$; by (ii) this function depends only on the noise before the time $-1-\epsilon$. By \eqref{eq:Ksol} and \eqref{eq:CK} the number $\varrho_v(0)$, computed with $W^\epsilon$, is $N_\epsilon(y)/N_\epsilon(0)$ with
+\[
+N_\epsilon(y')=\iint A_\epsilon(x')\,\widehat Z_\epsilon(x',x)\,Z^{y',0}_{x,-1}\,dx'dx ,
+\]
+where $\widehat Z_\epsilon$ is the kernel of $W^\epsilon$ from the time $-1-\epsilon$ to the time $-1$. If $\widehat Z_\epsilon(x',x)$ is replaced by $Z^{x,-1}_{x',-1-\epsilon}e^{g_h(x)}$, then $N_\epsilon(y')$ becomes $\cK_v(0,-1-\epsilon)^{-1}\int A(x)e^{g_h(x)}Z^{y',0}_{x,-1}\,dx$, again by \eqref{eq:Ksol}. The error is at most
+\[
+e^{\|g_h\|_\infty}\iint A_\epsilon(x')\,p_\epsilon(x-x')\,\sE\Bigl[\Xi(X)\sup_r|g_h(X_r)-g_h(x)|\Bigr]Z^{y',0}_{x,-1}\,dx'dx,
+\]
+where $X$ is the Brownian bridge from $(x',-1-\epsilon)$ to $(x,-1)$ and $\Xi(X)=\Xi_{[-1-\epsilon,-1]}(X)$. Take the conditional expectation given the noise outside of $(-1-\epsilon,-1)$; for each path the conditional expectation of $\Xi(X)$ is $1$. By (i) and \eqref{eq:crude}, $A_\epsilon(x')\le C(\omega)e^{C|x'|}$ for all $\epsilon<1$, and $Z^{y',0}_{x,-1}\le C(\omega)e^{-c|x|^2}$. Since $g_h$ is uniformly continuous, the conditional expectation of the error tends to $0$ almost surely as $\epsilon\to0$, and so the error tends to $0$ in probability. Hence $\varrho_v(0)$, computed with $W^\epsilon$, tends to $\int Ae^{g_h}P/\int Ae^{g_h}Q$ in probability. The same holds for the velocity $0$ and $B$ in place of $v$ and $A$.
+\end{proof}
+
+\begin{lemma}\label{lem:times}
+For every $v\ne0$, $M<\infty$ and $\eta>0$ there are $n\in\N$ and integers $0=\tau_1<\dots<\tau_n$ such that for every $t$ the probability that $|\ln\varrho_v(t+\tau_i)-\ln\varrho_0(t+\tau_i)|\le M$ for all $i\le n$ is at most $\eta$.
+\end{lemma}
+
+\begin{proof}
+Let $\Delta(t)=\ln\varrho_v(t)-\ln\varrho_0(t)$ and $q_0=\P(|\Delta(t)|>M+2)>0$, by Lemma~\ref{lem:unbounded} and stationarity. For $L>0$ let $\Delta^L(t)$ be defined like $\Delta(t)$ with the quotients $Z^{y,t}_{x,s}/Z^{0,t}_{x,s}$ for $s=t-L$ and $x=-vL$, respectively $x=0$, in place of their limits. $\Delta^L(t)$ depends only on the noise in $(t-L,t)$, and $\varepsilon_L=\P(|\Delta(t)-\Delta^L(t)|>1)\to0$ as $L\to\infty$; this number does not depend on $t$. If $\tau_{i+1}-\tau_i>L$ for all $i$, the variables $\Delta^L(t+\tau_i)$ are independent, and the probability in the lemma is at most $n\varepsilon_L+(1-q_0+\varepsilon_L)^n$. Choose first $n$, then $L$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fail}]
+Let $e$ be a unit vector and $v_k=e/k$, $k\in\N$. By Lemma~\ref{lem:times} choose $n_k$ and integers $0=\tau_{k,1}<\dots<\tau_{k,n_k}$ such that for every $t$, with probability at least $1-2^{-k}$, $|\ln\varrho_{v_k}-\ln\varrho_0|>k$ at one of the times $t+\tau_{k,i}$.
+
+We construct $1=R_0<R_1<\dots$ and $\Psi(x)=a(|x|)\,e\cdot x$ with a smooth function $0\le a\le1$ such that $a=0$ on $[0,1]$ and, for all $k\ge1$, $a=1/k$ on $[2R_{k-1},R_k]$ and $r|a'(r)|\le Ck^{-2}$ on $[R_k,2R_k]$; then $\nabla\Psi(x)\to0$ as $|x|\to\infty$. Suppose that $R_{k-1}$ has been chosen; this determines $\Psi$ on $B(0,2R_{k-1})$. Let $f_k=e^{-\Psi}$ on $B(0,2R_{k-1})$ and $f_k(x)=e^{-v_k\cdot x}$ elsewhere. We apply the attraction in probability for data at time $0$ (see the discussion after Theorem~\ref{thm:main}) to $f_k$, with $b=v_k$, and to the data $1$, with $b=0$. There is an integer $t_k\ge k$ such that at every time $t\ge t_k$, with probability at least $1-2^{1-k}/n_k$, the following holds: for the solution $u_k$ with data $f_k$, $\ln(u_k(y,t)/u_k(0,t))$ differs from $\ln\varrho_{v_k}(t)$ by at most $\frac12$, and for the solution $u$ with data $1$, $\ln(u(y,t)/u(0,t))$ differs from $\ln\varrho_0(t)$ by at most $\frac12$. Then choose $R_k\ge3R_{k-1}$ so large that at each of the times $t=t_k+\tau_{k,i}$, $i\le n_k$, with probability at least $1-2^{1-k}/n_k$, replacing the data $f_k$ by $e^{-\Psi}$ changes $\ln u_k(y,t)$ and $\ln u_k(0,t)$ by at most $\frac14$. This is possible, whatever $\Psi$ will be outside of $B(0,R_k)$: on this ball the two data agree, outside of it both are at most $e^{|x|}$, $\E\int_{|x|>R}e^{|x|}Z^{z,t}_{x,0}\,dx\to0$ as $R\to\infty$ for $z\in\{0,y\}$, and $u_k>0$.
+
+So with probability at least $1-5\cdot2^{-k}$ there is a time $t\in\{t_k+\tau_{k,1},\dots,t_k+\tau_{k,n_k}\}$ at which the expression in Theorem~\ref{thm:fail} is at least $k-\frac32$. By the Borel--Cantelli lemma this happens for all large $k$, and $t_k\to\infty$.
+\end{proof}
+
+\section{Remarks on other settings}\label{sec:remarks}
+
+The remarks of this section are not used elsewhere, and their proofs are only outlined.
+
+\begin{remark}[Kernels of any sign]\label{rem:sign}
+Let $\phi$ be bounded and measurable, with compact support, but not necessarily non-negative. Then (W1)--(W3) hold for all sufficiently small $\beta$, and hence so does Theorem~\ref{thm:main}. Since $d\ge3$, the expected overlap $\sE\int|R(X_r-X'_r)|\,dr$ of two independent copies $X,X'$ of a Brownian bridge, or of a Brownian motion with drift, is bounded, also given the positions at one time. By the expansion of the exponential function, $\sE\exp(\kappa\int|R(X_r-X'_r)|\,dr)\le2$ for small $\kappa$. By \eqref{eq:second} this gives (W1) with $p=2$. Removing the noise at the times in $(s+\sqrt T,t-\sqrt T)$ costs at most $CT^{-(d-2)/8}$ in $L^2$, since the expected overlap after a time $\tau$ is $O(\tau^{1-d/2})$; the rest of the proof of (W2) is as in Section~\ref{sec:moments}. For (W3) note that, in the notation used there, $\E[F_\beta^2\,\cO_\beta]=\sE[(V_X\cdot V_{X'})e^{\beta^2V_X\cdot V_{X'}}]$ is bounded for all large $n$, because as $n\to\infty$ it converges to the same expression with $\int_IR(X_r-X'_r)\,dr$ in place of $V_X\cdot V_{X'}$; so for these $n$ the set $D$ in the proof of (W3) is found directly at the coupling $\beta$, and no differential inequality is needed.
+\end{remark}
+
+\begin{remark}[The parabolic Anderson model on $\Z^d$]\label{rem:lattice}
+Let $(W^x)_{x\in\Z^d}$ be independent two-sided Brownian motions, $\Delta u(y)=\frac1{2d}\sum_{|z-y|=1}(u(z)-u(y))$, let $p_t$ be the transition function of the walk with the generator $\Delta$, and consider $du=\Delta u\,dt+\beta u\,dW$ on $\Z^d$, $d\ge3$, with $\beta^2\int_0^\infty p_{2r}(0)\,dr<1$; this is the $L^2$ region. Then (i)--(vi) hold with sums over $\Z^d$ and with solutions $\cK_\lambda$, $\lambda\in\R^d$, for which
+\[
+-\ln\cK_\lambda(y,t)=\lambda\cdot y-H(\lambda)t+O\bigl(\ln\la(\nabla H(\lambda),y,t)\ra\bigr),\qquad H(\lambda)=\tfrac1d\sum_{i=1}^d(\cosh\lambda_i-1),
+\]
+and with $x/s\to\nabla H(\lambda)$ in (ii). On $\Z^d$ there is no invariance under shears. Velocities correspond to exponential tilts $X^\lambda$ of the walk, which jump at the rates $e^{\pm\lambda_i}/(2d)$, and the bridges do not depend on $\lambda$. The $i$-th coordinate of the difference of two independent copies of $X^\lambda$ jumps by $+1$ and by $-1$ at the rate $\varsigma_i=\frac1d\cosh\lambda_i$ each. So the two copies are at the same place at time $r$ with probability $\prod_ie^{-2\varsigma_ir}I_0(2\varsigma_ir)$, where $I_0$ is the modified Bessel function. This is at most $p_{2r}(0)$, because $\varsigma_i\ge\frac1d$ and $u\mapsto e^{-u}I_0(u)$ is decreasing. Hence two tilted copies meet less often than two copies without tilt, and the $L^2$ region for $\lambda=0$ is an $L^2$ region for all tilts, uniformly in $\lambda$. This gives (W1)--(W3), with (W2) for tilts in compact sets. Then Sections~\ref{sec:mixing} and~\ref{sec:det} can be repeated with the local limit theorem for $X^\lambda$ in place of the Gaussian formulas; in Lemma~\ref{lem:tails} the bound becomes $Ce^{-c|x/s|}$, up to a power of $\la x/s\ra$, which is still enough. For $b=0$ and small $\beta$ this is the model of \cite{NL20,HKN26,HKN26b}. In discrete time a tilt makes the walk less random and is expected to lower the critical value \cite[Section~1.3]{JL26}; there the argument does not apply.
+\end{remark}
+
+\begin{remark}[Poissonian forcing]\label{rem:poisson}
+Let $\eta$ be a Poisson random measure on $\R\times\R^d$ with intensity $dr\,dz$, and let $\beta>0$. Between the points of $\eta$ let $u$ solve $\partial_tu=\frac12\Delta u-(e^\beta-1)u$, and at each point $(r,z)$ of $\eta$ let $u$ be multiplied by $e^\beta$ on the ball $U(z)$ of volume $1$ around $z$; this belongs to Brownian polymers in a Poissonian environment. Suppose that $\sE\exp(\gamma\int_0^\infty|U(0)\cap U(\sqrt2B_r)|\,dr)<\infty$ for some $\gamma>(e^\beta-1)^2$, where $B$ is a Brownian motion from $0$; this is the interior of the $L^2$ region of this model. Then (i)--(vi) hold with all times restricted to $\Z$. Formula \eqref{eq:second} holds with $(e^\beta-1)^2|U(0)\cap U(\cdot)|$ in place of $\beta^2R$, the law of $\eta$ is invariant under shears, and (W1), (W2) follow as in Remark~\ref{rem:sign}. (W3) follows from Reitzner's inequality for the convex distance on Poisson space \cite{Rei13}, applied to the points in a large ball (the inequality is stated for finite intensity measures, and the bounds do not depend on the ball), because a partition function does not decrease if points are added, and by Jensen's inequality its logarithm decreases by at most $\beta$ times the expected number of removed points on the polymer if points are removed.
+\end{remark}
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem{BCK} Yu.~Bakhtin, E.~Cator, K.~Khanin, \emph{Space-time stationary solutions for the Burgers equation}, J.\ Amer.\ Math.\ Soc.\ \textbf{27} (2014), no.~1, 193--238.
+
+\bibitem{BK18} Yu.~Bakhtin, K.~Khanin, \emph{On global solutions of the random Hamilton--Jacobi equations and the KPZ problem}, Nonlinearity \textbf{31} (2018), no.~4, R93--R121.
+
+\bibitem{BL19} Yu.~Bakhtin, L.~Li, \emph{Thermodynamic limit for directed polymers and stationary solutions of the Burgers equation}, Comm.\ Pure Appl.\ Math.\ \textbf{72} (2019), no.~3, 536--619.
+
+\bibitem{BLM24} R.~Bazaes, I.~Lammers, C.~Mukherjee, \emph{Subcritical Gaussian multiplicative chaos in the Wiener space: construction, moments and volume decay}, Probab.\ Theory Related Fields \textbf{190} (2024), no.~3--4, 753--801; arXiv:2211.08996.
+
+\bibitem{BK07} J.~Bec, K.~Khanin, \emph{Burgers turbulence}, Phys.\ Rep.\ \textbf{447} (2007), no.~1--2, 1--66.
+
+\bibitem{Ch26} H.~Chen, \emph{Martin boundary and invariant fields for multiplicative SHE}, preprint (unrefereed), arXiv:2602.16126v5 (2026).
+
+\bibitem{CCM20} F.~Comets, C.~Cosco, C.~Mukherjee, \emph{Renormalizing the Kardar--Parisi--Zhang equation in $d\ge3$ in weak disorder}, J.\ Stat.\ Phys.\ \textbf{179} (2020), no.~3, 713--728; arXiv:1902.04104.
+
+\bibitem{CNN22} C.~Cosco, S.~Nakajima, M.~Nakashima, \emph{Law of large numbers and fluctuations in the sub-critical and $L^2$ regions for SHE and KPZ equation in dimension $d\ge3$}, Stochastic Process.\ Appl.\ \textbf{151} (2022), 127--173; arXiv:2005.12689.
+
+\bibitem{Dun20} A.~Dunlap, \emph{Existence of stationary stochastic Burgers evolutions on $\mathbf R^2$ and $\mathbf R^3$}, Nonlinearity \textbf{33} (2020), no.~12, 6480--6501; arXiv:1910.12305.
+
+\bibitem{DGRZ21} A.~Dunlap, Y.~Gu, L.~Ryzhik, O.~Zeitouni, \emph{The random heat equation in dimensions three and higher: the homogenization viewpoint}, Arch.\ Ration.\ Mech.\ Anal.\ \textbf{242} (2021), no.~2, 827--873; arXiv:1808.07557.
+
+\bibitem{He26} Z.~He, \emph{Critical power tails of the continuum directed polymer in weak disorder}, preprint (unrefereed), version~1.0, 10~December 2026, \url{https://worldresearchstate.com/research/papers/WRS-P005435/v/1/}.
+
+\bibitem{He26b} Z.~He, \emph{A common-noise Martin representation for stationary solutions of the linear multiplicative stochastic heat equation}, preprint (unrefereed), version~1.0, 20~December 2026, \url{https://worldresearchstate.com/research/papers/WRS-P011387/v/1/}.
+
+\bibitem{HKN26} T.~Hurth, K.~Khanin, B.~Navarro Lameda, \emph{On global solutions to the semidiscrete stochastic heat equation}, preprint (unrefereed), arXiv:2605.23222 (2026).
+
+\bibitem{HKN26b} T.~Hurth, K.~Khanin, B.~Navarro Lameda, \emph{A factorization formula for the partition function in the semi-discrete parabolic Anderson model}, preprint (unrefereed), arXiv:2605.09377 (2026).
+
+\bibitem{HKNN} T.~Hurth, K.~Khanin, B.~Navarro Lameda, F.~Nazarov, \emph{On a factorization formula for the partition function of directed polymers}, J.\ Stat.\ Phys.\ \textbf{190} (2023), no.~10, Paper No.~165; arXiv:2107.12738.
+
+\bibitem{JKKM26} M.~Joseph, D.~Khoshnevisan, K.~Kim, C.~Mueller, \emph{The ergodic theory of SPDEs in a weak-noise regime}, preprint (unrefereed), arXiv:2603.18384 (2026).
+
+\bibitem{Jun25} S.~Junk, \emph{Fluctuations of partition functions of directed polymers in weak disorder beyond the $L^2$-phase}, Ann.\ Probab.\ \textbf{53} (2025), no.~2, 557--596; arXiv:2202.02907.
+
+\bibitem{JunJ} S.~Junk, \emph{Local limit theorem for directed polymers beyond the $L^2$-phase}, J.\ Eur.\ Math.\ Soc.\ (2025), published online, \url{https://doi.org/10.4171/JEMS/1650}; arXiv:2307.05097.
+
+\bibitem{JL25} S.~Junk, H.~Lacoin, \emph{The tail distribution of the partition function for directed polymers in the weak disorder phase}, Comm.\ Math.\ Phys.\ \textbf{406} (2025), no.~3, Paper No.~48; arXiv:2405.04335.
+
+\bibitem{JL26} S.~Junk, H.~Lacoin, \emph{Local limit theorem for directed polymers in a random environment in the full weak disorder regime}, preprint (unrefereed), arXiv:2611.02998 (2026).
+
+\bibitem{JL26b} S.~Junk, H.~Lacoin, \emph{The near-critical behavior for directed polymers in dimensions $d\ge3$}, preprint (unrefereed), arXiv:2612.34815 (2026).
+
+\bibitem{JN25} S.~Junk, S.~Nakajima, \emph{Equivalence of fluctuations of discretized SHE and KPZ equations in the subcritical weak disorder regime}, Probab.\ Math.\ Phys.\ \textbf{6} (2025), no.~3, 819--856; arXiv:2410.06801.
+
+\bibitem{Kif} Yu.~Kifer, \emph{The Burgers equation with a random force and a general model for directed polymers in random environments}, Probab.\ Theory Related Fields \textbf{108} (1997), no.~1, 29--65.
+
+\bibitem{Li26} L.~Li, \emph{Global solutions for continuous-time Burgers equations and infinite-volume polymer measures}, preprint (unrefereed), arXiv:2611.08355 (2026).
+
+\bibitem{LZ19} F.~Lin, Q.~S.~Zhang, \emph{On ancient solutions of the heat equation}, Comm.\ Pure Appl.\ Math.\ \textbf{72} (2019), no.~9, 2006--2028; arXiv:1712.04091.
+
+\bibitem{MSZ16} C.~Mukherjee, A.~Shamov, O.~Zeitouni, \emph{Weak and strong disorder for the stochastic heat equation and continuous directed polymers in $d\ge3$}, Electron.\ Commun.\ Probab.\ \textbf{21} (2016), no.~61, 1--12; arXiv:1601.01652.
+
+\bibitem{NL20} B.~Navarro Lameda, \emph{On global solutions of the parabolic Anderson model and directed polymers in random environment}, Ph.D.\ thesis, University of Toronto, 2020, \url{https://hdl.handle.net/1807/101338}.
+
+\bibitem{Nel} E.~Nelson, \emph{The free Markoff field}, J.\ Funct.\ Anal.\ \textbf{12} (1973), no.~2, 211--227.
+
+\bibitem{RAS26} F.~Rassoul-Agha, M.~Sweeney, \emph{The Martin boundary of the Directed Landscape}, preprint (unrefereed), arXiv:2605.21366 (2026).
+
+\bibitem{Rei13} M.~Reitzner, \emph{Poisson point processes: large deviation inequalities for the convex distance}, Electron.\ Commun.\ Probab.\ \textbf{18} (2013), no.~96, 1--7; arXiv:1306.0693.
+
+\bibitem{Sin} Ya.~G.~Sinai, \emph{A remark concerning random walks with random potentials}, Fund.\ Math.\ \textbf{147} (1995), no.~2, 173--180.
+
+\bibitem{Var06} V.~Vargas, \emph{A local limit theorem for directed polymers in random media: the continuous and the discrete case}, Ann.\ Inst.\ H.\ Poincar\'e Probab.\ Statist.\ \textbf{42} (2006), no.~5, 521--534; arXiv:math/0503596.
+
+\bibitem{Wid63} D.~V.~Widder, \emph{The role of the Appell transformation in the theory of heat conduction}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{109} (1963), no.~1, 121--134.
+
+\end{thebibliography}
+
+\end{document}

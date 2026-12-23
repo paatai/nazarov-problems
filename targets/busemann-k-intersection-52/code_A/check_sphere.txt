@@ -1,0 +1,14 @@
+# Curated by Paata Ivanisvili
+# Output of check_sphere.py
+n=5 k=2: largest quotient 1.000000000, limits of the iteration in [0.995501, 1.000000], monotone True, ellipsoid 1.000000000
+n=7 k=2: largest quotient 1.000000000, limits of the iteration in [0.999834, 1.000000], monotone True, ellipsoid 1.000000000
+n=7 k=3: largest quotient 1.000000000, limits of the iteration in [0.992431, 1.000000], monotone True, ellipsoid 1.000000000
+n=8 k=3: largest quotient 1.000000000, limits of the iteration in [0.998824, 1.000000], monotone True, ellipsoid 1.000000000
+n=9 k=2: largest quotient 1.000000000, limits of the iteration in [0.999913, 1.000000], monotone True, ellipsoid 1.000000000
+n=9 k=4: largest quotient 1.000000000, limits of the iteration in [0.955820, 1.000000], monotone True, ellipsoid 1.000000000
+n=12 k=5: largest quotient 1.000000000, limits of the iteration in [0.990117, 1.000000], monotone True, ellipsoid 1.000000000
+n=13 k=2: largest quotient 1.000000000, limits of the iteration in [0.999981, 1.000000], monotone True, ellipsoid 1.000000000
+n=3 k=1.2: largest quotient 1.000000000, limits of the iteration in [0.999510, 1.000000], monotone True, ellipsoid 1.000000000
+n=3 k=0.7: largest quotient 1.000000000, limits of the iteration in [1.000000, 1.000000], monotone True, ellipsoid 1.000000000
+n=4 k=1.7: largest quotient 1.000000000, limits of the iteration in [0.997258, 1.000000], monotone True, ellipsoid 1.000000000
+n=5 k=2.4: largest quotient 0.999999999, limits of the iteration in [0.979003, 1.000000], monotone True, ellipsoid 1.000000000

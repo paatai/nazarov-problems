@@ -1,0 +1,26 @@
+Curated by Paata Ivanisvili
+(3.3) error 8.348044912664358e-05   (3.4) error 0.00014299579729838862
+(3.1) 0 <= -r w' <= m w: True True
+lattice Z x 0.1 Z in the plane (0 -> 1 -> 2 directions)
+   t=    0.03  |b_t|/W_t= 0.0000  eigenvalues of H_t: [0.02 0.  ]
+   t=     0.2  |b_t|/W_t= 0.0000  eigenvalues of H_t: [0.99  0.001]
+   t=    0.35  |b_t|/W_t= 0.0000  eigenvalues of H_t: [1.002 0.055]
+   t=     0.8  |b_t|/W_t= 0.0000  eigenvalues of H_t: [1.    0.951]
+   t=       2  |b_t|/W_t= 0.0000  eigenvalues of H_t: [0.995 0.994]
+   t=     2.6  |b_t|/W_t= 0.0000  eigenvalues of H_t: [0.984 0.969]
+Cantor measure (dimension log 2/log 3) in the plane, at the point 0
+   t=       1  |b_t|/W_t= 0.5000  eigenvalues of H_t: [0. 0.]
+   t=   0.333  |b_t|/W_t= 0.5535  eigenvalues of H_t: [0.289 0.   ]
+   t=   0.111  |b_t|/W_t= 0.5535  eigenvalues of H_t: [0.289 0.   ]
+   t=   0.037  |b_t|/W_t= 0.5533  eigenvalues of H_t: [0.29 0.  ]
+   t=  0.0123  |b_t|/W_t= 0.5530  eigenvalues of H_t: [0.29 0.  ]
+   t= 0.00412  |b_t|/W_t= 0.5519  eigenvalues of H_t: [0.292 0.   ]
+   t= 0.00137  |b_t|/W_t= 0.5487  eigenvalues of H_t: [0.297 0.   ]
+the same at a point in the middle generation
+   t=       1  |b_t|/W_t= 0.2500  eigenvalues of H_t: [0. 0.]
+   t=   0.333  |b_t|/W_t= 0.2856  eigenvalues of H_t: [0.811 0.   ]
+   t=   0.111  |b_t|/W_t= 0.2851  eigenvalues of H_t: [0.812 0.   ]
+   t=   0.037  |b_t|/W_t= 0.2850  eigenvalues of H_t: [0.812 0.   ]
+   t=  0.0123  |b_t|/W_t= 0.2852  eigenvalues of H_t: [0.812 0.   ]
+   t= 0.00412  |b_t|/W_t= 0.2847  eigenvalues of H_t: [0.811 0.   ]
+   t= 0.00137  |b_t|/W_t= 0.2861  eigenvalues of H_t: [0.816 0.   ]

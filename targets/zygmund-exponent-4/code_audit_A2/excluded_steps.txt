@@ -1,0 +1,1 @@
+27206 arcs; largest (excluded measure)/s = 1.0000 at y=1/2, s=1/1000; bound 2.4; for y<1/4 nothing is excluded: True

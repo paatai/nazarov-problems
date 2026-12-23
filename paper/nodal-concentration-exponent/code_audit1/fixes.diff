@@ -1,0 +1,68 @@
+--- a/main.tex	2026-12-22 12:06:23.063679646 +0000
++++ b/main.tex	2026-12-22 12:07:17.047700288 +0000
+@@ -102,6 +102,8 @@
+ Let $p>1$. By Theorem~\ref{thm:upper} there is $c_0>0$ such that \eqref{eq:p} holds with $C(\eps)=2$ for $0<\eps\le\eps_0$ and $n\ge n_0(\eps)$. For $\eps_0<\eps<1$ the probability is at most its value for $\eps=\eps_0$; so \eqref{eq:p} holds for $n\ge n_0(\eps_0)$ after decreasing $c_0$. Finitely many $n$ are taken into account by enlarging $C(\eps)$. If \eqref{eq:p} holds for some $p$, then Theorem~\ref{thm:lower} gives $e^{-C\eps n}\le C(\eps)e^{-c_0\eps^pn}$ for all large $n$, hence $c_0\eps^p\le C\eps$ for all small $\eps$, and $p\ge1$.
+ \end{proof}
+ 
++The proof shows that the optimal power is $1$ also for the lower tail alone. For the upper tail alone every power $p>1$ is admissible by Theorem~\ref{thm:upper}, but we do not know whether this is optimal; see question~(2) in Section~\ref{ss:open}.
++
+ Theorem~\ref{thm:upper} is a consequence of the next theorem, which is about a change of the law. For two probability laws $Q$ and $\gamma$ on the same space let
+ \[
+ \Ent(Q\,|\,\gamma)=\int\log\frac{dQ}{d\gamma}\,dQ
+@@ -119,13 +121,13 @@
+ The linear dependence on $\eta$ is best possible up to the logarithm (Remark~\ref{rem:sharp}). We do not try to optimize the power of the logarithm.
+ 
+ \subsection{What was known}
+-The proof in \cite{NS09} combines the stability of $N$ under small perturbations of $f_n$, outside a rare exceptional set, with the concentration of Gaussian measures. Rozenshein \cite[Theorem~1.3]{Roz17} carried the method to arithmetic random waves on the torus of dimension $d$, with $c(\eps)\gtrsim\eps^{(d+2)^2-1}$; for $d=2$ this is again the power $15$. Priya \cite[Theorems~1.6, 1.9 and~1.10]{Pri26} proved exponential concentration, with the power $16$, for the planar random wave in discs and for spherical harmonics and arithmetic random waves in balls. In \cite{Iva26} the same scheme was refined and gave
++The proof in \cite{NS09} combines the stability of $N$ under small perturbations of $f_n$, outside a rare exceptional set, with the concentration of Gaussian measures. Rozenshein \cite[Theorem~1.3]{Roz17} carried the method to arithmetic random waves on the torus of dimension $d$, with $c(\eps)\gtrsim\eps^{(d+2)^2-1}$; for $d=2$ this is again the power $15$. Priya \cite[Theorems~1.6, 1.9 and~1.10]{Pri26} proved exponential concentration, with the power $16$, for the planar random wave in discs and for spherical harmonics and arithmetic random waves in balls. For general smooth Gaussian fields there are bounds for fixed $\eps$, with rates that depend on the decay of the covariance: see Beliaev, Muirhead and Rivera \cite[Corollaries~1.6 and~2.18]{BMR20} for the lower tail and McAuley \cite[Corollary~2.5]{McA26} for both tails. In \cite{Iva26} the same scheme was refined and gave
+ \begin{equation}\label{eq:old}
+ \P\Bigl\{\Bigl|\frac{N(f_n)}{n^2}-a_n\Bigr|>\eps\Bigr\}\le C_\kappa\,e^{-c_\kappa\eps^{3+\kappa}n}\qquad(0<\eps<1,\ n\ge1)
+ \end{equation}
+ for every $\kappa>0$ and every median $a_n$ of $N(f_n)/n^2$; hence $p_*\le3$. The bound \eqref{eq:old} is uniform in $n$ and its prefactor does not depend on $\eps$. So it is not contained in Theorem~\ref{thm:upper}. In the other direction only the trivial bound $p_*\ge0$ was known, which follows from the remark quoted above; the proof of this remark in \cite{NS09} does not show that $C(\kappa)\to0$ when $\kappa$ increases to $a$.
+ 
+-The representation of the relative entropy by a drift is due to F\"ollmer \cite{Foe86}; we use it in the form given by Lehec \cite{Leh13}. The inequality for the entropies of local marginals in Lemma~\ref{lem:local} is a case of an inequality of Carlen and Cordero-Erausquin \cite{CCE09}, and the proof is Lehec's. For smooth functions, concentration inequalities that improve when the means of the first derivatives vanish were proved by Adamczak and Wolff \cite{AW15}. They do not apply here, since $N$ is not continuous. That the components of order one and two in the Wiener chaos expansion of $N(f_n)$ vanish is known \cite[Corollaries~2.18 and~2.19]{GMPPS25}. F\"ollmer's drift was used by Eldan \cite{Eld18} for large deviations of functions whose gradient has low complexity. As far as we know, Theorems~\ref{thm:upper}, \ref{thm:lower} and~\ref{thm:ent} and Proposition~\ref{prop:second} are new.
++The representation of the relative entropy by a drift is due to F\"ollmer \cite{Foe86}; we use it in the form given by Lehec \cite{Leh13}. The inequality for the entropies of local marginals in Lemma~\ref{lem:local} is a case of an inequality of Carlen and Cordero-Erausquin \cite{CCE09}, and the proof is Lehec's. For smooth functions, concentration inequalities that improve when the means of the first derivatives vanish were proved by Adamczak and Wolff \cite{AW15} and, for functions on the sphere that are orthogonal to the affine functions, by Bobkov, Chistyakov and G\"otze \cite{BCG17}. They do not apply here, since $N$ is not continuous. That the components of order one and two in the Wiener chaos expansion of $N(f_n)$ vanish is known \cite[Corollaries~2.18 and~2.19]{GMPPS25}. F\"ollmer's drift was used by Eldan \cite{Eld18} for large deviations of functions whose gradient has low complexity. As far as we know, Theorems~\ref{thm:upper}, \ref{thm:lower} and~\ref{thm:ent} and Proposition~\ref{prop:second} are new.
+ 
+ \subsection{The idea of the proof}\label{ss:idea}
+ Put $D=2n+1$, and scale the sphere to the radius $\sqrt{n(n+1)}$. Then the wavelength is of order one and the area is about $4\pi n^2$.
+@@ -138,7 +140,7 @@
+ 
+ \emph{Lower bound.} The lower bound in \cite{NS09} comes from a large multiple of a zonal harmonic. For a deviation $\eps$ a zonal harmonic would have to dominate in a cap of radius about $\eps^{1/2}$, and this would cost a factor $e^{-c\eps^{1/2}n}$. It is cheaper to use a band of width $\vr\approx\eps$ around a great circle. The harmonics that are concentrated there span a space of dimension about $\vr^2n$. If their variance is enlarged by a factor of order $1/\vr$, the relative entropy is of order $\vr n$, and in most of the band the field becomes a small perturbation of a plane wave $T\cos(y_1+\theta)$. This removes most of the nodal domains from the band.
+ 
+-\subsection{What remains open}
++\subsection{What remains open}\label{ss:open}
+ \begin{itemize}
+ \item[(1)] Is \eqref{eq:p} true for $p=1$, that is, can the logarithm in Theorem~\ref{thm:upper} be removed?
+ \item[(2)] Is there a lower bound $e^{-C\eps n}$ for $\P\{N(f_n)>(a+\eps)n^2\}$? Theorem~\ref{thm:lower} is about the lower tail only.
+@@ -555,7 +557,7 @@
+ \end{lemma}
+ 
+ \begin{proof}
+-The number of nodal domains is $N(u)+1$, and $\int_XF_x^R(u)dx=\sum_\Omega\chi(\diam\Omega/R)$, where the sum is over the nodal domains of $u$. So the difference is $\sum_\Omega(1-\chi(\diam\Omega/R))$. It is between $0$ and the number of nodal domains of diameter larger than $R$. Each nodal line belongs to the boundary of exactly two nodal domains. So by Lemma~\ref{lem:basic}(b) at most $Cn^2/R$ nodal domains have a boundary of length at least $R$. It remains to show that at most one nodal domain $\Omega$ with $\len(\partial\Omega)<R$ has a diameter larger than $R$. Let $\Gamma_1,\dots,\Gamma_k$ be the components of $\partial\Omega$ and $l_i$ their lengths, $\sum_il_i<R\le\nu$. A closed curve of length $l<\nu$ is contained in a closed ball of radius $l/4$. (Let $q$ and $q'$ be two points that halve the curve, let $m$ be the midpoint of a shortest arc from $q$ to $q'$, and compare a point $z$ of the curve with its image $z'$ under the rotation by $\pi$ about $m$: $2\dist(z,m)=\dist(z,z')\le\dist(z,q)+\dist(q,z')=\dist(z,q)+\dist(q',z)\le l/2$.) Let $B_i\supset\Gamma_i$ be such a ball. The set $X\setminus B_i$ is connected; let $U_i$ be the component of $X\setminus\Gamma_i$ that does not contain $X\setminus B_i$. Then $U_i\subset B_i$ and $|U_i|\le|B_i|\le l_i^2$. If $\Omega\subset U_i$ for some $i$, then $\diam\Omega\le l_i/2<R$. Otherwise $\Omega$ does not meet the closed discs $\bar U_i$. Since the boundaries of these discs are disjoint and $|U_i|+|U_j|<|X|$, any two of the discs are disjoint or one contains the other. So the complement of their union is connected; it contains $\Omega$ and does not meet $\partial\Omega$. Hence it is equal to $\Omega$, and $|\Omega|\ge|X|-\sum_il_i^2>|X|-\nu^2>\frac12|X|$. This can happen for one $\Omega$ only.
++The number of nodal domains is $N(u)+1$, and $\int_XF_x^R(u)dx=\sum_\Omega\chi(\diam\Omega/R)$, where the sum is over the nodal domains of $u$. So the difference is $\sum_\Omega(1-\chi(\diam\Omega/R))$. It is between $0$ and the number of nodal domains of diameter larger than $R$. Each nodal line belongs to the boundary of exactly two nodal domains. So by Lemma~\ref{lem:basic}(b) at most $Cn^2/R$ nodal domains have a boundary of length at least $R$. It remains to show that at most one nodal domain $\Omega$ with $\len(\partial\Omega)<R$ has a diameter larger than $R$. Let $\Gamma_1,\dots,\Gamma_k$ be the components of $\partial\Omega$ and $l_i$ their lengths, $\sum_il_i<R\le\nu$. A closed curve of length $l<\nu$ is contained in a closed ball of radius $l/4$. (Let $q$ and $q'$ be two points that halve the curve, let $m$ be the midpoint of a shortest arc from $q$ to $q'$, and compare a point $z$ of the curve with its image $z'$ under the rotation by $\pi$ about $m$. Since $\dist(z,m)\le\dist(z,q)+\dist(q,m)\le\frac34l<\frac\pi2\nu$, we have $2\dist(z,m)=\dist(z,z')\le\dist(z,q)+\dist(q,z')=\dist(z,q)+\dist(q',z)\le l/2$.) Let $B_i\supset\Gamma_i$ be such a ball. The set $X\setminus B_i$ is connected; let $U_i$ be the component of $X\setminus\Gamma_i$ that does not contain $X\setminus B_i$. Then $U_i\subset B_i$ and $|U_i|\le|B_i|\le l_i^2$. If $\Omega\subset U_i$ for some $i$, then $\diam\Omega\le l_i/2<R$. Otherwise $\Omega$ does not meet the closed discs $\bar U_i$. Since the boundaries of these discs are disjoint and $|U_i|+|U_j|<|X|$, any two of the discs are disjoint or one contains the other. So the complement of their union is connected; it contains $\Omega$ and does not meet $\partial\Omega$. Hence it is equal to $\Omega$, and $|\Omega|\ge|X|-\sum_il_i^2>|X|-\nu^2>\frac12|X|$. This can happen for one $\Omega$ only.
+ \end{proof}
+ 
+ We need the same functional in the plane. Let $\bD=\{y\in\R^2:|y|<3R\}$. For a continuous function $U$ on $\bar\bD$ with $U(0)\ne0$ let $\Omega_0(U)$ be the component of $\{y\in\bD:U(y)\ne0\}$ that contains $0$, and let
+@@ -685,6 +687,12 @@
+ \bibitem[AW15]{AW15}
+ R.~Adamczak, P.~Wolff, \emph{Concentration inequalities for non-Lipschitz functions with bounded derivatives of higher order}, Probab. Theory Related Fields \textbf{162} (2015), no.~3--4, 531--586.
+ 
++\bibitem[BCG17]{BCG17}
++S.~G.~Bobkov, G.~P.~Chistyakov, F.~G\"otze, \emph{Second-order concentration on the sphere}, Commun. Contemp. Math. \textbf{19} (2017), no.~5, 1650058.
++
++\bibitem[BMR20]{BMR20}
++D.~Beliaev, S.~Muirhead, A.~Rivera, \emph{A covariance formula for topological events of smooth Gaussian fields}, Ann. Probab. \textbf{48} (2020), no.~6, 2845--2893. Numbering of results as in arXiv:1811.08169.
++
+ \bibitem[CCE09]{CCE09}
+ E.~A.~Carlen, D.~Cordero-Erausquin, \emph{Subadditivity of the entropy and its relation to Brascamp--Lieb type inequalities}, Geom. Funct. Anal. \textbf{19} (2009), no.~2, 373--405.
+ 
+@@ -706,6 +714,9 @@
+ \bibitem[Leh13]{Leh13}
+ J.~Lehec, \emph{Representation formula for the entropy and functional inequalities}, Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{49} (2013), no.~3, 885--899. Numbering of results as in arXiv:1006.3028.
+ 
++\bibitem[McA26]{McA26}
++M.~McAuley, \emph{Limit theorems for non-local functionals of smooth Gaussian fields via quasi-association}, preprint, arXiv:2601.04002, 2026.
++
+ \bibitem[NS09]{NS09}
+ F.~Nazarov, M.~Sodin, \emph{On the number of nodal domains of random spherical harmonics}, Amer. J. Math. \textbf{131} (2009), no.~5, 1337--1357. Numbering of results as in arXiv:0706.2409.
+ 

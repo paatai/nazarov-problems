@@ -1,0 +1,11 @@
+ok    gamma_6 1.731776617
+ok    lambda_6 0.7235532333
+ok    Y_6: 6 gamma_6 - 7/2 < 6.9; values at eta_6, 1/2; exponent for eta >= 1/2 10.3906597 2.841870638 1.999975092 0.941706155 2.77354973
+ok    eta <= 0.4: log G(0.3), its derivative, chi(0), chi(0.4) 4.148387178 5.062734343 1.161388564 0.03690829739
+ok    log W convex for eta >= 0.4 8.055784179
+ok    eta >= 0.4: N(1/2), N'(1/2), tangent at 6/7 0.04723130503 -0.1046900877 0.00984198799
+ok    Lemma 5.3(b), n = 6, r_0 = 1/10 1.185263297 1.181492397
+ok    f_6 at 7^6 and 2.1*10^6; larger Q 15.94462291 4.404399716 2.099993
+ok    interval check of the final inequality on (0,6/7]: smallest quotient, failures 1.045965061 0.0
+ok    direct minimisation, n = 6: smallest (min Phi - upper)/(upper - 2), Q, min Phi, upper 0.04837820879 66.59658932 2.335198938 2.319730928
+ALL OK

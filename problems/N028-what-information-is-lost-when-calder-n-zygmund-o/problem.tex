@@ -15,6 +15,8 @@
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -32,7 +34,16 @@
 \noindent\textbf{Area:} Weighted inequalities, Bellman functions and dyadic analysis.\\
 \textbf{Source:} A.~K. Lerner and F.~Nazarov, \emph{Intuitive dyadic calculus: the basics}, Expo.\ Math.\ \textbf{37} (2019), no.~3, 225--265; DOI 10.1016/j.exmath.2018.01.001; arXiv:1508.05639. Location: \S14 ``Elementary weighted theory of sparse multilinear forms'', opening paragraph, p.~42 (arXiv PDF).\\
 \textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial. The question has no single precise form; we answer several precise
+versions of it. (1) For the class of all Calder\'on--Zygmund operators nothing is lost: an inequality that depends only on $|f|$, and monotonically and quasi-subadditively on $|Tf|$,
+holds uniformly for all normalized operators if and only if it holds uniformly for all sparse operators (known in substance). (2) For the operators with
+$T1=T^*1=0$ and two weights there is a real loss: for one pair of weights all these operators, if they are normalized, and all martingale transforms satisfy the two-weight $L^2$ inequality with one
+constant, but a sparse operator does not. If the operators are normalized by the Dini integral of the kernel, as usual, then the loss is at most of order $r$ for sparse families in which consecutive cubes have ratio of
+sides at most $2^r$, and this order is attained. (3) For one weight $w$ the loss against the martingale transforms, or against the operators with $T1=T^*1=0$, is at most $C(1+\log[w]_{A_2})$, and the logarithm is attained; the analogue in $L^p(w)$, $1<p<\infty$, holds too.
+(4) For one weight and one fixed operator, or a finite family of operators, with smooth homogeneous kernels a power $[w]_{A_p}^\gamma$ is lost. For real-analytic kernels we find the exact exponent $\gamma$ for all $1<p<\infty$. For $p=2$ it is $\frac14$, $\frac13$ or $\frac12$; it
+depends on whether the family characterizes the Hardy space $H^1$ and on whether its kernels have a common zero. It is $\frac14$ for the Hilbert transform alone and for all Riesz transforms together, and $\frac12$ for one Riesz transform in dimension $n\ge2$.
+(5) For $m$-linear operators the loss depends on the number of functions that carry no weight. If there are at least two of them, with exponents greater than $1$ (so $m\ge3$), nothing is lost, already for one operator, a difference of two components of the $m$-linear Riesz transforms.
+If there is one ($m=2$, one weight), the loss against two such components is at most of order $(\log[w])^{1/2}$, and for $n\ge2$ this is attained. If all functions carry the same weight, a power is lost. The open points are listed at the end of Section~\ref{sec:ours}.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -54,29 +65,534 @@ Which properties of $T$ (two-weight boundedness, endpoint and weak-type behaviou
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
-\item \emph{Two-weight boundedness is lost.} Reguera and Scurry \cite{RS}, Theorem~1.9: a two-weight setting in which the Hilbert transform is bounded but the maximal function $M$ is not; sparse operators (over all sparse families) dominate $M$, so they cannot detect the boundedness of $H$. Hoang and Moen \cite{HM}: a pair $(u,v)$ with $M$ bounded from $L^p(v)$ to $L^p(u)$ and from $L^{p'}(u^{1-p'})$ to $L^{p'}(v^{1-p'})$ while a dyadic sparse operator is unbounded; also a single weight for which the weak-type endpoint fails for sparse operators.
-\item \emph{Cancellation is lost by positive sparse forms.} Conde-Alonso, Lorist and Rey \cite{CLR} (preprint, 2026) introduce cancellative sparse domination (a sparse characterization of the martingale $H^1$ norm, and weighted bounds on $H^p$); the survey of Duarte \cite{Du} and \cite{CLR} treat cancellation as the main thing positive sparse domination misses.
-\item \emph{Matrix weights: a quantified loss.} Domelevo and Petermichl \cite{DP} (preprint, 2026): for real $2\times2$ weights a scalar dyadic martingale multiplier has $L^2(W)$ norm at most $CQ\sqrt{1+\log Q}$ ($Q$ the dyadic matrix $A_2$ characteristic), attained by one multiplier, while from $3\times3$ on the order jumps to $Q^{3/2}$. The convex-body sparse bound is $Q^{3/2}$ \cite{NPTV}, and sparse-type operators attain it (a sparse paraproduct in \cite{DPTV}; a weighted sparse-type operator in \cite{TV25}). So for $2\times2$ weights the domination loses a factor of order $Q^{1/2}/\sqrt{\log Q}$.
-\item \emph{No loss} in the scalar one-weight sharp-constant problems (the $A_2$ theorem; the weak $A_1$ growth $Q\log Q$, sharp for $H$ by Lerner, Nazarov and Ombrosi \cite{LNO}), or for the matrix Hilbert transform (exponent $3/2$ for both \cite{DPTV}).
+\item \emph{Two-weight boundedness is lost.} There are two measures $\gamma,\lambda$ on $\R$ such that $f\mapsto H(f\gamma)$ is bounded from $L^2(\gamma)$ to
+$L^2(\lambda)$, but $f\mapsto M(f\gamma)$ is not, where $H$ is the Hilbert transform and $M$ the maximal function (Reguera and Scurry \cite[Theorem~1.9]{RS}). The
+measures were constructed by Lacey, Sawyer and Uriarte-Tuero \cite[Section~10]{LSU12}: $\gamma$ is a Cantor measure, and $\lambda$ consists of point masses at zeros of
+$H\gamma$. Sparse operators (over all sparse families) dominate $M$, so they cannot detect the boundedness of $H$. Hoang and Moen \cite{HM}: a pair $(u,v)$ with $M$
+bounded from $L^p(v)$ to $L^p(u)$ and from $L^{p'}(u^{1-p'})$ to $L^{p'}(v^{1-p'})$ while a dyadic sparse operator is unbounded; also a single weight for which the
+weak-type endpoint fails for sparse operators. Sparse \emph{square functions} do not detect the boundedness of $H$ either: two-weight $L^2$ bounds for them, for
+all sparse families, in both directions and with constants depending only on the sparseness, do not imply that $H$ is bounded (Kakaroumpas
+\cite[Proposition~1.8]{Kak22}). (For two-weight characterizations by testing the singular integral itself see problem N017.)
+\item \emph{Whole classes of operators.} For the inequality
+$\|T(f\sigma)\|_{L^p(w)}\le N\|f\|_{L^p(\sigma)}$ with two weights, Lacey \cite[Theorem~D]{L13} states that the supremum of the best constants $N$ over all
+(normalized) Calder\'on--Zygmund operators is comparable to the supremum over all sparse operators. He attributes this to
+Lerner \cite[Theorem~1.1]{Ler13}, where one of the two inequalities is proved. On a Banach function space $X$ with the Fatou property all Calder\'on--Zygmund operators are
+bounded if and only if the maximal function $M$ is bounded on $X$ and on the associate space $X'$ (Rutsky \cite{Rut16}), and if and only if the sparse operators are uniformly bounded on $X$ (Nieraeth \cite[Theorem~1.2]{Nie}); if $X$ is order-continuous, the
+boundedness of one non-degenerate operator $T$ is sufficient \cite[Theorem~A]{Nie}; there the bound $\sup_{\mathcal S}\|\mathcal A_{\mathcal S}\|_{X\to X}\le C\|T\|_{X\to X}^2$ is stated, too (see the credits in Section~\ref{sec:ours}). For two such spaces $X\subset Y$ with $M$ bounded on $Y'$ the boundedness of all Riesz transforms from $X$ to $Y$ implies that of $M$ \cite{Rut16}.
+\item \emph{Multilinear operators.} Multiple weights were introduced by Lerner, Ombrosi, P\'erez, Torres and Trujillo-Gonz\'alez \cite{LOPTT}. They show that the boundedness of all $m$-linear Riesz transforms on weighted spaces implies the condition for multiple weights
+\cite[Theorem~3.11]{LOPTT}. The sharp bounds of $\mathcal A_{\mathcal S,m}$ in terms of the characteristic of the weights are due to Li, Moen and Sun \cite{LMS14} (Theorem~1.4 of the arXiv version, for target exponents $p\ge1$). We found no earlier result that bounds $m$-linear sparse operators by given $m$-linear singular integrals.
+\item \emph{The dyadic model: sparse operators contain paraproducts.} Fragkiadaki and Holmes Fay \cite[Section~2.3]{FHF} write
+$\mathcal A_{\mathcal S}=\Pi_b+\Pi_b^*+T_\tau$, where $b=\sum_{Q\in\mathcal S}\chi_Q$, $\Pi_b$ is the dyadic paraproduct and $T_\tau$ a martingale transform (for families without infinite increasing chains). So
+$\sup_{\mathcal S}\|\mathcal A_{\mathcal S}\|_{L^p(w)}$ is comparable to the sum of the corresponding suprema for paraproducts, their adjoints and martingale transforms. They
+remark that it would be interesting to separate the three parts by showing that each of them is equivalent to the norms of sparse operators.
+For one fixed symbol $b\in BMO$ on the line the dependence on the weight can be weaker than for all sparse operators together: the supremum of $\|\Pi_b\|_{L^2(w)}$ over all $w$ with dyadic $A_2$ constant at most $Q$ is $O(Q)$ for every $b$, but for each
+$\alpha\in(\frac12,1)$ there is a bounded $b$ for which it has the exact order $Q^\alpha$ as $Q\to\infty$ (Chung \cite[Theorem~1.1(ii)]{Chu26}, unrefereed preprint of November 2026).
+\item \emph{Cancellation is lost by positive sparse forms.} Conde-Alonso, Lorist and Rey \cite{CLR} (preprint, 2026) introduce cancellative sparse domination (a sparse characterization of the martingale $H^1$ norm, and weighted bounds on $H^p$); by its abstract, an unrefereed text of Serikov \cite{Ser26} gives upper and lower bounds, on finite $b$-adic trees, for the growth of the constant in such a domination with the complexity of a Haar shift. The survey of Duarte \cite{Du} and \cite{CLR} treat cancellation as the main thing positive sparse domination misses.
+\item \emph{Mean oscillations in place of averages.} If $T1=0$, then the averages $\langle|f|\rangle_Q$ in the pointwise bound can be replaced by the mean oscillations
+$\langle|f-\langle f\rangle_Q|\rangle_Q$ (Benea and Bernicot \cite{BB18} for smoother kernels, Lerner \cite[Theorem~1.1]{Ler26} for Dini continuous kernels). Li
+\cite[Theorem~1.2]{Li26} proves a bound for the bilinear form $\langle Tf,g\rangle$ with mean oscillations of $f$ and of $g$, which holds if and only if $T1$ and $T^*1$ are
+bounded. Di Plinio \cite[Theorem~I]{DiP26} characterizes $T1\in L^\infty$, $T^*1\in BMO$ by a pointwise sparse bound with percentiles of oscillations and by weighted
+inequalities with a linear dependence on $[w]_{A_\infty}$. (The last three papers are preprints of 2026; for \cite{Li26} and \cite{DiP26} automated assistance is disclosed by the
+authors.) So such bounds keep a part of the cancellation; see Proposition~\ref{p:osc} below for what they still lose.
+\item \emph{Matrix weights: a quantified loss.} Domelevo and Petermichl \cite{DP} (preprint, 2026): for real $2\times2$ weights a scalar dyadic martingale multiplier has $L^2(W)$ norm at most $CQ\sqrt{1+\log Q}$ ($Q$ the dyadic matrix $A_2$ characteristic), attained by one multiplier, while from $3\times3$ on the order jumps to $Q^{3/2}$. The convex-body sparse bound is $Q^{3/2}$ \cite{NPTV}, and sparse-type operators attain it (a sparse paraproduct in \cite{DPTV}; a weighted sparse-type operator in \cite{TV25}). So for $2\times2$ weights the domination loses a factor of order $Q^{1/2}/\sqrt{\log Q}$. (For the operators $\mathcal A_{\mathcal S}$ themselves with matrix weights see problem N031.)
+\item \emph{Rough kernels, and the dependence on the kernel: a quantified loss with scalar weights.} Honz\'ik and Lerner \cite{HL26} (preprint of December 2026, unrefereed; automated assistance disclosed by the authors) study homogeneous singular integrals $T_\Omega$ with $\Omega\in L^\infty(\mathbb S^{d-1})$ of mean zero. Without smoothness of $\Omega$ these are not Calder\'on--Zygmund operators, and sparse forms with averages $\langle f\rangle_{Q,p}$, $\langle g\rangle_{Q,q}$ take the place of the pointwise bound. They prove $\|T_\Omega\|_{L^2(w)}\le C_d\|\Omega\|_\infty[w]_{A_2}^{3/2}$ with the sharp power $\frac32$ (Theorem~1(ii)). On the other hand, for some $\Omega$ there are weights and functions for which the best bound obtainable from the sparse forms, even if $p$ and $q$ are chosen after the weight and the functions, is quadratic in $[w]_{A_2}$ (Section~7). For Dini continuous $\Omega$ with $\|\Omega\|_\infty=1$, where $T_\Omega$ is a Calder\'on--Zygmund operator, the bound is linear in $[w]_{A_2}$, and the Dini integral of the modulus of continuity enters only through its square root (Theorem~1(i)); the usual proof by sparse domination gives its first power.
+\item \emph{One-sided operators: a loss for one operator on one weight.} Let $n=1$ and $K(x,y)=0$ for $y>x$. Such operators are bounded on $L^2(w)$ for all $w$ in the one-sided class $A_2^-$, for example for all positive nonincreasing $w$ (Aimar, Forzani and Mart\'in-Reyes \cite[Theorem~2.1]{AFM} for convolution operators; quantitative bounds by Green, Petrov and Wick \cite{GPW}, sharp ones by Lerner \cite[Theorem~1.1]{Ler26b} and by Wu and Xie \cite{WX}). Averages over intervals are not, as is noted in \cite[Section~1]{GPW} and, with an example, in \cite[Section~1]{Ler26b}. (The last three papers are unrefereed preprints of 2025 and 2026.)
+\item \emph{No loss} in the power of the characteristic of the weight in the scalar one-weight problems for Calder\'on--Zygmund operators (the $A_2$ theorem; the weak $A_1$ growth $Q\log Q$, sharp for $H$ by Lerner, Nazarov and Ombrosi \cite{LNO}), or for the matrix Hilbert transform (exponent $3/2$ for both \cite{DPTV}). For finer characteristics, in which the $A_p$ and the
+$A_\infty$ constant are taken on the same cube, a power of a logarithm is lost already for $H$ (Cen \cite{Cen26}, preprint of November 2026, automated assistance disclosed by the
+author; see problem N020). That is a loss between the operators and a characteristic of the weight, not between the operators and sparse operators.
 \item \emph{When does pointwise sparse domination hold:} characterized by Lerner, Lorist and Ombrosi \cite{LLO}.
-\item \emph{Why UNCLEAR.} The question has no precise target; nobody claims a full answer, and the items above are partial answers.
-\item \emph{Most recent confirmation of openness:} not applicable (no precise statement); \cite{Du} (2024) and \cite{CLR} (2026) are the latest discussions found (openness check, 2026-12-06).
+\item \emph{Why UNCLEAR.} The question has no precise target; nobody claims a full answer, and the items above are partial answers. Section~\ref{sec:ours} answers
+some precise versions of the question.
+\item \emph{Most recent confirmation of openness:} not applicable (no precise statement); \cite{Du} (2024), \cite{CLR}, \cite{Ler26}, \cite{DiP26}, \cite{Li26} and \cite{HL26}
+(2026) are the latest discussions found.
 \end{itemize}
 
-\section{Our progress}
-No progress yet.
+\section{Our progress}\label{sec:ours}
+verified (passed hostile audit and blind reconstruction) --- partial: answers to several precise versions of the question. Proposition~\ref{p:mod} was found later; its proof
+was checked line by line by one independent reader and again in two audits of the paper named at the end of this section. Two further statements, which have one proof and no blind reconstruction, are marked.
 
-\begin{thebibliography}{99}
+\medskip\noindent\textbf{Notation.} All cubes have sides parallel to the axes; $\ell_Q$ is the side of $Q$, and $tQ$ is the concentric cube with side $t\ell_Q$. A
+family $\mathcal S$ of cubes of a dyadic lattice $\mathcal D$ is \emph{$\Lambda$-Carleson} if $\sum_{Q'\in\mathcal S,\,Q'\subset Q}|Q'|\le\Lambda|Q|$ for every
+$Q\in\mathcal D$. This is the same as $\Lambda^{-1}$-sparse: there are disjoint sets $E_Q\subset Q$, $Q\in\mathcal S$, with $|E_Q|\ge\Lambda^{-1}|Q|$
+\cite[Lemma~6.3]{LN}. We write $\mathcal A_{\mathcal S}=\mathcal A_{\mathcal S,1}$.
+
+For a linear Calder\'on--Zygmund operator $T$ with kernel $K$ let $|||T|||$ be the sum of its norm on $L^2(\R^n)$, of the best constant in
+$|K(x,y)|\le C|x-y|^{-n}$, and of $\int_0^1\omega(t)\frac{dt}t$, where $\omega$ is the modulus of continuity of $K$, that is,
+$|K(x,y)-K(x',y)|\le\omega\bigl(\frac{|x-x'|}{|x-y|}\bigr)|x-y|^{-n}$ if $|x-x'|\le\frac12|x-y|$, and the same in the variable $y$. This quantity controls the sparse
+bound for $|Tf|$. Let $\|T1\|_*$ be the $L^\infty$ norm of $T1$ modulo constants. Let $\mathcal K_0$ be the set of all $T$ with $|||T|||\le1$ and
+$T1=T^*1=0$ modulo constants; it contains multiples of the Hilbert and Riesz transforms and of all other operators with $|||T|||<\infty$ that commute with translations. Let
+$\mathcal M_{\mathcal D}$ be the set of all martingale transforms $f\mapsto\sum_{I\in\mathcal D}\sum_e\varepsilon_{I,e}(f,h_I^e)h_I^e$, $|\varepsilon_{I,e}|\le1$, where $h_I^e$
+are the Haar functions of $\mathcal D$.
+
+A weight is a nonnegative locally integrable function. For weights $\sigma,w$ let $\|T\|_{\sigma\to w}$ be the best constant $N$ in
+$\|T(f\sigma)\|_{L^2(w)}\le N\|f\|_{L^2(\sigma)}$, $f$ bounded with bounded support. For $\sigma=w^{-1}$ this is the norm of $T$ on $L^2(w)$. Let
+$[w]_{A_2}=\sup_Q\langle w\rangle_Q\langle w^{-1}\rangle_Q$ over all cubes. The constants $C_n,c_n>0$ depend only on $n$.
+
+\subsection*{The class of all operators}
+We call $\Phi$ a \emph{monotone inequality} if it assigns a number $\Phi(\vec f;g)\in[0,\infty]$ to all bounded functions $f_1,\dots,f_m$ with bounded support and all
+measurable $g\ge0$, depends only on $|f_1|,\dots,|f_m|$ and $g$, does not decrease when $g$ increases, and satisfies
+$\Phi(\vec f;N(g_1+\dots+g_N))\le\kappa(N)\max_k\Phi(\vec f;g_k)$, $N=1,2,\dots$, with finite constants $\kappa(N)$. Examples are the quotient
+$\|g\|_{L^q(w)}/\prod_i\|f_i\|_{L^{p_i}(v_i)}$ with arbitrary weights, its weak type version, the supremum of such quotients over a class of weights, and modular
+inequalities with doubling functions. For an operator $T$ let $\Phi(T)=\sup_{\vec f}\Phi(\vec f;|T[\vec f]|)$.
+
+\begin{theorem}[all operators together: nothing is lost]\label{t:class}
+Let $m\ge1$, $\Lambda>1$, and let $\rho$ be a modulus of continuity as in \cite[Section~8]{LN} with $\int_0^1\rho(t)\log\frac1t\,\frac{dt}t<\infty$. Let $CZ_m(\rho)$ be the set
+of all $m$-linear Calder\'on--Zygmund operators in the sense of \cite[Section~8]{LN} with modulus of continuity $\rho$ and all constants equal to $1$. Let
+$CZ_m^+(\rho)$ be the subset of the operators with nonnegative kernels that are smooth off the diagonal. There is an integer $N=N(n,m,\rho,\Lambda)$ such that for every
+monotone inequality $\Phi$
+\[
+\kappa(N)^{-1}\sup_{T\in CZ_m(\rho)}\Phi(T)\ \le\ \sup_{\mathcal S}\Phi(\mathcal A_{\mathcal S,m})\ \le\ \kappa(N)\sup_{T\in CZ_m^+(\rho)}\Phi(T),
+\]
+where $\mathcal S$ runs over all $\Lambda$-Carleson families in all dyadic lattices.
+\end{theorem}
+
+\noindent So such an inequality holds uniformly for all normalized Calder\'on--Zygmund operators if and only if it holds uniformly for all sparse operators. (There is also a version
+with measures in place of weights; it holds at every point, for smooth truncations of $T$.)
+
+\begin{proposition}[what separates the sparse operators from the operators with $T1=T^*1=0$]\label{p:para}
+Let $0<\delta\le1$ and $\Lambda>1$. Let $\mathcal T$ be the set of the linear Calder\'on--Zygmund operators whose norm on $L^2(\R^n)$ and whose size constant are at most $1$ and
+for which $\omega(t)\le t^\delta$. Let $\mathcal T_0=\{T\in\mathcal T:T1=T^*1=0\}$, and let $\mathcal P$ be the set of the paraproducts $\Pi_b$ of David and
+Journ\'e, $\|b\|_{BMO}\le1$ $($so $\Pi_b1=b$ and $\Pi_b^*1=0)$. There is $N=N(n,\delta,\Lambda)$ such that for every monotone inequality $\Phi$, $m=1$, the suprema of
+$\Phi(T)$ over all $\mathcal A_{\mathcal S}$ with $\Lambda$-Carleson $\mathcal S$, over $\mathcal T$, and over $\mathcal T_0\cup\mathcal P\cup\{\Pi_b^*:\Pi_b\in\mathcal P\}$ differ at
+most by the factor $\kappa(N)$.
+\end{proposition}
+
+\subsection*{Two weights}
+\begin{theorem}[the cancellation is lost]\label{t:two}
+There are positive, locally bounded weights $\sigma,w$ on $\R^n$ and a $\frac38$-sparse family $\mathcal S$ of cubes of a dyadic lattice $\mathcal D$ such that
+\begin{itemize}
+\item[(a)] $\|T\|_{\sigma\to w}\le C_n(|||T|||+\|T1\|_*)$ for every Calder\'on--Zygmund operator $T$, and $\|T\|_{\sigma\to w}\le C_n$ for every
+$T\in\mathcal M_{\mathcal D}$;
+\item[(b)] $\mathcal A_{\mathcal S}(f\sigma)\notin L^2(w)$ for some $f\ge0$ in $L^2(\sigma)$;
+\item[(c)] $\|T\|_{\sigma\to w}=\infty$ for some $T$ with $|||T|||<\infty$ and $T^*1=0$; so in $($a$)$ it is not enough that $T1\in BMO$.
+\end{itemize}
+There is another pair $\sigma,w$ such that $\|T\|_{\sigma\to w}\le C_n$ and $\|T\|_{w\to\sigma}\le C_n$ for all $T\in\mathcal K_0\cup\mathcal M_{\mathcal D}$, while $f\mapsto\mathcal
+A_{\mathcal S}(f\sigma)$ is not of weak type $(2,2)$ from $L^2(\sigma)$ to $L^2(w)$, and $f\mapsto\mathcal A_{\mathcal S}(fw)$ is not of weak type $(2,2)$ from $L^2(w)$ to
+$L^2(\sigma)$. For every $1<p<\infty$ there is a pair such that the maps $f\mapsto T(f\sigma)$, $T\in\mathcal K_0\cup\mathcal M_{\mathcal D}$, are bounded from $L^p(\sigma)$ to
+$L^p(w)$ with one constant, while $f\mapsto\mathcal A_{\mathcal S}(f\sigma)$ is not.
+\end{theorem}
+
+\begin{proposition}[mean oscillations do not repair the loss]\label{p:osc}
+For every integer $N\ge3$ there are bounded weights $\sigma,w$ with bounded support, a $\frac38$-sparse family $\mathcal S$ of dyadic cubes and bounded functions $f,g$ with
+$\|f\|_{L^2(\sigma)}=\|g\|_{L^2(w)}=1$ such that $\|T\|_{\sigma\to w}\le C_n$ for all $T\in\mathcal K_0$, but
+\[
+\sum_{Q\in\mathcal S}|Q|\,\Omega(f\sigma;Q)\,\Omega(gw;Q)\ge\tfrac1{12}N,\qquad\Omega(u;Q)=\bigl\langle|u-\langle u\rangle_Q|\bigr\rangle_Q .
+\]
+\end{proposition}
+
+\begin{theorem}[how much is lost]\label{t:size}
+Let $\mathcal S$ be a $\Lambda$-Carleson family of cubes of a dyadic lattice and let $r\ge1$ be an integer. Assume that
+\begin{itemize}
+\item[(i)] $\ell_{\widehat Q}\le2^r\ell_Q$ for every $Q\in\mathcal S$ that is not maximal, where $\widehat Q$ is the smallest cube of $\mathcal S$ that strictly contains $Q$; or
+\item[(ii)] every $Q\in\mathcal S$ has at most $2^r$ children, that is, maximal cubes of $\mathcal S$ strictly inside $Q$.
+\end{itemize}
+Then $\|\mathcal A_{\mathcal S}\|_{\sigma\to w}\le C(n,\Lambda)\,r\,\sup_{T\in\mathcal K_0}\|T\|_{\sigma\to w}$ for all weights $\sigma,w$. More precisely, if $\mathcal S$ is finite,
+there are $M=M(\Lambda)$ operators $T_k$ with $T_k1=T_k^*1=0$ and $|||T_k|||\le C(n,\Lambda)\,r$ and measurable sets $E_k$ with
+\begin{equation}\label{e:dom}
+\mathcal A_{\mathcal S}h\le\sum_{k=1}^M\mathbf 1_{E_k}T_k(\mathbf 1_{E_k}h)\qquad\text{for all locally integrable }h\ge0 .
+\end{equation}
+The order $r$ cannot be improved: for every integer $N\ge3$ there are bounded weights $\sigma,w$ and a $\frac38$-sparse family that satisfies $($i$)$ with $r=N+2$ and
+$($ii$)$ with $r=nN$, such that $\|T\|_{\sigma\to w}\le C_n$ for all $T\in\mathcal K_0$, but $\|\mathcal A_{\mathcal S}\|_{\sigma\to w}\ge c_nN$.
+\end{theorem}
+
+\begin{proposition}[a fixed modulus of continuity]\label{p:mod}
+The order $r$ in Theorem~\ref{t:size} belongs to the normalization by the Dini integral. Let $0<\delta\le1$, and let $\mathcal K_\delta$ be the set of all $T$ with $T1=T^*1=0$ whose
+norm on $L^2(\R^n)$ and whose size constant are at most $1$ and for which $\omega(t)\le\delta t^\delta$. Under the assumptions of Theorem~\ref{t:size}
+\[
+\|\mathcal A_{\mathcal S}\|_{\sigma\to w}\le C(n,\delta,\Lambda)\,2^{C(\Lambda)\delta r}\sup_{T\in\mathcal K_\delta}\|T\|_{\sigma\to w} .
+\]
+On the other hand, for every integer $r\ge1$ there are bounded weights $\sigma,w$ and a $\frac38$-sparse family that satisfies $($i$)$ with $r+2$ and $($ii$)$ with $n(r+1)$ in place of $r$, such that
+$\|\mathcal A_{\mathcal S}\|_{\sigma\to w}\ge c(n,\delta)\,2^{\delta r}$ and $\|T\|_{\sigma\to w}\le1$ for all $T\in\mathcal K_\delta$.
+\end{proposition}
+
+\subsection*{One weight}
+\begin{theorem}[exactly one logarithm is lost against martingale transforms]\label{t:one}
+$($a$)$ Let $\mathcal S\subset\mathcal D$ be $\Lambda$-Carleson and let $\sigma,w$ be weights with $A=\sup_{Q\in\mathcal S}\langle\sigma\rangle_Q\langle w\rangle_Q<\infty$ and
+$a=\inf_{Q\in\mathcal S}\langle\sigma\rangle_Q\langle w\rangle_Q>0$. Then
+\[
+\|\mathcal A_{\mathcal S}\|_{\sigma\to w}\le C\Lambda\Bigl(1+\log_2\frac Aa\Bigr)\sup_{T\in\mathcal M_{\mathcal D}}\|T\|_{\sigma\to w}
+\]
+with an absolute constant $C$. In particular, for every $w\in A_2$,
+\[
+\|\mathcal A_{\mathcal S}\|_{L^2(w)}\le C\Lambda\bigl(1+\log_2[w]_{A_2}\bigr)\sup_{T\in\mathcal M_{\mathcal D}}\|T\|_{L^2(w)} .
+\]
+$($b$)$ For every integer $N\ge3$ there are a weight $w$ on $\R^n$, bounded and bounded away from $0$, and a $\frac38$-sparse family $\mathcal S$ of cubes of a dyadic lattice
+$\mathcal D$ such that $c_n4^{nN}\le[w]_{A_2}\le C_n4^{nN}$ and
+\begin{align*}
+\|T\|_{L^2(w)}&\le C_n(|||T|||+\|T1\|_*)\,[w]_{A_2}^{1/2}\quad\text{for every Calder\'on--Zygmund operator $T$,}\\
+\|T\|_{L^2(w)}&\le C_n[w]_{A_2}^{1/2}\quad\text{for every }T\in\mathcal M_{\mathcal D},\qquad\text{but}\qquad
+\|\mathcal A_{\mathcal S}\|_{L^2(w)}\ge c_n\,[w]_{A_2}^{1/2}\log[w]_{A_2} .
+\end{align*}
+\end{theorem}
+
+\noindent The upper bounds in (a) hold also with the supremum over $\mathcal K_0$ in place of $\mathcal M_{\mathcal D}$, with a constant $C_n$. This follows from the inequality
+\[
+\|M(f\sigma)\|_{L^2(w)}\le C_n\sup_{T\in\mathcal K_0}\|T\|_{\sigma\to w}\,\|f\|_{L^2(\sigma)}
+\]
+for the maximal function $M$, which is true for all weights $\sigma,w$. All these statements have analogues for $1<p<\infty$: the loss on $L^p(w)$ against $\mathcal M_{\mathcal D}$ or $\mathcal K_0$ is at most $C(n,p)\Lambda(1+\log[w]_{A_p})$, and the logarithm is attained. The proofs are in the paper (Theorems~4, 5 and~7 there). The first two statements were checked in the hostile audit and in two paper audits; the version for $p\ne2$ was found in one of the paper audits and has one proof and one independent line-by-line check.
+
+For a single operator more can be lost. Let
+$Hf(x)=\mathrm{p.v.}\int\frac{f(y)}{x-y}\,dy$ be the Hilbert transform.
+
+\begin{theorem}[the Hilbert transform alone: the loss has the order {$[w]_{A_2}^{1/4}$}]\label{t:H}
+$($a$)$ For every $w\in A_2(\R)$ and every $\Lambda$-Carleson family $\mathcal S$ of dyadic intervals
+\[
+\|\mathcal A_{\mathcal S}\|_{L^2(w)}\le C\Lambda\,[w]_{A_2}^{1/4}\,\|H\|_{L^2(w)}\qquad\text{and}\qquad\|\mathcal A_{\mathcal S}\|_{L^2(w)}\le C\Lambda\,\|H\|_{L^2(w)}^{3/2}
+\]
+with an absolute constant $C$. $($b$)$ Neither exponent can be replaced by a smaller one. For every integer $N\ge1$ there are a weight $w$ on $\R$, bounded and bounded away from $0$, and a
+$\frac78$-sparse family $\mathcal S$ of dyadic intervals such that $2N^2\le[w]_{A_2}\le CN^2$, $\|H\|_{L^2(w)}\le CN$ and $\|\mathcal A_{\mathcal S}\|_{L^2(w)}\ge N^{3/2}$.
+\end{theorem}
+
+\noindent For other operators, and for $p\ne2$, the exponent depends on two properties of the kernels.
+
+\begin{theorem}[one weight and a finite family of homogeneous singular integrals]\label{t:class3}
+Let $1<p<\infty$, and let $T_1,\dots,T_M$ have the kernels $\Omega_j(x/|x|)|x|^{-n}$, where $\Omega_j\in C^\infty(\mathbb S^{n-1})$ has mean zero and not all $\Omega_j$ vanish identically. Let $m_j$ be the multiplier of $T_j$, let
+$N_p(w)=\max_j\|T_j\|_{L^p(w)}$, and let $Z$ be the set of the common zeros of the $\Omega_j$ on the sphere. We say that \textup{(J)} holds if for every $\xi\ne0$ there is $j$ with $m_j(\xi)\ne m_j(-\xi)$; by theorems of Janson and Uchiyama this means that
+$\|f\|_1+\sum_j\|T_jf\|_1$ is an equivalent norm on the Hardy space $H^1(\R^n)$. Put
+\[
+\lambda_p=\tfrac1{p+2},\quad\mu_p=\tfrac1{p+1},\quad\theta_p=\tfrac12\quad(p\ge2),\qquad
+\lambda_p=\tfrac1{3p-2},\quad\mu_p=\tfrac1{2p-1},\quad\theta_p=\tfrac1{2(p-1)}\quad(p\le2).
+\]
+$($a$)$ Let $\gamma$ be the infimum of the exponents for which
+\begin{equation}\label{e:gamma}
+\|\mathcal A_{\mathcal S}\|_{L^p(w)}\le C\,[w]_{A_p}^{\gamma}\,N_p(w)
+\end{equation}
+holds for all $w\in A_p$ and all $\Lambda$-Carleson families $\mathcal S$, with a constant $C$ that does not depend on $w$ and $\mathcal S$. Then $\gamma=\theta_p$ if \textup{(J)} fails; $\gamma=\lambda_p$ if \textup{(J)} holds and $Z=\emptyset$; and $\gamma=\mu_p$ if \textup{(J)} holds
+and $Z\ne\emptyset$ has surface measure zero. In these three cases \eqref{e:gamma} holds with this $\gamma$, and they are all cases if the $\Omega_j$ are real-analytic. If \textup{(J)} holds and $Z$ has positive measure, then $\mu_p\le\gamma<\theta_p$, and $\gamma>\mu_p$ occurs for every $n\ge3$.
+
+$($b$)$ If $Z=\emptyset$, then $\|\mathcal A_{\mathcal S}\|_{L^p(w)}\le C\,N_p(w)^\beta$ with $\beta=\frac32$ if \textup{(J)} holds and $\beta=2$ if it fails, and $\beta$ cannot be lowered. If $Z\ne\emptyset$, no $\beta<2$ is possible. In this case
+$\|\mathcal A_{\mathcal S}\|_{L^p(w)}\le C\,N_p(w)^2\log(e+N_p(w))$ if \textup{(J)} holds and $Z$ has measure zero, and also if $n=2$ and the $\Omega_j$ are real-analytic. For one Riesz transform $R_1$, $\|\mathcal A_{\mathcal S}\|_{L^p(w)}\le C\,\|R_1\|_{L^p(w)}^2$.
+\end{theorem}
+
+\noindent For $p=2$ the three exponents in (a) are $\lambda_2=\frac14$, $\mu_2=\frac13$, $\theta_2=\frac12$. \emph{Examples.} $\gamma=\lambda_p$: the Hilbert transform, and all Riesz transforms together. $\gamma=\mu_p$: the family $\Omega_j(u)=u_1^2u_j$, $1\le j\le n$, $n\ge2$, and the single
+kernel with $\Omega=\cos^2\!\varphi\,e^{i\varphi}$ in the plane. $\gamma=\theta_p$: one Riesz transform for $n\ge2$, every other single operator with a real kernel for $n\ge2$, and every single operator for $n\ge3$, because \textup{(J)} fails for them by the Borsuk--Ulam theorem \cite[Corollary~4]{Jan77}.
+
+\emph{Two statements with one proof and without a blind reconstruction.} In (b), for $n=2$, the bound with the logarithm in the following exceptional case: \textup{(J)} fails, and there is $z\in Z$ with $-z\in Z$ such that every $m_j$ has equal values and derivative zero (along the circle) at the two points
+orthogonal to $z$; an example is $\Omega=\cos2\varphi-\cos4\varphi$ (checked by the hostile audit and by one reader of the paper). Moreover, the logarithm in (b) can be omitted if \textup{(J)} holds and the $\Omega_j$ are real-analytic (checked by one independent reader).
+
+\emph{The characteristic and the norm.} For $p=2$ we also have $[w]_{A_2}\le C\,N_2(w)^2$ if $Z=\emptyset$ and $[w]_{A_2}\le C\,N_2(w)^4$ if $Z$ has measure zero (for one operator the second bound is contained in \cite[Proposition~3.4]{Nie}). If $Z\ne\emptyset$, for instance for one Riesz
+transform and $n\ge2$, the exponent $4$ cannot be lowered; then already the average over one cube can have a norm of the order $N_2(w)^2$ on $L^2(w)$.
+
+\subsection*{$m$-linear operators}
+For $1\le i\le m$ let $R_1^{(i)}$ be the component of the $m$-linear Riesz transforms with the kernel $(x-y_i)_1\,|(x-y_1,\dots,x-y_m)|^{-mn-1}$, where $x,y_1,\dots,y_m\in\R^n$, $(\,\cdot\,)_1$ is the first coordinate and $|\cdot|$ the Euclidean norm in $\R^{mn}$. For $m=1$ this is a multiple of
+the Riesz transform $R_1$. Norms of operators are taken over bounded functions with bounded support.
+
+\begin{theorem}[$m$-linear operators: the functions without weight decide]\label{t:mlin}
+Let $m\ge2$, and let $\mathcal S$ be $\Lambda$-Carleson.
+
+$($a$)$ $($Two functions without weight.$)$ Let $m\ge3$, $0<p<\infty$, $1<p_2,p_3\le\infty$, and $1\le p_i\le\infty$ for the other $i$. Let $D=R_1^{(3)}-R_1^{(2)}$. For all weights $\sigma,w$ the norm of $(\varphi,f_2,\dots,f_m)\mapsto\mathcal A_{\mathcal S,m}[\varphi\sigma,f_2,\dots,f_m]$ from
+$L^{p_1}(\sigma)\times L^{p_2}\times\dots\times L^{p_m}$ to $L^p(w)$ is at most $C$ times the norm of $(\varphi,f_2,\dots,f_m)\mapsto D[\varphi\sigma,f_2,\dots,f_m]$ between these spaces, and $C$ does not depend on $\sigma,w,\mathcal S$. The same holds if $f_4,\dots,f_m$ carry weights, too.
+
+$($b$)$ $($One function without weight.$)$ Let $m=2$, $1<p<\infty$, $w\in A_p$, and let $N(w)$ be the larger of the norms of $R_1^{(1)}$ and $R_1^{(2)}$ from $L^p(w)\times L^\infty$ to $L^p(w)$. Then
+\[
+\|\mathcal A_{\mathcal S}\|_{L^p(w)}\le C\,\bigl(\log(e+[w]_{A_p})\bigr)^{1/2}N(w) .
+\]
+For $n\ge2$ and $p=2$ the exponent $\frac12$ of the logarithm cannot be lowered. For $n\ge2$ there are also two weights $\sigma,w$ and a family $\mathcal S$ such that $(\varphi,f)\mapsto R_1^{(i)}[\varphi\sigma,f]$ is bounded from $L^2(\sigma)\times L^\infty$ to $L^2(w)$ for $i=1,2$, while
+$\|\mathcal A_{\mathcal S}\|_{\sigma\to w}=\infty$.
+
+$($c$)$ $($The same weight for all functions.$)$ Let $1<p<\infty$ and $w\in A_{mp}$, and consider the norms from $L^{mp}(w)\times\dots\times L^{mp}(w)$ to $L^p(w)$. Then
+\[
+\|\mathcal A_{\mathcal S,m}\|\le C\,\bigl(\log(e+[w]_{A_{mp}})\bigr)^{1/2}\,[w]_{A_{mp}}^{1/(mp-1)}\,\max\bigl(\|R_1^{(1)}\|,\|R_1^{(2)}\|\bigr) .
+\]
+On the other hand, let $T_1,\dots,T_M$ be $m$-linear Calder\'on--Zygmund operators with the kernels $K_i(x-y_1,\dots,x-y_m)$, where $K_i\in C^1(\R^{mn}\setminus\{0\})$ is homogeneous of degree $-mn$, and let $K_i(u,\dots,u)=0$ for all $i$ and some $u\ne0$. $($For
+$R_1^{(1)},\dots,R_1^{(m)}$ and $n\ge2$ take $u$ orthogonal to the first axis.$)$ Then there are weights $w$ with $[w]_{A_{mp}}\to\infty$ and $2$-Carleson families $\mathcal S$ with
+\[
+\|\mathcal A_{\mathcal S,m}\|\ge c\,[w]_{A_{mp}}^{1/((m+1)p-1)}\,\max_i\|T_i\| .
+\]
+$($d$)$ There are positive, locally bounded weights $\sigma,w$ and a family $\mathcal S$ such that $\mathcal A_{\mathcal S,m}$ is unbounded from $L^2(\sigma)\times L^\infty\times\dots\times L^\infty$ to $L^2(w)$ in the sense of $($a$)$, but every $m$-linear Calder\'on--Zygmund operator $T$ for which
+$T[1,f_2,\dots,f_m]$ is bounded modulo constants by $C\prod_{i\ge2}\|f_i\|_\infty$ is bounded between these spaces, for instance all components $R_j^{(1)}$, $1\le j\le n$.
+\end{theorem}
+
+\noindent By \cite[Theorem~13.2]{LN} all $m$-linear Calder\'on--Zygmund operators are dominated by sparse operators. So for $m\ge3$ and inequalities in which two of the functions carry no weight and have exponents greater than $1$, the question of Lerner and Nazarov has a complete answer:
+nothing is lost, already for one operator. For the operators $R_1^{(1)},\dots,R_1^{(m)}$, $n\ge2$, $p=2$ and one weighted function $($the others in $L^\infty)$, the largest loss is of the order $[w]_{A_2}^{1/2}$ for $m=1$, $(\log[w]_{A_2})^{1/2}$ for $m=2$, and a constant for $m\ge3$. If all functions
+carry the same weight, $p=2$ and $m\ge2$, the best exponent of $[w]_{A_{2m}}$ is between $\frac1{2m+1}$ and $\frac1{2m-1}$.
+
+\subsection*{Proofs}
+\noindent\emph{Theorem~\ref{t:class}.} The first inequality follows from \cite[Theorem~13.2]{LN}; the sparse families there can be divided into boundedly many
+$\Lambda$-Carleson families by \cite[Lemma~6.6]{LN}. For the second one take smooth functions $\varphi_Q$ with $\mathbf 1_Q\le\varphi_Q\le\mathbf 1_{3Q}$ and
+$|\nabla\varphi_Q|\le C_n/\ell_Q$. For a suitable $c=c(n,m,\rho,\Lambda)>0$ the operator
+$T[\vec f]=c\sum_{Q\in\mathcal S}\varphi_Q\prod_i|Q|^{-1}\int f_i\varphi_Q$ belongs to $CZ_m^+(\rho)$, and $c\,\mathcal A_{\mathcal S,m}[\vec f]\le T[\vec f]$ for $f_i\ge0$.
+\emph{Proposition~\ref{p:para}} follows in the same way from $T=T_0+\Pi_{T1}+(\Pi_{T^*1})^*$, where $T_01=T_0^*1=0$ \cite{DJ84}.
+
+\medskip
+\noindent\emph{The weights.} Let $N\ge3$, $K=2^{nN}$ and $x_j=4^{nj}$. For a dyadic cube $R$ with centre $q$ and side $\ell$ let $R_0=R$ and $R_i=q+2^{-i}\ell\,[-1,0)^n$,
+$1\le i\le N$; these are nested dyadic cubes. Divide $R$ into $K$ dyadic cubes of side $2^{-N}\ell$. One of them is $R_N$. In each of the other ones, $P=p+[0,\ell_P)^n$, we
+mark the cube $R'(P)=p+\ell_P[\frac14,\frac12)^n$. Let $\mathcal R_0=\{[0,1)^n\}$, and let $\mathcal R_{j+1}$ be the family of all cubes that are marked in the cubes of
+$\mathcal R_j$, $0\le j<K$. For $R\in\mathcal R_j$, $j<K$, let
+\[
+\sigma=x_j,\ \ w=\frac1{x_j}\quad\text{on }R_N;\qquad\sigma=1,\ \ w=\frac1{Kx_j}\quad\text{on the rest of $R$ outside the marked cubes},
+\]
+and let $\sigma=x_K$, $w=1/(Kx_K)$ on the cubes of $\mathcal R_K$. Let $\mathcal S_N=\{R_i:R\in\mathcal R_j,\ 0\le j<K,\ 0\le i\le N\}$. This family is $\frac38$-sparse and has the
+properties (i), (ii) in the last part of Theorem~\ref{t:size}.
+
+\emph{The sparse operator is large.} A marked cube has $4^{-n}$ of the volume of $P$, and $x_{j+1}=4^nx_j$. So, by induction from $j=K$ downwards,
+$\langle\sigma\rangle_{R_i}\ge x_j$ for $R\in\mathcal R_j$ and $0\le i\le N$. Hence $\mathcal A_{\mathcal S_N}\sigma\ge(N+1)x_j$ on $R_N$. The cubes $R_N$, $R\in\mathcal R_j$, have together
+the volume $K^{-1}(1-K^{-1})^jx_j^{-1}$. Therefore
+\[
+\int(\mathcal A_{\mathcal S_N}\sigma)^2w\ge(N+1)^2\sum_{j<K}K^{-1}(1-K^{-1})^j\ge(1-e^{-1})(N+1)^2,\qquad\text{while}\quad\int_{[0,1)^n}\sigma\le2 .
+\]
+
+\emph{All $T$ with bounded $T1$ are bounded (main idea).} Let $f\in L^2(\sigma)$ and $R\in\mathcal R_j$. The critical part is $T(f\sigma\mathbf 1_R)$ on $R_N$, where $w$ is large. On
+every cube $P\subset R$ of side $2^{-N}\ell_R$ we replace $f\sigma$ by its mean over $P$. By the smoothness of the kernel the error is small away from $P$; only the few cubes $P$ that
+touch $R_N$ have to be estimated by absolute values. Up to harmless terms, the mean over $P$ is equal to $\beta_jx_j\langle f\rangle^\sigma_{R'(P)}$, where $1\le\beta_j\le2$ and
+$\langle f\rangle_E^\sigma=\sigma(E)^{-1}\int_Ef\sigma$. The differences $\langle f\rangle^\sigma_{R'(P)}-\langle f\rangle^\sigma_R$ are martingale differences of $f$ in $L^2(\sigma)$,
+so the sum of their contributions over all $R$ and $j$ is at most $C_n\|f\|_{L^2(\sigma)}^2$. There remains the constant $\beta_jx_j\langle f\rangle^\sigma_R$ on $R$. Since
+$|T\mathbf 1_R|\le C_n(|||T|||+\|T1\|_*)$ on $R_N$, it contributes at most a multiple of
+\[
+x_j^2\,|\langle f\rangle^\sigma_R|^2\,w(R_N)\le K^{-1}|\langle f\rangle_R^\sigma|^2\,\sigma(R)\le K^{-1}\int_R|f|^2\sigma .
+\]
+The sum over $R\in\mathcal R_j$ is at most $K^{-1}\|f\|^2_{L^2(\sigma)}$, and there are only $K$ values of $j$. This is the only place where the condition on $T1$ is used. The sparse
+operator, in contrast, adds up the $N+1$ averages over $R_0,\dots,R_N$. Outside the cubes $R_N$ the weight $w$ is smaller by the factor $K^{-1}$, and there the $L^2$ bound of $T$, used once
+for every $j$, is sufficient. For martingale transforms the same proof is simpler.
+
+\emph{How the examples are used.} For Theorem~\ref{t:size} take one such pair, with $\sigma=w=0$ outside $[0,1)^n$. For Theorem~\ref{t:two} put copies with $N=3,4,\dots$ into unit
+cubes that are far from each other, and let $\sigma=w=1$ elsewhere; the operator in (c) is a sum of bumps adapted to the cubes $R_i$. For Proposition~\ref{p:osc} replace
+$\sigma=1$ by $\sigma=0$ and take $f=1$ and, up to normalization, $g=w^{-1}$ on the cubes $R_N$ and $g=0$ elsewhere. For Theorem~\ref{t:one}(b) use the same cubes and one weight on
+$\R^n$: for $R\in\mathcal R_j$, $j<K$, let $w^{-1}=2Kx_j$ on one half of $R_N$, $w^{-1}=x_j/(2K)$ on the other half, and $w^{-1}=x_j$ on the rest of $R$ outside the marked cubes; let
+$w^{-1}=Kx_K$ on the cubes of $\mathcal R_K$, and $w=1$ outside $[0,1)^n$.
+
+\medskip
+\noindent\emph{Proof of the upper bound in Theorem~\ref{t:size}.} By monotone convergence we may assume that $\mathcal S$ is finite. Let $m=\max(1,\lceil8(\Lambda-1)\rceil)$, and
+divide $\mathcal S$ into $m$ classes $\mathcal S_a$ according to the number, modulo $m$, of the cubes of $\mathcal S$ that strictly contain $Q$. Let $Q\in\mathcal S_a$. The maximal cubes
+$Q_1,Q_2,\dots$ of $\mathcal S_a$ strictly inside $Q$ form the $m$-th generation of $\mathcal S$ below $Q$. The volume of the $k$-th generation does not increase with $k$, and all
+generations together have at most the volume $(\Lambda-1)|Q|$. So $\sum|Q_i|\le|Q|/8$. In the case (i) $\ell_{Q_i}\ge2^{-rm}\ell_Q$; in the case (ii) there are at most $2^{rm}$ cubes
+$Q_i$. In both cases the dyadic subcubes $J$ of $Q$ with side $2^{-rm-3}\ell_Q$ that do not meet $\bigcup Q_i$ cover at least $\frac34$ of $Q$. In every such $J$ we choose three disjoint
+dyadic subcubes $J^1,J^2,J^3$ of side $\ell_J/4$. For $k=1,2,3$ let $H_k$ be the union of all $J^k$, over all $Q\in\mathcal S_a$ and all $J$, let $E_k=\R^n\setminus H_k$, and let
+\[
+T_kh=\sum_{Q\in\mathcal S_a}\frac1{|Q|}\Bigl(\int h\,b_{Q,k}\Bigr)b_{Q,k},\qquad b_{Q,k}=\varphi_Q-\kappa_{Q,k}\sum_J\chi_{J^k}.
+\]
+Here $\varphi_Q$ is as above, $0\le\chi_{J^k}\le1$ is a smooth bump supported in $J^k$ with $\int\chi_{J^k}\ge c_n|J|$ and $|\nabla\chi_{J^k}|\le C_n/\ell_J$, and
+$\kappa_{Q,k}\le C_n$ is the number for which $\int b_{Q,k}=0$. So $T_k1=T_k^*1=0$. The operators $T_k$ are bounded on $L^2$ with a constant $C(n,\Lambda)$, because sparse
+operators are. Their kernels satisfy $|K(x,y)|\le C_n|x-y|^{-n}$ and have the modulus of continuity $C_n\min(1,2^{rm+3}t)$. So $|||T_k|||\le C(n,\Lambda)\,r$.
+
+The sets $Q\setminus\bigcup Q_i$, $Q\in\mathcal S_a$, are pairwise disjoint, and so are $H_1,H_2,H_3$. Hence for any two points $x,y$ there is $k$ with $x,y\in E_k$. On $E_k$ all functions
+$b_{Q,k}$ are equal to $\varphi_Q\ge\mathbf 1_Q$. Therefore $\mathcal A_{\mathcal S_a}h\le\sum_{k=1}^3\mathbf 1_{E_k}T_k(\mathbf 1_{E_k}h)$ for $h\ge0$. The sum over the $m$ classes is
+\eqref{e:dom}, and \eqref{e:dom} with $h=|f|\sigma$ gives the norm inequality. $\square$ (The same argument gives this bound for $L^p$ and for weak type norms.)
+
+\medskip
+\noindent\emph{Proof of Theorem~\ref{t:one}$($a$)$.} By monotone convergence we may assume that $\mathcal S$ is finite. Let $\mathcal N$ be the supremum on the right side; we may
+assume that it is finite. Let $\Delta_I$ be the projection onto the span of the functions $h_I^e$, so that $\Delta_I\sigma=\langle\sigma\rangle_{I'}-\langle\sigma\rangle_I$ on every dyadic child
+$I'$ of $I$.
+
+\emph{Step 1: $\langle\sigma\rangle_I\langle w\rangle_I\le\mathcal N^2$ for every $I\in\mathcal D$.} Apply $Th=(h,h_I^e)h_I^e$ to $h=f\sigma$ with $f=|I|^{1/2}h_I^e$, $|f|=\mathbf 1_I$.
+
+\emph{Step 2.} Fix $R\in\mathcal D$ with $\sigma(R)>0$. Let $\mathcal F$ be the family of principal cubes: $R\in\mathcal F$, and with $F$ also the maximal dyadic cubes $F'\subset F$ with
+$\langle\sigma\rangle_{F'}>2\langle\sigma\rangle_F$ belong to $\mathcal F$. Then
+\[
+\sum_{F\in\mathcal F}\langle\sigma\rangle_F^2\,w(F)\le5\,\mathcal N^2\sigma(R).
+\]
+Indeed, let $P_F$ be the sum of all $\Delta_I$ for which $F$ is the smallest cube of $\mathcal F$ that contains $I$. If $F'$ is one of the cubes chosen in $F$, then
+$P_F(\sigma\mathbf 1_R)=\langle\sigma\rangle_{F'}-\langle\sigma\rangle_F\ge\frac12\langle\sigma\rangle_{F'}$ on $F'$. For independent random signs $\varepsilon_F$ the operators
+$\sum_F\varepsilon_FP_F$ belong to $\mathcal M_{\mathcal D}$, so
+\[
+\sum_F\|P_F(\sigma\mathbf 1_R)\|_{L^2(w)}^2=\E\,\Bigl\|\sum_F\varepsilon_FP_F(\sigma\mathbf 1_R)\Bigr\|_{L^2(w)}^2\le\mathcal N^2\sigma(R)
+\]
+(take finitely many $I$ first). Hence the cubes $F\ne R$ contribute at most $4\mathcal N^2\sigma(R)$, and $\langle\sigma\rangle_R^2\,w(R)\le\mathcal N^2\sigma(R)$ by Step~1.
+
+\emph{Step 3.} For $k=0,1,2,\dots$ let $\mathcal S_k$ be the set of all $Q\in\mathcal S$ with $Q\subset R$ and $2^ka\le\langle\sigma\rangle_Q\langle w\rangle_Q<2^{k+1}a$, and let
+$g_k=\sum_{Q\in\mathcal S_k}\langle\sigma\rangle_Q\mathbf 1_Q$. At most $1+\log_2(A/a)$ of these families are not empty. By the Carleson condition
+\[
+\int g_k^2\,w\le2\sum_{Q\in\mathcal S_k}\langle\sigma\rangle_Q\sum_{Q'\in\mathcal S_k,\,Q'\subset Q}\langle\sigma\rangle_{Q'}\langle w\rangle_{Q'}|Q'|\le2^{k+2}a\Lambda\sum_{Q\in\mathcal S_k}\langle\sigma\rangle_Q|Q| .
+\]
+For $F\in\mathcal F$ let $\mathcal S_{k,F}$ be the set of all $Q\in\mathcal S_k$ for which $F$ is the smallest cube of $\mathcal F$ that contains $Q$, and let $R_1,R_2,\dots$ be the maximal cubes of
+$\mathcal S_{k,F}$. For $Q\in\mathcal S_{k,F}$ we have $\langle\sigma\rangle_Q\le2\langle\sigma\rangle_F$. So $\sum_{Q\in\mathcal S_{k,F}}\langle\sigma\rangle_Q|Q|\le2\Lambda\langle\sigma\rangle_F\sum_i|R_i|$ and
+$2^ka|R_i|\le\langle\sigma\rangle_{R_i}w(R_i)\le2\langle\sigma\rangle_Fw(R_i)$. We sum over $i$ and $F$ and use Step~2:
+\[
+2^ka\sum_{Q\in\mathcal S_k}\langle\sigma\rangle_Q|Q|\le4\Lambda\sum_{F\in\mathcal F}\langle\sigma\rangle_F^2\,w(F)\le20\Lambda\,\mathcal N^2\sigma(R),\qquad\text{hence}\quad
+\|g_k\|_{L^2(w)}\le9\Lambda\,\mathcal N\sigma(R)^{1/2}.
+\]
+So the norm of $\sum_{Q\in\mathcal S,\,Q\subset R}\langle\sigma\rangle_Q\mathbf 1_Q$ in $L^2(w)$ is at most $9\Lambda(1+\log_2\frac Aa)\,\mathcal N\sigma(R)^{1/2}$. The same holds with $\sigma$ and
+$w$ exchanged, because $\mathcal M_{\mathcal D}$ contains the adjoints of its elements. By the testing theorem for positive dyadic operators \cite{NTV99,Tre15} these two families of
+inequalities imply (a). $\square$
+
+\medskip
+\noindent\emph{Proposition~\ref{p:mod}.} The upper bound follows from the proof of Theorem~\ref{t:size}, since $\min(1,2^{rm+3}t)\le2^{(rm+3)\delta}t^\delta$. For the example we change the
+construction above: around the centre $q$ of $R$ we use dyadic cubes $P$ of side about $2^{-r}|y-q|$, $y\in P$, down to the distance $2^{-m}\ell$ from $q$, in place of cubes of one size. The
+chain $R_0\supset\dots\supset R_m$ can then be longer than $r$. Replacing $f\sigma$ by its means over the cubes $P$ costs on $R_m$ at most a multiple of $\omega(C2^{-r})$ in each of the $m$
+dyadic shells around $q$, so all $T\in\mathcal K_\delta$ remain bounded with one constant as long as $m\,\omega(C2^{-r})\le1$, that is, up to $m\approx2^{\delta r}$.
+
+\medskip
+\noindent\emph{Proof of Theorem~\ref{t:H}$($a$)$.} Let $\sigma=w^{-1}$. If $I_-,I_+$ are the halves of an interval $I$, then $|H(\sigma\mathbf 1_{I_-})|\ge\frac12\langle\sigma\rangle_{I_-}$ on
+$I_+$, so $\langle\sigma\rangle_{I_-}\langle w\rangle_{I_+}\le4\|H\|_{L^2(w)}^2$, and the same holds with $I_-,I_+$ exchanged. Hence
+$\langle\sigma\rangle_I\langle w\rangle_I\le\frac12[w]_{A_2}+2\|H\|_{L^2(w)}^2$, and so $[w]_{A_2}\le4\|H\|_{L^2(w)}^2$. Moreover
+\begin{equation}\label{e:FW}
+\int_IM(\sigma\mathbf 1_I)\,dx\le C\,\|H\|_{L^2(w)}\,\sigma(I)\qquad\text{for every interval }I .
+\end{equation}
+This follows from the inequality $\int_IMf\,dx\le C\bigl(\int_I|Hf|\,dx+\int_If\,dx\bigr)$, $0\le f\in L^2(I)$: put $f=\min(\sigma,k)\mathbf 1_I$, use
+$\int_I|Hf|\,dx\le\|Hf\|_{L^2(w)}\sigma(I)^{1/2}\le\|H\|_{L^2(w)}\sigma(I)$, and let $k\to\infty$. To prove the inequality let $I=(0,1)$ and $g=f-\langle f\rangle_I\mathbf 1_I$. On $(1,2)$ we have
+$Hf\ge0$ and $\int_1^2Hf\,dx\le\int f(y)\bigl(\log2+\log\frac1{1-y}\bigr)dy$. Let $\psi(x)=\min(1,\max(0,3x-1))$ on $I$ and $\psi=0$ outside. Then $|H\psi(y)-\log\frac1{1-y}|\le3$ on $I$, and
+$\int fH\psi=-\int_I\psi Hf$; so $\int_1^2|Hf|\,dx\le\int_I|Hf|\,dx+4\int f$. The interval $(-1,0)$ is treated in the same way, and outside $(-1,2)$ one uses $\int g=0$. We get
+$\|g\|_1+\|Hg\|_1\le C(\int_I|Hf|+\int f)$, and the maximal characterization of the Hardy space $H^1(\R)$ gives the claim. By \eqref{e:FW} and the Carleson condition, for dyadic $R$,
+\begin{align*}
+\int\Bigl(\sum_{Q\in\mathcal S,\,Q\subset R}\langle\sigma\rangle_Q\mathbf 1_Q\Bigr)^2w&\le2\Lambda[w]_{A_2}\sum_{Q\in\mathcal S,\,Q\subset R}\sigma(Q)\\
+&\le C\Lambda^2[w]_{A_2}\int_RM(\sigma\mathbf 1_R)\,dx\le C\Lambda^2[w]_{A_2}\|H\|_{L^2(w)}\sigma(R),
+\end{align*}
+and the same with $\sigma$ and $w$ exchanged. By the testing theorem $\|\mathcal A_{\mathcal S}\|_{L^2(w)}\le C\Lambda[w]_{A_2}^{1/2}\|H\|_{L^2(w)}^{1/2}$. Both inequalities follow, because
+$[w]_{A_2}^{1/2}\le2\|H\|_{L^2(w)}$. $\square$
+
+\medskip
+\noindent\emph{The weight in Theorem~\ref{t:H}$($b$)$.} Let $\mathcal C_0=\{[0,1)\}$, and let every $I=[p,p+\ell)\in\mathcal C_k$, $k<N$, have the two children $[p+\frac\ell4,p+\frac{5\ell}{16})$
+and $[p+\frac{3\ell}4,p+\frac{13\ell}{16})$ in $\mathcal C_{k+1}$. Let $Z_I$ be $I$ without its children. Let $\gamma$ be the measure with the density $8^N$ on the intervals of
+$\mathcal C_N$; so $\gamma(I)=2^{-k}$ and $\langle\gamma\rangle_I=8^k$ for $I\in\mathcal C_k$. Between the two children of $I$ there is exactly one zero $\zeta_I$ of $H\gamma$. Let $J_I$ be the interval with centre
+$\zeta_I$ and length $|I|/(16\sqrt N)$. Put $\mathcal S=\mathcal C_0\cup\dots\cup\mathcal C_{N-1}$, and let $w^{-1}=8^N$ on the intervals of $\mathcal C_N$, $w^{-1}=\frac1N$ outside $[0,1)$, and
+\[
+w^{-1}=\frac{8^k}N\ \text{ on }Z_I\setminus J_I,\qquad w^{-1}=\frac{8^k}{32N^{5/2}}\ \text{ on }J_I\qquad(I\in\mathcal C_k,\ k<N).
+\]
+On $J_I$, $I\in\mathcal C_k$, we have $\mathcal A_{\mathcal S}(w^{-1}\mathbf 1_{[0,1)})\ge8^k$, and $w(J_I)=2N^2\,128^{-k}$. So
+$\int\mathcal A_{\mathcal S}(w^{-1}\mathbf 1_{[0,1)})^2w\ge\sum_{k<N}2^k\,64^k\cdot2N^2\,128^{-k}=2N^3$, while $\int_0^1w^{-1}\le2$. The Hilbert transform does not see these large averages. The
+weight $w$ is large only near the zeros of $H\gamma$. The rest of $w^{-1}$ is at most $\rho/N$, where $\rho=8^k$ on $Z_I$ and $\rho=1$ outside $[0,1)$. Since
+$\rho\mathbf 1_{Z_I}$ and $\frac78\gamma\mathbf 1_I$ have the same mass for every $I$, near $\zeta_I$ we have $H\rho=c_kH\gamma+O(8^k)$ with $0\le c_k\le N$. With martingale differences with respect
+to $\gamma$ and to $\rho$ this gives $\|H\|_{L^2(w)}\le CN$. The complete proof is in the files listed in the audit record.
+
+\medskip
+\noindent\emph{Theorem~\ref{t:class3} (main steps).} Let $\sigma=w^{1-p'}$ and $N=N_p(w)$; one has $N\ge c>0$. Let $m_w=\sup_Qw(Q)^{-1}\sum_{P\in\mathcal S,\,P\subset Q}w(P)$, and let $m_\sigma$ be the same number for $\sigma$. We replace $\mathcal S$ by a family of good cubes of a random dyadic lattice;
+this costs a constant factor. We say that a set sees another one if one of the kernels is large between them.
+
+\emph{Step 1.} Tests with sums of indicator functions of disjoint sets, multiplied by random signs, give $m_w,m_\sigma\le CN^2$. If \textup{(J)} holds, then $m_w,m_\sigma\le CN$. Indeed, for a cube $W$ and a bump $\varphi$ on $2W$ Uchiyama's theorem \cite{Uch82} bounds the $H^1$ norm of $\varphi w$, minus a bump on $W$ with the same integral, by $CN\,w(2W)$. So
+$\sum_{P\in\mathcal S,\,P\subset W}w(P)\le CN\,w(2W)$, and for good cubes one can replace $2W$ by $W$. \emph{Step 2.} The exponent $\theta_p$ follows from Step~1, $m_w\le C[w]_{A_p}$ (for $p\ge2$; the case $p\le2$ is dual) and the mixed bound
+$\|\mathcal A_{\mathcal S}\|_{L^p(w)}\le C[w]_{A_p}^{1/p}(m_\sigma^{1/p}+m_w^{1/p'})$, which is known (\cite{HL12} for singular integrals). \emph{Step 3.} If $Z=\emptyset$, then $\|\mathcal A_{\mathcal S}\|_{L^p(w)}\le CN(m_w^{1/2}+m_\sigma^{1/2})$. This is proved with random signs and pairs of
+separated subcubes that carry fixed parts of the masses of $w$ and $\sigma$; if a cube has no such pair, both masses are concentrated in a smaller cube with larger averages. With Steps~1 and~2 one gets $\beta=\frac32$, $\beta=2$ and $\gamma=\lambda_p$.
+
+\emph{Step 4.} Let \textup{(J)} hold and let $Z\ne\emptyset$ have measure zero. Cubes $P$ in which large parts of $w$ and $\sigma$ see each other are treated as in Step~3. In the other cubes a heavy part of $w$ sits near a point $z$, and $\sigma$ is close to a measure on the cone of all $y$ for which every $\Omega_j$ vanishes in the direction of $z-y$. This cone has measure zero.
+By Uchiyama's theorem there is no positive measure $\nu\ne0$ of moderate growth on such a cone for which all $T_j\nu$ are constant off the cone; this is a theorem of F.\ and M.~Riesz type, compare \cite{Bru89}. So, by compactness, some $|T_j\sigma|$ is at least $c\langle\sigma\rangle_P$ on a set $F(P)$ near $P$ with
+$w(P)\le CN^pw(F(P))$. These sets can be chosen disjoint. Hence $\sum_P\langle\sigma\rangle_P^p\,w(P)\le CN^{2p}\sigma(Q)$ for the cubes $P\subset Q$ of this kind, and this leads to the exponents $\mu_p$ and $2$. If $n=2$ and \textup{(J)} fails, there are such measures $\nu$, but for real-analytic kernels
+they have infinite density at $z$, and then smaller cubes with larger averages take over.
+\emph{One Riesz transform.} If the masses of $\sigma\mathbf 1_Q$ and of a second function $g$ in $P$ lie in a thin slab orthogonal to the first axis, then the kernel has one sign on each side of the slab. One finds disjoint sets $F(P)$ near $P$, $|F(P)|\ge c|P|$, with
+$|R_1(\sigma\mathbf 1_Q)|\ge c\langle\sigma\mathbf 1_Q\rangle_P$ and $|R_1g|\ge c\langle g\rangle_P$ on $F(P)$. So $\sum_P|P|\langle\sigma\mathbf 1_Q\rangle_P\langle g\rangle_P\le C\int|R_1(\sigma\mathbf 1_Q)|\,|R_1g|\,dx\le CN^2\sigma(Q)^{1/p}\|g\|_{L^{p'}(\sigma)}$. Cubes with much larger averages around them are
+absorbed by a lemma of Lerner \cite[(3.2)]{Ler13b}.
+
+\emph{Examples.} If $m_j(e)=m_j(-e)$ for all $j$ and $p\ge2$, take $w(x)=|x\cdot e|^{-1+\varepsilon}$. In the variable $x\cdot e$, and at a fixed frequency in the other variables, $T_j$ is a multiple of the identity plus averages. So $N_p(w)\le C\varepsilon^{-1/2}$, while $[w]_{A_p}\approx\varepsilon^{-1}$ and
+$\|\mathcal A_{\mathcal S}\|_{L^p(w)}\ge c\,\varepsilon^{-1}$. For $\gamma=\lambda_p$ the weight depends on one variable and is a modification of the weight of Theorem~\ref{t:H}(b). For $\gamma=\mu_p$ let $u\in Z$ and $p\le2$: $\sigma$ has a core of mass one at $0$ and mass $1/L$ on each of $L$ dyadic annuli, and
+$w$ has peaks at the points $2^{-i}u$. The kernels vanish in the direction from the core to the peaks. So $N_p(w)\le CL$, while $[w]_{A_p}\approx L^{2p-1}$ and $\|\mathcal A_{\mathcal S}\|_{L^p(w)}\ge cL^2$. If $Z$ has positive measure, this construction can be iterated; for every $n\ge3$ there is a family
+with \textup{(J)} and $\|\mathcal A_{\mathcal S}\|_{L^p(w)}\ge c\,N_p(w)^n$ for weights with $[w]_{A_p}\to\infty$. For the last remark after the theorem let $u\in Z$, $\theta(x)=\max(\delta,|x-(x\cdot u)u|/|x|)$, $w=\theta^{-n}$ for $x\cdot u\ge0$ and $w=\theta^{n}$ for $x\cdot u<0$; then $N_2(w)\le C\delta^{-1/2}$ and
+$[w]_{A_2}\ge c\,\delta^{-2}$. $\square$
+
+\medskip
+\noindent\emph{Proof of Theorem~\ref{t:mlin}$($a$)$.} By monotone convergence we may assume that $\mathcal S$ is finite, $f_1=\varphi\sigma$, and all $f_i\ge0$ are bounded with bounded support. Let $E_P\subset P$, $P\in\mathcal S$, be disjoint sets with $|E_P|\ge\Lambda^{-1}|P|$. Let $E_P^+$ and
+$E_P^-$ be the parts of $E_P$ of measure $\frac13|E_P|$ with the largest and with the smallest first coordinates. The part between them has the measure $\frac13|E_P|$, so
+\begin{equation}\label{e:gap}
+(y-z)_1\ge\ell_P/(3\Lambda)\qquad\text{for }y\in E_P^+,\ z\in E_P^- .
+\end{equation}
+For independent random signs $\varepsilon_P$ let $v=\sum_P\varepsilon_P\langle f_2\rangle_P\mathbf 1_{E_P^+}$ and $u=\sum_P\varepsilon_P\langle f_3\rangle_P\mathbf 1_{E_P^-}$. Then $|v|\le Mf_2$ and $|u|\le Mf_3$ for every choice of the signs, so $\|v\|_{p_2}\le C\|f_2\|_{p_2}$ and $\|u\|_{p_3}\le C\|f_3\|_{p_3}$.
+The kernel of $D$ is $(y_2-y_3)_1\,|(x-y_1,\dots,x-y_m)|^{-mn-1}$. For almost every $x$ the number $X=D[\varphi\sigma,v,u,f_4,\dots,f_m](x)$ is a polynomial of degree two in the signs, and
+\[
+\E X=\sum_{P\in\mathcal S}\langle f_2\rangle_P\langle f_3\rangle_P\,D[\varphi\sigma,\mathbf 1_{E_P^+},\mathbf 1_{E_P^-},f_4,\dots,f_m](x) .
+\]
+By \eqref{e:gap} the integral that defines the term with the index $P$ converges absolutely, and its integrand is nonnegative for \emph{all} $x$ and all $y_1,y_4,\dots,y_m$. If $x\in P$, the points $y_1,y_4,\dots,y_m\in P$ alone contribute at least
+$c\,\ell_P\cdot\ell_P^{-mn-1}|E_P|^2\prod_{i\ne2,3}\int_Pf_i\ge c\prod_{i\ne2,3}\langle f_i\rangle_P$. Hence
+\[
+\mathcal A_{\mathcal S,m}[\varphi\sigma,f_2,\dots,f_m]\le C\,\E X\le C\,\bigl(\E|X|^p\bigr)^{1/p}
+\]
+almost everywhere, because all moments of a polynomial of degree two in random signs are comparable. We take the $p$-th power, integrate against $w$, and use the norm of $D$ for every fixed choice of the signs. Nothing was used about the spaces of $\varphi$ and $f_4,\dots,f_m$. $\square$
+
+\medskip
+\noindent\emph{The other parts of Theorem~\ref{t:mlin} (ideas).} \emph{$($b$)$.} With random signs, one free function gives only a square function in place of the sum: the norm of $(\sum_{P\in\mathcal S}\langle f\rangle_P^2\mathbf 1_P)^{1/2}$ in $L^p(w)$ is at most $CN(w)\|f\|_{L^p(w)}$, and the same holds on the dual
+space. (Here both operators are needed.) Among the cubes with averages of the same size those that lie in more than $C\log[w]_{A_p}$ larger ones of this kind are negligible; for the others the Cauchy--Schwarz inequality costs the root of the logarithm. For the sharpness let $w$ depend on $x_2$
+only. At the frequency $2^k$ in the other variables the operators are averages at the scale $2^{-k}$ in $x_2$, and the bounded function enters through a Carleson sequence. For the one-dimensional weight of Theorem~\ref{t:one}(b) this gives $N(w)\le C[w]_{A_2}^{1/2}(\log[w]_{A_2})^{1/2}$, while
+$\|\mathcal A_{\mathcal S}\|_{L^2(w)}\ge c[w]_{A_2}^{1/2}\log[w]_{A_2}$. The two weights are obtained from normalized pieces of these weights in cubes that are far from each other.
+
+\emph{$($c$)$.} The upper bound is proved in the same way. The free function now carries the weight; this costs the norm of the
+maximal function on $L^{mp}(w)$. For the lower bound let $\sigma=w^{-1/(mp-1)}$ have a core of mass one at $0$ and mass $1/J$ on each of $J$ dyadic annuli, and let $w$ have peaks at the points $2^{-i}u$, which do not see the core. Then $\|T_i\|\le CJ^m$, $\|\mathcal A_{\mathcal S,m}\|\ge cJ^{m+1}$ and
+$[w]_{A_{mp}}\approx J^{(m+1)p-1}$.
+
+\emph{$($d$)$.} For fixed bounded $f_2,\dots,f_m$ the operator $T[\,\cdot\,,f_2,\dots,f_m]$ is a linear Calder\'on--Zygmund operator, with constants that depend only on the bounds of the $f_i$, and Theorem~\ref{t:two}(a) applies.
+
+\medskip
+\noindent\emph{Credit and novelty.} Theorem~\ref{t:class} is known in substance. It is a formal consequence of \cite[Theorem~13.2]{LN} and of the remark that a sparse operator with
+smooth bumps is a Calder\'on--Zygmund operator; for the two-weight strong type inequality it is stated in \cite[Theorem~D]{L13}, and for one Banach function space see
+\cite{Rut16} and \cite[Theorem~1.2]{Nie}. It says no more than these two pointwise bounds: if a comparison as in Theorem~\ref{t:class} between two classes of operators holds for all
+monotone inequalities, then for every $\vec f$ each operator of the first class is dominated pointwise by boundedly many operators of the second class, applied to functions with the
+same absolute values. Proposition~\ref{p:para} is an immediate consequence of \cite{DJ84}; its dyadic analogue is in \cite{FHF}. That a singular integral can be bounded for two weights
+when sparse operators are not was known for the Hilbert transform \cite{RS,LSU12}, for measures that are adapted to the zeros of this one transform. New as far as we can tell: one pair
+of weights for all operators with bounded $T1$ and all martingale transforms at once (Theorem~\ref{t:two}), Proposition~\ref{p:osc}, and Theorems~\ref{t:size} and~\ref{t:one} (principal cubes and testing conditions are standard tools). In particular, Theorem~\ref{t:one} shows how far the three parts in the decomposition of \cite{FHF} can be separated on $L^2(w)$: the martingale transforms alone control the sparse
+operators up to one logarithm, and not without it.
+
+Theorem~\ref{t:H}, Proposition~\ref{p:mod}, the inequality for the maximal function and the versions for $p\ne2$ are new as far as we can tell. The last step in the proof of Theorem~\ref{t:H}(a) is the argument of Hyt\"onen and P\'erez for mixed bounds
+\cite{HP13}, who also show that $[w]_{A_2}\le C\|H\|_{L^2(w)}$ is false \cite[(1.5)]{HP13}; a form of \eqref{e:FW} with the integral of $|H(\sigma\mathbf 1_I)|$ over $2I$ on
+the right side is due to Fujii \cite{Fu78}, see \cite[Remark~2.7]{Tsu14}. The idea to put
+mass at the zeros of $H\gamma$ for a Cantor measure $\gamma$ is taken from \cite{LSU12,RS}.
+
+Theorem~\ref{t:class3}: the condition \textup{(J)} is due to Janson \cite{Jan77} (necessity) and Uchiyama \cite{Uch82}; Janson also proved that a family of real multipliers with \textup{(J)} has at least $n$ members. The bound $m_w\le CN$ for all Riesz transforms is essentially due to Fujii \cite{Fu78}. That
+Uchiyama's theorem implies theorems of F.\ and M.~Riesz type was observed by Brummelhuis \cite{Bru89}. Nieraeth \cite[Theorem~A]{Nie} states $\sup_{\mathcal S}\|\mathcal A_{\mathcal S}\|_{X\to X}\le C\|T\|_{X\to X}^2$ for every non-degenerate linear operator $T$ and every order-continuous Banach
+function space $X$ with the Fatou property. The proof in the arXiv version of 15 September 2025 uses the inequality $[w]_{A_2}\le C\|T\|_{L^2(w)}^2$. It is true if $\Omega$ has no zeros, so in this case the bound with $\beta=2$ for one operator is contained in that theorem; for $X=L^p(w)$ and $T=H$ our power
+$\frac32$ is better. For one Riesz transform and $n\ge2$ this inequality is false, by the remark after Theorem~\ref{t:class3}, but the bound stated there is true for $X=L^p(w)$, by (b). The equivalences in that theorem are not affected. All other statements of Theorem~\ref{t:class3} are new as far as we can tell.
+
+Theorem~\ref{t:mlin}: the theory of multilinear Calder\'on--Zygmund operators is due to Grafakos and Torres \cite{GT02}, multiple weights to \cite{LOPTT}. Part (d) is a corollary of Theorem~\ref{t:two}; parts (a)--(c) are new as far as we can tell.
+
+\medskip
+\noindent\emph{What remains open.} The question of \cite{LN} is a programme, and other precise versions of it are possible. In particular we do not settle the following points.
+\begin{itemize}
+\item \emph{One operator on one weight, outside of Theorem~\ref{t:class3}:} kernels that are not homogeneous or not smooth, and the endpoint $p=1$. (For two weights the loss can be infinite for every single operator in $\mathcal K_0$, by Theorem~\ref{t:two}. For one-sided operators on the line the
+bounds in Theorem~\ref{t:H}(a) are false: for $w=A$ on $(-\infty,0)$ and $w=1$ on $[0,\infty)$ they have norms at most $\sqrt2\,\|T\|_{L^2\to L^2}$, but the average over $[-1,1)$ has the norm $[w]_{A_2}^{1/2}$.)
+\item \emph{In Theorem~\ref{t:class3}:} the exponent $\gamma$ and the power of the norm if \textup{(J)} holds and $Z$ has positive measure; the power of the norm if \textup{(J)} fails and $Z\ne\emptyset$, for $n\ge3$ (except for one Riesz transform) and for kernels in the plane that are not real-analytic; the logarithm in (b).
+\item \emph{$m$-linear operators with one function without weight:} is the logarithm in Theorem~\ref{t:mlin}(b) needed if one compares with all components $R_j^{(i)}$, $i=1,2$, $1\le j\le n$, together, and for $n=1$? With $*2$ for the adjoint in the second function, nothing would be lost, even for two weights, if
+\[
+\Bigl\|\sup_{Q\ni x}\langle f\rangle_Q\langle g\rangle_Q\Bigr\|_{L^1(\R^n)}\le C\sum_{i,j}\bigl\|(R_j^{(i)})^{*2}[f,g]\bigr\|_{L^1(\R^n)}\qquad\text{for all }f,g\ge0 .
+\]
+\item \emph{$m$-linear operators with weights on all functions:} the best exponent in Theorem~\ref{t:mlin}(c), all components $R_j^{(i)}$ together, and different weights for the different functions.
+\item \emph{Classes of $m$-linear operators with cancellation, $m\ge2$:} upper bounds as in Theorems~\ref{t:size} and~\ref{t:one}(a).
+\item A description of the pairs of weights for which all operators of $\mathcal K_0$ are bounded. (For all martingale transforms on the line it is known \cite{NTV99}.)
+\item The exact exponential rate in Proposition~\ref{p:mod}. (The exponent has to grow linearly in $\Lambda$, as in the upper bound; Remark~6.2 of the paper.)
+\item Matrix weights, where a loss in the power of the characteristic is known in one case (see Section~\ref{sec:prev}).
+\item We compare with the supremum over all sparse families. The pointwise bound allows a family that depends on $f$, so it contains more information than the uniform bounds for
+all $\mathcal A_{\mathcal S}$.
+\end{itemize}
+
+\medskip
+\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
+
+\smallskip
+\noindent Audit records: \texttt{targets/sparse-information-loss/AUDIT.md}; the same folder contains complete proofs of all results except the versions of Theorem~\ref{t:one} for $p\ne2$ and the remark on $\Lambda$, which are in the paper, and except Theorems~\ref{t:class3} and~\ref{t:mlin}. For these two
+see \texttt{AUDIT.md} and the complete proofs in \texttt{targets/sparse-information-loss-2}, \texttt{targets/sparse-information-loss-3} (Theorem~\ref{t:class3}) and \texttt{targets/sparse-information-loss-4} (Theorem~\ref{t:mlin}).
+Paper: Curated by Paata Ivanisvili, \emph{On the information lost when Calder\'on--Zygmund operators are replaced by sparse operators} (\texttt{paper/sparse-information-loss/main.pdf}, 26~pp.; paper final, passed two independent paper audits). It contains complete proofs of all results of this section except Theorems~\ref{t:class3} and~\ref{t:mlin}.
+Paper for Theorem~\ref{t:class3}: Curated by Paata Ivanisvili, \emph{Sparse operators and one family of singular integrals on a weighted space} (\texttt{paper/sparse-loss-one-weight/main.pdf}, 39~pp.; paper final; its first version passed two independent paper audits,
+and the parts on common zeros of the kernels were added after them). It contains complete proofs of Theorem~\ref{t:class3} and of the remarks after it, except for the remark on the logarithm for real-analytic $\Omega_j$ with \textup{(J)}.
+
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{LN} A.~K. Lerner and F.~Nazarov, \emph{Intuitive dyadic calculus: the basics}, Expo.\ Math.\ \textbf{37} (2019), no.~3, 225--265; DOI 10.1016/j.exmath.2018.01.001; arXiv:1508.05639.
 \bibitem{RS} M.~C. Reguera and J.~Scurry, \emph{On joint estimates for maximal functions and singular integrals on weighted spaces}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{141} (2013), no.~5, 1705--1717; DOI 10.1090/S0002-9939-2012-11474-1; arXiv:1109.2027.
-\bibitem{HM} C.~Hoang and K.~Moen, \emph{Muckenhoupt--Wheeden conjectures for sparse operators}, preprint (2016), arXiv:1609.03889.
+\bibitem{HM} C.~Hoang and K.~Moen, \emph{Muckenhoupt--Wheeden conjectures for sparse operators}, Arch.\ Math.\ (Basel) \textbf{109} (2017), no.~1, 49--58; DOI 10.1007/s00013-017-1046-z; arXiv:1609.03889.
+\bibitem{Kak22} S.~Kakaroumpas, \emph{Two-weight estimates for sparse square functions and the separated bump conjecture}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{375} (2022), 3003--3037; DOI 10.1090/tran/8524; arXiv:1908.02867.
+\bibitem{HL26} P.~Honz\'ik and A.~K. Lerner, \emph{The sharp power of the $A_2$ characteristic for rough homogeneous singular integrals}, preprint, 19 December 2026, arXiv:2612.32143.
+\bibitem{Chu26} D.~Chung, \emph{Scale profile, nesting, and the $A_2$ growth of dyadic paraproducts}, preprint (2026), arXiv:2611.20497.
 \bibitem{CLR} J.~M. Conde-Alonso, E.~Lorist and G.~Rey, \emph{Cancellative sparse domination}, preprint (2026), arXiv:2603.08446.
+\bibitem{Ser26} D.~Serikov, \emph{On the dependence of cancellative sparse domination of Haar shifts on the complexity, with linear weighted bounds and quantitative extrapolation}, unrefereed text, 22~December 2026, DOI \url{https://doi.org/10.5281/zenodo.25544769} (only the abstract was read).
 \bibitem{Du} R.~Duarte, \emph{An introduction to pointwise sparse domination}, Expo.\ Math.\ \textbf{42} (2024), no.~6, 125605; DOI 10.1016/j.exmath.2024.125605.
 \bibitem{DP} K.~Domelevo and S.~Petermichl, \emph{A surprising bound for the $2\times2$ matrix weighted martingale multiplier}, preprint (2026), arXiv:2611.29784.
 \bibitem{NPTV} F.~Nazarov, S.~Petermichl, S.~Treil and A.~Volberg, \emph{Convex body domination and weighted estimates with matrix weights}, Adv.\ Math.\ \textbf{318} (2017), 279--306; arXiv:1701.01907.
-\bibitem{DPTV} K.~Domelevo, S.~Petermichl, S.~Treil and A.~Volberg, \emph{The matrix $A_2$ conjecture fails, i.e.\ $3/2>1$}, Invent.\ Math.\ (2026), DOI 10.1007/s00222-026-01466-w; arXiv:2402.06961.
+\bibitem{DPTV} K.~Domelevo, S.~Petermichl, S.~Treil and A.~Volberg, \emph{The matrix $A_2$ conjecture fails}, Invent.\ Math.\ (2026), DOI 10.1007/s00222-026-01466-w; arXiv:2402.06961.
 \bibitem{TV25} S.~Treil and A.~Volberg, \emph{Matrix weights and a maximal function with exponent $3/2$}, Adv.\ Nonlinear Stud.\ \textbf{25} (2025), no.~2, 285--297; DOI 10.1515/ans-2023-0170.
 \bibitem{LNO} A.~K. Lerner, F.~Nazarov and S.~Ombrosi, \emph{On the sharp upper bound related to the weak Muckenhoupt--Wheeden conjecture}, Anal.\ PDE \textbf{13} (2020), no.~6, 1939--1954; DOI 10.2140/apde.2020.13.1939; arXiv:1710.07700.
 \bibitem{LLO} A.~K. Lerner, E.~Lorist and S.~Ombrosi, \emph{Operator-free sparse domination}, Forum Math.\ Sigma \textbf{10} (2022), e15; DOI 10.1017/fms.2022.8.
+\bibitem{LSU12} M.~T. Lacey, E.~T. Sawyer and I.~Uriarte-Tuero, \emph{A two weight inequality for the Hilbert transform assuming an energy hypothesis}, J.\ Funct.\ Anal.\ \textbf{263} (2012), no.~2, 305--363; DOI 10.1016/j.jfa.2012.04.019; arXiv:1001.4043.
+\bibitem{L13} M.~T. Lacey, \emph{On the separated bumps conjecture for Calder\'on--Zygmund operators}, Hokkaido Math.\ J.\ \textbf{45} (2016), no.~2, 223--242; DOI 10.14492/hokmj/1470139402; arXiv:1310.3507.
+\bibitem{Ler13} A.~K. Lerner, \emph{On an estimate of Calder\'on--Zygmund operators by dyadic positive operators}, J.\ Anal.\ Math.\ \textbf{121} (2013), 141--161; DOI 10.1007/s11854-013-0030-1; arXiv:1202.1860.
+\bibitem{Rut16} D.~V. Rutsky, \emph{$A_1$-regularity and boundedness of Riesz transforms in Banach lattices of measurable functions}, Zap.\ Nauchn.\ Sem.\ POMI \textbf{447} (2016), 113--122; English transl., J.\ Math.\ Sci.\ (N.Y.) \textbf{229} (2018), no.~5, 561--567; DOI 10.1007/s10958-018-3698-z.
+\bibitem{Nie} Z.~Nieraeth, \emph{The Muckenhoupt condition}, J.\ Funct.\ Anal.\ \textbf{290} (2026), no.~1, 111209; DOI 10.1016/j.jfa.2025.111209; arXiv:2405.20907.
+\bibitem{FHF} V.~Fragkiadaki and I.~Holmes Fay, \emph{Paraproducts, Bloom BMO and sparse BMO functions}, Rev.\ Mat.\ Iberoam.\ \textbf{39} (2023), no.~6, 2079--2118; DOI 10.4171/rmi/1400; arXiv:2201.06530.
+\bibitem{BB18} C.~Benea and F.~Bernicot, \emph{Conservation de certaines propri\'et\'es \`a travers un contr\^ole \'epars d'un op\'erateur et applications au projecteur de Leray--Hopf}, Ann.\ Inst.\ Fourier (Grenoble) \textbf{68} (2018), no.~6, 2329--2379; DOI 10.5802/aif.3211.
+\bibitem{Ler26} A.~K. Lerner, \emph{Sparse domination of Calder\'on--Zygmund operators by mean oscillations}, preprint (2026), arXiv:2605.25919.
+\bibitem{Li26} J.~Li, \emph{Local endpoint characterizations via oscillatory sparse domination}, preprint (2026), arXiv:2611.33783.
+\bibitem{DiP26} F.~Di Plinio, \emph{Sparse domination modulo polynomials}, preprint (2026), arXiv:2610.09771.
+\bibitem{Cen26} X.~Cen, \emph{A counterexample to the one-supremum conjecture and sharp logarithmic weighted bounds for Calder\'on--Zygmund operators}, preprint (2026), arXiv:2611.22097.
+\bibitem{DJ84} G.~David and J.-L. Journ\'e, \emph{A boundedness criterion for generalized Calder\'on--Zygmund operators}, Ann.\ of Math.\ (2) \textbf{120} (1984), no.~2, 371--397; DOI 10.2307/2006946.
+\bibitem{NTV99} F.~Nazarov, S.~Treil and A.~Volberg, \emph{The Bellman functions and two-weight inequalities for Haar multipliers}, J.\ Amer.\ Math.\ Soc.\ \textbf{12} (1999), no.~4, 909--928; DOI 10.1090/S0894-0347-99-00310-0.
+\bibitem{Tre15} S.~Treil, \emph{A remark on two weight estimates for positive dyadic operators}, in: Operator-related function theory and time-frequency analysis, Abel Symp.\ \textbf{9}, Springer, 2015, pp.~185--195; DOI 10.1007/978-3-319-08557-9\_8; arXiv:1201.1455.
+\bibitem{HP13} T.~Hyt\"onen and C.~P\'erez, \emph{Sharp weighted bounds involving $A_\infty$}, Anal.\ PDE \textbf{6} (2013), no.~4, 777--818; DOI 10.2140/apde.2013.6.777; arXiv:1103.5562.
+\bibitem{Fu78} N.~Fujii, \emph{Weighted bounded mean oscillation and singular integrals}, Math.\ Japon.\ \textbf{22} (1977/78), no.~5, 529--534.
+\bibitem{Tsu14} Y.~Tsutsui, \emph{$A_\infty$ constants between BMO and weighted BMO}, Proc.\ Japan Acad.\ Ser.\ A Math.\ Sci.\ \textbf{90} (2014), no.~1, 11--14; DOI 10.3792/pjaa.90.11.
+\bibitem{AFM} H.~Aimar, L.~Forzani and F.~J. Mart\'in-Reyes, \emph{On weighted inequalities for singular integrals}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{125} (1997), no.~7, 2057--2064; DOI 10.1090/S0002-9939-97-03787-8.
+\bibitem{GPW} A.~W. Green, L.~Petrov and B.~D. Wick, \emph{An $A_2$ theorem for one-sided Calder\'on--Zygmund operators}, preprint (2025), arXiv:2511.23313.
+\bibitem{Ler26b} A.~K. Lerner, \emph{The one-sided $A_2$ theorem via sparse domination}, preprint (2026), arXiv:2612.03762.
+\bibitem{WX} L.~Wu and G.~Xie, \emph{Sharp $A_p$ bounds for one-sided Calder\'on--Zygmund operators}, preprint (2026), arXiv:2612.10151.
+\bibitem{Jan77} S.~Janson, \emph{Characterizations of $H^1$ by singular integral transforms on martingales and $\mathbf R^n$}, Math.\ Scand.\ \textbf{41} (1977), 140--152; DOI 10.7146/math.scand.a-11708.
+\bibitem{Uch82} A.~Uchiyama, \emph{A constructive proof of the Fefferman--Stein decomposition of $\mathrm{BMO}(\mathbf R^n)$}, Acta Math.\ \textbf{148} (1982), 215--241; DOI 10.1007/BF02392729.
+\bibitem{Bru89} R.~G.~M. Brummelhuis, \emph{A microlocal F. and M. Riesz theorem with applications}, Rev.\ Mat.\ Iberoamericana \textbf{5} (1989), 21--36; DOI 10.4171/rmi/83.
+\bibitem{HL12} T.~Hyt\"onen and M.~T. Lacey, \emph{The $A_p$--$A_\infty$ inequality for general Calder\'on--Zygmund operators}, Indiana Univ.\ Math.\ J.\ \textbf{61} (2012), no.~6, 2041--2052; DOI 10.1512/iumj.2012.61.4777.
+\bibitem{Ler13b} A.~K. Lerner, \emph{A simple proof of the $A_2$ conjecture}, Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2013}, no.~14, 3159--3170; DOI 10.1093/imrn/rns145; arXiv:1202.2824.
+\bibitem{GT02} L.~Grafakos and R.~H. Torres, \emph{Multilinear Calder\'on--Zygmund theory}, Adv.\ Math.\ \textbf{165} (2002), 124--164; DOI 10.1006/aima.2001.2028.
+\bibitem{LOPTT} A.~K. Lerner, S.~Ombrosi, C.~P\'erez, R.~H. Torres and R.~Trujillo-Gonz\'alez, \emph{New maximal functions and multiple weights for the multilinear Calder\'on--Zygmund theory}, Adv.\ Math.\ \textbf{220} (2009), 1222--1264; DOI 10.1016/j.aim.2008.10.014.
+\bibitem{LMS14} K.~Li, K.~Moen and W.~Sun, \emph{The sharp weighted bound for multilinear maximal functions and Calder\'on--Zygmund operators}, J.\ Fourier Anal.\ Appl.\ \textbf{20} (2014), 751--765; DOI 10.1007/s00041-014-9326-5; arXiv:1212.1054.
 \end{thebibliography}
 \end{document}

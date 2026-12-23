@@ -1,0 +1,87 @@
+% Curated by Paata Ivanisvili
+% Draft for the N095 sheet (hostile audit A of targets/natural-upper-tail-bandlimited). Fragment: uses the macros \R, \Z, \E, \P of the sheet.
+% Labels used that are already in the sheet: NS16, NS09, Roz, Pri26, Sod16, AGLS25.  New labels: Ker80, Mic80, MM80, GS24, AL25 (part (e)).
+% (N) stands for the number of the item.
+
+% ---------------------------------------------------------------- (a) the item
+\item[(N)] \emph{Part (b): the upper tail at speed $T^2$ for band-limited ensembles; the natural speed in dimension two.} Let $m\ge2$, and let
+$f_T$, $T\ge1$, be one of the following centred Gaussian functions, with constants $\Lambda_0,g_+<\infty$, $g_-,\delta_0>0$ and
+$0\le\alpha_1<\alpha_2\le1$ that do not depend on $T$.
+On $M=\mathbb T^m=\R^m/2\pi\Z^m$: $f_T=\sum_{k\in\Z^m}c_ke^{ik\cdot x}$, where $c_{-k}=\bar c_k$, the $c_k$ are independent up to this relation
+and circular for $k\ne0$, $\E|c_k|^2\le g_+T^{-m}$, $c_k=0$ for $|k|>\Lambda_0T$, and $\E|c_k|^2\ge g_-T^{-m}$ for all $k$ in some ball of radius
+$\delta_0T$ (whose centre may depend on $T$).
+On the unit sphere $M=\mathbb S^m$: $f_T=\sum_{\ell\le T}\sum_kc_{\ell,k}Y_{\ell,k}$, where $(Y_{\ell,k})_k$ is an orthonormal basis of the spherical
+harmonics of degree $\ell$, the $c_{\ell,k}$ are independent, $\E c_{\ell,k}^2$ does not depend on $k$, is at most $g_+T^{-m}$ for every $\ell$, and
+is at least $g_-T^{-m}$ for every integer $\ell\in[\alpha_1T,\alpha_2T]$ (of both parities).
+Up to constant factors these are, for instance, the ensembles of (13), (14) (with $T=L$) and those of (19) with $V=0$ on $\mathbb T^m$ and
+$\mathbb S^m$, $0\le\alpha<1$. For every $\varepsilon>0$ there are $c,C>0$, depending only on $m$, $\varepsilon$ and the constants above, with
+\[
+\P\{N(f_T)\ge\E N(f_T)+\varepsilon T^m\}\le Ce^{-cT^2}\qquad(T\ge1).
+\]
+Let $\nu$ be the Nazarov--Sodin constant $\nu_B$ or $\nu_\alpha$ of the ensembles of (13), (14) and (19) just named. For these, with (13) and (19),
+\[
+\P\{|N(f_T)-\nu\operatorname{vol}(M)T^m|>\varepsilon T^m\}\le Ce^{-cT^2}
+\]
+for all $T\ge1$ for which the band is non-empty. For $m=2$ this is the natural speed $T^m$, in both directions. The same holds for the number
+of nodal domains, and, since $N^{\ge\delta}\le N$, the upper bounds of (14) and (24) are contained in (N). Similarly, for a stationary Gaussian field on
+$\R^m$ whose spectral density is bounded, compactly supported and bounded below by a positive constant on some ball, the number of components of
+the zero set in $[0,R]^m$ exceeds $(\nu+\varepsilon)R^m$ with probability at most $Ce^{-cR^2}$, $R\ge1$, $\nu$ the constant of the field.
+\emph{Joint tails.} Choose in every nodal domain of $f_T$ a point where $|f_T|$ is maximal (a \emph{peak}; distinct components contained in a
+closed ball of radius at most $1$ have distinct peaks in it). For $m=2$ the numbers $\kappa_a$ of peaks in disjoint sets $a\subset M$, each
+contained in a disc of radius $1/T$, satisfy
+\[
+\P\{\kappa_a\ge n_a\ \text{for all }a\in\mathcal B\}\le\prod_{a\in\mathcal B}Ce^{-cn_a}
+\]
+for every finite family $\mathcal B$ of such sets and all integers $n_a\ge1$, without any separation of the sets (outer probability).
+For $m\ge3$ the same holds with the right side $C^{|\mathcal B|}\exp\bigl(-c(\sum_{\mathcal B}n_a)^{2/m}\bigr)$.
+
+% ---------------------------------------------------------------- (b) proof in brief
+(N): Work in units $1/T$. Gaussian isoperimetry, started from an event of probability bounded below that Markov's inequality gives for $N(f_T)$
+(no law of large numbers is needed), runs at the speed $T^m$ of the volume and controls everything except the sum $\sum_a(\kappa_a-M_0)_+$ over
+unit cells: a shift of Cameron--Martin norm $\varrho T^{m/2}$ is small in $C^1$ on all but a small proportion of the tiles of a large side $s$,
+components inside a tile survive it, and the nodal domains that meet the walls of the tiles are counted by critical points of the restrictions
+of $f_T$ to faces, $O(T^m/s)$ in mean. For the sum, let a ball of radius $r$ contain $\mathcal K\ge C_0r^m$ peaks, and let $M_*$ bound
+$|f_T(z)|e^{-A|\operatorname{Im}z|}$ on the complex ball of radius $\asymp\mathcal K^{1/m}$. As $\{P>\tau\}$ has at most $(D+1)^m$ components in a
+ball if $\deg P\le D$, Taylor approximation shows that in every sub-ball of radius $\rho$ containing $n\ge2$ of the peaks at least half of them have
+height at most $M_*\exp(-cn^{1/m}\log(n^{1/m}/C\rho))$, provided the logarithm is at least $1$. An averaging argument over all scales, which
+needs $m\ge2$, then gives about $r$ peaks $x$ with $\sum_x\log(M_*/|f_T(x)|)\ge c\,r\,\mathcal K^{1/m}\log C_0+C\sum_{\{x,y\}}\log(4r/|x-y|)$, $C$
+any prescribed constant, if $C_0$ is large. The last sum is what the joint density of values and gradients at the chosen points costs: with a window made of
+$O(r)$ Fej\'er factors, modulated into the ball of frequencies where the coefficients are bounded below, test functions vanishing to
+second order at the preceding points bound the covariance determinant from below. Balls of very different sizes decouple once their distance
+exceeds an absolute multiple of the sum of their radii: Riesz representatives are re-interpolated by Kergin's polynomial
+\cite{Ker80,MM80,Mic80}, every node doubled, times the window, in the coordinates $T\sin(x_j/T)$ on the torus and in the orthogonal projection to the
+tangent plane on the sphere, where polynomials of degree $O(r)$ are trigonometric or spherical polynomials; the bounds do not depend on the
+position of the nodes, and the cross terms are summable after conjugation with a diagonal matrix. The Kac--Rice formula now gives the
+probability $\prod_i2\exp(-c\,r_i\mathcal K_i^{1/m}\log C_0)$ for given separated balls; the events $M_*>\exp(c'\mathcal K_i^{1/m})$ are controlled by the
+Borell--TIS inequality for a weighted sum over all balls. In a Vitali covering by maximal balls $r_i\ge\frac13(\mathcal K_i/C_0)^{1/m}$, so the
+exponent is at least $cC_0^{-1/m}\log C_0\,\mathcal K_i^{2/m}$, linear in $\mathcal K_i$ for $m=2$, and a union bound with $C_0=C_0(\varepsilon)$ large
+finishes the proof. Balls comparable to $M$ do not occur, because $f_T$ has at most $O(T^m)$ nodal domains.
+
+% ---------------------------------------------------------------- (c) credit
+(N) is new as far as we can tell. \cite[\S1.6.3]{NS16} and \cite[Question~7]{Sod16} record exponential concentration outside eigenfunction ensembles as
+open, because of small components; the known exponential bounds are for Laplace eigenfunctions \cite{NS09,Roz,Pri26}. The isoperimetric
+part is in the spirit of \cite{NS09}. Kergin interpolation was used for Kac--Rice densities of Gaussian fields by Gass and Stecconi \cite{GS24}
+(all moments of the number of critical points in a compact set are finite; they also use Bezout's theorem) and by Ancona and Letendre \cite{AL25}
+(zeros); see also \cite{AGLS25}. There the number of points is fixed; new here are bounds that are uniform when the number of points grows with the
+size of the ball, the decoupling of balls of arbitrary sizes at an absolute relative distance, and the averaging argument.
+
+% ---------------------------------------------------------------- (d) what remains
+% In "Still open": (d1) delete "and the upper tail for the trigonometric ensembles on $\mathbb T^m$ at the natural speed $L^m$ (proved in (14) ...
+% a torus analogue of Lemma~U);".  (d2) replace "for the band-limited ensembles of (19): the upper tail on other manifolds, ... an analogue of
+% Lemma~U)," by the following text and keep what comes after it (the optimality of the speed $D_T$ in (19), ...).
+for the ensembles of (N): in dimensions $m\ge3$ the upper tail at the natural speed $T^m$, for $N$ and for $N^{\ge\delta}$ ((N) gives $T^2$; joint
+exponential tails $\prod_aCe^{-cn_a}$ for the numbers of peaks in separated cells of size $1/T$ would suffice); a matching lower bound for the upper
+tail, also for $m=2$; ensembles on $\mathbb S^m$ in which only degrees of one parity occur; for the band-limited ensembles of (19), the upper tail on
+other manifolds, for $V\ne0$, for windows and at non-zero levels,
+
+% ---------------------------------------------------------------- (e) new bibliography entries (checked against Crossref on 21 December 2026)
+\bibitem{Ker80} P.~Kergin, \emph{A natural interpolation of $C^K$ functions}, J.\ Approx.\ Theory \textbf{29} (1980), no.~4, 278--293,
+DOI 10.1016/0021-9045(80)90116-1.
+\bibitem{MM80} C.~A.~Micchelli, P.~Milman, \emph{A formula for Kergin interpolation in $\R^k$}, J.\ Approx.\ Theory \textbf{29} (1980), no.~4,
+294--296, DOI 10.1016/0021-9045(80)90117-3.
+\bibitem{Mic80} C.~A.~Micchelli, \emph{A constructive approach to Kergin interpolation in $\R^k$: multivariate $B$-splines and Lagrange
+interpolation}, Rocky Mountain J.\ Math.\ \textbf{10} (1980), no.~3, 485--497, DOI 10.1216/RMJ-1980-10-3-485.
+\bibitem{GS24} L.~Gass, M.~Stecconi, \emph{The number of critical points of a Gaussian field: finiteness of moments}, Probab.\ Theory Related
+Fields \textbf{190} (2024), no.~3--4, 1167--1197, DOI 10.1007/s00440-024-01273-5; arXiv:2305.17586.
+\bibitem{AL25} M.~Ancona, T.~Letendre, \emph{Multijet bundles and application to the finiteness of moments for zeros of Gaussian fields}, Anal.\
+PDE \textbf{18} (2025), no.~6, 1433--1476, DOI 10.2140/apde.2025.18.1433; arXiv:2307.10659.

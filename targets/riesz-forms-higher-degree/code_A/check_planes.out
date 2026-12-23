@@ -1,0 +1,17 @@
+D=2 delta=0.3  smallest/largest eigenvalue -1.05e-15
+D=2 delta=0.7  smallest/largest eigenvalue -5.63e-16
+D=2 delta=1.0  smallest/largest eigenvalue -9.71e-16
+D=2 delta=1.5  smallest/largest eigenvalue -4.08e-16
+D=2 delta=2.6  smallest/largest eigenvalue -4.73e-16
+D=3 delta=0.3  smallest/largest eigenvalue 3.46e-16
+D=3 delta=0.7  smallest/largest eigenvalue 5.43e-15
+D=3 delta=1.0  smallest/largest eigenvalue 1.07e-14
+D=3 delta=1.5  smallest/largest eigenvalue 1.75e-13
+D=3 delta=2.6  smallest/largest eigenvalue 2.66e-14
+D=4 delta=0.3  smallest/largest eigenvalue -6.00e-03
+D=4 delta=0.7  smallest/largest eigenvalue -4.93e-03
+D=4 delta=1.0  smallest/largest eigenvalue 2.87e-07
+D=4 delta=1.5  smallest/largest eigenvalue 2.62e-06
+D=4 delta=2.6  smallest/largest eigenvalue 8.42e-06
+d=6 dim of hull 2 delta=1.7  mass/r^s for r=1/2,1,2: ['12.540456', '12.540456', '12.540456']
+d=7 dim of hull 3 delta=2.4  mass/r^s for r=1/2,1,2: ['23.843597', '23.843597', '23.843597']

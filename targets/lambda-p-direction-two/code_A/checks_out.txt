@@ -1,0 +1,41 @@
+Curated by Paata Ivanisvili
+Lemma 1: max over tests of E|P|^{-b} * ||P||_2^{b}, b = 1/(2(n-1)); claimed <= 3
+  n=2  max=1.4024
+  n=3  max=1.4753
+  n=5  max=1.5416
+  n=8  max=1.5427
+  n=13  max=1.4908
+Lemma 5: graph {(x,x^2)}: B_2 property in Z^r, minimal distance, thinning
+  n=3 r=4 |S|=9 B2=True dmin=1  thinned to distance r/2: 7 points
+  n=5 r=4 |S|=25 B2=True dmin=1  thinned to distance r/2: 21 points
+  n=3 r=6 |S|=27 B2=True dmin=1  thinned to distance r/2: 12 points
+  n=7 r=4 |S|=49 B2=True dmin=1  thinned to distance r/2: 43 points
+  n=5 r=6 |S|=125 B2=True dmin=1  thinned to distance r/2: 75 points
+V_J: Monte Carlo variance against sum |g^(h)|^2 over h vanishing on J
+  exact 0.10021  Monte Carlo 0.10020  mean 0.99978
+Lemma 4 (one coordinate): ||phi||_{q'} against 2 n^{1/q}
+  n=2 q=2.5  1.6982 <= 2.6390
+  n=2 q=4.5  1.4683 <= 2.3331
+  n=2 q=8.0  1.3731 <= 2.1810
+  n=5 q=2.5  2.3909 <= 3.8073
+  n=5 q=4.5  1.7566 <= 2.8599
+  n=5 q=8.0  1.5128 <= 2.4457
+  n=17 q=2.5  3.8808 <= 6.2117
+  n=17 q=4.5  2.2878 <= 3.7537
+  n=17 q=8.0  1.7507 <= 2.8499
+  n=101 q=2.5  7.9110 <= 12.6695
+  n=101 q=4.5  3.3944 <= 5.5774
+  n=101 q=8.0  2.1837 <= 3.5610
+Coupling: Q=(1,40,1600,64000): correlation of zhat-monomials (should be 0) and max |z-zhat|*q/(2 pi)
+  max |E zhat^h| = 0.0042 (noise level ~ 0.0063); without coupling E z_1^40 conj(z_2) = 1.0000
+  max |z-zhat| q/(2pi) = 0.9990
+Small balls (Monte Carlo, coefficients: all ones / half / random):
+  graph n=3 r=4 |F|=9: max P(|f|<=e^-u), u=1..6: 0.1156 0.0169 0.0023 0.0003 0.0001 0.0000
+  graph n=5 r=4 |F|=25: max P(|f|<=e^-u), u=1..6: 0.1268 0.0183 0.0024 0.0004 0.0001 0.0000
+  graph n=3 r=6 |F|=27: max P(|f|<=e^-u), u=1..6: 0.1245 0.0175 0.0025 0.0004 0.0001 0.0000
+  graph n=7 r=4 |F|=49: max P(|f|<=e^-u), u=1..6: 0.1246 0.0180 0.0024 0.0004 0.0001 0.0000
+  graph n=5 r=6 |F|=125: max P(|f|<=e^-u), u=1..6: 0.1267 0.0187 0.0025 0.0004 0.0001 0.0000
+
+real	0m22.938s
+user	0m26.080s
+sys	0m2.135s

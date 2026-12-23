@@ -1,0 +1,22 @@
+start: min G = 0.00e+00 >= 0, A = 0.9403
+Part 1: Gauss-Newton steps 40, last step 1.1e-08, largest residual 7.7e-08
+   I=[0.30,0.80]: |Var g(St)(1-S^2)-1| <= 1.9e-09 at 12 random S;  W between 1.670 and 8.095;  W^2/B_7q >= 1.148
+   max|w| = 62.9  time 13 s
+Part 2: eps=0.004: max|r| on the intervals = 8.70e-05; r/eps^2 in the middle: -0.2; min p_H=0.953, min q_H=0.531;  13 s
+Part 3: eps=0.004: max|r| in the Newton steps 8.7e-05 7.4e-07 6.9e-07; at 15 other S: 4.5e-07; max|w-w_0|=7.73e-02; singular values of the derivative: largest 1.55e+00, 12th 4.842e-03; min q_H=0.531; 23 s
+        S=0.400: M_K-other sections: min 1.30e-07; second differences of vol^(1/6): max -1.10e-04; (kappa-M_K)/kappa=4.800e-05
+        S=0.575: M_K-other sections: min 1.04e-07; second differences of vol^(1/6): max -8.80e-05; (kappa-M_K)/kappa=4.800e-05
+        S=0.740: M_K-other sections: min 7.01e-08; second differences of vol^(1/6): max -5.95e-05; (kappa-M_K)/kappa=4.800e-05
+        P_K/kappa_6-1 for |<u,e>| = 0, .3, .6, .8, .95, 1: -3.8e-15 -3.4e-15 -4.0e-15 -8.1e-15 -1.4e-14 -4.3e-15  25 s
+Part 2: eps=0.002: max|r| on the intervals = 2.17e-05; r/eps^2 in the middle: -0.2; min p_H=0.978, min q_H=0.765;  25 s
+Part 3: eps=0.002: max|r| in the Newton steps 2.2e-05 1.7e-07 1.7e-07; at 15 other S: 1.1e-07; max|w-w_0|=2.04e-02; singular values of the derivative: largest 1.55e+00, 12th 5.022e-03; min q_H=0.765; 34 s
+        S=0.400: M_K-other sections: min 1.30e-07; second differences of vol^(1/6): max -1.10e-04; (kappa-M_K)/kappa=1.200e-05
+        S=0.575: M_K-other sections: min 1.04e-07; second differences of vol^(1/6): max -8.80e-05; (kappa-M_K)/kappa=1.200e-05
+        S=0.740: M_K-other sections: min 7.01e-08; second differences of vol^(1/6): max -5.95e-05; (kappa-M_K)/kappa=1.200e-05
+        P_K/kappa_6-1 for |<u,e>| = 0, .3, .6, .8, .95, 1: -4.0e-15 -4.1e-15 -4.1e-15 -8.5e-15 -1.4e-14 -4.3e-15  36 s
+Part 2: eps=0.001: max|r| on the intervals = 5.43e-06; r/eps^2 in the middle: -0.2; min p_H=0.989, min q_H=0.882;  36 s
+Part 3: eps=0.001: max|r| in the Newton steps 5.4e-06 4.1e-08 4.1e-08; at 15 other S: 2.7e-08; max|w-w_0|=5.10e-03; singular values of the derivative: largest 1.55e+00, 12th 5.068e-03; min q_H=0.882; 47 s
+        S=0.400: M_K-other sections: min 1.30e-07; second differences of vol^(1/6): max -1.10e-04; (kappa-M_K)/kappa=3.000e-06
+        S=0.575: M_K-other sections: min 1.04e-07; second differences of vol^(1/6): max -8.80e-05; (kappa-M_K)/kappa=3.000e-06
+        S=0.740: M_K-other sections: min 7.01e-08; second differences of vol^(1/6): max -5.95e-05; (kappa-M_K)/kappa=3.000e-06
+        P_K/kappa_6-1 for |<u,e>| = 0, .3, .6, .8, .95, 1: -4.8e-15 -3.8e-15 -4.3e-15 -7.9e-15 -1.4e-14 -4.3e-15  49 s

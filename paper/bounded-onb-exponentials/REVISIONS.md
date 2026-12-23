@@ -189,3 +189,126 @@ Applied with the auditors' exact texts (`AUDIT_paper_1_v2.md`, `AUDIT_paper_2_v2
 - §7, last sentence: no bound uniform in D/n for D < 1.56n; for √2 n < D < 1.56n a bound depending on D/n; none for l = n − 1 when D ≤ √2 n (audit 1 fix 4 wording; audit 2 R4).
 No other change. Clean build, 18 pp.
 
+## Version 3.1 (00:51 PT, 22 December 2026): the question has been answered in a companion paper
+
+Reason: N187 is solved for a general perturbed inner product, and for two clusters and the localized case also with the weight 1 on 3I (`targets/flat-orthonormal-bases/AUDIT.md`; `paper/bounded-onb-all-frequencies`, cited as [Iv]). The sentences that call these cases open, and the passages on a "missing lemma", are replaced. No theorem, lemma, proof, constant, table entry or script changed. Problem 3 stays as a question about explicit bases. Places of `main.tex` that differ from version 3:
+
+1. *version line.*
+   - Old: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`
+   - New: `\author{\NoCaseChange{Curated by Paata Ivanisvili}} \date{Version 3.1, 22 December 2026}`
+2. *abstract, end.*
+   - Old: `We give complete proofs with explicit constants of the separated case and of several known reductions, and isolate a basic open case, two clusters of $n$ frequencies at distance $D$ comparable to $n$. For it we state a missing lemma, the existence of a flat orthonormal basis of the part of the second cluster orthogonal to the first, show that its kernel condition holds, and report numerical evidence of slow growth of our bases. The general question remains open.`
+   - New: `We give complete proofs with explicit constants of the separated case and of several known reductions, and we discuss, with numerical evidence, how far these explicit constructions reach for two clusters of $n$ frequencies at distance $D$ comparable to $n$. The question itself is answered in a companion paper, by a proof that does not give explicit bases: for every finite set of frequencies there is an inner product that lies between constant multiples of those of $L^2(I)$ and $L^2(3I)$ and has an orthonormal basis bounded on $I$ by an absolute constant, and for two clusters one can take the inner product of $L^2(3I)$. The existence of a density with this property for every finite set of frequencies is still open.`
+3. *1.2, reading of the question.*
+   - Old: `We read the passage of \cite{NOT} as Problem~\ref{prob:main}. Three comments on this reading.`
+   - New: `In this paper we read the passage of \cite{NOT} as Problem~\ref{prob:main}. Three comments on this reading, and one on the state of the question.`
+4. *1.2, new comment (d).*
+   - Old: `so Problem~\ref{prob:main} asks for the removal of the factor $N^{1/2}$.`
+   - New: `so Problem~\ref{prob:main} asks for the removal of the factor $N^{1/2}$. (d) \emph{State of the question.} If every inner product $\ip\cdot\cdot_*$ on $\cH(\Xi)$ with $C^{-1}\|v\|_{L^2(I)}^2\le\ip vv_*\le C\|v\|_{L^2(3I)}^2$ is admitted as a perturbation, then the question of \cite{NOT} has a positive answer for all finite multisets $\Xi$, with an absolute constant \cite[Theorem~1]{Iv}. For the weight $w=\one_{3I}$ the following is known \cite[Theorem~4]{Iv}. If $\Xi$ has $N$ points and lies in a union of $k$ intervals of total length at most $KN$, $K\ge1$, then $\cH(\Xi)$ has an orthonormal basis in $L^2(3I)$ that is bounded on $I$ by an absolute constant times $(Kk)^{1/2}$. For every $\Xi$ there is such a basis with the bound $C(1+\log^+(\ell/N))^{1/2}$, where $\ell$ is the length of the shortest interval that contains $\Xi$. So Problem~\ref{prob:main} has a positive answer for the localized case of \cite{NOT} and for two clusters of any sizes at any distance. For general $\Xi$ it is open. The proofs in \cite{Iv} give the existence of the bases, but no formulas and no explicit constants. The present paper is about special sets for which weights and bases can be written down.`
+5. *1.3, after Theorem D.*
+   - Old: `for the semicircle weight on $3I$ (Proposition~\ref{prop:remainders}); what is missing for Problem~\ref{prob:two} is its orthonormalisation with control on $I$.`
+   - New: `for the semicircle weight on $3I$ (Proposition~\ref{prop:remainders}); an explicit orthonormalisation with control on $I$ is not known to us.`
+6. *1.3, after Theorem H.*
+   - Old: `So a uniform bound for two clusters can fail, if at all, only when both clusters are large: the essential open case is $\min(n,m)\to\infty$, and Problem~\ref{prob:two} is the case $m=n$. The constructions are`
+   - New: `The proof gives no bound for $\tilde C(k)$ that is uniform in $k$. By \cite[Corollary~5]{Iv} an absolute constant suffices for all $n$, $m$ and $D$, with the weight $\one_{3I}$ and a basis that is not explicit. The constructions for Theorems~\ref{thm:E}--\ref{thm:H} are`
+7. *1.4, Theorem C.*
+   - Old: `whereas the open case of Problem~\ref{prob:two} concerns in particular gaps of order $n_*$ (Section~\ref{sec:open}).`
+   - New: `whereas Problem~\ref{prob:two} concerns in particular gaps of order $n_*$ (Section~\ref{sec:open}).`
+8. *1.4, last paragraph.*
+   - Old: `We do not solve Problem~\ref{prob:main}. Its general case, the localized case of \cite{NOT} beyond arithmetic progressions, and the two-cluster case of Problem~\ref{prob:two} below remain open.`
+   - New: `The methods of this paper do not solve Problem~\ref{prob:main} beyond the sets in the theorems above. For its present state see comment~(d) in Section~\ref{subsec:formulation}.`
+9. *1.6, organisation.*
+   - Old: `and Section~\ref{sec:open} discusses the open case of two large clusters, with numerical evidence.`
+   - New: `and Section~\ref{sec:open} discusses two large clusters, with numerical evidence.`
+10. *title of Section 8.*
+   - Old: `\section{The open case}\label{sec:open}`
+   - New: `\section{Two large clusters}\label{sec:open}`
+11. *Remark 8.1, end.*
+   - Old: `the inequality \eqref{eq:BE} bounds the barrier by $1$, and what is missing is flatness.`
+   - New: `the inequality \eqref{eq:BE} bounds the barrier by $1$, and what one needs in addition is flatness.`
+12. *before Problem 8.2.*
+   - Old: `A basic configuration not covered by these results is the following.`
+   - New: `A basic configuration not covered by these constructions is the following.`
+13. *after Problem 8.2.*
+   - Old: `In the notation of Section~\ref{sec:twoclusters} this is the multiset $\Xi_{n,n,D}$. What is known about Problem~\ref{prob:two} is the following. For $n=1$`
+   - New: `The answer is yes. By \cite[Corollary~5]{Iv} there is an absolute constant $C$ such that $\cP_{n-1}\oplus e_D\cP_{m-1}$ has, for all $n,m\ge1$ and $D\ne0$, an orthonormal basis in $L^2(3I)$ that is bounded by $C$ on $I$. The proof does not give a formula for the basis. In the rest of this section we describe how far the explicit constructions of this paper reach. In the notation of Section~\ref{sec:twoclusters} the multiset of Problem~\ref{prob:two} is $\Xi_{n,n,D}$. For $n=1$`
+14. *after Problem 8.2, constant of Theorem H.*
+   - Old: `but the constant $\tilde C(n)$ of Theorem~\ref{thm:H}(b) is not known to be bounded.`
+   - New: `but the proof of Theorem~\ref{thm:H}(b) gives no constant that is independent of $n$.`
+15. *after Problem 8.2, last sentences.*
+   - Old: `(Proposition~\ref{prop:remainders}), but we cannot orthonormalise it with control on $I$. A negative answer to Problem~\ref{prob:two} would give a negative answer to Problem~\ref{prob:main}, since by Proposition~\ref{prop:limits} a positive answer to Problem~\ref{prob:main} with constant $C$ gives $C$-good pairs for all multisets. A positive answer would not settle Problem~\ref{prob:main}: one would also need a mechanism that can be iterated over many clusters without loss in the constant.`
+   - New: `(Proposition~\ref{prop:remainders}), but we have no explicit orthonormalisation of it with control on $I$.`
+16. *second cluster at distance D >= 1.56n.*
+   - Old: `An orthonormal basis of $\operatorname{span}\{r_l:l<n\}$ in $L^2(\mu)$ that is bounded on $[-1/3,1/3]$ by an absolute constant would therefore answer Problem~\ref{prob:two} positively for $D\ge1.56n$, by \eqref{eq:CV}. This is what is missing.`
+   - New: `An explicit orthonormal basis of $\operatorname{span}\{r_l:l<n\}$ in $L^2(\mu)$ that is bounded on $[-1/3,1/3]$ by an absolute constant would therefore give an explicit solution of Problem~\ref{prob:two} for $D\ge1.56n$, by \eqref{eq:CV}. We do not have one.`
+17. *two large clusters.*
+   - Old: `\emph{Two large clusters: what is missing.} By Theorem~\ref{thm:H}(b) the essential open case is that of two large clusters, $\min(n,m)\to\infty$ (for example $m\asymp\log n$, or $m\asymp n$); we discuss $m\asymp n$, which contains Problem~\ref{prob:two}. Both proofs`
+   - New: `\emph{Bases that extend a basis of the first cluster.} Both proofs`
+18. *before Problem 8.3.*
+   - Old: `is about $2.7\cdot10^{-36}$ at $n=64$ (\texttt{equal\_kernel.py}). The following would suffice.`
+   - New: `is about $2.7\cdot10^{-36}$ at $n=64$ (\texttt{equal\_kernel.py}). For bases of this form a uniform bound amounts to the following question.`
+19. *after Problem 8.3.*
+   - Old: `in particular it answers Problem~\ref{prob:two} positively. It is not known to be necessary for Problem~\ref{prob:two}, since a good pair may use another weight. A necessary condition is that`
+   - New: `so it would give a second proof of the positive answer to Problem~\ref{prob:two}, with a basis that contains the Chebyshev block of the first cluster. A necessary condition for a positive answer to Problem~\ref{prob:flat} is that`
+20. *after Problem 8.3, last sentence.*
+   - Old: `We know of no general theorem that produces a bounded orthonormal basis from a bound on the kernel alone, so a solution of Problem~\ref{prob:flat} will presumably have to use the structure of $V$.`
+   - New: `A bound on the kernel together with a Bessel inequality for point evaluations gives the existence of bounded orthonormal bases \cite[Theorem~3]{Iv}. An explicit basis of $V$ will presumably have to use the structure of $V$.`
+21. *cancellation.*
+   - Old: `if this persists, a proof for $m\asymp n$ has to use cancellation in $\sum_kQ_{kj}U_k(t)$,`
+   - New: `if this persists, a proof with this basis for $m\asymp n$ has to use cancellation in $\sum_kQ_{kj}U_k(t)$,`
+22. *numerical evidence for m=n.*
+   - Old: `This is consistent with growth like $c\log n$; the data neither support nor refute a uniform bound.`
+   - New: `This is consistent with growth like $c\log n$; the data neither support nor refute a uniform bound for these bases.`
+23. *last paragraph.*
+   - Old: `This is evidence, not proof, that Problem~\ref{prob:two}, and even its version with the fixed weight $\one_{3I}$, has a positive answer, with bases whose supremum on $I$ is close to the barrier; it says nothing about $N\gg128$, and it does not suggest a construction. The open questions are therefore: Problem~\ref{prob:main} in general; the localized case of \cite{NOT}, $\xi_N-\xi_1\le C_\epsilon N^{1-\epsilon}$, beyond arithmetic progressions; separated sets with separation between $1$ and $\gamma_0$ in the normalisation $e^{i\xi x}$; and Problem~\ref{prob:two}, the case $m=n$ of two large clusters ($\min(n,m)\to\infty$), for which a positive answer to Problem~\ref{prob:flat} would suffice. There, for $D\ge1.56n$ it remains`
+   - New: `That bounded orthonormal bases in $L^2(3I)$ exist for two clusters is proved in \cite[Corollary~5]{Iv}. The table is evidence, not proof, for more, namely for bases whose supremum on $I$ is close to the barrier; it says nothing about $N\gg128$, and it does not suggest a construction. \emph{What stays open.} The first question is Problem~\ref{prob:main} for general sets, that is, whether the perturbed inner product can always be given by a weight; this includes separated sets with separation between $1$ and $\gamma_0$ in the normalisation $e^{i\xi x}$. The second one is to find explicit bases where only the existence is known, for instance for localized sets that are not progressions, $\xi_N-\xi_1\le C_\epsilon N^{1-\epsilon}$, and for two large clusters. In the case $m=n$ of Problem~\ref{prob:two}, for $D\ge1.56n$ it remains`
+24. *acknowledgment.* The sentence prescribed for new versions replaces the earlier one.
+25. *reference.*
+   - Old: `\bibitem[La]{La}`
+   - New: `\bibitem[Iv]{Iv} Curated by Paata Ivanisvili, \emph{Bounded orthonormal bases for exponential sums with arbitrary frequencies}, companion preprint, 2026. \bibitem[La]{La}`
+26. *preamble, line and page breaking only.*
+   - Old: `\begin{document}`
+   - New: `\emergencystretch=3em \raggedbottom \begin{document}`
+
+`\emergencystretch` and `\raggedbottom` remove the two overfull boxes of 2 pt and the underfull page of version 3.
+
+Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles nice -n 5 pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; 29 pages; only `main.tex` and `main.pdf` were copied here.
+md5: `main.tex` 2749e3437128f8776eb0e3e5b551539a, `main.pdf` 7c6cd540e6834179322d705d4739d9b1. Version 3, the audited text: `main.tex` 65bc3400fdda55a6ec4150aed4f8e71e, `main.pdf` ae906f60d5a5ea67629b70db9efb15ad.
+
+## Version 3.2 (02:27 PT, 22 December 2026): the main problem is solved, with the weight 1 on 3I
+
+Reason: Theorem U of `targets/flat-orthonormal-bases` (hostile audit and blind reconstruction: VALID; `AUDIT.md` there, 02:21 PT) gives for every finite multiset of frequencies a basis that is orthonormal in L²(3I) and bounded on I by an absolute constant. So Problem 1 of this paper has a positive answer with the weight 1 on 3I, and the sentences of version 3.1 that call it open for general sets are outdated. The companion paper [Iv] (`paper/bounded-onb-all-frequencies`) has this as its main theorem since revision 2; the numbers of its statements changed, so all citations of it are adapted. No theorem, lemma, proof, constant, table entry or script changed. Places of `main.tex` that differ from version 3.1:
+
+1. *version line.*
+   - Old: `\date{Version 3.1, 22 December 2026}`
+   - New: `\date{Version 3.2, 22 December 2026}`
+2. *abstract, end.*
+   - Old: `The question itself is answered in a companion paper, by a proof that does not give explicit bases: for every finite set of frequencies there is an inner product that lies between constant multiples of those of $L^2(I)$ and $L^2(3I)$ and has an orthonormal basis bounded on $I$ by an absolute constant, and for two clusters one can take the inner product of $L^2(3I)$. The existence of a density with this property for every finite set of frequencies is still open.`
+   - New: `The question itself is answered in a companion paper: for every finite set of frequencies there is a basis that is orthonormal in $L^2$ of the tripled interval, without any change of density, and bounded on $I$ by an absolute constant. The present paper gives explicit densities, bases and constants for special sets of frequencies.`
+3. *1.2, comment (d).*
+   - Old: `(d) \emph{State of the question.} If every inner product $\ip\cdot\cdot_*$ on $\cH(\Xi)$ with $C^{-1}\|v\|_{L^2(I)}^2\le\ip vv_*\le C\|v\|_{L^2(3I)}^2$ is admitted as a perturbation, then the question of \cite{NOT} has a positive answer for all finite multisets $\Xi$, with an absolute constant \cite[Theorem~1]{Iv}. For the weight $w=\one_{3I}$ the following is known \cite[Theorem~4]{Iv}. If $\Xi$ has $N$ points and lies in a union of $k$ intervals of total length at most $KN$, $K\ge1$, then $\cH(\Xi)$ has an orthonormal basis in $L^2(3I)$ that is bounded on $I$ by an absolute constant times $(Kk)^{1/2}$. For every $\Xi$ there is such a basis with the bound $C(1+\log^+(\ell/N))^{1/2}$, where $\ell$ is the length of the shortest interval that contains $\Xi$. So Problem~\ref{prob:main} has a positive answer for the localized case of \cite{NOT} and for two clusters of any sizes at any distance. For general $\Xi$ it is open. The proofs in \cite{Iv} give the existence of the bases, but no formulas and no explicit constants. The present paper is about special sets for which weights and bases can be written down.`
+   - New: `(d) \emph{State of the question.} Problem~\ref{prob:main} has a positive answer. By \cite[Corollary~2]{Iv} there is an absolute constant $C$ such that for every finite multiset $\Xi$ of real numbers $\cH(\Xi)$ has a basis that is orthonormal in $L^2(3I)$ and bounded by $C$ on $I$. So one can take the weight $w=\one_{3I}$ for all $\Xi$, and the Hilbert space need not be perturbed at all. The basis is obtained in \cite{Iv} from the eigenfunctions of a self-adjoint operator that differs from $-i\,d/dx$ by boundary terms, by means of the Carleson--Hunt theorem, and no value of the constant is given. The present paper is about special sets for which other weights lead to bases that can be written down and to explicit constants.`
+4. *1.3, after Theorem H.*
+   - Old: `By \cite[Corollary~5]{Iv} an absolute constant suffices for all $n$, $m$ and $D$, with the weight $\one_{3I}$ and a basis that is not explicit.`
+   - New: `By \cite[Corollary~2]{Iv} an absolute constant suffices for all $n$, $m$ and $D$, with the weight $\one_{3I}$.`
+5. *1.4, last paragraph.*
+   - Old: `The methods of this paper do not solve Problem~\ref{prob:main} beyond the sets in the theorems above. For its present state see comment~(d) in Section~\ref{subsec:formulation}.`
+   - New: `The methods of this paper do not solve Problem~\ref{prob:main} beyond the sets in the theorems above. It is solved in \cite{Iv}; see comment~(d) in Section~\ref{subsec:formulation}.`
+6. *Remark 8.1, end.*
+   - Old: `Hence the fixed-weight version of Problem~\ref{prob:main} with $w_0=\one_{3I}$ has a positive answer if every $\cH(\Xi)$ has an orthonormal basis in $L^2(3I)$ that is \emph{flat} on $I$, i.e.\ bounded by a constant multiple of the barrier $\lambda_{\one_{3I}}(\Xi)$ (the converse would need $\inf_\Xi\lambda_{\one_{3I}}(\Xi)>0$, which we do not prove); the inequality \eqref{eq:BE} bounds the barrier by $1$, and what one needs in addition is flatness.`
+   - New: `We call a basis \emph{flat} on $I$ if it is bounded on $I$ by a constant multiple of the barrier. By \cite[Corollary~2]{Iv} every $\cH(\Xi)$ has an orthonormal basis in $L^2(3I)$ that is bounded on $I$ by an absolute constant; so it is flat if $\lambda_{\one_{3I}}(\Xi)$ is bounded from below. We do not know whether $\inf_\Xi\lambda_{\one_{3I}}(\Xi)>0$.`
+7. *after Problem 2.*
+   - Old: `The answer is yes. By \cite[Corollary~5]{Iv} there is an absolute constant $C$ such that $\cP_{n-1}\oplus e_D\cP_{m-1}$ has, for all $n,m\ge1$ and $D\ne0$, an orthonormal basis in $L^2(3I)$ that is bounded by $C$ on $I$. The proof does not give a formula for the basis.`
+   - New: `The answer is yes. By \cite[Corollary~2]{Iv} there is an absolute constant $C$ such that $\cP_{n-1}\oplus e_D\cP_{m-1}$ has, for all $n,m\ge1$ and $D\ne0$, an orthonormal basis in $L^2(3I)$ that is bounded by $C$ on $I$. The proof does not give a formula for the basis.`
+8. *after Problem 3.*
+   - Old: `gives the existence of bounded orthonormal bases \cite[Theorem~3]{Iv}.`
+   - New: `gives the existence of bounded orthonormal bases \cite[Theorem~5]{Iv}.`
+9. *after Table 1.*
+   - Old: `That bounded orthonormal bases in $L^2(3I)$ exist for two clusters is proved in \cite[Corollary~5]{Iv}.`
+   - New: `That bounded orthonormal bases in $L^2(3I)$ exist for all sets of frequencies is proved in \cite[Corollary~2]{Iv}.`
+10. *What stays open.*
+   - Old: `\emph{What stays open.} The first question is Problem~\ref{prob:main} for general sets, that is, whether the perturbed inner product can always be given by a weight; this includes separated sets with separation between $1$ and $\gamma_0$ in the normalisation $e^{i\xi x}$. The second one is to find explicit bases where only the existence is known, for instance for localized sets that are not progressions, $\xi_N-\xi_1\le C_\epsilon N^{1-\epsilon}$, and for two large clusters.`
+   - New: `\emph{What stays open.} Problem~\ref{prob:main} is solved in \cite{Iv}. What we do not know are bases in closed form and good constants beyond the sets treated here, for instance for localized sets that are not progressions, $\xi_N-\xi_1\le C_\epsilon N^{1-\epsilon}$, for separated sets with separation between $1$ and $\gamma_0$ in the normalisation $e^{i\xi x}$, and for two large clusters.`
+
+Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles nice -n 5 pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; 29 pages; only `main.tex` and `main.pdf` were copied here.
+md5: `main.tex` 9d84e17c5ebfac74cafae88315ecc5cc, `main.pdf` 4658a7c998825baa1255fdbe145d322a. Version 3.1: `main.tex` 2749e3437128f8776eb0e3e5b551539a. Version 3, the audited text: `main.tex` 65bc3400fdda55a6ec4150aed4f8e71e.

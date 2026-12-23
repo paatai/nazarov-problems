@@ -1,0 +1,21 @@
+Curated by Paata Ivanisvili
+one correction, max|E|/a^2 before -> after (a=0.01); last column: wrong sign on purpose
+  N=4 p=1: 1.3e-04 -> 9.1e-07   1.3e-05 -> 9.0e-09   1.3e-06 -> 8.9e-11   |  1.3e-06 -> 2.6e-06
+  N=6 p=1: 1.3e-04 -> 1.7e-06   1.3e-05 -> 1.7e-08   1.3e-06 -> 1.7e-10   |  1.3e-06 -> 2.6e-06
+  N=8 p=3: 1.3e-04 -> 2.7e-07   1.3e-05 -> 2.7e-09   1.3e-06 -> 2.7e-11   |  1.3e-06 -> 2.6e-06
+N=4 p=1 a0=0.01 with corrections     max|E_r|/a_r^2: 6.4e-08  2.7e-06  2.4e-06  6.5e-07  8.0e-08  4.5e-09  1.5e-10  2.0e-10  8.0e-10
+      mean of E_r/a_r^2: 7e-16  1e-14  -4e-14  -8e-15  -8e-13  1e-12  -2e-12  5e-12  -2e-10    a_r/W_r: 0.01 0.03 0.03 0.03 0.02 0.01 0.01 0.01 0.00
+N=4 p=1 a0=0.01 without corrections  max|E_r|/a_r^2: 6.4e-08  2.4e-06  9.0e-06  3.6e-05  1.4e-04  5.7e-04  2.3e-03  orbits not ordered in stage 7
+N=4 p=1 a0=0.02 with corrections     max|E_r|/a_r^2: 1.2e-05  1.8e-04  1.5e-04  5.4e-05  7.8e-06  7.5e-07  3.7e-08  9.8e-10  1.8e-10
+      mean of E_r/a_r^2: 7e-16  4e-15  2e-14  -4e-15  1e-13  -2e-13  4e-12  1e-11  5e-11    a_r/W_r: 0.03 0.05 0.06 0.05 0.04 0.03 0.02 0.01 0.01
+N=4 p=1 a0=0.02 without corrections  max|E_r|/a_r^2: 1.2e-05  2.1e-04  9.9e-04  4.0e-03  orbits not ordered in stage 4
+N=6 p=1 a0=0.01 with corrections     max|E_r|/a_r^2: 3.6e-08  1.5e-06  1.4e-06  3.7e-07  4.6e-08  2.6e-09  1.3e-10  2.7e-10  8.0e-10
+      mean of E_r/a_r^2: -6e-15  -5e-16  3e-14  -3e-13  -3e-13  6e-12  -2e-11  3e-11  1e-11    a_r/W_r: 0.01 0.03 0.03 0.03 0.02 0.01 0.01 0.01 0.00
+N=6 p=1 a0=0.01 without corrections  max|E_r|/a_r^2: 3.6e-08  1.4e-06  5.0e-06  2.0e-05  8.0e-05  3.2e-04  1.3e-03  orbits not ordered in stage 7
+N=8 p=3 a0=0.01 with corrections     max|E_r|/a_r^2: 1.7e-07  6.7e-06  6.0e-06  1.6e-06  1.9e-07  1.1e-08  2.7e-10  5.3e-11  2.1e-10
+      mean of E_r/a_r^2: 2e-15  6e-15  -7e-15  -2e-13  2e-13  -3e-12  7e-12  -6e-12  4e-11    a_r/W_r: 0.01 0.03 0.03 0.03 0.02 0.01 0.01 0.01 0.00
+N=8 p=3 a0=0.01 without corrections  max|E_r|/a_r^2: 1.7e-07  7.0e-06  2.8e-05  1.1e-04  4.5e-04  1.8e-03  orbits not ordered in stage 6
+
+real	7m17.848s
+user	1m0.288s
+sys	0m0.440s

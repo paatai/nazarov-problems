@@ -7,6 +7,7 @@
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
+\newtheorem*{theorem*}{Theorem}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -25,15 +26,14 @@
 \noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: lacunary spectra and quantitative uniqueness on the circle).\\
 \textbf{Source:} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717; no arXiv version \cite{N93}. Chapter~3, \S3.4 (``The Zygmund theorem on the unit circle''), remark after Theorem~3.6 and Corollary~3.7.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result: the weak and strong forms are
-equivalent; a bound depending only on $R$ and $\mu(E)$ holds when $\Lambda$ lies in $J$ translates of one set $\Gamma$ with
-$R(\Gamma)\le R$, uniformly in the translations (in particular for $\Lambda_2\subset\Lambda_1+r$, uniformly in $r$), for anchored unions,
-including any two lacunary sequences, and, for every union, when $E$ is a union of at most $k$ arcs; the question is equivalent to a uniform
-bound on the number of large singular values of the cross compression, and to the boundedness in $k$ of the optimal constants for unions
-of $k$ arcs; second pass: the test case of Section~9 is equivalent to the general case of one Sidon set and one set with $R\le2$, and uniform
-constants hold for sets $E=\{D_1x\in F_1\}\cap\{D_2x\in H\}$ with $F_1$ a union of arcs and $H$ arbitrary when $D_1\mid D_2\ge2\operatorname{diam}\Lambda$; the
-question itself remains open; paper final, version~2 with the second pass (passed two independent paper audits) --- see the section \emph{Our progress}
-below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: for two spectra the answer is yes for all sets $E$
+with $\mu(E)>1/2$. More generally, if $\Lambda$ lies in a union of $J$ spectra $\Gamma_j$ with $R(\Gamma_j)\le R$, then $C(E,\Lambda)$ is bounded by a
+function of $J$, $R$ and $\mu(E)$ for all $E$ with $\mu(E)>1-1/J$. The case $\mu(E)\le1/2$ of the question is open. For all sets $E$ of positive
+measure such a bound is proved if $\Lambda$ lies in $J$ translates of one spectrum, uniformly in the translations; for anchored unions, including any
+two lacunary sequences; for sets of integers that have boundedly many nonzero digits, of bounded size, with respect to a sequence of integers that grows fast
+enough, without any condition on $R(\Lambda)$; and, for every union, if $E$ is a union of at most $k$ arcs. The weak and the strong form of the question are
+equivalent.
+See the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -54,21 +54,148 @@ Let $R\ge1$ and $\Lambda=\Lambda_1\cup\Lambda_2\subset\Z$ with $R(\Lambda_1),R(\
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
-\item \textbf{One Zygmund spectrum.} Zygmund's theorem \cite{Zyg}: if $R(\Lambda)<\infty$ then $C(E,\Lambda)<\infty$ for every $E$ of positive measure. Nazarov's quantitative version \cite[Theorem~3.6]{N93}: $C(E,\Lambda)\le\exp\{B(\varepsilon,R(\Lambda))/\mu(E)^{2+\varepsilon}\}$ for every $\varepsilon>0$. Better bounds under additional hypotheses (Hadamard gaps; difference set $D\Lambda$ a $\Lambda(p)$-set) are in Nazarov's unpublished 1995 preprint \cite{N95} and in Sartori \cite{Sar} (Theorem~4.3 and Appendix~A of arXiv v3); all of them assume $R(\Lambda)<\infty$.
+\item \textbf{One Zygmund spectrum.} Zygmund's theorem \cite{Zyg}: if $R(\Lambda)<\infty$ then $C(E,\Lambda)<\infty$ for every $E$ of positive measure. Nazarov's quantitative version \cite[Theorem~3.6]{N93}: $C(E,\Lambda)\le\exp\{B(\varepsilon,R(\Lambda))/\mu(E)^{2+\varepsilon}\}$ for every $\varepsilon>0$ (the $\varepsilon$ can be dropped, see problem N133). Better bounds under additional hypotheses (Hadamard gaps; difference set $D\Lambda$ a $\Lambda(p)$-set) are in Nazarov's unpublished 1995 preprint \cite{N95} and in Sartori \cite{Sar} (Theorem~4.3 and Appendix~A of arXiv v3); all of them assume $R(\Lambda)<\infty$.
 \item \textbf{Qualitative finiteness for the union.} Expanding $|f|^2$ shows $\|f\|_4^4\le(1+R)\|f\|_2^4$ when $\operatorname{spec}f\subset\Lambda_i$, so $\Lambda_1\cup\Lambda_2$ is a $\Lambda(4)$-set with constant depending only on $R$. By H\"older's inequality $\int_E|f|^2\le\mu(E)^{1/2}\|f\|_4^2$, so Mikheev's theorem \cite{Mik} (as quoted in \cite[\S3.4]{N93}) gives $C(E,\Lambda)<\infty$ for every $E$ with $\mu(E)>0$, without any bound in terms of $\mu(E)$.
-\item \textbf{Why the known proofs fail.} The union need not satisfy (3.1): for $\Lambda_2=\Lambda_1+1$ the difference $1$ has infinitely many representations (remark in the project's openness check). The cross differences $\Lambda_1-\Lambda_2$ can have unbounded multiplicity, which breaks the argument based on $|f|^2$ used in \cite{N93,N95,Sar}.
+\item \textbf{Sums of few terms of a lacunary sequence, for fixed $E$.} Let $\Lambda$ be the set of all sums $\pm N_{j_1}\pm\dots\pm N_{j_d}$ with $j_1>\dots>j_d$, where $N_{j+1}\ge3N_j$ for all $j$. Then $C(E,\Lambda)<\infty$ for every $E$ with $\mu(E)>0$: Bonami \cite[Chapter~IV, Theorem~5]{Bon}, who writes that this chapter owes much to Y.~Meyer. The constant depends on $E$ itself, not only on $\mu(E)$.
+\item \textbf{Why the known proofs fail.} The union need not satisfy (3.1): for $\Lambda_2=\Lambda_1+1$ with $\Lambda_1$ infinite the difference $1$ has infinitely many representations. The cross differences $\Lambda_1-\Lambda_2$ can have unbounded multiplicity, which breaks the argument based on $|f|^2$ used in \cite{N93,N95,Sar}.
 \item \textbf{Relation to other problems.} The question is the simplest test case of the ``quantitative Mikheev'' direction of N127 (Kislyakov-type conjecture), since $\Lambda$ is a $\Lambda(4)$-set.
-\item \textbf{Most recent confirmation of openness.} No later work on unions of Zygmund spectra was found; the latest related result, Sartori (Comm.\ Math.\ Phys.\ 2023) \cite{Sar}, again assumes $R(\Lambda)<\infty$ (openness check of 6 December 2026). Neither the strong nor the weak form is known.
+\item \textbf{Sets of measure close to $1$.} The estimate of $\|f\|_4$ gives $C(E,\Lambda)\le2$ for $\mu(E)\ge1-\frac1{16(1+R)}$. As far as we know this was the only bound of the required kind for general unions; the range shrinks as $R$ grows.
+\item \textbf{A thickened spectrum on the line.} Kovrizhkin \cite[Theorem~2]{Kov}: if $E\subset\R$ is $1$-periodic, $|E\cap[0,1]|=\gamma>0$, and $\hat f$ is supported in $\bigcup_{n\in\Gamma}[n-\frac12,n+\frac12]$ with $\Gamma\subset\Z$, then $\|f\|_{L^2(\R)}^2\le C\int_E|f|^2$ with $C$ depending only on $\gamma$ and $R(\Gamma)$. This is one spectrum with (3.1), thickened, and the proof reduces the statement to Nazarov's theorem.
+\item \textbf{Most recent confirmation of openness.} No later work on unions of Zygmund spectra was found (searches up to 22 December 2026). The latest related results assume more: Sartori \cite{Sar} (2023) again needs $R(\Lambda)<\infty$, and Saucedo and Tikhonov \cite[Theorem~1.4]{ST} (2026), who prove a Logvinenko--Sereda theorem on $\R$ for functions with spectrum in $\bigcup_k[\lambda_k,\lambda_k+1]$, $\lambda_k>0$, impose a condition on the differences $\lambda_k-\lambda_l$ that is stronger than Zygmund's. In the literature neither form of the question is answered. The section \emph{Our progress} settles both for $\mu(E)>1/2$; for $\mu(E)\le1/2$ neither form is known.
 \end{itemize}
 
 \section{Our progress}
-verified (passed hostile audit and blind reconstruction) --- partial result.
+verified (passed hostile audit and blind reconstruction) --- partial result. The question is settled for sets of measure larger than $1/2$ and
+remains open, in both forms, for sets of measure at most $1/2$.
 
+Notation: $L^2_\Lambda=\{f\in L^2(\mathbb T):\operatorname{spec}f\subset\Lambda\}$, $\|\cdot\|$ is the norm of $L^2(\mathbb T)$, and
+$E-t=\{x:x+t\in E\}$.
+
+\subsection*{Sets of measure larger than $1/2$}
+\begin{theorem*}
+For all $J,R\in\N$ there is a non-increasing function $M_{R,J}\colon(1-\frac1J,1]\to[1,\infty)$ such that $C(E,\Lambda)\le M_{R,J}(\mu(E))$ whenever
+$\Lambda\subset\Gamma_1\cup\dots\cup\Gamma_J\subset\Z$, $R(\Gamma_j)\le R$ for all $j$, and $\mu(E)>1-\frac1J$.
+\end{theorem*}
+For $J=2$: for all $\Lambda_1,\Lambda_2$ with $R(\Lambda_i)\le R$ and all $E$ with $\mu(E)>1/2$, the constant $C(E,\Lambda_1\cup\Lambda_2)$ is bounded by
+a function of $R$ and $\mu(E)$. So what remains of Nazarov's question is exactly the case $\mu(E)\le1/2$. For $J=1$ the theorem is a qualitative form of
+\cite[Theorem~3.6]{N93}.
+
+\emph{Small-ball form.} Equivalently, for $0<\varepsilon<\frac1J$ there is $\delta=\delta(J,R,\varepsilon)>0$ such that
+$\mu\{|f|<\delta\|f\|\}<1-\frac1J+\varepsilon$ for all these $\Lambda$ and all $f\in L^2_\Lambda$; for $J=2$ the right-hand side is
+$\frac12+\varepsilon$. Indeed, if the set $\{|f|<\delta\|f\|\}$ has measure at least $m=1-\frac1J+\varepsilon$ and $\delta=(2M_{R,J}(m))^{-1/2}$, then
+the theorem gives $\|f\|^2\le M_{R,J}(m)\,\delta^2\|f\|^2=\frac12\|f\|^2$, so $f=0$ and the set is empty, a contradiction. Conversely, let $\mu(E)>1-\frac1J$ and
+$\varepsilon=\frac12(\mu(E)-1+\frac1J)$. Then $|f|\ge\delta\|f\|$ on a part of $E$ of measure at least $\varepsilon$, so
+$\int_E|f|^2\ge\varepsilon\delta^2\|f\|^2$.
+
+\begin{proof}
+Let $1-\frac1J<m<1$. We look for a bound for all $E$ with $\mu(E)\ge m$; for $\mu(E)=1$ we have $C(E,\Lambda)=1$. Put
+\[
+m'=\tfrac12\bigl(m+1-\tfrac1J\bigr),\qquad\eta=\tfrac12\bigl(m'-1+\tfrac1J\bigr)>0,\qquad c_0=J\eta=1-J(1-m'+\eta),\qquad
+N=\Bigl\lfloor\frac{JR}{4\eta^2}\Bigr\rfloor\ge1 .
+\]
+Choose $\kappa\in(0,1)$ with $J(\kappa+\sqrt{R\kappa})\le\frac12$, and let $c=\min\{(m-m')/N,\,m'\kappa\}>0$.
+
+We write $\Lambda$ as a disjoint union of sets $\Lambda_j\subset\Gamma_j$, $1\le j\le J$. For $f\in L^2_\Lambda$ let $f_j$ be the part of $f$ with
+spectrum in $\Lambda_j$; then $f=\sum_jf_j$ and $\|f\|^2=\sum_j\|f_j\|^2$. For a measurable set $S\subset\mathbb T$ let $A_j(S)$ be the compression to
+$L^2_{\Lambda_j}$ of the multiplication by $\chi_S-\mu(S)$. In the basis of exponentials its matrix is $0$ on the diagonal and
+$\widehat{\chi_S}(\lambda'-\lambda)$ off the diagonal, so Parseval's formula gives, as in \cite{N93},
+\begin{equation}\label{eq:hs}
+\|A_j(S)\|_{\mathrm{HS}}^2\le R\sum_{r\ne0}|\widehat{\chi_S}(r)|^2=R\,\mu(S)(1-\mu(S)).
+\end{equation}
+By the Cauchy--Schwarz inequality $|f|^2\le J\sum_j|f_j|^2$, hence
+\begin{equation}\label{eq:cs}
+\int_S|f|^2d\mu\le J\sum_{j=1}^J\int_S|f_j|^2d\mu=J\Bigl(\mu(S)\|f\|^2+\sum_{j=1}^J\langle A_j(S)f_j,f_j\rangle\Bigr)\qquad(f\in L^2_\Lambda).
+\end{equation}
+
+\emph{Step 1: very large sets.} If $\mu(E)\ge1-\kappa$, then $\int_E|f|^2\ge\frac12\|f\|^2$ for $f\in L^2_\Lambda$. This is \eqref{eq:cs} with
+$S=\mathbb T\setminus E$, since $\|A_j(S)\|\le\sqrt{R\kappa}$ by \eqref{eq:hs}.
+
+\emph{Step 2: few exceptional directions.} If $\mu(E')\ge m'$, then there is a subspace $W\subset L^2_\Lambda$ with $\dim W\le N$ such that
+$\int_{E'}|f|^2\ge c_0\|f-P_Wf\|^2$ for all $f\in L^2_\Lambda$, where $P_W$ is the orthogonal projection onto $W$.
+
+Let $S=\mathbb T\setminus E'$. By \eqref{eq:hs}, $A_j(S)$ has at most $R/(4\eta^2)$ eigenvalues larger than $\eta$, counted with multiplicity. Let $V$ be the span of the corresponding
+eigenvectors for all $j$, so that $\dim V\le N$. If $g\in L^2_\Lambda$ is orthogonal to $V$, then $\langle A_j(S)g_j,g_j\rangle\le\eta\|g_j\|^2$ for all $j$,
+and \eqref{eq:cs} gives $\int_S|g|^2\le J(1-m'+\eta)\|g\|^2=(1-c_0)\|g\|^2$, that is, $\int_{E'}|g|^2\ge c_0\|g\|^2$. Let $T$ be the compression to
+$L^2_\Lambda$ of the multiplication by $\chi_{E'}$, and $W$ its spectral subspace for the interval $[0,c_0)$. We have $\langle Tg,g\rangle<c_0\|g\|^2$ for
+$0\ne g\in W$, so no such $g$ is orthogonal to $V$, and therefore $\dim W\le\dim V\le N$. Since $T$ commutes with $P_W$ and $T\ge c_0$ on the orthogonal
+complement of $W$ in $L^2_\Lambda$, we get $\int_{E'}|f|^2=\langle Tf,f\rangle\ge c_0\|f-P_Wf\|^2$.
+
+\emph{Step 3: choice of shifts.} Let $m\le\mu(E)\le1-\kappa$. There are $t_0=0$ and $t_1,\dots,t_N\in\mathbb T$ such that the sets
+$E_k=\bigcap_{i=0}^{k-1}(E-t_i)$ satisfy
+\begin{equation}\label{eq:shifts}
+\mu(E_k\setminus(E-t_k))=c\quad(1\le k\le N),\qquad\mu(E_k)=\mu(E)-(k-1)c\ge m'\quad(1\le k\le N+1).
+\end{equation}
+Indeed, if $t_0,\dots,t_{k-1}$ are found, then $g(t)=\mu(E_k\setminus(E-t))$ is a continuous function on $\mathbb T$ with $g(0)=0$ and, by Fubini's theorem,
+$\int_{\mathbb T}g\,d\mu=\mu(E_k)(1-\mu(E))\ge m'\kappa\ge c$. By the intermediate value theorem $g(t_k)=c$ for some $t_k$, and then $\mu(E_{k+1})=\mu(E_k)-c$.
+
+\emph{Step 4: enlargement of $E$.} There is a number $C_1\ge1$ that depends only on $N$ and $c_0$ such that the following holds. Let
+$m\le\mu(E)\le1-\kappa$, $f\in L^2_\Lambda$, $\|f\|=1$ and $\int_E|f|^2\le\theta$ with $0<\theta\le1$. Then there is a set $\widetilde E\supset E$ with
+$\mu(\widetilde E)=\mu(E)+c$ and $\int_{\widetilde E}|f|^2\le C_1\theta^{1/(N+1)}$.
+
+We take the shifts of Step~3 and put $f_i(x)=f(x+t_i)$. Then $f_i\in L^2_\Lambda$, $\|f_i\|=1$ and $\int_{E-t_i}|f_i|^2\le\theta$. For $1\le k\le N$ the set
+$\widetilde E=E\cup(E_k+t_k)$ has measure $\mu(E)+c$ by \eqref{eq:shifts}, and $\int_{E_k+t_k}|f|^2=\int_{E_k}|f_k|^2$. So we have to find $k$ such that
+$f_k$ is small on $E_k$. Let $\rho=\theta^{1/(2(N+1))}$; below, $C$ stands for numbers that depend only on $N$ and $c_0$. We may assume that $\rho$ is smaller
+than such a number, since otherwise $\int_{\widetilde E}|f|^2\le1\le C_1\rho^2=C_1\theta^{1/(N+1)}$ for every $k$.
+
+The set $E_{N+1}$ is contained in $E-t_i$ for $0\le i\le N$. So by Step~2 with $E'=E_{N+1}$ we have $\|f_i-P_Wf_i\|\le(\theta/c_0)^{1/2}$ with one space $W$ of
+dimension at most $N$. The $N+1$ vectors $P_Wf_i$ are linearly dependent. Hence there is $a\in\C^{N+1}$ with $\sum_i|a_i|^2=1$ and
+$\|\sum_ia_if_i\|\le C\theta^{1/2}=C\rho^{N+1}$. Let $k$ be the largest index with $|a_k|\ge(N+1)^{-1/2}\rho^k$; it exists because $\sum_i|a_i|^2=1$ and
+$\rho<1$. For $i>k$ we have $|a_i|\le\rho^{i-k}|a_k|$. With $b_i=a_i/a_k$ we obtain
+\[
+f_k=-\sum_{i<k}b_if_i+h,\qquad|b_i|\le C\rho^{-N},\qquad\|h\|\le C\rho ,
+\]
+where $h$ consists of the terms with $i>k$, whose norm is at most $\sum_{i>k}\rho^{i-k}$, and of $a_k^{-1}\sum_ia_if_i$, whose norm is at most
+$C\rho^{N+1-k}$.
+If $k=0$, then $1=\|f_0\|\le C\rho$, which is impossible for small $\rho$. So $k\ge1$. For $i<k$ we have $E_k\subset E-t_i$, so the norm of $f_i$ in $L^2(E_k)$
+is at most $\theta^{1/2}=\rho^{N+1}$. Hence the norm of $f_k$ in $L^2(E_k)$ is at most $C\rho^{-N}\rho^{N+1}+C\rho\le C\rho$, and
+$\int_{\widetilde E}|f|^2\le\theta+C\rho^2\le C_1\theta^{1/(N+1)}$.
+
+\emph{Step 5: conclusion.} Let $\mu(E)\ge m$, $f\in L^2_\Lambda$, $\|f\|=1$ and $\int_E|f|^2\le\theta$ with $0<\theta\le1$. We apply Step~4 to $E$, then to
+$\widetilde E$, and so on, as long as the measure of the set is at most $1-\kappa$. After at most $\lceil1/c\rceil$ applications we have a set of measure larger
+than $1-\kappa$ on which the integral of $|f|^2$ is at most $\Psi(\theta)$, where $\Psi$ is the $\lceil1/c\rceil$-fold iterate of
+$\theta\mapsto\min\{1,C_1\theta^{1/(N+1)}\}$, a non-decreasing map of $(0,1]$ with values $\ge\theta$. By Step~1, $\Psi(\theta)\ge\frac12$. Now $\Psi$ depends only on $J$, $R$ and $m$, and $\Psi(\theta)\to0$ as
+$\theta\to0$. So $\theta\ge\theta_*$ for some $\theta_*=\theta_*(J,R,m)>0$, and therefore $\int_E|f|^2\ge\theta_*$. This is the theorem with
+$M_{R,J}(m)=\sup\{C(E,\Lambda)\}\le1/\theta_*$, where the supremum is over all $\Lambda$ as in the theorem and all $E$ with $\mu(E)\ge m$.
+\end{proof}
+
+\emph{The threshold.} The condition $\mu(E)>1-\frac1J$ is used only in Step~2. An argument that works on every compact abelian group cannot give Step~2 for
+sets of measure $1-\frac1J$: on $\mathbb T\times\Z/J$ Step~2 holds with the same proof for sets of measure larger than $1-\frac1J$ and spectra in the dual group
+$\Z\times\Z/J$. But for an infinite set
+$\Gamma\subset\Z$ with $R(\Gamma)\le R$ the $J$ spectra $\Gamma\times\{j\}$ satisfy the same hypothesis, and the functions $g(x)\mathbf 1_{\{p=0\}}$ of
+$(x,p)\in\mathbb T\times\Z/J$, $g\in L^2_\Gamma$, have their spectrum in the union of these sets and vanish on a set of measure $1-\frac1J$. So an extension of
+Step~2 to sets of measure at most $1-\frac1J$ needs a property of $\Z$ that $\Z\times\Z/J$ does not have, for example that $\Z$ is torsion free. This is not
+evidence for a negative answer.
+
+\emph{Credit.} The scheme (few exceptional directions, linear combinations of shifts, growth of the set $E$ in small steps) and the count \eqref{eq:hs} are
+those of Nazarov's proof of \cite[Theorem~3.6]{N93}. The passage from the pieces to the sum is standard: the bound
+$\int_S|g|^2\le J(1-m'+\eta)\|g\|^2$ in Step~2 is a case of the inequality $\|A\|\le\sum_j\|A_{jj}\|$ for positive semidefinite block operators
+(\cite[p.~217, Problem~22]{HJ}, \cite[(5)]{Aud}). A criterion of the same kind for the union of two $\Lambda(2)$-sets is in
+\cite[Section~1, Remark~5]{Fou}. As far as we can tell, the theorem is new for $J\ge2$. A second proof, found independently, uses Nazarov's expansion step
+\cite[Corollary~3.5$'$]{N93} in place of Steps~3 and~4 and gives a smaller bound: its logarithm is at most a power of $JR/(\mu(E)-1+\frac1J)$, up to an
+absolute factor. Both bounds tend to infinity as $\mu(E)$ decreases to $1-\frac1J$; for $J\ge2$ we do not know how the best bound behaves there.
+
+\subsection*{A cube model}
+Let $n\ge2$, $0<\kappa\le1$, and let $\Lambda_1,\Lambda_2\subset\{0,\dots,n-1\}^r$ with $R(\Lambda_1),R(\Lambda_2)\le R$ (differences in $\Z^r$). Suppose that any
+two distinct points of $\Lambda_1\cup\Lambda_2$ differ in at least $\kappa r$ coordinates. Then, with respect to the Haar probability measure $\P$ on
+$\mathbb T^r$, every $f=\sum_kc_kz^k$ with spectrum in $\Lambda_1\cup\Lambda_2$ and $\|f\|_2=1$ satisfies
+\[
+\P(|f|\le\varepsilon)\le32(1+R)\,\varepsilon^\gamma\quad(0<\varepsilon\le1),\qquad\gamma=\frac{\kappa}{4(n-1)\log3}.
+\]
+This follows from item (6b) of problem N127, where the right-hand side is $8\lambda_4^4\varepsilon^\gamma$ with the best constant $\lambda_4$ in
+$\|f\|_4\le\lambda_4\|f\|_2$; here $\lambda_4^4\le4(1+R)$, because $\|g\|_4^4\le(1+R)\|g\|_2^4$ if $g$ has its spectrum in one of the
+sets $\Lambda_i$. So for fixed $n$, $R$ and $p>0$, unions in this model whose constants on sets $E$ with $\P(E)\ge p$ are
+arbitrarily large must contain pairs of distinct points with arbitrarily small relative Hamming distance.
+
+There is a second necessary condition. For all $n,d\in\N$ and $p>0$ the small-ball estimate (xii) below, applied to $f$ times a monomial, gives a number
+$c_0(n,d,p)>0$ such that $\int_E|f|^2\,d\P\ge c_0(n,d,p)\|f\|_2^2$ for all $r$, all measurable $E\subset\mathbb T^r$ with $\P(E)\ge p$, and all $f$ whose frequencies
+belong to $\{0,\dots,n-1\}^r$ and differ from one point of this cube in at most $d$ coordinates; no condition on $R$ is needed. So for fixed $n$ and $p$, a family of
+unions in this model whose constants on sets $E$ with $\P(E)\ge p$ are unbounded is not contained in Hamming balls of bounded radius.
+
+\subsection*{All sets of positive measure: special unions, special sets, reformulations}
 \begin{quote}
-\textbf{Partial result; the question remains open in both forms.} Let $L^2_\Lambda=\{f\in L^2(\mathbb T):\operatorname{spec}f\subset\Lambda\}$.
 For $R\in\N$ let $\mathcal Z_R=\{\Lambda\subset\Z:R(\Lambda)\le R\}$, $\mathcal U_R=\{\Lambda_1\cup\Lambda_2:\Lambda_1,\Lambda_2\in\mathcal Z_R\}$
 and $\Phi_R(m)=\sup\{C(E,\Lambda):\Lambda\in\mathcal U_R,\ \mu(E)\ge m\}$; the strong form asks whether $\Phi_R(m)<\infty$ for all $R$ and
-all $m\in(0,1]$.
+all $m\in(0,1]$. By the theorem above this is true for $m>\frac12$. The numbers of theorems refer to the paper quoted at the end of this section.
 \begin{itemize}
 \item[(i)] \emph{The two forms are equivalent} (Theorem~1.1 of the paper). If $\Phi_R(m_0)=\infty$ for some $m_0\in(0,1)$, then there is a
 single pair $\Lambda_1,\Lambda_2\in\mathcal Z_R$ with $\sup\{C(E,\Lambda_1\cup\Lambda_2):\mu(E)=m_0\}=\infty$.
@@ -93,31 +220,137 @@ $P_{\Lambda_2}\chi_E|_{L^2_{\Lambda_1}}$ has at most $N_R(m)$ singular values in
 also equivalent to the condition that, for every $m$, the optimal constants for sets $E$ that are unions of at most $k$ arcs with $\mu(E)\ge m$
 stay bounded as $k\to\infty$; for $\Lambda$ in an interval of length $N$ the extremal sets are unions of at most $N$ arcs.
 \end{itemize}
-
-\noindent\emph{Open:} the question itself, in both forms. By (vii), the following case (Section~9 of the paper) is already the whole case of one Sidon set and one set with $R\le2$: $\Lambda_1=A$ a finite
-Sidon set and $\Lambda_2=\{a+i(a):a\in A\}$ a displaced copy with $R(\Lambda_2)\le2$, where the displacement $i$ takes unboundedly many values.
-Small numerical experiments in this family do not point to a counterexample; they are evidence only.
 \end{quote}
 Mechanism: Nazarov's proof of \cite[Theorem~3.6]{N93} has two parts. A Hilbert--Schmidt estimate, the only place where (3.1) is used, gives
 $\int_E|f|^2\,d\mu\ge\frac12\mu(E)\|f\|^2$ for $f$ outside a subspace of dimension at most $4R(\Lambda)/\mu(E)$, and a local estimate for
-functions whose translates are nearly linearly dependent \cite[Corollary~3.5$'$]{N93} then enlarges $E$ step by step. The results keep the
+functions whose translates are nearly linearly dependent \cite[Corollary~3.5$'$]{N93} then enlarges $E$ step by step. Items (ii)--(iv) keep the
 second part and replace the first by an estimate of the same kind for unions. In (ii) and (iii) the spectrum is split into bounded clusters,
 each cluster is estimated by Nazarov's form of Tur\'an's lemma \cite[Theorem~1.4]{N93}, whose constant does not depend on the frequencies, and
 the interaction between clusters by a Hilbert--Schmidt norm; in (iv) the expansion is run inside the class of sets with at most $k$ arcs.
 Item (i) glues finite near-extremal configurations along a sparse sequence of dilations, and (v) is a quantitative form of Zygmund's argument
 for finite unions of lacunary sequences (smoothing of $\chi_E$ and removal of finitely many frequencies).
 
-\emph{Second pass.} (vii) \emph{Reduction} (Lemma D): the test case below is equivalent to the uniform inequality for all unions of one Sidon set and one set with $R\le2$ (pad with far-away, geometrically spaced points); with $R(B)\le1$ it is equivalent to the case of two Sidon sets. (viii) \emph{Arbitrary texture below the scale of $\Lambda$} (Proposition F): if $F_1$ is a union of $k_1$ arcs, $H$ is any measurable set, $D_1\mid D_2$ and $D_2\ge2\operatorname{diam}\Lambda$, then $C(E,\Lambda_1\cup\Lambda_2)$ is bounded in terms of $k_1$, $R$ and $\mu(E)$ for $E=\{D_1x\in F_1\}\cap\{D_2x\in H\}$; such sets need not have bounded arc complexity. (ix) \emph{The constants are small} (computer-assisted): unions in the test case contain arithmetic progressions of at most $9$ terms, and the best constant at $\mu(E)=\frac14$ is at most $2.2\cdot10^{-15}$. All three are new as far as we can tell; (viii) is elementary.
+\emph{Further results.} Here a \emph{Sidon set} is a set $A\subset\Z$ with $R(A)\le1$ (a $B_2$-set). In the \emph{test case} of Section~9 of the paper
+$\Lambda_1=A$ is a finite Sidon set, and $\Lambda_2=\{a+i(a):a\in A\}$ is a displaced copy with $R(\Lambda_2)\le2$; the values $i(a)\in\N$ are arbitrary.
+(vii) \emph{Reduction} (Lemma~10.1): a uniform inequality in the test case is equivalent to the uniform inequality for all unions of one Sidon set and one
+set with $R\le2$ (one adds geometrically spaced points far away); with $R(\Lambda_2)\le1$ it is equivalent to the case of two Sidon sets.
+(viii) \emph{Arbitrary texture below the scale of $\Lambda$} (Proposition~10.5): if $\Lambda=\Lambda_1\cup\Lambda_2$ is finite, $F_1$ is a union of $k_1$ arcs,
+$H$ is any measurable set, $D_1\mid D_2$ and $D_2\ge2\operatorname{diam}\Lambda$, then $C(E,\Lambda)$ is bounded in terms of $k_1$, $R$ and $\mu(E)$ for
+$E=\{D_1x\in F_1\}\cap\{D_2x\in H\}$; such sets need not have bounded arc complexity. (ix) \emph{The constants are small} (Proposition~10.3,
+computer-assisted): unions in the test case contain arithmetic progressions of at most $9$ terms, and the best $c$ in $\int_E|f|^2\ge c\|f\|^2$ for all unions in
+the test case and all $E$ with $\mu(E)=\frac14$ is at most $2.2\cdot10^{-15}$. All three are new as far as we can tell; (viii) is elementary.
 
-Audit record: \texttt{targets/zygmund-union/AUDIT.md} (first and second pass).\\
-Paper: Curated by Paata Ivanisvili, \emph{On Nazarov's question about unions of two Zygmund spectra} (\texttt{paper/zygmund-union/main.pdf}, 22~pp.,
-version~2 with the second pass, items (vii)--(ix); paper final, passed two independent paper audits).
+\subsection*{All sets of positive measure: no bounded clusters in general; sums with few digits}
+For $d,D\in\N$ and a sequence $N_1<N_2<\cdots$ of positive integers let $\Sigma_{d,D}(N)$ be the set of all sums $\sum_jk_jN_j$ with integers $|k_j|\le D$, at most $d$ of
+which are different from $0$.
+\begin{quote}
+\begin{itemize}
+\item[(x)] \emph{No bounded clusters in general.} Let $\mathcal G=(V,\mathcal E)$ be a finite simple graph without $4$-cycles, of average degree $A=2|\mathcal E|/|V|$, and let
+$r_v$, $v\in V$, be positive integers which, in increasing order, grow at each step by a factor of at least $10$. Put
+\[
+\Lambda_1=\{r_u+r_v:uv\in\mathcal E\},\qquad\Lambda_2=\{r_v:v\in V\} .
+\]
+Then $\Lambda_1\cap\Lambda_2=\emptyset$ and $R(\Lambda_1),R(\Lambda_2)\le1$. If $\Lambda_1\cup\Lambda_2$ is a disjoint union of sets $C_\alpha$ with $R(C_\alpha)\le R'$ such that
+every $r\ne0$ has at most $K$ representations $r=\lambda-\lambda'$ with $\lambda,\lambda'$ in different sets $C_\alpha$, then $A\le R'+2K$.
+
+The incidence graph of the points and lines of the projective plane over a field with $q$ elements has no $4$-cycle, and $A=q+1$. So no numbers $R'$, $K$ work for all
+pairs of Sidon sets, and the method of (ii) and (iii), which splits the spectrum into such clusters, does not extend to all unions.
+\item[(xi)] \emph{Sums with few digits.} Let $s\in\Z$ and $\Lambda\subset s+\Sigma_{d,D}(N)$. There is no hypothesis on $R(\Lambda)$.
+
+(a) For every $m\in(0,1]$ there are $Q\in\N$ and $F<\infty$, depending only on $d$, $D$ and $m$, such that $C(E,\Lambda)\le F$ if $\mu(E)\ge m$ and $N_{j+1}\ge QN_j$ for
+all $j$.
+
+(b) If $N_{j+1}\ge(2D+2)N_j$ and $\log(N_{j+1}/N_j)\ge\kappa_0j^{d+\kappa}$ for all $j$, with $\kappa_0,\kappa>0$, then
+\[
+C(E,\Lambda)\le\frac2{\mu(E)}\exp\Bigl(C\log^{(d+\kappa)/\kappa}\frac C{\mu(E)}\Bigr)\qquad\text{for all $E$ with $\mu(E)>0$,}
+\]
+where $C$ depends only on $d$, $D$, $\kappa_0$ and $\kappa$.
+
+(c) There are $\Lambda_1,\Lambda_2\subset\N$ with $R(\Lambda_1)=R(\Lambda_2)=1$, $\Lambda_2$ lacunary, such that $\Lambda_1\cup\Lambda_2$ has no partition as in (x) for any
+$R'$ and $K$, while $\sup\{C(E,\Lambda_1\cup\Lambda_2):\mu(E)\ge m\}<\infty$ for every $m>0$. To this pair neither (ii) nor (iii) applies.
+\item[(xii)] \emph{A small-ball estimate that does not depend on the dimension.} For all $d,D\in\N$ there are $C,c>0$ such that the following holds for every $n$. Let
+$f(z)=\sum_kc_kz^k$ be a finite sum on $\mathbb T^n$ with $\sum_k|c_k|^2=1$, in which every $k\in\Z^n$ has at most $d$ nonzero coordinates, all of modulus at most $D$. Then
+$\P(|f|\le\varepsilon)\le C\varepsilon^c$ for $0<\varepsilon\le1$, where $\P$ is the Haar probability measure of $\mathbb T^n$.
+\end{itemize}
+\end{quote}
+
+\emph{Proof of (x).} Since the $r_v$ grow by factors of at least $10$, a sum $\sum_vk_vr_v$ with $k_v\in\{-1,0,1\}$ determines the numbers $k_v$. Hence
+$\Lambda_1\cap\Lambda_2=\emptyset$ and $R(\Lambda_2)\le1$. Let $r=(r_a+r_b)-(r_c+r_e)\ne0$ with edges $ab$ and $ce$. If the edges are disjoint, $r$ determines both of them.
+If they have a common vertex, say $b=e$, then $r=r_a-r_c$ determines $a$ and $c$, and $b$ is a common neighbour of $a$ and $c$; there is only one, because $\mathcal G$ has no
+$4$-cycle. So $R(\Lambda_1)\le1$. Now let $uv$ be an edge. The pairs $(r_u+r_v,r_u)$ and $(r_u+r_v,r_v)$ are representations of $r_v$ and of $r_u$ as differences. If each of them
+lies in one of the sets $C_\alpha$, then $r_u+r_v$, $r_u$ and $r_v$ belong to the same set, the one that contains $r_v$; so for given $v$ there are at most $R'$ such edges, and
+at most $\frac12R'|V|$ in total. Every other edge gives a representation of some $r_v$ by elements of different sets, and there are at most $K|V|$ of these. Hence
+$\frac12A|V|=|\mathcal E|\le(\frac12R'+K)|V|$. \qed
+
+\emph{Ideas of the proof of (xii).} There are two proofs, both by induction on $d$. In the first one we may assume that the part of $f$ with exactly $d$ active variables is not too
+small; otherwise the induction hypothesis for the rest of $f$ is enough. We divide the variables into $d$ groups. By iterated use of the Cauchy--Schwarz inequality, $\P(|f|\le\varepsilon)^{2^d}$ is at most the probability that an
+alternating sum of $2^d$ copies of $f$, in which every group of variables is taken from one of two independent samples, is at most $2^d\varepsilon$ in modulus. Only monomials with exactly
+one active variable in every group survive in this sum. We condition on one group after another. This leads to sums $\sum_jp_j(z_j)$ of independent terms with vector-valued polynomials $p_j$,
+and a Gaussian projection reduces them to real sums $\sum_ju_j(\theta_j)$, $z_j=e^{2\pi i\theta_j}$, where $u_j$ is a real trigonometric polynomial of degree at most $D$ with mean zero. For
+these $|\int_0^1e^{itu_j(\theta)}d\theta|\le(1+b\,t^2\|u_j\|^2)^{-1/(8D)}$ with $b=b(D)>0$. In the second proof every variable is put at random into one of $2D+1$ classes, and the variables of each class are
+multiplied by a common random phase. At every point $z$ the mean of $|f|^2$ over these phases is, with a probability bounded from below, at least a fixed multiple of $\|h(z)\|^2$, where $h$ is a
+vector-valued polynomial of the same kind with at most $d-1$ active variables in every monomial and $\|h\|_2^2\ge c\sum_{k\ne0}|c_k|^2$. About $\log(1/\varepsilon)$ independent
+repetitions give a power of $\varepsilon$.
+
+\emph{From (xii) to (xi).} It is enough to consider $s=0$ and finite sums $f(x)=\sum_kc_ke^{2\pi i(k\cdot N)x}$, $\|f\|=1$, where $k\in\Z^n$ is as in (xii) and $k\cdot N=\sum_jk_jN_j$. For every $\theta\in[0,1)^n$ there is a real number $y=y(\theta)$ such that
+each $N_jy$ differs from $\theta_j$ modulo $1$ by at most $\frac1{2(Q-1)}$; one corrects the digits one after another. By Parseval's formula the functions $x\mapsto f(x+y)$ and
+$x\mapsto\sum_kc_ke^{2\pi i((k\cdot N)x+k\cdot\theta)}$ have a distance of at most $\pi dD/(Q-1)$ in $L^2(\mathbb T)$. For fixed $x$ the second one is a function of $\theta$ as in (xii).
+Translations preserve $\mu$, so with $\theta$ uniformly distributed we get
+\[
+\mu\{|f|\le\varepsilon\}\le C(2\varepsilon)^c+\Bigl(\frac{\pi dD}{(Q-1)\varepsilon}\Bigr)^2\qquad(0<\varepsilon\le\tfrac12).
+\]
+If first $\varepsilon$ is chosen small and then $Q$ large, the right side is at most $m/2$, and $\int_E|f|^2d\mu\ge\frac m2\varepsilon^2$ for $\mu(E)\ge m$. This is (a). For (b) the first $J$ digits are not
+replaced by independent phases, where $J$ is of order $\log^{1/(d+\kappa)}(1/\varepsilon)$. They contribute at most $(3DJ)^d$ frequencies, and for these one uses Nazarov's form of Tur\'an's lemma
+\cite[Theorem~1.4]{N93}. In (c) $\mathcal G$ is the disjoint union of the incidence graphs of the projective planes over all prime fields, and the $r_v$ are the numbers $2^{4^j}$; so
+$\Lambda_1\cup\Lambda_2\subset\Sigma_{2,1}(N)$ with $N_j=2^{4^j}$.
+
+\emph{Credit.} New as far as we can tell: the use of graphs without $4$-cycles in (x) (their relation to Sidon sets is well known), (xi), and (xii) with a power of $\varepsilon$ in this
+generality. With $C\log^{-c}(1/\varepsilon)$ in place of $C\varepsilon^c$, (xii) follows from the
+inequality of Carbery and Wright \cite{CW} for polynomials on a cube, if one replaces the exponentials by Taylor polynomials, and this would be enough for (xi) with other bounds. For linear sums
+$\sum_ja_jz_j$ the estimate is known, also for vectors $a_j$ and with negative moments (Ullrich \cite{Ull}, Favorov \cite{Fav}). Ullrich also noted a logarithmic form for sums
+$\sum_{j,l}a_{jl}z_jw_l$ over two or more independent sequences of variables; he applies the inequality for vectors in a space of random variables, which is the conditioning of the first proof. For Gaussian angles $\theta_j$ an estimate like (xii) was stated in
+2020; its author restricted it in 2021 to sums with a bounded number of terms \cite{Zel}. For each fixed set $E$ the constants in (xi)(c) are finite by Mikheev's theorem, and for sums of $d$ terms $\pm N_j$ this kind of statement is due to
+Bonami \cite{Bon}, see Section~\ref{sec:prev}; the new point is that the bound depends on $E$ only through $\mu(E)$.
+
+\subsection*{What remains open}
+The question itself for $\mu(E)\le1/2$, in both forms, which are equivalent by (i). The smallest open case is that of two Sidon sets; the test case is, by
+(vii), the whole case of one Sidon set and one set with $R\le2$. Small numerical experiments in the test case do not point to a counterexample; they are
+evidence only. A counterexample, if there is one, needs sets $E$ with $\mu(E)\le1/2$, and by (iv) these sets cannot be unions of boundedly many arcs. By (xi) the pairs in (x)
+do not give one if the numbers $r_v$ grow fast enough.
+
+In (xi)(a) the ratio $Q$ depends on $m$. This is not necessary if every $N_j$ divides $N_{j+1}$ and $N_{j+1}\ge(2D+2)N_j$, for example for $N_j=10^j$ and $D\le4$: then
+$C(E,\Lambda)$, $\Lambda\subset s+\Sigma_{d,D}(N)$, has a bound that depends only on $d$, $D$ and $\mu(E)$; it is not explicit. This is Theorem~5 of the second paper named below, with a
+complete proof by compactness. The proof was checked line by line in both audits of the paper; unlike the numbered items, the theorem has no second, independent proof. We do not know whether the
+divisibility can be omitted.
+
+The proofs in this section were generated using Grok Bot using Grok Build.
+All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
+
+\noindent Audit records:\\
+\texttt{targets/zygmund-union-2/AUDIT.md} (sets of measure larger than $1/2$, cube model);\\
+\texttt{targets/zygmund-union/AUDIT.md} (items (i)--(ix));\\
+\texttt{targets/union-two-spectra-2/AUDIT.md} (items (x)--(xii), second condition in the cube model).\\
+First paper: Curated by Paata Ivanisvili, \emph{On Nazarov's question about unions of two Zygmund spectra} (\texttt{paper/zygmund-union/main.pdf}, 22~pp.,
+version~2; paper final, passed two independent paper audits). It contains items (i)--(ix).\\
+Second paper: Curated by Paata Ivanisvili, \emph{Zygmund's inequality for unions of spectra: large sets, and sums with few digits}
+(\texttt{paper/zygmund-union-large-sets/main.pdf}, 18~pp.; paper final, passed two independent paper audits). It contains the results on sets of measure larger than $1/2$, with an explicit
+bound, and on the cube model, items (x)--(xii) with complete proofs, where in (xi)(b) the condition $N_{j+1}\ge(2D+2)N_j$ is not needed, and the theorem on sequences with $N_j\mid N_{j+1}$.
 
 \begin{thebibliography}{99}
 \bibitem{N93} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717.
 \bibitem{N95} F.~L.~Nazarov, \emph{Summability of large powers of logarithm of classic lacunary series and its simplest consequences}, unpublished preprint (1995), available on the author's preprint page.
+\bibitem{Aud} K.~M.~R.~Audenaert, \emph{A norm compression inequality for block partitioned positive semidefinite matrices}, Linear Algebra Appl.\ \textbf{413} (2006), no.~1, 155--176, DOI 10.1016/j.laa.2005.08.017; arXiv:math/0505680.
+\bibitem{Bon} A.~Bonami, \emph{\'Etude des coefficients de Fourier des fonctions de $L^p(G)$}, Ann.\ Inst.\ Fourier (Grenoble) \textbf{20} (1970), no.~2, 335--402, DOI 10.5802/aif.357.
+\bibitem{CW} A.~Carbery, J.~Wright, \emph{Distributional and $L^q$ norm inequalities for polynomials over convex bodies in $\R^n$}, Math.\ Res.\ Lett.\ \textbf{8} (2001), no.~3, 233--248, DOI 10.4310/MRL.2001.v8.n3.a1.
+\bibitem{Fav} S.~Yu.~Favorov, \emph{A generalized Kahane--Khinchin inequality}, Studia Math.\ \textbf{130} (1998), no.~2, 101--107, DOI 10.4064/sm-130-2-101-107.
+\bibitem{Fou} J.~J.~F.~Fournier, \emph{Uniformizable $\Lambda(2)$ sets and uniform integrability}, Colloq.\ Math.\ \textbf{51} (1987), 119--129, DOI 10.4064/cm-51-1-119-129.
+\bibitem{HJ} R.~A.~Horn, C.~R.~Johnson, \emph{Topics in Matrix Analysis}, Cambridge University Press, 1991.
+\bibitem{Kov} O.~Kovrizhkin, \emph{The uncertainty principle for relatively dense sets and lacunary spectra}, in: Harmonic Analysis at Mount Holyoke, Contemp.\ Math.\ \textbf{320} (2003), 249--257, DOI 10.1090/conm/320/05611; arXiv:math/0212129.
 \bibitem{Sar} A.~Sartori, \emph{Asymptotic nodal length and log-integrability of toral eigenfunctions}, Comm.\ Math.\ Phys.\ \textbf{402} (2023), no.~2, 1513--1549, DOI 10.1007/s00220-023-04752-3; arXiv:2101.06985.
-\bibitem{Mik} I.~M.~Mikheev, \emph{On series with gaps}, Mat.\ Sb.\ \textbf{98} (1975), no.~4, 538--563 (Russian).
+\bibitem{ST} M.~Saucedo, S.~Tikhonov, \emph{A Logvinenko--Sereda theorem for lacunary spectra}, J.\ Geom.\ Anal.\ \textbf{36} (2026), no.~9, Paper No.~308, DOI 10.1007/s12220-026-02555-1; arXiv:2603.21950.
+\bibitem{Mik} I.~M.~Mikheev, \emph{On lacunary series}, Mat.\ Sb.\ \textbf{98} (1975), no.~4, 538--563 (Russian); English transl.\ Math.\ USSR-Sb.\ \textbf{27} (1975), no.~4, 481--502, DOI 10.1070/SM1975v027n04ABEH002525.
 \bibitem{Zyg} A.~Zygmund, \emph{Trigonometric Series}, Vols.~I, II, Cambridge University Press, 1959.
+\bibitem{Ull} D.~C.~Ullrich, \emph{An extension of the Kahane--Khinchine inequality}, Bull.\ Amer.\ Math.\ Soc.\ (N.S.) \textbf{18} (1988), no.~1, 52--54, DOI 10.1090/S0273-0979-1988-15596-6.
+\bibitem{Zel} G.~I.~Zelenov, \emph{On distributions of trigonometric polynomials in Gaussian random variables}, Izv.\ Irkutsk.\ Gos.\ Univ.\ Ser.\ Mat.\ \textbf{37} (2021), 77--92, DOI 10.26516/1997-7670.2021.37.77.
 \end{thebibliography}
 \end{document}

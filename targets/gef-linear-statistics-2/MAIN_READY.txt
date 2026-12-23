@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+
+N078, target gef-linear-statistics-2. Claim: for every real continuous compactly supported h (not 0) and c in the natural range, lim r^{-4} log P{r nbar(r,h) > c r^3} = -J_h(c), J_h(c) = inf (1/2pi) int |grad v|^2 + (2/pi) int |v| over compactly supported v <= 0 with Delta v >= -2 and (1/2pi) int h Delta v >= c; J_h is convex, continuous, strictly increasing; the other sign with -h. Black box: LDP for zeros of Weyl polynomials. The regime t ~ r stays open.
+Status: proved by the constructor, awaiting hostile audit and blind reconstruction.
+Time: Mon Dec 21 09:47:24 PM PST 2026
+md5 constructor_A.md: e1c971e79e1df46f02fd19a202817ade
+md5 blind_statements_A.md: c1e673ad6780bcc71e8ac06f7faf33b5

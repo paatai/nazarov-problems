@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+N116 (planar Barker-Larman problem): uniqueness fails. For every k and eps > 0 there is a centrally symmetric convex body K with C^infinity boundary of positive curvature, eps-close in C^k to the disc of radius sqrt 2, such that K and its rotation by pi/2 are different and have equal chords on every tangent line of the unit circle.
+Finished: 21 December 2026, 22:40 PT
+md5 of constructor_A.md: b2d8467c4b6ea5c035b554d7821a1a6d
+md5 of blind_statements_A.md: d67267dc0344aff9d1add6a06f92a0b0
+md5 of blind_statements_A_level2.md (only if level 1 is inconclusive): 0b7d906c0d10d6e282a06e7bbefff13e

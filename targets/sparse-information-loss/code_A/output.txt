@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+N=3  level 0: 0.901   level 1 (mean over cells): 0.841   sparse sum: 4
+N=4  level 0: 1.072   level 1 (mean over cells): 1.060   sparse sum: 5
+N=5  level 0: 1.166   level 1 (mean over cells): 1.175   sparse sum: 6
+N=6  level 0: 1.215   level 1 (mean over cells): 1.235   sparse sum: 7
+N=7  level 0: 1.240   level 1 (mean over cells): 1.265   sparse sum: 8
+N=8  level 0: 1.253   level 1 (mean over cells): 1.250   sparse sum: 9
+N=9  level 0: 1.260   level 1 (mean over cells): 1.224   sparse sum: 10

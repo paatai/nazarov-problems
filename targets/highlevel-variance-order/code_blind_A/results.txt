@@ -1,0 +1,90 @@
+Curated by Paata Ivanisvili
+
+== jump_table_test.py
+d=2, grid 40^2, wavelength 14.0, samples 12, skipped multiple saddles: 0
+  index 2:  ES {-1: 317}   LS {-1: 317}
+  index 1:  ES {0: 370, 1: 264}   LS {-1: 263, 0: 107, 1: 264}
+  index 0:  ES {0: 316}   LS {1: 316}
+  violations of the table of Lemma 5: 0
+d=3, grid 16^3, wavelength 9.0, samples 8, skipped multiple saddles: 32
+  index 3:  ES {-1: 322}   LS {-1: 322}
+  index 2:  ES {0: 843, 1: 232}   LS {0: 843, 1: 232}
+  index 1:  ES {0: 1030}   LS {-1: 197, 0: 833}
+  index 0:  ES {0: 285}   LS {1: 285}
+  violations of the table of Lemma 5: 0
+d=4, grid 8^4, wavelength 6.5, samples 2, skipped multiple saddles: 59
+  index 4:  ES {-1: 36}   LS {-1: 36}
+  index 3:  ES {0: 125, 1: 22}   LS {0: 125, 1: 22}
+  index 2:  ES {0: 243}   LS {0: 243}
+  index 1:  ES {0: 162}   LS {-1: 25, 0: 137}
+  index 0:  ES {0: 36}   LS {1: 36}
+  violations of the table of Lemma 5: 0
+boundary vertices, d=2, grid 40^2, samples 12:  ES {0: 1813, 1: 59}   LS {-1: 55, 0: 1758, 1: 59}
+boundary vertices, d=3, grid 14^3, samples 3:  ES {0: 3040, 1: 8}   LS {-1: 11, 0: 3029, 1: 8}
+
+== index_densities.py
+isotropic d=2: s^2 formula 6.0000, Monte Carlo 6.0053; ell_* = 7.667
+   u= 0.000  E_k=['0.205', '1.416', '0.2074']  p_d-sum>0: False   p_d-p_(d-1)>0: False   p_d-p_(d-1)-p_0>0: False
+   u= 0.500  E_k=['0.0723', '1.33', '0.5063']  p_d-sum>0: False   p_d-p_(d-1)>0: False   p_d-p_(d-1)-p_0>0: False
+   u= 1.000  E_k=['0.02179', '1.102', '1.082']  p_d-sum>0: False   p_d-p_(d-1)>0: False   p_d-p_(d-1)-p_0>0: False
+   u= 1.500  E_k=['0.005597', '0.8057', '2.055']  p_d-sum>0: True   p_d-p_(d-1)>0: True   p_d-p_(d-1)-p_0>0: True
+   u= 2.000  E_k=['0.001228', '0.5201', '3.526']  p_d-sum>0: True   p_d-p_(d-1)>0: True   p_d-p_(d-1)-p_0>0: True
+   u= 2.500  E_k=['0.0001976', '0.2959', '5.556']  p_d-sum>0: True   p_d-p_(d-1)>0: True   p_d-p_(d-1)-p_0>0: True
+   u= 3.000  E_k=['2.302e-05', '0.1488', '8.162']  p_d-sum>0: True   p_d-p_(d-1)>0: True   p_d-p_(d-1)-p_0>0: True
+   u= 4.000  E_k=['7.352e-08', '0.02597', '15.04']  p_d-sum>0: True   p_d-p_(d-1)>0: True   p_d-p_(d-1)-p_0>0: True
+   u= 7.667  E_k=['0', '3.604e-06', '57.83']  p_d-sum>0: True   p_d-p_(d-1)>0: True   p_d-p_(d-1)-p_0>0: True
+isotropic d=3: s^2 formula 12.0000, Monte Carlo 12.0066; ell_* = 12.213
+   u= 0.000  E_k=['0.04919', '1.645', '1.638', '0.0494']  p_d-sum>0: False   p_d-p_(d-1)>0: False   p_d-p_(d-1)-p_0>0: False
+   u= 0.500  E_k=['0.009409', '0.9073', '2.47', '0.2083']  p_d-sum>0: False   p_d-p_(d-1)>0: False   p_d-p_(d-1)-p_0>0: False
+   u= 1.000  E_k=['0.00145', '0.4129', '3.109', '0.7136']  p_d-sum>0: False   p_d-p_(d-1)>0: False   p_d-p_(d-1)-p_0>0: False
+   u= 1.500  E_k=['0.0001644', '0.1539', '3.291', '2.032']  p_d-sum>0: False   p_d-p_(d-1)>0: False   p_d-p_(d-1)-p_0>0: False
+   u= 2.000  E_k=['6.821e-06', '0.04715', '2.951', '4.927']  p_d-sum>0: True   p_d-p_(d-1)>0: True   p_d-p_(d-1)-p_0>0: True
+   u= 2.500  E_k=['0', '0.01194', '2.258', '10.4']  p_d-sum>0: True   p_d-p_(d-1)>0: True   p_d-p_(d-1)-p_0>0: True
+   u= 3.000  E_k=['0', '0.002587', '1.484', '19.51']  p_d-sum>0: True   p_d-p_(d-1)>0: True   p_d-p_(d-1)-p_0>0: True
+   u= 4.000  E_k=['0', '5.534e-05', '0.415', '52.45']  p_d-sum>0: True   p_d-p_(d-1)>0: True   p_d-p_(d-1)-p_0>0: True
+   u=12.213  E_k=['0', '0', '0', '1785']  p_d-sum>0: True   p_d-p_(d-1)>0: True   p_d-p_(d-1)-p_0>0: True
+isotropic d=4: s^2 formula 20.0000, Monte Carlo 19.9976; ell_* = 17.451
+   u= 0.000  E_k=['0.006753', '1.05', '5.078', '1.06', '0.006978']  p_d-sum>0: False   p_d-p_(d-1)>0: False   p_d-p_(d-1)-p_0>0: False
+   u= 0.500  E_k=['0.0005145', '0.3167', '4.511', '2.708', '0.05428']  p_d-sum>0: False   p_d-p_(d-1)>0: False   p_d-p_(d-1)-p_0>0: False
+   u= 1.000  E_k=['2.119e-05', '0.07273', '3.164', '5.436', '0.3238']  p_d-sum>0: False   p_d-p_(d-1)>0: False   p_d-p_(d-1)-p_0>0: False
+   u= 1.500  E_k=['0', '0.0125', '1.753', '8.685', '1.49']  p_d-sum>0: False   p_d-p_(d-1)>0: False   p_d-p_(d-1)-p_0>0: False
+   u= 2.000  E_k=['0', '0.001762', '0.762', '11.19', '5.421']  p_d-sum>0: False   p_d-p_(d-1)>0: False   p_d-p_(d-1)-p_0>0: False
+   u= 2.500  E_k=['0', '0.000146', '0.2591', '11.8', '16.11']  p_d-sum>0: True   p_d-p_(d-1)>0: True   p_d-p_(d-1)-p_0>0: True
+   u= 3.000  E_k=['0', '8.723e-06', '0.06904', '10.31', '40.27']  p_d-sum>0: True   p_d-p_(d-1)>0: True   p_d-p_(d-1)-p_0>0: True
+   u= 4.000  E_k=['0', '0', '0.001869', '4.61', '167.7']  p_d-sum>0: True   p_d-p_(d-1)>0: True   p_d-p_(d-1)-p_0>0: True
+   u=17.451  E_k=['0', '0', '0', '0', '9.093e+04']  p_d-sum>0: True   p_d-p_(d-1)>0: True   p_d-p_(d-1)-p_0>0: True
+anisotropic d=2: s^2 formula 42.0000, Monte Carlo 41.9854; ell_* = 32.075
+   u= 0.000  E_k=['0.8221', '5.668', '0.824']  p_d-sum>0: False   p_d-p_(d-1)>0: False   p_d-p_(d-1)-p_0>0: False
+   u= 0.500  E_k=['0.2914', '5.321', '2.017']  p_d-sum>0: False   p_d-p_(d-1)>0: False   p_d-p_(d-1)-p_0>0: False
+   u= 1.000  E_k=['0.08851', '4.41', '4.316']  p_d-sum>0: False   p_d-p_(d-1)>0: False   p_d-p_(d-1)-p_0>0: False
+   u= 1.500  E_k=['0.02292', '3.227', '8.207']  p_d-sum>0: True   p_d-p_(d-1)>0: True   p_d-p_(d-1)-p_0>0: True
+   u= 2.000  E_k=['0.004927', '2.086', '14.09']  p_d-sum>0: True   p_d-p_(d-1)>0: True   p_d-p_(d-1)-p_0>0: True
+   u= 2.500  E_k=['0.0008736', '1.193', '22.21']  p_d-sum>0: True   p_d-p_(d-1)>0: True   p_d-p_(d-1)-p_0>0: True
+   u= 3.000  E_k=['0.0001386', '0.6006', '32.63']  p_d-sum>0: True   p_d-p_(d-1)>0: True   p_d-p_(d-1)-p_0>0: True
+   u= 4.000  E_k=['4.651e-07', '0.1029', '60.14']  p_d-sum>0: True   p_d-p_(d-1)>0: True   p_d-p_(d-1)-p_0>0: True
+   u=32.075  E_k=['0', '0', '4112']  p_d-sum>0: True   p_d-p_(d-1)>0: True   p_d-p_(d-1)-p_0>0: True
+anisotropic d=3: s^2 formula 70.0000, Monte Carlo 70.0762; ell_* = 46.638
+   u= 0.000  E_k=['0.3981', '13.2', '13.15', '0.4007']  p_d-sum>0: False   p_d-p_(d-1)>0: False   p_d-p_(d-1)-p_0>0: False
+   u= 0.500  E_k=['0.07747', '7.276', '19.79', '1.663']  p_d-sum>0: False   p_d-p_(d-1)>0: False   p_d-p_(d-1)-p_0>0: False
+   u= 1.000  E_k=['0.01238', '3.303', '24.9', '5.676']  p_d-sum>0: False   p_d-p_(d-1)>0: False   p_d-p_(d-1)-p_0>0: False
+   u= 1.500  E_k=['0.001731', '1.23', '26.35', '16.18']  p_d-sum>0: False   p_d-p_(d-1)>0: False   p_d-p_(d-1)-p_0>0: False
+   u= 2.000  E_k=['0.0002185', '0.3707', '23.64', '39.31']  p_d-sum>0: True   p_d-p_(d-1)>0: True   p_d-p_(d-1)-p_0>0: True
+   u= 2.500  E_k=['2.548e-06', '0.08828', '18.08', '83']  p_d-sum>0: True   p_d-p_(d-1)>0: True   p_d-p_(d-1)-p_0>0: True
+   u= 3.000  E_k=['0', '0.0165', '11.82', '155.8']  p_d-sum>0: True   p_d-p_(d-1)>0: True   p_d-p_(d-1)-p_0>0: True
+   u= 4.000  E_k=['0', '0.0001926', '3.24', '419.1']  p_d-sum>0: True   p_d-p_(d-1)>0: True   p_d-p_(d-1)-p_0>0: True
+   u=46.638  E_k=['0', '0', '0', '8.104e+05']  p_d-sum>0: True   p_d-p_(d-1)>0: True   p_d-p_(d-1)-p_0>0: True
+d=2: isotropic formula 7.667317, general formula 7.667317
+d=3: isotropic formula 12.212582, general formula 12.212582
+d=4: isotropic formula 17.451084, general formula 17.451084
+d=5: isotropic formula 23.293610, general formula 23.293610
+
+
+== mean_increment_d3.py
+torus side 19.2, inner cube side 12.4, grid step 0.4, 60 fields
+levels -1.0 ->  0.0:  ES: torus  -0.00019 +- 0.00002, P1 bulk bound  -0.02109, cube  -0.00015;  LS: torus   0.00415 +- 0.00014, P1 bulk bound  -0.02617, cube   0.00290;
+levels  0.0 ->  1.0:  ES: torus  -0.00462 +- 0.00013, P1 bulk bound  -0.04656, cube  -0.00330;  LS: torus  -0.00447 +- 0.00013, P1 bulk bound  -0.04687, cube  -0.00322;
+levels  1.0 ->  1.5:  ES: torus  -0.00598 +- 0.00017, P1 bulk bound  -0.01182, cube  -0.00332;  LS: torus  -0.00597 +- 0.00017, P1 bulk bound  -0.01182, cube  -0.00332;
+levels  1.5 ->  2.0:  ES: torus   0.00101 +- 0.00021, P1 bulk bound  -0.00029, cube   0.00008;  LS: torus   0.00101 +- 0.00021, P1 bulk bound  -0.00029, cube   0.00008;
+levels  2.0 ->  2.5:  ES: torus   0.00450 +- 0.00011, P1 bulk bound   0.00445, cube   0.00281;  LS: torus   0.00450 +- 0.00011, P1 bulk bound   0.00445, cube   0.00281;
+levels  2.5 ->  3.0:  ES: torus   0.00356 +- 0.00010, P1 bulk bound   0.00358, cube   0.00241;  LS: torus   0.00356 +- 0.00010, P1 bulk bound   0.00358, cube   0.00241;
+

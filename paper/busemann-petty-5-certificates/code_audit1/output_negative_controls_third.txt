@@ -1,0 +1,12 @@
+# Curated by Paata Ivanisvili
+n = 6, element 0: unchanged: proved; 1.06 R, r/1.06: not proved (box cannot be divided); 2 Z: not proved ((S) not proved); 0.9 sigma: not proved ((S) not proved); wrong mark: not proved (too many boxes)
+n = 6, element 60: unchanged: proved; 1.06 R, r/1.06: not proved (box cannot be divided); 2 Z: not proved ((S) not proved); 0.9 sigma: not proved ((S) not proved); wrong mark: not proved (structure)
+n = 9, element 1: unchanged: proved; 1.06 R, r/1.06: not proved (box cannot be divided); 2 Z: not proved ((S) not proved); 0.9 sigma: not proved ((S) not proved); wrong mark: not proved (too many boxes)
+n = 9, element 120: unchanged: proved; 1.06 R, r/1.06: not proved (box cannot be divided); 2 Z: not proved ((S) not proved); 0.9 sigma: not proved ((S) not proved); wrong mark: not proved (structure)
+n = 6 without element 0: not covered
+n = 6 without element 1: not covered
+n = 6 without element 20: not covered
+n = 6 without element 45: covered
+n = 6 without element 70: covered
+n = 6 without element 95: not covered
+n = 6 without element 115: not covered

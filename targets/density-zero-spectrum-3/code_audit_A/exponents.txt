@@ -1,0 +1,8 @@
+exponents of T_j:  N_j <= 1+16/6 = 11/3 (claimed < 4);  1/w_j <= 3*(11/3)+4 = 15 (claimed < 16)
+error, j=1: max(16+1+1-r, 16+1-r/2) = -48 (claimed <= -48)
+error, j>=2: 16+4+r/12+1-r = -589/6  and 17-r/2-40/6 = -164/3 ; plus 1/6 for L <= C T_1 <= C T_j^{1/6}; claimed <= -40
+smallest even r for which both exponents (with 1/6) are < -40: 116
+C=1e3: all inequalities hold for 8 stages with T_1 = 1e2
+C=1e20: all inequalities hold for 8 stages with T_1 = 1e3
+C=1e200: all inequalities hold for 8 stages with T_1 = 1e24
+C=1e300: all inequalities hold for 8 stages with T_1 = 1e36

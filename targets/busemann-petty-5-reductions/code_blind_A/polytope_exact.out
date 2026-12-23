@@ -1,0 +1,8 @@
+points 38, vertices 38, facets 36, edges 72, Euler 2
+volume 965680
+facet normals of type (0, 1, 1) number 12 h = 80  h*A/|K| = 9060/12071 = 0.750559191450584
+facet normals of type (0, 17, 27) number 24 h = 1890  h*A/|K| = 2191455/2921182 = 0.7501946130025449
+minimum over facet normals 2191455/2921182 0.7501946130025449
+|K0| == 965680 : True
+minimum == 2191455/2921182 : True   > 3/4 : True  excess 1137/5842364
+2*minimum == 2191455/1460591 : True  > 3/2 : True

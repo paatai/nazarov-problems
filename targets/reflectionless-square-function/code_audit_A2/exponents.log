@@ -1,0 +1,15 @@
+ok    (2.1): -2s-kappa = -2k+2tau
+ok    (e1): -M+k = -(k+6)
+ok    Step 2: k+1/4-(k+3) = -11/4
+ok    Step 5(a) tail: k+(2-M)+1/4 = -k-15/4
+ok    Step 5(a) second part: -M+k+11/4 = -k-13/4
+ok    Step 5(a) far part: 2-M+k+1/4 = -(k+15/4)
+ok    s+kappa_c = 2k-s
+ok    3g-2s = kappa_c
+ok    3.1 Step 2: exponent of S for t<=R
+ok    3.1 Step 2: other parts 2(g-s)+b+g = kappa_c+b
+ok    3.1 Step 2: total -1+[(kc-k')+(kc+b)]/2 = 2 tau, b = 2-2kappa+k'
+ok    3.2(b): 2(k-s)-s = 3(g-s)
+ok    3.2(c): 2(k-g)-g = 0
+ok    short proof: 3g-2k = 0
+Step 5(c): power of t: t^(k+2) (one ball) / t^k (mass) * (t^(-1/4)+1+1/t) -> t^1

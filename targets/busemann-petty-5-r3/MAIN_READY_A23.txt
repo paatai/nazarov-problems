@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+MAIN READY, second pass (A2, A3), 22 December 2026, 13:59 PT
+constructor_A2.md  052d65a8f1f750fc8ab90f44599e4aad  Theorem E (energy inequalities, all convex bodies in R^3), Theorem F (Problem 5 in R^3: explicit neighbourhood 1.001)
+constructor_A3.md  f28874828603883890c1c2a9f52fa967  Theorem G ((I) near ellipsoids, all n >= 3; contains the local Problems 5 and 8)
+blind_statements_A2.md  b20e34b0abf5afb711e172d15f7d71e6
+blind_hints_A2.md  9339b682984a681f241429b4c7f12fd2
+blind_statements_A3.md  083bec2845563cd476887649402fffb8
+blind_hints_A3.md  5daa7973709ac05a7b203a47a5ba0d4c
+NOTE_I.md  numerical report: (I) and the classes with icosahedral / cubic symmetry (not a theorem)
+Open: Problem 5 in R^3; (I) for arbitrary bodies.
+These files are frozen from now on; corrections go into separate files.

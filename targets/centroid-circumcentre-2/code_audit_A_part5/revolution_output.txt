@@ -1,0 +1,12 @@
+d= 2: largest ratio 1.004212; largest ratio with G>1: 1.00421
+d= 3: largest ratio 1.000000; largest ratio with G>1: -9.00000
+d= 4: largest ratio 1.000000; largest ratio with G>1: -9.00000
+d= 5: largest ratio 1.000000; largest ratio with G>1: -9.00000
+d= 8: largest ratio 1.000000; largest ratio with G>1: -9.00000
+d=12: largest ratio 1.000000; largest ratio with G>1: -9.00000
+d=16: largest ratio 1.000000; largest ratio with G>1: -9.00000
+d=20: largest ratio 1.000000; largest ratio with G>1: -9.00000
+d=25: largest ratio 1.000000; largest ratio with G>1: 1.00000
+d=30: largest ratio 1.000000; largest ratio with G>1: -9.00000
+d=45: largest ratio 1.000000; largest ratio with G>1: 1.00000
+d=60: largest ratio 1.000000; largest ratio with G>1: 1.00000

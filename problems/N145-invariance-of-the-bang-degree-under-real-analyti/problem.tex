@@ -1,3 +1,4 @@
+% Curated by Paata Ivanisvili
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
@@ -25,10 +26,14 @@
 \noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: quasianalytic Remez-type inequalities).\\
 \textbf{Source:} F.~Nazarov, M.~Sodin, A.~Volberg, \emph{Lower bounds for quasianalytic functions, I. How to control smooth functions?}, Math.\ Scand.\ \textbf{95} (2004), no.~1, 59--79, DOI 10.7146/math.scand.a-14449, arXiv:math/0208233 \cite{NSV}. \S1 (``Motivation and the results''), last sentence of the paragraph after Theorem~B, p.~5 of arXiv v2.\\
 \textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial: answered under the natural reading
-when $A(j)/j$ is bounded or tends to $\infty$. The Bang degree is invariant exactly up to the change of threshold
-$e\mapsto\kappa e$, $\kappa=\max|\varphi'|$, and a linear bound holds iff $\sup_jA(j)/j<\infty$ --- see the section
-\emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- solved in the natural reading (the source states an
+expectation without a precise form). Let $M_j=A(1)\cdots A(j)$, let the class be quasianalytic, and let $\varphi$ be a real-analytic
+diffeomorphism of $[0,1]$ other than $x$ and $1-x$. In a suitable quasianalytic class $\mathfrak n_{f\circ\varphi}$ is always bounded by a function of
+$\mathfrak n_f$. For all weights with
+$\frac{M_{i+j}}{(i+j)!}\ge\frac{M_i}{i!}\frac{M_j}{j!}$, and for all weights for which $A(j)/j$ is bounded or tends to $\infty$ (so whenever
+$A(j)/j$ is monotone), a linear bound $\mathfrak n_{f\circ\varphi}\le C\mathfrak n_f+C'$ holds in some admissible class if and only if
+$\sup_jA(j)/j<\infty$; if $A(j)/j\to\infty$, the exact law is the change of the threshold $e\mapsto\kappa e$, $\kappa=\max|\varphi'|$. For the
+other logarithmically convex weights both cases occur, for every such $\varphi$; a criterion for them is open --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -38,7 +43,7 @@ At last, it looks probable, that Bang's degree has a certain invariance under re
 \noindent --- \cite[\S1, p.~5]{NSV}.
 
 \subsection*{Precise restatement}
-Notation as in N143: for $f$ in the normalized Denjoy--Carleman class $\mathcal C_A([0,1])$ ($\|f^{(j)}\|_{[0,1]}\le M_j$, $\{M_j\}$ logarithmically convex, $M_0=1$), the Bang degree $\mathfrak n_f$ is the largest $N$ with $\sum_{\log\|f\|_{[0,1]}^{-1}<j\le N}M_{j-1}/M_j<e$ \cite[\S1]{NSV}. By Theorems~A and B of \cite{NSV} (on the normalization used in their proofs, see N143), $\mathfrak n_f$ bounds the number of zeros of $f$ and the exponent in a Remez-type inequality; both quantities are invariant (the second up to constants) under diffeomorphisms of $[0,1]$.
+Notation as in N143: for $f$ in the normalized Denjoy--Carleman class $\mathcal C_A([0,1])$ ($\|f^{(j)}\|_{[0,1]}\le M_j$, $\{M_j\}$ logarithmically convex, $M_0=1$), the Bang degree $\mathfrak n_f$ is the largest $N$ with $\sum_{\log\|f\|_{[0,1]}^{-1}<j\le N}M_{j-1}/M_j<e$ \cite[\S1]{NSV}. By Theorems~A and B of \cite{NSV} (on the normalization used in their proofs, see N143), $\mathfrak n_f$ bounds the number of zeros of $f$ and the exponent in a Remez-type inequality; both quantities are invariant (the second up to constants) under diffeomorphisms of $[0,1]$. (A remark on Theorem~A. The printed proof is complete if the function $B_f$ used there has its maximum at an end-point of $[0,1]$. For an interior maximum its last inequality replaces $\sum_{K<j\le N_2}$ by $\sum_{N_1<j\le N_1+N_2}$, where $K$ is the integer attached to $\log\|f\|^{-1}_{[0,1]}$ and $N_1,N_2$ are the numbers of zeros on the two sides; this is not justified if $K\ge1$, because the second sum has more terms. What the argument gives in general is at most $\mathfrak n+K\le2\mathfrak n$ zeros, with $K=\lceil\log\|f\|^{-1}_{[0,1]}\rceil$ and with $\mathfrak n$ the Bang degree computed from $K$; the bound $2\mathfrak n$ is \cite[Proposition~10.1]{Rai1}. The bound $\mathfrak n_f$, with $\mathfrak n_f$ as defined above, is true in general: a complete proof is in the section on previous results of N143 and in the paper cited at the end of the section \emph{Our progress}.)
 \begin{question*}
 Let $\varphi$ be a real-analytic diffeomorphism of $[0,1]$. Is there a class $\mathcal C_{A_\varphi}([0,1])$, depending on $\varphi$ and $A$, containing $f\circ\varphi$ for all $f\in\mathcal C_A([0,1])$, and constants $C(\varphi),C'(\varphi)$ such that $\mathfrak n_{f\circ\varphi}\le C(\varphi)\,\mathfrak n_f+C'(\varphi)$, the left side computed in $\mathcal C_{A_\varphi}([0,1])$?
 \end{question*}
@@ -48,87 +53,103 @@ Let $\varphi$ be a real-analytic diffeomorphism of $[0,1]$. Is there a class $\m
 \begin{itemize}
 \item \textbf{In the source.} Nothing beyond the expectation quoted above \cite{NSV}.
 \item \textbf{Later work.} Rainer's papers on effective quasianalytic Remez inequalities and B\'ezout bounds \cite{Rai1,Rai2} use (a variant of) the Bang degree. For compositions with polynomial maps they give upper bounds with dilated weights \cite[Proposition~5.2]{Rai1}, \cite[Proposition~3.3]{Rai2}, but no lower bounds. The qualitative composition theory of Denjoy--Carleman classes (Rainer--Schindl \cite{RS14}) does not see geometric factors $q^j$, which is where the Bang degree changes. No lower bound for the Bang degree under a change of variables was found.
-\item \textbf{Why the status is UNCLEAR.} The statement is an expectation whose precise form (target class of $f\circ\varphi$, type of inequality) is not specified; no work on it was found, so there is no precise statement that could be called open or solved (openness check of 6 December 2026).
+\item \textbf{Compositions in Dales--Davie algebras.} That $\kappa=\max|\varphi'|$ is what a change of variables costs is known, in another language, from the theory of endomorphisms of the Banach algebras $D([0,1],M)=\{f:\sum_k\|f^{(k)}\|_{[0,1]}/M_k<\infty\}$, where $M_0=1$, $\frac{M_{k+l}}{(k+l)!}\ge\frac{M_k}{k!}\frac{M_l}{l!}$ and $(k!/M_k)^{1/k}\to0$. If an analytic map $\psi:[0,1]\to[0,1]$ has $\|\psi'\|_{[0,1]}<1$, then $f\mapsto f\circ\psi$ maps $D([0,1],M)$ into itself (Kamowitz \cite{Kam98}; see \cite[Theorem~A]{FK04}); if any $\psi:[0,1]\to[0,1]$ has this mapping property, then $\|\psi'\|_{[0,1]}\le1$ (Feinstein--Kamowitz \cite[Theorem~1.2]{FK04}). See also \cite{FK00} for compact plane sets. A change of scale turns this into a statement about $\varphi$: for such weights and $1\le q<\kappa$, composition with $\varphi$ does not map $D([0,1],M)$ into the algebra with the weights $q^kM_k$, while for analytic $\varphi$ and $q>\kappa$ it does (by \cite[Theorem~4]{FK04b}, on maps between two sets). Bang degrees are not considered there.
+\item \textbf{Why the status is UNCLEAR.} The statement is an expectation whose precise form (target class of $f\circ\varphi$, type of inequality) is not specified; no work on it was found, so the literature status is neither open nor solved (search of 6 December 2026).
 \end{itemize}
 
 \section{Our progress}
-verified (passed hostile audit and blind reconstruction) --- partial result.
+verified (passed hostile audit and blind reconstruction) --- solved in the natural reading.
 
-\noindent\emph{Reading.} $\mathfrak n_f$ depends only on $\|f\|_{[0,1]}=\|f\circ\varphi\|_{[0,1]}$, and the constants
+\smallskip\noindent\textbf{Reading.} $\mathfrak n_f$ depends only on $\|f\|_{[0,1]}=\|f\circ\varphi\|_{[0,1]}$ and on the class, and the constants
 $f\equiv\varepsilon$ lie in $\mathcal C_A$. So the question asks for a normalized logarithmically convex class $\mathcal C_{A'}$
-($A'$ non-decreasing, $M'_0=1$) containing $\mathcal C_A\circ\varphi$ (an \emph{admissible} class) with
-$N_{A'}(\varepsilon)\le C\,N_A(\varepsilon)+C'$ for $\varepsilon\in(0,1]$.
+($A'$ nondecreasing, $M'_0=1$) that contains $f\circ\varphi$ for all $f\in\mathcal C_A$ (an \emph{admissible} class) such that
+$N_{A'}(\varepsilon)\le C\,N_A(\varepsilon)+C'$ for all $\varepsilon\in(0,1]$ (a \emph{linear bound}).
 \begin{itemize}
-\item Here $N^{(\theta)}_A(\varepsilon)$ is the largest $N$ with $\sum_{\log(1/\varepsilon)<j\le N}1/A(j)<\theta$, and
-$N_A=N^{(e)}_A$.
+\item Here $A(j)=M_j/M_{j-1}$, $N^{(\theta)}_A(\varepsilon)$ is the largest $N$ with $\sum_{\log(1/\varepsilon)<j\le N}1/A(j)<\theta$, and
+$N_A=N^{(e)}_A$. The class is quasianalytic if and only if $\sum_j1/A(j)=\infty$.
 \item Without logarithmic convexity of $\mathcal C_{A'}$ the question is trivial.
-\item Let $\kappa=\max_{[0,1]}|\varphi'|$. Then $\kappa=1$ iff $\varphi\in\{x,1-x\}$.
+\item Let $\kappa=\max_{[0,1]}|\varphi'|$. Then $\kappa=1$ if and only if $\varphi\in\{x,1-x\}$. These two maps are excluded in the last statement of (2b) and in (3), (5)--(8).
 \end{itemize}
 
-\begin{quote}
-\textbf{Partial result; classes with $A(j)/j$ unbounded but not tending to $\infty$ remain open.}
+\noindent\textbf{Results.}
 \begin{itemize}
 \item[(1)] \emph{Analytic-type classes.} If $M_k\le\alpha^kk!$ for all $k$, the class $M'_j=j!\,r^{-j}$, with
 $r=r(\alpha,\varphi)>0$, is admissible and $\mathfrak n_{f\circ\varphi}\le e^{e/r}(\mathfrak n_f+2)$. So a linear bound holds.
-\item[(2)] \emph{Classes with $A(j)/j\to\infty$} (no further assumption on $A$).
-\begin{itemize}
-\item For every $\delta>0$, some admissible class has $N_{A'}(\varepsilon)=N_A^{((\kappa+\delta)e)}(\varepsilon)$ for small
-$\varepsilon$.
-\item Conversely, for every $\theta<\kappa e$ there is $\varepsilon_\theta=\varepsilon_\theta(A,\varphi,\theta)>0$ such that
-every admissible class satisfies $N_{A'}(\varepsilon)\ge N^{(\theta)}_A(\varepsilon)$ for $0<\varepsilon\le\varepsilon_\theta$.
-\end{itemize}
-Thus the Bang degree is invariant exactly up to the change of threshold $e\mapsto\kappa e$. If $A$ is quasianalytic and
-$\varphi\notin\{x,1-x\}$, then $\inf_{A'}N_{A'}(\varepsilon)/N_A(\varepsilon)\to\infty$ as $\varepsilon\to0$, the infimum
-taken over admissible classes, so no linear bound holds in any admissible class.
-\item[(3)] \emph{Dichotomy.} If $\sum1/A(j)=\infty$, $\varphi\notin\{x,1-x\}$, and $A(j)/j$ is bounded or tends to $\infty$,
-then a linear bound holds iff $\sup_jA(j)/j<\infty$.
-\item[(4)] \emph{Example.} For $A(j)=j\log(j+e)$, $N^{(\theta)}_A(e^{-L})=L^{e^\theta+o(1)}$ as $L\to\infty$.
-\begin{itemize}
-\item Every admissible class has $\liminf_{\varepsilon\to0}\log N_{A'}(\varepsilon)/\log N_A(\varepsilon)\ge
-\gamma:=e^{e(\kappa-1)}$.
-\item Every exponent larger than $\gamma$ is attained as such a limit by some admissible class.
-\item $\gamma>1$ unless $\varphi\in\{x,1-x\}$.
-\end{itemize}
-\end{itemize}
-\end{quote}
-
-\noindent\emph{Proofs in brief.}
-\begin{itemize}
-\item \emph{Upper bounds.} The upper bounds use the Fa\`a di Bruno formula with majorants from Cauchy's estimates for
-$\varphi$. When $A(j)/j\to\infty$ they give $\sup_{f\in\mathcal C_A}\|(f\circ\varphi)^{(j)}\|\le C_\delta(\kappa+\delta)^jM_j$.
-The class $M'_j=C_\delta(\kappa+\delta)^jM_j$ is admissible, and its Bang sums are those of $A$ with the threshold
-$(\kappa+\delta)e$.
-\item \emph{Lower bounds.} For each $j$ there are extremal functions in $\mathcal C_A$, oscillating at frequency $A(j)$. Their
-compositions with $\varphi$ have $j$-th derivative at least $c\,q^jM_j$, for every $q<\kappa$, at a point where $|\varphi'|$
-is maximal.
-\item \emph{A window lemma.} This turns $M'_j\ge c\,q^jM_j$ into
-$\sum_{L<j\le N}1/A'(j)\le q^{-1}\sum_{L<j\le N}1/A(j)+o(1)$ as $L\to\infty$, uniformly in $N$ and in $A'$. Hence
-$N_{A'}\ge N^{(\theta)}_A$ for every $\theta<\kappa e$.
-\end{itemize}
-The blind reconstruction proved the lower bound for compositions by a different argument: Jensen's formula for the zeros of
-the associated polynomials in the frequency, and a Chebyshev argument on a frequency window.
-
-\noindent\emph{Novelty and credit.}
-\begin{itemize}
-\item As far as we can tell, the following are new:
-\begin{itemize}
-\item the lower bound for compositions on normalized Denjoy--Carleman classes;
-\item the window lemma;
-\item the sharp threshold $\kappa e$;
-\item the dichotomy.
-\end{itemize}
-\item The upper bounds are standard (Fa\`a di Bruno with majorants), and the qualitative composition theory is classical
-\cite{RS14}.
+\item[(2)] \emph{Classes with $A(j)/j\to\infty$.} (2a) For every $\delta>0$ some admissible class has
+$N_{A'}(\varepsilon)=N_A^{((\kappa+\delta)e)}(\varepsilon)$ for small $\varepsilon$. (2b) For every $\theta<\kappa e$ there is
+$\varepsilon_\theta>0$ such that every admissible class satisfies $N_{A'}(\varepsilon)\ge N^{(\theta)}_A(\varepsilon)$ for
+$0<\varepsilon\le\varepsilon_\theta$. So the Bang degree is invariant exactly up to the change of the threshold $e\mapsto\kappa e$. If the class is
+quasianalytic, then $\inf_{A'}N_{A'}(\varepsilon)/N_A(\varepsilon)\to\infty$ as $\varepsilon\to0$, the infimum over all admissible classes; so there is no
+linear bound.
+\item[(3)] \emph{Dichotomy for bounded or divergent $A(j)/j$.} If $\sum1/A(j)=\infty$ and $A(j)/j$ is bounded or tends to $\infty$, then a linear bound
+holds in some admissible class if and only if $\sup_jA(j)/j<\infty$.
+\item[(4)] \emph{Example.} For $A(j)=j\log(j+e)$, $N^{(\theta)}_A(e^{-L})=L^{e^\theta+o(1)}$ as $L\to\infty$. Every admissible class has
+$\liminf_{\varepsilon\to0}\log N_{A'}(\varepsilon)/\log N_A(\varepsilon)\ge\gamma:=e^{e(\kappa-1)}$, and every exponent larger than $\gamma$ is attained as
+such a limit by some admissible class.
+\item[(5)] \emph{Algebra weights.} Let $\sum1/A(j)=\infty$ and $\frac{M_{i+j}}{(i+j)!}\ge\frac{M_i}{i!}\frac{M_j}{j!}$ for all $i,j\ge0$ (this holds if
+$A(j)/j$ is nondecreasing). Then the following are equivalent: a linear bound holds in some admissible class; $\sup_jA(j)/j<\infty$;
+$\sup_k(M_k/k!)^{1/k}<\infty$.
+\item[(6)] \emph{Large weights.} There is $C_1(\varphi)$ such that no admissible class has a linear bound if $\sum1/A(j)=\infty$, $\sup_jA(j)/j=\infty$ and
+$A(j)\ge C_1(\varphi)j$ for all large $j$. The same holds if $A(j)\ge cj$ for all large $j$, with some $c>0$, and $\kappa>2+\frac2{ec}$.
+\item[(7)] \emph{No dichotomy in general.} For every $\varphi$ there is a quasianalytic logarithmically convex class with
+$\sup_k(M_k/k!)^{1/k}=\infty$ (so $\sup_jA(j)/j=\infty$) for which some admissible class has a linear bound. An example is $A(j)=1$ for $j\le n_0$ and
+$A(j)=a_i$ for $n_{i-1}<j\le n_i$, $i\ge1$, where $a_i=n_{i-1}^{1+\gamma}$ and $n_i=\lceil e^{a_i}\rceil$, with a small $\gamma=\gamma(\varphi)>0$ and a large
+integer $n_0$. For $\varphi(x)=x+x(1-x)/10$ there is also such a class with $0<\liminf_jA(j)/j<\infty$.
+\item[(8)] \emph{A lower bound for every weight.} For every sequence $M_j>0$, every $C^\infty$ diffeomorphism $\varphi$ of $[0,1]$, every $q<\kappa$ and every $C$
+there is $j$ with
+\[
+\sup\{\|(f\circ\varphi)^{(j)}\|:\ \|f^{(i)}\|\le M_i\ \text{for all }i\}>C\,q^jM_j .
+\]
+If $M_j=A(1)\cdots A(j)$ with $A$ nondecreasing, the supremum is at least $2(\kappa/2)^jM_j$ for every $j\ge1$.
+\item[(9)] \emph{A bound in every class.} For every quasianalytic class $\mathcal C_A$ and every $\varphi$ there is $K=K(\varphi)$ such that the class with
+$A'(j)=K\max(A(j),j)$ is admissible and quasianalytic. So $\mathfrak n_{f\circ\varphi}\le\Phi(\mathfrak n_f)<\infty$ for all $f\in\mathcal C_A$, $f\not\equiv0$, with
+$\Phi(n)=N_{A'}(e^{-(n+1)})$.
 \end{itemize}
 
-\noindent\emph{What remains.} Quasianalytic classes with $\sup_k(M_k/k!)^{1/k}=\infty$ but $\liminf_jA(j)/j<\infty$.
+\pagebreak[4]
+\noindent\emph{Main ideas of the proofs.}
+\begin{itemize}
+\item \emph{Upper bounds.} Cauchy's estimates for $\varphi$ and the Fa\`a di Bruno formula. In (1) they give an analytic class, and in (2) the class
+$M'_j=C_\delta(\kappa+\delta)^jM_j$, whose Bang sums are those of $A$ with the threshold $(\kappa+\delta)e$.
+\item \emph{Lower bounds for compositions.} Since $A$ is nondecreasing, the functions $f(y)=M_jA(j)^{-j}\cos(\sigma y+\tau)$, $|\sigma|\le A(j)$, satisfy
+$\|f^{(i)}\|\le M_i$ for all $i$. At a point where $|\varphi'|=\kappa$ the $j$-th derivative of $e^{i\sigma\varphi}$ is, up to a factor of modulus one, a polynomial in
+$\sigma$ of degree $j$ with leading coefficient of modulus $\kappa^j$. By Chebyshev's theorem its maximum on $[-A(j),A(j)]$ is at least $2(\kappa A(j)/2)^j$; this is the
+second part of (8). Jensen's formula shows that few of its zeros are large compared with $j$; so $M'_j\ge q^jM_j$ for every $q<\kappa$ and all large $j$ with
+$A(j)\ge C_1j$, $C_1=C_1(\varphi,q)$. The first part of (8) comes from the iteration of a map with a repelling fixed point.
+\item \emph{A window lemma.} If $M'_j\ge e^{-D}q^jM_j$ for all $j$, then
+$\sum_{L<j\le N}1/A'(j)\le q^{-1}\sum_{L<j\le N}1/A(j)+e^{D/L}L/(e\,q\,M_L^{1/L})$ for all $1\le L<N$. For $A(j)/j\to\infty$ the last term is $o(1)$; this gives (2b). If
+only $A(j)\ge cj$, it is at most $(1+o(1))/(qc)$; then a jump of $A$ at the end of a window $(L,N]$ with $\sum_{L<j\le N}1/A(j)\approx e$ makes $N_{A'}/N_A$ unbounded, and this is (6).
+\item \emph{(5)} follows from (1), (2) and Fekete's lemma: $\lim(M_k/k!)^{1/k}$ exists, and if it is infinite, then $A(j)/j\to\infty$, because $A(j)\ge M_j^{1/j}$.
+\item \emph{(7) and (9).} The Fa\`a di Bruno formula and Cauchy's estimates give a constant $B=B(\varphi)$ with
+$\|(f\circ\varphi)^{(j)}\|\le B^jj!\,m_j$ for $f\in\mathcal C_A$, $m_j=\max_{k\le j}M_k/k!$. The numbers $A'(j)=Bj\,m_j/m_{j-1}$ are nondecreasing and at most
+$B\max(A(j),j)$. So this $A'$ is admissible, and so is $B\max(A(j),j)$, which is quasianalytic if $A$ is: by Cauchy's condensation test
+$\sum2^k/A(2^k)=\infty$, hence $\sum\min(2^k/A(2^k),1)=\infty$. This is (9). In the example in (7), with $\gamma=\frac14e^{-eB}$ and $t=1/\gamma$, one has
+$A'(j)=Bj$ for $a_i<j\le tn_i$: on $(a_i,n_i]$ because $A(j)<j$, and on $(n_i,tn_i]$ because $M_j\le j!$ there. As $\sum_{L<j\le N}1/(Bj)\ge e$ if
+$N+1\ge e^{eB}(L+1)$, this gives $N_{A'}(e^{-L})\le C(L+1)$ for $a_i\le L<n_i$ (and for $L<n_0$), and $N_{A'}(e^{-L})\le Ca_i$ for $n_{i-1}\le L<a_i$; in the
+latter range $N_A(e^{-L})\ge a_i$, because $A=a_i$ on $(n_{i-1},n_i]$, and always $N_A(e^{-L})\ge[L]$. So a linear bound holds. In the second example $A(j)=cj$ outside long intervals on which $A$ is constant,
+and $A'$ is a multiple of $A$ except on some intervals, where it is replaced by its geometric mean.
+\end{itemize}
+
+\noindent\emph{Novelty and credit.} As far as we can tell the following are new: the lower bounds for compositions on normalized Denjoy--Carleman classes, except the
+case of (8), first part, for the weights in \cite{FK04}, which follows from \cite[Theorem~1.2]{FK04} (Section~\ref{sec:prev}); the window lemma; the sharp
+threshold $\kappa e$; and (3)--(7), (9). The upper bounds are standard, the qualitative composition theory is classical \cite{RS14}, and the idea of iterating a map with a fixed point is that of \cite{FK04}.
+
+\noindent\emph{What remains open.} A criterion for the linear bound for logarithmically convex weights with $\sup_jA(j)/j=\infty$ and
+$\liminf_jA(j)/j<C_1(\varphi)$. By (6) and (7) it cannot be expressed by $\sup_jA(j)/j$ or $\sup_k(M_k/k!)^{1/k}$ alone.
 
 The proofs in this section were generated using Grok Bot using Grok Build.
+All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
 
-\noindent Audit record: \texttt{targets/bang-degree/AUDIT.md} (hostile audit and blind reconstruction, December 2026).
+\noindent Paper: Curated by Paata Ivanisvili, \emph{On the Bang degree of smooth functions: polynomials, arithmetic operations and changes of variable} (\texttt{paper/bang-degree/main.pdf}, 18~pp.; paper final, passed two independent paper audits). The same paper treats N143 and N144.
+
+\noindent Audit records: \texttt{targets/bang-degree-2/AUDIT.md} and \texttt{targets/bang-degree/AUDIT.md} (hostile audits and blind reconstructions, December 2026).
 
 \begin{thebibliography}{99}
 \bibitem{NSV} F.~Nazarov, M.~Sodin, A.~Volberg, \emph{Lower bounds for quasianalytic functions, I. How to control smooth functions?}, Math.\ Scand.\ \textbf{95} (2004), no.~1, 59--79, DOI 10.7146/math.scand.a-14449, arXiv:math/0208233.
+\bibitem{Kam98} H.~Kamowitz, \emph{Endomorphisms of Banach algebras of infinitely differentiable functions}, in: Banach Algebras '97 (E.~Albrecht, M.~Mathieu, eds.), de~Gruyter, Berlin, 1998, 273--286, DOI 10.1515/9783110802009.273.
+\bibitem{FK00} J.~F.~Feinstein, H.~Kamowitz, \emph{Endomorphisms of Banach algebras of infinitely differentiable functions on compact plane sets}, J.\ Funct.\ Anal.\ \textbf{173} (2000), 61--73, DOI 10.1006/jfan.1999.3555, arXiv:math/9905135.
+\bibitem{FK04} J.~F.~Feinstein, H.~Kamowitz, \emph{Compact endomorphisms of Banach algebras of infinitely differentiable functions}, J.\ London Math.\ Soc.\ (2) \textbf{69} (2004), 489--502, DOI 10.1112/S0024610703005131, arXiv:math/0205020.
+\bibitem{FK04b} J.~F.~Feinstein, H.~Kamowitz, \emph{Compact homomorphisms between Dales--Davie algebras}, in: Banach Algebras and Their Applications, Contemp.\ Math.\ \textbf{363}, Amer.\ Math.\ Soc., 2004, 81--87, DOI 10.1090/conm/363/06643, arXiv:math/0311091.
 \bibitem{Rai1} A.~Rainer, \emph{Effective quasianalytic Remez inequalities on tame sets}, arXiv:2606.08183 (2026).
 \bibitem{Rai2} A.~Rainer, \emph{B\'ezout bounds and rational points on quasianalytic graphs}, arXiv:2610.21725 (2026).
 \bibitem{RS14} A.~Rainer, G.~Schindl, \emph{Composition in ultradifferentiable classes}, Studia Math.\ \textbf{224} (2014), no.~2, 97--131.

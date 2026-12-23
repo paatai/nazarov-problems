@@ -1,0 +1,10 @@
+m=1: first term 3/7  sum of 30 terms 0.568625  bound 3/7+(32/27)(pi^2/8-1) = 0.7055  terms <= 32/(27 j^2): True
+m=2: first term 2/5  sum of 30 terms 0.423763  terms <= 4.7/(j+1)^4: True
+m=4 i=1: N_i <= 0.306656, tail part 2.5e-10, tail monotone: True, first terms 9.375e-02 2.787e-04 8.208e-06 6.243e-07
+m=4 i=3: N_i <= 0.049865, tail part 1.9e-06, tail monotone: True, first terms 1.982e-03 3.648e-04 8.991e-05 2.834e-05
+m=4: Theta_m <= 0.45770 ;  first term 3/8  l_m on s^(2k): ['1', '-4', '8/3']
+m=8 i=1: N_i <= 0.211300, tail part 2.2e-23, tail monotone: True, first terms 4.464e-02 4.763e-06 1.068e-08 9.882e-11
+m=8 i=3: N_i <= 0.008785, tail part 2.4e-18, tail monotone: True, first terms 7.621e-05 9.305e-07 2.530e-08 1.243e-09
+m=8 i=5: N_i <= 0.001662, tail part 2.4e-14, tail monotone: True, first terms 2.382e-06 3.279e-07 4.476e-08 7.276e-09
+m=8 i=7: N_i <= 0.000800, tail part 5.1e-11, tail monotone: True, first terms 2.974e-07 1.965e-07 8.553e-08 3.467e-08
+m=8: Theta_m <= 0.42790 ;  first term 5/14  l_m on s^(2k): ['1', '-8', '16', '-64/5', '128/35']

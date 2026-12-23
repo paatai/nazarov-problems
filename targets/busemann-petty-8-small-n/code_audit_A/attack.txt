@@ -1,0 +1,27 @@
+n = 3, 150 bodies, lambda in [1.0013,1.0602]; min of L/J: 8.487
+   smallest slack: E a = 1: 4.0e-06, r <= min h: -1.6e-15, rho <= R: 1.9e-03, lam >= (E rho^n)^2: 6.4e-04, lam <= (n+2)/3: 6.1e-01, (d) p=1: 5.6e-02, (d) p=3: 1.0e-01, (d) p=4: 2.2e-01, (d) p=8: 6.1e-01, (d) p=20: 9.4e-01, (d) p=40: 9.9e-01, (e): 6.4e-04, Lemma 3: 1.3e-03, E omega <= 0: 9.0e-05, Lemma 4: 9.4e-03, Lemma 5: E U - E t^2: 4.2e-05, Lemma 5: C* E t^2 - J: 5.2e-06, Theorem B: L - J: 1.0e-02
+n = 4, 150 bodies, lambda in [1.0011,1.0546]; min of L/J: 11.384
+   smallest slack: E a = 1: 1.6e-06, r <= min h: -2.1e-15, rho <= R: 7.7e-04, lam >= (E rho^n)^2: 4.8e-04, lam <= (n+2)/3: 9.5e-01, (d) p=1: 7.1e-02, (d) p=3: 1.3e-01, (d) p=4: 2.8e-01, (d) p=8: 7.3e-01, (d) p=20: 9.9e-01, (d) p=40: 1.0e+00, (e): 4.6e-03, Lemma 3: 1.9e-03, E omega <= 0: 9.0e-05, Lemma 4: 1.0e-02, Lemma 5: E U - E t^2: 5.5e-05, Lemma 5: C* E t^2 - J: 2.3e-06, Theorem B: L - J: 1.1e-02
+n = 5, 150 bodies, lambda in [1.0002,1.0487]; min of L/J: 14.769
+   smallest slack: E a = 1: 2.0e-06, r <= min h: -2.4e-15, rho <= R: 4.9e-03, lam >= (E rho^n)^2: 7.8e-05, lam <= (n+2)/3: 1.3e+00, (d) p=1: 8.1e-02, (d) p=3: 1.5e-01, (d) p=4: 3.2e-01, (d) p=8: 7.9e-01, (d) p=20: 1.0e+00, (d) p=40: 1.0e+00, (e): 3.0e-04, Lemma 3: 8.4e-04, E omega <= 0: 1.9e-05, Lemma 4: 3.8e-03, Lemma 5: E U - E t^2: 9.7e-06, Lemma 5: C* E t^2 - J: 3.1e-08, Theorem B: L - J: 4.0e-03
+n = 6, 150 bodies, lambda in [1.0003,1.0434]; min of L/J: 18.148
+   smallest slack: E a = 1: 3.6e-06, r <= min h: -2.7e-15, rho <= R: 1.9e-05, lam >= (E rho^n)^2: 1.0e-04, lam <= (n+2)/3: 1.6e+00, (d) p=1: 8.8e-02, (d) p=3: 1.7e-01, (d) p=4: 3.5e-01, (d) p=8: 8.3e-01, (d) p=20: 1.0e+00, (d) p=40: 1.0e+00, (e): 2.7e-04, Lemma 3: 1.2e-03, E omega <= 0: 2.9e-05, Lemma 4: 4.3e-03, Lemma 5: E U - E t^2: 1.3e-05, Lemma 5: C* E t^2 - J: 1.1e-07, Theorem B: L - J: 4.7e-03
+n = 8, 150 bodies, lambda in [1.0002,1.0354]; min of L/J: 27.883
+   smallest slack: E a = 1: 7.1e-06, r <= min h: -2.8e-15, rho <= R: 7.7e-03, lam >= (E rho^n)^2: 6.0e-05, lam <= (n+2)/3: 2.3e+00, (d) p=1: 9.7e-02, (d) p=3: 1.9e-01, (d) p=4: 3.9e-01, (d) p=8: 8.7e-01, (d) p=20: 1.0e+00, (d) p=40: 1.0e+00, (e): 3.0e-04, Lemma 3: 8.4e-04, E omega <= 0: 2.3e-05, Lemma 4: 2.5e-03, Lemma 5: E U - E t^2: 7.6e-06, Lemma 5: C* E t^2 - J: 8.4e-08, Theorem B: L - J: 2.8e-03
+n = 4, minimisation of L/J, start 0 (5 points): 23.6068
+n = 4, minimisation of L/J, start 1 (2 points): 23.6068
+n = 4, minimisation of L/J, start 2 (4 points): 23.6068
+n = 4, minimisation of L/J, start 3 (5 points): 11.5255
+n = 4, minimisation of L/J, start 4 (3 points): 17.0367
+n = 4, minimisation of L/J, start 5 (5 points): 23.6068
+n = 4, minimisation of L/J, start 6 (2 points): 17.0367
+n = 4, minimisation of L/J, start 7 (2 points): 23.6068
+n = 4, minimisation of L/J, start 8 (3 points): 17.0366
+n = 4, minimisation of L/J, start 9 (3 points): 23.6068
+n = 4, minimisation of L/J, start 10 (2 points): 23.6068
+n = 4, minimisation of L/J, start 11 (3 points): 15.2582
+smallest quotient found: 11.5255
+
+real	1m49.016s
+user	0m22.333s
+sys	0m0.106s

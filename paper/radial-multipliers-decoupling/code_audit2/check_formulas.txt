@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+exact formulas of Lemma 2.2 and (3.1): largest error 4.3e-14
+exponents of Sections 3, 4, 7: correct for d = 3..11
+Lemma 6.2(b): smallest quotient determinant / (sigma^5/8) in 200000 tests: 4.24
+chain: ratios of logarithms in [1+0.999 kappa, 1+1.001 kappa]; largest quotient in (6.15): 0.9501 / kappa
+chain: ratios of logarithms in [1+1.000 kappa, 1+1.000 kappa]; largest quotient in (6.15): 0.9983 / kappa
+from (6.14) alone the quotient can be as large as (2+kappa)/kappa: 2.0001 / kappa
+Lemma 6.3: 14 kappa = 0.0014 <= 0.002; n0 >= H^0.988; 4*0.987 = 3.948 > 3*(1+kappa)+0.01+0.32 = 3.3303
+Lemma 6.4: 4*0.0021 = 0.0084 < 0.019; N <= H^0.2085 < H^0.999
+beta integral in Section 7.4: correct

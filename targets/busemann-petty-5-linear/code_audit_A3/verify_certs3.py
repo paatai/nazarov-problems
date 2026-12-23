@@ -1,0 +1,239 @@
+# Curated by Paata Ivanisvili
+# Independent verification of the certificates of the type of part A3 (conditions (S), (P), (P'') of constructor_A3.md), own derivation and own arithmetic.
+#   usage: python3 verify_certs3.py ../code_A3/certs_n5.txt [part parts] > verify_certs3_n5.txt
+# (S): for even n exact rational polynomials in l (function spectral of ../code_audit_A2/verify_certs.py), all degrees; for odd n ball arithmetic, see spectral3.
+# (P): variables rho, D, c;  b = c(1-D)/rho,  theta = 2 b vt,  theta_2 = Z b^2 ze  with numbers vt, ze >= 0 on each box.  With G = sum w_j k_j' rho^{a_j'} D^{k_j'-1}
+#   (K_s+theta)^2/(4(Z b^2+theta_2)) = (vt - kappa + G/(2c))^2/(Z(1+ze)),  kappa = tau.gdot,
+#   so  V2 = Phi - theta D + theta_2 B^2  and  c^2 V1 = c^2 V2 + A^2 (c^2 K_y + (c(vt-kappa)+G/2)^2/(Z(1+ze)))  are polynomials in (D,c); their coefficients are
+#   Laurent polynomials in rho.  Upper bounds: Bernstein coefficients in (D,c), Taylor expansion of order K in rho with rigorous remainder (Arb, 113 bits).
+# (P''): Phi at D = 0 by exact division (function near_F), the other two conditions by ball arithmetic with one constant theta.
+import sys, os, math, time
+from flint import arb, fmpq, fmpq_poly, arb_mat, ctx
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'code_audit_A2'))
+import verify_certs as V1                       # my verifier of part A2: Laurent polynomials, condition (S) for even n
+from verify_certs import q, Cert, add, mul, sc, binom, K
+ctx.prec = 113
+
+def read3(fn):
+    tok = []
+    for line in open(fn):
+        if not line.startswith('#'): tok += line.split()
+    pos = 0; out = []
+    def f(m):
+        nonlocal pos
+        r = [q(float(t)) for t in tok[pos:pos+m]]; assert len(r) == m; pos += m; return r
+    while pos < len(tok):
+        C = Cert(); C.n, C.k, C.near, C.nom, C.nt, C.nF = map(int, tok[pos:pos+6]); pos += 6; k = C.k
+        C.fl = [float(t) for t in tok[pos:pos+4]]; C.c1, C.c2, C.r, C.R = f(4)
+        C.a = list(map(int, tok[pos:pos+k])); pos += k
+        T0, T1 = f(k*k), f(k*k); C.T0 = [T0[i*k:i*k+k] for i in range(k)]; C.T1 = [T1[i*k:i*k+k] for i in range(k)]
+        C.sig, C.tau = f(k), f(k); C.eta, C.Z, C.m1, C.m2, C.m1p, C.m2p = f(6)
+        w = f(3*C.nom); C.om = [w[3*j:3*j+3] for j in range(C.nom)]
+        w = f(2*C.nt); C.hat = [w[2*j:2*j+2] for j in range(C.nt)]
+        w = f(3*C.nF); C.F = [(int(w[3*j].p), int(w[3*j+1].p), w[3*j+2]) for j in range(C.nF)]
+        assert all(w[3*j].q == 1 and w[3*j+1].q == 1 for j in range(C.nF)) and all(x[1] >= 1 and x[2] >= 0 for x in C.F)
+        assert C.a[0] == C.n-1 and C.a[1] == C.n+2 and C.Z > 0 and 0 < C.r < C.R and 1 <= C.c1 < C.c2
+        assert all(o[2] >= 0 for o in C.om) and all(h[1] >= 0 for h in C.hat) and all(C.hat[j][0] < C.hat[j+1][0] for j in range(C.nt-1))
+        assert all(C.T0[i][j] == C.T0[j][i] and C.T1[i][j] == C.T1[j][i] for i in range(k) for j in range(k))
+        if C.near: assert C.c1 == 1 and C.m1 == 0 and C.m2 == 0 and all(o[1] == 0 for o in C.om)
+        out.append(C)
+    return out
+
+def nu_abs(n, l):                                # |nu_l| = (1/2)_m/((n-1)/2)_m, m = l/2; decreasing in the real variable l
+    l = arb(l); h = arb(1)/2; return (((l+1)*h).lgamma()-((l+n-1)*h).lgamma()+(arb(n-1)*h).lgamma()-h.lgamma()).exp()
+def spectral3(C):
+    """n even: exact polynomials in l (all degrees).  n odd: every l <= 400; then blocks L1 < l <= L2 = 1.01 L1 with nu_l, lambda_l replaced by intervals, both signs;
+       finally one box for all l > Lmax with 1/lambda_l in [0,1/lambda_Lmax], |nu_l| <= nu_Lmax (M_l/lambda_l is tested)"""
+    n, k = C.n, C.k
+    if n % 2 == 0:
+        nr = C.near; C.near = 0
+        try: return V1.spectral(C)
+        finally: C.near = nr
+    if not all(d > 0 for d in V1.minors(C.T0, list(range(1, k)))): return False, "l=0"
+    A = lambda M: [[arb(x) for x in r] for r in M]
+    T0, T1, s, t = A(C.T0), A(C.T1), [arb(x) for x in C.sig], [arb(x) for x in C.tau]; eta, Z = arb(C.eta), arb(C.Z); Om = sum((o[2] for o in C.om), fmpq(0))
+    def test(x, nu, extra=arb(0), skip=None):     # M/lambda with x = 1/lambda
+        M = [[T1[i][j]+x*T0[i][j] for j in range(k)] for i in range(k)]
+        for j in range(k): e = nu*(x*s[j]+t[j]); M[0][j] = M[0][j]+e; M[j][0] = M[j][0]+e
+        M[0][0] = M[0][0]+nu*nu*(eta*x-Z)+extra*x; idx = [i for i in range(k-1, -1, -1) if i != skip]
+        return V1.ldl([[M[i][j] for j in idx] for i in idx])
+    nu = arb(1); lam = lambda l: arb(l)*(l+n-2)
+    for l in range(2, 401, 2):
+        nu = -nu*(l-1)/(n-3+l)
+        if not (test(1/lam(l), nu, arb(Om), 1) if l == 2 else test(1/lam(l), nu)): return False, "l=%d" % l
+    assert nu_abs(n, 400).overlaps(abs(nu)); L = 400
+    while True:
+        nb = nu_abs(n, L).upper(); xb = (1/lam(L)).upper()
+        if test(arb(xb/2, xb/2), arb(0, nb)): return True, "l<=400, blocks for l<=%d, box for l>%d" % (L, L)
+        if L > 10**9: return False, "tail"
+        L2 = int(L*1.01)+2; x = arb((1/lam(L2)).lower()).union(1/lam(L)); v = nu_abs(n, L2).union(nu_abs(n, L))
+        if not (test(x, v) and test(x, -v)): return False, "block %d<l<=%d" % (L, L2)
+        L = L2
+
+# coefficient functions: key (i,j,p,s) = power of D, power of c, power of vt, type;  type 0: 1, 1: ze   (part V2);   2: 1, 3: 1/(1+ze)   (part c^2 E)
+def table(C, seg):
+    F, kap, Ky, A2 = V1.functions(C, seg); C0, C1, C2 = F[0], F[1], F[2]; T = {}; n = C.n
+    def put(key, f): T[key] = add(T.get(key, {}), f)
+    e = lambda p, v: {p: v}
+    put((0, 0, 0, 0), C0)
+    for a, k, w in C.F: put((k, 0, 0, 0), e(a-1, (n-1)*w))
+    put((0, 1, 0, 0), add(C1, C2)); put((1, 1, 0, 0), sc(fmpq(-1), C2)); put((1, 1, 1, 0), e(-1, fmpq(-2))); put((2, 1, 1, 0), e(-1, fmpq(2)))
+    put((0, 2, 0, 0), {-2: C.eta, -1: -C.m2p}); put((1, 2, 0, 0), {-2: -2*C.eta, -1: C.m2p}); put((2, 2, 0, 0), e(-2, C.eta))
+    ZR = C.Z*C.R*C.R; Z = C.Z
+    for i, (u, v) in enumerate([(ZR, -Z), (-4*ZR, 2*Z), (6*ZR, -Z), (-4*ZR, fmpq(0)), (ZR, fmpq(0))]): put((i, 2, 0, 1), {-4: u, -2: v})
+    put((0, 2, 0, 2), mul(A2, Ky)); G = {}
+    for a, k, w in C.F:
+        put((k, 2, 0, 2), mul(A2, e(a-1, (a+k)*w))); put((k-1, 2, 0, 2), mul(A2, e(a-1, -k*w))); G[k-1] = add(G.get(k-1, {}), e(a, k*w))
+    AZ = sc(1/Z, A2)
+    put((0, 2, 0, 3), mul(AZ, mul(kap, kap))); put((0, 2, 1, 3), mul(AZ, sc(fmpq(-2), kap))); put((0, 2, 2, 3), AZ)
+    for i, g in G.items():
+        put((i, 1, 0, 3), mul(AZ, sc(fmpq(-1), mul(kap, g)))); put((i, 1, 1, 3), mul(AZ, g))
+        for j, h in G.items(): put((i+j, 0, 0, 3), mul(AZ, sc(fmpq(1, 4), mul(g, h))))
+    return T, kap, Ky, A2, G
+
+def bern(N, a, b):
+    """matrix monomials -> Bernstein coefficients of degree N on [a,b] (values of the blossom)"""
+    a, b = arb(a), arb(b); pa = [arb(1)]; pb = [arb(1)]
+    for _ in range(N): pa.append(pa[-1]*a); pb.append(pb[-1]*b)
+    return [[sum((math.comb(i, u)*math.comb(N-i, m-u)*pb[u]*pa[m-u] for u in range(max(0, m-N+i), min(i, m)+1)), arb(0))/math.comb(N, m) for m in range(N+1)] for i in range(N+1)]
+
+class Seg3(V1.Seg):
+    def __init__(s, C, seg):
+        T, kap, Ky, A2, G = table(C, seg); s.C = C; s.keys = sorted(T); s.exps = sorted(set(e for f in T.values() for e in f)); s.ND = max(k[0] for k in s.keys)
+        s.B = [arb_mat(len(s.keys), len(s.exps), [arb(T[key].get(e, fmpq(0))*binom(e, k)) for key in s.keys for e in s.exps]) for k in range(K+1)]
+        fl = lambda f: [(e, float(arb(v).mid())) for e, v in f.items()]
+        s.kap, s.Ky, s.A2 = fl(kap), fl(Ky), fl(A2); s.Gf = [(i, fl(g)) for i, g in G.items()]; s.Ff = [(a, k, float(arb(w).mid())) for a, k, w in C.F]
+        s.Zf = float(arb(C.Z).mid()); s.Rf = C.fl[3]; s.r, s.R = arb(C.r), arb(C.R); s.cache = {}; s.cB = {}
+    def data(s, a, b):
+        key = (a, b)
+        if key in s.cache: return s.cache[key]
+        m = 0.5*(a+b); am = arb(m); d = arb.max((arb(b)-am).upper(), (am-arb(a)).upper()); p = arb_mat(len(s.exps), 1, [am**e for e in s.exps]); im = 1/am; T = []; w = arb(1)
+        for k in range(K):
+            T.append([x*w for x in (s.B[k]*p).entries()]); w = w*im
+        ball = arb(am, d); T.append((s.B[K]*arb_mat(len(s.exps), 1, [ball**(e-K) for e in s.exps])).entries())
+        f = lambda F: sum(v*m**e for e, v in F)
+        s.cache = {key: (T, [d**k for k in range(K+1)], m, f(s.kap), f(s.Ky), max(f(s.A2), 1e-300), (1-(arb(a)/s.H(b)).lower()).upper(), [(i, f(g)) for i, g in s.Gf], [(k, a*w*m**(a-1), k*w*m**(a-1)) for a, k, w in s.Ff])}
+        return s.cache[key]
+    def choose(s, dat, D, c):
+        m, kap, Ky0, A2, Gs, Fs = dat[2], dat[3], dat[4], dat[5], dat[7], dat[8]
+        b = c*(1-D)/m; Ky = Ky0+sum(u*D**k-v*D**(k-1)*(1-D) for k, u, v in Fs); kp = kap-sum(g*D**i for i, g in Gs)/(2*c); Zb = s.Zf*b*b; h = m/(1-D); B2 = max(s.Rf**2/h**2-1, 0.)
+        best = None; zs = [0.]
+        if Ky < 0 and B2 > 1e-9:
+            z = -Ky*D*D/B2**2/Zb-1
+            if z > 0: zs += [z, .5*z, .25*z]
+        if D*D > .5*A2*B2: zs += [.3, 1., 3., 10., 40.]
+        for ze in zs:
+            Zz = s.Zf*(1+ze)
+            for vt in (kp+Zz*b*D/A2, kp+math.sqrt(max(0., -Ky*Zz)), kp, 0.):
+                vt = max(vt, 0.); u = -2*b*vt*D+ze*Zb*B2+max(0., A2*(Ky+(vt-kp)**2/Zz))
+                if best is None or u < best[0]: best = (u, vt, ze)
+        return best[1], best[2]
+    def mats(s, N, a, b):
+        key = (N, a, b)
+        if key not in s.cB:
+            if len(s.cB) > 4000: s.cB = {}
+            s.cB[key] = bern(N, a, b)
+        return s.cB[key]
+    def bound(s, a, b, D1, D2, c1, c2):
+        dat = s.data(a, b); T, dd = dat[0], dat[1]; vt, ze = s.choose(dat, .5*(D1+D2), .5*(c1+c2)); vt, ze = arb(vt), arb(ze); N = s.ND
+        mult = [[arb(1), ze, arb(1), 1/(1+ze)][ty]*(vt**p) for (_i, _j, p, ty) in s.keys]; F2 = []; F1 = []
+        for k in range(K+1):
+            A = [[arb(0)]*3 for _ in range(N+1)]; E = [[arb(0)]*5 for _ in range(N+1)]; t = T[k]
+            for z, (i, j, p, ty) in enumerate(s.keys):
+                if ty < 2: A[i][j] = A[i][j]+mult[z]*t[z]
+                else: E[i][j] = E[i][j]+mult[z]*t[z]
+            for i in range(N+1):
+                for j in range(3): E[i][j+2] = E[i][j+2]+A[i][j]
+            F2.append(A); F1.append(E)
+        MD = arb_mat(s.mats(N, D1, D2)); out = []; sp = [0., 0., 0.]
+        topD = [arb(D2)**i for i in range(N+1)]; topc = [arb(c2)**j for j in range(5)]
+        for F, Nc in ((F2, 2), (F1, 4)):
+            MC = arb_mat(s.mats(Nc, c1, c2)).transpose(); rem = arb(0)
+            for k in range(2, K+1): rem += dd[k]*sum((abs(F[k][i][j])*topD[i]*topc[j] for i in range(N+1) for j in range(Nc+1)), arb(0))
+            rem = rem.upper(); X0, X1 = arb_mat(F[0]), arb_mat(F[1])*dd[1]; M = None; R0 = MD*X0*MC; R1 = MD*X1*MC
+            e0, e1 = R0.entries(), R1.entries(); w = Nc+1
+            for x, y in zip(e0, e1):
+                z = (x+abs(y)).upper(); M = z if M is None else arb.max(M, z)        # linear in xi: maximum over the two signs
+            out.append((M+rem).upper()); f = [float(x.mid()) for x in e0]
+            sp[1] = max(sp[1], N*max(abs(f[i+w]-f[i]) for i in range(len(f)-w))); sp[2] = max(sp[2], Nc*max(abs(f[i+1]-f[i]) for i in range(len(f)-1) if (i+1) % w)); sp[0] = max(sp[0], 2*max(abs(float(y.mid())) for y in e1)+3*float(rem.mid()))
+        return out[0], out[1], tuple(sp)
+
+def condP3(C, skip=None, maxbox=3000000):
+    nodes = [C.r]+[h[0] for h in C.hat if C.r < h[0] < C.R]+[C.R]; cuts = []; fl = lambda z: int(z.p)/int(z.q)
+    for a, b in zip(nodes[:-1], nodes[1:]):
+        seg = sum(1 for h in C.hat if h[0] <= a); pts = [fl(a), fl(b)]
+        if skip: pts = sorted(set(pts+[t for t in (1-skip[0], 1+skip[0]) if pts[0] < t < pts[1]]))
+        cuts += [(seg, x, y) for x, y in zip(pts[:-1], pts[1:])]
+    nb = 0; worst = -1e9; c1, c2 = fl(C.c1), fl(C.c2)
+    for seg, a, b in cuts:
+        s = Seg3(C, seg); DM = float(s.data(a, b)[6])*(1+1e-15); st = [(a, b, 0., DM, c1, c2)]
+        if skip and a >= 1-skip[0] and b <= 1+skip[0]:
+            st = [(a, b, skip[1], DM, c1, c2)] if DM > skip[1] else []
+            if 1+skip[2] < c2: st.append((a, b, 0., min(skip[1], DM), 1+skip[2], c2))
+        while st:
+            B = st.pop(); a1, b1, D1, D2, ca, cb = B
+            if arb(D1) > s.data(a1, b1)[6]: continue
+            nb += 1
+            if nb > maxbox: return False, nb, "too many boxes, last %s" % (B,)
+            v2, v1, sp = s.bound(*B)
+            if v2 < 0 and v1 < 0: worst = max(worst, float(v2), float(v1)); continue
+            if b1-a1 < 1e-9 and D2-D1 < 1e-9: return False, nb, "FAIL %s %s %s" % (B, v2, v1)
+            i = max(range(3), key=lambda j: sp[j]); lo, hi = [(a1, b1), (D1, D2), (ca, cb)][i]
+            if hi-lo < 1e-10: i = 0 if b1-a1 > D2-D1 else 1; lo, hi = [(a1, b1), (D1, D2)][i]
+            m = .5*(lo+hi); L, Rr = list(B), list(B); L[2*i+1] = m; Rr[2*i] = m; st += [tuple(L), tuple(Rr)]
+    return True, nb, worst
+
+def near_F(C):
+    """Phi at D=0: rho^m Phi = A (rho-1)^2 + B (rho-1)(c-1) + G (c-1)^2 by exact division; returns the polynomials A,B,G"""
+    F, kap, Ky, A2 = V1.functions(C, C.nt); C0, C1, C2 = F[0], F[1], F[2]; im = {-1: fmpq(1)}; im2 = {-2: fmpq(1)}
+    F0 = add(C0, C1, C2, sc(C.eta, im2), sc(-C.m2p, im)); F1 = add(C1, C2, sc(2*C.eta, im2), sc(-2*C.m2p, im)); F2 = add(sc(C.eta, im2), sc(-C.m2p, im))
+    m = -min(min(f) for f in (F0, F1, F2)); L = fmpq_poly([0, 1])
+    poly = lambda f: fmpq_poly([f.get(e-m, fmpq(0)) for e in range(max(f)+m+1)])
+    A, rA = divmod(poly(F0), (L-1)*(L-1)); B, rB = divmod(poly(F1), L-1)
+    return (A, B, poly(F2), kap, Ky) if rA == 0 and rB == 0 else None
+def ball(lo, hi):                               # ball that contains [lo,hi] (arb end points)
+    lo, hi = arb(lo), arb(hi); m = ((lo+hi)/2).mid(); return arb(m, arb.max((hi-m).upper(), (m-lo).upper()))
+def near_ball3(C):
+    t = near_F(C)
+    if t is None: return None
+    A, B, G, kap, Ky = t; pe = lambda p, x: sum((arb(v)*x**i for i, v in enumerate(p.coeffs())), arb(0)); ev = lambda f, x: sum((arb(v)*x**e for e, v in f.items()), arb(0))
+    S = add(*[sc(C.sig[i], add({C.a[i]: fmpq(1)}, {0: fmpq(-1)})) for i in range(C.k)]); one = arb(1); Z = arb(C.Z)
+    w1 = sum((float(arb(w).mid()) for a, k, w in C.F if k == 1), 0.); f1 = lambda f: float(sum((arb(v) for v in f.values()), arb(0)).mid()); Zf = float(Z.mid())
+    ks = -2*f1(kap)+w1; ky = f1(Ky)-w1; lo = max((C.n-1)*w1, 0.)
+    if ky >= 0: return None
+    hi = -ks+2*math.sqrt(-ky*Zf); lo2 = max(lo, -ks-2*math.sqrt(-ky*Zf))
+    if hi <= lo2: return None
+    for j, c3 in [(6, 1), (7, 1), (8, 1), (9, 1)]+[(j, 0) for j in range(7, 14)]:
+        d1 = d2 = 2.0**-j; ctop = C.c2 if c3 else min(C.c2, 1+q(d1))
+        if any(not h[0] <= 1-q(d1) for h in C.hat): continue
+        for lamb in (.5, .35, .65, .2, .8):
+            th = arb(lo2+lamb*(hi-lo2)); ok = True; NN = 8
+            for i in range(-NN, NN):
+                x = ball(one+arb(i)*d1/NN, one+arb(i+1)*d1/NN); aa, bb, gg = pe(A, x), pe(B, x), pe(G, x)
+                if not (aa < 0 and gg < 0 and 4*aa*gg-bb*bb > 0): ok = False; break
+                kp, ky0, Sx = ev(kap, x), ev(Ky, x), ev(S, x)
+                for u in range(4):
+                    D = ball(arb(u)*d2/4, arb(u+1)*d2/4)
+                    for v in range(4):
+                        dc = (arb(ctop)-1)/4; c = ball(one+v*dc, one+(v+1)*dc); b = c*(1-D)/x
+                        KY = ky0+sum((arb(w)*x**(a-1)*(a*D**k-k*D**(k-1)*(1-D)) for a, k, w in C.F), arb(0)); KS = -2*b*kp+sum((arb(w)*k*x**(a-1)*D**(k-1)*(1-D) for a, k, w in C.F), arb(0))
+                        dP = (2*Sx+2*arb(C.eta)*(b-1)-arb(C.m2p)*(c-1))*(-c/x)+(C.n-1)*sum((arb(w)*k*x**(a-1)*D**(k-1) for a, k, w in C.F), arb(0))
+                        if not (KY+(KS+th)**2/(4*Z*b*b) < 0 and dP-th < 0): ok = False; break
+                    if not ok: break
+                if not ok: break
+            if ok: return d1, d2, (C.fl[1]-1 if c3 else d1)
+    return None
+
+def main():
+    fn = sys.argv[1]; part, parts = (int(sys.argv[2]), int(sys.argv[3])) if len(sys.argv) > 3 else (0, 1)
+    certs = read3(fn); good = tot = 0; t0 = time.time()
+    if part == 0: print("# Curated by Paata Ivanisvili")
+    for i, C in enumerate(certs):
+        if i % parts != part: continue
+        okS, msg = spectral3(C); skip = None; okN = True
+        if C.near: skip = near_ball3(C); okN = skip is not None
+        okP, nb, w = condP3(C, skip) if okS and okN else (False, 0, "")
+        ok = okS and okN and okP; good += ok; tot += nb
+        print("%d n=%d near=%d c=[%r,%r] r=%r R=%r : %s  S: %s; %sP: %d boxes, largest %s" % (i, C.n, C.near, *C.fl, "VERIFIED" if ok else "NOT_VERIFIED", msg, ("ball: d=%s; " % (skip,)) if C.near else "", nb, "%.2e" % w if okP else w)); sys.stdout.flush()
+    print("# part %d/%d: %d certificates in the file, %d verified in this part, %d boxes, %.0f s" % (part, parts, len(certs), good, tot, time.time()-t0))
+if __name__ == "__main__": main()

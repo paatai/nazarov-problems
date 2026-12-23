@@ -120,3 +120,56 @@ auditors' texts are used verbatim except in item 15.
 - **Audit 2 optional suggestion 5** (Corollary 3.2(d): a half-sentence on completing the probability space): would change
   the statement or the proof of Corollary 3.2(d). The σ-algebras 𝓕(V) are already defined as completed (§2.2), and both
   audits found (d) correct as used.
+
+## Version 1.1 (20:49 PT, 22 December 2026): three questions of the paper have been answered since, and one claim of novelty was too broad
+
+1. Abstract.
+   - Old: `The upper tail remains open. We show that for the Bargmann--Fock field it would follow from a bound on joint exponential moments of the numbers of components in unit boxes and of zeros on their edges, which we state as an open problem (Lemma~U), and that for finite-range fields an exponential tail of the count in a single box is necessary.`
+   - New: `We show that for the Bargmann--Fock field the upper tail at the same speed follows from a bound on joint exponential moments of the numbers of components in unit boxes and of zeros on their edges (Lemma~U), which is proved in a later paper, and that for finite-range fields an exponential tail of the count in a single box is necessary.`
+2. Abstract, last sentence.
+   - Old: `We do not address the second part of the question, which concerns ensembles on compact manifolds that do not consist of eigenfunctions, such as Kostlan's ensemble.`
+   - New: `The second part of the question, which concerns ensembles on compact manifolds such as Kostlan's, is treated in later papers.`
+3. Section 1.4, credit.
+   - Old: `As far as we can tell, Theorem~\ref{thm:lower} is new. Its probabilistic scheme`
+   - New: `As far as we can tell, Theorem~\ref{thm:lower} is new if the covariance is not compactly supported; for compactly supported covariances it follows from the block argument of \cite{RV19,BMR20}, run at a fixed scale. (Added on 22 December 2026: the theorem also follows from the lower-deviation half of the argument of \cite{NS09}, that is, from Gaussian isoperimetry; see \cite[item~(16)]{N095}.) Its probabilistic scheme`
+4. Section 1.5.
+   - Old: `The upper tail (U) remains open for every planar field that is not an eigenfunction field: Theorem~\ref{thm:upper} is \emph{conditional} on Lemma~U (Problem~\ref{prob:U}), which we cannot prove, and`
+   - New: `When this paper was written, the upper tail (U) was open for every planar field that is not an eigenfunction field: Theorem~\ref{thm:upper} is \emph{conditional} on Lemma~U (Problem~\ref{prob:U}), which we do not prove here, and`
+5. Section 1.5, end.
+   - Old: `or long-range fields, and the constant $c(\eps)$ in Theorem~\ref{thm:lower} is not explicit.`
+   - New: `or long-range fields, and the constant $c(\eps)$ in Theorem~\ref{thm:lower} is not explicit. (Added on 22 December 2026: the upper tail and part (b) have been settled since for the main examples, in every dimension; see Section~\ref{sec:open}.)`
+6. Section 7.3.
+   - Old: `By Proposition~\ref{prop:necessary}, exponential moments of the local count cannot be avoided for finite-range fields; for the Bargmann--Fock field, which is real-analytic, it is natural to expect that both statements hold. For the edges one may try Jensen's formula for the entire functions $\zeta\mapsto F(c+\zeta\tau)$ along the edges, the Borell--TIS inequality for the complexified field, and bounds on the joint density of the values of $F$ at separated points. For the components inside unit boxes we do not know a proof; a natural missing deterministic ingredient would be a bound of the form $N(u;\operatorname{int}U)\le C(1+\log(M_2(u)/\sup_U|u|))^\kappa$ for functions $u$ that extend holomorphically to a complex neighbourhood of size $2$ of $U=[0,1]^2$, where $M_2(u)$ is the supremum of the extension, combined with a joint small-ball estimate for $\sup_{U_i}|F|$ over separated boxes. We have not proved either ingredient, and nothing in this paper depends on them. For fields that are only finitely smooth, Lemma~U may fail; we do not know whether the upper tail at speed $R^2$ holds for them.`
+   - New: `By Proposition~\ref{prop:necessary}, exponential moments of the local count cannot be avoided for finite-range fields. We did not know a proof of Lemma~U when this paper was written. It is now proved in \cite[Theorem~1.6]{Iva26b}. For the upper tail of fields that are only finitely smooth see Section~\ref{sec:open}(1).`
+7. Section 8, items (1)-(3).
+   - Old: `\item[(1)] \emph{The upper tail.} Prove (U) at speed $R^2$ for the Bargmann--Fock field, for instance by proving Lemma~U (Problem~\ref{prob:U}); by Theorem~\ref{thm:upper} this would complete part (a) of the question for this field. For which fields $q*W$ does (U) hold at speed $R^2$? By Proposition~\ref{prop:necessary}, for finite-range fields an exponential tail of the count in a unit box is necessary.
+\item[(2)] \emph{Part (b) of the question.} Exponential concentration for ensembles on compact manifolds that do not consist of eigenfunctions, such as Kostlan's ensemble of degree $n$ on $\mathbb S^m$ (where the natural rate is $e^{-cn^{m/2}}$) or the trigonometric ensemble on the torus, is not addressed here; even the lower tail at this rate is open (for Kostlan's ensemble, Beliaev, Muirhead and Rivera \cite{BMR20} prove the lower-tail bound $c_1e^{-c_2n^{m/(m+2)}}$ for super-additive topological counts, among them the number of nodal components). The white-noise representation with a finite-range truncation used in Section~\ref{sec:lower} is not available for these ensembles in the same form.
+\item[(3)] \emph{Higher dimensions and other levels.} We expect that the proof of Theorem~\ref{thm:lower} extends to stationary fields $q*W$ on $\R^m$ with enough derivatives of $q$ in $L^2$ and $|q(x)|\le A(1+|x|)^{-\beta}$, $\beta>m$, giving speed $R^m$, and to components of level sets $\{F=t\}$ for which a law of large numbers is available; we have not written out these extensions.`
+   - New: `\item[(1)] \emph{The upper tail.} For which stationary fields does (U) hold, at the speed $R^m$ in dimension $m$? When this paper was written, this was open for every planar field that is not an eigenfunction field. \emph{Added on 22 December 2026:} (U) holds for the Bargmann--Fock field and for other analytic fields, in every dimension $m\ge2$ and at every level (\cite[Theorem~1.1]{Iva26b} for $m=2$, \cite[Theorem~1.1]{Iva26d} for all $m$). It also holds if the spectral density is bounded and comparable to $|\xi|^{-2s}$ at infinity with $s>\frac m2+2$; some of these fields have finite range \cite[item~(29)]{N095}.
+\item[(2)] \emph{Part (b) of the question} concerns ensembles on compact manifolds that do not consist of eigenfunctions, such as Kostlan's ensemble of degree $n$ on $\mathbb S^m$, where the natural rate is $e^{-cn^{m/2}}$. It is not addressed here. When this paper was written, even the lower tail at this rate was open; Beliaev, Muirhead and Rivera \cite{BMR20} proved the lower-tail bound $c_1e^{-c_2n^{m/(m+2)}}$. \emph{Added on 22 December 2026:} exponential concentration at the natural rate, in both directions and for all $m\ge2$, holds for Kostlan's ensemble, for random trigonometric polynomials on the torus and for band-limited functions on the round sphere (\cite{Iva26c} for $m=2$, \cite[Theorem~1.2]{Iva26d} for all $m$).
+\item[(3)] \emph{Higher dimensions and other levels.} The proof of Theorem~\ref{thm:lower} extends to $\R^m$, $m\ge2$, with the speed $R^m$, and to the components of $\{F=t\}$ for every $t\in\R$, if $q\not\equiv0$ is of class $C^3$, its derivatives up to order three are in $L^2$ and $|q(x)|\le A(1+|x|)^{-\beta}$ with $\beta>m$ \cite[item~(11)]{N095}.`
+8. References.
+   - Old: `\bibitem[Iva26b]{Iva26b}
+Curated by Paata Ivanisvili, \emph{Exponential concentration of the number of nodal components of planar Gaussian fields}, companion paper, 2026.`
+   - New: `\bibitem[Iva26b]{Iva26b}
+Curated by Paata Ivanisvili, \emph{Exponential concentration of the number of nodal components of planar Gaussian fields}, companion paper, 2026.
+
+\bibitem[Iva26c]{Iva26c}
+Curated by Paata Ivanisvili, \emph{Exponential concentration of the number of nodal components for Kostlan's ensemble and for band-limited ensembles}, companion paper, 2026.
+
+\bibitem[Iva26d]{Iva26d}
+Curated by Paata Ivanisvili, \emph{The upper tail of the number of nodal components of analytic Gaussian fields in every dimension}, companion paper, 2026.`
+9. References.
+   - Old: `\bibitem[NS09]{NS09}`
+   - New: `\bibitem[N095]{N095}
+Curated by Paata Ivanisvili, \emph{Exponential concentration of the number of nodal components}, problem sheet N095 of a collection of open problems found in the papers of F.~Nazarov, 2026.
+
+\bibitem[NS09]{NS09}`
+10. First page, version line.
+   - Old: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`
+   - New: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Version 1.1, 22 December 2026}`
+
+No theorem, proof or number of a statement changed.
+
+md5: `main.tex` 094ffdf8b0c0621ed9de67e99f02ee57, `main.pdf` 1278d83da51339a1485bd93719e99622. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull boxes; only `main.tex` and `main.pdf` were copied here. 15 pages.

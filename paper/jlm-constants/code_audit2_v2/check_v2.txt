@@ -1,0 +1,45 @@
+1. variance
+  r=0.5  (5.1) 0.1952193816976  Prosen (29) 0.1952193816976  c1 r + c2/r 0.25518935
+  r=1    (5.1) 0.42551103799354  Prosen (29) 0.42551103799354  c1 r + c2/r 0.40394623
+  r=2    (5.1) 0.75682938433561  Prosen (29) 0.75682938433561  c1 r + c2/r 0.75467623
+  r=5    (5.1) 1.8495541145182  Prosen (29) 1.8495541145182  c1 r + c2/r 1.8494392
+  r=10   r^3 (Var - c1 r - c2/r) = 0.014064093
+  r=40   r^3 (Var - c1 r - c2/r) = 0.013973793
+  r=160  r^3 (Var - c1 r - c2/r) = 0.013968203
+2. Z_p
+  largest difference of the two formulas for p in {0,.3,.9,1.1,2,2.9,4}: 3.5e-11;  Z_0 - e^2/4 = 0.0e+00
+3. Lemma 4.2, s(y) = 1+3exp(-(y-2)^2)-0.9exp(-(y+1)^2)
+  r=10   (E n(r) - r^2)/r = 0.80684   delta = 0.79038
+  r=40   (E n(r) - r^2)/r = 0.79452   delta = 0.79038
+  r=160  (E n(r) - r^2)/r = 0.79142   delta = 0.79038
+4. Theorem 1.4: D_up = (upper bound of log P + r^4 Z)/(t log a),  D_low = (-log P(E) - r^4 Z)/(t log a),  a = t/r
+  r=30    a=4    sign +1: D_up =   7.39  D_low =  18.77  |K|/t = 2.58
+  r=30    a=4    sign -1: D_up =   8.09  D_low =  19.89  |K|/t = 2.71
+  r=30    a=12   sign +1: D_up =   9.24  D_low =  13.69  |K|/t = 1.99
+  r=30    a=12   sign -1: D_up =  10.85  D_low =  16.09  |K|/t = 2.29
+  r=30    a=40   sign +1: D_up =   8.44  D_low =  11.31  |K|/t = 1.68
+  r=200   a=4    sign +1: D_up =   7.67  D_low =  19.23  |K|/t = 2.63
+  r=200   a=4    sign -1: D_up =   7.77  D_low =  19.40  |K|/t = 2.65
+  r=200   a=12   sign +1: D_up =   9.81  D_low =  14.56  |K|/t = 2.10
+  r=200   a=12   sign -1: D_up =  10.05  D_low =  14.90  |K|/t = 2.15
+  r=200   a=40   sign +1: D_up =   9.89  D_low =  13.05  |K|/t = 1.95
+  r=200   a=40   sign -1: D_up =  10.62  D_low =  14.07  |K|/t = 2.09
+  r=200   a=120  sign +1: D_up =   9.31  D_low =  12.06  |K|/t = 1.83
+  r=200   a=120  sign -1: D_up =  11.62  D_low =  15.43  |K|/t = 2.26
+  r=1000  a=4    sign +1: D_up =   7.71  D_low =  19.30  |K|/t = 2.64
+  r=1000  a=4    sign -1: D_up =   7.73  D_low =  19.34  |K|/t = 2.65
+  r=1000  a=12   sign +1: D_up =   9.91  D_low =  14.66  |K|/t = 2.12
+  r=1000  a=12   sign -1: D_up =   9.95  D_low =  14.73  |K|/t = 2.13
+  r=1000  a=40   sign +1: D_up =  10.15  D_low =  13.42  |K|/t = 2.00
+  r=1000  a=40   sign -1: D_up =  10.30  D_low =  13.62  |K|/t = 2.03
+  r=1000  a=120  sign +1: D_up =  10.01  D_low =  12.87  |K|/t = 1.96
+  r=1000  a=120  sign -1: D_up =  10.44  D_low =  13.45  |K|/t = 2.04
+5. conditional law: number of samples with +-(n(r)-r^2) > t, and extreme values of +-(m-n(r))
+  r=10  t=30   sign +1: 200 of 200;  +-(m-n) between -5 and 1;  B r/a = 6.7;  largest phase step 2.96
+  r=10  t=30   sign -1: 200 of 200;  +-(m-n) between -3 and 4;  B r/a = 6.7;  largest phase step 3.04
+  r=10  t=50   sign +1: 200 of 200;  +-(m-n) between -5 and 0;  B r/a = 4.0;  largest phase step 0.78
+  r=10  t=50   sign -1: 200 of 200;  +-(m-n) between -3 and 1;  B r/a = 4.0;  largest phase step 2.80
+  r=16  t=48   sign +1: 200 of 200;  +-(m-n) between -7 and 2;  B r/a = 10.7;  largest phase step 3.08
+  r=16  t=48   sign -1: 200 of 200;  +-(m-n) between -5 and 6;  B r/a = 10.7;  largest phase step 2.99
+  r=16  t=80   sign +1: 200 of 200;  +-(m-n) between -5 and 1;  B r/a = 6.4;  largest phase step 2.47
+  r=16  t=80   sign -1: 200 of 200;  +-(m-n) between -4 and 1;  B r/a = 6.4;  largest phase step 2.20

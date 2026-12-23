@@ -1,0 +1,26 @@
+(A) [0,64] residual 1.6e-08: m(A_10) = 0.87681, m(A_01) = 0.35240; A_*(0) = 0.3524, sign changes at [0.81], int v^2 A_* = -0.8101 (-8/pi^2 = -0.8106), v^3 max|a| at v=10,20,40,60: [1.09, 0.95, 0.9, 0.89]
+(A) [0,256] residual 4.6e-08: m(A_10) = 0.87671, m(A_01) = 0.35236; A_*(0) = 0.3524, sign changes at [0.81], int v^2 A_* = -0.8105 (-8/pi^2 = -0.8106), v^3 max|a| at v=10,20,40,60: [1.09, 0.95, 0.9, 0.89]
+(B) c = 9: R_c = 0.93186, v_c = 9.66663, B = 9.60617; continuity of G, G' at v_c: [2.220446049250313e-16, -6.38378239159465e-16]
+     v_# = 9.667, a = exp(-(v-v#)/3): relations i=0,1,2 relative to the absolute integral: -7.1e-08 -1.3e-07 +3.6e-01
+     v_# = 9.667, a = cos(v)exp(-(v-v#)/5): relations i=0,1,2 relative to the absolute integral: +1.8e-07 +1.8e-07 -1.6e-01
+     v_# = 9.667, a = 1+v: relations i=0,1,2 relative to the absolute integral: -2.9e-08 -7.9e-08 +4.7e-01
+     v_# = 9.667, a = 1/(v-9): relations i=0,1,2 relative to the absolute integral: -1.3e-07 -2.2e-07 +3.5e-01
+     v_# = 11.167, a = exp(-(v-v#)/3): relations i=0,1,2 relative to the absolute integral: -7.0e-16 -1.8e-15 +3.5e-01
+     v_# = 11.167, a = cos(v)exp(-(v-v#)/5): relations i=0,1,2 relative to the absolute integral: -3.1e-10 +2.1e-11 +2.7e-01
+     v_# = 11.167, a = 1+v: relations i=0,1,2 relative to the absolute integral: -7.2e-16 -2.0e-15 +4.7e-01
+     v_# = 11.167, a = 1/(v-9): relations i=0,1,2 relative to the absolute integral: +2.7e-15 +3.8e-15 +3.7e-01
+(C) w=0.0 c=  10: c^2 D = [[0.7169, 0.165], [0.2174, 0.0558]]  c^4 det = +0.00409   residual 3e-08
+(C) w=0.0 c=  20: c^2 D = [[0.7239, 0.1678], [0.2211, 0.0579]]  c^4 det = +0.00480   residual 3e-09
+(C) w=0.0 c=  40: c^2 D = [[0.7291, 0.1698], [0.2237, 0.059]]  c^4 det = +0.00507   residual 1e-08
+(C) w=0.0 c=  80: c^2 D = [[0.7322, 0.171], [0.2252, 0.0597]]  c^4 det = +0.00519   residual 4e-08
+        limit of Lemma 9.2: [[0.7357, 0.1724], [0.227, 0.0604]]  det = +0.00530 = (pi^2/256)*+0.1376
+(C) w=0.5 c=  10: c^2 D = [[0.5207, 0.1501], [0.1707, 0.0525]]  c^4 det = +0.00170   residual 1e-08
+(C) w=0.5 c=  20: c^2 D = [[0.524, 0.153], [0.1723, 0.0545]]  c^4 det = +0.00220   residual 4e-08
+(C) w=0.5 c=  40: c^2 D = [[0.5271, 0.1546], [0.1737, 0.0554]]  c^4 det = +0.00236   residual 4e-08
+(C) w=0.5 c=  80: c^2 D = [[0.5292, 0.1555], [0.1747, 0.0559]]  c^4 det = +0.00241   residual 2e-08
+        limit of Lemma 9.2: [[0.5317, 0.1565], [0.176, 0.0564]]  det = +0.00246 = (pi^2/256)*+0.0638
+(C) w=1.0 c=  10: c^2 D = [[0.3253, 0.1352], [0.1242, 0.0492]]  c^4 det = -0.00079   residual 3e-08
+(C) w=1.0 c=  20: c^2 D = [[0.3243, 0.1382], [0.1235, 0.0511]]  c^4 det = -0.00048   residual 3e-08
+(C) w=1.0 c=  40: c^2 D = [[0.3252, 0.1394], [0.1238, 0.0518]]  c^4 det = -0.00041   residual 7e-09
+(C) w=1.0 c=  80: c^2 D = [[0.3262, 0.14], [0.1242, 0.0521]]  c^4 det = -0.00039   residual 3e-08
+        limit of Lemma 9.2: [[0.3276, 0.1406], [0.1249, 0.0525]]  det = -0.00039 = (pi^2/256)*-0.0100

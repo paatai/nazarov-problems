@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+Target: N088, local version (number N_rho(f_n) of nodal components of diameter <= rho/n of the random spherical harmonic f_n, rho fixed).
+Theorem 1 (constructor_A.md): b_rho = (8/3) lim T^{-4}(nu_rho(T)-nu_rho(0)) exists; N_rho(f_n) = E N_rho(f_n) + b_rho n(n+1) int H_4(f_n) + O_{L2}(n);
+Var N_rho(f_n) = 576 b_rho^2 n^2 log n + O(n^2); if b_rho != 0, a central limit theorem with Wasserstein rate (log n)^{-1/2}.
+Not claimed: b_rho != 0 (numerically b_rho < 0 for all rho tried), anything about all components.
+Time: Tuesday 22 December 2026, 00:59 PT
+md5 of constructor_A.md: eaa2fe8ebb028fcdac57694df817c58f
+md5 of blind_statements_A.md: 2314b349f85306564b16e86b2afad2c7

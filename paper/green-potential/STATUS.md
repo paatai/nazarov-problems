@@ -156,3 +156,4 @@ audits (`v2/AUDIT_v2_paper_1.md`, `v2/AUDIT_v2_paper_2.md`; both round-1 confirm
 - 2026-12-07 05:10 PT: version 2 audits: both PASS WITH MINOR REVISIONS (the same R1, applied), both round-1 confirmations PASS. Version 2 promoted to
   the top-level `main.tex`/`main.pdf`; version 1 kept in `v1/`. Status: **FINAL (version 2)**.
 
+**Acknowledgments (22 December 2026, 21:59 PT).** The earlier acknowledgment sentence is replaced by the standard one. Nothing else changed: the texts of the old and the new PDF were compared word by word. `main.tex` md5 07a2b14569bfbd24e83d093426d94f86 (before: 526c642538e4934b8cb488f3ba6422d6), `main.pdf` 27 pages, md5 a978c1cfb1f30d7477e16392e7559910 (before: 518846a0925decd05078b2e4bde9fc1d); four runs, clean log. Checksums further up belong to earlier versions. The paper stays FINAL.

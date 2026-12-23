@@ -1,0 +1,28 @@
+(1) min of (a)-ratio: 2.728 (must stay > 0); max of (b)-ratio: 0.434 (must stay bounded)
+(2) sphere n= 40 M=1 l=  8.0: norm 0.2373, norm*l/M = 1.898
+(2) sphere n= 40 M=1 l= 20.0: norm 0.0968, norm*l/M = 1.936
+(2) sphere n= 40 M=1 l= 20.0: norm 0.0968, norm*l/M = 1.936
+(2) sphere n= 40 M=3 l=  8.0: norm 0.5380, norm*l/M = 1.435
+(2) sphere n= 40 M=3 l= 20.0: norm 0.2243, norm*l/M = 1.495
+(2) sphere n= 40 M=3 l= 20.0: norm 0.2243, norm*l/M = 1.495
+(2) sphere n= 40 M=8 l=  8.0: norm 0.9939, norm*l/M = 0.994
+(2) sphere n= 40 M=8 l= 20.0: norm 0.5306, norm*l/M = 1.327
+(2) sphere n= 40 M=8 l= 20.0: norm 0.5306, norm*l/M = 1.327
+(2) sphere n=100 M=1 l=  8.0: norm 0.2387, norm*l/M = 1.910
+(2) sphere n=100 M=1 l= 20.0: norm 0.0958, norm*l/M = 1.915
+(2) sphere n=100 M=1 l= 50.0: norm 0.0393, norm*l/M = 1.965
+(2) sphere n=100 M=3 l=  8.0: norm 0.5395, norm*l/M = 1.439
+(2) sphere n=100 M=3 l= 20.0: norm 0.2219, norm*l/M = 1.480
+(2) sphere n=100 M=3 l= 50.0: norm 0.0907, norm*l/M = 1.512
+(2) sphere n=100 M=8 l=  8.0: norm 0.9939, norm*l/M = 0.994
+(2) sphere n=100 M=8 l= 20.0: norm 0.5241, norm*l/M = 1.310
+(2) sphere n=100 M=8 l= 50.0: norm 0.2190, norm*l/M = 1.368
+(3) plane M= 1 l= 10: norm 0.1914, norm*l/M = 1.914
+(3) plane M= 1 l=640: norm 0.0030, norm*l/M = 1.910
+(3) plane M= 5 l= 10: norm 0.6616, norm*l/M = 1.323
+(3) plane M= 5 l=640: norm 0.0109, norm*l/M = 1.401
+(3) plane M=20 l= 10: norm 1.0000, norm*l/M = 0.500
+(3) plane M=20 l=640: norm 0.0408, norm*l/M = 1.305
+(3) plane M=80 l= 10: norm 1.0000, norm*l/M = 0.125
+(3) plane M=80 l=640: norm 0.1597, norm*l/M = 1.278
+(4) max of Phi_{Kr}/((1-delta/2) Phi_r) over random admissible data: 1.000000 (must be <= 1)

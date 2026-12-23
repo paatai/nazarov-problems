@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+Claims: for all admissible (u,E,delta) in the disc and all c: cap{u <= -c delta} >= k (cap E)^c min{1, delta/log(1/cap E)}^{1-c} with an absolute constant k (all delta > 0), hence >= (cap E)^{c+eps}; two-sided sharp form for every pair (delta, cap E), delta <= log(1/cap E). Statement file: version 2.
+Time: Mon Dec 21 10:12:21 PM PST 2026
+md5 of constructor_A.md: 91fbe9fbcfd90de0231205a99a82ad4a

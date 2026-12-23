@@ -1,0 +1,8 @@
+E(a): 0
+E(b): 0
+min eig A 0.8 check E[h det/R^3]= 1.0 | E|grad log rho|^2 = 0.003134860289128412 identity (a): 0.0031348602891284084 | E log(h/rho) = 0.0015527652663569515 identity (b): 0.0015527652663569597
+min eig A 0.612 check E[h det/R^3]= 1.0 | E|grad log rho|^2 = 0.013932597751926332 identity (a): 0.013932597751926332 | E log(h/rho) = 0.0068318290377849915 identity (b): 0.006831829037785016
+min eig A 0.55 check E[h det/R^3]= 1.0 | E|grad log rho|^2 = 0.036944407889962935 identity (a): 0.03694440788996292 | E log(h/rho) = 0.01823571064415532 identity (b): 0.018235710644155318
+cap 0.5 E log(h/rho)/E|grad log h|^2 = 0.9999999999999989  /E|grad log rho|^2 = 0.32438797313259354
+cap 0.2 E log(h/rho)/E|grad log h|^2 = 1.0000000000000022  /E|grad log rho|^2 = 0.3319852367121257
+cap 0.05 E log(h/rho)/E|grad log h|^2 = 0.9999999999999074  /E|grad log rho|^2 = 0.3332499429176428

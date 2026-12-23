@@ -1,0 +1,14 @@
+% Curated by Paata Ivanisvili
+% Text for the sheet N141 without Theorem S (only what constructor_A.md claims).  Parts not given here: as in N141_text.tex.
+%%% PART heading
+For bodies $K\subset B_2^m$ with $d(K)\ge1-\varepsilon$ and small $\varepsilon$ the quantity $L(K)$ is bounded by an absolute constant if $\ln(em)\le\exp(c_0/\sqrt\varepsilon)$ (22 December 2026).
+%%% PART items_x
+\item[(x)] \emph{Bodies with $d(K)$ close to $1$.} There are absolute constants $c_0,C>0$ such that $d(K)\ge1-\varepsilon$ with $0<\varepsilon\le c_0$ implies
+\[
+L(K)\le C\bigl(1+(e^{-c_0/\sqrt\varepsilon}\ln(em))^\kappa\bigr),\qquad\kappa=\frac{\ln2}{\ln\frac32},
+\]
+and $L(K)\le1+C\varepsilon^{1/8}$ if $\ln(em)\le\exp(c_0\varepsilon^{-1/4})$. So $L(K)$ is bounded by an absolute constant in all dimensions with $\ln(em)\le e^{c_0/\sqrt\varepsilon}$; the bound in (a) of the Theorem is not bounded in this range.
+%%% PART proof
+\emph{Idea for (x).} If $d(K)\ge1-\varepsilon$, then for every $b\ge0$ with $|b|_2=1$ some $v\in K$ has $\sum_j(|v_j|-b_j)^2\le2\varepsilon$. In one stage of the proof of the Theorem, with a truncated functional, the level then only has to be lowered by an amount of order $\sqrt\varepsilon$. This is done for about $\varepsilon^{-1/2}$ stages; after them the sum of $a_j^2$ over the failing indices is at most $\exp(-e^{c/\sqrt\varepsilon})$. Then the level is divided by $2$ in each stage.
+%%% PART open
+FD-Q3 is open even for the bodies with $d(K)\ge c_1$, for one fixed $c_1<1$. By (iv) and (ix) a counterexample needs norms $N(x)=\max_{v\in K}\langle x,v\rangle$ with unbounded martingale cotype~$2$ constants (see \cite{PiM}). There is a direct witness: if $N(e_j)\ge c$ for all $j$ and $L(K)>\Lambda\ge\frac2c$, then for some unit vector $a\ge0$ there is a finite martingale with $N(W_k)\le4$ and $\sum_k\E\,N(W_{k+1}-W_k)^2\ge c^2\Lambda$ whose steps are $\pm2a_je_j$ up to a predictable drift that stays bounded by $3$ in the norm $N$. (For every sign vector $\tau$ separate $\Lambda K$ from $\{v:\tau_jv_j\ge a_j\}$; the separating functionals give the transition probabilities of a random walk on the vectors $(\tau_ja_j)$.)

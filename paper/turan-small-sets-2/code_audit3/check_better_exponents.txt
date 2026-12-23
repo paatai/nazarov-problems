@@ -1,0 +1,18 @@
+Curated by Paata Ivanisvili
+Output of check_better_exponents.py
+Part 1: 264069 parameter triples; largest quotient left/right:
+   v <= 1/16                                                      1.000000
+   l <= r                                                         1.000000
+   sqrt(alpha) <= 6v                                              0.942809
+   alpha <= 1/8                                                   0.062500
+   identity Lambda l alpha/(n-1) = 256 n Lambda|E|/((n-1)N)       0.000000
+   cube root <= 8v                                                0.793844
+   u <= 1/2                                                       0.793844
+   7.2 u (n-1) <= 58 v n                                          0.788227
+   N <= 9n+n tau/(|E|v^3)                                         1.000000
+   N <= 10n/|E|                                                   0.000024
+   N|E|/r <= 9n|E|/v^2+n tau/v^5                                  1.000000
+   N|E|/r <= 2nv                                                  0.500004
+   2(8+16N|E|/r) <= 16+64nv                                       0.504286
+   |E|^(-1/2) <= pi n/sqrt2                                       0.999998
+Part 2: 120 configurations (n <= 5, 8n <= N <= 40n): largest E#J/(2+4N|E|/r) = 0.2758, largest E|E n V|/(4l|E|/r) = 0.4453, smallest share of good sigma = 1.000 (>= 1/2 proved)

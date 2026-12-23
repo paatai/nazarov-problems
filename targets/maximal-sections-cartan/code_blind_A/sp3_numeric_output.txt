@@ -1,0 +1,67 @@
+m = 1: total mass of the density 1.00000000
+    E Y^2        formula 0.186500   Haar sample 0.186432 +- 0.000163
+    E Y^3        formula 0.015603   Haar sample 0.015833 +- 0.000158
+    E Y^4        formula 0.074533   Haar sample 0.074488 +- 0.000103
+    E |Y|        formula 0.359362   Haar sample 0.359369 +- 0.000195
+    E (Y-0.3)_+  formula 0.072361   Haar sample 0.072445 +- 0.000121
+m = 2: total mass of the density 1.00000000
+    E Y^2        formula 0.116562   Haar sample 0.116470 +- 0.000113
+    E Y^3        formula 0.006826   Haar sample 0.006805 +- 0.000091
+    E Y^4        formula 0.032608   Haar sample 0.032571 +- 0.000055
+    E |Y|        formula 0.280245   Haar sample 0.280078 +- 0.000159
+    E (Y-0.3)_+  formula 0.040053   Haar sample 0.040009 +- 0.000082
+m = 4: total mass of the density 1.00000000
+    E Y^2        formula 0.066607   Haar sample 0.066633 +- 0.000069
+    E Y^3        formula 0.002438   Haar sample 0.002389 +- 0.000045
+    E Y^4        formula 0.011646   Haar sample 0.011661 +- 0.000024
+    E |Y|        formula 0.209508   Haar sample 0.209495 +- 0.000123
+    E (Y-0.3)_+  formula 0.017095   Haar sample 0.017087 +- 0.000046
+m = 1 u = [ 0.656  0.094 -0.749] t = 0.0: formula/(1-t^2)^(n/2), relative to the first value: 1.000000
+m = 1 u = [ 0.656  0.094 -0.749] t = 0.3: formula/(1-t^2)^(n/2), relative to the first value: 1.000216
+m = 1 u = [ 0.656  0.094 -0.749] t = 0.7: formula/(1-t^2)^(n/2), relative to the first value: 0.999854
+m = 1 u = [ 0.788 -0.21  -0.578] t = 0.0: formula/(1-t^2)^(n/2), relative to the first value: 1.000406
+m = 1 u = [ 0.788 -0.21  -0.578] t = 0.3: formula/(1-t^2)^(n/2), relative to the first value: 0.999582
+m = 1 u = [ 0.788 -0.21  -0.578] t = 0.7: formula/(1-t^2)^(n/2), relative to the first value: 1.000319
+m = 1 u = [ 0.707  0.    -0.707] t = 0.0: formula/(1-t^2)^(n/2), relative to the first value: 1.000105
+m = 1 u = [ 0.707  0.    -0.707] t = 0.3: formula/(1-t^2)^(n/2), relative to the first value: 0.999980
+m = 1 u = [ 0.707  0.    -0.707] t = 0.7: formula/(1-t^2)^(n/2), relative to the first value: 1.000543
+m = 2 u = [ 0.656  0.094 -0.749] t = 0.0: formula/(1-t^2)^(n/2), relative to the first value: 1.000000
+m = 2 u = [ 0.656  0.094 -0.749] t = 0.3: formula/(1-t^2)^(n/2), relative to the first value: 1.000011
+m = 2 u = [ 0.656  0.094 -0.749] t = 0.7: formula/(1-t^2)^(n/2), relative to the first value: 0.999971
+m = 2 u = [ 0.788 -0.21  -0.578] t = 0.0: formula/(1-t^2)^(n/2), relative to the first value: 1.000004
+m = 2 u = [ 0.788 -0.21  -0.578] t = 0.3: formula/(1-t^2)^(n/2), relative to the first value: 0.999903
+m = 2 u = [ 0.788 -0.21  -0.578] t = 0.7: formula/(1-t^2)^(n/2), relative to the first value: 1.000055
+m = 2 u = [ 0.707  0.    -0.707] t = 0.0: formula/(1-t^2)^(n/2), relative to the first value: 1.000001
+m = 2 u = [ 0.707  0.    -0.707] t = 0.3: formula/(1-t^2)^(n/2), relative to the first value: 0.999994
+m = 2 u = [ 0.707  0.    -0.707] t = 0.7: formula/(1-t^2)^(n/2), relative to the first value: 0.999948
+m = 4 u = [ 0.656  0.094 -0.749] t = 0.0: formula/(1-t^2)^(n/2), relative to the first value: 1.000000
+m = 4 u = [ 0.656  0.094 -0.749] t = 0.3: formula/(1-t^2)^(n/2), relative to the first value: 0.999996
+m = 4 u = [ 0.656  0.094 -0.749] t = 0.7: formula/(1-t^2)^(n/2), relative to the first value: 1.000052
+m = 4 u = [ 0.788 -0.21  -0.578] t = 0.0: formula/(1-t^2)^(n/2), relative to the first value: 1.000000
+m = 4 u = [ 0.788 -0.21  -0.578] t = 0.3: formula/(1-t^2)^(n/2), relative to the first value: 0.999996
+m = 4 u = [ 0.788 -0.21  -0.578] t = 0.7: formula/(1-t^2)^(n/2), relative to the first value: 0.999998
+m = 4 u = [ 0.707  0.    -0.707] t = 0.0: formula/(1-t^2)^(n/2), relative to the first value: 1.000000
+m = 4 u = [ 0.707  0.    -0.707] t = 0.3: formula/(1-t^2)^(n/2), relative to the first value: 1.000006
+m = 4 u = [ 0.707  0.    -0.707] t = 0.7: formula/(1-t^2)^(n/2), relative to the first value: 0.999871
+random polygons K cap Sigma: error in Lemma 6.1 1.6e-15
+max B/D = 4.6828 (bound 8.75); max int z^4 eta^4/xi^2 / A0 = 0.00993 (bound 2/133 = 0.01504)
+max (2U/729)B/(P_K-A_K)(q) = 0.3839 (1 would be needed for a counterexample); max (U/40)D/(P_K-A_K)(q) = 0.7931 (<= 1 by Statement 3)
+h = -0.129930, A0 = 21.753986
+eps = 0.00 t =  0.00: section 14.684181170  expansion (2.2) 14.684181170  difference/(|eps|+|t|)^5 = -0.000
+eps = 0.05 t =  0.00: section 14.683728607  expansion (2.2) 14.683728850  difference/(|eps|+|t|)^5 = -0.779
+eps = 0.10 t =  0.00: section 14.682319963  expansion (2.2) 14.682336624  difference/(|eps|+|t|)^5 = -1.666
+eps = 0.00 t =  0.05: section 14.575754389  expansion (2.2) 14.575755123  difference/(|eps|+|t|)^5 = -2.349
+eps = 0.00 t =  0.10: section 14.254568122  expansion (2.2) 14.254603616  difference/(|eps|+|t|)^5 = -3.549
+eps = 0.05 t =  0.05: section 14.603189707  expansion (2.2) 14.603192386  difference/(|eps|+|t|)^5 = -0.268
+eps = 0.10 t =  0.10: section 14.359788313  expansion (2.2) 14.359969209  difference/(|eps|+|t|)^5 = -0.565
+eps = 0.10 t = -0.10: section 14.145836942  expansion (2.2) 14.146829199  difference/(|eps|+|t|)^5 = -3.101
+eps = 0.05: N = 0.0018299855, Proposition 5.1 0.0018300104, leading term only 0.0018347073
+eps = 0.10: N = 0.0072435508, Proposition 5.1 0.0072446668, leading term only 0.0073204974
+u = [ 0.656  0.094 -0.749] t = 0.0: Statement 2: 117.6235   Monte Carlo in R^14: 117.4908 +- 0.0647
+u = [ 0.656  0.094 -0.749] t = 0.5: Statement 2: 54.8002   Monte Carlo in R^14: 54.8049 +- 0.0331
+u = [ 0.811 -0.324 -0.487] t = -0.4: Statement 2: 76.6450   Monte Carlo in R^14: 76.6336 +- 0.0432
+u = [ 0.584  0.203 -0.786] t = 0.8: Statement 2: 11.5361   Monte Carlo in R^14: 11.5496 +- 0.0093
+A_K(q)        formula 117.6434   Monte Carlo in R^14 117.4309 +- 0.2364
+P_K(q)        formula 134.3543   Monte Carlo in R^14 134.0721 +- 0.2599
+(P_K-A_K)(q)  formula 16.7109   Monte Carlo in R^14 16.6412 +- 0.0705
+lower bound of Statement 3 for (P_K-A_K)(q): 12.7374

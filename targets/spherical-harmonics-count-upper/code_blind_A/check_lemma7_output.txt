@@ -1,0 +1,2 @@
+max |u_k(s/n)-J_k(s)|, n=400, k<=5, s<=8: 0.011573058567183436
+largest ratio / bound in (iv): 0.47431060792711827 (must be <= 1)

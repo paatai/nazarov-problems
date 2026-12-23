@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+Output of curved_arcs.py, 22 December 2026
+E1  max |p.v.| on the arcs        : 2.645682533351401e-05
+E1  |C nu - P/rho| at two points   : [np.float64(8.118139440776627e-08), np.float64(1.0303287782910819e-07)]
+(d) max |p.v. of sigma_a|          : 2.2853901404339184e-05
+(c) max |C(h) - r|                 : 2.7340237846650384e-05
+Thm 4 relative error of the density: 5.1766135631764826e-08

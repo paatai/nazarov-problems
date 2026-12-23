@@ -1,3 +1,4 @@
+% Curated by Paata Ivanisvili
 % Template for one problem of the Nazarov problem collection.
 % Copy to problems/<id>-<slug>/problem.tex and fill in every section.
 % Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
@@ -15,12 +16,16 @@
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
+\newtheorem*{theorem*}{Theorem}
+\newtheorem*{corollary*}{Corollary}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\E}{\mathbb{E}}
 \renewcommand{\P}{\mathbb{P}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\eps}{\varepsilon}
 
 \title{N116. The planar Barker--Larman problem}
 \author{Curated by Paata Ivanisvili}
@@ -33,21 +38,18 @@
 \noindent\textbf{Area:} Convex and geometric analysis.\\
 \textbf{Source:} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, V.~Yaskin, \emph{Analysis and geometry near the unit ball:
 proofs, counterexamples, and open questions}, in: Harmonic Analysis and Convexity (A.~Koldobsky, A.~Volberg, eds.), Adv.
-Anal. Geom. \textbf{9}, De Gruyter, Berlin, 2023, 445--468, DOI 10.1515/9783110775389-011; no arXiv version; \S7,
-Problem~5, p.~22 (page numbers of the authors' preprint) \cite{ANRY23}. The problem is from J.~A.~Barker, D.~G.~Larman,
+Anal. Geom. \textbf{9}, De Gruyter, Berlin, 2023, 445--468, DOI 10.1515/9783110775389-011; no arXiv version (authors' preprint:
+\url{https://www.math.ualberta.ca/~vladyaskin/papers/SurveyANRY.pdf}); \S7, Problem~5, p.~22 of the preprint \cite{ANRY23}. The problem is from J.~A.~Barker, D.~G.~Larman,
 Discrete Math. \textbf{241} (2001), 79--96 \cite{BL01}.\\
-\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result (modest) --- the Poncelet maps of two
-distinct bodies with equal tangent chords have equal rotation numbers $p/N$ with $N$ even and $N\ge4$, and their boundaries meet in at least
-$N$ components; near the disc of radius $\sec(\pi p/q)$ with $q$ odd, two distinct such bodies must have many boundary intersections, so
-uniqueness holds there in finite-dimensional classes; the first-variation kernel is trivial for irrational or odd-denominator rotation
-numbers. Rigorous (computer-assisted) near-counterexamples near the disc of radius $\sqrt2$: an explicit centrally symmetric strictly convex
-body $K$ with $129$ cosine coefficients, $1.3379B\subset K\subset1.498B$, at radial distance at least $0.1599$ from its quarter rotation
-$R_{\pi/2}K$, whose tangent-chord function agrees with that of $R_{\pi/2}K$ up to $2.44\cdot10^{-90}$ (independently re-certified:
-$2.73\cdot10^{-91}$), and similar bodies for five further parameters. The rigidity near odd-denominator discs, the kernel statement and the
-rigorous near-counterexamples are new as far as we can tell; the parity of $N$ is Barker--Larman's. An exact counterexample is not proved
-(the remaining step needs a tame right inverse of Nash--Moser type), and the question itself remains open; paper final (passed two independent paper audits) --- see the section
-\emph{Our progress} below.
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}): no answer for a disc in the plane was found in the literature.\\
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- disproved: two convex bodies with equal tangent chords need
+\emph{not} coincide, not even if their boundaries are real-analytic. So the answer to the question of the source, whether two such bodies with $K_1\ne K_2$ exist, is \emph{yes}, and Conjecture~2 of Barker and
+Larman is false in the plane also when the inner body is a disc. (For other inner bodies this was shown before, in an unrefereed text, see Section~\ref{sec:prev}.) For every even $N\ge4$ and every $p<N/2$ coprime to $N$ there are convex bodies whose boundaries are real-analytic curves of positive curvature, as close as we like in $C^k$ to
+the disc of radius $\sec(\pi p/N)$, that differ from their rotation by $2\pi/N$ but have chords of the same length on every tangent line of the unit circle; for $N=4$ these are centrally
+symmetric bodies near the disc of radius $\sqrt2$ and their quarter turns. Hence such pairs exist near every disc of radius $r\ge1$, also near the unit disc itself, the case
+mentioned in the last sentence of the source. Open: a description of all such pairs. The same question in $\R^n$, $n\ge3$, is not treated here (unrefereed preprints give counterexamples for $n=3$ and $n=4$, see Section~\ref{sec:prev}). Older results, kept below: rigidity
+near the discs of radius $\sec(\pi p/q)$, $q$ odd, for bodies whose boundaries have few intersections, and explicit computer-assisted
+near-counterexamples (paper final) --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -69,155 +71,277 @@ Let $K_1,K_2\subset\R^2$ be convex bodies containing the closed unit disc $B$ in
 $e^\perp+e=\{x:\langle x,e\rangle=1\}$ is tangent to the unit circle at $e$; let $\ell_{K}(e)$ be the length of the chord
 $K\cap(e^\perp+e)$.
 \begin{problem*}
-If $\ell_{K_1}(e)=\ell_{K_2}(e)$ for all $e\in S^1$, must $K_1=K_2$? (Equivalently: is there a counterexample?) The
-question is open also for bodies close to a disc.
+If $\ell_{K_1}(e)=\ell_{K_2}(e)$ for all $e\in S^1$, must $K_1=K_2$? (Equivalently: is there no counterexample?) The source asks this also for bodies in a small
+neighbourhood of the unit disc.
 \end{problem*}
-Barker and Larman posed the question in every dimension: if convex bodies $K,L\subset\R^n$ contain $tB^n$ in their
-interiors and $\mathrm{vol}_{n-1}(K\cap H)=\mathrm{vol}_{n-1}(L\cap H)$ for every hyperplane $H$ tangent to $tB^n$, is
-$K=L$? In terms of the parallel section function $A_{K,\theta}(s)=\mathrm{vol}_{n-1}(K\cap(\theta^\perp+s\theta))$ the
-condition reads $A_{K,\theta}(t)=A_{L,\theta}(t)$ for all $\theta\in S^{n-1}$ \cite{FRSY26}.
+Barker and Larman posed the question in every dimension and for every convex body in place of the disc. Their Conjecture~2 reads: if $K_1,K_2,L\subset\R^n$ are convex bodies with
+$L\subset\operatorname{int}K_1\cap\operatorname{int}K_2$ and $\mathrm{vol}_{n-1}(K_1\cap H)=\mathrm{vol}_{n-1}(K_2\cap H)$ for every hyperplane $H$ that supports $L$, then
+$K_1=K_2$ \cite{BL01}; they study the case in which $L$ is a ball. In terms of the parallel section function
+$A_{K,\theta}(s)=\mathrm{vol}_{n-1}(K\cap(\theta^\perp+s\theta))$ and for $L=tB^n$ the condition reads $A_{K_1,\theta}(t)=A_{K_2,\theta}(t)$ for all $\theta\in S^{n-1}$
+\cite{FRSY26}. For $n=4$ a December 2026 preprint gives a negative answer in which one of the two bodies is a ball \cite{Had26b} (Section~\ref{sec:prev}); in the plane this
+cannot happen.
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
 \item \textbf{One body a disc.} A planar convex body all of whose chords on lines supporting a disc have the same length
 must be a disc \cite{BL01} (as recalled in \cite[\S1]{YZ17}); the case where $K_2$ is a centred disc was proved in 1951 by
 Santal\'o \cite{San51}, who also proved an analogue for convex bodies on the sphere $S^2$ \cite{HR26}.
-\item \textbf{Boundaries touching the disc; a necessary condition} \cite{BL01} (as summarized in the zbMATH review,
-Zbl~0999.52002): if $\partial K_1$ and $\partial K_2$ each meet the unit circle in a single point and the chords cut by every
-tangent line have equal lengths, then $K_1=K_2$. Moreover, all polygons inscribed in $K$ with edges tangent to the unit circle
-have the same number of vertices $N(K)$, and in a counterexample $N(K_1)$ and $N(K_2)$ must be equal and even.
-\item \textbf{Barker--Larman's variants} \cite{BL01} (as summarized in \cite[\S1]{HR26} and \cite[\S\S1, 6]{FRSY26}): in dimension $2$ the bodies are
-equal if the condition holds for all lines at distance between $1-\varepsilon$ and $1$ from the origin; a similar result
-holds in odd dimensions; for sections by subspaces of codimension larger than $1$ the problem is solved affirmatively;
-in odd dimensions, equality of the parallel section functions for infinitely many values of $t$ implies $K=L$.
-\item \textbf{Special classes.} Polytopes in $\R^n$: positive answer, Yaskin \cite{Yas11}. Two discs: in $\R^2$ the answer is
+\item \textbf{Boundaries touching the disc; a necessary condition} \cite{BL01}: if $\partial K_1$ and $\partial K_2$ each meet the unit circle in a single point and
+the chords cut by every tangent line have equal lengths, then $K_1=K_2$. All polygons inscribed in $K$ with edges tangent to the unit circle have the same number of
+vertices $N(K)$, and in a counterexample $N(K_1)$ and $N(K_2)$ are equal and even \cite[Lemmas~1 and~2]{BL01}. The proof uses the chord map, an area-preserving map for
+which $\partial K_1$ and $\partial K_2$ are two invariant curves (the method is attributed to C.~A.~Rogers), and the authors remark that the conjecture might be
+rewritten in terms of the possible existence of more than one invariant circle of a given map.
+\item \textbf{Barker--Larman's variants} \cite{BL01}: in dimension $2$ the bodies are equal if the condition holds for all lines at distance between $1-\varepsilon$ and $1$
+from the origin; for sections by subspaces of codimension larger than $1$ the problem is solved affirmatively; in odd dimensions, equality of the parallel section
+functions for infinitely many values of $t$ implies that the bodies are equal.
+\item \textbf{Special classes.} Polytopes in $\R^n$: positive answer, Yaskin \cite{Yas11}; for polygons in the plane, and more general
+symmetric inner bodies in place of the disc, this was proved earlier by Xiong, Ma and Cheung \cite{XMC08} (as quoted in
+\cite[\S1]{MM16}). Two discs: in $\R^2$ the answer is
 positive if the condition holds for two discs, neither contained in the other (Yaskin--Zhang \cite{YZ17}). Dimension $3$
 with $K_2=rB^3$ and equal volumes: Yaskin--Yaskina \cite{YY15}. A polygon is uniquely determined by the lengths of its
 sections by lines supporting a piecewise-analytic hedgehog in its interior (Matthews \cite{Mat26}).
 \item \textbf{Many distances.} Fish--Ryabogin--Sun--Yaskin \cite[Theorem~6.2]{FRSY26}: if $K,L\subset\R^n$, $n\ge2$, contain
 the origin in their interiors, $a=\min_{u\in S^{n-1}}\min\{\rho_K(u),\rho_L(u)\}$, and $A_{K,\theta}(t)=A_{L,\theta}(t)$
 for all $\theta$ and all $t$ in an infinite set $T\subset(-a,a)$ with an accumulation point in $(-a,a)$, then $K=L$.
-This answers Barker--Larman's question for even dimensions.
-\item \textbf{Constant sections in $\R^4$.} Haddad--Ryabogin \cite{HR26}: a symmetric convex body of revolution in $\R^4$
+For even $n$ this answers a second question of Barker and Larman, on infinitely many distances $t$; for odd $n$ they had answered it themselves.
+\item \textbf{Other inner bodies in place of the disc.} A.~V\'azquez Velasco \cite{Vaz26a} (17~December 2026, 12:11~PT; not refereed) shows that Conjecture~2 is false in every dimension $n\ge2$ for a suitable inner body $L$, which has a real-analytic boundary and is not a ball; there $K_1$ is a ball and $K_2$ an ellipsoid with the same centre and the same volume. We have checked only
+the plane, where a short computation is enough: let $a(u)$, $b(u)$ be the squares of the support functions of two different ellipses with centre $0$ and area $\pi\Delta$. Then both ellipses have a chord of length $2\Delta(a+b)^{-1/2}$ on the line $\langle x,u\rangle=(ab/(a+b))^{1/2}$, and if they are close to each other, these are the supporting lines of a convex body $L$. In \cite{Vaz26b} (18~December, 15:56~PT;
+not refereed, not checked by us) the sections agree for finitely many nested inner bodies at the same time. Both texts say that they do not settle the case of a disc, which is the question of this sheet.
+\item \textbf{An infinitesimal version.} Makai and Martini \cite[Theorem~1]{MM16}: let $K$ be a convex body with $C^2_+$ boundary and
+$K^t\supset K$, $K^0=K$, a $C^2$ family of bodies. The first-order behaviour, as $t\to0$, of the volumes of the sections of $K^t$ by the
+tangent hyperplanes of $K$ determines the derivative of the radial function of $K^t$ at $t=0$. Here the outer body shrinks to the inner
+one, so this does not concern bodies near a disc of radius $R>1$.
+\item \textbf{Constant sections in $\R^4$ and $\R^3$.} Haddad--Ryabogin \cite{HR26}: a symmetric convex body of revolution in $\R^4$
 containing $B^4$ whose sections by hyperplanes tangent to $B^4$ have constant area $A$ is a ball, provided
 $\frac1\pi\arctan((3A/(4\pi))^{1/3})$ satisfies certain continued-fraction conditions; the set of such $A$ has positive
 Hausdorff dimension. Haddad \cite{Had26} gives an approximate counterexample in $\R^4$: for $\lambda_0=4\sqrt3\,\pi$ there
 are convex bodies $K_{\lambda,N}$ whose tangent sections have area within $c|\lambda-\lambda_0|^{N+1}$ of $\lambda$ while
 outradius minus inradius exceeds $C|\lambda-\lambda_0|$; for instance a body with outradius and inradius differing by more
 than $0.176$ whose section areas oscillate by less than $3\times10^{-7}$. Convergence as $N\to\infty$ is left open.
+An exact counterexample in $\R^4$ is the subject of Haddad's preprint \cite[Theorem~1.1]{Had26b} (19~December 2026; unrefereed;
+computer-assisted proof by a KAM scheme in interval arithmetic; automated assistance disclosed by the author): there is a convex body of
+revolution $K\subset\R^4$, symmetric about the origin, with $B^4\subset\operatorname{int}K$ and a real-analytic meridian curve of positive
+curvature, which is not a ball, while all its sections by hyperplanes tangent to $B^4$ have the same volume. So Barker--Larman's
+question has a negative answer in dimension $4$ if this proof is correct. An analogous statement in $\R^3$ is claimed in
+\cite{Che26} (unrefereed; automated assistance disclosed by the author). The earliest text of this kind known to us, more than
+nine weeks older than \cite{Had26b}, is a manuscript of 12~October 2026 \cite{EC26} (not refereed, not checked by us): for every
+$n\ge4$ it states that there are origin-symmetric, strictly convex bodies of revolution in $\R^n$ with real-analytic boundary that
+contain $B^n$ in their interiors and are not balls, while all their sections by hyperplanes tangent to $B^n$ have the same volume.
+These bodies are compared with a ball. In the plane a body with
+constant tangent chords is a disc (first item), so they say nothing about the planar problem for two bodies.
 \item \textbf{Linearization at a disc} (catalogue remark): for bodies close to the disc of radius $R>1$, the linearized
 operator is $f\mapsto f(\theta+\beta)+f(\theta-\beta)$ with $\cos\beta=1/R$; its multiplier on frequency $m$ is
 $2\cos(m\beta)$. It is invertible if $\beta/\pi=p/q$ with $q$ odd, has an infinite kernel if $q$ is even, and has small
 divisors if $\beta/\pi$ is irrational.
 \item \textbf{Most recent confirmation of openness:} Fish--Ryabogin--Sun--Yaskin \cite[\S1]{FRSY26} (October 2026): ``The
 following problem, posed by Barker and Larman [7], remains open even in the plane.'' Haddad--Ryabogin \cite[\S1]{HR26}
-(May 2026): ``Despite its simple formulation this problem remains open in general.''
+(May 2026): ``Despite its simple formulation this problem remains open in general.'' No later answer for a disc in the plane was found (searches of
+21 and 22~December 2026).
 \end{itemize}
 
 \section{Our progress}
-verified (passed hostile audit and blind reconstruction) --- partial result (modest).
+verified (passed hostile audit and blind reconstruction) --- disproved: uniqueness fails.
 
 \begin{quote}
-\textbf{Answer (partial): open. Distinct bodies with equal tangent chords are strongly constrained, and uniqueness holds near the discs
-$\sec(\pi p/q)B$ with $q$ odd in finite-dimensional classes; near $\sqrt2B$ there are explicit bodies $K\neq R_{\pi/2}K$ whose tangent-chord
-functions provably agree with those of $R_{\pi/2}K$ up to $2.44\cdot10^{-90}$ (computer-assisted), but an exact counterexample is not
-proved.}
-
-Let $\mathcal K$ be the set of convex bodies $K\subset\R^2$ with $B\subset\operatorname{int}K$, and put $u(\theta)=(\cos\theta,\sin\theta)$,
-$v(\theta)=(\sin\theta,-\cos\theta)$, $L_\theta=\{x:\langle x,u(\theta)\rangle=1\}$ and $\ell_K(\theta)=\ell_K(u(\theta))$. For $K\in\mathcal K$ the
-chord $K\cap L_\theta$ is $\{u(\theta)+s\,v(\theta):-\tilde r_K(\theta)\le s\le r_K(\theta)\}$, so $\ell_K=r_K+\tilde r_K$; $\rho_K(\varphi)=
-\max\{t\ge0:tu(\varphi)\in K\}$ is the radial function, and $R_{\pi/2}$ is the rotation by $\pi/2$. The endpoint
-$u(\theta)-\tilde r_K(\theta)v(\theta)$ lies on exactly one other tangent line, $L_{\sigma_K(\theta)}$ with
-$\sigma_K(\theta)=\theta+2\arctan\tilde r_K(\theta)$. This \emph{Poncelet map} $\sigma_K$ is an orientation-preserving homeomorphism of the
-circle; its rotation number $\operatorname{rot}(\sigma_K)$ lies in $(0,\frac12)$, in the normalisation in which the rotation by $2\beta$ has
-rotation number $\beta/\pi$. For the disc $\sec\beta\,B$, $0<\beta<\frac\pi2$, one has $r\equiv\tan\beta$, and $\sigma$ is the rotation by
-$2\beta$. Every item below is verified (passed hostile audit and blind reconstruction): items (1)--(3) in the first pass, item (4) in the
-second.
-\begin{itemize}
-\item[(1)] \emph{Two bodies with equal tangent chords} (this reproves and slightly extends Barker--Larman's Lemma~2). If $K_1\neq K_2$ in
-$\mathcal K$ and $\ell_{K_1}=\ell_{K_2}$, then $\operatorname{rot}(\sigma_{K_1})=\operatorname{rot}(\sigma_{K_2})=p/N$ in lowest terms with $N$
-even and $N\ge4$, the sign of $r_{K_1}-r_{K_2}$ alternates along the orbits of $\sigma_{K_1}$, and $\partial K_1\cap\partial K_2$ has at least
-$N$ components. In particular, two bodies in $\mathcal K$ with equal tangent chords whose boundaries meet in at most three components
-coincide.
-\item[(2)] \emph{Rigidity near the discs $\sec(\pi p/q)B$ with $q$ odd.} If $\|r_K-\tan\beta\|_\infty\le\eta$, then
-$|\operatorname{rot}(\sigma_K)-\beta/\pi|\le\eta/\pi$. Let $\beta/\pi=p/q$ in lowest terms with $q$ odd. If $K_1\neq K_2$,
-$\ell_{K_1}=\ell_{K_2}$ and $\|r_{K_1}-\tan\beta\|_\infty\le\eta$, then $\partial K_1\cap\partial K_2$ has at least $\pi/(q\eta)$ components.
-So uniqueness holds near $\sec(\pi p/q)B$ in every class with a bounded number of boundary intersections; for instance, if
-$\rho_{K_1}-\rho_{K_2}$ is a trigonometric polynomial of degree at most $d$ and $\|r_{K_1}-\tan\beta\|_\infty<\pi/(2dq)$, then
-$\ell_{K_1}=\ell_{K_2}$ implies $K_1=K_2$.
-\item[(3)] \emph{First variation and its kernel.} If $(t,\theta)\mapsto r_{K_t}(\theta)$ is $C^1$, $h=\partial_tr_{K_t}|_{t=0}$ and
-$\sigma=\sigma_{K_0}$, then $\partial_t\ell_{K_t}|_{t=0}=h+(h\circ\sigma)\sigma'$. For an orientation-preserving $C^1$ diffeomorphism $\sigma$
-of the circle, the kernel of $h\mapsto h+(h\circ\sigma)\sigma'$ on continuous functions is trivial if $\operatorname{rot}(\sigma)$ is
-irrational or equals $p/N$ in lowest terms with $N$ odd; if $N$ is even, it is non-trivial if and only if $\sigma^N=\mathrm{id}$ on a
-non-empty open arc. So the first variation of $K\mapsto\ell_K$ is injective at every body with $C^1$ boundary whose Poncelet map has
-irrational or odd-denominator rotation number. At the disc $\sec\beta\,B$ the kernel consists of the $h$ with $h(\theta+2\beta)=-h(\theta)$,
-as in the linearization recalled in Section~\ref{sec:prev}.
-\item[(4)] \emph{Rigorous near-counterexamples near $\sqrt2B$} (second pass; computer-assisted, rigorous; the blind reconstruction was an
-independent re-certification with its own code). Let $\rho(\varphi)=\sum_{k=0,2,\dots,256}c_k\cos k\varphi$, where $c_0,c_2,\dots,c_{256}$
-are the $129$ decimal numbers with $148$ significant digits ($c_2$ is the binary64 number nearest to $0.08$) in the file
-\texttt{hp\_gn\_coeffs\_d0.08\_M256.txt} of \texttt{targets/\allowbreak barker-larman-planar/\allowbreak code\_A/}, and let $K=\{tu(\varphi):0\le t\le\rho(\varphi)\}$.
-Then $K$ is symmetric in both axes, hence centrally symmetric, and strictly convex with analytic boundary; $1.3379B\subset K\subset1.498B$;
-$\rho(0)-\rho(\frac\pi2)\ge0.1599$, so $\|\rho_K-\rho_{R_{\pi/2}K}\|_\infty\ge0.1599$ and $K\neq R_{\pi/2}K$; and
-\[
-\sup_{\theta\in\R}|\ell_K(\theta)-\ell_{R_{\pi/2}K}(\theta)|\le2.44\cdot10^{-90}
-\]
-(the independent re-certification gives $2.73\cdot10^{-91}$, and the supremum is at least $2.717\cdot10^{-91}$). Similar bodies with $129$
-coefficients, in the analogous files for the five further parameters $\delta=c_2\in\{0.12,0.2,0.25,0.3,0.35\}$, are centrally symmetric
-and strictly convex with $1.13B\subset K\subset1.85B$; their radial distances to $R_{\pi/2}K$ are at least $0.2399$, $0.4002$, $0.4994$,
-$0.5884$, $0.6884$, and their defects $\sup_\theta|\ell_K-\ell_{R_{\pi/2}K}|$ are at most $2.79\cdot10^{-86}$, $1.80\cdot10^{-72}$,
-$1.82\cdot10^{-59}$, $2.87\cdot10^{-56}$, $9.79\cdot10^{-48}$. Consequently no stability estimate $\|\rho_{K_1}-\rho_{K_2}\|_\infty\le\omega(\|\ell_{K_1}-\ell_{K_2}\|_\infty)$ with
-nondecreasing $\omega$ and $\omega(2.44\cdot10^{-90})<0.1599$ holds in a class containing $K$ and $R_{\pi/2}K$, such as the centrally
-symmetric analytic strictly convex bodies with $1.2B\subset K_i\subset2B$; a modulus $C\varepsilon^{1/4}$ would need $C\ge4\cdot10^{21}$,
-while logarithmic moduli are not excluded.
-\end{itemize}
-
-\emph{Proofs in brief.} (1)--(2): the endpoint $u(\theta)-\tilde r_K(\theta)v(\theta)$ equals
-$u(\sigma_K\theta)+r_K(\sigma_K\theta)v(\sigma_K\theta)$, so $r_K\circ\sigma_K=\tilde r_K$. If $r_{K_1}>r_{K_2}$ at $\theta$, then
-$\tilde r_{K_1}<\tilde r_{K_2}$ there, this endpoint of the chord of $K_1$ lies in $\operatorname{int}K_2$, and $r_{K_1}<r_{K_2}$ at
-$\sigma_{K_1}\theta$. Barker--Larman's chord map $(\theta,r)\mapsto(\theta+2\arctan(\ell(\theta)-r),\ell(\theta)-r)$ preserves
-$d\theta\,dr$ and permutes the lenses between $\partial K_1$ and $\partial K_2$; they have positive measure inside a region of finite measure,
-so each lens returns to itself, after exactly $N$ steps. The alternation makes $N$ even, and $\operatorname{rot}<\frac12$ excludes $N=2$.
-Near $\sec\beta\,B$ each step of $\sigma_K$ is within $2\eta$ of $2\beta$, and a fraction $p'/N$ with $N$ even differs from $p/q$, $q$ odd,
-by at least $1/(qN)$, so $N\ge\pi/(q\eta)$; a nonzero trigonometric polynomial of degree $d$ has at most $2d$ zeros. (3):
-$h+(h\circ\sigma)\sigma'=0$ says that the measure $\mu=h\,d\theta$ satisfies $\sigma_*\mu=-\mu$. For irrational rotation number $\sigma^2$ is
-uniquely ergodic, which forces $\mu=0$; for rotation number $p/N$ the measure lives on the fixed points of $\sigma^N$, so
-$\mu=\sigma^N_*\mu=(-1)^N\mu$, which forces $\mu=0$ for odd $N$. (4): for
-centrally symmetric $K$, $\ell_{R_{\pi/2}K}(\theta)=\ell_K(\theta-\frac\pi2)$, so the pair has equal chord functions if and only if $\ell_K$
-is $\frac\pi2$-periodic; at $\sqrt2B$ the Poncelet map is the quarter turn, the kernel of the linearization consists of the frequencies
-$m\equiv2\pmod4$, and the leading term $\delta\cos2\varphi$ of the perturbation lies in it. The bodies were found by a damped least-squares
-solver in high precision. The certificate uses $512$-bit ball arithmetic: interval Newton encloses both chord endpoints at equally spaced
-nodes, a contraction argument continues them holomorphically to a strip $|\operatorname{Im}\theta|\le s$ with an explicit bound there, and a
-trigonometric interpolation estimate passes from the nodes to all real $\theta$ (for $\delta=0.08$: $1201$ nodes, $s=0.2$, Lebesgue factor
-below $9$, aliasing tail at most $2.2\cdot10^{-103}$), while interval enclosures of $\rho,\rho',\rho''$ and the bound $\rho\le\sum_k|c_k|$
-give convexity, the inclusions and the gap. The hostile audit reproduced all six certificates exactly and compared them with its own
-$220$-digit evaluator; the re-certification at $\delta=0.08$ used Taylor models in $\theta$ with Lagrange remainders on $1609$ subintervals
-of $[0,\frac\pi4]$, an exact symmetry reduction and two interval libraries.
-
-\noindent\emph{Credit.} The chord map, its area preservation and the parity of $N$ are due to Barker and Larman \cite{BL01}, who credit the
-area argument to C.~A.~Rogers; equal rotation numbers and the count of $N$ components may be implicit in their proof, and the case of at
-most three components is known in substance. The linearization at discs is the catalogue remark of Section~\ref{sec:prev}, and rational
-versus irrational dichotomies are classical in neighbouring characterizations of the disc, e.g.\ by isoptics. New as far as we can tell
-(searches of both hostile audits, December 2026): the kernel statement (3) for general bodies, the rigidity (2), and the rigorous planar
-near-counterexamples (4) with their consequence for stability. The nearest constructions compare one body with a ball in higher
-dimensions: Haddad's approximate counterexample in $\R^4$ \cite{Had26}, and an unrefereed 2026 preprint that claims an exact
-counterexample in $\R^3$. Item (4) replaces the numerical near-counterexamples of our first pass (defects of about $10^{-13}$ to $10^{-15}$
-in double precision) by certified ones.
-
-\noindent\emph{Still open:} the question itself. An exact counterexample near the certified bodies, i.e.\ a centrally symmetric $K\neq
-R_{\pi/2}K$ near $\sqrt2B$ with $\ell_K=\ell_{R_{\pi/2}K}$ (this would answer the verbatim question positively), is not proved. The smallest
-missing step is a tame right inverse, of the kind a Nash--Moser scheme requires, for the linearization of a desingularised form of the
-equation near the certified bodies, together with explicit constants for that scheme; compositions with the Poncelet map lose derivatives,
-which is why a Newton--Kantorovich argument in a fixed space does not suffice. By Blaschke selection, a pair $(K,R_{\pi/2}K)$ with equal
-chord functions and $K$ in the compact class of centrally symmetric convex bodies with $1.2B\subset K\subset2B$ and
-$\rho_K(0)-\rho_K(\frac\pi2)\ge0.1599$ exists if and only if the minimum of $\sup_\theta|\ell_K-\ell_{R_{\pi/2}K}|$ over this class is $0$; (4) shows that this minimum is at most $2.44\cdot10^{-90}$,
-and no finite list of approximate solutions can show that it vanishes. Also open: uniqueness near odd-denominator discs without a bound
-on the number of boundary intersections, uniqueness near the discs $\sec\beta\,B$ with $\beta/\pi$ irrational (small divisors), and
-certification of the numerical candidates $(K,-K)$ near $\frac2{\sqrt3}B$.
+\textbf{Answer.} No, two convex bodies with equal tangent chords need not coincide. In the words of Problem~5 of \cite{ANRY23}: yes, there are two convex bodies
+$K_1\neq K_2$ that contain the disc of radius $1$ in their interiors and satisfy $\mathrm{length}(K_1\cap(e^\perp+e))=\mathrm{length}(K_2\cap(e^\perp+e))$ for
+every $e\in S^1$, and there are such pairs with real-analytic boundaries in every $C^k$ neighbourhood of the unit disc. So Conjecture~2 of \cite{BL01} is false for $n=2$ also if the inner body is a disc; for other inner bodies this was shown earlier in \cite{Vaz26a}.
 \end{quote}
 
+\noindent\emph{Notation.} $R_\alpha$ is the rotation of the plane by the angle $\alpha$ about the origin, $\rho_K(\varphi)=\max\{t\ge0:t(\cos\varphi,\sin\varphi)\in K\}$
+is the radial function of $K$, and $\ell_K(\theta)$ is the length of the chord of $K$ on the line $L_\theta$ that touches the unit circle at $(\cos\theta,\sin\theta)$.
+The $C^k$ norm is the maximum of the sup norms of the derivatives of order at most $k$.
+
+\begin{theorem*}[uniqueness fails]
+Let $N\ge4$ be an even integer, let $1\le p<N/2$ be coprime to $N$, and put $\beta=\pi p/N$. For every integer $k\ge2$ and every $\eps>0$ there is a convex body
+$K\subset\R^2$ with the following properties.
+\begin{itemize}
+\item[(a)] $\partial K$ is a real-analytic curve with positive curvature (so $K$ is strictly convex), and $R_{4\pi/N}K=K$; if $N$ is divisible by $4$, then $K=-K$.
+\item[(b)] $\|\rho_K-\sec\beta\|_{C^k}<\eps$ and $B\subset\operatorname{int}K$.
+\item[(c)] $\ell_K(\theta+\frac{2\pi}N)=\ell_K(\theta)$ for all $\theta$, that is, $K$ and $R_{2\pi/N}K$ have chords of equal length on every tangent line of the unit circle.
+\item[(d)] $R_{2\pi/N}K\neq K$.
+\end{itemize}
+\end{theorem*}
+\noindent For $N=4$, $p=1$ this is a centrally symmetric body near the disc of radius $\sqrt2$ that differs from its quarter turn. For given $N$ and $p$ the bodies can be taken from a family $K_\delta$, $0<\delta\le\delta_0$,
+such that $\rho_{K_\delta}$ extends to a holomorphic function in a strip $|\operatorname{Im}\varphi|<\varrho_1$ whose width does not depend on $\delta$, with
+\[
+\rho_{K_\delta}(\varphi)=\sec\beta+\frac\delta N\,\sec\beta\,\tan\beta\,\sin\frac{N(\varphi-\beta)}2+O(\delta^2)
+\]
+in this strip. So the radial functions of $K_\delta$ and of $R_{2\pi/N}K_\delta$ differ by a quantity of the order $\delta$.
+
+\begin{corollary*}
+Let $r\ge1$. For every $k\ge2$ and $\eps>0$ there are convex bodies $K_1\neq K_2$ with chords of equal length on every tangent line of the unit circle, with $K_i=-K_i$, with real-analytic boundaries of
+positive curvature, $B\subset\operatorname{int}K_i$ and $\|\rho_{K_i}-r\|_{C^k}<\eps$; $K_2$ is a rotation of $K_1$.
+\end{corollary*}
+\noindent Indeed, take $N=2^m\ge4$. The numbers $p/2^m$ with $p$ odd are dense in $(0,\frac12)$, so the radii $\sec(\pi p/2^m)$ are dense in $(1,\infty)$, and $r=1$ is a limit of them. For $r=1$ this answers Problem~5 of
+\cite{ANRY23} also in the local form of its last sentence. If $N$ is even but not divisible by $4$,
+the second body is $-K$. For instance, near the disc of radius $2/\sqrt3$ there is a body $K\neq-K$ with a threefold symmetry whose two chords on parallel tangent lines
+always have the same length.
+
+\smallskip\noindent\emph{How it was checked.} The theorem and the corollary have two complete proofs, found independently of each other, with the same plan but different technical steps. One of them passed a hostile audit. The other one was
+found from the statements alone (a blind reconstruction) and was then checked line by line by another reader; the steps below follow it, and it contains the formula for $\rho_{K_\delta}$. The audited proof gives instead
+$|\rho_{K_\delta}-\sec\beta|\le C\delta$ in the strip and a difference of at least $c\delta$ between the two radial functions.
+
+\smallskip\noindent\emph{Proof of the theorem (main steps).}
+\emph{Step 1: from bodies to maps of the line.} Put $\varpi=2\pi/N$. Let $s$ be an increasing real-analytic diffeomorphism of $\R$, close to the identity, with $s(\theta+2\varpi)=s(\theta)+2\varpi$. The points
+$x(\theta)=L_\theta\cap L_{s(\theta)+2\beta}$ run through the boundary of a convex body $K$ close to the disc of radius $\sec\beta$, and $R_{2\varpi}K=K$. The chord of $K$ on $L_\theta$ has the end points $x(\theta)$ and $x(\theta')$, where
+$s(\theta')=\theta-2\beta$. With $t(x)=\tan(\beta+\frac x2)$ its two parts have the lengths $t(s(\theta)-\theta)$ and $t(\theta-2\beta-s^{-1}(\theta-2\beta))$. As $2\beta=p\varpi$ with $p$ odd, this gives
+\[
+\ell_K(\theta+\varpi)-\ell_K(\theta)=\cE[s](\theta+\varpi)-\cE[s](\theta),\qquad \cE[s](\theta)=t(s(\theta)-\theta)-t(\theta-s^{-1}(\theta)).
+\]
+So we need a map $s$ for which $\cE[s]$ has the period $\varpi$, but $s-\mathrm{id}$ does not. In the variable $\vartheta=N\theta/2$ the periods $2\varpi$ and $\varpi$ become $2\pi$ and $\pi$, and $t$ can be replaced by
+$e(x)=N\cos^2\!\beta\,\tan(\beta+\frac xN)$. Then $e'(0)=1$ and $\kappa:=\frac12e''(0)=\frac1N\tan\beta>0$. We look for $\sigma(\vartheta)=\vartheta+\eps\sin\vartheta+O(\eps^2)$ such that $\cE[\sigma](\vartheta)=e(\sigma(\vartheta)-\vartheta)-e(\vartheta-\sigma^{-1}(\vartheta))$ has the period $\pi$.
+
+\emph{Step 2: a formal solution.} Let $\sigma_V$ be the time-one map of the flow of the vector field $V(\vartheta)\frac d{d\vartheta}$. There are trigonometric polynomials $X_1=\sin\vartheta$, $X_2=-\frac{2\kappa}3\sin^2\vartheta$, $X_3,\dots$, invariant under
+$\vartheta\mapsto\pi-\vartheta$, such that $\cE[\sigma_V]=\frac12\eps^2\sin2\vartheta+O(\eps^{M+2})$ for $V=\sum_{i\le M}\eps^iX_i$. Indeed $\cE[\sigma_V]=VV'+2\kappa V^2V'+\dots$, and if the first error term is $\eps^{M+2}\Phi$, then the symmetry gives
+$\Phi(\pi-\vartheta)=-\Phi(\vartheta)$. A new term $\eps^{M+1}X$ in $V$ changes $\cE[\sigma_V]$ by $\eps^{M+2}(X\sin\vartheta)'$ and terms of higher order. So we take $X=-\frac1{\sin\vartheta}\int_0^\vartheta\Phi$; this is a trigonometric polynomial, because the integral has double zeros at $0$ and $\pi$.
+
+\emph{Step 3: two families of orbits, one function.} Write $\sigma(S_1(x))=S_1(x+1)$ on $(0,\pi)$ and $\sigma(-S_2(x))=-S_2(x+1)$ on $(-\pi,0)$ with increasing functions $S_i:\R\to(0,\pi)$, $S_i(-x)=\pi-S_i(x)$. With $e_1=e$ and
+$e_2(x)=-e(-x)$ our problem becomes: find one odd function $w$ of period $\pi$ such that
+\[
+e_i\big(S_i(x+1)-S_i(x)\big)-e_i\big(S_i(x)-S_i(x-1)\big)=w(S_i(x)),\qquad i=1,2 .
+\]
+Step~2 gives approximate solutions $S_i^0$, close to $2\arctan e^{\eps x}$, in complex strips $|\operatorname{Im}x|\le c/\eps$ for every $c<\frac\pi2$. The two families pass the same point at different times:
+\[
+S_1^0(x_1)=S_2^0(x_2)=\vartheta\quad\Longrightarrow\quad x_1-x_2=\tfrac{4\kappa}3\,\big(\vartheta-\tfrac\pi2\big)+O(\eps),
+\]
+also for complex $\vartheta$. This difference comes from $X_2$, that is, from $\kappa\ne0$.
+
+\emph{Step 4: the linear problem.} A step of Newton's method needs, for given odd functions $F_1$, $F_2$, \emph{one} odd function $z$ of period $\pi$ with $\sum_{n\in\Z}S_i'(x+n)\big[z(S_i(x+n))-F_i(x+n)\big]=0$ for $i=1,2$. These sums have
+the period $1$ in $x$. So there are two conditions for each frequency $k\ge1$, and none for $k=0$ because the sums are odd functions. A simple pole of $z$ at the point $S_i(x_*)$, $\operatorname{Im}x_*<0$, contributes a multiple of $e^{-2\pi ikx_*}$ to the $k$-th coefficient
+for the family $i$; its influence decreases like $e^{-2\pi k|\operatorname{Im}x_*|}$ with the depth $|\operatorname{Im}x_*|$. We build $z$ from the functions $\frac{\sin^2\vartheta}{\sin^2c}\cot(\vartheta-c)$ with poles $c$ on two arcs (and their mirror images): $c=S_1(\frac{\xi_1}\eps+t-ih_1)$,
+nearer to the end of the orbits, and $c=S_2(t-ih_2)$, in the middle, $0\le t\le1$. By Step~3 one can choose $\xi_1$ and heights $h_1$, $h_2$ of the order $1/\eps$ such that the second family sees the first arc at a depth of at least $h_2+2$, and the first family sees the second
+arc at a depth of at least $h_1+2$. So the two equations for the frequency $k$ decouple up to a relative error $e^{-4\pi k}$, uniformly in $k$ and $\eps$. There are no small divisors, and the solution $z$ costs only fixed powers of $\eps$ and of the width of the strips that is given up.
+
+\emph{Step 5: the iteration.} We replace $w$ by $w+z$ and correct $S_i$, to first order, by $S_i'y_i$, where $y_i$ is obtained by two summations along the orbits: $y_i(x+1)-y_i(x)=B_i(x)^{-1}\sum_{n\ge0}g_i(x-n)$ with $g_i=S_i'\,(z\circ S_i-F_i)$ and
+$B_i(x)=e_i'(S_i(x+1)-S_i(x))\,S_i'(x)\,S_i'(x+1)$. The new errors are quadratic in the old ones, again up to fixed powers of $\eps$ and of the lost width. As the first errors are $O(\eps^{M+2})$ with $M$ as large as we like, the iteration converges, and the total loss of width is $1$.
+
+\emph{Step 6: the fixed points.} The functions $z$ have double zeros at $0$ and $\pi$. In a disc about $0$ with a radius independent of $\eps$ the equation $\cE[\sigma]=w$, written as $\sigma(\vartheta)-\vartheta=e^{-1}\big(w(\vartheta)+e(\vartheta-\sigma^{-1}(\vartheta))\big)$, has
+an analytic solution by the contraction principle, because $\sigma^{-1}$ contracts by a factor $1-c\,\eps$ there. The same estimate shows that this solution is equal to our $\sigma$ on both sides of $0$. The point $\pi$ follows by symmetry. So $\sigma$ is real-analytic,
+and $\sigma(\vartheta)=\vartheta+\eps\sin\vartheta+O(\eps^2)$ in a strip of fixed width. As $\sigma-\mathrm{id}$ does not have the period $\pi$, we get $R_{2\pi/N}K\ne K$. \hfill$\square$
+
+\smallskip\noindent\emph{Two other proofs, for $C^\infty$ boundaries.} They were found first and use different mechanisms. The first one is elementary and is given here for $N=4$, with all steps but without the routine estimates. The second one is
+written out in the paper for all $N$ and $p$. For $N=4$, $p=1$ the second proof passed two hostile audits; the first one was found from the statement alone and checked line by line by another reader. For general $N$ and $p$ two independent
+readers confirmed the complete second proof line by line.
+
+\smallskip\noindent\emph{First proof for $C^\infty$ boundaries ($N=4$, $p=1$).}
+\emph{Step 1: from bodies to maps of the line.} For $|x|<\frac\pi2$ let $t_+(x)=\tan(\frac\pi4+\frac x2)$ and $t_-(x)=-t_+(-x)$. For an increasing diffeomorphism
+$g$ close to the identity put
+\[
+\cE_\pm[g](s)=t_\pm(g(s)-s)-t_\pm(s-g^{-1}(s)).
+\]
+Let $\sigma$ be a smooth diffeomorphism of $\R$, $C^k$-close to the identity, with $\sigma(\theta+\pi)=\sigma(\theta)+\pi$. The points
+$x(\theta)=L_\theta\cap L_{\sigma(\theta)+\pi/2}$ run through the boundary of a convex body $K=-K$ that is $C^k$-close to the disc of radius $\sqrt2$. The chord of $K$ on $L_\theta$ has
+the end points $x(\theta)$ and $x(\theta')$, where $\sigma(\theta')=\theta-\frac\pi2$. Its two parts have the lengths $t_+(\sigma(\theta)-\theta)$ and
+$t_+(\theta-\frac\pi2-\sigma^{-1}(\theta-\frac\pi2))$. Hence
+\[
+\ell_K(\theta+\tfrac\pi2)-\ell_K(\theta)=\cE_+[\sigma](\theta+\tfrac\pi2)-\cE_+[\sigma](\theta),
+\]
+and $R_{\pi/2}K\ne K$ if $\sigma$ does not commute with the translation by $\frac\pi2$.
+
+\emph{Step 2: two maps, one kick function.} Note that $\cE_+[h^{-1}]=\cE_-[h]$. Let $J=[-X_1,X_1]$ with $X_1<\frac\pi4$, and let $g$, $h$ be smooth diffeomorphisms of $J$ which move all
+interior points to the right, agree with the identity to infinite order at the end points, and satisfy $\cE_+[g]=\cE_-[h]$ on $J$. Then we are done with $\sigma(s)=g(s)$ and
+$\sigma(s+\frac\pi2)=h^{-1}(s)+\frac\pi2$ for $s\in J$, and $\sigma=\mathrm{id}$ on the rest of a period. Let $w=\cE_+[g]$. The orbits $u_{n+1}=u_n+d_n$ of $g$ satisfy
+$t_+(d_n)=t_+(d_{n-1})+w(u_n)$, and those of $h$ have to satisfy $t_-(d_n)=t_-(d_{n-1})+w(u_n)$ with \emph{the same} $w$. If $\varrho(s)=-s$, then $\cE_\pm[\varrho g^{-1}\varrho](s)=-\cE_\pm[g](-s)$. So
+it suffices to treat one half of $J$ and to continue by this symmetry, and it suffices to construct a \emph{landing}: $g(s)=s+a_0$ and $h(s)=s+b_0$ for $s\le0$, with small $a_0,b_0>0$, both maps are the identity on some half-line $[X,\infty)$, and
+$\cE_+[g]=\cE_-[h]$ on $\R$. We prescribe $g=\mathrm{id}+D$; this determines $w$ and the orbits of $h$. The problem is that these orbits have to land smoothly at $X$ too.
+
+\emph{Step 3: a conserved mean value.} Put $Q_\pm(x)=\int_0^x\xi\,t_\pm'(\xi)\,d\xi=\frac{x^2}2\pm\frac{x^3}3+O(x^4)$ and $b(a)=Q_-^{-1}(Q_+(a))=a+\frac23a^2+O(a^3)$. On an interval where $D\equiv a$ we have
+$w=0$, and every orbit of $h$ has a constant displacement. We label the orbits by $y\in\R$, so that $y+1$ is one step ahead of $y$: the point with label $y$ is $u=z+y\,d(y)$, where $z$ is
+fixed and $d$ has period $1$. We write $Q_-(d(y))=Q_+(a)+E(y)$ and call $E$ the \emph{defect}. If $E=0$, then $h$ is the translation by $b(a)$. Integration of $w$ over a fundamental
+domain of the orbits and summation by parts give, for two such intervals with displacements $a$ and $a'$ and defects $E$ and $E'$,
+\[
+\int w\,ds=Q_+(a')-Q_+(a),\qquad \int w\,ds=\int_0^1Q_-(d')\,dy-\int_0^1Q_-(d)\,dy,\qquad\text{hence}\quad\int_0^1E'=\int_0^1E .
+\]
+As we start with $E=0$, the mean value of the defect is always zero, exactly.
+
+\emph{Step 4: halving the displacement.} Let $D$ decrease from $a$ to $a/2$ on an interval of length $W$, $D(s)=a\Delta((s-z)/W)$ with a fixed smooth function $\Delta$ that
+decreases from $1$ to $\frac12$, and let $\epsilon=a/W$ be small. In the
+variables $(s-z)/W$ and $d/a$ one step of $h$ is a map that differs from the identity by $O(\epsilon)$, and about $1/\epsilon$ steps are made. For a constant defect $a^2x$ the label
+enters the initial data only through $\epsilon y$. So the defect after the passage is $a^2F(y,x)$, where $F$ has period $1$ in $y$ and $|\partial_y^iF|\le C_i\epsilon^i$ for
+all $i$. For a periodic function this implies $|\partial_yF|\le C_l\epsilon^l$ for every $l$, and Step~3 gives $F=x+O(\epsilon^l)$. Different orbits do not interact. So a general defect $E$
+is changed into a defect $E'$ (with respect to $a/2$) with $E'\circ Y=E+O(a^2\epsilon^l)$ for every $l$, where $Y(y)=y+\Phi(E(y)/a^2)+O(\epsilon^l)$, with a smooth function $\Phi$, is the change of the label; the same holds for all derivatives.
+
+\emph{Step 5: the correction.} On an interval where $D\equiv a$ we change $D$ by $t_+(D(s))=t_+(a)+(\chi\nu)(v)$, $v=(s-z)/b$, $b=b(a)$. Here $\chi\ge0$ is smooth with support in
+$(2,4)$ and $\sum_{i\in\Z}\chi(v+i)=1$, and $\nu$ has period $1$. Then $g$ is again the translation by $a$ behind the support of $\chi$, and $w(s)=(\chi\nu)(v)-(\chi\nu)(v')$, where $v'$ belongs to
+$g^{-1}(s)$. To first order $v'=v-1+\kappa$ with $\kappa=1-\frac ab\approx\frac23a$, while an orbit of $h$ visits the points $v=y+i$, $i\in\Z$. So it collects
+\[
+\sum_{i\in\Z}\big[(\chi\nu)(y+i)-(\chi\nu)(y+i-1+\kappa)\big]=\nu(y)-\nu(y+\kappa).
+\]
+This is where the asymmetry of the tangent function is used: $\kappa\neq0$. If $E=\sum_jE_je^{2\pi ijy}$ and $\nu=\sum_j\nu_je^{2\pi ijy}$ with
+\[
+\nu_j=-\frac{\eta(j/M)\,E_j}{b\,(1-e^{2\pi ij\kappa})}\qquad\Big(0<|j|<M=\Big\lfloor\frac1{2\kappa}\Big\rfloor\Big),
+\]
+where $\eta$ is a smooth cut-off function, $\eta=1$ on $[-\frac12,\frac12]$ and $\eta=0$ outside $(-1,1)$, then all Fourier modes of $E$ with $|j|\le M/2$ are removed, and $M$ is of order $1/a$. The mode $j=0$
+could not be removed, but it is zero by Step~3. The remaining error is quadratic: up to a change of the label its $C^m$ norm is at most $C_ma^{-8}\|E\|_{C^0}\|E\|_{C^m}$.
+
+\emph{Step 6: convergence.} Let $a_r=2^{-r}a_0$, $W_r=\frac1{10}(r+1)^{-2}$ and $\epsilon_r=a_r/W_r$. On stage $r=0,1,2,\dots$ we first correct and then halve the displacement. Let $E_r$ be the defect at the beginning of
+stage $r$; $E_0=0$. The high Fourier modes, which are not corrected, are only transported. This gives, with a constant $\Lambda$ that does \emph{not} depend on $m$,
+\begin{align*}
+\|E_{r+1}\|_{C^m}&\le(\Lambda+C_m\epsilon_r)\|E_r\|_{C^m}+C_{m}\epsilon_r,\\
+\|E_{r+1}\|_{C^k}&\le C_ma_r^{m-k-1}\|E_r\|_{C^m}+C_ka_r^{-8}\|E_r\|_{C^k}^2+C_{k,l}\,\epsilon_r^l\qquad(m\ge k+2,\ l\ge1).
+\end{align*}
+By the first estimate $\|E_r\|_{C^m}\le K_m(2\Lambda)^r$ for every $m$. So the second one shows, for small $a_0$, that $\|E_r\|_{C^m}=O(a_r^L)$ for all $m$ and $L$. On stage $r$ the derivatives of order $i$ of $g-\mathrm{id}$ and $h-\mathrm{id}$ are
+at most $C_ia_rW_r^{-i}+O(a_r^L)$, which tends to $0$ as $r\to\infty$. So $g$ and $h$ land smoothly at $X=\sum_rW_r=\pi^2/60$, and their $C^k$ distance to the identity is
+at most $C_ka_0$. \hfill$\square$
+
+\smallskip\noindent In this proof $\partial K$ consists of four arcs of the circle of radius $\sqrt2$ and four short arcs near the directions $\frac\pi4+j\frac\pi2$ between them, on which it is alternately outside and inside this circle.
+
+\smallskip\noindent\emph{Second proof for $C^\infty$ boundaries (all $N$, $p$).} Let $\beta=\pi p/N$ and $\varpi=2\pi/N$. Write $\partial K=\{(1+iR(u))e^{iu}\}$, where $R(u)$ is the length of a tangent segment, and suppose that $R$ has period $2\varpi$. Put
+$g(S)=2\arctan S-2\beta$ and $f(u)=R(\theta)-R(u)$, where $\theta+g(R(\theta))=u$. Then $\ell_K(u+2\beta)=R(u)+R(u+\varpi)+f(u)$, so $\ell_K$ has period $\varpi$ if and only if $f$ has; and the graph
+of $R$ is invariant under the area-preserving twist map
+\[
+F_f(u,S)=(u-g(S+f(u)),\,S+f(u)).
+\]
+So one has to find a function $f$ of period $\varpi$ for which $F_f$ has an invariant graph of period $2\varpi$ that does not have the period $\varpi$. For $N=4$ and $f_0(u)=-\delta^2\sin4u$ the map $F_{f_0}$ is close to the
+time-$\delta$ map of a pendulum, and the curve that follows alternately the upper and the lower separatrix has this property, except that these curves miss each other by an error smaller than every power of $\delta$. The
+function $f_0$ is corrected at places that accumulate at the hyperbolic fixed point $P$. On each side of $P$ one separatrix leaves $P$ and the other one arrives. A change of the leaving
+curve by a generating function with compact support determines the change of $f$ and does not alter this curve further away. In logarithmic time coordinates $x$ it moves the arriving curve, to first order, by the
+derivative of the generating function times a drift $\alpha(x)\approx\pm\frac23\tan\beta\,\kappa e^{-\kappa x}$, where $e^{-\kappa}$ is the multiplier of $P$. The drift is small but not zero, so every deviation of the arriving curve can be removed up to a relative error $O(e^{-\kappa x})$ and a loss of
+two derivatives. Repeating this for $x_j\to\infty$, with Gevrey norms of slowly decreasing radius, closes both separatrices by one $C^\infty$ function $f$. In these examples, and also in those with real-analytic boundaries, $\partial K$ and $\partial R_{2\pi/N}K$
+meet in exactly $N$ points, the smallest number that item~(1) below allows.
+
+\smallskip\noindent\emph{Credit and novelty.} The theorem is new as far as we can tell (searches of 21 and 22~December 2026, among them all works that cite \cite{BL01}). The chord map, its area preservation and the
+remark that the conjecture concerns two invariant curves of one map are due to Barker and Larman \cite{BL01}. The counterexamples of 2026 in dimensions $n\ge3$ compare a body with a ball
+\cite{EC26,Had26b,Che26}, which is impossible in the plane. In the language of area-preserving maps the bodies are found by closing two separatrices with one function. Exponentially small splitting of separatrices is classical \cite{FS90}; Berger and Turaev \cite[\S5]{BT19} restore two broken separatrices by one function, in a
+situation in which this function can be changed on an interval over which only one of them passes. Real-analytic area-preserving maps with pairs of unbroken separatrices are known: integrable standard maps \cite{Sur89}, and the maps of Berger \cite[Corollary~B]{Ber23}, by a surgery on surfaces; they are not of the form
+needed here. A real-analytic diffeomorphism of the plane that extends to an automorphism of $\C^2$ has no such connections \cite{Ush80}; the maps used here do not extend in this way.
+
+\smallskip\noindent\emph{Older results} (December 2026; they remain valid). Let $\mathcal K$ be the set of convex bodies $K\subset\R^2$ with $B\subset\operatorname{int}K$. For $K\in\mathcal K$ let $r_K(\theta)$ and $\tilde r_K(\theta)$ be the distances from the point of tangency to the
+two ends of the chord $K\cap L_\theta$, so $\ell_K=r_K+\tilde r_K$. The second end point lies on exactly one other tangent line, $L_{\sigma_K(\theta)}$ with
+$\sigma_K(\theta)=\theta+2\arctan\tilde r_K(\theta)$. This \emph{Poncelet map} $\sigma_K$ is an orientation-preserving homeomorphism of the circle with rotation number in $(0,\frac12)$; for the disc $\sec\beta\,B$ it is the rotation by
+$2\beta$, with rotation number $\beta/\pi$.
+\begin{itemize}
+\item[(1)] \emph{Two bodies with equal tangent chords} (this reproves and slightly extends \cite[Lemma~2]{BL01}; the statement on the rotation numbers was proved in the same way by A.~Kravatskiy \cite{Kra26}, 7~December 2026, 21:03~PT, 16~hours before our proof, and again by A.~V\'azquez Velasco \cite{Vaz26c}, 17~December 2026, 12:05~PT; both texts are not refereed and not checked by us). If $K_1\neq K_2$ in $\mathcal K$ and $\ell_{K_1}=\ell_{K_2}$, then the Poncelet maps of $K_1$ and $K_2$ have the same rotation number $p/N$
+(lowest terms) with $N$ even and $N\ge4$, the sign of $r_{K_1}-r_{K_2}$ alternates along the orbits, and $\partial K_1\cap\partial K_2$ has at least $N$ components. In particular, two bodies in $\mathcal K$ with equal
+tangent chords whose boundaries meet in at most three components coincide.
+\item[(2)] \emph{Rigidity near the discs $\sec(\pi p/q)B$ with $q$ odd.} Let $\beta/\pi=p/q$ in lowest terms with $q$ odd. If $K_1\neq K_2$, $\ell_{K_1}=\ell_{K_2}$ and $\|r_{K_1}-\tan\beta\|_\infty\le\eta$, then $\partial K_1\cap\partial K_2$ has at least
+$\pi/(q\eta)$ components. So uniqueness holds near such a disc in every class with a bounded number of boundary intersections, for instance if $\rho_{K_1}-\rho_{K_2}$ is a trigonometric polynomial of degree at most $d$ and
+$\|r_{K_1}-\tan\beta\|_\infty<\pi/(2dq)$. By the corollary above this restriction cannot be dropped: the pairs near such a disc have more and more intersections.
+\item[(3)] \emph{First variation.} If $h=\partial_tr_{K_t}|_{t=0}$ and $\sigma=\sigma_{K_0}$, then $\partial_t\ell_{K_t}|_{t=0}=h+(h\circ\sigma)\sigma'$. For an orientation-preserving $C^1$ diffeomorphism $\sigma$ of the circle the kernel of $h\mapsto h+(h\circ\sigma)\sigma'$ on
+continuous functions is trivial if the rotation number is irrational or has an odd denominator; if it is $p/N$ in lowest terms with $N$ even, the kernel is non-trivial if and only if $\sigma^N=\mathrm{id}$ on a non-empty open arc.
+\item[(4)] \emph{Explicit near-counterexamples} (computer-assisted, rigorous). Take the radial function $\sum_{k=0,2,\dots,256}c_k\cos k\varphi$ with the $129$ decimal numbers $c_k$ in the file
+\texttt{hp\_gn\_\allowbreak coeffs\_\allowbreak d0.08\_\allowbreak M256.txt} of the folder \texttt{targets/\allowbreak barker-larman-\allowbreak planar/\allowbreak code\_A}. The body $K$ with this radial function is centrally symmetric and strictly convex with analytic boundary, $1.3379B\subset K\subset1.498B$, $\rho_K(0)-\rho_K(\frac\pi2)\ge0.1599$, and
+$|\ell_K(\theta)-\ell_{R_{\pi/2}K}(\theta)|\le2.44\cdot10^{-90}$ for all $\theta$ (an independent certificate gives $2.73\cdot10^{-91}$). Five similar bodies have radial distances to $R_{\pi/2}K$ between $0.2399$ and $0.6884$ and defects between
+$2.79\cdot10^{-86}$ and $9.79\cdot10^{-48}$. In contrast to the bodies of the theorem these are explicit, with a certified distance between the two bodies.
+\end{itemize}
+\emph{Proofs in brief.} (1), (2): at the common end point of two tangent segments $r_K\circ\sigma_K=\tilde r_K$. If $r_{K_1}>r_{K_2}$ at $\theta$, then $\tilde r_{K_1}<\tilde r_{K_2}$ there, and $r_{K_1}<r_{K_2}$ at $\sigma_{K_1}(\theta)$. The chord map
+$(\theta,r)\mapsto(\theta+2\arctan(\ell(\theta)-r),\ell(\theta)-r)$ preserves $d\theta\,dr$ and permutes the lenses between $\partial K_1$ and $\partial K_2$, so each lens returns to itself after exactly $N$ steps; the alternation makes $N$ even, and $N=2$ is excluded because
+the rotation number is less than $\frac12$. A fraction $p'/N$ with $N$ even differs from $p/q$, $q$ odd, by at least $1/(qN)$. (3): the measure $\mu=h\,d\theta$ satisfies $\sigma_*\mu=-\mu$; unique ergodicity of $\sigma^2$ (irrational case) or $\mu=\sigma^N_*\mu=(-1)^N\mu$
+(rational case) finishes the proof. (4): ball arithmetic with $512$ bits, an interval Newton method for the end points of the chords at $1201$ nodes, holomorphic continuation to a strip, and an estimate for trigonometric interpolation.
+
+\smallskip\noindent\emph{What remains open.} A description of all pairs; all pairs that we know consist of a body and a rotated copy of it. Whether there is an exact pair near the certified bodies of item~(4), where the two bodies are far from each other; in the
+theorem the two radial functions differ by a quantity of the order $\delta$, where $\delta$ has to be small and no explicit bound for $\delta_0$ was computed. Whether $\partial K$ can be an algebraic curve.
+
+\smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
+
 {\raggedright
-Audit record: \texttt{targets/barker-larman-planar/AUDIT.md} (first pass, and ``Phase~2'').\\
-Paper: Curated by Paata Ivanisvili, \emph{The planar Barker--Larman problem: rigidity near odd discs and rigorous near-counterexamples} (\texttt{paper/barker-larman-planar/main.pdf}, 14~pp.; final, passed two independent paper audits).\par}
+\smallskip\noindent Audit records: \texttt{targets/barker-larman-analytic/AUDIT.md} (the theorem), \texttt{targets/barker-larman-planar-2/AUDIT.md} (the theorem with $C^\infty$ boundaries) and \texttt{targets/barker-larman-planar/AUDIT.md} (older results).\\
+Papers: Curated by Paata Ivanisvili, \emph{Planar convex bodies are not determined by the lengths of their chords tangent to a disc} (\texttt{paper/barker-larman-counterexample/main.pdf}, version~2.1, 28~pp.; complete proofs for $C^\infty$ boundaries and, in
+Section~11, for real-analytic boundaries; paper final, passed two independent paper audits); \emph{The planar Barker--Larman problem: rigidity near odd discs and rigorous near-counterexamples} (older results;
+\texttt{paper/barker-larman-planar/main.pdf}, version~1.4, 15~pp., final, passed two independent paper audits before its status sentences and credits were updated).\par}
+
 
 \begin{thebibliography}{FRSY26}
 \bibitem[ANRY23]{ANRY23} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, V.~Yaskin, \emph{Analysis and geometry near the unit
@@ -225,16 +349,37 @@ ball: proofs, counterexamples, and open questions}, in: Harmonic Analysis and Co
 Gruyter, Berlin, 2023, 445--468, DOI 10.1515/9783110775389-011.
 \bibitem[BL01]{BL01} J.~A.~Barker, D.~G.~Larman, \emph{Determination of convex bodies by certain sets of sectional volumes},
 Discrete Math. \textbf{241} (2001), 79--96, DOI 10.1016/S0012-365X(01)00111-X.
+\bibitem[Ber23]{Ber23} P.~Berger, \emph{Coexistence of chaotic and elliptic behaviors among analytic, symplectic diffeomorphisms of any surface}, J. \'Ec. polytech. Math. \textbf{10} (2023), 525--547, DOI 10.5802/jep.224.
+\bibitem[BT19]{BT19} P.~Berger, D.~Turaev, \emph{On Herman's positive entropy conjecture}, Adv. Math. \textbf{349} (2019), 1234--1288, DOI 10.1016/j.aim.2019.04.002.
+\bibitem[Che26]{Che26} S.~Chen, \emph{A counterexample to the Barker--Larman problem in dimension three}, Hexagon 2611.00442v1
+(15~November 2026), \url{https://hexagonmath.org/2611.00442v1}.
+\bibitem[EC26]{EC26} \emph{Exact counterexamples to the Barker--Larman problem in every dimension at least four}, manuscript
+dated 12~October 2026 (not refereed; the author line names a company, no person), in a public collection of manuscripts on \texttt{github.com},
+commit \texttt{91f1bdd2a}, 14~October 2026, 06:28~UTC.
 \bibitem[FRSY26]{FRSY26} A.~Fish, D.~Ryabogin, W.~R.~Sun, V.~Yaskin, \emph{On determination of convex bodies by their
 section functions}, arXiv:2610.10229 (2026).
+\bibitem[FS90]{FS90} E.~Fontich, C.~Sim\'o, \emph{The splitting of separatrices for analytic diffeomorphisms}, Ergodic Theory
+Dynam. Systems \textbf{10} (1990), 295--318, DOI 10.1017/S0143385700005563.
 \bibitem[Had26]{Had26} J.~Haddad, \emph{An approximate counterexample to the Barker--Larman problem in dimension $4$},
 arXiv:2609.10257 (2026).
+\bibitem[Had26b]{Had26b} J.~Haddad, \emph{A convex counterexample to the Barker--Larman problem in dimension $4$},
+arXiv:2612.32525v1 (19~December 2026).
 \bibitem[HR26]{HR26} J.~Haddad, D.~Ryabogin, \emph{On convex bodies with constant non-central sections}, arXiv:2605.00299
 (2026).
+\bibitem[Kra26]{Kra26} A.~Kravatskiy, \emph{Even-period reduction for the planar Barker--Larman problem}, note (not refereed; automated assistance disclosed by the author), dated 8~December 2026, posted 7~December 2026, 21:03~PT, \url{https://github.com/alexlegeartis/MathNotSlop/blob/b85eef11a2/results/geometry/barker-larman-even-period/solution.md}.
+\bibitem[MM16]{MM16} E.~Makai,~Jr., H.~Martini, \emph{Unique local determination of convex bodies}, Acta Math. Hungar.
+\textbf{150} (2016), 176--193, DOI 10.1007/s10474-016-0640-z; arXiv:1602.00959.
 \bibitem[Mat26]{Mat26} B.~Matthews, \emph{Hedgehog reconstruction of polygons: non-central sections and slabs}, Canad.
 Math. Bull. (2026), DOI 10.4153/S0008439526102355.
 \bibitem[San51]{San51} L.~A.~Santal\'o, \emph{Dos propiedades caracter\'isticas de los c\'irculos sobre la superficie
 esf\'erica}, Math. Notae \textbf{11} (1951), 73--78.
+\bibitem[Sur89]{Sur89} Yu.~B.~Suris, \emph{Integrable mappings of the standard type}, Funct.\ Anal.\ Appl.\ \textbf{23} (1989), no.~1, 74--76.
+\bibitem[Ush80]{Ush80} S.~Ushiki, \emph{Sur les liaisons-cols des syst\`emes dynamiques analytiques}, C. R. Acad. Sci. Paris S\'er. A-B \textbf{291} (1980), no.~7, A447--A449.
+\bibitem[Vaz26a]{Vaz26a} {\raggedright A.~V\'azquez Velasco, \emph{Equal-volume ellipsoid counterexamples to Barker--Larman with a general inner body}, research draft (not refereed; automated assistance disclosed by the author), 17~December 2026, 12:11~PT, \url{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/fa1c026113/research/major-open-problems-2026-12-16/geometry/barker-larman-ellipsoid-general-inner.md}.\par}
+\bibitem[Vaz26b]{Vaz26b} A.~V\'azquez Velasco, \emph{Arbitrarily many nested inner bodies do not determine an outer body}, research draft (not refereed; automated assistance disclosed by the author), 18~December 2026, 15:56~PT, \url{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/0bd248d11e/research/major-open-problems-2026-12-16/geometry/yaskin-zhang-many-nested-tangent-section-counterexamples.md}.
+\bibitem[Vaz26c]{Vaz26c} A.~V\'azquez Velasco, \emph{Planar Barker--Larman uniqueness outside even Poncelet resonances}, research draft (not refereed; automated assistance disclosed by the author), 17~December 2026, 12:05~PT, \url{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/16ceb71f92/research/major-open-problems-2026-12-16/geometry/barker-larman-poncelet-parity.md}.
+\bibitem[XMC08]{XMC08} G.~Xiong, Y.-w.~Ma, W.-s.~Cheung, \emph{Determination of convex bodies from $\Gamma$-section functions},
+J.~Shanghai Univ. \textbf{12} (2008), no.~3, 200--203.
 \bibitem[Yas11]{Yas11} V.~Yaskin, \emph{Unique determination of convex polytopes by non-central sections}, Math. Ann.
 \textbf{349} (2011), 647--655, DOI 10.1007/s00208-010-0538-y.
 \bibitem[YY15]{YY15} V.~Yaskin, M.~Yaskina, \emph{Thick sections of convex bodies}, Adv. in Appl. Math. \textbf{71}

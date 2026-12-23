@@ -1,0 +1,1343 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Tail estimates for the basins of the gradient flow of a Gaussian entire function},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+
+% The switch \iffar controls Theorems 3 and 4, Section 6 and everything that refers to them.
+\newif\iffar
+\fartrue
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{sectheorem}[proposition]{Theorem}
+\newtheorem{corollary}[proposition]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\fA}{\mathfrak{A}}
+\newcommand{\fB}{\mathfrak{B}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\om}{\omega}
+\newcommand{\la}{\lambda}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\nn}[1]{\|#1\|}
+\newcommand{\br}[1]{[#1]}
+\newcommand{\ov}[1]{\overline{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\dv}{div}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\core}{core}
+
+\begin{document}
+
+\title[Basins of a Gaussian entire function]{Tail estimates for the basins of the gradient flow\\ of a Gaussian entire function}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 60G55, 30B20; Secondary 60F10, 37C10}
+\keywords{Gaussian entire function, random zeros, gravitational allocation, gradient flow, basins, local maxima, tail probabilities}
+
+\begin{abstract}
+Let $f$ be the Gaussian entire function and $U=\log|f|-\frac12|z|^2$. By a theorem of Nazarov, Sodin and Volberg the gradient flow of $U$ allocates to every zero of $f$ a basin of area $\pi$. We study the combinatorics of this partition of the plane. For the number $M$ of basins that meet at a typical local maximum of $U$ we prove $e^{-Cm}\le\PP^0\{M\ge m\}\le Ce^{-cm}$. This determines the order of decay, a question of these authors. For the number $N_z$ of basins that are neighbours of the basin of a point $z$ we prove $\exp(-CN^{7/5})\le\PP\{N_z\ge N\}\le Ce^{-cN}$; the order of decay remains open. \iffar For the part of the basin of $z$ outside the disc of radius $R$ about its zero we show that its area is at least $e^{-T}$ with probability $\exp(-\Theta(R^4T^{-3/2}))$, uniformly for $1\le T\le R^2/\log R$. This interpolates between three theorems of Nazarov, Sodin and Volberg. As a consequence, the exponent $7/5$ is exact if the neighbours are replaced by random sample points, one in each unit square. \fi The lower bounds come from entire functions whose potential has a tree of ridges. For $M$ the ridges lead to a common maximum, and the number of basins is estimated from below by the area that is drained from it. For $N_z$ every branching point of the tree carries a zero and a saddle, and all saddles are joined to one zero with the help of the theorem of Poincar\'e and Miranda.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{s:intro}
+
+\subsection{The basins of the zeros}
+Let $\xi_0,\xi_1,\dots$ be independent standard complex Gaussian random variables, with density $\pi^{-1}e^{-|u|^2}$ on $\C$, and let
+\[
+f(z)=\sum_{k\ge0}\xi_k\frac{z^k}{\sqrt{k!}},\qquad U(z)=U_f(z)=\log|f(z)|-\tfrac12|z|^2 .
+\]
+The random function $f$ is called the \emph{Gaussian entire function}. Let $\cZ_f$ be its zero set, a point process of intensity $1/\pi$. The laws of $\cZ_f$ and of the potential $U$ are invariant under the isometries of the plane. Nazarov, Sodin and Volberg \cite{NSV07} studied the gradient flow
+\begin{equation}\label{e:flow}
+\dot Z=-\nabla U(Z).
+\end{equation}
+A \emph{gradient curve} is a maximal non-constant solution of \eqref{e:flow} in $\C\setminus\cZ_f$; $U$ decreases along it. The \emph{basin} $B(a)$ of a zero $a$ consists of $a$ and of all points whose gradient curve ends at $a$. Almost surely every basin is bounded by finitely many gradient curves and has the area $\pi$, and the basins cover the plane up to a set of measure zero \cite[Theorem~1.2]{NSV07}. In particular, a given point $z$ almost surely belongs to a basin $B_z$; its zero is denoted by $a_z$. The map $z\mapsto a_z$ is an allocation of the area to the points of $\cZ_f$, the analogue of the gravitational allocation to Poisson points \cite{CPPR10a}.
+
+Three theorems of \cite{NSV07} give the order of decay of tail probabilities for this allocation. We write $|E|$ for the area of $E\subset\C$, $D(w,\varrho)$ for discs, and $C,c$ for positive constants. For $R\ge2$
+\begin{equation}\label{e:nsv}
+\begin{aligned}
+ce^{-CR(\log R)^{3/2}}&\le\PP\{\diam B_z>R\}\le Ce^{-cR(\log R)^{3/2}},\\
+ce^{-CR^{8/5}}&\le\PP\{|z-a_z|>R\}\le Ce^{-cR^{8/5}},\\
+ce^{-CR^4}&\le\PP\{|B_z\setminus D(a_z,R)|\ge\eps\}\le Ce^{-cR^4},
+\end{aligned}
+\end{equation}
+where the constants in the last line depend on $\eps\in(0,\pi)$ \cite[Theorems~1.3, 1.5 and~1.6]{NSV07}. In Section~12.3 of the same paper, ``Statistics of the basins'', the authors ask about the combinatorics of the partition:
+\begin{quote}
+We say that two basins are neighbours if they have a common gradient curve on the boundary. By $N_z$ we denote the number of basins $B$ neighbouring the basin $B_z$. [\dots]
+
+\noindent\textbf{Question 12.4} \emph{Find the order of decay of $\mathcal P\{N_z>N\}$ as $N\to\infty$.}
+
+\noindent Another characteristic of the random partition is the number $M$ of basins that meet at the same local maximum. Taking into account the result from [5], we expect that its average equals $8$. It is also interesting to look at the decay of the tails of $M$. Probably, some lower bound can be extracted from the analysis of perturbations of the polynomial $z^n-1$ similar to the one we did in Section~9.
+\end{quote}
+Here [5] is the paper \cite{DSZ04} of Douglas, Shiffman and Zelditch. It contains the mean number of critical points per zero for a closely related model of Gaussian polynomials.
+
+\subsection{Results}\label{ss:results}
+For a local maximum $p$ of $U$ let $A(p)$ be the set of all points whose gradient curve starts at $p$, and let $M(p)$ be the number of basins whose closure contains $p$. The local maxima form a stationary point process of intensity $\frac1{3\pi}$ (see Section~\ref{ss:max}). Let $\PP^0$ be its Palm probability, that is, for integers $m$ and real $a$
+\begin{equation}\label{e:palm}
+\PP^0\{M\ge m\}=3\pi\,\EE\,\#\{p\in[0,1)^2:\ p\text{ is a local maximum of }U,\ M(p)\ge m\},
+\end{equation}
+and in the same way for $\PP^0\{|A|\ge a\}$. So $M$ is the number of basins that meet at a typical local maximum.
+
+\begin{theorem}\label{t:M}
+There are absolute constants $C,c>0$ such that for all integers $m\ge1$ and all real $a\ge1$
+\[
+e^{-Cm}\le\PP^0\{M\ge m\}\le Ce^{-cm}\qquad\text{and}\qquad e^{-Ca}\le\PP^0\{|A|\ge a\}\le Ce^{-ca}.
+\]
+\end{theorem}
+
+So $-\log\PP^0\{M>m\}$ is of order $m$. This settles the question on the tails of $M$ in the sense of \eqref{e:nsv}, with different constants in the two bounds. The second statement says the same about the area that is drained from a typical maximum. Our constants are not explicit.
+
+\begin{theorem}\label{t:N}
+There are absolute constants $C,c>0$ such that for all $z\in\C$ and all integers $N\ge1$
+\[
+\exp\big(-CN^{7/5}\big)\le\PP\{N_z\ge N\}\le Ce^{-cN}.
+\]
+\end{theorem}
+
+This is a partial answer to Question~12.4: the order of $-\log\PP\{N_z>N\}$ lies between $N$ and $N^{7/5}$, but we do not know it.
+
+\iffar
+The next theorem interpolates between the three lines of \eqref{e:nsv}.
+
+\begin{theorem}\label{t:far}
+There are absolute constants $C,c>0$ such that for all $z\in\C$, $R\ge2$ and $1\le T\le R^2/\log R$
+\[
+c\exp\big(-CR^4T^{-3/2}\big)\le\PP\big\{|B_z\setminus D(a_z,R)|\ge e^{-T}\big\}\le C\exp\big(-cR^4T^{-3/2}\big).
+\]
+\end{theorem}
+
+For $T=1$ the exponent is $R^4$, as in the last line of \eqref{e:nsv}, and for $T=R^2/\log R$ it is $R(\log R)^{3/2}$, as in the first one. The second line is contained in the theorem as well. Since all basins have the area $\pi$, the invariance under translations gives $\PP\{|z-a_z|>R\}=\pi^{-1}\EE|B_z\setminus D(a_z,R)|$, and the sum $T+R^4T^{-3/2}$ is smallest, up to a constant factor, for $T=R^{8/5}$. See Remark~\ref{r:nsv} for the details. (The proof of the upper bound uses the first line of \eqref{e:nsv}, but not the other two.)
+
+Finally we replace the neighbours by sample points. For $m\in\Z^2$ let $u_m$ be uniformly distributed in $m+[0,1)^2$, all $u_m$ and $f$ independent, and let $X_z=\#\{m\in\Z^2:u_m\in B_z\}$.
+
+\begin{theorem}\label{t:X}
+There are absolute constants $C,c>0$ such that for all $z\in\C$ and all integers $N\ge1$
+\[
+c\exp\big(-CN^{7/5}\big)\le\PP\{X_z\ge N\}\le C\exp\big(-cN^{7/5}\big).
+\]
+\end{theorem}
+
+If $X_z\ge N$, then $B_z$ meets at least $N$ of the squares $m+[0,1)^2$. In the construction behind the lower bound of Theorem~\ref{t:N} the basin also reaches $N$ separate places, and Theorem~\ref{t:X} shows that this construction is optimal for sample points. It proves nothing about $N_z$: given $f$, the events $\{u_m\in B_z\}$ are independent, and for the saddles that are joined to $a_z$ we have no such independence.
+\fi
+
+\subsection{What was known}\label{ss:known}
+\emph{The source.} No bounds for the tails of $N_z$ and $M$ are proved in \cite{NSV07}, but two ideas of that paper are used here. In the proof of the theorem on long gradient curves \cite[Theorem~1.4 and Section~6]{NSV07} it is shown that $|\nabla U|$ is small at many separated points of a long gradient curve, and that this is unlikely; our proof of the upper bounds has the same starting point. The lower bounds in the first two lines of \eqref{e:nsv} come from small changes of the function $z^n$, whose potential has the circle $|z|=\sqrt n$ as a \emph{crest}, that is, a curve along which $U$ is constant or changes slowly and across which $U$ falls like $-(\text{distance})^2$ \cite[Section~9]{NSV07}; we use trees of straight crests.
+
+\emph{Structure and means.} The companion paper \cite{GB} describes neighbouring basins by saddles and the basins at a local maximum by sectors; we use its Lemmas~7.3 and~7.4 (see Section~\ref{ss:as}). It also shows that the mean of $N_z$ is smaller than $\frac83$ and that the mean of $M$ is smaller than $8$, while $\frac83$ and $8$ are the exact means of the corresponding numbers of separatrices.
+
+\emph{Tails.} For $N_z$ the companion paper \cite{BT} contains the bounds
+\[
+\PP\{N_z\ge N\}\ge\exp\big(-\tfrac12N^2\log N-4N^2\big)\ \ (N\ge100),\qquad\PP\{N_z\ge N\}\le C\exp\big(-c\sqrt N(\log N)^{3/2}\big)\ \ (N\ge2).
+\]
+Theorem~\ref{t:N} improves both of them for large $N$. The first bound is explicit, and the constants in Theorem~\ref{t:N} are not, so it keeps its interest for moderate $N$. There the zero $a_z$ and the $N$ other zeros are crowded in a disc of radius about $\frac12$; here they are spread over a region of area of order $N$. For the tail of $M$ we know of no bounds in the literature. The last section of \cite{GB} mentions, without proofs, the upper bounds in Theorems~\ref{t:M} and~\ref{t:N} for $M$ and $N_z$, which are proved here, and the lower bound $\PP^0\{M\ge m\}\ge e^{-Cm\log m}$, which is improved here.
+
+\emph{Lengths.} The order of decay of the probability that the gradient curve from $z$ to $a_z$ is longer than $R$ is $\exp(-\Theta(R^{3/2}(\log R)^{1/4}))$ \cite{GC}. The present paper and \cite{GC} are independent of each other.
+
+\iffar
+\emph{Far parts of the basins.} The estimate for deep curves behind the upper bound in Theorem~\ref{t:far} is \cite[Theorem~4.3]{NSV07}, up to the range of the parameters, and with $T=R^{2-\delta}$ the proof of the second line of \eqref{e:nsv} in \cite[Sections~8.2 and~9.2]{NSV07} contains the substance of Theorem~\ref{t:far} for a part of the range: of the upper bound for fixed $\delta\in(0,2]$, and of the lower bound for fixed $\delta\in(0,1)$. For the gravitational allocation to Poisson points in dimension $d\ge3$, Chatterjee, Peled, Peres and Romik \cite[Theorem~1.2]{CPPR10b} proved $\PP\{Z_R>\exp(-R^\gamma)\}=\exp(-R^{f_d(\gamma)+o(1)})$ for the volume $Z_R$ of the part of a cell outside the ball of radius $R$ about its point, with explicit functions $f_d$. Theorem~\ref{t:far} is the analogue for the zeros of $f$; here the function is $4-\frac32\gamma$, $0\le\gamma<2$.
+\fi
+
+As far as we know, Theorems~\ref{t:M} and~\ref{t:N}\iffar, Theorem~\ref{t:far} in this uniform form, and Theorem~\ref{t:X}\fi\ are new.
+
+\subsection{Ideas of the proofs}\label{ss:ideas}
+\emph{Upper bounds (Section~\ref{s:upper}).} The gradient curves that join the local maximum to $m$ zeros, or the zero $a_z$ to $N$ saddles and these to $N$ other zeros, form a connected set $K$. If $K$ meets few unit squares, then these squares contain too many zeros. Otherwise $K$ meets many squares of a large fixed side $R$, and almost each of them is crossed by a gradient curve of diameter at least $R/2$. The function $e^U$ is monotone along gradient curves, and $|\nabla e^U|=|f'-\bar zf|e^{-|z|^2/2}$. So the integral of this function along the crossing curve is bounded by the maximum of $e^U$, and the function must be small in most of the at least $R/2$ unit squares on the way. This is unlikely, with almost independence for separated squares, and for large $R$ the small probability beats the number of connected sets of squares.
+
+\emph{Lower bound for $M$ (Section~\ref{s:max}).} All basins have the area $\pi$, and almost every point of $A(p)$ belongs to a basin whose closure contains $p$. So $M(p)\ge|A(p)|/\pi$, and it is enough to find a maximum that drains a large area. If $f$ is close to $e^{z^2/2}$, then $U$ is close to $-y^2$, and the real axis is a ridge. A single ridge of length $m$ is too expensive: its slope is of order $1/m$ on most of its length, so $f$ has to be prescribed with the precision $1/m$ in $m$ unit squares, and the cost is not proportional to $m$. We use a tree of ridges in place of one ridge. The ridges of generation $i$ have a length of order $\rho^i$ with a large constant $\rho$, and there are of order $\rho^2$ side ridges on each ridge. So most of the total length belongs to generation $0$, where the slope is of order one. At every branching point the side ridge is lower by about $2$; so the ridges of generation $i$ have the height $2i$, which costs $e^{4i}$ per unit length. As $\rho$ is large, the sum over all generations is still proportional to the area. The main point is to attach a side ridge to a ridge with an arbitrarily small disturbance. For this we use the function
+\[
+\big(e^{nz^2/2}+e^{-nh}e^{-nz^2/2}\big)^{1/n},
+\]
+which joins the ridge $\{y=0\}$ of height $0$ to the ridge $\{x=0\}$ of height $-h$ and disturbs the former only by $O(e^{-nh})$. It is analytic near the two axes, and there it can be approximated by entire functions.
+
+\emph{Lower bound for $N_z$ (Section~\ref{s:nb}).} The curves that end at $a_z$ come down along a crest. At the upper end of the crest there is a zero $b$ exactly on the crest; in front of it lies a saddle that is joined to $b$ and to $a_z$, and to the left and to the right of $b$ two new crests start. We iterate this and get a binary tree with $N$ forks in a region of area $O(N)$. Since $\dv(-\nabla U)=2$, the basin of $a_z$ is extremely thin near the far ends of the tree: its width there is of order $e^{-2t}$, where $t$ is the travel time to $a_z$. So all $N$ forks have to be placed with this precision. That this is possible for all forks at the same time follows from the theorem of Poincar\'e and Miranda, with one real parameter for each fork. If the longest crests have the length $N^{1/2}$ and the slope $g$, then the travel time is $N^{1/2}/g$, and the precision costs $N\cdot N^{1/2}/g$; the crests reach the depth $gN^{1/2}$, which costs $N^{1/2}(gN^{1/2})^{3/2}$. Both numbers are equal for $g=N^{1/10}$, and then they are $N^{7/5}$. For one curve in place of $N$ forks this is the computation of \cite[Section~9.2]{NSV07}, which gives the exponent $\frac85$ in \eqref{e:nsv}.
+
+\iffar
+\emph{Far parts (Section~\ref{s:far}).} The flow \eqref{e:flow} expands areas by the factor $e^{2t}$. So the points of $B_z$ with travel time at least $T$ have a total area of at most $\pi e^{-2T}$. On the other hand, a gradient curve of length $R/2$ and duration at most $T$ descends by at least $R^2/(4T)$, so it ends in a long curve on which $U$ is very negative, and this has a small probability. For sample points the bound $e^{-T}$ for the area is raised to the power $N/2$.
+\fi
+
+\subsection{Open questions}\label{ss:open}
+\begin{enumerate}
+\item[(1)] What is the order of $-\log\PP\{N_z\ge N\}$? No superlinear lower bound for this quantity is known. The computation above suggests that $N^{7/5}$ is the best that constructions of this kind can give, but this is only a heuristic argument.
+\item[(2)] Does $-\frac1m\log\PP^0\{M\ge m\}$ converge as $m\to\infty$?
+\end{enumerate}
+
+\subsection{Organization}
+Section~\ref{s:prel} contains notation, a lower bound for the probability that $f$ is close to a given function, and the almost sure properties of $U$ that we use. The upper bounds in Theorems~\ref{t:M} and~\ref{t:N} are proved in Section~\ref{s:upper}, the lower bound in Theorem~\ref{t:M} in Section~\ref{s:max}, and the lower bound in Theorem~\ref{t:N} in Section~\ref{s:nb}. \iffar Section~\ref{s:far} contains the proofs of Theorems~\ref{t:far} and~\ref{t:X}. It uses Section~\ref{s:prel} and, for the lower bound in Theorem~\ref{t:X}, Section~\ref{s:nb}. \fi Each of the Sections~\ref{s:upper}--\iffar\ref{s:far}\else\ref{s:nb}\fi\ has its own notation, which is not used in the other ones.
+
+\section{Preliminaries}\label{s:prel}
+
+\subsection{Notation}
+$C,c>0$ are absolute constants that may change from line to line. We write $z=x+iy$, and $\dd A$ is the area measure. For an entire function $g$ put
+\[
+\br g(z)=|g(z)|e^{-|z|^2/2},\qquad U_g=\log\br g=\log|g|-\tfrac12|z|^2 .
+\]
+Off the zeros of $g$
+\begin{equation}\label{e:grad}
+\partial_xU_g-i\partial_yU_g=\frac{g'}g-\bar z,\qquad\nabla U_g=\ov{g'/g}-z,\qquad\Delta U_g=-2 .
+\end{equation}
+In particular, the critical points of $U_g$ are the zeros of $g'-\bar zg$ off the zeros of $g$. If $g=e^{z^2/2}G$, then $U_g=\log|G|-y^2$, because $\re z^2-|z|^2=-2y^2$.
+
+For $w\in\C$ and $|\tau|=1$ let
+\begin{equation}\label{e:T}
+(\cT_{w,\tau}g)(z)=g\big(\bar\tau(z-w)\big)e^{z\bar w-|w|^2/2}.\qquad\text{Then}\quad\br{\cT_{w,\tau}g}(z)=\br g\big(\bar\tau(z-w)\big),
+\end{equation}
+so the potential of $\cT_{w,\tau}g$ is that of $g$, moved by $z\mapsto w+\tau z$. Moreover $\cT_{w,\tau}\cT_{w',\tau'}=\vartheta\,\cT_{w+\tau w',\tau\tau'}$ with a constant $\vartheta$, $|\vartheta|=1$. The law of $f$ is invariant under these operators \cite[Lemmas~2.4--2.6]{NSV07}. For $w\in\C$ we write
+\begin{equation}\label{e:fw}
+f_w(\zeta)=f(w+\zeta)e^{-\zeta\bar w-|w|^2/2}=\sum_{k\ge0}\xi_k^{(w)}\frac{\zeta^k}{\sqrt{k!}},\qquad\text{so}\quad|f_w(\zeta)|=\br f(w+\zeta)\,e^{|\zeta|^2/2}.
+\end{equation}
+For fixed $w$ the $\xi_k^{(w)}$ are independent standard complex Gaussian variables; all $\xi_k^{(w)}$, $w\in\C$, $k\ge0$, are jointly Gaussian, and by \cite[Lemma~3.1]{NSV07}
+\begin{equation}\label{e:cov}
+\big|\EE\,\xi_j^{(w)}\ov{\xi_k^{(w')}}\big|\le5^{(j+k)/2}e^{-|w-w'|^2/4}\qquad(w\ne w').
+\end{equation}
+
+For $v>0$ let $\phi_v(z)=(2\pi v)^{-1/2}e^{-z^2/(2v)}$ and $\Phi_v(z)=\int_{-\infty}^z\phi_v$. These are entire functions, and $\Phi_v(z)+\Phi_v(-z)=1$. For real $x,y$
+\begin{equation}\label{e:Phi}
+|\phi_v(x+iy)|=\phi_v(x)e^{y^2/(2v)},\qquad|\Phi_1(x+iy)|\le e^{y^2/2}\Phi_1(x),\qquad\Phi_1(-x)\le\tfrac12e^{-x^2/2}\ (x\ge0);
+\end{equation}
+for the second relation integrate over the half-line $\{t+iy:t\le x\}$.
+
+\subsection{Closeness to a given function}
+For $F=\sum_kF_kz^k/\sqrt{k!}$ let $\nn F^2=\sum_k|F_k|^2=\frac1\pi\int_\C\br F^2\dd A$. We use \v Sid\'ak's inequality \cite{Sid67}: if $X_1,\dots,X_r$ are centred jointly Gaussian real variables and $c_i>0$, then $\PP\{|X_i|\le c_i\text{ for all }i\}\ge\prod_i\PP\{|X_i|\le c_i\}$. For the use of such estimates in lower bounds see also \cite[Section~9]{NSV07}.
+
+\begin{lemma}\label{l:close}
+Let $F$ be entire with $\nn F<\infty$. Let $S_1,\dots,S_r$ be compact sets and $\eps_1,\dots,\eps_r\in(0,1)$, and let $S_j$ be covered by $q_j$ discs of radius $\varrho_j\ge1$, where $\varrho_j^2\ge\log(1/\eps_j)$. Then
+\[
+\PP\big\{\br{f-F}\le\eps_j\text{ on }S_j\text{ for all }j\big\}\ge\exp\Big(-\nn F^2-C\sum_jq_j\varrho_j^4\Big).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\cB$ be the set of the entire functions $g$ with $\br g\le\eps_j$ on $S_j$ for all $j$. The density of the law of $(\xi_k-F_k)_k$ with respect to that of $(\xi_k)_k$ is $\exp(-\nn F^2-2\re\sum\xi_k\ov{F_k})$. Since $\cB=-\cB$ and $\cosh\ge1$,
+\[
+\PP\{f-F\in\cB\}=e^{-\nn F^2}\EE\big[\one_{f\in\cB}\cosh\big(2\re\textstyle\sum\xi_k\ov{F_k}\big)\big]\ge e^{-\nn F^2}\PP\{f\in\cB\}.
+\]
+Let $D(w,\varrho)$ be one of the discs, $\eps$ the corresponding number, and $K=\lceil8e\varrho^2\rceil$. We claim that $\br f\le\eps$ on this disc if
+\begin{equation}\label{e:coef}
+|\xi_k^{(w)}|\le\frac\eps{2\sqrt{K+1}}\ (k\le K),\qquad|\xi_k^{(w)}|\le2^{k/2}\ (k>K).
+\end{equation}
+Indeed, let $|\zeta|\le\varrho$ in \eqref{e:fw}. By the Cauchy--Schwarz inequality the terms with $k\le K$ contribute at most $\frac\eps{2\sqrt{K+1}}\sqrt{K+1}\,\big(\sum|\zeta|^{2k}/k!\big)^{1/2}e^{-|\zeta|^2/2}=\frac\eps2$ to $\br f(w+\zeta)$. As $\varrho^k/\sqrt{k!}\le(e\varrho^2/k)^{k/2}\le8^{-k/2}$ for $k>K$, the other terms contribute at most $\sum_{k>K}2^{-k}\le2^{-8e\varrho^2}\le\frac12e^{-\varrho^2}\le\frac\eps2$. We replace every condition $|\xi|\le s$ in \eqref{e:coef} by $|\re\xi|,|\im\xi|\le s/\sqrt2$. By \v Sid\'ak's inequality, applied to finitely many of these conditions and then passing to the limit, the probability that they hold for all $k$ and for all discs is at least the product of the single probabilities. For $k\le K$ a condition has a probability of at least $c\eps^2/(K+1)\ge e^{-C\varrho^2}$, and there are at most $C\varrho^2$ such $k$; for $k>K$ it is at least $(1-e^{-2^{k-1}})^2$. So the product over $k$ is at least $e^{-C\varrho^4}$ for one disc of radius $\varrho$.
+\end{proof}
+
+\subsection{Areas under the flow}
+We follow gradient curves in both directions. An \emph{ascending curve} of $U_g$ is a solution of $\dot z=\nabla U_g(z)$, that is, a gradient curve traversed backwards. The function $U_g$ increases along it. The \emph{time} of an ascending curve is the parameter of this equation.
+
+\begin{lemma}\label{l:liouville}
+Let $g$ be entire. \textup{(i)} Let $\gamma_\theta(t)$ be a $C^1$ family of ascending curves of $U_g$, and $J=\det(\partial_t\gamma,\partial_\theta\gamma)$. Then $\partial_tJ=-2J$. \textup{(ii)} Let $a$ be a simple zero of $g$. For every $\theta\in\R$ there is exactly one ascending curve $\gamma_\theta(t)$, $t>0$, with $\gamma_\theta(t)\to a$ and $\arg(\gamma_\theta(t)-a)\to\theta$ as $t\to0$, and for this family
+\begin{equation}\label{e:J}
+\det(\partial_t\gamma_\theta,\partial_\theta\gamma_\theta)=e^{-2t}.
+\end{equation}
+\textup{(iii)} If all points of a measurable set $E\subset B(a)\setminus\{a\}$ need more than the time $T$ to reach $a$ along \eqref{e:flow} with $U=U_g$, then $|E|\le e^{-2T}|B(a)|$.
+\end{lemma}
+
+\begin{proof}
+(i) holds since $\partial_t\partial_\theta\gamma=D(\nabla U_g)\partial_\theta\gamma$, $\partial_t\partial_t\gamma=D(\nabla U_g)\partial_t\gamma$ and $\dv\nabla U_g=-2$. (ii) In polar coordinates $\gamma=a+\varrho e^{i\alpha}$ we have, near $a$, $\nabla U_g=\varrho^{-1}e^{i\alpha}+$(a smooth function), so $\dot\varrho=\varrho^{-1}(1+O(\varrho))$ and $\dot\alpha=O(\varrho^{-1})$. Hence $\dd\alpha/\dd\varrho$ is a smooth function of $(\varrho,\alpha)$ up to $\varrho=0$. This gives existence and uniqueness, $\alpha=\theta+O(\varrho)$, $\partial_\theta\alpha=1+O(\varrho)$, $\varrho^2/2=t(1+O(\varrho))$ and $\partial_\theta\varrho=O(\varrho^2)$. So $J\to1$ as $t\to0$, and (i) gives \eqref{e:J}. (iii) The time-$T$ map of \eqref{e:flow} maps $E$ injectively into $B(a)$ and has the Jacobian $e^{2T}$.
+\end{proof}
+
+These facts are used in \cite[Section~8]{NSV07}.
+
+\subsection{Almost sure properties}\label{ss:as}
+A critical point of $U=U_f$ is \emph{nondegenerate} if its Hessian is invertible. Since $\Delta U=-2$, a nondegenerate critical point is a local maximum or a saddle. At a saddle $s$ there start two gradient curves, the \emph{descending separatrices} of $s$, and two gradient curves end at $s$; traversed upwards, the latter are called the \emph{ascending separatrices} of $s$. We use the following facts, which hold for all $f$ in a certain set $\Omega_*$ that contains a Borel set of full measure.
+\begin{enumerate}
+\item[(E1)] All zeros of $f$ are simple. All critical points of $U$ are nondegenerate, and they have no accumulation point in $\C$ \cite[Lemma~7.2]{NSV07}.
+\item[(E2)] Every basin is bounded and has the area $\pi$, and the basins cover $\C$ up to a set of measure zero \cite[Theorem~1.2]{NSV07}.
+\item[(E3)] Two different basins $B(a)$, $B(b)$ are neighbours if and only if there is a saddle one of whose descending separatrices ends at $a$ and the other one at $b$ \cite[Lemma~7.3]{GB}.
+\item[(E4)] For a local maximum $p$ and small $\eta>0$ let $V$ be the component of $\{U>U(p)-\eta\}$ that contains $p$. Every gradient curve through a point of $V\setminus\{p\}$ starts at $p$, and $p$ belongs to the closure of a basin if and only if this basin has points in $V$ \cite[Lemma~7.4]{GB}.
+\end{enumerate}
+(The set $\Omega_*$ in \cite{GB} is defined by the property that there are no gradient curves from saddles to saddles and by further properties which are not needed here.) By (E1), (E2) and the invariance under translations, for each fixed $z$ almost surely $z$ is neither a zero nor a critical point, and $z$ belongs to a basin.
+
+\subsection{Local maxima}\label{ss:max}
+The point process of the local maxima of $U$ is stationary with intensity $\frac1{3\pi}$ (\cite[Theorem~1]{Abr22}, \cite[Theorem~A]{GB}). We also need that the number of local maxima in a square has a finite second moment. This is a case of a theorem of Gass and Stecconi \cite[Theorem~1.1]{GS24}, applied to the Gaussian field $f'-\bar zf$, and it also follows from the two-point estimates of Haimi, Odelius and Romero \cite[Theorem~1.1]{HOR25}. We give a short direct proof.
+
+\begin{lemma}\label{l:second}
+Let $X$ be the number of local maxima of $U$ in $[0,1)^2$. Then $\EE X^2<\infty$.
+\end{lemma}
+
+\begin{proof}
+Let $g=f'-\bar zf$ and $f^\sharp=ge^{-|z|^2/2}$. By (E1), $X$ is almost surely at most the number of zeros of $f^\sharp$ in $Q=[0,1]^2$, and all these zeros are nondegenerate. The variables $f^\sharp(z)$ are standard complex Gaussian, and $|\EE f^\sharp(z)\ov{f^\sharp(w)}|=|1-r^2|e^{-r^2/2}$, $r=|z-w|$ (see \cite[Claim~5.3]{NSV07}). This number is less than $1$ for $r>0$. So the Rice formula for the second factorial moment \cite[Theorem~6.3]{AW09} gives
+\[
+\EE X(X-1)\le\iint_{Q\times Q}\EE\big[|J(z)J(w)|\ \big|\ f^\sharp(z)=f^\sharp(w)=0\big]\,\pi^{-2}\big(1-(1-r^2)^2e^{-r^2}\big)^{-1}\dd A\dd A ,
+\]
+where $J$ is the Jacobian of $f^\sharp:\R^2\to\R^2$. For $0<r\le\sqrt2$ the last factor is at most $Cr^{-2}$. Let $g(z)=g(w)=0$, $e=(w-z)/r$, and let $S$ be the supremum of $|Dg|+|D^2g|$ over $Q$. By Taylor's formula $|\partial_eg(z)|\le rS$, so $|J(z)|\le|\partial_eg(z)||\partial_{ie}g(z)|\le rS^2$, and the same holds at $w$. Hence the conditional expectation is at most $r^2\EE[S^4\,|\,f^\sharp(z)=f^\sharp(w)=0]$. For Gaussian fields $f$ is the sum of a field with the conditional law and of an independent centred field. As $S$ is a seminorm of $f$, Jensen's inequality shows that the conditional expectation of $S^4$ is at most $\EE S^4<\infty$. So the integrand is bounded.
+\end{proof}
+
+\section{Upper bounds: chains of gradient curves}\label{s:upper}
+
+By a \emph{gradient arc} we mean a single point, or the closure of a connected piece of a gradient curve of $U=U_f$ that has limits at both ends. Let $\PP^*$ be the outer probability.
+
+\begin{sectheorem}\label{t:chains}
+For $N\ge1$ let $\cK_N$ be the event that there is a compact connected set $K\subset\C$ such that
+\begin{enumerate}
+\item[(K1)] $K$ meets $[0,1]^2$;
+\item[(K2)] $K$ contains at least $N$ zeros of $f$;
+\item[(K3)] there is a point $o\in K$ such that for every $z\in K$ there are a point $q$ and gradient arcs from $z$ to $q$ and from $q$ to $o$.
+\end{enumerate}
+Then $\PP^*(\cK_N)\le Ce^{-cN}$ with absolute constants $C,c>0$.
+\end{sectheorem}
+
+\begin{proof}[Proof of the upper bounds in Theorems~\ref{t:M} and~\ref{t:N}]
+\emph{Neighbours.} The law of $N_z$ does not depend on $z$; let $z=0$. Let $f\in\Omega_*$ and let $0$ belong to the basin $B(a)$, $a\ne0$. If $B(a)$ has $N$ different neighbours $B(b_1),\dots,B(b_N)$, then by (E3) there are saddles $s_k$ and gradient curves from $s_k$ to $a$ and from $s_k$ to $b_k$. Let $K$ be the union of the closures of these $2N$ curves and of the arc from $0$ to $a$. This set is compact and connected, it contains $0$ and the $N$ zeros $b_k$, and (K3) holds with $o=a$: a point of the arc from $s_k$ to $b_k$ is joined to $q=s_k$, and $s_k$ is joined to $a$; all other points are joined to $a$ directly. So $\{N_0\ge N\}\subset\cK_N$ up to a null set.
+
+\emph{Maxima.} Let $f\in\Omega_*$, and let $p\in[0,1)^2$ be a local maximum with $M(p)\ge m$. By (E4) there are $m$ different zeros $a_i$ and gradient curves that start at $p$ and end at $a_i$. The union $K$ of their closures satisfies (K1)--(K3) with $N=m$ and $o=p$. With $X$ from Lemma~\ref{l:second}, the number of these $p$ is at most $X\one_{\cK_m}$. By \eqref{e:palm} and the Cauchy--Schwarz inequality, applied with a measurable set that contains $\cK_m$ and has the probability $\PP^*(\cK_m)$,
+\[
+\PP^0\{M\ge m\}\le3\pi(\EE X^2)^{1/2}\,\PP^*(\cK_m)^{1/2}\le Ce^{-cm}.
+\]
+
+\emph{Areas.} By Lemma~\ref{l:area} below, almost surely $|A(p)|\ge a$ implies $M(p)\ge a/\pi$.
+\end{proof}
+
+The rest of this section is the proof of Theorem~\ref{t:chains}. For $z\in\C$ let $\nn z_\infty=\max(|\re z|,|\im z|)$ and $Q(v,s)=\{z:\nn{z-v}_\infty\le s\}$. For $w\in\Z[i]$ let $S_w=\{w+x+iy:-\frac12\le x,y<\frac12\}$; these \emph{unit cells} form a partition of $\C$. Two points of $\Z[i]$ are adjacent if their $\nn\cdot_\infty$-distance is $1$, and connected subsets of $\Z[i]$ refer to this graph. The number of connected sets of $n$ points that contain a given point is at most $8^{2n}\le e^{5n}$, because such a set has a spanning tree, which is traversed by a closed walk of at most $2n$ steps.
+
+Let
+\[
+f^\flat(z)=f(z)e^{-|z|^2/2},\qquad f^\sharp(z)=(f'(z)-\bar zf(z))e^{-|z|^2/2}.
+\]
+So $|f^\flat|=e^U$, and by \eqref{e:grad} $|f^\sharp|=e^U|\nabla U|=|\nabla e^U|$ off the zeros. In terms of \eqref{e:fw}, $|f^\sharp(w+\zeta)|=|f_w'(\zeta)-\bar\zeta f_w(\zeta)|e^{-|\zeta|^2/2}$. The function $e^U$ is continuous, and it is monotone along a gradient arc. Hence for every gradient arc $\beta$
+\begin{equation}\label{e:mono}
+\int_\beta|f^\sharp|\,|\mathrm dz|\le\sup_\beta e^U .
+\end{equation}
+
+\subsection{Three estimates}
+\begin{lemma}\label{l:sep}
+Let $|z_i-z_j|\ge10$ for $1\le i<j\le n$, $a_j>0$, and $g\in\{f^\flat,f^\sharp\}$. The joint density of $(g(z_1),\dots,g(z_n))$ is at most $(2/\pi)^n$, and $\PP\{|g(z_j)|\le a_j,\ j\le n\}\le2^n\prod a_j^2$.
+\end{lemma}
+
+\begin{proof}
+The variables are standard complex Gaussian, and with $r=|z-z'|$ the absolute value of the covariance is $e^{-r^2/2}$ for $f^\flat$ and $|1-r^2|e^{-r^2/2}$ for $f^\sharp$. At most $(2k+3)^2$ of the points satisfy $10k\le|z_j-z_i|<10(k+1)$. So the absolute off-diagonal row sums of the covariance matrix are at most $\sum_{k\ge1}(2k+3)^2(1+100k^2)e^{-50k^2}\le\frac12$. By Gershgorin's theorem all eigenvalues are at least $\frac12$, and the density is at most $\pi^{-n}2^n$.
+\end{proof}
+
+\begin{lemma}\label{l:size}
+Let $X_w=\sum_k9^{-k}|\xi_k^{(w)}|^2$. \textup{(i)} $|f_w(\zeta)|\le X_w^{1/2}e^{9|\zeta|^2/2}$. \textup{(ii)} There is $\la_0\in(0,\frac14)$ such that $\EE\exp(\la_0\sum_{j\le n}X_{w_j})\le e^n$ for all $n$ and all different $w_1,\dots,w_n\in\Z[i]$.
+\end{lemma}
+
+\begin{proof}
+(i) follows from the Cauchy--Schwarz inequality, since $\sum9^k|\zeta|^{2k}/k!=e^{9|\zeta|^2}$. (ii) Let $Y$ be the Gaussian vector with the components $3^{-k}\xi_k^{(w_j)}$, $j\le n$, $k\le k_0$. By \eqref{e:cov} the absolute row sums of its covariance matrix are at most $S_0=1+\sum_{w\in\Z[i]}e^{-|w|^2/4}\sum_k(\sqrt5/3)^k<\infty$. So its eigenvalues $\sigma_i$ belong to $[0,S_0]$, and their sum is at most $\frac98n$. For $\la_0=1/(4S_0)$ we get $\EE e^{\la_0|Y|^2}=\prod(1-\la_0\sigma_i)^{-1}\le\exp(2\la_0\sum\sigma_i)\le e^n$. Let $k_0\to\infty$.
+\end{proof}
+
+\begin{lemma}\label{l:zeros}
+Let $n_w$ be the number of zeros of $f$ in $S_w$. There are $\la_1\in(0,1)$ and $C_1$ such that $\EE\exp(\la_1\sum_{j\le m}n_{w_j})\le e^{C_1m}$ for all $m$ and all different $w_1,\dots,w_m\in\Z[i]$.
+\end{lemma}
+
+\begin{proof}
+The zeros in $S_w$ correspond to zeros of $f_w$ in the unit disc. By Jensen's formula on $|\zeta|=e$ and Lemma~\ref{l:size}(i), $n_w\le\frac12\log X_w+34-\log|\xi_0^{(w)}|\le\frac12X_w+34+\log h_w$, where $h_w=\max(1,|\xi_0^{(w)}|^{-1})$. Let $\la_1=\min(\la_0,\frac1{200})$. By the Cauchy--Schwarz inequality and Lemma~\ref{l:size}(ii) it is enough to show that $\EE\prod_jh_{w_j}^{2\la_1}\le C^m$. We divide the points $w_j$ into $100$ classes modulo $10\Z[i]$. By H\"older's inequality with $100$ factors, and since $h_w\ge1$ and $200\la_1\le1$, it is enough to show $\EE\prod_{w\in J}h_w\le5^{|J|}$ for each class $J$. We have $|\xi_0^{(w)}|=|f^\flat(w)|$ and $h_w\le1+|\xi_0^{(w)}|^{-1}\one\{|\xi_0^{(w)}|\le1\}$. We expand the product and use Lemma~\ref{l:sep} for every subset of $J$: the expectation is at most $\big(1+\frac2\pi\int_{|u|\le1}|u|^{-1}\dd A(u)\big)^{|J|}=5^{|J|}$.
+\end{proof}
+
+\subsection{Slow cells}
+For $w\in\Z[i]$ let
+\[
+I_w=\int_{1/2}^{3/2}m_w(\varrho)\dd\varrho,\qquad m_w(\varrho)=\min\{|f^\sharp(z)|:\nn{z-w}_\infty=\varrho\}.
+\]
+Let $\gamma$ be a gradient arc that meets $S_w$ and is not contained in $Q(w,\frac32)$. As $\gamma$ is connected, it meets $\{\nn{z-w}_\infty=\varrho\}$ for all $\varrho\in(\frac12,\frac32)$. The function $z\mapsto\nn{z-w}_\infty$ is $1$-Lipschitz, so
+\begin{equation}\label{e:Iw}
+\int_{\gamma\cap Q(w,3/2)}|f^\sharp|\,|\mathrm dz|\ge I_w .
+\end{equation}
+
+\begin{lemma}\label{l:slow}
+There is $C_2$ such that $\PP\{I_{w_j}\le\eps\text{ for all }j\le n\}\le(C_2\eps^{1/4})^n$ for all $\eps\in(0,\frac12]$, $n\ge1$ and $w_1,\dots,w_n\in\Z[i]$ with $|w_i-w_j|\ge20$ for $i\ne j$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{l:size}(i) and Cauchy's estimates $|f^\sharp|$ is Lipschitz on $Q(w,\frac32)$ with a constant $\le C_3X_w^{1/2}$, $C_3\ge1$. If $I_w\le\eps$, then $m_w(\varrho)\le2\eps$ for $\varrho$ in a set of measure at least $\frac12$, so $\one\{I_w\le\eps\}\le2\int_{1/2}^{3/2}\one\{m_w(\varrho)\le2\eps\}\dd\varrho$. Let $\Lambda=L(1+\log(1/\eps))$, $L\ge1$, and let $\cN_\varrho(w)$ be an $\eps$-net of $\{\nn{z-w}_\infty=\varrho\}$ with at most $13/\eps$ points. If $X_w\le\Lambda^2$ and $m_w(\varrho)\le2\eps$, then $|f^\sharp|\le2\eps+C_3\Lambda\eps\le3C_3\Lambda\eps$ at a point of $\cN_\varrho(w)$.
+
+Let $\cJ=\{j:X_{w_j}>\Lambda^2\}$. We sum over the at most $2^n$ possible sets $\cJ$. If $|\cJ|\ge n/2$, then by Lemma~\ref{l:size}(ii) the probability is at most $e^{(1-\la_0\Lambda^2)|\cJ|}\le\eps^{n/4}$, if $L$ is a large absolute constant. If $|\cJ|<n/2$, then $n'=n-|\cJ|\ge n/2$, and the probability that $I_{w_j}\le\eps$ and $X_{w_j}\le\Lambda^2$ for all $j\notin\cJ$ is at most
+\[
+2^{n'}\!\int\!\cdots\!\int\PP\big\{\forall j\notin\cJ\ \exists z\in\cN_{\varrho_j}(w_j):|f^\sharp(z)|\le3C_3\Lambda\eps\big\}\prod\mathrm d\varrho_j\le2^{n'}\Big(\frac{13}\eps\Big)^{n'}2^{n'}(3C_3\Lambda\eps)^{2n'},
+\]
+by a union bound and Lemma~\ref{l:sep}; note that points of different squares $Q(w_j,\frac32)$ have a distance $\ge10$. As $\Lambda^2\eps\le C\eps^{1/2}$, the right side is at most $(C_5\eps^{1/2})^{n'}$, and this is at most $(C_5\eps^{1/4})^n$ if $C_5\eps^{1/2}\le1$. Otherwise the lemma is trivial.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{t:chains}}
+Let $R\ge101$ be an odd integer; it will be fixed below as an absolute constant. For $u\in\Z[i]$ let the \emph{$R$-cell} of $u$ be the union of the $R^2$ unit cells $S_w$ with $\nn{w-Ru}_\infty\le\frac{R-1}2$. Let $K$ be a set as in the definition of $\cK_N$, and let $\cU$ be the set of all $u$ whose $R$-cell meets $K$. This is a finite set. It is connected: otherwise it splits into two parts without adjacent pairs, and $K$ is the union of two disjoint non-empty compact sets. By (K1) $0\in\cU$. Let $n=|\cU|$.
+
+\emph{Step 1: $\cU$ is not small.} The zeros in $K$ belong to $nR^2$ unit cells. By Lemma~\ref{l:zeros} and Chebyshev's inequality the probability that a connected set $\cU\ni0$ with $n$ elements and with at least $N$ zeros in its $R$-cells exists is at most $e^{5n}e^{-\la_1N+C_1R^2n}$. Let $\eta=\la_1/(2(C_1R^2+5))$. Summing over $n\le\eta N$ we see that $n>\eta N$ outside an event of probability at most $(1+\eta N)e^{-\la_1N/2}$.
+
+\emph{Step 2: most cells are slow or high.} Let $u\in\cU$ and $\nn{o-Ru}_\infty>2R$; this excludes at most $25$ elements of $\cU$. Choose a point $z\in K$ in the $R$-cell of $u$, and $q$ as in (K3). If $\nn{q-Ru}_\infty\ge R$, then the arc from $z$ to $q$ contains a sub-arc in $\{\frac R2\le\nn{\cdot-Ru}_\infty\le R\}$ that joins the two boundary squares. Otherwise the arc from $q$ to $o$ contains a sub-arc in $\{R\le\nn{\cdot-Ru}_\infty\le2R\}$ that joins the two boundary squares. In both cases we get a gradient arc $\gamma_u\subset Q(Ru,2R)$ on which one of the two coordinates varies by at least $\frac R2$. So the set of all $w$ with $S_w\cap\gamma_u\ne\emptyset$, which is connected and contained in $\cW_u=\Z[i]\cap Q(Ru,2R)$, has at least $P=\lceil R/2\rceil$ elements. Let $\cC_u$ be a connected subset with exactly $P$ elements. The arc $\gamma_u$ is not contained in a square $Q(w,\frac32)$, and a point belongs to at most $16$ of these squares. By \eqref{e:Iw} and \eqref{e:mono}
+\[
+\sum_{w\in\cC_u}I_w\le16\int_{\gamma_u}|f^\sharp|\,|\mathrm dz|\le16E_u,\qquad E_u=\sup_{Q(Ru,2R)}e^U .
+\]
+Put $\eps=64(\log R)/R$. If $E_u\le\log R$, then $I_w>\eps$ for at most $\frac R4$ of the $w\in\cC_u$, so $I_w\le\eps$ for at least $\frac R4$ of them; then we call $u$ \emph{slow}. If $E_u>\log R$, we call $u$ \emph{high}. In this case $|f^\flat(z)|>\log R$ for some $z\in Q(Ru,2R)$. If $z\in S_w$, then Lemma~\ref{l:size}(i) gives $|f^\flat(z)|\le X_w^{1/2}e^{4|z-w|^2}\le e^2X_w^{1/2}$, so $X_w\ge e^{-4}(\log R)^2$; here $w\in\cW_u^+=\Z[i]\cap Q(Ru,2R+1)$.
+
+\emph{Step 3: union bound.} Let $\cU\ni0$ be a fixed connected set with $n\ge50$ elements, and suppose that at least $n-25\ge\frac n2$ of them are slow or high. One of the $25$ classes modulo $5\Z[i]$ contains at least $\frac n{50}$ of these. So with $n_1=\lceil n/100\rceil$ there is a set $\cU_1\subset\cU$ of $n_1$ elements, contained in one class, all slow or all high. For different $u,u'\in\cU_1$ the squares $Q(Ru,2R+1)$, $Q(Ru',2R+1)$ have a distance $\ge R-2\ge20$.
+
+If all elements of $\cU_1$ are high, then there are different points $w_u\in\cW_u^+$ with $X_{w_u}\ge e^{-4}(\log R)^2$. For given points this has a probability of at most $\exp(n_1-\la_0e^{-4}(\log R)^2n_1)$ by Lemma~\ref{l:size}(ii), and there are at most $2^n(4R+3)^{2n_1}$ choices. If all elements are slow, then for every $u\in\cU_1$ there is a connected set $\cC_u\subset\cW_u$ of $P$ points with $I_w\le\eps$ for at least $\frac R4$ of them, and one of the $400$ classes modulo $20\Z[i]$ contains at least $P_1=\lceil R/1600\rceil$ of these. There are at most $2^n((4R+1)^2e^{5P}2^P)^{n_1}$ choices of $\cU_1$, of the sets $\cC_u$, and of $P_1$ such points in each of them. For a given choice we have $n_1P_1$ points with mutual distances $\ge20$ and $I_w\le\eps$, and Lemma~\ref{l:slow} applies. So for fixed $\cU$ the probability is at most
+\[
+2^n\Big[(4R+3)^2e^{1-\la_0e^{-4}(\log R)^2}\Big]^{n_1}+2^n\Big[(4R+1)^2e^{6P}\big(C_2(64R^{-1}\log R)^{1/4}\big)^{P_1}\Big]^{n_1}.
+\]
+As $R\to\infty$, both brackets tend to $0$. We \emph{fix} $R$ such that both are at most $e^{-1000}$ and $\eps\le\frac12$. Then the sum is at most $2e^{-9n}$, and the probability that there is a connected set $\cU\ni0$ with $n$ elements and this property is at most $2e^{-4n}$.
+
+\emph{Step 4: conclusion.} Let $N\ge50/\eta$. On $\cK_N$ we have $n>\eta N\ge50$ outside an event of probability $\le Ce^{-cN}$, and then the event of Step~3 occurs for this $n$. So $\PP^*(\cK_N)\le Ce^{-cN}+\sum_{n>\eta N}2e^{-4n}\le Ce^{-cN}$. For smaller $N$ we enlarge $C$. \qed
+
+\begin{remark}
+Steps~2 and~3 do not use (K2). They show that the outer probability that a compact connected set with the properties (K1) and (K3) meets at least $m$ unit cells is at most $Ce^{-cm}$.
+\end{remark}
+
+\section{A maximum that drains a large area}\label{s:max}
+
+\subsection{Reduction to areas}
+\begin{lemma}\label{l:area}
+Let $f\in\Omega_*$ and let $p$ be a local maximum of $U$. Then $|A(p)|\le\pi M(p)$.
+\end{lemma}
+
+\begin{proof}
+By (E2) almost every point $z\in A(p)$ belongs to a basin $B(a)$. The gradient curve through $z$ is contained in $B(a)$ and starts at $p$, so $p$ belongs to the closure of $B(a)$. Hence $A(p)$ is covered, up to a set of measure zero, by the $M(p)$ basins whose closure contains $p$. Each of them has the area $\pi$.
+\end{proof}
+
+\begin{proposition}\label{p:area}
+There is an absolute constant $C$ such that $\PP^0\{|A|\ge a\}\ge e^{-Ca}$ for all $a\ge1$.
+\end{proposition}
+
+By Lemma~\ref{l:area}, $\PP^0\{M\ge m\}\ge\PP^0\{|A|\ge\pi m\}$. So Proposition~\ref{p:area} gives both lower bounds in Theorem~\ref{t:M}. The rest of this section is the proof of the proposition. In it the letter $i$ denotes generations of a tree, and the imaginary unit is written $\ii$. We construct an entire function $F$ with a tree of ridges, show that a neighbourhood $V$ of the tree is contained in the set $A(p)$ of one local maximum $p$, for $F$ and for all functions close to $F$, and compare the cost of this event with $|V|$.
+
+\subsection{The function at a junction}
+For an integer $n\ge1$, $h\in[1,3]$ and $|\im w|<\pi/n$ let
+\begin{equation}\label{e:Psi}
+\Psi_h(w)=e^{w/2}\big(1+e^{-n(h+w)}\big)^{1/n}=e^{-h-w/2}\big(1+e^{n(h+w)}\big)^{1/n},\qquad\delta_h(w)=\Psi_h(w)-e^{w/2}-e^{-h-w/2},
+\end{equation}
+with principal powers; the two expressions agree for real $w$ and hence in the strip. The function $\Psi_h(z^2)$ is close to $e^{z^2/2}$ near the real axis and close to $e^{-h}e^{-z^2/2}$ near the imaginary axis for $y^2>h$. So its potential has two perpendicular ridges, of the heights $0$ and $-h$.
+
+\begin{lemma}\label{l:poly}
+For all $n\ge1$ and $d\in(0,1)$ there is a finite set of real polynomials such that for every $h\in[1,3]$ one of them, $\chi$, satisfies $|\chi(w)-\delta_h(w)|\le d\,e^{|w|/8}$ for $|\im w|\le1/n$.
+\end{lemma}
+
+\begin{proof}
+\emph{Decay.} For $|\im w|\le2/n$ the numbers $1+e^{\pm n(h+w)}$ stay away from $0$, because $2<\pi$. As $|(1+v)^{1/n}-1|\le C|v|$ for $v=e^{-n(h+w)}$, $\re w\ge0$, we have $|\Psi_h(w)-e^{w/2}|\le Ce^{(1/2-n)\re w}\le Ce^{-\re w/2}$ for $\re w\ge0$. In the same way the second expression gives $|\Psi_h(w)-e^{-h-w/2}|\le C_ne^{-|\re w|/2}$ for $\re w\le-h$. So $|\delta_h(w)|\le C_ne^{-|\re w|/2}$ for $|\im w|\le2/n$. We shift the line of integration and see that $\widehat{\delta_h}(t)=\frac1{2\pi}\int_\R\delta_h(u)e^{-\ii tu}\dd u$ satisfies $|\widehat{\delta_h}(t)|\le C_ne^{-2|t|/n}$. Hence $\delta_h(w)=\int\widehat{\delta_h}(t)e^{\ii tw}\dd t$ for $|\im w|\le1/n$, with absolute convergence.
+
+\emph{Density of polynomials.} Let $Y$ be the Banach space of the continuous functions $g$ on $\{|\im w|\le1/n\}$ for which $g(w)e^{-|w|/8}\to0$ at infinity, with the norm $\sup|g|e^{-|w|/8}$. A continuous functional on $Y$ has the form $g\mapsto\int g\dd\nu$ with a complex measure $\nu$, $\int e^{|w|/8}\dd|\nu|<\infty$. Suppose that it vanishes on all polynomials. The function $H(t)=\int e^{\ii tw}\dd\nu(w)$ is analytic for $|\im t|<\frac18$, since $|e^{\ii tw}|\le e^{|\im t||w|+|\re t|/n}$, and all its derivatives vanish at $0$. So $H=0$, and by Fubini's theorem $\int\delta_h\dd\nu=\int\widehat{\delta_h}(t)H(t)\dd t=0$. By the Hahn--Banach theorem $\delta_h$ belongs to the closure of the polynomials. As $\delta_h(\bar w)=\ov{\delta_h(w)}$, we can replace a polynomial $\chi$ by $\frac12(\chi(w)+\ov{\chi(\bar w)})$.
+
+\emph{Uniformity.} The map $h\mapsto\delta_h\in Y$ is continuous on $[1,3]$. A polynomial that is good for $h$ with $d/2$ in place of $d$ is good for all $h'$ near $h$ with $d$. Now use compactness.
+\end{proof}
+
+The density of the polynomials for the weight $e^{-c|x|}$ on $\R$ is classical; it is a case of Bernstein's problem \cite[Chapter~VI]{Koo88}.
+
+\subsection{Parameters}\label{ss:par}
+In Sections~\ref{ss:par}--\ref{ss:trap} the constants $C,c>0$ do not depend on any of the following parameters, which are chosen in this order, each one depending only on the previous ones. In the end all of them are absolute constants.
+\begin{itemize}
+\item $\rho$, a large integer; $q=\lfloor\rho^2/6\rfloor-1$, $b=2q$, $\kappa=\frac1{4(q+1)}$, $\kappa'=\kappa^{3/2}$, $n=\lceil4\log(1/\kappa)\rceil$, $\beta=\frac1{8n}$.
+\item The finite set of polynomials of Lemma~\ref{l:poly} for this $n$ and $d=\kappa^3$, and a number $C_\chi\ge1$ with $\br{\chi(z^2)}(z)\le C_\chi e^{-|z|^2/3}$ for all $\chi$ in this set.
+\item $R$, large; $w_0=\beta/R$.
+\item $c_*\in(0,1)$, small.
+\item $X$, large; $\ell_i=X\rho^{i+1}$ for $i\ge-1$, and $\eps_i=\frac1{8\ell_i}$, $\eta_i=\frac{c_*}{\ell_i}$ for $i\ge0$, and $s_i=6\ell_{i-2}$ for $i\ge1$.
+\end{itemize}
+``$\rho$ is large'' means that $\kappa$ is small. We need finitely many conditions of the form $C\kappa^{1/2}n\le1$, and $n\ge4$, $2e^4\rho\le b/2$; the last one holds since $b\ge\rho^2/4$. The number $k\ge0$ of generations is arbitrary, and no parameter depends on it. The index $i$ denotes generations, counted from the leaves of the tree. For $i\ge1$ let $x_{i,j}=js_i$, $1\le j\le q$; then $(q+1)s_i\le\ell_i$. For $i=0$ there are no points $x_{0,j}$.
+
+\subsection{Ridges}
+For $|s|\le2\ell_i$ let
+\[
+\sigma_i(s)=1-\kappa\sum_j\big[\Phi_4(s-x_{i,j})+\Phi_4(-s-x_{i,j})\big]-\kappa'\big[\Phi_4(s-2)+\Phi_4(-s-2)\big]-\eps_i|s| .
+\]
+As $\Phi_4(s-x)+\Phi_4(-s-x)\le1$ for $x\ge0$, we have $\frac12\le\sigma_i\le1$. Let
+\[
+\Gamma_i(z)=\int_{-2\ell_i}^{2\ell_i}\sigma_i(s)\phi_1(z-s)\dd s,\qquad B_i(z)=e^{z^2/2}\Gamma_i(z)=\frac1{\sqrt{2\pi}}\int_{-2\ell_i}^{2\ell_i}\sigma_i(s)e^{zs-s^2/2}\dd s .
+\]
+$\Gamma_i$ is entire, even, and real on both axes. From $|e^{zs-s^2/2}|e^{-|z|^2/2}=e^{-|z-s|^2/2}$ we get
+\begin{equation}\label{e:beam}
+\br{B_i}(z)\le\exp\big(-\tfrac12\dist(z,[-2\ell_i,2\ell_i])^2\big).
+\end{equation}
+The convolution of $\Phi_4(\cdot-x)$ with $\phi_1$ is $\Phi_5(\cdot-x)$. So for $|\re z|\le\ell_i+R+3$ and $|\im z|\le R+3$
+\begin{equation}\label{e:slope}
+\Gamma_i'(z)=-\kappa\sum_j\big[\phi_5(z-x_{i,j})-\phi_5(z+x_{i,j})\big]-\kappa'\big[\phi_5(z-2)-\phi_5(z+2)\big]-\eps_im_0(z)+\vartheta_i(z),
+\end{equation}
+where $m_0(z)=\int_\R\sgn(s)\phi_1(z-s)\dd s$, $m_0'=2\phi_1$, and $\vartheta_i$ comes from the truncation; $|\vartheta_i|,|\vartheta_i'|\le e^{-\ell_i}$ if $X$ is large. The \emph{drift}
+\[
+d_i(x)=\kappa\sum_j\phi_5(|x|-x_{i,j})+\kappa'\phi_5(|x|-2)+\eps_i
+\]
+measures how fast the ridge falls. For $z=x+\ii y$, $|x|\le\ell_i+1$, $|y|\le1$,
+\begin{equation}\label{e:Gam}
+|\Gamma_i(z)|\ge0.45,\quad\Gamma_i(x)\in[0.49,1],\quad|\Gamma_i'(z)|\le3d_i(x),\quad|\Gamma_i''(z)|\le C\kappa,
+\end{equation}
+\begin{equation}\label{e:fall}
+\Gamma_i'(x)\le-\tfrac12d_i(x)\qquad(1\le x\le\ell_i+1).
+\end{equation}
+For \eqref{e:fall} note that $\phi_5(x-t)-\phi_5(x+t)=\phi_5(x-t)(1-e^{-2xt/5})\ge0.55\,\phi_5(x-t)$ for $x\ge1$, $t\ge2$, and $m_0(x)\ge0.68$ for $x\ge1$.
+
+By \eqref{e:grad} the potential of $B_i$ is $-y^2+\log|\Gamma_i|$. So $B_i$ has a ridge along the segment $[-2\ell_i,2\ell_i]$, which falls from the centre to both sides with the slope of order $d_i$. The three terms of $d_i$ are larger than the disturbance by the side ridges near $\pm x_{i,j}$, by the parent ridge near the centre, and by all other errors, respectively.
+
+\subsection{The tree}
+The \emph{edges} of the tree have a generation $i(e)\in\{0,\dots,k\}$, a centre $c_e\in\C$ and a direction $\tau_e\in\{1,\ii\}$. The \emph{root} has the generation $k$, the centre $0$ and the direction $1$. An edge $e$ of generation $i\ge1$ has $b$ \emph{children}, of generation $i-1$, with the centres $c_e\pm\tau_ex_{i,j}$, $1\le j\le q$, and with the direction orthogonal to $\tau_e$. So there are $b^{k-i}$ edges of generation $i$. Let
+\[
+G_e=\{c_e+\tau_es:|s|\le2\ell_{i(e)}\},\qquad G_e^0=\{c_e+\tau_es:|s|\le\ell_{i(e)}\}.
+\]
+We write $e^-$ for the parent of $e$, and we call two edges \emph{adjacent} if one is the parent of the other.
+
+\begin{lemma}\label{l:geo}
+Let $D_i=2\ell_{\max(i-3,-1)}=2X\rho^{\max(i-2,0)}$. If $e\ne e'$ are not adjacent, then $\dist(G_e,G_{e'})\ge D_{\max(i(e),i(e'))}$. In particular, different edges of the same generation have a distance of at least $2X$.
+\end{lemma}
+
+\begin{proof}
+(a) In the coordinates $c_e+\tau_e(s+\ii u)$ all $G_{e'}$, $e'$ in the subtree of $e$, are contained in the rectangle $\{|s|\le2\ell_i,|u|\le2\ell_{i-1}\}$, $i=i(e)$ (in $G_e$ if $i=0$). This follows by induction: the rectangle of a child with the centre $\pm x_{i,j}$ is contained in $\{|u|\le2\ell_{i-1},\ |s\mp x_{i,j}|\le2\ell_{i-2}\}$, and $\ell_i+2\ell_{i-2}\le2\ell_i$. (b) So the rectangles of two different children of $e$ have a distance of at least $s_i-4\ell_{i-2}=2\ell_{i-2}$. (c) Let $i\ge2$. A grandchild of $e$ has its centre in $\{|u|\ge s_{i-1}\}$, $s_{i-1}=6\ell_{i-3}$, and by (a) its subtree is contained in $\{|u|\ge4\ell_{i-3}\}$. So $G_e$ has a distance of at least $4\ell_{i-3}$ from $G_{e'}$ for every descendant $e'$ that is not a child. If one of $e,e'$ is an ancestor of the other, use (c); otherwise use (b) at the last common ancestor.
+\end{proof}
+
+\subsection{The function \texorpdfstring{$F$}{F}}\label{ss:F}
+Let $\cS_e=\cT_{c_e,\tau_e}$, and for $e\ne$ root let $\cS_e'=\cT_{c_e,\tau_{e^-}}$. In the coordinate $\zeta$ of the frame $\cS'_e$, that is $z=c_e+\tau_{e^-}\zeta$, the parent $e^-$ is on the real axis and $e$ is on the imaginary axis. For real $x$ we have $\cT_{-x,1}B_i(z)=e^{z^2/2}\Gamma_i(z+x)$, and $B_i(\pm\ii z)=e^{-z^2/2}\Gamma_i(-\ii z)$. So, if $c_e=c_{e^-}+\tau_{e^-}x$ with $x=\pm x_{i+1,j}$, $i=i(e)$, then there is a constant $\mu_e$ of modulus $1$ with
+\[
+\cS_{e^-}B_{i+1}=\mu_e\,\cS_e'\big[e^{z^2/2}\Gamma_{i+1}(z+x)\big],\qquad\cS_eB_i=\cS_e'\big[e^{-z^2/2}\Gamma_i(-\ii z)\big].
+\]
+Let $a_i=e^{2i}$, and define successively, from the root, $\om_{\mathrm{root}}=1$ and $\om_e=\om_{e^-}\mu_e$. Put
+\[
+A_e=a_{i+1}\Gamma_{i+1}(x),\qquad h_e=\log\frac{A_e}{a_i\Gamma_i(0)}=2+\log\frac{\Gamma_{i+1}(x)}{\Gamma_i(0)} .
+\]
+By \eqref{e:Gam} $h_e\in[1,3]$. Let $\chi_e$ be a polynomial from the finite set that satisfies the estimate of Lemma~\ref{l:poly} for $h=h_e$, and let
+\begin{equation}\label{e:F}
+F=\sum_e\om_ea_{i(e)}\cS_eB_{i(e)}+\sum_{e\ne\mathrm{root}}\om_eA_e\,\cS_e'\big[\chi_e(z^2)\big].
+\end{equation}
+We call the functions $\cS_eB_{i(e)}$ \emph{beams}. In the frame $\cS_e'$ the beams of $e^-$ and of $e$ and the polynomial of $e$ add up to $\om_eA_e$ times
+\begin{equation}\label{e:junction}
+e^{z^2/2}g_1(z)+e^{-h_e-z^2/2}g_2(z)+\chi_e(z^2),\qquad g_1(z)=\frac{\Gamma_{i+1}(z+x)}{\Gamma_{i+1}(x)},\quad g_2(z)=\frac{\Gamma_i(-\ii z)}{\Gamma_i(0)} .
+\end{equation}
+
+\emph{The norm of $F$.} As $A_e\le e^2a_{i(e)}$ and $c_e\in G_e$, \eqref{e:beam} gives $\br F\le CC_\chi\sum_ia_iv_i$ with $v_i(z)=\sum_{i(e)=i}\exp(-\frac13\dist(z,G_e)^2)$. By Lemma~\ref{l:geo}, $v_i\le C$, so $\int v_i^2\dd A\le C\int v_i\dd A\le C\ell_ib^{k-i}$. Since $(\sum_ia_iv_i)^2\le2\sum_i2^ia_i^2v_i^2$ and $2e^4\rho\le b/2$, we get
+\begin{equation}\label{e:norm}
+\nn F^2\le CC_\chi^2\sum_{i=0}^k2^ie^{4i}b^{k-i}X\rho^{i+1}\le CC_\chi^2X\rho\,b^k\sum_i\Big(\frac{2e^4\rho}b\Big)^i\le C_1b^k ,
+\end{equation}
+where $C_1$ depends only on the parameters.
+
+\emph{Remote terms.} Let $z$ have a distance $\le R+3$ from $G_e^0$. Consider all terms of \eqref{e:F} except the beams of $e$ and of the edges adjacent to $e$, and except the polynomials of $e$ and of its children. By Lemma~\ref{l:geo} and \eqref{e:beam}, the sum of $\br\cdot(z)$ over these terms is, for large $X$, at most
+\begin{equation}\label{e:remote}
+CC_\chi\sum_{j=0}^ka_j\exp\big(-\tfrac1{13}D_{\max(i(e),j)}^2\big)\le\tfrac18a_{i(e)}\eta_{i(e)} .
+\end{equation}
+(If $e^-$ is not the root, then its polynomial sits at $c_{e^-}$, at a distance $\ge s_{i(e)+1}$ from $G_e$. There are at most $C(1+t)^2$ edges of generation $j$ at a distance $\le t$ from $z$. The last inequality holds because $D_j$ grows geometrically for $j\ge2$ and $\eta_i=c_*/(X\rho^{i+1})$.) In the same way, for $e\ne$ root and $|z-c_e|\le R+2$, all terms of \eqref{e:F} except the beams of $e$ and $e^-$ and the polynomial of $e$ add up to at most $\frac18a_{i(e)}\eta_{i(e)}$, because every other edge is not adjacent to $e$ or not adjacent to $e^-$, and the polynomial of $e^-$ is remote as before.
+
+\subsection{The trap}\label{ss:trap}
+Let $\cN_e=\{z:\dist(z,G_e^0)\le R+3\}$. From now on let $f$ be an entire function with
+\begin{equation}\label{e:near}
+\br{f-F}\le\tfrac14\eta_{i(e)}\ \text{ on }\cN_e\ \text{ for every edge }e .
+\end{equation}
+Let $V$ be the union of the \emph{strips} $\{c_e+\tau_e(s+\ii u):|s|<\ell_{i(e)},|u|<w_0\}$ over all edges, and of the \emph{crosses} $\{c_e+\tau_{e^-}(x+\ii y):|x|,|y|\le R,\ |xy|<\beta\}$ over all edges $e\ne$ root. Since $\beta/R=w_0$, inside the square $|x|,|y|\le R$ the strips of $e$ and $e^-$ are contained in the cross, and the pieces fit together at $|x|=R$ and at $|y|=R$. By Lemma~\ref{l:geo} no other edge comes near. So $V$ is open and connected (Figure~\ref{f:tree}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.62]
+\begin{scope}
+\draw[line width=1.1pt] (-5.2,0)--(5.2,0);
+\foreach \x in {-3.6,-1.8,1.8,3.6}{\draw[line width=0.6pt] (\x,-1.55)--(\x,1.55);
+ \foreach \y in {-1.05,-0.6,0.6,1.05}{\draw[line width=0.3pt] (\x-0.42,\y)--(\x+0.42,\y);}}
+\fill (0,0) circle (2.2pt) node[below=2pt] {$p$};
+\node at (0,-2.5) {(a)};
+\end{scope}
+\begin{scope}[shift={(9.6,0)}]
+\fill[gray!25] (-2.4,-0.13)--plot[domain=-2.4:-0.13,samples=50] (\x,{0.312/\x})--(-0.13,-2.4)--(0.13,-2.4)--plot[domain=0.13:2.4,samples=50] (\x,{-0.312/\x})--(3.4,-0.13)--(3.4,0.13)--(2.4,0.13)--plot[domain=2.4:0.13,samples=50] (\x,{0.312/\x})--(0.13,2.4)--(-0.13,2.4)--plot[domain=-0.13:-2.4,samples=50] (\x,{-0.312/\x})--(-3.4,0.13)--(-3.4,-0.13)--cycle;
+\draw (-3.4,0.13)--(-2.4,0.13) plot[domain=-2.4:-0.13,samples=50] (\x,{-0.312/\x});
+\draw (-3.4,-0.13)--(-2.4,-0.13) plot[domain=-2.4:-0.13,samples=50] (\x,{0.312/\x});
+\draw (3.4,0.13)--(2.4,0.13) plot[domain=2.4:0.13,samples=50] (\x,{0.312/\x});
+\draw (3.4,-0.13)--(2.4,-0.13) plot[domain=2.4:0.13,samples=50] (\x,{-0.312/\x});
+\draw[->] (0,2.1)--(0,1.2); \draw[->] (0,-2.1)--(0,-1.2);
+\draw[->] (3.1,0)--(1.8,0); \draw[->] (-0.9,0)--(-2.4,0);
+\node[right] at (3.4,0) {$e^-$}; \node[right] at (0.15,2.2) {$e$};
+\node at (0,-2.9) {(b)};
+\end{scope}
+\end{tikzpicture}
+\caption{(a) A tree with three generations; the true tree has many more edges, and the lengths differ by a large factor $\rho$. All ridges fall in the directions away from the maximum $p$. (b) The set $V$ near a junction. The arrows show ascending curves on the ridge of the parent $e^-$ and on the side ridge $e$. The maximum is on the left.}\label{f:tree}
+\end{figure}
+
+\begin{proposition}\label{p:trap}
+If the parameters are chosen suitably, then for every $f$ with \eqref{e:near}: $f$ has no zeros in $\ov V$; at every boundary point of $V$ the vector $\nabla U_f$ points into $V$; $U_f$ has exactly one critical point $p$ in $\ov V$, and $p$ is a nondegenerate local maximum with $|p|<3$. Consequently $V\setminus\{p\}\subset A(p)$, and $|A(p)|\ge c_Vb^k$ with $c_V=4w_0(\ell_0-R)>0$.
+\end{proposition}
+
+The last sentence follows from the first one. An ascending curve that starts in $V$ remains in the compact set $\ov V$, where $f$ has no zeros. So it exists for all times, its limit points are critical points of $U_f$ in $\ov V$, and it converges to $p$. For each of the $b^k$ edges of generation $0$ the set $V$ contains the two rectangles $R<|s|<\ell_0$, $|u|<w_0$ of the strip, and all these rectangles are disjoint. In the rest of this subsection we prove the first sentence.
+
+\medskip\noindent\emph{Step 1: straight parts.} Let $e$ be an edge of generation $i$. In the coordinate $z=x+\ii y$ of its frame $\cS_e$ let $\Xi$ be the set of its junctions, that is, of the points $\pm x_{i,j}$ and, if $e\ne$ root, of $0$. Let $|x|\le\ell_i$, $|y|\le w_0$, $|x|\ge1$, and $|x-t|\ge R$ for all $t\in\Xi$. By symmetry let $x\ge1$. For $|v-z|\le\frac12$ we write
+\[
+f=\om_ea_i\,\cS_e\big[e^{v^2/2}\Gamma_i(v)(1+E(v))\big]
+\]
+with an analytic function $E$. By \eqref{e:Gam} $\br{e^{v^2/2}\Gamma_i(v)}\ge0.45e^{-1}\ge0.16$. The beams of the children and their polynomials are at most $e^{-2}a_i\exp(-\frac12(\re v-t)^2)$ and $a_iC_\chi\exp(-\frac13(\re v-t)^2)$, $t=\pm x_{i,j}$; the beam of the parent and the polynomial of $e$ are at most $e^2a_i\exp(-\frac12(\re v)^2)$ and $e^2a_iC_\chi\exp(-\frac13(\re v)^2)$. With \eqref{e:remote} and \eqref{e:near} we get
+\[
+|E(v)|\le100C_\chi\sum_{t\in\Xi}\exp\big(-\tfrac13(\re v-t)^2\big)+3\eta_i,\qquad|E'(z)|\le CC_\chi\sum_{t\in\Xi}e^{-(x-t)^2/4}+6\eta_i
+\]
+by Cauchy's estimate. If $R$ is large and $c_*$ is small, then $|E|\le\frac12$ and
+\begin{equation}\label{e:Esmall}
+\Big|\frac{E'(z)}{1+E(z)}\Big|\le\min\Big(\frac{d_i(x)}{25},\frac{w_0}4\Big).
+\end{equation}
+Here we use that $|x-t|\ge R$, that $\phi_5(x-t)=ce^{-(x-t)^2/10}$ with $\frac1{10}<\frac14$, that $\phi_5(x-2)\ge\phi_5(x)$ for $x\ge1$, and that $6\eta_i=48c_*\eps_i$. By \eqref{e:grad} we have, for $U=U_f$ in this frame,
+\begin{equation}\label{e:UW}
+U_x=\re W,\qquad U_y=-2y-\im W,\qquad W=\frac{\Gamma_i'}{\Gamma_i}+\frac{E'}{1+E}.
+\end{equation}
+The function $\Gamma_i'/\Gamma_i$ is real on the real axis, and its derivative is at most $C\kappa$. So $|\im(\Gamma_i'/\Gamma_i)(z)|\le C\kappa|y|$.
+
+On the long sides $|y|=w_0$ we get $-\sgn(y)U_y\ge(2-C\kappa)w_0-\frac14w_0>0$. If $\nabla U(z)=0$, then $U_y=0$ gives $|y|\le d_i(x)/25$, and by \eqref{e:fall} $U_x\le\Gamma_i'(x)/\Gamma_i(x)+C\kappa|y|+d_i(x)/25\le-\frac12d_i(x)+C\kappa d_i(x)+\frac1{25}d_i(x)<0$, a contradiction. So there are no critical points and, since $|E|\le\frac12$, no zeros of $f$ in this region.
+
+\medskip\noindent\emph{Step 2: the centre of the root.} Let $e$ be the root, $|x|\le2$, $|y|\le w_0$. The junctions have a distance $\ge s_k-2$, or there are none. As in Step~1 $|E|,|E'|,|E''|\le C\eta_k$ if $X$ is large. By \eqref{e:UW} $U_{xx}=\re W'$, $U_{xy}=-\im W'$ and $U_{yy}=-2-\re W'$. By \eqref{e:slope} the main term of $\Gamma_k''(x)$ for real $x\in[-2,2]$ is
+\[
+-\kappa'\big[\phi_5'(x-2)-\phi_5'(x+2)\big]=-\kappa'\Big[\frac{2-x}5\phi_5(x-2)+\frac{2+x}5\phi_5(x+2)\Big]\le-0.028\kappa' ;
+\]
+the term with $\eps_k$ is negative, and the other ones are as small as we like if $X$ is large. So $\re\Gamma_k''\le-0.02\kappa'$ for $|y|\le w_0$ (if $R$ is large), and $|\Gamma_k'|\le C\kappa'$. Hence $\re W'\le-0.01\kappa'+C\kappa'^2+C\eta_k\le-0.005\kappa'$ and $|W'|\le C\kappa'$. It follows that $U_{xx}<0$ and $U_{xx}U_{yy}-U_{xy}^2\ge0.005\kappa'-C\kappa'^2>0$. So $U$ is strictly concave on this rectangle, and it has at most one critical point there, a nondegenerate local maximum. Again $f\ne0$. The long sides are treated as in Step~1.
+
+\medskip\noindent\emph{Step 3: ends.} Let $|x|=\ell_i$, $|y|\le w_0$ in the frame of $e$; by symmetry $x=\ell_i$. All junctions and the point $2$ have a distance of at least $\min(s_i,\ell_i-2)$ (for $i=0$, $\ell_0-2$). So for large $X$ all terms in \eqref{e:slope} except $-\eps_im_0(z)$ are at most $\eps_i/100$, $m_0(z)$ is close to $1$, and $|E'/(1+E)|\le\eps_i/50$. Hence $U_x=\re W<0$, and $\nabla U$ points into $V$.
+
+\medskip\noindent\emph{Step 4: crosses, notation.} Let $e\ne$ root and $i=i(e)+1$, the generation of $e^-$. We use the frame $\cS_e'$; replacing $z$ by $-z$ if necessary we may assume that $c_e=c_{e^-}+\tau_{e^-}x_{i,j}$, so the ridge of the parent falls in the direction $+x$. By \eqref{e:junction}, the estimate of the remote terms, \eqref{e:near} and $A_e\ge3.6a_{i-1}$, $f$ is a constant times $\cS_e'G$ with
+\[
+G(z)=e^{z^2/2}g_1(z)+e^{-h-z^2/2}g_2(z)+\chi(z^2)+e_0(z),\qquad\br{e_0}\le\eta:=\eta_{i-1}\ \text{ for }|z|\le R+2,
+\]
+where $h=h_e$, $\chi=\chi_e$. Let $\kappa_1=\kappa/\Gamma_i(x_{i,j})\in[\kappa,2.1\kappa]$, $\kappa_2=\kappa'/\Gamma_{i-1}(0)\in[\kappa',2.1\kappa']$ and $m(v)=\Phi_5(v-2)+\Phi_5(-v-2)-2\Phi_5(-2)$. By \eqref{e:slope}
+\begin{equation}\label{e:g12}
+g_1=1-\kappa_1\big(\Phi_5(z)-\tfrac12\big)+r_1,\qquad g_2=1-\kappa_2m(-\ii z)+r_2,
+\end{equation}
+with $r_1(0)=r_2(0)=0$ and $|r_1'|,|r_2'|\le\eta'$ for $|z|\le R+2$, where $\eta'\to0$ if $X\to\infty$ and the other parameters are fixed.
+
+Let $\Delta=\{|z|\le R+2,\ |\im z^2|\le1/n\}$ and $\zeta=n(h+z^2)$, so $|\im\zeta|\le1$ in $\Delta$. Put
+\[
+\Theta=\frac1{1+e^{-\zeta}}=\Theta_1+\ii\Theta_2,\quad q_1=(1+e^{-\zeta})^{-1/n},\quad q_2=(1+e^\zeta)^{-1/n},\quad J(z)=\Psi_h(z^2)=\frac{e^{z^2/2}}{q_1}=\frac{e^{-h-z^2/2}}{q_2}.
+\]
+As $|1+e^{\pm\zeta}|\ge\max(1,e^{\pm\re\zeta})$ for $|\im\zeta|\le1$, we have in $\Delta$
+\begin{equation}\label{e:q}
+\begin{aligned}
+|q_1|&\le\min(1,e^{h+x^2-y^2}),&|q_2|&\le\min(1,e^{-h-x^2+y^2}),\\
+|\Theta|&\le\min(1,e^{\re\zeta}),&|1-\Theta|&\le\min(1,e^{-\re\zeta}),
+\end{aligned}
+\end{equation}
+\begin{equation}\label{e:qd}
+q_1'=2zq_1(1-\Theta),\qquad q_2'=-2zq_2\Theta,\qquad\Theta'=2nz\Theta(1-\Theta),
+\end{equation}
+\begin{equation}\label{e:signs}
+0<\Theta_1<1,\quad\sgn\Theta_2=\sgn(xy),\quad\Theta_1\ge\cos(\im\zeta)|\Theta|,\quad\Theta_1\ge\tfrac12\iff\re\zeta\ge0,
+\end{equation}
+and $\br J=e^{-y^2}/|q_1|=e^{-h-x^2}/|q_2|\ge\max(e^{-y^2},e^{-h-x^2})\ge\frac1{50}$, because in $\Delta$ either $|y|\le1$ or $|x|\le\frac1{2n}\le\frac18$. Since $e^{z^2/2}+e^{-h-z^2/2}+\delta_h(z^2)=J$, we have $G=J(1+E)$ in $\Delta$ with
+\[
+E=q_1(g_1-1)+q_2(g_2-1)+\Pi+\frac{e_0}J,\qquad\Pi=\frac{(\chi-\delta_h)(z^2)}J,\quad|\Pi|\le50\kappa^3e^{-3|z|^2/8},\quad\Big|\frac{e_0}J\Big|\le50\eta .
+\]
+From $J'/J=z(2\Theta-1)$ and \eqref{e:grad} we get, with $W=E'/(1+E)$,
+\begin{equation}\label{e:Ucross}
+U_x=-2x(1-\Theta_1)-2y\Theta_2+\re W,\qquad U_y=-2y\Theta_1-2x\Theta_2-\im W .
+\end{equation}
+By \eqref{e:signs}, $y\Theta_2$ has the sign of $x$ and $x\Theta_2$ has the sign of $y$. So without $W$ the vector $\nabla U$ points towards both axes.
+
+\medskip\noindent\emph{Step 5: crosses, estimates.} Let $z$ be in the closed cross $\{|x|,|y|\le R,|xy|\le\beta\}$. Then $|\im\zeta|\le\frac14$, and $|y|\le1$ or $|x|\le\frac1{32}$. We write $E'=T_1+T_2+T_3$ with
+\begin{align*}
+T_1&=\big[-\kappa_1q_1(\Phi_5(z)-\tfrac12)\big]'=-\kappa_1q_1\big[2z(1-\Theta)(\Phi_5(z)-\tfrac12)+\phi_5(z)\big],\\
+T_2&=\big[-\kappa_2q_2m(-\ii z)\big]'=\kappa_2q_2\big[2z\Theta m(-\ii z)+\ii m'(-\ii z)\big],\qquad m'(v)=\phi_5(v-2)-\phi_5(v+2),\\
+T_3&=\big[q_1r_1+q_2r_2+\Pi+e_0/J\big]'.
+\end{align*}
+The disc of radius $\frac1{4n(1+|z|)}$ about $z$ is contained in $\Delta$. So by Cauchy's estimate $|\Pi'|\le Cn\kappa^3e^{-|z|^2/4}$, and, if $c_*$ is small and $X$ is large,
+\begin{equation}\label{e:T3}
+|T_3|\le C\kappa^2e^{-|z|^2/4}+\kappa^2\phi_5(R)/R .
+\end{equation}
+For the other terms we use \eqref{e:q}, $|\phi_5(x+\ii y)|=e^{y^2/10}\phi_5(x)$ and $|\Phi_5(z)-\frac12|\le C(1+|y|)e^{y^2/10}$. If $|y|\le1$, then $\re\zeta\ge nx^2$, so $|1-\Theta|\le e^{-nx^2}$ and $|q_2|\le e^{-x^2}$, and $|m(-\ii z)|+|m'(-\ii z)|\le C(1+|x|)e^{x^2/10}$. Hence
+\begin{equation}\label{e:T12a}
+|T_1|\le C\kappa\phi_5(x),\qquad|T_2|\le C\kappa'\phi_5(x)\qquad(|y|\le1).
+\end{equation}
+If $|y|>1$, then $|q_1|\le Ce^{-y^2}$, $|m(-\ii z)|\le C$ and $|m'(-\ii z)|\le C\phi_5(|y|-2)$. Hence
+\begin{equation}\label{e:T12b}
+|T_1|\le C\kappa e^{-y^2/2},\qquad|T_2|\le C\kappa'\big(\phi_5(|y|-2)+(1+|y|)|\Theta|\big)\qquad(|y|>1).
+\end{equation}
+In the same way $|E|\le C\kappa$, and $|E|\le C(\kappa e^{-y^2/2}+\kappa')$ if $|y|>1$. In particular $f\ne0$. As $(1+|y|)^2|\Theta|\le C$ for $|y|>1$, we get in the whole closed cross
+\begin{equation}\label{e:Wsmall}
+(1+|z|)|W|\le C_2\kappa\qquad\text{with an absolute constant }C_2 .
+\end{equation}
+
+\medskip\noindent\emph{Step 6: the boundary of a cross.} Let $|xy|=\beta$. The vector $(|y|\sgn x,|x|\sgn y)$ is an outer normal. By \eqref{e:Ucross} and \eqref{e:signs}
+\[
+|y|\sgn(x)U_x+|x|\sgn(y)U_y\le-2|xy|-2|z|^2|\Theta_2|+|z||W|\le-2\beta+C_2\kappa<0,
+\]
+because $\beta=\frac1{8n}$ and $\kappa n$ is small. So $\nabla U$ points into $V$. At the points with $|x|=R$ or $|y|=R$, where a hyperbola meets a side of a strip, this and the estimate for the long sides in Step~1 hold together, so $\nabla U$ points into $V$ there, too.
+
+\medskip\noindent\emph{Step 7: no critical points in a cross.} Suppose that $\nabla U(z)=0$ in the closed cross.
+
+\emph{Case I: $\re\zeta\ge0$.} Then $\Theta_1\ge\frac12$, and $U_y=0$ gives $|y|\le|W|\le C_2\kappa$. So $\re\zeta\ge n(1+x^2)-1$ and $|1-\Theta|\le e^{1-n-nx^2}\le3\kappa^4e^{-nx^2}$. Now $U_x=0$ gives $|\re W|\le2(|x|+|y|)|1-\Theta|\le C\kappa^4e^{-x^2}$. On the other hand $|q_1-1|\le C\kappa^4$ and $\re\phi_5(z)=\phi_5(x)e^{y^2/10}\cos(xy/5)\ge0.9\phi_5(x)$, so by \eqref{e:T12a} and \eqref{e:T3}
+\[
+\re T_1\le-0.9\kappa\phi_5(x)+C\kappa^5\phi_5(x),\qquad|T_2|\le C\kappa'\phi_5(x),\qquad|T_3|+|W-E'|\le C\kappa^2\phi_5(x);
+\]
+here $|W-E'|\le2|E||E'|$. Hence $\re W\le-\frac12\kappa\phi_5(x)$, that is, $|\re W|\ge c\kappa e^{-x^2/10}$. This contradicts $|\re W|\le C\kappa^4e^{-x^2}$.
+
+\emph{Case II: $\re\zeta<0$.} Then $y^2>h+x^2\ge1$ and $1-\Theta_1>\frac12$. The main terms are symmetric with respect to $z\mapsto\bar z$, and for the other ones we use only bounds; so let $y>1$. From $U_x=0$ we get $|x|\le|W|\le C_2\kappa/(1+|z|)$. We show that $\im W+2y\Theta_1+2x\Theta_2>0$, which contradicts $U_y=0$. By \eqref{e:signs} $2y\Theta_1+2x\Theta_2\ge0.9(1+y)|\Theta|$.
+
+$T_1$: On the imaginary axis $\zeta,q_1,\Theta$ and $\phi_5$ are real, and $\Phi_5(\ii y)-\frac12$ is purely imaginary. So $T_1(\ii y)$ is real. On the segment from $\ii y$ to $z$ we have $|T_1'|\le C\kappa ne^{-y^2/2}$, where the factor $n$ comes from $\Theta'$. Hence $|\im T_1(z)|\le|x|C\kappa ne^{-y^2/2}\le C\kappa^2n\phi_5(y-2)$.
+
+$T_2$: As $\re\zeta<0$, $|\log(1+e^\zeta)|\le C|e^\zeta|\le C|\Theta|$, so $|q_2-1|\le C|\Theta|$ and $T_2=\ii\kappa_2m'(y-\ii x)+O(\kappa'(1+y)|\Theta|)$. We have $m'(y)=\phi_5(y-2)(1-e^{-4y/5})\ge0.55\phi_5(y-2)$ and $|m''(y-\ii x')|\le C(1+y)\phi_5(y-2)$ for $|x'|\le|x|$. So $\re m'(y-\ii x)\ge0.5\phi_5(y-2)$, and $\im T_2\ge0.5\kappa'\phi_5(y-2)-C\kappa'(1+y)|\Theta|$.
+
+The rest: $|T_3|\le C\kappa^2\phi_5(y-2)$ by \eqref{e:T3}, and $|W-E'|\le2|E||E'|\le C\kappa^2\phi_5(y-2)+C\kappa\kappa'(1+y)|\Theta|$ by \eqref{e:T12b}.
+
+Since $\kappa^2n=\kappa'\kappa^{1/2}n$ and $\kappa^{1/2}n$ is small, $\im W\ge0.4\kappa'\phi_5(y-2)-C\kappa'(1+y)|\Theta|$. So the sum in question is at least $(0.9-C\kappa')(1+y)|\Theta|+0.4\kappa'\phi_5(y-2)>0$.
+
+\medskip\noindent\emph{Conclusion.} Every point of $\ov V$ belongs to one of the regions in Steps~1, 2 and~7; on an edge $e\ne$ root the part $|s|<R$ belongs to the cross at $c_e$. So critical points in $\ov V$ can lie only in the rectangle of Step~2, where there is at most one. Since $\nabla U$ points into $V$ at the boundary, $U$ has its maximum over $\ov V$ at an interior point, so there is one. \qed
+
+\subsection{Proof of Proposition~\ref{p:area}}
+Let $k\ge0$. For $0\le i\le k$ let $S_i$ be the union of the sets $\cN_e$ over the edges of generation $i$, and $\eps_i'=\frac14\eta_i$. Let $\varrho_i=C(R)(1+\log(1/\eps_i'))^{1/2}$ with $C(R)\ge1$. The set $S_i$ is covered by $C(R)\ell_ib^{k-i}$ discs of radius $\varrho_i$. By Lemma~\ref{l:close} and \eqref{e:norm} the probability of \eqref{e:near} is at least
+\[
+\exp\Big(-C_1b^k-C(R)\sum_{i=0}^kb^{k-i}\ell_i\big(1+\log(4\ell_i/c_*)\big)^2\Big)\ge\exp(-C_3b^k),
+\]
+because $\ell_i=X\rho^{i+1}$, $\log\ell_i\le C(X,\rho)(1+i)$ and $\rho/b\le\frac12$. Here $C_3$ depends only on the parameters. On this event $U$ has a local maximum $p\in[-3,3)^2$ with $|A(p)|\ge c_Vb^k$, by Proposition~\ref{p:trap}. By stationarity
+\[
+\PP^0\{|A|\ge c_Vb^k\}=\frac{3\pi}{36}\,\EE\,\#\{p\in[-3,3)^2:\ p\text{ a local maximum, }|A(p)|\ge c_Vb^k\}\ge\frac\pi{12}e^{-C_3b^k}.
+\]
+The parameters are now fixed. Given $a\ge1$, let $k\ge0$ be the smallest integer with $c_Vb^k\ge a$. Then $b^k\le1+ab/c_V\le(1+b/c_V)a$, and $\PP^0\{|A|\ge a\}\ge\frac\pi{12}\exp(-C_3(1+b/c_V)a)\ge e^{-Ca}$. \qed
+
+\begin{remark}
+The constant $C$ is not explicit, because the polynomials in Lemma~\ref{l:poly} come from the Hahn--Banach theorem. The construction contains more than we state: $A(p)$ contains a neighbourhood of a tree, whose width is bounded from below.
+\end{remark}
+
+\section{A basin with many neighbours}\label{s:nb}
+
+\subsection{The deterministic statement}
+\begin{sectheorem}\label{t:det}
+There is an absolute constant $C$ such that for every $n\ge1$, with $N=2^n-1$, there are an entire function $F$, finitely many compact sets $S_j$ and numbers $\eps_j\in(0,1)$, $\varrho_j\ge1$, $q_j$ such that $S_j$ is covered by $q_j$ discs of radius $\varrho_j$, $\varrho_j^2\ge\log(1/\eps_j)$, and the following holds.
+\begin{enumerate}
+\item[(i)] $\nn F^2\le CN^{7/5}$ and $\sum_jq_j\varrho_j^4\le CN^{7/5}$.
+\item[(ii)] Let $f$ be an entire function with $\br{f-F}\le\eps_j$ on $S_j$ for all $j$. Then $f$ has a zero $a$ with $0\in B(a)$, and $U_f$ has $N$ different saddles $s_1,\dots,s_N$ such that one descending separatrix of $s_k$ ends at $a$ and the other one at a zero $b_k$. The zeros $a,b_1,\dots,b_N$ are different.
+\iffar
+\item[(iii)] In the situation of \textup{(ii)} there are points $P_1,\dots,P_N$ with mutual distances $\ge8$ such that $|B(a)\cap D(P_k,2)|\ge\exp(-CN^{2/5})$ for all $k$.
+\fi
+\end{enumerate}
+\end{sectheorem}
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{t:N}]
+The law of $N_z$ does not depend on $z$; let $z=0$. If $2^{n-1}\le N\le2^n-1$, then $\PP\{N_0\ge N\}\ge\PP\{N_0\ge2^n-1\}$ and $2^n-1<2N$. So we may assume that $N=2^n-1$. If the random function $f$ belongs to $\Omega_*$ and satisfies the condition in (ii), then by (E3) the basins $B(b_1),\dots,B(b_N)$ are $N$ different neighbours of $B(a)=B_0$. By Lemma~\ref{l:close} and (i) this has a probability of at least $\exp(-CN^{7/5})$.
+\end{proof}
+
+The rest of this section is the proof of Theorem~\ref{t:det}. In Section~\ref{ss:vertex} we study a function that describes $F$ near a fork of the tree. In Sections~\ref{ss:tree}--\ref{ss:approx} we construct a family of functions $F$, which depends on one real parameter for each of the $N$ forks. Sections~\ref{ss:flow} and~\ref{ss:pm} contain the flow along the tree and the choice of the parameters, and Sections~\ref{ss:width}--\ref{ss:end} the stability and the end of the proof.
+
+\subsection{A model for a fork}\label{ss:vertex}
+Let $r=2^{-1/10}$, so $0.93<r<0.94$. This number will be the ratio of the slopes of two consecutive edges. For $\la\in\R$ and $\om=x+iy$ let
+\begin{equation}\label{e:P}
+P_\la(\om)=e^\om\big(1+2e^{3\om}\cos(r\om+i\la)\big)=e^\om+e^\la e^{(4-ir)\om}+e^{-\la}e^{(4+ir)\om},\qquad V_\la=\log|P_\la| .
+\end{equation}
+The first term describes an edge that arrives from the left. For large $x$ the second term dominates in $y>0$ and the third one in $y<0$; they describe two edges that leave the fork in the directions $\pm i$. Note that $\ov{P_\la(\bar\om)}=P_{-\la}(\om)$, that $\partial_xV_\la-i\partial_yV_\la=P_\la'/P_\la$, and that $V_\la$ is harmonic off the zeros of $P_\la$.
+
+\begin{lemma}\label{l:model}
+\textup{(i)} There are $x_s\in(1.32,\frac\pi{2r})$ and $x_b\in(\frac\pi{2r},\frac\pi r)$ such that $\partial_xV_0>0$ on $(-\infty,x_s)$, $\partial_xV_0<0$ on $(x_s,x_b)$, $P_0$ has a simple zero at $x_b$ and no other zero in $(-\infty,\frac\pi r)$, and $\nu:=\partial_y^2V_0(x_s)=-\partial_x^2V_0(x_s)\in[7,17]$.
+\textup{(ii)} $\partial_yV_0(x+iy)\ge0.7\tanh ry$ for $x\ge x_s$, $y>0$, and $\partial_xV_0(x_s+iy)>0$ for $y\ne0$.
+\textup{(iii)} For small $|\la|$ let $s(\la)$ be the critical point of $V_\la$ with $s(0)=x_s$ that depends continuously on $\la$, and let $y(\la)$ be the limit of $\im\om$ along the descending separatrix of $s(\la)$ on which $\re\om\to-\infty$. Then $y(0)=0$ and $y'(0)\in[-\frac4r,-\frac1r]$.
+\textup{(iv)} There are absolute constants $\la_1,c,C>0$ such that for $|\la|\le\la_1$ we have $\partial_yV_\la\ge c$ and $|\partial_xV_\la|\le C$ on $\{x\ge x_s,\,y\ge\frac1{10}\}$, and $\partial_xV_\la>0$ on $\{x=x_s,\,y\ge\frac1{10}\}$.
+\end{lemma}
+
+\begin{proof}
+(i) Let $u_0(x)=1+2e^{3x}\cos rx$ and $u_1(x)=1+e^{3x}(8\cos rx-2r\sin rx)$. On $\R$ we have $P_0=e^xu_0$ and $\partial_xV_0=u_1/u_0$. Let $x_1=\frac1r\arctan\frac4r$, so $x_1\ge\arctan4>1.325$. Then $u_1>0$ on $(-\infty,x_1]$: for $x\le-0.71$ because $e^{3x}(64+4r^2)^{1/2}<1$, for $-0.71\le x\le0$ because $\cos rx>0\ge\sin rx$, and for $0\le x\le x_1$ because $\tan rx\le\frac4r$. On $[x_1,\frac\pi r)$ we have $u_1'=e^{3x}((24-2r^2)\cos rx-14r\sin rx)<0$, since $\frac{24-2r^2}{14r}<\frac4r$. Moreover $u_1(x_1)=1$ and $u_1(\frac\pi{2r})=1-2re^{3\pi/2r}<0$. So $u_1$ has exactly one zero $x_s$ in $(-\infty,\frac\pi r)$, and $x_1<x_s<\frac\pi{2r}$. The function $u_0$ is positive on $(-\infty,\frac\pi{2r}]$ (for $x\le-0.24$ because $2e^{-0.72}<1$, for larger $x$ because $\cos rx\ge0$), and on $[\frac\pi{2r},\frac\pi r)$ it decreases from $1$ to $1-2e^{3\pi/r}<0$. This gives $x_b$ and the signs. Let $b_0=e^{3x_s}\cos rx_s>0$. As $u_1(x_s)=0$, we have $2re^{3x_s}\sin rx_s=1+8b_0$. Hence $\nu=-u_1'(x_s)/u_0(x_s)=(7+(32+2r^2)b_0)/(1+2b_0)\in[7,17]$.
+
+(ii) Let $\mathsf c=\cos r\om$, $\mathsf s=\sin r\om$, $q=e^{-3\om}$, $u=rx$, $\mathrm{sh}=\sinh ry$, $\mathrm{ch}=\cosh ry$. Then $P_0=e^{4\om}(2\mathsf c+q)$ and $P_0'/P_0=4-(2r\mathsf s+3q)/(2\mathsf c+q)$. Let $x\ge x_s$, so $|q|=e^{-3x}<0.019$. We use $\mathsf s\bar{\mathsf c}=\sin u\cos u+i\,\mathrm{sh}\,\mathrm{ch}$, $|\mathsf c|^2=\cos^2u+\mathrm{sh}^2$ and $|\sin3y|\le3.34\,\mathrm{sh}$ for $y\ge0$. The imaginary parts of $\mathsf s\bar q$ and of $q\bar{\mathsf c}$ are at most $|q|(\mathrm{sh}+\mathrm{ch}|\sin3y|)$ in absolute value. So for $y>0$
+\begin{equation}\label{e:Vy}
+|2\mathsf c+q|^2\,\partial_yV_0=4r\,\mathrm{sh}\,\mathrm{ch}+\im(2r\mathsf s\bar q+6q\bar{\mathsf c})\ge(4r-35|q|)\,\mathrm{sh}\,\mathrm{ch}\ge2.9\,\mathrm{sh}\,\mathrm{ch} .
+\end{equation}
+As $|2\mathsf c+q|\le2.02\,\mathrm{ch}$, the first claim follows. For $x=x_s$, $y\ge0$ let
+\[
+Q(y)=|2\mathsf c+q|^2\,\partial_xV_0=16|\mathsf c|^2+10\re\mathsf c\bar q+|q|^2-4r\sin u\cos u-2r\re\mathsf s\bar q ;\qquad Q(0)=0 .
+\]
+Here $\re\mathsf c\bar q=|q|(\cos u\,\mathrm{ch}\cos3y+\sin u\,\mathrm{sh}\sin3y)$ and $\re\mathsf s\bar q=|q|(\sin u\,\mathrm{ch}\cos3y-\cos u\,\mathrm{sh}\sin3y)$. Since $|\mathrm{ch}\cos3y-1|\le\frac12\mathrm{sh}^2+\frac92y^2\le6.1\,\mathrm{sh}^2$ and $0<\cos u\le\cos\arctan\frac4r<0.243$, these numbers differ from their values at $y=0$ at most by $4.9|q|\,\mathrm{sh}^2$ and $7|q|\,\mathrm{sh}^2$. So
+\begin{equation}\label{e:Q}
+Q(y)\ge(16-49|q|-14|q|)\,\mathrm{sh}^2\ge14\,\mathrm{sh}^2 .
+\end{equation}
+For $y<0$ use the symmetry.
+
+(iii) The function $\arg P_\la$ is constant along gradient curves of the harmonic function $V_\la$, and $P_\la=e^\om(1+O(e^{3x}))$ for $x\to-\infty$ and bounded $y$. So $y(\la)=\arg P_\la(s(\la))$, with the branch that vanishes for $\la=0$. As $P_0'(x_s)=0$,
+\[
+y'(0)=\im\partial_\la\log P_\la(x_s)\big|_{\la=0}=-\frac{2e^{3x_s}\sin rx_s}{u_0(x_s)}=-\frac{1+8b_0}{r(1+2b_0)} .
+\]
+
+(iv) If we replace $\mathsf c,\mathsf s$ by $\cos(r\om+i\la)$, $\sin(r\om+i\la)$, then the left sides of \eqref{e:Vy} and \eqref{e:Q} and the number $|2\mathsf c+q|^2$ change at most by $C|\la|\,\mathrm{ch}^2$. For $y\ge\frac1{10}$ we have $\mathrm{sh}\ge c\,\mathrm{ch}$ and $|2\mathsf c+q|\ge2\,\mathrm{sh}-0.019\ge c\,\mathrm{ch}$.
+\end{proof}
+
+We need the picture of the flow for functions close to $P_\la$, in a \emph{box} in the $\om$-plane. For a saddle near $x_s$ we call the descending separatrix that goes to the zero near $x_b$ the \emph{outer} one, and the other one, which goes to the left, the \emph{inner} one.
+
+\begin{lemma}\label{l:vertex}
+There are absolute constants $\la_0\in(0,\frac1{100})$ and $C_1$ such that for all $Y_1\ge1$, $X_1\ge C_1$ there are $X_2>4$, $\eta_0\in(0,1)$ and $C_4$, which depend on $X_1,Y_1$, with the following property. Let $\fB=[-X_1,X_2]\times[-Y_1,Y_1]$, $|\la|\le\la_0$, $g^{-2}\le\eta_0$, let $\hat\eta$ be analytic with $|\hat\eta|\le\eta_0$ in the $1$-neighbourhood of $\fB$, and let
+\begin{equation}\label{e:Vtilde}
+\wt V(\om)=\log|P_\la(\om)+\hat\eta(\om)|-(\im\om)^2/g^2 .
+\end{equation}
+\begin{enumerate}
+\item[(a)] $\wt V$ has a nondegenerate saddle $\tilde s$ with $|\tilde s-x_s|\le\frac1{10}$. Its outer separatrix ends at a simple zero $\tilde b$ of $P_\la+\hat\eta$, $|\tilde b-x_b|\le\frac1{10}$, and stays in $\fB$. Its inner separatrix leaves $\fB$ through the side $\re\om=-X_1$ at a height $\tilde y$ with $|\tilde y|\le5\la_0$. If $\la=\la_0$, then $\tilde y\le-\frac12\la_0$; if $\la=-\la_0$, then $\tilde y\ge\frac12\la_0$.
+\item[(b)] An ascending curve that enters $\fB$ at the point $-X_1+iy$, $|y|\le6\la_0$, $y\ne\tilde y$, leaves $\fB$ through the side $\im\om=Y_1$ if $y>\tilde y$, and through the side $\im\om=-Y_1$ if $y<\tilde y$, at a point with $x_s-\frac1{10}\le\re\om\le X_2-1$. It does not return to the line $\re\om=-X_1$. Its time in $\fB$ is at most $C_4+\frac16\log\frac1{|y-\tilde y|}$. At its points $|\nabla\wt V|\le C_4$, and $|P_\la+\hat\eta|\ge1/C_4$ in the discs of radius $1/C_4$ about these points. If $y\downarrow\tilde y$ (or $y\uparrow\tilde y$), then the exit point converges to the point where the ascending separatrix of $\tilde s$ that starts into the upper (or lower) half-plane leaves $\fB$.
+\item[(c)] $\tilde s,\tilde b,\tilde y$ and the exit points in \textup{(b)} depend continuously on $(y,\la,\hat\eta,g^{-2})$, the exit points also at $y=\tilde y$, if they are defined there by one of the two limits in \textup{(b)}. For fixed $\la$ and $g$ the number $\tilde y$ changes by at most $C_4\delta$ if $\hat\eta$ changes by at most $\delta$ in the $1$-neighbourhood of $\fB$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: near the real axis.} Let first $\la=0$, $\hat\eta=0$, $g=\infty$. Let $\sigma^+$ be the ascending separatrix of $x_s$ that starts into the upper half-plane. By symmetry and \eqref{e:Q} $\partial_xV_0(x_s+iy)=by^2+O(y^4)$ with $b>0$. If we insert $x=x_s+\alpha y^2+\dots$ into the equation of $\sigma^+$, we find $\alpha=b/(3\nu)>0$. So $\sigma^+$ enters $\{x>x_s,y>0\}$. By Lemma~\ref{l:model}(ii) it does not leave this set, and $y$ increases to $\infty$ along it. Let $\sigma^-$ be its mirror image. The interval $[-2,x_s]$ and the parts of $\sigma^\pm$ with $|y|\le\frac1{10}$ form a compact set $\cK$, which contains no zero of $P_0$ and no critical point except $x_s$. Hyperbolic critical points and their local invariant curves persist under small perturbations \cite[Chapter~2]{PdM82}, and solutions depend continuously on the data. So there are absolute constants $\la_2,c>0$ such that for $|\la|,|y|,g^{-2}\le\la_2$ and $|\hat\eta|\le\la_2$ in a fixed neighbourhood of $\cK\cup[x_s,x_b]$ the following holds. There is a saddle $\tilde s$ near $x_s$. The union $W$ of $\tilde s$ and its descending separatrices is, for $-2\le x\le x_s+c$, a curve close to the real axis. An ascending curve that starts at $-2+iy$ stays close to the real axis until it enters a small fixed neighbourhood of $x_s$. There it converges to $\tilde s$ if it is on $W$. Otherwise it leaves this neighbourhood close to $\sigma^+$ if it is above $W$ and close to $\sigma^-$ if it is below $W$, and then it reaches the height $\pm\frac1{10}$ at a point with $x\ge x_s+c$. In the neighbourhood the vertical distance $d$ of the curve from $W$ satisfies $\dot d\ge6d$, because the expanding eigenvalue is close to $\nu\ge7$. So the time spent there is at most $C+\frac16\log(1/d_0)$, where $d_0$ is the distance at the entrance. The outer separatrix ends at a zero $\tilde b$ near $x_b$, because $\partial_xV_0<0$ on $(x_s,x_b)$ and because near a simple zero all descending curves end at the zero.
+
+\emph{Step 2: high up.} By Lemma~\ref{l:model}(iv) and its mirror image, for $|\la|\le\la_1$, $\hat\eta=0$, $g=\infty$, a curve that has reached $\{|y|=\frac1{10},x\ge x_s+c\}$ in Step~1 goes on to $|y|=Y_1+1$ in $\{x\ge x_s\}$ in a time $\le C(Y_1+1)$, and $|x|\le C(Y_1+1)=:X_2-3$ on this way. If $g^{-2}$ and $\hat\eta$ are small enough, depending on $Y_1$, then this remains true up to $|y|=Y_1$ with $x_s-\frac1{10}\le x\le X_2-1$.
+
+\emph{Step 3: far to the left.} For $x\le-2$, $|y|\le1$, $|\la|\le\frac1{100}$ we write $P_\la=e^\om(1+\varpi)$, $\varpi=2e^{3\om}\cos(r\om+i\la)$. Then $|\varpi|\le4e^{3x}\le0.01$, and $P_\la'/P_\la=1+\varpi'/(1+\varpi)$ is real for $y=\la=0$; its derivatives with respect to $\om$ and $\la$ are at most $45e^{3x}$. So $0.9\le\partial_xV_\la\le1.1$ and $|\partial_yV_\la|\le45e^{3x}(|y|+|\la|)$. As $\int_{-\infty}^{-2}50e^{3x}\dd x<0.042$, the height of a gradient curve of $V_\la$ changes in $x\le-2$ at most by $0.05(|y|+|\la|)$, where $y$ is its height at $x=-2$. For $\wt V$ and $-X_1\le x\le-2$ there is an additional change, which tends to $0$ if $\eta_0\to0$ and $X_1$ is fixed; and $\frac12\le\partial_x\wt V\le2$ there.
+
+\emph{Conclusion.} By Lemma~\ref{l:model}(iii) there is an absolute constant $\la_0\le\min(\la_1,\frac1{10}\la_2,\frac1{100})$ such that $0.9|\la|\le-y(\la)\sgn\la\le4.6|\la|$ for $|\la|\le\la_0$. On the inner separatrix of the model $\arg P_\la=y(\la)$, and $\arg P_\la=\im\om+O(e^{-3X_1})$ for $\re\om=-X_1$. So the statements on $\tilde y$ hold if $X_1\ge C_1$ and $\eta_0$ is small. An ascending curve that enters $\fB$ at $-X_1+iy$ with $|y|\le6\la_0$ is at $x=-2$ at a height $\le7\la_0\le\la_2$, so Steps~1 and~2 apply to it. The distance $d_0$ in Step~1 is at least $|y-\tilde y|/C(X_1)$, because the flow from the line $x=-X_1$ to the neighbourhood of $x_s$ is a diffeomorphism with bounded derivatives. This gives (b); the bounds for $\nabla\wt V$ and $P_\la+\hat\eta$ hold because all these curves stay in a compact set without zeros of $P_\la+\hat\eta$. Finally, (c) is the continuous, in fact smooth, dependence of the objects in Steps~1--3 on the data. Near $\tilde s$ it follows from the smooth dependence of the local invariant curves, and from the fact that curves which pass $\tilde s$ closely leave the neighbourhood close to an ascending separatrix.
+\end{proof}
+
+\subsection{The tree}\label{ss:tree}
+For $j\ge0$ let $g_j=G2^{j/10}$, $\mu_j=\mu2^{3j/10}$ and
+\begin{gather*}
+L_j=H_{j-2}+\mu_j,\qquad H_j=H_{j-2}+L_j\qquad(H_{-1}=H_{-2}=0),\\
+\ell_j=L_j-g_j,\qquad p_j=L_j-2g_j,\qquad D_j=\sum_{k=0}^j(g_k\ell_k+3g_k^2),\qquad D_{-1}=0 .
+\end{gather*}
+Here $L_j$ will be the length and $g_j$ the slope of an edge of scale $j$, $\mu_j$ is the free space around it, $H_j$ is the extension of the subtree that starts with this edge, and $-D_j$ is the level of the potential at its beginning. As $H_j=2H_{j-2}+\mu_j$, we have $H_j=\mu2^{3j/10}\sum_{0\le k\le j/2}2^{2k/5}$, and hence
+\begin{equation}\label{e:L}
+0.4\mu2^{j/2}\le L_j\le H_j\le5\mu2^{j/2},\qquad\mu_j\le L_j .
+\end{equation}
+The constants are chosen in this order, and in the end all of them are absolute: $\la_0,C_1$ from Lemma~\ref{l:vertex}; $X_1\ge C_1$ and $Y_1$, large; $X_2,\eta_0,C_4$ from Lemma~\ref{l:vertex}; $G$, large; $\mu$, large in terms of $G$. By \eqref{e:L} $D_j\le C(G\mu+G^2)2^{3j/5}$, while $\mu_j^2=\mu^22^{3j/5}$, and $\ell_j/g_j\ge c(\mu/G)2^{2j/5}$. So, if $\mu$ is large, then for all $j\ge0$
+\begin{equation}\label{e:mu}
+D_j+100g_{j+1}^2+j+1\le10^{-4}\mu_j^2,\qquad\frac{\ell_j}{g_j}\ge100g_{j+1}^2+j .
+\end{equation}
+
+\emph{Edge functions.} Let $n\ge1$, $N=2^n-1$, and for $0\le j\le n$ let
+\begin{equation}\label{e:edge}
+\cE_j(\zeta)=e^{\zeta^2/2+g_j\zeta}\big[\Phi_1(\ell_j-\zeta)-\Phi_1(-3g_{j+1}-\zeta)\big]=\frac1{\sqrt{2\pi}}\int_{-3g_{j+1}}^{\ell_j}e^{-u^2/2+(u+g_j)\zeta}\dd u ,
+\end{equation}
+an entire function. Its potential is close to $g_jx-y^2$ along the segment $I_j=[-3g_{j+1},\ell_j]$. We call $[\,\cdots]$ in \eqref{e:edge} the \emph{bracket}. Let $\zeta=x+iy$ and $d=\dist(\zeta,I_j)$. By \eqref{e:Phi}, applied to the bracket for $x\ge0$ and to $\Phi_1(3g_{j+1}+\zeta)-\Phi_1(\zeta-\ell_j)$, which is the same number, for $x<0$, the bracket is at most $2\exp(\frac12y^2-\frac12(d^2-y^2))$ in modulus. So
+\begin{equation}\label{e:edgebd}
+\br{\cE_j}(\zeta)\le2e^{g_jx-d^2/2}\le2e^{g_j\ell_j+g_j^2-d^2/4} .
+\end{equation}
+Let $\hat\cE_j=\cE_j$ for $j<n$ and $\hat\cE_n(\zeta)=\frac\zeta{p_n}\cE_n(\zeta)$. For large $G$ we have $\br{\hat\cE_j}\le e^{g_j\ell_j+2g_j^2-d^2/5}$ for all $j\le n$.
+
+\emph{Recursion.} Let $F_0=\cE_0$ and for $1\le j\le n$
+\begin{equation}\label{e:rec}
+F_j=\hat\cE_j+e^\la c_j^+\,\cT_{L_j,i}F_{j-1}^{(+)}+e^{-\la}c_j^-\,\cT_{L_j,-i}F_{j-1}^{(-)},\qquad c_j^\pm=\exp\big(g_j\ell_j+3g_j^2\mp2ig_jg_{j-1}\big).
+\end{equation}
+Here $F_{j-1}^{(\pm)}$ are two functions $F_{j-1}$ with their own parameters, and $\la\in[-\la_0,\la_0]$ is a parameter of this step. Let $F=e^{-D_n}F_n$. So $F$ is a sum $\sum_eA_e$ over the $2^{n+1}-1$ \emph{edges} $e$ of a binary tree. There is one edge of scale $n$, the \emph{trunk}. Every edge $e$ of scale $j(e)=j\ge1$ ends in a \emph{fork} $v(e)$ with a parameter $\la_{v(e)}$, where two edges of scale $j-1$ start, its children $e_+$ and $e_-$, which correspond to the last two terms in \eqref{e:rec}. We say that $e_\pm$ has the \emph{sign} $\pm$; see Figure~\ref{f:fork}. There are $N$ forks, and the vector of the parameters belongs to $\cQ=[-\la_0,\la_0]^N$.
+
+Every edge has its coordinate $\zeta_e=\bar\tau_e(z-w_e)$, $|\tau_e|=1$; for the trunk $\zeta_e=z$. If $p$ is the parent of $e$ and has the scale $j+1$, then
+\begin{equation}\label{e:coord}
+\zeta_p=L_{j+1}\pm i\zeta_e\quad\text{if $e$ has the sign $\pm$;}\qquad\text{the coordinate of the sibling of $e$ is }-\zeta_e .
+\end{equation}
+If we unfold \eqref{e:rec}, we get
+\begin{equation}\label{e:kappa}
+\br{A_e}(z)=e^{\kappa_e}\br{\hat\cE_j}(\zeta_e(z)),\qquad\kappa_e=-D_j+\sum_u(\pm\la_u)\qquad(j=j(e)),
+\end{equation}
+where the sum is over the $n-j$ forks $u$ between the trunk and $e$, with the signs of the edges that follow on the way to $e$. The set $\core(e)=\{z:\zeta_e(z)\in I_j\}$ is a segment. As $D_j-D_{j-1}=g_j\ell_j+3g_j^2$,
+\begin{equation}\label{e:Ae}
+\br{A_e}(z)\le\exp\big(\la_0(n-j)-D_{j-1}-g_j^2-\tfrac15\dist(z,\core(e))^2\big).
+\end{equation}
+
+\emph{Reflection.} The map $g\mapsto\ov{g(\bar z)}$ maps the family of functions \eqref{e:rec} to itself; it exchanges the signs of the children and changes the signs of the parameters. So below it is enough to consider children with the sign $+$.
+
+\emph{Local form.} For an edge $e$ let $F_{(e)}$ be the entire function with $\br{F_{(e)}}(\zeta_e(z))=\br F(z)$ that we get from $F$ if we remove the operators $\cT$ between the trunk and $e$. The ratios $A_{e'}/A_{e''}$ are functions of $\zeta_e$ in which common operators and common factors cancel. Let $A_e^0$ be the term $A_e$ with the bracket replaced by $1$. So $\br{A_e^0}=e^{\kappa_e+g_jx-y^2}$, $\zeta_e=x+iy$, with the additional factor $|\zeta_e/p_n|$ for the trunk.
+
+\begin{lemma}\label{l:forks}
+Let $e$ be an edge of scale $j\ge1$ and $s=\zeta_e-p_j$. Then
+\[
+\frac{A^0_{e_\pm}}{A^0_e}=e^{\pm\la_{v(e)}}\exp\big((3g_j\mp ig_{j-1})s-s^2\big),\qquad\text{divided by }1+\frac s{p_n}\text{ if $e$ is the trunk.}
+\]
+\end{lemma}
+
+\begin{proof}
+We have $\cT_{L,i}(e^{\zeta^2/2+h\zeta})=\exp(-\frac12(\zeta-L)^2-ih(\zeta-L)+\zeta L-\frac12L^2)$. We divide by $e^{\zeta^2/2+g\zeta}$ and insert $\zeta=L-2g+s$ with $L=L_j$, $g=g_j$, $h=g_{j-1}$. The exponent is
+\[
+-(\zeta-L)^2-ih(\zeta-L)-g\zeta=-s^2+(3g-ih)s-(gL+2g^2)+2igh,
+\]
+and $gL+2g^2=g\ell_j+3g^2$. So the factor $c_j^+$ gives the claim for $e_+$. For $e_-$ use the reflection.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{scope}[scale=0.52]
+\draw[line width=1.3pt] (0.00,0.00)--(5.81,0.00);
+\draw[line width=1.0pt] (5.81,-3.10)--(5.81,3.10);
+\draw[line width=0.8pt] (3.30,3.10)--(8.33,3.10) (3.30,-3.10)--(8.33,-3.10);
+\draw[line width=0.6pt] (3.30,1.87)--(3.30,4.33) (8.33,1.87)--(8.33,4.33) (3.30,-1.87)--(3.30,-4.33) (8.33,-1.87)--(8.33,-4.33);
+\draw[line width=0.35pt] (2.30,1.87)--(4.30,1.87) (2.30,4.33)--(4.30,4.33) (7.33,1.87)--(9.33,1.87) (7.33,4.33)--(9.33,4.33) (2.30,-1.87)--(4.30,-1.87) (2.30,-4.33)--(4.30,-4.33) (7.33,-1.87)--(9.33,-1.87) (7.33,-4.33)--(9.33,-4.33);
+\foreach \p in {(5.81,0),(5.81,3.10),(5.81,-3.10),(3.30,3.10),(8.33,3.10),(3.30,-3.10),(8.33,-3.10),(3.30,1.87),(3.30,4.33),(8.33,1.87),(8.33,4.33),(3.30,-1.87),(3.30,-4.33),(8.33,-1.87),(8.33,-4.33)}{\fill \p circle (3pt);}
+\fill (0,0) circle (3pt) node[below=2pt] {$a$};
+\node at (4.6,-5.5) {(a)};
+\end{scope}
+\begin{scope}[shift={(8.2,0)},scale=0.93]
+\draw[dashed,line width=0.3pt] (-2.2,0)--(2.4,0) (2.4,-2.5)--(2.4,2.5);
+\foreach \s in {1,-1}{\begin{scope}[yscale=\s]
+\draw plot coordinates {(-2.20,0.07) (-1.71,0.03) (-1.04,0.01) (0.33,0.00) (0.95,0.00) (1.05,0.01) (1.08,0.16) (1.11,0.25) (1.17,0.35) (1.24,0.46) (1.41,0.64) (1.78,0.96) (1.92,1.09) (2.05,1.25) (2.15,1.41) (2.24,1.61) (2.30,1.85) (2.35,2.14) (2.37,2.50)};
+\draw plot coordinates {(-2.20,0.25) (-1.98,0.17) (-1.74,0.12) (-1.45,0.07) (-1.10,0.04) (-0.67,0.02) (-0.24,0.01) (0.83,0.01) (0.98,0.01) (1.03,0.02) (1.05,0.04) (1.09,0.18) (1.13,0.28) (1.18,0.37) (1.25,0.47) (1.41,0.64)};
+\draw plot coordinates {(-2.20,0.55) (-1.99,0.39) (-1.74,0.26) (-1.46,0.16) (-1.12,0.09) (-0.71,0.04) (-0.31,0.01) (0.74,0.01) (0.93,0.02) (1.01,0.03) (1.05,0.06) (1.09,0.21) (1.14,0.31) (1.25,0.48) (1.42,0.65)};
+\draw plot coordinates {(-2.20,0.95) (-2.10,0.80) (-1.99,0.67) (-1.87,0.55) (-1.75,0.45) (-1.61,0.36) (-1.47,0.28) (-1.32,0.22) (-1.14,0.16) (-0.73,0.07) (-0.35,0.03) (0.00,0.02) (0.58,0.02) (0.87,0.02) (0.99,0.04) (1.02,0.05) (1.04,0.08) (1.14,0.31) (1.26,0.49) (1.42,0.65)};
+\draw[->] (1.41,0.64)--(1.70,0.89); \draw[->] (-1.75,0.45)--(-1.50,0.30);
+\end{scope}}
+\fill (1.42,0) circle (1.8pt);
+\draw[line width=0.8pt] (0.98,-0.08)--(1.14,0.08) (0.98,0.08)--(1.14,-0.08);
+\node[right] at (1.44,0.24) {$b_v$}; \node[below=2pt] at (0.80,-0.04) {$s_v$};
+\node[left] at (-2.2,0) {$e$}; \node[right] at (2.4,2.3) {$e_+$}; \node[right] at (2.4,-2.3) {$e_-$};
+\node at (0.3,-3.08) {(b)};
+\end{scope}
+\end{tikzpicture}
+\caption{(a) A tree with $n=4$ and $N=15$ forks (dots). The free space $\mu_j$ is of smaller order than the lengths of the edges. (b) Ascending curves near a fork for $\la=0$, computed for the sum of the three main terms in Lemma~\ref{l:forks} with $g_j=1.2$. The dashed lines are the crests. The dot is the zero $b_v$ on the crest of $e$, the cross is the saddle $s_v$. Its two descending separatrices lead to $b_v$ and along the crest of $e$ towards $a$.}\label{f:fork}
+\end{figure}
+
+So at the point $\zeta_e=p_j$, where $s=0$, the three terms $A_e^0,A_{e_+}^0,A_{e_-}^0$ have the same size, up to the factors $e^{\pm\la}$. With $\om=g_js$ and $g_{j-1}=rg_j$ they are proportional to $e^\om$ and $e^{\pm\la}e^{(4\mp ir)\om-\om^2/g_j^2}$. This is \eqref{e:P}, up to a small error.
+
+\subsection{Distances}
+We call two different edges \emph{adjacent} if one of them is a child of the other one or if they are siblings.
+
+\begin{lemma}\label{l:treegeo}
+Let $e\ne e'$ be edges that are not adjacent. Let $K=j(e')$ if $e'$ is an ancestor of $e$, $K=j(e)$ if $e'$ is a descendant of $e$, and otherwise let $K+1$ be the scale of the last common ancestor. Then $K\ge\max(j(e),j(e'))$,
+\[
+\dist(\core(e),\core(e'))\ge\tfrac12\mu_K\qquad\text{and}\qquad\big|\kappa_e+D_{j(e)}-\kappa_{e'}-D_{j(e')}\big|\le2(K+1)\la_0 .
+\]
+For given $e$ and $K$ there are at most $2^{K+2}$ such edges $e'$.
+\end{lemma}
+
+\begin{proof}
+By induction on $j$ and \eqref{e:coord}, the cores of an edge of scale $j$ and of all its descendants are contained, in the coordinate of this edge, in $[-3g_{j+1},H_j]\times[-H_{j-1},H_{j-1}]$. Indeed, the subtree of $e_+$, which is contained in $[-3g_j,H_{j-1}]\times[-H_{j-2},H_{j-2}]$ in the coordinate of $e_+$, is turned by $90^\circ$ and moved to $L_j$; then its real parts belong to $L_j+[-H_{j-2},H_{j-2}]=[\mu_j,H_j]$ and its imaginary parts to $[-3g_j,H_{j-1}]$, and $3g_j\le H_{j-1}$ by \eqref{e:mu}.
+
+Let $h$ be an edge of scale $m$, and let $\cU_+$ (or $\cU_-$) consist of $h_+$ (or $h_-$) and its descendants. We use the coordinate $x+iy$ of $h$. The core of $h_+$ is contained in the line $x=L_m$ and in $y\ge-3g_m$. The other cores of $\cU_+$ are contained in $y\ge L_{m-1}-H_{m-3}=\mu_{m-1}$. The cores of $\cU_-$ are contained in $y\le3g_m$. (1) If $e=h$ and $e'$ is a descendant but not a child of $h$, then $K=m$, and the distance is at least $\mu_{m-1}=2^{-3/10}\mu_m$. If $e'$ is an ancestor, exchange the roles. (2) If $h$ is the last common ancestor, then $K=m-1$. One of the two edges, say $e$, is not a child of $h$, and we may assume $e\in\cU_+$, $e'\in\cU_-$. So the distance is at least $\mu_{m-1}-3g_m\ge\frac12\mu_{m-1}$ by \eqref{e:mu}.
+
+In the difference of $\kappa_e+D_{j(e)}$ and $\kappa_{e'}+D_{j(e')}$ the common forks cancel. In case (1) at most $K$ forks remain, in case (2) the fork $v(h)$, which contributes $2\la_{v(h)}$, and at most $2K$ other ones. For given $e$ and $K$ there are at most one ancestor of scale $K$, at most $2^{K+1}$ descendants (only if $K=j(e)$), and at most $2^{K+1}$ edges in the tree that starts with the sibling of the ancestor of scale $K$ (or of $e$, if $K=j(e)$).
+\end{proof}
+
+For an edge $e$ of scale $j$ let $\cN_e=\{z:\dist(z,\core(e))\le2g_{j+1}+1\}$. If $z\in\cN_e$ and $\re\zeta_e\ge-1$, then, for large $G$,
+\begin{equation}\label{e:low}
+\br{A_e^0}(z)\ge e^{\kappa_e-6g_{j+1}^2}\qquad(\text{times }|\zeta_e/p_n|\text{ for the trunk}),
+\end{equation}
+because $g_jx-y^2\ge-g_j-(2g_{j+1}+1)^2$.
+
+\begin{lemma}\label{l:distant}
+Let $j(e)=j\ge1$ and $z\in\cN_e$. The sum of $\br{A_{e'}}(z)$ over all $e'\ne e$ that are not adjacent to $e$ is at most $e^{-\mu_j^2/100}e^{\kappa_e-6g_{j+1}^2}$.
+\end{lemma}
+
+\begin{proof}
+Let $K$ be as in Lemma~\ref{l:treegeo} and $j'=j(e')$. By \eqref{e:mu} $\dist(z,\core(e'))\ge\frac12\mu_K-2g_{j+1}-1\ge\frac13\mu_K$. By \eqref{e:kappa}, the bound for $\br{\hat\cE_{j'}}$ and Lemma~\ref{l:treegeo}
+\[
+\br{A_{e'}}(z)\le\exp\big(\kappa_e+D_j-D_{j'}+2(K+1)\la_0+g_{j'}\ell_{j'}+2g_{j'}^2-\tfrac1{45}\mu_K^2\big)\le\exp\big(\kappa_e-6g_{j+1}^2-\tfrac1{90}\mu_K^2\big),
+\]
+where we used $D_{j'}\ge g_{j'}\ell_{j'}+3g_{j'}^2$ and \eqref{e:mu} for $K\ge j$. There are at most $2^{K+2}$ such $e'$ for each $K$, and $\mu_K^2\ge10^4(K+1)$. The sum over $K\ge j$ gives the claim.
+\end{proof}
+
+\subsection{Approximation along the edges and at the forks}\label{ss:approx}
+Let $e$ have the scale $j\ge1$ and write $\zeta_e=\zeta=x+iy$. The \emph{box} of $e$ is $\fB_e=\{\zeta=p_j+\om/g_j:\om\in\fB\}$, and $\om$ is called the box coordinate. The \emph{corridor} of an edge $e$ with the sign $+$ is
+\[
+\cC_e=\Big\{\frac{Y_1}{g_{j+1}}\le x\le\frac{\ell_j}2,\ -1\le y\le2g_{j+1}\Big\}\cup\Big\{\frac{\ell_j}2\le x\le p_j-\frac{X_1}{g_j},\ |y|\le\frac1{g_j}\Big\} ;
+\]
+for the sign $-$ it is the mirror image. For the trunk let $\cC_e=\{\frac{X_1}{g_n}\le x\le p_n-\frac{X_1}{g_n},|y|\le\frac4{g_n}\}$ and $\fA=\{|\zeta|\le\frac{4X_1}{g_n}\}$. In the coordinate of an edge with the sign $+$ the parent comes down the half-line $x=0$ from $y=+\infty$, and the fork of the parent is near $y=2g_{j+1}$.
+
+\begin{lemma}\label{l:approx}
+There is an absolute constant $C_2$ such that for $X_1,Y_1\ge C_2$, for $G$ large in terms of $X_1,Y_1,X_2,\eta_0$, and for $\mu$ large in terms of $G$ the following holds for all $n\ge1$, all parameters in $\cQ$ and all $e$ of scale $j\ge1$.
+\begin{enumerate}
+\item[(a)] In the $\frac1{2g_{j+1}}$-neighbourhood of $\cC_e$ we have $F=A_e^0(1+h)$ with an analytic function $h$, $|h|\le C_2(e^{-g_jx}+e^{-g_j(p_j-x)/2})$.
+\item[(b)] $F_{(e)}(\zeta)=q_ee^{\zeta^2/2}\big(P_{\la_{v(e)}}(\om)+\hat\eta_e(\om)\big)$ for $\zeta=p_j+\om/g_j$, with a constant $q_e$ and $|\hat\eta_e|\le\frac12\eta_0$ in the $1$-neighbourhood of $\fB$.
+\item[(c)] For the trunk $F(\zeta)=q_0e^{\zeta^2/2}\big(\om e^\om+\hat\eta_0(\om)\big)$, $\om=g_n\zeta$, with a constant $q_0$ and $|\hat\eta_0|\le\frac1G$ for $|\om|\le4X_1+1$.
+\end{enumerate}
+In \textup{(b)} and \textup{(c)} the potential is $\mathrm{const}+\log|P_\la+\hat\eta_e|-(\im\om)^2/g_j^2$ and $\mathrm{const}+\log|\om e^\om+\hat\eta_0|-(\im\om)^2/g_n^2$.
+\end{lemma}
+
+\begin{proof}
+The last sentence follows from $\frac12\re\zeta^2-\frac12|\zeta|^2=-(\im\zeta)^2$.
+
+(a) Let $e$ have the sign $+$, let $p$ be its parent and $e'$ its sibling, and write $g_+=g_{j+1}$. A point of the neighbourhood satisfies $x>0$, $u:=p_j-x>0$ and either (I) $x\le\frac12\ell_j+1$, $-2\le y\le2g_++\frac1{2g_+}$, or (II) $x\ge\frac12\ell_j-1$, $|y|\le2/g_j$. In both cases $y^2\le4g_+^2+3$. We estimate the contributions to $h=F/A_e^0-1$.
+
+(1) \emph{The parent.} In Lemma~\ref{l:forks} for $p$ we have, by \eqref{e:coord}, $s=\zeta_p-p_{j+1}=2g_++i\zeta=t+ix$ with $t=2g_+-y\in[-\frac1{2g_+},2g_++2]$. So $|A_p^0/A_e^0|=e^{-\la}\exp(-3g_+t-g_jx+t^2-x^2)$, times $|1+s/p_n|$ if $p$ is the trunk. The bracket of $A_p$ is at most $2e^{x^2/2}$ by \eqref{e:Phi}, because $\im\zeta_p=x$. As $-t(3g_+-t)\le2$, we get $|A_p/A_e^0|\le Ce^{-g_jx}$.
+
+(2) \emph{The sibling.} By Lemma~\ref{l:forks} $|A_{e'}^0/A_e^0|=e^{-2\la}|e^{2ig_js}|=e^{-2\la-2g_jx}$. The bracket of $A_{e'}$ at the coordinate $-\zeta$ is $\Phi_1(3g_+-\zeta)-\Phi_1(-\ell_j-\zeta)$. The second term is at most $e^{(y^2-\ell_j^2)/2}\le1$. The first term is at most $e^{y^2/2}\le e^{2+2g_+^2}$. If $x\ge3g_+$, this is at most $e^{2+g_jx}$, since $3r\ge2$. If $x\le3g_+$, then the first term is equal to $1-\Phi_1(\zeta-3g_+)$ and at most $1+\exp(2+2g_+^2-\frac12(3g_+-x)^2)\le1+e^{2+g_jx}$, because $\frac12(3g_+-x)^2+0.9g_+x\ge2.295g_+^2$ for all $x$. So $|A_{e'}/A_e^0|\le Ce^{-g_jx}$.
+
+(3) \emph{The bracket of $e$} is $1-\Phi_1(-3g_+-\zeta)-\Phi_1(\zeta-\ell_j)$. Here $|\Phi_1(-3g_+-\zeta)|\le\exp(2+2g_+^2-\frac12(3g_++x)^2)\le e^{-g_jx}$, and $|\Phi_1(\zeta-\ell_j)|\le\exp(\frac12y^2-\frac12(\ell_j-x)^2)$ is at most $e^{-\ell_j^2/10}$ in case (I) and at most $\exp(1-\frac12g_j^2-g_ju)\le e^{-g_ju}$ in case (II), because $\ell_j-x=g_j+u$.
+
+(4) \emph{The children of $e$.} In Lemma~\ref{l:forks} for $e$ we have $s=-u+iy$, so $|A^0_{e_\pm}/A_e^0|=e^{\pm\la}\exp(-3g_ju\pm g_{j-1}y-u^2+y^2)$. The coordinates of the children are $\pm(y+i(2g_j+u))$. So their brackets are at most $2e^{(2g_j+u)^2/2}$, and also at most $1+2\exp(\frac12(2g_j+u)^2-\frac12(3g_j-|y|)^2)$ if $|y|\le3g_j$; for the second bound use $\Phi_1(v)+\Phi_1(-v)=1$ and $\ell_{j-1}\ge3g_j$. In case (I) $u\ge\frac13\ell_j$, and the first bound gives the exponent $-\frac12u^2-g_ju+Cg_+^2\le-\frac1{20}\ell_j^2$. In case (II) $g_{j-1}|y|+y^2\le3$. For $u\ge1.6g_j$ the first bound gives at most $C\exp(2g_j^2-g_ju-\frac12u^2)\le Ce^{-g_ju/2}$, since $\frac12g_ju+\frac12u^2\ge2.08g_j^2$. For $0<u\le1.6g_j$ the second bound gives at most $Ce^{-3g_ju}+C\exp(-g_ju-\frac12u^2-\frac52g_j^2)\le Ce^{-g_ju}$.
+
+(5) \emph{The other edges} contribute at most $e^{-\mu_j^2/100}$, by Lemma~\ref{l:distant} and \eqref{e:low}.
+
+By \eqref{e:mu} the numbers $\frac1{20}\ell_j^2$, $\frac1{10}\ell_j^2$ and $\frac1{100}\mu_j^2$ are larger than $g_j\ell_j+1\ge g_jx$. This proves (a) for the sign $+$. For the trunk $|y|\le5/g_n$ in the whole neighbourhood, (1) and (2) are absent, in (3) $|\Phi_1(-3g_{n+1}-\zeta)|\le\exp(1-\frac12(3g_n+x)^2)\le e^{-g_nx}$, and in (4) and (5) we have to divide by $|\zeta/p_n|$, which is at least $c/(g_n\ell_n)$ in case (I) and at least $\frac13$ in case (II). This does not change the result.
+
+(b) Let $|\om|\le R_0:=X_1+X_2+Y_1+2$ and $s=\om/g_j$; for large $G$ we have $|s|\le1$. Let $q_e$ be such that $A_e^0=q_ee^{\zeta^2/2}e^{g_j(\zeta-p_j)}$ in the coordinate $\zeta_e$, without the factor $\zeta_e/p_n$ if $e$ is the trunk. By Lemma~\ref{l:forks} the terms $A_e^0,A_{e_+}^0,A_{e_-}^0$ are $q_ee^{\zeta^2/2}$ times $e^\om$ and $e^{\pm\la}e^{(4\mp ir)\om-\om^2/g_j^2}$; for the trunk the first one has the additional factor $1+s/p_n$. The brackets differ from $1$ at most by $e^{-g_j^2/4}$, by the estimates in (3) and (4) with $|u|,|y|\le R_0/g_j$. By (1), (2), (5) all other edges contribute at most $C(R_0)(e^{-g_j\ell_j/2}+e^{-\mu_j^2/100})$. So $|\hat\eta_e|\le C(R_0)G^{-2}\le\frac12\eta_0$ if $G$ is large.
+
+(c) follows in the same way from (3), (4) in case (I) and (5), for $|x|,|y|\le(4X_1+1)/g_n\le1$: here $|\Phi_1(-3g_{n+1}-\zeta)|\le\exp(1-\frac12(3g_n-1)^2)$, and the other terms are at most $C(X_1)g_n\ell_ne^{-g_n\ell_n}$.
+\end{proof}
+
+\subsection{The flow along the tree}\label{ss:flow}
+In this subsection $f$ is an entire function that has the same description as $F$ in Lemma~\ref{l:approx}, with slightly larger errors: with $f_{(e)}$ in place of $F_{(e)}$ and with the same $A_e^0,q_e,q_0$
+\begin{equation}\label{e:desc}
+\begin{aligned}
+&f=A_e^0(1+h),\ |h|\le C_2(e^{-g_jx}+e^{-g_j(p_j-x)/2})+\ell_n^{-3},&&\text{in the $\tfrac1{2g_{j+1}}$-neighbourhood of $\cC_e$;}\\
+&f_{(e)}(\zeta)=q_ee^{\zeta^2/2}\big(P_{\la_{v(e)}}(\om)+\hat\eta_e(\om)\big),\ |\hat\eta_e|\le\eta_0,&&\text{in the $1$-neighbourhood of $\fB$;}\\
+&f(\zeta)=q_0e^{\zeta^2/2}\big(\om e^\om+\hat\eta_0(\om)\big),\ |\hat\eta_0|\le\tfrac2G,&&\text{for $|\om|\le4X_1+1$ (trunk).}
+\end{aligned}
+\end{equation}
+This holds for $f=F$. Let $U=U_f$. In a box coordinate the ascending curves satisfy $\dot\om=g_j^2\nabla\wt V(\om)$ with $\wt V$ as in \eqref{e:Vtilde}, $g=g_j$. So the time in a box is $g_j^{-2}$ times the time in Lemma~\ref{l:vertex}. Let $\tilde s_v,\tilde b_v,\tilde y_v$ be the objects of Lemma~\ref{l:vertex}(a) in the box $\fB_e$, $v=v(e)$.
+
+\begin{lemma}\label{l:corr}
+Let $e$ be an edge of scale $j\ge1$ and $\zeta_e=x+iy$. \textup{(a)} Let $e$ have the sign $+$. An ascending curve that starts on the line $x=Y_1/g_{j+1}$ with $0\le y\le2g_{j+1}-1/g_{j+1}$ stays in $\cC_e$ until it reaches the line $x=p_j-X_1/g_j$, which is the side $\re\om=-X_1$ of $\fB_e$, and there $|\im\om|\le\frac18\la_0$. For the sign $-$ the mirror image holds. \textup{(b)} If $e$ is the trunk, the same is true for curves that start on the line $x=X_1/g_n$ with $|y|\le3/g_n$. \textup{(c)} The time needed is at most $\ell_j/g_j+1$.
+\end{lemma}
+
+\begin{proof}
+(a) In $\cC_e$ we have $U=\mathrm{const}+g_jx-y^2+\log|1+h|$. If $X_1,Y_1$ are large, then $|h|\le\frac12$ in the discs of radius $\frac1{2g_{j+1}}$ about the points of $\cC_e$, and Cauchy's estimate gives
+\[
+\big|\nabla\log|1+h|\big|\le\mathrm{err}(x):=Cg_{j+1}\big(e^{-g_jx}+e^{-g_j(p_j-x)/2}+\ell_n^{-3}\big)\le\tfrac1{10}g_j .
+\]
+So $|\dot x-g_j|\le\mathrm{err}$ and $|\dot y+2y|\le\mathrm{err}$. As long as the curve is in $\cC_e$,
+\begin{equation}\label{e:err}
+\int\mathrm{err}\dd t\le\frac{1.2}{g_j}\int\mathrm{err}\dd x\le\frac{C_3}{g_j}\big(e^{-0.9Y_1}+e^{-X_1/2}+\ell_n^{-1}\big)\le\frac{\la_0}{40g_j}
+\end{equation}
+with an absolute constant $C_3$. This fixes $X_1$ and $Y_1$, which depend only on $C_1,C_2,C_3,\la_0$. Hence $|y(t)-y(0)e^{-2t}|\le\la_0/(40g_j)$, and $y(t)\in[-1,2g_{j+1}]$. If $x\ge\frac12\ell_j$, then $t\ge\ell_j/(3g_j)$, and $2g_{j+1}e^{-2\ell_j/(3g_j)}\le\la_0/(40g_j)$ by \eqref{e:mu}. So $|y|\le\la_0/(20g_j)$ for $x\ge\frac12\ell_j$. This proves that the curve stays in $\cC_e$, and (a).
+
+(b) Here $\log|\zeta|$ is added to $U$, and $\nabla\log|\zeta|=(x,y)/|\zeta|^2$. This increases $\dot x$, and $\frac{\mathrm d}{\mathrm dt}|y|\le-2|y|+|y|/x^2+\mathrm{err}$. As $\int x^{-2}\dd t\le\frac{1.2}{g_n}\int_{X_1/g_n}^\infty x^{-2}\dd x\le0.1$, we get $|y(t)|\le e^{0.1}(|y(0)|e^{-2t}+\la_0/(40g_n))$. This is at most $3.5/g_n$, and at most $\la_0/(10g_n)$ for $x\ge\frac12\ell_n$.
+
+(c) The time is at most $\int\frac{\mathrm dx}{g_j-\mathrm{err}}\le\frac{\ell_j}{g_j}+\frac2{g_j^2}\int\mathrm{err}\dd x\le\frac{\ell_j}{g_j}+1$.
+\end{proof}
+
+\begin{lemma}\label{l:boxes}
+Let $e$ be the child with the sign $+$ of $p$, and $v=v(p)$. An ascending curve that enters $\fB_p$ through $\re\om=-X_1$ at a height $y$ with $\tilde y_v<y\le6\la_0$ leaves it through $\im\om=Y_1$, at a point that satisfies the assumption in Lemma~\ref{l:corr}\textup{(a)} for $e$. The same holds for $-6\la_0\le y<\tilde y_v$ and the child with the sign $-$.
+\end{lemma}
+
+\begin{proof}
+Let $e$ have the scale $j$. By Lemma~\ref{l:vertex}(b) the exit point is $\om=x'+iY_1$, $x_s-\frac1{10}\le x'\le X_2-1$, that is, $\zeta_p=p_{j+1}+\om/g_{j+1}$. By \eqref{e:coord} $\zeta_e=-i(\zeta_p-L_{j+1})=Y_1/g_{j+1}+i(2g_{j+1}-x'/g_{j+1})$. As $x_s-\frac1{10}>1$ and $X_2\le G^2$, the claim follows.
+\end{proof}
+
+\begin{lemma}\label{l:root}
+Let $G$ be large and $\om=g_n\zeta$, where $\zeta$ is the coordinate of the trunk. In $\fA$, $f$ has exactly one zero $a$; it is simple, and $|g_na|\le\frac1{20}$. For $|\theta|\le0.9\pi$ let $\gamma_\theta$ be the ascending curve that starts at $a$ at the time $0$ in the direction $e^{i\theta}$. It reaches the line $\re\om=X_1$ inside $\fA$, and $|\om-g_na|$ increases until then. It crosses this line transversally at a point with $|\im\om|\le3$. This takes a time $\le C(X_1)/g_n^2$. The crossing point depends continuously on $\theta$. The point $\om=\frac1{10}$ belongs to the basin of $a$.
+\end{lemma}
+
+\begin{proof}
+In the coordinate $\om$ the potential is, up to a constant, a small perturbation of $V=\log|\om|+\re\om$. The only critical point of $V$ is $-1$, and $\arg\om+\im\om$ is constant along its gradient curves. For $0<\theta\le0.9\pi$ the curve $\arg\om+\im\om=\theta$ that starts at $0$ is $\om=\varrho e^{i\alpha}$, $\varrho=(\theta-\alpha)/\sin\alpha$, where $\alpha$ decreases from $\theta$ to $0$. So $\im\om=\theta-\alpha\in[0,0.9\pi)$. If $\re\om\ge0$, then the derivative of $V$ in the direction of the real axis is positive; so the line $\re\om=X_1$ is crossed once and transversally. Moreover $1+\re\om>0$ on the curve, because $(\pi-\alpha)|\cot\alpha|<1$ for $\frac\pi2<\alpha<\pi$. For $\theta=0$ the curve is $(0,\infty)$, and for $\theta<0$ we take the mirror image. In polar coordinates the curves satisfy
+\begin{equation}\label{e:polar}
+\frac{\mathrm d\alpha}{\mathrm d\varrho}=-\frac{\sin\alpha}{1+\varrho\cos\alpha},\qquad\mathrm dt=\frac{\varrho\,\mathrm d\varrho}{g_n^2(1+\varrho\cos\alpha)},\qquad1+\varrho\cos\alpha=1+\re\om>0 .
+\end{equation}
+This is smooth up to $\varrho=0$. So these curves, including their beginnings, form a compact family, and all statements are stable under small perturbations: the perturbed function has a simple zero close to $0$, and in polar coordinates about this zero the equation is a small smooth perturbation of \eqref{e:polar}. The segment $(0,\frac1{10}]$ is part of the ascending curve with $\theta=0$.
+\end{proof}
+
+\subsection{The choice of the parameters}\label{ss:pm}
+\emph{Angles.} Let $v$ be a fork, let $e_1$ (the trunk), $e_2,\dots,e_m=e$ be the edges from the trunk to the edge $e$ with $v(e)=v$, and $v_k=v(e_k)$, so $v_m=v$. We call $m$ the \emph{depth} of $v$; $e_k$ has the scale $n-k+1$. For $k<m$ let $\delta_k\in\{1,-1\}$ be the sign of $e_{k+1}$. Put
+\[
+x_v=\frac12+\sum_{k<m}\delta_k2^{-k-1},\qquad\theta_v=0.9\pi(2x_v-1).
+\]
+If $v$ runs over all forks, then $x_v$ runs over the numbers $k2^{-n}$, $0<k<2^n$, and takes each value once. So $|\theta_v-\theta_u|\ge1.8\pi2^{-n}$ for $u\ne v$, and $|\theta_v|\le0.9\pi-1.8\pi2^{-n}$. For $k<m$ the number $\theta_v-\theta_{v_k}$ has the sign $\delta_k$.
+
+\emph{Modified paths.} Let the parameters $\la\in\cQ$ be given and $F=F_\la$. For a fork $v$ of depth $m$ we define a number $Y_v(\la)$ as follows. We follow $\gamma_{\theta_v}$ to the box $\fB_{e_1}$ (Lemmas~\ref{l:root} and~\ref{l:corr}(b)); let $y_1$ be the height $\im\om$ at which it arrives. If $m=1$, put $Y_v=y_1$. If $m>1$ and $\delta_1(y_1-\tilde y_{v_1})>0$, we follow the curve through the box to its exit point. If $m>1$ and $\delta_1(y_1-\tilde y_{v_1})\le0$, we replace the exit point by the point where the ascending separatrix of $\tilde s_{v_1}$ that starts into the half-plane $\delta_1\im\om>0$ leaves the box. In both cases we follow the ascending curve from the exit point to the box $\fB_{e_2}$ (Lemmas~\ref{l:boxes} and~\ref{l:corr}(a); since $|\tilde y_{v_1}|\le5\la_0$, the exit point of the separatrix is a limit of exit points in Lemma~\ref{l:boxes} and satisfies the same inequalities). Let $y_2$ be the height of arrival. We continue in the same way at $v_2,\dots,v_{m-1}$, and put $Y_v=y_m$.
+
+\begin{lemma}\label{l:cont}
+$Y_v$ and $\tilde y_v$ are continuous on $\cQ$, and $|Y_v|\le\frac18\la_0$. If $\la_v=\la_0$, then $\tilde y_v\le-\frac12\la_0$; if $\la_v=-\la_0$, then $\tilde y_v\ge\frac12\la_0$.
+\end{lemma}
+
+\begin{proof}
+$F_\la$ depends continuously on $\la$, locally uniformly in $z$. So $h,\hat\eta_e,\hat\eta_0$ depend continuously on $\la$ on the compact sets in question. By Lemma~\ref{l:vertex}(c) the same is true for $\tilde y_v$ and for the exit points, including the modified ones. The rest is the continuous dependence of solutions on the data, with transversal crossings of the lines. The bounds are contained in Lemmas~\ref{l:corr} and~\ref{l:vertex}(a).
+\end{proof}
+
+\begin{proposition}\label{p:pm}
+There are parameters $\la^*\in\cQ$ such that for $F=F_{\la^*}$ and every fork $v$ the inner separatrix of $\tilde s_v$ ends at $a$; it is the curve $\gamma_{\theta_v}$, traversed downwards. The outer one ends at the zero $\tilde b_v\in\fB_e$, $v=v(e)$.
+\end{proposition}
+
+\begin{proof}
+The $N$ functions $Y_v-\tilde y_v$ are continuous on the cube $\cQ$; the function with the index $v$ is positive on the face $\la_v=\la_0$ and negative on the face $\la_v=-\la_0$. By the theorem of Poincar\'e and Miranda \cite{Kul97} they have a common zero $\la^*$. Let $F=F_{\la^*}$.
+
+For $v$ as above let $I_v$ be the set of all $\theta\in[-0.9\pi,0.9\pi]$ for which $\gamma_\theta$ enters $\fB_{e_k}$ for $k<m$ at a height $y$ with $\delta_k(y-\tilde y_{v_k})>0$, and so arrives at $\fB_e$. Let $y_v(\theta)$ be its height of arrival at $\fB_e$ and $t_v(\theta)$ the time of arrival. By Lemmas~\ref{l:corr}--\ref{l:root}, $I_{v_1}=[-0.9\pi,0.9\pi]$ and $I_{v_{k+1}}=\{\theta\in I_{v_k}:\delta_k(y_{v_k}(\theta)-\tilde y_{v_k})>0\}$.
+
+\emph{Claim 1: $I_v$ is an interval, and $y_v$ is a $C^1$ function on it with}
+\begin{equation}\label{e:rate}
+\tfrac12e^{-2t_v(\theta)}\le y_v'(\theta)\le2e^{-2t_v(\theta)} .
+\end{equation}
+Let $e$ have the scale $j$ and $\zeta_e=x+iy$. The curve $\gamma_\theta$ crosses the line $x=p_j-X_1/g_j$ at the point $Z(\theta)=\gamma_\theta(t_v(\theta))$, and $Z'=\partial_\theta\gamma+t_v'\partial_t\gamma$. So \eqref{e:J} gives $\det(\nabla U(Z),Z')=e^{-2t_v}$. The vector $Z'$ is vertical, so $\partial_xU(Z)\,\dd y/\mathrm d\theta=e^{-2t_v}$. In the box coordinate $\partial_xU=g_j\partial_{\re\om}\wt V$ and $\mathrm dy=g_j^{-1}\mathrm d(\im\om)$, and $\frac12\le\partial_{\re\om}\wt V\le2$ for $\re\om=-X_1$ by Step~3 in the proof of Lemma~\ref{l:vertex}. This gives \eqref{e:rate}; the changes of coordinates \eqref{e:coord} preserve the orientation, so the sign is the same for all edges. Hence $y_v$ increases on every interval in $I_v$, and by induction on $k$ all $I_{v_k}$ are intervals.
+
+\emph{Claim 2: $\theta_v\in I_v$ and $y_v(\theta_v)=\tilde y_v$ for every fork $v$.} We use induction on the depth $m$. For $m=1$ we have $y_v(\theta_v)=Y_v=\tilde y_v$ by the choice of $\la^*$. Let $m>1$. By the induction hypothesis $\theta_{v_k}\in I_{v_k}$ and $y_{v_k}(\theta_{v_k})=\tilde y_{v_k}$ for $k<m$. Suppose that $\theta_v\in I_{v_k}$ for some $k<m$; this is true for $k=1$. The function $y_{v_k}$ increases on the interval $I_{v_k}$, which contains $\theta_v$ and $\theta_{v_k}$. So $y_{v_k}(\theta_v)-\tilde y_{v_k}$ has the sign of $\theta_v-\theta_{v_k}$, which is $\delta_k$, and therefore $\theta_v\in I_{v_{k+1}}$. In the end $\theta_v\in I_v$. So the path in the definition of $Y_v$ is never modified, and $y_v(\theta_v)=Y_v=\tilde y_v$.
+
+By Claim~2, $\gamma_{\theta_v}$ enters $\fB_e$ at the point where the inner separatrix of $\tilde s_v$ leaves it. So the two curves coincide. The rest is Lemma~\ref{l:vertex}(a).
+\end{proof}
+
+\subsection{The width of the basin}\label{ss:width}
+From now on $F=F_{\la^*}$. Let $T=\sum_{j=1}^n\ell_j/g_j$. By \eqref{e:L} and \eqref{e:mu} $100g_{n+1}^2+n\le T\le C2^{2n/5}$.
+
+\begin{proposition}\label{p:width}
+There is a number $E$ with $n+4T\le E\le C2^{2n/5}$ such that for every fork $v$ of depth $m$, with the notation of Section~\textup{\ref{ss:pm}}:
+\begin{enumerate}
+\item[(a)] if $|\theta-\theta_v|\le2^{-n-1}$, then $\theta\in I_v$, $\delta_k(y_{v_k}(\theta)-\tilde y_{v_k})\ge e^{-E}$ for $k<m$, and $t_v(\theta)\le E$;
+\item[(b)] if $2^{-n-2}\le|\theta-\theta_v|\le2^{-n-1}$, then $|y_v(\theta)-\tilde y_v|\ge e^{-E}$, and $y_v(\theta)-\tilde y_v$ has the sign of $\theta-\theta_v$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $\Theta_v$ be the set of all $\theta\in I_v$ with $|\theta-\theta_{v_k}|\ge2^{-n-2}$ for $k<m$, and let
+\[
+t_v^*=\sup_{\theta\in\Theta_v}t_v(\theta),\qquad\beta_v=\sup\Big\{\log\frac1{|y_v(\theta)-\tilde y_v|}:\ \theta\in\Theta_v,\ |\theta-\theta_v|\ge2^{-n-2}\Big\}.
+\]
+Let $\theta$ be as in the definition of $\beta_v$. All points between $\theta$ and $\theta_v$ belong to the interval $I_v$. For $k<m$ we have $\theta_{v_k}\notin I_v$, because $y_{v_k}(\theta_{v_k})=\tilde y_{v_k}$. So $\theta_{v_k}$ is not between $\theta$ and $\theta_v$, and both have a distance $\ge2^{-n-2}$ from it. Hence all points between $\theta$ and $\theta_v$ belong to $\Theta_v$, and by \eqref{e:rate} $|y_v(\theta)-\tilde y_v|\ge\frac12\cdot2^{-n-2}e^{-2t_v^*}$. This means that
+\begin{equation}\label{e:beta}
+\beta_v\le(n+3)\log2+2t_v^* .
+\end{equation}
+On the other hand, if $\theta\in\Theta_v$, then $\theta$ belongs to the set in the definition of $\beta_{v_k}$ for every $k<m$. So by Lemma~\ref{l:vertex}(b) the time of $\gamma_\theta$ in the box of $v_k$ is at most $(C_4+\frac16\beta_{v_k})/g_{n-k+1}^2$. With the times in Lemmas~\ref{l:root} and~\ref{l:corr}(c) we get
+\begin{equation}\label{e:tstar}
+t_v^*\le\frac{C}{g_n^2}+\sum_{k\le m}\Big(\frac{\ell_{n-k+1}}{g_{n-k+1}}+1\Big)+\sum_{k<m}\frac{C_4+\frac16\beta_{v_k}}{g_{n-k+1}^2} .
+\end{equation}
+Let $A_0=C(n+T)$ with a large constant $C$. Then $\beta_v\le A_0+\sum_{k<m}q_k\beta_{v_k}$ with $q_k=\frac13g_{n-k+1}^{-2}$. By induction on the depth $\beta_v\le A_0\prod_{k<m}(1+q_k)\le A_0\exp(\frac13\sum_jg_j^{-2})\le2A_0$, because $\sum_jg_j^{-2}=G^{-2}\sum_j2^{-j/5}\le8G^{-2}$. By \eqref{e:tstar} also $t_v^*\le2A_0$. Put $E=2A_0$.
+
+By Claim~2 and the monotonicity of the functions $y_{v_k}$, $I_v$ is the set of all $\theta\in[-0.9\pi,0.9\pi]$ with $\delta_k(\theta-\theta_{v_k})>0$ for $k<m$, and $\theta_v$ has a distance $\ge1.8\pi2^{-n}$ from all $\theta_{v_k}$ and from $\pm0.9\pi$. So if $|\theta-\theta_v|\le2^{-n-1}$, then $\theta\in\Theta_v$, and (a) follows. (b) follows from the definition of $\beta_v$ and the monotonicity of $y_v$.
+\end{proof}
+
+\subsection{Stability}\label{ss:stab}
+Let $E_1=4E$.
+\begin{proposition}\label{p:stab}
+Let $G$ and $\mu$ be sufficiently large absolute constants, and let $f$ be an entire function with
+\begin{equation}\label{e:closeF}
+\br{f-F}(z)\le e^{-3\max(E_1,D_j)}\quad\text{for }z\in\cN_e,\text{ for every edge $e$ of scale }j\in\{1,\dots,n\}.
+\end{equation}
+Then $f$ has a zero $a'$ whose basin contains the point $\frac1{10g_n}$, and $U_f$ has $N$ different saddles $s_v$, one for each fork $v$, such that one descending separatrix of $s_v$ ends at $a'$ and the other one at a zero $b_v$. The zeros $b_v$ are pairwise different and different from $a'$.\iffar\ Moreover, let $P_v$ be the point with $\zeta_e=p_j$, where $v=v(e)$ and $e$ has the scale $j$. Then $|B(a')\cap D(P_v,2)|\ge e^{-5E}$, and the points $P_v$ have mutual distances $\ge8$.\fi
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: the description \eqref{e:desc}.} Since $E\ge n+4T$ and $T\ge100g_{n+1}^2+n$, we have for large $\mu$
+\begin{equation}\label{e:E1}
+n+6g_{n+1}^2+3\log(g_n\ell_n)+C\le E=\tfrac14E_1 .
+\end{equation}
+The neighbourhoods of $\cC_e$ and $\fB_e$ in Lemma~\ref{l:approx} are contained in $\cN_e\cap\{\re\zeta_e\ge-1\}$, and $-\kappa_e\le D_j+\la_0n$. So by \eqref{e:low} we have there $|f-F|/|A_e^0|\le\exp(-2E_1-D_j-\kappa_e+6g_{j+1}^2)\le e^{-1.5E_1}$; for the trunk we have to multiply by $|p_n/\zeta_e|\le Cg_n\ell_n$ in $\cC_e$, and this does not change the result. In the same way $|f-F|\le e^{-1.5E_1}|q_0e^{\zeta^2/2}|$ for the trunk and $|\om|\le4X_1+1$. So $f$ satisfies \eqref{e:desc}, and the functions $h,\hat\eta_e,\hat\eta_0$ that belong to $f$ and to $F$ differ at most by $e^{-1.4E_1}$. Hence the lemmas of Section~\ref{ss:flow} apply to $f$. We write $a',\tilde s_v^f,\tilde b_v^f,\tilde y_v^f,\gamma_\theta^f$ for the objects that belong to $f$. By Lemma~\ref{l:vertex}(c)
+\begin{equation}\label{e:yf}
+|\tilde y_v^f-\tilde y_v|\le C_4e^{-1.4E_1}\le\tfrac12e^{-E} .
+\end{equation}
+The outer separatrix of $\tilde s_v^f$ ends at $\tilde b_v^f\in\fB_e$. The box $\fB_e$ is contained in the disc of radius $1$ about the point $\zeta_e=p_j$ of $\core(e)$, and $\fA$ in the disc of radius $1$ about the point $0$ of the core of the trunk. The mutual distances of these points are at least $\min(\frac12\mu,p_0)\ge8$: for edges that are not adjacent and for the point $0$ use Lemma~\ref{l:treegeo}; for an edge of scale $j$ and its child the distance is at least $p_{j-1}$, for siblings of scale $j$ it is $2p_j$, and the distances of $0$ from the points of the trunk and of its children are at least $p_n$. So the zeros $\tilde b_v^f$ are pairwise different and different from $a'$. By Lemma~\ref{l:root} the point $\om=\frac1{10}$ of the trunk belongs to the basin of $a'$.
+
+\emph{Step 2: labels.} Let $v$ be a fork of depth $m$, with the notation of Section~\ref{ss:pm}. Let $\Sigma_v$ be the set of all points $\gamma_\theta(t)$, $|\theta-\theta_v|\le2^{-n-1}$, $0<t\le t_v(\theta)$, of ascending curves of $U_F$. By Proposition~\ref{p:width}(a) all these curves arrive at $\fB_e$. The map $(t,\theta)\mapsto\gamma_\theta(t)$ is injective, and by \eqref{e:J} its Jacobian determinant is $e^{-2t}$. So $\theta$ and $t$ are $C^1$ functions on $\Sigma_v$. We write $\theta=\vartheta(z)$ and call this number the \emph{label} of $z$. The vector $\nabla\vartheta$ is orthogonal to $\partial_t\gamma=\nabla U_F$, and the component of $\partial_\theta\gamma$ orthogonal to $\nabla U_F$ has the length $e^{-2t}/|\nabla U_F|$. As $t\le E$ on $\Sigma_v$,
+\begin{equation}\label{e:label}
+\nabla\vartheta\cdot\nabla U_F=0,\qquad|\nabla\vartheta|=|\nabla U_F|e^{2t}\le|\nabla U_F|e^{2E} .
+\end{equation}
+
+\emph{Step 3: the curves of $f$.} Let $|\theta-\theta_v|\le3\cdot2^{-n-3}$. We claim that $\gamma_\theta^f$ passes the boxes $\fB_{e_1},\dots,\fB_{e_{m-1}}$ on the same sides as $\gamma_{\theta_v}$ and arrives at the side $\re\om=-X_1$ of $\fB_e$, after a time $\le2E$, at a point of $\Sigma_v$ with a label $\vartheta$, $|\vartheta-\theta|\le2^{-n-3}$.
+
+In $\fA$ the curves are described, in polar coordinates about the zero, by an equation that is smooth up to the zero (proof of Lemma~\ref{l:root}). So $\gamma_\theta^f$ and $\gamma_\theta$ reach $|\om|=1$ at points whose distance is at most $Ce^{-1.4E_1}$ in the coordinate $\om$. There $|\nabla\vartheta|\le Cg_n$, because $t\le C/g_n^2$. So $\gamma_\theta^f$ is in $\Sigma_v$ when it reaches $|\om|=1$, with a label that differs from $\theta$ at most by $2^{-n-5}$. From now on let $t$ be the time on $\gamma^f=\gamma_\theta^f$. In the part $|\om|\ge\frac12$ of $\fA$, in the corridors, and in the boxes on curves as in Lemma~\ref{l:vertex}(b) we have $|\nabla U_F|\le Cg_{n+1}$ and, by Cauchy's estimate for the logarithms of $(1+h_f)/(1+h_F)$ and of $(P_\la+\hat\eta^f)/(P_\la+\hat\eta^F)$, $|\nabla U_f-\nabla U_F|\le Cg_{n+1}e^{-1.4E_1}$. Hence, as long as $\gamma^f$ is in $\Sigma_v$, by \eqref{e:label}
+\[
+\Big|\frac{\mathrm d}{\mathrm dt}\vartheta(\gamma^f(t))\Big|=\big|\nabla\vartheta\cdot(\nabla U_f-\nabla U_F)\big|\le Cg_{n+1}^2e^{2E-5.6E}\le e^{-3E} .
+\]
+So in a time $\le2E$ the label changes at most by $2Ee^{-3E}\le2^{-n-5}$. Hence it stays in the interior of $[\theta_v-2^{-n-1},\theta_v+2^{-n-1}]$. Moreover $\gamma^f$ does not come back to the part $|\om|<\frac12$ of $\fA$, by Lemmas~\ref{l:root} and~\ref{l:corr} for $f$. So in this time $\gamma^f$ can leave $\Sigma_v$ only through the part $\{\gamma_\theta(t_v(\theta))\}$ of its boundary, which belongs to the side $\re\om=-X_1$ of $\fB_e$.
+
+Now we follow $\gamma^f$ along the edges. By Lemmas~\ref{l:root} and~\ref{l:corr}(b) it arrives at $\fB_{e_1}$. Suppose that it has arrived at $\fB_{e_k}$, $k<m$, and is in $\Sigma_v$. The point of arrival has a label $\vartheta$ with $|\vartheta-\theta_v|\le2^{-n-1}$. It is the point where $\gamma_\vartheta$ arrives at $\fB_{e_k}$, so its height is $y_{v_k}(\vartheta)$, and by Proposition~\ref{p:width}(a) and \eqref{e:yf} $\delta_k(y_{v_k}(\vartheta)-\tilde y_{v_k}^f)\ge\frac12e^{-E}$. By Lemmas~\ref{l:vertex}(b), \ref{l:boxes} and~\ref{l:corr}(a) for $f$, $\gamma^f$ passes $\fB_{e_k}$ on the side with the sign $\delta_k$ in a time $\le(C_4+\frac16(E+1))/g_{n-k+1}^2$, and it arrives at $\fB_{e_{k+1}}$ after a further time $\le\ell_{n-k}/g_{n-k}+1$. The total time up to the arrival at $\fB_e$ is at most $C+T+n+8(C_4+E)G^{-2}\le2E$. This proves the claim by induction on $k$.
+
+\emph{Step 4: conclusion.} Let $y_v^f(\theta)$ be the height at which $\gamma_\theta^f$ arrives at $\fB_e$. By the claim $y_v^f(\theta)=y_v(\vartheta)$ with $|\vartheta-\theta|\le2^{-n-3}$. For $\theta=\theta_v\pm3\cdot2^{-n-3}$ we have $2^{-n-2}\le\pm(\vartheta-\theta_v)\le2^{-n-1}$. So by Proposition~\ref{p:width}(b) and \eqref{e:yf} the number $y_v^f(\theta)-\tilde y_v^f$ has the sign $\pm$. The function $y_v^f$ is continuous between these two points. So there is a $\theta$ with $y_v^f(\theta)=\tilde y_v^f$. Then the inner separatrix of $\tilde s_v^f$ is the curve $\gamma_\theta^f$, traversed downwards, and it ends at $a'$. This proves the proposition with $s_v=\tilde s_v^f$ and $b_v=\tilde b_v^f$.\iffar
+
+\emph{Step 5: areas.} The curves $\gamma_\theta^f$ with $|\theta-\theta_v|\le3\cdot2^{-n-3}$ arrive at $\fB_e$ at times $t_v^f(\theta)\le2E$. Before that they pass the part $x\ge\frac12\ell_j$ of the corridor of $e$, which takes more than the time $\frac1{2g_j}$, with a speed $\le2g_j$. So the pieces $\{\gamma_\theta^f(t):t_v^f(\theta)-\frac1{2g_j}\le t\le t_v^f(\theta)\}$ are contained in discs of radius $1$ about the points of arrival, and hence in $D(P_v,2)$. By \eqref{e:J} for $f$ they cover a subset of $B(a')$ of the area
+\[
+\iint e^{-2t}\dd t\dd\theta\ge\frac34\,2^{-n}\cdot\frac1{2g_j}\cdot e^{-4E}\ge e^{-5E} .
+\]
+The distances were estimated in Step~1.\fi
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{t:det}}\label{ss:end}
+We move the function $F$ of Section~\ref{ss:width} by a translation operator $\cT_{w,1}$ such that the point $\frac1{10g_n}$ becomes the origin. This changes neither the norm nor the geometry. So it is enough to prove (i) for $F$ itself, with sets $S_j$ and numbers $\eps_j$ such that $\br{f-F}\le\eps_j$ on $S_j$ for all $j$ implies \eqref{e:closeF}. Then (ii)\iffar\ and (iii) follow \else\ follows \fi from Proposition~\ref{p:stab}\iffar\ and $E\le C2^{2n/5}\le CN^{2/5}$\fi.
+
+\emph{The norm.} For $w\in\C$ let $k_w(z)=e^{z\bar w-|w|^2/2}$. Then $\br{k_w}(z)=e^{-|z-w|^2/2}$, and the scalar products that belong to $\nn\cdot$ satisfy $|\langle k_w,k_{w'}\rangle|=e^{-|w-w'|^2/2}$. The operators $\cT$ map $k_w$ to a constant of modulus $1$ times some $k_{w'}$. By \eqref{e:edge}, for an edge $e$ of scale $j<n$, $A_e$ is an integral $\int b(w)k_w\,|\mathrm dw|$ over the segment $I_e'=\{\zeta_e\in[-3g_{j+1}+g_j,\ell_j+g_j]\}$, with
+\[
+|b|\le e^{\kappa_e}\max_{u\le\ell_j}e^{-u^2/2+(u+g_j)^2/2}\le e^{\la_0n-D_j+g_j\ell_j+g_j^2/2}\le e^{\la_0n} .
+\]
+Let $S$ be the union of these segments. By \eqref{e:L} its length is at most $\sum_{j<n}2^{n-j}\cdot2L_j\le C2^n$. A disc of radius $1$ meets at most three of the segments: if $I_e'$ and $I'_{e'}$ have a distance $\le2$, then $e$ and $e'$ are adjacent by Lemma~\ref{l:treegeo} and \eqref{e:mu}, and a set of pairwise adjacent edges has at most three elements. So $\sup_w\int_Se^{-|w-w'|^2/2}|\mathrm dw'|\le C$, and
+\[
+\Big\|\sum_{e\ne\text{trunk}}A_e\Big\|^2\le\int_S\int_S|b(w)||b(w')|e^{-|w-w'|^2/2}\,|\mathrm dw||\mathrm dw'|\le Ce^{2\la_0n}2^n\le C2^{1.03n} .
+\]
+For the trunk \eqref{e:Ae} gives $\nn{A_e}^2\le C\ell_n\le C2^n$. So $\nn F^2\le C2^{1.03n}\le CN^{7/5}$.
+
+\emph{The sets.} All $\cN_e$ are contained in a square $S_0$ of side $CH_n\le C2^{n/2}$ (first part of the proof of Lemma~\ref{l:treegeo}); let $\eps_0=e^{-3E_1}$. For $j\in\{1,\dots,n\}$ with $D_j>E_1$ let $S_j$ be the union of the $\cN_e$ over the edges of scale $j$, and $\eps_j=e^{-3D_j}$. If $\br{f-F}\le\eps_j$ on $S_j$ for these $j$ and for $j=0$, then \eqref{e:closeF} holds. The square $S_0$ is covered by $C(2^n/E_1+1)$ discs of radius $\varrho_0=(3E_1)^{1/2}$. If $e$ has the scale $j$, then $\cN_e$ is covered by $4L_jD_j^{-1/2}+2$ discs of radius $\varrho_j=(3D_j)^{1/2}$, because $D_j^{1/2}\ge(g_j\ell_j)^{1/2}\ge4g_{j+1}+2$ by \eqref{e:mu}. So
+\[
+\sum_jq_j\varrho_j^4\le C(2^nE_1+E_1^2)+C\sum_{j=1}^n2^{n-j}\big(L_jD_j^{3/2}+D_j^2\big).
+\]
+Here $E_1\le C2^{2n/5}$, $D_j\le C2^{3j/5}$ and $L_j\le C2^{j/2}$. So $L_jD_j^{3/2}+D_j^2\le C2^{7j/5}$, and the whole sum is at most $C2^{7n/5}+C\sum_{j\le n}2^{n+2j/5}\le C2^{7n/5}\le CN^{7/5}$. \qed
+
+\iffar
+\section{The far part of a basin}\label{s:far}
+
+In this section we prove Theorems~\ref{t:far} and~\ref{t:X}.
+
+\subsection{Deep curves}
+\begin{lemma}\label{l:deep}
+There are absolute constants $C_0,C,c>0$ such that for $R\ge2$, $D\ge C_0\log R$ and $\sqrt D\le L\le2R$ the outer probability that $D(0,R)$ contains a compact connected set of diameter $\ge L$ on which $U\le-D$ is at most $C\exp(-cLD^{3/2})$.
+\end{lemma}
+
+For $(\log R)^2\le D\le R^2$ and $L$ of order $R$ this is contained in \cite[Theorem~4.3]{NSV07}, which is stated for curves. We need the lemma for $D$ of order $\log R$, too, and we give a short proof. First we state an estimate for large values. For $w\in\C$ and $\la\ge0$
+\begin{equation}\label{e:large}
+\PP\big\{\sup_{D(w,1)}U>\la\big\}\le C\exp(-ce^{2\la}).
+\end{equation}
+Indeed, let $c_1^{-1}=\sum_k(k+1)/\sqrt{k!}$. If $|\xi_k^{(w)}|\le c_1e^\la(k+1)$ for all $k$, then \eqref{e:fw} gives $U(w+\zeta)\le\log|f_w(\zeta)|\le\la$ for $|\zeta|\le1$. The opposite event has a probability of at most $\sum_k\exp(-c_1^2e^{2\la}(k+1)^2)$.
+
+\begin{lemma}\label{l:two}
+Let $E\subset\{|z|\le a\}$ be compact and connected with $\diam E\ge\frac a2$. Let $h$ be subharmonic in a neighbourhood of $\{|z|\le4a\}$, $h\le M_0$ there and $h\le-m_0$ on $E$, where $M_0,m_0\ge0$. Then $h\le M_0-\frac18m_0$ on $\{|z|\le a\}$.
+\end{lemma}
+
+\begin{proof}
+Let $\mu$ be the equilibrium measure of $E$, $p(z)=\int\log|z-\zeta|\dd\mu(\zeta)$ and $q$ the capacity of $E$. Then $\frac a8\le q\le a$, because the capacity of a continuum is at least a quarter of its diameter \cite[Theorem~5.3.2]{Ran95}, and $p\ge\log q$ on $\C$ by Frostman's theorem \cite[Theorem~3.3.4]{Ran95}. Put $v=(\log3a-p)/(\log3a-\log q)$; the denominator belongs to $[\log3,\log24]$. The function $v$ is harmonic off $E$, $v\le1$ everywhere, and $v\le0$ for $|z|=4a$. For $|z|\le a$ we have $p\le\log2a$ and $v\ge\log\frac32/\log24>\frac18$. The function $h-M_0+(M_0+m_0)v$ is subharmonic in $\{|z|<4a\}\setminus E$, and its upper limits at the boundary are at most $0$. By the maximum principle $h\le M_0-(M_0+m_0)v\le M_0-\frac18m_0$ on $\{|z|\le a\}\setminus E$. On $E$ this is clear.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{l:deep}]
+Let $a=\sqrt D/20$. If $C_0$ is large, then $a\ge1$. Since $\sqrt D\le L\le2R$, we have $a\le\frac R{10}$ and $D\le4R^2$.
+
+\emph{Step 1: discs.} Let $K$ be a set as in the lemma, and let $P,Q\in K$ with $|P-Q|\ge L$. The orthogonal projection of $K$ to the line through $P$ and $Q$ contains the segment from $P$ to $Q$. So with $n=\lfloor L/(40a)\rfloor+1$ there are points $P_1,\dots,P_n\in K$ whose projections have the distances $0,40a,\dots,40a(n-1)$ from $P$. As $\diam K\ge20a$, $K$ is not contained in the closed disc of radius $\frac a2$ about $P_j$. By the boundary bumping theorem \cite[Theorem~5.4]{Nad92} the component $E_j$ of the intersection of $K$ with this disc that contains $P_j$ meets the boundary of the disc. So $\diam E_j\ge\frac a2$. Let $w_j$ be a point of the lattice $\frac a2\Z[i]$ with $|w_j-P_j|\le\frac a2$. Then $E_j\subset\{|z-w_j|\le a\}$, $|w_j|\le R+a$ and $|w_i-w_j|\ge20a|i-j|$.
+
+\emph{Step 2: small values.} Suppose in addition that $U\le\frac D{200}$ on $D(0,2R)$. This disc contains $D(w_j,5a)$. Let $h=\log|f_{w_j}|$, so $h(\zeta)=U(w_j+\zeta)+\frac12|\zeta|^2$. For $|\zeta|\le4.2a$ we have $h\le\frac D{200}+9a^2\le\frac D{36}$, and on $E_j-w_j$ we have $h\le-D+\frac12a^2\le-0.99D$. By Lemma~\ref{l:two} $h\le\frac D{36}-\frac{0.99}8D\le-\frac D{12}$ for $|\zeta|\le a$. By Cauchy's estimate, for all integers $0\le k\le a^2$,
+\[
+|\xi_k^{(w_j)}|\le\sqrt{k!}\,a^{-k}e^{-D/12}\le e^{-D/12} .
+\]
+
+\emph{Step 3: probability.} Let $w_1,\dots,w_n$ be fixed. By \eqref{e:cov} the absolute off-diagonal row sums of the covariance matrix of the $m\ge na^2$ variables $\xi_k^{(w_j)}$, $j\le n$, $k\le a^2$, are at most $2(a^2+1)5^{a^2}\sum_{i\ge1}e^{-100a^2i^2}\le\frac12$. So their joint density is at most $(2/\pi)^m$, and the last inequalities hold with a probability of at most $(2e^{-D/6})^{na^2}\le e^{-nDa^2/7}=e^{-nD^2/2800}$. There are at most $(CR^2)^n$ choices of the points $w_j$. If $C_0$ is large, then $\log(CR^2)\le D^2/5600$. As $n\ge L/(40a)=L/(2\sqrt D)$, the sum over all choices is at most $e^{-nD^2/5600}\le e^{-cLD^{3/2}}$.
+
+\emph{Step 4: the exceptional event.} By \eqref{e:large} the probability that $U>\frac D{200}$ somewhere in $D(0,2R)$ is at most $CR^2\exp(-ce^{D/100})$. If $C_0$ is large, then $e^{D/100}\ge R^{10}$, while $LD^{3/2}\le16R^4$. So this probability is at most $C\exp(-LD^{3/2})$.
+\end{proof}
+
+\subsection{Proof of the upper bound in Theorem~\ref{t:far}}
+Let $\cF$ be the event $|B_z\setminus D(a_z,R)|\ge e^{-T}$, and let $C_0\ge3$ be the constant of Lemma~\ref{l:deep}. We may assume that $R$ is large.
+
+\emph{Case 1: $T>R^2/(16C_0\log R)$.} On $\cF$ we have $\diam B_z>R$. By the first line of \eqref{e:nsv} $\PP(\cF)\le C\exp(-cR(\log R)^{3/2})$, and $R^4T^{-3/2}\le(16C_0)^{3/2}R(\log R)^{3/2}$.
+
+\emph{Case 2: $1\le T\le R^2/(16C_0\log R)$.} Let $D=R^2/(16T)$. So $D\ge C_0\log R$ and $\sqrt D\le\frac R4$. We claim: \emph{if $\cF$ occurs and $U\le D$ on $B_z$, then there is a compact connected set $K\subset\{|w-a_z|\le\frac R2\}$ with $\diam K\ge\frac R2$ and $U\le-D$ on $K$.}
+
+Let $W=B_z\setminus D(a_z,R)$ and $t_0=\frac12(T+\log2\pi)\le\frac32T$. By Lemma~\ref{l:liouville}(iii) the set of the points of $W$ that need more than the time $t_0$ to reach $a_z$ has an area of at most $\pi e^{-2t_0}=\frac12e^{-T}<|W|$. So there is a point $w\in W$ whose gradient curve $Z$, $Z(0)=w$, reaches $a_z$ in a time $\le\frac32T$. Let $t_1$ be the first time with $|Z(t_1)-a_z|=\frac R2$. The part of the curve up to this time has at least the length $\frac R2$. By the Cauchy--Schwarz inequality
+\[
+U(w)-U(Z(t_1))=\int_0^{t_1}|\nabla U(Z)|^2\dd t\ge\frac{(R/2)^2}{\frac32T}=\frac{R^2}{6T}>2D .
+\]
+As $U(w)\le D$, we get $U<-D$ on the rest of the curve. The rest of the curve together with $a_z$ is a compact connected set $K_0$, which contains $a_z$ and a point of the circle $|w-a_z|=\frac R2$. Let $K$ be the component of $K_0\cap\{|w-a_z|\le\frac R2\}$ that contains $a_z$. Either $K=K_0$, or $K$ meets the circle by the boundary bumping theorem. This proves the claim.
+
+So $\cF$ is contained in the union of three events. (1) $\diam B_z>R^4$. By \eqref{e:nsv} this has a probability of at most $Ce^{-cR^4}$. (2) $U>D$ somewhere in $D(z,R^4)$. By \eqref{e:large} this has a probability of at most $CR^8\exp(-ce^{2D})\le Ce^{-cR^4}$, because $e^{2D}\ge R^{2C_0}\ge R^6$. (3) For some $w\in z+\frac R2\Z[i]$ with $|w-z|\le2R^4$ there is a compact connected set in $D(w,R)$ of diameter $\ge\frac R2$ on which $U\le-D$. (If $\diam B_z\le R^4$, choose $w$ with $|w-a_z|<\frac R2$.) By the invariance under translations and Lemma~\ref{l:deep} with $L=\frac R2$ this has a probability of at most
+\[
+CR^6\exp\big(-cRD^{3/2}\big)=CR^6\exp\big(-c'R^4T^{-3/2}\big).
+\]
+As $R(\log R)^{3/2}\le R^4T^{-3/2}\le R^4$, the bound follows. \qed
+
+\subsection{Proof of the lower bound in Theorem~\ref{t:far}}
+The probability does not depend on $z$. So it is enough to find one point $x_1$ and an event of the right probability on which $|B_{x_1}\setminus D(a_{x_1},R)|\ge e^{-T}$. We use one crest, along which $U$ falls with the slope $s=8R/T$ in the direction of the positive real axis, and with a zero near its lower end.
+
+\emph{Parameters.} Let
+\begin{gather*}
+s=\frac{8R}T,\qquad\kappa=\frac{\min(1,s)}{70(1+s)},\qquad\rho=2+\Big(4+2\log\frac1\kappa\Big)^{1/2},\\
+x_0=s+\rho,\qquad x_1=x_0+2R+2s+4,\qquad b=x_1-s+\rho .
+\end{gather*}
+Let $\cQ=\{x_0-2<x<x_1+2,\ |y|<2\}$ and $\cQ'=\{z\in\cQ:\dist(z,\partial\cQ)\ge\frac12\}$. Since $1\le T\le R^2/\log R$, we have $8R^{-1}\log R\le s\le8R$. So $\log\frac1\kappa\le C\log2R$, $\rho,x_1,b\le CR$ and $\log2R\le CR^2/T$.
+
+\emph{The function.} Let
+\[
+G(z)=\frac1{\sqrt{2\pi}}\int_0^be^{(z-s)t-t^2/2}\dd t,\qquad F(z)=\frac{z-x_1}{x_1}G(z).
+\]
+For real $t$ we have $|e^{zt-t^2/2}|e^{-|z|^2/2}=e^{-|z-t|^2/2}$, and $|z-x_1|\le x_1(1+|z-t|)$ for $0\le t\le b$. So $\br F(z)\le C\int_0^be^{-|z-t|^2/4}\dd t$ and $\nn F^2\le C(b+1)\le CR$. Moreover $G(z)=e^{(z-s)^2/2}J(z)$ with $J(z)=\int_0^b\phi_1(t-z+s)\dd t$. For $z\in\cQ$ the real part of $z-s$ belongs to $(\rho-2,b-\rho+2)$. So \eqref{e:Phi} gives
+\[
+|J-1|\le e^{2-(\rho-2)^2/2}=\kappa,\qquad|J'|\le\kappa\qquad\text{on }\cQ .
+\]
+As $\frac12\re(z-s)^2-\frac12|z|^2=-sx+\frac12s^2-y^2$,
+\begin{equation}\label{e:crest}
+U_G=-sx+\tfrac12s^2-y^2+\log|J|\qquad\text{on }\cQ .
+\end{equation}
+In particular $\br G/x_1\ge e^{-D_1}$ on $\ov\cQ$ with $D_1=s(x_1+2)+4+\log2x_1\le CR^2/T$.
+
+\emph{Perturbation.} Let $\eps=\kappa e^{-D_1}$, and let $f$ be an entire function with $\br{f-F}\le\eps$ on $\ov\cQ$. Then $x_1f/G=z-x_1+g_1$ on $\ov\cQ$ with $|g_1|\le\kappa$. By Rouch\'e's theorem $f$ has exactly one zero $a$ in $\ov\cQ$; it is simple, and $|a-x_1|\le\kappa$. The function $k(z)=(z-x_1+g_1(z))/(z-a)$ is analytic in $\cQ$. On $\partial\cQ$ we have $|k-1|\le2\kappa/(2-\kappa)\le1.1\kappa$, hence also in $\cQ$, and $|k'|\le2.2\kappa$ in $\cQ'$. So $|k'/k|\le3\kappa$ and $|J'/J|\le1.1\kappa$ in $\cQ'$. Let $U=U_f$, $z=a+X+iY$ and $\varrho=|z-a|$. We have $f=Gk(z-a)/x_1$. As $|\im a|\le\kappa$, \eqref{e:crest} shows that \eqref{e:flow} has in $\cQ'$ the form
+\begin{equation}\label{e:XY}
+\dot X=s-\frac X{\varrho^2}+e_1,\qquad\dot Y=2Y-\frac Y{\varrho^2}+e_2,\qquad|(e_1,e_2)|\le(3+1.1+2)\kappa\le\tfrac1{10}\min(1,s).
+\end{equation}
+
+\emph{A disc in the basin.} Let $r_0=\frac1{4(1+s)}$. For $0<\varrho\le r_0$ \eqref{e:XY} gives $\dot\varrho\le-\frac1\varrho+s+2\varrho+\frac1{10}\le-\frac1\varrho+s+1\le-\frac3{4\varrho}$. So $D(a,r_0)\subset B(a)$. As $|x_1-a|\le\kappa<r_0$, we have $B_{x_1}=B(a)$.
+
+\emph{Ascending curves.} Let $d=\frac12r_0$ and let $\sigma$ be the segment $\{X=-d,|Y|\le d\}$ in $D(a,r_0)$. By \eqref{e:XY}
+\begin{equation}\label{e:flux}
+\int_\sigma\dot X\dd Y\ge\int_{-d}^d\frac d{d^2+Y^2}\dd Y=\frac\pi2 .
+\end{equation}
+Let $Z(t)$, $t\ge0$, be the ascending curve that starts at a point of $\sigma$, so $\dot Z=\nabla U(Z)$ and $X$, $Y$ satisfy \eqref{e:XY} with the opposite signs. As long as it stays in $\cQ'$ and $X<0$,
+\[
+\frac{\mathrm d|X|}{\mathrm dt}\ge0.9s,\qquad\frac{\mathrm d|X|}{\mathrm dt}\le1.1s+\frac1{|X|}.
+\]
+Moreover $|Y|\le1$, because for $|Y|=1$ we have $\varrho\ge1$ and $\frac{\mathrm d}{\mathrm dt}|Y|\le-2+1+\frac1{10}<0$. It follows that $0.9st\le|X(t)|\le1.1st+d+\sqrt{2t}$; for the second inequality note that $\eta=|X|-1.1st$ satisfies $\dot\eta\le\frac1\eta$ where $\eta>0$. Let $t_1=\frac R{0.9s}=\frac T{7.2}$ and $t_2=t_1+1$. As $\sqrt{2t_1}\le0.53\sqrt T\le0.64R$, we get for $t\le t_2$
+\[
+|X|\le1.1\Big(\frac R{0.9}+s\Big)+\frac18+0.64R+\sqrt2\le2R+2s+2 .
+\]
+So the curve stays in $\cQ'$ for $0\le t\le t_2$, and for $t_1\le t\le t_2$ its distance from $a$ is at least $R$.
+
+\emph{The area.} Let $\Sigma$ be the set of all points $Z(t)$, $t_1\le t\le t_2$, of these curves. Then $\Sigma\subset B(a)\setminus D(a,R)$. The curves are determined by the value $Y_0$ of $Y$ at $t=0$. The map $(t,Y_0)\mapsto Z(t)$ is injective, because $X$ is strictly monotone along the curves. By Lemma~\ref{l:liouville}(i) its Jacobian determinant has the absolute value $e^{-2t}$ times the value of $\dot X$ in \eqref{e:XY} at the point of $\sigma$. So by \eqref{e:flux}
+\[
+|\Sigma|=\int_{t_1}^{t_2}e^{-2t}\dd t\int_\sigma\dot X\dd Y\ge\frac\pi4(1-e^{-2})e^{-T/3.6}\ge0.67e^{-T/3.6}\ge e^{-T} .
+\]
+
+\emph{The probability.} We have $\log\frac1\eps=D_1+\log\frac1\kappa\le CR^2/T$. Let $\varrho_1^2=1+\log\frac1\eps$, so $\varrho_1\le C(R^2/T)^{1/2}\le CR$. The rectangle $\ov\cQ$ is covered by $CR/\varrho_1$ discs of radius $\varrho_1$. By Lemma~\ref{l:close} the probability that $\br{f-F}\le\eps$ on $\ov\cQ$ is at least
+\[
+\exp\Big(-CR-C\frac R{\varrho_1}\varrho_1^4\Big)\ge\exp\big(-CR^4T^{-3/2}\big),
+\]
+because $R\le CR(\log R)^{3/2}\le CR^4T^{-3/2}$. \qed
+
+\begin{remark}\label{r:nsv}
+(1) For $T\ge R^2/\log R$ the event in Theorem~\ref{t:far} contains the event for $R^2/\log R$, and it implies $\diam B_z>R$. So by Theorem~\ref{t:far} and \eqref{e:nsv} the two bounds of Theorem~\ref{t:far} hold for all $R\ge2$ and $T\ge1$, if we replace $R^4T^{-3/2}$ by $R^4T^{-3/2}+R(\log R)^{3/2}$.
+
+(2) \emph{The second line of \eqref{e:nsv}.} If $y\in B_0$, then $B_y=B_0$ and $a_y=a_0$. By the invariance under translations
+\[
+\EE|B_0\setminus D(a_0,R)|=\int_\C\PP\{0\in B_y,|y-a_y|>R\}\dd A(y)=\int_\C\PP\{-y\in B_0,|a_0|>R\}\dd A(y)=\pi\,\PP\{|a_0|>R\} .
+\]
+Let $\Pi=\PP\{|B_0\setminus D(a_0,R)|\ge e^{-T}\}$ with $T=R^{8/5}$. Then $\pi^{-1}e^{-T}\Pi\le\PP\{|a_0|>R\}\le\pi^{-1}e^{-T}+\Pi$, and for large $R$ Theorem~\ref{t:far} gives both bounds in the second line of \eqref{e:nsv}.
+\end{remark}
+
+\subsection{Proof of Theorem~\ref{t:X}}
+Let $Q_m=m+[0,1)^2$. Given $f$, the events $\{u_m\in B_z\}$ are independent and have the probabilities $|B_z\cap Q_m|$.
+
+\emph{Upper bound.} We may assume that $N$ is large. Let $R=\frac14\sqrt N$, $T=N^{2/5}$ and $n=\lceil\frac N2\rceil$. Then $1\le T\le R^2/\log R$ and $R^4T^{-3/2}=\frac1{256}N^{7/5}$. A disc of radius $R$ meets at most $\pi(R+\sqrt2)^2\le\frac N2$ of the squares $Q_m$. So $X_z\ge N$ implies that at least $n$ of the points $u_m$ belong to $W=B_z\setminus D(a_z,R)$. Given $f$, the probability of this is at most
+\[
+\sum_{m_1<\dots<m_n}\prod_{i=1}^n|W\cap Q_{m_i}|\le\frac1{n!}\Big(\sum_m|W\cap Q_m|\Big)^n\le|W|^n ,
+\]
+where the first sum is over all sets of $n$ indices. If $|W|<e^{-T}$, this is at most $e^{-nT}\le e^{-N^{7/5}/2}$. The probability of $|W|\ge e^{-T}$ is at most $C\exp(-cN^{7/5})$ by Theorem~\ref{t:far}.
+
+\emph{Lower bound.} Let $z=0$ and $2^{n-1}\le N\le2^n-1=:N'$, so $N'<2N$. By Theorem~\ref{t:det}, applied to $N'$, and Lemma~\ref{l:close} the following event has a probability of at least $\exp(-CN^{7/5})$: there is a zero $a$ with $B_0=B(a)$, and there are points $P_1,\dots,P_{N'}$ with mutual distances $\ge8$ and $|B_0\cap D(P_k,2)|\ge\exp(-CN^{2/5})$. The disc $D(P_k,2)$ meets at most $36$ squares $Q_m$. So there is an index $m_k$ with $|B_0\cap Q_{m_k}|\ge\frac1{36}\exp(-CN^{2/5})$. The indices $m_k$ are different, because the discs have distances $\ge4$ and the squares have the diameter $\sqrt2$. So on this event
+\[
+\PP\{X_0\ge N\mid f\}\ge\prod_{k=1}^N|B_0\cap Q_{m_k}|\ge\Big(\frac1{36}e^{-CN^{2/5}}\Big)^N\ge\exp(-C'N^{7/5}).
+\]
+For other points $z$ we translate $f$; then the squares $Q_m$ are translated, too, and the proof does not depend on their position. \qed
+
+\fi
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{CPPR10b}
+
+\bibitem[Abr22]{Abr22}
+L.~D. Abreu, \emph{Local maxima of white noise spectrograms and Gaussian entire functions}, J. Fourier Anal. Appl. \textbf{28} (2022), no.~6, Paper No.~88.
+
+\bibitem[AW09]{AW09}
+J.-M. Aza\"is and M. Wschebor, \emph{Level sets and extrema of random processes and fields}, Hoboken, NJ, 2009.
+
+\iffar
+\bibitem[CPPR10a]{CPPR10a}
+S. Chatterjee, R. Peled, Y. Peres and D. Romik, \emph{Gravitational allocation to Poisson points}, Ann. of Math. (2) \textbf{172} (2010), no.~1, 617--671, arXiv:math/0611886.
+
+\bibitem[CPPR10b]{CPPR10b}
+S. Chatterjee, R. Peled, Y. Peres and D. Romik, \emph{Phase transitions in gravitational allocation}, Geom. Funct. Anal. \textbf{20} (2010), no.~4, 870--917, arXiv:0903.4647.
+\else
+\bibitem[CPPR10]{CPPR10a}
+S. Chatterjee, R. Peled, Y. Peres and D. Romik, \emph{Gravitational allocation to Poisson points}, Ann. of Math. (2) \textbf{172} (2010), no.~1, 617--671, arXiv:math/0611886.
+\fi
+
+\bibitem[DSZ04]{DSZ04}
+M.~R. Douglas, B. Shiffman and S. Zelditch, \emph{Critical points and supersymmetric vacua. I}, Comm. Math. Phys. \textbf{252} (2004), 325--358, arXiv:math/0402326.
+
+\bibitem[GS24]{GS24}
+L. Gass and M. Stecconi, \emph{The number of critical points of a Gaussian field: finiteness of moments}, Probab. Theory Related Fields \textbf{190} (2024), no.~3--4, 1167--1197, arXiv:2305.17586.
+
+\bibitem[HOR25]{HOR25}
+A. Haimi, L. Odelius and J.~L. Romero, \emph{Local repulsion between zeros and critical points of the Gaussian entire function}, preprint, 2025, arXiv:2510.06821.
+
+\bibitem[Iva1]{GB}
+Curated by Paata Ivanisvili, \emph{Neighbouring basins of the gradient flow of the Gaussian entire function potential}, companion paper, version~1.1, 2026.
+
+\bibitem[Iva2]{BT}
+Curated by Paata Ivanisvili, \emph{Tails of the number of neighbouring basins for the gradient flow of the Gaussian entire function potential}, companion paper, version~1.1, 2026.
+
+\bibitem[Iva3]{GC}
+Curated by Paata Ivanisvili, \emph{The length of the gradient curve to the sink for the Gaussian entire function: exact order of the tail}, companion paper, 2026.
+
+\bibitem[Koo88]{Koo88}
+P. Koosis, \emph{The logarithmic integral. I}, Cambridge Stud. Adv. Math., vol.~12, Cambridge, 1988.
+
+\bibitem[Kul97]{Kul97}
+W. Kulpa, \emph{The Poincar\'e--Miranda theorem}, Amer. Math. Monthly \textbf{104} (1997), no.~6, 545--550.
+
+\iffar
+\bibitem[Nad92]{Nad92}
+S.~B. Nadler, Jr., \emph{Continuum theory. An introduction}, Monogr. Textbooks Pure Appl. Math., vol.~158, New York, 1992.
+\fi
+
+\bibitem[NSV07]{NSV07}
+F. Nazarov, M. Sodin and A. Volberg, \emph{Transportation to random zeroes by the gradient flow}, Geom. Funct. Anal. \textbf{17} (2007), no.~3, 887--935, arXiv:math/0510654.
+
+\bibitem[PdM82]{PdM82}
+J. Palis, Jr. and W. de Melo, \emph{Geometric theory of dynamical systems. An introduction}, New York, 1982.
+
+\iffar
+\bibitem[Ran95]{Ran95}
+T. Ransford, \emph{Potential theory in the complex plane}, London Math. Soc. Stud. Texts, vol.~28, Cambridge, 1995.
+\fi
+
+\bibitem[Sid67]{Sid67}
+Z. \v Sid\'ak, \emph{Rectangular confidence regions for the means of multivariate normal distributions}, J. Amer. Statist. Assoc. \textbf{62} (1967), 626--633.
+
+\end{thebibliography}
+
+\end{document}

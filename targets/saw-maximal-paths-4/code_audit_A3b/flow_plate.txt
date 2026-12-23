@@ -1,0 +1,9 @@
+a=16 h=4 p=0.36: F/a^2 mean 0.013 min 0.004 max 0.031;  |F-F'|/a^2 mean 0.0092 max 0.0234
+a=16 h=4 p=0.45: F/a^2 mean 0.058 min 0.016 max 0.082;  |F-F'|/a^2 mean 0.0142 max 0.0352
+a=16 h=4 p=0.60: F/a^2 mean 0.191 min 0.152 max 0.262;  |F-F'|/a^2 mean 0.0215 max 0.0469
+a=28 h=5 p=0.36: F/a^2 mean 0.012 min 0.004 max 0.019;  |F-F'|/a^2 mean 0.0041 max 0.0089
+a=28 h=5 p=0.45: F/a^2 mean 0.061 min 0.038 max 0.078;  |F-F'|/a^2 mean 0.0082 max 0.0242
+a=28 h=5 p=0.60: F/a^2 mean 0.194 min 0.171 max 0.216;  |F-F'|/a^2 mean 0.0090 max 0.0191
+a=44 h=6 p=0.36: F/a^2 mean 0.013 min 0.009 max 0.017;  |F-F'|/a^2 mean 0.0017 max 0.0041
+a=44 h=6 p=0.45: F/a^2 mean 0.060 min 0.052 max 0.068;  |F-F'|/a^2 mean 0.0026 max 0.0052
+a=44 h=6 p=0.60: F/a^2 mean 0.197 min 0.182 max 0.212;  |F-F'|/a^2 mean 0.0056 max 0.0145

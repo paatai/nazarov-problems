@@ -185,3 +185,27 @@ Merged the required fixes of `AUDIT_paper_1_v2.md` (F1–F4) and `AUDIT_paper_2_
 - §1.6 verification paragraph: 'Section sec:fixed has not yet been audited in its written form' → 'Section sec:fixed then passed two independent audits of the written text' (to be confirmed in the confirmation round).
 No other change. Clean build, 26 pp.
 
+## Version 2.1 (01:01 PT, 22 December 2026): one remark after Theorem 1.9 (Bourgain's theorem with polynomial failure probability); the paper stays FINAL
+
+Reason: message of the coordinator of 22 December 2026, item 3; `catalog/recheck/sheet_update_geometry.md`, sheet N233.
+
+1. Section 1, remark after Theorem 1.9. Inserted: "A recent unrefereed preprint of Burstein, Iosevich and Krause \cite[Corollary~1.2]{BIK} contains a stronger form of Bourgain's theorem: for every $B>0$ a uniformly random subset of $[n]$ with $\lceil n^{2/q}\rceil$ elements has a $\Lambda_q$-constant at most $C_{q,B}$ with probability at least $1-n^{-B}$. As $p<2/q$, the set $A_n$ can be realized as a random subset of such a set, so $\Lambda_q(A_n)\le C_{q,B}$ with at least the same probability."
+2. Bibliography, new entry [BIK]. Old: "\bibitem[Bo]{Bo}" New: "\bibitem[BIK]{BIK}
+W.~Burstein, A.~Iosevich and B.~Krause, \emph{Bourgain's $\Lambda(p)$ selection theorem: a greedy proof with polynomial failure bounds}, preprint, arXiv:2609.12566 (2026).
+
+\bibitem[Bo]{Bo}"
+3. Acknowledgments. Old: "This work was done with ..." New: "The proofs in this paper were generated using Grok Bot using Grok Build."
+4. Version line "Version 2.1, 22 December 2026" on the first page.
+
+No theorem, proof or number changed.
+
+md5: `main.tex` 65f1483906fec255dc90bc58a9fd45d9, `main.pdf` d029bdafa41d7e8cb6e550ecf1c9ab17. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## 22 December 2026, 22:48 PT: outdated status sentences corrected; the paper stays FINAL
+
+1. Section 1.1, paragraph before "Results". Old: "that question is open as well, see \cite{ZU}." New: "that question is open as well for sets of measure at most $\frac12$, see \cite{ZU}; for sets of larger measure the answer is positive \cite[Theorem~1]{ZU2}."
+2. Bibliography, new entry. New: "\bibitem[ZU2]{ZU2} Curated by Paata Ivanisvili, \emph{Zygmund's inequality for unions of spectra: large sets, and sums with few digits}, preprint, 2026."
+
+No theorem, proof or number of a statement changed. Question 1.1 of the paper stays open. The new sentences were not read by the paper auditors.
+
+md5: `main.tex` f7a2a98ea5573e10be08ab585c856fc3 (before: 65f1483906fec255dc90bc58a9fd45d9), `main.pdf` b5e41775d4a7cc35cd47646da4404cc2 (before: d029bdafa41d7e8cb6e550ecf1c9ab17), 26 pages. Build: four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes. The texts of the old and the new PDF were compared word by word.

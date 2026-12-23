@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+Claims (N010): a positive operator measure mu on the disc embeds H^2(H), dim H <= infinity, iff mu(D(z)) <= (1-|z|^2)^3 Psi'(z)^*Psi'(z) for all z with a bounded analytic operator function Psi; equivalently, iff there is a bounded self-adjoint phi with dd-bar phi >= (d phi)^*(d phi) + c (1-|z|^2)^{-3} mu(D(z)); equivalently, iff the averaged measure embeds all H-valued conformal martingales. Dimension-free constants; constant 1 for discrete measures; an explicit phi from a reproducing kernel.
+Time: Mon Dec 21 11:08:20 PM PST 2026
+md5 of constructor_A.md: 8da7e5c0531c3a303646bd1e542c3894
+md5 of blind_statements_A.md: a7e5daba0a9d566fd17a64deab86a880

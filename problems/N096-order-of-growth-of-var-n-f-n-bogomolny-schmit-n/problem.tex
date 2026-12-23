@@ -34,9 +34,14 @@
 \textbf{61} (2020), no.~12, 123302; arXiv:2006.07730, DOI~10.1063/5.0018588; \S1 Introduction (p.~1 of the arXiv v1
 PDF).\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial: $\operatorname{Var}N(f_n)\le
-C_\gamma n^{10/3+\gamma}$ for every $\gamma>0$ (earlier $Cn^{7/2}$; both improve $n^{4-2/15}$); two papers, each final (passed two
-independent paper audits) --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial:
+$c\,n\le\operatorname{Var}N(f_n)\le C\,n^{5/2}$ for all large $n$, with absolute constants $c>0$ and $C$
+(before: $n^\sigma$ with a small unquantified $\sigma>0$, and $n^{4-2/15}$). For the components of diameter at most $\rho/n$, with a fixed
+$\rho>2j$ ($j=2.404\ldots$ the first zero of $J_0$), the variance of their number lies between $c_\rho n^2$ and $C_\rho n^2\log n$. For every regular ensemble
+$(f_L)$ of \cite{NS20} with decay exponent $\gamma$, $\operatorname{Var}N(f_L)$ is at least $cL^{2\gamma}$ if $\gamma<1$, $cL^2/\log L$ if $\gamma=1$, and $cL^2$ if
+$\gamma>1$ (before: $L^\sigma$ with an unquantified $\sigma>0$). For random spherical harmonics of degree $n$ on $\mathbb S^m$ the variance lies between $c\,n^{m-1}$ and $C\,n^{m+1}$. Two papers on
+earlier upper bounds ($n^{7/2}$ and $n^{10/3+\gamma}$), each final (passed two independent paper audits). Two papers with the proofs of the lower bounds for all components and of the upper bound $C\,n^{5/2}$ are final, too (two independent paper audits each). Also a sufficient condition for a lower bound $n^{2-4\varepsilon}$ (conditional
+remark; whether the condition holds is open) --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -85,10 +90,9 @@ No improvement in the 14 works citing \cite{NS20} or in those citing \cite{NS09}
 exponent $\varepsilon^{15.625}$ \cite{Pri26} does not help.
 \item \emph{Euclidean analogue of (a)}: for the random plane wave in a box of size $R$, $\operatorname{Var}\le cR^{7/2}$
 (Beliaev--McAuley--Muirhead \cite{BMM25}), improving Priya's $cR^{4-1/8}$. No extension to $\mathbb S^2$ was found; the
-sources mention spherical harmonics only in passing. The catalog suggests (not a result) that transplanting this bound to
-$\mathbb S^2(n)$ with Hilb's estimate $|P_n(\cos\theta)|\lesssim(n\theta)^{-1/2}$ should give $n^{7/2}$.
-\item \emph{Analogue of (b)}: $\operatorname{Var}\ge cR^3$ is known only at nonzero levels \cite{BMM22}; at level $0$ only
-the unquantified $\sigma$ of \cite{NS20} is available.
+sources mention spherical harmonics only in passing. (A better bound on $\mathbb S^2$ is proved in \emph{Our progress} below.)
+\item \emph{Analogue of (b)}: $\operatorname{Var}\ge cR^3$ is known only at nonzero levels \cite{BMM22}; at level $0$ the
+literature has only the unquantified $\sigma$ of \cite{NS20} (searches of Dec.~21--22, 2026; for our lower bound see \emph{Our progress} below).
 \item \emph{Most recent confirmation of openness}: McAuley, arXiv:2601.04002 (Jan.~2026) \cite{McA26}, on long-range
 fields: ``precise asymptotics have not been established, but lower and upper bounds are known''. Beliaev--McAuley--Muirhead
 (2025) \cite{BMM25}: ``one might expect that for the monochromatic random wave the variance has super-volume scaling
@@ -97,29 +101,232 @@ whether a CLT holds in this case.''
 \end{itemize}
 
 \section{Our progress}
-verified (passed hostile audit and blind reconstruction) --- partial result (upper bound).
+verified (passed hostile audit and blind reconstruction) --- partial results: a lower and an upper bound for $\operatorname{Var}N(f_n)$, the
+variance of the number of small components, and a lower bound for every regular ensemble.
 
 \begin{quote}
-\textbf{Theorem.} For every $\gamma>0$ there is $C_\gamma<\infty$ such that the number $N(f_n)$ of nodal domains of the random
-spherical harmonic of degree $n$ satisfies $\operatorname{Var}N(f_n)\le C_\gamma n^{10/3+\gamma}$ for all $n\ge1$; that is, goal (a)
-holds with every $\sigma<\frac23$. This improves our earlier bound $\operatorname{Var}N(f_n)\le Cn^{7/2}$ (with a non-effective
-constant $C$), which in turn improved the bound $n^{4-2/15}$ of Nazarov--Sodin.
-
-\noindent\emph{Open:} the conjectured order $n^{2+o(1)}$ (and $\operatorname{Var}N(f_n)\sim bn^2$), which is far below these upper
-bounds, and any quantitative lower bound (goal (b)).
+\textbf{Theorem 1 (lower bound).} There are $c>0$ and $n_0$ such that $\operatorname{Var}N(f_n)\ge c\,n$ for all $n\ge n_0$. The same holds
+for the number of nodal domains. So for the spherical harmonics goal (b) holds with $\sigma=1$. (For regular ensembles see
+Theorem~4. No values of $c$ and $n_0$ are given.)
 \end{quote}
-Mechanism: the bound $n^{10/3+\gamma}$ follows from our exponential concentration estimate for $N(f_n)/n^2$ around its median with rate
+\emph{Idea of the proof of Theorem 1.} In law, $f_n=\alpha u+\delta v$ with independent copies $u,v$ of $f_n$, $\alpha^2+\delta^2=1$ and
+$\delta=c_1/n$. Condition on $u$. Consider the saddles $p$ of $u$ with $\frac\delta2\le\alpha|u(p)|\le\delta$ at which one of the two ways to
+resolve the crossing cuts off a small loop. By a local construction and the Kac--Rice formula their number $k$ has a mean of at least
+$c\,\delta n^2$. Whether the loop at $p$ is cut off is decided by the sign of the critical value of $\alpha u+\delta v$ near $p$, which is
+$\alpha u(p)+\delta v(p)$ up to a negligible error, and this enters $N(f_n)$ additively. Replace $v$ by a second Gaussian function $v'$, a linear
+image of $v$ that depends on $u$: the standard deviations of the values $v(p)$ at these saddles change by the relative amount $\pm\tau$ to first
+order, $\tau=(\delta n^2)^{-1/2}$, with the signs for which every loop becomes more likely. The linear map differs from the identity by an operator
+of Hilbert--Schmidt norm at most $\tau\sqrt{3k}$, whatever the correlations of the values $v(p)$ are. So the $\chi^2$-distance of the two laws is
+bounded as long as $k\le K\delta n^2$ with a constant $K$. The correlations $\E v(p)v(q)=P_n(\langle p,q\rangle)$ are small on average: the sum of their squares over
+the pairs of these saddles has the mean $O(\delta^2n^3)$. Therefore the standard deviations change as prescribed up to errors with a small sum, and
+the mean number of the closed loops grows by at least $c\,\tau\,\delta n^2=c\sqrt{c_1n}$. All other changes of the topology along the straight path from
+$\alpha u+\delta v$ to $\alpha u+\delta v'$ are counted with the Kac--Rice formula; their mean number is at most $C\delta n^{3/2}=Cc_1\sqrt n$, which
+is smaller than the gain if $c_1$ is small. By the Chapman--Robbins inequality \cite{CR51} the conditional variance is at least a constant times the square of the
+change of the mean, that is, of order $c_1n$. Nothing about the large components is used. The method stops at the order $n$: if $\delta$ is much
+larger than $1/n$, the bound for the number of the other changes exceeds the gain.
+
+\smallskip\noindent\emph{A second, independent proof} replaces $v$ by $(1+\varepsilon B)v$, where $\varepsilon$ is of the order $(\delta n^2)^{-1/2}$ and $B$, $0\le B\le1$, is an operator on the
+space of spherical harmonics of degree $n$ that depends on $u$. It makes the values of $v$ more variable at those of the above saddles at which $u(p)>0$ and the loop is cut off if the
+critical value becomes negative; so more loops are cut off. That the variances grow enough follows from the smallness of the correlations on average, and a trace inequality shows that
+$B$ has little effect at all other nearly critical points of $u$.
+
+\smallskip\noindent\emph{Credit for Theorem 1.} The resampling, the role of the near-critical saddles, and the additive term at a saddle where a nodal
+line returns to itself are due to Nazarov and Sodin \cite{NS20}, who obtain $n^\sigma$ with an unquantified $\sigma>0$. Lower bounds for the
+fluctuations of a component count by comparison with a second law, and the count of the changes of the topology along a straight path by the
+Kac--Rice formula, are due to Beliaev, McAuley and Muirhead \cite[\S2.3 and \S4]{BMM22}; they use a lemma of Chatterjee \cite{Cha19} with the total
+variation distance, and for the random plane wave they obtain bounds at levels $\ell\ne0$. New as far as we can tell: the order $n$; the local construction, by which a
+positive proportion of the near-critical saddles has such a loop of bounded size (in units of $1/n$), whatever happens at the other saddles (in \cite{NS20} there is a
+combinatorial argument for independent signs); and the second law, which depends on $u$ and needs no independence or separation of the saddles.
+
+\begin{quote}
+\textbf{Theorem 2 (small components).} Let $j=2.404\ldots$ be the first positive zero of $J_0$, let $\rho>2j$, and let $N_\rho(f_n)$ be the number of
+components of $\{f_n=0\}$ of diameter at most $\rho/n$. There are $c,C>0$ and $n_0$, depending on $\rho$, such that
+\[
+c\,n^2\ \le\ \operatorname{Var}N_\rho(f_n)\ \le\ C\,n^2\log n\qquad(n\ge n_0).
+\]
+(For $\rho<2j$ and large $n$ there are no components of diameter at most $\rho/n$.)
+\end{quote}
+So the number of components of diameter $O(1/n)$ has a variance of the conjectured order $n^{2+o(1)}$. Nothing follows for $\operatorname{Var}N(f_n)$: the
+constants depend on $\rho$, and the number of the other components, which is at most $Cn^2/\rho$ (see also problem N091), is not controlled.
+
+\smallskip\noindent\emph{Idea of the proof of Theorem 2.} $N_\rho(f_n)$ is the integral over $x\in\mathbb S^2$ of a functional $\psi_x$ that is bounded by $Cn^2$ and depends
+only on $f_n$ in the disc of radius $C/n$ about $x$. A small perturbation of $f_n$ changes $\psi_x$ only with small probability. So, up to a relative
+error $e^{-cK}$ in $L^2$, $\psi_x$ depends only on the coefficients of $f_n$ at the harmonics $P_n^k(\cos\theta)\cos k\varphi$ and
+$P_n^k(\cos\theta)\sin k\varphi$ with $k\le K$, in polar coordinates about $x$. The correlation of these coefficients for $x$ with those for $y$ is at
+most $CK(nd)^{-1/2}$, where $d$ is the smaller one of the distances of $x$ from $y$ and from $-y$. Hence the covariance of the parts of order $q$ in the
+Wiener chaos expansions of $\psi_x$ and $\psi_y$ is at most $C_q\,n^4(nd)^{-q/2}$ in modulus.
+\begin{itemize}
+\item \emph{Upper bound.} The parts of order $1$, $2$, $3$ of $N_\rho(f_n)$ vanish: the odd ones because $N_\rho(-f_n)=N_\rho(f_n)$, the second one because
+$N_\rho$ is invariant under rotations and under multiplication of $f_n$ by constants. The part of order $4$ has a variance of at most $Cn^2\log n$, and the
+parts of all higher orders together have a variance of at most $Cn^2$. More precisely, $\operatorname{Var}N_\rho(f_n)=576\,b_\rho^2\,n^2\log n+O_\rho(n^2)$ with an
+explicit constant $b_\rho$, and $N_\rho(f_n)$ is asymptotically normal if $b_\rho\ne0$ (theorem on the sheet of problem N088). So the logarithm is needed exactly when $b_\rho\ne0$. This is
+proved for $\rho$ slightly larger than $2j$ (proposition on the sheet of problem N088); for other $\rho$ simulations give $b_\rho<0$.
+\item \emph{Lower bound.} Let $q\ge6$ be even. The part of order $q$ has a variance asymptotic to $v_qn^2$, where $v_q\ge0$ is computed from the random plane
+wave $g$, the centred Gaussian field on $\R^2$ with covariance $J_0(|x-y|)$. Let $\nu(T)$ be the mean number, per unit area, of components of diameter at
+most $\rho$ of the zero set of $g(y)+T\cos y_1$. If $v_q=0$, then the coefficient of $T^q$ in $\nu(T)$ vanishes. But $\nu$ extends to an entire
+function, it is bounded on $\R$, $\nu(0)>0$, and $\nu(T)\to0$ as $T\to\infty$, because the zero set of a slightly perturbed $\cos y_1$ consists of nearly
+straight lines and has no small components. So $\nu$ is not a polynomial, and $v_q>0$ for infinitely many $q$.
+\item \emph{A second proof of the lower bound.} Write $f_n$ as the sum of a main part and a small independent part. Consider the places where the number of
+small components near the place jumps when one linear functional of the small part crosses a threshold. Let $Z$ be the sum (integral) over these places of the fifth
+Hermite polynomial of this functional. Then $\operatorname{Var}Z\le Cn^2$, because the fifth powers of the correlations are integrable, and the covariance of
+$N_\rho(f_n)$ and $Z$ is at least $cn^2$ in modulus.
+\end{itemize}
+
+\smallskip\noindent\emph{Credit for Theorem 2.} The formula for the variance of the part of order $q$ by means of the spectral measure, and its use to prove positivity,
+are due to Gass \cite[Theorems~1.1 and~1.4]{Gas25}; he states them for functions of finitely many derivatives at a point and remarks that they extend to local
+functionals. That the parts of order $1$ and $2$ vanish is known \cite{GMPPS25}, and the upper bound follows the standard method for local functionals. For the nodal length and for the number of critical points the exact order
+$n^2\log n$ (lengths measured in units of $1/n$) is known \cite{Wig10,CW17}. Theorem 2 and the two arguments for the lower bound are new as far as we can tell.
+
+\begin{quote}
+\textbf{Theorem 3 (upper bound).} There is an absolute constant $C$ such that $\operatorname{Var}N(f_n)\le C\,n^{5/2}$ for all $n\ge1$; that is, goal (a) holds with
+$\sigma=\frac32$. The exponent can be lowered to $\frac52-c$ with an absolute constant $c>0$, which is not explicit: in the reduction below one can take $a=1-c$, by our bound for the number of
+nodal arcs (problem N091, item (2), whose proof works on the sphere as well).
+
+\textbf{Reduction to large components.} For $n\ge40$ and $1\le L\le n/40$ let $m_n(L)$ be the $L^2$ norm of the number of components of $\{f_n=0\}$ that are contained
+in a fixed disc of radius $4L/n$ and have a diameter between $\frac L{4n}$ and $\frac{4L}n$. Always $m_n(L)\le CL$. If $m_n(L)\le AL^a$ for all these $L$, with
+some $a\in[0,1]$ and $A\ge1$, then
+\[
+\operatorname{Var}N(f_n)\ \le\
+\begin{cases}
+C_aA^2\,n^{3/2+a}&\text{if }\frac12<a\le1,\\
+C\,A^2\,n^2(\log n)^3&\text{if }a=\frac12,\\
+C_aA^2\,n^2\log n&\text{if }0\le a<\frac12.
+\end{cases}
+\]
+So the upper half of the conjecture, $\operatorname{Var}N(f_n)\le n^{2+o(1)}$, would follow from $m_n(L)\le L^{1/2+o(1)}$, uniformly in $n$. In critical percolation the
+corresponding quantity is bounded.
+\end{quote}
+\emph{Idea of the proof of Theorem 3} (lengths in the unit $1/n$). Split the components by their diameter, about $L$ with $L=1,2,4,\dots$, and let $N_L$ be the number of those of
+size $L$. It is the integral over the sphere of a local functional $\psi_x^L$ of range $3L$, which depends, up to exponentially small errors, only on about $CL$ coefficients of $f_n$ in
+polar coordinates about $x$. A disc of radius $3L$ contains $O(L)$ components of size $L$, because the length of the nodal set in it is $O(L^2)$ (both in the mean square); so
+$\psi_x^L$ has the norm $O(1/L)$ in $L^2$. The parts of order $1$, $2$, $3$ of $N_L$ in the Wiener chaos expansion vanish by invariance, as in the proof of Theorem 2.
+\begin{itemize}
+\item \emph{Correlations.} Let $D$ be the distance of $y$ from $x$ or from $-x$, whichever is smaller. The correlations of the $CL$ coefficients at $x$ with those at $y$ form a matrix
+with norm $\kappa$, $\kappa^2\le\min(1,CL^2/D)$, in which the square sum of every row and column is at most $\min(1,CL/D)$. The functionals $\psi_x^L$ are invariant under rotations about $x$.
+Using this for one variable, and the norm $\kappa$ for two others, one finds that for every $q\ge4$ the parts of order $q$ of $\psi_x^L$ and $\psi_y^L$ have a correlation of at most
+$\min(1,CL^2/D)\min(1,CL/D)$. (If $L\le D\le L^2$, there are wave packets that meet both discs, but only in a proportion $L/D$ of all directions.)
+\item \emph{Summation.} Integration over $y$ gives $\operatorname{Var}N_L\le Cn^2L\bigl(1+\log\frac n{L^2}\bigr)$ for $L\le\sqrt n$ and $\operatorname{Var}N_L\le Cn^3/L$ for $L>\sqrt n$. Both
+bounds are of the order $n^{5/2}$ at $L=\sqrt n$, and the sum over $L$ is dominated by these $L$.
+\end{itemize}
+The bound for the correlations is sharp for general functionals of $CL$ coefficients. So a better exponent needs more information about the number of components of size $L$; this is the
+reduction.
+
+\smallskip\noindent\emph{Credit for Theorem 3.} That the parts of order $1$ and $2$ vanish is known \cite{GMPPS25}. The expansion of a component count in Wiener chaoses, with a leading term that
+cancels at the symmetric level, was used before by McAuley and Muirhead \cite{MM25} for the clusters of the Gaussian free field on $\Z^d$, $d\ge3$. The theorem, the
+reduction, the decomposition by size and the estimate of the correlations are new as far as we can tell.
+
+\smallskip\noindent\emph{Earlier bounds of this collection.} The bound $Cn^3$ follows from the same decomposition with the simpler estimate $\kappa^4$ for the correlations.
+The bound $C_\gamma n^{10/3+\gamma}$, $\gamma>0$, follows from our exponential concentration estimate for $N(f_n)/n^2$ around its median with rate
 $\varepsilon^{3+6/m}/\log^5(e/\varepsilon)$, $m\ge3$, and a prefactor independent of $\varepsilon$ (problem N087), since a rate
-$\varepsilon^p$ gives $\operatorname{Var}N(f_n)\lesssim n^{4-2/p}$. The earlier bound $n^{7/2}$ is a spherical adaptation of the method
+$\varepsilon^p$ gives $\operatorname{Var}N(f_n)\lesssim n^{4-2/p}$. The bound $Cn^{7/2}$ is a spherical adaptation of the method
 of Beliaev--McAuley--Muirhead (planar $R^{7/2}$): an exact variance identity along the Gaussian (Ornstein--Uhlenbeck) interpolation, a
 pivotal-jump bound, two-point Kac--Rice estimates and the decay of Legendre correlations. Monte Carlo simulations give
 $\operatorname{Var}N/n^2\approx0.12$--$0.13$ for $n\le160$ (numerical evidence only).
 
-Audit records: for the bound $n^{10/3+\gamma}$, \texttt{targets/nodal-concentration/AUDIT.md}; for the bound $n^{7/2}$,
-\texttt{targets/nodal-variance/AUDIT.md}. Papers: Curated by Paata Ivanisvili, \emph{Exponential concentration of the number of nodal domains of random
-spherical harmonics: from $\varepsilon^{15}$ to $\varepsilon^{3+\gamma}$} (\texttt{paper/nodal-concentration/main.pdf}, 19~pp.; paper final,
+\begin{quote}
+\textbf{Theorem 4 (regular ensembles).} Let $(f_L)$ be a regular Gaussian ensemble in the sense of \cite{NS20} (see the precise restatement
+above), with covariance kernel $K_L$ and decay exponent $\gamma>0$, and let $Q_L=\int_{\mathbb S^2(L)}K_L(x_0,y)^2\,dy$. There are $c>0$ and $L_0$ such
+that
+\[
+\operatorname{Var}N(f_L)\ge\frac{c\,L^2}{1+Q_L}\qquad(L\ge L_0).
+\]
+Consequently $\operatorname{Var}N(f_L)\ge cL^{2\gamma}$ if $\gamma<1$, $\ge cL^2/\log L$ if $\gamma=1$, and $\ge cL^2$ if $\gamma>1$. So goal (b) holds for
+every regular ensemble, with an explicit exponent. The same bound holds for ensembles with $f_L(-x)=\pm f_L(x)$ whose covariance satisfies the decay
+condition up to the antipodal symmetry, $|k_L(d)|\lesssim(1+\min(d,\pi L-d))^{-\gamma}$; for the spherical harmonics ($L=\sqrt{n(n+1)}$, $\gamma=\frac12$,
+$Q_L=4\pi L^2/(2n+1)$) it is Theorem~1 again. No values of $c$ and $L_0$ are given, and no upper bounds are claimed.
+\end{quote}
+The bound depends on the correlations only through $Q_L$. For the normalised sum of all spherical harmonics of degree between $aL$ and $L$,
+with independent standard Gaussian coefficients and a fixed $0\le a<1$, the decay exponent is $\gamma=1$ because of the antipodal point, but $Q_L$ is bounded, and
+the bound is $cL^2$. In this case the variance is in fact asymptotic to a positive constant times $L^2$, and $N(f_L)$ is asymptotically normal (sheet of problem N094, Theorem~3(c); for the lower bound see also item (7) there).
+Upper bounds for a regular ensemble follow from Theorem~1(a) on that sheet if the second derivatives of $f_L$ are non-degenerate in the sense of condition (H2) there: $\operatorname{Var}N(f_L)$ is at most $CL^{4-\gamma}$ if $\gamma<2$, $CL^2\log L$
+if $\gamma=2$, and $CL^2$ if $\gamma>2$; so for $\gamma>2$ the order is $L^2$.
+
+\smallskip\noindent\emph{Idea of the proof of Theorem 4.} The method is that of Theorem 1, now with $\delta=c_1/(1+Q_L)$ and $\tau=(\delta L^2)^{-1/2}$: in law
+$f_L=\alpha u+\delta v$, and the law of $v$ is changed at the saddles $p$ of $u$ with $\frac\delta2\le\alpha|u(p)|\le\delta$ at which a small loop can be cut off. The
+gain is at least $c\,(\delta L^2)^{1/2}$, and the mean number of all other changes of the topology is at most
+$C\delta(L^2Q_L)^{1/2}\le C\sqrt{c_1}\,(\delta L^2)^{1/2}$. Two points are different. First, that such saddles have a positive density is shown by
+compactness: every limit of $f_L$ in discs of fixed radius is an isotropic Gaussian field on $\R^2$ whose spectral measure charges circles with radii in
+a fixed compact subset of $(0,\infty)$, and one such circle is enough for the local construction. Second, $\delta$ need not tend to $0$ (it is of constant
+order if $\gamma>1$), so an error of order $\delta$ for each saddle would exceed the gain $c\tau$. Therefore the changes near these saddles are counted with
+the Kac--Rice formula with signs, in which every term has the factor $\tau$. The bound is of the order of (trace)$^2$/(Hilbert--Schmidt norm)$^2$ for the
+covariance operator; this ratio is at most the dimension of the space of functions in which $f_L$ lives. There is a second, independent proof, with the operator
+$B$ of the second proof of Theorem~1 and the same compactness argument.
+
+\smallskip\noindent\emph{Credit for Theorem 4.} The notion of a regular ensemble, the lower bound $L^\sigma$ with an unquantified $\sigma>0$, and the
+compactness argument for the local limits are due to Nazarov and Sodin \cite{NS20}; for the method see the credit for Theorem~1. New as far as we can
+tell: the explicit bound for all regular ensembles.
+
+\begin{quote}
+\textbf{Other dimensions and manifolds} (sheet of problem N094, Theorem~6). Let $f_n$ be a random spherical harmonic of degree $n$ on $\mathbb S^m$, $m\ge2$, with independent standard Gaussian coefficients in an orthonormal basis. There are
+$c,C>0$ and $n_0$, depending on $m$, with
+\[
+c\,n^{m-1}\ \le\ \operatorname{Var}N(f_n)\ \le\ C\,n^{m+1}\qquad(n\ge n_0).
+\]
+The same bounds, with $T$ in place of $n$, hold for the monochromatic random functions $\sum_{T-w_*\le\lambda_j\le T}\xi_j\varphi_j$ on every closed connected Riemannian manifold of dimension $m$. Here $-\Delta\varphi_j=\lambda_j^2\varphi_j$, the $\varphi_j$ are
+orthonormal, the $\xi_j$ are independent standard Gaussian variables, and $w_*$, $c$, $C$ and the lower bound for $T$ depend on the manifold.
+\end{quote}
+For $m=2$ the lower bound is Theorem~1, and the upper bound is weaker than Theorem~3. The lower bound is proved by the method of Theorem~1, without the rotation group and in every dimension. The upper bound comes from the variance formula of
+Beliaev, McAuley and Muirhead \cite{BMM25} and a Bessel inequality in the space of spherical harmonics: only pairs of critical points in the same cell of size $1/n$ have to be estimated. New as far as we can tell.
+
+\begin{quote}
+\textbf{Remark} (a sufficient condition for the lower half of the conjecture; conditional). Let $P_n$ be the
+Legendre polynomial, $e\in\mathbb S^2$, and for $s>0$ let $D_n(s)=\E N\bigl(f_n+sP_n(\langle\cdot,e\rangle)\bigr)-\E N(f_n)$. There is an absolute
+constant $C$ such that
+\[
+\operatorname{Var}N(f_n)\ \ge\ \frac{n^2\,D_n(s)^2}{C\,s^8e^{s^2}\log n}\qquad(n\ge2,\ s>0).
+\]
+So let $\varepsilon\in(0,\frac12)$: if for all large $n$ there is $s>0$ with $s^2\le\varepsilon\log n$ and $|D_n(s)|\ge n^{-\varepsilon}$, then
+$\operatorname{Var}N(f_n)\ge n^{2-4\varepsilon}$ for all large $n$. This condition concerns only the \emph{mean} number of components after one fixed
+zonal harmonic of small energy has been added. Whether it holds is open. (Monte Carlo for $n=20$: $D_n(4)\approx-1.6$; this decides nothing for large $n$.)
+\end{quote}
+\emph{Proof of the remark.} Let $\mathcal H_n$ be the space of spherical harmonics of degree $n$ with the inner product for which
+$P_n(\langle x,y\rangle)$ is the reproducing kernel. Then $f_n$ is a standard Gaussian vector in $\mathcal H_n$, and $f_n(x)$ is its inner product with the
+unit vector $P_n(\langle\cdot,x\rangle)$. By the Cameron--Martin formula, $\E[N(f_n)e^{sf_n(x)-s^2/2}]=\E N(f_n+sP_n(\langle\cdot,x\rangle))$ for every
+$x\in\mathbb S^2$, and by rotation invariance this does not depend on $x$. Hence
+\[
+D_n(s)=\operatorname{Cov}\bigl(N(f_n),Z\bigr),\qquad Z=\frac1{4\pi}\int_{\mathbb S^2}e^{sf_n(x)-s^2/2}\,dx .
+\]
+Consider the Wiener chaos expansions. The terms of odd order of $N(f_n)$ vanish, because $N(-f)=N(f)$. The term of order $2$ is a centred quadratic form
+in $f_n$ that is invariant under rotations; since $\mathcal H_n$ is irreducible, it is a multiple of $|f_n|^2-\E|f_n|^2$, and it vanishes, because
+$N(f_n)$ is a function of $f_n/|f_n|$, which is independent of $|f_n|$. So only the terms of even order $k\ge4$ of $Z$ contribute to the covariance. The
+term of order $k$ of $Z$ is $\frac{s^k}{k!}\,\frac1{4\pi}\int_{\mathbb S^2}H_k(f_n(x))\,dx$ with the Hermite polynomial $H_k$, and its variance is
+$\frac{s^{2k}}{k!}\cdot\frac12\int_{-1}^1P_n(t)^k\,dt$. As $|P_n|\le1$ and $\sum_{k\ge4,\,k\text{ even}}\frac{y^k}{k!}\le\frac{y^4}{24}e^{|y|}$, these
+variances add up to at most $\frac{s^8e^{s^2}}{48}\int_{-1}^1P_n(t)^4\,dt=O\bigl(s^8e^{s^2}\,\frac{\log n}{n^2}\bigr)$, by Bernstein's inequality
+$|P_n(\cos\theta)|\le(2/(\pi n\sin\theta))^{1/2}$. The Cauchy--Schwarz inequality now gives the claim. (By Courant's theorem $N\le n^2$ on
+$\mathcal H_n\setminus\{0\}$, and $N$ is a Borel function, since $\mathcal H_n\setminus\{0\}$ is a finite union of semialgebraic sets on which $N$ is
+constant.)
+
+\emph{Credit for the remark.} The inequality with the shift averaged over a compact group is the Chapman--Robbins inequality for orbits
+\cite[Theorem~III.2]{APS18}. The vanishing of the terms of order $1$ and $2$ for functionals of random spherical harmonics that are invariant under
+rotations and under scaling, the number of nodal components among them, is due to Gass, Marinucci, Peccati, Pistolato and Stecconi
+\cite[Corollaries~2.18--2.20]{GMPPS25}. The combination of the two and its use for $N(f_n)$ are new as far as we can tell. The proof works for every
+square integrable functional that is invariant under rotations and under multiplication by every real $c\ne0$ ($c=-1$ removes the odd orders); for the nodal length and a fixed $s\le1$ it gives the lower bound $\frac1{32}\log n+O(1)$,
+which has the exact leading term of the variance \cite{Wig10}.
+
+\smallskip\noindent\emph{What remains open.} The conjectured order $n^{2+o(1)}$ (and the sharper form $\operatorname{Var}N(f_n)\sim bn^2$, problem N088). For
+$\operatorname{Var}N(f_n)$ we only have the bounds $c\,n$ and $C\,n^{5/2}$; already a lower bound $n^\sigma$ with some $\sigma>1$ is
+open. What is missing is a control of the number of the components of diameter much larger than $1/n$; for the upper half of the conjecture the bound $m_n(L)\le C_\varepsilon L^{1/2+\varepsilon}$ for
+every $\varepsilon>0$ would be enough. For the random plane wave, the local limit of $f_n$, a lower bound of order $R^2$ would follow from a non-zero second variation of the Nazarov--Sodin
+constant at the uniform spectral measure (sheet of problem N225, item (14)); nothing follows for $f_n$ itself. For general regular ensembles
+the true order of the variance is open (for $\gamma>2$ see the remark after Theorem~4). For $m\ge3$ the order on $\mathbb S^m$ is open between $n^{m-1}$ and $n^{m+1}$.
+
+\smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
+
+{\smallskip\raggedright\noindent Audit records: for Theorems 1, 2 and 4 and for the remark, \texttt{targets/nodal-variance-lower/AUDIT.md}; for the bounds in other dimensions and on other manifolds, \texttt{targets/nodal-variance-general/AUDIT.md}, part N094; for Theorem 3 and the reduction,
+\texttt{targets/nodal-variance-cubic/AUDIT.md}; for the bound
+$n^{10/3+\gamma}$, \texttt{targets/nodal-concentration/AUDIT.md}; for the bound $n^{7/2}$, \texttt{targets/nodal-variance/AUDIT.md}. There are two independent complete
+proofs of each theorem: for Theorem 1 in \texttt{constructor\_A5.md} and \texttt{blind\_reconstruction\_G.md} (Section~6) of the folder \texttt{targets/nodal-variance-lower/}; for Theorem 2
+in \texttt{constructor\_A3.md} and \texttt{blind\_reconstruction\_C.md} of the same folder, the upper bound with the factor $\log n$
+in \texttt{blind\_reconstruction\_C.md} (Section~4) and in \texttt{audit\_hostile\_C.md} (Section~3); for Theorem 3 in \texttt{blind\_reconstruction\_B.md} of the
+folder \texttt{targets/nodal-variance-cubic/} and in \texttt{targets/nodal-large-components/audit\_lead\_variance.md} (Section~2); for Theorem 4 in \texttt{constructor\_A7.md} and
+\texttt{blind\_reconstruction\_G.md} of the folder \texttt{targets/nodal-variance-lower/}.\\
+Papers: Curated by Paata Ivanisvili, \emph{Exponential concentration of the number of nodal domains of random
+spherical harmonics: from $\varepsilon^{15}$ to $\varepsilon^{3+\gamma}$} (\texttt{paper/nodal-concentration/main.pdf}, version~1.4, 19~pp.; paper final,
 passed two independent paper audits); Curated by Paata Ivanisvili, \emph{An $n^{7/2}$ bound for the variance of the number of nodal
-domains of random spherical harmonics} (\texttt{paper/nodal-variance/main.pdf}, 12~pp.; paper final, passed two independent paper audits).
+domains of random spherical harmonics} (\texttt{paper/nodal-variance/main.pdf}, version~1.3, 13~pp.; paper final, passed two independent paper audits). The later versions of both only add notes on Theorems~1 and~3 and on problems N088 and N225.\\
+Paper on Theorems~1 and~4: Curated by Paata Ivanisvili, \emph{Lower bounds for the variance of the number of nodal components of Gaussian fields} (\texttt{paper/nodal-count-variance-lower/main.pdf}, 21~pp.; paper final, passed two independent paper audits).\\
+Paper on Theorems~2 and~3: Curated by Paata Ivanisvili, \emph{The variance of the number of nodal and level components of random waves: an upper bound and exact asymptotics} (\texttt{paper/nodal-count-variance-upper/main.pdf}, 20~pp.; paper final, passed two independent paper audits). It contains the reduction for the upper half of the conjecture as Theorem~1.2, and for Theorem~2 the exact asymptotics of problem N088.\par}
 
 \begin{thebibliography}{99}
 \bibitem{NS20} F.~Nazarov, M.~Sodin, \emph{Fluctuations in the number of nodal domains}, J.\ Math.\ Phys.\ \textbf{61}
@@ -137,5 +344,21 @@ components of Gaussian fields and applications}, Ann.\ Inst.\ Henri Poincar\'e P
 fields}, Probab.\ Math.\ Phys.\ \textbf{3} (2022), 105--144; arXiv:1908.10708.
 \bibitem{McA26} M.~McAuley, \emph{Limit theorems for non-local functionals of smooth Gaussian fields via
 quasi-association}, arXiv:2601.04002 (2026).
+\bibitem{Cha19} S.~Chatterjee, \emph{A general method for lower bounds on fluctuations of random variables}, Ann.\ Probab.\ \textbf{47} (2019),
+no.~4, 2140--2171; DOI 10.1214/18-AOP1304.
+\bibitem{CR51} D.~G.~Chapman, H.~Robbins, \emph{Minimum variance estimation without regularity assumptions}, Ann.\ Math.\ Statist.\ \textbf{22} (1951),
+no.~4, 581--586; DOI 10.1214/aoms/1177729548.
+\bibitem{MM25} M.~McAuley, S.~Muirhead, \emph{Limit theorems for the number of sign and level-set clusters of the Gaussian free field},
+arXiv:2501.14707 (v2, 2026).
+\bibitem{APS18} E.~Abbe, J.~M.~Pereira, A.~Singer, \emph{Estimation in the group action channel}, in: 2018 IEEE International Symposium on Information
+Theory (ISIT), 561--565, DOI 10.1109/ISIT.2018.8437646; arXiv:1801.04366.
+\bibitem{Gas25} L.~Gass, \emph{Spectral criteria for the asymptotics of local functionals of Gaussian fields and their application to nodal
+volumes and critical points}, preprint, 2025, arXiv:2501.07356.
+\bibitem{GMPPS25} L.~Gass, D.~Marinucci, G.~Peccati, F.~Pistolato, M.~Stecconi, \emph{Universal cancellations in uniform random waves},
+arXiv:2512.17076 (2025).
+\bibitem{Wig10} I.~Wigman, \emph{Fluctuations of the nodal length of random spherical harmonics}, Comm.\ Math.\ Phys.\ \textbf{298} (2010), no.~3,
+787--831; erratum, \textbf{309} (2012), no.~1, 293--294 (corrects the constant to $\frac1{32}$); arXiv:0907.1648.
+\bibitem{CW17} V.~Cammarota, I.~Wigman, \emph{Fluctuations of the total number of critical points of random spherical harmonics}, Stochastic Process.\
+Appl.\ \textbf{127} (2017), no.~12, 3825--3869; DOI 10.1016/j.spa.2017.02.013; arXiv:1510.00339.
 \end{thebibliography}
 \end{document}

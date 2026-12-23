@@ -1,0 +1,19 @@
+violations: 0
+  eta>0                              minimal slack 4.16731e-07
+  h(2eta)<=c0/8                      minimal slack 1e-15
+  B>=4                               minimal slack 0
+  log L>0.8                          minimal slack 0.110235
+  n>=9                               minimal slack 1
+  BL<=n<=2BL                         minimal slack 0.0297436
+  |J|>=d(rho)+1                      minimal slack 6
+  log(2(n+1)/rho)<=3n                minimal slack 24.8408
+  n/(Mn g0)<=eta/4                   minimal slack 9.99566e-16
+  4/(eta g0)>=1                      minimal slack 4.94675e+09
+  case S factor>=1                   minimal slack 0.10367
+  weights sum=1                      minimal slack 1e-09
+  case C gain                        minimal slack 1e-15
+  51(1-2^{-1/4})/8>1                 minimal slack 0.0142854
+  (19/20)^2*7/8>=1/2                 minimal slack 0.289687
+  3 >= 2/log2 (case S: j<=3g)        minimal slack 0.11461
+  L0<=3.6y                           minimal slack 0.0150375
+  log L0<=2.3max(1,log y)            minimal slack 0.794032

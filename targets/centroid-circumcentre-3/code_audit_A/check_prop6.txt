@@ -1,0 +1,7 @@
+smallest value of (4.1) -3.6e-15, (4.2) -3.6e-15, (4.5) -4.4e-15 (44987 cases); all have to be >= -1e-14
+smallest quotient E[w-2A | y]/(0.18 m - 5.5 delta): 9.00 (has to be >= 1)
+n =  2: smallest (W-1)/eps found 0.2065 at eps = 1
+n =  3: smallest (W-1)/eps found 0.2059 at eps = 1
+n =  5: smallest (W-1)/eps found 0.2050 at eps = 1
+n =  9: smallest (W-1)/eps found 0.2019 at eps = 1
+n = 17: smallest (W-1)/eps found 0.2030 at eps = 1

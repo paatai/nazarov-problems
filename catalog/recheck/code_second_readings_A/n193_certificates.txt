@@ -1,0 +1,9 @@
+(4,3): 2 phases, length 1.810, h >= 0.04432, z_T >= 6.89e-03, B(end) = -0.004398, S(end) = 0.10713 (d exp(-2s) = 0.10713), min z = 0.0e+00, sum z = 0.0778 -> (H) holds
+(5,4): 3 phases, length 1.440, h >= 0.20109, z_T >= 4.24e-03, B(end) = -0.009983, S(end) = 0.28067 (d exp(-2s) = 0.28067), min z = 0.0e+00, sum z = 0.1996 -> (H) holds
+(6,4): 4 phases, length 1.830, h >= 0.09540, z_T >= 4.81e-03, B(end) = -0.006669, S(end) = 0.15440 (d exp(-2s) = 0.15440), min z = 0.0e+00, sum z = 0.1177 -> (H) holds
+(15,7): 250 phases, length 2.490, h >= 0.09050, z_T >= 1.59e-05, B(end) = -0.000048, S(end) = 0.10311 (d exp(-2s) = 0.10311), min z = 0.0e+00, sum z = 0.0849 -> (H) holds
+(16,7): 204 phases, length 2.565, h >= 0.07773, z_T >= 9.32e-06, B(end) = -0.000588, S(end) = 0.09466 (d exp(-2s) = 0.09466), min z = 0.0e+00, sum z = 0.0747 -> (H) holds
+(19,8): 254 phases, length 2.675, h >= 0.07934, z_T >= 1.11e-05, B(end) = -0.000243, S(end) = 0.09021 (d exp(-2s) = 0.09021), min z = 0.0e+00, sum z = 0.0737 -> (H) holds
+(20,8): 182 phases, length 2.745, h >= 0.02775, z_T >= 9.35e-06, B(end) = -0.000324, S(end) = 0.08256 (d exp(-2s) = 0.08256), min z = 0.0e+00, sum z = 0.0653 -> (H) holds
+(9,5): 89 phases, length 2.145, h >= 0.09177, z_T >= 3.12e-04, B(end) = -0.000360, S(end) = 0.12334 (d exp(-2s) = 0.12334), min z = 0.0e+00, sum z = 0.0964 -> (H) holds
+(13,6): 114 phases, length 2.480, h >= 0.02523, z_T >= 3.10e-04, B(end) = -0.000609, S(end) = 0.09117 (d exp(-2s) = 0.09117), min z = 0.0e+00, sum z = 0.0724 -> (H) holds

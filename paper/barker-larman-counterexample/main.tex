@@ -1,0 +1,1303 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Planar convex bodies are not determined by the lengths of their chords tangent to a disc},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\si}{\sigma}
+\newcommand{\vp}{\varphi}
+\newcommand{\cY}{\mathcal{Y}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\EE}{\mathsf{E}}
+\newcommand{\LL}{\mathsf{L}}
+\newcommand{\WW}{\mathsf{W}}
+\newcommand{\vr}{\varrho}
+\newcommand{\tY}{\widetilde Y}
+\newcommand{\tW}{\widetilde W}
+\newcommand{\tM}{\widetilde M}
+\newcommand{\tw}{\widetilde w}
+\newcommand{\hb}{\hat b}
+\newcommand{\hF}{\widehat{\mathcal F}}
+\newcommand{\xb}{\bar x}
+\newcommand{\fs}{\mathfrak{s}}
+\newcommand{\per}{\varpi}
+\newcommand{\cc}{\mathsf{c}}
+\DeclareMathOperator{\Rot}{Rot}
+\DeclareMathOperator{\inte}{int}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\length}{length}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\artanh}{artanh}
+\newcommand{\nr}[2]{\|#1\|_{#2}}
+
+\begin{document}
+
+\title[Chords tangent to a disc]{Planar convex bodies are not determined\\ by the lengths of their chords tangent to a disc}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Version 2.1, 22 December 2026}
+
+\subjclass[2020]{Primary 52A10; Secondary 52A38, 37E40, 37C29}
+\keywords{Barker--Larman problem, geometric tomography, tangent chords, twist map, separatrix connection}
+
+\begin{abstract}
+Barker and Larman conjectured that a convex body $K\subset\R^n$ is determined by the volumes of its sections by the hyperplanes that support a given convex body in the interior of $K$. We show that in the plane this is false also if the inner body is a disc. For every $r\ge1$, every $k$ and every $\eps>0$ there is a centrally symmetric convex body $K\subset\R^2$ with a real-analytic boundary of positive curvature, with the closed unit disc in its interior and $\eps$-close in $C^k$ to the disc of radius $r$, such that $K$ and a rotation of $K$ about the origin are different and have chords of equal length on every tangent line of the unit circle. So uniqueness fails in every neighbourhood of the unit disc. In suitable coordinates the boundary of $K$ is an invariant curve of an area-preserving twist map which has more symmetry than the curve. The curve follows an upper and a lower separatrix, and one function has to close both. The first of two constructions corrects the map close to the hyperbolic fixed point and gives $C^\infty$ boundaries. The second one works in complex time, where the separatrices pass the same point at different times. Corrections with poles at two places solve the linearized problem for all frequencies, and a Newton iteration gives real-analytic boundaries.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{s:intro}
+
+\subsection{The question}
+A \emph{convex body} is a compact convex set with nonempty interior. Let $B$ be the closed unit disc in $\R^2=\C$, and let $L_\theta=\{x:\langle x,e^{i\theta}\rangle=1\}$ be the tangent line of the unit circle at $e^{i\theta}$. For a convex body $K\subset\R^2$ with $B\subset\inte K$ we put
+\[
+\ell_K(\theta)=\length(K\cap L_\theta),\qquad\theta\in\R .
+\]
+Barker and Larman \cite[Conjecture~2]{BL01} conjectured that a convex body $K\subset\R^n$ is determined by the volumes of its sections by the hyperplanes that support a given convex body $L\subset\inte K$. They studied the case in which $L$ is a ball. In the plane, with $L=B$, the question is whether $K$ is determined by the function $\ell_K$. Alfonseca, Nazarov, Ryabogin and Yaskin \cite[\S7]{ANRY23} close their survey with five open problems. The last one is the following.
+\begin{quote}
+\noindent\textsc{Problem 5.} ([BL]). Do there exist two convex bodies $K_1,K_2\subset\R^2$ containing the disc of radius $1$ in their interiors such that for every $e\in S^1$,
+\[
+\length(K_1\cap(e^\perp+e))=\length(K_2\cap(e^\perp+e))
+\]
+but $K_1\ne K_2$?
+\end{quote}
+Here [BL] is the paper \cite{BL01}. The authors add that they do not know the answer ``even in a small neighborhood of the unit ball''. In October 2026 Fish, Ryabogin, Sun and Yaskin wrote that the problem of Barker and Larman ``remains open even in the plane'' \cite[\S1]{FRSY26}.
+
+\subsection{Results}
+Let $\rho_K(\phi)=\max\{t\ge0:te^{i\phi}\in K\}$ be the radial function of $K$, and let $\nr h{C^k}$ be the maximum of the sup norms of $h,h',\dots,h^{(k)}$.
+
+\begin{theorem}\label{thm:main}
+Let $N\ge4$ be an even integer, let $1\le p<N/2$ be coprime to $N$, and put $\beta=\pi p/N$. Let $\Rot$ be the rotation of the plane by the angle $2\pi/N$ about the origin. For every integer $k\ge2$ and every $\eps>0$ there is a convex body $K\subset\R^2$ with the following properties.
+\begin{enumerate}
+\item[(1)] $\partial K$ is a $C^\infty$ curve with positive curvature, and $\Rot^2K=K$. If $N$ is divisible by $4$, then $K=-K$.
+\item[(2)] $\nr{\rho_K-\sec\beta}{C^k}<\eps$ and $B\subset\inte K$.
+\item[(3)] $\ell_K(\theta+\frac{2\pi}N)=\ell_K(\theta)$ for all $\theta\in\R$, that is, $\ell_K=\ell_{\Rot K}$.
+\item[(4)] $\Rot K\ne K$.
+\end{enumerate}
+\end{theorem}
+
+The simplest case is $N=4$, $p=1$: the bodies are close to the disc of radius $\sqrt2$, and $\Rot$ is the rotation by $\frac\pi2$. The fractions $p/N$ with $N=2^m\ge4$ and $p<N/2$ odd are dense in $(0,\frac12)$, so the radii $\sec(\pi p/N)$ with these $N$ are dense in $(1,\infty)$. This gives the following.
+
+\begin{corollary}\label{cor:all}
+Let $r\ge1$. For every integer $k\ge2$ and every $\eps>0$ there are two different convex bodies $K_1,K_2\subset\R^2$ with $\ell_{K_1}=\ell_{K_2}$ such that, for $i=1,2$, $K_i=-K_i$, $\partial K_i$ is a $C^\infty$ curve with positive curvature, $B\subset\inte K_i$ and $\nr{\rho_{K_i}-r}{C^k}<\eps$. One can take for $K_2$ a rotation of $K_1$ about the origin.
+\end{corollary}
+
+\begin{proof}
+Choose $N=2^m\ge4$ and an odd $p<N/2$ with $|\sec(\pi p/N)-r|<\eps/2$, take the body $K$ of Theorem~\ref{thm:main} for $N,p,k$ and $\eps/2$, and put $K_1=K$, $K_2=\Rot K$. As $N$ is divisible by $4$, we have $K=-K$.
+\end{proof}
+
+So the answer to Problem~5 is yes, also in every neighbourhood of the unit disc, and Conjecture~2 of \cite{BL01} is false for $n=2$ also if the inner body is a disc. Uniqueness fails even for centrally symmetric bodies with smooth boundaries of positive curvature that are as close as we like to a given disc $rB$, $r\ge1$.
+
+The body is described by the lengths of its tangent segments. For a positive $2\pi$-periodic function $R$ consider the curve
+\begin{equation}\label{curve}
+u\mapsto(1+iR(u))e^{iu},\qquad u\in\R .
+\end{equation}
+The point with parameter $u$ lies on the line $L_u$, at the distance $R(u)$ from the point of tangency $e^{iu}$. The function $R\equiv\tan\beta$ gives the circle of radius $\sec\beta$.
+
+\begin{theorem}\label{thm:reduction}
+Let $N$, $p$, $\beta$ and $\Rot$ be as in Theorem~\ref{thm:main}, and let $\per=2\pi/N$. There is $\eta>0$, depending only on $\beta$, such that the following holds for every $C^2$ function $R$ of period $2\per$ with $|R-\tan\beta|,|R'|,|R''|\le\eta$. The curve \eqref{curve} bounds a strictly convex body $K_R$ with $B\subset\inte K_R$. Put $g(S)=2\arctan S-2\beta$ and
+\[
+D[R](u)=R(\theta)-R(u),\qquad\text{where }\theta\text{ is the unique solution of }\ \theta+g(R(\theta))=u .
+\]
+Then $\Rot K_R=K_{R(\cdot-\per)}$, $\Rot^2K_R=K_R$, and
+\begin{equation}\label{main-id}
+\ell_{K_R}(u+2\beta)-\ell_{K_R}(u)=D[R](u)-D[R](u-2\beta)\qquad(u\in\R).
+\end{equation}
+Hence $\ell_{K_R}=\ell_{\Rot K_R}$ if and only if the function $D[R]$ has period $\per$. Moreover, if $f$ has period $\per$ and the graph of $R$ is mapped into itself by
+\begin{equation}\label{Ff}
+F_f(u,S)=\big(u-g(S+f(u)),\,S+f(u)\big),
+\end{equation}
+then $D[R]=f$, and therefore $\ell_{K_R}=\ell_{\Rot K_R}$.
+\end{theorem}
+
+The map $F_f$ is an area-preserving twist map of the annulus $(\R/2\per\Z)\times\R$. By Theorem~\ref{thm:reduction} it suffices to find a function $f$ of period $\per$ such that $F_f$ has an invariant graph of period $2\per$, close to $S=\tan\beta$, which does not have period $\per$.
+
+The boundaries can even be real-analytic.
+
+\begin{theorem}\label{thm:analytic}
+Let $N$, $p$, $\beta$ and $\Rot$ be as in Theorem~\ref{thm:main}. There are $\eps_*,\rho_1,C>0$, depending only on $N$ and $p$, and for every $0<\eps\le\eps_*$ a convex body $K_\eps$ with the following properties. The boundary of $K_\eps$ is a real-analytic curve with positive curvature, and $B\subset\inte K_\eps$. We have $\Rot^2K_\eps=K_\eps$, and $K_\eps=-K_\eps$ if $N$ is divisible by $4$. Moreover $\ell_{K_\eps}=\ell_{\Rot K_\eps}$ and $\Rot K_\eps\ne K_\eps$. The radial function of $K_\eps$ extends to a holomorphic function in the strip $|\im\phi|<\rho_1$, and there
+\begin{equation}\label{rho-eps}
+\Big|\rho_{K_\eps}(\phi)-\sec\beta-\frac\eps N\,\sec\beta\,\tan\beta\,\sin\frac{N(\phi-\beta)}2\Big|\le C\eps^2 .
+\end{equation}
+\end{theorem}
+
+By Cauchy's estimate \eqref{rho-eps} gives $\nr{\rho_{K_\eps}-\sec\beta}{C^k}\le C_k\eps$ for every $k$. So in Theorem~\ref{thm:main} and, with the same proof, in Corollary~\ref{cor:all} the words ``$C^\infty$ curve'' can be replaced by ``real-analytic curve''. Theorem~\ref{thm:analytic} contains Theorem~\ref{thm:main}, and its proof in Section~\ref{s:analytic} is independent of the proof of Theorem~\ref{thm:main} in Sections~\ref{s:dyn}--\ref{s:end}. We give both proofs, because they use different mechanisms. In the first one the twist map is changed only very close to a hyperbolic fixed point, by a correction that is explicit to first order; this is not possible with analytic functions.
+
+\subsection{What was known}
+If all chords of $K$ on the lines $L_\theta$ have the same length, then $K$ is a disc with centre $0$ \cite{San51}, \cite[Theorem~1]{BL01}. Barker and Larman \cite{BL01} proved several variants of their conjecture. In the plane two bodies coincide if their chords have equal lengths on all lines at distance between $1-\eps$ and $1$ from the origin, for some $\eps>0$ (Theorem~2 there); for sections by the affine subspaces of a fixed dimension $j$, $1\le j\le n-2$, that support a ball the answer is positive (Theorem~4 there). They also showed the following for two different planar bodies with $\ell_{K_1}=\ell_{K_2}$ (Lemma~2 there): the closed polygons that are inscribed in $K_1$ or in $K_2$ and have all edges tangent to the unit circle have the same number of vertices, and this number is even. So a body that has no such polygon, or has one with an odd number of vertices, is determined by its chords on the lines $L_\theta$. For the bodies of Theorems~\ref{thm:main} and~\ref{thm:analytic} the number is $N$, and $\partial K$ and $\partial\Rot K$ meet in exactly $N$ points. The proof in \cite{BL01} uses the lengths of the tangent segments as coordinates and an area-preserving map, the chord map, for which $\partial K_1$ and $\partial K_2$ are two invariant curves; the method is attributed there to C.~A.~Rogers. They also remark that in the plane their conjecture is a question about the existence of more than one invariant curve of a given map. Theorem~\ref{thm:reduction} is a version of this description for a body and its rotation. Uniqueness holds for polygons \cite{XMC08}, for polytopes in every dimension \cite{Yas11}, and, if the chords lie on the geodesics that are tangent to a disc, for convex polygons in the hyperbolic plane \cite{GK15}. In the plane it also holds if the chords agree on the tangent lines of two discs, neither of which contains the other \cite{YZ17}. Further conditions under which bodies are determined by non-central sections are in \cite{YY15,MM16,Mat26,FRSY26}. In \cite{Iv1} the linearized problem near a disc was studied, uniqueness was proved in finite-dimensional classes near the discs of radius $\sec(\pi p/q)$ with $q$ odd, and explicit bodies $K\ne K'$ near the disc of radius $\sqrt2$ were given, $K'$ being the rotation of $K$ by $\frac\pi2$, for which $|\ell_K-\ell_{K'}|\le10^{-89}$.
+
+If the inner body may be chosen, Conjecture~2 of \cite{BL01} fails already for ellipsoids, in every dimension $n\ge2$. This was shown in an unrefereed text of V\'azquez Velasco \cite{Vaz26a} of 17~December 2026: there $K_1$ is a ball, $K_2$ is an ellipsoid with the same centre and the same volume, and the inner body has a real-analytic boundary and is not a ball. In \cite{Vaz26b} he treats finitely many nested inner bodies. The case of a disc is not settled in these texts. We have checked only the planar example in \cite{Vaz26a}, which is a short computation.
+
+In higher dimensions one compares a body of revolution with a ball. Haddad and Ryabogin \cite{HR26} proved uniqueness in $\R^4$ for certain values of the volume of the sections. Haddad found approximate counterexamples in $\R^4$ \cite{Had26} and, in a recent preprint \cite{Had26b}, a convex body of revolution in $\R^4$, different from a ball, all of whose sections by hyperplanes tangent to the unit ball have the same volume; the proof is computer-assisted. A manuscript of 12~October 2026 \cite{EC26}, not refereed and not checked by us, claims exact counterexamples of this kind in every dimension $n\ge4$, and for $\R^3$ there is an unrefereed preprint with a construction of the same kind \cite{Che26}. In the plane the comparison body cannot be a disc, so a different mechanism is needed. As far as we know, Theorems~\ref{thm:main} and~\ref{thm:analytic} are new.
+
+\subsection{The idea of the proof}\label{ss:idea}
+We explain the case $N=4$, $p=1$. Then $\beta=\frac\pi4$, $\tan\beta=1$, $\per=\frac\pi2$, and the bodies are close to the disc of radius $\sqrt2$. In the general case only the constants are different.
+
+\emph{The twist map.} From a point of $\partial K$ there are two tangent segments to the unit circle. They have the same length $R(u)$ and touch the circle at $e^{iu}$ and at $e^{i(u+2\arctan R(u))}$. So the chord of $K$ on the line $L_v$ consists of two tangent segments, of lengths $R(v)$ and $R(\theta)$, where $\theta+2\arctan R(\theta)=v$. This gives $\ell_K(v)=R(v)+R(\theta)$ and, after a short computation, Theorem~\ref{thm:reduction}. If $\frac\pi2$ is split off from $2\arctan R$, as in $g$, the dynamics is close to the identity.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=2.4cm,y=1.05cm]
+\draw[->,gray] (-0.15,0)--(3.45,0) node[right,black] {$u$};
+\foreach \c in {-0.75,-0.4,-0.12}
+ \foreach \s in {0,1.5708} {
+  \draw[gray!70,domain=0:1,samples=60,smooth] plot ({\s+0.7854-0.5*(90-asin(sqrt(-\c)))/57.2958*cos(180*\x)},{sqrt(max(0,(sin(2*57.2958*(0.7854-0.5*(90-asin(sqrt(-\c)))/57.2958*cos(180*\x))))^2+\c))});
+  \draw[gray!70,domain=0:1,samples=60,smooth] plot ({\s+0.7854-0.5*(90-asin(sqrt(-\c)))/57.2958*cos(180*\x)},{-sqrt(max(0,(sin(2*57.2958*(0.7854-0.5*(90-asin(sqrt(-\c)))/57.2958*cos(180*\x))))^2+\c))}); }
+\foreach \c in {0.15,0.6} {
+ \draw[gray!70,domain=0:3.1416,samples=90,smooth] plot (\x,{sqrt((sin(2*57.2958*\x))^2+\c)});
+ \draw[gray!70,domain=0:3.1416,samples=90,smooth] plot (\x,{-sqrt((sin(2*57.2958*\x))^2+\c)}); }
+\draw[thick,densely dashed,domain=1.5708:3.1416,samples=60,smooth] plot (\x,{-sin(2*57.2958*\x)});
+\draw[thick,densely dashed,domain=0:1.5708,samples=60,smooth] plot (\x,{-sin(2*57.2958*\x)});
+\draw[line width=1.6pt,domain=0:3.1416,samples=120,smooth] plot (\x,{sin(2*57.2958*\x)});
+\foreach \p in {0,1.5708,3.1416} \fill (\p,0) circle (2pt);
+\node[below left] at (0,-0.02) {$P$}; \node[below right] at (3.15,-0.02) {$P$};
+\node at (1.5708,0.42) {$P$};
+\draw[->,thick] (0.95,1.52)--(0.62,1.52); \draw[->,thick] (2.19,-1.52)--(2.52,-1.52);
+\node[above] at (0.7854,1.52) {\small the points move to the left};
+\node[below] at (2.3562,-1.52) {\small the points move to the right};
+\end{tikzpicture}
+\caption{The limiting pendulum in the strip $0\le u\le\pi$; the vertical axis is $S-1$, stretched. The points $P$ are the hyperbolic fixed points. The bold curve follows the upper separatrix over $[0,\frac\pi2]$ and the lower one over $[\frac\pi2,\pi]$. It is the graph of $R$. Its translate by $\frac\pi2$ consists of the dashed curves.}
+\label{fig:pendulum}
+\end{figure}
+
+\emph{The pendulum.} Take $f_0(u)=-\delta^2\sin4u$ with a small $\delta>0$. The map $F_{f_0}$ is close to the time-$\delta$ map of a pendulum. It has a hyperbolic fixed point $P=(0,1)$, which we repeat with period $\frac\pi2$ in $u$. For the pendulum, neighbouring copies of $P$ are joined by an upper and a lower separatrix, $S=1\pm\delta|\sin2u|$ (Figure~\ref{fig:pendulum}). The curve that follows the upper one over $[0,\frac\pi2]$ and the lower one over $[\frac\pi2,\pi]$ passes smoothly through the points $P$, along the stable or the unstable direction. It is what we want: it is invariant, and it has period $\pi$ but not $\frac\pi2$. For the map $F_{f_0}$ itself the stable and the unstable curves of $P$ do not coincide, see Remark~\ref{rem:ushiki}. The gap between them is smaller than every power of $\delta$; it is even exponentially small in $1/\delta$, see \cite{FS90} for general results of this kind.
+
+\emph{Two curves, one function.} It is easy to close one separatrix: prescribe the curve and compute $f$. The difficulty is that one function $f$ of period $\frac\pi2$ has to close both. Berger and Turaev \cite[\S5]{BT19} restore two broken separatrices at the same time by a map $(x,y)\mapsto(x,y+\psi(x))$, in a situation in which $\psi$ can be changed over an interval where only the second separatrix is present. Here both separatrices are present over every interval. For the constant twist, that is, for $g(S)=S$ in \eqref{Ff}, there are explicit real-analytic functions $f$ for which both separatrices are unbroken; they give the integrable maps of Suris \cite{Sur89}, see \cite{LM00}. We do not know such examples for our function $g$. Real-analytic area-preserving maps with pairs of unbroken separatrices that bound a region of positive entropy were constructed by Berger \cite[Corollary~B]{Ber23} with a different method, a surgery on surfaces, which does not lead to maps of the form \eqref{Ff}.
+
+For $C^\infty$ boundaries we correct $f_0$ close to $P$: to the left of $P$ in order to close the lower separatrix, and to the right of $P$ in order to close the upper one (Figure~\ref{fig:local}). On each side one curve \emph{leaves} $P$ and one curve \emph{arrives}, or should arrive, at $P$. Both see the same function $f$. We prescribe a change of the leaving curve by a generating function $b$ with compact support. This determines the change of $f$, and the leaving curve is not changed further away from $P$; so what we do near one copy of $P$ does not disturb the rest of the picture. The change of $f$ moves the arriving curve, and we choose $b$ so that this curve is moved towards the stable curve of $P$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.0cm,y=0.78cm]
+\draw[->,gray] (-6.2,0)--(6.3,0) node[right,black] {$u$};
+\draw[line width=1.1pt,domain=0:5.6,samples=40,smooth] plot (\x,{0.42*\x-0.012*\x*\x});
+\draw[line width=1.1pt,domain=0:5.6,samples=40,smooth] plot (-\x,{0.42*\x-0.012*\x*\x});
+\draw[line width=1.1pt,domain=0:5.6,samples=40,smooth] plot (\x,{-0.42*\x+0.012*\x*\x});
+\draw[line width=1.1pt,domain=0:5.6,samples=40,smooth] plot (-\x,{-0.42*\x+0.012*\x*\x});
+\fill (0,0) circle (2.2pt); \node at (0,-0.42) {$P$};
+\draw[->,line width=1.1pt] (-3.55,1.34)--(-4.05,1.505); \draw[->,line width=1.1pt] (-4.05,-1.505)--(-3.55,-1.34);
+\draw[->,line width=1.1pt] (4.05,1.505)--(3.55,1.34); \draw[->,line width=1.1pt] (3.55,-1.34)--(4.05,-1.505);
+\node[above] at (-5.0,2.0) {\small leaves}; \node[below] at (-5.0,-2.0) {\small arrives};
+\node[above] at (5.0,2.0) {\small arrives}; \node[below] at (5.0,-2.0) {\small leaves};
+\foreach \a in {2.6,1.56,0.94,0.56,0.34} {
+ \draw[line width=2.6pt] (-1.18*\a,0)--(-0.85*\a,0); \draw[line width=2.6pt] (0.85*\a,0)--(1.18*\a,0); }
+\end{tikzpicture}
+\caption{The two sides of the fixed point $P$. The bars mark the places of the corrections of $f_0$. They accumulate at $P$.}
+\label{fig:local}
+\end{figure}
+
+\emph{Why the correction is explicit.} Near $P$ we use logarithmic coordinates in which one iteration is a translation by $1$. In such a coordinate $x$ the distance to $P$ is about $e^{-\kappa x}$, where $\kappa\approx2\delta$, and $x\to\infty$ at $P$. If the change of $f$ comes from the generating function $b$ of the leaving curve, then a point that runs along the leaving curve collects the differences $b(x+1)-b(x)$, which add up to zero. The arriving curve has its own coordinate, and the two coordinates are related by a function $\psi(x)=x+O(e^{-\kappa x})$. A point that runs along the arriving curve collects
+\[
+\sum_{n}\big[b(\psi(x+n)+1)-b(\psi(x+n))\big]=-\sum_n\big[b(\psi(x+n+1))-b(\psi(x+n)+1)\big]\approx-\sum_n\alpha(x+n)\,b'(x+n+1),
+\]
+where $\alpha(x)=\psi(x+1)-\psi(x)-1$ is comparable to $\kappa e^{-\kappa x}$. This \emph{drift} $\alpha$ is small but does not vanish; its size and sign come from the curvature of the function $\tan$ at $\pi/4$. If $E(x)$, a function of period $1$ up to quadratic errors, describes the deviation of the arriving curve, then
+\begin{equation}\label{formula-intro}
+b'(x+1)=\frac{\chi(x)\,(E(x)+c)}{\alpha(x)},\qquad\sum_n\chi(x+n)=1,
+\end{equation}
+with a cut-off function $\chi$ and a constant $c$ for which $\int b'=0$, removes $E$ to first order. This is possible for every $E$. The relative error is $O(e^{-\kappa x})$, at the price of a few derivatives.
+
+\emph{Why the iteration converges.} We repeat this at places $x_0<x_1<\dots$ with $x_j\to\infty$. The $j$-th step reduces the deviation by a factor of order $e^{-\kappa x_j}$ and costs two derivatives. We measure the functions in Gevrey norms whose radius decreases in the $j$-th step by a quantity of order $j^{-2}$, so the loss is a power of $j$. Since the factors $e^{-\kappa x_j}$ decay geometrically, they win. The quadratic errors are harmless because the deviation at the start is smaller than every power of $\delta$. The sum of all corrections is $C^\infty$ and vanishes to infinite order at $P$, and both separatrices are closed. In this construction we never have to invert the linearized operator for data of high frequency, as a Newton iteration would require.
+
+\emph{Real-analytic boundaries.} For Theorem~\ref{thm:analytic} we have to change $f_0$ along the whole separatrices. We use on both of them a time coordinate $x$ that runs through $\R$ while $u$ grows from $0$ to $\frac\pi2$ and changes by $1$ under one iteration of the map or of its inverse. Now we let $x$ be complex, $|\im x|\le\mathrm{const}/\delta$. The two separatrices pass the same point $u$ at different times. The difference of the two times is close to $\frac23(u-\frac\pi4)$. This is the drift again, now in the middle of the separatrices, and for complex $u$ it has an imaginary part. The deviation of a separatrix is a function of period $1$ of its time coordinate. If we add to $f$ a function with a pole at the point $u$ that the separatrix passes at the complex time $x_*$, then the $k$-th Fourier coefficient of the deviation changes by a multiple of $e^{-2\pi ikx_*}$. So the size of this effect depends on $\im x_*$, which is different for the two separatrices. With poles close to the middle of the separatrices and poles closer to an end we can correct the two deviations almost independently of each other, for all frequencies $k$ at once. There are no small divisors. The price is a fixed power of $\delta$ and of the width of the strip that is given up, and a Newton iteration in complex strips converges. In Section~\ref{s:analytic} this is carried out in terms of a map of the circle, which describes the body together with its tangent lines.
+
+\subsection{Open questions}
+The pairs in this paper consist of a body and a rotation of it. We do not know other pairs, and a description of all pairs of bodies with equal tangent chords seems to be out of reach. We also do not know whether $\partial K$ can be an algebraic curve.
+
+\subsection*{Organization}
+Section~\ref{s:reduction} contains the reduction to twist maps. Section~\ref{s:dyn} states the dynamical result, Proposition~\ref{prop:dyn}, and introduces a standard form in which both sides of $P$ look alike. Section~\ref{s:local} describes the unperturbed curves near $P$ and the drift. Sections~\ref{s:gevrey}--\ref{s:stage} contain the norms, one iteration, and one correction. In Section~\ref{s:closing} the corrections are iterated. Section~\ref{s:start} shows that the unperturbed separatrices are almost closed. Section~\ref{s:end} completes the proof of Theorem~\ref{thm:main}. Section~\ref{s:analytic} contains the proof of Theorem~\ref{thm:analytic}; it can be read after Section~\ref{s:reduction}. Section~\ref{s:other} contains some remarks.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\subsection*{Conventions}
+$C,c>0$ denote constants that may change from line to line. Constants are \emph{absolute} if they depend at most on the integers $N$ and $p$ in Theorem~\ref{thm:main}, which are fixed throughout the proof. ``$\delta$ is small'' means $0<\delta\le\delta_0$ with an absolute $\delta_0$, which is decreased finitely many times; if another parameter is named, $\delta_0$ may depend on it. The letter $a$ denotes absolute positive integers that may grow from line to line, finitely many times.
+
+\section{From bodies to twist maps}\label{s:reduction}
+
+From now on $N\ge4$ is an even integer, $1\le p<N/2$ is coprime to $N$, and
+\begin{equation}\label{par}
+\beta=\frac{\pi p}N\in\big(0,\tfrac\pi2\big),\qquad \per=\frac{2\pi}N,\qquad g(S)=2\arctan S-2\beta .
+\end{equation}
+The reader may think of the case $N=4$, $p=1$, $\beta=\frac\pi4$, $\tan\beta=1$, $\per=\frac\pi2$ throughout. As $N$ is even, $p$ is odd.
+
+\begin{lemma}\label{l:body}
+There is $\eta>0$, depending only on $\beta$, such that the following holds for every $2\pi$-periodic $C^2$ function $R$ with $|R-\tan\beta|,|R'|,|R''|\le\eta$. The curve \eqref{curve} bounds a strictly convex body $K_R$ with $B\subset\inte K_R$, whose boundary has positive curvature and is $C^\infty$ if $R$ is. With $\phi=u+\arctan R(u)$ we have
+\begin{equation}\label{radial}
+\rho_{K_R}(\phi)=(1+R(u)^2)^{1/2}.
+\end{equation}
+For every $v\in\R$,
+\begin{equation}\label{chord}
+\ell_{K_R}(v)=R(v)+R(\theta),\qquad\text{where}\quad\theta+2\arctan R(\theta)=v ,
+\end{equation}
+and this equation has exactly one solution $\theta$. For $\beta=\frac\pi4$ one can take $\eta=\frac1{10}$.
+\end{lemma}
+
+\begin{proof}
+Write $x(u)=(1+iR(u))e^{iu}$. Then $x'(u)=e^{iu}\big(-R+i(1+R')\big)\ne0$, so $x'(u)=|x'(u)|e^{i(u+\omega(u))}$ with a $C^1$ function $\omega=\arg(-R+i(1+R'))\in(\frac\pi2,\pi)$ of period $2\pi$, and
+\[
+\omega'=\im\frac{-R'+iR''}{-R+i(1+R')}=\frac{R'(1+R')-RR''}{R^2+(1+R')^2}.
+\]
+For small $\eta$ this gives $|\omega'|<\frac12$; for $\beta=\frac\pi4$, $\eta=\frac1{10}$ we have $|\omega'|\le(0.11+0.11)/(0.81+0.81)$. So the tangent angle $u+\omega(u)$ is strictly increasing and grows by $2\pi$ when $u$ grows by $2\pi$. A closed regular curve with positive curvature and total curvature $2\pi$ is simple and bounds a strictly convex body $K_R$. The polar angle of $x(u)$ is $u+\arctan R(u)$. Its derivative $1+R'/(1+R^2)$ is positive, and it grows by $2\pi$; so the origin is an interior point, and \eqref{radial} holds. As $\rho_{K_R}>1$, we have $B\subset\inte K_R$.
+
+Fix $v$. The line $L_v=\{(1+is)e^{iv}:s\in\R\}$ contains the interior point $e^{iv}$ of $K_R$, so it meets $\partial K_R$ in exactly one point with $s>0$ and one point with $s<0$. The first one is $x(v)$, with $s=R(v)$. The function $\theta\mapsto\theta+2\arctan R(\theta)$ has the derivative $1+2R'/(1+R^2)>0$ (at least $1-0.2/1.81$ if $\beta=\frac\pi4$, $\eta=\frac1{10}$), so it is an increasing homeomorphism of $\R$. Let $\theta$ be the solution in \eqref{chord} and $R_1=R(\theta)$. Then
+\[
+x(\theta)=(1+R_1^2)^{1/2}e^{i(\theta+\arctan R_1)}=(1+R_1^2)^{1/2}e^{i(v-\arctan R_1)}=(1-iR_1)e^{iv},
+\]
+so $x(\theta)$ is the second point, with $s=-R_1$. This proves \eqref{chord}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:reduction}]
+The statements on the curve \eqref{curve} are in Lemma~\ref{l:body}; note that $R$ has period $2\pi$, because $N/2$ is an integer. If $R^*(u)=R(u-t)$, then $(1+iR^*(u))e^{iu}=e^{it}x(u-t)$, so $K_{R^*}$ is the rotation of $K_R$ by the angle $t$. This gives $\Rot K_R=K_{R(\cdot-\per)}$ and $\Rot^2K_R=K_R$. In \eqref{chord} take $v=u+2\beta$. The equation for $\theta$ becomes $\theta+g(R(\theta))=u$; it has a unique solution since the left-hand side has the same derivative as before. Hence $R(\theta)=R(u)+D[R](u)$ and
+\begin{equation}\label{ell-shift}
+\ell_{K_R}(u+2\beta)=R(u)+R(u+2\beta)+D[R](u).
+\end{equation}
+Replace $u$ by $u-2\beta$ and subtract. Since $4\beta=2p\per$ is a period of $R$, we have $R(u+2\beta)=R(u-2\beta)$, and \eqref{main-id} follows.
+
+The functions $\ell_{K_R}$ and $D[R]$ have period $2\per$. As $2\beta=p\per$ with $p$ odd, such a function has period $2\beta$ if and only if it has period $\per$. By \eqref{main-id}, $\ell_{K_R}$ has period $2\beta$ if and only if $D[R]$ has. So $\ell_{K_R}$ has period $\per$ if and only if $D[R]$ has period $\per$. As $\ell_{\Rot K_R}=\ell_{K_R}(\cdot-\per)$, this is the equivalence in the theorem. Finally, let $f$ have period $\per$ and let the graph of $R$ be mapped into itself by $F_f$. For given $u$ put $S'=R(u)+f(u)$ and $\theta=u-g(S')$. Then $F_f(u,R(u))=(\theta,S')$ lies on the graph, so $R(\theta)=S'$, $\theta+g(R(\theta))=u$, and $D[R](u)=R(\theta)-R(u)=f(u)$.
+\end{proof}
+
+\section{The dynamical statement and the standard form}\label{s:dyn}
+
+\subsection{Notation}
+Let
+\begin{equation}\label{Gam}
+\Gamma_+(t)=2\cos^2\!\beta\,\Big(\tan\big(\tfrac t2+\beta\big)-\tan\beta\Big),\qquad \Gamma_-(t)=-\Gamma_+(-t),\qquad \gamma_\pm=(\Gamma_\pm)^{-1}.
+\end{equation}
+These functions are analytic near $0$, $\Gamma_\pm(0)=0$, $\Gamma_\pm'(0)=1$ and $\Gamma_\pm''(0)=\pm\tan\beta$. The function $\Gamma_+$ is the inverse of $g$ in a normalized form:
+\begin{equation}\label{gGam}
+g\Big(\tan\beta+\frac q{2\cos^2\!\beta}\Big)=\gamma_+(q),\qquad \gamma_-(q)=-\gamma_+(-q).
+\end{equation}
+For small $\delta>0$ put
+\begin{equation}\label{f0}
+\vp_0(y)=\frac{4\delta^2}N\sin(Ny),\qquad f_0(u)=-\frac{\vp_0(u)}{2\cos^2\!\beta},\qquad \sinh\frac\kappa2=\delta\ (\kappa>0),\qquad \lambda=e^{-\kappa}.
+\end{equation}
+So $\delta\le\kappa\le2\delta$ for small $\delta$, $\kappa=2\delta+O(\delta^3)$, and
+\begin{equation}\label{lam}
+\lambda+\lambda^{-1}-2=4\delta^2=\vp_0'(0),\qquad \vp_0(-y)=-\vp_0(y),\qquad \vp_0(\per-y)=-\vp_0(y).
+\end{equation}
+For $N=4$ we have $f_0(u)=-\delta^2\sin4u$.
+
+\begin{proposition}\label{prop:dyn}
+For every small $\delta$ there are a $C^\infty$ function $f$ of period $\per$ and continuous functions $U,L$ on $[0,\per]$ with $U=L=\tan\beta$ at both end points and $L<\tan\beta<U$ on $(0,\per)$ such that $F_f$ maps the graph of $U$ onto itself and the graph of $L$ onto itself, and such that the function $R$ of period $2\per$ with
+\[
+R(u)=U(u)\ \ (0\le u\le\per),\qquad R(u)=L(u-\per)\ \ (\per\le u\le2\per)
+\]
+is $C^\infty$. For every $k$ there are $C_k$ and $\delta_k>0$ such that $\nr{R-\tan\beta}{C^k}\le C_k\delta$ for $\delta\le\delta_k$.
+\end{proposition}
+
+Sections~\ref{s:dyn}--\ref{s:end} contain the proof. Theorem~\ref{thm:main} is deduced from it in Section~\ref{s:end}.
+
+\subsection{Standard form}
+For a sign $\si\in\{+,-\}$ and a function $\vp$ let
+\begin{equation}\label{std}
+\cF_{\si,\vp}(y,q)=\big(y+\gamma_\si(q'),\,q'\big),\qquad q'=q+\vp(y).
+\end{equation}
+Put $\Phi_+(u,S)=\big(-u,\,2\cos^2\!\beta\,(S-\tan\beta)\big)$ and $\Phi_-(u,S)=\big(u,\,-2\cos^2\!\beta\,(S-\tan\beta)\big)$. Then
+\begin{equation}\label{conj}
+\Phi_\si\circ F_f=\cF_{\si,\vp}\circ\Phi_\si,\qquad \vp(y)=\begin{cases}2\cos^2\!\beta\,f(-y),&\si=+,\\-2\cos^2\!\beta\,f(y),&\si=-.\end{cases}
+\end{equation}
+Indeed, let $S'=S+f(u)$ and $u'=u-g(S')$. For $\si=+$ we have $q'=q+2\cos^2\!\beta f(-y)$ and $y'=-u'=y+g(S')=y+\gamma_+(q')$. For $\si=-$ we have $q'=q-2\cos^2\!\beta f(y)$ and $y'=u'=y-\gamma_+(-q')=y+\gamma_-(q')$. For $f=f_0$ both choices give $\vp=\vp_0$. In the coordinates $\Phi_+$ the points with $u<0$ close to the fixed point have $y>0$, in the coordinates $\Phi_-$ those with $u>0$. So we can treat both sides of the fixed point by looking at $y>0$ for both signs.
+
+\subsection{Decreasing curves}\label{ss:curves}
+Orbits $(y_n,q_n)$ of $\cF_{\si,\vp}$ satisfy $q_n=\Gamma_\si(y_n-y_{n-1})$ and
+\begin{equation}\label{rec}
+\Gamma_\si(y_{n+1}-y_n)-\Gamma_\si(y_n-y_{n-1})=\vp(y_n).
+\end{equation}
+Since $\Gamma_\si(t)=-\Gamma_{-\si}(-t)$, the reversed sequence $z_n=y_{-n}$ satisfies \eqref{rec} with $-\si$ in place of $\si$:
+\begin{equation}\label{reverse}
+\vp(z_n)=\Gamma_\si(z_{n-1}-z_n)-\Gamma_\si(z_n-z_{n+1})=\Gamma_{-\si}(z_{n+1}-z_n)-\Gamma_{-\si}(z_n-z_{n-1}).
+\end{equation}
+
+Let $w$ be a small $C^1$ function on an interval in $(0,\infty)$, and let $M$ be an increasing $C^1$ map with $M(y)<y$ such that, wherever the expressions are defined,
+\begin{equation}\label{dec}
+w(y)=\Gamma_\si\big(y-M^{-1}(y)\big),\qquad \vp(y)=w(M(y))-w(y)=\Gamma_\si(M(y)-y)-\Gamma_\si\big(y-M^{-1}(y)\big).
+\end{equation}
+We say that $w$ is a \emph{decreasing curve of type $\si$ for $\vp$, with map $M$}. Then the graph $\{q=w(y)\}$ is invariant under $\cF_{\si,\vp}$, and the first coordinate moves by $M$, towards $0$. If $\tw$ is a decreasing curve of type $-\si$ for the same function $\vp$, with map $\tM$, then by \eqref{reverse}
+\begin{equation}\label{leave}
+\big\{q=-\tw(\tM(y))=-\tw(y)-\vp(y)\big\}\ \text{is invariant under }\cF_{\si,\vp},\text{ and $y$ moves by }\tM^{-1},\text{ away from }0;
+\end{equation}
+indeed on this orbit $y_n-y_{n-1}=y_n-\tM(y_n)$ and $\Gamma_\si(y-\tM(y))=-\Gamma_{-\si}(\tM(y)-y)=-\tw(\tM(y))$. So for the map $\cF_{\si,\vp}$ the decreasing curves of type $\si$ carry orbits that \emph{arrive} at the fixed point $(0,0)$, with $q<0$, and those of type $-\si$ describe, in reversed time, orbits that \emph{leave} it, with $q>0$. Both refer to the same function $\vp$.
+
+\subsection{Potentials}
+Let $\widehat\Gamma_\si$ be the primitive of $\Gamma_\si$ with $\widehat\Gamma_\si(0)=0$, and let $V'=\vp$. If $w$ is as in \eqref{dec} and $\cW'=w$, then
+\begin{equation}\label{HJ}
+V(y)=\cW(M(y))-\cW(y)-\widehat\Gamma_\si(M(y)-y)+\mathrm{const},
+\end{equation}
+because the derivative of the right-hand side is $w(M)M'-w-\Gamma_\si(M-y)(M'-1)$, and $\Gamma_\si(M(y)-y)=w(M(y))$.
+
+\section{The unperturbed curves near the fixed point}\label{s:local}
+
+\begin{lemma}\label{l:koenigs}
+There are absolute constants $\eps_0\in(0,\frac1{10})$ and $C$ such that for small $\delta$ and $\si=\pm$ there is a unique analytic function $\cY_\si(\zeta)=\zeta+O(\zeta^2)$ in $|\zeta|\le\eps_0$, real for real $\zeta$, with
+\begin{equation}\label{koe}
+\Gamma_\si\big(\cY_\si(\lambda^2\zeta)-\cY_\si(\lambda\zeta)\big)-\Gamma_\si\big(\cY_\si(\lambda\zeta)-\cY_\si(\zeta)\big)=\vp_0(\cY_\si(\lambda\zeta)).
+\end{equation}
+Moreover $|\cY_\si(\zeta)-\zeta|\le C|\zeta|^2$ and $\cY_-(\zeta)=-\cY_+(-\zeta)$; for $|\zeta|\le\eps_0/2$ we have $|\cY_+(\zeta)-\cY_-(\zeta)|\le C\kappa|\zeta|^2$; and the coefficient of $\zeta^2$ in $\cY_\si$ is
+\begin{equation}\label{csi}
+\cc_\si=\si\tan\beta\,\frac{(1-\lambda)(1+\lambda)}{2(1+\lambda+\lambda^2)}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $\cY=\sum_{k\ge1}\cc_k\zeta^k$ with $\cc_1=1$, and $|\sum a_k\zeta^k|_\rho=\sum|a_k|\rho^k$ for power series; this norm is submultiplicative. Put $\mu_k=1-\lambda^k$, $D_1(\zeta)=\cY(\lambda^2\zeta)-\cY(\lambda\zeta)$ and $D_0(\zeta)=\cY(\lambda\zeta)-\cY(\zeta)$. Their coefficients are $-\lambda^k\mu_k\cc_k$ and $-\mu_k\cc_k$. Let $\Gamma^\circ(t)=\Gamma_\si(t)-t$, a power series that starts with $\si\frac{\tan\beta}2t^2$, and $\vp^\circ(y)=\vp_0(y)-4\delta^2y=O(\delta^2y^3)$. As $4\delta^2=\lambda^{-1}(1-\lambda)^2$, comparison of the coefficients of $\zeta^k$ in \eqref{koe} gives
+\begin{equation}\label{coeff}
+d_k\cc_k=-\big[\Gamma^\circ(D_1)-\Gamma^\circ(D_0)\big]_k+\big[\vp^\circ(\cY(\lambda\,\cdot))\big]_k,\qquad d_k=\mu_k^2-\lambda^{k-1}(1-\lambda)^2=(1-\lambda^{k-1})(1-\lambda^{k+1}),
+\end{equation}
+where $[\,\cdot\,]_k$ is the coefficient of $\zeta^k$. For $k=1$ both sides vanish. Let $n(\cY)=\sum_k\mu_k|\cc_k|\rho^k$ and $\nu(\cY)=n(\cY)/\kappa$. Then $|D_0|_\rho,|D_1|_\rho\le n(\cY)$, and $|\cY|_\rho\le n(\cY)/\mu_1\le2\nu(\cY)$, because $\mu_k\ge\mu_1\ge\kappa/2$. So, if $\nu(\cY)$ is smaller than an absolute constant, the right-hand side of \eqref{coeff} has norm at most $C\kappa^2(\nu(\cY)^2+\nu(\cY)^3)$. For $k\ge2$ we have $\mu_k/d_k\le1/(1-\lambda^{k-1})\le2/\kappa$. Hence the map that sends $h=\sum_{k\ge2}\cc_k\zeta^k$ to the series whose coefficients are determined by \eqref{coeff} satisfies $\nu(\text{new }h)\le C(\nu(\cY)^2+\nu(\cY)^3)$, where $\nu(\cY)\le\rho+\nu(h)$ since $\mu_1\le\kappa$. The same estimates for differences give the Lipschitz constant $C(\rho+\nu(h))$. So there are absolute $\eps_0$ and $C'$ such that for every $\rho\le\eps_0$ this map is a contraction of the ball $\{\nu(h)\le C'\rho^2\}$ into itself. The coefficients are also determined recursively by \eqref{coeff}, so the fixed point is unique and does not depend on $\rho$, and with $\rho=|\zeta|$ we get $|h(\zeta)|\le|h|_\rho\le2\nu(h)\le C|\zeta|^2$. The coefficients are real. Since $\vp_0$ is odd and $\Gamma_-(t)=-\Gamma_+(-t)$, the function $-\cY_+(-\zeta)$ solves \eqref{koe} for $\si=-$, so it equals $\cY_-(\zeta)$.
+
+Let $\Delta=\cY_+-\cY_-$, and let $\Gamma^\sharp(t)=\Gamma_+(t)-\Gamma_-(t)=\Gamma_+(t)+\Gamma_+(-t)$, an even function with $\Gamma^\sharp(t)=O(t^2)$. We subtract the equations \eqref{coeff} for $\si=\pm$ and use the norm with radius $\rho/2$, $\rho\le\eps_0$. The terms in which only $\cY$ changes contribute at most $\frac12\nu(\Delta)$ to $\nu(\Delta)$, by the Lipschitz estimate. The remaining term is $\Gamma^\sharp(D_1)-\Gamma^\sharp(D_0)$ for $\cY=\cY_-$, which is $D_1-D_0$ times a power series in $D_0,D_1$ without constant term. The coefficients of $D_1-D_0$ are $\mu_k^2\cc_k$, and $\mu_k\le k\kappa$, so $|D_1-D_0|_{\rho/2}\le\kappa^2\sum k^22^{-k}|\cc_k|\rho^k\le C\kappa^2\rho$ and $|\Gamma^\sharp(D_1)-\Gamma^\sharp(D_0)|_{\rho/2}\le C\kappa^3\rho^2$. Hence $\nu(\Delta)\le C\kappa\rho^2+\frac12\nu(\Delta)$, and $|\Delta(\zeta)|\le C\kappa|\zeta|^2$ for $|\zeta|=\rho/2$.
+
+For $k=2$ we have $d_2=(1-\lambda)(1-\lambda^3)$, $[\Gamma^\circ(D_1)-\Gamma^\circ(D_0)]_2=\si\frac{\tan\beta}2(1-\lambda)^2(\lambda^2-1)$, and $\vp^\circ$ has no quadratic term. This gives \eqref{csi}.
+\end{proof}
+
+\subsection{Time coordinates}
+Put
+\begin{equation}\label{Y}
+Y_\si(x)=\cY_\si(e^{-\kappa x}),\qquad m_\si(Y_\si(x))=Y_\si(x+1),\qquad w^0_\si(y)=\Gamma_\si\big(y-m_\si^{-1}(y)\big).
+\end{equation}
+By \eqref{koe}, $w^0_\si$ is a decreasing curve of type $\si$ for $\vp_0$, with map $m_\si$. In the time coordinate $x$ the map $m_\si$ is the translation by $1$. The functions $\cY_\si$ are univalent near $0$, uniformly in $\delta$. So there is an absolute $c_0>0$ such that $m_\si(y)=\cY_\si(\lambda\cY_\si^{-1}(y))$, $m_\si^{-1}$ and $w^0_\si$ are analytic in $|y|\le4c_0$, vanish at $0$, and
+\begin{equation}\label{w0}
+|w^0_\si(y)|\le C\kappa|y|\quad(|y|\le4c_0),\qquad w^0_\si(y)=-\kappa y\,(1+O(|y|+\kappa)),\qquad w^0_-(y)=-w^0_+(-y).
+\end{equation}
+For the first two statements note that $y-m_\si^{-1}(y)=\cY_\si(\zeta)-\cY_\si(\zeta/\lambda)$ for $y=\cY_\si(\zeta)$; the third one follows from $m_-(y)=-m_+(-y)$. Put
+\begin{equation}\label{W}
+W_\si(x)=w^0_\si(Y_\si(x))=\Gamma_\si(Y_\si(x)-Y_\si(x-1)).
+\end{equation}
+Then
+\begin{equation}\label{Wrel}
+W_\si(x+1)=W_\si(x)+\vp_0(Y_\si(x)),\qquad Y_\si(x+1)-Y_\si(x)=\gamma_\si(W_\si(x+1)).
+\end{equation}
+
+\subsection{The drift}
+Fix $\si$ and write $Y=Y_\si$, $\tY=Y_{-\si}$. The two time coordinates are related by $Y(x)=\tY(\psi(x))$. Put
+\begin{equation}\label{drift}
+\psi(x)=x+\vartheta(x),\qquad \alpha(x)=\psi(x+1)-\psi(x)-1=\vartheta(x+1)-\vartheta(x).
+\end{equation}
+
+\begin{lemma}\label{l:drift}
+There are absolute constants $c_1>0$ and $C$ such that, with $\zeta=e^{-\kappa x}$, for all complex $x$ with $|\zeta|\le c_1$,
+\[
+|\vartheta(x)|\le C|\zeta|,\qquad \alpha(x)=(1-\lambda)\,\zeta\,\mathfrak a(\zeta),\qquad \tfrac14\tan\beta\le|\mathfrak a(\zeta)|\le C,\qquad \re(\si\,\mathfrak a(\zeta))>0 .
+\]
+In particular $\alpha$ is real for real $x$, has a constant sign, and is comparable to $\kappa e^{-\kappa x}$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{l:koenigs}, $\cY_{-\si}^{-1}(\cY_\si(\zeta))=\zeta\,(1+\kappa\zeta\,\Theta(\zeta))$, where $\Theta$ is analytic and bounded by $C$ in $|\zeta|\le c$, and $\Theta(0)=(\cc_\si-\cc_{-\si})/\kappa=2\cc_\si/\kappa$. Hence $\vartheta(x)=-\kappa^{-1}\log(1+\kappa\zeta\,\Theta(\zeta))=-\zeta\,\Theta_1(\zeta)$, where $\Theta_1$ is analytic and bounded and $\Theta_1(0)=2\cc_\si/\kappa$. If $\Theta_1(\zeta)=\sum_{j\ge0}t_j\zeta^j$, then
+\[
+\alpha(x)=-\lambda\zeta\,\Theta_1(\lambda\zeta)+\zeta\,\Theta_1(\zeta)=(1-\lambda)\zeta\,\mathfrak a(\zeta),\qquad \mathfrak a(\zeta)=\sum_{j\ge0}\frac{1-\lambda^{j+1}}{1-\lambda}\,t_j\zeta^j .
+\]
+As $\frac{1-\lambda^{j+1}}{1-\lambda}\le j+1$, the function $\mathfrak a$ is analytic and has a bounded derivative in a smaller disc of absolute radius. By \eqref{csi}, $\mathfrak a(0)=2\cc_\si/\kappa\to\frac23\si\tan\beta$ as $\delta\to0$. This gives the estimates for small $c_1$ and $\delta$.
+\end{proof}
+
+\section{Gevrey norms}\label{s:gevrey}
+For a closed interval $I\subset\R$ (possibly $I=\R$), $0<\vr\le1$ and $h\in C^\infty(I)$ put
+\begin{equation}\label{norm}
+\nr h{I,\vr}=\sum_{k\ge0}\frac{\vr^{2k}}{k!^2}\,\sup_I|h^{(k)}|\in[0,\infty].
+\end{equation}
+The norm is nondecreasing in $\vr$ and $I$, and $\nr h{I_1\cup I_2,\vr}\le\nr h{I_1,\vr}+\nr h{I_2,\vr}$. Norms of this kind, with a rule for compositions as in Lemma~\ref{l:gev}(c), were used by Marco and Sauzin \cite{MS03}. We include the short proofs.
+
+\begin{lemma}\label{l:gev}
+Let $0<\vr'<\vr\le1$, and let $I,J$ be closed intervals.
+\begin{enumerate}
+\item[(a)] $\nr{h_1h_2}{I,\vr}\le\nr{h_1}{I,\vr}\nr{h_2}{I,\vr}$. If $G(v)=\sum_jG_jv^j$ with $|G_j|\le A\,t^{-j}$, and $\nr v{I,\vr},\nr h{I,\vr}\le t/4$, then $\nr{G(v)}{I,\vr}\le2A$ and $\nr{G(v+h)-G(v)}{I,\vr}\le4At^{-1}\nr h{I,\vr}$.
+\item[(b)] $\nr{h'}{I,\vr'}\le(\vr-\vr')^{-2}\nr h{I,\vr}$.
+\item[(c)] Let $u(x)=x+s+\xi(x)$ on $I$ with a constant $s$, $\nr\xi{I,\vr'}\le\vr^2-\vr'^2$ and $u(I)\subset J$. Then $\nr{h\circ u}{I,\vr'}\le\nr h{J,\vr}$. If moreover $x+s+t\xi(x)\in J$ for all $x\in I$, $t\in[0,1]$, then $\nr{h\circ u-h(\cdot+s)}{I,\vr'}\le\nr\xi{I,\vr'}\nr{h'}{J,\vr}$.
+\item[(d)] Let $u(x)=x+s+\xi(x)$ on $I=[x_1,x_2]$, $\eps:=\nr\xi{I,\vr}\le\vr^2-\vr'^2$ and $\sup_I|\xi'|\le\frac12$. Then $u$ is injective, $u(I)\supset I'':=[x_1+s+\eps,x_2+s-\eps]$, and $u^{-1}(\xb)=\xb-s+\check\xi(\xb)$ on $I''$ with $\nr{\check\xi}{I'',\vr'}\le\eps$.
+\item[(e)] If $h$ is analytic with $|h|\le A$ in the complex $1$-neighbourhood of $I$, then $\nr h{I,\vr}\le3A$. If $|h|\le A$ in the complex $2$-neighbourhood of $I+s$, and $\nr\xi{I,\vr},\nr\eta{I,\vr}\le\frac18$, then $\nr{h(\cdot+s+\xi)}{I,\vr}\le6A$ and $\nr{h(\cdot+s+\xi+\eta)-h(\cdot+s+\xi)}{I,\vr}\le CA\nr\eta{I,\vr}$.
+\item[(f)] If $I$ is bounded, $h_1'=h$ on $I$ and $h_1$ vanishes at a point of $I$, then $\nr{h_1}{I,\vr}\le(|I|+1)\nr h{I,\vr}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By the Leibniz rule $\frac1{k!^2}|(h_1h_2)^{(k)}|\le\sum_i\frac{|h_1^{(i)}||h_2^{(k-i)}|}{k!\,i!\,(k-i)!}$, and $i!\,(k-i)!\le k!$. The second statement follows from $\nr{(v+h)^j-v^j}{}\le j(t/2)^{j-1}\nr h{}$ and $\sum_jj2^{-(j-1)}=4$.
+
+(b) With $t=\vr'/\vr$ we have $\frac{\vr'^{2k}}{k!^2}=\big((k+1)t^k\big)^2\vr^{-2}\,\frac{\vr^{2(k+1)}}{(k+1)!^2}$ and $(k+1)t^k(1-t)\le(1+t+\dots+t^k)(1-t)\le1$.
+
+(c) Let $n_i=\frac{\vr'^{2i}}{i!^2}\sup_I|u^{(i)}|$ for $i\ge1$. Then $\sum_{i\ge1}n_i\le\vr'^2+\nr\xi{I,\vr'}\le\vr^2$. By the formula of Fa\`a di Bruno
+\[
+\frac{(h\circ u)^{(k)}}{k!}=\sum h^{(m)}(u)\prod_i\frac1{m_i!}\Big(\frac{u^{(i)}}{i!}\Big)^{m_i},
+\]
+where the sum is over all $(m_i)_{i\ge1}$ with $\sum im_i=k$, and $m=\sum m_i$. Hence
+\[
+\frac{\vr'^{2k}}{k!^2}\sup_I|(h\circ u)^{(k)}|\le\sum\frac1{k!}\sup_J|h^{(m)}|\prod_i\frac{(i!\,n_i)^{m_i}}{m_i!}\le\sum\frac{\sup_J|h^{(m)}|}{m!}\prod_i\frac{n_i^{m_i}}{m_i!},
+\]
+because $m!\prod_ii!^{m_i}\le k!$: the number $k!/\prod i!^{m_i}$ counts the words of length $k$ in $m$ letters in which each letter has a prescribed positive multiplicity, and at least $m!$ of these words begin with a permutation of the $m$ letters. Summation over $k$ gives $\nr{h\circ u}{I,\vr'}\le\sum_m\frac{\sup_J|h^{(m)}|}{m!^2}\big(\sum_in_i\big)^m\le\nr h{J,\vr}$. For the second statement write $h(x+s+\xi)-h(x+s)=\xi\int_0^1h'(x+s+t\xi)\,dt$ and apply (a) and the first statement to $t\xi$.
+
+(d) The first two statements are clear. The function $\check\xi$ is the fixed point of $\check\xi\mapsto-\xi\circ(\cdot-s+\check\xi)$ on $I''$. Start with $\check\xi_0=0$. If $\nr{\check\xi_k}{I'',\vr'}\le\eps$, then $\cdot-s+\check\xi_k$ maps $I''$ into $I$, and (c) gives $\nr{\check\xi_{k+1}}{I'',\vr'}\le\eps$. The iteration is a contraction with factor $\frac12$ in the sup norm. All derivatives are bounded uniformly in $k$, so by the theorem of Arzel\`a and Ascoli they converge too, and the bound passes to the limit.
+
+(e) By Cauchy's estimate $\sup_I|h^{(k)}|\le k!A$, so $\nr h{I,\vr}\le A\sum_k\vr^{2k}/k!\le eA$. For the second part expand $h(x+s+v)=\sum_k\frac{h^{(k)}(x+s)}{k!}v^k$; the functions $h^{(k)}/k!$ are bounded by $A$ in the $1$-neighbourhood of $I+s$, so their norms are at most $3A$, and we conclude as in (a).
+
+(f) This is immediate from \eqref{norm}.
+\end{proof}
+
+\begin{lemma}\label{l:chi}
+There are an absolute $\vr_*\in(0,\frac12)$ and a function $\chi\in C_c^\infty(\R)$ with $\chi\ge0$, $\supp\chi\subset[-0.2,1.2]$, $\sum_{n\in\Z}\chi(x+n)=1$ for all $x$, and $\nr\chi{\R,\vr_*}<\infty$.
+\end{lemma}
+
+\begin{proof}
+Let $x>0$. On the disc $|z-x|\le x/2$ we have $\re z\ge\frac x2$ and $|z|\le\frac{3x}2$, hence $\re(1/z)\ge\frac2{9x}$, and by Cauchy's estimate $|\partial^ke^{-1/x}|\le k!(2/x)^ke^{-2/(9x)}\le k!\,(9k/e)^k\le9^kk!^2$. So $h(x)=e^{-1/x}1_{x>0}$ has a finite norm $\nr h{\R,\vr}$ if $\vr<\frac13$. By Lemma~\ref{l:gev}(a) the same is true for a multiple $\chi_0$ of $h(0.2+x)h(0.2-x)$ with integral $1$; its support is $[-0.2,0.2]$. Fix $\vr_*<\frac13$ and take $\chi=\chi_0*1_{[0,1]}$. Then $\sup|\chi^{(k)}|\le\sup|\chi_0^{(k)}|$.
+\end{proof}
+
+\section{One iteration in the time coordinate}\label{s:step}
+Fix $\si$ and write $Y,W,w^0,m,\Gamma,\gamma$ for $Y_\si,W_\si,w^0_\si,m_\si,\Gamma_\si,\gamma_\si$. Let $X\ge0$ be so large that $\zeta:=e^{-\kappa X}\le c_1/4$, where $c_1$ is the constant of Lemma~\ref{l:drift}, decreased if necessary so that $c_1\le\eps_0/2$ and the power series in $Y$ used below converge. We work on $[X,X+20]$; $\delta$ is so small that $e^{25\kappa}\le2$. On the complex $2$-neighbourhood of $[X-1,X+20]$ we have $|e^{-\kappa x}|\le2\zeta$, and Lemmas~\ref{l:koenigs}, \ref{l:drift} and \eqref{w0} give
+\begin{equation}\label{sizes}
+|Y|\le C\zeta,\ \ |Y|^{-1}\le\tfrac C\zeta,\ \ |Y'|\le C\kappa\zeta,\ \ |Y'|^{-1}\le\tfrac C{\kappa\zeta},\ \ |W|\le C\kappa\zeta,\ \ |\vartheta|\le C\zeta,\ \ |\alpha|\le C\kappa\zeta,\ \ |\alpha|^{-1}\le\tfrac C{\kappa\zeta},
+\end{equation}
+and the same for $Y_{-\si}$, $W_{-\si}$. By Lemma~\ref{l:gev}(e) the norms $\nr\cdot{[X-1,X+20],\vr}$, $\vr\le1$, of these functions have the same bounds.
+
+\subsection{Orbits}
+Let $\vp=\vp_0+\vp_1$. If a point of the plane has the coordinates $y=Y(x)$, $q=W(x)+r$, we call $x$ its \emph{position} and $r$ its \emph{deviation}. Let $x_n(x)=x+n+\xi_n(x)$ and $r_n(x)$, $x\in I$, be the positions and the deviations of a family of points. By \eqref{std} and \eqref{Wrel} their images under $\cF_{\si,\vp}$ satisfy
+\begin{equation}\label{step}
+\begin{gathered}
+q'=W(x_n+1)+s_n,\qquad s_n=r_n+\vp_1(Y(x_n)),\\
+y'=Y(x_n+1)+h_n,\qquad h_n=\gamma\big(W(x_n+1)+s_n\big)-\gamma\big(W(x_n+1)\big),\\
+Y(x_{n+1})=y',\qquad x_{n+1}=x_n+1+\eta_n,\qquad \xi_{n+1}=\xi_n+\eta_n,\qquad r_{n+1}=q'-W(x_{n+1}).
+\end{gathered}
+\end{equation}
+Put also
+\begin{equation}\label{J}
+J_n=\int_{Y(x_n+1)}^{Y(x_{n+1})}\big[w^0(z)-\Gamma(z-Y(x_n))\big]\,dz .
+\end{equation}
+
+\begin{lemma}\label{l:step}
+There is an absolute $c>0$ such that the following holds. Let $I\subset[X,X+5]$, $0\le n\le14$, $\vr\le1$, and let all norms be $\nr\cdot{I,\vr}$. If $\nr{\xi_n}{}\le\frac1{16}$ and $\nr{s_n}{}\le c\kappa\zeta$, then $x_{n+1}$ is well defined by \eqref{step}, and
+\[
+\nr{h_n}{}\le C\nr{s_n}{},\qquad \nr{\eta_n}{}\le\frac{C\nr{s_n}{}}{\kappa\zeta}\le\frac1{16},\qquad \nr{r_{n+1}}{}\le C\nr{s_n}{},\qquad \nr{J_n}{}\le C\nr{s_n}{}^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{l:gev}(e) and \eqref{sizes}, $\nr{W(x_n+1)}{}\le C\kappa\zeta$, $\nr{Y(x_n+1)}{}\le C\zeta$ and $\nr{Y(x_n+1)^{-1}}{}\le C/\zeta$. As $\gamma$ is analytic near $0$, Lemma~\ref{l:gev}(a) gives the bound for $h_n$. Put $y_1=Y(x_n+1)$ and write $\cY_\si^{-1}(y)=y\,\omega(y)$ with $\omega$ analytic and without zeros near $0$. Then $-\kappa x=\log y+\log\omega(y)$ for $y=Y(x)$, and \eqref{step} says
+\[
+\eta_n=-\frac1\kappa\Big[\log\Big(1+\frac{h_n}{y_1}\Big)+\log\omega(y_1+h_n)-\log\omega(y_1)\Big].
+\]
+Since $\nr{h_n/y_1}{}\le C\nr{s_n}{}/\zeta\le\frac14$, this defines $\eta_n$, and $\nr{\eta_n}{}\le C\nr{s_n}{}/(\kappa\zeta)$. By Lemma~\ref{l:gev}(e), $\nr{W(x_n+1+\eta_n)-W(x_n+1)}{}\le C\kappa\zeta\nr{\eta_n}{}\le C\nr{s_n}{}$, and the bound for $r_{n+1}$ follows. In \eqref{J} put $z=y_1+th_n$. The integrand vanishes at $t=0$, because $w^0(y_1)=W(x_n+1)=\Gamma(Y(x_n+1)-Y(x_n))$. As $w^0$ and $\Gamma$ are analytic near $0$ with bounded coefficients, the norm of the integrand is at most $C\nr{h_n}{}$ for every $t\in[0,1]$, by Lemma~\ref{l:gev}(a), and $J_n=h_n\int_0^1(\dots)\,dt$.
+\end{proof}
+
+\begin{lemma}\label{l:potential}
+Let $V_1'=\vp_1$, let $E\in C^\infty(I)$ satisfy $E'=r_0\,\partial_x[Y(x_0)]$, and put
+\begin{equation}\label{En}
+\EE_n(x)=E(x)+\sum_{i<n}\big[V_1(Y(x_i(x)))-J_i(x)\big].
+\end{equation}
+Then $\partial_x\EE_n=r_n\,\partial_x[Y(x_n)]$ as long as the orbits are defined.
+\end{lemma}
+
+\begin{proof}
+Write $y=Y(x_n)$, $y_1=Y(x_n+1)$, $y'=Y(x_{n+1})$, and $d$ for the differential with respect to $x$. The integrand in \eqref{J} vanishes at $z=y_1$, and at $z=y'$ it equals $W(x_{n+1})-(W(x_n+1)+s_n)=-r_{n+1}$. Hence
+\[
+dJ_n=-r_{n+1}\,dy'+\Big(\int_{y_1}^{y'}\Gamma'(z-y)\,dz\Big)dy=-r_{n+1}\,dy'+\big(\Gamma(y'-y)-\Gamma(y_1-y)\big)dy=-r_{n+1}\,dy'+s_n\,dy .
+\]
+So $d(\EE_{n+1}-\EE_n)=\vp_1(y)\,dy+r_{n+1}\,dy'-s_n\,dy=r_{n+1}\,dy'-r_n\,dy$, and the claim follows by induction.
+\end{proof}
+
+\subsection{Windows}
+Let $e>0$ and $\vr\le1$. A function $r\in C^\infty([X,X+3])$ satisfies the \emph{window condition} $\WW(X,\vr,e)$ if, with $E(x)=\int_X^xr\,Y'\,dt$,
+\begin{enumerate}
+\item[(i)] $\nr{E'}{[X,X+3],\vr}\le e$;
+\item[(ii)] $E(x+1+\eta(x))=E(x)-J(x)$ whenever $x$ and $x+1+\eta(x)$ lie in $[X,X+3]$, where $\eta=\eta_0$ and $J=J_0$ are computed from \eqref{step}, \eqref{J} with $\xi_0=0$, $r_0=r$ and $\vp_1=0$.
+\end{enumerate}
+We compare the derivative of (ii) with Lemma~\ref{l:potential} for $n=1$ and see that (ii) implies $r(x+1+\eta(x))=r_1(x)$. So the curve $\{(Y(x),W(x)+r(x))\}$ is invariant under $\cF_{\si,\vp_0}$ as far as it goes. In addition (ii) says that there is no constant in the relation between the potentials. This is the exactness of the map; it means that the mean value of $E'$ over a period vanishes up to quadratic errors.
+
+\section{One correction}\label{s:stage}
+We keep $\si$ and the notation of Section~\ref{s:step}, and write $\tY,\tW,\widetilde\Gamma,\widetilde\gamma,\widetilde m,\tw^0$ for $Y_{-\si},W_{-\si},\Gamma_{-\si},\gamma_{-\si},m_{-\si},w^0_{-\si}$. Recall $\psi$, $\vartheta$ and $\alpha$ from \eqref{drift}.
+
+\begin{proposition}\label{prop:stage}
+There are absolute constants $a\in\mathbb N$, $C_*\ge1$ and $c>0$ with the following property. Let $\delta$ be small, $\zeta=e^{-\kappa X}\le c$, $\vr\in[\vr_*/2,\vr_*]$, $0<\Delta\le\vr_*/4$, $\zeta\le c\Delta$, and $\Lambda=(\kappa\zeta\Delta)^{-1}$. Let $r$ satisfy $\WW(X,\vr,e)$ with $e\le c\Lambda^{-a}$. Then there is a real function $\hb\in C_c^\infty(\R)$ with $\supp\hb\subset[X+5.8,X+7.2]$ and $\nr{\hb'}{\R,\vr}\le Ce/(\kappa\zeta)$ such that the following holds.
+\begin{enumerate}
+\item[(a)] Let $b(\tY(s))=\hb(s)$. Then $\tw=\tw^0+b'$ is a decreasing curve of type $-\si$; let $\tM$ be its map and $\vp$ the function that it defines by \eqref{dec}. The function $\vp_1=\vp-\vp_0$ vanishes outside $\tY([X+4.8,X+7.2])\subset Y([X+4.7,X+7.3])$, and $\nr{\vp_1\circ Y}{[X,X+20],\vr-\Delta/4}\le\Lambda^ae$.
+\item[(b)] For $x\in I':=[X+0.3,X+2.7]$ let $x_0(x)=x$, $r_0=r$, and let $x_n,r_n$, $n\le13$, be the positions and deviations of the images under $\cF_{\si,\vp}$. Then $\nr{x_n-x-n}{I',\vr-\Delta/2}+\nr{r_n}{I',\vr-\Delta/2}\le\Lambda^ae$.
+\item[(c)] The points in \emph{(b)} that start at $x\in[X+0.4,X+2.6]$ and have positions in $[X+10,X+13]$ form a graph $\{(Y(\xb),W(\xb)+\bar r(\xb))\}$, $\xb\in[X+10,X+13]$, and $\bar r$ satisfies $\WW(X+10,\vr-\Delta,e')$ with
+\begin{equation}\label{eprime}
+e'=C_*\big(\zeta\Delta^{-4}+\Lambda^ae\big)e .
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Put $I=[X,X+3]$ and $\vr_i=\vr-i\Delta/16$, $0\le i\le16$, so $\vr_i^2-\vr_{i+1}^2\ge\vr_*\Delta/32$. We write $O_2$ for functions whose norm, in the space under consideration, is at most $\Lambda^ae^2$. By taking $c$ small we ensure that quantities bounded by $\Lambda^ae$ are as small as the lemmas above require.
+
+\emph{Step 1: the function $\hb$.} Let $E$ be the function of the window condition. By Lemma~\ref{l:gev}(f), $\nr E{I,\vr}\le4e$. By Lemma~\ref{l:drift}, $\alpha$ has a constant sign on $[X,X+20]$. Define
+\begin{equation}\label{b}
+\hb'(s+5)=\frac{\chi(s-X-1)\,(E(s)+c_E)}{\alpha(s+4)},\qquad c_E=-\int\frac{\chi(s-X-1)E(s)}{\alpha(s+4)}\,ds\Big/\int\frac{\chi(s-X-1)}{\alpha(s+4)}\,ds .
+\end{equation}
+Here $s\in[X+0.8,X+2.2]\subset I$, and $\hb'$ is extended by $0$ to $\R$. Since $\chi\ge0$ and $\alpha$ has a constant sign, $|c_E|\le\sup|E|\le4e$. By the choice of $c_E$, which is only a normalization of the potential, the integral of $\hb'$ vanishes. So $\hb(s)=\int_{-\infty}^s\hb'$ has compact support, contained in $[X+5.8,X+7.2]$. By Lemma~\ref{l:gev}(a), Lemma~\ref{l:chi} and \eqref{sizes} the norms of $\hb'$ and $\hb$ in $\nr\cdot{\R,\vr_0}$ are at most $Ce/(\kappa\zeta)$.
+
+\emph{Step 2: the leaving curve.} Let $\omega(s)=b'(\tY(s))=\hb'(s)/\tY'(s)$, so $\nr\omega{\R,\vr_0}\le Ce/(\kappa\zeta)^2$. The value of $\tw$ at $\tY(s)$ is $\tW(s)+\omega(s)$. As \eqref{dec} requires, define $\tM^{-1}(\tY(s))=\tY(s)-\widetilde\gamma(\tW(s)+\omega(s))$. For $\omega=0$ this is $\tY(s-1)$ by \eqref{Wrel}. As in the proof of Lemma~\ref{l:step} we can write
+\begin{equation}\label{nu}
+\tM^{-1}(\tY(s))=\tY(s-1+\nu(s)),\qquad \nr\nu{\R,\vr_0}\le\frac{C\nr\omega{\R,\vr_0}}{\kappa\zeta}\le\frac{Ce}{(\kappa\zeta)^3},\qquad \nu=0\text{ outside }\supp\hb' .
+\end{equation}
+So $s\mapsto s-1+\nu(s)$ is an increasing diffeomorphism, $\tM$ is well defined and increasing, and $\tM(y)<y$. By Lemma~\ref{l:gev}(d), applied on long intervals, the inverse is $s'\mapsto s'+1+\tilde\nu(s')$ with $\nr{\tilde\nu}{\R,\vr_1}\le Ce/(\kappa\zeta)^3$. It is a translation outside $[X+4.8,X+6.2]$. Thus $\tM(\tY(s'))=\tY(s'+1+\tilde\nu(s'))$.
+
+\emph{Step 3: the potential.} Let $V'=\vp$ and $V_0'=\vp_0$. We apply \eqref{HJ}, with $-\si$ in place of $\si$, to $(\tw,\vp)$ and to $(\tw^0,\vp_0)$. Subtraction shows that
+\begin{equation}\label{V1}
+V_1(y):=b(\tM(y))-b(y)+\int_{\widetilde m(y)}^{\tM(y)}\big[\tw^0(z)-\widetilde\Gamma(z-y)\big]\,dz
+\end{equation}
+satisfies $V_1'=\vp_1$. For $y=\tY(s')$ with $s'\notin[X+4.8,X+7.2]$ all terms vanish. As $|\vartheta|\le C\zeta\le0.1$, the statement on the support of $\vp_1$ follows. The integrand vanishes at $z=\widetilde m(y)$, so by Lemma~\ref{l:gev}(a),(e) the integral has norm at most $C\nr{\tY(s'+1+\tilde\nu)-\tY(s'+1)}{}^2\le C(\zeta\nr{\tilde\nu}{})^2=O_2$ in $\nr\cdot{\R,\vr_1}$. By Lemma~\ref{l:gev}(c), $\hb(s'+1+\tilde\nu)-\hb(s'+1)=O_2$ in $\nr\cdot{\R,\vr_2}$. Hence
+\begin{equation}\label{v1}
+v_1(s'):=V_1(\tY(s'))=\hb(s'+1)-\hb(s')+g_1(s'),\qquad \nr{g_1}{\R,\vr_2}=O_2,\qquad \nr{v_1}{\R,\vr_2}\le\frac{Ce}{\kappa\zeta}.
+\end{equation}
+By Lemma~\ref{l:gev}(b), $\vp_1\circ\tY=v_1'/\tY'$ has norm at most $C\Delta^{-2}e/(\kappa\zeta)^2$ for the radius $\vr_3$. Since $Y=\tY\circ\psi$, $\psi(x)=x+\vartheta(x)$ and $\nr\vartheta{}\le C\zeta\le\vr_3^2-\vr_4^2$ (here $\zeta\le c\Delta$ is used), Lemma~\ref{l:gev}(c) gives
+\begin{equation}\label{phi1}
+\nr{\vp_1\circ Y}{[X,X+20],\vr_4}\le\frac{C\Delta^{-2}e}{(\kappa\zeta)^2},\qquad V_1\circ Y=v_1\circ\psi .
+\end{equation}
+This proves (a).
+
+\emph{Step 4: orbits.} Let all norms be $\nr\cdot{I',\vr_5}$. We have $\nr{r_0}{}\le\nr{E'}{}\nr{1/Y'}{}\le Ce/(\kappa\zeta)$. As long as $\nr{\xi_n}{}\le\vr_4^2-\vr_5^2$, Lemma~\ref{l:gev}(c) and \eqref{phi1} bound $\vp_1(Y(x_n))$ by $C\Delta^{-2}e/(\kappa\zeta)^2$. By Lemma~\ref{l:step} and induction, for $n\le13$,
+\begin{equation}\label{orb}
+\nr{r_n}{}+\nr{s_n}{}\le\frac{C\Delta^{-2}e}{(\kappa\zeta)^2},\qquad \nr{\xi_n}{}\le\frac{C\Delta^{-2}e}{(\kappa\zeta)^3},\qquad J_n=O_2 .
+\end{equation}
+This proves (b).
+
+\emph{Step 5: the potential after the correction.} Let $\EE_n$ be as in \eqref{En} and $8\le n\le13$. By Lemma~\ref{l:gev}(c) and \eqref{phi1}, $V_1(Y(x_i))-V_1(Y(x+i))=O_2$, because $(V_1\circ Y)'=(\vp_1\circ Y)Y'$. So, in $\nr\cdot{I',\vr_5}$,
+\begin{equation}\label{sum1}
+\EE_n(x)=E(x)+\sum_{0\le i<n}v_1(\psi(x+i))+O_2=E(x)+\sum_{i\in\Z}v_1(\psi(x+i))+O_2 .
+\end{equation}
+The second equality holds because $v_1(\psi(x+i))\ne0$ implies $x+i\in[X+4.7,X+7.3]$, and hence $2\le i\le7$ for $x\in I'$; terms with $x+i\notin[X-1,X+20]$ are read as $0$. We insert \eqref{v1}. The terms with $g_1$ give $O_2$. In the sum of the terms $\hb(\psi(x+i))$ we shift the index by one and use $\psi(x+i+1)=\psi(x+i)+1+\alpha(x+i)$:
+\begin{align}
+\sum_i\big[\hb(\psi(x+i)+1)-\hb(\psi(x+i))\big]
+&=-\sum_i\big[\hb(\psi(x+i)+1+\alpha(x+i))-\hb(\psi(x+i)+1)\big]\notag\\
+&=-\sum_i\alpha(x+i)\,\hb'(x+i+1)-\LL(x),\label{sum2}
+\end{align}
+where, with $\vartheta_t(x)=\vartheta(x)+t\alpha(x)$,
+\[
+\LL(x)=\sum_i\alpha(x+i)\int_0^1\big[\hb'\big(x+i+1+\vartheta_t(x+i)\big)-\hb'(x+i+1)\big]\,dt .
+\]
+At most six terms are different from zero. As $\nr{\vartheta_t}{}\le C\zeta\le\vr_4^2-\vr_5^2$, Lemma~\ref{l:gev}(b),(c) gives
+\begin{equation}\label{Lbound}
+\nr{\LL}{I',\vr_5}\le C\cdot\kappa\zeta\cdot\zeta\cdot\nr{\hb''}{\R,\vr_4}\le C\kappa\zeta^2\Delta^{-2}\nr{\hb'}{\R,\vr_0}\le C\zeta\Delta^{-2}e .
+\end{equation}
+In the main term we put $i=n'+4$ and use \eqref{b} with $s=x+n'$; the factor $\alpha(x+n'+4)$ cancels:
+\begin{align}
+-\sum_i\alpha(x+i)\,\hb'(x+i+1)&=-\sum_{n'}\chi(x+n'-X-1)\,(E(x+n')+c_E)\notag\\
+&=-E(x)-c_E-\sum_{n'}\chi(x+n'-X-1)\,\big(E(x+n')-E(x)\big).\label{sum3}
+\end{align}
+For $x\in I'$ only $n'\in\{-1,0,1\}$ contribute. If $x$ and $x+1$ lie in $I'$, then part (ii) of the window condition gives $E(x+1)-E(x)=-\big(E(x+1+\eta(x))-E(x+1)\big)-J(x)$, which is $O_2$ by Lemma~\ref{l:step} and Lemma~\ref{l:gev}(c). So the term with $n'=1$ is $O_2$, since $\chi(x-X)\ne0$ only if $x+1\in[X+0.8,X+2.2]$; the term with $n'=-1$ is the same statement at the point $x-1$. Altogether
+\begin{equation}\label{after}
+\EE_n(x)=-c_E-\LL(x)+O_2\qquad\text{in }\nr\cdot{I',\vr_5},\quad 8\le n\le13 .
+\end{equation}
+
+\emph{Step 6: the new window.} Let $\bar I=[X+10,X+13]$ and $I'_0=[X+0.4,X+2.6]$. By \eqref{orb} each $x_n$, $8\le n\le13$, is an increasing diffeomorphism of $I'$ onto its image, and $x_n(x)-x-n$ is as small as we like. For $\xb\in\bar I$ choose $n\in\{8,\dots,13\}$ and $x\in I_0'$ with $x_n(x)=\xb$, and put
+\[
+\bar E(\xb)=\EE_n(x),\qquad \bar r(\xb)=r_n(x).
+\]
+On $\bar I_1=[X+10,X+11.5]$ we can take $n=9$, and on $\bar I_2=[X+11.5,X+13]$ we can take $n=11$; by Lemma~\ref{l:gev}(d) then $x=\xb-n+\check\xi_n(\xb)$ with $\nr{\check\xi_n}{\bar I_i,\vr_6}\le\nr{\xi_n}{I',\vr_5}$.
+
+These definitions do not depend on the choice of $n$ and $x$. Let $x_n(x)=\xb=x_{n+l}(x^\flat)$ with $l\ge1$ and $x,x^\flat\in I'_0$. In each step the position grows by $1$ up to a small error, so $x^\sharp:=x_l(x^\flat)$ is as close to $x$ as we like. Hence $x^\sharp\in I'$, and the positions $x_i(x^\flat)$, $i\le l$, lie in $I$ and below $X+4.7$, where $\vp_1=0$. We apply part (ii) of the window condition $l$ times, together with the invariance of the initial curve that follows from it. The $l$-th image of the point with position $x^\flat$ is the point of the initial curve with position $x^\sharp$. So $x_n(x^\sharp)=x_{n+l}(x^\flat)=x_n(x)$, hence $x^\sharp=x$, $r_{n+l}(x^\flat)=r_n(x)$, and
+\[
+\EE_{n+l}(x^\flat)=E(x^\flat)-\sum_{i<l}J_i(x^\flat)+\sum_{l\le i<n+l}\big[V_1(Y(x_i(x^\flat)))-J_i(x^\flat)\big]=E(x)+\sum_{i<n}\big[V_1(Y(x_i(x)))-J_i(x)\big]=\EE_n(x).
+\]
+So $\bar r$ and $\bar E$ are well defined, and they are $C^\infty$ on $\bar I$; near $X+11.5$ both $n=9$ and $n=11$ are possible. By Lemma~\ref{l:potential}, $\bar E'(\xb)=\bar r(\xb)Y'(\xb)$. From \eqref{after}, \eqref{Lbound} and Lemma~\ref{l:gev}(b),(c) we get
+\[
+\nr{\bar E'}{\bar I,\vr_8}\le\sum_{i=1,2}\nr{(\bar E+c_E)'}{\bar I_i,\vr_8}\le C\Delta^{-2}\big(\zeta\Delta^{-2}e+\Lambda^ae^2\big)\le C_*\big(\zeta\Delta^{-4}+\Lambda^ae\big)e ,
+\]
+where $a$ has been increased. As $\vr_8\ge\vr-\Delta$, this is part (i) of the new window condition. For part (ii) let $\xb$ and $\xb+1+\bar\eta(\xb)$ lie in $\bar I$, where $\bar\eta,\bar J$ are computed from $\bar r$ with $\vp_1=0$. Then $\xb\le X+12.1$, and $\xb=x_n(x)$ with $n\in\{9,10\}$ and $x\in I'_0$. As $\vp_1=0$ at positions $\ge X+10$, we have $\xb+1+\bar\eta(\xb)=x_{n+1}(x)$ and
+\[
+\bar E\big(\xb+1+\bar\eta(\xb)\big)=\EE_{n+1}(x)=\EE_n(x)-J_n(x)=\bar E(\xb)-\bar J(\xb).
+\]
+The additive constant in $\bar E$ does not matter in (ii). Finally, $x_n$ is increasing, so the points form a graph over $\bar I$.
+\end{proof}
+
+\section{Closing one separatrix}\label{s:closing}
+Let $a$ and $C_*$ be the constants of Proposition~\ref{prop:stage}, and let $A_0=8a+10$. The proposition remains true if $a$ is increased, since $\Lambda\ge1$.
+
+\begin{proposition}\label{prop:close}
+Let $\si=\pm$ and let $\delta$ be small. Let $\zeta_0:=e^{-\kappa X_0}\in(\lambda\delta^6,\delta^6]$, and let $r$ satisfy $\WW(X_0,\vr_*,e_0)$ with $e_0\le\delta^{A_0}$. There are $C^\infty$ functions $\vp_1,b$ on $(0,\per/2]$ and $\hat r$ on $(0,Y_\si(X_0)]$, depending only on $r$, $X_0$, $\si$ and $\delta$, with the following properties. The functions $\vp_1$ and $b$ vanish for $y\ge2\delta^6$.
+\begin{enumerate}
+\item[(a)] $\tw=w^0_{-\si}+b'$ is, near $0$, a decreasing curve of type $-\si$ for $\vp=\vp_0+\vp_1$.
+\item[(b)] $w=w^0_\si+\hat r$ is a decreasing curve of type $\si$ for $\vp$. At the positions in $[X_0,X_0+3]$ it is the given curve, that is, $\hat r(Y_\si(x))=r(x)$. We have $|\hat r|\le\frac12|w^0_\si|$; so $w<0$.
+\item[(c)] $\vp_1,b',\hat r$ and all their derivatives tend to $0$ faster than every power of $y$ as $y\to0$. For every $k$ there is $C_k$ such that, if $\delta$ is small depending on $k$,
+\[
+\sup_y\big(|\vp_1^{(k)}|+|b^{(k+1)}|+|\hat r^{(k)}|\big)\le C_k\,\delta^{-8(k+a)}e_0 .
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For $j\ge0$ put
+\begin{gather*}
+X_j=X_0+10j,\qquad \zeta_j=e^{-\kappa X_j}\le\delta^6e^{-10\kappa j},\qquad \Delta_j=\frac{\vr_*}8\,\frac\kappa{(1+\kappa j)^2},\\
+\vr_0=\vr_*,\quad \vr_{j+1}=\vr_j-\Delta_j,\qquad e_j=e_0\,\delta^je^{-\kappa j(j-1)},\qquad \Lambda_j=(\kappa\zeta_j\Delta_j)^{-1}.
+\end{gather*}
+Since $\sum_j\kappa(1+\kappa j)^{-2}\le\kappa+\int_0^\infty(1+t)^{-2}dt\le2$, we have $\vr_j\ge\frac34\vr_*$. We claim that Proposition~\ref{prop:stage} can be applied successively at $X_j$ with $(\vr_j,\Delta_j,e_j)$, and gives $\WW(X_{j+1},\vr_{j+1},e_{j+1})$. This follows from three inequalities.
+\begin{enumerate}
+\item[1.] $\zeta_j\le c\Delta_j$, because $\zeta_j/\Delta_j\le C\delta^5(1+\kappa j)^2e^{-10\kappa j}\le C\delta^5$.
+\item[2.] $e_j\le c\Lambda_j^{-a}$. As $\zeta_j\ge\lambda\delta^6e^{-10\kappa j}$, we have $\Lambda_j\le C\delta^{-8}(1+\kappa j)^2e^{10\kappa j}\le C\delta^{-8}e^{12\kappa j}$. So, with $a'=a+1$,
+\begin{equation}\label{Lae}
+\Lambda_j^{a}e_j\le\Lambda_j^{a'}e_j\le C\delta^{-8a'}e^{12a'\kappa j}e_0\delta^j\le C\delta^2\big(\delta e^{12a'\kappa}\big)^j .
+\end{equation}
+\item[3.] $C_*(\zeta_j\Delta_j^{-4}+\Lambda_j^{a}e_j)\le\delta e^{-2\kappa j}$; then the number $e'$ in \eqref{eprime} is at most $\delta e^{-2\kappa j}e_j=e_{j+1}$. We have $\zeta_j\Delta_j^{-4}\le C\delta^6\kappa^{-4}(1+\kappa j)^8e^{-10\kappa j}\le C\delta^2e^{-2\kappa j}$, as $(1+t)^8e^{-8t}$ is bounded. By \eqref{Lae}, $\Lambda_j^ae_j\le C\delta^2e^{-2\kappa j}$ if $\delta e^{(12a'+2)\kappa}\le1$.
+\end{enumerate}
+Since $a$ is absolute, all this holds if $\delta$ is small.
+
+\emph{The functions.} Let $\hb_j$ be the function from the $j$-th step, $\supp\hb_j\subset[X_j+5.8,X_j+7.2]$, let $\hb=\sum_j\hb_j$ and $b(Y_{-\si}(s))=\hb(s)$. The construction in Steps~2 and~3 of the proof of Proposition~\ref{prop:stage} is local: the shift $\nu(s)$ depends only on $\hb'(s)$, and $\vp_1$ at the position $s'$ depends only on $\hb$ near $s'$ and near the position $s'+1+\tilde\nu(s')$ of its image. The supports of the $\hb_j$ are at distance more than $8$ from each other. So $\tw=w^0_{-\si}+b'$ is a decreasing curve of type $-\si$ for a function $\vp=\vp_0+\vp_1$, and $\vp_1=\sum_j\vp_1^{(j)}$, where $\vp_1^{(j)}$ comes from the $j$-th step and vanishes outside $Y_\si([X_j+4.7,X_j+7.3])$. This proves (a). The supports lie in $\{y\le Y_\si(X_0+4)\}\subset\{y\le2\delta^6\}$.
+
+\emph{The arriving curve.} We start with the given curve at the positions in $[X_0,X_0+3]$ and follow it under $\cF_{\si,\vp}$. By induction, its points at positions in $[X_j+0.4,X_j+13]$ are those of Proposition~\ref{prop:stage}(b),(c) for the $j$-th step. Indeed, $\vp_1^{(i)}$ with $i<j$ vanishes at the positions $\ge X_j-2.7$, and with $i>j$ at the positions $\le X_j+14.7$. A position in this range determines the point; this is shown as in Step~6 of the proof of Proposition~\ref{prop:stage}, where the argument for the independence of $n$ and $x$ did not use $n\ge8$. The ranges cover $[X_0+0.4,\infty)$, and on the overlaps both descriptions give the curve of the next window. So we obtain a $C^\infty$ function $\hat r$, and the map $M$, which sends the position of a point to the position of its image, is increasing because each $x_n$ is. The relations \eqref{dec} hold by \eqref{std}. By Proposition~\ref{prop:stage}(b) and \eqref{Lae}, $|\hat r|\le\Lambda_j^ae_j\le C\delta^2\Lambda_j^{-1}\le C\delta^2\kappa\zeta_j$ in the range of the $j$-th step; at the positions in $[X_0,X_0+3]$ part (i) of the window condition gives $|\hat r|\le Ce_0/(\kappa\zeta_0)\le\delta\kappa\zeta_0$. On the other hand $|w^0_\si(y)|\ge c\kappa y\ge c\kappa\zeta_j$ there by \eqref{w0}. This proves (b).
+
+\emph{Estimates.} In the range of the $j$-th step, Proposition~\ref{prop:stage} with Lemma~\ref{l:gev}(c),(d) and \eqref{sizes} shows that $\vp_1$, $b'$ and $\hat r$, as functions of the position $x$ in intervals of length at most $2$, have norms at most $C\Lambda_j^ae_j$ for a radius $\ge\vr_*/2$. (For $b'=\hb'/Y_{-\si}'$ one uses the coordinate of type $-\si$; the two coordinates differ by $\vartheta$.) So the $x$-derivatives of order at most $k$ are bounded by $C_k\Lambda_j^ae_j$. Since $\frac d{dy}=\frac1{Y_\si'}\frac d{dx}$ and $1/Y_\si'$ and its derivatives are bounded by $C_k/(\kappa\zeta_j)$, the $y$-derivatives of order $k$ are bounded by
+\[
+C_k(\kappa\zeta_j)^{-k}\Lambda_j^ae_j\le C_k\Lambda_j^{k+a}e_j\le C_k\,\delta^{-8(k+a)}e^{12(k+a)\kappa j}\,e_0\,\delta^je^{-\kappa j(j-1)} .
+\]
+At the positions in $[X_0,X_0+3]$ part (i) of the window condition gives $|\hat r^{(k)}|\le C_k(\kappa\zeta_0)^{-k-1}e_0$. For fixed $\delta$ and $k$ the right-hand side of the last display tends to $0$ faster than every power of $\zeta_j$ as $j\to\infty$, because of the factor $e^{-\kappa j^2}$, and $y$ is comparable to $\zeta_j$. If $\delta e^{12(k+a)\kappa}\le1$, it is at most $C_k\delta^{-8(k+a)}e_0$ for all $j$. This proves (c).
+\end{proof}
+
+\section{The unperturbed separatrix is almost closed}\label{s:start}
+In this section $\vp=\vp_0$ and $\si$ is fixed. We scale $q=\delta Q$ and write
+\begin{equation}\label{hF}
+\hF(y,Q)=\big(y+\gamma_\si(\delta Q'),\,Q'\big),\qquad Q'=Q+\tfrac4N\,\delta\sin(Ny).
+\end{equation}
+This map is analytic in $(y,Q,\delta)$ for $|\im y|<1$, $|Q|<3$ and small $\delta$. It commutes with $y\mapsto y+\per$, and it has the fixed points $z_*=(\per,0)$ and $(0,0)$. Put
+\[
+\fs(y)=\frac4N\sin\frac{Ny}2,\qquad h_0(y,Q)=\frac{Q^2}2+\frac4{N^2}\cos(Ny),\qquad\text{so that}\quad h_0(y,Q)-\frac4{N^2}=\frac12\big(Q^2-\fs(y)^2\big).
+\]
+For $N=4$, $\fs(y)=\sin2y$. The Hamiltonian vector field of a function $h$ is $\mathcal V_h=(\partial_Qh,-\partial_yh)$. As $\gamma_\si(t)=t+O(t^2)$, we have $\hF=\mathrm{id}+\delta\mathcal V_{h_0}+O(\delta^2)$. So $\hF$ is close to the time-$\delta$ map of a pendulum with the separatrices $\{Q=\pm\fs(y)\}$.
+
+\subsection{A nearly invariant function}
+\begin{lemma}\label{l:H}
+There are functions $h_1,h_2,\dots$, analytic in $\mathcal U=\{|\im y|<\frac12,\ |Q|<\frac52\}$ and $\per$-periodic in $y$, such that for every $A\ge0$ the function $H_A=\sum_{i\le A}\delta^ih_i$ satisfies
+\[
+|H_A\circ\hF-H_A|\le C_A\delta^{A+2}\qquad\text{for }|\im y|\le\tfrac14,\ |Q|\le2,
+\]
+if $\delta$ is small depending on $A$.
+\end{lemma}
+
+This is a standard fact on maps close to the identity, see \cite{BG94}. We give the proof.
+
+\begin{proof}
+Let $\Phi_i$ be the time-$\delta$ map of the vector field of $H_i=\sum_{l\le i}\delta^lh_l$. We construct $h_1,h_2,\dots$ such that $\hF-\Phi_i=O(\delta^{i+2})$, uniformly on compact subsets of $\mathcal U$ (modulo the period). For $i=0$ this holds. Suppose that it holds for $i$, and write $\hF=\Phi_i+\delta^{i+2}\mathbf e+O(\delta^{i+3})$. The vector function $\mathbf e=(\mathbf e_1,\mathbf e_2)$ is analytic in $\mathcal U$ and $\per$-periodic in $y$, since the coefficients of the expansions of $\hF$ and $\Phi_i$ in powers of $\delta$ are. Then $\Psi:=\Phi_i^{-1}\circ\hF=\mathrm{id}+\delta^{i+2}\mathbf e+O(\delta^{i+3})$.
+
+For real $\delta$ consider the form $\mu=Q\,dy$ on the cylinder $(\R/\per\Z)\times(-2,2)$. The map $\hF$ is composed of $(y,Q)\mapsto(y,Q+\frac4N\delta\sin Ny)$, which changes $\mu$ by the exact form $\frac4N\delta\sin(Ny)\,dy$, and of $(y,Q)\mapsto(y+\gamma_\si(\delta Q),Q)$, which changes $\mu$ by $Q\,d(\gamma_\si(\delta Q))$, again an exact form. So $\hF^*\mu-\mu$ is exact on the cylinder. The same holds for $\Phi_i$, the flow of a single-valued Hamiltonian, and therefore for $\Psi$. The coefficient of $\delta^{i+2}$ in the expansion of $\Psi^*\mu-\mu$ is the Lie derivative
+\[
+\mathcal L_{\mathbf e}\mu=d(Q\mathbf e_1)+\mathbf e_2\,dy-\mathbf e_1\,dQ .
+\]
+So this form is closed, and its integral over the loops $\{Q=\mathrm{const}\}$ vanishes. Hence there is a single-valued analytic function $h$ on the cylinder with $\mathbf e_2\,dy-\mathbf e_1\,dQ=-dh$, that is, $\mathbf e=\mathcal V_h$, and $h$ extends to $\mathcal U$. We put $h_{i+1}=h$. If $\delta^{i+1}h_{i+1}$ is added to the Hamiltonian, the time-$\delta$ map changes by $\delta^{i+2}\mathcal V_h+O(\delta^{i+3})$. Hence $\hF-\Phi_{i+1}=O(\delta^{i+3})$. Finally $H_A\circ\Phi_A=H_A$, so $H_A\circ\hF-H_A=H_A\circ\hF-H_A\circ\Phi_A=O(\delta^{A+2})$.
+\end{proof}
+
+Put $D_A=H_A\circ\hF-H_A$. This function vanishes at the fixed points. By the Schwarz lemma on balls of radius $\frac14$,
+\begin{equation}\label{DA}
+|D_A(z)|\le C_A\delta^{A+2}|z-z_0|\qquad\text{for }|z-z_0|\le\tfrac14,\ z_0\in\{z_*,(0,0)\}.
+\end{equation}
+
+\subsection{From one fixed point to the other}
+\begin{lemma}\label{l:transit}
+There are absolute constants $\eps_1,c_2>0$, $\eps_1\le\min\{c_0,c_1/8\}$, such that for small $\delta$ there is a real-analytic function $w_{\rm in}<0$ on $[\eps_1/4,\per)$ with the following properties.
+\begin{enumerate}
+\item[(a)] $w_{\rm in}$ is a decreasing curve of type $\si$ for $\vp_0$, with a map $M_{\rm in}$, and $M_{\rm in}^{-n}(y)\to\per$ as $n\to\infty$. For $0<v\le\eps_1$ we have $w_{\rm in}(\per-v)=\Gamma_\si(m_\si(v)-v)$.
+\item[(b)] $w_{\rm in}$ extends analytically to the complex $c_2$-neighbourhood of $[\eps_1/4,\per-\frac34\eps_1]$, and $|w_{\rm in}+\delta\fs|\le C\delta^2$ there.
+\item[(c)] For every $A$ we have $|w_{\rm in}-w^0_\si|\le C_A\delta^A$ on the complex $c_2$-neighbourhood of $[\eps_1/4,\eps_1]$, if $\delta$ is small depending on $A$.
+\item[(d)] Let $V_0(y)=\int_0^y\vp_0$ and $\cW_{\rm in}(y)=-\int_y^\per w_{\rm in}$. Then $V_0(y)=\cW_{\rm in}(M_{\rm in}(y))-\cW_{\rm in}(y)-\widehat\Gamma_\si(M_{\rm in}(y)-y)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: the curve that leaves $z_*$.} For $|\zeta|\le\eps_0$ put
+\[
+z(\zeta)=\Big(\per-\cY_\si(\zeta),\ \delta^{-1}\Gamma_\si\big(\cY_\si(\lambda\zeta)-\cY_\si(\zeta)\big)\Big).
+\]
+Then $\hF(z(\lambda\zeta))=z(\zeta)$. To see this, let $y_-,y,y_+$ be the first coordinates of $z(\lambda^2\zeta),z(\lambda\zeta),z(\zeta)$. The second coordinates of $z(\lambda\zeta)$ and $z(\zeta)$, multiplied by $\delta$, are $\Gamma_\si(y-y_-)$ and $\Gamma_\si(y_+-y)$, and by \eqref{koe} and \eqref{lam}
+\[
+\Gamma_\si(y_+-y)-\Gamma_\si(y-y_-)=-\vp_0(\cY_\si(\lambda\zeta))=\vp_0(\per-\cY_\si(\lambda\zeta))=\vp_0(y).
+\]
+Moreover $|z(\zeta)-z_*|\le C|\zeta|$. With $v=\cY_\si(\zeta)$ the second coordinate times $\delta$ is $\Gamma_\si(m_\si(v)-v)$, the expression in (a).
+
+\emph{Step 2: the values of $H_A$.} Let $|\zeta|\le2\eps_1$, where $\eps_1$ is small. By \eqref{DA},
+\begin{equation}\label{Hz}
+H_A(z(\zeta))-H_A(z_*)=\sum_{n\ge1}D_A(z(\lambda^n\zeta))=O_A\Big(\delta^{A+2}\sum_n\lambda^n|\zeta|\Big)=O_A(\delta^{A+1}|\zeta|).
+\end{equation}
+For $A=0$ this says $|Q^2-\fs(y)^2|\le C\delta|\zeta|$ at $z(\zeta)$. We also have $Q=-\frac\kappa\delta\zeta(1+O(|\zeta|+\kappa))$ and $\fs(y)=\frac4N\sin\frac{N\cY_\si(\zeta)}2=2\zeta(1+O(|\zeta|))$, where $\kappa/\delta=2+O(\delta^2)$. So $|Q+\fs(y)|\le\frac12|\fs(y)|$ if $\eps_1$ and $\delta$ are small. Hence $|Q-\fs(y)|\ge|\fs(y)|\ge|\zeta|$ and
+\begin{equation}\label{Ps}
+|Q+\fs(y)|\le C\delta\qquad\text{at }z(\zeta),\ |\zeta|\le2\eps_1 .
+\end{equation}
+
+\emph{Step 3: continuation.} Let $\tau(y)=-\frac12\log\tan\frac{Ny}4$. So $\tan\frac{Ny}4=e^{-2\tau}$, $\tau'(y)=-1/\fs(y)$, and $\tau$ increases from $-\infty$ to $\infty$ as $y$ decreases from $\per$ to $0$. Put
+\[
+\tau_0=\tfrac12\log\eps_1+\tfrac12\log\tfrac N4,\qquad \tau_3=\tau(10^{-4}\eps_1),
+\]
+and for small absolute $c_3,c_4\in(0,\frac1{10})$
+\[
+\cD=\{(y,Q):\tau_0-3\le\re\tau(y)\le\tau_3,\ |\im\tau(y)|\le4c_3,\ |Q+\fs(y)|\le c_4\}.
+\]
+For real $y\in(0,\per)$ we have $0<\fs(y)\le1$. We choose $c_3$ so small that $|\im y|\le\frac18$ and $c\le|\fs(y)|\le\frac32$ on $\cD$, and then $c_4\le\frac12\inf|\fs|$. Then $|Q|\le2$ on $\cD$, and Lemma~\ref{l:H} can be used there. Let $t_1=\kappa^{-1}\log\eps_1$ and $Z(t)=z(e^{\kappa t})$ for $\re t\le t_1$, $|\im t|\le c_3/\delta$. Then $Z(t+1)=\hF(Z(t))$. We call $\{t_1-\frac1\delta\le\re t\le t_1,\ |\im t|\le c_3/\delta\}$ the \emph{base}. Since $\tan(\frac\pi2-\frac{Nv}4)=1/\tan\frac{Nv}4$, for $t$ in the base and $\zeta=e^{\kappa t}$
+\begin{equation}\label{tauZ}
+\tau(y(Z(t)))=\frac12\log\tan\frac{N\cY_\si(\zeta)}4=\frac{\kappa t}2+\frac12\log\frac N4+\frac12\log\frac{\tan(N\cY_\si(\zeta)/4)}{N\zeta/4}.
+\end{equation}
+The last term is analytic in $\zeta$, real for real $\zeta$, and $O(|\zeta|)$. As $\eps_1e^{-2}\le\eps_1e^{-\kappa/\delta}\le|\zeta|\le\eps_1$ in the base, we get $|\im\tau|\le2c_3$ and $\tau_0-1.1\le\re\tau\le\tau_0+0.1$ there, if $\eps_1$ is small.
+
+Let $n_*=\lfloor(\tau_3-\tau_0-1)/\delta\rfloor$. We claim that for $t$ in the base and $0\le n\le n_*$ the points $\hF^n(Z(t))$ lie in $\cD$ and satisfy $|Q+\fs(y)|\le C_1\delta$ with an absolute $C_1$. Suppose that this holds up to $n$. By \eqref{Hz} for the first point and by Lemma~\ref{l:H} with $A=0$ for each step, $|h_0-\frac4{N^2}|\le C\delta+nC\delta^2\le C\delta$ at the $n$-th point, with $C$ independent of $n\le n_*$. Since $|Q+\fs(y)|\le c_4$, we have $|Q-\fs(y)|\ge c$, and so $|Q+\fs(y)|\le C_1\delta$ with $C_1$ independent of $n$. For the next point $(y',Q')$ we have $Q'=Q+O(\delta)$ and $y'=y+\gamma_\si(\delta Q')=y-\delta\fs(y)+O(\delta^2)$. Therefore
+\begin{equation}\label{tau-step}
+\tau(y')=\tau(y)+\delta+O(\delta^2),\qquad |Q'+\fs(y')|\le C_1\delta+C\delta\le c_4 .
+\end{equation}
+So $|\im\tau|\le2c_3+C\delta\le3c_3$ and $\tau_0-1.1\le\re\tau\le\tau_0+0.1+(n+1)\delta(1+C\delta)\le\tau_3-0.8$ at the next point. It lies in $\cD$, and $|h_0-\frac4{N^2}|\le C\delta$ there, so again $|Q'+\fs(y')|\le C_1\delta$. This proves the claim. Hence $Z$ extends analytically, by $Z(t+1)=\hF(Z(t))$, to
+\[
+\cX=\{t_1-\tfrac1\delta\le\re t\le t_1+n_*,\ |\im t|\le c_3/\delta\},
+\]
+with values in $\cD$, and $\tilde\tau(t):=\tau(y(Z(t)))$ satisfies $\tilde\tau(t+1)-\tilde\tau(t)=\delta+\delta^2\upsilon(t)$ with an analytic function $\upsilon$, $|\upsilon|\le C$.
+
+\emph{Step 4: the curve is a graph.} Let $\cX'=\{t_1-\frac1{2\delta}\le\re t\le t_1+n_*-\frac1{8\delta},\ |\im t|\le\frac{c_3}{2\delta}\}$. In the base \eqref{tauZ} gives $\tilde\tau'=\frac\kappa2(1+O(\eps_1))$, so $|\tilde\tau'/\delta-1|\le\frac18$ for small $\eps_1$ and $\delta$. If $t+1\in\cX'$ and $\re t\ge t_1-\frac1{2\delta}-1$, then the disc of radius $c/\delta$ about $t$ lies in the domain of $\upsilon$, and $|\upsilon'(t)|\le C\delta$ by Cauchy's estimate. A point of $\cX'$ outside the base is reached from a point of $\cX'$ in the base by at most $C/\delta$ steps $t\mapsto t+1$, and each step changes $\tilde\tau'$ by $\delta^2\upsilon'(t)=O(\delta^3)$. Hence
+\begin{equation}\label{univ}
+|\tilde\tau'(t)/\delta-1|\le\tfrac14\qquad\text{on }\cX'.
+\end{equation}
+So $\tilde\tau(t)/\delta=t+\upsilon_1(t)$ with $|\upsilon_1'|\le\frac14$, and $\upsilon_1$ is real on $\R$. This map is injective on the convex set $\cX'$. We show that its image contains
+\[
+\{\xi\in\C:\tau_4\le\delta\re\xi\le\tau_5,\ |\im\xi|\le\tfrac{c_3}{4\delta}\},\qquad \tau_4=\tau_0-\tfrac14,\quad \tau_5=\tau_3-1.7 .
+\]
+On the real axis $\tilde\tau$ takes at the left end of $\cX'$ the value $\tau_0-\frac12+O(\eps_1+\delta)$, and at the right end, by \eqref{tau-step}, a value which is at least $\tau_0-0.1-\delta+(n_*-\frac1{8\delta}-1)\delta(1-C\delta)\ge\tau_3-1.3$. For $\xi$ in the set above let $t_\xi$ be the real number with $\tilde\tau(t_\xi)/\delta=\re\xi$. By \eqref{univ} its distance to both ends is at least $\frac1{10\delta}$, so the disc $|t-t_\xi|\le2|\im\xi|\le\frac{c_3}{2\delta}$ lies in $\cX'$. The map $t\mapsto\xi-\upsilon_1(t)$ is a contraction with factor $\frac14$ of this disc into itself, because $|\xi-\upsilon_1(t)-t_\xi|\le|\im\xi|+\frac14|t-t_\xi|$. Its fixed point is a preimage of $\xi$.
+
+It follows that the curve $\{Z(t)\}$ is a graph $Q=Q_{\rm in}(y)$, where $Q_{\rm in}$ is analytic on the set of all $y$ with $\tau_4\le\re\tau(y)\le\tau_5$ and $|\im\tau(y)|\le c_3/4$. This set contains a complex $c_2$-neighbourhood of $[\eps_1/4,\per-\frac34\eps_1]$, since $\tau(\per-\frac34\eps_1)=\tau_0+\frac12\log\frac34+O(\eps_1)>\tau_4$ and $\tau(\eps_1/4)=\tau_3-\frac12\log\frac{10^4}4+O(\eps_1)<\tau_5$. On it $|Q_{\rm in}+\fs|\le C_1\delta$. Put $w_{\rm in}=\delta Q_{\rm in}$ on this range and use the formula in (a) for $0<v\le\eps_1$; both describe the same curve where they overlap. This proves (b). On the real axis $\tilde\tau$ is increasing. So $y$ decreases along the orbits, and $M_{\rm in}$, the map $y(Z(t))\mapsto y(Z(t+1))$, is increasing with $M_{\rm in}(y)<y$; by \eqref{std}, $w_{\rm in}(y)=\Gamma_\si(y-M_{\rm in}^{-1}(y))$. Finally $w_{\rm in}<0$: for $v\le\eps_1$ because $m_\si(v)<v$, and elsewhere because $w_{\rm in}=-\delta\fs+O(\delta^2)$. This proves (a).
+
+\emph{Step 5: comparison with the curve that arrives at $(0,0)$.} For $|\zeta|\le2\eps_1$ let $z^\flat(\zeta)=\big(\cY_\si(\zeta),\delta^{-1}\Gamma_\si(\cY_\si(\zeta)-\cY_\si(\zeta/\lambda))\big)$. This is the point of $\{q=w^0_\si(y)\}$ with $y=\cY_\si(\zeta)$. By \eqref{koe}, $\hF(z^\flat(\zeta))=z^\flat(\lambda\zeta)$. As in Step~2,
+\[
+H_A(z^\flat(\zeta))-H_A(0,0)=-\sum_{n\ge0}D_A(z^\flat(\lambda^n\zeta))=O_A(\delta^{A+1}|\zeta|),
+\]
+and $|Q+\fs(y)|\le C\delta$ at $z^\flat(\zeta)$. On the other hand $H_A(Z(t))-H_A(z_*)=O_A(\delta^{A+1})$ on $\cX$, by \eqref{Hz} and by adding at most $C/\delta$ increments of size $O_A(\delta^{A+2})$. Since $H_A$ is $\per$-periodic in $y$, $H_A(0,0)=H_A(z_*)$. So for $y$ in the $c_2$-neighbourhood of $[\eps_1/4,\eps_1]$, with a smaller $c_2$ if necessary, the numbers $Q_1=Q_{\rm in}(y)$ and $Q_2=w^0_\si(y)/\delta$ satisfy $|H_A(y,Q_1)-H_A(y,Q_2)|\le C_A\delta^{A+1}$. On the segment between them $\partial_QH_A=Q+O_A(\delta)=-\fs(y)+O_A(\delta)$, and $|\fs(y)|\ge c$. Hence $|Q_1-Q_2|\le C_A\delta^{A+1}$, which proves (c).
+
+\emph{Step 6.} By \eqref{HJ} the two sides of (d) differ by a constant. As $y\to\per$, the point $M_{\rm in}(y)$ tends to $\per$, the right-hand side tends to $0$, and $V_0(\per)=0$. So the constant is $0$.
+\end{proof}
+
+\subsection{The first window}
+\begin{proposition}\label{prop:window}
+Let $e^{-\kappa X_\circ}=\eps_1/2$, and let $X_0=X_\circ+n_0$, where $n_0\in\mathbb N$ is chosen such that $e^{-\kappa X_0}\in(\lambda\delta^6,\delta^6]$. For every $A$ there is $C_A$ such that, if $\delta$ is small depending on $A$, the images of the curve $\{q=w_{\rm in}(y)\}$ under $\cF_{\si,\vp_0}$ form at the positions in $[X_0,X_0+3]$ a graph $\{(Y_\si(x),W_\si(x)+r(x))\}$, and $r$ satisfies $\WW(X_0,\vr_*,C_A\delta^A)$.
+\end{proposition}
+
+\begin{proof}
+We use the notation of Section~\ref{s:step}. We may assume that $A\ge31$.
+
+\emph{Start.} For $x$ in the complex $2$-neighbourhood of $[X_\circ-1,X_\circ+4]$ the points $Y(x)$ lie in the $c_2$-neighbourhood of $[\eps_1/4,\eps_1]$. Let $r_*(x)=w_{\rm in}(Y(x))-W(x)$, $\cW^0(y)=\int_0^yw^0$ and $E(x)=\cW_{\rm in}(Y(x))-\cW^0(Y(x))$. By Lemma~\ref{l:transit}(c), $|E'|=|r_*Y'|\le C_A\delta^A$ there, so $\nr{E'}{[X_\circ-1,X_\circ+4],1}\le\bar e:=C_A\delta^A$ by Lemma~\ref{l:gev}(e). For the curve $w^0$ relation \eqref{HJ} reads $V_0(y)=\cW^0(m(y))-\cW^0(y)-\widehat\Gamma(m(y)-y)$; the constant is $0$, as one sees for $y\to0$. We subtract this from Lemma~\ref{l:transit}(d) at $y=Y(x)$ and obtain
+\begin{equation}\label{exact0}
+0=E(x+1+\eta(x))-E(x)+\int_{m(y)}^{M_{\rm in}(y)}\big[w^0(z)-\Gamma(z-y)\big]dz=E(x+1+\eta(x))-E(x)+J(x),
+\end{equation}
+with $\eta,J$ from \eqref{step}, \eqref{J} for $n=0$, $r_0=r_*$, $\vp_1=0$. So the relation in part (ii) of the window condition holds on $[X_\circ-1,X_\circ+4]$.
+
+\emph{Propagation.} Let $I=[X_\circ-\frac12,X_\circ+\frac72]$ and $x_0(x)=x$, and follow the orbits for $n\le n_0+1$ steps with $\vp_1=0$. We have $n_0\le C\delta^{-1}\log(1/\delta)\le\delta^{-2}$. Let $t_0=1/(2n_0+4)$, let $\nr\cdot n$ be the norm $\nr\cdot{I,1-nt_0}$, and let $\zeta^{(n)}=e^{-\kappa(X_\circ+n)}\ge\frac12\delta^6$. As $A\ge31$, we have $\bar e\le\delta^{30}$ for small $\delta$. We show by induction that
+\begin{equation}\label{prop}
+\nr{r_n}n\le\frac{C_2\bar e}{\kappa\zeta^{(n)}}\le C\bar e\,\delta^{-7},\qquad \nr{\xi_n}n\le\bar e\,\delta^{-18}.
+\end{equation}
+For $n=0$ this is clear by \eqref{sizes}. Suppose that it holds for all $i\le n$. By Lemma~\ref{l:step}, with $X_\circ+i-1$ in place of $X$ and the positions $(x+i)+\xi_i$,
+\[
+\nr{J_i}i\le C\bar e^2\delta^{-14},\qquad \nr{\eta_i}i\le\frac{C\nr{r_i}i}{\kappa\zeta^{(i)}}\le C\bar e\,\delta^{-14}\le\bar e\,\delta^{-15}\qquad(i\le n).
+\]
+There are at most $n_0+2\le2\delta^{-2}$ terms, and $t_0\ge\delta^3$. So $\nr{\xi_{n+1}}{n+1}\le2\bar e\delta^{-17}\le\bar e\delta^{-18}$, and by Lemma~\ref{l:gev}(b)
+\[
+\nr{\xi_{n+1}'}{n+1}\le2\delta^{-2}\delta^{-6}\bar e\delta^{-15}\le\tfrac14,\qquad \Big\|\sum_{i\le n}J_i'\Big\|_{n+1}\le2\delta^{-2}\delta^{-6}C\bar e^2\delta^{-14}\le\bar e .
+\]
+By Lemma~\ref{l:potential}, $r_{n+1}=\partial_x\EE_{n+1}\big/\big(Y'(x_{n+1})(1+\xi_{n+1}')\big)$ with $\partial_x\EE_{n+1}=E'-\sum_{i\le n}J_i'$, whose norm is at most $2\bar e$. With \eqref{sizes} and Lemma~\ref{l:gev}(e) this gives the first bound in \eqref{prop} for $n+1$, if $C_2$ is large enough. The hypotheses of Lemma~\ref{l:step} are satisfied throughout.
+
+\emph{The window at $X_0$.} For $\xb\in[X_0,X_0+3]$ let $x\in I$ be the solution of $x_{n_0}(x)=\xb$, and put $r(\xb)=r_{n_0}(x)$, $\bar E(\xb)=\EE_{n_0}(x)$. By Lemma~\ref{l:potential}, $rY'=\bar E'=\big(\partial_x\EE_{n_0}/(1+\xi_{n_0}')\big)\circ x_{n_0}^{-1}$. As $\vr_*<\frac12\le1-n_0t_0$, Lemma~\ref{l:gev}(c),(d) gives $\nr{\bar E'}{[X_0,X_0+3],\vr_*}\le4\bar e$. For part (ii) let $\xb=x_{n_0}(x)$ and $\xb+1+\bar\eta(\xb)$ lie in $[X_0,X_0+3]$. Then $x^\sharp=x_1(x)$ is again a position on the initial curve, so $\xb+1+\bar\eta(\xb)=x_{n_0+1}(x)=x_{n_0}(x^\sharp)$, and by \eqref{exact0}
+\[
+\bar E(\xb+1+\bar\eta(\xb))=\EE_{n_0}(x^\sharp)=\EE_{n_0+1}(x)=\bar E(\xb)-\bar J(\xb). \qedhere
+\]
+\end{proof}
+
+\section{End of the proof}\label{s:end}
+
+\subsection{The function \texorpdfstring{$f$}{f}}
+Let $\delta$ be small. For $\si=\pm$ apply Proposition~\ref{prop:window} with $A=A_0+1$ and then Proposition~\ref{prop:close}. We denote the resulting functions by $\vp_1^\si,b_\si,\hat r_\si$. Put $\vp_\si=\vp_0+\vp_1^\si$ on $[0,\per/2]$ with $\vp_1^\si(0)=0$. By Proposition~\ref{prop:close}(c) this is a $C^\infty$ function, and $\vp_1^\si$ vanishes to infinite order at $0$ and vanishes for $y\ge2\delta^6$. Define
+\begin{equation}\label{f}
+2\cos^2\!\beta\,f(u)=\vp_+(-u)\quad\big(-\tfrac\per2\le u\le0\big),\qquad 2\cos^2\!\beta\,f(u)=-\vp_-(u)\quad\big(0\le u\le\tfrac\per2\big),
+\end{equation}
+and extend $f$ with period $\per$. As $\vp_0$ is odd, $f-f_0$ is a $C^\infty$ function on $[-\frac\per2,\frac\per2]$ which vanishes for $|u|\ge2\delta^6$ and vanishes to infinite order at $0$. So $f\in C^\infty(\R)$.
+
+Let $\vp$ be the function that belongs to $f$ and $\si$ in the standard form \eqref{conj}. For $0\le y,v\le\per/2$ we have
+\begin{equation}\label{two-ends}
+\vp(y)=\vp_\si(y),\qquad \vp(\per-v)=-\vp_{-\si}(v).
+\end{equation}
+Indeed, for $\si=+$ we have $\vp(\per-v)=2\cos^2\!\beta f(-\per+v)=2\cos^2\!\beta f(v)=-\vp_-(v)$, and for $\si=-$ we have $\vp(\per-v)=-2\cos^2\!\beta f(\per-v)=-2\cos^2\!\beta f(-v)=-\vp_+(v)$.
+
+\subsection{The two loops}
+Fix $\si$. We construct a continuous function $w_\si$ on $[0,\per]$, zero at the end points and negative inside, whose graph is mapped onto itself by $\cF_{\si,\vp}$.
+
+\emph{Near $(\per,0)$.} Let $\tw$ be the decreasing curve from Proposition~\ref{prop:close}(a) on the side $-\si$. It has the type $-(-\si)=\si$, it belongs to the function $\vp_{-\si}$, and we call its map $\tM$. Let $v_{n-1}=\tM(v_n)$, an increasing sequence. The reversed sequence satisfies \eqref{rec} for $\si$ and $\vp_{-\si}$, so $\Gamma_\si(v_{n-1}-v_n)-\Gamma_\si(v_n-v_{n+1})=\vp_{-\si}(v_n)$. For $y_n=\per-v_n$ this reads
+\[
+\Gamma_\si(y_n-y_{n-1})-\Gamma_\si(y_{n+1}-y_n)=\vp_{-\si}(v_n)=-\vp(y_n),
+\]
+which is \eqref{rec} for $\si$ and $\vp$. Hence, for small $v>0$,
+\begin{equation}\label{wnear}
+w_\si(\per-v):=\Gamma_\si(\tM(v)-v)=\tw(\tM(v))=\tw(v)+\vp_{-\si}(v)
+\end{equation}
+defines a curve $\{q=w_\si(y)\}$ that is invariant under $\cF_{\si,\vp}$, along which $y$ decreases, and which tends to $(\per,0)$ in reversed time; recall that $q_n=\Gamma_\si(y_n-y_{n-1})$. For $3\delta^6\le v\le\eps_1$ we have $\tM(v)=m_\si(v)$, since $b_{-\si}$ vanishes near $\tM(v)$. So there \eqref{wnear} is the function $w_{\rm in}$ of Lemma~\ref{l:transit}(a). The corrections near $(\per,0)$ shift the orbits along this curve, but for $v\ge3\delta^6$ they do not change it as a set. A window describes a curve as a graph. So the corrections near one fixed point have no influence on the first window at the next one, and this is why the two signs $\si$ can be treated independently.
+
+\emph{The middle part and the arrival.} By Proposition~\ref{prop:close}, applied on both sides, $\vp=\vp_0$ at all points $y=\per-v$ with $v\ge2\delta^6$ whose position with respect to $(0,0)$, if it is defined, is at most $X_0+4.7$. So under $\cF_{\si,\vp}$ our curve continues as the graph of $w_{\rm in}$, down to $y=\eps_1/4$, and then as the curve in Proposition~\ref{prop:window}. At the positions between $X_\circ$ and $X_0$ this curve is a graph. Indeed, in the notation of the proof of Proposition~\ref{prop:window} we have $x_{n+1}=x_n\circ x_1$ on the initial curve, so the increasing map $x_n$ sends $[X_\circ,x_1(X_\circ)]$ onto $[x_n(X_\circ),x_{n+1}(X_\circ)]$, and these intervals follow each other. The deviation is at most $\delta^{20}$, by \eqref{prop} with $\bar e\le\delta^{30}$. From the positions in $[X_0,X_0+3]$ on, Proposition~\ref{prop:close}(b) continues it as the graph of $w_\si:=w^0_\si+\hat r_\si$, down to $y=0$. So $w_\si$ is defined and $C^\infty$ on $(0,\per)$, and its graph together with the two fixed points is mapped onto itself. It is negative: near $\per$ since $\tM(v)<v$, in the middle by Lemma~\ref{l:transit}, at the positions between $X_\circ$ and $X_0$ because $|w^0_\si(y)|\ge c\kappa y\ge c\delta^7$, and beyond $X_0$ by Proposition~\ref{prop:close}(b).
+
+\subsection{The function \texorpdfstring{$R$}{R}}
+Put
+\begin{equation}\label{LU}
+L(u)=\tan\beta+\frac{w_+(\per-u)}{2\cos^2\!\beta},\qquad U(u)=\tan\beta-\frac{w_-(u)}{2\cos^2\!\beta}\qquad(0\le u\le\per).
+\end{equation}
+By \eqref{conj}, $F_f$ maps the graph of $U$ onto itself, and also the graph of $S=\tan\beta+w_+(-u)/(2\cos^2\!\beta)$ over $-\per\le u\le0$. Since $F_f$ commutes with the translation by $\per$ in $u$, it maps the graph of $L$ onto itself. At the end points $L=U=\tan\beta$, and $L<\tan\beta<U$ inside. Let $R$ be the function in Proposition~\ref{prop:dyn}. It is $C^\infty$ on $(0,\per)$ and on $(\per,2\per)$. Write $R=\tan\beta+R_1/(2\cos^2\!\beta)$, and let ``flat'' stand for $C^\infty$ functions that vanish to infinite order at the point under consideration.
+
+\emph{At $u=0$.} For small $u>0$ we have $R_1(u)=-w_-(u)=-w^0_-(u)+\text{flat}$. For small $u<0$ we have $R(u)=R(u+2\per)=L(u+\per)$, so $R_1(u)=w_+(-u)=w^0_+(-u)+\text{flat}$. By \eqref{w0}, $-w^0_-(u)=w^0_+(-u)$ as analytic functions near $0$. So $R$ is $C^\infty$ near $0$.
+
+\emph{At $u=\per$.} For small $v>0$, \eqref{wnear} with $\si=-$ and Proposition~\ref{prop:close}(a) on the side $+$ give
+\[
+R_1(\per-v)=-w_-(\per-v)=-w^0_-(v)-\vp_0(v)+\text{flat}.
+\]
+For $u=\per+v$ we have $R(u)=L(v)$, and \eqref{wnear} with $\si=+$ and Proposition~\ref{prop:close}(a) on the side $-$ give $R_1(\per+v)=w_+(\per-v)=w^0_+(v)+\vp_0(v)+\text{flat}$. The analytic function $w^0_++\vp_0$ at the argument $-v$ equals $-w^0_-(v)-\vp_0(v)$. So $R$ is $C^\infty$ near $\per$.
+
+Here is a second argument for the smoothness at these two points. As $f\in C^\infty(\R)$, the map $F_f$ is a $C^\infty$ diffeomorphism, and $(0,\tan\beta)$ and $(\per,\tan\beta)$ are hyperbolic fixed points. Near $u=0$ the graph of $R$ consists of orbits that tend to $(0,\tan\beta)$ in the future, so it is contained in the local stable manifold of this point. Near $u=\per$ it consists of orbits that tend to $(\per,\tan\beta)$ in the past, so it is contained in the local unstable manifold. Both manifolds are $C^\infty$ curves, and they are graphs over the $u$-axis.
+
+\subsection{The size of \texorpdfstring{$R-\tan\beta$}{R - tan beta}}
+Let $k$ be given. Where $w_\si=w_{\rm in}$ and $y$ is not close to a fixed point, Lemma~\ref{l:transit}(b) and Cauchy's estimate give $|w_\si^{(k)}|\le C_k\delta$. The functions $w^0_\si(y)$ and $v\mapsto\Gamma_\si(m_\si(v)-v)$ are analytic and bounded by $C\delta$ in a disc of absolute radius about $0$, see \eqref{w0}; so their derivatives are at most $C_k\delta$ for $|y|,|v|\le\eps_1$. The remaining terms are the functions in Proposition~\ref{prop:close}(c) and the deviations in \eqref{prop}. The functions $f$ and $R$ do not depend on a choice of $A$, since Proposition~\ref{prop:window} contains estimates of a given curve; so we can use it with every $A$. We find that the derivatives of the remaining terms up to the order $k$ are at most $C_{k,A}\,\delta^{A-8(k+a)-20}$, if $\delta$ is small depending on $k$ and $A$; in the range of \eqref{prop} one derivative with respect to $y$ costs at most a factor $C\delta^{-7}$. We take $A=8(k+a)+21$. So $\nr{R-\tan\beta}{C^k}\le C_k\delta$ if $\delta$ is small depending on $k$. This completes the proof of Proposition~\ref{prop:dyn}. \qed
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $k\ge2$ and $\eps>0$. For small $\delta$ let $f$ and $R$ be the functions of Proposition~\ref{prop:dyn}. The function $R$ has period $2\per$, and $|R-\tan\beta|,|R'|,|R''|\le\eta$ if $\delta$ is small, where $\eta$ is the constant in Theorem~\ref{thm:reduction}. Let $K=K_R$ be the body of that theorem; so $B\subset\inte K$.
+
+(1) By Lemma~\ref{l:body} the boundary of $K$ is a $C^\infty$ curve with positive curvature, and $\Rot^2K=K$ by Theorem~\ref{thm:reduction}. If $N$ is divisible by $4$, then $-K$ is the image of $K$ under a power of $\Rot^2$, the rotation by $\frac{4\pi}N$, and so $-K=K$.
+
+(2) By \eqref{radial}, $\rho_K(\phi)=(1+R(u)^2)^{1/2}$ with $\phi=u+\arctan R(u)$. As $\delta\to0$, $R\to\tan\beta$ in $C^k$. So $\phi-u\to\beta$ in $C^k$, the inverse of $u\mapsto\phi$ converges in $C^k$, and $\rho_K\to\sec\beta$ in $C^k$.
+
+(3) The graph of $R$ consists of the graph of $U$ over $[0,\per]$, the translate by $\per$ of the graph of $L$, and the translates of both by multiples of $2\per$. As $F_f$ commutes with the translation by $\per$, it maps the graph of $R$ onto itself, and Theorem~\ref{thm:reduction} applies.
+
+(4) We have $R(\frac\per2)=U(\frac\per2)>\tan\beta>L(\frac\per2)=R(\frac{3\per}2)$. The point of $\partial K_R$ on the half-line $\{(1+is)e^{iu}:s>0\}$ is $(1+iR(u))e^{iu}$. For $u=\frac{3\per}2$ it differs from the corresponding point of $\partial\Rot K=\partial K_{R(\cdot-\per)}$, which has $R(\frac\per2)$ in place of $R(\frac{3\per}2)$. Hence $\Rot K\ne K$.
+\end{proof}
+
+\section{Real-analytic bodies}\label{s:analytic}
+
+In this section we prove Theorem~\ref{thm:analytic}. We use only Section~\ref{s:reduction}, and the notation is independent of Sections~\ref{s:dyn}--\ref{s:end}. Now $\eps$ is the small parameter, and ``$\eps$ is small'' means $0<\eps\le\eps_*$, where $\eps_*$ is decreased finitely many times. The constants $C,c>0$, which may change from line to line, and all other constants, $\eps_*$ included, depend only on the function $e$ in Proposition~\ref{prop:circle}, so in the end only on $N$ and $p$. A holomorphic function on a domain that is symmetric with respect to $\R$ is called \emph{real} if it is real on the real axis.
+
+\subsection{Maps of the line}\label{ss:line}
+For a function $R$ as in Theorem~\ref{thm:reduction} put $s(u)=u+g(R(u))$. Then $R(u)=\tan\big(\beta+\frac{s(u)-u}2\big)$, and the boundary point with the parameter $u$ is the common point of the tangent lines $L_u$ and $L_{s(u)+2\beta}$. The number $\theta$ in the definition of $D[R]$ is $s^{-1}(u)$. Hence
+\begin{equation}\label{DRs}
+-D[R](u)=\tan\Big(\beta+\frac{s(u)-u}2\Big)-\tan\Big(\beta+\frac{u-s^{-1}(u)}2\Big).
+\end{equation}
+We look for a map $s$ that commutes with the translation by $2\per$, but not with the translation by $\per$, and for which the right-hand side of \eqref{DRs} has the period $\per$. In the variable $\vartheta=\frac{Nu}2$ the periods $2\per$ and $\per$ become $2\pi$ and $\pi$.
+
+\begin{proposition}\label{prop:circle}
+Let $e$ be a real holomorphic function in a neighbourhood of $0$ with $e(0)=0$, $e'(0)=1$ and $\varkappa:=\frac12e''(0)>0$. There are $\eps_*,\rho_0,C>0$ and for every $0<\eps\le\eps_*$ a real holomorphic function $q$ of period $2\pi$ in the strip $|\im\vartheta|<\rho_0$ with
+\begin{equation}\label{qest}
+|q(\vartheta)-\eps\sin\vartheta|\le C\eps^2\qquad(|\im\vartheta|<\rho_0)
+\end{equation}
+such that for the diffeomorphism $T=\mathrm{id}+q$ of $\R$ the function
+\begin{equation}\label{calE}
+\cE[T](\vartheta)=e\big(T(\vartheta)-\vartheta\big)-e\big(\vartheta-T^{-1}(\vartheta)\big),\qquad\vartheta\in\R,
+\end{equation}
+has the period $\pi$.
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:analytic}]
+We apply the proposition to $e(t)=N\cos^2\!\beta\,\big(\tan(\beta+\frac tN)-\tan\beta\big)$, for which $\varkappa=\frac1N\tan\beta$. Put $R(u)=\tan\big(\beta+\frac1N\,q(\frac{Nu}2)\big)$. This real function has the period $\frac{4\pi}N=2\per$. For small $\eps$ it is holomorphic in $|\im u|<2\rho_0/N$, and there
+\[
+R(u)=\tan\beta+\frac\eps{N\cos^2\!\beta}\,\sin\frac{Nu}2+O(\eps^2).
+\]
+By Cauchy's estimate $\nr{R-\tan\beta}{C^2}\le C\eps$ on $\R$. So Lemma~\ref{l:body} and Theorem~\ref{thm:reduction} apply for small $\eps$. We have $s(u)=u+\frac2Nq(\frac{Nu}2)=\frac2N\,T(\frac{Nu}2)$, and \eqref{DRs} says that $-D[R](u)=\frac1{N\cos^2\beta}\,\cE[T](\frac{Nu}2)$. This function has the period $\frac{2\pi}N=\per$. Hence $\ell_{K_R}=\ell_{\Rot K_R}$, and we put $K_\eps=K_R$.
+
+The curve $u\mapsto(1+iR(u))e^{iu}$ is real-analytic, and its derivative $e^{iu}(-R+i(1+R'))$ has no zeros. So $\partial K_\eps$ is a real-analytic curve, and its curvature is positive by Lemma~\ref{l:body}. By Theorem~\ref{thm:reduction}, $\Rot K_\eps=K_{R(\cdot-\per)}$ and $\Rot^2K_\eps=K_\eps$. If $N$ is divisible by $4$, then $-K_\eps$ is the image of $K_\eps$ under a power of $\Rot^2$, so $K_\eps=-K_\eps$. For small $\eps$ we have $R(\frac\per2)>\tan\beta>R(\frac{3\per}2)$. So $\partial K_\eps$ and $\partial\Rot K_\eps$ have different points on the half-line $\{(1+is)e^{iu}:s>0\}$ with $u=\frac{3\per}2$, and $\Rot K_\eps\ne K_\eps$. By \eqref{radial},
+\[
+\rho_{K_\eps}(\phi)=\Big(\cos\big(\beta+\tfrac1N\,q(\tfrac{Nu}2)\big)\Big)^{-1},\qquad\phi=u+\beta+\tfrac1N\,q(\tfrac{Nu}2).
+\]
+By \eqref{qest} and Cauchy's estimate the second equation has, for $|\im\phi|<\rho_1:=\rho_0/N$ and small $\eps$, exactly one solution $u$ with $|\im u|\le\frac32\rho_0/N$. It depends holomorphically on $\phi$, and $u=\phi-\beta+O(\eps)$. We expand $1/\cos$ at $\beta$ and get \eqref{rho-eps}.
+\end{proof}
+
+The rest of this section contains the proof of Proposition~\ref{prop:circle}.
+
+\subsection{A formal solution}\label{ss:formal}
+For a vector field $V(\vartheta)\frac d{d\vartheta}$ let $T_V$ be the time-one map of its flow; so $T_V^{-1}=T_{-V}$.
+
+\begin{lemma}\label{l:formal}
+There are real trigonometric polynomials $X_1=\sin\vartheta$, $X_2=-\frac{2\varkappa}3\sin^2\vartheta$, $X_3,X_4,\dots$, which vanish at $0$ and $\pi$ and are invariant under $\vartheta\mapsto\pi-\vartheta$, such that for every $M\ge1$ and $V=\sum_{i\le M}\eps^iX_i$
+\[
+\cE[T_V](\vartheta)=\tfrac12\,\eps^2\sin2\vartheta+O(\eps^{M+2})\qquad(\eps\to0),
+\]
+uniformly in every strip $|\im\vartheta|\le h$.
+\end{lemma}
+
+\begin{proof}
+Let $V=O(\eps)$ be a polynomial in $\eps$ whose coefficients are trigonometric polynomials. Then $T_V^{\pm1}(\vartheta)-\vartheta$ and $\cE[T_V](\vartheta)$ are holomorphic in $\vartheta$ and $\eps$ for $|\im\vartheta|\le h$ and small $\eps$, and the coefficients of their expansions in powers of $\eps$ are trigonometric polynomials. We have $T_V-T_V^{-1}=2V+O(\eps^3)$ and $T_V+T_V^{-1}-2\,\mathrm{id}=VV'+O(\eps^4)$. As $e(t)-e(t')=(t-t')\big(1+\varkappa(t+t')+O(\eps^2)\big)$ for $t,t'=O(\eps)$, this gives
+\begin{equation}\label{E1}
+\cE[T_V]=VV'+2\varkappa V^2V'+O(\eps^4).
+\end{equation}
+If $V$ is invariant under $\vartheta\mapsto\pi-\vartheta$, then this reflection maps the orbits of $V$ to orbits of $-V$. So $T_V(\pi-\vartheta)=\pi-T_V^{-1}(\vartheta)$, and \eqref{calE} gives
+\begin{equation}\label{Esym}
+\cE[T_V](\pi-\vartheta)=-\cE[T_V](\vartheta).
+\end{equation}
+
+For $M=1$ the assertion is contained in \eqref{E1}. Suppose that $X_1,\dots,X_M$ are found, and write $\cE[T_V]=\frac12\eps^2\sin2\vartheta+\eps^{M+2}\Phi+O(\eps^{M+3})$. By \eqref{Esym}, $\Phi(\pi-\vartheta)=-\Phi(\vartheta)$. Hence the integrals of $\Phi$ over $[0,\pi]$ and over $[-\pi,0]$ vanish. Moreover $\Phi(0)=\Phi(\pi)=0$, since $T_V$ fixes $0$ and $\pi$. So $\Psi(\vartheta)=\int_0^\vartheta\Phi$ is a trigonometric polynomial that is invariant under the reflection and has zeros of order at least $2$ at $0$ and $\pi$. Therefore $X_{M+1}:=-\Psi/\sin\vartheta$ is a trigonometric polynomial with the required properties. In $\cE[T_V]$ all terms after $VV'$ are at least cubic in $V$. So if we add $\eps^{M+1}X_{M+1}$ to $V$, then $\cE[T_V]$ changes by $\eps^{M+2}(X_1X_{M+1})'+O(\eps^{M+3})=-\eps^{M+2}\Phi+O(\eps^{M+3})$. For $M=1$ we have $\Phi=2\varkappa\sin^2\vartheta\cos\vartheta$ by \eqref{E1}, and this gives $X_2$.
+\end{proof}
+
+From now on $M=20$ and $V=\sum_{i\le20}\eps^iX_i$. Let $\nu=V'(0)=\eps+O(\eps^2)$; by the symmetry $V'(\pi)=-\nu$. Put
+\begin{equation}\label{w0bar}
+w^0(\vartheta)=\tfrac12\big(\cE[T_V](\vartheta)+\cE[T_V](\vartheta+\pi)\big),\qquad \bar w(\vartheta)=\tfrac12\big(\cE[T_V](\vartheta)-\cE[T_V](\vartheta+\pi)\big).
+\end{equation}
+The function $w^0$ has the period $\pi$, and it is odd by \eqref{Esym}. At a fixed point of $T_V$ with multiplier $\lambda$ the derivative of $\cE[T_V]$ is $\lambda+\lambda^{-1}-2$. This is the same number at $0$ and at $\pi$, where the multipliers are $e^\nu$ and $e^{-\nu}$. So $\bar w$ has zeros of order at least $2$ at $0$ and $\pi$. By Lemma~\ref{l:formal} and the maximum principle for $\bar w/\sin^2\vartheta$,
+\begin{equation}\label{wbar}
+|\bar w(\vartheta)|\le C_h\,\eps^{22}\,|\sin^2\vartheta|\qquad(|\im\vartheta|\le h).
+\end{equation}
+
+\subsection{Two families of orbits}\label{ss:families}
+Let $e_1=e$, $e_2(t)=-e(-t)$, and
+\begin{equation}\label{Li}
+\cL_i[S](x)=e_i\big(S(x+1)-S(x)\big)-e_i\big(S(x)-S(x-1)\big),\qquad i=1,2 .
+\end{equation}
+For $H>0$ let $\Pi_H=\{x\in\C:|\im x|<H\}$. A function $S$ on $\Pi_H$ is called \emph{symmetric} if it is holomorphic and real and $S(-x)=\pi-S(x)$. We look for an odd real-analytic function $w$ of period $\pi$ and two symmetric functions $S_1$, $S_2$ that map $\R$ increasingly onto $(0,\pi)$, such that
+\begin{equation}\label{two}
+\cL_1[S_1]=w\circ S_1,\qquad \cL_2[S_2]=w\circ S_2 .
+\end{equation}
+Then we define a map $T$ of $\R$ by $T(0)=0$, $T(\pi)=\pi$, $T(\vartheta+2\pi)=T(\vartheta)+2\pi$ and
+\begin{equation}\label{defT}
+T(S_1(x))=S_1(x+1),\qquad T(-S_2(x))=-S_2(x+1)\qquad(x\in\R).
+\end{equation}
+By \eqref{calE} and \eqref{two}, $\cE[T]=w$ on $(0,\pi)$. As $\cL_1[-S]=-\cL_2[S]$, the value of $\cE[T]$ at the point $-S_2(x)\in(-\pi,0)$ is $\cL_1[-S_2](x)=-w(S_2(x))=w(-S_2(x))$. So $\cE[T]=w$ on $\R$, and this function has the period $\pi$. It remains to find $w,S_1,S_2$ and to show that $T$ is analytic also at the points of $\pi\Z$. In the language of Section~\ref{ss:idea} the two families are the orbits on the two separatrices.
+
+\emph{Approximate solutions.} Let $V_1(\vartheta)=V(\vartheta)$, $V_2(\vartheta)=-V(-\vartheta)$, and let $S_i^0$ be the solution of $S'=V_i(S)$ with $S(0)=\frac\pi2$. Both fields are invariant under $\vartheta\mapsto\pi-\vartheta$, so $S_i^0$ is symmetric. As $S_1^0$ and $-S_2^0$ are orbits of $V$ and $-\cE[T_V](-\vartheta)=\cE[T_V](\pi+\vartheta)$ by \eqref{Esym}, we have
+\begin{equation}\label{start}
+\cL_1[S_1^0]=\cE[T_V]\circ S_1^0=(w^0+\bar w)\circ S_1^0,\qquad \cL_2[S_2^0]=-\cE[T_V]\circ(-S_2^0)=(w^0-\bar w)\circ S_2^0 .
+\end{equation}
+
+\emph{Coordinates.} Let $\Theta(\xi)=2\arctan e^\xi$ for $|\im\xi|<\frac\pi2$. Then $\Theta(-\xi)=\pi-\Theta(\xi)$, $\Theta'=\sin\Theta=1/\cosh\xi$, $\cos\Theta=-\tanh\xi$, and
+\begin{gather}\label{add}
+\sin\big(\Theta(\xi)-\Theta(\xi')\big)=\frac{2\cosh\frac{\xi+\xi'}2\,\sinh\frac{\xi-\xi'}2}{\cosh\xi\,\cosh\xi'},\\
+\label{imT}
+\im\Theta(r-i\eta)=-\artanh\frac{\sin\eta}{\cosh r}\qquad(r\in\R,\ 0\le\eta<\tfrac\pi2).
+\end{gather}
+The first formula is the addition theorem, the second one follows from $\tanh\im\vartheta=2\im z/(1+|z|^2)$ for $z=\tan\frac\vartheta2$. Let $\varkappa_1=\frac43\varkappa$. We fix $\xi_1>0$ and $\eta_0\in(0,\frac\pi2)$ such that
+\begin{equation}\label{gapA}
+\varkappa_1(A_0-A_1)\ge10,\qquad\text{where}\quad A_0=\artanh(\sin\eta_0),\quad A_1=\artanh\frac{\sin\eta_0}{\cosh\xi_1}.
+\end{equation}
+This is possible, because $A_0\to\infty$ and $A_1$ remains bounded if $\xi_1$ is fixed and $\eta_0\to\frac\pi2$. Let $c_0=\frac13(\frac\pi2-\eta_0)$ and
+\[
+\cD_a=\{x\in\C:\nu\,|\im x|\le\eta_0+a\,c_0\}\quad(a=1,2),\qquad \omega(x)=\frac1{\cosh(\nu\re x)} .
+\]
+
+\begin{lemma}\label{l:S0}
+Let $\eps$ be small and $i\in\{1,2\}$.
+\begin{enumerate}
+\item[(a)] $S_i^0$ is holomorphic in $\cD_2$, and $S_i^0(x)=\Theta(\nu x+\zeta_i(x))$ with $|\zeta_i|\le C\eps$, $|\zeta_i'|\le C\eps^2$. In $\cD_2$ we have $c\,\nu\omega\le|(S_i^0)'|\le C\nu\omega$ and $c\,\omega\le|\sin S_i^0|\le C\omega$.
+\item[(b)] $|\sin(S_i^0(x)-S_i^0(x'))|\ge c\,\min\{1,\nu|x-x'|\}\,\max\{\omega(x),\omega(x')\}$ for $x,x'\in\cD_2$. In particular, $S_i^0$ is injective modulo $\pi$.
+\item[(c)] For every $x_1\in\cD_1$ there is exactly one $x_2\in\cD_2$ with $S_2^0(x_2)=S_1^0(x_1)=:\vartheta$. We have $\frac{dx_2}{dx_1}=1+O(\eps)$ and
+\begin{equation}\label{shiftA}
+x_1-x_2=\varkappa_1\big(\vartheta-\tfrac\pi2\big)+O(\eps).
+\end{equation}
+The same holds if $x_2\in\cD_1$ is given and $x_1\in\cD_2$ is determined by this equation.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) At $0$ and $\pi$ the trigonometric polynomials $V_i$ and $\nu\sin\vartheta$ have the same values and the same derivatives, and they differ by $O(\eps^2)$. So $V_i=\nu\sin\vartheta\,(1+\eps\,r_i\sin\vartheta)$ with trigonometric polynomials $r_i$ that are bounded, uniformly in $\eps$, in every strip, and
+\[
+\frac\nu{V_i}=\frac1{\sin\vartheta}-\frac{\eps\,r_i}{1+\eps\,r_i\sin\vartheta} .
+\]
+As $d\vartheta/\sin\vartheta=d\xi$ for $\vartheta=\Theta(\xi)$, the equation $\nu x=\int_{\pi/2}^\vartheta\nu/V_i$ for $\vartheta=S_i^0(x)$ becomes $\nu x=\xi-\eps G_i(\xi)$, where $G_i$ and $\cosh\xi\;G_i'(\xi)$ are holomorphic and bounded for $|\im\xi|\le\frac\pi2-\frac{c_0}2$. So $\zeta_i(x)=\xi-\nu x$ is the solution of $\zeta=\eps\,G_i(\nu x+\zeta)$. For $x\in\cD_2$ and small $\eps$ it exists by the contraction principle, and $|\zeta_i|\le C\eps$, $|\zeta_i'|\le C\eps\nu$. The last statement follows from $\Theta'=\sin\Theta=1/\cosh\xi$, because $|\cosh\xi|$ is comparable to $\cosh\re\xi$ for $|\im\xi|\le\frac\pi2-\frac{c_0}2$.
+
+(b) Let $\xi=\nu x+\zeta_i(x)$ and $\xi'=\nu x'+\zeta_i(x')$. Then $|\xi-\xi'|\ge\frac12\nu|x-x'|$. By \eqref{add} the left-hand side is at least
+\[
+c\,\min\{1,|\xi-\xi'|\}\,\exp\big(\tfrac12|\re(\xi+\xi')|+\tfrac12|\re(\xi-\xi')|-|\re\xi|-|\re\xi'|\big),
+\]
+and the exponent is $-\min\{|\re\xi|,|\re\xi'|\}$. As $|\zeta_i|\le C\eps$, this proves (b).
+
+(c) The existence follows from (a), because $S_1^0(\cD_1)\subset\Theta(\{|\im\xi|\le\eta_0+\frac32c_0\})\subset S_2^0(\cD_2)$ for small $\eps$, the uniqueness from (b). The derivative is $V_1(\vartheta)/V_2(\vartheta)=1+O(\eps)$. The function $V_2-V_1=-V(\vartheta)-V(-\vartheta)$ is an even trigonometric polynomial that vanishes at $0$ and $\pi$, so it is divisible by $\sin^2\vartheta$. By Lemma~\ref{l:formal} it is equal to $\varkappa_1\eps^2\sin^2\vartheta\,(1+O(\eps))$. Hence
+\[
+x_1-x_2=\int_{\pi/2}^\vartheta\Big(\frac1{V_1}-\frac1{V_2}\Big)=\int_{\pi/2}^\vartheta\frac{V_2-V_1}{V_1V_2}=\varkappa_1\big(\vartheta-\tfrac\pi2\big)+O(\eps).\qedhere
+\]
+\end{proof}
+
+\emph{The widths of the strips.} Let $H_1^*=\eta_0/\nu$ and $H_2^*=H_1^*-\Delta$, where $\Delta=\frac12\varkappa_1(A_0+A_1)$. For small $\eps$, $0\le t\le1$ and $x\in\cD_2$ we have:
+\begin{equation}\label{far}
+\begin{aligned}
+&\text{if }S_2^0(x)=S_1^0\big(\tfrac{\xi_1}\nu+t-ih\big)\text{ and }|h-H_1^*|\le2,&&\text{then }-\im x\ge H_2^*+2;\\
+&\text{if }S_1^0(x)=S_2^0(t-ih)\text{ and }|h-H_2^*|\le2,&&\text{then }-\im x\ge H_1^*+2.
+\end{aligned}
+\end{equation}
+Indeed, in the first case the common value is $\vartheta=\Theta(\xi_1-i\eta_0+O(\eps))$, so $\im\vartheta=-A_1+O(\eps)$ by \eqref{imT}. By \eqref{shiftA}, $-\im x=h-\varkappa_1A_1+O(\eps)\ge H_2^*-2+\frac12\varkappa_1(A_0-A_1)+O(\eps)$, and $\frac12\varkappa_1(A_0-A_1)\ge5$. In the second case $\im\vartheta=-A_0+O(\eps)$ and $-\im x=h+\varkappa_1A_0+O(\eps)\ge H_1^*-2+\frac12\varkappa_1(A_0-A_1)+O(\eps)$. So a point that one family passes close to the boundary of its strip, at the times in \eqref{far}, lies for the other family clearly outside of the strip (Figure~\ref{fig:arcs}). This is the main point of the proof. It depends on $\varkappa\ne0$. (If $e$ is odd, then $\varkappa=0$, but no correction is needed: for $V=\eps\sin\vartheta$ we have $T_V^{\pm1}(\vartheta+\pi)=\pi+T_V^{\mp1}(\vartheta)$, and so $\cE[T_V]$ has the period $\pi$.)
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=0.92cm]
+\foreach \X/\h/\n in {0/1.55/1,7.6/1.0/2} {
+ \begin{scope}[shift={(\X,0)}]
+ \fill[gray!14] (-2.6,-\h) rectangle (3.1,\h);
+ \draw[gray] (-2.6,-\h)--(3.1,-\h) (-2.6,\h)--(3.1,\h);
+ \draw[->] (-2.6,0)--(3.35,0); \draw[->] (0,-2.55)--(0,2.0);
+ \node[above left] at (3.35,0) {\small $\re x$}; \node[right] at (0,1.88) {\small $\im x$};
+ \node[left] at (-2.55,-\h) {\small $-H_\n$}; \node[left] at (-2.55,\h) {\small $H_\n$};
+ \draw (1.55,0.07)--(1.55,-0.07) node[below] {\small $\xi_1/\nu$};
+ \end{scope} }
+\draw[line width=2.6pt] (1.55,-1.4)--(1.95,-1.4);
+\draw[line width=0.7pt,fill=white] (0,-2.2) rectangle (0.4,-2.08);
+\draw[line width=0.7pt,fill=white] (7.6,-0.91) rectangle (8.0,-0.79);
+\draw[line width=2.6pt] (9.15,-1.75)--(9.55,-1.75);
+\node at (0.25,-2.95) {\small first family}; \node at (7.85,-2.95) {\small second family};
+\end{tikzpicture}
+\caption{The time planes of the two families, not to scale: the strips have widths of the order $1/\eps$, the distances of the arcs from the lines $\im x=-H_i$ are bounded. The black arc is $S_1(p_1([0,1]))$, the white arc is $S_2(p_2([0,1]))$, see the proof of Lemma~\ref{l:lin}. Each arc lies inside the strip of its own family and at a distance of at least $2$ below the strip of the other one.}
+\label{fig:arcs}
+\end{figure}
+
+
+\subsection{The linear problem}\label{ss:linear}
+\emph{Standing assumption.} Let $H_1\in[H_1^*-1,H_1^*]$, $H_2=H_1-\Delta$ and $S_i=S_i^0\circ Y_i$, $Y_i=\mathrm{id}+\upsilon_i$, where $\upsilon_i$ is a real, odd, holomorphic function in $\Pi_{H_i}$ with
+\begin{equation}\label{small}
+|\upsilon_i^{(j)}|\le\nu^2\qquad\text{in }\Pi_{H_i},\quad 0\le j\le4,\ i=1,2 .
+\end{equation}
+Then $S_i$ is symmetric, and the inequalities of Lemma~\ref{l:S0}(a),(b) hold for $S_i$ in $\Pi_{H_i}$ as well, with other constants. For a function $z$ of period $\pi$ put
+\[
+P_l[z](x)=\sum_{n\in\Z}S_l'(x+n)\,z(S_l(x+n)),\qquad l=1,2 .
+\]
+
+\begin{lemma}\label{l:lin}
+There are $C,r_1>0$ such that for small $\eps$ the following holds under the standing assumption. Let $0<\vr\le\frac12$, and let $E_i$ be real, odd and holomorphic in $\Pi_{H_i}$ with $|E_i|\le\mathsf m\,\omega^2$, $i=1,2$. There is a real, odd function $z$ of period $\pi$, holomorphic outside finitely many compact arcs modulo $\pi$, such that for $i=1,2$
+\begin{gather}\label{lin1}
+\sum_{n\in\Z}S_i'(x+n)\big[z(S_i(x+n))-E_i(x+n)\big]=0\qquad\big(|\im x|<H_i-\tfrac\vr2\big),\\
+\label{lin2}
+|z(S_i(x))|\le\frac{C\,\mathsf m}{\nu\vr^2}\,\omega(x)^2\ \ \big(|\im x|\le H_i-\tfrac78\vr\big),\qquad |z(\vartheta)|\le\frac{C\,\mathsf m}{\nu\vr^2}\,|\vartheta|^2\ \ (|\vartheta|\le r_1).
+\end{gather}
+\end{lemma}
+
+\begin{proof}
+\emph{The ansatz.} For $0\le t\le1$ let $p_1(t)=\frac{\xi_1}\nu+t-i(H_1-\frac\vr2)$ and $p_2(t)=t-i(H_2-\frac\vr2)$, and let
+\[
+\cK(\vartheta,c)=\frac{\sin^2\vartheta}{\sin^2c}\,\cot(\vartheta-c)\qquad(c\notin\pi\Z).
+\]
+As a function of $\vartheta$ this has the period $\pi$, zeros of order at least $2$ in $\pi\Z$, simple poles with residue $1$ in $c+\pi\Z$, and no other poles. We write $\mathbf e_k(x)=e^{2\pi ikx}$. For $a=(a_1,a_2)$, $a_i=\sum_{k\ge1}a_{ik}\mathbf e_k$, let
+\begin{equation}\label{za}
+\nr a{}=\max_{i=1,2}\sum_{k\ge1}|a_{ik}|\,e^{2\pi k(H_i-\vr/4)},\qquad z_a(\vartheta)=\frac i{2\pi}\sum_{i=1,2}\int_0^1a_i(p_i(t))\,\cK\big(\vartheta,S_i(p_i(t))\big)\,dt .
+\end{equation}
+So $|a_i(p_i(t))|\le\nr a{}$. \emph{We claim} that for small $\eps$ and $|\im x|<H_l-\frac\vr2$
+\begin{equation}\label{claimP}
+P_l[z_a](x)=a_l(x)+\sum_{k\in\Z}r_{lk}\,\mathbf e_k(x),\qquad \sum_{k\ne0}|r_{lk}|\,e^{2\pi|k|H_l}\le\tfrac1{10}\nr a{}\qquad(l=1,2).
+\end{equation}
+We have $P_l[z_a](x)=\frac i{2\pi}\sum_i\int_0^1a_i(p_i(t))\,f_{li}(x,t)\,dt$ with $f_{li}(x,t)=\sum_nS_l'(x+n)\,\cK\big(S_l(x+n),S_i(p_i(t))\big)$.
+
+\emph{Step 1: $S_i=S_i^0$.} The $k$-th Fourier coefficient of $f_{li}(\cdot,t)$ is $\int_\R(S_l^0)'\,\cK(S_l^0,c)\,\mathbf e_{-k}\,dx$ with $c=S_i^0(p_i(t))$. In $\cD_1$ the integrand has exactly one pole $x_*$, where $S_l^0(x_*)=c$, and the residue is $\mathbf e_{-k}(x_*)$. For $i=l$ we have $x_*=p_l(t)$; for $i\ne l$ we have $H_l+2\le-\im x_*\le H_l+C$ by \eqref{far} and \eqref{shiftA}. We move the path to the line $\nu\im x=-(\eta_0+c_0)$ if $k>0$ and to $\nu\im x=\eta_0+c_0$ if $k<0$. By Lemma~\ref{l:S0} the factor in front of $\mathbf e_{-k}$ is $O(\nu\omega^3)$ there, and $\int\nu\omega^3dx\le C$. So for $k\ne0$ the coefficient is
+\[
+-2\pi i\,e^{-2\pi ikx_*}\,1_{\{k>0\}}+O\big(e^{-2\pi|k|(\eta_0+c_0)/\nu}\big).
+\]
+For $i=l$ the first term contributes $\int_0^1a_l(p_l(t))\,e^{-2\pi ikp_l(t)}dt=a_{lk}$ to the $k$-th coefficient of $P_l[z_a]$, because $p_l(t)-t$ is constant. For $i\ne l$ its contribution is at most $\nr a{}\,e^{-2\pi k(H_l+2)}$, and $\sum_{k\ge1}e^{-4\pi k}<10^{-5}$. As $H_l\le\eta_0/\nu$, the error terms contribute at most $Ce^{-2\pi c_0/\nu}\nr a{}$ to the sum in \eqref{claimP}.
+
+\emph{Step 2: the general case.} Let $f^0_{li}$ be the functions $f_{li}$ of Step~1 and $D=f_{li}-f_{li}^0$. We show that $D$ is holomorphic in $\Pi_{H_l}$ and
+\begin{equation}\label{Dest}
+|\partial_x^2D(x,t)|\le C\nu\qquad(x\in\Pi_{H_l}).
+\end{equation}
+Then the $k$-th Fourier coefficient of $D$ is at most $C\nu(2\pi k)^{-2}e^{-2\pi|k|H_l}$, and \eqref{claimP} follows for small $\eps$. Let
+\[
+\mathsf k(x,x')=(S_l^0)'(x)\,\cK\big(S_l^0(x),S_l^0(x')\big),\qquad x,x'\in\cD_2,\ |\re x'|\le C/\nu .
+\]
+By Lemma~\ref{l:S0}, $|\mathsf k(x,x')|\le C\omega(x)^3\big(\nu+|x-x'|^{-1}\big)$. The function $\mathsf k(x,x')-(x-x')^{-1}$ is holomorphic, and by the maximum principle it is bounded for $|x-x'|\le3$. We write $S_i(p_i(t))=S_l^0(x_\sharp)$ and $S_i^0(p_i(t))=S_l^0(x_*)$. Then
+\[
+f_{li}(x,t)=\sum_nY_l'(x+n)\,\mathsf k\big(Y_l(x+n),x_\sharp\big),\qquad f_{li}^0(x,t)=\sum_n\mathsf k(x+n,x_*).
+\]
+If $i=l$, then $x_*=p_l(t)$ and $x_\sharp=Y_l(x_*)$, so both functions have simple poles with residue $1$ at the points $x_*+n$ and no other poles in $\Pi_{H_l}$. If $i\ne l$, then $-\im x_*\ge H_l+2$ and $|x_\sharp-x_*|\le2\nu^2$ by Lemma~\ref{l:S0}(c) and \eqref{small}, so there are no poles in $\Pi_{H_l}$. Hence $D$ is holomorphic. If $|x+n-x_*|\ge1$, then by Cauchy's estimate the derivatives of $\mathsf k$ at the points in question are bounded by $C\omega(x+n)^3$, and by \eqref{small} the second derivative of the $n$-th term of $D$ is at most $C\nu^2\omega(x+n)^3$. If $|x+n-x_*|<1$, then $i=l$, and there are at most two such $n$. The contribution of $\mathsf k(x,x')-(x-x')^{-1}$ is estimated in the same way. The polar parts give, with $x$ in place of $x+n$ and with $p=x_*$,
+\[
+\frac{Y_l'(x)}{Y_l(x)-Y_l(p)}-\frac1{x-p}=\partial_x\log\Big(1+\int_0^1\upsilon_l'\big(p+\lambda(x-p)\big)d\lambda\Big),
+\]
+and by \eqref{small} this function and its first two derivatives are $O(\nu^2)$. As $\sum_n\omega(x+n)^3\le C/\nu$, we get \eqref{Dest}.
+
+\emph{The solution.} Let $\alpha_l(x)=\sum_nS_l'(x+n)E_l(x+n)$. These functions are holomorphic in $\Pi_{H_l}$ and real, have the period $1$, and are odd, because $S_l'$ is even. Moreover $|\alpha_l|\le C\nu\mathsf m\sum_n\omega(x+n)^3\le C\mathsf m$. So the Fourier coefficients satisfy $\hat\alpha_l(0)=0$ and $|\hat\alpha_l(k)|\le C\mathsf m\,e^{-2\pi|k|H_l}$, and for $\alpha^+=(\alpha_1^+,\alpha_2^+)$, $\alpha_l^+=\sum_{k\ge1}\hat\alpha_l(k)\mathbf e_k$, we have $\nr{\alpha^+}{}\le C\mathsf m\sum_{k\ge1}e^{-\pi k\vr/2}\le C\mathsf m/\vr$. For a function $f$ let $f^\dagger(\vartheta)=\overline{f(\bar\vartheta)}$. Since $S_l$ is real, $P_l[f^\dagger]=P_l[f]^\dagger$. So the coefficient of $\mathbf e_k$, $k\ge1$, in $P_l[z_a+z_a^\dagger]$ is $a_{lk}+r_{lk}+\overline{r_{l,-k}}$. By \eqref{claimP} the map that sends $a$ to the sequence of these coefficients is real-linear and differs from the identity by an operator of norm at most $\frac15$. So there is an $a$ with $\nr a{}\le2\nr{\alpha^+}{}$ for which these coefficients are $\hat\alpha_l(k)$ for all $k\ge1$ and $l=1,2$. Since all functions are real, the same is true for $k\le-1$. Hence $P_l[z_a+z_a^\dagger]=\alpha_l+c_l$ with constants $c_l$. Let $z$ be the odd part of $z_a+z_a^\dagger$. For every $f$ of period $\pi$ the function $\check f(\vartheta)=f(-\vartheta)$ satisfies
+\[
+P_l[\check f](x)=\sum_nS_l'(x+n)\,f\big(\pi-S_l(x+n)\big)=\sum_nS_l'(-x-n)\,f\big(S_l(-x-n)\big)=P_l[f](-x).
+\]
+So $P_l[z](x)=\frac12(\alpha_l(x)+c_l)-\frac12(\alpha_l(-x)+c_l)=\alpha_l(x)$, and this is \eqref{lin1}.
+
+\emph{Bounds.} The poles of the kernels in $z$ are the points $\pm c$, $\pm\bar c$ modulo $\pi$ with $c=S_i(p_i(t))$. For $i=l$ they are the points $S_l(x')$ with $|\im x'|=H_l-\frac\vr2$, since $-S_l(x)=S_l(-x)-\pi$. For $i\ne l$ they are, modulo $\pi$, the points $S_l^0(x')$ with $|\im x'|\ge H_l+1$, by Step~2. In both cases $|\re x'|\le C/\nu$. So for $|\im x|\le H_l-\frac78\vr$ the distances are at least $c\vr$, and Lemma~\ref{l:S0}(b) shows that the kernels are at most $C\omega(x)^2/(\nu\vr)$ at the point $\vartheta=S_l(x)$. As $\nr a{}\le C\mathsf m/\vr$, this proves the first inequality in \eqref{lin2}. For $\eps\to0$ the points $S_1(p_1(t))$ and $S_2(p_2(t))$ converge, uniformly in $t$ and $\vr$, to $\Theta(\xi_1-i\eta_0)$ and $\Theta(-i\eta_0)$. These points do not lie in $\pi\Z$. So there is an $r_1>0$ such that for small $\eps$ the kernels in $z$ are holomorphic for $|\vartheta|\le2r_1$ and at most $C|\vartheta|^2$ for $|\vartheta|\le r_1$.
+\end{proof}
+
+There are no small divisors in this lemma: for every frequency $k$ the two equations are almost decoupled. The frequency $k=0$ would be an obstruction, but it does not occur because of the symmetry.
+
+\subsection{The iteration}\label{ss:iteration}
+\begin{lemma}\label{l:onestep}
+Let $\eps$ be small, let the standing assumption hold, and let $0<\vr\le\frac12$ and $0<\mathsf m\le\nu^6\vr^3$. Let $w$ be a real odd function of period $\pi$ that is holomorphic in the open sets $S_1(\Pi_{H_1})$ and $S_2(\Pi_{H_2})$, and suppose that $E_i:=\cL_i[S_i]-w\circ S_i$ satisfies $|E_i|\le\mathsf m\,\omega^2$ in $\Pi_{H_i}$, $i=1,2$. Let $z$ be the function of Lemma~\ref{l:lin}. There are real odd functions $\tau_i$, holomorphic for $|\im x|<H_i-\frac78\vr$, with $|\tau_i|\le\nu^{-5}\vr^{-2}\mathsf m$, such that for
+\[
+\widehat S_i(x)=S_i(x+\tau_i(x)),\qquad \widehat w=w+z
+\]
+the function $\widehat w$ is holomorphic in $\widehat S_i(\Pi_{H_i-\vr})$, and $|\cL_i[\widehat S_i]-\widehat w\circ\widehat S_i|\le\nu^{-7}\vr^{-5}\,\mathsf m^2\,\omega^2$ in $\Pi_{H_i-\vr}$.
+\end{lemma}
+
+\begin{proof}
+We omit the index $i$. First note that $E$ is odd, because $S$ is symmetric and $w$ is odd with period $\pi$. Let $Z=C\mathsf m/(\nu\vr^2)$ be the constant in \eqref{lin2}. For $|\im x|<H-\frac78\vr$ put
+\begin{gather*}
+\mathsf g=S'\cdot(z\circ S-E),\qquad \mathsf p(x)=\sum_{n\ge0}\mathsf g(x-n)=-\sum_{n\ge1}\mathsf g(x+n),\qquad d(x)=e_i'\big(S(x+1)-S(x)\big),\\
+\mathsf b(x)=d(x)\,S'(x)\,S'(x+1),\qquad \mathsf h=\frac{\mathsf p}{\mathsf b},\qquad \tau(x)=\frac12\sum_{n\ge1}\mathsf h(x-n)-\frac12\sum_{n\ge0}\mathsf h(x+n).
+\end{gather*}
+The two formulas for $\mathsf p$ agree by \eqref{lin1}. We have $|\mathsf g|\le C\nu Z\omega^3$. If we use the first formula for $\re x\le0$ and the second one for $\re x\ge0$, we get $|\mathsf p|\le CZ\omega^3$. As $|\mathsf b|\ge c\nu^2\omega^2$,
+\begin{equation}\label{tauest}
+\tau(x+1)-\tau(x)=\mathsf h(x),\qquad|\mathsf h|\le CZ\nu^{-2}\omega,\qquad|\tau|\le CZ\nu^{-3}\le\nu^{-5}\vr^{-2}\mathsf m .
+\end{equation}
+Since $\mathsf g$ is odd and $S'$ is even, $\mathsf p(-x-1)=\mathsf p(x)$, $\mathsf b(-x-1)=\mathsf b(x)$ and $\mathsf h(-x-1)=\mathsf h(x)$. Hence $\tau$ is odd.
+
+\emph{The linearized equation.} Let $\cL'[\vp](x)=d(x)\big(\vp(x+1)-\vp(x)\big)-d(x-1)\big(\vp(x)-\vp(x-1)\big)$ be the derivative of $\cL_i$ at $S$. Differentiation of $E=\cL_i[S]-w\circ S$ gives $\cL'[S']-w'(S)S'=E'$. Therefore
+\begin{multline*}
+S'\cdot\big(\cL'[S'\tau]-w'(S)S'\tau\big)=\mathsf b(x)\big(\tau(x+1)-\tau(x)\big)-\mathsf b(x-1)\big(\tau(x)-\tau(x-1)\big)+S'\tau E'\\
+=\mathsf p(x)-\mathsf p(x-1)+S'\tau E'=\mathsf g+S'\tau E',
+\end{multline*}
+that is,
+\begin{equation}\label{lineq}
+\cL'[S'\tau]-w'(S)S'\tau-z\circ S=-E+\tau E'.
+\end{equation}
+
+\emph{The new error.} Let $x\in\Pi_{H-\vr}$. For $\mu\in\C$ with $|\mu|\le\mathsf R:=c\,\vr\nu^3/Z$ put $x_\mu=x+\mu\tau(x)$ and $S^{[\mu]}(x)=S(x_\mu)$. If $c$ is small, then $|\mu\tau|\le\frac18\vr$, so $x_\mu\in\Pi_{H-\frac78\vr}$, and $w$ and $z$ are holomorphic at $S(x_\mu)$. We have $\mathsf R\ge2$, because $\mathsf m\le\nu^6\vr^3$ and $\eps$ is small. The function
+\[
+G_\mu(x)=\cL_i[S^{[\mu]}](x)-(w+\mu z)(S^{[\mu]}(x))=\Big(\cL_i[S^{[\mu]}](x)-\cL_i[S](x_\mu)\Big)+E(x_\mu)-\mu\,z(S(x_\mu))
+\]
+is holomorphic in $x$ and $\mu$; for the last expression we used $w\circ S=\cL_i[S]-E$ at the point $x_\mu$. In the first bracket we have to compare $S(x\pm1+\mu\tau(x\pm1))$ with $S(x\pm1+\mu\tau(x))$. By \eqref{tauest} the difference is at most $C\nu\omega\,|\mu|\,Z\nu^{-2}\omega$. So
+\[
+|G_\mu(x)|\le C\big(\mathsf m+|\mu|Z\nu^{-1}\big)\,\omega^2\le C\vr\nu^2\omega^2\qquad(|\mu|\le\mathsf R).
+\]
+By Cauchy's estimate for the Taylor coefficients in $\mu$, $|G_1-G_0-\partial_\mu G_0|\le2\mathsf R^{-2}\cdot C\vr\nu^2\omega^2\le CZ^2\vr^{-1}\nu^{-4}\omega^2$. On the other hand $\partial_\mu S^{[\mu]}=S'\tau$ at $\mu=0$, so by \eqref{lineq}
+\[
+G_0+\partial_\mu G_0=E+\cL'[S'\tau]-w'(S)S'\tau-z\circ S=\tau E',\qquad|\tau E'|\le CZ\nu^{-3}\cdot\vr^{-1}\mathsf m\,\omega^2 .
+\]
+For $\mu=1$ we have $S^{[\mu]}=\widehat S$ and $w+\mu z=\widehat w$. So the new error is $G_1$, and $|G_1|\le C\nu^{-6}\vr^{-5}\mathsf m^2\omega^2$.
+\end{proof}
+
+\begin{proposition}\label{prop:limit}
+For small $\eps$ there are functions $S_i=S_i^0\circ(\mathrm{id}+\upsilon_i)$ on $\Pi_{H_i^*-1}$, $i=1,2$, with real, odd, holomorphic functions $\upsilon_i$, $|\upsilon_i|+|\upsilon_i'|\le2\nu^2$, and a real odd function $w$ of period $\pi$, holomorphic in a neighbourhood of $\R$ that contains the disc $|\vartheta|<r_1$, such that \eqref{two} holds on $\R$ and
+\begin{equation}\label{wclose}
+|w(\vartheta)-w^0(\vartheta)|\le\nu^{17}|\vartheta|^2\qquad(|\vartheta|<r_1).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For $n\ge0$ let $H_i^{(n)}=H_i^*-1+2^{-n}$, $\vr_n=2^{-n-1}=H_i^{(n)}-H_i^{(n+1)}$ and $\mathsf m_n=\nu^{20}2^{-10n}$. We start with $S_i^{(0)}=S_i^0$ and $w^{(0)}=w^0$. By \eqref{start}, \eqref{wbar} and Lemma~\ref{l:S0}(a) the errors are at most $C\eps^{22}\omega^2\le\mathsf m_0\,\omega^2$. We apply Lemma~\ref{l:onestep} successively with $\vr=\vr_n$ and $\mathsf m=\mathsf m_n$, and obtain
+\[
+S_i^{(n)}=S_i^0\circ Y_i^{(n)},\qquad Y_i^{(n+1)}=Y_i^{(n)}\circ\big(\mathrm{id}+\tau_i^{(n)}\big),\qquad w^{(n+1)}=w^{(n)}+z^{(n)} .
+\]
+This is possible for all $n$: we have $\mathsf m_n\le\nu^6\vr_n^3$ and $\nu^{-7}\vr_n^{-5}\mathsf m_n^2=\nu^{33}2^{5-15n}\le\mathsf m_{n+1}$. The functions $\tau_i^{(n)}$ are at most $\nu^{-5}\vr_n^{-2}\mathsf m_n=4\nu^{15}2^{-8n}$ for $|\im x|<H_i^{(n+1)}+\frac18\vr_n$. So $Y_i^{(n+1)}-Y_i^{(n)}$ is at most $8\nu^{15}2^{-8n}$ there, and by Cauchy's estimate its derivatives of order at most $4$ are bounded by $C\nu^{15}2^{-4n}$ in $\Pi_{H_i^{(n+1)}}$. The sum over $n$ is smaller than $\nu^2$, so the standing assumption holds in every step.
+
+The functions $Y_i^{(n)}$ and their derivatives converge uniformly in $\Pi_{H_i^*-1}$. Let $Y_i=\mathrm{id}+\upsilon_i$ be the limit and $S_i=S_i^0\circ Y_i$. For every $n$ we have $Y_i=Y_i^{(n)}\circ\chi_n$, where $\chi_n$ is the limit of $(\mathrm{id}+\tau_i^{(n)})\circ\dots\circ(\mathrm{id}+\tau_i^{(n')})$ for $n'\to\infty$, and $|\chi_n-\mathrm{id}|\le\sum_{n'\ge n}4\nu^{15}2^{-8n'}\le\frac18\vr_n$. So $S_i=S_i^{(n)}\circ\chi_n$ in $\Pi_{H_i^*-1}$, and $\chi_n$ maps this strip into $\Pi_{H_i^*-1+\vr_n/8}\subset\Pi_{H_i^{(n)}-\frac78\vr_n}$. By \eqref{lin2},
+\[
+|z^{(n)}(S_i(x))|\le\nu^{18}2^{-8n}\ \ (x\in\Pi_{H_i^*-1}),\qquad|z^{(n)}(\vartheta)|\le\nu^{18}2^{-8n}|\vartheta|^2\ \ (|\vartheta|\le r_1).
+\]
+Hence $w=w^0+\sum_nz^{(n)}$ converges uniformly on the open sets $S_i(\Pi_{H_i^*-1})$ and $\{|\vartheta|<r_1\}$. Their translates by multiples of $\pi$ cover $\R$. This gives $w$ and \eqref{wclose}. Finally \eqref{two} follows from $\cL_i[S_i^{(n)}]-w^{(n)}\circ S_i^{(n)}=O(\mathsf m_n)$ on $\R$ for $n\to\infty$.
+\end{proof}
+
+\subsection{The fixed points; end of the proof}\label{ss:fixed}
+Let $S_1,S_2,w$ be as in Proposition~\ref{prop:limit}, and define $T$ by \eqref{defT}. Then $T$ is an increasing homeomorphism of $\R$, real-analytic outside $\pi\Z$, and $\cE[T]=w$. As $S_1$ and $S_2$ are symmetric,
+\begin{equation}\label{Tsym}
+T(\pi-\vartheta)=\pi-T^{-1}(\vartheta)\qquad(\vartheta\in\R).
+\end{equation}
+
+\begin{lemma}\label{l:fixed}
+If $r_1$ is replaced by a smaller constant, then the following holds for small $\eps$. There is a real holomorphic function $q^0$ in $\mathbb D=\{|\vartheta|<r_1\}$ with $|q^0-q_V|\le\nu^5|\vartheta|^2$, where $q_V=T_V-\mathrm{id}$, such that $T(\vartheta)=\vartheta+q^0(\vartheta)$ for $-r_1<\vartheta<r_1$. The function $T^{-1}$ extends holomorphically to $\mathbb D$ too.
+\end{lemma}
+
+\begin{proof}
+We have $q_V=\eps\sin\vartheta+O(\eps^2)$ in $|\vartheta|\le1$. So we can choose $r_1$ such that $|q_V'-\nu|\le\frac\nu{10}$ for $|\vartheta|\le2r_1$ and small $\eps$. Let $\mathcal Q$ be the set of all real holomorphic functions $q$ in $\mathbb D$ with $|q-q_V|\le\nu^5|\vartheta|^2$. For $q\in\mathcal Q$ we have $|q(\vartheta)/\vartheta-\nu|\le\frac\nu5$ in $\mathbb D$ and, by Cauchy's estimate, $|q'-\nu|\le\frac\nu5$ for $|\vartheta|\le e^{-\nu/2}r_1$. In this smaller disc $\mathrm{id}+q$ is injective, and $|\vartheta+q(\vartheta)|\ge(1+0.8\nu)|\vartheta|$. Since $(1+0.8\nu)e^{-\nu/2}>1$, the inverse function $(\mathrm{id}+q)^{-1}$ is defined and holomorphic in $\mathbb D$, and $|(\mathrm{id}+q)^{-1}(\vartheta)|\le|\vartheta|/(1+0.8\nu)$. Let
+\[
+\mathcal T(q)(\vartheta)=e^{-1}\Big(w(\vartheta)+e\big(\vartheta-(\mathrm{id}+q)^{-1}(\vartheta)\big)\Big),\qquad\vartheta\in\mathbb D ,
+\]
+where $e^{-1}$ is the inverse function of $e$ near $0$. So $\mathcal T(q)=q$ means that $\cE[\mathrm{id}+q]=w$. Let $q,\hat q\in\mathcal Q$, $\eta=(\mathrm{id}+q)^{-1}(\vartheta)$ and $\hat\eta=(\mathrm{id}+\hat q)^{-1}(\vartheta)$. From $\eta+q(\eta)=\hat\eta+\hat q(\hat\eta)$ we get
+\begin{equation}\label{etaest}
+|\hat\eta-\eta|\,(1+0.7\nu)\le|\hat\eta-\eta+\hat q(\hat\eta)-\hat q(\eta)|=|(q-\hat q)(\eta)| .
+\end{equation}
+Since $|w|\le C\nu^2$ in $\mathbb D$, the quotients of values of $e'$ that occur in the derivative of $t\mapsto e^{-1}(w(\vartheta)+e(t))$ are $1+O(\nu^2)$. Hence
+\begin{equation}\label{contr}
+|\mathcal T(q)-\mathcal T(\hat q)|(\vartheta)\le(1+C\nu^2)(1+0.7\nu)^{-1}\,|(q-\hat q)(\eta)|,\qquad|\eta|\le\frac{|\vartheta|}{1+0.8\nu}.
+\end{equation}
+So $\mathcal T$ is Lipschitz with the constant $1-\nu$ in the norm $\sup|q|/|\vartheta|^2$. With $\cE[T_V]=w^0+\bar w$ in place of $w$ the function $q_V$ is a fixed point of $\mathcal T$. By \eqref{wclose} and \eqref{wbar}, $|w-\cE[T_V]|\le\nu^{16}|\vartheta|^2$. So $|\mathcal T(q_V)-q_V|\le2\nu^{16}|\vartheta|^2$, and $\mathcal T$ maps $\mathcal Q$ into itself. Let $q^0\in\mathcal Q$ be the fixed point.
+
+For $0<\vartheta<r_1$ let $q_1(\vartheta)=T(\vartheta)-\vartheta$. This function satisfies the equation $\mathcal T(q_1)=q_1$. By Lemma~\ref{l:S0}(a) and the bound for $\upsilon_1$ the quotient of $\tan\frac12S_1(x+1)$ and $\tan\frac12S_1(x)$ is $e^{\nu+O(\nu^2)}$, so $|q_1(\vartheta)/\vartheta-\nu|\le\frac\nu5$ if $r_1$ is small. Therefore \eqref{etaest} and \eqref{contr} hold for $q=q_1$ and $\hat q=q^0$ at the points $\vartheta\in(0,r_1)$; they use only the derivative of $\hat q$. It follows that $\mathsf s:=\sup_{0<\vartheta<r_1}|q_1-q^0|/\vartheta$, which is finite, satisfies $\mathsf s\le(1-\nu)\mathsf s$. So $\mathsf s=0$. On $(-r_1,0)$ we argue in the same way with $S_2$ and $\cE[T]=w$.
+\end{proof}
+
+\begin{proof}[End of the proof of Proposition~\ref{prop:circle}]
+By Lemma~\ref{l:fixed}, $T$ is holomorphic in $|\vartheta|<r_1$, and by \eqref{Tsym} also in $|\vartheta-\pi|<r_1$. By \eqref{defT} it extends holomorphically to $S_1(\Pi_{H_1^*-1})$ and to $-S_2(\Pi_{H_2^*-1})$. For small $\eps$ these sets contain $\pm\Theta(\{|\im\xi|<\frac12\eta_0\})$, by Lemma~\ref{l:S0}(a) and because $\nu H_i^*\to\eta_0$. So there is a $\rho_0>0$, independent of $\eps$, such that $T$ extends holomorphically to the disc of radius $2\rho_0$ about every point of $\R$. Two such discs that intersect have a real interval in common, so $T$ is holomorphic in the strip $|\im\vartheta|<2\rho_0$. The function $q=T-\mathrm{id}$ is real and has the period $2\pi$.
+
+In the discs about $0$ we have $|T-T_V|\le\nu^5$ by Lemma~\ref{l:fixed}, and about $\pi$ we have $|T-T_V|\le C\nu^5$ by \eqref{Tsym} and the same relation for $T_V$. At a point $S_1(x)=S_1^0(Y_1(x))$ we have $T=S_1^0(Y_1(x+1))$ and $T_V=S_1^0(Y_1(x)+1)$, so $|T-T_V|\le C\nu|\upsilon_1(x+1)-\upsilon_1(x)|\le C\nu^3$, and similarly for $S_2$. As $T_V-\mathrm{id}=\eps\sin\vartheta+O(\eps^2)$, this proves \eqref{qest}. By Cauchy's estimate $q'=O(\eps)$ on $\R$, so $T$ is a diffeomorphism of $\R$ for small $\eps$. Finally $\cE[T]=w$ has the period $\pi$.
+\end{proof}
+
+\section{Remarks}\label{s:other}
+
+\begin{remark}\label{rem:other}
+The proof hardly depends on the disc. In the coordinates $\frac N4y$, $\frac N4q$ the period $\per$ becomes $\frac\pi2$ and $\vp_0$ becomes $\delta^2\sin4y$, as for $N=4$, and $\Gamma_+$ is replaced by the function $t\mapsto\frac N4\Gamma_+(\frac4Nt)$. The proofs use only that this function is analytic near $0$, vanishes there, has the derivative $1$ at $0$ and a second derivative that is not zero; the latter is $\frac4N\tan\beta$, and it is used only in Lemma~\ref{l:drift}, where it makes the drift different from zero. The same is true for Section~\ref{s:analytic}, see Proposition~\ref{prop:circle}; there the second derivative is used in \eqref{gapA}.
+\end{remark}
+
+\begin{remark}\label{rem:sym}
+If $N\equiv2$ modulo $4$, then $\Rot K=-K$, because $\pi-\frac{2\pi}N$ is a multiple of $\frac{4\pi}N$. So in this case the bodies in Theorems~\ref{thm:main} and~\ref{thm:analytic} satisfy $K\ne-K$ and $\ell_K=\ell_{-K}$. For instance, near the disc of radius $\sec\frac\pi6=\frac2{\sqrt3}$ there are such bodies with a threefold symmetry.
+\end{remark}
+
+\begin{remark}\label{rem:odd}
+A point outside $B$ lies on exactly one of the half-lines $\{(1+is)e^{iu}:s>0\}$, $u\in\R/2\pi\Z$. So the boundaries of $K$ and $\Rot K$ meet at the points with $R(u)=R(u-\per)$, that is, at the $N$ points with $u\in\per\Z$. If $r=\sec(\pi p_0/q_0)$ with $q_0$ odd in Corollary~\ref{cor:all} and $\eps$ is small, then the bodies in its proof belong to large values of $N$. This agrees with \cite{Iv1}: when two different bodies with equal tangent chords approach such a disc, the number of components of the intersection of their boundaries tends to infinity.
+\end{remark}
+
+\begin{remark}\label{rem:ushiki}
+\emph{The functions $f=D[R]$ that belong to the bodies of Theorems~\ref{thm:main} and~\ref{thm:analytic} are not trigonometric polynomials.} More generally, let $f$ be a rational function of $e^{iNu}$ that is real and has no poles for real $u$, with $f(0)=0$ and $f'(0)<0$. Then $(0,\tan\beta)$ and $(\per,\tan\beta)$ are hyperbolic fixed points of $F_f$, and we claim that they are not joined by a separatrix connection, that is, by an invariant arc that contains no other fixed points. For $f=f_0$ this says that the separatrices are really broken. The argument is due to Ushiki \cite{Ush80}, who proved that a real-analytic diffeomorphism of $\R^2$ that extends to an automorphism of $\C^2$ has no separatrix connections. Here $g$ is not an entire function, and we work in $\mathbb P^1\times\mathbb P^1$, where $\mathbb P^1=\C\cup\{\infty\}$.
+
+Suppose that there is such an arc. For an orbit $(u_n,S_n)$ of $F_f$ put $Z_n=e^{iu_n}$ and
+\[
+A(Z,Z')=\frac{e^{2i\beta}Z-Z'}{e^{2i\beta}Z+Z'},\qquad\text{so that}\quad A(Z_{n-1},Z_n)=i\tan\Big(\beta+\frac{u_{n-1}-u_n}2\Big)=i\,S_n .
+\]
+Since $S_{n+1}-S_n=f(u_n)$, we have $A(Z_n,Z_{n+1})-A(Z_{n-1},Z_n)=i\,G(Z_n^N)$ with a rational function $G$ that is not constant. So $(Z_{n-1},Z_n)\mapsto(Z_n,Z_{n+1})$ is a birational map of $\mathbb P^1\times\mathbb P^1$. The arc belongs to the unstable manifold of one of the two points and to the stable manifold of the other one. Close to these points it has analytic parametrizations by a variable $\zeta$, $|\zeta|<r$, in which the map is $\zeta\mapsto\lambda^{-1}\zeta$ and $\zeta\mapsto\lambda\zeta$, respectively, with some $\lambda\in(0,1)$. It is the same number at both points, because $f$ has the period $\per$ and $F_f$ preserves the area. The map and its inverse extend them to nonconstant holomorphic maps $\C\to\mathbb P^1\times\mathbb P^1$. Let $\mathcal S$ be the Riemann surface that is obtained from the arc by analytic continuation, that is, the component of the space of germs of irreducible analytic curves in $\mathbb P^1\times\mathbb P^1$ that contains the germs of the arc. It is the target of nonconstant holomorphic maps from $\C$, so it is $\mathbb P^1$, $\C$, $\C\setminus\{0\}$ or a torus. The birational map does not contract $\mathcal S$ to a point, because it is injective on the arc. So it acts on $\mathcal S$ as an automorphism. This automorphism has two different fixed points, the germs at the ends of the arc, with the multipliers $\lambda^{-1}$ and $\lambda$. This is possible only if $\mathcal S=\mathbb P^1$. So there is a coordinate $\zeta$ on $\mathcal S$ in which the automorphism is $\zeta\mapsto\lambda\zeta$, and $Z_n$ is a rational function $Z(\zeta)$. Let $m\ge1$ be its degree. Then
+\[
+A\big(Z(\zeta),Z(\lambda\zeta)\big)-A\big(Z(\lambda^{-1}\zeta),Z(\zeta)\big)=i\,G\big(Z(\zeta)^N\big).
+\]
+The left-hand side has at most the degree $4m$, the right-hand side has the degree $mN\deg G$. As $N\ge4$, we get $N=4$ and $\deg G=1$. But then $G$ maps the unit circle, on which it is real, onto $\R\cup\{\infty\}$. So $f$ has a pole on $\R$, a contradiction.
+\end{remark}
+
+\begin{thebibliography}{ANRY23}\raggedright
+
+\bibitem[ANRY23]{ANRY23} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, V.~Yaskin, \emph{Analysis and geometry near the unit ball: proofs, counterexamples, and open questions}, in: Harmonic Analysis and Convexity, Adv. Anal. Geom. \textbf{9}, De Gruyter, Berlin, 2023, 445--468.
+
+\bibitem[BG94]{BG94} G.~Benettin, A.~Giorgilli, \emph{On the Hamiltonian interpolation of near-to-the-identity symplectic mappings with application to symplectic integration algorithms}, J. Statist. Phys. \textbf{74} (1994), no.~5--6, 1117--1143.
+
+\bibitem[Ber23]{Ber23} P.~Berger, \emph{Coexistence of chaotic and elliptic behaviors among analytic, symplectic diffeomorphisms of any surface}, J. \'Ec. polytech. Math. \textbf{10} (2023), 525--547.
+
+\bibitem[BT19]{BT19} P.~Berger, D.~Turaev, \emph{On Herman's positive entropy conjecture}, Adv. Math. \textbf{349} (2019), 1234--1288.
+
+\bibitem[BL01]{BL01} J.~A.~Barker, D.~G.~Larman, \emph{Determination of convex bodies by certain sets of sectional volumes}, Discrete Math. \textbf{241} (2001), no.~1--3, 79--96.
+
+\bibitem[Che26]{Che26} S.~Chen, \emph{A counterexample to the Barker--Larman problem in dimension three}, unrefereed preprint, November 2026, \url{https://hexagonmath.org/2611.00442v1}.
+
+\bibitem[EC26]{EC26} \emph{Exact counterexamples to the Barker--Larman problem in every dimension at least four}, manuscript dated 12~October 2026 (not refereed; the author line names a company, no person), in a public collection of manuscripts on \texttt{github.com}, commit \texttt{91f1bdd2a}, 14~October 2026, 06:28~UTC.
+
+\bibitem[FS90]{FS90} E.~Fontich, C.~Sim\'o, \emph{The splitting of separatrices for analytic diffeomorphisms}, Ergodic Theory Dynam. Systems \textbf{10} (1990), no.~2, 295--318.
+
+\bibitem[FRSY26]{FRSY26} A.~Fish, D.~Ryabogin, W.~R.~Sun, V.~Yaskin, \emph{On determination of convex bodies by their section functions}, preprint, arXiv:2610.10229 (2026).
+
+\bibitem[GK15]{GK15} V.~Gorkavyy, D.~Kalinin, \emph{Barker--Larman problem for convex polygons in the hyperbolic plane}, Results Math. \textbf{68} (2015), no.~3--4, 519--525.
+
+\bibitem[Had26a]{Had26} J.~Haddad, \emph{An approximate counterexample to the Barker--Larman problem in dimension $4$}, preprint, arXiv:2609.10257 (2026).
+
+\bibitem[Had26b]{Had26b} J.~Haddad, \emph{A convex counterexample to the Barker--Larman problem in dimension $4$}, preprint, arXiv:2612.32525 (2026).
+
+\bibitem[HR26]{HR26} J.~Haddad, D.~Ryabogin, \emph{On convex bodies with constant non-central sections}, preprint, arXiv:2605.00299 (2026).
+
+\bibitem[Iv1]{Iv1} Curated by Paata Ivanisvili, \emph{The planar Barker--Larman problem: rigidity near odd discs and rigorous near-counterexamples}, companion preprint, 2026.
+
+\bibitem[LM00]{LM00} H.~E.~Lomel\'i, J.~D.~Meiss, \emph{Heteroclinic orbits and flux in a perturbed integrable Suris map}, Phys. Lett. A \textbf{269} (2000), no.~5--6, 309--318.
+
+\bibitem[Mat26]{Mat26} B.~Matthews, \emph{Hedgehog reconstruction of polygons: non-central sections and slabs}, Canad. Math. Bull. (2026), published online, doi:10.4153/S0008439526102355.
+
+\bibitem[MM16]{MM16} E.~Makai,~Jr., H.~Martini, \emph{Unique local determination of convex bodies}, Acta Math. Hungar. \textbf{150} (2016), no.~1, 176--193.
+
+\bibitem[MS03]{MS03} J.-P.~Marco, D.~Sauzin, \emph{Stability and instability for Gevrey quasi-convex near-integrable Hamiltonian systems}, Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{96} (2003), 199--275.
+
+\bibitem[San51]{San51} L.~A.~Santal\'o, \emph{Dos propiedades caracter\'isticas de los c\'irculos sobre la superficie esf\'erica}, Math. Notae \textbf{11} (1951), 73--78.
+
+\bibitem[Sur89]{Sur89} Yu.~B.~Suris, \emph{Integrable mappings of the standard type}, Funct. Anal. Appl. \textbf{23} (1989), no.~1, 74--76.
+
+\bibitem[Ush80]{Ush80} S.~Ushiki, \emph{Sur les liaisons-cols des syst\`emes dynamiques analytiques}, C. R. Acad. Sci. Paris S\'er. A-B \textbf{291} (1980), no.~7, A447--A449.
+
+\bibitem[Vaz26a]{Vaz26a} A.~V\'azquez Velasco, \emph{Equal-volume ellipsoid counterexamples to Barker--Larman with a general inner body}, research draft (not refereed; automated assistance disclosed by the author), 17~December 2026, 12:11~PT, \url{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/fa1c026113/research/major-open-problems-2026-12-16/geometry/barker-larman-ellipsoid-general-inner.md}.
+
+\bibitem[Vaz26b]{Vaz26b} A.~V\'azquez Velasco, \emph{Arbitrarily many nested inner bodies do not determine an outer body}, research draft (not refereed; automated assistance disclosed by the author), 18~December 2026, 15:56~PT, \url{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/0bd248d11e/research/major-open-problems-2026-12-16/geometry/yaskin-zhang-many-nested-tangent-section-counterexamples.md}.
+
+\bibitem[XMC08]{XMC08} G.~Xiong, Y.-w.~Ma, W.-s.~Cheung, \emph{Determination of convex bodies from $\Gamma$-section functions}, J. Shanghai Univ. \textbf{12} (2008), no.~3, 200--203.
+
+\bibitem[Yas11]{Yas11} V.~Yaskin, \emph{Unique determination of convex polytopes by non-central sections}, Math. Ann. \textbf{349} (2011), no.~3, 647--655.
+
+\bibitem[YY15]{YY15} V.~Yaskin, M.~Yaskina, \emph{Thick sections of convex bodies}, Adv. in Appl. Math. \textbf{71} (2015), 174--189.
+
+\bibitem[YZ17]{YZ17} V.~Yaskin, N.~Zhang, \emph{Non-central sections of convex bodies}, Israel J. Math. \textbf{220} (2017), no.~2, 763--790.
+
+\end{thebibliography}
+
+\end{document}

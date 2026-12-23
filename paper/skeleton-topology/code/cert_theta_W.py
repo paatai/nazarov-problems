@@ -1,5 +1,5 @@
 # Part 2 of the certification (appended logically to cert_theta.py; run after it in the same process): the facts (C5)
-# and (C6) of Proposition 8.3 of the paper.
+# and (C6) of Proposition 9.3 of the paper.
 # Uses: crit, zer, TRAP, KR, TUBES, CONES, log, check, PhiBox, PlainBox, arb, acb, np, math, inside_convex
 from fractions import Fraction
 import scipy.ndimage as ndi

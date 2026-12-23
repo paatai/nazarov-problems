@@ -1,0 +1,4 @@
+k = 600, M = 4: min 0.5207 heavy atom 9.644 average 1.6994 max 9.644
+k = 300, M = 3.7: min 0.6887 heavy atom 9.937 average 1.4184 max 9.937
+k = 300, M = 2: min 0.1291 heavy atom 1.417 average 0.6555 max 13.081
+11792 members of the family, largest min quotient: [(0.99848, 80, 0.208, 0.013, 0, 1), (0.99791, 80, 0.213, 0.012, 0, 0), (0.99787, 80, 0.475, 0.013, 0, 0)]

@@ -1,0 +1,10 @@
+lambda=   8  N=  256  tail_ratio=0.1359  at r*lambda=2.98  (check: int|chi|^2 / chi(0,0) = 1.000000)
+lambda=  16  N=  256  tail_ratio=0.1415  at r*lambda=3.24  (check: int|chi|^2 / chi(0,0) = 1.000000)
+lambda=  28  N=  256  tail_ratio=0.1472  at r*lambda=2.61  (check: int|chi|^2 / chi(0,0) = 1.000000)
+lambda=  32  N=  256  tail_ratio=0.1551  at r*lambda=3.05  (check: int|chi|^2 / chi(0,0) = 1.000000)
+lambda=  64  N=  512  tail_ratio=0.1572  at r*lambda=3.09  (check: int|chi|^2 / chi(0,0) = 1.000000)
+lambda= 128  N= 1024  tail_ratio=0.1483  at r*lambda=2.91  (check: int|chi|^2 / chi(0,0) = 1.000000)
+
+real	0m0.292s
+user	0m0.331s
+sys	0m0.073s

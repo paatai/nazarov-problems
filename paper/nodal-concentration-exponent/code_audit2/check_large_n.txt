@@ -1,0 +1,4 @@
+n=400: mean of N/n^2 = 0.06161 +- 0.00025, standard deviation of N = 182
+  A^2=6 rho=0.10 dim=4: decrease of the mean eps=0.00437 +- 0.00048 = 0.71 a sin(rho), relative entropy 111.8 = 64 eps n (+- 7)
+  A^2=6 rho=0.20 dim=16: decrease of the mean eps=0.00791 +- 0.00064 = 0.65 a sin(rho), relative entropy 212.5 = 67 eps n (+- 5)
+  A^2=6 rho=0.40 dim=64: decrease of the mean eps=0.01460 +- 0.00046 = 0.61 a sin(rho), relative entropy 391.3 = 67 eps n (+- 2)

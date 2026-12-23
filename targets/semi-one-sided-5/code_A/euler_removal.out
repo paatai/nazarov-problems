@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+part 1: 300 random cases, max over k of R_k / (1 + |y|^2/(k^2|x|^2)) = 1.0000000000 (must be <= 1)
+part 1: n-periodic measure, K = {1..6}, M = 3: R_n = 37.00000000, bound (E) at k = n: 37.00000000
+part 2: one atom, (1 + |y|^2/((max K)^2|x|^2)) / (1+M/n)^2: 1216 climbs (seed 1, 60 s, M <= 8, n <= 7, positions <= 40). Largest:
+  154.7213  M = 4.865  K = [1, 2, 3, 4, 5, 6, 7]
+  154.7163  M = 4.865  K = [1, 2, 3, 4, 5, 6, 7]
+  154.6779  M = 4.864  K = [1, 2, 3, 4, 5, 6, 7]
+  154.6688  M = 4.863  K = [1, 2, 3, 4, 5, 6, 7]
+  154.6610  M = 4.863  K = [1, 2, 3, 4, 5, 6, 7]
+  154.6574  M = 4.863  K = [1, 2, 3, 4, 5, 6, 7]

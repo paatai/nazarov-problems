@@ -14,7 +14,7 @@
     only the identity) has a negative answer for the rotations ωz with ω ≠ 1. The paper says this in §1.1, and that rotations are
     the only exceptions.
   - No rate of decay is claimed in general. Rates are listed as open (§9).
-- Paper: `main.tex` / `main.pdf`, **revision 2, 12 pp.**, titled "The WAT conjecture for composition operators" (md5 as in "Status").
+- Paper: `main.tex` / `main.pdf`, **revision 3, 12 pp.**, titled "The WAT conjecture for composition operators" (md5 as in "Status").
   - `main.tex` md5 6513adb26ac2bb355ad99d88e55bae03, `main.pdf` md5 24e420ded2d86535b487fb813b14fa59.
   - The audited original was `main.tex` md5 c045b9bd289e06dec322ae5cc7604024 and `main.pdf` md5
     d29c7ab1d52c2e3bf102b13ecca8d554. The changes are listed fix by fix in `REVISIONS.md`.
@@ -137,7 +137,7 @@ wording of items 4 and 12 was made more precise by the optional fixes 19 and 18 
     computed; the proof of Lemma 5.3 uses only that ψ maps the lens into 𝔻).
 
 ## References
-Twenty-four items. Bibliographic data was checked on Crossref (DOIs as printed), zbMATH, arXiv, or the source itself.
+Twenty-five items ([Kr] was added in revision 3). Bibliographic data was checked on Crossref (DOIs as printed), zbMATH, arXiv, or the source itself.
 - [NS]: quotes and theorem numbers checked against the preprint text `data/pdf/P044.txt` (WAT Conjecture line 373; remark
   lines 505–507; Remark (c), Prop. 2.1, Thm. 2.2, Prop. 2.3, Cor. 2.4, §3, Prop. 3.1, Thm. 3.4; the definitions of ψ, μ, E, ν
   in lines 425–475). Page numbers in the paper are those of the preprint, as stated there. Crossref:
@@ -216,6 +216,9 @@ are single-threaded (`OMP_NUM_THREADS=1`) and write only to standard output. The
 - Revision 2 (one-clause fix in the proof of Lemma 5.2, the auditor's wording: the power map sends the rest of the sector into the closed lower
   half-plane minus [0, ∞) ∪ {−i}, since επ/α < π/2; no statement or constant changed): `main.tex` md5 cca3860f5ae7031871596cc5811f6983,
   `main.pdf` md5 899052b98d2a2cdb37ce8d7ff8375924; 12 pp.; build as before (three pre-existing underfull boxes in the bibliography, no overfull boxes).
+- Revision 3 (22 December 2026, 17:28 PT; one sentence at the end of Section 8 and one reference, not read by the paper auditors): "we do not know a direct proof of this" is replaced by a
+  reference to the direct proof of A. Kravatskiy (22 December 2026, not refereed, not checked by us); no theorem, proof or number changed; the acknowledgment now has the standard sentence of this project: `main.tex` md5 6212c3aaa67f94febee4f67d46468ce5,
+  `main.pdf` md5 6c59369d8ac06139301b6cc4c197eced; 12 pp.; build as before.
 - **FINAL** (passed two independent paper audits; both re-reviews of revision 1 PASS and both confirmations of revision 2 PASS on main.tex md5
   cca3860f…, main.pdf md5 899052b9…, 12 pp.). Credit as recorded in `targets/wat-conjecture/AUDIT.md`: Theorem A and Corollary B (the WAT conjecture
   and Shapiro's question) new as far as we can tell; N166 and N228 SOLVED; rates for general φ open. Marked final 2026-12-07 20:11 PT.

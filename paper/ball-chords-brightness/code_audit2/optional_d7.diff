@@ -1,0 +1,235 @@
+diff -ru a/code/constants.py b/code/constants.py
+--- a/code/constants.py	2026-12-22 18:04:09.469174266 +0000
++++ b/code/constants.py	2026-12-22 18:04:09.469174266 +0000
+@@ -3,7 +3,7 @@
+ from mpmath import *
+ mp.dps = 30
+ L = log(2)
+-g = {2: 2 * L, 3: mpf(3) / 2, 4: mpf(2) / 3 * (1 + 2 * L), 5: mpf(5) / 3}                    # gamma_n
++g = {2: 2 * L, 3: mpf(3) / 2, 4: mpf(2) / 3 * (1 + 2 * L), 5: mpf(5) / 3}; g6 = 6 * L / 5 + mpf(9) / 10                    # gamma_n
+ def say(name, cond, *v): print("ok   " if cond else "FAILS", name, *[nstr(x, 8) for x in v])
+ print("-- Section 3")
+ for n in g:
+@@ -46,3 +46,14 @@
+ E = mpf('.549'); say("eta < 0.549, kappa > 0.304, (3 eta-1)/(4 eta) < 0.296", 1 - 1 / sqrt(mpf('4.9')) < E and 1 / (2 * 4 ** E - 1) > .304 and (3 * E - 1) / (4 * E) < .296, 1 - 1 / sqrt(mpf('4.9')), 1 / (2 * 4 ** E - 1), (3 * E - 1) / (4 * E))
+ cub = lambda x: 0.474 - 2.011 * x + 1.556 * x ** 2 + 3.38 * x ** 3; x0 = findroot(lambda x: diff(cub, x), mpf('.32')); say("cubic polynomial", cub(x0) > .1 and 7.145 - 5.164 * .55 - 3.052 * .55 ** 2 > 3.38, x0, cub(x0))
+ m1 = max(a * (2 - a) ** 3 * (1 + .452 * a) for a in linspace(0, 1, 20001)); say("(ii)", m1 < 2.1 and mpf(27) / 16 * 2.21 / 2.197 < 1.7, m1, mpf(27) / 16 * 2.21 / 2.197)
++print("-- n = 6 (d = 7)")
++num = 6 * quad(lambda t: quad(lambda s: sin(s) ** 5, [0, t]) / sin(t) ** 5, [mpf(10) ** -8, pi / 4, pi / 2]); say("gamma_6", abs(num - g6) < 1e-6, g6, num)
++l6 = 12 * L / 5 - mpf(47) / 50; num = quad(lambda y: (2 - y) ** 3 * (3 * y * y + 3 * y + 2) ** 2 / y ** 3, [1, 2]) / 20; say("lambda_6", abs(num - l6) < 1e-20, l6, num)
++c6, ell, e6 = 6 * g6, 6 * l6, L / (6 * g6); y6 = lambda e: 63 * e / (1 - e) * exp(mpf('-6.9') * e)
++say("Lemma 5.2", c6 - 3.5 < 6.9 and y6(e6) > 1.9 and y6(mpf(1) / 2) > 1.9 and log(63) - 2 - mpf('2.9') ** 2 / 7 > .94, c6, y6(e6), y6(mpf(1) / 2), log(63) - 2 - mpf('2.9') ** 2 / 7)
++w = lambda e: (1 - e) ** -6 - 1 - 6 * e; lw = lambda e: log(w(e) / e ** 2); z = mpf('.3'); chi = lambda e: lw(z) + diff(lw, z) * (e - z) + log(1 + ell * e) - log(ell) - c6 * e
++say("eta <= 0.4: c_1, c_2, values at 0 and 0.4", chi(0) > 1.1 and chi(mpf('.4')) > .03, lw(z), diff(lw, z), chi(0), chi(mpf('.4')))
++v = lambda e: log(w(e)) - log(e) - c6 * e - log(log(2 - exp(-ell * e))); h = mpf(1) / 2; u = mpf(5) / 3
++say("eta >= 0.4: value and derivative at 1/2, convexity", v(h) > .047 and -.105 < diff(v, h) < 0 and u ** 7 - 49 * u + 54 > 8 and .047 - .105 * (6 / 7 - .5) > 0, v(h), diff(v, h), u ** 7 - 49 * u + 54)
++f = lambda Q: (Q - 7) * exp(-g6 * (5 + mpf(Q) / 7 ** 7)); left = mpf('.84') ** 3 * (2 - mpf(1) / 4 ** 6); right = 1 + beta(5) / beta(6) * 2 ** (mpf(5) / 6) / 10
++say("Lemma 5.3(b); f_6 at the ends; larger Q", left > right and f(7 ** 6) > 2 and f(2100000) > 2, left, right, f(7 ** 6), f(2100000), mpf(2100000 - 7) / 10 ** 6)
+diff -ru a/main.tex b/main.tex
+--- a/main.tex	2026-12-22 18:04:09.465174262 +0000
++++ b/main.tex	2026-12-22 18:04:09.469174266 +0000
+@@ -38,7 +38,7 @@
+ \keywords{Convex body, characterization of the ball, constant brightness, equichordal point, central sections, projections, Bonnesen's question, surface area measure}
+ 
+ \begin{abstract}
+-We prove that a convex body in $\R^3$ is a ball if all its chords through one interior point have the same length and all its orthogonal projections on planes have the same area. This answers a question of Gardner, printed in a survey of Ryabogin, Yaskin and Zvavitch. We also prove that a convex body in $\R^d$, $3\le d\le6$, is a ball if all its sections by hyperplanes through one interior point have the same volume and all its projections on hyperplanes have the same volume. For $d\ge7$ we prove this under an additional lower bound for the largest ball in the body that is centred at the point. No smoothness, no symmetry and no closeness to a ball is assumed. Near a ball we prove the analogous theorem for sections of dimension $k$ through a point, $\frac{d-1}2<k\le d-1$, and we settle an infinitesimal version in all dimensions. The proofs compare an upper bound for the surface area, which follows from a differential inequality for the logarithm of the radial function, with a lower bound for the sum of the curvature functions at two opposite normals. Bonnesen's question, in which the sections through a point are replaced by the largest sections in all directions, remains open.
++We prove that a convex body in $\R^3$ is a ball if all its chords through one interior point have the same length and all its orthogonal projections on planes have the same area. This answers a question of Gardner, printed in a survey of Ryabogin, Yaskin and Zvavitch. We also prove that a convex body in $\R^d$, $3\le d\le7$, is a ball if all its sections by hyperplanes through one interior point have the same volume and all its projections on hyperplanes have the same volume. For $d\ge8$ we prove this under an additional lower bound for the largest ball in the body that is centred at the point. No smoothness, no symmetry and no closeness to a ball is assumed. Near a ball we prove the analogous theorem for sections of dimension $k$ through a point, $\frac{d-1}2<k\le d-1$, and we settle an infinitesimal version in all dimensions. The proofs compare an upper bound for the surface area, which follows from a differential inequality for the logarithm of the radial function, with a lower bound for the sum of the curvature functions at two opposite normals. Bonnesen's question, in which the sections through a point are replaced by the largest sections in all directions, remains open.
+ \end{abstract}
+ 
+ \maketitle
+@@ -70,14 +70,14 @@
+ \begin{theorem}\label{thm:sections}
+ Let $d\ge3$, and let $K\subset\R^d$ be a convex body with $o\in\inter K$. Suppose that all sections of $K$ by hyperplanes through $o$ have the same $(d-1)$-volume $V$, and that all orthogonal projections of $K$ on hyperplanes have the same $(d-1)$-volume. Then $K$ is a ball with centre $o$ in each of the following two cases:
+ \begin{enumerate}
+-\item[(a)] $3\le d\le6$;
+-\item[(b)] $d\ge7$, and $K$ contains a ball with centre $o$ whose sections by hyperplanes through $o$ have at least the $(d-1)$-volume $\frac2dV$.
++\item[(a)] $3\le d\le7$;
++\item[(b)] $d\ge8$, and $K$ contains a ball with centre $o$ whose sections by hyperplanes through $o$ have at least the $(d-1)$-volume $\frac2dV$.
+ \end{enumerate}
+ \end{theorem}
+ 
+ No smoothness, no symmetry and no closeness to a ball is assumed. We do not know whether the additional hypothesis in (b) is necessary.
+ 
+-Three bodies are classically associated with a convex body $K$, $o\in\inter K$: the intersection body $\mathrm IK$, the cross-section body $\mathrm CK$ and the projection body $\Pi K$. The radial functions of the first two at $u$ are $|K\cap u^\perp|$ and the inner section function, and the support function of the third is $|K|u^\perp|$. If $\mathrm IK$ and $\mathrm CK$ are balls with centre $o$, then $K$ is a ball with centre $o$ \cite[Theorem~3]{MM96}. By Theorem~\ref{thm:sections} the same is true, for $3\le d\le6$, if $\mathrm IK$ and $\Pi K$ are balls. The remaining pair, $\mathrm CK$ and $\Pi K$, is Bonnesen's question. The following corollary says what a counterexample cannot look like. Its first statement follows from Theorem~\ref{thm:chords}, and its second statement is contained in \cite[Theorem~3]{MM96}.
++Three bodies are classically associated with a convex body $K$, $o\in\inter K$: the intersection body $\mathrm IK$, the cross-section body $\mathrm CK$ and the projection body $\Pi K$. The radial functions of the first two at $u$ are $|K\cap u^\perp|$ and the inner section function, and the support function of the third is $|K|u^\perp|$. If $\mathrm IK$ and $\mathrm CK$ are balls with centre $o$, then $K$ is a ball with centre $o$ \cite[Theorem~3]{MM96}. By Theorem~\ref{thm:sections} the same is true, for $3\le d\le7$, if $\mathrm IK$ and $\Pi K$ are balls. The remaining pair, $\mathrm CK$ and $\Pi K$, is Bonnesen's question. The following corollary says what a counterexample cannot look like. Its first statement follows from Theorem~\ref{thm:chords}, and its second statement is contained in \cite[Theorem~3]{MM96}.
+ 
+ \begin{corollary}
+ Let $K\subset\R^3$ be a convex body that is not a ball, and suppose that its inner section function and its brightness function are constant. Then there is no point of $\inter K$ through which all chords of $K$ have the same length, and no point of $\inter K$ through which all plane sections of $K$ have the same area.
+@@ -114,7 +114,7 @@
+ 
+ \emph{Lower bound.} We take a normal $\nu$ at which $Q$ is almost attained. We estimate $s(-\nu)$ from below at the point of $\partial K$ with the normal $-\nu$, because the curvatures at the two ends of a chord through $o$ are related. This gives a lower bound for $s(\nu)+s(-\nu)$. It contains the gradient of $\log\rho$ at that point, which is a free parameter. The inequality $h\ge\min\rho$ restricts this parameter, and then the bound is smallest when the gradient is zero (Lemma~\ref{l:reduction}).
+ 
+-The two bounds contradict each other for every $Q>1$, and $Q\le1$ is impossible by the maximum principle. (For $d\ge7$ the lower bound for $\min\rho$ that follows from $Q$ is too weak, and the additional hypothesis replaces it.) For chords in $\R^3$ the exponents are different, and the two bounds are closer to each other. We need the sharp form of the upper bound, and for large $Q$ we compare numbers in a short table (Section~\ref{s:chords}). The linearized argument, with the maximum of $|\Delta\ph|$ in place of $Q$, proves Theorem~\ref{thm:infinitesimal}.
++The two bounds contradict each other for every $Q>1$, and $Q\le1$ is impossible by the maximum principle. (For $d\ge8$ the lower bound for $\min\rho$ that follows from $Q$ is too weak, and the additional hypothesis replaces it.) For chords in $\R^3$ the exponents are different, and the two bounds are closer to each other. We need the sharp form of the upper bound, and for large $Q$ we compare numbers in a short table (Section~\ref{s:chords}). The linearized argument, with the maximum of $|\Delta\ph|$ in place of $Q$, proves Theorem~\ref{thm:infinitesimal}.
+ 
+ The method does not reach Bonnesen's question. The position of the largest section with the normal $u$ depends on the values of $\rho$ near the whole great sphere $C_u$, and we do not know a pointwise relation for the inner section function. This is visible already for infinitesimal perturbations of the ball; see Section~\ref{s:open}.
+ 
+@@ -242,7 +242,7 @@
+ \]
+ Elementary integrations give
+ \begin{equation}\label{eq:gamma}
+-\gamma_2=2\log2,\qquad\gamma_3=\tfrac32,\qquad\gamma_4=\tfrac23(1+2\log2)=1.590\ldots,\qquad\gamma_5=\tfrac53 .
++\gamma_2=2\log2,\qquad\gamma_3=\tfrac32,\qquad\gamma_4=\tfrac23(1+2\log2),\qquad\gamma_5=\tfrac53,\qquad\gamma_6=\tfrac65\log2+\tfrac9{10}=1.731\ldots .
+ \end{equation}
+ Since $(\sin s/\sin t)^{n-1}$ is non-increasing in $n$ for $s\le t$, $\gamma_n/n$ is non-increasing in $n$. Hence
+ \begin{equation}\label{eq:gammabound}
+@@ -302,6 +302,19 @@
+ and by the Cauchy--Schwarz inequality the mean value of $F$ over $\Omega$ is at most $\eta$. $\Psi$ is increasing and concave, and $\sigma(\Omega)\le\frac\omega2$. So by Jensen's inequality $\int_\Omega\Psi(F)\,d\sigma\le\frac\omega2\Psi(\eta)$. This gives the first inequality. The second one is $\log(2-e^{-y})\le\frac y{1+y}$ for $y=n\eta$; both sides vanish at $y=0$, and the derivatives satisfy $\frac1{2e^y-1}\le\frac1{(1+y)^2}$.
+ \end{proof}
+ 
++For $n=6$ we need a slightly better bound. Let $\psi$ be the function in the open half-sphere with the centre $e$ that vanishes on the boundary and satisfies $-\Delta\psi=n$, and let $\lambda_n$ be its mean value. $\psi$ depends only on the distance $\vartheta$ from $e$; with the function $V$ in the proof of Lemma~\ref{l:levels} we have $\psi=n\int_\vartheta^{\pi/2}\frac V{V'}$, and $\psi$ is decreasing in $\vartheta$.
++
++\begin{lemma}\label{l:area6}
++Let $p=n$ and $(n+1)q\ge1$. Then $2\vr-2\le\eta\log(2-e^{-n\lambda_n\eta})$. Moreover $\lambda_6=\frac{12}5\log2-\frac{47}{50}=0.7235\ldots$.
++\end{lemma}
++
++\begin{proof}
++By \eqref{eq:tal} with $c=\eta$ we have $\tau\le\eta\,\psi(\vartheta(\tau))$ for $0\le\tau<\max F$. So the measure of $\{F>\tau\}$ is at most the measure of the set $\{\eta\psi>\tau\}$ in the half-sphere. As $\Psi$ in the proof of Lemma~\ref{l:area} is increasing and concave, $\int_\Omega\Psi(F)\,d\sigma$ is at most the integral of $\Psi(\eta\psi)$ over the half-sphere, and by Jensen's inequality this is at most $\frac\omega2\Psi(\lambda_n\eta)$. We use this instead of the last step in that proof, and we get the first statement. Integration by parts gives $\lambda_n=\frac n{V(\pi/2)}\int_0^{\pi/2}\frac{V^2}{V'}\,d\vartheta$. For $n=6$ we have $V(\vartheta)=\frac{6\beta_6}{15}(1-\cos\vartheta)^3(8+9\cos\vartheta+3\cos^2\vartheta)$, and with $y=1+\cos\vartheta$
++\[
++\lambda_6=\frac1{20}\int_1^2\frac{(2-y)^3(3y^2+3y+2)^2}{y^3}\,dy=\frac{12}5\log2-\frac{47}{50} .\qedhere
++\]
++\end{proof}
++
+ \section{A pair of opposite normals}\label{s:lower}
+ 
+ \begin{lemma}\label{l:pair}
+@@ -400,7 +413,7 @@
+ \end{equation}
+ 
+ \begin{lemma}\label{l:condition}
+-Suppose that $(n+1)q\ge1$, and let $k_0=(2e^{n\gamma_n\eta}-1)^{-1}$. Then $k_0\le\frac D{2-D}$, and \eqref{eq:C} holds for $k_1=k_0$ if $n\le5$, and for $k_1=\max(k_0,\frac1n)$ if $n\ge6$.
++Suppose that $(n+1)q\ge1$, and let $k_0=(2e^{n\gamma_n\eta}-1)^{-1}$. Then $k_0\le\frac D{2-D}$, and \eqref{eq:C} holds for $k_1=k_0$ if $n\le6$, and for $k_1=\max(k_0,\frac1n)$ if $n\ge7$.
+ \end{lemma}
+ 
+ \begin{proof}
+@@ -409,7 +422,7 @@
+ M-n\ge\frac{n(n+1)}2\,s\ge\frac{n(n+1)}2\,\eta(1+k).
+ \end{equation}
+ 
+-\emph{Case 1: $e^{n\gamma_n\eta}\le2$.} Then $k=k_0\ge\frac13$ (note that $\frac1n<\frac13$ for $n\ge6$). From $e^{n\gamma_n\eta}=1+\frac{1-k}{2k}$, from $\log(1+y)\ge y\log2$ for $0\le y\le1$ and from \eqref{eq:gammabound} we get $\eta\ge\frac{\log2}{n\gamma_n}\cdot\frac{1-k}{2k}\ge\frac{3(1-k)}{4n(n+1)k}$. So \eqref{eq:Mn} gives $M-n\ge w/k$ with $w=\frac38(1-k^2)$. Since $n\ge2$, $\frac{2(n+1)}n\le3$ and $k\kappa\le1$, we have $P_k(\kappa)-\frac{2(n+1)}n\ge\chi(\kappa)-3$ with the function $\chi$ in the next line, and it is sufficient to show that
++\emph{Case 1: $e^{n\gamma_n\eta}\le2$.} Then $k=k_0\ge\frac13$ (note that $\frac1n<\frac13$ for $n\ge7$). From $e^{n\gamma_n\eta}=1+\frac{1-k}{2k}$, from $\log(1+y)\ge y\log2$ for $0\le y\le1$ and from \eqref{eq:gammabound} we get $\eta\ge\frac{\log2}{n\gamma_n}\cdot\frac{1-k}{2k}\ge\frac{3(1-k)}{4n(n+1)k}$. So \eqref{eq:Mn} gives $M-n\ge w/k$ with $w=\frac38(1-k^2)$. Since $n\ge2$, $\frac{2(n+1)}n\le3$ and $k\kappa\le1$, we have $P_k(\kappa)-\frac{2(n+1)}n\ge\chi(\kappa)-3$ with the function $\chi$ in the next line, and it is sufficient to show that
+ \[
+ \chi(\kappa):=w\,\frac{1+\kappa}\kappa+\Big(2+\frac wk\Big)\kappa(1+\kappa)+3k\kappa\ge3\qquad\big(\tfrac13\le k\le\kappa\le1\big).
+ \]
+@@ -421,23 +434,27 @@
+ 
+ \emph{Case 2: $e^{n\gamma_n\eta}>2$.} Then $k_0<\frac13$ and $\eta>\eta_n:=\frac{\log2}{n\gamma_n}$.
+ 
+-\emph{Let $n\ge6$.} Then $k\ge\frac1n$, and by \eqref{eq:Mn} and \eqref{eq:gammabound}
++\emph{Let $n\ge7$.} Then $k\ge\frac1n$, and by \eqref{eq:Mn} and \eqref{eq:gammabound}
+ \[
+ M(M-n)k\ge M-n\ge\frac{n(n+1)}2\,\eta_n\Big(1+\frac1n\Big)=\frac{(n+1)^2\log2}{2n\gamma_n}\ge\frac{3\log2}2\Big(1+\frac1n\Big)^2>\Big(1+\frac1n\Big)^2 .
+ \]
+ So \eqref{eq:suff} holds.
+ 
+-\emph{Let $3\le n\le5$.} Let $\zeta=\frac\eta{1-\eta}$, so $s=\zeta(1+k)$. As $1+s\ge\frac1{1-\eta}$, the inequality of the arithmetic and geometric means gives $M\ge n(1-\eta)^{-(n+1)/2}\ge n\exp\big((n+1)(\frac\eta2+\frac{\eta^2}4)\big)$. Moreover $k=\frac{1+k}2e^{-n\gamma_n\eta}$ by the definition of $k_0$, and $M-n\ge\frac{n(n+1)}2\zeta(1+k)$. Therefore
++\emph{Let $3\le n\le6$.} Let $\zeta=\frac\eta{1-\eta}$, so $s=\zeta(1+k)$. As $1+s\ge\frac1{1-\eta}$, the inequality of the arithmetic and geometric means gives $M\ge n(1-\eta)^{-(n+1)/2}\ge n\exp\big((n+1)(\frac\eta2+\frac{\eta^2}4)\big)$. Moreover $k=\frac{1+k}2e^{-n\gamma_n\eta}$ by the definition of $k_0$, and $M-n\ge\frac{n(n+1)}2\zeta(1+k)$. Therefore
+ \[
+ M(M-n)k\ge(1+k)^2\,Y_n(\eta),\qquad Y_n(\eta)=\frac{n^2(n+1)}4\cdot\frac\eta{1-\eta}\,\exp\Big(\frac{n+1}2\eta+\frac{n+1}4\eta^2-n\gamma_n\eta\Big).
+ \]
+-The function $Y_n$ is increasing on $(0,1)$. Indeed $(\log Y_n)'=\frac1{\eta(1-\eta)}+\frac{n+1}2(1+\eta)-n\gamma_n$. For $n=3$ and $n=4$ this is positive because $\frac1{\eta(1-\eta)}\ge4$, $n\gamma_n=\frac92$ and $6.36\ldots$, respectively. For $n=5$ it is $\frac1{\eta(1-\eta)}+3\eta-\frac{16}3$, and its minimum on $(0,1)$ is $0.030\ldots$, attained near $\eta=0.412$. Now we compare with $(1+\frac1n)^2$. For $n=5$ and $n=4$ we have $Y_5(\eta_5)=2.20\ldots>1.44$ and $Y_4(\eta_4)=1.62\ldots>1.5625$. For $n=3$ we need the number $\frac{16}9$, and $\eta_3=0.154\ldots$:
++For $n\le5$ the function $Y_n$ is increasing on $(0,1)$. Indeed $(\log Y_n)'=\frac1{\eta(1-\eta)}+\frac{n+1}2(1+\eta)-n\gamma_n$. For $n=3$ and $n=4$ this is positive because $\frac1{\eta(1-\eta)}\ge4$, $n\gamma_n=\frac92$ and $6.36\ldots$, respectively. For $n=5$ it is $\frac1{\eta(1-\eta)}+3\eta-\frac{16}3$, and its minimum on $(0,1)$ is $0.030\ldots$, attained near $\eta=0.412$. Now we compare with $(1+\frac1n)^2$. For $n=5$ and $n=4$ we have $Y_5(\eta_5)=2.20\ldots>1.44$ and $Y_4(\eta_4)=1.62\ldots>1.5625$. For $n=3$ we need the number $\frac{16}9$, and $\eta_3=0.154\ldots$:
+ \begin{align*}
+ (1+k)^2\,Y_3(\eta)&\ge1.575\cdot1.141>1.79&&(\eta_3\le\eta\le0.2),\\
+ (1+k)^2\,Y_3(\eta)&\ge1.378\cdot1.420>1.95&&(0.2\le\eta\le0.27),\\
+ Y_3(\eta)&\ge Y_3(0.27)>1.82&&(\eta\ge0.27);
+ \end{align*}
+-in the first two lines $k$ is bounded from below by its value at the right end of the interval, and $Y_3$ by its value at the left end. So \eqref{eq:suff} holds.
++in the first two lines $k$ is bounded from below by its value at the right end of the interval, and $Y_3$ by its value at the left end. For $n=6$ we have $6\gamma_6-\frac72<6.9$, so
++\[
++\log Y_6(\eta)\ge\log63+\log\frac\eta{1-\eta}-6.9\,\eta+\frac74\,\eta^2 .
++\]
++On $[\eta_6,\frac12]$ we omit the last term. The rest is a concave function of $\eta$, and $63\,\frac\eta{1-\eta}\,e^{-6.9\eta}$ is $2.84\ldots$ at $\eta_6=0.0667\ldots$ and $1.99\ldots$ at $\frac12$. On $[\frac12,1)$ we have $\log\frac\eta{1-\eta}\ge4\eta-2$, so $\log Y_6(\eta)\ge\log63-2-2.9\,\eta+\frac74\eta^2\ge\log63-2-\frac{2.9^2}7>0.94$. Hence $Y_6(\eta)>1.9>(1+\frac16)^2$. So \eqref{eq:suff} holds for $3\le n\le6$.
+ 
+ \emph{Let $n=2$.} Then $M=(1+s)(2+s)$, $M-2=s(3+s)$, $k=k_0=(2\cdot16^\eta-1)^{-1}$ and $\eta>\frac14$. Let $Y=M(M-2)k=s(1+s)(2+s)(3+s)k$. We differentiate with respect to $\eta$. As $k'=-(\log16)\,k(1+k)$ and $k<\frac13$,
+ \[
+@@ -451,9 +468,26 @@
+ \end{proof}
+ 
+ \subsection{End of the proof if \texorpdfstring{$(n+1)q\ge1$}{(n+1)q>=1}}\label{ss:small}
+-If $n\ge6$, then $D\ge\frac2{n+1}$ by the hypothesis in Theorem~\ref{thm:sections}(b), because all sections of $K$ by hyperplanes through $o$ have the volume $\beta_n$ by \eqref{eq:H1}. So $\frac D{2-D}\ge\frac1n$, and by Lemma~\ref{l:condition} we can apply Lemma~\ref{l:reduction} for all $n\ge2$.
++If $n\ge7$, then $D\ge\frac2{n+1}$ by the hypothesis in Theorem~\ref{thm:sections}(b), because all sections of $K$ by hyperplanes through $o$ have the volume $\beta_n$ by \eqref{eq:H1}. So $\frac D{2-D}\ge\frac1n$, and by Lemma~\ref{l:condition} we can apply Lemma~\ref{l:reduction} for all $n\ge2$.
++
++\emph{Let $n\ge7$.} As $Q-1-n\eta>\frac{n(n+1)}2\eta^2$, \eqref{eq:gain} gives $2\vr-2>n\eta^2$. This contradicts Lemma~\ref{l:area}.
+ 
+-\emph{Let $n\ge6$.} As $Q-1-n\eta>\frac{n(n+1)}2\eta^2$, \eqref{eq:gain} gives $2\vr-2>n\eta^2$. This contradicts Lemma~\ref{l:area}.
++\emph{Let $n=6$.} Put $c=6\gamma_6=10.390\ldots$, $\ell=6\lambda_6=4.341\ldots$ and $w(\eta)=(1-\eta)^{-6}-1-6\eta$. By \eqref{eq:gain} and $D\ge e^{-c\eta}$ we have $2\vr-2\ge e^{-c\eta}w(\eta)$. By Lemma~\ref{l:area6} it is sufficient to show that
++\begin{equation}\label{eq:final6}
++e^{-c\eta}\,w(\eta)>\eta\log(2-e^{-\ell\eta})\qquad\big(0<\eta\le\tfrac67\big).
++\end{equation}
++
++Let $\eta\le0.4$. We have $w(\eta)/\eta^2=\frac1{5!}\int_0^\infty\int_0^1y^7e^{-y}(1-s)\,e^{\eta ys}\,ds\,dy$, and by H\"older's inequality $\log(w(\eta)/\eta^2)$ is a convex function of $\eta$. So it lies above its tangent line at $\eta=0.3$; let $c_1=4.148\ldots$ be its value and $c_2=5.062\ldots$ its derivative at this point. By the inequality $\log(2-e^{-y})\le\frac y{1+y}$ (see the proof of Lemma~\ref{l:area}) the right side of \eqref{eq:final6} is at most $\ell\eta^2/(1+\ell\eta)$. Hence the logarithm of the quotient of the two sides of \eqref{eq:final6} is at least
++\[
++c_1+c_2\,(\eta-0.3)+\log(1+\ell\eta)-\log\ell-c\,\eta .
++\]
++This is a concave function of $\eta$. It is larger than $1.1$ at $\eta=0$ and larger than $0.03$ at $\eta=0.4$. So \eqref{eq:final6} holds for $\eta\le0.4$.
++
++Let $0.4\le\eta\le\frac67$. Here $\log w$ is convex: with $u=(1-\eta)^{-1}\ge\frac53$ we have $w=u^6-7+\frac6u$, $w'=6u^7-6$, $w''=42u^8$, and $w\,w''-(w')^2=6\,\big(u^7(u^7-49u+54)-6\big)>0$, because $u^7-49u+54$ is increasing for $u\ge\frac53$ and larger than $8$ at $u=\frac53$. The function $\log(2-e^{-\ell\eta})$ is positive and concave, so its logarithm is concave. Therefore
++\[
++\log w(\eta)-\log\eta-c\,\eta-\log\log(2-e^{-\ell\eta})
++\]
++is convex on $[0.4,1)$. At $\eta=\frac12$ it is larger than $0.047$ and its derivative lies in $(-0.105,0)$. So it is larger than $0.047-0.105\,(\frac67-\frac12)>0$ on $[0.4,\frac67]$. This proves \eqref{eq:final6}, and we have a contradiction.
+ 
+ \emph{Let $n\le5$.} Then $D\ge e^{-n\gamma_n\eta}$, and \eqref{eq:gain} and Lemma~\ref{l:area} give $e^{-n\gamma_n\eta}(Q-1-n\eta)\le\frac{n\eta^2}{1+n\eta}$. We show the opposite strict inequality,
+ \begin{equation}\label{eq:final}
+@@ -476,13 +510,13 @@
+ If $\eta\le0.6$, then $G_1(\eta)\le\frac{G_1(0.6)}{0.6}\,\eta<91\,\eta$, and $10+68.3\eta+71.3\eta^2>91\,\eta$. If $0.6\le\eta<1$, we compare $G_1(\eta)/\eta^2$ with $G_2(\eta)=71.3+421\eta^5+1691\eta^6$. At $\eta=0.6$ the values are less than $151$ and more than $182$, and the derivatives are less than $680$ and more than $1060$. The quotient of $G_2'$ and $(G_1/\eta^2)'$ is increasing, since these are polynomials with positive coefficients, the first one with exponents at least $4$ and the second one with exponents at most $3$. So $G_2>G_1/\eta^2$ on $[0.6,1)$. This proves \eqref{eq:final}, and we have a contradiction.
+ 
+ \subsection{End of the proof if \texorpdfstring{$(n+1)q<1$}{(n+1)q<1}}\label{ss:large}
+-Now $Q>(n+1)^n$. Since $\rho_K\le2^{1/n}$ by \eqref{eq:H1}, $K$ is contained in the ball of radius $2^{1/n}$ and $\vr\le2$. If $n\ge6$, then $Q\le\frac{2\vr}D\le2(n+1)<(n+1)^n$. So $n\le5$. We first note some bounds.
++Now $Q>(n+1)^n$. Since $\rho_K\le2^{1/n}$ by \eqref{eq:H1}, $K$ is contained in the ball of radius $2^{1/n}$ and $\vr\le2$. If $n\ge7$, then $Q\le\frac{2\vr}D\le2(n+1)<(n+1)^n$. So $n\le6$. We first note some bounds.
+ 
+ \begin{lemma}\label{l:geom}
+-Let $n\le5$.
++Let $n\le6$.
+ \begin{enumerate}
+ \item[(a)] $2\vr<2.62$ if $n=2$.
+-\item[(b)] $r_0>\frac15$ if $n\le4$, and $r_0>\frac16$ if $n=5$.
++\item[(b)] $r_0>\frac15$ if $n\le4$, $r_0>\frac16$ if $n=5$, and $r_0>\frac1{10}$ if $n=6$.
+ \end{enumerate}
+ \end{lemma}
+ 
+@@ -497,10 +531,10 @@
+ \[
+ 0.84^{n/2}\Big(2-\big(\tfrac52r_0\big)^n\Big)\le\vr\le1+\frac{\beta_{n-1}}{\beta_n}\,2^{(n-1)/n}\,r_0 .
+ \]
+-The left side is decreasing in $r_0$ and the right side is increasing. For $r_0=\frac15$ the left side is $1.47$, $1.44\ldots$, $1.36\ldots$ for $n=2,3,4$, and the right side is $1.18\ldots$, $1.23\ldots$, $1.28\ldots$. For $n=5$ and $r_0=\frac16$ they are $1.285\ldots$ and $1.272\ldots$. This proves (b).
++The left side is decreasing in $r_0$ and the right side is increasing. For $r_0=\frac15$ the left side is $1.47$, $1.44\ldots$, $1.36\ldots$ for $n=2,3,4$, and the right side is $1.18\ldots$, $1.23\ldots$, $1.28\ldots$. For $n=5$ and $r_0=\frac16$ they are $1.285\ldots$ and $1.272\ldots$, and for $n=6$ and $r_0=\frac1{10}$ they are $1.185\ldots$ and $1.181\ldots$. This proves (b).
+ \end{proof}
+ 
+-Let $\delta_2=0.62$ and $\delta_3=\delta_4=\delta_5=2$. We claim that
++Let $\delta_2=0.62$ and $\delta_3=\dots=\delta_6=2$. We claim that
+ \begin{equation}\label{eq:largeQ}
+ D\,(Q-1-n)>\delta_n .
+ \end{equation}
+@@ -515,7 +549,8 @@
+ $2$&$9\le Q\le60$&$0.94\ldots$, $0.65\ldots$&$D(Q-3)\ge57/25$\\
+ $3$&$64\le Q\le380$&$2.05\ldots$, $2.01\ldots$&$D(Q-4)\ge376/125$\\
+ $4$&$625\le Q\le6000$&$3.81\ldots$, $2.39\ldots$&$D(Q-5)\ge5995/625$\\
+-$5$&$7776\le Q\le10^5$&$7.49\ldots$, $3.57\ldots$&$D(Q-6)\ge99994/7776$
++$5$&$7776\le Q\le10^5$&$7.49\ldots$, $3.57\ldots$&$D(Q-6)\ge99994/7776$\\
++$6$&$117649\le Q\le2.1\cdot10^6$&$15.9\ldots$, $4.40\ldots$&$D(Q-7)\ge2.09$
+ \end{tabular}
+ \end{center}
+ This proves \eqref{eq:largeQ}. Let $k_1=\frac D{2-D}\ge\frac D2$. For $k=k_1$ we have $M\ge(1+s)^n\ge(1-\eta)^{-n}=Q$. So
+@@ -689,7 +724,7 @@
+ because $\frac{m-1}mn^2=n(n-p)$. Since $2p>n$, we have $n(1+p)>n(1+n-p)$. For small $\eps$ this contradicts \eqref{eq:localupper}, as $\eta>0$. There are only finitely many $p$ for given $n$. So $\eps$ depends only on $d$, and Theorem~\ref{thm:local} is proved.\qed
+ 
+ \begin{remark}\label{r:half}
+-Theorem~\ref{thm:local} is also true for $k=\frac{d-1}2$ if $d$ is odd; for $d=3$ this is a part of Theorem~\ref{thm:chords}. To see this, let $\psi$ be the solution of $-\Delta\psi=n$ in the open half-sphere with the centre $e$ that vanishes on the boundary; it is a function of the distance $\vartheta$ from $e$, namely $\psi=n\int_\vartheta^{\pi/2}\frac V{V'}$ with the function $V$ in the proof of Lemma~\ref{l:levels}. Let $\lambda_n$ be its mean value over the half-sphere. We extend $\psi$ to an odd function on $\Sn$. The argument in the proof of Lemma~\ref{l:area} gives $\lambda_n\le1$, and equality would imply that $\psi$ is an eigenfunction of $-\Delta$ with the eigenvalue $n$. As $-\Delta\psi$ is constant in the half-sphere, this is not the case, and $\lambda_n<1$. By \eqref{eq:tal} with $c=\eta$ we have $\int_\Omega F\,d\sigma\le\frac12\lambda_n\eta\,\omega$. So the right side of \eqref{eq:localupper} can be replaced by $2+(1+C\eps)\lambda_n\,n(1+n-p)\,\eta^2$. The proof of the lower bound is valid for $1<m\le2$. For $p=\frac n2$ we have $n(1+p)=n(1+n-p)$, and the two bounds contradict each other.
++Theorem~\ref{thm:local} is also true for $k=\frac{d-1}2$ if $d$ is odd; for $d=3$ this is a part of Theorem~\ref{thm:chords}. To see this, let $\psi$ and $\lambda_n$ be as in Lemma~\ref{l:area6}. We extend $\psi$ to an odd function on $\Sn$. The argument in the proof of Lemma~\ref{l:area} gives $\lambda_n\le1$, and equality would imply that $\psi$ is an eigenfunction of $-\Delta$ with the eigenvalue $n$. As $-\Delta\psi$ is constant in the half-sphere, this is not the case, and $\lambda_n<1$. By \eqref{eq:tal} with $c=\eta$ we have $\int_\Omega F\,d\sigma\le\frac12\lambda_n\eta\,\omega$. So the right side of \eqref{eq:localupper} can be replaced by $2+(1+C\eps)\lambda_n\,n(1+n-p)\,\eta^2$. The proof of the lower bound is valid for $1<m\le2$. For $p=\frac n2$ we have $n(1+p)=n(1+n-p)$, and the two bounds contradict each other.
+ 
+ For chords in $\R^4$ our two bounds do not contradict each other, and there we do not know the answer even near the ball.
+ \end{remark}
+@@ -721,9 +756,9 @@
+ \]
+ see \cite{Iv}. If $\ph$ is linear, then $V_\ph=0$. Must a smooth odd function $\ph$ with constant $V_\ph$ be linear? Theorem~\ref{thm:infinitesimal} settles the case without the second term. The second term is a non-local expression in $\ph$ that contains as many derivatives as the first one after the inversion of the cosine transform, and the argument with the maximum of $|\Delta\ph|$ fails.
+ 
+-\emph{Theorem~\ref{thm:sections} for $d\ge7$.} Is the additional hypothesis on the inner ball necessary? In our proof it is used only because the lower bound for $r_0$ in Lemma~\ref{l:levels} becomes weak when $d$ grows. Without this hypothesis the bounds in Section~\ref{s:sections} do not contradict each other for $d\ge7$ and some values of $Q$; numerically, they miss a contradiction only by a small margin for $d=7$.
++\emph{Theorem~\ref{thm:sections} for $d\ge8$.} Is the additional hypothesis on the inner ball necessary? In our proof it is used only because the lower bound for $r_0$ in Lemma~\ref{l:levels} becomes weak when $d$ grows. Without this hypothesis the bounds in Section~\ref{s:sections} do not contradict each other for $d\ge8$ and some values of $Q$.
+ 
+-\emph{Chords and sections of dimension $k<d-1$.} Do the hypotheses of Theorem~\ref{thm:local} on sections and projections imply, for all $1\le k\le d-1$ and without closeness to a ball, that $K$ is a ball? We know this only for $k=d-1\le5$ and for $k=1$, $d=3$.
++\emph{Chords and sections of dimension $k<d-1$.} Do the hypotheses of Theorem~\ref{thm:local} on sections and projections imply, for all $1\le k\le d-1$ and without closeness to a ball, that $K$ is a ball? We know this only for $k=d-1\le6$ and for $k=1$, $d=3$.
+ 
+ \subsection*{Acknowledgments}
+ The proofs in this paper were generated using Grok Bot using Grok Build.

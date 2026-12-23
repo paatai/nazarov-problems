@@ -1,0 +1,28 @@
+Curated by Paata Ivanisvili
+
+Outputs of the scripts of this folder (22 December 2026).
+
+===== check_inequalities.py =====
+minimal slack over 60 random configurations (must be >= 0 up to sampling error ~1e-3):
+   I1 0.03004
+   I2 0.49183
+   I3 0.06955
+   E log|a+eta xi| - log|a| = 0.008672,  E_1/2 = 0.008673
+   E log|a+eta xi| - log|a| = 1.340632,  E_1/2 = 1.340632
+   E log|a+eta xi| - log|a| = 0.037870,  E_1/2 = 0.037869
+
+===== check_partition.py =====
+N=2  S_N: formula 15.4968, simulation 15.5004 +- 0.0124
+N=3  S_N: formula 255.0605, simulation 254.5414 +- 0.5263
+N=4  S_N: formula 5957.9275, simulation 5938.9131 +- 25.7171
+N=  50  (1/N)log S_N - log N = 0.8794739,  truncated version: 0.8737578,  limit 0.8378771
+N= 200  (1/N)log S_N - log N = 0.868355,  truncated version: 0.866717,  limit 0.8378771
+N= 800  (1/N)log S_N - log N = 0.8562377,  truncated version: 0.8558003,  limit 0.8378771
+N=  20  log E||q||^2 - (N log N - N) = 3.424;  divided by log N: 1.143
+N=  80  log E||q||^2 - (N log N - N) = 4.76053;  divided by log N: 1.086
+N= 320  log E||q||^2 - (N log N - N) = 6.12189;  divided by log N: 1.061
+
+===== check_pressure.py =====
+N= 4  p_N - Gamma part:  s=-0.6: 0.0614 (bound 0.0782)  s=-0.4: 0.0340 (bound 0.0521)  s=-0.2: 0.0142 (bound 0.0261)  s=+0.2: -0.0097 (bound -)  s=+0.5: -0.0179 (bound -)  s=+1.0: -0.0182 (bound -)
+N= 8  p_N - Gamma part:  s=-0.6: 0.0736 (bound 0.0782)  s=-0.4: 0.0369 (bound 0.0521)  s=-0.2: 0.0141 (bound 0.0261)  s=+0.2: -0.0083 (bound -)  s=+0.5: -0.0130 (bound -)  s=+1.0: -0.0061 (bound -)
+N=16  p_N - Gamma part:  s=-0.6: 0.0797 (bound 0.0782)  s=-0.4: 0.0358 (bound 0.0521)  s=-0.2: 0.0126 (bound 0.0261)  s=+0.2: -0.0062 (bound -)  s=+0.5: -0.0073 (bound -)  s=+1.0: 0.0059 (bound -)

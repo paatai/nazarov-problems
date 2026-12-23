@@ -1,0 +1,14 @@
+python3 G_hulls.py 4
+24-cell n=4, max Y=2.644, convexity limit eps ~ (n-1)/(6(n+4) max Y) = 0.0236
+  eps*maxY=0.0106 (limit 0.0625): max/min rho 1.021, r_6^2=0.0001, L=0.0010 R=0.0012 quotient 0.852
+  eps*maxY=0.0317 (limit 0.0625): max/min rho 1.065, r_6^2=0.0013, L=0.0089 R=0.0105 quotient 0.849
+  eps*maxY=0.0476 (limit 0.0625): max/min rho 1.098, r_6^2=0.0029, L=0.0200 R=0.0236 quotient 0.847
+  eps*maxY=0.0635 (limit 0.0625): max/min rho 1.133, r_6^2=0.0052, L=0.0355 R=0.0420 quotient 0.845
+  eps*maxY=0.0925 (limit 0.0625): max/min rho 1.184, r_6^2=0.0097, L=0.0654 R=0.0797 quotient 0.821
+  eps*maxY=0.1322 (limit 0.0625): max/min rho 1.230, r_6^2=0.0133, L=0.0883 R=0.1146 quotient 0.771
+python3 G_hulls.py 7
+E7w n=7, max Y=6.994, convexity limit eps ~ (n-1)/(6(n+4) max Y) = 0.0130
+  eps*maxY=0.0420 (limit 0.0909): max/min rho 1.048, r_6^2=0.0012, L=0.0025 R=0.0059 quotient 0.428
+  eps*maxY=0.0839 (limit 0.0909): max/min rho 1.097, r_6^2=0.0047, L=0.0095 R=0.0202 quotient 0.472
+  eps*maxY=0.1399 (limit 0.0909): max/min rho 1.160, r_6^2=0.0120, L=0.0245 R=0.0478 quotient 0.512
+  eps*maxY=0.2098 (limit 0.0909): max/min rho 1.211, r_6^2=0.0232, L=0.0467 R=0.0929 quotient 0.502

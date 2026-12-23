@@ -1,0 +1,2 @@
+(2.1): violations 0, largest quotient w0/bound 1.000000000, cases above 0.98: 4214
+Lemma 2: 18000 cases, smallest value of the left side 6.582e-06

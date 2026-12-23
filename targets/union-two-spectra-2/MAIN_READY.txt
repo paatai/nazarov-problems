@@ -1,0 +1,22 @@
+Curated by Paata Ivanisvili
+MAIN READY (PARTIAL), 08:00 PT, 22 December 2026. Target union-two-spectra-2, problem N132 (unions of two Zygmund spectra).
+The question for mu(E) <= 1/2 stays OPEN. Claims of constructor_A.md, all [proved], re-read once as a hostile referee:
+1. Theorem 1. For Lambda_2 = {r_v} (fast growing) and Lambda_1 = {r_u + r_v : uv an edge} of a graph without 4-cycles, R(Lambda_i) <= 1, but every partition of
+   the union into sets with R <= R' and at most K cross representations per difference has R' + 2K >= average degree; anchorings and bounded numbers of translates fail
+   as well. So the cluster method cannot give the uniform count; this answers NOTE_below_half.md, 3(e), negatively.
+2. Theorem 2. Trigonometric polynomials on T^n with at most d active variables per monomial, degrees <= D: P(|f| <= eps ||f||) <= C eps^c, C, c depend on d, D only.
+3. Theorem 3. For each m there are Q, F (powers of 1/m) with C(E,Lambda) <= F for mu(E) >= m, N_{j+1} >= Q N_j and every Lambda in s + Sigma_{d,D}(N);
+   no hypothesis on R(Lambda).
+4. Theorem 4 and Proposition 7. For one sequence N with log(N_{j+1}/N_j)/j^d -> infinity the bound holds for all mu(E) > 0; if the ratios grow like
+   exp(kappa_0 j^{d+kappa}), C(E,Lambda) <= (2/mu(E)) exp(C log^{(d+kappa)/kappa}(C/mu(E))) and |f| <= e^{-t} only on a set of measure
+   C exp(-c t^{kappa/(d+kappa)}). For d >= 2 these spectra have R = infinity (also relevant for N127, direction (i)).
+5. Corollary 5. One pair with R = 1, Lambda_2 lacunary, without any bounded clustering, for which the uniform bound holds for all mu(E) > 0.
+6. Corollary 6. Cube model: a family of counterexamples must contain frequencies that differ from any given point in an unbounded number of digits.
+Numerics (code_A) are evidence only. Files frozen from now on.
+constructor_A.md             md5 0a53cba2602eeeda95ed7537b8cf1761
+blind_statements_A.md        md5 498d9e71bfc54e8707a013c8de986143
+blind_hints_A.md             md5 e42a060c9074a24fd02ded308e610a52
+SKETCH.md                    md5 47ccd80fab2e8d242310c1e8c2ce7fc5
+code_A/smallball_check.py    md5 21a521b169f92ebeb0ac89d82e1745b9
+code_A/smallball_check.txt   md5 6a3e3f170db01b2de251b3d90db21673
+Blind files: blind_statements_A.md (level 1), blind_hints_A.md (level 2).

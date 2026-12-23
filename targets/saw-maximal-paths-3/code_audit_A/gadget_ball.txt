@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+d=2: H built and all claims checked for 106 values of N (26..333); smallest |H|/|D| 0.0454, smallest J/|D| 0.00050, at the largest N: |H|/|D| = 0.1984, J = 3080
+d=3: H built and all claims checked for 44 values of N (26..69); smallest |H|/|D| 0.0012, smallest J/|D| 0.00002, at the largest N: |H|/|D| = 0.0047, J = 396
+d=4: H built and all claims checked for 6 values of N (26..41); smallest |H|/|D| 0.0001, smallest J/|D| 0.00000, at the largest N: |H|/|D| = 0.0002, J = 320
+
+real	0m4.001s
+user	0m2.202s
+sys	0m0.052s

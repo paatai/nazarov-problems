@@ -1,0 +1,3 @@
+Curated by Paata Ivanisvili
+(G3): 1979 admissible random cases, largest ratio - 1 = 0.00e+00, ratio < 0.9 in 298 cases, smallest 0.00e+00
+(G2): 2000 random derivative sequences, largest ratio 0.9396

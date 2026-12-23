@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+k= 1: largest ratio 0.3712 at m=2, phase 1.57
+k= 4: largest ratio 0.4303 at m=2, phase 1.57
+k=12: largest ratio 0.4879 at m=4, phase 4.71
+k=30: largest ratio 0.5181 at m=4, phase 4.71
+k=60: largest ratio 0.5274 at m=4, phase 4.71

@@ -1,0 +1,6 @@
+p = 1.1   largest ratio 0.0617   (ratio)^(1/p) 0.0795
+p = 1.5   largest ratio 0.0718   (ratio)^(1/p) 0.1727
+p = 2.0   largest ratio 0.1537   (ratio)^(1/p) 0.3920
+p = 3.0   largest ratio 0.4087   (ratio)^(1/p) 0.7421
+p = 4.0   largest ratio 2.7213   (ratio)^(1/p) 1.2844
+psi~: 200000 samples, violations of b^r a psi~(b) <= M^r: 0

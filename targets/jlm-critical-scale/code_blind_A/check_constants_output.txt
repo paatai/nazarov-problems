@@ -1,0 +1,29 @@
+Curated by Paata Ivanisvili
+Output of check_constants.py
+
+(1) determinant
+   q=1.0 n= 5  -log det/n = 0.4783   pi^2 q^2/6 = 1.6449
+   q=1.0 n=12  -log det/n = 0.5980   pi^2 q^2/6 = 1.6449
+   q=1.0 n=20  -log det/n = 0.6325   pi^2 q^2/6 = 1.6449
+   q=1.7 n= 5  -log det/n = 1.6325   pi^2 q^2/6 = 4.7539
+   q=1.7 n=12  -log det/n = 2.4853   pi^2 q^2/6 = 4.7539
+   q=1.7 n=20  -log det/n = 2.8010   pi^2 q^2/6 = 4.7539
+   q=2.5 n= 5  -log det/n = 2.8419   pi^2 q^2/6 = 10.2808
+   q=2.5 n=12  -log det/n = 5.0378   pi^2 q^2/6 = 10.2808
+   q=2.5 n=20  -log det/n = 6.1869   pi^2 q^2/6 = 10.2808
+(2) variance constant
+   sigma^2 = 0.0586436213, c_1/(2 pi) = 0.0586436213, c_1 = 0.3684687400
+(3) Gaussian tilts: I(m) <= H; ratio to (8 pi^2/3) m^3 and (H-main)/(m log m)
+   omega=  2 m=  0.1605 H=      2.1279  H/main=19.5722  (H-main)/(m log(2+m))=16.336
+   omega=  4 m=  0.5674 H=     12.9728  H/main=2.6986  (H-main)/(m log(2+m))=15.263
+   omega=  8 m=  1.2473 H=     73.4824  H/main=1.4386  (H-main)/(m log(2+m))=15.250
+   omega= 16 m=  2.5355 H=    486.4936  H/main=1.1340  (H-main)/(m log(2+m))=14.992
+   omega= 32 m=  5.0878 H=   3608.2259  H/main=1.0409  (H-main)/(m log(2+m))=14.241
+   omega= 64 m= 10.1834 H=  28133.1691  H/main=1.0122  (H-main)/(m log(2+m))=13.330
+(4) p_1(theta) <= B(theta); I(x) >= theta x - B(theta) at theta = 8 pi^2 x^2
+   x=  1  lower bound/main = 0.0007   (main-low)/(x log(2+x)) = 23.939   p1 bound/asymptotic = 1.4996
+   x=  2  lower bound/main = 0.6993   (main-low)/(x log(2+x)) = 22.835   p1 bound/asymptotic = 1.1504
+   x=  4  lower bound/main = 0.9098   (main-low)/(x log(2+x)) = 21.200   p1 bound/asymptotic = 1.0451
+   x=  8  lower bound/main = 0.9735   (main-low)/(x log(2+x)) = 19.419   p1 bound/asymptotic = 1.0133
+   x= 16  lower bound/main = 0.9923   (main-low)/(x log(2+x)) = 17.846   p1 bound/asymptotic = 1.0038
+   x= 32  lower bound/main = 0.9978   (main-low)/(x log(2+x)) = 16.588   p1 bound/asymptotic = 1.0011

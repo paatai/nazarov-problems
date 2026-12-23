@@ -129,3 +129,31 @@ Revisions made on 2026-12-06 in response to `AUDIT_paper_1.md` (6 required items
 
 ## Author line (owner's instruction, 2026-12-06)
 - The author line (`\author`) and the PDF author metadata now read exactly "Curated by Paata Ivanisvili" (no affiliation, address or e-mail); citations of the project's companion papers use the same form. Earlier mentions of the author in this file describe the state at that time. No mathematics or other text changed.
+
+## Version 1.1 (02:25 PT, 22 December 2026): Problems 6.1 and 6.2: attainment, and the constant for balls; the paper stays FINAL
+
+Reason: order of the coordinator of 22 December 2026, 02:09 PT (papers that mention newly recorded results); list `outdated_N029.md`; `targets/uncentered-balls-sharp/AUDIT.md`; sheet N029, item (ix).
+
+1. Version line on the first page.
+   - Old: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`
+   - New: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Version 1.1, 22 December 2026}`
+2. Problem 6.1, end.
+   - Old: `i.e., $M_Rf=f$ almost everywhere on $\{f>0\}$.
+\end{problem}`
+   - New: `i.e., $M_Rf=f$ almost everywhere on $\{f>0\}$. (Note added in version~1.1, December 2026: the answer is no, for every $n$. For $n=1$ the infimum is not attained \cite[item~(ix)]{N029}; by the reduction above it is then not attained for any $n$.)
+\end{problem}`
+3. Problem 6.2, last sentence.
+   - Old: `For the ball we do not even know whether $c_{\mathcal K}(p)\le\frac{p}{p-1}$.`
+   - New: `(Note added in version~1.1, December 2026: for the Euclidean ball $c_{\mathcal K}(p)=\frac{p}{p-1}$ in every dimension, and $c_{\mathcal K}(p)\le\frac{p}{p-1}$ for every $\mathcal K$ as above \cite[item~(ix)]{N029}. For cubes the question is still open.)`
+4. Bibliography, new entry.
+   - Old: `\bibitem[PD]{PD}`
+   - New: `\bibitem[N029]{N029}
+Curated by Paata Ivanisvili, \emph{The true dependence of $A(n,p,\lambda)-1$ on the dimension $n$ and on $\lambda$}, problem sheet N029 (with proof) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+
+\bibitem[PD]{PD}`
+5. Acknowledgments: standard acknowledgment sentence, `The proofs in this paper were generated using Grok Bot using Grok Build.`
+
+No theorem, proof or number of a statement changed.
+
+md5: `main.tex` c3320cbc742e0710b45b5d6189028e7a, `main.pdf` d5f0812fbe83ce7468a1e84f60509bcb. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.

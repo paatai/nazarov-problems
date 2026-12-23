@@ -121,3 +121,13 @@ Each of these is a wording change that corrects an inaccuracy, made with the aud
   corrects nothing: every cited path is exact, and audit 1 found all seven cited files.
 - Audit 1, optional (add "bond" to "supercritical percolation" in §1.4). Audit 1 rates the present wording as accurate, so
   this is not a correction of an inaccuracy.
+
+## Version 1.1 (23:26 PT, 21 December 2026): credit
+
+Reason: `catalog/recheck/paper_credit_updates_B.md`.
+
+1. Section 1.4. Inserted: "Jacquet \cite[Theorem~1.4]{Jac23} has a stronger form of Nakajima's theorem, with the kind of probability bound that Question~\ref{q:Q1} asks for. Under mild conditions on the law and on a given local pattern there is $\alpha>0$ such that, outside an event whose probability is exponentially small in $\|x\|_1$, every optimal path from $0$ to $x$ crosses at least $\alpha\|x\|_1$ translates of the pattern; if the pattern is a unit square whose four edges have the same passage time, each crossing allows a switch. In \cite[Theorem~1.5]{Jac25} the moment condition on the passage times is removed, and infinite passage times are allowed. These theorems do not answer Question~\ref{q:Q1}: an optimal path of first-passage percolation has no prescribed number of steps and all its subpaths are optimal, whereas a maximal path in $\SAW_n$ has neither property."
+2. Acknowledgments. Old: "This work was done with ..." New: "The proofs in this paper were generated using Grok Bot using Grok Build."
+3. Version line "Version 1.1, 21 December 2026" on the first page; bibliography as described in `STATUS.md`.
+
+md5: `main.tex` f8a626daa21ea436d89d84e510b60af9, `main.pdf` d6df87623ae171631f86bf527fda4d00. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.

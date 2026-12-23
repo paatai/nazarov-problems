@@ -1,0 +1,1210 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The number of maximal self-avoiding paths in every dimension},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\SAW}{\mathrm{SAW}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\pc}{p_c}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Nb}{\mathrm{N}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\bb}{b^{*}}
+\newcommand{\inb}{\partial_{\mathrm{in}}}
+
+\begin{document}
+
+\title[Maximal self-avoiding paths in every dimension]{The number of maximal self-avoiding paths in every dimension}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{22 December 2026}
+
+\subjclass[2020]{Primary 60K35; Secondary 60K37, 82B43}
+\keywords{last-passage percolation, self-avoiding paths, maximal paths, site percolation, diminishments, flat interfaces}
+
+\begin{abstract}
+Give the sites of $\Z^d$, $d\ge2$, independent identically distributed weights with finitely many values, and call a self-avoiding path with $n$ sites from the origin maximal if the sum of its weights is as large as possible. We prove that for every dimension and every such law there is $\delta>0$ such that the number of maximal paths is larger than $2^{\delta n}$ outside of an event of probability at most $e^{-\delta n}$, for all large $n$. Duminil-Copin, Kesten, Nazarov, Peres and Sidoravicius proved this for directed paths and expected it for self-avoiding paths. Let $p$ be the probability of the largest value, and let $\pc$ be the critical probability of site percolation. For $d=2$, and for $d\ge3$ and $p<\pc$, the statement was proved in a companion paper. Here we prove it for $d\ge3$ and $p\ge\pc$. The proof is reduced to a property of one large box: if a path runs through the box along sites with the largest weight, and if its parts in the box are the unique longest choice with their end points, then a small room can be attached to one step of the path without contact to any other of its sites. At $\pc$ this follows from an inequality for a diminished percolation process. Above $\pc$ a path without such a step would divide the large open cluster near it into two phases, and we show that the interface between them cannot be flat at any place on any large scale. But an interface of finite area is almost flat near most of its points, a contradiction.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The theorem}\label{ss:theorem}
+Let $d\ge2$, and let $\omega=(\omega_x)_{x\in\Z^d}$ be independent random variables, the \emph{weights}, with a common law that is supported by a finite set. Let $\Theta\subset\R$ be the set of the values that $\omega_0$ takes with positive probability. A \emph{path} is a finite sequence $s=(s_1,\dots,s_n)$ of different sites of $\Z^d$ in which $s_i$ and $s_{i+1}$ are neighbours for $1\le i<n$. So all paths in this paper are self-avoiding. We write $\abs s=n$ for the number of sites of $s$ and $W_s=\sum_{i\le n}\omega_{s_i}$ for its weight. Let $\SAW_n$ be the set of the paths with $n$ sites and $s_1=0$, let
+\[
+M_n=\max_{s\in\SAW_n}W_s ,
+\]
+let $\Pi_n$ be the set of the \emph{maximal} paths, that is, of all $s\in\SAW_n$ with $W_s=M_n$, and let $N_n=\abs{\Pi_n}$ be their number.
+
+\begin{theorem}\label{t:main}
+Let $d\ge2$, and let $\omega_0$ take only finitely many values. Then there is $\delta>0$ with
+\begin{equation}\label{e:main}
+\Prob\bigl(N_n\le2^{\delta n}\bigr)\le e^{-\delta n}\qquad\text{for all large }n .
+\end{equation}
+\end{theorem}
+
+For \emph{directed} paths, for which $s_{i+1}-s_i$ is one of the $d$ unit vectors $e_1,\dots,e_d$, this is the theorem of Duminil-Copin, Kesten, Nazarov, Peres and Sidoravicius \cite[Theorem~1]{DKNPS}. They write \cite[Section~1]{DKNPS}:
+\begin{quote}
+It also seems very likely that the theorem can be generalized to the non-directed case. In this case, the maximization problem is done on self-avoiding paths of length $n$. The techniques applied here should extend, even though one should be careful to modify them accordingly, which would require a certain amount of work.
+\end{quote}
+Theorem~\ref{t:main} answers this question for all dimensions and all laws with finite support. Its proof is divided between two papers. Let $\pc(\Z^d)$ be the critical probability of site percolation on $\Z^d$. The case $d=2$ and the case $\Prob(\omega_0=\max\Theta)<\pc(\Z^d)$ are proved in the companion paper \cite{I}. The remaining case, $d\ge3$ and $\Prob(\omega_0=\max\Theta)\ge\pc(\Z^d)$, is proved here.
+
+If $\omega_0$ is constant, then $\Pi_n=\SAW_n$ and \eqref{e:main} is trivial. An affine change $\omega\mapsto\alpha\omega+\beta$ with $\alpha>0$ does not change $\Pi_n$. Therefore we always assume that
+\begin{equation}\label{e:normal}
+\min\Theta=0,\qquad\max\Theta=1,\qquad p:=\Prob(\omega_0=1)\in(0,1).
+\end{equation}
+A site $x$ is \emph{open} if $\omega_x=1$ and \emph{closed} otherwise, and a set of sites is called open if all its sites are open. We write $\pc=\pc(\Z^d)$, and $\theta(p)$ is the probability that $0$ belongs to an infinite open cluster. If the values of $\omega_0$ are $0$ and $1$, and if there is an open path in $\SAW_n$, then $\Pi_n$ is the set of the open paths in $\SAW_n$. So Theorem~\ref{t:main} contains the following statement on percolation.
+
+\begin{corollary}\label{c:open}
+Let $d\ge2$ and $0<p<1$, and let $\cN_n$ be the number of open paths in $\SAW_n$. Then there is $\delta>0$ with
+\[
+\Prob\bigl(1\le\cN_n\le2^{\delta n}\bigr)\le e^{-\delta n}\qquad\text{for all large }n .
+\]
+\end{corollary}
+
+It is not assumed that $0$ lies in an infinite open cluster. For $p>\pc$ and $d\ge3$ there is a finite open cluster of $0$ with at least $n$ sites with a probability that decays only like $\exp(-O(n^{(d-1)/d}))$; so the corollary requires many open paths in most of these finite clusters.
+
+\subsection{What was known}\label{ss:known}
+For directed paths \eqref{e:main} is proved in \cite{DKNPS} by local modifications of the weights near the turns of a maximal path and a multi-valued map. This does not carry over to self-avoiding paths. A directed path has at most one site in each of the hyperplanes $x_1+\dots+x_d=k$. So the site $s_{i-1}+s_{i+1}-s_i$ next to a turn $s_{i-1},s_i,s_{i+1}$ never belongs to the path, a local change never destroys the path, and the number of the sites is determined by the end points. For self-avoiding paths all this is different. The free places next to the path can be occupied by other parts of the path, after a local change of the weights the new maximal paths can be far away from the old ones, and the number of sites is a constraint that does not localise.
+
+The companion paper \cite{I} contains \eqref{e:main} for $d=2$ and all laws with finite support \cite[Theorem~1.1]{I}, and for all $d\ge2$ and $p<\pc(\Z^d)$ \cite[Theorem~1.2]{I}. For $d\ge3$ and $p>\pc(\Z^d)$ it is shown there that $N_n>2^{\delta n}$ outside of an event of probability at most $\exp(-\delta n^{(d-1)/d})$ \cite[Theorem~1.3]{I}. For $p<\pc$ the limit of $M_n/n$ is smaller than $1$, and the proof uses a price for the length of a path and a lemma on the re-linking of an arbitrary path in a ball. For $d=2$ and $p>\pc$ the proof uses closed curves that contain few open sites. For $d\ge3$ such curves do not separate, and another method is necessary.
+
+In first-passage percolation one minimises the passage time over the paths between two points, without a constraint on the number of steps. Nakajima \cite{Nak} proved that the number of optimal paths grows exponentially if the law has an atom, with the resampling argument of van den Berg and Kesten \cite{BK93}; see also Zhang \cite{Zh}. Jacquet \cite{Jac} proved that optimal paths cross linearly many translates of a given pattern. These results do not apply here, because the subpaths of a maximal path in $\SAW_n$ need not be optimal for any problem without a constraint. The growth rate of the number of open paths in supercritical percolation was studied by Lacoin \cite{Lac}, and for oriented percolation by Garet, Gou\'er\'e and Marchand \cite{GGM}. Hammond \cite{Ha} studied greedy lattice animals in large boxes; that an optimal object has to come close to every good place is an idea that occurs there in another form. As far as we know Theorem~\ref{t:main} is new for $d\ge3$ and $p\ge\pc(\Z^d)$, and Corollary~\ref{c:open} is new for $d\ge3$ and $p\ge\pc(\Z^d)$.
+
+\subsection{Outline of the proof}\label{ss:outline}
+For $p<\pc$, and for $d=2$, Theorem~\ref{t:main} is proved in \cite{I}. Let $p\ge\pc$. Then maximal paths consist almost only of open sites (Lemma~\ref{l:few}).
+
+\emph{Reduction to one box.} Let $s$ be a maximal path, and divide $\Z^d$ into boxes $Q$ of a large side $K$. Suppose that $s$ is open in $Q$ and has no end in $Q$, and consider its parts in $Q$. They are disjoint open paths in $Q$. We compare them with all other systems of disjoint open paths in $Q$ that join the same pairs of end points. If in linearly many boxes there is another such system with at least as many sites, then we can replace the parts of $s$ in an arbitrary subset of these boxes, and cut off the surplus at the end of the path; so there are exponentially many maximal paths (Lemma~\ref{l:end}). Otherwise the parts of $s$ are the \emph{unique longest} system in most boxes. We show that this has an exponentially small probability. For this we change the weights. Suppose that to some step $(u,v)$ of $s$ we can attach a \emph{room}, a small set $U$ of sites such that $u$ and $v$ are the only sites of $s$ next to $U$, and that the room is so symmetric that there are at least two longest ways from $u$ to $v$ through $U$. We open $U$ and close all other sites next to $U$. After this change every competitor uses the room completely or not at all, so the longest systems are exactly the old one with one of the longest ways through the room in place of the step $(u,v)$ (Lemma~\ref{l:surgery}). Hence the change can be recognised, and it has no effect anywhere else. If there are many possible places for such a room, then a multi-valued map shows that uniqueness is exponentially unlikely, with a rate that does not depend on the side $K$ of the boxes (Lemma~\ref{l:map}). Therefore this rate beats the number of possible end points of the parts of $s$ if $K$ is large.
+
+So it remains to show that in most boxes of a large fixed side $M$ which $s$ visits there is a step to which a room can be attached. We call this the \emph{one-box property}; it is defined in Section~\ref{ss:boxes}. In Theorem~\ref{t:onebox} we show that its probability tends to $1$ as $M\to\infty$.
+
+\emph{Near $\pc$.} Here we look for steps next to which there are no other open sites at all. We remove from the graph of the open sites, with a certain probability, the edges to which a room can be attached in this strong sense. This is a diminishment in the sense of Aizenman and Grimmett \cite{AG}. The decisive point of this method is that a pivotal site can be turned into a pivotal edge of this kind by a local modification. Balister, Bollob\'as and Riordan \cite{BBR} pointed out that the general lemma for this step in \cite{AG} is false. They proved the theorem on essential enhancements of site percolation on $\Z^d$ for $d=2$ and $d=3$ and left the case $d\ge4$ open; a recent preprint of Tomar \cite{Tom} announces a proof for every $d\ge2$. We do not use these results, because for the rooms that we need there is a short proof (Lemma~\ref{l:local}). So the critical probability of the diminished process is larger than $\pc$, and long open paths without such steps are exponentially unlikely for $p\le\pc+\kappa$. Nothing is assumed on $\theta(\pc)$.
+
+\emph{Above $\pc$.} Let $p>\pc$ and $d\ge3$. A box of side $M$ contains somewhere a \emph{pattern}, a large open cube with a closed cube in its middle. If the path $s$ comes close to the inner part of the open cube, then, since its parts are the unique longest choice, it has to come close to every site of this part, and near a face of the closed cube there is a step with room (Lemma~\ref{l:pattern}). Suppose that this does not happen; see Figure~\ref{f:phases}. Then this part is a \emph{reservoir}: if two sites of $s$ are joined with the reservoir by disjoint open paths outside of $s$, then they are far apart along $s$, because otherwise a detour through the reservoir would make $s$ longer. We divide the large open cluster into the set $\cB'$ of the sites that are tied to the reservoir and the remaining set $\cH$, which contains $s$. The contacts between $\cB'$ and $\cH$ lead to sites of $s$, which we call \emph{landings}. From every landing two disjoint long pieces of $s$ start, the \emph{half-strands}, and they run in $\cH$. It follows that $\cH$ has a positive density near $s$, and that the number of contacts in a cube of side $\ell$ is at most $C\ell^{d-1}$ (Lemma~\ref{l:perimeter}).
+
+The main step says that the interface between $\cB'$ and $\cH$ is nowhere flat (Lemmas~\ref{l:flat} and~\ref{l:face}). Suppose that it is almost flat in a plate, with $\cB'$ below and $\cH$ above. Let $F$ be the largest number of disjoint open crossings of the plate. Almost every crossing goes from $\cB'$ to $\cH$ and leads to a landing. The $2F$ half-strands that start at these landings are disjoint. They have to leave the neighbourhood of the plate, and since they cannot go down into $\cB'$, they go up. So about $2F$ disjoint open paths cross a translate of the plate. But by translation invariance and a trivial bound for the variance the largest number of disjoint crossings of the translate is also about $F$. This is a contradiction, because $F$ is proportional to the area of the plate. On the other hand, a set of finite perimeter is almost flat near most points of its boundary. A compactness argument with De~Giorgi's theorem (Lemma~\ref{l:compact}) shows that the interface has flat places unless one of the two phases is almost absent. So $\cH$ is almost absent in all cubes of side $\ell$ along a chain from the pattern to $s$, and this contradicts the positive density of $\cH$ near $s$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.62]
+\fill[gray!18] (0.6,.4) .. controls (0,2.5) and (.4,5.2) .. (2,5.7) .. controls (4,6.2) and (6.4,5.9) .. (7.3,4.6) .. controls (8.2,3.4) and (7.9,1.2) .. (6.6,.4) .. controls (5,-.2) and (2,-.2) .. (.6,.4);
+\draw (0.6,.4) .. controls (0,2.5) and (.4,5.2) .. (2,5.7) .. controls (4,6.2) and (6.4,5.9) .. (7.3,4.6) .. controls (8.2,3.4) and (7.9,1.2) .. (6.6,.4) .. controls (5,-.2) and (2,-.2) .. (.6,.4);
+\draw[fill=white] (1.4,1.2) rectangle (4.8,4.6);
+\fill[black!75] (2.85,2.65) rectangle (3.35,3.15);
+\node at (3.9,3.9) {open}; \node at (5.9,4.9) {$\cB'$}; \node at (10.4,.6) {$\cH$};
+\draw[very thick] (14.5,6.1) .. controls (12,5.2) and (9.3,5.9) .. (8.6,4.6) .. controls (8.1,3.7) and (10.6,3.9) .. (10.4,2.9) .. controls (10.2,2) and (8.3,2.7) .. (8.5,1.6) .. controls (8.7,.6) and (12,2) .. (14.5,1.1);
+\node at (13.6,5.3) {$s$};
+\foreach \i in {0,...,5} \draw[densely dotted] (4.8+.95*\i,2.35) rectangle (6.1+.95*\i,3.65);
+\draw (-.6,-.6) rectangle (14.5,6.6);
+\end{tikzpicture}
+\caption{A pattern (white square with a closed cube in its middle), the phase $\cB'$ of the sites that are tied to it (gray), the phase $\cH$ around the path $s$, and a chain of cubes of side $\ell$ from the pattern to $s$.}\label{f:phases}
+\end{figure}
+
+\subsection{Conventions}\label{ss:conventions}
+For $x\in\R^d$ let $\abs x=\max_i\abs{x_i}$, $\abs x_1=\sum_i\abs{x_i}$, and let $\abs x_2$ be the Euclidean norm. Distances and diameters refer to $\abs\cdot$, unless we say otherwise. For $x\in\Z^d$ and $r\ge0$ let
+\[
+B(x,r)=\{y\in\Z^d:\abs{y-x}\le r\},\qquad\partial B(x,r)=\{y\in\Z^d:\abs{y-x}=r\},\qquad B_r=B(0,r).
+\]
+Two sites $x$, $y$ are \emph{neighbours} if $\abs{x-y}_1=1$, and \emph{$*$-neighbours} if $\abs{x-y}=1$. Connected sets refer to neighbours and $*$-connected sets to $*$-neighbours. For a set $S$ of sites let $\Nb(S)$ be the set of the sites outside of $S$ with a neighbour in $S$, and $\Nb[S]=S\cup\Nb(S)$. A \emph{step} of a path is a pair of consecutive sites; we do not distinguish between its two directions. We often identify a path with the set of its sites. Two sets are \emph{joined} in a set $S$ if there is an open path in $S$ from one to the other. The \emph{open clusters} in $S$ are the components of the set of the open sites of $S$. A graph with at least three vertices is \emph{$2$-connected} if it is connected and remains connected if one vertex is removed.
+
+The letters $c$, $C$ denote positive constants, which can be different at each place. They may depend on $d$, on the law of $\omega_0$ and on numbers that have been fixed before, but not on the quantity that tends to infinity. $C_d$ and $c_d$ depend only on $d$. A connected set of $v$ sites of $\Z^d$ that contains a given site can be passed by a walk with at most $2v$ steps, so there are at most $(2d)^{2v}$ such sets. There are at most $\binom{3^dv}v\le(\mathrm e3^d)^v$ $*$-connected sets of $v$ sites that contain a given site, because their number is at most the number of the subtrees with $v$ vertices that contain the root of a tree in which every vertex has $3^d$ children.
+
+\section{Boxes and reductions}\label{s:reductions}
+
+\subsection{Paths in boxes; the one-box property}\label{ss:boxes}
+For $K\ge1$ a \emph{$K$-box} is a translate of $\{0,\dots,K-1\}^d$. The \emph{inner boundary} $\inb Q$ of a box $Q$ is the set of the sites of $Q$ with a neighbour outside of $Q$. Let $Q$ be a box, and let $s$ be a path \emph{without ends in $Q$}, that is, its first and its last site lie outside of $Q$. The \emph{strands} of $s$ in $Q$ are the maximal blocks of consecutive sites of $s$ in $Q$. The \emph{link set} $L_Q(s)$ of $s$ in $Q$ is the set of the pairs $\{\text{first site},\text{last site}\}$ of the strands; the two sites can coincide. All these sites belong to $\inb Q$. We say that $s$ is \emph{open in $Q$} if all sites of $s$ in $Q$ are open.
+
+Let $L$ be a link set in $Q$. An \emph{open filling} of $L$ in $Q$ is a set $r$ of disjoint open paths in $Q$ that join the pairs in $L$; for a pair $\{x,x\}$ the path is $x$. Let $V(r)$ be the set of the sites of these paths, and let $\abs r=\abs{V(r)}$ be the \emph{size} of $r$. If we replace the strands of $s$ in $Q$ by the paths of another open filling of $L_Q(s)$, then we get a path with the same first and last site, with the same sites outside of $Q$ and the same steps that have an end outside of $Q$.
+
+A \emph{place} of a filling $r$ in a cube $B\subset Q$ consists of a step $(u,v)$ of a path of $r$ and a finite set $U$ of sites with $U\cap V(r)=\emptyset$ such that $u$, $v$ and all sites of $\Nb[U]$ lie in $B$ and
+\begin{enumerate}
+\item[(P1)] $u$ and $v$ are the only sites of $V(r)$ with a neighbour in $U$;
+\item[(P2)] we call the paths from $u$ to $v$ whose other sites, at least one, lie in $U$ \emph{passages}; there are at least two longest passages.
+\end{enumerate}
+
+Now let a partition of $\Z^d$ into $M$-boxes be given. For an $M$-box $b$ of the partition let $\bb$ be the concentric cube of side $9M$; it is a union of $9^d$ boxes of the partition. We say that $b$ has the \emph{one-box property} if the following is true.
+\begin{equation}\label{e:onebox}
+\parbox{.86\textwidth}{\emph{For every box $Q\supset\bb$, every configuration outside of $\bb$, and every path $s$ without ends in $Q$ that visits $b$, is open in $Q$, and whose strands in $Q$ are the unique longest open filling of $L_Q(s)$, these strands have a place in $\bb$.}}
+\end{equation}
+This property depends only on the set of the open sites in $\bb$. The main result on it is the following theorem.
+
+\begin{theorem}[one box]\label{t:onebox}
+Let $d\ge3$ and $\pc(\Z^d)\le p<1$, or let $d=2$ and $p=\pc(\Z^2)$. For every $\varrho>0$ there is $M$ such that an $M$-box has the one-box property with a probability of at least $1-\varrho$.
+\end{theorem}
+
+It is proved in Section~\ref{s:near} for $p$ near $\pc$, and in Sections~\ref{s:pattern}--\ref{s:typical} for $p>\pc$. In Section~\ref{s:assembly} we show that it implies Theorem~\ref{t:main} for $p\ge\pc$.
+
+\subsection{Maximal paths have few closed sites}
+
+\begin{lemma}\label{l:few}
+Let $d\ge2$ and $\pc\le p<1$. For every $\eps>0$ there are $c,C>0$ such that the probability that some path in $\Pi_n$ has more than $\eps n$ closed sites is at most $Ce^{-cn}$ for all $n$.
+\end{lemma}
+
+\begin{proof}
+Let $\vartheta<1$ be the second largest value in $\Theta$, let $\beta=(1-\vartheta)\eps$, and let $p'\in(p,1)$ be such that $1-\frac p{p'}\le\frac\beta8$. Then $\theta(p')>0$. We may assume that a site $x$ is open if and only if $Y_x\le p$, where the random variables $Y_x$ are independent and uniformly distributed on $[0,1]$. A site $x$ is called $p'$-open if $Y_x\le p'$, and $p'$-closed otherwise. Let $D$ be the smallest number of $p'$-closed sites on a path in $\SAW_n$.
+
+\emph{We have $\Prob(D\ge m)\le(1-\theta(p'))^m$ for every integer $m\ge1$.} For a site $x$ let $D(x)$ be the smallest number of $p'$-closed sites on a path from $0$ to $x$, including its ends. Let $D\ge m$, let $0\le j<m$ and $A_j=\{x:D(x)\le j\}$. If $x\in A_j$, then $\abs x_1\le n-2$; otherwise a path from $0$ to $x$ with at most $j$ $p'$-closed sites would have at least $n$ sites, and its first $n$ sites would show that $D\le j$. Let $S_j=\Nb(A_j)$, but $S_0=\{0\}$ if $A_0$ is empty. If $x\in S_j$, then $D(x)=j+1$ and $x$ is $p'$-closed, because we can continue a path from $0$ to a neighbour of $x$ in $A_j$ by $x$. So $S_0,\dots,S_{m-1}$ are disjoint sets of $p'$-closed sites. Each of them meets every path from $0$ to $\{\abs x_1=n\}$, because $0\in A_j\cup S_j$ and $A_j$ does not meet $\{\abs x_1=n\}$. Therefore the event that $0$ is not joined with $\{\abs x_1=n\}$ by a path of $p'$-open sites occurs $m$ times disjointly. This event is decreasing, and its probability is at most $1-\theta(p')$. The inequality of van den Berg and Kesten \cite{BK85} proves the claim.
+
+Let $\sigma$ be the first path in $\SAW_n$, in a fixed order, with exactly $D$ $p'$-closed sites. It is determined by the set of the $p'$-open sites. If this set is given, then each of its sites is closed with probability $1-\frac p{p'}$, independently of the others. So the number of the closed sites of $\sigma$ is at most $D$ plus a binomial random variable with $n$ trials and success probability at most $\frac\beta8$. By the claim and Chernoff's bound it is smaller than $\beta n$ outside of an event of probability at most $Ce^{-cn}$, and then $M_n\ge W_\sigma>n-\beta n$. If some $s\in\Pi_n$ has more than $\eps n$ closed sites, then $M_n=W_s\le n-(1-\vartheta)\eps n=n-\beta n$.
+\end{proof}
+
+\subsection{The end of the path pays}
+
+\begin{lemma}\label{l:end}
+Let $s\in\Pi_n$, and let $Q_1,\dots,Q_m$ be disjoint $K$-boxes. Suppose that for every $j$ the path $s$ has no end in $Q_j$, is open in $Q_j$, and $L_{Q_j}(s)$ has an open filling in $Q_j$ that is different from the strands of $s$ and at least as large. Then $N_n\ge2^{\lfloor m/(2K^d)\rfloor}$.
+\end{lemma}
+
+\begin{proof}
+Let $m'=\lfloor m/(2K^d)\rfloor$. At most $K^dm'\le\frac m2$ of the boxes contain one of the last $K^dm'$ sites of $s$. So we can choose $m'$ boxes that do not contain any of these sites. For a subset $A$ of the chosen boxes we replace the strands of $s$ in the boxes of $A$ by the other fillings. We get a path from $0$ with $n+g$ sites, where $0\le g\le K^dm'$, and with the weight $W_s+g$, because all sites that are removed or added are open. Its last $K^dm'$ sites are those of $s$. We remove its last $g$ sites. The remaining path belongs to $\SAW_n$, and its weight is at least $W_s=M_n$. So it is maximal. In the boxes of $A$ its strands are different from those of $s$, and in the other chosen boxes they are those of $s$. So different sets $A$ give different paths.
+\end{proof}
+
+\section{Exact surgery}\label{s:surgery}
+In this section $d\ge2$ and $0<p<1$.
+
+\subsection{Rooms}\label{ss:rooms}
+Let $u$, $v$ be neighbours and $e=v-u$. Let $f$ be a unit vector orthogonal to $e$, that is, one of the vectors $\pm e_i$ orthogonal to $e$, and let $c\in\{-2,-1,0\}$. The \emph{room} $U_{f,c}(u,v)$ is the set of the $20$ sites
+\[
+u+ae+kf,\qquad(a,k)\in\{0,1\}\times\{1,2\}\ \cup\ \{c,c+1,c+2,c+3\}\times\{3,4,5,6\};
+\]
+see Figure~\ref{f:room}. It does not contain $u$ and $v$, and all sites of $\Nb[U_{f,c}(u,v)]$ have distance at most $7$ from $u$. If we exchange $u$ and $v$, then the room $U_{f,c}(u,v)$ becomes $U_{f,-2-c}(v,u)$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.5]
+\foreach \o in {0,9}{
+\begin{scope}[xshift=\o cm]
+\fill[gray!22] (-.4,.6) rectangle (1.4,2.5);
+\fill[gray!22] (-1.4,2.5) rectangle (2.4,6.4);
+\foreach \i in {-3,...,4} \foreach \j in {0,...,7} \fill[gray] (\i,\j) circle (.05);
+\draw[very thick,gray!80] (-3,0)--(0,0); \draw[very thick,gray!80] (1,0)--(4,0);
+\node[below] at (0,0) {$u$}; \node[below] at (1,0) {$v$};
+\end{scope}}
+\draw[very thick] (0,0)--(0,3)--(-1,3)--(-1,4)--(0,4)--(0,5)--(-1,5)--(-1,6)--(2,6)--(2,5)--(1,5)--(1,4)--(2,4)--(2,3)--(1,3)--(1,0);
+\begin{scope}[xshift=9cm]
+\draw[very thick] (0,0)--(0,3)--(-1,3)--(-1,6)--(0,6)--(0,4)--(1,4)--(1,6)--(2,6)--(2,3)--(1,3)--(1,0);
+\end{scope}
+\end{tikzpicture}
+\caption{The room $U_{f,-1}(u,v)$ (gray) at a horizontal step $(u,v)$ of a path, for the vertical direction $f$, and two passages that contain all its sites.}\label{f:room}
+\end{figure}
+
+\begin{lemma}\label{l:rooms}
+There are at least two longest passages from $u$ to $v$ through $U_{f,c}(u,v)$.
+\end{lemma}
+
+\begin{proof}
+We use the coordinates $(a,k)$. For $c=-1$ the square $\{-1,\dots,2\}\times\{3,\dots,6\}$ is passed by the two closed paths
+\begin{align*}
+&(0,3),(-1,3),(-1,4),(0,4),(0,5),(-1,5),(-1,6),(0,6),(1,6),(2,6),(2,5),(1,5),(1,4),(2,4),(2,3),(1,3),\\
+&(0,3),(-1,3),(-1,4),(-1,5),(-1,6),(0,6),(0,5),(0,4),(1,4),(1,5),(1,6),(2,6),(2,5),(2,4),(2,3),(1,3),
+\end{align*}
+which are given here without the return to $(0,3)$ and contain each of its $16$ sites once. Both contain the step between $(1,3)$ and $(0,3)$. For $c=0$ and $c=-2$ we translate these closed paths to the square $\{c,\dots,c+3\}\times\{3,\dots,6\}$. A closed path through all sites of a square contains both edges of the square at each of its corners. The edge between $(0,3)$ and $(1,3)$ is one of them, so again both closed paths contain it. If we remove this step and add $(0,1),(0,2)$ before and $(1,2),(1,1)$ after the remaining path, we get two passages that contain all sites of the room.
+\end{proof}
+
+\subsection{Surgery}
+Let $r$ be an open filling of a link set $L$ in a box $Q$, and let a place of $r$ with the step $(u,v)$ and the set $U$ be given. The \emph{surgery} at this place is the following change of the configuration: all sites of $U$ become open, and all sites of $\Nb(U)\setminus\{u,v\}$ become closed. By (P1) no site of $V(r)$ is closed.
+
+\begin{lemma}\label{l:surgery}
+Let $r$ be the unique longest open filling of $L$ in $Q$, and let places of $r$ in disjoint cubes $B_1,\dots,B_m\subset Q$ be given, with the steps $(u_a,v_a)$ and the sets $U_a$, $1\le a\le m$. After the surgeries at all these places the longest open fillings of $L$ in $Q$ are exactly the fillings that we obtain from $r$ if we replace for every $a$ the step $(u_a,v_a)$ by a longest passage from $u_a$ to $v_a$ through $U_a$.
+\end{lemma}
+
+\begin{proof}
+Let $t$ be an open filling of $L$ in $Q$ for the new configuration. The ends of its paths belong to $V(r)$ and therefore not to a set $U_a$. Since the cubes $B_a$ are disjoint, $u_a$ and $v_a$ are the only open sites in $\Nb(U_a)$ in the new configuration. The sites of $t$ immediately before and after a maximal block of consecutive sites of $t$ in $U_a$ are two different open sites in $\Nb(U_a)$. So these sites are $u_a$ and $v_a$. There is at most one such block, because a path visits $u_a$ and $v_a$ only once. We replace it, together with $u_a$ and $v_a$, by the step $(u_a,v_a)$, for all $a$ for which $t$ visits $U_a$. We get a filling $t'$ of $L$ in $Q$. Its sites lie outside of all sets $U_a$, so they were open before the surgeries. Hence $\abs{t'}\le\abs r$, with equality only if $t'=r$. Let $g_a\ge1$ be the number of the sites in $U_a$ of a longest passage. Then
+\[
+\abs t\le\abs{t'}+g_1+\dots+g_m\le\abs r+g_1+\dots+g_m ,
+\]
+and equality holds if and only if $t'=r$ and $t$ contains a longest passage through each of the sets $U_a$. Such fillings exist, and they are open.
+\end{proof}
+
+\subsection{Many places are unlikely}
+We come back to the partition of $\Z^d$ into $M$-boxes. The important point in the following lemma is that $c_M$ does not depend on the size of the boxes $Q_a$.
+
+\begin{lemma}\label{l:map}
+There is $c_M>0$, depending only on $M$, $p$ and $d$, with the following property. Let $Q_1,\dots,Q_h$ be disjoint boxes that are unions of $M$-boxes of the partition, let $L_a$ be a link set in $Q_a$, and let $N\ge1$. Let $\mathcal A$ be the event that for every $a$ there is a unique longest open filling $r_a$ of $L_a$ in $Q_a$, and that there are $N$ boxes $b$ of the partition for which the cubes $\bb$ are pairwise disjoint and each $\bb$ is contained in one of the boxes $Q_a$ and contains a place of the corresponding filling $r_a$. Then $\Prob(\mathcal A)\le e^{1-c_MN}$.
+\end{lemma}
+
+\begin{proof}
+We consider the finite set of the configurations of open and closed sites in the union of the $Q_a$. For every $\omega\in\mathcal A$ we fix $N$ boxes $b$ as in the definition of $\mathcal A$ and one place in each of the cubes $\bb$. For a set $S$ of $m$ of these places let $\omega^S$ be the configuration after the surgeries at the places in $S$. There are $\binom Nm\ge(N/m)^m$ sets $S$. The configurations $\omega$ and $\omega^S$ differ only in $m$ cubes $\bb$, so $\Prob(\omega)\le C_1^m\,\Prob(\omega^S)$ with $C_1=\min\{p,1-p\}^{-(9M)^d}$.
+
+\emph{A configuration $\omega'$ is of the form $\omega^S$ for at most $C_2^m$ pairs $(\omega,S)$ with $\abs S=m$, where $C_2=9^d2^{9^d}2^{(9M)^d}$.} The longest open fillings of the $L_a$ for $\omega'$ depend only on $\omega'$. By Lemma~\ref{l:surgery} every step that belongs to some but not to all of them has both ends in $U\cup\{u,v\}$ for one of the places in $S$, and for each place in $S$ there are such steps, because two different longest passages with the same number of sites do not have the same steps. So the $M$-boxes that contain an end of such a step are among the $9^dm$ $M$-boxes in the cubes $\bb$ that belong to $S$, and each of these cubes contains at least one of them. We choose one for each cube. There are at most $2^{9^dm}$ possibilities for the set of the chosen boxes, and if a chosen box is given, then there are at most $9^d$ possibilities for the central box $b$ of its cube. So for the set of the $m$ boxes $b$ that belong to $S$ there are at most $(9^d2^{9^d})^m$ possibilities. If this set is given, then $\omega=\omega'$ outside of the cubes $\bb$, and there are at most $2^{(9M)^dm}$ possibilities for $\omega$ inside of them. Finally $\omega$ and the set of the boxes $b$ determine $S$.
+
+It follows that $\Prob(\mathcal A)(N/m)^m\le(C_1C_2)^m$. We take $m=\lfloor N/(\mathrm eC_1C_2)\rfloor$; if $m=0$, there is nothing to prove. This gives $\Prob(\mathcal A)\le e^{-m}\le e^{1-c_MN}$ with $c_M=1/(\mathrm eC_1C_2)$.
+\end{proof}
+
+\section{The one-box property near the critical probability}\label{s:near}
+In this section $d\ge2$.
+
+\subsection{Good edges}
+An edge $\{u,v\}$ of $\Z^d$ is called \emph{good} for a configuration of open and closed sites if $u$ and $v$ are open and if there are $f$ and $c$ such that $\Nb[U_{f,c}(u,v)]$ contains no open sites except for $u$ and $v$. This does not depend on the order of $u$ and $v$, and it depends only on the sites with distance at most $7$ from $u$.
+
+\begin{theorem}\label{t:near}
+For every $d\ge2$ there is $\kappa>0$ such that for every $p\in(0,\pc+\kappa]$ there is $c>0$ with
+\[
+\Prob\bigl(0\text{ is joined with }\partial B_n\text{ by an open path in $B_n$ without good edges}\bigr)\le e^{-cn}\qquad\text{for all }n\ge1 .
+\]
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~{\rm\ref{t:onebox}} for $\pc\le p\le\pc+\kappa$]
+Let $M\ge10$, let $b$ be an $M$-box, and suppose that $b$ does not have the one-box property. Then there are $Q$ and $s$ as in \eqref{e:onebox} such that the strands of $s$ in $Q$ have no place in $\bb$. Let $z\in b$ be a site of $s$. We follow $s$ from $z$ until it reaches for the first time a site with distance less than $10$ from the complement of $\bb$. This part of $s$ is open and contains a path from $z$ to $\partial B(z,M)$. \emph{None of its steps is a good edge.} Suppose that $\{u,v\}$ is one, and let $U=U_{f,c}(u,v)$ be the corresponding room. The sites of $\Nb[U]$ have distance at most $7$ from $u$, so they lie in $\bb$. All sites of the strands of $s$ in $Q$ are open. So none of them lies in $U$, and only $u$ and $v$ have a neighbour in $U$. By Lemma~\ref{l:rooms} there are two longest passages. So the strands have a place in $\bb$, a contradiction.
+
+By Theorem~\ref{t:near} the probability that there is such a site $z\in b$ is at most $M^de^{-cM}$, and this tends to $0$ as $M\to\infty$.
+\end{proof}
+
+The rest of this section contains the proof of Theorem~\ref{t:near}.
+
+\subsection{A differential inequality}\label{ss:russo}
+Let the sites be open with probability $q$, independently, and let $(A_e)$, where $e$ runs through the edges of $\Z^d$, be random variables that are independent of each other and of the sites, with $\Prob(A_e=1)=\sigma$ and $\Prob(A_e=0)=1-\sigma$. We write $\omega$ for the configuration of the open and closed sites. Let $H(\omega,A)$ be the graph whose vertices are the open sites and whose edges are all edges between open neighbours except for the good edges $e$ with $A_e=1$. Let $\mathcal E_n$ be the event that $0$ is joined with $\partial B_n$ by a path of $H(\omega,A)$ in $B_n$, and let $\theta_n(q,\sigma)$ be its probability. The event $\mathcal E_n$ depends only on the sites of $B_{n+7}$ and the edges in $B_n$. (An edge or a path lies in a set if all its sites do.)
+
+If a closed site becomes open, then all edges of $H(\omega,A)$ remain in the graph: an edge that is not good remains not good, and an edge with $A_e=0$ is not removed. So $\mathcal E_n$ is increasing in $\omega$, and it is decreasing in $A$. A site $x$ is \emph{pivotal} for $(\omega,A)$ if $\mathcal E_n$ occurs when $x$ is open and does not occur when $x$ is closed, the other variables being fixed. An edge $e$ is \emph{pivotal} if $\mathcal E_n$ occurs for $A_e=0$ and does not occur for $A_e=1$. By Russo's formula
+\begin{equation}\label{e:russo}
+\frac{\partial\theta_n}{\partial q}=\sum_{x\in B_{n+7}}\Prob(x\text{ is pivotal}),\qquad-\frac{\partial\theta_n}{\partial\sigma}=\sum_{e\text{ in }B_n}\Prob(e\text{ is pivotal}).
+\end{equation}
+
+\begin{lemma}[local change]\label{l:local}
+Let $T=100$ and $n\ge200$. Let $x\in B_{n+7}$ be pivotal for $(\omega,A)$. Then there is $(\omega',A')$ that differs from $(\omega,A)$ only at sites and edges in $B(x,T)$ and for which some edge in $B(x,T)$ is pivotal.
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~{\rm\ref{t:near}}, given Lemma~{\rm\ref{l:local}}]
+Let $q_1=\frac12\pc$ and $q_2=\frac12(1+\pc)$. For $q\in[q_1,q_2]$ and $\sigma\in[\frac14,\frac12]$ every configuration of the sites and edges in $B(x,T)$ has a probability of at least some $\eta>0$ that depends only on $d$. The map $(\omega,A)\mapsto(\omega',A')$ of Lemma~\ref{l:local} for a fixed site $x$ changes only these sites and edges, so every image has at most $C$ preimages. Hence $\Prob(x\text{ is pivotal})\le C\sum_e\Prob(e\text{ is pivotal})$, where the sum is taken over the edges in $B(x,T)$. We add these inequalities over all $x\in B_{n+7}$. By \eqref{e:russo} there is $C_1\ge1$, depending only on $d$, with
+\begin{equation}\label{e:diffineq}
+\frac{\partial\theta_n}{\partial q}\le-C_1\,\frac{\partial\theta_n}{\partial\sigma}\qquad\text{for }q_1\le q\le q_2,\ \tfrac14\le\sigma\le\tfrac12,\ n\ge200 .
+\end{equation}
+Let $\kappa_1=\min\{\frac1{4C_1},\frac\pc4,\frac{1-\pc}4\}$ and $\kappa=\frac12\kappa_1$.
+
+For $p<\pc$ the probability in the theorem is at most $\Prob(0\text{ is joined with }\partial B_n)$, and this decays exponentially by the theorem of Menshikov and of Aizenman and Barsky; see \cite{AB,Me}, and \cite{AV} for site percolation. Now let $\pc\le p\le\pc+\kappa$. For $0\le t\le1$ the point $(p-t\kappa_1,\frac12-\frac t4)$ belongs to the region in \eqref{e:diffineq}, and the derivative of $\theta_n(p-t\kappa_1,\frac12-\frac t4)$ with respect to $t$ is
+\[
+-\kappa_1\frac{\partial\theta_n}{\partial q}-\frac14\frac{\partial\theta_n}{\partial\sigma}\ge\Bigl(\frac1{4C_1}-\kappa_1\Bigr)\frac{\partial\theta_n}{\partial q}\ge0 .
+\]
+Since $\theta_n$ is decreasing in $\sigma$, we get for $n\ge200$
+\[
+\theta_n(p,1)\le\theta_n\bigl(p,\tfrac12\bigr)\le\theta_n\bigl(p-\kappa_1,\tfrac14\bigr)\le\theta_n(p-\kappa_1,0).
+\]
+The left side is the probability in the theorem. The right side is the probability that $0$ is joined with $\partial B_n$ in site percolation with the parameter $p-\kappa_1\le\pc-\frac12\kappa_1$, and it decays exponentially in $n$. For $n<200$ the inequality of the theorem holds if $c$ is small, because the probability is at most $p<1$.
+\end{proof}
+
+\subsection{Empty boxes with two contacts}\label{ss:contacts}
+For the proof of Lemma~\ref{l:local} we make a box empty, except for a path that connects two given sites next to it and contains a good edge. In this section $B=\prod_i\{l_i,\dots,r_i\}$ is a box, not necessarily a cube, with $r_i-l_i\ge20$ for all $i$. For $y\in\Z^d$ let $v(y)$ be the site of $B$ that is nearest to $y$; it is determined coordinate by coordinate. Let $\varDelta(y)=\abs{y-v(y)}_1$. A step changes $\varDelta$ by at most $1$. For $v\in B$ let $I(v)$ be the set of the unit vectors $\iota\in\{\pm e_1,\dots,\pm e_d\}$ with $v+\iota\notin B$. It never contains both $\iota$ and $-\iota$.
+\begin{enumerate}
+\item[(a)] The sites with $\varDelta=1$ are the sites $g=v+\iota$ with $v\in B$ and $\iota\in I(v)$. The only neighbour of $g$ in $B$ is $v=v(g)$.
+\item[(b)] The sites with $\varDelta=2$ are the sites $y=v+2\iota$ and $y=v+\iota+\iota'$ with $v\in B$, $\iota,\iota'\in I(v)$, $\iota\ne\iota'$. Let $S_y=\{\iota\}$ in the first case and $S_y=\{\iota,\iota'\}$ in the second one. The neighbours of $y$ in $\Nb[B]$ are exactly the sites $v+\iota$ with $\iota\in S_y$. The site $y$ is determined by $v(y)=v$ and $S_y$.
+\end{enumerate}
+Indeed, if we move $y$ by a unit vector, then one coordinate changes. Either $\varDelta$ changes by $1$ and $v(y)$ does not change, or this coordinate stays in its range $\{l_i,\dots,r_i\}$ and $\varDelta$ does not change. So a neighbour $y'$ of $y$ with $\varDelta(y')=\varDelta(y)-1$ has $v(y')=v(y)$ and arises if we reduce one of the excess coordinates by $1$.
+
+\begin{lemma}\label{l:shortest}
+Let $v\ne v'$ be sites of $B$. There are a shortest path $\gamma$ of $\Z^d$ from $v$ to $v'$ in $B$, a step $(w,w')$ of $\gamma$, and a room $U=U_{f,c}(w,w')\subset B$ such that $U\cap\gamma=\emptyset$ and $w$, $w'$ are the only sites of $\gamma$ with a neighbour in $U$.
+\end{lemma}
+
+\begin{proof}
+A shortest path changes the coordinates monotonically. Every order of the moves is allowed, and all these paths lie in $B$.
+
+\emph{Case 1: $v_j=v'_j$ for some $j$.} One of the vectors $\pm e_j$, say $f$, satisfies $v+kf\in B$ for $0\le k\le6$. Let $\gamma$ be any shortest path from $v$ to $v'$, let $(w,w')=(v,v+e)$ be its first step, and let $c\in\{-2,0\}$ be such that $v+ae\in B$ for $c\le a\le c+3$. This is possible, because $r_i-l_i\ge20$. So $U=U_{f,c}(v,v+e)\subset B$. The $j$-th coordinate is equal to $v_j$ on $\gamma$ and different from $v_j$ on $U$. If a site of $\gamma$ has a neighbour in $U$, then this neighbour is $v+ae+f$ with $a\in\{0,1\}$, and the site is $v$ or $v+e$.
+
+\emph{Case 2: $v_i\ne v'_i$ for all $i$.} By reflections we may assume that $v_i<v'_i$ for all $i$. (2a) Let $v_j-6\ge l_j$ for some $j$. We take $f=-e_j$, a shortest path whose first step $(v,v+e_i)$ has $i\ne j$, and $c$ as in Case~1. The $j$-th coordinate is at least $v_j$ on $\gamma$ and at most $v_j-1$ on $U$, and we can argue as in Case~1. (2b) If $v'_j+6\le r_j$ for some $j$, then we exchange $v$ and $v'$ and get the case (2a). (2c) Otherwise $v_i\le l_i+5$ and $v'_i\ge r_i-5$, so $v'_i-v_i\ge10$ for all $i$. Let $\gamma$ make all moves in the first coordinate at the beginning and all moves in the second coordinate at the end. We take $(w,w')=(v,v+e_1)$, $f=e_2$ and $c=0$. Then $U\subset B$. The sites of $\gamma$ with second coordinate $v_2$ are treated as in Case~1. All other sites of $\gamma$ have the first coordinate $v'_1\ge v_1+10$, and the first coordinates of the sites in $\Nb[U]$ are at most $v_1+4$.
+\end{proof}
+
+\begin{lemma}\label{l:contacts}
+Let $a$ and $b$ be two different sites with $\varDelta(a)=\varDelta(b)=2$ that are not neighbours. There is a finite set $\gamma=\{\gamma_1,\dots,\gamma_m\}\subset\Nb[B]$, $m\ge1$, such that the following holds if $a$, $b$ and the sites of $\gamma$ are open and all other sites with $\varDelta\le2$ are closed.
+\begin{enumerate}
+\item The graph of the open sites with $\varDelta\le2$ is the path $a,\gamma_1,\dots,\gamma_m,b$; there are no further edges between these sites.
+\item One of the edges of this path is good.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $v=v(a)$ and $v'=v(b)$. In all cases the room $U$ will lie in $\Nb[B]$. So all sites of $\Nb[U]$ satisfy $\varDelta\le2$, and their state is given.
+
+\emph{Case I: $v\ne v'$.} Let $\iota\in S_a$, $\iota'\in S_b$, $g=v+\iota$ and $g'=v'+\iota'$. By (b) $g$ is a neighbour of $a$ and not of $b$, and $g'$ is a neighbour of $b$ and not of $a$. We have $g\ne g'$, because $v(g)=v\ne v'=v(g')$.
+
+\emph{I.1: $g$ and $g'$ are neighbours.} Then $\iota=\iota'$. Indeed, $g$ leaves the range of $B$ exactly in the coordinate of $\iota$, and $g'$ exactly in the coordinate of $\iota'$. If these coordinates are different, then $g$ and $g'$ differ in both of them; if $\iota=-\iota'$, then they differ by more than $20$. So $e:=g'-g=v'-v$ is a unit vector. It is orthogonal to $\iota$, because $v$ and $v'$ lie on the side of $B$ in the direction $\iota$. Let $\gamma=(g,g')$. The path in (1) is $a,g,g',b$, and there are no further edges. Let $f=-\iota$, and let $c\in\{-2,0\}$ be such that $v+je\in B$ for $c\le j\le c+3$. The sites of $U=U_{f,c}(g,g')$ are of the form $g+je-k\iota=v+je-(k-1)\iota$ with $1\le k\le6$, so they lie in $B$. Hence $\Nb[U]\subset\Nb[B]$, and the only open sites in $\Nb[B]$ are $g$ and $g'$. So the edge $\{g,g'\}$ is good.
+
+\emph{I.2: $g$ and $g'$ are not neighbours.} We take the path $\gamma^0$ from $v$ to $v'$, the step $(w,w')$ and the room $U\subset B$ of Lemma~\ref{l:shortest}, and $\gamma=(g,\gamma^0,g')$. By (a) the only neighbour of $g$ in $B$ is $v$, and the only one of $g'$ is $v'$. A shortest path has no other edges between its sites than its steps. By (b) the only neighbour of $a$ among the open sites is $g$, and the only one of $b$ is $g'$. This proves (1). We have $\Nb[U]\subset\Nb[B]$, and the open sites in $\Nb[B]$ are $g$, $g'$ and the sites of $\gamma^0$. The only neighbour of $g$ in $B$ is $v\notin U$, so $g\notin\Nb[U]$, and in the same way $g'\notin\Nb[U]$. By Lemma~\ref{l:shortest} the edge $\{w,w'\}$ is good.
+
+\emph{Case II: $v=v'$.} Then $S_a\ne S_b$ by (b).
+
+\emph{II.1: neither of the sets $S_a$, $S_b$ contains the other one.} Let $\iota\in S_a\setminus S_b$, $\iota'\in S_b\setminus S_a$, $g=v+\iota$, $g'=v+\iota'$ and $\gamma=(g,v,g')$. Since $\iota,\iota'\in I(v)$, we have $\iota'\ne\pm\iota$. By (b) $a$ is a neighbour of $g$ and not of $g'$, and $b$ is a neighbour of $g'$ and not of $g$; $a$ and $b$ are not neighbours of $v$, and $g$ and $g'$ are not neighbours. This proves (1). For the step $(g,v)$ we take $e=-\iota$, $f=-\iota'$ and $c=0$. The sites of $U$ are
+\[
+v+(1-j)\iota-k\iota',\qquad(j,k)\in\{0,1\}\times\{1,2\}\cup\{0,1,2,3\}\times\{3,4,5,6\}.
+\]
+For $j\ge1$ they lie in $B$, and for $j=0$ in $\Nb(B)$. The open sites with $\varDelta\le2$ are $a$, $g$, $v$, $g'$ and $b$. They do not lie in $U$, because the coefficient of $\iota'$ is not negative for them. By (b) the neighbours of $a$ and $b$ in $\Nb[B]$ are of the form $v+\iota''$ with $\iota''\in I(v)$, and they do not belong to $U$, because $-\iota'\notin I(v)$. The site $g'=v+\iota'$ has no neighbour in $U$, because the coefficient of $\iota'$ is at most $-1$ on $U$. So $g$ and $v$ are the only open sites in $\Nb[U]$, and the edge $\{g,v\}$ is good.
+
+\emph{II.2: one of the sets contains the other one.} Then one of them is $\{\iota\}$ and the other one $\{\iota,\iota'\}$ with $\iota'\ne\pm\iota$. Let $y=v+2\iota$ and $y'=v+\iota+\iota'$ be the corresponding sites, so $\{y,y'\}=\{a,b\}$, and let $g=v+\iota$ and $\gamma=(g)$. The path in (1) consists of $y$, $g$, $y'$. For the step $(g,y')$ we take $e=\iota'$, $f=-\iota$ and $c=-2$. The sites of $U$ are
+\[
+v+j\iota'-(k-1)\iota,\qquad(j,k)\in\{0,1\}\times\{1,2\}\cup\{-2,-1,0,1\}\times\{3,4,5,6\}.
+\]
+For $j=1$ they lie in $\Nb(B)$, and for $j\le0$ in $B$. The only open site in $\Nb[B]$ is $g$, and $g\notin U$. The only neighbour of $y$ in $\Nb[B]$ is $g$, so $y\notin\Nb[U]$. Hence $g$ and $y'$ are the only open sites in $\Nb[U]$, and the edge $\{g,y'\}$ is good.
+\end{proof}
+
+\subsection{Proof of Lemma~\ref{l:local}}\label{ss:proofloc}
+Let $x$ be pivotal for $(\omega,A)$, and let $\omega^1$ and $\omega^0$ be the configurations that arise from $\omega$ if $x$ is made open or closed. An edge whose goodness depends on the state of $x$ lies in $B(x,8)$.
+
+\emph{Step 1: we may assume that $A=0$ near $x$.} Let $A^0$ be equal to $0$ for all edges in $B(x,T)$ and to $A$ for the others. By monotonicity $\mathcal E_n$ occurs for $(\omega^1,A^0)$. Suppose that $\mathcal E_n$ occurs also for $(\omega^0,A^0)$. It does not occur for $(\omega^0,A)$. We change $A$ into $A^0$ edge by edge, with $\omega^0$ fixed. At some moment $\mathcal E_n$ begins to occur, and the edge that is changed at this moment is pivotal. This proves the lemma in this case. So we assume from now on that
+\begin{equation}\label{e:A0}
+\mathcal E_n\text{ occurs for }(\omega^1,A^0)\text{ and does not occur for }(\omega^0,A^0).
+\end{equation}
+Then $x\in B_n$. Indeed, for $x\notin B_n$ the state of $x$ influences $\mathcal E_n$ only through the goodness of edges in $B(x,8)$, and these edges are not removed for $A^0$. Note that for $A^0$ all edges in $B(x,T)$ between open sites belong to the graph.
+
+\emph{Step 2: two arms.} Let $13\le\abs x\le n-13$, and let $B=B(x,10)$. We use the notation of Section~\ref{ss:contacts} for this box. The site $0$ and all sites of $\partial B_n$ satisfy $\varDelta\ge3$. By \eqref{e:A0} there is a path from $0$ to $\partial B_n$ in $B_n$ in the graph $H(\omega^1,A^0)$. Apart from the edges at $x$ this graph is equal to $H(\omega^0,A^0)$, so the path visits $x$. Let $\alpha$ be its part before $x$ and $\beta$ its part after $x$. Let $V_0$ be the set of the sites that are joined with $0$ in $H(\omega^0,A^0)$ inside of $B_n$, and let $V_1$ be the set of the sites that are joined with $\partial B_n$ in this graph inside of $B_n$. Then $\alpha\subset V_0$ and $\beta\subset V_1$, and by \eqref{e:A0} $V_0$ and $V_1$ are disjoint and not connected by an edge of $H(\omega^0,A^0)$. Let $a$ be the first site of $\alpha$ with $\varDelta(a)\le2$, and let $b$ be the last site of $\beta$ with $\varDelta(b)\le2$. They exist, because $\alpha$ ends and $\beta$ begins next to $x$. We have $\varDelta(a)=\varDelta(b)=2$, because a step changes $\varDelta$ by at most $1$. Moreover $a\ne b$, and $a$ and $b$ are not neighbours, because all edges between open sites near $x$ belong to $H(\omega^0,A^0)$. Let $\alpha'$ be the part of $\alpha$ up to $a$, and $\beta'$ the part of $\beta$ from $b$ on. All sites of $\alpha'$ except $a$, and all sites of $\beta'$ except $b$, satisfy $\varDelta\ge3$.
+
+\emph{Step 3: the change.} We take $\gamma$ from Lemma~\ref{l:contacts}. Let $\omega'$ be the configuration in which the sites of $\gamma$, $a$ and $b$ are open, all other sites with $\varDelta\le2$ are closed, and all sites with $\varDelta\ge3$ are as in $\omega$. Let $e_0$ be the good edge of Lemma~\ref{l:contacts}(2); it is good for $\omega'$. Let $\Gamma_a$ and $\Gamma_b$ be the sets of the sites of $\gamma$ that come before and after $e_0$ on the path $a,\gamma_1,\dots,\gamma_m,b$; one of these sets can be empty. Let $A'=A^0$. The sites that have been changed lie in $B(x,12)$. So the edges whose goodness has changed lie in $B(x,20)$, where $A^0=0$, and they belong to the graph before and after the change if their ends are open.
+
+\emph{We claim that $e_0$ is pivotal for $(\omega',A')$.} First let the variable of $e_0$ be $0$. The sites of $\alpha'$, $\gamma$ and $\beta'$ are open for $\omega'$. The edges of $\alpha'$ and $\beta'$ in $B(x,T)$ and the edges of $a,\gamma_1,\dots,\gamma_m,b$ belong to the graph, because $A'=0$ there. The other edges of $\alpha'$ and $\beta'$ belong to $H(\omega^1,A^0)$, and their goodness has not changed. So $0$ is joined with $\partial B_n$ inside of $B_n$.
+
+Now let the variable of $e_0$ be $1$, so that $e_0$ is removed. Let $V_0'$ be the set that consists of $a$ and of all sites of $V_0$ with $\varDelta\ge3$. We show that in the graph for $\omega'$ and inside of $B_n$ all sites joined with $0$ belong to $V_0'\cup\Gamma_a$. We have $0\in V_0'$. Every site that is open for $\omega'$ and does not belong to $\gamma$ is open for $\omega^0$: it is $a$ or $b$ or satisfies $\varDelta\ge3$. Suppose that $y\in V_0'\cup\Gamma_a$ is connected by an edge of the graph with an open site $y'\in B_n$ that does not belong to $V_0'\cup\Gamma_a$.
+\begin{itemize}
+\item Let $y\in V_0'$ and $y'\notin\gamma$. Then $y'\notin V_0$. For $y'=b$ this is true because $b\in V_1$; otherwise $\varDelta(y')\ge3$ and $y'\notin V_0'$. So the edge $\{y,y'\}$ does not belong to $H(\omega^0,A^0)$, although both sites are open for $\omega^0$. Hence it does not lie in $B(x,T)$, it is good for $\omega^0$, and its variable is $1$. All this is also true for $(\omega',A')$, so the edge is removed there, a contradiction.
+\item Let $y\in V_0'$ and $y'\in\Gamma_b$. Since $y'\in\Nb[B]$, we have $\varDelta(y)\le2$ and $y=a$. By Lemma~\ref{l:contacts}(1) $y'=\gamma_1$. Since $\gamma_1\in\Gamma_b$, the edge $\{a,\gamma_1\}$ is $e_0$, a contradiction.
+\item Let $y\in\Gamma_a$ and $y'\in\Gamma_b$. By Lemma~\ref{l:contacts}(1) the edge is $e_0$, a contradiction.
+\item Let $y\in\Gamma_a$ and $y'\notin\gamma$. Then $\varDelta(y')\le2$ and $y'\ne a$, so $y'=b$ and $y=\gamma_m$. Since $\gamma_m\in\Gamma_a$, the edge $\{\gamma_m,b\}$ is $e_0$, a contradiction.
+\end{itemize}
+The set $V_0'\cup\Gamma_a$ contains no site of $\partial B_n$, because $V_0$ does not and $\gamma$ is far from $\partial B_n$. So $\mathcal E_n$ does not occur, and $e_0$ is pivotal.
+
+\emph{Step 4: $x$ near $0$.} Let $\abs x\le12$, and let $B=B(0,30)$. By \eqref{e:A0} there is a path $\beta$ from $0$ to $\partial B_n$ in $H(\omega^1,A^0)$ inside of $B_n$. Let $b$ be its last site with $\varDelta(b)\le2$, so $\varDelta(b)=2$, and let $\beta'$ be its part from $b$ on. Let $v'=v(b)$ and $g'=v'+\iota'$ with $\iota'\in S_b$. We have $v'\ne0$. We apply Lemma~\ref{l:shortest} to $0$ and $v'$ and get $\gamma^0$, $(w,w')$ and $U$. Let $\omega'$ be the configuration in which the sites of $\gamma^0$, $g'$ and $b$ are open, all other sites with $\varDelta\le2$ are closed, and all sites with $\varDelta\ge3$ are as in $\omega$, and let $A'=A^0$. As in the case I.2 of the proof of Lemma~\ref{l:contacts}, the graph of the open sites with $\varDelta\le2$ is the path that consists of $\gamma^0$, $g'$ and $b$, and the edge $\{w,w'\}$ is good. If its variable is $0$, then $0$ is joined with $\partial B_n$ by $\gamma^0$, $g'$ and $\beta'$. If it is $1$, then the sites joined with $0$ are those of $\gamma^0$ up to $w$. So the edge is pivotal. The changed sites lie in $B_{32}$, and the edges whose goodness has changed lie in $B_{40}\subset B(x,T)$.
+
+\emph{Step 5: $x$ near $\partial B_n$.} Let $x\in B_n$ and $\abs x\ge n-12$. By symmetry we may assume that $x_1\ge n-12$. Let $B\subset B_n$ be a box with $r_i-l_i=40$ for all $i$, with $x\in B$ and $r_1=n$. By \eqref{e:A0} there is a path from $0$ to $\partial B_n$ in $H(\omega^1,A^0)$ inside of $B_n$ that visits $x$, and we may assume that only its last site belongs to $\partial B_n$. Let $\alpha$ be its part before $x$, and let $a$ be the first site of $\alpha$ with $\varDelta(a)\le2$. It exists, because the last site of $\alpha$ is a neighbour of $x\in B$, and $\varDelta(a)=2$, because $\varDelta(0)\ge3$. Let $v=v(a)$ and $g=v+\iota$ with $\iota\in S_a$. \emph{Neither $v$ nor $g$ belongs to $\partial B_n$.} To see this let $1\le j\le d$. We have $\abs{a_j}\le n-1$, because $a\in\alpha$ does not belong to $\partial B_n$. The number $v_j$ is the element of $\{l_j,\dots,r_j\}\subset\{-n,\dots,n\}$ that is nearest to $a_j$, and this set has more than one element. So $\abs{v_j}\le n-1$. The number $g_j$ lies between $v_j$ and $a_j$, so $\abs{g_j}\le n-1$.
+
+Let $\gamma^0$ be the straight path from $v$ in the direction $e_1$ to the site $v'$ with $v'_1=n$. It has at least one step, and only its last site $v'$ belongs to $\partial B_n$. We apply Case~1 of the proof of Lemma~\ref{l:shortest} to $\gamma^0$ and its first step $(w,w')=(v,v+e_1)$, with $j=2$, and get a room $U\subset B$. Let $\omega'$ be the configuration in which $a$, $g$ and the sites of $\gamma^0$ are open, all other sites of $\Z^d$ with $\varDelta\le2$ are closed, and all sites with $\varDelta\ge3$ are as in $\omega$, and let $A'=A^0$. As before the graph of the open sites with $\varDelta\le2$ is the path $a,g,\gamma^0$, and the edge $\{w,w'\}$ is good. If its variable is $0$, then $0$ is joined with $\partial B_n$ by the part of $\alpha$ up to $a$, $g$ and $\gamma^0$. If it is $1$, then we see as in Step~3 that all sites joined with $0$ inside of $B_n$ belong to $V_0$ or are equal to $g$ or $v$. None of these sites belongs to $\partial B_n$. So the edge is pivotal. The changed sites lie in $B(x,42)$, and the edges whose goodness has changed lie in $B(x,50)\subset B(x,T)$.\qed
+
+\section{Flat faces and the pattern}\label{s:pattern}
+In this section $d\ge2$ and $0<p<1$. We show that a path whose strands are the unique longest choice has a place if it comes near a closed cube in a large open cube.
+
+\subsection{Paths without bumps and free turns}
+Let $s$ be a path and $W$ a set of sites. A \emph{bump} of $s$ in $W$ is a step $(x,y)$ of $s$ together with a unit vector $e$ orthogonal to $y-x$ such that $x,y,x+e,y+e\in W$ and $x+e,y+e\notin s$. A \emph{free turn} of $s$ in $W$ is a triple $x,z,x'$ of consecutive sites of $s$ that do not lie on a line, such that $x$, $z$, $x'$ and $z^*=x+x'-z$ belong to $W$ and $z^*\notin s$.
+
+\begin{lemma}[no large empty ball]\label{l:ball}
+There is an integer $k=k_d\ge1$ such that the following is impossible: $s$ is a path in $\Z^d$, $D$ is an open Euclidean ball with radius at least $k$ that contains no site of $s$, $y\in s$ has a Euclidean distance of at most $1$ from $D$, no end of $s$ belongs to $B(y,k)$, and $s$ has no bump and no free turn in $B(y,k)$.
+\end{lemma}
+
+\begin{proof}
+Suppose that there is such an example $(s^k,D^k,y^k)$ for every $k\ge1$. By a translation we may assume that $y^k=0$.
+
+\emph{Limits.} For fixed $m$ there are only finitely many possibilities for the sites and steps of $s^k$ in $B_m$. So for a subsequence the paths $s^k$ converge locally to a graph with a vertex set $V\ni0$ whose edges join neighbours. In this graph every vertex has degree $2$, and there are no bumps and no free turns, which are defined as for paths. Let $m_k$ be the centre and $\rho_k\ge k$ the radius of $D^k$. Then $\rho_k\le\abs{m_k}_2\le\rho_k+1$. We may assume that $-m_k/\abs{m_k}_2\to\nu$ and $\abs{m_k}_2-\rho_k\to\beta\in[0,1]$. For fixed $x$ we have $\abs{x-m_k}_2=\abs{m_k}_2+x\cdot\nu+o(1)$. So every $x$ with $x\cdot\nu<-\beta$ belongs to $D^k$ for all large $k$ of the subsequence, and therefore $x\cdot\nu\ge-\beta$ for all $x\in V$.
+
+We choose sites $y_j\in V$ with $y_j\cdot\nu\to\inf_{x\in V}x\cdot\nu$, translate the graph by $-y_j$ and take a local limit once more. So we may assume that $0\in V$ and $x\cdot\nu\ge0$ for all $x\in V$. By reflections we may assume that all coordinates of $\nu=(\nu_1,\dots,\nu_d)$ are nonnegative. Let $\mu=\max_i\nu_i>0$, $I=\{i:\nu_i=\mu\}$ and $V_0=\{y\in V:y\cdot\nu=0\}$. So $0\in V_0$.
+
+(1) \emph{We have $\abs I\ge2$, and if $y\in V_0$, then both neighbours of $y$ in the graph are of the form $y+e_j$ with $j\in I$.} Let $y+g$ be a neighbour of $y$ in the graph, and let $i\in I$. Since $(y-e_i)\cdot\nu=-\mu$, we have $y-e_i\notin V$. If $g$ is not orthogonal to $e_i$, it follows that $g=e_i$. If $g$ is orthogonal to $e_i$, then $y+g-e_i\in V$, because otherwise the step $(y,y+g)$ and $-e_i$ form a bump. So $g\cdot\nu\ge\mu$, and hence $g=e_j$ with $j\in I$, $j\ne i$. The two neighbours of $y$ are different, so $\abs I=1$ is impossible.
+
+(2) \emph{If $y\in V_0$ and $x=y+e_j$ is a neighbour of $y$ in the graph, then $x-e_i\in V_0$ for all $i\in I$.} For $i=j$ this is clear. For $i\ne j$ we have $y-e_i\notin V$, and the step $(y,x)$ and $-e_i$ do not form a bump, so $x-e_i\in V$, and $(x-e_i)\cdot\nu=0$.
+
+(3) \emph{No $x\in V$ is a neighbour in the graph of two sites of $V_0$.} By (1) these sites would be $x-e_i$ and $x-e_j$ with different $i,j\in I$. Since $(x-e_i-e_j)\cdot\nu=-\mu$, the triple $x-e_i,x,x-e_j$ would be a free turn.
+
+Let $V_0(m)=V_0\cap B_m$, and let $X$ be the set of the neighbours in the graph of the sites in $V_0(m)$. By (3) $\abs X=2\abs{V_0(m)}$. By (2) each $x\in X$ gives $\abs I$ sites $x-e_i\in V_0(m+2)$, and each site of $V_0(m+2)$ is obtained at most $\abs I$ times. So $\abs{V_0(m+2)}\ge2\abs{V_0(m)}$ for all $m\ge0$. This contradicts $\abs{V_0(m)}\le(2m+1)^d$.
+\end{proof}
+
+\subsection{A place at a flat face}
+We write $x=(x_1,x')$ with $x'\in\Z^{d-1}$, and $\phi(x)=x_1+\frac14\abs{x'}_1$.
+
+\begin{lemma}\label{l:face0}
+Let $C\ge1$ and $t\ge4C+10$ be integers. Let $s$ be a path without sites in $\{-t,\dots,t\}^d$ and without ends in $\{x:t<x_1\le t+C,\ \abs{x'}\le4C\}$. Suppose that $s$ has a site $y_0$ with $(y_0)_1>t$, $\abs{y_0'}\le t$ and $\phi(y_0)\le t+C$. Then there are a step $(y,y+a)$ of $s$ with $t<y_1\le t+C$ and $\abs{y'}\le4C$, and a room $U=U_{-e_1,-1}(y,y+a)$ such that $U\cap s=\emptyset$ and $y$, $y+a$ are the only sites of $s$ with a neighbour in $U$.
+\end{lemma}
+
+\begin{proof}
+Let $y$ be a site of $s$ in $\{x:x_1\ge-t,\ \abs{x'}\le t\}$ for which $\phi(y)$ is minimal. Since $s$ has no sites in $\{-t,\dots,t\}^d$, we have $y_1\ge t+1$. From $\phi(y)\le\phi(y_0)\le t+C$ we get $y_1\le t+C$ and $\abs{y'}\le\abs{y'}_1\le4C$. So $y$ is not an end of $s$. For $z\in B(y,9)$ we have $z_1\ge-t$ and $\abs{z'}\le4C+9\le t$. Hence
+\begin{equation}\label{e:lower}
+\text{if }z\in B(y,9)\text{ and }\phi(z)<\phi(y),\text{ then }z\notin s .
+\end{equation}
+In particular $y-e_1\notin s$. So at least one of the two neighbours of $y$ on the path $s$ is of the form $y+a$ with $a=\pm e_j$, $j\ge2$, and by \eqref{e:lower} $\phi(y+a)=\phi(y)+\frac14$. The sites of the room are
+\[
+y+ja-ke_1,\qquad(j,k)\in\{0,1\}\times\{1,2\}\cup\{-1,0,1,2\}\times\{3,4,5,6\}.
+\]
+We have $\phi(y+ja-ke_1)=\phi(y)-k+\frac j4$ for $j\in\{0,1\}$ and $\phi(y+ja-ke_1)\le\phi(y)-k+\frac12$ in general. So $\phi<\phi(y)$ on $U$. The neighbours of the sites with $k\ge3$ satisfy $\phi\le\phi(y)-\frac32$, and those of the sites with $k=2$ satisfy $\phi\le\phi(y)-\frac34$. The neighbours of $y-e_1$ and $y+a-e_1$ that differ from $y$ and $y+a$ satisfy $\phi\le\phi(y)-\frac34+\frac14$. All these sites lie in $B(y,9)$. By \eqref{e:lower} $U\cap s=\emptyset$, and only $y$ and $y+a$ are sites of $s$ with a neighbour in $U$.
+\end{proof}
+
+\subsection{The pattern}\label{ss:pattern}
+We fix the following numbers, which depend only on $d$:
+\[
+k=k_d\text{ from Lemma~\ref{l:ball}},\qquad D_1=2k+2,\qquad C_1=D_1+1+2dk,\qquad t=4C_1+10 .
+\]
+Let $R\ge t+C_1+10+2D_1$ be an integer, which will be chosen later. A \emph{pattern} at a site $\xi$ is a configuration in which all sites of $\xi+\{-t,\dots,t\}^d$ are closed and all other sites of $\cQ_\xi:=\xi+\{-R,\dots,R\}^d$ are open. Let
+\begin{equation}\label{e:shell}
+\cS_\xi=\{x\in\Z^d:t+D_1+1\le\abs{x-\xi}\le R-D_1\}.
+\end{equation}
+So if there is a pattern at $\xi$ and $x\in\cS_\xi$, then all sites of $B(x,D_1)$ belong to $\cQ_\xi$ and are open.
+
+\begin{lemma}\label{l:pattern}
+Let $Q\supset\bb$ be boxes as in \eqref{e:onebox}, let there be a pattern at $\xi$ with $\cQ_\xi\subset\bb$, and let $s$ be a path without ends in $Q$ that is open in $Q$ and whose strands in $Q$ are the unique longest open filling of $L_Q(s)$. If some site of $s$ has a Euclidean distance of less than $k_d$ from a site of $\cS_\xi$, then the strands of $s$ in $Q$ have a place in $\bb$.
+\end{lemma}
+
+\begin{proof}
+\emph{(a) The path $s$ has no bump and no free turn all of whose sites are open and lie in $Q$.} If a step $(x,y)$ and $e$ form such a bump, then we insert $x+e$ and $y+e$ between $x$ and $y$ and get an open filling of $L_Q(s)$ with two more sites. If $x,z,x'$ is such a free turn, then $z$ is not an end of a strand, because $x,x'\in Q$. We replace $z$ by $z^*$ and get another open filling of $L_Q(s)$ of the same size. Both contradict the hypothesis.
+
+\emph{(b) For every $x\in\cS_\xi$ the open Euclidean ball $D(x)$ with centre $x$ and radius $k$ contains a site of $s$.} By hypothesis this is true for one $x$. Suppose that it is not true for all $x$. Since $\cS_\xi$ is connected, there are neighbours $x,x'\in\cS_\xi$ such that $D(x)$ contains no site of $s$ and $D(x')$ contains a site $y$ of $s$. Then $y$ has a Euclidean distance of at most $1$ from $D(x)$. We have $B(y,k)\subset B(x',2k)\subset B(x',D_1)$, so all sites of $B(y,k)$ are open and belong to $\bb$. In particular $B(y,k)$ contains no end of $s$, and by (a) $s$ has no bump and no free turn in $B(y,k)$. This contradicts Lemma~\ref{l:ball}.
+
+\emph{(c) The place.} By a translation let $\xi=0$, and let $x_0=(t+D_1+1)e_1\in\cS_\xi$. By (b) there is $y_0\in s$ with $\abs{y_0-x_0}_2<k$. So $(y_0)_1>t$, $\abs{y_0'}<k\le t$ and $\phi(y_0)\le t+D_1+1+k+\frac d4k\le t+C_1$. Since $s$ is open in $Q$, it has no sites in the closed cube $\{-t,\dots,t\}^d$, and it has no ends in $\cQ_\xi\subset Q$. So Lemma~\ref{l:face0} with $C=C_1$ gives a step $(y,y+a)$ of $s$ and a room $U$. All sites of $\Nb[U]$ have distance at most $t+C_1+10\le R$ from $\xi$, so they lie in $\bb$. By Lemma~\ref{l:rooms} there are two longest passages. So this is a place of the strands of $s$ in $\bb$.
+\end{proof}
+
+\section{The environment above the critical probability}\label{s:env}
+In Sections~\ref{s:env}--\ref{s:typical} let $d\ge3$ and $\pc<p<1$, and let $\theta=\theta(p)>0$. All results of this section are statements on independent site percolation. The only fact from the literature that is special for $p>\pc$ is the following theorem of Grimmett and Marstrand \cite[Theorem~A]{GM}.
+\begin{equation}\label{e:GM}
+\parbox{.86\textwidth}{\emph{Let $F\subset\Z^d$ be an infinite connected set whose critical probability is smaller than $1$. Then for every $p'>\pc(\Z^d)$ there is $k\ge1$ such that the set $2kF+B_k$ contains with probability $1$ an infinite connected set of open sites, if each site is open with probability $p'$.}}
+\end{equation}
+
+\subsection{Local uniqueness}\label{ss:unique}
+The next lemma is a variant of \cite[(5.1)]{GM}, and its proof is contained in \cite[Section~11]{I}. We repeat it for completeness.
+
+\begin{lemma}\label{l:unique}
+There are $c,C>0$ with the following property. Let $1\le r_0<r$ and $x,y\in B_{r_0}$. The probability that $x$ and $y$ are both joined with $\partial B_r$ in $B_r$, but not with each other in $B_r$, is at most $Ce^{-c(r-r_0)}$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: wedges.} Let $\pc<p'<p$. We may assume that a site is open if it belongs to one of two independent random sets: the first set contains each site with probability $p'$, and the second one with probability $p''=(p-p')/(1-p')$, independently of the other sites. Let $F$ be the set of the sites $(x_1,x_2,0,\dots,0)$ with $x_1,x_2\ge0$ and $\frac12x_1-1\le x_2\le2x_1+1$. This set is connected. If its closed sites separate $0$ from infinity in $F$, then there is a $*$-connected set of closed sites that joins the two sides of $F$, and if this set contains a site at distance $j$ from $0$, then it has at least $cj$ sites. By a union bound the critical probability of $F$ is smaller than $1$. By \eqref{e:GM} there is $k$ such that the first set percolates in $G_1=2kF+B_k$. Since $G_1$ is connected, there is $h>0$ such that with a probability of at least $h$ there is an infinite path in $G_1$ that starts at $0$ and belongs to the first set. For $x\in G_1$ we have $x_1,x_2\ge-k$, $\abs{x_i}\le k$ for $i\ge3$, and $\frac12x_1-5k\le x_2\le2x_1+5k$.
+
+\emph{Step 2: diagonal moves.} For $a\ge1$ let $Q_a=\{-k,\dots,2a\}^2\times\{-k,\dots,k\}^{d-2}$ and $q_a=(a,a,0,\dots,0)$. \emph{There is $c_2>0$ such that $0$ and $q_a$ are joined in $Q_a$ with a probability of at least $c_2$, for all $a\ge1$.} We may assume that $a$ is large. Let $G_2$ and $G_3$ be the images of $G_1$ under the reflections $x_1\mapsto-x_1$ and $x_2\mapsto-x_2$. By Harris' inequality the first set contains with a probability of at least $h^3$ infinite paths $\gamma_1$ in $G_1$ from $0$, $\gamma_2$ in $q_a+G_2$ from $q_a$, and $\gamma_3$ in $q_a+G_3$ from $q_a$. We follow these paths until they leave $Q_a$ for the first time, and consider their projections to the plane of the first two coordinates. In the following, $O(k)$ is a number of absolute value at most $Ck$. The end of $\gamma_1$ lies on the upper side of the square $\{-k,\dots,2a\}^2$ at $x_1\ge a-O(k)$, or on the right side at $x_2\ge a-O(k)$. The end of $\gamma_2$ lies on the left side at $x_2\ge\frac32a-O(k)$ or on the upper side at $x_1\le\frac12a+O(k)$. The end of $\gamma_3$ lies on the lower side at $x_1\ge\frac32a-O(k)$ or on the right side at $x_2\le\frac12a+O(k)$. On $\gamma_2$ and $\gamma_3$ we have $x_1+x_2\ge\frac32a-O(k)$. So for large $a$ the projections of $\gamma_2$ and $\gamma_3$ together separate $0$ from the end of the projection of $\gamma_1$ in the square. Hence the projection of $\gamma_1$ has a site $w$ in common with one of the two other projections. We choose $w$ as a function of the first set. Given the first set, all sites of $Q_a$ with the projection $w$ belong to the second set with a probability of at least $(p'')^{(2k+1)^{d-2}}$. Then $0$ and $q_a$ are joined in $Q_a$.
+
+By symmetry the same is true for all images of $Q_a$, $0$ and $q_a$ under translations, reflections and permutations of the coordinates. We say that we go from the image of $0$ to the image of $q_a$ by a \emph{diagonal move} of size $a$.
+
+\emph{Step 3: shells.} Let $j_0=2k+1$ and $S_j=B_{j_0(j+1)}\setminus B_{j_0j}$ for $j\ge1$. \emph{There is $c_3>0$ such that any two sites of $S_j$ are joined in $S_j$ with a probability of at least $c_3$, for all $j\ge1$.} By Harris' inequality it is enough to go from one of them to the other one by a bounded number of steps and of diagonal moves whose sets $Q_a$ lie in $S_j$. Let $m=j_0(j+1)$. We may assume that $m$ is large. The shell is the union of the $2d$ faces $\{x\in B_m:\pm x_i>j_0j\}$. Faces that do not belong to opposite directions have common sites, so it is enough to consider two sites of one face, say of $\{x\in B_m:x_1>j_0j\}$. By a bounded number of steps we reach sites with $x_1=j_0j+k+1$ and $\abs{x_i}\le m-k$ for $i\ge2$. Now consider diagonal moves in two of the coordinates $x_2,\dots,x_d$. The set $Q_a$ of such a move lies in the face if $a\le\frac m4$ and if each of the two coordinates moves towards $0$ or has an absolute value of at most $\frac m4$ before the move. By a bounded number of moves towards $0$ of size $\lfloor\frac m8\rfloor$ we reach sites with $\abs{x_i}\le\frac m8$ for all $i\ge2$. Two moves of size $a$ in the directions $(1,1)$ and $(1,-1)$ change one coordinate by $2a$ and no other one. So by a bounded number of moves of sizes at most $\frac m{16}$ and of steps we can go from any of these sites to any other one.
+
+\emph{Step 4: conclusion.} For $j_0j\ge r_0$ let $A_j$ be the event that $x$ and $y$ are joined with $\partial B_{j_0j}$ in $B_{j_0j}$, but not with each other. Then $A_{j+1}\subset A_j$. If $A_j$ occurs, we choose sites $u$, $v$ of $\partial B_{j_0j}$ that are joined in $B_{j_0j}$ with $x$ and with $y$, as functions of the open sites in $B_{j_0j}$. They have neighbours $u'$, $v'$ in $S_j$. By Step~3, $u'$ and $v'$ are joined in $S_j$ with a conditional probability of at least $c_3$, and then $A_{j+1}$ does not occur. So $\Prob(A_{j+1})\le(1-c_3)\Prob(A_j)$. The event in the lemma is contained in $A_j$ whenever $r_0\le j_0j\le r$, and the lemma follows.
+\end{proof}
+
+\begin{lemma}\label{l:dense}
+There are $c,C>0$ such that for all $m\ge1$ the probability that $B_m$ contains no site of an infinite open cluster is at most $Ce^{-cm}$.
+\end{lemma}
+
+\begin{proof}
+We apply \eqref{e:GM} to $F=\Z^2\times\{0\}^{d-2}$ and $p'=p$. There is $k$ such that the open sites in the slab $\Z^2\times\{-k,\dots,k\}^{d-2}$ percolate. The sites $(2k+1)ie_3$ with $0\le i\le m/(2k+1)$ lie in disjoint translates of this slab. The probability that such a site belongs to an infinite open cluster of its slab is a number $c'>0$ that does not depend on $i$, and these events are independent.
+\end{proof}
+
+\subsection{Blocks}\label{ss:blocks}
+Let $L$ be a multiple of $100$. For $z\in\Z^d$ let
+\[
+b_z=Lz+\{0,\dots,L-1\}^d,\qquad b_z^+=Lz+\{-L,\dots,2L-1\}^d .
+\]
+We call the elements $z\in\Z^d$ \emph{blocks}. A block $z$ is \emph{good} if there is an open cluster $K_z$ in $b_z^+$ with the following two properties.
+\begin{enumerate}
+\item[(g1)] $K_z$ contains every connected set of open sites in $b_z^+$ that has a diameter of at least $\frac L{10}$ and contains a site of $Lz+\{-\frac L2,\dots,\frac{3L}2-1\}^d$.
+\item[(g2)] $K_z$ meets every $\frac L{10}$-box in $Lz+\{-\frac{3L}4,\dots,\frac{7L}4-1\}^d$.
+\end{enumerate}
+There is at most one such cluster, because by (g2) every such cluster is a connected set as in (g1). If there is none, then $z$ is \emph{bad}. This depends only on the sites in $b_z^+$. So the states of blocks with mutual distances of at least $3$ are independent. Let $\beta_L$ be the probability that a block is bad.
+
+\begin{lemma}\label{l:good}
+We have $\beta_L\to0$ as $L\to\infty$.
+\end{lemma}
+
+A statement of this kind for site percolation is \cite[Lemma~3.4]{Pe}. We give a short proof.
+
+\begin{proof}
+Let $z=0$ and $m=(\frac L2,\dots,\frac L2)$. With a probability that tends to $1$ the following is true.
+\begin{enumerate}
+\item[(i)] For every $x\in b_0^+$ the cube $B(x,\frac L{100})$ contains a site of an infinite open cluster.
+\item[(ii)] If $x\in b_0^+$, $y\in B(x,\frac L{100})$, and both are joined with $\partial B(x,\frac L{20})$ in $B(x,\frac L{20})$, then they are joined with each other in $B(x,\frac L{20})$.
+\item[(iii)] If $x,y\in B(m,\frac{13L}{10})$ and both are joined with $\partial B(m,\frac{3L}2-1)$ in $B(m,\frac{3L}2-1)$, then they are joined with each other in $B(m,\frac{3L}2-1)$.
+\end{enumerate}
+This follows from Lemmas~\ref{l:unique} and~\ref{l:dense}, because there are at most $(4L)^{2d}$ pairs $x,y$. Assume (i)--(iii). We have $B(m,\frac{3L}2-1)\subset b_0^+$. By (iii) all sites of infinite open clusters in $B(m,\frac{13L}{10})$ belong to one open cluster $K_0$ in $b_0^+$. The set in (g2) is contained in $B(m,\frac{5L}4)$, and every $\frac L{10}$-box contains a cube $B(x,\frac L{100})$. So (g2) follows from (i). Let $S$ be a set as in (g1), and let $x\in S\cap\{-\frac L2,\dots,\frac{3L}2-1\}^d$. Then $S$ contains a site with distance at least $\frac L{20}$ from $x$, so $x$ is joined with $\partial B(x,\frac L{20})$ in $B(x,\frac L{20})$. By (i) there is a site $y\in B(x,\frac L{100})$ of an infinite open cluster, and by (ii) $x$ is joined with $y$ in $B(x,\frac L{20})\subset b_0^+$. Since $y\in B(m,L+\frac L{100})$, we have $y\in K_0$. So $x\in K_0$ and $S\subset K_0$.
+\end{proof}
+
+\begin{lemma}\label{l:neighbours}
+If $z$ and $z'$ are neighbouring good blocks, then $K_z\cap K_{z'}\ne\emptyset$.
+\end{lemma}
+
+\begin{proof}
+Let $z'=z+e_1$. By (g2) $K_z$ contains a site $x$ of the $\frac L{10}$-box in the middle of $b_z^+\cap b_{z'}^+$, whose sites have distance at most $\frac L{20}$ from $Lz+(L,\frac L2,\dots,\frac L2)$. Since $K_z$ is connected and meets boxes far away from $x$, it contains a path from $x$ to a site at distance $\frac L{10}$ from $x$ in $B(x,\frac L{10})$. This path lies in $b_{z'}^+$, and $x\in Lz'+\{-\frac L2,\dots,\frac{3L}2-1\}^d$. By (g1) it is contained in $K_{z'}$. The other directions are treated in the same way.
+\end{proof}
+
+By independence of blocks with distance at least $3$, the probability that at least $\frac j2$ blocks in a given set of $j$ blocks are bad is at most $2^j\beta_L^{j/(2\cdot3^d)}$: there are at most $2^j$ possibilities for the set of the bad blocks, and it contains at least $j/(2\cdot3^d)$ blocks whose positions are congruent modulo $3$. So for every block $z$ and every $j\ge1$
+\begin{equation}\label{e:peierls}
+\parbox{.86\textwidth}{\emph{the probability that $z$ belongs to a $*$-connected set of $j$ blocks of which at least $\frac j2$ are bad is at most $\lambda_L^j$, where $\lambda_L=2\mathrm e3^d\beta_L^{1/(2\cdot3^d)}$.}}
+\end{equation}
+By Lemma~\ref{l:good} $\lambda_L\to0$ as $L\to\infty$.
+
+\subsection{Separating sets}\label{ss:separating}
+In this section $Y$ is $\Z^d$ or a box in $\Z^d$. The results are purely combinatorial, and we shall apply them to sets of blocks.
+
+\begin{lemma}\label{l:sep}
+\begin{enumerate}
+\item If $A\subset Y$ and $Y\setminus A$ are connected and not empty, then the set $\partial A$ of the elements of $A$ with a neighbour in $Y\setminus A$ is $*$-connected.
+\item Let $S\subset Y$, and let $z_1$ and $z_2$ belong to different components of $Y\setminus S$. Then there is a $*$-connected set $S'\subset S$ such that $z_1$ and $z_2$ belong to different components of $Y\setminus S'$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) This is a special case of \cite[Lemma~2]{Ti}; here is the argument. If $\partial A$ is not $*$-connected, then the set of the edges between $A$ and $Y\setminus A$ is the union of two nonempty sets $E_1$, $E_2$ such that no unit square contains edges of both. We take an edge of $E_1$ and an edge of $E_2$ and join their ends in $A$ and in $Y\setminus A$. We get a closed walk that contains exactly one edge of $E_1$. Modulo $2$ it is a sum of unit squares of $Y$, because the unit squares generate the cycle space of $Y$. But every unit square contains an even number of edges between $A$ and $Y\setminus A$, and they belong all to $E_1$ or all to $E_2$. So the closed walk contains an even number of edges of $E_1$, a contradiction.
+
+(2) Let $A$ be the component of $Y\setminus S$ that contains $z_1$, and let $V$ be the component of $Y\setminus A$ that contains $z_2$. The set $Y\setminus V$ consists of $A$ and of the other components of $Y\setminus A$, each of which has a neighbour in $A$. So $V$ and $Y\setminus V$ are connected, and by (1) $S'=\partial V$ is $*$-connected. The elements of $S'$ have a neighbour in $A$ and do not belong to $A$, so they belong to $S$. Every path from $z_1\notin V$ to $z_2\in V$ meets $S'$.
+\end{proof}
+
+We use the isoperimetric inequality in $\Z^d$ and in a cube $W$ with $n^d$ elements. Let $E(A)$ be the number of the edges between $A$ and its complement. Then
+\begin{align}
+&E(A)\ge2d\,\abs A^{(d-1)/d}\quad\text{for finite }A\subset\Z^d,\label{e:iso1}\\
+&E(A)\ge\abs A^{(d-1)/d}\quad\text{for }A\subset W,\ \abs A\le\tfrac12n^d,\text{ where only edges in $W$ are counted}.\label{e:iso2}
+\end{align}
+The first inequality follows from the inequality of Loomis and Whitney. The second one follows from the theorem of Bollob\'as and Leader \cite[Theorem~3]{BL}, which gives the lower bound $\min_{1\le r\le d}r\abs A^{1-1/r}n^{d/r-1}$; each of these numbers is at least $\abs A^{(d-1)/d}$, because $\abs A\le n^d$.
+
+Let $W$ be a cube with $n^d$ elements. For $Z\subset W$ let $V(Z)$ be a component of $W\setminus Z$ with the largest number of elements, chosen by a fixed rule, and let $f(Z)=W\setminus V(Z)$; if $Z=W$, let $f(Z)=W$.
+
+\begin{lemma}\label{l:fill}
+\begin{enumerate}
+\item $\abs{f(Z)}\le C_d\abs Z^{d/(d-1)}$, and every element of $f(Z)$ has a distance of at most $C_d\abs Z^2$ from $Z$.
+\item Let $S\subset W$, and let $Z_1,Z_2,\dots$ be the $*$-connected components of $S$. Then $W\setminus\bigcup_if(Z_i)$ is contained in one component of $W\setminus S$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Every component $A$ of $W\setminus Z$ different from $V(Z)$ has at most $\frac12n^d$ elements, and all edges between $A$ and $W\setminus A$ end in $Z$. By \eqref{e:iso2} $\sum_A\abs A^{(d-1)/d}\le2d\abs Z$, and therefore $\sum_A\abs A\le(2d\abs Z)^{d/(d-1)}$. Each of these components has a neighbour in $Z$, and $d/(d-1)\le2$.
+
+(2) Let $z_1$ and $z_2$ be elements of $W\setminus\bigcup_if(Z_i)$ that belong to different components of $W\setminus S$. By Lemma~\ref{l:sep}(2) some $*$-connected subset of $S$ separates them. It is contained in one of the sets $Z_i$. But both elements belong to the connected set $V(Z_i)\subset W\setminus Z_i$, a contradiction.
+\end{proof}
+
+\subsection{Regular cubes}\label{ss:fine}
+Let $w$ be an $m$-box in $\Z^d$, and let $L$ be a multiple of $100$ with $m\ge8L$. By a fixed rule we choose a cube $W=W_L(w)$ of blocks with $n^d$ elements, $n=\lfloor m/L\rfloor-3$, such that $b_z^+\subset w$ for all $z\in W$. This is possible, and we can do it such that every site $x\in w$ with $B(x,4L)\subset w$ belongs to $b_z$ for some $z\in W$. So at most $C_dLm^{d-1}$ sites of $w$ do not belong to $\bigcup_{z\in W}b_z$. Let
+\begin{equation}\label{e:epsL}
+\eps_L=\sum_{j\ge1}(3C_dj^2)^d\lambda_L^j,
+\end{equation}
+where $C_d$ is the constant in Lemma~\ref{l:fill}(1). Then $\eps_L\to0$ as $L\to\infty$. Let $\cU=\cU_L(w)$ be the set of the blocks $z\in W$ that belong to $f(Z)$ for some $*$-connected set $Z\subset W$ of which at least half of the blocks are bad. We say that $w$ is \emph{$L$-regular} if $\abs\cU\le2\eps_Ln^d$. This depends only on the sites in $w$. The set $W$ is always a cube with $n^d$ blocks, and the law of the states of the blocks is invariant under translations of the lattice of the blocks. So the probability that $w$ is $L$-regular is the same for all $m$-boxes $w$, and all limits for $m\to\infty$ in this section are uniform for all $m$-boxes.
+
+\begin{lemma}\label{l:regular}
+Let $L$ be such that $\lambda_L<1$. The probability that an $m$-box is $L$-regular tends to $1$ as $m\to\infty$.
+\end{lemma}
+
+\begin{proof}
+If $\beta_L=0$, this is trivial. Let $\beta_L>0$. Let $C'$ be so large that $n^d\sum_{j\ge C'\ln n}\lambda_L^j\to0$ as $n\to\infty$. By \eqref{e:peierls}, with a probability that tends to $1$, there is no set $Z$ as in the definition of $\cU$ with more than $C'\ln n$ elements. Let $\cU'$ be defined like $\cU$, but only with sets $Z$ with at most $C'\ln n$ elements. If $z\in f(Z)$ and $\abs Z=j$, then $Z$ contains one of at most $(3C_dj^2)^d$ given blocks. So by \eqref{e:peierls} $\E\abs{\cU'}\le\eps_Ln^d$. Whether $z\in\cU'$ depends only on blocks with distance at most $C(\ln n)^2$ from $z$. So the variance of $\abs{\cU'}$ is at most $Cn^d(\ln n)^{2d}$, and the lemma follows from Chebyshev's inequality.
+\end{proof}
+
+Let $w$ be $L$-regular with $\eps_L\le\frac18$. We apply Lemma~\ref{l:fill}(2) to the set $S$ of the bad blocks in $W$. All sets $f(Z_i)$ are contained in $\cU$, so there is a component $\Gamma=\Gamma_L(w)$ of the set of the good blocks in $W$ with
+\begin{equation}\label{e:giant}
+\abs{W\setminus\Gamma}\le2\eps_Ln^d\le\tfrac14n^d .
+\end{equation}
+By Lemma~\ref{l:neighbours} all sets $K_z$ with $z\in\Gamma$ are contained in one open cluster in $w$. We denote it by $\cK_L(w)$.
+
+A \emph{trace} in $w$ is a set of open sites that is a union of open clusters in $w$ each of which contains a site of $\inb w$. If $\cG$ is an open cluster in a set $S\supset w$ and $\cG\not\subset w$, then $\cG\cap w$ is a trace in $w$. Let $\cG$ be a trace in $w$ and let $z\in W$ be a good block. Then
+\begin{equation}\label{e:trace}
+K_z\subset\cG\ \text{ or }\ K_z\cap\cG=\emptyset,\qquad\text{and}\qquad\cG\cap b_z\subset K_z .
+\end{equation}
+The first statement is clear, because $K_z$ is connected. Let $x\in\cG\cap b_z$. Then $x$ is joined in $w$ with $\inb w$. We have $B(x,L)\subset b_z^+\subset w$, so all sites of $\inb w$ have a distance of at least $L$ from $x$. Hence $x$ belongs to a connected set of open sites in $b_z^+$ with a diameter of at least $\frac L{10}$, and $x\in K_z$ by (g1).
+
+\begin{lemma}[density]\label{l:density}
+Let $\eps>0$. With a probability that tends to $1$ as $m\to\infty$ the following is true for an $m$-box $w$.
+\begin{enumerate}
+\item Every trace in $w$ has at most $(\theta+\eps)m^d$ sites.
+\item There is an open cluster in $w$ with at least $(\theta-\eps)m^d$ sites.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For $j\ge1$ let $\theta^{(j)}$ be the probability that $0$ is joined with $\partial B_j$ in $B_j$. Then $\theta^{(j)}\to\theta$ as $j\to\infty$. We choose $L$ such that $\eps_L\le\min\{\frac18,\frac\eps8\}$ and $\theta^{(3L)}\le\theta+\frac\eps4$, and put $j=3L$. Let $X_w$ be the set of the sites $x$ with $B(x,j)\subset w$ that are joined with $\partial B(x,j)$ in $B(x,j)$. For sites with mutual distances of more than $2j$ these events are independent. So with a probability that tends to $1$ we have $(\theta-\frac\eps4)m^d\le\abs{X_w}\le(\theta+\frac\eps2)m^d$. A site $x$ of a trace in $w$ with $B(x,j)\subset w$ belongs to $X_w$, because it is joined in $w$ with $\inb w$. This proves (1), because at most $C_djm^{d-1}$ sites of $w$ do not satisfy $B(x,j)\subset w$.
+
+By Lemma~\ref{l:regular} we may assume that $w$ is $L$-regular. Let $x\in X_w\cap b_z$ with $z\in\Gamma_L(w)$. Since $b_z^+\subset B(x,2L)$, the site $x$ is joined in $b_z^+$ with a site at distance at least $\frac L{10}$. So $x\in K_z\subset\cK_L(w)$ by (g1). By \eqref{e:giant} all but $2\eps_Lm^d+C_dLm^{d-1}\le\frac\eps2m^d$ sites of $w$ belong to $\bigcup_{z\in\Gamma}b_z$, if $m$ is large. So $\cK_L(w)$ has at least $\abs{X_w}-\frac\eps2m^d\ge(\theta-\eps)m^d$ sites.
+\end{proof}
+
+\begin{lemma}[two phases in one cube]\label{l:phases}
+For every $\kappa>0$ there is $c(\kappa)>0$ such that with a probability that tends to $1$ as $m\to\infty$ the following is true for an $m$-box $w$. If a trace $\cG$ in $w$ is the union of two disjoint sets $X$ and $Y$ with $\abs X\ge\kappa m^d$ and $\abs Y\ge\kappa m^d$, then there are at least $c(\kappa)m^{d-1}$ pairs of neighbours $(x,y)\in X\times Y$.
+\end{lemma}
+
+\begin{proof}
+We choose $L$ with $\eps_L\le\frac\kappa{16}$. By Lemma~\ref{l:regular} we may assume that $w$ is $L$-regular. We show that then the assertion is true for all $\cG$, $X$ and $Y$, if $m$ is large.
+
+By \eqref{e:trace} there are four possibilities for a good block $z\in W$: $K_z\subset X$, or $K_z\subset Y$, or $K_z\cap\cG=\emptyset$, or $K_z\subset\cG$ meets both $X$ and $Y$. We say that $z$ is of type $X$, of type $Y$, of type $0$, or \emph{mixed}. Let $S$ be the set of all bad and all mixed blocks in $W$. By Lemma~\ref{l:neighbours} the type is constant on every component of $W\setminus S$. Let $Z_1,Z_2,\dots$ be the $*$-connected components of $S$, and let $m_1$ be the number of the mixed blocks. If at least half of the blocks in $Z_i$ are bad, then $f(Z_i)\subset\cU$. For the other $Z_i$ more than half of the blocks are mixed, so the sum of the numbers $\abs{Z_i}$ over these $i$ is at most $2m_1$, and by Lemma~\ref{l:fill}(1) the union of the corresponding sets $f(Z_i)$ has at most $C_d(2m_1)^{d/(d-1)}$ elements. Suppose that $m_1\le c'n^{d-1}$, where $c'>0$ is so small that $C_d(2c')^{d/(d-1)}\le\frac\kappa8$. Then
+\[
+\Bigl|\bigcup_if(Z_i)\Bigr|\le2\eps_Ln^d+\frac\kappa8n^d\le\frac\kappa4n^d .
+\]
+By Lemma~\ref{l:fill}(2) all other blocks in $W$ belong to one component of $W\setminus S$. So they have the same type. By symmetry we may assume that it is not $X$. Let $x\in X\cap b_z$ with $z\in W$. If $z$ is good, then $x\in K_z$ by \eqref{e:trace}, so $z$ is of type $X$ or mixed. So in all cases $z\in\bigcup_if(Z_i)$. It follows that $\abs X\le\frac\kappa4m^d+C_dLm^{d-1}<\kappa m^d$ for large $m$, a contradiction. Therefore $m_1>c'n^{d-1}$. For every mixed block $z$ the connected set $K_z\subset X\cup Y$ contains a pair of neighbours $(x,y)\in X\times Y$. A pair is obtained from at most $3^d$ blocks. This proves the lemma.
+\end{proof}
+
+\subsection{Well connected cubes}\label{ss:scale}
+We fix a multiple $L_1$ of $100$, which depends only on $p$ and $d$, such that
+\begin{equation}\label{e:L1}
+\lambda_{L_1}\le e^{-2}\qquad\text{and}\qquad\eps_{L_1}\le\tfrac18 .
+\end{equation}
+In the rest of the paper $\ell$ is a large integer, the \emph{scale}, and $w$ is an $\ell$-box. We say that $w$ is \emph{well connected} if it is $L_1$-regular and if, for $L=L_1$,
+\begin{equation}\label{e:P}
+\parbox{.86\textwidth}{\emph{every $*$-connected set $Z\subset W_{L_1}(w)$ with at least $d\ln\ell$ elements has fewer than $\frac12\abs Z$ bad blocks.}}
+\end{equation}
+By Lemma~\ref{l:regular} and \eqref{e:peierls} the probability of this tends to $1$ as $\ell\to\infty$; the probability that \eqref{e:P} fails is at most $\ell^d\sum_{j\ge d\ln\ell}e^{-2j}\le C\ell^{-d}$. Let
+\[
+\cK(w)=\cK_{L_1}(w),\qquad w^-=\{x\in w:B(x,4L_1)\subset w\}.
+\]
+If $X\subset w^-$ and $b_z\cap X\ne\emptyset$, then $z\in W_{L_1}(w)$.
+
+\begin{lemma}\label{l:well}
+There is $\alpha\in(0,1)$, depending only on $p$ and $d$, such that for all large $\ell$ the following is true for every well connected $\ell$-box $w$ and every connected set $X\subset w^-$ of open sites.
+\begin{enumerate}
+\item If $X$ has a diameter of at least $(\ln\ell)^3$, then $X\subset\cK(w)$.
+\item If $\abs X\ge(\ln\ell)^3$, then at least $\alpha\abs X^{(d-1)/d}$ open sites outside of $X$ have a neighbour in $X$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $L=L_1$ and $W=W_{L_1}(w)$, and let $\cX$ be the set of the blocks $z$ with $b_z\cap X\ne\emptyset$. It is a connected subset of $W$.
+
+(1) Let $A$ be a component of $W\setminus\Gamma$, where $\Gamma=\Gamma_{L_1}(w)$. The set $W\setminus A$ is connected, because it consists of $\Gamma$ and of the other components of $W\setminus\Gamma$, which have neighbours in $\Gamma$. By Lemma~\ref{l:sep}(1) the set $\partial A$ of the elements of $A$ with a neighbour in $W\setminus A$ is $*$-connected. Each of its elements has a neighbour in $\Gamma$ and does not belong to $\Gamma$, so it is bad. By \eqref{e:P} $\abs{\partial A}<d\ln\ell$. By \eqref{e:giant} and \eqref{e:iso2} $\abs A^{(d-1)/d}\le2d\abs{\partial A}$, so $\abs A\le(2d^2\ln\ell)^2$. For large $\ell$ the set $\cX$ has more than $(2d^2\ln\ell)^2$ elements, because the diameter of $X$ is at least $(\ln\ell)^3$. So $\cX$ is not contained in a component of $W\setminus\Gamma$, and since it is connected, there is $z\in\cX\cap\Gamma$. Let $x\in X\cap b_z$. The diameter of $X$ is larger than $3L$, so $x$ is joined in $X\cap b_z^+$ with a site at distance at least $\frac L{10}$. By (g1) $x\in K_z\subset\cK(w)$, and $X\subset\cK(w)$, because $X$ is connected.
+
+(2) Let $A$ be the union of $\cX$ and of the bounded components of $\Z^d\setminus\cX$. Then $A$ and $\Z^d\setminus A$ are connected. The set $A$ is contained in the smallest box that contains $\cX$, so $A\subset W$. By Lemma~\ref{l:sep}(1) the set $\partial A$ of the elements of $A$ with a neighbour outside of $A$ is $*$-connected, and $\partial A\subset\cX$. By \eqref{e:iso1} $\abs{\partial A}\ge\abs A^{(d-1)/d}\ge(\abs X/L^d)^{(d-1)/d}$. Since $3\frac{d-1}d\ge2$, this is at least $d\ln\ell$ for large $\ell$. By \eqref{e:P} at least half of the blocks in $\partial A$ are good.
+
+Let $z\in\partial A$ be good, and let $x\in X\cap b_z$. Since $\abs X>(3L)^d$ for large $\ell$, the connected set $X$ is not contained in $b_z^+$. So $x$ is joined in $X\cap b_z^+$ with a site at distance at least $L$, and $x\in K_z$ by (g1). Let $z'$ be a neighbour of $z$ outside of $A$. Then $b_{z'}\cap X=\emptyset$. By (g2) $K_z$ contains a site of $b_{z'}$. So the connected set $K_z$ contains two neighbours $x_1\in X$ and $x_2\notin X$. Both are open, and $x_2$ belongs to $b_z^+$. A site belongs to $b_z^+$ for only $3^d$ blocks $z$. So there are at least $\abs{\partial A}/(2\cdot3^d)$ sites $x_2$ of this kind, and we can take $\alpha=L^{1-d}/(2\cdot3^d)$.
+\end{proof}
+
+\subsection{Plates and crossings}\label{ss:plates}
+For every unit vector $\nu\in\R^d$ we fix a $(d-1)$-dimensional cube $A_\nu$ with side $1$ and centre $0$ in the hyperplane orthogonal to $\nu$. For $\nu=e_1$ its sides are parallel to the axes. Let $z_0\in\Z^d$. For $x\in\R^d$ we call
+\[
+\tau(x)=(x-z_0)\cdot\nu\qquad\text{and}\qquad\pi(x)=x-z_0-\tau(x)\nu
+\]
+the \emph{level} and the \emph{projection} of $x$. For $a>0$ and real numbers $t<t'$ let
+\[
+P=P(\nu,z_0,a;t,t')=\{x\in\Z^d:t\le\tau(x)\le t',\ \pi(x)\in aA_\nu\}.
+\]
+Such a set is called a \emph{plate}, and $a$ is its width. A step changes the level by at most $1$, and the projection by a vector of Euclidean norm at most $1$. A \emph{layer} is a set $\{x\in P:t_1\le\tau(x)<t_1+1\}$. A path in $P$ from a site of a level smaller than $t_1+1$ to a site of a level of at least $t_1$ contains a site of the layer, if $t_1$ lies between $t$ and $t'-1$. A \emph{crossing} of $P$ is an open path in $P$ whose first site has a level smaller than $t+1$ and whose last site has a level larger than $t'-1$. Let $F(P)$ be the largest number of disjoint crossings of $P$. By Menger's theorem $F(P)$ is the smallest number of sites in a set $\Sigma\subset P$ of open sites that meets all crossings of $P$. If the state of one site is changed, then $F(P)$ changes by at most $1$. For cubes with sides parallel to the axes a statement like the following lemma is \cite[Section~5(d)]{GM}; we need it for plates in every direction.
+
+\begin{lemma}[flow]\label{l:flow}
+There is $c_1\in(0,1)$, depending only on $p$ and $d$, with the following property. Let $0<\delta_1\le\frac1{100d}$. As $a\to\infty$, the probability that $F(P)\ge c_1a^{d-1}$ tends to $1$, uniformly for all plates $P=P(\nu,z_0,a;t,t')$ with $\abs t,\abs{t'}\le3\delta_1a$ and $t'-t\ge2$.
+\end{lemma}
+
+\begin{proof}
+Let $L=L_1$. By symmetry we may assume that $\nu_1=\max_i\abs{\nu_i}$, so $\nu_1\ge d^{-1/2}$. Let $t_-=t-10\sqrt dL$ and $t_+=t'+10\sqrt dL$.
+
+\emph{Lines in the direction $e_1$.} For $y\in\R^{d-1}$ let $q(y)$ be the point with level $0$ on the line $\R\times\{y\}$. If $y,\tilde y\in\R^{d-1}$, then the vector $q(y)-q(\tilde y)=(s,y-\tilde y)$ is orthogonal to $\nu$, and it follows that $\abs{q(y)-q(\tilde y)}_2\le\nu_1^{-1}\abs{y-\tilde y}_2\le\sqrt d\,\abs{y-\tilde y}_2$. Let $y_0$ be the point with $q(y_0)=z_0$. If $\abs{y-y_0}\le\frac a{4d}$, then $\abs{\pi(q(y))}_2=\abs{q(y)-z_0}_2\le\frac a4$. If we move on the line from $q(y)$ to a point $x$ with a level between $t_-$ and $t_+$, then we move by at most $\sqrt d\max\{\abs{t_-},\abs{t_+}\}$, so $\abs{\pi(x)}_2\le\frac a4+3\sqrt d\,\delta_1a+10dL<\frac a2$ if $a$ is large. Hence $\pi(x)\in aA_\nu$. So for large $a$ there is a cube $J\subset\Z^{d-1}$ with at least $(\frac a{4dL})^{d-1}$ elements such that all sites of $b_z^+$ with levels between $t_-$ and $t_+$ have a projection in $aA_\nu$, for all blocks $z$ with $(z_2,\dots,z_d)\in J$.
+
+\emph{Separation.} Let $Y$ be the box of all blocks $z$ with $(z_2,\dots,z_d)\in J$ and $\abs{z_1}\le T'$, where $T'$ is very large. Let $\cV$ be the set of the $z\in Y$ for which all levels on $b_z^+$ lie between $t_-$ and $t_+$, and let $Y_-$ and $Y_+$ be the sets of the $z\in Y$ for which $b_z^+$ contains a site with a level smaller than $t_-$, respectively larger than $t_+$. The levels on $b_z^+$ differ by at most $3\sqrt dL$. So $Y$ is the disjoint union of $\cV$, $Y_-$ and $Y_+$. If $z_1$ grows by $1$, then all levels on $b_z^+$ grow by $\nu_1L>0$. So $Y_-$ is connected: from each of its elements we can go in the direction $-e_1$ to the side $\{z_1=-T'\}$ of $Y$, which is contained in $Y_-$. In the same way $Y_+$ is connected. Let $\Sigma$ be a set of $F(P)$ open sites that meets all crossings of $P$, and let $S$ be the set of the $z\in\cV$ that are bad or for which $b_z^+\cap\Sigma\ne\emptyset$.
+
+\emph{$Y_-$ and $Y_+$ belong to different components of $Y\setminus S$.} Otherwise there is a path $z^0,z^1,\dots,z^{q+1}$ of blocks with $z^0\in Y_-$, $z^{q+1}\in Y_+$ and $z^1,\dots,z^q\in\cV\setminus S$. The levels on $b_{z^0}^+\cup b_{z^1}^+$ differ by at most $4\sqrt dL$. So all levels on $b_{z^1}^+$ are smaller than $t$, and in the same way all levels on $b_{z^q}^+$ are larger than $t'$. By Lemma~\ref{l:neighbours} the union of the sets $K_{z^1},\dots,K_{z^q}$ is connected, and it does not meet $\Sigma$. So it contains an open path from a site with a level smaller than $t$ to a site with a level larger than $t'$. All projections on this path belong to $aA_\nu$. Consider the first site on the path with a level larger than $t'$ and the last site before it with a level smaller than $t$. The part of the path strictly between them is a crossing of $P$ that does not meet $\Sigma$, a contradiction.
+
+\emph{Conclusion.} By Lemma~\ref{l:sep}(2) there is a $*$-connected set $S'\subset S$ that separates $Y_-$ from $Y_+$ in $Y$. It meets each of the $\abs J$ lines of blocks in the direction $e_1$. So $\abs{S'}\ge\abs J\ge(\frac a{4dL})^{d-1}$. The blocks in $\cV$ belong to a set of at most $C_da^d$ blocks that is determined by $P$. By \eqref{e:peierls} and \eqref{e:L1} the probability that one of these blocks belongs to a $*$-connected set of $j\ge\abs J$ blocks of which at least half are bad is at most $C_da^d\sum_{j\ge\abs J}e^{-2j}$, and this tends to $0$. Otherwise at least half of the blocks in $S'$ satisfy $b_z^+\cap\Sigma\ne\emptyset$. Every site belongs to only $3^d$ of the sets $b_z^+$. So $F(P)=\abs\Sigma\ge\abs J/(2\cdot3^d)$.
+\end{proof}
+
+\begin{lemma}[translation]\label{l:translate}
+Let $\delta_1>0$ be fixed. As $a\to\infty$, the probability that $\abs{F(P)-F(P+\zeta)}\ge\delta_1a^{d-1}$ tends to $0$, uniformly for all plates $P$ of width $a$ with $\abs t,\abs{t'}\le3\delta_1a$ and for all $\zeta\in\Z^d$.
+\end{lemma}
+
+\begin{proof}
+Since $\zeta\in\Z^d$, the random variables $F(P)$ and $F(P+\zeta)$ have the same distribution. By the inequality of Efron and Stein \cite{ES} the variance of $F(P)$ is at most the number of the sites in $P$, so at most $Ca^d$. Since $d\ge3$, this is $o(a^{2(d-1)})$, and the lemma follows from Chebyshev's inequality.
+\end{proof}
+
+\section{The two phases}\label{s:phases}
+
+\subsection{The reservoir and its pieces}\label{ss:reservoir}
+In this section and in Section~\ref{s:flat} we fix the following situation; we shall derive a contradiction from it in Section~\ref{s:typical}.
+\begin{equation}\label{e:setting}
+\parbox{.86\textwidth}{\emph{$Q\supset\bb$ are as in \eqref{e:onebox}; $s$ is a path without ends in $Q$ that is open in $Q$ and whose strands in $Q$ are the unique longest open filling $r$ of $L_Q(s)$; there is a pattern at $\xi$ with $\cQ_\xi\subset\bb$; and no site of $s$ has a Euclidean distance of less than $k_d$ from a site of $\cS_\xi$.}}
+\end{equation}
+So $\cS_\xi$ is a set of open sites that are not in $V(r)$, and as a graph it is $2$-connected. It contains a cube $J_1$ with an even number of sites on each side. We put $\Lambda=\frac12\abs{J_1}$ and assume that $R$ is so large that
+\begin{equation}\label{e:Lambda}
+\Lambda\ge4\abs{B_{10\ell}} .
+\end{equation}
+
+Let $E$ be the set of the open sites of $\bb$ that do not belong to $V(r)$, and let $G_*$ be the open cluster in $\bb$ that contains $\cS_\xi$. Let $\cB$ be the maximal $2$-connected subgraph of $E$ that contains $\cS_\xi$. It exists, because the union of two $2$-connected graphs with at least two common vertices is $2$-connected. The components of $E\setminus\cB$ that contain a neighbour of a site of $\cB$ are called \emph{pieces}. Exactly one site of $\cB$ has a neighbour in a given piece $D$, and we denote it by $u(D)$. Indeed, if two sites of $\cB$ had neighbours in $D$, then $\cB$ together with a path through $D$ between these two sites would be a larger $2$-connected graph. A piece is \emph{live} if one of its sites has a neighbour in $V(r)$, and otherwise it is \emph{dead}. Let
+\[
+\cB'=\cB\cup\bigcup_{D\text{ dead}}D,\qquad\cH=G_*\setminus\cB' .
+\]
+So $\cB'\subset G_*\cap E$, and all sites of $V(r)\cap G_*$ and all live pieces are contained in $\cH$. We call $\cB'$ and $\cH$ the two \emph{phases}.
+
+\begin{lemma}[contacts]\label{l:contact}
+\begin{enumerate}
+\item An open site of $\bb$ that does not belong to a piece $D$ and has a neighbour in $D$ is equal to $u(D)$ or belongs to $V(r)$.
+\item If $x\in\cH$ and $x'\in\cB'$ are neighbours, then $x'\in\cB$, and $x$ belongs to $V(r)$ or to a live piece $D$ with $u(D)=x'$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) If the site does not belong to $V(r)$, then it belongs to $E$. Since it has a neighbour in the component $D$ of $E\setminus\cB$ and does not belong to $D$, it belongs to $\cB$. So it is $u(D)$.
+
+(2) If $x'$ belongs to a dead piece $D$, then by (1) and since $D$ is dead, all open neighbours of $x'$ in $\bb$ belong to $D\cup\{u(D)\}\subset\cB'$, but $x\in\cH$. So $x'\in\cB$. If $x\notin V(r)$, then $x\in E\setminus\cB$ has the neighbour $x'\in\cB$. So $x$ belongs to a piece $D$ with $u(D)=x'$, and $D$ is live because $x\notin\cB'$.
+\end{proof}
+
+A pair $(u,y)$ with $u\in\cB$ and $y\in V(r)$ is called a \emph{landing} if $y$ is a neighbour of $u$ or of a site of a live piece $D$ with $u(D)=u$.
+
+\subsection{Half-strands}
+The next lemma is the place where it is used that the strands of $s$ are a \emph{longest} filling.
+
+\begin{lemma}[half-strands]\label{l:half}
+Let $(u_i,y_i)$, $1\le i\le N$, be landings with different $u_i$ and different $y_i$. Let $\sigma_i^+$ and $\sigma_i^-$ be the sets of the next $\lfloor\frac12\Lambda\rfloor$ sites after $y_i$ and before $y_i$ on the strand of $y_i$, or of all sites up to the end of the strand, if there are fewer. Then the $2N$ sets $\sigma_i^\pm$ are disjoint and contain none of the sites $y_j$. Let $\cC\subset\bb$ be a set with $\abs\cC\le\frac14\Lambda$ that contains no site of $\inb Q$. If $y_i\in\cC$, then $\sigma_i^+$ and $\sigma_i^-$ both contain a site outside of $\cC$.
+\end{lemma}
+
+\begin{proof}
+Let $y_i$ and $y_j$ with $i\ne j$ belong to the same strand. For each of the two landings we choose a connection: the edge $\{u_i,y_i\}$, or a path from $u_i$ through a live piece $D$ with $u(D)=u_i$ to $y_i$. The two connections are disjoint, because different sites $u_i\ne u_j$ belong to different pieces. Since $\cB$ is $2$-connected, by Menger's theorem there are two disjoint paths in $\cB$ that join $u_i$ and $u_j$ with two different sites of $J_1$ and that have no other sites in $J_1$; each of these paths can consist of one site. The cube $J_1$ has a closed path through all its sites, because its side is even. The two sites divide this closed path into two arcs, and the longer one has more than $\frac12\abs{J_1}=\Lambda$ sites. Together we get an open path in $Q$ from $y_i$ to $y_j$ with more than $\Lambda$ sites between its ends, and all these sites belong to $E\subset\bb$. (The sites $y_i$ and $y_j$ themselves can lie outside of $\bb$.) If there were at most $\Lambda$ sites between $y_i$ and $y_j$ on their strand, then we could replace this part of the strand by the new path and would get an open filling of $L_Q(s)$ that is larger than $r$. This is impossible. So there are more than $\Lambda$ sites between $y_i$ and $y_j$, and this proves the first statement.
+
+Let $y_i\in\cC$. If $\sigma_i^+$ has $\lfloor\frac12\Lambda\rfloor>\frac14\Lambda$ sites, then it is not contained in $\cC$. Otherwise $\sigma_i^+$ contains all sites after $y_i$ on the strand. The last site of the strand belongs to $\inb Q$. So it is different from $y_i$, belongs to $\sigma_i^+$ and does not belong to $\cC$. The same argument applies to $\sigma_i^-$.
+\end{proof}
+
+\subsection{The size of the interface and the density near the path}
+
+\begin{lemma}\label{l:perimeter}
+Let $v\in\Z^d$ and let $\varrho\ge1$ be an integer such that $B(v,\varrho+1)\subset\bb\setminus\inb Q$ and $\abs{B(v,\varrho+1)}\le\frac14\Lambda$.
+\begin{enumerate}
+\item There are at most $C_d\varrho^{d-1}$ pairs of neighbours $(x,x')$ with $x\in\cH\cap B(v,\varrho)$ and $x'\in\cB'$.
+\item Let $w$ be a well connected $\ell$-box with $B(v,\varrho+1)\subset w^-$, let $v\in V(r)\cap G_*$, and let $\varrho\ge2(\ln\ell)^3$. If $\ell$ is large, then $\abs{\cH\cap B(v,\varrho)}\ge c_2\varrho^d$, where $c_2>0$ depends only on $p$ and $d$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $1\le\varrho'\le\varrho$ be an integer, and let $X$ be a subset of $\cH\cap B(v,\varrho')$. Let $\cT$ be the set of the sites of $\cB'$ with a neighbour in $X$. By Lemma~\ref{l:contact}(2) $\cT\subset\cB$. For each $u\in\cT$ we choose a neighbour $h_u\in X$ and a path $\lambda_u$ as follows. If $h_u\in V(r)$, let $y_u=h_u$ and $\lambda_u=(h_u)$. Otherwise $h_u$ belongs to a live piece $D$ with $u(D)=u$. Then let $\lambda_u$ be a path from $h_u$ in $D$ to a site with a neighbour $y_u\in V(r)$, continued by $y_u$. All sites of $\lambda_u$ in $\bb$ belong to $\cH$; only $y_u$ can lie outside of $\bb$, and then $\lambda_u$ meets $\partial B(v,\varrho'+1)$ before $y_u$. Except for the last sites $y_u$, the paths $\lambda_u$ for different $u$ lie in different pieces. A site $y\in V(r)$ is equal to $y_u$ for at most $2d$ sites $u\in\cT$, because for different $u$ the site before $y_u$ on the path $u,\lambda_u$ is different.
+
+We divide $\cT$ into two parts. If $\lambda_u$ meets $\partial B(v,\varrho'+1)$, let $w_u$ be the first site of $\lambda_u$ in this set. A site is equal to $w_u$ for at most $2d$ of these $u$. If $\lambda_u\subset B(v,\varrho')$, then $(u,y_u)$ is a landing with $y_u\in B(v,\varrho')$. Among the $u$ of this second kind we choose at least the $2d$-th part such that the sites $y_u$ are different. By Lemma~\ref{l:half} with $\cC=B(v,\varrho')$ both half-strands that start at these $y_u$ leave $B(v,\varrho')$, and all these half-strands are disjoint. Their first sites outside of $B(v,\varrho')$ belong to $\partial B(v,\varrho'+1)$ and to $V(r)\cap G_*\subset\cH$. Let $\varDelta$ be the number of the sites in $\cH\cap\partial B(v,\varrho'+1)$ that are joined with $X$ in $\cH\cap B(v,\varrho'+1)$. All sites $w_u$ and all first sites of the half-strands outside of $B(v,\varrho')$ are of this kind. So there are at most $2d\varDelta$ sites $u$ of the first kind and at most $2d\cdot\frac12\varDelta$ of the second kind, and
+\begin{equation}\label{e:three}
+\abs\cT\le3d\varDelta .
+\end{equation}
+
+(1) We take $\varrho'=\varrho$ and $X=\cH\cap B(v,\varrho)$. By \eqref{e:three} $\abs\cT\le3d\abs{\partial B(v,\varrho+1)}\le C_d\varrho^{d-1}$, and every site has $2d$ neighbours.
+
+(2) For $1\le\varrho'\le\varrho+1$ let $X_{\varrho'}$ be the component of $\cH\cap B(v,\varrho')$ that contains $v$. Let $\varrho'\le\varrho$ and $\varDelta=\abs{X_{\varrho'+1}}-\abs{X_{\varrho'}}$. The sites of $\cH\cap\partial B(v,\varrho'+1)$ that are joined with $X_{\varrho'}$ in $\cH\cap B(v,\varrho'+1)$ belong to $X_{\varrho'+1}\setminus X_{\varrho'}$, so \eqref{e:three} is true for $X=X_{\varrho'}$ also with this number $\varDelta$. An open site outside of $X_{\varrho'}$ with a neighbour in $X_{\varrho'}$ belongs to $G_*=\cB'\cup\cH$. If it belongs to $\cH$, then it does not lie in $B(v,\varrho')$, so it belongs to $X_{\varrho'+1}\setminus X_{\varrho'}$, and there are at most $\varDelta$ such sites. By \eqref{e:three} for $X=X_{\varrho'}$ there are at most $3d\varDelta$ such sites in $\cB'$. So at most $(3d+1)\varDelta$ open sites outside of $X_{\varrho'}$ have a neighbour in $X_{\varrho'}$.
+
+The strand that contains $v$ starts and ends in $\inb Q$, so it leaves $B(v,\varrho')$, and $\abs{X_{\varrho'}}\ge\varrho'$. Let $\varrho'\ge(\ln\ell)^3$. Then Lemma~\ref{l:well}(2) gives
+\[
+\alpha\abs{X_{\varrho'}}^{(d-1)/d}\le(3d+1)\varDelta .
+\]
+Let $\varkappa=\alpha\ln2/(d(3d+1))$. For $0\le\eta\le1$ we have $(1+\eta)^{1/d}\ge1+\frac{\ln2}d\eta$. We use this with $\eta=\frac\alpha{3d+1}\abs{X_{\varrho'}}^{-1/d}\le\varDelta/\abs{X_{\varrho'}}$ and get
+\[
+\abs{X_{\varrho'+1}}^{1/d}\ge\abs{X_{\varrho'}}^{1/d}(1+\eta)^{1/d}\ge\abs{X_{\varrho'}}^{1/d}+\varkappa .
+\]
+Hence $\abs{X_\varrho}^{1/d}\ge\varkappa(\varrho-(\ln\ell)^3-1)\ge\frac\varkappa3\varrho$ for large $\ell$, and we can take $c_2=(\varkappa/3)^d$.
+\end{proof}
+
+\section{There is no flat interface}\label{s:flat}
+We continue to work in the situation \eqref{e:setting}. Let $c_1$ be the constant of Lemma~\ref{l:flow}. We consider plates with a normal $\nu$ and a width $a$, and we use the notation of Section~\ref{ss:plates}. For a plate $P$ let $S(P)$ be the set of the sites of $P$ with a neighbour whose projection does not belong to $aA_\nu$.
+
+\begin{lemma}[no flat interface]\label{l:flat}
+There is a number $C_0\ge1$, depending only on $d$, such that for $0<\delta_1\le c_1/(4C_0)$, $\delta_1\le\frac1{100d}$, and every $\eta_1>0$ the following is true if $\ell$ is large, depending on $\delta_1$, $\eta_1$, $p$ and $d$. Let $w$ be a well connected $\ell$-box with $\cK(w)\subset G_*$, and suppose that all sites with distance at most $\ell$ from $w$ belong to $\bb\setminus\inb Q$. Let $a\ge\eta_1\ell$, $h=\delta_1a$, and let $P=P(\nu,z_0,a;-h,2h)$ and $P+\zeta$ be plates in $w^-$, where $\zeta\in\Z^d$ and $\abs{\zeta-(3h+3\sqrt d)\nu}_2\le\sqrt d$. Suppose that
+\begin{equation}\label{e:flows}
+F(P)\ge c_1a^{d-1}\qquad\text{and}\qquad\abs{F(P)-F(P+\zeta)}\le\delta_1a^{d-1}.
+\end{equation}
+Then it is impossible that
+\begin{equation}\label{e:flatness}
+\begin{aligned}
+\bigl|\cH\cap\{x\in P:-h\le\tau(x)\le-\tfrac h2\}\bigr|&\le\tfrac18\delta_1ha^{d-1}\quad\text{and}\\
+\bigl|\cB'\cap\{x\in P:0\le\tau(x)\le\tfrac h2\}\bigr|&\le\tfrac18\delta_1ha^{d-1}.
+\end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Suppose that \eqref{e:flatness} is true. Let $F=F(P)$ and $F'=F(P+\zeta)$. If $\ell$ is large, then $h$ is as large as we want.
+
+\emph{Step 1: two layers.} There are at least $\frac h4$ disjoint layers with levels between $-h$ and $-\frac h2$. So by \eqref{e:flatness} there is $t_0\in[-h,-\frac h2-1]$ such that the layer $\Lambda_0=\{x\in P:t_0\le\tau(x)<t_0+1\}$ contains at most $\frac12\delta_1a^{d-1}$ sites of $\cH$. In the same way there is $t_1\in[0,\frac h2-1]$ such that the layer $\Lambda_1=\{x\in P:t_1\le\tau(x)<t_1+1\}$ contains at most $\frac12\delta_1a^{d-1}$ sites of $\cB'$.
+
+\emph{Step 2: the crossings.} We take $F$ disjoint crossings of $P$. Their diameters are at least $(3h-2)/d$, so by Lemma~\ref{l:well}(1) they are contained in $\cK(w)\subset G_*=\cB'\cup\cH$. Each of them visits $\Lambda_0$ and later $\Lambda_1$. We drop
+\begin{itemize}
+\item[(e1)] the crossings with a site of $\cH$ in $\Lambda_0$, and
+\item[(e2)] the crossings with a site of $\cB'$ in $\Lambda_1$.
+\end{itemize}
+Since the crossings are disjoint, these are at most $\delta_1a^{d-1}$. Let $x_0,\dots,x_q$ be one of the other crossings. Let $x_j$ be its first site in $\Lambda_1$, and let $u=x_k$ be its last site in $\cB'$ before $x_j$. It exists, because the crossing visits $\Lambda_0$ before $x_j$, and its sites in $\Lambda_0$ belong to $\cB'$. The sites $x_{k+1},\dots,x_j$ belong to $\cH$. By Lemma~\ref{l:contact}(2) $u\in\cB$, and $x_{k+1}$ belongs to $V(r)$ or to a live piece $D$ with $u(D)=u$. In the second case the crossing can leave $D$ after $x_{k+1}$ only to a site of $V(r)$, by Lemma~\ref{l:contact}(1), because it does not visit $u$ again. So there are two kinds of crossings.
+\begin{itemize}
+\item[(I)] There is $k'>k$ such that $y=x_{k'}\in V(r)$ and $x_{k+1},\dots,x_{k'-1}\in D$. Then $(u,y)$ is a landing. The sites $x_{k+1},\dots,x_j$ and $x_{k+1},\dots,x_{k'}$ belong to $\cH$, so by (e1) they do not belong to $\Lambda_0$. The level of $x_j$ is larger than $t_0+1$. Since a path from a level of at least $t_0+1$ to a level smaller than $t_0+1$ visits $\Lambda_0$, all these sites have levels of at least $t_0+1$. In particular the level of $y$ lies between $t_0+1$ and $2h$.
+\item[(II)] All sites $x_{k+1},\dots,x_q$ belong to $D$. Then $D$ contains the path $x_j,\dots,x_q$ from a site with a level smaller than $\frac h2$ to a site with a level larger than $2h-1$.
+\end{itemize}
+
+\emph{Step 3: pieces that cross the plate.} We consider the crossings of the kind (II). For different crossings the sites $u$ are different, so the pieces $D$ are different and hence disjoint. We drop
+\begin{itemize}
+\item[(e3)] the crossings for which $D$ meets $S(P)$; there are at most $\abs{S(P)}\le C_dha^{d-2}=C_d\delta_1a^{d-1}$ of them;
+\item[(e4)] the crossings for which $D$ has more than $h/\delta_1$ sites in $P$; there are at most $\delta_1\abs P/h\le C_d\delta_1a^{d-1}$ of them.
+\end{itemize}
+For each of the other crossings there are $t_2\in[\frac h2+1,h]$ and $t_3\in[\frac{3h}2,2h-3]$ such that $D$ has at most $8/\delta_1$ sites in each of the layers $\{x\in P:t_2-1\le\tau(x)<t_2\}$ and $\{x\in P:t_3\le\tau(x)<t_3+1\}$, because there are at least $\frac h8$ disjoint layers of each of the two types. The path $x_j,\dots,x_q$ contains a part with levels in $[t_2,t_3)$ that goes from a level smaller than $t_2+1$ to a level of at least $t_3-1$. Let $X$ be the component of $D\cap\{x\in P:t_2\le\tau(x)<t_3\}$ that contains this part. So $\abs X\ge t_3-t_2-2\ge\frac h3\ge(\ln\ell)^3$. By Lemma~\ref{l:well}(2) at least $\alpha(\frac h3)^{(d-1)/d}$ open sites outside of $X$ have a neighbour in $X$. They lie in $P$, because $D$ does not meet $S(P)$ and their levels lie between $t_2-1\ge\frac h2$ and $t_3+1\le2h-2$. By Lemma~\ref{l:contact}(1) each of them is equal to $u$, or belongs to $V(r)$, or belongs to $D$. In the last case it lies in one of the two layers, because otherwise it would belong to $X$. Let $Y_D$ be the set of the sites of $V(r)$ with a neighbour in $X$. They lie in $P$ and have levels of at least $\frac h2$, and
+\[
+\abs{Y_D}\ge m_0:=\alpha\Bigl(\frac h3\Bigr)^{(d-1)/d}-\frac{16}{\delta_1}-1 .
+\]
+If $\ell$ is large, then $m_0\ge16d$. For every $y\in Y_D$ the pair $(u,y)$ is a landing.
+
+\emph{Step 4: different landing sites.} Let $Y$ be the set of the sites $y$ that belong to the crossings of the kind (I). They are different for different crossings, so $\abs Y\le F$. A site of $V(r)$ belongs to at most $2d$ of the sets $Y_D$, because it has $2d$ neighbours and the pieces are disjoint. We drop
+\begin{itemize}
+\item[(e5)] the crossings of the kind (II) with $\abs{Y_D\cap Y}\ge\frac12m_0$; there are at most $2dF/(\frac12m_0)=4dF/m_0$ of them.
+\end{itemize}
+For the other crossings of the kind (II) the set $Y_D\setminus Y$ has at least $\frac12m_0\ge2d$ elements, and each site belongs to at most $2d$ of these sets. By Hall's theorem we can choose different sites $y\in Y_D\setminus Y$, one for each of these crossings. Together with the crossings of the kind (I) we get landings $(u_i,y_i)$, $1\le i\le N$, with different $u_i$ and different $y_i\in P$, whose levels lie between $t_0+1$ and $2h$, and
+\begin{equation}\label{e:lowerN}
+N\ge F-C_d\delta_1a^{d-1}-\frac{4d}{m_0}F .
+\end{equation}
+
+\emph{Step 5: a region that the half-strands have to leave.} Let $a^-=a-4\sqrt d$, and let
+\[
+\cC=\{x\in\Z^d:-h\le\tau(x)\le6h,\ \pi(x)\in a^-A_\nu\};
+\]
+see Figure~\ref{f:plate}. Since $P\subset w$, we have $a\le2\ell$ and $h\le\frac\ell{50d}$. So all sites of $\cC$ have distance at most $\ell$ from $w$. Hence $\cC\subset\bb\setminus\inb Q$, and $\abs\cC\le\abs{B_{10\ell}}\le\frac14\Lambda$. Let $S(\cC)$ be the set of the sites of $\cC$ with a neighbour whose projection does not belong to $a^-A_\nu$. We have $\abs{S(\cC)}\le C_d\delta_1a^{d-1}$. We drop
+\begin{itemize}
+\item[(e6)] the landings with $y_i\notin\cC\setminus S(\cC)$; there are at most $C_d\delta_1a^{d-1}$ of them.
+\end{itemize}
+Let $\Sigma$ be a set of $F'$ open sites in $P+\zeta$ that meets all crossings of $P+\zeta$. The levels (with respect to $z_0$) on $P+\zeta$ lie between $t_4=\zeta\cdot\nu-h$ and $t_5=\zeta\cdot\nu+2h$, and $2h+2\sqrt d\le t_4<t_5\le5h+4\sqrt d\le6h$. The projection of $\zeta$ has a Euclidean norm of at most $\sqrt d$. So every site of $\cC$ with a level between $t_4$ and $t_5$ belongs to $P+\zeta$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.85]
+\fill[gray!22] (0,-1) rectangle (10,-.15);
+\draw (0,-1) rectangle (10,2);
+\draw (0,3.2) rectangle (10,5.2);
+\draw[densely dashed] (.45,-1) rectangle (9.55,6);
+\node[left] at (0,-1) {$-h$}; \node[left] at (0,2) {$2h$}; \node[left] at (0,6) {$6h$};
+\node[right] at (10,.5) {$P$}; \node[right] at (10,4.2) {$P+\zeta$}; \node[right] at (9.6,5.75) {$\cC$};
+\node at (1.1,-.6) {$\cB'$}; \node at (1.1,1.5) {$\cH$};
+\foreach \x/\y in {3/.9,5.2/1.3,7.6/.6}{
+\draw[thick,densely dotted] (\x-.35,-1)--(\x-.2,-.2)--(\x,\y);
+\fill (\x-.2,-.2) circle (.05);
+\fill (\x,\y) circle (.08);}
+\draw[very thick] (2.3,6.3)--(2.4,4.5)--(2.2,3)--(2.6,1.6)--(3,.9)--(3.5,1.7)--(3.4,3)--(3.6,4.8)--(3.5,6.3);
+\draw[very thick] (4.7,6.3)--(4.6,4.4)--(4.8,2.4)--(5.2,1.3)--(5.7,2.2)--(5.6,4)--(5.8,6.3);
+\draw[very thick] (7,6.3)--(7.1,4)--(6.9,2)--(7.6,.6)--(8.2,1.8)--(8.1,3.6)--(8.3,6.3);
+\node[below right] at (3,.95) {$y_1$}; \node[below right] at (5.2,1.35) {$y_2$}; \node[below right] at (7.6,.65) {$y_3$};
+\end{tikzpicture}
+\caption{Crossings of the plate $P$ (dotted) lead from $\cB'$ to landing sites $y_i$ on the path $s$. From each $y_i$ two disjoint half-strands (thick) have to leave $\cC$, and most of them cross the plate $P+\zeta$.}\label{f:plate}
+\end{figure}
+
+\emph{Step 6: the count.} Let $\sigma$ be one of the $2N$ half-strands that belong to the remaining landings, and let it start next to $y_i$. By Lemma~\ref{l:half} it contains a site outside of $\cC$. Let $x'$ be the first one, and let $x$ be the site before $x'$; so $x\in\sigma$ or $x=y_i$. There are three possibilities.
+\begin{itemize}
+\item The projection of $x'$ does not belong to $a^-A_\nu$. Then $x\in S(\cC)$. So $x\ne y_i$, and $\sigma$ contains a site of $S(\cC)$.
+\item The level of $x'$ is smaller than $-h$. Since the level of $y_i$ is at least $t_0+1$, the half-strand has visited $\Lambda_0$ before $x'$, in a site of $V(r)$. This site is joined with $y_i\in G_*$, so it belongs to $V(r)\cap G_*\subset\cH$. Hence $\sigma$ contains a site of $\cH\cap\Lambda_0$.
+\item The level of $x'$ is larger than $6h$. Since the level of $y_i$ is smaller than $t_4$, the part of $\sigma$ before $x'$ contains a crossing of $P+\zeta$. So $\sigma$ contains a site of $\Sigma$.
+\end{itemize}
+The half-strands are disjoint. Therefore
+\begin{equation}\label{e:upperN}
+2N\le\abs{\cH\cap\Lambda_0}+\abs{S(\cC)}+F'\le F+C_d\delta_1a^{d-1}.
+\end{equation}
+Here $N$ is the number of the landings that remain after (e6), and \eqref{e:lowerN} is still true for it, with another constant $C_d$. From \eqref{e:lowerN} and \eqref{e:upperN} we get $F\le C_0\delta_1a^{d-1}+\frac{8d}{m_0}F$ with a number $C_0$ that depends only on $d$. Since $m_0\ge16d$, it follows that $F\le2C_0\delta_1a^{d-1}\le\frac12c_1a^{d-1}$. This contradicts \eqref{e:flows}.
+\end{proof}
+
+The interface could also be the face of the pattern itself. The next lemma excludes this. Let $\ell$ be given and let $v_0=\xi+(R+1)e_1$. The $\ell$-box $w_0=v_0+\{0,\dots,\ell-1\}^d$ lies outside of $\cQ_\xi$, and one of its sides is next to the face $\{x\in\cQ_\xi:x_1=\xi_1+R\}$. For $\delta_1>0$ let
+\begin{equation}\label{e:special}
+a_0=\Bigl\lfloor\frac\ell{8d}\Bigr\rfloor,\qquad h_0=\lfloor\delta_1a_0\rfloor,\qquad P_0=\Bigl\{x\in\Z^d:0\le(x-v_0)_1\le2h_0-1,\ \Bigl|(x-v_0)_i-\Bigl\lfloor\frac\ell2\Bigr\rfloor\Bigr|\le\frac{a_0}2\text{ for }i\ge2\Bigr\}.
+\end{equation}
+
+\begin{lemma}[the face of the pattern]\label{l:face}
+Let $0<\delta_1\le c_1/(4C_0)$ and $\delta_1\le\frac1{100d}$, where $C_0$ is chosen large enough, depending only on $d$. If $\ell$ is large, depending on $\delta_1$, $p$ and $d$, the following is true. Suppose that $w_0$ is well connected, that all sites with distance at most $\ell$ from $w_0$ belong to $\bb\setminus\inb Q$, and that
+\[
+F(P_0)\ge c_1a_0^{d-1}\qquad\text{and}\qquad\abs{F(P_0)-F(P_0+2h_0e_1)}\le\delta_1a_0^{d-1}.
+\]
+Then $\abs{\cB'\cap P_0}>\frac18\delta_1h_0a_0^{d-1}$.
+\end{lemma}
+
+\begin{proof}
+The set $P_0$ is the plate $P(e_1,z_0,a_0;1,2h_0)$ with $z_0=v_0-e_1+\lfloor\frac\ell2\rfloor(e_2+\dots+e_d)$. So the level is $\tau(x)=x_1-\xi_1-R$, and the last layer of $\cQ_\xi$ has the level $0$. Then the levels on $P_0$ are $1,\dots,2h_0$, and those on $P_0+2h_0e_1$ are $2h_0+1,\dots,4h_0$. Let $A$ be the set of the possible projections $(x_2,\dots,x_d)$ of the sites of $P_0$. All sites $x$ with $(x_2,\dots,x_d)\in A$ and with a level between $-D_1$ and $0$ belong to $\cQ_\xi$ and are open, and those with the level $-D_1$ belong to $\cS_\xi\subset\cB$, because $R$ is much larger than $\ell$.
+
+Suppose that $\abs{\cB'\cap P_0}\le\frac18\delta_1h_0a_0^{d-1}$. We argue as in the proof of Lemma~\ref{l:flat}. The role of the layer $\Lambda_0$ is now played by the set $\{x:\tau(x)=-D_1,\ (x_2,\dots,x_d)\in A\}$. It is contained in $\cS_\xi$, so it contains no site of $\cH$ and no site of $V(r)$. Let $F=F(P_0)$ and $F'=F(P_0+2h_0e_1)$. We assume that $\ell$ is large; so $h_0$ is as large as we want.
+
+\emph{Step 1: the paths.} There is an integer $t_1$ with $2\le t_1\le\frac{h_0}2$ such that the layer $\Lambda_1=\{x\in P_0:\tau(x)=t_1\}$ contains at most $\frac12\delta_1a_0^{d-1}$ sites of $\cB'$. We take $F$ disjoint crossings of $P_0$. From each of them we keep only the part that begins with its last site of level $1$, and in front of it we put the vertical segment that consists of the sites with the levels $-D_1,\dots,0$ and the same projection as this site. We get $F$ disjoint open paths, which begin in $\cS_\xi$. So they are contained in $G_*$. We drop the at most $\frac12\delta_1a_0^{d-1}$ paths with a site of $\cB'$ in $\Lambda_1$. Let $x_0,\dots,x_q$ be one of the other paths. Let $x_j$ be its first site in $\Lambda_1$, and let $u=x_k$ be its last site in $\cB'$ before $x_j$. It exists, because $x_0\in\cS_\xi\subset\cB$. The sites $x_{k+1},\dots,x_j$ belong to $\cH$. As before Lemma~\ref{l:contact} shows that $u\in\cB$ and that there are two kinds of paths.
+\begin{itemize}
+\item[(I)] There is $k'>k$ such that $y=x_{k'}\in V(r)$, and the sites $x_{k+1},\dots,x_{k'-1}$, if there are any, belong to a live piece $D$ with $u(D)=u$. Then $(u,y)$ is a landing. The level of $y$ lies between $-D_1+1$ and $2h_0$, because the sites of the path with the level $-D_1$ belong to $\cS_\xi$ and not to $V(r)$.
+\item[(II)] All sites $x_{k+1},\dots,x_q$ belong to a live piece $D$ with $u(D)=u$. Then $D$ contains the path $x_j,\dots,x_q$ in $P_0$ from the level $t_1\le\frac{h_0}2$ to the level $2h_0$.
+\end{itemize}
+In the case (I) the site $y$ can lie in the outer layers of $\cQ_\xi$, with a level between $-D_1+1$ and $0$.
+
+\emph{Step 2: the landings.} For different paths of the kind (II) the pieces $D$ are disjoint. As in Step~3 of the proof of Lemma~\ref{l:flat} we drop the at most $C_d\delta_1a_0^{d-1}$ paths for which $D$ meets $S(P_0)$ or has more than $h_0/\delta_1$ sites in $P_0$. For each of the other paths of the kind (II) we get numbers $t_2\in[\frac{h_0}2+1,h_0]$ and $t_3\in[\frac{3h_0}2,2h_0-3]$ such that $D$ has at most $8/\delta_1$ sites in each of the layers $\{t_2-1\le\tau<t_2\}$ and $\{t_3\le\tau<t_3+1\}$ of $P_0$, and a component $X$ of $D\cap\{x\in P_0:t_2\le\tau(x)<t_3\}$ with at least $\frac{h_0}3\ge(\ln\ell)^3$ sites. The levels on $X$ are larger than $\frac{h_0}2>4L_1$, and the other coordinates of the sites of $X$ are far from the boundary of $w_0$. So $X\subset w_0^-$, and we can apply Lemma~\ref{l:well}(2). As before it follows that the set $Y_D$ of the sites of $V(r)$ with a neighbour in $X$ is contained in $P_0$ and has at least
+\[
+m_0=\alpha\Bigl(\frac{h_0}3\Bigr)^{(d-1)/d}-\frac{16}{\delta_1}-1\ge16d
+\]
+elements. By Hall's theorem, as in Step~4 of the proof of Lemma~\ref{l:flat}, we get landings $(u_i,y_i)$, $1\le i\le N$, with different $u_i$ and different $y_i$, such that \eqref{e:lowerN} holds for $a=a_0$. The projections of the sites $y_i$ belong to $A$, and their levels lie between $-D_1+1$ and $2h_0$.
+
+\emph{Step 3: the count.} Let $\cC$ be the set of the sites with levels between $-D_1$ and $6h_0$ whose projections belong to the cube with the same centre as $A$ and with the side $a_0-4\sqrt d$. As before $\cC\subset\bb\setminus\inb Q$, $\abs\cC\le\frac14\Lambda$ and $\abs{S(\cC)}\le C_d\delta_1a_0^{d-1}$. We drop the at most $C_d\delta_1a_0^{d-1}$ landings with $y_i\notin\cC\setminus S(\cC)$. Let $\Sigma$ be a set of $F'$ open sites in $P_0+2h_0e_1$ that meets all crossings of $P_0+2h_0e_1$. Every site of $\cC$ with a level between $2h_0+1$ and $4h_0$ belongs to $P_0+2h_0e_1$. Let $\sigma$ be one of the $2N$ half-strands of the remaining landings, and let it start next to $y_i$. By Lemma~\ref{l:half} it contains a site outside of $\cC$. Let $x'$ be the first one, and let $x$ be the site before $x'$; so $x\in V(r)\cap\cC$.
+\begin{itemize}
+\item If the level of $x'$ is $-D_1-1$, then $x$ has the level $-D_1$ and belongs to $\cS_\xi$. This is impossible, because $\cS_\xi$ contains no site of $V(r)$.
+\item If the projection of $x'$ does not belong to the smaller cube, then $x\in S(\cC)$. So $x\ne y_i$, and $\sigma$ contains a site of $S(\cC)$.
+\item If the level of $x'$ is larger than $6h_0$, then the part of $\sigma$ before $x'$ contains a crossing of $P_0+2h_0e_1$, because the level of $y_i$ is at most $2h_0$. So $\sigma$ contains a site of $\Sigma$.
+\end{itemize}
+The half-strands are disjoint. So $2N\le\abs{S(\cC)}+F'\le F+C_d\delta_1a_0^{d-1}$. Together with \eqref{e:lowerN} this gives $F\le2C_0\delta_1a_0^{d-1}\le\frac12c_1a_0^{d-1}$ as in the proof of Lemma~\ref{l:flat}, if $C_0$ is large enough, depending only on $d$. This contradicts the hypothesis $F(P_0)\ge c_1a_0^{d-1}$.
+\end{proof}
+
+\section{Flat pieces of an interface}\label{s:compact}
+In this section we show that an interface with a bounded area is almost flat at some place, on a scale that is comparable with $\ell$. The proof is an argument by contradiction with a limit $\ell\to\infty$. That sets of finite perimeter describe the interfaces of large percolation clusters is known from the work on the Wulff crystal; see Cerf \cite{Ce}.
+
+\subsection{Dyadic cubes}
+Let $v\in\Z^d$ and $w=v+\{0,\dots,\ell-1\}^d$. For $i\ge0$ and $\mathbf m\in\Z^d$ we consider the cubes $q=2^{-i}(\mathbf m+[0,1)^d)$ and $q=2^{-i}(\mathbf m+[0,2)^d)$ in $\R^d$ with $q\subset[0,1)^d$. We call them \emph{dyadic cubes} and \emph{double cubes} of the generation $i$. For each of them let
+\[
+w[q]\subset v+(\ell q\cap\Z^d)
+\]
+be an $m$-box with $m=\lfloor2^{-i}\ell\rfloor$ for a dyadic cube and $m=\lfloor2\cdot2^{-i}\ell\rfloor$ for a double cube, chosen by a fixed rule. So $w[q]=w$ for $q=[0,1)^d$, and at most $C_d\ell^{d-1}$ sites of $v+\ell q$ do not belong to $w[q]$. Let $\abs q$ be the volume of $q$.
+
+For $i_0\ge1$ we say that $w$ is \emph{$i_0$-balanced} if the following is true for all dyadic cubes and all double cubes $q$ of the generations $i\le i_0$.
+\begin{enumerate}
+\item[(D1)] Every trace in $w[q]$ has at most $(\theta+2^{-i_0})\abs{w[q]}$ sites.
+\item[(D2)] There is an open cluster in $w[q]$ with at least $(\theta-2^{-i_0})\abs{w[q]}$ sites.
+\item[(D3)] For $\kappa=2^{-1},2^{-2},\dots,2^{-i_0}$: if a trace in $w[q]$ is the union of two disjoint sets $X$ and $Y$ with at least $\kappa\abs{w[q]}$ sites each, then there are at least $c(\kappa)\abs{w[q]}^{(d-1)/d}$ pairs of neighbours $(x,y)\in X\times Y$. Here $c(\kappa)$ is the constant of Lemma~\ref{l:phases}.
+\end{enumerate}
+This depends only on the sites in $w$. For fixed $i_0$ these are finitely many conditions, so by Lemmas~\ref{l:density} and~\ref{l:phases}
+\begin{equation}\label{e:balanced}
+\text{the probability that $w$ is $i_0$-balanced tends to $1$ as }\ell\to\infty .
+\end{equation}
+We say that a set $\cG\subset w$ is \emph{$i_0$-dense} in $w$ if for all these $q$ the set $\cG\cap w[q]$ is a trace in $w[q]$ and has at least $(\theta-2^{-i_0})\abs{w[q]}$ sites.
+
+\begin{lemma}[flat pieces]\label{l:compact}
+Let $\kappa_0,C_3,\delta_3>0$. There are $i_0$, $\ell_0$ and $\eta_0\in(0,\frac12]$ with the following property. Let $\ell\ge\ell_0$, let $w=v+\{0,\dots,\ell-1\}^d$ be $i_0$-balanced, and let $\cG$ be an $i_0$-dense set in $w$ that is the union of two disjoint sets $X$ and $Y$ with $\abs X\ge\kappa_0\ell^d$ and $\abs Y\ge\kappa_0\ell^d$, for which there are at most $C_3\ell^{d-1}$ pairs of neighbours $(x,y)\in X\times Y$. Then there are $\eta\in[\eta_0,\frac12]$, a unit vector $\nu\in\R^d$ and an open Euclidean ball $D\subset v+[0,\ell]^d$ with radius $\eta\ell$ and centre $m$ such that
+\begin{equation}\label{e:flatball}
+\bigl|\{x\in Y\cap D:(x-m)\cdot\nu<0\}\bigr|+\bigl|\{x\in X\cap D:(x-m)\cdot\nu>0\}\bigr|\le\delta_3(\eta\ell)^d .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Suppose that this is false. Then for every $j\ge2$ there is a counterexample for $i_0=j$, $\ell_0=j$ and $\eta_0=\frac1j$, with a scale $\ell_j\ge j$ and sets $X_j$, $Y_j$. By a translation we may assume that $v=0$. Let $U=(0,1)^d$. In this proof $q$ is a dyadic or double cube. For fixed $q$ and $j\to\infty$ we have $\abs{w[q]}=(1+o(1))\ell_j^d\abs q$. Let
+\[
+m_j(q)=\frac{\abs{X_j\cap w[q]}}{\theta\ell_j^d\abs q}.
+\]
+Since $w$ is $j$-balanced and $\cG_j=X_j\cup Y_j$ is $j$-dense,
+\begin{equation}\label{e:sum}
+\abs{X_j\cap w[q]}+\abs{Y_j\cap w[q]}=(\theta+o(1))\ell_j^d\abs q\qquad\text{as }j\to\infty .
+\end{equation}
+So the numbers $m_j(q)$ are bounded, and after the choice of a subsequence $m_j(q)\to m(q)\in[0,1]$ for all $q$. If a dyadic cube is divided into dyadic cubes $q'$ of the next generation, then $\abs qm(q)=\sum\abs{q'}m(q')$. So by the convergence theorem for martingales there is a measurable function $\varphi:U\to[0,1]$ such that $m(q)$ is the mean of $\varphi$ over $q$ for all dyadic cubes and hence for all double cubes $q$, and $m(q_i(x))\to\varphi(x)$ for almost every $x$, where $q_i(x)$ is the dyadic cube of the generation $i$ that contains $x$.
+
+\emph{The function $\varphi$ is equal to $0$ or $1$ almost everywhere.} Let $0<\kappa<\frac12$, and let $n_i$ be the number of the dyadic cubes $q$ of the generation $i$ with $\kappa<m(q)<1-\kappa$. By \eqref{e:sum} for each of these cubes both sets $X_j\cap w[q]$ and $Y_j\cap w[q]$ have at least $\frac12\kappa\theta\abs{w[q]}$ sites if $j$ is large. We choose $\kappa'\in\{2^{-1},2^{-2},\dots\}$ with $\kappa'\le\frac12\kappa\theta$. By (D3) there are at least $c(\kappa')\abs{w[q]}^{(d-1)/d}\ge c\,(2^{-i}\ell_j)^{d-1}$ pairs of neighbours in $(X_j\cap w[q])\times(Y_j\cap w[q])$, for large $j$, with $c>0$ independent of $i$ and $j$. The sets $w[q]$ for different dyadic cubes of the generation $i$ are disjoint. So $n_ic\,(2^{-i}\ell_j)^{d-1}\le C_3\ell_j^{d-1}$ and $n_i\le C2^{i(d-1)}$. The total volume of these cubes is at most $C2^{-i}$, and it tends to $0$ as $i\to\infty$. Since $m(q_i(x))\to\varphi(x)$ almost everywhere, the set $\{\kappa<\varphi<1-\kappa\}$ has measure $0$. This is true for every $\kappa$. So $\varphi=\one_{\cX}$ almost everywhere, for a measurable set $\cX\subset U$.
+
+\emph{The set $\cX$ has finite perimeter in $U$.} Let $\cX_i$ be the union of the dyadic cubes $q$ of the generation $i$ with $m(q)\ge\frac12$. Then $\one_{\cX_i}\to\one_\cX$ almost everywhere. Let $i\ge1$, and let $q$ and $q'$ be dyadic cubes of the generation $i$ with a common side such that $m(q)\ge\frac12>m(q')$. There is a double cube $q''$ of the generation $i$ that contains $q$ and $q'$. By \eqref{e:sum}, for large $j$ both sets $X_j$ and $Y_j$ have at least $c_d\theta\abs{w[q'']}$ sites in $w[q'']$. So by (D3) there are at least $c\,(2^{-i}\ell_j)^{d-1}$ pairs of neighbours of $X_j$ and $Y_j$ in $w[q'']$, with $c>0$ independent of $i$ and $j$. A pair of sites belongs to at most $2^d$ of the sets $w[q'']$, and $q''$ contains at most $C_d$ pairs $q,q'$. So there are at most $C2^{i(d-1)}$ pairs $q,q'$ of this kind, and the perimeter of $\cX_i$ in $U$ is at most $C2^{i(d-1)}2^{-i(d-1)}=C$ for all $i$. By the lower semicontinuity of the perimeter \cite[Proposition~3.38]{AFP}, $\cX$ has finite perimeter in $U$.
+
+\emph{A flat place.} The assumptions $\abs{X_j}\ge\kappa_0\ell_j^d$ and $\abs{Y_j}\ge\kappa_0\ell_j^d$ and \eqref{e:sum} for $q=[0,1)^d$ show that $\kappa_0/\theta\le\abs\cX\le1-\kappa_0/\theta$. So the perimeter of $\cX$ in $U$ is positive. By De~Giorgi's theorem \cite[Theorem~3.59]{AFP} there are a point $m_0\in U$ and a unit vector $\nu$ such that
+\[
+\bigl|\bigl(\cX\,\triangle\,\{x:(x-m_0)\cdot\nu<0\}\bigr)\cap D_\eta\bigr|=o(\eta^d)\qquad\text{as }\eta\to0,
+\]
+where $D_\eta$ is the open Euclidean ball with centre $m_0$ and radius $\eta$. We fix $\eta\in(0,\frac12]$ such that $D_\eta\subset U$ and such that the left side is at most $\frac14\delta_3\eta^d$. For every measurable set $V\subset U$ whose boundary has measure $0$ we have
+\[
+\ell_j^{-d}\abs{X_j\cap\ell_jV}\to\theta\abs{\cX\cap V}\qquad\text{and}\qquad\ell_j^{-d}\abs{Y_j\cap\ell_jV}\to\theta\abs{V\setminus\cX};
+\]
+this follows from \eqref{e:sum} and the definition of $m(q)$ if we approximate $V$ from inside and from outside by finite unions of dyadic cubes. We apply this to the two halves of $D_\eta$. It follows that for large $j$ the left side of \eqref{e:flatball}, for the ball with the centre $\ell_jm_0$ and the radius $\eta\ell_j$, is at most $\frac12\delta_3(\eta\ell_j)^d$. Since $\eta\ge\frac1j$ for large $j$, this contradicts the choice of the counterexamples.
+\end{proof}
+
+\subsection{From a flat ball to a plate}\label{ss:toplate}
+Let $0<\delta_1\le\frac1{100d}$, and let
+\begin{equation}\label{e:delta3}
+\delta_3=\frac{\delta_1^2}{8(16d)^d}.
+\end{equation}
+Let $\eta_0\in(0,\frac12]$. We define a finite family $\cP(w)$ of pairs $(P,\zeta)$ for the $\ell$-box $w=v+\{0,\dots,\ell-1\}^d$. We fix a finite set $\cN_0$ of unit vectors such that every unit vector has a Euclidean distance of at most $\delta_3$ from an element of $\cN_0$. The family $\cP(w)$ consists of all pairs of the following form: $P=P(\nu,z_0,a;-\delta_1a,2\delta_1a)$, where $a=2^{-i}\ell$ with an integer $i\ge0$ and $a\ge\frac{\eta_0\ell}{16d}$; $\nu\in\cN_0$; $z_0\in v+g\Z^d$ with $g=\lfloor\delta_3\eta_0\ell/d\rfloor$ and $z_0\in w$; $\zeta=\zeta(\nu,a)$ is a fixed site of $\Z^d$ with
+\[
+\bigl|\zeta-(3\delta_1a+3\sqrt d)\nu\bigr|_2\le\sqrt d;
+\]
+and $P$ and $P+\zeta$ are contained in $w^-$. The number of these pairs is bounded by a number that depends on $\delta_1$, $\eta_0$ and $d$, but not on $\ell$.
+
+\begin{lemma}\label{l:toplate}
+Let $\ell$ be large, depending on $\delta_1$, $\eta_0$, $p$ and $d$, and let $D\subset v+[0,\ell]^d$ be an open Euclidean ball with centre $m$ and radius $\eta\ell$, $\eta_0\le\eta\le\frac12$. Let $\nu$ be a unit vector and let $X,Y\subset w$ be sets with \eqref{e:flatball}. Then there is a pair $(P,\zeta)\in\cP(w)$, with $P=P(\nu^*,z_0,a;-h,2h)$ and $h=\delta_1a$, such that
+\[
+\bigl|Y\cap\{x\in P:-h\le\tau(x)\le-\tfrac h2\}\bigr|+\bigl|X\cap\{x\in P:0\le\tau(x)\le\tfrac h2\}\bigr|\le\tfrac18\delta_1ha^{d-1}.
+\]
+\end{lemma}
+
+\begin{proof}
+We choose $a=2^{-i}\ell$ with $\frac{\eta\ell}{16d}\le a\le\frac{\eta\ell}{8d}$, $\nu^*\in\cN_0$ with $\abs{\nu-\nu^*}_2\le\delta_3$, and $z_0\in v+g\Z^d$ with $\abs{z_0-(m+\frac h4\nu)}_2\le\delta_3\eta\ell$. All sites of $P$ and $P+\zeta$ have a Euclidean distance of at most $\sqrt da+6h+\delta_3\eta\ell+5\sqrt d<\frac12\eta\ell$ from $m$. So $z_0\in w$, $P$ and $P+\zeta$ are contained in $D$, and their distance from the complement of $w$ is at least $\frac1{2\sqrt d}\eta_0\ell-1>4L_1$. Hence $(P,\zeta)\in\cP(w)$. For $x\in P$ we have
+\[
+(x-m)\cdot\nu=\tau(x)+(x-z_0)\cdot(\nu-\nu^*)+(z_0-m)\cdot\nu,
+\]
+and this differs from $\tau(x)+\frac h4$ by at most $2\delta_3\eta\ell$. By \eqref{e:delta3} $2\delta_3\eta\ell\le32d\,\delta_3a<\frac14\delta_1a=\frac h4$. So $(x-m)\cdot\nu<0$ if $\tau(x)\le-\frac h2$, and $(x-m)\cdot\nu>0$ if $\tau(x)\ge0$. By \eqref{e:flatball} the left side of the asserted inequality is at most $\delta_3(\eta\ell)^d\le\delta_3(16d)^da^d=\frac18\delta_1^2a^d=\frac18\delta_1ha^{d-1}$.
+\end{proof}
+
+\section{Typical boxes, and the proof of Theorem~\ref{t:onebox}}\label{s:typical}
+
+\subsection{The choice of the numbers}\label{ss:numbers}
+Let $p>\pc$, $d\ge3$. We choose the following numbers one after the other. Each of them depends only on $p$, $d$ and on the numbers before it.
+\begin{enumerate}
+\item $L_1$, $\alpha$, $c_1$ and $c_2$ from \eqref{e:L1} and Lemmas~\ref{l:well}, \ref{l:flow} and~\ref{l:perimeter}, and $C_0$ from Lemmas~\ref{l:flat} and~\ref{l:face}.
+\item $\delta_1=\min\{\frac1{100d},\frac{c_1}{4C_0}\}$, $\delta_3$ from \eqref{e:delta3}, and
+\begin{equation}\label{e:delta2}
+\delta_2=\min\Bigl\{\frac\theta{10},\ \frac{c_2}{2\cdot6^d},\ \frac{\delta_1^2}{16(16d)^d}\Bigr\}.
+\end{equation}
+\item $i_0$ and $\eta_0$ from Lemma~\ref{l:compact} for $\kappa_0=\delta_2$, for $\delta_3$, and for $C_3$ equal to the constant $C_d$ in Lemma~\ref{l:perimeter}(1). We may assume that $2^{-i_0}\le\frac\theta{10}$, because the assertion of Lemma~\ref{l:compact} remains true if $i_0$ is increased.
+\item The scale $\ell$, sufficiently large. How large it has to be is said in Lemma~\ref{l:regpos}, in the proof of Lemma~\ref{l:typical} and in the lemmas that are used. Let $\ell_1=\lfloor\frac{\theta\ell}{100d}\rfloor$.
+\item $R$ such that $R+1$ is a multiple of $\ell_1$, \eqref{e:Lambda} holds, and $R\ge100\ell+t+C_1+2D_1$.
+\item $M$, sufficiently large.
+\end{enumerate}
+
+\subsection{Regular positions}
+The elements of $\ell_1\Z^d$ are called \emph{positions}. For a position $v$ let $w_v=v+\{0,\dots,\ell-1\}^d$. We say that $v$ is \emph{regular} if the following is true.
+\begin{enumerate}
+\item[(R1)] The $\ell$-box $w_v$ is well connected and $i_0$-balanced.
+\item[(R2)] For all $(P,\zeta)\in\cP(w_v)$ the inequalities \eqref{e:flows} hold, where $a$ is the width of $P$.
+\item[(R3)] With $v$ in place of $v_0$ in \eqref{e:special} the plate $P_0$ satisfies $F(P_0)\ge c_1a_0^{d-1}$ and $\abs{F(P_0)-F(P_0+2h_0e_1)}\le\delta_1a_0^{d-1}$.
+\end{enumerate}
+This depends only on the sites in $w_v$, because all plates in (R2) and (R3) are contained in $w_v$.
+
+\begin{lemma}\label{l:regpos}
+The probability that a position $v$ is regular tends to $1$ as $\ell\to\infty$, uniformly in $v$, if the numbers before $\ell$ are fixed.
+\end{lemma}
+
+\begin{proof}
+For (R1) see Section~\ref{ss:scale} and \eqref{e:balanced}. For (R2) and (R3) we use Lemmas~\ref{l:flow} and~\ref{l:translate}; the number of the plates in $\cP(w_v)$ is bounded, and their widths are at least $\eta_0\ell/(16d)$.
+\end{proof}
+
+\subsection{Typical boxes}
+Let $b$ be an $M$-box of the given partition, and let $\cV_b$ be the set of all positions $v$ such that all sites with distance at most $2\ell$ from $w_v$ belong to $\bb$. This is a box in the lattice $\ell_1\Z^d$; neighbours, connected sets and diameters of sets of positions refer to this lattice with the unit $\ell_1$. We say that $b$ is \emph{typical} if the following is true.
+\begin{enumerate}
+\item[(T1)] Every $*$-connected set of positions in $\cV_b$ that are not regular has a diameter of at most $\ln M$.
+\item[(T2)] There is a position $\xi\in b$ with a pattern at $\xi$ such that the positions $v_j=\xi+(R+1+j\ell_1)e_1$ are regular for $0\le j\le I:=\lceil3\ln M\rceil$.
+\end{enumerate}
+
+\begin{lemma}\label{l:typical}
+If $\ell$ is sufficiently large, then the probability that $b$ is typical tends to $1$ as $M\to\infty$.
+\end{lemma}
+
+\begin{proof}
+Let $\epsilon$ be the supremum over all positions $v$ of the probability that $v$ is not regular. By Lemma~\ref{l:regpos} it is as small as we want if $\ell$ is large. If $w_v\cap w_{v'}=\emptyset$, then the regularity of $v$ and of $v'$ is independent; more generally, the regularity of $v$ is independent of the regularity of all positions $v'$ with $w_v\cap w_{v'}=\emptyset$. The number of the positions $v'$ with $w_v\cap w_{v'}\ne\emptyset$ is at most $n_0=(300d/\theta)^d$ for large $\ell$.
+
+(T1) If this fails, then there is a $*$-connected set of $j=\lceil\ln M\rceil$ positions in $\cV_b$ that are not regular. For a given set of $j$ positions the probability that none of them is regular is at most $\epsilon^{j/n_0}$. So the probability that (T1) fails is at most $(9M)^d(\mathrm e3^d\epsilon^{1/n_0})^j$, and this tends to $0$ as $M\to\infty$ if $\ell$ is so large that $\mathrm e3^d\epsilon^{1/n_0}\le e^{-d-1}$.
+
+(T2) Let $\xi\in b$ be a position. The probability that there is a pattern at $\xi$ is a number $c_4>0$ that does not depend on $M$. Since $w_{v_j}\cap\cQ_\xi=\emptyset$ for all $j\ge0$, the regularity of the positions $v_0,\dots,v_I$ is independent of the pattern. If $4n_0\epsilon\le1$, then all these positions are regular with a probability of at least $(1-2\epsilon)^{I+1}$. This follows from the proof of the local lemma of Lov\'asz \cite[pp.~616--617]{EL}: if $j\notin J\subset\{0,\dots,I\}$, then the conditional probability that $v_j$ is not regular, given that $v_i$ is regular for all $i\in J$, is at most $2\epsilon$. To see this by induction on $\abs J$, let $J_1$ be the set of the $i\in J$ with $w_{v_i}\cap w_{v_j}\ne\emptyset$. Given that $v_i$ is regular for all $i\in J\setminus J_1$, the probability that $v_j$ is not regular is at most $\epsilon$, and the probability that $v_i$ is regular for all $i\in J_1$ is at least $1-2n_0\epsilon\ge\frac12$. If $\ell$ is large, then $(1-2\epsilon)^{I+1}\ge M^{-1/2}$. So for one $\xi$ the conditions in (T2) are satisfied with a probability of at least $c_4M^{-1/2}$. They depend only on sites with distance at most $C\ln M$ from $\xi$, where $C$ depends on $\ell$ and $R$. So there are at least $c(M/\ln M)^d$ positions $\xi\in b$ for which they are independent. The probability that (T2) fails is at most $(1-c_4M^{-1/2})^{c(M/\ln M)^d}$, and this tends to $0$ as $M\to\infty$.
+\end{proof}
+
+\begin{lemma}[the chain]\label{l:chain}
+Let $M$ be large, let $b$ be typical, and let $\xi$ be as in {\rm(T2)}. Let $Q\supset\bb$ be a box, and let $s$ be a path without ends in $Q$ that visits $b$. Then there are regular positions $v_0,v_1,\dots,v_{I'}\in\cV_b$ with $v_0=\xi+(R+1)e_1$ such that $\abs{v_{i+1}-v_i}_1=\ell_1$ for $0\le i<I'$, and a site $y\in s$ with $B(y,\frac\ell4)\subset w_{v_{I'}}$.
+\end{lemma}
+
+\begin{proof}
+If $M$ is large, then the positions $\xi+(R+1+j\ell_1)e_1$ with $0\le j\le I$ belong to $\cV_b$. Let $\Gamma$ be the component of the set of the regular positions in $\cV_b$ that contains them. \emph{Every component $A$ of $\cV_b\setminus\Gamma$ has a diameter of at most $\ln M+1$.} The set $\cV_b\setminus A$ is connected, because it consists of $\Gamma$ and of the other components of $\cV_b\setminus\Gamma$, which have neighbours in $\Gamma$. By Lemma~\ref{l:sep}(1) the set $\partial A$ of the elements of $A$ with a neighbour in $\cV_b\setminus A$ is $*$-connected. Its elements have a neighbour in $\Gamma$ and do not belong to $\Gamma$, so they are not regular. By (T1) $\partial A$ is contained in a cube $A'\subset\cV_b$ with at most $\ln M+1$ positions on each side. The set $\cV_b\setminus A'$ is connected and contains no element of $\partial A$. So it is contained in $A$, or it is disjoint from $A$. The first case is impossible, because then $\Gamma\subset A'$, but $\Gamma$ has a diameter of at least $I\ge3\ln M$. So $A\subset A'$.
+
+For a site $y$ let $v(y)$ be the position with $y-v(y)\in\{\lfloor\frac\ell2\rfloor,\dots,\lfloor\frac\ell2\rfloor+\ell_1-1\}^d$. Then $B(y,\frac\ell4)\subset w_{v(y)}$. If $y$ and $y'$ are neighbours, then $v(y)$ and $v(y')$ are equal or neighbours. Since $s$ visits $b$ and leaves $\bb$, there is a part of $s$ for which the positions $v(y)$ belong to $\cV_b$ and form a connected set with a diameter of at least $M/\ell_1>\ln M+1$. So this set is not contained in $\cV_b\setminus\Gamma$, and there is $y\in s$ with $v(y)\in\Gamma$. Since $\Gamma$ is connected, there is a path of neighbouring positions in $\Gamma$ from $v_0$ to $v(y)$.
+\end{proof}
+
+\subsection{End of the proof}
+\begin{proof}[Proof of Theorem~{\rm\ref{t:onebox}} for $d\ge3$ and $p>\pc$]
+By Lemma~\ref{l:typical} it is enough to show that every typical $M$-box $b$ has the one-box property, if $M$ is large. Let $Q$ and $s$ be as in \eqref{e:onebox}, and let $\xi$ be as in (T2). If some site of $s$ has a Euclidean distance of less than $k_d$ from a site of $\cS_\xi$, then the strands of $s$ in $Q$ have a place in $\bb$ by Lemma~\ref{l:pattern}. \emph{Suppose that there is no such site.} Then we are in the situation \eqref{e:setting}, and we use the notation of Section~\ref{s:phases}. Let $v_0,\dots,v_{I'}$ and $y$ be as in Lemma~\ref{l:chain}, and let $w_i=w_{v_i}$. All sites with distance at most $\ell$ from $w_i$ belong to $\bb\setminus\inb Q$, because $v_i\in\cV_b$.
+
+\emph{Step 1: we have $\cK(w_i)\subset G_*$ for all $i$.} Let $i=0$. By (R3) there is a crossing of the plate $P_0$ of \eqref{e:special}. It begins at a site $x$ with $x_1=\xi_1+R+1$, and $x-e_1$ is an open site of $\cQ_\xi$. The open sites of $\cQ_\xi$ form a connected set that contains $\cS_\xi$. So the crossing is contained in $G_*$. Its part after its last site with a first coordinate of at most $\xi_1+R+4L_1$ lies in $w_0^-$ and has a diameter of at least $(\ln\ell)^3$, if $\ell$ is large. By Lemma~\ref{l:well}(1) it is contained in $\cK(w_0)$. So $\cK(w_0)\subset G_*$. Now let $\cK(w_i)\subset G_*$. By \eqref{e:giant} $\Gamma_{L_1}(w_i)$ and $\Gamma_{L_1}(w_{i+1})$ contain at least three quarters of the blocks in $W_{L_1}(w_i)$ and in $W_{L_1}(w_{i+1})$, and these two cubes differ only in at most a tenth of their blocks. So there is a block $z$ that belongs to both sets. We have $K_z\subset\cK(w_i)\cap\cK(w_{i+1})$. Hence $\cK(w_{i+1})\subset G_*$.
+
+\emph{Step 2: $G_*\cap w_i$ is $i_0$-dense in $w_i$, for all $i$.} Let $w[q]$, $q\subset[0,1)^d$, be one of the cubes in the definition of this notion. Since $G_*$ is an open cluster in $\bb\supset w[q]$ and is not contained in $w[q]$, the set $G_*\cap w[q]$ is a trace in $w[q]$. By (D2) there is an open cluster $\cG$ in $w[q]$ with at least $(\theta-2^{-i_0})\abs{w[q]}\ge\frac\theta2\abs{w[q]}$ sites. Suppose that every component of $\cG\cap w_i^-$ has a diameter of less than $(\ln\ell)^3$. Since $\cG$ is connected and has more than $(2(\ln\ell)^3+1)^d$ sites, it is not contained in $w_i^-$, and every component of $\cG\cap w_i^-$ contains a site with a neighbour outside of $w_i^-$. Hence all sites of $\cG$ have a distance of at most $4L_1+2+(\ln\ell)^3$ from the complement of $w_i$, and $\abs\cG\le C_d\ell^{d-1}(\ln\ell)^3$ for large $\ell$, a contradiction. So by Lemma~\ref{l:well}(1) $\cG$ contains a site of $\cK(w_i)\subset G_*$. It follows that $\cG\subset G_*$, and $G_*\cap w[q]$ has at least $(\theta-2^{-i_0})\abs{w[q]}$ sites by (D2).
+
+\emph{Step 3: for every $i$ one of the numbers $\abs{\cB'\cap w_i}$ and $\abs{\cH\cap w_i}$ is smaller than $\delta_2\ell^d$.} Suppose that both are at least $\delta_2\ell^d$. The cube $w_i$ is contained in a cube $B(m,\varrho)$ with $\varrho\le\frac\ell2+1$ that satisfies the hypotheses of Lemma~\ref{l:perimeter}; note that $\abs{B(m,\varrho+1)}\le\abs{B_{10\ell}}\le\frac14\Lambda$. So there are at most $C_d\ell^{d-1}$ pairs of neighbours $(x,x')$ with $x\in\cB'\cap w_i$ and $x'\in\cH\cap w_i$. By Step~2 we can apply Lemma~\ref{l:compact} to $\cG=G_*\cap w_i$, $X=\cB'\cap w_i$ and $Y=\cH\cap w_i$. It gives a ball with \eqref{e:flatball}, and Lemma~\ref{l:toplate} gives a pair $(P,\zeta)\in\cP(w_i)$ with \eqref{e:flatness}. By (R2) the inequalities \eqref{e:flows} hold. By Step~1 and (R1) all hypotheses of Lemma~\ref{l:flat} are satisfied, with $\eta_1=\eta_0/(16d)$. So \eqref{e:flatness} is impossible, a contradiction.
+
+\emph{Step 4: we have $\abs{\cH\cap w_i}<\delta_2\ell^d$ for all $i$.} By (R3) and (R1) we can apply Lemma~\ref{l:face} to $w_0$. Since $a_0\ge\frac\ell{16d}$ and $h_0\ge\frac12\delta_1a_0$ for large $\ell$, it gives $\abs{\cB'\cap w_0}>\frac18\delta_1h_0a_0^{d-1}\ge\frac1{16}\delta_1^2a_0^d\ge\delta_2\ell^d$. So by Step~3 the assertion is true for $i=0$. Suppose that it is true for $i$. By Step~2 for $q=[0,1)^d$ we have $\abs{G_*\cap w_i}\ge(\theta-2^{-i_0})\ell^d\ge\frac9{10}\theta\ell^d$, so $\abs{\cB'\cap w_i}\ge\frac8{10}\theta\ell^d$. The set $w_i\setminus w_{i+1}$ has $\ell_1\ell^{d-1}\le\frac1{100}\theta\ell^d$ sites. Hence $\abs{\cB'\cap w_{i+1}}\ge\frac7{10}\theta\ell^d>\delta_2\ell^d$, and by Step~3 the assertion is true for $i+1$.
+
+\emph{Step 5: a contradiction at the end of the chain.} We have $B(y,\frac\ell4)\subset w_{I'}$. Let $\varrho=\lfloor\frac\ell5\rfloor$. The site $y$ belongs to a strand of $s$, whose ends belong to $\inb Q$. So there is a part of this strand from $y$ to $\partial B(y,\varrho)$ in $B(y,\varrho)$. It is a connected set of open sites in $w_{I'}^-$ with a diameter of at least $(\ln\ell)^3$. By Lemma~\ref{l:well}(1) and Step~1 it is contained in $\cK(w_{I'})\subset G_*$. So $y\in V(r)\cap G_*$. By Lemma~\ref{l:perimeter}(2)
+\[
+\abs{\cH\cap w_{I'}}\ge\abs{\cH\cap B(y,\varrho)}\ge c_2\varrho^d\ge c_2\Bigl(\frac\ell6\Bigr)^d\ge2\delta_2\ell^d
+\]
+for large $\ell$. This contradicts Step~4. So the assumption was wrong, and the strands of $s$ in $Q$ have a place in $\bb$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{t:main}}\label{s:assembly}
+
+\begin{proposition}\label{p:assembly}
+Let $d\ge2$ and $\pc\le p<1$. Suppose that for every $\varrho>0$ there is $M$ such that an $M$-box has the one-box property with a probability of at least $1-\varrho$, for site percolation with the parameter $p$. Then \eqref{e:main} holds for every law with \eqref{e:normal} and $\Prob(\omega_0=1)=p$.
+\end{proposition}
+
+\begin{proof}
+\emph{Constants.} We choose, in this order: $\varrho>0$ with $8d^2\varrho^{1/(8\cdot17^d)}\le\frac12$; a number $M$ such that an $M$-box has the one-box property with a probability of at least $1-\varrho$; the number $c_M$ of Lemma~\ref{l:map}; a multiple $K\ge400dM$ of $M$, which is large depending on $M$, $p$ and $d$; and $\eps=1/(40K^d)$. We fix a partition of $\Z^d$ into $M$-boxes. In the following $n$ is large, and we neglect events with a probability of at most $Ce^{-cn}$.
+
+\emph{Step 1: most boxes have the one-box property.} Let $s\in\Pi_n$, and let $\cV$ be the set of the $M$-boxes of the partition that $s$ visits. This is a connected set of $v\ge n/M^d$ boxes that contains the box of $0$. There are at most $(2d)^{2v}$ such sets with $v$ elements. Two cubes $\bb$ and $b_1^*$ are disjoint if the positions of $b$ and $b_1$ in the lattice of the $M$-boxes differ by at least $9$ in some coordinate. So among any $j$ boxes there are at least $j/17^d$ with pairwise disjoint cubes $\bb$, and for these the one-box property is independent. Hence the probability that for some such set $\cV$ with $v\ge n/M^d$ elements at least $\frac v8$ of its boxes do not have the one-box property is at most
+\[
+\sum_{v\ge n/M^d}(2d)^{2v}\,2^v\varrho^{v/(8\cdot17^d)}\le\sum_{v\ge n/M^d}2^{-v}\le2^{1-n/M^d}.
+\]
+We assume that this does not happen. By Lemma~\ref{l:few} we may also assume that every $s\in\Pi_n$ has at most $\eps n$ closed sites.
+
+\emph{Step 2: a good partition into large boxes.} There are $(K/M)^d$ partitions of $\Z^d$ into $K$-boxes that are unions of $M$-boxes of the given partition. In the mean over these partitions $s$ has at most $nM/K$ steps between different $K$-boxes, and at most $8dMv/K$ of the cubes $\bb$, $b\in\cV$, are not contained in one of the $K$-boxes. So for one of these partitions the two numbers are at most $3nM/K$ and $24dMv/K\le\frac v{16}$. We fix it. Let $\cQ$ be the set of its boxes that $s$ visits. Then $\abs\cQ\le m_0:=3nM/K+1$. At most $\eps n+2$ of the boxes in $\cQ$ contain a closed site of $s$ or an end of $s$. For each other box $Q\in\cQ$ there are two cases: the link set $L_Q(s)$ has an open filling in $Q$ that is different from the strands of $s$ and at least as large, or the strands of $s$ in $Q$ are the unique longest open filling of $L_Q(s)$. Let $\cQ_1$ and $\cQ_2$ be the sets of the boxes of these two kinds.
+
+\emph{Step 3: with the exception of an event of probability at most $Ce^{-cn}$ we have $\abs{\cQ_1}\ge\eps n$ for all $s\in\Pi_n$.} Suppose that $\abs{\cQ_1}<\eps n$. Then the boxes in $\cQ\setminus\cQ_2$ contain at most
+\[
+\Bigl(\frac KM\Bigr)^d(2\eps n+2)=\frac n{20M^d}+2\Bigl(\frac KM\Bigr)^d\le\frac v{16}
+\]
+boxes of $\cV$. So at least $v-\frac v8-\frac v{16}-\frac v{16}=\frac34v$ of the boxes $b\in\cV$ have the one-box property and a cube $\bb$ that is contained in some $Q\in\cQ_2$. Among them there are at least $N:=\lceil n/(2\cdot17^dM^d)\rceil$ with pairwise disjoint cubes $\bb$. For each of them $s$ visits $b$, has no end in $Q$, is open in $Q$, and its strands in $Q$ are the unique longest open filling of $L_Q(s)$. By the one-box property these strands have a place in $\bb$. So the event $\mathcal A$ of Lemma~\ref{l:map} occurs for the boxes in $\cQ_2$, the link sets $L_Q(s)$ and this $N$. If these data are given, then the probability is at most $e^{1-c_MN}\le\exp(1-c_Mn/(2\cdot17^dM^d))$.
+
+It remains to count the data. There are $(K/M)^d$ partitions. The set $\cQ$ is a connected set of at most $m_0$ boxes that contains the box of $0$, so there are at most $2(2d)^{2m_0}$ possibilities for $\cQ$ and $2^{m_0}$ for $\cQ_2$. Before every strand of $s$ in a box of $\cQ_2$ there is a step between different $K$-boxes. So the total number of these strands is at most $m_0$, and there are at most $2^{2m_0}$ possibilities for their numbers in the boxes of $\cQ_2$. The first and the last site of a strand belong to the inner boundary of the box, which has at most $2dK^{d-1}$ sites. So there are at most $(2dK^{d-1})^{2m_0}$ possibilities for the link sets. Altogether the number of possible data is at most $\exp(C_dn\frac MK\ln K)$ for large $n$. The number $c_M$ does not depend on $K$. So we can choose $K$ such that $C_d\frac MK\ln K\le c_M/(4\cdot17^dM^d)$. Then the sum of the probabilities over all data is at most $\exp(1-c_Mn/(4\cdot17^dM^d))$.
+
+\emph{Step 4: conclusion.} Outside of the exceptional events there is $s\in\Pi_n$ with $\abs{\cQ_1}\ge\eps n$, and Lemma~\ref{l:end} for the boxes in $\cQ_1$ gives $N_n\ge2^{\lfloor\eps n/(2K^d)\rfloor}$. So \eqref{e:main} holds if $\delta$ is small enough.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~{\rm\ref{t:main}}]
+If $\omega_0$ is constant, then $N_n=\abs{\SAW_n}\ge2^{n-1}$. Otherwise we may assume \eqref{e:normal}. For $d=2$ the theorem is \cite[Theorem~1.1]{I}, and for $d\ge3$ and $p<\pc(\Z^d)$ it is contained in \cite[Theorem~1.2]{I}. For $d\ge3$ and $p\ge\pc(\Z^d)$ it follows from Proposition~\ref{p:assembly} and Theorem~\ref{t:onebox}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~{\rm\ref{c:open}}]
+We apply Theorem~\ref{t:main} to the law with the values $1$ and $0$ and with $\Prob(\omega_0=1)=p$. If $\cN_n\ge1$, then $M_n=n$, and $\Pi_n$ is the set of the open paths in $\SAW_n$. So $1\le\cN_n\le2^{\delta n}$ implies $N_n\le2^{\delta n}$.
+\end{proof}
+
+\section{Remarks}\label{s:remarks}
+
+\begin{enumerate}
+\item \emph{The critical probability.} For $d\ge3$ it is an open problem in general whether $\theta(\pc)=0$. Nothing is assumed on it here. At $p=\pc$ the proof uses only the exponential decay below $\pc$ (Theorem~\ref{t:near}) and the percolation of $p'$-open sites for $p'>\pc$ (Lemma~\ref{l:few}). For $p=\pc(\Z^2)$ it gives another proof of a part of \cite[Theorem~1.1]{I}.
+
+\item \emph{The two arguments for the one-box property.} The argument of Section~\ref{s:near} cannot work for all $p\ge\pc$. If $p$ is close to $1$, then good edges are rare, and $0$ is joined with $\partial B_n$ by an open path without good edges with a probability that does not tend to $0$. The argument of Sections~\ref{s:pattern}--\ref{s:typical} cannot be used at $\pc$, because it needs a positive density of the infinite open cluster. Its other ingredients are not specific for a value of $p$. In particular Lemma~\ref{l:flat} uses the environment only through the positive flow (Lemma~\ref{l:flow}), the two properties of well connected cubes in Lemma~\ref{l:well}, and the translation invariance (Lemma~\ref{l:translate}).
+
+\item \emph{The plane.} The restriction to $d\ge3$ in Sections~\ref{s:env}--\ref{s:typical} is used in Lemma~\ref{l:good}, which rests on the theorem of Grimmett and Marstrand, and in Lemma~\ref{l:translate}, where we use a trivial bound for the variance. For $d=2$ one would need planar duality and a better bound for the variance at these two places. We do not carry this out, because the case $d=2$ is contained in \cite{I}.
+
+\item \emph{Constants.} The proof gives no explicit value of $\delta$. The numbers $k_d$ in Lemma~\ref{l:ball} and $\eta_0$ in Lemma~\ref{l:compact} come from compactness arguments, and the numbers $\kappa$ in Theorem~\ref{t:near}, $L_1$ and $M$ are not computed. The number $\delta$ depends on $d$ and on the law of $\omega_0$.
+
+\item \emph{Other laws.} For $p\ge\pc$ our proof uses the finite support only in this form: the weights are bounded, the largest value has a positive probability, and there is a gap between it and the other values. Weights without these properties are not treated here.
+
+\item \emph{Paths between two points.} For directed paths there is a version of \eqref{e:main} for paths between two given points \cite[Theorem~2]{DKNPS}. In Lemma~\ref{l:end} we cut off the surplus at the free end of the path. So our argument does not apply to maximal self-avoiding paths with $n$ sites between two given points, and we leave this question open.
+\end{enumerate}
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{DKNPS}
+
+\bibitem[AB]{AB}
+M.~Aizenman and D.~J.~Barsky, \emph{Sharpness of the phase transition in percolation models}, Comm.\ Math.\ Phys.\ \textbf{108} (1987), no.~3, 489--526.
+
+\bibitem[AFP]{AFP}
+L.~Ambrosio, N.~Fusco, and D.~Pallara, \emph{Functions of bounded variation and free discontinuity problems}, Oxford Mathematical Monographs, Oxford Univ.\ Press, New York, 2000.
+
+\bibitem[AG]{AG}
+M.~Aizenman and G.~Grimmett, \emph{Strict monotonicity for critical points in percolation and ferromagnetic models}, J.\ Stat.\ Phys.\ \textbf{63} (1991), no.~5--6, 817--835.
+
+\bibitem[AV]{AV}
+T.~Antunovi\'c and I.~Veseli\'c, \emph{Sharpness of the phase transition and exponential decay of the subcritical cluster size for percolation on quasi-transitive graphs}, J.\ Stat.\ Phys.\ \textbf{130} (2008), no.~5, 983--1009.
+
+\bibitem[BBR]{BBR}
+P.~Balister, B.~Bollob\'as, and O.~Riordan, \emph{Essential enhancements revisited}, preprint, arXiv:1402.0834 (2014).
+
+\bibitem[BK85]{BK85}
+J.~van den Berg and H.~Kesten, \emph{Inequalities with applications to percolation and reliability}, J.\ Appl.\ Probab.\ \textbf{22} (1985), no.~3, 556--569.
+
+\bibitem[BK93]{BK93}
+J.~van den Berg and H.~Kesten, \emph{Inequalities for the time constant in first-passage percolation}, Ann.\ Appl.\ Probab.\ \textbf{3} (1993), no.~1, 56--80.
+
+\bibitem[BL]{BL}
+B.~Bollob\'as and I.~Leader, \emph{Edge-isoperimetric inequalities in the grid}, Combinatorica \textbf{11} (1991), no.~4, 299--314.
+
+\bibitem[Ce]{Ce}
+R.~Cerf, \emph{Large deviations for three dimensional supercritical percolation}, Ast\'erisque \textbf{267} (2000), vi+177~pp.
+
+\bibitem[DKNPS]{DKNPS}
+H.~Duminil-Copin, H.~Kesten, F.~Nazarov, Y.~Peres, and V.~Sidoravicius, \emph{On the number of maximal paths in directed last-passage percolation}, Ann.\ Probab.\ \textbf{48} (2020), no.~5, 2176--2188; arXiv:1801.05777.
+
+\bibitem[EL]{EL}
+P.~Erd\H{o}s and L.~Lov\'asz, \emph{Problems and results on $3$-chromatic hypergraphs and some related questions}, Infinite and finite sets (Keszthely, 1973), Vol.~II, Colloq.\ Math.\ Soc.\ J\'anos Bolyai, vol.~10, North-Holland, Amsterdam, 1975, pp.~609--627.
+
+\bibitem[ES]{ES}
+B.~Efron and C.~Stein, \emph{The jackknife estimate of variance}, Ann.\ Statist.\ \textbf{9} (1981), no.~3, 586--596.
+
+\bibitem[GGM]{GGM}
+O.~Garet, J.-B.~Gou\'er\'e, and R.~Marchand, \emph{The number of open paths in oriented percolation}, Ann.\ Probab.\ \textbf{45} (2017), no.~6A, 4071--4100.
+
+\bibitem[GM]{GM}
+G.~R.~Grimmett and J.~M.~Marstrand, \emph{The supercritical phase of percolation is well behaved}, Proc.\ Roy.\ Soc.\ London Ser.~A \textbf{430} (1990), 439--457.
+
+\bibitem[Ha]{Ha}
+A.~Hammond, \emph{Greedy lattice animals: geometry and criticality}, Ann.\ Probab.\ \textbf{34} (2006), no.~2, 593--637.
+
+\bibitem[I]{I}
+Curated by Paata Ivanisvili, \emph{On the number of maximal self-avoiding paths}, companion paper, December 2026.
+
+\bibitem[Jac]{Jac}
+A.~Jacquet, \emph{Geodesics in first-passage percolation cross any pattern}, Electron.\ J.\ Probab.\ \textbf{28} (2023), 1--64; arXiv:2204.02021.
+
+\bibitem[Lac]{Lac}
+H.~Lacoin, \emph{Non-coincidence of quenched and annealed connective constants on the supercritical planar percolation cluster}, Probab.\ Theory Related Fields \textbf{159} (2014), no.~3--4, 777--808.
+
+\bibitem[Me]{Me}
+M.~V.~Menshikov, \emph{Coincidence of critical points in percolation problems}, Soviet Math.\ Dokl.\ \textbf{33} (1986), 856--859.
+
+\bibitem[Nak]{Nak}
+S.~Nakajima, \emph{On properties of optimal paths in first-passage percolation}, J.\ Stat.\ Phys.\ \textbf{174} (2019), no.~2, 259--275; arXiv:1709.03647.
+
+\bibitem[Pe]{Pe}
+M.~D.~Penrose, \emph{A central limit theorem with applications to percolation, epidemics and Boolean models}, Ann.\ Probab.\ \textbf{29} (2001), no.~4, 1515--1546.
+
+\bibitem[Ti]{Ti}
+\'A.~Tim\'ar, \emph{Boundary-connectivity via graph theory}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{141} (2013), no.~2, 475--480; arXiv:0711.1713.
+
+\bibitem[Tom]{Tom}
+T.~S.~Tomar, \emph{Essential enhancements of site percolation in every dimension and on periodic lattices}, preprint, Hexagon preprint server, hexagon:2611.00465v3 (2026).
+
+\bibitem[Zh]{Zh}
+Y.~Zhang, \emph{A phase transformation for the number of optimal paths in first passage percolation}, preprint, arXiv:1905.12819 (2019).
+
+\end{thebibliography}
+
+\end{document}

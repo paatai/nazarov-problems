@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+Z^3, P(w=1)=0.20, 200 environments
+ n= 4: mean of log2 N_n 2.28, smallest 0.00, 5% quantile 0.00
+ n= 5: mean of log2 N_n 2.69, smallest 0.00, 5% quantile 0.00
+ n= 6: mean of log2 N_n 2.92, smallest 0.00, 5% quantile 0.00
+ n= 7: mean of log2 N_n 3.06, smallest 0.00, 5% quantile 0.00
+ n= 8: mean of log2 N_n 3.54, smallest 0.00, 5% quantile 0.00
+ n= 9: mean of log2 N_n 3.84, smallest 0.00, 5% quantile 0.00
+ n=10: mean of log2 N_n 4.11, smallest 0.00, 5% quantile 1.00
+ n=11: mean of log2 N_n 4.25, smallest 0.00, 5% quantile 1.00
+ n=12: mean of log2 N_n 4.31, smallest 0.00, 5% quantile 1.00

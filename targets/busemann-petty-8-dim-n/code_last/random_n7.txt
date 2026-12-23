@@ -1,0 +1,2 @@
+n 7 x0 1.7 lh in (0.5, 1.9) {'plus': 153, 'open': 1, 'time': 0, 'none': 190} not closed: [('open', 6, 1.49, 0.728, np.float64(0.7514), np.float64(0.9003), np.float64(1.0433), 1.2)]
+   smallest vals [('plus', 10, 1.063, 0.605, np.float64(0.8864), np.float64(0.9137), np.float64(1.0023), 1.002), ('plus', 11, 1.545, 0.552, np.float64(0.7473), np.float64(0.8851), np.float64(1.0671), 1.363), ('plus', 12, 1.709, 0.047, np.float64(0.7866), np.float64(0.915), np.float64(1.4249), 1.044), ('plus', 12, 1.792, 0.004, np.float64(0.8574), np.float64(0.8871), np.float64(1.0937), 1.411)]

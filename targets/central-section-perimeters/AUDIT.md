@@ -34,3 +34,6 @@ arbitrarily close to the ball have constant section perimeters.** New as far as 
 Hausdorff-local problem for convex bodies (missing: curvature control for convex near-solutions) and the global questions.
 **N114: PARTIAL (modest-to-stronger: it settles the near-ball question in C²).** **N115** (the uniqueness version, whose local case is listed as
 open in ANRY23 §7): **PARTIAL (modest)** by Theorem A (local uniqueness for bodies C²-close to the ball). Paper: `paper/central-section-perimeters/`.
+
+## Later (22 December 2026)
+The global uniqueness question N115 has the answer NO: `targets/central-section-perimeters-2/AUDIT.md`. The results of this file are not affected (Theorem A concerns bodies C²-close to the ball); N114 stays open.

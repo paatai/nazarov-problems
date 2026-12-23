@@ -1,0 +1,17 @@
+# Curated by Paata Ivanisvili
+== plane_profiles.py ==
+s=1.40 k1=1.10 k2=1.10: min T/int f^3 = 1.18847
+s=1.40 k1=1.10 k2=1.55: min T/int f^3 = 0.93310
+s=1.49 k1=1.00 k2=1.50: min T/int f^3 = 1.02171
+s=1.49 k1=0.30 k2=1.50: min T/int f^3 = 0.58501
+== clusters.py 3 ==
+s=1.45 kappa_1=0.1 kappa_2=8.00: smallest correlation in 520 random configurations (2-4 blobs) 0.2767, after local minimization 0.0337; negative: 0  (44s)
+s=1.45 kappa_1=1.5 kappa_2=1.50: smallest correlation in 520 random configurations (2-4 blobs) 0.2747, after local minimization 0.0317; negative: 0  (64s)
+s=1.45 kappa_1=0.9 kappa_2=1.50: smallest correlation in 520 random configurations (2-4 blobs) 0.2813, after local minimization 0.0824; negative: 0  (83s)
+s=1.45 kappa_1=0.9 kappa_2=1.90: smallest correlation in 520 random configurations (2-4 blobs) 0.2953, after local minimization 0.0560; negative: 0  (94s)
+s=1.49 kappa_1=0.1 kappa_2=1.95: smallest correlation in 520 random configurations (2-4 blobs) 0.5012, after local minimization 0.1557; negative: 0  (140s)
+== smooth_kernel_control.py ==
+Gaussian W: blob radius 1e-06, blob mass 0.008, shell mass 1: T = 0.00243;  shell alone 0.00254
+Gaussian W: blob radius 1e-08, blob mass 0.008, shell mass 1: T = 0.00113;  shell alone 0.00254
+Gaussian W: blob radius 1e-09, blob mass 0.008, shell mass 1: T = -0.00157;  shell alone 0.00254
+Gaussian W: blob radius 1e-10, blob mass 0.008, shell mass 1: T = -0.00918;  shell alone 0.00254

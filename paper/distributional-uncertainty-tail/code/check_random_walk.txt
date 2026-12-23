@@ -1,0 +1,4 @@
+c 0.4 cE N: interval 2.4829  gaps 1.7240 1.4041  limit 2.2271 | P(exit right): 0.7165 0.6039 0.5321 limit 0.7337
+c 0.2 cE N: interval 2.3501  gaps 1.5942 1.2116  limit 2.2271 | P(exit right): 0.7252 0.6094 0.5199 limit 0.7337
+c 0.1 cE N: interval 2.2874  gaps 1.5350 1.1323  limit 2.2271 | P(exit right): 0.7295 0.6122 0.5154 limit 0.7337
+c 0.05 cE N: interval 2.2567  gaps 1.5066 1.0973  limit 2.2271 | P(exit right): 0.7316 0.6136 0.5138 limit 0.7337

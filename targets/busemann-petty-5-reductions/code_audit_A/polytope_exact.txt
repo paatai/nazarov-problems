@@ -1,0 +1,7 @@
+facets 36 vertices per facet [3, 6]
+V- and H-description agree: 38 vertices
+volume 965680 (cones) 965680 (slices)
+facet normals: 2191455/2921182 0.7501946130025449 minus 3/4 = 1137/5842364 number 24
+facet normals: 9060/12071 0.750559191450584 minus 3/4 = 27/48284 number 12
+integer directions tested 334 smallest value 8069909/10755261 0.7503220052028491 at (11, 7, 0)
+ellipsoid: pi/(4 pi/3) = 3/4

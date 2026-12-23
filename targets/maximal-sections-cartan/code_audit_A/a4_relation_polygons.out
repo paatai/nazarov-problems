@@ -1,0 +1,13 @@
+f_eps = R*[..]+l^2/R*[..]+l^4/R^3*[..]; Taylor coefficients in eps:
+  R     : [139*sqrt(2)/640, 0, -7*sqrt(2)/1280, 0, 187*sqrt(2)/15360]
+  l^2/R : [11*sqrt(2)/320, 0, 57*sqrt(2)/640, 0, -279*sqrt(2)/2560]
+  l^4/R^3: [-sqrt(2)/640, 0, -161*sqrt(2)/3840, 0, -2011*sqrt(2)/5120]
+A_K: coefficients of int z^6 : [1/12288, 0, 1/73728, 0, -13/884736]  of int z^5 eta^2: [1/3840, 0, -1/1536, 0, -79/92160]
+polygon 0 vertices 6 (P-A)(q)=2.742202e-03  w2=2.939533e-03 w4=-5.242931e-02  odd coefficients 0.0e+00 0.0e+00  relation: 5.54e-16
+polygon 1 vertices 6 (P-A)(q)=5.973154e-06  w2=9.423179e-06 w4=-8.249117e-05  odd coefficients 0.0e+00 0.0e+00  relation: 1.28e-15
+polygon 2 vertices 12 (P-A)(q)=6.409041e-04  w2=1.282375e-03 w4=-6.002522e-03  odd coefficients 0.0e+00 0.0e+00  relation: 1.90e-14
+polygon 3 vertices 18 (P-A)(q)=5.047702e-04  w2=8.168901e-04 w4=-6.755049e-03  odd coefficients 0.0e+00 0.0e+00  relation: -2.21e-14
+polygon 4 vertices 6 (P-A)(q)=4.300482e-03  w2=4.635549e-03 w4=-8.195388e-02  odd coefficients 0.0e+00 0.0e+00  relation: -1.82e-15
+polygon 5 vertices 6 (P-A)(q)=6.648355e-04  w2=1.130126e-03 w4=-8.328061e-03  odd coefficients 0.0e+00 0.0e+00  relation: 2.45e-16
+polygon 6 vertices 24 (P-A)(q)=7.778588e-05  w2=1.241644e-04 w4=-1.059020e-03  odd coefficients 0.0e+00 0.0e+00  relation: -3.89e-14
+polygon 7 vertices 12 (P-A)(q)=3.736862e-03  w2=6.095893e-03 w4=-4.950029e-02  odd coefficients 0.0e+00 0.0e+00  relation: -3.37e-15

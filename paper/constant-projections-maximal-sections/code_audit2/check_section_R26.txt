@@ -1,0 +1,36 @@
+integrals over the rectangle: 20 polynomials found by quadrature, one more point checked for each
+ok    integral of W^3 (alpha+beta)^(-6) is (b1 b2)^7/560
+ok    coefficient 18480 of the term with z^8
+ok    no odd powers of S
+ok    psi_1
+ok    psi_2
+ok    psi_3
+ok    psi_4
+ok    unit ball: psi_k(tau) = const*binom(25/2,k)(-1)^k tau^(2k), k = 1,...,4
+ok    values of l_8 on F^(2k)
+ok    L_1,...,L_4
+ok    formula for H
+      kappa = 0.490642311217574
+ok    the quadratic and the quartic form are positive
+ok    p_1, p_3, p_4
+ok    0 < p_2 <= upper bounds
+      528*phi: [34171, 16836, -3558, 1044, -189]
+ok    phi
+ok    phi''
+ok    B >= 28/(1+r)
+      minimum of the polynomial on [0,1]: 0.3774024880350379
+ok    moment ratios
+ok    four majorants
+ok    16 S, 185 S, 5900 S
+ok    4 tau_0^2 <= z_*/10
+      terms with tau: 1633.02803033010373306991973670 3570.29860034274714867952201309 11734.0734804960593352859840556
+ok    1634, 3571, 11735
+ok    G <= 6 S, psi_2" <= 10 S, G_3 <= 44 S in absolute value
+ok    2.61, 14.7, 77
+ok    2.84, 2.2, 13.04
+      sharper total: 12.9587091867541089510847769396 < 14
+ok    moments of order 0, 1, 2, 4 of the law in Lemma 10.1
+ok    third moment is a multiple of F(u)F(x)
+      constant: 0.00274725274725275
+ok    unit ball: -a_tt(0,0)/25 = kappa_25
+ok    unit ball: P_K(q) = kappa_25

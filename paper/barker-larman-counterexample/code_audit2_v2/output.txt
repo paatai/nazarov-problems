@@ -1,0 +1,52 @@
+Curated by Paata Ivanisvili
+
+== formal.py
+e coefficients N=4: ['0', '1', '1/4', '1/12', '5/192']
+X2 == -(2 kappa/3) sin^2 : True
+X 1 degree 1
+X 2 degree 2
+X 3 degree 3
+X 4 degree 4
+X 5 degree 5
+X 6 degree 6
+ok for e= ['0', '1', '3/2'] X2 ok: True
+ok for e= ['0', '1', '5', '-7/3', '11'] X2 ok: True
+
+== onestep.py
+eta0 1.1317283452505094 xi1 2.0 A0 1.5 A1 0.2454007171926776 kappa1(A0-A1) 2.509198565614645
+eps 0.04 nu 0.03999733 residual S2(x2)-theta 1.5700924586837751e-15  max|x1-x2-k1(th-pi/2)|/eps = 0.7725036684964025
+    black arc in 2nd plane, below strip by 1.2394878941356922  predicted 1.2545992828073225
+    white arc in 1st plane, below strip by 1.1829066559251302  predicted 1.2545992828073225
+eps 0.02 nu 0.01999967 residual S2(x2)-theta 9.155133597044475e-16  max|x1-x2-k1(th-pi/2)|/eps = 0.4116110449657723
+    black arc in 2nd plane, below strip by 1.2466943397612837  predicted 1.2545992828073225
+    white arc in 1st plane, below strip by 1.2253527828177795  predicted 1.2545992828073225
+eps 0.01 nu 0.00999996 residual S2(x2)-theta 5.661048867003677e-16  max|x1-x2-k1(th-pi/2)|/eps = 0.21290421733913006
+    black arc in 2nd plane, below strip by 1.2505662028186038  predicted 1.2545992828073225
+    white arc in 1st plane, below strip by 1.241543967246443  predicted 1.2545992828073225
+
+== newton_step.py
+eps 0.03 M 7 amplitude 1e-05
+  m=1.12e-03 residual of a->coeff: 4e-04 1e-07 1e-10 9e-11 | fam 1: old 3.66e-04 new 1.85e-05 new/old^2 1.4e+02 defect 4e-13 tau 4.3e-02 | fam 2: old 1.10e-04 new 1.93e-06 new/old^2 1.6e+02 defect 2e-13 tau 3.8e-02
+eps 0.03 M 7 amplitude 1e-06
+  m=1.12e-04 residual of a->coeff: 4e-04 1e-07 3e-10 3e-10 | fam 1: old 3.66e-05 new 1.93e-07 new/old^2 1.4e+02 defect 4e-13 tau 4.3e-03 | fam 2: old 1.10e-05 new 1.96e-08 new/old^2 1.6e+02 defect 2e-13 tau 3.8e-03
+eps 0.03 M 7 amplitude 1e-07
+  m=1.12e-05 residual of a->coeff: 4e-04 1e-07 2e-09 2e-09 | fam 1: old 3.66e-06 new 1.94e-09 new/old^2 1.4e+02 defect 2e-13 tau 4.3e-04 | fam 2: old 1.10e-06 new 1.96e-10 new/old^2 1.6e+02 defect 8e-14 tau 3.8e-04
+ups
+  m=1.12e-04 residual of a->coeff: 4e-04 2e-05 2e-05 2e-05 | fam 1: old 3.66e-05 new 1.93e-07 new/old^2 1.4e+02 defect 1e-10 tau 4.2e-03 | fam 2: old 1.10e-05 new 1.95e-08 new/old^2 1.6e+02 defect 2e-10 tau 3.8e-03
+without z
+  m=1.12e-04 residual of a->coeff: 4e-04 1e-07 3e-10 3e-10 | fam 1: old 3.66e-05 new 1.93e-07 new/old^2 1.4e+02 defect 7e-05 tau 4.2e-03 | fam 2: old 1.10e-05 new 1.95e-08 new/old^2 1.6e+02 defect 5e-04 tau 3.8e-03
+done
+
+== body.py
+N=4 p=1 eps=0.90  residuals 2e-01 8e-02 2e-01 3e+00 1e+03 3e+03 6e+02 3e+03 8e+03 5e+03 1e+03 7e+03 8e+02 4e+03
+    |ell(v+2pi/N)-ell(v)|<=3.4e+00, variation of ell 4.4e+00; max|R-R(.-per)|=1059.733;  |rho-(1.4)|/eps^2=1311.482;  decay of |c_k| k=10,20,30,40: 9e+01 7e+01 2e+01 9e+00
+N=4 p=1 eps=0.60  residuals 4e-02 1e-03 2e-06 3e-11 5e-11 6e-11 4e-11 2e-11 2e-11 1e-11 6e-11 1e-11 2e-11 1e-11
+    |ell(v+2pi/N)-ell(v)|<=1.8e-11, variation of ell 3.3e-02; max|R-R(.-per)|=0.585;  |rho-(1.4)|/eps^2=0.093;  decay of |c_k| k=10,20,30,40: 4e-05 2e-07 2e-09 4e-11
+N=4 p=1 eps=0.30  residuals 2e-03 3e-06 3e-09 4e-11 5e-10 1e-09 1e-09 3e-12 2e-08 2e-10 2e-09 4e-11 8e-09 7e-11
+    |ell(v+2pi/N)-ell(v)|<=6.6e-10, variation of ell 7.7e-03; max|R-R(.-per)|=0.300;  |rho-(1.4)|/eps^2=0.087;  decay of |c_k| k=10,20,30,40: 8e-07 2e-07 9e-09 6e-12
+N=6 p=1 eps=0.90  residuals 2e-01 2e-02 9e-03 3e-01 3e+04 2e+07 6e+07 3e+07 5e+07 1e+07 8e+07 4e+07 2e+06 2e+06
+    |ell(v+2pi/N)-ell(v)|<=7.2e+00, variation of ell 7.8e+00; max|R-R(.-per)|=725.686;  |rho-(1.4)|/eps^2=704.717;  decay of |c_k| k=10,20,30,40: 9e+02 8e+02 6e+02 7e+02
+N=8 p=3 eps=0.60  residuals 4e-02 1e-03 3e-06 6e-10 2e-07 2e-10 2e-08 7e-11 3e-10 1e-09 3e-09 3e-08 2e-10 3e-09
+    |ell(v+2pi/N)-ell(v)|<=2.0e-08, variation of ell 6.6e-02; max|R-R(.-per)|=0.990;  |rho-(1.4)|/eps^2=0.135;  decay of |c_k| k=10,20,30,40: 5e-05 3e-07 3e-09 7e-11
+N=4 p=1 eps=0.15  residuals 5e-05 7e-09 1e-08 2e-08 1e-08 5e-09 8e-09 2e-08 2e-08 1e-09 4e-10 5e-09 4e-09 2e-09
+    |ell(v+2pi/N)-ell(v)|<=5.1e-09, variation of ell 1.9e-03; max|R-R(.-per)|=0.150;  |rho-(1.4)|/eps^2=0.084;  decay of |c_k| k=10,20,30,40: 7e-06 1e-06 6e-09 2e-10

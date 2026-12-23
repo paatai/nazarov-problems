@@ -1,0 +1,8 @@
+g,o R           start 0.99038, after 260 steps 0.99038 of the constant 0.59708
+g,o width       start 0.99479, after 260 steps 0.99480 of the constant 0.66667
+b,o width       start 0.98939, after 260 steps 0.99663 of the constant 0.75000
+s,b width       start 0.83103, after 260 steps 0.88247 of the constant 0.75000
+g,b width       start 0.93357, after 260 steps 0.93425 of the constant 0.18350
+g,i width       start 0.90218, after 260 steps 0.94691 of the constant 0.66667
+b,i width       start 0.88807, after 260 steps 0.94743 of the constant 0.66667
+s,i mean width  start 0.86286, after 260 steps 0.96484 of the constant 1.00000

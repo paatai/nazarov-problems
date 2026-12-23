@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+Target halasz-gap-inequality (lead L8: question of G. Halász 1983, p. 260; context N234 and N129), constructor_A.md is final.
+Claims, for f(x) = sum_{j<=n} b_j exp(lambda_j x) with arbitrary complex b_j and lambda_j (in particular real frequencies), absolute constants:
+Theorem 1: |f(0)| <= C n exp(C n a) max_{a<=|x|<=1} |f(x)| for 0 < a <= 1/2 (Corollary 1: the same with a<=|x|<=a+1, 0<a<=1; this answers Halász's question whether sqrt(a) can be replaced by a in the two-sided case).
+Theorem 2: the same with f sampled at the points k/K, |k|<=K, K>=8n, outside any set J of holes with max J <= K-8n+2: factor C sqrt(nK) C^{|J|}.
+Corollary 3: |f(0)| <= C n eta^{-1/2} exp(C(1+n|E|)/eta) sup_{[-1,1] minus E}|f| for measurable E inside [-1+eta, 1-eta].
+Proposition 4: the exponent n a is of the right order (Chebyshev polynomials; arithmetic progressions give at least pi per term).
+Known for real exponents (Borwein–Erdélyi, Math. Ann. 316 (2000), in a stronger form); new as far as we can tell for complex exponents.
+Not claimed: sharp constants, sets E that reach the ends, the general case of N234, N129.
+Time: Tue Dec 22 12:11:11 AM PST 2026
+md5 of constructor_A.md: 4553209bc16b85808a5c841e6dcafdf5

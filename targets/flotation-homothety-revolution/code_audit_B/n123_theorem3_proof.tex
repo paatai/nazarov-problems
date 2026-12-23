@@ -1,0 +1,130 @@
+% Curated by Paata Ivanisvili
+% Complete proof of Theorem 3 (planar homothety theorem for one density), written by hostile auditor B; for the sheet N123 and for a paper.
+% Self-contained: Meyer--Reisner's theorem is proved here for the plane. Steps 1-4 agree in substance with Section 7 of constructor_A.md
+% (Step 2 is shorter); Step 5 replaces Steps 5-6 of the report (arcs on which h is constant) by a countability argument.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Curated by Paata Ivanisvili}}
+\newtheorem*{theorem*}{Theorem}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\title{Origin-symmetric planar bodies homothetic to one of their floating bodies}
+\author{Curated by Paata Ivanisvili}
+\date{}
+\begin{document}
+\maketitle
+\sloppy
+
+\begin{theorem*}
+Let $K\subset\R^2$ be a convex body with $K=-K$, let $0<\delta<\frac12|K|$, and let $K_\delta$ be the intersection of all closed half-planes whose
+complements cut off from $K$ a set of area $\delta$. If $K_\delta=\lambda K$ for some $\lambda>0$, then $K$ is an ellipse.
+\end{theorem*}
+
+\noindent\textbf{Notation.} $e(\phi)=(\cos\phi,\sin\phi)$, $e'(\phi)=(-\sin\phi,\cos\phi)$, $h(\phi)=h_K(e(\phi))$, $\rho(\beta)=\max\{r:re(\beta)\in K\}$,
+$Q=\rho^2$. These functions have period $\pi$; we regard them as functions on the circle $S=\R/\pi\Z$. Let $t(\phi)$ be the number with
+$|\{x\in K:\langle x,e(\phi)\rangle\ge t(\phi)\}|=\delta$; it is continuous and $0<t<h$. The chord $\{x\in K:\langle x,e(\phi)\rangle=t(\phi)\}$ has the ends
+$E_\pm(\phi)=c(\phi)\pm\ell(\phi)e'(\phi)$, where $c$ is its midpoint and $\ell>0$; $c$ and $\ell$ are continuous.
+
+\medskip\noindent\textbf{Step 1 (Dupin; Meyer--Reisner in the plane).} \emph{$h_{K_\delta}(e(\phi))=t(\phi)$, $t$ is $C^1$, $K_\delta$ is strictly convex, and $c(\phi)$ is its boundary
+point with outer normal $e(\phi)$.}
+
+Fix $\phi$ and write $K=\{se(\phi)+ye'(\phi):|s|\le h,\ -f(-s)\le y\le f(s)\}$, where $f$ is concave on $[-h,h]$; the lower bound for $y$ comes from $K=-K$. Then
+$c=te+\frac12(f(t)-f(-t))e'$. Let $t\le s\le h$. By concavity
+\[
+f(s)+f(-t)\le f(t)+f(s-2t),\qquad f(t)+f(-s)\le f(-t)+f(2t-s),
+\]
+because in both cases the arguments on the left are the outer ones and the sums of the arguments agree. This says that the reflection $x\mapsto2c-x$ maps the chord of $K$ at the
+level $s$ into the chord at the level $2t-s$. So the cap $U=\{x\in K:\langle x,e(\phi)\rangle\ge t\}$ satisfies $2c-U\subset K$. Let $\psi\in\R$ and
+$H=\{x:\langle x,e(\psi)\rangle\ge\langle c(\phi),e(\psi)\rangle\}$. Up to null sets the reflection maps $U\setminus H$ into $(K\cap H)\setminus U$; hence $|K\cap H|\ge|U|=\delta$,
+that is,
+\begin{equation}\label{MR}
+\langle c(\phi),e(\psi)\rangle\le t(\psi)\qquad\text{for all }\phi,\psi,\text{ with equality for }\psi=\phi.
+\end{equation}
+So $c(\phi)\in K_\delta$ and $h_{K_\delta}(e(\phi))=t(\phi)$. By \eqref{MR}, used twice,
+$\langle c(\phi),e(\psi)-e(\phi)\rangle\le t(\psi)-t(\phi)\le\langle c(\psi),e(\psi)-e(\phi)\rangle$. As $c$ is continuous, $t\in C^1$ and $t'=\langle c,e'\rangle$, which gives the rest.
+
+\medskip
+From now on $K_\delta=\lambda K$. Then $t=\lambda h$, $0<\lambda<1$, $K$ is strictly convex, $h\in C^1$, and with the boundary point $X=he+h'e'$ of $K$ with normal $e$ we have $c=\lambda X$,
+\begin{equation}\label{eq}
+E_\pm=\lambda X\pm\ell e',\qquad |E_+|^2-|E_-|^2=4\lambda\ell h'.
+\end{equation}
+Since $(TK)_\delta=T(K_\delta)$ for $T\in SL(2)$, every body $TK$ satisfies the hypotheses with the same $\delta$ and $\lambda$.
+
+\medskip\noindent\textbf{Step 2 (regularity).} \emph{$\partial K$ is a $C^1$ curve, $h\in C^2$, $h+h''>0$, and $\ell\in C^1$. The polar angles $\alpha_\pm(\phi)$ of $E_\pm(\phi)$ with
+$\phi-\frac\pi2<\alpha_-<\alpha_+<\phi+\frac\pi2$ are $C^1$ functions with $\alpha_\pm'>0$ and $\alpha_\pm(\phi+\pi)=\alpha_\pm(\phi)+\pi$.}
+
+(a) Suppose that a boundary point $p$ of $K$ has more than one outer unit normal. Then $X=p$ on an interval $I$ of positive length, so $-E_-(\phi)=E_+(\phi)-2\lambda p$ for $\phi\in I$.
+Hence $\partial K$ contains the arc $\Gamma=\{E_+(\phi):\phi\in I\}$ and its translate $\Gamma-2\lambda p$; $\Gamma$ is not a point, because $E_+(\phi)-\lambda p$ has the direction $e'(\phi)$. Let
+$y$ be a point in the relative interior of $\Gamma$ at which $K$ has only one outer unit normal $n$. As $\Gamma$ contains no segment, $K$ near $y-2\lambda p$ is the translate of $K$ near
+$y$. So $n$ is also an outer normal at $y-2\lambda p\ne y$, which is impossible for a strictly convex body. So every boundary point has one normal, and $\partial K$ is $C^1$.
+
+(b) The line $\{\langle x,e(\phi)\rangle=\lambda h(\phi)\}$ is a $C^1$ function of $\phi$, and it is not tangent to $\partial K$ at $E_\pm(\phi)$, as it meets the interior of $K$. By the
+implicit function theorem $E_\pm\in C^1$. So $X=(E_++E_-)/(2\lambda)$, $h'=\langle X,e'\rangle$ and $\ell$ are $C^1$, $h\in C^2$, and $X'=(h+h'')e'$.
+
+(c) Fix $\phi$ and let $f$ be as in Step 1; now $f$ is $C^1$ in $(-h,h)$ and strictly concave. From $\langle E_\pm,e\rangle=\lambda h$ we get $\langle E_\pm',e\rangle=\lambda h'-\langle E_\pm,e'\rangle=\mp\ell$.
+As $E_\pm'$ is tangent to $\partial K$ at $E_+=te+f(t)e'$ and $E_-=te-f(-t)e'$, we have $E_+'=-\ell(e+f'(t)e')$ and $E_-'=\ell(e+f'(-t)e')$. Adding, $2\lambda(h+h'')=\ell(f'(-t)-f'(t))>0$.
+
+(d) $\alpha_\pm$ exist, as $\langle E_\pm,e\rangle=t>0$. By $\langle E_\pm',e\rangle=\mp\ell\ne0$ both ends move counterclockwise along $\partial K$ with non-zero speed; so $\alpha_\pm'>0$. The last
+claim follows from $E_\pm(\phi+\pi)=-E_\pm(\phi)$.
+
+\smallskip
+In particular $0<\alpha_+-\alpha_-<\pi$: \emph{$\alpha_+(\phi)$ and $\alpha_-(\phi)$ are different points of $S$.} By \eqref{eq}
+\begin{equation}\label{D}
+D(\phi):=Q(\alpha_+(\phi))-Q(\alpha_-(\phi))=4\lambda\,\ell(\phi)h'(\phi).
+\end{equation}
+
+\noindent\textbf{Step 3 (critical points).} Let $N(\beta)$ be the normal angle of $K$ at $\rho(\beta)e(\beta)$, an increasing homeomorphism of $\R$ with $N(\beta+\pi)=N(\beta)+\pi$. The tangent at this
+point has the direction $e'(N)$, and $X(N)=h(N)e(N)+h'(N)e'(N)$ has the polar angle $\beta$; so
+\[
+\frac{\rho'(\beta)}{\rho(\beta)}=\tan(\beta-N(\beta))=\frac{h'(N(\beta))}{h(N(\beta))}.
+\]
+Thus $Q'(\beta)$ and $h'(N(\beta))$ have the same sign, and if they vanish, then $N(\beta)=\beta$. Consequently $\mathrm{Crit}:=\{h'=0\}=\{Q'=0\}$ on $S$, $N$ maps each component of $S\setminus\mathrm{Crit}$ onto
+itself, and $h'$ and $Q'$ have the same sign there.
+
+\medskip\noindent\textbf{Step 4 (main step).} \emph{Suppose that $h$ is not constant, that $h'$ has at most two sign changes on $S$, and that $\mathrm{Crit}$ contains no interval. Then $\mathrm{Crit}$ consists of
+two points of $S$, and $h''\ne0$ at both.}
+
+There are $m<M<m+\pi$ in $\mathrm{Crit}$ with $h'\ge0$ on $[m,M]$ and $h'\le0$ on $[M,m+\pi]$. By Step 3 the same holds for $Q'$, and $Q$ is strictly increasing on $[m,M]$ and strictly decreasing on
+$[M,m+\pi]$. So if $Q$ takes the same value at two different points of $S$, then one of them is in $(m,M)$ and the other in $(M,m+\pi)$ modulo $\pi$. Let $\phi\in\mathrm{Crit}$. By \eqref{D} this applies to
+$\alpha_-(\phi)$ and $\alpha_+(\phi)$. After adding a multiple of $\pi$ to $\phi$ we have, as $0<\alpha_+-\alpha_-<\pi$, either
+\[
+\text{(I)}\ \ \alpha_-(\phi)\in(m,M),\ \alpha_+(\phi)\in(M,m+\pi),\qquad\text{or}\qquad\text{(II)}\ \ \alpha_-(\phi)\in(M-\pi,m),\ \alpha_+(\phi)\in(m,M).
+\]
+As $\alpha_\pm$ are increasing, the $\phi\in\R$ with (I) form an interval, and $D$ is strictly decreasing on it; so this interval contains at most one zero of $D$. In the same way the $\phi$ with (II) form
+an interval on which $D$ is strictly increasing. So $\mathrm{Crit}$ has at most two points in $S$, i.e.\ $\mathrm{Crit}=\{m,M\}$. Hence $Q'>0$ on $(m,M)$ and $Q'<0$ on $(M,m+\pi)$, and
+for $\phi\in\mathrm{Crit}$ the derivative $D'(\phi)=Q'(\alpha_+)\alpha_+'-Q'(\alpha_-)\alpha_-'$ is negative in case (I) and positive in case (II). By \eqref{D}, $D'(\phi)=4\lambda\ell(\phi)h''(\phi)$ for
+$\phi\in\mathrm{Crit}$.
+
+\medskip\noindent\textbf{Step 5 (the action of $SL(2)$).} Suppose that $K$ is not an ellipse; then no $h_{TK}$, $T\in SL(2)$, is constant (here $h_{TK}(\phi)$ means $h_{TK}(e(\phi))$). Let $G$ be the set of
+$T\in SL(2)$ for which $h_{TK}'$ has at most two sign changes on $S$, and $\Sigma$ the set of $T$ for which $h_{TK}$ is constant on some interval. As $h_{TK}(\phi)=h_K(T^{\mathsf t}e(\phi))$ and
+$h_K\in C^2(\R^2\setminus\{0\})$, the map $T\mapsto h_{TK}\in C^2(S)$ is continuous. So $G$ is closed, and \emph{every $T\in G\setminus\Sigma$ is an interior point of $G$}: by Step 4, applied to $TK$,
+$h_{TK}'$ has exactly two zeros on $S$, both simple, and this persists for all $T'$ near $T$.
+
+(a) \emph{$G\setminus\Sigma\ne\varnothing$.} Let $T=\mathrm{diag}(\mu^{-1/2},\mu^{1/2})$, and let $\psi$ be the polar angle of $(\cos\phi,\mu\sin\phi)$; $\phi\mapsto\psi$ is a diffeomorphism of $S$. With
+$X=(x_1,x_2)$, $h_{TK}'(\phi)$ is a positive multiple of $w_\mu(\psi)=x_2(\psi)\cos\psi-\mu^{-2}x_1(\psi)\sin\psi$. As $\mu\to\infty$, $w_\mu\to w=x_2\cos\psi$ in $C^1(S)$. On
+$[-\frac\pi2,\frac\pi2]$ the function $x_2$ increases from $-h(\frac\pi2)$ to $h(\frac\pi2)$, and $x_2'=(h+h'')\cos\psi$. So $w$ has exactly two zeros on $S$: $\frac\pi2$, where $w'=-h(\frac\pi2)<0$, and the zero $\psi_1$
+of $x_2$, where $w'=(h+h'')\cos^2\psi_1>0$. Both are simple; so for large $\mu$ also $w_\mu$, and hence $h_{TK}'$, has exactly two zeros, both simple.
+
+(b) \emph{$G\ne SL(2)$.} The perimeter $\int_0^{\pi}h_{TK}\,d\phi$ of $TK$ (up to a factor) is continuous in $T$ and tends to infinity with $\|T\|$; let $T$ be a minimiser and $H=h_{TK}$. For a symmetric matrix $A$ with
+trace $0$ put $q(\phi)=\langle Ae(\phi),e(\phi)\rangle$; then $q''=-4q$, and differentiating at $\exp(sA)T$, $s=0$, we get
+$0=\int_0^\pi\langle He+H'e',Ae\rangle\,d\phi=\int_0^\pi(Hq+\frac12H'q')\,d\phi=3\int_0^\pi Hq\,d\phi$. So $H$, and therefore $H'$, is orthogonal to $\cos2\phi$ and $\sin2\phi$; $H'$ is also orthogonal to $1$. If $T$ were in $G$,
+there would be $m\le M\le m+\pi$ with $H'\ge0$ on $[m,M]$ and $H'\le0$ on $[M,m+\pi]$; but
+$\sin(\phi-m)\sin(M-\phi)=\frac12(\cos(2\phi-m-M)-\cos(M-m))$ has the same signs and is orthogonal to $H'$. So $H'=0$, a contradiction.
+
+(c) \emph{Modulo rotations $\Sigma$ is countable.} $G$ and $\Sigma$ are invariant under $T\mapsto UT$, $U\in SO(2)$; so they are described by subsets $G'$, $\Sigma'$ of the set $\mathcal P$ of positive definite
+matrices $P=T^{\mathsf t}T$ of determinant $1$, which is homeomorphic to the plane. If $h_{TK}=r$ on an interval, then $\partial(TK)$ contains an arc of the circle $|x|=r$, i.e.\ $\partial K$ contains an arc of the ellipse
+$\langle Px,x\rangle=r^2$. Different $P\in\mathcal P$ give different ellipses, and two different ellipses with centre $0$ have at most four common points. So the open arcs that belong to different $P\in\Sigma'$ are disjoint, and
+$\Sigma'$ is countable.
+
+\emph{End of the proof.} Let $P_0\in G'\setminus\Sigma'$ and $P_1\in\mathcal P\setminus G'$, by (a) and (b). There are uncountably many arcs in $\mathcal P$ from $P_0$ to $P_1$ that are pairwise disjoint except for their end points;
+so one of them, $P(s)$, $0\le s\le1$, does not meet $\Sigma'$ for $0<s<1$. Let $s^*$ be the largest number with $P([0,s^*])\subset G'$; it exists, as $G'$ is closed, and $s^*<1$. Then $P(s^*)\in G'\setminus\Sigma'$ is an interior point of
+$G'$, which contradicts the choice of $s^*$. So $K$ is an ellipse. \qed
+
+\medskip\noindent\textbf{Where the hypotheses are used.} $K=-K$: in Step 1; in Step 2(a) and (c); and through the period $\pi$ in Step 4 (on the circle $S$ the function $Q$ has one maximum and one minimum) and in Step 5(b) (four sign
+changes on $S$). Without symmetry $Q$ is a function on $\R/2\pi\Z$ with two maxima and two minima for eccentric $T$, and the two ends of the chord at a critical point can lie on two different increasing arcs; then Step 4 breaks
+down, and non-elliptic solutions exist (Alfonseca, Nazarov, Ryabogin, Stancu and Yaskin). $\delta<\frac12|K|$, i.e.\ $\lambda>0$: in Step 2 (division by $\lambda$) and for $\alpha_+\ne\alpha_-$ on $S$; for $\lambda=0$ the two ends are
+opposite points and \eqref{D} is empty. $K_\delta=\lambda K$, and not only $K_\delta=L$ for some $L$: in \eqref{D} together with Step 3, i.e.\ the critical points of $h$ are the zeros of $D$. This cannot be dropped: if
+$K=-K$ is strictly convex with $\partial K$ of class $C^1$, then $\partial K$ is an invariant curve of the outer billiard about each $K_\delta$.
+\end{document}

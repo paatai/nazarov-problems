@@ -1,0 +1,44 @@
+p=0.05 eta=0.5: 8 blocks, lacunary: True, block lengths [1, 5, 29, 173, 1037, 6221, 37325, 223949]
+   largest Fourier coefficient outside {0} and the blocks: 2.6e-13; mean 0.050000; min 0.0000, max 1.0000
+   n = 0: int P_n^2(1-P_n)^2 = 0.00226, |P_J - P_n|^2 = 0.01687 (negative frequencies: 0.00844), measure of [P_n > 1/2] = 0.0000
+   n = 1: int P_n^2(1-P_n)^2 = 0.00306, |P_J - P_n|^2 = 0.01574 (negative frequencies: 0.00787), measure of [P_n > 1/2] = 0.0000
+   n = 2: int P_n^2(1-P_n)^2 = 0.00393, |P_J - P_n|^2 = 0.01421 (negative frequencies: 0.00711), measure of [P_n > 1/2] = 0.0000
+   n = 3: int P_n^2(1-P_n)^2 = 0.00465, |P_J - P_n|^2 = 0.01225 (negative frequencies: 0.00612), measure of [P_n > 1/2] = 0.0000
+   n = 4: int P_n^2(1-P_n)^2 = 0.00502, |P_J - P_n|^2 = 0.00992 (negative frequencies: 0.00496), measure of [P_n > 1/2] = 0.0014
+   n = 5: int P_n^2(1-P_n)^2 = 0.00507, |P_J - P_n|^2 = 0.00741 (negative frequencies: 0.00371), measure of [P_n > 1/2] = 0.0095
+   n = 6: int P_n^2(1-P_n)^2 = 0.00497, |P_J - P_n|^2 = 0.00488 (negative frequencies: 0.00244), measure of [P_n > 1/2] = 0.0148
+   n = 7: int P_n^2(1-P_n)^2 = 0.00479, |P_J - P_n|^2 = 0.00239 (negative frequencies: 0.00120), measure of [P_n > 1/2] = 0.0203
+   n = 8: int P_n^2(1-P_n)^2 = 0.00455, |P_J - P_n|^2 = 0.00000 (negative frequencies: 0.00000), measure of [P_n > 1/2] = 0.0244
+p=0.05 eta=0.9: 8 blocks, lacunary: True, block lengths [1, 5, 29, 173, 1037, 6221, 37325, 223949]
+   largest Fourier coefficient outside {0} and the blocks: 2.6e-13; mean 0.050000; min 0.0000, max 1.0000
+   n = 0: int P_n^2(1-P_n)^2 = 0.00226, |P_J - P_n|^2 = 0.01687 (negative frequencies: 0.00844), measure of [P_n > 1/2] = 0.0000
+   n = 1: int P_n^2(1-P_n)^2 = 0.00306, |P_J - P_n|^2 = 0.01574 (negative frequencies: 0.00787), measure of [P_n > 1/2] = 0.0000
+   n = 2: int P_n^2(1-P_n)^2 = 0.00393, |P_J - P_n|^2 = 0.01421 (negative frequencies: 0.00711), measure of [P_n > 1/2] = 0.0000
+   n = 3: int P_n^2(1-P_n)^2 = 0.00465, |P_J - P_n|^2 = 0.01225 (negative frequencies: 0.00612), measure of [P_n > 1/2] = 0.0000
+   n = 4: int P_n^2(1-P_n)^2 = 0.00502, |P_J - P_n|^2 = 0.00992 (negative frequencies: 0.00496), measure of [P_n > 1/2] = 0.0014
+   n = 5: int P_n^2(1-P_n)^2 = 0.00507, |P_J - P_n|^2 = 0.00741 (negative frequencies: 0.00371), measure of [P_n > 1/2] = 0.0095
+   n = 6: int P_n^2(1-P_n)^2 = 0.00497, |P_J - P_n|^2 = 0.00488 (negative frequencies: 0.00244), measure of [P_n > 1/2] = 0.0148
+   n = 7: int P_n^2(1-P_n)^2 = 0.00479, |P_J - P_n|^2 = 0.00239 (negative frequencies: 0.00120), measure of [P_n > 1/2] = 0.0203
+   n = 8: int P_n^2(1-P_n)^2 = 0.00455, |P_J - P_n|^2 = 0.00000 (negative frequencies: 0.00000), measure of [P_n > 1/2] = 0.0244
+p=0.2 eta=0.5: 8 blocks, lacunary: True, block lengths [1, 5, 29, 173, 1037, 6221, 37325, 223949]
+   largest Fourier coefficient outside {0} and the blocks: 5.6e-13; mean 0.200000; min 0.0000, max 1.0000
+   n = 0: int P_n^2(1-P_n)^2 = 0.02560, |P_J - P_n|^2 = 0.08362 (negative frequencies: 0.04181), measure of [P_n > 1/2] = 0.0000
+   n = 1: int P_n^2(1-P_n)^2 = 0.02636, |P_J - P_n|^2 = 0.07082 (negative frequencies: 0.03541), measure of [P_n > 1/2] = 0.0000
+   n = 2: int P_n^2(1-P_n)^2 = 0.02439, |P_J - P_n|^2 = 0.05764 (negative frequencies: 0.02882), measure of [P_n > 1/2] = 0.0574
+   n = 3: int P_n^2(1-P_n)^2 = 0.02192, |P_J - P_n|^2 = 0.04544 (negative frequencies: 0.02272), measure of [P_n > 1/2] = 0.1046
+   n = 4: int P_n^2(1-P_n)^2 = 0.01991, |P_J - P_n|^2 = 0.03448 (negative frequencies: 0.01724), measure of [P_n > 1/2] = 0.1209
+   n = 5: int P_n^2(1-P_n)^2 = 0.01801, |P_J - P_n|^2 = 0.02452 (negative frequencies: 0.01226), measure of [P_n > 1/2] = 0.1380
+   n = 6: int P_n^2(1-P_n)^2 = 0.01629, |P_J - P_n|^2 = 0.01552 (negative frequencies: 0.00776), measure of [P_n > 1/2] = 0.1519
+   n = 7: int P_n^2(1-P_n)^2 = 0.01474, |P_J - P_n|^2 = 0.00737 (negative frequencies: 0.00369), measure of [P_n > 1/2] = 0.1607
+   n = 8: int P_n^2(1-P_n)^2 = 0.01337, |P_J - P_n|^2 = 0.00000 (negative frequencies: 0.00000), measure of [P_n > 1/2] = 0.1678
+p=0.2 eta=0.9: 8 blocks, lacunary: True, block lengths [1, 5, 29, 173, 1037, 6221, 37325, 223949]
+   largest Fourier coefficient outside {0} and the blocks: 5.6e-13; mean 0.200000; min 0.0000, max 1.0000
+   n = 0: int P_n^2(1-P_n)^2 = 0.02560, |P_J - P_n|^2 = 0.08362 (negative frequencies: 0.04181), measure of [P_n > 1/2] = 0.0000
+   n = 1: int P_n^2(1-P_n)^2 = 0.02636, |P_J - P_n|^2 = 0.07082 (negative frequencies: 0.03541), measure of [P_n > 1/2] = 0.0000
+   n = 2: int P_n^2(1-P_n)^2 = 0.02439, |P_J - P_n|^2 = 0.05764 (negative frequencies: 0.02882), measure of [P_n > 1/2] = 0.0574
+   n = 3: int P_n^2(1-P_n)^2 = 0.02192, |P_J - P_n|^2 = 0.04544 (negative frequencies: 0.02272), measure of [P_n > 1/2] = 0.1046
+   n = 4: int P_n^2(1-P_n)^2 = 0.01991, |P_J - P_n|^2 = 0.03448 (negative frequencies: 0.01724), measure of [P_n > 1/2] = 0.1209
+   n = 5: int P_n^2(1-P_n)^2 = 0.01801, |P_J - P_n|^2 = 0.02452 (negative frequencies: 0.01226), measure of [P_n > 1/2] = 0.1380
+   n = 6: int P_n^2(1-P_n)^2 = 0.01629, |P_J - P_n|^2 = 0.01552 (negative frequencies: 0.00776), measure of [P_n > 1/2] = 0.1519
+   n = 7: int P_n^2(1-P_n)^2 = 0.01474, |P_J - P_n|^2 = 0.00737 (negative frequencies: 0.00369), measure of [P_n > 1/2] = 0.1607
+   n = 8: int P_n^2(1-P_n)^2 = 0.01337, |P_J - P_n|^2 = 0.00000 (negative frequencies: 0.00000), measure of [P_n > 1/2] = 0.1678

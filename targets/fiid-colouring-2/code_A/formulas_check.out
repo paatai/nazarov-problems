@@ -1,0 +1,79 @@
+Curated by Paata Ivanisvili
+simulate_rule (random regular multigraph, 3000000 vertices, seed 5) and then formulas.py, for the same thresholds
+
+=== d=4 q=3 J=3 thresholds 4200 3300 2500
+--- simulation
+density of I 0.22986
+frequencies of the classes (per directed edge):
+  round 1: a 0.14916 b 0.05608 c 0.04012 d 0.11282
+  round 2: a 0.05504 b 0.02638 c 0.05950 d 0.02180
+  round 3: a 0.00463 b 0.00180 c 0.00901 d 0.00251
+  left over: 0.00142
+vertices without admissible colour: 0 of 3000000; largest chain 21
+uncoloured at time t (fraction of all vertices):  0.00:0.77014  0.01:0.71385  0.03:0.57559  0.06:0.38566  0.10:0.24498  0.20:0.12553  0.40:0.06126
+--- formulas
+density of I 0.22983
+frequencies of the classes (per directed edge):
+  round 1: c 0.04000 d 0.11296
+  round 2: c 0.05964 d 0.02174
+  round 3: c 0.00898 d 0.00249
+  left over: 0.00141
+uncoloured at time t (fraction of all vertices):  0.00:0.77017  0.01:0.71392  0.03:0.57603  0.06:0.38624  0.10:0.24542  0.20:0.12580  0.40:0.06157
+
+=== d=6 q=4 J=4 thresholds 6300 5200 4100 3500
+--- simulation
+density of I 0.07196
+frequencies of the classes (per directed edge):
+  round 1: a 0.14513 b 0.16503 c 0.08985 d 0.20537
+  round 2: a 0.01377 b 0.03384 c 0.16870 d 0.02449
+  round 3: a 0.00015 b 0.00015 c 0.00958 d 0.00000
+  round 4: a 0.00000 b 0.00000 c 0.00000 d 0.00000
+  left over: 0.00000
+vertices without admissible colour: 0 of 3000000; largest chain 61
+uncoloured at time t (fraction of all vertices):  0.00:0.92804  0.01:0.79026  0.03:0.43150  0.06:0.11954  0.10:0.04519  0.20:0.00853  0.40:0.00047
+--- formulas
+density of I 0.07204
+frequencies of the classes (per directed edge):
+  round 1: c 0.09000 d 0.20538
+  round 2: c 0.16846 d 0.02437
+  round 3: c 0.00954 d 0.00000
+  round 4: c 0.00000 d 0.00000
+  left over: 0.00000
+uncoloured at time t (fraction of all vertices):  0.00:0.92796  0.01:0.79010  0.03:0.43103  0.06:0.11932  0.10:0.04525  0.20:0.00847  0.40:0.00047
+
+=== d=7 q=3 J=5 thresholds 7050 5600 4900 4200 3300
+--- simulation
+density of I 0.12482
+frequencies of the classes (per directed edge):
+  round 1: a 0.15651 b 0.01066 c 0.00249 d 0.12552
+  round 2: a 0.14160 b 0.07001 c 0.04217 d 0.10580
+  round 3: a 0.00699 b 0.01184 c 0.06733 d 0.00681
+  round 4: a 0.00002 b 0.00002 c 0.00259 d 0.00000
+  round 5: a 0.00000 b 0.00000 c 0.00000 d 0.00000
+  left over: 0.00000
+vertices without admissible colour: 325727 of 3000000; largest chain 1932513
+uncoloured at time t (fraction of all vertices):  0.00:0.87518  0.01:0.02369  0.03:0.01673  0.06:0.01065  0.10:0.00627  0.20:0.00200  0.40:0.00033
+--- formulas
+density of I 0.12487
+frequencies of the classes (per directed edge):
+  round 1: c 0.00250 d 0.12541
+  round 2: c 0.04215 d 0.10573
+  round 3: c 0.06721 d 0.00685
+  round 4: c 0.00261 d 0.00000
+  round 5: c 0.00000 d 0.00000
+  left over: 0.00000
+uncoloured at time t (fraction of all vertices):  0.00:0.87513  0.01:0.00905  0.03:0.00698  0.06:0.00487  0.10:0.00312  0.20:0.00116  0.40:0.00025
+
+In the last case condition (C) fails, and a chain of forced colourings contains most vertices; so only the numbers of phase 1 can be compared.
+
+=== density of I for the thresholds of Proposition 3 (formulas.py)
+d=7: density of I 0.29862
+d=7: uncoloured at time t (fraction of all vertices):  0.00:0.70138  0.01:0.56610  0.03:0.13672  0.06:0.08086  0.10:0.05376  0.20:0.02846  0.40:0.01297
+d=10: density of I 0.24960
+d=10: uncoloured at time t (fraction of all vertices):  0.00:0.75040  0.01:0.57763  0.03:0.08726  0.06:0.04173  0.10:0.02106  0.20:0.00556  0.40:0.00071
+
+=== simulate_adaptive on random regular multigraphs with 1000000 vertices, J=100, alpha=0.01
+sim n=1000000 d=7 q=3 J=100: density I 0.29857 leftover 0.00589 conflicts 7 largest cascade 1298 at t=0.0142
+ uncoloured F-vertices at t: 0.000:0.70143 0.005:0.65472 0.010:0.56463 0.015:0.29531 0.020:0.19495 0.030:0.13718 0.050:0.09266 0.100:0.05390
+sim n=1000000 d=10 q=4 J=100: density I 0.24965 leftover 0.00424 conflicts 8 largest cascade 6174 at t=0.0138
+ uncoloured F-vertices at t: 0.000:0.75035 0.005:0.67957 0.010:0.57822 0.015:0.20771 0.020:0.13210 0.030:0.08710 0.050:0.05126 0.100:0.02100

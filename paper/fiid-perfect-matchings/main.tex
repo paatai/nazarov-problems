@@ -1,0 +1,890 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Factor of i.i.d. perfect matchings in Cayley graphs},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{maincorollary}[theorem]{Corollary}
+\newtheorem{quoted}{Theorem}
+\renewcommand{\thequoted}{\Alph{quoted}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\sm}{\smallsetminus}
+\newcommand{\sd}{\mathbin{\triangle}}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Cay}{Cay}
+\DeclareMathOperator{\rk}{rk}
+
+\begin{document}
+
+\title[FIID perfect matchings in Cayley graphs]{Factor of i.i.d.\ perfect matchings in Cayley graphs}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Version 1.1, 22 December 2026}
+
+\subjclass[2020]{Primary 05C70, 37A20; Secondary 03E15, 05C25, 05C63, 37A50, 60C05}
+\keywords{perfect matching, Cayley graph, factor of i.i.d., graphing, hyperfinite equivalence relation, amenable group, matching polytope}
+
+\begin{abstract}
+Lyons and Nazarov asked which Cayley graphs have a perfect matching that is a factor of independent, identically distributed random variables. We answer this question. Let $\Gamma$ be an infinite finitely generated group. If $\Gamma$ has a finite normal subgroup of odd order with infinite cyclic quotient, then no Cayley graph of $\Gamma$ has such a perfect matching. In all other cases every Cayley graph of $\Gamma$ has one. In particular, every one-ended Cayley graph has one; this answers a question of Bowen, Kun and Sabok. For non-amenable groups the result is due to Cs\'oka and Lippner, and for bipartite Cayley graphs to Lyons and Nazarov and to Bowen, Kun and Sabok; for abelian groups the perfect matchings are due to Weilacher. The main new step is the following theorem. Let $G$ be a one-ended vertex-transitive graph that is not bipartite. Then every hyperfinite probability measure preserving graphing whose components are isomorphic to $G$ has a measurable perfect matching. There is no assumption on the growth of $G$. The proof is based on Edmonds' description of the matching polytope. The same method gives measurable $k$-regular spanning subgraphs for every $k$ smaller than the degree, a criterion for graphings that are not transitive, and perfect matchings that are equivariant under all automorphisms of the graph. Groups with two ends are treated by a direct argument that is based on the theorems of Tutte and Hall.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question}
+Let $\Gamma$ be a finitely generated group and let $S=S^{-1}\subset\Gamma\sm\{1\}$ be a finite generating set. The \emph{Cayley graph} $\Cay(\Gamma,S)$ has the vertex set $\Gamma$ and the edges $\{g,gs\}$ with $g\in\Gamma$ and $s\in S$. The group acts on it by left multiplication. A \emph{perfect matching} is a set of pairwise disjoint edges that covers all vertices. Let $\Omega=[0,1]^\Gamma$ carry the product $\P$ of the Lebesgue measures, and let $(\gamma\omega)(g)=\omega(\gamma^{-1}g)$. A \emph{factor of i.i.d.}\ (FIID) perfect matching of $\Cay(\Gamma,S)$ is a measurable map $\Phi$ from $\Omega$ to the sets of edges such that for $\P$-almost every $\omega$ the set $\Phi(\omega)$ is a perfect matching and $\Phi(\gamma\omega)=\gamma\,\Phi(\omega)$ for all $\gamma\in\Gamma$. Lyons and Nazarov \cite[Section~1]{LN} asked about its existence:
+\begin{quote}
+Does one exist? In the case of the usual Cayley graph of $\Z$, the answer is no since the only invariant measure on perfect matchings is not mixing, yet every factor of independent random variables is mixing. However, this may be the only exception.
+\end{quote}
+They proved that the answer is yes for the bipartite Cayley graphs of non-amenable groups. Cs\'oka and Lippner \cite{CL} proved the same for all Cayley graphs of non-amenable groups. Bowen, Kun and Sabok \cite{BKS} settled the bipartite Cayley graphs of all groups. They found further exceptions, namely the bipartite Cayley graphs of the semidirect products $\Z\ltimes\Delta$ with a finite group $\Delta$ of odd order; these groups have two ends. For graphs that are not bipartite they expected a positive answer and asked \cite[Question~1.5]{BKS}:
+\begin{quote}
+Does every one-ended Cayley graph admit a factor of iid perfect matching a.s.?
+\end{quote}
+For amenable groups the question of Lyons and Nazarov is also stated as an open problem in the survey of Kechris and Marks \cite[Problem~14.5]{KM}. In this paper we answer these questions.
+
+\subsection{Results}
+\begin{theorem}\label{thm:main}
+Let $\Gamma$ be an infinite finitely generated group and let $S=S^{-1}\subset\Gamma\sm\{1\}$ be a finite generating set. Then $\Cay(\Gamma,S)$ has an FIID perfect matching if and only if $\Gamma$ has no finite normal subgroup $\Delta$ of odd order such that $\Gamma/\Delta$ is infinite cyclic.
+\end{theorem}
+
+So the answer depends on the group only, and not on the generating set. The exceptional groups are the semidirect products $\Z\ltimes\Delta$ with $\Delta$ finite of odd order, where $\Delta$ may be trivial. They have two ends. Hence every one-ended Cayley graph has an FIID perfect matching. For instance, this holds for $\langle a,t\mid tat^{-1}=a^2\rangle$ with the generators $a^{\pm1},t^{\pm1}$, and for all Cayley graphs of lamplighter groups and of lattices in the group $\mathrm{Sol}$.
+
+The main step is a theorem on graphings. The definitions are recalled in Section~\ref{s:prelim}. In particular, one-ended graphs are infinite, connected and locally finite.
+
+\begin{theorem}\label{thm:transitive}
+Let $G$ be a one-ended vertex-transitive graph that is not bipartite. Let $\cG$ be a hyperfinite graphing on $(X,\mu)$ such that the component of $\mu$-almost every point is isomorphic to $G$. Then $\cG$ has a measurable perfect matching.
+\end{theorem}
+
+There is no assumption on the growth of $G$. We also prove a criterion for graphings that need not be transitive. For a set $A$ of vertices, $\partial A$ is the set of edges with exactly one endpoint in $A$. If $w$ is a function on the edges, $w(F)$ is the sum of $w$ over the set $F$.
+
+\begin{theorem}\label{thm:general}
+Let $\cG$ be a hyperfinite graphing whose components are almost surely one-ended. Suppose that there are $c\in(0,1)$, $L\in\N$ and a Borel function $w$ on the edges of $\cG$ with values in $[c,1]$ such that almost every component of $\cG$ has the following properties.
+\begin{enumerate}
+\item[(a)] For every vertex, the sum of $w$ over the edges at this vertex is $1$.
+\item[(b)] $w(\partial A)\ge1+c$ for every finite set $A$ of vertices such that $|A|$ is odd and at least $3$.
+\item[(c)] Every vertex lies on a closed walk of odd length at most $L$.
+\end{enumerate}
+Then $\cG$ has a measurable perfect matching.
+\end{theorem}
+
+For a $d$-regular graphing one can take $w=1/d$. Then (b) says that $|\partial A|\ge d+1$ for all finite sets $A$ whose size is odd and at least $3$.
+
+A \emph{$k$-factor} of a graph is a set $F$ of edges such that every vertex lies on exactly $k$ edges of $F$. A \emph{measurable $k$-factor} of a graphing is a Borel set of edges that has this property at almost every vertex.
+
+\begin{theorem}\label{thm:factor}
+Let $G$ and $\cG$ be as in Theorem~\ref{thm:transitive} and let $d$ be the degree of $G$. Then $\cG$ has a measurable $k$-factor for every $k\in\{1,\dots,d-1\}$.
+\end{theorem}
+
+\begin{maincorollary}\label{cor:actions}
+Let $\Gamma$ be a finitely generated one-ended amenable group and let $S=S^{-1}\subset\Gamma\sm\{1\}$ be a finite generating set such that $\Cay(\Gamma,S)$ is not bipartite. Then, for every essentially free measure preserving action of $\Gamma$ on a standard probability space $X$, the graph on $X$ with the edges $\{x,s\cdot x\}$, $s\in S$, has a measurable $k$-factor for every $k\in\{1,\dots,|S|-1\}$, in particular a measurable perfect matching.
+\end{maincorollary}
+
+For even $k$ the statement on $k$-factors is elementary, because the edges $\{x,s^{\pm1}\cdot x\}$ form a $2$-factor if $s\in S$ and $s^2\ne1$, and the edges $\{x,s\cdot x\}$ form a perfect matching if $s\in S$ and $s^2=1$. For perfect matchings in bipartite graphs the corresponding statement is \cite[Corollary~1.2]{BKS}; see also \cite[Corollary~4.8]{BPZ}. Together with Remark~\ref{rem:borel} and Proposition~\ref{prop:dihedral} on groups with two ends this answers a question of Kun \cite[Question~5.1]{Kun} for amenable groups. Let $\Gamma$ be an infinite finitely generated amenable group. Then the graphs $\{\{x,s\cdot x\}:x\in X,\ s\in S\}$ have measurable perfect matchings for all free ergodic measure preserving actions of $\Gamma$ on standard probability spaces $X$ and all finite generating sets $S=S^{-1}\subset\Gamma\sm\{1\}$ if and only if $\Gamma$ is not one of the exceptional groups in Theorem~\ref{thm:main}. For the exceptional groups one can take a Bernoulli shift, by Theorem~\ref{thm:main}.
+
+The last result concerns all automorphisms. Let $G=(V,E)$ be a vertex-transitive graph. An \emph{$\Aut(G)$-FIID perfect matching} of $G$ is defined as above, with $[0,1]^V$ and $\Aut(G)$ in place of $[0,1]^\Gamma$ and $\Gamma$, and similarly for $k$-factors. The graph $G$ is \emph{amenable} if $\inf|\partial F|/|F|=0$ over all finite nonempty sets $F\subset V$.
+
+\begin{maincorollary}\label{cor:aut}
+Every amenable one-ended vertex-transitive graph $G$ has an $\Aut(G)$-FIID perfect matching. If $G$ is not bipartite and $d$ is its degree, then $G$ has an $\Aut(G)$-FIID $k$-factor for every $k\in\{1,\dots,d-1\}$.
+\end{maincorollary}
+
+For perfect matchings in bipartite graphs this is due to Bowen, Kun and Sabok. Their paper is an unrefereed preprint. We therefore include in Appendix~\ref{s:appendix} a complete version of their proof in the case that we need, so that Theorem~\ref{thm:main} depends only on refereed results and on this paper.
+
+\subsection{What was known}\label{ss:known}
+\emph{Non-amenable groups.} Theorem~\ref{thm:main} for non-amenable groups is \cite[Theorem~1.1]{CL}. For bipartite Cayley graphs it was proved before in \cite[Theorem~1.1]{LN}, with matchings that are equivariant under all automorphisms \cite[Theorem~2.4]{LN}; this was extended to regular bipartite quasi-transitive unimodular non-amenable graphs in \cite{BHT}. Every infinite Cayley graph has a random perfect matching whose law is invariant under the group \cite[Corollary~1.3]{CL}, but in general such a matching is not a factor of i.i.d.
+
+\emph{Abelian groups.} For the usual Cayley graphs of $\Z^d$, $d\ge2$, a positive answer is attributed to Tim\'ar \cite{Ti1} (unrefereed preprint) in \cite[Section~1]{LN}; matchings that are equivariant under all automorphisms are constructed in \cite[Corollary~5.1]{BHTl}. Weilacher \cite[Theorem~2]{We} determined the Borel edge chromatic numbers of the free parts of the Bernoulli shifts of finitely generated abelian groups, for every generating set. This contains the existence part of Theorem~\ref{thm:main} for abelian groups. For one-ended abelian groups this number is $|S|$, and the same holds for all free Borel actions. So \cite[Theorem~2]{We} contains Corollary~\ref{cor:actions} for abelian groups, because the union of $k$ colour classes is a $k$-factor. Borel edge colourings with $|S|$ colours are also constructed there for some groups that are not abelian, if $S$ contains suitable elements of a finite normal subgroup \cite[Corollary~2]{We}.
+
+\emph{Bipartite graphs.} Theorem~\ref{thm:main} for bipartite Cayley graphs is \cite[Theorem~1.4]{BKS} (unrefereed preprint). It follows from a theorem on graphings \cite[Theorem~1.1]{BKS}: a hyperfinite one-ended bipartite graphing with a positive measurable fractional perfect matching has a measurable perfect matching. In \cite[Theorem~4.7 and Corollary~4.8]{BPZ} this is extended to actions of amenable groups that need not preserve the measure; the proof is sketched there. Regular bipartite hyperfinite one-ended graphings also have $k$-factors \cite[Corollary~3.7]{BKS}; without the assumption of one end this holds if $k$ is even or the degree is odd \cite[Theorem~1.1]{BCW}. Borel edge colourings with $|S|$ colours are constructed in \cite{Mu} (unrefereed preprint) for all bipartite Schreier graphs of the groups in Proposition~\ref{prop:dihedral} and for some bipartite Schreier graphs of the groups in Proposition~\ref{prop:even}.
+
+\emph{Graphs that are not bipartite.} If $S$ contains an element of finite even order, then the answer is positive for a simple reason \cite[Section~14]{KM}; see the proof of Proposition~\ref{prop:dihedral}. The Schreier graphs of free Borel actions of non-amenable groups have Baire measurable perfect matchings \cite{KL} (unrefereed preprint). Measurable $k$-factors with even $k$ are known in some cases. Every hyperfinite one-ended graphing whose degrees are even has a measurable balanced orientation, that is, an orientation of the edges for which the in-degree and the out-degree agree at almost every vertex \cite[Corollary~3.8]{BKS}. Bowen, Conley and Weilacher \cite[Corollary~1.2]{BCW} deduce that every $2m$-regular hyperfinite one-ended graphing has a measurable $2$-factor if $m$ is odd, and a measurable $4$-factor if $m$ is even. By \cite[Theorem~1.1]{BCW}, their argument gives measurable $2j$-factors for all $j\le m$ such that $m$ is odd or $j$ is even. For some lattices, for instance the kagome lattice, FIID $2$-factors are contained in \cite[Theorem~1.1]{BHTl}. For graphings with large expansion a measurable version of Tutte's theorem does not seem to be known; see \cite[Section~7]{HST} (unrefereed preprint).
+
+As far as we know, Theorems~\ref{thm:transitive} and~\ref{thm:general} are new. So is Theorem~\ref{thm:factor}, except for the cases mentioned above, namely $d=2m$ and $k=2j$ with $m$ odd or $j$ even, and the lattices in \cite{BHTl}; for $k=2$ and even $d$ it answers a special case of \cite[Question~1]{BCW}. As far as we know, Theorem~\ref{thm:main} is new for amenable groups that are not abelian and Cayley graphs that are not bipartite, apart from the special cases in \cite{We} and \cite{KM} that were mentioned above.
+
+\subsection{The idea of the proof}
+Let $\cG$ be as in Theorem~\ref{thm:transitive} and let $d$ be the degree of $G$. Let $M$ be a measurable matching of $\cG$ whose unmatched set $U$ has small measure. We show that $M$ can be changed on a set of measure $\eps$ into a matching $M'$ whose unmatched set has measure at most $\eta$. Here $\eps$ depends only on $\mu(U)$ and tends to $0$ with $\mu(U)$, and $\eta>0$ is arbitrary. So we can iterate with $\eps_n=2^{-n}$, and by the Borel--Cantelli lemma the matchings converge to a perfect matching. No quantitative estimate for augmenting paths is needed.
+
+By hyperfiniteness we can cut $\cG$ into finite pieces with small boundary. By Edmonds' theorem it is then enough to find a function $z\ge0$ on the edges that is close to $\one_M$ in $L^1$, whose sum over the edges at each vertex is $1$, and that satisfies $z(\partial A)\ge1$ for all finite sets $A$ of odd size. The constant function $1/d$ satisfies these inequalities. Up to an exceptional class of graphs, in which a perfect matching is obvious, it satisfies them strictly if $|A|\ge3$. We choose
+\[
+z=(1-t)\,\one_M+\frac td+\text{a small correction},
+\]
+where $t$ is a slowly varying function on the edges that is $1$ near $U$ and has a small constant value $\delta$ far from $U$. The vertex sums of $(1-t)\one_M+t/d$ are equal to $1$ on $U$ and close to $1$ elsewhere. The errors are corrected by small alternating weights along odd cycles; this is the only place where we use that $G$ is not bipartite. Now let $A$ be a finite set of odd size. If $\partial A$ is large, then $z(\partial A)\ge1$ because $z\ge\delta/(2d)$. If $\partial A$ is small, then the diameter of $A$ is bounded, because $G$ has one end. So $t$ is almost constant on $\partial A$, and $z(\partial A)$ is approximately
+\[
+(1-t)\,|M\cap\partial A|+t\,\frac{|\partial A|}d,\qquad\text{where }\ \frac{|\partial A|}d\ge1+\frac1d .
+\]
+If $M$ has an edge in $\partial A$, this is larger than $1$. Otherwise $A$ contains a point of $U$, since $|A|$ is odd. Then $t$ is close to $1$ on $\partial A$, and again the sum is larger than $1$.
+
+The method of rounding a point of a matching polytope on a graphing is due to Bowen, Kun and Sabok. For bipartite graphs there are no inequalities for odd sets, but the statement about $M$ and $M'$ above is false (Remark~\ref{rem:bipartite}). The reason is that in a bipartite graph an unmatched point can only be cancelled by an unmatched point of the other colour. The proof in \cite{BKS} is therefore different.
+
+For a group with two ends we cut the group into finite pieces that are long in the direction of the ends, and show that all sufficiently long pieces have perfect matchings. If the condition in Tutte's theorem fails for a set $Y$ of vertices of a long piece, then a count of the edges at $Y$ shows that $Y$ misses a whole slab in the middle of the piece. This reduces the condition to the two halves, where it holds by the choice of the pieces.
+
+\subsection{Open questions}
+For free Borel actions of one-ended abelian groups there are Borel perfect matchings that cover every point, by \cite[Theorem~2]{We}. We do not know whether this holds for all groups in Corollary~\ref{cor:actions}. As far as we know, the question of Kun that is mentioned after Corollary~\ref{cor:actions} is open for non-amenable groups in general. For free groups of finite rank at least~$2$ with the standard generators the answer is negative: Nie \cite[Corollary~2.2]{Nie} (unrefereed preprint) constructs a free ergodic measure preserving action whose graph has no measurable perfect matching. For graphings that are not transitive, we do not know whether the uniformity in Theorem~\ref{thm:general} can be weakened, for instance to $w>0$, $w(\partial A)>1$ for finite odd sets $A$ with $|A|\ge3$, and an odd cycle in every component. For bipartite graphings such a statement is \cite[Theorem~1.1]{BKS}. A one-ended hyperfinite graphing with a measurable fractional perfect matching that vanishes on some edges need not have a measurable perfect matching \cite[Example~3.1]{BKS}. Another question in \cite[Question~1.6]{BKS} is whether every $d$-regular one-ended bipartite hyperfinite graphing has a measurable proper edge colouring with $d$ colours.
+
+\section{Preliminaries}\label{s:prelim}
+
+\subsection{Graphs}
+All graphs are simple and locally finite. Let $G=(V,E)$ be a graph. For $A\subset V$ let $\partial A$ be the set of edges with exactly one endpoint in $A$, let $E(A)$ be the set of edges with both endpoints in $A$, and let $G[A]=(A,E(A))$. For $x\in V$ let $E_x$ be the set of edges at $x$. We write $\dist$ for the graph distance and $B(x,n)$ for closed balls. For a function $z$ on $E$ and a finite set $F\subset E$ let $z(F)=\sum_{e\in F}z(e)$. If $A$ is finite, then
+\begin{equation}\label{eq:sum}
+\sum_{x\in A}z(E_x)=2z(E(A))+z(\partial A).
+\end{equation}
+The graph $G$ is \emph{one-ended} if it is infinite and connected and if $G[V\sm F]$ has exactly one infinite component for every finite set $F\subset V$. A \emph{matching} is a set $M\subset E$ of pairwise disjoint edges, and $U(M)$ is the set of vertices that lie on no edge of $M$. A finite set $A\subset V$ consists of the pairs in $M\cap E(A)$, of one endpoint of each edge of $M\cap\partial A$, and of the points of $A\cap U(M)$. So
+\begin{equation}\label{eq:parity}
+|A|\equiv|M\cap\partial A|+|A\cap U(M)|\pmod2 .
+\end{equation}
+
+\subsection{Graphings}\label{ss:graphings}
+Let $(X,\mu)$ be a standard probability space. A \emph{graphing} on $(X,\mu)$ is a graph with the vertex set $X$ and with bounded degrees whose set of edges, regarded as a symmetric subset $\cG$ of $X\times X$, is Borel, such that every Borel bijection $\theta\colon Y_1\to Y_2$ between Borel subsets of $X$ preserves $\mu$ if $\theta(x)$ lies in the component of $x$ for every $x\in Y_1$. Let $\cR\subset X\times X$ be the equivalence relation whose classes are the vertex sets of the components. It is Borel with countable classes. By the theorem of Lusin and Novikov \cite[Theorem~18.10]{Ke}, $\cR$ is a disjoint union of countably many graphs of Borel bijections between Borel sets. Hence we have the \emph{mass transport principle}
+\begin{equation}\label{eq:mtp}
+\int\sum_{y:(x,y)\in\cR}F(x,y)\,d\mu(x)=\int\sum_{y:(x,y)\in\cR}F(y,x)\,d\mu(x)
+\end{equation}
+for all Borel functions $F\ge0$ on $\cR$. If $N\subset X$ is a null set, then the union of the components that meet $N$ is a null set, and we may delete it. We do this without comment. Functions on the edges of $\cG$ are symmetric functions on $\cG$. Choices from finite sets are always made in a Borel way; this is possible by the theorem of Lusin and Novikov.
+
+A graphing is \emph{hyperfinite} if for every $\kappa>0$ there is a Borel equivalence relation $\cF\subset\cR$ with finite classes such that $\mu(\{x:\text{some neighbour }y\text{ of }x\text{ satisfies }(x,y)\notin\cF\})\le\kappa$. If, up to a null set, $\cR$ is an increasing union of Borel equivalence relations with finite classes, then $\cG$ is hyperfinite in this sense, because the degrees are finite. A matching of $\cG$ is \emph{Borel} if it is a Borel subset of $\cG$. It is a \emph{measurable perfect matching} if moreover $\mu(U(M))=0$. We say that two matchings $M$ and $M'$ \emph{differ} at $x$ if $M\cap E_x\ne M'\cap E_x$.
+
+\subsection{Matching polytopes}
+Let $H=(Q,E_H)$ be a finite graph and $k\in\N$. A \emph{$k$-matching} is a set $N$ of edges such that every vertex lies on at most $k$ edges of $N$. The $1$-matchings are the matchings.
+
+\begin{quoted}[Edmonds]\label{thm:edmonds}
+Let $H=(Q,E_H)$ be a finite graph and $\zeta\in\R^{E_H}$.
+\begin{enumerate}
+\item[(a)] $\zeta$ is a convex combination of indicator functions of matchings of $H$ if and only if $\zeta\ge0$, $\zeta(E_x)\le1$ for every $x\in Q$, and $2\zeta(E(A))\le|A|-1$ for every $A\subset Q$ with $|A|$ odd.
+\item[(b)] $\zeta$ is a convex combination of indicator functions of $k$-matchings of $H$ if and only if $0\le\zeta\le1$, $\zeta(E_x)\le k$ for every $x\in Q$, and $2\zeta(E(A))+2\zeta(I)\le k|A|+|I|-1$ for all $A\subset Q$ and $I\subset\partial A$ with $k|A|+|I|$ odd.
+\end{enumerate}
+Here $E_x$, $E(A)$ and $\partial A$ are taken in $H$.
+\end{quoted}
+
+See \cite{Ed} and \cite[Corollary~25.1a and Theorem~33.2]{Sch}.
+
+\section{Vertex-transitive graphs}\label{s:transitive}
+
+The following lemma is due to Cs\'oka and Lippner \cite[Lemmas~2.3 and~2.6, Corollary~2.7]{CL}. We include the proof.
+
+\begin{lemma}\label{lem:cuts}
+Let $G=(V,E)$ be an infinite connected vertex-transitive graph of degree $d$.
+\begin{enumerate}
+\item[(a)] $|\partial F|\ge d$ for every finite nonempty $F\subset V$.
+\item[(b)] Let $d\ge3$. Then either $|\partial F|\ge d+1$ for every finite $F\subset V$ with $|F|\ge2$, or every vertex $x$ lies in exactly one clique $K_x$ with $d$ vertices and on exactly one edge that has an endpoint outside $K_x$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For finite sets $A,B\subset V$ we have
+\begin{equation}\label{eq:submod}
+|\partial(A\cap B)|+|\partial(A\cup B)|\le|\partial A|+|\partial B|,\qquad
+|\partial(A\sm B)|+|\partial(B\sm A)|\le|\partial A|+|\partial B| .
+\end{equation}
+Indeed, the difference of the two sides is twice the number of edges between $A\sm B$ and $B\sm A$ in the first case, and twice the number of edges between $A\cap B$ and $V\sm(A\cup B)$ in the second case.
+
+(a) Let $\kappa$ be the minimum of $|\partial F|$ over all finite nonempty $F\subset V$, and let $F$ be a set of smallest size with $|\partial F|=\kappa$. If $\varphi\in\Aut(G)$ and $F\cap\varphi(F)\ne\emptyset$, then $|\partial(F\cap\varphi(F))|=\kappa$ by \eqref{eq:submod}, so $\varphi(F)=F$ by the minimality of $|F|$. Hence, if $x,y\in F$ and $\varphi(x)=y$, then $\varphi(F)=F$. So the stabilizer of $F$ acts transitively on $F$, and every vertex of $F$ lies on the same number $j$ of edges of $\partial F$. We have $j\ge1$ because $G$ is infinite and connected, and $d-j\le|F|-1$. So $\kappa=j|F|\ge j(d-j+1)=d+(j-1)(d-j)\ge d$.
+
+(b) Suppose that $|\partial F|=d$ for some finite $F$ with $|F|\ge2$, and choose such an $F$ of smallest size. If $|F|=2$, then $|\partial F|\ge2d-2>d$. So $|F|\ge3$. We claim that $F'=F$ for every set $F'$ with $|F'|=|F|$, $|\partial F'|=d$ and $F\cap F'\ne\emptyset$. Otherwise let $j=|F\sm F'|=|F'\sm F|\ge1$. If $j\ge2$, then $|\partial(F\sm F')|=d$ by \eqref{eq:submod} and (a), although $2\le|F\sm F'|<|F|$. If $j=1$, then in the same way $|\partial(F\cap F')|=d$, although $2\le|F\cap F'|<|F|$. Both contradict the choice of $F$.
+
+By the claim, applied to $F'=\varphi(F)$, the stabilizer of $F$ acts transitively on $F$. As in (a) we get $d=j|F|\ge d+(j-1)(d-j)$, so $j=1$ or $j=d$. If $j=d$, then $|F|=1$. So $j=1$ and $|F|=d$. Hence every vertex of $F$ has $d-1$ neighbours in $F$. So $F$ is a clique with $d$ vertices, and by transitivity every vertex lies in such a clique. A clique $K$ with $d$ vertices satisfies $|K|=|F|$ and $|\partial K|=d$. So the claim holds for $K$ in place of $F$, and different cliques with $d$ vertices are disjoint.
+\end{proof}
+
+We use the assumption of one end mainly through the following lemma.
+
+\begin{lemma}\label{lem:end}
+Let $G=(V,E)$ be a one-ended graph, let $x$ and $y$ be adjacent vertices, and let $k\in\N$. Then there are only finitely many finite sets $A\subset V$ such that $x\in A$, $G[A]$ is connected, $|\partial A|\le k$, and $y$ lies in the infinite component of $G[V\sm A]$.
+\end{lemma}
+
+\begin{proof}
+Suppose that there are infinitely many. As only finitely many connected sets of a given size contain $x$, there is a sequence $A_1,A_2,\dots$ of such sets with $|A_n|\to\infty$, and we may assume that it converges pointwise to a set $A\subset V$. Every edge of $\partial A$ belongs to $\partial A_n$ for all large $n$. So $|\partial A|\le k$. Clearly $x\in A$ and $y\notin A$.
+
+Let $j\in\N$. For large $n$ the set $A_n$ is not contained in $B(x,j)$, so a path in $G[A_n]$ from $x$ to a point outside this ball contains points at all distances $0,1,\dots,j$ from $x$. Hence $|A\cap B(x,j)|\ge j+1$. The infinite component of $G[V\sm A_n]$ contains $y$. So, in the same way, $|B(y,j)\sm A_n|\ge j+1$ for all $n$, and $|B(y,j)\sm A|\ge j+1$. As $j$ is arbitrary, $A$ and $V\sm A$ are infinite.
+
+Let $F$ be the finite set of the endpoints of the edges of $\partial A$. It is not empty, because it contains $x$. Every component of $G[V\sm F]$ contains a neighbour of a point of $F$. So there are finitely many components, and each of them is contained in $A$ or in $V\sm A$. As $A\sm F$ and $(V\sm A)\sm F$ are infinite, at least two components are infinite. This contradicts one-endedness.
+\end{proof}
+
+\begin{corollary}\label{cor:end}
+Let $G=(V,E)$ be a one-ended vertex-transitive graph. For every $k\in\N$ there is $D_k<\infty$ such that $\dist(p,p')\le D_k$ for all $p,p'\in A$ whenever $A\subset V$ is finite, $G[A]$ is connected and $|\partial A|\le k$.
+\end{corollary}
+
+\begin{proof}
+Let $A\ne\emptyset$ be such a set. The infinite component of $G[V\sm A]$ has a point $y$ that is adjacent to some $x\in A$, because $G$ is connected. Fix $o\in V$. By transitivity we may assume that $x=o$. There are finitely many neighbours $y$ of $o$, and by Lemma~\ref{lem:end} finitely many sets $A$ for each of them.
+\end{proof}
+
+\section{Perfect matchings: proof of Theorem~\ref{thm:transitive}}\label{s:proof}
+
+In this section $G=(V,E)$ is a one-ended vertex-transitive graph of degree $d$ that is not bipartite. We have $d\ge3$, because an infinite connected $2$-regular graph is a two-sided infinite path, which has two ends. If the second alternative in Lemma~\ref{lem:cuts}(b) holds, then the edges that are not contained in a clique with $d$ vertices form a perfect matching of $G$: the edge that leaves $K_x$ at $x$ is not contained in any clique with $d$ vertices, because $K_x$ is the only such clique that contains $x$. In a graphing whose components are isomorphic to $G$ these edges form a Borel set, and Theorem~\ref{thm:transitive} holds. So in this section we assume that
+\begin{equation}\label{eq:star}
+|\partial F|\ge d+1\qquad\text{for every finite }F\subset V\text{ with }|F|\ge2 .
+\end{equation}
+Let $L$ be the length of a shortest odd cycle of $G$. By transitivity every vertex lies on a cycle of length $L$. Let $b$ be the number of vertices in a ball of radius $L$.
+
+\subsection{A fractional perfect matching close to a given matching}
+
+\begin{proposition}\label{prop:correction}
+For every $\eps\in(0,1)$ there is an integer $R=R(G,\eps)\ge1$ with the following property. Let $M$ be a matching of $G$ and $U=U(M)$. Then there is a function $z\colon E\to[0,1]$ such that
+\begin{enumerate}
+\item[(i)] $z(E_x)=1$ for every $x\in V$;
+\item[(ii)] $z(\partial A)\ge1$ for every finite $A\subset V$ with $|A|$ odd;
+\item[(iii)] $\sum_{e\in E_x}|z(e)-\one_M(e)|\le\eps$ for every $x\in V$ with $\dist(x,U)>R$.
+\end{enumerate}
+If $M$ is a Borel matching of a graphing whose components are isomorphic to $G$, then there is a Borel function $z$ on its edges that has these properties in every component.
+\end{proposition}
+
+\begin{proof}
+Let $\delta=\eps/4$, let $k$ be the integer part of $2d/\delta$, let $D=D_k$ be the number from Corollary~\ref{cor:end}, and let $R$ be an integer with
+\begin{equation}\label{eq:R}
+R\ge\frac{dk\,(2D+2+b)}\delta .
+\end{equation}
+
+\emph{Step 1: interpolation.} For an edge $e$ let $\dist(e,U)$ be the smaller one of the distances of its endpoints to $U$ ($=\infty$ if $U=\emptyset$), and let
+\begin{equation}\label{eq:t}
+t(e)=\max\Bigl\{\delta,\ 1-\frac{\dist(e,U)}R\Bigr\}\in[\delta,1].
+\end{equation}
+If $p$ is an endpoint of $e$ and $p'$ is an endpoint of $e'$, then $\dist(e,U)\le\dist(p,U)\le\dist(p',U)+\dist(p,p')\le\dist(e',U)+1+\dist(p,p')$. By symmetry,
+\begin{equation}\label{eq:lip}
+|t(e)-t(e')|\le\frac{\dist(p,p')+1}R .
+\end{equation}
+Let
+\[
+z_0(e)=(1-t(e))\,\one_M(e)+\frac{t(e)}d,\qquad \eta(x)=1-z_0(E_x)\qquad(e\in E,\ x\in V).
+\]
+If $x\in U$, then $t=1$ on $E_x$, and $\eta(x)=0$. If $x\notin U$, let $e_x$ be the edge of $M$ at $x$. Then
+\begin{equation}\label{eq:eta}
+\eta(x)=t(e_x)-\frac1d\sum_{e\in E_x}t(e)=\frac1d\sum_{e\in E_x}\bigl(t(e_x)-t(e)\bigr),\qquad\text{so}\quad|\eta(x)|\le\frac1R
+\end{equation}
+by \eqref{eq:lip} with $p=p'=x$.
+
+\emph{Step 2: correction of the vertex sums.} For $x\in V$ choose a cycle $x=x_0,x_1,\dots,x_{L-1},x_L=x$ of length $L$, and let $h_x(\{x_i,x_{i+1}\})=\frac12(-1)^i$ for $0\le i\le L-1$ and $h_x=0$ on all other edges. At $x_i$ with $1\le i\le L-1$ the two values cancel. At $x_0$ both values are $\frac12$, because $L-1$ is even. So
+\begin{equation}\label{eq:h}
+h_x(E_v)=\begin{cases}1,&v=x,\\0,&v\ne x.\end{cases}
+\end{equation}
+Let $z=z_0+\sum_{x\in V}\eta(x)h_x$. If $p$ is an endpoint of $e$, then $h_x(e)\ne0$ only for $x\in B(p,L)$. So
+\begin{equation}\label{eq:zz0}
+|z(e)-z_0(e)|\le\frac b{2R}\qquad(e\in E).
+\end{equation}
+By \eqref{eq:h}, $z(E_v)=z_0(E_v)+\eta(v)=1$ for every $v\in V$. This is (i). As $R\ge bd/\delta$,
+\begin{equation}\label{eq:lower}
+z(e)\ge\frac{t(e)}d-\frac b{2R}\ge\frac\delta d-\frac\delta{2d}=\frac\delta{2d}>0\qquad(e\in E),
+\end{equation}
+and by (i) the values of $z$ are in $[0,1]$.
+
+\emph{Step 3: the odd sets.} Let $A\subset V$ be finite with $|A|$ odd. Some component of $G[A]$ has an odd number of vertices, and its boundary is contained in $\partial A$. As $z\ge0$, we may assume that $G[A]$ is connected. If $|A|=1$, then $z(\partial A)=1$ by (i). If $|\partial A|\ge2d/\delta$, then $z(\partial A)\ge1$ by \eqref{eq:lower}. So let $|A|\ge3$ and $|\partial A|<2d/\delta$. Then $d+1\le|\partial A|\le k$ by \eqref{eq:star}, and the distances between points of $A$ are at most $D$. Every edge of $\partial A$ has an endpoint in $A$.
+
+\emph{Case 1: there is an edge $e_1\in M\cap\partial A$.} Let $\tau=t(e_1)\ge\delta$. By \eqref{eq:lip}, $|t(e)-\tau|\le(D+1)/R$ for all $e\in\partial A$, and so $z_0(e)\ge(1-\tau)\one_M(e)+\tau/d-2(D+1)/R$. By \eqref{eq:zz0} and \eqref{eq:R},
+\[
+z(\partial A)\ge(1-\tau)|M\cap\partial A|+\tau\,\frac{|\partial A|}d-k\Bigl(\frac{2(D+1)}R+\frac b{2R}\Bigr)
+\ge(1-\tau)+\tau\Bigl(1+\frac1d\Bigr)-\frac\delta d\ge1 .
+\]
+
+\emph{Case 2: $M\cap\partial A=\emptyset$.} Then $A\cap U\ne\emptyset$ by \eqref{eq:parity}. So $\dist(e,U)\le D$ and $t(e)\ge1-D/R$ for all $e\in\partial A$, and
+\[
+z(\partial A)\ge|\partial A|\Bigl(\frac1d-\frac D{dR}-\frac b{2R}\Bigr)\ge\frac{d+1}d-\frac{k(D+b)}R\ge1+\frac1d-\frac\delta d\ge1 .
+\]
+This proves (ii).
+
+\emph{Step 4.} Let $\dist(x,U)>R$. For $e\in E_x$ we have $\dist(e,U)\ge\dist(x,U)-1\ge R$, so $t(e)=\delta$. By \eqref{eq:zz0} and $R\ge bd/\delta$,
+\[
+\sum_{e\in E_x}|z(e)-\one_M(e)|\le\sum_{e\in E_x}\Bigl(\delta\one_M(e)+\frac\delta d\Bigr)+\frac{db}{2R}\le2\delta+\frac\delta2\le\eps .
+\]
+This is (iii). In a graphing, distances to a Borel set are Borel functions, the cycles in Step~2 can be chosen in a Borel way, and all sums are finite. So $z$ is Borel.
+\end{proof}
+
+\subsection{Rounding on finite pieces}
+
+\begin{proposition}\label{prop:rounding}
+Let $\cG$ be a hyperfinite graphing on $(X,\mu)$, let $M$ be a Borel matching of $\cG$, and let $z$ be a Borel function on the edges of $\cG$ with values in $[0,1]$ that satisfies \textup{(i)} and \textup{(ii)} of Proposition~\ref{prop:correction} in almost every component. Let
+\[
+\beta=\int\sum_{e\in E_x}|z(e)-\one_M(e)|\,d\mu(x).
+\]
+Then for every $\kappa>0$ there is a Borel matching $M'$ of $\cG$ such that $\mu(U(M'))\le2\kappa$ and $M$ and $M'$ differ on a set of measure at most $2\beta+3\kappa$.
+\end{proposition}
+
+\begin{proof}
+Let $\cF$ be as in the definition of hyperfiniteness for this $\kappa$, and let $Y$ be the set of points that have a neighbour outside their $\cF$-class. So $\mu(Y)\le\kappa$. Let $Q$ be a class of $\cF$ and let $H=\cG[Q]$, a finite graph with the edge set $E(Q)$.
+
+The restriction of $z$ to $E(Q)$ satisfies the conditions in Theorem~\ref{thm:edmonds}(a). The first two follow from $z\ge0$ and (i). For the third one let $A\subset Q$ with $|A|$ odd. By \eqref{eq:sum}, with the boundary of $A$ in $\cG$, and by (i) and (ii), $2z(E(A))=|A|-z(\partial A)\le|A|-1$. So $z|_{E(Q)}=\sum_i\lambda_i\one_{N_i}$ with finitely many matchings $N_i$ of $H$ and $\lambda_i>0$, $\sum_i\lambda_i=1$.
+
+For a matching $N$ of $H$ let $u(N)=|Q|-2|N|$ be the number of its unmatched points in $Q$, and let $v(N)=\sum_{x\in Q}|E_x\cap E(Q)\cap(N\sd M)|$. Then
+\begin{align*}
+\sum_i\lambda_iu(N_i)&=|Q|-2z(E(Q))=\sum_{x\in Q}z(E_x\sm E(Q))\le|Q\cap Y|,\\
+\sum_i\lambda_iv(N_i)&=\sum_{x\in Q}\ \sum_{e\in E_x\cap E(Q)}|z(e)-\one_M(e)| .
+\end{align*}
+For the second line note that $\sum_i\lambda_i|\one_{N_i}(e)-\one_M(e)|$ is $z(e)$ if $e\notin M$ and $1-z(e)$ if $e\in M$.
+
+Let $\beta'=\max\{\beta,\kappa\}$ and choose a matching $N_Q$ of $H$ for which $u(N)/\kappa+v(N)/\beta'$ is minimal. Since a minimum is at most an average,
+\begin{equation}\label{eq:choice}
+\frac{u(N_Q)}\kappa+\frac{v(N_Q)}{\beta'}\le\frac{|Q\cap Y|}\kappa+\frac1{\beta'}\sum_{x\in Q}\sum_{e\in E_x}|z(e)-\one_M(e)| .
+\end{equation}
+Let $M'$ be the union of the matchings $N_Q$ over all classes $Q$. It is a Borel matching of $\cG$. By \eqref{eq:mtp}, $\int f\,d\mu=\int|[x]|^{-1}\sum_{y\in[x]}f(y)\,d\mu(x)$ for every Borel function $f\ge0$, where $[x]$ is the $\cF$-class of $x$. So \eqref{eq:choice} can be integrated:
+\[
+\frac{\mu(U(M'))}\kappa+\frac1{\beta'}\int\bigl|\{e\in E_x\cap(M\sd M'):e\subset[x]\}\bigr|\,d\mu(x)\le\frac{\mu(Y)}\kappa+\frac\beta{\beta'}\le2 .
+\]
+Hence $\mu(U(M'))\le2\kappa$, and the points that lie on an edge of $M\sd M'$ inside their class form a set of measure at most $2\beta'\le2\beta+2\kappa$. An edge of $M\sd M'$ that is not inside a class belongs to $M$, and its endpoints lie in $Y$. So $M$ and $M'$ differ on a set of measure at most $2\beta+3\kappa$.
+\end{proof}
+
+\subsection{Stability and conclusion}
+
+\begin{proposition}\label{prop:stability}
+For every $\eps\in(0,1)$ there is $\nu=\nu(G,\eps)>0$ with the following property. Let $\cG$ be a hyperfinite graphing on $(X,\mu)$ whose components are isomorphic to $G$, let $M$ be a Borel matching of $\cG$ with $\mu(U(M))\le\nu$, and let $\eta>0$. Then there is a Borel matching $M'$ of $\cG$ with $\mu(U(M'))\le\eta$ such that $M$ and $M'$ differ on a set of measure at most $\eps$.
+\end{proposition}
+
+\begin{proof}
+Let $R=R(G,\eps/8)$ be the number from Proposition~\ref{prop:correction}, let $b_R$ be the number of vertices in a ball of radius $R$ of $G$, and let $\nu=\eps/(16\,b_R)$. Let $z$ be the function from Proposition~\ref{prop:correction} for $M$ and $\eps/8$. By \eqref{eq:mtp}, the set of all $x$ with $\dist(x,U(M))\le R$ has measure at most $b_R\,\nu=\eps/16$. For every $x$ we have $\sum_{e\in E_x}|z(e)-\one_M(e)|\le2$ by (i). So the number $\beta$ in Proposition~\ref{prop:rounding} is at most $\eps/8+2\eps/16=\eps/4$. Proposition~\ref{prop:rounding} with $\kappa=\min\{\eta/2,\eps/6\}$ gives a matching $M'$ with $\mu(U(M'))\le\eta$ that differs from $M$ on a set of measure at most $2\beta+3\kappa\le\eps$.
+\end{proof}
+
+It is essential that $\nu$ does not depend on $\eta$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:transitive}]
+We may assume that every component of $\cG$ is isomorphic to $G$ and that \eqref{eq:star} holds. Let $\nu_n=\min\{\nu(G,2^{-n}),2^{-n}\}$ for $n\ge1$. The constant function $z=1/d$ satisfies (i), and it satisfies (ii) by Lemma~\ref{lem:cuts}(a). So Proposition~\ref{prop:rounding}, applied to the empty matching, to this $z$ and to $\kappa=\nu_1/2$, gives a Borel matching $M_1$ with $\mu(U(M_1))\le\nu_1$. If $M_n$ is a Borel matching with $\mu(U(M_n))\le\nu_n$, then Proposition~\ref{prop:stability} with $\eps=2^{-n}$ and $\eta=\nu_{n+1}$ gives a Borel matching $M_{n+1}$ with $\mu(U(M_{n+1}))\le\nu_{n+1}$ such that $M_n$ and $M_{n+1}$ differ on a set $X_n$ with $\mu(X_n)\le2^{-n}$.
+
+By the Borel--Cantelli lemma, for almost every $x$ the set $M_n\cap E_x$ does not depend on $n$ if $n\ge n(x)$. Let $M$ be the set of all edges that belong to $M_n$ for all large $n$. This is a Borel matching. If $x\in U(M)$ and $n(x)$ exists, then $x\in U(M_n)$ for all $n\ge n(x)$. The set of all points that lie in $U(M_n)$ for all large $n$ is a null set, because $\mu(U(M_n))\le\nu_n\to0$. So $\mu(U(M))=0$.
+\end{proof}
+
+\section{Graphings that are not transitive: proof of Theorem~\ref{thm:general}}\label{s:general}
+
+The proof is the same as in Section~\ref{s:proof}, with $w$ in place of $1/d$. The graph distance is replaced by a distance between edges that is adapted to the small cuts.
+
+Let $\cG$, $c$, $L$ and $w$ be as in Theorem~\ref{thm:general}. We may assume that all components have the properties stated there. Let $q$ be the integer part of $1/c$. By (a), all degrees are at most $q$. Let $b=L(1+q+\dots+q^L)$. Then $L\,|B(x,L)|\le b$ for every $x$.
+
+Let $G=(V,E)$ be a component of $\cG$. We call a finite nonempty set $A\subset V$ a \emph{bond set} if $G[A]$ and $G[V\sm A]$ are connected. For $k\in\N$ let $\cB_k$ be the family of all bond sets $A$ with $|\partial A|\le k$.
+
+\begin{lemma}\label{lem:bonds}
+\begin{enumerate}
+\item[(a)] Every edge of $G$ lies in $\partial A$ for only finitely many $A\in\cB_k$.
+\item[(b)] For every finite $A\subset V$ with $|A|$ odd there is a bond set $A'$ such that $|A'|$ is odd and $\partial A'\subset\partial A$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $\{x,y\}\in\partial A$ with $x\in A$ and $A\in\cB_k$, then $y$ lies in $G[V\sm A]$, which is connected and infinite. So (a) follows from Lemma~\ref{lem:end}.
+
+(b) Let $A_1$ be the vertex set of a component of $G[A]$ with $|A_1|$ odd. Then $\partial A_1\subset\partial A$. The graph $G[V\sm A_1]$ has one infinite component, with the vertex set $I$, and finitely many finite components, with the vertex sets $K_1,\dots,K_j$, $j\ge0$. Each of these sets is joined to $A_1$ by an edge, and there are no edges between different ones. So the boundaries of $I,K_1,\dots,K_j$ are contained in $\partial A_1$, and $V\sm I=A_1\cup K_1\cup\dots\cup K_j$ and $K_1,\dots,K_j$ are bond sets. Since $|V\sm I|=|A_1|+|K_1|+\dots+|K_j|$ and $|A_1|$ is odd, one of these bond sets has odd size.
+\end{proof}
+
+Fix $k$. We join two different edges of $G$ if they have a common endpoint or if there is a set $A\in\cB_k$ such that both lie in $\partial A$. By Lemma~\ref{lem:bonds}(a) this defines a locally finite connected graph with the vertex set $E$. Let $\varrho$ be its graph distance. The balls of $\varrho$ are finite. For a set $Z$ of edges let $\varrho(e,Z)=\min_{e'\in Z}\varrho(e,e')$, and $\varrho(e,\emptyset)=\infty$.
+
+\begin{proposition}\label{prop:correction2}
+Let $\delta\in(0,1)$, let $k$ be the integer part of $2/(c\delta)$, let $\varrho$ be defined with this $k$, and let $R$ be an integer with $R\ge(k(2+b)+qb)/(c\delta)$. Let $M$ be a Borel matching of $\cG$ and $U=U(M)$. Let $Z$ be the set of all edges that have an endpoint in $U$ or that lie in $\partial A$ for some $A\in\cB_k$ such that $|A|$ is odd and $M\cap\partial A=\emptyset$. Then there is a Borel function $z$ on the edges of $\cG$ with values in $[0,1]$ that satisfies \textup{(i)} and \textup{(ii)} of Proposition~\ref{prop:correction} in every component, and
+\begin{enumerate}
+\item[(iii$'$)] $\sum_{e\in E_x}|z(e)-\one_M(e)|\le3\delta$ for every $x$ such that $\varrho(e,Z)\ge R$ for all $e\in E_x$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $t(e)=\max\{\delta,1-\varrho(e,Z)/R\}$, $z_0=(1-t)\one_M+tw$ and $\eta(x)=1-z_0(E_x)$. We have $|t(e)-t(e')|\le1/R$ if $e$ and $e'$ have a common endpoint, and also if both lie in $\partial A$ for some $A\in\cB_k$. If $x\in U$, then $E_x\subset Z$, so $t=1$ on $E_x$ and $\eta(x)=1-w(E_x)=0$. If $x\notin U$ and $e_x$ is the edge of $M$ at $x$, then $\eta(x)=t(e_x)-\sum_{e\in E_x}t(e)w(e)=\sum_{e\in E_x}w(e)(t(e_x)-t(e))$, so $|\eta(x)|\le1/R$.
+
+For every $x$ choose a closed walk $x=x_0,x_1,\dots,x_\ell=x$ of odd length $\ell\le L$, and let $h_x=\frac12\sum_{i=0}^{\ell-1}(-1)^i\one_{\{\{x_i,x_{i+1}\}\}}$. Then $|h_x|\le L/2$, and for every vertex $v$
+\[
+h_x(E_v)=\frac12\sum_{i=0}^{\ell-1}(-1)^i\bigl(\one_{\{x_i=v\}}+\one_{\{x_{i+1}=v\}}\bigr)=\frac12\bigl(\one_{\{x_0=v\}}+(-1)^{\ell-1}\one_{\{x_\ell=v\}}\bigr)=\one_{\{x=v\}} .
+\]
+Let $z=z_0+\sum_x\eta(x)h_x$. Then (i) holds. At an edge with the endpoint $p$ only the points $x\in B(p,L)$ contribute, so $|z-z_0|\le b/(2R)$. Since $t\ge\delta$, $w\ge c$ and $R\ge b/(c\delta)$, we get $z\ge c\delta-b/(2R)\ge c\delta/2$. By (i), $z\le1$.
+
+For (ii) it is enough to consider a bond set $A$ with $|A|$ odd, by Lemma~\ref{lem:bonds}(b) and because $z\ge0$. If $|A|=1$, we use (i). If $|\partial A|\ge2/(c\delta)$, we use $z\ge c\delta/2$. Otherwise $|A|\ge3$, $A\in\cB_k$ and $w(\partial A)\ge1+c$. If there is an edge $e_1\in M\cap\partial A$, let $\tau=t(e_1)\ge\delta$. For $e\in\partial A$ we have $|t(e)-\tau|\le1/R$ and hence $z_0(e)\ge(1-\tau)\one_M(e)+\tau w(e)-1/R$. So
+\[
+z(\partial A)\ge(1-\tau)+\tau(1+c)-k\Bigl(\frac1R+\frac b{2R}\Bigr)\ge1+c\delta-\frac{k(2+b)}R\ge1 .
+\]
+If $M\cap\partial A=\emptyset$, then $\partial A\subset Z$ by the definition of $Z$. So $t=1$ on $\partial A$, and $z(\partial A)\ge w(\partial A)-kb/(2R)\ge1+c-c\delta\ge1$.
+
+In (iii$'$) we have $t=\delta$ on $E_x$. So the sum is at most $\sum_{e\in E_x}(\delta\one_M(e)+\delta w(e))+qb/(2R)\le2\delta+\delta/2$.
+
+The function $z$ is Borel. For this note that the finite subsets of the components form a standard Borel space, and that for a finite set $A$ the graph $G[V\sm A]$ is connected if and only if any two of the finitely many points outside $A$ that have a neighbour in $A$ are joined by a path that avoids $A$; this is a countable union of Borel conditions.
+\end{proof}
+
+\begin{lemma}\label{lem:exceptional}
+Let $\delta$, $k$ and $R$ be as in Proposition~\ref{prop:correction2} and let $\kappa>0$. There is $\nu>0$ such that, for every Borel matching $M$ of $\cG$ with $\mu(U(M))\le\nu$, the set of all $x$ for which some $e\in E_x$ satisfies $\varrho(e,Z)<R$ has measure at most $\kappa$.
+\end{lemma}
+
+\begin{proof}
+Let $C_x$ be the set of all points $u$ for which there are $e\in E_x$ and an edge $e'$ with $\varrho(e,e')<R$ such that $u$ is an endpoint of $e'$ or $u\in A$ for some $A\in\cB_k$ with $e'\in\partial A$. By Lemma~\ref{lem:bonds}(a) this set is finite. It does not depend on $M$. Suppose that $\varrho(e,Z)<R$ for some $e\in E_x$, and let $e'\in Z$ with $\varrho(e,e')<R$. Either $e'$ has an endpoint in $U=U(M)$, or $e'\in\partial A$ for some $A\in\cB_k$ such that $|A|$ is odd and $M\cap\partial A=\emptyset$. In the second case $A\cap U\ne\emptyset$ by \eqref{eq:parity}. In both cases $C_x\cap U\ne\emptyset$.
+
+Let $f_1,f_2,\dots$ be Borel maps from $X$ to $X$ such that, for every $x$, $C_x=\{f_i(x):1\le i\le|C_x|\}$ and $f_i(x)=x$ for $i>|C_x|$. Choose $j$ such that $\mu(\{x:|C_x|>j\})\le\kappa/2$. If $\mu(U)=0$, then the union of the components that meet $U$ is a null set, and it contains $f_i^{-1}(U)$ for every $i$. So the finite measure $U\mapsto\sum_{i\le j}\mu(f_i^{-1}(U))$ is absolutely continuous with respect to $\mu$. Hence there is $\nu>0$ such that it is at most $\kappa/2$ if $\mu(U)\le\nu$. The assertion follows because $\{x:C_x\cap U\ne\emptyset\}\subset\{x:|C_x|>j\}\cup\bigcup_{i\le j}f_i^{-1}(U)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:general}]
+Let $\eps\in(0,1)$. Let $\delta=\eps/24$, let $k$ and $R$ be as in Proposition~\ref{prop:correction2}, and let $\nu$ be the number from Lemma~\ref{lem:exceptional} for $\kappa=\eps/16$. Let $M$ be a Borel matching with $\mu(U(M))\le\nu$, and let $\eta>0$. For the function $z$ from Proposition~\ref{prop:correction2} the number $\beta$ in Proposition~\ref{prop:rounding} is at most $3\delta+2\eps/16=\eps/4$, because the sums in (iii$'$) are at most $2$ for all $x$. So, as in the proof of Proposition~\ref{prop:stability}, there is a Borel matching $M'$ with $\mu(U(M'))\le\eta$ that differs from $M$ on a set of measure at most $\eps$. By (a) and (b), the function $w$ satisfies (i) and (ii). So the proof of Theorem~\ref{thm:transitive} applies, with $w$ in place of the constant $1/d$ in the first step.
+\end{proof}
+
+\begin{remark}\label{rem:varying}
+The components need not be isomorphic to one fixed graph. Let $\cG$ be a hyperfinite graphing whose components are almost surely one-ended and vertex-transitive. Then $\cG$ has a measurable perfect matching. Indeed, the degree $d$ of a component, the length $L$ of its shortest odd cycle ($L=\infty$ if the component is bipartite), and the alternative in Lemma~\ref{lem:cuts}(b) that holds for it are Borel functions on $X$ that are constant on the components and take countably many values. So we may assume that they are constant. If $L=\infty$, we use \cite[Corollary~1.2]{BKS}. If $L<\infty$ and the second alternative holds, then the edges that are not contained in a clique with $d$ vertices form a measurable perfect matching. Otherwise we apply Theorem~\ref{thm:general} with $w=c=1/d$.
+\end{remark}
+
+\section{\texorpdfstring{$k$}{k}-factors: proof of Theorem~\ref{thm:factor}}\label{s:factor}
+
+Let $G=(V,E)$ be as in Section~\ref{s:proof}, but without the assumption \eqref{eq:star}. The complement of a $k$-factor is a $(d-k)$-factor. So we may assume that $k\le d/2$. For $k=1$ the assertion is Theorem~\ref{thm:transitive}. So let $2\le k\le d/2$.
+
+For $z\colon E\to[0,1]$, a finite set $A\subset V$ and $I\subset\partial A$ let
+\[
+\Psi_{A,I}(z)=z(\partial A\sm I)+\sum_{e\in I}(1-z(e)).
+\]
+All terms are nonnegative. For the constant function $k/d$, for every finite nonempty $A$ and every $I\subset\partial A$,
+\begin{equation}\label{eq:slack}
+\Psi_{A,I}(k/d)\ge\min\Bigl\{\frac kd,1-\frac kd\Bigr\}|\partial A|\ge\frac kd\cdot d=k\ge2
+\end{equation}
+by Lemma~\ref{lem:cuts}(a). For a $k$-matching $F$ let $U(F)$ be the set of all $x\in V$ with $|F\cap E_x|<k$. If $A\cap U(F)=\emptyset$, then $k|A|=2|F\cap E(A)|+|F\cap\partial A|$ by \eqref{eq:sum}, and so
+\begin{equation}\label{eq:parityk}
+\Psi_{A,I}(\one_F)=|F\cap(\partial A\sm I)|+|I\sm F|\equiv|F\cap\partial A|+|I|\equiv k|A|+|I|\pmod2 .
+\end{equation}
+
+\begin{proposition}\label{prop:correctionk}
+For every $\eps\in(0,1)$ there is an integer $R\ge1$, which depends only on $G$, $k$ and $\eps$, with the following property. Let $F$ be a $k$-matching of $G$ and $U=U(F)$. Then there is a function $z\colon E\to[0,1]$ such that
+\begin{enumerate}
+\item[(i)] $z(E_x)=k$ for every $x\in V$;
+\item[(ii)] $\Psi_{A,I}(z)\ge1$ for every finite $A\subset V$ and every $I\subset\partial A$ such that $k|A|+|I|$ is odd;
+\item[(iii)] $\sum_{e\in E_x}|z(e)-\one_F(e)|\le\eps$ for every $x\in V$ with $\dist(x,U)>R$.
+\end{enumerate}
+If $F$ is a Borel $k$-matching of a graphing whose components are isomorphic to $G$, then there is a Borel function $z$ on its edges that has these properties in every component.
+\end{proposition}
+
+\begin{proof}
+Let $\delta=\eps/(4k)$, let $j$ be the integer part of $2d/\delta$, let $D=D_j$ be the number from Corollary~\ref{cor:end}, and let $R\ge(bd^2+j(D+1+bd))/\delta$ be an integer. Define $t$ by \eqref{eq:t} with this $\delta$ and this $R$. Then \eqref{eq:lip} holds. Let $z_0=(1-t)\one_F+tk/d$ and $\eta(x)=k-z_0(E_x)$. If $x\in U$, then $t=1$ on $E_x$ and $\eta(x)=0$. If $x\notin U$, then $\sum_{e\in E_x}(\one_F(e)-k/d)=0$. So for a fixed edge $e_1\in E_x$
+\[
+\eta(x)=\sum_{e\in E_x}t(e)\Bigl(\one_F(e)-\frac kd\Bigr)=\sum_{e\in E_x}\bigl(t(e)-t(e_1)\bigr)\Bigl(\one_F(e)-\frac kd\Bigr),\qquad\text{and}\quad|\eta(x)|\le\frac dR .
+\]
+Let $h_x$ be as in \eqref{eq:h} and $z=z_0+\sum_x\eta(x)h_x$. Then (i) holds and $|z-z_0|\le bd/(2R)$. Since $z_0\ge tk/d\ge\delta/d$ and $1-z_0\ge t(1-k/d)\ge\delta/2\ge\delta/d$, and since $R\ge bd^2/\delta$, we have
+\begin{equation}\label{eq:both}
+\frac\delta{2d}\le z\le1-\frac\delta{2d}.
+\end{equation}
+
+For (ii) let $k|A|+|I|$ be odd. Then $A\ne\emptyset$. Let $A_1,\dots,A_n$ be the vertex sets of the components of $G[A]$ and $I_i=I\cap\partial A_i$. The sets $\partial A_i$ are disjoint and their union is $\partial A$. So $\Psi_{A,I}(z)=\sum_i\Psi_{A_i,I_i}(z)$, and $k|A_i|+|I_i|$ is odd for some $i$. Hence we may assume that $G[A]$ is connected. If $|\partial A|\ge2d/\delta$, then $\Psi_{A,I}(z)\ge1$ by \eqref{eq:both}. Let $|\partial A|<2d/\delta$. Then $|\partial A|\le j$, and the distances between points of $A$ are at most $D$. Note that $|\Psi_{A,I}(z)-\Psi_{A,I}(z')|\le|\partial A|\max_{\partial A}|z-z'|$.
+
+If $A\cap U=\emptyset$, let $e_1\in\partial A$, $\tau=t(e_1)$ and $z_\tau=(1-\tau)\one_F+\tau k/d$. By \eqref{eq:lip}, $|z-z_\tau|\le(D+1)/R+bd/(2R)$ on $\partial A$. Moreover $\Psi_{A,I}(z_\tau)=(1-\tau)\Psi_{A,I}(\one_F)+\tau\Psi_{A,I}(k/d)$. Here $\Psi_{A,I}(\one_F)\ge1$, because it is a nonnegative integer that is odd by \eqref{eq:parityk}, and $\Psi_{A,I}(k/d)\ge2$ by \eqref{eq:slack}. So $\Psi_{A,I}(z)\ge1+\tau-j(D+1+bd)/R\ge1+\delta-\delta=1$.
+
+If $A\cap U\ne\emptyset$, then $t\ge1-D/R$ on $\partial A$, so $|z-k/d|\le D/R+bd/(2R)$ on $\partial A$ and $\Psi_{A,I}(z)\ge2-j(D+bd)/R\ge1$. This proves (ii).
+
+If $\dist(x,U)>R$, then $t=\delta$ on $E_x$, and the sum in (iii) is at most $\sum_{e\in E_x}(\delta\one_F(e)+\delta k/d)+bd^2/(2R)\le2k\delta+\delta/2\le\eps$. The last statement is clear.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:factor}]
+Let $\cG$ be a hyperfinite graphing whose components are isomorphic to $G$. We say that $k$-matchings $F$ and $F'$ differ at $x$ if $F\cap E_x\ne F'\cap E_x$.
+
+\emph{Rounding.} \emph{Let $F$ be a Borel $k$-matching of $\cG$, let $z$ be a Borel function with values in $[0,1]$ that satisfies \textup{(i)} and \textup{(ii)} of Proposition~\ref{prop:correctionk} in every component, and let $\beta=\int\sum_{e\in E_x}|z(e)-\one_F(e)|\,d\mu(x)$. Then for every $\kappa>0$ there is a Borel $k$-matching $F'$ with $\mu(U(F'))\le2k\kappa$ that differs from $F$ on a set of measure at most $2\beta+3\kappa$.} The proof is that of Proposition~\ref{prop:rounding} with the following changes. Let $Q$ be a class of $\cF$ and $H=\cG[Q]$. We verify the conditions in Theorem~\ref{thm:edmonds}(b) for $\zeta=z|_{E(Q)}$. Let $A\subset Q$ and let $I$ be a set of edges of $H$ with exactly one endpoint in $A$, such that $k|A|+|I|$ is odd. By \eqref{eq:sum} and (i), $2z(E(A))=k|A|-z(\partial A)$, with the boundary in $\cG$. So
+\[
+2z(E(A))+2z(I)=k|A|-z(\partial A\sm I)+z(I)=k|A|+|I|-\Psi_{A,I}(z)\le k|A|+|I|-1 .
+\]
+The other two conditions are clear. Hence $\zeta$ is a convex combination of indicator functions of $k$-matchings $N_i$ of $H$ with weights $\lambda_i$. For a $k$-matching $N$ of $H$ let $u(N)=\sum_{x\in Q}(k-|N\cap E_x|)=k|Q|-2|N|$ and let $v(N)$ be as before, with $F$ in place of $M$. Then $\sum_i\lambda_iu(N_i)=\sum_{x\in Q}z(E_x\sm E(Q))\le k|Q\cap Y|$. We choose $N_Q$ such that $u(N)/(k\kappa)+v(N)/\beta'$ is minimal and integrate as before. For the union $F'$ of the sets $N_Q$ we get $\int(k-|F'\cap E_x|)\,d\mu(x)\le2k\kappa$, and this gives $\mu(U(F'))\le2k\kappa$. The estimate for the set where $F$ and $F'$ differ is the same as before.
+
+\emph{Conclusion.} Let $\eps\in(0,1)$, let $R$ be the number from Proposition~\ref{prop:correctionk} for $\eps/8$, let $b_R$ be the number of vertices in a ball of radius $R$, and let $\nu=\eps/(8d\,b_R)$. If $\mu(U(F))\le\nu$, then $\beta\le\eps/8+d\,b_R\,\nu=\eps/4$ for the function $z$ from Proposition~\ref{prop:correctionk}. Hence for every $\eta>0$ there is a Borel $k$-matching $F'$ with $\mu(U(F'))\le\eta$ that differs from $F$ on a set of measure at most $\eps$; we take $\kappa=\min\{\eta/(2k),\eps/6\}$. The constant function $k/d$ satisfies (i), and it satisfies (ii) by \eqref{eq:slack}. So there are Borel $k$-matchings $F$ with $\mu(U(F))$ arbitrarily small, and the iteration in the proof of Theorem~\ref{thm:transitive} gives a Borel $k$-matching $F$ with $\mu(U(F))=0$. This is a measurable $k$-factor.
+\end{proof}
+
+\section{Factors of i.i.d.\ on amenable vertex-transitive graphs}\label{s:fiid}
+
+Let $G=(V,E)$ be an infinite connected vertex-transitive graph, and let $\cA=\Aut(G)$. Let $\Omega=[0,1]^V$ with the product $\P$ of the Lebesgue measures, and let $\Omega_0\subset\Omega$ be the set of injective maps $V\to[0,1]$. Then $\P(\Omega_0)=1$. The group $\cA$ acts on $\Omega_0$ by $(a\omega)(v)=\omega(a^{-1}v)$. An \emph{$\cA$-FIID set of edges} is a Borel map $\Phi$ from an $\cA$-invariant Borel set $\Omega'\subset\Omega_0$ with $\P(\Omega')=1$ to the set of subsets of $E$ such that $\Phi(a\omega)=a\,\Phi(\omega)$ for all $a\in\cA$ and $\omega\in\Omega'$. The following proposition collects standard facts; compare \cite{SoW,BLPS,AL,Ti2}. We include a proof.
+
+\begin{proposition}\label{prop:bernoulli}
+Suppose that $G$ is amenable. Then there are a hyperfinite graphing $\cG$ on a standard probability space $(X,\mu)$ and, for every $\omega\in\Omega_0$, an isomorphism $\pi_\omega$ from $G$ onto a component of $\cG$ such that the following holds.
+\begin{enumerate}
+\item[(a)] For every $v\in V$ the map $\omega\mapsto\pi_\omega(v)$ is Borel, and it maps $\P$ to $\mu$.
+\item[(b)] $\pi_{a\omega}(a(v))=\pi_\omega(v)$ for all $a\in\cA$, $\omega\in\Omega_0$ and $v\in V$.
+\item[(c)] For a Borel set $M$ of edges of $\cG$ let $\Phi_M(\omega)=\{\{u,v\}\in E:\{\pi_\omega(u),\pi_\omega(v)\}\in M\}$. Then $\Phi_M$ is an $\cA$-FIID set of edges. Every $\cA$-FIID set of edges is almost surely equal to $\Phi_M$ for some $M$.
+\end{enumerate}
+\end{proposition}
+
+So $\Phi_M$ is almost surely a perfect matching of $G$ if and only if $M$ is a measurable perfect matching of $\cG$, and $\Phi_M$ is almost surely the edge set of a spanning tree with one end if and only if $M$ is such a set in almost every component.
+
+\begin{proof}
+Fix $o\in V$, and let $\cA_x$ be the stabilizer of $x\in V$ in $\cA$.
+
+\emph{Step 1: unimodularity.} We claim that $|\cA_xy|=|\cA_yx|$ for all $x,y\in V$. Let first $x$ and $y$ be adjacent, and let $\cO\subset V\times V$ be the $\cA$-orbit of $(x,y)$. By transitivity every vertex is the first member of $p=|\cA_xy|$ pairs in $\cO$ and the second member of $p'=|\cA_yx|$ pairs in $\cO$. Let $F\subset V$ be finite. The number of pairs in $\cO$ whose first member is in $F$ is $p|F|$, and the number of pairs whose second member is in $F$ is $p'|F|$. The pairs with both members in $F$ are counted in both numbers. So $|p-p'|\,|F|\le|\partial F|$, and $p=p'$ because $G$ is amenable. With the topology of pointwise convergence $\cA$ is a locally compact group with compact open stabilizers $\cA_x$. If $\lambda$ is a left Haar measure, then $\lambda(\cA_x)=|\cA_xy|\,\lambda(\cA_x\cap\cA_y)$ and $\lambda(\cA_y)=|\cA_yx|\,\lambda(\cA_x\cap\cA_y)$. So $\lambda(\cA_x)=\lambda(\cA_y)$ for adjacent $x$ and $y$, hence for all $x$ and $y$, and the claim follows. Consequently,
+\begin{equation}\label{eq:mtpG}
+\sum_{y\in V}f(o,y)=\sum_{y\in V}f(y,o)
+\end{equation}
+for every function $f\ge0$ on $V\times V$ that is invariant under the diagonal action of $\cA$. To see this, one compares for each orbit in $V\times V$ the numbers of its pairs $(o,y)$ and $(y,o)$.
+
+\emph{Step 2: the graphing.} The group $\cA$ acts freely on $\Omega_0$, because the elements of $\Omega_0$ are injective. The compact group $\cA_o$ acts continuously on the Polish space $\Omega_0$. So the $\cA_o$-orbits are compact, and the union of the orbits that meet an open set is open. Hence there is a Borel set $X\subset\Omega_0$ that contains exactly one point of every $\cA_o$-orbit \cite[Theorem~12.16]{Ke}. Let $[\omega]\in X$ be the point in the orbit of $\omega$, and let $\mu$ be the image of $\P$ under the Borel map $\omega\mapsto[\omega]$. For $\omega\in\Omega_0$ and $v\in V$ choose $a\in\cA$ with $a(o)=v$ and let $\pi_\omega(v)=[a^{-1}\omega]$. This does not depend on the choice of $a$. Clearly (b) holds, and (a) follows because $\P$ is invariant under $\cA$. The map $\pi_\omega$ is injective: if $[a^{-1}\omega]=[a'^{-1}\omega]$, then $ha^{-1}\omega=a'^{-1}\omega$ for some $h\in\cA_o$, so $a'h=a$ because the action is free, and $a(o)=a'(o)$. Let $\cG$ be the graph on $X$ whose edges are the pairs $\{\pi_\omega(o),\pi_\omega(v)\}$ with $\omega\in\Omega_0$ and $v$ adjacent to $o$. If $a(o)=v$, then $\pi_{a^{-1}\omega}(u)=\pi_\omega(a(u))$ for all $u\in V$, by (b). So the neighbours of $\pi_\omega(v)$ are the points $\pi_\omega(u)$ with $u$ adjacent to $v$, and $\pi_\omega$ is an isomorphism from $G$ onto the component of $\pi_\omega(o)$. As $x=\pi_x(o)$ for $x\in X$, the set $\cG$ is the union of the graphs of the Borel maps $x\mapsto\pi_x(v)$ on $X$ with $v$ adjacent to $o$; so it is Borel. For a Borel function $F\ge0$ on the relation $\cR$ of $\cG$ we have
+\[
+\int\sum_yF(x,y)\,d\mu(x)=\sum_{v\in V}f(o,v),\qquad f(u,v)=\E F(\pi_\omega(u),\pi_\omega(v)),
+\]
+and $f$ is invariant under $\cA$ by (b) and because $\P$ is invariant. So \eqref{eq:mtpG} gives \eqref{eq:mtp}. If $\theta\colon Y_1\to Y_2$ is a Borel bijection as in the definition of a graphing, we apply \eqref{eq:mtp} to the indicator function of $\{(x,\theta(x)):x\in Y_1,\ \theta(x)\in B\}$ for Borel sets $B\subset Y_2$ and see that $\theta$ preserves $\mu$. So $\cG$ is a graphing.
+
+The first statement in (c) follows from (b). Let $\Phi$ be an $\cA$-FIID set of edges with the domain $\Omega'$, and let $M$ be the set of all pairs $\{\omega,\pi_\omega(v)\}$ with $\omega\in X\cap\Omega'$, $v$ adjacent to $o$ and $\{o,v\}\in\Phi(\omega)$. This is a Borel set of edges of $\cG$, since $\omega=\pi_\omega(o)$ for $\omega\in X$. By the equivariance of $\Phi$ and by (b), $\{\pi_\omega(u),\pi_\omega(v)\}\in M$ if and only if $\{u,v\}\in\Phi(\omega)$, for all $\omega\in\Omega'$ and all adjacent $u,v\in V$. So $\Phi=\Phi_M$ on $\Omega'$.
+
+\emph{Step 3: hyperfiniteness.} Let $\eps>0$, and let $F\subset V$ be a finite set with $o\in F$ and $|\partial F|\le\eps|F|$. For $x\in V$ let $\cS_x=\{a(F):a\in\cA,\ a(o)=x\}$. This is a finite family of finite sets that contain $x$, and $|\cS_x|$ does not depend on $x$. We split the label $\omega(x)$ in a measurable way into two independent uniform labels $\omega_1(x)$ and $\omega_2(x)$. From $\omega_2(x)$ we derive a Poisson process of rate $1$ on $[0,\infty)$ with the points $s_{x,1}<s_{x,2}<\dots$ and uniform random numbers $\xi_{x,1},\xi_{x,2},\dots$ in $(0,1]$, all independent. Almost surely $\omega_1$ is injective. Then the finite subsets of $V$ of a given size are ordered by the lexicographic comparison of their lists of labels $\omega_1$ in increasing order. This order is equivariant under $\cA$. Let $T_{x,i}$ be the element of $\cS_x$ that has the number $\lceil|\cS_x|\,\xi_{x,i}\rceil$ in this order. Given $\omega_1$, the sets $T_{x,i}$ are independent, uniformly distributed on $\cS_x$, and independent of the Poisson processes. We say that $T_{x,i}$ arrives at the time $s_{x,i}$. Almost surely no two sets arrive at the same time. Every $v\in V$ lies in infinitely many of the sets, and only finitely many sets that contain $v$ arrive before a given time. Let $\alpha(v)=(x,i)$ if $T_{x,i}$ is the first arriving set that contains $v$. The sets $\{v:\alpha(v)=(x,i)\}\subset T_{x,i}$ are finite and form a partition of $V$, which depends on $\omega$ in an $\cA$-equivariant way. So there is a Borel equivalence relation $\cF\subset\cR$ on $X$ with finite classes such that, for almost every $\omega$, $(\pi_\omega(u),\pi_\omega(v))\in\cF$ if and only if $\alpha(u)=\alpha(v)$.
+
+Let $v$ and $v'$ be adjacent. The first arriving set that contains $v$ or $v'$ contains only one of them with probability $\lambda_1/\lambda_2$, where
+\[
+\lambda_1=\sum_{x\in V}\P(|T_{x,1}\cap\{v,v'\}|=1),\qquad\lambda_2=\sum_{x\in V}\P(T_{x,1}\cap\{v,v'\}\ne\emptyset).
+\]
+Otherwise it contains both, and $\alpha(v)=\alpha(v')$. By \eqref{eq:mtpG}, $\lambda_2\ge\sum_x\P(v\in T_{x,1})=\sum_x\P(x\in T_{v,1})=|F|$. So the expected number of neighbours $v'$ of $v$ with $\alpha(v')\ne\alpha(v)$ is at most
+\[
+\frac1{|F|}\sum_{x\in V}\E\,\bigl|\{v':\{v,v'\}\in\partial T_{x,1}\}\bigr|=\frac1{|F|}\sum_{x\in V}\E\,\bigl|\{x':\{x,x'\}\in\partial T_{v,1}\}\bigr|=\frac{2|\partial F|}{|F|}\le2\eps,
+\]
+again by \eqref{eq:mtpG}. Hence $\cG$ is hyperfinite.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:aut}]
+Let $G$ be an amenable one-ended vertex-transitive graph, and let $\cG$ be the graphing from Proposition~\ref{prop:bernoulli}. By part (c) it is enough to find a measurable perfect matching or a measurable $k$-factor of $\cG$. If $G$ is not bipartite, we use Theorems~\ref{thm:transitive} and~\ref{thm:factor}. If $G$ is bipartite, we use Proposition~\ref{prop:bks} in Appendix~\ref{s:appendix}. It requires a Borel spanning tree of $\cG$ that has one end in almost every component. By a theorem of Tim\'ar \cite[Theorem~1.1]{Ti2}, there is an $\cA$-FIID set of edges that is almost surely the edge set of a spanning tree with one end; the theorem applies because $G$ is unimodular (Step~1 of the preceding proof), amenable and one-ended, and the factors in \cite{Ti2} are functions of the labelled rooted graph up to isomorphism, so they are equivariant under $\cA$. Part (c) of Proposition~\ref{prop:bernoulli} turns it into a Borel spanning tree of $\cG$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:actions}]
+We may assume that $\Gamma$ acts freely. The edges $\{x,s\cdot x\}$, $s\in S$, form a graphing $\cG$ on $X$, because the action preserves the measure and $S=S^{-1}$. For every $x$ the map $g\mapsto g^{-1}\cdot x$ is an isomorphism from $G=\Cay(\Gamma,S)$ onto the component of $x$, because it maps $\{g,gs\}$ to $\{g^{-1}\cdot x,\,s^{-1}\cdot(g^{-1}\cdot x)\}$. By the theorem of Ornstein and Weiss \cite{OW} (see also \cite{CFW}), the orbit equivalence relation is, up to a null set, an increasing union of Borel equivalence relations with finite classes. So $\cG$ is hyperfinite, and Theorems~\ref{thm:transitive} and~\ref{thm:factor} apply.
+\end{proof}
+
+\section{Groups with two ends}\label{s:two}
+
+In this section $\Gamma$ is a finitely generated group with a finite normal subgroup $\Delta$ such that $\Gamma/\Delta$ is infinite cyclic, $S=S^{-1}\subset\Gamma\sm\{1\}$ is a finite generating set, and $G=\Cay(\Gamma,S)$. Let $d=|S|$ and $m=|\Delta|$, let $\pi\colon\Gamma\to\Z$ be a surjective homomorphism with kernel $\Delta$, and let $R=\max\pi(S)\ge1$. We call $L_n=\pi^{-1}(n)$ the \emph{level} $n$, and put $H_n=\bigcup_{i\ge n}L_i$. Every level has $m$ elements. The endpoints of an edge lie in levels whose difference is at most $R$. Left multiplication by $g\in\Gamma$ is an automorphism of $G$ that maps $L_n$ onto $L_{n+\pi(g)}$.
+
+\begin{proposition}\label{prop:odd}
+If $|\Delta|$ is odd, then $G$ has no FIID perfect matching.
+\end{proposition}
+
+This is known for $\Gamma=\Z$ and in several other cases; see \cite[Section~1]{LN}, \cite[Lemma~9.1(i)]{BKS} and, for Baire measurable matchings, \cite[Proposition~1]{We}.
+
+\begin{proof}
+Let $M$ be a perfect matching of $G$. For $n\in\Z$ let $c_n(M)$ be the number of edges of $M$ that join $\Gamma\sm H_{n+1}$ to $H_{n+1}$. This number is finite. The difference $c_n(M)-c_{n-1}(M)$ is the number of points of $L_n$ that are matched to a higher level minus the number of points of $L_n$ that are matched to a lower level. The other points of $L_n$ are matched within $L_n$. So $c_n(M)-c_{n-1}(M)\equiv|L_n|\equiv1\pmod2$, and $c_n(M)\equiv c_0(M)+n\pmod2$. Moreover, $c_0(\gamma M)=c_{-\pi(\gamma)}(M)\equiv c_0(M)+\pi(\gamma)\pmod2$ for $\gamma\in\Gamma$.
+
+Suppose that $\Phi$ is an FIID perfect matching, and let $B$ be the set of all $\omega$ such that $c_0(\Phi(\omega))$ is even. Let $\gamma\in\Gamma$ with $\pi(\gamma)=1$. Up to null sets, $\gamma\omega\in B$ if and only if $\omega\notin B$. So $\P(B)=1/2$, and $B$ is invariant under $\gamma^2$. But $\gamma^2$ has infinite order, so it acts on $[0,1]^\Gamma$ as a Bernoulli shift, which is ergodic. This is a contradiction.
+\end{proof}
+
+\begin{proposition}\label{prop:even}
+If $|\Delta|$ is even, then $G$ has an FIID perfect matching.
+\end{proposition}
+
+For bipartite graphs this is \cite[Lemma~9.1(ii)]{BKS}, and for abelian groups it follows from \cite[Theorem~2]{We}. The proof below covers all cases. We cut $\Gamma$ into finite pieces of the form $T\sm gT$, where $T$ is a half-space, and show that long pieces have perfect matchings.
+
+\begin{lemma}\label{lem:windows}
+There is $c_0\in\N$ such that, for all $a\in\Z$ and $c\ge c_0$, the graph induced by $G$ on $L_{a+1}\cup\dots\cup L_{a+c}$ is connected and, if $G$ is not bipartite, is not bipartite.
+\end{lemma}
+
+\begin{proof}
+Let $s\in S$ with $q=\pi(s)\ge1$, and let $D$ be the maximal distance in $G$ between two points of $L_0\cup\dots\cup L_{q-1}$. Let $c\ge q+2RD$ and $W=L_{a+1}\cup\dots\cup L_{a+c}$, and put $n=a+1+RD$. By translation invariance, two points of $L_n\cup\dots\cup L_{n+q-1}$ are joined in $G$ by a path with at most $D$ edges. Its levels are between $n-RD$ and $n+q-1+RD$, so it stays in $W$. If $x\in W$ lies in a level below $n$, then the path $x,xs,xs^2,\dots$ goes up in steps of $q$ levels and reaches $L_n\cup\dots\cup L_{n+q-1}$ inside $W$. If $x\in W$ lies in a level above $n+q-1$, we use $x,xs^{-1},xs^{-2},\dots$ in the same way. So $G[W]$ is connected. If $G$ contains an odd cycle, then $W$ contains a translate of it if $c$ is large enough.
+\end{proof}
+
+\begin{lemma}\label{lem:pieces}
+Let $T\subset\Gamma$ and $r\ge0$ with $H_r\subset T\subset H_{-r}$. Suppose that $G[T]$ and $G[\Gamma\sm T]$ have perfect matchings. If $G$ is not bipartite, suppose also that $|\partial F|\ge d+1$ for every finite $F\subset\Gamma$ with $|F|\ge2$. Then there is $\ell_0\ge2r$ with the following property. Let $g\in\Gamma$ with $\pi(g)\ge\ell_0$ and $K=T\sm gT$. Then $gT\subset T$, the set $K$ is finite, and $G[K]$ has a perfect matching in each of the following two cases:
+\begin{enumerate}
+\item[(a)] $G$ is not bipartite and $|K|$ is even;
+\item[(b)] $G$ is bipartite and $K$ contains equally many points of the two colour classes of $G$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $\ell=\pi(g)\ge2r$. Then $gT\subset H_{\ell-r}\subset H_r\subset T$, and $L_r\cup\dots\cup L_{\ell-r-1}\subset K\subset H_{-r}\sm H_{\ell+r}$. The set $\partial T$ is finite, because its edges join points of the levels between $-r-R$ and $r+R$. We have $\partial K\subset\partial T\cup\partial(gT)$. So $|\partial K|\le\beta$ with $\beta=2|\partial T|$, which does not depend on $g$. Let $c\ge\max\{c_0,4R\}$ with $c_0$ from Lemma~\ref{lem:windows}. A \emph{window} is a set $W=L_{a+1}\cup\dots\cup L_{a+c}$ with $r+R\le a$ and $a+c\le\ell-r-R-1$. All neighbours of its points lie in $K$. We choose $\ell_0$ so large that for $\ell\ge\ell_0$ there are more than $(d+1)\beta$ pairwise disjoint windows $W_1,\dots,W_N$.
+
+\emph{Case} (a). Suppose that $G[K]$ has no perfect matching. By Tutte's theorem \cite{Tu} there is a set $Y\subset K$ such that $G[K\sm Y]$ has more than $|Y|$ components of odd size. Let $\cC$ be the family of the vertex sets of these components and $O$ their union. Since $|K|$ is even, $|\cC|\equiv|K\sm Y|\equiv|Y|\pmod2$, and hence
+\begin{equation}\label{eq:tutte}
+|\cC|\ge|Y|+2 .
+\end{equation}
+For $C\in\cC$ every edge of $\partial C$ joins $C$ to $Y$ or to $\Gamma\sm K$. We count the edges at $Y$. Let $n_1$ be the number of edges in $E(Y)$ and $n_2$ the number of edges between $Y$ and $K\sm(Y\cup O)$. Then
+\[
+\sum_{C\in\cC}|\partial C|\le d|Y|-2n_1-n_2+\beta .
+\]
+By Lemma~\ref{lem:cuts}(a), $|\partial C|\ge d$ for every $C\in\cC$. So
+\begin{equation}\label{eq:gain}
+d\,(|\cC|-|Y|)\le\beta-\Bigl(2n_1+n_2+\sum_{C\in\cC}(|\partial C|-d)\Bigr).
+\end{equation}
+
+\emph{We claim that the bracket in \eqref{eq:gain} is at least $j/(d+1)$, where $j$ is the number of indices $i\le N$ with $W_i\cap Y\ne\emptyset$.} Let $W=W_i$ be a window with $W\cap Y\ne\emptyset$. We show first that at least one of the following holds.
+\begin{enumerate}
+\item[(1)] An edge of $E(Y)$ has an endpoint in $W$.
+\item[(2)] There is an edge between $W\cap Y$ and $K\sm(Y\cup O)$.
+\item[(3)] There is $C\in\cC$ with $C\cap W\ne\emptyset$ and $|\partial C|\ge d+1$.
+\end{enumerate}
+Suppose that all three fail. Then every $C\in\cC$ that meets $W$ satisfies $|\partial C|=d$, so it consists of one point by the hypothesis on $\partial F$. Every neighbour of a point of $W\cap Y$ lies in $K$, hence in $O$ because (1) and (2) fail. A point of $W\cap O$ is a component of $G[K\sm Y]$ and all its neighbours lie in $K$, so all its neighbours lie in $Y$. As $G[W]$ is connected and meets $Y$, it follows that $W\subset Y\cup O$ and that every edge of $G[W]$ joins a point of $Y$ to a point of $O$. So $G[W]$ is bipartite. This contradicts Lemma~\ref{lem:windows}.
+
+Now we count. An edge of $E(Y)$ has endpoints in at most two windows, so at most $2n_1$ of the $j$ windows satisfy (1). At most $n_2$ of them satisfy (2). Let $C\in\cC$ with $|\partial C|\ge d+1$, and let $j_C$ be the number of the $j$ windows that meet $C$. Each of these windows is connected and meets both $C$ and $Y$, so it contains both endpoints of some edge of $\partial C$. Hence $|\partial C|\ge j_C$. Since $n-d\ge n/(d+1)$ for all $n\ge d+1$, we get $|\partial C|-d\ge j_C/(d+1)$. So at most $(d+1)\sum_{C\in\cC}(|\partial C|-d)$ of the windows satisfy (3). The claim follows.
+
+By \eqref{eq:tutte} and \eqref{eq:gain} the bracket is smaller than $\beta$. So $j<(d+1)\beta<N$, and there is a window $W=L_{a+1}\cup\dots\cup L_{a+c}$ with $W\cap Y=\emptyset$. As $G[W]$ is connected, $W$ is contained in one component $C_0$ of $G[K\sm Y]$. As $c\ge R$, there are no edges between levels $\le a$ and levels $>a+c$. So every other component of $G[K\sm Y]$ lies in the levels $\le a$ or in the levels $>a+c$. Let $Y_1$ and $Y_2$ be the sets of the points of $Y$ in the levels $\le a$ and $>a+c$; then $Y=Y_1\cup Y_2$. Let $C\in\cC$, $C\ne C_0$, lie in the levels $\le a$. A neighbour $y\in T\sm C$ of a point of $C$ lies in a level $\le a+R\le a+c$, so $y\notin gT$ and $y\in K$. Hence $y\in Y$, because $C$ is a component of $G[K\sm Y]$, and $y\in Y_1$ because $W\cap Y=\emptyset$. A perfect matching of $G[T]$ matches at least one point of $C$ to a point outside $C$, because $|C|$ is odd, and this point lies in $Y_1$. Therefore at most $|Y_1|$ sets $C\in\cC\sm\{C_0\}$ lie in the levels $\le a$. In the same way, with a perfect matching of $G[\Gamma\sm gT]$, which is the image of one of $G[\Gamma\sm T]$ under $g$, at most $|Y_2|$ sets $C\in\cC\sm\{C_0\}$ lie in the levels $>a+c$. So $|\cC|\le|Y_1|+|Y_2|+1=|Y|+1$. This contradicts \eqref{eq:tutte}.
+
+\emph{Case} (b). Let $V_1$ and $V_2$ be the colour classes of $G$ and $K_i=K\cap V_i$. So $|K_1|=|K_2|$. For $Y\subset\Gamma$ let $N_K(Y)$ be the set of points of $K$ that have a neighbour in $Y$. By Hall's theorem \cite{Ha} it is enough to show that $|N_K(Y)|\ge|Y|$ for every $Y\subset K_1$.
+
+Let $N_G(Y)$ be the set of all points that have a neighbour in $Y$. The number of edges at $N_G(Y)$ is $d|N_G(Y)|$. It is also equal to $d|Y|+n_3$, where $n_3$ is the number of edges between $N_G(Y)$ and $V_1\sm Y$. At most $\beta$ points of $N_G(Y)$ lie outside $K$. So
+\[
+|N_K(Y)|\ge|Y|+\frac{n_3}d-\beta .
+\]
+If a window $W$ meets both $Y$ and $V_1\sm Y$, then it contains both endpoints of an edge between $N_G(Y)$ and $V_1\sm Y$: on a path in $G[W]$ from a point of $Y$ to a point of $V_1\sm Y$ consider the first point of $V_1\sm Y$ and the point before it. So if every window $W_1,\dots,W_N$ meets both $Y$ and $V_1\sm Y$, then $n_3\ge N\ge d\beta$, and $|N_K(Y)|\ge|Y|$. Otherwise there is a window $W=L_{a+1}\cup\dots\cup L_{a+c}$ such that $W\cap Y=\emptyset$ or $W\cap V_1\subset Y$.
+
+Suppose first that $Y$ is a subset of $K_1$ or of $K_2$ that contains no point of $2R$ consecutive levels $a'+1,\dots,a'+2R$ in $W$. Let $Y_1$ and $Y_2$ be the sets of the points of $Y$ in the levels $\le a'$ and $>a'+2R$. The points of $N_G(Y_1)$ lie in levels $\le a'+R$, and those of $N_G(Y_2)$ in levels $>a'+R$. A perfect matching of $G[T]$ maps $Y_1$ injectively into $T\cap N_G(Y_1)\subset K$. A perfect matching of $G[\Gamma\sm gT]$ maps $Y_2$ injectively into $N_G(Y_2)\sm gT\subset K$. So $|N_K(Y)|\ge|Y_1|+|Y_2|=|Y|$. This settles the case $W\cap Y=\emptyset$.
+
+Suppose now that $W\cap V_1\subset Y$, and let $Y'=K_2\sm N_K(Y)$. A point of $V_2$ in the levels $a+1+R,\dots,a+c-R$ has a neighbour, which lies in $W\cap V_1\subset Y$. So $Y'$ contains no point of these $c-2R\ge2R$ levels, and $|N_K(Y')|\ge|Y'|$ by the preceding paragraph. On the other hand, $N_K(Y')\subset K_1\sm Y$. Hence $|K_1|-|Y|\ge|Y'|=|K_2|-|N_K(Y)|$, and $|N_K(Y)|\ge|Y|$ because $|K_1|=|K_2|$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:even}]
+We have $d\ge3$. Indeed, if $d\le2$, then $S=\{s,s^{-1}\}$, because $\Gamma$ is infinite and is not generated by elements of finite order; so $\Gamma\cong\Z$, which has no finite subgroup of even order. If the second alternative in Lemma~\ref{lem:cuts}(b) holds, then the edges that are not contained in a clique with $d$ vertices form a perfect matching that is invariant under $\Gamma$ (see the beginning of Section~\ref{s:proof}). So we may assume that $|\partial F|\ge d+1$ for every finite $F\subset\Gamma$ with $|F|\ge2$.
+
+\emph{Construction of $T$.} If $G$ is bipartite, then left multiplications preserve or exchange the two colour classes. So there is a homomorphism $\sigma\colon\Gamma\to\{1,-1\}$ whose fibres are the colour classes, and $\sigma=-1$ on $S$. Choose $s\in S$ with $q=\pi(s)\ge1$. The left cosets $x\langle s\rangle$ are the vertex sets of disjoint two-sided infinite paths $\dots,xs^{-1},x,xs,\dots$ in $G$, on which the level increases by $q$ in each step. Every coset contains exactly one point $x$ with $-q<\pi(x)\le0$, and $\{x,xs\}$ is the only edge of the path that joins $\Gamma\sm H_1$ to $H_1$. Every one of these paths has exactly two perfect matchings, and exactly one of them contains $\{x,xs\}$.
+
+\emph{Case 1: $G$ is not bipartite, or $\sigma$ is not constant on $\Delta$.} Let $T=H_1$. Choosing on every coset the perfect matching that does not contain $\{x,xs\}$, we get perfect matchings of $G[T]$ and of $G[\Gamma\sm T]$. If $g\in\Gamma$ and $\pi(g)\ge1$, then $T\sm gT=L_1\cup\dots\cup L_{\pi(g)}$ has $m\,\pi(g)$ elements, an even number. If $G$ is bipartite and $\sigma$ is not constant on $\Delta$, then every level $x\Delta$ contains $m/2$ points of each colour class, and so $T\sm gT$ contains equally many points of the two classes.
+
+\emph{Case 2: $G$ is bipartite and $\sigma=1$ on $\Delta$.} Then $\sigma(x)=(-1)^{\pi(x)}$ for all $x\in\Gamma$, because $\sigma$ factors through $\pi$ and is not trivial. Let $L'$ be a subset of $L_0$ with $m/2$ elements, and let $T=H_1\cup L'$. On the coset $x\langle s\rangle$ of a point $x\in L'$ we choose the perfect matching that contains $\{x,xs\}$, and on all other cosets the perfect matching that does not contain the edge between $\Gamma\sm H_1$ and $H_1$. Then every chosen edge is contained in $T$ or in $\Gamma\sm T$, and we get perfect matchings of $G[T]$ and of $G[\Gamma\sm T]$. Let $g\in\Gamma$ with $\ell=\pi(g)\ge1$. Then $T\sm gT=(L'\cup L_1\cup\dots\cup L_\ell)\sm gL'$ with $gL'\subset L_\ell$, and
+\[
+\sum_{x\in T\sm gT}\sigma(x)=\frac m2+m\sum_{i=1}^\ell(-1)^i-(-1)^\ell\,\frac m2=0
+\]
+both for even and for odd $\ell$. So $T\sm gT$ contains equally many points of the two classes.
+
+In both cases Lemma~\ref{lem:pieces} gives a number $\ell_0$ such that $G[T\sm gT]$ has a perfect matching for every $g\in\Gamma$ with $\pi(g)\ge\ell_0$.
+
+\emph{Construction of the FIID perfect matching.} Let $\omega\in[0,1]^\Gamma$. Almost surely the labels $\omega(x)$ are different. For $n\in\Z$ let $x_n$ be the point of $L_n$ with the largest label. We say that $n$ is \emph{marked} if $\omega(x_n)>\omega(x_i)$ for all $i\ne n$ with $|i-n|\le\ell_0$. Two marked numbers differ by more than $\ell_0$. The events that $n$ is marked, $n\in(2\ell_0+1)\Z$, are independent and have the same positive probability. So almost surely the set of marked numbers is unbounded in both directions. Let $\dots<n_{-1}<n_0<n_1<\dots$ be the marked numbers and $g_i=x_{n_i}$. Since $\pi(g_i^{-1}g_{i+1})=n_{i+1}-n_i>\ell_0$, the sets $g_iT$ are decreasing, and
+\[
+g_iT\sm g_{i+1}T=g_i\bigl(T\sm g_i^{-1}g_{i+1}T\bigr).
+\]
+These sets are finite and form a partition of $\Gamma$, and $G$ induces on each of them a graph with a perfect matching. We choose the perfect matching for which the list of the pairs of labels of its edges, in decreasing lexicographic order, is the largest one. The union of these perfect matchings is a perfect matching $\Phi(\omega)$ of $G$. For $\gamma\in\Gamma$ the marked numbers of $\gamma\omega$ are the numbers $n_i+\pi(\gamma)$, with the points $\gamma g_i$. So $\Phi(\gamma\omega)=\gamma\,\Phi(\omega)$.
+\end{proof}
+
+\begin{remark}\label{rem:borel}
+Let $|\Delta|$ be even. Then for every free Borel action of $\Gamma$ on a standard Borel space $X$ the graph $\cG$ with the edges $\{x,s\cdot x\}$, $s\in S$, has a Borel perfect matching. For bipartite $G$ this is \cite[Lemma~9.1(ii)]{BKS}. If the second alternative in Lemma~\ref{lem:cuts}(b) holds, it is clear. Otherwise let $T$ and $\ell_0$ be as in the preceding proof. For $x\in X$ the map $\varphi_x(g)=g^{-1}\cdot x$ is an isomorphism from $G$ onto the component of $x$, and $\varphi_y(g)=\varphi_x(hg)$ if $y=\varphi_x(h)$. Hence $\lambda(x,\varphi_x(h))=\pi(h)$ defines a Borel function $\lambda$ on pairs of points of the same component with $\lambda(x,z)=\lambda(x,y)+\lambda(y,z)$. Join two different points $x$ and $y$ of a component if $|\lambda(x,y)|<\ell_0$. This is a locally finite Borel graph, so it has a Borel maximal independent set $Z$ \cite[Propositions~4.2 and~4.5]{KST}. By maximality, the points of $Z$ in a component can be written as $z_i$, $i\in\Z$, with $\ell_0\le\lambda(z_i,z_{i+1})\le2\ell_0$. With $T_z=\varphi_z(T)$ the sets $T_{z_i}\sm T_{z_{i+1}}$ form a partition of the component into finite sets, and $\varphi_{z_i}^{-1}$ maps them to sets $T\sm gT$ with $\pi(g)=\lambda(z_i,z_{i+1})\ge\ell_0$. So $\cG$ induces on each of them a graph with a perfect matching, and we can choose these in a Borel way.
+\end{remark}
+
+It remains to consider the other groups with two ends. The following proposition is part of the proof of \cite[Proposition~9.7]{BKS}.
+
+\begin{proposition}\label{prop:dihedral}
+Let $\Gamma'$ be a finitely generated group with a finite normal subgroup $\Delta'$ such that $\Gamma'/\Delta'$ is an infinite dihedral group. Then every Cayley graph of $\Gamma'$ has an FIID perfect matching. For every free Borel action of $\Gamma'$ and every finite generating set $S=S^{-1}\subset\Gamma'\sm\{1\}$ the graph with the edges $\{x,s\cdot x\}$, $s\in S$, has a Borel perfect matching.
+\end{proposition}
+
+\begin{proof}
+The elements of the infinite dihedral group that are not of order $2$ form an infinite cyclic subgroup of index $2$. So some $s\in S$ is mapped to an element of order $2$. Then $s^2\in\Delta'$, and $s$ has finite even order $2n$. If $n=1$, then the edges $\{g,gs\}$ form a perfect matching that is invariant under $\Gamma'$. If $n\ge2$, then the left cosets $g\langle s\rangle$ are the vertex sets of disjoint cycles of length $2n$ with the edges $\{gs^i,gs^{i+1}\}$. In each cycle we choose the perfect matching that contains $\{h,hs\}$, where $h$ is the point of the cycle with the largest label. The second statement is proved in the same way, with the cycles $\{x,s\cdot x,\dots,s^{2n-1}\cdot x\}$ and with a Borel linear order on the space in place of the labels.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{s:main}
+
+Let $\Gamma$ and $S$ be as in Theorem~\ref{thm:main}, and call a finite normal subgroup $\Delta$ \emph{special} if $\Gamma/\Delta$ is infinite cyclic.
+
+If $\Gamma$ is not amenable, then it has no special subgroup, and $\Cay(\Gamma,S)$ has an FIID perfect matching by \cite[Theorem~1.1]{CL}.
+
+Let $\Gamma$ be amenable. Suppose first that $\Cay(\Gamma,S)$ is one-ended. Then $\Gamma$ has no special subgroup, because a group with a special subgroup has two ends. The graph $\Cay(\Gamma,S)$ is vertex-transitive and, by F\o lner's theorem, amenable. By Corollary~\ref{cor:aut} it has a perfect matching that is a factor of i.i.d.\ with respect to all its automorphisms, in particular with respect to $\Gamma$.
+
+Suppose now that $\Cay(\Gamma,S)$ is not one-ended. By Stallings' theorem \cite{St}, $\Gamma$ is an amalgamated product $A*_CB$ with a finite group $C\ne A,B$, or an HNN extension of a group $A$ with finite associated subgroups. If $C$ had index at least $3$ in $A$ or in $B$ in the first case, or if the associated subgroups were different from $A$ in the second case, then $\Gamma$ would contain a free group of rank $2$ and would not be amenable. So in the first case $C$ has index $2$ in $A$ and in $B$. Then $C$ is a normal subgroup of $\Gamma$, and $\Gamma/C$ is an infinite dihedral group. In the second case $A$ is a finite normal subgroup of $\Gamma$, and $\Gamma/A$ is infinite cyclic. (That a group with two ends has a finite normal subgroup with infinite cyclic or infinite dihedral quotient is also \cite[Theorem~5.12]{SW}.)
+
+If $\Gamma$ has a special subgroup $\Delta$, then $\Delta$ is the set of all elements of finite order of $\Gamma$. So it is the only special subgroup, and the assertion follows from Propositions~\ref{prop:odd} and~\ref{prop:even}. It remains to consider the case that $\Gamma$ has a finite normal subgroup $\Delta'$ such that $\Gamma/\Delta'$ is infinite dihedral. Then $\Cay(\Gamma,S)$ has an FIID perfect matching by Proposition~\ref{prop:dihedral}. Moreover, $\Gamma$ has no special subgroup. Indeed, a special subgroup would contain all elements of finite order. But every element of $\Gamma$ whose image in $\Gamma/\Delta'$ has order $2$ has finite order, because its square lies in $\Delta'$, and there are infinitely many such elements. This completes the proof of Theorem~\ref{thm:main}.\qed
+
+\section{Remarks}\label{s:remarks}
+
+\begin{remark}[labels on the edges]
+In \cite{LN} the independent labels may also be attached to the edges. This does not change the answer. Independent uniform labels on the vertices are a factor of independent uniform labels on the edges \cite[Remark~2.5]{LN}. Conversely, let $\omega$ be a family of independent uniform labels on the vertices of $\Cay(\Gamma,S)$. We derive from every $\omega(x)$ independent uniform labels $\omega_s(x)$, $s\in S$, and give the edge $\{x,xs\}$ the label $\omega_s(x)+\omega_{s^{-1}}(xs)$ modulo $1$. These labels are independent and uniform, because every $\omega_s(x)$ is used for one edge only, and the construction commutes with the action of $\Gamma$.
+\end{remark}
+
+\begin{remark}[two ends]\label{rem:ends}
+Theorem~\ref{thm:transitive} is false for graphs with two ends. The graph $G=\Cay(\Z,\{\pm1,\pm2\})$ is not bipartite, and it has no FIID perfect matching by Proposition~\ref{prop:odd}. The conclusion of Corollary~\ref{cor:end} fails for this graph, because $|\partial A|=6$ for every interval $A$ with at least two points. As a consequence, property (ii) in Proposition~\ref{prop:correction} can fail for the function $z$ constructed there. Let $M$ have exactly one unmatched point, let $A$ be a long interval with an odd number of points and with this point in the middle, and let $M\cap\partial A=\emptyset$. Then $z(\partial A)$ is approximately $6\delta/4<1$.
+\end{remark}
+
+\begin{remark}[bipartite graphs]\label{rem:bipartite}
+Proposition~\ref{prop:stability} is false for bipartite graphs. Let $G$ be the square lattice $\Z^2$, call $(i,j)$ black if $i+j$ is even and white otherwise, and let $\ell\ge2$. Divide the plane into vertical strips of width $\ell$. Let $M$ match every black point to its right neighbour in the strips with an even number, and to its left neighbour in the strips with an odd number, whenever both points lie in the same strip. The unmatched points lie at the borders of the strips and have density $1/\ell$. At every second border they are black, and at the other borders they are white. Let $M'$ be a matching whose unmatched points have a density much smaller than $1/\ell$. Then for most points $u\in U(M)$ the path in $M\sd M'$ that starts at $u$ is infinite or ends at a point of $U(M)$ of the other colour. So it has at least $\ell-2$ edges, and $M$ and $M'$ differ on a set whose density is bounded below by a positive constant that does not depend on $\ell$. By taking random translations one gets graphings with this property.
+\end{remark}
+
+\begin{remark}[cliques]
+The second alternative in Lemma~\ref{lem:cuts}(b) occurs, for instance, if every vertex of the hexagonal lattice is replaced by a triangle. If $d$ is odd and $K$ is one of the cliques with $d$ vertices, then $|K|$ is odd and $\frac1d|\partial K|=1$. So the constant function $1/d$ satisfies the inequality (ii) for $A=K$ with equality, and there is no room for the correction in Proposition~\ref{prop:correction}. In this case the perfect matching is explicit.
+\end{remark}
+
+\appendix
+\section{Bipartite graphings, after Bowen, Kun and Sabok}\label{s:appendix}
+
+\emph{The result and the proof in this appendix are due to Bowen, Kun and Sabok} \cite[Lemma~4.2, Proposition~5.2, Lemma~5.3, Proposition~6.2 and Theorem~6.4]{BKS}. We give a complete version for regular graphings, with two changes in the details: the choice of the levels in Lemma~\ref{lem:cycles}, and the use of Ekeland's variational principle in place of a transfinite recursion.
+
+A \emph{Borel spanning tree} of a graphing is a Borel set of edges that is, in every component, the edge set of a tree on all vertices of the component.
+
+\begin{proposition}\label{prop:bks}
+Let $\cG$ be a hyperfinite $d$-regular graphing on $(X,\mu)$ with $d\ge2$ whose components are infinite and bipartite. Suppose that $\cG$ has a Borel spanning tree that has one end in almost every component. Then $\cG$ has a measurable perfect matching.
+\end{proposition}
+
+Every hyperfinite one-ended graphing has such a spanning tree, up to a null set \cite[Lemma~2.10]{CGMT}. So Proposition~\ref{prop:bks} contains \cite[Corollary~1.2]{BKS}, which is used after Corollary~\ref{cor:actions} and in Remark~\ref{rem:varying}. Theorem~\ref{thm:main} does not depend on this.
+
+For a set $K$ of points of a component let $N(K)$ be the set of all points outside $K$ that have a neighbour in $K$. We say that $K'$ \emph{covers} $K$ if $K\cup N(K)\subset K'$.
+
+\begin{lemma}\label{lem:toast}
+After a null set has been deleted there is a Borel family $\cT$ of finite nonempty subsets of the components with the following properties.
+\begin{enumerate}
+\item[(T1)] Every edge is contained in some $K\in\cT$.
+\item[(T2)] For different $K,K'\in\cT$ either $K'$ covers $K$, or $K$ covers $K'$, or $(K\cup N(K))\cap K'=\emptyset$.
+\item[(T3)] For every $K\in\cT$ the graph induced on $W_K=K\sm\bigcup\{K'\in\cT:K'\subsetneq K\}$ is connected and not empty.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $\Theta$ be the spanning tree. We may assume that it has one end in every component. For a point $x$ let $p(x)$ be the second point of the unique infinite path of $\Theta$ that starts at $x$, and let $D(x)=\{y:p^i(y)=x\text{ for some }i\ge0\}$. This set is finite, since otherwise $\Theta$ would have two ends in this component. Let $h(x)$ be the largest $i$ such that $x=p^i(y)$ for some $y$. We call $h(x)$ the \emph{height} of $D(x)$. We have $h(p(x))\ge h(x)+1$. Two sets $D(x)$ and $D(y)$ are nested or disjoint. For every finite subset $C$ of a component there are points $x$ with $C\subset D(x)$ and with $h(x)$ arbitrarily large, because the infinite paths that start in $C$ meet.
+
+Let $1=n_1<n_2<\dots$ be integers and let $\cD_i$ be the family of the maximal sets among all $D(x)$ with $n_i\le h(x)<n_{i+1}$. If $n_{i+1}$ is large enough, for given $n_1,\dots,n_i$, then the union of $\cD_i$ has measure at least $1-2^{-i}$, and the union of the sets in $\cD_{i-1}$ that are not covered by a set in $\cD_i$ has measure at most $2^{-i}$. We choose the numbers $n_i$ in this way. Let $\cT'$ be the family of all sets $K$ such that, for some $i$, $K\in\cD_i$ and $K$ is covered by a set in $\cD_{i+1}$. By the Borel--Cantelli lemma we may assume, after deleting a null set, that for every $x$ and all large $i$ some set in $\cD_i\cap\cT'$ contains $x$.
+
+(1) \emph{If $K,K'\in\cT'$ and $K\subsetneq K'$, then $K'$ covers $K$.} Let $K\in\cD_i$ and $K'\in\cD_j$. The height of $K$ is smaller than that of $K'$, so $i\le j$, and $i\ne j$ because different sets in $\cD_i$ are disjoint. Let $K''\in\cD_{i+1}$ cover $K$. The sets $K''$ and $K'$ intersect, so they are nested or equal. If $j=i+1$, they are equal. If $j>i+1$, the height of $K''$ is smaller than that of $K'$, so $K''\subset K'$. In both cases $K'$ covers $K$.
+
+We call $K,K'\in\cT'$ \emph{neighbours} if they are disjoint and $N(K)\cap K'\ne\emptyset$. Let $\sim$ be the equivalence relation on $\cT'$ that is generated by this relation.
+
+(2) \emph{If $K''\in\cT'$ covers $K$ and $K\sim K'$, then $K''$ covers $K'$.} We may assume that $K$ and $K'$ are neighbours. Then $K''\cap K'\ne\emptyset$, so $K''$ and $K'$ are nested or equal. Since $K\subset K''$ is disjoint from $K'$, we have $K'\subsetneq K''$, and (1) applies.
+
+Every $K\in\cT'$ is covered by some set in $\cT'$, namely by a set of larger height that contains a given point of $K$. So by (2) the classes of $\sim$ are finite. A class does not contain sets $K\subsetneq K'$, since otherwise $K'$ would cover $K$ and hence itself. So the sets in a class are pairwise disjoint. For $K\in\cT'$ let $\overline K$ be the union of the class of $K$, and let $\cT=\{\overline K:K\in\cT'\}$.
+
+(T1) Let $\{x,y\}$ be an edge, let $x\in K\in\cT'$, and let $K'\in\cT'$ cover $K$. Then $x,y\in K'\subset\overline{K'}$.
+
+(T2) Let $\overline{K_1}\ne\overline{K_2}$ and $(\overline{K_1}\cup N(\overline{K_1}))\cap\overline{K_2}\ne\emptyset$. Replacing $K_1$ and $K_2$ by other sets in their classes we may assume that $(K_1\cup N(K_1))\cap K_2\ne\emptyset$. As $K_1$ and $K_2$ are not neighbours, they intersect, so they are nested, say $K_1\subsetneq K_2$. Then $K_2$ covers $K_1$ and by (2) the whole class of $K_1$. So $\overline{K_2}$ covers $\overline{K_1}$.
+
+(T3) Let $K_1,\dots,K_j$ be a class, $\overline K$ its union, $K_i=D(x_i)$ and $V_i=K_i\sm\bigcup\{K'\in\cT':K'\subsetneq K_i\}$. We show that $W_{\overline K}=V_1\cup\dots\cup V_j$. If $K'\in\cT'$ and $K'\subsetneq K_i$, then $K_i$ covers the class of $K'$ by (1) and (2), so $\overline{K'}\subsetneq\overline K$. Conversely, let $K'\in\cT'$ with $\overline{K'}\subsetneq\overline K$. Then $K'$ intersects some $K_i$. If $K_i\subsetneq K'$, then $K'$ would cover $\overline K$, which is impossible. If $K_i=K'$, then $\overline{K'}=\overline K$, which is also impossible. So $K'\subsetneq K_i$. This proves the formula for $W_{\overline K}$. The point $x_i$ lies in $V_i$. If $v\in V_i$ and $v\ne x_i$, then $p(v)\in V_i$, because every set $D(y)$ that contains $p(v)$ contains $v$. So $V_i$ is connected in $\Theta$. Finally let $K_i$ and $K_{i'}$ be neighbours and let $\{u,v\}$ be an edge with $u\in K_i$ and $v\in K_{i'}$. Then $u\in V_i$; otherwise $u\in K'\subsetneq K_i$ for some $K'\in\cT'$, and $K_i$ would cover $K'$ and contain $v$. In the same way $v\in V_{i'}$. So the sets $V_1,\dots,V_j$ are connected with each other, and $W_{\overline K}$ is connected.
+\end{proof}
+
+Let $\mu_E$ be the measure on the Borel sets of edges given by $\mu_E(B)=\frac12\int|B\cap E_x|\,d\mu(x)$.
+
+\begin{lemma}\label{lem:cycles}
+Let $\Lambda$ be a Borel set of edges that is a union of vertex-disjoint two-sided infinite paths. For all $n\in\N$ and $\eps>0$ there are Borel families $\cC_1,\dots,\cC_n$ of finite cycles such that the cycles in each $\cC_i$ are pairwise edge-disjoint, every edge outside $\Lambda$ lies on at most one cycle of $\cC_1\cup\dots\cup\cC_n$, and the edges of $\Lambda$ that lie on a cycle of $\cC_i$ for every $i\le n$ form a set of measure at least $\mu_E(\Lambda)-\eps$.
+\end{lemma}
+
+\begin{proof}
+By (T2) two sets in $\cT$ with a common point are nested. So the sets in $\cT$ that contain a given edge form a chain. It is not empty by (T1), and it is infinite: if $K$ belongs to it, then some edge leaves $K$ because the component is infinite, this edge is contained in some $K'\in\cT$ by (T1), and $K'$ covers $K$ by (T2). For $K\in\cT$ let $\rk(K)$ be the largest $r$ for which there are $K_1\subsetneq\dots\subsetneq K_r=K$ in $\cT$. Let $\cT_r$ be the family of the maximal sets among all $K\in\cT$ with $\rk(K)\le r$. The sets in $\cT_r$ are pairwise disjoint. For every edge $e$ and all sufficiently large $r$ there is a unique set $T_r(e)\in\cT_r$ that contains $e$. It increases with $r$ and takes infinitely many values. So we can choose $r_0<r_1<\dots<r_n$ such that, for all $e\in\Lambda$ outside a set of measure at most $\eps$, the set $T_{r_0}(e)$ exists and $T_{r_{i-1}}(e)\subsetneq T_{r_i}(e)$ for $i=1,\dots,n$.
+
+Let $1\le i\le n$ and $K\in\cT_{r_i}\sm\cT_{r_{i-1}}$. Then $r_{i-1}<\rk(K)\le r_i$. Let $K_1,\dots,K_j$ be the maximal sets in $\cT$ that are properly contained in $K$. By (T2) they are covered by $K$, they are pairwise disjoint, and there are no edges between them. So $N(K_1)\cup\dots\cup N(K_j)\subset W_K$. Let $\Lambda_K$ be the set of edges of $\Lambda$ that have an endpoint in $K_1\cup\dots\cup K_j$. A point of $K_1\cup\dots\cup K_j$ lies on $0$ or $2$ edges of $\Lambda_K$. So the points that lie on an odd number of edges of $\Lambda_K$ belong to $W_K$, and their number is even. As the graph induced on $W_K$ is connected, there is a set $\Lambda'_K$ of edges with both endpoints in $W_K$ such that the same points, and no others, lie on an odd number of edges of $\Lambda'_K$: we join the points in pairs by paths in $W_K$ and add these paths modulo $2$. The sets $\Lambda_K$ and $\Lambda'_K$ are disjoint, and every point lies on an even number of edges of $\Lambda_K\cup\Lambda'_K$. So this set is a union of edge-disjoint cycles. Let $\cC_i$ be the family of all these cycles, for all $K\in\cT_{r_i}\sm\cT_{r_{i-1}}$. They are edge-disjoint, because the sets in $\cT_{r_i}$ are disjoint.
+
+If an edge outside $\Lambda$ lies on a cycle of $\cC_i$, then it is contained in $W_K$ for one of these sets $K$. The sets $W_K$, $K\in\cT$, are pairwise disjoint, and $\rk(K)$ determines $i$. So the edge lies on no other cycle. If $e\in\Lambda$ is not in the exceptional set and $1\le i\le n$, then $K=T_{r_i}(e)$ belongs to $\cT_{r_i}\sm\cT_{r_{i-1}}$, and $e$ is contained in $T_{r_{i-1}}(e)\subsetneq K$. So $e\in\Lambda_K$, and $e$ lies on a cycle of $\cC_i$.
+\end{proof}
+
+Let $\cP$ be the set of all Borel functions $z$ on the edges of $\cG$ with values in $[0,1]$ and with $z(E_x)=1$ for almost every $x$, where functions that agree $\mu_E$-almost everywhere are identified. It contains the constant $1/d$, and it is convex. In the weak$^*$ topology of $L^\infty(\mu_E)$ it is compact and metrizable. We have $\int z\,d\mu_E=\frac12$ for $z\in\cP$. For $\chi\in\cP$ let $\Lambda(\chi)=\{e:\chi(e)=\frac12\}$. Let $\cP_0$ be the set of all $\chi\in\cP$ with values in $\{0,\frac12,1\}$ for which $\Lambda(\chi)$ is, up to a null set, a union of vertex-disjoint two-sided infinite paths.
+
+\begin{lemma}\label{lem:extreme}
+Every extreme point of $\cP$ belongs to $\cP_0$.
+\end{lemma}
+
+\begin{proof}
+Let $\chi$ be an extreme point and $\cN=\{e:0<\chi(e)<1\}$. Suppose that the edges that lie on a cycle contained in $\cN$ form a set of positive measure. Then for some $n\in\N$ and $s>0$ there is a Borel family of pairwise disjoint cycles of length $n$ that are contained in $\{s\le\chi\le1-s\}$ and cover a set of positive measure; this follows from the existence of Borel colourings of bounded degree Borel graphs with finitely many colours \cite[Proposition~4.6]{KST}. The number $n$ is even. If we add $s$ and $-s$ alternately along these cycles, or $-s$ and $s$, we get two different elements of $\cP$ with the mean $\chi$. This is a contradiction. So $\cN$ contains no cycle, up to a null set.
+
+A point cannot lie on exactly one edge of $\cN$, because $\chi(E_x)=1$. Let $X'$ be the set of the points that lie on an edge of $\cN$. In every finite piece of $\cG$ the edges of $\cN$ form a forest, so their number is at most the number of points of $X'$ in this piece. By hyperfiniteness $\mu_E(\cN)\le\mu(X')$. So the points of $X'$ lie on at most two edges of $\cN$ on average. As they lie on at least two, almost all of them lie on exactly two. Therefore $\cN$ is a union of vertex-disjoint two-sided infinite paths. At a point of $X'$ the values of $\chi$ on the two edges of $\cN$ add up to $1$. So on each path the values alternate between $a$ and $1-a$ for some $a\in(0,1)$. If $a\ne\frac12$ on a set of paths that covers a set of positive measure, then for some $s>0$ the same is true for the paths with $s\le a\le1-s$ and $a\neq\frac12$. On these paths we can add $s$ to the values that are smaller than $\frac12$ and subtract $s$ from the others, or do the opposite. Again $\chi$ is not extreme.
+\end{proof}
+
+For $\chi,\chi'\in\cP_0$ let $\rho(\chi,\chi')=\mu_E(\{\chi\ne\chi'\})$ and $\gamma(\chi)=\mu_E(\Lambda(\chi))$.
+
+\begin{lemma}\label{lem:improve}
+Let $\chi\in\cP_0$ with $\gamma(\chi)>0$. Then there is $\chi'\in\cP_0$ with $\chi'\ne\chi$ and $\rho(\chi,\chi')\le3(\gamma(\chi)-\gamma(\chi'))$.
+\end{lemma}
+
+\begin{proof}
+Let $\Lambda=\Lambda(\chi)$ and let $\Lambda^c$ be the set of the other edges. Let $n$ be a large integer, $s=1/(2n+4d)$, $\lambda=2ds<1$ and $\rho_0=\lambda/d+(1-\lambda)\chi\in\cP$. Then $2s\le\rho_0\le1-2s$ on all edges. Let $\cC_1,\dots,\cC_n$ be the families from Lemma~\ref{lem:cycles} for $\eps=\gamma(\chi)/2$. The cycles have even length. Let $\zeta_i$ be the function that is $s$ and $-s$ alternately along the cycles in $\cC_i$ and $0$ on all other edges. Let $Z_1,\dots,Z_n$ be independent random signs and $z=\rho_0+\sum_iZ_i\zeta_i$. The sum of $z$ over $E_x$ is $1$ for almost every $x$. On $\Lambda^c$ at most one of the functions $\zeta_i$ is different from $0$, so $0\le z\le1$. On $\Lambda$ we have $|\rho_0-\frac12|=\lambda|\frac1d-\frac12|\le\lambda/2$ and $|z-\frac12|\le\lambda/2+ns=(d+n)s\le\frac12$. So $z\in\cP$ for every choice of the signs.
+
+On $\Lambda^c$ we have $\chi\in\{0,1\}$, so $z-\chi$ has a sign that does not depend on $Z_1,\dots,Z_n$. So $\E|z-\chi|=|\rho_0-\chi|=\lambda|\frac1d-\chi|$ there, and
+\[
+\E\int_{\Lambda^c}|z-\chi|\,d\mu_E\le\lambda\int\Bigl(\frac1d+\chi\Bigr)d\mu_E=\lambda=2ds .
+\]
+On an edge of $\Lambda$ that lies on a cycle of every $\cC_i$, $z-\frac12$ is the sum of a constant and of $s$ times a sum of $n$ independent random signs. Its mean absolute value is at least $s\,\E|Z_1+\dots+Z_n|$ by symmetry, and $\E|Z_1+\dots+Z_n|\ge\sqrt{n/3}$ by H\"older's inequality, because the second moment of this sum is $n$ and the fourth moment is at most $3n^2$. So $\E\int_\Lambda|z-\chi|\,d\mu_E\ge s\sqrt{n/3}\,\gamma(\chi)/2$. If $n$ is so large that $\sqrt{n/3}\,\gamma(\chi)/4>2d$, we can choose the signs such that
+\begin{equation}\label{eq:better}
+\int_{\Lambda^c}|z-\chi|\,d\mu_E<\frac12\int_\Lambda|z-\chi|\,d\mu_E .
+\end{equation}
+
+By Choquet's theorem \cite[Section~3]{Ph}, $z$ is the barycentre of a probability measure $\vartheta$ on the set of extreme points of $\cP$. On $\cP$ the function $y\mapsto\int_{\Lambda^c}|y-\chi|\,d\mu_E$ is affine and continuous, because $\chi\in\{0,1\}$ on $\Lambda^c$. So its $\vartheta$-mean is its value at $z$. The function $y\mapsto\int_\Lambda|y-\frac12|\,d\mu_E$ is convex and lower semicontinuous. So its $\vartheta$-mean is at least its value at $z$. Hence \eqref{eq:better} holds for some extreme point $\chi'$ of $\cP$ in place of $z$. By Lemma~\ref{lem:extreme}, $\chi'\in\cP_0$.
+
+Let $B_1$ and $B_2$ be the sets of the edges in $\Lambda^c$ and in $\Lambda$ with $\chi'\ne\chi$. We have $|\chi'-\chi|\ge\frac12$ on $B_1$ and $|\chi'-\chi|=\frac12$ on $B_2$. So \eqref{eq:better} gives $\mu_E(B_1)<\frac12\mu_E(B_2)$. In particular $\chi'\ne\chi$. Since $\Lambda(\chi')\subset(\Lambda\sm B_2)\cup B_1$, we get $\gamma(\chi')\le\gamma(\chi)-\mu_E(B_2)+\mu_E(B_1)<\gamma(\chi)-\frac12\mu_E(B_2)$, and $\rho(\chi,\chi')=\mu_E(B_1)+\mu_E(B_2)<\frac32\mu_E(B_2)<3(\gamma(\chi)-\gamma(\chi'))$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:bks}]
+The space $(\cP_0,\rho)$ is complete. Indeed, a Cauchy sequence has a subsequence $\chi_1,\chi_2,\dots$ with $\sum_i\rho(\chi_i,\chi_{i+1})<\infty$. By the Borel--Cantelli lemma $\chi_i(e)$ is constant for large $i$, for almost every $e$. The limit $\chi$ belongs to $\cP$ and has values in $\{0,\frac12,1\}$. So almost every point lies on $0$ or $2$ edges of $\Lambda(\chi)$. A finite cycle in $\Lambda(\chi)$ would be contained in $\Lambda(\chi_i)$ for large $i$. So $\chi\in\cP_0$. The space $\cP_0$ is not empty, by Lemma~\ref{lem:extreme} and the Krein--Milman theorem. The function $\gamma\ge0$ is continuous, because $|\gamma(\chi)-\gamma(\chi')|\le\rho(\chi,\chi')$. By Ekeland's variational principle \cite{Ek} there is $\chi\in\cP_0$ such that $\gamma(\chi')>\gamma(\chi)-\frac13\rho(\chi,\chi')$ for all $\chi'\in\cP_0$ with $\chi'\ne\chi$. By Lemma~\ref{lem:improve}, $\gamma(\chi)=0$. So $\chi\in\{0,1\}$ almost everywhere, and the edges with $\chi=1$ form a measurable perfect matching.
+\end{proof}
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem{AL}
+D.~Aldous and R.~Lyons, \emph{Processes on unimodular random networks}, Electron. J. Probab. \textbf{12} (2007), no.~54, 1454--1508.
+
+\bibitem{BHT}
+F.~Bencs, A.~Hru\v{s}kov\'a and L.~M.~T\'oth, \emph{Factor-of-iid balanced orientation of non-amenable graphs}, European J. Combin. \textbf{115} (2024), Paper No.~103784; arXiv:2106.12530.
+
+\bibitem{BHTl}
+F.~Bencs, A.~Hru\v{s}kov\'a and L.~M.~T\'oth, \emph{Factor-of-iid Schreier decorations of lattices in Euclidean spaces}, Discrete Math. \textbf{347} (2024), no.~9, Paper No.~114056; arXiv:2101.12577 (numbering as in the arXiv version).
+
+\bibitem{BLPS}
+I.~Benjamini, R.~Lyons, Y.~Peres and O.~Schramm, \emph{Group-invariant percolation on graphs}, Geom. Funct. Anal. \textbf{9} (1999), no.~1, 29--66.
+
+\bibitem{BCW}
+M.~Bowen, C.~T.~Conley and F.~Weilacher, \emph{Measurable regular subgraphs}, Proc. Amer. Math. Soc., to appear; arXiv:2408.09597 (numbering as in the arXiv version).
+
+\bibitem{BKS}
+M.~Bowen, G.~Kun and M.~Sabok, \emph{Perfect matchings in hyperfinite graphings}, preprint, arXiv:2106.01988 (numbering as in version~2).
+
+\bibitem{BPZ}
+M.~Bowen, A.~Poulin and J.~Zomback, \emph{One-ended spanning trees and definable combinatorics}, Trans. Amer. Math. Soc. \textbf{377} (2024), no.~12, 8411--8431; arXiv:2210.14300 (numbering as in the arXiv version).
+
+\bibitem{CGMT}
+C.~T.~Conley, D.~Gaboriau, A.~S.~Marks and R.~D.~Tucker-Drob, \emph{One-ended spanning subforests and treeability of groups}, Trans. Amer. Math. Soc., to appear; arXiv:2104.07431 (numbering as in the arXiv version).
+
+\bibitem{CFW}
+A.~Connes, J.~Feldman and B.~Weiss, \emph{An amenable equivalence relation is generated by a single transformation}, Ergodic Theory Dynam. Systems \textbf{1} (1981), no.~4, 431--450.
+
+\bibitem{CL}
+E.~Cs\'oka and G.~Lippner, \emph{Invariant random perfect matchings in Cayley graphs}, Groups Geom. Dyn. \textbf{11} (2017), no.~1, 211--243; arXiv:1211.2374 (numbering as in the journal version).
+
+\bibitem{Ed}
+J.~Edmonds, \emph{Maximum matching and a polyhedron with $0,1$-vertices}, J. Res. Nat. Bur. Standards Sect.~B \textbf{69B} (1965), 125--130.
+
+\bibitem{Ek}
+I.~Ekeland, \emph{On the variational principle}, J. Math. Anal. Appl. \textbf{47} (1974), 324--353.
+
+\bibitem{Ha}
+P.~Hall, \emph{On representatives of subsets}, J. London Math. Soc. \textbf{10} (1935), 26--30.
+
+\bibitem{HST}
+C.~Higgins, P.~Spaas and A.~Tenenbaum, \emph{Spectral theory for Borel pmp graphs}, preprint, arXiv:2602.05185.
+
+\bibitem{KL}
+A.~Kastner and C.~Lyons, \emph{Baire measurable matchings in non-amenable graphs}, preprint, arXiv:2310.20047.
+
+\bibitem{Ke}
+A.~S.~Kechris, \emph{Classical Descriptive Set Theory}, Graduate Texts in Mathematics \textbf{156}, Springer, New York, 1995.
+
+\bibitem{KM}
+A.~S.~Kechris and A.~S.~Marks, \emph{Descriptive graph combinatorics}, preprint (numbering as in the preliminary version of October~9, 2020).
+
+\bibitem{KST}
+A.~S.~Kechris, S.~Solecki and S.~Todorcevic, \emph{Borel chromatic numbers}, Adv. Math. \textbf{141} (1999), no.~1, 1--44.
+
+\bibitem{Kun}
+G.~Kun, \emph{The measurable Hall theorem fails for treeings}, preprint, arXiv:2106.02013 (numbering as in version~3).
+
+\bibitem{LN}
+R.~Lyons and F.~Nazarov, \emph{Perfect matchings as IID factors on non-amenable groups}, European J. Combin. \textbf{32} (2011), no.~7, 1115--1125; arXiv:0911.0092.
+
+\bibitem{Mu}
+S.~Murray, \emph{Borel edge coloring 2 ended Schreier graphs}, preprint, arXiv:2612.10338.
+
+\bibitem{Nie}
+Z.~Nie, \emph{Measurable perfect matchings in Schreier graphs of free groups}, preprint, version~2.0, 13~December 2026, \href{https://ghoulrabbit.github.io/matchings-rotation-factors/}{\texttt{ghoulrabbit.github.io/matchings-rotation-factors}}.
+
+\bibitem{OW}
+D.~S.~Ornstein and B.~Weiss, \emph{Ergodic theory of amenable group actions.~I: The Rohlin lemma}, Bull. Amer. Math. Soc. (N.S.) \textbf{2} (1980), no.~1, 161--164.
+
+\bibitem{Ph}
+R.~R.~Phelps, \emph{Lectures on Choquet's Theorem}, 2nd ed., Lecture Notes in Mathematics \textbf{1757}, Springer, Berlin, 2001.
+
+\bibitem{Sch}
+A.~Schrijver, \emph{Combinatorial Optimization: Polyhedra and Efficiency}, Algorithms and Combinatorics \textbf{24}, Springer, Berlin, 2003.
+
+\bibitem{SW}
+P.~Scott and T.~Wall, \emph{Topological methods in group theory}, in: Homological Group Theory (Durham, 1977), London Math. Soc. Lecture Note Ser. \textbf{36}, Cambridge Univ. Press, Cambridge, 1979, 137--203.
+
+\bibitem{SoW}
+P.~M.~Soardi and W.~Woess, \emph{Amenability, unimodularity, and the spectral radius of random walks on infinite graphs}, Math. Z. \textbf{205} (1990), 471--486.
+
+\bibitem{St}
+J.~R.~Stallings, \emph{Group Theory and Three-Dimensional Manifolds}, Yale Mathematical Monographs \textbf{4}, Yale University Press, New Haven, CT, 1971.
+
+\bibitem{Ti1}
+\'A.~Tim\'ar, \emph{Invariant matchings of exponential tail on coin flips in $\Z^d$}, preprint, arXiv:0909.1090.
+
+\bibitem{Ti2}
+\'A.~Tim\'ar, \emph{One-ended spanning trees in amenable unimodular graphs}, Electron. Commun. Probab. \textbf{24} (2019), Paper No.~72, 12~pp.; arXiv:1805.10690.
+
+\bibitem{Tu}
+W.~T.~Tutte, \emph{The factorization of linear graphs}, J. London Math. Soc. \textbf{22} (1947), 107--111.
+
+\bibitem{We}
+F.~Weilacher, \emph{Borel edge colorings for finite-dimensional groups}, Israel J. Math. \textbf{263} (2024), no.~2, 737--780 (numbering as in the preprint version, arXiv:2104.14646).
+
+\end{thebibliography}
+
+\end{document}

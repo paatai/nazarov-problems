@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+Fourth file of this target (the spectral measure and the variance of the nodal count): constructor_A4.md, statements in blind_statements_D.md.
+Theorem D (unconditional): anisotropic plane waves with smooth spectral density a_s on the circle: Var N(R;F_{a_s}) >= c R^3 at the nodal level for a set of s of positive measure, on every segment on which the Nazarov-Sodin constant is not constant.
+Theorem E (isotropic plane wave): R^2 |nu(1+eps b)-nu(1)| <= CR + C exp(CR eps^2) (Var N(R;F))^(1/2). Consequence, CONDITIONAL on an open hypothesis (second variation of nu at the uniform measure not zero; numerical evidence): Var N(R;F) >= c R^2.
+Theorem F (unconditional, d = 2, every level): fields with a spectral density rho such that (1+|xi|^5) sqrt(rho) and (1+|xi|^5) xi.grad sqrt(rho) are in L^2: Var >= c R^2.
+Not claimed: any unconditional statement for the isotropic plane wave or for spherical harmonics.
+Time: Tuesday 22 December 2026, 01:36 PT
+md5 constructor_A4.md: 829282203fb0a0a31396692008af3cd4
+md5 blind_statements_D.md: eef652b3bfe18769de4be60e0825f05a

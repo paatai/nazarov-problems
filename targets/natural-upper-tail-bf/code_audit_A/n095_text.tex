@@ -1,0 +1,107 @@
+% Curated by Paata Ivanisvili
+% Draft of sheet text for problem N095 (hostile audit A of targets/natural-upper-tail-bf/constructor_A.md, md5 6ee07822...).
+% Style of items (12)-(24). To be merged by the coordinator with the texts for Kostlan's ensemble, the tube class and the
+% band-limited ensembles. The number (25) is provisional. Macros \R, \Z, \E, \P as in problem.tex.
+% Label until the blind reconstruction is in: "claimed, audit pending".
+
+% ---------------------------------------------------------------- (a) the item
+\item[(25)] \emph{The upper tail at speed $R^2$, the speed of the area in the plane.} Let $m\ge2$ and let $F$ be a centred
+stationary Gaussian field on $\R^m$ with covariance $\int e^{i\xi\cdot x}p(\xi)\,d\xi$, where $p(-\xi)=p(\xi)$ and
+\[
+c_0e^{-a|\xi|^2}\le p(\xi)\le C_0e^{-b|\xi|^2}\quad\text{for almost every }\xi,\qquad\text{with some }a\ge b>0,\ C_0\ge c_0>0;
+\]
+the Bargmann--Fock field is the case $p=(2\pi)^{-m/2}e^{-|\xi|^2/2}$, and no rate of decay of the covariance is assumed. Let
+$\ell\in\R$, let $S\ni0$ be a bounded open convex set, and define $N(F-\ell;U)$ and $N_S(R;F-\ell)$ as in (11). Then
+$\nu(\ell)=\lim_{t\to\infty}t^{-m}\E N(F-\ell;(-\frac t2,\frac t2)^m)$ exists, equals the supremum over $t$ and satisfies
+$0<\nu(\ell)<\infty$, and for every $\varepsilon>0$ there are $c>0$ and $C,R_0<\infty$ with
+\[
+\P\{N_S(R;F-\ell)>(\nu(\ell)+\varepsilon)\operatorname{vol}(RS)\}\le Ce^{-cR^2}\qquad(R\ge R_0).
+\]
+For $m=2$ this is the speed of the area. With the lower tail of (16) it gives, for $m=2$, every $\ell\in\R$ and every $\varepsilon>0$,
+\[
+\P\{|N_S(R;F-\ell)-\nu(\ell)\operatorname{vol}(RS)|>\varepsilon\operatorname{vol}(RS)\}\le Ce^{-cR^2}\qquad(R\ge R_0),
+\]
+the bound asked for in part (a) of the Problem, for all these planar fields and at every level. The speed $R^2$ of the upper tail is
+exact for $m=2$: for the Bargmann--Fock field and $\ell=0$, for every $m\ge2$ and every $\varepsilon>0$,
+$\P\{N_S(R;F)>(\nu+\varepsilon)\operatorname{vol}(RS)\}\ge\frac14e^{-CR^m}$ for $R\ge R_0$.
+% Alternative to the last sentence, if remark R2 of the audit is accepted (five-line proof there):
+% "The speed $R^2$ of the upper tail is exact for $m=2$: for all these fields, every $m\ge2$, every $\ell$ and every $\varepsilon>0$ the
+% probability on the left of the first bound is at least $\frac14e^{-CR^m}$ for $R\ge R_0$."
+The local counts have joint tails: there are $C,c>0$ such that for every finite non-empty $\mathcal C\subset\Z^m$ and all integers
+$\kappa_a\ge1$ the numbers $N_a=N(F-\ell;a+(0,1)^m)$ satisfy
+\[
+\P\{N_a\ge\kappa_a\ \forall a\in\mathcal C\}\le C^{|\mathcal C|}\exp\Bigl(-c\Bigl(\sum_{a\in\mathcal C}\kappa_a\Bigr)^{2/m}\Bigr),\qquad
+\P\{N_a\ge\kappa\}\le Ce^{-c\kappa^{2/m}\log\kappa}\quad(\kappa\ge2).
+\]
+For the planar Bargmann--Fock field the first bound, together with the joint exponential moments of the zeros on lattice edges used in
+(5), proves Lemma~U of (4), so Problem~1.4 of the paper has a positive answer. Finally, for the Bargmann--Fock field in dimension
+$m\ge3$ and every $\delta\in(0,1]$,
+\[
+\P\{N^{\ge\delta}_S(R;F)>(\nu+\varepsilon)\operatorname{vol}(RS)\}\le Ce^{-cR^{2m/(m-1)}}\qquad(R\ge R_0),
+\]
+which for $m=3$ is the speed of the volume. For the Bargmann--Fock field these bounds improve (5) and (12).
+
+% ---------------------------------------------------------------- (b) proof in brief
+(25): every bounded component $\Gamma$ of $\{F=0\}$ has a \emph{peak}, a maximum point of $|F|$ on the closure of the nodal domain adjacent to
+$\Gamma$ from inside; it is a critical point with $F\ne0$ in the convex hull of $\Gamma$, and different peaks lie in different nodal domains. If a
+ball of radius $\rho$ contains $n$ peaks, compare $F$ with its Taylor polynomial of degree $D\asymp n^{1/m}$: by a B\'ezout bound \cite{Mil64} at
+most $n/2$ peaks have $|F|$ larger than twice the error, so at least half of them have $\log(1/|F|)\ge c\,n^{1/m}\log(n^{1/m}/(C\rho^2))$. Let a
+ball of radius $r\ge1$ contain $\mathcal K\ge C_0r^{2m}$ peaks. Using this at all dyadic scales, a combinatorial averaging argument (its recursion over
+scales has the exponent $\frac{2m}{m+1}$, which must exceed $1$, so $m\ge2$) selects $k\asymp r^2$ of these peaks for which $\sum\log(1/|F(x)|)$ exceeds
+$4(m+1)\sum_{\{x,y\}}\log(1+3r/|x-y|)$ by at least $c\,r^2\mathcal K^{1/m}\log C_0$. The density of $(F,\nabla F)$ at $k$ points is at most
+$\exp(2(m+1)\sum_{\{x,y\}}\log(1+3r/|x-y|)+Ck^2)$ (test functions: a Gaussian times squares of linear factors), so in the Kac--Rice inequality for the
+$k$ selected peaks, whose values are confined to a set of tiny volume, the singularities cancel, and the probability is at most
+$\exp(-c\mathcal K^{2/m})$. For many balls, separated by $L$ times the sum of their radii, the spans of the evaluation functionals of different balls are
+almost orthogonal in the Cameron--Martin space, since a unit vector $h$ of such a span satisfies $|h(z)|e^{-|\operatorname{Im}z|^2}\le e^{Cr^2-|z-c|^2/4}$ by
+an inequality of Balkema and Tijdeman \cite{BT73} for exponential polynomials ($c$ is the centre); so the bounds multiply, with $L$ independent of
+$C_0$. A greedy selection of maximal overloaded balls and a union bound over their centres and loads give the joint tails and
+$\P\{\sum_{a\in\mathcal C}(N^*_a-M)_+\ge\eta|\mathcal C|\}\le\exp(-c(\eta|\mathcal C|)^{2/m})$, $N^*_a$ the number of peaks in $a+[0,1)^m$, $M\ge M(\eta)$. The rest runs at the
+speed of the volume: the number of components with peak in a tile is at most the number of components inside the tile, plus the numbers of
+components of $\{F=0\}$ restricted to its faces, plus one for a component that surrounds the tile; these counts are truncated together and compared, by
+Gaussian isoperimetry \cite{NS09} and a stability lemma, with their values at a typical realisation, and the excess over the truncation is at most
+the excess of the number of peaks. The lower bound is a Cameron--Martin shift by a multiple of $\sum_i\cos(\kappa x_i)-(m-\frac12)$, $\kappa$ large. For
+$N^{\ge\delta}_S$ only faces of dimension at most $m-1$ are needed. For general $p$, $F$ is the sum of a multiple of a rescaled Bargmann--Fock field and
+an independent field, so joint densities are bounded as before, and the upper bound for $p$ controls growth and Cameron--Martin norm.
+
+% ---------------------------------------------------------------- (c) credit
+(25) is new as far as we can tell. Exponential upper tails for nodal component counts were known only for eigenfunction fields
+\cite{NS09,Roz,Pri26}; for the Bargmann--Fock field the best upper tail was the bound of (5) and (12). Rivera and Vanneuville \cite{RV19}
+point out that upper concentration needs control of the tail of the local count, of which not even square integrability was known then;
+by now all moments of the number of critical points in a bounded set are known to be finite \cite{GS24,AL25,AGLS25}, without a growth
+rate in the order. Low-degree approximation combined with a B\'ezout bound is the mechanism of the rarefaction results
+\cite{GW11,DL22,Anc20}, and Gaussian isoperimetry with the stability of nodal components that of \cite{NS09}; bounds for Gaussian densities at
+clustering points are also the core of \cite{GS24,AL25}. The inequality for exponential polynomials on discs is due to Balkema and
+Tijdeman \cite{BT73} (see also \cite{Tij71}). New are the Kac--Rice inequality for a selected set of $k\asymp r^2$ peaks, the averaging
+argument that selects it so that the singularities of the density cancel, the almost orthogonality of the evaluation functionals of
+balls of very different sizes, and the truncation of the face counts together with the cell counts, which keeps the bulk at the speed
+of the volume in every dimension. The lower bound is a standard shift argument.
+
+% ---------------------------------------------------------------- (d) what remains (for "Still open")
+% Delete: "the upper tail at speed $R^2$ for every planar field that is not an eigenfunction field, in particular Lemma~U for the
+% Bargmann--Fock field, or the joint tail bound for local extrema with tiny values in (7)". Insert:
+the upper tail at speed $R^2$ for planar fields whose spectral density is not between two Gaussians (for instance for $q*W$ with
+$q=(1+|x|^2)^{-\gamma}$, $\gamma>1$, as in (9), or with $q$ of finite smoothness), and the question for which fields $q*W$ it holds; the joint tail bound of (7) for all
+local extrema with tiny values, which (25) does not give ((25) concerns one extremum for each nodal domain) and does not need; in
+dimensions $m\ge3$ the upper tail at speed $R^m$, where (25) gives $R^2$ for the Bargmann--Fock field, and $R^{2m/(m-1)}$ for components
+of diameter at least $\delta$: by the proof of (25) the speed $R^m$ would follow from joint exponential tails
+$\prod_aCe^{-c\kappa_a}$ for the numbers of peaks in separated unit cells (for $N^{\ge\delta}_S$: in separated unit cells of dimension $k$ for the
+restrictions to coordinate planes of dimension $3\le k\le m-1$), while (25) gives only $Ce^{-c\kappa^{2/m}\log\kappa}$ for one cell.
+
+% ---------------------------------------------------------------- other places of the sheet that change
+% (4):  "Problem 1.4 of the paper asks whether it holds, and it is open." -> "Problem 1.4 of the paper asks whether it holds; it does,
+%       by (25)."  The sentence "If Lemma U holds, then ..." stays true and is then unconditional.
+% (7):  its hypothesis stays open; its conclusion holds by (25).
+% "Our progress", "Answer": the upper tail at speed R^2 for the planar Bargmann--Fock field is no longer open; speed R^m stays open for
+%       m >= 3. Do not write that the upper-tail speed is optimal "at every level" unless remark R2 of the audit is accepted.
+
+% ---------------------------------------------------------------- (e) new bibliography entries (checked against Crossref on 21 Dec 2026)
+\bibitem{Mil64} J.~Milnor, \emph{On the Betti numbers of real varieties}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{15} (1964), no.~2,
+275--280, DOI 10.1090/S0002-9939-1964-0161339-9.
+\bibitem{BT73} A.~A.~Balkema, R.~Tijdeman, \emph{Some estimates in the theory of exponential sums}, Acta Math.\ Acad.\ Sci.\ Hungar.\
+\textbf{24} (1973), no.~1--2, 115--133, DOI 10.1007/BF01894619.
+\bibitem{Tij71} R.~Tijdeman, \emph{On the number of zeros of general exponential polynomials}, Indag.\ Math.\ (Proceedings)
+\textbf{74} (1971), 1--7, DOI 10.1016/S1385-7258(71)80003-3.
+\bibitem{GS24} L.~Gass, M.~Stecconi, \emph{The number of critical points of a Gaussian field: finiteness of moments}, Probab.\ Theory
+Related Fields \textbf{190} (2024), no.~3--4, 1167--1197, DOI 10.1007/s00440-024-01273-5; arXiv:2305.17586.
+\bibitem{AL25} M.~Ancona, T.~Letendre, \emph{Multijet bundles and application to the finiteness of moments for zeros of Gaussian
+fields}, Anal.\ PDE \textbf{18} (2025), no.~6, 1433--1476, DOI 10.2140/apde.2025.18.1433; arXiv:2307.10659.

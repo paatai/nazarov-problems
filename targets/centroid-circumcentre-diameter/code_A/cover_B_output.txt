@@ -1,0 +1,43 @@
+Curated by Paata Ivanisvili
+  boxes 500000, open 11, unsettled 0, settled part of the volume 0.39202, time 24 s
+  boxes 1000000, open 11, unsettled 0, settled part of the volume 0.42376, time 48 s
+  boxes 1500000, open 9, unsettled 0, settled part of the volume 0.45503, time 66 s
+  boxes 2000000, open 15, unsettled 0, settled part of the volume 0.47813, time 86 s
+  boxes 2500000, open 13, unsettled 0, settled part of the volume 0.49342, time 108 s
+  boxes 3000000, open 17, unsettled 0, settled part of the volume 0.54787, time 125 s
+  boxes 3500000, open 11, unsettled 0, settled part of the volume 0.65795, time 154 s
+  boxes 4000000, open 15, unsettled 0, settled part of the volume 0.66313, time 168 s
+  boxes 4500000, open 11, unsettled 0, settled part of the volume 0.67655, time 194 s
+  boxes 5000000, open 13, unsettled 0, settled part of the volume 0.67850, time 225 s
+  boxes 5500000, open 11, unsettled 0, settled part of the volume 0.71156, time 251 s
+  boxes 6000000, open 21, unsettled 0, settled part of the volume 0.72127, time 262 s
+  boxes 6500000, open 15, unsettled 0, settled part of the volume 0.73544, time 274 s
+  boxes 7000000, open 9, unsettled 0, settled part of the volume 0.76465, time 299 s
+  boxes 7500000, open 11, unsettled 0, settled part of the volume 0.77412, time 331 s
+  boxes 8000000, open 11, unsettled 0, settled part of the volume 0.86896, time 360 s
+  boxes 8500000, open 11, unsettled 0, settled part of the volume 0.88024, time 384 s
+  boxes 9000000, open 13, unsettled 0, settled part of the volume 0.88084, time 406 s
+  boxes 9500000, open 17, unsettled 0, settled part of the volume 0.88204, time 434 s
+  boxes 10000000, open 13, unsettled 0, settled part of the volume 0.88251, time 460 s
+  boxes 10500000, open 15, unsettled 0, settled part of the volume 0.88274, time 485 s
+  boxes 11000000, open 11, unsettled 0, settled part of the volume 0.88828, time 501 s
+  boxes 11500000, open 9, unsettled 0, settled part of the volume 0.89764, time 519 s
+  boxes 12000000, open 11, unsettled 0, settled part of the volume 0.90444, time 532 s
+  boxes 12500000, open 11, unsettled 0, settled part of the volume 0.91134, time 556 s
+  boxes 13000000, open 15, unsettled 0, settled part of the volume 0.91826, time 578 s
+  boxes 13500000, open 13, unsettled 0, settled part of the volume 0.93423, time 593 s
+  boxes 14000000, open 15, unsettled 0, settled part of the volume 0.93857, time 612 s
+  boxes 14500000, open 17, unsettled 0, settled part of the volume 0.93890, time 631 s
+  boxes 15000000, open 19, unsettled 0, settled part of the volume 0.93907, time 654 s
+  boxes 15500000, open 15, unsettled 0, settled part of the volume 0.93927, time 674 s
+  boxes 16000000, open 15, unsettled 0, settled part of the volume 0.93936, time 694 s
+  boxes 16500000, open 19, unsettled 0, settled part of the volume 0.94093, time 716 s
+  boxes 17000000, open 15, unsettled 0, settled part of the volume 0.94658, time 737 s
+  boxes 17500000, open 11, unsettled 0, settled part of the volume 0.95589, time 754 s
+  boxes 18000000, open 17, unsettled 0, settled part of the volume 0.96879, time 767 s
+  boxes 18500000, open 17, unsettled 0, settled part of the volume 0.96905, time 784 s
+  boxes 19000000, open 15, unsettled 0, settled part of the volume 0.97000, time 801 s
+  boxes 19500000, open 13, unsettled 0, settled part of the volume 0.98682, time 816 s
+Lemma B: boxes 19702837, unsettled 0, smallest side 0.00322, time 820 s
+  settled: outside the domain 1831421, Minkowski-Radon 214521, Lemma A 204047, no window 1056921, criterion P<N 6544509
+LEMMA B VERIFIED

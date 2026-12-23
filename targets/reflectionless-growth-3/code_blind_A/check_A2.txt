@@ -1,0 +1,7 @@
+1. Lemma 5.1, 20 random cases, 15 gaps
+   beta=0.2: max relative increase of e_i/d_i = -1.84e-03 (<= 0 expected); control 6.02e+00; residual 3.8e-15
+   beta=0.7: max relative increase of e_i/d_i = -7.81e-04 (<= 0 expected); control 5.45e-01; residual 2.5e-14
+2./3. w = 1: gaps of P(1,1,1,...) nonincreasing; local exponent of the mass
+   beta=0.3: max gap ratio d_(i+1)/d_i = 0.998538 (<= 1 expected); d_1..d_3 = 0.916214 0.869714 0.837974; exponents 1.0967 1.1200 1.1330 -> 1.1500; fixed-point change 4.3e-11
+   beta=0.5: max gap ratio d_(i+1)/d_i = 0.997705 (<= 1 expected); d_1..d_3 = 0.877581 0.811215 0.766721; exponents 1.1737 1.2049 1.2232 -> 1.2500; fixed-point change 9.1e-11
+   beta=0.8: max gap ratio d_(i+1)/d_i = 0.996590 (<= 1 expected); d_1..d_3 = 0.837084 0.750781 0.693972; exponents 1.2773 1.3227 1.3513 -> 1.4000; fixed-point change 9.2e-11

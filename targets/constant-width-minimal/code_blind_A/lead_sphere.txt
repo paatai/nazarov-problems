@@ -1,0 +1,5 @@
+w=150 deg: b=0 (Schramm) 0.9634; lower bound, worst case 0.9641 at b=0.14; lower bound for the example 0.9647 <= its polar 0.9653; sin(w/2)=0.9659
+w=135 deg: b=0 (Schramm) 0.9102; lower bound, worst case 0.9137 at b=0.23; lower bound for the example 0.9170 <= its polar 0.9204; sin(w/2)=0.9239
+w=120 deg: b=0 (Schramm) 0.8165; lower bound, worst case 0.8297 at b=0.34; lower bound for the example 0.8409 <= its polar 0.8536; sin(w/2)=0.8660
+w=105 deg: b=0 (Schramm) 0.6413; lower bound, worst case 0.6823 at b=0.53; lower bound for the example 0.7133 <= its polar 0.7544; sin(w/2)=0.7934
+w=120: 1/0.8165 = 1.2247 = sqrt(3/2), 1/worst = 1.2053

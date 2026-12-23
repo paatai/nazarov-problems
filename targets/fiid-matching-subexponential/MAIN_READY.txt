@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+Claims: (Theorem 1) every p.m.p. graphing with components isomorphic to a one-ended, non-bipartite, vertex-transitive graph of subexponential growth has a measurable perfect matching; (Corollary 2) FIID perfect matchings for every Cayley graph of every one-ended group of subexponential growth.
+Time: Mon Dec 21 09:33:22 PM PST 2026
+md5 of constructor_A.md: d2108486189dd923310617230281a21e

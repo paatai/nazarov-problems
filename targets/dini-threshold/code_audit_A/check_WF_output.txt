@@ -1,0 +1,26 @@
+--- gamma=0.5, P0 = Q^T (as in WF)
+N=1: predicted E=0.5507, WF lower bound for Wu=0.1667 | eps=1e-1: E=0.5461 Wu=0.2795 energy_ok=True; eps=1e-2: E=0.5502 Wu=0.2758 energy_ok=True; eps=1e-4: E=0.5507 Wu=0.2753 energy_ok=True;
+N=2: predicted E=0.5704, WF lower bound for Wu=0.1682 | eps=1e-1: E=0.5615 Wu=0.2976 energy_ok=True; eps=1e-2: E=0.5694 Wu=0.2979 energy_ok=True; eps=1e-4: E=0.5704 Wu=0.2978 energy_ok=True;
+N=3: predicted E=0.5866, WF lower bound for Wu=0.1704 | eps=1e-1: E=0.5747 Wu=0.3084 energy_ok=True; eps=1e-2: E=0.5854 Wu=0.3109 energy_ok=True; eps=1e-4: E=0.5866 Wu=0.3111 energy_ok=True;
+N=4: predicted E=0.6005, WF lower bound for Wu=0.1727 | eps=1e-1: E=0.5863 Wu=0.3165 energy_ok=True; eps=1e-2: E=0.5991 Wu=0.3205 energy_ok=True; eps=1e-4: E=0.6005 Wu=0.3209 energy_ok=True;
+--- gamma=0.5, P0 = Q (transposed coupling)
+N=1: predicted E=0.5000, WF lower bound for Wu=0.1667 | eps=1e-1: E=0.5000 Wu=0.2500 energy_ok=True; eps=1e-2: E=0.5000 Wu=0.2500 energy_ok=True; eps=1e-4: E=0.5000 Wu=0.2500 energy_ok=True;
+N=2: predicted E=0.5000, WF lower bound for Wu=0.1682 | eps=1e-1: E=0.5000 Wu=0.2500 energy_ok=True; eps=1e-2: E=0.5000 Wu=0.2500 energy_ok=True; eps=1e-4: E=0.5000 Wu=0.2500 energy_ok=True;
+N=3: predicted E=0.5000, WF lower bound for Wu=0.1704 | eps=1e-1: E=0.5000 Wu=0.2500 energy_ok=True; eps=1e-2: E=0.5000 Wu=0.2500 energy_ok=True; eps=1e-4: E=0.5000 Wu=0.2500 energy_ok=True;
+N=4: predicted E=0.5000, WF lower bound for Wu=0.1727 | eps=1e-1: E=0.5000 Wu=0.2500 energy_ok=True; eps=1e-2: E=0.5000 Wu=0.2500 energy_ok=True; eps=1e-4: E=0.5000 Wu=0.2500 energy_ok=True;
+--- gamma=0.9, P0 = Q^T (as in WF)
+N=1: predicted E=0.6641, WF lower bound for Wu=0.1317 | eps=1e-1: E=0.6492 Wu=0.3456 energy_ok=True; eps=1e-2: E=0.6625 Wu=0.3337 energy_ok=True; eps=1e-4: E=0.6641 Wu=0.3321 energy_ok=True;
+N=2: predicted E=0.7280, WF lower bound for Wu=0.1356 | eps=1e-1: E=0.6993 Wu=0.4041 energy_ok=True; eps=1e-2: E=0.7250 Wu=0.4053 energy_ok=True; eps=1e-4: E=0.7279 Wu=0.4050 energy_ok=True;
+N=3: predicted E=0.7806, WF lower bound for Wu=0.1412 | eps=1e-1: E=0.7421 Wu=0.4392 energy_ok=True; eps=1e-2: E=0.7766 Wu=0.4474 energy_ok=True; eps=1e-4: E=0.7806 Wu=0.4481 energy_ok=True;
+N=4: predicted E=0.8258, WF lower bound for Wu=0.1471 | eps=1e-1: E=0.7798 Wu=0.4654 energy_ok=True; eps=1e-2: E=0.8209 Wu=0.4785 energy_ok=True; eps=1e-4: E=0.8257 Wu=0.4798 energy_ok=True;
+--- gamma=0.9, P0 = Q (transposed coupling)
+N=1: predicted E=0.5000, WF lower bound for Wu=0.1317 | eps=1e-1: E=0.5000 Wu=0.2500 energy_ok=True; eps=1e-2: E=0.5000 Wu=0.2500 energy_ok=True; eps=1e-4: E=0.5000 Wu=0.2500 energy_ok=True;
+N=2: predicted E=0.5000, WF lower bound for Wu=0.1356 | eps=1e-1: E=0.5000 Wu=0.2500 energy_ok=True; eps=1e-2: E=0.5000 Wu=0.2500 energy_ok=True; eps=1e-4: E=0.5000 Wu=0.2500 energy_ok=True;
+N=3: predicted E=0.5000, WF lower bound for Wu=0.1412 | eps=1e-1: E=0.5000 Wu=0.2500 energy_ok=True; eps=1e-2: E=0.5000 Wu=0.2500 energy_ok=True; eps=1e-4: E=0.5000 Wu=0.2500 energy_ok=True;
+N=4: predicted E=0.5000, WF lower bound for Wu=0.1471 | eps=1e-1: E=0.5000 Wu=0.2500 energy_ok=True; eps=1e-2: E=0.5000 Wu=0.2500 energy_ok=True; eps=1e-4: E=0.5000 Wu=0.2500 energy_ok=True;
+--- limit quantity (1/2)||(I+T_+Q)u||^2 and (1/2)[1+(g/pi)^2(log(2N+1)-1)^2] for larger N, gamma=0.5
+N=    8: E_limit=0.6429 >= bound 0.5426: True
+N=   32: E_limit=0.7670 >= bound 0.6276: True
+N=  128: E_limit=0.9433 >= bound 0.7621: True
+N=  512: E_limit=1.1704 >= bound 0.9457: True
+N= 2048: E_limit=1.4471 >= bound 1.1783: True

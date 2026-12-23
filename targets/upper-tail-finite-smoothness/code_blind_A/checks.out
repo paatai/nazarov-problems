@@ -1,0 +1,29 @@
+(1) near-critical values, m=2: max over samples of |V|/delta (degree k, coefficient size A)
+   k=3 A=   1.0  max |V|/delta = 3.14   (number of critical points <= 4)
+   k=3 A=  10.0  max |V|/delta = 2.05   (number of critical points <= 4)
+   k=3 A= 100.0  max |V|/delta = 4.00   (number of critical points <= 4)
+   k=4 A=   1.0  max |V|/delta = 3.94   (number of critical points <= 9)
+   k=4 A=  10.0  max |V|/delta = 4.09   (number of critical points <= 9)
+   k=4 A= 100.0  max |V|/delta = 2.04   (number of critical points <= 9)
+   k=6 A=   1.0  max |V|/delta = 3.69   (number of critical points <= 25)
+   k=6 A=  10.0  max |V|/delta = 6.32   (number of critical points <= 25)
+   k=6 A= 100.0  max |V|/delta = 6.00   (number of critical points <= 25)
+   k=8 A=   1.0  max |V|/delta = 5.38   (number of critical points <= 49)
+   k=8 A=  10.0  max |V|/delta = 4.05   (number of critical points <= 49)
+   k=8 A= 100.0  max |V|/delta = 6.00   (number of critical points <= 49)
+   thin family A=1e+02: |V|/delta = 2.79
+   thin family A=1e+04: |V|/delta = 2.79
+   thin family A=1e+06: |V|/delta = 2.79
+(2) selection: n/(K*sum log2(d/r)) must stay bounded; min d/r must be >= 16
+   uniform    n=1500 selected L=  10 sum log2(d/r)=    53.2  n/(K*sum)=4.699  min d/r=17.0
+   line       n=1500 selected L=  46 sum log2(d/r)=   277.0  n/(K*sum)=0.903  min d/r=16.2
+   cluster    n=1500 selected L=   8 sum log2(d/r)=    65.0  n/(K*sum)=3.847  min d/r=20.8
+   nested .5  n= 400 selected L=   1 sum log2(d/r)=    84.4  n/(K*sum)=0.790  min d/r=25135370787949898117414912.0
+   nested .8  n=1200 selected L=   1 sum log2(d/r)=    83.4  n/(K*sum)=2.398  min d/r=12692624447826847527337984.0
+   cantor .1  n=1500 selected L=  74 sum log2(d/r)=   578.1  n/(K*sum)=0.432  min d/r=17.5
+   cantor .02 n=1500 selected L= 152 sum log2(d/r)=  1428.0  n/(K*sum)=0.175  min d/r=16.9
+   mixture    n=1400 selected L=   8 sum log2(d/r)=   116.0  n/(K*sum)=2.012  min d/r=20.2
+(3) Matern field m=2, s=3.5 (sigma=2.5): (1/L) log[density at (z_v) * prod D_v^sigma], should be bounded above
+   uniform      -1.55 -1.60 -1.44 -1.50
+   clustered    -3.57 -3.44 -3.40 -3.80
+   multi-scale  -4.32 -3.99 -3.41 -3.90

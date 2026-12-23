@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+Target nodal-domain-tail (N093). Main proof complete and re-read once as a hostile referee: 00:13 PT, 22 December 2026.
+Claims (eta = (5-sqrt(13+4 sqrt 5))/2 = 0.157764...):
+A. Planar additive fields F = g_1(x_1)+g_2(x_2), g_i = q_i*W_i of equal variance, decay |q_i^(j)| <= C(1+|t|)^(-beta), beta > 1/2, no sign condition: P{diam(G_0)>R} = R^(-eta+o(1)), P{vol(G_0)>t} = t^(-eta/(2-eta)+o(1)).
+B. All planar sections of centred stationary fields: the unit ball meets a nodal domain of diameter >= R with probability >= 1/(4R); random plane wave: P{diam(G_0)>R} >= c_eps R^(-1-eps), P{vol(G_0)>t} >= c_eps t^(-1-eps).
+C. Lattice model alpha_i > gamma_j with i.i.d. rows and columns: P{n(C) >= k} is of exact order k^(-eta).
+md5 of constructor_A.md: db7a682464d8a1b28f44a234ed1b815b

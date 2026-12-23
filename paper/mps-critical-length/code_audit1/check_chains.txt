@@ -1,0 +1,12 @@
+i=1: error 2e-14; max|p| 1.091, 2^(i/3)||p||_3 1.019, weighted l2 0.987, 2^(i/2)||p||_2 1.077
+i=3: error 3e-13; max|p| 0.905, 2^(i/3)||p||_3 0.935, weighted l2 0.924, 2^(i/2)||p||_2 1.186
+i=5: error 2e-12; max|p| 0.873, 2^(i/3)||p||_3 0.911, weighted l2 0.903, 2^(i/2)||p||_2 1.321
+i=7: error 5e-12; max|p| 0.855, 2^(i/3)||p||_3 0.901, weighted l2 0.895, 2^(i/2)||p||_2 1.460
+i=9: error 6e-12; max|p| 0.843, 2^(i/3)||p||_3 0.899, weighted l2 0.894, 2^(i/2)||p||_2 1.598
+n=4 (N=26): largest contraction factor 0.186, max|F| 4.080, last remainder 3.7e-13
+n=5 (N=57): largest contraction factor 0.243, max|F| 4.419, last remainder 1.0e-11
+n=6 (N=120): largest contraction factor 0.242, max|F| 4.887, last remainder 1.2e-11
+n=7 (N=247): largest contraction factor 0.266, max|F| 5.119, last remainder 2.8e-11
+n=8 (N=502): largest contraction factor 0.266, max|F| 5.465, last remainder 7.1e-11
+n=9 (N=1013): largest contraction factor 0.277, max|F| 5.633, last remainder 1.1e-10
+n=10 (N=2036): largest contraction factor 0.277, max|F| 5.893, last remainder 1.6e-10

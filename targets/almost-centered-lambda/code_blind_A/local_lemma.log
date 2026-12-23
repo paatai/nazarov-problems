@@ -1,0 +1,13 @@
+q = Gam b/(lam^2 V^2) for lam = (0.4, 0.2, 0.1, 0.05)
+  parabola 1-(x/40)^2                 214969.1   283560.7   307748.3   312281.3
+  parabola 1-((x-8)/50)^2              14013.3    19538.8    21201.6    21430.8
+  cos(x/25)                           167650.1   227939.6   251585.4   256605.2
+  tent 1-|x|/40                        13092.3    28612.7    59343.8   120345.5
+  step: 1 for x<0, 1/2 for x>0           293.4      864.1     2904.4    10585.6
+  1+sin(40 x)/2                          729.7     2611.4     9708.5    37627.7
+  white noise in [0,1]                   595.4     2288.4     9041.5    36000.5
+  random blocks of length 1             1122.4     4330.1    16849.3    66208.5
+  limits for the two parabolas by the second order expansion (int_{-16}^{16} 3 (x-c)^2/a^2 dx * b/V^2):
+     c=0 a=40: 318504.6
+     c=8 a=50: 21937.5
+  smallest q over 40 random functions     3093.7     5895.6    10665.7    11325.2

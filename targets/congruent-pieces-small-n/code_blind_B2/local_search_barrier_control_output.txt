@@ -1,0 +1,5 @@
+control (must stay alive)                            (60, 90, 120, 90)          budget 12: alive (nodes 47)
+control (must stay alive)                            (60, 60, 120, 120)         budget 12: alive (nodes 78)
+control (must stay alive)                            (60, 60, 60)               budget 12: alive (nodes 4006)
+control (must stay alive)                            (30, 60, 90)               budget 12: alive (nodes 217)
+control (must stay alive)                            (60, 70, 120, 110)         budget 12: alive (nodes 37)

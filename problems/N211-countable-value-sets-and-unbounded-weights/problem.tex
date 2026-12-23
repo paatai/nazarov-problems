@@ -1,3 +1,4 @@
+% Curated by Paata Ivanisvili
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
@@ -25,7 +26,7 @@
 \noindent\textbf{Area:} Probability, combinatorics (topic: directed last-passage percolation; number of maximal paths).\\
 \textbf{Source:} H.~Duminil-Copin, H.~Kesten, F.~Nazarov, Y.~Peres, V.~Sidoravicius, \emph{On the number of maximal paths in directed last-passage percolation}, Ann.\ Probab.\ \textbf{48} (2020), no.~5, 2176--2188; arXiv:1801.05777, DOI 10.1214/19-AOP1419 \cite{DKNPS}. Section~1 (Introduction), paragraph after the proof strategy, p.~2 of arXiv v1.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); answer: yes, exactly under an exponential upper tail: for purely atomic, non-degenerate laws with $\E|\omega_0|<\infty$ (e.g.\ every non-degenerate law with bounded countable $\Theta$), the conclusions of Theorems~1--2 of \cite{DKNPS} hold if and only if $\E e^{t\omega_0^+}<\infty$ for some $t>0$, and the lower tail needs only integrability (second pass, verified); not covered: a non-integrable lower tail and laws with a continuous part; paper version~2 final (passed two independent paper audits). See the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); answer: yes, exactly under an exponential upper tail: for purely atomic, non-degenerate laws with $\E|\omega_0|<\infty$ (e.g.\ every non-degenerate law with bounded countable $\Theta$), the conclusions of Theorems~1--2 of \cite{DKNPS} hold if and only if $\E e^{t\omega_0^+}<\infty$ for some $t>0$, and the lower tail needs only integrability (second pass, verified); not covered: a non-integrable lower tail, laws with a continuous part, and the question whether there are still exponentially many maximal paths, without the exponential rate, under weaker upper moments; paper version~2 final (passed two independent paper audits). See the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -70,7 +71,10 @@ verified (passed hostile audit and blind reconstruction) --- solved (two passes)
 
 \noindent\emph{Credit.} The question and the two-step method are those of \cite{DKNPS}, and the proof of (A) adapts their arguments; the proofs of \cite[Lemmas~6 and~8]{DKNPS}, including the multi-valued map principle, go through verbatim on the countable space of local configurations. (A) and (B) are the first pass; (C)--(E) are the second pass. As far as we can tell, (A)--(E) are new: no written extension of \cite{DKNPS} to countable or unbounded weights was found, and no proof that maximal paths have a positive density of turns that avoids an absolute lower bound for the maximal weight. The closest result we know of is Nakajima's theorem for first-passage percolation \cite[Theorem~1]{Nak}: if the law of the passage times has an atom and is useful (it has a finite mean, and its mass at the bottom of the support is below a percolation threshold), the number of optimal paths from $0$ to $Ne_1$ grows exponentially in $N$, almost surely. There, as in (C), the tail that repels optimal paths is only assumed to be integrable, but the models and the methods differ, and \cite{Nak} gives no bound on the probability of the exceptional event, while (T1) and (T2) require an exponential rate.
 
-\noindent Audit record: \texttt{targets/lpp-weights/AUDIT.md} (first pass, and ``Second pass''). Paper: Curated by Paata Ivanisvili, \emph{Exponentially many maximal paths in directed last-passage percolation with countable or unbounded weights} (\texttt{paper/lpp-weights/main.pdf}, version 2, 29~pp.; paper final, passed two independent paper audits, both for version 1 and for version 2).
+\smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
+
+\smallskip\noindent Audit record: \texttt{targets/lpp-weights/AUDIT.md} (first pass, and ``Second pass''). Paper: Curated by Paata Ivanisvili, \emph{Exponentially many maximal paths in directed last-passage percolation with countable or unbounded weights} (\texttt{paper/lpp-weights/main.pdf}, version 2, 29~pp.; paper final, passed two independent paper audits, both for version 1 and for version 2).
 
 \begin{thebibliography}{99}
 \bibitem{DKNPS} H.~Duminil-Copin, H.~Kesten, F.~Nazarov, Y.~Peres, V.~Sidoravicius, \emph{On the number of maximal paths in directed last-passage percolation}, Ann.\ Probab.\ \textbf{48} (2020), no.~5, 2176--2188; arXiv:1801.05777.

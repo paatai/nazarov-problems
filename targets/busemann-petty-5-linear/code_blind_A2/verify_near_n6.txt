@@ -1,0 +1,6 @@
+corner 1<=c<=1.0025, w0<=1.03: (True, 'cells 5280, r 0.7793 R 1.2104') time 0 s
+strip 1.0025<=c<=1.005, w0<=1.03: (True, 'c-intervals 36, cells 91660') time 2 s
+strip 1.005<=c<=1.008, w0<=1.03: (True, 'c-intervals 24, cells 60450') time 1 s
+strip 1.008<=c<=1.012, w0<=1.047: (True, 'c-intervals 21, cells 55043') time 1 s
+strip 1.012<=c<=1.016, w0<=1.047: (True, 'c-intervals 15, cells 38493') time 1 s
+strip 1.016<=c<=1.02, w0<=1.047: (True, 'c-intervals 12, cells 29469') time 1 s

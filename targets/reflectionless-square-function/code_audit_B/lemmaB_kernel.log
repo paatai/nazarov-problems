@@ -1,0 +1,5 @@
+harmonics of degree (0,): kernel dimension 41 of 56; singular values around the gap [5.45973727e-01 4.74683797e-01 1.73401086e-14]
+harmonics of degree (0, 1): kernel dimension 14 of 56; singular values around the gap [2.97884887e-01 2.84785308e-01 1.75122369e-14]
+harmonics of degree (0, 1, 2): kernel dimension 14 of 56; singular values around the gap [1.04008212e+00 9.86118785e-01 2.48015403e-14]
+harmonics of degree (0, 1, 2, 3): kernel dimension 4 of 56; singular values around the gap [9.26181064e-01 9.20031848e-01 2.49201774e-14]
+  kernel = span{rho=1; h=1, y_1, y_2}: True

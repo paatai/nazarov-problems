@@ -1,0 +1,1 @@
+W/(E(c_0+log E_2/E)^2) at most 0.5855; largest drop found 0.000; drop - log(c_0+2M) at most -0.413

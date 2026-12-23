@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+Claim: for every Lipschitz F: R^2 -> [0,1] with compact support and F = 1 on a disc, and every Diophantine theta, the Lebesgue constant of R_N = {k in Z^2 : {k.theta} < F(k/N)} is >= c (log N)^2 for N >= N_0 (c, N_0 depend on F and theta). Remarks: the same bound in Z^n, n >= 2; a conditional statement for general W (not part of the claim).
+Time: Mon Dec 21 10:51:51 PM PST 2026
+md5 of constructor_A.md: 2ec452046a035422d101fe1449aaec2f

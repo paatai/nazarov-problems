@@ -1,0 +1,11 @@
+L= 1: nonzero sigma       2; identity (a) holds; all moments vanish: 0; moments of sigma vanish (needs g_2): 0; all zeroth moments vanish (needs first moments): 0
+L= 2: nonzero sigma       8; identity (a) holds; all moments vanish: 0; moments of sigma vanish (needs g_2): 0; all zeroth moments vanish (needs first moments): 2
+L= 3: nonzero sigma      26; identity (a) holds; all moments vanish: 0; moments of sigma vanish (needs g_2): 0; all zeroth moments vanish (needs first moments): 6
+L= 4: nonzero sigma      80; identity (a) holds; all moments vanish: 0; moments of sigma vanish (needs g_2): 2; all zeroth moments vanish (needs first moments): 16
+L= 5: nonzero sigma     242; identity (a) holds; all moments vanish: 0; moments of sigma vanish (needs g_2): 6; all zeroth moments vanish (needs first moments): 32
+L= 6: nonzero sigma     728; identity (a) holds; all moments vanish: 0; moments of sigma vanish (needs g_2): 14; all zeroth moments vanish (needs first moments): 66
+L= 7: nonzero sigma    2186; identity (a) holds; all moments vanish: 0; moments of sigma vanish (needs g_2): 32; all zeroth moments vanish (needs first moments): 126
+L= 8: nonzero sigma    6560; identity (a) holds; all moments vanish: 0; moments of sigma vanish (needs g_2): 76; all zeroth moments vanish (needs first moments): 252
+L= 9: nonzero sigma   19682; identity (a) holds; all moments vanish: 0; moments of sigma vanish (needs g_2): 180; all zeroth moments vanish (needs first moments): 456
+L=10: nonzero sigma   59048; identity (a) holds; all moments vanish: 0; moments of sigma vanish (needs g_2): 442; all zeroth moments vanish (needs first moments): 878
+L=11: nonzero sigma  177146; identity (a) holds; all moments vanish: 0; moments of sigma vanish (needs g_2): 1112; all zeroth moments vanish (needs first moments): 1562

@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+Time: 2026-12-22 03:29 PT
+constructor_A3.md md5 eab66525940b629fcbcc815cb919d248
+  Theorem 7: L^2 (Ingham) lower bound on |t| <= T/2-rho implies the MPS/Nazarov inequality on |t| <= T/2, all complex coefficients, explicit constant.
+  Corollaries: short proof of Nazarov's theorem (constant >= c0 (T-1)^3 as T -> 1); density condition D+ < T instead of gaps (uniform);
+  length 1: all 1-separated sets with at most theta R0 points in intervals of length R0; explicit constant when gaps -> infinity.
+constructor_A4.md md5 f4eebe4dd6f988dcd1339a1b99f41c3f
+  Corollary 14: length 1, all complex coefficients, sets in which every K0+1 consecutive frequencies meet one coset theta+Z; constant c(K0),
+  independent of the number and lengths of the lattice runs. (Theorem 13: the criterion behind it.)
+Status: proofs complete and re-read by the constructor; not audited.

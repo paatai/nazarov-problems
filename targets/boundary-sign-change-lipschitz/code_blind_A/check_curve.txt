@@ -1,0 +1,7 @@
+tau=0.15 step 0: (length factor - 1)/tau^2 = 0.0025   max psi/(tau rho_k)=0.273   angle of the normal in [0.000,0.000]   A_k in [1.00,1.00]
+tau=0.15 step 1: (length factor - 1)/tau^2 = 0.0026   max psi/(tau rho_k)=0.273   angle of the normal in [-0.016,0.016]   A_k in [0.94,0.99]
+tau=0.15 step 2: (length factor - 1)/tau^2 = 0.0025   max psi/(tau rho_k)=0.273   angle of the normal in [-0.032,0.032]   A_k in [0.89,0.99]
+tau=0.30 step 0: (length factor - 1)/tau^2 = 0.0030   max psi/(tau rho_k)=0.292   angle of the normal in [0.000,0.000]   A_k in [1.00,1.00]
+tau=0.30 step 1: (length factor - 1)/tau^2 = 0.0031   max psi/(tau rho_k)=0.293   angle of the normal in [-0.037,0.037]   A_k in [0.87,0.99]
+tau=0.30 step 2: (length factor - 1)/tau^2 = 0.0030   max psi/(tau rho_k)=0.293   angle of the normal in [-0.072,0.072]   A_k in [0.76,0.98]
+tau=0.30 step 3: (length factor - 1)/tau^2 = 0.0030   max psi/(tau rho_k)=0.293   angle of the normal in [-0.108,0.108]   A_k in [0.66,0.93]

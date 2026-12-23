@@ -1,0 +1,864 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Sign changes of harmonic functions near the boundary: the square Dini condition},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{quoted}{Theorem}
+\renewcommand{\thequoted}{\Alph{quoted}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cS}{\operatorname{Sing}}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bn}{\mathbf{n}}
+\newcommand{\bt}{\mathbf{t}}
+\newcommand{\hn}[2]{\|h\|_{#1,#2}}
+\newcommand{\dimM}{\overline{\dim}_M}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator{\im}{Im}
+
+\begin{document}
+
+\title[Sign changes near the boundary]{Sign changes of harmonic functions near the boundary:\\ the square Dini condition}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{22 December 2026}
+
+\subjclass[2020]{Primary 31B05, 31B25; Secondary 28A75, 28A78, 35B05, 35B60}
+\keywords{Harmonic function, nodal set, boundary singular set, $C^1$ domain, Lipschitz domain, square Dini condition, rectifiability, doubling index, Reifenberg theorem}
+
+\begin{abstract}
+Let $h$ be a nonzero harmonic function in a domain of $\mathbb R^d$, $d\ge3$, that vanishes on an open piece of the boundary, and let $\mathcal Z(h)$ be the set of the points of this piece near which $h$ changes sign. For $C^{1,\mathrm{Dini}}$ domains it is known that $\mathcal Z(h)$ is $(d-2)$-rectifiable and has locally finite $(d-2)$-dimensional measure. Gallegos asked whether the dimension of $\mathcal Z(h)$ is at most $d-2$ for Lipschitz domains with small constant, and whether $\mathcal Z(h)$ is $(d-2)$-rectifiable. Both answers are negative. For every small $\tau$ there are domains with Lipschitz constant at most $\tau$ for which $\mathcal Z(h)$ has Hausdorff dimension at least $d-2+c\tau^2$. For every modulus of continuity $\omega$ with $\int_0\omega(r)^2\frac{dr}r=\infty$ and $\omega(r)/r$ nonincreasing there are $C^1$ domains whose normal has the modulus of continuity $\omega$ and for which $\mathcal Z(h)$ is not of $\sigma$-finite $(d-2)$-dimensional measure. For functions with bounded doubling index these results are sharp: if $\int_0\omega(r)^2\frac{dr}r<\infty$, then $\mathcal Z(h)$ is $(d-2)$-rectifiable and has locally finite $(d-2)$-dimensional measure, and if the Lipschitz constant $\tau$ is small, then the Minkowski dimension of $\mathcal Z(h)$ is at most $d-2+C\tau^2$. The squares appear because a small change of the boundary moves and turns $\mathcal Z(h)$ to first order, but changes its measure to second order only.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The set where \texorpdfstring{$h$}{h} changes sign}
+Let $d\ge2$, let $B(x,r)$ be the open ball in $\R^d$ and $B_r=B(0,r)$. We write $y=(y',y_d)$ with $y'\in\R^{d-1}$. Let $\Omega\subset\R^d$ be a domain with
+\begin{equation}\label{eq:dom}
+\Omega\cap B_1=\{y\in B_1:y_d>f(y')\},\qquad f\colon\{|y'|<1\}\to\R\ \text{Lipschitz},\qquad f(0)=0,
+\end{equation}
+and let $h\in C(\overline\Omega)$, $h\not\equiv0$, be harmonic in $\Omega$ with $h=0$ on $\partial\Omega\cap B_1$. We study the set
+\begin{equation}\label{eq:Z}
+\cZ(h)=\{p\in\partial\Omega\cap B_{1/4}:\ h\text{ has a zero in }\Omega\cap B(p,r)\text{ for every }r>0\}.
+\end{equation}
+These are the boundary points near which $h$ changes sign. If $\Omega$ is a half-space and $h=y_1y_d$, then $\cZ(h)$ is a piece of the $(d-2)$-dimensional plane $\{y_1=y_d=0\}$. How large can $\cZ(h)$ be in general?
+
+This question is due to Gallegos \cite{Ga}. For Lipschitz domains with small constant he proved that the upper Minkowski dimension of $\cZ(h)$ is at most $d-1-\eps_1$ with a small $\eps_1=\eps_1(d)>0$, also for solutions of $\operatorname{div}(A\nabla h)=0$ with Lipschitz coefficients. He asked whether the bound $d-2$ is true and added: ``What about the (slightly) easier case where $\Omega$ is a $C^1$ domain?'' His next question is whether this set is $(d-2)$-rectifiable \cite[``Further questions'']{Ga}. For harmonic functions in $C^1$ domains the bound $d-2$ for the dimension is true \cite[Theorem~5]{C1}. In this paper we answer, for harmonic functions, the question on the dimension in Lipschitz domains and the question on rectifiability. For functions with bounded doubling index we also find the condition on the modulus of continuity of the normal under which $\cZ(h)$ has locally finite $(d-2)$-dimensional measure and is rectifiable.
+
+\subsection{Results}\label{ss:results}
+Let $\cH^s$ be the $s$-dimensional Hausdorff measure, let $\cN(E,t)$ be the least number of balls of radius $t$ that cover a bounded set $E\subset\R^d$, and let $\dimM E=\limsup_{t\to0}\log\cN(E,t)/\log\frac1t$ be its upper Minkowski dimension. A set $E$ is \emph{$k$-rectifiable} if $\cH^k(E\setminus\bigcup_i\varphi_i(\R^k))=0$ for countably many Lipschitz maps $\varphi_i\colon\R^k\to\R^d$. Such a set is a countable union of sets of finite $\cH^k$ measure, that is, it has \emph{$\sigma$-finite} $\cH^k$ measure. The \emph{doubling index} of $h$ is
+\[
+N_h(p,r)=\log\frac{H_h(p,2r)}{H_h(p,r)},\qquad H_h(p,r)=\int_{B(p,r)\cap\Omega}h^2 ,
+\]
+and we put $S(h)=\sup\{N_h(p,r):p\in\partial\Omega\cap B_{1/4},\ 0<r<\frac1{16}\}$. A \emph{modulus of continuity} is a nondecreasing function $\omega\colon(0,\infty)\to(0,\infty)$ with $\lim_{r\to0}\omega(r)=0$. We say that $\nabla f$ has the modulus of continuity $\omega$ if $|\nabla f(x')-\nabla f(y')|\le\omega(|x'-y'|)$ for all points $x'\ne y'$ at which $f$ is defined.
+
+\begin{theorem}[large sets]\label{thm:large}
+Let $d\ge3$.
+\begin{enumerate}
+\item[(a)] There are $c,\bar\tau>0$, depending only on $d$, such that for every $\tau\in(0,\bar\tau]$ there are a function $f\colon\R^{d-1}\to\R$ with $f(0)=0$ and $\Lip f\le\tau$ and a function $h\not\equiv0$, continuous on $\{y_d\ge f(y')\}$, harmonic in $\Omega=\{y_d>f(y')\}$ and zero on $\partial\Omega$, for which the Hausdorff dimension of $\cZ(h)\cap B_{1/8}$ is at least $d-2+c\,\tau^2$.
+\item[(b)] Let $\omega$ be a modulus of continuity for which $\omega(r)/r$ is nonincreasing and
+\begin{equation}\label{eq:notsq}
+\int_0^1\omega(r)^2\,\frac{dr}r=\infty .
+\end{equation}
+Then for every $\tau>0$ there are $f\in C^1(\R^{d-1})$ with $f(0)=0$ and $|\nabla f|\le\tau$, whose gradient has the modulus of continuity $\omega$, and a function $h$ as in \textup{(a)}, for which $\cZ(h)\cap B_{1/8}$ is not of $\sigma$-finite $\cH^{d-2}$ measure.
+\end{enumerate}
+In both parts $h$ can be chosen such that $S(h)\le C(d)$.
+\end{theorem}
+
+So for $d\ge3$ the bound $d-2$ for the dimension is false in Lipschitz domains, however small the constant is, and $\cZ(h)$ need not be $(d-2)$-rectifiable, even in $C^1$ domains. This answers the two questions of Gallegos in the negative; for $C^1$ domains the answer to the first one is positive, as we said above. The questions are local, and $\Omega$ may be replaced by its intersection with a ball centred at $0$. (For $d=2$ and small Lipschitz constant $\cZ(h)$ is finite \cite[Theorem~1.1]{Ga}.) The next two theorems are converse statements.
+
+\begin{theorem}[square Dini condition]\label{thm:square}
+Let $d\ge3$, let $\Omega$, $f$, $h$ be as in \eqref{eq:dom}, let $f\in C^1$, and let $\nabla f$ have a modulus of continuity $\omega$ with
+\begin{equation}\label{eq:sq}
+\int_0^1\omega(r)^2\,\frac{dr}r<\infty .
+\end{equation}
+\begin{enumerate}
+\item[(a)] If $S(h)<\infty$, then $\cN(\cZ(h)\cap B_{1/8},t)\le C\,t^{-(d-2)}$ for $0<t<1$, with a constant $C$ that depends only on $d$, $\omega$ and $S(h)$. In particular $\cH^{d-2}(\cZ(h)\cap B_{1/8})<\infty$. Moreover $\cZ(h)\cap B_{1/8}$ is $(d-2)$-rectifiable.
+\item[(b)] Let $\cB(h)$ be the set of all $p\in\partial\Omega\cap B_{1/4}$ with $\sup_{0<r<1/16}N_h(p,r)=\infty$. This set is relatively closed in $\partial\Omega\cap B_{1/4}$. Every point of $\cZ(h)\setminus\cB(h)$ has a neighbourhood $U$ such that $\cZ(h)\cap U$ has finite $\cH^{d-2}$ measure and is $(d-2)$-rectifiable. So $\cZ(h)\setminus\cB(h)$ is $(d-2)$-rectifiable and of $\sigma$-finite $\cH^{d-2}$ measure.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[small Lipschitz constant]\label{thm:lip}
+Let $d\ge3$. For every $\Lambda<\infty$ there are $\tau_\Lambda>0$ and $C_\Lambda<\infty$, depending only on $d$ and $\Lambda$, with the following property. Let $\Omega$, $f$, $h$ be as in \eqref{eq:dom}, let $\Lip f\le\tau\le\tau_\Lambda$, and let $N_h(p,r_0)\le\Lambda$ for all $p\in\partial\Omega\cap B_{1/4}$ and one $r_0\in(0,2^{-10}]$. Then
+\[
+\dimM\bigl(\cZ(h)\cap B_{1/8}\bigr)\le d-2+C_\Lambda\,\tau^2 .
+\]
+\end{theorem}
+
+For given $h$ and $r_0$ the numbers $N_h(p,r_0)$ are bounded, by continuity. The hypothesis is that $\tau$ is small, depending on this bound.
+
+\begin{corollary}\label{cor:equiv}
+Let $d\ge3$, and let $\omega$ be a modulus of continuity for which $\omega(r)/r$ is nonincreasing. The following statements are equivalent.
+\begin{enumerate}
+\item[(i)] $\int_0^1\omega(r)^2\frac{dr}r<\infty$.
+\item[(ii)] $\cH^{d-2}(\cZ(h)\cap B_{1/8})<\infty$ for all $\Omega$, $f$, $h$ as in \eqref{eq:dom} with $S(h)<\infty$ for which $f\in C^1$ and $\nabla f$ has the modulus of continuity $\omega$.
+\item[(iii)] For the same $\Omega$, $f$, $h$ the set $\cZ(h)\cap B_{1/8}$ is $(d-2)$-rectifiable.
+\item[(iv)] For the same $\Omega$, $f$, $h$ the set $\cZ(h)\cap B_{1/8}$ has $\sigma$-finite $\cH^{d-2}$ measure.
+\end{enumerate}
+The order $\tau^2$ in Theorem~\textup{\ref{thm:lip}} cannot be improved.
+\end{corollary}
+
+The two regimes are covered by one estimate. If $f\in C^1$, $\nabla f$ has the modulus of continuity $\omega$ and $S(h)<\infty$, then
+\begin{equation}\label{eq:allC1}
+\cN\bigl(\cZ(h)\cap B_{1/8},t\bigr)\le C\,t^{-(d-2)}\exp\Bigl(C\int_t^1\omega(r)^2\,\frac{dr}r\Bigr)\qquad(0<t<1)
+\end{equation}
+with a constant $C$ that depends only on $d$, $\omega$ and $S(h)$, see Section~\ref{ss:allC1}. This is sharp up to the constants, see Remark~\ref{rem:sharpall}.
+
+As far as we know, all these results are new, except for the case of $C^{1,\mathrm{Dini}}$ domains in Theorem~\ref{thm:square}.
+
+\subsection{The doubling index}\label{ss:index}
+For $C^{1,\mathrm{Dini}}$ domains $S(h)$ is finite \cite{AE,KN}. In general this is not true for $d\ge3$: there are $C^1$ domains, with arbitrarily small Lipschitz constant, and functions $h$ with $N_h(0,r)\to\infty$ as $r\to0$ \cite[Theorem~1]{C1}. On the other hand, $S(h)<\infty$ holds for all $h$ if $\limsup_{r\to0}\omega(r)\log\frac1r$ is smaller than an absolute constant \cite[Corollary~4]{C1}. Such a modulus satisfies \eqref{eq:sq}, so for it Theorem~\ref{thm:square}(a) holds without a hypothesis on $h$. The index is also bounded for several classes of Lipschitz domains with conical boundary points \cite{C2}. For $C^1$ domains the set $\cB(h)$ is contained in $\cZ(h)$ and its upper Minkowski dimension is at most $d-2$ \cite[Corollary~6]{C1}.
+
+\subsection{Earlier results}\label{ss:earlier}
+Let $\cS(h)$ be the set of the points of $\partial\Omega\cap B_{1/4}$ at which $\nabla h$ vanishes. (If $\nabla h$ is not continuous up to the boundary, this has to be made precise.) Lin \cite{Lin} proved that $\dim_{\cH}\cS(h)\le d-2$ for $C^{1,1}$ domains, Adolfsson and Escauriaza \cite{AE} for $C^{1,\mathrm{Dini}}$ domains and McCurdy \cite{Mc} for convex domains. For $C^{1,\mathrm{Dini}}$ domains Kenig and Zhao \cite[Theorem~1.1]{KZ1} proved that $\cS(h)$ is $(d-2)$-rectifiable and has locally finite $(d-2)$-dimensional Minkowski content; they also treat the set where $h=|\nabla h|=0$ inside the domain. In such domains $\cS(h)=\cZ(h)$ \cite[Proposition~1.9]{Ga}. For $\cS(h)$ the Dini condition $\int_0\omega(r)\frac{dr}r<\infty$ is sharp: for every modulus $\omega$ that violates it Kenig and Zhao \cite[Theorem~1.2, Remark~1.3]{KZ2} construct a $C^1$ domain and a bounded set of boundary points of infinite $\cH^{d-2}$ measure at which the density of harmonic measure is zero; at these points the gradient of the graph has a modulus of continuity between $\omega(r)$ and $\omega(4r)$. There $h$ is a Green function. It is positive, and so $\cZ(h)$ is empty. By Theorem~\ref{thm:square} the set $\cZ(h)$ behaves better than $\cS(h)$. This agrees with a remark of Gallegos \cite[Remark~1.4]{Ga}, who suggests $\cZ(h)$ as a substitute for $\cS(h)$ in Lipschitz domains: there, however small the Lipschitz constant is, $\cS(h)$ can have Hausdorff dimension arbitrarily close to $d-1$, by an example of Tolsa \cite[Section~9]{Ga}. Also in this example $h$ is a Green function. For $C^1$ domains and for Lipschitz domains with small constant Tolsa \cite{To} proved that the normal derivative of $h$ vanishes at most on a set of surface measure zero. For quasiconvex Lipschitz domains Cai \cite{Cai} proved a bound of the form $d-1-\eps_1$ for the dimension of $\cZ(h)$, where $\eps_1>0$ depends on the domain. If $\Omega$ is a $C^1$ domain, then $h$ can be extended across the boundary to a solution of an equation with continuous coefficients \cite[Section~4]{KZ3}, so that interior results can be used. Jiang and Wang \cite{JW} estimate nodal and critical sets of solutions with bounded doubling index. They prove that the critical set has finite $(d-2)$-dimensional measure if the coefficients are Dini continuous \cite[Theorem~1.5]{JW}, and in the plane they give a solution with continuous coefficients and bounded doubling index whose nodal set has infinite length \cite[Proposition~A.1]{JW}.
+
+That small deviations from a plane contribute to the dimension and to the measure with their squares is classical. A closed connected plane set that deviates from every line by at least the fraction $\beta$, at all of its points and at all scales, has dimension at least $1+c\beta^2$ (Bishop and Jones \cite[Theorem~1.1]{BJ}). There are $k$-quasicircles of dimension at least $1+ck^2$ (Becker and Pommerenke \cite{BP}). If, conversely, a set lies near each of its points and at all small scales within the fraction $\delta$ from a $k$-plane through the point, and $\delta$ is small, then its upper Minkowski dimension is at most $k+C\delta^2$ (Mattila and Vuorinen \cite[Theorem~4.16]{MV}). Square Dini conditions are known to be sufficient for finite measure and rectifiability in several geometric problems \cite{ABL,Tor,BGRT}; for quasicircles and quasispheres the exponent $2$ is best possible, see \cite[Section~1]{BGRT}. Conditions of this kind also appear for elliptic measures \cite{FJK}. The new point is that $\cZ(h)$ follows these rules, with the flatness of the \emph{boundary of the domain} in the place of the flatness of the set itself.
+
+\subsection{Ideas of the proofs}
+\emph{Theorem~\ref{thm:large}.} It is enough to treat $d=3$. We start with $h=x_1z$ in the half-space $\{z>0\}$ of $\R^3$, where $x\in\R^2$; it changes sign at the line $\{x_1=0\}$. We put a row of small bumps of width $\sigma$ and height $\tau\sigma$ on the boundary, at a distance comparable to $\sigma$ from the line. The new curve of sign changes is at a distance $\psi\approx\tau\sigma$ from the line, and $\psi$ is larger opposite to a bump than between two bumps. So the curve is longer than the line by a factor $1+c\tau^2$. Near the new curve the boundary is still flat. At a much smaller scale the curve looks like a line again, and we can repeat the construction there. The bumps of different steps have disjoint supports, so the slopes of the boundary do not add up. The lengths of all pieces of the curve grow by the factor $1+c\tau^2$ in every step. If the heights are $\tau_k\sigma_k$, the limit curve has infinite length as soon as $\sum\tau_k^2=\infty$. The main point is to control the influence of the bumps over long distances, uniformly in the number of steps.
+
+\emph{Theorems~\ref{thm:square} and \ref{thm:lip}.} Near a point $p\in\partial\Omega$ and at a scale $r$ at which $\partial\Omega$ is $\tau$-flat, $h$ differs from the restriction of an odd harmonic function to a half-space by a relative error $C\tau$. So the part of $h$ of degree at most $j$, compared with the part of higher degree, satisfies a linear recursion over the dyadic scales with an error $C\tau$. It follows that the degree of $h$ at $p$ can only drop when $r$ decreases; and while the degree is equal to $m$, the distance from $h$ to the homogeneous harmonic polynomials of degree $m$ is bounded by an average of the flatness over the scales, with geometrically decreasing weights. If this distance is small at two points $p,q\in\cZ(h)$ with $|p-q|\le r$, then $q$ lies close to a $(d-2)$-plane through $p$, because a harmonic polynomial of degree $m\ge2$ that vanishes on a hyperplane depends on at least two variables. This gives a bound for the $\beta$-numbers of $\cZ(h)$ in which only the squares of the flatness enter, and we can use the discrete Reifenberg theorem of Naber and Valtorta \cite{NV,ENV} and the theorem of Azzam and Tolsa \cite{AT}. Points at which the degree drops at some scale are treated by induction on the degree. No monotone frequency function is used. The homogeneous polynomials themselves turn when the scale changes; this is a first order effect, which is not summable under condition \eqref{eq:sq}.
+
+\subsection{Open questions}\label{ss:open}
+Let $d\ge3$. Is $S(h)$ finite for all $h$ if \eqref{eq:sq} holds? If not, is $\cH^{d-2}(\cZ(h)\cap B_{1/8})$ still finite? Does Theorem~\ref{thm:lip} hold with a constant that does not depend on the index? We know only that $\dimM\cZ(h)\le d-2+\eps(d,\tau)$ with $\eps(d,\tau)\to0$ as $\tau\to0$, for all $h$ \cite[Theorem~5]{C1}. We say nothing about equations with variable coefficients.
+
+\section{Harmonic functions near a flat piece of the boundary}\label{s:flat}
+
+\subsection{Notation}
+Let $k=d-2$. The letters $C\ge1$ and $c>0$ denote constants that depend only on $d$ and on the quantities that are indicated; they may change from line to line. In Sections~\ref{s:flat}--\ref{s:proofs} $\Omega\subset\R^d$, $d\ge3$, is a domain and $h\in C(\overline\Omega)$, $h\not\equiv0$, is harmonic in $\Omega$. If $h=0$ on $\partial\Omega\cap B(p,s)$, we extend $h$ by $0$ to $B(p,s)\setminus\Omega$. Then $|h|$ is continuous and subharmonic in $B(p,s)$. We also use the following form of the maximum principle: if a bounded subharmonic function $w$ in a bounded domain $G$ satisfies $\limsup_{y\to\zeta}w(y)\le M$ for all $\zeta\in\partial G\setminus Z$, where $Z$ is a compact set with $\cH^{d-2}(Z)<\infty$, then $w\le M$, because $Z$ has capacity zero.
+
+Let $p\in\partial\Omega$, $s>0$, $\tau\ge0$, and let $n$ be a unit vector. We say that $\Omega$ is \emph{$\tau$-flat in $B(p,s)$ in the direction $n$} if there is a function $g\colon\{z\in n^\perp:|z|<s\}\to\R$ with $g(0)=0$, $\Lip g\le\tau$ and
+\[
+\Omega\cap B(p,s)=\{p+z+\lambda n:\ z\in n^\perp,\ |z|<s,\ \lambda>g(z)\}\cap B(p,s).
+\]
+
+\begin{lemma}\label{l:C1flat}
+Let $\Omega$, $f$ be as in \eqref{eq:dom}, let $f\in C^1$ and let $\nabla f$ have the modulus of continuity $\omega$. Let $p=(p',f(p'))\in\partial\Omega\cap B_{1/4}$, $0<s\le\frac14$, $\omega(2s)\le\frac12$ and $n_p=(1+|\nabla f(p')|^2)^{-1/2}(-\nabla f(p'),1)$. Then $\Omega$ is $2\omega(2s)$-flat in $B(p,s)$ in the direction $n_p$.
+\end{lemma}
+\begin{proof}
+Let $a=\nabla f(p')$, $\omega_0=\omega(2s)$ and $E(y')=f(y')-f(p')-a\cdot(y'-p')$. On $\{|y'-p'|\le2s\}$ we have $|\nabla E|\le\omega_0$. If $y=p+z+\lambda n_p$ with $z\perp n_p$, then
+\[
+y_d-f(y')=(y-p)\cdot(-a,1)-E(y')=(1+|a|^2)^{1/2}\lambda-E(y').
+\]
+Fix $z$ with $|z|<s$. For $|\lambda|\le s$ the right side is a strictly increasing function of $\lambda$, because $\omega_0<1$. It has the sign of $\lambda$ for $\lambda=\pm s$, because $|E(y')|\le\omega_0\sqrt2\,s<s$. So it vanishes for exactly one $\lambda=g(z)\in(-s,s)$, and it is positive if and only if $\lambda>g(z)$. If $y_1$, $y_2$ are two points of the graph of $g$, then $|g(z_1)-g(z_2)|\le|E(y_1')-E(y_2')|\le\omega_0|y_1-y_2|\le\omega_0(|z_1-z_2|+|g(z_1)-g(z_2)|)$. Hence $\Lip g\le\frac{\omega_0}{1-\omega_0}\le2\omega_0$.
+\end{proof}
+
+\subsection{Parts of low and of high degree}\label{ss:parts}
+Let $\cP_l$, $l\ge1$, be the space of homogeneous harmonic polynomials of degree $l$ on $\R^d$ that are odd in $y_d$. For a function $P$ on $\R^d$ let $P^+=P\,\mathbf 1_{\{y_d>0\}}$, and let $\cP_l^+=\{P^+:P\in\cP_l\}$. We write $\|\cdot\|$ for the norm of $L^2(B_1)$. The spaces $\cP_l^+$ are pairwise orthogonal in $L^2(B_1)$: for $P\in\cP_l$ and $Q\in\cP_{l'}$, $l\ne l'$, the product $PQ$ is even in $y_d$, and $P$, $Q$ are orthogonal in $L^2(B_1)$. If $v$ is harmonic in $B_s$ and odd in $y_d$, then $v=\sum_{l\ge1}P_l$ with $P_l\in\cP_l$, and
+\begin{equation}\label{eq:parseval}
+\int_{B_t}|v^+|^2=\sum_{l\ge1}t^{2l+d}\,\|P_l^+\|^2\qquad(0<t<s).
+\end{equation}
+For $j\ge1$ let $\Pi_j$ be the orthogonal projection of $L^2(B_1)$ onto $\cP_1^+\oplus\dots\oplus\cP_j^+$, and let $\Pi_0=0$.
+
+Let $p\in\partial\Omega$, let $h=0$ on $\partial\Omega\cap B(p,r)$, and let a unit vector $n_p$ be given. Let $O_p$ be a rotation with $O_pe_d=n_p$. We put
+\[
+h_{p,r}(y)=h(p+rO_py)\quad(y\in B_1),\qquad\hn pr=\|h_{p,r}\|=\bigl(r^{-d}H_h(p,r)\bigr)^{1/2}>0,
+\]
+\[
+L_j(p,r)=\|\Pi_jh_{p,r}\|,\qquad U_j(p,r)=\|h_{p,r}-\Pi_jh_{p,r}\|,\qquad\rho_j(p,r)=\frac{L_j(p,r)}{U_j(p,r)}\in[0,\infty],
+\]
+\[
+e_m(p,r)=\frac1{\hn pr}\,\min_{P\in\cP_m}\|h_{p,r}-P^+\| .
+\]
+These numbers do not depend on the choice of $O_p$, because the spaces $\cP_l$ are invariant under the rotations that fix $e_d$. We have $L_j^2+U_j^2=\hn pr^2$, $\rho_0=0$, $\rho_j\le\rho_{j+1}$, and
+\begin{equation}\label{eq:Nnorm}
+N_h(p,r)=2\log\frac{\hn p{2r}}{\hn pr}+d\log2 .
+\end{equation}
+If $\rho_j(p,r)\ge1$, we think of $h$ as a function of degree at most $j$ at the point $p$ and the scale $r$.
+
+\begin{lemma}[approximation]\label{l:approx}
+Let $h=0$ on $\partial\Omega\cap B(p,2r)$ and let $\Omega$ be $\tau$-flat in $B(p,2r)$ in the direction $n_p$, $\tau\le\frac1{100}$. There is a harmonic function $v$ in $B_{11/8}$, odd in $y_d$, with
+\[
+|v|\le C\,\hn p{2r}\quad\text{in }B_{11/8},\qquad|h(p+rO_py)-v^+(y)|\le C\,\tau\,\hn p{2r}\quad\text{for }y\in B_{5/4}.
+\]
+\end{lemma}
+\begin{proof}
+Let $u(y)=h(p+rO_py)$ for $y\in B_2$ and $D=\{y\in B_2:y_d>g(y')\}$ with $g(0)=0$, $\Lip g\le\tau$; so $u=0$ in $B_2\setminus D$. Let $a=2\tau$; then $|g|\le a\le\frac1{50}$. Let $M=\sup_{B_{7/4}}|u|$. Since $|u|$ is subharmonic, $M\le C\,\hn p{2r}$.
+
+(1) \emph{We have $|u(y)|\le CM(y_d+a)^+$ for $y\in B_{3/2}$.} Let $w$ be the bounded harmonic function in $E=B_{7/4}\cap\{y_d>-a\}$ with boundary values $M$ on $\partial B_{7/4}\cap\{y_d>-a\}$ and $0$ on $\{y_d=-a\}$. Since $u=0$ for $y_d\le-a$, the maximum principle gives $|u|\le w$ in $E$. The odd reflection of $w$ in $\{y_d=-a\}$ is harmonic in $B(-ae_d,\frac74-a)$ and bounded by $M$. So $|\nabla w|\le CM$ in $B(-ae_d,\frac32+a)\cap\{y_d\ge-a\}$, and this set contains $B_{3/2}\cap\{y_d\ge-a\}$. Moreover $w=0$ on $\{y_d=-a\}$, and $u=0$ on $\{y_d\le-a\}$.
+
+(2) Let $B^*=B(ae_d,\frac{11}8)\cap\{y_d>a\}$. This set is contained in $D\cap B_{3/2}$. Let $w_1$ be the bounded harmonic function in $B^*$ with boundary values $u$ on $\{y_d=a\}$ and $0$ on the spherical part of $\partial B^*$. By (1), $|w_1|\le CMa$. The function $V=u-w_1$ is bounded by $CM$ and has the boundary values $0$ on $\{y_d=a\}$. By odd reflection in $\{y_d=a\}$ it extends to a harmonic function $V$ in $B(ae_d,\frac{11}8)$ with $|V|\le CM$. Let $v(y)=V(y+ae_d)$. This function is harmonic in $B_{11/8}$ and odd in $y_d$. We have $|\nabla V|\le CM$ in $B(ae_d,\frac{13}{10})$, which contains $B_{5/4}$, and $|\nabla v|\le CM$ in $B_{5/4}$.
+
+(3) Let $y\in B_{5/4}$. If $y_d>a$, then $|u(y)-v(y)|\le|w_1(y)|+|V(y)-V(y+ae_d)|\le CMa$. If $-a<y_d\le a$, then $|u(y)|\le CMa$ by (1), and $|v^+(y)|\le CMa$ because $v=0$ on $\{y_d=0\}$. If $y_d\le-a$, then $u(y)=v^+(y)=0$.
+\end{proof}
+
+\begin{lemma}[recursion]\label{l:rec}
+There is a constant $C_1=C_1(d)\ge1$ with the following property. Let the hypotheses of Lemma~\textup{\ref{l:approx}} hold, let $K\ge1$ and $\hn p{2r}\le K\hn pr$.
+\begin{enumerate}
+\item[(a)] For all $j\ge0$
+\[
+L_j(p,\tfrac r2)\ge2^{-j}L_j(p,r)-C_1K\tau\,\hn pr,\qquad U_j(p,\tfrac r2)\le2^{-j-1}U_j(p,r)+C_1K\tau\,\hn pr ,
+\]
+and $U_j(p,r)\le C_1K\bigl((\frac45)^{j}+\tau\bigr)\hn pr$.
+\item[(b)] Let $j\ge0$, $C_2\ge2^{j+2}C_1K$ and $C_2\tau\le\frac1{12}$. If $\rho_j(p,r)<1$, then $\rho_j(p,r)\le\frac23\rho_j(p,\frac r2)+C_2\tau$. If $\rho_j(p,r)\ge1$, then $\rho_j(p,\frac r2)\ge1$ and $\rho_j(p,\frac r2)^{-1}\le\frac23\rho_j(p,r)^{-1}+C_2\tau$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Let $v=\sum P_l$ be the function of Lemma~\ref{l:approx} and $E=h_{p,r}-v^+$ on $B_1$; so $|E|\le CK\tau\hn pr$. We have $h_{p,r/2}(y)=h_{p,r}(\frac y2)$ and $P_l(\frac y2)=2^{-l}P_l(y)$. Hence
+\[
+L_j(p,\tfrac r2)\ge\Bigl\|\sum_{l\le j}2^{-l}P_l^+\Bigr\|-CK\tau\hn pr\ge2^{-j}\Bigl\|\sum_{l\le j}P_l^+\Bigr\|-CK\tau\hn pr\ge2^{-j}L_j(p,r)-CK\tau\hn pr ,
+\]
+and in the same way $U_j(p,\frac r2)\le\|\sum_{l>j}2^{-l}P_l^+\|+CK\tau\hn pr\le2^{-j-1}U_j(p,r)+CK\tau\hn pr$. By \eqref{eq:parseval} and Lemma~\ref{l:approx} $\|\sum_{l>j}P_l^+\|\le(\frac45)^{j}\bigl(\int_{B_{5/4}}|v^+|^2\bigr)^{1/2}\le C(\frac45)^{j}K\hn pr$. This gives the last bound.
+
+(b) We omit $p$ and write $L,U,\rho$ for the values at $r$ and $L',U',\rho'$ for the values at $\frac r2$. Let $\rho<1$. Then $\hn pr\le\sqrt2\,U$, so (a) gives $L\le2^jL'+C_2\tau U$ and $U'\le2^{-j-1}(1+C_2\tau)U$. If $U'=0$, then $\rho'=\infty$. Otherwise $\rho=\frac LU\le2^j\rho'\frac{U'}U+C_2\tau\le\frac12(1+C_2\tau)\rho'+C_2\tau$. Let $\rho\ge1$. Then $\hn pr\le\sqrt2\,L$, so $L'\ge2^{-j}(1-C_2\tau)L$ and $U'\le2^{-j-1}(U+C_2\tau L)$. Hence
+\[
+\frac1{\rho'}\le\frac1{2(1-C_2\tau)}\Bigl(\frac1\rho+C_2\tau\Bigr)\le\frac6{11}\Bigl(\frac1\rho+C_2\tau\Bigr),
+\]
+which is at most $\frac2{3\rho}+C_2\tau$ and at most $\frac6{11}\cdot\frac{13}{12}<1$.
+\end{proof}
+
+So the degree of $h$ at $p$ can only drop when the scale decreases. The next lemma shows that a bound for the doubling index at one scale gives a bound at all smaller scales.
+
+\begin{lemma}\label{l:prop}
+For every $\Lambda<\infty$ there are $J\in\{1,2,\dots\}$, $K\ge1$ and $\tau^\circ>0$, depending only on $d$ and $\Lambda$, such that: if $h=0$ on $\partial\Omega\cap B(p,2R)$, $\Omega$ is $\tau^\circ$-flat in $B(p,2R)$ in the direction $n_p$ and $N_h(p,R)\le\Lambda$, then
+\[
+\hn p{2r}\le K\hn pr\quad\text{and}\quad\rho_J(p,r)\ge1\qquad\text{for all }r=2^{-i}R,\ i=0,1,2,\dots
+\]
+\end{lemma}
+\begin{proof}
+Let $K_0=\max(1,e^{\Lambda/2})$. By \eqref{eq:Nnorm} $\hn p{2R}\le K_0\hn pR$. By the last bound in Lemma~\ref{l:rec}(a) there are $J=J(d,\Lambda)\ge1$ and $\tau^\circ$ with $U_J(p,R)\le\frac1{\sqrt2}\hn pR$, that is, $\rho_J(p,R)\ge1$. Let $K=\max(K_0,2^{J+2})$, and let $\tau^\circ\le\frac1{100}$ be so small that $2^{J+2}C_1K\tau^\circ\le\frac1{12}$. Suppose that the claim is true for $r$. By Lemma~\ref{l:rec}(b) $\rho_J(p,\frac r2)\ge1$. By Lemma~\ref{l:rec}(a)
+\[
+\hn p{r/2}\ge L_J(p,\tfrac r2)\ge\bigl(\tfrac1{\sqrt2}2^{-J}-C_1K\tau^\circ\bigr)\hn pr\ge2^{-J-2}\hn pr ,
+\]
+so $\hn pr\le K\hn p{r/2}$. By induction the claim is true for all $r=2^{-i}R$.
+\end{proof}
+
+\section{The covering estimate}\label{s:cover}
+
+\subsection{Hypotheses; the distance to homogeneous polynomials}
+For $R>0$ let $\cD_R=\{2^{-i}R:i=0,1,2,\dots\}$. In this section $K\ge1$ and $m\ge1$ are fixed. $C\ge1$, $c>0$ depend only on $d,m,K$, and $C(d)$ on $d$ only.
+
+\begin{definition}
+Let $x\in\partial\Omega$, $R>0$, and let $\theta\colon\cD_R\to[0,\frac1{100}]$ be nondecreasing. Condition \textup{(F)} holds for $(x,R)$ if $h=0$ on $\partial\Omega\cap B(x,3R)$ and if for every $p\in\partial\Omega\cap B(x,R)$ there is a unit vector $n_p$, depending continuously on $p$, such that for all $r\in\cD_R$
+\begin{equation}\label{eq:F}
+\Omega\ \text{is $\theta(r)$-flat in $B(p,2r)$ in the direction $n_p$, and}\quad\hn p{2r}\le K\hn pr .
+\end{equation}
+Condition \textup{(F$_m$)} holds for $(x,R)$ if in addition $\rho_m(p,R)\ge1$ for all $p\in\partial\Omega\cap B(x,R)$.
+\end{definition}
+
+The numbers $\hn pr$, $L_j(p,r)$, $U_j(p,r)$ are formed with these vectors $n_p$. Since $h$ is continuous, they are continuous functions of $p\in\partial\Omega\cap B(x,R)$, and so is $\rho_j(\cdot,r)$ with values in $[0,\infty]$. In this section let $\cZ$ be the set of all $p\in\partial\Omega\cap B(x,R)$ such that $h$ has a zero in $\Omega\cap B(p,s)$ for every $s>0$. We always assume
+\begin{equation}\label{eq:small}
+\theta\le\tau_m ,
+\end{equation}
+where $\tau_m\in(0,\frac1{100}]$ is a small constant that depends only on $d,m,K$. It will be decreased finitely many times. Let $C_2=2^{m+2}C_1K$ and $C_2\tau_m\le\frac1{12}$; so Lemma~\ref{l:rec}(b) can be used for $j\le m$ at all $p\in\partial\Omega\cap B(x,R)$ and $r\in\cD_R$, with $\tau=\theta(r)$. If (F$_m$) holds for $(x,R)$, then
+\begin{equation}\label{eq:degm}
+\rho_m(p,r)\ge1\qquad(p\in\partial\Omega\cap B(x,R),\ r\in\cD_R).
+\end{equation}
+So (F$_m$) holds as well for $(y,R')$, if $y\in\partial\Omega\cap B(x,R)$, $R'\in\cD_R$ and $B(y,R')\subset B(x,R)$.
+
+\begin{lemma}\label{l:dist}
+Let \textup{(F)} hold for $(x,R)$, let $p\in\partial\Omega\cap B(x,R)$ and $r_1\le r_0$ in $\cD_R$ with $\rho_m(p,r_0)\ge1$ and $\rho_{m-1}(p,r_1)<1$. Let $\alpha=\log_2\frac32$. For $r\in\cD_R$, $r_1\le r\le r_0$,
+\[
+e_m(p,r)\le C\Bigl[\Bigl(\frac r{r_0}\Bigr)^\alpha+\Bigl(\frac{r_1}r\Bigr)^\alpha+\sum_{s\in\cD_R}\min\Bigl(\frac rs,\frac sr\Bigr)^\alpha\theta(s)\Bigr].
+\]
+\end{lemma}
+\begin{proof}
+We apply Lemma~\ref{l:rec}(b) with $j=m$ at the scales $r_0,\frac{r_0}2,\dots,2r$ and get
+\[
+\rho_m(p,r)^{-1}\le\Bigl(\frac r{r_0}\Bigr)^\alpha+\tfrac32C_2\sum_{s\in\cD_R,\,2r\le s\le r_0}\Bigl(\frac rs\Bigr)^\alpha\theta(s).
+\]
+If $\rho_{m-1}(p,2s)\ge1$, then $\rho_{m-1}(p,s)\ge1$. So $\rho_{m-1}(p,s)<1$ for all $s\in\cD_R$, $s\ge r_1$. The first statement in Lemma~\ref{l:rec}(b) with $j=m-1$ at the scales $r,\frac r2,\dots,2r_1$ gives
+\[
+\rho_{m-1}(p,r)\le\Bigl(\frac{r_1}r\Bigr)^\alpha+C_2\sum_{s\in\cD_R,\,2r_1\le s\le r}\Bigl(\frac sr\Bigr)^\alpha\theta(s).
+\]
+Finally $h_{p,r}-(\Pi_m-\Pi_{m-1})h_{p,r}=(h_{p,r}-\Pi_mh_{p,r})+\Pi_{m-1}h_{p,r}$, so $e_m(p,r)\le\frac{U_m(p,r)+L_{m-1}(p,r)}{\hn pr}\le\rho_m(p,r)^{-1}+\rho_{m-1}(p,r)$.
+\end{proof}
+
+\begin{lemma}\label{c:sum}
+In the situation of Lemma~\textup{\ref{l:dist}} let $t\in\cD_R$ and $\sum_{s\in\cD_R,\,s\ge t}\theta(s)^2\le\tau_m^2$. For $r_2\le r_3$ in $\cD_R$ with $\max(t,r_1)\le r_2$ and $r_3\le r_0$
+\[
+\sum_{r\in\cD_R,\,r_2\le r\le r_3}\bigl(e_m(p,r)^2+\theta(r)^2\bigr)\le C\Bigl[\tau_m^2+\Bigl(\frac{r_3}{r_0}\Bigr)^{2\alpha}+\Bigl(\frac{r_1}{r_2}\Bigr)^{2\alpha}\Bigr].
+\]
+\end{lemma}
+\begin{proof}
+The first two terms in Lemma~\ref{l:dist} give geometric series. By the Cauchy--Schwarz inequality $\bigl(\sum_s\min(\frac rs,\frac sr)^\alpha\theta(s)\bigr)^2\le C\sum_s\min(\frac rs,\frac sr)^\alpha\theta(s)^2$. The sum of the right side over $r\ge r_2$ is at most $C\sum_{s\in\cD_R}\min(1,\frac s{r_2})^\alpha\theta(s)^2$. The terms with $s\ge t$ contribute at most $C\tau_m^2$. For $s<t\le r_2$ we use $\theta(s)\le\theta(t)\le\tau_m$ and sum a geometric series.
+\end{proof}
+
+\begin{lemma}[one sign]\label{l:sign}
+Let \textup{(F)} hold for $(x,R)$ and let $\tau_m$ be small. If $p\in\partial\Omega\cap B(x,R)$ and $\rho_1(p,r)\ge1$ for one $r\in\cD_R$, then there is $\eta>0$ such that $h$ has no zero in $\Omega\cap B(p,\eta)$. So $p\notin\cZ$.
+\end{lemma}
+\begin{proof}
+Let $\eps=\eps(d)\in(0,1)$ be a small number that is chosen below, and let $C_2\tau_m\le\frac\eps6$. By Lemma~\ref{l:rec}(b) with $j=1$ there is $r'\in\cD_R$ with $\rho_1(p,r')^{-1}\le\frac{3\eps}4$. By continuity there is $\eta\in(0,\frac{r'}4)$ with $B(p,2\eta)\subset B(x,R)$ and $\rho_1(p',r')^{-1}\le\eps$ for all $p'\in\partial\Omega\cap B(p,2\eta)$. By Lemma~\ref{l:rec}(b) and $\frac23\eps+C_2\tau_m\le\eps$ we have $\rho_1(p',s)^{-1}\le\eps$ for these $p'$ and all $s\in\cD_R$, $s\le r'$. This means
+\[
+h_{p',s}=a\,y_d^++w,\qquad a\ne0,\qquad\|w\|\le\eps\,\|a\,y_d^+\|\le C(d)\,\eps\,|a| .
+\]
+Let $y\in\Omega\cap B(p,\eta)$ and let $p'\in\partial\Omega$ be a point nearest to $y$. Then $|y-p'|\le|y-p|<\eta$, so $p'\in B(p,2\eta)$. Choose $s\in\cD_R$ with $\frac s4<|y-p'|\le\frac s2$; so $s\le r'$. Let $Y=\frac1sO_{p'}^{-1}(y-p')$, $\frac14<|Y|\le\frac12$. In these coordinates $\Omega$ is, in $B_2$, the region above the graph of a function $g$ with $g(0)=0$ and $\Lip g\le\frac1{100}$. The point $(Y',g(Y'))$ is not in $\Omega$. So $Y_d-g(Y')\ge|Y|$, and $Y_d\ge|Y|-\frac1{100}|Y|>\frac15$. In $B(Y,\frac1{10})\subset B_1\cap\{y_d>\frac1{10}\}$ the functions $h_{p',s}$ and $y_d$ are harmonic. Hence $|w(Y)|\le C(d)\|w\|\le C(d)\,\eps\,|a|<\frac{|a|}5$ if $\eps$ is small, and $h(y)=aY_d+w(Y)\ne0$.
+\end{proof}
+
+If $m=1$ and (F$_1$) holds for $(x,R)$, then $\cZ=\varnothing$ by this lemma. From now on let $m\ge2$.
+
+\subsection{Points of the same degree lie close to a \texorpdfstring{$(d-2)$}{(d-2)}-plane}
+
+\begin{lemma}\label{l:plane}
+Let \textup{(F)} hold for $(x,R)$, let $p\in\partial\Omega\cap B(x,R)$, $r\in\cD_R$ and $4r\le R$. There is a $k$-dimensional affine plane $L(p,r)$ through $p$ such that for all $q\in\partial\Omega\cap B(x,R)\cap B(p,r)$
+\begin{equation}\label{eq:plane}
+\dist(q,L(p,r))\le C\,r\,\bigl(e_m(p,4r)+e_m(q,2r)+\theta(4r)\bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+If $e_m(p,4r)\ge\frac12$, any plane through $p$ will do. Let $e_m(p,4r)<\frac12$, let $M=H_h(p,4r)^{1/2}$, and let $P$ be the homogeneous harmonic polynomial of degree $m$, odd with respect to $n_p^\perp$, for which $P(y-p)\mathbf 1_{\{(y-p)\cdot n_p>0\}}$ has the smallest distance to $h$ in $L^2(B(p,4r))$. The distance is $e_m(p,4r)M$, so
+\begin{equation}\label{eq:sizeP}
+c\,r^{-d/2}M\le\sup_{B_r}|P|\le C\,r^{-d/2}M .
+\end{equation}
+Let $q$ be as in the lemma, let $Q$ be the corresponding polynomial for $B(q,2r)$, and put $v=q-p$ and $\Delta=e_m(p,4r)+e_m(q,2r)$. Since $B(q,2r)\subset B(p,4r)$, the distance for $Q$ is at most $e_m(q,2r)M$.
+
+The ball $B^*=B(q+rn_q,\frac r2)$ is contained in $B(q,2r)\cap\Omega$, it lies in $\{(y-q)\cdot n_q>0\}$, and its points have distance larger than $\frac r4$ from $\partial\Omega$, because $\Omega$ is $\frac1{100}$-flat in $B(q,4r)$ in the direction $n_q$. A point $y\in\Omega\cap B(p,4r)$ with $(y-p)\cdot n_p\le0$ has distance at most $4r\theta(4r)<\frac r4$ from $\partial\Omega$. So $B^*\subset\{(y-p)\cdot n_p>0\}$. Therefore the polynomial $S(x)=P(v+x)-Q(x)$ satisfies $\|S\|_{L^2(B(rn_q,r/2))}\le\Delta M$. Since $S$ has degree at most $m$, all its homogeneous parts are bounded by $Cr^{-d/2}\Delta M$ on $B_r$. Now $P(v+x)=\sum_i\frac1{i!}(v\cdot\nabla)^iP(x)$ and $Q$ is homogeneous of degree $m$. So the part of $S$ of degree $m-1$ is $(v\cdot\nabla)P$. We write $v=v_T+v_nn_p$ with $v_T\perp n_p$. Then $|v_n|\le\theta(r)r$ by the flatness in $B(p,2r)$, and $\sup_{B_r}|\nabla P|\le Cr^{-1-d/2}M$. Hence
+\begin{equation}\label{eq:vT}
+\sup_{B_r}|(v_T\cdot\nabla)P|\le C\,r^{-d/2}\bigl(\Delta+\theta(r)\bigr)M .
+\end{equation}
+Consider the quadratic form $\mathbf q(e)=\int_{\partial B_1}|(e\cdot\nabla)P|^2$ on $n_p^\perp$. Let $\xi$ be a unit eigenvector for its largest eigenvalue; so $\mathbf q(e)\ge\mathbf q(\xi)(e\cdot\xi)^2$. We claim that $\mathbf q(\xi)\ge c\,(\sup_{B_1}|P|)^2$. By compactness it is enough to see that $(e\cdot\nabla)P=0$ for all $e\in n_p^\perp$ implies $P=0$. Such a $P$ is a multiple of $(y\cdot n_p)^m$, and this function is not harmonic, since $m\ge2$. By homogeneity, \eqref{eq:vT} and \eqref{eq:sizeP} give $|v_T\cdot\xi|\le Cr(\Delta+\theta(r))$. Let $L(p,r)=p+\{e\in n_p^\perp:e\cdot\xi=0\}$. This plane has dimension $d-2$, it depends only on $p$ and $r$, and $\dist(q,L(p,r))\le|v_T\cdot\xi|+|v_n|$.
+\end{proof}
+
+\subsection{Packing}
+For a finite Borel measure $\mu$ on $\R^d$ let
+\[
+\beta_\mu(y,s)^2=\inf_L\,s^{-k-2}\int_{B(y,s)}\dist(z,L)^2\,d\mu(z),
+\]
+where $L$ runs over the $k$-dimensional affine planes. We use the following theorem. A first version is due to Naber and Valtorta \cite[Theorem~3.4]{NV}. The present one is part~U) of \cite[Theorem~2.20]{ENV}, with $\bar\epsilon_\beta=0$ and $\mu_i=M=\Gamma=1$ there, and with Chebyshev's inequality.
+
+\begin{quoted}[Edelen, Naber and Valtorta]\label{t:reif}
+There is a constant $C_{\mathrm R}=C_{\mathrm R}(d)$ such that for every finite family of disjoint balls $B(x_i,r_i)\subset B_1$ and $\mu=\sum_ir_i^k\delta_{x_i}$ the inequality $\sum_ir_i^k\int_{r_i}^2\beta_\mu(x_i,s)^2\frac{ds}s\le1$ implies $\sum_ir_i^k\le C_{\mathrm R}$.
+\end{quoted}
+
+Let (F$_m$) hold for $(x,R)$. For $p\in\partial\Omega\cap B(x,R)$ let
+\begin{equation}\label{eq:rp}
+r_p=\min\{r\in\cD_R:\rho_{m-1}(p,r)<1\} .
+\end{equation}
+We put $r_p=0$ if $\rho_{m-1}(p,r)<1$ for all $r\in\cD_R$, and $r_p=2R$ if $\rho_{m-1}(p,R)\ge1$. By Lemma~\ref{l:rec}(b), for $r\in\cD_R$,
+\begin{equation}\label{eq:rp2}
+\rho_{m-1}(p,r)<1\ \text{ if }r\ge r_p,\qquad\rho_{m-1}(p,r)\ge1\ \text{ if }r<r_p .
+\end{equation}
+So $h$ has the degree $m$ at $p$ at the scales between $r_p$ and $R$, and a smaller degree at the scales below $r_p$.
+
+\begin{lemma}[packing]\label{l:pack}
+There are numbers $\kappa,\kappa_0\in(0,\frac1{64})$, powers of $2$ that depend only on $d,m,K$, and a constant $C_3=C_3(d)$ such that the following is true if $\tau_m$ is small. Let \textup{(F$_m$)} hold for $(x,R)$, let $t\le\varrho_0\le\kappa_0R$ in $\cD_R$ and $\sum_{s\in\cD_R,\,s\ge t}\theta(s)^2\le\tau_m^2$. Let $B(p_i,r_i)$ be finitely many disjoint balls with $p_i\in\partial\Omega\cap B(x,\frac R2)$, $r_i\in\cD_R$, $t\le r_i\le\varrho_0$ and $r_{p_i}\le\kappa r_i$. Then $\sum_{p_i\in B(z,\varrho_0)}r_i^k\le C_3\varrho_0^k$ for every $z\in\R^d$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{c:sum} with $r_0=R$, $r_1=\max(r_{p_i},2^{-n}R)$, $n\to\infty$, we have for all $i$
+\begin{equation}\label{eq:delta0}
+\sum_{s\in\cD_R,\,r_i\le s\le32\varrho_0}\bigl(e_m(p_i,s)^2+\theta(s)^2\bigr)\le\delta_0^2:=C\bigl(\tau_m^2+\kappa_0^{2\alpha}+\kappa^{2\alpha}\bigr).
+\end{equation}
+Let $C_3=2^kC_{\mathrm R}$. We show by induction on $r\in\cD_{\varrho_0}$, starting with small $r$, that
+\begin{equation}\label{eq:pack}
+\sum\{r_i^k:\ p_i\in B(z,r),\ r_i\le r\}\le C_3r^k\qquad\text{for all }z\in\R^d .
+\end{equation}
+For $r=\varrho_0$ this is the lemma. If $r<\min r_i$, the sum is empty. Let \eqref{eq:pack} be true for all smaller radii in $\cD_{\varrho_0}$. Then for all $z$ and $0<s\le32r$
+\begin{equation}\label{eq:pack2}
+\sum\{r_i^k:\ p_i\in B(z,s),\ r_i<s\}\le C_4s^k,\qquad C_4=C(d)(1+C_3).
+\end{equation}
+To see this, let $r'\in\cD_{\varrho_0}$ be the largest radius with $r'<r$ and $r'\le s$, so that $s\le64r'$. We cover $B(z,s)$ by $C(d)$ balls of radius $r'$. The terms with $r_i\le r'$ are bounded by \eqref{eq:pack} for $r'$. The number of the other terms is at most $C(d)$, because the balls $B(p_i,r_i)$ are disjoint and $r_i>r'\ge\frac s{64}$.
+
+Fix $z$, let $\cI=\{i:p_i\in B(z,r),\ r_i\le r\}$ and $\mu=\sum_{i\in\cI}r_i^k\delta_{p_i}$. The balls $B(p_i,r_i)$, $i\in\cI$, lie in $B(z,2r)$. By Theorem~\ref{t:reif}, applied after scaling $B(z,2r)$ to the unit ball, \eqref{eq:pack} follows from
+\begin{equation}\label{eq:hypR}
+\sum_{i\in\cI}r_i^k\int_{r_i}^{4r}\beta_\mu(p_i,s)^2\,\frac{ds}s\le(2r)^k .
+\end{equation}
+Let $i\in\cI$ and $r_i<s\le4r$, and let $\bar s\in\cD_R$ with $s\le\bar s<2s$. If $j\in\cI$, $p_j\in B(p_i,s)$, then $r_j<s$; for $j\ne i$ this is true because the balls are disjoint. By Lemma~\ref{l:plane} for $p_i$ and $\bar s$ (note that $4\bar s\le32r\le32\varrho_0\le R$)
+\begin{align*}
+\beta_\mu(p_i,s)^2&\le s^{-k-2}\int_{B(p_i,s)}\dist(y,L(p_i,\bar s))^2\,d\mu(y)\\
+&\le C\bar s^{-k}\sum_{j\in\cI,\ p_j\in B(p_i,\bar s),\ r_j<\bar s}r_j^k\bigl[e_m(p_i,4\bar s)^2+e_m(p_j,2\bar s)^2+\theta(4\bar s)^2\bigr].
+\end{align*}
+We insert this into \eqref{eq:hypR}. For the terms with $e_m(p_i,\cdot)$ and $\theta$ we use \eqref{eq:pack2} for the sum over $j$, and then \eqref{eq:delta0}. For the terms with $e_m(p_j,\cdot)$ we first sum over $i$ with $p_i\in B(p_j,\bar s)$ and $r_i<\bar s$, by \eqref{eq:pack2}, and then over $\bar s$, by \eqref{eq:delta0} for $p_j$. In both cases we get at most $CC_4\delta_0^2\sum_{i\in\cI}r_i^k\le CC_4^2\delta_0^2r^k$. If $\kappa$, $\kappa_0$ and then $\tau_m$ are small, this proves \eqref{eq:hypR}.
+\end{proof}
+
+\subsection{Points near a drop of the degree}
+
+\begin{lemma}\label{l:drop}
+Let $m\ge2$ and $\kappa,\varrho\in(0,1)$, powers of $2$. There are $\delta\in(0,\frac1{16}]$, a power of $2$, and $\tau'>0$, depending on $d,m,K,\kappa,\varrho$, such that: if \textup{(F$_m$)} holds for $(x,R)$ with $\theta\le\tau'$, $r\in\cD_R$, $r\le\delta R$, and $p\in\cZ\cap B(x,\frac R2)$ is a point with $r_p\ge\kappa r$, then the set $\{q\in\partial\Omega\cap B(p,8r):r_q\le\delta r\}$ lies in the $\varrho r$-neighbourhood of a $(d-3)$-dimensional affine plane. \textup{(For $d=3$ this is a point.)}
+\end{lemma}
+\begin{proof}
+Suppose that this is false for some $\kappa,\varrho$. After a change of scale there are $\Omega_i,h_i,x_i,R_i,\theta_i,p_i$ satisfying the hypotheses with $r=1$, $\theta_i\le\frac1i$, $R_i\ge i$ and $\delta=\delta_i\to0$, for which $V_i=\{q\in\partial\Omega_i\cap B(p_i,8):r_q\le\delta_i\}$ does not lie in the $\varrho$-neighbourhood of a $(d-3)$-plane. In particular $V_i\ne\varnothing$. We move a point $q_i\in V_i$ to the origin and rotate such that $n_{q_i}=e_d$. Let $u_i=h_i/\|h_i\|_{0,1}$. We pass to subsequences several times.
+
+\emph{Step 1: there is $P\in\cP_m$, $P\ne0$, with $u_i\to P^+$ in $L^2(B_s)$ for every $s<\infty$.} Fix $s=2^n$, $n\in\Z$. By (F) $\int_{B_s}u_i^2\le C(s)$. By Lemma~\ref{l:dist} at the point $0$ with $r_0=R_i$ and $r_1\le\max(\delta_i,2^{-i})$ we have $e_m(0,s)\to0$ as $i\to\infty$. So there are $P_i\in\cP_m$ with $\|u_i-P_i^+\|_{L^2(B_s)}\to0$. They are bounded, and a subsequence converges. The limits for different $s$ agree, because they agree on small balls. Finally $\|P^+\|=\lim\|u_i\|=1$.
+
+\emph{Step 2: other centres.} Let $w_i\in\partial\Omega_i$, $|w_i|\le16$. By the flatness at $0$ the distance of $w_i$ to $e_d^\perp$ tends to $0$; let $w_i\to w\in e_d^\perp$. In $B_{64}$ the domain $\Omega_i$ is close to the half-spaces $\{y_d>0\}$ and $\{(y-w_i)\cdot n_{w_i}>0\}$, so $n_{w_i}\to e_d$. For a subsequence the rotations $O_{w_i}$ converge to a rotation $O$ with $Oe_d=e_d$. Hence for every fixed $s=2^n$, $n\in\Z$, the functions $u_i(w_i+sO_{w_i}y)$ converge in $L^2(B_1)$ to $P^+(w+sOy)$. This limit is not $0$. So the numbers $\rho_j(w_i,s)$ and $e_m(w_i,s)$ converge to the corresponding numbers of the function $P^+(w+s\,\cdot)$.
+
+\emph{Step 3: the space of invariance.} Let $W=\{w\in e_d^\perp:P(w+y)=P(y)\text{ for all }y\}$. This is a linear space, because $P(\lambda w+y)$ is a polynomial in $\lambda$. If $W=e_d^\perp$, then $P$ is a multiple of $y_d^m$, which is not harmonic; so $\dim W\le d-2$. Let $w_i\in V_i$ and $w_i\to w$. By Lemma~\ref{l:dist} $e_m(w_i,s)\to0$ for every fixed $s=2^n$, as in Step~1. So $P(w+\cdot)$ is homogeneous of degree $m$. Its part of degree $m$ is $P$. Hence $w\in W$. By compactness $\sup_{q\in V_i}\dist(q,W)\to0$. Since $V_i$ does not lie in the $\varrho$-neighbourhood of a $(d-3)$-plane, $\dim W=d-2$.
+
+\emph{Step 4: the point $p_i$.} Let $e\in e_d^\perp$ be a unit vector orthogonal to $W$. Then $P$ is a harmonic function of $y\cdot e$ and $y_d$ only, homogeneous of degree $m$ and odd in $y_d$. So $P(y)=c_0\im(y\cdot e+\mathrm iy_d)^m$ with $c_0\ne0$. Since $|p_i|=|p_i-q_i|<8$, we can assume that $p_i\to w'\in e_d^\perp$. Suppose that $w'\notin W$. Then $\partial_dP(w')=c_0m(w'\cdot e)^{m-1}\ne0$. Since $P(w'+y)=0$ for $y_d=0$, we have $P(w'+y)=\partial_dP(w')y_d+O(|y|^2)$. So the number $\rho_1$ of $P^+(w'+s\,\cdot)$ tends to $\infty$ as $s\to0$. By Step~2 there is $s=2^{-n}$ with $\rho_1(p_i,s)>1$ for large $i$, and Lemma~\ref{l:sign} gives $p_i\notin\cZ$, a contradiction. So $w'\in W$ and $P(w'+\cdot)=P\in\cP_m$. By Step~2 $\rho_{m-1}(p_i,\frac\kappa2)\to0$. But $r_{p_i}\ge\kappa$ and \eqref{eq:rp2} give $\rho_{m-1}(p_i,\frac\kappa2)\ge1$, a contradiction.
+\end{proof}
+
+\subsection{Covering}
+
+\begin{proposition}\label{p:cover}
+For all $m\ge1$ and $K\ge1$ there are $\tau_m,\kappa_m\in(0,1)$, $\kappa_m$ a power of $2$, and $A_m\in[1,\infty)$, depending only on $d,m,K$, such that: if \textup{(F$_m$)} holds for $(x,R)$, $\theta\le\tau_m$, $t\in\cD_R$ and $\sum_{s\in\cD_R,\,s\ge t}\theta(s)^2\le\tau_m^2$, then
+\[
+\cN\bigl(\cZ\cap B(x,\kappa_mR),t\bigr)\le A_m\Bigl(\frac Rt\Bigr)^{d-2}.
+\]
+\end{proposition}
+\begin{proof}
+Induction on $m$. For $m=1$ the set $\cZ$ is empty by Lemma~\ref{l:sign}. Let $m\ge2$ and let the proposition be true for $m-1$. We choose the constants in the following order: $\kappa,\kappa_0$ from Lemma~\ref{l:pack}; a power $\varrho\in(0,\frac1{64})$ of $2$ with $C_5\varrho\le\frac12$, where $C_5=C_5(d)$ is the constant in \eqref{eq:AT}; $\delta$ and $\tau'$ from Lemma~\ref{l:drop} for $\kappa$ and $\varrho$; a power $\kappa_m$ of $2$ with $\kappa_m\le\min(\frac{\kappa_0}8,\frac\delta8,\frac1{64})$; finally $\tau_m\le\min(\tau',\tau_{m-1})$, so small that all previous statements hold. For $T\ge1$ let
+\[
+A(T)=\sup\ \cN\bigl(\cZ\cap B(x,\kappa_mR),t\bigr)\Bigl(\frac t{\kappa_mR}\Bigr)^k ,
+\]
+where the supremum is over all $\Omega,h,x,R,\theta,t$ that satisfy the hypotheses and $\frac Rt\le T$. It is finite, since $\cN(B(x,R),t)\le C(d)(\frac Rt)^d$. We shall show
+\begin{equation}\label{eq:AT}
+A(T)\le C_5\,\varrho\,A(T)+C_6 ,
+\end{equation}
+where $C_5$ depends only on $d$, and $C_6$ does not depend on $T$. Since $C_5\varrho\le\frac12$, this gives $A(T)\le2C_6$ and proves the proposition.
+
+By scaling let $R=1$. If $t\ge\kappa_m$, one ball is enough. Let $t<\kappa_m$.
+
+\emph{Claim. Let $p\in\cZ\cap B(x,2\kappa_m)$, $r\in\cD_1$, $t\le r\le\kappa_m$ and $r_p\ge\kappa r$. Then $\cN(\cZ\cap B(p,5r),t)\le(C(d)\varrho A(T)+C)(\frac rt)^k$, where $C$ does not depend on $T$.}
+
+Let $V=\{q\in\partial\Omega\cap B(p,8r):r_q\le\delta r\}$. By Lemma~\ref{l:drop} $V$ lies in the $\varrho r$-neighbourhood of a $(d-3)$-plane. Let $\{z_j\}$ be a maximal subset of $V$ with mutual distances at least $3\varrho r$. The projections of the $z_j$ to this plane have mutual distances at least $\sqrt5\,\varrho r$, and they lie in a ball of radius $8r$. So the number of the points $z_j$ is at most $C(d)\varrho^{-(d-3)}$, and the balls $B(z_j,3\varrho r)$ cover $V$. Let $y\in\cZ\cap B(p,5r)$.
+
+(1) \emph{Let $B(y,\varrho r)$ meet $V$.} Then $y\in B(z_j,4\varrho r)$ for some $j$. Put $R_1=4\varrho r/\kappa_m$. This is a power of $2$, and $R_1\le4\varrho\le\frac1{16}$. If $R_1>t$, then (F$_m$) holds for $(z_j,R_1)$, since $B(z_j,R_1)\subset B(x,1)$, and $\frac{R_1}t\le T$. So $\cN(\cZ\cap B(z_j,4\varrho r),t)\le A(T)(\frac{4\varrho r}t)^k$. If $R_1\le t$, then $4\varrho r\le t$ and one ball is enough. Together these points $y$ are covered by at most $C(d)\varrho^{-(d-3)}\bigl[A(T)(4\varrho)^{d-2}+1\bigr](\frac rt)^k\le(C(d)\varrho A(T)+C)(\frac rt)^k$ balls.
+
+(2) \emph{Let $B(y,\varrho r)\cap V=\varnothing$.} Let $R_2$ be the power of $2$ with $\frac18\min(\varrho,\delta)r<R_2\le\frac14\min(\varrho,\delta)r$. Every $q\in\partial\Omega\cap B(y,R_2)$ lies in $B(p,8r)\setminus V$. So $r_q>\delta r>R_2$, and $\rho_{m-1}(q,R_2)\ge1$ by \eqref{eq:rp2}. This means that (F$_{m-1}$) holds for $(y,R_2)$. If $R_2\ge t$, then $\cN(\cZ\cap B(y,\kappa_{m-1}R_2),t)\le A_{m-1}(\frac{R_2}t)^k$ by the induction hypothesis. The set of all these $y$ is covered by $C$ balls $B(y_l,\kappa_{m-1}R_2)$ with centres $y_l$ in the set. If $R_2<t$, it is covered by $C$ balls of radius $t$. In both cases at most $C(\frac rt)^k$ balls are needed. This proves the claim.
+
+\emph{Proof of \eqref{eq:AT}.} If there is $p\in\cZ\cap B(x,\kappa_m)$ with $r_p\ge\kappa\kappa_m$, we use the claim with $r=\kappa_m$, since $B(x,\kappa_m)\subset B(p,5\kappa_m)$. Otherwise $r_p<\kappa\kappa_m$ for all $p\in\cZ\cap B(x,\kappa_m)$. For these $p$ let $r_p^*=\max(\frac{r_p}\kappa,t)$. This is a power of $2$ in $[t,\kappa_m]$, and $r_p\le\kappa r_p^*$. By Vitali's covering lemma there are finitely many points $p_i\in\cZ\cap B(x,\kappa_m)$ such that, with $r_i=r^*_{p_i}$, the balls $B(p_i,r_i)$ are disjoint and the balls $B(p_i,5r_i)$ cover $\cZ\cap B(x,\kappa_m)$. By Lemma~\ref{l:pack} with $\varrho_0=\kappa_m$ and $z=x$, $\sum_ir_i^k\le C_3\kappa_m^k$. If $r_i=t$, then $B(p_i,5r_i)$ is covered by $C(d)$ balls of radius $t$. If $r_i>t$, then $r_{p_i}=\kappa r_i$, and we use the claim for $p_i$ and $r_i$. Hence
+\[
+\cN(\cZ\cap B(x,\kappa_m),t)\le\sum_i\bigl(C(d)\varrho A(T)+C\bigr)\Bigl(\frac{r_i}t\Bigr)^k\le C_3\bigl(C(d)\varrho A(T)+C\bigr)\Bigl(\frac{\kappa_m}t\Bigr)^k .
+\]
+Since $C_3$ depends only on $d$, this proves \eqref{eq:AT}.
+\end{proof}
+
+If the sum of $\theta^2$ is large, we use Proposition~\ref{p:cover} in blocks of scales.
+
+\begin{proposition}\label{p:iter}
+For all $m,K$ there are $\tau_m^*\in(0,1)$ and $A<\infty$, depending only on $d,m,K$, such that: if \textup{(F$_m$)} holds for $(x,R)$ and $\theta\le\tau_m^*$, then for all $t\in\cD_R$
+\[
+\cN\bigl(\cZ\cap B(x,\kappa_mR),t\bigr)\le A\Bigl(\frac Rt\Bigr)^{d-2}\exp\Bigl(A\sum_{s\in\cD_R,\,s\ge t}\theta(s)^2\Bigr).
+\]
+\end{proposition}
+\begin{proof}
+For $m=1$ the set $\cZ$ is empty. Let $m\ge2$, $\tau_m^*\le\tau_m$, $R_0=R$. Given $R_j\in\cD_R$, $R_j\ge t$, let $t_j$ be the smallest number in $\cD_R\cap[t,R_j]$ with $\sum_{s\in\cD_R,\,t_j\le s\le R_j}\theta(s)^2\le\tau_m^2$. If $t_j=t$, we stop and put $J=j$. Otherwise let $R_{j+1}=\frac2{\kappa_m}t_j$. If $t_j>t$, then the sum over $\frac{t_j}2\le s\le R_j$ is larger than $\tau_m^2$, so the number of scales in it is larger than $(\tau_m/\tau_m^*)^2$. So, if $\tau_m^*$ is small, then $t_j\le\frac{\kappa_m^2}{16}R_j$. It follows that $R_{j+1}\le\frac{\kappa_m}8R_j$, and, if $j+1<J$, that $R_{j+2}\le\frac{\kappa_m}8R_{j+1}=\frac{t_j}4$.
+
+Let $x'\in\partial\Omega$ be a point such that (F$_m$) holds for $(x',R_j)$. By Proposition~\ref{p:cover}, with $t=t_j$, the set $\cZ\cap B(x',\kappa_mR_j)$ is covered by at most $A_m(\frac{R_j}{t_j})^k$ balls of radius $t_j$. If $j<J$, each of them that meets this set is contained in a ball $B(x'',2t_j)=B(x'',\kappa_mR_{j+1})$ with $x''\in\cZ\cap B(x',\kappa_mR_j)$, and $\frac{R_j}{t_j}=\frac2{\kappa_m}\frac{R_j}{R_{j+1}}$. We start with $x'=x$ and use this for $j=0,\dots,J$. Since $\sum_jR_j\le2R$, all centres lie in $B(x,2\kappa_mR)$, and since $R_j\le\frac R8$ for $j\ge1$ and $2\kappa_m+\frac18<1$, (F$_m$) holds for them and $R_j$. With $A'=A_m(\frac2{\kappa_m})^k$ we get
+\[
+\cN\bigl(\cZ\cap B(x,\kappa_mR),t\bigr)\le A_m\Bigl(\frac{R_J}t\Bigr)^k\prod_{j<J}A'\Bigl(\frac{R_j}{R_{j+1}}\Bigr)^k\le(A')^{J+1}\Bigl(\frac Rt\Bigr)^k .
+\]
+For $j<J$ the sum of $\theta(s)^2$ over $s\in\cD_R\cap[\frac{t_j}2,R_j]$ is larger than $\tau_m^2$. Since $R_{j+2}<\frac{t_j}2$, every $s$ lies in at most two of these intervals. Hence $J\tau_m^2\le2\sum_{s\in\cD_R,\,s\ge t}\theta(s)^2$, and the proposition holds with $A=\max(A',2\tau_m^{-2}\log A')$.
+\end{proof}
+
+\section{Proofs of Theorems \ref{thm:square} and \ref{thm:lip}}\label{s:proofs}
+
+\subsection{The local situation in \texorpdfstring{$C^1$}{C1} domains}
+Let $\Omega,f,h$ be as in \eqref{eq:dom}, let $f\in C^1$, and let $\nabla f$ have the modulus of continuity $\omega$. For $p\in\partial\Omega\cap B_{1/4}$ let $n_p$ be the normal vector of Lemma~\ref{l:C1flat}. It depends continuously on $p$. For $0<R\le\frac1{16}$ let
+\begin{equation}\label{eq:thetaC1}
+\theta(r)=2\omega(4r)\quad(r\in\cD_R),\qquad\text{so}\qquad\sum_{s\in\cD_R,\,s\ge t}\theta(s)^2\le\frac4{\log2}\int_{4t}^{8R}\omega(s)^2\,\frac{ds}s\quad(t\in\cD_R).
+\end{equation}
+
+\begin{lemma}\label{l:local}
+Let $p_0\in\partial\Omega\cap B_{1/4}$ and $\sup_{0<r<1/16}N_h(p_0,r)<\infty$. There are $J$ and $K$ such that for every $\tau_*\in(0,\frac1{100}]$ there is $R>0$ with $B(p_0,3R)\subset B_{1/4}$, $\theta(R)\le\tau_*$, for which \textup{(F$_J$)} holds for $(p_0,R)$. Moreover $\sup\{N_h(p,r):p\in\partial\Omega\cap B(p_0,R),0<r<\frac1{16}\}<\infty$. If $S(h)<\infty$ and $|p_0|\le\frac18$, then $J$, $K$ can be chosen depending only on $d$, $S(h)$, and $R$ depending only on $d$, $\omega$, $S(h)$, $\tau_*$.
+\end{lemma}
+\begin{proof}
+Let $\Lambda=1+\sup_{0<r<1/16}N_h(p_0,r)$ and take $J,K,\tau^\circ$ from Lemma~\ref{l:prop}. Choose $R'\le\frac1{32}$ such that $\theta(R')=2\omega(4R')\le\min(\tau^\circ,\tau_*)$. Since $N_h(\cdot,R')$ is continuous on $\partial\Omega\cap B_{1/4}$, there is $R\in\cD_{R'}$ with $B(p_0,3R)\subset B_{1/4}$ and $N_h(p,R')\le\Lambda$ for $p\in\partial\Omega\cap B(p_0,R)$. By Lemma~\ref{l:C1flat} $\Omega$ is $\theta(r)$-flat in $B(p,2r)$ for these $p$ and all $r\in\cD_{R'}$. Lemma~\ref{l:prop}, applied to $p$ and $R'$, gives (F$_J$) for $(p_0,R)$. It also gives a bound for $N_h(p,r)$ for all $r\in\cD_{R'}$ and so for all $r\le R'$, since $N_h(p,r)\le N_h(p,\bar r)+N_h(p,\frac{\bar r}2)$ for $\frac{\bar r}2\le r\le\bar r$. For $R'\le r<\frac1{16}$ the index is bounded because $H_h(p,R')$ has a positive minimum over $p\in\partial\Omega\cap\overline{B(p_0,R)}$. If $S(h)<\infty$, we take $\Lambda=1+S(h)$ instead. Then $N_h(p,R')\le\Lambda$ for all $p\in\partial\Omega\cap B_{1/4}$, and for $|p_0|\le\frac18$ we can take $R=\frac{R'}8$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:square}: finite measure}
+Let \eqref{eq:sq} hold. By the second statement of Lemma~\ref{l:local} (the bound for the index near $p_0$) the set $\cB(h)$ is relatively closed in $\partial\Omega\cap B_{1/4}$. Let $p_0\in\partial\Omega\cap B_{1/4}\setminus\cB(h)$, take $J,K$ from Lemma~\ref{l:local}, and choose $R$ in this lemma for $\tau_*=\tau_J$, the constant of Proposition~\ref{p:cover} for $m=J$ and $K$; let $R$ also be so small that $\sum_{s\in\cD_R}\theta(s)^2\le\tau_J^2$, see \eqref{eq:thetaC1}. (We may pass to a smaller $R$ by the remark after \eqref{eq:degm}.) In this section $\cZ(h)\cap B(p_0,R)$ is the set that was called $\cZ$ in Section~\ref{s:cover}. Proposition~\ref{p:cover} gives
+\begin{equation}\label{eq:locN}
+\cN\bigl(\cZ(h)\cap B(p_0,\kappa_JR),t\bigr)\le A_J\Bigl(\frac Rt\Bigr)^{d-2}\qquad(t\in\cD_R).
+\end{equation}
+Since $\cN(E,t)$ is nonincreasing in $t$, this holds with another constant for all $t\in(0,1)$. In particular $\cH^{d-2}(\cZ(h)\cap B(p_0,\kappa_JR))<\infty$. If $S(h)<\infty$, then $\cB(h)=\varnothing$, and for $p_0\in\partial\Omega\cap\overline{B_{1/8}}$ the numbers $J,K,R$ depend only on $d$, $\omega$, $S(h)$. We cover $\partial\Omega\cap\overline{B_{1/8}}$ by at most $C(d)(\kappa_JR)^{-d}$ of the balls $B(p_0,\kappa_JR)$, and the bound in Theorem~\ref{thm:square}(a) follows.
+
+\subsection{Proof of Theorem~\ref{thm:square}: rectifiability}
+We use the following theorem \cite[Corollary~1.3]{AT}.
+
+\begin{quoted}[Azzam and Tolsa]\label{t:AT}
+Let $F\subset\R^d$ be $\cH^k$-measurable, $\cH^k(F)<\infty$, and let $\mu$ be the restriction of $\cH^k$ to $F$. If $\int_0^1\beta_\mu(p,s)^2\frac{ds}s<\infty$ for $\cH^k$-almost all $p\in F$, then $F$ is $k$-rectifiable.
+\end{quoted}
+
+Let $p_0,J,K,R$ be as in the last subsection. We show that $E=\cZ(h)\cap B(p_0,\frac{\kappa_JR}2)$ is $k$-rectifiable. By compactness and by the Lindel\"of property this proves the two statements on rectifiability in Theorem~\ref{thm:square}, and with \eqref{eq:locN} the proof is complete.
+
+\emph{Density.} Let $y\in\partial\Omega\cap B(p_0,\frac R2)$ and $s\in\cD_R$, $s\le\frac R2$. Then (F$_J$) holds for $(y,s)$, and Proposition~\ref{p:cover} gives $\cN(\cZ(h)\cap B(y,\kappa_Js),t)\le A_J(\frac st)^k$ for all $t\in\cD_s$. Hence $\cH^k(\cZ(h)\cap B(y,s))\le Cs^k$ for all $s\in(0,\frac{\kappa_JR}2]$.
+
+\emph{Decomposition.} By Lemma~\ref{l:sign} $\rho_1(p,r)<1$ for $p\in E$ and all $r\in\cD_R$. For $2\le m\le J$ and $r_0\in\cD_R$ let
+\[
+E_{m,r_0}=\{p\in E:\ \rho_m(p,r_0)\ge1,\ \rho_{m-1}(p,r)<1\text{ for all }r\in\cD_R\}.
+\]
+Every $p\in E$ belongs to one of these countably many sets: let $m$ be the smallest number for which there is $r_0\in\cD_R$ with $\rho_m(p,r_0)\ge1$. They are Borel sets, because $\cZ(h)$ is relatively closed in $\partial\Omega\cap B_{1/4}$ and the functions $\rho_j(\cdot,r)$ are continuous. Fix $m,r_0$, let $F=E_{m,r_0}$ and let $\mu$ be the restriction of $\cH^k$ to $F$. By our choice of the constants $\tau_J\le\tau_m$, so the lemmas of Section~\ref{s:cover} hold with this $m$. For $p\in F$ and $r\in\cD_R$, $r\le r_0$, Lemma~\ref{l:dist} with $r_1\to0$ gives
+\[
+e_m(p,r)\le\bar e(r):=C\Bigl[\Bigl(\frac r{r_0}\Bigr)^\alpha+\sum_{s\in\cD_R}\min\Bigl(\frac rs,\frac sr\Bigr)^\alpha\theta(s)\Bigr],
+\]
+and $\sum_{r\in\cD_R,\,r\le r_0}\bar e(r)^2<\infty$ because $\sum_{s\in\cD_R}\theta(s)^2<\infty$. The bound $\bar e(r)$ does not depend on $p\in F$. So by Lemma~\ref{l:plane}, for $p\in F$, $r\in\cD_R$ and $4r\le r_0$, all points of $F\cap B(p,r)$ have a distance of at most $Cr(\bar e(4r)+\bar e(2r)+\theta(4r))$ from the plane $L(p,r)$. With the bound for the density we get, for $r\in\cD_R$ with $4r\le r_0$ and $\frac r2\le s\le r\le\frac{\kappa_JR}2$,
+\[
+\beta_\mu(p,s)^2\le C\bigl(\bar e(4r)^2+\bar e(2r)^2+\theta(4r)^2\bigr) .
+\]
+For larger $s$ we use $\beta_\mu(p,s)^2\le s^{-k}\mu(F)$. Therefore $\int_0^1\beta_\mu(p,s)^2\frac{ds}s<\infty$ for every $p\in F$. By Theorem~\ref{t:AT} $F$ is $k$-rectifiable, and so is $E$. \qed
+
+\subsection{Proof of Theorem~\ref{thm:lip}}
+Let $\Lambda<\infty$, take $J,K,\tau^\circ$ from Lemma~\ref{l:prop} and $\tau_J^*,A$ from Proposition~\ref{p:iter} for $m=J$, and let $\tau_\Lambda=\min(\tau^\circ,\tau_J^*,\frac1{100})$. Let $\Omega,f,h,\tau,r_0$ be as in the theorem. We put $n_p=e_d$ for all $p\in\partial\Omega\cap B_{1/4}$ and $\theta(r)=\tau$. Since $B(p,2r_0)\subset B_1$, $\Omega$ is $\tau$-flat in $B(p,2r)$ in the direction $e_d$ for $r\le r_0$. By Lemma~\ref{l:prop} with $R=r_0$, (F$_J$) holds for $(x,r_0)$ for every $x\in\partial\Omega\cap\overline{B_{1/8}}$. For $t\in\cD_{r_0}$ Proposition~\ref{p:iter} gives
+\[
+\cN\bigl(\cZ(h)\cap B(x,\kappa_Jr_0),t\bigr)\le A\Bigl(\frac{r_0}t\Bigr)^{d-2}\exp\Bigl(A\tau^2\bigl(1+\log_2\tfrac{r_0}t\bigr)\Bigr)\le C\Bigl(\frac{r_0}t\Bigr)^{d-2+2A\tau^2}.
+\]
+The set $\partial\Omega\cap\overline{B_{1/8}}$ is covered by finitely many of the balls $B(x,\kappa_Jr_0)$. So the theorem holds with $C_\Lambda=2A$. \qed
+
+\subsection{The estimate \texorpdfstring{\eqref{eq:allC1}}{for all C1 domains}}\label{ss:allC1}
+Let $f\in C^1$, let $\nabla f$ have the modulus of continuity $\omega$, and let $S(h)<\infty$. By Lemma~\ref{l:local} there are $J,K,R$, depending only on $d$, $\omega$, $S(h)$, such that (F$_J$) holds for $(p_0,R)$ and $\theta\le\tau_J^*$, for every $p_0\in\partial\Omega\cap\overline{B_{1/8}}$. By Proposition~\ref{p:iter} and \eqref{eq:thetaC1}
+\[
+\cN\bigl(\cZ(h)\cap B(p_0,\kappa_JR),t\bigr)\le A\Bigl(\frac Rt\Bigr)^{d-2}\exp\Bigl(\frac{4A}{\log2}\int_{4t}^{8R}\omega(s)^2\,\frac{ds}s\Bigr)\qquad(t\in\cD_R).
+\]
+As in the proof of Theorem~\ref{thm:square}(a) a covering of $\partial\Omega\cap\overline{B_{1/8}}$ gives \eqref{eq:allC1}.
+
+\section{Large sets: the construction}\label{s:constr}
+
+In this section we prove Theorem~\ref{thm:large}. Points of $\R^3$ are written $y=(x,z)$ with $x\in\R^2$, $z\in\R$. $B_2(p,r)$ is a disc in $\R^2$, $B^+(p,r)=\{(x,z):z>0,\ |x-p|^2+z^2<r^2\}$ for $p\in\R^2$, and $\Gamma^{(r)}=\{x\in\R^2:\dist(x,\Gamma)<r\}$ for $\Gamma\subset\R^2$. In this section $C\ge1$ and $c>0$ are absolute constants.
+
+\begin{proposition}\label{p:constr}
+There are absolute constants $\lambda>1$, $\sigma_0,\tau_*,c_*\in(0,1)$ and $C_B,C_\mu\ge1$ with the following property. Let $\sigma_k=\sigma_0\lambda^{-k}$, and let $\tau_0,\tau_1,\dots$ be numbers in $[0,\tau_*]$ such that
+\begin{equation}\label{eq:slow}
+\tau_k>0\quad\Longrightarrow\quad\tau_j\le\lambda^{(k-j)/4}\,\tau_k\quad(0\le j<k).
+\end{equation}
+There are $\varphi_k\in C^\infty(\R^2)$, $\varphi_k\ge0$, a function $h$, a compact set $\Gamma_*\subset B_2(0,\frac18)$ and a Borel probability measure $\mu$ on $\Gamma_*$ such that:
+\begin{enumerate}
+\item[(i)] the sets $\{\varphi_k\ne0\}$ are pairwise disjoint, $\varphi_k\le\tau_k\sigma_k$, $|\nabla\varphi_k|\le C_B\tau_k$ and $|\nabla^2\varphi_k|\le C_B\tau_k/\sigma_k$;
+\item[(ii)] with $f=\sum_k\varphi_k$ and $D=\{z>f(x)\}$: $h\in C(\overline D)$ is harmonic in $D$, $h=0$ on $\partial D$, $|h-x_1z|\le C_B\sup_k\tau_k$ in $D$, and $f=0$ on $\Gamma_*$;
+\item[(iii)] for every $x\in\Gamma_*$ and $r>0$ there is a segment in $D\cap B((x,0),r)$, parallel to $\{z=0\}$, on which $h$ takes positive and negative values;
+\item[(iv)] $\mu(B_2(x,r))\le C_\mu M_k\,r$ for $x\in\R^2$ and $\sigma_{k+1}\le r<\sigma_k$, $k\ge0$, where $M_k=\prod_{j<k}(1+c_*\tau_j^2)^{-1}$.
+\end{enumerate}
+\end{proposition}
+
+The proof is in Sections \ref{ss:tools}--\ref{ss:limit}, and Theorem~\ref{thm:large} is derived from the proposition in Section~\ref{ss:large}. Besides $\lambda$ there is one more large absolute constant, $b\ge40$, which determines the distance between the bumps. We choose first $b$, then $\lambda$ depending on $b$, then $\tau_*$ depending on $\lambda$. \emph{The constants $C$ and $c$ never depend on $b,\lambda,\tau_*$ or $k$.} We put $\sigma_0=\frac1{200\,b}$.
+
+\subsection{Tools}\label{ss:tools}
+
+\begin{lemma}\label{l:max}
+Let $D\subset\{z>0\}$ be open, let $u$ be harmonic in $D$ and bounded above, and let $\limsup_{y\to\zeta}u(y)\le0$ for all $\zeta\in\partial D$. Then $u\le0$.
+\end{lemma}
+\begin{proof}
+Let $q$ be the Poisson integral in $\{z>-1\}$ of the function $(1+|x|)^{1/2}$ on $\{z=-1\}$. It is positive and harmonic in $\{z>-1\}$, and $q(y)\ge c|y|^{1/2}$ for $z\ge0$, because the harmonic measure of $\{|x'|\ge\frac14|y|\}$ at $y$ is at least $c$. For $\eps>0$ the function $u-\eps q$ has nonpositive upper limits at $\partial D$ and tends to $-\infty$ at infinity. So $u\le\eps q$. Let $\eps\to0$.
+\end{proof}
+
+If $F\ge0$ is a smooth function on $\R^2$ and $b_0\ge0$ is a bounded continuous function on the boundary of $D=\{z>F(x)\}$, then there is exactly one bounded $w\in C(\overline D)$ that is harmonic in $D$ and equal to $b_0$ on $\partial D$, and $0\le w\le\sup b_0$. For a disc $E=B_2(q,s)$ let
+\[
+\omega_E(x,z)=\frac1{2\pi}\int_E\frac{z\,dx'}{(|x-x'|^2+z^2)^{3/2}}\qquad(z>0)
+\]
+be its harmonic measure in the half-space. We use three facts.
+\begin{enumerate}
+\item[(a)] If $B_2(x,s')\subset E$ and $0<z\le\frac{s'}2$, then $\omega_E(x,z)\ge1-z(z^2+s'^2)^{-1/2}\ge\frac12$.
+\item[(b)] If $|y-(q,0)|\ge2s$, then $\omega_E(y)\le4s^2z\,|y-(q,0)|^{-3}$.
+\item[(c)] $\sum_i\omega_{E_i}\le1$ for disjoint discs $E_i$.
+\end{enumerate}
+If $u$ is harmonic in $B^+(p,r)$ and continuous with $u=0$ on $\{z=0\}$, its odd extension in $z$ is harmonic in $B((p,0),r)$. Interior estimates for derivatives are applied to this extension.
+
+\subsection{The induction hypothesis}\label{ss:ind}
+We construct functions $f_k$, $h_k$ and curves $\Gamma_k$, $k=0,1,2,\dots$, one after the other, with the property (H$_k$) below. So (H$_j$) for $j<k$ can be used together with (H$_k$).
+Let $\eta_0=0$ and $\eta_{k+1}=C_7\bigl(\frac{\eta_k}\lambda+\tau_k\bigr)$, where $C_7$ is an absolute constant that is found in Section~\ref{ss:step}. If $\lambda\ge4C_7^2$, then
+\begin{equation}\label{eq:eta}
+\eta_k\le C_7\sum_{j<k}\lambda^{-(k-1-j)/2}\,\tau_j\le2C_7\tau_* .
+\end{equation}
+So $\eta_k$ and $\tau_k$ are as small as we like if $\tau_*$ is small. This is used without further mention.
+
+\smallskip
+\noindent\textbf{(H$_k$)} \emph{$f_k\ge0$ is a $C^\infty$ function on $\R^2$ with bounded gradient, $D_k=\{z>f_k(x)\}$, $h_k\in C(\overline{D_k})$ is harmonic in $D_k$ and $h_k=0$ on $\partial D_k$. $\Gamma_k\subset\R^2$ is a closed set, a smooth embedded curve homeomorphic to $\R$, with length measure $\ell_k$, such that:}
+\begin{enumerate}
+\item[(H1)] \emph{$f_k=0$ on $\Gamma_k^{(\lambda\sigma_k/2)}$. So $g_k(x)=\partial_zh_k(x,0)$ is defined and real analytic on this set.}
+\item[(H2)] \emph{$\Gamma_k$ is the zero set of $g_k$ in $\Gamma_k^{(\lambda\sigma_k/2)}$, and $a_k(p)=\nabla g_k(p)\ne0$ for $p\in\Gamma_k$. We put $A_k=|a_k|$ and $\bn_k=a_k/A_k$.}
+\item[(H3)] \emph{$|h_k(y)-(a_k(p)\cdot(x-p))z|\le\eta_kA_k(p)(\lambda\sigma_k)^2$ for $p\in\Gamma_k$ and $y=(x,z)\in B^+(p,\frac12\lambda\sigma_k)$.}
+\item[(H4)] \emph{For $0\le j\le k$ there are homeomorphisms $\pi_{k,j}\colon\Gamma_k\to\Gamma_j$ with $\pi_{k,k}=\mathrm{id}$ and $\pi_{k,j}=\pi_{i,j}\circ\pi_{k,i}$ for $j\le i\le k$, such that for $p\in\Gamma_k$ and Borel sets $E\subset\Gamma_j$}
+\[
+|\pi_{k,j}(p)-p|\le\frac{\sigma_j}{100},\qquad1.1^{j-k}\le\frac{A_k(p)}{A_j(\pi_{k,j}(p))}\le1.1^{k-j},\qquad1.1^{j-k}\ell_j(E)\le\ell_k(\pi_{k,j}^{-1}(E))\le1.1^{k-j}\ell_j(E).
+\]
+\end{enumerate}
+
+\smallskip
+We start with $f_0=0$, $h_0=x_1z$, $\Gamma_0=\{x_1=0\}$, $g_0=x_1$, $A_0\equiv1$. Then (H$_0$) is true.
+
+\emph{Local form.} Let (H$_k$) hold, $p\in\Gamma_k$, $a=a_k(p)$, $A=A_k(p)$ and $\cE(y)=h_k(y)-(a\cdot(x-p))z$. This function is harmonic in $B((p,0),\frac12\lambda\sigma_k)$ and odd in $z$. At $(p,0)$ it vanishes together with its derivatives of order at most $2$, because $\partial_z\cE=g_k(p)=0$, $\partial_z\nabla_x\cE=\nabla g_k(p)-a=0$, and the other ones vanish since $\cE$ is odd in $z$. By (H3) and interior estimates
+\begin{equation}\label{eq:locform}
+|\nabla^i\cE(y)|\le C\eta_kA\,\frac{|y-(p,0)|^{3-i}}{\lambda\sigma_k}\qquad\bigl(|y-(p,0)|\le\tfrac25\lambda\sigma_k,\ i=0,1,2,3\bigr).
+\end{equation}
+So for $|x-p|\le\frac25\lambda\sigma_k$
+\begin{equation}\label{eq:locg}
+|g_k(x)-a\cdot(x-p)|\le C\eta_kA\frac{|x-p|^2}{\lambda\sigma_k},\qquad|\nabla g_k(x)-a|\le C\eta_kA\frac{|x-p|}{\lambda\sigma_k},\qquad|\nabla^2g_k(x)|\le\frac{C\eta_kA}{\lambda\sigma_k}.
+\end{equation}
+This has the following consequences.
+\begin{enumerate}
+\item[(L1)] $\Gamma_k\cap B_2(p,\frac14\lambda\sigma_k)$ is one arc. It is a graph over an interval of the line $p+a^\perp$, with slope at most $C\eta_k$ and curvature at most $C\eta_k/(\lambda\sigma_k)$. The length of the arc between two of its points is at most $1.1$ times their distance, and the length of the whole arc is at most $\lambda\sigma_k$. (By \eqref{eq:locg} $g_k$ is strictly increasing in the direction of $a$ and vanishes on a graph $u$ with $u(0)=u'(0)=0$, and $s^2+u(s)^2$ is increasing in $|s|$.)
+\item[(L2)] If $q\in\Gamma_k$ and $|q-p|\le\frac14\lambda\sigma_k$, then $\frac1{1.1}\le A_k(q)/A_k(p)\le1.1$.
+\item[(L3)] If $\lambda$ is large, the map $(p,s)\mapsto p+s\,\bn_k(p)$ is a diffeomorphism of $\Gamma_k\times(-\sigma_k,\sigma_k)$ onto $\Gamma_k^{(\sigma_k)}$. Indeed, a point $x$ of $\Gamma_k^{(\sigma_k)}$ has a nearest point $p$ on $\Gamma_k$, and $x-p$ is orthogonal to $\Gamma_k$. If $x=p+s\bn_k(p)=q+s'\bn_k(q)$ with $|s|,|s'|<\sigma_k$, then $|p-q|<2\sigma_k$. By (L1) $p$ and $q$ lie on an arc with small slope and with a curvature much smaller than $1/\sigma_k$; so $p=q$. The curvature bound also shows that the differential is invertible.
+\end{enumerate}
+
+\subsection{A sum over points of the curve}
+Let $\gamma_k\colon\R\to\Gamma_k$ be a parametrization by arc length, and
+\[
+p_i=\gamma_k(i\,b\,\sigma_k)\qquad(i\in\Z).
+\]
+This is possible because $\Gamma_k$ has infinite length in both directions by (H4). If $\lambda\ge4b$, then $|p_i-p_j|\ge0.9\,b\sigma_k$ for $i\ne j$ by (L1).
+
+\begin{lemma}\label{l:sum}
+Let $p\in\Gamma_k$. At most one index $i$ satisfies $|p_i-p|<\frac15b\sigma_k$, and
+\[
+\sum_{i:\,|p_i-p|\ge\frac15b\sigma_k}\frac{A_k(p_i)}{A_k(p)}\Bigl(\frac{\sigma_k}{|p_i-p|}\Bigr)^3\le C\Bigl(\frac1{b^3}+\frac1\lambda\Bigr).
+\]
+\end{lemma}
+\begin{proof}
+The first statement is clear. Let $R_j=\frac1{16}\lambda\sigma_j$ and $\lambda\ge16b$.
+
+(1) \emph{Terms with $|p_i-p|<R_k$.} By (L1), (L2) $A_k(p_i)\le1.1A_k(p)$ and $|p_i-p|\ge\frac1{1.1}|ib\sigma_k-s|$, where $p=\gamma_k(s)$. These terms give at most $Cb^{-3}$.
+
+(2) \emph{Terms with $R_{j+1}\le|p_i-p|<R_j$, $0\le j<k$.} The arcs of $\Gamma_k$ of length $b\sigma_k$ with the midpoints $p_i$ do not overlap, and they lie in $B_2(p,2R_j)$. By (H4) $\pi_{k,j}$ maps $\Gamma_k\cap B_2(p,2R_j)$ into $\Gamma_j\cap B_2(\pi_{k,j}(p),\frac14\lambda\sigma_j)$, and the length of this set is at most $\lambda\sigma_j$ by (L1). So the number of these $i$ is at most $1.1^{k-j}\lambda\sigma_j/(b\sigma_k)$. By (H4) and by (L2) for $\Gamma_j$, $A_k(p_i)\le1.1^{2(k-j)+1}A_k(p)$. Finally $\sigma_k/R_{j+1}=16\sigma_k/\sigma_j$. So these terms give at most
+\[
+C\,1.1^{3(k-j)}\,\frac{\lambda\sigma_j}{\sigma_k}\Bigl(\frac{\sigma_k}{\sigma_j}\Bigr)^3=C\lambda\bigl(1.1^3\lambda^{-2}\bigr)^{k-j},
+\]
+and the sum over $j<k$ is at most $C/\lambda$.
+
+(3) \emph{Terms with $2^nR_0\le|p_i-p|<2^{n+1}R_0$, $n\ge0$.} $\Gamma_0$ is a line and $A_0\equiv1$. As in (2) the number of these $i$ is at most $C\,1.1^k\,2^nR_0/\sigma_k$, and $A_k(p_i)\le1.1^{2k}A_k(p)$. The sum over $n$ is at most $C\,1.1^{3k}(\sigma_k/R_0)^2\le C\,1.1^{3k}\lambda^{-2k-2}\le C/\lambda$.
+\end{proof}
+
+\subsection{One step}\label{ss:step}
+Let (H$_k$) hold. If $\tau_k=0$, put $\varphi_k=0$, $f_{k+1}=f_k$, $h_{k+1}=h_k$, $\Gamma_{k+1}=\Gamma_k$, $\psi_k=0$ and $w_k=0$. Now let $\tau_k>0$.
+
+\emph{The bumps.} Fix $B\in C_c^\infty(B_2(0,\frac12))$ with $0\le B\le1$ and $B=1$ on $B_2(0,\frac14)$. With the points $p_i$ of the last subsection let
+\[
+q_i=p_i+2\sigma_k\bn_k(p_i),\qquad\varphi_k(x)=\tau_k\sigma_k\sum_{i\in\Z}B\Bigl(\frac{x-q_i}{\sigma_k}\Bigr),\qquad f_{k+1}=f_k+\varphi_k .
+\]
+By \eqref{eq:locg} $\Gamma_k$ is very close to the line $p_i+a_k(p_i)^\perp$ in $B_2(p_i,10\sigma_k)$. So the discs $B_2(q_i,\frac35\sigma_k)$ are disjoint, they lie in $\Gamma_k^{(2.7\sigma_k)}$, where $f_k=0$, they have distance at least $1.3\sigma_k$ from $\Gamma_k$, and $|p-q_i|\ge1.95\sigma_k$ for all $p\in\Gamma_k$. We call the part of the graph of $f_{k+1}$ over the disc $\{|x-q_i|\le\frac12\sigma_k\}$ the $i$-th bump. For $|x-q_i|\le\frac35\sigma_k$ and $0<z\le\frac1{10}\sigma_k$
+\begin{equation}\label{eq:onbump}
+A_k(p_i)\sigma_kz\le h_k(x,z)\le3A_k(p_i)\sigma_kz ,
+\end{equation}
+because $a_k(p_i)\cdot(x-p_i)\in A_k(p_i)[1.4\sigma_k,2.6\sigma_k]$ and $|\cE(x,z)|\le z\sup|\partial_z\cE|\le C\eta_kA_k(p_i)\sigma_kz/\lambda$ by \eqref{eq:locform}.
+
+\emph{The new function.} $D_{k+1}=\{z>f_{k+1}\}\subset D_k$. Let $w_k$ be the bounded harmonic function in $D_{k+1}$ with the boundary values $h_k$, and let $h_{k+1}=h_k-w_k$. The boundary values are zero outside the bumps. On the $i$-th bump they are positive and at most $3A_k(p_i)\tau_k\sigma_k^2$, and $A_k\le1.1^k$ by (H4). So
+\begin{equation}\label{eq:wglob}
+0\le w_k\le3\cdot1.1^k\,\tau_k\sigma_k^2\quad\text{in }D_{k+1}.
+\end{equation}
+The function $h_{k+1}\in C(\overline{D_{k+1}})$ is harmonic in $D_{k+1}$ and zero on $\partial D_{k+1}$.
+
+\emph{Estimate near the curve.} Let $\omega_i$ be the harmonic measure of the disc $B_2(q_i,\frac35\sigma_k)$ in the half-space. By (a), $\omega_i\ge\frac12$ on the $i$-th bump. By (c) the sum in the next line is bounded. By Lemma~\ref{l:max}
+\[
+w_k\le6\,\tau_k\sigma_k^2\sum_iA_k(p_i)\,\omega_i\qquad\text{in }D_{k+1}.
+\]
+Let $p\in\Gamma_k$, $A=A_k(p)$, $y=(x,z)$, $z>0$, $|y-(p,0)|\le0.7\sigma_k$. Then $|y-(q_i,0)|\ge1.25\sigma_k$ for all $i$, so $\omega_i(y)\le C\sigma_k^2z|y-(q_i,0)|^{-3}$ by (b). If $|p_i-p|\ge\frac15b\sigma_k$, then $|y-(q_i,0)|\ge\frac12|p_i-p|$, since $b\ge40$. If there is an index with $|p_i-p|<\frac15b\sigma_k$, then $A_k(p_i)\le1.1A$ by (L2), and $\omega_i(y)\le Cz/\sigma_k$. By Lemma~\ref{l:sum}
+\begin{equation}\label{eq:wloc}
+0\le w_k(y)\le C\tau_kA\sigma_kz ,
+\end{equation}
+\begin{equation}\label{eq:wmid}
+0\le w_k(y)\le C\bigl(b^{-3}+\lambda^{-1}\bigr)\tau_kA\sigma_kz\qquad\text{if }|p_i-p|\ge\tfrac15b\sigma_k\text{ for all }i .
+\end{equation}
+Near $(p,0)$, in the ball of radius $1.3\sigma_k$, $D_{k+1}$ is the half-space. So $w_k$ has an odd harmonic extension to $B((p,0),0.7\sigma_k)$, and in $B((p,0),0.6\sigma_k)$
+\begin{equation}\label{eq:wder}
+|w_k|\le C\tau_kA\sigma_k^2,\qquad|\nabla w_k|\le C\tau_kA\sigma_k,\qquad|\nabla^2w_k|\le C\tau_kA .
+\end{equation}
+
+\emph{The new curve.} On $\Gamma_k^{(0.6\sigma_k)}$ we have $f_{k+1}=0$ and $g_{k+1}(x):=\partial_zh_{k+1}(x,0)=g_k(x)-\partial_zw_k(x,0)$. Fix $p\in\Gamma_k$, $\bn=\bn_k(p)$ and $A=A_k(p)$, and let $G(s)=g_{k+1}(p+s\bn)$ for $|s|<0.6\sigma_k$. By \eqref{eq:locg} and \eqref{eq:wder} $G'\ge\frac12A$, and by \eqref{eq:wloc} $-C\tau_kA\sigma_k\le G(0)\le0$. So $G$ has exactly one zero $s=\psi_k(p)$, and
+\begin{equation}\label{eq:psi}
+0\le\psi_k(p)\le C\tau_k\sigma_k .
+\end{equation}
+By (L3)
+\begin{equation}\label{eq:newcurve}
+\Gamma_{k+1}:=\{p+\psi_k(p)\bn_k(p):p\in\Gamma_k\}=\{x\in\Gamma_k^{(0.6\sigma_k)}:g_{k+1}(x)=0\}.
+\end{equation}
+Since $\nabla g_{k+1}\ne0$ on this set, $\Gamma_{k+1}$ is a smooth curve. It is closed and homeomorphic to $\Gamma_k$. Let $\pi_{k+1,k}(p+\psi_k(p)\bn_k(p))=p$ and $\pi_{k+1,j}=\pi_{k,j}\circ\pi_{k+1,k}$.
+
+Let $s$ be the arc length on $\Gamma_k$, $\bt=\gamma_k'$ and $\bn'=-\kappa\bt$. By (L1) and \eqref{eq:psi}
+\begin{equation}\label{eq:curv}
+|\kappa\psi_k|\le C\eta_k\tau_k/\lambda .
+\end{equation}
+Differentiating $g_{k+1}(\gamma_k+\psi_k\bn)=0$ we get $\psi_k'=-(1-\kappa\psi_k)\frac{\bt\cdot\nabla g_{k+1}}{\bn\cdot\nabla g_{k+1}}$ at the point $\gamma_k+\psi_k\bn$. Here $\bn\cdot\nabla g_{k+1}\ge\frac12A$. Moreover $\bt\cdot\nabla g_k=0$ on $\Gamma_k$, so $|\bt\cdot\nabla g_k|\le\psi_k\sup|\nabla^2g_k|\le C\eta_k\tau_kA/\lambda$ at $\gamma_k+\psi_k\bn$, and $|\nabla_x\partial_zw_k|\le C\tau_kA$. Hence
+\begin{equation}\label{eq:slope}
+|\psi_k'|\le C\tau_k .
+\end{equation}
+
+\emph{Proof of} (H$_{k+1}$). Note that $\frac12\lambda\sigma_{k+1}=\frac12\sigma_k$. By \eqref{eq:psi} $\Gamma_{k+1}^{(\sigma_k/2)}\subset\Gamma_k^{(0.6\sigma_k)}$. So (H1) and (H2) follow from \eqref{eq:newcurve}.
+
+(H3): let $p'=p+\psi_k(p)\bn_k(p)$, $a=a_k(p)$, $A=|a|$. In $B((p,0),0.6\sigma_k)\supset B((p',0),\frac12\sigma_k)$ we have $h_{k+1}-(a\cdot(x-p))z=\cE-w_k$, and by \eqref{eq:locform}, \eqref{eq:wder}
+\[
+|\cE-w_k|\le C\Bigl(\frac{\eta_k}\lambda+\tau_k\Bigr)A\sigma_k^2,\qquad|\nabla^2(\cE-w_k)|\le C\Bigl(\frac{\eta_k}\lambda+\tau_k\Bigr)A .
+\]
+So $|a_{k+1}(p')-a|=|\nabla_x\partial_z(\cE-w_k)(p',0)|\le C(\frac{\eta_k}\lambda+\tau_k)A$; in particular $\frac1{1.1}\le A_{k+1}(p')/A\le1.1$. Since $|a\cdot(p'-p)|=A\psi_k(p)\le C\tau_kA\sigma_k$, we get in $B^+(p',\frac12\sigma_k)$
+\[
+\bigl|h_{k+1}-(a_{k+1}(p')\cdot(x-p'))z\bigr|\le|\cE-w_k|+\bigl|a\cdot(x-p)-a_{k+1}(p')\cdot(x-p')\bigr|z\le C_7\Bigl(\frac{\eta_k}\lambda+\tau_k\Bigr)A_{k+1}(p')\sigma_k^2
+\]
+with an absolute constant $C_7$. As $\sigma_k=\lambda\sigma_{k+1}$, this is (H3) for $k+1$.
+
+(H4): by \eqref{eq:psi} $|\pi_{k+1,j}(p')-p'|\le\sum_{i=j}^kC\tau_i\sigma_i\le2C\tau_*\sigma_j\le\frac{\sigma_j}{100}$. The ratio of $A_{k+1}$ and $A_k$ was just estimated. The derivative of $\gamma_k+\psi_k\bn$ is $(1-\kappa\psi_k)\bt+\psi_k'\bn$, so for Borel sets $E\subset\Gamma_k$
+\begin{equation}\label{eq:length}
+\ell_{k+1}(\pi_{k+1,k}^{-1}(E))=\int_E\sqrt{(1-\kappa\psi_k)^2+(\psi_k')^2}\;d\ell_k ,
+\end{equation}
+which lies between $\frac1{1.1}\ell_k(E)$ and $1.1\,\ell_k(E)$ by \eqref{eq:curv} and \eqref{eq:slope}. Together with (H4) for $k$ this gives (H4) for $k+1$. For $\tau_k=0$ the same arguments apply with $w_k=0$ and $\psi_k=0$.
+
+So (H$_k$) holds for all $k\ge0$ if $b\ge40$, if $\lambda$ is large, depending on $b$, and if $\tau_*$ is small, depending on $\lambda$.
+
+\subsection{The gain of length}
+
+\begin{lemma}\label{l:gain}
+There are absolute constants $b\ge40$ and $c_*>0$ such that the following holds if $\lambda$ is large, depending on $b$, and $\tau_*$ is small, depending on $\lambda$. If $\tau_k>0$ and $I\subset\Gamma_k$ is an arc with $\ell_k(I)\ge3b\sigma_k$, then $\ell_{k+1}(\pi_{k+1,k}^{-1}(I))\ge(1+c_*\tau_k^2)\,\ell_k(I)$.
+\end{lemma}
+\begin{proof}
+We write $\sigma=\sigma_k$, $\tau=\tau_k$, $\psi=\psi_k$, $w=w_k$.
+
+\emph{Step 1: $\psi(p_i)\ge c_1\tau\sigma$ for all $i$, with an absolute constant $c_1>0$.} Let $A=A_k(p_i)$ and let $v$ be the harmonic function in the half ball $B^+(p_i,5\sigma)$ with the boundary values $1$ on the disc $B_2(q_i,\frac\sigma8)\times\{0\}$ and $0$ on the rest of the boundary. By scaling and rotation $v$ is one fixed function. So $\partial_zv(p_i,0)=\frac{c_2}\sigma$ with an absolute constant $c_2>0$, by Hopf's lemma. Moreover $0\le v\le1$, and $v$ is at most the harmonic measure of this disc in the half-space; so $v(x,z)\le\frac{4z}\sigma$ for $|x-q_i|\ge\frac\sigma4$, by (b). The other bumps of this step have distance larger than $5\sigma$ from $p_i$, and $f_k=0$ on $B_2(p_i,5\sigma)$. We claim that
+\begin{equation}\label{eq:lower}
+w\ge A\tau\sigma^2\,v\qquad\text{in }D_{k+1}\cap B((p_i,0),5\sigma).
+\end{equation}
+It is enough to check this on the boundary. On the sphere and on the flat part of $\partial D_{k+1}$ we have $v=0\le w$. On the bump $w=h_k(x,\varphi_k(x))\ge A\sigma\varphi_k(x)$ by \eqref{eq:onbump}. If $|x-q_i|\le\frac\sigma4$, then $\varphi_k(x)=\tau\sigma$ and $w\ge A\tau\sigma^2\ge A\tau\sigma^2v$. If $\frac\sigma4\le|x-q_i|\le\frac\sigma2$, then $A\tau\sigma^2v\le4A\tau\sigma\varphi_k(x)\le A\sigma\varphi_k(x)\le w$. This proves \eqref{eq:lower}, and so $\partial_zw(p_i,0)\ge c_2A\tau\sigma$. By \eqref{eq:wder}, \eqref{eq:psi} $\partial_zw(p_i+\psi\bn,0)\ge c_2A\tau\sigma-C\tau^2A\sigma\ge\frac12c_2A\tau\sigma$. At this point $g_k=\partial_zw$, and $g_k(p_i+\psi\bn)\le1.1A\psi$ by \eqref{eq:locg}. So $\psi(p_i)\ge\frac{c_2}{2.2}\tau\sigma$.
+
+\emph{Step 2: $\psi(m_i)\le\frac12c_1\tau\sigma$ for $m_i=\gamma_k((i+\frac12)b\sigma)$.} By (L1) $|m_i-p_j|\ge\frac15b\sigma$ for all $j$. By \eqref{eq:wmid} for $p=m_i$, $\partial_zw(x,0)\le C(b^{-3}+\lambda^{-1})\tau A_k(m_i)\sigma$ for $|x-m_i|\le0.6\sigma$. At $x=m_i+\psi\bn$ the left side is $g_k(x)\ge\frac12A_k(m_i)\psi$. So $\psi(m_i)\le C(b^{-3}+\lambda^{-1})\tau\sigma$. We choose first $b$ and then $\lambda$ so large that this is at most $\frac12c_1\tau\sigma$. From now on $b$ is fixed.
+
+\emph{Step 3.} Let $\ell=\ell_k(I)\ge3b\sigma$. The arc $I$ contains at least $\frac\ell{b\sigma}-\frac32\ge\frac\ell{2b\sigma}$ of the arcs between $p_i$ and $m_i$. On each of them $\int(\psi')^2\ge(\frac12c_1\tau\sigma)^2/(\frac12b\sigma)$ by Steps 1 and 2 and the Cauchy--Schwarz inequality. So $\int_I(\psi')^2\ge\frac{c_1^2}{4b^2}\tau^2\ell$. For $u>0$ and $u+\sqrt{u^2+v^2}\le3$ we have $\sqrt{u^2+v^2}\ge u+\frac13v^2$. By \eqref{eq:length} and \eqref{eq:curv}
+\[
+\ell_{k+1}(\pi_{k+1,k}^{-1}(I))\ge\ell-\frac{C\eta_k\tau_k}\lambda\,\ell+\frac{c_1^2}{12b^2}\,\tau_k^2\,\ell .
+\]
+By \eqref{eq:eta} and \eqref{eq:slow}, since $\tau_k>0$,
+\[
+\eta_k\le C_7\sum_{i\ge1}\lambda^{-(i-1)/2}\lambda^{i/4}\,\tau_k=C_7\lambda^{1/2}\sum_{i\ge1}\lambda^{-i/4}\,\tau_k\le2C_7\lambda^{1/4}\tau_k .
+\]
+So the second term is at most $C\lambda^{-3/4}\tau_k^2\ell$, which is at most half of the third one if $\lambda$ is large, depending on $b$. Put $c_*=\frac{c_1^2}{24b^2}$.
+\end{proof}
+
+Now $b$ and $\lambda$ are fixed, with $\lambda\ge b^2$; $\tau_*$ is fixed in the next subsection.
+
+\subsection{The limit}\label{ss:limit}
+We prove Proposition~\ref{p:constr}.
+
+(i) $\{\varphi_k\ne0\}$ is contained in $\Gamma_k^{(\lambda\sigma_k/2)}$, where $f_k=\sum_{j<k}\varphi_j=0$. So these sets are pairwise disjoint. The other statements are clear.
+
+(ii) $f=\sum\varphi_k$ is continuous, and $D=\{z>f\}\subset D_k$ for all $k$. On $\overline D$ we have $h_k-h_{k+1}=w_k$. By \eqref{eq:wglob} $h_k\to h$ uniformly on $\overline D$, where $h\in C(\overline D)$ is harmonic in $D$, and $|h-x_1z|\le\sum_kw_k\le C\sup_k\tau_k$. Let $x\in\R^2$. At most one of the numbers $\varphi_j(x)$ is not zero. So $f(x)=f_j(x)$ for all large $j$, and $h(x,f(x))=\lim h_j(x,f_j(x))=0$.
+
+\emph{The limit curve.} Let $P_k=\pi_{k,0}^{-1}\colon\Gamma_0\to\Gamma_k$. By \eqref{eq:psi} $|P_{k+1}-P_k|\le C\tau_*\sigma_k$. So $P_k$ converges uniformly to a continuous map $P$, and $|P-P_k|\le\frac{\sigma_k}{100}$. Let
+\[
+I_*=\{0\}\times[0,3b\sigma_0)\subset\Gamma_0,\qquad\Gamma_*=P(\overline{I_*}).
+\]
+Since $3b\sigma_0=\frac3{200}$, $\Gamma_*$ is a compact subset of $B_2(0,\frac18)$. If $x\in\Gamma_*$, then $\dist(x,\Gamma_k)\le\frac{\sigma_k}{100}$ for all $k$; so $\varphi_k(x)=0$ for all $k$ and $f(x)=0$.
+
+(iii) Let $x=P(\zeta)\in\Gamma_*$, $k\ge0$, $p=P_k(\zeta)$, $\bn=\bn_k(p)$, $A=A_k(p)$ and $y^\pm=(p\pm0.3\sigma_k\bn,\,0.3\sigma_k)$. \emph{The segment between $y^-$ and $y^+$ lies in $D\cap B((x,0),\sigma_k)$}, because $f_k$ and $\varphi_k$ vanish below it and $\varphi_j\le\tau_j\sigma_j<0.3\sigma_k$ for $j>k$. \emph{$h(y^-)<0$:} by \eqref{eq:locform} $h(y^-)\le h_k(y^-)\le-0.09A\sigma_k^2+C\eta_kA\sigma_k^2/\lambda<0$. \emph{$h(y^+)>0$:} we have $h_k(y^+)\ge0.09A\sigma_k^2-C\eta_kA\sigma_k^2/\lambda$ and $h=h_k-\sum_{j\ge k}w_j$. So it is enough to show that
+\begin{equation}\label{eq:later}
+\sum_{j\ge k}w_j(y^+)\le C\tau_*A\sigma_k^2 ,
+\end{equation}
+and to choose $\tau_*$ small. Let $p_i$ be the points for $\Gamma_k$, $i\in\Z$, let $\tilde\omega_i$ be the harmonic measure of $B_2(p_i,2b\sigma_k)$ in the half-space, and let $W=\sum_iA_k(p_i)\tilde\omega_i$. This function is bounded and harmonic in the half-space, since every point of $\R^2$ lies in at most $C$ of these discs. \emph{For $j\ge k$ we have $w_j\le7\cdot1.1^{j-k}\tau_j\sigma_j^2\,W$ in $D_{j+1}$.} By Lemma~\ref{l:max} we have to compare the values on a bump of step $j$. This bump belongs to a point $p'\in\Gamma_j$, and $w_j\le3A_j(p')\tau_j\sigma_j^2$ on it. Let $p''=\pi_{j,k}(p')$ and choose $i$ with $|p''-p_i|\le\frac12b\sigma_k$. By (H4) and (L2) $A_j(p')\le1.1^{j-k+1}A_k(p_i)$. For the points $(x',z')$ of the bump $|x'-p_i|\le2.6\sigma_j+\frac{\sigma_k}{100}+\frac12b\sigma_k\le b\sigma_k$ and $z'\le\tau_j\sigma_j\le\frac12b\sigma_k$; so $\tilde\omega_i\ge\frac12$ there by (a). This gives the claim. \emph{Moreover $W(y^+)\le CA$.} At most $C$ indices satisfy $|p_i-p|<5b\sigma_k$, and for them $A_k(p_i)\le1.1A$ and $\tilde\omega_i\le1$. For the other ones $\tilde\omega_i(y^+)\le Cb^2\sigma_k^3|p_i-p|^{-3}$ by (b), and by Lemma~\ref{l:sum} their sum is at most $Cb^2(b^{-3}+\lambda^{-1})A\le CA$, since $\lambda\ge b^2$. Hence $\sum_{j\ge k}w_j(y^+)\le CA\sum_{j\ge k}1.1^{j-k}\tau_j\sigma_j^2\le C\tau_*A\sigma_k^2$. This is \eqref{eq:later}, and it proves (iii).
+
+(iv) Let $\ell^*_k=3b\sigma_k$. We define partitions $\cI_k$ of the arcs $P_k(I_*)$ into half-open arcs with lengths in $[\ell^*_k,2\ell^*_k]$. Let $\cI_0=\{I_*\}$. If $I\in\cI_k$, then $I'=\pi_{k+1,k}^{-1}(I)$ is an arc of $\Gamma_{k+1}$ with $\ell_{k+1}(I')\ge\ell_k(I)\ge\ell^*_k\ge\ell^*_{k+1}$ by Lemma~\ref{l:gain} (if $\tau_k=0$, then $I'=I$). We divide it into arcs with lengths in $[\ell^*_{k+1},2\ell^*_{k+1}]$. All these arcs form $\cI_{k+1}$. We define masses by $\mathsf m(I_*)=1$ and $\mathsf m(I'')=\mathsf m(I)\,\ell_{k+1}(I'')/\ell_{k+1}(I')$ for the parts $I''$ of $I'$. By Lemma~\ref{l:gain} and induction
+\begin{equation}\label{eq:mass}
+\mathsf m(I)\le\frac{M_k}{3b\sigma_0}\,\ell_k(I)\qquad(I\in\cI_k).
+\end{equation}
+Let $\mu_n$ be the probability measure on $P_n(I_*)$ which has on every $I\in\cI_n$ the constant density $\mathsf m(I)/\ell_n(I)$ with respect to $\ell_n$. For $k\le n$ and $I\in\cI_k$ we have $\mu_n(\pi_{n,k}^{-1}(I))=\mathsf m(I)$. Let $\mu$ be a weak limit of a subsequence of $(\mu_n)$. This is a probability measure on $\Gamma_*$, since $P_n\to P$ uniformly.
+
+Let $x\in\R^2$, $\sigma_{k+1}\le r<\sigma_k$ and $n\ge k$. If $I\in\cI_k$ and $\pi_{n,k}^{-1}(I)$ meets $B_2(x,r)$, then $I$ meets $B_2(x,1.1\sigma_k)$ by (H4). Suppose that there are such $I$, and fix $p\in\Gamma_k\cap B_2(x,1.1\sigma_k)$. The lengths of these $I$ are at most $6b\sigma_k$, so they are contained in $B_2(p,7b\sigma_k)$. By (L1), since $\lambda\ge b^2\ge28b$, the sum of their lengths is at most $20b\sigma_k$. By \eqref{eq:mass}
+\[
+\mu_n(B_2(x,r))\le\frac{M_k}{3b\sigma_0}\,20b\sigma_k\le\frac{20\lambda}{3\sigma_0}\,M_k\,r .
+\]
+For $n\to\infty$ we obtain (iv) for open discs. This completes the proof of Proposition~\ref{p:constr}. \qed
+
+\subsection{Proof of Theorem~\ref{thm:large}}\label{ss:large}
+Let $d\ge3$, and let $\varphi_k,f,h,\Gamma_*,\mu$ be as in Proposition~\ref{p:constr}. Put $f_*(y')=f(y_1,y_2)$ and $h_*(y)=h(y_1,y_2,y_d)$. The function $h_*$ is harmonic in $\Omega_*=\{y_d>f_*(y')\}$, continuous up to the boundary and zero there. Let $E=\{(x,y'',0):x\in\Gamma_*,\ y''\in\R^{d-3},\ |y''|<1\}$ and let $\nu$ be the image on $E$ of the product of $\mu$ and the Lebesgue measure on $\{|y''|<1\}$ (for $d=3$ let $E=\Gamma_*\times\{0\}$ and $\nu=\mu$). By (iii) $h_*$ has zeros in $\Omega_*\cap B(p,r)$ for all $p\in E$ and $r>0$. By (iv)
+\begin{equation}\label{eq:nu}
+\nu(B(y,r))\le C(d)\,M_k\,r^{d-2}\qquad(y\in\R^d,\ \sigma_{k+1}\le r<\sigma_k).
+\end{equation}
+Let $x_0\in\Gamma_*$ be a point of the support of $\mu$ and $p_0=(x_0,0,0)$. We put $\Omega=\Omega_*-p_0$, $f(y')=f_*(y'+p_0')$ and $h(y)=h_*(y+p_0)$, where from now on $f$ and $h$ denote the new functions. Then $f(0)=0$, $\cZ(h)\cap B_{1/8}\supset(E-p_0)\cap B_{1/8}$, and the measure $\nu_0(\cdot)=\nu((\cdot\cap B_{1/8})+p_0)$ is positive and satisfies \eqref{eq:nu}.
+
+\emph{The doubling index.} By (ii) $|h-(y_1+(x_0)_1)y_d|\le C\tau_*$ in $\Omega$, and by (i) $0\le f\le\tau_*$ and $\Lip f\le C_B\tau_*$. So for $q\in\partial\Omega\cap B_{1/4}$ and $\frac1{16}\le R\le\frac18$ we have $H_h(q,R)\ge c(d)$ and $H_h(q,2R)\le C(d)$, if $\tau_*$ is small, and hence $N_h(q,R)\le\Lambda_0(d)$. Let $\tau_*$ be so small that $C_B\tau_*$ is at most the number $\tau^\circ$ of Lemma~\ref{l:prop} for $\Lambda=\Lambda_0(d)$. This lemma, with $n_q=e_d$, bounds $N_h(q,2^{-i}R)$ for all $i\ge0$ by a constant $C(d)$. Hence $S(h)\le C(d)$. (So $\tau_*$ depends on $d$ now. Proposition~\ref{p:constr} remains true if $\tau_*$ is decreased.)
+
+(a) Let $\bar\tau=\tau_*$ and $0<\tau\le\bar\tau$. We use $\tau_k=\tau/C_B$ for all $k$. Condition \eqref{eq:slow} is satisfied. Since the sets $\{\varphi_k\ne0\}$ are disjoint and $|\nabla\varphi_k|\le\tau$, we have $\Lip f\le\tau$. Now $M_k=(1+c_*\tau^2/C_B^2)^{-k}$. Choose $c>0$ with $\lambda^{c\tau^2}\le1+c_*\tau^2/C_B^2$ for $0<\tau\le1$. Then $M_k\le\lambda^{-ck\tau^2}\le C\sigma_{k+1}^{c\tau^2}\le C\,r^{c\tau^2}$ for $\sigma_{k+1}\le r<\sigma_k$, and \eqref{eq:nu} gives $\nu_0(B(y,r))\le C(d)r^{d-2+c\tau^2}$ for $r<\sigma_0$. By the mass distribution principle the Hausdorff dimension of $\cZ(h)\cap B_{1/8}$ is at least $d-2+c\tau^2$.
+
+(b) Let $\omega$ and $\tau>0$ be given. For $k\ge0$ let
+\[
+\alpha_k=c_3\min\{\omega(\sigma_k),\tau,1\},\qquad G=\{k\ge0:\ \alpha_j\le\lambda^{(k-j)/4}\alpha_k\text{ for }0\le j<k\},
+\]
+where $c_3=\min(\tau_*,\frac1{4C_B})$, and let $\tau_k=\alpha_k$ for $k\in G$ and $\tau_k=0$ for $k\notin G$. Then $\tau_k\le\tau_*$, and \eqref{eq:slow} holds because $\tau_j\le\alpha_j$.
+
+\emph{We have $\sum\tau_k^2=\infty$.} The sequence $(\alpha_k)$ is nonincreasing. Since $\int_{\sigma_{k+1}}^{\sigma_k}\omega^2\frac{dr}r\le\omega(\sigma_k)^2\log\lambda$ and $\omega(r)\to0$, \eqref{eq:notsq} gives $\sum\alpha_k^2=\infty$. Let $k\notin G$ and let $k_0$ be the largest element of $G$ below $k$ (note that $0\in G$). With $\mathsf a_k=\max_{j\le k}\lambda^{-(k-j)/4}\alpha_j=\max(\alpha_k,\lambda^{-1/4}\mathsf a_{k-1})$ we have $G=\{k:\mathsf a_k=\alpha_k\}$, and so $\alpha_k\le\mathsf a_k=\lambda^{-(k-k_0)/4}\mathsf a_{k_0}=\lambda^{-(k-k_0)/4}\alpha_{k_0}$. Therefore, for every $n$,
+\begin{equation}\label{eq:G}
+\sum_{k<n,\,k\notin G}\alpha_k^2\le\sum_{k_0\in G,\,k_0<n}\alpha_{k_0}^2\sum_{i\ge1}\lambda^{-i/2}\le\sum_{k<n,\,k\in G}\alpha_k^2 ,
+\end{equation}
+and $\sum_{k\in G}\alpha_k^2=\infty$.
+
+\emph{Regularity.} We have $|\nabla\varphi_k|\le C_B\tau_k\to0$, and the sets $\{\varphi_k\ne0\}$ are disjoint. So $\sum\nabla\varphi_k$ converges uniformly, $f\in C^1$ and $|\nabla f|\le C_Bc_3\tau\le\tau$. At every point at most one of the vectors $\nabla\varphi_k$ is not zero. So for $x\ne x'$ in $\R^2$ and $r=|x-x'|$
+\[
+|\nabla f(x)-\nabla f(x')|\le2\max_kC_B\tau_k\min\Bigl(2,\frac r{\sigma_k}\Bigr)\le4C_Bc_3\max_k\,\omega(\sigma_k)\min\Bigl(1,\frac r{\sigma_k}\Bigr)\le\omega(r).
+\]
+The last inequality is clear for $r\ge\sigma_k$; for $r<\sigma_k$ it holds since $\omega(r)/r$ is nonincreasing. As $f$ depends only on $(y_1,y_2)$ and $\omega$ is nondecreasing, $\nabla f$ has the modulus of continuity $\omega$ in $\R^{d-1}$.
+
+\emph{Size of $\cZ(h)$.} $M_k$ is nonincreasing and tends to $0$, because $\sum\tau_k^2=\infty$. Let $F\subset\R^d$ and $\cH^{d-2}(F)<\infty$, and let $k\ge1$. We cover $F$ by balls $B(y_i,r_i)$ with $r_i<\sigma_k$ and $\sum_ir_i^{d-2}\le C(d)(\cH^{d-2}(F)+1)$. By \eqref{eq:nu} the outer measure satisfies $\nu_0^*(F)\le\sum_i\nu_0(B(y_i,r_i))\le C(d)M_k(\cH^{d-2}(F)+1)$. For $k\to\infty$ we get $\nu_0^*(F)=0$. If $\cZ(h)\cap B_{1/8}$ were a countable union of sets of finite $\cH^{d-2}$ measure, then $\nu_0$ would be zero. This is a contradiction. \qed
+
+\section{Sharpness}\label{s:sharp}
+
+\begin{proof}[Proof of Corollary~\ref{cor:equiv}]
+(i) implies (ii) and (iii) by Theorem~\ref{thm:square}(a). A $(d-2)$-rectifiable set has $\sigma$-finite $\cH^{d-2}$ measure; so (ii) and (iii) both imply (iv). If (i) is false, then the domain and the function $h$ of Theorem~\ref{thm:large}(b), for any $\tau$, show that (iv) is false. The last statement follows from Theorem~\ref{thm:large}(a): there $S(h)\le C(d)$, so the hypothesis of Theorem~\ref{thm:lip} is satisfied with $\Lambda=C(d)$, for all $\tau\le\min(\bar\tau,\tau_\Lambda)$.
+\end{proof}
+
+\begin{remark}\label{rem:sharpall}
+The estimate \eqref{eq:allC1} is sharp in the following sense. Let $\omega$ be as in Theorem~\ref{thm:large}(b). For the functions $f,h$ constructed there and $0<t<\frac18$
+\[
+\cN\bigl(\cZ(h)\cap B_{1/8},t\bigr)\ge c_0\,t^{-(d-2)}\exp\Bigl(c_0\int_t^1\omega(r)^2\,\frac{dr}r\Bigr),
+\]
+where $c_0>0$ does not depend on $t$. For $\sigma_0\le t<\frac18$ this is clear if $c_0$ is small, because the left side is at least $1$. Let $\sigma_{n+1}\le t<\sigma_n$. By \eqref{eq:nu} $\cN(\cZ(h)\cap B_{1/8},t)\ge c\,t^{-(d-2)}M_n^{-1}$, where $c$ depends on $d$ and on the total mass of $\nu_0$, and $M_n^{-1}\ge\exp(c\sum_{k<n}\tau_k^2)$. By \eqref{eq:G} $\sum_{k<n}\tau_k^2\ge\frac12\sum_{k<n}\alpha_k^2$, and this is at least $c_0\int_t^1\omega(r)^2\frac{dr}r-\frac1{c_0}$, because $\alpha_k=c_3\omega(\sigma_k)$ for all large $k$.
+\end{remark}
+
+\begin{remark}
+In the examples of Theorem~\ref{thm:large} the doubling index is bounded by $C(d)$. So the large size of $\cZ(h)$ has nothing to do with an unbounded index. In the examples of \cite{C1} the index is unbounded at the points of a piece of a $(d-3)$-dimensional plane (at one point if $d=3$).
+\end{remark}
+
+\begin{remark}
+The results do not extend to the set of the boundary points at which $\nabla h$ vanishes. For positive $h$ this set can have infinite $\cH^{d-2}$ measure for every modulus of continuity that is not Dini \cite{KZ2}, for example for $\omega(r)=1/\log(1/r)$, which satisfies \eqref{eq:sq}.
+\end{remark}
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem{AE} V.~Adolfsson and L.~Escauriaza, \emph{$C^{1,\alpha}$ domains and unique continuation at the boundary}, Comm.\ Pure Appl.\ Math.\ \textbf{50} (1997), no.~10, 935--969.
+
+\bibitem{ABL} J.~M.~Anderson, J.~Becker and F.~D.~Lesley, \emph{On the boundary correspondence of asymptotically conformal automorphisms}, J.\ London Math.\ Soc.\ (2) \textbf{38} (1988), no.~3, 453--462.
+
+\bibitem{AT} J.~Azzam and X.~Tolsa, \emph{Characterization of $n$-rectifiability in terms of Jones' square function: Part~II}, Geom.\ Funct.\ Anal.\ \textbf{25} (2015), no.~5, 1371--1412.
+
+\bibitem{BGRT} M.~Badger, J.~T.~Gill, S.~Rohde and T.~Toro, \emph{Quasisymmetry and rectifiability of quasispheres}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{366} (2014), no.~3, 1413--1431.
+
+\bibitem{BP} J.~Becker and Ch.~Pommerenke, \emph{On the Hausdorff dimension of quasicircles}, Ann.\ Acad.\ Sci.\ Fenn.\ Ser.\ A I Math.\ \textbf{12} (1987), 329--333.
+
+\bibitem{BJ} C.~J.~Bishop and P.~W.~Jones, \emph{Wiggly sets and limit sets}, Ark.\ Mat.\ \textbf{35} (1997), no.~2, 201--224.
+
+\bibitem{Cai} Y.~Cai, \emph{Unique continuation at the boundary for divergence form elliptic equations on quasiconvex domains}, J.\ Math.\ Phys.\ \textbf{66} (2025), no.~2, Paper No.~021502.
+
+\bibitem{ENV} N.~Edelen, A.~Naber and D.~Valtorta, \emph{Quantitative Reifenberg theorem for measures}, Math.\ Z.\ \textbf{310} (2025), no.~3, Paper No.~45; arXiv:1612.08052. (The number of the theorem is that of the arXiv version~3.)
+
+\bibitem{FJK} E.~B.~Fabes, D.~S.~Jerison and C.~E.~Kenig, \emph{Necessary and sufficient conditions for absolute continuity of elliptic-harmonic measure}, Ann.\ of Math.\ (2) \textbf{119} (1984), no.~1, 121--141.
+
+\bibitem{Ga} J.~M.~Gallegos, \emph{Size of the zero set of solutions of elliptic PDEs near the boundary of Lipschitz domains with small Lipschitz constant}, Calc.\ Var.\ Partial Differential Equations \textbf{62} (2023), no.~4, Paper No.~113.
+
+\bibitem{C1} Curated by Paata Ivanisvili, \emph{The doubling index at the boundary of $C^1$ domains}, companion paper, 2026.
+
+\bibitem{C2} Curated by Paata Ivanisvili, \emph{The boundary doubling index at conical points of Lipschitz domains}, companion paper, 2026.
+
+\bibitem{JW} W.~Jiang and J.~Wang, \emph{Geometric sets of elliptic equations with Dini coefficients}, unrefereed preprint, arXiv:2609.17224 (2026).
+
+\bibitem{KZ1} C.~Kenig and Z.~Zhao, \emph{Boundary unique continuation on $C^1$-Dini domains and the size of the singular set}, Arch.\ Ration.\ Mech.\ Anal.\ \textbf{245} (2022), no.~1, 1--88; correction, 373--374.
+
+\bibitem{KZ2} C.~Kenig and Z.~Zhao, \emph{Examples of non-Dini domains with large singular sets}, Adv.\ Nonlinear Stud.\ \textbf{23} (2023), no.~1, Paper No.~20220058.
+
+\bibitem{KZ3} C.~Kenig and Z.~Zhao, \emph{A note on the critical set of harmonic functions near the boundary}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{378} (2025), no.~5, 3721--3754.
+
+\bibitem{KN} I.~Kukavica and K.~Nystr\"om, \emph{Unique continuation on the boundary for Dini domains}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{126} (1998), no.~2, 441--446.
+
+\bibitem{Lin} F.-H.~Lin, \emph{Nodal sets of solutions of elliptic and parabolic equations}, Comm.\ Pure Appl.\ Math.\ \textbf{44} (1991), no.~3, 287--308.
+
+\bibitem{MV} P.~Mattila and M.~Vuorinen, \emph{Linear approximation property, Minkowski dimension, and quasiconformal spheres}, J.\ London Math.\ Soc.\ (2) \textbf{42} (1990), no.~2, 249--266.
+
+\bibitem{Mc} S.~McCurdy, \emph{Unique continuation on convex domains}, Rev.\ Mat.\ Iberoam.\ \textbf{39} (2023), no.~1, 1--28.
+
+\bibitem{NV} A.~Naber and D.~Valtorta, \emph{Rectifiable-Reifenberg and the regularity of stationary and minimizing harmonic maps}, Ann.\ of Math.\ (2) \textbf{185} (2017), no.~1, 131--227.
+
+\bibitem{To} X.~Tolsa, \emph{Unique continuation at the boundary for harmonic functions in $C^1$ domains and Lipschitz domains with small constant}, Comm.\ Pure Appl.\ Math.\ \textbf{76} (2023), no.~2, 305--336.
+
+\bibitem{Tor} T.~Toro, \emph{Geometric conditions and existence of bi-Lipschitz parameterizations}, Duke Math.\ J.\ \textbf{77} (1995), no.~1, 193--227.
+
+\end{thebibliography}
+
+\end{document}

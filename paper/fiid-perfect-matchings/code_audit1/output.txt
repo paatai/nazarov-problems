@@ -1,0 +1,24 @@
+Theorem A(b): objectives tested 900  largest |LP - brute force| = 0.0e+00  cases where the odd inequalities are needed: 75
+kagome  |V|= 768 d=4 k=1 delta=0.4 R=16 unmatched= 2 | (i) error 1e-16 | z in [0.0719,0.7047] | (ii) min over odd sets 1.00000 | (iii) 133 far points, max 0.600 <= 1.00
+kagome  |V|= 768 d=4 k=1 delta=0.4 R=16 unmatched= 6 | (i) error 1e-16 | z in [0.0719,0.7047] | (ii) min over odd sets 1.00000 | (iii) 23 far points, max 0.600 <= 1.00
+triang  |V|= 576 d=6 k=1 delta=0.4 R=16 unmatched= 2 | (i) error 2e-16 | z in [0.0406,0.6729] | (ii) min over odd sets 1.00000 | (iii) 0 far points, max nan <= 1.00
+triang  |V|= 576 d=6 k=1 delta=0.4 R=16 unmatched= 6 | (i) error 2e-16 | z in [0.0458,0.6771] | (ii) min over odd sets 1.00000 | (iii) 0 far points, max nan <= 1.00
+kagome  |V|= 588 d=4 k=2 delta=0.4 R=16 unmatched= 2 | (i) error 2e-16 | z in [0.1812,0.8156] | (ii) min over odd sets 1.00000 | (iii) 21 far points, max 0.800 <= 1.80
+kagome  |V|= 588 d=4 k=2 delta=0.4 R=16 unmatched= 6 | (i) error 2e-16 | z in [0.1687,0.8250] | (ii) min over odd sets 1.00000 | (iii) 0 far points, max nan <= 1.80
+triang  |V|= 324 d=6 k=2 delta=0.4 R=12 unmatched= 2 | (i) error 2e-16 | z in [0.0833,0.7639] | (ii) min over odd sets 1.00000 | (iii) 0 far points, max nan <= 1.80
+triang  |V|= 324 d=6 k=3 delta=0.4 R=12 unmatched= 4 | (i) error 4e-16 | z in [0.1667,0.8417] | (ii) min over odd sets 1.00000 | (iii) 0 far points, max nan <= 2.60
+all minima over odd sets are at least 1 (up to rounding of the capacities): True
+R too small (the hypothesis on R is needed):
+kagome  |V|= 300 d=4 k=1 delta=0.2 R= 6 unmatched= 2 | (i) error 1e-16 | z in [-0.0125,0.8500] | (ii) min over odd sets 0.88333 | (iii) 195 far points, max 0.300 <= 0.50
+orders: [('Z2', 2, 1), ('Z4', 4, 2), ('Z2xZ2', 4, 6), ('S3', 6, 6), ('Z6', 6, 2), ('Q8', 8, 24), ('A4', 12, 24)]
+graphs tested: {'nonbip': 305, 'bip, sigma nontrivial on Delta': 193, 'bip, sigma=1 on Delta': 202}  (skipped, clique alternative: 0 )
+  case bip, sigma nontrivial on Delta     R=1: largest level with an imperfect piece: 0
+  case bip, sigma nontrivial on Delta     R=2: largest level with an imperfect piece: 1
+  case bip, sigma nontrivial on Delta     R=3: largest level with an imperfect piece: 7
+  case bip, sigma=1 on Delta              R=1: largest level with an imperfect piece: 3
+  case bip, sigma=1 on Delta              R=3: largest level with an imperfect piece: 10
+  case nonbip                             R=1: largest level with an imperfect piece: 1
+  case nonbip                             R=2: largest level with an imperfect piece: 3
+  case nonbip                             R=3: largest level with an imperfect piece: 7
+all pieces of length 11 ... 14 have perfect matchings: True
+long pieces: largest imperfect length -> number of graphs: {0: 5, 1: 7, 2: 49, 3: 31, 4: 20, 5: 3, 6: 5}

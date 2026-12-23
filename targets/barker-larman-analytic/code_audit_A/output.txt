@@ -1,0 +1,45 @@
+Curated by Paata Ivanisvili
+
+Hostile audit A: output of scheme.py (test 1: the scheme of Sections 4-6, one function phi for both loops) and body.py (test 2: the body and its chords).
+Commands: python3 scheme.py N p delta 3 ; python3 body.py N p delta , for (4,1,0.1), (6,1,0.1), (8,3,0.05).
+
+N=4 p=1 delta=0.1  tan(beta)=1.0000  H0*delta=0.360  offset D=0.0867  (b0*delta*h_pole: 0.220 0.180 0.140)
+step 0: sup|eps|/omega^2 on the E-lines: + 1.17e-03  - 9.02e-04 ; on the real axis: + 2.06e-04  - 2.10e-04
+   matrix G/(-2 pi i): |diag-1| 1.0e-09 ; off-diagonal k=1,2,3: (+,-) [0.799 0.648 0.525]  (-,+) [0.395 0.14  0.048] ; max other 3.7e-02 ; conj part 1.0e-07 ; relative mean of E 1.5e-18 1.0e-18
+step 1: sup|eps|/omega^2 on the E-lines: + 2.20e-05  - 1.45e-05 ; on the real axis: + 4.81e-06  - 4.97e-06
+   matrix G/(-2 pi i): |diag-1| 9.3e-10 ; off-diagonal k=1,2,3: (+,-) [0.756 0.579 0.443]  (-,+) [0.533 0.256 0.121] ; max other 4.9e-02 ; conj part 8.5e-09 ; relative mean of E 5.1e-17 1.0e-16
+step 2: sup|eps|/omega^2 on the E-lines: + 2.69e-09  - 1.61e-09 ; on the real axis: + 9.82e-10  - 9.64e-10
+   matrix G/(-2 pi i): |diag-1| 6.9e-10 ; off-diagonal k=1,2,3: (+,-) [0.714 0.517 0.374]  (-,+) [0.715 0.466 0.298] ; max other 8.8e-02 ; conj part 6.3e-09 ; relative mean of E 4.6e-13 1.3e-12
+step 3: sup|eps|/omega^2 on the E-lines: + 5.31e-15  - 6.12e-15 ; on the real axis: + 5.37e-15  - 5.22e-15
+imaginary parts on the real axis: 2.5e-29 7.9e-29 ; min of -y' /omega/delta: 0.970 0.940
+poles of phi: smallest |Im u| = 0.0487 ; sup of the total correction of phi on R divided by delta^2: 2.69e-10
+N=4 p=1 delta=0.1: max|l(v+2pi/N)-l(v)| over 12 lines = 1.3e-15 ; l_K varies by 3.2e-03 ; max|R-R(.-2pi/N)| = 0.199
+   radius sec(beta) = 1.4142 ; min|x(u)| = 1.3463 > 1 ; min of 1+omega' (curvature factor) = 0.787 > 0 ; R(varpi/2)-tan(beta) = +0.1014, R(3varpi/2)-tan(beta) = -0.0980
+   harmonics of R (period 4pi/N), m = 1,3,5,8,12,16,24,32,40: 1e-01 2e-04 8e-07 1e-09 2e-12 5e-14 2e-14 1e-14 6e-15
+
+N=6 p=1 delta=0.1  tan(beta)=0.5774  H0*delta=0.360  offset D=0.0334  (b0*delta*h_pole: 0.085 0.069 0.054)
+step 0: sup|eps|/omega^2 on the E-lines: + 5.73e-04  - 4.98e-04 ; on the real axis: + 1.27e-04  - 1.29e-04
+   matrix G/(-2 pi i): |diag-1| 4.1e-09 ; off-diagonal k=1,2,3: (+,-) [0.913 0.838 0.77 ]  (-,+) [0.712 0.489 0.335] ; max other 3.6e-02 ; conj part 2.9e-08 ; relative mean of E 6.8e-18 5.8e-18
+step 1: sup|eps|/omega^2 on the E-lines: + 1.04e-05  - 8.52e-06 ; on the real axis: + 3.16e-06  - 3.23e-06
+   matrix G/(-2 pi i): |diag-1| 6.3e-10 ; off-diagonal k=1,2,3: (+,-) [0.894 0.804 0.723]  (-,+) [0.795 0.612 0.469] ; max other 4.9e-02 ; conj part 8.5e-09 ; relative mean of E 3.8e-16 8.3e-16
+step 2: sup|eps|/omega^2 on the E-lines: + 1.12e-09  - 8.97e-10 ; on the real axis: + 6.11e-10  - 6.16e-10
+   matrix G/(-2 pi i): |diag-1| 7.4e-10 ; off-diagonal k=1,2,3: (+,-) [0.875 0.77  0.678]  (-,+) [0.888 0.764 0.656] ; max other 8.7e-02 ; conj part 6.9e-09 ; relative mean of E 5.6e-12 7.2e-12
+step 3: sup|eps|/omega^2 on the E-lines: + 4.08e-15  - 3.59e-15 ; on the real axis: + 4.06e-15  - 4.12e-15
+imaginary parts on the real axis: 7.5e-30 1.4e-29 ; min of -y' /omega/delta: 0.660 0.646
+poles of phi: smallest |Im u| = 0.0310 ; sup of the total correction of phi on R divided by delta^2: 4.40e-11
+N=6 p=1 delta=0.1: max|l(v+2pi/N)-l(v)| over 12 lines = 1.1e-15 ; l_K varies by 5.7e-04 ; max|R-R(.-2pi/N)| = 0.089
+   radius sec(beta) = 1.1547 ; min|x(u)| = 1.1332 > 1 ; min of 1+omega' (curvature factor) = 0.813 > 0 ; R(varpi/2)-tan(beta) = +0.0446, R(3varpi/2)-tan(beta) = -0.0440
+   harmonics of R (period 4pi/N), m = 1,3,5,8,12,16,24,32,40: 4e-02 9e-05 3e-07 2e-10 4e-13 1e-14 6e-15 3e-15 2e-15
+N=8 p=3 delta=0.05  tan(beta)=2.4142  H0*delta=0.180  offset D=0.0523  (b0*delta*h_pole: 0.133 0.109 0.084)
+step 0: sup|eps|/omega^2 on the E-lines: + 1.06e-05  - 1.03e-05 ; on the real axis: + 7.57e-06  - 7.65e-06
+   matrix G/(-2 pi i): |diag-1| 2.3e-10 ; off-diagonal k=1,2,3: (+,-) [0.885 0.79  0.706]  (-,+) [0.607 0.351 0.202] ; max other 3.7e-02 ; conj part 1.9e-09 ; relative mean of E 8.6e-18 8.7e-18
+step 1: sup|eps|/omega^2 on the E-lines: + 6.09e-08  - 6.01e-08 ; on the real axis: + 4.92e-08  - 5.00e-08
+   matrix G/(-2 pi i): |diag-1| 7.3e-11 ; off-diagonal k=1,2,3: (+,-) [0.851 0.732 0.629]  (-,+) [0.713 0.484 0.327] ; max other 4.8e-02 ; conj part 1.7e-09 ; relative mean of E 4.4e-15 4.1e-15
+step 2: sup|eps|/omega^2 on the E-lines: + 9.27e-13  - 8.92e-13 ; on the real axis: + 8.13e-13  - 7.98e-13
+   matrix G/(-2 pi i): |diag-1| 1.9e-10 ; off-diagonal k=1,2,3: (+,-) [0.819 0.678 0.561]  (-,+) [0.836 0.666 0.528] ; max other 8.7e-02 ; conj part 1.6e-09 ; relative mean of E 1.8e-10 5.2e-10
+step 3: sup|eps|/omega^2 on the E-lines: + 3.08e-15  - 2.92e-15 ; on the real axis: + 3.12e-15  - 2.52e-15
+imaginary parts on the real axis: 6.3e-32 9.9e-32 ; min of -y' /omega/delta: 0.490 0.483
+poles of phi: smallest |Im u| = 0.0132 ; sup of the total correction of phi on R divided by delta^2: 1.50e-23
+N=8 p=3 delta=0.05: max|l(v+2pi/N)-l(v)| over 12 lines = 1.8e-15 ; l_K varies by 1.7e-03 ; max|R-R(.-2pi/N)| = 0.171
+   radius sec(beta) = 2.6131 ; min|x(u)| = 2.5352 > 1 ; min of 1+omega' (curvature factor) = 0.512 > 0 ; R(varpi/2)-tan(beta) = +0.0861, R(3varpi/2)-tan(beta) = -0.0844
+   harmonics of R (period 4pi/N), m = 1,3,5,8,12,16,24,32,40: 9e-02 4e-05 4e-08 1e-11 1e-15 7e-17 1e-16 1e-16 1e-16

@@ -1,0 +1,25 @@
+Curated by Paata Ivanisvili
+delta=3.000e-01 kappa=5.913461e-01
+  K,k from G,g 7.7e-34 | (2.3) 2.9e-34 | (3.1) 3.7e-33 | arriving invariant 2.2e-33 | (2.7) leaving invariant 2.0e-33
+  leaving curve of (pi/2,0) 1.9e-32 | L10(a) 6.8e-33 | (9.3) 6.9e-33 | (3.6) 0.0e+00 | c2 formula -2.4e-35 2.4e-35
+  max_{2<=k<=60}|c_k| = 2.2208e-01 ; c_3,c_5,c_7 = -2.22075e-01 1.71015e-02 3.97904e-02 (arctan: -1/3, 1/5, -1/7); c_2/kappa,c_4/kappa,c_6/kappa = 3.15271e-01 -2.86340e-01 1.51109e-01
+  type +1: a1(x)/((1-lambda) zeta) at zeta = 0.2,0.1,0.05,0.01,0.001: 6.599010e-01 6.471723e-01 6.392841e-01 6.323526e-01 6.307237e-01   limit 2c_s/kappa = 6.305412e-01
+  type -1: a1(x)/((1-lambda) zeta) at zeta = 0.2,0.1,0.05,0.01,0.001: -5.892004e-01 -6.109418e-01 -6.210580e-01 -6.287003e-01 -6.303584e-01   limit 2c_s/kappa = -6.305412e-01
+delta=1.000e-01 kappa=1.996682e-01
+  K,k from G,g 3.9e-34 | (2.3) 2.9e-34 | (3.1) 3.0e-32 | arriving invariant 6.0e-33 | (2.7) leaving invariant 6.1e-33
+  leaving curve of (pi/2,0) 1.9e-32 | L10(a) 9.7e-33 | (9.3) 1.1e-32 | (3.6) 0.0e+00 | c2 formula 3.6e-35 -3.6e-35
+  max_{2<=k<=60}|c_k| = 3.1868e-01 ; c_3,c_5,c_7 = -3.18676e-01 1.67180e-01 -9.20158e-02 (arctan: -1/3, 1/5, -1/7); c_2/kappa,c_4/kappa,c_6/kappa = 3.31137e-01 -4.21599e-01 4.41372e-01
+  type +1: a1(x)/((1-lambda) zeta) at zeta = 0.2,0.1,0.05,0.01,0.001: 6.575183e-01 6.651221e-01 6.649918e-01 6.630213e-01 6.623540e-01   limit 2c_s/kappa = 6.622749e-01
+  type -1: a1(x)/((1-lambda) zeta) at zeta = 0.2,0.1,0.05,0.01,0.001: -6.281424e-01 -6.495141e-01 -6.570674e-01 -6.614286e-01 -6.621947e-01   limit 2c_s/kappa = -6.622749e-01
+delta=3.000e-02 kappa=5.999100e-02
+  K,k from G,g 3.9e-34 | (2.3) 2.6e-34 | (3.1) 4.0e-31 | arriving invariant 2.4e-32 | (2.7) leaving invariant 2.2e-32
+  leaving curve of (pi/2,0) 1.9e-32 | L10(a) 1.8e-32 | (9.3) 1.7e-32 | (3.6) 0.0e+00 | c2 formula 1.2e-35 -1.2e-35
+  max_{2<=k<=60}|c_k| = 3.3199e-01 ; c_3,c_5,c_7 = -3.31986e-01 1.96853e-01 -1.37630e-01 (arctan: -1/3, 1/5, -1/7); c_2/kappa,c_4/kappa,c_6/kappa = 3.33134e-01 -4.42318e-01 5.04327e-01
+  type +1: a1(x)/((1-lambda) zeta) at zeta = 0.2,0.1,0.05,0.01,0.001: 6.469294e-01 6.626180e-01 6.659984e-01 6.664633e-01 6.662923e-01   limit 2c_s/kappa = 6.662671e-01
+  type -1: a1(x)/((1-lambda) zeta) at zeta = 0.2,0.1,0.05,0.01,0.001: -6.375572e-01 -6.575740e-01 -6.634289e-01 -6.659463e-01 -6.662406e-01   limit 2c_s/kappa = -6.662671e-01
+delta=3.000e-03 kappa=5.999991e-03
+  K,k from G,g 3.9e-34 | (2.3) 2.2e-34 | (3.1) 3.0e-29 | arriving invariant 1.8e-31 | (2.7) leaving invariant 1.7e-31
+  leaving curve of (pi/2,0) 5.5e-32 | L10(a) 1.4e-31 | (9.3) 1.4e-31 | (3.6) 0.0e+00 | c2 formula -3.8e-36 3.8e-36
+  max_{2<=k<=60}|c_k| = 3.3332e-01 ; c_3,c_5,c_7 = -3.33320e-01 1.99968e-01 -1.42804e-01 (arctan: -1/3, 1/5, -1/7); c_2/kappa,c_4/kappa,c_6/kappa = 3.33331e-01 -4.44423e-01 5.11043e-01
+  type +1: a1(x)/((1-lambda) zeta) at zeta = 0.2,0.1,0.05,0.01,0.001: 6.416500e-01 6.603606e-01 6.651423e-01 6.666230e-01 6.666647e-01   limit 2c_s/kappa = 6.666627e-01
+  type -1: a1(x)/((1-lambda) zeta) at zeta = 0.2,0.1,0.05,0.01,0.001: -6.406920e-01 -6.598427e-01 -6.648782e-01 -6.665698e-01 -6.666593e-01   limit 2c_s/kappa = -6.666627e-01

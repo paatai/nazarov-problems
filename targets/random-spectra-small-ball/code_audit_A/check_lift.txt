@@ -1,0 +1,27 @@
+Curated by Paata Ivanisvili
+Lemma 3.1: 60 random sets S with planted relations: rank t, <M_a,theta> = a, the rank formula for all S', and (iv): correct
+Lemma 3.2 for S = {N, N+1, N+1+r}, W_L(S) = 0 for L = 2r+1; |int phi(P) - int phi(Q)| against the series bound
+   eta 0.6, r   1 (L =   3): difference 3.651e-06, bound 9.294e+07
+   eta 0.6, r   2 (L =   5): difference 1.572e-02, bound 9.293e+07
+   eta 0.6, r   3 (L =   7): difference 1.115e-03, bound 9.293e+07
+   eta 0.6, r   5 (L =  11): difference 1.236e-06, bound 9.285e+07
+   eta 0.6, r   8 (L =  17): difference 2.822e-06, bound 9.150e+07
+   eta 0.6, r  12 (L =  25): difference 1.253e-11, bound 7.872e+07
+   eta 0.6, r  20 (L =  41): difference 2.776e-17, bound 1.605e+07
+   eta 0.6, r  40 (L =  81): difference 2.776e-17, bound 3.377e+01
+   eta 1.0, r   1 (L =   3): difference 4.296e-02, bound 1.641e+03
+   eta 1.0, r   2 (L =   5): difference 4.789e-03, bound 1.567e+03
+   eta 1.0, r   3 (L =   7): difference 3.928e-05, bound 1.418e+03
+   eta 1.0, r   5 (L =  11): difference 6.403e-06, bound 9.283e+02
+   eta 1.0, r   8 (L =  17): difference 3.360e-10, bound 2.579e+02
+   eta 1.0, r  12 (L =  25): difference 0.000e+00, bound 1.512e+01
+   eta 1.0, r  20 (L =  41): difference 5.551e-17, bound 2.568e-03
+   eta 1.0, r  40 (L =  81): difference 5.551e-17, bound 1.302e-17
+   the inequality holds in all cases (differences below 1e-14 are rounding error); largest ratio difference/bound: 2.62e-05
+   S = [642, 742, 842, 1250, 1992, 2092], t = 3, dim W_6 = 3; mu(|P| <= eta) / Haar(|Q| <= eta): 0.1: 0.0103 / 0.0101, 0.3: 0.0879 / 0.0883, 0.6: 0.2953 / 0.2952
+   S = [369, 569, 769, 1228, 1597, 1797], t = 3, dim W_6 = 3; mu(|P| <= eta) / Haar(|Q| <= eta): 0.1: 0.0086 / 0.0092, 0.3: 0.0768 / 0.0763, 0.6: 0.2661 / 0.2664
+   S = [705, 787, 962, 1219, 1492, 1749], t = 3, dim W_6 = 3; mu(|P| <= eta) / Haar(|Q| <= eta): 0.1: 0.0000 / 0.0000, 0.3: 0.0060 / 0.0062, 0.6: 0.1500 / 0.1496
+   S = [578, 703, 828, 1039, 1742, 1867], t = 3, dim W_6 = 3; mu(|P| <= eta) / Haar(|Q| <= eta): 0.1: 0.0064 / 0.0062, 0.3: 0.0641 / 0.0640, 0.6: 0.2410 / 0.2412
+   theta = (1, 100): mu(|P_theta| < eta) / Haar(|Q| < eta) for eta = 0.2, 0.5, 0.9: 0.0161/0.0160, 0.1667/0.1671, 0.5227/0.5226
+   theta = (1009, 13): mu(|P_theta| < eta) / Haar(|Q| < eta) for eta = 0.2, 0.5, 0.9: 0.0162/0.0160, 0.1667/0.1671, 0.5228/0.5226
+   theta = (1, 7): mu(|P_theta| < eta) / Haar(|Q| < eta) for eta = 0.2, 0.5, 0.9: 0.0136/0.0160, 0.1636/0.1671, 0.5265/0.5226

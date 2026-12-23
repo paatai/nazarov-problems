@@ -1,0 +1,27 @@
+--- b/main.tex	2026-12-22 11:29:13.946140853 +0000
++++ c/main.tex	2026-12-22 11:29:13.946140853 +0000
+@@ -403,6 +403,24 @@
+ Let $\mu=\sum_jb_j\delta_{\pm w_j}$ and let $Z_\mu$ be the zonoid with $h_{Z_\mu}(u)=\frac12\int|u\cdot v|\,d\mu(v)$. The proof of Lemma~\ref{lem:laws} shows that for all $b_j$ and $w_j$ as in Theorem~\ref{thm:entropy} the law of the side $XY$ is the normalised cone-volume measure of $Z_\mu$, and that $\PP(X=j)$ is proportional to $b_j\,|Z_\mu|w_j^\perp|$. So Theorem~\ref{thm:entropy} compares the volume distribution of the cones over the pairs of opposite faces of $Z_\mu$ with a distribution on its segment summands, and equality holds exactly for prisms.
+ \end{remark}
+ 
++\begin{remark}\label{rem:dBE}
++Theorem~\ref{thm:entropy} contains the theorem of de Bruijn and Erd\H{o}s for the real projective plane. Let $P$ be a set of $n\ge4$ points that are not all on one line, and let $\nu$ be the number of lines through two or more points of $P$.
++
++(a) \emph{Suppose that every line contains fewer than $\frac23n$ of the points. Then there are weights $b_x>0$ for which $X$ is uniformly distributed on $P$, and} $\log\nu\ge\Ent(XY)>\Ent(X)=\log n$. For $t\in\R^P$ with $\sum_xt_x=0$ let
++\[
++F(t)=\log\sum_{x,y,z\in P}|\det(x,y,z)|\,e^{t_x+t_y+t_z} .
++\]
++If $F$ has a minimum at $t$, then all partial derivatives of $F$ at $t$ are equal; they are the numbers $3\PP(X=x)$ for the weights $b_x=e^{t_x}$, so $\PP(X=x)=\frac1n$. We show that $F(t)\to\infty$ as $|t|\to\infty$. Let $t\ne0$, $\sum_xt_x=0$, and number the points such that $t_1\ge\dots\ge t_n$. Let $r_k\in\{1,2,3\}$ be the dimension of the span of the first $k$ points. The points with the indices $k$ at which $r_k>r_{k-1}$ (with $r_0=0$) are three points that are not on one line, and for them
++\[
++t_x+t_y+t_z=\sum_{k=1}^{n-1}(t_k-t_{k+1})\,r_k+3t_n=\sum_{k=1}^{n-1}(t_k-t_{k+1})\Bigl(r_k-\frac{3k}n\Bigr)>0 .
++\]
++Here we used $0=\frac3n\sum_kt_k=\sum_{k<n}(t_k-t_{k+1})\frac{3k}n+3t_n$, and that $r_k>\frac{3k}n$ for $k<n$, by $n\ge4$ if $r_k=1$ and by the assumption if $r_k=2$. By compactness there is $\delta>0$ such that for every $t$ three points not on one line satisfy $t_x+t_y+t_z\ge\delta|t|$, and therefore $F(t)\ge\delta|t|-C$. The inequality for $\nu$ is Theorem~\ref{thm:entropy}; equality is excluded, since no line contains $n-1$ of the points.
++
++(b) Let a line $\ell$ contain $k\ge\frac23n$ of the points. If $k=n-1$, then $\nu=n$. If $k\le n-2$, let $y\ne z$ be points of $P$ outside $\ell$. There are $k$ lines through $y$ and a point of $P\cap\ell$, and $k$ such lines through $z$; at most one of them occurs twice, and $\ell$ is a further line. So $\nu\ge2k>n$.
++
++The assumption in (a) is the strict subspace concentration inequality of \cite{BLYZ13} for the uniform distribution on $P$.
++\end{remark}
++
+ \begin{remark}\label{rem:weights}
+ The weights cannot be avoided in Section~\ref{sec:atomic}. The set $P$ of all points with rational coordinates and the set $\cL$ of all lines with rational normals, up to normalisation, satisfy the hypotheses of Lemma~\ref{lem:dense}. So the incidence relations between the faces of $K$ and those of $\Pi K$ alone do not exclude infinitely many faces.
+ \end{remark}

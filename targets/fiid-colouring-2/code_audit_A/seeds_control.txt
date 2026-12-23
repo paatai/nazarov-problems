@@ -1,0 +1,57 @@
+Simulation of the two-phase rule with the thresholds of Proposition 3 for d = 7 (J = 100) against the values on the tree; seeds_control.py, mc.cpp
+
+== q = 3 (Proposition 3)
+d=7 q=3, 240 graphs with N=100000; mean number of conflicts 2.30
+  density of I                 tree 0.298618  simulation 0.298553 +- 0.000025  t-statistic -2.60  (standard deviation for one graph 3.9e-04)
+  uncoloured in F at t=0.005   tree 0.654699  simulation 0.654668 +- 0.000069  t-statistic -0.45  (standard deviation for one graph 1.1e-03)
+  uncoloured in F at t=0.010   tree 0.566096  simulation 0.565977 +- 0.000240  t-statistic -0.50  (standard deviation for one graph 3.7e-03)
+  uncoloured in F at t=0.020   tree 0.194697  simulation 0.194446 +- 0.000322  t-statistic -0.78  (standard deviation for one graph 5.0e-03)
+  uncoloured in F at t=0.030   tree 0.136717  simulation 0.136476 +- 0.000177  t-statistic -1.36  (standard deviation for one graph 2.7e-03)
+  uncoloured in F at t=0.100   tree 0.053762  simulation 0.053706 +- 0.000062  t-statistic -0.90  (standard deviation for one graph 9.6e-04)
+  uncoloured in F at t=0.300   tree 0.018416  simulation 0.018352 +- 0.000028  t-statistic -2.27  (standard deviation for one graph 4.3e-04)
+d=7 q=3, 100 graphs with N=1000000; mean number of conflicts 2.35
+  density of I                 tree 0.298618  simulation 0.298638 +- 0.000013  t-statistic  1.60  (standard deviation for one graph 1.3e-04)
+  uncoloured in F at t=0.005   tree 0.654699  simulation 0.654776 +- 0.000036  t-statistic  2.16  (standard deviation for one graph 3.6e-04)
+  uncoloured in F at t=0.010   tree 0.566096  simulation 0.566352 +- 0.000137  t-statistic  1.87  (standard deviation for one graph 1.4e-03)
+  uncoloured in F at t=0.020   tree 0.194697  simulation 0.195152 +- 0.000166  t-statistic  2.74  (standard deviation for one graph 1.7e-03)
+  uncoloured in F at t=0.030   tree 0.136717  simulation 0.136815 +- 0.000085  t-statistic  1.16  (standard deviation for one graph 8.5e-04)
+  uncoloured in F at t=0.100   tree 0.053762  simulation 0.053813 +- 0.000026  t-statistic  1.98  (standard deviation for one graph 2.6e-04)
+  uncoloured in F at t=0.300   tree 0.018416  simulation 0.018427 +- 0.000013  t-statistic  0.87  (standard deviation for one graph 1.3e-04)
+d=7 q=3, 16 graphs with N=4000000; mean number of conflicts 2.81
+  density of I                 tree 0.298618  simulation 0.298628 +- 0.000020  t-statistic  0.50  (standard deviation for one graph 7.8e-05)
+  uncoloured in F at t=0.005   tree 0.654699  simulation 0.654735 +- 0.000045  t-statistic  0.80  (standard deviation for one graph 1.8e-04)
+  uncoloured in F at t=0.010   tree 0.566096  simulation 0.566215 +- 0.000147  t-statistic  0.81  (standard deviation for one graph 5.9e-04)
+  uncoloured in F at t=0.020   tree 0.194697  simulation 0.194911 +- 0.000263  t-statistic  0.81  (standard deviation for one graph 1.1e-03)
+  uncoloured in F at t=0.030   tree 0.136717  simulation 0.136913 +- 0.000115  t-statistic  1.71  (standard deviation for one graph 4.6e-04)
+  uncoloured in F at t=0.100   tree 0.053762  simulation 0.053806 +- 0.000033  t-statistic  1.32  (standard deviation for one graph 1.3e-04)
+  uncoloured in F at t=0.300   tree 0.018416  simulation 0.018442 +- 0.000018  t-statistic  1.46  (standard deviation for one graph 7.0e-05)
+
+== q = 4 in phase 2, same phase 1 (far from critical, so the same classes are tested with higher precision)
+d=7 q=4, 30 graphs with N=1000000; mean number of conflicts 0.07
+  density of I                 tree 0.298618  simulation 0.298609 +- 0.000025  t-statistic -0.37  (standard deviation for one graph 1.4e-04)
+  uncoloured in F at t=0.005   tree 0.666738  simulation 0.666787 +- 0.000039  t-statistic  1.27  (standard deviation for one graph 2.1e-04)
+  uncoloured in F at t=0.010   tree 0.632706  simulation 0.632768 +- 0.000052  t-statistic  1.19  (standard deviation for one graph 2.8e-04)
+  uncoloured in F at t=0.020   tree 0.564816  simulation 0.564926 +- 0.000073  t-statistic  1.51  (standard deviation for one graph 4.0e-04)
+  uncoloured in F at t=0.030   tree 0.497719  simulation 0.497840 +- 0.000095  t-statistic  1.27  (standard deviation for one graph 5.2e-04)
+  uncoloured in F at t=0.100   tree 0.191648  simulation 0.191541 +- 0.000103  t-statistic -1.04  (standard deviation for one graph 5.6e-04)
+  uncoloured in F at t=0.300   tree 0.036781  simulation 0.036823 +- 0.000044  t-statistic  0.97  (standard deviation for one graph 2.4e-04)
+
+== d = 10, q = 4 (Proposition 3)
+d=10 q=4, 12 graphs with N=1000000; mean number of conflicts 4.33
+  density of I                 tree 0.249595  simulation 0.249558 +- 0.000031  t-statistic -1.18  (standard deviation for one graph 1.1e-04)
+  uncoloured in F at t=0.005   tree 0.679521  simulation 0.679591 +- 0.000080  t-statistic  0.87  (standard deviation for one graph 2.8e-04)
+  uncoloured in F at t=0.010   tree 0.577633  simulation 0.577539 +- 0.000198  t-statistic -0.47  (standard deviation for one graph 6.9e-04)
+  uncoloured in F at t=0.020   tree 0.134014  simulation 0.134026 +- 0.000289  t-statistic  0.04  (standard deviation for one graph 1.0e-03)
+  uncoloured in F at t=0.030   tree 0.087256  simulation 0.087221 +- 0.000178  t-statistic -0.20  (standard deviation for one graph 6.2e-04)
+  uncoloured in F at t=0.100   tree 0.021060  simulation 0.021031 +- 0.000036  t-statistic -0.80  (standard deviation for one graph 1.2e-04)
+  uncoloured in F at t=0.300   tree 0.001835  simulation 0.001835 +- 0.000012  t-statistic -0.00  (standard deviation for one graph 4.3e-05)
+
+== first batch for d = 7, q = 3 (12 graphs)
+d=7 q=3, 12 graphs with N=1000000; mean number of conflicts 2.42
+  density of I                 tree 0.298618  simulation 0.298601 +- 0.000028  t-statistic -0.60  (standard deviation for one graph 9.8e-05)
+  uncoloured in F at t=0.005   tree 0.654699  simulation 0.654841 +- 0.000117  t-statistic  1.21  (standard deviation for one graph 4.1e-04)
+  uncoloured in F at t=0.010   tree 0.566096  simulation 0.566273 +- 0.000223  t-statistic  0.79  (standard deviation for one graph 7.7e-04)
+  uncoloured in F at t=0.020   tree 0.194697  simulation 0.194195 +- 0.000230  t-statistic -2.18  (standard deviation for one graph 8.0e-04)
+  uncoloured in F at t=0.030   tree 0.136717  simulation 0.136448 +- 0.000161  t-statistic -1.67  (standard deviation for one graph 5.6e-04)
+  uncoloured in F at t=0.100   tree 0.053762  simulation 0.053606 +- 0.000102  t-statistic -1.52  (standard deviation for one graph 3.5e-04)
+  uncoloured in F at t=0.300   tree 0.018416  simulation 0.018406 +- 0.000041  t-statistic -0.24  (standard deviation for one graph 1.4e-04)

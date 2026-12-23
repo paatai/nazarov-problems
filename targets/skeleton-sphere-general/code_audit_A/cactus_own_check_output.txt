@@ -1,0 +1,82 @@
+one point, triangle N=3 t=0.1: M=2 S=3 loops=0 mult=111 degG=2,2,2, degK=3,3,
+   edges: 2-1 0-1 0-2
+   expected: M=2, S=3, degG 2,2,2, degK 3,3
+one point, 4-cycle N=4 t=0.1: M=2 S=4 loops=0 mult=1111 degG=2,2,2,2, degK=4,4,
+   edges: 3-2 0-2 1-0 1-3
+   expected: M=2, S=4, degK 4,4
+one point, triangle+edge N=4 t=0.1: M=2 S=4 loops=0 mult=1111 degG=1,2,2,3, degK=3,5,
+   edges: 1-2 0-2 1-0 3-2
+   expected: M=2, S=4, degG 1,2,2,3, degK 3,5
+one point, bow-tie N=5 t=0.1: M=3 S=6 loops=0 mult=111111 degG=2,2,2,2,4, degK=3,3,6,
+   edges: 4-3 2-3 2-4 1-2 0-1 0-2
+   expected: M=3, S=6, degG 2,2,2,2,4, degK 3,3,6
+one point, 4-cycle and triangle N=6 t=0.1: M=3 S=7 loops=0 mult=1111111 degG=2,2,2,2,2,4, degK=3,4,7,
+   edges: 4-5 2-4 2-3 5-3 1-2 0-1 0-2
+   expected: M=3, S=7, one vertex of degree 4, degK 3,4,7
+one point, three triangles N=7 t=0.1: M=4 S=9 loops=0 mult=111111111 degG=2,2,2,2,2,2,6, degK=3,3,3,9,
+   edges: 6-5 4-5 4-6 4-3 1-3 1-4 2-4 0-4 0-2
+   expected: M=4, S=9, degK 3,3,3,9
+one point, 5-cycle and two edges N=7 t=0.1: M=2 S=7 loops=0 mult=1111111 degG=1,1,2,2,2,3,3, degK=5,9,
+   edges: 4-5 3-5 1-3 2-1 2-4 6-5 0-1
+   expected: M=2, S=7, degK 5,9
+weights 3,1: triangle + pendant edge N=4 t=0.1: M=2 S=4 loops=0 mult=1111 degG=1,2,2,3, degK=3,5,
+   edges: 1-2 0-2 0-1 2-3
+   expected: M=2, S=4, degG 1,2,2,3, degK 3,5
+weights 5,1: bow-tie + pendant edge N=6 t=0.1: M=3 S=7 loops=0 mult=1111111 degG=1,2,2,2,3,4, degK=3,3,8,
+   edges: 4-3 3-2 4-2 1-2 0-1 0-2 1-5
+   expected: M=3, S=7
+one point, triangle N=3 t=0.03: M=2 S=3 loops=0 mult=111 degG=2,2,2, degK=3,3,
+   edges: 2-1 0-1 0-2
+   expected: M=2, S=3, degG 2,2,2, degK 3,3
+one point, 4-cycle N=4 t=0.03: M=2 S=4 loops=0 mult=1111 degG=2,2,2,2, degK=4,4,
+   edges: 3-2 0-2 1-0 1-3
+   expected: M=2, S=4, degK 4,4
+one point, triangle+edge N=4 t=0.03: M=2 S=4 loops=0 mult=1111 degG=1,2,2,3, degK=3,5,
+   edges: 1-2 0-2 1-0 2-3
+   expected: M=2, S=4, degG 1,2,2,3, degK 3,5
+one point, bow-tie N=5 t=0.03: M=3 S=6 loops=0 mult=111111 degG=2,2,2,2,4, degK=3,3,6,
+   edges: 4-3 2-3 2-4 1-2 0-1 0-2
+   expected: M=3, S=6, degG 2,2,2,2,4, degK 3,3,6
+one point, 4-cycle and triangle N=6 t=0.03: M=3 S=7 loops=0 mult=1111111 degG=2,2,2,2,2,4, degK=3,4,7,
+   edges: 4-5 2-4 2-3 3-5 1-2 0-1 0-2
+   expected: M=3, S=7, one vertex of degree 4, degK 3,4,7
+one point, three triangles N=7 t=0.03: M=4 S=9 loops=0 mult=111111111 degG=2,2,2,2,2,2,6, degK=3,3,3,9,
+   edges: 6-5 4-5 4-6 4-3 1-3 1-4 2-4 0-4 0-2
+   expected: M=4, S=9, degK 3,3,3,9
+one point, 5-cycle and two edges N=7 t=0.03: M=2 S=7 loops=0 mult=1111111 degG=1,1,2,2,2,3,3, degK=5,9,
+   edges: 4-5 3-5 1-3 2-1 2-4 5-6 0-1
+   expected: M=2, S=7, degK 5,9
+weights 3,1: triangle + pendant edge N=4 t=0.03: M=2 S=4 loops=0 mult=1111 degG=1,2,2,3, degK=3,5,
+   edges: 1-2 0-2 0-1 2-3
+   expected: M=2, S=4, degG 1,2,2,3, degK 3,5
+weights 5,1: bow-tie + pendant edge N=6 t=0.03: M=3 S=7 loops=0 mult=1111111 degG=1,2,2,2,3,4, degK=3,3,8,
+   edges: 4-3 2-3 2-4 1-2 0-1 0-2 1-5
+   expected: M=3, S=7
+--- several clusters (nonlinear conditions, solved by iteration)
+weights 3,3: two triangles joined by an edge N=6 t=0.1: M=3 S=7 loops=0 mult=1111111 degG=2,2,2,2,3,3, degK=3,3,8,
+   edges: 1-2 0-2 0-1 5-4 3-4 3-5 2-5
+   expected: M=3, S=7, degG 2,2,2,2,3,3, degK 3,3,8
+weights 5,4,1: bow-tie, 4-cycle, point; collinear-type base N=10 t=0.1: M=4 S=12 loops=0 mult=111111111111 degG=1,2,2,2,2,2,2,3,3,5, degK=3,3,4,14,
+   edges: 3-4 4-2 3-2 0-2 1-0 1-2 8-7 6-7 5-6 5-8 9-3 2-5
+   expected: M=1+3=4 if the base has one maximum, S=N+M-2=12, degK contains 3,3,4
+weights 3,3,3 (equilateral): three triangles on a cycle N=9 t=0.1: M=5 S=12 loops=0 mult=111111111111 degG=2,2,2,3,3,3,3,3,3, degK=3,3,3,6,9,
+   edges: 2-1 1-0 2-0 4-5 3-5 3-4 8-7 8-6 6-7 4-1 2-6 5-8
+   expected: M=2+3=5, S=12, degK contains 3,3,3
+weights 3,3: two triangles joined by an edge N=6 t=0.05: M=3 S=7 loops=0 mult=1111111 degG=2,2,2,2,3,3, degK=3,3,8,
+   edges: 1-2 0-2 0-1 5-4 3-4 3-5 2-5
+   expected: M=3, S=7, degG 2,2,2,2,3,3, degK 3,3,8
+weights 5,4,1: bow-tie, 4-cycle, point; collinear-type base N=10 t=0.05: M=4 S=12 loops=0 mult=111111111111 degG=1,2,2,2,2,2,2,3,3,5, degK=3,3,4,14,
+   edges: 4-3 2-3 2-4 1-2 0-1 0-2 8-7 6-7 5-6 5-8 9-4 2-5
+   expected: M=1+3=4 if the base has one maximum, S=N+M-2=12, degK contains 3,3,4
+weights 3,3,3 (equilateral): three triangles on a cycle N=9 t=0.05: M=5 S=12 loops=0 mult=111111111111 degG=2,2,2,3,3,3,3,3,3, degK=3,3,3,6,9,
+   edges: 2-1 1-0 2-0 4-5 3-5 3-4 8-7 8-6 6-7 4-1 2-6 5-8
+   expected: M=2+3=5, S=12, degK contains 3,3,3
+weights 3,3: two triangles joined by an edge N=6 t=0.02: M=3 S=7 loops=0 mult=1111111 degG=2,2,2,2,3,3, degK=3,3,8,
+   edges: 1-2 0-2 0-1 5-4 3-4 3-5 2-5
+   expected: M=3, S=7, degG 2,2,2,2,3,3, degK 3,3,8
+weights 5,4,1: bow-tie, 4-cycle, point; collinear-type base N=10 t=0.02: M=4 S=12 loops=0 mult=111111111111 degG=1,2,2,2,2,2,2,3,3,5, degK=3,3,4,14,
+   edges: 4-3 2-3 2-4 1-2 0-1 0-2 8-7 6-7 5-6 5-8 9-4 2-5
+   expected: M=1+3=4 if the base has one maximum, S=N+M-2=12, degK contains 3,3,4
+weights 3,3,3 (equilateral): three triangles on a cycle N=9 t=0.02: M=5 S=12 loops=0 mult=111111111111 degG=2,2,2,3,3,3,3,3,3, degK=3,3,3,6,9,
+   edges: 2-1 1-0 2-0 4-5 3-5 3-4 8-7 8-6 6-7 2-6 5-8 4-1
+   expected: M=2+3=5, S=12, degK contains 3,3,3

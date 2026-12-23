@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+Second file of this target (unconditional lower bounds): constructor_A2.md, statements in blind_statements_B.md.
+Theorem B: Var N(f_n) >= c n/log n for n >= n_0 (random spherical harmonics; goal (b) of N096 with every exponent below 1).
+Theorem B': Var N(R;F) >= c R/log R for R >= R_0 (random plane wave in a disc, nodal level; N225 Q2).
+Not claimed: anything of larger order. The local count N_rho (part (a) of the task) is not treated in this file.
+Time: Monday 21 December 2026, 23:30 PT
+md5 constructor_A2.md: 6299a3b94f34f7e184f2835462605bd4
+md5 blind_statements_B.md: 0dbb823c823983f13b666f1965604e17

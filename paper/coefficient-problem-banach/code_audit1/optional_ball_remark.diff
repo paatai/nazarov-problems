@@ -1,0 +1,34 @@
+--- a/main.tex
++++ b/main.tex
+@@ -108,7 +108,7 @@
+ \begin{equation}\label{eq:upper}
+ \Bigl\|\sum_jc_jy_j\Bigr\|\le M\Bigl(\sum_j|c_j|^2\Bigr)^{1/2}\qquad\text{for all finitely supported }(c_j).
+ \end{equation}
+-Ball \cite[\S3.4]{BaH} asked for which $Y$ it is true that for every such sequence and every square-summable sequence $(w_j)$ there is $y^*\in Y^*$ with $|y^*(y_j)|>w_j$ for all $j$. He writes that a natural guess would be ``Spaces of cotype~2''. We consider only one half of this guess, namely that cotype~$2$ is sufficient. We say that $Y$ has cotype~$2$ with the constant $q$ if $(\sum_i\|v_i\|^2)^{1/2}\le q\,(\E\|\sum_i\eps_iv_i\|^2)^{1/2}$ for all finite families $(v_i)$ in $Y$, where the $\eps_i$ are independent random signs.
++Ball \cite[\S3.4]{BaH} asked for which $Y$ it is true that for every such sequence and every square-summable sequence $(w_j)$ there is $y^*\in Y^*$ with $|y^*(y_j)|>w_j$ for all $j$. He writes that a natural guess would be ``Spaces of cotype~2''. We consider only one half of this guess, namely that cotype~$2$ is sufficient; see Remark~\ref{rem:necessary} for the other half. We say that $Y$ has cotype~$2$ with the constant $q$ if $(\sum_i\|v_i\|^2)^{1/2}\le q\,(\E\|\sum_i\eps_iv_i\|^2)^{1/2}$ for all finite families $(v_i)$ in $Y$, where the $\eps_i$ are independent random signs.
+ 
+ \begin{maincor}\label{cor:ball}
+ Let $Y$ be a Banach space of cotype~$2$ with the constant $q$, and let $\{y_j\}_{j\in J}$ be a finite or countable family of unit vectors in $Y$ that satisfies \eqref{eq:upper}. Let $c=1/(qM)$ and $\gamma>2+4\log_2(qM)$. If $0\le w_j\le1$ and $\sum_jw_j^2(\ln\frac e{w_j})^\gamma\le1$, then there is $y^*\in Y^*$ with $\|y^*\|\le C(c,\gamma)/M$ and $|y^*(y_j)|\ge w_j$ for all $j\in J$.
+@@ -345,6 +345,12 @@
+ \]
+ For $b_j>0$ $(j\in J)$ with $\sum_jb_j^2=1$ we apply this to the normalized restriction of $(b_j)$ to a large finite set and see that $X$ satisfies the dual condition with every constant smaller than $c$. By the remark after \eqref{eq:Dfin} this is sufficient for Theorem~\ref{thm:main}. We obtain $y^*\in Y^*$ with $\|y^*\|\le C(c,\gamma)$ and $|y^*(y_j)|\ge Mw_j$ for all $j$, and we divide by $M$.\qed
+ 
++\begin{remark}\label{rem:necessary}
++Let $\K=\R$. If the question of Ball is understood for every infinite sequence $(y_j)$ separately, then cotype~$2$ is not necessary. Let $Y$ be the $\ell^1$-sum of the spaces $\ell^\infty_n$, $n\ge1$. It has no finite cotype, but no infinite sequence of unit vectors in $Y$ satisfies \eqref{eq:upper}. Indeed, \eqref{eq:upper} implies $\sum_j|y^*(y_j)|^2\le M^2\|y^*\|^2$ for all $y^*\in Y^*$. So $y_j\to0$ weakly, and for every $N$ the first $N$ components of $y_j$ tend to $0$ in norm. Hence there are indices $j_1<j_2<\cdots$ and disjoint finite sets $I_1,I_2,\ldots\subset\N$ such that the part of $y_{j_i}$ in the components with numbers in $I_i$ has a norm of at least $\frac34$, and then the rest of $y_{j_i}$ has a norm of at most $\frac14$. It follows that $\|\sum_{i\le m}y_{j_i}\|\ge\frac34m-\frac14m=\frac m2$ for all $m$, and this contradicts \eqref{eq:upper} for $m>4M^2$.
++
++Suppose, on the other hand, that there is a constant $C$ such that for all finite families of unit vectors in $Y$ with \eqref{eq:upper} for $M=2$ and all $w_j\ge0$ with $\sum_jw_j^2\le1$ there is $y^*\in Y^*$ with $\|y^*\|\le C$ and $|y^*(y_j)|\ge w_j$ for all $j$. Then $Y$ has cotype $q$ for every $q>2$. Otherwise, by the theorem of Maurey and Pisier \cite{MP}, there is $p\in(2,\infty]$ such that for every $n$ there are unit vectors $y_1,\dots,y_n\in Y$ with $\|\sum_jc_jy_j\|\le2\|(c_j)\|_{\ell^p}\le2\|(c_j)\|_{\ell^2}$ for all $c_j\in\R$. For $w_j=n^{-1/2}$ and suitable signs $\eps_j$ we would obtain $n^{1/2}\le\sum_j|y^*(y_j)|=y^*(\sum_j\eps_jy_j)\le2Cn^{1/p}$, which is false for large $n$.
++\end{remark}
++
+ \subsection{Finite subfamilies: proof of Corollary \ref{cor:finite}}\label{ssec:finite}
+ If $J\ne\emptyset$, then $C_0\ge1$ by \eqref{eq:B}. Let $0<c<1/C_0$ and $b_j>0$ with $\sum_jb_j^2=1$. We choose a finite set $I\subset J$ such that $\rho=\sum_{j\in I}b_j^2$ satisfies $\rho^{1/2}\ge cC_0$. Since $X$ is finitely $C_0$-large, there is $F\in X$ with $\|F\|\le C_0$ and $|x_j(F)|\ge\rho^{-1/2}b_j$ for $j\in I$. Then $f=F/\|F\|$ satisfies
+ \[
+@@ -472,6 +478,9 @@
+ \bibitem{LP}
+ F.~Lust-Piquard, \emph{On the coefficient problem: a version of the Kahane--Katznelson--de Leeuw theorem for spaces of matrices}, J. Funct. Anal. \textbf{149} (1997), no.~2, 352--376.
+ 
++\bibitem{MP}
++B.~Maurey, G.~Pisier, \emph{S\'eries de variables al\'eatoires vectorielles ind\'ependantes et propri\'et\'es g\'eom\'etriques des espaces de Banach}, Studia Math. \textbf{58} (1976), no.~1, 45--90.
++
+ \bibitem{Na}
+ F.~L.~Nazarov, \emph{The Bang solution of the coefficient problem}, Algebra i Analiz \textbf{9} (1997), no.~2, 272--287 (Russian); English transl., St. Petersburg Math. J. \textbf{9} (1998), no.~2, 407--419. Page numbers refer to the Russian original, parts to its sections; the English quotations are from the author's text, archived at \url{https://web.archive.org/web/20230322023104/https://users.math.msu.edu/users/fedja/Published/coe.tex}.
+ 

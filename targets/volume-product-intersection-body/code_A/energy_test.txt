@@ -1,0 +1,26 @@
+O dK 0.0036 dI/dK 0.3457 | eK 0.00144 eI/eK 0.3626 | min radius 0.243 check -6.7e-16
+O dK 0.0118 dI/dK 0.4666 | eK 0.00537 eI/eK 0.4741 | min radius 0.197 check -8.9e-16
+O dK 0.0224 dI/dK 0.4879 | eK 0.01000 eI/eK 0.5087 | min radius 0.021 check -2.2e-16
+O dK 0.0054 dI/dK 0.3583 | eK 0.00213 eI/eK 0.3609 | min radius 0.262 check 0.0e+00
+O dK 0.0051 dI/dK 0.3224 | eK 0.00197 eI/eK 0.3291 | min radius 0.097 check -7.8e-16
+O dK 0.0092 dI/dK 0.5153 | eK 0.00426 eI/eK 0.5247 | min radius 0.153 check -5.6e-16
+O dK 0.0071 dI/dK 0.3999 | eK 0.00289 eI/eK 0.4190 | min radius 0.281 check -2.2e-16
+O dK 0.0262 dI/dK 0.5279 | eK 0.01196 eI/eK 0.5424 | min radius 0.035 check -6.7e-16
+O dK 0.0071 dI/dK 0.3779 | eK 0.00283 eI/eK 0.3928 | min radius 0.215 check 1.3e-15
+O dK 0.0291 dI/dK 0.4277 | eK 0.01293 eI/eK 0.4304 | min radius 0.122 check -8.9e-16
+O dK 0.0115 dI/dK 0.3474 | eK 0.00455 eI/eK 0.3538 | min radius 0.281 check 8.9e-16
+O dK 0.0023 dI/dK 0.1910 | eK 0.00079 eI/eK 0.1951 | min radius 0.258 check 8.9e-16
+max ratios [np.float64(0.5749668350205132), np.float64(0.5913210432815598)]
+I dK 0.0010 dI/dK 0.2494 | eK 0.00036 eI/eK 0.2551 | min radius 0.243 check -6.7e-16
+I dK 0.0050 dI/dK 0.2548 | eK 0.00183 eI/eK 0.2596 | min radius 0.073 check -1.0e-15
+I dK 0.0025 dI/dK 0.1464 | eK 0.00087 eI/eK 0.1477 | min radius 0.084 check 4.4e-16
+I dK 0.0021 dI/dK 0.1647 | eK 0.00073 eI/eK 0.1659 | min radius 0.003 check 8.9e-16
+I dK 0.0091 dI/dK 0.3991 | eK 0.00350 eI/eK 0.4028 | min radius 0.240 check 4.4e-16
+I dK 0.0007 dI/dK 0.1398 | eK 0.00025 eI/eK 0.1424 | min radius 0.254 check -4.4e-16
+I dK 0.0040 dI/dK 0.2963 | eK 0.00146 eI/eK 0.3023 | min radius 0.141 check -1.6e-15
+I dK 0.0020 dI/dK 0.1631 | eK 0.00070 eI/eK 0.1644 | min radius 0.240 check -6.7e-16
+I dK 0.0041 dI/dK 0.2817 | eK 0.00150 eI/eK 0.2884 | min radius 0.255 check 1.3e-15
+I dK 0.0051 dI/dK 0.2980 | eK 0.00186 eI/eK 0.3062 | min radius 0.281 check 6.7e-16
+I dK 0.0011 dI/dK 0.2204 | eK 0.00039 eI/eK 0.2271 | min radius 0.249 check 1.3e-15
+I dK 0.0016 dI/dK 0.1798 | eK 0.00055 eI/eK 0.1809 | min radius 0.020 check -4.4e-16
+max ratios [np.float64(0.45305911565997115), np.float64(0.4565700629837996)]

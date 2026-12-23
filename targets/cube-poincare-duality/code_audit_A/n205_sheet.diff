@@ -1,0 +1,89 @@
+--- a/problems/N205-sharp-constant-in-the-l-p-poincar-inequality-on/problem.tex
++++ b/problems/N205-sharp-constant-in-the-l-p-poincar-inequality-on/problem.tex
+@@ -25,9 +25,8 @@
+ \noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (topic: Poincar\'e and Sobolev-type inequalities on the discrete cube).\\
+ \textbf{Source:} P.~Ivanisvili, F.~Nazarov, A.~Volberg, \emph{Hamming cube and martingales}, C.~R.\ Math.\ Acad.\ Sci.\ Paris \textbf{355} (2017), no.~10, 1072--1076; DOI 10.1016/j.crma.2017.09.013 (no arXiv version) \cite{INV}. Section~4 ``Questions'', second paragraph, p.~1075; the inequality is Theorem~1.1, eq.~(3), p.~1073.\\
+ \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result (modest) --- in every fixed dimension
+-the sharp constant equals $1$ near $p=2$ (so it is not $s_{p'}$ there), $x_1$ is a strict local minimizer uniformly in the dimension, and
+-$\kappa_p<1$ on $[1,1.1122]$; the question itself remains open; paper final (passed two independent paper audits) --- see the section \emph{Our progress} below.
++\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- $\kappa_p=1$ for every $p\in[\frac43,2]$, in all
++dimensions, so $s_{p'}$ is not sharp near $p=2$, not even to first order; the range $1<p<\frac43$ remains open --- see the section \emph{Our progress} below.
+ 
+ \section{Statement}
+ \subsection*{Verbatim statement}
+@@ -67,40 +66,51 @@
+ \item \textbf{Upper bound.} By the central limit theorem, $\kappa_p$ is at most the best constant in the Gaussian analogue of (3), which is also unknown.
+ \item \textbf{Later work.} No work after 2018 gives new bounds for $1<p<2$. The endpoint $p=1$ (problem N206, the constant $\sqrt{2/\pi}$ for $c_1=T_1$) is claimed in unrefereed 2026 preprints. Durcik--Ivanisvili--Roos--Xie \cite{DIRX} prove the sharp $L^1$ inequality only for Boolean $f$.
+ \item \textbf{Most recent confirmation of openness.} Durcik--Ivanisvili--Roos--Xie \cite{DIRX} (Feb 2026), for $p=1$: ``it is still open to determine the sharp constant in this inequality for real-valued $f$''. Nothing newer for $1<p<2$ was found (December 2026).
+-\item \textbf{What remains open.} The value of $\kappa_p$ for every $p\in(1,2)$, and whether $s_{p'}$ is sharp near $p=2$. No candidate extremizer is known: neither half-cubes nor Gaussian limits are known to be extremal.
++\item \textbf{What remains open.} The value of $\kappa_p$ for $1<p<\frac43$. For $\frac43\le p\le2$ Section~\ref{sec:prog} gives $\kappa_p=1$, with the functions $cx_j$ as extremizers; so $s_{p'}$ is not sharp near $p=2$.
+ \end{itemize}
+ 
+-\section{Our progress}
+-Notation: $R_p(f)=\E|\nabla f|^p/(\E|f|^p-|\E f|^p)$, $\kappa_{p,n}^p=\inf R_p$ over non-constant $f$ on $\{-1,1\}^n$, $\kappa_p=\inf_n\kappa_{p,n}$,
++\section{Our progress}\label{sec:prog}
++\textbf{Answer near $p=2$: no, in both forms of the question.} Item (vii) proves $\kappa_p=1$ for every $p\in[\frac43,2]$, in all dimensions. The value of $\kappa_p$ remains open for $1<p<\frac43$.
++
++\smallskip
++\noindent Notation: $R_p(f)=\E|\nabla f|^p/(\E|f|^p-|\E f|^p)$, $\kappa_{p,n}^p=\inf R_p$ over non-constant $f$ on $\{-1,1\}^n$, $\kappa_p=\inf_n\kappa_{p,n}$,
+ $\delta=2-p$.
+ \begin{itemize}
+ \item[(i)] \emph{The constant of Theorem~1.1 near $p=2$.} $1-s_{p'}=\sigma\delta+O(\delta^2)$ with $\sigma=\frac12\big(e^{1/2}\int_0^1e^{-t^2/2}dt-1\big)=0.2053\ldots$
+ \item[(ii)] \emph{The coordinate function is locally extremal, uniformly in $n$.} For every $p\in(1,2)$, every $n$ and every $g$ with $\E[x_1g]=0$,
+ $\|g\|_\infty\le\frac13$ and $\max|\nabla g|\le\frac13$: $R_p(x_1+g)\ge1$, with equality only for $g\equiv0$.
+-\item[(iii)] \emph{Fixed dimension.} For every $n$ there is $p_n<2$ with $\kappa_{p,n}=1$ for all $p\in[p_n,2)$; that is,
+-$\E|f|^p-|\E f|^p\le\E|\nabla f|^p$ on $\{-1,1\}^n$ for $p\in[p_n,2)$. In particular, in each fixed dimension $s_{p'}<1=\kappa_{p,n}$ near $p=2$.
+-($p_n$ comes from a compactness argument and is not explicit.)
++\item[(iii)] \emph{Fixed dimension} (first pass). For every $n$ there is $p_n<2$ with $\kappa_{p,n}=1$ for all $p\in[p_n,2)$, by a compactness
++argument. Item (vii) supersedes this statement: $p_n=\frac43$ works for every $n$.
+ \item[(iv)] \emph{Small $p$.} $\kappa_p<1$ for every $p\in[1,1.1122]$, by explicit symmetric functions on large cubes, certified by interval
+ arithmetic (two independent certifications).
+ \item[(v)] \emph{Two remarks.} Any function $M$ satisfying the two-point inequality of the source proves at most $\kappa\le1/s_p$ (Davis' constant), and
+ $1/s_p=1-\sigma\delta+O(\delta^2)$: this method cannot go beyond $s_{p'}$ at first order (implicit in the companion paper, \S3.2). For
+ $\pm1$-valued $f$ and $p\ge2\log_2\frac32$, $R_p(f)\ge1$ (a corollary of the Kahn--Park inequality).
+-\item[(vi)] \emph{The Gaussian version} (second pass). There is $p_0<2$ such that for every $n$, every $\varphi\in W^{1,p}(\gamma_n)$ and every $p\in[p_0,2)$,
+-$\int|\varphi|^p\,d\gamma_n-|\int\varphi\,d\gamma_n|^p\le\int|\nabla\varphi|^p\,d\gamma_n$. Ehrhard's Gaussian rearrangement (known) reduces this to nondecreasing functions of one
+-variable, for which a perturbation argument around the affine functions, with a compactness step for gradient spikes, proves it near $p=2$ with a gain
+-$1-c\delta$. So the Gaussian limit is no obstruction to $\kappa_p=1$ near $p=2$.
++\item[(vi)] \emph{The Gaussian version.} For every $n$, every $p\in[\frac43,2]$ and every $\varphi\in W^{1,p}(\gamma_n)$,
++$\int|\varphi|^p\,d\gamma_n-|\int\varphi\,d\gamma_n|^p\le\int|\nabla\varphi|^p\,d\gamma_n$. This follows from (vii) by the central limit theorem and density of smooth
++functions. The second pass proved it first, for $p\in[p_0,2)$ with a non-explicit $p_0<2$, and with a gain: for these $p$ the factor $1-c\delta$, $c>0$, can be put
++in front of the right side. That proof reduces the inequality to nondecreasing functions of one variable by Ehrhard's Gaussian rearrangement (known). It then uses a perturbation
++argument around the affine functions, with a compactness step for gradient spikes.
++\item[(vii)] \emph{The cube, uniformly in the dimension} (third pass). For all $n$, all $f:\{-1,1\}^n\to\R$ and all $p\in[\frac43,2]$,
++\[
++\E|f|^p-|\E f|^p\le\E|\nabla f|^p .
++\]
++For $p<2$ equality holds if and only if $f$ is constant or $f=cx_j$. Hence $\kappa_p=1$ for $\frac43\le p\le2$. Since $s_{p'}<1$ for $p<2$, this gives
++$\kappa_p\ne s_{p'}$ and $(1-\kappa_p)/(1-s_{p'})=0$ for $\frac43\le p<2$. The proof: duality and real interpolation reduce the inequality to a quartic inequality at
++$p'=4$. The quartic inequality has a sum-of-squares proof with coefficients that do not depend on $n$, verified in exact arithmetic. This proof does not use a two-point
++inequality, so the ceiling in (v) does not apply. The sheet of N207 describes the proof.
+ \end{itemize}
+-\noindent\emph{Still open:} whether $\kappa_p=1$ for $p$ near $2$ uniformly in $n$ (equivalently $\sup_np_n<2$), which would show that $s_{p'}$ is
+-not sharp near $p=2$, not even to first order. Numerically the minimum of $R_p$ is $1$ (at $x_1$) for $p\ge1.12$, and the Gaussian crossover is
+-$p_*\approx1.1156$.
++\noindent\emph{Still open:} the value of $\kappa_p$ for $1<p<\frac43$. Numerically the minimum of $R_p$ is $1$ (at $x_1$) for $p\ge1.12$, and the Gaussian crossover is
++$p_*\approx1.1156$; this is evidence, not proof.
+ 
+-\noindent\emph{Credits.} Statements (ii)--(iv) and (vi) are new as far as we can tell (the rearrangement step of (vi) is Ehrhard's); the ceiling in (v) is implicit in the companion paper of the source.
++\noindent\emph{Credits.} Statements (ii)--(iv), (vi) and (vii) are new as far as we can tell. The rearrangement step in (vi) is Ehrhard's. For $\varphi\ge0$, (vi) with an explicit constant is due to \cite[Corollary~3]{IV}. The ceiling in (v) is implicit in the companion paper of the source.
+ 
+ The proofs in this section were generated using Grok Bot using Grok Build.
+ 
+-Audit record: \texttt{targets/poincare-cube-lp/AUDIT.md}.\\
++\noindent Audit record: \texttt{targets/cube-poincare-duality/AUDIT.md} (third pass: item (vii), and (vi) for $\frac43\le p\le2$).\\
++Audit record: \texttt{targets/poincare-cube-lp/AUDIT.md} (first and second pass: items (i)--(vi)).\\
+ Paper: Curated by Paata Ivanisvili, \emph{On the sharp constant in the $L^p$ Poincar\'e inequality on the Hamming cube and in Gauss space for $1<p<2$}
+-(\texttt{paper/poincare-cube-lp/main.pdf}, version~2, 21~pp.; paper final, passed two independent paper audits for each of versions~1 and~2; version~2 contains the second pass, item (vi)).
++(\texttt{paper/poincare-cube-lp/main.pdf}, version~2, 21~pp.; paper final, passed two independent paper audits for each of versions~1 and~2). The paper contains the first two passes. Item (vii) answers its main open problem: the inequality holds near $p=2$ uniformly in the dimension.
+ 
+ \small
+ \begin{thebibliography}{99}
+@@ -110,5 +120,6 @@
+ \bibitem{BG} S.~G.~Bobkov, F.~G\"otze, \emph{Discrete isoperimetric and Poincar\'e-type inequalities}, Probab.\ Theory Related Fields \textbf{114} (1999), 245--277.
+ \bibitem{BELP} L.~Ben-Efraim, F.~Lust-Piquard, \emph{Poincar\'e type inequalities on the discrete cube and in the CAR algebra}, Probab.\ Theory Related Fields \textbf{141} (2008), no.~3--4, 569--602.
+ \bibitem{DIRX} P.~Durcik, P.~Ivanisvili, J.~Roos, X.~Xie, \emph{Sharp isoperimetric inequalities on the Hamming cube II: the critical exponent}, arXiv:2602.20462 (2026).
++\bibitem{IV} P.~Ivanisvili, A.~Volberg, \emph{Improving Beckner's bound via Hermite functions}, Anal.\ PDE \textbf{10} (2017), no.~4, 929--942.
+ \end{thebibliography}
+ \end{document}

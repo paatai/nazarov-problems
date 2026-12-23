@@ -1,0 +1,7 @@
+k=3..200 step 1: (*) holds for all, at most 9 points per k; smallest ratio tau/((2/k)(1+Nx)) on the grid 1.0553 (k=3)
+k=201..700 step 1: (*) holds for all, at most 4 points per k
+k=720..2500 step 89: (*) holds for all, at most 4 points per k
+
+real	1m40.432s
+user	0m17.044s
+sys	0m0.008s

@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+Output of check_formula.py, 22 December 2026
+mass, no jump 0->1 (expected 1): 1.0000000000008598
+mass, one jump 0->1 (expected < 1): 0.7511368862919097
+principal values on E (expected 0): [-0.0004, -0.0008, 0.0003]

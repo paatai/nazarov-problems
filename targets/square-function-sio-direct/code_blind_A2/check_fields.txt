@@ -1,0 +1,13 @@
+X+X1=E etc: [0, 0, 0] [0, 0, 0] [0, 0, 0]
+H_v(Area^2): [0, 0, 0]  E(Area^2)/Area^2 = 4
+divergences of H_v: [0, 0, 0]
+[a,b]-(a-b): [0, 2*P + 2*Q - 2*R, -2*P + 2*Q - 2*R]  [a,b]+(a-b): [0, 0, 0]
+[a,c]: [-P - Q + R, 0, -P + Q + R]  a= [P, -Q, P - Q]  c= [Q - R, Q, -R]
+[b,c]: [P - Q + R, P - Q - R, 0]  b= [P, P - R, -R]
+  [a,b] = -1*a +1*b
+  [a,c] = -1*a -1*c
+  [b,c] = +1*b -1*c
+H_x in (lam,t,C): [0, 1, 0]
+H_y: [C*exp(t)/2, -C*exp(t) + 1, (1 - C**2)*exp(t)]
+H_z: [C*exp(-t)/2, C*exp(-t) - 1, (1 - C**2)*exp(-t)]
+dP dQ dR / (dlam dt dC) = 8*exp(6*lam) ; 16Area^2 = 1 - C**2 * 4 p^2 q^2

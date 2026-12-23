@@ -1,0 +1,4 @@
+n 7 eps 0.03 k 4 x0 1.008 d2 shift 0.0017 min radius 0.85 T 0.0005 p2 3.6e-17 max violation S,E: -7.1e-11 sign relation -4.68e-07 (Var A/g^2 6.88e-07) gamma-lower 2.1e-04 AM-GM with F(rho): 3.0e-10
+n 7 eps -0.03 k 4 x0 1.004 d2 shift 0.0006 min radius 0.87 T 0.0000 p2 -4.3e-16 max violation S,E: -5.7e-11 sign relation -9.35e-08 (Var A/g^2 7.47e-07) gamma-lower 2.8e-04 AM-GM with F(rho): 0.0e+00
+n 7 eps 0.012 k 6 x0 1.003 d2 shift 0.0001 min radius 0.88 T 0.0000 p2 -3.0e-13 max violation S,E: -8.6e-12 sign relation -5.25e-09 (Var A/g^2 7.05e-09) gamma-lower 1.7e-05 AM-GM with F(rho): 0.0e+00
+n 9 eps 0.02 k 4 x0 1.003 d2 shift 0.0012 min radius 0.91 T 0.0004 p2 1.3e-13 max violation S,E: -9.7e-12 sign relation -2.25e-07 (Var A/g^2 9.73e-08) gamma-lower 4.1e-05 AM-GM with F(rho): 0.0e+00

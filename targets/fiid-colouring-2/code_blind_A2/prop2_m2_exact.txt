@@ -1,0 +1,6 @@
+(d,k) = (5,3): order of the zero of Q at s = 1: 2, roots in (0,1): 1, dF/dt > 0 near s = 1: False   (d-1, (k-1)^2) = (4, 4)   ==> F increasing, then decreasing to 2 E1, so F > E1
+(d,k) = (8,4): order of the zero of Q at s = 1: 1, roots in (0,1): 0, dF/dt > 0 near s = 1: True   (d-1, (k-1)^2) = (7, 9)   ==> F increasing on (0,1], so F > E1
+(d,k) = (9,4): order of the zero of Q at s = 1: 1, roots in (0,1): 2, dF/dt > 0 near s = 1: True   (d-1, (k-1)^2) = (8, 9)   ==> no conclusion here
+(d,k) = (11,5): order of the zero of Q at s = 1: 1, roots in (0,1): 0, dF/dt > 0 near s = 1: True   (d-1, (k-1)^2) = (10, 16)   ==> F increasing on (0,1], so F > E1
+(d,k) = (12,5): order of the zero of Q at s = 1: 1, roots in (0,1): 0, dF/dt > 0 near s = 1: True   (d-1, (k-1)^2) = (11, 16)   ==> F increasing on (0,1], so F > E1
+(d,k) = (13,5): order of the zero of Q at s = 1: 1, roots in (0,1): 2, dF/dt > 0 near s = 1: True   (d-1, (k-1)^2) = (12, 16)   ==> no conclusion here

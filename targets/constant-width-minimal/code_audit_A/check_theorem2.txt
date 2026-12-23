@@ -1,0 +1,11 @@
+(1) Phi identity      : True ; coefficient of b: -alpha*z - beta + 1
+    (5.2) from the triangle inequality: True
+    root^2 = 16 Y^2   : True True
+    Phi(s,1,z(s))     : True
+    T = 9*x**2/25 + 111*x/35 + 142/175 ; T^2-x(7+10x-x^2) = 81*x**4/625 + 2873*x**3/875 + 19667*x**2/30625 - 11351*x/6125 + 20164/30625 ; real roots in [0,1]: 0 ; min on [0,1] = 0.22938
+    alpha^2+2 alpha beta = 392/625 = (14 sqrt2/25)^2: True
+(2) alpha=.56,beta=.28: max |S-q|^2 = 3.97826 (must be < 4) at |p|^2=1.425, q=[-0.963  1.036  0.   ]
+    max_s min_z Phi = 3.97827
+(3) best constant of the method (Phi): 0.7985 at alpha=0.58
+    with z=0 only: 0.7634 at alpha=0.573
+    |p|^2=2: 0.82067 ; ((71-17 sqrt17)/2)^(1/4) = 0.82067

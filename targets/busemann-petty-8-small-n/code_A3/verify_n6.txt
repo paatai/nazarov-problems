@@ -1,0 +1,2 @@
+# Curated by Paata Ivanisvili
+368 of 368 records verified {'range': 51, 'D1': 204, 'F': 106, 'empty': 7}; lambda from 1.003 to 2.666666666666667, cells cover all N: True; 7591491 interval evaluations, 234 s

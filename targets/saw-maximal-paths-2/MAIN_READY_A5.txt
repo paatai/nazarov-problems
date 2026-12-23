@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+N210, second attack, PART 5 (file constructor_A_part5.md; statements in blind_statements_A5.md; hints of level 2 in blind_hints_A5.md). Complete and re-read once as a hostile referee: 13:47 PT, 22 December 2026. Not yet audited.
+Claim L: there are absolute d_0, c_1 > 0 such that for d >= d_0 and every finite law with p_c^site(Z^d) <= P(max) <= c_1 log d / d: P(N_n <= 2^{delta n}) <= e^{-delta n} for all large n (N_n = number of maximal self-avoiding paths with n sites). The critical value is included; no hypothesis on theta(p_c).
+Claim L': the same for the number of open paths with n sites from 0 (statement (Sat)) for p_c < p <= c_1 log d / d.
+Claim M (every d >= 2, p_c <= p < 1): the conjecture follows from the one-box property (Pl).
+Method: exact surgery at a single step; 2(d-1) directions for a small planar room; a step without free direction has probability <= 2 exp(-sqrt d), against (2d)^20 choices per link of a chain.
+Not covered: 3 <= d < d_0 with p_c <= P(max) < 1-q_0(d); d >= d_0 with c_1 log d / d < P(max) < 1-q_0(d). d_0 is not computed (at least e^200 by this proof).
+md5 of constructor_A_part5.md: 4e770278cc8c14fed9289f22f4add6cc
+md5 of blind_statements_A5.md: 149ddd8374ad888d44d6cdaffc73522d
+md5 of blind_hints_A5.md: ae34c2e958fef5acbe00451393e1e1e0

@@ -1,0 +1,5 @@
+two-point inequality: min of the normalized difference 1.38e-16 [>=0]
+d=3: planar triples: min of perimeter/4 - E H = 0.00016 [>=0]; antipodal pairs, largest defect of the equality 4.4e-16
+d=4: planar triples: min of perimeter/4 - E H = 0.00018 [>=0]; antipodal pairs, largest defect of the equality 4.4e-16
+d=6: planar triples: min of perimeter/4 - E H = 0.00003 [>=0]; antipodal pairs, largest defect of the equality 6.7e-16
+d=19: planar triples: min of perimeter/4 - E H = 0.00023 [>=0]; antipodal pairs, largest defect of the equality 4.4e-16

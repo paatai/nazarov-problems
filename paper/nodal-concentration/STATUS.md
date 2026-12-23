@@ -1,3 +1,34 @@
+## Version 1.4 (04:50 PT, 22 December 2026): the optimal exponent is quoted from its paper; the paper stays FINAL
+
+The result p_* = 1 now has a final paper, `paper/nodal-concentration-exponent` (both paper audits: ACCEPT WITH FIXES, all fixes applied). The reference [N087] (problem sheet) is replaced by [Iva26b] (that paper), in the dated note after Corollary 1.3, in Section 1.5 and in Section 9; the power of the logarithm in the quoted upper bound is 3/2 instead of 5/2, as in that paper.
+No theorem, proof or number of a statement changed. The version line is printed on the first page. **The changed sentences were not read by the paper auditors of this paper.** Exact old and new text: `REVISIONS.md`, section "Version 1.4".
+19 pages. `main.tex` md5 `6a51e682827e84db4023a1b8e93356b7`, `main.pdf` md5 `89931654d6f9216ecd74f712e7164976`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+The version before: `main.tex` md5 `c98f13ae49a9e4fe396e260194cf1063`, `main.pdf` md5 `e52c6da9c9fd51483ac071cb3c76cddb`; its record follows.
+
+## Version 1.3 (03:08 PT, 22 December 2026): the optimal exponent is known, p_* = 1; the paper stays FINAL
+
+The question that the paper leaves open has been answered: the optimal exponent in the exponential concentration of N(f_n)/n² is p_* = 1 (sheet N087, Theorem A; for n ≥ n₀(ε)). Changed: the last sentence of the abstract, the dated note after Corollary 1.3, two sentences of Section 1.5, two sentences before the list of questions in Section 9 (questions (1) and (2) are answered); reference [N087] added. The two theorems of the paper are true and unchanged. They are not contained in the new result, because their prefactors do not depend on ε and they hold for all n.
+No theorem, proof or number of a statement changed. The author line is unchanged, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.3".
+Acknowledgments: standard acknowledgment sentence.
+19 pages. `main.tex` md5 `c98f13ae49a9e4fe396e260194cf1063`, `main.pdf` md5 `e52c6da9c9fd51483ac071cb3c76cddb`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+The version before: `main.tex` md5 `fb91b4fdaab8be9616b085a7202f8808`, `main.pdf` md5 `793b981e8fad5aec1381b3c84103a77e`; its record follows.
+
+## Version 1.2 (03:01 PT, 22 December 2026): the bound for the variance is now C n^{5/2}; the paper stays FINAL
+
+The notes of version 1.1 (02:58 PT) had the bound C n³. One minute later the better bound c n ≤ Var N(f_n) ≤ C n^{5/2} was recorded (sheet N096, Theorem 3). Changed: the abstract, the dated note after Corollary 1.3, question (3) of Section 9. The two theorems on concentration are not affected.
+No theorem, proof or number of a statement changed. The author line is unchanged, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.2".
+Acknowledgments: standard acknowledgment sentence.
+19 pages. `main.tex` md5 `fb91b4fdaab8be9616b085a7202f8808`, `main.pdf` md5 `793b981e8fad5aec1381b3c84103a77e`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+The version before: `main.tex` md5 `2aa4cd0c4aa741d719978e92da18f7a4`, `main.pdf` md5 `08ec763ea3a954d73d72eb63709eb726`; its record follows.
+
+## Version 1.1 (02:58 PT, 22 December 2026): a better bound for the variance is known; the paper stays FINAL
+
+Corollary 1.3 (variance at most C_γ n^{10/3+γ}) is no longer the best bound: c n ≤ Var N(f_n) ≤ C n³ (sheet N096). Changed: one sentence in the abstract, a dated note after Corollary 1.3, question (3) of Section 9; reference [N096] added. The two theorems on concentration are not affected. The words "awaiting confirmation" below are of 6 December 2026, 15:28 PT; both auditors confirmed at 15:30 and 15:31 PT.
+No theorem, proof or number of a statement changed. The author line is unchanged, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.1".
+Acknowledgments: standard acknowledgment sentence.
+19 pages. `main.tex` md5 `2aa4cd0c4aa741d719978e92da18f7a4`, `main.pdf` md5 `08ec763ea3a954d73d72eb63709eb726`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+The version before: `main.tex` md5 `2a36bf9bef775492b9c9ad517d63095b`, `main.pdf` md5 `f9d363ddcc34b08bb91c842937ff5386`; its record follows.
+
 # Status — paper/nodal-concentration
 
 - Result: target nodal-concentration (P040-Q1 = P067-Q15, problem N087; also improves N096). In Nazarov–Sodin's exponential
@@ -11,8 +42,10 @@
   paper, the code and this file where such names occur.
 - Build: pdflatex run three times after the revisions; final log clean (no errors, warnings, overfull/underfull boxes or undefined
   references); auxiliary files removed.
-- Status: **revisions applied, awaiting confirmation by both auditors.** Both paper audits returned PASS WITH MINOR REVISIONS
-  (`AUDIT_paper_1.md`, `AUDIT_paper_2.md`); every requested change and the optional suggestions applied are listed in `REVISIONS.md`.
+- Status of version 1: **FINAL**. Both paper audits returned PASS WITH MINOR REVISIONS
+  (`AUDIT_paper_1.md`, `AUDIT_paper_2.md`); every requested change and the optional suggestions applied are listed in `REVISIONS.md`,
+  and both auditors confirmed the revisions with PASS on 6 December 2026, 15:30 and 15:31 PT. (Line corrected on 22 December 2026, 04:20 PT:
+  it still said that the confirmation was awaited.)
 
 ## Contents (19 pages)
 1. Introduction: verbatim quotes of NS09 Theorem 1.1 and Remark 1.2 (arXiv version) and of the ICM 2010 restatement (Theorem 5.7,

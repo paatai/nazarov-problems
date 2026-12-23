@@ -1,0 +1,12 @@
+d= 4: moments -9e-16 +2e-16 +6e-07;  min 2R/(xy) = 2.000e+00;  min (-d/dv)^1F/(xy) = 4.507e-04
+d= 5: moments -4e-12 -2e-13 +7e-07;  min 2R/(xy) = 1.681e-03;  min (-d/dv)^2F/(xy) = 1.535e-10
+d= 6: moments -6e-16 +4e-16 +9e-07;  min 2R/(xy) = 1.344e-06;  min (-d/dv)^2F/(xy) = 8.100e-12
+d= 7: moments -2e-12 +9e-13 +1e-06;  min 2R/(xy) = 1.053e-09;  min (-d/dv)^3F/(xy) = 5.866e-18
+d= 8: moments -8e-16 +4e-16 +1e-06;  min 2R/(xy) = 8.174e-13;  min (-d/dv)^3F/(xy) = 2.691e-19
+d= 9: moments -4e-12 -7e-13 +1e-06;  min 2R/(xy) = 6.309e-16;  min (-d/dv)^4F/(xy) = 3.003e-25
+d=10: moments -4e-16 -2e-16 +1e-06;  min 2R/(xy) = 4.854e-19;  min (-d/dv)^4F/(xy) = 1.314e-26
+d=11: moments -4e-12 +3e-13 +1e-06;  min 2R/(xy) = 3.726e-22;  min (-d/dv)^5F/(xy) = 1.984e-32
+d=13: moments -7e-12 -2e-13 +1e-06;  min 2R/(xy) = 2.186e-28;  min (-d/dv)^6F/(xy) = 1.616e-39
+d=16: moments -4e-16 +4e-16 +2e-06;  min 2R/(xy) = 9.763e-38;  min (-d/dv)^7F/(xy) = 6.546e-48
+d=21: moments -5e-12 -3e-14 +2e-06;  min 2R/(xy) = 2.529e-53;  min (-d/dv)^10F/(xy) = 3.274e-67
+d=30: moments +2e-16 +0e+00 +2e-06;  min 2R/(xy) = 2.202e-81;  min (-d/dv)^14F/(xy) = 1.497e-95

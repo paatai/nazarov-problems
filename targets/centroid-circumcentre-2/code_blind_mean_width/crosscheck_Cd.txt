@@ -1,0 +1,6 @@
+d=2, C=0.4327: confirmed, 21655 boxes, depth 30
+d=3, C=0.6025: confirmed, 27551 boxes, depth 40
+d=4, C=0.6954: confirmed, 24509 boxes, depth 32
+d=5, C=0.7540: confirmed, 29159 boxes, depth 33
+d=6, C=0.7950: confirmed, 29051 boxes, depth 33
+d=4, C=0.7100: confirmed, 9231 boxes, depth 26

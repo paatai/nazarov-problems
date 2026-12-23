@@ -1,0 +1,24 @@
+Curated by Paata Ivanisvili
+Output of code/density.py with another seed: density.py 40 777
+10 samples, squares of side 302 and 151, 16 points per wavelength, 1100 directions [77s]
+  a = 1              4 pi nu = 0.0569 +- 0.0009; minus isotropic +0.0000 +- 0.0000; Var/area: side 151: 0.00355, side 302: 0.00379 (+-0.00170)
+  a = 1+0.5cos2t     4 pi nu = 0.0516 +- 0.0006; minus isotropic -0.0053 +- 0.0013; Var/area: side 151: 0.00331, side 302: 0.00287 (+-0.00128)
+  a = 1+0.9cos2t     4 pi nu = 0.0358 +- 0.0008; minus isotropic -0.0211 +- 0.0015; Var/area: side 151: 0.00335, side 302: 0.00448 (+-0.00200)
+  a = 1+0.5cos4t     4 pi nu = 0.0540 +- 0.0010; minus isotropic -0.0029 +- 0.0007; Var/area: side 151: 0.00461, side 302: 0.00525 (+-0.00235)
+  a = 1+0.9cos4t     4 pi nu = 0.0475 +- 0.0012; minus isotropic -0.0094 +- 0.0010; Var/area: side 151: 0.00463, side 302: 0.00722 (+-0.00323)
+  a = 1+0.5cos6t     4 pi nu = 0.0596 +- 0.0011; minus isotropic +0.0027 +- 0.0009; Var/area: side 151: 0.00440, side 302: 0.00578 (+-0.00259)
+  a = 1+0.9cos6t     4 pi nu = 0.0625 +- 0.0010; minus isotropic +0.0056 +- 0.0011; Var/area: side 151: 0.00592, side 302: 0.00485 (+-0.00217)
+  a = 3 dir, w=0.15  4 pi nu = 0.0702 +- 0.0015; minus isotropic +0.0133 +- 0.0016; Var/area: side 151: 0.01086, side 302: 0.01040 (+-0.00465)
+  a = 3 dir, w=0.05  4 pi nu = 0.0941 +- 0.0052; minus isotropic +0.0372 +- 0.0052; Var/area: side 151: 0.07951, side 302: 0.13956 (+-0.06241)
+  a = 2 dir, w=0.15  4 pi nu = 0.0293 +- 0.0011; minus isotropic -0.0276 +- 0.0010; Var/area: side 151: 0.00304, side 302: 0.00661 (+-0.00295)
+40 samples, squares of side 302 and 151, 16 points per wavelength, 1100 directions [246s]
+  a = 1              4 pi nu = 0.0589 +- 0.0005; minus isotropic +0.0000 +- 0.0000; Var/area: side 151: 0.00388, side 302: 0.00514 (+-0.00115)
+  a = 1+0.5cos2t     4 pi nu = 0.0521 +- 0.0006; minus isotropic -0.0069 +- 0.0007; Var/area: side 151: 0.00516, side 302: 0.00723 (+-0.00162)
+  a = 1+0.9cos2t     4 pi nu = 0.0350 +- 0.0004; minus isotropic -0.0240 +- 0.0007; Var/area: side 151: 0.00374, side 302: 0.00409 (+-0.00092)
+  a = 1+0.5cos4t     4 pi nu = 0.0549 +- 0.0005; minus isotropic -0.0041 +- 0.0004; Var/area: side 151: 0.00417, side 302: 0.00485 (+-0.00108)
+  a = 1+0.9cos4t     4 pi nu = 0.0476 +- 0.0005; minus isotropic -0.0113 +- 0.0006; Var/area: side 151: 0.00373, side 302: 0.00492 (+-0.00110)
+  a = 1+0.5cos6t     4 pi nu = 0.0610 +- 0.0005; minus isotropic +0.0021 +- 0.0004; Var/area: side 151: 0.00518, side 302: 0.00619 (+-0.00138)
+  a = 1+0.9cos6t     4 pi nu = 0.0647 +- 0.0006; minus isotropic +0.0058 +- 0.0006; Var/area: side 151: 0.00723, side 302: 0.00862 (+-0.00193)
+  a = 3 dir, w=0.15  4 pi nu = 0.0726 +- 0.0009; minus isotropic +0.0136 +- 0.0009; Var/area: side 151: 0.01262, side 302: 0.01777 (+-0.00397)
+  a = 3 dir, w=0.05  4 pi nu = 0.1030 +- 0.0026; minus isotropic +0.0441 +- 0.0026; Var/area: side 151: 0.08774, side 302: 0.14179 (+-0.03171)
+  a = 2 dir, w=0.15  4 pi nu = 0.0291 +- 0.0005; minus isotropic -0.0298 +- 0.0007; Var/area: side 151: 0.00269, side 302: 0.00388 (+-0.00087)

@@ -1,0 +1,18 @@
+d = 2, grid 40^2, spacing 0.35, 200 samples, 33 s; multiple (non-Morse) PL vertices skipped: 1; violations of J_ES >= 1(k=d)-1(k=d-1), J_LS >= 1(k=d)-1(k=d-1)-1(k=0): 0
+  ES index k = 2: jumps {1: 3561}
+  ES index k = 1: jumps {-1: 2842, 0: 4285}
+  ES index k = 0: jumps {0: 3586}
+  LS index k = 2: jumps {1: 3561}
+  LS index k = 1: jumps {-1: 2842, 0: 1462, 1: 2823}
+  LS index k = 0: jumps {-1: 3586}
+  boundary vertices (all, regular or critical): {('ES', -1): 274, ('ES', 0): 11726, ('LS', -1): 274, ('LS', 0): 11416, ('LS', 1): 310}
+d = 3, grid 16^3, spacing 0.5, 200 samples, 191 s; multiple (non-Morse) PL vertices skipped: 105; violations of J_ES >= 1(k=d)-1(k=d-1), J_LS >= 1(k=d)-1(k=d-1)-1(k=0): 0
+  ES index k = 3: jumps {1: 2963}
+  ES index k = 2: jumps {-1: 2068, 0: 7527}
+  ES index k = 1: jumps {0: 9570}
+  ES index k = 0: jumps {0: 2897}
+  LS index k = 3: jumps {1: 2963}
+  LS index k = 2: jumps {-1: 2068, 0: 7527}
+  LS index k = 1: jumps {0: 7585, 1: 1985}
+  LS index k = 0: jumps {-1: 2897}
+  boundary vertices (all, regular or critical): {('ES', -1): 22, ('ES', 0): 11978, ('LS', -1): 22, ('LS', 0): 11937, ('LS', 1): 41}

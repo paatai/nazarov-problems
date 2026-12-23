@@ -1,0 +1,15 @@
+Curated by Paata Ivanisvili
+# python3 random_test.py 60 1; python3 random_test.py 60 2 (22 December 2026, 07:30 PT)
+147689 random examples, seed 1. Largest log cost - log D:
+  0.000000  (log cost 13.36325, log D 13.36325, M = 11.5488, n = 6, K = [1, 2, 3, 4, 5, 6], atoms [(11.5488, 0.01298)])
+  0.000000  (log cost 13.32575, log D 13.32575, M = 11.4633, n = 6, K = [1, 2, 3, 4, 5, 6], atoms [(11.4633, 1.28571)])
+  0.000000  (log cost 9.06032, log D 9.06032, M = 4.6042, n = 6, K = [1, 2, 3, 4, 5, 6], atoms [(4.6042, 0.00491)])
+  0.000000  (log cost 13.53972, log D 13.53972, M = 11.9585, n = 6, K = [1, 2, 3, 4, 5, 6], atoms [(11.9585, 0.59167)])
+  0.000000  (log cost 10.96518, log D 10.96518, M = 7.0525, n = 6, K = [1, 2, 3, 4, 5, 6], atoms [(0.8742, 1.0), (1.2465, 11.0), (4.869, 11.0), (0.0067, 8.0), (0.0384, 7.0), (0.0178, 1.0)])
+174026 random examples, seed 2. Largest log cost - log D:
+  0.000000  (log cost 10.78193, log D 10.78193, M = 6.7796, n = 6, K = [1, 2, 3, 4, 5, 6], atoms [(6.7796, 0.00519)])
+  0.000000  (log cost 7.98176, log D 7.98176, M = 4.6407, n = 5, K = [1, 2, 3, 4, 5], atoms [(1.584, 0.27273), (3.0567, 0.27273)])
+  0.000000  (log cost 8.94379, log D 8.94379, M = 4.4797, n = 6, K = [1, 2, 3, 4, 5, 6], atoms [(4.4797, 2.0)])
+  0.000000  (log cost 10.61118, log D 10.61118, M = 6.5331, n = 6, K = [1, 2, 3, 4, 5, 6], atoms [(0.7566, 5.0), (2.2814, 1.0), (1.4013, 1.0), (2.0938, 2.0)])
+  0.000000  (log cost 11.67134, log D 11.67134, M = 8.1894, n = 6, K = [1, 2, 3, 4, 5, 6], atoms [(8.1894, 0.01703)])
+(Positions are modulo 1: all atoms of each of these examples lie at one point.)

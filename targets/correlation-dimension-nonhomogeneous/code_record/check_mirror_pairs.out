@@ -1,0 +1,44 @@
+== Part 1 (exact): the mirror symmetry
+ lam=1/4 w=3/5+4/5i t=(Fraction(1, 1), Fraction(0, 1)): f_2 = sigma f_1 sigma, z_2 parallel to (lam w-1)t, Pi_e sigma = Pi_e: ok
+ lam=3/10 w=5/13+12/13i t=(Fraction(2, 1), Fraction(-1, 1)): f_2 = sigma f_1 sigma, z_2 parallel to (lam w-1)t, Pi_e sigma = Pi_e: ok
+ lam=1/40 w=-7/25+24/25i t=(Fraction(1, 1), Fraction(3, 1)): f_2 = sigma f_1 sigma, z_2 parallel to (lam w-1)t, Pi_e sigma = Pi_e: ok
+== Part 2 (exact): all words of length n with n/2 letters of each kind; classes of equal maps x -> lam^n x + c_w
+ lam=1/4 w=3/5+4/5i: (n, classes, 'one class per path |S|, 2^L words in it')=[(2, 1, 'ok'), (4, 2, 'ok'), (6, 5, 'ok'), (8, 14, 'ok'), (10, 42, 'ok'), (12, 132, 'ok'), (14, 429, 'ok')]
+ lam=3/10 w=5/13+12/13i: (n, classes, 'one class per path |S|, 2^L words in it')=[(2, 1, 'ok'), (4, 2, 'ok'), (6, 5, 'ok'), (8, 14, 'ok'), (10, 42, 'ok'), (12, 132, 'ok'), (14, 429, 'ok')]
+ lam=1/40 w=-7/25+24/25i: (n, classes, 'one class per path |S|, 2^L words in it')=[(2, 1, 'ok'), (4, 2, 'ok'), (6, 5, 'ok'), (8, 14, 'ok'), (10, 42, 'ok'), (12, 132, 'ok'), (14, 429, 'ok')]
+== Part 3: bound (A) of the sheet with the merged weights 2^L 2^-n against the closed form (times log(1/lam))
+ q= 1.1: bounds for n=[2, 4, 10, 40, 200, 6000]: ['3.812309', '2.855085', '1.879431', '1.084993', '0.769826', '0.674133'] -> closed form 0.670674 < bound of Theorem E 0.686720 < log 2 = 0.693147: ok; a_kmax=0.12552780, limit 0.12552780: ok
+ q= 1.5: bounds for n=[2, 4, 10, 40, 200, 1200]: ['1.039721', '0.888354', '0.744463', '0.642756', '0.611373', '0.604776'] -> closed form 0.603456 < bound of Theorem E 0.652777 < log 2 = 0.693147: ok; a_kmax=0.45308184, limit 0.45308184: ok
+ q= 2.0: bounds for n=[2, 4, 10, 40, 200, 600]: ['0.693147', '0.637361', '0.588910', '0.559442', '0.551333', '0.549982'] -> closed form 0.549306 < bound of Theorem E 0.599034 < log 2 = 0.693147: ok; a_kmax=0.66666667, limit 0.66666667: ok
+ q= 3.0: bounds for n=[2, 4, 10, 40, 200, 600]: ['0.519860', '0.505138', '0.494178', '0.488404', '0.486863', '0.486606'] -> closed form 0.486478 < bound of Theorem E 0.509918 < log 2 = 0.693147: ok; a_kmax=0.85714286, limit 0.85714286: ok
+ q=10.0: bounds for n=[2, 4, 10, 40, 200, 600]: ['0.385082', '0.385055', '0.385038', '0.385030', '0.385028', '0.385028'] -> closed form 0.385027 < bound of Theorem E 0.385082 < log 2 = 0.693147: ok; a_kmax=0.99902248, limit 0.99902248: ok
+ closed form < log 2 for all q>1 because 4(2^q-1) < 4^q iff (2^q-2)^2 > 0; q -> oo: closed form -> (log 2)/2
+== Part 4: Section 8.2, exact parts
+ n=  2: rho_n 3^{n/2} = 1.500000, part with S_n=0 times 3^{n/2} = 0.750000 (claim <= 1)
+ n= 10: rho_n 3^{n/2} = 1.902145, part with S_n=0 times 3^{n/2} = 0.672981 (claim <= 1)
+ n= 40: rho_n 3^{n/2} = 1.999253, part with S_n=0 times 3^{n/2} = 0.666683 (claim <= 1)
+ n=120: rho_n 3^{n/2} = 2.000000, part with S_n=0 times 3^{n/2} = 0.666667 (claim <= 1)
+ sup over n <= 120 of rho_n 3^{n/2} = 2.3094
+ lam=1/40 (both constants increase with lam): |G| <= 3.1026 lam (claimed 5), |G'| <= 7.3616 lam k (claimed 11): ok
+ sqrt(1-36 lam^2) - 11 lam >= 1/2 at lam=1/40 (exact): ok
+== Part 5: Section 8.2, numerical falsification tests
+ lam=1/40, 60 random (k,v,v'): max of |{gamma: |F| <= rho}|/rho = 4.222 (claim <= 8; 4 is the value for sin(k gamma))
+ lam=1/40 gamma=0.193990 (12870 paths): exponents over lam^2: ['0.1329', '0.1407', '0.1441', '0.1459', '0.1469']; log3/(2log(1/lam))=0.1489, s=0.1879
+     C(lam^n) 3^{n/2} for n=[2, 4, 6, 8, 10, 12]: ['1.5000', '1.6875', '1.7930', '1.8580', '1.9001', '1.9282']
+ lam=1/40 gamma=0.410576 (12870 paths): exponents over lam^2: ['0.1344', '0.1413', '0.1443', '0.1459', '0.1469']; log3/(2log(1/lam))=0.1489, s=0.1879
+     C(lam^n) 3^{n/2} for n=[2, 4, 6, 8, 10, 12]: ['1.5000', '1.6699', '1.7666', '1.8280', '1.8688', '1.8966']
+ lam=1/40 gamma=1.388650 (12870 paths): exponents over lam^2: ['0.1329', '0.1407', '0.1440', '0.1458', '0.1468']; log3/(2log(1/lam))=0.1489, s=0.1879
+     C(lam^n) 3^{n/2} for n=[2, 4, 6, 8, 10, 12]: ['1.5000', '1.6875', '1.7930', '1.8589', '1.9021', '1.9313']
+ lam=1/40 gamma=0.330744 (12870 paths): exponents over lam^2: ['0.1329', '0.1407', '0.1440', '0.1458', '0.1468']; log3/(2log(1/lam))=0.1489, s=0.1879
+     C(lam^n) 3^{n/2} for n=[2, 4, 6, 8, 10, 12]: ['1.5000', '1.6875', '1.7930', '1.8589', '1.9021', '1.9313']
+ lam=1/100 gamma=0.879283 (12870 paths): exponents over lam^2: ['0.1065', '0.1127', '0.1154', '0.1168', '0.1176']; log3/(2log(1/lam))=0.1193, s=0.1505
+     C(lam^n) 3^{n/2} for n=[2, 4, 6, 8, 10, 12]: ['1.5000', '1.6875', '1.7930', '1.8589', '1.9021', '1.9313']
+ lam=1/100 gamma=1.382493 (12870 paths): exponents over lam^2: ['0.1065', '0.1127', '0.1154', '0.1168', '0.1176']; log3/(2log(1/lam))=0.1193, s=0.1505
+     C(lam^n) 3^{n/2} for n=[2, 4, 6, 8, 10, 12]: ['1.5000', '1.6875', '1.7930', '1.8589', '1.9021', '1.9313']
+ lam=1/100 gamma=2.844368 (12870 paths): exponents over lam^2: ['0.1065', '0.1127', '0.1154', '0.1168', '0.1176']; log3/(2log(1/lam))=0.1193, s=0.1505
+     C(lam^n) 3^{n/2} for n=[2, 4, 6, 8, 10, 12]: ['1.5000', '1.6875', '1.7930', '1.8589', '1.9021', '1.9313']
+ lam=1/100 gamma=1.571154 (12870 paths): exponents over lam^2: ['0.1065', '0.1127', '0.1154', '0.1168', '0.1176']; log3/(2log(1/lam))=0.1193, s=0.1505
+     C(lam^n) 3^{n/2} for n=[2, 4, 6, 8, 10, 12]: ['1.5000', '1.6875', '1.7930', '1.8589', '1.9021', '1.9313']
+ The exponents tend to log3/(2log(1/lam)) only at the rate of the spectral gap: on the paths that avoid 0 the transfer operator has norm 1/2,
+ the eigenvalue is 3^{-1/2}, so the relative error per two steps decreases by the factor (3/4) (times a power of n). C(lam^n) 3^{n/2} converges.
+ same exponents for rho_n itself, lam=1/40, n=2,4,...,28: ['0.1329', '0.1407', '0.1440', '0.1458', '0.1468', '0.1475', '0.1479', '0.1482', '0.1484', '0.1486', '0.1487', '0.1487', '0.1488', '0.1488']

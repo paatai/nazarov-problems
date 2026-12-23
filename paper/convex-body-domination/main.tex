@@ -48,7 +48,7 @@
 \keywords{Convex body domination, sparse domination, Calder\'on--Zygmund operators, Hilbert transform, Haar shifts, John ellipsoid, $\ell$-position}
 
 \begin{abstract}
-Nazarov, Petermichl, Treil and Volberg introduced convex body domination for operators acting on $\R^n$-valued functions and asked, in effect, whether scalar sparse domination of an operator $T$ always implies convex body domination of its coordinatewise extension. For $(r,s)$ sparse forms with $1/r+1/s>1$ this was proved by Laukkarinen and Lorist with a constant $O(n^{1+1/r+1/s})$. We study how the best constants, normalized as $C/\eta$ where $\eta$ is the sparseness parameter, depend on $n$. For the sibling Haar shift and for the Hilbert transform, which have scalar sparse bounds with absolute constants, we show that the convex body $(r,s)$ sparse form constant is at least $c_\sigma n$ for $r,s\in[1,2]$ with $\sigma=1/r+1/s>1$, and that the pointwise convex body constant is at least $c\sqrt n$. Hence, for such $r,s$, the exponent of $n$ in any general implication from scalar to convex body $(r,s)$ sparse forms is at least $1$. For Calder\'on--Zygmund operators with Dini continuous kernels we show that the pointwise constant is $O(n)$ and the $(1,1)$ form constant is $O(n\log(n+1))$; the argument combines an $\ell^2_n$-valued version of Lerner's local estimate, whose constant does not depend on $n$, with the John position and the $\ell$-position of convex bodies, respectively. For the Hilbert transform the form constants therefore grow like $n$ up to a logarithm. We also show that pointwise convex body domination is equivalent to scalar domination of all functions $\theta\cdot f$ by one sparse family, and that it implies $(1,1)$ convex body form domination with a loss of at most $\sqrt{\pi/2}\,n$.
+Nazarov, Petermichl, Treil and Volberg introduced convex body domination for operators acting on $\R^n$-valued functions and asked, in effect, whether scalar sparse domination of an operator $T$ always implies convex body domination of its coordinatewise extension. For $(r,s)$ sparse forms with $1/r+1/s>1$ this was proved by Laukkarinen and Lorist with a constant $O(n^{1+1/r+1/s})$; after this paper was written they proved it for these forms and pointwise with constants $O(n)$, which answers the question. We study how the best constants, normalized as $C/\eta$ where $\eta$ is the sparseness parameter, depend on $n$. For the sibling Haar shift and for the Hilbert transform, which have scalar sparse bounds with absolute constants, we show that the convex body $(r,s)$ sparse form constant is at least $c_\sigma n$ for $r,s\in[1,2]$ with $\sigma=1/r+1/s>1$, and that the pointwise convex body constant is at least $c\sqrt n$. Hence, for such $r,s$, the exponent of $n$ in any general implication from scalar to convex body $(r,s)$ sparse forms is at least $1$. For Calder\'on--Zygmund operators with Dini continuous kernels we show that the pointwise constant is $O(n)$ and the $(1,1)$ form constant is $O(n\log(n+1))$; the argument combines an $\ell^2_n$-valued version of Lerner's local estimate, whose constant does not depend on $n$, with the John position and the $\ell$-position of convex bodies, respectively. For the Hilbert transform the form constants therefore grow like $n$ up to a logarithm; by the later result the logarithm is not needed. We also show that pointwise convex body domination is equivalent to scalar domination of all functions $\theta\cdot f$ by one sparse family, and that it implies $(1,1)$ convex body form domination with a loss of at most $\sqrt{\pi/2}\,n$.
 \end{abstract}
 
 \maketitle
@@ -114,7 +114,7 @@ In this language the quoted passage leads to the following questions.
 \end{enumerate}
 \end{question}
 
-\subsection{Known results}
+\subsection{Known results}\label{ss:known}
 \begin{enumerate}
 \item Nazarov, Petermichl, Treil and Volberg proved $(\PW_n)$ for every $n$ for Calder\'on--Zygmund operators with Dini continuous kernels~\cite[Theorem~3.4]{NPTV} and for big Haar shifts and paraproducts~\cite[Theorem~3.7]{NPTV}. Both results go through the abstract reduction~\cite[Lemma~3.2]{NPTV}, which deduces a vector-valued local estimate from a scalar local estimate with three properties (recalled in Remark~\ref{r:NPTV}). Its proof normalizes $\cb{f}$ by the John ellipsoid and applies the scalar hypothesis with parameter $\delta/n$ to $n$ coordinate functions; for fixed $\delta$ this gives a constant of order $n^2$ (the factor $Cd^2$ in the penultimate display of that proof, in their notation).
 \item Hyt\"onen~\cite[Proposition~4.6 and Corollary~5.4]{Hyt} showed that a scalar single-scale estimate with exceptional set of relative measure $\varepsilon$, required for every disjoint family of cubes covering the exceptional cubes, implies convex body domination of sparse forms with constant $cn^{3/2}$ and a $(1-n\varepsilon)$-sparse family.
@@ -122,7 +122,9 @@ In this language the quoted passage leads to the following questions.
 \item The scalar local estimate behind pointwise sparse domination of Dini Calder\'on--Zygmund operators goes back to Lerner~\cite[(3.4)]{Ler16} (in a formally slightly weaker form; see the discussion in~\cite[Example~5.7]{Hyt} and~\cite[proof of Theorem~3.4]{NPTV}). Hyt\"onen~\cite[Example~5.10]{Hyt} observes that the same argument applies to Banach space valued functions.
 \item For comparison, Lorist and Nieraeth~\cite{LoN} proved that scalar sparse domination implies sparse domination for functions with values in tuples of quasi-Banach function spaces satisfying a UMD-type condition. There the averages are scalar (averages of norms) and convex bodies do not appear.
 \end{enumerate}
-As far as we know, (Q-pw) is open, and the growth rates in (Q-rate) have not been determined.
+When this paper was written, (Q-pw) was open as far as we knew, and the growth rates in (Q-rate) had not been determined.
+
+\emph{Note added in version 1.1.} Version~2 of the preprint \cite{LL} (10~December 2026) answers (Q-pw), and (Q-form) for $1/r+1/s>1$, in the affirmative, with a linear dependence on $n$. By its Theorem~A (with the argument of Remark~\ref{r:complex} for real scalars), $\gamma^{r,s}_n(\Lambda)\lesssim_{d,r,s}n\,\gamma^{r,s}_1(\Lambda)$ for $1\le r,s<\infty$, $1/r+1/s>1$, and $\gpw_n(T)\lesssim_dn\,\gpw_1(T)$. By its Remark~4.6 the dependence on $n$ cannot be improved in general if the sparseness parameter is fixed. In particular $\gamma^{1,1}_n(T)\lesssim_Tn$ for Dini Calder\'on--Zygmund operators, so the logarithm in Theorem~\ref{t:intro-czo-form} is not needed, and $\gamma^{1,1}_n(H)$ is of order $n$. The order of $\gpw_n(H)$, between $\sqrt n$ and $n$, is not settled. Apart from the abstract and Section~\ref{s:open}, the rest of the text is that of version~1.
 
 \subsection{Results}
 The reformulation and the comparison of the two notions are elementary.
@@ -758,7 +760,7 @@ Two features of the proofs above matter for the dependence on $n$. First, the st
 \section{Open problems}\label{s:open}
 
 \subsection{The pointwise question and a missing lemma}
-Question (Q-pw) remains open. The proof of Theorem~\ref{t:intro-czo-pw} isolates what is needed.
+Question (Q-pw) was open when this paper was written; it has been answered since in the affirmative \cite[version~2, Theorem~A]{LL}, by a different method (see the note in \S\ref{ss:known}). The proof of Theorem~\ref{t:intro-czo-pw} isolates what is needed for the approach of this paper.
 
 \begin{definition}
 Let $0<\varepsilon_0\le1$ and $c>0$. A linear operator $T\colon L^\infty_c(\R^d)\to L^1_\loc(\R^d)$ satisfies $(\mathrm{ML})(\varepsilon_0,c)$ if for every $n\ge1$, every $F\in L^\infty_c(\R^d;\R^n)$ and every cube $P$ there are pairwise disjoint cubes $P_j\subset P$ with $\sum_j|P_j|\le(1-\varepsilon_0)|P|$ such that
@@ -784,8 +786,8 @@ The abstract reduction~\cite[Lemma~3.2]{NPTV} assumes, for a fixed $r\ge1$, that
 \subsection{The gaps}
 \begin{enumerate}
 \item \emph{Pointwise bounds.} For the Hilbert transform, $\sqrt n\lesssim\gpw_n(H)\lesssim n$. The lower bound loses a factor $\sqrt n$ compared with Theorem~\ref{t:intro-forms} in the fine block of Corollary~\ref{c:J}: for a fixed vector $b=g(x)$, whose length can be of order $\sqrt n$, the average $\av{|b\cdot f^{\Fi}|}_J$ is controlled only by the trace bound used there. The upper bound loses in the step $AD_P(x)\in c_*\av{|AF|}_{3P}B_V$ of the proof of Theorem~\ref{t:intro-czo-pw}, which uses only the length of $AD_P(x)$; with this step the loss is at least of order $n$ when $\cb{f}_{3P}$ is a cube, whatever the frame (Remark~\ref{r:cube}). Is $\gpw_n(H)$ of order $\sqrt n$, of order $n$, or neither?
-\item \emph{Forms.} For Dini Calder\'on--Zygmund operators, $\gamma^{1,1}_n(H)\gtrsim n$ and $\gamma^{1,1}_n(T)\lesssim_Tn\log(n+1)$. Is the logarithm necessary? Our argument gives the bound $n$ times the best constant in Theorem~\ref{t:MM} for the bodies $\cb{f}_{3P}$ that occur.
-\item \emph{General forms.} For bilinear forms with $(r,s)$ sparse bounds, $1/r+1/s>1$, the known loss is at most of order $n^{1+1/r+1/s}$~\cite[Theorem~A]{LL}, and for $r,s\in[1,2]$ a loss of order at least $n$ is necessary (Theorem~\ref{t:intro-forms} with Remark~\ref{r:complex}); for $r>2$ or $s>2$ we have no lower bound. Is the optimal exponent equal to $1$?
+\item \emph{Forms.} For Dini Calder\'on--Zygmund operators, $\gamma^{1,1}_n(H)\gtrsim n$ and $\gamma^{1,1}_n(T)\lesssim_Tn\log(n+1)$. Is the logarithm necessary? (No, by version~2 of \cite{LL}; see the note in \S\ref{ss:known}.) Our argument gives the bound $n$ times the best constant in Theorem~\ref{t:MM} for the bodies $\cb{f}_{3P}$ that occur.
+\item \emph{General forms.} For bilinear forms with $(r,s)$ sparse bounds, $1/r+1/s>1$, the known loss is at most of order $n^{1+1/r+1/s}$~\cite[Theorem~A]{LL}, and for $r,s\in[1,2]$ a loss of order at least $n$ is necessary (Theorem~\ref{t:intro-forms} with Remark~\ref{r:complex}); for $r>2$ or $s>2$ we have no lower bound. Is the optimal exponent equal to $1$? (Yes, by version~2 of \cite{LL}, Theorem~A(i) and Remark~4.6, for each fixed sparseness parameter.)
 \item \emph{From pointwise bounds to forms.} The factor in Proposition~\ref{p:intro-ref}(2) is at most $\sqrt{\pi/2}\,n$, and the factor in Lemma~\ref{l:pw-form}, on which it rests, is at least $\sqrt n$ (Remark~\ref{r:pwform-sharp}). We do not know the best factor in Proposition~\ref{p:intro-ref}(2).
 \end{enumerate}
 
@@ -798,7 +800,7 @@ Indeed, $E=r(AK)A^{-1}B\subset K$ is an ellipsoid; write $E=SB$ with $S$ symmetr
 \end{remark}
 
 \subsection*{Acknowledgments}
-This work was done with Grok Bot and Cursor agents.
+The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \begin{thebibliography}{NPTV17}
 
@@ -818,7 +820,7 @@ A.~K. Lerner, \emph{On pointwise estimates involving sparse operators}, New York
 D.~R. Lewis, \emph{Ellipsoids defined by Banach ideal norms}, Mathematika \textbf{26} (1979), no.~1, 18--29.
 
 \bibitem[LL26]{LL}
-A.~Laukkarinen and E.~Lorist, \emph{Sparse domination implies convex body domination}, arXiv:2608.24802 (2026).
+A.~Laukkarinen and E.~Lorist, \emph{Sparse domination implies convex body domination}, preprint, arXiv:2608.24802, version~1 (25~August 2026) and version~2 (10~December 2026). The numbers of statements refer to version~1, unless version~2 is named.
 
 \bibitem[LN19]{LN}
 A.~K. Lerner and F.~Nazarov, \emph{Intuitive dyadic calculus: the basics}, Expo. Math. \textbf{37} (2019), no.~3, 225--265.

@@ -1,0 +1,45 @@
+% Curated by Paata Ivanisvili
+% Corrected sheet text (variant 2) for problem N051 (problems/N051-*/problem.tex): short pointer to item (4) of the section "Our progress"
+% of the sheet N052, from hostile audit B (targets/reflectionless-liouville/audit_hostile_B.md). It replaces the blocks *-S of
+% code_audit_A/n051_text.tex (md5 14505de3679aa50db845f85f5b259b07). Only macros and environments of the present preamble are used.
+% No new preamble line and no new bibliography entry is needed. Blocks are delimited by %<*name> and %</name>.
+%
+% Changes with respect to code_audit_A/n051_text.tex: wording only (the blocks *-S contained nothing about non-integer s). The dichotomy
+% is stated with the word "flat" explained, and the proof sketch says why the equation holds for functions v that are only bounded below.
+%
+% The present sheet already contains variant 1. Each block below replaces the corresponding text of variant 1 in the sheet, as indicated.
+
+% ======================================================================================================================
+% (1) HEADER. Replaces the lines from "N052: the case $n=d-1$ when the support bounds a uniformly rectifiable domain" to
+%     "it --- see the section \emph{Our progress} below."
+% ======================================================================================================================
+%<*status-S>
+N052: the case $n=d-1$ when the support bounds a uniformly rectifiable domain (for example a Lipschitz graph, or the boundary
+of a two-sided chord-arc domain) or lies in a half-space, and every $n$ when the support stays within bounded distance of an
+$n$-plane --- see the section \emph{Our progress} below.
+%</status-S>
+
+% ======================================================================================================================
+% (2) SECTION "Our progress". Replaces the paragraph that begins with "\medskip\noindent\emph{Supports near an $n$-plane, for every $n$}"
+%     and ends with "that bounded solutions are constant."
+% ======================================================================================================================
+%<*item-S>
+\medskip\noindent\emph{A half-space theorem, for every $n$} (item~(4) of the progress section of problem N052). Let $1\le n\le d-1$ and let
+$\mu$ be a non-trivial $n$-AD-regular measure on $\R^d$ that is reflectionless for the $n$-Riesz transform. Then the closed convex hull of
+$\operatorname{supp}\mu$ is an affine subspace $V$ of $\R^d$, and either $\dim V=n$ and $\mu=c\,\mathcal H^n|_V$ with $c>0$, or
+$\dim V\ge n+1$. In particular, $\mu$ is of the form $c\,\mathcal H^n|_L$ for an $n$-plane $L$ if $n=d-1$ and $\operatorname{supp}\mu$ lies
+in a half-space, and, for every $n$, if $\operatorname{supp}\mu$ stays within bounded distance of an $n$-plane. The $L^2(\mu)$ bound in the
+definition of a good measure is not needed. The proof first shows that $\int v(x)(1+|x|)^{-n-1}\,d\mu(x)<\infty$ for every affine
+function $v$ that is nonnegative on $\operatorname{supp}\mu$. Then the reflectionless condition gives
+$\iint(v(x)-v(y))(f(x)-f(y))|x-y|^{-n-1}\,d\mu(x)\,d\mu(y)=0$ for all compactly supported Lipschitz $f$, and this forces such a $v$ to be
+constant on $\operatorname{supp}\mu$.
+%</item-S>
+
+% ======================================================================================================================
+% (3) "What remains". Replaces the two items of that list.
+% ======================================================================================================================
+%<*remains-S>
+\item $n=d-1$ for supports that do not lie in a half-space and do not bound a UR domain, for example one-sided or non-separating
+supports;
+\item $2\le n\le d-2$ for supports whose closed convex hull is an affine subspace of dimension at least $n+1$.
+%</remains-S>

@@ -435,3 +435,16 @@ and for Lemma~\ref{lem:noweight}, which concerns the limits of our method (Remar
 - **Audit 2 O5** (Remark 7.7(a), "whose proof uses the Denjoy--Carleman theorem"): superseded by audit 1 O3, which deletes the same clause.
 
 Audit 2's observation on Lemma 7.2(b) asks for no change. Its note for `STATUS.md` (item 11, the Rudin locators) is taken up in `STATUS.md`, part "Version 2", which also records the version-2 audits and this revision.
+
+# Version 2, revision 2 (22:03 PT, 21 December 2026): status of the question
+
+The question of [NZ, Section 5] under (1.2) (the "Question") and Problem 6.3 have been answered since, in the negative (`targets/smooth-backward-nonuniqueness/AUDIT.md`; sheet N181). Exactly eight lines of `main.tex` differ from version 2, revision 1:
+- l. 45 (abstract): "For general smooth G the question remains open, and so does ..." → "... was open when this paper was written; it has been answered since, in the negative (see the note in the last section). The case of general log-convex sequences ... remains open; ...".
+- l. 81 (introduction, last sentence of the paragraph): "remains open" → "was open when this paper was written; it has been answered since, in the negative (see the note in Section 8)".
+- l. 176 (introduction, "Smooth counterexamples"): the same for the Question; "a hypothetical counterexample" → "any counterexample"; "which is open" (Problem 6.3) → "this problem has been answered since as well, also in the negative".
+- l. 567 (first sentence of Section 6): "a hypothetical counterexample" → "any counterexample", and one sentence that points to the note.
+- l. 601 (before Problem 6.3): "which we have not been able to solve" → "which was open when this paper was written; its answer is negative (see the note in Section 8)".
+- l. 622 (Remark 6.5(a)): one sentence in parentheses added: the examples found since answer both questions.
+- l. 977 (Section 8, "General smooth nonlinearities"): "was open when this paper was written", followed by a dated note with the result (no proof; "will be given elsewhere"). The last sentence ("a positive answer to Problem 6.3 would settle it") was deleted.
+- l. 979 (Section 8, "Intermediate regularity"): "it was open when this paper was written. By the note above the answer is yes, even for G in C^∞"; the remark that the results of the paper do not apply was deleted.
+No statement, proof, number or reference of the paper changed. `main.tex` md5 3c066f1e366bc5576f590c1e267fcac8; `main.pdf` 26 pages, md5 e0938c7a43c33aebd9bbc01a5b77fbb8; four runs, clean log.

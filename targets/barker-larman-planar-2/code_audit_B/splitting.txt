@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+delta=0.2   c=+1  sup|rho|=1.924e-08  ratio to exp(-pi^2/(2 delta)): 1.000e+03  growth at Im x=1,2 divided by e^{2pi Im x}: 0.691 nan   log(sup)/log(delta)=11.0
+delta=0.2   c=-1  sup|rho|=9.463e-11  ratio to exp(-pi^2/(2 delta)): 4.918e+00  growth at Im x=1,2 divided by e^{2pi Im x}: 0.532 0.805   log(sup)/log(delta)=14.3
+delta=0.15  c=+1  sup|rho|=7.504e-12  ratio to exp(-pi^2/(2 delta)): 1.456e+03  growth at Im x=1,2 divided by e^{2pi Im x}: 0.505 0.580   log(sup)/log(delta)=13.5
+delta=0.15  c=-1  sup|rho|=2.069e-14  ratio to exp(-pi^2/(2 delta)): 4.013e+00  growth at Im x=1,2 divided by e^{2pi Im x}: 0.500 0.500   log(sup)/log(delta)=16.6
+delta=0.12  c=+1  sup|rho|=2.587e-15  ratio to exp(-pi^2/(2 delta)): 1.873e+03  growth at Im x=1,2 divided by e^{2pi Im x}: 0.508 0.508   log(sup)/log(delta)=15.8
+delta=0.12  c=-1  sup|rho|=4.256e-18  ratio to exp(-pi^2/(2 delta)): 3.080e+00  growth at Im x=1,2 divided by e^{2pi Im x}: 0.528 0.528   log(sup)/log(delta)=18.9
+delta=0.1   c=+1  sup|rho|=8.426e-19  ratio to exp(-pi^2/(2 delta)): 2.276e+03  growth at Im x=1,2 divided by e^{2pi Im x}: 0.514 0.514   log(sup)/log(delta)=18.1
+delta=0.1   c=-1  sup|rho|=1.006e-21  ratio to exp(-pi^2/(2 delta)): 2.718e+00  growth at Im x=1,2 divided by e^{2pi Im x}: 0.502 0.502   log(sup)/log(delta)=21.0
+delta=0.08  c=+1  sup|rho|=4.863e-24  ratio to exp(-pi^2/(2 delta)): 2.995e+03  growth at Im x=1,2 divided by e^{2pi Im x}: 0.502 0.502   log(sup)/log(delta)=21.3
+delta=0.08  c=-1  sup|rho|=3.556e-27  ratio to exp(-pi^2/(2 delta)): 2.190e+00  growth at Im x=1,2 divided by e^{2pi Im x}: 0.501 0.501   log(sup)/log(delta)=24.1
+delta=0.06  c=+1  sup|rho|=7.340e-33  ratio to exp(-pi^2/(2 delta)): 3.846e+03  growth at Im x=1,2 divided by e^{2pi Im x}: 0.537 0.537   log(sup)/log(delta)=26.3
+delta=0.06  c=-1  sup|rho|=3.070e-36  ratio to exp(-pi^2/(2 delta)): 1.608e+00  growth at Im x=1,2 divided by e^{2pi Im x}: 0.513 0.513   log(sup)/log(delta)=29.1

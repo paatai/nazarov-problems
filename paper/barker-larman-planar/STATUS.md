@@ -1,3 +1,31 @@
+## Version 1.4 (19:35 PT, 22 December 2026): two open problems of Section 8 are answered; the paper stays FINAL
+
+Items (1) and (6) of Section 8 now have answers that follow from `paper/barker-larman-counterexample`, Theorem 3: there are different bodies with real-analytic boundaries and equal tangent chords near every disc of radius ≥ 1, and there is no stability estimate in classes that contain these bodies near √2·B. Version line changed. No new reference.
+No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`.
+`main.tex` md5 `8ad1e0d37737f441b01a6869fa586c8f`, `main.pdf` md5 `b6359ea2c85320c43063b4e8d565166b`, 15 pages.
+The text before (commit 807d3bcb): `main.tex` md5 `d1c136c4618aa0715fd1e4622f1a1cc9`, `main.pdf` md5 `80e194fc7f2c6fec6aa5e38faf708b61`. The record of that text follows.
+
+## Version 1.3 (17:15 PT, 22 December 2026): credits added; the paper stays FINAL
+
+Section 1.2 has a new item on inner bodies other than a disc (Conjecture 2 of Barker and Larman fails there, A. Vázquez Velasco), and Section 1.5 says that the equality of the rotation numbers and the parity of their denominator were proved by A. Kravatskiy 16 hours before our proof. Four references added. Sources: A. Vázquez Velasco (17 and 18 December 2026) and A. Kravatskiy (7 December 2026, 21:03 PT); all texts are public drafts, not refereed. Checked by us: only the planar example with two ellipses, by hand and numerically.
+No theorem, proof or number changed. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.3".
+15 pages. `main.tex` md5 `d1c136c4618aa0715fd1e4622f1a1cc9`, `main.pdf` md5 `80e194fc7f2c6fec6aa5e38faf708b61`. No warnings, no undefined references, no overfull or underfull boxes.
+Version 1.2, the text before: `main.tex` md5 `bc20bfc69ac3612ada62d9b01348b3b8`, `main.pdf` md5 `3c45ddccb26b85d28b0509c8dda08d10`; its record follows.
+
+## Version 1.2 (01:31 PT, 22 December 2026): the planar question is answered in a companion paper; the paper stays FINAL
+
+The planar conjecture of Barker and Larman is disproved in `paper/barker-larman-counterexample` (sheet N116, `targets/barker-larman-planar-2/AUDIT.md`): two different bodies with equal tangent chords exist near every disc rB, r ≥ 1. The abstract, Section 1.1, the remark after Theorem B, the first paragraph of Section 7 and items (1), (3), (4), (5) of Section 8 say so now. One reference added ([Iv2]).
+No theorem, proof or number changed. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.2".
+15 pages. `main.tex` md5 `bc20bfc69ac3612ada62d9b01348b3b8`, `main.pdf` md5 `3c45ddccb26b85d28b0509c8dda08d10`. Build as for version 1.1: no warnings, no undefined references, no overfull or underfull boxes. No git command that writes was run.
+Version 1.1, the text before: `main.tex` md5 `20c5612a575655a631b4902b1f6a4963`, `main.pdf` md5 `171196f54647aaf1c095bf7fba371f9c`; its record follows. The paper stays FINAL.
+
+## Version 1.1 (01:03 PT, 22 December 2026): the exact counterexample in dimension 4 is cited; the paper stays FINAL
+
+J. Haddad, *A convex counterexample to the Barker-Larman problem in dimension 4*, arXiv:2612.32525v1 (19 December 2026, unrefereed, computer-assisted), Theorem 1.1, gives an exact counterexample in R^4 in which one body is a ball. Section 1.1 and the last item of Section 1.2 say so; the sentence "The problem is open" in Section 1.1 now refers to the date of the first version. One reference added.
+No theorem, proof or number changed. The acknowledgment is the sentence prescribed for new versions, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.1".
+14 pages. `main.tex` md5 `20c5612a575655a631b4902b1f6a4963`, `main.pdf` md5 `171196f54647aaf1c095bf7fba371f9c`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+Version 1, the text before: `main.tex` md5 `cdf6d9ce3069251b363ef6e4fdf99d07`, `main.pdf` md5 `805227a83ba791cc14f51b66c2f0260e`; its record follows. The paper stays FINAL.
+
 # Status — paper/barker-larman-planar
 
 **Status: FINAL** (2026-12-08 18:00 PT). Passed two independent paper audits (both PASS WITH FIXES on revision 0); both auditors confirmed revision 1 with PASS (`AUDIT_paper_1.md` and `AUDIT_paper_2.md`, sections "Confirmation round (revision 1)"): `main.tex` md5 cdf6d9ce3069251b363ef6e4fdf99d07, `main.pdf` md5 805227a83ba791cc14f51b66c2f0260e, 14 pp., commit de9887a4. (History: revision 1 was awaiting confirmation by both paper auditors.)

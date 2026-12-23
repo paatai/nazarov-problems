@@ -1,0 +1,1 @@
+configurations tested: 342; minimum of (number of large singular values)/(lower bound) = 8.77 (must be >= 1)

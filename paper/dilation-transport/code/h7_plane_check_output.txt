@@ -1,0 +1,14 @@
+Part 1.
+  |int_0^X (1-V)| <= 0.031250 (claimed 1/32 = 0.031250)
+  int of g over one period: 0.0052083 (claimed 1/192 = 0.0052083)
+  max of int_0^t 1_H g(p_x) - 9 tau(t): 3.2e-06 (claimed <= 0; discretization error about 1e-05)
+Part 2.
+  N=8: formula for D against quadrature 5.8e-13; 0 <= D/w <= 1.0000; |A(T)-T_0(A)|/eta <= 2.61 (claimed 5); min Jacobian/h = 0.432 > 0
+  N=40: formula for D against quadrature 1.7e-11; 0 <= D/w <= 1.0000; |A(T)-T_0(A)|/eta <= 2.31 (claimed 5); min Jacobian/h = 0.430 > 0
+Part 3.
+  N=8, disc: max of |S|-1 (sup norm for the square) = 0.0e+00; median error of S=grad Phi 9e-07, of det/s 1e-06; min <S(q)-S(y),q-y>/|q-y|^2 = 0.877 > 0; distance to the model / eta <= 3.08 (claimed 6)
+  N=8, square: max of |S|-1 (sup norm for the square) = 0.0e+00; median error of S=grad Phi 1e-06, of det/s 2e-06; min <S(q)-S(y),q-y>/|q-y|^2 = 0.877 > 0; distance to the model / eta <= 3.08 (claimed 6)
+Part 4.  (omega = 0.05, M = 4000 stripes per period)
+  delta=0.1: max over 150 segments of |{t' <= t: point in B_0}| - delta t:  Knothe -5.0e-03, Brenier -4.9e-03 (claimed <= 0)
+  delta=0.5: max over 150 segments of |{t' <= t: point in B_0}| - delta t:  Knothe -2.5e-02, Brenier -2.4e-02 (claimed <= 0)
+  delta=0.9: max over 150 segments of |{t' <= t: point in B_0}| - delta t:  Knothe -4.5e-02, Brenier -4.4e-02 (claimed <= 0)

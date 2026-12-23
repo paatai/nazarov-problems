@@ -1,0 +1,193 @@
+Curated by Paata Ivanisvili
+Outputs of the scripts in this folder (paper audit 1, 21 December 2026).
+
+##### python3 cert_poly.py
+leading principal minors of d*G (exact, cofactor expansion) and all principal minors > 0:
+  0     d=48   minors ['44', '1876']   pivots ['11/12', '469/528']
+  1e    d=48   minors ['48', '40412', '194248']   pivots ['1', '10103/576', '24281/242472']
+  1o    d=288  minors ['216', '112311', '679140', '18735921']   pivots ['3/4', '12479/6912', '18865/898488', '693923/7244160']
+  2oo   d=288  minors ['480', '1839', '137664']   pivots ['5/3', '613/46080', '478/1839']
+  2oe   d=3    minors ['12', '60']   pivots ['4', '5/3']
+  2ee   d=6    minors ['109', '330']   pivots ['109/6', '55/109']
+  3ooo  d=72   minors ['221', '37177', '541205']   pivots ['221/72', '37177/15912', '1645/8136']
+  3ooe  d=8    minors ['5', '220']   pivots ['5/8', '11/2']
+  3oee  d=3    minors ['19']   pivots ['19/3']
+  3eee  d=1    minors ['1']   pivots ['1']
+no empty set       : degrees 5 5  terms 572 572  difference = 0
+   degree of the single term K(A,B;C,D): 5
+only A empty       : degrees 4 4  terms 19 19  difference = 0
+only B empty       : degrees 4 4  terms 19 19  difference = 0
+only C empty       : degrees 4 4  terms 19 19  difference = 0
+only D empty       : degrees 4 4  terms 19 19  difference = 0
+A and B empty      : left = 3/2*nAB**3 + 12*nAB**2  right = 3/2*nAB**3 + 12*nAB**2
+A and C empty      : left = 3/2*nAB**3 + 12*nAB**2  right = 3/2*nAB**3 + 12*nAB**2
+A and D empty      : left = 3/2*nAB**3 + 12*nAB**2  right = 3/2*nAB**3 + 12*nAB**2
+B and C empty      : left = 3/2*nAB**3 + 12*nAB**2  right = 3/2*nAB**3 + 12*nAB**2
+B and D empty      : left = 3/2*nAB**3 + 12*nAB**2  right = 3/2*nAB**3 + 12*nAB**2
+C and D empty      : left = 3/2*nAB**3 + 12*nAB**2  right = 3/2*nAB**3 + 12*nAB**2
+ALL POLYNOMIAL IDENTITIES HOLD
+
+##### python3 normalisation.py
+n=1: F has 1 monomials, identity (3.10) holds as a polynomial identity in 2 variables (0.0s), vectors z: 4
+   F = 6*m**2*v1**2
+n=2: F has 8 monomials, identity (3.10) holds as a polynomial identity in 4 variables (0.0s), vectors z: 18
+   F = 6*m**2*v1**2 + 6*m**2*v2**2 + 24*m**2*v12**2 + 48*m*v1*v2*v12 + 4*v1**2*v2**2 + 16*v1**2*v12**2 + 16*v2**2*v12**2 + 12*v12**4
+n=3: F has 46 monomials, identity (3.10) holds as a polynomial identity in 8 variables (0.1s), vectors z: 76
+n=4: F has 271 monomials, identity (3.10) holds as a polynomial identity in 16 variables (0.8s), vectors z: 288
+
+##### python3 exact_small_n.py
+(1) n=1: F = 6 m^2 a^2;  n=2: F = 3/4 c^4 + 4(bc+ma)^2 + 4(ac+mb)^2 + 4(ab+mc)^2 + 2m^2(a^2+b^2+c^2)   [exact]
+    n=2, F=0  =>  c=0, then ma=mb=mc=0 and ab=0: at most one of m,a,b is non-zero.
+n=1: F has 1 monomials, identity (3.10) holds as a polynomial identity in 2 variables (0.0s), vectors z: 4
+(2) n=1: 4*int e^{-16t} S(P_t g) dt = F(g) as polynomials
+n=2: F has 8 monomials, identity (3.10) holds as a polynomial identity in 4 variables (0.0s), vectors z: 18
+(2) n=2: 4*int e^{-16t} S(P_t g) dt = F(g) as polynomials
+n=3: F has 46 monomials, identity (3.10) holds as a polynomial identity in 8 variables (0.1s), vectors z: 76
+(2) n=3: 4*int e^{-16t} S(P_t g) dt = F(g) as polynomials
+(3) n=2: used equations give v_A=0 for |A|>=2 (sums of squares with positive weights), m v_i = 0: [3*v12**2, 2*m*v1]
+    the three coordinates quoted in the equality proof are as printed (n=2)
+    all vectors z vanish at the constants and at c x_j
+(3) n=3: used equations give v_A=0 for |A|>=2 (sums of squares with positive weights), m v_i = 0: [3*v12**2 + 8*v123**2 + 3*v13**2, 2*m*v1]
+    the three coordinates quoted in the equality proof are as printed (n=3)
+    all vectors z vanish at the constants and at c x_j
+
+##### python3 brute_sets.py
+n=1: (3.6) holds for all 7 quadruples
+n=2: (3.6) holds for all 63 quadruples
+n=3: (3.6) holds for all 511 quadruples
+n=4: (3.6) holds for all 4095 quadruples
+n=5: (3.6) holds for all 32767 quadruples
+(3.6) holds for 3000 random quadruples with up to 9 elements and arbitrary integer names
+
+##### python3 sensitivity.py
+changes of one matrix entry (with its mirror image): 42 tested, 0 not detected
+change of the middle diagonal entry of G_3ooo, tested on sets: fails at n = 3
+table change none (control)                             -> (3.6) holds for n <= 4
+table change 2oe: size of the set that contains i       -> fails at n = 2
+table change 2oo: size of the set that contains i       -> fails at n = 3
+table change 1o: l(i)-r replaced by l(i)                -> fails at n = 2
+table change 1e: |U| replaced by |U|+1                  -> fails at n = 1
+table change 2ee: a+b replaced by a+b+1                 -> fails at n = 2
+table change 0: ab-r replaced by ab                     -> fails at n = 1
+table change 3ooe: together/apart exchanged             -> fails at n = 3
+table change (V2) 1o: last entry 0                      -> fails at n = 1
+
+##### python3 constants.py
+ok   s_2 = 1
+ok   s_4 = sqrt(3-sqrt 6) = 0.741...  (0.741963784303)
+ok   1F1 at alpha=4 is 1-2x^2+x^4/3
+ok   1F1 at alpha=6 is 1-3x^2+x^4-x^6/15
+ok   value at 2/pi is -0.0560365 < 0, so s_6 = 0.61670659 < 2/pi = 0.63661977
+ok   sigma = 0.205343067321
+     (1-s_{p'})/(2-p) at 2-p=0.001: 0.2054841449
+     (1-s_{p'})/(2-p) at 2-p=0.0001: 0.2053571661
+ok   s_4^{6/5} = 0.698971 < 0.70;  (2/pi)^{2/5} = 0.834742 > 0.83
+ok   Remark 7.2: (2/pi)^{4-3p} > max((2/pi)^p, s_{p'}^p) on a grid of (1,4/3]
+ok   H_2'(1)^{1-3/2} = 2^{-1/2};  H_3'(sqrt 3)^{1-4/3} = 6^{-1/3}
+ok   1.9991/0.9991 = 2.000900811 < 2.001
+ok   (1+d/2)(1+d)^2 <= 1+4d on (0,1/4]
+ok   (1+d/2)(1-3.4d) >= 1-4d on (0,1/4]
+ok   -1-log 2 > -1.7
+ok   4(1+9 sqrt 2) = 54.911688 <= 55
+ok   (2+9 sqrt 2)/4 = 3.6819805 <= 3.69
+ok   256/225 = 1.1377778 <= 1.14
+ok   3/4*2.001^2*3.69 = 11.081073 < 11.1
+ok   1/55 - 0.0123 = 0.00588182 > 0 and 1/55 > 0.0181
+ok   second bracket at 1e-3: 0.1531709 > 0.15; d^d = 0.99311605 > 0.9931; C_*^d = 1.0012736 < 1.0013
+ok   printed lower bound 0.996*0.9931-0.3334-0.5*1.004*1.0013 = 0.153075 > 0.15
+ok   C_*^d/2 <= 1 for d<=1e-3 (case s=0)
+ok   9.1 coefficients 19/40, 1/2, -1/2, 19/40
+ok   9.1 values {(1, 1): '5366', (-1, -1): '5366', (1, -1): '2326', (-1, 1): '8406'}
+ok   9.1 left = 28611750787/32768000000 = 0.873161, right = 111045881/128000000 = 0.867546
+ok   9.1 left side of (1.5) with q=6: 0.449020
+ok   q/(q-1) <= 1.1122 for q >= 9.92: 1.112108
+ok   q1=6 -> 6/5, q1=8 -> 8/7, q=4 -> 4/3
+ok   1715 non-zero vectors with sum <= 6; 792 with n_4 >= 1
+ok   35 points (3.8)
+ok   (7.x) scaling q=4.5
+ok   (7.x) scaling q=6
+ok   (7.x) scaling q=9.3
+
+##### python3 misc_numeric.py
+(a) f_*: min over the grid of E|f|^p - E|grad f|^p = 0.0022723662;  R_1.1122 = 0.9973501 < 1
+(b) largest quotients: Lemma 7.1 0.675237, (7.1) 1.000000000, Prop. 1.3(b) 1.000000000   (all must be <= 1)
+(c) Lemma 4.1: largest ||R||_q / max(||R||_2, ||R||_{q1}) over 60 random maps: 0.997088 (must be <= 1)
+    (4.5) violated in 0 of 4000 random cases
+(d) largest quotients: Lemma 8.1 upper 0.997475 lower 0.996118, Lemma 8.3 0.986690, Theorem 4(a) 1.000000000, Theorem 4(b) 1.000000000 (all <= 1)
+
+##### python3 crit.py
+n=2: ratio 0.653973881, scaled gradient 1.7e-13, values of g: [-0.66758  1.      -0.82056 -0.66758]
+      Walsh coefficients: {'0': -0.28893, '1': 0.45514, '2': -0.45514, '12': -0.37865}
+n=3: ratio 0.814215154, scaled gradient 7.1e-11, values of g: [-0.81774  0.81774  0.81774  1.      -1.      -0.81774 -0.81774  0.81774]
+      Walsh coefficients: {'1': 0.45444, '2': -0.45444, '3': -0.45444, '123': -0.36331}
+n=3 base x_1: F(g0+eps h)/eps^2 over the Walsh functions h orthogonal to g0: min 4.0000 max 6.0000
+n=3 base 1: F(g0+eps h)/eps^2 over the Walsh functions h orthogonal to g0: min 6.0000 max 6.0000
+n=4 base x_1: F(g0+eps h)/eps^2 over the Walsh functions h orthogonal to g0: min 4.0000 max 6.0000
+n=4 base 1: F(g0+eps h)/eps^2 over the Walsh functions h orthogonal to g0: min 6.0000 max 6.0000
+n=5 base x_1: F(g0+eps h)/eps^2 over the Walsh functions h orthogonal to g0: min 4.0000 max 6.0000
+n=5 base 1: F(g0+eps h)/eps^2 over the Walsh functions h orthogonal to g0: min 6.0000 max 6.0000
+
+##### python3 optimise_complex.py
+n=1 values in R^2: runs 60, max ratio = 1+8.88e-16  (0s)
+n=2 values in R^2: runs 400, max ratio = 1+1.11e-15  (1s)
+n=3 values in R^2: runs 400, max ratio = 1+8.88e-16  (2s)
+n=3 values in R^3: runs 200, max ratio = 1+1.11e-15  (1s)
+n=4 values in R^2: runs 300, max ratio = 1+1.33e-15  (2s)
+n=4 values in R^4: runs 80, max ratio = 1+1.11e-15  (1s)
+n=5 values in R^2: runs 150, max ratio = 1+1.33e-15  (3s)
+
+
+##### python3 optimise.py q 3,4,5 4 20000 101;  optimise.py q 5 2.1,2.5,3,3.6 1500 102;  optimise.py p 5 4/3,1.5,1.8 600 103
+q=4.0000 n=3 runs=20006  max=1+1.11e-15  converged to const/c*x_j: 17328  best value elsewhere: 0.814215154   (58s)
+q=4.0000 n=4 runs=20006  max=1+1.33e-15  converged to const/c*x_j: 15841  best value elsewhere: 0.814215154   (58s)
+q=4.0000 n=5 runs=20006  max=1+1.33e-15  converged to const/c*x_j: 15117  best value elsewhere: 0.814215154   (83s)
+q=2.1000 n=5 runs=1506  max=1+6.66e-16  converged to const/c*x_j: 1360  best value elsewhere: 0.974956458   (6s)
+q=2.5000 n=5 runs=1506  max=1+8.88e-16  converged to const/c*x_j: 1278  best value elsewhere: 0.907689748   (4s)
+q=3.0000 n=5 runs=1506  max=1+8.88e-16  converged to const/c*x_j: 1209  best value elsewhere: 0.860990653   (4s)
+q=3.6000 n=5 runs=1506  max=1+8.88e-16  converged to const/c*x_j: 1201  best value elsewhere: 0.828492955   (5s)
+p=1.3333 n=5 runs=606  max=1+2.22e-16  converged to const/c*x_j: 355  best value elsewhere: 0.923764700   (13s)
+p=1.5000 n=5 runs=606  max=1+2.22e-16  converged to const/c*x_j: 464  best value elsewhere: 0.924910213   (10s)
+p=1.8000 n=5 runs=606  max=1+4.44e-16  converged to const/c*x_j: 468  best value elsewhere: 0.955490874   (4s)
+done
+
+##### python3 optimise.py q 2,3,4 2.05,2.3,2.7,3,3.5,3.9 200 13;  optimise.py p 2,3,4 4/3,1.4,1.5,1.7,1.9,1.98 200 14
+q=2.0500 n=2 runs=206  max=1+4.44e-16  converged to const/c*x_j: 203  best value elsewhere: 0.982820599   (0s)
+q=2.3000 n=2 runs=206  max=1+6.66e-16  converged to const/c*x_j: 199  best value elsewhere: 0.901817719   (0s)
+q=2.7000 n=2 runs=206  max=1+6.66e-16  converged to const/c*x_j: 196  best value elsewhere: 0.803024200   (0s)
+q=3.0000 n=2 runs=206  max=1+6.66e-16  converged to const/c*x_j: 180  best value elsewhere: 0.752637214   (0s)
+q=3.5000 n=2 runs=206  max=1+6.66e-16  converged to const/c*x_j: 171  best value elsewhere: 0.694118279   (0s)
+q=3.9000 n=2 runs=206  max=1+8.88e-16  converged to const/c*x_j: 178  best value elsewhere: 0.660951862   (0s)
+q=2.0500 n=3 runs=206  max=1+4.44e-16  converged to const/c*x_j: 192  best value elsewhere: 0.986899107   (0s)
+q=2.3000 n=3 runs=206  max=1+6.66e-16  converged to const/c*x_j: 185  best value elsewhere: 0.936222570   (0s)
+q=2.7000 n=3 runs=206  max=1+6.66e-16  converged to const/c*x_j: 181  best value elsewhere: 0.885773597   (0s)
+q=3.0000 n=3 runs=206  max=1+6.66e-16  converged to const/c*x_j: 178  best value elsewhere: 0.860990653   (0s)
+q=3.5000 n=3 runs=206  max=1+1.11e-15  converged to const/c*x_j: 180  best value elsewhere: 0.832813275   (0s)
+q=3.9000 n=3 runs=206  max=1+8.88e-16  converged to const/c*x_j: 181  best value elsewhere: 0.817391917   (0s)
+q=2.0500 n=4 runs=206  max=1+6.66e-16  converged to const/c*x_j: 181  best value elsewhere: 0.986899107   (0s)
+q=2.3000 n=4 runs=206  max=1+6.66e-16  converged to const/c*x_j: 177  best value elsewhere: 0.936222570   (0s)
+q=2.7000 n=4 runs=206  max=1+6.66e-16  converged to const/c*x_j: 174  best value elsewhere: 0.885773597   (0s)
+q=3.0000 n=4 runs=206  max=1+6.66e-16  converged to const/c*x_j: 161  best value elsewhere: 0.860990653   (0s)
+q=3.5000 n=4 runs=206  max=1+8.88e-16  converged to const/c*x_j: 160  best value elsewhere: 0.832813275   (0s)
+q=3.9000 n=4 runs=206  max=1+8.88e-16  converged to const/c*x_j: 174  best value elsewhere: 0.817391917   (0s)
+p=1.3333 n=2 runs=206  max=1+4.44e-16  converged to const/c*x_j: 145  best value elsewhere: 0.842300963   (0s)
+p=1.4000 n=2 runs=206  max=1+4.44e-16  converged to const/c*x_j: 135  best value elsewhere: 0.846317126   (0s)
+p=1.5000 n=2 runs=206  max=1+4.44e-16  converged to const/c*x_j: 188  best value elsewhere: 0.858306426   (0s)
+p=1.7000 n=2 runs=206  max=1+4.44e-16  converged to const/c*x_j: 188  best value elsewhere: 0.902756062   (0s)
+p=1.9000 n=2 runs=206  max=1+4.44e-16  converged to const/c*x_j: 185  best value elsewhere: 0.965936368   (0s)
+p=1.9800 n=2 runs=206  max=1+4.44e-16  converged to const/c*x_j: 187  best value elsewhere: 0.993092495   (0s)
+p=1.3333 n=3 runs=206  max=1+2.22e-16  converged to const/c*x_j: 121  best value elsewhere: 0.923764700   (1s)
+p=1.4000 n=3 runs=206  max=1+2.22e-16  converged to const/c*x_j: 150  best value elsewhere: 0.923024915   (1s)
+p=1.5000 n=3 runs=206  max=1+2.22e-16  converged to const/c*x_j: 160  best value elsewhere: 0.924910213   (1s)
+p=1.7000 n=3 runs=206  max=1+4.44e-16  converged to const/c*x_j: 153  best value elsewhere: 0.940772292   (1s)
+p=1.9000 n=3 runs=206  max=1+4.44e-16  converged to const/c*x_j: 151  best value elsewhere: 0.975162134   (0s)
+p=1.9800 n=3 runs=206  max=1+4.44e-16  converged to const/c*x_j: 166  best value elsewhere: 0.994612474   (0s)
+p=1.3333 n=4 runs=206  max=1+0.00e+00  converged to const/c*x_j: 122  best value elsewhere: 0.923764700   (2s)
+p=1.4000 n=4 runs=206  max=1+2.22e-16  converged to const/c*x_j: 129  best value elsewhere: 0.923024915   (1s)
+p=1.5000 n=4 runs=206  max=1+2.22e-16  converged to const/c*x_j: 170  best value elsewhere: 0.924910213   (1s)
+p=1.7000 n=4 runs=206  max=1+2.22e-16  converged to const/c*x_j: 158  best value elsewhere: 0.940772292   (1s)
+p=1.9000 n=4 runs=206  max=1+2.22e-16  converged to const/c*x_j: 153  best value elsewhere: 0.975162134   (0s)
+p=1.9800 n=4 runs=206  max=1+4.44e-16  converged to const/c*x_j: 164  best value elsewhere: 0.994612474   (1s)
+
+##### python3 optional_check.py
+random and structured starts, n <= 6: largest quotients (i) 1.000000000, (ii) 1.000000000
+after maximisation of the ratio, n <= 4: largest quotient (ii) 0.893243842   (all must be <= 1)

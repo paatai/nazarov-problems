@@ -1,4 +1,4 @@
-"""Numerical illustration of Theorem 1.3 of main.tex (the obstruction).
+"""Numerical illustration of Theorem 1.4 of main.tex (the obstruction).
 
 mu(dx) = e^x dx on K = (-inf, 0), C = [log m, 0), B = log m - B', where
     B' = (0, y0]  U  U_{j>=1} (c_j - r_j, c_j],
@@ -106,7 +106,7 @@ def report(delta, m, tau, label):
 
 
 def main():
-    print("Explicit parameters of Theorem 1.3")
+    print("Explicit parameters of Theorem 1.4")
     for delta in ("0.2", "0.5", "0.8"):
         d = mpf(delta)
         m, tau = explicit_parameters(d)

@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+Target boltzmann-shock-profiles-2 (problem N183). Constructor A, own route, independent of the files with the ending A2/B2 in the other folder (only the statements were read).
+Theorem 5 (= statement in ../boltzmann-shock-profiles/blind_statements_A2.md): shock profiles of the Boltzmann equation for hard spheres exist at every Mach number > 1. Complete proof.
+Theorem 6: all moments int |v|^s f <= C_s P a^{s-2}, a = u_- + T_-/u_-; int_I rho <= C(1+|I|); int rho log_+(rho/R_1) dx < infinity.
+Theorem 7: Gaussian tails exp(c|v|^2/a^2) uniformly in x; bounded density; f in C^{1/2}(R;L^1); f(x,.) -> M_+- in L^1 with Gaussian weight as x -> +-infinity; f log f locally integrable.
+Lemma S (= S2 for axially symmetric measures) with a short proof. S1 = Proposition 5.3.
+Time: Tue Dec 22 06:43:18 AM PST 2026
+md5 of constructor_A.md: 6b3b9005842b86e9eec846691e6308a6

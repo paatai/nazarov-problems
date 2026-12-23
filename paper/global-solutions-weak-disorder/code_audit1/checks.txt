@@ -1,0 +1,10 @@
+Step 4 of Proposition 4.2: max(TV - bound) = -0.339 (must be <= 0)
+mean of G_i: -kappa*o + 1 ; second moment bound <= 1 iff kappa*o*(1 - kappa) >= 0
+sum of 2^(-l/4): 6.285 <= 7
+(1+2^(-1/2))^2 = 2.9142 <= 3
+delta0 - (1-1/e)/32 = -0.01475 <= -0.01
+1-exp(-2)-9/30 = 0.5647 >= 1/2
+delta0*n + n/8 = 0.130 n <= n/4
+(6.1): True
+identities (2.3), (5.2), Lemma 5.4: ok
+Var ln F <= gamma G' and G^2 <= 4 gamma G'/rho: ok in the toy models

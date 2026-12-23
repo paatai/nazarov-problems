@@ -1,0 +1,11 @@
+# Curated by Paata Ivanisvili
+dent of angle 0.05: E Gamma ~ 1.44e-10, quotient 2.9e-07;   bump: -4.69e-07, quotient -9.4e-04
+dent of angle 0.10: E Gamma ~ 1.55e-08, quotient 7.8e-06;   bump: -7.49e-06, quotient -3.8e-03
+dent of angle 0.20: E Gamma ~ 1.30e-06, quotient 1.6e-04;   bump: -1.19e-04, quotient -1.5e-02
+dent of angle 0.30: E Gamma ~ 1.23e-05, quotient 7.0e-04;   bump: -5.90e-04, quotient -3.4e-02
+dent of angle 0.50: E Gamma ~ -3.75e-05, quotient -8.1e-04;   bump: -4.09e-03, quotient -8.9e-02
+dent of angle 0.80: E Gamma ~ -5.69e-03, quotient -6.3e-02;   bump: -1.64e-02, quotient -1.8e-01
+degree 4: +f: quotient -2.5e-01, -f: quotient -1.3e-01
+degree 6: +f: quotient -2.0e-02, -f: quotient -1.1e-02
+degree 8: +f: quotient -5.5e-02, -f: quotient -4.0e-02
+degree 10: +f: quotient -1.7e-02, -f: quotient -1.3e-02

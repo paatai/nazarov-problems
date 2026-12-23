@@ -1,0 +1,9 @@
+Theorem 1,  Y = l_1    : min of the quotient 4.0000 (must be >= 1)
+Theorem 1,  Y = l_1.3  : min of the quotient 3.0769 (must be >= 1)
+Theorem 1,  Y = l_2    : min of the quotient 2.0000 (must be >= 1)
+Theorem 1,  Y = S_1(3) : min of the quotient 4.0000 (must be >= 1)
+Theorem 1', Y = real l_1.05: min of the quotient 1.4213 (must be >= 1)
+Theorem 1', Y = real l_1.3: min of the quotient 1.4279 (must be >= 1)
+Theorem 1', Y = real l_1.7: min of the quotient 1.1110 (must be >= 1)
+Theorem 1', Y = real l_2.0: min of the quotient 1.0000 (must be >= 1)
+k = 1/2 for L_1: min of (mean^2-1-rho^2/2) over 0<=rho<=4: 0.00e+00

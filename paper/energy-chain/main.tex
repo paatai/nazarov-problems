@@ -1,818 +1,879 @@
-\documentclass[11pt]{article}
-\usepackage[margin=0.9in]{geometry}
+\documentclass{amsart}
 \usepackage{amsmath,amssymb,amsthm}
-\usepackage{enumitem}
-\setlist{itemsep=1pt,topsep=3pt}
-\usepackage{booktabs}
-\usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={On Nazarov's L-infinity problem for a forced energy-preserving chain},pdfauthor={Curated by Paata Ivanisvili}}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A uniform bound for Nazarov's forced energy-preserving chain},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
 
-\newtheorem{theorem}{Theorem}[section]
-\newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{corollary}[theorem]{Corollary}
-\newtheorem{mainthm}{Theorem}
-\renewcommand{\themainthm}{\Alph{mainthm}}
-\theoremstyle{definition}
-\newtheorem{definition}[theorem]{Definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{maincorollary}[theorem]{Corollary}
+\newtheorem{mainproposition}[theorem]{Proposition}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
 \theoremstyle{remark}
-\newtheorem{remark}[theorem]{Remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
 
 \newcommand{\R}{\mathbb{R}}
-\newcommand{\cS}{\mathcal{S}}
-\newcommand{\cT}{\mathcal{T}}
-\newcommand{\cK}{\mathcal{K}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\C}{\mathbb{C}}
 \newcommand{\eps}{\varepsilon}
-\DeclareMathOperator*{\esssup}{ess\,sup}
-
-\title{On Nazarov's $L^\infty$ problem for a forced\\ energy-preserving chain}
-\author{Curated by Paata Ivanisvili}
-\date{}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\vp}{\varphi}
+\newcommand{\vk}{\varkappa}
+\newcommand{\om}{\omega}
+\newcommand{\I}{\mathrm{I}}
+\newcommand{\II}{\mathrm{II}}
 
 \begin{document}
-\maketitle
+
+\title[A uniform bound for an energy-preserving chain]{A uniform bound for Nazarov's forced\\ energy-preserving chain}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 34A35, 35L65; Secondary 34D23, 76F20}
+\keywords{Dyadic model, shell model, energy cascade, infinite system of ordinary differential equations, scalar conservation law, entropy condition, Hamilton--Jacobi equation}
 
 \begin{abstract}
-F.~Nazarov asked whether the solutions of the infinite chain $u_0'=f-u_0u_1$, $u_j'=u_{j-1}^2-u_ju_{j+1}$ ($j\ge1$), with initial values in $[0,1]$ and forcing $0\le f\le1$, satisfy $u_j(t)\le100$ for all $j$ and all $t$. \textbf{This question remains open}; we prove partial results. Solutions exist for all time, are unique among locally bounded solutions, and stay nonnegative. The largest value grows at most like the square root of time: $\sup_ju_j(t)\le\min\{1+t,\ \frac34+\sqrt{\frac9{16}+c_*t}\}$, where $c_*=1.12187\ldots<1.122$ is certified by exact root isolation and interval arithmetic. Each fixed site is bounded uniformly in time: $u_k(t)\le1+1.2\sqrt{k+5}$ for all $t\ge0$ and every forcing, so $u_k(t)\le100$ for all time at every site $k\le6801$. This follows from an exact weighted relative-entropy identity anchored at the forced end of the chain, which interpolates between an identity of Barbato, Flandoli and Morandin and the constant-coefficient form of an estimate of Cheskidov, Friedlander and Pavlovi\'c. For constant forcing $f\equiv c^2>0$ the solution converges to the equilibrium $c$ exponentially fast, uniformly on every cone $j\le vt$ with $v<c/\ln2$. We isolate the smallest missing statement, a uniform-in-time bound for a window functional, and report numerical evidence that the true supremum is about $1.446$.
+We answer a question of F.~Nazarov about the infinite chain $u_0'=f-u_0u_1$, $u_j'=u_{j-1}^2-u_ju_{j+1}$ ($j\ge1$): there is an absolute constant $C$ such that $0\le u_j(t)\le C$ for all $j\ge0$ and all $t\ge0$, for every measurable forcing $f$ with values in $[0,1]$ and all initial values in $[0,1]$. The constant is not explicit. The value $100$ named by Nazarov is not proved; elementary estimates give it for the sites $j\le6801$ and for the times $t\le4925$. Averages of $u_k^2$ over $n$ consecutive sites are at most $1+Cn^{-1/100}$. By scaling, data in $[0,M]$ and forcing in $[0,M^2]$ give the bound $CM$, also for the chain indexed by $\mathbb Z$. On a finite ring every nonnegative solution converges to a constant. The proof compares the energy density $u_k^2$ with the scalar conservation law $w_t+(2w^{3/2})_x=0$. It makes quantitative, for a discrete chain without a comparison principle, the argument of De~Lellis, Otto and Westdickenberg that one convex entropy selects the entropy solution, with errors that are summable over dyadic scales.
 \end{abstract}
 
-\section{Introduction}\label{sec:intro}
+\maketitle
 
-\subsection{The problem}
+\section{Introduction}\label{s:intro}
 
-Nazarov's list of unsolved problems~\cite{Naz} contains the following question, quoted verbatim (Problem~7).
-
+\subsection{The question}
+F.~Nazarov's list of unsolved problems \cite[Problem~7]{Naz} contains the following question.
 \begin{quote}
 \textbf{7) $L^{\infty}$-bound for an energy-preserving chain}\\
 Consider the infinite chain of differential equations $du_0/dt=f(t)-u_0u_1$, $du_j/dt=u_{j-1}^2-u_ju_{j+1}$ ($j\ge1$). Suppose that at the initial moment $0\le u_j\le1$ for all $j$ and $0\le f(t)\le1$ for all $t$. Can one conclude that $u_j(t)\le100$, say, for all $j$ and for all $t$.
 \end{quote}
+The word ``say'' indicates that the question asks for an absolute constant. We answer it in this form: yes. The constant that our proof gives is much larger than $100$, and we do not prove the bound with the value $100$, except for the sites $j\le6801$ (Lemma~\ref{l:end}) and for the times $t\le4925$ (Proposition~\ref{p:sqrt}).
 
-\noindent We write the chain as
-\begin{equation}\label{eq:chain}
-u_j'=u_{j-1}^2-u_ju_{j+1}\qquad(j\ge0),\qquad u_{-1}:=\sqrt f,
+Throughout, $f\colon[0,\infty)\to[0,1]$ is Lebesgue measurable. We write the chain as
+\begin{equation}\label{e:chain}
+u_j'=u_{j-1}^2-u_ju_{j+1}\qquad(j\ge0),\qquad u_{-1}:=\sqrt f .
 \end{equation}
-so that $u_0'=f-u_0u_1$. The forcing $f\colon[0,\infty)\to[0,1]$ is assumed to be Lebesgue measurable, and solutions are understood in the sense of Definition~\ref{def:sol} below. Formally,
-\[
-\frac{d}{dt}\sum_{j\ge0}u_j^2=2\sum_{j\ge0}\bigl(u_{j-1}^2u_j-u_j^2u_{j+1}\bigr)=2f\,u_0 ,
-\]
-so the energy is conserved when $f\equiv0$; this explains the name. For data in $[0,1]$, however, the energy is typically infinite, and the identity says nothing about $\sup_ju_j$. A coordinatewise maximum principle also fails: at a state with $u_{j-1}=u_j=M$ and $u_{j+1}=0$ one has $u_j'=M^2>0$, so no box $\{u_j\le M\ \forall j\}$ is invariant, and numerically the values do exceed $1$ (Section~\ref{sec:numerics}).
+A \emph{solution} is a family $(u_j)_{j\ge0}$ of locally absolutely continuous functions on $[0,\infty)$ that satisfies \eqref{e:chain} for almost every $t$ and is bounded on finite time intervals: $\sup\{|u_j(t)|:j\ge0,\ 0\le t\le T\}<\infty$ for every $T<\infty$. For initial values in $[0,1]$ there is exactly one solution, and it is nonnegative (Proposition~\ref{p:exist}).
 
-Nazarov's question asks for an absolute constant $C$ with $\sup_{j,t}u_j(t)\le C$. \textbf{We do not answer it: whether such a uniform bound holds remains open.} We prove several partial results, which bound the solutions in a time-dependent or a site-dependent way, and we describe precisely what is still missing.
-
-\subsection{Context}
-
-The chain belongs to the family of dyadic (or shell) models of the energy cascade in turbulence; see the survey~\cite{CDF} and, for shell models in the physics literature, \cite{Bif}. The inviscid dyadic model of Katz--Pavlovi\'c type reads, in the linear-chain form used in~\cite{KZ} (see also~\cite{W}),
-\begin{equation}\label{eq:dyadic}
-a_j'=\lambda^ja_{j-1}^2-\lambda^{j+1}a_ja_{j+1},\qquad\lambda>1 .
-\end{equation}
-Equations of this type go back to Desnyansky and Novikov~\cite{DN}. A tree version was introduced by Katz and Pavlovi\'c~\cite{KP} as a model of the Euler equations, a related vector model by Friedlander and Pavlovi\'c~\cite{FP}, and the chain~\eqref{eq:dyadic} was studied by Waleffe~\cite{W}; Obukhov's model~\cite{Ob} has the opposite, backward structure. For these models and their forced or viscous variants there is a substantial literature on finite-time blow-up \cite{Ch,FP,JL,KP,KZ,W}, on uniqueness, energy dissipation, fixed points, attractors and regularizing effects for the inviscid model \cite{BFM10,BFM,CFP1,CFP2,CZ}, and on regularity \cite{BM,BMR,KZ}; see~\cite{CDF}. In these works the coefficients grow geometrically in $j$, and this growth drives the cascade to small scales. The only exception we found is the uniqueness theorem of Barbato, Flandoli and Morandin~\cite{BFM10}, which allows coefficients $0\le k_n\le C2^n$, in particular constant ones, but concerns unforced data of finite energy.
-
-Nazarov's chain is the borderline case $\lambda=1$, with a bounded forcing at the first site and bounded data of (typically) infinite energy. It is formally the case $A=1$, $\delta=0$ of the dissipative model $u_j'=A^ju_{j-1}^2-A^{j+1}u_ju_{j+1}-\delta a^ju_j$ treated in Nazarov's unpublished note on the Katz--Pavlovi\'c model~\cite{NazK}, written for N.~Katz; the note itself assumes $A>1$ and $\delta>0$. Katz and Pavlovi\'c~\cite{KP} report Nazarov's result that, with enough dissipation, solutions of their dyadic model stay bounded in a certain $C^k$ space, and in~\cite{Tao} global regularity of the dissipative Katz--Pavlovi\'c tree model is attributed to ``an unpublished argument of Nazarov''. The note proves its bounds only for large $A$, and remarks: ``For $A$ close to $1$, the $L^\infty$-norm is not quite the right thing to consider with respect to time because of the `Gibbs effect'.'' For geometrically growing coefficients ($\lambda=2^\beta$ with $\beta\ge1$ in~\cite{BM} and $\beta\in(2,\frac52]$ in~\cite{BMR}), weighted sup bounds have been derived from forward-invariant regions for pairs of neighbouring sites. These arguments use the strict imbalance between the gain and loss coefficients, which is absent at $\lambda=1$; there, fronts overshoot the level of the data (Section~\ref{sec:numerics}) and no box is invariant. Section~\ref{sec:lit} compares our results with the literature.
+Formally, $\frac{d}{dt}\sum_ju_j^2=2fu_0$, so the energy is conserved if $f=0$. For bounded data the energy is usually infinite, and this identity gives no bound. A maximum principle for single sites also fails: if $u_{j-1}=u_j=M$ and $u_{j+1}=0$, then $u_j'=M^2>0$. In simulations, fronts overshoot the level of the data; the largest value that we have seen is about $1.446$ (Section~\ref{s:num}).
 
 \subsection{Results}
 
-Throughout, $f$ is measurable with values in $[0,1]$.
-
-\begin{mainthm}[existence, uniqueness, positivity]\label{thm:A}
-\leavevmode
-\begin{enumerate}[label=\textup{(\roman*)}]
-\item For every bounded sequence $(u_j(0))_{j\ge0}$ of nonnegative numbers there is exactly one solution of~\eqref{eq:chain} on $[0,\infty)$ with these initial values. It satisfies $u_j(t)\ge0$ for all $j$ and $t$, and $\sup_ju_j(t)\le\rho(1+\rho t)$ for all $t\ge0$, where $\rho=\max\{1,\sup_ju_j(0)\}$.
-\item If $0\le u_j(0)\le1$ for all $j$, then $\sup_ju_j(t)\le1/(1-t)$ for $0\le t<1$.
-\end{enumerate}
-\end{mainthm}
-
-Uniqueness holds in the class of Definition~\ref{def:sol}: locally bounded solutions, not assumed nonnegative. Part~(ii) is weaker than~(i), but its proof is two lines and uses neither~(i) nor window functionals. We do not prove continuous dependence on the data, so we speak of existence and uniqueness only.
-
-For a nonnegative solution define the \emph{windowed excess} and the \emph{mass-corrected excess}
-\begin{equation}\label{eq:SPsi}
-\cS(t)=\sup_{0\le i\le j}\sum_{k=i}^{j}\bigl(u_k(t)^2-1\bigr),\qquad
-\Psi(t)=\sup_{0\le i\le j}\Bigl[\sum_{k=i}^{j}u_k(t)\bigl(u_k(t)-1\bigr)-\tfrac12u_{j+1}(t)\Bigr].
-\end{equation}
-For data in $[0,1]$ every window has nonpositive value at $t=0$, so $\cS(0)\le0$ and $\Psi(0)\le0$.
-
-\begin{mainthm}[growth bounds]\label{thm:B}
-Let $u$ be a nonnegative solution of~\eqref{eq:chain} on $[0,\infty)$ with bounded initial values.
-\begin{enumerate}[label=\textup{(\roman*)}]
-\item If $\cS(0)<\infty$, then $\sqrt{1+\cS(t)}\le\sqrt{1+\cS(0)}+t$ for all $t\ge0$.
-\item If $\Psi(0)<\infty$, then $\Psi(t)\le\Psi(0)+c_*t$ for all $t\ge0$, where
-\begin{equation}\label{eq:cstar}
-c_*=1+\max_{0\le z\le1}\Bigl[\frac z4\Bigl(1+\sqrt{3+2z-4z^2}\Bigr)-z^2\Bigr]=1.12187061083741510358\ldots<1.122 .
-\end{equation}
-\end{enumerate}
-Consequently, if $0\le u_j(0)\le1$ for all $j$, then for all $t\ge0$
-\begin{equation}\label{eq:Bbound}
-\sup_ju_j(t)\le\min\Bigl\{1+t,\ \frac34+\sqrt{\frac9{16}+c_*t}\Bigr\},\qquad \cS(t)\le2c_*t+\sup_ju_j(t).
-\end{equation}
-\end{mainthm}
-
-The digits of $c_*$ are certified by exact root isolation of a quartic and interval arithmetic, and $c_*<1.122$ also has a short exact certificate (Lemma~\ref{lem:cstar}). The second bound in~\eqref{eq:Bbound} is the better one for $t>1.0834$.
-
-The next identity is the main tool for the remaining results. Fix a level $c>0$ and weights $\chi_0\ge\chi_1\ge\dots>0$ with $\sum_k\chi_k<\infty$, and put $\theta_k=\chi_{k+1}/\chi_k\in(0,1]$ and
-\begin{equation}\label{eq:q}
-q_\theta(x,y)=c(2\theta-1)(x-y)^2+c(1-\theta)(y-c)^2+2(1-\theta)\,y\,(x-c)^2 .
-\end{equation}
-
-\begin{mainthm}[weighted relative entropy]\label{thm:C}
-Let $u$ be a nonnegative solution of~\eqref{eq:chain} on $[0,\infty)$ with bounded initial values. Then $W_\chi(t)=\sum_k\chi_k(u_k(t)-c)^2$ is locally Lipschitz, and for a.e.\ $t$
-\begin{equation}\label{eq:C}
-\frac{dW_\chi}{dt}=\chi_0\bigl[2(u_0-c)(f-c^2)-c(u_0-c)^2\bigr]-\sum_{k\ge0}\chi_k\,q_{\theta_k}(u_k,u_{k+1}) .
-\end{equation}
-The same identity holds for the partial sums $\sum_{k\le N}\chi_k(u_k-c)^2$, with the sum on the right running over $k<N$ and an explicit remainder of size $O(\chi_N)$ (Theorem~\ref{thm:C-full}). If $\theta_k\in[\frac12,1]$ for every $k$, then $q_{\theta_k}(u_k,u_{k+1})\ge0$ for every $k$.
-\end{mainthm}
-
-The identity is anchored at the forced end: the only source term involves $u_0$ and $f$, and the weights decrease in the direction of transport. Choosing geometric weights gives bounds that are uniform in time at each site. For $\theta_k\equiv\frac12$ the identity reduces to an identity of Barbato, Flandoli and Morandin, and the case $\theta_k\equiv1$ (for data in $c+\ell^2$, as in Theorem~\ref{thm:E}(d) below) is the constant-coefficient form of an estimate of Cheskidov, Friedlander and Pavlovi\'c (Section~\ref{sec:lit}).
-
-\begin{mainthm}[bounds at each site, uniform in time]\label{thm:D}
-Let $0\le u_j(0)\le1$ for all $j$. Then for all $t\ge0$:
-\begin{enumerate}[label=\textup{(\alph*)}]
-\item $u_k(t)\le2^{-1/2}+2^{(k+1)/2}$ for every $k\ge0$; in particular $u_0(t)\le3/\sqrt2$;
-\item $u_k(t)\le2^{-1/2}+\sqrt{e/2}\,(k+1)/\sqrt{k-1}$ for every $k\ge3$;
-\item $u_k(t)\le1+1.2\sqrt{k+5}$ for every $k\ge0$. In particular, $u_k(t)\le100$ for all $t\ge0$ at every site $k\le6801$;
-\item \emph{(general form)} let $c\in(0,1]$, $\theta\in[\frac12,1)$, $\kappa=c(1-\theta)/\theta$, $m=\sup_k|u_k(0)-c|$, $F=\esssup_{t\ge0}|f(t)-c^2|$ and $W_\theta(t)=\sum_k\theta^k(u_k(t)-c)^2$. Then
+\begin{theorem}\label{t:main}
+There is an absolute constant $C$ such that for every measurable $f\colon[0,\infty)\to[0,1]$ and all initial values $u_j(0)\in[0,1]$ the solution of \eqref{e:chain} satisfies
 \[
-W_\theta(t)\le\max\{W_\theta(0),W^*\},\qquad W_\theta(0)\le\frac{m^2}{1-\theta},\qquad |u_k(t)-c|\le\theta^{-k/2}\max\{W_\theta(0),W^*\}^{1/2},
+0\le u_j(t)\le C\qquad\text{for all }j\ge0\text{ and }t\ge0 .
 \]
-where $W^*=4F^2/c^2$ if $\theta\le\frac23$ and $W^*=F^2/(\kappa(c-\kappa))$ if $\theta>\frac23$.
+\end{theorem}
+
+The constant is absolute, but the proof gives no useful value: already the scale $\ell_0$ at which the argument starts is at least $2^{275}$ (Section~\ref{ss:open}). In particular we do not show that $u_j(t)\le100$ for all $j$ and $t$. By scaling, the theorem holds for data and forcing of any size, and by a limiting argument also for the chain on all of $\Z$.
+
+\begin{maincorollary}\label{c:scaling}
+Let $C$ be the constant of Theorem~\textup{\ref{t:main}} and $M>0$.
+\begin{enumerate}
+\item[(a)] If $f\colon[0,\infty)\to[0,M^2]$ is measurable and $0\le u_j(0)\le M$ for all $j\ge0$, then the solution of \eqref{e:chain} satisfies $0\le u_j(t)\le CM$ for all $j\ge0$ and $t\ge0$.
+\item[(b)] If $0\le u_j(0)\le M$ for all $j\in\Z$, then the two-sided chain $u_j'=u_{j-1}^2-u_ju_{j+1}$, $j\in\Z$, has exactly one solution with these initial values that is bounded on finite time intervals, and $0\le u_j(t)\le CM$ for all $j\in\Z$ and $t\ge0$.
 \end{enumerate}
-\end{mainthm}
+\end{maincorollary}
 
-The constants in~(c) can be improved somewhat by optimizing $c$ and $\theta$ in~(d); we do not pursue this.
+On a finite ring the chain relaxes to a constant.
 
-\begin{mainthm}[constant forcing]\label{thm:E}
-Let $f\equiv c^2$ with $c\in(0,1]$, let $0\le u_j(0)\le1$ for all $j$, and put $m=\sup_k|u_k(0)-c|$.
-\begin{enumerate}[label=\textup{(\alph*)}]
-\item $\sum_k2^{-k}(u_k(t)-c)^2\le e^{-ct}\sum_k2^{-k}(u_k(0)-c)^2\le2m^2e^{-ct}$, so this quantity decays at least like $e^{-ct}$, and $|u_j(t)-c|\le\sqrt2\,m\,2^{j/2}e^{-ct/2}$ for all $j,t$.
-\item If $j\le ct/\ln2$, then $|u_j(t)-c|\le\sqrt2\,m$. For every $v<c/\ln2$ and $t\ge0$,
-\[\sup_{0\le j\le vt}|u_j(t)-c|\le\sqrt2\,m\,e^{-(c-v\ln2)t/2}.\]
-Thus the convergence to the equilibrium $c$ is exponential, uniformly on every cone $\{j\le vt\}$ with $v<c/\ln2$, while on the whole region $j\le ct/\ln2$ only the bound $|u_j(t)-c|\le\sqrt2\,m$ is proved.
-\item $\max_{0\le j\le K}|u_j(t)-c|\le m\sqrt{K+2}$ for all $K\ge0$ and $t\ge0$. In particular, for $f\equiv1$ we have $u_j(t)\le1+\sqrt{j+2}$, so $u_j(t)\le100$ for all $t$ at every site $j\le9799$.
-\item Suppose instead that the data are nonnegative with $V(0)=\sum_k(u_k(0)-c)^2<\infty$; such data may exceed $1$, and the solution exists by Theorem~\ref{thm:A}\textup{(i)}. Then $V(t)=\sum_k(u_k(t)-c)^2\le V(0)$ for all $t$, hence $\sup_{j,t}|u_j(t)-c|\le\sqrt{V(0)}$; moreover $c\int_0^\infty\bigl[(u_0-c)^2+\sum_k(u_k-u_{k+1})^2\bigr]\,dt\le V(0)$, and $u_j(t)\to c$ as $t\to\infty$ for every $j$. For a general measurable forcing $f$ with values in $[0,1]$ and such data, $V(t)\le V(0)+c^{-1}\int_0^t(f-c^2)^2\,ds$.
-\end{enumerate}
-\end{mainthm}
+\begin{mainproposition}\label{p:ring}
+Let $N\ge2$, let the indices be taken modulo $N$, and let $u\colon[0,\infty)\to[0,\infty)^N$ solve $u_k'=u_{k-1}^2-u_ku_{k+1}$ for $k\in\Z/N$. Then $u_k(t)\to\bigl(\frac1N\sum_iu_i(0)^2\bigr)^{1/2}$ as $t\to\infty$, for every $k$. In particular every periodic, quasi-periodic or recurrent nonnegative solution on a ring is constant.
+\end{mainproposition}
 
-Part~(a) and the first assertions of~(d) follow directly from known identities (Section~\ref{sec:lit}); the cone bounds in~(b) and the site bounds in~(c) are new as far as we can tell.
+So the chain on a ring is dissipative: it has one conserved density and one entropy whose production has a sign. For comparison, the periodic Volterra lattice $a_k'=a_k(a_{k+1}-a_{k-1})$, $k\in\Z/N$, on positive states conserves $\sum_ka_k$ and $\prod_ka_k$ and preserves the volume $\prod_kda_k/a_k$. The sets $\{\sum_ka_k\le s,\ \prod_ka_k\ge p\}$, $s,p>0$, are compact and invariant, and they exhaust the positive states. So, by Poincar\'e's recurrence theorem, almost every orbit is recurrent in both time directions, and for $N\ge3$ almost every orbit is nonconstant. By Proposition~\ref{p:ring}, for $N\ge3$ the flow of our chain on a ring is therefore not orbitally equivalent to this lattice.
 
-\begin{mainthm}[two solutions, after Barbato--Flandoli--Morandin]\label{thm:F}
-Let $u,v$ be nonnegative solutions of~\eqref{eq:chain} on $[0,\infty)$ with bounded initial values and forcings $f,g$ (measurable, with values in $[0,1]$). Put $e=u-v$ and $\sigma=\frac12(u+v)$.
-\begin{enumerate}[label=\textup{(\alph*)}]
-\item For weights $\chi_k$ as in Theorem~\ref{thm:C}, the function $\sum_k\chi_ke_k^2$ is locally Lipschitz and, for a.e.\ $t$,
+For long windows the method gives the average energy with the sharp leading term.
+
+\begin{mainproposition}\label{p:windows}
+There is an absolute constant $C$ such that for every solution as in Theorem~\textup{\ref{t:main}}
 \[
-\frac12\frac{d}{dt}\sum_{k\ge0}\chi_ke_k^2=\chi_0(f-g)e_0+\sum_{k\ge0}\chi_k\bigl[(2\theta_k-1)\sigma_ke_ke_{k+1}-\sigma_{k+1}e_k^2\bigr].
+\sum_{k=i+1}^{i+n}u_k(t)^2\le n+Cn^{99/100}\qquad\text{for all }n\ge1,\ i\ge-1\text{ and }t\ge0 .
 \]
-\item For a.e.\ $t$,
+\end{mainproposition}
+
+The leading term is sharp, because $u\equiv1$ is a solution for $f\equiv1$.
+
+\begin{remark}\label{r:more}
+The following statements are explicit and have elementary proofs. (a) For a fixed site, $u_k(t)\le1+1.2\sqrt{k+5}$ for all $t$ (Lemma~\ref{l:end}). So the value $100$ is correct at the sites $k\le6801$. (b) For moderate times there is a bound for all sites, $u_j(t)\le\frac34+\sqrt{\frac9{16}+2t}$ (Proposition~\ref{p:sqrt}). So the value $100$ is also correct for all $t\le4925$. (c) The distance $(\sum_k2^{-k}(u_k-v_k)^2)^{1/2}$ of two solutions with the same forcing does not increase, and for constant forcing $f\equiv c^2$, $0<c\le1$, every $u_k(t)$ converges to $c$ exponentially fast (Proposition~\ref{p:contraction}).
+\end{remark}
+
+\subsection{The idea of the proof}\label{ss:idea}
+Put $w_k=u_k^2$ and let $Q_k$ be a height with $Q_k-Q_{k-1}=w_k$ and $Q_k'=-2u_k^2u_{k+1}$. On large scales $Q$ solves the Hamilton--Jacobi equation $Q_t+2Q_x^{3/2}=0$, whose Hamiltonian is convex, and averages of $Q_x$ over long windows obey a maximum principle for its viscosity solutions. The chain is not a monotone scheme, so there is no comparison principle for single sites, and fronts overshoot. But the chain has one more law,
+\begin{equation}\label{e:entropylaw}
+u_k'=\mu_{k-1}-\mu_k+\tfrac12(u_{k-1}-u_k)^2,\qquad\mu_k=\tfrac12u_k^2+u_ku_{k+1},
+\end{equation}
+that is, an entropy law for the concave function $w^{1/2}$ of the conserved density $w$, with a production of one sign. For a scalar conservation law with a strictly convex flux one such law suffices to select the entropy solution (Section~\ref{ss:lit}).
+
+Let $\cA(\ell)$ be the largest average of $u_k^2$ over windows of at least $\ell$ sites, over all times up to some fixed $t_*$. Trivially $\limsup_{\ell\to\infty}\cA(\ell)\le1$ and $u_k^2\le\ell\,\cA(\ell)$. We prove
+\begin{equation}\label{e:scale}
+\cA(\ell)\le(1+C\ell^{-1/100})\max\bigl(\cA(2\ell),2\bigr)\qquad(\ell\ge\ell_0)
+\end{equation}
+with absolute constants $C$ and $\ell_0$. The product over $\ell_0,2\ell_0,4\ell_0,\dots$ converges, and Theorem~\ref{t:main} follows. (In Section~\ref{s:windows} we replace the number $2$ by $1$; this gives Proposition~\ref{p:windows}.) The errors only have to be summable over dyadic scales. The proof does not need a functional that controls $\sup_ku_k$ and is monotone in time.
+
+The proof of \eqref{e:scale} has two halves.
+\begin{enumerate}
+\item[(i)] \emph{Cone estimate} (Section~\ref{s:cone}). For $s<t$ and integers $y\le X$ with $(X-y)/(t-s)\in[2.9,4]$ we show $Q_X(t)\le Q_y(s)+\frac{(X-y)^3}{27(t-s)^2}+\text{error}$. We average $Q$ and $u$ against an exponential kernel that moves with constant speed and use a two-variable inequality for the main part. For given $Q_X(t)$ this bounds $Q_y(s)$ from below on the backward characteristic $y=X-3(t-s)$ of the constant state $1$.
+\item[(ii)] \emph{Comparison with a plane} (Sections~\ref{s:pointwise}--\ref{s:last}). Let $\vp_k=\exp(-(Q_k-\mathrm{plane})/\kappa)$, where the plane is the solution of the Hamilton--Jacobi equation with $Q_x\equiv1$, and let $J=\sum_k\vp_k\,[1+\Lambda(1-S(u_k))]$ with $S(u)=u$ for $u\le2$ and $S(u)=2+2\log(u/2)$ for $u>2$. The growth of $J$ is governed by the identity
+\begin{equation}\label{e:quartic}
+(2a^3-2)(1-a)+\tfrac32(a^2-1)^2=-\tfrac12(a-1)^4,
+\end{equation}
+a discrete form of the fourth-moment inequality of De~Lellis, Otto and Westdickenberg \cite[Proposition~3.2]{DLOW}. The logarithm in $S$ and the exponential weights handle neighbouring sites with very different values, in particular very large ones. A time-dependent slack in the plane absorbs what remains, and its integral is controlled by the entropy production.
+\end{enumerate}
+
+\subsection{Relation to the literature}\label{ss:lit}
+\emph{Dyadic models.} The chain belongs to the family of dyadic (or shell) models of the energy cascade in turbulence; see the survey \cite{CDF} and, for the physics literature, \cite{Bif}. In the form used in \cite{KZ} the inviscid dyadic model reads $a_j'=\lambda^ja_{j-1}^2-\lambda^{j+1}a_ja_{j+1}$ with $\lambda>1$. Such equations go back to Desnyansky and Novikov \cite{DN}. Katz and Pavlovi\'c \cite{KP} introduced a tree version as a model of the Euler equations, Friedlander and Pavlovi\'c \cite{FP} a related vector model, and Waleffe \cite{Wal} studied the chain. For these models and their forced and viscous variants there are results on blow-up \cite{Ch,FP,JL,KP,KZ,Wal}, on uniqueness, energy dissipation, fixed points, attractors and regularizing effects \cite{BFM10,BFM,CFP1,CFP2,CZ}, and on regularity \cite{BM,BMR,KZ}. In all of them except \cite{BFM10} the coefficients grow geometrically.
+
+Nazarov's chain is the case $\lambda=1$ with a bounded forcing and bounded data, which typically have infinite energy. The exact balance of gain and loss at $\lambda=1$ is essential: for $\lambda>1$ the functions $v_j=\lambda^{j+2}a_j$ solve $v_j'=v_{j-1}^2-\lambda^{-2}v_jv_{j+1}$, and on $\Z$ the solution with $v_j(0)=c>0$ for all $j$ is $v_j(t)=c/(1-(1-\lambda^{-2})ct)$, which blows up. So the analogue of Corollary~\ref{c:scaling}(b) for the chain of the $v_j$ fails for every $\lambda>1$. Nazarov's chain is also formally the case $A=1$, $\delta=0$ of the dissipative model in Nazarov's unpublished note \cite{NazK}, which assumes $A>1$ and $\delta>0$; the note remarks that ``For $A$ close to $1$, the $L^\infty$-norm is not quite the right thing to consider with respect to time because of the `Gibbs effect'.'' Tao \cite{Tao} attributes the global regularity of the dissipative Katz--Pavlovi\'c model to ``an unpublished argument of Nazarov''. For $\lambda=2^\beta$, invariant regions for pairs of neighbouring sites give sup bounds \cite{BM,BMR}. These arguments use the strict imbalance between the gain and the loss coefficients, which is absent at $\lambda=1$. The only result that we know for $\lambda=1$ is the uniqueness theorem of Barbato, Flandoli and Morandin \cite{BFM10}, which allows coefficients $0\le k_n\le C2^n$, in particular constant ones, but concerns unforced data of finite energy. As far as we know, no bound that is uniform in $j$ and $t$ for bounded data of infinite energy was known. An unrefereed preprint of Dai and Yang \cite{DY} proves global $H^1$ regularity for the inviscid Obukhov model; after a renormalization this is $u_k'=u_{k-1}u_k-au_{k+1}^2$ with $a<1$, a different chain.
+
+The proof of Lemma~\ref{l:end} uses the weighted identity \eqref{e:half} with weights $\theta^k$. For $\theta=\frac12$, $c\le1$ and without the forcing term, it is an identity of Barbato, Flandoli and Morandin for the difference of two solutions, applied to $u$ and the constant solution $c$; see \cite[proof of Theorem~2.1]{BFM10}. For $\theta=1$ and $u-c\in\ell^2$ it is the constant-coefficient form of the relative-energy estimate of Cheskidov, Friedlander and Pavlovi\'c \cite{CFP2}.
+
+\emph{Conservation laws.} Panov \cite{Pan} proved that one admissible strictly convex entropy characterizes the entropy solution of a scalar conservation law with a strictly convex flux. De~Lellis, Otto and Westdickenberg \cite{DLOW} gave another proof. Both proofs use the Hamilton--Jacobi equation for the primitive; see \cite{KV} for a proof without it and \cite{CC} for general convex fluxes. The proof of Theorem~\ref{t:main} follows the structure of \cite[Section~4]{DLOW}: the primitive is a subsolution by convexity, and it is a supersolution because the entropy inequality, tested with a suitable function of the primitive, controls the fourth central moment. As far as we know, the following is new: the version for a discrete chain that is not monotone, with exponential weights in place of the test function of \cite{DLOW}; the treatment of neighbouring sites with very different values; and explicit error exponents that are summable over dyadic scales. In the terminology of Tadmor \cite{Tad}, the chain, written for $w_k=u_k^2$, is a conservative semi-discrete scheme for $w_t+(2w^{3/2})_x=0$ that is entropy stable with respect to the entropy $-w^{1/2}$, by \eqref{e:entropylaw}. It differs from the dispersive schemes for Burgers' equation of Goodman and Lax \cite{GL} and of Levermore and Liu \cite{LL}. The scheme $\dot u_n+u_n(u_{n+1}-u_{n-1})=0$ of \cite{GL} is the Volterra lattice with time reversed; it has the second conserved density $\log u_n$, while here the second density has a production of one sign. The centred discretization $2\dot u_n+u_{n+1}^2-u_{n-1}^2=0$ of Burgers' equation, for which blow-up was observed numerically in \cite{SCOHKH}, conserves $\sum_nu_n$ instead of $\sum_nu_n^2$ and does not preserve positivity.
+
+\subsection{What remains open}\label{ss:open}
+It remains open to prove Theorem~\ref{t:main} with an explicit moderate constant, for instance with $100$. For the value $100$ only the sites $j\ge6802$ at the times $t>4925$ are left, by Lemma~\ref{l:end} and Proposition~\ref{p:sqrt}. In our proof the requirement $\Lambda=\ell_0^{1/25}\ge2048$ alone forces $\ell_0\ge2^{275}$, and the bound for $u_k$ is at least of the order $\ell_0^{1/2}$. The largest value in our simulations is about $1.446$ (Section~\ref{s:num}), so the constant $100$ is probably very generous.
+
+\subsection*{Organization}
+Section~\ref{s:prelim} contains existence, uniqueness, scaling and the bounds at the forced end and at fixed sites. Section~\ref{s:reduction} reduces Theorem~\ref{t:main} to an estimate at one scale, Proposition~\ref{p:onescale}, which is proved in Sections~\ref{s:energy}--\ref{s:last}. Proposition~\ref{p:windows} is proved in Section~\ref{s:windows}, and Corollary~\ref{c:scaling} and Proposition~\ref{p:ring} are proved in Section~\ref{s:twosided}. Section~\ref{s:compl} contains the statements (b) and (c) of Remark~\ref{r:more}, and Section~\ref{s:num} reports numerical evidence.
+
+\section{Preliminaries}\label{s:prelim}
+
+\subsection{Conventions}
+$C\ge1$ denotes absolute constants that may change from line to line; the numbered constants $C_1,C_2,\dots$ and $\ell_0,\kappa_0,\Lambda_0$ are absolute and fixed. ``For $\ell$ large'' means $\ell\ge\ell_0$ with $\ell_0$ absolute; finitely many such requirements are made. For a solution $u$ we put $u_{-1}:=\sqrt f$, so that \eqref{e:chain} holds for all $j\ge0$, and for $k\ge-1$
+\[
+\Pi_k:=u_k^2u_{k+1},\qquad\mu_k:=\tfrac12u_k^2+u_ku_{k+1}.
+\]
+For $k\ge0$ and almost every $t$ we have
+\begin{equation}\label{e:energy}
+(u_k^2)'=2\Pi_{k-1}-2\Pi_k,\qquad u_k'=\mu_{k-1}-\mu_k+\tfrac12(u_{k-1}-u_k)^2 .
+\end{equation}
+Indeed $2u_ku_k'=2u_{k-1}^2u_k-2u_k^2u_{k+1}$, and $\frac12u_{k-1}^2+u_{k-1}u_k-\frac12u_k^2-u_ku_{k+1}+\frac12(u_{k-1}-u_k)^2=u_{k-1}^2-u_ku_{k+1}$. If $u$ solves \eqref{e:chain} with forcing $f$ and $\lambda>0$, then
+\begin{equation}\label{e:scaling}
+v_k(\tau)=\lambda u_k(\lambda\tau)\quad\text{solves \eqref{e:chain} with forcing }\lambda^2f(\lambda\tau).
+\end{equation}
+
+\subsection{Existence, uniqueness, positivity}
+
+\begin{proposition}\label{p:exist}
+Let $f\colon[0,\infty)\to[0,1]$ be measurable and $u_j(0)\in[0,1]$ for all $j\ge0$. Then \eqref{e:chain} has exactly one solution with these initial values, and it is nonnegative.
+\end{proposition}
+
+\begin{proof}
+\emph{Local theory.} For a sequence $v=(v_j)_{j\ge0}$ put $\|v\|=\sup_j|v_j|$, $F_0(t,v)=f(t)-v_0v_1$ and $F_j(t,v)=v_{j-1}^2-v_jv_{j+1}$ for $j\ge1$. If $\|v\|,\|w\|\le R$ and $R\ge1$, then
+\[
+|F_j(t,v)|\le2R^2,\qquad|F_j(t,v)-F_j(t,w)|\le4R\|v-w\| .
+\]
+Let $a$ be bounded, $R=\|a\|+1$, $\tau=1/(8R^2)$ and $I=[t_0,t_0+\tau]$. On the complete metric space of families $(v_j)_{j\ge0}$ of continuous functions on $I$ with $\sup_{j,t}|v_j(t)-a_j|\le1$, with the supremum metric, the map $(\mathcal Tv)_j(t)=a_j+\int_{t_0}^tF_j(s,v(s))\,ds$ is well defined (the integrands are measurable and bounded), maps the space into itself and is a contraction with constant $\frac12$. So there is a solution on $I$ with values $a$ at $t_0$. If two solutions on an interval $[t_0,t_1]$ are bounded by $R\ge1$ and coincide at $t_0$, then they coincide on $[t_0,t_0+\delta]$ with $\delta=\min\{t_1-t_0,1/(8R)\}$, because $m=\sup_{j,\,t\le t_0+\delta}|u_j-v_j|$ satisfies $m\le4R\delta m\le\frac12m$; repeating this, they coincide on $[t_0,t_1]$. Hence there is a maximal solution on some interval $[0,T^*)$, it is unique, and if $T^*<\infty$, then $\sup_{t<T^*}\|u(t)\|=\infty$, since otherwise the local existence, applied at a time close to $T^*$, would extend it.
+
+\emph{Positivity.} Fix $j$ and let $E(t)=\exp\int_0^tu_{j+1}$. Then $(Eu_j)'=E\,(u_j'+u_{j+1}u_j)=E\,u_{j-1}^2\ge0$ a.e., so $u_j(t)\ge u_j(0)/E(t)\ge0$.
+
+\emph{Global existence.} Let $\theta\in(0,1)$, $\vk=(1-\theta)/\theta$, $E_j=\sum_{k=0}^j\theta^{j-k}u_k^2$ and $Y=\sup_jE_j$. By \eqref{e:energy} and summation by parts,
+\[
+\tfrac12E_j'=\theta^j\Pi_{-1}-\Pi_j+\vk\sum_{m=0}^{j-1}\theta^{j-m}\Pi_m .
+\]
+Here $\Pi_j\ge0$, $\Pi_{-1}=fu_0\le Y^{1/2}$ and $\Pi_m\le u_m^2Y^{1/2}$, because $u_k^2\le E_k\le Y$. Hence $E_j'\le2Y^{1/2}(1+\vk E_j)$. On compact subintervals of $[0,T^*)$ the functions $E_j$ are Lipschitz with a constant that does not depend on $j$, so $Y$ is continuous. Let $z$ be the solution of $z'=1+\vk z^2$ with $z(0)>Y(0)^{1/2}$. On an interval $[0,t_1]$ on which $Y\le z^2$ we have $E_j'\le2z(1+\vk E_j)$ and $(z^2)'=2z(1+\vk z^2)$, so $(E_j-z^2)'\le2\vk z(E_j-z^2)$ and $E_j(t_1)-z(t_1)^2\le Y(0)-z(0)^2<0$ for every $j$. By continuity, $Y<z^2$ as long as both sides exist. The initial values are at most $1$, so $Y(0)\le1/(1-\theta)$; letting $z(0)\downarrow(1-\theta)^{-1/2}$ we get
+\[
+\sup_ju_j(t)\le Y(t)^{1/2}\le\vk^{-1/2}\tan\bigl(\arctan(\theta^{-1/2})+\vk^{1/2}t\bigr),
+\]
+as long as the angle is less than $\pi/2$. For given $T$ this covers $[0,T]\cap[0,T^*)$ if $\theta$ is close to $1$, because then $\vk$ is small and $\arctan(\theta^{-1/2})$ is close to $\pi/4$. So $T^*=\infty$, and $u$ is bounded on finite time intervals.
+\end{proof}
+
+\subsection{The forced end and fixed sites}
+A weighted energy controls the forced site, and every fixed site, for all times.
+
+\begin{lemma}\label{l:end}
+Let $f\colon[0,\infty)\to[0,1]$ be measurable and $u_j(0)\in[0,1]$ for all $j$. Then for all $t\ge0$ we have $u_0(t)\le3/\sqrt2$ and
+\[
+u_k(t)\le1+1.2\sqrt{k+5}\qquad(k\ge0).
+\]
+In particular $u_k(t)\le100$ for all $t\ge0$ and all $k\le6801$.
+\end{lemma}
+
+\begin{proof}
+Let $c>0$, $\frac12\le\theta<1$, $a_k=u_k-c$ and $W=\sum_{k\ge0}\theta^ka_k^2$. On bounded time intervals the functions $u_k$ and $u_k'$ are bounded uniformly in $k$, so $W$ is locally Lipschitz and may be differentiated term by term. We claim that for a.e.\ $t$
+\begin{equation}\label{e:half}
+\begin{gathered}
+W'=2a_0(f-c^2)-ca_0^2-\sum_{k\ge0}\theta^kq_\theta(u_k,u_{k+1}),\\
+q_\theta(x,y)=c(2\theta-1)(x-y)^2+c(1-\theta)(y-c)^2+2(1-\theta)y(x-c)^2 .
+\end{gathered}
+\end{equation}
+By \eqref{e:energy} and summation by parts, $\sum_k\theta^k(u_k^2)'=2fu_0-2(1-\theta)\sum_k\theta^ku_k^2u_{k+1}$ and $\sum_k\theta^ku_k'=f+\sum_k\theta^k(\theta u_k^2-u_ku_{k+1})$. Hence
+\[
+W'=2fu_0-2cf-V,\qquad V=\sum_k\theta^k\bigl[2(1-\theta)u_k^2u_{k+1}+2c\theta u_k^2-2cu_ku_{k+1}\bigr].
+\]
+On the other hand, $q_\theta(x,y)=2(1-\theta)x^2y-2cxy+c(2\theta-1)x^2+c\theta y^2+c^3(1-\theta)$. As $\sum_k\theta^{k+1}u_{k+1}^2=\sum_k\theta^ku_k^2-u_0^2$, we get $\sum_k\theta^kq_\theta(u_k,u_{k+1})=V-cu_0^2+c^3$. So the right side of \eqref{e:half} is $2a_0(f-c^2)-ca_0^2+cu_0^2-c^3-V=2fu_0-2cf-V$, which proves \eqref{e:half}.
+
+Since $u_{k+1}\ge0$ and $\theta\ge\frac12$, we have $q_\theta(u_k,u_{k+1})\ge c(1-\theta)a_{k+1}^2$. Let $c=2^{-1/2}$ and $\varrho=c(1-\theta)/\theta\in(0,c]$. As $|f-\frac12|\le\frac12$ and $\sum_k\theta^ka_{k+1}^2=\theta^{-1}(W-a_0^2)$, \eqref{e:half} gives
+\begin{equation}\label{e:Wineq}
+W'\le|a_0|-(c-\varrho)a_0^2-\varrho W .
+\end{equation}
+Moreover $|u_k(0)-c|\le c$, so $W(0)\le c^2/(1-\theta)$. We use the following argument: if $W(0)\le W^*$, and $W'<0$ at almost every time at which $W>W^*$, then $W\le W^*$ for all times. Otherwise $W(t_1)>W^*$ for some $t_1$; let $t_2$ be the last time before $t_1$ with $W=W^*$; then $W'<0$ a.e.\ on $(t_2,t_1)$, a contradiction.
+
+\emph{Sites $k\le2$.} Let $\theta=\frac12$, so $\varrho=c$. As $|a_0|\le W^{1/2}$, \eqref{e:Wineq} gives $W'\le W^{1/2}-cW<0$ if $W>2$, and $W(0)\le1$. So $W\le2$, $a_k^2\le2^{k+1}$ and $u_k\le2^{-1/2}+2^{(k+1)/2}$. For $k=0$ this is $3/\sqrt2$, and for $k=0,1,2$ the bounds $2.13$, $2.71$ and $3.54$ are smaller than $1+1.2\sqrt{k+5}$.
+
+\emph{Sites $k\ge3$.} Let $\theta=k/(k+1)$. Then $\varrho=c/k$ and $c-\varrho=c(k-1)/k$. The maximum of $\alpha-(c-\varrho)\alpha^2$ over $\alpha\ge0$ is $1/(4(c-\varrho))$. So $W'<0$ if $W>W^*$ with
+\[
+W^*=\frac1{4\varrho(c-\varrho)}=\frac{k^2}{2(k-1)},\qquad W(0)\le\frac{k+1}2\le W^* .
+\]
+Hence $a_k^2\le\theta^{-k}W^*\le\frac{ek^2}{2(k-1)}\le\frac e2(k+5)$, because $\theta^{-k}=(1+\frac1k)^k<e$ and $(k+5)(k-1)-k^2=4k-5>0$. So $u_k\le2^{-1/2}+(e/2)^{1/2}\sqrt{k+5}\le1+1.2\sqrt{k+5}$. Finally $1+1.2\sqrt{k+5}\le100$ if and only if $k+5\le82.5^2=6806.25$.
+\end{proof}
+
+\section{Reduction to one scale}\label{s:reduction}
+
+\begin{proposition}[one scale]\label{p:onescale}
+There are absolute constants $\ell_0\in\N$ and $C_1$ with the following property. Let $\ell\ge\ell_0$ be an integer and $t_0\ge0$. Let $v_{-1}\colon[0,t_0]\to[0,\infty)$ be measurable, and let $v_k\colon[0,t_0]\to[0,\infty)$, $k\ge0$, be absolutely continuous and bounded uniformly in $k$, with
+\begin{equation}\label{e:v}
+v_k'=v_{k-1}^2-v_kv_{k+1}\qquad\text{a.e.\ on }[0,t_0],\quad k\ge0 .
+\end{equation}
+Suppose that
+\begin{enumerate}
+\item[(H1)] $v_k(0)\le1$ for all $k\ge0$;
+\item[(H2)] $\sum_{k=i+1}^{i+n}v_k(s)^2\le n$ for all integers $n\ge2\ell$, $i\ge-1$ and all $s\in[0,t_0]$;
+\item[(H3)] $v_{-1}(s)^2\le\frac12$ and $v_0(s)\le\frac32$ for all $s\in[0,t_0]$.
+\end{enumerate}
+Then $\sum_{k=i+1}^{i+n}v_k(t_0)^2\le n+C_1\ell^{99/100}$ for all integers $i\ge-1$ and $\ell\le n\le2\ell$.
+\end{proposition}
+
+The proof of Proposition~\ref{p:onescale} occupies Sections~\ref{s:energy}--\ref{s:last}.
+
+\begin{proof}[Proof of Theorem~\ref{t:main} from Proposition~\ref{p:onescale}]
+Let $u$ be a solution as in Theorem~\ref{t:main}, let $t_*>0$ and $R=\max(1,\sup_{j,\,t\le t_*}u_j(t))<\infty$. For integers $\ell\ge1$ let
+\[
+\cA(\ell)=\sup\Bigl\{\frac1n\sum_{k=i+1}^{i+n}u_k(t)^2:\ n\ge\ell,\ i\ge-1,\ 0\le t\le t_*\Bigr\}.
+\]
+By \eqref{e:energy} and $\Pi_{i+n}\ge0$ we have $\sum_{k=i+1}^{i+n}u_k(t)^2\le n+2\int_0^t\Pi_i\,ds\le n+2t_*R^3$. So $\cA(\ell)\le1+2t_*R^3/\ell$, and $\limsup_{\ell\to\infty}\cA(\ell)\le1$.
+
+\emph{One step.} Let $\ell\ge\ell_0$ and $A=\max(\cA(2\ell),2)$. By \eqref{e:scaling} the functions $v_k(\tau)=A^{-1/2}u_k(A^{-1/2}\tau)$, $k\ge-1$, satisfy \eqref{e:v} on $[0,A^{1/2}t_*]$. (H1) holds since $A\ge1$, and (H2) holds by the definition of $\cA(2\ell)\le A$. (H3) holds since $v_{-1}^2\le1/A\le\frac12$ and, by Lemma~\ref{l:end}, $v_0\le A^{-1/2}\cdot3/\sqrt2\le\frac32$. We apply Proposition~\ref{p:onescale} with every $t_0\in[0,A^{1/2}t_*]$. For $\ell\le n<2\ell$ a window of $n$ sites satisfies $\sum u_k^2=A\sum v_k^2\le An(1+C_1\ell^{-1/100})$, and for $n\ge2\ell$ it satisfies $\sum u_k^2\le An$. Hence
+\begin{equation}\label{e:onestep}
+\cA(\ell)\le(1+C_1\ell^{-1/100})\max\bigl(\cA(2\ell),2\bigr)\qquad(\ell\ge\ell_0).
+\end{equation}
+
+\emph{Iteration.} Let $\ell_i=2^i\ell_0$ and $M_i=\max(\cA(\ell_i),2)$. By \eqref{e:onestep}, $M_i\le(1+C_1\ell_i^{-1/100})M_{i+1}$, and $\limsup_iM_i\le2$. Therefore
+\[
+\cA(\ell_0)\le M_0\le2\prod_{i\ge0}\bigl(1+C_1\ell_0^{-1/100}2^{-i/100}\bigr)=:2C_2<\infty .
+\]
+A window of $\ell_0$ sites that starts at a site $k\ge0$ gives $u_k(t)^2\le\ell_0\cA(\ell_0)\le2C_2\ell_0$ for all $k\ge0$ and $t\le t_*$. The constants $C_2$ and $\ell_0$ do not depend on $t_*$, on $f$ or on the initial values. So Theorem~\ref{t:main} holds with $C=(2C_2\ell_0)^{1/2}$.
+\end{proof}
+
+From now on $\ell\ge\ell_0$, $t_0$ and $v$ are fixed as in Proposition~\ref{p:onescale}. All sites and times below refer to $v$. We write $\Pi_k=v_k^2v_{k+1}$ and $\mu_k=\frac12v_k^2+v_kv_{k+1}$; the identities \eqref{e:energy} hold for $v$. The parameters are
+\begin{equation}\label{e:params}
+h_1=\ell^{9/10},\quad T=\ell^{51/50},\quad\kappa=\ell^{49/50},\quad\Lambda=\ell^{1/25},\quad B=\kappa^{9/20}.
+\end{equation}
+The \emph{heights} are $Q_{-1}(s)=-2\int_0^s\Pi_{-1}\,dr$ and $Q_k=Q_{-1}+\sum_{j=0}^kv_j^2$ for $k\ge0$. By \eqref{e:energy},
+\begin{equation}\label{e:Q}
+Q_k-Q_{k-1}=v_k^2\quad(k\ge0),\qquad Q_k'=-2\Pi_k\quad(k\ge-1).
+\end{equation}
+So $Q_k(s)$ is nondecreasing in $k$ and nonincreasing in $s$.
+
+\section{Energy and gradient estimates}\label{s:energy}
+
+Every window $\{i+1,\dots,i+n\}$ with $i\ge-1$ and $n\ge1$ satisfies
+\begin{equation}\label{e:short}
+\sum_{k=i+1}^{i+n}v_k(s)^2\le\max(n,2\ell),
+\end{equation}
+because for $n<2\ell$ the window can be extended to the right to $2\ell$ sites, and then (H2) applies. In particular $v_k\le(2\ell)^{1/2}$ for all $k\ge0$; and $v_{-1}\le1$ by (H3).
+
+\begin{lemma}\label{l:gradient}
+There is an absolute constant $C_3$ with the following property. Let $I\subset[0,t_0]$ be an interval, let $p\colon I\to\R$ be Lipschitz with $|p'|\le5$, and let $m_p(r)=\max\{v_k(r):k\ge-1,\ |k-p(r)|\le7\ell\}$ (with $m_p(r)=0$ if there is no such $k$). Then
+\begin{align}
+\int_I\ \sum_{k\ge0,\ |k-p(r)|\le10\ell}(v_{k-1}-v_k)^2\,dr&\le C_3(\ell+|I|),\label{e:grad1}\\
+\int_Im_p^4\,\one_{\{m_p\ge4\}}\,dr&\le C_3\,\ell(\ell+|I|).\label{e:grad2}
+\end{align}
+So for $N\ge4$ we have $|\{r\in I:m_p(r)\ge N\}|\le C_3N^{-4}\ell(\ell+|I|)$ and $\int_Im_p\one_{\{m_p\ge N\}}\,dr\le C_3N^{-3}\ell(\ell+|I|)$.
+\end{lemma}
+
+\begin{proof}
+Let $\chi(x)=\min\{1,\frac12(12-|x|/\ell)_+\}$ and $\chi_k(r)=\chi(k-p(r))$. So $\chi_k=1$ if $|k-p|\le10\ell$, $\chi_k=0$ if $|k-p|\ge12\ell$, $|\chi_k'|\le5/(2\ell)$ and $|\chi_{k+1}-\chi_k|\le1/(2\ell)$. By the second identity in \eqref{e:energy} and summation by parts,
+\[
+\frac{d}{dr}\sum_{k\ge0}\chi_kv_k=\sum_{k\ge0}\chi_k'v_k+\chi_0\mu_{-1}+\sum_{k\ge0}(\chi_{k+1}-\chi_k)\mu_k+\frac12\sum_{k\ge0}\chi_k(v_{k-1}-v_k)^2 .
+\]
+Here $\chi_0\mu_{-1}\ge0$. The sites $k$ with $\chi_k\ne0$ or $\chi_{k+1}\ne0$ lie in a window of at most $24\ell+2\le26\ell$ sites; by \eqref{e:short}, also applied to the window shifted by one site, $\sum v_k\le\frac12\sum(1+v_k^2)\le26\ell$ and $\sum\mu_k\le\sum(v_k^2+\frac12v_{k+1}^2)\le39\ell$ over this window. We integrate over $I$, drop $\chi_0\mu_{-1}$ and the value of $\sum\chi_kv_k$ at the left end, and get $\frac12\int_I\sum\chi_k(v_{k-1}-v_k)^2\le26\ell+C|I|$. This is \eqref{e:grad1}.
+
+For \eqref{e:grad2} let $r\in I$ with $m=m_p(r)\ge4$. Since $v_{-1}\le1$, the maximum is attained at some $k_0\ge0$. By (H2) for $\{k_0+1,\dots,k_0+2\ell\}$ there is a site $k'$ in this window with $v_{k'}\le1$. By the Cauchy--Schwarz inequality and \eqref{e:short},
+\[
+m^2-1\le\sum_{k=k_0+1}^{k'}(v_{k-1}-v_k)(v_{k-1}+v_k)\le\Bigl(\sum_{k=k_0+1}^{k_0+2\ell}(v_{k-1}-v_k)^2\Bigr)^{1/2}\Bigl(4\sum_{k=k_0}^{k_0+2\ell}v_k^2\Bigr)^{1/2},
+\]
+and the last factor is at most $(4(2\ell+1))^{1/2}\le(12\ell)^{1/2}$. As $m^2-1\ge\frac12m^2$, we get $m^4\le48\ell\sum_{k=k_0+1}^{k_0+2\ell}(v_{k-1}-v_k)^2$. These sites satisfy $k\ge0$ and $|k-p(r)|\le9\ell$. Now integrate and use \eqref{e:grad1}. The last two statements follow from $\one_{\{m\ge N\}}\le N^{-4}m^4$ and $m\one_{\{m\ge N\}}\le N^{-3}m^4$.
+\end{proof}
+
+\section{The cone estimate}\label{s:cone}
+
+The following estimate is the analogue of the Lax--Oleinik inequality for a subsolution of $Q_t+2Q_x^{3/2}=0$: the value $\max_{p\ge0}(qp-2p^{3/2})=q^3/27$, $q\ge0$, is the Legendre transform of the Hamiltonian.
+
+\begin{proposition}\label{p:cone}
+There is an absolute constant $C_4$ such that for $\ell$ large the following holds. Let $-1\le y\le X$ be integers and $0\le s<t\le t_0$ with $\tau=t-s\in[h_1,T]$ and $2.9\,\tau\le X-y\le4\tau$. Then
+\begin{equation}\label{e:cone}
+Q_X(t)\le Q_y(s)+\frac{(X-y)^3}{27\tau^2}+C_4\ell^{23/25} .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\emph{Set-up.} For $m\in\Z$ let $\tilde u_m=v_m$ if $m\ge0$ and $\tilde u_m=0$ if $m<0$, and let $\tilde H_m=-\frac12Q_{m-1}$ if $m\ge0$ and $\tilde H_m=\tilde H_0$ if $m<0$. By \eqref{e:Q}, \eqref{e:v} and $v_{-1}^2v_0\ge0$, for all $m\in\Z$ and a.e.\ time,
+\begin{equation}\label{e:tilde}
+\tilde H_m-\tilde H_{m+1}=\tfrac12\tilde u_m^2,\qquad\tilde H_m'\ge\tilde u_{m-1}^2\tilde u_m,\qquad\tilde u_m'\ge\tilde u_{m-1}^2-\tilde u_m\tilde u_{m+1} .
+\end{equation}
+Indeed $\tilde H_m'=\Pi_{m-1}$ for $m\ge0$ and $\tilde H_m'=\tilde H_0'=\Pi_{-1}\ge0$ for $m<0$; and $v_0'=v_{-1}^2-v_0v_1\ge-v_0v_1$. Moreover $0\le\tilde u_m\le(2\ell)^{1/2}$ and, by \eqref{e:short},
+\begin{equation}\label{e:Hlin}
+0\le\tilde H_m-\tilde H_{m'}=\tfrac12\sum_{i=m}^{m'-1}\tilde u_i^2\le\tfrac12(m'-m)+\ell\qquad(m\le m').
+\end{equation}
+
+Let $w=\ell^{1/10}$ and $d=3w\log\ell$, so that $e^{-d/w}=\ell^{-3}$. Put $n=y+1$, $k=X+1$ and $\lambda=(X-y+2d)/(3\tau)$, so that $k-n+2d=3\lambda\tau$. For $\ell$ large, $d\le h_1/100\le\tau/100$, so $\lambda\in[\frac12,2]$. Let $P(x)=(2w)^{-1}e^{-|x|/w}$, $\xi(r)=n-d+3\lambda(r-s)$ and
+\[
+p_m(r)=\int_m^{m+1}P(x-\xi(r))\,dx,\qquad q_m(r)=P(m+1-\xi(r)),\qquad L(r)=\sum_{m\in\Z}p_m(\tilde H_m+3\lambda\tilde u_m).
+\]
+Then $\sum_mp_m=1$, $p_m'=-3\lambda(q_m-q_{m-1})$, and since $P$ is log-Lipschitz with constant $1/w$, the quotients $p_{m\pm1}/p_m$, $q_m/p_m$ and $q_{m-1}/q_m$ lie in $[e^{-1/w},e^{1/w}]$; so
+\[
+|p_{m\pm1}-p_m|,\ |q_m-p_m|,\ |q_m-q_{m-1}|\le\frac Cw\,p_m,\qquad|p_m'|\le\frac Cw\,p_m .
+\]
+By \eqref{e:Hlin} and \eqref{e:tilde}, $|\tilde H_m|$ grows at most linearly in $|m|$, $\tilde u_m$ and $\tilde u_m'$ are bounded, and $|\tilde H_m'|\le(2\ell)^{3/2}$. So the series for $L$ and the series of derivatives converge absolutely and uniformly on $[s,t]$; $L$ is absolutely continuous and $L'$ may be computed term by term a.e.
+
+\emph{The derivative of $L$.} Summation by parts gives $\sum_mp_m'\tilde H_m=-3\lambda\sum_mq_m(\tilde H_m-\tilde H_{m+1})=-\frac{3\lambda}2\sum_mq_m\tilde u_m^2$ and $\sum_mp_m'\tilde u_m=-3\lambda\sum_m(q_m-q_{m-1})\tilde u_m$. With $a=\tilde u_{m-1}$ and $b=\tilde u_m$, \eqref{e:tilde} and the bounds for the quotients yield
+\[
+L'\ge\sum_mp_m\Bigl\{a^2b-\tfrac{3\lambda}2b^2+3\lambda a^2-3\lambda ab-\tfrac Cw(\lambda a^2+\lambda b^2+\lambda^2b)\Bigr\};
+\]
+in the term $-3\lambda\sum_mp_m\tilde u_m\tilde u_{m+1}=-3\lambda\sum_mp_{m-1}ab$ we used $|p_{m-1}-p_m|\le\frac Cwp_m$ and $ab\le\frac12(a^2+b^2)$. The bracket without the error term equals
+\[
+\Theta(a,b)-\tfrac12\lambda^3+\tfrac12\lambda^2(a-b)+\tfrac{9\lambda}4(a^2-b^2),\qquad \Theta(a,b):=a^2b+\tfrac12\lambda^3+\tfrac{3\lambda}4(a^2+b^2)-3\lambda ab-\tfrac12\lambda^2(a-b).
+\]
+For every $\phi\ge0$ on $[0,\infty)$, $\sum_mp_m(\phi(\tilde u_{m-1})-\phi(\tilde u_m))=\sum_m(p_{m+1}-p_m)\phi(\tilde u_m)\ge-\frac Cw\sum_mp_m\phi(\tilde u_m)$. We apply this to $\phi(x)=x$ and $\phi(x)=x^2$, use $\lambda^2b\le\frac12(\lambda b^2+\lambda^3)$ and $\sum_mp_m=1$, and obtain
+\begin{equation}\label{e:Lprime}
+L'\ge-\tfrac12\lambda^3+\sum_mp_m\Bigl\{\Theta(a,b)-\tfrac Cw(\lambda a^2+\lambda b^2+\lambda^3)\Bigr\}.
+\end{equation}
+
+\emph{Claim: $\Theta(a,b)\ge0$ and $\Theta(a,b)\ge\frac\lambda4(a^2+b^2)-C\lambda^3$ for $a,b\ge0$.} By homogeneity let $\lambda=1$. Then $\Theta=\frac34b^2+\beta(a)b+\gamma(a)$ with $\beta(a)=a^2-3a+\frac12$ and $\gamma(a)=\frac12+\frac34a^2-\frac12a>0$. If $\beta(a)\ge0$, then $\Theta\ge0$. If $\beta(a)<0$, then $0<a<3$, and minimizing in $b$ gives
+\[
+\Theta\ge\gamma(a)-\tfrac13\beta(a)^2=-\tfrac13(a-1)^2\bigl(a^2-4a-\tfrac54\bigr)\ge0,
+\]
+because $a^2-4a-\frac54<0$ on $[0,4]$. For the second bound, $\beta\ge-\frac74$, so $\Theta-\frac14(a^2+b^2)\ge\frac12b^2-\frac74b+\frac12a^2-\frac12a+\frac12\ge-C$.
+
+If $\frac\lambda4(a^2+b^2)\ge2C\lambda^3$ with the constant $C$ of the claim, then $\Theta\ge\frac\lambda8(a^2+b^2)$; otherwise $a^2+b^2\le C\lambda^2$ and $\Theta\ge0$. So for $w$ large the bracket in \eqref{e:Lprime} is at least $-\frac Cw\lambda^3$, and
+\begin{equation}\label{e:Llower}
+L'\ge-\tfrac12\lambda^3\bigl(1+\tfrac Cw\bigr)\qquad\text{a.e.\ on }[s,t].
+\end{equation}
+
+\emph{The end points.} At time $s$ we have $\xi(s)=n-d$. By \eqref{e:Hlin}, $\tilde H_m\ge\tilde H_n$ for $m\le n$ and $\tilde H_m\ge\tilde H_n-\frac12(m-n)-\ell$ for $m>n$. Since
+\[
+\sum_{m>n}p_m(m-n)\le\int_{n+1}^\infty(x-n)P(x-n+d)\,dx\le\tfrac12we^{-d/w},\qquad\sum_{m>n}p_m\le\tfrac12e^{-d/w},
+\]
+and $\tilde u\ge0$, we get $L(s)\ge\tilde H_n(s)-(w+\ell)e^{-d/w}$. At time $t$ we have $\xi(t)=k+d$. By \eqref{e:Hlin}, $\tilde H_m\le\tilde H_k$ for $m\ge k$ and $\tilde H_m\le\tilde H_k+\frac12(k-m)+\ell$ for $m<k$, and $\sum_{m<k}p_m(k-m)\le\int_{-\infty}^k(k-x+1)P(x-k-d)\,dx=\frac12(w+1)e^{-d/w}$. Hence $L(t)\le\tilde H_k(t)+3\lambda(2\ell)^{1/2}+(w+\ell)e^{-d/w}$. With \eqref{e:Llower} and $e^{-d/w}=\ell^{-3}$,
+\[
+\tilde H_k(t)\ge\tilde H_n(s)-\tfrac12\lambda^3\tau-C\bigl(\tau/w+\ell^{1/2}+1\bigr).
+\]
+Since $\tilde H_k=-\frac12Q_X$ and $\tilde H_n=-\frac12Q_y$, this says $Q_X(t)\le Q_y(s)+\lambda^3\tau+C(\tau/w+\ell^{1/2}+1)$. Finally
+\[
+\lambda^3\tau=\frac{(X-y+2d)^3}{27\tau^2}\le\frac{(X-y)^3}{27\tau^2}+Cd,
+\]
+because $X-y\le4\tau$ and $d\le\tau$, and $\tau/w\le\ell^{51/50-1/10}=\ell^{23/25}$, $d=3\ell^{1/10}\log\ell$. This is \eqref{e:cone}.
+\end{proof}
+
+\section{The pointwise inequality}\label{s:pointwise}
+
+This section contains the central inequality for two neighbouring values $a,b\ge0$. It will be applied with $a=v_k$ and $b=v_{k+1}$.
+
+\subsection{Notation}
+For $v\ge0$ let
+\[
+S(v)=\begin{cases}v&(v\le2),\\2+2\log(v/2)&(v>2),\end{cases}\qquad
+q(v)=\begin{cases}\frac12v^2&(v\le2),\\4v-6&(v>2),\end{cases}\qquad
+g(v)=\begin{cases}\frac23v^3-3v^2+\frac73&(v\le2),\\-\frac{13}3&(v>2).\end{cases}
+\]
+$S$ is $C^1$ and concave with $S'(v)=\min(1,2/v)$, and $q$ and $g$ are continuous; $g$ decreases from $\frac73$ to $-\frac{13}3$ on $[0,2]$. For all $v\ge0$ we have
+\begin{equation}\label{e:Sbounds}
+S(v)\le v,\qquad S(v)\le\tfrac12(1+v^2),\qquad S'(v)v\le2,\qquad q(v)\le4v,\qquad|g(v)|\le\tfrac{13}3 .
+\end{equation}
+Let $\xi\in\{1,-9\}$, $\kappa>0$ and $\Lambda\ge1$. For $a,b\ge0$ put
+\[
+y=\frac{b^2-\xi}\kappa,\qquad e=e^{-y},\qquad\cK=\cK_\xi(b)=\kappa(1-e),
+\]
+\begin{multline}\label{e:F}
+F_\xi(a,b)=\Lambda\Bigl\{(2a^2b-2)(1-S(a))+\kappa\bigl[S'(a)ab-e\,S'(b)a^2\bigr]+\kappa\bigl[q(a)-\tfrac32\bigr]-\kappa e\bigl[q(b)-\tfrac32\bigr]\Bigr\}\\
++2a^2b-2-3\cK+g(a)-e\,g(b).
+\end{multline}
+
+\begin{lemma}\label{l:pointwise}
+There are absolute constants $\kappa_0,\Lambda_0\ge1$ and $C_5$ such that for $\kappa\ge\kappa_0$, $\Lambda_0\le\Lambda\le\kappa^{1/2}$, $B=\kappa^{9/20}$ and all $a,b\ge0$
+\begin{equation}\label{e:pointwise}
+F_1(a,b)\le\frac{200}\Lambda+91\,\Lambda\,\cK_1(b)\,b\,\one_{\{b\ge B\}},\qquad
+F_{-9}(a,b)\le C_5\Lambda+91\,\Lambda\,\cK_{-9}(b)\,b\,\one_{\{b\ge B\}} .
+\end{equation}
+\end{lemma}
+
+The proof occupies the rest of this section. We assume $\kappa\ge\kappa_0$, where $\kappa_0$ is an absolute constant so large that the finitely many lower bounds for $\kappa$ used below hold.
+
+\subsection{The discrete dissipation}
+Let $\cD(a,b)=S'(a)ab-S'(b)a^2+q(a)-q(b)$. We claim
+\begin{equation}\label{e:D}
+\cD(a,b)\le-\frac{(a-b)^2}{\max(3,b)}\qquad(a,b\ge0).
+\end{equation}
+\begin{itemize}
+\item If $a,b\le2$, then $\cD=ab-a^2+\frac12a^2-\frac12b^2=-\frac12(a-b)^2$.
+\item If $a,b>2$, then $\cD=2b-\frac2ba^2+4a-4b=-\frac2b(a-b)^2$.
+\item If $b\le2<a$, then $\cD=2b-a^2+4a-6-\frac12b^2=-(a-2)^2-\frac12(2-b)^2$, and $(a-b)^2\le3(a-2)^2+\frac32(2-b)^2=-3\cD$.
+\item If $a\le2<b$, write $a=2-x$ and $b=2+z$ with $0\le x\le2$ and $z>0$. Then $\cD=ab-\frac2ba^2+\frac12a^2-4b+6$, and
+\[
+\cD+\frac{2z^2}{z+2}+xz+\frac{x^2}2=\frac{xz(x-4)}{z+2}\le0 .
+\]
+Since $b=z+2\ge2$, $\frac{2z^2}b+xz+\frac{x^2}2\ge\frac{z^2+2xz+x^2}b=\frac{(a-b)^2}b$.
+\end{itemize}
+
+\subsection{Decomposition}
+Let $E(a,b)=S'(a)ab+q(a)-\frac32$. Then $S'(b)a^2+q(b)-\frac32=E-\cD$, and \eqref{e:F} becomes
+\[
+F_\xi=\Lambda\,\I+\II,\qquad\I=(2a^2b-2)(1-S(a))+\cK E+\kappa e\,\cD,\qquad\II=2a^2b-2-3\cK+g(a)-e\,g(b).
+\]
+By \eqref{e:Sbounds}, $-\frac32\le E\le2b+4a$. Since $1-e^{-y}\le y$, we have $\cK\le b^2-\xi$. Since $y\ge-1/\kappa$, $e\le e^{1/\kappa}\le1.1$, so $g(a)-e\,g(b)\le7.2$. If $b^2\ge\xi$, then $\cK\ge0$; otherwise $\xi=1$, $b<1$ and $-3\cK\le3\kappa(e^{1/\kappa}-1)\le6$. Hence
+\begin{equation}\label{e:II}
+\II\le2a^2b+12,\qquad\text{and}\quad\II\le(2a^2b-2)+8\ \text{ if }b\ge1 .
+\end{equation}
+
+\subsection{Regime A: \texorpdfstring{$\xi=1$ and $a,b\le2$}{xi=1 and a,b at most 2}}
+Put $\delta=b-a$. Here $|y|\le3/\kappa$ and $0\le e^{-y}-1+y\le y^2$, so $|\cK-(b^2-1)|\le9/\kappa$; moreover $|E|\le4.5$ and $e\ge\frac12$. Since $S(a)=a$ and $\cD=-\frac12\delta^2$,
+\[
+\I\le\mathcal P(a,b)-\frac\kappa4\delta^2+\frac{41}\kappa,\qquad\mathcal P(a,b):=(2a^2b-2)(1-a)+(b^2-1)\bigl(ab+\tfrac12a^2-\tfrac32\bigr),
+\]
+and the exact expansion in $\delta$ is
+\begin{equation}\label{e:Pexp}
+\mathcal P=-\tfrac12(a-1)^4+2a(a-1)(a+2)\delta+\tfrac12(7a^2-3)\delta^2+a\delta^3 .
+\end{equation}
+For $\delta=0$ this is the identity \eqref{e:quartic}. Since $|2a(a-1)(a+2)|\le16|a-1|$ and $\frac12(7a^2-3)\delta^2+a\delta^3\le17\delta^2$, and
+\[
+16|a-1||\delta|\le\frac\kappa{16}\delta^2+\frac{1024}\kappa(a-1)^2\le\frac\kappa{16}\delta^2+\frac14(a-1)^4+\frac{1024^2}{\kappa^2},
+\]
+we get $\I\le-\frac14(a-1)^4+\frac{42}\kappa$ for $\kappa\ge1024^2$. Next, $|1-e|\le6/\kappa$ gives
+\[
+\II\le2a^2b-2-3(b^2-1)+g(a)-g(b)+\frac{53}\kappa,
+\]
+and an expansion in $\delta$ shows
+\[
+2a^2b-2-3(b^2-1)+g(a)-g(b)=(a-1)^2(2a+1)-\delta^2\bigl(\tfrac43a+\tfrac23b\bigr)\le5(a-1)^2 .
+\]
+So $F_1\le-\frac\Lambda4(a-1)^4+5(a-1)^2+\frac{42\Lambda+53}\kappa\le\frac{25}\Lambda+\frac{95\Lambda}\kappa\le\frac{120}\Lambda$, because $\Lambda^2\le\kappa$.
+
+\subsection{Regime A': \texorpdfstring{$\xi=-9$ and $a,b\le2$}{xi=-9 and a,b at most 2}}
+Here $0<\cK\le13$, $\cD\le0$, $|2a^2b-2|\le14$, $|1-a|\le1$ and $E\le12$. So $\I\le14+156$ and $\II\le28$, and $F_{-9}\le200\Lambda$.
+
+\subsection{Regime B: \texorpdfstring{$\max(a,b)\ge2$ and $b\le B$}{max(a,b) at least 2 and b at most B}}
+Both values of $\xi$ are allowed. Let $M=\max(a,b)$. Since $|y|\le(B^2+9)/\kappa\le2\kappa^{-1/10}$, we have $0.9\le e\le1.1$. We claim $F_1(a,b)\le0$ and $F_{-9}(a,b)\le C\Lambda$.
+
+\emph{(B1) $b>2a$.} Then $b=M\ge2$ and $\cK\ge0$. We have $(2a^2b-2)(1-S(a))\le2b$: for $a\le1$, $2a^2b-2\le2b$ and $0\le1-S(a)\le1$; for $a>1$ the product is $\le0$. Further, $\cK E\le(b^2+9)(2b+4a)\le(b^2+9)4b\le13b^3\le13\kappa^{9/10}b$, and by \eqref{e:D}, $-\cD\ge\frac{(b/2)^2}{\max(3,b)}\ge\frac b6$. So $\I\le b(2+13\kappa^{9/10}-0.15\kappa)\le-0.1\kappa b$. By \eqref{e:II}, $\II\le\frac12b^3+12\le b(\frac12\kappa^{9/10}+6)$. Hence $F_\xi\le-0.05\Lambda\kappa b<0$.
+
+\emph{(B2) $a>2b$.} Then $a=M\ge2$, $S(a)\ge2$ and $\frac12\le E\le2b+4a\le5a$. Put $\hat b=\max(3,b)$. We have $(2a^2b-2)(1-S(a))\le2(S(a)-1)\le2a$ and $\cK E\le(b^2+9)5a\le10a\hat b^2$; if $\cK<0$, then $\cK E\le0$. By \eqref{e:D}, $\kappa e\cD\le-0.9\kappa\frac{a^2}{4\hat b}$. In units of $a^2/\hat b$ we have $2a\le\frac{a^2}{\hat b}\hat b$, and $10a\hat b^2=\frac{a^2}{\hat b}\cdot\frac{10\hat b^3}a\le\frac{a^2}{\hat b}10\max(\hat b^2,14)$, because $a>2\hat b$ if $\hat b=b$ and $27/a\le14$ if $\hat b=3$. As $\hat b\le\kappa^{9/20}$,
+\[
+\I\le\frac{a^2}{\hat b}\bigl(\kappa^{9/20}+10\kappa^{9/10}-0.225\kappa\bigr)\le-0.2\kappa\frac{a^2}{\hat b},\qquad\II\le2a^2b+12\le\frac{a^2}{\hat b}\bigl(2\kappa^{9/10}+3\kappa^{9/20}\bigr),
+\]
+and $F_\xi<0$.
+
+\emph{(B3) $a/2\le b\le2a$.} Then $a,b\ge M/2\ge1$, and $E>0$: if $a\ge2$, then $E\ge q(a)-\frac32\ge\frac12$; if $a<2$, then $b\ge2$, $a\ge1$ and $E\ge ab+\frac12-\frac32>0$. So $\cK E\le(b^2-\xi)E$ and
+\[
+\I\le\mathcal P_\xi(a,b)+\kappa e\,\cD(a,b),\qquad\mathcal P_\xi(a,b):=(2a^2b-2)(1-S(a))+(b^2-\xi)E(a,b).
+\]
+\emph{Comparison with the diagonal.} Let $\lambda=\log(M/2)\ge0$. For $b'$ between $a$ and $b$ we have $|\partial_b\mathcal P_\xi(a,b')|=|2a^2(1-S(a))+2b'E(a,b')+(b'^2-\xi)S'(a)a|\le2M^2(1+2\lambda)+12M^2+(2M^2+18)\le21M^2(1+\lambda)$. By \eqref{e:D} and $\max(3,b)\le\frac32M$, $\kappa e\cD\le-0.6\kappa(a-b)^2/M$. Completing the square,
+\[
+\I\le\mathcal P_\xi(a,a)+21M^2(1+\lambda)|a-b|-0.6\kappa\frac{(a-b)^2}M\le\mathcal P_\xi(a,a)+\frac{200\,M^5(1+\lambda)^2}\kappa\le\mathcal P_\xi(a,a)+\eps_\kappa M^3,
+\]
+where $\eps_\kappa=800\,\kappa^{-1/10}(1+\log\kappa)^2\to0$, because $M\le2B$.
+
+\emph{The diagonal.} Let $W(v)=\mathcal P_1(v,v)$. For $1\le v\le2$ we have $W(v)=-\frac12(v-1)^4$ by \eqref{e:Pexp}. For $v\ge2$ we claim $W(v)\le-v^3/16$. Here $W(v)=-(2v^3-2)(1+2\log\frac v2)+(v^2-1)(6v-\frac{15}2)$, so $W(2)=-\frac12$ and
+\[
+\frac{W'(v)}{v^2}=8-\frac{15}v-\frac6{v^2}+\frac4{v^3}-12\log\frac v2=:U(v),\qquad U(2)=-\tfrac12 .
+\]
+Moreover $v^4U'(v)=15v^2+12v-12v^3-12\le-9v^2+12v-12<0$ for $v\ge2$. So $U\le-\frac12$, $W'\le-\frac12v^2$ and $W(v)\le-\frac12-\frac16(v^3-8)\le-\frac{v^3}{16}$ for $v\ge2$.
+
+\emph{The case $\xi=1$.} We claim $\I\le-M^3/256$. If $a\ge2$, then $\mathcal P_1(a,a)\le-a^3/16\le-M^3/128$, and $\eps_\kappa\le1/256$. If $a<2$, then $2\le b=M<4$ and $M^3/256\le\frac14$. For $a\ge1.9$ we have $\mathcal P_1(a,a)\le-\frac12(0.9)^4\le-0.32$ and $64\eps_\kappa\le0.07$. For $a<1.9$ we have $|a-b|\ge0.1$, $\mathcal P_1(a,a)\le0$ and $21M^2(1+\lambda)|a-b|-0.6\kappa(a-b)^2/M\le C-0.0015\kappa\le-1$. By \eqref{e:II}, $\II\le2M^3+12\le4M^3$. So $F_1\le M^3(4-\Lambda/256)\le0$ for $\Lambda\ge\Lambda_0:=2048$.
+
+\emph{The case $\xi=-9$.} We have $\mathcal P_{-9}(a,a)=\mathcal P_1(a,a)+10E(a,a)\le\mathcal P_1(a,a)+60M$, so as before $\I\le-M^3/256+60M\le-M^3/512+C$, and $F_{-9}\le\Lambda(C-M^3/512)+4M^3\le C\Lambda$ for $\Lambda\ge2048$.
+
+\subsection{Regime C: \texorpdfstring{$b\ge B$}{b at least B}}
+Both values of $\xi$ are allowed. Now $y>0$ and $\cK\ge\frac12\kappa\min(y,1)\ge\frac12(\kappa^{9/10}-1)\ge100$; also $\cK\le\kappa$ and $\cK\le b^2+9$. We claim $F_\xi\le91\Lambda\cK b$.
+
+\emph{(C1) $a\le2$.} As in (B1), $(2a^2b-2)(1-S(a))\le2b$; moreover $\cK E\le\cK(2b+8)\le10\cK b$ and $\cD\le0$. So $\I\le11\cK b$ and $\II\le8b+12\le\cK b$. Hence $F_\xi\le12\Lambda\cK b$.
+
+\emph{(C2) $2<a\le22b$.} As $S(a)-1\ge1$ and $2a^2b-2>0$, we have $\I\le-(2a^2b-2)+\cK(2b+4a)\le-(2a^2b-2)+90\cK b$. By \eqref{e:II}, $\II\le(2a^2b-2)+8$. Since $\Lambda\ge1$, $F_\xi\le90\Lambda\cK b+8\le91\Lambda\cK b$.
+
+\emph{(C3) $a>22b$.} Then $E\le2b+4a\le4.1a$. If $ab\ge\kappa$, then $\cK E\le\kappa\cdot4.1a\le4.1a^2b$ and $S(a)-1=1+2\log(a/2)\ge1+2\log(11B)\ge10$. So $\I\le-10(2a^2b-2)+4.1a^2b\le-15a^2b+20$ and $F_\xi\le\Lambda(-15a^2b+20)+2a^2b+6<0$. If $ab<\kappa$, then $b^2<ab/22<\kappa/22$, so $y\le0.1$ and $e\ge0.9$; moreover $\cD=-\frac2b(a-b)^2\le-1.8\frac{a^2}b$, the first term of $\I$ is $\le0$, and
+\[
+\cK E\le(b^2+9)4.1a\le4.5ab^2=4.5\,\frac{a^2}b\cdot\frac{b^3}a\le4.5\,\frac{a^2}b\cdot\frac{b^2}{22}\le0.01\kappa\frac{a^2}b .
+\]
+So $\I\le-1.6\kappa\frac{a^2}b$, while $\II\le2a^2b+6=2b^2\frac{a^2}b+6\le\frac\kappa{11}\frac{a^2}b+6$. Hence $F_\xi<0$.
+
+The regimes A, A', B and C cover all $a,b\ge0$, and Lemma~\ref{l:pointwise} is proved. \qed
+
+\section{The comparison functional}\label{s:functional}
+
+The parameters $\kappa$, $\Lambda$ and $B$ are those of \eqref{e:params}. For $\ell$ large, $\kappa\ge\kappa_0$, $\Lambda_0\le\Lambda\le\kappa^{1/2}$ and $B\ge4$, so Lemma~\ref{l:pointwise} applies.
+
+Let $I\subset[0,t_0]$ be an interval, let $0\le k_1\le k_2$ be integers and let $\xi_k\in\{1,-9\}$ for $k_1\le k\le k_2+1$. Put $\nu=-1$ if all $\xi_k=1$ and $\nu=1$ otherwise. Let $C_6=\max(200,C_5)$ and
+\begin{equation}\label{e:sigma}
+m(s)=\max\{v_k(s):k_1\le k\le k_2+1\},\qquad\sigma(s)=C_6\Lambda^\nu+182\,\Lambda\,m(s)\,\one_{\{m(s)\ge B\}} .
+\end{equation}
+The function $\sigma$ is bounded and measurable. Let $\zeta_k\colon I\to\R$, $k_1-1\le k\le k_2+1$, be absolutely continuous with
+\begin{equation}\label{e:zeta}
+\zeta_k-\zeta_{k-1}=\xi_k\quad(k_1\le k\le k_2+1),\qquad\zeta_k'=-2-\sigma\quad\text{a.e.},
+\end{equation}
+and put
+\[
+\vp_k=\exp\Bigl(-\frac{Q_k-\zeta_k}\kappa\Bigr),\qquad\Phi=\sum_{k=k_1}^{k_2}\vp_k,\qquad J=\sum_{k=k_1}^{k_2}\vp_k\bigl[1+\Lambda(1-S(v_k))\bigr].
+\]
+The function $\zeta$ is a plane with slope $1$ or $-9$ in $k$; it decreases at the rate $2$ of the state $v\equiv1$, plus the slack $\sigma$.
+
+\begin{lemma}\label{l:functional}
+For $\ell$ large we have, a.e.\ on $I$,
+\begin{equation}\label{e:Jgrowth}
+\kappa J'\le\ell^5(\vp_{k_1-1}+\vp_{k_1}+\vp_{k_2+1}),
+\end{equation}
+and on $I$
+\begin{equation}\label{e:Jlower}
+J\ge\Phi-\ell^2\vp_{k_1-1} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By \eqref{e:Q} and \eqref{e:zeta}, with $y_k=(v_k^2-\xi_k)/\kappa$,
+\begin{equation}\label{e:phirel}
+\vp_k=\vp_{k-1}e^{-y_k}\quad(k_1\le k\le k_2+1),\qquad\kappa\vp_k'=\vp_k(2\Pi_k-2-\sigma).
+\end{equation}
+
+\emph{Proof of \eqref{e:Jlower}.} By \eqref{e:Sbounds}, $1-S(v_k)\ge\frac12(1-v_k^2)\ge\frac12(\xi_k-v_k^2)=-\frac\kappa2y_k$. By \eqref{e:phirel} and $y\le e^y-1$,
+\[
+\sum_{k=k_1}^{k_2}\vp_ky_k\le\sum_{k=k_1}^{k_2}\vp_k(e^{y_k}-1)=\sum_{k=k_1}^{k_2}(\vp_{k-1}-\vp_k)\le\vp_{k_1-1}.
+\]
+So
+\begin{equation}\label{e:Jlower2}
+J\ge\Phi-\tfrac12\Lambda\kappa\,\vp_{k_1-1},
+\end{equation}
+and $\Lambda\kappa\le\ell^2$.
+
+\emph{Proof of \eqref{e:Jgrowth}, first step: an exact formula.} All sums run over $k_1\le k\le k_2$. $S$ is $C^1$ and the functions $v_k$ are Lipschitz in time. By \eqref{e:v} and \eqref{e:phirel},
+\[
+\kappa J'=\sum\vp_k(2v_k^2v_{k+1}-2-\sigma)\bigl[1+\Lambda(1-S(v_k))\bigr]+\kappa\Lambda\sum\vp_kS'(v_k)(v_kv_{k+1}-v_{k-1}^2).
+\]
+In the last term we shift the index and use $\vp_{k+1}=\vp_ke^{-y_{k+1}}$:
+\[
+-\sum\vp_kS'(v_k)v_{k-1}^2=-\sum\vp_ke^{-y_{k+1}}S'(v_{k+1})v_k^2-\vp_{k_1}S'(v_{k_1})v_{k_1-1}^2+\vp_{k_2+1}S'(v_{k_2+1})v_{k_2}^2 .
+\]
+For $\mathcal H(v)=\Lambda\kappa(q(v)-\frac32)-3\kappa+g(v)$ we have the telescoping identity
+\[
+0=\sum\vp_k\bigl[\mathcal H(v_k)-e^{-y_{k+1}}\mathcal H(v_{k+1})\bigr]-\vp_{k_1}\mathcal H(v_{k_1})+\vp_{k_2+1}\mathcal H(v_{k_2+1}).
+\]
+We add it. Comparing with \eqref{e:F} for $(a,b,\xi)=(v_k,v_{k+1},\xi_{k+1})$, we get
+\begin{equation}\label{e:exact}
+\kappa J'=\sum\vp_kF_{\xi_{k+1}}(v_k,v_{k+1})-\sigma J+\cB,
+\end{equation}
+\[
+\cB=-\kappa\Lambda\vp_{k_1}S'(v_{k_1})v_{k_1-1}^2+\kappa\Lambda\vp_{k_2+1}S'(v_{k_2+1})v_{k_2}^2-\vp_{k_1}\mathcal H(v_{k_1})+\vp_{k_2+1}\mathcal H(v_{k_2+1}).
+\]
+Since $0\le v_k\le(2\ell)^{1/2}$, $\kappa,\Lambda\le\ell$ and $q(v)\le4v$, all coefficients in $\cB$ are at most $\ell^4$ in absolute value for $\ell$ large, so $\cB\le\ell^4(\vp_{k_1}+2\vp_{k_2+1})$.
+
+\emph{Second step: the pointwise inequality.} With $\cK_{k+1}=\kappa(1-e^{-y_{k+1}})$ we have $\vp_k\cK_{k+1}=\kappa(\vp_k-\vp_{k+1})$. Lemma~\ref{l:pointwise} and $v_{k+1}\le m$ give
+\[
+\sum\vp_kF_{\xi_{k+1}}(v_k,v_{k+1})\le C_6\Lambda^\nu\Phi+91\Lambda\,m\,\one_{\{m\ge B\}}\sum_{v_{k+1}\ge B}\vp_k\cK_{k+1};
+\]
+if some $\xi_k=-9$, we use $200/\Lambda\le C_6\Lambda$ for the sites with $\xi_{k+1}=1$. A term $\cK_{k+1}$ is negative only if $\xi_{k+1}=1$ and $v_{k+1}<1$, and then $\cK_{k+1}\ge-\kappa(e^{1/\kappa}-1)\ge-2$. Therefore
+\begin{equation}\label{e:large}
+\sum_{v_{k+1}\ge B}\vp_k\cK_{k+1}\le\sum\vp_k\cK_{k+1}+2\Phi=\kappa(\vp_{k_1}-\vp_{k_2+1})+2\Phi\le\kappa\vp_{k_1}+2\Phi,
+\end{equation}
+and by \eqref{e:sigma}, $\sum\vp_kF_{\xi_{k+1}}(v_k,v_{k+1})\le\sigma\Phi+91\Lambda m\kappa\vp_{k_1}$.
+
+\emph{Third step.} By \eqref{e:Jlower2}, $-\sigma J\le-\sigma\Phi+\frac12\sigma\Lambda\kappa\vp_{k_1-1}$. We insert this and the second step in \eqref{e:exact}. The terms $\sigma\Phi$ cancel, and
+\[
+\kappa J'\le91\Lambda m\kappa\vp_{k_1}+\tfrac12\sigma\Lambda\kappa\vp_{k_1-1}+\cB .
+\]
+As $m\le(2\ell)^{1/2}$ and $\sigma\le\ell^2$ for $\ell$ large, the right-hand side is at most $\ell^5(\vp_{k_1-1}+\vp_{k_1}+\vp_{k_2+1})$.
+\end{proof}
+
+\begin{remark}
+Inequality \eqref{e:large} is the reason why large values do no harm. A site whose right neighbour satisfies $v_{k+1}\ge B$ loses the factor $e^{-y_{k+1}}$ in the next weight, so, up to a boundary term, all such sites together carry only a small part of $\Phi$. The remaining factor $m(s)$ is paid for by the slack $\sigma$, whose integral is controlled by \eqref{e:grad2}.
+\end{remark}
+
+\section{The main stage}\label{s:main}
+
+Fix integers $i\ge-1$ and $\ell\le n\le2\ell$, and put $X=i+n\ge\ell-1$. For $-1\le k\le X$ and $0\le s\le t_0$ let
+\[
+G(k,s)=Q_k(s)-Q_X(t_0)+(X-k)-2(t_0-s).
+\]
+This is $Q_k(s)$ minus the value at $(k,s)$ of the plane solution of the constant state $1$ through $(X,t_0)$. Since $\sum_{k=i+1}^{i+n}v_k(t_0)^2=Q_X(t_0)-Q_i(t_0)=n-G(i,t_0)$, Proposition~\ref{p:onescale} is the lower bound
+\begin{equation}\label{e:goal}
+G(i,t_0)\ge-C_1\ell^{99/100}.
+\end{equation}
+
+\subsection{Elementary facts}
+For $s\in[0,t_0]$ the following hold.
+\begin{enumerate}
+\item[(G1)] $G(k,s)\ge G(k',s)$ if $-1\le k\le k'-2\ell$ and $k'\le X$, because $Q_{k'}-Q_k\le k'-k$ by (H2).
+\item[(G2)] $s\mapsto G(-1,s)$ is nondecreasing, because its derivative is $2-2v_{-1}^2v_0\ge2-\frac32$ by (H3).
+\item[(G3)] $G(k,s)\ge-2(t_0-s)$ if $-1\le k\le X-2\ell$, by (G1) and $G(X,s)=Q_X(s)-Q_X(t_0)-2(t_0-s)\ge-2(t_0-s)$.
+\item[(G4)] $G(k,s)\ge-2\ell+(X-k)-2(t_0-s)$ if $\max(-1,X-2\ell)\le k\le X$, because $Q_k(s)\ge Q_X(s)-2\ell\ge Q_X(t_0)-2\ell$ by \eqref{e:short}.
+\item[(G5)] $G(k+1,s)\ge G(k,s)-1$, because $Q_{k+1}\ge Q_k$.
+\end{enumerate}
+
+\subsection{The backward characteristic}
+Let $y_R(s)=\lfloor X-3(t_0-s)\rfloor$. It is nondecreasing and right-continuous in $s$ and jumps by $1$. If $h_1\le t_0-s\le T$ and $y_R(s)\ge-1$, then
+\begin{equation}\label{e:char}
+G(y_R(s),s)\ge-C_4\ell^{23/25}-2 .
+\end{equation}
+Indeed, let $\tau=t_0-s$. Then $X-y_R(s)=3\tau+\vartheta$ with $0\le\vartheta<1$, which lies in $[2.9\tau,4\tau]$, and Proposition~\ref{p:cone} gives $Q_X(t_0)\le Q_{y_R(s)}(s)+\tau(1+\frac\vartheta{3\tau})^3+C_4\ell^{23/25}$ with $\tau(1+\frac\vartheta{3\tau})^3\le\tau+2$. So $G(y_R(s),s)\ge-\tau-2-C_4\ell^{23/25}+3\tau-2\tau$.
+
+\subsection{The starting time}
+In this section we assume $t_0\ge h_1$; the case $t_0<h_1$ is treated in Section~\ref{s:last}. Put
+\[
+s_1=t_0-h_1,\qquad s_0=\max\Bigl\{0,\ t_0-T,\ t_0-\frac{X+1}3\Bigr\}.
+\]
+Then $t_0-s_0=\min(t_0,T,\frac{X+1}3)\ge h_1$ for $\ell$ large, so $s_0\le s_1$; and $y_R(s)\ge-1$ for $s\ge s_0$. There is an absolute constant $C_7$ such that, with $E_1=C_7\ell^{49/50}$,
+\begin{equation}\label{e:start}
+G(k,s_0)\ge-E_1\qquad\text{for all }-1\le k\le y_R(s_0).
+\end{equation}
+To prove this, let $y=y_R(s_0)$.
+
+\emph{(i) $s_0=t_0-T$.} For $k\ge-1$ with $y-2\ell\le k\le y$ write $X-k=3T+x$, $0\le x\le2\ell+1$. As $T\ge2\ell+1$ for $\ell$ large, $X-k\in[3T,4T]$, and Proposition~\ref{p:cone} with $\tau=T$ gives
+\[
+Q_X(t_0)\le Q_k(s_0)+T\Bigl(1+\frac x{3T}\Bigr)^3+C_4\ell^{23/25}\le Q_k(s_0)+T+x+C\frac{\ell^2}T+C_4\ell^{23/25}.
+\]
+So $G(k,s_0)\ge-C\ell^2/T-C_4\ell^{23/25}\ge-C\ell^{49/50}$. For $-1\le k<y-2\ell$ use (G1) with $k'=y$.
+
+\emph{(ii) $s_0=t_0-\frac{X+1}3$.} Then $y=-1$, and \eqref{e:start} is \eqref{e:char}.
+
+\emph{(iii) $s_0=0$.} For $-1\le k\le y$, (H1) gives $Q_y(0)-Q_k(0)\le y-k$, so $G(k,0)\ge G(y,0)$, and \eqref{e:char} applies to $G(y,0)$ because $h_1\le t_0\le T$.
+
+We may and do assume $E_1\ge C_4\ell^{23/25}+2$.
+
+\subsection{The moving functional}
+For $s\in[s_0,s_1]$ let $K(s)=\{k\in\Z:k\ge0,\ y_R(s)-2\ell\le k\le y_R(s)\}$. If $y_R(s)\ge0$, this is $\{k_1,\dots,k_2\}$ with $k_2=y_R(s)$ and $k_1=\max(0,k_2-2\ell)$; if $y_R(s)=-1$, it is empty. In all cases $0\le y_R(s)+1\le X$, because $3(t_0-s)\ge1$.
+
+\emph{Weights at the ends.} For $s\in[s_0,s_1]$ with $K(s)\ne\emptyset$,
+\begin{equation}\label{e:ends}
+G(k,s)\ge-E_1-1\qquad\text{for }k\in\{k_1-1,\ k_1,\ k_2,\ k_2+1\}.
+\end{equation}
+For $k_2$ this is \eqref{e:char}, and for $k_2+1$ it follows from (G5). If $k_2-2\ell\ge0$, then $k_1-1$ and $k_1=k_2-2\ell$ are $\ge-1$ and $\le k_2-2\ell$, and (G1) with $k'=k_2$ applies. If $k_2-2\ell<0$, then $k_1=0$, $G(-1,s)\ge G(-1,s_0)\ge-E_1$ by (G2) and \eqref{e:start}, and $G(0,s)\ge-E_1-1$ by (G5).
+
+\emph{The functional.} Let $m(s)=\max\{v_k(s):k\in K(s)\text{ or }k=y_R(s)+1\}$, $\sigma=C_6\Lambda^{-1}+182\Lambda m\one_{\{m\ge B\}}$, $\Sigma(s)=\int_{s_0}^s\sigma\,dr$ and
+\[
+\zeta_k(s)=Q_X(t_0)-(X-k)+2(t_0-s)-\Sigma(s),\qquad\vp_k(s)=\exp\Bigl(-\frac{Q_k-\zeta_k}\kappa\Bigr)=\exp\Bigl(-\frac{G(k,s)+\Sigma(s)}\kappa\Bigr).
+\]
+On every time interval on which $y_R$ is constant this is the setting of Section~\ref{s:functional} with all $\xi_k=1$ and $\nu=-1$. Let $J(s)=\sum_{k\in K(s)}\vp_k[1+\Lambda(1-S(v_k))]$ and $\Phi(s)=\sum_{k\in K(s)}\vp_k$, with value $0$ if $K(s)=\emptyset$. We claim
+\begin{equation}\label{e:Jbound}
+J(s)\le\ell^8e^{(E_1+1)/\kappa}\qquad(s_0\le s\le s_1).
+\end{equation}
+\emph{Initial value.} As $S\ge0$ and $\Sigma(s_0)=0$, \eqref{e:start} gives $J(s_0)\le(2\ell+1)(1+\Lambda)e^{E_1/\kappa}$. \emph{Between jumps of $y_R$}, \eqref{e:Jgrowth} of Lemma~\ref{l:functional} and \eqref{e:ends} give $J'\le\kappa^{-1}3\ell^5e^{(E_1+1)/\kappa}$; the total contribution is at most $3T\ell^5e^{(E_1+1)/\kappa}$. \emph{At a jump}, $y_R$ increases by one; this happens at most $3T+1$ times. The functions $\Sigma$ and $v_k$ are continuous. One site $k_2=y_R(s)$ is added, which contributes at most $(1+\Lambda)\vp_{k_2}$. Possibly one site $k_1-1$ (with the new $k_1$) is removed, which contributes at most $\Lambda\vp_{k_1-1}(S(v_{k_1-1})-1)\le\Lambda(2\ell)^{1/2}\vp_{k_1-1}$. By \eqref{e:ends} for the new $K(s)$, each jump adds at most $\ell^2e^{(E_1+1)/\kappa}$. For $\ell$ large the sum of these contributions is at most $\ell^8e^{(E_1+1)/\kappa}$.
+
+\emph{Conclusion.} By \eqref{e:Jlower}, \eqref{e:ends} and \eqref{e:Jbound}, $\Phi(s)\le J(s)+\ell^2\vp_{k_1-1}(s)\le2\ell^8e^{(E_1+1)/\kappa}$. So for every $k\in K(s)$ we have $-(G(k,s)+\Sigma(s))/\kappa\le\log\Phi(s)$, that is,
+\begin{equation}\label{e:Gmain}
+G(k,s)\ge-E_1-1-\kappa\log(2\ell^8)-\Sigma(s_1)\qquad(s\in[s_0,s_1],\ k\in K(s)).
+\end{equation}
+
+\emph{The slack.} Let $p(s)=X-3(t_0-s)$. All sites in the definition of $m(s)$ satisfy $|k-p(s)|\le2\ell+2\le7\ell$, so $m\le m_p$. By Lemma~\ref{l:gradient} on $[s_0,s_1]$, an interval of length at most $T$,
+\begin{equation}\label{e:slack}
+\Sigma(s_1)\le C\frac T\Lambda+C\Lambda B^{-3}\ell(\ell+T)\le C\ell^{49/50}+C\ell^{0.74}\le C\ell^{49/50},
+\end{equation}
+because $T/\Lambda=\ell^{49/50}$ and $B^3=\kappa^{27/20}=\ell^{1.323}$.
+
+\emph{Result.} If $t_0\ge h_1$, then with an absolute constant $C_8$ and $E_2=C_8\ell^{49/50}\log\ell$
+\begin{equation}\label{e:mainresult}
+G(k,s_1)\ge-E_2\qquad\text{for all }-1\le k\le y_R(s_1).
+\end{equation}
+For $k\in K(s_1)$ this is \eqref{e:Gmain} and \eqref{e:slack}. We have $y_R(s_1)=\lfloor X-3h_1\rfloor\ge0$. For $-1\le k\le y_R(s_1)-2\ell$ use (G1) with $k'=y_R(s_1)$. The only remaining case is $k=-1$ with $y_R(s_1)<2\ell-1$; then $G(-1,s_1)\ge G(-1,s_0)\ge-E_1$ by (G2) and \eqref{e:start}.
+
+\section{The last stage}\label{s:last}
+
+We now pass from the time $s_1=t_0-h_1$ to $t_0$, and treat the case $t_0<h_1$. Put $s_2=\max(0,t_0-h_1)$. If $t_0\ge h_1$, then $s_2=s_1$. If $t_0<h_1$, then $s_2=0$, and (H1) and $Q_X(t_0)\le Q_X(0)$ give
+\begin{equation}\label{e:early}
+G(k,0)\ge Q_k(0)-Q_X(0)+(X-k)-2t_0\ge-2h_1\qquad(-1\le k\le X).
+\end{equation}
+Let
+\[
+k_1=\max(0,X-2\ell),\qquad k_2=\lfloor X-3h_1\rfloor,\qquad Y=\lfloor X-\ell/2\rfloor .
+\]
+For $\ell$ large, $0\le Y\le k_2<X$ and $k_1\le Y$. By \eqref{e:mainresult} or \eqref{e:early}, with $E_3=E_2+2h_1$,
+\begin{equation}\label{e:startlast}
+G(k,s_2)\ge-E_3\qquad(-1\le k\le k_2).
+\end{equation}
+
+\emph{The functional.} On $[s_2,t_0]$ we use Section~\ref{s:functional} with these fixed $k_1,k_2$ and with $\xi_k=1$ for $k\le Y$ and $\xi_k=-9$ for $k>Y$, so $\nu=1$. With $\sigma$ as in \eqref{e:sigma} and $\Sigma(s)=\int_{s_2}^s\sigma\,dr$ put
+\[
+\zeta_k(s)=Q_X(t_0)-(X-k)+2(t_0-s)-\Sigma(s)-10(k-Y)_+ .
+\]
+Then \eqref{e:zeta} holds and $\vp_k(s)=\exp(-[G(k,s)+\Sigma(s)+10(k-Y)_+]/\kappa)$. The steeper slope to the right of $Y$ makes the right end negligible, and it costs only a slack of size $C\Lambda$ on a short time interval.
+
+\emph{Left end.} For $s\in[s_2,t_0]$ and $k\in\{k_1-1,k_1\}$ we have $G(k,s)\ge-E_3-1$. If $X\ge2\ell$, then $k_1=X-2\ell$, both sites lie in $[-1,X-2\ell]$, and (G3) gives $G\ge-2h_1$. If $X<2\ell$, then $k_1=0$, $G(-1,s)\ge G(-1,s_2)\ge-E_3$ by (G2) and \eqref{e:startlast}, and $G(0,s)\ge-E_3-1$ by (G5).
+
+\emph{Right end.} By (G4) for $k=k_2+1\le X$, $G(k_2+1,s)\ge-2\ell-2h_1$. Moreover $k_2+1\ge X-3h_1$ and $Y\le X-\ell/2$, so $10(k_2+1-Y)\ge5\ell-30h_1$. Hence $\vp_{k_2+1}(s)\le\exp(-(3\ell-32h_1)/\kappa)\le1$ for $\ell$ large.
+
+\emph{Growth of $J$.} By \eqref{e:startlast}, $J(s_2)\le(2\ell+1)(1+\Lambda)e^{E_3/\kappa}$. By \eqref{e:Jgrowth}, $J'\le\kappa^{-1}3\ell^5e^{(E_3+1)/\kappa}$ on $[s_2,t_0]$, an interval of length at most $h_1$. So $J(t_0)\le\ell^7e^{(E_3+1)/\kappa}$, and by \eqref{e:Jlower}, $\Phi(t_0)\le2\ell^7e^{(E_3+1)/\kappa}$. For $k_1\le k\le Y$ this means
+\begin{equation}\label{e:Glast}
+G(k,t_0)\ge-E_3-1-\kappa\log(2\ell^7)-\Sigma(t_0).
+\end{equation}
+By \eqref{e:sigma} and Lemma~\ref{l:gradient} with the constant function $p\equiv X$ on $[s_2,t_0]$ (all sites $k_1\le k\le k_2+1$ satisfy $|k-X|\le2\ell$),
+\[
+\Sigma(t_0)\le C\Lambda h_1+C\Lambda B^{-3}\ell(\ell+h_1)\le C\ell^{47/50}+C\ell^{0.72}\le C\ell^{47/50} .
+\]
+
+\emph{End of the proof of Proposition~\ref{p:onescale}.} Recall $i=X-n$ with $\ell\le n\le2\ell$. If $i\ge0$, then $k_1\le i\le X-\ell\le Y$, and \eqref{e:Glast} gives $G(i,t_0)\ge-C\ell^{49/50}\log\ell$. If $i=-1$, then $G(-1,t_0)\ge G(-1,s_2)\ge-E_3$ by (G2) and \eqref{e:startlast}. As $E_3\le C\ell^{49/50}\log\ell$ and $\ell^{49/50}\log\ell\le100\,\ell^{99/100}$, \eqref{e:goal} holds with an absolute constant $C_1$. This proves Proposition~\ref{p:onescale} and, with Section~\ref{s:reduction}, Theorem~\ref{t:main}. \qed
+
+\section{Long windows}\label{s:windows}
+
+In this section we prove Proposition~\ref{p:windows}. The number $2$ in \eqref{e:onestep} comes only from (H3), that is, from the bound for the energy that enters at the forced end. We now estimate this energy on average.
+
+\begin{lemma}\label{l:inflow}
+Let $u$ be a solution as in Theorem~\textup{\ref{t:main}} and
+\[
+H=\tfrac12\sum_{k\ge0}\bigl(-\tfrac12\bigr)^ku_k+\sum_{k\ge0}2^{-k}(u_k-1)^2 .
+\]
+Then $H'\le1-fu_0$ almost everywhere, and $\int_s^tfu_0\,dr\le t-s+7$ for $0\le s\le t$.
+\end{lemma}
+
+\begin{proof}
+Let $\rho=-\frac12$, $x_k=u_k-1\ge-1$, $D=\sum_{k\ge0}2^{-k}x_k^2$ and $L=fu_0-1+H'$. By \eqref{e:half} with $\theta=\frac12$ and $c=1$, and because $\sum_{k\ge0}2^{-k-1}x_{k+1}^2=D-x_0^2$,
+\[
+D'=2x_0(f-1)-\sum_{k\ge0}2^{-k}(1+u_{k+1})x_k^2,\qquad\Bigl(\sum_{k\ge0}\rho^ku_k\Bigr)'=f+\sum_{k\ge0}\rho^k(\rho u_k^2-u_ku_{k+1}) .
+\]
+So $L$ is an affine function of $f$ with slope $u_0+\frac12+2x_0=3u_0-\frac32$. For $f=1$ we insert $u_k=1+x_k$. The constant terms cancel, because $1+(\rho-1)\sum_k\rho^k=0$. The coefficient of $x_0$ is $1+\frac12(2\rho-1)=0$, and that of $x_k$, $k\ge1$, is $\frac12\rho^{k-1}(2\rho^2-\rho-1)=0$. Hence
+\[
+L=R+(1-f)\bigl(\tfrac32-3u_0\bigr),\qquad R=\tfrac12\sum_{k\ge0}\rho^k(\rho x_k^2-x_kx_{k+1})-\sum_{k\ge0}2^{-k}(1+u_{k+1})x_k^2 .
+\]
+From $|x_kx_{k+1}|\le2^{-1/2}x_k^2+2^{-3/2}x_{k+1}^2$ we get $\sum_k2^{-k}|x_kx_{k+1}|\le2^{1/2}D$. So $R\le(\frac14+2^{-1/2}-1)D\le0$, and in the same way the terms of $R$ with $k\ge1$ have a sum $\le0$.
+
+If $u_0\ge\frac12$, then $L\le R\le0$. If $u_0<\frac12$, let $x=-x_0\in(\frac12,1]$. The terms of $R$ with $k=0$ are $-\frac94x^2+x_1x(\frac12-x)\le-\frac94x^2+x(x-\frac12)$, because $x_1\ge-1$. Therefore
+\[
+L\le-\tfrac54x^2-\tfrac x2+3x-\tfrac32=-\tfrac54(1-x)^2-\tfrac14<0 .
+\]
+This proves $H'\le1-fu_0$. For the last assertion let $\|z\|^2=\sum_k2^{-k}z_k^2$ and $c=2^{-1/2}$. In the proof of Lemma~\ref{l:end} we have seen that $\|u-c\|^2\le2$. So $\|u-1\|\le2^{1/2}(2-c)$ and $\|u\|\le2^{1/2}+1$, and therefore $D\le3.4$ and $\frac12\sum_k2^{-k}u_k\le2^{-1/2}\|u\|\le1.8$. Hence $-1.8\le H\le5.2$ and $\int_s^tfu_0\,dr\le t-s+H(s)-H(t)\le t-s+7$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{p:windows}]
+\emph{A variant of Proposition~\ref{p:onescale}.} We claim that Proposition~\ref{p:onescale} remains true, with other constants, if (H3) is replaced by
+\begin{enumerate}
+\item[(H3$'$)] $v_{-1}(s)\le1$ and $\int_s^{s'}v_{-1}^2v_0\,dr\le s'-s+7$ for $0\le s\le s'\le t_0$.
+\end{enumerate}
+In the proof (H3) is used in two ways: through $v_{-1}\le1$, and in (G2). Instead of (G2) we now have
+\begin{enumerate}
+\item[(G2$'$)] $G(-1,s')\ge G(-1,s)-14$ for $0\le s\le s'\le t_0$,
+\end{enumerate}
+because $G(-1,\cdot)$ has the derivative $2-2v_{-1}^2v_0$. (G2) was used only for lower bounds of $G(-1,\cdot)$ and $G(0,\cdot)$: in \eqref{e:ends}, at the end of the proof of \eqref{e:mainresult}, and in Section~\ref{s:last} for the left end and for $i=-1$. With (G2$'$) the numbers $E_1+1$ and $E_3+1$ are replaced by $E_1+15$ and $E_3+15$, and $E_1$, $E_3$ by $E_1+14$, $E_3+14$ where they bound $-G(-1,\cdot)$. This changes only the constants.
+
+\emph{Iteration.} In the proof of Theorem~\ref{t:main} let now $A=\max(\cA(2\ell),1)$. Then (H1) and (H2) hold as before, $v_{-1}^2\le1/A\le1$, and by Lemma~\ref{l:inflow}
+\[
+\int_\tau^{\tau'}v_{-1}^2v_0\,dr=\frac1A\int_{A^{-1/2}\tau}^{A^{-1/2}\tau'}fu_0\,dt\le\frac1A\bigl(A^{-1/2}(\tau'-\tau)+7\bigr)\le\tau'-\tau+7 .
+\]
+So $\cA(\ell)\le(1+C\ell^{-1/100})\max(\cA(2\ell),1)$ for $\ell\ge\ell_0$. As $\limsup_{\ell\to\infty}\cA(\ell)\le1$, we get $\cA(\ell)\le\prod_{i\ge0}(1+C\ell^{-1/100}2^{-i/100})\le1+C\ell^{-1/100}$ for $\ell\ge\ell_0$, with constants that do not depend on $t_*$. This proves the claim for $n\ge\ell_0$; for $n<\ell_0$ it follows from Theorem~\ref{t:main}.
+\end{proof}
+
+\section{The two-sided chain and finite rings}\label{s:twosided}
+
+\begin{proof}[Proof of Corollary~\ref{c:scaling}]
+(a) By \eqref{e:scaling} with $\lambda=1/M$, the functions $v_j(\tau)=M^{-1}u_j(\tau/M)$ solve \eqref{e:chain} with the forcing $M^{-2}f(\tau/M)\in[0,1]$ and with initial values in $[0,1]$. Theorem~\ref{t:main} gives $0\le v_j\le C$, that is, $0\le u_j\le CM$. By the same scaling, existence and uniqueness follow from Proposition~\ref{p:exist}.
+
+(b) \emph{Existence.} For $N\in\N$ let $u^{(N)}$ be the solution of the chain on the sites $j\ge-N$ with $u_{-N-1}:=0$ and initial values $u_j(0)$, $j\ge-N$. After a shift of the index this is \eqref{e:chain} with $f=0$. By (a), $0\le u^{(N)}_j\le CM$, so $|(u^{(N)}_j)'|\le C^2M^2$. By the Arzel\`a--Ascoli theorem and a diagonal argument there is a sequence $N_i\to\infty$ such that $u_j^{(N_i)}$ converges for every $j\in\Z$, locally uniformly in $t\ge0$, to a function $u_j$. We pass to the limit in the integrated equations. So $(u_j)_{j\in\Z}$ solves the two-sided chain with the given initial values, and $0\le u_j\le CM$.
+
+\emph{Uniqueness.} Let $u$ and $\tilde u$ be solutions with the same initial values, bounded by $R$ in absolute value on $[0,T]$, and let $d_j=u_j-\tilde u_j$. Then
+\[
+d_j'=(u_{j-1}+\tilde u_{j-1})d_{j-1}-u_{j+1}d_j-\tilde u_jd_{j+1},\qquad|d_j'|\le R\bigl(2|d_{j-1}|+|d_j|+|d_{j+1}|\bigr).
+\]
+The function $D=\sum_{j\in\Z}2^{-|j|}d_j^2$ is Lipschitz on $[0,T]$ and may be differentiated term by term a.e. We use $2|d_jd_{j\pm1}|\le d_j^2+d_{j\pm1}^2$ and $2^{-|j|}\le2\cdot2^{-|j\pm1|}$ and get
+\[
+D'\le R\sum_{j\in\Z}2^{-|j|}\bigl(5d_j^2+2d_{j-1}^2+d_{j+1}^2\bigr)\le11R\,D .
+\]
+As $D(0)=0$, $D=0$ on $[0,T]$ by Gronwall's inequality.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{p:ring}]
+The identities \eqref{e:energy} hold at every site of the ring. By the first one, $\sum_ku_k^2$ is constant; in particular $u$ and $u'$ are bounded. Summing the second one we get
+\[
+\frac{d}{dt}\sum_ku_k=\frac12Z(t),\qquad Z(t)=\sum_k(u_k(t)-u_{k+1}(t))^2 .
+\]
+As $\sum_ku_k\le(N\sum_ku_k^2)^{1/2}$ is bounded, $\int_0^\infty Z\,dt<\infty$. The function $Z$ is nonnegative and Lipschitz, since $u$ and $u'$ are bounded, so $Z(t)\to0$ as $t\to\infty$, and
+\[
+\max_ku_k(t)-\min_ku_k(t)\le\sum_k|u_k(t)-u_{k+1}(t)|\le(NZ(t))^{1/2}\to0 .
+\]
+Let $c=(\frac1N\sum_iu_i(0)^2)^{1/2}$. Since $c^2=\frac1N\sum_ku_k(t)^2$, we have $\min_ku_k(t)\le c\le\max_ku_k(t)$ for every $t$, and $u_k(t)\to c$ for every $k$.
+
+Let $u$ be recurrent, that is, $u(t_i)\to u(0)$ for some $t_i\to\infty$. Then $u(0)=(c,\dots,c)$, which is a stationary point, so $u$ is constant. Periodic and quasi-periodic solutions are recurrent.
+\end{proof}
+
+\section{Complements: contraction, constant forcing, and an explicit bound}\label{s:compl}
+
+The results of this section are elementary. They do not use Proposition~\ref{p:onescale}.
+
+\begin{proposition}\label{p:contraction}
+Let $f,g\colon[0,\infty)\to[0,1]$ be measurable, and let $u$ and $v$ be the solutions of \eqref{e:chain} with the forcings $f$ and $g$ and with initial values in $[0,1]$.
+\begin{enumerate}
+\item[(a)] For a.e.\ $t$
 \[
 \frac{d}{dt}\sum_{k\ge0}2^{-k}(u_k-v_k)^2=2(f-g)(u_0-v_0)-\sum_{k\ge0}2^{-k}(u_{k+1}+v_{k+1})(u_k-v_k)^2 .
 \]
-Hence, if $f=g$ a.e., the distance $\|u(t)-v(t)\|_*$ is nonincreasing in $t$, where $\|x\|_*^2=\sum_k2^{-k}x_k^2$; in general $\|u(t)-v(t)\|_*\le\|u(0)-v(0)\|_*+\int_0^t|f-g|\,ds$.
+So $\sum_k2^{-k}(u_k-v_k)^2$ is nonincreasing in time if $f=g$.
+\item[(b)] Let $f\equiv c^2$ with $0<c\le1$. Then $|u_k(t)-c|\le2^{(k+1)/2}e^{-ct/2}$ for all $k\ge0$ and $t\ge0$. If moreover $V=\sum_k(u_k(0)-c)^2<\infty$, then $\sum_k(u_k(t)-c)^2\le V$ for all $t\ge0$.
 \end{enumerate}
-\end{mainthm}
+\end{proposition}
 
-Without the forcing term, the identity in~(b) is due to Barbato, Flandoli and Morandin: it appears in the proof of~\cite[Theorem~2.1]{BFM10}, for coefficients $0\le k_n\le C2^n$ (in particular constant ones) and unforced solutions of finite energy, where it gives uniqueness. The forcing term and the general weights in~(a) are routine additions.
-
-\subsection{Relation to the literature}\label{sec:lit}
-
-Several ingredients of this paper are known or partially known.
-
-\emph{Global theory.} Positivity (Lemma~\ref{lem:pos}) is the standard variation-of-constants argument; cf.~\cite[Lemma~2.2]{BFM10} and~\cite[Proposition~2.2]{KZ}. The local theory (Proposition~\ref{prop:local}) is the Picard--Lindel\"of argument in~$\ell^\infty$. For constant coefficients, global existence and uniqueness were known for unforced data of finite energy with at most finitely many negative entries~\cite[Corollary~2.4]{BFM10}. For bounded data of infinite energy and a forcing, Theorem~\ref{thm:A}(i) is new as far as we can tell; its proof of global existence rests on Theorem~\ref{thm:B}(i).
-
-\emph{Identities.} Theorem~\ref{thm:F}(b) is due to Barbato, Flandoli and Morandin, as explained after its statement, and the same functional is used in~\cite{BM,BMR}. Theorem~\ref{thm:C} is partially known. For $\theta_k\equiv\frac12$ and $c\le1$ it is Theorem~\ref{thm:F}(b) applied to $u$ and the constant solution $v\equiv c$ with forcing $g\equiv c^2$. The case $\theta_k\equiv1$, which enters through the limit $K\to\infty$ in the proof of Theorem~\ref{thm:E}(d), is the constant-coefficient form of the relative-energy estimate of Cheskidov, Friedlander and Pavlovi\'c~\cite{CFP2}, which is stated there as an inequality, for $\lambda=2^{5/2}$ (the three-dimensional scaling) and data in~$\ell^2$. As far as we can tell, the identity for general weights with ratios in $[\frac12,1]$, together with the decomposition~\eqref{eq:q}, is new.
-
-\emph{Consequences.} The exponential decay in Theorem~\ref{thm:E}(a) follows directly from the identity of~\cite{BFM10}. For $\lambda=2^{5/2}$ (the three-dimensional scaling), exponential convergence to the fixed point is proved in~\cite{CFP2}, and the first assertions of Theorem~\ref{thm:E}(d) are the constant-coefficient form of the $\ell^2$ estimate there. Proposition~\ref{prop:noorder} is an instance of the classical sign condition of Kamke for order-preserving systems~\cite{Smi}.
-
-\emph{New results.} As far as we can tell, the following are new: Theorem~\ref{thm:B}; Theorem~\ref{thm:D} and its localized form, Proposition~\ref{prop:wake}; the cone bounds and the site bounds in Theorem~\ref{thm:E}(b)(c); the variants of the identity of~\cite{BFM10} in Propositions~\ref{prop:nodrop} and~\ref{prop:derivative}; Lemma~\ref{lem:dam} and Proposition~\ref{prop:records}; Proposition~\ref{prop:MLT}; and the observations on fronts at $\lambda=1$ in Section~\ref{sec:numerics}. In particular, we did not find in the literature any bound for the constant-coefficient chain with general data in $[0,1]$ that is uniform in time at a fixed site.
-
-\subsection{Discussion and organization}
-
-Theorems~\ref{thm:B} and~\ref{thm:D} bound the solution in complementary ways: Theorem~\ref{thm:B} is uniform in the site and grows like $\sqrt t$, while Theorem~\ref{thm:D} is uniform in time and grows like $\sqrt k$. Together with Theorem~\ref{thm:E}(b) they say where a counterexample to the uniform bound would have to live. For data in $[0,1]$, a value $U$ can occur only at a site $j\ge(U-1)^2/1.44-5$ (Theorem~\ref{thm:D}(c)) and only at a time $t\ge(U^2-\frac32U)/c_*$ (Theorem~\ref{thm:B}); with constant forcing $f\equiv c^2$, a value $U>1+\sqrt2$ can occur only at a site $j>ct/\ln2$ (Theorem~\ref{thm:E}(b)). Section~\ref{sec:missing} explains why the methods of this paper stop short of a uniform bound and isolates the smallest missing statement: a uniform bound $\Psi(t)\le K_\Psi$ would give $\sup_{j,t}u_j(t)\le\frac34+\sqrt{\frac9{16}+K_\Psi}$. Numerically (Section~\ref{sec:numerics}) the supremum over all data and forcings appears to be about $1.4461$, attained near the forced end at an early time, so the constant $100$ in Nazarov's question appears to be very generous.
-
-Section~\ref{sec:prelim} contains the local theory and two elementary identities. Section~\ref{sec:growth} proves Theorems~\ref{thm:A} and~\ref{thm:B}, Section~\ref{sec:entropy} proves Theorem~\ref{thm:C}, and Section~\ref{sec:consequences} proves Theorems~\ref{thm:D}, \ref{thm:E} and~\ref{thm:F}. Section~\ref{sec:further} collects further structural facts (a localized form of Theorem~\ref{thm:D}, two further contraction properties, a dam-regress lemma and a lemma on records, the absence of an orthant comparison principle, and a reformulation of the problem); they are not used in the proofs of Theorems~\ref{thm:A}--\ref{thm:F}. Section~\ref{sec:numerics} reports numerical evidence, and Section~\ref{sec:missing} discusses what is missing. The scripts used for the computer-assisted steps and for the numerics (\texttt{cstar\_certify.py}, \texttt{identities\_sympy.py}, \texttt{chain\_numerics.py}) are available from the author.
-
-\section{Preliminaries}\label{sec:prelim}
-
-Throughout, $f\colon[0,\infty)\to[0,1]$ is measurable and $u_{-1}=\sqrt f$. For a real sequence $v=(v_j)_{j\ge0}$ write $\|v\|=\sup_j|v_j|$, and put
+\begin{proof}
+(a) Let $d_k=u_k-v_k$, $s_k=u_k+v_k$ and $Z_k=2^{-k}s_kd_kd_{k+1}$. Since $u_ku_{k+1}-v_kv_{k+1}=\frac12(s_{k+1}d_k+s_kd_{k+1})$, we have
 \[
-F_0(t,v)=f(t)-v_0v_1,\qquad F_j(t,v)=v_{j-1}^2-v_jv_{j+1}\quad(j\ge1).
+2^{-k}(d_k^2)'=Z_{k-1}-Z_k-2^{-k}s_{k+1}d_k^2\quad(k\ge1),\qquad(d_0^2)'=2(f-g)d_0-Z_0-s_1d_0^2 .
 \]
+On bounded time intervals all functions are bounded uniformly in $k$, so we may sum over $k$, and the $Z_k$ cancel. For $f=g$ this is the identity in \cite[proof of Theorem~2.1]{BFM10}.
 
-\subsection{Solutions and local theory}
+(b) The constant $v\equiv c$ is the solution with forcing $g\equiv c^2$ and initial values $c$. By (a), $D=\sum_k2^{-k}(u_k-c)^2$ satisfies $D'\le-cD$, and $D(0)\le2$. So $(u_k(t)-c)^2\le2^kD(t)\le2^{k+1}e^{-ct}$. For the last claim we use \eqref{e:half} with $f=c^2$: for $\frac12\le\theta<1$ all terms on the right are $\le0$, so $\sum_k\theta^k(u_k(t)-c)^2\le\sum_k\theta^k(u_k(0)-c)^2\le V$, and we let $\theta\to1$.
+\end{proof}
 
-\begin{definition}\label{def:sol}
-Let $0<T\le\infty$. A \emph{solution of~\eqref{eq:chain} on $[0,T)$} is a family $u=(u_j)_{j\ge0}$ of real functions on $[0,T)$, each absolutely continuous on every compact subinterval, such that $\sup_{j\ge0,\ 0\le t\le T'}|u_j(t)|<\infty$ for every $T'<T$, and such that for every $j\ge0$ the equation $u_j'(t)=F_j(t,u(t))$ holds for a.e.\ $t\in[0,T)$. Solutions on intervals $[t_0,t_1]$ or $[t_0,T)$ are defined in the same way.
-\end{definition}
+By (b), for constant forcing the convergence to the equilibrium is exponential, uniformly on every cone $k\le\beta t$ with $\beta<c/\log2$. The last claim of (b) is the constant-coefficient form of an estimate in \cite{CFP2}; see Section~\ref{ss:lit}.
 
-Equivalently, $u_j(t)=u_j(0)+\int_0^tF_j(s,u(s))\,ds$ for all $j$ and $t$, with measurable and locally bounded integrands. For $j\ge1$ the integrand is continuous, so $u_j\in C^1$ and the equation holds at every $t$; only $u_0$ sees the merely measurable $f$, and $u_0$ is locally Lipschitz. If $u$ is nonnegative and $0\le u_k\le M$ on $[0,T']$ for some $M\ge1$, then $u_k'=u_{k-1}^2-u_ku_{k+1}$ is a difference of two numbers in $[0,M^2]$ (recall $u_{-1}^2=f\le1$), so
-\begin{equation}\label{eq:lip}
-|u_k'(t)|\le M^2\quad\text{for all }k\text{ and a.e. }t\in[0,T'];\qquad\text{every }u_k\text{ is }M^2\text{-Lipschitz on }[0,T'].
+\begin{proposition}\label{p:sqrt}
+Let $f\colon[0,\infty)\to[0,1]$ be measurable and $u_j(0)\in[0,1]$ for all $j$. Then
+\[
+u_j(t)\le\tfrac34+\sqrt{\tfrac9{16}+2t}\qquad\text{for all }j\ge0\text{ and }t\ge0 .
+\]
+In particular $u_j(t)\le100$ for all $j$ and all $t\le4925$.
+\end{proposition}
+
+\begin{proof}
+Fix $\mathcal T>0$ and $M\ge1$ with $u_k\le M$ on $[0,\mathcal T]$ for all $k$. Then $|u_k'|\le M^2$ there. Let $\phi(p)=p^2-p$ and, for $0\le i\le j$,
+\[
+\Psi_{i,j}=\sum_{k=i}^j\phi(u_k)-\tfrac12u_{j+1},\qquad\Psi=\sup_{0\le i\le j}\Psi_{i,j} .
+\]
+We write $x=u_{i-1}$, $a=u_i$, $b=u_j$, $z=u_{j+1}$, $w=u_{j+2}$; so $x^2=f$ if $i=0$. By \eqref{e:energy} and \eqref{e:chain}, a.e.\ on $[0,\mathcal T]$,
+\begin{equation}\label{e:Psiprime}
+\Psi_{i,j}'=x^2(2a-1)-\tfrac12a^2+z\bigl(b-2b^2+\tfrac12w\bigr)-\tfrac12\sum_{k=i+1}^j(u_{k-1}-u_k)^2 .
 \end{equation}
+In particular $\Psi_{i,j}'\le3M^3$. As $\Psi(0)\le0$, $\Psi$ is finite on $[0,\mathcal T]$.
 
-\begin{proposition}[local existence]\label{prop:local}
-Let $t_0\ge0$, let $a=(a_j)_{j\ge0}$ be a bounded real sequence, and put $R=\|a\|+1$ and $\tau=1/(8R^2)$. There is a solution $u$ of~\eqref{eq:chain} on $[t_0,t_0+\tau]$ with $u(t_0)=a$ and $\|u(t)-a\|\le1$ for all $t\in[t_0,t_0+\tau]$.
-\end{proposition}
-
-\begin{proof}
-Let $I=[t_0,t_0+\tau]$, and let $X$ be the set of families $v=(v_j)_{j\ge0}$ of continuous functions on $I$ with $\sup_{j,t}|v_j(t)-a_j|\le1$, with the metric $d(v,w)=\sup_{j\ge0,\,t\in I}|v_j(t)-w_j(t)|$. It is a closed subset of the Banach space of uniformly bounded families of continuous functions on $I$ with the supremum norm, hence complete. For $v,w\in X$ we have $\|v(s)\|,\|w(s)\|\le R$, and for $s\in I$
-\[
-|F_j(s,v(s))|\le2R^2,\qquad |F_j(s,v(s))-F_j(s,w(s))|\le4R\,\|v(s)-w(s)\|,
-\]
-because $f\le1\le R^2$, $|v_{j-1}^2-w_{j-1}^2|\le2R|v_{j-1}-w_{j-1}|$, and $|v_jv_{j+1}-w_jw_{j+1}|\le R|v_j-w_j|+R|v_{j+1}-w_{j+1}|$ (for $j=0$ the forcing cancels). The integrands $s\mapsto F_j(s,v(s))$ are measurable and bounded, so $(\cT v)_j(t)=a_j+\int_{t_0}^tF_j(s,v(s))\,ds$ defines continuous functions with $|(\cT v)_j(t)-a_j|\le2R^2\tau\le1$. Thus $\cT$ maps $X$ into $X$, and $d(\cT v,\cT w)\le4R\tau\,d(v,w)\le\frac12d(v,w)$. The fixed point $u$ of $\cT$ satisfies $u_j(t)=a_j+\int_{t_0}^tF_j(s,u(s))\,ds$; so each $u_j$ is Lipschitz, $u_j'=F_j(\cdot,u)$ a.e., and $\|u(t)-a\|\le1$.
-\end{proof}
-
-\begin{proposition}[uniqueness]\label{prop:unique}
-Let $u$ and $v$ be solutions of~\eqref{eq:chain} on $[t_0,T)$ with $u(t_0)=v(t_0)$. Then $u=v$ on $[t_0,T)$.
-\end{proposition}
-
-\begin{proof}
-Fix $T'\in(t_0,T)$, and let $R\ge1$ be the larger of the two local bounds, so that $\|u(t)\|\le R$ and $\|v(t)\|\le R$ for $t\in[t_0,T']$. As in the previous proof, $|F_j(s,u(s))-F_j(s,v(s))|\le4R\|u(s)-v(s)\|$ for $s\in[t_0,T']$. Let $t_1=\sup\{t\in[t_0,T']:\ u=v\text{ on }[t_0,t]\}$; by continuity $u=v$ on $[t_0,t_1]$. Suppose $t_1<T'$, and put $\delta=\min\{T'-t_1,1/(8R)\}$ and $m=\sup_{j\ge0,\ t_1\le s\le t_1+\delta}|u_j(s)-v_j(s)|<\infty$. For $t\in[t_1,t_1+\delta]$,
-\[
-|u_j(t)-v_j(t)|\le\int_{t_1}^t4R\|u(s)-v(s)\|\,ds\le4R\delta m\le\tfrac12m .
-\]
-Taking the supremum over $j$ and $t$ gives $m\le\frac12m$, so $m=0$, which contradicts the definition of $t_1$. Hence $u=v$ on $[t_0,T']$ for every $T'<T$.
-\end{proof}
-
-\begin{lemma}[positivity]\label{lem:pos}
-Let $u$ be a solution on $[0,T)$ with $u_j(0)\ge0$ for all $j$. Then $u_j(t)\ge u_j(0)\exp\bigl(-\int_0^tu_{j+1}\bigr)\ge0$ for all $j\ge0$ and $t\in[0,T)$.
-\end{lemma}
-
-\begin{proof}
-Fix $j\ge0$ and let $E(t)=\exp\int_0^tu_{j+1}$; it is $C^1$ and positive, because $u_{j+1}$ is continuous. On every compact subinterval the product $Eu_j$ is absolutely continuous, and $(Eu_j)'=E\,(u_j'+u_{j+1}u_j)=E\,u_{j-1}^2\ge0$ a.e. (for $j=0$, $u_{-1}^2=f\ge0$). Hence $E(t)u_j(t)\ge u_j(0)$. No sign of $u_{j+1}$ is used.
-\end{proof}
-
-This is the standard argument; cf.~\cite[Lemma~2.2]{BFM10} and~\cite[Proposition~2.2]{KZ}.
-
-\begin{proposition}[maximal solution]\label{prop:max}
-For every bounded real sequence $a$ there are $T^*\in(0,\infty]$ and a solution $u$ on $[0,T^*)$ with $u(0)=a$ such that every solution with the same initial values on some $[0,T)$ has $T\le T^*$ and coincides with $u$ on $[0,T)$. If $T^*<\infty$, then $\sup_{0\le t<T^*}\|u(t)\|=\infty$.
-\end{proposition}
-
-\begin{proof}
-Let $T^*$ be the supremum of all $T>0$ for which a solution on $[0,T)$ with initial values $a$ exists; $T^*>0$ by Proposition~\ref{prop:local}. By Proposition~\ref{prop:unique} any two such solutions agree on their common interval, so together they define a solution $u$ on $[0,T^*)$. Suppose $T^*<\infty$ and $\|u(t)\|\le R_0$ on $[0,T^*)$. Put $R=R_0+1$, $\tau=1/(8R^2)$ and $t_0=\max\{0,T^*-\tau/2\}$. Proposition~\ref{prop:local} gives a solution $w$ on $[t_0,t_0+\tau]$ with $w(t_0)=u(t_0)$, and $w=u$ on $[t_0,T^*)$ by Proposition~\ref{prop:unique}. Gluing $u$ and $w$ gives a solution on $[0,t_0+\tau)$, and $t_0+\tau>T^*$, a contradiction.
-\end{proof}
-
-\begin{lemma}[a short-time bound]\label{lem:short}
-If $0\le u_j(0)\le1$ for all $j$, then the maximal solution satisfies $\sup_ju_j(t)\le1/(1-t)$ for $0\le t<\min\{1,T^*\}$.
-\end{lemma}
-
-\begin{proof}
-By Lemma~\ref{lem:pos}, $u\ge0$, so $u_j'\le u_{j-1}^2$ a.e. Let $\bar M(t)=\max\{1,\|u(t)\|\}$; it is lower semicontinuous (a supremum of continuous functions), hence measurable, and it is locally bounded. Then $u_j(t)\le u_j(0)+\int_0^tu_{j-1}^2\le1+\int_0^t\bar M^2$ for every $j$ (for $j=0$ use $f\le1\le\bar M^2$). Hence $\bar M\le G$, where $G(t)=1+\int_0^t\bar M^2$. The function $G$ is locally Lipschitz, $G\ge1$, and $G'=\bar M^2\le G^2$ a.e., so $(1-1/G)'=G'/G^2\le1$ a.e. Integrating, $1-1/G(t)\le t$, that is, $\|u(t)\|\le\bar M(t)\le G(t)\le1/(1-t)$ for $t<1$.
-\end{proof}
-
-\begin{lemma}[scaling]\label{lem:scaling}
-If $u$ is a solution on $[0,T)$ with forcing $f$ and $\lambda>0$, then $v(s)=\lambda u(\lambda s)$ is a solution on $[0,T/\lambda)$ with forcing $\lambda^2f(\lambda s)$.
-\end{lemma}
-
-\begin{proof}
-$v_j'(s)=\lambda^2u_j'(\lambda s)=\lambda^2\bigl(u_{j-1}(\lambda s)^2-u_j(\lambda s)u_{j+1}(\lambda s)\bigr)=v_{j-1}(s)^2-v_j(s)v_{j+1}(s)$, with $v_{-1}(s)^2=\lambda^2f(\lambda s)$; absolute continuity and local boundedness are preserved.
-\end{proof}
-
-\subsection{Window identities and a Dini lemma}
-
-\begin{lemma}[window identities]\label{lem:windows}
-Let $u$ be a solution. For $0\le i\le j$ and a.e.\ $t$ (every $t$ if $i\ge1$), with $u_{-1}^2=f$,
-\begin{align}
-\frac{d}{dt}\sum_{k=i}^ju_k^2&=2u_{i-1}^2u_i-2u_j^2u_{j+1},\label{eq:W1}\\
-\frac{d}{dt}\sum_{k=i}^ju_k&=u_{i-1}^2+\tfrac12u_i^2-\tfrac12u_j^2-u_ju_{j+1}+\tfrac12\sum_{k=i}^{j-1}(u_k-u_{k+1})^2 .\label{eq:W2}
-\end{align}
-\end{lemma}
-
-\begin{proof}
-$\frac{d}{dt}u_k^2=2u_{k-1}^2u_k-2u_k^2u_{k+1}$, and the sum telescopes, which gives~\eqref{eq:W1}. Next, $\sum_{k=i}^ju_k'=u_{i-1}^2-u_ju_{j+1}+\sum_{k=i}^{j-1}(u_k^2-u_ku_{k+1})$, and $u_k^2-u_ku_{k+1}=\frac12(u_k-u_{k+1})^2+\frac12u_k^2-\frac12u_{k+1}^2$; the last two terms telescope to $\frac12(u_i^2-u_j^2)$, which gives~\eqref{eq:W2}.
-\end{proof}
-
-\begin{lemma}[Dini lemma]\label{lem:dini}
-Let $g\colon[0,T]\to\R$ satisfy
-\textup{(a)} $g(t_2)\le g(t_1)+C_1(t_2-t_1)$ for all $0\le t_1<t_2\le T$, and
-\textup{(b)} $D^+g(t):=\limsup_{h\downarrow0}\frac{g(t+h)-g(t)}h\le c$ for every $t\in[0,T)$.
-Then $g(t)\le g(0)+ct$ for all $t\in[0,T]$.
-\end{lemma}
-
-\begin{proof}
-Let $c'>c$ and let $\tau$ be the supremum of the set $A$ of $s\in[0,T]$ with $g(r)\le g(0)+c'r$ for all $r\in[0,s]$; note $0\in A$. If $\tau>0$, pick $r_n\in A$ with $r_n\uparrow\tau$; by~(a), $g(\tau)\le g(r_n)+C_1(\tau-r_n)\le g(0)+c'r_n+C_1(\tau-r_n)\to g(0)+c'\tau$, so $\tau\in A$. If $\tau<T$, then by~(b) there is $h_0>0$ with $g(\tau+h)\le g(\tau)+c'h\le g(0)+c'(\tau+h)$ for $0<h<h_0$, so $\tau+h\in A$, a contradiction. Hence $\tau=T$. Let $c'\downarrow c$.
-\end{proof}
-
-\section{Growth bounds: proofs of Theorems~\ref{thm:A} and~\ref{thm:B}}\label{sec:growth}
-
-\subsection{The windowed excess and global existence}
-
-For a nonnegative solution put $S_{i,j}(t)=\sum_{k=i}^j(u_k(t)^2-1)$, so that $\cS(t)=\sup_{0\le i\le j}S_{i,j}(t)$.
-
-\begin{theorem}\label{thm:B1}
-Let $0<T\le\infty$ and let $u$ be a nonnegative solution of~\eqref{eq:chain} on $[0,T)$ with $\cS(0)<\infty$. Then for all $t\in[0,T)$ we have $\cS(t)\ge-1$ and
-\[
-\sqrt{1+\cS(t)}\le\sqrt{1+\cS(0)}+t .
-\]
-In particular $\sup_ju_j(t)\le\sqrt{1+\cS(0)}+t$, and $\sup_ju_j(t)\le1+t$ if $0\le u_j(0)\le1$ for all $j$.
-\end{theorem}
-
-\begin{proof}
-Fix $T'<T$ and $M\ge1$ with $0\le u_k(t)\le M$ for all $k$ and $t\in[0,T']$; by~\eqref{eq:lip} every $u_k$ is $M^2$-Lipschitz on $[0,T']$.
-
-\emph{Step 1: finiteness and an upper Lipschitz bound.} By~\eqref{eq:W1} and $u\ge0$, $\frac{d}{dt}S_{i,j}\le2u_{i-1}^2u_i\le2M^3$ a.e. on $[0,T']$ (for $i=0$, $u_{-1}^2=f\le1\le M^2$). Hence $S_{i,j}(t_2)\le S_{i,j}(t_1)+2M^3(t_2-t_1)\le\cS(t_1)+2M^3(t_2-t_1)$, and taking the supremum over windows,
-\begin{equation}\label{eq:upperlip}
-\cS(t_2)\le\cS(t_1)+2M^3(t_2-t_1)\qquad(0\le t_1<t_2\le T').
+\emph{Windows that are nearly maximal.} Let $0\le t<t+h\le\mathcal T$ with $h\le1$, and choose $i\le j$ with $\Psi_{i,j}(t+h)\ge\Psi(t+h)-h^2$. We claim that at the time $t+h$
+\begin{equation}\label{e:nearmax}
+x\le1+h^2,\qquad z\le1+h^2,\qquad w\le1.41+h^2 .
 \end{equation}
-With $t_1=0$ this shows $\cS(t)<\infty$. Also $\cS(t)\ge S_{0,0}(t)=u_0(t)^2-1\ge-1$.
+For $i=0$ the first inequality is clear. For $i\ge1$ it follows from $\phi(x)=\Psi_{i-1,j}-\Psi_{i,j}\le h^2$. For $m\ge1$ let $p_m=u_{j+m}$ and $q_m=z-2h^2+2\sum_{l=1}^m\phi(p_l)$. The inequality $\Psi_{i,j+m}\le\Psi_{i,j}+h^2$ says that $q_m\le p_{m+1}$. If $q_m>1$ for some $m$, then $q_{m+1}=q_m+2\phi(p_{m+1})\ge q_m+2\phi(q_m)$, because $\phi$ is increasing on $[1,\infty)$. So $q_{m+1}-1\ge(2q_m+1)(q_m-1)\ge3(q_m-1)$, and by induction $q_{m+n}\to\infty$ as $n\to\infty$. This is impossible, because $q_{m+n}\le p_{m+n+1}\le M$. Hence $q_1\le1$ and $q_2\le1$, that is,
+\[
+2z^2-z\le1+2h^2,\qquad2w^2-2w\le1+2h^2-(2z^2-z)\le\tfrac98+2h^2 .
+\]
+The first inequality is $(2z+1)(z-1)\le2h^2$ and gives $z\le1+h^2$; the second gives $w\le\frac12+(\frac{13}{16}+h^2)^{1/2}\le1.41+h^2$.
 
-\emph{Step 2: $D^+\cS(t)\le2\sqrt{1+\cS(t)}$ for $t\in[0,T')$.} Fix such $t$ and $h\in(0,T'-t)$, and put $\eta=h^2$. Choose a window $(i,j)$ that is $\eta$-maximal at the \emph{later} time: $S_{i,j}(t+h)>\cS(t+h)-\eta$. If $i\ge1$, then $u_{i-1}(t+h)^2-1=S_{i-1,j}(t+h)-S_{i,j}(t+h)<\eta$, so $u_{i-1}(s)\le\sqrt{1+\eta}+M^2h$ for $s\in[t,t+h]$; if $i=0$, then $u_{-1}(s)^2=f(s)\le1$. In both cases $u_i(t+h)^2=1+S_{i,i}(t+h)\le1+\cS(t+h)$, so $u_i(s)\le\sqrt{1+\cS(t+h)}+M^2h$ for $s\in[t,t+h]$. By~\eqref{eq:W1}, for a.e.\ $s\in[t,t+h]$,
+\emph{Growth of $\Psi$.} On $[t,t+h]$ the functions $u_k$ change by at most $M^2h$. So there is $\delta=\delta(M,h)$ with $\delta\to0$ as $h\to0$ such that $x^2\le1+\delta$, $z\le1+\delta$ and $w\le1.41+\delta$ a.e.\ on $[t,t+h]$. Moreover $b-2b^2\le\frac18$ and $(2a-1)_+-\frac12a^2\le1$; for $a\ge\frac12$ the last expression is $1-\frac12(a-2)^2$. By \eqref{e:Psiprime}, a.e.\ on $[t,t+h]$,
 \[
-\frac{d}{ds}S_{i,j}(s)\le2u_{i-1}(s)^2u_i(s)\le2\bigl(\sqrt{1+\eta}+M^2h\bigr)^2\bigl(\sqrt{1+\cS(t+h)}+M^2h\bigr)=:2Q_h .
+\Psi_{i,j}'\le(1+\delta)(2a-1)_+-\tfrac12a^2+(1+\delta)\bigl(\tfrac18+\tfrac12(1.41+\delta)\bigr)\le1+2M\delta+(1+\delta)(0.83+\delta)\le2,
 \]
-Since $\cS(t)\ge S_{i,j}(t)$,
-\[
-\cS(t+h)-\cS(t)<S_{i,j}(t+h)+\eta-S_{i,j}(t)\le2Q_hh+h^2 .
-\]
-By~\eqref{eq:upperlip}, $\cS(t+h)\le\cS(t)+2M^3h$, so $\limsup_{h\downarrow0}Q_h\le\sqrt{1+\cS(t)}$, and hence $D^+\cS(t)\le2\sqrt{1+\cS(t)}$.
+if $h$ is small, depending on $M$ only. For these $h$ we get $\Psi(t+h)\le\Psi_{i,j}(t+h)+h^2\le\Psi_{i,j}(t)+2h+h^2\le\Psi(t)+2h+h^2$. We apply this $N$ times with $h=t/N$ and let $N\to\infty$. So $\Psi(t)\le\Psi(0)+2t\le2t$ for $0\le t\le\mathcal T$, and $\mathcal T$ is arbitrary.
 
-\emph{Step 3: integration.} For $\eps>0$ let $g_\eps=\sqrt{\eps+1+\cS}\ge\sqrt\eps$. From $\sqrt x-\sqrt y\le(x-y)_+/(2\sqrt y)$ for $x,y>0$ and~\eqref{eq:upperlip}, $g_\eps$ satisfies~(a) of Lemma~\ref{lem:dini} with $C_1=M^3/\sqrt\eps$, and
-\[
-D^+g_\eps(t)\le\frac{(D^+\cS(t))_+}{2g_\eps(t)}\le\frac{\sqrt{1+\cS(t)}}{\sqrt{\eps+1+\cS(t)}}\le1 .
-\]
-Lemma~\ref{lem:dini} gives $g_\eps(t)\le g_\eps(0)+t$ on $[0,T']$; let $\eps\to0$, and note that $T'<T$ was arbitrary. Finally $u_k(t)^2-1=S_{k,k}(t)\le\cS(t)$. For data in $[0,1]$ we have $-1\le\cS(0)\le0$, so $\sup_ju_j(t)\le1+t$.
+\emph{Conclusion.} Let $m=\sup_ku_k(t)$. For every $k$ we have $u_k^2-u_k=\Psi_{k,k}+\frac12u_{k+1}\le2t+\frac12m$. Hence $m^2-\frac32m\le2t$, which is the claim. The last statement holds because $\frac9{16}+2\cdot4925=(99.25)^2$.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:A}]
-(i) Let $a$ be a bounded nonnegative sequence, $\rho=\max\{1,\|a\|\}$, and let $u$ be the maximal solution with $u(0)=a$ (Proposition~\ref{prop:max}); it is nonnegative by Lemma~\ref{lem:pos}. By Lemma~\ref{lem:scaling} with $\lambda=1/\rho$, $v(s)=\rho^{-1}u(s/\rho)$ is a nonnegative solution on $[0,\rho T^*)$ with forcing $\rho^{-2}f(s/\rho)\in[0,1]$ and data in $[0,1]$. By Theorem~\ref{thm:B1}, $\|v(s)\|\le1+s$ on $[0,\rho T^*)$, so $\|u(t)\|=\rho\|v(\rho t)\|\le\rho(1+\rho t)$ on $[0,T^*)$. By Proposition~\ref{prop:max}, $T^*=\infty$. Uniqueness is Proposition~\ref{prop:unique}.
-(ii) is Lemma~\ref{lem:short}.
-\end{proof}
+\section{Numerical evidence}\label{s:num}
 
-From now on all solutions are global (Theorem~\ref{thm:A}), and Theorem~\ref{thm:B1} with $T=\infty$ is Theorem~\ref{thm:B}(i).
+This section is evidence only; nothing in the proofs depends on it. We integrated \eqref{e:chain} with the classical fourth-order Runge--Kutta method on chains of finite length, with different closures at the right end.
 
-\subsection{The mass-corrected excess}
+For $f\equiv1$ and zero initial values a front develops. It moves with speed $2$, which is the speed that the Rankine--Hugoniot relation for the first identity in \eqref{e:energy} assigns to a jump of $u^2$ from $1$ to $0$. Behind the front the solution relaxes to $1$. Every site far from the forced end reaches the same peak value $1.40069\ldots$, so fronts overshoot the level of the data.
 
-Let $\phi(p)=p^2-p$, $\Psi_{i,j}=\sum_{k=i}^j\phi(u_k)-\frac12u_{j+1}$ and $\Psi=\sup_{0\le i\le j}\Psi_{i,j}$, as in~\eqref{eq:SPsi}. For a window $(i,j)$ we use the five end values
-\begin{equation}\label{eq:ends}
-x=u_{i-1}\ (\text{with }x^2=f\text{ if }i=0),\quad A=u_i,\quad B=u_j,\quad z=u_{j+1},\quad w=u_{j+2},
-\end{equation}
-so that $B=A$ when $j=i$.
+The largest value that we found is $1.44614\ldots$. It occurs at the site $j=10$ at time $t\approx5.118$, for $f\equiv1$ and initial values that were found by a numerical search. Random initial values in $[0,1]$ on chains of $3000$ sites up to time $400$ gave values up to about $1.40$. In these searches we saw no growth with time or with the length of the chain.
 
-\begin{lemma}[production identity]\label{lem:production}
-For $0\le i\le j$ and a.e.\ $t$,
-\[
-\frac{d}{dt}\Psi_{i,j}=L+R-\frac12\sum_{k=i}^{j-1}(u_k-u_{k+1})^2,\qquad L=x^2(2A-1)-\tfrac12A^2,\qquad R=z\bigl(B-2B^2+\tfrac12w\bigr).
-\]
-\end{lemma}
+The averages in \eqref{e:scale} behave much better than single sites. For several forcings and initial values, on chains of $1500$ sites up to time $500$, the largest average of $u_k^2$ over windows of $n\ge4$ sites was close to $1+\frac1n$ or smaller; for a front it was $1.246$, $1.132$, $1.066$ and $1.033$ for $n=4,8,16,32$.
 
-\begin{proof}
-Subtract~\eqref{eq:W2} from~\eqref{eq:W1} and add $-\frac12u_{j+1}'=-\frac12(B^2-zw)$. The terms $\pm\frac12B^2$ cancel. (For $j=i$ the sum is empty.)
-\end{proof}
-
-\begin{lemma}[approximate maximality]\label{lem:maximality}
-Fix a time $t$, let $\|u(t)\|<\infty$, $\eta\ge0$, and suppose $\Psi_{i,j}(t)\ge\Psi(t)-\eta$. Then at time $t$:
-\begin{enumerate}[label=\textup{(\roman*)}]
-\item if $i\ge1$, then $\phi(x)\le\eta$, hence $x\le1+\eta$;
-\item $2z^2-z\le1+2\eta$ and $2w^2-2w\le1+2\eta+z-2z^2$;
-\item if $j>i$, then $z\le2B^2-B+2\eta$.
-\end{enumerate}
-\end{lemma}
-
-\begin{proof}
-(i) $\Psi_{i-1,j}-\Psi_{i,j}=\phi(x)$, and $\Psi_{i-1,j}\le\Psi\le\Psi_{i,j}+\eta$. From $x^2-x\le\eta$ we get $x\le\frac12(1+\sqrt{1+4\eta})\le1+\eta$.
-(iii) $\Psi_{i,j-1}-\Psi_{i,j}=-B^2+\frac12B+\frac12z\le\eta$.
-(ii) Write $p_m=u_{j+m}$ for $m\ge1$ (so $p_1=z$, $p_2=w$) and $P_m=\sum_{k=1}^m\phi(p_k)$. Then $\Psi_{i,j+m}-\Psi_{i,j}=P_m-\frac12p_{m+1}+\frac12z\le\eta$, that is,
-\[
-p_{m+1}\ge Q_m:=z+2P_m-2\eta\qquad(m\ge1).
-\]
-We claim $Q_m\le1$ for all $m\ge1$. If $Q_m>1$ for some $m$, then $p_{m+1}\ge Q_m>1$; since $\phi$ is increasing on $[\frac12,\infty)$, $Q_{m+1}=Q_m+2\phi(p_{m+1})\ge Q_m+2\phi(Q_m)=2Q_m^2-Q_m$, and $2Q^2-Q-1=(2Q+1)(Q-1)\ge3(Q-1)$ for $Q\ge1$. By induction $Q_{m+n}-1\ge3^n(Q_m-1)$, so $p_{m+n+1}\ge Q_{m+n}\to\infty$, contradicting $\|u(t)\|<\infty$. Now $Q_1=2z^2-z-2\eta\le1$ and $Q_2=2z^2-z+2w^2-2w-2\eta\le1$ are the two inequalities in~(ii).
-\end{proof}
-
-Part~(ii) uses the whole infinite right tail and the boundedness of the state; it does not hold for windows near the end of a truncated chain.
-
-\subsection{End bounds and the constant}
-
-\begin{lemma}[end bounds]\label{lem:ends}
-Let $x,A,B,z,w\ge0$ and put $\hat L(A)=(2A-1)_+-\frac12A^2$, $g(z)=\frac z4\bigl(1+\sqrt{3+2z-4z^2}\bigr)-z^2$ and $C_R=\max_{0\le z\le1}g(z)$.
-\begin{enumerate}[label=\textup{(\alph*)}]
-\item $\hat L(A)\le1$, and if $x\le1$, then $L\le\hat L(A)$.
-\item If $2z^2-z\le1$, $2w^2-2w\le1+z-2z^2$ and $z\le2B^2-B$, then $R\le g(z)\le C_R$.
-\item If $2z^2-z\le1$ and $2w^2-2w\le1+z-2z^2$, then, in the single-site case $B=A$, $\hat L(A)+R\le1$; hence also $L+R\le1$ if $x\le1$.
-\end{enumerate}
-\end{lemma}
-
-\begin{proof}
-(a) If $A\ge\frac12$, then $\hat L(A)=(2A-1)-\frac12A^2=1-\frac12(A-2)^2\le1$; if $A<\frac12$, then $\hat L(A)=-\frac12A^2\le0$. If $x\le1$, then $x^2(2A-1)\le(2A-1)_+$, so $L\le\hat L(A)$.
-
-(b) From $(2z+1)(z-1)=2z^2-z-1\le0$ we get $z\le1$. On $[0,1]$, $s(z):=3+2z-4z^2\ge1$, and the quadratic inequality for $w$ gives $w\le w(z):=\frac12\bigl(1+\sqrt{s(z)}\bigr)$. Since $z\ge0$ and $B-2B^2\le-z$, we get $R=z(B-2B^2)+\frac12zw\le-z^2+\frac12z\,w(z)=g(z)$.
-
-(c) As in~(b), $z\le1$ and $w\le w(z)$. Since $s(z)\le\frac{13}4$ (its maximum, at $z=\frac14$), $\frac12w\le\frac12w_{\max}$ with $w_{\max}=\frac12\bigl(1+\frac{\sqrt{13}}2\bigr)=1.40138\ldots$, so $\frac12w\le0.7007$. Thus $R=z(A-2A^2+\frac12w)\le z\,(A-2A^2+0.7007)$.
-If $A\ge0.893$, then $2A^2-A\ge2(0.893)^2-0.893=0.70190\ldots>0.7007$ (the function $2A^2-A$ is increasing for $A\ge\frac14$), so $R\le0$ and $\hat L(A)+R\le\hat L(A)\le1$.
-If $\frac12\le A<0.893$, then, using $0\le z\le1$, $\hat L(A)+R\le\max\{2A-1-\frac12A^2,\ 3A-\frac52A^2-0.2993\}\le\max\{1,0.6007\}$, because $\max_A(3A-\frac52A^2)=0.9$ at $A=0.6$.
-If $A<\frac12$, then $\hat L(A)=-\frac12A^2$ and $\hat L(A)+R\le\max\{0,\ A-\frac52A^2+0.7007\}\le0.8007$, because $\max_A(A-\frac52A^2)=0.1$ at $A=0.2$.
-\end{proof}
-
-\begin{lemma}[the constant $c_*$]\label{lem:cstar}
-$C_R=g(z_*)$, where $z_*=0.340603174236212396897\ldots$ is the only zero in $[0,1]$ of $P(z)=-320z^4+240z^3+195z^2-64z-6$, and
-\[
-C_R\in[0.12187061083741510358217043390750816251,\ 0.12187061083741510358217043390750816253].
-\]
-Moreover $C_R<\frac{61}{500}=0.122$. Hence $c_*:=1+C_R$ is the constant in~\eqref{eq:cstar}, and $c_*<1.122$.
-\end{lemma}
-
-\begin{proof}
-On $[0,1]$ we have $s=3+2z-4z^2\ge1$, and a direct computation gives $4\sqrt s\,g'(z)=\sqrt s\,(1-8z)+3+3z-8z^2$. A critical point therefore satisfies $\sqrt s\,(8z-1)=3+3z-8z^2$, hence $P(z):=s\,(8z-1)^2-(3+3z-8z^2)^2=0$, and expanding gives the quartic in the statement. Exact real-root isolation with rational isolating intervals (the number of roots in $[0,1]$ is confirmed with Sturm sequences) shows that $P$ has exactly four real roots, $-0.6343\ldots$, $-0.0774\ldots$, $0.3406\ldots$, $1.1211\ldots$, and exactly one, $z_*$, in $[0,1]$. Since $g(0)=0$, $g(1)=-\frac12$ and $g(\frac13)=\frac1{12}+\frac{\sqrt{29}}{36}-\frac19=0.12181\ldots>0$, the maximum of $g$ on $[0,1]$ is attained at an interior critical point, and the only candidate is $z_*$; so $C_R=g(z_*)$. Evaluating $g$ in outward-rounded interval arithmetic on an isolating interval for $z_*$ of width below $10^{-40}$ gives the enclosure in the statement. As an independent check, an interval branch-and-bound over $[0,1]$ (all boxes accounted for) gives $\max_{[0,1]}g\le0.1218706119$.
-
-For the simple bound, let $c=\frac{61}{500}$. For $z\in[0,1]$, $g(z)<c$ is equivalent to $\frac z4\sqrt{s}<z^2-\frac z4+c$. The right side is positive for all real $z$, because its discriminant $\frac1{16}-4c$ is negative, and the left side is nonnegative. So it suffices that $p(z):=(z^2-\frac z4+c)^2-\frac{z^2}{16}s(z)>0$ on $[0,1]$. Here
-\[
-p(z)=\tfrac54z^4-\tfrac58z^3+\tfrac{119}{1000}z^2-\tfrac{61}{1000}z+\tfrac{3721}{250000},
-\]
-which has no real root in $[0,1]$ (Sturm's theorem, computed exactly) and satisfies $p(0)>0$. Hence $g<0.122$ on $[0,1]$. (The margin is small: $\min_{[0,1]}p\approx4\cdot10^{-5}$.) The computations are in the accompanying script \texttt{cstar\_certify.py}.
-\end{proof}
-
-At the maximizer, the extremal right-end configuration is $z=z_*$, $w=w(z_*)=1.39682\ldots$ and $B=0.732495\ldots$ (where $2B^2-B=z_*$).
-
-\subsection{Proof of Theorem~\ref{thm:B}(ii)}
-
-\begin{theorem}\label{thm:B2}
-Let $u$ be a nonnegative solution with bounded initial values and $\Psi(0)<\infty$. Then $\Psi(t)\le\Psi(0)+c_*t$ for all $t\ge0$. If $0\le u_j(0)\le1$ for all $j$, then for all $t\ge0$
-\[
-\sup_ju_j(t)\le\frac34+\sqrt{\frac9{16}+c_*t},\qquad \cS(t)\le2c_*t+\sup_ju_j(t).
-\]
-\end{theorem}
-
-\begin{proof}
-Fix $T>0$ and $M\ge1$ with $0\le u_k(t)\le M$ for all $k$ and $t\in[0,T]$; every $u_k$ is $M^2$-Lipschitz on $[0,T]$ by~\eqref{eq:lip}.
-
-\emph{Step 1.} All end values lie in $[0,M]$ and $x^2\le M^2$, so Lemma~\ref{lem:production} gives $\frac{d}{dt}\Psi_{i,j}\le L+R\le2M^3+\frac32M^2\le C_1:=2M^3+2M^2$ a.e. As in Step~1 of the proof of Theorem~\ref{thm:B1}, $\Psi(t_2)\le\Psi(t_1)+C_1(t_2-t_1)$ for $0\le t_1<t_2\le T$; in particular $\Psi$ is finite on $[0,T]$. Also $\Psi\ge\Psi_{0,0}=\phi(u_0)-\frac12u_1\ge-\frac14-\frac M2$.
-
-\emph{Step 2: $D^+\Psi(t)\le c_*$ for $t\in[0,T)$.} There are four types of windows: (I) $i\ge1$, $j>i$; (II) $i\ge1$, $j=i$; (III) $i=0$, $j>0$; (IV) $i=j=0$. For each type $\tau$ let $\xi$ denote the vector of end values that occur ($(x,A,B,z,w)$, $(x,A,z,w)$, $(A,B,z,w)$ or $(A,z,w)$), let $\cK_{\tau,\eta}\subset[0,M]^5$ (or the corresponding lower-dimensional cube) be the set defined by the inequalities of Lemma~\ref{lem:maximality} that apply to the type, with parameter $\eta$, and define the continuous function
-\[
-\Pi_\tau=\begin{cases}L(x,A)+R(B,z,w)&(\mathrm{I}),\\ L(x,A)+R(A,z,w)&(\mathrm{II}),\\ \hat L(A)+R(B,z,w)&(\mathrm{III}),\\ \hat L(A)+R(A,z,w)&(\mathrm{IV}),\end{cases}\qquad \text{with $\hat L$ as in Lemma~\ref{lem:ends}}.
-\]
-For $i=0$ we have $f(s)(2A-1)\le(2A-1)_+$ for every $s$, because $f(s)\in[0,1]$; this is the only way the merely measurable forcing enters. By Lemma~\ref{lem:ends}, $\max_{\cK_{\tau,0}}\Pi_\tau\le\max\{1+C_R,1\}=c_*$ for every type: for types (I) and (III) combine (a) (with $x\le1$ from Lemma~\ref{lem:maximality}(i) for type (I)) and (b), and for types (II) and (IV) use (c).
-
-For $h>0$ let $\cK_{\tau,h}^\sharp$ be the set of points of the cube within sup-distance $M^2h$ of $\cK_{\tau,h^2}$. These sets are compact and decrease as $h\downarrow0$, and their intersection is $\cK_{\tau,0}$: a point in all of them is a limit of points satisfying the inequalities with $\eta=h^2\to0$, and the inequalities are continuous in the point and in $\eta$. Therefore $\sigma_\tau(h):=\max_{\cK^\sharp_{\tau,h}}\Pi_\tau$ (with $\max\emptyset=-\infty$) satisfies $\limsup_{h\downarrow0}\sigma_\tau(h)\le\max_{\cK_{\tau,0}}\Pi_\tau\le c_*$: if $\sigma_\tau(h_n)\ge c_*+\eps$ along $h_n\downarrow0$, a subsequence of maximizers converges to a point of $\cK_{\tau,0}$ where $\Pi_\tau\ge c_*+\eps$. Put $\sigma(h)=\max_\tau\sigma_\tau(h)$.
-
-Now fix $t\in[0,T)$ and $h\in(0,T-t)$, put $\eta=h^2$, and choose $(i,j)$ with $\Psi_{i,j}(t+h)>\Psi(t+h)-\eta$. By Lemma~\ref{lem:maximality} at time $t+h$, the end values of this window at time $t+h$ lie in $\cK_{\tau,\eta}$, where $\tau$ is its type. For $s\in[t,t+h]$ each end value (except $x$ when $i=0$, which is not a variable of types III and IV) moves by at most $M^2h$, so the end values at time $s$ lie in $\cK^\sharp_{\tau,h}$. By Lemma~\ref{lem:production}, dropping the dissipation, $\frac{d}{ds}\Psi_{i,j}(s)\le\Pi_\tau(\xi(s))\le\sigma(h)$ for a.e.\ $s\in[t,t+h]$. Hence
-\[
-\Psi(t+h)-\Psi(t)<\Psi_{i,j}(t+h)+\eta-\Psi_{i,j}(t)\le h\,\sigma(h)+h^2,
-\]
-and $D^+\Psi(t)\le\limsup_{h\downarrow0}(\sigma(h)+h)\le c_*$.
-
-\emph{Step 3.} Lemma~\ref{lem:dini} gives $\Psi(t)\le\Psi(0)+c_*t$ on $[0,T]$, and $T$ is arbitrary.
-
-\emph{Step 4: consequences.} Let $M(t)=\sup_ju_j(t)$. For every $k$, $\Psi(t)\ge\Psi_{k,k}(t)=\phi(u_k)-\frac12u_{k+1}\ge\phi(u_k(t))-\frac12M(t)$. If $M(t)\ge\frac12$, taking $u_k(t)\to M(t)$ and using that $\phi$ is continuous and increasing on $[\frac12,\infty)$ gives $M^2-\frac32M\le\Psi(t)$. For data in $[0,1]$, $\Psi(0)\le0$, so $M^2-\frac32M\le c_*t$, which gives $M\le\frac34+\sqrt{\frac9{16}+c_*t}$ (trivially true if $M<\frac12$). Finally $u^2-1\le2\phi(u)$ because $(u-1)^2\ge0$, so $S_{i,j}\le2\sum_{k=i}^j\phi(u_k)=2\Psi_{i,j}+u_{j+1}\le2\Psi+M$, and $\cS(t)\le2c_*t+M(t)$.
-\end{proof}
-
-Theorems~\ref{thm:B1} and~\ref{thm:B2} together give Theorem~\ref{thm:B}. Only the qualitative boundedness of the solution on $[0,T]$ enters the proof; the constant $c_*$ depends neither on $M$, nor on $T$, nor on $f$.
-
-\begin{corollary}\label{cor:B}
-Let $0\le u_j(0)\le1$ for all $j$ and $M(t)=\sup_ju_j(t)$.
-\begin{enumerate}[label=\textup{(\alph*)}]
-\item $M(t)\le\min\{1+t,\frac34+\sqrt{\frac9{16}+c_*t}\}$; the second bound is the smaller one for $t>1.0834$, and it gives $M(5)<3.24$, $M(10)<4.19$ and $M(100)<11.37$.
-\item If the data are only assumed to lie in $[0,\rho]$ with $\rho\ge1$, then $M(t)\le\rho\bigl(\frac34+\sqrt{\frac9{16}+c_*\rho t}\bigr)$.
-\item If $u_k(t)\ge1+\delta$ for $i\le k\le j$, where $\delta>0$, then $(j-i+1)\,\delta(1+\delta)\le c_*t+\frac12M(t)$.
-\end{enumerate}
-\end{corollary}
-
-\begin{proof}
-(a) The crossover solves $(t+\frac14)^2=\frac9{16}+c_*t$, whose positive root is $1.08338\ldots$; the three values follow from $c_*<1.122$. (b) Apply Theorem~\ref{thm:B2} to $v(s)=\rho^{-1}u(s/\rho)$ (Lemma~\ref{lem:scaling}), which has forcing in $[0,1]$ and data in $[0,1]$. (c) $\phi(u)\ge\delta(1+\delta)$ for $u\ge1+\delta$, so $(j-i+1)\delta(1+\delta)-\frac12M\le\Psi_{i,j}\le\Psi\le c_*t$.
-\end{proof}
-
-\section{The weighted relative-entropy identity: proof of Theorem~\ref{thm:C}}\label{sec:entropy}
-
-Fix $c>0$ and write $a_k=u_k-c$ for $k\ge0$. Define, for $k\ge-1$ (with $u_{-1}=\sqrt f$),
-\begin{equation}\label{eq:Phi}
-\Phi_k=2u_k^2u_{k+1}-cu_k^2-2cu_ku_{k+1},\qquad\tilde\Phi_k=\Phi_k+c^3 .
-\end{equation}
-
-\begin{theorem}[full form of Theorem~\ref{thm:C}]\label{thm:C-full}
-Let $u$ be a nonnegative solution with bounded initial values, $c>0$, and $\chi_0\ge\chi_1\ge\dots>0$ with $\sum_k\chi_k<\infty$; put $\theta_k=\chi_{k+1}/\chi_k$.
-\begin{enumerate}[label=\textup{(\roman*)}]
-\item For every $N\ge0$ and every $t$ at which $u_0'(t)=f(t)-u_0(t)u_1(t)$ (hence for a.e.\ $t$),
-\begin{equation}\label{eq:CN}
-\frac{d}{dt}\sum_{k=0}^N\chi_ka_k^2=\chi_0\bigl[2a_0(f-c^2)-ca_0^2\bigr]-\sum_{k=0}^{N-1}\chi_k\,q_{\theta_k}(u_k,u_{k+1})-\chi_N\tilde\Phi_N ,
-\end{equation}
-where $\tilde\Phi_N=a_N(ca_N+2ca_{N+1}+2a_Na_{N+1})$. If $0\le u\le M$ on $[0,T]$, then $|\tilde\Phi_N|\le(M+c)^2(5c+2M)$ there.
-\item $W_\chi(t)=\sum_k\chi_ka_k(t)^2$ is locally Lipschitz and satisfies~\eqref{eq:C} for a.e.\ $t$.
-\item If $\theta\in[\frac12,1]$ and $y\ge0$, then $q_\theta(x,y)\ge0$; in particular all terms $q_{\theta_k}(u_k,u_{k+1})$ in~\eqref{eq:C} are nonnegative when every $\theta_k\in[\frac12,1]$.
-\end{enumerate}
-\end{theorem}
-
-\begin{proof}
-\emph{Step 1 (one site).} At every $t$ where $u_k'=u_{k-1}^2-u_ku_{k+1}$,
-\begin{equation}\label{eq:onesite}
-\frac{d}{dt}a_k^2=\Phi_{k-1}-\Phi_k-c\,(u_{k-1}-u_k)^2 .
-\end{equation}
-Indeed, the left side is $2u_ku_{k-1}^2-2u_k^2u_{k+1}-2cu_{k-1}^2+2cu_ku_{k+1}$, while $\Phi_{k-1}-\Phi_k=2u_{k-1}^2u_k-cu_{k-1}^2-2cu_{k-1}u_k-2u_k^2u_{k+1}+cu_k^2+2cu_ku_{k+1}$; the difference is $-c(u_{k-1}^2-2u_{k-1}u_k+u_k^2)$.
-
-\emph{Step 2 (three algebraic identities).} With $x=u_k$, $y=u_{k+1}$:
-\begin{gather}
-\tilde\Phi_k=a_k\,(ca_k+2ca_{k+1}+2a_ka_{k+1}),\label{eq:Phitilde}\\
-(1-\theta)\tilde\Phi_k+c\theta(x-y)^2=q_\theta(x,y),\label{eq:qexp}\\
-\tilde\Phi_{-1}-c\,(\sqrt f-u_0)^2=2a_0(f-c^2)-ca_0^2 .\label{eq:boundary}
-\end{gather}
-For~\eqref{eq:Phitilde}, put $u_k=c+\alpha$, $u_{k+1}=c+\beta$: then $2(c+\alpha)^2(c+\beta)-c(c+\alpha)^2-2c(c+\alpha)(c+\beta)+c^3=c\alpha^2+2c\alpha\beta+2\alpha^2\beta$. For~\eqref{eq:qexp}, both sides equal $c\alpha^2+2c(1-2\theta)\alpha\beta+c\theta\beta^2+2(1-\theta)\alpha^2\beta$. For~\eqref{eq:boundary}, $\Phi_{-1}=2fu_0-cf-2c\sqrt f\,u_0$, and subtracting $c(f-2\sqrt fu_0+u_0^2)$ and adding $c^3$ gives $2fu_0-2cf-cu_0^2+c^3=2a_0(f-c^2)-ca_0^2$; the terms with $\sqrt f$ cancel, so only $f$ appears. (All identities in this paper are also checked symbolically in \texttt{identities\_sympy.py}.)
-
-\emph{Step 3 (summation).} Multiply~\eqref{eq:onesite} by $\chi_k$ and sum over $0\le k\le N$. Summation by parts gives $\sum_{k=0}^N\chi_k(\Phi_{k-1}-\Phi_k)=\chi_0\Phi_{-1}-\sum_{k=0}^{N-1}(\chi_k-\chi_{k+1})\Phi_k-\chi_N\Phi_N$. Replacing each $\Phi$ by $\tilde\Phi-c^3$ does not change this expression, because $-\chi_0+\sum_{k<N}(\chi_k-\chi_{k+1})+\chi_N=0$. Splitting the dissipation as $c\chi_0(\sqrt f-u_0)^2+c\sum_{k<N}\chi_{k+1}(u_k-u_{k+1})^2$ and using $\chi_k-\chi_{k+1}=\chi_k(1-\theta_k)$, $\chi_{k+1}=\chi_k\theta_k$, we obtain
-\[
-\frac{d}{dt}\sum_{k=0}^N\chi_ka_k^2=\chi_0\bigl[\tilde\Phi_{-1}-c(\sqrt f-u_0)^2\bigr]-\sum_{k=0}^{N-1}\chi_k\bigl[(1-\theta_k)\tilde\Phi_k+c\theta_k(u_k-u_{k+1})^2\bigr]-\chi_N\tilde\Phi_N ,
-\]
-which is~\eqref{eq:CN} by~\eqref{eq:qexp} and~\eqref{eq:boundary}. The bound on $\tilde\Phi_N$ follows from~\eqref{eq:Phitilde} and $|a_k|\le M+c$.
-
-\emph{Step 4 ($N\to\infty$).} Fix $T>0$ and $M\ge1$ with $0\le u\le M$ on $[0,T]$. By~\eqref{eq:qexp} and~\eqref{eq:Phitilde}, $|q_\theta(u_k,u_{k+1})|\le(M+c)^2(5c+2M)+cM^2=:C_2$ for all $\theta\in(0,1]$. Integrating~\eqref{eq:CN} over $[s,t]\subset[0,T]$ (the left side of~\eqref{eq:CN} is the derivative of a Lipschitz function),
-\[
-\sum_{k=0}^N\chi_ka_k^2\Big|_s^t=\int_s^t\Bigl(\chi_0\bigl[2a_0(f-c^2)-ca_0^2\bigr]-\sum_{k=0}^{N-1}\chi_kq_{\theta_k}(u_k,u_{k+1})-\chi_N\tilde\Phi_N\Bigr)dr .
-\]
-As $N\to\infty$, the left side tends to $W_\chi(t)-W_\chi(s)$ (since $|a_k|\le M+c$ and $\sum\chi_k<\infty$); on the right, $|\chi_N\tilde\Phi_N|\le C_2\chi_N\to0$ uniformly, and $\sum_{k<N}\chi_kq_{\theta_k}$ converges uniformly on $[s,t]$ (dominated by $C_2\sum_k\chi_k$), so the integrals converge by dominated convergence. Hence
-\[
-W_\chi(t)-W_\chi(s)=\int_s^t\Bigl(\chi_0\bigl[2a_0(f-c^2)-ca_0^2\bigr]-\sum_{k\ge0}\chi_kq_{\theta_k}(u_k,u_{k+1})\Bigr)dr .
-\]
-The integrand is bounded and measurable, so $W_\chi$ is Lipschitz on $[0,T]$, and~\eqref{eq:C} holds at a.e.\ $t$ by the Lebesgue differentiation theorem.
-
-\emph{Step 5 (signs).} For $\theta\in[\frac12,1]$ and $y\ge0$, each of the three terms in~\eqref{eq:q} is nonnegative. Here $y=u_{k+1}\ge0$ by Theorem~\ref{thm:A}.
-\end{proof}
-
-\begin{corollary}\label{cor:half}
-For $\chi_k=2^{-k}$ (all $\theta_k=\frac12$), $q_{1/2}(x,y)=\frac c2(y-c)^2+y(x-c)^2$, and for a.e.\ $t$
-\begin{equation}\label{eq:half}
-\frac{d}{dt}\sum_{k\ge0}2^{-k}(u_k-c)^2=2(u_0-c)(f-c^2)-\sum_{k\ge0}2^{-k}(c+u_{k+1})(u_k-c)^2 .
-\end{equation}
-\end{corollary}
-
-\begin{proof}
-$\sum_k2^{-k}q_{1/2}(u_k,u_{k+1})=\sum_{k\ge1}2^{-k}c\,a_k^2+\sum_{k\ge0}2^{-k}u_{k+1}a_k^2$; together with the term $-ca_0^2$ from the boundary this gives $-\sum_k2^{-k}(c+u_{k+1})a_k^2$. All series converge absolutely.
-\end{proof}
-
-For $c\le1$, identity~\eqref{eq:half} is the case $v\equiv c$ of the identity of Barbato, Flandoli and Morandin, Theorem~\ref{thm:F}(b); see Section~\ref{sec:lit}.
-
-\begin{remark}[ratios below $\frac12$]\label{rem:tips}
-Identity~\eqref{eq:C} holds for every non-increasing summable weight, but for $\theta<\frac12$ the first term of $q_\theta$ is negative. For instance $q_\theta(x,0)<0$ if and only if $x^2>c^2(1-\theta)/(1-2\theta)$: the production can be positive at a \emph{front tip}, where $u_{k+1}\approx0$ next to a large $u_k$.
-\end{remark}
-
-\section{Consequences: proofs of Theorems~\ref{thm:D}, \ref{thm:E} and~\ref{thm:F}}\label{sec:consequences}
-
-\subsection{Proof of Theorem~\ref{thm:D}}
-
-\emph{Part~(d).} Apply Theorem~\ref{thm:C-full} with $\chi_k=\theta^k$; all ratios equal $\theta\in[\frac12,1)$. Write $W=W_\theta$ and $a_k=u_k-c$. Dropping the first and third terms of $q_\theta$, which are nonnegative, we have $q_\theta(u_k,u_{k+1})\ge c(1-\theta)a_{k+1}^2$, and $\sum_k\theta^ka_{k+1}^2=\theta^{-1}(W-a_0^2)$. Since $|f-c^2|\le F$ a.e., we get for a.e.\ $t$
-\[
-W'\le2F|a_0|-ca_0^2-\kappa(W-a_0^2)=2F|a_0|-(c-\kappa)a_0^2-\kappa W ,
-\]
-where $0<\kappa=c(1-\theta)/\theta\le c$ because $\theta\ge\frac12$. Put $\beta=c-\kappa\ge0$ and $H(\alpha)=2F\alpha-\beta\alpha^2-\kappa W$; since $a_0^2\le W$, we have $W'\le\max_{0\le\alpha\le\sqrt W}H(\alpha)$.
-
-\emph{Claim: if $W>W^*$, then $\max_{0\le\alpha\le\sqrt W}H(\alpha)<0$.} If $F=0$, then $H\le-\kappa W<0$. Let $F>0$. If $\beta=0$ (that is, $\theta=\frac12$, so $W^*=4F^2/c^2$), then $\max H=H(\sqrt W)=2F\sqrt W-cW<0$ because $\sqrt W>2F/c$. If $\beta>0$, then $H$ is concave with unconstrained maximizer $\alpha^*=F/\beta$. If $\alpha^*\ge\sqrt W$, the maximum is $H(\sqrt W)=2F\sqrt W-cW$, which is negative when $W>4F^2/c^2$; if $\alpha^*<\sqrt W$, the maximum is $H(\alpha^*)=F^2/\beta-\kappa W$, which is negative when $W>F^2/(\kappa\beta)$. For $\theta\le\frac23$ we have $\kappa\ge c/2\ge\beta$ and $W^*=4F^2/c^2$: in the first case $W>W^*$ is what is needed, and in the second case $W>(\alpha^*)^2=F^2/\beta^2\ge F^2/(\kappa\beta)$. For $\theta>\frac23$ we have $W^*=F^2/(\kappa\beta)\ge4F^2/c^2$ because $\kappa\beta\le(\kappa+\beta)^2/4=c^2/4$, so $W>W^*$ suffices in both cases. This proves the claim.
-
-\emph{Barrier.} Let $M_0=\max\{W(0),W^*\}$ and suppose $W(t_1)>M_0$ for some $t_1$. Let $t_0=\sup\{s\le t_1:\ W(s)\le M_0\}$. By continuity $W(t_0)=M_0$, and $W>M_0\ge W^*$ on $(t_0,t_1]$, so $W'<0$ a.e.\ there. Since $W$ is locally Lipschitz, $W(t_1)-W(t_0)=\int_{t_0}^{t_1}W'\le0$, a contradiction. Hence $W(t)\le M_0$ for all $t$. Finally $W(0)\le\sum_k\theta^km^2=m^2/(1-\theta)$ and $\theta^ka_k^2\le W$.
-
-\emph{Part~(a).} Take $c=2^{-1/2}$ and $\theta=\frac12$. Data in $[0,1]$ give $m\le\max\{c,1-c\}=2^{-1/2}$, and $f\in[0,1]$ gives $F\le\frac12$. Thus $W(0)\le2m^2\le1$ and $W^*=4F^2/c^2\le2$, so $|u_k-c|^2\le2^k\cdot2$, that is, $u_k\le2^{-1/2}+2^{(k+1)/2}$.
-
-\emph{Part~(b).} Let $k\ge3$, $c=2^{-1/2}$ and $\theta=k/(k+1)\in[\frac34,1)$, so $\theta>\frac23$. Then $\kappa\beta=c^2(1-\theta)(2\theta-1)/\theta^2$ and, with $F^2\le\frac14$ and $c^2=\frac12$,
-\[
-W^*=\frac{F^2\theta^2}{c^2(1-\theta)(2\theta-1)}\le\frac{\theta^2}{2(1-\theta)(2\theta-1)}=\frac{k^2}{2(k-1)} .
-\]
-Also $W(0)\le m^2/(1-\theta)\le(k+1)/2\le k^2/(2(k-1))$, since $(k+1)(k-1)\le k^2$. Hence $|u_k-c|^2\le\theta^{-k}k^2/(2(k-1))$, and $\theta^{-k}=(1+\frac1k)^k<e$. This gives $u_k\le2^{-1/2}+\sqrt{e/2}\,k/\sqrt{k-1}$, which is slightly stronger than~(b).
-
-\emph{Part~(c).} For $k\le2$, part~(a) gives $u_0,u_1,u_2\le2.1214$, $2.7072$, $3.5356$, which are below $1+1.2\sqrt5>3.683$, $1+1.2\sqrt6>3.939$ and $1+1.2\sqrt7>4.174$. For $k\ge3$, $(k+5)(k-1)-(k+1)^2=2k-6\ge0$, so $(k+1)/\sqrt{k-1}\le\sqrt{k+5}$, and by~(b), $u_k\le2^{-1/2}+\sqrt{e/2}\,\sqrt{k+5}\le1+1.2\sqrt{k+5}$, because $\sqrt{e/2}=1.16582\ldots<1.2$. Finally, $1+1.2\sqrt{k+5}\le100$ if and only if $k+5\le82.5^2=6806.25$, that is, $k\le6801$. \qed
-
-\subsection{Proof of Theorem~\ref{thm:E}}
-
-Let $f\equiv c^2$ with $c\in(0,1]$, and write $a_k=u_k-c$.
-
-(a) By Corollary~\ref{cor:half} with $f=c^2$ and $u_{k+1}\ge0$, $W_{1/2}'=-\sum_k2^{-k}(c+u_{k+1})a_k^2\le-cW_{1/2}$ a.e. Thus $(e^{ct}W_{1/2})'\le0$ a.e., and since $e^{ct}W_{1/2}$ is locally Lipschitz, $W_{1/2}(t)\le e^{-ct}W_{1/2}(0)\le2m^2e^{-ct}$. Then $a_j(t)^2\le2^jW_{1/2}(t)\le2^{j+1}m^2e^{-ct}$. More generally, for $\theta\in[\frac12,1)$ the proof of Theorem~\ref{thm:D}(d) with $F=0$ gives $W_\theta'\le-\kappa W_\theta$, hence $W_\theta(t)\le e^{-\kappa t}W_\theta(0)$ with $\kappa=c(1-\theta)/\theta$.
-
-(b) $2^{j/2}e^{-ct/2}=e^{(j\ln2-ct)/2}$, which is at most $1$ if $j\le ct/\ln2$ and at most $e^{-(c-v\ln2)t/2}$ if $j\le vt$. For general $\theta\in[\frac12,1)$, the bound $a_j(t)^2\le\theta^{-j}e^{-\kappa t}W_\theta(0)$ stays bounded on the cone $j\le\kappa t/\ln(1/\theta)$. With $s=1/\theta\in(1,2]$, the speed is $\kappa/\ln(1/\theta)=c(s-1)/\ln s$, whose derivative in $s$ has the sign of $\ln s-(s-1)/s\ge0$. So the speed is largest at $\theta=\frac12$, where it equals $c/\ln2$.
-
-(c) Fix $K$ and let $\chi_k=1$ for $k\le K$ and $\chi_k=2^{-(k-K)}$ for $k>K$. All ratios are $1$ or $\frac12$, so Theorem~\ref{thm:C-full} with $f=c^2$ gives $W_\chi'=-ca_0^2-\sum_k\chi_kq_{\theta_k}(u_k,u_{k+1})\le0$ a.e. Hence $\max_{j\le K}a_j(t)^2\le W_\chi(t)\le W_\chi(0)\le m^2(K+1+\sum_{i\ge1}2^{-i})=m^2(K+2)$. For $f\equiv1$ we have $c=1$ and $m\le1$, and taking $K=j$ gives $u_j(t)\le1+\sqrt{j+2}$; this is at most $100$ if and only if $j\le9799$.
-
-(d) The data are nonnegative and bounded ($|u_k(0)-c|\le\sqrt{V(0)}$), so the solution is global, unique, nonnegative and bounded on compact time intervals by Theorem~\ref{thm:A}(i), which rests on the scaling Lemma~\ref{lem:scaling}; in particular Theorem~\ref{thm:C-full} applies. Use the weight $\chi=\chi^{(K)}$ of part~(c). Then $W_\chi(0)\le V(0)$ and $W_\chi(t)\ge\sum_{k\le K}a_k(t)^2$. Since $q_1(x,y)=c(x-y)^2$ and all terms are nonnegative, integrating~\eqref{eq:C} with $f=c^2$ gives
-\[
-\sum_{k\le K}a_k(t)^2+c\int_0^t\Bigl[a_0^2+\sum_{k<K}(u_k-u_{k+1})^2\Bigr]ds\le W_\chi(t)+\int_0^t\Bigl[ca_0^2+\sum_k\chi_kq_{\theta_k}\Bigr]ds=W_\chi(0)\le V(0).
-\]
-Letting $K\to\infty$ (monotone convergence) gives $V(t)+c\int_0^t\bigl[a_0^2+\sum_k(u_k-u_{k+1})^2\bigr]ds\le V(0)$, hence the first two assertions. For the third, fix $j$ and let $g(t)=a_0(t)^2+\sum_{k<j}(u_k(t)-u_{k+1}(t))^2$. Then $\int_0^\infty g\le V(0)/c$. All $u_k$ take values in $[0,\bar M]$ with $\bar M=c+\sqrt{V(0)}$, so by~\eqref{eq:lip} they are $\max\{1,\bar M^2\}$-Lipschitz on $[0,\infty)$, and $g$ is Lipschitz on $[0,\infty)$. A nonnegative, integrable, Lipschitz function on $[0,\infty)$ tends to $0$. By the Cauchy--Schwarz inequality, $a_j=a_0-\sum_{k<j}(u_k-u_{k+1})$ satisfies $a_j^2\le(j+1)g\to0$. For a general forcing $f$, the source term in~\eqref{eq:C} satisfies $2a_0(f-c^2)-ca_0^2\le(f-c^2)^2/c$, so $W_\chi(t)\le V(0)+c^{-1}\int_0^t(f-c^2)^2$, and we let $K\to\infty$ as before. \qed
-
-\subsection{Proof of Theorem~\ref{thm:F}}
-
-Let $e=u-v$, $\sigma=\frac12(u+v)$, and use the convention $2\sigma_{-1}e_{-1}=f-g$. Since $u_{k-1}^2-v_{k-1}^2=2\sigma_{k-1}e_{k-1}$ and $u_ku_{k+1}-v_kv_{k+1}=\sigma_{k+1}e_k+\sigma_ke_{k+1}$, we have
-\begin{equation}\label{eq:lin}
-e_k'=2\sigma_{k-1}e_{k-1}-\sigma_ke_{k+1}-\sigma_{k+1}e_k\qquad(k\ge0,\ \text{a.e. }t).
-\end{equation}
-Multiply by $\chi_ke_k$, sum over $k\le N$, and shift the index in the first term ($\sum_{k=1}^N2\chi_k\sigma_{k-1}e_{k-1}e_k=\sum_{k<N}2\theta_k\chi_k\sigma_ke_ke_{k+1}$):
-\[
-\frac12\frac{d}{dt}\sum_{k=0}^N\chi_ke_k^2=\chi_0(f-g)e_0+\sum_{k=0}^{N-1}\chi_k\bigl[(2\theta_k-1)\sigma_ke_ke_{k+1}-\sigma_{k+1}e_k^2\bigr]-\chi_N\bigl(\sigma_{N+1}e_N^2+\sigma_Ne_Ne_{N+1}\bigr).
-\]
-On $[0,T]$ all $|\sigma_k|,|e_k|\le M$, so the remainder is at most $2M^3\chi_N$ in absolute value and the series converge absolutely and uniformly. Passing to the limit in the integrated form exactly as in Step~4 of the proof of Theorem~\ref{thm:C-full} gives~(a); since the integrand of the integrated form is bounded on $[0,T]$, the sum $\sum_k\chi_ke_k^2$ is Lipschitz there.
-
-For~(b) take $\chi_k=2^{-k}$: the cross terms vanish because $2\theta_k-1=0$, and multiplying by $2$ (with $2\sigma_{k+1}=u_{k+1}+v_{k+1}$) gives the identity. If $f=g$ a.e., the right side is $\le0$ a.e., and $E=\|e\|_*^2$ is locally Lipschitz, hence nonincreasing. In general $E'\le2|f-g|\,|e_0|\le2|f-g|\sqrt E$ a.e., because $e_0^2\le E$. For $\eps>0$ the function $\sqrt{E+\eps}$ is locally Lipschitz, and $\frac{d}{dt}\sqrt{E+\eps}=E'/(2\sqrt{E+\eps})\le|f-g|$ a.e. Integrating and letting $\eps\to0$ gives $\|e(t)\|_*\le\|e(0)\|_*+\int_0^t|f-g|$. \qed
-
-For $c\le1$, taking $v\equiv c$ and $g\equiv c^2$ in~(b) recovers~\eqref{eq:half}.
-
-\section{Further structural facts}\label{sec:further}
-
-The results of this section are not used in the proofs of Theorems~\ref{thm:A}--\ref{thm:F}. As before, $f$ is measurable with values in $[0,1]$ and, unless stated otherwise, $0\le u_j(0)\le1$.
-
-\subsection{A localized form of Theorem~\ref{thm:D}}
-
-\begin{proposition}[wake lemma]\label{prop:wake}
-Let $p\ge1$, $Q\ge1$, $T>0$, and suppose $u_{p-1}(s)\le Q$ for all $s\in[0,T]$. Then for all $t\in[0,T]$ and all integers $k\ge0$,
-\[
-u_{p+k}(t)\le Q\bigl(1+1.2\sqrt{k+5}\bigr),
-\]
-that is, the bound of Theorem~\ref{thm:D}\textup{(c)} holds, multiplied by $Q$, at distance $k+1$ to the right of a site that stayed below $Q$. Consequently, if $u_j(t)>1+1.2\sqrt{k+5}$ for some integers $j,k\ge0$ and some $t>0$, then $j\ge k+1$, and every site $i$ with $j-k-1\le i\le j-1$ satisfies $\max_{s\le t}u_i(s)>1$.
-\end{proposition}
-
-\begin{proof}
-The family $(u_{p+i})_{i\ge0}$ solves the chain on $[0,T]$ with forcing $u_{p-1}^2\in[0,Q^2]$ and data in $[0,1]$. Put $v_i(\tau)=Q^{-1}u_{p+i}(\tau/Q)$ for $\tau\in[0,QT]$. By Lemma~\ref{lem:scaling}, $v$ solves the chain with forcing $Q^{-2}u_{p-1}(\tau/Q)^2$, which takes values in $[0,1]$, and with data in $[0,1/Q]\subset[0,1]$. Extend this forcing by $0$ for $\tau>QT$ and let $\tilde v$ be the global solution with the extended forcing and the same data (Theorem~\ref{thm:A}). By Proposition~\ref{prop:unique}, $\tilde v=v$ on $[0,QT)$, hence on $[0,QT]$ by continuity. Theorem~\ref{thm:D}(c) for $\tilde v$ gives $v_k(\tau)\le1+1.2\sqrt{k+5}$ for $\tau\le QT$, that is, $u_{p+k}(t)=Qv_k(Qt)\le Q(1+1.2\sqrt{k+5})$ for $t\le T$.
-
-For the consequence, Theorem~\ref{thm:D}(c) gives $1+1.2\sqrt{k+5}<u_j(t)\le1+1.2\sqrt{j+5}$, so $j\ge k+1$. If some $i\in[j-k-1,j-1]$ had $u_i\le1$ on $[0,t]$, the first part with $p=i+1$, $Q=1$, $T=t$ would give $u_j(t)\le1+1.2\sqrt{j-i-1+5}\le1+1.2\sqrt{k+5}$, a contradiction.
-\end{proof}
-
-In words: a value $U$ needs a wake of at least $(U-1)^2/1.44-5$ consecutive sites to its left that were excited above $1$ earlier.
-
-\subsection{Two further contraction properties}
-
-\begin{proposition}[unweighted contraction under a no-drop condition]\label{prop:nodrop}
-Let $u,v$ be nonnegative solutions with the same forcing and bounded initial values such that $e(0)=u(0)-v(0)\in\ell^2$. Suppose that, for all $t\ge0$, $\sigma=\frac12(u+v)$ satisfies $\sigma_1\ge\frac12\sigma_0$ and $\sigma_{k+1}\ge\frac12(\sigma_k+\sigma_{k-1})$ for all $k\ge1$. Then $\|e(t)\|_{\ell^2}$ is nonincreasing in $t$.
-\end{proposition}
-
-\begin{proof}
-Fix $K\ge1$ and let $\chi=\chi^{(K)}$, $\chi_k=\min\{1,2^{K-k}\}$, be the flat-then-halving weight from the proof of Theorem~\ref{thm:E}(c); thus $\theta_k=1$ for $k<K$, $\theta_k=\frac12$ for $k\ge K$, and $\chi_K=1$. Write $W_K(t)=\sum_k\chi_ke_k(t)^2$. In Theorem~\ref{thm:F}(a) with $f=g$ the cross term at site $k$ carries the factor $2\theta_k-1$, which is $1$ for $k<K$ and $0$ for $k\ge K$. Hence, for a.e.\ $t$,
-\[
-\frac12W_K'=\sum_{k<K}\bigl(\sigma_ke_ke_{k+1}-\sigma_{k+1}e_k^2\bigr)-\sigma_{K+1}e_K^2-\sum_{k>K}\chi_k\sigma_{k+1}e_k^2 .
-\]
-The last sum is nonnegative, and we drop it. For $k<K$ we use $\sigma_ke_ke_{k+1}\le\frac12\sigma_ke_k^2+\frac12\sigma_ke_{k+1}^2$ (recall $\sigma\ge0$) and collect the coefficient of each $e_k^2$ with $k\le K$: the site $k$ receives $\frac12\sigma_k$ from the cross term $\sigma_ke_ke_{k+1}$ if $k<K$, and $\frac12\sigma_{k-1}$ from the cross term $\sigma_{k-1}e_{k-1}e_k$ if $k\ge1$. This gives $\frac12W_K'\le\sum_{k\le K}\gamma_ke_k^2$ with
-\[
-\gamma_0=\tfrac12\sigma_0-\sigma_1,\qquad\gamma_k=\tfrac12(\sigma_k+\sigma_{k-1})-\sigma_{k+1}\quad(1\le k<K),\qquad\gamma_K=\tfrac12\sigma_{K-1}-\sigma_{K+1}
-\]
-(for $K=1$ the middle group is empty). The last coefficient is the boundary term of the truncated weight: at the site $K$ only the cross term from the left contributes, since the cross term $\sigma_Ke_Ke_{K+1}$ has the factor $2\theta_K-1=0$. It is absorbed because the hypothesis gives $\sigma_{K+1}\ge\frac12(\sigma_K+\sigma_{K-1})\ge\frac12\sigma_{K-1}$, so $\gamma_K\le0$. The hypothesis also gives $\gamma_k\le0$ for $k<K$. Hence $W_K'\le0$ a.e., and since $W_K$ is locally Lipschitz (Theorem~\ref{thm:F}(a)), $W_K$ is nonincreasing on $[0,\infty)$.
-
-Now let $0\le s\le t$. Since $\chi_k\le1$, $W_K(t)\le W_K(s)\le\|e(s)\|_{\ell^2}^2$ for every $K\ge1$. As $K\to\infty$, $\chi^{(K)}_k=\min\{1,2^{K-k}\}$ increases to $1$ for every $k$, so by monotone convergence $\|e(t)\|_{\ell^2}^2=\lim_KW_K(t)\le\|e(s)\|_{\ell^2}^2$. With $s=0$ this shows $\|e(t)\|_{\ell^2}\le\|e(0)\|_{\ell^2}<\infty$ for all $t$, and the inequality for general $s\le t$ is the claimed monotonicity.
-\end{proof}
-
-The hypothesis is dynamic and fails at fronts, where $\sigma$ drops.
-
-\begin{proposition}[a second Lyapunov functional for constant forcing]\label{prop:derivative}
-Let $f\equiv c^2$ with $c\in[0,1]$, and let $u$ be a nonnegative solution with bounded initial values. Then $Z(t)=\sum_k2^{-k}u_k'(t)^2$ is nonincreasing in $t$, and $|u_k'(t)|\le2^{(k+1)/2}\sup_j|u_j'(0)|$ for all $k$ and $t$.
-\end{proposition}
-
-\begin{proof}
-\emph{Regularity.} For constant $f=c^2$ the right-hand sides $u_{k-1}^2-u_ku_{k+1}$ (with $u_{-1}^2=c^2$) are continuous, so every $u_k$ is $C^1$ on $[0,\infty)$ and the equations hold at every $t$. Hence each $z_k:=u_k'=u_{k-1}^2-u_ku_{k+1}$ is a polynomial in $C^1$ functions, so $z_k$ is $C^1$, and for every $t\ge0$
-\[
-z_k'=2u_{k-1}z_{k-1}-u_{k+1}z_k-u_kz_{k+1}\qquad(k\ge0),
-\]
-where the first term is absent for $k=0$, because $(c^2)'=0$.
-
-\emph{Termwise differentiation.} Fix $T>0$ and $M\ge1$ with $0\le u_k\le M$ on $[0,T]$ for all $k$. By~\eqref{eq:lip}, $|z_k|\le M^2$, and then $|z_k'|\le2M\cdot M^2+M\cdot M^2+M\cdot M^2=4M^3$ on $[0,T]$. The series $Z=\sum_k2^{-k}z_k^2$ has $C^1$ terms bounded by $2^{-k}M^4$, and the series of their derivatives, $\sum_k2^{-k}\,2z_kz_k'$, has terms bounded by $2^{-k}\,8M^5$. Both converge uniformly on $[0,T]$, so by the theorem on termwise differentiation of series of $C^1$ functions, $Z$ is $C^1$ on $[0,T]$ and $Z'=2\sum_k2^{-k}z_kz_k'$ there.
-
-\emph{The identity.} Inserting the equation for $z_k'$ gives three absolutely convergent series. Shifting the index in the first one,
-\[
-\sum_{k\ge1}2^{-k}\,2z_k\cdot2u_{k-1}z_{k-1}=2\sum_{k\ge0}2^{-k}u_kz_kz_{k+1},
-\]
-which cancels the third one, $-2\sum_{k\ge0}2^{-k}u_kz_kz_{k+1}$. Hence $Z'(t)=-2\sum_k2^{-k}u_{k+1}(t)\,u_k'(t)^2\le0$ for all $t\in[0,T]$, and $T$ is arbitrary. Finally $2^{-k}u_k'(t)^2\le Z(t)\le Z(0)\le2\sup_ju_j'(0)^2$.
-\end{proof}
-
-The monotonicity of $Z$ also follows from Theorem~\ref{thm:F}(b), that is, from the identity of Barbato, Flandoli and Morandin. For $h>0$, $v(t)=u(t+h)$ is a nonnegative solution with the same forcing, so $\sum_k2^{-k}\bigl((u_k(t+h)-u_k(t))/h\bigr)^2$ is nonincreasing in $t$. On bounded time intervals the difference quotients are bounded uniformly in $k$ and $h\le1$, by~\eqref{eq:lip}, so dominated convergence as $h\downarrow0$ gives the claim.
-
-\subsection{Dam regress and records}
-
-\begin{lemma}[dam regress]\label{lem:dam}
-Let $m\ge0$, $V>2$, $W>0$ and $s>0$. Suppose $u_m(s)\ge V$ and $u_{m-1}(r)\le W$ for all $r\in[0,s]$ (for $m=0$, $u_{-1}=\sqrt f$). Then
-\[
-\max_{0\le r\le s}\max\{u_{m+1}(r),u_{m+2}(r)\}\ge\frac{V^3}{16W^2}.
-\]
-\end{lemma}
-
-\begin{proof}
-Since $u_m(0)\le1<V/2\le u_m(s)$, the closed set $\{r\in[0,s]:u_m(r)\le V/2\}$ is nonempty; let $s_0$ be its maximum. Then $u_m(s_0)=V/2$, $u_m>V/2$ on $(s_0,s]$, and we put $\tau=s-s_0>0$; all integrals below are over $[s_0,s]$.
-(1) By positivity, $u_m'\le u_{m-1}^2\le W^2$ a.e., so $V/2\le u_m(s)-u_m(s_0)\le W^2\tau$, that is, $\tau\ge V/(2W^2)$.
-(2) Integrating $u_m'=u_{m-1}^2-u_mu_{m+1}$ gives $\int u_mu_{m+1}\le W^2\tau-V/2<W^2\tau$; since $u_m\ge V/2$, $\int u_{m+1}<2W^2\tau/V$.
-(3) Let $X=\max u_{m+1}$ and $Y=\max u_{m+2}$ over $[s_0,s]$. Integrating $u_{m+1}'=u_m^2-u_{m+1}u_{m+2}$ gives $X\ge u_{m+1}(s)-u_{m+1}(s_0)\ge\frac{V^2}4\tau-Y\int u_{m+1}$, so $X+\frac{2W^2\tau}VY\ge\frac{V^2\tau}4$.
-(4) If $Y<V^3/(16W^2)$, then $\frac{2W^2\tau}VY<\frac{V^2\tau}8$, so $X>\frac{V^2\tau}8\ge\frac{V^3}{16W^2}$ by~(1).
-\end{proof}
-
-\begin{proposition}[records are driven from the left]\label{prop:records}
-Suppose $U=u_m(s)>2$ is a record, that is, $u_k(r)\le U$ for all $k\ge0$ and $r\in[0,s]$. Let $s_0$ and $\tau$ be as in the proof of Lemma~\ref{lem:dam} with $V=U$, and let $\mathcal A=\frac1\tau\int_{s_0}^su_{m-1}^2$ be the mean-square input. Then $\mathcal A\ge U^2/16$.
-\end{proposition}
-
-\begin{proof}
-Steps (1)--(3) above with $\int u_{m-1}^2=\mathcal A\tau$ in place of $W^2\tau$ give $\tau\ge U/(2\mathcal A)$ and $X+\frac{2\mathcal A\tau}UY\ge\frac{U^2\tau}4$, where now $X,Y\le U$. Hence $U+2\mathcal A\tau\ge U^2\tau/4$, that is, $U/\tau+2\mathcal A\ge U^2/4$. Since $U/\tau\le2\mathcal A$, we get $4\mathcal A\ge U^2/4$.
-\end{proof}
-
-\subsection{No orthant comparison principle}
-
-\begin{proposition}\label{prop:noorder}
-Let $\eps_j\in\{-1,1\}$ for $j\ge0$, and write $u\preceq\tilde u$ if $\eps_j(\tilde u_j-u_j)\ge0$ for all $j$. For every forcing $f$, common to both solutions, there are data $u(0)\preceq\tilde u(0)$ with entries in $\{0,1\}$ such that $u(t)\not\preceq\tilde u(t)$ for all sufficiently small $t>0$. The same holds for the order defined by $\eps_j\bigl(\varphi_j(\tilde u_j)-\varphi_j(u_j)\bigr)\ge0$ for all $j$, for any strictly monotone functions $\varphi_j$ on $[0,\infty)$; no regularity of the $\varphi_j$ is assumed.
-\end{proposition}
-
-\begin{proof}
-Let $s_j=1$ if $\varphi_j$ is increasing and $s_j=-1$ if it is decreasing. For $a,b\ge0$ strict monotonicity gives $\operatorname{sgn}\bigl(\varphi_j(a)-\varphi_j(b)\bigr)=s_j\operatorname{sgn}(a-b)$, so the order defined through the $\varphi_j$ is the orthant order with the signs $\eps_js_j$. It therefore suffices to treat orthant orders.
-
-Let $u$ and $\tilde u$ be the solutions with the data below and the forcing $f$; they exist, are unique and are nonnegative by Theorem~\ref{thm:A}. Every $u_j$ with $j\ge1$ is $C^1$. The difference $\tilde u_0-u_0$ is absolutely continuous with derivative $u_0u_1-\tilde u_0\tilde u_1$ a.e., because the forcing cancels; since this function is continuous, $\tilde u_0-u_0$ is $C^1$ on $[0,\infty)$ and the formula holds everywhere.
-
-\emph{Case $\eps_1=\eps_0$.} Take $u_0(0)=\tilde u_0(0)=1$ and $\tilde u_1(0)-u_1(0)=\eps_1$, that is, $(u_1(0),\tilde u_1(0))=(0,1)$ if $\eps_1=1$ and $(1,0)$ if $\eps_1=-1$; all other entries are $0$. Then $u(0)\preceq\tilde u(0)$. The function $h=\eps_0(\tilde u_0-u_0)$ satisfies $h(0)=0$ and
-\[
-h'(0)=\eps_0\bigl(u_0(0)u_1(0)-\tilde u_0(0)\tilde u_1(0)\bigr)=-\eps_0\eps_1=-1,
-\]
-so $h(t)<0$ for all small $t>0$, and the order fails at site~$0$.
-
-\emph{Case $\eps_1=-\eps_0$.} Take $\tilde u_0(0)-u_0(0)=\eps_0$, that is, $(u_0(0),\tilde u_0(0))=(0,1)$ if $\eps_0=1$ and $(1,0)$ if $\eps_0=-1$; all other entries are $0$. Then $u(0)\preceq\tilde u(0)$. The function $h=\eps_1(\tilde u_1-u_1)$ satisfies $h(0)=0$ and, since $u_1,u_2,\tilde u_1,\tilde u_2$ vanish at $t=0$,
-\[
-h'(0)=\eps_1\bigl(\tilde u_0(0)^2-u_0(0)^2\bigr)=\eps_1\eps_0=-1,
-\]
-so the order fails at site~$1$ for all small $t>0$.
-\end{proof}
-
-Proposition~\ref{prop:noorder} is an instance of the classical sign condition of Kamke: a finite-dimensional $C^1$ system $x'=F(x)$ on an open convex set preserves the orthant order with signs $\eps$ if and only if $\eps_i\eps_j\,\partial F_i/\partial x_j\ge0$ for all $i\ne j$ (see~\cite{Smi}). For the chain, $\partial u_{j+1}'/\partial u_j=2u_j>0$ requires $\eps_j\eps_{j+1}=1$, while $\partial u_j'/\partial u_{j+1}=-u_j<0$ requires $\eps_j\eps_{j+1}=-1$; the two requirements are incompatible wherever $u_j>0$. So comparison arguments of Kamke--M\"uller type are not available in any orthant order, even after monotone changes of the coordinates.
-
-\subsection{A reformulation}
-
-\begin{proposition}\label{prop:MLT}
-Let $C\ge0$. If $\int_s^{s+1}u_j(r)^2\,dr\le C$ for all $j\ge0$ and $s\ge0$, then $u_j(t)\le\max\{2,C+\sqrt C\}$ for all $j\ge0$ and $t\ge0$.
-\end{proposition}
-
-\begin{proof}
-Let $t\ge1$. Since $\int_{t-1}^tu_j^2\le C$, there is $s\in[t-1,t]$ with $u_j(s)\le\sqrt C$. By positivity $u_j'\le u_{j-1}^2$, so for $j\ge1$, $u_j(t)\le\sqrt C+\int_{t-1}^tu_{j-1}^2\le\sqrt C+C$, and for $j=0$, $u_0(t)\le\sqrt C+\int_s^tf\le\sqrt C+1$. For $t<1$, $u_j(t)\le u_j(0)+\int_0^1u_{j-1}^2\le1+C$ for $j\ge1$, and $u_0(t)\le1+t\le2$. Each of $\sqrt C+C$, $\sqrt C+1$ and $1+C$ is at most $\max\{2,C+\sqrt C\}$.
-\end{proof}
-
-Conversely, a uniform bound $u\le K$ gives $\int_s^{s+1}u_j^2\le K^2$. So Nazarov's question is equivalent to a uniform bound on the local time averages $\int_s^{s+1}u_j^2$.
-
-\section{Numerical evidence}\label{sec:numerics}
-
-This section reports numerical experiments. \textbf{They are evidence only and are not used in any proof.} The scripts that reproduce the values marked $(\dagger)$ accompany this paper (\texttt{chain\_numerics.py}); the other values come from more extensive searches with the same kind of integrator.
-
-\subsection{Truncation}
-
-Simulations integrate a truncated chain $u_0,\dots,u_N$ with a closure for the missing value $u_{N+1}$, and the choice of closure matters.
-
-\emph{Copy closure $u_{N+1}:=u_N$.} The truncated chain satisfies the inequalities of this paper exactly. In the partial-sum identity~\eqref{eq:CN} the remainder becomes $-\chi_N\tilde\Phi_N(u_N,u_N)=-\chi_N(c+2u_N)(u_N-c)^2\le0$, so all consequences of Theorem~\ref{thm:C} (Theorems~\ref{thm:D} and~\ref{thm:E}) hold for the truncated chain with sums over all sites; in Theorem~\ref{thm:F} the last-site terms become $-\chi_N(u_N+v_N)e_N^2\le0$; and in~\eqref{eq:W1} the end flux is $2u_N^3\ge0$, so the proof of Theorem~\ref{thm:B1} applies verbatim to all windows. The proof of Theorem~\ref{thm:B2} uses the infinite right tail (Lemma~\ref{lem:maximality}(ii)), so $\Psi$ is monitored only on windows far from the end.
-
-\emph{Zero closure $u_{N+1}:=0$.} This closure is a wall and \emph{fakes growth}. The remainder in~\eqref{eq:CN} becomes $+c\chi_N(u_N^2-c^2)$, which is positive as soon as $u_N>c$. With $f\equiv1$ and zero data on $30$ sites ($u_0,\dots,u_{29}$, $u_{30}:=0$) we find $u_{29}(60)=9.44$ and $\max_{t\le60}e^tW_{1/2}(t)/W_{1/2}(0)=8.0\cdot10^{18}$, whereas Theorem~\ref{thm:E}(a) gives at most $1$; on $60$ sites the values are $u_{59}(60)=7.71$ and $4.8\cdot10^{9}$ $(\dagger)$. With the copy closure the same runs give the ratio $1$ and $u_{29}(60)=1.0000$ $(\dagger)$. For data that reach the end of the chain, the last site of a zero-closed chain reaches $5.8$, $11.4$ and $16.5$ at $T=50$, $200$ and $400$. Any growth observed in a chain closed by $u_{N+1}=0$ is therefore an artefact.
-
-\subsection{Fronts and the largest value found}
-
-For $f\equiv1$ and zero data the solution develops a front moving with speed $2$ (measured $1.99999998$), behind which the chain relaxes to $1$. The front is a travelling wave $u_j(t)\approx\phi(j-2t)$, and every site far from the boundary reaches the same peak value $1.4006910$ $(\dagger)$. Behind the front the relaxation is fast: $|u_j(t)-1|\approx1.5\cdot10^{-11}$ at $j=1.6t$, $t=120$. The speed $2$ is the one given by the Rankine--Hugoniot relation for the energy density $u_j^2$ and the energy flux $2u_{j-1}^2u_j$ of~\eqref{eq:W1}, between the states $1$ and $0$; for $f\equiv c^2$ the same relation gives the speed $2c$. Travelling waves in the shell index are known for $\lambda>1$, where self-similar pulses of shell models become travelling waves after a logarithmic renormalization of time~\cite{DG,Mai}, and lattice shocks and rarefaction waves occur for the discrete conservation law $2\dot u_n+u_{n+1}^2-u_{n-1}^2=0$~\cite{SCOHKH}. As far as we can tell, the fronts of the one-sided chain at $\lambda=1$, and their overshoot above the level of the data, have not been described before.
-
-\begin{table}[htbp]
-\centering
-\begin{tabular}{lll}
-\toprule
-Quantity & Value & \\
-\midrule
-peak of the steady front ($f\equiv1$, zero data) & $1.4006910$ & $(\dagger)$\\
-largest value found (record data, $f\equiv1$) & $1.4461429$ & $(\dagger)$\\
-best binary data on $20$ sites (all $2^{20}$ patterns) & $1.444765$ & \\
-random data, $3000$ sites, $T\le400$ & $\le1.4023$ & \\
-$\sup_t\Psi(t)$ & $\approx0.616$ & \\
-production at maximal windows & $\ge1.0986$ (about $1.106$) & \\
-\bottomrule
-\end{tabular}
-\caption{Main numerical values. Values marked $(\dagger)$ are reproduced by the accompanying script.}
-\end{table}
-
-The largest value we found is
-\[
-\sup_{j,t}u_j(t)\ge1.4461429,\qquad\text{at }j=10,\ t\approx5.1185\quad(\dagger),
-\]
-for $f\equiv1$ and the data
-\[
-\begin{aligned}
-(u_0(0),\dots,u_{11}(0))&=(1,0,1,0,0,0,0,0,0,0,0,0),\\
-(u_{12}(0),\dots,u_{21}(0))&=(0.4119,\ 0.0001,\ 0.9784,\ 0,\ 0.9999,\ 0.0659,\ 0.9965,\ 0.0785,\ 0.9607,\ 0.189),
-\end{aligned}
-\]
-with $u_j(0)=0$ for $j\ge22$. The value is stable under step refinement and under both closures with the chain long enough that nothing reaches the end $(\dagger)$, and an independent adaptive integrator gives the same digits. Two effects add up. The forced end acts as a site $u_{-1}=\sqrt f\equiv1$ that does not drain when $u_0$ overshoots, and the pattern $1,0,1$ lets $u_0$ rise to about $1.34$; the front launched from this boundary layer peaks about $0.036$ above the steady value. A partly fresh alternating block ahead acts as a ``dam'' that delays the outflow from the peak site and adds about $0.009$. The effect happens once, near the boundary.
-
-Searches over many mechanisms did not exceed $1.44615$: all $2^{20}$ binary data on the first $20$ sites with $f\equiv1$ (best $1.444765$, for $10100000000010101010$); continuous optimization of data and forcing; periodic, resonant and closed-loop bang-bang forcing (never better than $f\equiv1$); front collisions and compression ramps ($\le1.4012$); random data on $3000$ sites up to $T=400$ ($\le1.4023$, with decreasing late-time maxima). Isolated pulses decay like $t^{-1/3}$, and no growth with $T$ or with the chain length was observed. These searches explored windows of at most $40$ optimized sites, times $T\le400$ and chains of at most $3600$ sites, and do not exclude finely tuned configurations elsewhere.
-
-\subsection{The functionals along trajectories}
-
-By time translation, Theorems~\ref{thm:B1} and~\ref{thm:B2} applied from every starting time say that $\sqrt{1+\cS(t)}-t$ and $\Psi(t)-c_*t$ are nonincreasing. Along all trajectories we tested, including data outside $[0,1]$ and bang-bang forcing, the largest one-step increase of the first is at round-off level ($3.5\cdot10^{-14}$) and the second always decreases $(\dagger)$. Further values:
-\begin{itemize}
-\item $\sup_t\Psi(t)\approx0.616$ over all $2^{14}$ binary data with $f\in\{0,1\}$, the record data and random data; $\sup_t\cS(t)=1.4854$ for the record data $(\dagger)$.
-\item The production $L+R-\frac12\sum(u_k-u_{k+1})^2$ at an exactly maximal window reaches $1.0986$ (window of length $80$, verified by brute force over all windows), and the values extrapolate to about $1.106$. So $c_*=1.12187$ is not attained but is within about $2\%$ of the supremum of the production for this functional.
-\item The ratio of $\max_tu_k(t)$ to the bound $1+1.2\sqrt{k+5}$ of Theorem~\ref{thm:D}(c) is at most $0.37$ over $k<120$ for the record data and for zero data with $f\equiv1$ $(\dagger)$.
-\end{itemize}
-
-\section{What is missing}\label{sec:missing}
-
-\subsection{The smallest missing lemma}
-
-Theorem~\ref{thm:B2} bounds the \emph{production} of $\Psi$ at near-maximal windows pointwise in time by $c_*$. What is missing is a bound on its \emph{accumulation}:
-
-\medskip
-\noindent\textbf{ML-$\Psi$.} \emph{There is an absolute constant $K_\Psi$ such that $\Psi(t)\le K_\Psi$ for all $t\ge0$, all measurable $f$ with values in $[0,1]$, and all data in $[0,1]$.}
-\medskip
-
-By Step~4 of the proof of Theorem~\ref{thm:B2}, ML-$\Psi$ implies $\sup_{j,t}u_j(t)\le\frac34+\sqrt{\frac9{16}+K_\Psi}$, which answers Nazarov's question. Numerically $K_\Psi\approx0.616$, which would give the constant $1.84$. ML-$\Psi$ also implies the bounded-excess statement $\sup_t\cS(t)\le2K_\Psi+\frac34+\sqrt{\frac9{16}+K_\Psi}$, by the last line of the same proof; conversely, a uniform bound $\cS\le K$ gives $\sup u\le\sqrt{1+K}$ (numerically $\sup\cS\approx1.485$). By Proposition~\ref{prop:MLT}, the question is also equivalent to a uniform bound on the local time averages $\int_s^{s+1}u_j^2$. The extremal configurations for the production are transient. For instance, at the left extremum $x=1$, $A=2$, maximality forces $u_{i-2}\le1$, so $x'=u_{i-2}^2-xA\le1-2=-1$ and the configuration cannot persist. A proof of ML-$\Psi$ therefore has to average over time along the moving maximal window. An intermediate target is $\Psi(t)=o(t)$, which would give $\sup_ju_j(t)=o(\sqrt t)$.
-
-\subsection{Why the present methods stop (heuristic)}
-
-The following remarks explain the limits of the methods used above. \textbf{They are heuristic route analyses, not theorems}; the computations in them are correct, but their conclusions concern particular proof schemes.
-
-\begin{remark}[heuristic: pointwise production bounds give $\sqrt t$]
-Window functionals built from the densities $u$ and $u^2$ (the only ones whose time derivatives telescope, up to a dissipation term) are at most quadratic in the height of a peak, so any pointwise bound $D^+F\le c$ gives at best $\sup_ju_j=O(\sqrt t)$, which is Theorem~\ref{thm:B}(ii). Moreover, along the level-$1$ front ($f\equiv1$, zero data) the windowed excess $X(t)=\max_jS_{20,j}(t)$ oscillates in $[0.8217,1.0558]$ with period $\frac12$ and no drift [numerical]. Adding to a window a reservoir of excess far behind the front, one sees that a functional $\sup_{i\le j}[a(u_{i-1},u_i)+S_{i,j}+b(u_j,u_{j+1})]$ with continuous local end corrections can have nonpositive production only if $b$ cancels this oscillation exactly along the front orbit. This suggests that local corrections cannot remove the $\sqrt t$, and that a time-averaged argument is needed.
-\end{remark}
-
-\begin{remark}[heuristic: anchored functionals stop at $\sqrt k$]
-Theorems~\ref{thm:D} and~\ref{thm:E} come from functionals anchored at the forced end. Any deduction of the form $|u_k-c|^2\le\sup_tW_\chi(t)/\chi_k$, with $\sup_tW_\chi$ controlled by $W_\chi(0)$ or by a threshold like $W^*$, is limited by $\sup W_\chi(0)/\chi_k=m^2\sum_j\chi_j/\chi_k\ge m^2(k+1)$ (the weights are non-increasing), so it gives at best a bound of order $\sqrt{k+1}$ at site $k$; Theorem~\ref{thm:E}(c) attains this up to the additive constant. Anchoring at an interior site $p$ (the sites $u_p,u_{p+1},\dots$ solve the chain with forcing $u_{p-1}^2$) produces the source $2a_p(u_{p-1}^2-c^2)-ca_p^2$, which is controlled only by the history of $u_{p-1}$. Taking the supremum over anchors does not close: at a maximizing anchor one only knows $a_{p-1}^2\le(1-\theta)W^{(p)}$, so for small amplitudes the source is of order $4c\sqrt{1-\theta}\,W^{(p)}$ while the gain is $\kappa W^{(p)}=c\frac{1-\theta}\theta W^{(p)}$, and $4\theta/\sqrt{1-\theta}\ge2\sqrt2>1$ on $[\frac12,1)$. An induction over $j$ also diverges: by Theorem~\ref{thm:D}(d), whose threshold satisfies $W^*\ge4F^2/c^2$, a deviation $\delta$ of $u_{p-1}$ from $c$ yields only $|u_p-c|\lesssim4\delta$. Even the linearization at a constant state $a>0$ is not an $\ell^\infty$ contraction: on the bi-infinite chain its kernel $e^{-at}2^{m/2}J_m(2\sqrt2\,at)$ changes sign. Any induction must therefore use the nonlinearity.
-\end{remark}
-
-\begin{remark}[heuristic: cones cannot overtake the front]
-For constant forcing, Theorem~\ref{thm:E}(b) controls the cone $j\le vt$, $v<c/\ln2\approx1.4427c$, while the front moves at speed $2c$ [numerical]. Weights with ratio $\theta<\frac12$ do not help. By Remark~\ref{rem:tips} the production can be positive at front tips. Moreover, the decay rate $\kappa=c(1-\theta)/\theta$ used in the proof of Theorem~\ref{thm:E}(b) is no longer available, since the first term of $q_\theta$ is negative: for the admissible data $(c,0,0,\dots)$, identity~\eqref{eq:C} with $f\equiv c^2$ gives $W_\theta'=-2c(1-\theta)W_\theta$ at $t=0$. So no decay rate larger than $2c(1-\theta)$ holds for all data, and the resulting cone speed is at most $2c(1-\theta)/\ln(1/\theta)<c/\ln2$ (the function $\theta\mapsto(1-\theta)/\ln(1/\theta)$ is increasing), still below the front speed $2c$.
-\end{remark}
-
-\subsection{The cleanest open case}
-
-The simplest instance of Nazarov's question that we cannot settle is $f\equiv1$ with zero data. Here we know that $u_j(t)\le1+\sqrt{j+2}$ for all $t$ (Theorem~\ref{thm:E}(c)), that $|u_j(t)-1|\le\sqrt2$ for $j\le t/\ln2$ and $u_j(t)\to1$ exponentially fast, uniformly on every cone $j\le vt$ with $v<1/\ln2$ (Theorem~\ref{thm:E}(b)), and that $\sup_ju_j(t)\le\frac34+\sqrt{\frac9{16}+c_*t}$ (Theorem~\ref{thm:B}). Numerically the solution is a front at $j\approx2t$ with peak $1.4007$ and a wake that relaxes very fast to $1$. What is missing is control of the region $j>t/\ln2$, which contains the front: in effect, the stability of the travelling wave behind its own front. As a heuristic only, the numerics support this stability: in all our runs the solution approaches the travelling front profile and relaxes to $1$ behind it. A proof that $\sup_{j,t}u_j(t)<\infty$ in this case would already require an idea beyond the anchored identities of Theorem~\ref{thm:C} and the pointwise production bound of Theorem~\ref{thm:B}.
-
-\section*{Acknowledgments}
-
-This work was done with Grok Bot and Cursor agents.
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \begin{thebibliography}{99}
 
@@ -841,6 +902,11 @@ L.~Biferale,
 \emph{Shell models of energy cascade in turbulence},
 Annu. Rev. Fluid Mech. \textbf{35} (2003), 441--468.
 
+\bibitem{CC}
+G.~Cao and G.-Q.~G. Chen,
+\emph{Minimal entropy conditions for scalar conservation laws with general convex fluxes},
+Quart. Appl. Math. \textbf{81} (2023), no.~3, 567--598.
+
 \bibitem{Ch}
 A.~Cheskidov,
 \emph{Blow-up in finite time for the dyadic model of the Navier--Stokes equations},
@@ -866,20 +932,30 @@ A.~Cheskidov and K.~Zaya,
 \emph{Regularizing effect of the forward energy cascade in the inviscid dyadic model},
 Proc. Amer. Math. Soc. \textbf{144} (2016), no.~1, 73--85.
 
+\bibitem{DY}
+M.~Dai and X.~Yang,
+\emph{Global $H^1$ regularity for the inviscid Obukhov model},
+unrefereed preprint, arXiv:2612.22930 (2026).
+
+\bibitem{DLOW}
+C.~De~Lellis, F.~Otto, and M.~Westdickenberg,
+\emph{Minimal entropy conditions for Burgers equation},
+Quart. Appl. Math. \textbf{62} (2004), no.~4, 687--700.
+
 \bibitem{DN}
 V.~N. Desnyansky and E.~A. Novikov,
 \emph{Simulation of cascade processes in turbulent flows},
 J. Appl. Math. Mech. \textbf{38} (1974), no.~3, 468--475; translated from Prikl. Mat. Mekh. \textbf{38} (1974), 507--513.
 
-\bibitem{DG}
-T.~Dombre and J.-L. Gilson,
-\emph{Intermittency, chaos and singular fluctuations in the mixed Obukhov--Novikov shell model of turbulence},
-Phys. D \textbf{111} (1998), no.~1--4, 265--287.
-
 \bibitem{FP}
 S.~Friedlander and N.~Pavlovi\'c,
 \emph{Blowup in a three-dimensional vector model for the Euler equations},
 Comm. Pure Appl. Math. \textbf{57} (2004), no.~6, 705--725.
+
+\bibitem{GL}
+J.~Goodman and P.~D. Lax,
+\emph{On dispersive difference schemes.~I},
+Comm. Pure Appl. Math. \textbf{41} (1988), no.~5, 591--613.
 
 \bibitem{JL}
 I.-J. Jeong and D.~Li,
@@ -896,10 +972,15 @@ A.~Kiselev and A.~Zlato\v{s},
 \emph{On discrete models of the Euler equation},
 Int. Math. Res. Not. \textbf{2005}, no.~38, 2315--2339.
 
-\bibitem{Mai}
-A.~A. Mailybaev,
-\emph{Renormalization and universality of blowup in hydrodynamic flows},
-Phys. Rev. E \textbf{85} (2012), no.~6, 066317.
+\bibitem{KV}
+S.~G. Krupa and A.~F. Vasseur,
+\emph{On uniqueness of solutions to conservation laws verifying a single entropy condition},
+J. Hyperbolic Differ. Equ. \textbf{16} (2019), no.~1, 157--191.
+
+\bibitem{LL}
+C.~D. Levermore and J.-G. Liu,
+\emph{Large oscillations arising in a dispersive numerical scheme},
+Phys. D \textbf{99} (1996), no.~2--3, 191--216.
 
 \bibitem{Naz}
 F.~Nazarov,
@@ -909,27 +990,27 @@ F.~Nazarov,
 F.~Nazarov,
 \emph{Global well-posedness of Katz--Pavlovich dyadic model}, unpublished note (AMS-TeX file \texttt{nets.tex}), listed on his web page, Department of Mathematics, University of Wisconsin--Madison; archived copy of 3 September 2006: \url{https://web.archive.org/web/20060903140804/http://www.math.wisc.edu/~nazarov/papers/nets.tex}.
 
-\bibitem{Ob}
-A.~M. Obukhov,
-\emph{Some general properties of equations describing the dynamics of the atmosphere},
-Izv. Akad. Nauk SSSR Fiz. Atmos. Okeana \textbf{7} (1971), no.~7, 695--704.
-
-\bibitem{Smi}
-H.~L. Smith,
-\emph{Monotone Dynamical Systems: An Introduction to the Theory of Competitive and Cooperative Systems},
-Math. Surveys Monogr., vol.~41, Amer. Math. Soc., Providence, RI, 1995.
+\bibitem{Pan}
+E.~Yu. Panov,
+\emph{Uniqueness of the solution of the Cauchy problem for a first order quasilinear equation with one admissible strictly convex entropy},
+Math. Notes \textbf{55} (1994), no.~5, 517--525; translated from Mat. Zametki \textbf{55} (1994), no.~5, 116--129.
 
 \bibitem{SCOHKH}
 P.~Sprenger, C.~Chong, E.~Okyere, M.~Herrmann, P.~G. Kevrekidis, and M.~A. Hoefer,
 \emph{Hydrodynamics of a discrete conservation law},
 Stud. Appl. Math. \textbf{153} (2024), no.~4, e12767.
 
+\bibitem{Tad}
+E.~Tadmor,
+\emph{The numerical viscosity of entropy stable schemes for systems of conservation laws.~I},
+Math. Comp. \textbf{49} (1987), no.~179, 91--103.
+
 \bibitem{Tao}
 T.~Tao,
 \emph{Finite time blowup for an averaged three-dimensional Navier--Stokes equation},
 J. Amer. Math. Soc. \textbf{29} (2016), no.~3, 601--674.
 
-\bibitem{W}
+\bibitem{Wal}
 F.~Waleffe,
 \emph{On some dyadic models of the Euler equations},
 Proc. Amer. Math. Soc. \textbf{134} (2006), no.~10, 2913--2922.

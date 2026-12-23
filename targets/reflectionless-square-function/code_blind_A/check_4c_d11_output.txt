@@ -1,0 +1,7 @@
+l>=1: (ceil h, ceil Delta) = (3,3): max Sigma = 2.0859 at y = 1.374, pi - max = 1.0557
+l>=1: (ceil h, ceil Delta) = (3,4): max Sigma = 2.3087 at y = 1.708, pi - max = 0.8329
+l>=1: (ceil h, ceil Delta) = (4,4): max Sigma = 2.6085 at y = 2.102, pi - max = 0.5331
+l>=1: (ceil h, ceil Delta) = (3,5): max Sigma = 2.4828 at y = 1.983, pi - max = 0.6588
+l>=1: (ceil h, ceil Delta) = (4,5): max Sigma = 2.8479 at y = 2.436, pi - max = 0.2936
+l=0: max over grid of (bound - pi) = 0.0879 at (H,D,h,a,y) = [ 4.      4.      3.4    -0.4999  0.8589]
+direct: max arg k_l over grid (d = 7..11, s > 3, s' < d-3) = 3.1415 (pi = 3.1416) at d=11 s=5.364 kappa=0.020 l=0

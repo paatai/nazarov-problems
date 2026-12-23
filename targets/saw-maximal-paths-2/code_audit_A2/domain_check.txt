@@ -1,0 +1,9 @@
+domain_check <seed> <domains> <side>: 2 60 20; 3 40 24; 4 25 30; 5 12 40; 6 60 20:
+blocks of side 20: (i) 223 correct, (ii) 209 correct, 0 failures, 48 skipped (no strand to re-link); at most 93 strands not kept; mergers 6066, kept strands 503, convex corners 1593, reflex corners 1537
+blocks of side 24: (i) 147 correct, (ii) 137 correct, 0 failures, 36 skipped (no strand to re-link); at most 99 strands not kept; mergers 4703, kept strands 344, convex corners 1007, reflex corners 967
+blocks of side 30: (i) 91 correct, (ii) 86 correct, 0 failures, 23 skipped (no strand to re-link); at most 112 strands not kept; mergers 3331, kept strands 173, convex corners 638, reflex corners 618
+blocks of side 40: (i) 45 correct, (ii) 42 correct, 0 failures, 9 skipped (no strand to re-link); at most 145 strands not kept; mergers 1887, kept strands 53, convex corners 262, reflex corners 250
+blocks of side 20: (i) 221 correct, (ii) 196 correct, 0 failures, 63 skipped (no strand to re-link); at most 88 strands not kept; mergers 5599, kept strands 474, convex corners 1522, reflex corners 1422
+domain_check 11 150 20 -60 and 12 60 40 -60 (port patterns only):
+port patterns: 18000 correct, 101.6 ports on average
+port patterns: 7200 correct, 214.4 ports on average

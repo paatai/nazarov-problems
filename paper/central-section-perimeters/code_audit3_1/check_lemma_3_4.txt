@@ -1,0 +1,1 @@
+Lemma 3.4 and sum over k = 1, exact, for all l <= 40: True

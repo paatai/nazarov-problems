@@ -1,0 +1,8 @@
+s=17:  63 coefficients, max u+v=11, c_B=32, (K2) own W: True; P: degree 12 in e, 12 in X; l=0..59 positive (depth 13, 17 of 60 with all coefficients >= 0); l>=60: exponent 0, 91 coefficients >= 0 (already from l=43 on)  [0.1 s]
+s=19:  71 coefficients, max u+v=12, c_B=36, (K2) own W: True; P: degree 13 in e, 13 in X; l=0..59 positive (depth 5, 0 of 60 with all coefficients >= 0); l>=60: exponent 4, 171 coefficients >= 0  [0.0 s]
+s=21:  79 coefficients, max u+v=13, c_B=40, (K2) own W: True; P: degree 14 in e, 14 in X; l=0..59 positive (depth 8, 14 of 60 with all coefficients >= 0); l>=60: exponent 0, 120 coefficients >= 0 (already from l=46 on)  [0.1 s]
+s=23:  89 coefficients, max u+v=14, c_B=44, (K2) own W: True; P: degree 15 in e, 15 in X; l=0..59 positive (depth 12, 17 of 60 with all coefficients >= 0); l>=60: exponent 0, 136 coefficients >= 0 (already from l=43 on)  [0.1 s]
+s=25:  99 coefficients, max u+v=15, c_B=48, (K2) own W: True; P: degree 16 in e, 16 in X; l=0..59 positive (depth 11, 17 of 60 with all coefficients >= 0); l>=60: exponent 0, 153 coefficients >= 0 (already from l=43 on)  [0.2 s]
+s=27: 108 coefficients, max u+v=16, c_B=52, (K2) own W: True; P: degree 17 in e, 17 in X; l=0..59 positive (depth 12, 16 of 60 with all coefficients >= 0); l>=60: exponent 0, 171 coefficients >= 0 (already from l=44 on)  [0.3 s]
+s=31: 131 coefficients, max u+v=18, c_B=60, (K2) own W: True; P: degree 19 in e, 19 in X; l=0..59 positive (depth 10, 19 of 60 with all coefficients >= 0); l>=60: exponent 0, 210 coefficients >= 0 (already from l=41 on)  [0.4 s]
+ALL SEVEN FORMS: P(X_l,e) > 0 for all integers l >= 0 and all e >= 0

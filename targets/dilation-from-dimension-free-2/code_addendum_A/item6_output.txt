@@ -1,0 +1,25 @@
+Curated by Paata Ivanisvili
+== exact6.py 1 3000
+random sets: 3000 with |D|>1e-6: 2969 ; five smallest quotients (1-|B|)/|D|^d:
+  1.000003611  delta=0.219 |A|=0.9988 |D|=0.9944 intervals=1
+  1.000003653  delta=0.663 |A|=1.0000 |D|=0.9999 intervals=1
+  1.000008774  delta=0.207 |A|=0.6454 |D|=0.1201 intervals=3
+  1.000036815  delta=0.893 |A|=0.5190 |D|=0.4796 intervals=1
+  1.000095411  delta=0.948 |A|=0.9920 |D|=0.9915 intervals=1
+equality case u=0.20 d=0.5: |D|=0.199999999, quotient 1.000000002
+equality case u=0.50 d=0.3: |D|=0.499999999, quotient 1.000000001
+equality case u=0.05 d=0.7: |D|=0.049999999, quotient 1.000000014
+== adv6.py
+adversarial search, 60 starts, 260 steps each; smallest quotients (recomputed on a fine grid):
+  1.000000000 delta=0.243 |A|=0.9700 |D|=0.8820
+  1.000000000 delta=0.284 |A|=0.9699 |D|=0.8980
+  1.000000000 delta=0.418 |A|=0.9697 |D|=0.9290
+  1.000000000 delta=0.239 |A|=0.7346 |D|=0.2755
+  1.000000000 delta=0.162 |A|=0.9700 |D|=0.8289
+  1.000000000 delta=0.135 |A|=0.9495 |D|=0.6807
+grid 1/25: smallest quotient over 60 random sets 0.8526, below 1 in 21 cases
+grid 1/50: smallest quotient over 60 random sets 0.9468, below 1 in 13 cases
+grid 1/100: smallest quotient over 60 random sets 0.9708, below 1 in 2 cases
+grid 1/200: smallest quotient over 60 random sets 0.9978, below 1 in 2 cases
+grid 1/800: smallest quotient over 60 random sets 1.0019, below 1 in 0 cases
+grid 1/3200: smallest quotient over 60 random sets 1.0022, below 1 in 0 cases

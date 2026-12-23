@@ -1,0 +1,12 @@
+Curated by Paata Ivanisvili
+Target beurling-malliavin-real-variable (N151). Main proof complete and re-read as a hostile referee.
+Time: 23:05 PT, 21 December 2026
+md5 of constructor_A.md: 4c347a17a64c7c11d5eeb56123bdc0cb
+
+Claims (exact statements in constructor_A.md, Section 1; statements only in blind_statements_A.md):
+A. Energy theorem of Beurling and Malliavin (all 1 <= p < infinity, and full admissibility of every omega_eps), with a complete real-variable proof: no analytic or harmonic
+   functions, no potential theory, no Dirichlet integral, no extremal problem, no weak compactness. This answers N151 (P038-Q2): yes.
+B. Explicit one-sided majorant: finite L(Omega) and E(Omega/x) give Omega_1 >= local averages of Omega, Omega_1 in L^1(P), (h Omega_1)' >= -C eta, for every eta > 0.
+C. One-sided admissibility test: (hu)' >= -eta alone gives f with spectrum in [0,sigma], sigma > eta/pi, |f| <= C_eps exp(-P_eps*u), and int |f|^p exp(p theta u) < infinity for p theta < 1.
+D. Corollary: Theorem BM1 (Lipschitz Omega), by a short real-variable proof.
+B'. Second, non-constructive proof of the majorant step by duality (one Cauchy-Schwarz inequality).

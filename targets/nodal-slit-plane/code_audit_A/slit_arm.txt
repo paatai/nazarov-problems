@@ -1,0 +1,5 @@
+samples 6000, mean of F^2 = 1.000, 408 s
+R                  5       10       20       40       80    slope of log P in log R between 10 and 80
+plane          0.964    0.918    0.855    0.788    0.722    0.115
+slit plane     0.963    0.911    0.836    0.746    0.654    0.159
+half-plane     0.841    0.727    0.584    0.453    0.352    0.349

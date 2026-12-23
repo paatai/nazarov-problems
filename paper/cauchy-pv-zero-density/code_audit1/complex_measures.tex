@@ -1,0 +1,61 @@
+% To be inserted before \section{Remarks and open questions}\label{s:remarks}. See insert_complex.diff for the
+% accompanying changes (abstract, introduction, old subsection "Complex measures" of the last section, one reference).
+\section{Complex measures}\label{s:complexm}
+
+We now remove the positivity assumption from Theorem~\ref{thm:zero}.
+
+\begin{theorem}\label{thm:zeroC}
+Let $\nu$ be a finite complex Borel measure on $\C$, let $\Omega\subset\C$ be open, and let $h$ be holomorphic in $\Omega$. Then the set of all points $z\in\Omega$ such that $|\nu|$ has zero linear density at $z$, $C(\nu)(z)$ exists and $C(\nu)(z)=h(z)$ has $|\nu|$-measure zero.
+\end{theorem}
+
+In particular, $\nu=0$ if $|\nu|$ has zero linear density and $C(\nu)$ exists $|\nu|$-almost everywhere, and $C(\nu)$ takes only countably many values $|\nu|$-almost everywhere. The main step is a localized form of the theorem of Rad\'o \cite{Ra}, which says that a continuous function is holomorphic if it is holomorphic off its zero set.
+
+\begin{theorem}\label{thm:rado}
+Let $f$ be a continuous complex function on an open set $\Omega\subset\C$ such that $\dbar f=\pi\nu$ with a complex measure $\nu$ of locally finite variation in $\Omega$. Then $|\nu|(\{f=0\})=0$.
+\end{theorem}
+
+If $\nu$ is carried by $\{f=0\}$, then $f$ is holomorphic off this closed set, and $\nu=0$ by Rad\'o's theorem. For real $\nu$ this also follows from the theorem of Kr\'al \cite{Kr} that a real $C^1$ function is harmonic if it is harmonic off its critical set, applied to local potentials $U$ with $2\partial U=f$; see \cite{GS} for subharmonic functions. In Theorem~\ref{thm:rado} only a part of $\nu$ is assumed to live on $\{f=0\}$. It is not enough to assume that the real part of $\dbar f$ is a measure \cite[Example~1.1]{APR}. We deduce the theorem from Theorem~\ref{thm:zero}, for positive measures and general $h$, by a duality argument. Duality is a standard tool in the theory of analytic capacity; see the survey \cite{Kh}.
+
+\begin{lemma}\label{lem:dual}
+Let $E\subset\C$ be compact, let $V\supset E$ be open and bounded, and let $\beta\ge0$ be a bounded Borel function on $V$. Suppose that $\mu(E)=0$ for every positive Radon measure $\mu$ on an open set $D$ with $E\subset D\subset V$ for which there is a measurable function $G$ on $D$ with $|G|\le\beta$ and $\dbar G=\pi\mu$. Let $\nu$ be a finite complex measure on $V$, and let $f$ be a measurable function with $\dbar f=\pi\nu$ in $V$, $|f|\le\beta$ $A$-almost everywhere in $V$ and $f=0$ $A$-almost everywhere on $E$. Then $|\nu|(E)=0$.
+\end{lemma}
+
+\begin{proof}
+For an open set $D$ with $E\subset D\subset V$ let $\mathcal P(D)$ be the nonempty convex set of all complex functions $\psi\in C_c^\infty(D)$ with $\re\psi\ge0$ in $D$ and $\re\psi\ge1$ on $E$. We claim that
+\begin{equation}\label{eq:inf}
+\inf_{\psi\in\mathcal P(D)}\int_D\beta\,|\dbar\psi|\,dA=0 .
+\end{equation}
+Suppose that the infimum is $\alpha>0$. Then the convex set $\{\beta\,\dbar\psi:\psi\in\mathcal P(D)\}$ does not meet the open ball of radius $\alpha$ about $0$ in $L^1(D)$. By the Hahn--Banach theorem for the real Banach space $L^1(D)$ there is $g\in L^\infty(D)$ with $\|g\|_\infty=1$ and $-\re\int_Dg\beta\,\dbar\psi\,dA\ge\alpha$ for all $\psi\in\mathcal P(D)$. So the distribution $T=\dbar(g\beta)$ satisfies $\re T(\psi)\ge\alpha$ for $\psi\in\mathcal P(D)$. If $\psi_0\in C_c^\infty(D)$ and $\re\psi_0\ge0$, then $\psi+t\psi_0\in\mathcal P(D)$ for $\psi\in\mathcal P(D)$ and $t>0$, and therefore $\re T(\psi_0)\ge0$. For $\psi_0=\pm i\eta$ with real $\eta$ this shows that $T(\eta)$ is real, and for $\psi_0=\eta\ge0$ it shows that $T(\eta)\ge0$. So $T=\pi\mu$ with a positive Radon measure $\mu$ on $D$, and $\mu(E)=0$ by the hypothesis with $G=g\beta$. But $\pi\int\eta\,d\mu\ge\alpha$ for all $\eta\in C_c^\infty(D)$ with $0\le\eta\le1$ and $\eta=1$ on $E$, and hence $\pi\mu(E)\ge\alpha$. This contradiction proves \eqref{eq:inf}.
+
+For large $j$ the set $D_j=\{\dist(\cdot,E)<1/j\}$ is contained in $V$. By \eqref{eq:inf} there is $\psi_j\in\mathcal P(D_j)$ with $\int_{D_j}\beta\,|\dbar\psi_j|\,dA\le j^{-2}$. The function $\theta_j(w)=jw/(1+jw)$ is holomorphic for $\re w>-1/j$, and $\theta_j(0)=0$. For $\re w\ge0$ we have $|\theta_j(w)|\le1$, $|\theta_j'(w)|=j\,|1+jw|^{-2}\le j$ and $|1-\theta_j(w)|=|1+jw|^{-1}\le(1+j\re w)^{-1}$. So $\chi_j=\theta_j\circ\psi_j$ is in $C_c^\infty(D_j)$, $|\chi_j|\le1$, $\chi_j\to\one_E$ pointwise, and $\int\beta\,|\dbar\chi_j|\,dA\le1/j$ because $\dbar\chi_j=\theta_j'(\psi_j)\,\dbar\psi_j$. We test $\dbar f=\pi\nu$ with $\varphi\chi_j$, where $\varphi\in C_c^\infty(\C)$:
+\[
+\pi\int\varphi\chi_j\,d\nu=-\int f\varphi\,\dbar\chi_j\,dA-\int f\chi_j\,\dbar\varphi\,dA .
+\]
+As $j\to\infty$, the left side tends to $\pi\int_E\varphi\,d\nu$, the first integral on the right is at most $\sup|\varphi|/j$ in absolute value, and the second one tends to $\int_Ef\,\dbar\varphi\,dA=0$. So $\nu|_E=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rado}]
+It suffices to show that $|\nu|(E)=0$ for every compact set $E\subset\{f=0\}$. Let $V\supset E$ be open and bounded with closure in $\Omega$. We apply Lemma~\ref{lem:dual} with $\beta=|f|$. Let $D$, $G$ and $\mu$ be as in the lemma, let $D'\supset E$ be open with compact closure in $D$, and regard $\mu'=\mu|_{D'}$ as a finite measure on $\C$. By \eqref{eq:dbar}, $\cC\mu'-G$ is annihilated by $\dbar$ in $D'$. So $\cC\mu'=G+H$ $A$-almost everywhere in $D'$ with a holomorphic function $H$ in $D'$. Let $e\in E$ and $m(r)=\max_{B(e,r)}|f|$; then $m(r)\to0$ as $r\to0$. As $\int_0^{2\pi}H(e+\eps e^{i\theta})e^{i\theta}\,d\theta=0$, \eqref{eq:gauss} gives $\mu'(B(e,\eps))\le\eps\,m(\eps)$ for almost every small $\eps$, and hence $\mu'(B(e,r))\le2r\,m(2r)$ for every small $r$. By \eqref{eq:disc} and the mean value property of $H$, $|C_r\mu'(e)-H(e)|\le m(r)+\mu'(B(e,r))/r\to0$. So $\mu'$ has zero linear density at every $e\in E$, and $C(\mu')(e)=H(e)$. By Theorem~\ref{thm:zero}, with $D'$ and $H$ in place of $\Omega$ and $h$, $\mu(E)=\mu'(E)=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:zeroC}]
+Suppose that the set in question has positive $|\nu|$-measure. As in Section~\ref{s:zero} we may assume that $h$ is holomorphic in a neighbourhood of $B(0,4)$ and that there is a compact subset $K\subset B(0,1)$ of this set with $|\nu|(K)>0$ and $\sup_{e\in K}\sup_{0<t\le r}(|C_t\nu(e)-h(e)|+\Theta(e,t))\to0$ as $r\to0$. Then \eqref{eq:SK} holds. We use the notation of Section~\ref{s:smear} with $\delta=0$, so that $\Phi=\frac12d$, and put
+\begin{equation}\label{eq:nu0}
+\nu_0=\nu|_K+\rho_0\,dA,\qquad\rho_0(z)=\int_{\C\setminus K}\psi_{\Phi(w)}(z-w)\,d\nu(w).
+\end{equation}
+By Fubini's theorem $\int|\rho_0|\,dA\le|\nu|(\C)$, so $\nu_0$ is a finite complex measure. If $z\in K$ and $w\notin K$, then $|z-w|\ge d(w)>\Phi(w)$. So $\rho_0=0$ on $K$, and $\nu_0|_K=\nu|_K$.
+
+Let $f(z)=\int k_{\Phi(w)}(z-w)\,d\nu(w)$ for $z\notin K$. As $\int\psi_s(\zeta-w)|z-\zeta|^{-1}dA(\zeta)\le c/\max(s,|z-w|)$, the first part of \eqref{eq:kbound} and Fubini's theorem give $\cC\nu_0=f$ on $\C\setminus K$. For fixed $w$ the function $z\mapsto k_{\Phi(w)}(z-w)$ is continuous on $\C\setminus K$; by the second part of \eqref{eq:kbound} and dominated convergence, so is $f$. By \eqref{eq:smallrho} with $\rho=d(z)$ and by the choice of $K$, $f(z)-h(e)\to0$ as $d(z)\to0$, uniformly for all $e\in K$ with $|z-e|=d(z)$. So $f$ becomes a continuous function on $\C$ if we put $f=h$ on $K$. By \eqref{eq:L1}, $\int|e-w|^{-1}d|\nu|(w)<\infty$ for $A$-almost every $e\in K$. For such $e$ we have $k_{\Phi(w)}(e-w)=1/(e-w)$ if $w\notin K$, by \eqref{eq:ks}, and Fubini's theorem gives $\cC\nu_0(e)=\int(e-w)^{-1}d\nu(w)=C(\nu)(e)=h(e)=f(e)$. So $\cC\nu_0=f$ $A$-almost everywhere, and $\dbar f=\pi\nu_0$. Theorem~\ref{thm:rado}, applied to $f-h$ in $\{|z|<4\}$, gives $|\nu|(K)=|\nu_0|(K)=0$, a contradiction.
+\end{proof}
+
+\begin{theorem}\label{thm:structC}
+Let $\nu$ be a finite complex Borel measure on $\C$ such that $C(\nu)$ exists $|\nu|$-almost everywhere and takes only countably many values $|\nu|$-almost everywhere. If $\limsup_{r\to0}|\nu|(B(z,r))/r<\infty$ for $|\nu|$-almost every $z$, then there are rectifiable curves $\Gamma_i$ and functions $0\le g_i\in L^1(\cH|_{\Gamma_i})$ such that $|\nu|=\sum_ig_i\,\cH|_{\Gamma_i}$.
+\end{theorem}
+
+For positive measures without atoms the condition on the upper density is automatically satisfied, by Theorem~\ref{thm:struct}. We do not know whether the same is true for complex measures without atoms.
+
+\begin{proof}
+Let $N$ be the Borel set of all $z$ such that $C(\nu)(z)$ exists and $0<\limsup_{r\to0}|\nu|(B(z,r))/r<\infty$. By Theorem~\ref{thm:zeroC}, $|\nu|(\C\setminus N)=0$. By \cite[Theorem~6.9]{Ma2}, $N$ is a countable union of Borel sets of finite measure $\cH$, and a Borel subset of $N$ is $|\nu|$-null if and only if it is $\cH$-null. Let $R$ be a countable union of rectifiable curves for which $|\nu|(R)$ is as large as possible, and let $N_u=N\setminus R$. Then $|\nu|(N_u\cap\Gamma)=0$, and hence $\cH(N_u\cap\Gamma)=0$, for every rectifiable curve $\Gamma$. By the Radon--Nikodym theorem it suffices to show that $|\nu|(N_u)=0$. Otherwise there is a compact set $K\subset N_u$ with $|\nu|(K)>0$ and $\cH(K)<\infty$ on which $C_*\nu$ and $\sup_{t>0}\Theta(\cdot,t)$ are bounded. So the number $S$ in \eqref{eq:SK} is finite, and $A(K)=0$. Let $\nu_0$ be as in \eqref{eq:nu0} and $f=\cC\nu_0$. As in the preceding proof, $\nu_0|_K=\nu|_K$ and $f(z)=\int k_{\Phi(w)}(z-w)\,d\nu(w)$ for $z\notin K$, so $|f|\le M:=(1+2c_2)S$ off $K$ by \eqref{eq:smear}. We apply Lemma~\ref{lem:dual} to $\nu_0$ and $f$ with $E=K$ and $\beta=M$. It gives $|\nu|(K)=|\nu_0|(K)=0$, a contradiction.
+
+It remains to verify the hypothesis of the lemma. Let $D$, $G$ and $\mu$ be as there, with $|G|\le M$, and let $D'$, $\mu'$ and $H$ be as in the proof of Theorem~\ref{thm:rado}. Then $\cC\mu'=G+H$ is bounded near $K$. So \eqref{eq:gauss} and \eqref{eq:disc} show that $\mu'(B(e,r))/r$ and $|C_r\mu'(e)|$ are bounded for $e\in K$ and small $r$. Hence $C_*\mu'<\infty$ on $K$, and by Theorem~\ref{thm:tolsa} the measure $\mu'|_K$ is the sum of the restrictions to $K$ of $\mu_d$, $\mu_r$ and the measures $\sigma_i$. The first one is zero because $\mu'$ has no atoms in $K$, the second one because $\cH(K\cap\Gamma)=0$ for every rectifiable curve $\Gamma$, and the others by \cite[Theorem~6.9]{Ma2}, because $\cH(K)<\infty$ and $\sigma_i$ has zero linear density $\sigma_i$-almost everywhere. So $\mu(K)=0$.
+\end{proof}

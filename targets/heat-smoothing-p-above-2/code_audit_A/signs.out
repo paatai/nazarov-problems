@@ -1,0 +1,10 @@
+n=3, d=2: solutions 703, with a non-constant modulus 691 (different: 224); min ratio to the bound of Theorem F: p=2.5: 1.083, p=4: 1.667, p=6: 2.600, p=12: 5.546
+   examples (a): [(np.float64(-1.0), np.float64(-0.0), np.float64(-0.0)), (np.float64(-0.9128), np.float64(0.0456), np.float64(-0.0)), (np.float64(-0.8784), np.float64(0.0), np.float64(-0.0647)), (np.float64(-0.8202), np.float64(-0.0), np.float64(0.0988)), (np.float64(-0.7638), np.float64(0.0), np.float64(-0.1339)), (np.float64(-0.6919), np.float64(-0.1821), np.float64(-0.0))]
+n=4, d=2: solutions 3344, with a non-constant modulus 3267 (different: 2159); min ratio to the bound of Theorem F: p=2.5: 1.083, p=4: 1.667, p=6: 2.600, p=12: 5.545
+d = 1, product moduli: min over sign patterns and a of  E|f|^(p-2) f Nf / E|f|^p  (the bound of Theorem F in brackets)
+   n=2, p=3.0: 1.0000 (0.8000)
+   n=2, p=6.0: 1.0000 (0.3846)
+   n=2, p=12.0: 1.0000 (0.1803)
+   n=3, p=3.0: 1.0000 (0.8000)
+   n=3, p=6.0: 1.0000 (0.3846)
+   n=3, p=12.0: 1.0000 (0.1803)

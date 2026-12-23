@@ -32,6 +32,7 @@
 
 \title[Two questions of Nazarov on large spaces]{On two questions of Nazarov about large spaces in the coefficient problem}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Version 1.1, 22 December 2026}
 
 \subjclass[2020]{Primary 42C05, 46B20; Secondary 52A21, 42A16}
 \keywords{Coefficient problem, large spaces, Bessel systems, plank problem, Bang's lemma, duality, cotype}
@@ -40,6 +41,7 @@
 Let $\{\psi_j\}$ be an orthonormal system in $L^2(T,\mu)$, where $\mu$ is a probability measure, and let $X\subset L^2(T,\mu)$ be a Banach space with $\|f\|_2\le\|f\|_X$. Nazarov calls $X$ large if for every sequence of positive numbers $a_j$ with $\sum_ja_j^2=1$ some $F\in X$ satisfies $|(F,\psi_j)|\ge a_j$ for all $j$. In his paper on the Bang solution of the coefficient problem he recalls an old conjecture that characterizes large spaces by a dual condition, and which he and others believe to be false. He also remarks that it is not known whether largeness with respect to all finite subsystems, with a uniform bound for the norm, implies largeness. Both questions remain open, and we do not settle them. We show that the conjecture holds if and only if the finite-subsystem question has a positive answer and the following question about compact convex symmetric sets $K$ in the Euclidean unit ball of $\R^m$ has a positive answer: if, for every positive unit vector $a$, the vector $c\,a$ is dominated coordinatewise by a convex combination of vectors $(|v_1|,\dots,|v_m|)$ with $v\in K$, is every such $a$ dominated by a single one with $v\in C(c)K$, where $C(c)$ does not depend on $m$? In particular, a negative answer to the finite-subsystem question disproves the conjecture, and a negative answer to the finite-dimensional question yields, by gluing finite blocks, a counterexample that is reflexive and has an $L^2$-closed unit ball. The finite-dimensional question has a positive answer for unconditional bodies, for ellipsoids, where the optimal $C(c)$ is of order $c^{-2}$, and, by Nazarov's theorem, for images of $L^p$-balls, $2\le p\le\infty$. The finite-subsystem question has a positive answer when the set of coefficient sequences of the unit ball of $X$ is closed or solid, and whenever, for some enumeration of the system, the sections of its closure by all finite intervals of coordinates are uniformly large; this covers the case of uniformly bounded coordinate projections. We also observe that the conjecture fails for incomplete normed spaces, and that a positive answer to the finite-dimensional question would show that every Banach space of cotype~$2$ has a property asked about by K.~Ball.
 \end{abstract}
 
+\enlargethispage{6pt}
 \maketitle
 
 \section{Introduction}\label{sec:intro}
@@ -57,7 +59,7 @@ His main theorem \cite[Part~2]{Na} says that if \eqref{eq:bessel} holds, $2\le p
 \begin{equation}\label{eq:nazarov}
 \|F\|_p\le\Bigl(\frac{3\pi}2\Bigr)^{1-2/p}\beta^{-2}\le5\beta^{-2}\qquad\text{and}\qquad|(F,\psi_j)|\ge a_j\ \text{ for every $j$}.
 \end{equation}
-The condition $\|\psi_j\|_q\ge\beta$ is necessary, because $|(F,\psi_j)|\le\|F\|_p\|\psi_j\|_q$. In Part~3 he proves that if $T$ is a topological space and the space $C(T)$ of bounded continuous functions, with the supremum norm, is dense in $L^2(T)$, then $C(T)$ is large whenever \eqref{eq:bessel} holds and $\int_T|\psi_j|\,d\mu\ge\beta>0$ for all $j$. For $C(\T)$ and the trigonometric system this is the theorem of de~Leeuw, Kahane and Katznelson \cite{dLKK}. Nazarov's proofs adapt Bang's solution of the plank problem \cite{Bg}. Whether the space $U(\T)$ of functions with uniformly convergent Fourier series is large under the same assumptions was left open in \cite[Part~5]{Na}.
+The condition $\|\psi_j\|_q\ge\beta$ is necessary, because $|(F,\psi_j)|\le\|F\|_p\|\psi_j\|_q$. In Part~3 he proves that if $T$ is a topological space and the space $C(T)$ of bounded continuous functions, with the supremum norm, is dense in $L^2(T)$, then $C(T)$ is large whenever \eqref{eq:bessel} holds and $\int_T|\psi_j|\,d\mu\ge\beta>0$ for all $j$. For $C(\T)$ and the trigonometric system this is the theorem of de~Leeuw, Kahane and Katznelson \cite{dLKK}. Nazarov's proofs adapt Bang's solution of the plank problem \cite{Bg}. Whether the space $U(\T)$ of functions with uniformly convergent Fourier series is large under the same assumptions was left open in \cite[Part~5]{Na}. (Added in version~1.1: it is large \cite[Theorem~1]{CP}.)
 
 \subsection{The two questions}
 After the definition, Nazarov writes (Part~1, lines 70--100; the omission marked [\dots] runs from the middle of line 86 to the end of line 96):
@@ -496,6 +498,8 @@ Proposition~\ref{prop:ball} also follows from Theorem~\ref{thm:reduction}(d), be
 
 Questions~\ref{q:duality}, \ref{q:finite} and~\ref{q:fd} remain open; this paper settles none of them. By Theorem~\ref{thm:reduction}, Nazarov's conjecture is equivalent to the conjunction of the finite-dimensional Question~\ref{q:fd} and the infinite-dimensional Question~\ref{q:finite}, and it would be disproved by a negative answer to either. The known positive cases of Question~\ref{q:fd} (Theorem~\ref{thm:fdclasses}) all come with a bound of the form $L(K)\le C\,d(K)^{-2}$, and by \eqref{eq:philower} no bound of a better order in $d(K)$ can hold. We do not know whether $\varphi^*(c)<\infty$ for some $c<1$. Trivially $\varphi^*(1)=1$: if $d(K)=1$ and $a\in\Sp(m)$, then some $v\in K$ has $\sum_ja_j|v_j|=1$, and the equality case of the Cauchy--Schwarz inequality gives $|v|=a$. For $c<1$ the same argument only gives closeness in $\ell^2$: if $d(K)\ge1-\delta$, some $v\in K$ has $\sum_ja_j|v_j|\ge1-\delta$, hence $\bigl\||v|-a\bigr\|_2^2\le2\delta$, but this gives no lower bound for $|v_j|$ when $a_j\le(2\delta)^{1/2}$, and adding to $v$ elements of $K$ that are large on such coordinates may decrease $|v_j|$ on coordinates where the signs disagree. For Question~\ref{q:finite}, the positive cases of Theorem~\ref{thm:finite} rest on closedness, solidity, or uniform largeness of interval sections of $\cK$, and we do not know whether uniform largeness of the initial sections $\cK\cap\ell^2(\{1,\dots,q\})$ suffices.
 
+\emph{Note added in version~1.1 (December 2026).} The companion paper \cite{CP} contains further positive cases. Questions~\ref{q:duality} and~\ref{q:finite} have positive answers for $X=U(\T)$ and all Bessel systems \cite[Corollary~4]{CP}. For any $X$ they have positive answers for those Bessel systems for which the closed linear span of the functionals $f\mapsto(f,\psi_j)$ in $X^*$ is isomorphic to a subspace of some $L^1(\nu)$, or to a space that is convex of order~$2$ in the sense of \cite[Section~1.4]{CP}, where complex scalars are treated as well \cite[Corollary~6]{CP}. In general all three questions are still open.
+
 \subsection*{Acknowledgments}
 The proofs in this paper were generated using Grok Bot using Grok Build.
 
@@ -509,6 +513,9 @@ K.~Ball, \emph{Convex geometry and functional analysis}, in: W.~B.~Johnson and J
 
 \bibitem[Bg]{Bg}
 T.~Bang, \emph{A solution of the ``plank problem''}, Proc. Amer. Math. Soc. \textbf{2} (1951), 990--993.
+
+\bibitem[CP]{CP}
+Curated by Paata Ivanisvili, \emph{Large spaces and the coefficient problem for uniformly convergent Fourier series}, preprint, 2026.
 
 \bibitem[dLKK]{dLKK}
 K.~de~Leeuw, Y.~Katznelson and J.-P.~Kahane, \emph{Sur les coefficients de Fourier des fonctions continues}, C. R. Acad. Sci. Paris S\'er. A-B \textbf{285} (1977), no.~16, A1001--A1003.

@@ -1,0 +1,15 @@
+T-1=1: c=3.012e-05, c/(T-1)^3=3.012e-05;  variant c=5.785e-05, c/(T-1)^2.5=5.785e-05
+T-1=0.3: c=1.557e-06, c/(T-1)^3=5.767e-05;  variant c=5.989e-06, c/(T-1)^2.5=1.215e-04
+T-1=0.1: c=7.332e-08, c/(T-1)^3=7.332e-05;  variant c=5.557e-07, c/(T-1)^2.5=1.757e-04
+T-1=0.01: c=8.269e-11, c/(T-1)^3=8.269e-05;  variant c=2.399e-09, c/(T-1)^2.5=2.399e-04
+T-1=0.001: c=8.373e-14, c/(T-1)^3=8.373e-05;  variant c=8.309e-12, c/(T-1)^2.5=2.628e-04
+T-1=0.0001: c=8.384e-17, c/(T-1)^3=8.384e-05;  variant c=2.703e-14, c/(T-1)^2.5=2.703e-04
+T-1=1e-05: c=8.385e-20, c/(T-1)^3=8.385e-05;  variant c=8.624e-17, c/(T-1)^2.5=2.727e-04
+T=1 rho=0.05: c increasing in A: True
+T=2 rho=0.3: c increasing in A: True
+T=1.05: smallest eigenvalue found 0.3715 >= cot(pi/(T+1)) = 0.0383
+T=1.20: smallest eigenvalue found 0.6044 >= cot(pi/(T+1)) = 0.1438
+T=1.60: smallest eigenvalue found 0.7316 >= cot(pi/(T+1)) = 0.3792
+(2.4) gaps 1,1,1,3/2: quotient 1.000000
+(2.4) clusters: quotient 0.999941
+(2.4) integers, T=1.2: quotient 1.000000

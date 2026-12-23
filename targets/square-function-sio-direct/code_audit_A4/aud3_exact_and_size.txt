@@ -1,0 +1,9 @@
+(I) largest relative error of  g_l^2 b_l^(kappa) = C b_l^(s)  over 400 random (kappa,d,l,tau), 1 < kappa < d-1 real:
+     9.34e-40
+(II) sup over 12 directions of |D| M^(s+1) m^(s-1) (normalized by c_D)
+    order 5, kappa=5, d=7, s=2; shortest side at the vertex: m/M~0.3: 1.64;  m/M~0.1: 1.22;  m/M~0.03: 1.06;  m/M~0.01: 1.02;  m/M~0.001: 0.999
+    order 5, kappa=5, d=7, s=2; shortest side opposite: m/M~0.3: 1.52;  m/M~0.1: 1.73;  m/M~0.03: 1.89
+    order 5, kappa=5, d=10, s=5; shortest side at the vertex: m/M~0.3: 5.71;  m/M~0.1: 1.5;  m/M~0.03: 0.968;  m/M~0.01: 0.856;  m/M~0.001: 0.81
+    order 5, kappa=5, d=10, s=5; shortest side opposite: m/M~0.3: 9.86;  m/M~0.1: 4.57;  m/M~0.03: 3.65
+    order 13, kappa=13, d=15, s=2; shortest side at the vertex: m/M~0.3: 1.63;  m/M~0.1: 1.18;  m/M~0.03: 1.05;  m/M~0.01: 1.01;  m/M~0.001: 1
+

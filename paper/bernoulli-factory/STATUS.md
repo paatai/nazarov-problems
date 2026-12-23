@@ -1,3 +1,7 @@
+## Version 1.1 (03:09 PT, 22 December 2026): a later manuscript with the same theorem (Z. He); the paper stays FINAL
+
+The paragraph "Novelty" mentions an unrefereed manuscript of Z. He of 10 December 2026, later than the first version of this paper (6 December 2026), which states Conjecture 34 for every integer order; its proof was not checked. One reference added; the acknowledgment is the sentence prescribed for new versions. No theorem, proof or number of a statement changed. **The new sentences were not read by the paper auditors.** Exact text: `REVISIONS.md`, section "Version 1.1". 14 pages. `main.tex` md5 `f345aa5d72266b4d59d91bfe0b150246`, `main.pdf` md5 `112d679c8609f5b6758057dedb4cd047`.
+
 # Paper status: bernoulli-factory (P047-Q1, problem N185)
 
 **Status: FINAL** (passed two independent paper audits; both round-2 confirmations PASS on main.tex md5 9a815943…, main.pdf md5 62d6b9b7…).

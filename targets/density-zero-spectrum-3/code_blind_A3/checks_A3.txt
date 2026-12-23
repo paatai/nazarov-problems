@@ -1,0 +1,31 @@
+== 1. class splitting, constant in (3.2)
+partition of unity: max|sum kappa(x-m) - 1| = 2.2e-16   max_{1<=l<=20}|kappa^(2 pi l)| = 2.6e-17
+R=   1  sum|beta_j| = 1.000   sum|beta_j|(1+2pi|j|/R)^4 = 1.0
+R=   2  sum|beta_j| = 1.167   sum|beta_j|(1+2pi|j|/R)^4 = 2649.0
+R=   3  sum|beta_j| = 1.202   sum|beta_j|(1+2pi|j|/R)^4 = 3146.6
+R=  10  sum|beta_j| = 1.228   sum|beta_j|(1+2pi|j|/R)^4 = 3438.4
+R=  50  sum|beta_j| = 1.230   sum|beta_j|(1+2pi|j|/R)^4 = 3468.8
+R= 300  sum|beta_j| = 1.230   sum|beta_j|(1+2pi|j|/R)^4 = 3469.9
+== 2. bounded chirps exp(i N t^2/6) on |t| < 3 (frequencies up to N, modulus <= 1)
+N=   32 |p|=1.00  max_c|P_c p|/|p|: R=2: 0.50 (sum error 9e-16); R=5: 0.32 (sum error 9e-16); R=20: 0.19 (sum error 9e-16);  unit pieces: sum of sups = 4.0, over sqrt N = 0.70
+N=  128 |p|=1.00  max_c|P_c p|/|p|: R=2: 0.50 (sum error 1e-15); R=5: 0.33 (sum error 1e-15); R=20: 0.25 (sum error 1e-15);  unit pieces: sum of sups = 7.8, over sqrt N = 0.69
+N=  512 |p|=1.00  max_c|P_c p|/|p|: R=2: 0.50 (sum error 1e-15); R=5: 0.43 (sum error 2e-15); R=20: 0.20 (sum error 1e-15);  unit pieces: sum of sups = 15.6, over sqrt N = 0.69
+N= 1024 |p|=1.00  max_c|P_c p|/|p|: R=2: 0.50 (sum error 2e-15); R=5: 0.36 (sum error 2e-15); R=20: 0.15 (sum error 1e-15);  unit pieces: sum of sups = 22.1, over sqrt N = 0.69
+== 3. Lemma S: r = (tail of chi) + (V off its peak); measure of {b != 0} counted exactly
+eta=0.5 T=50 M=8 L=5027: |V|=1.5e+04 <= 8.9e+04; V off the peak 3.6e-07 <= 1.4e+00; measure 0.162 <= 0.5; sup|r| <= 1.5e-02 + 2.2e-08
+eta=0.5 T=100 M=10 L=10054: |V|=3.3e+04 <= 2.0e+05; V off the peak 1.8e-09 <= 1.9e-01; measure 0.160 <= 0.5; sup|r| <= 1.2e-04 + 1.1e-10
+eta=0.5 T=200 M=14 L=20107: |V|=7.7e+04 <= 4.7e+05; V off the peak 2.1e-14 <= 1.8e-03; measure 0.160 <= 0.5; sup|r| <= 1.6e-07 + 1.3e-15
+eta=0.5 T=400 M=18 L=40213: |V|=1.8e+05 <= 1.1e+06; V off the peak 2.4e-19 <= 1.6e-05; measure 0.159 <= 0.5; sup|r| <= 3.1e-11 + 1.4e-20
+eta=0.1 T=400 M=18 L=201062: |V|=8.8e+05 <= 5.4e+06; V off the peak 1.2e-18 <= 7.8e-05; measure 0.032 <= 0.1; sup|r| <= 1.5e-10 + 7.2e-20
+== 4. one stage of Theorem A' (R = 3 classes, |j| <= J)
+|f| = 1.63, |f-p| = 0.047, |new remainder| = 7.201, identity error = 2.3e-12
+measure of the exceptional set 0.47 <= sum of eta = 1.50; |sum B| = 4500; |f - sum B| off the set minus |f| = 0.0e+00
+== 5. Lemma Q: coefficients of G = V theta, H = V(1 - theta); c0 = 0.5
+sup |beta^(x)| exp(2 c0 sqrt x) for x in [1,900] above rounding: 8.80
+M= 2 eta= 1.0 L=   1810 sup|G_n|=1.00  C_G=2.14e-01  sup H=2.9e+00 bound 1.0e+03  C_H=2.83e-06
+M= 2 eta= 0.1 L=  18096 sup|G_n|=1.00  C_G=2.14e-01  sup H=2.9e+01 bound 1.0e+04  C_H=2.83e-07
+M= 4 eta= 1.0 L=   7239 sup|G_n|=1.00  C_G=1.02e-01  sup H=3.1e-02 bound 3.6e+02  C_H=3.45e-09
+M= 4 eta= 0.1 L=  72383 sup|G_n|=1.00  C_G=1.02e-01  sup H=3.1e-01 bound 3.6e+03  C_H=3.45e-10
+M= 8 eta= 1.0 L=  28953 sup|G_n|=1.00  C_G=3.52e-02  sup H=7.8e-07 bound 7.9e+00  C_H=3.18e-14
+M= 8 eta= 0.1 L= 289530 sup|G_n|=1.00  C_G=3.52e-02  sup H=7.8e-06 bound 7.9e+01  C_H=3.18e-15
+M=10 eta= 1.0 L=  45239 sup|G_n|=1.00  C_G=2.28e-02  sup H=2.9e-09 bound 8.6e-01  C_H=1.26e-16

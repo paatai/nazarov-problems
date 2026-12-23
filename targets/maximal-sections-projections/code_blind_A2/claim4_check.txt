@@ -1,0 +1,7 @@
+p=0.5: 2.413e-24 | 2.878e-24
+p=1.0: 4.815e-24 | 6.654e-24
+p=2.0: 9.85e-24 | 1.69e-23
+p=3.7: 1.801e-23 | 4.256e-23
+alpha=0.5: (g-m)^2 - A^{-1}V - Gamma = 1.722e-41
+alpha=1.5: (g-m)^2 - A^{-1}V - Gamma = 6.987e-25
+d=3: forward solution up to S=0.992, m increasing: True, min of phi on the way: 0.8028

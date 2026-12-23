@@ -1,0 +1,20 @@
+--- a/main.tex
++++ b/main.tex
+@@ -87,7 +87,7 @@
+ 
+ \emph{Triangular pieces.} Beeson proved that no triangle can be cut into $7$ or $11$ congruent triangles \cite{Bee1}, and that an equilateral triangle cannot be cut into a prime number $n>3$ of congruent triangles \cite{Bee2}; see also \cite[Theorem~3]{BR}. This is Theorem~\ref{t:main} for triangular pieces and $n=p$. We have not found the case $n=2p$ for triangular pieces in the literature, but it follows from Laczkovich's list of the possible triangles (Theorem~\ref{t:lac} below) and \cite[Corollary~1]{Bee2}, which is based on a theorem of J.~P.~Harries: if the angles are not rational multiples of $180\dg$, then $n=m^2ab$ with coprime integers $a,b\ge2$ such that $a,b,c$ with $c^2=a^2\mp ab+b^2$ are proportional to the sides of the pieces; for $n=2p$ this gives $c^2=p^2\mp2p+4$, which is not a square. So for triangular pieces Theorem~\ref{t:main} is known in substance. We include a proof because it is short. Its main identity is the ``coloring equation'' of \cite{Bee2}, and it is used in a similar way.
+ 
+-\emph{Pieces with more than four sides.} If $k\ge6$, then a triangle is not a union of convex $k$-gons with disjoint interiors, congruent or not; see Bernheim and Motzkin \cite[Theorem~5]{BM}, who attribute this result to the dissertation of P.~Mahlo (Halle, 1908). It is a union of nine, but not of fewer, convex pentagons with disjoint interiors \cite{QA6}. In 2025 P.~Majer asked whether a triangle can be dissected into congruent $m$-gons with $m>4$. According to the reply in \cite{MO3}, no such dissection with convex pieces was known, and it was not known to be impossible. Theorem~\ref{t:sides}(a) settles this for convex pieces of an equilateral triangle.
++\emph{Pieces with more than four sides.} If $k\ge6$, then a triangle is not a union of convex $k$-gons with disjoint interiors, congruent or not; see Bernheim and Motzkin \cite[Theorem~5]{BM}, who attribute this result to the dissertation of P.~Mahlo (Halle, 1908). It is a union of nine, but not of fewer, convex pentagons with disjoint interiors \cite{QA6}. In 2025 P.~Majer asked whether a triangle can be dissected into congruent $m$-gons with $m>4$. According to the reply in \cite{MO3}, no such dissection with convex pieces was known, and it was not known to be impossible. Theorem~\ref{t:sides}(a) settles this for convex pieces of an equilateral triangle. For rectangles in place of triangles, Rao, Ren and Wang \cite[Theorem~1.1]{RRW} proved that congruent convex $k$-gons with $k\ge6$ are impossible, and they announced the same for $k=5$, with the help of a computer.
+ 
+ \emph{Five pieces.} For $n=5$ and convex pieces the question was asked in 2020 \cite{QA5}. The author of the question noted that the pieces are polygons, and proved in an answer that they are not pentagons. Z.~He \cite{He} (unrefereed preprint) excluded five congruent quadrilaterals by an enumeration.
+ 
+@@ -988,7 +988,7 @@
+ 
+ \bibitem{He} Z.~He, \emph{No equilateral triangle splits into five congruent convex pieces}, unrefereed preprint, version~1.0, 10~December 2026, DOI 10.5281/zenodo.25035492; now paper WRS-P006018 at \url{https://worldresearchstate.com/research/papers/WRS-P006018/v/1/}.
+ 
+-\bibitem{CPI} Curated by Paata Ivanisvili, \emph{Congruent dissections of the equilateral triangle: certified impossibility for grid-aligned pieces}, preprint, 2026.
++\bibitem{CPI} Curated by Paata Ivanisvili, \emph{Congruent dissections of the equilateral triangle: certified impossibility for grid-aligned pieces}, companion paper, 2026 (\path{paper/triangle-dissection/main.pdf} in the same repository).
+ 
+ \bibitem{Lac1} M.~Laczkovich, \emph{Tilings of triangles}, Discrete Math.\ \textbf{140} (1995), 79--94.
+ 

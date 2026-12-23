@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+Output of one_slot_check.py
+eps  1/eps | w: v=1, random v, v=-sgn | dual weight: v=1, random v, v=-sgn
+0.4 2.5 [1.45, 6.76, 14.76] [1.99, 5.7, 12.04]
+0.2 5.0 [1.44, 8.65, 28.14] [2.5, 7.83, 21.35]
+0.1 10.0 [1.46, 14.98, 54.8] [3.29, 13.04, 40.13]

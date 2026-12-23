@@ -1,0 +1,6 @@
+eta=0.5 n=50 predicted slope/density = -0.702(0.013)
+eta=0.5 n=200 predicted slope/density = -0.879(0.013)
+eta=1.0 n=50 predicted slope/density = -0.572(0.022)
+eta=1.0 n=200 predicted slope/density = -0.730(0.016)
+eta=2.0 n=50 predicted slope/density = -0.543(0.030)
+eta=2.0 n=200 predicted slope/density = -0.688(0.025)

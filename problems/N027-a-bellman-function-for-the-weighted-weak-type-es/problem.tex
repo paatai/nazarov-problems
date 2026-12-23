@@ -16,6 +16,7 @@
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
+\newtheorem*{theorem*}{Theorem}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -34,11 +35,12 @@
 \noindent\textbf{Area:} Weighted inequalities, Bellman functions and dyadic analysis.\\
 \textbf{Source:} (two sources, the same problem)\\
 (a) F.~Nazarov, A.~Reznikov, V.~Vasyunin and A.~Volberg, \emph{A Bellman function counterexample to the $A_1$ conjecture: the blow-up of the weak norm estimates of weighted singular operators}, preprint (2015), arXiv:1506.04710 [math.AP]. Location: \S4 ``Bellman function and the estimate of weighted weak norm from above in $A_1$ case'', end of the section, p.~17 (arXiv PDF).\\
-(b) F.~Nazarov, A.~Reznikov, V.~Vasyunin and A.~Volberg, \emph{On weak weighted estimates of martingale transform}, Anal.\ PDE \textbf{11} (2018), no.~8, 2089--2109; DOI 10.2140/apde.2018.11.2089; arXiv:1612.03958. Location: \S3.2 ``The goal and the idea of the proof'', p.~16; also \S1.3 ``Plan of the paper'', p.~4 (arXiv PDF).\\
-\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+(b) F.~Nazarov, A.~Reznikov, V.~Vasyunin and A.~Volberg, \emph{On weak weighted estimates of the martingale transform and a dyadic shift}, Anal.\ PDE \textbf{11} (2018), no.~8, 2089--2109; DOI 10.2140/apde.2018.11.2089; arXiv:1612.03958. Location: \S3.2 ``The goal and the idea of the proof'', p.~16; also \S1.3 ``Plan of the paper'', p.~4 (arXiv PDF).\\
+\textbf{Literature status:} STILL OPEN in the literature (see Section~\ref{sec:prev}); question (a), and for question (b) the leading term of $C(Q)$, are settled in \emph{Our progress} below.\\
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: an explicit supersolution of the sharp size $Q\log Q$, for all
+multipliers $|\varepsilon_J|\le1$ (question (a) below, and the weak form of the Problem); and the leading term of the constant in question (b), $C(Q)=\bigl(\frac4{8-e}+o(1)\bigr)Q\log Q$ as $Q\to\infty$. The exact function $\mathbf B_Q$ and
+the exact value of $C(Q)$ remain open.
 
-\fussy
 \section{Statement}
 \subsection*{Verbatim statement}
 \begin{quote}
@@ -59,7 +61,14 @@ Dyadic martingale transforms $T_\varepsilon\varphi=\sum_J\varepsilon_J(\varphi,h
 \[
 \frac1{|I|}\sup_\varepsilon w\Big\{t\in I:\sum_{J\in\mathcal D(I)}\varepsilon_J(\varphi,h_J)h_J(t)\ge\lambda\Big\}\le C(Q)\frac{\langle|\varphi|w\rangle_I}{\lambda}.
 \]
-\emph{(a) Supersolution (source (a)).} With $V=(F,f,\lambda,w,m)$, $F=\langle|\varphi|w\rangle_I$, $f=\langle\varphi\rangle_I$, $\lambda$ the level, $w=\langle w\rangle_I$, $m=\inf_Iw$, find $B(V)\ge0$ that dominates the one-step quantity $N_0$, satisfies $B(V)\ge\frac12(B(V_+)+B(V_-))$ whenever $V=\frac12(V_++V_-)$ and $|y_{1+}-y_{1-}|=|y_{2+}-y_{2-}|$ for $y_1=\lambda+f$, $y_2=\lambda-f$ (``bi-concavity''), and has the sharp size $B\lesssim Q\log Q\cdot F/\lambda$. By the induction scheme of \cite{NRVV15}, \S4, this would give a Bellman-function proof of $C(Q)\lesssim Q\log Q$.
+\emph{(a) Supersolution (source (a)).} With $V=(F,f,\lambda,w,m)$, $F=\langle|\varphi|w\rangle_I$, $f=\langle\varphi\rangle_I$, $\lambda$ the level, $w=\langle w\rangle_I$, $m=\inf_Iw$, find $B(V)\ge0$ on the domain $F\ge|f|m$, $0<m\le w\le Qm$ with three properties. It dominates the one-step quantity $N_0(V)$, the supremum of $\frac1{|I|}w\{\varepsilon_I(\varphi,h_I)h_I>\lambda\}$ over weights that are
+constant on the halves of $I$ and the data $V$. It satisfies
+\begin{equation}\label{step}
+B(V)\ge\tfrac12\bigl(B(V_+)+B(V_-)\bigr)
+\end{equation}
+whenever $F,f,\lambda,w$ are the means of the corresponding coordinates of $V_\pm$, $m=\min(m_+,m_-)$ and $|\lambda_+-\lambda_-|\le|f_+-f_-|$. It has the sharp size $B\lesssim Q\log Q\cdot F/\lambda$. (For multipliers $\pm1$ the
+condition is $|\lambda_+-\lambda_-|=|f_+-f_-|$: one of $y_1=\lambda+f$, $y_2=\lambda-f$ does not move, ``bi-concavity''. In \cite{NRVV15}, (4.1), the condition is printed as $|y_{1+}-y_{1-}|=|y_{2+}-y_{2-}|$ and $V=\frac12(V_++V_-)$ in
+all coordinates; this is a misprint, see Theorem~3.1 there and Theorem~2.7 of the published version of \cite{NRVV18}.) By the induction scheme of \cite{NRVV15}, \S4, such a function gives a Bellman-function proof of $C(Q)\lesssim Q\log Q$. The point is an explicit $B$: the supremum that $B$ has to dominate is itself of size $Q\log Q\cdot F/\lambda$, by \cite{LOP}. A proof of the sharp order that uses other explicit Bellman functions was given by Os\k{e}kowski \cite{Os17}; see Section~\ref{sec:prev}.
 
 \emph{(b) Exact function (source (b)).} On $\Omega=\{x\in\R^5: x_3\ge|x_1|x_5,\ 0<x_5\le x_4\le Qx_5\}$ let
 \[
@@ -71,21 +80,139 @@ Find $\mathbf B_Q$ explicitly (e.g.\ by solving the associated homogeneous Monge
 \end{problem*}
 
 \section{Previous results}\label{sec:prev}
+Numbers of statements of \cite{NRVV18} are those of the arXiv version unless the published version is mentioned.
 \begin{itemize}
-\item \emph{Size of $C(Q)$, by non-Bellman methods.} $C(Q)\le cQ\log Q$ (Lerner, Ombrosi and P\'erez \cite{LOP}; \cite{NRVV18}, Theorem~1.2). Lower bounds: $C(Q)\ge\frac1{515}Q(\log Q)^{1/3}$ (\cite{NRVV18}, Theorem~1.1), and $C(Q)\gtrsim Q\log Q$ with constant $1/432$ for $\pm1$ transforms (Os\k{e}kowski \cite{Os21}). So $C(Q)\asymp Q\log Q$; what is open is the Bellman function.
+\item \emph{Size of $C(Q)$.} $C(Q)\le cQ\log Q$ (Lerner, Ombrosi and P\'erez \cite{LOP}, by extrapolation and maximal functions; quoted as \cite{NRVV18}, Theorem~1.2). Lower bounds: $C(Q)\ge\frac1{515}Q(\log Q)^{1/3}$ (\cite{NRVV18}, Theorem~1.1), $C(Q)\gtrsim Q\log Q$ (\cite{IV17}, preprint; one of its authors is the curator of this collection), and, for $\pm1$
+transforms and with the constant $1/432$, Os\k{e}kowski \cite{Os21}. So $C(Q)\asymp Q\log Q$; the question is about the Bellman function.
+\item \emph{The upper bound by explicit Bellman functions.} Os\k{e}kowski \cite[Theorem~5.3]{Os17} treats martingale transforms by predictable multipliers with values in $[-1,1]$ on regular trees, in particular the operators $T_\varepsilon$ above, and $A_1$ weights of the tree. He proves $\|T_\varepsilon\varphi\|_{L^p(w)}\le C\frac{p^2}{p-1}[w]_{A_1}\|\varphi\|_{L^p(w)}$ for $1<p<\infty$ and $\|T_\varepsilon\varphi\|_{L^{1,\infty}(w)}\le C[w]_{A_1}(1+\log[w]_{A_1})\|\varphi\|_{L^1(w)}$. The $L^p$ bound (in the form of an inequality of Fefferman--Stein type, for martingales with continuous paths) is deduced by duality from explicit special functions of four variables, the two martingales, the weight and its maximal function; the weak-type bound follows from it by stopping times and an extrapolation argument with $p=1+1/\log(1+[w]_{A_1})$. So a proof of the sharp order by Bellman functions exists, but not in the form (a): it does not give one function $B(F,f,\lambda,w,m)$ for the weak-type problem. The author remarks that he could not identify the optimal Bellman functions of his problem.
 \item \emph{Known about $\mathbf B_Q$.} \cite{NRVV18}, \S3.1: seven properties (boundary conditions, homogeneity, a special form of concavity, monotonicity in $x_5$, monotonicity of $t\mapsto\frac1t\mathcal B(x_1,tx_3,tx_4)$, concavity of the reduced function $\mathcal B$, symmetry); with Aleksandrov's theorem they give the $(\log Q)^{1/3}$ bound. In the unweighted case the exact Bellman function is found (\S2.5, Theorem~2.4; found independently by Os\k{e}kowski, Remark~2.5); it is a boundary value for $\mathbf B_Q$.
-\item \emph{Related Bellman functions with other targets.} Os\k{e}kowski \cite{Os18} (a dual Fefferman--Stein-type weighted weak-type bound for Haar multipliers); Holmes Fay, Rey and \v{S}kreb \cite{HRS} and Holmes Fay, Pence, Small and Zhou \cite{HPSZ} (level sets of sparse operators, unweighted); the monograph of Vasyunin and Volberg \cite{VV}. None constructs either object above.
-\item \emph{Most recent confirmation of openness:} the source \cite{NRVV18} (2018): ``for now this task is too difficult for us''. No 2023--2026 statement and no construction were found (openness check, 2026-12-06).
+\item \emph{Related Bellman functions with other targets.} Os\k{e}kowski \cite{Os18} (a dual Fefferman--Stein-type weighted weak-type bound for Haar multipliers); Holmes Fay, Rey and \v{S}kreb \cite{HRS} and Holmes Fay, Pence, Small and Zhou \cite{HPSZ} (level sets of sparse operators, unweighted); the monograph of Vasyunin and Volberg \cite{VV}. Brzozowski \cite[Ch.~3]{Brz21}: an explicit special function
+for the weighted weak-type $(p,p)$ inequality with $A_p$ weights, $1<p<2$; the case $p=1$ is not treated there. None constructs either object above.
+\item \emph{Most recent confirmation of openness:} the source \cite{NRVV18} (2018): ``for now this task is too difficult for us''. No 2023--2026 statement and no construction were found (openness check, 2026-12-06; repeated 2026-12-21), and no statement about the limit of $C(Q)/(Q\log Q)$ (2026-12-22).
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction) --- partial: question (a), and with it the weak form of the Problem, is solved by an explicit function; for question (b) the leading term of $C(Q)$ is found, $\mathbf B_Q$ and the exact value of $C(Q)$ are open.
+
+\subsection*{An explicit supersolution of the sharp size}
+
+\begin{theorem*}
+Let $Q\ge1$, $S=2Q$ and $K=84(Q+1)\log(1+Q)+4Q$. For $V=(F,f,\lambda,w,m)$ with $F\ge|f|m$, $0<m\le w\le Qm$ put
+\[
+G(V)=KF+(1-\lambda)^2\Bigl(3w-\frac{(1+S|f|)\,w^2}{S^2m}-m\Bigr)-42\,m(1+S|f|)\log(1+S|f|),
+\]
+$B_1(V)=\min\{w,G(V)\}$ if $|f|\le\frac12$, $B_1(V)=w$ if $|f|>\frac12$, and
+\[
+B(V)=\inf_{t>0}B_1(tF,tf,t\lambda,w,m).
+\]
+Then
+\begin{enumerate}
+\item[(i)] $0\le B\le w$, and $B=w$ for $\lambda\le0$;
+\item[(ii)] $B$ satisfies \eqref{step} for all splittings described there (all three points in the domain); hence $N_0\le B$;
+\item[(iii)] $B(V)\le K\,F/\lambda\le174\,Q\log(1+Q)\,F/\lambda$ for $\lambda>0$.
+\end{enumerate}
+The function $B_1$, which is given in closed form, also satisfies \eqref{step} and $N_0\le B_1$, and $B_1(V)\le KF$ if $\lambda=1$.
+\end{theorem*}
+
+\noindent Hence $\mathbf B_Q\le B$ (with $x_1=f$, $x_2=-\lambda$, $x_3=F$, $x_4=w$, $x_5=m$), and for $[w]_{A_1}\le Q$, $|\varepsilon_J|\le1$, $\lambda>0$
+\[
+w\Bigl\{t\in I:\Bigl|\sum_{J\in\mathcal D(I)}\varepsilon_J(\varphi,h_J)h_J(t)\Bigr|\ge\lambda\Bigr\}\le\frac K\lambda\int_I|\varphi|\,w .
+\]
+So the scheme of \cite{NRVV15}, \S4, gives the sharp order $C(Q)\lesssim Q\log Q$ with one Bellman function and without extrapolation. The order cannot be improved, by the lower bounds in Section~\ref{sec:prev}.
+
+\begin{proof}
+Put $y=1-\lambda$, $\rho=1+S|f|$ and $A=3w-\rho w^2/(S^2m)-m$, so that $G=KF+y^2A-42m\rho\log\rho$. We work on the larger domain $D$: $F\ge|f|m$, $0<m\le w\le Sm$.
+
+\emph{Step 1: the region where $B_1<w$.} Let $|f|\le\frac12$. Then $\rho w^2/(S^2m)\le\rho w/S\le w$, so $w\le A\le3w$. The function $r\mapsto(1+r)\log(1+r)$ is convex and vanishes at $0$, and $S|f|\le Q$; so
+$42m\rho\log\rho\le84(Q+1)\log(1+Q)|f|m\le(K-4Q)F$. Hence $G\ge4QF+y^2w\ge0$. It follows that $B_1=w$ if $|y|\ge1$, and also if $|f|=\frac12$, because then $4QF\ge2Qm=Sm\ge w$. So $B_1$ is continuous on $D$, $0\le B_1\le w$, and
+$B_1<w$ only if $|f|<\frac12$ and $|y|<1$.
+
+\emph{Step 2: monotonicity in $m$.} For $|f|<\frac12$, $|y|<1$ we have $\partial_mG=y^2(\rho w^2/(S^2m^2)-1)-42\rho\log\rho\le(\rho-1)-42\rho\log\rho\le0$. So $B_1$ does not increase in $m$ on $D$.
+
+\emph{Step 3: concavity for fixed $m$.} By homogeneity let $m=1$, and write $w=S\sigma$, $\sigma\le1$. Consider a segment with $|f|<\frac12$, $|y|<1$ along which $|dy|\le|df|$; let $e$, $\gamma$ be the derivatives of $\rho$ and $\sigma$ along
+it, and $z=|y\gamma|$. As long as $f$ does not change its sign, $|dy|\le|e|/S$, and since $0\le A\le3S$, $1\le\rho\le1+Q\le S$,
+\begin{align*}
+G''&=2(y')^2A+4yy'\bigl(3S\gamma-e\sigma^2-2\rho\sigma\gamma\bigr)-y^2\bigl(4e\sigma\gamma+2\rho\gamma^2\bigr)-\frac{42e^2}\rho\\
+&\le\frac{6e^2}S+\Bigl(12z|e|+\frac{4e^2}S\Bigr)+4z|e|-2\rho z^2-\frac{42e^2}\rho\ \le\ \frac{10e^2}\rho+\frac{32e^2}\rho-\frac{42e^2}\rho=0,
+\end{align*}
+where we used $16z|e|\le2\rho z^2+32e^2/\rho$. At $f=0$ the function $G$ has a concave kink: its derivative in $|f|$ there is $-S(y^2\sigma^2+42)<0$. So $G$ is concave on the segment. Now take any segment in $D$ with fixed $m$ and
+$|dy|\le|df|$. The function $h=w-B_1\ge0$ is continuous on it and convex on every interval where $h>0$; hence it is convex, and $B_1=w-h$ is concave on the segment.
+
+\emph{Step 4: the one-step inequality.} Let $V,V_+,V_-$ be as in \eqref{step}, and let $V_\pm'$ be $V_\pm$ with $m_\pm$ replaced by $m=\min(m_+,m_-)$. Since $w_\pm\le w_++w_-=2w\le2Qm=Sm$, the points $V'_\pm$ are in $D$. By Steps 2 and 3,
+$\frac12(B_1(V_+)+B_1(V_-))\le\frac12(B_1(V_+')+B_1(V_-'))\le B_1(V)$. The dilations $(F,f,\lambda)\mapsto(tF,tf,t\lambda)$ preserve the domain and the splittings, so the infimum $B$ satisfies \eqref{step} too.
+
+\emph{Step 5: the rest.} If $\lambda\le0$, then $1-t\lambda\ge1$ for all $t>0$ and $B(V)=w$ by Step~1. If $\varphi$ has the means $f\pm d$ over $I_\pm$, then the set in the definition of $N_0$ is the union of those halves $I_\pm$ on which $\lambda_\pm=\lambda\mp\varepsilon_Id<0$; there
+$B(V_\pm)=B_1(V_\pm)=w_\pm$ for the data $V_\pm$ of the halves, and \eqref{step} gives $N_0\le B$ and $N_0\le B_1$. For (iii) take $t=1/\lambda$: if $|f|\le\lambda/2$, then $B(V)\le G(F/\lambda,f/\lambda,1,w,m)\le KF/\lambda$; if $|f|>\lambda/2$, then $B(V)\le w\le Qm<2QF/\lambda$. The weak-type bound follows by iterating
+\eqref{step} for $B_1$ along the dyadic tree, starting at $\lambda=1$ (after scaling), because $B_1=w$ where the transform has absolute value at least $1$; for infinite sums use the a.e.\ convergence of the partial sums and Fatou's lemma.
+\end{proof}
+
+\noindent\textbf{Idea behind the formula.} Without weights the exact function for $\lambda>F$ is $\inf_{t>0}\bigl[(1-t\lambda)^2-t^2f^2+2tF\bigr]$, with Burkholder's function in brackets. Here $(1-\lambda)^2$ is multiplied by a quantity comparable to
+$w$, and $f^2$ is replaced by the entropy term $m(1+S|f|)\log(1+S|f|)$. The dangerous product $y\,dy\,dw$ is absorbed by the concavity in $w$, which grows linearly in $|f|$, together with the convexity of the entropy term; the entropy term also
+pays for the wrong monotonicity in $m$ that the first correction causes. This is where the logarithm comes from.
+
+\subsection*{The leading term of $C(Q)$}
+\begin{theorem*}
+\[
+\lim_{Q\to\infty}\frac{C(Q)}{Q\log Q}=\frac4{8-e}=0.7573\ldots
+\]
+The limit is the same if only multipliers $\varepsilon_J=\pm1$ are allowed, and if the level sets $\{T_\varepsilon\varphi\ge\lambda\}$ are replaced by $\{|T_\varepsilon\varphi|\ge\lambda\}$. For every $\theta>\frac4{8-e}$ there are finite
+$C_\theta$, $Q_\theta$ and, for $Q\ge Q_\theta$, an explicit function $B$ with $0\le B\le w$, $B=w$ for $\lambda\le0$, \eqref{step} for all splittings described there, and $B\le(\theta\,Q\log Q+C_\theta Q)F/\lambda$ for $\lambda>0$. For
+$\theta<\frac4{8-e}$ there are no such functions.
+\end{theorem*}
+
+\noindent By a routine limit argument the same holds with $\R$ in place of the interval $I$.
+
+\smallskip\noindent\textbf{The function $B$.} Let $\frac4{8-e}<\theta'<\theta<1$, and let $p(s)=se^{-s/\theta'}$ for $0<s\le\theta'$, $p(s)=(2\theta'-s)e^{s/\theta'-2}$ for $\theta'\le s<2\theta'$. The numbers $\tau,\omega,\epsilon,r,x_0>0$ below are small, $\kappa,C_2$ are
+large; they are chosen in this order and depend on $\theta,\theta'$, but not on $Q$. Put $c=\frac\epsilon8$, $b=\frac{c\,\omega}4$, $K=\theta Q\log Q+(\kappa+C_2+\frac2{x_0})Q$, and define $G$ on $[0,1+\omega]$ and even functions $\alpha,\rho,\Psi_0\in C^1(\R)$ that vanish at $0$ by
+\begin{gather*}
+G(\sigma)=\theta'\log p(\sigma+\tau)+\mathrm{const},\quad\min G=0;\qquad\alpha''=\tfrac{2(1+\epsilon)}\epsilon\mathbf 1_{|y|<\epsilon/2},\\
+\rho''=\tfrac Qr\mathbf 1_{|x|<r/Q},\qquad\Psi_0''=C_2Q\,\mathbf 1_{|x|<1/Q}+\tfrac\theta{|x|}\mathbf 1_{1/Q<|x|<3x_0},\\
+v(x,y,\sigma)=\alpha(y)\Bigl(\sigma-\frac{c+b\sigma^2}Q\Bigr)+\rho(x)G(\sigma)-\kappa|x|-\Psi_0(x),\\
+B(F,f,\lambda,w,m)=\inf_{t>0}\min\Bigl\{w,\ tKF+Qm\,v\Bigl(tf,\,1-t\lambda,\,\frac w{Qm}\Bigr)\Bigr\}.
+\end{gather*}
+
+\noindent\textbf{Main ideas of the proof.} \emph{Upper bound.} For $|x|\gg\frac1Q$ the function $v$ is close to $|y|\sigma+|x|(G(\sigma)-\kappa'-\theta\log(Q|x|))$. It is concave on segments with $|dy|\le|dx|$ if $(1+|G'|)^2\le\theta|G''|$, up to small errors, and
+$-\theta'G''=(1+|G'|)^2$ by the choice of $p$; the other terms take care of the region $|x|\lesssim\frac1Q$ and of $y$ near $0$. Moreover $v\le\sigma\partial_\sigma v$. So, as in Steps 2--4 above, the function under the infimum does not increase in $m$, and \eqref{step} holds for the splittings with $w_\pm\le(1+\omega)Qm$. If
+$w_+>(1+\omega)Qm$, then $m_+\ge w_+/Q>m$. The worst step of this kind is $f_+=0$, $f_-=2f$; for it \eqref{step} says that $G(\sigma')-G(\sigma)+\sigma-\sigma'\le\theta\log2$ for $\sigma'<\sigma\le1$, up to small errors. With $n(s)=p(s)e^{-s/\theta'}$ this is $n(\sigma')\le2n(\sigma)$. The maximum of $n$ is
+$n(\frac{\theta'}2)=\frac{\theta'}{2e}$, and $n(1)=(2\theta'-1)e^{-2}$; so the condition is $e\theta'\le4(2\theta'-1)$, that is, $\theta'\ge\frac4{8-e}$.
+
+\emph{Lower bound.} Let $K=C(Q)$, $k=K/Q$, and let $V(x,y,w,m)$ be the supremum of $\frac1{|I|}\omega\{\psi\ge1\}-K\langle|\varphi|\omega\rangle_I$ over all weights $\omega$ with $[\omega]_{A_1}\le Q$, $\langle\omega\rangle_I=w$, $\inf_I\omega=m$, functions $\varphi$ with mean $x$, and $\psi=y+T_\varepsilon\varphi$. It satisfies the inequality
+\eqref{step}, and $V(x,0,w,m)\le0$ by the definition of $C(Q)$. The infimum of a weight can be lowered to any value $m'\ge w/Q$ on a tiny interval without a change of the mean and of the bound for $[\omega]_{A_1}$. Hence $V(0,y,\sigma Q,1)\le\sigma V(0,y,Q,1)=:\sigma Q\,\alpha(y)$. The function $\alpha$ is convex and $1-k(1-y)\le\alpha(y)\le y$ on $[0,1]$.
+For $u(x,y,\sigma)=\frac1QV(x,y,\sigma Q,1)-\sigma\alpha(y)$ one gets $-k|x|-\frac1Q\le u\le0$ and
+\[
+u(x,y,\sigma)\ge\tfrac12\sum_\pm u(x\pm X,y\pm Y,\sigma\pm D)+\tfrac12D\bigl(\alpha(y+Y)-\alpha(y-Y)\bigr),\qquad|Y|\le|X| ,
+\]
+and a similar inequality with $x_+=0$ for the steps with $\sigma+D>1$. Average over $y\in(0,1)$; the last term becomes $\approx|D||X|$. Then put $|x|=e^{-L}$, multiply by $e^L$ and average over $L\in(\log\log Q,\log Q)$ with a slowly varying weight. As $C(Q)\lesssim Q\log Q$, one can pass to the limit along a sequence with
+$C(Q)/(Q\log Q)\to\kappa_*:=\liminf_{Q\to\infty}C(Q)/(Q\log Q)$ and gets a concave function $G$ on $(0,1)$ and a number $\theta\le\kappa_*$, the mean growth rate in $L$, with
+\begin{align*}
+G(\sigma)&\ge\tfrac12\sum_\pm(1\pm\xi)\bigl[G(\sigma\pm D)-\theta\log(1\pm\xi)\bigr]+|D||\xi|&&(|\xi|<1),\\
+G(\sigma)&\ge G(\sigma')-\theta\log2+\sigma-\sigma'&&(\sigma'\le\sigma).
+\end{align*}
+The first inequality implies $\theta>0$, and after optimization in $\xi$ it says that $N_\pm=e^{(G\pm\sigma)/\theta}$ are concave; the second one is $2N_-(\sigma)\ge N_-(\sigma')$ for $\sigma'\le\sigma$. Let $\theta<1$. As $N_+=e^{2\sigma/\theta}N_-$ is positive and concave, $N_+(\frac\theta2)\ge\frac12N_+(\theta)$, that is, $N_-(\frac\theta2)\ge\frac e2N_-(\theta)$, and
+the left derivative of $N_-$ at $\theta$ is at most $-\frac1\theta N_-(\theta)$. So $\lim_{\sigma\to1}N_-(\sigma)\le(2-\frac1\theta)N_-(\theta)$, and $2(2-\frac1\theta)\ge\frac e2$, that is, $\theta\ge\frac4{8-e}$.
+
+For $\varepsilon_J=\pm1$ and one-sided level sets the constant is the same as for $|\varepsilon_J|\le1$, for every $Q$ and even for every single weight (problem N026; \texttt{paper/weak-type-multipliers/main.pdf}, Theorems~2 and~4); the constants for the other cases lie between these two and the constant for $|\varepsilon_J|\le1$ and two-sided level sets, to which the upper bound applies.
+
+\emph{Checks.} The statements of the theorem were proved twice, by different constructions; the second proof of the lower bound treats the signs $\varepsilon_J=\pm1$ directly, by an explicit strategy. The formula for $B$ above belongs to the first proof and was checked by one independent reader.
+
+\smallskip\noindent\textbf{Credit and novelty.} The bound $C(Q)\lesssim Q\log Q$ is due to Lerner, Ombrosi and P\'erez \cite{LOP}; Os\k{e}kowski \cite{Os17} proved it with explicit special functions for the dual $L^p$ estimate and extrapolation. From below, $C(Q)\gtrsim Q\log Q$ was known \cite{IV17,Os21}, with
+$\liminf_{Q\to\infty}C(Q)/(Q\log Q)\ge\frac1{432}$ \cite{Os21}. The supersolutions and the value of the limit are new as far as we can tell. The variables and the reduction to a concavity problem are those of \cite{NRVV15,NRVV18}; functions $\min\{w,\cdot\}$ and the infimum over $t$ are Burkholder's method.
+
+\smallskip\noindent\textbf{What remains open.} The exact Bellman function $\mathbf B_Q$, the associated Monge--Amp\`ere boundary value problem, and the exact value of $C(Q)$ for a given $Q$. The numbers $C_\theta$, $Q_\theta$ are not estimated, and nothing is claimed about the second term of $C(Q)$. The constants $84$ and $42$ are not optimized.
+
+\smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
+
+\smallskip\noindent Audit records: \texttt{targets/weak-type-supersolution/AUDIT.md}.
 
 \begin{thebibliography}{99}
 \bibitem{NRVV15} F.~Nazarov, A.~Reznikov, V.~Vasyunin and A.~Volberg, \emph{A Bellman function counterexample to the $A_1$ conjecture: the blow-up of the weak norm estimates of weighted singular operators}, preprint (2015), arXiv:1506.04710.
-\bibitem{NRVV18} F.~Nazarov, A.~Reznikov, V.~Vasyunin and A.~Volberg, \emph{On weak weighted estimates of martingale transform}, Anal.\ PDE \textbf{11} (2018), no.~8, 2089--2109; DOI 10.2140/apde.2018.11.2089; arXiv:1612.03958.
+\bibitem{NRVV18} F.~Nazarov, A.~Reznikov, V.~Vasyunin and A.~Volberg, \emph{On weak weighted estimates of the martingale transform and a dyadic shift}, Anal.\ PDE \textbf{11} (2018), no.~8, 2089--2109; DOI 10.2140/apde.2018.11.2089; arXiv:1612.03958.
 \bibitem{LOP} A.~K. Lerner, S.~Ombrosi and C.~P\'erez, \emph{$A_1$ bounds for Calder\'on--Zygmund operators related to a problem of Muckenhoupt and Wheeden}, Math.\ Res.\ Lett.\ \textbf{16} (2009), no.~1, 149--156.
+\bibitem{IV17} P.~Ivanisvili and A.~Volberg, \emph{Martingale transform and square function: some weak and restricted weak sharp weighted estimates}, preprint (2017), arXiv:1711.10578.
+\bibitem{Brz21} M.~Brzozowski, \emph{Sharp weighted inequalities for martingales}, PhD thesis, University of Warsaw, 2020.
 \bibitem{Os21} A.~Os\k{e}kowski, \emph{Explicit counterexamples to the weak Muckenhoupt--Wheeden conjecture}, Math.\ Z. \textbf{298} (2021), 1727--1734; DOI 10.1007/s00209-020-02656-9.
+\bibitem{Os17} A.~Os\k{e}kowski, \emph{Weighted inequalities for martingale transforms and stochastic integrals}, Mathematika \textbf{63} (2017), no.~2, 433--450; DOI 10.1112/S0025579316000322.
 \bibitem{Os18} A.~Os\k{e}kowski, \emph{A weighted weak-type bound for Haar multipliers}, Proc.\ Roy.\ Soc.\ Edinburgh Sect.\ A \textbf{148} (2018), no.~3, 643--658; DOI 10.1017/S0308210517000415.
 \bibitem{HRS} I.~Holmes Fay, G.~Rey and K.~A. \v{S}kreb, \emph{Sharp restricted weak-type estimates for sparse operators}, J. Funct.\ Anal.\ \textbf{288} (2025), no.~11, 110854; DOI 10.1016/j.jfa.2025.110854; arXiv:2403.06751.
 \bibitem{HPSZ} I.~Holmes Fay, Z.~H. Pence, J.~F. Small and X.~Zhou, \emph{The Bellman function for level sets of sparse operators}, Int.\ Math.\ Res.\ Not.\ IMRN (2026); DOI 10.1093/imrn/rnag044; arXiv:2506.12315.

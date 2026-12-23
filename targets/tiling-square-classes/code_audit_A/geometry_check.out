@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+tiles and rules (F2): correct for m = 3, 5, ..., 15; with the wrong parity of a they fail, as they must
+U(M,...,M) = D(R,L): correct for R, L <= 8
+T_{3s} = three copies of D(s,s), T_N = T_L + D(N-L,L): correct (s <= 11, N <= 24)

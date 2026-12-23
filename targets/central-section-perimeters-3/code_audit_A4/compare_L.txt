@@ -1,0 +1,11 @@
+rho0 0.700  smallest a(S) found 0.6178 (smallest turning angle 0.005 deg)  L 0.3274  room 0.2904
+rho0 0.900  smallest a(S) found -0.3319 (smallest turning angle -0.004 deg)  L -0.5205  room 0.1886
+rho0 1.000  smallest a(S) found -1.0028 (smallest turning angle -0.004 deg)  L -1.0720  room 0.0692
+rho0 1.050  smallest a(S) found -1.2740 (smallest turning angle 0.002 deg)  L -1.3549  room 0.0809
+rho0 1.100  smallest a(S) found -1.5780 (smallest turning angle 0.001 deg)  L -1.6395  room 0.0615
+rho0 1.120  smallest a(S) found -1.7076 (smallest turning angle -0.237 deg)  L -1.7598  room 0.0522
+rho0 1.130  smallest a(S) found -1.7741 (smallest turning angle -0.011 deg)  L -1.8254  room 0.0513
+rho0 1.140  smallest a(S) found -1.8418 (smallest turning angle -0.015 deg)  L -1.8911  room 0.0493
+rho0 1.150  smallest a(S) found -1.8922 (smallest turning angle -0.010 deg)  L -1.9556  room 0.0634
+rho0 1.170  smallest a(S) found -1.9567 (smallest turning angle 0.006 deg)  L -2.0737  room 0.1170
+rho0 1.200  smallest a(S) found -2.0817 (smallest turning angle 0.006 deg)  L -2.1921  room 0.1104

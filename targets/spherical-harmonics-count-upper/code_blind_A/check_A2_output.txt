@@ -1,0 +1,30 @@
+n= 1 zonal    kappa=0.4480 H1(Z)~6.283 best bound 6.299 ratio 1.003; dev of mean square 0.017; Jensen ok
+n= 1 sectoral kappa=0.4519 H1(Z)~6.283 best bound 6.300 ratio 1.003; dev of mean square 0.009; Jensen (exact length)
+n= 1 random   kappa=0.4507 H1(Z)~6.283 best bound 6.300 ratio 1.003; dev of mean square 0.013; Jensen ok
+n= 1 random   kappa=0.4506 H1(Z)~6.283 best bound 6.300 ratio 1.003; dev of mean square 0.012; Jensen ok
+n= 2 zonal    kappa=0.4443 H1(Z)~10.158 best bound 12.310 ratio 1.212; dev of mean square 0.015; Jensen ok
+n= 2 sectoral kappa=0.6484 H1(Z)~12.566 best bound 12.616 ratio 1.004; dev of mean square 0.014; Jensen (exact length)
+n= 2 random   kappa=0.5368 H1(Z)~11.268 best bound 12.581 ratio 1.117; dev of mean square 0.021; Jensen ok
+n= 2 random   kappa=0.6095 H1(Z)~11.666 best bound 12.604 ratio 1.080; dev of mean square 0.008; Jensen ok
+n= 3 zonal    kappa=0.4226 H1(Z)~14.242 best bound 17.416 ratio 1.223; dev of mean square 0.016; Jensen ok
+n= 3 sectoral kappa=0.8793 H1(Z)~18.850 best bound 18.990 ratio 1.007; dev of mean square 0.015; Jensen (exact length)
+n= 3 random   kappa=0.5074 H1(Z)~14.975 best bound 18.356 ratio 1.226; dev of mean square 0.013; Jensen ok
+n= 3 random   kappa=0.4844 H1(Z)~14.598 best bound 18.136 ratio 1.242; dev of mean square 0.014; Jensen ok
+n= 5 zonal    kappa=0.4411 H1(Z)~21.949 best bound 28.145 ratio 1.282; dev of mean square 0.005; Jensen ok
+n= 5 sectoral kappa=1.3889 H1(Z)~31.416 best bound 31.956 ratio 1.017; dev of mean square 0.014; Jensen (exact length)
+n= 5 random   kappa=0.6059 H1(Z)~25.489 best bound 30.699 ratio 1.204; dev of mean square 0.009; Jensen ok
+n= 5 random   kappa=0.5687 H1(Z)~24.232 best bound 30.267 ratio 1.249; dev of mean square 0.012; Jensen ok
+n= 8 zonal    kappa=0.4597 H1(Z)~34.893 best bound 44.337 ratio 1.271; dev of mean square 0.045; Jensen ok
+n= 8 sectoral kappa=2.1898 H1(Z)~50.265 best bound 51.995 ratio 1.034; dev of mean square 0.046; Jensen (exact length)
+n= 8 random   kappa=0.5765 H1(Z)~37.490 best bound 47.334 ratio 1.263; dev of mean square 0.019; Jensen ok
+n= 8 random   kappa=0.6222 H1(Z)~38.076 best bound 48.195 ratio 1.266; dev of mean square 0.025; Jensen ok
+n=12 zonal    kappa=0.3992 H1(Z)~50.936 best bound 62.262 ratio 1.222; dev of mean square 0.035; Jensen ok
+n=12 sectoral kappa=3.3463 H1(Z)~75.398 best bound 79.986 ratio 1.061; dev of mean square 0.019; Jensen (exact length)
+n=12 random   kappa=0.6867 H1(Z)~54.119 best bound 72.644 ratio 1.342; dev of mean square 0.024; Jensen ok
+n=12 random   kappa=0.6380 H1(Z)~55.501 best bound 71.548 ratio 1.289; dev of mean square 0.023; Jensen ok
+smallest ratio bound/length (Monte Carlo length): 1.0025
+Theta(0.25) = 0.65995 at 2tau=1.789; Theta/j1 = 0.27443
+Theta(0.5) = 0.85607 at 2tau=3.816; Theta/j1 = 0.35598
+Theta(1) = 0.97906 at 2tau=24.132; Theta/j1 = 0.40712
+Theta(3) = 0.99999 at 2tau=70413.380; Theta/j1 = 0.41583
+I_0(4) = 11.30192195213633  (log I_0(4)+1)/(4 j1) = 0.3560521037123748

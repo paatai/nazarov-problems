@@ -1,0 +1,2 @@
+Proposition 9: exact identity and inequalities for k <= 30, x = 0, 1/4, ..., 30: True ; largest ratio |delta(k)|^2/(4M^2 G) for k >= 2, x > 0: 0.720588
+Remark 10 for 300 random measures: largest relative deviation 3.0e-14 (identity), 2.9e-09 (derivative along the ray, finite differences)

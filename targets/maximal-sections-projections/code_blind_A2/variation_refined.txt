@@ -1,0 +1,12 @@
+d=3 nodes=  80: dA/dlambda = 1.279698e-04, formula = 1.234582e-04
+d=3 nodes= 320: dA/dlambda = 1.235129e-04, formula = 1.235002e-04
+d=3 nodes=1000: dA/dlambda = 1.235025e-04, formula = 1.234968e-04
+d=4 nodes=  80: dA/dlambda = 2.807459e-04, formula = 2.713198e-04
+d=4 nodes= 320: dA/dlambda = 2.713742e-04, formula = 2.713672e-04
+d=4 nodes=1000: dA/dlambda = 2.713728e-04, formula = 2.713745e-04
+d=5 nodes=  80: dA/dlambda = 3.781772e-04, formula = 3.682675e-04
+d=5 nodes= 320: dA/dlambda = 3.683255e-04, formula = 3.683030e-04
+d=5 nodes=1000: dA/dlambda = 3.683209e-04, formula = 3.683090e-04
+d=6 nodes=  80: dA/dlambda = 4.007572e-04, formula = 3.956676e-04
+d=6 nodes= 320: dA/dlambda = 3.956667e-04, formula = 3.956531e-04
+d=6 nodes=1000: dA/dlambda = 3.956597e-04, formula = 3.956804e-04

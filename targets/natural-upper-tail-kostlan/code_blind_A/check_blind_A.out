@@ -1,0 +1,12 @@
+(1) covariance inequality, max of lhs - rhs: 0.0
+(2) m=2: min ratio top4/norm = 1.000000
+(2) m=3: min ratio top4/norm = 1.000003
+(2) m=4: min ratio top4/norm = 1.004780
+(2) m=5: min ratio top4/norm = 1.004280
+(2) m=6: min ratio top4/norm = 1.001085
+(2') m=3: min of (subtree leaves)/|S|^(2/m) = 1.0074
+(2') m=4: min of (subtree leaves)/|S|^(2/m) = 1.0000
+(3) r=1, N=1: max of (-1/2 log det - 6*sum log)/r^4 = -0.053 (bounded => Lemma 2 consistent)
+(3) r=2, N=4: max of (-1/2 log det - 6*sum log)/r^4 = -3.789 (bounded => Lemma 2 consistent)
+(3) r=3, N=9: max of (-1/2 log det - 6*sum log)/r^4 = -4.662 (bounded => Lemma 2 consistent)
+(4) max of log||G|| - log A_g (without the common denominators) = -17.669

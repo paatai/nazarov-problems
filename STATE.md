@@ -1,9 +1,35 @@
 # STATE (resume point for a follow-up run)
 
-## CONTINUATION RUN (24 hours from Sun 2026-12-20 ~19:05 PT) - current section
-Branch of pull request #2 (https://github.com/paatai/nazarov-problems/pull/2; into main, not merged). Repository root on this machine:
-`/agent/repos/nazarov-problems`. Commit with `/home/ubuntu/bin/nzcommit "msg" [nopush]` (author and committer Paata Ivanishvili
-<ivanishvili.paata@gmail.com>; hooks dir `/home/ubuntu/nz-hooks` = secret scanners only, so no trailer; `/home/ubuntu/bin/nzsanitize.py`
+## THIRD RUN (24 hours from Mon 2026-12-21 19:00 PT) - current section
+Owner directive (2026-12-21 19:00 PT): keep working on the hunt for the next 24 hours, until about 19:00 PT on Tuesday, December 22, 2026; same rules as before; continue from pull request #3 on branch
+`cursor/nazarov-hunt-final-6ceb`; do not merge; intermediate progress stays private, one final report at the end with the updated counts and what changed since the report of 2026-12-21 19:00 PT
+(baseline: 57 solved here (45 solved, 12 disproved), 85 partial, 46 solved in the literature, 49 open; commit 9538e028).
+Where things are: log in PROGRESS.md, section "Third run"; second literature sweep `catalog/recheck/sweep2_*.md` (rules `catalog/recheck/INSTRUCTIONS_2.md`), second checks `catalog/recheck/second_check_*.md`
+(rules `catalog/recheck/INSTRUCTIONS_second_check.md`); constructors work by `targets/EIGHTEENTH_PASS_BRIEF.md`. Each target folder has `constructor_A.md`, `MAIN_READY.txt`, `blind_statements_A.md`, `blind_reconstruction_A.md`, `audit_hostile_A.md`,
+and `AUDIT.md` once both checks have passed.
+
+After the final report (sent at 18:59 PT on 2026-12-22) only a clean-up was done: missing credits, corrected records and dated notes in our own papers, sheets and target folders, no change of a status, count, theorem or proof; list in `catalog/recheck/LOG.md`, all entries from 19:41 PT on. `paper.pdf` was last built at 00:00 PT on 2026-12-23 (203 papers, 4300 pages); it has the current versions of all papers, with the same acknowledgment sentence in each. README, REPORT, CATALOG, OPEN_STATUS and the preface of `paper.pdf` now say that all checks of this project were made by automated readers, and so do all sheets. `main` shows the 78 yellow disks since 22:27 PT (pull request #4, https://github.com/paatai/nazarov-problems/pull/4, commit 40519bae8); after that `main` was merged into this branch, without a change of any file here. This branch itself is not merged. The run is over; no mathematical work is pending.
+
+Snapshot 2026-12-22 18:42 PT (237 problems: 97 solved here (81 solved, 16 disproved), 62 partial, 78 solved in the literature, 0 open):
+- Solved here in this run: N023, N026, N029, N049, N056, N064, N067, N068, N076, N078, N080, N087, N094, N095, N114, N118, N125, N139, N144, N145, N147, N150, N151, N157, N159, N160, N161, N180, N183, N186, N187, N196, N210, N214, N215, N219, N235.
+  Disproved here in this run: N092, N099, N109, N115, N116, N127, N181, N188.
+  Solved in the literature, new entries: N015, N016, N018, N020, N021, N032, N037, N038, N040, N046, N062, N063, N086, N097, N098, N101, N106, N123, N153, N158, N169, N193, N194, N197, N199, N200, N201, N202, N206, N212, N218, N227.
+  No longer counted as solved here, because of earlier manuscripts of others: N018, N063, N123, N194, N227; also N020, N021, N062 and N218, which were counted as solved here for a few hours in this run.
+  From open to partial: N010, N017, N019, N027, N028, N050, N058, N088, N091, N093, N122, N164, N189, N203.
+  Relabelled by a decision and not by a new theorem: N127, N037, N193 (three readers, `catalog/recheck/panel_1.md` to `panel_3.md`), N019 and the word for N182 (`panel_7.md` to `panel_9.md`), the word for N178 (final check of the sheets). N082 and N054 were put to a panel and stayed partial (`panel_4.md` to `panel_6.md`).
+- Partial, still open in part: N010, N013, N017, N019, N027, N028, N033, N034, N041, N045, N047, N050, N051, N052, N053, N054, N055, N058, N060, N066, N069, N082, N084, N088, N089, N091, N093, N096, N100, N104, N105, N108, N110, N112, N113, N121, N122, N129, N130, N131, N132, N133, N134, N138, N141, N142, N149, N156, N162, N164, N165, N189, N190, N191, N203, N207, N213, N223, N225, N230, N233, N234. What exactly is missing: `catalog/recheck/reverse_audit_1.md` to `_3.md` and the sheets.
+- "0 open" means that every remaining problem has a verified partial result, not that it is solved.
+- Last check of all problems that are counted as solved here: `catalog/recheck/forward_audit_1.md` to `_21.md` (22 December 2026).
+- Literature: sweeps `catalog/recheck/sweep3_*.md`, `sweep4_*.md`, `sweep5_*.md` (two large public collections of proofs and other public repositories; new listings of 22 December; the listing of 23 December was late, its papers were searched by number, title and abstract only up to arXiv:2612.36497), priority check `catalog/recheck/priority_check_1222.md`.
+- Papers: the state of each paper is in its `STATUS.md`. A target folder without `AUDIT.md` is not verified. Notes without a second reader are marked in the files and are not on the sheets.
+- Status policy: `catalog/INSTRUCTIONS_openness.md`, clarification of 2026-12-21 (unrefereed manuscripts whose complete proof was read twice here without a gap count as solved).
+
+## CONTINUATION RUN (24 hours from Sun 2026-12-20 ~19:05 PT) - finished
+Pull request #2 (https://github.com/paatai/nazarov-problems/pull/2) was merged into main by the owner at 2026-12-21 11:20 PT
+(merge commit cd409d70). Later work is on the head branch of pull request #3 (https://github.com/paatai/nazarov-problems/pull/3),
+created 11:20 PT from that merge commit (follow-up pull request into main, not merged). Repository root on this machine:
+`/agent/repos/nazarov-problems`. Commit with `/home/ubuntu/bin/nzcommit "msg" [nopush]` (author and committer Paata Ivanishvili;
+hooks dir `/home/ubuntu/nz-hooks` = secret scanners only, so no trailer; `/home/ubuntu/bin/nzsanitize.py`
 refuses staged text with a company e-mail). If the machine is new, recreate both from the description in PROGRESS.md (continuation run).
 Owner rules for this run: green disk only after a hostile audit AND a blind reconstruction by this hunt; yellow = solved in the
 literature (citation); half = partial; red = open. Author line exactly "Curated by Paata Ivanisvili". Every NEW PDF says that the proof was
@@ -14,19 +40,32 @@ Log: PROGRESS.md section "Continuation run"; literature log `catalog/recheck/LOG
 Build PDFs with `TZ=America/Los_Angeles` set: the machine clock is UTC, and LaTeX's \today (the "Status as of" line) would
 otherwise show the next day in the evening. Write all dates and times in Pacific time.
 
-Update of 2026-12-22 on `main`: 32 more problems have a yellow disk (`catalog/recheck/LOG.md`, last section). Disks now: 78 yellow, 42 green, 70 half, 47 red.
-All other results after 2026-12-21 11:20 PT are in pull request #3 (https://github.com/paatai/nazarov-problems/pull/3), which is not merged.
-
-Status at 2026-12-21 11:11 PT:
-- Disks: 46 yellow, 43 green, 74 half, 74 red. At the start of the run they were 43, 42, 65, 87.
+Final status of the 24-hour run (2026-12-21 18:56 PT):
+- Counts of the README index: 57 green (45 solved, 12 disproved), 85 half, 46 yellow, 49 red. At the start of the run: 42, 65, 43, 87. At the merge of pull request #2: 43, 74, 46, 74.
+- Recorded after 16:30 PT: N174, N123, N073, N012, N148, N063 (green); stronger results on N190 (b), N054 (all complex measures), N095 (item (29) for all C^2 fields of the class with a power-law spectrum; every level for the band-limited ensembles), N051/N052 (slabs, half-space theorem), N013 (rank three, Rajchman measure),
+  N127 (one Lambda(4)-set for all exponents above 4; blind reconstruction of level 2), N123 (body of buoyancy: planar bodies for every centre of homothety, and more generally if the body of buoyancy is an affine image of the body; bodies K = -K whose reflections have normals that span R^n); a remark on N097/N098 (status unchanged). See PROGRESS.md.
+- Last additions (18:49 and 18:55 PT; status and counts unchanged; they are on the sheets, not in the papers): N012: if all internal moves are admissible and the bonus is finite, the Bellman equation has a solution whenever the Bellman function is finite, so solvability is necessary also outside Theorem 1; N063: matchings and transportations with tails exp(-cR^4) for every translation-invariant simple process with sub-Gaussian smooth statistics at all scales >= 1; N123, body of buoyancy, K = -K, n >= 4: it is enough that the normals of the reflections span a hyperplane.
+- Papers final since the merge (17): `local-asymmetry-sharp`, `invariant-colouring-gap`, `bernstein-extremal-structure`, `busemann-k-intersection`, `cube-poincare-duality`, `cauchy-pv-zero-density`, `nodal-upper-tail-plane`, `nodal-upper-tail-ensembles`, `log-integrability-spectra`, `positivity-volume-analytic`, `busemann-petty-revolution`, `almost-intertwiners-singular`, `flotation-homothety-symmetric`, `gef-zeros-weakly-correlated-lattice`, `reverse-jensen-gauge`, `beurling-constructive-sharp`, `bellman-equation-viscosity`.
+  The first twelve were read once more by a third reader (`CONFIRM.md`). The earlier papers `flotation-homothety` and `quasisymmetry-scale` have notes that their open questions were answered.
+- Ideas with one check only, not recorded: Proposition M of `targets/natural-upper-tail-bandlimited/blind_reconstruction_L.md` (N095: limit constant of the mean number of components at levels other than 0); the rate in Theorem 4 of N148 is not sharp.
+- Before publication somebody should look at Beurling, Collected Works, Vol. 1, Chapter III, Section 7 ("Two remarks on the Bernstein class", pp. 416-420) for N148, and follow the announcement of Pete and Timar (October 2026) for N063 and N073.
 - Literature: N044, N079, N177 found solved (preprints, each checked independently in full).
 - Verified this run (hostile audit + blind reconstruction; recorded on the sheets, in problems.yaml and in each AUDIT.md):
+  - N081, red → green: the double logarithm is removed from the local asymmetry bound (`targets/local-asymmetry-sharp/`, 14:26 PT).
+  - N083, half → green: question (a), the wavelength is the slowest scale (same target, 14:26 PT).
+  - N002, red → green: the strong (A_{p,0}) condition in infinite dimensions; what it gives, and the sharp power loss in the imbedding theorem (`targets/strong-ap0-infinite/`, 15:39 PT).
+  - N194, red → green: negative answer to the question of Lyons and Schramm in a strong form (`targets/invariant-colouring-gap/`, 14:20 PT).
+  - N155, red → green: Conjecture 7.1 of Nazarov–Peherstorfer–Volberg–Yuditskii with the right-hand side sgn(x)|x|^p (`targets/bernstein-extremal-structure/`, 14:20 PT).
   - N100, red → half: a localization of Tolsa's theorem (`targets/lin-boundary-uniqueness/`).
   - N186: the tilt inequality. The attack was stopped by the policy on AI-claimed problems.
   - N191, half (stronger): positive packing measure for badly approximable ratios (a.e. bounded-type ratio,
     a dimension-1 set of b, one computable ratio).
   - N095, half (stronger): upper tail at speed R (two-sided concentration at speed R), speed R² for large components,
     second conditional route; (LB2) false.
+  - N095, half (stronger), 2026-12-21 15:03 PT (`targets/natural-upper-tail-tube/`, item (25)): the upper tail at the speed of the area for planar white-noise fields with a kernel holomorphic in a tube and
+    ∫e^(−b|ξ|)|q̂|^(−2) < ∞, every level; so part (a) holds for them.
+  - N095, half (stronger), 2026-12-21 15:35 PT (`targets/natural-upper-tail-{bf,kostlan,bandlimited}/`, items (26)–(28)): the upper tail at speed R², n, T² for Bargmann–Fock and all spectral densities between two Gaussians,
+    Kostlan's ensemble, trigonometric and band-limited ensembles, every m ≥ 2; for m = 2 both parts of the question hold for these fields and ensembles. Lemma U is proved. Open: the natural speed of the upper tail for m ≥ 3.
   - N196, red → half: two finite subgroups generating an infinite group; every Cayley graph of p3; two-ended dichotomy;
     then (constructor C) all 17 wallpaper groups, the (Z/2)²-quotient criterion and the nilpotent dichotomy.
   - N162, half (stronger): the separated complex Key Lemma fails on the disc for every τ, A, C (binary Leja stacks).
@@ -140,6 +179,17 @@ Status at 2026-12-21 11:11 PT:
     for nodal domains; 4 vol_g(ℝX)σ²_BF on the double cover; Kostlan on ℝP^m along all n (even n for m ≥ 3 new; self-antipodal
     variance o(n^{m/2})). Proof of item (6) run on ℝX with an integral over the base point (one singular point per crossing; DLM06,
     MM15). New for m ≥ 2 (m = 1 known). Hostile audit A (F1–F4) and blind A (P1–P5 VALID, one theorem with weights 1, 2, 0) passed.
+  - N180 Dini nonlinearities, item (viii), half (2026-12-21 12:52 PT; `targets/dini-threshold/`, recorded_commit aa578254): D𝒢 Dini
+    on bounded sets, sup‖D𝒢‖ < 1 ⇒ C¹ solutions for every bounded self-adjoint A; α-Hölder endpoint. New as far as we can tell only for
+    indefinite A (A ≥ 0: Muramatu–Tojima 2001; Hölder: Tanabe, Campanato, Acquistapace–Terreni, Arendt–Batty–Bu). Hostile audit A
+    (F1–F5) and blind A (P1–P7 VALID, own key lemma) both passed.
+  - N095 high-frequency spectral spikes (nodal holes from spectral mass at high frequency), item (23), half (2026-12-21 11:46 PT;
+    `targets/spike-lower-tail/`, recorded_commit 8522c49c).
+  - N094 band-limited upper bound, item (9), half (2026-12-21 11:33 PT; `targets/bandlimited-variance-upper/`, recorded_commit
+    49c21f51: T^{3m/2}, and T^{(3m−1)/2} on spheres and flat tori); upgraded 2026-12-21 12:36 PT to T^{(3m−1)/2} on every closed
+    manifold (`targets/bandlimited-variance-lebesgue/`, recorded_commit 294bb15b): Lebesgue constants of the band projector ≲
+    T^{(m−1)/2}, classical (Hörmander 1968–69, Seeger 1991 p. 472), proved by finite propagation speed (Sogge 2002 §3). Hostile audit A
+    (F1–F6 sheet text) and blind A (P1–P4 VALID) both passed.
   - N095 long-range fields, half (stronger) (2026-12-21 09:57 PT; `targets/longrange-lower-tail/`, recorded_commit 2bfe4313,
     item (20)): F = q*W, |∂^αq| ≤ A(1+|x|)^{−β} (|α| ≤ 3), m/2 < β ≤ m: lower tail at speed R^{2β−m} (R^m/log²R for β = m) in every
     dimension and at every level, exact when q ≥ a(1+|x|)^{−β}; spectral version for p ≍ |λ|^{2β−2m} near 0; {N = 0} within log R.
@@ -170,6 +220,16 @@ Status at 2026-12-21 11:11 PT:
     matching iff the group is not Z ⋉ Δ with |Δ| odd, for every S, and then every free Borel action has a Borel perfect matching.
     New for non-abelian Γ with non-bipartite S (bipartite: BKS; abelian: Weilacher Thm 2). Hostile audit E (F1–F5, version 4
     confirmed) and blind E (level 1, then level 2 from the lemma statements: everything VALID, case B′ included) both passed.
+  - N095(b) band-limited ensembles, half (stronger) (2026-12-21 13:34 PT; `targets/bandlimited-upper-tail/`, recorded_commit ade6a4eb, item (24)):
+    for V = 0 on the unit spheres 𝕊^m (0 ≤ α < 1) and on ℝ^m/2πℤ^m (0 < α < 1), m ≥ 2, the upper tail at speed T, components of diameter
+    ≥ δ/T at speed T² (m = 2) and T^{m/(m−1)} (m ≥ 3); with item (19) two-sided concentration at speed T, also for nodal domains. Hostile
+    audit A (no gap; F1–F6 sheet text and credit) and blind A (P1–P4 VALID, one theorem with five hypotheses, isoperimetric bulk) both
+    passed. Open: the natural speed T^m (attacked below).
+  - N225 long-range white-noise fields at high levels, half (stronger) (2026-12-21 13:34 PT; `targets/highlevel-variance-order/`,
+    recorded_commit ade6a4eb, item (10)): Morse inequalities for ν_ES, ν_LS in every dimension; both strictly decreasing above an
+    explicit crude level ℓ_*; Var N_⋆ ≥ cR^{2d−α}L(R) there for every 0 < α < d (exact order under the extra hypotheses of (9)), balls
+    included. Hostile audit A (no gap; F1–F6: credit to McAuley–Muirhead's lattice result, sheet text, one sentence on balls) and
+    blind A (P1–P6 VALID by one inequality) both passed.
 - In flight:
   - Sixth pass (`targets/SIXTH_PASS_CANDIDATES.md`, launched 2026-12-21 00:31 PT), four constructors:
     - N094 follow-up, the trigonometric ensemble on T^m (bc-644584fa, `targets/trig-variance/`): VERIFIED 2026-12-21 03:25 PT
@@ -360,6 +420,97 @@ Status at 2026-12-21 11:11 PT:
     three short grade-A candidates, constructors to deliver by about 13:30 PT). Twelfth-pass reserve R1 launched at the same
     time as its own target: N180, a Dini modulus of DG forces C¹ solutions for every A, stretch the square-Dini conjecture B6
     (constructor bc-e50a70df, `targets/dini-threshold/`, grade B, due about 13:15 PT).
+    Constructor A DONE 12:11 PT (md5 80dc4590…, 773 lines): PROVED Theorem D (Dini modulus of DG ⇒ C¹ solutions, any A; identity
+    K′A = −K(I−P_0), interior estimate uniform in A, L² Campanato iteration), Corollary D′ (α-Hölder endpoint of (vii)), Cm (commuting
+    ⇒ Lipschitz, no modulus), S (example (v): no Dini modulus along the curve, exact order (log 1/r)^{−1/2}); B6 NOT CLAIMED (Lemma W
+    proved false, Proposition WF). Hostile audit A (bc-14742999, 12:47 PT, md5 79dc62f0…): VALID WITH FIXES, sheet text and credits only.
+    Blind A (bc-2e832ca7, 12:49 PT, md5 39d37663…): P1–P7 VALID. **VERIFIED 12:52 PT → N180 item (viii)** (commit aa578254; paper revision
+    2.2, credits only). Target closed.
+    Planner DONE 11:37 PT, `targets/THIRTEENTH_PASS_CANDIDATES.md` (md5 0d563156…, 459 lines; it ran one read-only git status,
+    nothing else). Two candidates, both in the nodal block. Constructors launched 11:40 PT (same VM):
+      - rank 1, N225: Theorem M — Morse inequalities ν_ES(ℓ) − ν_ES(ℓ+δ) ≥ ∫(p_d − p_{d−1}) (and with −p_0 for ν_LS), the
+        conditional Hessian −(u/σ²)Λ + Z at high levels, hence D⁺ν_⋆ < 0 on [ℓ_0, ∞) in every dimension without isotropy and
+        Var N_⋆ ≥ cR^{2d−α}L(R) at every |ℓ| ≥ ℓ_0 via item (9) (bc-40c39bef, `targets/highlevel-variance-order/`, grade A,
+        due about 13:10 PT);
+        Constructor A DONE 12:21 PT (md5 082918c0…, 972 lines; code_A), PROVED: Theorem M(a)–(c), an explicit crude threshold ℓ_*,
+        balls, and (c) for every 0 < α < d (finite-R comparison with an error proportional to the level shift replaces the only use
+        of α < 2 in item (9)). Proposed as a new item after (9). Fresh hostile audit A bc-4220ce21 and blind A (level 1, claims
+        P1–P7) bc-2a0bde17 launched 12:33 PT, due about 13:45 PT. Both DONE (13:11 and 12:59 PT), VERIFIED 13:34 PT →
+        recorded above (item (10)); target closed.
+      - rank 2, N095(b): the upper tail for band-limited ensembles, Theorem B_T on flat tori with annular cutoffs first (grade A,
+        close to item (14)), then B_S on the round S^2 (A−) and S^m, m ≥ 3 (B): speed T for N, T^{m/(m−1)} for N^{≥δ}
+        (bc-e10fb570, `targets/bandlimited-upper-tail/`, due about 13:35 PT).
+        Constructor A DONE 12:21 PT (md5 d018b14e…, 502 lines, 112 kB: read in parts; code_A), PROVED: B_T (flat tori, every m ≥ 2),
+        B_S on 𝕊² (speeds T and T²) and on 𝕊^m, m ≥ 3 (speeds T and T^{m/(m−1)}); two-sided at speed T with (19), also for nodal
+        domains. New inputs on the sphere: smooth spectral split with an independent thin shell, and a tube integral on the
+        complexified sphere that is diagonal in the coefficients. Proposed as a new item after (23). Fresh hostile audit A
+        bc-2d89f62d and blind A (level 1, claims P1–P5) bc-ce7e77bb launched 12:33 PT, due about 13:50 PT. Both DONE (12:57 and
+        13:03 PT), VERIFIED 13:34 PT → recorded above (item (24)); target closed.
+    Reserves: R1 split rank 2 between sphere and torus constructors; R2 N225 (9) for 2 ≤ α < d at very high levels (grade C).
+  - Papers in progress (launched 14:22 PT): `paper/invariant-colouring-gap/` (N194, bc-069d37e7, draft due 15:30 PT) and `paper/bernstein-extremal-structure/`
+    (N155, bc-4c5c2bab, draft due 15:35 PT), and `paper/local-asymmetry-sharp/` (N081/N083(a), bc-6d4e00e4, launched 14:28 PT, draft due 15:40 PT); each needs two
+    independent paper audits.
+  - Natural-speed attack on N095 (upper tail at speed (linear scale)², natural for m = 2): plan `targets/NATURAL_SPEED_BRIEF.md` (peaks,
+    deterministic counts, averaging lemma, k chosen points, Kergin–window decoupling, big boxes; unverified). Four constructors launched
+    13:32 PT, same VM, report due 14:50 PT, hard 15:00 PT; then fresh hostile audits and level-1 blinds, recording before 17:30 PT:
+      - A, Bargmann–Fock on ℝ^m: bc-6fff0d9f, `targets/natural-upper-tail-bf/`. DONE 14:20 PT (md5 6ee07822…, 588 lines): CLAIMED PROVED, speed R² for every
+        m ≥ 2 and every level (exact for m = 2), joint tails without separation, one-box tail, components of diameter ≥ δ at speed R³ for m = 3.
+        Audit bc-e5f75880 (due 15:50 PT), blind bc-dae673fc (due 15:55 PT), launched 14:25 PT;
+      - B, band-limited on 𝕋^m and 𝕊^m: bc-99ca1e52, `targets/natural-upper-tail-bandlimited/`. DONE 14:18 PT (md5 44227920…, 453 lines): CLAIMED PROVED,
+        speed T² on tori, spheres and (R²) for stationary band-limited fields on ℝ^m. Audit bc-d88e212e (due 15:50 PT), blind bc-9548e850 (due 15:55 PT),
+        launched 14:25 PT;
+      - C, Kostlan on 𝕊^m: bc-1741304f, `targets/natural-upper-tail-kostlan/`. DONE 14:05 PT (md5 eaecf64b…, 513 lines): CLAIMED PROVED, speed n for every
+        m ≥ 2 and every level (natural for m = 2), joint tails, optimality for m = 2. Audit bc-a427735f, blind bc-3cd01510, launched 14:19 PT, due 15:40–15:45 PT;
+      - D, tube class on ℝ^m (simplest case): bc-6b7143ec, `targets/natural-upper-tail-tube/`. DONE 14:15 PT (md5 c71ebba5…, 529 lines): CLAIMED PROVED, speed R²
+        for every m ≥ 2 and every level under (H) and (L) (natural for m = 2), components of diameter ≥ δ at speed R³ for m = 3. Audit bc-182dc78b, blind bc-97ee0b1c,
+        launched 14:19 PT, due 15:40–15:45 PT.
+  - Fourteenth pass (fresh eyes on open sheets, after the change of settings): brief `targets/FOURTEENTH_PASS_BRIEF.md`; eight constructors launched
+    12:46–12:48 PT, same VM:
+      - fixed target N155 (Conjecture 7.1 of Nazarov–Peherstorfer–Volberg–Yuditskii: extremal function for |x|^p; argument principle for the
+        polynomial extremals, boundary injectivity from E sin v sinh u = |sin(πp/2)||x|^p, Hurwitz limit, converse): bc-8ca0d632,
+        `targets/bernstein-extremal-structure/`. DONE 13:28 PT (md5 bf0dca89…, 503 lines): CLAIMED PROVED for every p > 0 not an even
+        integer, with right-hand side sgn(x)|x|^p (the printed form for p = 1; false as printed for p ≠ 1); classification of all
+        symmetric solutions (one for each L ≥ L_0, none below). Hostile audit A bc-4a12bbf5 and blind A (claims B1–B9) bc-5a97e203
+        launched 13:38 PT; both DONE (14:07 and 14:08 PT), VERIFIED 14:20 PT → N155 green (commit 3baaf633); target closed;
+      - fixed target N194 (chromatic number 3, invariant chromatic number ≥ 2^n on F_N × Z^n; torus-knot example): bc-bb55455f,
+        `targets/invariant-colouring-gap/`. DONE 13:36 PT (md5 a144020b…, 671 lines): CLAIMED PROVED, on F_2 every pair 3 ≤ k ≤ K occurs as
+        (χ, χ_inv); infinite set with χ = 3 and measurable recurrence; periodic colourings; other groups. Hostile audit A bc-517a3cb9
+        and blind A (claims C1–C8) bc-282ee91a launched 13:38 PT; both DONE (14:04 and 14:05 PT), VERIFIED 14:20 PT → N194 green (commit 3baaf633); target closed;
+      - own choice within one area, due 14:20 PT, hard 14:45 PT: weighted/Bellman bc-3f80af9b (hint: N002), Riesz transforms bc-5201a2e0
+        (hint: N054), convex geometry bc-d67cdc25 (hint: N118), uncertainty/lacunary bc-3a4b76da (hint: N127), probability/cube
+        bc-cd121e92, analytic functions/evolution bc-b9112bfb (hint: N227).
+        The last one chose N081 and N083(a), `targets/local-asymmetry-sharp/`. DONE 13:26 PT (md5 9eef120d…, 445 lines): CLAIMED PROVED,
+        ratio ≥ a(g)/log λ on every smooth closed surface (no loss), and radii of asymmetry ≤ C/log λ are O(λ^{−1/2}); similarity
+        principle for g = φu + iv/φ. Hostile audit A bc-8e7c34ae and blind A (claims A1–A5) bc-91f96be2 launched 13:38 PT, due 14:55 PT.
+        Audit DONE 14:03 PT (md5 3f85bc50…): VALID WITH FIXES (wording and credit only); its Remark R1 (a better rate in Theorem 4) is unverified.
+        Blind DONE 14:18 PT (md5 3dbb643f…): A1–A4 VALID by a different route. VERIFIED 14:26 PT → N081 green, N083 green (commit 89e7b929). Extensions E1 (measurable coefficients)
+        and E2 = R1 (log²): audit B bc-019c1e60, blind B bc-6762e399, launched 14:26 PT, due 15:35–15:40 PT.
+        The other five DONE 13:35–13:49 PT, all with claims; hostile audits and level-1 blinds launched about 14:10 PT, due 15:25–15:40 PT:
+          - N207 and N205, `targets/cube-poincare-duality/` (md5 11c33c87…, 273 lines): CLAIMED PROVED, E|f|^p − |Ef|^p ≤ E|∇f|^p for real f on the
+            cube, every n, 4/3 ≤ p ≤ 2; so c_p = T_p = 1 there (exact sum-of-squares certificate at q = 4, interpolation, duality).
+            Audit bc-ed7167b0, blind bc-3317b1ec;
+          - N118, `targets/busemann-k-intersection/` (md5 59b3d808…, 470 lines): CLAIMED PROVED for all star bodies if k divides n, k < n/2, with
+            the equality case; asymptotic answer for all k < n/2. Open: k not dividing n. Audit bc-857720a7, blind bc-563e57ba;
+          - N054, `targets/cauchy-pv-zero-density/` (md5 aa9c4303…, 553 lines): CLAIMED PROVED, positive atomless solutions are rectifiable and
+            absolutely continuous with respect to arc length; no solutions of zero linear density. Audit bc-b7fd207c, blind bc-3d8e4c73;
+          - N127, `targets/lambda-p-log-integrability/` (md5 982c6ab3…, 434 lines): CLAIMED PROVED, finite forms of both directions, (c)_p ⇒
+            Λ(2), necessary conditions, a test family; the conjecture stays open. Audit bc-2a20c78f, blind bc-b2c23f29;
+          - N002, `targets/strong-ap0-infinite/` (md5 8836070a…, 477 lines): CLAIMED PROVED, strong (A_{p,0}) in infinite dimensions gives no
+            imbedding theorem, sharp power growth N^{β+o(1)}; sharp exponent for bases of Hilbert spaces. Audit bc-f544138d, blind bc-c2d94ef2.
+    Then a fresh hostile audit and a fresh level-1 blind for each complete result, recording before 17:30 PT.
+  - Seventeenth pass (the last one; brief `targets/SEVENTEENTH_PASS_BRIEF.md`), launched 15:44 PT, reports due 16:50 PT, hard 17:00 PT; hostile
+    audits and level-1 blinds 17:00–17:55 PT; nothing is recorded after 18:30 PT:
+      - fixed targets: S1, N095 for planar fields of finite smoothness (bc-6fff0d9f, `targets/upper-tail-finite-smoothness/`); S2, N174 (bc-94de6c9a,
+        `targets/reverse-jensen/`); S3, N073 (bc-5b52c553, `targets/weakly-correlated-lattice/`);
+      - own choice in one area: weighted/Bellman bc-3f80af9b, approximation and lemniscates bc-8ca0d632, Riesz transforms bc-5201a2e0, convex geometry
+        bc-d67cdc25, probability and fractals bc-bb55455f, analytic functions and evolution bc-b9112bfb.
+  - Two papers on N095 at the natural speed, launched 15:46 PT, drafts due 16:55 PT, hard 17:05 PT, then two paper audits each:
+    `paper/nodal-upper-tail-plane/` (stationary planar fields, items (25), (26); bc-6b7143ec) and `paper/nodal-upper-tail-ensembles/` (Kostlan,
+    trigonometric and band-limited ensembles, items (27), (28); bc-1741304f).
+  - Fifteenth pass (last; brief `targets/FIFTEENTH_PASS_BRIEF.md`): three fixed targets, constructors launched 14:15 PT, due 15:35 PT, hard 15:50 PT:
+      - N149, a Jacobi counterpart of Simon's higher-order Szegő conjecture: bc-2527ccd4, `targets/jacobi-simon-counterpart/`;
+      - N127, does log-integrability imply Λ(q)?: bc-2a4d48be, `targets/lambda-p-direction-two/`;
+      - N139, is U(𝕋) large?: bc-bf87b095, `targets/u-large-bang/`.
   - Twelfth pass: planner (bc-d143410a) DONE 10:18 PT, `targets/TWELFTH_PASS_CANDIDATES.md` (md5 29d3d16a…, 414 lines): two
     candidates, both in the nodal block with a grade-A core; outside it nothing reached grade A (reserves: R1 the N180 Dini
     threshold, grade B; R2 Theorem S(e) as its own target; R3 N145 gap case, grade C; R4 the N095 (19) upper tail, only after
@@ -373,12 +524,34 @@ Status at 2026-12-21 11:11 PT:
         8.1–8.3) and C10.1 (a lower tail at speed R^m forces p ≤ C log(2+|λ|)). Mechanism credited to Feldheim–Feldheim–Lakshmi
         Priya Prop. 1.1 (m = 1) and item (18); new as far as we can tell. Hostile audit A bc-2b012092 and blind A (level 1, claims
         P1–P7) bc-dc5c0378 launched 11:04 PT, due about 12:50 PT.
+        Blind A DONE 11:35 PT (md5 c74bc24b…, 462 lines): P1–P6 VALID (own proofs; P1 with ½ for ⅛; inner probabilities for P1–P3,
+        Lemma 6.1 measurability for P5–P6), P7 VALID as far as the searches go (Hegde one-line special cases noted). Waiting for
+        hostile audit A.
+        Hostile audit A DONE 11:43 PT (md5 24367aeb…, 437 lines): VALID WITH FIXES (F1–F4, F9 sheet text; F5–F8 record);
+        NEW AS FAR AS WE CAN TELL. VERIFIED 11:46 PT → N095 item (23) (after (22)). TARGET CLOSED.
       - rank 2, N094: Var N(f_T) ≤ CT^m(1 + T^m∫∫|K̃_T|) ≤ CT^{3m/2} for band-limited ensembles (0 ≤ α < 1) on every closed
         manifold; fallbacks the round S^m and annular torus cutoffs (bc-e521c3b0, `targets/bandlimited-variance-upper/`, grade A−).
         Constructor A DONE 10:58 PT (md5 86deabbe…, 801 lines; code_A sphere checks), PROVED: (V1), (V2) Var N, Var Ω ≤ CT^{3m/2} on
         every closed manifold (truncation N_K = min(N, K); local Weyl law only), (V3) T^{(3m−1)/2} on round S^m and flat T^m (constant V;
         Szegő, Yudin). Euclidean (V1) known (BMM25 Thm 4); rest new as far as we can tell. Hostile audit A bc-52b8030f and blind A
         (level 1, claims P1–P6) bc-6f47321a launched 11:01 PT, due about 12:45 PT.
+        Hostile audit A DONE 11:24 PT (md5 8b13927c…, 426 lines): VALID WITH FIXES (F1 placement after item (8), F2 header, F3 Lebesgue
+        constants classical, F4 neutral What remains); R3: T^{(3m−1)/2} on every closed manifold by the classical Lebesgue-constant
+        bound, recommended as a follow-up target. Waiting for blind A. Follow-up target `targets/bandlimited-variance-lebesgue/`
+        (Theorem L: sup_x∫|K_T(x,·)| ≲ T^{(m−1)/2} on every closed manifold, hence T^{(3m−1)/2} with (V1)) sent to constructor
+        bc-e521c3b0 at 11:31 PT, due about 12:15 PT; then a fresh hostile audit and blind.
+        Blind A DONE 11:28 PT (md5 89968f90…, 516 lines): P1–P5 VALID (own Theorem R; pointwise normalised field; Szegő summation
+        by orthogonality), P6 consistent. VERIFIED 11:33 PT → N094 item (9) (after (8); F1–F4 applied). TARGET CLOSED.
+        Follow-up `targets/bandlimited-variance-lebesgue/`: constructor A (bc-e521c3b0) DONE 11:45 PT (md5 1d2e9fb4…, 428 lines),
+        PROVED (L1) sup_x∫|K_T(x,·)| ≲ T^{(m−1)/2} on every closed manifold (Sogge 2002 §3 finite-propagation-speed route, local Weyl
+        law cited), (L2) ∬|K̃_T| ≲ T^{−(m+1)/2}, (L3) Var N, Var Ω ≲ T^{(3m−1)/2} with (V1); proposes an upgrade of item (9).
+        Fresh hostile audit A bc-12209c6d and blind A (level 1, claims P1–P5; bandlimited-variance-upper forbidden to it) bc-56786bad
+        launched 11:49 PT, due about 13:15 PT. Blind A DONE 12:08 PT (md5 cb958aa4…, 326 lines): P1–P4 VALID (own proofs; P1 by
+        smoothing + finite propagation speed + Hörmander 1968 Thm 5.1 cluster bound; P4 by Darboux, also Kushpel Thm 1), P5: P3 part
+        confirmed, P1 part not certified (Colzani–Travaglini 1991 not obtainable; review only).
+        Hostile audit A DONE 12:18 PT (md5 adac7a02…, 387 lines; code_audit_A): VALID WITH FIXES F1–F6, all sheet text (local Weyl
+        law = Hörmander 1968 Thm 1.1; L² bound = Hörmander 1969 Thm 6.1; (L1) in print in Seeger 1991 p. 472). VERIFIED 12:35 PT →
+        N094 item (9) upgraded to T^{(3m−1)/2} on every closed manifold. TARGET CLOSED.
   - Eleventh pass: planner (bc-b9c7a872) DONE 09:31 PT, `targets/ELEVENTH_PASS_CANDIDATES.md` (md5 961061fe…, 375 lines): three
     candidates, all transplants or short arguments on half sheets; nothing outside the nodal block reached grade A (best reserve:
     the N180 Dini threshold, grade B). Constructors launched 09:36 PT (same VM):
@@ -567,7 +740,7 @@ Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRES
 - Continue from the current state and the pending audits, blind reconstructions and revisions; do not restart.
 - Attack only problems verified STILL OPEN (literature_status STILL OPEN after the openness check).
 - Green (or half) disks only after a hostile audit AND a blind reconstruction.
-- Author line exactly 'Curated by Paata Ivanisvili'. Commits by Paata Ivanishvili <ivanishvili.paata@gmail.com>, no Co-authored-by. Never
+- Author line exactly 'Curated by Paata Ivanisvili'. Commits by Paata Ivanishvili, no Co-authored-by. Never
   include any company or work e-mail address in any file, commit message or PR (nzsanitize.py redacts such addresses).
 - The repository is being made PUBLIC. Another agent changes the README intro to 'A public collection of open problems found in Fedor
   Nazarov's papers, assembled by Grok Bot' with smaller status disks so rows fit. DONE in commit 2121ef03 (11:11 PT), which changed README.md AND
@@ -2844,7 +3017,7 @@ not sum to the number of problems. Claims under audit are listed under the table
 Do not edit STATE.md with scripted find-next-bullet slicing (that is what truncated it at 14:55 PT); use exact-string replacements or rewrite it whole.
 
 ## Git
-Commits authored "Paata Ivanishvili <ivanishvili.paata@gmail.com>", no Co-authored-by trailer: `/home/ubuntu/bin/nzcommit "msg" [nopush]`
+Commits authored "Paata Ivanishvili", no Co-authored-by trailer: `/home/ubuntu/bin/nzcommit "msg" [nopush]`
 (runs `/home/ubuntu/bin/nzsanitize.py`, hooks dir `/home/ubuntu/nz-hooks` with only the secret scanners). `.gitignore` keeps target logs
 (`!targets/**/*.log`, `!targets/**/*.out`); paper outputs must be `.txt`.
 
@@ -2852,3 +3025,12 @@ Commits authored "Paata Ivanishvili <ivanishvili.paata@gmail.com>", no Co-author
   so README rebuilds keep it). Integrated by rebase. That manual rebase gave commit 3eb2a3e a committer field other than Paata (author is Paata);
   it was not rewritten (that would need a force push on main). The helper nzcommit now integrates remote changes itself with Paata as author AND
   committer, and push failures are retried after a rebase.
+- 2026-12-21 14:35 PT: sixteenth pass launched, 8 constructors (second targets; brief `targets/SIXTEENTH_PASS_BRIEF.md`): F2 bc-cd121e92 (N207/N205, q = 6 and 8; `targets/cube-poincare-even-exponents/`), A2 bc-8ca0d632, B2 bc-3f80af9b, C2 bc-5201a2e0, D2 bc-d67cdc25,
+  E2 bc-3a4b76da, H2 bc-bb55455f, G2 bc-b9112bfb. Reports 15:50 PT, hard deadline 16:05 PT; then audit + blind per result; last recording 17:45 PT. Paper on N207/N205: bc-877e04da (`paper/cube-poincare-duality/`), draft due 15:45 PT.
+- 2026-12-21 14:41 PT: N118 recorded (commit 5ee694c1; counts now 46 / 47 / 74 / 70). Paper: bc-3f46f201 (`paper/busemann-k-intersection/`), draft due 16:00 PT. N207/N205 and N127: one check passed each, the other pending. N054: both reports nearly complete.
+- 2026-12-21 14:43 PT: N054 recorded (commit be1a9e38; counts now 46 / 47 / 75 / 69). Paper: bc-ae191aad (`paper/cauchy-pv-zero-density/`), draft due 16:05 PT.
+- 2026-12-21 14:45 PT: N127 recorded (commit 46362b6b; counts now 46 / 47 / 76 / 68). N194 paper audits: bc-63d545c2 (1), bc-31bc492e (2), due 16:10 PT. N002: audit passed ("answer"); waiting for blind A (bc-c2d94ef2), then record as answered and start a paper on the sharp growth of unconditional constants.
+- 2026-12-21 17:25 PT: N148 recorded as solved in the stated sense (commit be49d52e; counts now 46 / 56 / 86 / 49). All six papers of the 16:20 PT batch passed both paper audits; merge workers (due 17:42, hard 17:48 PT): N013 bc-d9ec3b8e, N084/N227 bc-39934c08, N108/N112/N113 bc-0a3d4896, N127/N128 bc-96b3ef46, N095(a) bc-ad9ca38b, N095(b) bc-9a57b733.
+  Flotation paper (N123): paper audits bc-21aa0cd4 (1), bc-18cbde4c (2), due 17:52 PT. Papers being written (due 17:52 PT): N073/N063 bc-a8d55f17, N174 bc-0263078b, N148 bc-5158b47c, N012 bc-63ef8e78.
+  Results in checks: buoyancy in the plane (N123; audit bc-b2fa7c56, blind bc-c6b73128, 17:45 PT); half-space theorem (N052/N051; audit bc-6860f3cf, 18:00 PT); supplements, due 18:10 PT, audit / blind: R6 for N095 bc-2ca51776 / bc-1df1cea4; buoyancy of unconditional bodies for N123 bc-84a1f128 / bc-e8cb3963; one Λ(4)-set for all exponents for N127 bc-d2658fa5 / bc-ebe1abb5;
+  one-sided wave operators in rank three for N013 bc-3f1c3427 / bc-68cbe07d. Last recording 18:30 PT, final assembly 18:35 PT, final report before 19:05 PT.

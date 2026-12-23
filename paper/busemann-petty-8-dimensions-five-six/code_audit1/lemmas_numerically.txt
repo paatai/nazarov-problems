@@ -1,0 +1,14 @@
+# Curated by Paata Ivanisvili
+n = 5: largest error of the derivative of the antiderivative 2.7e-10
+n = 6: largest error of the derivative of the antiderivative 4.2e-10
+Lemma 4.1, g = 0: minimum 0.0
+Lemma 6.4: minimum of left side - right side 4.3e-11; (6.5): minimum of right side - left side 1.4e-14, largest error for x = 1/v 3.1e-12
+Proposition 8.1: 719 bodies; smallest differences in (8.1): 1.6e-08, 8.8e-09
+  n = 3: mean of y/(1+y)^2 = 0.1333333336, (n-1)/(n(n+2)) = 0.1333333333
+  n = 4: mean of y/(1+y)^2 = 0.1250000003, (n-1)/(n(n+2)) = 0.1250000000
+  n = 5: mean of y/(1+y)^2 = 0.1142857146, (n-1)/(n(n+2)) = 0.1142857143
+  n = 8: mean of y/(1+y)^2 = 0.0875000004, (n-1)/(n(n+2)) = 0.0875000000
+  n = 15: mean of y/(1+y)^2 = 0.0549019611, (n-1)/(n(n+2)) = 0.0549019608
+Lemma 8.2: smallest quotient left/right in the first inequality 1.0197, right/left in the second one 1.2241 (both must be >= 1)
+Lemma 8.3, n = 3, eps = 1/108, 40 star bodies: largest log(quotient)/(eps(0.556n+1.556)) = 0.1536 (must be <= 1); largest |H_0|/(eps(n+1)) = 0.1881 (bound 0.556/sqrt 2 = 0.3932)
+   largest component of rho_{TK}^{n-1} of degree 2 (must be 0): 5.8e-08

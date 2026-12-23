@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+Target large-spaces-4 (N141, N142), constructor A. Time: Tue Dec 22 06:49:32 AM PST 2026
+Status: PARTIAL. The core FD-Q3, hence N141 and N142, is still open. No solution was found.
+Claims (blind_statements_A.md, all proved in constructor_A.md):
+Thm 1: for bodies K in B_2^m with d(K) >= 1 - eps, eps <= c_0: L(K) <= C(1 + (ln(em) exp(-c_0/sqrt(eps)))^kappa), kappa = ln2/ln(3/2),
+   so L(K) is bounded by an absolute constant if ln(em) <= exp(c_0/sqrt(eps)); and L(K) <= 1 + C eps^(1/8) if ln(em) <= exp(c_0 eps^(-1/4)).
+Thm 2: for every eps > 0 and N there is K with d(K) = L(K) = 1 such that no N sign vectors tau^i satisfy max_i h_K(tau^i b) > eps|b| for all b >= 0, b != 0.
+Prop 3: L(K) > Lambda >= 2/c gives a martingale bounded by 4 in the norm h_K, with steps +-2 a_j e_j up to a bounded drift and square function >= c^2 Lambda;
+   hence L(K) <= 16 M^2/c^2 for martingale cotype 2 (known class, new short proof).
+Smallest open case: is L(K) bounded for all K with d(K) >= c_1, for some fixed c_1 < 1?
+md5 constructor_A.md: d276c16303c727d5fe1ee88ef47ed539
+md5 blind_statements_A.md: fa5198a1fb6fbd04469213bab49484fd
+md5 blind_hints_A.md: ef9c726c28abf8d7077f62986107a6e1

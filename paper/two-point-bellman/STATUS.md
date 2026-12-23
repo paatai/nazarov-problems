@@ -145,3 +145,7 @@ files: `main.tex` md5 04dc9894d11d5ad07aee0f1585b45408, `main.pdf` md5 dea744187
   correctly (its R1 bounded-range statement now exactly right); optional changes add no unlisted claim; clean build, PDF current, metadata fine;
   `exact_checks.py` byte-identical. Status: **FINAL** (passed two independent paper audits).
 
+## Version 1.1 (2026-12-21 23:08 PT; the L¹ constant, and open question (2))
+
+**Version 1.1 (two notes, three references).** The sharp L¹ constant √(π/2) is named (sheet N206), and open question (2) says that Λ_2pt(p) ≠ 1/c_p for 4/3 ≤ p < 2 (`paper/cube-poincare-duality`, Corollary 1.1 and Section 6.3). No theorem, proof or number changed. Exact old and new text: `REVISIONS.md`, section "Version 1.1".
+`main.tex` md5 `e3edec8517fc2b9d9d8ec3a23c0fdad1`, `main.pdf` md5 `2ea857a0425b562c9fc11e0aad7321d9`, 12 pages; clean log. The paper stays FINAL.

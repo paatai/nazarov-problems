@@ -1,0 +1,1037 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Ahlfors-David regular reflectionless measures in codimension at least two},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\mass}{\mathbf{M}}
+\newcommand{\sfb}{\mathsf{b}}
+\newcommand{\sfB}{\mathsf{B}}
+\newcommand{\sfD}{\mathsf{D}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rest}{\llcorner}
+\newcommand{\pair}[1]{\langle R(#1\mu),1\rangle_\mu}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\dv}{div}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Lip}{Lip}
+
+\begin{document}
+
+\title[Reflectionless measures in codimension at least two]{Ahlfors--David regular reflectionless measures\\ in codimension at least two}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42B20, 28A75; Secondary 28A78, 31B15, 49Q15}
+\keywords{Reflectionless measure, Riesz transform, Ahlfors--David regular measure, flat measure, uniform measure, area-minimizing chain, chain modulo two, singular set, Hausdorff dimension}
+
+\begin{abstract}
+A measure $\mu$ on $\R^d$ is reflectionless for the $n$-dimensional Riesz transform if, in a weak and renormalized sense, the Riesz transform of $\mu$ is constant on the support of $\mu$. Jaye and Nazarov asked whether every $n$-dimensional Ahlfors--David regular reflectionless measure is flat, that is, a constant multiple of the Hausdorff measure on an $n$-plane. The answer is yes for $n=1$ and for $n=d-1$. We study the open case $2\le n\le d-2$. We prove that such a measure is flat if every ball of radius $r$ centred on the support has measure $cr^n$ with a constant $c$, and more generally if the quotient of the two constants of Ahlfors--David regularity is close to $1$. If $d\le11$ or $\min(n,d-n)\le3$, we prove flatness for conical measures, and for all measures whose support, as an $n$-dimensional chain modulo~$2$, has a boundary of locally finite mass; this includes all measures whose support is a Lipschitz graph. For the same $n$ and $d$ we describe the singular set of a measure of this kind that is not flat, if there is one. Near each of its points the singular set has dimension larger than $n-1$. Its components are unbounded, and from each of its points starts a curve in the singular set along which the potential of the measure decreases at least linearly. The proofs use area-minimizing chains, on which the potential is subharmonic, and a quadratic form that is nonnegative for these $n$ and $d$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question}\label{ss:question}
+Let $1\le n<d$ be integers and
+\[
+K(x)=\frac{x}{|x|^{n+1}}\qquad(x\in\R^d\setminus\{0\}).
+\]
+In this paper a \emph{measure} is a nonnegative Borel measure on $\R^d$ that is finite on bounded sets, $B(x,r)$ is the open ball with centre $x$ and radius $r$, and $B_r=B(0,r)$. A measure $\mu\ne0$ is \emph{$n$-Ahlfors--David regular}, or \emph{$n$-AD-regular}, if there are constants $0<c_0\le C_0<\infty$ with
+\begin{equation}\label{eq:AD}
+c_0r^n\le\mu(B(x,r))\le C_0r^n\qquad\text{for all }x\in\supp\mu\text{ and all }r>0.
+\end{equation}
+Let $\mu$ be such a measure, and let $f$ be a real-valued Lipschitz function on $\R^d$ with compact support and $\int f\,d\mu=0$. Choose $N$ with $\supp f\subset B_{N/2}$ and put
+\begin{equation}\label{eq:pairing}
+\pair f=\frac12\iint_{B_N\times B_N}K(x-y)\bigl(f(y)-f(x)\bigr)\,d\mu(x)\,d\mu(y)+\int_{|x|\ge N}\int K(x-y)f(y)\,d\mu(y)\,d\mu(x).
+\end{equation}
+Both integrals converge absolutely, and the vector $\pair f\in\R^d$ does not depend on $N$; see \cite[Section~2.3]{JN19} and \cite[Section~2.1]{Flat}. The measure $\mu$ is \emph{reflectionless} (for the $n$-dimensional Riesz transform) if $\pair f=0$ for all such $f$. Formally $\pair f=-\int f\,R\mu\,d\mu$ with $R\mu=K*\mu$. So $\mu$ is reflectionless if $R\mu$, suitably renormalized at infinity, is constant on $\supp\mu$ in a weak sense.
+
+We call $\mu$ \emph{flat} if $\mu=c\,\cH^n\rest L$, where $L$ is an affine $n$-plane, $\cH^n\rest L$ is the $n$-dimensional Hausdorff measure on $L$, and $c>0$ is a constant. By symmetry, every flat measure is reflectionless. Jaye and Nazarov asked for the converse. In their notation $s$ is the dimension, $0<s<d$.
+\begin{quote}
+If $s\in\mathbb Z$, and $\mu$ is $s$-AD regular, then does $\mu$ coincide with a constant multiple of the $s$-dimensional Hausdorff measure restricted to an $s$-plane? \cite[Question~1.2(b)]{JN19}
+\end{quote}
+Tolsa states the question for all measures with $\mu(B(x,r))\le Cr^n$ \cite[Question~4.10]{Tol26}. The interest of the question comes from the problem of David and Semmes \cite{DS93}: is an $n$-AD-regular measure uniformly rectifiable if its $n$-dimensional Riesz transform is bounded in $L^2(\mu)$? By \cite[Proposition~3.1]{JN19} a positive answer to the question of Jaye and Nazarov for some $n$ gives a positive answer to this problem for the same $n$.
+
+The answer is known to be yes for $n=1$ (see \cite[Proposition~8.5 of the arXiv version]{JN14} for $d=2$, where the Cauchy transform is assumed to be bounded in $L^2(\mu)$, and the remark after \cite[Question~4.10]{Tol26} for all $d$) and for $n=d-1$ \cite[Theorem~1]{Flat}. The proof for $n=d-1$ uses that $K$ is then the gradient of a harmonic function. For $2\le n\le d-2$ this is not the case, and the question is open. Jaye and Nazarov describe the difficulty of this range as follows: ``The main challenge is to come up with techniques that can apply to intermediate cases in which neither the Menger curvature formula, nor the strong maximum principle, is readily available'' \cite[Section~1.3]{JN19}. In this paper we prove that the answer is yes for several classes of measures, and we show what a measure that is not flat would have to look like.
+
+\subsection{The potential and the singular set}\label{ss:potential}
+From now on let $2\le n<d$ and $\Phi(x)=-|x|^{1-n}/(n-1)$, so that $\nabla\Phi=K$. For $0<c_0\le C_0$ let $\cR=\cR(d,n,c_0,C_0)$ be the set of all measures on $\R^d$ that satisfy \eqref{eq:AD} with these constants and are reflectionless. For $\mu\in\cR$ we write $\Sigma=\supp\mu$.
+
+Every $\mu\in\cR$ has a \emph{potential}. This is a Lipschitz function $u$ on $\R^d$, unique up to an additive constant, whose gradient off $\Sigma$ is the renormalized Riesz transform of $\mu$. The renormalization is fixed by the condition that $\mu$ is reflectionless; formally, $\nabla u$ vanishes on $\Sigma$. The exact definition is in Proposition~\ref{pr:pot}. For example, the potential of $\kappa\,\cH^n\rest L$ is $b\kappa\dist(\cdot,L)$ with
+\begin{equation}\label{eq:b}
+b=\int_{\R^n}\frac{dy}{(1+|y|^2)^{(n+1)/2}} .
+\end{equation}
+
+A point $x\in\Sigma$ is \emph{regular} if $\Sigma$ is an $n$-dimensional $C^1$ submanifold of $\R^d$ in a neighbourhood of $x$. Otherwise it is \emph{singular}. Let $S$ be the set of singular points. It is closed, and $\Sigma\setminus S$ is an $n$-dimensional $C^1$ submanifold. In Section~\ref{s:prelim} we show that $\cH^n(S)=0$ and that $u$ is locally constant on $\Sigma\setminus S$.
+
+We use chains modulo~$2$ \cite{Fle66}. A rectifiable $k$-chain is a bounded countably $k$-rectifiable Borel set $Y$ with $\cH^k(Y)<\infty$, where sets of $\cH^k$-measure zero are neglected. The sum of two chains is their symmetric difference, $\partial Y$ is the boundary of $Y$, and the \emph{mass} of $Y$ is $\cH^k(Y)$. Since $\cH^n(S)=0$, every bounded Borel set $A\subset\Sigma$ is a rectifiable $n$-chain. We denote this chain by $[A]$. Its boundary $\partial[A]$ is a flat $(n-1)$-chain, and its mass can be infinite.
+
+\subsection{Results for all dimensions}\label{ss:all}
+\begin{theorem}\label{th:pinch}
+Let $2\le n<d$. There is a number $\kappa_0>0$, which depends only on $d$ and $n$, with the following property. If $\mu$ is a reflectionless measure on $\R^d$ with $c_0r^n\le\mu(B(x,r))\le(1+\kappa_0)c_0r^n$ for all $x\in\supp\mu$, all $r>0$ and some $c_0>0$, then $\mu$ is flat. In particular, a reflectionless measure is flat if there is $c>0$ with $\mu(B(x,r))=c\,r^n$ for all $x\in\supp\mu$ and $r>0$.
+\end{theorem}
+
+Measures with the property in the last sentence are called \emph{$n$-uniform}. For $n\ge3$ and $d>n$ there are $n$-uniform measures that are not flat, for example a multiple of the Hausdorff measure on the cone $\{x_4^2=x_1^2+x_2^2+x_3^2\}$ in $\R^4$ \cite{KoP87}. So these measures are not reflectionless.
+
+\begin{theorem}\label{th:mass}
+Let $2\le n<d$, and let $\mu\in\cR$ with potential $u$.
+\begin{enumerate}
+\item[(i)] The restriction of $u$ to every affine $(n+1)$-plane $F$ is subharmonic. Its Laplacian at a point $x\in F\setminus\Sigma$ is
+\begin{equation}\label{eq:lapF}
+\Delta_Fu(x)=(n+1)\int\frac{\dist(y,F)^2}{|x-y|^{n+3}}\,d\mu(y).
+\end{equation}
+If it vanishes at one point of $F\setminus\Sigma$, then $\mu$ is flat.
+\item[(ii)] Let $A\subset\Sigma\setminus S$ be a bounded Borel set, and let $Y$ be a rectifiable $n$-chain with $\partial Y=\partial[A]$. Then
+\begin{equation}\label{eq:sharp}
+b\,\mu(A\setminus Y)\le\int_{Y\setminus\Sigma}|\nabla u|\,d\cH^n .
+\end{equation}
+In particular, $\cH^n(A)\le C\,\cH^n(Y)$, where $C$ depends only on $d,n,c_0,C_0$.
+\item[(iii)] There is no nonempty compact set $Z\subset\Sigma$ that is relatively open in $\Sigma$ and satisfies $\cH^{n-1}(Z\cap S)=0$. In particular, no compact $n$-dimensional $C^1$ submanifold of $\R^d$ is a relatively open subset of $\Sigma$.
+\end{enumerate}
+\end{theorem}
+
+If $\mu$ is flat, then $|\nabla u|$ is constant off $\Sigma$, and \eqref{eq:sharp} says that $\cH^n(A)\le\cH^n(Y)$ if $\cH^n(Y\cap\Sigma)=0$. So the constant $b$ is best possible. Section~\ref{ss:more} contains two more results. First, $\mu$ is flat if there are an affine $(n+1)$-plane $F$ and an affine function $q$ on $F$ such that $\{x\in F:u(x)+q(x)>0\}$ is not connected. Second, if $d=n+2$, then a point of $\Sigma$ that lies on the boundary of a ball in $\R^d\setminus\Sigma$ is regular.
+
+\subsection{Results for good pairs}\label{ss:good}
+Let $\psi=\Gamma'/\Gamma$. We call the pair $(n,d)$ \emph{good} if $2\le n<d$ and
+\begin{equation}\label{eq:good}
+\psi\Bigl(\frac n2\Bigr)+\psi\Bigl(\frac{d-n}2\Bigr)\le\psi\Bigl(\frac32\Bigr)+\psi\Bigl(\frac{d+1}2\Bigr).
+\end{equation}
+By \cite[Corollary~1.3]{RSF} this holds if and only if $d\le11$, or $\min(n,d-n)\le3$, or $\min(n,d-n)=4$ and $d\le15$, or $\min(n,d-n)=5$ and $d=12$. The first pair that is not good is $n=6$, $d=12$. For good pairs a quadratic form that belongs to the Riesz transform is nonnegative; see Section~\ref{s:form}.
+
+We say that $\partial[\Sigma]$ has \emph{locally finite mass} if $\partial[\Sigma\cap B_R]$ has finite mass for arbitrarily large $R$. A measure $\mu$ is \emph{conical} if there is a point $x\in\R^d$ with $\mu(x+\lambda A)=\lambda^n\mu(x+A)$ for all $\lambda>0$ and all Borel sets $A$.
+
+\begin{theorem}\label{th:flat}
+Let $(n,d)$ be a good pair, and let $\mu\in\cR$ with potential $u$. Then $\mu$ is flat in each of the following cases.
+\begin{enumerate}
+\item[(i)] There is an affine function $\ell$ on $\R^d$ with $u\ge\ell$ on $\Sigma$.
+\item[(ii)] $\mu$ is conical.
+\item[(iii)] $\partial[\Sigma]$ has locally finite mass.
+\item[(iv)] $\cH^{n-1}(S\cap\{u=\tau\})=0$ for every $\tau\in\R$.
+\end{enumerate}
+\end{theorem}
+
+Case (iii) applies if $\Sigma$ is the graph of a Lipschitz map $\R^n\to\R^{d-n}$, or the image of $\R^n$ under a bi-Lipschitz map, or more generally if every point of $\Sigma$ has a neighbourhood in $\Sigma$ that is bi-Lipschitz equivalent to an open subset of $\R^n$ (Section~\ref{ss:examples}). It also applies if $S=\emptyset$.
+
+\begin{theorem}\label{th:sing}
+Let $(n,d)$ be a good pair, and let $\mu\in\cR$ be a measure that is not flat, with potential $u$. Then $S\ne\emptyset$, and there are positive constants $\alpha,\alpha',\lambda_0,c$, which depend only on $d,n,c_0,C_0$, such that the following statements hold for all $x\in S$ and $r>0$.
+\begin{enumerate}
+\item[(i)] The $(n-1+\alpha)$-dimensional Hausdorff content of $S\cap B(x,r)$ is at least $c\,r^{n-1+\alpha}$. So $\dim_{\cH}(S\cap B(x,r))\ge n-1+\alpha$. On the other hand, the upper Minkowski dimension of $S\cap B(x,r)$ is at most $n-\alpha'$.
+\item[(ii)] For every affine $(n-1)$-plane $\Pi$ there is $y\in S\cap B(x,r)$ with $\dist(y,\Pi)\ge c\,r$.
+\item[(iii)] There is a map $\gamma:[0,\infty)\to S$ with $\gamma(0)=x$, $|\gamma(s)-\gamma(t)|\le|s-t|$ and $u(\gamma(t))\le u(x)-\lambda_0t$ for all $s,t\ge0$.
+\item[(iv)] Every connected component of $S$, of $\Sigma$ and of $\{y\in\Sigma:u(y)\le t\}$, $t\in\R$, is unbounded.
+\item[(v)] If $z\in\Sigma\setminus S$, then the set $\Sigma\cap B(z,c\dist(z,S))$ is contained in one connected $C^1$ graph over a part of an $n$-plane, and $u$ is constant on this set.
+\item[(vi)] Let $W$ be a linear subspace of $\R^d$ and $\xi\in W$ such that $S+w=S$ and $u(y+w)=u(y)+\xi\cdot w$ for all $y\in S$ and $w\in W$. Then $\xi=0$ and $\dim W\le n-2$. In particular, $\mu$ is not invariant under the translations of an $(n-1)$-dimensional linear subspace.
+\end{enumerate}
+\end{theorem}
+
+By (iii) the function $u$ is unbounded from below on $S$. The next theorem describes the measures for which $u$ decreases on $S$ as slowly as possible. For $\mu\in\cR$ and $x\in S(\mu)$ let
+\begin{equation}\label{eq:Dmu}
+D_\mu(x)=\sup_{y\in S(\mu),\ y\ne x}\frac{u(x)-u(y)}{|x-y|},
+\end{equation}
+where $S(\mu)$ is the singular set and $u$ is the potential of $\mu$.
+
+\begin{theorem}\label{th:extremal}
+Let $(n,d)$ be a good pair, and suppose that $\cR=\cR(d,n,c_0,C_0)$ contains a measure that is not flat. Let $\lambda_0$ be the infimum of $D_\mu(x)$ over all $\mu\in\cR$ and $x\in S(\mu)$.
+\begin{enumerate}
+\item[(i)] We have $\lambda_0>0$, and Theorem~\ref{th:sing}\textup{(iii)} holds with this number $\lambda_0$.
+\item[(ii)] There are $\mu\in\cR$, a potential $u$ of $\mu$ and a unit vector $e$ such that
+\begin{equation}\label{eq:line}
+te\in S,\quad u(te)=-\lambda_0t\quad\text{for all }t\in\R,\qquad u(y)\ge-\lambda_0\,y\cdot e\quad\text{for all }y\in S .
+\end{equation}
+\item[(iii)] If $\mu\in\cR$, its potential $u$ and $e$ satisfy \eqref{eq:line}, then there are points $y\in\Sigma\setminus S$ with $u(y)<-\lambda_0\,y\cdot e$.
+\item[(iv)] There is $\lambda_1>\lambda_0$ such that for every $\mu\in\cR$ that is not flat the Lipschitz constant of $u|_S$ is at least $\lambda_1$.
+\end{enumerate}
+\end{theorem}
+
+So for good pairs it would be enough to exclude the measures with \eqref{eq:line}.
+
+\subsection{What was known}\label{ss:known}
+Theorems~\ref{th:pinch}--\ref{th:extremal} are new as far as we know, except for the following parts and special cases.
+
+For $n=d-1$ all measures in $\cR$ are flat \cite[Theorem~1]{Flat}. In every codimension a measure $\mu\in\cR$ is flat if $\Sigma$ lies in an affine $(n+1)$-plane \cite[Section~8.3]{Flat}, or if one of its blow-downs is close to an $n$-plane \cite[Theorem~3]{Flat}. We use these results. Chen, Liu and Liu \cite{CLL26} (unrefereed preprint) proved for all $1\le n<d$ that a reflectionless measure whose Riesz transform is bounded in $L^2(\mu)$ is flat if it coincides with a flat measure outside a ball, or if it is carried by a Lipschitz graph whose height has finite energy and whose density is bounded above and below and is an $L^2$ perturbation of a constant. For AD-regular measures both statements follow from \cite[Theorem~3]{Flat}, and for good pairs Theorem~\ref{th:flat}(iii) needs neither the finite energy nor the condition on the density at infinity.
+
+The truncated Riesz transforms of $\mu\in\cR$ are bounded on $\Sigma$. So, by the $T(1)$ theorem, the Riesz transform is bounded in $L^2(\mu)$, and $\mu$ is uniformly rectifiable by the solution of the problem of David and Semmes: see \cite{NToV14} for $n=d-1$, \cite[Theorem~1.6]{RSF} for good pairs, and the unrefereed preprint \cite{UR26} for $2\le n\le d-2$. Together with Lemma~\ref{le:graph} this implies $\cH^n(S)=0$ and, since the constants are uniform, also the bound for the Minkowski dimension in Theorem~\ref{th:sing}(i). But it says nothing about large scales around a fixed point, and we do not know how to derive a classification of reflectionless measures from it. We give a short direct proof of these two facts. It uses balls of the complement that touch the support, as in the work of Nazarov, Tolsa and Volberg \cite[Section~10]{NToV14} for $n=d-1$, and an induction on the dimension of the space that contains the support, as in \cite[Lemma~2.4]{UR26}.
+
+The work of Eiderman, Nazarov and Volberg \cite{ENV14} on $d-1<s<d$ and that of Nazarov, Tolsa and Volberg \cite{NToV14} on $s=d-1$ use a maximum principle for the $s$-dimensional Riesz transform. For integers $1\le s\le d-2$ it is an open problem whether such a principle holds; see Eiderman and Nazarov \cite{EN18}. The maximum principle that we use is a different one: the potential is subharmonic on $(n+1)$-dimensional minimal surfaces. That $\Phi(\cdot-y)$ has this property is classical; see \cite[Lemma~2]{Cho90} and, for the function $\log|\cdot-y|$ on surfaces in $\R^3$, \cite{BR33}. Functions whose Hessian has a nonnegative trace on all planes of a given dimension were studied by Harvey and Lawson \cite{HL13}; for Riesz potentials of measures with compact support the first statement of Theorem~\ref{th:mass}(i) is contained in \cite[Propositions~10.2 and~10.3 of the arXiv version]{HL14}. For $n=d-1$ the inequality \eqref{eq:sharp} follows from the divergence theorem. For level surfaces of solutions of $\dv(\sigma\nabla u)=0$ a similar minimality is due to Nachman, Tamasan and Timonov \cite[Theorem~2.6]{NTT10}.
+
+Preiss \cite{Pre87} proved that $n$-uniform measures are flat for $n\le2$. Kirchheim and Preiss \cite{KP02} proved that the support of a uniform measure is a real analytic variety, which we use, and Tolsa \cite{Tol15} proved that uniform measures are uniformly rectifiable. The identity behind Theorem~\ref{th:pinch} is, in another form, an identity of Engelstein and Guill\'en-Mola for uniform measures \cite[Lemma~3.1]{EGM25}. In contrast to Theorem~\ref{th:sing}(i), the singular set of an $n$-uniform measure has dimension at most $n-3$ if $n\ge3$ \cite{Nim17}. Reflectionless measures are a weaker analogue of the symmetric measures of Mattila, for which $\int_{B(x,r)}(y-x)\,d\mu(y)=0$ for all $x\in\supp\mu$ and $r>0$. Symmetric measures were used by Mattila \cite{Mat95a} and by Mattila and Preiss \cite{MP95} in their work on principal values and rectifiability; see also Tolsa \cite{Tol08}.
+
+That one gains a positive power in Theorem~\ref{th:sing}(i) by a compactness argument is not unusual. Bishop and Jones \cite{BJ97} and David \cite{Dav04} proved lower bounds of this kind for sets that satisfy a topological condition and are far from planes at all points and scales. For general compact sets, Fraser, Howroyd, K\"aenm\"aki and Yu \cite{FHKY19} and Balka, Orgov\'anyi and Rutar \cite[Theorem~B]{BOR24} (unrefereed preprint) study the smallest sets among the limits of rescaled copies.
+
+\subsection{Idea of the proofs}\label{ss:idea}
+Let $T$ be an $(n+1)$-dimensional area-minimizing chain whose boundary contains a piece $A$ of $\Sigma\setminus S$. The potential $u$ is subharmonic on $T$. Near $A$ it has a corner: near $x\in A$ it is close to $u(x)+b\kappa(x)\dist(\cdot,\Sigma)$, where $\kappa(x)$ is the density of $\mu$ at $x$. So the Laplacian of $u$ on $T$ has a mass of at least $b\,\mu(A)$ near $A$. On the other hand, by the first variation of the area this mass is at most the integral of $|\nabla u|$ over the rest of the boundary of $T$. This is \eqref{eq:sharp}. It says that a piece of $\Sigma\setminus S$ cannot be replaced by a much smaller one with the same boundary. In particular, if a level set $\{x\in\Sigma\setminus S:u(x)=\tau\}$ has no boundary, then its measure in balls of radius $r$ around its points is at least $c\,r^n$. Therefore there are only boundedly many levels of this kind.
+
+For good pairs we use a quadratic form from \cite{RSF}. For $x\in\Sigma$ it is a sum of squares of averages of $\mu$ around $x$, and the reflectionless condition expresses it by the values of $u-u(x)$ on $\Sigma$. If $u-u(x)$ is not too negative far away from $x$, the form stays bounded, and it follows that the blow-downs of $\mu$ at $x$ are conical. For conical measures the relation is so precise that they are flat. This gives Theorem~\ref{th:flat}(i),(ii). In case (iii) we show first that the boundary is zero. Otherwise a blow-up at a typical point of the boundary has a support whose boundary is an $(n-1)$-plane. For this blow-up all level sets of the potential except one have no boundary. So the potential takes finitely many values on the support, and the blow-up is flat by case (i), a contradiction. If the boundary is zero, the same argument gives flatness.
+
+Theorem~\ref{th:sing} is derived from Theorem~\ref{th:flat} by compactness. For example, if $S\cap B(x,r)$ could be covered by $C\eps^{1-n}$ balls of radius $\eps r$ for arbitrarily small $\eps$, then one could cut out these balls and would obtain, in a limit, a support with a boundary of locally finite mass near a singular point. The curves in Theorem~\ref{th:sing}(iii) are limits of polygons with short edges and vertices in $S$ along which $u$ decreases with a slope close to $\lambda_0$. If $D_\mu(x)=\lambda_0$, then the curve that starts at $x$ is a half-line, and a limit of translations along this half-line gives a measure with \eqref{eq:line}.
+
+Theorem~\ref{th:mass} is proved in Section~\ref{s:mass}, Theorem~\ref{th:pinch} in Section~\ref{s:uniform}, Theorem~\ref{th:flat} in Sections~\ref{s:form} and~\ref{s:boundary}, and Theorems~\ref{th:sing} and~\ref{th:extremal} in Section~\ref{s:sing}.
+
+\subsection{What stays open}\label{ss:open}
+The question of Jaye and Nazarov stays open for $2\le n\le d-2$. For good pairs one has to exclude the measures in Theorem~\ref{th:extremal}(ii); by Theorem~\ref{th:sing} their singular sets are large. By Theorem~\ref{th:extremal}(iii) these measures have pieces of $\Sigma\setminus S$ on which $u$ is smaller than the linear function in \eqref{eq:line}, and we do not know how to exclude such pieces. For pairs that are not good, all with $d\ge12$, we do not even know whether a measure in $\cR$ is flat if its support is a Lipschitz graph or if it is conical; see Section~\ref{s:remarks}. The question of Tolsa for measures without the lower bound in \eqref{eq:AD} is open for all $2\le n\le d-1$.
+
+\emph{Note added on 22 December 2026.} There are partial results for all pairs $2\le n<d$, good or not \cite{FV}. A measure in $\cR$ is flat if $\cH^n$ on $\Sigma$ is a stationary varifold, if $\Sigma$ is a locally finite union of $n$-dimensional convex polyhedra, or if $\Sigma$ is a closed $C^2$ submanifold whose mean curvature belongs to $L^n$. If the pair $(n,d)$ is good and the measure is not flat, then the first variation of $\Sigma$ has infinite mass in every ball centred at a point of $S$. If the pair $(n-1,d-1)$ is good, then a conical measure in $\cR$ that is not flat has $S=\{0\}$; this concerns $n=4$, $d\ge16$, and a few other pairs that are not good. The question of Jaye and Nazarov is still open for $2\le n\le d-2$.
+
+\section{Preliminaries}\label{s:prelim}
+
+Throughout, $2\le n<d$ and $\mu\in\cR=\cR(d,n,c_0,C_0)$. The letters $C$ and $c$ denote positive constants that depend only on $d,n,c_0,C_0$ and may change from line to line; other dependences are indicated. We write $\omega_n$ for the volume of the unit ball of $\R^n$, and $\mu_{a,r}(A)=r^{-n}\mu(a+rA)$ for $a\in\R^d$, $r>0$. Measures $\mu_j$ converge to $\mu$ if $\int\chi\,d\mu_j\to\int\chi\,d\mu$ for all continuous functions $\chi$ with compact support. If several measures occur, we write $S(\mu)$ for the singular set of $\mu$, and $\Sigma_j$, $u_j$ for the support and the potential of $\mu_j$.
+
+\subsection{Facts that we use}\label{ss:facts}
+The facts (F1)--(F7) are proved in \cite{Flat} for all $1\le n<d$. For all $x\in\R^d$ and $r>0$
+\begin{equation}\label{eq:basic}
+\mu(B(x,r))\le Cr^n,\qquad\int_{B(x,r)}|x-y|^{1-n}\,d\mu(y)\le Cr,\qquad\int_{|x-y|\ge r}|x-y|^{-n-1}\,d\mu(y)\le\frac Cr,
+\end{equation}
+and $C^{-1}\mu(A)\le\cH^n(A)\le C\mu(A)$ for all Borel sets $A\subset\Sigma$ \cite[Section~2.1]{Flat}.
+
+(F1) If $T$ is a similarity of $\R^d$ with factor $r$, then the measure $A\mapsto r^{-n}\mu(T(A))$ belongs to $\cR$. In particular $\mu_{a,r}\in\cR$.
+
+(F2) \emph{Compactness} \cite[Lemma~2.1]{Flat}. Let $\mu_j\in\cR$, and suppose that the supports of the $\mu_j$ meet a fixed ball. Then a subsequence converges to a measure $\mu\in\cR$. If $\mu_j\to\mu$ in $\cR$, $x_j\in\Sigma_j$ and $x_j\to x$, then $x\in\Sigma$; and every point of $\Sigma$ is the limit of a sequence of points $x_j\in\Sigma_j$.
+
+(F3) \cite[Lemma~2.2]{Flat}. If $x\in\Sigma$ and $0<r<R$, then $\bigl|\int_{r\le|y-x|<R}K(y-x)\,d\mu(y)\bigr|\le C$.
+
+(F4) \cite[Lemma~2.3]{Flat}. Let $z\in\Sigma$, $\varrho>0$, $|e|=1$, and $(y-z)\cdot e\le|y-z|^2/(2\varrho)$ for all $y\in\Sigma\cap B(z,\varrho)$. Then $\int_{B(z,\varrho)}|(y-z)\cdot e|\,|y-z|^{-n-1}\,d\mu(y)\le C$. The hypothesis holds if $B(p,\varrho)\cap\Sigma=\emptyset$, $|z-p|=\varrho$ and $e=(p-z)/\varrho$.
+
+(F5) \cite[Section~8.3]{Flat}. If $\Sigma$ is contained in an affine $(n+1)$-plane, then $\mu$ is flat.
+
+For $x\in\Sigma$ and $r>0$ let
+\[
+E(x,r)=\inf_P\Bigl(r^{-n-2}\int_{B(x,r)}\dist(y,P)^2\,d\mu(y)\Bigr)^{1/2},\qquad\cE(x,r)=\sup_{R\ge r}\Bigl(\frac rR\Bigr)^{1/2}E(x,R),
+\]
+where $P$ runs through all affine $n$-planes; so $E\le C$. If $x,z\in\Sigma$ and $B(x,r)\subset B(z,R)$, then $E(x,r)\le(R/r)^{(n+2)/2}E(z,R)$. If $\mu_j\to\mu$ in $\cR$, $x_j\in\Sigma_j$, $x_j\to x$ and $r<r'$, then \cite[(3.2)]{Flat}
+\begin{equation}\label{eq:Elim}
+\limsup_jE_{\mu_j}(x_j,r)\le\Bigl(\frac{r'}r\Bigr)^{\frac{n+2}2}E_\mu(x,r'),\qquad E_\mu(x,r)\le\Bigl(\frac{r'}r\Bigr)^{\frac{n+2}2}\liminf_jE_{\mu_j}(x_j,r').
+\end{equation}
+
+(F6) \cite[Theorem~3]{Flat}. There is $\eps_0>0$, depending only on $d,n,c_0,C_0$, such that $\mu$ is flat if $\liminf_{R\to\infty}E(x_0,R)<\eps_0$ for one $x_0\in\Sigma$.
+
+(F7) \cite[Lemma~3.1 and Corollary~3.5]{Flat}. For every sufficiently small $\eps'>0$ there are $\delta\in(0,1)$ and $\eps>0$, depending only on $\eps',d,n,c_0,C_0$, such that $E(x,r)\le\eps$ implies $\cE(x,s)\le\eps'(s/(\delta r))^{1/2}$ for $0<s\le\delta r$. If $P$, $P'$ are affine $n$-planes, $x\in\Sigma$, $\varrho>0$ and $t^2=\varrho^{-n-2}\int_{B(x,\varrho)}(\dist(y,P)^2+\dist(y,P')^2)\,d\mu(y)$, then the orthogonal projections to the linear spaces parallel to $P$ and $P'$ differ in norm by at most $Ct$.
+
+A \emph{blow-up} of $\mu$ at $x\in\Sigma$ is a limit of measures $\mu_{x,r_j}$ with $r_j\to0$. A \emph{blow-down} is such a limit with $r_j\to\infty$. By (F1) and (F2) they exist along subsequences of every sequence, and they belong to $\cR$. By (F6) and \eqref{eq:Elim}, $\mu$ is flat if one of its blow-downs is flat.
+
+\subsection{The potential}\label{ss:pot}
+For a Lipschitz function $\varphi$ with compact support and a bounded Borel set $G$ that contains a neighbourhood of $\supp\varphi$ let
+\[
+I_G(\varphi)=\frac12\iint_{G\times G}K(x-y)\bigl(\varphi(y)-\varphi(x)\bigr)\,d\mu(x)\,d\mu(y).
+\]
+
+\begin{proposition}\label{pr:pot}
+Let $\mu\in\cR$.
+\begin{enumerate}
+\item[(i)] There is a Lipschitz function $u$ on $\R^d$, unique up to an additive constant, that is smooth on $\R^d\setminus\Sigma$ and satisfies
+\begin{equation}\label{eq:grad}
+\nabla u(x)\int\varphi\,d\mu=\int\varphi\,d\mu\int_GK(x-y)\,d\mu(y)+I_G(\varphi)+\int\varphi(\xi)\int_{\R^d\setminus G}\bigl[K(x-y)-K(\xi-y)\bigr]d\mu(y)\,d\mu(\xi)
+\end{equation}
+for all $x\in\R^d\setminus\Sigma$ and all $\varphi$, $G$ as above. Its Lipschitz constant is at most a number $\Lambda$ that depends only on $d,n,c_0,C_0$.
+\item[(ii)] For every $\delta>0$ there is a vector $V(\delta)\in\R^d$ with $|V(\delta)|\le C$ such that for all $y\in\R^d$
+\begin{equation}\label{eq:rep}
+u(y)-u(0)=\int_{|z|<\delta}\bigl[\Phi(y-z)-\Phi(z)\bigr]d\mu(z)+\int_{|z|\ge\delta}\bigl[\Phi(y-z)-\Phi(z)+y\cdot K(z)\bigr]d\mu(z)+y\cdot V(\delta).
+\end{equation}
+\item[(iii)] If $N>0$ and $X$ is a Lipschitz vector field on $\R^d$ with compact support in $B_N$, then
+\begin{multline}\label{eq:field}
+\frac12\iint_{B_N\times B_N}K(x-y)\cdot\bigl(X(x)-X(y)\bigr)d\mu(x)\,d\mu(y)\\
++\int X(x)\cdot\int_{|y|\ge N}\bigl[K(x-y)+K(y)\bigr]d\mu(y)\,d\mu(x)=-V(N)\cdot\int X\,d\mu .
+\end{multline}
+\end{enumerate}
+\end{proposition}
+
+Formally, \eqref{eq:grad} says that $\nabla u(x)\int\varphi\,d\mu=\int\varphi(\xi)\bigl(R\mu(x)-R\mu(\xi)\bigr)d\mu(\xi)$. Up to its sign, $\nabla u$ is the renormalized transform of Jaye and Nazarov \cite[Section~3.8 of the arXiv version]{JN18}, and its boundedness is Corollary~7.2 there. For $n=d-1$ see also \cite[Proposition~4.1]{Flat}.
+
+\begin{proof}
+(i) Let $P_x(\varphi)$ be the right side of \eqref{eq:grad}. By \eqref{eq:basic} the last integral converges absolutely. If $G\subset G'$, then $I_{G'}(\varphi)=I_G(\varphi)+\int_{G'\setminus G}\int K(\eta-\xi)\varphi(\xi)\,d\mu(\xi)\,d\mu(\eta)$ \cite[(2.2)]{Flat}. Since $K$ is odd, it follows that $P_x(\varphi)$ does not depend on $G$. So $P_x$ is linear in $\varphi$. If $\int f\,d\mu=0$, then the terms with $K(x-y)$ add up to $0$ by Fubini's theorem, and $P_x(f)=\pair f=0$ by \cite[(2.3)]{Flat}. Hence there is a vector $g(x)$ with $P_x(\varphi)=g(x)\int\varphi\,d\mu$ for all $\varphi$.
+
+Let $x\notin\Sigma$, $\rho=\dist(x,\Sigma)$ and $z\in\Sigma$ with $|x-z|=\rho$. Let $\varphi(y)=\varphi_0(|y-z|/\rho)$, where $\varphi_0=1$ on $[0,1]$, $\varphi_0=0$ on $[2,\infty)$ and $\varphi_0$ is linear on $[1,2]$, and let $G=B(z,4\rho)$. Then $m=\int\varphi\,d\mu\ge c_0\rho^n$. We estimate $P_x(\varphi)/m$. The first term is at most $\rho^{-n}\mu(G)\le C$, since $|x-y|\ge\rho$ on $\Sigma$. By \eqref{eq:basic}, $|I_G(\varphi)|\le(2\rho)^{-1}\iint_{G\times G}|\xi-y|^{1-n}\,d\mu\,d\mu\le C\rho^n$. The third term is at most $C\int_{|y-z|\ge4\rho}\rho\,|y-z|^{-n-1}\,d\mu(y)\le C$. So $|g(x)|\le\Lambda$ with a constant $\Lambda=C$.
+
+Fix a Lipschitz function $\psi$ with compact support and $\int\psi\,d\mu=1$ and a ball $G$ that contains a neighbourhood of $\supp\psi$, and put
+\[
+u(x)=\int_G\Phi(x-y)\,d\mu(y)+x\cdot I_G(\psi)+\int\psi(\xi)\int_{\R^d\setminus G}\bigl[\Phi(x-y)-\Phi(\xi-y)-(x-\xi)\cdot K(\xi-y)\bigr]d\mu(y)\,d\mu(\xi).
+\]
+The last bracket is $O(|y|^{-n-1})$ as $|y|\to\infty$, locally uniformly in $x$ and $\xi$. So by \eqref{eq:basic} all integrals converge absolutely, $u$ is continuous, and its distributional gradient is the locally integrable function $g$. Since $\Sigma$ is a Lebesgue null set, $u$ is Lipschitz with constant $\Lambda$. Off $\Sigma$ it is smooth and $\nabla u=g$. Since $\nabla u$ is determined almost everywhere by \eqref{eq:grad}, $u$ is unique up to a constant.
+
+(ii) Let $w_\delta(y)$ be the sum of the two integrals in \eqref{eq:rep}. By \eqref{eq:basic} and Taylor's formula they converge absolutely, $w_\delta$ is continuous, $w_\delta(0)=0$, and
+\begin{equation}\label{eq:gradw}
+\nabla w_\delta(y)=\int_{|z|<\delta}K(y-z)\,d\mu(z)+\int_{|z|\ge\delta}\bigl[K(y-z)+K(z)\bigr]d\mu(z)\qquad(y\notin\Sigma).
+\end{equation}
+By \eqref{eq:grad} with $\varphi=\psi$ and $G=B_N$, where $N$ is large, the vector
+\[
+V(\delta):=\nabla u(y)-\nabla w_\delta(y)=I_{B_N}(\psi)-\int\psi(\xi)\int_{|z|\ge N}\bigl[K(\xi-z)+K(z)\bigr]d\mu(z)\,d\mu(\xi)-\int_{\delta\le|z|<N}K\,d\mu
+\]
+does not depend on $y\notin\Sigma$. This proves \eqref{eq:rep}. Let $|y|\le\delta$. By \eqref{eq:basic}, and by Taylor's formula for $|z|\ge2\delta$, $|w_\delta(y)|\le C\delta$. Since $|u(y)-u(0)|\le\Lambda\delta$, we get $|y\cdot V(\delta)|\le C\delta$ for all these $y$, and $|V(\delta)|\le C$.
+
+(iii) If $\varphi$ has support in $B_N$, then \eqref{eq:grad} with $G=B_N$ and \eqref{eq:gradw} with $\delta=N$ give
+\[
+V(N)\int\varphi\,d\mu=I_{B_N}(\varphi)-\int\varphi(\xi)\int_{|z|\ge N}\bigl[K(\xi-z)+K(z)\bigr]d\mu(z)\,d\mu(\xi).
+\]
+We take the $i$-th component of this identity for the $i$-th component $\varphi$ of $X$ and add.
+\end{proof}
+
+From \eqref{eq:rep} for two values of $\delta$ and from \eqref{eq:grad} we get
+\begin{equation}\label{eq:Vdiff}
+V(\delta')-V(\delta)=\int_{\delta\le|z|<\delta'}K\,d\mu\quad(0<\delta<\delta'),\qquad D^2u(x)=\int D^2\Phi(x-y)\,d\mu(y)\quad(x\notin\Sigma),
+\end{equation}
+where the last integral converges absolutely. We need four more properties of the potential.
+
+(a) \emph{Scaling.} Equation \eqref{eq:grad} is invariant under similarities. So if $T(x)=a+rQx$ with an orthogonal map $Q$, then $r^{-1}u\circ T$ is a potential of $A\mapsto r^{-n}\mu(T(A))$. In particular, $u_{a,r}(z)=(u(a+rz)-u(a))/r$ is the potential of $\mu_{a,r}$ with value $0$ at $0$.
+
+(b) \emph{Flat measures.} The potential of $\kappa\,\cH^n\rest L$ is $b\kappa\dist(\cdot,L)$ up to a constant. To see this, let $L$ be a linear space, $x=h\nu$ with $h>0$ and a unit vector $\nu\perp L$. In \eqref{eq:grad} let $\varphi$ be radial and $G=B_R$. Then $I_G(\varphi)=0$, because the integrand is odd under $(x,y)\mapsto(-x,-y)$, and the third term tends to $0$ as $R\to\infty$. So $\nabla u(x)=\lim_R\kappa\int_{L\cap B_R}K(x-y)\,d\cH^n(y)=\kappa h\nu\int_{\R^n}(h^2+|y|^2)^{-(n+1)/2}\,dy=b\kappa\nu$. By translation the same holds for all $x\notin L$. If the measure is in $\cR$, then $\kappa\in[c,C]$.
+
+(c) \emph{Compactness.} Let $\mu_j\to\mu$ in $\cR$ and $u_j(0)=u(0)=0$. Then $u_j\to u$ locally uniformly. Indeed, let $x\notin\Sigma$. By (F2) the distance of $x$ from $\Sigma_j$ is bounded from below for large $j$. We use \eqref{eq:grad} with $\int\varphi\,d\mu\ne0$ and a ball $G$ with $\mu(\partial G)=0$. All integrals converge as $j\to\infty$, because the integrand of $I_G$ is at most $C_\varphi|x-y|^{1-n}$ and the last inner integral has uniformly small tails. So $\nabla u_j\to\nabla u$ on $\R^d\setminus\Sigma$, and every locally uniform limit of a subsequence of $(u_j)$ has the gradient $\nabla u$ almost everywhere.
+
+(d) \emph{Translations.} If $\mu$ is invariant under the translations by $te$, $t\in\R$, where $|e|=1$, then $u(x+te)=u(x)$ for all $x$ and $t$. Indeed, by uniqueness $u(x+te)-u(x)$ does not depend on $x$; so it is $at$ with a number $a$. The measure $\mu$ is a product of a measure on $e^\perp$ and Lebesgue measure on $\R e$; so it is also invariant under the reflection in $e^\perp$. Hence $u$ is invariant under this reflection up to a constant, which is $0$ because the points of $e^\perp$ are fixed. So $u(te)=u(-te)$ and $a=0$.
+
+\subsection{Regular points}\label{ss:regular}
+\begin{lemma}\label{le:graph}
+There are $\eps_2>0$ and $\delta_0\in(0,\frac14)$, depending only on $d,n,c_0,C_0$, with the following property. Let $x\in\Sigma$, $r>0$, and let $P$ be a linear $n$-plane with
+\begin{equation}\label{eq:flatP}
+\int_{B(x,r)}\dist(y,p_0+P)^2\,d\mu(y)\le\eps_2^2\,r^{n+2}\qquad\text{for some }p_0\in\R^d .
+\end{equation}
+Let $\pi$ be the orthogonal projection to $P$ and $\Delta=\{p\in P:|p-\pi(x)|<2\delta_0r\}$. Then there is a $C^1$ map $g:\Delta\to P^\perp$ with $|Dg|\le\frac1{10}$ and graph $\Gamma=\{p+g(p):p\in\Delta\}$ such that $\Sigma\cap B(x,\delta_0r)\subset\Gamma\subset\Sigma$. The potential $u$ is constant on $\Gamma$. In particular $S\cap B(x,\delta_0r)=\emptyset$.
+\end{lemma}
+
+\begin{proof}
+Let $x=0$ and $r=1$. Let $\eta\in(0,1)$ be a small constant; the conditions on it appear below.
+
+\emph{Step 1.} There is $\eta'\in(0,\eta]$ such that for $y\in\Sigma$ and $s>0$ with $\cE(y,s)\le\eta'$ there are a linear $n$-plane $Q$ and $m\in[0,C]$ with
+\begin{gather}
+|u(q)-u(y)-m\dist(q-y,Q)|\le\eta s\ \text{ for }q\in B(y,4s),\qquad\dist(q-y,Q)\le\eta s\ \text{ for }q\in\Sigma\cap B(y,4s),\label{eq:close1}\\
+\dist(q,\Sigma)\le\eta s\ \text{ for }q\in(y+Q)\cap B(y,4s).\label{eq:close2}
+\end{gather}
+Otherwise there are $\mu_j\in\cR$ with $0\in\Sigma_j$ and $\cE_{\mu_j}(0,1)\to0$ for which this fails with $y=0$, $s=1$. For a limit $\mu$ of a subsequence, $E_\mu(0,R)=0$ for all $R$ by \eqref{eq:Elim}. So $\supp\mu$ lies in an $n$-plane, and $\mu$ is flat by (F5). By (b), (c) in Section~\ref{ss:pot} and by (F2) the statements hold for large $j$, a contradiction.
+
+\emph{Step 2.} By (F7) there is $\delta_1\in(0,\frac14)$ such that, if $\eps_2$ is small enough,
+\begin{equation}\label{eq:decay}
+\cE(y,s)\le\eta'(s/\delta_1)^{1/2}\qquad\text{for }y\in\Sigma\cap B_{1/2},\ 0<s\le\delta_1 .
+\end{equation}
+So Step~1 applies to these $y$ and $s$, with planes $Q(y,s)$, and even with numbers $\eta(s)\le\eta$ in place of $\eta$ such that $\eta(s)\to0$ as $s\to0$, uniformly in $y$. Let $Q^*(y,s)$ be the direction of an optimal plane for $E(y,s)$. We write $|Q-Q'|$ for the norm of the difference of the orthogonal projections to $Q$ and $Q'$. By \eqref{eq:decay} and (F7), $|Q^*(y,s)-Q^*(y,s/2)|\le C\eta'(s/\delta_1)^{1/2}$. So $Q^*(y,s)$ converges to a plane $Q(y)$ as $s\to0$, and $|Q^*(y,s)-Q(y)|\le C\eta'(s/\delta_1)^{1/2}$. In the same way we get for $y,y'\in\Sigma\cap B_{\delta_1/4}$, $0<s\le\delta_1$,
+\begin{equation}\label{eq:planes}
+\begin{gathered}
+|Q(y)-Q(y')|\le C\eta'(|y-y'|/\delta_1)^{1/2},\qquad|Q(y)-P|\le C\eta',\\
+|Q(y,s)-Q(y)|\le C\bigl(\eta(s)+\eta'(s/\delta_1)^{1/2}\bigr).
+\end{gathered}
+\end{equation}
+For the second inequality we compare $P$ with $Q^*(0,\delta_1)$ on $B_{\delta_1}$ and take $\eps_2\le\eta'\delta_1^{(n+2)/2}$. From \eqref{eq:close1} and \eqref{eq:planes} we get for $y,q\in\Sigma\cap B_{\delta_1/4}$ and $s=|q-y|$
+\begin{equation}\label{eq:tangent}
+\dist(q-y,Q(y))\le\omega(s)\,s,\qquad\omega(s)\le C\eta,\qquad\omega(s)\to0\ \text{ as }s\to0 .
+\end{equation}
+
+\emph{Step 3.} If $\eta$ is small, then by \eqref{eq:tangent} and \eqref{eq:planes} $\dist(q-y,P)\le|q-y|/20$ for $y,q\in\Sigma\cap B_{\delta_1/4}$. So $\Sigma\cap B_{\delta_1/4}$ is contained in the graph of a map $g$ with values in $P^\perp$ and Lipschitz constant at most $\frac1{10}$. The set $D=\pi(\{y\in\Sigma:|y|\le\delta_1/8\})$ is compact and $0\in D$. We claim that $D$ contains all $p\in P$ with $|p|\le\delta_1/40$. Otherwise let $p\notin D$ be such a point, $q=\pi(y)$ a point of $D$ nearest to $p$, $y\in\Sigma$, $|y|\le\delta_1/8$, and $t=|p-q|$. Then $t\le|p|\le\delta_1/40$, so $|q|\le\delta_1/20$ and $|y|\le\delta_1/19$. By \eqref{eq:planes} there is $q'\in y+Q(y,t)$ with $\pi(q')=p$ and $|q'-y|\le1.1\,t$, and by \eqref{eq:close2} there is $y'\in\Sigma$ with $|y'-q'|\le\eta t$. So $|y'|\le\delta_1/8$ and $|\pi(y')-p|\le\eta t<t$, a contradiction. Let $\delta_0=\delta_1/80$. Then the graph $\Gamma$ of $g$ over $\Delta$ is contained in $\Sigma$, and it contains $\Sigma\cap B_{\delta_0}$. By \eqref{eq:tangent} and \eqref{eq:planes} $g$ is differentiable at every $p\in\Delta$, the graph of $Dg(p)$ is $Q(p+g(p))$, and $Dg$ is continuous.
+
+\emph{Step 4.} Let $y,q\in\Gamma$, and let $y=y_0,\dots,y_N=q$ be the points of $\Gamma$ over equidistant points of the segment from $\pi(y)$ to $\pi(q)$. Then $|y_{i+1}-y_i|\le s_N:=1.1\,|y-q|/N$, and \eqref{eq:close1} gives $|u(y_{i+1})-u(y_i)|\le C\eta(s_N)s_N$ for large $N$. The sum over $i$ tends to $0$ as $N\to\infty$. So $u(q)=u(y)$.
+\end{proof}
+
+\begin{lemma}\label{le:reg}
+\begin{enumerate}
+\item[(i)] A point $x\in\Sigma$ is regular if and only if $E(x,r)\to0$ as $r\to0$, and also if and only if all blow-ups of $\mu$ at $x$ are flat. The potential is locally constant on $\Sigma\setminus S$.
+\item[(ii)] Let $x\in\Sigma\setminus S$, let $T_x$ be the tangent space of $\Sigma$ at $x$, and let $r_j\to0$. For a subsequence $\mu_{x,r_j}\to\kappa\,\cH^n\rest T_x$ with $\kappa\in[c,C]$, and $u_{x,r_j}\to b\kappa\dist(\cdot,T_x)$ locally uniformly.
+\item[(iii)] Let $\mu_j\to\mu$ in $\cR$ and $x\in\Sigma\setminus S(\mu)$. There are $\varrho>0$, a linear $n$-plane $P$ and a disc $\Delta\subset P$ such that for all large $j$ the sets $\Sigma_j\cap B(x,\varrho)$ and $\Sigma\cap B(x,\varrho)$ are contained in the graphs of $C^1$ maps $g_j,g:\Delta\to P^\perp$ with $|Dg_j|,|Dg|\le\frac1{10}$, these graphs are contained in $\Sigma_j$ and in $\Sigma$, and $g_j\to g$ uniformly. In particular, limits of singular points are singular: if $x_j\in S(\mu_j)$ and $x_j\to x$, then $x\in S(\mu)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) If $x$ is regular, then every blow-up at $x$ is supported in $T_x$, and it is flat by (F5). If all blow-ups at $x$ are flat, then $E(x,r)\to0$ by \eqref{eq:Elim} and compactness. If $E(x,r)\to0$, then $x$ is regular by Lemma~\ref{le:graph}, and $u$ is constant on $\Sigma$ near $x$. (ii) follows from (i) and Section~\ref{ss:pot}(b),(c). (iii) By (i) there is $r>0$ with $E_\mu(x,2r)\le2^{-n-2}\eps_2$. Let $p_0+P$ be an optimal plane for $E_\mu(x,2r)$ and let $x_j\in\Sigma_j$ converge to $x$. For large $j$ \eqref{eq:flatP} holds for $\mu_j$ at $x_j$ with this $r$ and $P$, and also for $\mu$ at $x$. Let $\Delta$ be the disc in $P$ with centre $\pi(x)$ and radius $\varrho=\delta_0r/2$. By Lemma~\ref{le:graph} we obtain $g_j$ and $g$ on $\Delta$. By (F2) every limit of points of the graphs of $g_j$ lies in $\Sigma\cap B(x,\delta_0r)$, hence on the graph given by Lemma~\ref{le:graph} for $\mu$. So $g_j\to g$ uniformly.
+\end{proof}
+
+\subsection{The singular set is small}\label{ss:small}
+\begin{lemma}\label{le:small}
+Let $\mu\in\cR$.
+\begin{enumerate}
+\item[(i)] There is $\theta\in(0,\frac12)$, depending only on $d,n,c_0,C_0$, such that for all $x\in\Sigma$ and $r>0$ there is $z\in\Sigma\cap B(x,\frac r2)$ with $S\cap B(z,\theta r)=\emptyset$. In particular $\Sigma\setminus S$ is dense in $\Sigma$, and $\mu(S)=\cH^n(S)=0$.
+\item[(ii)] There is $\alpha'>0$, depending only on $d,n,c_0,C_0$, such that for $x\in\Sigma$ and $0<\varrho\le R$ every $\varrho$-separated subset of $S\cap B(x,R)$ has at most $C(R/\varrho)^{n-\alpha'}$ points.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) \emph{Density.} Suppose that $\Sigma\cap B(x,\delta)\subset S$ for some $\mu\in\cR$, $x\in\Sigma$ and $\delta>0$. Let $\cX$ be the set of all $\nu\in\cR$ with $0\in\supp\nu=S(\nu)$. By Lemma~\ref{le:reg}(iii) every blow-up of $\mu$ at $x$ belongs to $\cX$, and if $\nu\in\cX$ and $a\in\supp\nu$, then all blow-ups of $\nu$ at $a$ belong to $\cX$. Choose $\nu\in\cX$ and a linear space $P\supset\supp\nu$ of the least possible dimension $k$. By AD-regularity $k\ge n$. If $k=n$, then $\nu$ is flat by (F5) and $S(\nu)=\emptyset$, a contradiction. So $k>n$ and $\supp\nu\ne P$. Let $p\in P\setminus\supp\nu$, let $a\in\supp\nu$ be a nearest point to $p$, $\varrho=|p-a|$ and $e=(p-a)/\varrho\in P$. By (F4), $\int_{B(a,s)}|(y-a)\cdot e|\,|y-a|^{-n-1}\,d\nu(y)\to0$ as $s\to0$. Since this integral is invariant under scaling, every blow-up $\nu'$ of $\nu$ at $a$ satisfies $\int|y\cdot e|\,|y|^{-n-1}\,d\nu'(y)=0$. So $\supp\nu'\subset P\cap e^\perp$ and $\nu'\in\cX$, which contradicts the choice of $k$. Hence $\Sigma\setminus S$ is dense in $\Sigma$ for every $\mu\in\cR$.
+
+\emph{Uniformity.} If there is no such $\theta$, then after scaling there are $\mu_j\in\cR$ with $0\in\Sigma_j$ and $\theta_j\to0$ such that $S(\mu_j)\cap B(z,\theta_j)\ne\emptyset$ for all $z\in\Sigma_j\cap B_{1/2}$. Let $\mu$ be a limit of a subsequence. Every point of $\Sigma\cap B_{1/2}$ is a limit of points $z_j\in\Sigma_j\cap B_{1/2}$, hence of points of $S(\mu_j)$. So $\Sigma\cap B_{1/2}\subset S(\mu)$ by Lemma~\ref{le:reg}(iii), a contradiction.
+
+\emph{Measure.} For $x\in\Sigma$ and $r>0$ we have $\mu(B(x,r)\setminus S)\ge\mu(B(z,\theta r))\ge c\,r^n\ge c\,\mu(B(x,r))$. So $S$ has no point of density, and $\mu(S)=0$ by Lebesgue's theorem.
+
+(ii) For $\varrho>0$ let $S_\varrho=\{y\in\Sigma:\dist(y,S)<\varrho\}$, and let $q=\theta/2$. Let $x\in\Sigma$ and $\varrho,R'>0$. Let $\{x_i\}$ be a maximal $2\varrho$-separated subset of $S_\varrho\cap B(x,R')$, and let $z_i\in\Sigma\cap B(x_i,\frac\varrho2)$ with $S\cap B(z_i,\theta\varrho)=\emptyset$. The sets $\Sigma\cap B(z_i,q\varrho)$ are disjoint, they do not meet $S_{q\varrho}$, and they are contained in $S_{2\varrho}\cap B(x,R'+\varrho)$. The balls $B(x_i,2\varrho)$ cover $S_\varrho\cap B(x,R')$. So
+\[
+\mu\bigl(S_{2\varrho}\cap B(x,R'+\varrho)\bigr)\ge\mu\bigl(S_{q\varrho}\cap B(x,R')\bigr)+\sum_ic_0(q\varrho)^n\ge(1+\tau)\,\mu\bigl(S_{q\varrho}\cap B(x,R')\bigr),\qquad\tau=\frac{c_0q^n}{2^nC_0},
+\]
+because $S_{q\varrho}\subset S_\varrho$. We iterate this with $2\varrho=(q/2)^{i}R$, $i=0,1,2,\dots$, and get $\mu(S_\varrho\cap B(x,R))\le C(\varrho/R)^{\alpha'}R^n$ for $0<\varrho\le R$ with $\alpha'=\log(1+\tau)/\log(2/q)$. If $F\subset S\cap B(x,R)$ is $\varrho$-separated, then the balls $B(y,\frac\varrho2)$, $y\in F$, are disjoint, and $c\varrho^n\#F\le\mu(S_\varrho\cap B(x,2R))\le C(\varrho/R)^{\alpha'}R^n$.
+\end{proof}
+
+\subsection{Chains modulo 2}\label{ss:chains}
+We use the terminology of Section~\ref{ss:potential}, and we do not distinguish between a rectifiable chain and the set that carries it. Besides the push-forward $f_\#$ under Lipschitz maps, which does not increase the mass if $\Lip(f)\le1$, we need the following facts; see \cite{Fle66} and \cite{Fed69}, in particular \cite[Section~4.2.26]{Fed69}. All chains have compact support.
+
+(C1) Flat chains of finite mass are rectifiable \cite[(10.1)]{Fle66}. The mass $\mass$ is lower semicontinuous under convergence in the flat norm.
+
+(C2) Let $k\ge1$ and let $Z$ be a rectifiable $k$-chain with $\partial Z=0$. Among the rectifiable $(k+1)$-chains $T$ with $\partial T=Z$ there is one with the least mass, and it satisfies $\mass(T)\le C_{d,k}\,\mass(Z)^{(k+1)/k}$ \cite[(7.4)--(7.6)]{Fle66}.
+
+(C3) \emph{Slicing.} Let $T$ be a chain with $\mass(T)+\mass(\partial T)<\infty$, and let $f$ be a Lipschitz function. For almost every $t$ the chain $\langle T,f,t\rangle:=\partial(T\cap\{f<t\})-(\partial T)\cap\{f<t\}$ has finite mass and is carried by $T\cap\{f=t\}$, and $\int_{t_1}^{t_2}\mass(\langle T,f,t\rangle)\,dt\le\Lip(f)\,\mass(T\cap\{t_1<f<t_2\})$.
+
+(C4) \emph{Constancy theorem.} Let $k\ge1$, let $A$ be a bounded Borel subset of a $k$-plane $P$, and let $B$ be a ball in $P$ that does not meet the support of $\partial[A]$. Then $\cH^k(A\cap B)=0$ or $\cH^k(B\setminus A)=0$. In particular, a $k$-chain without boundary in a $k$-plane is zero.
+
+(C5) Let $M$ be a $k$-dimensional $C^1$ submanifold of $\R^d$, and let $A\subset M$ be a Borel set whose closure is a compact subset of $M$ and whose boundary $\partial_MA$ relative to $M$ satisfies $\cH^{k-1}(\partial_MA)<\infty$. Then $\partial[A]$ is carried by $\partial_MA$, and $\mass(\partial[A])\le\cH^{k-1}(\partial_MA)$ \cite[4.5.6, 4.5.11]{Fed69}.
+
+(C6) If $f:\R^d\to\R^m$ is Lipschitz and $k\ge m$, then $\int^*\cH^{k-m}(A\cap f^{-1}(t))\,dt\le C_{k,m}\Lip(f)^m\cH^k(A)$ for all $A\subset\R^d$ \cite[2.10.25]{Fed69}.
+
+\begin{lemma}\label{le:conv}
+Let $\mu_j\to\mu$ in $\cR$, and let $B$ be a ball with $\mu(\partial B)=0$. Then $[\Sigma_j\cap B]\to[\Sigma\cap B]$ in the flat norm.
+\end{lemma}
+
+\begin{proof}
+Let $\eta>0$. By Lemma~\ref{le:small} $S(\mu)\cap\overline B$ is a compact null set, so it has a bounded open neighbourhood $W$ with $\mu(\overline W)<\eta$. For large $j$ also $\mu_j(\overline W)<\eta$. The compact set $\Sigma\cap\overline B\setminus W$ is covered by finitely many balls $B_1,\dots,B_k$ as in Lemma~\ref{le:reg}(iii) with $\mu(\partial B_i)=0$. By (F2) $\Sigma_j\cap\overline B\subset W\cup B_1\cup\dots\cup B_k$ for large $j$. Let $Q_i=(B\cap B_i)\setminus(B_1\cup\dots\cup B_{i-1})$. Let $G_j(p)=p+g_j(p)$ and $G(p)=p+g(p)$ be the graph maps for $\mu_j$ and $\mu$ in $B_i$ over the disc $\Delta$, and let $e_j=G_j^{-1}(Q_i)$, $e=G^{-1}(Q_i)$. Since $\mu(\partial Q_i)=0$ and $G_j\to G$ uniformly, $\cH^n(e_j\triangle e)\to0$. So the mass of $[\Sigma_j\cap Q_i]-G_{j\#}[e]$ tends to $0$. For a finite union $e'$ of cubes, $G_{j\#}[e']\to G_\#[e']$ in the flat norm by the homotopy formula, and by approximation this holds for $e$. So $[\Sigma_j\cap Q_i]\to[\Sigma\cap Q_i]$ for every $i$. The rest of $\Sigma_j\cap B$ and of $\Sigma\cap B$ is contained in $W$ and has mass at most $C\eta$.
+\end{proof}
+
+\section{The potential on \texorpdfstring{$(n+1)$}{(n+1)}-dimensional surfaces}\label{s:mass}
+
+In this section $2\le n<d$ is arbitrary, $\mu\in\cR$, and $u$ is the potential of $\mu$. For a linear subspace $H$ of $\R^d$ let $\tr_HM$ be the trace of the quadratic form $M$ on $H$. For $z\in\R^d$ let $z_H$ and $z_{H^\perp}$ be the orthogonal projections of $z$ to $H$ and $H^\perp$.
+
+\subsection{Planes}\label{ss:planes}
+Since $D^2\Phi(z)=|z|^{-n-1}I-(n+1)|z|^{-n-3}z\otimes z$, we have for every subspace $H$ with $\dim H=n+1$
+\begin{equation}\label{eq:trace}
+\tr_HD^2\Phi(z)=(n+1)\,\frac{|z|^2-|z_H|^2}{|z|^{n+3}}=(n+1)\,\frac{|z_{H^\perp}|^2}{|z|^{n+3}}\ge0\qquad(z\ne0).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{th:mass}(i)]
+Let $F$ be an affine $(n+1)$-plane with direction $H$. For every $y\in\R^d$ the function $\Phi(\cdot-y)$ is subharmonic on $F$. If $y\notin F$, it is smooth on $F$ and this is \eqref{eq:trace}. If $y\in F$, then it is a positive multiple of the fundamental solution of the Laplacian on $F\cong\R^{n+1}$. By \eqref{eq:rep} and Taylor's formula
+\[
+u(x)=u(0)+\int_{|z|<N}[\Phi(x-z)-\Phi(z)]\,d\mu(z)+x\cdot V(N)+O(|x|^2/N)\qquad(|x|\le N/2).
+\]
+So on $F$ the function $u$ is a locally uniform limit of subharmonic functions. For $x\in F\setminus\Sigma$ and $y\in\R^d$ we have $|(x-y)_{H^\perp}|=\dist(y,F)$, and \eqref{eq:lapF} follows from \eqref{eq:Vdiff} and \eqref{eq:trace}. If the integral in \eqref{eq:lapF} is $0$, then $\Sigma\subset F$, and $\mu$ is flat by (F5).
+\end{proof}
+
+\subsection{A regularization}\label{ss:reg}
+We identify $\R^d$ with $\R^d\times\{0\}\subset\R^{d+1}$. The definitions of AD-regular and of reflectionless measures involve only points of the support. So $\mu$ is also a measure in $\cR(d+1,n,c_0,C_0)$. Let $\widetilde u$ be its potential on $\R^{d+1}$. For $x\in\R^d\setminus\Sigma$ and $\xi,y\in\Sigma$ the last components of $K(x-y)$ and $K(\xi-y)$ vanish. So by \eqref{eq:grad} $\widetilde u(\cdot,0)$ has the gradient $\nabla u$ on $\R^d\setminus\Sigma$, and we may assume that $\widetilde u(x,0)=u(x)$ for $x\in\R^d$. For $\eps>0$ let
+\[
+u_\eps(x)=\widetilde u(x,\eps)\qquad(x\in\R^d).
+\]
+This function is smooth. We enlarge $\Lambda$ so that it is also a Lipschitz constant for the potentials on $\R^{d+1}$. By \eqref{eq:Vdiff} and \eqref{eq:trace} in $\R^{d+1}$, for all $x\in\R^d$ and all $(n+1)$-dimensional subspaces $H$ of $\R^d$,
+\begin{equation}\label{eq:ueps}
+|\nabla u_\eps|\le\Lambda,\qquad\tr_HD^2u_\eps(x)=(n+1)\int\frac{|(x-y)_{H^\perp}|^2+\eps^2}{(|x-y|^2+\eps^2)^{(n+3)/2}}\,d\mu(y)\ge0 .
+\end{equation}
+Moreover $\nabla u_\eps(x)\to\nabla u(x)$ as $\eps\to0$ if $x\notin\Sigma$.
+
+Let $x\in\Sigma\setminus S$, and let $T_x$ be the tangent space of $\Sigma$ at $x$. Let $\eps_j\to0$ be a sequence with $\mu_{x,\eps_j}\to\kappa\,\cH^n\rest T_x$. By Section~\ref{ss:pot} in $\R^{d+1}$
+\[
+\frac{\widetilde u(x+\eps_jz,\eps_jt)-u(x)}{\eps_j}\longrightarrow b\kappa\bigl(|z_{T_x^\perp}|^2+t^2\bigr)^{1/2}\qquad\text{locally uniformly in }(z,t)\in\R^{d+1}.
+\]
+For $t\ge\frac12$ the derivatives of orders $2$ and $3$ of the left side are bounded uniformly in $j$, by \eqref{eq:Vdiff}. So for $t=1$
+\begin{equation}\label{eq:corner}
+\eps_j^{-1}\bigl(u_{\eps_j}(x+\eps_jz)-u(x)\bigr)\to w(z):=b\kappa\bigl(1+|z_{T_x^\perp}|^2\bigr)^{1/2}\qquad\text{in }C^2_{\mathrm{loc}}(\R^d).
+\end{equation}
+Since $\nabla w(0)=0$ for every $\kappa$, it follows with Lemma~\ref{le:reg}(ii) that
+\begin{equation}\label{eq:gradzero}
+\nabla u_\eps(x)\to0\quad(\eps\to0)\qquad\text{for every }x\in\Sigma\setminus S .
+\end{equation}
+On $T_x^\perp$ the eigenvalues of the Hessian of $\zeta\mapsto(1+|\zeta|^2)^{1/2}$ are $(1+|\zeta|^2)^{-3/2}$ and $(1+|\zeta|^2)^{-1/2}$. If $\dim H=n+1$, then the trace on $H$ of the orthogonal projection to $T_x^\perp$ is at least $n+1-n=1$. Hence
+\begin{equation}\label{eq:cornertrace}
+\tr_HD^2w(z)\ge b\kappa\,\bigl(1+|z_{T_x^\perp}|^2\bigr)^{-3/2}.
+\end{equation}
+
+\subsection{Proof of Theorem~\ref{th:mass}(ii)}\label{ss:massproof}
+Let $A\subset\Sigma\setminus S$ be a bounded Borel set and $Y$ a rectifiable $n$-chain with $\partial Y=\partial[A]$. The chain $Z=[A]+Y$ has no boundary, and it is carried by $A\triangle Y$. Let $T$ be a rectifiable $(n+1)$-chain of least mass with $\partial T=Z$; it exists by (C2). For $y\in T$ we write $\tr_T$ for the trace on the approximate tangent space of $T$ at $y$.
+
+\emph{Step 1: first variation.} Let $X$ be a $C^1$ vector field on $\R^d$ with compact support. Then
+\begin{equation}\label{eq:firstvar}
+\int_T\dv_TX\,d\cH^{n+1}\le\int_{A\triangle Y}|X|\,d\cH^n .
+\end{equation}
+To see this let $\psi_s$ be the flow of $-X$ and $\Psi(s,y)=\psi_s(y)$. By the homotopy formula, and because $\partial Z=0$, the chain $T_s=\psi_{s\#}T+\Psi_\#([0,s]\times Z)$ has the boundary $\psi_{s\#}Z+(\psi_{s\#}Z+Z)=Z$. So $\mass(T)\le\mass(T_s)\le\mass(T)-s\int_T\dv_TX+s\int_{A\triangle Y}|X|+o(s)$ as $s\to0+$.
+
+We apply \eqref{eq:firstvar} to $\nabla u_\eps$, cut off outside a large ball. Since $\dv_T\nabla u_\eps=\tr_TD^2u_\eps$,
+\[
+0\le\int_T\tr_TD^2u_\eps\,d\cH^{n+1}\le\int_{A\setminus Y}|\nabla u_\eps|\,d\cH^n+\int_{Y\setminus A}|\nabla u_\eps|\,d\cH^n .
+\]
+On $\Sigma\setminus S$ we have $\nabla u_\eps\to0$ by \eqref{eq:gradzero}, off $\Sigma$ we have $\nabla u_\eps\to\nabla u$, and $\cH^n(S)=0$. By dominated convergence
+\begin{equation}\label{eq:upper}
+\limsup_{\eps\to0}\int_T\tr_TD^2u_\eps\,d\cH^{n+1}\le\int_{Y\setminus\Sigma}|\nabla u|\,d\cH^n .
+\end{equation}
+
+\emph{Step 2: lower bound near points of $A\setminus Y$.} On the $C^1$ manifold $\Sigma\setminus S$ we have $\mu=\kappa\,\cH^n$ with $\kappa(x)=\lim_{r\to0}\mu(B(x,r))/(\omega_nr^n)$ for $\cH^n$-almost every $x$. At these points $\mu_{x,r}\to\kappa(x)\,\cH^n\rest T_x$ as $r\to0$. Let $R\ge2$ and
+\[
+F_\eps(x)=\eps^{-n}\int_{T\cap B(x,R\eps)}\tr_TD^2u_\eps\,d\cH^{n+1}.
+\]
+We claim that for $\cH^n$-almost every $x\in A\setminus Y$
+\begin{equation}\label{eq:claimF}
+\liminf_{\eps\to0}F_\eps(x)\ge b\,\kappa(x)\,\omega_nR^n\,\theta_R,\qquad\theta_R=\Bigl(1-\frac1R\Bigr)^{n/2}\Bigl(\frac R{1+R}\Bigr)^{1/2}.
+\end{equation}
+For almost every $x\in A\setminus Y$ the density $\kappa(x)$ exists, and by the density theorem
+\begin{equation}\label{eq:density}
+\cH^n(B(x,r)\cap Y)+\cH^n(B(x,r)\cap\Sigma\setminus A)=o(r^n)\qquad(r\to0).
+\end{equation}
+Fix such an $x$, let $P=T_x$, let $\pi$ be the orthogonal projection to $P$, and $\delta(z)=|z_{P^\perp}|$. It suffices to consider a sequence $\eps\to0$. Let $T_\eps=\eps^{-1}(T-x)$, and define $A_\eps$, $Y_\eps$, $\Sigma_\eps$ in the same way. Let $\eta\in(0,1)$. By \eqref{eq:corner} and \eqref{eq:cornertrace}, for small $\eps$ we have $\eps\tr_HD^2u_\eps(x+\eps z)\ge(1-\eta)b\kappa(x)(1+\delta(z)^2)^{-3/2}$ for all $|z|\le R$ and all $H$. Since $\delta$ has the Lipschitz constant $1$, the coarea formula gives
+\begin{equation}\label{eq:coarea}
+F_\eps(x)=\int_{T_\eps\cap B_R}\eps\tr_{T_\eps}D^2u_\eps(x+\eps z)\,d\cH^{n+1}(z)\ge(1-\eta)b\kappa(x)\int_0^R\frac{\cH^n(T_\eps\cap B_R\cap\{\delta=s\})}{(1+s^2)^{3/2}}\,ds .
+\end{equation}
+Let $0<s_0<1$ and $0<R_1<(R^2-R)^{1/2}$. We show that for almost every $s\in[s_0,\sqrt R]$
+\begin{equation}\label{eq:slices}
+\cH^n(T_\eps\cap B_R\cap\{\delta=s\})\ge\omega_nR_1^n-o(1)\qquad(\eps\to0),
+\end{equation}
+where $o(1)$ does not depend on $s$. By (C3) we can choose $R_1$ outside a null set such that for all $\eps$ in the sequence the chain $T^1_\eps=T_\eps\cap\{|\pi(z)|<R_1\}$ has the boundary $\partial T_\eps\cap\{|\pi(z)|<R_1\}+\sigma_\eps$, where $\sigma_\eps$ has finite mass and is carried by $\{|\pi(z)|=R_1\}$. Let $G_s=\{|\pi(z)|<R_1,\ \delta(z)<s\}$. For almost every $s$
+\[
+\partial(T^1_\eps\cap\{\delta<s\})=\partial T_\eps\cap G_s+\sigma_\eps\cap\{\delta<s\}+\langle T^1_\eps,\delta,s\rangle ,
+\]
+and the last chain is carried by $T_\eps\cap\{|\pi(z)|<R_1,\delta=s\}\subset B_R$. We apply $\pi_\#$. The left side becomes $0$, because an $(n+1)$-chain in an $n$-plane is zero. The image of $\sigma_\eps$ is carried by a sphere of dimension $n-1$, so it is $0$. Since $\partial T_\eps=[A_\eps]+Y_\eps$,
+\[
+\pi_\#\langle T^1_\eps,\delta,s\rangle=\pi_\#([A_\eps]\cap G_s)+\pi_\#(Y_\eps\cap G_s).
+\]
+By \eqref{eq:density} the last chain has mass at most $\cH^n(Y_\eps\cap B_R)=o(1)$. Near $x$ the set $\Sigma$ is the graph over $x+P$ of a $C^1$ map whose derivative vanishes at $x$. So for small $\eps$ the projection $\pi$ maps $\Sigma_\eps\cap G_s$ injectively onto the disc $\{p\in P:|p|<R_1\}$, for all $s\in[s_0,\sqrt R]$, and by \eqref{eq:density} it maps $A_\eps\cap G_s$ onto this disc up to a set of measure $o(1)$. Since $\pi_\#$ does not increase the mass, \eqref{eq:slices} follows. From \eqref{eq:coarea} and \eqref{eq:slices}
+\[
+\liminf_{\eps\to0}F_\eps(x)\ge(1-\eta)b\kappa(x)\,\omega_nR_1^n\int_{s_0}^{\sqrt R}\frac{ds}{(1+s^2)^{3/2}} .
+\]
+Let $\eta\to0$, $s_0\to0$ and $R_1\to(R^2-R)^{1/2}$. Since $\int_0^a(1+s^2)^{-3/2}\,ds=a(1+a^2)^{-1/2}$, this is \eqref{eq:claimF}.
+
+\emph{Step 3: end of the proof.} Let $A'\subset A\setminus Y$ be compact and $\eta>0$. There is $s_1>0$ with $\cH^n(A'\cap B(y,s))\le(1+\eta)\omega_ns^n$ for all $y\in\R^d$ and $0<s\le s_1$. Indeed, $A'$ is a compact subset of the $C^1$ manifold $\Sigma\setminus S$. So for small $s$ each set $A'\cap B(y,s)$ is contained in a graph over an $n$-plane with a small Lipschitz constant, and its projection to this plane is contained in a disc of radius $s$. So for $R\eps\le s_1$, by Fubini's theorem and \eqref{eq:ueps},
+\[
+\int_{A'}F_\eps\,d\cH^n=\int_T\tr_TD^2u_\eps(y)\,\frac{\cH^n(A'\cap B(y,R\eps))}{\eps^n}\,d\cH^{n+1}(y)\le(1+\eta)\omega_nR^n\int_T\tr_TD^2u_\eps\,d\cH^{n+1}.
+\]
+By Fatou's lemma, \eqref{eq:claimF} and \eqref{eq:upper}, $b\,\theta_R\,\mu(A')\le(1+\eta)\int_{Y\setminus\Sigma}|\nabla u|\,d\cH^n$. Let $\eta\to0$, $R\to\infty$ and $A'\uparrow A\setminus Y$. This proves \eqref{eq:sharp}. Finally $\cH^n(A)\le\cH^n(A\setminus Y)+\cH^n(Y)\le C\mu(A\setminus Y)+\cH^n(Y)\le C\,\cH^n(Y)$. \qed
+
+\subsection{Level sets of the potential}\label{ss:levels}
+Let $A\subset\Sigma\setminus S$ be a Borel set, $y\in\R^d$ and $0<r\le\infty$. We say that $\partial[A]=0$ in $B(y,r)$ if for almost every $s\in(0,r)$ the chain $\partial[A\cap B(y,s)]$ has finite mass and support in $\partial B(y,s)$. By (C3) then
+\begin{equation}\label{eq:slicemass}
+\mass\bigl(\partial[A\cap B(y,s)]\bigr)\le m'(s)\quad\text{for almost every }s\in(0,r),\qquad m(s)=\cH^n(A\cap B(y,s)).
+\end{equation}
+For $r=\infty$ we write $\partial[A]=0$; by (C3) this property does not depend on $y$.
+
+\begin{lemma}\label{le:growth}
+Let $A\subset\Sigma\setminus S$ be a Borel set with $\partial[A]=0$ in $B(y,r)$ and $\cH^n(A\cap B(y,s))>0$ for all $s>0$. Then $\cH^n(A\cap B(y,s))\ge c\,s^n$ for $0<s<r$.
+\end{lemma}
+
+\begin{proof}
+Let $s$ be as in \eqref{eq:slicemass}. Since $n-1\ge1$, by (C2) there is a rectifiable $n$-chain $Y_s$ with $\partial Y_s=\partial[A\cap B(y,s)]$ and $\mass(Y_s)\le C\,m'(s)^{n/(n-1)}$. By Theorem~\ref{th:mass}(ii) $m(s)\le C\,\mass(Y_s)\le C\,m'(s)^{n/(n-1)}$. So $(m^{1/n})'\ge c$ almost everywhere on $(0,r)$. Since $m^{1/n}$ is nondecreasing, $m(s)\ge c\,s^n$.
+\end{proof}
+
+\begin{lemma}[cutting out balls]\label{le:cut}
+Let $A$ be a subset of $\Sigma\setminus S$ that is relatively open and relatively closed in $\Sigma\setminus S$. Let $B$ be a ball with $\cH^{n-1}(\Sigma\cap\partial B)<\infty$, and let $B(x_i,r_i)$, $1\le i\le k$, be balls that cover $S\cap\overline A\cap\overline B$. There are $s_i\in(r_i,2r_i)$ such that the set $A'=(A\cap B)\setminus\bigcup_iB(x_i,s_i)$ satisfies $\cH^n((A\cap B)\setminus A')\le C\sum_ir_i^n$ and $\partial[A']=\sigma+\sigma'$, where $\sigma$ is carried by $\overline A\cap\partial B$, $\mass(\sigma)\le\cH^{n-1}(\Sigma\cap\partial B)$, and $\mass(\sigma')\le C\sum_ir_i^{n-1}$.
+\end{lemma}
+
+\begin{proof}
+By (C6) and \eqref{eq:basic}, $\int_{r_i}^{2r_i}\cH^{n-1}(\Sigma\cap\partial B(x_i,s))\,ds\le C\,\cH^n(\Sigma\cap B(x_i,2r_i))\le Cr_i^n$. So there is $s_i\in(r_i,2r_i)$ with $\cH^{n-1}(\Sigma\cap\partial B(x_i,s_i))\le Cr_i^{n-1}$. The closure of $A'$ is contained in $\overline A\cap\overline B\setminus\bigcup_iB(x_i,s_i)$. This set does not meet $S$, so it is contained in $A$, because $A$ is relatively closed in $\Sigma\setminus S$. Hence $\overline{A'}$ is a compact subset of the $C^1$ manifold $\Sigma\setminus S$. Since $A$ is relatively open and closed, the boundary of $A'$ relative to this manifold is contained in the union of $\overline A\cap\partial B$ and the sets $\Sigma\cap\partial B(x_i,s_i)$. Apply (C5).
+\end{proof}
+
+\begin{lemma}\label{le:levels}
+For $\tau\in\R$ let $A_\tau=\{x\in\Sigma\setminus S:u(x)=\tau\}$. If $A_\tau\ne\emptyset$ and $\cH^{n-1}(S\cap\{u=\tau\})=0$, then $\partial[A_\tau]=0$, and $\cH^n(A_\tau\cap B(y,s))\ge c\,s^n$ for all $y\in A_\tau$ and $s>0$. The number of $\tau$ with this property is at most $C$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{le:reg}(i) $u$ is locally constant on $\Sigma\setminus S$. So $A_\tau$ is relatively open and closed in $\Sigma\setminus S$, and $\overline{A_\tau}\cap S\subset S\cap\{u=\tau\}$. By (C6) $\cH^{n-1}(\Sigma\cap\partial B_\varrho)<\infty$ for almost every $\varrho>0$. Fix such a $\varrho$ and $\eta\in(0,1)$. The compact set $S\cap\{u=\tau\}\cap\overline{B_\varrho}$ is covered by finitely many balls $B(x_i,r_i)$ with $r_i<\eta$ and $\sum_ir_i^{n-1}<\eta$. Lemma~\ref{le:cut} gives $A'_\eta\subset A_\tau\cap B_\varrho$ with $\cH^n((A_\tau\cap B_\varrho)\setminus A'_\eta)\le C\eta$ and $\partial[A'_\eta]=\sigma_\eta+\sigma'_\eta$, $\mass(\sigma'_\eta)\le C\eta$. As $\eta\to0$, $[A'_\eta]\to[A_\tau\cap B_\varrho]$ in mass, and $\sigma_\eta\to\partial[A_\tau\cap B_\varrho]$ in the flat norm. So this boundary has mass at most $\cH^{n-1}(\Sigma\cap\partial B_\varrho)$ and support in $\partial B_\varrho$. Hence $\partial[A_\tau]=0$. The lower bound is Lemma~\ref{le:growth}, since $A_\tau$ is relatively open in $\Sigma$. If $\tau_1,\dots,\tau_k$ are different numbers with this property and $y_i\in A_{\tau_i}$, then for large $s$ the sets $A_{\tau_i}\cap B(y_i,s)$ are disjoint subsets of $\Sigma\cap B(y_1,2s)$. So $k\,c\,s^n\le Cs^n$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:mass}(iii)]
+Suppose that $Z$ exists, and let $A=Z\setminus S$. This set is relatively open and closed in $\Sigma\setminus S$, and $\overline A\subset Z$. Let $B$ be a ball with $Z\subset B$ and $\cH^{n-1}(\Sigma\cap\partial B)<\infty$. For $\eta\in(0,1)$ we cover the compact set $Z\cap S$ by finitely many balls with $\sum_ir_i^{n-1}<\eta$, $r_i<\eta$. Since $\overline A$ does not meet $\partial B$, the chain $\sigma$ in Lemma~\ref{le:cut} is zero. So $\cH^n(A\setminus A')\le C\eta$ and $\mass(\partial[A'])\le C\eta$. As $\eta\to0$ we get $\partial[A]=0$. By Theorem~\ref{th:mass}(ii) with $Y=0$, $\mu(A)=0$. Hence $\mu(Z)=0$, because $\mu(S)=0$. This is impossible for a nonempty relatively open subset of $\supp\mu$.
+\end{proof}
+
+\subsection{Two more results}\label{ss:more}
+\begin{proposition}\label{pr:components}
+Let $F$ be an affine $(n+1)$-plane and $q$ an affine function on $F$. If the set $\{x\in F:u(x)+q(x)>0\}$ is not connected, then $\mu$ is flat.
+\end{proposition}
+
+\begin{proof}
+Let $O$ and $O'$ be two components of this set, $v=u+q$ on $F$, $v_1=v$ on $O$ and $v_1=0$ on $F\setminus O$, $v_2=v$ on $O'$ and $v_2=0$ on $F\setminus O'$. By Theorem~\ref{th:mass}(i) $v_1$ and $v_2$ are subharmonic. They are nonnegative and Lipschitz, $v_1v_2=0$, and both are not constant. Let $x_1\in\partial O$; so $v_1(x_1)=v_2(x_1)=0$. By the monotonicity formula of Alt, Caffarelli and Friedman \cite{ACF84} the function
+\[
+J(r)=\frac1{r^4}\int_{F\cap B(x_1,r)}\frac{|\nabla v_1(x)|^2}{|x-x_1|^{n-1}}\,dx\int_{F\cap B(x_1,r)}\frac{|\nabla v_2(x)|^2}{|x-x_1|^{n-1}}\,dx
+\]
+is nondecreasing. It is bounded, and it is positive for large $r$. Choose $R_j\to\infty$ such that $\mu_{x_1,R_j}\to\nu\in\cR$, and $v_i(x_1+R_jz)/R_j\to V_i(z)$ locally uniformly on $H=F-x_1$ for $i=1,2$. Since $\int\chi|\nabla v|^2=\frac12\int v^2\Delta\chi-\int\chi v\,d(\Delta v)$ for test functions $\chi$, the gradients converge in $L^2_{\mathrm{loc}}$. So for $(V_1,V_2)$ the functional $J$ is a positive constant. By the case of equality in the monotonicity formula (see \cite[Theorem~2.9]{PSU12}) there are a unit vector $e\in H$ and $a_1,a_2>0$ with $V_1(z)=a_1\max(z\cdot e,0)$ and $V_2(z)=a_2\max(-z\cdot e,0)$. If $z\in H$ and $z\cdot e>0$, then $x_1+R_jz\in O$ for large $j$. So $a_1z\cdot e=\lim_jv(x_1+R_jz)/R_j=u_\nu(z)+\ell(z)$, where $u_\nu$ is the potential of $\nu$ with $u_\nu(0)=0$ and $\ell$ is the linear part of $q$. Therefore $u_\nu$ is affine on the half-space $\{z\in H:z\cdot e>0\}$ of $H$. Since $\cH^{n+1}(\supp\nu)=0$, there is a point of this half-space outside $\supp\nu$, and there the Laplacian of $u_\nu|_H$ is $0$. By Theorem~\ref{th:mass}(i) $\nu$ is flat. Since $\nu$ is also a blow-down of $\mu$ at the points of $\Sigma$, $\mu$ is flat.
+\end{proof}
+
+\begin{proposition}\label{pr:codimtwo}
+Let $d=n+2$.
+\begin{enumerate}
+\item[(i)] If an open ball does not meet $\Sigma$ and $z\in\Sigma$ is a point of its boundary, then $z\notin S$.
+\item[(ii)] If there is a unit vector $e$ with $\limsup y\cdot e/|y|\le0$ as $|y|\to\infty$, $y\in\Sigma$, then $\mu$ is flat.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Let $e$ be the direction from $z$ to the centre of the ball. As in the proof of Lemma~\ref{le:small}(i), (F4) implies that every blow-up of $\mu$ at $z$ is supported in $e^\perp$. This is a space of dimension $n+1$, so all blow-ups are flat by (F5), and $z$ is regular by Lemma~\ref{le:reg}(i).
+
+(ii) Let $\nu$ be a blow-down of $\mu$ at a point of $\Sigma$. Then $0\in\supp\nu$ and $y\cdot e\le0$ on $\supp\nu$. By (F4) for all $\varrho>0$, $\int|y\cdot e|\,|y|^{-n-1}\,d\nu(y)\le C$. So for every blow-down $\nu'$ of $\nu$ at $0$ the corresponding integral is $0$, and $\supp\nu'\subset e^\perp$. By (F5) $\nu'$ is flat. So $\nu$ is flat, and $\mu$ is flat.
+\end{proof}
+
+If $\Sigma$ lies in a half-space, then (ii) also follows from (F5) and from the fact that the closed convex hull of the support of a measure in $\cR$ is always an affine subspace \cite{N052}.
+
+\section{Uniform measures: proof of Theorem~\ref{th:pinch}}\label{s:uniform}
+
+\emph{Step 1: uniform measures.} Let $\mu\in\cR$ with $\mu(B(x,r))=a\,r^n$ for all $x\in\Sigma$ and $r>0$, where $a>0$. By a theorem of Kirchheim and Preiss \cite[Theorem~1.4]{KP02} there is an open set $O\subset\R^d$ with $\mu(\R^d\setminus O)=0$ such that $\Sigma\cap O$ is a real analytic submanifold of $\R^d$. By AD-regularity its dimension is $n$. Let $x_0\in\Sigma\cap O$; so $x_0\notin S$. Let $P$ be the tangent space of $\Sigma$ at $x_0$ and $\mathbf h$ the mean curvature vector, the trace of the second fundamental form.
+
+We use the function $\widetilde u$ from Section~\ref{ss:reg}. For $x\in\Sigma$ and $s>0$ the last component of \eqref{eq:grad} in $\R^{d+1}$ gives
+\[
+\partial_s\widetilde u(x,s)=\int\frac{s}{(|x-y|^2+s^2)^{(n+1)/2}}\,d\mu(y)=a\int_0^\infty\frac{s\,n\,t^{n-1}}{(t^2+s^2)^{(n+1)/2}}\,dt ,
+\]
+and the last integral does not depend on $s$. So $\widetilde u(x,s)=u(x)+ms$ for $x\in\Sigma$ and $s\ge0$ with a constant $m$. Hence $\partial_s^2\widetilde u(x_0,s)=0$ for $s>0$. Moreover $u$ is constant on $\Sigma$ near $x_0$, and so is $u_s=\widetilde u(\cdot,s)$. The Laplace operator of $\Sigma$, applied to $u_s|_\Sigma$ at $x_0$, gives
+\[
+0=\tr_PD^2u_s(x_0)+\mathbf h\cdot\nabla u_s(x_0).
+\]
+By \eqref{eq:trace} in $\R^{d+1}$ for the space $P\oplus\R e_{d+1}$ and by \eqref{eq:Vdiff},
+\[
+(n+1)\int\frac{|(x_0-y)_{P^\perp}|^2}{(|x_0-y|^2+s^2)^{(n+3)/2}}\,d\mu(y)=\tr_PD^2u_s(x_0)+\partial_s^2\widetilde u(x_0,s)=-\mathbf h\cdot\nabla u_s(x_0).
+\]
+As $s\to0$ the right side tends to $0$ by \eqref{eq:gradzero}. By monotone convergence $\int|(x_0-y)_{P^\perp}|^2|x_0-y|^{-n-3}\,d\mu(y)=0$. So $\Sigma\subset x_0+P$, and $\mu$ is flat by (F5).
+
+\emph{Step 2: pinching.} Suppose that there is no $\kappa_0$. Multiples of reflectionless measures are reflectionless. So there are measures $\mu_j\in\cR(d,n,1,2)$ that are not flat and satisfy $r^n\le\mu_j(B(x,r))\le(1+\frac1j)r^n$ for $x\in\Sigma_j$ and $r>0$. By (F6) and (F1) we may assume that $0\in\Sigma_j$ and $E_{\mu_j}(0,1)\ge\eps_0/2$, where $\eps_0$ is the constant for this class. Let $\mu$ be a limit of a subsequence. By (F2) and weak convergence $\mu(B(x,r))=r^n$ for all $x\in\Sigma$ and $r>0$. So $\mu$ is flat by Step~1, and $\limsup_jE_{\mu_j}(0,1)=0$ by \eqref{eq:Elim}, a contradiction. \qed
+
+\section{A nonnegative quadratic form}\label{s:form}
+
+In this section we prove Theorem~\ref{th:flat} except for case (iii). The assumption that $(n,d)$ is good is used only in Proposition~\ref{pr:RSF}(i) and its consequences.
+
+\subsection{The form}\label{ss:form}
+For $y,z\in\R^d\setminus\{0\}$ with $y\ne z$ let
+\begin{equation}\label{eq:sfb}
+\sfb(y,z)=\frac{|y-z|^{1-n}-|z|^{1-n}}{|y|^{n+1}}+(n-1)K(y)\cdot K(y-z)=\frac{n-1}{|y|^{n+1}}\bigl\{y\cdot K(y-z)-\Phi(y-z)+\Phi(z)\bigr\},
+\end{equation}
+\[
+\sfB(y,z)=\sfb(y,z)+\sfb(z,y),\qquad\sfD(y,z)=\sfb(y,z)-\sfb(z,y).
+\]
+These functions are homogeneous of degree $-2n$, and $\sfB$ is the kernel $B_0(y,z)$ of \cite[(1.2)]{RSF} for $s=n$. Let $t=\log(|z|/|y|)$. Then
+\begin{equation}\label{eq:sfest}
+\begin{aligned}
+|\sfB(y,z)|&\le C|y|^{-n-1}|y-z|^{1-n},\quad|\sfb(y,z)|+|\sfb(z,y)|\le C|y|^{-n}|y-z|^{-n}&&\text{if }|t|\le\log2,\\
+|\sfb(y,z)|&+|\sfb(z,y)|\le Ce^{-|t|}|y|^{-n}|z|^{-n}&&\text{if }|t|\ge\log2 .
+\end{aligned}
+\end{equation}
+For $|t|\le\log2$ this follows from $|K(y)-K(z)|\le C|y-z||y|^{-n-1}$. Let $|z|\le|y|/2$. For $\sfb(y,z)$ the estimate is clear. In $\sfb(z,y)=(n-1)|z|^{-n-1}\{z\cdot K(z-y)-\Phi(z-y)+\Phi(y)\}$ the brace is a Taylor remainder of second order of the function $\Phi(\cdot-y)$ and is $O(|z|^2|y|^{-n-1})$. The case $|y|\le|z|/2$ is symmetric.
+
+For $x\in\Sigma$ and a Lipschitz function $h:\R\to[0,1]$ with compact support let
+\[
+\cQ_x[h]=\iint h(\log|y-x|)\,h(\log|z-x|)\,\sfB(y-x,z-x)\,d\mu(y)\,d\mu(z).
+\]
+The integral converges absolutely by \eqref{eq:sfest} and \eqref{eq:basic}. Let $\cG$ be the set of all functions $g(y)=\phi(|y|)Y(y/|y|)$ on $\R^d\setminus\{0\}$, where $\phi\in C_c^\infty(0,\infty)$ and $Y$ is a real spherical harmonic of a degree $l\ge0$, such that $\int_0^\infty\phi(t)t^{n-1}\,dt=0$ if $l\ne1$, and also $\int_0^\infty\phi(t)t^{n-1}\log t\,dt=0$ if $l=0$.
+
+\begin{proposition}\label{pr:RSF}
+\begin{enumerate}
+\item[(i)] Let $(n,d)$ be good and $x\in\Sigma$. Then $\cQ_x[h]\ge0$ for all $h$, and for every $g\in\cG$ there is a constant $C(g)$ that does not depend on $h$ with
+\begin{equation}\label{eq:squarefn}
+\int_0^\infty\Bigl|r^{-n}\int g\Bigl(\frac{y-x}r\Bigr)h(\log|y-x|)\,d\mu(y)\Bigr|^2\frac{dr}r\le C(g)\,\cQ_x[h].
+\end{equation}
+\item[(ii)] Let $\nu\in\cR$ and suppose that $\int g(y/r)\,d\nu(y)=0$ for all $g\in\cG$ and $r>0$. Then $\nu(\lambda A)=\lambda^n\nu(A)$ for all $\lambda>0$ and all Borel sets $A$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) This is \cite[Proposition~5.2 and (5.10)]{RSF} for the finite measure $h(\log|y-x|)\,d\mu(y)$, which vanishes near $x$.
+
+(ii) This is Step~1 of the proof of \cite[Lemma~6.1]{RSF}; we repeat the argument. For a spherical harmonic $Y$ of degree $l$ let $L_Y(\phi)=\int\phi(|y|)Y(y/|y|)\,d\nu(y)$, $\phi\in C_c^\infty(0,\infty)$. If $l=1$, then $L_Y=0$. If $l\ge2$, then $L_Y$ is a multiple of the functional $\phi\mapsto\int\phi\,t^{n-1}\,dt$. If $l=0$, then $L_Y(\phi)=\int\phi(t)(a+a'\log t)t^{n-1}\,dt$, and $a'=0$, because $a+a'\log t$ does not change sign. So in all cases $L_Y(\phi(\cdot/\lambda))=\lambda^nL_Y(\phi)$. The linear combinations of the functions $\phi(|y|)Y(y/|y|)$ are dense in $C_c(\R^d\setminus\{0\})$ in the sense of uniform convergence with supports in a fixed compact set. Finally $\nu(\{0\})=0$.
+\end{proof}
+
+\subsection{The reflectionless condition}\label{ss:identity}
+Let $\zeta$ be a Lipschitz function on $\R$ that is constant near $-\infty$ and near $+\infty$, and let
+\[
+\cJ_\zeta(\mu)=\frac12\iint\bigl(\zeta(\log|z|)-\zeta(\log|y|)\bigr)\sfD(y,z)\,d\mu(y)\,d\mu(z).
+\]
+By \eqref{eq:sfest} and \eqref{eq:basic} the integral converges absolutely, and $|\cJ_\zeta(\mu)|\le C\sum_{j\in\mathbb Z}\sup_{[j,j+1]}|\zeta'|$. If $\mu_j\to\mu$ in $\cR$, then $\cJ_\zeta(\mu_j)\to\cJ_\zeta(\mu)$. Indeed, for $|t|\le\log2$ the integrand is at most $C_\zeta|y|^{-n-1}|y-z|^{1-n}$, so the pairs near the diagonal contribute little; so do the pairs with large $|t|$; and pairs with $|y|$ and $|z|$ both very large or both very small do not contribute at all. By homogeneity
+\begin{equation}\label{eq:shift}
+\cJ_{\zeta(\cdot-a)}(\mu)=\cJ_\zeta(\mu_{0,e^a})\qquad(a\in\R).
+\end{equation}
+
+\begin{lemma}\label{le:identity}
+Let $0\in\Sigma$, and let $h:\R\to[0,1]$ be Lipschitz with compact support. Then
+\begin{equation}\label{eq:identity}
+\cQ_0[h]=-2(n-1)\int h(\log|y|)^2\,\frac{u(y)-u(0)}{|y|^{n+1}}\,d\mu(y)+\cJ_{h^2}(\mu)+\mathcal T,\qquad|\mathcal T|\le C\int_\R|h'(s)|^2\,ds .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\chi(y)=h(\log|y|)$ and $f=\chi^2$. Since $\chi(y)\chi(z)=\frac12(f(y)+f(z))-\frac12(\chi(y)-\chi(z))^2$ and $\sfB$ is symmetric,
+\[
+\cQ_0[h]=\iint f(y)\sfB(y,z)\,d\mu\,d\mu+\mathcal T,\qquad\mathcal T=-\frac12\iint(\chi(y)-\chi(z))^2\,\sfB(y,z)\,d\mu(y)\,d\mu(z).
+\]
+Let $I$ be the interval between $\log|y|$ and $\log|z|$. Then $(\chi(y)-\chi(z))^2\le|t|\int_I|h'|^2$, and $|t|\le C|y-z|/|y|$ if $|t|\le\log2$. So by \eqref{eq:sfest} the integrand of $\mathcal T$ is at most $C|y|^{-n-2}|y-z|^{2-n}\int_I|h'|^2$ if $|t|\le\log2$, and at most $C|t|e^{-|t|}|y|^{-n}|z|^{-n}\int_I|h'|^2$ if $|t|\ge\log2$. For fixed $s\in\R$ we integrate these bounds over all $y,z$ with $s\in I$. By \eqref{eq:basic} the result is at most $C|h'(s)|^2$, and the bound for $\mathcal T$ follows.
+
+For $\eta>0$ let $J_\eta$ and $J'_\eta$ be the integrals of $f(y)\sfb(y,z)$ and of $f(y)\sfb(z,y)$ over $\{|y-z|>\eta\}$. They converge absolutely, and $J_\eta+J'_\eta\to\iint f(y)\sfB$ as $\eta\to0$. Since $\sfD(z,y)=-\sfD(y,z)$,
+\[
+J'_\eta-J_\eta=-\iint_{|y-z|>\eta}f(y)\sfD(y,z)\,d\mu\,d\mu=\frac12\iint_{|y-z|>\eta}(f(z)-f(y))\sfD(y,z)\,d\mu\,d\mu\to\cJ_{h^2}(\mu).
+\]
+So $\iint f(y)\sfB=2\lim_{\eta\to0}J_\eta+\cJ_{h^2}(\mu)$. Let $N$ be large and let $X(y)=(n-1)f(y)K(y)$. This is a Lipschitz vector field with compact support in $B_N$. Since $K$ is odd, the integral of $X(y)\cdot K(y-z)$ over $\{y,z\in B_N,|y-z|>\eta\}$ equals $\frac12\iint K(y-z)\cdot(X(y)-X(z))$ over the same set. Hence
+\begin{multline*}
+\lim_{\eta\to0}J_\eta=\iint_{B_N\times B_N}\Bigl\{\frac{f(y)}{|y|^{n+1}}\bigl(|y-z|^{1-n}-|z|^{1-n}\bigr)+\frac12K(y-z)\cdot(X(y)-X(z))\Bigr\}d\mu(y)\,d\mu(z)\\
++\int f(y)\int_{|z|\ge N}\sfb(y,z)\,d\mu(z)\,d\mu(y).
+\end{multline*}
+We insert \eqref{eq:field} and \eqref{eq:sfb}. Since $|y-z|^{1-n}-|z|^{1-n}=-(n-1)[\Phi(y-z)-\Phi(z)]$ and $X(y)=(n-1)f(y)|y|^{-n-1}y$, the terms with $K(y-z)$ and $|z|\ge N$ cancel, and
+\begin{multline*}
+\lim_{\eta\to0}J_\eta=-(n-1)\int\frac{f(y)}{|y|^{n+1}}\Bigl\{\int_{|z|<N}[\Phi(y-z)-\Phi(z)]\,d\mu(z)+y\cdot V(N)\\
++\int_{|z|\ge N}[\Phi(y-z)-\Phi(z)+y\cdot K(z)]\,d\mu(z)\Bigr\}d\mu(y).
+\end{multline*}
+By \eqref{eq:rep} the brace is $u(y)-u(0)$.
+\end{proof}
+
+We use the following cut-off functions. For $a\le b$ and $L\ge1$ let $h_{a,b,L}$ be $1$ on $[a,b]$, $0$ outside $[a-L,b+L]$, and linear on the two remaining intervals. Then $\int|h'|^2=2/L$. Let $\zeta_-$ and $\zeta_+$ be the nondecreasing Lipschitz functions with $\zeta_-(t)=h_{0,0,L}(t)^2$ for $t\le0$, $\zeta_-=1$ on $[0,\infty)$, $\zeta_+=0$ on $(-\infty,0]$ and $\zeta_+(t)=1-h_{0,0,L}(t)^2$ for $t\ge0$. Then $h_{a,b,L}^2=\zeta_-(\cdot-a)-\zeta_+(\cdot-b)$, and by \eqref{eq:shift}
+\begin{equation}\label{eq:twoends}
+\cJ_{h_{a,b,L}^2}(\mu)=\cJ_{\zeta_-}(\mu_{0,e^a})-\cJ_{\zeta_+}(\mu_{0,e^b}),\qquad|\cJ_{\zeta_\pm}|\le C\ \text{ on }\cR ,
+\end{equation}
+with $C$ independent of $a,b,L$.
+
+\subsection{Conical measures}\label{ss:cones}
+\begin{lemma}\label{le:cones}
+Let $2\le n<d$ be arbitrary, and let $\mu\in\cR$ satisfy $\mu(\lambda A)=\lambda^n\mu(A)$ for all $\lambda>0$ and all Borel sets $A$. Then $u=u(0)$ on $\Sigma$, and $\cJ_\zeta(\mu)=0$ for all functions $\zeta$ as in Section~\ref{ss:identity}.
+\end{lemma}
+
+\begin{proof}
+In polar coordinates $\mu=\rho^{n-1}d\rho\otimes\sigma$ with a finite measure $\sigma$ on the unit sphere $S^{d-1}$. By \eqref{eq:Vdiff}, $V(\delta')-V(\delta)=\log(\delta'/\delta)\int\theta\,d\sigma(\theta)$ for $0<\delta<\delta'$. Since $V$ is bounded, $\int\theta\,d\sigma(\theta)=0$. Let $u(0)=0$. By scaling $u(\lambda y)=\lambda u(y)$ for $\lambda>0$.
+
+\emph{$u=0$ on $\Sigma$.} Let $w\in\Sigma\setminus\{0\}$, let $\mu_{w,s_j}\to\nu$ with $s_j\to0$, and let $\tau\in\R$. Since $\mu$ is conical, $\mu_{w,s}(A+\tau w)=\mu_{w,s'}(A)$ with $s'=s/(1+s\tau)$, if $1+s\tau>0$. So $\nu$ is invariant under the translation by $\tau w$. By Section~\ref{ss:pot}(d), $u_\nu(\tau w)=u_\nu(0)=0$ for the potential $u_\nu$ of $\nu$ with $u_\nu(0)=0$. On the other hand $u_\nu(\tau w)=\lim_j(u((1+s_j\tau)w)-u(w))/s_j=\tau u(w)$. So $u(w)=0$.
+
+\emph{Reduction to one number.} We write $\zeta(\log|z|)-\zeta(\log|y|)$ as an integral of $\zeta'$ and use that $\sfD$ is antisymmetric and homogeneous of degree $-2n$. This gives $\cJ_\zeta(\mu)=J\int\zeta'(s)\,ds$ with
+\[
+J=\iint_{|y|<1<|z|}\sfD(y,z)\,d\mu(y)\,d\mu(z)=J_1-J_2 ,
+\]
+where $J_1$ and $J_2$ are the integrals of $\sfb(y,z)$ and of $\sfb(z,y)$ over the same set. These integrals converge absolutely. By \eqref{eq:sfest} we only have to consider pairs with $|y-z|<\frac12$. For $\frac12<|y|<1$ the integral of $|y-z|^{-n}$ over $\{|z|>1,|y-z|<\frac12\}$ is at most $C\log(C/(1-|y|))$, and this is integrable with respect to $\rho^{n-1}d\rho\otimes\sigma$.
+
+\emph{Computation of $J$.} Let
+\[
+U_1(y)=\int_{|z|>1}[\Phi(y-z)-\Phi(z)+y\cdot K(z)]\,d\mu(z),\qquad U_2(y)=\int_{|z|<1}[\Phi(y-z)-\Phi(z)]\,d\mu(z).
+\]
+By \eqref{eq:sfb}, $\int_{|z|>1}\sfb(y,z)\,d\mu(z)=(n-1)|y|^{-n-1}(y\cdot\nabla U_1(y)-U_1(y))$ for $|y|<1$. In polar coordinates $\rho^{-n-1}(\rho\,\partial_\rho U_1-U_1)\rho^{n-1}=\partial_\rho(U_1/\rho)$. Since $U_1$ is continuous and $U_1(y)=O(|y|^2)$ at $0$,
+\[
+J_1=(n-1)\int\int_0^1\partial_\rho\Bigl(\frac{U_1(\rho\theta)}\rho\Bigr)d\rho\,d\sigma(\theta)=(n-1)\int U_1(\theta)\,d\sigma(\theta).
+\]
+In the same way, since $U_2$ is bounded at infinity, $J_2=(n-1)\int\int_1^\infty\partial_\rho(U_2(\rho\theta)/\rho)\,d\rho\,d\sigma(\theta)=-(n-1)\int U_2\,d\sigma$. By \eqref{eq:rep} with $\delta=1$, $U_1(\theta)+U_2(\theta)=u(\theta)-\theta\cdot V(1)$. Since $\sigma$ is carried by $\Sigma$ and $u=0$ on $\Sigma$,
+\[
+J=(n-1)\int(U_1+U_2)\,d\sigma=-(n-1)\,V(1)\cdot\int\theta\,d\sigma(\theta)=0 .\qedhere
+\]
+\end{proof}
+
+\begin{lemma}\label{le:toconical}
+Let $(n,d)$ be good and $x\in\Sigma$.
+\begin{enumerate}
+\item[(i)] If there are $b\in\R$ and $a_j\to-\infty$ such that the numbers $\cQ_x[h_{a_j,b,1}]$ are bounded, then every blow-up $\nu$ of $\mu$ at $x$ satisfies $\nu(\lambda A)=\lambda^n\nu(A)$ for all $\lambda>0$ and all Borel sets $A$.
+\item[(ii)] If there are $a\in\R$ and $b_j\to\infty$ such that the numbers $\cQ_x[h_{a,b_j,1}]$ are bounded, then the same holds for every blow-down $\nu$ of $\mu$ at $x$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Let $g\in\cG$ have support in $\{q_1\le|y|\le q_2\}$, $q_1>0$, and let $v(r)=r^{-n}\int g((y-x)/r)\,d\mu(y)$. If $e^{a_j}\le q_1r$ and $q_2r\le e^b$, then the cut-off function in \eqref{eq:squarefn} for $h=h_{a_j,b,1}$ is $1$ where $g((y-x)/r)\ne0$. So $\int_0^{e^b/q_2}|v(r)|^2\,dr/r<\infty$. Let $\mu_{x,r_j}\to\nu$ with $r_j\to0$. For $r>0$ we have $v(rr_j)=r^{-n}\int g(y/r)\,d\mu_{x,r_j}(y)\to r^{-n}\int g(y/r)\,d\nu(y)$, and $\int_{1/k}^k|v(rr_j)|^2\,dr/r\to0$ for every $k$. So $\int g(y/r)\,d\nu(y)=0$ for all $r>0$, and Proposition~\ref{pr:RSF}(ii) applies. The proof of (ii) is the same.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{th:flat}, cases (i), (ii) and (iv)}\label{ss:proofflat}
+Let $(n,d)$ be good.
+
+\emph{Case (ii).} We may assume that $\mu$ is conical with respect to $0$. By Lemma~\ref{le:cones} $u$ is constant on $\Sigma$. Let $x\in\Sigma$. We apply Lemma~\ref{le:identity} and \eqref{eq:twoends} to $\mu_{x,1}$. The first term in \eqref{eq:identity} vanishes, so $\cQ_x[h_{a,b,L}]\le C$ for all $a\le b$ and $L\ge1$. By Lemma~\ref{le:toconical} all blow-ups $\nu$ of $\mu$ at $x$ are conical with respect to $0$, and $\cJ_{\zeta_-}(\nu)=0$ by Lemma~\ref{le:cones}. By compactness $\cJ_{\zeta_-}(\mu_{x,e^a})\to0$ as $a\to-\infty$, for fixed $L$. Since $\mu$ is conical, $\mu_{x,R}(A)=\mu(x/R+A)$, so $\mu_{x,R}\to\mu$ as $R\to\infty$ and $\cJ_{\zeta_+}(\mu_{x,e^b})\to\cJ_{\zeta_+}(\mu)=0$ as $b\to\infty$. By \eqref{eq:identity}
+\[
+\limsup_{a\to-\infty,\ b\to\infty}\cQ_x[h_{a,b,L}]\le\frac CL .
+\]
+Let $g\in\cG$. By \eqref{eq:squarefn} and Fatou's lemma $\int_0^\infty\bigl|r^{-n}\int g((y-x)/r)\,d\mu(y)\bigr|^2dr/r\le C(g)C/L$ for every $L\ge1$, so this integral is $0$. By Proposition~\ref{pr:RSF}(ii) $\mu$ is conical with respect to $x$, for every $x\in\Sigma$. So $\Sigma$ contains with two points $x\ne y$ the two rays from $x$ through $y$ and from $y$ through $x$, that is, the line through $x$ and $y$. Hence $\Sigma$ is an affine subspace. By AD-regularity its dimension is $n$, and $\mu$ is flat by (F5).
+
+\emph{Case (i).} Let $u\ge\ell$ on $\Sigma$ and $\ell(y)=l\cdot y+a_0$. Choose $x\in\Sigma$ with $u(x)-\ell(x)\le\inf_\Sigma(u-\ell)+1$. Then $u(y)-u(x)\ge l\cdot(y-x)-1$ for all $y\in\Sigma$. We apply Lemma~\ref{le:identity} to $\mu_{x,1}$ and $h=h_{0,b,1}$ with $b>0$. By \eqref{eq:twoends}
+\[
+\cQ_x[h]\le-2(n-1)\,l\cdot\int h(\log|y-x|)^2K(y-x)\,d\mu(y)+2(n-1)\int_{|y-x|\ge e^{-1}}\frac{d\mu(y)}{|y-x|^{n+1}}+C .
+\]
+The sets $\{y:h(\log|y-x|)^2>\tau\}$, $0<\tau<1$, are annuli with centre $x$. So by (F3) the first integral is bounded by $C$, and $\cQ_x[h_{0,b,1}]\le C(1+|l|)$ for all $b>0$. By Lemma~\ref{le:toconical} every blow-down of $\mu$ at $x$ is conical with respect to $0$. By case (ii) it is flat, so $\mu$ is flat.
+
+\emph{Case (iv).} By Lemma~\ref{le:levels} $u$ takes at most $C$ values on $\Sigma\setminus S$. Since $\Sigma\setminus S$ is dense in $\Sigma$, the same holds on $\Sigma$. So $u$ attains its minimum on $\Sigma$, and case (i) with a constant $\ell$ applies. \qed
+
+\begin{lemma}\label{le:localmin}
+Let $(n,d)$ be good. If $x\in\Sigma$ is a local minimum of $u|_\Sigma$, then $x\notin S$. If $S\ne\emptyset$, then $u|_S$ does not attain its infimum.
+\end{lemma}
+
+\begin{proof}
+Let $x$ be a local minimum, let $\nu$ be a blow-up of $\mu$ at $x$ and $u_\nu$ its potential with $u_\nu(0)=0$. Then $u_\nu\ge0$ on $\supp\nu$, so $\nu$ is flat by Theorem~\ref{th:flat}(i), and $x\notin S$ by Lemma~\ref{le:reg}(i). Suppose that $S\ne\emptyset$ and that $u|_S$ has a minimum $t_0$. If $u\ge t_0$ on $\Sigma$, then $\mu$ is flat by Theorem~\ref{th:flat}(i) and $S=\emptyset$, a contradiction. Otherwise $u$ has values $\tau<t_0$ on $\Sigma$. For these $\tau$ the set $S\cap\{u=\tau\}$ is empty, so by Lemma~\ref{le:levels} there are only finitely many of them. Hence $u$ attains its minimum on $\Sigma$, $\mu$ is flat by Theorem~\ref{th:flat}(i), and $S=\emptyset$, a contradiction.
+\end{proof}
+
+\section{Boundaries of locally finite mass}\label{s:boundary}
+
+In this section we prove Theorem~\ref{th:flat}(iii) and a local version of it.
+
+\subsection{The boundary as a rectifiable set}\label{ss:beta}
+Let $U=B(y_0,r_0)$, $0<r_0\le\infty$. We say that $\partial[\Sigma]$ \emph{has locally finite mass in $U$} if $\partial[\Sigma\cap B(y_0,s)]$ has finite mass for almost every $s\in(0,r_0)$. By (C1) and (C3) there is then a countably $(n-1)$-rectifiable Borel set $\beta\subset U$ with $\cH^{n-1}(\beta\cap B(y_0,s))<\infty$ for $s<r_0$ such that, for every $y\in U$ and almost every $s$ with $\overline{B(y,s)}\subset U$,
+\begin{equation}\label{eq:beta}
+\partial[\Sigma\cap B(y,s)]=\beta\cap B(y,s)+\sigma_{y,s},
+\end{equation}
+where $\sigma_{y,s}$ has finite mass and is carried by $\Sigma\cap\partial B(y,s)$. The set $\beta$ is unique up to sets of $\cH^{n-1}$-measure zero. We write $\partial[\Sigma]=\beta$ in $U$. Near a regular point $\Sigma$ is a $C^1$ submanifold, so $\cH^{n-1}(\beta\setminus S)=0$. If $\partial[\Sigma\cap B_R]$ has finite mass for arbitrarily large $R$, then by (C3) $\partial[\Sigma]$ has locally finite mass in $\R^d$.
+
+\begin{lemma}\label{le:halfplane}
+Let $(n,d)$ be good, let $\mu\in\cR$, and suppose that in $\R^d$ either $\partial[\Sigma]=0$ or $\partial[\Sigma]=\Pi$ with an affine $(n-1)$-plane $\Pi$. Then $\mu$ is flat. In particular the second case is impossible.
+\end{lemma}
+
+\begin{proof}
+Let $\beta=\emptyset$ or $\beta=\Pi$. For almost every $R>0$ the chain $T=[\Sigma\cap B_R]$ satisfies $\partial T=\beta\cap B_R+\sigma_R$, where $\sigma_R$ has finite mass and is carried by $\partial B_R$. Fix such an $R$.
+
+\emph{Slices by $u$.} We show that for almost every $t\in\R$
+\begin{equation}\label{eq:noslice}
+\partial(T\cap\{u<t\})=(\partial T)\cap\{u<t\}.
+\end{equation}
+Let $\eta>0$. By Vitali's covering theorem \cite[Theorem~2.8]{Mat95}, by $\cH^n(S)=0$ and by Lemma~\ref{le:reg}(i) there are finitely many disjoint closed balls $\overline{B_1},\dots,\overline{B_k}\subset B_R$ with centres in $\Sigma\setminus S$ such that $u$ is constant on each set $\Sigma\cap\overline{B_i}$, the chains $\partial[\Sigma\cap B_i]$ have finite mass, $\mu(\partial B_i)=0$, and $T'=T+\sum_i[\Sigma\cap B_i]$ has mass at most $\eta$. If $t$ is not one of the values of $u$ on the sets $\Sigma\cap\overline{B_i}$, then $\langle[\Sigma\cap B_i],u,t\rangle=0$ for all $i$. So $\langle T,u,t\rangle=\langle T',u,t\rangle$ for almost every $t$, and by (C3) $\int_\R\mass(\langle T,u,t\rangle)\,dt\le\Lambda\,\mass(T')\le\Lambda\eta$. Let $\eta\to0$.
+
+\emph{$u$ is constant on $\Pi$.} Let $\beta=\Pi$. By \eqref{eq:noslice} the chain $\Pi\cap B_R\cap\{u<t\}$ has, for almost every $t$, no boundary in $B_R$. By (C4) $u<t$ almost everywhere on $\Pi\cap B_R$, or $u\ge t$ almost everywhere on $\Pi\cap B_R$. Since $u$ is continuous, it is constant on $\Pi\cap B_R$, for almost every $R$. So $u=t_0$ on $\Pi$.
+
+\emph{Level sets.} Let $\tau\in u(\Sigma\setminus S)$, and $\tau\ne t_0$ if $\beta=\Pi$. For almost every small $\delta>0$, \eqref{eq:noslice} holds for $t=\tau\pm\delta$, and then $\partial(T\cap\{\tau-\delta\le u<\tau+\delta\})=\sigma_R\cap\{\tau-\delta\le u<\tau+\delta\}$. As $\delta\to0$ these $n$-chains converge in mass to $[A_\tau\cap B_R]$, where $A_\tau=\{x\in\Sigma\setminus S:u(x)=\tau\}$. So $\partial[A_\tau\cap B_R]$ has mass at most $\mass(\sigma_R)$ and support in $\partial B_R$, for almost every $R$. Hence $\partial[A_\tau]=0$. By Lemma~\ref{le:growth} $\cH^n(A_\tau\cap B(y,s))\ge cs^n$ for $y\in A_\tau$, $s>0$. As in the proof of Lemma~\ref{le:levels} there are at most $C$ such numbers $\tau$. So $u$ takes finitely many values on $\Sigma\setminus S$, and also on $\Sigma$, because $\Sigma\setminus S$ is dense. Hence $u$ attains its minimum on $\Sigma$, and $\mu$ is flat by Theorem~\ref{th:flat}(i). If $\mu$ is flat, then $\partial[\Sigma]=0$.
+\end{proof}
+
+\begin{proposition}\label{pr:local}
+Let $(n,d)$ be good, let $\mu\in\cR$, and let $U$ be a ball in which $\partial[\Sigma]$ has locally finite mass. Then $S\cap U=\emptyset$.
+\end{proposition}
+
+\begin{proof}
+Let $\partial[\Sigma]=\beta$ in $U$. First we make a remark on blow-ups. Let $x\in U\cap\Sigma$, $r_j\to0$, $\mu_{x,r_j}\to\nu$, and suppose that there is a set $\Pi$, which is empty or a linear $(n-1)$-plane, with
+\begin{equation}\label{eq:betablow}
+r_j^{-1}(\beta-x)\cap B_R\to\Pi\cap B_R\quad\text{in the flat norm, for almost every }R>0.
+\end{equation}
+Then $\partial[\supp\nu]=\Pi$ in $\R^d$. Indeed, let $\Sigma_j=r_j^{-1}(\Sigma-x)$. For almost every $R$ and all large $j$ the chain $\partial[\Sigma_j\cap B_R]$ is the sum of $r_j^{-1}(\beta-x)\cap B_R$ and a chain $\sigma_{j,R}$ carried by $\partial B_R$. By (C3) $\int_0^{R_0}\mass(\sigma_{j,R})\,dR\le\cH^n(\Sigma_j\cap B_{R_0})\le C(R_0)$. By Fatou's lemma, for almost every $R$ there is a subsequence with bounded masses $\mass(\sigma_{j,R})$. By Lemma~\ref{le:conv} $[\Sigma_j\cap B_R]\to[\supp\nu\cap B_R]$ if $\nu(\partial B_R)=0$. So $\partial[\supp\nu\cap B_R]-\Pi\cap B_R$ has finite mass and support in $\partial B_R$.
+
+Suppose that $\cH^{n-1}(\beta)>0$. Since $\beta$ is rectifiable, there is an $(n-1)$-dimensional $C^1$ submanifold $M$ of $\R^d$ with $\cH^{n-1}(\beta\cap M)>0$, and for almost every $x\in\beta\cap M$ we have $\cH^{n-1}(B(x,r)\cap(\beta\triangle M))=o(r^{n-1})$ as $r\to0$. For such a point $x$, \eqref{eq:betablow} holds with the tangent space $\Pi$ of $M$ at $x$. We may take $x\in S\subset\Sigma$. For a blow-up $\nu$ of $\mu$ at $x$ we get $\partial[\supp\nu]=\Pi$, which contradicts Lemma~\ref{le:halfplane}.
+
+So $\cH^{n-1}(\beta)=0$, and \eqref{eq:betablow} holds with $\Pi=\emptyset$ for all $x\in U\cap\Sigma$. By Lemma~\ref{le:halfplane} all blow-ups of $\mu$ at $x$ are flat, and $x\notin S$ by Lemma~\ref{le:reg}(i).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:flat}\textup{(iii)}]
+By Section~\ref{ss:beta} $\partial[\Sigma]$ has locally finite mass in $\R^d$. By Proposition~\ref{pr:local} $S=\emptyset$. So $\cH^{n-1}(\beta)=0$, and $\mu$ is flat by Lemma~\ref{le:halfplane}.
+\end{proof}
+
+\subsection{Lipschitz submanifolds}\label{ss:examples}
+Let $\mu\in\cR$. If $S=\emptyset$, then $\Sigma$ is a closed $C^1$ submanifold of $\R^d$, and by (C5) and (C6) $\partial[\Sigma\cap B_R]$ has finite mass for almost every $R$. So Theorem~\ref{th:flat}(iii) applies. Let $(n,d)$ be good, and suppose that every point $x\in\Sigma$ has a neighbourhood in $\Sigma$ of the form $f(G)$, where $G\subset\R^n$ is open and $f:G\to\R^d$ is bi-Lipschitz onto its image. Let $D\subset G$ be a closed ball with centre $f^{-1}(x)$. The chain $[f(D)]=f_\#[D]$ has a boundary of finite mass with support in $f(\partial D)$, and $x\notin f(\partial D)$. For small $s$ we have $\Sigma\cap B(x,s)=f(D)\cap B(x,s)$ and $f(\partial D)\cap B(x,s)=\emptyset$. So by (C3) $\partial[\Sigma\cap B(x,s)]$ has finite mass for almost every small $s$, and $x\notin S$ by Proposition~\ref{pr:local}. Hence $S=\emptyset$, and $\mu$ is flat. This covers graphs of Lipschitz maps $\R^n\to\R^{d-n}$ and images of $\R^n$ under bi-Lipschitz maps $\R^n\to\R^d$.
+
+\section{The singular set}\label{s:sing}
+
+In this section $(n,d)$ is a good pair.
+
+\subsection{Limits of singular points}\label{ss:limits}
+\begin{lemma}\label{le:limits}
+\begin{enumerate}
+\item[(i)] Let $\mu_j\to\mu$ in $\cR$. If $y_j\in S(\mu_j)$ and $y_j\to y$, also along a subsequence, then $y\in S(\mu)$. Every $y\in S(\mu)$ is the limit of a sequence of points $y_j\in S(\mu_j)$.
+\item[(ii)] If $\mu\in\cR$ is not flat, then $S(\mu)\ne\emptyset$, and $0\in S(\nu)$ for every blow-down $\nu$ of $\mu$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The first statement is in Lemma~\ref{le:reg}(iii). Let $y\in S(\mu)$ and suppose that $S(\mu_j)\cap B(y,\delta)=\emptyset$ for some $\delta>0$ and infinitely many $j$; we consider only these $j$. By (C5) and (C6), for almost every $s<\delta$ the chain $\partial[\Sigma_j\cap B(y,s)]$ has mass at most $\cH^{n-1}(\Sigma_j\cap\partial B(y,s))$, and by Fatou's lemma the lower limit of these numbers is finite for almost every $s<\delta$. By Lemma~\ref{le:conv} and lower semicontinuity $\partial[\Sigma\cap B(y,s)]$ has finite mass for almost every $s<\delta$. So $y\notin S(\mu)$ by Proposition~\ref{pr:local}, a contradiction.
+
+(ii) If $S(\mu)=\emptyset$, then $\mu$ is flat by Section~\ref{ss:examples}. Let $x_0\in S(\mu)$ and $\mu_{x,R_j}\to\nu$ with $R_j\to\infty$. Then $(x_0-x)/R_j\in S(\mu_{x,R_j})$ tends to $0$, and $0\in S(\nu)$ by (i).
+\end{proof}
+
+\subsection{Dimension and shape: proof of Theorem~\ref{th:sing}(i), (ii) and (v)}\label{ss:dimension}
+\begin{lemma}\label{le:separated}
+For every $K\ge1$ there is $\eps_K\in(0,1)$, depending only on $K,d,n,c_0,C_0$, such that for all $\mu\in\cR$, $x\in S(\mu)$, $r>0$ and $0<\eps\le\eps_K$ the set $S(\mu)\cap\overline{B(x,r)}$ contains an $\eps r$-separated subset with at least $K\eps^{1-n}$ points.
+\end{lemma}
+
+\begin{proof}
+Otherwise there are, after scaling, $\eps_j\to0$ and $\mu_j\in\cR$ with $0\in S(\mu_j)$ such that every $\eps_j$-separated subset of $S(\mu_j)\cap\overline{B_1}$ has fewer than $K\eps_j^{1-n}$ points. Let $F_j$ be a maximal one. The balls $B(z,\eps_j)$, $z\in F_j$, cover $S(\mu_j)\cap\overline{B_1}$. We may assume that $\mu_j\to\mu$. Then $0\in S(\mu)$.
+
+By (C6) and Fatou's lemma, for almost every $\varrho\in(\frac12,1)$ the lower limit of $\cH^{n-1}(\Sigma_j\cap\partial B_\varrho)$ is finite. Fix such a $\varrho$ with $\mu(\partial B_\varrho)=0$, and a subsequence along which these numbers are at most $C_\varrho<\infty$. Lemma~\ref{le:cut} for $\mu_j$, $A=\Sigma_j\setminus S(\mu_j)$, $B=B_\varrho$ and the balls $B(z,\eps_j)$ gives sets $A'_j\subset\Sigma_j\cap B_\varrho$ with
+\[
+\mass(\partial[A'_j])\le C_\varrho+C\,K\eps_j^{1-n}\eps_j^{n-1}=C_\varrho+CK,\qquad\cH^n\bigl((\Sigma_j\cap B_\varrho)\setminus A'_j\bigr)\le C\,K\eps_j^{1-n}\eps_j^n\to0 .
+\]
+By Lemma~\ref{le:conv} $[A'_j]\to[\Sigma\cap B_\varrho]$ in the flat norm. So $\partial[\Sigma\cap B_\varrho]$ has finite mass, and $\partial[\Sigma]$ has locally finite mass in $B_\varrho$. By Proposition~\ref{pr:local} $0\notin S(\mu)$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:sing}\textup{(i)}]
+Let $K=2\cdot8^{n-1}$, $\eps=\min(\eps_K,\frac12)$, $\delta=\eps/8$, let $N$ be the smallest integer with $N\ge2\delta^{1-n}$, and define $\alpha>0$ by $N=\delta^{-(n-1+\alpha)}$. By Lemma~\ref{le:separated} with the radius $r/2$, for all $\mu\in\cR$, $x\in S$ and $r>0$ there are $N$ points $x_i\in S\cap\overline{B(x,r/2)}$ with mutual distances at least $\eps r/2=4\delta r$, because $K\eps^{1-n}=2\delta^{1-n}$. The balls $\overline{B(x_i,\delta r)}$ are contained in $\overline{B(x,r)}$, and their mutual distances are at least $2\delta r$. We iterate this construction. This gives families $\mathcal B_k$ of $N^k$ closed balls of radius $\delta^kr$ with centres in $S$ and mutual distances at least $2\delta^kr$, where $\mathcal B_0=\{\overline{B(x,r)}\}$ and every ball in $\mathcal B_k$ contains $N$ balls of $\mathcal B_{k+1}$. Since $S$ is closed, the compact set $\bigcap_k\bigcup\mathcal B_k$ is contained in $S\cap\overline{B(x,r)}$. It carries a probability measure $\nu$ with $\nu(B)=N^{-k}$ for $B\in\mathcal B_k$. A set $G$ with diameter $t\in[2\delta^{k+1}r,2\delta^kr)$, $k\ge0$, meets at most one ball of $\mathcal B_k$, so
+\[
+\nu(G)\le N^{-k}=\delta^{k(n-1+\alpha)}\le\Bigl(\frac t{2\delta r}\Bigr)^{n-1+\alpha}.
+\]
+For $t\ge2r$ this is trivial, and points have $\nu$-measure $0$. So every countable cover of $S\cap\overline{B(x,r)}$ by sets $G_i$ satisfies $\sum_i(\mathrm{diam}\,G_i)^{n-1+\alpha}\ge(2\delta r)^{n-1+\alpha}$. Since $\overline{B(x,r/2)}\subset B(x,r)$, this gives the first two statements. The bound for the upper Minkowski dimension is Lemma~\ref{le:small}(ii).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:sing}\textup{(ii)}]
+Let $K=5^{n-1}+1$ and $\eps=\eps_K$. By Lemma~\ref{le:separated} $S\cap\overline{B(x,r/2)}$ contains an $s$-separated set $G$ with at least $K\eps^{1-n}$ points, $s=\eps r/2$. If $\dist(y,\Pi)<s/4$ for all $y\in G$, then the projections of the points of $G$ to $\Pi$ have mutual distances at least $s/2$ and lie in a ball of radius $r/2$ of $\Pi$. So their number is at most $(1+2r/s)^{n-1}\le(5/\eps)^{n-1}<K\eps^{1-n}$, a contradiction. The statement holds with $c=\eps/8$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:sing}\textup{(v)}]
+By Lemma~\ref{le:graph} it suffices to find $c_1>0$, depending only on $d,n,c_0,C_0$, with $E(z,c_1\dist(z,S))\le\eps_2$ for all $\mu\in\cR$ that are not flat and all $z\in\Sigma\setminus S$. Otherwise there are such $\mu_j$ and $z_j$ with $E_{\mu_j}(z_j,r_j)>\eps_2$, $r_j=\frac1j\dist(z_j,S(\mu_j))$. The measures $\nu_j=(\mu_j)_{z_j,r_j}$ satisfy $S(\nu_j)\cap B_j=\emptyset$ and $E_{\nu_j}(0,1)>\eps_2$. Let $\nu$ be a limit of a subsequence. By Lemma~\ref{le:limits} $S(\nu)=\emptyset$ and $\nu$ is flat. This contradicts \eqref{eq:Elim}.
+\end{proof}
+
+\subsection{Components of \texorpdfstring{$\Sigma$}{the support} and of sublevel sets}\label{ss:comp}
+We prove Theorem~\ref{th:sing}(iv) for $G=\Sigma$ and for $G=\{y\in\Sigma:u(y)\le t\}$. Suppose that $G$ has a bounded connected component $Q$. Since $G$ is closed, there is a compact set $G'$ with $Q\subset G'\subset G$ that is relatively open in $G$. (Let $N$ be a compact neighbourhood of $Q$ in $G$. In the compact space $N$ the component $Q$ is the intersection of the relatively open and closed sets that contain it, and by compactness one of these sets does not meet the boundary of $N$ relative to $G$.) Let $t_1=\min_{G'}u$ and $M=\{y\in G':u(y)=t_1\}$. Every $y\in M$ is a local minimum of $u|_\Sigma$: a point of $\Sigma$ close to $y$ belongs to $G'$, or it does not belong to $G$, and then $u>t\ge t_1$ there. By Lemma~\ref{le:localmin} $M\cap S=\emptyset$, and by Lemma~\ref{le:reg}(i) $u=t_1$ on a neighbourhood of $y$ in $\Sigma$. These points belong to $G$, and those close to $y$ belong to $G'$. So $M$ is a nonempty compact set that is relatively open in $\Sigma$, with $M\cap S=\emptyset$. This contradicts Theorem~\ref{th:mass}(iii).
+
+\subsection{Descending curves: proof of Theorem~\ref{th:sing}(iii), (iv) and Theorem~\ref{th:extremal}(i)--(iii)}\label{ss:curves}
+We assume that $\cR$ contains a measure that is not flat. For such a measure $S(\mu)$ is infinite by Theorem~\ref{th:sing}(i). Let $D_\mu$ and $\lambda_0$ be as in Section~\ref{ss:good}. By scaling $D_{\mu_{a,r}}(z)=D_\mu(a+rz)$. If $D_\mu(x)\le0$ for some $x\in S(\mu)$, then $u|_{S(\mu)}$ has a minimum at $x$, which contradicts Lemma~\ref{le:localmin}. So $0<D_\mu\le\Lambda$ and $\lambda_0\ge0$.
+
+\emph{The infimum $\lambda_0$ is attained and positive.} Let $D_{\mu_j}(x_j)\to\lambda_0$. By scaling we may assume that $x_j=0$, and $u_j(0)=0$. Then $u_j(y)\ge-D_{\mu_j}(0)|y|$ on $S(\mu_j)$. For a limit $\mu$ of a subsequence, Lemma~\ref{le:limits}(i) and Section~\ref{ss:pot}(c) give $0\in S(\mu)$ and $u(y)\ge-\lambda_0|y|$ on $S(\mu)$. So $D_\mu(0)\le\lambda_0$, hence $D_\mu(0)=\lambda_0$, and $\lambda_0>0$.
+
+\begin{lemma}\label{le:descent}
+For $0\le\lambda<\lambda_0$ there is $K_\lambda<\infty$ such that for all $\mu\in\cR$, $x\in S(\mu)$ and $r>0$ there is $y\in S(\mu)$ with $r\le|y-x|\le K_\lambda r$ and $u(y)\le u(x)-\lambda|y-x|$.
+\end{lemma}
+
+\begin{proof}
+Otherwise there are, after scaling, $\mu_j\in\cR$ with $0\in S(\mu_j)$, $u_j(0)=0$ and $u_j(y)>-\lambda|y|$ for all $y\in S(\mu_j)$ with $1\le|y|\le j$. For a limit $\mu$ of a subsequence, $0\in S(\mu)$ and $u(y)\ge-\lambda|y|$ for $y\in S(\mu)$, $|y|>1$. The function $w(y)=u(y)+\lambda|y|$ attains its minimum over $S(\mu)\cap\overline{B_1}$ at a point $y_*$, and $w(y_*)\le w(0)=0$. So $w\ge w(y_*)$ on $S(\mu)$, that is, $u(y)\ge u(y_*)+\lambda|y_*|-\lambda|y|\ge u(y_*)-\lambda|y-y_*|$ for all $y\in S(\mu)$. Hence $D_\mu(y_*)\le\lambda<\lambda_0$, a contradiction.
+\end{proof}
+
+\begin{proposition}\label{pr:curve}
+Let $\mu\in\cR$ and $x\in S(\mu)$. There is a map $\gamma:[0,\infty)\to S(\mu)$ with $\gamma(0)=x$, $|\gamma(s)-\gamma(t)|\le|s-t|$ and $u(\gamma(t))\le u(x)-\lambda_0t$ for all $s,t\ge0$. If $D_\mu(x)=\lambda_0$, then $\gamma(t)=x+te$ with a unit vector $e$, and $u(x+te)=u(x)-\lambda_0t$ for all $t\ge0$.
+\end{proposition}
+
+\begin{proof}
+Let $0<\eta<\lambda_0$, $\lambda=\lambda_0-\eta$ and $r=\eta/K_\lambda$. By Lemma~\ref{le:descent} there are $x_0=x,x_1,x_2,\dots$ in $S(\mu)$ with $r\le|x_{k+1}-x_k|\le\eta$ and $u(x_{k+1})\le u(x_k)-(\lambda_0-\eta)|x_{k+1}-x_k|$. Let $\gamma_\eta:[0,\infty)\to\R^d$ be the polygon with vertices $x_k$, parametrized by arc length, and let $\gamma_\eta(t_k)=x_k$; so $t_k\to\infty$ and $u(x_k)\le u(x)-(\lambda_0-\eta)t_k$. For a sequence $\eta\to0$ the maps $\gamma_\eta$ converge locally uniformly to a map $\gamma$ with Lipschitz constant at most $1$. For every $t\ge0$ there is $k$ with $|t_k-t|\le\eta$. So $\gamma(t)$ is a limit of points $x_k\in S(\mu)$, hence $\gamma(t)\in S(\mu)$ and $u(\gamma(t))\le u(x)-\lambda_0t$.
+
+If $D_\mu(x)=\lambda_0$, then $u(\gamma(t))\ge u(x)-\lambda_0|\gamma(t)-x|$, so $|\gamma(t)-x|\ge t$, and therefore $|\gamma(t)-x|=t$ and $u(\gamma(t))=u(x)-\lambda_0t$. For $0<s<t$ we have $t=|\gamma(t)-x|\le|\gamma(t)-\gamma(s)|+|\gamma(s)-x|\le(t-s)+s$. So there is equality in the triangle inequality, and $\gamma(s)$ lies on the segment from $x$ to $\gamma(t)$.
+\end{proof}
+
+This proves Theorem~\ref{th:sing}(iii) and Theorem~\ref{th:extremal}(i). Since $\Lambda|\gamma(t)-x|\ge\lambda_0t$, the connected set $\gamma([0,\infty))\subset S$ is unbounded. So all components of $S$ are unbounded, and Theorem~\ref{th:sing}(iv) is proved.
+
+\begin{proof}[Proof of Theorem~\ref{th:extremal}\textup{(ii)} and \textup{(iii)}]
+(ii) Let $\mu\in\cR$ with $0\in S(\mu)$, $D_\mu(0)=\lambda_0$ and $u(0)=0$. By Proposition~\ref{pr:curve} there is a unit vector $e$ with $te\in S(\mu)$ and $u(te)=-\lambda_0t$ for $t\ge0$. For $\tau>0$ let $\mu^\tau=\mu_{\tau e,1}$. Its potential with value $0$ at $0$ is $u^\tau(y)=u(\tau e+y)+\lambda_0\tau$. So $te\in S(\mu^\tau)$ and $u^\tau(te)=-\lambda_0t$ for $t\ge-\tau$. For $y\in S(\mu^\tau)$ we have $u(\tau e+y)\ge-\lambda_0|\tau e+y|$ and $|\tau e+y|\le\tau+y\cdot e+|y|^2/(2\tau)$, hence
+\[
+u^\tau(y)\ge-\lambda_0\Bigl(y\cdot e+\frac{|y|^2}{2\tau}\Bigr).
+\]
+Let $\nu$ be a limit of $\mu^{\tau_j}$ for a sequence $\tau_j\to\infty$. By Lemma~\ref{le:limits}(i) and Section~\ref{ss:pot}(c), $\nu$ and $e$ satisfy \eqref{eq:line}.
+
+(iii) If $u(y)\ge-\lambda_0\,y\cdot e$ for all $y\in\Sigma$, then $\mu$ is flat by Theorem~\ref{th:flat}(i), and $S=\emptyset$. This contradicts \eqref{eq:line}. So there is $y\in\Sigma$ with $u(y)<-\lambda_0\,y\cdot e$, and $y\notin S$ by \eqref{eq:line}.
+\end{proof}
+
+\subsection{Translations: proof of Theorem~\ref{th:sing}(vi) and Theorem~\ref{th:extremal}(iv)}\label{ss:trans}
+\begin{proof}[Proof of Theorem~\ref{th:sing}\textup{(vi)}]
+\emph{$\xi=0$.} Suppose that $\xi\ne0$, and let $e=\xi/|\xi|$. Then $S+te=S$ and $u(y+te)=u(y)+|\xi|t$ for $y\in S$ and $t\in\R$. Let $S_\tau=S\cap\{u=\tau\}$. By (C6) and $\cH^n(S)=0$ we have $\cH^{n-1}(S_\tau)=0$ for almost every $\tau$. Since $S_{\tau+|\xi|t}=S_\tau+te$, this holds for every $\tau\in\R$. By Lemma~\ref{le:levels} $u$ takes only finitely many values on $\Sigma\setminus S$, and also on $\Sigma$. But $u(y+te)$, $t\in\R$, takes all real values for $y\in S$, a contradiction.
+
+\emph{$\dim W\le n-2$.} Now $u(y+w)=u(y)$ for $y\in S$ and $w\in W$. Suppose that $W$ contains a subspace $W_1$ of dimension $n-1$. Let $S'=S\cap W_1^\perp$. The part of $S$ over $w\in W_1$ under the orthogonal projection to $W_1$ is $S'+w$. By (C6) $\int^*_{W_1}\cH^1(S'+w)\,d\cH^{n-1}(w)\le C\,\cH^n(S)=0$. So $\cH^1(S')=0$. Since $u$ is constant on $y+W_1$ for $y\in S$, we have $u(S)=u(S')$, and this set has Lebesgue measure $0$ because $u$ is Lipschitz. On the other hand, let $x\in S$ and let $\gamma$ be as in Proposition~\ref{pr:curve}. The function $u\circ\gamma$ is continuous, starts at $u(x)$ and tends to $-\infty$. So $u(S)\supset(-\infty,u(x)]$, a contradiction.
+
+If $\mu$ is invariant under the translations of an $(n-1)$-dimensional subspace $W$, then so are $S$ and, by Section~\ref{ss:pot}(d), $u$. This is excluded by what we have proved.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:extremal}\textup{(iv)}]
+Let $\lambda_1$ be the infimum of the Lipschitz constants $\Lip(u|_{S(\mu)})$ over all $\mu\in\cR$ that are not flat. If $\mu_j\to\mu$ in $\cR$, then by Lemma~\ref{le:limits}(i) and Section~\ref{ss:pot}(c)
+\begin{equation}\label{eq:lsc}
+\Lip(u|_{S(\mu)})\le\liminf_j\Lip(u_j|_{S(\mu_j)}).
+\end{equation}
+So by compactness and scaling the infimum is attained for some $\mu$ with $0\in S(\mu)$. Since $\Lip(u|_{S(\mu)})\ge D_\mu(0)\ge\lambda_0$, we have $\lambda_1\ge\lambda_0$. Suppose that $\lambda_1=\lambda_0$. Then $D_\mu(0)=\lambda_0$, and as in the proof of (ii) there are a unit vector $e$ and a limit $\nu$ of translates of $\mu$ with $te\in S(\nu)$ and $u_\nu(te)=-\lambda_0t$ for all $t\in\R$. By \eqref{eq:lsc} $u_\nu$ has the Lipschitz constant $\lambda_0$ on $S(\nu)$.
+
+\emph{$u_\nu(y)=-\lambda_0\,y\cdot e$ for all $y\in S(\nu)$.} For $t>0$ we have $u_\nu(y)\le u_\nu(te)+\lambda_0|y-te|=\lambda_0(|y-te|-t)$ and $u_\nu(y)\ge u_\nu(-te)-\lambda_0|y+te|=-\lambda_0(|y+te|-t)$. Let $t\to\infty$.
+
+\emph{$S(\nu)+te\subset S(\nu)$ for $t\ge0$.} Let $y\in S(\nu)$. Then $D_\nu(y)=\lambda_0$, because $\lambda_0\le D_\nu(y)\le\Lip(u_\nu|_{S(\nu)})\le\lambda_0$. By Proposition~\ref{pr:curve} there is a unit vector $e'$ with $y+te'\in S(\nu)$ and $u_\nu(y+te')=u_\nu(y)-\lambda_0t$ for $t\ge0$. By the formula for $u_\nu$ on $S(\nu)$, $e'\cdot e=1$, so $e'=e$.
+
+\emph{A limit that is invariant.} By the last step the sets $S(\nu)-\tau e$ increase with $\tau\ge0$. Let $\tau_j\to\infty$ increase such that the measures $\nu_{\tau_je,1}$ converge to a measure $\nu'\in\cR$. By Lemma~\ref{le:limits}(i) $S(\nu')$ is the closure of $\bigcup_{\tau\ge0}(S(\nu)-\tau e)$. This union is invariant under all translations by $te$, $t\in\R$, and so is $S(\nu')$. For the potential $u_{\nu'}$ with $u_{\nu'}(0)=0$ we get $u_{\nu'}(y)=-\lambda_0\,y\cdot e$ on $S(\nu')$. This contradicts Theorem~\ref{th:sing}(vi) with $W=\R e$ and $\xi=-\lambda_0e\ne0$. So $\lambda_1>\lambda_0$.
+\end{proof}
+
+\section{Remarks on pairs that are not good}\label{s:remarks}
+
+The condition \eqref{eq:good} enters only through Proposition~\ref{pr:RSF}(i), that is, through the sign of the quadratic form. If $(n,d)$ is not good, then by \cite[Theorem~1.2]{RSF} the form takes negative values on some measures with smooth densities. We do not know whether it does so for reflectionless measures. For many of these pairs one obtains a nonnegative form if one adds to the kernel $\sfB(y-x,z-x)$ another one that does not contribute to the integral over $x$ \cite[Section~1.8]{RSF}. We do not know how to use this here, because Lemma~\ref{le:identity} concerns the form at one fixed point $x$.
+
+Sections~\ref{s:boundary} and~\ref{s:sing} use the condition \eqref{eq:good} only through the following consequence of Theorem~\ref{th:flat}(i):
+\begin{equation}\label{eq:M}
+\text{if }\mu\in\cR(d,n,c_0,C_0)\text{ and }u\text{ attains its minimum on }\Sigma,\text{ then }\mu\text{ is flat.}
+\end{equation}
+The only exception is Theorem~\ref{th:extremal}(iii), where an affine function appears. So if \eqref{eq:M} holds for a pair $(n,d)$ and all $c_0$, $C_0$, then Theorem~\ref{th:flat}(iii) and (iv), Theorem~\ref{th:sing} and Theorem~\ref{th:extremal}(i), (ii) and (iv) hold for this pair. The same is true for Theorem~\ref{th:flat}(ii), because by Lemma~\ref{le:cones} the potential of a conical measure in $\cR$ is constant on $\Sigma$ for all $2\le n<d$. For $n\le d-2$ and pairs that are not good we do not know \eqref{eq:M}, not even for potentials that are constant on $\Sigma$.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem{ACF84}
+H.~W.~Alt, L.~A.~Caffarelli and A.~Friedman, \emph{Variational problems with two phases and their free boundaries}, Trans. Amer. Math. Soc. \textbf{282} (1984), no.~2, 431--461.
+
+\bibitem{BOR24}
+R.~Balka, V.~Orgov\'anyi and A.~Rutar, \emph{On the uniformity and size of microsets}, unrefereed preprint, arXiv:2412.20594 (2024).
+
+\bibitem{BR33}
+E.~F.~Beckenbach and T.~Rad\'o, \emph{Subharmonic functions and minimal surfaces}, Trans. Amer. Math. Soc. \textbf{35} (1933), no.~3, 648--661.
+
+\bibitem{BJ97}
+C.~J.~Bishop and P.~W.~Jones, \emph{Wiggly sets and limit sets}, Ark. Mat. \textbf{35} (1997), no.~2, 201--224.
+
+\bibitem{CLL26}
+L.~Chen, H.~Liu and H.~Liu, \emph{Rigidity of reflectionless Riesz measures and Sobolev estimates for Riesz transforms on Lipschitz graphs}, unrefereed preprint, arXiv:2609.32179 (2026).
+
+\bibitem{Cho90}
+J.~Choe, \emph{The isoperimetric inequality for a minimal surface with radially connected boundary}, Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4) \textbf{17} (1990), no.~4, 583--593.
+
+\bibitem{Dav04}
+G.~David, \emph{Hausdorff dimension of uniformly non flat sets with topology}, Publ. Mat. \textbf{48} (2004), no.~1, 187--225.
+
+\bibitem{DS93}
+G.~David and S.~Semmes, \emph{Analysis of and on uniformly rectifiable sets}, Mathematical Surveys and Monographs \textbf{38}, Amer. Math. Soc., Providence, RI, 1993.
+
+\bibitem{EN18}
+V.~Eiderman and F.~Nazarov, \emph{On the maximum principle for the Riesz transform}, in: 50 Years with Hardy Spaces, Oper. Theory Adv. Appl. \textbf{261}, Birkh\"auser, Cham, 2018, 257--266; arXiv:1701.04500.
+
+\bibitem{ENV14}
+V.~Eiderman, F.~Nazarov and A.~Volberg, \emph{The $s$-Riesz transform of an $s$-dimensional measure in $\mathbb R^2$ is unbounded for $1<s<2$}, J. Anal. Math. \textbf{122} (2014), 1--23; arXiv:1109.2260.
+
+\bibitem{EGM25}
+M.~Engelstein and I.~Guill\'en-Mola, \emph{Unique continuation for locally uniformly distributed measures}, J. Geom. Anal. \textbf{35} (2025), no.~5, Paper No.~141; arXiv:2501.13869.
+
+\bibitem{Fed69}
+H.~Federer, \emph{Geometric Measure Theory}, Grundlehren der mathematischen Wissenschaften \textbf{153}, Springer, New York, 1969.
+
+\bibitem{Fle66}
+W.~H.~Fleming, \emph{Flat chains over a finite coefficient group}, Trans. Amer. Math. Soc. \textbf{121} (1966), no.~1, 160--186.
+
+\bibitem{FHKY19}
+J.~M.~Fraser, D.~C.~Howroyd, A.~K\"aenm\"aki and H.~Yu, \emph{On the Hausdorff dimension of microsets}, Proc. Amer. Math. Soc. \textbf{147} (2019), no.~11, 4921--4936; arXiv:1808.00707.
+
+\bibitem{HL13}
+F.~R.~Harvey and H.~B.~Lawson, Jr., \emph{$p$-convexity, $p$-plurisubharmonicity, and the Levi problem}, Indiana Univ. Math. J. \textbf{62} (2013), no.~1, 149--169; arXiv:1111.3895.
+
+\bibitem{HL14}
+F.~R.~Harvey and H.~B.~Lawson, Jr., \emph{Removable singularities for nonlinear subequations}, Indiana Univ. Math. J. \textbf{63} (2014), no.~5, 1525--1552; arXiv:1303.0437.
+
+\bibitem{Flat}
+Curated by Paata Ivanisvili, \emph{Ahlfors--David regular reflectionless measures of codimension one are flat}, manuscript, December 2026.
+
+\bibitem{FV}
+Curated by Paata Ivanisvili, \emph{The first variation of the support of a reflectionless measure}, manuscript, December 2026.
+
+\bibitem{RSF}
+Curated by Paata Ivanisvili, \emph{Riesz transforms of measures as sums of square functions}, manuscript, December 2026.
+
+\bibitem{N052}
+Curated by Paata Ivanisvili, \emph{Classification of reflectionless measures for the $s$-Riesz transform}, problem sheet N052 (with proofs) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+
+\bibitem{JN14}
+B.~Jaye and F.~Nazarov, \emph{Reflectionless measures and the Mattila--Melnikov--Verdera uniform rectifiability theorem}, in: Geometric Aspects of Functional Analysis, Lecture Notes in Math. \textbf{2116}, Springer, Cham, 2014, 199--229; arXiv:1307.1156.
+
+\bibitem{JN18}
+B.~Jaye and F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators I: general theory}, J. Anal. Math. \textbf{135} (2018), no.~2, 599--638; arXiv:1409.8556.
+
+\bibitem{JN19}
+B.~Jaye and F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators II: Wolff potentials and rectifiability}, J. Eur. Math. Soc. \textbf{21} (2019), no.~2, 549--583; arXiv:1507.08329.
+
+\bibitem{KP02}
+B.~Kirchheim and D.~Preiss, \emph{Uniformly distributed measures in Euclidean spaces}, Math. Scand. \textbf{90} (2002), no.~1, 152--160.
+
+\bibitem{KoP87}
+O.~Kowalski and D.~Preiss, \emph{Besicovitch-type properties of measures and submanifolds}, J. Reine Angew. Math. \textbf{379} (1987), 115--151.
+
+\bibitem{Mat95a}
+P.~Mattila, \emph{Cauchy singular integrals and rectifiability of measures in the plane}, Adv. Math. \textbf{115} (1995), no.~1, 1--34.
+
+\bibitem{Mat95}
+P.~Mattila, \emph{Geometry of Sets and Measures in Euclidean Spaces}, Cambridge Studies in Advanced Mathematics \textbf{44}, Cambridge University Press, Cambridge, 1995.
+
+\bibitem{MP95}
+P.~Mattila and D.~Preiss, \emph{Rectifiable measures in $\mathbf R^n$ and existence of principal values for singular integrals}, J. London Math. Soc. (2) \textbf{52} (1995), no.~3, 482--496.
+
+\bibitem{NTT10}
+A.~Nachman, A.~Tamasan and A.~Timonov, \emph{Reconstruction of planar conductivities in subdomains from incomplete data}, SIAM J. Appl. Math. \textbf{70} (2010), no.~8, 3342--3362.
+
+\bibitem{NToV14}
+F.~Nazarov, X.~Tolsa and A.~Volberg, \emph{On the uniform rectifiability of AD-regular measures with bounded Riesz transform operator: the case of codimension $1$}, Acta Math. \textbf{213} (2014), no.~2, 237--321; arXiv:1212.5229.
+
+\bibitem{Nim17}
+A.~D.~Nimer, \emph{A sharp bound on the Hausdorff dimension of the singular set of a uniform measure}, Calc. Var. Partial Differential Equations \textbf{56} (2017), no.~4, Paper No.~111; arXiv:1510.03732.
+
+\bibitem{PSU12}
+A.~Petrosyan, H.~Shahgholian and N.~Uraltseva, \emph{Regularity of Free Boundaries in Obstacle-Type Problems}, Graduate Studies in Mathematics \textbf{136}, Amer. Math. Soc., Providence, RI, 2012.
+
+\bibitem{Pre87}
+D.~Preiss, \emph{Geometry of measures in $\mathbf R^n$: distribution, rectifiability, and densities}, Ann. of Math. (2) \textbf{125} (1987), no.~3, 537--643.
+
+\bibitem{UR26}
+\emph{Riesz transforms and uniform rectifiability in higher codimension}, unrefereed preprint dated 24 September 2026, released 6 October 2026, 56~pp., \href{https://doi.org/10.83295/x64v-efgw}{doi:10.83295/x64v-efgw}; no human author is named.
+
+\bibitem{Tol08}
+X.~Tolsa, \emph{Principal values for Riesz transforms and rectifiability}, J. Funct. Anal. \textbf{254} (2008), no.~7, 1811--1863.
+
+\bibitem{Tol15}
+X.~Tolsa, \emph{Uniform measures and uniform rectifiability}, J. Lond. Math. Soc. (2) \textbf{92} (2015), no.~1, 1--18; arXiv:1310.0658.
+
+\bibitem{Tol26}
+X.~Tolsa, \emph{Interactions between quantitative rectifiability, singular integrals, and boundary value problems for harmonic functions}, Proceedings of the International Congress of Mathematicians 2026, Vol.~2, SIAM, 2026, 313--340; arXiv:2607.16457.
+
+\end{thebibliography}
+
+\end{document}

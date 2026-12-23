@@ -1,0 +1,70 @@
+--- a/main_v4.tex	2026-12-22 14:12:42.197318873 +0000
++++ b/main_v4.tex	2026-12-22 14:12:42.201318877 +0000
+@@ -271,10 +271,10 @@
+ Because the bound in Theorem~H does not depend on $n$, it also applies to functions with infinitely many negative frequencies.
+ 
+ \begin{corH1}
+-Let $0<\eta<1$, and let $Q=\{q_1<q_2<\dots\}$ be a finite or infinite set of positive integers with $q_j\le\eta q_{j+1}$ for all $j$. Let $f\in L^2(\T)$ with $\hat f(-m)=0$ for every integer $m\ge1$ that is not in $Q$. If $f=0$ on a set of measure larger than $R(\eta)/(R(\eta)+1)$, then $f=0$ almost everywhere.
++Let $0<\eta<1$, and let $Q=\{q_1<q_2<\dots\}$ be a finite or infinite set of positive integers with $q_j\le\eta q_{j+1}$ for all $j$. Let $f\in L^2(\T)$ with $\hat f(-m)=0$ for every integer $m\ge1$ that is not in $Q$. If $f=0$ on a set of positive measure, then $f=0$ almost everywhere.
+ \end{corH1}
+ 
+-The condition on the measure is not necessary. Proposition~\ref{prop:allsets} gives the same conclusion for every set of positive measure; its proof uses in addition that here the set is fixed, while $\rho\to0$.
++For sets of measure larger than $R(\eta)/(R(\eta)+1)$ this follows directly from Theorem~H. The proof for smaller sets uses in addition that here the set is fixed, while $\rho\to0$ (Section~\ref{sec:allsets}).
+ 
+ \subsection{Where the logarithm comes from}\label{sec:mechanism}
+ Let $E$ and $\Sigma\subset\Rm$ be sets of measure $a$ and $b$ that carry most of the mass of $f$ and of $\hat f|_{\Rm}$. Nazarov's proof periodizes $f\chi_E$ at a random scale $\omega\asymp1/a$ \cite[\S2.1]{Na}. With positive probability this gives a function $h\in H^2$ with $\|h\|_2\le1$ that is small in $L^2(F)$ for a set $F\subset\T$ with $|F|\ge\frac12$, whose coefficient at some position $N$ equals $\int_Ef$ times a factor of order $a^{-1/2}$, and whose coefficients below $N$ vanish except at the positions $N+m$, $m<0$, $m\omega\in\Sigma$; there are $O(ab)$ such positions (Lemma~\ref{lem:reduction}), and they contain the head of $h$. Nazarov's Lemma~2.5 (quoted in Section~\ref{sec:block}) removes the head terms one at a time, and each step costs a factor $1+\log\frac1G$, where $G$ is the geometric mean of $|h|$. With $O(ab)$ head terms the total loss is $(1+\log\frac1G)^{O(ab)}$, and it is smaller than the gain, a power of $G$, only if $\log\frac1G\gtrsim ab\log ab$. This is the source of the factor $\log ab$ in Theorem~2.4. A single step of this kind must lose a logarithm (Remark~\ref{rem:sharp1}).
+@@ -292,7 +292,7 @@
+ 
+ The extremal problem behind Theorem~H is known in prediction theory: its value is the error in the linear prediction of a stationary sequence from its past when the observations at the times $-k_1,\dots,-k_n$ are missing (Remark~\ref{rem:gram}). Bondon \cite{Bo} gives an explicit formula for this error; for the error variance it goes back to Pourahmadi (see \cite[Remark~3.1(a)]{Bo}). Nakazi \cite{Nk} uses the same duality for blocks; see also Pourahmadi, Inoue and Kasahara \cite{PIK}. We have not found bounds for lacunary times in this literature, and Theorems~H and~I are new as far as we can tell. If the whole spectrum of $f$ lies in short intervals at lacunary distances, there are inequalities of Logvinenko--Sereda type, due to Kovrizhkin \cite{Kv} and to Saucedo and Tikhonov \cite{ST}. In Theorem~I nothing is assumed about $\hat f$ on the positive half-line.
+ 
+-Corollary~H.1 and Proposition~\ref{prop:allsets} belong to the circle of questions in \cite{DSS,Jo,KO}: a function $f$ as in the corollary vanishes at a point of $\T$ exactly if $\sum_{m\ge0}\hat f(m)z^m$ and $-\sum_j\hat f(-q_j)z^{-q_j}$ have the same value there. If $f$ has only the frequencies $-q_j$, uniqueness for sets of positive measure is a classical theorem of Zygmund \cite[Theorem~6]{Zy}. If every $q_j$ divides $q_{j+1}$, the statement for all sets of positive measure is contained in J\"oricke's theorem. If $f$ vanishes on an interval, it is enough that $Q$ has density zero, by a theorem of Anderson and Clunie \cite[Theorem~3]{AC}. For coincidence almost everywhere on the whole circle more is known: a function in $H^2$ that is not a polynomial has no pseudocontinuation if the exponents of its Taylor series form a Hadamard lacunary set \cite[Theorem~2.5.5]{DSS}, a finite union of such sets \cite[Theorem~2.1]{Ab} or a $\Lambda(1)$-set \cite{Al}; see \cite{Al2} for related results on arcs. For general lacunary $Q$ and sets of positive measure that contain no interval we have not found Corollary~H.1 or Proposition~\ref{prop:allsets} in the literature. They concern functions in $L^2(\T)$ and do not answer the question of Kozma and Olevskii, because the series in the definition of a Privalov spectrum need not have square summable coefficients.
++Corollary~H.1 belongs to the circle of questions in \cite{DSS,Jo,KO}: a function $f$ as in the corollary vanishes at a point of $\T$ exactly if $\sum_{m\ge0}\hat f(m)z^m$ and $-\sum_j\hat f(-q_j)z^{-q_j}$ have the same value there. If $f$ has only the frequencies $-q_j$, uniqueness for sets of positive measure is a classical theorem of Zygmund \cite[Theorem~6]{Zy}. If every $q_j$ divides $q_{j+1}$, the statement for all sets of positive measure is contained in J\"oricke's theorem. If $f$ vanishes on an interval, it is enough that $Q$ has density zero, by a theorem of Anderson and Clunie \cite[Theorem~3]{AC}. For coincidence almost everywhere on the whole circle more is known: a function in $H^2$ that is not a polynomial has no pseudocontinuation if the exponents of its Taylor series form a Hadamard lacunary set \cite[Theorem~2.5.5]{DSS}, a finite union of such sets \cite[Theorem~2.1]{Ab} or a $\Lambda(1)$-set \cite{Al}; see \cite{Al2} for related results on arcs. For general lacunary $Q$ and sets of positive measure that contain no interval we have not found Corollary~H.1 in the literature. It concerns functions in $L^2(\T)$ and does not answer the question of Kozma and Olevskii, because the series in the definition of a Privalov spectrum need not have square summable coefficients.
+ 
+ \subsection{Scope and organization}\label{sec:scope}
+ We do not answer Problem~Q: this paper is a partial answer. Problem~Q is reduced to Statement (L$^*$), which remains open in general; we prove it when $F$ contains a comb, when $F$ contains an arc of length bounded below, with constants depending on that bound (Theorem~E), and for every $F$ when the head has the arithmetic structure of Theorem~G. For sets $F$ of measure close to $1$, which suffice for Problem~Q, we prove its inequality for heads at lacunary distances from $N$ (Theorem~H). Section~\ref{sec:prelim} collects the preliminaries and the common reduction (Lemma~\ref{lem:reduction}). Section~\ref{sec:gauss} proves Proposition~\ref{prop:gauss}, Section~\ref{sec:near} proves Theorem~A, Section~\ref{sec:block} proves Theorem~B, Section~\ref{sec:onescale} proves Lemma~\ref{lem:euler} and Theorem~C, Section~\ref{sec:scales} proves Theorem~D and its corollaries, Section~\ref{sec:Lstar} discusses Statement (L$^*$), Section~\ref{sec:arcs} proves Theorems~E and F, Section~\ref{sec:arith} proves Theorem~G, Section~\ref{sec:lac} proves Theorem~H and Corollary~H.1, Section~\ref{sec:short} proves Theorem~I, and Section~\ref{sec:open} summarizes the open questions.
+@@ -1096,8 +1096,8 @@
+ 
+ For $k_j=\lfloor(3/2)^j\rfloor$, $j\ge1$, we have $k_j\le\frac57k_{j+1}$ for all $j$. Indeed, $k_1,\dots,k_6=1,2,3,5,7,11$, and for $j\ge6$ we have $k_{j+1}/k_j>\frac32-(\frac23)^j>\frac75$. Since $(\frac57)^3>\frac27>(\frac57)^4$, $R(\frac57)=4$. So Theorem~H gives $|\hat h(N)|\le\sqrt2\,\rho^{5\nu-4}$ for the head $\{N-\lfloor(3/2)^j\rfloor:1\le j\le n\}$ and $|F|\ge\nu$. For the lacunary head $\{N-2^j:1\le j\le n\}$ it gives $|\hat h(N)|\le\sqrt2\,\rho^{3\nu-2}$, which is also the bound of Remark~\ref{rem:residue} with $m=3$.
+ 
+-\begin{proof}[Proof of Corollary~H.1]
+-Let $F$ be the set where $f=0$. If $Q$ is finite, then $z^mf\in H^2$ for some $m\ge0$, and $f=0$ by (H1), since $|F|>0$. Let $Q$ be infinite, and let $\|f\|_2\le1$ and $|F|<1$. We choose $\nu$ with $R(\eta)/(R(\eta)+1)<\nu\le|F|$; then $\vartheta:=\nu-R(\eta)(1-\nu)>0$. Fix $i\ge1$. For $n>i$ let
++\begin{proof}[Proof of Corollary~H.1 for sets of measure larger than $R(\eta)/(R(\eta)+1)$]
++Let $F$ be the set where $f=0$, and suppose that $|F|>R(\eta)/(R(\eta)+1)$. If $Q$ is finite, then $z^mf\in H^2$ for some $m\ge0$, and $f=0$ by (H1), since $|F|>0$. Let $Q$ be infinite, and let $\|f\|_2\le1$ and $|F|<1$. We choose $\nu$ with $R(\eta)/(R(\eta)+1)<\nu\le|F|$; then $\vartheta:=\nu-R(\eta)(1-\nu)>0$. Fix $i\ge1$. For $n>i$ let
+ \[
+ T_n=\sum_{j>n}\hat f(-q_j)z^{-q_j},\qquad h=z^{q_n}(f-T_n),\qquad N=q_n-q_i .
+ \]
+@@ -1109,7 +1109,7 @@
+ \end{proof}
+ 
+ \subsection{Zero sets of small measure}\label{sec:allsets}
+-The condition on the measure in Corollary~H.1 is not necessary. In the proof of the corollary the set $F$ is fixed, while $\rho\to0$. For a fixed set $F$ the numbers $\Gamma(k)$ are close to the upper bound in \eqref{eq:growth} as soon as $k$ is large compared with $\log\frac1\rho$, and then head terms at such distances cost almost nothing. The constants in the following lemma depend on $F$ and not only on $|F|$, so the lemma says nothing about Problem~Q.
++We now prove Corollary~H.1 for all sets of positive measure. In the proof above the set $F$ is fixed, while $\rho\to0$. For a fixed set $F$ the numbers $\Gamma(k)$ are close to the upper bound in \eqref{eq:growth} as soon as $k$ is large compared with $\log\frac1\rho$, and then head terms at such distances cost almost nothing. The constants in the following lemma depend on $F$ and not only on $|F|$, so the lemma says nothing about Problem~Q.
+ 
+ \begin{lemma}\label{lem:fixedset}
+ Let $F\subset\T$ be measurable with $0<\nu:=|F|<1$, and let $0<\eta<1$. There are numbers $A,B,Y_0\ge1$, depending only on $F$ and $\eta$, with the following property. In the situation of Section~\ref{sec:dual} with this set $F$, let $L=0$, $n\ge1$ and $k_j\le\eta k_{j+1}$ for all $j<n$. If $\log\frac1\rho\ge Y_0$ and $k_1\ge A\log\frac1\rho$, then $|\hat h(N)|\le B\rho^{\nu/2}$.
+@@ -1133,22 +1133,18 @@
+ for every $i$, so $\Gamma(p_i)$ satisfies the lower bound in \eqref{eq:saturated}. As in the proof of Theorem~H, $k_i-k_{i-1}>k_{i-r}$ for $i>r$, and so $\Gamma(p_i)\ge\Gamma(k_{i-r})$ for these $i$. We estimate the denominators in \eqref{eq:product} by the first bound for $i\le r$ and by the second one for $i>r$. Then all but $m:=\min(n,r)$ of the numerators cancel, and the remaining ones are at most $\rho^{-(1-\nu)}$. So the product in \eqref{eq:product} is at most $(2\nu^{-1/2}\rho^{-\eps})^m\le(2\nu^{-1/2})^r\rho^{-\nu/2}$, and $|\hat h(N)|\le\sqrt2\,(2\nu^{-1/2})^r\rho^{\nu/2}$.
+ \end{proof}
+ 
+-\begin{proposition}\label{prop:allsets}
+-Let $0<\eta<1$, and let $Q=\{q_1<q_2<\dots\}$ be a finite or infinite set of positive integers with $q_j\le\eta q_{j+1}$ for all $j$. Let $f\in L^2(\T)$ with $\hat f(-m)=0$ for every integer $m\ge1$ that is not in $Q$. If $f=0$ on a set of positive measure, then $f=0$ almost everywhere.
+-\end{proposition}
+-
+-\begin{proof}
++\begin{proof}[Proof of Corollary~H.1 for all sets of positive measure]
+ We may assume that $\|f\|_2\le1$. Let $F$ be a set with $0<\nu:=|F|<1$ on which $f=0$. If $Q$ is finite, then $z^mf\in H^2$ for some $m\ge0$, and $f=0$ by (H1). Let $Q$ be infinite, and for $j\ge1$ and $n\ge0$ let
+ \[
+ c_j=\hat f(-q_j),\qquad T_n=\sum_{j>n}c_jz^{-q_j},\qquad\tau_n=\|T_n\|_2,\qquad h_n=z^{q_n}(f-T_n)\quad(q_0:=0) .
+ \]
+-If $\tau_n=0$ for some $n$, then $z^{q_n}f\in H^2$, and again $f=0$. So let $\tau_n>0$ for all $n$. Then the numbers $Y_n=\log\frac1{\tau_n}\ge0$ are non-decreasing and tend to $\infty$. As in the proof of Corollary~H.1, $h_n\in H^2$, $\|h_n\|_2\le1$, $\int_F|h_n|^2\le\tau_n^2$, and $\hat h_n(q_n-q_i)=c_i$ for $1\le i\le n$.
++If $\tau_n=0$ for some $n$, then $z^{q_n}f\in H^2$, and again $f=0$. So let $\tau_n>0$ for all $n$. Then the numbers $Y_n=\log\frac1{\tau_n}\ge0$ are non-decreasing and tend to $\infty$. As in the proof for large sets in Section~\ref{sec:separated}, $h_n\in H^2$, $\|h_n\|_2\le1$, $\int_F|h_n|^2\le\tau_n^2$, and $\hat h_n(q_n-q_i)=c_i$ for $1\le i\le n$.
+ 
+ \emph{Step 1 (estimates of one coefficient).} Let $n\ge1$. Since $h_n(0)=c_n$, Lemma~\ref{lem:lowest} gives $|c_n|\le\sqrt2\,\tau_n^\nu$. Hence $\tau_{n-1}^2=|c_n|^2+\tau_n^2\le3\tau_n^{2\nu}$, and
+ \begin{equation}\label{eq:Yn}
+ Y_{n-1}\ge\nu Y_n-1\qquad(n\ge1).
+ \end{equation}
+-Let $1\le i<n$. As in the proof of Corollary~H.1, $h_n$ satisfies \eqref{eq:lachead} with $N=q_n-q_i$, $L=0$ and the distances $q_{i+1}-q_i<\dots<q_n-q_i$, and each of these is at most $\eta$ times the next one. The smallest one is at least $(\eta^{-1}-1)q_i$. So Lemma~\ref{lem:fixedset} with $\rho=\tau_n$ gives
++Let $1\le i<n$. As in the proof for large sets, $h_n$ satisfies \eqref{eq:lachead} with $N=q_n-q_i$, $L=0$ and the distances $q_{i+1}-q_i<\dots<q_n-q_i$, and each of these is at most $\eta$ times the next one. The smallest one is at least $(\eta^{-1}-1)q_i$. So Lemma~\ref{lem:fixedset} with $\rho=\tau_n$ gives
+ \begin{equation}\label{eq:ci}
+ |c_i|\le B\,e^{-\nu Y_n/2}\qquad\text{if }1\le i<n,\ Y_n\ge Y_0\text{ and }(\eta^{-1}-1)q_i\ge A\,Y_n .
+ \end{equation}

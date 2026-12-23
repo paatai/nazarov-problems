@@ -1,0 +1,12 @@
+Curated by Paata Ivanisvili
+
+Target reflectionless-growth-3 (problem N060), constructor A, second result. Ready 2026-12-22 11:43 PT.
+constructor_A2.md md5: 822637562de96d8ba66d771c091a24bc (continues constructor_A.md, md5 ff431ed535d889378e0f8965f7a5d575)
+Statements: blind_statements_A2.md; hints: blind_hints_A2.md.
+
+Claims (a sequence of weights is light if no weight is comparable to the mass between it and the origin; bounded above and below, or periodic, implies light):
+1. (Theorem 1) For light weights the blow-down of a k-reflectionless sum w_j delta_{p_j} is Lebesgue measure (two-sided) or t_+^{beta/2} dt (half-line); so nu([0,R]) is regularly varying of index 1 + beta/2 on the half-line, for every light sequence.
+2. (Theorem 2) For light two-sided weights the measure is unique up to increasing affine maps.
+3. (Corollary 3) Periodic weights force periodic positions; equal weights on the line force an arithmetic progression.
+4. (Corollary 4) In R^d, s in (d-1,d): an unweighted locally finite family of parallel hyperplanes is reflectionless if and only if it is, up to similarity, one hyperplane, the equally spaced family, or one half-infinite family.
+Not claimed: uniqueness for two-sided sequences that are not light.

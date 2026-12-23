@@ -1,0 +1,5 @@
+gauss    gauss    off:gen   eps=0.001  W/eps^2=  34.07 parts by number of large vectors [33.51  0.44  0.13]  derivative/W = 0.777  parts [ 0.68  5.67 10.34]
+two      two      off:gen   eps=0.001  W/eps^2=  13.59 parts by number of large vectors [13.24  0.24  0.11]  derivative/W = 0.785  parts [ 0.62  5.66 10.34]
+two      zero-one off:b3    eps=0.001  W/eps^2=   7.51 parts by number of large vectors [7.2 0.2 0.1]  derivative/W = 0.914  parts [ 0.65  5.66 10.34]
+zero-one two      off:a3    eps=0.001  W/eps^2=   7.65 parts by number of large vectors [7.47 0.13 0.05]  derivative/W = 0.831  parts [ 0.68  5.67 10.37]
+rare     rare     off:gen   eps=0.001  W/eps^2=   3.23 parts by number of large vectors [2.52 0.56 0.14]  derivative/W = 2.039  parts [ 0.76  5.62 10.32]

@@ -1,3 +1,11 @@
+## Version 1.1 (00:57 PT, 22 December 2026): earlier bounds for ratios close to 1 are credited; the paper stays FINAL
+
+For ratios r = |I|/|J| close to 1 the paper named only the bound of a preprint of 2026 (R. Zhang). Bounds of this kind are older: G. Halász (1983), Theorem 1, M_n(r) <= 30 n^2 exp(6n sqrt(r-1)) for r <= 2, with the question whether the Chebyshev polynomials furnish the best constant (p. 259), and L. Lorch and D. Russell (1988), Corollary 2.1, with 3.3 in place of 6. The subsection on related work and the remark after the main question of the last section now say so; the best known growth rate for arbitrary real frequencies is given accordingly.
+No theorem and no proof changed. The only changed formula is the best known bound in the remark on a fixed ratio, which became smaller. The acknowledgment is the sentence prescribed for new versions, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.1".
+Checked: Halász's statement and question in the publisher's version (pp. 259 and 260; his proof was not accessible); the paper of Lorch and Russell was read in full; that the rates of Halász, of Lorch and Russell and of Zhang exceed rho(r), and the range r < 1.1, numerically.
+16 pages. `main.tex` md5 `9b0484d97b9c3f9f556adbac3721a044`, `main.pdf` md5 `cff74cfa95dc53c7f36268048bafd736`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+Version 1, the text before: `main.tex` md5 `5c157f8255e7b675615f286011f1ce01`, `main.pdf` md5 `761281754298b79ebd2b659736cf06ac`; its record follows. The paper stays FINAL.
+
 # turan-constant (P004-Q5, problem N129): paper status
 
 **Title.** On the sharp constant in Turán's lemma for exponential sums
@@ -10,7 +18,7 @@ passes. The log has no errors, warnings, overfull or underfull boxes, or undefin
 line is the last line before the bibliography. The paper names no company, lab or software agent anywhere else. A scan of every
 file in this folder for company, lab and product names found nothing else.
 **Status.** Draft complete (2026-12-06 14:05 PT). Both paper audits: PASS WITH MINOR REVISIONS.
-**Revisions applied (2026-12-06 15:24 PT), awaiting confirmation by both auditors.** See `REVISIONS.md`.
+(History; confirmed later, see the end of this file) **Revisions applied (2026-12-06 15:24 PT), awaiting confirmation by both auditors.** See `REVISIONS.md`.
 
 ## Problem addressed
 F. L. Nazarov, "К теоремам Турана, Амрейна–Бертье и Зигмунда" (On the theorems of Turán, Amrein–Berthier and Zygmund),

@@ -1,0 +1,45 @@
+--- a/main.tex
++++ b/main.tex
+@@ -383,6 +383,6 @@
+ \subsection{Single eigenfunctions}\label{ss:single}
+-In \eqref{eq:goods} the eigenfunctions are estimated in the mean. A single eigenfunction can be large, even if the frequencies are real and separated.
++In \eqref{eq:goods} the eigenfunctions are estimated in the mean. If $Z\subset2\pi\Z$ and $J=(-\frac12,\frac12)$, then $D$ is self-adjoint, and all its normalized eigenvectors have the modulus $1$. But a single eigenfunction can be large, even if the frequencies are real and have mutual distances of almost $2\pi$.
+ 
+ \begin{proposition}\label{prop:single}
+-Let $J=(-\frac12,\frac12)$. For every $K$ there are a finite set $Z\subset\R$ whose points have mutual distances of at least $\pi$, and a normalized eigenvector $v$ of the operator $\frac12(D+D^*)$ on $H(Z)\subset L^2(J)$ with $\sup_Jd\,|v|^2\ge K$.
++Let $J=(-\frac12,\frac12)$. For every $K$ and every $\eps>0$ there is a finite set $Z\subset\R$ whose points have mutual distances of at least $2\pi-\eps$, such that $0$ is a simple eigenvalue of the operator $\frac12(D+D^*)$ on $H(Z)\subset L^2(J)$ and the normalized eigenvectors $v$ that belong to it satisfy $\sup_Jd\,|v|^2\ge K$.
+ \end{proposition}
+@@ -390,5 +390,5 @@
+ \begin{proof}
+-Let $n\ge1$, $\delta=\frac1{10}$, $r_j=(-1)^j\delta/|j|$ for $1\le|j|\le n$, and let $r_0$ be the number with $\sum_{|j|\le n}r_j=1$. Then $1\le r_0\le1+2\delta$.
++Let $n\ge1$, let $\beta\in(0,\frac14]$ with $4\pi\beta\le\eps$, and let $\delta=\frac\beta3$, $r_j=(-1)^j\delta/|j|$ for $1\le|j|\le n$, and let $r_0$ be the number with $\sum_{|j|\le n}r_j=1$. Then $1\le r_0\le1+2\delta$.
+ 
+-\emph{The frequencies.} The function $R(\zeta)=\sum_{|j|\le n}r_j(\zeta-2\pi j)^{-1}$ is odd, because $r_{-j}=r_j$. Let $y=k\pm\frac14$ with $1\le k\le n$. Since $y/(y-j)=1+j/(y-j)$,
++\emph{The frequencies.} The function $R(\zeta)=\sum_{|j|\le n}r_j(\zeta-2\pi j)^{-1}$ is odd, because $r_{-j}=r_j$. Let $y=k\pm\beta$ with $1\le k\le n$. Since $y/(y-j)=1+j/(y-j)$,
+ \[
+@@ -396,5 +396,5 @@
+ \]
+-The sum of $(-1)^j/(y-j)$ over $j<y$, the same sum over $j>y$, and the sum of $(-1)^j/(y+j)$ are alternating sums of monotone sequences. So their moduli are at most $4$, $4$ and $1$, and $R(2\pi y)>0$. For $1\le k\le n$ the function $R$ has exactly one pole in the interval $(2\pi k-\frac\pi2,2\pi k+\frac\pi2)$, the simple pole $2\pi k$. It tends to $-\infty$ on one side of this pole, and it is positive at the end points of the interval. So it has a zero $\xi_k\ne2\pi k$ in this interval. The product of $R$ and $\zeta\prod_{k=1}^n(\zeta^2-4\pi^2k^2)$ is a polynomial of degree $2n$. So its zeros are $\pm\xi_1,\dots,\pm\xi_n$, and they are simple. Note that $\sin(\xi_k/2)\ne0$.
++The sum of $(-1)^j/(y-j)$ over $j<y$, the same sum over $j>y$, and the sum of $(-1)^j/(y+j)$ are alternating sums of monotone sequences. So their moduli are at most $\frac1\beta$, $\frac1\beta$ and $1$. As $\delta(\frac2\beta+1)<1$, we get $R(2\pi y)>0$. For $1\le k\le n$ the function $R$ has exactly one pole in the interval $(2\pi k-2\pi\beta,2\pi k+2\pi\beta)$, the simple pole $2\pi k$. It tends to $-\infty$ on one side of this pole, and it is positive at the end points of the interval. So it has a zero $\xi_k\ne2\pi k$ in this interval. The product of $R$ and $\zeta\prod_{k=1}^n(\zeta^2-4\pi^2k^2)$ is a polynomial of degree $2n$. So its zeros are $\pm\xi_1,\dots,\pm\xi_n$, and they are simple. Note that $\sin(\xi_k/2)\ne0$.
+ 
+-\emph{The eigenvector.} For $M>n$ let $Z_M$ consist of $0$, of $\pm\xi_1,\dots,\pm\xi_n$, and of the numbers $2\pi j$ with $n<|j|\le M$. These points have mutual distances of at least $\pi$. Let $A=\frac12(D+D^*)$ on $H(Z_M)\subset L^2(J)$. Since $Z_M=-Z_M$, the reflection $x\mapsto-x$ acts on $H(Z_M)$. It anticommutes with $D$, and hence with $D^*$ and $A$. So $A$ maps the space of the even functions in $H(Z_M)$, which has dimension $M+1$, to the space of the odd ones, which has dimension $M$. Therefore there is an even function $v_M\in H(Z_M)$ with $Av_M=0$ and $\|v_M\|=1$. We write $\hat f(\zeta)=\int_Jf(x)e^{-i\zeta x}dx$. For $\xi\in Z_M$ and $f(x)=e^{i\xi x}$ an integration by parts gives
++\emph{The eigenvector.} For $M>n$ let $Z_M$ consist of $0$, of $\pm\xi_1,\dots,\pm\xi_n$, and of the numbers $2\pi j$ with $n<|j|\le M$. These points have mutual distances of at least $2\pi-4\pi\beta\ge2\pi-\eps$. Let $A=\frac12(D+D^*)$ on $H(Z_M)\subset L^2(J)$. Since $Z_M=-Z_M$, the reflection $x\mapsto-x$ acts on $H(Z_M)$. It anticommutes with $D$, and hence with $D^*$ and $A$. So $A$ maps the space of the even functions in $H(Z_M)$, which has dimension $M+1$, to the space of the odd ones, which has dimension $M$. Therefore there is an even function $v_M\in H(Z_M)$ with $Av_M=0$ and $\|v_M\|=1$. We write $\hat f(\zeta)=\int_Jf(x)e^{-i\zeta x}dx$. For $\xi\in Z_M$ and $f(x)=e^{i\xi x}$ an integration by parts gives
+ \[
+@@ -421,3 +421,5 @@
+ \]
+-From $1=\|v\|^2=|\kappa|^2\bigl((1+r_0)^2+2\delta^2\sum_{j\le n}j^{-2}\bigr)\le5|\kappa|^2$ we get $|v(0)|\ge2\delta5^{-1/2}\sum_{j\le n}\frac1j\ge\frac1{12}\log n$. Since $d(0)=\frac12$ and $v_M(0)\to v(0)$ along the subsequence, the proposition follows.
++From $1=\|v\|^2=|\kappa|^2\bigl((1+r_0)^2+2\delta^2\sum_{j\le n}j^{-2}\bigr)\le5|\kappa|^2$ we get $|v(0)|\ge2\delta5^{-1/2}\sum_{j\le n}\frac1j\ge\frac\delta2\log n$. Since $d(0)=\frac12$ and $v_M(0)\to v(0)$ along the subsequence, the inequality follows.
++
++\emph{The eigenvalue $0$ is simple for large $M$.} The kernel of $A$ is invariant under the reflection. If $f$ is an odd function in it, then the integration by parts above gives $\xi\,\hat f(\xi)=if(\frac12)\cos\frac\xi2$ for $\xi\in Z_M$. For $\xi=0$ this shows $f(\frac12)=0$. So $\hat f$ vanishes on $Z_M$ (at $0$ because $f$ is odd), and $f=0$. Suppose that for infinitely many $M$ there are two orthonormal even functions in the kernel. By what has been proved, for a subsequence they converge uniformly to orthonormal functions that are multiples of the same function. This is a contradiction.
+ \end{proof}
+@@ -828,3 +830,3 @@
+ 
+-For $V=E_\Lambda$ the bound does not depend on $\Lambda$. For compact two-point homogeneous manifolds, in particular for spheres, Marzo and Ortega-Cerd\`a \cite{MOC} found for every $\eps>0$ orthonormal systems in $E_\Lambda$ that have a bound independent of $\Lambda$ and at least $(1-\eps)\dim E_\Lambda$ elements, and for spheres full bases are contained in \cite{DR}. For one function in place of a basis there are earlier results. On the torus $(\R/2\pi\Z)^m$ every subspace of $E_\Lambda$ of dimension at least $\eps\dim E_\Lambda$ contains a normalized function with a bound that depends only on $\eps$ and $m$; see \cite[Theorem~2.3 of the arXiv version]{DTU}. For homogeneous manifolds this is shown in an unrefereed preprint of Kushpel \cite{Kus} with an additional logarithmic factor. By Weyl's law $\dim E_{2\Lambda}\le C\dim(E_{2\Lambda}\ominus E_\Lambda)$ for large $\Lambda$. So $L^2(M)$ has an orthonormal basis of real functions with a uniform bound, each of which belongs to one of the spaces $E_1$ and $E_{2^{i+1}}\ominus E_{2^i}$, $i\ge0$.
++For $V=E_\Lambda$ the bound does not depend on $\Lambda$. In general the bound is best possible, except for the number $C_M$. Indeed, the reproducing kernel $K$ of $E_\Lambda$ satisfies $K(p,p)\ge\dim E_\Lambda/\mathrm{vol}(M)$ for some $p\in M$, and if $K(\cdot,p)\in V$, then $\sum_jf_j(p)^2=K(p,p)$ for every orthonormal basis $(f_j)$ of $V$. For compact two-point homogeneous manifolds, in particular for spheres, Marzo and Ortega-Cerd\`a \cite{MOC} found for every $\eps>0$ orthonormal systems in $E_\Lambda$ that have a bound independent of $\Lambda$ and at least $(1-\eps)\dim E_\Lambda$ elements, and for spheres full bases are contained in \cite{DR}. For one function in place of a basis there are earlier results. On the torus $(\R/2\pi\Z)^m$ every subspace of $E_\Lambda$ of dimension at least $\eps\dim E_\Lambda$ contains a normalized function with a bound that depends only on $\eps$ and $m$; see \cite[Theorem~2.3 of the arXiv version]{DTU}. For homogeneous manifolds this is shown in an unrefereed preprint of Kushpel \cite{Kus} with an additional logarithmic factor. By Weyl's law $\dim E_{2\Lambda}\le C\dim(E_{2\Lambda}\ominus E_\Lambda)$ for large $\Lambda$. So $L^2(M)$ has an orthonormal basis of real functions with a uniform bound, each of which belongs to one of the spaces $E_1$ and $E_{2^{i+1}}\ominus E_{2^i}$, $i\ge0$. Random normalized functions do not have this property: in the complex span of $E_{2\Lambda}\ominus E_\Lambda$ the mean value of their maximum has the order $(\log\Lambda)^{1/2}$ \cite[Th\'eor\`eme~5 of the arXiv version]{BL}.
+ 
+@@ -865,2 +867,5 @@
+ 
++\bibitem{BL}
++N.~Burq and G.~Lebeau, \emph{Injections de Sobolev probabilistes et applications}, Ann. Sci. \'Ec. Norm. Sup\'er. (4) \textbf{46} (2013), no.~6, 917--962; arXiv:1111.7310.
++
+ \bibitem{CCSW}

@@ -1,0 +1,12 @@
+n=2 Gamma=300 m*=16: 3 vertices, 3156 cells, a_0=6369 b_0=3739 (Gamma*sqrt(N)=600), h_0/(Gamma*m_0^0.6)=6.012, 200*C_h with this C_h: 1202; largest c_j=-1.50
+pairs tested: 3.81e+07
+(a) adjacent cells: min gap/(kappa |z-x|) = 0.4851 at ('L', 0.03)  (claimed 0.4)
+(b) other cells: min gap/kappa^2 = 0.9931 at ('L', 0.0, 'L')  (claimed 0.3)
+    far cells (dist >= 300 kappa): min gap/(dist^2/4) = 2.0012 at ('root', 1.0, 'L')  (claimed 1)
+coinciding ends at vertices (two incoming cells), next: 1.072
+n=4 Gamma=300 m*=16: 15 vertices, 26242 cells, a_0=15117 b_0=9052 (Gamma*sqrt(N)=1200), h_0/(Gamma*m_0^0.6)=12.994, 200*C_h with this C_h: 2599; largest c_j=-1.50
+pairs tested: 2.25e+08
+(a) adjacent cells: min gap/(kappa |z-x|) = 0.4851 at ('LLL', 0.97)  (claimed 0.4)
+(b) other cells: min gap/kappa^2 = 0.9931 at ('LL', 0.0, 'LL')  (claimed 0.3)
+    far cells (dist >= 300 kappa): min gap/(dist^2/4) = 1.9805 at ('LR', 0.0, 'LRL')  (claimed 1)
+coinciding ends at vertices (two incoming cells), next: 1.072

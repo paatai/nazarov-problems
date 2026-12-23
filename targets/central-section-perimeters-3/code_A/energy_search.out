@@ -1,0 +1,16 @@
+needle 4: total/D=0.8623 Zstar/D=0.0488 nonloc/D=-0.00591 D=0.698
+disc 4: total/D=0.1899 Zstar/D=0.1035 nonloc/D=-0.01561 D=1.563
+needle 6: total/D=1.1736 Zstar/D=0.0406 nonloc/D=-0.01435 D=1.048
+disc 6: total/D=0.1735 Zstar/D=0.1040 nonloc/D=-0.04472 D=3.007
+prolate 3: total/D=0.6957 Zstar/D=0.0554 nonloc/D=-0.00267 D=0.474
+[13] best total/D=0.3195 D=0.4507 ratio=2.639 | min Zstar/D=0.0874 (D=0.529) | max |nonloc|/D=0.00346
+[26] best total/D=0.2608 D=0.1357 ratio=1.589 | min Zstar/D=0.0874 (D=0.529) | max |nonloc|/D=0.00346
+[52] best total/D=0.2306 D=0.2821 ratio=1.990 | min Zstar/D=0.0830 (D=0.108) | max |nonloc|/D=0.00346
+[65] best total/D=0.2075 D=1.0726 ratio=3.519 | min Zstar/D=0.0830 (D=0.108) | max |nonloc|/D=0.00765
+[91] best total/D=0.1974 D=0.4086 ratio=2.167 | min Zstar/D=0.0830 (D=0.108) | max |nonloc|/D=0.00765
+[182] best total/D=0.1955 D=0.3870 ratio=2.103 | min Zstar/D=0.0702 (D=0.170) | max |nonloc|/D=0.00765
+[195] best total/D=0.1880 D=0.4315 ratio=2.139 | min Zstar/D=0.0702 (D=0.170) | max |nonloc|/D=0.00765
+[546] best total/D=0.1852 D=0.4724 ratio=2.247 | min Zstar/D=0.0573 (D=0.683) | max |nonloc|/D=0.00878
+[559] best total/D=0.1783 D=0.5177 ratio=2.240 | min Zstar/D=0.0573 (D=0.683) | max |nonloc|/D=0.00878
+[806] best total/D=0.1652 D=1.1361 ratio=3.079 | min Zstar/D=0.0573 (D=0.683) | max |nonloc|/D=0.02089
+done n=1456 best=0.1652 minZ/D=0.0495 max|nonloc|/D=0.02089

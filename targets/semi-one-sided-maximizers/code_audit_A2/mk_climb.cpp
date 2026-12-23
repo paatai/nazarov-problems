@@ -1,0 +1,17 @@
+// Curated by Paata Ivanisvili
+// Attempt to refute (m_k) of constructor_A2.md: min over the atoms of |p_k|^2 <= G = sum_{i<k} |delta^(i)|^2, p_k = sum_{i<k} delta^(i) z^i.  Maximizes the smallest quotient over the atoms (atoms of mass > 0 only) by a
+// projected random/coordinate climb with shrinking steps in long double; k <= kmax, J <= Jmax atoms, mass up to Mmax; starts: random, symmetric pairs near resonances, q-periodic.   usage: mk_climb kmin kmax Jmax Mmax seconds seed
+#include <cstdio>
+#include <cstdlib>
+#include <cmath>
+#include <vector>
+#include <random>
+#include <chrono>
+#include <algorithm>
+typedef long double R; const R P2=6.283185307179586476925286766559L;
+static R q(int k, const std::vector<R>&m, const std::vector<R>&t, bool pr=false){ int J=m.size(); std::vector<R> cr(k,0),ci(k,0),dr(k,0),di(k,0); for(int j=0;j<J;j++) for(int a=1;a<k;a++){ cr[a]+=m[j]*cosl(P2*a*t[j]); ci[a]-=m[j]*sinl(P2*a*t[j]); } dr[0]=1; R G=1; for(int i=1;i<k;i++){ R x=0,y=0; for(int a=1;a<=i;a++){ x+=a*(cr[a]*dr[i-a]-ci[a]*di[i-a]); y+=a*(cr[a]*di[i-a]+ci[a]*dr[i-a]); } dr[i]=-2*x/i; di[i]=-2*y/i; G+=dr[i]*dr[i]+di[i]*di[i]; }
+  R mn=1e300L; for(int j=0;j<J;j++){ R x=0,y=0; for(int i=0;i<k;i++){ R c=cosl(P2*i*t[j]),s=sinl(P2*i*t[j]); x+=dr[i]*c-di[i]*s; y+=dr[i]*s+di[i]*c; } R w=(x*x+y*y)/G; if(pr) printf(" %.6Lf",w); mn=std::min(mn,w); } return mn; }
+int main(int c, char**a){ int k0=atoi(a[1]),k1=atoi(a[2]),Jm=atoi(a[3]); double Mm=atof(a[4]),T=atof(a[5]); std::mt19937_64 rng(atoi(a[6])); std::uniform_real_distribution<double> U(0,1); std::normal_distribution<double> G; auto t0=std::chrono::steady_clock::now(); struct B{ R v; int k; std::vector<R> m,t; }; std::vector<B> top; long n=0, viol=0;
+  while(std::chrono::duration<double>(std::chrono::steady_clock::now()-t0).count()<T){ int k=k0+rng()%(k1-k0+1), J=1+rng()%Jm, ty=rng()%3; R M=.05*pow(Mm/.05,U(rng)); std::vector<R> m(J),t(J); if(ty==2){ int g=2+rng()%5; for(int j=0;j<J;j++) t[j]=(R)(rng()%g)/g+.5*G(rng)/sqrtl(1+M)/P2; } else for(int j=0;j<J;j++) t[j]=U(rng); R s=0; for(int j=0;j<J;j++){ m[j]=expl(.8*G(rng)); s+=m[j]; } for(R&x:m) x*=M/s; if(ty==1&&J>=2) for(int j=0;j+1<J;j+=2){ m[j+1]=m[j]; t[j+1]=-t[j]; }
+    R f=q(k,m,t), h=.3; int bad=0; for(int it=0;it<1500&&h>1e-9L;it++){ std::vector<R> m2=m,t2=t; int mode=rng()%4; if(mode==0){ for(R&x:t2) x+=h*.2*G(rng)/sqrtl(1+M); } else if(mode==1){ for(R&x:m2) x*=expl(h*G(rng)); } else if(mode==2){ R z=expl(h*G(rng)); for(R&x:m2) x*=z; } else { int j=rng()%J; t2[j]+=h*.2*G(rng); m2[j]*=expl(h*G(rng)); } R tot=0; for(R x:m2) tot+=x; if(tot>Mm||tot<1e-3L) continue; R g=q(k,m2,t2); if(g>f){ f=g; m=m2; t=t2; bad=0; h*=1.3L; if(h>.5L) h=.5L; } else if(++bad>12){ h*=.6L; bad=0; } } n++; if(f>1+1e-9L) viol++; top.push_back({f,k,m,t}); if(top.size()>4000){ std::sort(top.begin(),top.end(),[](const B&x,const B&y){return x.v>y.v;}); top.resize(200); } }
+  std::sort(top.begin(),top.end(),[](const B&x,const B&y){return x.v>y.v;}); printf("k in [%d,%d], at most %d atoms, mass <= %g, seed %s: %ld climbs, quotient > 1+1e-9 in %ld; largest quotients:\n",k0,k1,Jm,Mm,a[6],n,viol); for(size_t i=0;i<top.size()&&i<5;i++){ R s=0; for(R x:top[i].m) s+=x; printf("  %.12Lf k=%d M=%.4Lf atoms:",top[i].v,top[i].k,s); for(size_t j=0;j<top[i].m.size();j++) printf(" (%.5Lf,%.4Lf)",fmodl(fmodl(top[i].t[j],1)+1,1),top[i].m[j]); printf("  quotients:"); q(top[i].k,top[i].m,top[i].t,true); puts(""); } }

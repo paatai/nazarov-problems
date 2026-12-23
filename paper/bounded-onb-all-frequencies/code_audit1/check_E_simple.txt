@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+1 2 two smallest |eigenvalues| 1.7e-15 6.9083   smallest gap 5.6801   separation 5.6835
+1 5 two smallest |eigenvalues| 1.8e-15 6.9030   smallest gap 5.6856   separation 5.6835
+2 3 two smallest |eigenvalues| 3.4e-15 6.9345   smallest gap 5.0300   separation 4.8862
+2 10 two smallest |eigenvalues| 1.6e-15 6.9330   smallest gap 5.0136   separation 4.8862
+5 6 two smallest |eigenvalues| 2.9e-15 6.8976   smallest gap 5.0709   separation 5.0007
+5 20 two smallest |eigenvalues| 1.9e-15 6.9015   smallest gap 5.0527   separation 5.0007
+5 100 two smallest |eigenvalues| 1.5e-14 6.9026   smallest gap 5.0470   separation 5.0007
+20 21 two smallest |eigenvalues| 1.3e-14 6.8941   smallest gap 5.0430   separation 4.9371
+20 80 two smallest |eigenvalues| 4.8e-15 6.9028   smallest gap 5.0223   separation 4.9371
+80 320 two smallest |eigenvalues| 5.7e-14 6.9001   smallest gap 5.0211   separation 4.9386

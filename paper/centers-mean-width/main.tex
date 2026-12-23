@@ -36,6 +36,7 @@
 
 \title[Steiner point, centroid and boundary centroid]{The Steiner point, the centroid and the boundary centroid of a convex body: sharp width bounds}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Version 1.2, 22 December 2026}
 
 \subjclass[2020]{Primary 52A20, 52A40; Secondary 52A10}
 \keywords{Steiner point, centroid, boundary centroid, width, mean width, cross-sections, sharp constants}
@@ -45,7 +46,7 @@ Let $K$ be a convex body in $\R^d$, $d\ge2$, with Steiner point $s(K)$, centroid
 \[
 |\ip{s(K)-c(K)}{u}|<\tfrac{d-1}{d}\,w_K(u),
 \]
-and that the constant $\frac{d-1}d$ cannot be decreased; it is approached by thin wedges. The proof rests on a formula for the Steiner point in terms of the cross-sections of $K$ orthogonal to $u$, and on a lower bound for the volumes of these cross-sections. If $\ip xu$ ranges over $[0,1]$ for $x\in K$, and $T$ is the supremum of the times at which the widths of the cross-sections of $K$ orthogonal to $u$ stop increasing, then $\ip{s(K)}{u}\le\frac{1+T}2$ and $\ip{c(K)}{u}\ge\frac Td$. For the Steiner point and the boundary centroid the sharp constant is $\frac12$ in the plane, and it lies between $\frac{2d-3}{2d-2}$ and $1$ for $d\ge3$; we reduce the question whether $\frac{2d-3}{2d-2}$ is the right value to an inequality for boundary centroids. For bodies of revolution, $|\ip{s(K)-c(K)}u|<\frac12w_K(u)$ for every direction $u$, and the constant $\frac12$ is sharp for the direction of the axis. Finally, for the question of how far apart $c(K)$ and $c(\partial K)$ can be relative to the mean width $\wb(K)$, we note that $|c(\partial K)-c(K)|<\frac{D_d}{\gamma_d}\wb(K)$, where $\gamma_d$ is the mean width of a unit segment and $D_d$ is the constant of Myroshnychenko, Tatarko and Yaskin. The constant cannot be decreased, and for $d\ge3$ the upper bound is conditional on a recent preprint of Myroshnychenko, Ryabogin, Tatarko and Yaskin; under this condition the sharp constant in $\R^3$ is $2-\frac23\sqrt6$.
+and that the constant $\frac{d-1}d$ cannot be decreased; it is approached by thin wedges. The proof rests on a formula for the Steiner point in terms of the cross-sections of $K$ orthogonal to $u$, and on a lower bound for the volumes of these cross-sections. If $\ip xu$ ranges over $[0,1]$ for $x\in K$, and $T$ is the supremum of the times at which the widths of the cross-sections of $K$ orthogonal to $u$ stop increasing, then $\ip{s(K)}{u}\le\frac{1+T}2$ and $\ip{c(K)}{u}\ge\frac Td$. For the Steiner point and the boundary centroid the sharp constant is $\frac12$ in the plane, and it lies between $\frac{2d-3}{2d-2}$ and $1$ for $d\ge3$; we reduce the question whether $\frac{2d-3}{2d-2}$ is the right value to an inequality for boundary centroids. For bodies of revolution, $|\ip{s(K)-c(K)}u|<\frac12w_K(u)$ for every direction $u$, and the constant $\frac12$ is sharp for the direction of the axis. Finally, for the question of how far apart $c(K)$ and $c(\partial K)$ can be relative to the mean width $\wb(K)$, we note that $|c(\partial K)-c(K)|<\frac{D_d}{\gamma_d}\wb(K)$, where $\gamma_d$ is the mean width of a unit segment and $D_d$ is the constant of Myroshnychenko, Tatarko and Yaskin. The constant cannot be decreased, and for $d\ge3$ the upper bound is conditional on a recent preprint of Myroshnychenko, Ryabogin, Tatarko and Yaskin; under this condition the sharp constant in $\R^3$ is $2-\frac23\sqrt6$. \emph{Added in version~1.2:} the inequality for boundary centroids is true, so the sharp constant for the Steiner point and the boundary centroid is $\frac{2d-3}{2d-2}$ for every $d\ge2$, and the upper bound for the mean width holds without the condition; see the note at the end of the introduction.
 \end{abstract}
 
 \maketitle
@@ -67,7 +68,7 @@ Here [CFG] is the book \cite{CFG} of Croft, Falconer and Guy. In their concludin
 \begin{quote}
 One can also consider other pairs of distinguished points and other notions of ``linear size'' of a convex body. In [E] and [S], for instance, a sharp upper bound for the distance between the center of mass and the circumcenter of a planar convex body was found in terms of the diameter and the circumradius respectively. However, as far as we know, many natural questions in this area still remain open even in dimension $2$.
 \end{quote}
-Here [E] and [S] are the papers \cite{Eg} of Eggleston and \cite{Sc} of Scott. In this paper we consider a pair of distinguished points that involves the Steiner point (Section~\ref{sec:results-steiner}), and the mean width as a size (Section~\ref{sec:results-mw}).
+Here [E] and [S] are the papers \cite{Eg} of Eggleston and \cite{Sc} of Scott; the bound in terms of the circumradius had been proved earlier by Dutkevich \cite[Theorem~1]{Dut}. In this paper we consider a pair of distinguished points that involves the Steiner point (Section~\ref{sec:results-steiner}), and the mean width as a size (Section~\ref{sec:results-mw}).
 
 \subsection{Notation}\label{sec:notation}
 We write $\ip\cdot\cdot$ and $|\cdot|$ for the Euclidean inner product and norm, $e_1,\dots,e_d$ for the standard basis, $S^{d-1}$ for the unit sphere and $\sigma$ for the rotation invariant probability measure on $S^{d-1}$. For a nonempty compact convex set $K$, $h_K(u)=\max_{x\in K}\ip xu$ is its support function, $F(K,u)=\{x\in K:\ip xu=h_K(u)\}$ its support set in the direction $u\ne0$, and
@@ -184,7 +185,7 @@ and $B_2=\frac12$; the supremum is not attained. More precisely, for every norma
 \end{enumerate}
 \end{theorem}
 
-So $\frac34\le B_3\le1$, and $B_3\le0.8501701\ldots$ under $(\mathrm H_3)$. The bound of (iii) is at least $1$ for $d\ge6$, because $D_d\ge\frac16$ (Lemma~\ref{lem:D3}); for $d=4,5$ it is $0.9393\ldots$ and $0.9923\ldots$ numerically (Section~\ref{sec:numerics}). Problem~\ref{prob:MLB} asks whether $b_1\ge\frac1{2(d-1)}$ for every normalized body with $T=1$; it holds for $d=2$, where it is the main step in the proof of (i), and it is an equality in the limit for the wedges of Proposition~\ref{prop:wedgeB}.
+So $\frac34\le B_3\le1$, and $B_3\le0.8501701\ldots$ under $(\mathrm H_3)$. The bound of (iii) is at least $1$ for $d\ge6$, because $D_d\ge\frac16$ (Lemma~\ref{lem:D3}); for $d=4,5$ it is $0.9393\ldots$ and $0.9923\ldots$ numerically (Section~\ref{sec:numerics}). Problem~\ref{prob:MLB} asks whether $b_1\ge\frac1{2(d-1)}$ for every normalized body with $T=1$; it holds for $d=2$, where it is the main step in the proof of (i), and it is an equality in the limit for the wedges of Proposition~\ref{prop:wedgeB}. (It holds for every $d\ge2$, see the note at the end of this introduction.)
 
 \begin{theorem}[bodies of revolution]\label{thm:revolution}
 Let $K\subset\R^d$, $d\ge2$, be a convex body of revolution (Definition~\ref{def:revolution}). Then
@@ -215,9 +216,21 @@ Here $\gamma_d=\Gamma(\frac d2)/(\sqrt\pi\,\Gamma(\frac{d+1}2))$, so $\gamma_2=\
 \subsection{Comments}\label{sec:comments}
 As far as we can tell, the following results are new: Theorem~\ref{thm:main}, parts (i) and (iv) and the lower bound in (ii) of Theorem~\ref{thm:boundary}, Theorem~\ref{thm:revolution}, the formula of Theorem~\ref{thm:section} and the reduction in Proposition~\ref{prop:reduction}. Lemma~\ref{lem:minkowski} is an elementary estimate of Brunn--Minkowski type; we have not found it in the literature, but it may well be known. Part (iii) of Theorem~\ref{thm:boundary} follows at once from Theorem~\ref{thm:main} and $(\mathrm H_d)$. Theorem~\ref{thm:mw} and Proposition~\ref{prop:sizes} are immediate consequences of known results (Theorems~\ref{thm:NRY}--\ref{thm:MR}, the monotonicity of the mean width, and the bodies of \cite[\S4]{MRTY}); we have not found them stated. Inequality~\eqref{eq:mwdiam} is classical, and Proposition~\ref{prop:families} consists of elementary computations.
 
-The proof of Theorem~\ref{thm:main} has two halves that meet in the same extremal bodies. The Steiner point is the mean support point. If the outer normal $v$ makes an angle $\psi$ with $e_1$ and $v=\cos\psi\,e_1+\sin\psi\,\omega$, the height of the support point in the direction $v$ is determined by the cross-sections in the direction $\omega$, and averaging over $\psi$ gives an exact formula for $s_1$ in terms of the derivatives of $t\mapsto h_{K_t}(\omega)$ (Theorem~\ref{thm:section}). Pairing $\omega$ with $-\omega$ shows that only the pairs $(\omega,t)$ at which $w_\omega$ increases can push $s_1$ above $\frac12$, and these have $t\le T$. For the centroid we show that the volume of the cross-sections cannot decrease faster than $(T-t)^{d-2}$ before $T$ (Corollary~\ref{cor:decay}), which places the centroid at height at least $\frac Td$. Thin wedges over an edge make both halves sharp at once. For the boundary centroid the analogous decay estimate is not available for $d\ge3$, and this is where Problem~\ref{prob:MLB} remains open.
+The proof of Theorem~\ref{thm:main} has two halves that meet in the same extremal bodies. The Steiner point is the mean support point. If the outer normal $v$ makes an angle $\psi$ with $e_1$ and $v=\cos\psi\,e_1+\sin\psi\,\omega$, the height of the support point in the direction $v$ is determined by the cross-sections in the direction $\omega$, and averaging over $\psi$ gives an exact formula for $s_1$ in terms of the derivatives of $t\mapsto h_{K_t}(\omega)$ (Theorem~\ref{thm:section}). Pairing $\omega$ with $-\omega$ shows that only the pairs $(\omega,t)$ at which $w_\omega$ increases can push $s_1$ above $\frac12$, and these have $t\le T$. For the centroid we show that the volume of the cross-sections cannot decrease faster than $(T-t)^{d-2}$ before $T$ (Corollary~\ref{cor:decay}), which places the centroid at height at least $\frac Td$. Thin wedges over an edge make both halves sharp at once. For the boundary centroid the analogous decay estimate is not available for $d\ge3$, and this is where Problem~\ref{prob:MLB} was left open in the first version of this paper.
 
 Sections~\ref{sec:prelim}--\ref{sec:centroid} contain the preliminaries, the formula for the Steiner point and the volume estimate. Theorems~\ref{thm:main} and~\ref{thm:revolution} are proved in Section~\ref{sec:proofmain}, Theorem~\ref{thm:boundary} in Section~\ref{sec:boundary}, and Theorem~\ref{thm:mw} in Section~\ref{sec:mw}, together with other size functionals and explicit families in $\R^3$. Section~\ref{sec:numerics} reports numerical evidence and Section~\ref{sec:open} lists open problems.
+
+\emph{Note added in version~1.2 (22 December 2026).} Two questions that the first version of this paper left open have been answered \cite{N121}.
+
+(1) \emph{Problem~\ref{prob:MLB} has a positive answer in every dimension.} More precisely, let $K\subset\R^d$, $d\ge2$, be normalized, $0<\tau\le1$, and suppose that for some $\omega\in\Sp$ the width $w_\omega$ is nondecreasing on $[0,\tau]$. Then $b_1\ge\frac\tau{2(d-1)}$. Hence Proposition~\ref{prop:reduction} applies: $b_1\ge\frac T{2(d-1)}$ for every normalized body, and
+\[
+B_d=\frac{2d-3}{2d-2}\qquad\text{for every }d\ge2;
+\]
+the supremum is not attained. So Theorem~\ref{thm:boundary}(ii) and (iii) are superseded. The idea of the proof is as follows. By Lemma~\ref{lem:cut} it is enough to consider $\tau=1$. By Cauchy's formula the surface measure of $\partial K$ is, up to a constant factor, an average over all directions $\theta$ of the images of Lebesgue measure on the projection of $K$ along $\theta$ under the two maps to the end points of the chords parallel to $\theta$. A shear that keeps the first coordinate makes $\theta$ parallel to $e_1$ and does not change the widths $w_\omega$. So it suffices to show, for one normalized body with $w_\omega$ nondecreasing on $[0,1]$, that $\int_P(h_1+h_2)\ge\frac1{d-1}\vol_{d-1}(P)$, where $P$ is the projection of $K$ along $e_1$ and $h_1\le h_2$ are the smallest and the largest first coordinate of the points of $K$ over a point of $P$. This follows from an elementary volume estimate and Theorem~\ref{thm:MR} in dimension $d-1$.
+
+(2) \emph{$(\mathrm H_d)$ holds for every $d\ge2$.} There is now a complete proof of the inequality of Theorem~\ref{thm:MRTY} that does not quote \cite{MRTY}; it follows the same route as the proof there. So every statement of this paper that is marked ``conditional on $(\mathrm H_d)$'' or ``conditional on $(\mathrm H'_d)$'' holds without this condition. In particular $M_d=D_d/\gamma_d$ for every $d\ge2$, and $M_3=2-\frac23\sqrt6$ (Theorem~\ref{thm:mw}(ii)).
+
+The other sections are unchanged, apart from references to this note.
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -622,7 +635,7 @@ The proof of Theorem~\ref{thm:boundary}(i) combines Proposition~\ref{prop:steine
 Let $d\ge3$. Is it true that $\ip{c(\partial K)}{e_1}\ge\frac1{2(d-1)}$ for every normalized convex body $K\subset\R^d$ with $T(K)=1$?
 \end{problem}
 
-By Lemma~\ref{lem:concave}(a),(b), $T(K)=1$ holds if and only if for all $0\le s<r<1$ there is $\omega\in\Sp$ with $w_{K_r}(\omega)>w_{K_s}(\omega)$: if $T=1$ and $s<r<1$, take $\omega$ with $\tau(\omega)>r$; if $T<1$, all $w_\omega$ are nonincreasing on $[T,1]$. For $d=2$ the analogue of Problem~\ref{prob:MLB}, with $\frac1{2(d-1)}=\frac12$, holds by Lemma~\ref{lem:planar}.
+(Note added in version~1.2: the answer is yes \cite{N121}; see the note at the end of Section~\ref{sec:intro}.) By Lemma~\ref{lem:concave}(a),(b), $T(K)=1$ holds if and only if for all $0\le s<r<1$ there is $\omega\in\Sp$ with $w_{K_r}(\omega)>w_{K_s}(\omega)$: if $T=1$ and $s<r<1$, take $\omega$ with $\tau(\omega)>r$; if $T<1$, all $w_\omega$ are nonincreasing on $[T,1]$. For $d=2$ the analogue of Problem~\ref{prob:MLB}, with $\frac1{2(d-1)}=\frac12$, holds by Lemma~\ref{lem:planar}.
 
 \begin{proposition}[reduction]\label{prop:reduction}
 Let $d\ge3$ and suppose that the answer to Problem~\ref{prob:MLB} is positive in dimension $d$. Then $b_1\ge\frac T{2(d-1)}$ for every normalized convex body $K\subset\R^d$, and $B_d=\frac{2d-3}{2d-2}$; the supremum is not attained.
@@ -808,19 +821,22 @@ The values for $d=2,3$ agree with Lemma~\ref{lem:D3} and Theorem~\ref{thm:mw}. F
 \section{Open problems}\label{sec:open}
 
 \begin{enumerate}
-\item[1.] \emph{The Steiner point and the boundary centroid for $d\ge3$.} Determine $B_d$. Theorem~\ref{thm:boundary} gives $\frac34\le B_3\le1$, and $B_3\le0.8501701$ under $(\mathrm H_3)$. The bound of Theorem~\ref{thm:boundary}(iii) is at least $1$ for $d\ge6$. The central question is Problem~\ref{prob:MLB}. Even a weaker answer would help: if $\theta\in(0,\frac12]$ and $b_1\ge\theta$ for every normalized body with $T=1$, then the proof of Proposition~\ref{prop:reduction} gives $b_1\ge\theta T$ for every normalized body and $B_d\le1-\theta$. Unconditionally we do not know whether $B_d<1$ for any $d\ge3$; under $(\mathrm H_d)$ it holds for $d=3$, and, by the numerical values of $D_4$ and $D_5$, also for $d=4,5$. We also do not know whether $B_d<\frac{d-1}d+D_d$.
-\item[2.] \emph{The mean width without Theorem~\ref{thm:MRTY}.} For $d\ge3$, unconditionally we only know $D_d/\gamma_d\le M_d\le d/((d+1)\gamma_d)$; for $d=3$, $0.3670\le M_3\le1.5$. A proof of the diameter bound $(\mathrm H'_3)$ independent of \cite{MRTY} would give $M_3=2-\frac23\sqrt6$.
+\item[1.] \emph{The Steiner point and the boundary centroid for $d\ge3$.} Determine $B_d$. Theorem~\ref{thm:boundary} gives $\frac34\le B_3\le1$, and $B_3\le0.8501701$ under $(\mathrm H_3)$. The bound of Theorem~\ref{thm:boundary}(iii) is at least $1$ for $d\ge6$. The central question is Problem~\ref{prob:MLB}. Even a weaker answer would help: if $\theta\in(0,\frac12]$ and $b_1\ge\theta$ for every normalized body with $T=1$, then the proof of Proposition~\ref{prop:reduction} gives $b_1\ge\theta T$ for every normalized body and $B_d\le1-\theta$. Unconditionally we do not know whether $B_d<1$ for any $d\ge3$; under $(\mathrm H_d)$ it holds for $d=3$, and, by the numerical values of $D_4$ and $D_5$, also for $d=4,5$. We also do not know whether $B_d<\frac{d-1}d+D_d$. (Note added in version~1.2: this is settled, $B_d=\frac{2d-3}{2d-2}$ for every $d\ge2$ \cite{N121}.)
+\item[2.] \emph{The mean width without Theorem~\ref{thm:MRTY}.} For $d\ge3$, unconditionally we only know $D_d/\gamma_d\le M_d\le d/((d+1)\gamma_d)$; for $d=3$, $0.3670\le M_3\le1.5$. A proof of the diameter bound $(\mathrm H'_3)$ independent of \cite{MRTY} would give $M_3=2-\frac23\sqrt6$. (Note added in version~1.2: there is such a proof of $(\mathrm H_d)$ for every $d$ \cite{N121}, so $M_d=D_d/\gamma_d$ for every $d\ge2$.)
 \item[3.] \emph{Other sizes for the Steiner pairs.} Theorem~\ref{thm:main} implies $|s(K)-c(K)|<\frac{d-1}d\diam K$, by taking $u$ in the direction of $s(K)-c(K)$. This is probably not sharp, since the wedges $W_n$ have diameters tending to infinity. What are the sharp constants for $|s(K)-c(K)|$ and $|s(K)-c(\partial K)|$ relative to the diameter, the mean width or the circumradius?
-\item[4.] \emph{Other pairs.} What is the sharp constant for $|\ip{s(K)-c(\partial K)}u|/w_K(u)$ for bodies of revolution? How far apart can the centroid and the circumcentre of a convex body in $\R^d$, $d\ge3$, be relative to the diameter or the circumradius (the planar case is due to Eggleston \cite{Eg} and Scott \cite{Sc})? The same questions can be asked for the Steiner point and the circumcentre or the incentre.
+\item[4.] \emph{Other pairs.} What is the sharp constant for $|\ip{s(K)-c(\partial K)}u|/w_K(u)$ for bodies of revolution? How far apart can the centroid and the circumcentre of a convex body in $\R^d$, $d\ge3$, be relative to the diameter or the circumradius (the planar case is due to Eggleston \cite{Eg} for the diameter and to Dutkevich \cite{Dut} for the circumradius; see also Scott \cite{Sc})? The same questions can be asked for the Steiner point and the circumcentre or the incentre. (Note added on 22 December 2026: these questions are answered in part. For the centroid and the circumcentre the sharp constant relative to the circumradius is known for every $d\ge3$ \cite[Theorem~2]{FC}, and relative to the diameter for $d=3$ \cite{N121}; for $d\ge4$ the diameter is open, but the asymptotic behaviour as $d\to\infty$ is known \cite[Theorem~4]{FC}. For the Steiner point against the incentre or the circumcentre the sharp constants relative to the diameter and the circumradius are known for $d=2$ \cite[Theorem~1]{FC} and open for $d\ge3$.)
 \end{enumerate}
 
 \subsection*{Acknowledgments}
-This work was done with Grok Bot and Cursor agents.
+The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \begin{thebibliography}{99}
 
 \bibitem{CFG}
 H.~T. Croft, K.~J. Falconer and R.~K. Guy, \emph{Unsolved Problems in Geometry}, Problem Books in Mathematics, Springer-Verlag, New York, 1991.
+
+\bibitem{Dut}
+Yu.~G. Dutkevich, \emph{Deviation of the centroid of a convex figure from the center of the circumscribed disk}, Mat. Zametki \textbf{19} (1976), no.~2, 161--164 (Russian); English transl., Math. Notes \textbf{19} (1976), no.~2, 97--99.
 
 \bibitem{Eg}
 H.~G. Eggleston, \emph{The centroid and circumcentre of a plane convex set}, Compositio Math. \textbf{21} (1969), 125--136.
@@ -839,6 +855,12 @@ S. Myroshnychenko, D. Ryabogin, K. Tatarko and V. Yaskin, \emph{The sharp bound 
 
 \bibitem{MTY}
 S. Myroshnychenko, K. Tatarko and V. Yaskin, \emph{How far apart can the projection of the centroid of a convex body and the centroid of its projection be?}, Math. Ann. \textbf{390} (2024), 1155--1169.
+
+\bibitem{N121}
+Curated by Paata Ivanisvili, \emph{Other size functionals and other pairs of centres (Croft--Falconer--Guy A25 in general)}, problem sheet N121 of a collection of open problems found in the papers of F.~Nazarov, December 2026. Complete proofs of (1) and (2) are in the folder \texttt{targets/centroid-circumcentre-2} of the collection.
+
+\bibitem{FC}
+Curated by Paata Ivanisvili, \emph{Sharp bounds for the distances between five centres of a convex body}, companion paper, 2026.
 
 \bibitem{NRY}
 F. Nazarov, D. Ryabogin and V. Yaskin, \emph{On the maximal distance between the centers of mass of a planar convex body and its boundary}, Discrete Comput. Geom. \textbf{73} (2025), 1016--1036; arXiv:2305.15646.

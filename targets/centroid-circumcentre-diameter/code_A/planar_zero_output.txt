@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+(a) largest bound for th>=1 deg: 0.597071095 < c_3: True
+c_3 = [0.59708251705929361334 +/- 3.81e-21]
+W(0), W'(0), W''(0)/2 = ['[+/- 7.70e-32]', '[+/- 3.41e-31]', '[-0.069137148 +/- 3.95e-10]']
+(b) W''/2 < 0 on [0,1 deg]: True largest upper bound -0.0610

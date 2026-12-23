@@ -1,0 +1,19 @@
+Curated by Paata Ivanisvili
+Lemma 9: H0 = P^2/2+cos(4y)/4, h1 = P sin(4y)/2 - s P^3/6 (computed by hand from the two shears)
+  type +1 delta=0.080  sup|D_0|/delta^2 =  13.527   sup|D_1|/delta^3 =  29.659
+  type +1 delta=0.040  sup|D_0|/delta^2 =  13.255   sup|D_1|/delta^3 =  25.752
+  type +1 delta=0.020  sup|D_0|/delta^2 =  13.067   sup|D_1|/delta^3 =  23.918
+  type +1 delta=0.010  sup|D_0|/delta^2 =  12.953   sup|D_1|/delta^3 =  23.039
+  type -1 delta=0.080  sup|D_0|/delta^2 =  13.113   sup|D_1|/delta^3 =  25.079
+  type -1 delta=0.040  sup|D_0|/delta^2 =  13.025   sup|D_1|/delta^3 =  22.062
+  type -1 delta=0.020  sup|D_0|/delta^2 =  12.893   sup|D_1|/delta^3 =  20.734
+  type -1 delta=0.010  sup|D_0|/delta^2 =  12.808   sup|D_1|/delta^3 =  20.076
+Lemma 10(b): leaving curve of (pi/2,0) continued by the map; complex starting points |Im tau| <= 0.15
+  type +1 delta=0.200 steps=  14  sup|P+sin2y|/delta: start  0.442, along the way  0.659   max|Im tau|=0.152  inf|sin 2y|=0.102
+  type +1 delta=0.100 steps=  29  sup|P+sin2y|/delta: start  0.454, along the way  0.652   max|Im tau|=0.151  inf|sin 2y|=0.083
+  type +1 delta=0.050 steps=  58  sup|P+sin2y|/delta: start  0.459, along the way  0.650   max|Im tau|=0.150  inf|sin 2y|=0.075
+  type +1 delta=0.025 steps= 116  sup|P+sin2y|/delta: start  0.462, along the way  0.650   max|Im tau|=0.150  inf|sin 2y|=0.071
+  type -1 delta=0.200 steps=  15  sup|P+sin2y|/delta: start  0.354, along the way  0.651   max|Im tau|=0.149  inf|sin 2y|=0.101
+  type -1 delta=0.100 steps=  30  sup|P+sin2y|/delta: start  0.373, along the way  0.649   max|Im tau|=0.149  inf|sin 2y|=0.083
+  type -1 delta=0.050 steps=  59  sup|P+sin2y|/delta: start  0.383, along the way  0.648   max|Im tau|=0.150  inf|sin 2y|=0.075
+  type -1 delta=0.025 steps= 117  sup|P+sin2y|/delta: start  0.388, along the way  0.649   max|Im tau|=0.150  inf|sin 2y|=0.071

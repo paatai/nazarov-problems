@@ -1,0 +1,4 @@
+(1) max relative error of Theta_zz = f psi_z and of Delta Theta = 0: 2.9e-05
+(2) sigma=0.9: steps 7, sup y|g'| = 0.578, mean cos T = 0.282 (start 0.707), max Re g = 3.00, |mean| = 5.9e-03, negative frequencies 1.2e+00
+(2) sigma=0.6: steps 8, sup y|g'| = 0.437, mean cos T = 0.443 (start 0.707), max Re g = 2.96, |mean| = 1.1e-03, negative frequencies 8.3e-01
+(2) sigma=0.4: steps 10, sup y|g'| = 0.368, mean cos T = 0.544 (start 0.707), max Re g = 2.84, |mean| = 4.7e-03, negative frequencies 6.8e-01

@@ -1,0 +1,18 @@
+(A) beta=0.50: max -0.01687 at e=[0.577 0.577 0.577] s=0.64; finer quadrature there -0.01687
+(A) beta=0.55: max -0.01116 at e=[0.577 0.577 0.577] s=0.64; finer quadrature there -0.01116
+(A) beta=0.60: max -0.00379 at e=[0.577 0.577 0.577] s=0.64; finer quadrature there -0.00379
+(A) beta=0.62: max -0.00035 at e=[0.577 0.577 0.577] s=0.64; finer quadrature there -0.00035
+(A) beta=0.64: max +0.00337 at e=[0.577 0.577 0.577] s=0.64; finer quadrature there +0.00337
+(A) beta=0.66: max +0.00740 at e=[0.577 0.577 0.577] s=0.64; finer quadrature there +0.00740
+(B) cube, alpha=0.3 lam=0.100: sup(M_lam f/f-1)/lam^2 >= 2.1246 (|x|=30.0, r/<x>=0.588); finer quadrature at that point 2.1246
+(B) cube, alpha=0.3 lam=0.030: sup(M_lam f/f-1)/lam^2 >= 1.9600 (|x|=30.0, r/<x>=0.231); finer quadrature at that point 1.9600
+(B) cube, alpha=0.3 lam=0.010: sup(M_lam f/f-1)/lam^2 >= 1.9203 (|x|=30.0, r/<x>=0.077); finer quadrature at that point 1.9203
+(B) cube, alpha=0.3 lam=0.003: sup(M_lam f/f-1)/lam^2 >= 1.9162 (|x|=30.0, r/<x>=0.023); finer quadrature at that point 1.9162
+(B) cube, alpha=0.5 lam=0.100: sup(M_lam f/f-1)/lam^2 >= 4.7423 (|x|=30.0, r/<x>=0.621); finer quadrature at that point 4.7423
+(B) cube, alpha=0.5 lam=0.030: sup(M_lam f/f-1)/lam^2 >= 9.6265 (|x|=30.0, r/<x>=0.621); finer quadrature at that point 9.6265
+(B) cube, alpha=0.5 lam=0.010: sup(M_lam f/f-1)/lam^2 >= 4.5078 (|x|=30.0, r/<x>=0.101); finer quadrature at that point 4.5078
+(B) cube, alpha=0.5 lam=0.003: sup(M_lam f/f-1)/lam^2 >= 4.4719 (|x|=30.0, r/<x>=0.030); finer quadrature at that point 4.4719
+
+real	1m8.163s
+user	0m11.722s
+sys	0m1.068s

@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+Output of check_decompositions.py (sanity check, not used in the proofs)
+A n=1 True
+A n=2 True
+A n=3 True
+A n=4 True
+B n=1 smallest gap |rho_I-rho_0| = 1.74e-04
+B n=2 smallest gap |rho_I-rho_0| = 4.18e-04
+B n=3 smallest gap |rho_I-rho_0| = 8.47e-05
+B n=4 smallest gap |rho_I-rho_0| = 6.77e-05

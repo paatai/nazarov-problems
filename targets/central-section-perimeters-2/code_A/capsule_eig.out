@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+derivative check at v=1.00: 1.6e-12 3.2e-13
+derivative check at v=7.67: 1.1e-11 4.9e-13
+degree <= 60: lowest eigenvalue at w=0,.4,.6,.8: [-0.008951, -0.00387, -0.000195, 0.005833]  zero at w = 0.6073
+degree <= 100: lowest eigenvalue at w=0,.4,.6,.8: [-0.008963, -0.003875, -0.00023, 0.005834]  zero at w = 0.6095
+degree <= 140: lowest eigenvalue at w=0,.4,.6,.8: [-0.008951, -0.003847, -0.000189, 0.005837]  zero at w = 0.6082

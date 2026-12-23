@@ -1,11 +1,4 @@
-% Template for one problem of the Nazarov problem collection.
-% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
-% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
-%   verified (passed hostile audit and blind reconstruction)
-%   claimed, audit pending
-%   conditional on X
-%   gap found
-%   No progress yet.
+% Curated by Paata Ivanisvili
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
@@ -31,7 +24,7 @@
 
 \noindent\textbf{Area:} Weighted inequalities, Bellman functions and dyadic analysis.\\
 \textbf{Source:} (two sources, the same problem)\\
-(a) Paata Ivanisvili, B.~Jaye and F.~Nazarov, \emph{Lerner's inequality in arbitrary dimension}, poster, Michigan State University and Kent State University, 2013, \url{https://users.math.msu.edu/users/ivanisvi/PaataPoster.pdf} (no arXiv id or DOI). Location: panel ``Conclusions and Questions'', second bullet.\\
+(a) Paata Ivanisvili, B.~Jaye and F.~Nazarov, \emph{Lerner's inequality in arbitrary dimension}, undated poster (the PDF file is dated April 2015), Michigan State University and Kent State University, \url{https://users.math.msu.edu/users/ivanisvi/PaataPoster.pdf} (no longer online; an archived copy is linked in \cite{IJN13}; no arXiv id or DOI). Location: panel ``Conclusions and Questions'', second bullet.\\
 (b) Paata Ivanisvili, B.~Jaye and F.~Nazarov, \emph{Lower bounds for uncentered maximal functions in any dimension}, Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2017}, no.~8, 2464--2479; DOI 10.1093/imrn/rnw106; arXiv:1602.05895. Location: \S1.2 ``Other maximal functions'', after Corollary~1, p.~3; Remark~4.1, p.~9 (arXiv PDF).\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- answer: yes, $(p/(p-1))^{1/p}$ is sharp on $\R$ and for parallelepipeds in every dimension; paper final (passed two independent paper audits). See the section \emph{Our progress} below.
@@ -82,19 +75,22 @@ the uncentered Hardy--Littlewood maximal function on $\R$). Thus the constant $(
 \cite[Corollary~1]{IJN17} cannot be improved in any dimension. A linear change of variables reduces $\mathcal Q$ to axis-parallel
 boxes; for boxes the near-extremizers can be taken to be indicators of finite unions of cubes, and one explicit sequence of
 such sets $E_j$ satisfies $\|M_{\mathcal Q}\mathbf 1_{E_j}\|_p^p/|E_j|\to p/(p-1)$ for all $p\in(1,\infty)$ simultaneously,
-uniformly on compact subsets of $(1,\infty)$. Whether the infimum is attained is not part of the verified result.
+uniformly on compact subsets of $(1,\infty)$. The infimum is not attained. For $n=1$ this is a case of problem N029, item~(ix), because intervals are balls; for $n\ge2$ almost every one-dimensional slice of an extremizer would be zero or an extremizer for $n=1$. For sets the corresponding statement holds: $\inf_{0<|E|<\infty}|\{M_{\mathcal Q}\mathbf 1_E>t\}|/|E|=\frac1t$ for $0<t<1$, and this infimum is not attained either.
 \end{quote}
 Mechanism: the lower bound is Lerner's one-dimensional inequality plus slicing. For the upper bound we use an $n$-dimensional
 ``Swiss cheese'': in $k$ nested levels each surviving cube is cut into $m^n$ subcubes, and those whose indices satisfy
 $a_1+\dots+a_n\equiv0\pmod m$ are removed. Every axis-parallel line then meets each cell in exactly one removed subcube, so it sees
 the one-dimensional near-extremal pattern. A counting lemma, obtained by integrating along the longest side of a box, shows that
-boxes of any aspect ratio gain nothing. A second, independent proof uses diagonal slabs over a one-dimensional near-extremal set.
+boxes of any aspect ratio gain nothing. A second, independent proof uses diagonal slabs over a one-dimensional near-extremal set. A third proof is shorter: start with the unit cube and intersect it successively with the oblique strips $\{x:x_1+\dots+x_n\in\delta_j(k,k+\theta)\text{ for some }k\in\Z\}$, where $\delta_1,\delta_2,\dots$ decrease very fast. In every box the strips have density close to $\theta$ along its longest side, so each step multiplies the measure of the set by about $\theta$ and moves the level $\theta^{k-1}$ of its maximal function to the level $\theta^k$; then let the number of steps tend to infinity and $\theta\to1$.
 
-\noindent Audit record: \texttt{targets/maximal-lower-bound/AUDIT.md}.\\
-Paper: Curated by Paata Ivanisvili, \emph{Sharpness of Lerner's lower bound for uncentered maximal functions in all dimensions} (\texttt{paper/maximal-lower-bound/main.pdf}, 12~pp.; paper final, passed two independent paper audits).
+\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
+
+\noindent Audit record: \texttt{targets/maximal-lower-bound/AUDIT.md}; for the attainment, the statement on sets and the third proof \texttt{targets/uncentered-balls-sharp/AUDIT.md} (these were checked line by line by a second reader).\\
+Paper: Curated by Paata Ivanisvili, \emph{Sharpness of Lerner's lower bound for uncentered maximal functions in all dimensions} (\texttt{paper/maximal-lower-bound/main.pdf}, version~1.1, 12~pp.; paper final, passed two independent paper audits; version~1.1 adds notes on the attainment and on Euclidean balls).
 
 \begin{thebibliography}{99}
-\bibitem{IJN13} Paata Ivanisvili, B.~Jaye and F.~Nazarov, \emph{Lerner's inequality in arbitrary dimension}, poster, Michigan State University and Kent State University, 2013.
+\bibitem{IJN13} Paata Ivanisvili, B.~Jaye and F.~Nazarov, \emph{Lerner's inequality in arbitrary dimension}, undated poster (PDF dated April 2015), Michigan State University and Kent State University; archived copy of 11 August 2015: \url{http://web.archive.org/web/20150811005626/http://users.math.msu.edu/users/ivanisvi/PaataPoster.pdf}.
 \bibitem{IJN17} Paata Ivanisvili, B.~Jaye and F.~Nazarov, \emph{Lower bounds for uncentered maximal functions in any dimension}, Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2017}, no.~8, 2464--2479; DOI 10.1093/imrn/rnw106; arXiv:1602.05895.
 \bibitem{Le10} A.~K. Lerner, \emph{Some remarks on the Fefferman--Stein inequality}, J. Anal.\ Math.\ \textbf{112} (2010), 329--349.
 \bibitem{MNS} A.~Melas, E.~Nikolidakis and Th.~Stavropoulos, \emph{Sharp local lower $L^p$-bounds for dyadic-like maximal operators}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{141} (2013), 3171--3181.

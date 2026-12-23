@@ -1,0 +1,7 @@
+q= 8: sign changes on [-1,1]: 2, solutions near [-1,1]: 2, solutions found in all: 13, bound 5q-5 = 35
+q=16: sign changes on [-1,1]: 4, solutions near [-1,1]: 4, solutions found in all: 22, bound 5q-5 = 75
+q=24: sign changes on [-1,1]: 4, solutions near [-1,1]: 4, solutions found in all: 32, bound 5q-5 = 115
+
+real	0m0.937s
+user	0m0.361s
+sys	0m0.020s

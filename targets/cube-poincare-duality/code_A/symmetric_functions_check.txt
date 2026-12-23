@@ -1,0 +1,26 @@
+Curated by Paata Ivanisvili
+Output of symmetric_functions_check.py
+n=10 q=2.5: largest ratio found at functions with standard deviation > 0.3 ||g||_2: 0.865612
+n=10 q=3.0: largest ratio found at functions with standard deviation > 0.3 ||g||_2: 0.782533
+n=10 q=4.0: largest ratio found at functions with standard deviation > 0.3 ||g||_2: 0.697449
+n=10 q=6.0: largest ratio found at functions with standard deviation > 0.3 ||g||_2: 0.654006
+n=10 q=8.0: largest ratio found at functions with standard deviation > 0.3 ||g||_2: 0.668544
+n=10 q=12.0: largest ratio found at functions with standard deviation > 0.3 ||g||_2: 0.762643
+n=40 q=2.5: largest ratio found at functions with standard deviation > 0.3 ||g||_2: 0.867948
+n=40 q=3.0: largest ratio found at functions with standard deviation > 0.3 ||g||_2: 0.792029
+n=40 q=4.0: largest ratio found at functions with standard deviation > 0.3 ||g||_2: 0.718162
+n=40 q=6.0: largest ratio found at functions with standard deviation > 0.3 ||g||_2: 0.706597
+n=40 q=8.0: largest ratio found at functions with standard deviation > 0.3 ||g||_2: 0.779603
+n=40 q=12.0: largest ratio found at functions with standard deviation > 0.3 ||g||_2: 1.094264
+n=100 q=2.5: largest ratio found at functions with standard deviation > 0.3 ||g||_2: 0.868113
+n=100 q=3.0: largest ratio found at functions with standard deviation > 0.3 ||g||_2: 0.793929
+n=100 q=4.0: largest ratio found at functions with standard deviation > 0.3 ||g||_2: 0.723650
+n=100 q=6.0: largest ratio found at functions with standard deviation > 0.3 ||g||_2: 0.721802
+n=100 q=8.0: largest ratio found at functions with standard deviation > 0.3 ||g||_2: 0.814602
+n=100 q=12.0: largest ratio found at functions with standard deviation > 0.3 ||g||_2: 1.227629
+n=200 q=2.5: largest ratio found at functions with standard deviation > 0.3 ||g||_2: 0.868112
+n=200 q=3.0: largest ratio found at functions with standard deviation > 0.3 ||g||_2: 0.794512
+n=200 q=4.0: largest ratio found at functions with standard deviation > 0.3 ||g||_2: 0.725664
+n=200 q=6.0: largest ratio found at functions with standard deviation > 0.3 ||g||_2: 0.727591
+n=200 q=8.0: largest ratio found at functions with standard deviation > 0.3 ||g||_2: 0.828053
+n=200 q=12.0: largest ratio found at functions with standard deviation > 0.3 ||g||_2: 1.282432

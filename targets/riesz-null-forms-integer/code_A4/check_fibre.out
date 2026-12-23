@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+(s,d)=(7,10), j=4, order of I_jB: 3;  quotient of the two sides of (8.1): ['l=0 tau=1: 0.9994', 'l=0 tau=3: 0.9914', 'l=1 tau=1: 1.0053', 'l=1 tau=3: 1.0026', 'l=2 tau=1: 1.0192', 'l=2 tau=3: 1.0042', 'l=3 tau=1: 1.0406', 'l=3 tau=3: 1.0060']
+(s,d)=(7,11), j=3, order of I_jB: 4;  quotient of the two sides of (8.1): ['l=0 tau=1: 0.9973', 'l=0 tau=3: 0.9965', 'l=1 tau=1: 1.0009', 'l=1 tau=3: 1.0005', 'l=2 tau=1: 1.0046', 'l=2 tau=3: 1.0009', 'l=3 tau=1: 1.0140', 'l=3 tau=3: 1.0015']
+(s,d)=(9,13), j=5, order of I_jB: 4;  quotient of the two sides of (8.1): ['l=0 tau=1: 0.9982', 'l=0 tau=3: 0.9888', 'l=1 tau=1: 1.0012', 'l=1 tau=3: 1.0008', 'l=2 tau=1: 1.0050', 'l=2 tau=3: 1.0002', 'l=3 tau=1: 1.0057', 'l=3 tau=3: 1.0018']

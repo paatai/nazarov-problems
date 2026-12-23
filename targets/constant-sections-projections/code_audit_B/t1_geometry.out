@@ -1,0 +1,40 @@
+test body: min p, q = 0.870 0.870
+d=3: area by Lemma 1.3 against direct integration in the plane, and maximal sections
+  s=0.0 tau=+0.03  3.279375421550  3.279375421550  diff 3.6e-15
+  s=0.0 tau=-0.10  3.279375421550  3.279375421550  diff 3.6e-15
+  s=0.2 tau=+0.03  3.270729784404  3.270729784404  diff 1.8e-15
+  s=0.2 tau=-0.10  3.270402777285  3.270402777285  diff 4.4e-16
+      maximal section: 3.2711355700 at t=-0.005094; direct maximization 3.2711355700 at t=-0.005094
+  s=0.5 tau=+0.03  3.230576940013  3.230576940013  diff -8.9e-16
+  s=0.5 tau=-0.10  3.227275839475  3.227275839475  diff -2.7e-15
+      maximal section: 3.2324448229 at t=-0.009423; direct maximization 3.2324448229 at t=-0.009423
+  s=0.8 tau=+0.03  3.176609023494  3.176609023494  diff 2.2e-15
+  s=0.8 tau=-0.10  3.155297642231  3.155297642231  diff -8.9e-16
+      maximal section: 3.1775747238 at t=0.006059; direct maximization 3.1775747238 at t=0.006059
+  s=0.9 tau=+0.03  3.159238683870  3.159238683870  diff -3.6e-15
+  s=0.9 tau=-0.10  3.121538598948  3.121538598948  diff -1.3e-15
+      maximal section: 3.1592975649 at t=0.022567; direct maximization 3.1592975649 at t=0.022567
+other dimensions: ball with H = 1+0.1y (translate of the unit ball): M = vol of the unit (d-1)-ball
+  d=3 -3.3e-16 -1.1e-16 -4.4e-16 -3.3e-16
+  d=4 -6.7e-16 -2.2e-16 -4.4e-16 -2.2e-16
+  d=5 -5.6e-16 -5.6e-16 -6.7e-16 -3.3e-16
+  d=6 -3.3e-16 -3.3e-16 -6.7e-16 2.2e-16
+  d=7 4.4e-16 0.0e+00 -5.6e-16 0.0e+00
+first variation (Lemma 1.5): symmetric difference quotient against the formula
+  d=3 x=0.30 tau=+0.02  2.284701039 2.284701034  rel 2.2e-09
+  d=3 x=0.70 tau=-0.05  2.624458339 2.624458339  rel 4.1e-11
+  d=3 x=0.95 tau=+0.10  2.850834139 2.850834140  rel -2.8e-10
+  d=4 x=0.30 tau=+0.02  4.330990099 4.330990094  rel 1.3e-09
+  d=4 x=0.70 tau=-0.05  4.880747001 4.880747000  rel 2.5e-10
+  d=4 x=0.95 tau=+0.10  5.269033585 5.269033588  rel -6.1e-10
+  d=5 x=0.30 tau=+0.02  6.614354998 6.614354989  rel 1.4e-09
+  d=5 x=0.70 tau=-0.05  7.338987144 7.338987138  rel 8.7e-10
+  d=5 x=0.95 tau=+0.10  7.859653011 7.859653011  rel 2.8e-11
+  d=6 x=0.30 tau=+0.02  8.667126869 8.667126852  rel 2.0e-09
+  d=6 x=0.70 tau=-0.05  9.499028524 9.499028507  rel 1.8e-09
+  d=6 x=0.95 tau=+0.10  10.100125630 10.100125618  rel 1.2e-09
+  d=7 x=0.30 tau=+0.02  10.090520684 10.090520653  rel 3.1e-09
+  d=7 x=0.70 tau=-0.05  10.950134241 10.950134206  rel 3.2e-09
+  d=7 x=0.95 tau=+0.10  11.573520780 11.573520748  rel 2.7e-09
+projections (Lemma 1.2): for u orthogonal to e the section A_H(1,.) equals the projection; P from the curvature density
+  P(u), u orth e: 3.279375421550, A(1,.) = 3.279375421550

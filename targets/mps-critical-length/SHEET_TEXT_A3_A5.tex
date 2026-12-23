@@ -1,0 +1,35 @@
+% Curated by Paata Ivanisvili
+% Proposed sheet text for the results of constructor_A3.md, constructor_A4.md and constructor_A5.md (N138).
+% Notation of the sheet: e(x)=e^{2\pi ix}, I=[-1/2,1/2], ranks j counted from the smallest frequency, C(1) the constant in question.
+% Not audited when written (04:35 PT, 22 December 2026); use only after the audits of these files.
+
+% ---- Subsection "General coefficients", new item after (G2) ----
+\item[(G$'$)] \emph{An $L^2$ bound on a shorter interval suffices.} Let $T>0$, $0<\rho<\frac T2$, $A>0$, and let $\lambda_1<\dots<\lambda_N$
+satisfy $\int_{|t|\le T/2-\rho}\bigl|\sum_jc_je(\lambda_jt)\bigr|^2dt\ge A\sum_j|c_j|^2$ for all $c\in\C^N$. Then
+\[
+\int_{|t|\le T/2}\Bigl|\sum_ja_je(\lambda_jt)\Bigr|\,dt\ \ge\ c(T,\rho,A)\sum_j\frac{|a_j|}j\qquad(a\in\C^N),
+\]
+with an explicit constant. In Nazarov's construction the cutoff and the diagonal dominance are replaced by the functions biorthogonal to the
+exponentials on the shorter interval, convolved with $e(-\lambda_j\,\cdot\,)g$, where $g$ is a smooth bump; this keeps the biorthogonality exact
+and localizes the frequencies. With Ingham's inequality this gives Nazarov's theorem with a constant $\ge c_0(\Delta-1)^3$ for $1<\Delta\le2$
+(the literature has the exponents $15/2$ and $7+\eta$). With Kahane's theorem on exponentials with upper density $D^+<T$ it gives the
+inequality on $[-\frac T2,\frac T2]$ for all finite subsets of a separated set with $D^+<T$, instead of a gap condition. If the gaps tend to
+infinity, the constant is explicit in terms of $T$ and of the $L^2$ constant of the sequence on $|t|\le\frac T4$ (compare \cite{JKSW} and
+\cite[\S5, Question~3]{JS}).
+
+% ---- Subsection "Special frequency sets, arbitrary coefficients", new items ----
+\item[(vii)] \emph{One coset of $\Z$ with short or sparse defects.} For $K\in\N$ and $0<\eta\le1$ there is $c(K,\eta)>0$ such that
+$\int_I|f|\ge c(K,\eta)\,W(a)$ for every finite 1-separated $\Lambda$ and every $\theta$ for which any $K+1$ consecutive elements of $\Lambda$,
+none of them in $\theta+\Z$, span at least $K+\eta$. In particular the constant does not depend on the number or the lengths of the runs in
+$\theta+\Z$. For $\theta$ outside all cosets of the frequencies this covers all sets with at most $\theta_0R_0$ points in every interval of
+length $R_0$, for fixed $\theta_0<1$. The dual function of McGehee, Pigno and Smith for the lattice part leaks onto the other frequencies; the
+leakage is cancelled by a damped sum of explicit functions with frequencies in the missing lattice points, which are orthogonal to the
+lattice part, biorthogonal to the other frequencies, and vanish at $\pm\frac12$.
+\item[(viii)] \emph{Additional long runs.} The same holds, with a constant depending also on $K'$, when at most $K'$ lattice runs of
+$\Lambda$ in other cosets are added (they are protected by Theorem~D of the paper; by Theorem~H the same holds for slowly twisted segments that do not meet $\theta+\Z$).
+
+% ---- Subsection "What remains open": replace the sentence "By (v) and (vi) ..." by ----
+By (vii) and (viii), a sequence of sets with $C(1)=0$ would, for all $K$, $K'$, $\eta$ and relative to every coset $\theta+\Z$, contain
+$K+1$ consecutive frequencies outside $\theta+\Z$ with span less than $K+\eta$, even after the removal of any $K'$ lattice runs. The simplest
+case that we cannot decide is a union of many dyadic blocks $\theta_i+\{2^i,\dots,2^{i+1}-2\}$ with $\theta_i$ alternating between $0$ and
+$\frac12$; there the construction behind (vii) is exactly critical: its constants grow logarithmically with the lengths of the runs.

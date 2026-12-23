@@ -1,0 +1,80 @@
+Curated by Paata Ivanisvili
+(1) zero of order m-1 on a subset of an N-term progression
+  N=   8 m=  3 s=0.25  integral=   1.0245  bound=   0.0123  ok
+  N=   8 m=  3 s=0.50  integral=   1.0937  bound=   0.0123  ok
+  N=   8 m=  3 s=1.00  integral=   1.4376  bound=   0.0123  ok
+  N=   8 m=  3 s=2.00  integral=   4.4464  bound=   0.0123  ok
+  N=  16 m=  5 s=0.25  integral=   1.0194  bound=   0.0137  ok
+  N=  16 m=  5 s=0.50  integral=   1.0935  bound=   0.0162  ok
+  N=  16 m=  5 s=1.00  integral=   1.5496  bound=   0.0230  ok
+  N=  16 m=  5 s=2.00  integral=   7.8989  bound=   0.0460  ok
+  N=  30 m=  8 s=0.25  integral=   1.0211  bound=   0.0142  ok
+  N=  30 m=  8 s=0.50  integral=   1.1064  bound=   0.0195  ok
+  N=  30 m=  8 s=1.00  integral=   1.7033  bound=   0.0364  ok
+  N=  30 m=  8 s=2.00  integral=  14.0290  bound=   0.1274  ok
+  N=  30 m= 15 s=0.25  integral=   1.2197  bound=   0.0338  ok
+  N=  30 m= 15 s=0.50  integral=   1.7338  bound=   0.0550  ok
+  N=  30 m= 15 s=1.00  integral=   5.4013  bound=   0.1456  ok
+  N=  30 m= 15 s=2.00  integral= 132.9159  bound=   1.0190  ok
+  N=  60 m= 12 s=0.25  integral=   1.0429  bound=   0.0123  ok
+  N=  60 m= 12 s=0.50  integral=   1.1894  bound=   0.0188  ok
+  N=  60 m= 12 s=1.00  integral=   2.2942  bound=   0.0442  ok
+  N=  60 m= 12 s=2.00  integral=  34.1746  bound=   0.2430  ok
+  N=  40 m= 40 s=0.25  integral=   1.8652  bound=   0.0905  ok
+  N=  40 m= 40 s=0.50  integral=   4.0626  bound=   0.1902  ok
+  N=  40 m= 40 s=1.00  integral=  25.4183  bound=   0.8400  ok
+  N=  40 m= 40 s=2.00  integral=1687.6537  bound=  16.3806  ok
+  N= 100 m= 20 s=0.25  integral=   1.0989  bound=   0.0145  ok
+  N= 100 m= 20 s=0.50  integral=   1.3838  bound=   0.0255  ok
+  N= 100 m= 20 s=1.00  integral=   3.7317  bound=   0.0785  ok
+  N= 100 m= 20 s=2.00  integral= 108.2048  bound=   0.7462  ok
+(2) Hilbert cubes
+  k= 7 deg=  808 s=0.1 L=  2.659 (>=  2.426)  integral=  1.0769 bound=  0.1366  ok
+  k= 7 deg=  808 s=0.5 L=  2.659 (>=  2.426)  integral=  1.5713 bound=  0.1947  ok
+  k= 7 deg=  808 s=1.0 L=  2.659 (>=  2.426)  integral=  2.9520 bound=  0.3033  ok
+  k= 7 deg=  808 s=3.0 L=  2.659 (>=  2.426)  integral=109.9875 bound=  1.7848  ok
+  k= 5 deg=  766 s=0.1 L=  1.733 (>=  1.733)  integral=  1.0462 bound=  0.1321  ok
+  k= 5 deg=  766 s=0.5 L=  1.733 (>=  1.733)  integral=  1.3422 bound=  0.1645  ok
+  k= 5 deg=  766 s=1.0 L=  1.733 (>=  1.733)  integral=  2.1067 bound=  0.2166  ok
+  k= 5 deg=  766 s=3.0 L=  1.733 (>=  1.733)  integral= 36.3491 bound=  0.6504  ok
+  k= 9 deg= 1045 s=0.1 L=  3.489 (>=  3.119)  integral=  1.1107 bound=  0.1401  ok
+  k= 9 deg= 1045 s=0.5 L=  3.489 (>=  3.119)  integral=  1.7996 bound=  0.2208  ok
+  k= 9 deg= 1045 s=1.0 L=  3.489 (>=  3.119)  integral=  3.6735 bound=  0.3899  ok
+  k= 9 deg= 1045 s=3.0 L=  3.489 (>=  3.119)  integral=143.0865 bound=  3.7934  ok
+  k=11 deg=  246 s=0.1 L=  5.164 (>=  3.812)  integral=  1.1580 bound=  0.1429  ok
+  k=11 deg=  246 s=0.5 L=  5.164 (>=  3.812)  integral=  2.1860 bound=  0.2441  ok
+  k=11 deg=  246 s=1.0 L=  5.164 (>=  3.812)  integral=  5.2558 bound=  0.4765  ok
+  k=11 deg=  246 s=3.0 L=  5.164 (>=  3.812)  integral=341.5401 bound=  6.9259  ok
+  k= 2 deg=  104 s=0.1 L=  0.693 (>=  0.693)  integral=  1.0000 bound=  0.1205  ok
+  k= 2 deg=  104 s=0.5 L=  0.693 (>=  0.693)  integral=  1.0455 bound=  0.1041  ok
+  k= 2 deg=  104 s=1.0 L=  0.693 (>=  0.693)  integral=  1.2338 bound=  0.0866  ok
+  k= 2 deg=  104 s=3.0 L=  0.693 (>=  0.693)  integral=  8.1409 bound=  0.0416  ok
+  k= 7 deg=  768 s=0.1 L=  2.538 (>=  2.426)  integral=  1.0778 bound=  0.1366  ok
+  k= 7 deg=  768 s=0.5 L=  2.538 (>=  2.426)  integral=  1.5578 bound=  0.1947  ok
+  k= 7 deg=  768 s=1.0 L=  2.538 (>=  2.426)  integral=  2.8090 bound=  0.3033  ok
+  k= 7 deg=  768 s=3.0 L=  2.538 (>=  2.426)  integral= 73.6674 bound=  1.7848  ok
+  k= 8 deg= 1367 s=0.1 L=  2.795 (>=  2.773)  integral=  1.0868 bound=  0.1384  ok
+  k= 8 deg= 1367 s=0.5 L=  2.795 (>=  2.773)  integral=  1.6243 bound=  0.2081  ok
+  k= 8 deg= 1367 s=1.0 L=  2.795 (>=  2.773)  integral=  3.0444 bound=  0.3466  ok
+  k= 8 deg= 1367 s=3.0 L=  2.795 (>=  2.773)  integral= 86.2339 bound=  2.6642  ok
+  k= 3 deg=  318 s=0.1 L=  1.040 (>=  1.040)  integral=  1.0163 bound=  0.1255  ok
+  k= 3 deg=  318 s=0.5 L=  1.040 (>=  1.040)  integral=  1.1472 bound=  0.1275  ok
+  k= 3 deg=  318 s=1.0 L=  1.040 (>=  1.040)  integral=  1.5180 bound=  0.1300  ok
+  k= 3 deg=  318 s=3.0 L=  1.040 (>=  1.040)  integral= 14.9418 bound=  0.1405  ok
+(3) Bessel bounds
+  max(|J0| - sqrt(2/(pi u))) = -2.863e-10,  max(|J0| - exp(-min(u^2,1)/5)) = -4.996e-14
+(4) Lemma B: P(|sum c_i e^{i phi_i}| <= r) / r^{1/4} for normalized coefficient vectors (Monte Carlo)
+  one                  r=0.3: 0.000 r=0.1: 0.000 r=0.03: 0.000 r=0.01: 0.000 r=0.003: 0.000
+  two equal            r=0.3: 0.184 r=0.1: 0.080 r=0.03: 0.033 r=0.01: 0.014 r=0.003: 0.006
+  three equal          r=0.3: 0.070 r=0.1: 0.010 r=0.03: 0.001 r=0.01: 0.000 r=0.003: 0.000
+  hundred equal        r=0.3: 0.116 r=0.1: 0.017 r=0.03: 0.002 r=0.01: 0.000 r=0.003: 0.000
+  geometric 1/2        r=0.3: 0.036 r=0.1: 0.001 r=0.03: 0.000 r=0.01: 0.000 r=0.003: 0.000
+  one big, many small  r=0.3: 0.056 r=0.1: 0.008 r=0.03: 0.001 r=0.01: 0.000 r=0.003: 0.000
+  largest ratio seen: 0.184 (Lemma B asserts boundedness by an absolute constant)
+(5) block transfer: law of |f| versus the independent model
+  n2=    1 m2=     1: max Kolmogorov distance 0.2138
+  n2=    7 m2=    60: max Kolmogorov distance 0.0303
+  n2=  101 m2=  5003: max Kolmogorov distance 0.0013
+  n2= 1009 m2=100003: max Kolmogorov distance 0.0019
+ALL OK [True, np.True_, np.True_, True, np.True_]
+exit 0

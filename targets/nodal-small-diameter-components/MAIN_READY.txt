@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+DUPLICATE, NOT A NEW RESULT (05:08 PT): contained in Proposition N of targets/nodal-small-components-clt/AUDIT.md (03:02 PT), which is stronger. See constructor_A2.md. Do not record.
+nodal-small-diameter-components (N088, local version). Main proof complete and re-read as a hostile referee, 22 December 2026, 04:50 PT.
+Theorem 1: there is an absolute eta_0 > 0 such that for 2j < rho <= 2j + eta_0 the coefficient b_rho of targets/nodal-small-components-clt is negative,
+  b_rho <= -c (log(1/eta)/loglog(1/eta))^2 nu_rho(0), eta = rho - 2j. Hence the number N_rho(f_n) of nodal components of diameter at most rho/n has
+  Var N_rho(f_n) = 576 b_rho^2 n^2 log n + O_rho(n^2) with b_rho^2 > 0, and a central limit theorem holds without any condition.
+Uses: Theorem 1 of targets/nodal-small-components-clt (verified). The formula for b_rho and the geometry are proved again here; targets/nodal-short-components is quoted only for its method.
+Not claimed: b_rho < 0 for larger rho (simulations only), a value of eta_0, anything about the number of all components.
+md5 constructor_A.md:      e05948dadb6c267a6466ac8d65ce17c5
+md5 blind_statements_A.md: 6c35a32d7507d1f877208107192b3d3b
+md5 blind_hints_A.md:      60dfb83fd588425699926c54f918d463

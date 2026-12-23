@@ -1,3 +1,4 @@
+% Curated by Paata Ivanisvili
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
@@ -25,9 +26,11 @@
 \noindent\textbf{Area:} Probability (topic: directed polymers in weak disorder; limiting partition function).\\
 \textbf{Source:} T.~Hurth, K.~Khanin, B.~Navarro Lameda, F.~Nazarov, \emph{On a factorization formula for the partition function of directed polymers}, J.\ Stat.\ Phys.\ \textbf{190} (2023), no.~10, Paper No.~165, 32~pp.; arXiv:2107.12738, DOI 10.1007/s10955-023-03172-w \cite{HKNN}. Section~1, concluding remark~3, p.~3 of arXiv v1.\\
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); answer on the level of tail probabilities: (R) holds,
-$-\ln\P(\Phi>u)\asymp u^{1+d}$ (bounded environment, $\beta$ in the $L^2$ region, which includes small $\beta$), while (L) and (M) are false (known in sharper
-form); open: density versions and the rest of weak disorder; paper final (passed two independent paper audits) --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction). The conjectures are read for tail probabilities on the logarithmic scale.
+The conjecture on the right tail is true: $-\ln\P(\Phi>u)\asymp u^{1+d}$ for $d\ge3$, a bounded non-degenerate environment and $\beta>0$ in the $L^2$ region,
+which contains all small $\beta>0$. The conjectures on the left tail and on the moments are false: the left tail is exponential, and only finitely many
+moments of $Z$ are finite (known in sharper form, Junk and Lacoin \cite{JL25}). Open: densities, and the rest of weak disorder; paper final (passed two
+independent paper audits) --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -48,39 +51,46 @@ Let $\gamma$ be simple random walk on $\Z^d$, $d\ge3$, and let $\xi(x,t)$, $(x,t
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
 \item \textbf{In the source.} $\langle Z\rangle=1$ and $\sup_t\langle(Z^t_{x,s})^2\rangle<\infty$ when $\alpha_d\lambda<1$ (Theorem~2.1), and correlation asymptotics for the field $Z^\infty_{x,s}$ (Theorem~2.4). No tail results.
-\item \textbf{The left tail and the moments: the conjecture is false.} Junk and Lacoin \cite{JL25} consider i.i.d.\ environments with exponential moments of all orders, compactly supported ones included. They write $W_n$ for the normalized point-to-line partition function and $W_\infty$ for its limit, and set $p^*(\beta)=\inf\{p>0:\sup_n\E[W_n^p]=\infty\}$. Their Theorem~2.1: whenever weak disorder holds, $\P(W_\infty>u)\asymp u^{-p^*(\beta)}$, i.e.\ up to multiplicative constants for large $u$. By Corollary~2.8, $p^*(\beta)\ge1+2/d$, and $p^*(\beta)<\infty$ (abstract: $p^*(\beta)\in[1+\frac2d,\infty)$). In the source's regime $p^*(\beta)\ge2$, since $\sup_n\E[W_n^2]<\infty$ there. The source's $Z$ equals $c(\beta)^{-1}e^{\beta\xi(x,s)}$ times an independent copy of $W_\infty$, and for bounded $\xi$ this prefactor is bounded above and below. Hence $\P(Z>u)\asymp u^{-p^*(\beta)}$. Consequently $\langle Z^l\rangle=\infty$ for all $l\ge p^*(\beta)$, so (M) fails. Also $\P(\Phi<-u)\asymp e^{-p^*(\beta)u}$, an exponential left tail, so (L) fails. The source's remark for Gaussian $\xi$ (only finitely many finite moments, exponential left tail) thus holds for all these environments. The value of $p^*(\beta)$ is known only in special cases: $p^*(\beta_2)=2$ at the $L^2$ threshold; for upper-bounded environments, $p^*(\beta_c)=1+2/d$ (\cite[Remark~2.2]{JL25}).
-\item \textbf{The right tail.} Only Gaussian-type upper bounds $\P(\Phi>u)\le Ce^{-u^2/C}$ are known, for Gaussian environments. They come from the concentration method of Carmona--Hu \cite{CH}. In the semi-discrete Gaussian model, Theorem~5 of \cite{HKN26} gives $Q(Z^{y,t}_{0}<e^{-u})<ce^{-u^2/c}$ for all $t,u>0$, so the limiting partition function has all negative moments. That paper adds that ``lower tail estimates in the general case were recently obtained by St.~Junk and H.~Lacoin''. A heuristic (not in the literature) supports the lower bound $\P(\Phi>u)\ge e^{-Cu^{1+d}}$. Set $\xi$ to its minimum on a space-time box of side $\asymp u$ around the starting point. Staying in the box for a time $\asymp u$ and escaping it then both cost the polymer $\asymp u$ in $\ln Z$, while the box has probability $e^{-Cu^{d+1}}$.
+\item \textbf{The left tail and the moments: the conjecture is false.} Junk and Lacoin \cite{JL25} consider i.i.d.\ environments with exponential moments of all orders, compactly supported ones included. They write $W_n$ for the normalized point-to-line partition function and $W_\infty$ for its limit, and set $p^*(\beta)=\inf\{p>0:\sup_n\E[W_n^p]=\infty\}$. Their Theorem~2.1: whenever weak disorder holds, $\P(W_\infty>u)\asymp u^{-p^*(\beta)}$, i.e.\ up to multiplicative constants for large $u$. By Corollary~2.8, $p^*(\beta)\ge1+2/d$, and $p^*(\beta)<\infty$ (abstract: $p^*(\beta)\in[1+\frac2d,\infty)$). In the source's regime $p^*(\beta)\ge2$, since $\sup_n\E[W_n^2]<\infty$ there. The source's $Z$ equals $c(\beta)^{-1}e^{\beta\xi(x,s)}$ times an independent copy of $W_\infty$, and for bounded $\xi$ this prefactor is bounded above and below. Hence $\P(Z>u)\asymp u^{-p^*(\beta)}$. Consequently $\langle Z^l\rangle=\infty$ for all $l\ge p^*(\beta)$, so (M) fails. Also $\P(\Phi<-u)\asymp e^{-p^*(\beta)u}$, an exponential left tail, so (L) fails. The source's remark for Gaussian $\xi$ (only finitely many finite moments, exponential left tail) thus holds for all these environments. The value of $p^*(\beta)$ is known only in special cases: $p^*(\beta_2)=2$ at the $L^2$ threshold; for upper-bounded environments, $p^*(\beta_c)=1+2/d$ (\cite[Remark~2.2]{JL25}). For $d=3$ and standard Gaussian disorder K.~Jin \cite{Jin} (15~October 2026, unrefereed, not checked by us) states that $p^*$ is a continuous, strictly decreasing bijection of $(0,\beta_c]$ onto $[\frac53,\infty)$. For the continuum model (Brownian paths in $\R^d$, $d\ge3$, noise white in time and mollified in space) Z.~He \cite[Theorem~1]{He} (10~December 2026, unrefereed, not checked by us) states the same power law $\P(Z_\infty>u)\asymp u^{-p^*}$ for every $0<\beta<\beta_c$, with $1<p^*<\infty$. This again concerns the left tail of $\Phi$, not the right one.
+\item \textbf{The right tail.} Before our work only Gaussian-type upper bounds $\P(\Phi>u)\le Ce^{-u^2/C}$ were known: in the $L^2$ region for Gaussian environments (Carmona--Hu \cite{CH}) and for bounded ones (Moreno \cite[Proposition~1]{Mo10}), and for bounded environments also beyond the $L^2$ region, if $p^*(\beta)>1+\frac2d$ (Junk--Nakajima \cite[Theorem~1.2]{JN25}). They come from the concentration method of \cite{CH}. In the semi-discrete Gaussian model, Theorem~5 of \cite{HKN26} gives $Q(Z^{y,t}_{0}<e^{-u})<ce^{-u^2/c}$ for all $t,u>0$, so the limiting partition function has all negative moments. That paper adds that ``lower tail estimates in the general case were recently obtained by St.~Junk and H.~Lacoin''; the reference given there is \cite{JL25}, which treats the upper tail of $W_\infty$, that is, the left tail of $\Phi$. A heuristic (not in the literature) supports the lower bound $\P(\Phi>u)\ge e^{-Cu^{1+d}}$. Set $\xi$ to its minimum on a space-time box of side $\asymp u$ around the starting point. Staying in the box for a time $\asymp u$ and escaping it then both cost the polymer $\asymp u$ in $\ln Z$, while the box has probability $e^{-Cu^{d+1}}$.
 \item \textbf{Most recent confirmation of openness (right tail).} No paper addresses the prediction $\exp[-\Phi^{1+d}]$ (searches of December 2026, including the three works citing \cite{HKNN}).
-\item \textbf{What remains open.} (R): both the upper bound $\P(\Phi>u)\le e^{-cu^{1+d}}$, which needs a lower-tail large-deviation estimate for $Z$ far beyond concentration bounds, and a rigorous matching lower bound. Also the value of $p^*(\beta)$, which governs the true left tail.
+\item \textbf{What was open before the work below.} (R): both the upper bound $\P(\Phi>u)\le e^{-cu^{1+d}}$, which needs a lower-tail large-deviation estimate for $Z$ far beyond concentration bounds, and a rigorous matching lower bound. Also the value of $p^*(\beta)$, which governs the true left tail.
 \end{itemize}
 
 \section{Our progress}
 verified (passed hostile audit and blind reconstruction)
 
 \begin{quote}
-\textbf{Answer (tail probabilities on the logarithmic scale).} Let $d\ge3$, let $\xi$ be non-degenerate and bounded, $\xi\in[a,b]$, and let $\beta$ be in the
-$L^2$ region $\alpha_d\lambda<1$, $\lambda=c(2\beta)/c(\beta)^2-1$ (this includes all small $\beta$). Then
+\textbf{Answer (tail probabilities on the logarithmic scale).} Let $d\ge3$, let $\xi$ be non-degenerate and bounded, $\xi\in[a,b]$, and let $\beta>0$ be in the
+$L^2$ region $\alpha_d\lambda<1$, $\lambda=c(2\beta)/c(\beta)^2-1$ (this includes all small $\beta>0$). Then
 \[
 e^{-Cu^{1+d}}\ \le\ \P(\Phi>u)\ \le\ 2e^{-cu^{1+d}}\qquad(u\ \text{large}),
 \]
 and the upper bound holds also for the finite-horizon partition functions, uniformly in the horizon; so (R) holds. The lower bound holds for every
-$\beta$ and every non-degenerate $\xi$: make the environment unfavourable in the space-time cone that a path can reach in time $\asymp u$, at
+$\beta>0$ and every non-degenerate $\xi$ with $\langle e^{\beta\xi}\rangle<\infty$: make the environment unfavourable in the space-time cone that a path can reach in time $\asymp u$, at
 probability cost $e^{-Cu^{1+d}}$. The upper bound spreads the paths to radius $\asymp u$ and then pushes them outward with a random drift whose speed
 decays slowly, so that two independent copies collide only $\asymp u^{1-d}$ times, and concludes with Talagrand's concentration inequality.
 On the other hand (L) and (M) are false: $\P(\Phi<-u)\ge ce^{-Cu}$ and $\langle Z^l\rangle=\infty$ for large $l$ (a favourable tube of length $\asymp u$); this is
 known in sharper form \cite{JL25}.
 
-\noindent\emph{Still open:} the corresponding statements for densities; the weak-disorder region beyond $\alpha_d\lambda<1$; environments unbounded above.
+\noindent\emph{What remains open:} the corresponding statements for densities; the weak-disorder region beyond $\alpha_d\lambda<1$; environments unbounded above.
 \end{quote}
 
-Audit record: \texttt{targets/polymer-tails/AUDIT.md}.\\
+\smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
+
+\smallskip\noindent Audit record: \texttt{targets/polymer-tails/AUDIT.md}.\\
 Paper: Curated by Paata Ivanisvili, \emph{The right tail of the free energy of directed polymers in weak disorder}
 (\texttt{paper/polymer-tails/main.pdf}, 16~pp.; paper final, passed two independent paper audits).
 
 \begin{thebibliography}{99}
 \bibitem{HKNN} T.~Hurth, K.~Khanin, B.~Navarro Lameda, F.~Nazarov, \emph{On a factorization formula for the partition function of directed polymers}, J.\ Stat.\ Phys.\ \textbf{190} (2023), no.~10, Paper No.~165; arXiv:2107.12738.
 \bibitem{JL25} S.~Junk, H.~Lacoin, \emph{The tail distribution of the partition function for directed polymer in the weak disorder phase}, Comm.\ Math.\ Phys.\ \textbf{406} (2025), Paper No.~48; DOI 10.1007/s00220-025-05246-0; arXiv:2405.04335.
+\bibitem{He} Z.~He, \emph{Critical power tails of the continuum directed polymer in weak disorder}, unrefereed manuscript, version~1.0, 10~December 2026, DOI 10.5281/zenodo.25031968 (the record has been removed from the repository; text at \url{https://worldresearchstate.com/research/papers/WRS-P005435/v/1/}).
+\bibitem{Jin} K.~Jin, \emph{Moment exponents for Gaussian directed polymers in three dimensions}, unrefereed manuscript (automated assistance disclosed), 15~October 2026 (UTC), \url{https://github.com/yuiyuiui/AI4MResearch/tree/main/papers/directed-polymer-moment-spectrum}.
 \bibitem{CH} P.~Carmona, Y.~Hu, \emph{On the partition function of a directed polymer in a Gaussian random environment}, Probab.\ Theory Related Fields \textbf{124} (2002), no.~3, 431--457.
+\bibitem{Mo10} G.~Moreno, \emph{Convergence of the law of the environment seen by the particle for directed polymers in random media in the $L^2$ region}, J.\ Theoret.\ Probab.\ \textbf{23} (2010), no.~2, 466--477; arXiv:0807.1685.
+\bibitem{JN25} S.~Junk, S.~Nakajima, \emph{Equivalence of fluctuations of discretized SHE and KPZ equations in the subcritical weak disorder regime}, Probab.\ Math.\ Phys.\ \textbf{6} (2025), no.~3, 819--856; arXiv:2410.06801.
 \bibitem{HKN26} T.~Hurth, K.~Khanin, B.~Navarro Lameda, \emph{On global solutions to the semidiscrete stochastic heat equation}, arXiv:2605.23222 (2026).
 \end{thebibliography}
 \end{document}

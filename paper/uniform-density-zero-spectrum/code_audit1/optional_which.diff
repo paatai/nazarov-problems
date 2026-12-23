@@ -1,0 +1,15 @@
+--- a/main.tex	2026-12-22 15:27:48.220324760 +0000
++++ b/main.tex	2026-12-22 15:27:48.240324713 +0000
+@@ -782,6 +782,12 @@
+ Let $\omega(R)\to\infty$ as $R\to\infty$. Which continuous functions $f$ with compact support can be changed on a set of arbitrarily small measure so that \eqref{eq:omega} holds?
+ \end{problem}
+ 
++\begin{remark}\label{rem:which}
++The proof of Theorem~\ref{thm:omega} uses only that $f$ is continuous and $N_{12}(f)<\infty$. So the theorem holds for every function $f$ with compact support that has $24$ continuous derivatives. Moreover, the function $F$ in this proof has an integrable Fourier transform. Indeed, the coefficients of the polynomials $V_p$ are nonnegative, so by Lemma~\ref{lem:kernel} their sum $V_p(0)$ is at most $C\,T_p^2/\eta_p$, and the $L^1$ norm of $\wh{h_p}$ is at most $C\,\alpha_pT_p^2/\eta_p$. By \eqref{eq:alphasum} the sum of these numbers over all $p\in\cP$ is at most $C\sum_r|c_r|\,\eta_r^{-2}$, and this is finite for the data \eqref{eq:data}. Since $F=-\sum_ih_{p_i}$, we get $\wh F\in L^1(\R)$.
++
++This cannot be achieved for every continuous $f$. Olevskii \cite[Theorem~2.1]{Ol} constructed a function $f_0$ with period $2\pi$, H\"older continuous of order $1/2$, that does not coincide with any absolutely convergent Fourier series on any set of positive measure. Let $f$ be a continuous function with compact support that is equal to $f_0$ on $[0,2\pi]$, and suppose that $F=f$ on a set $E\subset(0,2\pi)$ of positive measure, where $F$ is continuous and $\wh F\in L^1(\R)$. We choose $\rho\in C_c^\infty((0,2\pi))$ such that $\rho=1$ on a subset $E_1$ of $E$ of positive measure. The function $\sum_{k\in\Z}(F\rho)(t+2\pi k)$ is equal to $f_0$ on $E_1$, and it has an absolutely convergent Fourier series, because its Fourier coefficients are $\frac1{2\pi}\wh{F\rho}(n)$ and $\wh{F\rho}=\frac1{2\pi}\wh F*\wh\rho$. This is a contradiction. So for the function $f$ and $\delta<2\pi$ the construction in the proof of Theorem~\ref{thm:omega} cannot work, and Problem~\ref{prob:which} needs another method.
++\end{remark}
++
+ For the sets $\Lambda+[-W,W]$ studied in \cite{Iv} it is not known in general whether they can contain the spectrum of a nonzero function that vanishes off a set of finite measure; see \cite[Problem~1]{Iv}.
+ 
+ \subsection*{Acknowledgments}

@@ -1,0 +1,8 @@
+exp  N=3: residual of dbar w=b conj(w) 6.6e-09; max|s| 0.106 (bound 1/2); negative+zero modes of G 2.9e-04; inclusion True; max|b| 0.250
+exp  N=5: residual of dbar w=b conj(w) 3.4e-08; max|s| 0.071 (bound 1/2); negative+zero modes of G 3.7e-04; inclusion True; max|b| 0.250
+q    N=3: residual of dbar w=b conj(w) 7.6e-09; max|s| 0.007 (bound 1/2); negative+zero modes of G 1.4e-06; inclusion True; max|b| 0.017
+q    N=5: residual of dbar w=b conj(w) 3.3e-08; max|s| 0.007 (bound 1/2); negative+zero modes of G 6.2e-06; inclusion True; max|b| 0.017
+
+real	1m46.229s
+user	0m37.488s
+sys	0m0.155s

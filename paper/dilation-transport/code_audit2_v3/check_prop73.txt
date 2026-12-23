@@ -1,0 +1,16 @@
+uniform            delta=0.50 s=0.60 eps'=1/10 tau=0.010 N=50000: mu(C)=0.600000 mu(A)=0.7840  max{s,1-delta}=0.60  max |B cap [x,Tx]|/|Tx-x| = 0.3617225 at F(x)=0.798 <= delta: True; T>=x: True
+uniform            delta=0.50 s=0.30 eps'=1/10 tau=0.005 N=50000: mu(C)=0.300000 mu(A)=0.7300  max{s,1-delta}=0.50  max |B cap [x,Tx]|/|Tx-x| = 0.4519129 at F(x)=0.798 <= delta: True; T>=x: True
+uniform            delta=0.10 s=0.95 eps'=1/10 tau=0.010 N=50000: mu(C)=0.950000 mu(A)=0.9730  max{s,1-delta}=0.95  max |B cap [x,Tx]|/|Tx-x| = 0.0452959 at F(x)=0.200 <= delta: True; T>=x: True
+uniform            delta=0.50 s=0.60 eps'=1/10 tau=0.100 N=2000: mu(C)=0.600000 mu(A)=0.7840  max{s,1-delta}=0.60  max |B cap [x,Tx]|/|Tx-x| = 0.3642857 at F(x)=0.201 <= delta: True; T>=x: True
+exponential        delta=0.50 s=0.60 eps'=1/10 tau=0.010 N=50000: mu(C)=0.600000 mu(A)=0.7840  max{s,1-delta}=0.60  max |B cap [x,Tx]|/|Tx-x| = 0.3617254 at F(x)=0.798 <= delta: True; T>=x: True
+exponential        delta=0.50 s=0.30 eps'=1/10 tau=0.005 N=50000: mu(C)=0.300000 mu(A)=0.7300  max{s,1-delta}=0.50  max |B cap [x,Tx]|/|Tx-x| = 0.4519160 at F(x)=0.798 <= delta: True; T>=x: True
+exponential        delta=0.10 s=0.95 eps'=1/10 tau=0.010 N=50000: mu(C)=0.950000 mu(A)=0.9730  max{s,1-delta}=0.95  max |B cap [x,Tx]|/|Tx-x| = 0.0452969 at F(x)=0.799 <= delta: True; T>=x: True
+exponential        delta=0.50 s=0.60 eps'=1/10 tau=0.100 N=2000: mu(C)=0.600000 mu(A)=0.7840  max{s,1-delta}=0.60  max |B cap [x,Tx]|/|Tx-x| = 0.3643603 at F(x)=0.783 <= delta: True; T>=x: True
+Pareto (kappa=-1)  delta=0.50 s=0.60 eps'=1/10 tau=0.010 N=50000: mu(C)=0.600000 mu(A)=0.7840  max{s,1-delta}=0.60  max |B cap [x,Tx]|/|Tx-x| = 0.3617283 at F(x)=0.798 <= delta: True; T>=x: True
+Pareto (kappa=-1)  delta=0.50 s=0.30 eps'=1/10 tau=0.005 N=50000: mu(C)=0.300000 mu(A)=0.7300  max{s,1-delta}=0.50  max |B cap [x,Tx]|/|Tx-x| = 0.4519192 at F(x)=0.798 <= delta: True; T>=x: True
+Pareto (kappa=-1)  delta=0.10 s=0.95 eps'=1/10 tau=0.010 N=50000: mu(C)=0.950000 mu(A)=0.9730  max{s,1-delta}=0.95  max |B cap [x,Tx]|/|Tx-x| = 0.0452979 at F(x)=0.799 <= delta: True; T>=x: True
+Pareto (kappa=-1)  delta=0.50 s=0.60 eps'=1/10 tau=0.100 N=2000: mu(C)=0.600000 mu(A)=0.7840  max{s,1-delta}=0.60  max |B cap [x,Tx]|/|Tx-x| = 0.3644396 at F(x)=0.783 <= delta: True; T>=x: True
+normal             delta=0.50 s=0.60 eps'=1/10 tau=0.010 N=50000: mu(C)=0.600000 mu(A)=0.7840  max{s,1-delta}=0.60  max |B cap [x,Tx]|/|Tx-x| = 0.3617242 at F(x)=0.798 <= delta: True; T>=x: True
+normal             delta=0.50 s=0.30 eps'=1/10 tau=0.005 N=50000: mu(C)=0.300000 mu(A)=0.7300  max{s,1-delta}=0.50  max |B cap [x,Tx]|/|Tx-x| = 0.4519147 at F(x)=0.798 <= delta: True; T>=x: True
+normal             delta=0.10 s=0.95 eps'=1/10 tau=0.010 N=50000: mu(C)=0.950000 mu(A)=0.9730  max{s,1-delta}=0.95  max |B cap [x,Tx]|/|Tx-x| = 0.0452965 at F(x)=0.799 <= delta: True; T>=x: True
+normal             delta=0.50 s=0.60 eps'=1/10 tau=0.100 N=2000: mu(C)=0.600000 mu(A)=0.7840  max{s,1-delta}=0.60  max |B cap [x,Tx]|/|Tx-x| = 0.3643298 at F(x)=0.783 <= delta: True; T>=x: True

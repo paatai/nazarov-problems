@@ -1,0 +1,1 @@
+clusters tested: 54; largest duality error 4.42e-59; min of log det Cov + sum log ||hatG||^2 = 18.624 (must be >= 0)

@@ -1,0 +1,4 @@
+gamma=0.0: 1500 matrices, max r1 = 1.225, max r2 = 1.381
+gamma=0.5: 1500 matrices, max r1 = 1.259, max r2 = 1.506
+gamma=0.9: 1500 matrices, max r1 = 1.396, max r2 = 1.752
+gamma=0.99: 1500 matrices, max r1 = 1.418, max r2 = 1.785

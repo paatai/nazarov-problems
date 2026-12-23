@@ -1,0 +1,25 @@
+planes 266, unknowns 168; mode 4 singular values: 6.1e-05, 1.4e-01, ..., 3.8e+00
+  it 0: a=0.154500000  max|residual| on the collocation planes 4.51e-05
+  it 1: a=0.154762613  max|residual| on the collocation planes 3.98e-08
+  it 2: a=0.154762151  max|residual| on the collocation planes 3.85e-08
+  it 3: a=0.154762150  max|residual| on the collocation planes 3.85e-08
+  it 4: a=0.154762150  max|residual| on the collocation planes 3.85e-08
+  it 5: a=0.154762150  max|residual| on the collocation planes 3.85e-08
+  it 6: a=0.154762150  max|residual| on the collocation planes 3.85e-08
+  it 7: a=0.154762150  max|residual| on the collocation planes 3.85e-08
+  it 8: a=0.154762150  max|residual| on the collocation planes 3.85e-08
+final a=0.15476215 ; max|Gamma_2/Gamma_1-1| on 2e5 random points: 1.051e-03
+60 random planes, polygon lengths: perimeters between 6.306 and 12.741 ; max|per K2-per K1| = 9.46e-08
+for comparison, kernel direction alone (first order), 20 planes: max difference 4.48e-05
+K2 rotated by 0.3 about the axis: max|per-per K1| = 6.75e-08 ; largest relative difference of the gauge functions of K2 and its image 1.17e-03
+convexity: min of Gamma+Gamma_tt over 400 random great circles: K1 0.0820, K2 0.0736
+planes 300, unknowns 240; mode 4 singular values: 1.4e-04, 9.1e-02, ..., 4.1e+00
+  it 0: a=0.154500000  max|residual| on the collocation planes 4.50e-05
+  it 1: a=0.155357213  max|residual| on the collocation planes 4.13e-08
+  it 2: a=0.155348219  max|residual| on the collocation planes 4.27e-09
+  it 3: a=0.155348219  max|residual| on the collocation planes 4.26e-09
+final a=0.15534822 ; max|Gamma_2/Gamma_1-1| on 2e5 random points: 1.051e-03
+60 random planes, polygon lengths: perimeters between 6.306 and 12.742 ; max|per K2-per K1| = 1.29e-08
+for comparison, kernel direction alone (first order), 20 planes: max difference 4.49e-05
+K2 rotated by 0.3 about the axis: max|per-per K1| = 8.95e-09 ; largest relative difference of the gauge functions of K2 and its image 1.17e-03
+convexity: min of Gamma+Gamma_tt over 400 random great circles: K1 0.0825, K2 0.0742

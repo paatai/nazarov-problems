@@ -1,0 +1,10 @@
+(7): True True
+(8): True True
+3.10 discriminant/4 = 3p(3p + 2 beta^2 - 2 alpha^2): True
+3.10 equations for (60,90,120,90) : True True
+      modulo p: [6*beta*(-alpha*k2 + alpha*k3 + beta*k1 + beta*k4), 2*beta*(alpha*k1 - alpha*k4 + beta*k2 + beta*k3)]
+3.10 equations for (60,30,120,150) : True True
+      modulo p: [6*beta*(alpha*k3 + beta*k1), 2*beta*(alpha*k1 - alpha*k4 + beta*k2 + beta*k3)]
+      eps = 1 : first order {k3: -k1, k4: k2} ; second order {k3: -k1, k4: k2}
+      eps = -1 : first order {k3: k1, k4: -k2} ; second order {k3: k1, k4: -k2}
+3.11 equation: [True, True]  discriminant/4 = (2p/3) B: True

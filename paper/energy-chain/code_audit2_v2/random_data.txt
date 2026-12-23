@@ -1,0 +1,20 @@
+record data, f=1, t<=12: 1.4461424 at site 10, t=5.118 (paper: 1.44614..., j=10, t=5.118)
+front, f=1, zero data, t<=56: 1.4006904 at site 64, t=33.798 (paper: 1.40069...)
+n=3000, T=400, 1 sample(s), data uniform, f=1: largest value 1.1975 at site 2168, t=0.6
+n=3000, T=400, 1 sample(s), data uniform, f=0: largest value 1.1480 at site 1234, t=0.44
+n=3000, T=400, 1 sample(s), data uniform, f=random 0/1 steps: largest value 1.1972 at site 5, t=388.08
+n=3000, T=400, 1 sample(s), data Bernoulli(p), p random, f=1: largest value 1.3175 at site 3, t=3.16
+n=3000, T=400, 1 sample(s), data Bernoulli(p), p random, f=0: largest value 1.3357 at site 1230, t=2.24
+n=3000, T=400, 1 sample(s), data Bernoulli(p), p random, f=random 0/1 steps: largest value 1.3074 at site 2108, t=1.16
+n=3000, T=400, 1 sample(s), data 0/1 blocks of random length, f=1: largest value 1.4024 at site 2729, t=12.84
+n=3000, T=400, 1 sample(s), data 0/1 blocks of random length, f=0: largest value 1.3771 at site 2967, t=4.32
+n=3000, T=400, 1 sample(s), data 0/1 blocks of random length, f=random 0/1 steps: largest value 1.4024 at site 2715, t=14.36
+n=400, T=60, 40 sample(s), data uniform, f=1: largest value 1.2685 at site 1, t=1.24
+n=400, T=60, 40 sample(s), data uniform, f=0: largest value 1.2007 at site 238, t=0.56
+n=400, T=60, 40 sample(s), data uniform, f=random 0/1 steps: largest value 1.2535 at site 0, t=0.68
+n=400, T=60, 40 sample(s), data Bernoulli(p), p random, f=1: largest value 1.4132 at site 4, t=2.68
+n=400, T=60, 40 sample(s), data Bernoulli(p), p random, f=0: largest value 1.3312 at site 27, t=1.72
+n=400, T=60, 40 sample(s), data Bernoulli(p), p random, f=random 0/1 steps: largest value 1.3813 at site 1, t=1.2
+n=400, T=60, 40 sample(s), data 0/1 blocks of random length, f=1: largest value 1.4073 at site 8, t=4.64
+n=400, T=60, 40 sample(s), data 0/1 blocks of random length, f=0: largest value 1.4024 at site 376, t=13.36
+n=400, T=60, 40 sample(s), data 0/1 blocks of random length, f=random 0/1 steps: largest value 1.4024 at site 82, t=13.36

@@ -1,0 +1,17 @@
+rho=4.5 points=1576 coefficients=85 bulk points=408 chains=24 steps=3000 seed=7
+s=-0.300 tau=0.5288  bulk E|F^|^2=0.5241+-0.0085 (halves 0.5305 0.5177)   p'=-0.3899+-0.0100 (halves -0.3811 -0.3986)  bound(4b)=-0.0300  gaussian value -0.3186 [48s]
+s=-0.500 tau=0.2146  bulk E|F^|^2=0.2427+-0.0065 (halves 0.2457 0.2397)   p'=-0.8833+-0.0172 (halves -0.8928 -0.8737)  bound(4b)=-0.4809  gaussian value -0.7695 [49s]
+s=-0.600 tau=0.0575  bulk E|F^|^2=0.1162+-0.0059 (halves 0.1127 0.1198)   p'=-1.3309+-0.0287 (halves -1.3724 -1.2895)  bound(4b)=-1.1392  gaussian value -1.4278 [45s]
+s= 0.500 tau=1.7854  bulk E|F^|^2=1.7884+-0.0149 (halves 1.7993 1.7774)   p'=0.3419+-0.0050 (halves 0.3462 0.3375)  bound(4b)=0.5784  gaussian value 0.2898 [43s]
+rho=7.0 points=3852 coefficients=136 bulk points=1804 chains=24 steps=2600 seed=8
+s=-0.500 tau=0.2146  bulk E|F^|^2=0.2294+-0.0039 (halves 0.2330 0.2259)   p'=-0.9129+-0.0141 (halves -0.9063 -0.9195)  bound(4b)=-0.4809  gaussian value -0.7695 [146s]
+s=-0.600 tau=0.0575  bulk E|F^|^2=0.0979+-0.0031 (halves 0.0932 0.1026)   p'=-1.4540+-0.0207 (halves -1.4925 -1.4154)  bound(4b)=-1.1392  gaussian value -1.4278 [108s]
+rho=4.5 points=1576 coefficients=85 bulk points=408 chains=24 steps=3000 seed=9
+s=-0.100 tau=0.8429  bulk E|F^|^2=0.8584+-0.0048 (halves 0.8601 0.8567)   p'=-0.0914+-0.0032 (halves -0.0884 -0.0945)  bound(4b)=0.2032  gaussian value -0.0854 [30s]
+s=-0.200 tau=0.6858  bulk E|F^|^2=0.6987+-0.0067 (halves 0.7085 0.6889)   p'=-0.2154+-0.0059 (halves -0.2063 -0.2245)  bound(4b)=0.1001  gaussian value -0.1886 [23s]
+s=-0.400 tau=0.3717  bulk E|F^|^2=0.3918+-0.0086 (halves 0.3880 0.3955)   p'=-0.5797+-0.0132 (halves -0.5871 -0.5724)  bound(4b)=-0.2063  gaussian value -0.4949 [27s]
+s= 0.150 tau=1.2356  bulk E|F^|^2=1.2450+-0.0081 (halves 1.2457 1.2443)   p'=0.1328+-0.0032 (halves 0.1344 0.1312)  bound(4b)=0.3944  gaussian value 0.1058 [27s]
+rho=4.5 points=1576 coefficients=85 bulk points=408 chains=24 steps=3000 seed=31
+s= 1.000 tau=2.5708  bulk E|F^|^2=2.5542+-0.0261 (halves 2.5261 2.5822)   p'=0.5521+-0.0056 (halves 0.5453 0.5589)  bound(4b)=0.7607  gaussian value 0.4721 [34s]
+s= 2.000 tau=4.1416  bulk E|F^|^2=4.0892+-0.0524 (halves 3.9564 4.2221)   p'=0.8140+-0.0072 (halves 0.7948 0.8331)  bound(4b)=0.9991  gaussian value 0.7105 [29s]
+s= 3.000 tau=5.7124  bulk E|F^|^2=5.5990+-0.0636 (halves 5.5785 5.6194)   p'=0.9863+-0.0070 (halves 0.9861 0.9864)  bound(4b)=1.1599  gaussian value 0.8713 [23s]

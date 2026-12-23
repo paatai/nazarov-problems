@@ -1,0 +1,12 @@
+--- gamma=0.5: C2 (max over sign patterns; spectrum ordered by scale, plus one kernel direction)
+n= 2 (scales 2^-2..2^2): 0=2.04  gamma I=2.04  -gamma I=2.01  Gauss=2.07  orth=2.09  Hilb=2.11  Hilb^T=2.10  shift=2.14  shift^T=2.07  bip^T=2.07  bip=2.06
+n= 4 (scales 2^-4..2^4): 0=2.04  gamma I=2.04  -gamma I=2.01  Gauss=2.09  orth=2.09  Hilb=2.12  Hilb^T=2.10  shift=2.21  shift^T=2.07  bip^T=2.07  bip=2.07
+n= 6 (scales 2^-6..2^6): 0=2.04  gamma I=2.04  -gamma I=2.01  Gauss=2.06  orth=2.12  Hilb=2.11  Hilb^T=2.10  shift=2.21  shift^T=2.07  bip^T=2.07  bip=2.07
+n= 8 (scales 2^-8..2^8): 0=2.04  gamma I=2.04  -gamma I=2.01  Gauss=2.08  orth=2.09  Hilb=2.10  Hilb^T=2.09  shift=2.21  shift^T=2.07  bip^T=2.07  bip=2.07
+n=10 (scales 2^-10..2^10): 0=2.04  gamma I=2.04  -gamma I=2.01  Gauss=2.06  orth=2.11  Hilb=2.10  Hilb^T=2.09  shift=2.21  shift^T=2.07  bip^T=2.07  bip=2.07
+--- gamma=0.9: C2 (max over sign patterns; spectrum ordered by scale, plus one kernel direction)
+n= 2 (scales 2^-2..2^2): 0=2.04  gamma I=1.46  -gamma I=2.03  Gauss=2.08  orth=2.20  Hilb=2.24  Hilb^T=2.22  shift=2.46  shift^T=2.11  bip^T=2.10  bip=2.09
+n= 4 (scales 2^-4..2^4): 0=2.04  gamma I=1.98  -gamma I=2.03  Gauss=2.10  orth=2.69  Hilb=2.29  Hilb^T=2.22  shift=3.23  shift^T=2.12  bip^T=2.17  bip=2.11
+n= 6 (scales 2^-6..2^6): 0=2.04  gamma I=1.98  -gamma I=2.03  Gauss=2.12  orth=2.33  Hilb=2.26  Hilb^T=2.21  shift=3.66  shift^T=2.12  bip^T=2.18  bip=2.12
+n= 8 (scales 2^-8..2^8): 0=2.04  gamma I=1.98  -gamma I=2.03  Gauss=2.09  orth=2.26  Hilb=2.25  Hilb^T=2.20  shift=3.89  shift^T=2.12  bip^T=2.18  bip=2.12
+n=10 (scales 2^-10..2^10): 0=2.04  gamma I=1.98  -gamma I=2.03  Gauss=2.14  orth=2.40  Hilb=2.24  Hilb^T=2.19  shift=4.03  shift^T=2.12  bip^T=2.18  bip=2.12

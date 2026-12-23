@@ -50,7 +50,7 @@ after the first two paper audits, and the md5 values listed there predate the au
 - Revisions: all required items of both audits and all optional items except audit 1 O1 (the source-line locator of the quotation,
   kept because the brief specifies it) are applied; see REVISIONS.md. No statement was changed; the only change to a proof is
   Lemma 5.1 (M + η, η → 0).
-- Status: **revisions applied, awaiting confirmation by both auditors**.
+- (History) Status: **revisions applied, awaiting confirmation by both auditors**.
 - Paper audit 2 re-review: **PASS** (2026-12-06 08:23 PT). Paper audit 1 re-review: **PASS** (2026-12-06 08:30 PT; Agmon–Nirenberg locators confirmed: [AN1, Thm 1.1] and Ch. IV, Thm 4.4).
 - Status: **FINAL** (passed two independent paper audits).
 
@@ -294,3 +294,13 @@ Twenty-six items; [De], [Ra], [RS1], [RS2] and [Ru] are new. DOIs are not printe
 - Edited files: `main.tex` (8 lines: 45, 173, 181, 190, 192, 802, 945, 981), `main.pdf`, `code/check_v2.py` (one check),
   `code/check_v2_output.txt`, `STATUS.md` (this part only) and `REVISIONS.md` (a section appended; the version-1 record is
   unchanged). The audit files and the scratch directories `code_audit1_v2/` and `code_audit2_v2/` were not modified.
+
+## Version 2, revision 2
+- 2026-12-21 22:03 PT: **Version 2, revision 2 (status of the question only).** The question of [NZ, Section 5] under (1.2) (the "Question") and the linear Problem 6.3 have been answered since, both in the negative (`targets/smooth-backward-nonuniqueness/AUDIT.md`; sheet N181).
+  The sentences of the paper that called them open (l. 45, 81, 176, 567, 601, 622, 977, 979) now say so, with a dated note in Section 8; "Not claimed" and "Answer" above describe the paper itself and stay correct, except that the question is no longer open.
+  Still open as stated in the paper: the quasi-analytic classes and the large solutions of the bilinear model. No statement, proof, number or reference changed. main.tex md5 3c066f1e366bc5576f590c1e267fcac8, main.pdf 26 pages, md5 e0938c7a43c33aebd9bbc01a5b77fbb8;
+  four runs, clean log, no auxiliary files. The paper stays FINAL.
+
+**Acknowledgments (22 December 2026, 00:26 PT).** The earlier acknowledgment sentence is replaced by the standard one, "The proofs in this paper were generated using Grok Bot using Grok Build." Nothing else changed. `main.tex` md5 436c3532386b464cd6ab14a7b56e3e6c, `main.pdf` 26 pages, md5 386a76860566bb50737bbcf55e02ab10; four runs, clean log. The paper stays FINAL.
+
+**Credit to Tanabe (22 December 2026, 01:51 PT).** One sentence in Section 1.6 (paragraph "Quasi-analytic classes") and the reference [Ta] (H. Tanabe, J. Math. Soc. Japan 19 (1967), 521–542, Theorem 3.3, compared with the source) are added, as a paper audit of `paper/smooth-backward-nonuniqueness` suggested; the bibliography now has 27 items, and [Z1] is number 27. Nothing else changed. `main.tex` md5 4f55b7e20bec36239d92087c3ebafb71, `main.pdf` 26 pages, md5 357a4ecf5000d270d4fdfa46366eaca8; four runs, clean log. The paper stays FINAL.

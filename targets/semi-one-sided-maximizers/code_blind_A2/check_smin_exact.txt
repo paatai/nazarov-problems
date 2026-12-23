@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+Output of check_smin_exact.py
+d1, d2, d3 = -38 7391/5 -5665097/150
+v = [1.0, -219.24815806382523, -9809.63000642536, -10905.999660883845]
+||v||^2 = 215217740.220974   |v(zeta)|^2 = 221395627.365524
+tau = 85.15:  D(tau,2)^2 = 215277367.199025   Lambda(tau,2)^2 = 220304110.596025
+||v||^2 < D(tau,2)^2 (exact): True   |v(zeta)|^2 > Lambda(tau,2)^2 (exact): True
+so Psi_2(||v||^2) < Lambda(tau,2)^2 < |v|^2 at both atoms: (S-min) fails. Quotient |v(zeta)|^2/Lambda(tau,2)^2 = 1.004955
+cost^2 <= D(M,2)^2 for this measure: True
+|v(1)|^2 = 438227240.808 > |v(zeta)|^2, so mu is not a maximizer (F2): True
+ball arithmetic: ||v||^2 = [215217740.220974 +/- 3.21e-7]  |v|^2 at the atoms = ['[221395627.365524 +/- 3.86e-8]', '[221395627.365524 +/- 3.86e-8]']

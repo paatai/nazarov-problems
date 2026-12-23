@@ -1,0 +1,1 @@
+samples 250: 523 loops of K with |saddle| < 9; zeros inside 1,2,3,...: 0:0 1:507 2:16 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:0; with a vertex inside: 0; with an edge from the base vertex to an inner vertex: 0

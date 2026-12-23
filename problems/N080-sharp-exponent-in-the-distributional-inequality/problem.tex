@@ -1,11 +1,4 @@
-% Template for one problem of the Nazarov problem collection.
-% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
-% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
-%   verified (passed hostile audit and blind reconstruction)
-%   claimed, audit pending
-%   conditional on X
-%   gap found
-%   No progress yet.
+% Curated by Paata Ivanisvili
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
@@ -32,20 +25,19 @@
 
 \noindent\textbf{Area:} Random analytic functions and random zeros.\\
 \textbf{Source:} F.~Nazarov, A.~Nishry and M.~Sodin, \emph{Log-integrability of Rademacher Fourier series, with applications to
-random analytic functions}, Algebra i Analiz \textbf{25} (2013), no.~3, 147--184; English transl.\ St.\ Petersburg Math.\ J.\
+random analytic functions}, Algebra i Analiz \textbf{25} (2013), no.~3, 147--184; reprinted in St.\ Petersburg Math.\ J.\
 \textbf{25} (2014), no.~3, 467--494; arXiv:1301.0529; DOI 10.1090/S1061-0022-2014-01300-3~\cite{NNS14}, Section~1.2, Theorem~1.1
-and the remark after it (p.~3 of the arXiv v1 PDF); the example is in Section~4 ``An example'' (p.~18).\\
-\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: the exponent improves from $6$ to $4$
-(first pass) and now to $3$, so $2\le\kappa^*\le3$: for random constants $b$ with $\|b\|_\infty<\frac1{20}\|f\|_2$,
-$\int_Q|f|^2\,d\mu\le\exp(C\log^3\frac2{\mu(E)}\max\{1,\log\log\frac2{\mu(E)}\})\int_E|f-b|^2\,d\mu$, hence the inequality of the
-Problem for every $\kappa>3$, answering the question ``Is $\kappa^*\le3$?'' of our paper; first pass: the Rademacher Fourier
-series that are small on $E$ form a space of dimension
-$O(\log\frac2{\mu(E)})$ (sharp), which gives the exponent $4$; second pass: in the spreading step the measure lost on black
-intervals is proportional to $\mu(E)$, so every step is either cheap or doubles the measure; also exponent $2$ for sets made of
-long arcs; third pass: exponent $2$, sharp, for all product sets $\Omega_1\times G$ (any event, any measurable $G$, random constants), via a new
-Tur\'an lemma for the distance from an exponential curve to a subspace; all new as far as we can tell; open: the sharp value of $\kappa^*$ and the
-inequality with exponent exactly $3$; paper version~3 final (passed two independent paper audits; version~3 contains the third pass) --- see the section \emph{Our progress} below.
+and the remark after it (p.~3 of the arXiv v1 PDF, p.~150 in Algebra i Analiz); the example is in Section~4 ``An example''
+(p.~18, resp.\ p.~169).\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}): in print the exponent is still $6$.\\
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- solved: $\kappa^*=2$, and the exponent $2$ itself is
+admissible. There is an absolute constant $C$ such that
+$\int_Q|f|^2\,d\mu\le\exp(C\log^2\frac2{\mu(E)})\int_E|f-b|^2\,d\mu$ for every Rademacher Fourier series $f$, every random constant $b$ with
+$\|b\|_\infty<\frac1{20}\|f\|_2$ and every measurable set $E$ with $\mu(E)>0$. By the example of the source this is sharp up to the value of $C$.
+Consequently $\int_Q|\log|f||^p\,d\mu\le(Cp)^{2p}$ for $\|f\|_2=1$ and $p\ge1$, again sharp up to the value of $C$ (the source has $(Cp)^{6p}$).
+The problem is answered completely. The same theorem answers an open problem in the thesis of Nishry \cite[Section~6]{Ni13}. The method also settles an older form of the
+question: for functions on the circle whose spectrum has Hadamard gaps the power $2$ is possible for every measurable set, in place of the power $10$ of Nazarov's unpublished
+preprint of 1995, and for the spectrum $\{2^k\}$ it is optimal --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -66,7 +58,7 @@ discard an event of small probability.
 \subsection*{Precise restatement}
 Let $\xi_k$ ($k\in\Z$) be independent Rademacher signs on $(\Omega,\mathcal P)$, $\mathbb T=\R/\Z$ with normalized Lebesgue
 measure $m$, $Q=\Omega\times\mathbb T$ and $\mu=\mathcal P\times m$; $L^2_{\tt RF}$ consists of the series
-$f(\theta)=\sum_k\xi_ka_ke^{2\pi{\rm i}k\theta}$ with $\{a_k\}\in\ell^2(\Z)$.
+$f(\theta)=\sum_k\xi_ka_ke^{2\pi{\rm i}k\theta}$ with $\{a_k\}\in\ell^2(\Z)$. We write $e(\theta)=e^{2\pi{\rm i}\theta}$.
 
 \begin{problem*}
 Let $\kappa^*$ be the infimum of those $\kappa>0$ for which there is $C_\kappa<\infty$ such that
@@ -82,128 +74,208 @@ small probability in $\Omega$. The source does not conjecture a value of $\kappa
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
 \item \emph{Upper bound $\kappa^*\le6$} \cite[Theorem~1.1]{NNS14}; the same exponent appears in the extension
-  \cite[Theorem~2.1]{NNS14}, $\int_Q|f|^2\,d\mu\le\exp(C\log^6(2/\mu(E)))\int_E|f-b|^2\,d\mu$ for random constants
+  \cite[Theorem~2.1]{NNS14}, $\int_Q|f|^2\,d\mu\le\exp(C\log^6\frac2{\mu(E)})\int_E|f-b|^2\,d\mu$ for random constants
   $b\in L^\infty(\Omega)$ with $\|b\|_\infty<\frac1{20}\|f\|_2$, which is used for the range theorem \cite[Theorem~1.3]{NNS14}.
-  The proof uses the Tur\'an-type lemma for exponential polynomials, $\max_J|p|\le(Cm(J)/m(E))^n\sup_E|p|$ for
-  $p(t)=\sum_{k=0}^na_ke^{i\lambda_kt}$, and the technique of small shifts, both from Nazarov~\cite[Chapters~I and~III]{Na93}.
-  The authors do not say which smaller exponent their method could give.
+  The proof uses the Tur\'an-type lemma for exponential polynomials on measurable sets and the technique of small shifts, both from
+  Nazarov~\cite[Chapters~I and~III]{Na93}. The authors do not say which smaller exponent their method could give.
 \item \emph{Log-integrability} \cite[Corollary~1.2]{NNS14}: for $f\in L^2_{\tt RF}$ with $\|f\|_2=1$ and $p\ge1$,
-  $\int_Q|\log|f||^p\,d\mu\le(Cp)^{6p}$; ``even the case $p=1$ of this corollary is already non-trivial and new.'' An
-  exponent $\kappa$ in place of $6$ would give $(Cp)^{\kappa p}$.
+  $\int_Q|\log|f||^p\,d\mu\le(Cp)^{6p}$; ``even the case $p=1$ of this corollary is already non-trivial and new.''
 \item \emph{Lower bound $\kappa^*\ge2$} \cite[Section~4]{NNS14}: let $g_N(\theta)=(\sin2\pi\theta)^{2N}=\sum_{|n|\le N}a_n
-  e(2n\theta)$, so that $|g_N(\theta)|\le e^{-cN^2}$ for $|\theta|\le e^{-CN}$; put $f_N=\sum_{|n|\le N}\xi_na_ne(2n\theta)$ and
-  $E_N=\{\xi_n=+1\ \forall|n|\le N\}\times\{|\theta|\le e^{-CN}\}$.\footnote{The source writes the $\theta$-set as
-  $[-e^{CN},e^{CN}]$, evidently a misprint for $[-e^{-CN},e^{-CN}]$.} Then $\mu(E_N)\ge e^{-CN}$,
-  $\int_{E_N}|f_N|^2\,d\mu\le e^{-cN^2}$ and $\int_Q|f_N|^2\,d\mu=\int_{\mathbb T}|g_N|^2\,dm\ge c/N$, so no exponent less
+  e(2n\theta)$, so that $|g_N(\theta)|\le e^{-cN^2}$ for $|\theta|\le e^{-CN}$; put $f_N=\sum_{|n|\le N}\xi_{2n}a_ne(2n\theta)$ and
+  $E_N=\{\xi_{2n}=1\ \forall|n|\le N\}\times\{|\theta|\le e^{-CN}\}$.\footnote{The source writes $\xi_n$ for the sign at the frequency $2n$, and
+  $[-e^{CN},e^{CN}]$ for the $\theta$-set, evidently a misprint for $[-e^{-CN},e^{-CN}]$; both also in the journal version.} Then
+  $\mu(E_N)\ge e^{-C'N}$, $\int_{E_N}|f_N|^2\,d\mu\le e^{-cN^2}$ and $\int_Q|f_N|^2\,d\mu=\int_{\mathbb T}|g_N|^2\,dm\ge c/N$, so no exponent less
   than $2$ is possible. The same example, normalized and with $N\asymp p$, shows that $(Cp)^{6p}$ in the corollary cannot be
   replaced by anything smaller than $(cp)^{2p}$ (a direct computation, not stated in the source).
-\item \emph{Later work still uses exponent 6:} Nazarov--Nishry--Sodin \cite[Lemma~1]{NNS16} ($(Cp)^{6p}$ and tail
-  $C\exp(-c\lambda^{1/6})$); Li--Wang--Yao--Ye \cite{LWYY24} (error terms with $\log^6$); Kawada \cite[Theorem~3.4]{Ka26}
-  ($(C_{\rm NNS}\,p)^{6p}$).
-\item \emph{What remains:} any exponent $\kappa<6$, and the exact value of $\kappa^*\in[2,6]$.
-\item \emph{Most recent confirmation of openness:} implicit only: the source's remark quoted above, and Kawada's 2026 preprint
-  \cite{Ka26}, which still uses $(Cp)^{6p}$. No improvement of the exponent was found (OpenAlex citations of \cite{NNS14},
-  arXiv, zbMATH, MathOverflow and web searches, 2026-12-06).
+\item \emph{The question in Nishry's thesis} \cite[Section~6, p.~50]{Ni13}: ``Following the last section, it is not clear what is the
+  optimal constant in the statement of Theorem~5. Proving that the constant is strictly larger than $2$ seems to be an interesting problem (in case it
+  is true).'' Theorem~5 there is \cite[Theorem~2.1]{NNS14}, and ``constant'' means the power of the logarithm; the thesis calls the power $6$ ``(probably) not
+  the best possible''.
+\item \emph{An older form of the question.} For a fixed spectrum with Hadamard gaps and $f\in L^2(\mathbb T)$ without random signs, Nazarov proved in an
+  unpublished preprint \cite{N95} that all powers of $\log|f|$ are integrable if $f\ne0$ and that $\int_{\mathbb T}|f|^2\,dm\le\exp(B\log^{10}\frac2{m(E)})\int_E|f|^2\,dm$ with $B$ depending on the spectrum, and wrote: ``The power 10 isn't, of course, the
+  best possible one, but it cannot be replaced by any number less than~2 even for arcs~$E$.'' The power $2$ is possible for every measurable $E$; see \emph{Series with Hadamard gaps} in the section \emph{Our progress}.
+\item \emph{Later work still uses exponent $6$:} Nazarov--Nishry--Sodin \cite[Lemma~1]{NNS16} ($(Cp)^{6p}$ and the tail
+  $C\exp(-c\lambda^{1/6})$); Do--Nguyen--Vu \cite{DNV18}; Li--Wang--Yao--Ye \cite{LWYY24} (error terms with $\log^6$); Kawada \cite[Theorem~3.4]{Ka26};
+  Angst--Mansanarez--Pham--Poly \cite[Theorem~A.1, Corollary~A.2]{AMPP26} (18~December 2026; $\log^6$ and $(Cp)^{6p}$ for a related random system).
+\item \emph{What was open before our work:} every exponent $\kappa<6$, and the value of $\kappa^*\in[2,6]$; in the older form, every power less than $10$. No improvement of the exponent was found in the works
+  that cite \cite{NNS14}, on arXiv or on the web (searches of 6 and 21~December 2026).
 \end{itemize}
 
 \section{Our progress}
-verified (passed hostile audit and blind reconstruction) --- partial
+verified (passed hostile audit and blind reconstruction)
 
-\begin{quote}
-\textbf{Answer (partial): $2\le\kappa^*\le3$, with random constants; this answers the question ``Is $\kappa^*\le3$?'' (Problem~8.1
-of version~1 of our paper). Open: the sharp value of $\kappa^*$, and the inequality with exponent exactly $3$.}
+\smallskip\noindent\textbf{Answer.} $\kappa^*=2$, and the infimum is attained.
 
-\emph{Results} --- verified (passed hostile audit and blind reconstruction):
+\smallskip\noindent\textbf{Theorem.} \emph{There are absolute constants $C,c>0$ with the following properties.}
+
+\noindent(1) \emph{For every $f\in L^2_{\tt RF}$, every random constant $b\in L^\infty(\Omega)$ with $\|b\|_\infty<\frac1{20}\|f\|_2$ and every measurable
+$E\subset Q$ with $\mu(E)>0$,}
+\begin{equation}\label{eq:main}
+\int_Q|f|^2\,d\mu\le\exp\Bigl(C\log^2\frac2{\mu(E)}\Bigr)\int_E|f-b|^2\,d\mu .
+\end{equation}
+
+\noindent(2) \emph{If $\|f\|_2=1$ and $\|b\|_\infty<\frac1{20}$, then $\mu\{|f-b|<e^{-\lambda}\}\le2e^{-c\sqrt\lambda}$ for all $\lambda\ge0$, and
+$\int_Q|\log|f-b||^p\,d\mu\le(Cp)^{2p}$ for all $p\ge1$.}
+
+\noindent(3) \emph{These bounds are sharp up to the values of the constants, already for $b=0$. For every $\nu\in(0,c)$ there are $f\in L^2_{\tt RF}$, $f\ne0$, and
+$E$ with $\mu(E)=\nu$ and $\int_Q|f|^2\,d\mu\ge\exp(c\log^2\frac2\nu)\int_E|f|^2\,d\mu$; for every $\lambda>0$ there is $f\in L^2_{\tt RF}$ with $\|f\|_2=1$ and
+$\mu\{|f|<e^{-\lambda}\}\ge ce^{-C\sqrt\lambda}$; for every $p\ge1$ there is $f\in L^2_{\tt RF}$ with $\|f\|_2=1$ and $\int_Q|\log|f||^p\,d\mu\ge(cp)^{2p}$.}
+
+\smallskip\noindent\textbf{Match with the question.} The source says that the power $6$ is not the best possible and that no power less than $2$ is
+possible. By the Theorem the best power is $2$, and it is attained; so the Problem is answered completely, for all $f$ and all $E$, and also for the version with
+random constants. The question of \cite[Section~6]{Ni13}, whether the optimal power is strictly larger than $2$, has the answer \emph{no}.
+
+\smallskip\noindent\textbf{Proof of (1).} Let $x=\mu(E)$, $L=\log\frac{12}x$, $I(E)=\int_E|f-b|^2\,d\mu$ and $\|\cdot\|=\|\cdot\|_2$. For $t\in\R$ let
+$f_t(\omega,\theta)=f(\omega,\theta+t)$, $E-t=\{(\omega,\theta):(\omega,\theta+t)\in E\}$ and $\Delta_t=\mu(E\setminus(E-t))$; the function $\Delta_t$ of $t$ is
+continuous, even and $1$-periodic. $C$ and $c$ denote positive absolute constants that may change from line to line.
+
+\emph{Step 1 (few bad directions).} Let $E'\subset Q$, $\mu(E')>0$, and let $W$ be the spectral subspace, for the interval $[0,\frac12\mu(E'))$, of the operator on
+$L^2_{\tt RF}$ with the quadratic form $\int_{E'}|g|^2\,d\mu$. If $g_1,\dots,g_d\in W$ are orthonormal and $K=\sum_j|g_j|^2$, then
+$\int_{E'}K\,d\mu<\frac d2\mu(E')$. On the other hand, for fixed $\theta$, $K$ is a quadratic form in the signs with mean $d$, whose matrix has operator norm at most
+$1$ and Hilbert--Schmidt norm at most $\sqrt d$. So the Hanson--Wright inequality \cite[Theorem~1.1]{RV13}, for partial sums and then in the limit, gives
+$\mu\{K<\frac34d\}\le2e^{-c_0d}$ with an absolute $c_0\in(0,1]$, and hence $\int_{E'}K\,d\mu\ge\frac34d\,(\mu(E')-2e^{-c_0d})$. Therefore $d<c_0^{-1}\log\frac6{\mu(E')}$. Let
+$V_{E'}$ be the span of $W$ and the projection of $\mathbf 1_{E'}b$ to $L^2_{\tt RF}$. Then $\dim V_{E'}\le c_0^{-1}\log\frac6{\mu(E')}+1$, and
+\begin{equation}\label{eq:bad}
+\|g\|^2\le\frac2{\mu(E')}\int_{E'}|g-zb|^2\,d\mu\qquad\text{for all }g\in L^2_{\tt RF}\text{ orthogonal to }V_{E'}\text{ and all }z\in\C .
+\end{equation}
+
+\emph{Step 2 (a relation between a part of the shifts).} Let $\eta\in(0,\frac1{16}]$ be a small absolute constant, $B$ a large one and $n=\lceil BL\rceil$. Suppose that
+$\Delta_{kt}\le\eta x$ for $1\le k\le n$. For $q\in E$ let $J(q)$ be the set of all $k\in\{0,\dots,n\}$ with $q\in E-kt$. On average over $q\in E$ at most $\eta n$ indices are missing in $J(q)$, so
+at most $2\eta(n+1)$ indices are missing for all $q$ in a part of $E$ of measure at least $\frac x2$. There are at most $e^{h(n+1)}$ sets of indices of this kind, $h=2\eta\log\frac e{2\eta}$.
+Hence there is a set $J$ with $|J|\ge(1-2\eta)(n+1)$ such that $E'=\bigcap_{k\in J}(E-kt)$ has measure at least $\frac x2e^{-h(n+1)}$. If $h\le\frac18c_0$ and $B$ is large, then
+$|J|>\dim V_{E'}$ by Step~1. So there are $a_k$, $k\in J$, with $\sum|a_k|^2=1$ such that $\sum_{k\in J}a_kf_{kt}$ is orthogonal to $V_{E'}$. As $b$ does not depend on $\theta$, \eqref{eq:bad} with
+$z=\sum a_k$ and the Cauchy--Schwarz inequality give
+\begin{equation}\label{eq:relation}
+\Bigl\|\sum_{k\in J}a_kf_{kt}\Bigr\|^2\le\frac2{\mu(E')}\sum_{k\in J}\int_{E-kt}|f_{kt}-b|^2\,d\mu\le\frac{2(n+1)}{\mu(E')}\,I(E)\le e^{3n}I(E).
+\end{equation}
+
+\emph{Step 3 ($2n+1$ frequencies).} Suppose that Step~2 applies to all $t\in(0,\tau)$, and let $\varepsilon^2>e^{3n}I(E)$. Let $q_t(\zeta)=\sum_{k\in J}a_k\zeta^k$ be the polynomial, of degree at most
+$n$, that belongs to $t$; since $t\mapsto f_t$ is continuous and $\|\sum a_kf_{kt}\|<\varepsilon$ is a strict inequality, we may take its coefficients piecewise constant in $t$. Let $f=\sum_m\alpha_m\xi_me(m\theta)$,
+$w(m)=|\alpha_m|^2$ and $\vartheta(m)=\min(1,\tau|m|)$. By \eqref{eq:relation}, $\sum_mw(m)|q_t(e(tm))|^2<\varepsilon^2$ for $0<t<\tau$. \emph{We claim that there is a set $\Lambda$ of $2n+1$ integers with}
+\begin{equation}\label{eq:spectrum}
+\sum_{m\in\Z}w(m)\prod_{\lambda\in\Lambda}\vartheta(m-\lambda)^2\le C^n\varepsilon^2 .
+\end{equation}
+Let $Z\subset\Z$ have $N=2n+2$ elements, and $\Theta_z=\prod_{z'\in Z\setminus\{z\}}\vartheta(z-z')$. For an integer $d\ne0$ the mean of $\log^+\frac{\vartheta(d)}{2|\sin\pi td|}$ over
+$t\in(\frac\tau2,\tau)$ is at most $C$: the function vanishes if $\tau|d|\le\frac12$, and otherwise it is at most $\log^+\frac1{2|\sin\pi td|}$, where $td$ runs over an interval of length at least $\frac14$.
+By Chebyshev's inequality, used twice, for at least half of the $t\in(\frac\tau2,\tau)$ there are $n+1$ points $z\in Z$ with
+$\sum_{z'\in Z\setminus\{z\}}\log^+\frac{\vartheta(z-z')}{2|\sin\pi t(z-z')|}\le Cn$. For such $t$ we write $q_t$ by Lagrange's formula with the nodes $e(tz)$ at these $n+1$ points. As $\max_{|\zeta|=1}|q_t|\ge1$,
+$|e(tz)-e(tz')|=2|\sin\pi t(z-z')|$ and $\vartheta\le1$, we get $1\le C^n\sum_{z\in Z}|q_t(e(tz))|/\Theta_z$. With $\rho(m)^2=\frac1\tau\int_{\tau/2}^\tau|q_t(e(tm))|^2\,dt$ it follows that
+\begin{equation}\label{eq:average}
+1\le C^n\sum_{z\in Z}\frac{\rho(z)^2}{\Theta_z^2}\,,\qquad\sum_mw(m)\rho(m)^2\le\varepsilon^2 .
+\end{equation}
+For finite $Y\subset\Z$ let $G(Y)=\prod_{y\in Y}w(y)\prod_{\{y,y'\}\subset Y}\vartheta(y-y')^2$, so that $G(Z)=w(z)\Theta_z^2\,G(Z\setminus\{z\})$ for $z\in Z$, and let $D_r=\sum_{|Y|=r}G(Y)$; this is finite because $\sum_mw(m)=\|f\|^2$. We multiply the
+first part of \eqref{eq:average} by $G(Z)$ and sum over all $Z$ with $N$ elements; this gives $D_N\le C^n\varepsilon^2D_{N-1}$. On the other hand, $ND_N=\sum_{|Y|=N-1}G(Y)F(Y)$, where $F(Y)$ is the left-hand side of
+\eqref{eq:spectrum} with $\Lambda=Y$. So $F(Y)\le ND_N/D_{N-1}\le C^n\varepsilon^2$ for some $Y$ with $2n+1$ elements. (If $D_{N-1}=0$, then $w$ has at most $2n$ non-zero values, and the claim is trivial.)
+
+\emph{Step 4 (local approximation).} Let $M>1$, $1/(M\tau)\in\N$, and divide $\mathbb T$ into intervals of length $M\tau$. We claim that there is a function $p$ on $Q$ which on $\Omega\times J$, for each of these
+intervals $J$, has the form $\sum_{\lambda\in\Lambda}c_{\lambda,J}(\omega)e(\lambda\theta)$, such that
+\begin{equation}\label{eq:local}
+\|f-p\|\le C^ne^M\varepsilon .
+\end{equation}
+Let $\Lambda=\{\lambda_1,\dots,\lambda_{2n+1}\}$ and $f=f_0+\sum_{k\ge1}f_k$, where $f_k$ consists of the terms of $f$ with $|m-\lambda_k|<\frac1\tau$ that do not occur in $f_1,\dots,f_{k-1}$. For the terms of
+$f_0$ the product in \eqref{eq:spectrum} is $1$, so $\|f_0\|\le C^n\varepsilon$. For $k\ge1$ let $\Lambda_k=\{\lambda\in\Lambda:|\lambda-\lambda_k|<\frac2\tau\}$, $r=|\Lambda_k|$ and
+$h_k=\prod_{\lambda\in\Lambda_k}(\partial_\theta-2\pi{\rm i}\lambda)f_k$. For the frequencies $m$ of $f_k$ we have $|m-\lambda|\le\frac3\tau\vartheta(m-\lambda)$ if $\lambda\in\Lambda_k$, and
+$\vartheta(m-\lambda)=1$ for the other $\lambda\in\Lambda$; so \eqref{eq:spectrum} gives $\|h_k\|\le(\frac{6\pi}\tau)^rC^n\varepsilon$. On each $J$ let $\psi_k$ be the solution of
+$\prod_{\lambda\in\Lambda_k}(\partial_\theta-2\pi{\rm i}\lambda)\psi_k=h_k$ obtained by $r$ integrations from the left end point of $J$. This is an integral operator with a kernel bounded by $|\theta-s|^{r-1}/(r-1)!$, so its norm on $L^2(J)$ is
+at most $(M\tau)^r/r!$, and $\|\psi_k\|\le\frac{M^r}{r!}(6\pi)^rC^n\varepsilon\le C^ne^M\varepsilon$. On $J$, $f_k-\psi_k$ is a combination of the functions $e(\lambda\theta)$, $\lambda\in\Lambda_k$. So
+$p=\sum_{k\ge1}(f_k-\psi_k)$ has the required form, and $f-p=f_0+\sum_{k\ge1}\psi_k$.
+
+\emph{Step 5 (spreading).} Let $E_\omega=\{\theta:(\omega,\theta)\in E\}$, and for $0<\gamma<1$ let $W_\gamma$ be the union of the sets $\{\omega:m(E_\omega\cap J)\ge\gamma m(J)\}\times J$. For $L^2$ norms, Nazarov's Tur\'an-type lemma
+\cite[Chapter~III, Lemma~3.3]{Na93} says that $\int_J|P|^2\,dm\le(A\,m(J)/m(S))^{2r-1}\int_S|P|^2\,dm$ for exponential sums $P$ with $r$ real frequencies and measurable $S\subset J$, with an absolute constant $A$. We apply it to
+$P=p(\omega,\cdot)-b(\omega)$ and $S=E_\omega\cap J$, with $r\le2n+2$. With \eqref{eq:local}, and letting $\varepsilon^2$ decrease to $e^{3n}I(E)$, we obtain
+\begin{equation}\label{eq:spread}
+I(E\cup W_\gamma)\le\gamma^{-(4n+3)}\,C^ne^{2M}\,I(E).
+\end{equation}
+
+\emph{Step 6 (one step).} \emph{There is an absolute constant $c_1>0$ such that either $\|f\|^2\le e^{CL}I(E)$, or there is a measurable set $\widetilde E\supset E$ with
+$g=\log\frac{\mu(\widetilde E)}{\mu(E)}\ge c_1$ and $I(\widetilde E)\le e^{CgL}I(E)$.} First let $\Delta_t<\eta x$ for all $t$. We use Steps~3--5 with $\tau=\frac1{2n}$, $M=2n$ (one interval, $J=\mathbb T$) and
+$\gamma=\frac12$. As $\int_\Omega m(E_\omega)(1-m(E_\omega))\,d\mathcal P=\int_{\mathbb T}\Delta_t\,dt\le\eta x$, the event $\{m(E_\omega)\ge\frac12\}$ has probability at least $\frac x2$; and
+$\int_{\mathbb T}|f-b|^2\,dm\ge(\frac{19}{20})^2\|f\|^2$ for almost every $\omega$, because $|\xi_m|=1$. So \eqref{eq:spread} gives the first alternative. Now let $s\in(0,\frac12]$ be the least number with
+$\Delta_s=\eta x$, and $\tau=\frac sn$. Let $\gamma_0=2^{-j_0}$ be small, depending on $\eta$ only, and let $M_n=\frac{4n}{\eta\gamma_0}$. We take $M\in[M_n,2M_n)$ with $1/(M\tau)\in\N$, or, if $M_n\tau>1$, one interval $J=\mathbb T$
+and $M=\frac1\tau<M_n$. Let $B=Q\setminus W_{\gamma_0}$. The part of $E_\omega+s$ in an interval $J$ comes from $E_\omega\cap J$ and from the last piece, of length $s$, of the preceding interval $J'$; and at most
+$m(E_\omega)/(\gamma_0M\tau)$ intervals $J'$ satisfy $m(E_\omega\cap J')\ge\gamma_0m(J')$. Summing over the intervals that make up $B$, we get
+\[
+\eta x=\Delta_s=\mu((E+s)\setminus E)\le\mu(W_{\gamma_0}\setminus E)+2\mu(E\cap B)+\frac s{\gamma_0M\tau}\,x ,
+\]
+where the last term is at most $\frac\eta4x$, and is absent if $J=\mathbb T$. If $\mu(E\cap B)\le\frac\eta8x$, then $\mu(W_{\gamma_0}\setminus E)\ge\frac\eta2x$, and $\widetilde E=E\cup W_{\gamma_0}$ has the
+required properties by \eqref{eq:spread}. If $\mu(E\cap B)>\frac\eta8x$, we sort the pairs $(\omega,J)$ in $B$ by the density of $E_\omega$ in $J$. For some $j\ge j_0$ the pairs with density in $[2^{-j-1},2^{-j})$ carry at least
+$c\,2^{-(j-j_0)/4}\eta x$ of the measure of $E$; so the union of these $\{\omega\}\times J$ has measure at least $2^j\cdot c\,2^{-(j-j_0)/4}\eta x\ge2^{j/2}x$, if $j_0$ is large. It is contained in $W_{2^{-j-1}}$, and
+$\widetilde E=E\cup W_{2^{-j-1}}$ has the required properties: $g\ge\frac j2\log2$, and $I(\widetilde E)\le e^{CjL}I(E)$ by \eqref{eq:spread}.
+
+\emph{Step 7 (iteration).} We start with $E_0=E$ and repeat Step~6, with the same $f$ and $b$, as long as the second alternative holds; this ends after finitely many steps, since $\mu(E_i)\le1$. Let $L_i=\log\frac{12}{\mu(E_i)}$, so
+that $g_i=L_i-L_{i+1}$. Then $\|f\|^2\le\exp\bigl(CL_0+C\sum_ig_iL_i\bigr)I(E)$ and $\sum_ig_iL_i\le L_0\sum_ig_i\le L_0^2$. This is \eqref{eq:main}, because $L_0\le4\log\frac2{\mu(E)}$. \hfill$\Box$
+
+\smallskip\noindent\textbf{Proof of (2) and (3).} If $\nu=\mu\{|f-b|<e^{-\lambda}\}>0$, then \eqref{eq:main} gives $1\le\exp(C\log^2\frac2\nu)e^{-2\lambda}$, which is the first bound in (2). It implies the bound for the integral
+over $\{|f-b|<1\}$, and on $\{|f-b|\ge1\}$ we use $(\log u)^p\le p^pu^2$ for $u\ge1$. For (3) take the example of Section~\ref{sec:prev} with $|\theta|\le e^{-N}$. Then $\mu(E_N)=2^{-2N}e^{-N}$,
+$|f_N|^2\le(2\pi e^{-N})^{4N}$ on $E_N$ and $\|f_N\|^2=\int_{\mathbb T}(\sin2\pi\theta)^{4N}\,dm\ge\frac1{4N+1}$; hence $|f_N|^2\le e^{-N^2}\|f_N\|^2$ on $E_N$ for $N\ge3$. It remains to choose $N$ of the order of $\log\frac1\nu$ (and a
+subset of $E_N$ of measure $\nu$), of $1+\sqrt\lambda$, and of $p$. \hfill$\Box$
+
+\smallskip\noindent\textbf{A second proof} of the Theorem was found independently. It takes about $4n$ \emph{random} shifts in an interval $(0,\delta)$, where $\delta$ is the median, over the points of $E$, of the largest scale at which $E_\omega$ has density close to
+$1$ next to the point. Step~3 is replaced by a sampling inequality: if $t_1,\dots,t_N$, $N\ge2(n+1)$, are independent and uniform in $(0,\delta)$ and $R$ is large, then, except for an event of probability $e^{-RN/8}$, every combination $P$ of $n+1$ given
+exponentials satisfies $\sum_k|P(t_k)|^2\ge e^{-2Rn}\,\frac1\delta\int_0^\delta|P|^2\,dt$. In place of the products $\prod\vartheta(m-\lambda)$ it works with the distance, in $L^2(0,\delta)$, of $e(m\,\cdot)$ from the span of $n$ exponentials, and Parseval's formula
+in $\theta$ gives the local approximation. Both proofs use only the Hanson--Wright inequality and the Tur\'an-type lemma as external results.
+
+\smallskip\noindent\textbf{Credits.} The scheme (small shifts, functions whose small shifts are almost linearly dependent, local approximation by exponential polynomials, intervals in which the set is dense or sparse, iteration) is that of
+Nazarov \cite[Chapter~III]{Na93} and Nazarov--Nishry--Sodin \cite{NNS14}. In \cite{NNS14} one has $n\asymp\log^2\frac2{\mu(E)}$, all $n+1$ shifts are used, $n$ frequencies are allowed, and the losses are $(Cn)^{4n}$ in \eqref{eq:spectrum} and $M^{2n}$ in \eqref{eq:spread}. The
+example for the lower bound is also theirs. New, as far as we can tell, are: the bound $O(\log\frac2{\mu(E')})$ for $\dim W$ in Step~1 (an earlier result of this project; it is sharp up to the constant); the relation between a part of the shifts together with the count of the possible parts
+(Step~2); the approximate spectrum of $2n+1$ frequencies with the loss $C^n$ (Step~3); the factor $e^M$ in place of $M^n$ (Step~4); and the proportional count in Step~6. A constant factor in measure is now gained at the cost $e^{O(L)}$, and $O(L)$ such factors are needed; hence the power $2$.
+
+\smallskip\noindent\textbf{Series with Hadamard gaps} (22~December 2026). The older form of the question in Section~\ref{sec:prev} has the same answer. We say that $\Lambda_0\subset\Z$ has
+\emph{Hadamard gaps with ratio $q>1$} if $n_{k+1}\ge qn_k$ whenever $n_k<n_{k+1}$ are consecutive positive elements of $\Lambda_0$ or of $-\Lambda_0$.
+
+\smallskip\noindent\textbf{Theorem (Hadamard gaps).} \emph{For every $q>1$ there is a constant $C(q)$ with the following property. Let $\Lambda_0\subset\Z$ have Hadamard gaps with ratio $q$, and let
+$f\in L^2(\mathbb T)$ have its spectrum in $\Lambda_0$. Then, for every measurable $E\subset\mathbb T$ with $m(E)>0$,}
+\[
+\int_{\mathbb T}|f|^2\,dm\le\exp\Bigl(C(q)\log^2\frac2{m(E)}\Bigr)\int_E|f|^2\,dm .
+\]
+\emph{If $\|f\|_2=1$, then $\int_{\mathbb T}|\log|f||^p\,dm\le(C(q)p)^{2p}$ for all $p\ge1$. For $\Lambda_0=\{2^k:k\ge1\}$ the power $2$ cannot be replaced by a smaller number, even if $E$ is an arc.}
+
+\smallskip\noindent\emph{Proof in brief} (complete in Section~7 of the paper named below). In Steps~2--7 above the independence of the signs enters only through Step~1; apart from that they use only $|\xi_m|=1$. So they
+also apply, with constants that depend on $q$, if $\Omega$ is one point, $b=0$ and $L^2_{\tt RF}$ is replaced by the space $X$ of all $f\in L^2(\mathbb T)$ with spectrum in $\Lambda_0$, once Step~1 is replaced by the
+following statement. \emph{For every $E'\subset\mathbb T$ with $m(E')>0$ there is a subspace $V$ of $X$ with $\dim V\le D(q)\log\frac2{m(E')}$ and $\int_{E'}|g|^2\,dm\ge\frac12m(E')\|g\|^2$ for all $g\in X$
+orthogonal to $V$.} This is proved with relative entropy. Let $\nu$ be the normalized measure on $E'$ and $H=\log\frac1{m(E')}$. The dyadic scales are divided into blocks of a fixed length $B=B(q)$; only the first block
+has a free length $o\in\{1,\dots,B\}$. Let $h_i$ be the relative entropy of $\nu$ with respect to $m$ that is added in the $i$-th block: the mean, with respect to $\nu$, of the relative entropy in the dyadic arcs at the beginning
+of the block, computed at the scale of its end. By the chain rule $\sum_ih_i\le H$. So only $O_q(H)$ blocks have $h_i>\eta(q)$, and the exponentials with frequencies in these blocks are put into $V$. In each of the other blocks,
+by Pinsker's inequality, combinations of the exponentials with frequencies well inside the block have in $L^2(\nu)$ at least almost the same norm as in $L^2(\mathbb T)$. The contributions of different blocks become orthogonal
+in $L^2(\nu)$ if one subtracts their conditional means with respect to $\nu$. These means form a Hilbert--Schmidt operator whose squared norm is $O_q(H)$, again by the chain rule, and its $O_q(H)$ directions with large singular
+values are put into $V$, too. The frequencies near the ends of the blocks carry only a small part of $\|g\|^2$ for a suitable $o$, which is chosen after $g$; the space $V$ contains the directions for all $B$ values of $o$. For the last
+statement of the theorem take $p=\sum_{k=1}^Nc_ke(2^k\theta)$ with $\sum_k|c_k|^2=1$ and a zero of order at least $N-1$ at $0$. By Taylor's formula $|p|\le2\cdot2^{-N(N-1)}$ for $|\theta|\le2^{-2N-3}$. \hfill$\Box$
+
+\smallskip\noindent\emph{Credit.} Nazarov \cite{N95} has the power $10$, with a constant that depends on the spectrum, and the integrability of all powers of $\log|f|$; the last statement of the theorem is his remark, for which he
+gives no proof. The rest is new as far as we can tell. An independent reader has written a second proof along the same lines, with other arguments in the details; for instance, it treats the frequencies near the ends of the blocks with the subgaussian behaviour of lacunary series.
+
+\smallskip\noindent\textbf{Earlier results of this project} (verified). Before the Theorem we had proved \eqref{eq:main} with $\log^4\frac2{\mu(E)}$ and then with $\log^3\frac2{\mu(E)}\max\{1,\log\log\frac2{\mu(E)}\}$ in the exponent, and with $\log^2\frac2{\mu(E)}$ for special
+classes: sets whose sections consist of long or of few arcs, product sets, threshold sets, and all sets for functions with short spectrum. All this is contained in the Theorem, except for some bounds in which one of the two factors $\log\frac2{\mu(E)}$ is replaced by a
+quantity that may be much smaller. For $f$, $b$ and $E$ as in (1) we have $\int_Q|f|^2\,d\mu\le e^\Phi\int_E|f-b|^2\,d\mu$ with
 \begin{itemize}
-\item[(1)] \emph{The exponent $4$ and the dimension lemma (first pass).} There is an absolute $C$ such that for every
-$f\in L^2_{\tt RF}$, every random constant $b$ with $\|b\|_\infty<\frac1{20}\|f\|_2$ and every measurable $E\subset Q$ with
-$\mu(E)>0$,
-\[
-\int_Q|f|^2\,d\mu\le\exp\Bigl(C\log^4\frac2{\mu(E)}\Bigr)\int_E|f-b|^2\,d\mu ;
-\]
-so $\kappa^*\le4$, and the log-integrability statements of \cite{NNS14} hold with exponent $4$ in place of $6$. The ingredient: let
-$T_E$ be the compression of multiplication by $\mathbf 1_E$ to $L^2_{\tt RF}$; its spectral subspace for $[0,\frac12\mu(E))$ --- the
-Rademacher Fourier series that are small on $E$ --- has dimension $O(\log\frac2{\mu(E)})$ (instead of $O(\log^2\frac2{\mu(E)})$ in
-\cite{NNS14}), and this bound is sharp up to the constant.
-\item[(2)] \emph{The exponent $3$ (second pass).} There is an absolute $C$ such that, for $f$, $b$ and $E$ as in (1),
-\[
-\int_Q|f|^2\,d\mu\le\exp\Bigl(C\log^3\frac2{\mu(E)}\,\max\Bigl\{1,\log\log\frac2{\mu(E)}\Bigr\}\Bigr)\int_E|f-b|^2\,d\mu .
-\]
-Taking $b=0$, the inequality of the Problem holds for every $\kappa>3$; since $\kappa^*$ is an infimum, $\kappa^*\le3$.
-\item[(3)] \emph{Exponent $2$ for sets made of long arcs (second pass).} Let $0<\ell\le1$, and let $E\subset Q$ be measurable,
-$\mu(E)>0$, such that for almost every $\omega$ the section $E_\omega=\{\theta:(\omega,\theta)\in E\}$ is a union of arcs of length
-at least $\ell$. Then, for $f$ and $b$ as in (1),
-\[
-\int_Q|f|^2\,d\mu\le\exp\Bigl(C\log\frac2{\mu(E)}\Bigl(\log\frac2{\mu(E)}+\log\frac1\ell\Bigr)\Bigr)\int_E|f-b|^2\,d\mu .
-\]
-For $\ell\ge\mu(E)^{C_0}$ this is the exponent $2$, with $C(1+C_0)$ in place of $C$. The sets $E_N$ of the example in
-Section~\ref{sec:prev} are of this form, with $\ell\ge\mu(E_N)$, so $2$ is the sharp exponent for this class of sets.
-\item[(4)] \emph{Exponent $2$ for product sets (third pass).} Let $E=\Omega_1\times G$, where $\Omega_1\subset\Omega$ is any event with
-$p=\mathcal P(\Omega_1)>0$ and $G\subset\mathbb T$ is any measurable set with $g=m(G)>0$. Then, for $f$ and $b$ as in (1),
-\[
-\int_Q|f|^2\,d\mu\le\exp\Bigl(C\log\frac6p\,\log\frac2g\Bigr)\int_E|f-b|^2\,d\mu\le\exp\Bigl(C'\log^2\frac2{\mu(E)}\Bigr)\int_E|f-b|^2\,d\mu .
-\]
-The extremal sets of the example in Section~\ref{sec:prev} are product sets, so $2$ is the sharp exponent for this class. The same exponent holds
-for unions of $K$ product sets (with $\log\frac{2K}{\mu(E)}$), for sets whose sections $E_\omega$ depend on at most $s$ of the signs
-(bound $\exp(C(s+1)\log\frac2{\mu(E)})$), and for small perturbations of product sets. Hence a counterexample to the inequality with an
-exponent $\kappa>2$ must have sections depending on at least of order $\log^{\kappa-1}\frac2{\mu(E)}$ signs.
-\item[(5)] \emph{Band-limited functions, few sections, threshold sets (fourth pass).} Write $\nu=\mu(E)$. If the spectrum of $f$ lies in $N$ consecutive integers (or in an arithmetic progression of length $N$), then for \emph{every} measurable $E$
-\[
-\int_Q|f|^2\,d\mu\le\exp\Bigl(C\log\frac{12}\nu\,\log\frac{CN}\nu\Bigr)\int_E|f|^2\,d\mu ,
-\]
-which is the exponent $2$ when $N\le\nu^{-O(1)}$ and the exponent $3$ when $\log N=O(\log^2\frac2\nu)$; so a counterexample to any exponent $\kappa>2$ needs spectral spread at least $\exp(c\log^{\kappa-1}\frac2\nu)$. Further classes with exponent $2$ or $3$: sets whose sections $E^\theta$ depend on at most $s$ signs that may vary with $\theta$ (for $b=0$: $\int_E|f|^2\ge\frac1{10}(\nu/A)^{2s+2}\int_Q|f|^2$); sets whose sections in either variable take at most $K$ values (bound $\exp(C\log\frac2\nu(\log\frac2\nu+\log K))$); threshold sets $\{F(\omega)<H(\theta)\}$ (exponent $2$, although their sections may depend on infinitely many signs); and sets whose sections $E_\omega$ are unions of at most $s$ arcs. On the other hand, twisted fat Cantor sets $\{\omega\in X,\ \theta-\phi(\omega)\in G\}$ ($G$ closed, nowhere dense, of positive measure) contain no product set of positive measure, so the method of (4) cannot work there.
+\item[(a)] $\Phi=C\log\frac2p\,\log\frac2g$, if $E=\Omega_1\times G$ with $p=\mathcal P(\Omega_1)$ and $g=m(G)$;
+\item[(b)] $\Phi=C(s+1)\log\frac2{\mu(E)}$, if the sections $E_\omega$ depend only on $s$ fixed signs $\xi_j$, $j\in J$; for $b=0$ it is enough that, for almost every $\theta$, the set $\{\omega:(\omega,\theta)\in E\}$ depends on at most $s$ signs, which may vary with $\theta$;
+\item[(c)] $\Phi=CN\log\frac2{\mu(E)}$, if $f$ has at most $N$ non-zero coefficients.
 \end{itemize}
+The proof of (a) uses a Tur\'an-type lemma for the distance from an exponential curve to a subspace: if $x(\theta)=(\beta_ie(\lambda_i\theta))_i\in\ell^2$ and $V$ is a subspace of dimension $d$, then
+$\int_G\operatorname{dist}(x,V)^2\,dm\ge(m(G)/A)^{2d+1}\int_{\mathbb T}\operatorname{dist}(x,V)^2\,dm$ for every measurable $G\subset\mathbb T$; the exponent does not depend on the number of frequencies.
 
-\emph{Proofs in brief.} (1) The dimension bound is a trace argument combined with the lower tail of Rademacher quadratic forms
-(Hanson--Wright inequality). In the scheme of \cite{NNS14} (small shifts, local approximation by exponential polynomials of order
-$n$, and a spreading step based on the Tur\'an-type lemma, iterated over doublings of $\mu(E)$) it allows $n\asymp\log\frac2{\mu(E)}$;
-then every spreading step costs $\exp(O(\log^2\frac2{\mu(E)}))$ and gains the factor $1+\frac1{4n}$ in measure, and the iteration
-gives $\log^4$.
+\smallskip\noindent\textbf{What remains open.} The Problem itself is settled. Not settled are: (i) the variant in which an event of small probability is discarded (last sentence of the quotation; a sample question is \cite[Problem~17]{Ni13}) --- the sets $E_N$ of the example live
+on events of probability $2^{-2N-1}$ and say nothing about it; (ii) the bilinear bound (a) for twisted product sets $\{(\omega,\theta):\omega\in\Omega_1,\ \theta-\phi(\omega)\in G\}$ with an arbitrary measurable $\phi\colon\Omega\to\mathbb T$, for which
+\eqref{eq:main} gives $\Phi=C\log^2\frac2{pg}$. (If the spectrum of $f$ lies in $N$ consecutive integers, we have the bilinear bound with $\log\frac2p+\log(N+1)$ in place of $\log\frac2p$.) For functions without random signs we do not know (iii) for which other spectra
+the power $2$ is possible, and how $C(q)$ grows as $q\to1$. The value of the constant $C$ in \eqref{eq:main} is not part of the Problem, and we have not
+studied it.
 
-(2) In the spreading step the circle is cut into grid intervals. For each $\omega$, an interval is \emph{white} if $E_\omega$ has
-density at least $\gamma$ in it and \emph{black} otherwise; the white intervals are added to $E$ by the Tur\'an-type lemma, and the
-ratio $M$ of the grid length to the scale of the local approximation enters the cost as $M^{2n+1}$. In \cite{NNS14} the measure
-lost on black intervals is bounded by $\gamma+\frac nM$, which forces $\gamma$ and $\frac1M$ to be polynomially small in $\mu(E)$
-and makes each step cost $\exp(O(n\log\frac n{\mu(E)}))$. The new count bounds this loss by $2\mu(E\cap B)+\frac n{\gamma M}\mu(E)$, where $B$ is the black
-part: it is proportional to $\mu(E)$. Hence every step is either \emph{cheap} or \emph{doubles the measure}. If at most a fraction
-$\frac1{16n}$ of $E$ lies in intervals where its density is below $n^{-3}$, then $\gamma=n^{-3}$ and $M$ polynomial in $n$ give the gain
-$\frac{\mu(E)}{4n}$ at cost $\exp(O(n\log n))$. Otherwise $\gamma=\mu(E)^2$: filling these sparse intervals at least doubles
-$\mu(E)$, at cost $\exp(O(n\log\frac2{\mu(E)}))$. With $n\asymp\log\frac2{\mu(E)}$, each doubling of the measure takes at most $O(n)$
-cheap steps and one step of the second kind, i.e.\ it costs $\exp(O(\log^2\frac2{\mu(E)}\log\log\frac2{\mu(E)}))$, and the
-$O(\log\frac2{\mu(E)})$ doublings give (2).
-
-(3) If the arcs have length at least $\ell$, then for every $t\le\frac\ell{2n}$ at least half of each section $E_\omega$ consists
-of points $\theta$ with $\theta,\theta+t,\dots,\theta+nt\in E_\omega$, which is what the technique of small shifts needs. Then one
-application of the local Tur\'an-type estimate of \cite{NNS14} on the whole circle, over the $\omega$ with
-$m(E_\omega)\ge\frac12\mu(E)$ (a set of probability at least $\frac12\mu(E)$), gives the bound, with no iteration.
-
-(4) A new Tur\'an-type lemma: if $x(\theta)=(\alpha_ie(\lambda_i\theta))_i\in\ell^2$ is an exponential curve and $V$ a subspace of dimension $d$,
-then $\int_G\operatorname{dist}(x,V)^2\ge(m(G)/A)^{2d+1}\int_{\mathbb T}\operatorname{dist}(x,V)^2$ for every measurable $G$, because by the
-Cauchy--Binet formula $\operatorname{dist}(x,V)^2$ is a sum of squared moduli of exponential sums with at most $d+1$ terms; the exponent depends
-on $d$ only, not on the number of frequencies. For a product set, the event $\Omega_1$ defines a quadratic form on the coefficients whose
-spectral subspace below $p/2$ has dimension $O(\log\frac6p)$ (the dimension lemma for events); adding the random constant as one more
-coordinate and applying the lemma on $G$ gives (4), with no spreading steps at all.
-
-(5) For band-limited $f$, each section $\{\theta:|f(\omega,\theta)|<t\}$ of a sublevel set is a union of at most $2N$ arcs (a trigonometric polynomial of degree $N-1$ has at most $2N-2$ zeros); a set whose sections are unions of at most $s$ arcs contains a product set with sides $\ge\nu/2$ and $\ge\nu/(5s)$ by pigeonhole on a grid; the bathtub principle reduces every $E$ to a sublevel set, and (4) finishes. The other classes also reduce to (4) by pigeonhole, except the varying-signs class, which uses conditional expectations; the Cantor-set obstruction is a Steinhaus argument.
-
-\emph{Credit.} The exponents $4$ and $3$, the exponent $2$ for long arcs, the exponent $2$ for product sets and the classes in (5) are new as far as we can tell (the obstruction in (5) is known in substance): searches of the works
-citing \cite{NNS14}, arXiv and the web (2026-12-07 and 2026-12-08) found no improvement of $6$, and every quantitative user quotes
-$6$. The lower-tail estimate behind the dimension lemma is known in substance (Tao--Vu projection lemma,
-Hanson--Wright inequality, Talagrand). The count of the loss on black intervals is elementary, the dual of
-\cite[Chapter~III, Lemma~3.4]{Na93}, where the losses are proportional to the measure of the uncontrolled set; what is new is its
-use, which lets $\gamma$ and $M$ depend on $n$ only. The blind reconstruction of (2) found the same key idea independently.
-
-\noindent\emph{Still open:} the sharp value of $\kappa^*\in[2,3]$, and the inequality with exponent exactly $3$, i.e.\ without the
-factor $\max\{1,\log\log\frac2{\mu(E)}\}$. A doubling lemma --- doubling the measure of $E$ at cost $\exp(O(\log^2\frac2{\mu(E)}))$
---- would give it; the argument of (2) doubles the measure only at cost $\exp(O(\log^2\frac2{\mu(E)}\log\log\frac2{\mu(E)}))$.
-\end{quote}
+\smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
 
 {\raggedright
-Audit record: \texttt{targets/rademacher-exponent/AUDIT.md} (first pass, ``Second pass'', ``Third pass'' and ``Fourth pass'').\\
-Paper: Curated by Paata Ivanisvili, \emph{An improved exponent in the distributional inequality for Rademacher Fourier series}
-(\texttt{paper/rademacher-exponent/main.pdf}, version~4, 48~pp.; paper final, passed two independent paper audits for each of versions~1--4; version~2 contains the second pass, version~3 the third pass, item (4), version~4 the fourth pass, item (5)).\par}
+\smallskip\noindent Audit records: \texttt{targets/rademacher-exponent-2/AUDIT.md} (the Theorem), \texttt{targets/hadamard-log-power/AUDIT.md} (Hadamard gaps) and \texttt{targets/rademacher-exponent/AUDIT.md} (earlier results).\\
+Paper: Curated by Paata Ivanisvili, \emph{The sharp exponent in the distributional inequality for Rademacher Fourier series and for series with Hadamard gaps}
+(\texttt{paper/rademacher-fourier-exponent-two/main.pdf}, version~2.0, 13~pp.; paper final, passed two independent paper audits; the theorem on Hadamard gaps is Theorem~3 there).\\
+Paper with the earlier results: Curated by Paata Ivanisvili, \emph{An improved exponent in the distributional inequality for Rademacher Fourier series}
+(\texttt{paper/rademacher-exponent/main.pdf}, version~4.1, 48~pp.); it was written before the Theorem, and notes in version~4.1 say what the Theorem settles.\par}
 
 \begin{thebibliography}{99}
+\bibitem{AMPP26} J.~Angst, P.~Mansanarez, V.-H.~Pham and G.~Poly, \emph{Roots of random trigonometric polynomials with heavy-tailed coefficients}, preprint
+(18~December 2026); arXiv:2612.30202.
+\bibitem{DNV18} Y.~Do, O.~Nguyen and V.~Vu, \emph{Roots of random polynomials with coefficients of polynomial growth}, Ann.\ Probab.\ \textbf{46} (2018), no.~5,
+2407--2494; arXiv:1507.04994.
 \bibitem{Ka26} S.~Kawada, \emph{Universal radial laws for random polynomials: Erd\H{o}s Problem \#522 and non-universal
 fluctuations}, preprint (2026); arXiv:2610.11324.
 \bibitem{LWYY24} H.~Li, J.~Wang, X.~Yao and Z.~Ye, \emph{Inequalities concerning maximum modulus and zeros of random entire
@@ -211,10 +283,16 @@ functions}, Proc.\ Edinb.\ Math.\ Soc.\ \textbf{67} (2024), no.~1, 57--78; arXiv
 \bibitem{Na93} F.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the
 uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66; St.\ Petersburg Math.\ J.\ \textbf{5} (1994),
 663--717.
+\bibitem{N95} F.~L.~Nazarov, \emph{Summability of large powers of logarithm of classic lacunary series and its simplest consequences},
+unpublished preprint (1995), available on the author's preprint page.
 \bibitem{NNS14} F.~Nazarov, A.~Nishry and M.~Sodin, \emph{Log-integrability of Rademacher Fourier series, with applications to
 random analytic functions}, Algebra i Analiz \textbf{25} (2013), no.~3, 147--184; St.\ Petersburg Math.\ J.\ \textbf{25}
 (2014), no.~3, 467--494; arXiv:1301.0529.
 \bibitem{NNS16} F.~Nazarov, A.~Nishry and M.~Sodin, \emph{Distribution of zeroes of Rademacher Taylor series}, Ann.\ Fac.\ Sci.\
 Toulouse Math.\ (6) \textbf{25} (2016), no.~4, 759--784; arXiv:1507.02340.
+\bibitem{Ni13} A.~Nishry, \emph{Topics in the value distribution of random analytic functions}, Ph.D.\ thesis, Tel Aviv University, 2013;
+arXiv:1310.7542 (numbers of sections, statements and pages as in version~3).
+\bibitem{RV13} M.~Rudelson and R.~Vershynin, \emph{Hanson--Wright inequality and sub-gaussian concentration}, Electron.\ Commun.\ Probab.\ \textbf{18} (2013),
+no.~82; arXiv:1306.2872.
 \end{thebibliography}
 \end{document}

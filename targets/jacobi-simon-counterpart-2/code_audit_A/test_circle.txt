@@ -1,0 +1,14 @@
+p far out = 1.0 (must be 1)
+v(theta) = 2 pi sin(theta) sigma_ac(2 cos theta) against w(2 theta):
+  0.464150996024 0.464150996024
+  0.057236771867 0.057236771867
+  0.776225260874 0.776225260874
+  0.083580736505 0.083580736505
+  0.450332026485 0.450332026485
+total mass of sigma_ac: 1.0000000000000018
+Lambda_A from w and from the coefficients: 4.489988631230086 4.489988631229204
+weight identity 64 cos^4 sin^2 = 8 (1+cos 2t)^2 (1-cos 2t): 5.329070518200751e-15
+(d_n - t_{n+1})(2 + d_n + t_{n+1}) = g_n^2, error 4.650956269419693e-16
+g_{n+1} - g_n = d_n + d_{n+1}, error 6.938893903907228e-18
+sup |eps_n| for |alpha| <= 0.05: 0.05169234417924273
+(8.4), error 1.3877787807814457e-17

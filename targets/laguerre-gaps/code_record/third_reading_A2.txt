@@ -1,0 +1,4 @@
+(a) 80 random (K,a,b): full blocks (10) give equality in all three; otherwise the quotients are at most 0.8115 (value), 0.1372 (R1), 0.9079 (norms)
+(b) 300 random (N,w,M,K): relative difference of the two costs at most 6e-16
+(c) 64 measures (atoms, arcs; 24 times two equal atoms and one missing index): max of log cost - min_eps(bound) = -1.876 (<=0); largest P-M 1.550
+(d) identity for cost^2: relative error 3e-15; R2: |g|/(n^{1/2} max cost |T_M g|) at most 0.755, cost(K)/max(|g|/|T_M g|) at most 1.000

@@ -1,0 +1,8 @@
+integral of eta over (0,inf): 3.5507457882351556e-15  H on [0,1/8]: 0.0
+int N_e(q,r)dr : 1.3600232051658168e-14
+int N_e(q,r)dq : 1.170727403909666e-11
+Prop 6.1: max |D-Ne-No*gamma|/(1-gamma^2) = 10.68533211218359
+Lemma 5.3(b): sum of the pieces minus Gamma: 1.942890293094024e-16  alpha^+_{-4}: 3.209630714184289e-10  int Gamma_i dv: 1.3752332606031814e-12
+n=1: W=3201.323611831664 antisymmetrized=3201.323611831664  max 2^m|Psi-e-o*gamma|/sin^2 = 2.730
+n=3: W=-83.724340101405 antisymmetrized=-83.724340101405  max 2^m|Psi-e-o*gamma|/sin^2 = 9.513
+n=5: W=178.595091851138 antisymmetrized=178.595091851138  max 2^m|Psi-e-o*gamma|/sin^2 = 20.875

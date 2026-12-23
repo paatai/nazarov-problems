@@ -1,0 +1,70 @@
+Curated by Paata Ivanisvili
+== gamma_n: numerical integration
+ok    gamma_2 1.38629436
+ok    gamma_3 1.5
+ok    gamma_4 1.59086291
+ok    gamma_5 1.66666667
+ok    gamma_n <= (2 log 2/3)(n+1), n=2
+ok    gamma_n <= (2 log 2/3)(n+1), n=3
+ok    gamma_n <= (2 log 2/3)(n+1), n=4
+== Lemma 5.2
+ok    Y_5(eta_5) = 2.20... 2.2059751
+ok    Y_4(eta_4) = 1.62... 1.62901617
+ok    eta_3 = 0.154... 0.154032707
+ok    n=3 line 1 1.57541083 1.1417397
+ok    n=3 line 2 1.37874136 1.4203882
+ok    n=3 line 3 1.82303374
+ok    n=4: n gamma_n = 6.36... 6.36345163
+ok    n=5: minimum of (log Y)' = 0.030... near 0.412; h is convex 0.41197167 0.0305313894
+ok    n=2: k_0(1/4)=1/3, s(1/4)=4/9
+ok    n=2: Y(1/4)=1.80..., Y(0.35)=2.52... 1.80175786 2.52324689
+ok    n=2: s'/s > 3.07, bracket >= 1.61, product
+ok    n=2: (M-2)k > 0.357, sum > 3 0.357843122
+== Lemma 5.2, conclusion (5.2) tested directly on a grid of eta and kappa (floating point)
+ok    n=2: min of P - 2(n+1)/n over the grid 0.914762594
+ok    n=3: min of P - 2(n+1)/n over the grid 1.99374306
+ok    n=4: min of P - 2(n+1)/n over the grid 2.91705439
+ok    n=5: min of P - 2(n+1)/n over the grid 3.76144841
+ok    n=6: min of P - 2(n+1)/n over the grid 4.55726736
+ok    n=7: min of P - 2(n+1)/n over the grid 5.31732833
+ok    n=10: min of P - 2(n+1)/n over the grid 7.10108207
+ok    n=20: min of P - 2(n+1)/n over the grid 11.5640222
+== (5.7): coefficients
+ok    n=2: left exact True, right are upper bounds True, negative differences []; not the nearest upper roundings: []
+ok    n=3: left exact True, right are upper bounds True, negative differences []; not the nearest upper roundings: []
+ok    n=4: left exact True, right are upper bounds True, negative differences []; not the nearest upper roundings: ['273.4 (exact 273.2875)', '348 (exact 347.8103)', '369 (exact 368.8790)']
+ok    n=5: left exact True, right are upper bounds True, negative differences [5, 6, 7, 8]; not the nearest upper roundings: []
+ok    n=5, eta<=0.6 90.061632
+ok    n=5, eta>=0.6
+ok    n=5: differences used
+== Section 5.4
+ok    Lemma 5.3(a)
+ok    n=2: Lemma 5.3(b), f_n at the ends, larger Q, last inequality 1.47 1.18006326 0.944940787 0.654491141 2.28
+ok    n=3: Lemma 5.3(b), f_n at the ends, larger Q, last inequality 1.44351134 1.23811016 2.0530871 2.01985685 3.008
+ok    n=4: Lemma 5.3(b), f_n at the ends, larger Q, last inequality 1.3671 1.28551002 3.8150668 2.39081799 9.592
+ok    n=5: Lemma 5.3(b), f_n at the ends, larger Q, last inequality 1.28526456 1.27204705 7.49009139 3.57495902 12.8593107
+== Lemma 6.1 and Section 6.2
+ok    (c): difference at r_* = 0.0002..., Theta(r_*) < 3.669 0.000237822982 3.6687314
+ok    (c): derivatives
+ok    (d): 1.5258..., 0.83147..., line above the chord 1.52585794 0.831474865
+ok    6.2: constants
+== Section 6.3: table
+ok    Q_* = 32.17..., 27/(2 log 2) = 19.4... 32.1747158
+ok    J(4.9, a_4.9) > 0 (needed for: R is increasing) 1.14608325
+ok    (ii)
+ok    line 4.9-7 2.14324615 1.89963436 2.74120645 2.66717517
+ok    line 7-9 2.4952992 2.43104551 3.04431326 2.73908877
+ok    line 9-10.5 2.83482236 2.76562159 3.28719548 2.78431839
+ok    line 10.5-20 6.72751879 4.55801251 3.10528151 3.07561453
+ok    line 20-28 7.30465288 5.85699653 3.53521082 3.32243158
+ok    line 28-36 6.77432916 6.60879251 3.64886692 3.56659358
+ok    line 36-45 7.57973595 6.84295005 3.90080851 3.6687314
+ok    line 45-None 9.47466993 8.8267646 4.3320634 3.6687314
+== Remark 7.1: lambda_n, and chords in R^4
+ok    lambda_2 < 1 0.772588722
+ok    lambda_3 < 1 0.75
+ok    chords in R^4: upper coefficient lambda_3*9 exceeds the lower one 6 6.75
+ok    lambda_4 < 1 0.73728137
+ok    lambda_6 < 1 0.723553233
+ok    lambda_8 < 1 0.716309202
+ALL OK

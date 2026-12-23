@@ -1,0 +1,85 @@
+## p=1,beta=0 (Theorem 1: ratio must stay >0) : q-(2+beta)=-0.1910
+   1-r^2=1e-01 ratio=0.057305  T=6.487 S=0.37174  ratio*log10(1/s)=0.0573
+   1-r^2=1e-02 ratio=0.039632  T=9.9131 S=0.39288  ratio*log10(1/s)=0.0793
+   1-r^2=1e-03 ratio=0.032088  T=12.313 S=0.3951  ratio*log10(1/s)=0.0963
+   1-r^2=1e-04 ratio=0.028439  T=13.896 S=0.39519  ratio*log10(1/s)=0.1138
+   1-r^2=1e-06 ratio=0.025382  T=15.581 S=0.39547  ratio*log10(1/s)=0.1523
+   1-r^2=1e-08 ratio=0.024279  T=16.281 S=0.39529  ratio*log10(1/s)=0.1942
+   1-r^2=1e-10 ratio=0.023893  T=16.571 S=0.39594  ratio*log10(1/s)=0.2389
+   1-r^2=1e-12 ratio=0.023666  T=16.692 S=0.39503  ratio*log10(1/s)=0.2840
+## p=1.5,beta=0,eps at threshold pi/3 : q-(2+beta)=0.0000
+   1-r^2=1e-01 ratio=0.131141  T=6.623 S=0.86854  ratio*log10(1/s)=0.1311
+   1-r^2=1e-02 ratio=0.074439  T=13.404 S=0.99777  ratio*log10(1/s)=0.1489
+   1-r^2=1e-03 ratio=0.049449  T=20.54 S=1.0157  ratio*log10(1/s)=0.1483
+   1-r^2=1e-04 ratio=0.036653  T=27.758 S=1.0174  ratio*log10(1/s)=0.1466
+   1-r^2=1e-06 ratio=0.024094  T=42.223 S=1.0173  ratio*log10(1/s)=0.1446
+   1-r^2=1e-08 ratio=0.017957  T=56.691 S=1.018  ratio*log10(1/s)=0.1437
+   1-r^2=1e-10 ratio=0.014307  T=71.158 S=1.0181  ratio*log10(1/s)=0.1431
+   1-r^2=1e-12 ratio=0.011887  T=85.626 S=1.0178  ratio*log10(1/s)=0.1426
+## p=1.5,beta=0,eps=0.9*pi/3 : q-(2+beta)=0.1000
+   1-r^2=1e-01 ratio=0.103413  T=7.7587 S=0.80235  ratio*log10(1/s)=0.1034
+   1-r^2=1e-02 ratio=0.051582  T=17.54 S=0.90475  ratio*log10(1/s)=0.1032
+   1-r^2=1e-03 ratio=0.030210  T=30.356 S=0.91708  ratio*log10(1/s)=0.0906
+   1-r^2=1e-04 ratio=0.019698  T=46.626 S=0.91841  ratio*log10(1/s)=0.0788
+   1-r^2=1e-06 ratio=0.009883  T=92.954 S=0.9187  ratio*log10(1/s)=0.0593
+   1-r^2=1e-08 ratio=0.005521  T=166.39 S=0.91863  ratio*log10(1/s)=0.0442
+   1-r^2=1e-10 ratio=0.003252  T=282.77 S=0.91956  ratio*log10(1/s)=0.0325
+   1-r^2=1e-12 ratio=0.001964  T=467.23 S=0.91775  ratio*log10(1/s)=0.0236
+## p=1.5,beta=0,eps=1.1*pi/3 : q-(2+beta)=-0.1000
+   1-r^2=1e-01 ratio=0.163216  T=5.664 S=0.92445  ratio*log10(1/s)=0.1632
+   1-r^2=1e-02 ratio=0.104132  T=10.401 S=1.0831  ratio*log10(1/s)=0.2083
+   1-r^2=1e-03 ratio=0.076957  T=14.418 S=1.1096  ratio*log10(1/s)=0.2309
+   1-r^2=1e-04 ratio=0.062997  T=17.66 S=1.1125  ratio*log10(1/s)=0.2520
+   1-r^2=1e-06 ratio=0.049919  T=22.294 S=1.1129  ratio*log10(1/s)=0.2995
+   1-r^2=1e-08 ratio=0.044141  T=25.219 S=1.1132  ratio*log10(1/s)=0.3531
+   1-r^2=1e-10 ratio=0.041127  T=27.065 S=1.1131  ratio*log10(1/s)=0.4113
+   1-r^2=1e-12 ratio=0.039432  T=28.23 S=1.1131  ratio*log10(1/s)=0.4732
+## p=1,beta=-1/2,eps at threshold pi/4 : q-(2+beta)=0.0000
+   1-r^2=1e-01 ratio=0.167526  T=12.878 S=2.1573  ratio*log10(1/s)=0.1675
+   1-r^2=1e-02 ratio=0.110987  T=21.291 S=2.363  ratio*log10(1/s)=0.2220
+   1-r^2=1e-03 ratio=0.080137  T=29.78 S=2.3865  ratio*log10(1/s)=0.2404
+   1-r^2=1e-04 ratio=0.062339  T=38.309 S=2.3881  ratio*log10(1/s)=0.2494
+   1-r^2=1e-06 ratio=0.043134  T=55.384 S=2.3889  ratio*log10(1/s)=0.2588
+   1-r^2=1e-08 ratio=0.032965  T=72.461 S=2.3887  ratio*log10(1/s)=0.2637
+   1-r^2=1e-10 ratio=0.026711  T=89.537 S=2.3916  ratio*log10(1/s)=0.2671
+   1-r^2=1e-12 ratio=0.022391  T=106.61 S=2.3872  ratio*log10(1/s)=0.2687
+## p=1,beta=-1/2,eps=pi/8 : q-(2+beta)=0.2500
+   1-r^2=1e-01 ratio=0.061675  T=18.579 S=1.1459  ratio*log10(1/s)=0.0617
+   1-r^2=1e-02 ratio=0.029080  T=41.881 S=1.2179  ratio*log10(1/s)=0.0582
+   1-r^2=1e-03 ratio=0.014649  T=83.611 S=1.2248  ratio*log10(1/s)=0.0439
+   1-r^2=1e-04 ratio=0.007759  T=158 S=1.2258  ratio*log10(1/s)=0.0310
+   1-r^2=1e-06 ratio=0.002330  T=525.65 S=1.2248  ratio*log10(1/s)=0.0140
+   1-r^2=1e-08 ratio=0.000731  T=1688.3 S=1.2334  ratio*log10(1/s)=0.0058
+   1-r^2=1e-10 ratio=0.000228  T=5364.8 S=1.2252  ratio*log10(1/s)=0.0023
+   1-r^2=1e-12 ratio=0.000072  T=16991 S=1.2246  ratio*log10(1/s)=0.0009
+## p=3,beta=2,eps at threshold pi/3 : q-(2+beta)=0.0000
+   1-r^2=1e-01 ratio=0.017261  T=3.473 S=0.059946  ratio*log10(1/s)=0.0173
+   1-r^2=1e-02 ratio=0.005147  T=13.752 S=0.070787  ratio*log10(1/s)=0.0103
+   1-r^2=1e-03 ratio=0.002638  T=27.307 S=0.072025  ratio*log10(1/s)=0.0079
+   1-r^2=1e-04 ratio=0.001732  T=41.629 S=0.072109  ratio*log10(1/s)=0.0069
+   1-r^2=1e-06 ratio=0.001021  T=70.542 S=0.072051  ratio*log10(1/s)=0.0061
+   1-r^2=1e-08 ratio=0.000726  T=99.476 S=0.072198  ratio*log10(1/s)=0.0058
+   1-r^2=1e-10 ratio=0.000562  T=128.41 S=0.072223  ratio*log10(1/s)=0.0056
+   1-r^2=1e-12 ratio=0.000459  T=157.35 S=0.072145  ratio*log10(1/s)=0.0055
+## p=0.7,beta=-0.8,eps at threshold : q-(2+beta)=0.0000
+   1-r^2=1e-01 ratio=0.134285  T=31.279 S=4.2004  ratio*log10(1/s)=0.1343
+   1-r^2=1e-02 ratio=0.096327  T=46.237 S=4.4539  ratio*log10(1/s)=0.1927
+   1-r^2=1e-03 ratio=0.073267  T=61.157 S=4.4808  ratio*log10(1/s)=0.2198
+   1-r^2=1e-04 ratio=0.059004  T=76.118 S=4.4912  ratio*log10(1/s)=0.2360
+   1-r^2=1e-06 ratio=0.041948  T=106.06 S=4.4488  ratio*log10(1/s)=0.2517
+   1-r^2=1e-08 ratio=0.032705  T=136 S=4.4478  ratio*log10(1/s)=0.2616
+   1-r^2=1e-10 ratio=0.026769  T=165.94 S=4.4421  ratio*log10(1/s)=0.2677
+   1-r^2=1e-12 ratio=0.023171  T=195.88 S=4.5388  ratio*log10(1/s)=0.2781
+## p=2,beta=2 (=2p-2, q<2+beta for every eps), eps=0.1 : q-(2+beta)=-0.1273
+   1-r^2=1e-01 ratio=0.003564  T=4.4281 S=0.015782  ratio*log10(1/s)=0.0036
+   1-r^2=1e-02 ratio=0.001418  T=12.002 S=0.017015  ratio*log10(1/s)=0.0028
+   1-r^2=1e-03 ratio=0.000883  T=19.407 S=0.017136  ratio*log10(1/s)=0.0026
+   1-r^2=1e-04 ratio=0.000678  T=25.299 S=0.017149  ratio*log10(1/s)=0.0027
+   1-r^2=1e-06 ratio=0.000519  T=33.073 S=0.017173  ratio*log10(1/s)=0.0031
+   1-r^2=1e-08 ratio=0.000459  T=37.405 S=0.017187  ratio*log10(1/s)=0.0037
+   1-r^2=1e-10 ratio=0.000431  T=39.815 S=0.017179  ratio*log10(1/s)=0.0043
+   1-r^2=1e-12 ratio=0.000417  T=41.156 S=0.017176  ratio*log10(1/s)=0.0050
+univalence eps=0.05 r=0.9900: winding numbers about image points: min 1.0000 max 1.0000; f_r(0)=0
+univalence eps=0.30 r=0.9990: winding numbers about image points: min 1.0000 max 1.0000; f_r(0)=0
+univalence eps=1.00 r=0.9000: winding numbers about image points: min 1.0000 max 1.0000; f_r(0)=0
+univalence eps=2.50 r=0.9999: winding numbers about image points: min 1.0000 max 1.0000; f_r(0)=0

@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+N121, claims: in every dimension d >= 2 the centroid g, an incentre i and the circumcentre o of a convex body satisfy |<g-i,v>| < ((d-1)/d) w_K(v), |g-i| < ((d-1)/d) diam, |i-o| < R, |i-o| < sqrt((d-1)/(2d)) diam (all sharp); sharp constant c_d for the distance from g to a flat of contact points and for |g-o|/R when K has a half-turn symmetry; |g-o| < sqrt((d-1)/(d+1)) R for all K. Lead 6 (extremality of conv({+-p} u cap)) is false for d >= 3. Open: |g-o| <= c_d R for all K, d >= 3.
+Time: Tue Dec 22 12:48:48 AM PST 2026
+md5 of constructor_A.md: 3eb3306688de875d3974b2e83845a510

@@ -1,0 +1,11 @@
+d=10 q=4: first phase, largest relative radius 10^(-360); P_100=0.029809; all sigma_n>0: True
+types with H(1)>0: 393 of 401; density of I = 0.24959501; average degree of F = 6.6739
+candidates: 978 and 229 iterations, 590 s; largest component of v: 47.24
+floating point spectral radius: largest value 0.9764 at t=0.01391
+  50 boxes, 748 s
+  100 boxes, 763 s
+  150 boxes, 775 s
+  200 boxes, 792 s
+  250 boxes, 815 s
+  300 boxes, 839 s
+RESULT: VERIFIED; 306 boxes; largest quotient in (a): 0.994963

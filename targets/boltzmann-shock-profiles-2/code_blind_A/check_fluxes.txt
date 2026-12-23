@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+60 densities with j=P=1, m_2 <= 50; N = 30 ... 30000, M = 1.5N, 30N
+(3.3): max of N*(int|v|Lam_N F/24 - Y_N')/(m_{5/2}^2/rho + m_2^(5/2)) = 0.006   (must be bounded above)
+(3.6): max of |Err|/[(1+m_2) int (z^2+z^(3/2))/(N+z) F] = 0.908   (must be bounded)
+Maxwellians (quadrature error only): u=0.7: Y_1'=+2.4e-07 (loss scale 4.38e-01);  u=0.9: Y_1'=+6.7e-08 (loss scale 3.20e-01);  u=0.99: Y_1'=+2.5e-09 (loss scale 2.57e-01)

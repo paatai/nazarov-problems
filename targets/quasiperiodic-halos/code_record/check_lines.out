@@ -1,0 +1,34 @@
+Lemma 4: complete sets R_N; J, J_b counted; (a) and (b) tested on every bad line
+  theta=(sqrt2,sqrt3)  N= 400 F=cone  w=(56,-3) |w.theta|=1.9e-04 P=6: J=   44880 J_b=   3925 share 0.0875 (N|w|=2.2e+04); rho=0.842 lambda=0.995; violations of (a): 0, of (b): 0
+  theta=(sqrt2,sqrt3)  N= 400 F=star  w=(56,-3) |w.theta|=1.9e-04 P=6: J=   70911 J_b=  18462 share 0.2604 (N|w|=2.2e+04); rho=2.525 lambda=2.968; violations of (a): 0, of (b): 0
+  theta=(sqrt2,sqrt3)  N= 400 F=steps w=(56,-3) |w.theta|=1.9e-04 P=6: J=   50066 J_b=   1720 share 0.0344 (N|w|=2.2e+04); rho=1.684 lambda=1.982; violations of (a): 0, of (b): 0
+  theta=(sqrt2,sqrt3)  N= 400 F=flat  w=(56,-3) |w.theta|=1.9e-04 P=6: J=   41800 J_b=   3923 share 0.0939 (N|w|=2.2e+04); rho=3.366 lambda=3.939; violations of (a): 0, of (b): 0
+  theta=(sqrt2,sqrt3)  N=1600 F=cone  w=(103,-158) |w.theta|=3.1e-05 P=6: J=  603285 J_b=  36314 share 0.0602 (N|w|=3.0e+05); rho=0.707 lambda=0.828; violations of (a): 0, of (b): 0
+  theta=(sqrt2,sqrt3)  N=1600 F=star  w=(103,-158) |w.theta|=3.1e-05 P=6: J=  953748 J_b= 178277 share 0.1869 (N|w|=3.0e+05); rho=2.122 lambda=2.480; violations of (a): 0, of (b): 0
+  theta=(sqrt2,sqrt3)  N=1600 F=steps w=(103,-158) |w.theta|=3.1e-05 P=6: J=  871251 J_b= 162775 share 0.1868 (N|w|=3.0e+05); rho=1.415 lambda=1.654; violations of (a): 0, of (b): 0
+  theta=(sqrt2,sqrt3)  N=1600 F=flat  w=(103,-158) |w.theta|=3.1e-05 P=6: J=  561995 J_b=  36417 share 0.0648 (N|w|=3.0e+05); rho=2.829 lambda=3.303; violations of (a): 0, of (b): 0
+  theta=(golden,0)     N= 400 F=cone  w=(55,-49) |w.theta|=8.1e-03 P=6: J=   61234 J_b=  10906 share 0.1781 (N|w|=2.9e+04); rho=1.154 lambda=1.735; violations of (a): 0, of (b): 0
+  theta=(golden,0)     N= 400 F=star  w=(55,-49) |w.theta|=8.1e-03 P=6: J=   91797 J_b=  39689 share 0.4324 (N|w|=2.9e+04); rho=3.364 lambda=4.658; violations of (a): 0, of (b): 0
+  theta=(golden,0)     N= 400 F=steps w=(55,-49) |w.theta|=8.1e-03 P=6: J=   87587 J_b=  27690 share 0.3161 (N|w|=2.9e+04); rho=2.259 lambda=3.191; violations of (a): 0, of (b): 0
+  theta=(golden,0)     N= 400 F=flat  w=(55,-49) |w.theta|=8.1e-03 P=6: J=   56152 J_b=  10137 share 0.1805 (N|w|=2.9e+04); rho=4.468 lambda=5.602; violations of (a): 0, of (b): 0
+  theta=(golden,0)     N=1600 F=cone  w=(144,-139) |w.theta|=3.1e-03 P=6: J=  655233 J_b=  51191 share 0.0781 (N|w|=3.2e+05); rho=0.769 lambda=1.118; violations of (a): 0, of (b): 0
+  theta=(golden,0)     N=1600 F=star  w=(144,-139) |w.theta|=3.1e-03 P=6: J=  997354 J_b= 218931 share 0.2195 (N|w|=3.2e+05); rho=2.270 lambda=3.063; violations of (a): 0, of (b): 0
+  theta=(golden,0)     N=1600 F=steps w=(144,-139) |w.theta|=3.1e-03 P=6: J=  955280 J_b= 206304 share 0.2160 (N|w|=3.2e+05); rho=1.520 lambda=2.087; violations of (a): 0, of (b): 0
+  theta=(golden,0)     N=1600 F=flat  w=(144,-139) |w.theta|=3.1e-03 P=6: J=  606146 J_b=  50570 share 0.0834 (N|w|=3.2e+05); rho=3.021 lambda=3.745; violations of (a): 0, of (b): 0
+  theta=(sqrt2,1/2)    N= 400 F=cone  w=(35,-61) |w.theta|=2.5e-03 P=6: J=   56875 J_b=   8622 share 0.1516 (N|w|=2.8e+04); rho=1.070 lambda=1.375; violations of (a): 0, of (b): 0
+  theta=(sqrt2,1/2)    N= 400 F=star  w=(35,-61) |w.theta|=2.5e-03 P=6: J=   89595 J_b=  34939 share 0.3900 (N|w|=2.8e+04); rho=3.180 lambda=3.949; violations of (a): 0, of (b): 0
+  theta=(sqrt2,1/2)    N= 400 F=steps w=(35,-61) |w.theta|=2.5e-03 P=6: J=   79944 J_b=  21330 share 0.2668 (N|w|=2.8e+04); rho=2.125 lambda=2.660; violations of (a): 0, of (b): 0
+  theta=(sqrt2,1/2)    N= 400 F=flat  w=(35,-61) |w.theta|=2.5e-03 P=6: J=   52865 J_b=   8452 share 0.1599 (N|w|=2.8e+04); rho=4.235 lambda=5.067; violations of (a): 0, of (b): 0
+  theta=(sqrt2,1/2)    N=1600 F=cone  w=(169,34) |w.theta|=2.1e-03 P=6: J=  561767 J_b=  31971 share 0.0569 (N|w|=2.8e+05); rho=0.659 lambda=0.941; violations of (a): 0, of (b): 0
+  theta=(sqrt2,1/2)    N=1600 F=star  w=(169,34) |w.theta|=2.1e-03 P=6: J=  869591 J_b= 140076 share 0.1611 (N|w|=2.8e+05); rho=1.952 lambda=2.601; violations of (a): 0, of (b): 0
+  theta=(sqrt2,1/2)    N=1600 F=steps w=(169,34) |w.theta|=2.1e-03 P=6: J=  696529 J_b=  62498 share 0.0897 (N|w|=2.8e+05); rho=1.305 lambda=1.769; violations of (a): 0, of (b): 0
+  theta=(sqrt2,1/2)    N=1600 F=flat  w=(169,34) |w.theta|=2.1e-03 P=6: J=  520245 J_b=  31570 share 0.0607 (N|w|=2.8e+05); rho=2.598 lambda=3.204; violations of (a): 0, of (b): 0
+Lemma 1 on random finite sets: ||R|| against 122^-2 log((P+2)/2) log((J+2)/(J_b+2)), and against the same without 122^-2
+  smallest ratio ||R||/(log log) = 1.257 (Lemma 1 needs only 122^-2 = 6.7e-05)
+Lemma 3: primitive w with Q/2<=|w|<=Q and |w.theta| <= N^(-2 kappa) for the exponents of the proof, s=1: kappa=1/20
+  theta=(sqrt2,sqrt3)  N=  1000: |B_0|=20164, share with |w.theta|<=eta: 1.0000 (2 eta = 1.0024), primitive among them: 0.6039 (6/pi^2 = 0.6079)
+  theta=(sqrt2,sqrt3)  N= 10000: |B_0|=1592644, share with |w.theta|<=eta: 0.7962 (2 eta = 0.7962), primitive among them: 0.6077 (6/pi^2 = 0.6079)
+  theta=(golden,0)     N=  1000: |B_0|=20164, share with |w.theta|<=eta: 1.0000 (2 eta = 1.0024), primitive among them: 0.6039 (6/pi^2 = 0.6079)
+  theta=(golden,0)     N= 10000: |B_0|=1592644, share with |w.theta|<=eta: 0.7964 (2 eta = 0.7962), primitive among them: 0.6081 (6/pi^2 = 0.6079)
+  theta=(sqrt2,1/2)    N=  1000: |B_0|=20164, share with |w.theta|<=eta: 1.0000 (2 eta = 1.0024), primitive among them: 0.6039 (6/pi^2 = 0.6079)
+  theta=(sqrt2,1/2)    N= 10000: |B_0|=1592644, share with |w.theta|<=eta: 0.7968 (2 eta = 0.7962), primitive among them: 0.6076 (6/pi^2 = 0.6079)

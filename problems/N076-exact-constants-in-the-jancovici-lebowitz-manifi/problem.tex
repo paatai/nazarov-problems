@@ -1,11 +1,4 @@
-% Template for one problem of the Nazarov problem collection.
-% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
-% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
-%   verified (passed hostile audit and blind reconstruction)
-%   claimed, audit pending
-%   conditional on X
-%   gap found
-%   No progress yet.
+% Curated by Paata Ivanisvili
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
@@ -15,6 +8,7 @@
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
+\newtheorem*{theorem*}{Theorem}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -36,7 +30,13 @@
 DOI 10.1142/9789814324359\_0106~\cite{NS10}, Section~1.4.3 ``Comments and questions'', last paragraph (p.~8 of the arXiv v1
 PDF).\\
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result (range $\frac12<\alpha<1$); paper final (passed two independent paper audits) --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- solved: the limit
+$L(\alpha,\delta)=\lim_{r\to\infty}r^{-\phi(\alpha)}\log\P\{|n(r)-r^2|>\delta r^\alpha\}$ exists for every $\alpha\in[\frac12,2]$ and every $\delta>0$. It is $-\delta^2/(2c_1)$ with
+$c_1=\zeta(3/2)/(4\sqrt\pi)$ for $\frac12<\alpha<1$, it is $-\frac23\delta^3$ for $1<\alpha<2$, and at the critical scale $\alpha=1$ it is $-J(\delta)$, where $J$ is the rate function of a large
+deviation principle for $n(r)-r^2$ (December 2026): $J$ is given by a limit, the Legendre transform of a limiting pressure, and by a variational formula; no closed formula for $J$ is known, but
+$J(\delta)\sim\delta^2/(2c_1)$ as $\delta\to0$ and $J(\delta)=\frac23\delta^3+O(\delta\log\delta)$ as $\delta\to\infty$. Known before were the endpoints, $\alpha=\frac12$ by the central limit theorem and
+$\alpha=2$, where the limit is $-Z_{1+\delta}$ with the constants $Z_p$ of Ghosh and Nishry~\cite{GN19}, and the constant $\frac23$ for $\frac43<\alpha<2$ (Ghosh and Nishry, for point probabilities). See
+Section~\ref{sec:our}.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -62,71 +62,290 @@ and to find its value.
 \subsection*{Precise restatement}
 Let $F(z)=\sum_{n\ge0}\zeta_nz^n/\sqrt{n!}$ be the Gaussian entire function ($\zeta_n$ i.i.d.\ standard complex Gaussian) and
 $n(r)$ the number of its zeros in the disc $\{|z|<r\}$, so $\E n(r)=r^2$ and $\operatorname{Var}n(r)\sim c_1r$ with
-$c_1=\zeta(3/2)/(4\sqrt\pi)$ (Forrester--Honner~\cite{FH99}). Let $\phi(\alpha)=2\alpha-1$ for $\frac12\le\alpha\le1$,
+$c_1=\zeta(3/2)/(4\sqrt\pi)$ (Prosen~\cite{Pr96}, Forrester--Honner~\cite{FH99}). Let $\phi(\alpha)=2\alpha-1$ for $\frac12\le\alpha\le1$,
 $\phi(\alpha)=3\alpha-2$ for $1\le\alpha\le2$ (and $\phi(\alpha)=2\alpha$ for $\alpha\ge2$).
 
 \begin{problem*}
 For every $\alpha\in(\frac12,2]$ and $\delta>0$, prove that the limit
 $L(\alpha,\delta)=\lim_{r\to\infty}r^{-\phi(\alpha)}\log\P\{|n(r)-r^2|>\delta r^\alpha\}$ exists, and compute it.
 \end{problem*}
+\noindent The value $\alpha=1$ belongs to the question: here $\phi(1)=1$, and the source lists this case separately (``The point $\alpha=1$ corresponds to the classical large
+deviations principle'', \cite[Section~1.4.3]{NS10}). At the endpoint $\alpha=\frac12$, where $\phi(\frac12)=0$, the limit is given by the central limit theorem
+(Section~\ref{sec:prev}).
 
 \section{Previous results}\label{sec:prev}
+Theorem and section numbers for \cite{GN18,GN19,Kr06,NSV08} are those of the arXiv versions.
 \begin{itemize}
-\item \emph{Exponents} \cite[Theorem~1.3]{NS10}: the JLM law above. Moderate range $\frac12<\alpha<1$: Nazarov--Sodin--Volberg
-  \cite{NSV08}; range $1<\alpha<2$: lower bound by Krishnapur~\cite{Kr06}, upper bound in~\cite{NSV08}; $\alpha=2$:
-  Sodin--Tsirelson~\cite{ST05}. The law was derived (non-rigorously, except for the Ginibre process) for the one-component plasma
-  by Jancovici, Lebowitz and Manificat~\cite{JLM93}. For $\alpha>2$ the constant is known: $\log\P\{n(r)>r^\alpha\}
-  =-(\frac12\alpha-1+o(1))r^{2\alpha}\log r$ \cite{Kr06}.
-\item \emph{$\alpha=2$: solved for point probabilities.} Hole probability: $\log\P\{n(r)=0\}=-\frac{e^2}{4}r^4+O(r^{18/5})$
-  (Nishry~\cite{Ni10}).\footnote{The ICM survey \cite[Section~1.4.3]{NS10} prints the constant as $3e^2/4$; this is a misprint,
-  the correct value is $e^2/4$.} Ghosh--Nishry \cite[Theorem~6]{GN19}: for fixed $p\in[0,\infty)\setminus\{1\}$,
+\item \emph{Exponents} \cite[Theorem~1.3]{NS10}: the JLM law above. The moderate range $\frac12<\alpha<1$ is due to Nazarov, Sodin and Volberg~\cite{NSV08}, the case
+  $\alpha=2$ to Sodin and Tsirelson~\cite{ST05}. For $1<\alpha<2$ the proofs give the order $r^{3\alpha-2}$ of $-\log\P$, without $\epsilon$ in the exponent:
+  $\P\{n(r)\ge r^2+\gamma r^\alpha\}\ge\exp(-\gamma^3r^{3\alpha-2}(1+o(1)))$ for $\gamma>0$ (Krishnapur \cite[Theorem~4]{Kr06}), and
+  $\P\{|n(r)-r^2|>r^\alpha\}\le\exp(-cr^{3\alpha-2})$ with an unspecified $c>0$ \cite[Section~3]{NSV08}. The law was derived (non-rigorously, except for the Ginibre
+  process) for the one-component plasma by Jancovici, Lebowitz and Manificat~\cite{JLM93}. For $\alpha>2$ the constant is known, with another normalization:
+  $\log\P\{n(r)\ge r^2+\gamma r^\alpha\}=-(\frac\alpha2-1+o(1))\gamma^2r^{2\alpha}\log r$ \cite[Theorem~3]{Kr06}.
+\item \emph{$\alpha=\frac12$.} The number $n(r)$ is asymptotically normal \cite[Corollary~1.2]{NS10} and $\operatorname{Var}n(r)\sim c_1r$ \cite{Pr96,FH99}. So the limit exists and
+  equals $\log\P\{|\xi|>\delta/\sqrt{c_1}\}$, where $\xi$ is a standard Gaussian random variable.
+\item \emph{$\alpha=2$.} Hole probability: $\log\P\{n(r)=0\}=-\frac{e^2}{4}r^4+O(r^{18/5})$ (Nishry~\cite{Ni10}).\footnote{The ICM survey \cite[Section~1.4.3]{NS10} prints
+  the constant as $3e^2/4$, as in the first arXiv version of~\cite{Ni10}. The second version has the correct value $e^2/4$.} Ghosh and Nishry \cite[Theorem~6]{GN19}: for
+  fixed $p\in[0,\infty)\setminus\{1\}$,
   \[
   \P\{n(r)=\lfloor pr^2\rfloor\}=\exp\bigl(-Z_pr^4+O(r^2\log^2r)\bigr),\qquad Z_p=\Bigl|\int_p^{q(p)}x\log x\,dx\Bigr|,
   \]
   where for $p\in(0,1)\cup(1,e)$, $q\ne p$ solves $p(\log p-1)=q(\log q-1)$, and $q=e$ for $p=0$, $q=0$ for $p\ge e$. Explicitly
   \cite[Remark~4]{GN19}, $Z_p=\bigl|\frac14[q^2(2\log q-1)-p^2(2\log p-1)]\bigr|$ for $p\in(0,e)\setminus\{1\}$ and
-  $Z_p=\frac14p^2(2\log p-1)$ for $p\ge e$; $Z_0=\frac{e^2}4$. If the error term is locally uniform in $p$, this gives
-  $L(2,\delta)=-\min(Z_{1-\delta},Z_{1+\delta})$ for $0<\delta<1$ and $L(2,\delta)=-Z_{1+\delta}$ for $\delta\ge1$ (deduction
-  of the project's openness check; not stated in this form in the literature).
-\item \emph{$\frac43<\alpha<2$: point probabilities.} Ghosh--Nishry \cite[Theorem~5.2]{GN18}: for fixed $b\ne0$ and
-  $a\in(\frac43,2)$, $\P\{n(R)=R^2+bR^a\}=\exp\bigl(-\frac{2|b|^3}{3}R^{3a-2}(1+o(1))\bigr)$. This suggests
-  $L(\alpha,\delta)=-\frac23\delta^3$; the tail version needs uniformity in $b$.
-\item \emph{$1<\alpha\le\frac43$: lower bound only.} ``The lower bound in the above asymptotics can, in fact, be shown to hold for
-  $a\in(1,2)$, and it is plausible that the results hold in this range.'' \cite[Section~5]{GN18}.
-\item \emph{$\frac12<\alpha\le1$: exponents only} \cite{NSV08}. Even in the Jancovici--Lebowitz--Manificat prediction for
-  Coulomb systems the constant at $\alpha=1$ is missing: ``It seems that no such expression is known for $a=1$''
-  \cite[Remark~5.1]{GN18}. A Gaussian moderate deviation principle would give $L(\alpha,\delta)=-\delta^2/(2c_1)$ for
-  $\frac12<\alpha<1$ (heuristic value recorded in the project's openness check; not proved).
-\item \emph{What remains:} existence and value of $L(\alpha,\delta)$ for $\frac12<\alpha\le\frac43$ (with only the lower bound
-  $-\frac23\delta^3$ on $(1,\frac43]$), and the tail versions (uniformity in $b$, resp.\ $p$) for $\frac43<\alpha\le2$.
-\item \emph{Most recent confirmation of openness:} the Ghosh--Nishry survey (2018) quoted above. Later JLM-type results concern
-  other models, e.g.\ the hierarchical Coulomb gas (Nishry--Yakir~\cite{NY25}); no later GEF result was found (OpenAlex, arXiv
-  and web searches, 2026-12-06).
+  $Z_p=\frac14p^2(2\log p-1)$ for $p\ge e$; $Z_0=\frac{e^2}4$. The upper bound is proved there for the events $\{n(r)\le pr^2\}$, $p<1$, and $\{n(r)\ge pr^2\}$, $p>1$
+  (\cite[Section~4.4]{GN19}; for $p>1$ the details are left to the reader). So $\log\P\{n(r)\le pr^2\}=-(Z_p+o(1))r^4$ for $p<1$, the same holds for $\{n(r)\ge pr^2\}$ and
+  $p>1$, and the limit $L(2,\delta)$ follows by continuity of $Z_p$. It is $-Z_{1+\delta}$ for every $\delta>0$, see Section~\ref{sec:our}. This answer to the question is not
+  stated in~\cite{GN19}.
+\item \emph{$\frac43<\alpha<2$.} For fixed $b\ne0$, $\P\{n(r)=\lfloor r^2+br^\alpha\rfloor\}=\exp\bigl(-\frac{2|b|^3}{3}r^{3\alpha-2}(1+o(1))\bigr)$
+  (Ghosh and Nishry \cite[Theorem~5.2]{GN18}, \cite[(8.1)]{GN19}; stated without a written proof). The tail version is not stated.
+\item \emph{$1<\alpha\le\frac43$.} Only the order $r^{3\alpha-2}$. ``The lower bound in the above asymptotics can, in fact, be shown to hold for
+  $a\in(1,2)$, and it is plausible that the results hold in this range.'' \cite[Section~5]{GN18}; similarly \cite[Section~8.2]{GN19}.
+\item \emph{$\alpha=1$.} For the zeros of $F$ only the exponent was known \cite{NSV08}, and no value of the limit has been conjectured in the literature. For the Ginibre process there is a large
+  deviation principle whose rate function is the Legendre transform of an explicit integral: \cite[(2.9a)--(2.9b)]{JLM93}, proved by Fenzl and Lambert \cite[Propositions~1.2 and~2.4]{FL22}.
+\item \emph{Increments of the argument.} $2\pi n(r)$ is the increment of $\arg F$ along the circle $|z|=r$. For the increments along large curves the variance is proportional to a ``signed length'' of
+  the curve, and they are asymptotically normal (Buckley and Sodin \cite[Theorem~1]{BS17}); for the same quantity as electric flux through rectifiable curves see Sodin, Wennman and Yakir \cite{SWY23}. On a straight line
+  $F(x)e^{-x^2/2}$ is a stationary Gaussian process; the variance of its winding number is known \cite{LEH09,BF18,ADL23}. No large deviation principle was known.
+\item \emph{Smooth linear statistics.} Tsirelson \cite{Tsi08,Tsi19} proved Gaussian moderate deviations for the sums $\sum h(a/r)$ over the zeros $a$ of $F$, $h$ smooth, up to a logarithmic gap below the scale of large deviations.
+\item \emph{What remained before our work:} the existence and the value of $L(\alpha,\delta)$ for $\frac12<\alpha\le\frac43$, and the tail version for
+  $\frac43<\alpha<2$.
+\item \emph{Most recent confirmation of openness:} the two papers of Ghosh and Nishry quoted above (2018, 2019). Later results of this type concern other models, e.g.\ the
+  hierarchical Coulomb gas (Nishry and Yakir~\cite{NY25}). No later result on the zeros of $F$ was found (searches of 2026-12-06, repeated on 2026-12-21 and 2026-12-22).
 \end{itemize}
 
-\section{Our progress}
-verified (passed hostile audit and blind reconstruction) --- partial result (range $\frac12<\alpha<1$).
+\section{Our progress}\label{sec:our}
+verified (passed hostile audit and blind reconstruction) --- solved. The answer, by $\alpha$ (the exponent $\phi(\alpha)$ of the source is defined for $\alpha\ge\frac12$, so this is the whole range of the question):
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lll@{}}
+\hline
+$\alpha$ & $L(\alpha,\delta)$ & source\\ \hline
+$\frac12$ & $\log\P\{|\xi|>\delta/\sqrt{c_1}\}$, $\xi$ standard normal & known: central limit theorem \cite{NS10,FH99}\\
+$(\frac12,1)$ & $-\delta^2/(2c_1)$ & new, see below\\
+$1$ & $-J(\delta)$, see the next subsection & new, see below; no closed formula for $J$\\
+$(1,\frac43]$ & $-\frac23\delta^3$ & new, see below\\
+$(\frac43,2)$ & $-\frac23\delta^3$ & constant known from \cite{GN19,GN18}; proof below\\
+$2$ & $-Z_{1+\delta}$ & known: contained in \cite{GN19}; second proof below\\ \hline
+\end{tabular}
+\end{center}
 
+\subsection*{The critical scale $\alpha=1$}
+For real $x$ let $X(x)=F(x)e^{-x^2/2}$. This is a stationary complex Gaussian process with $\E X(x)\overline{X(y)}=e^{-(x-y)^2/2}$, and almost surely it has no zeros. Let $\nu_T$ be $\frac1{2\pi}$ times
+the increment of $\arg X$ along $[0,T]$, that is, the number of turns of $X$ around~$0$.
+\begin{theorem*}[large deviation principle]
+\textup{(a)} For every $\theta\in\R$ the limit $p(\theta)=\lim_{T\to\infty}T^{-1}\log\E e^{\theta\nu_T}$ exists and is finite; $p$ is convex and even. The function
+$I(x)=\sup_\theta(\theta x-p(\theta))$ is finite, convex, even and continuous on $\R$, $I(0)=0$, and $I$ is strictly increasing on $[0,\infty)$.
+
+\textup{(b)} As $r\to\infty$, $(n(r)-r^2)/r$ satisfies the large deviation principle with speed $r$ and rate function $J(x)=2\pi I(x/2\pi)$. In particular, for every $\delta>0$
+\[
+\lim_{r\to\infty}\frac{\log\P\{n(r)-r^2>\delta r\}}r=\lim_{r\to\infty}\frac{\log\P\{n(r)-r^2<-\delta r\}}r=L(1,\delta)=-J(\delta).
+\]
+
+\textup{(c)} $J(\delta)\sim\delta^2/(2c_1)$ as $\delta\to0$, and $J(\delta)=\frac23\delta^3+O(\delta\log\delta)$ as $\delta\to\infty$.
+\end{theorem*}
+\noindent So the answer at $\alpha=1$ is a classical large deviation principle, in agreement with the remark in the source. Its rate function is the Legendre transform of a limit. \emph{No closed formula for $p$ or $J$ is known.} The next theorem
+says how explicit the answer is. Realize $F$ by a white noise $W$ on $\C$ as in step~(2) of the proof below. The parts $\xi_j$ of $W$ in the strips $\{j<\operatorname{Re}w<j+1\}$, $j\in\Z$, are independent, and the translation by~$1$, together with
+a phase factor, maps each part to the next one; so $(\xi_j)_{j\in\Z}$ is a sequence of independent, identically distributed random elements. Let $P$ be its law. For a shift-invariant law $Q$ of such sequences let
+$h(Q)=\lim_{T\to\infty}T^{-1}H(Q_T|P_T)$ be the specific relative entropy, where $Q_T$ is the law of $(\xi_0,\dots,\xi_{T-1})$. If $h(Q)<\infty$, let $e(Q)$ be the mean number of turns per unit length under $Q$, that is, the limit of $T^{-1}$ times
+the mean number of turns on $[0,T]$ of the process built from $\xi_0,\dots,\xi_{T-1}$ alone; this limit exists.
+\begin{theorem*}[variational formula, approximation, explicit bound]
+\textup{(d)} $p(\theta)=\max\{\theta e(Q)-h(Q):h(Q)<\infty\}$ and $I(x)=\min\{h(Q):e(Q)=x\}$ for all $\theta,x\in\R$; both extrema are attained.
+
+\textup{(e)} $\bigl|p(\theta)-T^{-1}\log\E e^{\theta\nu_T}\bigr|\le C(1+|\theta|)^{9/2}\,T^{-1/8}$ for all $\theta\in\R$ and all integers $T\ge1$. The constant $C$ can be computed from the proof; so $p$ and $J$ are computable functions.
+
+\textup{(f)} For every $\delta>0$
+\[
+J(\delta)\le J_G(\delta):=\min\Bigl\{\int_\R(s-1-\log s)\,dk:\ s>0,\ \int_\R(k-\delta)\,s(k)\,e^{-k^2/2}\,dk=0\Bigr\},
+\]
+where $J_G(\delta)=\frac23\delta^3+O(\delta\log\delta)$ as $\delta\to\infty$ and $J_G(\delta)\sim2\sqrt\pi\,\delta^2=\zeta(\frac32)\,\delta^2/(2c_1)$ as $\delta\to0$.
+\end{theorem*}
+\noindent\emph{Proof of \textup{(a)--(c)}, main steps.} For an arc or a segment $\gamma$ with unit normal $\mathbf n$ and an entire function $f$ without zeros on $\gamma$ put
+$\Phi_f(\gamma)=\frac1{2\pi}\int_\gamma\partial_{\mathbf n}(\log|f|-\frac12|z|^2)\,ds$. By Green's formula $n(r)-r^2=\Phi_F(\{|z|=r\})$. By the Cauchy--Riemann equations $\nu_T=\pm\Phi_F([0,T])$, and
+$\Phi_f(\gamma)-\Phi_g(\gamma)$ is, up to the sign, $\frac1{2\pi}$ times the increment of $\arg(f/g)$ along $\gamma$. The law of $\Phi_F(\gamma)$ is invariant under the isometries of the plane, and $\E\Phi_F(\gamma)=0$. By $C,c$ we denote positive absolute constants.
+
+(1) \emph{Exponential moments.} Divide $\gamma$ into consecutive arcs $\beta_j$ of lengths between $\frac12$ and $1$, with midpoints $a_j$. Let $M_j$ and $m_j$ be the maxima of $|F(a_j+z)e^{-\bar a_jz-|a_j|^2/2}|$ over $|z|\le6$ and over $|z|\le1$, and
+$Y_j=\log(M_j/m_j)$. Jensen's formula and Harnack's inequality give $|\Phi_F(\beta_j)|\le C(1+Y_j)$. The functions $F(a+z)e^{-\bar az-|a|^2/2}$ are again Gaussian entire functions; for two points $a$ at distance $d$ their Taylor coefficients of index at most
+$cd^2$ have correlations at most $e^{-d^2/8}$, so the coefficients at distant points are almost independent. As $m_j$ is bounded from below by every coefficient, up to a factor that depends on its index, one obtains
+\begin{equation*}
+\E\exp\Bigl(s\sum_{j\le n}Y_j\Bigr)\le\exp\bigl(C(1+s)^4n\bigr)\qquad(s\ge0,\ n\ge1).\tag{A}
+\end{equation*}
+
+(2) \emph{One cut.} Let $W$ be a complex white noise on $\C$; then $F(z)=\pi^{-1/2}\int_\C e^{z\bar w-|w|^2/2}\,dW(w)$ is a Gaussian entire function. Let a line divide $\C$ into two half-planes $H'$, $H''$, and let $\widetilde W$ be an independent copy of $W$.
+Let $W'$ be $W$ on $H'$ and $\widetilde W$ on $H''$, and let $W''$ be $\widetilde W$ on $H'$ and $W$ on $H''$. The corresponding functions $F'$ and $F''$ are \emph{independent} Gaussian entire functions, and
+$\E|F-F'|^2e^{-|z|^2}\le2e^{-d^2}$ at the points $z\in H'$ at distance $d$ from the line; the same holds for $F-F''$ in $H''$. This splitting of $F$ is due to Tsirelson \cite{Tsi08,Tsi19}. Let the line cut $\gamma$ at a right angle into
+$\gamma'\subset H'$ and $\gamma''\subset H''$, and let $\Delta=\Phi_F(\gamma)-\Phi_{F'}(\gamma')-\Phi_{F''}(\gamma'')$. Then
+\begin{equation*}
+\E\Delta=0,\qquad\log\E e^{s\Delta}\le Cs^2(1+|s|)^8\quad(s\in\R),\tag{B}
+\end{equation*}
+where $C$ does not depend on the lengths of $\gamma'$ and $\gamma''$. Indeed, number the arcs $\beta_j$ of $\gamma'$ from the cut, and let $\varepsilon_j=e^{-cj^2}$. Call $\beta_j$ bad if $|F'|e^{-|z|^2/2}<2\varepsilon_j$ or $|F-F'|e^{-|z|^2/2}>\varepsilon_j^2$ at some
+point of it; for small $c$ this has probability at most $Ce^{-cj^2/2}$. A good arc contributes at most $\varepsilon_j$ to $|\Delta|$, because $F/F'=1+(F-F')/F'$. If $i$ is the largest index of a bad arc, then all bad arcs together contribute at most
+$C\sum_{j\le i}(1+Y_j+Y_j')$, where $Y_j'$ belongs to $F'$. So by (A) and the Cauchy--Schwarz inequality $\E e^{s|\Delta|}\le e^{Cs}\bigl(1+C\sum_{i\ge1}e^{-ci^2/4+C(1+s)^4i}\bigr)\le e^{C(1+s)^8}$ for $s\ge0$. With $\E\Delta=0$ this gives (B).
+
+(3) \emph{Blocks.} Let $\gamma$ be a segment or a circle of length $NL$, $L\ge1$. Cut it into two parts, each part again into two parts, and so on, each time with a new independent noise. At the end there are independent Gaussian entire functions $F_1,\dots,F_N$ such
+that, with the arcs $\gamma_i$ of length $L$,
+\begin{equation*}
+\Phi_F(\gamma)=\sum_{i=1}^N\Phi_{F_i}(\gamma_i)+\mathcal D,\qquad\log\E e^{s\mathcal D}\le CN\,s^2(1+|s|)^8\quad(s\in\R).\tag{C}
+\end{equation*}
+For the errors $\Delta$ of the cuts of one level are independent, there are at most $2^{1-h}N$ cuts of parts that consist of more than $2^{h-1}$ and at most $2^h$ arcs $\gamma_i$, and H\"older's inequality between the levels $h=1,2,\dots$ with the
+exponents $q_h=\pi^2h^2/6$, $\sum1/q_h=1$, leads to a convergent series.
+
+(4) \emph{Conclusion.} For a segment the summands in (C) are independent copies of $\pm\nu_L$. By H\"older's inequality with a first exponent $q>1$ near $1$, (C) bounds $T^{-1}\log\E e^{\theta\nu_T}$ from above by $\frac1q$ and from below by $q$ times the same quantity for the fixed length $L$, taken at the points
+$q\theta$ and $\theta/q$, with errors of order $1/L$; letting $T\to\infty$, then $L\to\infty$, then $q\to1$ one gets the limit $p(\theta)$. For the circle $|z|=r$ and fixed $L$ the arcs become straight as $r\to\infty$, and $\Phi_{F_i}(\gamma_i)$ converges in law, with all exponential moments, to $\pm\nu_L$. So
+$r^{-1}\log\E e^{\theta(n(r)-r^2)}\to2\pi p(\theta)$. The reflection $z\mapsto\bar z$ shows that $p$ is even. The upper bound in the large deviation principle follows from Chebyshev's inequality. For the lower bound one uses Cram\'er's theorem for the
+sum in (C) with fixed $L$: by (C), $\P\{|\mathcal D|>\varepsilon NL\}\le2\exp(-s\varepsilon NL+CNs^2(1+s)^8)$ is negligible if first $s$ and then $L$ is large. Differentiability of $p$ is not needed. $I$ is finite by the lower bound in (5), and
+$p(\theta)=O(\theta^2)$ near $0$, a consequence of (C), gives $I(x)>0$ for $x\ne0$.
+
+(5) \emph{Asymptotics.} \emph{Small $\delta$.} By (C) $\nu_T$ has the variance $(\sigma^2+o(1))T$, $p(\theta)=(\frac12\sigma^2+o(1))\theta^2$ as $\theta\to0$, and $\operatorname{Var}n(r)=(2\pi\sigma^2+o(1))r$; so $\sigma^2=c_1/2\pi$. (This is also the known formula for the variance of
+the winding number, \cite{LEH09,BF18}.) \emph{Large $\delta$, upper bound for the probability.} Argue as in (i)--(iii) of the proof for $1<\alpha<2$ below, with the level $2\log\delta$ in place of $3\log r$ in~(2). The exceptional event then has probability at most
+$\exp(-(\delta^4-2+o(1))r)$, and one can take $s=\frac14\delta^2-3\log\delta$ and $W=\{k:r^2\psi(k/r^2)\le2s\}$ in~(3), about $4\sqrt s\,r$ points. As $M\lambda_k\ge ce^{-2s}$ on $W$, no factor $\log r$ is lost, and
+$\P\{A_r\le-s\}\le\exp(-(\frac{16}3s^{3/2}-C\sqrt s\log s)r)=\exp(-(\frac23\delta^3-O(\delta\log\delta))r)$. \emph{Lower bound for the probability.} Let $a=\delta+C/\delta$, $m=\lceil r^2+ar\rceil$, and let the coefficients $\zeta_k$ with $k<m$ have the variance
+$\min\{1,a^{-4}\lambda_m/\lambda_k\}$ instead of~$1$. Under this law $n(r)\ge r^2+\delta r$ with probability tending to~$1$, by Jensen's formula and a bound for the variance of the circular means of $\log|F|$, and its relative entropy with respect to the original law is at most
+$(\frac23\delta^3+O(\delta\log\delta))r$. The entropy inequality gives the bound. \qed
+
+\smallskip\noindent\emph{Proof of \textup{(d)--(f)}, idea.} By (B) the number of turns is additive under one cut up to an error whose exponential moments do not depend on the lengths. By the entropy inequality its mean is therefore additive up to $O(T^{7/8})$ on intervals of length $T$ under every law with relative
+entropy $O(T)$. This applies to the laws with density proportional to $e^{\theta\nu_T}$ and gives (e). It also shows that $e(Q)$ exists and that $e$ is continuous on $\{h\le c\}$, which is a compact set. In (d), $p(\theta)\ge\theta e(Q)-h(Q)$ is the entropy inequality; for the converse one takes
+independent blocks of length $T$ with density proportional to $e^{\theta\nu_T}$ and averages over the shifts. The formula for $I$ follows by convex duality. (f) is the lower bound in (5) with general variances $s((k-r^2)/r)$ of the coefficients $\zeta_k$; the minimum is attained for
+$s(k)=(1-\lambda(k-\delta)e^{-k^2/2})^{-1}$ with a suitable $\lambda>0$.
+
+\smallskip\noindent\emph{Regularity of $p$} (paper, Theorem~1.8; it was found at the second paper audit and checked by one more reader). \emph{\textup{(g)} The function $p$ is continuously differentiable on $\R$. So $I$ and $J$ are strictly
+convex, and $e(Q)=p'(\theta)$ for every maximizer $Q$ in \textup{(d)}. For every $\Theta\ge1$ there is a constant $K(\Theta)$ such that $|p(\theta)-T^{-1}\log\E e^{\theta\nu_T}|\le K(\Theta)/T$ for $|\theta|\le\Theta$ and all integers $T\ge1$.}
+Idea: let $\Phi(T)$ be the number of turns on $[0,T]$ of the process built from the noise in $\{0<\operatorname{Re}w<T\}$. The error of one cut depends mainly on the noise near the cut: up to $Ce^{-cD^2}$, and outside an event of probability $Ce^{-cD^2}$, it is
+determined by the noise at distance at most $D$. By induction on the length it follows that its exponential moments are bounded also under the laws with density proportional to $e^{\theta\Phi(T)}$. So $\log\E e^{\theta\Phi(T)}$ is additive in $T$ up to a bounded error; this
+gives the rate. If $p$ had one-sided derivatives $x_1<x_2$ at some $\theta$, then all weak limits of the laws of $\Phi(T)/T$ would have atoms at $x_1$ and $x_2$, and, by the comparison for one cut at $\lambda T$, an atom at $\lambda x_1+(1-\lambda)x_2$ for every $\lambda\in(0,1)$,
+with a lower bound for the mass that does not depend on $\lambda$. This is impossible. The principle is classical: there is no phase transition in one dimension if the interaction across a cut is bounded (Ruelle; Bricmont, Lebowitz and Pfister \cite{BLP79}). Here only its exponential moments are bounded.
+
+\smallskip\noindent\emph{Remark} (simulation, not used in any proof). $J(\delta)$ is larger than $\delta^2/(2c_1)$ by about $5\,\%$ for $\delta=1$ and by about $15\,\%$ for $\delta=1.7$.
+
+\subsection*{The range $1<\alpha<2$}
+Put $\psi(x)=x\log x-x+1$ for $x>0$ and $\psi(0)=1$. Then $\psi'=\log$, and $p$ and $q(p)$ are the endpoints of the interval $\{x\ge0:\psi(x)<\psi(p)\}$. Integration by parts gives
+\[
+Z_p=\int_0^\infty\bigl(\psi(p)-\psi(x)\bigr)_+\,dx\qquad(p\ge0,\ p\ne1).
+\]
+So $Z_p$ is a continuous and strictly increasing function of $\psi(p)$, and $Z_{1+\varepsilon}=\frac23|\varepsilon|^3(1+O(\varepsilon))$ as $\varepsilon\to0$.
+\begin{theorem*}
+Let $1<\alpha<2$ and $\delta>0$. Then
+\[
+\lim_{r\to\infty}\frac{\log\P\{n(r)-r^2>\delta r^\alpha\}}{r^{3\alpha-2}}=\lim_{r\to\infty}\frac{\log\P\{n(r)-r^2<-\delta r^\alpha\}}{r^{3\alpha-2}}=-\tfrac23\,\delta^3 ,
+\]
+so $L(\alpha,\delta)=-\frac23\delta^3$. More precisely, for $1<\alpha\le2$ and $\delta>0$ \textup{(}and $\delta<1$ for the lower sign if $\alpha=2$\textup{)},
+\[
+\log\P\{\pm(n(r)-r^2)>\delta r^\alpha\}=-r^4Z_{1\pm\delta r^{\alpha-2}}+O(r^\alpha\log r)\qquad(r\to\infty).
+\]
+\end{theorem*}
+\noindent\emph{Proof.} Let $R=r^2$, $\lambda_k=e^{-R}R^k/k!$, so $\sum_k\lambda_k=1$, and let $A_t$ be the mean of $\log|F|-\frac12t^2$ over the circle $|z|=t$. By Stirling's
+formula $-\log\lambda_k=R\psi(k/R)+\frac12\log(2\pi k)+O(1)$ for $k\ge1$, and $-\log\lambda_0=R$. For $S>0$ let $W_S$ be the set of all integers $k\ge0$ with $R\psi(k/R)\le S$;
+these are consecutive integers, since $\psi$ is convex. Let $m=R\pm\delta r^\alpha+O(1)$ be a real number, $m>0$, and $Q=R\psi(m/R)$. As $\psi(1+x)$ is comparable to $x^2$ for bounded
+$x$, $Q$ is of order $r^{2\alpha-2}$, and for each $C$ the set $W_{Q+C\log r}$ has $O(r^\alpha)$ elements; both the latter and $Q/\log r\to\infty$ use $\alpha>1$. Moreover
+\begin{equation*}
+\sum_{k\ge0}\bigl(Q-R\psi(k/R)\bigr)_+=R^2Z_{m/R}+O(Q),\tag{1}
+\end{equation*}
+because the sum is $R^2$ times a Riemann sum, with mesh $1/R$, of a function that increases up to $x=1$, decreases afterwards, and is bounded by $Q/R$.
+
+(i) \emph{Jensen's formula.} Let $E=\{n(r)\ge m\}$ if $m>R$, $E=\{n(r)\le m\}$ if $m<R$, and $\rho=\sqrt m$. On $E$ the disc $\{|z|<t\}$ contains at least $m$ zeros for
+$r\le t\le\rho$, respectively at most $m$ zeros for $\rho\le t\le r$. In both cases Jensen's formula for the radii $r$ and $\rho$ gives $A_r\le A_\rho-\frac12Q$. Moreover
+$\P\{A_\rho\ge3\log r\}\le e^{1-r^6/2}$: by Jensen's inequality and Parseval's identity $2A_\rho\le\log\sum_ka_k|\zeta_k|^2$ with $a_k=e^{-m}m^k/k!$, and
+$\E\exp(\frac12\sum_ka_k|\zeta_k|^2)=\prod_k(1-\frac12a_k)^{-1}\le e$, so Chebyshev's inequality at the level $r^6$ applies. Hence
+\begin{equation*}
+\P(E)\le e^{1-r^6/2}+\P\{A_r\le-s\},\qquad s=\tfrac12Q-3\log r.\tag{2}
+\end{equation*}
+
+(ii) \emph{A negative moment at $M$ equidistant points.} Let $s\ge1$, let $W$ be a set of $M$ consecutive integers $k\ge0$, $\tau=2-\frac1s$, and $G_j=e^{-R/2}F(re^{2\pi ij/M})$ for
+$0\le j<M$. Now $A_r$ is an average, over the rotations of the circle, of means over $M$ equidistant points. The exponential function is convex and the law of $F$ is invariant under
+rotations, so $\E e^{-\tau MA_r}\le\E\prod_j|G_j|^{-\tau}$. The covariance matrix $\Gamma$ of $(G_j)$ is circulant; its diagonal entries are $1$ and its eigenvalues are
+$M\sum_{k\equiv l\,(\mathrm{mod}\,M)}\lambda_k$, $0\le l<M$. As $W$ meets every residue class once, $\det\Gamma\ge\prod_{k\in W}M\lambda_k$. We expand
+$\prod_j(|G_j|^{-\tau}\mathbf 1_{\{|G_j|\le1\}}+1)$ over the sets $J$ of indices. The density of $(G_j)_{j\in J}$ is at most $(\pi^{|J|}\det\Gamma_J)^{-1}$, where $\Gamma_J$ is the
+submatrix of $\Gamma$ with these indices; $\det\Gamma\le\det\Gamma_J$ by the inequalities of Fischer and Hadamard; and $\int_{|w|\le1}|w|^{-\tau}\,dA(w)=2\pi s$. So
+$\E\prod_j|G_j|^{-\tau}\le(1+2s)^M/\det\Gamma$, and by Chebyshev's inequality
+\begin{equation*}
+\P\{A_r\le-s\}\le e^{-2Ms+M}(1+2s)^M\prod_{k\in W}(M\lambda_k)^{-1}.\tag{3}
+\end{equation*}
+
+(iii) \emph{Upper bound for the probabilities.} Take $s$ from \textup{(2)} and $W=W_{2s}$ in \textup{(3)}. Then $M=O(r^\alpha)$, and $M\ge r$ for large $r$, because $\psi(1+x)\le x^2$ for $x\ge0$. As
+$k=O(r^2)$ on $W$, we have $\frac12\log(2\pi k)\le\log M+C$ and $-\log(M\lambda_k)\le R\psi(k/R)+C$ there. Therefore
+\[
+\log\P\{A_r\le-s\}\le-\sum_{k\ge0}\bigl(2s-R\psi(k/R)\bigr)_++CM(1+\log s)=-R^2Z_{m/R}+O(r^\alpha\log r),
+\]
+by \textup{(1)} and $2s=Q-6\log r$. With $m=R\pm\delta r^\alpha$ and \textup{(2)} this proves the upper bounds; the first term in \textup{(2)} is negligible, since $R^2Z_{m/R}=O(r^4)$.
+
+(iv) \emph{Lower bound for the probabilities.} Let $m$ be the integer $\lfloor R+\delta r^\alpha\rfloor+1$, respectively $\lceil R-\delta r^\alpha\rceil-1$. Suppose that $|\zeta_m|\ge1$ and
+$|\zeta_k|\sqrt{\lambda_k}\le\sqrt{\lambda_m}/(4(k-m)^2)$ for all $k\ne m$. As $\frac14\cdot2\cdot\frac{\pi^2}6<1$, the $m$-th term of the series of $F$ dominates the sum of all the
+others on $|z|=r$, and $n(r)=m$ by Rouch\'e's theorem. The probability of this event is $e^{-1}\prod_{k\ne m}(1-e^{-t_k^2})$ with $t_k^2=\lambda_m/(16(k-m)^4\lambda_k)$. By Stirling's
+formula $\log(1/t_k^2)\le Q-R\psi(k/R)+C\log r$ for $k\le C'r^2$, and $t_k^2\ge e^{k/2}$ for $k>C'r^2$, if $C'$ is large. So the $k$ with $t_k^2\ge r$ contribute $O(1)$ to
+$-\log\P$. The other $k$ lie in $W_{Q+(C+1)\log r}$ and contribute at most $(Q-R\psi(k/R))_++C\log r+1$ each. By \textup{(1)}, $-\log\P\le R^2Z_{m/R}+O(r^\alpha\log r)$, and
+replacing $m/R$ by $1\pm\delta r^{\alpha-2}$ changes $R^2Z_{m/R}$ by $O(r^\alpha)$.
+
+(v) \emph{Conclusion.} For $\alpha<2$, $r^4Z_{1\pm\delta r^{\alpha-2}}=(\frac23\delta^3+o(1))\,r^{3\alpha-2}$, and $r^\alpha\log r=o(r^{3\alpha-2})$ because $\alpha>1$. The two-sided probability lies
+between the larger one-sided probability and twice this probability. \qed
+
+\smallskip\noindent\emph{Remarks.} The number of sample points is about $2\delta r^\alpha$, which is the number of Taylor coefficients that have to be small. An argument with about $r^2$ points would
+have an error of order $r^2\log r$, which is small compared with $r^{3\alpha-2}$ only for $\alpha>\frac43$. The proof also gives
+$\P\{n(r)=\lfloor r^2+br^\alpha\rfloor\}=\exp(-(\frac23|b|^3+o(1))r^{3\alpha-2})$ for all $b\ne0$ and $1<\alpha<2$. Finally, it works for every scale $t=t_r$ with
+$t/(r\sqrt{\log r})\to\infty$ and $t=O(r^2)$: then $\log\P\{\pm(n(r)-r^2)>t\}=-r^4Z_{1\pm t/r^2}+O(t\log r)$ (for the lower sign let $t/r^2$ stay below a constant less than $1$), and for
+$t=o(r^2)$ this is $-(\frac23+o(1))\,t^3/r^2$.
+
+\subsection*{The case $\alpha=2$}
+\emph{For every $\delta>0$, $L(2,\delta)=-Z_{1+\delta}$.} For $0<\delta<1$ the theorem gives $L(2,\delta)=-\min(Z_{1-\delta},Z_{1+\delta})$, and
+\[
+\psi(1-\delta)-\psi(1+\delta)=-\int_0^\delta\log(1-u^2)\,du>0 ,
+\]
+so $Z_{1+\delta}<Z_{1-\delta}$: for large $r$ an excess of zeros is more likely than a deficiency of the same size. For $\delta\ge1$ the event $\{n(r)-r^2<-\delta r^2\}$ is empty. The two tails are
+contained in~\cite{GN19}, see Section~\ref{sec:prev}; the proof above is a second proof.
+
+\subsection*{The range $\frac12<\alpha<1$}
 \begin{quote}
 \textbf{Theorem.} Let $n(R)$ be the number of zeros of the Gaussian entire function in $\{|z|<R\}$. Then $\operatorname{Var}n(R)=c_1R+O(1)$ with
-$c_1=\zeta(3/2)/(4\sqrt\pi)$, and for every scale $t_R$ with $t_R/\sqrt R\to\infty$ and $t_R(\log R)^{15}/R\to0$,
+$c_1=\zeta(3/2)/(4\sqrt\pi)$, and for every scale $t_R$ with $t_R/\sqrt R\to\infty$ and $t_R(\log R)^{15}/R\to0$, and every $x>0$,
 \[
-\lim_{R\to\infty}\frac{R}{t_R^2}\log\mathbb P\{n(R)-R^2>zt_R\}=\lim_{R\to\infty}\frac{R}{t_R^2}\log\mathbb P\{n(R)-R^2<-zt_R\}=-\frac{z^2}{2c_1}.
+\lim_{R\to\infty}\frac{R}{t_R^2}\log\mathbb P\{n(R)-R^2>xt_R\}=\lim_{R\to\infty}\frac{R}{t_R^2}\log\mathbb P\{n(R)-R^2<-xt_R\}=-\frac{x^2}{2c_1}.
 \]
 In particular, for $\frac12<\alpha<1$ and $\delta>0$,
-$\lim_{R\to\infty}R^{1-2\alpha}\log\mathbb P\{|n(R)-R^2|>\delta R^\alpha\}=-\frac{\delta^2}{2c_1}=-\frac{2\sqrt\pi}{\zeta(3/2)}\delta^2$:
-the exact constant in the Jancovici--Lebowitz--Manificat law on this range.
+$L(\alpha,\delta)=-\frac{\delta^2}{2c_1}=-\frac{2\sqrt\pi}{\zeta(3/2)}\delta^2$.
 \end{quote}
 Method: reduction of $n(R)$ to increments of the argument along arcs of the circle, a decoupling lemma (blocks of polylogarithmic length
-separated by short gaps, extending Nazarov--Sodin--Volberg's Lemma 12 via their almost-independence lemmas), and the G\"artner--Ellis
-theorem. The variance constant is classical (Forrester--Honner; Shiffman--Zelditch; Kiro--Nishry). Open: $\alpha=1$ and $1<\alpha\le\frac43$.
+separated by short gaps, extending Lemma~12 of Nazarov, Sodin and Volberg~\cite{NSV08} via their almost-independence lemmas), and the G\"artner--Ellis
+theorem. The variance constant is classical (Prosen; Forrester--Honner; Shiffman--Zelditch; Kiro--Nishry).
 
-Audit record: \texttt{targets/jlm-constants/AUDIT.md}. Paper: Curated by Paata Ivanisvili, \emph{Gaussian moderate deviations for the number of zeros
-of the Gaussian entire function} (\texttt{paper/jlm-constants/main.pdf}, 16~pp.; paper final, passed two independent paper audits).
+\smallskip\noindent\emph{All scales between $\sqrt r$ and $r^2$} (paper, Theorems~1.3 and~1.4 and Corollary~1.5). \emph{If $t=t_r$ satisfies $t/\sqrt r\to\infty$ and $t/r^2\to0$, then for both signs}
+\[
+\log\P\{\pm(n(r)-r^2)>t\}=-(1+o(1))\,r\,J(t/r)\qquad(r\to\infty).
+\]
+For $t/r\to0$ this is $-(1+o(1))\,t^2/(2c_1r)$; so the condition $t_R(\log R)^{15}/R\to0$ in the theorem above is not needed. For every $K\ge2$ there is a constant $C$ such that $\log\P\{\pm(n(r)-r^2)>t\}=-r^4Z_{1\pm t/r^2}+O(t\log(t/r))$, uniformly for
+$Cr\le t\le Kr^2$ (for the lower sign also $t\le(1-\frac1K)r^2$). Idea: for $t\ll r$ one uses (C) with a fixed $L$ and the exponent $\lambda=yt/r$, $y\in\R$. The error in H\"older's inequality is at most $C_q\lambda^2r/L$, uniformly in $r$; so
+$rt^{-2}\log\E e^{\lambda(n(r)-r^2)}\to\frac12c_1y^2$, and the G\"artner--Ellis theorem applies. For $t\ge Cr$ the upper bound is proved as in (i)--(iii) above, with $2\log(t/r)$ in place of $3\log r$. For the lower bound the coefficients on one side of $m$ are
+conditioned to be small, $|\zeta_k|^2\le(t/r)^{-6}\lambda_m/\lambda_k$, and $n(r)$ is compared with $m$ by Jensen's formula for two circles.
+
+\smallskip\noindent\emph{Credit.} The constant $\frac23$ was found by Ghosh and Nishry, who also announced the lower bound for all $1<\alpha<2$. New as far as we can tell: for
+$1<\alpha\le\frac43$ the upper bound for the probability with this constant, and hence the existence of the limit; and the result for $\frac12<\alpha<1$. Jensen's formula and a dominant Taylor coefficient are
+the tools of \cite{ST05,Kr06,Ni10,GN19}. The estimate in (ii), by negative moments at equidistant points with a circulant covariance matrix, is a variant of the method of Buckley, Nishry, Peled and
+Sodin for hole probabilities in the unit disc \cite[Section~2.1, Lemmas~10 and~15]{BNPS18}. The new step is the choice of only about $r^\alpha$ points. The case $\alpha=1$ is new as far as we can tell. Its tools are partly known: the splitting of $F$ into independent halves by cutting the
+white noise, and H\"older's inequality iterated over a hierarchy of scales, are due to Tsirelson \cite{Tsi08,Tsi19}, who used them for moderate deviations of smooth statistics, where a small exponential moment of the error is enough. New are the bound (B) for the argument along a curve, with all
+exponential moments and uniform in the length, and the conclusions from it. The formula in (b) with the two asymptotics in (c) was stated as a heuristic in version~1 of our paper.
+
+\smallskip\noindent\emph{What remains open.} The question itself is answered. We do not know a closed formula for $p$ or $J$, nor whether $p$ is real-analytic.
+
+\smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
+
+\smallskip
+{\raggedright\noindent
+Audit records: \texttt{targets/jlm-critical-scale/AUDIT.md} ($\alpha=1$), \texttt{targets/jlm-constants-2/AUDIT.md} ($1<\alpha\le2$),
+\texttt{targets/jlm-constants/AUDIT.md} ($\frac12<\alpha<1$).\\
+Paper: Curated by Paata Ivanisvili, \emph{The exact constants in the Jancovici--Lebowitz--Manificat law for the zeros of the Gaussian entire function}
+(\texttt{paper/jlm-constants/main.pdf}, version~2, 25~pp.; paper final, passed two independent paper audits). It contains complete proofs of all theorems of this section, with one set of estimates; the range $\frac12<\alpha<1$ has a new proof there.
+Version~1.1, \emph{Gaussian moderate deviations for the number of zeros of the Gaussian entire function} (16~pp., final), contained only the range $\frac12<\alpha<1$.\par}
 
 \begin{thebibliography}{99}
+\bibitem{ADL23} J.-M.~Aza\"is, F.~Dalmao and J.~R.~Le\'on, \emph{Winding number for stationary Gaussian processes using real variables}, Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{59} (2023), no.~3, 1183--1202; arXiv:2004.10333.
+\bibitem{BF18} J.~Buckley and N.~Feldheim, \emph{The winding of stationary Gaussian processes}, Probab.\ Theory Related Fields \textbf{172} (2018), no.~1--2, 583--614; DOI 10.1007/s00440-017-0816-7;
+arXiv:1606.08208.
+\bibitem{BLP79} J.~Bricmont, J.~L.~Lebowitz and C.~E.~Pfister, \emph{On the equivalence of boundary conditions}, J.\ Statist.\ Phys.\ \textbf{21} (1979), no.~5, 573--582; DOI 10.1007/BF01011169.
+\bibitem{BNPS18} J.~Buckley, A.~Nishry, R.~Peled and M.~Sodin, \emph{Hole probability for zeroes of Gaussian Taylor series with finite radii of convergence},
+Probab.\ Theory Related Fields \textbf{171} (2018), no.~1--2, 377--430; DOI 10.1007/s00440-017-0782-0; arXiv:1602.03076.
+\bibitem{BS17} J.~Buckley and M.~Sodin, \emph{Fluctuations of the increment of the argument for the Gaussian entire function}, J.\ Stat.\ Phys.\ \textbf{168} (2017), no.~2, 300--330; DOI 10.1007/s10955-017-1813-z;
+arXiv:1608.05590.
 \bibitem{FH99} P.~J.~Forrester and G.~Honner, \emph{Exact statistical properties of the zeros of complex random polynomials},
 J.\ Phys.\ A \textbf{32} (1999), 2961--2981.
+\bibitem{FL22} M.~Fenzl and G.~Lambert, \emph{Precise deviations for disk counting statistics of invariant determinantal processes}, Int.\ Math.\ Res.\ Not.\ IMRN
+\textbf{2022}, no.~10, 7420--7494; DOI 10.1093/imrn/rnaa341; arXiv:2003.07776.
 \bibitem{GN18} S.~Ghosh and A.~Nishry, \emph{Point processes, hole events, and large deviations: random complex zeros and Coulomb
 gases}, Constr.\ Approx.\ \textbf{48} (2018), 101--136; arXiv:1810.03268.
 \bibitem{GN19} S.~Ghosh and A.~Nishry, \emph{Gaussian complex zeros on the hole event: the emergence of a forbidden region},
@@ -135,15 +354,21 @@ Comm.\ Pure Appl.\ Math.\ \textbf{72} (2019), 3--62; DOI 10.1002/cpa.21800; arXi
 J.\ Statist.\ Phys.\ \textbf{72} (1993), 773--787.
 \bibitem{Kr06} M.~Krishnapur, \emph{Overcrowding estimates for zeroes of planar and hyperbolic Gaussian analytic functions},
 J.\ Stat.\ Phys.\ \textbf{124} (2006), 1399--1423; arXiv:math/0510588.
+\bibitem{LEH09} P.~Le Doussal, Y.~Etzioni and B.~Horovitz, \emph{Winding of planar Gaussian processes}, J.\ Stat.\ Mech.\ Theory Exp.\ \textbf{2009}, P07012; DOI 10.1088/1742-5468/2009/07/P07012; arXiv:0904.0582.
 \bibitem{NS10} F.~Nazarov and M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the International
 Congress of Mathematicians (Hyderabad, 2010), Vol.~III, Hindustan Book Agency, New Delhi, 2010, 1450--1484; arXiv:1003.4237.
 \bibitem{NSV08} F.~Nazarov, M.~Sodin and A.~Volberg, \emph{The Jancovici--Lebowitz--Manificat law for large fluctuations of random
 complex zeroes}, Comm.\ Math.\ Phys.\ \textbf{284} (2008), 833--865; arXiv:0707.3863.
 \bibitem{Ni10} A.~Nishry, \emph{Asymptotics of the hole probability for zeros of random entire functions}, Int.\ Math.\ Res.\
-Not.\ IMRN (2010); arXiv:0903.4970.
+Not.\ IMRN \textbf{2010}, no.~15, 2925--2946; arXiv:0903.4970 (version~2 of 2016 corrects the constant).
 \bibitem{NY25} A.~Nishry and O.~Yakir, \emph{Large charge fluctuations in the hierarchical Coulomb gas}, Probab.\ Math.\ Phys.\
 \textbf{6} (2025), no.~4, 1245--1290; DOI 10.2140/pmp.2025.6.1245.
+\bibitem{Pr96} T.~Prosen, \emph{Exact statistics of complex zeros for Gaussian random polynomials with real coefficients}, J.\ Phys.\ A \textbf{29} (1996), no.~15, 4417--4423; arXiv:chao-dyn/9612005.
 \bibitem{ST05} M.~Sodin and B.~Tsirelson, \emph{Random complex zeroes. III. Decay of the hole probability}, Israel J.\ Math.\
 \textbf{147} (2005), 371--379.
+\bibitem{SWY23} M.~Sodin, A.~Wennman and O.~Yakir, \emph{The random Weierstrass zeta function II. Fluctuations of the electric flux through rectifiable curves}, J.\ Stat.\ Phys.\ \textbf{190} (2023), no.~10, Paper No.~164;
+DOI 10.1007/s10955-023-03170-y; arXiv:2211.01312.
+\bibitem{Tsi08} B.~Tsirelson, \emph{Moderate deviations for random fields and random complex zeroes}, preprint, 2008, arXiv:0801.1050.
+\bibitem{Tsi19} B.~Tsirelson, \emph{Linear response and moderate deviations: hierarchical approach. V}, preprint, 2019, arXiv:1909.03238.
 \end{thebibliography}
 \end{document}

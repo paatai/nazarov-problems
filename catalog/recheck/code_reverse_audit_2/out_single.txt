@@ -1,0 +1,6 @@
+octahedron                      1.19922
+linear image of the octahedron  1.19919
+symmetrization, direction (1, 2, 3)  1.21148
+symmetrization, direction (1, 1, 2)  1.21083
+symmetrization, direction (1, 2, 0)  1.19310
+symmetrization, direction (1, 1, 1)  1.13418

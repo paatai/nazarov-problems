@@ -1,0 +1,46 @@
+--- a/main.tex
++++ b/main.tex
+@@ -174,6 +174,8 @@
+ \]
+ \end{corollary}
+ 
++The last factor is necessary here too, if the degree is not restricted; see Proposition~\ref{prop:polysharp}.
++
+ For the Green capacity $\capD$ of the disc, which is defined in Section~\ref{sec:green}, the ideal bound is true. No bound for the mass is needed.
+ 
+ \begin{theorem}[Green capacity]\label{thm:green}
+@@ -474,6 +476,34 @@
+ (ii) If $\eps\le\frac12$ and $\delta=\eps$, then $\delta\le\log2\le\log(1/\eps)$ and $\rho(\delta,\eps)=\eps/\log2\le2\eps$. So the inequality follows from the first bound in Theorem~\ref{thm:order}(b). For $\gamma<1$ we have $\eps/\eps^\gamma\to0$ as $\eps\to0$.
+ \end{proof}
+ 
++The factor $\min\{1,\delta/\log(1/\cpt E)\}^{1-c}$ is also necessary in Corollary~\ref{cor:poly}, because the functions $u_a$ can be approximated by functions of the form $\frac1n\log|P|$.
++
++\begin{proposition}[polynomials]\label{prop:polysharp}
++Let $C$ be the constant of Theorem~\ref{thm:order}. Let $c,\eps\in(0,1)$, $0<\delta\le\log(1/\eps)$ and $\rho=\rho(\delta,\eps)$. There are a polynomial $P$ of some degree $n\ge1$ with $|P|\le1$ on $\D$ and a closed disc $E\subset\D$ of radius $\eps$ with $|P|\le e^{-\delta n}$ on $E$, such that
++\[
++\cpt\{z\in\D:|P(z)|\le e^{-c\delta n}\}\le\frac{2C}c\,\eps^c\rho^{1-c}.
++\]
++If $c\delta\ge\rho$, then the factor $\frac1c$ can be omitted.
++\end{proposition}
++
++\begin{proof}
++Let $a$, $m$ and $u=u_a$ be as in the proof of Theorem~\ref{thm:order}(b). So $E=\{z\in\D:u(z)\le-\delta\}$ is a closed disc of radius $\eps$, and $\cpt\{z\in\D:u(z)\le-c\delta\}$ has the bounds of the theorem. If $a=0$, then $u(z)=\log|z|$, and we take $P(z)=z$. Let $a>0$. By Lemma~\ref{lem:moebius}(i),
++\[
++u(z)=m\log|z-a|+g(z),\qquad g(z)=-m\log|1-az| .
++\]
++We define $u$ on $\overline\D$ by this formula; then $u=0$ on $\T$. By \eqref{eq:capAt} there is $\theta\in(0,c\delta)$ such that $\cpt\{z\in\D:u(z)\le-c\delta+\theta\}\le2\cpt\{z\in\D:u(z)\le-c\delta\}$. Since $u(z)\to-\infty$ as $z\to a$, there is $s\in(0,1)$ with $\Dc(a,s)\subset E$. It suffices to find a polynomial $P$ of some degree $n\ge1$ such that $v=\frac1n\log|P|$ satisfies
++\begin{equation}\label{eq:sandwich}
++u-\theta\le v\le u\qquad\text{on }\overline\D\setminus D(a,s).
++\end{equation}
++Indeed, then $v\le0$ on $\T$ and $v\le-\delta$ on the circle $|z-a|=s$. By the maximum principle, $v\le0$ on $\D$ and $v\le-\delta$ on $D(a,s)$, hence on $E$. If $z\in\D$ and $v(z)\le-c\delta$, then $u(z)\le-c\delta+\theta$, by \eqref{eq:sandwich} if $z\notin D(a,s)$, and because $u(z)\le-\delta$ if $z\in D(a,s)$.
++
++For $\tau>0$ let $\nu_\tau$ be the image of the measure $(1-mP_a)\sigma$ under the map $\zeta\mapsto(1+\tau)\zeta$. By the proof of Lemma~\ref{lem:moebius}(i), $U_{\nu_\tau}(z)=(1-m)\log(1+\tau)-m\log|1-\frac{az}{1+\tau}|$ for $z\in\overline\D$. We fix $\tau$ so small that $|U_{\nu_\tau}-g|\le\frac\theta8$ on $\overline\D$. For $n\ge1$ let $j=\lfloor mn\rfloor$, divide the circle $|\xi|=1+\tau$ into $n-j$ arcs of equal $\nu_\tau$-measure, and choose a point $\xi_i$ on each of them. The density $1-mP_a$ is continuous and vanishes at one point only, so the largest length of these arcs tends to $0$ as $n\to\infty$. Since $\log|z-\xi|$ is uniformly continuous for $z\in\overline\D$, $|\xi|=1+\tau$, and $\frac{n-j}n\to1-m=\nu_\tau(\C)$, the functions $g_n(z)=\frac1n\sum_i\log|z-\xi_i|$ converge to $U_{\nu_\tau}$ uniformly on $\overline\D$. If $n$ is large, then $|g_n-g|\le\frac\theta4$ on $\overline\D$, and $|(\frac jn-m)\log|z-a||\le\frac1n\log\frac2s\le\frac\theta4$ on $\overline\D\setminus D(a,s)$. Hence the polynomial
++\[
++P(z)=e^{-n\theta/2}(z-a)^j\prod_{i=1}^{n-j}(z-\xi_i)
++\]
++of degree $n$ satisfies \eqref{eq:sandwich}.
++\end{proof}
++
+ \section{Green capacity}\label{sec:green}
+ 
+ For $z,y\in\D$ let

@@ -1,0 +1,4 @@
+K= 4  r=50: log bound -1079.4 (d=7)  r=100: log bound -2295.3 (d=7)  r=200: log bound -4732.1 (d=7)  r=400: log bound -9610.9 (d=7)
+K= 8  r=50: log bound -15778.8 (d=11)  r=100: log bound -33593.0 (d=11)  r=200: log bound -69230.0 (d=11)  r=400: log bound -140512.1 (d=11)
+K=12  r=50: log bound -63268.3 (d=13)  r=100: log bound -134652.3 (d=13)  r=200: log bound -277430.5 (d=13)  r=400: log bound -562996.7 (d=13)
+K=20  r=50: log bound -284671.8 (d=15)  r=100: log bound -602085.5 (d=15)  r=200: log bound -1236925.2 (d=15)  r=400: log bound -2506615.8 (d=15)

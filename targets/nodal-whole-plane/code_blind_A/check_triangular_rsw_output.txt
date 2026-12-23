@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+correlation of neighbouring signs: -0.135 -0.133 -0.132
+b=  4  h(b/2,b)=0.768  h(b,b)=0.504  h(2b,b)=0.205
+b=  8  h(b/2,b)=0.771  h(b,b)=0.478  h(2b,b)=0.179
+b= 16  h(b/2,b)=0.787  h(b,b)=0.446  h(2b,b)=0.151
+b= 32  h(b/2,b)=0.784  h(b,b)=0.451  h(2b,b)=0.124
+b= 64  h(b/2,b)=0.778  h(b,b)=0.429  h(2b,b)=0.135

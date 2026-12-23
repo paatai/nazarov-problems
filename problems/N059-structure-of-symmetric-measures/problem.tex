@@ -1,3 +1,4 @@
+% Curated by Paata Ivanisvili
 % Template for one problem of the Nazarov problem collection.
 % Copy to problems/<id>-<slug>/problem.tex and fill in every section.
 % Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
@@ -31,16 +32,16 @@
 \sloppy
 
 \noindent\textbf{Area:} Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability.\\
-\textbf{Source:} B.~Jaye, F.~Nazarov, X.~Tolsa, \emph{The measures with an associated square function operator bounded in $L^2$}, Adv.\ Math.\ \textbf{339} (2018), 60--112, DOI~10.1016/j.aim.2018.09.025; arXiv:1612.04754; \S5 ``The structure of $\varphi$-symmetric measures'', p.~15 \cite{JNT18}.\\
+\textbf{Source:} B.~Jaye, F.~Nazarov, X.~Tolsa, \emph{The measures with an associated square function operator bounded in $L^2$}, Adv.\ Math.\ \textbf{339} (2018), 60--112, DOI~10.1016/j.aim.2018.09.025; arXiv:1612.04754; \S4 ``The structure of $\varphi$-symmetric measures'', p.~15 of the arXiv version \cite{JNT18}.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); solved --- no in every dimension $d\ge2$, yes on the line:
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- the expected structure is disproved in every dimension $d\ge2$ and proved on the line:
 the counting measure of the vertex set of the hexagonal tiling, and more generally a triangular lattice with weights constant on the three cosets
 of an index-$3$ sublattice (not all equal, at least two positive), is $\varphi$-symmetric for every admissible $\varphi$ but not of the expected
 form, and products give counterexamples in every $d\ge2$, without atoms for $d\ge3$; on $\R$ the $\varphi$-symmetric measures are exactly the point
 masses, the multiples of Lebesgue measure and the lattices with two alternating weights, for every cut-off and without growth conditions; moreover,
 discrete $\varphi$-symmetric measures are exactly Mattila's discrete symmetric measures, growth of order less than $R^2$ forces the expected form
-(sharp), and in the plane $\varphi$-symmetric measures with Gaussian growth are symmetric in Mattila's sense; paper final --- see the
-section \emph{Our progress} below.
+(sharp), and in the plane $\varphi$-symmetric measures with Gaussian growth are symmetric in Mattila's sense. Open: a description of all $\varphi$-symmetric
+measures for $d\ge2$, already of the discrete ones in the plane. Paper final --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -51,7 +52,7 @@ A measure $\mu$ is called \emph{$\varphi$-symmetric} if
 \[\mu=\sum_{x\in E}f(x)\mathcal H^k|_{V+x}.\]
 Then $\mu$ is $\varphi$-symmetric. Provided that $\varphi$ is reasonably `non-degenerate', we expect that every $\varphi$-symmetric measure (with $0\in\operatorname{supp}(\mu)$) takes the above form, but we do not explore this too much here.
 \end{quote}
-\noindent\hfill --- \cite[\S5, p.~15]{JNT18}
+\noindent\hfill --- \cite[\S4, p.~15]{JNT18}
 
 \subsection*{Precise restatement}
 In \cite{JNT18}, $\varphi\in C^\infty([0,\infty))$ is non-negative and non-increasing, with $\varphi\equiv1$ on $[0,1)$ and $\operatorname{supp}\varphi\subset[0,2)$; it is the bump function defining the square function of problem N058, and $\varphi$-symmetric measures are exactly the measures for which no square-function constituent is non-zero in any cube. Mattila's \emph{symmetric} measures correspond to $\varphi=\chi_{[0,1)}$: $\int_{B(x,r)}(x-y)\,d\mu(y)=0$ for all $x\in\operatorname{supp}\mu$, $r>0$.
@@ -61,7 +62,7 @@ For every such (reasonably non-degenerate) $\varphi$, every locally finite $\var
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
-\item \emph{In the source:} \cite[\S5]{JNT18} proves only the partial structure results on $\varphi$-symmetric measures needed for its main theorems (growth and flatness properties), not the conjectured description.
+\item \emph{In the source:} \cite[\S4]{JNT18} proves only the partial structure results on $\varphi$-symmetric measures needed for its main theorems (growth and flatness properties), not the conjectured description.
 \item \emph{All odd test functions:} Jaye--Nazarov \cite[\S9]{JN16} prove exactly this description for \emph{smoothly reflectionless} measures, i.e.\ measures for which $\varphi*\mu$ is constant on $\operatorname{supp}\mu$ for \emph{every} compactly supported odd Lipschitz function $\varphi$; ``It turns out that smoothly reflectionless measures are rather easy to describe.'' The conjecture asks for the same conclusion from a single radial family.
 \item \emph{Classical symmetric measures ($\varphi=\chi_{[0,1)}$):} in the plane, Mattila \cite{Mat95} characterized symmetric measures up to discrete ones: ``Every non-discrete symmetric measure is either a constant multiple of the two-dimensional Lebesgue measure, or a constant multiple of the one-dimensional Lebesgue measure on a line, or a countable sum of constant multiples of the one-dimensional Lebesgue measures on parallel lines'' \cite{Mat23}; discrete configurations are not classified. In $\R^n$, AD-regular symmetric measures are flat (Mattila--Preiss \cite{MP95}), and nothing comparable is known without AD-regularity.
 \item \emph{Variants:} for odd bi-Lipschitz $\Omega:S^1\to S^1$ with constant close to $1$, Villa \cite{Vil21} shows that AD-$1$-regular $\Omega$-symmetric measures in the plane are flat.
@@ -130,8 +131,8 @@ $R^{k-\varepsilon}$), whose proof needs no growth hypothesis, with (A). For (F),
 Baire-category argument with a supporting half-plane at points of non-zero curvature of the zero set shows that every point of the support is a
 symmetric point.
 
-\emph{Credit.} For $\varphi=\chi_{[0,1)}$, (A) is due to Mattila: it is an exercise in his book \cite[Chapter~20, Exercise~2]{MatBook} and is
-contained in the proof of \cite[Lemma~3.6]{Mat95}; for general $\varphi\in\mathfrak F$ it is new as far as we can tell, but routine. In odd
+\emph{Credit.} For $\varphi=\chi_{[0,1)}$, (A) is due to Mattila: it is an exercise in his book \cite[Chapter~20, Exercise~2]{MatBook}
+(compare also \cite[Lemma~3.6]{Mat95}, which we have not consulted); for general $\varphi\in\mathfrak F$ it is new as far as we can tell, but routine. In odd
 dimensions $d\ge3$, discrete symmetric measures outside $\mathcal J_d$, such as the counting measure of the diamond structure, follow from
 Coulangeon--Sch\"urmann \cite[Proposition~6.1 with Theorem~4.3]{CS21}, where no connection with symmetric measures or with this question is made.
 The planar examples of (B), the examples without atoms of (C), and the resulting answer are new as far as we can tell, and elementary; that every
@@ -144,13 +145,16 @@ $\varphi$-symmetric measure on $\R^2$ is symmetric in Mattila's sense without a 
 dimensions $d\ge3$, where the planar argument of (F) has no analogue.
 \end{quote}
 
+\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
+
 {\raggedright
 Audit record: \texttt{targets/phi-symmetric-measures/AUDIT.md}.\\
 Paper: Curated by Paata Ivanisvili, \emph{On the structure of $\varphi$-symmetric measures: the line, the honeycomb, and growth in the plane}
 (\texttt{paper/phi-symmetric-measures/main.pdf}, 19~pp.; paper final, passed two independent paper audits).\par}
 
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
-\bibitem{JNT18} B.~Jaye, F.~Nazarov, X.~Tolsa, \emph{The measures with an associated square function operator bounded in $L^2$}, Adv.\ Math.\ \textbf{339} (2018), 60--112; arXiv:1612.04754.
+\bibitem{JNT18} B.~Jaye, F.~Nazarov, X.~Tolsa, \emph{The measures with an associated square function operator bounded in $L^2$}, Adv.\ Math.\ \textbf{339} (2018), 60--112; arXiv:1612.04754 (section and page numbers are those of the arXiv version).
 \bibitem{JN16} B.~Jaye, F.~Nazarov, \emph{On the boundedness of non-integer dimension Calder\'on--Zygmund operators with antisymmetric kernels}, preprint, arXiv:1604.02014 (2016).
 \bibitem{Mat95} P.~Mattila, \emph{Cauchy singular integrals and rectifiability in measures of the plane}, Adv.\ Math.\ \textbf{115} (1995), no.~1, 1--34.
 \bibitem{MP95} P.~Mattila, D.~Preiss, \emph{Rectifiable measures in $\R^n$ and existence of principal values for singular integrals}, J.\ London Math.\ Soc.\ (2) \textbf{52} (1995), no.~3, 482--496.

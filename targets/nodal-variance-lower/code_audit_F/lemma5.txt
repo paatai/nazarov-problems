@@ -1,0 +1,5 @@
+d=2 ball around 0  sets 60 (P != 1 in 42): op 0.933  HS 0.418  b6 0.759  b3 0.423  bp 0.540  w 0.173  tr 0.397  chi 1.000
+d=2 far balls      sets 60 (P != 1 in 51): op 0.964  HS 0.351  b6 0.383  b3 0.425  bp 0.451  w 0.255  tr 0.454  chi 1.000
+d=2 one far ball   sets 60 (P != 1 in 58): op 0.966  HS 0.462  b6 0.712  b3 0.594  bp 0.560  w 0.153  tr 0.234  chi 1.000
+d=3 ball around 0  sets 60 (P != 1 in 40): op 0.933  HS 0.386  b6 0.715  b3 0.386  bp 0.349  w 0.245  tr 0.494  chi 1.000
+d=3 far ball       sets 60 (P != 1 in 59): op 0.815  HS 0.333  b6 0.329  b3 0.351  bp 0.281  w 0.154  tr 0.310  chi 1.000

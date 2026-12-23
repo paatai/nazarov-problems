@@ -1,0 +1,12 @@
+n 6 q 2.6 E J 0.9967 (exact 1)  volume check 1.0000 lh 1.0078 T 0.0000 m 0.9974 e 0.9203
+    LP result 0.0062035107330540296 | rows without S1: largest (value-bound)/stderr 1.6 ; S1 rows: smallest slack -0.03065 ; cuts: 19, largest (value-bound)/stderr 0.8
+n 6 q 3.5 E J 0.9990 (exact 1)  volume check 1.0000 lh 1.0222 T 0.0000 m 0.9934 e 0.6977
+    LP result 0.1271193730917378 | rows without S1: largest (value-bound)/stderr 0.2 ; S1 rows: smallest slack -0.10145 ; cuts: 3, largest (value-bound)/stderr -7.5
+n 6 q 1.7 E J 0.9977 (exact 1)  volume check 1.0000 lh 1.0051 T 0.0000 m 0.9982 e 0.9644
+    LP result 0.00045266262349033526 | rows without S1: largest (value-bound)/stderr 0.9 ; S1 rows: smallest slack -0.00956 ; cuts: 12, largest (value-bound)/stderr 0.8
+n 8 q 2.6 E J 1.0010 (exact 1)  volume check 1.0000 lh 1.0071 T 0.0000 m 0.9976 e 0.9093
+    LP result 0.0015977112788634895 | rows without S1: largest (value-bound)/stderr 4.3 ; S1 rows: smallest slack -0.02633 ; cuts: 17, largest (value-bound)/stderr 0.0
+n 8 q 3.5 E J 0.9798 (exact 1)  volume check 1.0000 lh 1.0292 T 0.0000 m 0.9895 e 0.6565
+    LP result 0.14789455267671792 | rows without S1: largest (value-bound)/stderr 1.9 ; S1 rows: smallest slack -0.08247 ; cuts: 2, largest (value-bound)/stderr -9.0
+n 8 q 1.7 E J 0.9910 (exact 1)  volume check 1.0000 lh 1.0070 T 0.0000 m 0.9972 e 0.9605
+    LP result 0.00034781042731546474 | rows without S1: largest (value-bound)/stderr 2.6 ; S1 rows: smallest slack -0.00774 ; cuts: 20, largest (value-bound)/stderr 2.5

@@ -1,0 +1,13 @@
+(A) lambda_min of the joint covariance, m=2 (single-point value: min(1, v_1))
+  alpha=0.0 T=40: single point 0.2498/0.1024; sharp/bulk D=3 (n=240): 0.0012/0.0000; D=6 (n=240): 0.0805/0.0071; D=12 (n=98): 0.1528/0.0661; D=24 (n=24): 0.2071/0.0925
+  alpha=0.0 T=80: single point 0.2500/0.1026; sharp/bulk D=3 (n=240): 0.0023/0.0001; D=6 (n=240): 0.1412/0.0321; D=12 (n=240): 0.1797/0.0731; D=24 (n=96): 0.2128/0.0898
+  alpha=0.5 T=40: single point 0.3123/0.1768; sharp/bulk D=3 (n=240): 0.0001/0.0000; D=6 (n=240): 0.0408/0.0007; D=12 (n=94): 0.1891/0.0697; D=24 (n=26): 0.2611/0.1429
+  alpha=0.5 T=80: single point 0.3125/0.1759; sharp/bulk D=3 (n=240): 0.0190/0.0067; D=6 (n=240): 0.1475/0.0465; D=12 (n=240): 0.2204/0.0923; D=24 (n=98): 0.2661/0.1479
+  alpha=0.9 T=40: single point 0.4523/0.2257; sharp/bulk D=3 (n=240): -0.0000/-0.0000; D=6 (n=240): -0.0000/-0.0000; D=12 (n=94): 0.0017/-0.0000; D=24 (n=22): 0.2440/0.0523
+  alpha=0.9 T=80: single point 0.4525/0.2540; sharp/bulk D=3 (n=240): 0.0010/0.0001; D=6 (n=240): 0.0218/0.0030; D=12 (n=240): 0.0327/0.0026; D=24 (n=96): 0.1788/0.0648
+(B) flat T^2, 60 samples each: min and max of Omega - N, mean N/L^2, max N/L^2
+  alpha=0.0 L=6: Omega-N in [0, 1], mean N/L^2 = 0.1356, max 0.2778
+  alpha=0.5 L=6: Omega-N in [0, 1], mean N/L^2 = 0.1231, max 0.2222
+  alpha=0.5 L=20: Omega-N in [0, 1], mean N/L^2 = 0.0918, max 0.1225
+  alpha=0.9 L=20: Omega-N in [0, 1], mean N/L^2 = 0.1642, max 0.2075
+  alpha=0.0 L=20: Omega-N in [0, 1], mean N/L^2 = 0.1195, max 0.1500

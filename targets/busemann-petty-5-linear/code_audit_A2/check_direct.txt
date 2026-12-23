@@ -1,0 +1,2 @@
+# Curated by Paata Ivanisvili
+n=6: 124 certificates, 1488000 points: largest sup Psi for the certificates with c1 > 1: -2.03e-06; near the ball largest sup Psi/((rho-1)^2+(b-1)^2+(c-1)^2): -2.05e-02

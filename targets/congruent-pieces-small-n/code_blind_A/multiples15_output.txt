@@ -1,0 +1,36 @@
+(15, 90, 120, 135) identically zero equations (E3,F3,E9,F9): [False, False, False, False]
+   Groebner basis size 1 zero-dimensional False
+(15, 90, 135, 120) identically zero equations (E3,F3,E9,F9): [False, False, False, False]
+   Groebner basis size 1 zero-dimensional False
+(15, 120, 90, 135) identically zero equations (E3,F3,E9,F9): [False, False, False, False]
+   Groebner basis size 1 zero-dimensional False
+(30, 45, 120, 165) identically zero equations (E3,F3,E9,F9): [False, False, False, False]
+   Groebner basis size 2 zero-dimensional True
+   solutions with x, y in Q(sqrt2): 1
+     t = -3*sqrt(2)/2 + sqrt(6)/2 sides [0.0, -0.26795, 1.0, -0.89658] not positive
+(30, 45, 165, 120) identically zero equations (E3,F3,E9,F9): [False, False, False, False]
+   Groebner basis size 2 zero-dimensional True
+   solutions with x, y in Q(sqrt2): 2
+     t = 1 sides [1.73205, 0.0, 1.0, 1.0] not positive
+     t = -2 + sqrt(3) sides [0.0, -0.89658, 1.0, -0.26795] not positive
+(30, 120, 45, 165) identically zero equations (E3,F3,E9,F9): [False, False, False, False]
+   Groebner basis size 1 zero-dimensional False
+(45, 60, 105, 150) identically zero equations (E3,F3,E9,F9): [False, False, False, False]
+   Groebner basis size 2 zero-dimensional True
+   solutions with x, y in Q(sqrt2): 1
+     t = 0 sides [1.11536, 0.29886, 1.0, 0.0] not positive
+(45, 60, 150, 105) identically zero equations (E3,F3,E9,F9): [False, False, False, False]
+   Groebner basis size 2 zero-dimensional True
+   solutions with x, y in Q(sqrt2): 1
+     t = 0 sides [0.57735, -0.57735, 1.0, 0.0] not positive
+(45, 105, 60, 150) identically zero equations (E3,F3,E9,F9): [False, False, False, False]
+   Groebner basis size 2 zero-dimensional True
+   solutions with x, y in Q(sqrt2): 2
+     t = 0 sides [0.89658, 0.26795, 1.0, 0.0] not positive
+     t = -sqrt(3) sides [0.0, -1.0, 1.0, -1.73205] not positive
+(60, 75, 90, 135) identically zero equations (E3,F3,E9,F9): [False, False, False, False]
+   Groebner basis size 1 zero-dimensional False
+(60, 75, 135, 90) identically zero equations (E3,F3,E9,F9): [False, False, False, False]
+   Groebner basis size 1 zero-dimensional False
+(60, 90, 75, 135) identically zero equations (E3,F3,E9,F9): [False, False, False, False]
+   Groebner basis size 1 zero-dimensional False

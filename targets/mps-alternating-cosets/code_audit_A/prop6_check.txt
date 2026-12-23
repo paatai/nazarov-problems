@@ -1,0 +1,34 @@
+half    s=10 k=3: |J_k|=   8  2^(k/2)||T_k||_2 =  65233.31  max|T_k| =  95981.71  interpolation and type: largest error 2.0e-03 * 2^-k  decay constants 9 10 35
+half    s=10 k=4: |J_k|=  16  2^(k/2)||T_k||_2 =  81566.20  max|T_k| =  85024.52  interpolation and type: largest error 4.9e-04 * 2^-k  decay constants 3 10 14
+half    s=10 k=5: |J_k|=  32  2^(k/2)||T_k||_2 = 102427.16  max|T_k| =  75671.52  interpolation and type: largest error 1.2e-03 * 2^-k  decay constants 3 5 14
+half    s=10 k=6: |J_k|=  64  2^(k/2)||T_k||_2 = 106267.04  max|T_k| =  56187.20  interpolation and type: largest error 6.9e-03 * 2^-k  decay constants 3 10 15
+half    s=10 k=7: |J_k|= 128  2^(k/2)||T_k||_2 =  25110.49  max|T_k| =  13934.51  interpolation and type: largest error 4.8e-02 * 2^-k  decay constants 6 10 12
+plus    s=10 k=3: |J_k|=   8  2^(k/2)||T_k||_2 = 10852472.74  max|T_k| = 15610766.59  interpolation and type: largest error 4.2e-02 * 2^-k  decay constants 14 50 100
+plus    s=10 k=4: |J_k|=  16  2^(k/2)||T_k||_2 = 14055818.48  max|T_k| = 14304530.05  interpolation and type: largest error 1.5e-03 * 2^-k  decay constants 15 30 23
+plus    s=10 k=5: |J_k|=  32  2^(k/2)||T_k||_2 = 14355196.83  max|T_k| = 10337754.78  interpolation and type: largest error 2.9e-03 * 2^-k  decay constants 8 6 24
+plus    s=10 k=6: |J_k|=  64  2^(k/2)||T_k||_2 = 13470870.77  max|T_k| = 6816377.42  interpolation and type: largest error 1.3e-02 * 2^-k  decay constants 4 14 26
+plus    s=10 k=7: |J_k|= 128  2^(k/2)||T_k||_2 = 1870687.11  max|T_k| = 765831.41  interpolation and type: largest error 6.1e-02 * 2^-k  decay constants 6 13 18
+minus   s=10 k=3: |J_k|=   8  2^(k/2)||T_k||_2 =      1.17  max|T_k| =      1.07  interpolation and type: largest error 4.0e-06 * 2^-k  decay constants 1 2 2
+minus   s=10 k=4: |J_k|=  16  2^(k/2)||T_k||_2 =      1.30  max|T_k| =      1.25  interpolation and type: largest error 4.0e-06 * 2^-k  decay constants 1 1 0
+minus   s=10 k=5: |J_k|=  32  2^(k/2)||T_k||_2 =      1.57  max|T_k| =      1.58  interpolation and type: largest error 3.9e-06 * 2^-k  decay constants 1 0 0
+minus   s=10 k=6: |J_k|=  64  2^(k/2)||T_k||_2 =      1.67  max|T_k| =      1.44  interpolation and type: largest error 2.7e-06 * 2^-k  decay constants 0 0 0
+minus   s=10 k=7: |J_k|= 128  2^(k/2)||T_k||_2 =      1.75  max|T_k| =      1.35  interpolation and type: largest error 3.3e-05 * 2^-k  decay constants 0 0 0
+random  s=10 k=3: |J_k|=   8  2^(k/2)||T_k||_2 =     55.39  max|T_k| =     81.33  interpolation and type: largest error 3.6e-05 * 2^-k  decay constants 2 6 14
+random  s=10 k=4: |J_k|=  16  2^(k/2)||T_k||_2 =    120.34  max|T_k| =    126.76  interpolation and type: largest error 2.9e-05 * 2^-k  decay constants 3 6 12
+random  s=10 k=5: |J_k|=  32  2^(k/2)||T_k||_2 =     76.39  max|T_k| =     57.25  interpolation and type: largest error 3.2e-05 * 2^-k  decay constants 1 2 2
+random  s=10 k=6: |J_k|=  64  2^(k/2)||T_k||_2 =    120.04  max|T_k| =     87.80  interpolation and type: largest error 3.8e-04 * 2^-k  decay constants 3 3 4
+random  s=10 k=7: |J_k|= 128  2^(k/2)||T_k||_2 =    104.98  max|T_k| =     82.00  interpolation and type: largest error 2.9e-03 * 2^-k  decay constants 3 3 3
+short   s= 9 k=4: |J_k|=  16  2^(k/2)||T_k||_2 =   1464.46  max|T_k| =   1565.36  interpolation and type: largest error 7.8e-05 * 2^-k  decay constants 8 6
+short   s= 9 k=6: |J_k|=  64  2^(k/2)||T_k||_2 =   1431.91  max|T_k| =    805.24  interpolation and type: largest error 8.7e-04 * 2^-k  decay constants 2 3
+short   s= 9 k=8: |J_k|= 256  2^(k/2)||T_k||_2 =    666.11  max|T_k| =    525.67  interpolation and type: largest error 2.5e-01 * 2^-k  decay constants 7 8
+--- blocks theta_i + {2^i,...,2^(i+1)-2}, theta_i alternating (gaps 3/2, 5/2), A0 = 16
+alt     s= 9 k=4: |J_k|=  16  2^(k/2)||T_k||_2 =  11487.50  max|T_k| =   9149.94  interpolation and type: largest error 1.9e-04 * 2^-k  decay constants 2 2 7
+alt     s= 9 k=6: |J_k|=  64  2^(k/2)||T_k||_2 =  10939.63  max|T_k| =   7472.65  interpolation and type: largest error 8.7e-03 * 2^-k  decay constants 6 15 23
+alt     s= 9 k=7: |J_k|= 128  2^(k/2)||T_k||_2 =   7155.64  max|T_k| =   5062.95  interpolation and type: largest error 7.7e-02 * 2^-k  decay constants 12 19 23
+alt     s= 9 k=8: |J_k|= 256  2^(k/2)||T_k||_2 =   3473.55  max|T_k| =   2429.73  interpolation and type: largest error 6.8e-01 * 2^-k  decay constants 11 14 15
+alt     s=11 k=8: |J_k|= 256  2^(k/2)||T_k||_2 =   9451.20  max|T_k| =   6720.27  interpolation and type: largest error 9.2e-03 * 2^-k  decay constants 5 14 22
+alt     s=11 k=9: |J_k|= 512  2^(k/2)||T_k||_2 =   6858.21  max|T_k| =   4836.33  interpolation and type: largest error 7.4e-02 * 2^-k  decay constants 11 18 22
+
+real	0m34.463s
+user	0m8.875s
+sys	0m0.606s

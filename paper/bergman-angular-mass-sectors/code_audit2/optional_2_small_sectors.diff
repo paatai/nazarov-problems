@@ -1,0 +1,26 @@
+--- a/main.tex
++++ b/main.tex
+@@ -123,7 +123,7 @@
+ If $f$ takes values in $\Sigma_\eps$ only on a set of small mass, then near most points and at most scales it is close, after rescaling, to a function that omits $\Sigma_\eps$. We make this precise with a local inequality (Lemma~\ref{l:local}), which is proved by normal families, and an average over all points and scales. In a half-plane the rescalings are the affine maps $w\mapsto x+yw$, and the average is an exact change of variables (Lemma~\ref{l:average}). We find that, for every $f$ and without any normalization, at least a fixed part of the mass of $f$ lies in a fixed compact disc, unless the sector carries a fixed part of the mass (Proposition~\ref{p:noescape}). The normalization $f(0)=0$ is used only at the end, where it excludes the constants.
+ 
+ \subsection{What remains open}
+-The constant $\delta(\eps)$ is obtained by compactness; except for the wide sectors of \cite{Iva} we have no explicit lower bound for it. The function $f(z)=z$ shows that $\delta(\eps)\le\eps/\pi$. We do not know the order of the best constant as $\eps\to0$.
++The constant $\delta(\eps)$ is obtained by compactness; except for the wide sectors of \cite{Iva} we have no explicit lower bound for it. The function $f(z)=z$ shows that $\delta(\eps)\le\eps/\pi$, and Remark~\ref{r:small} shows that $\delta(\eps)\le24\eps^2$ for $\eps\le\frac18$. We do not know the order of the best constant as $\eps\to0$.
+ 
+ \section{A local inequality}\label{s:local}
+ 
+@@ -359,6 +359,14 @@
+ \]
+ As $\tau\in(0,1)$ is arbitrary, the limit is $0$. \qed
+ 
++\begin{remark}[small sectors]\label{r:small}
++\emph{For $0<\eps\le\frac18$ the best constant in Theorem~\ref{t:main} is at most $24\eps^2$, even for univalent functions.} Let $\alpha=2-2\eps/\pi$, so that $\frac{19}{10}<\alpha<2$, and let $f(z)=1-(1-z)^{-\alpha}$. This function is univalent in $\D$, $f(0)=0$ and $f\in L^1_a$. We write $1-z=te^{i\phi}$; then $\D$ is given by $|\phi|<\frac\pi2$ and $0<t<2\cos\phi$. For $t\le\frac12$ and $|\phi|\le\frac\pi4$ we have $|f(z)|\ge t^{-\alpha}-1\ge\frac12t^{-\alpha}$, and therefore
++\[
++\|f\|_1\ge\frac\pi4\int_0^{1/2}t^{1-\alpha}\,dt=\frac{\pi^2}{8\eps}\,2^{-2\eps/\pi}\ge\frac1\eps .
++\]
++Let now $f(z)\in\Sigma_\eps$. Put $x=\alpha(\frac\pi2-|\phi|)\in(0,\pi-\eps]$. Then $-(1-z)^{-\alpha}$ or its conjugate is $\omega=t^{-\alpha}e^{i(\eps+x)}$, and $1+\omega$ has an argument in $[0,\eps)$. So $e^{-i\eps}(1+\omega)$ has a negative imaginary part, that is, $\sin x<t^\alpha\sin\eps$. If $x\le\frac\pi2$, it follows that $\frac{2x}\pi<t^\alpha\eps$; since $t<2\cos\phi\le\frac{2x}\alpha$, this gives $\frac\alpha\pi<t^{\alpha-1}\eps<2\eps\le\frac14$, which is false. So $x>\frac\pi2$, and $\pi-x=\alpha|\phi|+\eps$ lies in $[\eps,\frac\pi2)$. Hence $\frac2\pi(\alpha|\phi|+\eps)\le\sin x<t^\alpha\eps<4\eps$, so that $|\phi|<4\eps$, and $t^\alpha>\sin(\alpha|\phi|+\eps)/\sin\eps\ge1$, so that $1<t<2$ and $|f(z)|<2$. Therefore the mass of $f$ in the sector is at most $2\int_{-4\eps}^{4\eps}\int_1^2t\,dt\,d\phi=24\eps$.
++\end{remark}
++
+ \section{Extremal dilatations}\label{s:extremal}
+ 
+ We use the following theorem. The necessity of the condition is due to Hamilton \cite[Theorem~1]{Ha}. Krushkal \cite{Kr} found it independently, according to \cite[\S2.1]{Re} for dilatations of constant modulus. The sufficiency is due to Reich and Strebel \cite{RS}; compare \cite[Theorem~1.2]{MS}. For Corollary~\ref{c:extremal} we need only the necessity, without a restriction on the modulus.

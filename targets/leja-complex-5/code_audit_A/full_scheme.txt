@@ -1,0 +1,6 @@
+# Curated by Paata Ivanisvili
+square    m=128 tau 1.0 max  K= 2 h=2.0 | error 1.7e-03 | M-V(y): 8.6 7.9 2.4 1.0 1.5 -5.3 -3.4 -2.4 -1.6 | bound (5.5): 121 120 107 112 116 109 115 117 112 | N: 39 38 27 42 40 39 39 42 29 of 128 | sum gamma near <= 105.4, sum p <= 3.60, sum theta <= 1.85, theta-cost <= 11.7
+square    m=128 tau 1.0 max  K= 4 h=2.0 | error 1.0e-03 | M-V(y): 8.6 7.9 2.4 1.0 1.5 -5.3 -3.4 -2.4 -1.6 | bound (5.5): 123 123 118 119 125 111 118 125 126 | N: 42 42 44 76 72 42 43 76 47 of 128 | sum gamma near <= 113.8, sum p <= 3.95, sum theta <= 1.11, theta-cost <= 6.5
+square    m=256 tau 1.0 max  K= 4 h=2.0 | error 2.6e-02 | M-V(y): 8.5 5.4 4.5 1.1 1.8 -5.3 -6.4 -4.8 -0.3 | bound (5.5): 132 140 131 130 137 121 132 111 144 | N: 46 47 55 84 81 46 47 59 84 of 256 | sum gamma near <= 127.5, sum p <= 4.59, sum theta <= 1.70, theta-cost <= 9.9
+
+# stopped by a time limit of 200 s after three of the twelve cases

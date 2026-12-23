@@ -1,0 +1,91 @@
+--- a/main.tex
++++ b/main.tex
+@@ -99,3 +99,3 @@
+ 
+-A \emph{blow-down} of $\mu$ is a weak limit of the measures $A\mapsto R_i^{-n}\mu(x_0+R_iA)$ with $R_i\to\infty$. So it is enough that one blow-down of $\mu$ is close to an $n$-plane.
++A \emph{blow-down} of $\mu$ is a weak limit of the measures $A\mapsto R_i^{-n}\mu(x_0+R_iA)$ with $R_i\to\infty$. So it is enough that one blow-down of $\mu$ is close to an $n$-plane. For $n=1$, this and Menger's curvature give a positive answer to the question of Jaye and Nazarov in every dimension $d\ge2$; see Section~\ref{ss:dimone}.
+ 
+@@ -642,2 +642,77 @@
+ 
++\subsection{Dimension one}\label{ss:dimone}
++For $n=1$ the question of Jaye and Nazarov has a positive answer in every dimension.
++
++\begin{proposition}\label{pr:dimone}
++Let $d\ge2$, and let $\mu$ be a $1$-AD-regular measure on $\R^d$ that is reflectionless for the $1$-dimensional Riesz transform. Then $\mu$ is flat.
++\end{proposition}
++
++For $d=2$ this is contained in Theorem~\ref{th:main}. For $d\ge3$ we derive it from Theorem~\ref{th:blowdown} with the help of Menger's curvature. We do not know another written proof for $d\ge3$. In this subsection $n=1$ and $K(x)=x/|x|^2$. For pairwise different points $x,y,z$ let $c(x,y,z)$ be the inverse of the radius of the circle through these points; $c(x,y,z)=0$ if they lie on a line. Melnikov \cite{Mel95} found the identity
++\begin{equation}\label{eq:menger}
++K(x-y)\cdot K(x-z)+K(y-x)\cdot K(y-z)+K(z-x)\cdot K(z-y)=\tfrac12\,c(x,y,z)^2 .
++\end{equation}
++
++\begin{lemma}\label{le:curv}
++Let $\mu\in\cR(d,1,c_0,C_0)$ and $0\in\Sigma$. Then $\int_{B_1}\iint c(x,y,z)^2\,d\mu(y)\,d\mu(z)\,d\mu(x)\le C$.
++\end{lemma}
++
++\begin{proof}
++Let $0<\eps<1$, $R\ge8$ and $K_\eps(x)=x\max(|x|,\eps)^{-2}$. This function is odd, $K_\eps(x)=K(x)$ for $|x|\ge\eps$, $|K_\eps(x)|\le\max(|x|,\eps)^{-1}$, and since $|K(x)-K(y)|=|x-y|/(|x||y|)$,
++\begin{equation}\label{eq:Keps}
++|K_\eps(x)-K_\eps(y)|\le|x-y|\,\max\bigl(\eps,\min(|x|,|y|)\bigr)^{-2}.
++\end{equation}
++Let $\varphi(x)=\varphi_0(|x|)$ and $\chi(x)=\varphi_0(|x|/R)$ with $\varphi_0$ from the proof of Lemma~\ref{le:trunc}, $E=B_{4R}$, and
++\[
++p(y)=\int K_\eps(y-x)\varphi(x)\,d\mu(x),\qquad q(y)=\int K_\eps(y-z)\chi(z)\,d\mu(z),\qquad q_E(y)=\int_EK_\eps(y-z)\,d\mu(z).
++\]
++
++\emph{Step 1: bounds.} By Lemma~\ref{le:trunc}, $\bigl|\int_{|y-z|<s}K_\eps(y-z)\,d\mu(z)\bigr|\le C$ for $y\in\Sigma$ and $s>0$. Since $|\chi(z)-\chi(y)|\le|z-y|/R$, it follows that
++\[
++|q(y)|\le C+\int_{|y-z|<R}|K_\eps(y-z)||\chi(z)-\chi(y)|\,d\mu(z)+\frac{\mu(B_{2R})}R\le C\qquad(y\in\Sigma).
++\]
++In the same way $|p|\le C$ on $\Sigma$ and $|q_E|\le C$ on $\Sigma\cap B_{2R}$. Moreover $|p(y)|\le C/|y|$ for $|y|\ge4$. If $|y-z|<\eps$, then \eqref{eq:Keps} gives
++\[
++|p(y)-p(z)|\le\ell(y)\,|y-z|,\qquad\ell(y)=4\int\max(\eps,|y-x|)^{-2}\varphi(x)\,d\mu(x),
++\]
++and by \eqref{eq:annuli} $\ell\le C/\eps$ everywhere and $\ell(y)\le C|y|^{-2}$ for $|y|\ge4$. So for the vector field $F=\chi p$ and for $y,z\in\Sigma$
++\begin{equation}\label{eq:Fbounds}
++|F(y)|\le\frac C{1+|y|},\qquad|F(y)-F(z)|\le\Bigl(\frac CR+\ell(y)\Bigr)|y-z|\ \text{ if }|y-z|<\eps,\qquad\int_E\Bigl(\frac1R+\ell\Bigr)d\mu\le\frac C\eps .
++\end{equation}
++Let $a=\int F\,d\mu$. Since $K_\eps$ is odd, $a=-\int\varphi q\,d\mu$, and therefore $|a|\le C$.
++
++\emph{Step 2: $|\int F\cdot q_E\,d\mu|\le C$.} Here we use that $\mu$ is reflectionless. Let $m=\int\varphi\,d\mu$ and $f_i=F_i-a_i\varphi/m$ for $1\le i\le d$. These functions are Lipschitz with compact support, and $\int f_i\,d\mu=0$. We take the $i$-th component of \eqref{eq:IE3} for $f_i$ and $E$ and add over $i$:
++\[
++\sum_iI_E(F_i)_i=\frac1m\sum_ia_i\,I_E(\varphi)_i-\sum_i\int_{\R^d\setminus E}(g_{f_i})_i\,d\mu .
++\]
++By the proof of Lemma~\ref{le:trunc}, $|I_E(\varphi)|\le Cm$. For $|\xi|\ge4R$ and $|y|\le2R$ we have $|K(\xi-y)-K(\xi)|\le2|y||\xi|^{-2}$, and $|y||f_i(y)|\le C$ on $\Sigma$. So $|g_{f_i}(\xi)|\le CR|\xi|^{-2}$, and by \eqref{eq:annuli} the last sum is bounded. Hence $|\sum_iI_E(F_i)_i|\le C$. Since $K$ and $K_\eps$ are odd,
++\[
++\int F\cdot q_E\,d\mu+\sum_iI_E(F_i)_i=\frac12\iint_{E\times E}\bigl(K_\eps(y-z)-K(y-z)\bigr)\cdot\bigl(F(y)-F(z)\bigr)\,d\mu(y)\,d\mu(z).
++\]
++The integrand vanishes for $|y-z|\ge\eps$. For $|y-z|<\eps$ it is at most $C/R+\ell(y)$ by \eqref{eq:Fbounds}, because $|K_\eps-K|\le|K|$. So the right side is at most $C\eps\int_E(1/R+\ell)\,d\mu\le C$.
++
++\emph{Step 3: $|\int F\cdot q\,d\mu|\le C$.} Let $W=q_E-q$, so $W(y)=\int_E(1-\chi(z))K_\eps(y-z)\,d\mu(z)$. By Step~1, $|W|\le C$ on $\Sigma\cap B_{2R}$. If $|y|<R/2$, then only points $z$ with $|z|\ge R$ contribute to $W(y)$ and $W(0)$, so $|W(y)-W(0)|\le\int_{|z|\ge R}2|y||z|^{-2}\,d\mu(z)\le C|y|/R$. With \eqref{eq:Fbounds} we get
++\[
++\Bigl|\int F\cdot W\,d\mu\Bigr|\le|W(0)||a|+\frac CR\int_{B_{R/2}}|y||F|\,d\mu+C\int_{R/2\le|y|\le2R}|F|\,d\mu\le C .
++\]
++
++\emph{Step 4: the curvature.} Let $s_\eps(x,y,z)$ be the left side of \eqref{eq:menger} with $K_\eps$ in place of $K$. By the symmetry in $y$ and $z$,
++\[
++\iiint s_\eps(x,y,z)\,\varphi(x)\chi(y)\chi(z)\,d\mu(x)\,d\mu(y)\,d\mu(z)=\int\varphi|q|^2\,d\mu+2\int F\cdot q\,d\mu\le C .
++\]
++If $|x-y|<\eps$, then $\max(\eps,|y-z|)\ge\frac12\max(\eps,|x-z|)$, and \eqref{eq:Keps} gives
++\[
++|s_\eps|\le|K_\eps(x-y)||K_\eps(x-z)-K_\eps(y-z)|+|K_\eps(z-x)||K_\eps(z-y)|\le8\max(\eps,|x-z|)^{-2} .
++\]
++Since $\mu(B(x,\eps))\le C\eps$ and $\int\max(\eps,|x-z|)^{-2}\,d\mu(z)\le C/\eps$, the integral of $|s_\eps|\varphi(x)\chi(y)\chi(z)$ over $\{|x-y|<\eps\}$ is at most $C$. The sets $\{|x-z|<\eps\}$ and $\{|y-z|<\eps\}$ are treated in the same way. On the remaining set $s_\eps=\frac12c^2$. So the integral of $c(x,y,z)^2\varphi(x)\chi(y)\chi(z)$ over the set where all three distances are at least $\eps$ is at most $C$, uniformly in $\eps$ and $R$. Let $\eps\to0$ and $R\to\infty$.
++\end{proof}
++
++\begin{proof}[Proof of Proposition~\ref{pr:dimone}]
++By a translation let $0\in\Sigma$. By Lemma~\ref{le:curv} the integral $\iint c(x,y,z)^2\,d\mu(y)\,d\mu(z)$ is finite for some $x\in\Sigma$, and by another translation we may assume that $x=0$. By Lemma~\ref{le:compact} there are $R_i\to\infty$ such that the measures $\mu_i=\mu_{0,R_i}$ converge to a measure $\nu\in\cR$ with $0\in\supp\nu$. Let $\Theta\ge0$ be a continuous function with compact support in the set of all $(y,z)$ for which $0,y,z$ are pairwise different. Let $\eta>0$ be such that $|y|\ge\eta$ on $\supp\Theta$. The function $c(0,\cdot,\cdot)$ is continuous on $\supp\Theta$, and $c(0,y/R_i,z/R_i)=R_i\,c(0,y,z)$. So
++\begin{align*}
++\iint\Theta(y,z)\,c(0,y,z)^2\,d\nu(y)\,d\nu(z)&=\lim_{i\to\infty}\iint\Theta(y/R_i,z/R_i)\,c(0,y,z)^2\,d\mu(y)\,d\mu(z)\\
++&\le\max\Theta\cdot\lim_{i\to\infty}\iint_{\{|y|\ge\eta R_i\}}c(0,y,z)^2\,d\mu(y)\,d\mu(z)=0 .
++\end{align*}
++So $0,y,z$ lie on a line for all $y,z\in\supp\nu$, that is, $\supp\nu$ is contained in a line through $0$. By \eqref{eq:Elim}, $E(0,R_i)=E_{\mu_i}(0,1)\to0$. By Theorem~\ref{th:blowdown}, $\mu$ is flat.
++\end{proof}
++
+ \subsection*{Acknowledgments}
+@@ -665,2 +740,5 @@
+ 
++\bibitem{Mel95}
++M.~S.~Melnikov, \emph{Analytic capacity: a discrete approach and the curvature of measure}, Mat. Sb. \textbf{186} (1995), no.~6, 57--76; English transl.: Sb. Math. \textbf{186} (1995), no.~6, 827--846.
++
+ \bibitem{MMV96}

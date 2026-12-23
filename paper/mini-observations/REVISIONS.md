@@ -369,3 +369,62 @@ introduction's summary of §2 is also unchanged.
   line, and there are no e-mail addresses.
 - Files edited: `main.tex`, `main.pdf`, `STATUS.md` (part "Version 2 (correction)" appended, then extended) and this
   file (this section appended, then extended). The audit files are untouched. No git write commands were run.
+
+## Version 2.1 (21:50 PT, 21 December 2026): status of the range 1 < p < n/(n−2) in §3
+
+Reason: the paper called this range open as far as we know; it has been settled since (sheet N023, `targets/centered-lerner-inequality/AUDIT.md`).
+Two places of `main.tex` differ from version 2.
+
+1. §3 "Scope and novelty".
+   - Old: "For balls and $n\ge3$ it holds for $p$ sufficiently close to $1$ \cite[\S1]{IZ}, \cite[\S1]{Zb}, and the full range $1<p<n/(n-2)$ is, as far as we know, open."
+   - New: "For balls and $n\ge3$ it holds for $p$ sufficiently close to $1$ \cite[\S1]{IZ}, \cite[\S1]{Zb}; the full range $1<p<n/(n-2)$ was open when this paper was written, and
+     the inequality has been proved there since, for all $K$, with a constant independent of $K$ \cite{N023}."
+2. Bibliography: new entry [N023] (problem sheet N023, with proof, December 2026), in the form used for sheet N095 in `paper/nodal-upper-tail-ensembles`.
+
+The abstract, the introduction and Remark 3.2 say only that the endpoint lies outside the range asked about, and that the truncation gives no information inside the range; they stay correct.
+Build: four pdflatex passes in a scratch directory, `TZ=America/Los_Angeles`; no warnings, no over- or underfull boxes, no undefined references. 9 pages, metadata unchanged.
+md5: `main.tex` 19b5867b52c91009a069ed8b1fcae276, `main.pdf` fa734ae1f14c1aee89209243c0fee2e0.
+
+## Version 2.2 (01:31 PT, 22 December 2026): the one-sided (separated) bump conjecture is proved; the paper stays FINAL
+
+Reason: order of the coordinator of 22 December 2026 (status sentences that recent results made outdated), item 3; sheets N020 and N021.
+
+1. Version line on the first page.
+   - Old: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`
+   - New: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Version 2.2, 22 December 2026}`
+2. Section 1, "Scope and novelty", the separated bump conjecture.
+   - Old: `imply the bound. It
+is open in the refereed literature; Lerner \cite{Ler22} writes ``This conjecture is still
+open.'' A recent unrefereed preprint \cite{Zho} claims a proof in $L^2$ for a class of doubling
+Young functions, first for sparse operators and then, through sparse domination, for
+Calder\'on--Zygmund operators, and outlines an argument that removes the doubling assumption; we
+have not checked it. Our example`
+   - New: `imply the bound.
+Lerner \cite{Ler22} wrote in 2022: ``This conjecture is still open.'' It has been proved since, for
+every convex increasing $\Phi$ with $\int^\infty\dd t/\Phi(t)<\infty$, in every dimension. The first
+complete proof for all Young functions and all $1<p<\infty$ is due to M.~Pavlov \cite{Pav} (public
+since 20 December 2026). Before, Y.~Zhou \cite{Zho} (October and November 2026) proved the
+conjecture for a class of doubling $\Phi$ and outlined the general case. Both are unrefereed preprints. An independent
+and shorter proof of 21 December 2026 is on the problem sheet \cite{N020}. Our example`
+3. Bibliography, entry [Zho].
+   - Old: `unrefereed preprint (2026),
+arXiv:2610.35949.`
+   - New: `unrefereed preprint
+(24 October 2026; version~2 of 8 November 2026), arXiv:2610.35949.`
+4. Bibliography, new entry [N020].
+   - Old: `\bibitem[N023]{N023}`
+   - New: `\bibitem[N020]{N020}
+Curated by Paata Ivanisvili, \emph{The one-sided (separated) bump conjecture}, problem sheet N020 (with proof) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+
+\bibitem[N023]{N023}`
+5. Bibliography, new entry [Pav].
+   - Old: `\bibitem[P\'er94]{Per94}`
+   - New: `\bibitem[Pav]{Pav}
+M.~Pavlov, \emph{Entropy packing and the separated Orlicz bump conjecture}, unrefereed preprint, version~1.0 (public since 20 December 2026), Zenodo, DOI 10.5281/zenodo.25449018.
+
+\bibitem[P\'er94]{Per94}`
+
+No theorem, proof or number of a statement changed; the acknowledgment is unchanged.
+
+md5: `main.tex` 05acc92e18ced697129cf410f2b85cc8, `main.pdf` 6b117fcea10ce1cc7b5d9d2045cdd038. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.

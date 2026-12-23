@@ -1,0 +1,9 @@
+1. Lemma 3.1: 12 sites tested, 12 vacancies with four neighbours on the path, violations 0
+2a. rooms of side 5, 9, 13, 17, 41, 81: Hamiltonian paths between the middles of the two sides, different from the mirror image
+2b. K_0 = 60, m_1 = 5: J = 24, |H| = 698 = 0.194 K_0^2, doors with exactly two open neighbours, rooms closed otherwise: True
+2b. K_0 = 151, m_1 = 5: J = 440, |H| = 11732 = 0.515 K_0^2, doors with exactly two open neighbours, rooms closed otherwise: True
+2b. K_0 = 200, m_1 = 9: J = 288, |H| = 23982 = 0.600 K_0^2, doors with exactly two open neighbours, rooms closed otherwise: True
+2b. K_0 = 301, m_1 = 13: J = 400, |H| = 68586 = 0.757 K_0^2, doors with exactly two open neighbours, rooms closed otherwise: True
+2b. K_0 = 700, m_1 = 41: J = 256, |H| = 431906 = 0.881 K_0^2, doors with exactly two open neighbours, rooms closed otherwise: True
+3. Lemma 4.2: fingers correct for sides 40, 60; side 1000: 490 positions, heights 492 and 494, lengths 1976 to 968256
+4. Section 5.3 on the level of blocks: 300 random configurations: R, R' connected with connected complement, boundary blocks good, good blocks join R' with the complement of R

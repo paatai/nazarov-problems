@@ -1,0 +1,23 @@
+(1) quotient of (I) and D(K)/(16 n), smooth bodies, amplitude 1e-3
+n =  3: 55.96 12.01 16.26 14.21
+n =  4: 51.15 18.29 23.27 20.51
+n =  6: 45.66 24.37 28.62 26.68
+n = 10: 40.68 28.62 31.15 31.11
+    non-smooth: unit ball without two caps of radius eps, and convex hull of the ball and two points +-1/cos(eps)
+n =  3 caps eps 0.4: (I) = 4.693e-03, (I)/(D(K)/(16n)) = 39.07 | n =  3 hull eps 0.4: (I) = 2.846e-03, (I)/(D(K)/(16n)) = 23.69
+n =  3 caps eps 0.2: (I) = 3.216e-04, (I)/(D(K)/(16n)) = 39.63 | n =  3 hull eps 0.2: (I) = 1.936e-04, (I)/(D(K)/(16n)) = 23.86
+n =  3 caps eps 0.1: (I) = 2.064e-05, (I)/(D(K)/(16n)) = 39.90 | n =  3 hull eps 0.1: (I) = 1.240e-05, (I)/(D(K)/(16n)) = 23.96
+n =  4 caps eps 0.4: (I) = 1.678e-03, (I)/(D(K)/(16n)) = 46.23 | n =  4 hull eps 0.4: (I) = 7.379e-04, (I)/(D(K)/(16n)) = 20.34
+n =  4 caps eps 0.2: (I) = 5.875e-05, (I)/(D(K)/(16n)) = 47.49 | n =  4 hull eps 0.2: (I) = 2.605e-05, (I)/(D(K)/(16n)) = 21.05
+n =  4 caps eps 0.1: (I) = 1.891e-06, (I)/(D(K)/(16n)) = 47.87 | n =  4 hull eps 0.1: (I) = 8.400e-07, (I)/(D(K)/(16n)) = 21.26
+n =  6 caps eps 0.4: (I) = 2.167e-04, (I)/(D(K)/(16n)) = 60.94 | n =  6 hull eps 0.4: (I) = 6.290e-05, (I)/(D(K)/(16n)) = 17.69
+n =  6 caps eps 0.2: (I) = 1.969e-06, (I)/(D(K)/(16n)) = 63.22 | n =  6 hull eps 0.2: (I) = 5.859e-07, (I)/(D(K)/(16n)) = 18.81
+n =  6 caps eps 0.1: (I) = 1.597e-08, (I)/(D(K)/(16n)) = 63.81 | n =  6 hull eps 0.1: (I) = 4.781e-09, (I)/(D(K)/(16n)) = 19.10
+n = 10 caps eps 0.4: (I) = 3.942e-06, (I)/(D(K)/(16n)) = 90.55 | n = 10 hull eps 0.4: (I) = 6.930e-07, (I)/(D(K)/(16n)) = 15.92
+n = 10 caps eps 0.2: (I) = 2.414e-09, (I)/(D(K)/(16n)) = 94.63 | n = 10 hull eps 0.2: (I) = 4.413e-10, (I)/(D(K)/(16n)) = 17.30
+n = 10 caps eps 0.1: (I) = 1.247e-12, (I)/(D(K)/(16n)) = 95.67 | n = 10 hull eps 0.1: (I) = 2.301e-13, (I)/(D(K)/(16n)) = 17.66
+(2) linearized equation: (2n - L_k) = q (1 + m_k); critical q for k = 4, 6, 8, 10 (all negative, so no q >= 0 is critical)
+n =  3: ['-8.0', '-96.0', '-42.7', '-204.8']
+n =  4: ['-10.0', '-70.0', '-54.0', '-154.0']
+n =  6: ['-14.0', '-63.0', '-72.9', '-143.0']
+n = 10: ['-22.0', '-71.5', '-103.0', '-164.3']

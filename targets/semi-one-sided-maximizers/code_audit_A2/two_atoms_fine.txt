@@ -1,0 +1,28 @@
+two atoms of equal mass, fine grid (two_atoms_fine.cpp)
+(m_3): largest quotient 0.999874107 at M = 7943.282, b/pi = 0.5000000; local maxima > 1+1e-9: 0
+(m_4): largest quotient 0.999874107 at M = 7943.282, b/pi = 0.5000000; local maxima > 1+1e-9: 0
+(m_5): largest quotient 0.999748199 at M = 7943.282, b/pi = 0.5000000; local maxima > 1+1e-9: 0
+(m_6): largest quotient 0.999748199 at M = 7943.282, b/pi = 0.5000000; local maxima > 1+1e-9: 0
+(m_7): largest quotient 0.999622275 at M = 7943.282, b/pi = 0.5000000; local maxima > 1+1e-9: 0
+(m_8): largest quotient 0.999622275 at M = 7943.282, b/pi = 0.5000000; local maxima > 1+1e-9: 0
+(m_9): largest quotient 0.999496335 at M = 7943.282, b/pi = 0.5000000; local maxima > 1+1e-9: 0
+(m_10): largest quotient 0.999496335 at M = 7943.282, b/pi = 0.5000000; local maxima > 1+1e-9: 0
+(m_11): largest quotient 0.999370379 at M = 7943.282, b/pi = 0.5000000; local maxima > 1+1e-9: 0
+(m_12): largest quotient 0.999370379 at M = 7943.282, b/pi = 0.5000000; local maxima > 1+1e-9: 0
+(S-min) K={2,3}: largest quotient 1.005766918 at M = 630.957, b/pi = 0.4875515; local maxima > 1+1e-9: 38 (smallest M of the grid: 125.893)
+(S-min) K={1,3}: largest quotient 1.000000000 at M = 0.316, b/pi = 0.5000000; local maxima > 1+1e-9: 0
+(S-min) K={3,4}: largest quotient 1.000000000 at M = 1.000, b/pi = 0.5000000; local maxima > 1+1e-9: 0
+(S-min) K={1,4}: largest quotient 1.000000000 at M = 1.000, b/pi = 0.5000000; local maxima > 1+1e-9: 0
+(S-min) K={2,5}: largest quotient 1.000802310 at M = 7943.282, b/pi = 0.4977184; local maxima > 1+1e-9: 10 (smallest M of the grid: 3162.278)
+(S-min) K={3,5}: largest quotient 1.000000000 at M = 0.794, b/pi = 0.5000000; local maxima > 1+1e-9: 0
+(S-min) K={4,5}: largest quotient 1.001110132 at M = 7943.282, b/pi = 0.4969049; local maxima > 1+1e-9: 10 (smallest M of the grid: 3162.278)
+(S-min) K={2,3,4}: largest quotient 1.006255009 at M = 794.328, b/pi = 0.4806554; local maxima > 1+1e-9: 38 (smallest M of the grid: 125.893)
+(S-min) M = 40: largest quotient 0.98458548 at b/pi = 0.54672170
+(S-min) M = 60: largest quotient 0.99231522 at b/pi = 0.53871735
+(S-min) M = 80: largest quotient 0.99636577 at b/pi = 0.46618288
+(S-min) M = 90: largest quotient 0.99773392 at b/pi = 0.53198184
+(S-min) M = 100: largest quotient 0.99883020 at b/pi = 0.53041940
+(S-min) M = 110: largest quotient 0.99972542 at b/pi = 0.47093198
+(S-min) M = 120: largest quotient 1.00046790 at b/pi = 0.47211606
+(S-min) M = 150: largest quotient 1.00207602 at b/pi = 0.52505282
+(S-min) M = 200: largest quotient 1.00360761 at b/pi = 0.47819398

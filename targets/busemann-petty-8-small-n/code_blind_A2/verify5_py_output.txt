@@ -1,0 +1,16 @@
+Curated by Paata Ivanisvili
+python3 verify5.py certificate5.json
+lambda_max = [2.21915140228 +/- 1.30e-12]
+covering of (lambda,N,r0): complete
+strips 46 of 46 proved
+record 50, 0 failed, 1s
+record 100, 0 failed, 2s
+record 150, 0 failed, 3s
+record 200, 0 failed, 4s
+record 250, 0 failed, 5s
+record 300, 0 failed, 6s
+record 350, 0 failed, 7s
+record 400, 0 failed, 8s
+record 450, 0 failed, 9s
+records 0..463 of 464 checked, 0 failed, 98739 boxes, 9 s
+ALL VERIFIED

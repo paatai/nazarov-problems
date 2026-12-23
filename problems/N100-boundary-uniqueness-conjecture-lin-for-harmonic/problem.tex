@@ -70,21 +70,30 @@ the boundary, such that $h$ and $\nabla h$ both vanish on a boundary set of posi
 \cite{AEK95}); $C^{1,\alpha}$ and $C^{1,\mathrm{Dini}}$ domains (Adolfsson--Escauriaza \cite{AE97};
 Kukavica--Nystr\"om \cite{KN98}); $C^1$ domains and Lipschitz domains with small constant (Tolsa \cite{Tol23});
 quasiconvex Lipschitz domains, including divergence-form operators with Lipschitz coefficients (Cai \cite{Cai25}); all
-planar Lipschitz domains (by complex analysis) and planar chord-arc domains (Vita \cite{Vit26}).
+planar Lipschitz domains (by complex analysis) and planar chord-arc domains (Vita \cite{Vit26}). Before the results for $C^1$ and quasiconvex
+domains, Escauriaza \cite{Esc97} (1997) recorded the conjecture as known when the boundary is locally the graph of a function $\varphi$ such
+that, for some $M<\infty$ and $\alpha>0$,
+\[
+(x-y)\cdot\nabla\varphi(x)\ge\varphi(x)-\varphi(y)-M|x-y|^{1+\alpha}\qquad\text{for all }x,y,
+\]
+for example when $\varphi$ is the sum of a convex function and a $C^{1,\alpha}$ function.
 \item \emph{Limits of the methods}: Gallegos \cite{Gal23}, with an example attributed to Tolsa, shows that Tolsa's
 statement in terms of $(d-1)$-dimensional Hausdorff measure cannot be improved for Lipschitz domains. Qin--Zhan
 \cite{QZ26} (Aug.~2026) construct a smooth Bourgain--Wolff-type example in the half-space whose boundary jet vanishes on
 a nowhere dense set of positive measure; it does not vanish on an open boundary set, so it does not contradict the
 conjecture.
 \item \emph{What remains}: general Lipschitz domains (large Lipschitz constant) in dimension $d\ge3$.
-\item \emph{Most recent confirmation of openness}: Zhu--Zhuge, Adv.\ Math.\ (2026) \cite{ZZ26}: ``The above full
+\item \emph{Most recent confirmation of openness}: Vita, Bull.\ Lond.\ Math.\ Soc.\ (2026) \cite{Vit26} (arXiv version of March 2026):
+``The conjecture in its generality is still open.'' Zhu--Zhuge, Adv.\ Math.\ (2026) \cite{ZZ26}: ``The above full
 conjecture is still open for $d\ge3$ in general Lipschitz domains.'' Tolsa's curriculum vitae (version of 23 Dec 2025)
 \cite{TolCV}: ``(the original question, still open, is for general Lipschitz domains)''. Kenig--Zhao's survey
 (La Matematica, Apr.~2026) \cite{KZ26} recalls that Lin ``raised the question of extending this to Lipschitz domains'',
 and that Tolsa covers ``$C^1$ (or Lipschitz with small constant)''.
 \item \emph{Attribution}: Tolsa \cite[\S1]{Tol23}: ``The preceding conjecture is an open problem which is already
 mentioned in Fang-Hua Lin's work \cite{Lin91}. It was later stated explicitly as a conjecture in the works by
-Adolfsson, Escauriaza, and Kenig \cite{AEK95}, \cite{AE97}''; this agrees with the Kenig--Zhao survey quoted above.
+Adolfsson, Escauriaza, and Kenig \cite{AEK95}, \cite{AE97}''; this agrees with the Kenig--Zhao survey quoted above. The same conjecture is
+also called the \emph{modified Bers conjecture} (Escauriaza \cite{Esc97}): the original Bers conjecture did not assume that $h$ vanishes on
+an open part of the boundary, and it was disproved by the example of Bourgain and Wolff \cite{BW90}.
 \end{itemize}
 
 \section{Our progress}
@@ -136,6 +145,7 @@ Apraiz--Escauriaza--Wang--Zhang \cite[Remark~11]{AEWZ14} and Chen--Liu--Liu \cit
 \item Sub-cases already known:
 \begin{itemize}
 \item convex domains, in particular convex polyhedra \cite{AEK95};
+\item graphs of the sum of a convex and a $C^{1,\alpha}$ function \cite{Esc97}, a sub-case of (b) and (c);
 \item $C^1$ domains \cite{Tol23};
 \item quasiconvex domains \cite{Cai25}. These include bounded domains whose whole boundary is semiconvex, or is locally
 a maximum of finitely many $C^1$ graphs.
@@ -152,6 +162,7 @@ $c(\tau_0,L)>0$, where $L$ is the Lipschitz constant; otherwise a tilted frame w
 case is left open, and the conjecture remains open for general Lipschitz domains in $d\ge3$.
 
 The proofs in this section were generated using Grok Bot using Grok Build.
+All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
 
 \noindent Audit record: \texttt{targets/lin-boundary-uniqueness/AUDIT.md} (hostile audit and blind reconstruction,
 December 2026).
@@ -173,6 +184,8 @@ Rev.\ Mat.\ Iberoam.\ \textbf{11} (1995), no.~3, 513--525.
 Pure Appl.\ Math.\ \textbf{50} (1997), no.~10, 935--969.
 \bibitem{KN98} I.~Kukavica, K.~Nystr\"om, \emph{Unique continuation on the boundary for Dini domains}, Proc.\ Amer.\
 Math.\ Soc.\ \textbf{126} (1998), no.~2, 441--446.
+\bibitem{Esc97} L.~Escauriaza, \emph{The modified Bers conjecture}, in: Current Developments in Mathematics 1997 (open problems in analysis,
+collected by D.~Jerison), 225--226; DOI 10.4310/cdm.1997.v1997.n1.a14.
 \bibitem{Cai25} Y.~Cai, \emph{Unique continuation at the boundary for divergence form elliptic equations on quasiconvex
 domains}, J.\ Math.\ Phys.\ (2025), DOI 10.1063/5.0227056; arXiv:2405.05044.
 \bibitem{Vit26} S.~Vita, \emph{Boundary unique continuation in planar domains by conformal mapping}, Bull.\ Lond.\ Math.\

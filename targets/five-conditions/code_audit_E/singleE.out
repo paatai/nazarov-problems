@@ -1,0 +1,23 @@
+Ex 1' depth 6                      (1) 1.0000 | (2w) 1.0557 | (2v) 0.0000 | (Sw) rel 0.0000 mid 0.0000 full 0.0000 | (Sv) rel 0.0000 mid 0.0000 full 0.0000
+Ex 2' depth 6                      (1) 1.0000 | (2w) 0.2467 | (2v) 0.1854 | (Sw) rel 0.2391 mid 0.3177 full 0.3281 | (Sv) rel 0.2314 mid 0.3129 full 0.3228
+Ex 1' depth 9                      (1) 1.0000 | (2w) 2.0050 | (2v) 0.0000 | (Sw) rel 0.0000 mid 0.0000 full 0.0000 | (Sv) rel 0.0000 mid 0.0000 full 0.0000
+Ex 2' depth 9                      (1) 1.0000 | (2w) 0.3332 | (2v) 0.2352 | (Sw) rel 0.5904 mid 0.8616 full 0.9086 | (Sv) rel 0.5487 mid 0.8431 full 0.8790
+Ex 1' depth 12                     (1) 1.0000 | (2w) 3.0111 | (2v) 0.0000 | (Sw) rel 0.0000 mid 0.0000 full 0.0000 | (Sv) rel 0.0000 mid 0.0000 full 0.0000
+Ex 2' depth 12                     (1) 1.0000 | (2w) 0.4028 | (2v) 0.2621 | (Sw) rel 1.0530 mid 1.5888 full 1.6884 | (Sv) rel 0.9325 mid 1.5244 full 1.6044
+Ex 1': sum in (2w) at [0,1), partial sums over k<10^2,..,10^5: [2.647, 4.91, 7.208, 9.51] (grows like log n)
+Ex 2', depth 40000: (1) 1.000  (2w) 0.988  (2v) 0.318
+   (Sv) at I_m, m = [0, 1, 2, 3, 5, 10, 30, 100, 300, 1000, 3000, 10000]
+       relaxed [0.732, 1.99, 2.836, 3.523, 4.579, 6.241, 8.95, 11.44, 13.088, 14.287, 14.97, 15.42]
+       middle [0.732, 1.99, 2.949, 3.893, 5.73, 9.852, 20.742, 35.295, 45.986, 53.612, 57.832, 60.56]
+       full [0.732, 1.99, 2.95, 3.9, 5.766, 10.036, 21.585, 36.739, 47.261, 54.457, 58.362, 60.864]
+      subintervals of R_j, full: 0.449
+   (Sw) at I_m relaxed: [3.492, 6.983, 10.3, 13.372, 18.897, 30.326, 61.81, 125.383, 224.506, 395.912, 605.496, 768.615] ; divided by sqrt(m+1): [3.492, 4.938, 5.947, 6.686, 7.714, 9.144, 11.101, 12.476, 12.94, 12.514, 11.053, 7.686]
+   bounds of the text: (2w)<=2, (2v)<=13, (Sv) relaxed<=169
+=== Example 2 of the forward audit, direct sums
+L=2   (1) 0.2500 (2w) 1.0000 (2v) 0.1098 | (Sw) relaxed 0.560 | (Sv) relaxed, middle, full: 0.424 0.493 0.493, subintervals 0.124
+L=3   (1) 0.1111 (2w) 1.0000 (2v) 0.1626 | (Sw) relaxed 2.270 | (Sv) relaxed, middle, full: 1.346 1.902 1.902, subintervals 0.278
+L=8   (1) 0.0156 (2w) 1.0000 (2v) 0.1304 | (Sw) relaxed 21.261 | (Sv) relaxed, middle, full: 5.314 13.034 13.034, subintervals 0.441
+L=16  (1) 0.0039 (2w) 1.0000 (2v) 0.0772 | (Sw) relaxed 63.449 | (Sv) relaxed, middle, full: 7.070 24.518 24.518, subintervals 0.300
+L=32  (1) 0.0010 (2w) 1.0000 (2v) 0.0418 | (Sw) relaxed 153.924 | (Sv) relaxed, middle, full: 7.710 30.271 30.271, subintervals 0.165
+L=64  (1) 0.0002 (2w) 1.0000 (2v) 0.0217 | (Sw) relaxed 337.647 | (Sv) relaxed, middle, full: 8.014 31.882 31.882, subintervals 0.086
+min of w on [0,1): 0.6667, min of v (Ex 2'): 0.4991; sup of the coefficients: Ex 1' 1.2247, Ex 2' 1.7337

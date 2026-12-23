@@ -1,0 +1,12 @@
+Curated by Paata Ivanisvili
+Time: 03:59 PT, Tuesday 22 December 2026
+constructor_A.md md5 759292be1303be7dc7b22bdd0e528a74
+blind_statements_A.md md5 2559ddee7d9a246b6f5fe70bbc8f3df6
+
+Claims (d >= 3; h harmonic above the graph of f in the unit ball, h = 0 on the graph; Z(h) = set of boundary points in every neighbourhood of which h has zeros in the domain):
+1. There are c, tau_0 > 0 depending on d: for every tau <= tau_0 there are f with Lip f <= tau and h with Hausdorff dimension of Z(h) at least d-2+c*tau^2. So the first sentence of the question of Gallegos (is the dimension at most d-2 for Lipschitz domains with small constant?) has the answer no.
+2. For every modulus of continuity omega (nondecreasing, omega(r)/r nonincreasing, omega(0+)=0) with int_0^1 omega(r)^2 dr/r = infinity and every tau > 0 there are f in C^1 with |grad f| <= tau and modulus omega for grad f, and h, such that Z(h) is not sigma-finite for H^{d-2}. So in C^1 domains the bound d-2 for the dimension cannot be improved to finite measure.
+
+Status: main proof complete, re-read line by line; one hostile reading before this file found one repairable point (end points of the arc in Proposition 4.1) and cosmetic points, all repaired. Ready for hostile audit and blind reconstruction.
+Uses two verified results of the project: boundary-doubling-modulus (Lemma 4), boundary-singular-set-dimension (Lemma 2.2).
+Companion (converse direction): targets/boundary-sign-change-square-dini.

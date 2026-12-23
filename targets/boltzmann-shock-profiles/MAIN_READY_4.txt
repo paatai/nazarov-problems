@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+Target boltzmann-shock-profiles (problem N183), fourth report: structure of the hard-sphere profile.
+MAIN CLAIM (Theorem 6). The hard-sphere profile of Theorem 5 has bounded density, is uniformly continuous in x with values in L^1((1+|v|^2)dv), converges to M_-, M_+ in this space, has locally finite entropy, and solves the equation in the sense of distributions. This is the formulation of the problem in the list "AIM - Open Applied Problems" (2026), entry 378.
+Conditional on Theorem 5 (constructor_A2.md, md5 c901abeb73a17991e7e731b71d69dcaa).
+Not claimed: uniqueness, monotonicity, stability, smoothness, exponential convergence.
+Suggested blind target: blind_statements_A4.md.
+Time: 05:33 PT, 22 December 2026
+md5 of constructor_A4.md: 7f2f00c56f6e506a2bceca98f9e74e59

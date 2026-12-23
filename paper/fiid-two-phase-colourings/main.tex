@@ -1,0 +1,716 @@
+\documentclass{amsart}
+\usepackage[T1,OT1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Factor of i.i.d. colourings of the regular trees of degree 7 and 10},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\ph}{\varphi}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\chif}{\chi_{\mathrm{FIID}}}
+\newcommand{\chiG}{\chi^{\Gamma}_{\mathrm{FIID}}}
+\newcommand{\none}{\varnothing}
+\newcommand{\tim}{\tau}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\tr}{\mathsf r}
+\newcommand{\tb}{\mathsf b}
+\newcommand{\tc}{\mathsf c}
+\newcommand{\ts}{\mathsf s}
+\newcommand{\te}{\mathsf e}
+\DeclareMathOperator{\Aut}{Aut}
+
+\begin{document}
+
+\title[Factor of i.i.d.\ colourings of regular trees]{Factor of i.i.d.\ colourings\\ of the regular trees of degree $7$ and $10$}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 05C15, 60C05; Secondary 03E15, 05C80, 28D15, 37A50, 60G10, 65G30}
+\keywords{Factor of i.i.d.\ process, regular tree, proper colouring, measurable chromatic number, Bernoulli shift, free group, local algorithm, interval arithmetic}
+
+\begin{abstract}
+We label the vertices of the $d$-regular tree by independent uniform random variables and study proper colourings that are equivariant measurable functions of the labels. Lyons and Nazarov asked for the least number of colours. For large $d$ it is $(1+o(1))\,d/\log d$, by theorems of Bernshteyn and of Rahman and Vir\'ag; exact values were known only for $d=3,4,6$. We prove that the number is $4$ for $d=7$ and $5$ for $d=10$. It follows that the Schreier graph of the Bernoulli shift of the free group $F_5$ has measurable chromatic number $5$. (For $F_2$ and $F_3$ this number is $3$ and $4$, by a companion paper; the value for $F_2$ answers a question of Thornton.) The colourings are constructed in two phases. A local rule with one hundred rounds, which prefers vertices with few available neighbours, produces one large colour class. Then the remaining forest is coloured by a greedy rule in which a vertex takes its last available colour at once. The first phase leaves a branching structure with finitely many types of directed edges. We prove that the second phase is well defined on the infinite tree if a certain matrix, the derivative of an explicit polynomial map, has spectral radius less than one along a curve of fixed points. For $d=7$ and $d=10$ we verify this condition with interval arithmetic.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question}
+Let $d\ge3$, let $T_d$ be the $d$-regular tree and let $V$ be its vertex set. We give the vertices independent labels $\omega_v$, $v\in V$, with the uniform distribution on $[0,1]$. We write $\P$ for probability, $\E$ for expectation and $[k]$ for $\{1,\dots,k\}$; $\log$ is the natural logarithm. The automorphism group $\Aut(T_d)$ acts on $[0,1]^V$ and on $[k]^V$ by $(\gamma\omega)_v=\omega_{\gamma^{-1}v}$. Let $\Lambda$ be a subgroup of $\Aut(T_d)$ that acts transitively on $V$. A \emph{$\Lambda$-factor of i.i.d.\ proper $k$-colouring} of $T_d$ (for short: a \emph{$\Lambda$-FIID $k$-colouring}) is a measurable map $\ph\colon\Omega_1\to[k]^V$ with the following properties. The set $\Omega_1\subset[0,1]^V$ is measurable and invariant under $\Lambda$, and $\P(\Omega_1)=1$; for all $\omega\in\Omega_1$ and $\gamma\in\Lambda$ we have $\ph(\gamma\omega)=\gamma\ph(\omega)$; and for every $\omega\in\Omega_1$ adjacent vertices have different colours in $\ph(\omega)$. Let $\chif(T_d)$ be the least $k$ for which $T_d$ has an $\Aut(T_d)$-FIID $k$-colouring. Lyons and Nazarov asked for this number \cite[Section~5]{LN}:
+\begin{quote}
+What is the minimum number of colors for a proper coloring that is an IID factor?
+\end{quote}
+
+Let $\Gamma$ be a group that acts simply transitively on $V$ by automorphisms of $T_d$. These groups are the free products of $a$ groups of order two and $b$ infinite cyclic groups with $a+2b=d$; the free group $F_n$ is an example for $d=2n$. Let $\chiG(T_d)$ be the least $k$ for which $T_d$ has a $\Gamma$-FIID $k$-colouring. Clearly $\chiG(T_d)\le\chif(T_d)$. The number $\chiG(T_d)$ is also the measurable chromatic number of the Schreier graph of the Bernoulli shift $\Gamma\curvearrowright[0,1]^\Gamma$; the definitions are recalled in Section~\ref{s:values}. Kechris and Marks \cite[Problem~6.61]{KM} ask for the measurable chromatic number of the shift of $F_n$, and for its approximate version, for all $n$. For $n=2$ this question is also in the list \cite[Problems~1.1 and~1.2]{AIM}, and Thornton \cite[Problem~4.1]{Th} asks: ``Does $F_2$ have a measurable $3$-coloring?'' The answers for $n=2$ and $n=3$ are $3$ and $4$, for both versions \cite[Corollary~1.4]{C}. So the answer to Thornton's question is yes. For the approximate version the value for $n=2$ and the upper bound for $n=3$ are due to Thornton \cite[Theorem~2.18]{Th}.
+
+\subsection{What was known}\label{ss:known}
+\emph{Large degree.} Asymptotically the question is answered in the literature: $\chif(T_d)=(1+o(1))\frac d{\log d}$ as $d\to\infty$. The upper bound follows from a theorem of Bernshteyn on Borel graphs without cycles of length at most four \cite[Theorem~3.9]{Ber3}. The lower bound follows from the theorem of Rahman and Vir\'ag \cite[Theorem~2.1]{RV} that an $\Aut(T_d)$-FIID independent set in $T_d$ has density at most $(1+o(1))\frac{\log d}d$. For the groups $\Gamma$ the upper bound was known before \cite[Theorem~1.1]{Ber}; the abstract of that paper says that this answers a question of Lyons and Nazarov. For $\Gamma=F_n$, $d=2n$, the lower bound for $\chiG(T_d)$ was deduced from \cite{RV} in \cite[Section~3]{Ber2}. See \cite[Section~1.2]{C} for details. The exact number is known for a few degrees only, and this paper is about exact values.
+
+\emph{Small degree.} The measurable Brooks theorem of Conley, Marks and Tucker-Drob \cite[Corollary~5.4]{CMT} gives $\chif(T_d)\le d$. In particular $\chif(T_3)=3$, since two colours do not suffice. Thornton \cite[Theorems~1.1 and~1.2]{Th} found $\Aut(T_4)$-FIID $4$-colourings and $\Aut(T_6)$-FIID $5$-colourings in which one of the colours has arbitrarily small probability. The companion paper \cite[Theorem~1.3]{C} contains the following values and bounds.
+\begin{equation}\label{eq:old}
+\begin{tabular}{lcccccc}
+\toprule
+$d$&$3$&$4$&$5$&$6$&$7,8,9$&$10,11,12$\\
+\midrule
+$\chif(T_d)$&$3$&$3$&$3$ or $4$&$4$&$4$ or $5$&$5$ or $6$\\
+\bottomrule
+\end{tabular}
+\end{equation}
+The same holds for $\chiG(T_d)$, for every $\Gamma$. The upper bounds come from a variant of an algorithm of Achlioptas and Molloy \cite{AMo} for random graphs. The vertices are treated in the order of independent uniform times. A vertex gets a colour that does not occur at its neighbours, and a vertex whose neighbours show all colours but one takes the last colour at once; we say that it is \emph{forced}. A forced vertex can force its neighbours, and so on. The rule is well defined on the infinite tree if an explicit polynomial inequality holds, which says that these chains are subcritical \cite[Theorem~1.1]{C}. For $k$ colours and degree $d$ the inequality fails if $(d,k)=(7,4)$ or $(d,k)=(10,5)$.
+
+\emph{Lower bounds.} If $T_d$ has a $\Gamma$-FIID $k$-colouring, then
+\begin{equation}\label{eq:lower}
+k\Bigl(1-\frac1k\Bigr)^{d/2}\ge1 .
+\end{equation}
+For random $d$-regular graphs this is the first moment bound of Molloy and Reed; a proof is given in \cite[Theorem~1.3]{SW2}. It carries over to FIID colourings, because local rules can be applied to random regular graphs. A complete proof for all groups $\Gamma$, also for approximate colourings, is in \cite[Theorem~1.5]{C}. For $\Aut(T_d)$ the inequality follows also from the entropy inequality for factors of i.i.d.\ in \cite{BGH}; for $d=6$ and $k=3$ this was observed in the unrefereed preprint \cite{Aro}.
+
+\emph{Random regular graphs.} Shi and Wormald \cite{SW2} proved that the chromatic number of a random $d$-regular graph is asymptotically almost surely $4$ or $5$ for $7\le d\le9$, and $5$ or $6$ for $d=10$. Kemkes, P\'erez-Gim\'enez and Wormald \cite[Theorem~1]{KPW} proved that it is asymptotically almost surely $5$ for $d=10$. They used the second moment method, which does not give a local rule. For $d=7$ we know no explicit statement that decides between $4$ and $5$; see question~(2) in Section~\ref{ss:open}.
+
+\subsection{Results}
+\begin{theorem}\label{t:main}
+We have
+\[
+\chif(T_7)=\chiG(T_7)=4\qquad\text{and}\qquad\chif(T_{10})=\chiG(T_{10})=5
+\]
+for all groups $\Gamma$ that act simply transitively on the vertices of $T_7$ and of $T_{10}$, respectively.
+\end{theorem}
+
+\begin{corollary}\label{c:free}
+Let $(K,\mu)$ be a standard probability space such that $\mu$ is not concentrated in one point. The Schreier graph of the Bernoulli shift $F_5\curvearrowright(K,\mu)^{F_5}$ with respect to the free generators has measurable chromatic number $5$. Its approximate measurable chromatic number is also $5$.
+\end{corollary}
+
+As far as we know, the colourings with four colours of $T_7$ and with five colours of $T_{10}$ are new. The lower bounds are \eqref{eq:lower}. With the values for $d=3$ \cite{CMT} and for $d=4,6$ \cite{C} we now have the following list of all exact values that are known to us. Here $\Gamma$ is any group that acts simply transitively on $V$.
+\begin{equation}\label{eq:new}
+\begin{tabular}{lccccc}
+\toprule
+$d$&$3$&$4$&$6$&$7$&$10$\\
+\midrule
+$\chif(T_d)=\chiG(T_d)$&$3$&$3$&$4$&$4$&$5$\\
+\bottomrule
+\end{tabular}
+\end{equation}
+In each of these cases the value is the least $k\ge3$ that satisfies \eqref{eq:lower}. The exact value is open for $d=5,8,9$ and for all $d\ge11$. The measurable chromatic number of the Bernoulli shift of $F_n$ is now known for $n=2,3,5$; it is $3$, $4$ and $5$, respectively.
+
+Theorem~\ref{t:main} follows from a criterion, Theorem~\ref{t:criterion}, which is proved without a computer, and from a finite computation with interval arithmetic that verifies the hypothesis of the criterion in two cases (Proposition~\ref{p:cases}).
+
+\subsection{The two phases}\label{ss:idea}
+\emph{First phase.} The greedy rule of \cite{C} treats all colours in the same way. So with four colours each colour class has density $\frac14$. Larger independent sets are known. In a greedy algorithm that was analysed by Wormald \cite{Wor} for random regular graphs, the next vertex of the independent set is always chosen among the vertices with the smallest number of available neighbours. A refinement by Duckworth and Zito \cite{DZ} gives the density $0.31068$ in random $7$-regular graphs. Hoppen and Wormald \cite{HW} transferred such results to all regular graphs of large girth, and they give this density in \cite[Table~8.1]{HW}. For this purpose they replaced the algorithms by local rules with finitely many rounds. In every round each vertex is selected with a small probability that depends on its current degree, and selected vertices that are too close to each other are given up. Our first phase is a rule of this kind with $100$ rounds. It gives an independent set $I$ of density $0.2986$ for $d=7$ and of density $0.2496$ for $d=10$, and this is one colour class.
+
+\emph{Second phase.} The remaining forest $F=T_d\setminus I$ has average degree about $4.02$ for $d=7$ and $6.67$ for $d=10$. It is coloured with $3$ and $4$ colours, respectively, by the greedy rule with forced colours. (By \cite{C} this rule succeeds with $3$ colours on $T_4$ and with $4$ colours on $T_6$.) Here the vertices with many neighbours in $F$ tend to come first.
+
+\emph{Why this can be analysed.} The first phase has finitely many rounds. For an edge of $F$ one has to record only in which round one of its ends was available for the last time, and what happened to the two ends in this round. Given this information, the two sides of the edge develop independently. So $F$ has a branching structure with finitely many types of directed edges, and there are explicit formulas for its generating functions. In \cite{C} the probability $x$ that a vertex is uncoloured at time $t$, seen from an uncoloured neighbour, satisfies a scalar equation $x=(1-t)g(x)$, and the chains of forced colourings are subcritical if $xg'(x)<g(x)$. Now $x$ is a vector with one component for each type, and there is an equation $x=G(x,t)$ with an explicit polynomial map $G$. The chains are subcritical if the matrix of the partial derivatives of $G$ with respect to $x$ has spectral radius less than one at the solution $x(t)$. We show that in this case the outcome of the second phase at a vertex, computed in a ball around it, does not change any more when the radius is large. This part of the proof follows \cite{C}.
+
+The first phase is studied in Section~\ref{s:first}. The second phase and the criterion are in Section~\ref{s:second}, the proof of the criterion is in Section~\ref{s:proof}. Section~\ref{s:check} contains the two cases $d=7$ and $d=10$, and Section~\ref{s:values} the proofs of Theorem~\ref{t:main} and Corollary~\ref{c:free}.
+
+\subsection{Open questions}\label{ss:open}
+(1) What is the exact value of $\chif(T_d)$ for $d=5,8,9$ and for $d\ge11$? In numerical experiments the rule of this paper, also with more rounds and with other parameters, failed for degree $8$ with four colours and for degree $11$ with five colours. (2) Is a random $7$-regular graph asymptotically almost surely $4$-colourable? Computations with the cavity method of statistical physics predict this even for the degrees $8$ and $9$ \cite[Table~I]{KrPW}. By a theorem in the unrefereed preprint \cite[Theorem~4.3]{CWZ} it is true if $7$ is smaller than a threshold that is defined there by a variational problem; the value of this threshold for four colours is not computed there. Theorem~\ref{t:main} gives less: since local rules can be applied to random regular graphs, for every $\eps>0$ a random $7$-regular graph on $n$ vertices has asymptotically almost surely a map from its vertices to $[4]$ with at most $\eps n$ monochromatic edges. (3) Is there a proof of Theorem~\ref{t:main} without a computer?
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\section{The first phase}\label{s:first}
+
+\subsection{The rule}\label{ss:rule1}
+Let $d\ge3$, $q\ge3$ and $J\ge1$ be integers and let $\theta_1,\dots,\theta_J\in[1,d+1]$ be real numbers, the \emph{thresholds}. We put
+\begin{equation}\label{eq:pi}
+\pi_n(i)=\min\{1,\max\{0,\theta_n-i\}\}\qquad(1\le n\le J,\ 0\le i\le d).
+\end{equation}
+The space $[0,1]$ with Lebesgue measure is isomorphic, up to null sets, to every finite product of such spaces and of finite sets with uniform measures. So we write
+\[
+\omega_v=(Y_{v,1},\dots,Y_{v,J},U'_v,\varsigma_v),
+\]
+where all these variables are independent, $Y_{v,1},\dots,Y_{v,J}$ and $U'_v$ are uniform on $(0,1)$, and $\varsigma_v$ is a uniformly random order of the $q$ colours in $[q]$. In the first phase only the variables $Y_{v,n}$ are used.
+
+Let $A_0=V$. In round $n=1,\dots,J$ a vertex $v\in A_{n-1}$ is \emph{activated} if $Y_{v,n}<\pi_n(i)$, where $i$ is the number of the neighbours of $v$ in $A_{n-1}$. Let $B_n$ be the set of the activated vertices, let $I_n$ be the set of all $v\in B_n$ without a neighbour in $B_n$, and let $A_n$ be the set of all $v\in A_{n-1}\setminus B_n$ without a neighbour in $I_n$. The vertices of $A_n$ are called \emph{available} after round $n$ and before round $n+1$. A vertex $v\in A_{n-1}$ that is not in $A_n$ leaves in round $n$ in one of three ways: it \emph{joins} $I$ if $v\in I_n$; it is \emph{blocked} if $v\in B_n\setminus I_n$; and it is \emph{removed} if $v\notin B_n$ and $v$ has a neighbour in $I_n$. We put
+\[
+I=I_1\cup\dots\cup I_J,\qquad F=V\setminus I .
+\]
+The set $I$ is independent. Indeed, let $v\in I_n$ and $w\in I_m$ be adjacent and $m\le n$. The case $m=n$ is impossible, because $w\in B_n$. If $m<n$, then $v\in A_{n-1}\subset A_m$ has no neighbour in $I_m$, a contradiction.
+
+\subsection{One side of an edge}\label{ss:side}
+We write $u\sim v$ if the vertices $u$ and $v$ are adjacent, and $(u,v)$ for the directed edge from $u$ to $v$. For $u\sim v$ let $V(u,v)$ be the set of all vertices $w$ such that the path from $u$ to $w$ passes through $v$, and let $\cL(u,v)$ be the $\sigma$-field generated by the labels of the vertices in $V(u,v)$. Then
+\begin{equation}\label{eq:branch}
+V(u,v)=\{v\}\cup\bigcup_{w\sim v,\,w\ne u}V(v,w),
+\end{equation}
+and this union is disjoint.
+
+The edge $uv$ is the only edge between $V(u,v)$ and its complement. So the first phase can be run on $V(u,v)$ alone if we prescribe what $u$ does. We use the following \emph{scripts} for $u$; in all of them $u$ does not join $I$.
+\begin{itemize}
+\item \emph{$u$ stays}: $u$ is available before every round, and it is never activated.
+\item \emph{$u$ is removed in round $n$}: $u$ is available before the rounds $1,\dots,n$ and is not activated in these rounds; it is not available before the later rounds.
+\item \emph{$u$ is blocked in round $n$}: $u$ is available before the rounds $1,\dots,n$; it is not activated in the rounds before round $n$, it is activated in round $n$ and does not join $I$; it is not available before the later rounds.
+\end{itemize}
+Given a script, the rule determines sets $A_m,B_m,I_m\subset V(u,v)$ as functions of the labels of the vertices in $V(u,v)$, with $A_0=V(u,v)$. If $u\in F$, then in the first phase on $T_d$ the vertex $u$ follows one of these scripts, and the intersections of the sets $A_m,B_m,I_m$ with $V(u,v)$ are the sets that belong to this script.
+
+For $1\le n\le J$ let $\cP_n(u,v)$ be the process on $V(u,v)$ with the script ``$u$ is removed in round $n$'', and let $\cP_n^*(u,v)$ be the process with the script ``$u$ is blocked in round $n$''. For $\cP_J(u,v)$ the script ``$u$ stays'' gives the same sets, because there is no later round. Let $A_m^{uv}$, $B_m^{uv}$, $I_m^{uv}$ be the sets of $\cP_J(u,v)$. The scripts differ only from round $n$ on, and the activation of $u$ in round $n$ has no influence on the activation of the other vertices in this round. So
+\begin{equation}\label{eq:same}
+\begin{gathered}
+\cP_J(u,v),\ \cP_n(u,v),\ \cP_n^*(u,v)\ \text{have the same sets }A_0,\dots,A_{n-1},B_1,\dots,B_n,I_1,\dots,I_{n-1},\\
+\cP_J(u,v),\ \cP_n(u,v)\ \text{have also the same sets }I_n,A_n .
+\end{gathered}
+\end{equation}
+For a process $\cP$ on $V(u,v)$ let $I[\cP]$ be the union of its sets $I_1,\dots,I_J$, and $F[\cP]=V(u,v)\setminus I[\cP]$.
+
+\smallskip
+\emph{Types.} For a vertex $v\notin I$ let $\ell(v)=n$ if $v$ leaves in round $n$, and $\ell(v)=J+1$ if $v\in A_J$. Let $u\sim v$ and $u,v\in F$, and let $n=\min\{\ell(u),\ell(v)\}$. The directed edge $(u,v)$ has the \emph{type}
+\begin{itemize}
+\item $\tr_n$ if $\ell(v)=n\le J$ and $v$ is removed;
+\item $\tb_n$ if $\ell(v)=n\le J$, $v$ is blocked, and $u$ is not activated in round $n$;
+\item $\tc_n$ if $n\le J$, and both $u$ and $v$ are activated in round $n$;
+\item $\ts_n$ if $\ell(u)=n<\ell(v)$;
+\item $\te$ if $n=J+1$.
+\end{itemize}
+So every directed edge of $F$ has exactly one type. Let $\cK_0$ be the set of these $4J+1$ types. The definition makes sense also for a process on $V(u,v)$ with a script for $u$ in which $v$ does not join $I$; here $\ell(u)=n$ if the script says that $u$ is removed or blocked in round $n$, and $\ell(u)=J+1$ if $u$ stays. For every type $\kappa$ we define a process $\cP^\kappa(u,v)$ on $V(u,v)$ and an event $V_\kappa(u,v)\in\cL(u,v)$ by Table~\ref{tab:types}. In all cases $v\in F[\cP^\kappa(u,v)]$ on the event $V_\kappa(u,v)$. For $\kappa=\tc_n$ this is true because $u$ is activated in round $n$ of $\cP_n^*(u,v)$.
+
+\begin{table}[ht]
+\caption{The types of a directed edge $(u,v)$}\label{tab:types}
+\begin{tabular}{lll}
+\toprule
+$\kappa$&$\cP^\kappa(u,v)$&the event $V_\kappa(u,v)$\\
+\midrule
+$\tr_n$&$\cP_n(u,v)$&$v\in A_{n-1}^{uv}\setminus B_n^{uv}$, and $v$ has a neighbour in $I_n^{uv}$\\
+$\tb_n$&$\cP_n(u,v)$&$v\in B_n^{uv}$, and $v$ has a neighbour in $B_n^{uv}$\\
+$\tc_n$&$\cP_n^*(u,v)$&$v\in B_n^{uv}$\\
+$\ts_n$&$\cP_n(u,v)$&$v\in A_n^{uv}$, and $v\notin I[\cP_n(u,v)]$\\
+$\te$&$\cP_J(u,v)$&$v\in A_J^{uv}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemma}\label{l:side}
+Consider the first phase on $V(u,v)$ with one of the scripts for $u$, and suppose that $v$ does not join $I$. Let $\kappa$ be the type of $(u,v)$. Then the event $V_\kappa(u,v)$ occurs, and the set of the vertices of $V(u,v)$ that do not join $I$ is $F[\cP^\kappa(u,v)]$. In particular, if $u,v\in F$ in the first phase on $T_d$ and $(u,v)$ has the type $\kappa$, then $V_\kappa(u,v)$ occurs and $F\cap V(u,v)=F[\cP^\kappa(u,v)]$.
+\end{lemma}
+
+\begin{proof}
+If $\kappa=\te$, then the script is ``$u$ stays'' and $v\in A_J$. So both claims hold.
+
+Let $\kappa$ be one of the types $\tr_n,\tb_n,\tc_n,\ts_n$, and compare the given process with $\cP^\kappa(u,v)$. In both of them $u$ is available before the rounds $1,\dots,n$ and is not activated before round $n$. So they have the same sets $A_{n-1}$ and $B_n$. We show that they also have the same sets $I_n$ and $A_n$, and the same sets in the later rounds. The vertex $u$ is adjacent only to $v$ and does not join $I$. So its activation in round $n$ matters only for the question whether $v\in I_n$. After round $n$ the vertex $u$ has an influence only if $u$ and $v$ are both available.
+
+\emph{Type $\tr_n$.} Here $v\notin B_n$, and so $v\notin I_n$ in both processes. Hence $I_n$ and $A_n$ are the same. Since $v\notin A_n$, the later sets are also the same. The vertex $v\in A_{n-1}\setminus B_n$ is removed in round $n$, so it has a neighbour in $I_n$. This neighbour is not $u$. So $V_{\tr_n}(u,v)$ occurs.
+
+\emph{Type $\tb_n$.} In both processes $u$ is not activated in round $n$. So $I_n$ and $A_n$ are the same, and the later sets are the same because $v\notin A_n$. As $v\in B_n\setminus I_n$, it has a neighbour in $B_n$, and this is not $u$. So $V_{\tb_n}(u,v)$ occurs.
+
+\emph{Type $\tc_n$.} In both processes $u$ is activated in round $n$ and does not join $I$. So $I_n$ and $A_n$ are the same, and the later sets are the same because $v\notin A_n$. As $v\in B_n$, the event $V_{\tc_n}(u,v)$ occurs.
+
+\emph{Type $\ts_n$.} Here $v\in A_n$. So $v\notin B_n$, and $I_n$ and $A_n$ are the same in both processes. In both processes $u$ is not available after round $n$. So the later sets are the same. As $v\in A_n$ and $v$ does not join $I$, the event $V_{\ts_n}(u,v)$ occurs.
+\end{proof}
+
+Let $w\sim v$, $w\ne u$. If $v$ does not join $I$ in a process on $V(u,v)$ with a script for $u$, then with respect to the branch $V(v,w)$ the vertex $v$ follows one of the scripts. So Lemma~\ref{l:side} can also be applied to the directed edge $(v,w)$ in such a process.
+
+\subsection{The numbers of the first phase}
+Let $p_0(d)=1$ and $p_0(i)=0$ for $1\le i<d$. For $n=1,\dots,J$ we define numbers recursively. All sums without limits are over $1\le i\le d$. Let $P_{n-1}=\sum_ip_{n-1}(i)$, $l_n(i)=p_{n-1}(i)/P_{n-1}$ and
+\begin{align}
+\alpha_n&=\sum_il_n(i)\,\pi_n(i),&\gamma_n&=\sum_il_n(i)\,\pi_n(i)\,(1-\alpha_n)^{i-1},&\beta_n&=\alpha_n-\gamma_n,\label{eq:alpha}\\
+\sigma_n&=\sum_il_n(i)\,(1-\pi_n(i))\,(1-\gamma_n)^{i-1},&\delta_n&=1-\alpha_n-\sigma_n,&&\label{eq:sigma}
+\end{align}
+\begin{equation}\label{eq:p}
+p_n(k)=\sum_{i=k}^dp_{n-1}(i)\,(1-\pi_n(i))\binom{i-1}{k-1}\sigma_n^{k-1}(\beta_n+\delta_n)^{i-k}\qquad(1\le k\le d).
+\end{equation}
+We have $\sigma_n+\beta_n+\delta_n=1-\gamma_n$, and so $P_n=P_{n-1}\sigma_n$. \emph{We suppose throughout that $\sigma_1,\dots,\sigma_J$ are positive.} Then $P_1,\dots,P_J$ are positive, and the recursion makes sense.
+
+These numbers have the following meaning, which will be proved in Lemma~\ref{l:law}. In the process $\cP_J(u,v)$, $p_n(i)$ is the probability that $v$ is available after round $n$ and has $i$ available neighbours, where $u$ is counted. If $v$ is available before round $n$, then in round $n$ it is activated with probability $\alpha_n$, it joins $I$ with probability $\gamma_n$, it is blocked with probability $\beta_n$, it is removed with probability $\delta_n$, and it remains available with probability $\sigma_n$.
+
+\subsection{The generating functions}
+For $y\in[0,1]^{\cK_0}$ and numbers $\nu_1,\dots,\nu_J\in[0,1]$, which will be fixed below, let
+\begin{equation}\label{eq:aux}
+\begin{aligned}
+e_n&=\delta_ny_{\tr_n}+\beta_ny_{\tb_n},&h_n&=1-\nu_n+\nu_ny_{\ts_n},&z_n&=\alpha_ny_{\tc_n},\\
+f_n&=\sigma_nh_n+e_n,&m_n&=\sigma_nh_n+\delta_ny_{\tr_n}.&&
+\end{aligned}
+\end{equation}
+We define polynomials $W_n(k)$, $1\le k\le d$, for $n=0,1,\dots,J$ by $W_0=p_0$ and
+\begin{equation}\label{eq:W}
+W_n(k)=\sum_{i=k}^dW_{n-1}(i)\,(1-\pi_n(i))\binom{i-1}{k-1}\sigma_n^{k-1}e_n^{i-k},
+\end{equation}
+and polynomials $R_n(i)$, $0\le i\le d$, for $n=J,J-1,\dots,0$ by $R_J(i)=y_{\te}^i$ and
+\begin{equation}\label{eq:R}
+\begin{aligned}
+R_{n-1}(i)={}&\pi_n(i)\bigl[(m_n+z_n)^i-m_n^i\bigr]\\
+&+(1-\pi_n(i))\Bigl[(f_n+\gamma_n)^i-f_n^i+\sum_{k=0}^i\binom ik\sigma_n^ke_n^{i-k}R_n(k)\Bigr].
+\end{aligned}
+\end{equation}
+Finally let
+\begin{equation}\label{eq:H}
+\begin{aligned}
+H_{\tr_n}(y)&=\sum_iW_{n-1}(i)\,(1-\pi_n(i))\bigl[(f_n+\gamma_n)^{i-1}-f_n^{i-1}\bigr],\\
+H_{\tb_n}(y)&=\sum_iW_{n-1}(i)\,\pi_n(i)\bigl[(m_n+z_n)^{i-1}-m_n^{i-1}\bigr],\\
+H_{\tc_n}(y)&=\sum_iW_{n-1}(i)\,\pi_n(i)\,(m_n+z_n)^{i-1},\\
+H_{\ts_n}(y)&=\sum_iW_n(i)\,R_n(i-1),\qquad H_{\te}(y)=\sum_iW_J(i)\,y_{\te}^{i-1}.
+\end{aligned}
+\end{equation}
+For $y=1$ all $h_n$ are equal to $1$. So the values $H_\kappa(1)$ do not depend on the numbers $\nu_n$, and we can put $\nu_n=H_{\ts_n}(1)/P_n$; by Lemma~\ref{l:law} this is a number in $[0,1]$. All these polynomials have nonnegative coefficients. Let $\cK$ be the set of all $\kappa\in\cK_0$ with $H_\kappa(1)>0$.
+
+\begin{lemma}\label{l:law}
+Let $(u,v)$ be a directed edge, $N'=\{w\sim v:w\ne u\}$ and $\kappa\in\cK_0$.
+\begin{itemize}
+\item[(a)] We have $\P(V_\kappa(u,v))=H_\kappa(1)$. Moreover $\P(v\in A_n^{uv})=P_n$ for $0\le n\le J$, and $\nu_n$ is the conditional probability of $V_{\ts_n}(u,v)$ given that $v\in A_n^{uv}$.
+\item[(b)] Let $\kappa\in\cK$. On $V_\kappa(u,v)$ let $N$ be the set of all $w\in N'$ that belong to $F[\cP^\kappa(u,v)]$, and for $w\in N$ let $\lambda(w)$ be the type of $(v,w)$ in the process $\cP^\kappa(u,v)$. We condition on the event $V_\kappa(u,v)$, on the set $N$ and on the types $\lambda(w)$, $w\in N$. Then the labels in the branches $V(v,w)$, $w\in N$, and the pair $(U'_v,\varsigma_v)$ are independent; the pair $(U'_v,\varsigma_v)$ has its original law; and the labels in $V(v,w)$ have the law $\P(\,\cdot\mid V_{\lambda(w)}(v,w))$.
+\item[(c)] If $\kappa\in\cK$, then for all $y\in[0,1]^{\cK_0}$
+\begin{equation}\label{eq:gen}
+\E\Bigl[\prod_{w\in N}y_{\lambda(w)}\Bigm|V_\kappa(u,v)\Bigr]=\frac{H_\kappa(y)}{H_\kappa(1)} .
+\end{equation}
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: a neighbour $w\in N'$.} For $w\in N'$ and $1\le n\le J$ let $E_n(w)=\{w\in A_n^{vw}\}$ and $J_n(w)=\{w\in I_n^{vw}\}$, and let $E_0(w)$ be the certain event. In $\cP_J(v,w)$ the vertex $v$ is never activated and does not join $I$. So $E_{n-1}(w)$ is the disjoint union
+\begin{equation}\label{eq:four}
+E_{n-1}(w)=J_n(w)\cup V_{\tb_n}(v,w)\cup V_{\tr_n}(v,w)\cup E_n(w) ,
+\end{equation}
+that is, $w$ joins $I$, is blocked, is removed or remains available. Moreover
+\[
+V_{\tc_n}(v,w)=J_n(w)\cup V_{\tb_n}(v,w),\qquad V_{\ts_n}(v,w)\subset E_n(w),\qquad V_{\te}(v,w)=E_J(w).
+\]
+
+\emph{Step 2: as long as $v$ is available.} Consider a process on $V(u,v)$ in which $u$ is available before the rounds $1,\dots,n$ and is not activated in these rounds. As long as $v$ is available and not activated, the process on each branch $V(v,w)$, $w\in N'$, is $\cP_J(v,w)$. Let $N'=S_0\supset S_1\supset\dots\supset S_n$. The event that $v$ is available after round $n$ and that, for every $j\le n$, $S_j$ is the set of all $w\in N'$ that are available after round $j$, is equal to
+\begin{equation}\label{eq:history}
+\bigcap_{j=1}^n\Bigl(\bigl\{Y_{v,j}\ge\pi_j(|S_{j-1}|+1)\bigr\}\cap\bigcap_{w\in S_{j-1}\setminus S_j}\bigl(V_{\tb_j}(v,w)\cup V_{\tr_j}(v,w)\bigr)\Bigr)\cap\bigcap_{w\in S_n}E_n(w).
+\end{equation}
+Indeed, before round $j$ the vertex $v$ has $|S_{j-1}|+1$ available neighbours, where $u$ is counted; and $v$ remains available in round $j$ if and only if it is not activated and none of its neighbours joins $I$. On the event \eqref{eq:history} the edge $(v,w)$ with $w\in S_{j-1}\setminus S_j$ has the type $\tb_j$ if $V_{\tb_j}(v,w)$ occurs, and the type $\tr_j$ if $V_{\tr_j}(v,w)$ occurs. The events in \eqref{eq:history} that belong to $v$ and to the different branches $V(v,w)$ are independent.
+
+\emph{Step 3: the meaning of the numbers.} We claim that for every directed edge $(v,w)$ and for $n=1,\dots,J$ the following holds. The conditional probabilities of $\{w\in B_n^{vw}\}$, $J_n(w)$, $V_{\tb_n}(v,w)$, $V_{\tr_n}(v,w)$ and $E_n(w)$ given $E_{n-1}(w)$ are $\alpha_n$, $\gamma_n$, $\beta_n$, $\delta_n$ and $\sigma_n$; and $p_n(k)$ is the probability that $w\in A_n^{vw}$ and that $w$ has $k$ available neighbours after round $n$ in $\cP_J(v,w)$, where $v$ is counted. So $\P(E_n(w))=P_n$.
+
+We use induction on $n$. For $n=0$ the last two statements are true. Suppose that they are true for $n-1$. We apply Step~2 to the edge $(v,w)$ and to $n-1$ rounds. Given $E_{n-1}(w)$ and given the set $S$ of the neighbours $x\ne v$ of $w$ that are available before round $n$, the branches $V(w,x)$, $x\in S$, are independent of each other and of $Y_{w,n}$, and each of them has its law given $x\in A_{n-1}^{wx}$. The number $i=|S|+1$ has the law $l_n$. So $w$ is activated with probability $\alpha_n$. This is true for all directed edges. If $w$ is activated, then it joins $I$ if and only if no $x\in S$ is activated, that is, if $x\notin B_n^{wx}$ for all $x\in S$. Given $S$, this has the probability $(1-\alpha_n)^{|S|}$. So $w$ joins $I$ with probability $\gamma_n$, and it is blocked with probability $\alpha_n-\gamma_n=\beta_n$. This is again true for all directed edges. If $w$ is not activated, then $x\in S$ joins $I$ in round $n$ if and only if $x\in I_n^{wx}$. So $w$ remains available with probability $\sigma_n$, and by \eqref{eq:four} the remaining probability is $1-\alpha_n-\sigma_n=\delta_n$. Finally, let $w$ have $i$ available neighbours before round $n$. By \eqref{eq:history}, $w$ is available after round $n$ and has $k$ available neighbours with probability $(1-\pi_n(i))\binom{i-1}{k-1}\sigma_n^{k-1}(\beta_n+\delta_n)^{i-k}$. This gives \eqref{eq:p} and proves the claim.
+
+\emph{Step 4: products.} We decompose $V_\kappa(u,v)$ according to what happens to $v$ and to the vertices $w\in N'$ in the rounds. This gives finitely many disjoint events of the form
+\begin{equation}\label{eq:product}
+\{(Y_{v,1},\dots,Y_{v,J})\in\mathcal Y\}\cap\bigcap_{w\in N'}\mathcal E_w,\qquad\mathcal E_w\in\cL(v,w).
+\end{equation}
+We will see that on each of these events the set $N$ and the types $\lambda(w)$, $w\in N$, are constant, and that $\mathcal E_w=V_{\lambda(w)}(v,w)$ for $w\in N$. The labels of $v$ and the labels in the different branches are independent, and the pair $(U'_v,\varsigma_v)$ does not occur in \eqref{eq:product}. So this gives (b). Moreover,
+\begin{equation}\label{eq:Q}
+\E\Bigl[\one_{V_\kappa(u,v)}\prod_{w\in N}y_{\lambda(w)}\Bigr]
+\end{equation}
+is the sum, over all these events, of the probability that $(Y_{v,1},\dots,Y_{v,J})\in\mathcal Y$ times the product of the contributions of the $w\in N'$. Here the contribution of $w$ is $\P(V_{\lambda(w)}(v,w))\,y_{\lambda(w)}$ if $w\in N$, and $\P(\mathcal E_w)$ if $w\notin N$.
+
+Let $w\in N'$ be available before round $n$, while $v$ is available before this round. We list what can happen to $w$ in round $n$ and give the contributions relative to the probability $P_{n-1}$ of $E_{n-1}(w)$; they follow from Step~3. If $(v,w)$ gets the type $\tb_n$, $\tr_n$ or $\tc_n$, the contribution is $\beta_ny_{\tb_n}$, $\delta_ny_{\tr_n}$ or $\alpha_ny_{\tc_n}=z_n$. If $w$ joins $I$ in round $n$, the contribution is $\gamma_n$. If $w$ and $v$ both remain available, the contribution of round $n$ is $\sigma_n$. Suppose finally that $w$ remains available after round $n$, and that $v$ leaves in round $n$ without joining $I$. Then $w\notin B_n$. So, as in the proof of Lemma~\ref{l:side} for the type $\ts_n$, the sets in $V(v,w)$ are those of the process $\cP_n(v,w)$. Hence $w\in N$ if and only if $V_{\ts_n}(v,w)$ occurs, and then $(v,w)$ has the type $\ts_n$. The two cases $w\in N$ and $w\notin N$ together contribute $\sigma_n(\nu'_ny_{\ts_n}+1-\nu'_n)$, where $\nu'_n=\P(V_{\ts_n}(v,w))/P_n$. In Step~5 we will show that $\nu'_n=\nu_n$. So this contribution is $\sigma_nh_n$.
+
+\emph{The weights $W_n$.} Consider the situation of Step~2. The sum of the contributions of all histories \eqref{eq:history} with $|S_n|=i-1$ is $W_n(i)$. For $n=0$ this is clear. For the step from $n-1$ to $n$, let $v$ have $i$ available neighbours before round $n$. With probability $1-\pi_n(i)$ it is not activated. There are $\binom{i-1}{k-1}$ possible sets $S_n\subset S_{n-1}$ with $k-1$ elements. Each $w\in S_n$ contributes $\sigma_n$, and each $w\in S_{n-1}\setminus S_n$ contributes $\beta_ny_{\tb_n}+\delta_ny_{\tr_n}=e_n$. This gives \eqref{eq:W}.
+
+\emph{The weights $R_n$.} Suppose that $v$ is available after round $n$, that $S$ is the set of the available $w\in N'$, $|S|=i$, that the branches $V(v,w)$, $w\in S$, are independent with their laws given $E_n(w)$, and that $u$ is not available after round $n$. We claim that $R_n(i)$ is the sum of the contributions of the rounds $n+1,\dots,J$ over all cases in which $v$ does not join $I$. For $n=J$ all edges $(v,w)$, $w\in S$, have the type $\te$, and the claim holds. Suppose that it holds for $n$. We consider round $n$ and suppose that $v$ has the set $S$ of available neighbours before this round, $|S|=i$.
+
+With probability $\pi_n(i)$ the vertex $v$ is activated. It does not join $I$ if and only if at least one $w\in S$ is activated. Then $v$ is blocked. An activated $w$ contributes $z_n$. A vertex $w$ that is not activated is removed or remains available, and this contributes $\delta_ny_{\tr_n}+\sigma_nh_n=m_n$. The sum over all cases with at least one activated $w$ is $(m_n+z_n)^i-m_n^i$.
+
+With probability $1-\pi_n(i)$ the vertex $v$ is not activated. If at least one $w\in S$ joins $I$, then $v$ is removed. Each $w$ that joins $I$ contributes $\gamma_n$, and each of the others contributes $e_n+\sigma_nh_n=f_n$. The sum is $(f_n+\gamma_n)^i-f_n^i$. If no $w\in S$ joins $I$, then $v$ remains available. If $k$ of the vertices $w\in S$ remain available, each of these contributes $\sigma_n$ and each of the others contributes $e_n$, and the later rounds contribute $R_n(k)$. So we obtain \eqref{eq:R}, and the claim holds for $n-1$.
+
+\emph{Step 5: the types.} In all cases $u$ is available before the rounds $1,\dots,n$ and is not activated before round $n$. The event $V_{\ts_n}(u,v)$ means for $\cP_n(u,v)$ that $v$ is available after round $n$ and does not join $I$ later, while $u$ is not available after round $n$. So for $\kappa=\ts_n$ the number \eqref{eq:Q} is $\sum_iW_n(i)R_n(i-1)=H_{\ts_n}(y)$, with $\nu_m'$ in place of $\nu_m$ in \eqref{eq:aux}. For $y=1$ the numbers $\nu'_m$ do not matter, and we obtain $\P(V_{\ts_n}(u,v))=H_{\ts_n}(1)$. This holds for every directed edge. Hence $\nu'_n=H_{\ts_n}(1)/P_n=\nu_n$. The event $V_{\tr_n}(u,v)$ means that $v$ is available before round $n$, that it is not activated in round $n$, and that at least one available $w\in N'$ joins $I$ in this round. As above this gives $H_{\tr_n}(y)$ for \eqref{eq:Q}. The event $V_{\tb_n}(u,v)$ means that $v$ and at least one $w\in N'$ are activated in round $n$; in $\cP_n(u,v)$ the vertex $u$ is not activated. This gives $H_{\tb_n}(y)$. In $\cP_n^*(u,v)$ the vertex $u$ is activated in round $n$. So $V_{\tc_n}(u,v)$ means only that $v$ is activated in round $n$, and this gives $H_{\tc_n}(y)$. Finally $V_{\te}(u,v)$ gives $H_{\te}(y)$.
+
+So \eqref{eq:Q} is equal to $H_\kappa(y)$ for every $\kappa\in\cK_0$. For $y=1$ this is the first claim in (a). The second claim was proved in Step~3, and the third one is $\nu_n'=\nu_n$. The quotient of the values at $y$ and at $1$ is \eqref{eq:gen}.
+\end{proof}
+
+If $\kappa\in\cK_0\setminus\cK$, then $\P(V_\kappa(u,v))=0$. For $\kappa=\tr_n,\tb_n,\tc_n,\ts_n$ this probability is $P_{n-1}\delta_n$, $P_{n-1}\beta_n$, $P_{n-1}\alpha_n$ and $P_n\nu_n$, by Steps~3 and~5. So in this case the variable $y_\kappa$ does not occur in \eqref{eq:aux}. Hence the polynomials $H_\kappa$, $\kappa\in\cK$, depend only on the variables $y_\lambda$ with $\lambda\in\cK$. We put
+\[
+\Phi_\kappa(y)=H_\kappa(y)/H_\kappa(1)\qquad(\kappa\in\cK,\ y\in[0,1]^{\cK}).
+\]
+
+\begin{remark}\label{r:density}
+In the same way one sees that $R_0(d)$ at $y=1$ is the probability that a given vertex belongs to $F$. So $I$ has the density $1-R_0(d)|_{y=1}$.
+\end{remark}
+
+\section{The second phase and the criterion}\label{s:second}
+
+\subsection{The rule}\label{ss:rule2}
+For $v\in F$ let $D(v)$ be the number of the neighbours of $v$ in $F$, and let
+\begin{equation}\label{eq:U}
+U_v=1-(1-U_v')^{1/r(D(v))},\qquad r(D)=\max\{1,3D-2\}.
+\end{equation}
+Given the first phase, the times $U_v$, $v\in F$, are independent, and $\P(U_v>t)=(1-t)^{r(D(v))}$ for $0\le t\le1$. So vertices with many neighbours in $F$ tend to have small times.
+
+The vertices of $F$ are treated in the order of their times. If $v$ has no colour when its time comes, it gets the first colour in its order $\varsigma_v$ that does not occur at its neighbours. As soon as the neighbours of an uncoloured vertex show $q-1$ different colours of $[q]$, this vertex gets the remaining colour. The infinite forest $F$ has no first vertex. So this description is not yet a definition, and we proceed as in \cite[Section~2]{C}.
+
+A \emph{signal} is a pair $(t,c)\in(0,1)\times[q]$; we call $t$ its time and $c$ its colour. Let $E$ be a finite set of signals with pairwise different times. For $t\in(0,1)$ let $N_E(t)$ be the set of the colours of the signals in $E$ with times at most $t$, and let $t_E$ be the smallest $t$ with $|N_E(t)|\ge q-1$; if there is no such $t$, then $t_E=\infty$. We have $|N_E(t_E)|=q-1$ if $t_E<\infty$, because $N_E(t)$ grows by at most one element at each time. Let $\varsigma$ be an order of $[q]$ and let $U\in(0,1)$ be different from all times in $E$. We define a signal $\Psi(U,\varsigma;E)=(\tau,c)$ by $\tau=\min\{U,t_E\}$ and
+\begin{itemize}
+\item[(i)] if $U<t_E$, then $c$ is the first colour in the order $\varsigma$ that is not in $N_E(U)$;
+\item[(ii)] if $t_E<U$, then $c$ is the only colour that is not in $N_E(t_E)$.
+\end{itemize}
+The following properties hold.
+\begin{itemize}
+\item[(R1)] $c\notin N_E(\tau)$, and $\tau\le U$.
+\item[(R2)] Let $t\in(0,1)$, and let $E$ and $E'$ contain the same signals with times at most $t$. If one of the signals $\Psi(U,\varsigma;E)$ and $\Psi(U,\varsigma;E')$ has a time at most $t$, then the two signals are equal.
+\item[(R3)] If a permutation $\rho$ of $[q]$ is applied to the colours of all signals in $E$ and to the entries of $\varsigma$, then the time of $\Psi(U,\varsigma;E)$ does not change, and $\rho$ is applied to its colour.
+\end{itemize}
+(R1) and (R3) are clear. For (R2) let $\min\{U,t_E\}\le t$. The sets $N_E(s)$ and $N_{E'}(s)$ are equal for $s\le t$. If $t_E<U$, then $t_{E'}=t_E$, and we are in case (ii) for both sets, with the same colour. If $U<t_E$, then $|N_{E'}(U)|\le q-2$. So $U<t_{E'}$, and we are in case (i) for both sets, with the same colour.
+
+\subsection{Messages}\label{ss:messages}
+We remove a null set and suppose that the times $U_v$, $v\in F$, are pairwise different and lie in $(0,1)$. A message is a signal or $\none$. For $u,v\in F$, $u\sim v$, let $Z_0(u,v)=\none$ and
+\begin{equation}\label{eq:Zn}
+Z_n(u,v)=\Psi\bigl(U_v,\varsigma_v;\{Z_{n-1}(v,w):w\in F,\ w\sim v,\ w\ne u\}\bigr)\qquad(n\ge1),
+\end{equation}
+where messages $\none$ are omitted from the set. By induction on $n$ the following holds.
+\begin{itemize}
+\item[(M)] For $n\ge1$ the message $Z_n(u,v)$ is a signal, its time is at most $U_v$, and its time is one of the numbers $U_w$, $w\in F\cap V(u,v)$.
+\end{itemize}
+Indeed, by \eqref{eq:branch} and by (M) for $n-1$ the signals in \eqref{eq:Zn} have pairwise different times, and these times are different from $U_v$. So $\Psi$ can be applied. We write $\tim(Z)$ for the time of a signal $Z$ and put $\tim(\none)=\infty$.
+
+Let $\kappa\in\cK$. On the event $V_\kappa(u,v)$ we define messages $Z^\kappa_n(u,v)$ in the same way with the set $F[\cP^\kappa(u,v)]$ in place of $F\cap V(u,v)$. Here $D(v)$ is $1$ plus the number of the neighbours of $v$ in $F[\cP^\kappa(u,v)]$, and for the other vertices of $F[\cP^\kappa(u,v)]$ the number $D$ is the number of the neighbours in this set. So $Z^\kappa_n(u,v)$ is a function of the labels in $V(u,v)$. By Lemma~\ref{l:side},
+\begin{equation}\label{eq:same2}
+Z_n(u,v)=Z_n^\kappa(u,v)\quad\text{for all }n,\text{ if }u,v\in F\text{ and }(u,v)\text{ has the type }\kappa .
+\end{equation}
+Let $N$ and $\lambda(w)$, $w\in N$, be as in Lemma~\ref{l:law}(b). By Lemma~\ref{l:side}, applied to the edges $(v,w)$ in the process $\cP^\kappa(u,v)$,
+\begin{equation}\label{eq:Zk}
+Z_n^\kappa(u,v)=\Psi\bigl(U_v,\varsigma_v;\{Z^{\lambda(w)}_{n-1}(v,w):w\in N\}\bigr)\qquad(n\ge1)
+\end{equation}
+almost surely on $V_\kappa(u,v)$, and $D(v)=|N|+1$. By Lemma~\ref{l:law}(b) the following holds. Given $V_\kappa(u,v)$, $N$ and the types $\lambda(w)$, the sequences $(Z_n^{\lambda(w)}(v,w))_{n\ge0}$, $w\in N$, are independent of each other and of $(U'_v,\varsigma_v)$, and the law of such a sequence depends only on $\lambda(w)$. Here and below we use that the rules are the same for all directed edges.
+
+\subsection{The criterion}
+For $x\in[0,1]^{\cK}$, $0\le t\le1$ and $\kappa\in\cK$ let
+\begin{equation}\label{eq:G}
+G_\kappa(x,t)=(1-t)\sum_{j=2}^q(-1)^j(j-1)\binom qj\,\Phi_\kappa\bigl(y^{(j)}\bigr),\qquad y^{(j)}_\lambda=(1-t)^3\Bigl(1-\frac jq(1-x_\lambda)\Bigr),
+\end{equation}
+and $M_{\kappa\lambda}(x,t)=\frac{\partial G_\kappa}{\partial x_\lambda}(x,t)$. For vectors $x,x'$ we write $x\le x'$ if this holds for all components.
+
+\begin{lemma}\label{l:G}
+Let $\kappa\in\cK$, and let $N$ and $\lambda(w)$, $w\in N$, have the law of Lemma~\ref{l:law}(b) given $V_\kappa(u,v)$. Given $N$ and the types, let every $w\in N$ independently show no colour with probability $x_{\lambda(w)}$ and each colour $c\in[q]$ with probability $(1-x_{\lambda(w)})/q$. Let $C$ be the set of the colours shown, and for $w\in N$ let $C^{(w)}$ be the set of the colours shown by the vertices in $N\setminus\{w\}$. Then
+\begin{align}
+G_\kappa(x,t)&=\E\bigl[(1-t)^{3|N|+1}\,\one\{|C|\le q-2\}\bigr],\label{eq:G1}\\
+M_{\kappa\lambda}(x,t)&=\E\Bigl[(1-t)^{3|N|+1}\sum_{w\in N,\,\lambda(w)=\lambda}\frac2q\,\one\{|C^{(w)}|=q-2\}\Bigr].\label{eq:M1}
+\end{align}
+In particular $0\le G_\kappa\le1$, $G_\kappa$ is nondecreasing in $x$ and nonincreasing in $t$, and $G_\kappa(x,t)>0$ for $t<1$.
+\end{lemma}
+
+\begin{proof}
+For $C\subset[q]$ we have
+\begin{equation}\label{eq:incl}
+\one\{|C|\le q-2\}=\sum_{j=2}^q(-1)^j(j-1)\,\#\{A\subset[q]:|A|=j,\ A\cap C=\emptyset\}.
+\end{equation}
+Indeed, let $a=q-|C|$. The right side is $\sum_{j=2}^a(-1)^j(j-1)\binom aj$. For $a\le1$ it is an empty sum. For $a\ge2$ we have $\sum_{j=0}^a(-1)^j(j-1)\binom aj=0$, and the terms with $j=0$ and $j=1$ are $-1$ and $0$. Given $N$ and the types, a set $A$ of $j$ colours satisfies $A\cap C=\emptyset$ with probability $\prod_{w\in N}(1-\frac jq(1-x_{\lambda(w)}))$. So \eqref{eq:G1} follows from \eqref{eq:incl} and \eqref{eq:gen}.
+
+Given $N$ and the types, the probability of $|C|\le q-2$ is an affine function of the parameter $x_{\lambda(w)}$ of each single $w\in N$. Its derivative is the probability of this event if $w$ shows no colour minus its probability if $w$ shows a uniformly distributed colour. So it is the probability that $|C^{(w)}|=q-2$ and that a uniformly distributed colour is not in $C^{(w)}$. This gives \eqref{eq:M1}. The monotonicity is clear from \eqref{eq:G1} and \eqref{eq:M1}. With positive probability no $w\in N$ shows a colour different from $1$, and then $|C|\le1\le q-2$. So $G_\kappa(x,t)>0$ for $t<1$.
+\end{proof}
+
+Fix $t\in[0,1]$. We put $x_0(t)=1$ and $x_n(t)=G(x_{n-1}(t),t)$ for $n\ge1$; here $1$ denotes the vector with all components $1$. By Lemma~\ref{l:G} and induction $x_n(t)\le x_{n-1}(t)$. If $z\in[0,1]^{\cK}$ satisfies $z\le G(z,t)$, then $z\le x_n(t)$ for all $n$, by induction. So
+\begin{equation}\label{eq:x}
+x_n(t)\text{ decreases to the largest solution }x(t)\text{ of the equation }x=G(x,t)\text{ in }[0,1]^{\cK},
+\end{equation}
+\begin{equation}\label{eq:sub}
+\text{if }z\in[0,1]^{\cK}\text{ and }z\le G(z,t),\text{ then }z\le x(t).
+\end{equation}
+As $G$ is nonincreasing in $t$, the functions $x_n$ and $x$ are nonincreasing in $t$.
+
+\begin{theorem}\label{t:criterion}
+Let $d,q\ge3$, $J\ge1$ and $\theta_1,\dots,\theta_J\in[1,d+1]$ be such that the numbers $\sigma_1,\dots,\sigma_J$ in \eqref{eq:sigma} are positive. Suppose that for every $t\in[0,1)$ the matrix $M(x(t),t)$ has spectral radius less than $1$. Then $T_d$ has an $\Aut(T_d)$-FIID $(q+1)$-colouring.
+\end{theorem}
+
+A matrix $M$ with nonnegative entries has spectral radius less than $1$ if and only if there is a vector $v$ with positive components such that $Mv<v$ in all components. Indeed, if the spectral radius is less than $1$, then $v=\sum_{j\ge0}M^j1$ satisfies $Mv=v-1$. Conversely, if $Mv\le\eta v$ with $\eta<1$, then $M$ has norm at most $\eta$ with respect to the norm
+\[
+\|x\|_v=\max_\kappa|x_\kappa|/v_\kappa .
+\]
+
+\begin{remark}\label{r:onephase}
+The criterion \cite[Theorem~1.1]{C} for the greedy rule with forced colours is the special case without a first phase. Let $J=1$ and $\theta_1=1$. Before round~$1$ every vertex has $d$ available neighbours, and $\pi_1(d)=0$. So no vertex is activated, $I=\emptyset$ and $F=T_d$. We have $\sigma_1=1$, $\cK=\{\ts_1,\te\}$ and $H_{\ts_1}(y)=H_{\te}(y)=y_{\te}^{d-1}$. Hence $G_{\ts_1}(x,t)=G_{\te}(x,t)=(1-t)^{3d-2}g(x_{\te})$ with
+\[
+g(z)=\sum_{j=2}^q(-1)^j(j-1)\binom qj\Bigl(1-\frac jq(1-z)\Bigr)^{d-1} .
+\]
+So for $0\le t<1$ the number $z=x_{\te}(t)$ satisfies $0<z\le1$ and $z=(1-t)^{3d-2}g(z)$, and the spectral radius of $M(x(t),t)$ is $(1-t)^{3d-2}g'(z)=zg'(z)/g(z)$. Therefore the hypothesis of Theorem~\ref{t:criterion} holds if $zg'(z)<g(z)$ for $0<z\le1$, and this is the condition of \cite[Theorem~1.1]{C}. The colouring in the proof of Theorem~\ref{t:criterion} uses the colour $q+1$ only on $I$, which is empty here. So it is a colouring with $q$ colours. The condition holds for $(d,q)=(4,3)$ and $(6,4)$ \cite[Lemma~3.2]{C}; this gives the upper bounds $\chif(T_4)\le3$ and $\chif(T_6)\le4$ in~\eqref{eq:new}.
+\end{remark}
+
+\section{Proof of the criterion}\label{s:proof}
+In this section we suppose that the hypotheses of Theorem~\ref{t:criterion} hold. We write $|x|=\max_\kappa|x_\kappa|$ for $x\in\mathbb R^{\cK}$.
+
+\subsection{The law of the messages}
+For $\kappa\in\cK$, $n\ge0$ and $0\le t<1$ the number
+\begin{equation}\label{eq:xn}
+\P\bigl(\tim(Z_n^\kappa(u,v))>t\bigm|V_\kappa(u,v)\bigr)
+\end{equation}
+does not depend on $(u,v)$. \emph{It is equal to $x_{n,\kappa}(t)$. Moreover, given $V_\kappa(u,v)$ and the time of $Z_n^\kappa(u,v)$, $n\ge1$, the colour of $Z_n^\kappa(u,v)$ is uniformly distributed on $[q]$.} For the second claim we apply a permutation $\rho$ of $[q]$ to all orders $\varsigma_w$. This does not change the law of the labels or the events $V_\kappa(u,v)$. By (R3) and induction the time of $Z_n^\kappa(u,v)$ does not change, and $\rho$ is applied to its colour. For the first claim we use \eqref{eq:Zk}. The time of $Z^\kappa_n(u,v)$ is larger than $t$ if and only if $U_v>t$ and the messages $Z_{n-1}^{\lambda(w)}(v,w)$, $w\in N$, with times at most $t$ show at most $q-2$ colours. Given $N$ and the types we have $\P(U_v>t)=(1-t)^{3(|N|+1)-2}$. So the first claim follows from \eqref{eq:G1} by induction on $n$.
+
+\begin{lemma}\label{l:cont}
+The function $x$ is continuous on $[0,1)$. Let $0<T<1$. Then $x_n\to x$ uniformly on $[0,T]$, and there is $L\ge1$ such that $|x_n(t)-x_n(s)|\le L|t-s|$ for all $n\ge0$ and $s,t\in[0,T]$. There are $h_0>0$, $n_*$, $\eta<1$ and $\Theta<\infty$ with the following property. For every interval $\mathcal I\subset[0,T]$ of length at most $h_0$ there is $v\in[1,\Theta]^{\cK}$ such that
+\begin{equation}\label{eq:v}
+\sum_\lambda\sup_{s\in\mathcal I,\,j\ge n_*}M_{\kappa\lambda}(x_j(s),s)\,v_\lambda\le\eta v_\kappa\qquad\text{for all }\kappa\in\cK .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The function $x$ is the infimum of the continuous functions $x_n$. So it is upper semicontinuous. It is also nonincreasing. Hence it is continuous from the left. Let $0\le t_0<1$. By hypothesis there are $v$ with positive components and $\eta<1$ with $M(x(t_0),t_0)v\le\eta v$. All components of $x(t_0)=G(x(t_0),t_0)$ are positive by Lemma~\ref{l:G}. For small $\eps>0$ let $z=x(t_0)-\eps v\in(0,1]^{\cK}$. Then
+\[
+G(z,t_0)=x(t_0)-\eps M(x(t_0),t_0)v+O(\eps^2)\ge z+\eps(1-\eta)v-O(\eps^2).
+\]
+If $\eps$ is small enough, all components of $G(z,t_0)$ are larger than those of $z$. By continuity $G(z,t)\ge z$ for all $t$ in an interval $[t_0,t_0+h]$, $h>0$. By \eqref{eq:sub}, $x(t)\ge z=x(t_0)-\eps v$ for these $t$. So $x$ is continuous from the right. By Dini's theorem $x_n\to x$ uniformly on $[0,T]$.
+
+For every $s\in[0,T]$ there are $v^{(s)}$ with smallest component $1$ and $\eta_s<1$ such that $M(x(s),s)v^{(s)}\le\eta_sv^{(s)}$. Since $M$ and $x$ are continuous and $x_j\to x$ uniformly, there are $\eps_s>0$ and $n_s$ such that \eqref{eq:v} holds for $v=v^{(s)}$, $\mathcal I=[s-\eps_s,s+\eps_s]\cap[0,T]$, $n_*=n_s$ and $\eta=\frac{1+\eta_s}2$. Finitely many of the open intervals $(s-\eps_s,s+\eps_s)$ cover $[0,T]$. By Lebesgue's covering lemma there is $h_0>0$ such that every interval in $[0,T]$ of length at most $h_0$ is contained in one of them. This proves the last statement.
+
+The functions $x_n$ are polynomials in $t$, and $x_n'(t)=\partial_tG(x_{n-1}(t),t)+M(x_{n-1}(t),t)x_{n-1}'(t)$. Let $c$ be the maximum of $|\partial_tG|$ on $[0,1]^{\cK}\times[0,T]$, let $t\in[0,T]$, and let $v$ be as in \eqref{eq:v} for an interval that contains $t$. Then $\|x_n'(t)\|_v\le c+\eta\|x_{n-1}'(t)\|_v$ for $n>n_*$. Since $\|\cdot\|_v\le|\cdot|\le\Theta\|\cdot\|_v$, the derivatives $x_n'(t)$ are bounded uniformly in $n$ and $t\in[0,T]$.
+\end{proof}
+
+\subsection{Convergence of the messages}
+For $\kappa\in\cK$, $n\ge0$ and $0\le t<1$ let
+\begin{equation}\label{eq:rho}
+\rho_{n,\kappa}(t)=\E\bigl[\one\{\tim(Z)\le t,\,Z\ne Z'\}+\one\{\tim(Z')\le t,\,Z\ne Z'\}\bigm|V_\kappa(u,v)\bigr],
+\end{equation}
+where $Z=Z^\kappa_n(u,v)$ and $Z'=Z^\kappa_{n+1}(u,v)$. This does not depend on $(u,v)$. It is nondecreasing in $t$, and $\rho_{n,\kappa}(0)=0$.
+
+\begin{lemma}\label{l:rec}
+Let $0<T<1$. There is a constant $c$ such that for $n\ge1$, $0\le t_0<t_1\le T$ and $\kappa\in\cK$
+\begin{equation}\label{eq:rec}
+\rho_{n,\kappa}(t_1)\le\sum_\lambda\overline M_{\kappa\lambda}\,\rho_{n-1,\lambda}(t_1)+c\,|\rho_{n-1}(t_0)|+c\,(t_1-t_0)\,|\rho_{n-1}(t_1)|+c\,|\rho_{n-1}(t_1)|^2,
+\end{equation}
+where $\overline M_{\kappa\lambda}$ is the maximum of $M_{\kappa\lambda}(x_j(s),s)$ over $s\in[t_0,t_1]$ and $j\in\{n-1,n\}$.
+\end{lemma}
+
+\begin{proof}
+Let $L$ be as in Lemma~\ref{l:cont}. We work under $\P(\,\cdot\mid V_\kappa(u,v))$. Let $N=\{w_1,\dots,w_m\}$ and $\lambda_i=\lambda(w_i)$; here $m\le d-1$. When we say ``given the types'', we condition on $N$ and on $\lambda_1,\dots,\lambda_m$. Put
+\[
+A_i=Z^{\lambda_i}_{n-1}(v,w_i),\quad B_i=Z^{\lambda_i}_n(v,w_i),\quad A=\Psi(U_v,\varsigma_v;\{A_1,\dots,A_m\}),\quad B=\Psi(U_v,\varsigma_v;\{B_1,\dots,B_m\}).
+\]
+By \eqref{eq:Zk}, $A=Z_n^\kappa(u,v)$ and $B=Z_{n+1}^\kappa(u,v)$. Given the types, the pairs $(A_i,B_i)$ are independent of each other and of $(U_v,\varsigma_v)$. Let $X$ be the sum of the two indicators in \eqref{eq:rho} for $Z=A$, $Z'=B$ and $t=t_1$. Then $\rho_{n,\kappa}(t_1)=\E X$ and $0\le X\le2$. Let $D_i=\min\{\tim(A_i),\tim(B_i)\}$ if $A_i\ne B_i$, and $D_i=\infty$ if $A_i=B_i$. Given the types, $\P(D_i\le t)\le\rho_{n-1,\lambda_i}(t)$.
+
+\emph{Case 0: $D_i>t_1$ for all $i$.} The sets $\{A_i\}$ and $\{B_i\}$ contain the same signals with times at most $t_1$. By (R2) either both $A$ and $B$ have times larger than $t_1$, or $A=B$. So $X=0$.
+
+\emph{Case 1: $D_i\le t_1$ for exactly one $i$.} The part with $D_i\le t_0$ contributes at most $2(d-1)|\rho_{n-1}(t_0)|$. Let $s=D_i\in(t_0,t_1]$. For $j\ne i$ the messages $A_j$ and $B_j$ are equal, or both have times larger than $t_1$. For $r\le t_1$ let $C(r)$ be the set of the colours of the messages $A_j$, $j\ne i$, with times at most $r$. This set does not change if we replace $A_j$ by $B_j$. Let $Q_i$ be the event that $U_v\in(s,t_1]$ or $\tim(A_j)\in(s,t_1]$ for some $j\ne i$. Given the types, $U_v$ has a density of at most $3d$, by \eqref{eq:U}. So by Lemma~\ref{l:cont} the conditional probability of $Q_i$, given the types and $(A_i,B_i)$ with $s=D_i\in(t_0,t_1]$, is at most $(3d+dL)(t_1-t_0)$. Therefore the contribution of the events $Q_i$ is at most $2(d-1)(3d+dL)(t_1-t_0)|\rho_{n-1}(t_1)|$.
+
+Suppose now that $Q_i$ does not occur. By (M) the number $s$ is the time $U_w$ of a vertex $w\in V(v,w_i)$. So $s\ne U_v$, and no message $A_j$, $j\ne i$, has the time $s$. Hence $C$ is constant on $[s,t_1]$, and $U_v<s$ or $U_v>t_1$. The times of $A_i$ and $B_i$ are at least $s$.
+
+If $U_v<s$ or $|C(s)|\ge q-1$, then $\tim(A)<s$ and $\tim(B)<s$; in the second case $|C(r)|\ge q-1$ already for some $r<s$. The sets $\{A_j\}$ and $\{B_j\}$ contain the same signals with times less than $s$. So $A=B$ by (R2), and $X=0$.
+
+If $U_v>t_1$ and $|C(s)|\le q-2$, then $\tim(A)\le t_1$ if and only if $\tim(A_i)\le t_1$, $|C(s)|=q-2$ and the colour of $A_i$ is not in $C(s)$. The same is true for $B$ and $B_i$. So $X\le\one_{F_i}+\one_{F_i'}$, where $F_i$ is the following event: $A_i\ne B_i$; $r:=\tim(A_i)\in(t_0,t_1]$; $U_v>r$; the messages $A_j$, $j\ne i$, with times at most $r$ show exactly $q-2$ colours; and the colour of $A_i$ is not one of them. The event $F_i'$ is defined in the same way, with $A$ and $B$ interchanged.
+
+We estimate $\sum_i\P(F_i)$. We condition on the types and on $(A_i,B_i)$ and suppose that $A_i\ne B_i$ and $r=\tim(A_i)\in(t_0,t_1]$. By the statement after \eqref{eq:xn} the set of the colours of the messages $A_j$, $j\ne i$, with times at most $r$ has the law of the set $C^{(w_i)}$ in Lemma~\ref{l:G} for $x=x_{n-1}(r)$, given the types. It is independent of $U_v$ and of $(A_i,B_i)$, and its law is invariant under permutations of the colours. So the conditional probability of the last three conditions in $F_i$ is
+\[
+g_i(r):=(1-r)^{3m+1}\cdot\frac2q\,\P\bigl(|C^{(w_i)}|=q-2\bigm|\text{types}\bigr),
+\]
+a function of $r$ and of the types. For $\lambda\in\cK$ let $\mu_\lambda$ be the measure on $[0,1)$ given by $\mu_\lambda(S)=\P(\tim(Z)\in S,Z\ne Z'\mid V_\lambda(v,w))$ with $Z=Z_{n-1}^\lambda(v,w)$, $Z'=Z_n^\lambda(v,w)$. Given the types, the law of $(A_i,B_i)$ depends only on $\lambda_i$. So by \eqref{eq:M1}
+\[
+\sum_i\P(F_i)=\sum_\lambda\int_{(t_0,t_1]}\E\Bigl[\sum_{i:\,\lambda_i=\lambda}g_i(r)\Bigr]\mu_\lambda(dr)=\sum_\lambda\int_{(t_0,t_1]}M_{\kappa\lambda}(x_{n-1}(r),r)\,\mu_\lambda(dr)\le\sum_\lambda\overline M_{\kappa\lambda}\,\mu_\lambda([0,t_1]).
+\]
+In the same way $\sum_i\P(F_i')\le\sum_\lambda\overline M_{\kappa\lambda}\,\mu'_\lambda([0,t_1])$. Here $\mu_\lambda'$ is defined with $\tim(Z')$ in place of $\tim(Z)$, and $x_n$ takes the place of $x_{n-1}$. Since $\mu_\lambda([0,t_1])+\mu_\lambda'([0,t_1])=\rho_{n-1,\lambda}(t_1)$, the sum of these two bounds is the first term in \eqref{eq:rec}.
+
+\emph{Case 2: $D_i\le t_1$ for at least two $i$.} The probability of this is at most $\binom{d-1}2|\rho_{n-1}(t_1)|^2$, and $X\le2$. This gives the last term in \eqref{eq:rec}.
+\end{proof}
+
+\begin{lemma}\label{l:sum}
+We have $\sum_n|\rho_n(T)|<\infty$ for every $T<1$.
+\end{lemma}
+
+\begin{proof}
+Let $0<T<1$, let $L,h_0,n_*,\eta,\Theta$ be as in Lemma~\ref{l:cont} and let $c$ be as in Lemma~\ref{l:rec}. We choose $h\in(0,h_0]$ so small that $\eta':=\eta+c\,\Theta(1+3L)h<1$. We show: if $|\rho_n(t_0)|\to0$ exponentially fast and $t_1=\min\{t_0+h,T\}$, then $|\rho_n(t_1)|\to0$ exponentially fast. We start with $t_0=0$, where $\rho_n(0)=0$, and reach $T$ after finitely many steps.
+
+By the definition of $\rho_n$, by the statement after \eqref{eq:xn} and by Lemma~\ref{l:cont}
+\[
+\rho_{n,\kappa}(t_1)\le\rho_{n,\kappa}(t_0)+\bigl(x_{n,\kappa}(t_0)-x_{n,\kappa}(t_1)\bigr)+\bigl(x_{n+1,\kappa}(t_0)-x_{n+1,\kappa}(t_1)\bigr)\le|\rho_n(t_0)|+2Lh\le3Lh
+\]
+for all large $n$. Let $v$ be as in \eqref{eq:v} for the interval $[t_0,t_1]$. We use $\|\cdot\|_v\le|\cdot|\le\Theta\|\cdot\|_v$. By \eqref{eq:rec}, for all large $n$
+\[
+\|\rho_n(t_1)\|_v\le\eta\,\|\rho_{n-1}(t_1)\|_v+c\,|\rho_{n-1}(t_0)|+c\,(h+3Lh)\,\Theta\,\|\rho_{n-1}(t_1)\|_v=\eta'\,\|\rho_{n-1}(t_1)\|_v+c\,|\rho_{n-1}(t_0)| .
+\]
+The last term decays exponentially, and $\eta'<1$. This proves the claim.
+\end{proof}
+
+\subsection{The colouring}
+\begin{proof}[Proof of Theorem~\ref{t:criterion}]
+Let $T_j=1-\frac1j$, $j\ge2$, and let $u\sim v$. By \eqref{eq:same2} and Lemma~\ref{l:side} the probability that $u,v\in F$, $Z_n(u,v)\ne Z_{n+1}(u,v)$ and $\tim(Z_n(u,v))\le T_j$ is at most $\sum_{\kappa\in\cK}\rho_{n,\kappa}(T_j)$. By Lemma~\ref{l:sum} and the Borel--Cantelli lemma, almost surely for all $u\sim v$ in $F$ and all $j$ this happens only for finitely many $n$. By (M) we have $\tim(Z_n(u,v))\le U_v<1$ for $n\ge1$. We choose $j$ with $T_j\ge U_v$ and see that the sequence $Z_n(u,v)$ is constant for all large $n$. Let $\Omega_1$ be the set of all labellings such that this holds for all directed edges $(u,v)$ of $F$ and that the times $U_v$, $v\in F$, are pairwise different and lie in $(0,1)$. For $\omega\in\Omega_1$ let $Z(u,v)$ be the final values. Then
+\begin{equation}\label{eq:Z}
+Z(u,v)=\Psi\bigl(U_v,\varsigma_v;\{Z(v,w):w\in F,\ w\sim v,\ w\ne u\}\bigr).
+\end{equation}
+By (M), $Z(u,v)$ is a signal, and its time is one of the numbers $U_w$, $w\in F\cap V(u,v)$. We put $\ph(\omega)_v=q+1$ for $v\in I$. For $v\in F$ we define $\tau_v$ and $\ph(\omega)_v\in[q]$ by
+\begin{equation}\label{eq:phi}
+(\tau_v,\ph(\omega)_v)=\Psi\bigl(U_v,\varsigma_v;\{Z(v,w):w\in F,\ w\sim v\}\bigr);
+\end{equation}
+by \eqref{eq:branch} the times of these signals are pairwise different and different from $U_v$.
+
+\emph{The colouring $\ph(\omega)$ is proper.} The set $I$ is independent, and the vertices of $F$ have colours in $[q]$. Let $u,v\in F$, $u\sim v$, $Z(u,v)=(a,\alpha)$ and $Z(v,u)=(b,\beta)$. The number $a$ is one of the $U_w$ with $w\in V(u,v)$, and $b$ is one of the $U_w$ with $w\in V(v,u)$. These sets are disjoint, so $a\ne b$. By symmetry we may suppose that $a<b$.
+
+The sets of signals in \eqref{eq:Z} and \eqref{eq:phi} differ only by the signal $Z(v,u)$, whose time is $b>a$. The signal in \eqref{eq:Z} has the time $a$. So (R2) with $t=a$ shows that the signal in \eqref{eq:phi} is also $(a,\alpha)$. Hence $\ph(\omega)_v=\alpha$.
+
+Now let $E=\{Z(u,w):w\in F,\ w\sim u,\ w\ne v\}$. By \eqref{eq:Z} the signal $\Psi(U_u,\varsigma_u;E)=Z(v,u)$ has the time $b>a$. The set of signals in \eqref{eq:phi} for the vertex $u$ is $E\cup\{(a,\alpha)\}$. For every $t<a$ it contains the same signals with times at most $t$ as $E$. By (R2) its signal $(\tau_u,\ph(\omega)_u)$ does not have a time at most $t$, for every $t<a$. So $\tau_u\ge a$. Therefore $\alpha$ is among the colours of the signals in $E\cup\{(a,\alpha)\}$ with times at most $\tau_u$, and $\ph(\omega)_u\ne\alpha$ by (R1).
+
+\emph{Equivariance.} Both phases use the same rule at every vertex, and they do not depend on an order of the neighbours. So for $\gamma\in\Aut(T_d)$ the sets $A_n$, $B_n$, $I_n$, the times $U_v$ and the messages $Z_n(u,v)$ for the labelling $\gamma\omega$ are the images under $\gamma$ of those for $\omega$. Hence $\Omega_1$ is invariant under $\Aut(T_d)$ and $\ph(\gamma\omega)=\gamma\ph(\omega)$. Each message $Z_n(u,v)$ is a measurable function of finitely many labels. So $\Omega_1$ and $\ph$ are measurable. We have shown $\P(\Omega_1)=1$.
+\end{proof}
+
+\section{The degrees \texorpdfstring{$7$}{7} and \texorpdfstring{$10$}{10}}\label{s:check}
+
+\begin{proposition}\label{p:cases}
+The hypotheses of Theorem~\ref{t:criterion} hold for $(d,q)=(7,3)$ and for $(d,q)=(10,4)$, with $J=100$ and the thresholds in Table~\ref{tab:theta}.
+\end{proposition}
+
+\begin{table}[ht]
+\caption{The numbers $1000\,\theta_n$, $n=1,\dots,100$ (to be read line by line)}\label{tab:theta}
+\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{rrrrrrrrrrrrrrrrrrrr}
+\toprule
+\multicolumn{20}{l}{$d=7$, $q=3$}\\
+7010 & 5188 & 4654 & 4218 & 4051 & 3828 & 3484 & 3266 & 3148 & 3082 & 3043 & 3018 & 3002 & 2872 & 2679 & 2506 & 2378 & 2286 & 2221 & 2174 \\
+2140 & 2114 & 2095 & 2080 & 2067 & 2058 & 2050 & 2043 & 2038 & 2033 & 2030 & 2026 & 2023 & 2021 & 2019 & 2017 & 2015 & 2014 & 2013 & 2012 \\
+2010 & 2010 & 2009 & 2008 & 2008 & 2007 & 2006 & 2006 & 2006 & 2005 & 2005 & 2004 & 2004 & 2004 & 2003 & 2004 & 2003 & 2003 & 2002 & 2003 \\
+2002 & 2002 & 2002 & 2002 & 2002 & 2002 & 2002 & 2001 & 2002 & 2001 & 2001 & 2001 & 2002 & 2001 & 2001 & 2001 & 2001 & 2001 & 2001 & 2001 \\
+1990 & 2001 & 2001 & 1988 & 2001 & 1998 & 2001 & 1999 & 2001 & 1993 & 2001 & 1979 & 2001 & 1961 & 1985 & 2001 & 1958 & 1979 & 2001 & 1946 \\
+\midrule
+\multicolumn{20}{l}{$d=10$, $q=4$}\\
+10010 & 7240 & 6246 & 5570 & 5117 & 4698 & 4291 & 4095 & 4003 & 3666 & 3381 & 3215 & 3122 & 3068 & 3034 & 3013 & 2968 & 2808 & 2621 & 2464 \\
+2349 & 2267 & 2208 & 2165 & 2133 & 2110 & 2091 & 2077 & 2065 & 2056 & 2048 & 2042 & 2037 & 2032 & 2029 & 2026 & 2023 & 2020 & 2019 & 2016 \\
+2015 & 2014 & 2012 & 2012 & 2010 & 2010 & 2008 & 2008 & 2008 & 2006 & 2007 & 2005 & 2006 & 2005 & 2004 & 2005 & 2004 & 2003 & 2004 & 2003 \\
+2003 & 2003 & 2003 & 2002 & 2002 & 2002 & 2002 & 2002 & 2002 & 2002 & 2001 & 2002 & 2001 & 2002 & 2001 & 2001 & 2001 & 2001 & 2001 & 2001 \\
+2001 & 2001 & 2001 & 2001 & 2001 & 1987 & 2001 & 2001 & 1977 & 2001 & 1981 & 2001 & 1978 & 2001 & 1967 & 1995 & 2001 & 1975 & 1999 & 2001 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The thresholds were found as follows. In round $n$ the vertices with the smallest numbers of available neighbours are activated, such that a given available neighbour of an available vertex is activated with probability about $\frac1{100}$; so $\alpha_n\approx\frac1{100}$. The proof does not use this. The density of $I$ is $0.2986\dots$ for $d=7$ and $0.24959\dots$ for $d=10$.
+
+The thresholds are meant for the infinite tree, where the law of the first phase is given exactly by the recursion \eqref{eq:alpha}--\eqref{eq:p}. A small perturbation of the numbers $p_n(i)$ in the first rounds is amplified by this recursion, by a factor of more than $10^5$ up to the last round. So in a simulation on a finite random regular graph the random fluctuations grow from round to round. With the fixed thresholds of Table~\ref{tab:theta} and $10^6$ vertices we found other densities of $I$, and then the second phase failed. If in every round the threshold is adapted to the current graph, such that $\alpha_n$ has the value that belongs to the tree, then the simulations agree with the formulas of Sections~\ref{s:first} and~\ref{s:second}, and only a few vertices are left without a colour, as one expects from the short cycles of the graph.
+
+In the rest of this section we explain how Proposition~\ref{p:cases} is verified. The programs are in the ancillary files (Section~\ref{ss:programs}). The description below is complete enough to write an independent program.
+
+\subsection{A finite set of inequalities}
+\begin{lemma}\label{l:finite}
+Let $0=t_0<t_1<\dots<t_K=1$ and $\eta<1$, and let vectors $v_0,\dots,v_{K-1}\in(0,\infty)^{\cK}$ and $\underline x_1,\dots,\underline x_{K-1},\overline x_1,\dots,\overline x_{K-1}\in[0,1]^{\cK}$ be given. Put $\underline x_K=0$ and $\overline x_0=1$. Suppose that the following holds.
+\begin{itemize}
+\item[(a)] For $0\le k<K$ we have $\underline x_{k+1}\le\overline x_k$, and $M(z,s)v_k\le\eta v_k$ for all $z$ and $s$ with $\underline x_{k+1}\le z\le\overline x_k$ and $t_k\le s\le t_{k+1}$.
+\item[(b)] For $1\le k<K$ we have $\underline x_k\le\overline x_k$, $G(\underline x_k,t_k)\ge\underline x_k$ and $G(\overline x_k,t_k)\le\overline x_k$.
+\end{itemize}
+Then $\underline x_{k+1}\le x(s)\le\overline x_k$ for $0\le k<K$ and $t_k\le s\le t_{k+1}$, and $M(x(t),t)$ has spectral radius less than $1$ for every $t\in[0,1]$.
+\end{lemma}
+
+\begin{proof}
+We show by induction that $x(t_k)\le\overline x_k$ for $0\le k<K$. This is clear for $k=0$. Suppose that it is true for some $k<K-1$, and let $\mathcal B$ be the set of all $z$ with $\underline x_{k+1}\le z\le\overline x_k$. By (b), \eqref{eq:sub} and the monotonicity of $x$ we have $\underline x_{k+1}\le x(t_{k+1})\le x(t_k)\le\overline x_k$. So $x(t_{k+1})\in\mathcal B$. By (a) and the mean value theorem $\|G(z,t_{k+1})-G(z',t_{k+1})\|_{v_k}\le\eta\|z-z'\|_{v_k}$ for $z,z'$ in the convex set $\mathcal B$. So $G(\cdot,t_{k+1})$ has at most one fixed point in $\mathcal B$. Let $z=\min\{\overline x_k,\overline x_{k+1}\}$ in every component. Then $z\in\mathcal B$ by (a) and (b). By Lemma~\ref{l:G} and (b)
+\[
+G(z,t_{k+1})\le\min\{G(\overline x_k,t_k),G(\overline x_{k+1},t_{k+1})\}\le\min\{\overline x_k,\overline x_{k+1}\}=z .
+\]
+So the iterates of $G(\cdot,t_{k+1})$ that start at $z$ are nonincreasing. By (b) and monotonicity they are at least $\underline x_{k+1}$. Hence they converge to a fixed point in $\mathcal B$, and this is $x(t_{k+1})$. So $x(t_{k+1})\le z\le\overline x_{k+1}$.
+
+Let $t_k\le s\le t_{k+1}$. Then $x(s)\le x(t_k)\le\overline x_k$. Moreover $x(s)\ge x(t_{k+1})\ge\underline x_{k+1}$ if $k+1<K$, by (b) and \eqref{eq:sub}, and $x(s)\ge0=\underline x_K$ if $k+1=K$. So $M(x(s),s)v_k\le\eta v_k$ by (a).
+\end{proof}
+
+\subsection{Evaluation}\label{ss:evaluation}
+All claimed inequalities are checked with interval arithmetic. Each number is represented by a lower and an upper bound, both double precision numbers. Every operation on the bounds is done with rounding to the nearest double precision number, and then the result is moved to the next double precision number in the outward direction. The number $0$ is treated exactly: a product with a factor $0$ is $0$, and a sum of two double precision numbers that is rounded to $0$ is equal to $0$.
+
+\emph{The numbers of the first phase.} All numbers in the recursion \eqref{eq:alpha}--\eqref{eq:p} are rational, but the exact fractions become too long. The recursion amplifies errors, and interval arithmetic overestimates this effect: the widths of the enclosures grow by a factor of about $5$ per round. So double precision is not sufficient here. We use fixed point numbers with $700$ binary digits, that is, integers with a common denominator $2^{700}$, and round every operation outwards. At the end the relative widths of the enclosures of the numbers $\alpha_n,\beta_n,\gamma_n,\delta_n,\sigma_n,P_n,p_n(i)$ are less than $10^{-140}$. In particular $P_{100}$ is $0.0413\dots$ for $d=7$ and $0.0298\dots$ for $d=10$. So all $\sigma_n$ are positive. The enclosures are then rounded outwards to double precision.
+
+\emph{The polynomials.} For given $y$ we compute \eqref{eq:aux}, then $W_1,\dots,W_J$ by \eqref{eq:W}, then $R_{J-1},\dots,R_0$ by \eqref{eq:R}, and the values \eqref{eq:H}. Differences of powers are computed with
+\[
+(y+z)^m-y^m=z\sum_{i=0}^{m-1}(y+z)^iy^{m-1-i}.
+\]
+So only sums and products of nonnegative numbers occur; the only exceptions are the constants $1-\nu_n$. We begin with $y=1$ and $h_n=1$ and obtain $H_\kappa(1)$ and $\nu_n$. The types $\kappa$ with $H_\kappa(1)=0$ are recognized exactly, because the factors $\pi_n(i)$ and $1-\pi_n(i)$ that vanish are known exactly. For the partial derivatives we replace every number $a$ by a pair $a+b\eps$ with $\eps^2=0$. If the variables are $x_\lambda+\eps v_\lambda$, then the coefficient of $\eps$ in $G_\kappa$ is $\sum_\lambda M_{\kappa\lambda}(x,t)v_\lambda$.
+
+\emph{Bounds on a box.} Let $G=G^+-G^-$, where $G^+$ is the sum of the terms with even $j$ in \eqref{eq:G} and $-G^-$ is the sum of the terms with odd $j$. The components of $G^+$ and $G^-$ are polynomials in $x$ and $1-t$ with nonnegative coefficients. So the same is true for their partial derivatives $M^+_{\kappa\lambda}$, $M^-_{\kappa\lambda}$ with respect to $x_\lambda$. Therefore
+\begin{equation}\label{eq:box}
+M_{\kappa\lambda}(z,s)\le M_{\kappa\lambda}^+(\overline x,t_k)-M^-_{\kappa\lambda}(\underline x,t_{k+1})\qquad\text{if }\underline x\le z\le\overline x\text{ and }t_k\le s\le t_{k+1}.
+\end{equation}
+The interval evaluation of $G^\pm$ and $M^\pm v$ on the box gives these bounds up to rounding. So the inequality in (a) is checked for a whole box by one evaluation.
+
+\subsection{The candidates}\label{ss:candidates}
+The vectors in Lemma~\ref{l:finite} are found by computations in double precision without error control. Nothing is assumed about their accuracy. For $k\ge1$ let $\tilde x_k$ be the result of the iteration $x\mapsto G(x,t_k)$, started at $\tilde x_{k-1}$, where $\tilde x_0=1$, and stopped when no component changes by more than $10^{-13}$. Let $v_k$ be the result of the iteration $v\mapsto1+M(\tilde x_k,t_k)v$, stopped when the relative change is less than $10^{-4}$; $v_0=1$. Then
+\[
+\underline x_k=\max\{0,\tilde x_k-10^{-7}v_k\},\qquad\overline x_k=\min\{1,\tilde x_k+10^{-7}v_k\}.
+\]
+To find the grid we tried $t_{k+1}=t_k+h$ and checked (a) for the index $k$ with $\eta=0.995$ and (b) for the index $k+1$. If one of the inequalities failed, $h$ was multiplied by $0.6$; after a success $h$ was multiplied by $1.25$. The grids are in the ancillary files.
+
+\subsection{Result}\label{ss:programs}
+The inequalities (a) and (b) hold for both cases; see Table~\ref{tab:result}. So Proposition~\ref{p:cases} follows from Lemma~\ref{l:finite}.
+\begin{table}[ht]
+\caption{Result of the verification}\label{tab:result}
+\begin{tabular}{lcc}
+\toprule
+&$(d,q)=(7,3)$&$(d,q)=(10,4)$\\
+\midrule
+number of types with $H_\kappa(1)>0$ (out of $401$)&$390$&$393$\\
+number $K$ of time intervals&$116$&$306$\\
+largest upper bound for a quotient $(M(z,s)v_k)_\kappa/v_{k,\kappa}$ in (a)&$0.9946$&$0.9950$\\
+largest component of the vectors $v_k$&$23.2$&$47.2$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The numbers close to $1$ in the third line are caused by the choice $\eta=0.995$ in the search for the grid. In floating point computations the largest spectral radius of $M(x(t),t)$ is about $0.944$ for $(7,3)$ and $0.976$ for $(10,4)$. The largest values occur for $t$ near $0.014$; this is the time at which most vertices of $F$ are coloured.
+
+The ancillary files contain: the thresholds (\texttt{thresholds\_7.txt}, \texttt{thresholds\_10.txt}); the program \texttt{phase1.py} for the numbers of the first phase; the grids (\texttt{grid\_7.txt}, \texttt{grid\_10.txt}); the program \texttt{certificate.cpp}, which checks (a) and (b); a second program \texttt{second\_check.py} for the same inequalities; and the outputs of all programs. The second program was written separately. It encloses the numbers of the first phase with a different library for interval arithmetic and computes its own candidates; it takes from the first program only the grids. The first program needs about one minute of computing time, the second one a few minutes.
+
+\section{The values}\label{s:values}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+By Theorem~\ref{t:criterion} and Proposition~\ref{p:cases}, $T_7$ has an $\Aut(T_7)$-FIID $4$-colouring and $T_{10}$ has an $\Aut(T_{10})$-FIID $5$-colouring. So $\chiG(T_7)\le\chif(T_7)\le4$ and $\chiG(T_{10})\le\chif(T_{10})\le5$. If $T_d$ has a $\Gamma$-FIID $k$-colouring, then \eqref{eq:lower} holds by \cite[Theorem~1.5]{C}. The left side of \eqref{eq:lower} is nondecreasing in $k$. For $(d,k)=(7,3)$ its square is $9\,(\frac23)^7=\frac{128}{243}<1$, and for $(d,k)=(10,4)$ it is equal to $4\,(\frac34)^5=\frac{243}{256}<1$. So $\chiG(T_7)\ge4$ and $\chiG(T_{10})\ge5$.
+\end{proof}
+
+We recall the definitions for Corollary~\ref{c:free}. Let $\Gamma$ be a group with a finite set $S=S^{-1}\not\ni e$ of generators, and let $\Gamma\curvearrowright(X,\mu)$ be a probability measure preserving action that is free outside a null set. The \emph{Schreier graph} has the vertex set $X$ and the edges $\{x,sx\}$, $x\in X$, $s\in S$. The \emph{measurable chromatic number} of this graph is the least $k$ for which there is a measurable map $c\colon X\to[k]$ such that $c(sx)\ne c(x)$ for all $s\in S$ and almost every $x$. The \emph{approximate measurable chromatic number} is the least $k$ such that for every $\eps>0$ there are a measurable set $A\subset X$ with $\mu(A)>1-\eps$ and a measurable map $c\colon A\to[k]$ with $c(sx)\ne c(x)$ whenever $s\in S$ and $x,sx\in A$. Clearly the approximate number is at most the measurable chromatic number.
+
+\begin{proof}[Proof of Corollary~\ref{c:free}]
+Let $\Gamma=F_5$, let $S$ consist of the free generators and their inverses, and identify $\Gamma$ with the vertex set of $T_{10}$ such that $\gamma\sim\gamma'$ if and only if $\gamma^{-1}\gamma'\in S$; so $\Gamma$ acts on $T_{10}$ by left multiplication. Let $\ph$ be a $\Gamma$-FIID $5$-colouring of $T_{10}$, and let $\Gamma\curvearrowright[0,1]^\Gamma$ be the shift $(\gamma\omega)_\beta=\omega_{\gamma^{-1}\beta}$. The map $c(\omega)=\ph(\omega)_e$ satisfies $c(s\omega)=\ph(\omega)_{s^{-1}}\ne\ph(\omega)_e=c(\omega)$ for $s\in S$ and almost every $\omega$. So the measurable chromatic number of this shift is at most $5$. Suppose that the approximate number is at most $4$. We extend the maps $c\colon A\to[4]$ in the definition to $[0,1]^\Gamma$ by a constant and put $\ph(\omega)_\gamma=c(\gamma^{-1}\omega)$. Then $\ph$ is $\Gamma$-equivariant, and $\P(\ph(\omega)_u=\ph(\omega)_v)\le2\eps$ for every edge $uv$. By \cite[Theorem~1.5]{C}, which is stated for such approximate colourings, \eqref{eq:lower} holds for $k=4$ and $d=10$. This is false, as we have seen. So for the shift on $[0,1]^\Gamma$ both numbers are $5$.
+
+By a theorem of Bowen \cite[Theorem~1.1]{Bow} any two Bernoulli shifts of $F_n$, $n\ge2$, with nontrivial base spaces are factors of each other. If $\pi\colon X\to X'$ is a factor map between two actions of $\Gamma$ and $c'$ is a measurable colouring of $X'$ as in one of the two definitions, then $c'\circ\pi$ is such a colouring of $X$, on the set $\pi^{-1}(A')$ in the case of approximate colourings. So all these shifts have the same measurable chromatic number and the same approximate number.
+\end{proof}
+
+\begin{thebibliography}{99}
+
+\bibitem{AMo}
+D.~Achlioptas and M.~Molloy, \emph{The analysis of a list-coloring algorithm on a random graph}, Proceedings of the 38th Annual Symposium on Foundations of Computer Science, IEEE, 1997, 204--212.
+
+\bibitem{AIM}
+American Institute of Mathematics, \emph{Descriptive graph theory}, problem list, available at \url{http://aimpl.org/descriptgraph}.
+
+\bibitem{Aro}
+E.~Aronesty, \emph{Dependence range in invariant three-colourings of regular trees}, unrefereed preprint, arXiv:2612.08173v1 (4 December 2026).
+
+\bibitem{BGH}
+\'A.~Backhausz, B.~Gerencs\'er and V.~Harangi, \emph{Entropy inequalities for factors of IID}, Groups Geom. Dyn. \textbf{13} (2019), no.~2, 389--414; arXiv:1706.04937.
+
+\bibitem{Ber}
+A.~Bernshteyn, \emph{Measurable versions of the Lov\'asz Local Lemma and measurable graph colorings}, Adv. Math. \textbf{353} (2019), 153--223; arXiv:1604.07349.
+
+\bibitem{Ber2}
+A.~Bernshteyn, \emph{Borel fractional colorings of Schreier graphs}, Ann. H. Lebesgue \textbf{5} (2022), 1151--1160; arXiv:2105.11557.
+
+\bibitem{Ber3}
+A.~Bernshteyn, \emph{Distributed algorithms, the Lov\'asz Local Lemma, and descriptive combinatorics}, Invent. Math. \textbf{233} (2023), no.~2, 495--542; arXiv:2004.04905.
+
+\bibitem{Bow}
+L.~Bowen, \emph{Weak isomorphisms between Bernoulli shifts}, Israel J. Math. \textbf{183} (2011), no.~1, 93--102; arXiv:0812.2718.
+
+\bibitem{CWZ}
+Z.~Chen, C.~Wang and X.~Zhang, \emph{Zero-freeness for random regular graphs up to the replica symmetry breaking threshold}, unrefereed preprint, arXiv:2610.40510v2 (3 November 2026).
+
+\bibitem{CMT}
+C.~T.~Conley, A.~S.~Marks and R.~D.~Tucker-Drob, \emph{Brooks' theorem for measurable colorings}, Forum Math. Sigma \textbf{4} (2016), e16; arXiv:1601.03361.
+
+\bibitem{C}
+Curated by Paata Ivanisvili, \emph{Factor of i.i.d.\ colourings of regular trees and the measurable chromatic number of $F_2$}, companion preprint, 2026.
+
+\bibitem{DZ}
+W.~Duckworth and M.~Zito, \emph{Large independent sets in random regular graphs}, Theoret. Comput. Sci. \textbf{410} (2009), no.~50, 5236--5243.
+
+\bibitem{HW}
+C.~Hoppen and N.~Wormald, \emph{Local algorithms, regular graphs of large girth, and random regular graphs}, Combinatorica \textbf{38} (2018), no.~3, 619--664; arXiv:1308.0266.
+
+\bibitem{KM}
+A.~S.~Kechris and A.~S.~Marks, \emph{Descriptive graph combinatorics}, preliminary version of 9 October 2020, available at the authors' web pages.
+
+\bibitem{KPW}
+G.~Kemkes, X.~P\'erez-Gim\'enez and N.~Wormald, \emph{On the chromatic number of random $d$-regular graphs}, Adv. Math. \textbf{223} (2010), no.~1, 300--328; arXiv:0812.2937.
+
+\bibitem{KrPW}
+F.~Krz{\fontencoding{T1}\selectfont\k{a}}ka\l a, A.~Pagnani and M.~Weigt, \emph{Threshold values, stability analysis, and high-$q$ asymptotics for the coloring problem on random graphs}, Phys. Rev. E \textbf{70} (2004), no.~4, 046705; arXiv:cond-mat/0403725.
+
+\bibitem{LN}
+R.~Lyons and F.~Nazarov, \emph{Perfect matchings as IID factors on non-amenable groups}, European J. Combin. \textbf{32} (2011), no.~7, 1115--1125; arXiv:0911.0092.
+
+\bibitem{RV}
+M.~Rahman and B.~Vir\'ag, \emph{Local algorithms for independent sets are half-optimal}, Ann. Probab. \textbf{45} (2017), no.~3, 1543--1577; arXiv:1402.0485.
+
+\bibitem{SW2}
+L.~Shi and N.~Wormald, \emph{Colouring random regular graphs}, Combin. Probab. Comput. \textbf{16} (2007), no.~3, 459--494.
+
+\bibitem{Th}
+R.~Thornton, \emph{Factor of iid colorings of trees}, preprint, arXiv:2402.02575 (2024).
+
+\bibitem{Wor}
+N.~C.~Wormald, \emph{Differential equations for random processes and random graphs}, Ann. Appl. Probab. \textbf{5} (1995), no.~4, 1217--1235.
+
+\end{thebibliography}
+
+\end{document}

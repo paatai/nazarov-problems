@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+n = 5: 150 sets of multipliers, c from 1 to 2.6458 in 58 intervals, cells 21174, empty by (E1) 1643, by (E2) 2613, covered 6360, sets used 148, last c2 1.4600: ALL COVERED
+n = 6: 124 sets of multipliers, c from 1 to 3.0551 in 62 intervals, cells 23016, empty by (E1) 1647, by (E2) 3163, covered 6729, sets used 119, last c2 1.5000: ALL COVERED
+n = 7: 152 sets of multipliers, c from 1 to 3.4641 in 73 intervals, cells 28087, empty by (E1) 1813, by (E2) 4094, covered 8173, sets used 146, last c2 1.5500: ALL COVERED
+n = 8: 204 sets of multipliers, c from 1 to 3.8730 in 88 intervals, cells 33178, empty by (E1) 2565, by (E2) 4779, covered 9289, sets used 167, last c2 1.6000: ALL COVERED
+n = 9: 226 sets of multipliers, c from 1 to 4.2817 in 99 intervals, cells 38097, empty by (E1) 2392, by (E2) 5498, covered 11208, sets used 187, last c2 1.6000: ALL COVERED
+n = 10: 113 sets of multipliers, c from 1 to 4.6904 in 104 intervals, cells 32584, empty by (E1) 2174, by (E2) 5527, covered 8643, sets used 105, last c2 1.6500: ALL COVERED
+n = 11: 114 sets of multipliers, c from 1 to 5.0990 in 114 intervals, cells 35020, empty by (E1) 2305, by (E2) 6012, covered 9250, sets used 107, last c2 1.6500: ALL COVERED
+n = 12: 128 sets of multipliers, c from 1 to 5.5076 in 124 intervals, cells 39014, empty by (E1) 2377, by (E2) 6526, covered 10666, sets used 122, last c2 1.6500: ALL COVERED

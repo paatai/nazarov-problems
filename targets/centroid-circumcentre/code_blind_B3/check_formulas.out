@@ -1,0 +1,8 @@
+II                                                                               3.29e-16
+L                                                                                4.25e-16
+I                                                                                4.52e-15
+I perp lower bound - true (must be <= 0)                                         1.88e-16
+continuity on the ray                                                            7.89e-42
+continuity at t=0                                                                0.00e+00
+slanted line: NNuu = eta1 = (h-t)/4, Z = NNuv = 0, NNvv - eta1 = m/12            4.32e-25
+arc: NNuu = NNuv = eta = 0                                                       4.85e-25

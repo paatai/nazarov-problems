@@ -1,0 +1,4 @@
+mode 5 M=1 n=1: 18 sets, 540 maximizations, violation 0.0e+00; largest values: 0.00000 {2} 0.00000 {3} 0.00000 {4} 0.00000 {6} 0.00000 {8}
+mode 5 M=3 n=1: 18 sets, 540 maximizations, violation 0.0e+00; largest values: 0.00000 {5} 0.00000 {2} 0.00000 {3} 0.00000 {4} 0.00000 {6}
+mode 5 M=10 n=1: 18 sets, 540 maximizations, violation 0.0e+00; largest values: 0.00000 {2} 0.00000 {3} 0.00000 {5} 0.00000 {1} 0.00000 {4}
+mode 5 M=30 n=1: 18 sets, 540 maximizations, violation 0.0e+00; largest values: 0.00000 {2} 0.00000 {1} 0.00000 {3} 0.00000 {4} -0.00000 {5}

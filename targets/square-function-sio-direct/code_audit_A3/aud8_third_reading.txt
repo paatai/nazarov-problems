@@ -1,0 +1,2 @@
+(5.1): True
+(5.3), both identities, three pairs, six values of s, 84 monomials: True

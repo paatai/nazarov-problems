@@ -1,0 +1,29 @@
+   N=5 H=(1,) gap at 2cos(pi 3/5): predicted 2.634363, measured 2.634363, extrapolated 2.634363
+N=5 harmonics (1,): largest relative deviation (extrapolated) 5.5e-08
+   N=5 H=(1, 2) gap at 2cos(pi 4/5): predicted 1.490371, measured 1.490858, extrapolated 1.490371
+   N=5 H=(1, 2) gap at 2cos(pi 3/5): predicted 3.154229, measured 3.153723, extrapolated 3.154231
+N=5 harmonics (1, 2): largest relative deviation (extrapolated) 3.4e-07
+   N=6 H=(1, 4) gap at 2cos(pi 5/6): predicted 2.196760, measured 2.199106, extrapolated 2.196749
+   N=6 H=(1, 4) gap at 2cos(pi 3/6): predicted 9.737348, measured 9.743148, extrapolated 9.737281
+   N=6 H=(1, 4) gap at 2cos(pi 2/6): predicted 0.678020, measured 0.684969, extrapolated 0.677955
+N=6 harmonics (1, 4): largest relative deviation (extrapolated) 3.9e-05
+   N=7 H=(2, 3) gap at 2cos(pi 6/7): predicted 3.918370, measured 3.921244, extrapolated 3.918356
+   N=7 H=(2, 3) gap at 2cos(pi 5/7): predicted 0.496808, measured 0.490011, extrapolated 0.496876
+   N=7 H=(2, 3) gap at 2cos(pi 4/7): predicted 25.217468, measured 25.215263, extrapolated 25.217780
+   N=7 H=(2, 3) gap at 2cos(pi 1/7): predicted 12.485344, measured 12.401108, extrapolated 12.483755
+N=7 harmonics (2, 3): largest relative deviation (extrapolated) 1.2e-04
+   N=8 H=(1, 3) gap at 2cos(pi 7/8): predicted 2.552733, measured 2.553531, extrapolated 2.552732
+   N=8 H=(1, 3) gap at 2cos(pi 5/8): predicted 9.270631, measured 9.272840, extrapolated 9.270647
+N=8 harmonics (1, 3): largest relative deviation (extrapolated) 1.6e-06
+   N=9 H=(2, 5) gap at 2cos(pi 8/9): predicted 1.643991, measured 1.642837, extrapolated 1.643989
+   N=9 H=(2, 5) gap at 2cos(pi 6/9): predicted 2.357473, measured 2.350643, extrapolated 2.357204
+   N=9 H=(2, 5) gap at 2cos(pi 3/9): predicted 4.062427, measured 4.059698, extrapolated 4.062410
+   N=9 H=(2, 5) gap at 2cos(pi 1/9): predicted 0.111935, measured 0.112337, extrapolated 0.111931
+N=9 harmonics (2, 5): largest relative deviation (extrapolated) 2.7e-04
+   N=10 H=(1, 3, 4) gap at 2cos(pi 9/10): predicted 2.652080, measured 2.659130, extrapolated 2.651970
+   N=10 H=(1, 3, 4) gap at 2cos(pi 8/10): predicted 8.846893, measured 8.867145, extrapolated 8.846654
+   N=10 H=(1, 3, 4) gap at 2cos(pi 7/10): predicted 5.693503, measured 5.696110, extrapolated 5.692886
+   N=10 H=(1, 3, 4) gap at 2cos(pi 6/10): predicted 36.304434, measured 36.372452, extrapolated 36.304538
+   N=10 H=(1, 3, 4) gap at 2cos(pi 5/10): predicted 46.764478, measured 46.668296, extrapolated 46.766662
+   N=10 H=(1, 3, 4) gap at 2cos(pi 2/10): predicted 45.947933, measured 45.709190, extrapolated 45.945914
+N=10 harmonics (1, 3, 4): largest relative deviation (extrapolated) 9.2e-05

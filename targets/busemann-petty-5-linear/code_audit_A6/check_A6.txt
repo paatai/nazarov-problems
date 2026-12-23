@@ -1,0 +1,8 @@
+# Curated by Paata Ivanisvili
+1. Lemma 2 on bodies of revolution (Rp and T_theta by direct integration): the mean of (rho^a-r^a) T_theta(p-r^(n-1)) is >= 0 and equals (1-r^(n-1)) E[rho^a-r^a]+sum_l P_l(cos theta) E[g_l p_l]
+   n=5: smallest mean 5.26e-04, largest difference between the two sides 1.3e-05
+   n=13: smallest mean 2.95e-03, largest difference between the two sides 6.9e-05
+2. n=13, 237 certificates: largest sup Psi (without theta, theta_2) at 10000 random points each, c1 > 1: -8.42e-06; c1 = 1: largest sup Psi/((rho-1)^2+(b-1)^2+(c-1)^2): -7.63e-02
+   polynomial forms of verify_certs6.py against the definitions: 1534 points, largest relative difference 9.7e-09 (V2), 1.4e-07 (V1)
+3. E Psi for isotropic bodies of revolution that are not solutions, b = Rp, D and s from the true support function; only pairs with r <= min rho and m3 v0+m5 E rho^(n+2) <= k0
+   766 pairs (body, certificate): smallest E Psi 2.37e-10; smallest value for certificates with terms (i,t,q): 3.58e-04

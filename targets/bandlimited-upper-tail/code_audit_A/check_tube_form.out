@@ -1,0 +1,22 @@
+m=2, lmax=6, tau=0.3: dim=49, real Gram off-diagonal 3.4e-16, tube form off-diagonal max 1.2e-15
+   l=0: mult   1, entry min 0.2827433388 max 0.2827433388, trace formula 0.2827433388, bound 0.282743
+   l=1: mult   3, entry min 0.3081902393 max 0.3081902393, trace formula 0.3081902393, bound 0.515192
+   l=2: mult   5, entry min 0.3636644824 max 0.3636644824, trace formula 0.3636644824, bound 0.938741
+   l=3: mult   7, entry min 0.4593575517 max 0.4593575517, trace formula 0.4593575517, bound 1.710498
+   l=4: mult   9, entry min 0.6133928825 max 0.6133928825, trace formula 0.6133928825, bound 3.116730
+   l=5: mult  11, entry min 0.8560266261 max 0.8560266261, trace formula 0.8560266261, bound 5.679052
+   l=6: mult  13, entry min 1.2368077253 max 1.2368077253, trace formula 1.2368077253, bound 10.347907
+m=2, lmax=6, tau=1.0: dim=49, real Gram off-diagonal 3.4e-16, tube form off-diagonal max 1.2e-12
+   l=0: mult   1, entry min 3.1415926536 max 3.1415926536, trace formula 3.1415926536, bound 3.141593
+   l=1: mult   3, entry min 6.2831853072 max 6.2831853072, trace formula 6.2831853072, bound 23.213404
+   l=2: mult   5, entry min 18.8495559215 max 18.8495559215, trace formula 18.8495559215, bound 171.525147
+   l=3: mult   7, entry min 69.1150383790 max 69.1150383790, trace formula 69.1150383790, bound 1267.408934
+   l=4: mult   9, entry min 282.7433388231 max 282.7433388231, trace formula 282.7433388231, bound 9364.955713
+   l=5: mult  11, entry min 1237.7875055144 max 1237.7875055144, trace formula 1237.7875055144, bound 69198.183126
+   l=6: mult  13, entry min 5673.7163323832 max 5673.7163323832, trace formula 5673.7163323833, bound 511309.257058
+m=3, lmax=4, tau=0.5: dim=55, real Gram off-diagonal 1.5e-16, tube form off-diagonal max 8.6e-16
+   l=0: mult   1, entry min 0.5235987756 max 0.5235987756, trace formula 0.5235987756, bound 0.523599
+   l=1: mult   4, entry min 0.6806784083 max 0.6806784083, trace formula 0.6806784083, bound 1.423289
+   l=2: mult   9, entry min 1.0172776212 max 1.0172776212, trace formula 1.0172776212, bound 3.868901
+   l=3: mult  16, entry min 1.6892293832 max 1.6892293832, trace formula 1.6892293832, bound 10.516763
+   l=4: mult  25, entry min 3.0305262466 max 3.0305262466, trace formula 3.0305262466, bound 28.587525

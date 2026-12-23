@@ -1,5 +1,7 @@
 # AUDIT — boundary-doubling-lipschitz (P132-Q1 / N099)
 
+**Update, 22 December 2026: the question is answered. The index can be unbounded for every d ≥ 3, already in C¹ domains with arbitrarily small Lipschitz constant (sheet N099; `../lipschitz-cone-nodal-count/AUDIT.md`). For d ≥ 3 there is also no quantitative bound. The text below, with its words STILL OPEN, PARTIAL and [open], shows the state of 8 and 9 December 2026.**
+
 Question (LMNN, GAFA 31 (2021)): for h harmonic in Ω, continuous up to the boundary, vanishing on a Lipschitz graph portion ∂Ω ∩ B, is the
 doubling index N_h(x_0, r) = log(H_h(x_0, 2r)/H_h(x_0, r)) bounded uniformly for x_0 ∈ ∂Ω ∩ ¼B and 0 < r < R/16? STILL OPEN for d ≥ 3.
 

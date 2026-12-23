@@ -1,3 +1,11 @@
+## Version 1.1 (01:31 PT, 22 December 2026): the one-sided (separated) bump conjecture is proved; the paper stays FINAL
+
+The introduction called the one-sided (separated) bump conjecture open in the refereed literature and Zhou's proof unchecked. Changed: the last sentences of Section 1.1, with the wording and the references of the sheets N020 and N021 (Y. Zhou; M. Pavlov; the independent proof on the sheet N020); entry [Zho] updated, entries [N020] and [Pav] added. The theorems of the paper concern the Bellman function (27); they do not depend on the status of the conjecture.
+No theorem, proof or number of a statement changed. The author line is unchanged, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.1".
+Acknowledgments: standard acknowledgment sentence (01:35 PT; the only difference from the first form of version 1.1, `main.tex` md5 `10faf478a3f6e4cd0f28fee89a8e3e57`, `main.pdf` md5 `8516e383c09c62cbd3a12e6b3be1b5f7`).
+13 pages. `main.tex` md5 `743e804a63ddb604a182d537a571eb91`, `main.pdf` md5 `7efe0844b29d7e018706783a04fcdd72`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+The version before: `main.tex` md5 `44bb4d99dbfbfed8c1022edb41cc20a2`, `main.pdf` md5 `0acd347e63447ee3c46cab827e9f5d75`; its record follows.
+
 # Status — paper/bellman-bump
 
 - Target: bellman-bump (P087-Q3; problem N022). The question of F. Nazarov, A. Reznikov and A. Volberg in *Bellman approach to
@@ -7,7 +15,7 @@
   (9), (27), (8) and Theorem 6.1, as in the compiled arXiv PDF (`data/pdf/P087_arxiv.txt`, lines 795–819, page break 14/15).
   **Answer: no such function exists** (Theorem 1.1), for all δ, P, c > 0 and 0 ≤ δ₁ < 2c, in the weakest reading of (27); this
   covers the range δ₁ < c used in the authors' argument. The paper says in the abstract, §1.4 and §8 that it says nothing about the
-  one-sided bump conjecture itself. Status of the conjecture (per the literature section of `AUDIT.md`): open in the refereed
+  one-sided bump conjecture itself. Status of the conjecture in version 1 (per the literature section of `AUDIT.md`; outdated, see the entry on version 1.1 above): open in the refereed
   literature (Lerner, PAMS 2022, quoted); an unrefereed 2026 preprint (Zhou, arXiv:2610.35949) claims a proof in L². It is cited
   neutrally ("we have not checked it, and nothing in this paper depends on it").
 - Paper: `main.tex` / `main.pdf`, **13 pp.**, "Nonexistence of a Bellman function for one-sided bumps", author line

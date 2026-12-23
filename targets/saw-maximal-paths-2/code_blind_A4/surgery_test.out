@@ -1,0 +1,8 @@
+box 6x6, #U<=7, density 0.60: 84545 configurations, 16883 with a unique longest filling, 12417 of them with places (157822 places); K1 correct in all 37251 tests with one place and 2463 tests with two places
+   control, longest path in U shorter than required in (b): prediction false in 47 of 70002 cases
+box 8x5, #U<=7, density 0.60: 68155 configurations, 12372 with a unique longest filling, 9418 of them with places (127763 places); K1 correct in all 28254 tests with one place and 4055 tests with two places
+   control, longest path in U shorter than required in (b): prediction false in 25 of 44566 cases
+box 10x5, #U<=6, density 0.55: 120234 configurations, 16842 with a unique longest filling, 10558 of them with places (37562 places); K1 correct in all 31674 tests with one place and 4564 tests with two places
+   control, longest path in U shorter than required in (b): prediction false in 23 of 32241 cases
+box 8x8, #U<=6, density 0.45: 96624 configurations, 8873 with a unique longest filling, 5434 of them with places (23917 places); K1 correct in all 16302 tests with one place and 2964 tests with two places
+   control, longest path in U shorter than required in (b): prediction false in 2 of 11541 cases

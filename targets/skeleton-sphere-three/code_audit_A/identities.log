@@ -1,0 +1,7 @@
+|W|^2 - 2 sum (x_i-x_j)^2 = 0
+|a_1-a_2|^2 - 4(2G-3x)(1+x)/prod = 0
+|a_1-a_3|^2 - 4(2G-3x)(1+x)/prod = 0
+|a_2-a_3|^2 - 4(2G-3x)(1+x)/prod = 0
+Lemma 1, factorisation: 0
+Lemma 3: 0
+(3) of Section 4: 0

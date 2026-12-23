@@ -1,0 +1,29 @@
+b0=0.8217 B=1.0000
+gaps 1,1,1,3/2: N=200 (S: 200) T=1 rho=0.04 A=0.45 A0=6.12 C1=3.34e+04 eps=1.5e-05
+    (2.1)  1/min gap*gamma 0.52; exactness 5.7e-11; support 6.9e-09; (2.3) 0.7; sup psi/A0 0.23; (2.4) 1; Re h=x 1.3e-09; (2.5) 0.41; neg. spectrum of G 1.4e-16; norm p_m 0.7; (2.6) 6.4e-06; (2.8) 1.4e-05; max error / eps 0.45
+clusters of 3, gaps .3: N=160 (S: 160) T=1 rho=0.05 A=0.00217 A0=79 C1=1.83e+07 eps=2.7e-08
+    (2.1)  1/min gap*gamma 0.12; exactness 1.9e-09; support 1.1e-08; (2.3) 0.43; sup psi/A0 0.26; (2.4) 1; Re h=x 2.4e-09; (2.5) 0.36; neg. spectrum of G 1.2e-16; norm p_m 0.58; (2.6) 7.4e-09; (2.8) 9.5e-07; max error / eps 17
+pairs at distance .15: N=120 (S: 120) T=1 rho=0.1 A=0.00709 A0=30.9 C1=1.48e+06 eps=3.4e-07
+    (2.1)  1/min gap*gamma 0.44; exactness 5.1e-09; support 8.3e-09; (2.3) 0.36; sup psi/A0 0.34; (2.4) 0.98; Re h=x 5.7e-09; (2.5) 0.43; neg. spectrum of G 1.1e-16; norm p_m 0.67; (2.6) 2e-07; (2.8) 1.8e-06; max error / eps 2.6
+random gaps .7+Exp(.8): N=150 (S: 150) T=1 rho=0.05 A=0.0716 A0=13.7 C1=2.34e+05 eps=2.1e-06
+    (2.1)  1/min gap*gamma 0.3; exactness 7.8e-07; support 1.9e-08; (2.3) 0.33; sup psi/A0 0.25; (2.4) 0.69; Re h=x 2.7e-09; (2.5) 0.16; neg. spectrum of G 1.1e-16; norm p_m 0.28; (2.6) 3.8e-07; (2.8) 2.2e-06; max error / eps 0.51
+T=2.3, gaps .5,.5,1.5: N=200 (S: 200) T=2.3 rho=0.2 A=0.8 A0=2.05 C1=1.48e+04 eps=3.4e-05
+    (2.1)  1/min gap*gamma 0.4; exactness 7.8e-07; support 7.7e-08; (2.3) 0.59; sup psi/A0 0.32; (2.4) 0.67; Re h=x 5.6e-09; (2.5) 0.34; neg. spectrum of G 1.1e-16; norm p_m 0.64; (2.6) 2.1e-05; (2.8) 3.4e-05; max error / eps 0.5
+T=.4, k^1.7: N=59 (S: 59) T=0.4 rho=0.08 A=0.0503 A0=13 C1=1.56e+04 eps=3.2e-05
+    (2.1)  1/min gap*gamma 0.31; exactness 7.8e-07; support 2.5e-08; (2.3) 0.43; sup psi/A0 0.43; (2.4) 0.59; Re h=x 2.4e-08; (2.5) 0.21; neg. spectrum of G 1.1e-16; norm p_m 0.53; (2.6) 1.8e-05; (2.8) 2.7e-05; max error / eps 0.42
+integers, T=1.2: N=64 (S: 64) T=1.2 rho=0.05 A=1 A0=3.67 C1=6.95e+03 eps=7.2e-05
+    (2.1)  1/min gap*gamma 0.59; exactness 6.8e-07; support 1.4e-07; (2.3) 0.91; sup psi/A0 0.28; (2.4) 1; Re h=x 3.6e-14; (2.5) 0.51; neg. spectrum of G 1.1e-16; norm p_m 0.96; (2.6) 3.4e-05; (2.8) 7.5e-05; max error / eps 0.52
+gaps 1,1,1,3/2: N=200 (S: 200) T=1 rho=0.04 A=0.45 A0=6.12 C1=3.34e+04 eps=0.1
+    (2.1)  1/min gap*gamma 0.52; exactness 5.7e-11; support 6.9e-09; (2.3) 0.7; sup psi/A0 0.23; (2.4) 1; Re h=x 1.3e-09; (2.5) 0.4; neg. spectrum of G 6.2e-12; norm p_m 0.7; (2.6) 0.041; (2.8) 1.3e-05; max error / eps 0.44
+clusters of 3, gaps .3: N=160 (S: 160) T=1 rho=0.05 A=0.00217 A0=79 C1=1.83e+07 eps=0.1
+    (2.1)  1/min gap*gamma 0.12; exactness 1.9e-09; support 1.1e-08; (2.3) 0.43; sup psi/A0 0.26; (2.4) 1; Re h=x 2.4e-09; (2.5) 0.36; neg. spectrum of G 2e-11; norm p_m 0.58; (2.6) 0.026; (2.8) 1e-07; max error / eps 1.9
+pairs at distance .15: N=120 (S: 120) T=1 rho=0.1 A=0.00709 A0=30.9 C1=1.48e+06 eps=0.1
+    (2.1)  1/min gap*gamma 0.44; exactness 5.1e-09; support 8.3e-09; (2.3) 0.36; sup psi/A0 0.34; (2.4) 0.98; Re h=x 5.7e-09; (2.5) 0.42; neg. spectrum of G 2.5e-11; norm p_m 0.67; (2.6) 0.056; (2.8) 1.1e-06; max error / eps 1.6
+random gaps .7+Exp(.8): N=150 (S: 150) T=1 rho=0.05 A=0.0668 A0=14.2 C1=2.55e+05 eps=0.1
+    (2.1)  1/min gap*gamma 0.29; exactness 7.8e-07; support 1.9e-08; (2.3) 0.36; sup psi/A0 0.24; (2.4) 0.72; Re h=x 7.7e-10; (2.5) 0.15; neg. spectrum of G 1.3e-12; norm p_m 0.28; (2.6) 0.016; (2.8) 5.9e-07; max error / eps 0.15
+T=2.3, gaps .5,.5,1.5: N=200 (S: 200) T=2.3 rho=0.2 A=0.8 A0=2.05 C1=1.48e+04 eps=0.1
+    (2.1)  1/min gap*gamma 0.4; exactness 7.8e-07; support 7.7e-08; (2.3) 0.59; sup psi/A0 0.32; (2.4) 0.67; Re h=x 5.6e-09; (2.5) 0.33; neg. spectrum of G 2.6e-11; norm p_m 0.64; (2.6) 0.057; (2.8) 3.2e-05; max error / eps 0.47
+T=.4, k^1.7: N=59 (S: 59) T=0.4 rho=0.08 A=0.0503 A0=13 C1=1.56e+04 eps=0.1
+    (2.1)  1/min gap*gamma 0.31; exactness 7.8e-07; support 2.5e-08; (2.3) 0.43; sup psi/A0 0.43; (2.4) 0.59; Re h=x 2.4e-08; (2.5) 0.2; neg. spectrum of G 1.2e-10; norm p_m 0.53; (2.6) 0.052; (2.8) 2.5e-05; max error / eps 0.39
+integers, T=1.2: N=64 (S: 64) T=1.2 rho=0.05 A=1 A0=3.67 C1=6.95e+03 eps=0.1
+    (2.1)  1/min gap*gamma 0.59; exactness 6.8e-07; support 1.4e-07; (2.3) 0.91; sup psi/A0 0.28; (2.4) 1; Re h=x 3.6e-14; (2.5) 0.49; neg. spectrum of G 2.7e-16; norm p_m 0.96; (2.6) 0.045; (2.8) 7.2e-05; max error / eps 0.5

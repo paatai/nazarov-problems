@@ -1,0 +1,15 @@
+Curated by Paata Ivanisvili
+N113, Problem 8 of Busemann and Petty in small dimensions. PART 2: n = 5 (complete proof, not yet audited).
+Theorem A_5: if K in R^5 is an origin-symmetric convex body with dS_K = C A_K^6 du, then K is an ellipsoid (no smoothness, no closeness to the ball).
+Theorem B_5: for every isotropic body K in R^5 with E rho^4 = 1: V/v - 1 >= E Gamma(a, h/N^(1/5)), with equality only for the ball (notation of constructor_A2.md).
+Proposition 2: the opposite inequality for solutions, every n >= 3. All lemmas are stated for general n.
+Computation: region lambda <= 1.01 and 200 cells in ball arithmetic (code_A2/p8_n.py 5, 140 s; output p8_n5.txt); all certificates are verified again by code_A2/verify_n5.py (no common code, other arithmetic, 15 s: 235 of 235; the cells cover everything).
+Uses Sections 2-5 of constructor_A.md (frozen, audited). Not claimed: n >= 6.
+Time: Tue Dec 22 01:01:17 PM PST 2026
+md5 of constructor_A2.md: 58cf19c72d809974d9a1db47a2c362f4
+md5 of blind_statements_A2.md: 4cd1620964c36154a53a09f23c1eb2f3
+md5 of blind_hints_A2.md: 981ee19965818dd5b62f60c80213a454
+md5 of code_A2/p8_n.py: 7dac88ae13d726f94cde91e817e1ac77
+md5 of code_A2/p8_n5_certificates.json: b4985e84ab4342300f3ec0798110c95a
+md5 of code_A2/verify_n5.py: de1d52f75ed9a4d8d2d502238acd8e49
+(constructor_A2.md is frozen. Work on n >= 6 goes to constructor_A3.md.)

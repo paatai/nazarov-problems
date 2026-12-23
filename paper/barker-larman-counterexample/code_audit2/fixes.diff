@@ -1,0 +1,47 @@
+--- a/main.tex
++++ b/main.tex
+@@ -87,7 +87,7 @@
+ For every integer $k\ge2$ and every $\eps>0$ there is a convex body $K\subset\R^2$ with the following properties.
+ \begin{enumerate}
+ \item[(1)] $K=-K$, and $\partial K$ is a $C^\infty$ curve with positive curvature.
+-\item[(2)] $\nr{\rho_K-\sqrt2}{C^k}<\eps$; in particular $B\subset\inte K$ if $\eps<\sqrt2-1$.
++\item[(2)] $B\subset\inte K$ and $\nr{\rho_K-\sqrt2}{C^k}<\eps$.
+ \item[(3)] $\ell_K(\theta+\frac\pi2)=\ell_K(\theta)$ for all $\theta\in\R$, that is, $\ell_K=\ell_{\Rot K}$.
+ \item[(4)] $\Rot K\ne K$.
+ \end{enumerate}
+@@ -202,7 +202,7 @@
+ The proofs in this paper were generated using Grok Bot using Grok Build.
+ 
+ \subsection*{Conventions}
+-$C,c>0$ denote constants that may change from line to line. Constants are \emph{absolute} if they do not depend on anything except, in the general setting of Section~\ref{s:other}, on the disc. ``$\delta$ is small'' means $0<\delta\le\delta_0$ with an absolute $\delta_0$, which is decreased finitely many times; if another parameter is named, $\delta_0$ may depend on it. The letter $a$ denotes absolute positive integers that may grow from line to line, finitely many times.
++$C,c>0$ denote constants that may change from line to line. Constants are \emph{absolute} if they depend at most on the numbers $N$ and $p$ in \eqref{par}, which are fixed throughout; for Theorem~\ref{thm:main} these are $N=4$ and $p=1$. ``$\delta$ is small'' means $0<\delta\le\delta_0$ with an absolute $\delta_0$, which is decreased finitely many times; if another parameter is named, $\delta_0$ may depend on it. The letter $a$ denotes absolute positive integers that may grow from line to line, finitely many times.
+ 
+ \section{From bodies to twist maps}\label{s:reduction}
+ 
+@@ -684,7 +684,7 @@
+ 
+ \subsection{From one fixed point to the other}
+ \begin{lemma}\label{l:transit}
+-There are absolute constants $\eps_1,c_2>0$, $\eps_1\le c_1/8$, such that for small $\delta$ there is a real-analytic function $w_{\rm in}<0$ on $[\eps_1/4,\per)$ with the following properties.
++There are absolute constants $\eps_1,c_2>0$, $\eps_1\le\min\{c_0,c_1/8\}$, such that for small $\delta$ there is a real-analytic function $w_{\rm in}<0$ on $[\eps_1/4,\per)$ with the following properties.
+ \begin{enumerate}
+ \item[(a)] $w_{\rm in}$ is a decreasing curve of type $\si$ for $\vp_0$, with a map $M_{\rm in}$, and $M_{\rm in}^{-n}(y)\to\per$ as $n\to\infty$. For $0<v\le\eps_1$ we have $w_{\rm in}(\per-v)=\Gamma_\si(m_\si(v)-v)$.
+ \item[(b)] $w_{\rm in}$ extends analytically to the complex $c_2$-neighbourhood of $[\eps_1/4,\per-\frac34\eps_1]$, and $|w_{\rm in}+\delta\fs|\le C\delta^2$ there.
+@@ -820,7 +820,7 @@
+ \end{equation}
+ defines a curve $\{q=w_\si(y)\}$ that is invariant under $\cF_{\si,\vp}$, along which $y$ decreases, and which tends to $(\per,0)$ in reversed time; recall that $q_n=\Gamma_\si(y_n-y_{n-1})$. For $3\delta^6\le v\le\eps_1$ we have $\tM(v)=m_\si(v)$, since $b_{-\si}$ vanishes near $\tM(v)$. So there \eqref{wnear} is the function $w_{\rm in}$ of Lemma~\ref{l:transit}(a). The corrections near $(\per,0)$ shift the orbits along this curve, but for $v\ge3\delta^6$ they do not change it as a set. A window describes a curve as a graph. So the corrections near one fixed point have no influence on the first window at the next one, and this is why the two signs $\si$ can be treated independently.
+ 
+-\emph{The middle part and the arrival.} By Proposition~\ref{prop:close}, applied on both sides, $\vp=\vp_0$ at all points $y=\per-v$ with $v\ge2\delta^6$ whose position with respect to $(0,0)$, if it is defined, is at most $X_0+4.7$. So under $\cF_{\si,\vp}$ our curve continues as the graph of $w_{\rm in}$, down to $y=\eps_1/4$, and then as the curve in Proposition~\ref{prop:window}. At the positions between $X_\circ$ and $X_0$ this curve is a graph with a deviation of size at most $\delta^{20}$, by \eqref{prop} with $\bar e\le\delta^{30}$. From the positions in $[X_0,X_0+3]$ on, Proposition~\ref{prop:close}(b) continues it as the graph of $w_\si:=w^0_\si+\hat r_\si$, down to $y=0$. So $w_\si$ is defined and $C^\infty$ on $(0,\per)$, and its graph together with the two fixed points is mapped onto itself. It is negative: near $\per$ since $\tM(v)<v$, in the middle by Lemma~\ref{l:transit}, at the positions between $X_\circ$ and $X_0$ because $|w^0_\si(y)|\ge c\kappa y\ge c\delta^7$, and beyond $X_0$ by Proposition~\ref{prop:close}(b).
++\emph{The middle part and the arrival.} By Proposition~\ref{prop:close}, applied on both sides, $\vp=\vp_0$ at all points $y=\per-v$ with $v\ge2\delta^6$ whose position with respect to $(0,0)$, if it is defined, is at most $X_0+4.7$. So under $\cF_{\si,\vp}$ our curve continues as the graph of $w_{\rm in}$, down to $y=\eps_1/4$, and then as the curve in Proposition~\ref{prop:window}. At the positions between $X_\circ$ and $X_0$ this curve is a graph. Indeed, in the notation of the proof of Proposition~\ref{prop:window} we have $x_{n+1}=x_n\circ x_1$ on the initial curve, so the increasing map $x_n$ sends $[X_\circ,x_1(X_\circ)]$ onto $[x_n(X_\circ),x_{n+1}(X_\circ)]$, and these intervals follow each other. The deviation is at most $\delta^{20}$, by \eqref{prop} with $\bar e\le\delta^{30}$. From the positions in $[X_0,X_0+3]$ on, Proposition~\ref{prop:close}(b) continues it as the graph of $w_\si:=w^0_\si+\hat r_\si$, down to $y=0$. So $w_\si$ is defined and $C^\infty$ on $(0,\per)$, and its graph together with the two fixed points is mapped onto itself. It is negative: near $\per$ since $\tM(v)<v$, in the middle by Lemma~\ref{l:transit}, at the positions between $X_\circ$ and $X_0$ because $|w^0_\si(y)|\ge c\kappa y\ge c\delta^7$, and beyond $X_0$ by Proposition~\ref{prop:close}(b).
+ 
+ \subsection{The function \texorpdfstring{$R$}{R}}
+ Put
+@@ -845,7 +845,7 @@
+ \begin{proof}[Proof of Theorem~\ref{thm:main}]
+ Let $N=4$, $p=1$, so $\beta=\frac\pi4$, $\per=\frac\pi2$ and $\tan\beta=1$. Let $k\ge2$ and $\eps>0$. For small $\delta$ let $f$ and $R$ be the functions of Proposition~\ref{prop:dyn}. The function $R$ has period $\pi$, and $|R-1|,|R'|,|R''|\le\frac1{10}$ if $\delta$ is small. Let $K=K_R$ be the body of Theorem~\ref{thm:reduction}.
+ 
+-(1) This is contained in Lemma~\ref{l:body}, since $R$ is $C^\infty$ and has period $\pi$.
++(1) This and the inclusion $B\subset\inte K$ are contained in Theorem~\ref{thm:reduction} and Lemma~\ref{l:body}, since $R$ is $C^\infty$ and has period $\pi$.
+ 
+ (2) By \eqref{radial}, $\rho_K(\phi)=(1+R(u)^2)^{1/2}$ with $\phi=u+\arctan R(u)$. As $\delta\to0$, $R\to1$ in $C^k$. So $\phi-u\to\frac\pi4$ in $C^k$, the inverse of $u\mapsto\phi$ converges in $C^k$, and $\rho_K\to\sqrt2$ in $C^k$.
+ 

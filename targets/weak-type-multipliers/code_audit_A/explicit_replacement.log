@@ -1,0 +1,10 @@
+runs 300 (depth 1-3, nonempty level set in 111), k = 3 waiting steps, 90768 nodes checked: all steps exactly +-1,
+   means, law of w and all pairs (mean, min) as before; cases used: {'1': 197, '2': 1031, '2m': 574, '3': 957, 'R': 381}
+   max of (new cost - old cost)/(1+old cost) = 0.000e+00, max of (lost w-measure)/max w = 3.438e-02;  2^-k = 1.250e-01
+runs 300 (depth 1-3, nonempty level set in 111), k = 5 waiting steps, 353820 nodes checked: all steps exactly +-1,
+   means, law of w and all pairs (mean, min) as before; cases used: {'1': 425, '2': 2261, '2m': 1248, '3': 1862, 'R': 746}
+   max of (new cost - old cost)/(1+old cost) = 0.000e+00, max of (lost w-measure)/max w = 8.594e-03;  2^-k = 3.125e-02
+runs 300 (depth 1-3, nonempty level set in 111), k = 7 waiting steps, 972876 nodes checked: all steps exactly +-1,
+   means, law of w and all pairs (mean, min) as before; cases used: {'1': 745, '2': 3955, '2m': 2185, '3': 3089, 'R': 1231}
+   max of (new cost - old cost)/(1+old cost) = 0.000e+00, max of (lost w-measure)/max w = 2.148e-03;  2^-k = 7.812e-03
+ALL CHECKS PASSED

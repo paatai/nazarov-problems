@@ -1,0 +1,4 @@
+Lemma F: all 490228 nontrivial characters have expectation 0 (random N_j in 1..12, any order, n<=4)
+Q=10: ||f-f~||=0.56695, bound 2 pi d D/(Q-1)=1.39626; P(|f|<=.1)=0.0129, P(|f~|<=.1)=0.0121
+Q=100: ||f-f~||=0.05089, bound 2 pi d D/(Q-1)=0.12693; P(|f|<=.1)=0.0109, P(|f~|<=.1)=0.0106
+Q=1000: ||f-f~||=0.00532, bound 2 pi d D/(Q-1)=0.01258; P(|f|<=.1)=0.0100, P(|f~|<=.1)=0.0098

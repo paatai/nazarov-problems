@@ -1,0 +1,43 @@
+--- a/main.tex
++++ b/main.tex
+@@ -170,9 +170,9 @@
+ 
+ \emph{Test functions.} We did not find Theorem~\ref{thm:suff} in print. For positive dyadic operators with values in Banach lattices the analogous condition, in which one tests with all functions bounded by $1$ and not only with constants, is studied by H\"anninen \cite{Ha}, who extends a result of Scurry quoted there. For another embedding, of $H^t$ into $\ell^t(H^2)$, an unrefereed preprint \cite{Ma} shows that outer functions built from finitely many Poisson kernels suffice as test functions, and that no fixed number of kernels does. We know of no earlier result like Theorems~\ref{thm:small} and~\ref{thm:N}, in which the size of the family of test functions is compared with the dimension.
+ 
+-\emph{Analytic and antianalytic functions.} By complex conjugation $C(\ovl\mu)$ is the best constant of the embedding of the antianalytic functions. Nazarov, Treil and Volberg suspected that the embedding of the analytic functions can be bounded when that of the antianalytic functions is not, and they asked for an example \cite[Section~4, question~3]{NTV}; according to \cite{Ry1} the question is repeated in \cite{NPTV}. Rydhe \cite[Corollary~1.11]{Ry1} proved that such measures exist, with the help of results of Davidson and Paulsen \cite{DP}. This is part~(d) of Theorem~\ref{thm:sym}. The order $\log^2d$ in part~(b) is not stated there, but it can also be obtained from his proof, if one uses in it Hilbert's matrix and lacunary exponents. The consequence~(c) for conditions on $\mu$ is new as far as we know.
++\emph{Analytic and antianalytic functions.} By complex conjugation $C(\ovl\mu)$ is the best constant of the embedding of the antianalytic functions. Nazarov, Treil and Volberg suspected that the embedding of the analytic functions can be bounded when that of the antianalytic functions is not, and they asked for an example \cite[Section~4, question~3]{NTV}; according to \cite{Ry1} the question is repeated in \cite{NPTV}. Rydhe \cite[Corollary~1.11]{Ry1} proved that such measures exist, with the help of results of Davidson and Paulsen \cite{DP}. This is part~(d) of Theorem~\ref{thm:sym}. The order $\log^2d$ in part~(b) is not stated there, but it can also be obtained from his proof, if one uses in it Hilbert's matrix and lacunary exponents; see Remark~\ref{rem:Ry}. The consequence~(c) for conditions on $\mu$ is new as far as we know.
+ 
+-\emph{Adjoint tests.} Blasco and Pott \cite[Theorem~2.4]{BP} proved that the square of the norm of an operator-valued dyadic paraproduct is comparable to a multiplier norm of its sweep plus the square of a strong $\mathrm{BMO}$ norm. Together with \cite{NTV,Ka} this gives a dyadic analogue of the upper bound in Theorem~\ref{thm:adj}. For $H^2$ this bound is new as far as we know.
++\emph{Adjoint tests.} Blasco and Pott \cite[Theorem~2.4]{BP} proved that the square of the norm of an operator-valued dyadic paraproduct is comparable to a multiplier norm of its sweep plus the square of a strong $\mathrm{BMO}$ norm. Together with \cite{NTV,Ka} this gives a dyadic analogue of the upper bound in Theorem~\ref{thm:adj}. For $H^2$ this bound is new as far as we know. For operators that are well localized with respect to a filtration, Bickel, Culiuc, Treil and Wick \cite[Theorem~4.1]{BCTW} proved two weight estimates with matrix measures, in which the operator and its adjoint are tested on indicator functions times vectors and on a second class of simple functions, with constants that depend on $d$.
+ 
+ \emph{The bidisc.} For separately harmonic functions the measures were characterized by Chang \cite{Ch} by a condition on open sets, and the condition on rectangles is not sufficient, by an example of Carleson \cite{Ca}. Pott and Sadosky observed that the result of \cite{NTV} for infinite dimensional $H$ can be deduced from this example, see \cite[Section~1]{Ry2}. Chalmoukis and Dayan \cite{CD} showed that the condition on rectangles is not sufficient for $H^2(\D^2)$ either, by symmetrization with respect to $w\mapsto\bar w$, and they write that ``a complete characterization of Carleson measures for the holomorphic Hardy spaces in higher dimensions has yet to emerge''. According to an unrefereed preprint of Limani, Perfekt and Rydhe \cite{LPR} the condition on open sets is not necessary for $H^2(\D^2)$. The main part of the construction for Theorem~\ref{thm:bidisc} is taken from \cite[Section~4.1]{LPR}, up to the choice of the parameters: a binary tree whose vertices are numbered in two depth-first orders, and a condition on binary digits at every vertex. The estimate for rectangles and the estimate for the area of the union are \cite[Lemma~4.1]{LPR}; we include the short proofs. The passage to $H^2(\D^2)$ by symmetrization is from \cite{CD}. What we add is Lemma~\ref{lem:sqrt2}, which leads from the condition on rectangles to the test of the adjoint operator. With this lemma the qualitative part of Theorem~\ref{thm:bidisc} follows already from the result in \cite{CD}.
+ 
+@@ -480,6 +480,18 @@
+ For the measure $\mu$ in (b) we have $\Int(\mu)=\Int(\ovl\mu)\le C\,C(\ovl\mu)\le C$. So (b) shows again that the power of the logarithm in \eqref{eq:known} is best possible.
+ \end{remark}
+ 
++\begin{remark}\label{rem:Ry}
++The proof of \cite[Corollary~1.11]{Ry1} gives another explicit measure with the property in (b), with a larger constant. Let $n_j$ be as in (b), let $E_{jk}$ be the $d\times d$ matrix with the entry $1$ at the place $(j,k)$ and the entries $0$ elsewhere, and let
++\[
++\phi(z)=\sum_{j\ne k}\frac1{j-k}\,z^{n_j+n_k}E_{jk},\qquad\nu(E)=\int_E\phi'(z)^*\phi'(z)\,dv(z),\quad dv=2\log\frac1{|z|}\,dA,
++\]
++where $dA$ is the area measure with $A(\D)=1$. The matrix $(\frac1{j-k})_{j\ne k}$ has norm at most $\pi$ by Hilbert's inequality, so $\|\phi\|\le\pi$ on $\D$. For a polynomial $f$ we have $\phi'f=(\phi f)'-\phi f'$ and, by \eqref{eq:LP} below, $\int|(\phi f)'|^2dv\le\|\phi f\|^2\le\pi^2\|f\|^2$ and $\int|\phi f'|^2dv\le\pi^2\|f\|^2$. So $C(\nu)\le4\pi^2$. On the other hand let $f=d^{-1/2}(z^{n_1},\dots,z^{n_d})$, $2\le j\le d$ and $1-\frac2{n_j}\le|z|\le1-\frac1{n_j}$. The $j$-th coordinate of $\phi'\ovl f$ has the modulus
++\[
++d^{-1/2}|z|^{n_j-1}\Bigl|\sum_{k\ne j}\frac{n_j+n_k}{j-k}\,|z|^{2n_k}\Bigr|\ge c\,d^{-1/2}\,n_jH_{j-1} .
++\]
++Indeed, for $k<j$ the terms are at least $\frac{n_j}{j-k}(1-4\frac{n_k}{n_j})\ge\frac{3n_j}{4(j-k)}$, and for $k>j$ their moduli are at most $2n_k\exp(-2n_k/n_j)$, with a sum of at most $\frac1{100}n_j$. The $v$-measure of this annulus is at least $2n_j^{-2}$. So $\int(d\ovl\nu f,f)=\int|\phi'\ovl f|^2dv\ge\frac cd\sum_{j=2}^dH_{j-1}^2\ge c\log^2d$. Hence $\mu=\ovl\nu$ satisfies $C(\ovl\mu)\le4\pi^2$ and $C(\mu)\ge c\log^2d$.
++\end{remark}
++
+ \section{The test of the adjoint operator}\label{s:adj}
+ 
+ In this section $\mu$ is a matrix measure, $A=A(\mu)$ and $\iota=\Int(\mu)$. We may assume that $\mu\ne0$ and $A<\infty$.
+@@ -733,6 +745,9 @@
+ 
+ \begin{thebibliography}{99}
+ 
++\bibitem{BCTW}
++K.~Bickel, A.~Culiuc, S.~Treil and B.~D. Wick, \emph{Two weight estimates with matrix measures for well localized operators}, Trans. Amer. Math. Soc. \textbf{371} (2019), no.~9, 6213--6240; arXiv:1611.06667 (numbering as in the arXiv version).
++
+ \bibitem{BP}
+ O.~Blasco and S.~Pott, \emph{Operator-valued dyadic BMO spaces}, J. Operator Theory \textbf{63} (2010), no.~2, 333--347; arXiv:0805.0158 (numbering as in the arXiv version).
+ 

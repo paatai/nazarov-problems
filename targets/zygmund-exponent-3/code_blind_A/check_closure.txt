@@ -1,0 +1,12 @@
+Curated by Paata Ivanisvili
+theta = 1/16: 3000 random arc-sets, closure = T in 187 cases, larger than F in 747; order independence and monotonicity hold
+theta = 1/32: 3000 random arc-sets, closure = T in 64 cases, larger than F in 358; order independence and monotonicity hold
+theta = 1/100: 3000 random arc-sets, closure = T in 25 cases, larger than F in 78; order independence and monotonicity hold
+theta = 1/4: 3000 random arc-sets, closure = T in 1143 cases, larger than F in 1757; order independence and monotonicity hold
+theta = 1: 3000 random arc-sets, closure = T in 2311 cases, larger than F in 2421; order independence and monotonicity hold
+theta = 1/16, N = 12: cl(F) is the smallest closed set containing F, for all 4095 arc-sets F (4083 closed ones)
+theta = 1/4, N = 12: cl(F) is the smallest closed set containing F, for all 4095 arc-sets F (1862 closed ones)
+theta = 1/2, N = 12: cl(F) is the smallest closed set containing F, for all 4095 arc-sets F (404 closed ones)
+eps = 1, theta = 1/16: 1500 chains; max of (eps/3)|F| sum_j 1/|H_j| = 0.333 <= 1
+eps = 1/2, theta = 1/16: 1500 chains; max of (eps/3)|F| sum_j 1/|H_j| = 0.167 <= 1
+eps = 1/4, theta = 1/32: 1500 chains; max of (eps/3)|F| sum_j 1/|H_j| = 0.083 <= 1

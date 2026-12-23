@@ -1,0 +1,12 @@
+Curated by Paata Ivanisvili
+MAIN READY, part 3: central-section-perimeters-3 (N114 in all dimensions, local; second proof for n = 3; constructor A)
+Time: 22 December 2026, 07:59 PT
+constructor_A3.md md5 449a548f910592f13e1a6649931f8254
+blind_statements_A3.md md5 7375c587adbbbc304a613f5d60f74069
+The file constructor_A3.md is frozen; later results go into constructor_A4.md.
+
+Claims
+1. Theorem 7: for every n >= 3 there is eps_n > 0 such that every origin-symmetric convex body K in R^n with (1-eps_n)rB in K in (1+eps_n)rB, all of whose central hyperplane sections have the same
+   surface area, is a ball. No smoothness assumed. For n = 3 this is Theorem 1 of constructor_A.md with an independent proof (energy identity, no blow-up). [proved]
+2. Corollary 8: the same for sections by i-dimensional subspaces, 2 <= i < n. [proved]
+Weakest steps to attack: Lemma 1 (second variation of section integrals; checked numerically for n = 3, 4), Lemma 2 (order-zero estimate), order of limits in Section 6, Step 1.

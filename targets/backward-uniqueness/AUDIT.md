@@ -59,3 +59,12 @@ Verified (hostile + blind both VALID), 2026-12-06 01:10 PT:
 - (C3) A ≥ 0 injective: backward uniqueness for linear G with ‖G‖ small, and for C² gradient maps G with small Lipschitz constant
   among C¹ solutions (e.g. for C^∞ G, by NZ smoothing).
 Claimed (blind reconstructor only, not hostile-audited): the generalizations of (C3) without injectivity / without the C¹ assumption.
+
+## Note of 22 December 2026, 15:55 PT: the label of N182 is `solved`
+- The source (§5, third paragraph) asks "whether backward uniqueness of small L^∞(0,+∞) solutions can fail for the same class of Lipschitz G with
+  small Lipschitz norm". Theorem B1 gives the answer yes. The index entry N182 had the label `disproved`, which reads as the opposite; the
+  label is now `solved`. The word "negatively" in the first paragraph of this file means only that backward uniqueness does not hold in this class.
+- N181 keeps the label `disproved`: there the source (§5, second paragraph) asks whether solutions that agree for t ≥ t′ > 0 "must agree on t > 0",
+  and the answer is no.
+- Reasons: `catalog/recheck/forward_audit_12.md`; confirmed by three further readers (`catalog/recheck/panel_7.md`, `panel_8.md`, `panel_9.md`).
+- Only the label and the texts of the index entry change. Theorem B1, its proofs, both checks and the paper are the same as before.

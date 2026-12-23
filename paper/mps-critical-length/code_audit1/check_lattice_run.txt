@@ -1,0 +1,8 @@
+l=0 size=200 shift=0.5 random: max|F|=2.146, mass=3.180 (bound 128); on the run 0.0241 (bound 0.312); below 0.000; above 0.485 + 0.587
+l=300 size=300 shift=0.5 random: max|F|=0.111, mass=0.120 (bound 128); on the run 0.0009 (bound 0.312); below 0.040; above 0.026 + 0.022
+l=300 size=300 shift=0.5 alternating: max|F|=0.691, mass=0.691 (bound 128); on the run 0.0071 (bound 0.312); below 0.334; above 0.595 + 0.385
+l=50 size=600 shift=0.3 random: max|F|=0.353, mass=0.453 (bound 128); on the run 0.0036 (bound 0.312); below 0.028; above 0.043 + 0.038
+l=1000 size=100 shift=0.01 alternating: max|F|=0.095, mass=0.095 (bound 128); on the run 0.0022 (bound 0.312); below 0.002; above 0.004 + 0.025
+l=700 size=900 shift=0.5 chirp: max|F|=0.052, mass=0.053 (bound 128); on the run 0.0009 (bound 0.312); below 0.008; above 0.021 + 0.011
+Lemma 2.6: largest sum |P(n)| = 1.9692 (bound 2), error of ghat = delta on Lambda 4e-16
+Theorem 1.7: smallest ratio in 200 random examples 0.987

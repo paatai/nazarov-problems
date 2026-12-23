@@ -2507,3 +2507,5 @@ new as far as we can tell, but routine. The full description remains open: N060 
 
 (History) Revision 0 was awaiting two independent paper audits; both returned PASS WITH FIXES. Revision 1 was awaiting confirmation by both paper
 auditors; both re-reviews returned PASS.
+
+**Acknowledgments (22 December 2026, 21:59 PT).** The earlier acknowledgment sentence is replaced by the standard one. Nothing else changed: the texts of the old and the new PDF were compared word by word. `main.tex` md5 2b5f02bc96f4b23c9fe9e4fd338a6836 (before: 03aa8ebaa3a769bb9db14455abbf6b3e), `main.pdf` 154 pages, md5 3fdc278db7e3d46f61fa70c856085361 (before: 06380be5df0abb01736959f91e5a217c); four runs, clean log. Checksums further up belong to earlier versions. The paper stays FINAL.

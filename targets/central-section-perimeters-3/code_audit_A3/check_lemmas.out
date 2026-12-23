@@ -1,0 +1,23 @@
+(a) Lemma 2:
+   m=2: |lambda_k(-1)-multiplier of R| <= 1.1e-16;  lambda_k(-1)lambda_k(-m)/predicted in [1.000000000000, 1.000000000000]
+   m=3: |lambda_k(-1)-multiplier of R| <= 7.1e-17;  lambda_k(-1)lambda_k(-m)/predicted in [1.000000000000, 1.000000000000]
+   m=4: |lambda_k(-1)-multiplier of R| <= 2.2e-17;  lambda_k(-1)lambda_k(-m)/predicted in [1.000000000000, 1.000000000000]
+   m=5: |lambda_k(-1)-multiplier of R| <= 3.4e-17;  lambda_k(-1)lambda_k(-m)/predicted in [1.000000000000, 1.000000000000]
+   m=6: |lambda_k(-1)-multiplier of R| <= 2.7e-18;  lambda_k(-1)lambda_k(-m)/predicted in [1.000000000000, 1.000000000000]
+   m=7: |lambda_k(-1)-multiplier of R| <= 2.7e-17;  lambda_k(-1)lambda_k(-m)/predicted in [1.000000000000, 1.000000000000]
+(b) Lemma 3: [int X(1+|H|) + int X|H^H|]/int X ; and (4.1): int X rho tr q / int X <= m+5
+   n=3 q= 4: D=0.0001, first 1.029, minors 0.000, (4.1) 2.004 <= 7
+   n=3 q= 8: D=0.0002, first 1.063, minors 0.001, (4.1) 2.008 <= 7
+   n=3 q=16: D=0.0023, first 1.392, minors 0.054, (4.1) 2.059 <= 7
+   n=3 q=32: D=0.0161, first 2.110, minors 0.458, (4.1) 1.932 <= 7
+   n=3 q=64: D=0.0341, first 2.759, minors 1.154, (4.1) 1.872 <= 7
+   n=4 q= 4: D=0.0001, first 1.047, minors 0.001, (4.1) 3.011 <= 8
+   n=4 q= 8: D=0.0006, first 1.165, minors 0.014, (4.1) 3.058 <= 8
+   n=4 q=16: D=0.0073, first 1.732, minors 0.255, (4.1) 3.060 <= 8
+   n=4 q=32: D=0.0338, first 2.683, minors 1.328, (4.1) 2.780 <= 8
+   n=4 q=64: D=0.0636, first 3.513, minors 2.833, (4.1) 2.670 <= 8
+(c) Lemma 4, n=4, rotated polygons: NL/int X against eps log(1/eps), eps=sup|y|
+   J= 6: sup|y|=8.40e-03, NL/int X = +2.066e-03, ratio to eps log(1/eps): +0.051
+   J=12: sup|y|=2.10e-03, NL/int X = +5.147e-04, ratio to eps log(1/eps): +0.040
+   J=24: sup|y|=5.24e-04, NL/int X = +1.285e-04, ratio to eps log(1/eps): +0.032
+   J=48: sup|y|=1.31e-04, NL/int X = +3.213e-05, ratio to eps log(1/eps): +0.027

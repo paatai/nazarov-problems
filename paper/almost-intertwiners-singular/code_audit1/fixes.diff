@@ -1,0 +1,82 @@
+--- a/main.tex	2026-12-22 00:51:31.407481488 +0000
++++ b/main.tex	2026-12-22 00:51:31.407481488 +0000
+@@ -65,13 +65,13 @@
+ \end{equation}
+ In this paper all limits of operators are taken in the weak operator topology, unless we say otherwise. If $A_N^+(X)$ converges as $N\to\infty$, the limit is called the averaged wave operator of the future; the limit of $A_N^-(X)$, if it exists, is the averaged wave operator of the past. On the singular spectrum the averaging cannot be omitted: if $H_1$ and $H_2$ have dimension one, then $U_2^{-n}XU_1^n=\omega^nX$ with a number $\omega$ of modulus one. Since $\|U_2^{-1}A_N^\pm(X)U_1-A_N^\pm(X)\|\le2\|X\|/N$, every limit point $W$ of the averages satisfies $WU_1=U_2W$. So the averaged wave operators, if they exist, are exact intertwiners.
+ 
+-Let $U_1$ and $U_2$ be singular and let $K$ have finite rank. If $\rank K\le1$, then both averaged wave operators exist and are equal. This is due to Kapustin \cite{K05}, \cite[Theorem~7.1]{K11}; in Appendix~\ref{s:rankone} we give a short proof. If $\rank K=2$, they need not exist: for every unitary operator $U_1$ with a singular continuous spectral measure there is a unitary operator $U_2$, a perturbation of $U_1$ of rank two, such that the averages of $U_2^nU_1^{-n}$ do not converge (Kapustin \cite[Main Theorem]{K12}; see \cite[p.~2]{BK}). But in this case the averages of the past and of the future still have the same behaviour.
++Let $U_1$ and $U_2$ be singular and let $K$ have finite rank. If $\rank K\le1$, then both averaged wave operators exist and are equal. This is due to Kapustin \cite{K05}, \cite[Theorem~7.1]{K11}; in Appendix~\ref{s:rankone} we give a short proof. If $\rank K=2$, they need not exist: for every unitary operator $U_1$ with a singular continuous spectral measure there is a singular unitary operator $U_2$, a perturbation of $U_1$ of rank two, such that the averages of $U_2^nU_1^{-n}$ do not converge (Kapustin \cite[Main Theorem]{K12}; see \cite[p.~2]{BK}). But in this case the averages of the past and of the future still have the same behaviour.
+ 
+ \begin{quoted}[Bessonov {\cite[Theorem~1]{Be}}]\label{thm:Be}
+ If $U_1$, $U_2$ are singular and $\rank K\le2$, then $A_N^-(X)-A_N^+(X)\to0$ in the weak operator topology.
+ \end{quoted}
+ 
+-Bessonov's theorem covers a class of summation methods that contains the Ces\`aro means and the Abel means. It confirms a special case of a conjecture of Kapustin. In \cite[Conjecture~1.2]{K11} it is stated for the case $U_1=U_2$, for commutators of finite rank or of trace class, and for the Abel means. We quote the version of \cite[p.~2]{BK}. (We use the numbering and the page numbers of the arXiv versions of \cite{Be} and \cite{BK}, and the numbering of the Russian originals of \cite{K11} and \cite{K12}.)
++Bessonov's theorem covers a class of summation methods that contains the Ces\`aro means and the Abel means. It confirms a special case of a conjecture of Kapustin. In \cite[Conjecture~1.2]{K11} it is stated for the case $U_1=U_2$, for commutators of finite rank or of trace class, and for the Abel means. We quote the version of \cite[p.~2]{BK}. (We use the numbering and the page numbers of the arXiv versions of \cite{Be} and \cite{BK}, and the numbering of the Russian originals of \cite{K11} and \cite{K12}. The quotation from \cite{NV} and its place follow the authors' preprint of that paper.)
+ 
+ \begin{conjecture}
+ Assume that $U_1$, $U_2$ are unitary operators, whose spectral measures are singular with respect to the Lebesgue measure, and the commutator $K=XU_1-U_2X$ has finite rank. Then the Ces\`aro means of the sequence
+@@ -470,7 +470,7 @@
+ \emph{Neither averaged wave operator exists.} Let $X$ be one of the operators constructed in the proof of Theorem~\ref{thm:main}. By Lemma~\ref{lem:raise} we may assume that $r=3$. The numbers $M_*(a,b)$ are real, so $e_*(-x)$ is the complex conjugate of $e_*(x)$, and Lemma~\ref{lem:block3}(c) gives $\operatorname{Im}e_*(\pm x)=\pm\frac12\frac d{dx}S(x)^2$. Hence, by Theorem~\ref{thm:glue}(d), the sequences $A_{N_j}^\pm(X)$ and $A_{2N_j}^\pm(X)$ converge to $-i\alpha^\pm U^{-1}$ and to $-i\tilde\alpha^\pm U^{-1}$, respectively, with numbers $\alpha^\pm$, $\tilde\alpha^\pm$ such that $\operatorname{Im}\alpha^\pm=\pm\frac9{4\pi}$ and $\operatorname{Im}\tilde\alpha^\pm=0$. So neither $A_N^+(X)$ nor $A_N^-(X)$ converges.
+ 
+ \begin{remark}\label{rem:identity}
+-The conjecture also fails for $X=I$. More precisely, there are unitarily equivalent unitary operators $V_1$, $V_2$ on a Hilbert space, whose spectral measures are singular and have no atoms, such that $\rank(V_2-V_1)\le6$ and the Ces\`aro means of $V_2^nV_1^{-n}-V_2^{-n}V_1^n$ do not tend to zero. For the proof let $\mu$, $N_j$ and $X$ be as in Theorem~\ref{thm:main}, with $r=3$. On $L^2(\mu)\oplus L^2(\mu)$ we consider the operators
++The conjecture also fails for $X=I$. More precisely, there are unitarily equivalent unitary operators $V_1$, $V_2$ on a Hilbert space, whose spectral measures are singular and have no atoms, such that $\rank(V_2-V_1)=6$ and the Ces\`aro means of $V_2^nV_1^{-n}-V_2^{-n}V_1^n$ do not tend to zero. For the proof let $\mu$, $N_j$ and $X$ be as in Theorem~\ref{thm:main}, with $r=3$. On $L^2(\mu)\oplus L^2(\mu)$ we consider the operators
+ \[
+ V_1=\begin{pmatrix}U&0\\0&U\end{pmatrix},\qquad A=\begin{pmatrix}0&X\\X^*&0\end{pmatrix},\qquad W=(I+isA)(I-isA)^{-1},\qquad V_2=WV_1W^*,
+ \]
+@@ -478,7 +478,7 @@
+ \[
+ (V_2-V_1)W=WV_1-V_1W=2(QV_1-V_1Q)=2is\,Q(AV_1-V_1A)Q,
+ \]
+-so that $\rank(V_2-V_1)\le6$. Moreover,
++so that $\rank(V_2-V_1)=6$, since $Q$ and $W$ are invertible. Moreover,
+ \[
+ V_2^nV_1^{-n}-V_2^{-n}V_1^n=W\bigl(V_1^nW^*V_1^{-n}-V_1^{-n}W^*V_1^n\bigr),\qquad W^*=I-2isA+B_s,\quad\|B_s\|=O(s^2)\quad(s\to0).
+ \]
+@@ -547,7 +547,7 @@
+ 
+ For the second assertion put $\Psi_x(s)=v(-\cot\pi s)\,e^{ix\cot\pi s}=e^{-2\pi is+ix\cot\pi s}$, $0<s<1$. The substitution $b=-\cot\pi s$ gives $F(x)=\int_0^1\Psi_x(s)\,ds$, and $F_n(x)=\frac1n\sum_{k=1}^n\Psi_x((k-\frac12)/n)$ is a Riemann sum for this integral. Let $Q>0$ and $0<\eps<1/4$. The functions $\Psi_x$, $|x|\le Q$, are equicontinuous on $[\eps,1-\eps]$. So the parts of the Riemann sums that belong to $[\eps,1-\eps]$ converge to the integrals over $[\eps,1-\eps]$, uniformly for $|x|\le Q$. The rest of the sum is at most $2\eps+2/n$, and the rest of the integral is at most $2\eps$. Since $\eps$ is arbitrary, the assertion follows.
+ 
+-(c) Let $Q\ge1$, $0<\ell\le\ell^{(n)}$ and $N\ge1$. If $N\ell\le Q$, then the mean in question is at most $\sup_{[0,Q]}|F_n|^2$. Let $N\ell>Q$. Then $\ell|a-b|\le1$ for $a,b\in D^{(n)}$, and the inequality for the geometric sum used in Step~7 of Section~\ref{s:glue} gives
++(c) Let $Q\ge1$, $0<\ell\le\ell^{(n)}$ and $N\ge1$. If $N\ell\le Q$, then the mean in question is at most $\sup_{[0,Q]}|F_n|^2$. Let $N\ell>Q$. Since $\ell\le\ell^{(n)}$, we have $\ell|a-b|\le1$ for $a,b\in D^{(n)}$, and the inequality for the geometric sum used in Step~7 of Section~\ref{s:glue} gives
+ \begin{align*}
+ \frac1N\sum_{k=0}^{N-1}|F_n(k\ell)|^2&=\iint\overline{v(a)}v(b)\,\frac1N\sum_{k=0}^{N-1}e^{ik\ell(a-b)}\,d\nu^{(n)}(a)\,d\nu^{(n)}(b)\\
+ &\le\iint\min\Bigl(1,\frac{\pi}{N\ell|a-b|}\Bigr)d\nu^{(n)}(a)\,d\nu^{(n)}(b)\\
+@@ -582,7 +582,7 @@
+ \appendix
+ \section{Commutators of rank one}\label{s:rankone}
+ 
+-Nazarov and Volberg stressed the case of rank one. In this case the structure of $X$ is known. Kapustin \cite{K05} proved that a bounded operator from $L^2(\mu)$ to $L^2(\nu)$ whose commutator with the multiplication by the independent variable has rank one is the sum of a multiplication operator and a Cauchy transform, understood in the sense of angular boundary values. The singularity in part (a) of the following proposition is the case of one term in \cite[Theorem~6.1]{K11}. The convergence in part (c) is \cite[Theorem~7.1]{K11}, which is deduced there from the case of mutually singular spectral measures \cite[Theorem~5.1]{K11}. The block form in part (b) is an immediate consequence of (a). We include a short proof, which does not use boundary values and does not assume that the spectra are simple.
++Nazarov and Volberg stressed the case of rank one. In this case the structure of $X$ is known. Kapustin \cite{K05} proved that a bounded operator from $L^2(\mu)$ to $L^2(\nu)$ whose commutator with the multiplication by the independent variable has rank one is the sum of a multiplication operator and a Cauchy transform, understood in the sense of angular boundary values. The singularity in part (a) of the following proposition follows from assertion~4) of the main theorem of \cite{K05}; it is also the case of one term in \cite[Theorem~6.1]{K11}. The convergence in part (c) is \cite[Theorem~7.1]{K11}, which is deduced there from the case of mutually singular spectral measures \cite[Theorem~5.1]{K11}. In that case the averages tend to zero for every bounded operator $X$, by \cite[Lemma~5.1]{K13}; the proof of (c) below uses the same argument. The block form in part (b) is an immediate consequence of (a). We include a short proof, which does not use boundary values and does not assume that the spectra are simple.
+ 
+ \begin{proposition}\label{prop:rankone}
+ Let $U_1$, $U_2$ be unitary operators on separable Hilbert spaces $H_1$, $H_2$ with spectral measures $E_1$, $E_2$, and suppose that at least one of them is singular. Let $X\colon H_1\to H_2$ be bounded and
+@@ -601,7 +601,7 @@
+ \end{enumerate}
+ \end{proposition}
+ 
+-So $X$ is the sum of an exact intertwiner and a two-weight Cauchy transform between mutually singular measures. This is the relation to the two-weight Hilbert transform that was noted in \cite{NV}. The pairs of measures for which the Hilbert transform is bounded were characterized by Lacey, Sawyer, Shen and Uriarte-Tuero \cite{LSSU}, Lacey \cite{L} and Hyt\"onen \cite{Hy}.
++The operator $T$ vanishes on the orthogonal complement of $\{f(U_1)g_1\colon f\in L^2(\mu_1)\}$, and its range is contained in $\{g(U_2)g_2\colon g\in L^2(\mu_2)\}$. Indeed, let $P_1$ and $P_2$ be the orthogonal projections onto these two reducing subspaces. By (b), $T(I-P_1)$ and $(I-P_2)T$ are exact intertwiners, and they vanish by the argument at the end of the proof of (c). So $X$ is the sum of an exact intertwiner and a two-weight Cauchy transform between mutually singular measures. This is the relation to the two-weight Hilbert transform that was noted in \cite{NV}. The pairs of measures for which the Hilbert transform is bounded were characterized by Lacey, Sawyer, Shen and Uriarte-Tuero \cite{LSSU}, Lacey \cite{L} and Hyt\"onen \cite{Hy}.
+ 
+ \begin{proof}
+ (a) Let $z_0$ be the centre of $I$. Then $\|(U_k-z_0)E_k(I)\|\le|I|/2$ for $k=1,2$. Hence
+@@ -651,13 +651,16 @@
+ T.~P.~Hyt\"onen, \emph{The two-weight inequality for the Hilbert transform with general measures}, Proc. Lond. Math. Soc. (3) \textbf{117} (2018), no.~3, 483--526; arXiv:1312.0843.
+ 
+ \bibitem{K05}
+-V.~V.~Kapustin, \emph{Boundary values of Cauchy-type integrals}, Algebra i Analiz \textbf{16} (2004), no.~4, 114--131 (Russian); English transl., St. Petersburg Math. J. \textbf{16} (2005), no.~4, 691--702.
++V.~V.~Kapustin, \emph{Boundary values of Cauchy type integrals}, Algebra i Analiz \textbf{16} (2004), no.~4, 114--131 (Russian); English transl., St. Petersburg Math. J. \textbf{16} (2005), no.~4, 691--702.
+ 
+ \bibitem{K11}
+ V.~V.~Kapustin, \emph{On wave operators on the singular spectrum}, Zap. Nauchn. Sem. POMI \textbf{376} (2010), 48--63 (Russian); English transl., J. Math. Sci. (N.Y.) \textbf{172} (2011), no.~2, 207--214.
+ 
+ \bibitem{K12}
+-V.~V.~Kapustin, \emph{Averaged wave operators on the singular spectrum}, Funktsional. Anal. i Prilozhen. \textbf{46} (2012), no.~2, 24--36 (Russian); English transl., Funct. Anal. Appl. \textbf{46} (2012), no.~2, 100--109.
++V.~V.~Kapustin, \emph{Averaged wave operators on singular spectrum}, Funktsional. Anal. i Prilozhen. \textbf{46} (2012), no.~2, 24--36 (Russian); English transl., Funct. Anal. Appl. \textbf{46} (2012), no.~2, 100--109.
++
++\bibitem{K13}
++V.~V.~Kapustin, \emph{Cauchy-type integrals and singular measures}, Algebra i Analiz \textbf{24} (2012), no.~5, 72--93 (Russian); English transl., St. Petersburg Math. J. \textbf{24} (2013), no.~5, 743--757.
+ 
+ \bibitem{L}
+ M.~T.~Lacey, \emph{Two-weight inequality for the Hilbert transform: a real variable characterization, II}, Duke Math. J. \textbf{163} (2014), no.~15, 2821--2840; arXiv:1301.4663.

@@ -1,0 +1,26 @@
+c1/c2=0.05: cov error 0.003, sup corr(H,H2)^2=0.950 <= 1-theta=0.950, corr(B0,B1)=-0.218
+   t=0 k=2: P=2.16e-01, product=2.50e-01, bound eta=5.1e-37
+   t=0 k=3: P=8.42e-02, product=1.25e-01, bound eta=0.0e+00
+   t=0 k=4: P=2.47e-02, product=6.26e-02, bound eta=0.0e+00
+   t=1 k=2: P=1.38e-02, product=2.50e-02, bound eta=4.2e-77
+   t=1 k=3: P=7.05e-04, product=3.98e-03, bound eta=0.0e+00
+   t=1 k=4: P=5.00e-06, product=6.33e-04, bound eta=0.0e+00
+   Lemma 3.2: min over 9 cases of P(A n Phi)/(P(A)P(Phi))^C = 7.89e+22 (must be >= 1)
+c1/c2=0.20: cov error 0.003, sup corr(H,H2)^2=0.800 <= 1-theta=0.800, corr(B0,B1)=-0.037
+   t=0 k=2: P=2.44e-01, product=2.50e-01, bound eta=6.8e-10
+   t=0 k=3: P=1.20e-01, product=1.25e-01, bound eta=1.0e-102
+   t=0 k=4: P=5.74e-02, product=6.26e-02, bound eta=0.0e+00
+   t=1 k=2: P=2.30e-02, product=2.51e-02, bound eta=7.7e-20
+   t=1 k=3: P=3.24e-03, product=3.99e-03, bound eta=1.3e-211
+   t=1 k=4: P=3.75e-04, product=6.38e-04, bound eta=0.0e+00
+   Lemma 3.2: min over 9 cases of P(A n Phi)/(P(A)P(Phi))^C = 1.04e+05 (must be >= 1)
+c1/c2=0.50: cov error 0.003, sup corr(H,H2)^2=0.500 <= 1-theta=0.500, corr(B0,B1)=-0.011
+   t=0 k=2: P=2.49e-01, product=2.51e-01, bound eta=2.0e-04
+   t=0 k=3: P=1.24e-01, product=1.26e-01, bound eta=2.2e-19
+   t=0 k=4: P=6.13e-02, product=6.28e-02, bound eta=2.0e-85
+   t=1 k=2: P=2.45e-02, product=2.52e-02, bound eta=2.6e-08
+   t=1 k=3: P=3.79e-03, product=4.02e-03, bound eta=2.7e-38
+   t=1 k=4: P=5.60e-04, product=6.37e-04, bound eta=1.2e-170
+   Lemma 3.2: min over 9 cases of P(A n Phi)/(P(A)P(Phi))^C = 2.58e+01 (must be >= 1)
+exponent test r=0.5, a=1,2,4,8: log P(A n Phi) / log (P P)^{1/(1-r)} = ['0.757', '0.835', '0.915', '0.966'] (<=1, tends to 1)
+exponent test r=0.8, a=1,2,4,8: log P(A n Phi) / log (P P)^{1/(1-r)} = ['0.532', '0.687', '0.843', '0.939'] (<=1, tends to 1)

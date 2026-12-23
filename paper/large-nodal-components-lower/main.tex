@@ -1,0 +1,642 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Lower bounds for large nodal components of random spherical harmonics},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{lprop}[lemma]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Sp}{\mathbb{S}^2}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\bs}{\bar\sigma}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+
+\begin{document}
+
+\title[Large nodal components]{Lower bounds for large nodal components\\ of random spherical harmonics}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 60G60, 60G15; Secondary 33C55, 58J50, 60K35}
+\keywords{random spherical harmonics, random plane wave, nodal components, nodal domains, percolation, crossing probabilities, four-arm events, averages of Gaussian functionals}
+
+\begin{abstract}
+Let $f_n$ be the Gaussian random spherical harmonic of degree $n$ on the two-dimensional sphere. Nazarov and Sodin asked for the mean number of components of the nodal set whose diameter is comparable to $n^{-\alpha}$, $0<\alpha<1$. Percolation heuristics suggest the order $n^{2\alpha+o(1)}$. We prove lower bounds. If, with probability at least $\eta>0$, a closed curve in $\{f_n>0\}$ surrounds a given disc of radius $r$ in an annulus of fixed ratio, then on average at least $c\,\eta\,r^{-2}$ nodal components have a diameter between $c\,r/\log\frac2\eta$ and $C\,r$; here $\eta$ may be as small as $e^{-c\sqrt{nr}}$. Such curves exist with a probability bounded below if, for one $\tau>1$, four nodal arcs cross an annulus of ratio $\tau$ with probability at most $1/(30\tau)$. Neither of these conditions is known for $f_n$. Without any hypothesis we prove that, with probability close to one, the nodal components of diameter at least $r$ come close to most points of the sphere and contain at least $c\,r^{-2}$ disjoint arcs whose end points have distance $r$; so their total length is at least $c/r$. For stationary Gaussian fields on the plane, in particular for the random plane wave, the same condition on four arcs, at arbitrarily large scales, implies that all nodal domains are bounded; for the random plane wave this condition is not known either. Positive association is not used. The main tool is that averages of events over many positions concentrate, uniformly in the scale and in the complexity of the events.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+Let $\cH_n$ be the space of real spherical harmonics of degree $n\ge1$ on the unit sphere $\Sp$, and let $d$ be the geodesic distance. The \emph{random spherical harmonic} $f_n$ is the centred Gaussian function with values in $\cH_n$ and covariance
+\[
+\E f_n(x)f_n(y)=P_n(\cos d(x,y)),
+\]
+where $P_n$ is the Legendre polynomial. Its law is invariant under rotations. Almost surely the nodal set $\{f_n=0\}$ is a finite union of disjoint smooth simple closed curves. We call them \emph{nodal components}. Nazarov and Sodin \cite{NS09} proved that their number, divided by $n^2$, converges to a positive constant. Most of them have diameters comparable to $1/n$. In \cite[Question~6.2]{NS10} they ask:
+\begin{quote}
+Estimate the mean number of large components of the nodal set whose diameter is much bigger than $1/n$. For instance, of those whose diameter is comparable to $n^{-\alpha}$ with $0<\alpha<1$.
+\end{quote}
+Bogomolny and Schmit \cite{BS02,BS07} compared the nodal domains of random waves with the clusters of critical percolation. In this picture the number of nodal components of diameter about $r$, $\frac1n\le r\le1$, is of order $r^{-2}$, which is $n^{2\alpha}$ for $r=n^{-\alpha}$. The total length of the nodal set is at most $Cn$ \cite[Theorem~5.3]{NS10}; the sharp bound is $2\pi n$ \cite[Theorem~3]{Gic09}. So at most $Cn/r$ components have diameter at least $r$ \cite[\S6.3.2]{NS10}; a bound that is better by a power is given in \cite{N091}. The analogous question for stationary fields is \cite[Question~3]{Sod16}. This paper is about lower bounds.
+
+\subsection{Circuits}
+For $x\in\Sp$ let $B(x,\rho)=\{y:d(x,y)<\rho\}$ and $A(x;\rho,\rho')=\{y:\rho\le d(x,y)\le\rho'\}$, $0<\rho<\rho'<\pi$. A set $U\subset\Sp$ \emph{crosses} the annulus $A(x;\rho,\rho')$ if a component of $U\cap A(x;\rho,\rho')$ meets both boundary circles. A \emph{circuit} of $U$ in $A(x;\rho,\rho')$ is a simple closed curve in $U\cap A(x;\rho,\rho')$ that separates $B(x,\rho)$ from $\Sp\setminus\bar B(x,\rho')$. Let
+\begin{align*}
+p_n(\rho,\rho')&=\P\bigl(\{f_n>0\}\text{ has a circuit in }A(x;\rho,\rho')\bigr),\\
+a_n(\rho,\rho')&=\P\bigl(\text{at least two components of }\{f_n>0\}\cap A(x;\rho,\rho')\text{ meet both boundary circles}\bigr).
+\end{align*}
+These numbers do not depend on $x$, and they do not change if $f_n$ is replaced by $-f_n$. By planar duality each of the sets $\{f_n>0\}$ and $\{f_n<0\}$ crosses $A(x;\rho,\rho')$ with probability $1-p_n(\rho,\rho')$; see Lemma~\ref{lem:dual}. Up to a null set the event in the definition of $a_n$ says that at least four nodal arcs cross the annulus; see Section~\ref{ss:dual}.
+
+Let $N_n[\rho,\rho']$ be the number of nodal components of $f_n$ with diameter in $[\rho,\rho']$, and $N_n[\rho,\infty)$ the number of those with diameter at least $\rho$. The letters $C\ge1$ and $c>0$ denote absolute constants, which can change from line to line.
+
+\subsection{Results on the sphere}
+If $p_n(r,Kr)>\frac12$, then with positive probability both $\{f_n>0\}$ and $\{f_n<0\}$ have a circuit in $A(x;r,Kr)$, and a nodal component lies between them. So one gets at least $c(K)\,(2p_n(r,Kr)-1)\,r^{-2}$ nodal components of diameter about $r$ on average. Our first theorem says that every positive probability is enough.
+
+\begin{theorem}[circuits]\label{thm:circ}
+There is an absolute constant $C$ with the following property. Let $K>1$, $0<\eta\le1$, $0<r\le\frac1{CK}$ and $nr\ge\frac C\eta\log\frac2\eta$. If $p_n(r,Kr)\ge\eta$, then
+\[
+\E\,N_n\Bigl[\frac{\eta r}C,2Kr\Bigr]\ge\frac\eta{2K^2}\,r^{-2}\qquad\text{and}\qquad\P\Bigl(N_n\Bigl[\frac{\eta r}C,2Kr\Bigr]\ge\frac\eta{2K^2}\,r^{-2}\Bigr)\ge1-\frac C\eta\bigl(Kr+e^{-nr/C}\bigr).
+\]
+\end{theorem}
+
+For models of percolation type with positive association, enough spatial symmetry and the same law for both signs the probability of a circuit in an annulus of fixed ratio is bounded below at all scales (Russo--Seymour--Welsh estimates). The field $f_n$ is not positively associated, since its covariance changes sign, and no such estimate is known for it. The next theorem gives a criterion that does not use positive association.
+
+\begin{theorem}[four arcs]\label{thm:four}
+Let $K>3$, $m=\lceil2\pi(K+1)\rceil$ and $0<(2K+1)r<\frac\pi2$. Then for every $n\ge1$
+\begin{equation}\label{eq:four}
+p_n\bigl(r,(2K+1)r\bigr)\ge\frac{1-m\,a_n\bigl(2r,(K-1)r\bigr)}{1+m}.
+\end{equation}
+In particular there is an absolute constant $C$ such that the following holds. If $\tau>1$, $r\le\frac1{C\tau}$, $nr\ge C\tau\log(2\tau)$ and $a_n(r,\tau r)\le\frac1{30\tau}$, then
+\[
+\E\,N_n\Bigl[\frac r{C\tau},C\tau r\Bigr]\ge\frac1{C\tau^3}\,r^{-2}.
+\]
+\end{theorem}
+
+In critical site percolation on the triangular lattice the probability that four arms of alternating colours cross an annulus of ratio $\tau$ is $\tau^{-5/4+o(1)}$ \cite{SW01}, which is smaller than $\frac1{30\tau}$ for large $\tau$. So the hypothesis of the second part of Theorem~\ref{thm:four} is what one expects for large $\tau$. For $f_n$ it is not known for any $\tau$.
+
+\begin{corollary}\label{cor:alpha}
+Let $0<\alpha<1$.
+\begin{itemize}
+\item[(a)] Suppose that for every $\eps>0$ and all $n\ge n_0(\eps)$ we have $p_n(n^{-\alpha},n^{-\alpha+\eps})\ge n^{-\eps}$, or $a_n(n^{-\alpha},\tau n^{-\alpha})\le\frac1{30\tau}$ for some $\tau\in(1,n^\eps]$. Then for every $\delta>0$ and all large $n$
+\[
+\E\,N_n[n^{-\alpha-\delta},n^{-\alpha+\delta}]\ge n^{2\alpha-\delta}.
+\]
+\item[(b)] There is an absolute constant $C$ such that the following holds. Let $n\ge n_0(\alpha)$ and $B\ge1$. If $\E\,N_n[n^{-\alpha},\infty)\le B$, then for all $K>1$ and $0<r\le\frac1{CK}$
+\[
+p_n(r,Kr)\le C\max\Bigl(BK^2r^2,\frac{n^{-\alpha}}r\Bigr).
+\]
+\end{itemize}
+\end{corollary}
+
+So, if the mean number of nodal components of diameter at least $n^{-\alpha}$ does not tend to infinity, then along a sequence of degrees the probability of a circuit in an annulus of fixed ratio is polynomially small at all scales between $n^{-\alpha}$ and $1$: it is $O(n^{-\eps})$ for $n^{-\alpha+\eps}\le r\le n^{-\eps}$. At these scales almost all annuli are crossed by both $\{f_n>0\}$ and $\{f_n<0\}$.
+
+The next results need no hypothesis.
+
+\begin{theorem}[no hypothesis]\label{thm:free}
+There is an absolute constant $C$ such that the following holds for $r\le\frac1C$ and $nr\ge C$.
+\begin{itemize}
+\item[(a)] Let $y\in\Sp$ and $1\le\lambda\le\frac1{Cr}$. With probability at least $1-C(\frac1\lambda+e^{-nr/C})$ the disc $B(y,\lambda r)$ meets a nodal component of diameter at least $r$.
+\item[(b)] With probability at least $1-C(r+e^{-nr/C})$ the nodal components of diameter at least $r$ contain at least $\frac1Cr^{-2}$ pairwise disjoint arcs whose two end points have distance $r$.
+\end{itemize}
+\end{theorem}
+
+The arcs in (b) have length at least $r$. So, with the same probability, the total length of the nodal components of diameter at least $r$ is at least $\frac1{Cr}$. For $r=n^{-\alpha}$, $0<\alpha<1$, this is $c\,n^\alpha$, and the probability is $1-O(n^{-\alpha})$. For arcs in place of components the conjectured order $r^{-2}$ is therefore a lower bound. (An upper bound for the number of such arcs in the plane, better by a power than the one from the length, is \cite[Theorem~8]{NDB}.) What is missing is the information that these arcs belong to many components. The theorem gives only the existence of one component of diameter at least $r$, and of two if $n$ is even, because then the components come in antipodal pairs \cite[Section~1]{EJN07}. (For odd $n$ there is always a component that is invariant under $x\mapsto-x$, so its diameter is $\pi$; see \cite{EJN07}.)
+
+\begin{proposition}[barrier]\label{prop:barrier}
+There are absolute constants $C,c>0$ such that for $1\le R\le cn$
+\[
+\E\,N_n\Bigl[\frac Rn,\infty\Bigr)\ge c\,\Bigl(\frac nR\Bigr)^2e^{-CR}.
+\]
+\end{proposition}
+
+So for every $\eps>0$ there is $c_\eps>0$ such that the mean number of nodal components of diameter at least $c_\eps\frac{\log n}n$ is at least $n^{2-\eps}$ for large $n$.
+
+\subsection{Exponential error terms}
+The proofs of Theorems~\ref{thm:circ} and \ref{thm:free} use a bound for the variance of averages (Lemma~\ref{lem:var}). It can be replaced by a bound for exponential moments, which is a case of the geometric Brascamp--Lieb inequality.
+
+\begin{theorem}[exponential error terms]\label{thm:exp}
+There is an absolute constant $C$ with the following properties.
+\begin{itemize}
+\item[(a)] In Theorem~\ref{thm:free} the bounds for the probabilities can be replaced by $1-C(e^{-\lambda/C}+e^{-nr/C})$ in \textup{(a)} and by $1-C(e^{-1/(Cr)}+e^{-nr/C})$ in \textup{(b)}.
+\item[(b)] Let $K>1$, $0<\eta\le p_n(r,Kr)$, $r\le\frac1{CK}$ and $nr\ge C\log^2\frac2\eta$. Then
+\[
+\E\,N_n\Bigl[\frac r{C\log(2/\eta)},2Kr\Bigr]\ge\frac{7\,\eta}{8K^2}\,r^{-2}.
+\]
+In particular $\E\,N_n\bigl[\frac r{C\log n},2Kr\bigr]\ge\frac7{8K^2}\,r^{-2}\bigl(p_n(r,Kr)-n^{-10}\bigr)$ if $n\ge2$ and $C\frac{\log^2n}n\le r\le\frac1{CK}$.
+\item[(c)] Let $0<\alpha<1$, $B\ge1$, $n\ge n_0(\alpha)$ and $\E\,N_n[n^{-\alpha},\infty)\le B$. Then $p_n(r,Kr)\le2BK^2r^2$ for all $K>1$ and $Cn^{-\alpha}\log n\le r\le\frac1{CK}$.
+\end{itemize}
+\end{theorem}
+
+The proof is in Section~\ref{sec:exp}. So, up to a constant factor and a logarithm in the range of the diameters, the mean number of nodal components at the scale $r$ is at least $r^{-2}$ times the probability of a circuit. For instance, let $x>0$, $K>1$ and $\frac x{2+x}<\beta<1$, and suppose that $p_n(n^{-\beta},Kn^{-\beta})\ge n^{-x(1-\beta)}$ for all large $n$, that is, circuits at the distance of $R=n^{1-\beta}$ units of length $\frac1n$ have probability at least $R^{-x}$. Then $\E\,N_n[n^{-\alpha},\infty)\to\infty$ for every $\alpha\in(\beta,1)$, by (b).
+
+\subsection{The plane}\label{ss:plane}
+The inequality of Theorem~\ref{thm:four} is planar topology and a union bound. In the plane it gives a sufficient condition for a positive answer to a question of Nazarov and Sodin \cite[Section~1.1.3]{NS16}: is the area of the nodal domain of the origin of a stationary Gaussian field finite almost surely? This means that the nodal domains are bounded, because unbounded ones almost surely have infinite area; see \cite[Section~1.1]{NDB}. Let $F$ be a real centred stationary Gaussian field on $\R^2$ with spectral measure $\rho$, $\E F(x)F(y)=\int e^{i\langle x-y,\omega\rangle}\,d\rho(\omega)$. We assume that
+\begin{equation}\label{eq:G}
+\int|\omega|^6\,d\rho<\infty,\quad\rho\text{ has no atoms, and }\rho\text{ is not carried by a line through }0.
+\end{equation}
+An example is the \emph{random plane wave}, for which $\rho$ is the uniform probability measure on the unit circle. It is the local limit of $f_n$ at the scale $\frac1n$. Let $p(R,R')$ and $a(R,R')$ be defined as $p_n$ and $a_n$, with $F$ in place of $f_n$ and annuli in the plane.
+
+\begin{theorem}[the plane]\label{thm:plane}
+Let $F$ satisfy \eqref{eq:G}.
+\begin{itemize}
+\item[(a)] For $K>3$, $m=\lceil2\pi(K+1)\rceil$ and $R>0$
+\[
+p\bigl(R,(2K+1)R\bigr)\ge\frac{1-m\,a\bigl(2R,(K-1)R\bigr)}{1+m}.
+\]
+\item[(b)] If there are $\tau>1$ and a sequence $R_j\to\infty$ with $a(R_j,\tau R_j)\le\frac1{30\tau}$, then almost surely all components of $\R^2\setminus\{F=0\}$ and all components of $\{F=u\}$, $u\in\R$, are bounded.
+\item[(c)] If with positive probability some component of $\R^2\setminus\{F=0\}$ is unbounded, then for every $K>1$ the annulus $\{R\le|x|\le KR\}$ is crossed by both $\{F>0\}$ and $\{F<0\}$ with probability tending to $1$ as $R\to\infty$, and $\liminf_{R\to\infty}a(2R,(K-1)R)\ge\lceil2\pi(K+1)\rceil^{-1}$ for every $K>3$.
+\end{itemize}
+\end{theorem}
+
+For the random plane wave the hypothesis of (b) is not known for any $\tau$, and it is an open question whether its nodal domains are bounded; see Section~\ref{ss:known}.
+
+\begin{remark}\label{rem:pw}
+Theorem~\ref{thm:circ} has a version for the random plane wave $F$: there is an absolute constant $C$ such that, if $K>1$, $R\ge\frac C\eta\log\frac2\eta$ and $p(R,KR)\ge\eta>0$, then with probability at least $\frac34\eta$ the disc $\{|x|<KR\}$ contains a component of $\{F=0\}$ with diameter in $[\frac{\eta R}C,2KR]$. So the mean number of such components per unit area is at least $\frac{3\eta}{16K^2R^2}$. The reason is that near a given point $x$ the field $f_n$, in units $\frac1n$, converges in law to $F$, together with its first derivatives, uniformly on compact sets. So $p_n(\frac Rn,\frac{KR}n)\to p(R,KR)$. By \eqref{eq:G1} and the statement after it, for $r=\frac Rn$, the disc $B(x,Kr)$ contains a nodal component of $f_n$ with diameter in the corresponding interval with probability at least $\frac34\eta$ for large $n$. This property passes to the limit, because $\{F=0\}$ is almost surely regular and transversal to a given circle. In the same way Theorem~\ref{thm:free}(a) holds for $F$: the disc of radius $\lambda R$ meets a component of $\{F=0\}$ of diameter at least $R$ with probability at least $1-C(\frac1\lambda+e^{-R/C})$ for $R\ge C$, $\lambda\ge1$. As for $f_n$, we know no lower bound for $p(R,KR)$ that is better than exponentially small in $R$.
+\end{remark}
+
+\subsection{What was known}\label{ss:known}
+We know of no lower bound in the literature for the number, the length or the probability of nodal components of $f_n$ that are much larger than $\frac1n$, except the invariant component for odd $n$ mentioned above. For fixed $R$ it follows from a theorem of Beliaev and Wigman \cite[Theorem~1.1]{BW18} that nodal domains of area at least $R^2/n^2$ have positive density: the limit law of the areas has a strictly increasing distribution function beyond its smallest value. So Proposition~\ref{prop:barrier} adds only the dependence on $R$. Its proof is the barrier method of \cite{NS09}. For random real algebraic curves of degree $d$ (the Kostlan ensemble), whose typical components have length about $d^{-1/2}$, a variant of this method shows that for every $\eps>0$ and large $d$ there are on average at least $d^{1-\eps}$ components of length at least $c\,(d^{-1}\log\log d)^{1/2}$ \cite[Theorem~5.5]{BK26} (unrefereed preprint). Much more is known at a fixed level $u\ne0$. For the random plane wave $F$ Muirhead, Rivera and Vanneuville \cite[Theorem~1.3]{MRV23} proved that the components of $\{F=u\}$ are bounded, and that $\{F\ge u\}$ has a unique unbounded component if $u<0$ and none if $u>0$. The giant component of $\{f_n\ge u\}$, $u<0$, was studied by Muirhead and Wigman \cite{MW25}. At the level $0$ it is not known whether the nodal lines of the random plane wave are bounded \cite[Question~5]{Sod16}, \cite[Conjecture~1.11]{MRV23}. If the covariance of a planar field is nonnegative and tends to $0$, all level lines are bounded by a theorem of Alexander \cite[Theorem~3.4]{Ale96}.
+
+Crossing estimates at the level $0$ are known for positively correlated planar fields with the symmetries of the square: for sufficiently fast decay of correlations by \cite{BG17,RV19}, and without this condition by a theorem on planar percolation models with positive association \cite{KST23}. They are also known for the Kostlan ensemble \cite{BMW21}. For these fields the probability of a circuit in an annulus of fixed ratio is bounded below; this corresponds to the hypothesis of Theorem~\ref{thm:circ} with a constant $\eta$. For the nodal lines of positively correlated fields with slowly decaying correlations see \cite[Theorem~1.7, Corollary~1.8]{Mui24}. Without positive correlations there are crossing estimates for additive fields $g_1(x_1)+g_2(x_2)$ \cite[Theorem~1.8]{Mui22} and for some lattice models close to independent percolation \cite{BG26} (an unrefereed preprint, which also mentions an unpublished result of Vanneuville on signs of Gaussian fields with decaying correlations). None of these results applies to $f_n$ or to the random plane wave.
+
+Beliaev, Muirhead and Rivera \cite{BMR20} proved a covariance formula and mixing estimates for topological events. For the random plane wave these estimates say nothing about two discs of radius $R$ at a distance comparable to $R$. The mechanism used here is different: averages of events over many positions have small variance. For some fixed local observables of the random plane wave, for instance the area of $\{F>u\}$, $u\ne0$, the exact order of the variance is known (\cite{GPS26,BH26}, unrefereed preprints). We need a bound that is uniform in the scale and in the observable; in this form it was used in \cite{N091} for the upper bound. A related bound for functionals that are invariant under rotations, without the parts of order one and two of their chaos expansions, is \cite[Lemma~2.4]{IvU}.
+
+Joining crossings by the uniqueness of a crossing cluster, as in the proof of Theorem~\ref{thm:four}, is a standard step in static renormalization \cite{Pis96,AP96}; it does not need positive association. That circuits with probability bounded below along a sequence of scales exclude unbounded components of the other sign is the box lemma of Gandolfi, Keane and Russo \cite{GKR88}; it is used in the same way in \cite{MRV23}. Smooth planar Gaussian fields without positive correlations whose nodal domains are bounded are described in \cite{Mui22,NDB}. The first statement of Theorem~\ref{thm:plane}(c) is elementary. Theorems~\ref{thm:circ}--\ref{thm:free} and \ref{thm:exp} and the other statements of Theorem~\ref{thm:plane} are new as far as we know.
+
+\subsection{Ideas of the proofs}
+\emph{Averages.} Up to an exponentially small error, the restriction of $f_n$ to a disc of radius $\rho$ about $x$ depends only on the projection $\Pi_xf_n$ of $f_n$ onto the spherical harmonics of order at most $Cn\rho$ about $x$. This projection has rank about $n\rho$, while $\dim\cH_n=2n+1$. If the points $x$ of a finite set $X$ have mutual distances at least $\frac\rho3$ and fill a disc of radius $S$, then the norm of $\sum_{x\in X}\Pi_x$ is at most $CS/\rho$, much smaller than $|X|\approx(S/\rho)^2$. So the average over $x\in X$ of functionals of $\Pi_xf_n$ with values in $[-1,1]$ has a variance of order at most $\rho/S$, whatever the functionals are (Section~\ref{sec:few}). For two fixed discs there is no such statement in general; Proposition~\ref{prop:dec} is a result for events that are invariant under rotations.
+
+\emph{Both signs are seen.} Suppose that all nodal components that meet the disc $B(y,\lambda r)$ have diameter less than $r$. Then one of the sets $\{f_n>0\}$ and $\{f_n<0\}$ crosses all annuli $A(x;r,3r)$ with $d(x,y)<\frac\lambda2r$, and the other one crosses none (Lemma~\ref{lem:sign}). But $f_n$ and $-f_n$ have the same law, so on average over $x$ the two sets cross equally often, and by the first step the average over the disc is close to this mean, outside an event of probability $O(\frac1\lambda)$. This gives Theorem~\ref{thm:free}.
+
+\emph{Circuits.} Let $\{f_n>0\}$ have a circuit in $A(x;r,Kr)$ with probability at least $\eta$. Use the second step at the smaller scale $c\,\eta r$: outside an event of probability at most $\frac\eta8$ a nodal component of diameter at least $c\,\eta r$ meets $B(x,r)$. The circuit encloses it. So it lies in $B(x,Kr)$, and disjoint discs give different components. This is Theorem~\ref{thm:circ}.
+
+\emph{Four arcs.} Suppose that circuits are rare. Then all annuli $A(z;r,Kr)$ in a closed chain around $x$ are crossed by $\{f_n>0\}$. If in none of them there are four arcs, crossings of neighbouring annuli belong to the same component, and together they contain a circuit around $x$.
+
+\subsection{What remains open}
+We do not know the order of $\E\,N_n[n^{-\alpha},2n^{-\alpha}]$, and for no $\alpha<1$ do we have a lower bound for $\E\,N_n[n^{-\alpha},\infty)$ that tends to infinity and needs no hypothesis. Suppose that circuits at the distance of $R$ units of length $\frac1n$ have probability at least $R^{-x}$. If $x<1$, then Theorem~\ref{thm:circ} gives such a bound for all $\alpha>\frac{3x}{2+x}$ (take $r=n^{-\beta}$ with $\beta$ slightly larger than $\frac x{2+x}$); by Theorem~\ref{thm:exp} every $x>0$ is allowed, and $\alpha>\frac x{2+x}$ is sufficient. We only know that this probability is at least $e^{-CR}$ if $R$ is large enough in terms of the ratio of the annulus (Section~\ref{sec:barrier}). The arguments of this paper use only few properties of the field: its law is invariant under rotations and under the change of sign, and averages concentrate. They do not exclude, for instance, that thin neighbourhoods of a spanning tree and of its dual tree carry the two signs, with few interfaces that visit almost all places; compare the treelike random fields of Alexander \cite{Ale96}.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Conventions}
+Put $N=n+\frac12$ and $\|u\|^2=\frac{2n+1}{4\pi}\int_{\Sp}u^2$ for $u\in\cH_n$. By the addition theorem $z_x=P_n(\cos d(x,\cdot))$ is the reproducing kernel of $\cH_n$ for this norm: $\langle u,z_x\rangle=u(x)$. So $\|z_x\|=1$, and $f=f_n$ is the standard Gaussian vector of the Euclidean space $\cH_n$, $\dim\cH_n=2n+1$. We omit the index $n$ of $f_n$ from now on.
+
+The covariant derivatives of $f$ of order $j\le2$ at a point have variance at most $Cn^{2j}$. The variables $f(z)$ and $\nabla f(z)$ are independent, with variance $1$ and covariance matrix $\frac{n(n+1)}2I$. For a given centre $x$ let $\partial_T$ be the derivative with respect to arc length along the circles about $x$. We use Bulinskaya's lemma: a Gaussian field with $C^1$ paths and non-degenerate values in $\R^k$ on a manifold of dimension less than $k$ has almost surely no zeros (see \cite{AW09}). So, for given $x$ and $\rho$, almost surely there is no $z$ with $f(z)=0$, $\nabla f(z)=0$, and no $z\in\partial B(x,\rho)$ with $f(z)=\partial_Tf(z)=0$. We always exclude the null set on which this fails for one of the finitely many circles in question.
+
+\subsection{Duality}\label{ss:dual}
+
+\begin{lemma}\label{lem:dual}
+Let $A=A(x;\rho_1,\rho_2)$, $0<\rho_1<\rho_2<\pi$, and let $g\in C^1(\Sp)$ have no zero $z\in A$ with $\nabla g(z)=0$ and no zero $z\in\partial A$ with $\partial_Tg(z)=0$. Then $\{g>0\}$ has a circuit in $A$ if and only if $\{g<0\}$ does not cross $A$. The same is true for an annulus in the plane.
+\end{lemma}
+
+\begin{proof}
+Let $\beta$ be a circuit of $\{g>0\}$ in $A$, and let $\Gamma$ be a component of $\{g<0\}\cap A$ that meets both boundary circles. Then $B(x,\rho_1)\cup\Gamma\cup(\Sp\setminus\bar B(x,\rho_2))$ is connected and does not meet $\beta$. This is impossible, since $\beta$ separates the two discs.
+
+Suppose that $\{g<0\}$ does not cross $A$. By the hypothesis every zero $z\in A$ of $g$ has arbitrarily small neighbourhoods $O$ in $A$ such that $O\cap\{g<0\}$ is connected, its closure contains $O\cap\{g=0\}$, and it meets the boundary circle through $z$ if $z\in\partial A$. So $\{g<0\}\cap A$ has finitely many components, and if the closure of a component meets a boundary circle, then the component itself meets it. Let $W$ be the union of $\bar B(x,\rho_1)$ and of the closures of all components of $\{g<0\}\cap A$ that meet $\partial B(x,\rho_1)$. This set is compact and connected, and it is contained in $B(x,\rho_2)$. Every point $z\in\partial W$ has a neighbourhood $O'$ with $g>0$ on $O'\setminus W$: if $g(z)=0$, then the part of a small neighbourhood where $g\le0$ belongs to $W$; if $g(z)\ne0$, then $z\in\partial B(x,\rho_1)$ and $g(z)>0$, because points of $W$ with $g<0$ are interior points of $W$. Let $V$ be the component of $\Sp\setminus W$ that contains $-x$. It is simply connected. The image of a circle $|\zeta|=1-\delta$ under a conformal map of the unit disc onto $V$ is a simple closed curve; for small $\delta$ it separates $W$ from $-x$ and is as close to $\partial V\subset\partial W$ as we like. So it is a circuit of $\{g>0\}$ in $A$. In the plane replace $-x$ by $\infty$.
+\end{proof}
+
+By the lemma and by $f\sim-f$
+\begin{equation}\label{eq:dual}
+\P\bigl(\{f>0\}\text{ crosses }A(x;\rho_1,\rho_2)\bigr)=\P\bigl(\{f<0\}\text{ crosses }A(x;\rho_1,\rho_2)\bigr)=1-p_n(\rho_1,\rho_2).
+\end{equation}
+Let $q\ge2$ components of $\{f>0\}\cap A$ meet both boundary circles. They divide $A$ into $q$ parts, and by the argument of the lemma each of these parts contains a component of $\{f<0\}\cap A$ that meets both circles. Neighbouring crossing components of different signs are separated by an arc of $\{f=0\}$ that joins the two circles. So there are at least four such arcs. Conversely, if at least four nodal arcs join the two circles, then the signs next to them alternate, and at least two components of $\{f>0\}\cap A$ meet both circles. This is the remark after the definition of $a_n$.
+
+\subsection{Few modes in a small disc}\label{ss:modes}
+Let $x\in\Sp$, and let $(\theta,\phi)$ be polar coordinates about $x$. Then $\cH_n=\bigoplus_{k=0}^n\cH^x_k$, where $\cH^x_k$ is spanned by $P_n^k(\cos\theta)\cos k\phi$ and $P_n^k(\cos\theta)\sin k\phi$. These spaces are pairwise orthogonal in $L^2(B(x,R))$ for every $R$. For $0\le m\le n$ let $\Pi_{x,m}$ be the orthogonal projection of $\cH_n$ onto $\bigoplus_{k\le m}\cH^x_k$. We put $B(x,R)=\Sp$ for $R>\pi$.
+
+\begin{lemma}\label{lem:modes}
+Let $x\in\Sp$ and $h\in\cH_n$.
+\begin{itemize}
+\item[(a)] $\int_{B(x,R)}h^2\le3R\int_{\Sp}h^2$ for all $R>0$.
+\item[(b)] If $R=\frac{20(m+1)}N\le1$, then $\|\Pi_{x,m}h\|^2\le\frac{16}R\cdot\frac{2n+1}{4\pi}\int_{B(x,R)}h^2$.
+\item[(c)] $h(x)^2\le Cn^2\int_{B(x,1/n)}h^2$.
+\item[(d)] If $\rho\ge\frac1n$, $15n\rho\le m\le n$, then $\P\bigl(\sup_{B(x,\rho)}|f-\Pi_{x,m}f|\ge e^{-m/2}\bigr)\le Ce^{-m/2}$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+\emph{The function $v$.} Let $u$ be the multiple of $P_n^k(\cos\theta)$ for which $v=(\sin\theta)^{1/2}u$ satisfies $\int_0^\pi v^2\,d\theta=1$, and put $\mu_k(R)=\int_0^Rv^2\,d\theta$. For $h\in\cH^x_k$ we have $\int_{B(x,R)}h^2=\mu_k(R)\int_{\Sp}h^2$. By orthogonality (a) and (b) follow from
+\begin{equation}\label{eq:mu}
+\mu_k(R)\le3R\quad(0<R\le\pi),\qquad\mu_k(R)\ge\frac R{16}\quad\text{if }\frac{20(k+1)}N\le R\le1 .
+\end{equation}
+The associated Legendre equation gives $v''+Qv=0$ with $Q=N^2-\frac{k^2-1/4}{\sin^2\theta}$. Since $v(\pi-\theta)=\pm v(\theta)$, we have $\int_0^{\pi/2}v^2=\frac12$. By the addition theorem $h^2\le\frac N{2\pi}\int_{\Sp}h^2$ for $h\in\cH_n$; with $h=u\cos k\phi$ this gives $v^2\le u^2\le N$. Put $W=v'^2+Qv^2$ and $W_*=W(\frac\pi2)$. Then
+\begin{equation}\label{eq:W}
+W'=Q'v^2,\qquad(vv')'=W-2Qv^2,\qquad\Bigl(\frac WQ\Bigr)'=-\frac{Q'v'^2}{Q^2},\qquad|vv'|\le\frac W{2\sqrt Q},
+\end{equation}
+the last two where $Q>0$.
+
+\emph{The case $k\ge1$.} Let $\kappa^2=k^2-\frac14$. On $(0,\frac\pi2]$ we have $Q'\ge0$, and
+\[
+(\sin\theta\,W)'=\cos\theta\Bigl(v'^2+N^2v^2+\frac{\kappa^2}{\sin^2\theta}v^2\Bigr),\qquad\sin\theta\,W\to0\ \ (\theta\to0),
+\]
+because $v=O(\theta^{k+1/2})$. Let $I(R)=\int_0^R(v'^2+N^2v^2)\cos\theta\,d\theta$. Then
+\begin{equation}\label{eq:I}
+I(R)\le\sin R\;W(R)\le\sin R\,(v'^2+N^2v^2)(R)=\tan R\;I'(R).
+\end{equation}
+So $I(R)/\sin R$ is nondecreasing on $(0,\frac\pi2)$, and $I(R)\le\sin R\;I(\frac\pi2)$. An integration by parts gives $\int_0^{\pi/2}v'^2\cos\theta=\frac12v(\frac\pi2)^2-\frac12\int_0^{\pi/2}v^2\cos\theta+\int_0^{\pi/2}Qv^2\cos\theta\le\frac N2+\frac{N^2}2$, so $I(\frac\pi2)\le\frac N2+N^2\le\frac43N^2$. For $R\le1$ this yields $\mu_k(R)\le\frac{I(R)}{N^2\cos R}\le\frac43\tan R\le3R$; for $R\ge1$ the first bound in \eqref{eq:mu} is trivial.
+
+For the second bound let $\frac{20(k+1)}N\le R\le1$. Then $k\le\frac N{20}$ and $\frac1N\le\frac R{40}$. Let $\theta_1\in(0,\frac\pi2)$, $\sin\theta_1=\frac{2k}N$; so $\theta_1\le\frac{\pi k}N\le\frac{\pi R}{20}$. On $[\theta_1,\frac\pi2]$ we have $\frac34N^2\le Q\le N^2$. As $W$ is nondecreasing and $\frac WQ$ is nonincreasing, $\frac34W_*\le W\le W_*$ there, and so $v^2\le\frac{4W_*}{3N^2}$ and $|vv'|\le\frac{W_*}{\sqrt3N}$. By \eqref{eq:I} $N^2\cos\theta_1\int_0^{\theta_1}v^2\le\sin\theta_1W_*$. So $\frac12\le\bigl(\tan\theta_1+\frac{2\pi}3\bigr)\frac{W_*}{N^2}$, and $W_*\ge0.22\,N^2$, since $\theta_1\le\frac\pi{20}$. Integrate the second formula of \eqref{eq:W} over $[\theta_1,R]$:
+\[
+2N^2\int_0^Rv^2\ge\int_{\theta_1}^RW-[vv']_{\theta_1}^R\ge W_*\Bigl(\frac34(R-\theta_1)-\frac2{\sqrt3N}\Bigr)\ge W_*R\Bigl(\frac34\Bigl(1-\frac\pi{20}\Bigr)-\frac1{20\sqrt3}\Bigr)\ge0.6\,W_*R .
+\]
+Hence $\mu_k(R)\ge0.066R\ge\frac R{16}$.
+
+\emph{The case $k=0$.} Now $Q=N^2+\frac1{4\sin^2\theta}$ and $Q'\le0$ on $(0,\frac\pi2]$. So $W$ is nonincreasing and $\frac WQ$ is nondecreasing there. Let $Z=\frac{W_*}{Q(\pi/2)}$. Then $v^2\le\frac WQ\le Z$ and $W\ge W_*\ge N^2Z$ on $(0,\frac\pi2]$. For $\frac1N\le\theta\le\frac\pi2$ we have $\sin\theta\ge\frac{2\theta}\pi$, hence $Q\le1.62N^2$ and $|vv'|\le\frac12\sqrt Q\,\frac WQ\le0.64NZ$. If $\frac1N\le R_1\le R_2\le\frac\pi2$, integration over $[R_1,R_2]$ gives
+\begin{equation}\label{eq:k0}
+3.24\int_{R_1}^{R_2}v^2\ge Z\Bigl(R_2-R_1-\frac{1.28}N\Bigr).
+\end{equation}
+For $n\ge2$ and $R_1=\frac1N$, $R_2=\frac\pi2$ this gives $\frac12\ge0.2Z$. So $v^2\le Z\le\frac52$ and $\mu_0(R)\le\frac52R$ for $R\le\frac\pi2$. For $n=1$ we use $v^2\le N=\frac32$. This is the first bound in \eqref{eq:mu}. For the second one let $\frac{20}N\le R\le1$ and take $R_1=\frac1N$, $R_2=R$ in \eqref{eq:k0}; as $\frac12\le\frac\pi2Z$, we get $\mu_0(R)\ge\frac{0.88}{3.24}\cdot\frac R\pi\ge\frac R{16}$.
+
+\emph{Proof of \textup{(c)}.} The function $U(w)=|w|^nh(w/|w|)$ is harmonic in $\R^3$. The mean value property on the ball of radius $\frac1{2n}$ about $x$ and the Cauchy--Schwarz inequality give $h(x)^2\le Cn^3\int U^2$, the integral over this ball. There $|w|^{2n}\le(1+\frac1{2n})^{2n}\le e$ and $w/|w|\in B(x,\frac1n)$. So $h(x)^2\le Cn^2\int_{B(x,1/n)}h^2$.
+
+\emph{Proof of \textup{(d)}.} Let $g=f-\Pi_{x,m}f$ and $d(x,z)=\theta\le2\rho$. The addition theorem gives
+\[
+\E g(z)^2=2\sum_{k=m+1}^n\frac{(n-k)!}{(n+k)!}P_n^k(\cos\theta)^2.
+\]
+Here $|P_n^k(\cos\theta)|=(\sin\theta)^k|P_n^{(k)}(\cos\theta)|\le\theta^kP_n^{(k)}(1)$, because $P_n^{(k)}$ is a positive multiple of a Gegenbauer polynomial, whose maximum on $[-1,1]$ is attained at $1$; and $P_n^{(k)}(1)=\frac{(n+k)!}{2^kk!(n-k)!}$. Moreover $\frac{(n+k)!}{(n-k)!}=\prod_{j=1}^k(n(n+1)-j(j-1))\le(2n^2)^k$ and $k!\ge(\frac ke)^k$. So each term of the sum is at most $\frac{(2n^2\theta^2)^k}{(2^kk!)^2}\le\bigl(\frac{en\theta}k\bigr)^{2k}\le e^{-2k}$, since $en\theta\le2en\rho\le\frac{2e}{15}m\le\frac ke$. Hence $\E g(z)^2\le e^{-2m}$. By (c), applied at the points of $B(x,\rho)$, $\E\sup_{B(x,\rho)}g^2\le Cn^2\int_{B(x,2\rho)}\E g^2\le C(n\rho)^2e^{-2m}\le Ce^{-3m/2}$, and (d) follows from Markov's inequality.
+\end{proof}
+
+\subsection{Crossings are stable}
+For a closed annulus $A$ and a continuous function $g$ on $A$ let $\chi_A(g)=1$ if $\{g>0\}$ crosses $A$, and $\chi_A(g)=0$ otherwise. So $\chi_A(-g)=1$ if $\{g<0\}$ crosses $A$. If $g\le\tilde g$, then $\chi_A(g)\le\chi_A(\tilde g)$.
+
+\begin{lemma}\label{lem:stable}
+Let $A=A(x;\rho_1,\rho_2)$, $\frac1n\le\rho_1<\rho_2\le\frac\pi2$, $0<t\le1$, and let $\tilde f$ be a random continuous function. Then
+\[
+\P\bigl(\chi_A(f)\ne\chi_A(\tilde f)\bigr)\le C(n\rho_2)^2t+\P\bigl(\sup_A|f-\tilde f|\ge t\bigr).
+\]
+The same holds for $-f$ and $-\tilde f$.
+\end{lemma}
+
+\begin{proof}
+If $\sup_A|f-\tilde f|<t$, then $\chi_A(f)$ and $\chi_A(\tilde f)$ lie between $\chi_A(f-t)$ and $\chi_A(f+t)$. So it is enough to show that $\P(\chi_A(f-t)\ne\chi_A(f+t))\le C(n\rho_2)^2t$.
+
+\emph{Step 1.} Suppose that neither $f$ in $A$ nor $f|_{\partial A}$ has a critical point with a value in $[-t,t]$. Then $\chi_A(f-t)=\chi_A(f+t)$. Indeed, near every point of the compact set $E=\{|f|\le t\}\cap A$ there is a smooth vector field $X$ with $Xf=1$ that is tangent to $\partial A$ at the points of $\partial A$: take $\nabla f/|\nabla f|^2$ near interior points and $\partial_T/\partial_Tf$ near points of $\partial A$. These conditions are preserved by convex combinations, so a partition of unity gives such a field in a neighbourhood of $E$ in $A$. Multiply it by a cut-off function that is $1$ on $E$, and let $\psi_s$ be the flow. It maps $A$ and each boundary circle onto itself, $f$ does not decrease along it, and $f$ grows with speed one as long as $|f|\le t$. So $\psi_{2t}$ maps $\{f>-t\}\cap A$ into $\{f>t\}\cap A$, and a connected set that meets both boundary circles goes to such a set. Hence $\chi_A(f+t)\le\chi_A(f-t)$; the opposite inequality is clear.
+
+\emph{Step 2.} By the Kac--Rice formula \cite[Theorem~6.4]{AW09} the mean number of critical points of $f$ in $A$ with a value in $[-t,t]$ is
+\[
+\int_A\int_{-t}^t\E\bigl[|\det\nabla^2f(z)|\,\big|\,f(z)=s,\nabla f(z)=0\bigr]\,q_z(s,0)\,ds\,dz\le C(n\rho_2)^2t,
+\]
+because the density $q_z(s,0)$ of $(f(z),\nabla f(z))$ at $(s,0)$ is at most $Cn^{-2}$ and the conditional mean is at most $Cn^4$ for $|s|\le1$. On a boundary circle, whose radius is at least $\frac1n$, the second derivative $\partial_T^2f$ has variance at most $Cn^4$, and the density of $(f,\partial_Tf)$ at $(s,0)$ is at most $Cn^{-1}$. So the mean number of critical points of $f|_{\partial A}$ with a value in $[-t,t]$ is at most $C n\rho_2t$. With Markov's inequality this proves the lemma.
+\end{proof}
+
+\section{Averages over many positions}\label{sec:few}
+
+\begin{lemma}\label{lem:var}
+Let $\xi$ be the standard Gaussian vector in a finite-dimensional Euclidean space $H$, let $\Pi_1,\dots,\Pi_M$ be orthogonal projections in $H$, and let $\Phi_i\in L^2$ be a function of $\Pi_i\xi$. Then
+\[
+\Var\Bigl(\sum_{i=1}^M\Phi_i\Bigr)\le\Bigl\|\sum_{i=1}^M\Pi_i\Bigr\|\,\sum_{i=1}^M\Var\Phi_i .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $Z\in L^2$ be a function of $\xi$ with the Wiener chaos expansion $Z=\sum_{q\ge0}I_q(h_q)$, where $h_q\in H^{\otimes q}$ is symmetric and $\Var Z=\sum_{q\ge1}q!\|h_q\|^2$. Then $\E[Z\,|\,\Pi_i\xi]=\sum_qI_q(\Pi_i^{\otimes q}h_q)$. For $q\ge1$ we have $\Pi_i^{\otimes q}\le\Pi_i\otimes I^{\otimes(q-1)}$ as symmetric operators. With $T=\sum_i\Pi_i$ this gives
+\begin{equation}\label{eq:T}
+\sum_i\Var\E[Z\,|\,\Pi_i\xi]=\sum_{q\ge1}q!\sum_i\langle\Pi_i^{\otimes q}h_q,h_q\rangle\le\sum_{q\ge1}q!\,\bigl\langle(T\otimes I^{\otimes(q-1)})h_q,h_q\bigr\rangle\le\|T\|\Var Z .
+\end{equation}
+For $Z=\sum_i\Phi_i$ the Cauchy--Schwarz inequality yields
+\[
+\Var Z=\sum_i\Cov\bigl(\Phi_i,\E[Z\,|\,\Pi_i\xi]\bigr)\le\Bigl(\sum_i\Var\Phi_i\Bigr)^{1/2}\bigl(\|T\|\Var Z\bigr)^{1/2}.\qedhere
+\]
+\end{proof}
+
+An \emph{observable of size $q$ in $\bar B(x,\rho)$} is a function $\Psi$ of $q$ of the numbers $\chi_A(f)$, $\chi_A(-f)$, where $A$ runs over annuli that lie in $\bar B(x,\rho)$, have outer radius at most $\frac\pi2$ and inner radius at least $\frac1n$; their centres are arbitrary. For $m\le n$ let $\tilde\Psi$ be the same function of the numbers $\chi_A(\Pi_{x,m}f)$, $\chi_A(-\Pi_{x,m}f)$.
+
+\begin{lprop}\label{prop:local}
+There is an absolute constant $C_0$ with the following property. Let $\frac{C_0}n\le\rho\le\frac1{C_0}$ and $m=\lceil15n\rho\rceil$.
+\begin{itemize}
+\item[(a)] If $\Psi$ is an observable of size $q$ in $\bar B(x,\rho)$, then $\P(\Psi\ne\tilde\Psi)\le C_0\,q\,e^{-n\rho}$.
+\item[(b)] Let $y\in\Sp$, $\rho\le S\le\pi$, and let $X\subset\bar B(y,S)$ be a finite set of points with mutual distances at least $\frac\rho3$. Then $\bigl\|\sum_{x\in X}\Pi_{x,m}\bigr\|\le C_0\frac S\rho$. So, if $\Psi_x$ is an observable in $\bar B(x,\rho)$ with $|\Psi_x|\le1$ for $x\in X$, then
+\[
+\Var\Bigl(\frac1{|X|}\sum_{x\in X}\tilde\Psi_x\Bigr)\le\frac{C_0S}{\rho|X|}\,\max_{x\in X}\Var\tilde\Psi_x .
+\]
+\end{itemize}
+\end{lprop}
+
+\begin{proof}
+If $C_0$ is large, then $m\le n$ and $\frac{20(m+1)}N\le1$.
+
+(a) Apply Lemma~\ref{lem:stable} to each of the $q$ annuli, with $\tilde f=\Pi_{x,m}f$ and $t=e^{-m/2}$, and Lemma~\ref{lem:modes}(d). The outer radii are at most $2\rho$, and $(n\rho)^2e^{-m/2}\le Ce^{-n\rho}$.
+
+(b) Let $R=\frac{20(m+1)}N$; so $\rho\le R\le C\rho$. Every point of $\Sp$ lies in at most $C$ of the discs $B(x,R)$, $x\in X$, because the points of $X$ have mutual distances at least $\frac\rho3$. By Lemma~\ref{lem:modes}(b), (a)
+\[
+\sum_{x\in X}\|\Pi_{x,m}h\|^2\le\frac{16}R\cdot\frac{2n+1}{4\pi}\sum_{x\in X}\int_{B(x,R)}h^2\le\frac CR\cdot\frac{2n+1}{4\pi}\int_{B(y,S+R)}h^2\le C\,\frac{S+R}R\,\|h\|^2\le C\,\frac S\rho\,\|h\|^2
+\]
+for every $h\in\cH_n$. This is the bound for the norm. The last statement follows from Lemma~\ref{lem:var}, since $\tilde\Psi_x$ is a function of $\Pi_{x,m}f$.
+\end{proof}
+
+Since $\Pi_{x,m}f$ and $-\Pi_{x,m}f$ have the same law, and since $(\Pi_{gx,m}f)\circ g=\Pi_{x,m}(f\circ g)$ for every rotation $g$, the symmetries of $f$ are inherited by the variables $\tilde\Psi$.
+
+\section{If all components are small, one sign dominates}\label{sec:sign}
+
+\begin{lemma}\label{lem:sign}
+Let $\lambda\ge10$, $\lambda r\le1$, and let $g\in C^1(\Sp)$ have the regular value $0$. Suppose that all components of $\{g=0\}$ that meet $B(y,\lambda r)$ have diameter less than $r$. Then there is a sign $\sigma_0=\pm1$ such that for every $x\in B(y,\frac\lambda2r)$ the set $\{\sigma_0g>0\}$ crosses $A(x;r,3r)$ and the set $\{\sigma_0g<0\}$ does not.
+\end{lemma}
+
+\begin{proof}
+Let $\gamma$ be a component of $\{g=0\}$ that meets $B(y,\lambda r)$. For $z\in\gamma$ the set $\Sp\setminus B(z,r)$ is connected and disjoint from $\gamma$, so it lies in one component of $\Sp\setminus\gamma$. This component is the same for all $z\in\gamma$, since any two of these sets intersect. Let $D_\gamma$ be the complement of this component. It is a closed topological disc with boundary $\gamma$, and $D_\gamma\subset B(z,r)$ for all $z\in\gamma$. If $w\in D_\gamma$, then $\gamma\subset B(w,r)$. So the connected set $\Sp\setminus B(w,r)$ is disjoint from $\gamma$, and it contains the antipode of a point of $\gamma$, which is not in $D_\gamma$. Hence
+\begin{equation}\label{eq:small}
+D_\gamma\subset B(w,r)\ \text{ for every }w\in D_\gamma,\qquad\text{so}\quad\diam D_\gamma<r .
+\end{equation}
+Two such discs have disjoint boundaries, and they do not cover the sphere; so they are disjoint or one contains the other. Let $D_1,\dots,D_q$ be the maximal ones. They are pairwise disjoint, and $\{g=0\}\cap B(y,\lambda r)\subset D_1\cup\dots\cup D_q$.
+
+\emph{Paths.} Let $p_1,p_2\in B(y,(\lambda-1)r)\setminus\bigcup D_j$. We claim that they are joined by a path in $B(y,\lambda r)\setminus\bigcup D_j$. The geodesic segment from $p_1$ to $p_2$ lies in the convex disc $B(y,(\lambda-1)r)$. By \eqref{eq:small} every $D_j$ that meets it lies in $B(y,\lambda r)$. Follow the segment. When it enters some $D_j$, go along $\partial D_j$ to its last point in $D_j$, and continue from there. After finitely many steps we reach $p_2$. This path avoids the interiors of all $D_j$; push it slightly off the curves $\partial D_j$, to the outside. So $g$ has the same sign, $\sigma_0$ say, at all points of $B(y,(\lambda-1)r)\setminus\bigcup D_j$ and along all these paths.
+
+\emph{Crossings.} Let $x\in B(y,\frac\lambda2r)$; then $\bar B(x,3r)\subset B(y,(\lambda-1)r)$. A connected set that is contained in the union of the disjoint closed sets $D_j$ lies in one of them, so its diameter is less than $r$. The circles $\partial B(x,r)$ and $\partial B(x,3r)$ have diameter at least $2r$. So each of them contains a point outside $\bigcup D_j$. A path as above between these two points lies in $\{\sigma_0g>0\}$, and it contains a crossing of $A(x;r,3r)$. A component of $\{\sigma_0g<0\}\cap A(x;r,3r)$ that meets both circles would be contained in $\bigcup D_j$, because $\sigma_0g>0$ on $\bar B(x,3r)\setminus\bigcup D_j$, and it would have diameter at least $2r$. So there is none.
+\end{proof}
+
+For $r>0$ and $x\in\Sp$ let
+\[
+\sigma_r(x)=\chi_{A(x;r,3r)}(f)-\chi_{A(x;r,3r)}(-f)\in\{-1,0,1\}.
+\]
+
+\begin{lemma}\label{lem:mean}
+There is an absolute constant $C$ with the following property. Let $\lambda\ge10$, $nr\ge C$, $\lambda r\le\frac1C$, $y\in\Sp$, and let $X$ be a maximal subset of $B(y,\frac\lambda2r)$ with mutual distances at least $r$.
+\begin{itemize}
+\item[(a)] If all nodal components that meet $B(y,\lambda r)$ have diameter less than $r$, then $\bigl|\sum_{x\in X}\sigma_r(x)\bigr|=|X|$.
+\item[(b)] $\P\bigl(\bigl|\sum_{x\in X}\sigma_r(x)\bigr|=|X|\bigr)\le C\bigl(\frac1\lambda+e^{-nr}\bigr)$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) is Lemma~\ref{lem:sign}. (b) The discs $\bar B(x,r)$, $x\in X$, cover $B(y,\frac\lambda2r)$, so $|X|\ge c\lambda^2$. We apply Proposition~\ref{prop:local} with $\rho=3r$, $S=\frac\lambda2r$ and $\Psi_x=\sigma_r(x)$, an observable of size $2$. Let $\bs$ and $\bs'$ be the averages of $\sigma_r(x)$ and of $\tilde\sigma_r(x)$ over $x\in X$. By symmetry $\E\tilde\sigma_r(x)=0$. So $\E\bs'^2\le\frac{C\lambda}{|X|}\le\frac C\lambda$. Moreover $\E|\bs-\bs'|\le2\max_x\P(\sigma_r(x)\ne\tilde\sigma_r(x))\le Ce^{-3nr}$. If $|\bs|=1$, then $|\bs'|\ge\frac12$ or $|\bs-\bs'|\ge\frac12$. The inequalities of Chebyshev and Markov give (b).
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:free}}\label{sec:free}
+
+\subsection*{Part (a)} For $\lambda<10$ there is nothing to prove. For $\lambda\ge10$ part (a) follows from Lemma~\ref{lem:mean}: if $B(y,\lambda r)$ meets no nodal component of diameter at least $r$, then $|\sum_{x\in X}\sigma_r(x)|=|X|$.
+
+\subsection*{Part (b)} Let $\lambda_0\ge10$ be a large absolute constant. For every $x\in\Sp$ let $X_x$ be a maximal subset of $B(x,\frac{\lambda_0}2r)$ with mutual distances at least $r$, where the sets $X_x$ are rotated copies of one set. Let $J(x)=1$ if $|\sum_{z\in X_x}\sigma_r(z)|<|X_x|$, and $J(x)=0$ otherwise. By Lemma~\ref{lem:mean}(b) $\P(J(x)=0)\le\frac14$, if $\lambda_0$ and $nr$ are large enough and $r$ is small enough.
+
+\emph{If $J(x)=1$, then $B(x,(\lambda_0+1)r)$ contains an arc of a nodal component of diameter at least $r$, whose end points have distance $r$.} By Lemma~\ref{lem:mean}(a) $B(x,\lambda_0r)$ contains a point $w$ of a nodal component $\gamma$ with $\diam\gamma\ge r$. If $\gamma\subset B(x,(\lambda_0+1)r)$, take $a,b\in\gamma$ with $d(a,b)\ge r$ and follow $\gamma$ from $a$ towards $b$ up to the first point at distance $r$ from $a$. Otherwise follow $\gamma$ from $w$ up to the first point at distance $r$ from $w$. It exists, because $\gamma$ leaves $B(x,(\lambda_0+1)r)\supset\bar B(w,r)$.
+
+Let $x_1,\dots,x_M$ be a maximal set of points of $\Sp$ with mutual distances at least $2(\lambda_0+1)r$. Then $M\ge c\,r^{-2}$, and the discs $B(x_i,(\lambda_0+1)r)$ are disjoint. So the nodal components of diameter at least $r$ contain at least $\sum_iJ(x_i)$ disjoint arcs of this kind. The variable $J(x)$ is an observable of bounded size in $\bar B(x,\rho)$, $\rho=(\frac{\lambda_0}2+3)r$. By Proposition~\ref{prop:local}, with $S=\pi$, the average of $\tilde J(x_i)$ over $i$ has variance at most $\frac C{rM}\le Cr$. Its mean is at least $\frac34-Ce^{-nr}\ge\frac23$. So
+\[
+\P\Bigl(\sum_iJ(x_i)<\frac M2\Bigr)\le\P\Bigl(\frac1M\sum_i\tilde J(x_i)<\frac7{12}\Bigr)+\P\Bigl(\frac1M\sum_i|J(x_i)-\tilde J(x_i)|>\frac1{12}\Bigr)\le C(r+e^{-nr}).
+\]
+As $\frac M2\ge c\,r^{-2}$, this proves (b).\qed
+
+\section{Proofs of Theorem~\ref{thm:circ} and Corollary~\ref{cor:alpha}}\label{sec:circ}
+
+\begin{proof}[Proof of Theorem~\ref{thm:circ}]
+Let $C_1$ be a large absolute constant,
+\[
+\rho_0=\frac{\eta r}{C_1},\qquad\lambda=\frac r{\rho_0}=\frac{C_1}\eta .
+\]
+The constant $C$ in the hypotheses is large compared with $C_1$; so $n\rho_0\ge\frac C{C_1}\log\frac2\eta$. For $x\in\Sp$ let $X_x\subset B(x,\frac r2)$ be a maximal set with mutual distances at least $\rho_0$ (rotated copies of one set). So $|X_x|\le C\eta^{-2}$, with another $C$. Let
+\begin{itemize}
+\item $I(x)=1$ if $\{f>0\}$ has a circuit in $A(x;r,Kr)$, and $I(x)=0$ otherwise; almost surely $I(x)=1-\chi_{A(x;r,Kr)}(-f)$, by Lemma~\ref{lem:dual};
+\item $J(x)=1$ if $|\sum_{z\in X_x}\sigma_{\rho_0}(z)|<|X_x|$, and $J(x)=0$ otherwise;
+\item $G(x)=I(x)J(x)$.
+\end{itemize}
+By Lemma~\ref{lem:mean}(b), with $\rho_0$ in place of $r$, $\P(J(x)=0)\le C'(\frac\eta{C_1}+e^{-n\rho_0})\le\frac\eta8$ if $C_1$ is large and then $C$ is large. So
+\begin{equation}\label{eq:G1}
+\P(G(x)=1)\ge\tfrac78\,\eta .
+\end{equation}
+
+\emph{If $G(x)=1$, then $B(x,Kr)$ contains a nodal component with diameter in $[\rho_0,2Kr]$.} By Lemma~\ref{lem:mean}(a), with $\rho_0$ in place of $r$, a nodal component $\gamma$ with $\diam\gamma\ge\rho_0$ meets $B(x,r)$. Let $\beta$ be a circuit of $\{f>0\}$ in $A(x;r,Kr)$, and let $D$ be the component of $\Sp\setminus\beta$ that contains $B(x,r)$. The other component contains $\Sp\setminus\bar B(x,Kr)$; so $D\subset B(x,Kr)$, since $D$ is open. As $\gamma$ does not meet $\beta$, $\gamma\subset D\subset B(x,Kr)$.
+
+\emph{The mean.} Let $x_1,\dots,x_M$ be a maximal set of points of $\Sp$ with mutual distances at least $2Kr$. The closed discs of radius $2Kr$ about these points cover $\Sp$, and the area of such a disc is at most $4\pi K^2r^2$. So $M\ge(Kr)^{-2}$. The discs $B(x_i,Kr)$ are disjoint, so different $i$ with $G(x_i)=1$ give different components. Hence
+\begin{equation}\label{eq:G2}
+N_n[\rho_0,2Kr]\ge\sum_{i=1}^MG(x_i),\qquad\E\,N_n[\rho_0,2Kr]\ge\frac78\,\eta M\ge\frac{7\eta}{8K^2}\,r^{-2}.
+\end{equation}
+
+\emph{The probability.} $G(x)$ is an observable of size at most $C\eta^{-2}$ in $\bar B(x,Kr)$. Apply Proposition~\ref{prop:local} with $\rho=Kr$ and $S=\pi$. As $\eta^{-1}\le nr$, $\P(G(x)\ne\tilde G(x))\le C\eta^{-2}e^{-nKr}\le Ce^{-nr/2}\le\frac\eta{16}$. By rotation invariance $\tilde p=\P(\tilde G(x)=1)$ does not depend on $x$, and $\tilde p\ge\frac{13}{16}\eta$. The average of $\tilde G(x_i)$ over $i$ has variance at most $\frac C{KrM}\tilde p\le CKr\,\tilde p$. By the inequalities of Chebyshev and Markov
+\[
+\P\Bigl(\frac1M\sum_i\tilde G(x_i)<\frac{12}{13}\,\tilde p\Bigr)\le\frac{CKr}\eta,\qquad\P\Bigl(\frac1M\sum_i|G(x_i)-\tilde G(x_i)|>\frac\eta4\Bigr)\le\frac C\eta e^{-nr/2}.
+\]
+Outside these two events $\frac1M\sum_iG(x_i)\ge\frac{12}{13}\cdot\frac{13}{16}\eta-\frac\eta4=\frac\eta2$, and \eqref{eq:G2} gives $N_n[\rho_0,2Kr]\ge\frac\eta{2K^2}r^{-2}$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:alpha}]
+(a) Let $\eps>0$ be small in terms of $\delta$ and $\alpha$, and let $n$ be large. In the first case use Theorem~\ref{thm:circ} with $r=n^{-\alpha}$, $K=n^\eps$, $\eta=n^{-\eps}$. The hypotheses $n^{-\alpha+\eps}\le\frac1C$ and $n^{1-\alpha}\ge Cn^\eps\log(2n^\eps)$ hold, and $\E\,N_n[\frac1Cn^{-\alpha-\eps},2n^{-\alpha+\eps}]\ge\frac12n^{2\alpha-3\eps}$. In the second case the last part of Theorem~\ref{thm:four} gives $\E\,N_n[\frac1Cn^{-\alpha-\eps},Cn^{-\alpha+\eps}]\ge\frac1Cn^{2\alpha-3\eps}$. Take $\eps<\frac\delta4$.
+
+(b) Let $C_2$ be the constant in Theorem~\ref{thm:circ}, let $\eta=p_n(r,Kr)$, and suppose that $\eta>C_2\frac{n^{-\alpha}}r$. Then $\frac{\eta r}{C_2}>n^{-\alpha}$, $\frac{C_2}\eta<rn^\alpha$ and $\frac2\eta\le2n^\alpha$. So $\frac{C_2}\eta\log\frac2\eta\le rn^\alpha\log(2n^\alpha)\le nr$ for $n\ge n_0(\alpha)$, and Theorem~\ref{thm:circ} gives $B\ge\E\,N_n[n^{-\alpha},\infty)\ge\frac\eta{2K^2}r^{-2}$, that is, $\eta\le2BK^2r^2$.
+\end{proof}
+
+\section{Four arcs: proofs of Theorems~\ref{thm:four} and \ref{thm:plane}}\label{sec:four}
+
+Let $\mathbb M$ be the sphere $\Sp$ or the plane $\R^2$ with its distance $d$. In the plane read $\infty$ for $-x$.
+
+\begin{lemma}\label{lem:chain}
+Let $K>3$, $m=\lceil2\pi(K+1)\rceil$, $r>0$, and $(2K+1)r<\frac\pi2$ if $\mathbb M=\Sp$. Let $x\in\mathbb M$, and let $z_1,\dots,z_m$, $z_{m+1}=z_1$, be equally spaced points on the circle $\partial B(x,(K+1)r)$. Let $g\in C^1(\mathbb M)$ satisfy the hypotheses of Lemma~\textup{\ref{lem:dual}} in all annuli that occur below. Suppose that for $1\le j\le m$
+\begin{itemize}
+\item[(i)] $\{g>0\}$ crosses $A(z_j;r,Kr)$, and
+\item[(ii)] at most one component of $\{g>0\}\cap A(z_j;2r,(K-1)r)$ meets both boundary circles.
+\end{itemize}
+Then $\{g>0\}$ has a circuit in $A(x;r,(2K+1)r)$.
+\end{lemma}
+
+\begin{proof}
+The circle has length at most $2\pi(K+1)r\le mr$. So $d(z_j,z_{j+1})\le r$, and
+\[
+\bar B(z_{j+1},r)\subset\bar B(z_j,2r),\qquad\bar B(z_j,(K-1)r)\subset\bar B(z_{j+1},Kr).
+\]
+By (i) there is a path $\gamma_j$ in $\{g>0\}\cap A(z_j;r,Kr)$ from one boundary circle to the other. Let $A_j'=A(z_j;2r,(K-1)r)$. By the inclusions both $\gamma_j$ and $\gamma_{j+1}$ contain a path in $A_j'$ between the boundary circles of $A_j'$. By (ii) these two paths lie in the same component of $\{g>0\}\cap A_j'$. So there is a path $\beta_j$ in $\{g>0\}\cap A_j'$ from a point $b_j\in\gamma_j$ to a point $a_{j+1}\in\gamma_{j+1}$. Let $\Gamma$ be the closed curve that consists, for $j=1,\dots,m$, of the part of $\gamma_j$ from $a_j$ to $b_j$, and of $\beta_j$; here $a_1=a_{m+1}$. The part $\Gamma_j$ of $\Gamma$ from $a_j$ to $a_{j+1}$ lies in $D_j=\bar B(z_j,Kr)$. As $d(x,z_j)=(K+1)r$, $D_j\subset A(x;r,(2K+1)r)$, and $D_j$ contains neither $x$ nor $-x$. So $\Gamma\subset\{g>0\}\cap A(x;r,(2K+1)r)$.
+
+\emph{The winding number of $\Gamma$ about $x$ in $\mathbb M\setminus\{x,-x\}$ is one.} The disc $D_j$ is geodesically convex, and it contains $a_j$, $z_j$, $a_{j+1}\in A_j'$ and $z_{j+1}$. So $\Gamma_j$ is homotopic in $D_j$, with fixed end points, to the path $a_j\to z_j\to z_{j+1}\to a_{j+1}$ along geodesic segments. In the product of these paths the segment from $z_{j+1}$ to $a_{j+1}$ is followed by the same segment in the opposite direction. Hence $\Gamma$ is freely homotopic in $\mathbb M\setminus\{x,-x\}$ to the closed polygon $z_1z_2\dots z_mz_1$, whose winding number is one.
+
+Suppose that $\{g<0\}$ crosses $A(x;r,(2K+1)r)$. Then there is a path in $\{g<0\}$ from the inner to the outer boundary circle. Together with two radial segments, in $\bar B(x,r)$ and outside $B(x,(2K+1)r)$, it gives a path from $x$ to $-x$ that does not meet $\Gamma$. This is impossible for a curve with winding number one. So $\{g<0\}$ does not cross, and Lemma~\ref{lem:dual} gives the circuit.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:four}]
+Put $p=p_n(r,(2K+1)r)$ and $a=a_n(2r,(K-1)r)$. By \eqref{eq:dual} the event (i) of Lemma~\ref{lem:chain}, for $g=f$ and one $j$, fails with probability $p_n(r,Kr)$. This is at most $p$, because a circuit in $A(x;r,Kr)$ is a circuit in $A(x;r,(2K+1)r)$. The event (ii) fails with probability $a$. So $1-p\le m(p+a)$, which is \eqref{eq:four}.
+
+For the second part let $K=2\tau+1$ and apply \eqref{eq:four} with $\frac r2$ in place of $r$. Then $a_n(r,\tau r)$ appears on the right side, and $m\le2\pi(2\tau+2)+1\le(8\pi+1)\tau\le26.2\,\tau$. So $m\,a_n(r,\tau r)\le0.88$, and
+\[
+p_n\bigl(\tfrac r2,K'\tfrac r2\bigr)\ge\frac{0.12}{1+m}\ge\eta:=\frac1{300\tau},\qquad K'=2K+1=4\tau+3\le7\tau .
+\]
+Now Theorem~\ref{thm:circ} with $\frac r2$, $K'$ and this $\eta$ gives the claim; its hypotheses hold if $C$ is large.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:plane}]
+By \eqref{eq:G} $F$ has almost surely $C^2$ paths, $F(0)$ and $\nabla F(0)$ are independent and non-degenerate, and by Bulinskaya's lemma the hypotheses of Lemmas~\ref{lem:dual} and \ref{lem:chain} hold almost surely for $F$ and given annuli. Moreover $F\sim-F$, and $F$ is ergodic with respect to translations, since $\rho$ has no atoms.
+
+(a) is proved as \eqref{eq:four}.
+
+\emph{Circuits along a sequence.} Suppose that there are $c_0>0$, $R_j\to\infty$ and $R_j'>R_j$ with $p(R_j,R_j')\ge c_0$. We show that then almost surely all components of $\R^2\setminus\{F=0\}$ are bounded. Let $E_j$ be the event that $\{F>0\}$ has a circuit in $\{R_j\le|x|\le R_j'\}$. Then $\P(\limsup_jE_j)\ge\limsup_j\P(E_j)\ge c_0$. On $\limsup_jE_j$ every component of $\{F<0\}$ is bounded: it meets $\{|x|<R_j\}$ for all large $j$, and for infinitely many $j$ it is enclosed by a circuit of $\{F>0\}$. The event that all components of $\{F<0\}$ are bounded is invariant under translations. By ergodicity its probability is $1$. As $F\sim-F$, the same is true for $\{F>0\}$. (This is the box lemma of \cite{GKR88}.)
+
+(b) As in the proof of Theorem~\ref{thm:four}, (a) with $K=2\tau+1$ and $R=\frac12R_j$ gives $p(\frac12R_j,(4\tau+3)\frac12R_j)\ge\frac1{300\tau}$. So all components of $\R^2\setminus\{F=0\}$ are bounded. A component of $\{F=u\}$, $u\ne0$, is contained in one of them. A component of $\{F=0\}$ is contained in the boundary of one of them, since $\nabla F\ne0$ on $\{F=0\}$.
+
+(c) The event that $\{F>0\}$ has an unbounded component is invariant under translations, and so is the same event for $\{F<0\}$. By ergodicity and $F\sim-F$ both have probability $1$. If an unbounded component of $\{F>0\}$ meets $\{|x|<R\}$, then it crosses $\{R\le|x|\le KR\}$ for every $K>1$. So the probability of this crossing tends to $1$ as $R\to\infty$, and the same is true for $\{F<0\}$. By \eqref{eq:dual} for $F$ this means that $p(R,KR)\to0$ for every $K>1$. For $K>3$ and $m=\lceil2\pi(K+1)\rceil$ (a) gives $m\,a(2R,(K-1)R)\ge1-(1+m)\,p(R,(2K+1)R)$, and the right side tends to $1$.
+\end{proof}
+
+\section{Proof of Proposition~\ref{prop:barrier}}\label{sec:barrier}
+
+It is enough to prove the bound for $1\le R\le c_0n$, where $c_0$ is a small absolute constant; then $n$ is large. Fix $x\in\Sp$.
+
+\emph{The zonal function.} Let $v$ be the function in the proof of Lemma~\ref{lem:modes} for $k=0$. As $\int_0^\pi P_n(\cos\theta)^2\sin\theta\,d\theta=\frac1N$, we have $P_n(\cos\theta)=\pm(N\sin\theta)^{-1/2}v(\theta)$. Since $Q>N^2$, Sturm's comparison theorem shows that $v$ has a zero in every open interval of length $\frac\pi N$ in $(0,\frac\pi2)$. So there are at least four zeros in $[\frac RN,\frac{R+4\pi}N]$. Between two consecutive zeros $|v|$ has a maximum. There $v'=0$, and $v^2=\frac WQ\ge\frac{N^2Z}{1.62N^2}\ge\frac1{1.62\,\pi}$, with the notation and the bounds of that proof. Moreover $v$ changes its sign at every zero. So there are $t_1<t_2$ in $[\frac RN,\frac{R+4\pi}N]$ such that $P_n(\cos t_1)$ and $P_n(\cos t_2)$ have opposite signs and absolute values at least $c_1R^{-1/2}$, where $c_1>0$ is absolute.
+
+\emph{The shift.} Let $L\ge1$ be a large absolute constant, $h=L\sqrt R\,z_x$, so $\|h\|^2=L^2R$, and
+\[
+\mathcal S=\{u\in\cH_n:|u|<c_1L\text{ on }\partial B(x,t_1)\cup\partial B(x,t_2)\}.
+\]
+As $\mathcal S=-\mathcal S$, the Cameron--Martin formula gives
+\[
+\P(f\in h+\mathcal S)=e^{-\|h\|^2/2}\,\E\bigl[e^{-\langle h,f\rangle}\mathbf 1_{\mathcal S}(f)\bigr]=e^{-\|h\|^2/2}\,\E\bigl[\cosh\langle h,f\rangle\,\mathbf 1_{\mathcal S}(f)\bigr]\ge e^{-L^2R/2}\,\P(f\in\mathcal S).
+\]
+The two circles are covered by $k\le CR$ arcs of length at most $\frac1n$. By Lemma~\ref{lem:modes}(c) the mean of $\sup f^2$ over such an arc is at most an absolute constant. So, if $L$ is large, $|f|<c_1L$ on a given arc with probability at least $\frac12$. These $k$ events are given by symmetric convex subsets of $\cH_n$. By the Gaussian correlation inequality \cite{Roy14,LM17} $\P(f\in\mathcal S)\ge2^{-k}$. Hence $\P(f\in h+\mathcal S)\ge e^{-CR}$.
+
+\emph{The component.} If $f\in h+\mathcal S$, then $f$ has different signs on the circles $\partial B(x,t_1)$ and $\partial B(x,t_2)$. Let $\Omega$ be the component of $\{f\ne0\}$ that contains the first circle. Almost surely $0$ is a regular value of $f$, and then the boundary of the component of $\Sp\setminus\bar\Omega$ that contains the second circle is one nodal component $\gamma$. It separates the two circles and does not meet them, so $\gamma\subset A(x;t_1,t_2)$. It meets both halves, from $x$ to $-x$, of every great circle through $x$. So $\diam\gamma\ge2t_1\ge\frac{2R}N\ge\frac Rn$.
+
+There are at least $c(\frac nR)^2$ points $x$ for which the discs $\bar B(x,t_2)$ are pairwise disjoint, and different discs give different components. This proves the proposition.\qed
+
+\section{Exponential error terms: proof of Theorem~\ref{thm:exp}}\label{sec:exp}
+
+The next lemma is a case of the geometric Brascamp--Lieb inequality \cite{Bar98}. We include a short proof by the heat semigroup; for this method see \cite[Section~2]{BCCT08}.
+
+\begin{lemma}\label{lem:BL}
+Let $\xi$ be the standard Gaussian vector in a finite-dimensional Euclidean space $H$, let $\Pi_1,\dots,\Pi_M$ be orthogonal projections in $H$, and let $\Lambda>0$, $\Lambda\ge\|\sum_i\Pi_i\|$. If $\varphi_1,\dots,\varphi_M\ge0$ are bounded Borel functions and $\varphi_i$ depends only on $\Pi_i\xi$, then
+\[
+\E\prod_{i=1}^M\varphi_i(\xi)^{1/\Lambda}\le\prod_{i=1}^M\bigl(\E\varphi_i(\xi)\bigr)^{1/\Lambda}.
+\]
+\end{lemma}
+
+\begin{proof}
+By approximation we may assume that $\varphi_i(w)=\varphi_i(\Pi_iw)$ is smooth with bounded derivatives and lies between two positive constants. Let $B_t$, $0\le t\le1$, be Brownian motion in $H$, let $B'$ be an independent copy, $\vartheta=\frac1\Lambda$ and $u_i(t,w)=\log\E\varphi_i(w+B'_{1-t})$. Then $u_i(t,\cdot)$ depends only on $\Pi_iw$, so $\nabla u_i=\Pi_i\nabla u_i$, and $\partial_tu_i+\frac12\Delta u_i+\frac12|\nabla u_i|^2=0$. Let $D_t=\exp(\vartheta\sum_iu_i(t,B_t))$ and $a=\vartheta\sum_i\nabla u_i(t,B_t)$. By It\^o's formula
+\[
+dD_t=D_t\Bigl(a\cdot dB_t+\frac12\Bigl(|a|^2-\vartheta\sum_i|\nabla u_i|^2\Bigr)dt\Bigr).
+\]
+For $b\in H$ we have $\vartheta\sum_i|\Pi_ib|^2\le|b|^2$. So
+\[
+\langle a,b\rangle=\vartheta\sum_i\langle\nabla u_i,\Pi_ib\rangle\le\Bigl(\vartheta\sum_i|\nabla u_i|^2\Bigr)^{1/2}|b|,\qquad\text{that is,}\quad|a|^2\le\vartheta\sum_i|\nabla u_i|^2 .
+\]
+Hence $D_t$ is a bounded supermartingale, and $\E D_1\le D_0$. This is the claim, since $B_1\sim\xi$.
+\end{proof}
+
+Let $\Phi_i$ be a function of $\Pi_i\xi$ with $|\Phi_i|\le1$ and $\E\Phi_i\le\mu$, $1\le i\le M$, and let $t>0$. The lemma with $\varphi_i=e^{t\Phi_i}$ and Hoeffding's lemma $\log\E e^{t\Phi_i}\le t\,\E\Phi_i+\frac{t^2}2$ give $\E\exp(\frac t\Lambda\sum_i\Phi_i)\le\exp(\frac M\Lambda(t\mu+\frac{t^2}2))$. So by Markov's inequality
+\begin{equation}\label{eq:ch1}
+\P\Bigl(\frac1M\sum_{i=1}^M\Phi_i\ge\mu+t\Bigr)\le\exp\Bigl(-\frac{t^2M}{2\Lambda}\Bigr).
+\end{equation}
+This is Hoeffding's inequality with $M/\Lambda$ in place of the number of independent variables. In the situation of Proposition~\ref{prop:local}(b) we have $M=|X|$ and can take $\Lambda=C_0\frac S\rho$.
+
+\subsection*{Part (a)} In Lemma~\ref{lem:mean}(b) the bound can be replaced by $C(e^{-\lambda/C}+e^{-nr})$. Indeed, $|X|\ge c\lambda^2$, $\frac M\Lambda\ge c\lambda$ and $\E\tilde\sigma_r(x)=0$; so by \eqref{eq:ch1}, for $\tilde\sigma_r$ and $-\tilde\sigma_r$, $\P(|\bs'|\ge\frac12)\le2e^{-c\lambda}$. The event $|\bs-\bs'|\ge\frac12$ has probability at most $Ce^{-3nr}$ as before. This gives the statement on Theorem~\ref{thm:free}(a). For Theorem~\ref{thm:free}(b) apply \eqref{eq:ch1} to the variables $1-\tilde J(x_i)$. Their mean is at most $\frac13$, and here $M\ge c\,r^{-2}$, $\frac M\Lambda\ge\frac cr$. So $\P(\frac1M\sum_i\tilde J(x_i)<\frac7{12})\le e^{-c/r}$, and the rest of the proof is unchanged.
+
+\subsection*{Part (b)} Repeat the proof of \eqref{eq:G1} and \eqref{eq:G2} with
+\[
+\lambda=C_1\log\frac2\eta,\qquad\rho_0=\frac r\lambda,\qquad\text{so}\quad n\rho_0=\frac{nr}{C_1\log(2/\eta)}\ge\frac C{C_1}\log\frac2\eta .
+\]
+By the improved form of Lemma~\ref{lem:mean}(b) $\P(J(x)=0)\le C'(e^{-\lambda/C'}+e^{-n\rho_0})\le\frac\eta8$, if $C_1$ is large and then $C$ is large. So \eqref{eq:G1} holds, the statement after it holds with the new $\rho_0$, and \eqref{eq:G2} gives $\E\,N_n[\rho_0,2Kr]\ge\frac{7\eta}{8K^2}r^{-2}$. This is the first claim. For the second one let $\eta=p_n(r,Kr)$. If $\eta\le n^{-10}$, there is nothing to prove. Otherwise $\log\frac2\eta\le11\log n$, and the first claim applies, if the constant $C$ is large compared with the one that is needed there.
+
+\subsection*{Part (c)} Let $\eta=p_n(r,Kr)$. If $\eta\le n^{-10}$, then $\eta\le r^2\le2BK^2r^2$, because $r\ge\frac1n$. Otherwise $\log\frac2\eta\le11\log n$. The hypothesis on $r$, with a constant that is large compared with the one in (b), implies for $n\ge n_0(\alpha)$ that $nr\ge C\log^2\frac2\eta$ and $\frac r{C\log(2/\eta)}\ge n^{-\alpha}$ with the constant $C$ of (b). So (b) gives $B\ge\frac{7\eta}{8K^2}r^{-2}$, and $\eta\le2BK^2r^2$.\qed
+
+\section{Events at two places}\label{sec:dec}
+
+The estimates of Section~\ref{ss:modes} also say something about two fixed discs of radius $r$ with centres at a distance $d_0$ much larger than $r$. For general events in the two discs one cannot expect a small correlation: if $r^2$ is large compared with $d_0/n$, wave packets that travel along the geodesic through both centres are seen in both discs. But for events that are invariant under rotations about one of the centres the following holds. It is not used in this paper.
+
+\begin{proposition}\label{prop:dec}
+There is an absolute constant $C$ with the following property. Let $o,z\in\Sp$, $d_0=d(o,z)$, $nr\ge C$ and $Cr\le d_0\le1$. Let $E$ be an event that is described by $q$ of the numbers $\chi_A(\pm f)$ for annuli $A\subset\bar B(o,r)$ with centre $o$, and let $E'$ be an event that is described by $q$ of these numbers for annuli $A\subset\bar B(z,r)$ with arbitrary centres; all inner radii are at least $\frac1n$. Then
+\[
+|\P(E\cap E')-\P(E)\P(E')|\le C\Bigl(\frac r{d_0}\Bigr)^{1/2}+C\,q\,e^{-nr}.
+\]
+\end{proposition}
+
+For instance, $E$ and $E'$ can be the events that $\{f>0\}$ has a circuit in $A(o;\frac r2,r)$ and in $A(z;\frac r2,r)$. The exponent $\frac12$ is natural: the correlation of $f(o)$ and $f(z)$ is $P_n(\cos d_0)$, which has the order $(nd_0)^{-1/2}$ for suitable $d_0$.
+
+\begin{proof}
+Let $m=\lceil15nr\rceil$, and let $\Psi=\mathbf 1_E$, $\Psi'=\mathbf 1_{E'}$. By Proposition~\ref{prop:local}(a) we may replace $\Psi$ by $\tilde\Psi$, a function of $\Pi_{o,m}f$, and $\Psi'$ by $\tilde\Psi'$, a function of $\Pi_{z,m}f$; the errors are at most $C\,q\,e^{-nr}$. Then
+\[
+\Cov(\tilde\Psi,\tilde\Psi')=\Cov\bigl(\E[\tilde\Psi\,|\,\Pi_{z,m}f],\tilde\Psi'\bigr)\le V^{1/2},\qquad V=\Var\E[\tilde\Psi\,|\,\Pi_{z,m}f].
+\]
+For a rotation $g$ about $o$ let $U_gu=u\circ g^{-1}$, an isometry of $\cH_n$. Since the annuli in the definition of $E$ have the centre $o$, $\tilde\Psi(U_gf)=\tilde\Psi(f)$. As $U_gf\sim f$ and $\Pi_{gz,m}=U_g\Pi_{z,m}U_g^{-1}$, $V$ does not change if $z$ is replaced by $gz$. Let $T$ be the average of $\Pi_{gz,m}$ over all rotations $g$ about $o$. The chaos kernels $h_j$ of $\tilde\Psi$ lie in $(\Pi_{o,m}\cH_n)^{\otimes j}$. So, as in \eqref{eq:T},
+\[
+V\le\sum_{j\ge1}j!\,\bigl\langle(T\otimes I^{\otimes(j-1)})h_j,h_j\bigr\rangle\le\|\Pi_{o,m}T\Pi_{o,m}\|\Var\tilde\Psi .
+\]
+The symmetric operator $T$ commutes with the rotations about $o$. These act irreducibly on the spaces $\cH^o_k$, and the representations for different $k$ are not equivalent. So $T$ is a multiple $\tau_k$ of the identity on $\cH^o_k$, and $V\le\max_{k\le m}\tau_k$.
+
+Let $k\le m$, $e\in\cH^o_k$, $\|e\|=1$, and $R=\frac{20(m+1)}N$. If the constant $C$ in the hypothesis is large, then $m\le\frac N{20}$ and $R\le\frac{d_0}2$, so the points of the discs $B(gz,R)$ have distances $\theta\in[\frac{d_0}2,\frac32]$ from $o$, and $\sin\theta\ge\frac{d_0}\pi\ge\frac{2k}N$. By the proof of Lemma~\ref{lem:modes} $v^2\le C$ for these $\theta$: for $k\ge1$ we have $v^2\le\frac{4W_*}{3N^2}$ there, and integration of $(vv')'=W-2Qv^2$ over $[\frac\pi6,\frac\pi2]$ gives $W_*\le CN^2$; for $k=0$ we have $v^2\le Z\le\frac52$. So $\frac{2n+1}{4\pi}e^2\le\frac C{\sin\theta}\le\frac C{d_0}$ on $B(gz,R)$. With Lemma~\ref{lem:modes}(b) this gives
+\[
+\tau_k=\langle Te,e\rangle\le\max_g\|\Pi_{gz,m}e\|^2\le\max_g\frac{16}R\cdot\frac{2n+1}{4\pi}\int_{B(gz,R)}e^2\le\frac{C R}{d_0}\le\frac{C r}{d_0}.\qedhere
+\]
+\end{proof}
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{BCCT08}
+
+\bibitem[Ale96]{Ale96} K.~S.~Alexander, \emph{Boundedness of level lines for two-dimensional random fields}, Ann.\ Probab.\ \textbf{24} (1996), no.~4, 1653--1674.
+
+\bibitem[AP96]{AP96} P.~Antal, \'A.~Pisztora, \emph{On the chemical distance for supercritical Bernoulli percolation}, Ann.\ Probab.\ \textbf{24} (1996), no.~2, 1036--1048.
+
+\bibitem[AW09]{AW09} J.-M.~Aza\"is, M.~Wschebor, \emph{Level sets and extrema of random processes and fields}, John Wiley \& Sons, Hoboken, NJ, 2009.
+
+\bibitem[Bar98]{Bar98} F.~Barthe, \emph{On a reverse form of the Brascamp--Lieb inequality}, Invent.\ Math.\ \textbf{134} (1998), no.~2, 335--361.
+
+\bibitem[BK26]{BK26} T.~Bayraktar, A.~U.~\"O.~Ki\c{s}isel, \emph{On nests and large components of random real algebraic curves}, unrefereed preprint, arXiv:2604.18350, 2026.
+
+\bibitem[BG17]{BG17} V.~Beffara, D.~Gayet, \emph{Percolation of random nodal lines}, Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{126} (2017), 131--176.
+
+\bibitem[BG26]{BG26} V.~Beffara, D.~Gayet, \emph{Percolation without FKG}, unrefereed preprint, arXiv:1710.10644v3, 2026.
+
+\bibitem[BH26]{BH26} D.~Beliaev, A.~Hegde, \emph{Excursion fluctuations and spectral universality in Gaussian fields}, unrefereed preprint, arXiv:2606.15630, 2026.
+
+\bibitem[BMR20]{BMR20} D.~Beliaev, S.~Muirhead, A.~Rivera, \emph{A covariance formula for topological events of smooth Gaussian fields}, Ann.\ Probab.\ \textbf{48} (2020), no.~6, 2845--2893.
+
+\bibitem[BMW21]{BMW21} D.~Beliaev, S.~Muirhead, I.~Wigman, \emph{Russo--Seymour--Welsh estimates for the Kostlan ensemble of random polynomials}, Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{57} (2021), no.~4, 2189--2218.
+
+\bibitem[BW18]{BW18} D.~Beliaev, I.~Wigman, \emph{Volume distribution of nodal domains of random band-limited functions}, Probab.\ Theory Related Fields \textbf{172} (2018), no.~1--2, 453--492.
+
+\bibitem[BCCT08]{BCCT08} J.~Bennett, A.~Carbery, M.~Christ, T.~Tao, \emph{The Brascamp--Lieb inequalities: finiteness, structure and extremals}, Geom.\ Funct.\ Anal.\ \textbf{17} (2008), no.~5, 1343--1415.
+
+\bibitem[BS02]{BS02} E.~Bogomolny, C.~Schmit, \emph{Percolation model for nodal domains of chaotic wave functions}, Phys.\ Rev.\ Lett.\ \textbf{88} (2002), no.~11, 114102.
+
+\bibitem[BS07]{BS07} E.~Bogomolny, C.~Schmit, \emph{Random wavefunctions and percolation}, J.\ Phys.\ A \textbf{40} (2007), no.~47, 14033--14043.
+
+\bibitem[EJN07]{EJN07} A.~Eremenko, D.~Jakobson, N.~Nadirashvili, \emph{On nodal sets and nodal domains on $S^2$ and $\mathbb R^2$}, Ann.\ Inst.\ Fourier (Grenoble) \textbf{57} (2007), no.~7, 2345--2360.
+
+\bibitem[GKR88]{GKR88} A.~Gandolfi, M.~Keane, L.~Russo, \emph{On the uniqueness of the infinite occupied cluster in dependent two-dimensional site percolation}, Ann.\ Probab.\ \textbf{16} (1988), no.~3, 1147--1157.
+
+\bibitem[GPS26]{GPS26} L.~Gass, G.~Peccati, M.~Stecconi, \emph{Scars in random waves and the $\mathrm{FGF}(\frac12)$ universality class}, unrefereed preprint, arXiv:2606.07842, 2026.
+
+\bibitem[Gic09]{Gic09} V.~M.~Gichev, \emph{Some remarks on spherical harmonics}, St.\ Petersburg Math.\ J.\ \textbf{20} (2009), no.~4, 553--567; arXiv:0705.2547.
+
+\bibitem[Iva26a]{N091} Curated by Paata Ivanisvili, \emph{Mean number of large nodal components}, problem sheet N091 (with proofs) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+
+\bibitem[Iva26b]{NDB} Curated by Paata Ivanisvili, \emph{On the boundedness of nodal domains of planar Gaussian fields}, companion preprint, 2026.
+
+\bibitem[Iva26c]{IvU} Curated by Paata Ivanisvili, \emph{The variance of the number of nodal and level components of random waves: an upper bound and exact asymptotics}, companion preprint, 2026.
+
+\bibitem[KST23]{KST23} L.~K\"ohler-Schindler, V.~Tassion, \emph{Crossing probabilities for planar percolation}, Duke Math.\ J.\ \textbf{172} (2023), no.~4, 809--838.
+
+\bibitem[LM17]{LM17} R.~Lata{\l}a, D.~Matlak, \emph{Royen's proof of the Gaussian correlation inequality}, in: Geometric aspects of functional analysis, Lecture Notes in Math., vol.~2169, Springer, Cham, 2017, pp.~265--275.
+
+\bibitem[Mui22]{Mui22} S.~Muirhead, \emph{Boundedness of the nodal domains of additive Gaussian fields}, Theory Probab.\ Math.\ Statist.\ \textbf{106} (2022), 143--155.
+
+\bibitem[Mui24]{Mui24} S.~Muirhead, \emph{Percolation of strongly correlated Gaussian fields II. Sharpness of the phase transition}, Ann.\ Probab.\ \textbf{52} (2024), no.~3, 838--881.
+
+\bibitem[MRV23]{MRV23} S.~Muirhead, A.~Rivera, H.~Vanneuville (with an appendix by L.~K\"ohler-Schindler), \emph{The phase transition for planar Gaussian percolation models without FKG}, Ann.\ Probab.\ \textbf{51} (2023), no.~5, 1785--1829.
+
+\bibitem[MW26]{MW25} S.~Muirhead, I.~Wigman, \emph{The giant component of excursion sets of spherical Gaussian ensembles: existence, uniqueness, and volume concentration}, Probab.\ Theory Related Fields \textbf{194} (2026), no.~3--4, 2099--2172.
+
+\bibitem[NS09]{NS09} F.~Nazarov, M.~Sodin, \emph{On the number of nodal domains of random spherical harmonics}, Amer.\ J.\ Math.\ \textbf{131} (2009), no.~5, 1337--1357.
+
+\bibitem[NS10]{NS10} F.~Nazarov, M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the International Congress of Mathematicians (Hyderabad, 2010), vol.~III, Hindustan Book Agency, New Delhi, 2010, pp.~1450--1484; arXiv:1003.4237.
+
+\bibitem[NS16]{NS16} F.~Nazarov, M.~Sodin, \emph{Asymptotic laws for the spatial distribution and the number of connected components of zero sets of Gaussian random functions}, J.\ Math.\ Phys.\ Anal.\ Geom.\ \textbf{12} (2016), no.~3, 205--278.
+
+\bibitem[Pis96]{Pis96} \'A.~Pisztora, \emph{Surface order large deviations for Ising, Potts and percolation models}, Probab.\ Theory Related Fields \textbf{104} (1996), no.~4, 427--466.
+
+\bibitem[RV19]{RV19} A.~Rivera, H.~Vanneuville, \emph{Quasi-independence for nodal lines}, Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{55} (2019), no.~3, 1679--1711.
+
+\bibitem[Roy14]{Roy14} T.~Royen, \emph{A simple proof of the Gaussian correlation conjecture extended to multivariate gamma distributions}, Far East J.\ Theor.\ Stat.\ \textbf{48} (2014), no.~2, 139--145; arXiv:1408.1028.
+
+\bibitem[SW01]{SW01} S.~Smirnov, W.~Werner, \emph{Critical exponents for two-dimensional percolation}, Math.\ Res.\ Lett.\ \textbf{8} (2001), no.~5--6, 729--744.
+
+\bibitem[Sod16]{Sod16} M.~Sodin, \emph{Lectures on random nodal portraits}, in: Probability and Statistical Physics in St.~Petersburg, Proc.\ Sympos.\ Pure Math., vol.~91, Amer.\ Math.\ Soc., Providence, RI, 2016, pp.~395--422.
+
+\end{thebibliography}
+
+\end{document}

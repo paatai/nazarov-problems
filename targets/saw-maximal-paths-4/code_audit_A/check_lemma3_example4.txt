@@ -1,0 +1,16 @@
+A  Lemma 3, d=2: all 256 local patterns; admissible patterns by |A|: {4: 2}
+A  Lemma 3, d=3: all 1771561 local patterns; admissible patterns by |A|: {3: 16, 4: 246, 5: 4428, 6: 57920}
+B  path with 14 sites in Z^3: neighbours of o on it: [(1, 0, 0), (0, 1, 0), (0, 0, 1)]; bumps and free turns that involve o: 0; free neighbours of o: 3 (the planar statement would give 0)
+C  own generator: T=6, L=6: closed path with 192 sites, 24 free sites (1/9), bumps 0, free turns 0
+C  own generator: T=7, L=6: closed path with 224 sites, 28 free sites (1/9), bumps 0, free turns 0
+C  own generator: T=7, L=9: closed path with 504 sites, 63 free sites (1/9), bumps 0, free turns 0
+C  own generator: T=8, L=6: closed path with 256 sites, 32 free sites (1/9), bumps 0, free turns 0
+C  own generator: T=10, L=9: closed path with 720 sites, 90 free sites (1/9), bumps 0, free turns 0
+C  cycle of code_A: T=6, L=6: 192 sites, 24 free (1/9), bumps 0, free turns 0
+C  cycle of code_A: T=6, L=9: 432 sites, 54 free (1/9), bumps 0, free turns 0
+C  cycle of code_A: T=9, L=12: 1152 sites, 144 free (1/9), bumps 0, free turns 0
+C  cycle of code_A: T=12, L=12: 1536 sites, 192 free (1/9), bumps 0, free turns 0
+C  second family, own construction: T=6, L=6: 192 sites, 24 free, bumps 0, free turns 0; exchange through a tunnel carried out at 96 places: two cycles in 96, one cycle in 0
+C  second family, own construction: T=6, L=12: 768 sites, 96 free, bumps 0, free turns 0; exchange through a tunnel carried out at 384 places: two cycles in 384, one cycle in 0
+C  second family, own construction: T=8, L=12: 1024 sites, 128 free, bumps 0, free turns 0; exchange through a tunnel carried out at 512 places: two cycles in 512, one cycle in 0
+ALL CHECKS PASSED

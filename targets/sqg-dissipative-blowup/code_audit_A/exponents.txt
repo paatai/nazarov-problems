@@ -1,0 +1,13 @@
+c2,C2,lambda_c,K9,A9 = 0.5 2 0.65 5 20
+  varpi=0.00179 N=618 log10Omega=747 alpha0=3.07e-09 eps=6.14e-09 C1=57 C3=670 strips=1894 in datum=390
+  all inequalities hold from Gamma_1 = 1e7 on (also at 1e8, 1e10): True
+c2,C2,lambda_c,K9,A9 = 0.2 4 0.62 20 30
+  varpi=0.000179 N=6155 log10Omega=7.41e+03 alpha0=7e-11 eps=1.4e-10 C1=281 C3=2.91e+03 strips=18505 in datum=3883
+  all inequalities hold from Gamma_1 = 1e9 on (also at 1e10, 1e12): True
+c2,C2,lambda_c,K9,A9 = 0.05 10 0.65 50 50
+  varpi=1.79e-05 N=61525 log10Omega=7.41e+04 alpha0=7.22e-13 eps=1.44e-12 C1=2.8e+03 C3=2.81e+04 strips=184615 in datum=38818
+  all inequalities hold from Gamma_1 = 1e10 on (also at 1e11, 1e13): True
+
+real	2m22.652s
+user	0m29.026s
+sys	0m1.072s

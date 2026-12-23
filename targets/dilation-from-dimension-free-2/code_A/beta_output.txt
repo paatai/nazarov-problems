@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+min of L/R-1 over 10^4 exponentials (z=1): -2.70e-11
+0.3 0.05 E[1/X]-F^-d = -1.9e-11 mean X - (dF+1-d) = 3.7e-12
+0.5 0.2 E[1/X]-F^-d = 0.0e+00 mean X - (dF+1-d) = 0.0e+00
+0.7 0.5 E[1/X]-F^-d = 1.5e-12 mean X - (dF+1-d) = -5.8e-13
+0.4 0.8 E[1/X]-F^-d = -9.5e-14 mean X - (dF+1-d) = 8.1e-14
+min second difference of x/P (relative): -3.5e-10

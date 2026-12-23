@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+K=[1, 2, 3, 5, 7, 11, 17, 25] l=3 nu=0.814: sup|h(N)| = 0.13519  rho^nu*cost = 0.13667  sqrt2*rho^(nu-r(1-nu)) = 1.14593 ; ||h||=0.6463, int_F|h|^2/rho^2=0.5838
+K=[1, 2, 3, 5, 7, 11, 17, 25] l=5 nu=0.854: sup|h(N)| = 0.03291  rho^nu*cost = 0.03475  sqrt2*rho^(nu-r(1-nu)) = 0.36977 ; ||h||=0.6013, int_F|h|^2/rho^2=0.6384
+K=[1, 2, 3, 5, 8, 13, 21] l=3 nu=0.805: sup|h(N)| = 0.15566  rho^nu*cost = 0.15894  sqrt2*rho^(nu-r(1-nu)) = 0.72847 ; ||h||=0.6396, int_F|h|^2/rho^2=0.5924
+K=[1, 2, 3, 5, 8, 13, 21] l=5 nu=0.832: sup|h(N)| = 0.04586  rho^nu*cost = 0.04765  sqrt2*rho^(nu-r(1-nu)) = 0.27611 ; ||h||=0.6440, int_F|h|^2/rho^2=0.5853
+K=[3, 7, 15, 31] l=3 nu=0.800: sup|h(N)| = 0.10131  rho^nu*cost = 0.10314  sqrt2*rho^(nu-r(1-nu)) = 0.23377 ; ||h||=0.4549, int_F|h|^2/rho^2=0.7950
+K=[3, 7, 15, 31] l=5 nu=0.858: sup|h(N)| = 0.01507  rho^nu*cost = 0.01554  sqrt2*rho^(nu-r(1-nu)) = 0.03935 ; ||h||=0.3809, int_F|h|^2/rho^2=0.8549

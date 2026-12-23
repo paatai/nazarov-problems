@@ -1,0 +1,6 @@
+part 1: 400 spectra, dimension t -> number {1: 122, 2: 145, 3: 98, 4: 31, 5: 4}, largest difference of the moments up to order L/2: 0.0e+00
+part 2: s = 20, L = 8, short relations: index 2 in W cap Z^S (with the odd vectors, of norm >= 10: index 1); moments 1..4: T [ 1.        1.880938  5.007343 16.816798]  T^15 [ 1.        1.880938  5.007343 16.816798]  largest difference 0.0e+00
+
+real	0m1.774s
+user	0m0.623s
+sys	0m0.024s

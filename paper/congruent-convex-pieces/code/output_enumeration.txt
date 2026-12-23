@@ -1,0 +1,74 @@
+Curated by Paata Ivanisvili
+
+===== n=3 k=3
+total marked graphs: 14
+n=3 k=3: marked graphs 14, flat patterns 4, nodes 29, angle-feasible labellings 5, of these side-feasible 4, different systems 2, angle spaces 11
+     3  A [1 0 0 | 1/2][0 1 0 | 2][0 0 1 | 1/2]  S [1 -1 0 | 0]
+      e.g. bcd|aec|abf|afe|bdf|ced| flats: labels: d:123@acfd,dfe,adeb e:123@adeb,dfe,befc f:321@befc,dfe,acfd
+     1  A [1 0 1 | 1][0 1 0 | 2]  S [1 -1 0 | 0]
+      e.g. bcd|aec|abf|afe|bdf|ced| flats: labels: d:123@acfd,dfe,adeb e:123@adeb,dfe,befc f:123@befc,dfe,acfd
+===== n=3 k=4
+total marked graphs: 1
+n=3 k=4: marked graphs 1, flat patterns 1, nodes 17, angle-feasible labellings 10, of these side-feasible 10, different systems 4, angle spaces 11
+     3  A [1 0 0 0 | 1][0 1 0 0 | 1][0 0 1 0 | 2][0 0 0 1 | 2]  S [0 1 0 -1 | 0][0 0 1 -1 | 0]
+      e.g. bcde|aefc|abfd|acfe|adfb|bedc| flats: labels: d:1234@acd,cfd,dfe,ade e:1432@ade,dfe,bef,aeb f:1432@bef,dfe,cfd,bfc
+     3  A [1 0 0 0 | 1][0 1 0 0 | 2][0 0 1 0 | 2][0 0 0 1 | 1]  S [1 0 -1 0 | 0][0 1 -1 0 | 0]
+      e.g. bcde|aefc|abfd|acfe|adfb|bedc| flats: labels: d:1234@acd,cfd,dfe,ade e:2341@ade,dfe,bef,aeb f:3214@bef,dfe,cfd,bfc
+     3  A [1 0 0 0 | 1][0 1 0 0 | 3/2][0 0 1 0 | 2][0 0 0 1 | 3/2]  S [1 0 0 -1 | 0][0 1 -1 0 | 0]
+      e.g. bcde|aefc|abfd|acfe|adfb|bedc| flats: labels: d:1234@acd,cfd,dfe,ade e:2341@ade,dfe,bef,aeb f:4321@bef,dfe,cfd,bfc
+     1  A [1 0 0 0 | 1][0 1 0 1 | 3][0 0 1 0 | 2]  S [0 1 -1 0 | 0]
+      e.g. bcde|aefc|abfd|acfe|adfb|bedc| flats: labels: d:1234@acd,cfd,dfe,ade e:2341@ade,dfe,bef,aeb f:2341@bef,dfe,cfd,bfc
+===== n=4 k=3
+total marked graphs: 124
+n=4 k=3: marked graphs 124, flat patterns 26, nodes 529, angle-feasible labellings 220, of these side-feasible 217, different systems 5, angle spaces 19
+     1  A [1 0 0 | 1][0 1 0 | 1][0 0 1 | 1]  S [1 -1/2 -1/2 | 0]
+      e.g. bcde|aefc|abfd|acg|agb|bgc|dfe| flats: labels: d:123@acd,cfgd,adge e:213@adge,begf,aeb f:312@begf,cfgd,bfc g:312@cfgd,begf,adge
+     1  A [1 0 0 | 1][0 1 0 | 1][0 0 1 | 1]  S [1 -2 1 | 0]
+      e.g. bcde|aefc|abfd|acg|agb|bgc|dfe| flats: labels: d:123@acd,cfgd,adge e:132@adge,begf,aeb f:213@begf,cfgd,bfc g:213@cfgd,begf,adge
+   213  A [1 0 0 | 1][0 1 0 | 1][0 0 1 | 1]  S [1 0 -1 | 0][0 1 -1 | 0]
+      e.g. bcde|aefc|abfd|acg|agb|bgc|dfe| flats: labels: d:123@acd,cfgd,adge e:123@adge,begf,aeb f:123@begf,cfgd,bfc g:123@cfgd,begf,adge
+     1  A [1 0 0 | 1][0 1 0 | 1][0 0 1 | 1]  S [1 1 -2 | 0]
+      e.g. bcde|aefc|abfd|acg|agb|bgc|dfe| flats: labels: d:123@acd,cfgd,adge e:123@adge,begf,aeb f:132@begf,cfgd,bfc g:312@cfgd,begf,adge
+     1  A [1 0 0 | 3/2][0 1 0 | 1/2][0 0 1 | 1]  S [1 0 -1 | 0][0 1 -1 | 0]
+      e.g. bcde|aefc|abfg|age|adb|bgc|cfd| flats: labels: e:123@ade,bedgf,aeb d:231@acgd,bedgf,ade f:213@bedgf,cfg,bfc g:132@cfg,bedgf,acgd
+===== n=4 k=4
+total marked graphs: 3
+n=4 k=4: marked graphs 3, flat patterns 4, nodes 113, angle-feasible labellings 32, of these side-feasible 0, different systems 0, angle spaces 24
+===== n=5 k=3
+total marked graphs: 1448
+n=5 k=3: marked graphs 1448, flat patterns 215, nodes 4357, angle-feasible labellings 44, of these side-feasible 2, different systems 2, angle spaces 26
+     1  A [1 0 0 | 1][0 1 0 | 1/2][0 0 1 | 3/2]  S [1 0 -2 | 0][0 1 -2 | 0]
+      e.g. bcde|aefc|abfd|acgh|ahb|bgc|dfh|dge| flats: d(dgh) labels: d:123@acd,cfgd,adhe e:231@adhe,behgf,aeb f:231@behgf,cfgd,bfc g:123@cfgd,behgf,dgh h:321@dgh,behgf,adhe
+     1  A [1 0 0 | 1][0 1 0 | 3/2][0 0 1 | 1/2]  S [1 0 -1/2 | 0][0 1 -1 | 0]
+      e.g. bcde|aefc|abfd|acgh|ahb|bgc|dfh|dge| flats: d(dgh) labels: d:123@acd,cfgd,adhe e:231@adhe,behgf,aeb f:231@behgf,cfgd,bfc g:132@cfgd,behgf,dgh h:231@dgh,behgf,adhe
+===== n=5 k=4
+total marked graphs: 26
+n=5 k=4: marked graphs 26, flat patterns 55, nodes 2216, angle-feasible labellings 332, of these side-feasible 0, different systems 0, angle spaces 90
+===== n=5 k=5
+total marked graphs: 0
+n=5 k=5: marked graphs 0, flat patterns 0, nodes 0, angle-feasible labellings 0, of these side-feasible 0, different systems 0, angle spaces 1
+===== n=7 k=3
+total marked graphs: 286748
+n=7 k=3: marked graphs 286748, flat patterns 27753, nodes 1337232, angle-feasible labellings 95965, of these side-feasible 206, different systems 7, angle spaces 82
+    14  A [1 0 0 | 1][0 1 0 | 1/2][0 0 1 | 3/2]  S [1 0 -1 | 0][0 1 -1 | 0]
+      e.g. bcdef|afghc|abhid|ace|adi|agb|bfj|bjc|cje|gih| flats: labels: d:123@acd,cied,ade e:312@ade,cied,aeijgf f:231@aeijgf,bfg,afb g:312@bfg,aeijgf,bgjh h:321@bgjh,chji,bhc i:123@chji,aeijgf,cied j:231@aeijgf,chji,bgjh
+     1  A [1 0 0 | 1][0 1 0 | 1][0 0 1 | 1]  S [1 -1 -1 | 0]
+      e.g. bcdef|afgc|abghd|aci|aij|ajb|bjc|cji|dhe|ehgf| flats: j(eihj) labels: d:123@acd,chid,adie f:312@aejf,bfjg,afb g:231@bfjg,cgjh,bgc j:231@cgjh,bfjg,aejf e:132@adie,eihj,aejf h:312@cgjh,eihj,chid i:213@chid,eihj,adie
+     2  A [1 0 0 | 1][0 1 0 | 1][0 0 1 | 1]  S [1 -1 1 | 0]
+      e.g. bcdef|afgc|abghd|aci|aij|ajb|bjc|cji|dhe|ehgf| flats: j(eihj) labels: d:123@acd,chid,adie f:132@aejf,bfjg,afb g:213@bfjg,cgjh,bgc j:213@cgjh,bfjg,aejf e:213@adie,eihj,aejf h:213@cgjh,eihj,chid i:312@chid,eihj,adie
+    62  A [1 0 0 | 1][0 1 0 | 1][0 0 1 | 1]  S [1 0 -1 | 0][0 1 -2 | 0]
+      e.g. bcdef|afgc|abghd|aci|aij|ajb|bjc|cji|dhe|ehgf| flats: j(eihj) labels: d:123@acd,chid,adie f:123@aejf,bfjg,afb g:213@bfjg,cgjh,bgc j:213@cgjh,bfjg,aejf e:213@adie,eihj,aejf h:213@cgjh,eihj,chid i:213@chid,eihj,adie
+    63  A [1 0 0 | 1][0 1 0 | 1][0 0 1 | 1]  S [1 0 -1/2 | 0][0 1 -1/2 | 0]
+      e.g. bcdef|afgc|abghd|aci|aij|ajb|bjc|cji|dhe|ehgf| flats: j(eihj) labels: d:123@acd,chid,adie f:231@aejf,bfjg,afb g:123@bfjg,cgjh,bgc j:123@cgjh,bfjg,aejf e:132@adie,eihj,aejf h:123@cgjh,eihj,chid i:231@chid,eihj,adie
+    63  A [1 0 0 | 1][0 1 0 | 1][0 0 1 | 1]  S [1 0 -2 | 0][0 1 -1 | 0]
+      e.g. bcdef|afgc|abghd|aci|aij|ajb|bjc|cji|dhe|ehgf| flats: j(eihj) labels: d:123@acd,chid,adie f:312@aejf,bfjg,afb g:132@bfjg,cgjh,bgc j:132@cgjh,bfjg,aejf e:132@adie,eihj,aejf h:312@cgjh,eihj,chid i:123@chid,eihj,adie
+     1  A [1 0 0 | 1][0 1 0 | 1][0 0 1 | 1]  S [1 1 -1 | 0]
+      e.g. bcdef|afgc|abghd|aci|aij|ajb|bjc|cji|dhe|ehgf| flats: j(eihj) labels: d:123@acd,chid,adie f:231@aejf,bfjg,afb g:123@bfjg,cgjh,bgc j:123@cgjh,bfjg,aejf e:312@adie,eihj,aejf h:321@cgjh,eihj,chid i:213@chid,eihj,adie
+===== n=7 k=4
+total marked graphs: 1893
+n=7 k=4: marked graphs 1893, flat patterns 18484, nodes 1560219, angle-feasible labellings 84735, of these side-feasible 1, different systems 1, angle spaces 309
+     1  A [1 0 0 0 | 1][0 1 0 0 | 1][0 0 1 0 | 2][0 0 0 1 | 2]  S [1 0 0 -1 | 0][0 1 0 -2 | 0][0 0 1 -1 | 0]
+      e.g. bcdef|afgc|abghd|achie|adijf|aejgb|bfjc|cjid|dhje|eihgf| flats: d(dhi) e(die) f(fjg) j(hji) labels: d:1234@acd,chd,die,ade e:2341@ade,eij,ejf,aef f:4321@aef,ejf,bfg,afb g:3412@bfg,fjg,cgjh,bgc j:3214@eij,cgjh,fjg,ejf h:1234@cgjh,hji,dhi,chd i:2341@dhi,hji,eij,die
+===== n=7 k=5
+total marked graphs: 0
+n=7 k=5: marked graphs 0, flat patterns 0, nodes 0, angle-feasible labellings 0, of these side-feasible 0, different systems 0, angle spaces 1

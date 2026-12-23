@@ -1,0 +1,2 @@
+(1) top eigenvalue -0.381966, -(3-sqrt5)/2 = -0.381966
+(2) phi(0)=1.0000 max_[-a,a]=1.0000 phi(+-a)=-1.0499: on the boundary of [-a,a]^2 phi(x1)+phi(x2) <= -0.0499 < 0 < phi(0)+phi(0)=2.0000

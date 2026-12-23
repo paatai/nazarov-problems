@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+Output of gauss_threshold.py
+1. p=1.05000 q=21.0000: ratios of the non-constant limits: [5.696918, 5.696577, 5.693815]; largest -> R_p = 0.916681; starts with decreasing ratio: 0
+1. p=1.10000 q=11.0000: ratios of the non-constant limits: [1.178333, 1.17831]; largest -> R_p = 0.983724; starts with decreasing ratio: 0
+1. p=1.11000 q=10.0909: ratios of the non-constant limits: [1.052618, 1.052608]; largest -> R_p = 0.994375; starts with decreasing ratio: 0
+1. p=1.11560 q=9.6505: ratios of the non-constant limits: [0.999802, 0.999793]; largest -> R_p = 1.000023; starts with decreasing ratio: 0
+1. p=1.12000 q=9.3333: ratios of the non-constant limits: [0.964795, 0.964787]; largest -> R_p = 1.004310; starts with decreasing ratio: 0
+1. p=1.14286 q=8.0000: ratios of the non-constant limits: [0.843381, 0.843379]; largest -> R_p = 1.024632; starts with decreasing ratio: 0
+1. p=1.20000 q=6.0000: ratios of the non-constant limits: [0.734234]; largest -> R_p = 1.063734; starts with decreasing ratio: 0
+1. p=1.33333 q=4.0000: ratios of the non-constant limits: [0.727828]; largest -> R_p = 1.111707; starts with decreasing ratio: 0
+2. the odd critical function has R_p = 1 at p_* = 1.11558...1.11558;  R_p at 8/7 = 1.024632

@@ -21,6 +21,11 @@
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\E}{\mathbb{E}}
 \renewcommand{\P}{\mathbb{P}}
+\newcommand{\Kf}{\mathsf K}
+\newcommand{\Sym}{\operatorname{Sym}}
+% Range of the pairs (s,d). If it is proved for more pairs, change these two lines.
+\newcommand{\provedrange}{for every $s\in(0,d)$ if $d\le57$ (for integers $s$ also if $d\le59$), and in every dimension for $s\le14$ and for $s\ge d-14$ (and for some further pairs)}
+\newcommand{\openrange}{$d\ge58$, $s>14$ and $d-s>14$ (some of these pairs are also settled)}
 
 \title{N058. Direct proof of the implications between square-function and SIO boundedness}
 \author{Curated by Paata Ivanisvili}
@@ -31,9 +36,9 @@
 \sloppy
 
 \noindent\textbf{Area:} Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability.\\
-\textbf{Source:} B.~Jaye, F.~Nazarov, X.~Tolsa, \emph{The measures with an associated square function operator bounded in $L^2$}, Adv.\ Math.\ \textbf{339} (2018), 60--112, DOI~10.1016/j.aim.2018.09.025; arXiv:1612.04754; \S1.3 ``Singular integrals and square functions'', discussion after Theorem~1.3, p.~6 \cite{JNT18}.\\
-\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Source:} B.~Jaye, F.~Nazarov, X.~Tolsa, \emph{The measures with an associated square function operator bounded in $L^2$}, Adv.\ Math.\ \textbf{339} (2018), 60--112, DOI~10.1016/j.aim.2018.09.025; arXiv:1612.04754; \S1.4 of the arXiv version, ``Singular integrals and square functions'', discussion after Theorem~1.3, p.~6 \cite{JNT18}.\\
+\textbf{Literature status:} UNCLEAR (a question of method; no direct proof was found in the literature, see Section~\ref{sec:prev}). In \emph{Our progress} below it is answered \provedrange.\\
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: there are direct proofs of (iii)$\Rightarrow$(i), hence of (iii)$\Rightarrow$(ii), and of (ii)$\Rightarrow$(i), \provedrange. In (ii)$\Rightarrow$(i) the $s$-Riesz transform alone suffices. The question is open only for \openrange. For every non-integer $s$, in every dimension, there is also a short proof of (iii)$\Rightarrow$(iv) without compactness (Theorem~4); it goes through the Wolff energy, so it does not count as an answer.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -42,29 +47,189 @@ That (iii) implies (iv), is merely a restatement of Theorems 1.1 and 1.2, while 
 
 Proving that (iii) implies (ii) or (ii) implies (i) without going through (iv) appears to be non-trivial. (At least we do not know how to do that.)
 \end{quote}
-\noindent\hfill --- \cite[\S1.3, p.~6]{JNT18}
+\noindent\hfill --- \cite[\S1.4, pp.~5--6 of the arXiv version]{JNT18}
 
 \subsection*{Precise restatement}
 Fix $0<s<d$ and a non-atomic locally finite Borel measure $\mu$ on $\R^d$. Fix $\varphi\in C^\infty([0,\infty))$ non-negative, non-increasing, $\operatorname{supp}\varphi\subset[0,2)$, $\varphi\equiv1$ on $[0,1)$, and let
 \[\mathcal S_\mu f(x)=\Bigl(\int_0^\infty\Bigl|\int\frac{x-y}{t^{s+1}}\varphi\Bigl(\frac{|x-y|}{t}\Bigr)f(y)\,d\mu(y)\Bigr|^2\frac{dt}{t}\Bigr)^{1/2}.\]
+A singular integral operator (SIO) with the kernel $K$ is bounded in $L^2(\mu)$ if the truncated operators $f\mapsto\int_{|x-y|>\delta}K(x-y)f(y)\,d\mu(y)$ are bounded in $L^2(\mu)$ uniformly in $\delta>0$.
 Theorem~1.3 of \cite{JNT18} states that the following are equivalent:
-(i) all SIOs with smooth odd $s$-dimensional kernels are bounded in $L^2(\mu)$;
-(ii) all SIOs of Mattila--Preiss type, with kernels $K(x)=\frac{x}{|x|^{s+1}}\psi(|x|)$, $\psi\in C^\infty([0,\infty))$, $|\psi^{(k)}(t)|\le C_kt^{-k}$ for all $k\ge0$, are bounded in $L^2(\mu)$;
-(iii) $\mathcal S_\mu$ is bounded in $L^2(\mu)$;
-(iv) for $s\notin\Z$, the Wolff energy condition $\mathcal W(\mu,Q)=\int_Q\int_0^\infty\bigl(\frac{\mu(Q\cap B(x,r))}{r^s}\bigr)^2\frac{dr}{r}\,d\mu(x)\le C\mu(Q)$ for all cubes $Q$; for $s\in\Z$, the growth bound $\mu(B(x,r))\le Cr^s$ and the Jones energy condition $\mathcal J(\mu,Q)=\int_Q\int_0^\infty\beta_{\mu|_Q}(B(x,r))^2\bigl(\frac{\mu(Q\cap B(x,r))}{r^s}\bigr)^2\frac{dr}{r}\,d\mu(x)\le C\mu(Q)$, with the $\beta$-numbers of Azzam--Tolsa \cite{AT15}.
+\begin{itemize}
+\item[(i)] all SIOs with smooth odd $s$-dimensional kernels are bounded in $L^2(\mu)$; the kernels are all odd $K\in C^\infty(\R^d\setminus\{0\})$ with $|\partial^\alpha K(x)|\le C_\alpha|x|^{-s-|\alpha|}$ for every multi-index $\alpha$;
+\item[(ii)] all SIOs of Mattila--Preiss type are bounded in $L^2(\mu)$; the kernels are $K(x)=\frac{x}{|x|^{s+1}}\psi(|x|)$ with $\psi\in C^\infty((0,\infty))$, $|\psi^{(k)}(t)|\le C_kt^{-k}$ for all $k\ge0$ (the source writes $C^\infty([0,\infty))$; the argument for (ii)$\Rightarrow$(iii) uses functions $\psi$ that vary on arbitrarily small scales, so the open half-line is meant);
+\item[(iii)] $\mathcal S_\mu$ is bounded in $L^2(\mu)$;
+\item[(iv)] for $s\notin\Z$, the Wolff energy condition $\mathcal W(\mu,Q)=\int_Q\int_0^\infty\bigl(\frac{\mu(Q\cap B(x,r))}{r^s}\bigr)^2\frac{dr}{r}\,d\mu(x)\le C\mu(Q)$ for all cubes $Q$; for $s\in\Z$, the growth bound $\mu(B(x,r))\le Cr^s$ and the Jones energy condition $\mathcal J(\mu,Q)=\int_Q\int_0^\infty\beta_{\mu|_Q}(B(x,r))^2\bigl(\frac{\mu(Q\cap B(x,r))}{r^s}\bigr)^2\frac{dr}{r}\,d\mu(x)\le C\mu(Q)$, with the $\beta$-numbers of Azzam--Tolsa \cite{AT15}.
+\end{itemize}
 \begin{problem*}
 Give a proof of (iii)$\Rightarrow$(ii), or of (ii)$\Rightarrow$(i), that does not pass through the geometric energy conditions (iv).
 \end{problem*}
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
-\item \emph{The known route} \cite[Theorem~1.3]{JNT18}: (iii)$\Rightarrow$(iv) is \cite[Theorems~1.1 and~1.2]{JNT18}; (iv)$\Rightarrow$(i) is due to Mateu--Prat--Verdera for $s\notin\Z$ (\cite{MPV05}; proof in the required generality in \cite[Appendix~A]{JN19}) and to Girela-Sarri\'on for $s\in\Z$ \cite{GS19}, who combined the techniques of Azzam--Tolsa \cite{AT15} (Cauchy transform: boundedness iff growth and Jones energy) and Tolsa \cite{Tol04}; (i)$\Rightarrow$(ii) is trivial; (ii)$\Rightarrow$(iii) is a direct random-sign argument going back to David--Semmes \cite[\S3]{DS91} and Mattila--Preiss \cite{MP95}. So the only missing direct arguments are the converse directions.
-\item \emph{Why UNCLEAR:} the question asks for a new proof of known implications, so it cannot be solved or refuted by a theorem in the usual sense, and no later source discusses it. None of the 9 works citing \cite{JNT18} (OpenAlex) gives a direct proof, and Mattila's survey \cite{Mat23} presents the implications only through \cite{JNT18} (openness check, 2026-12-06).
+\item \emph{The known route} \cite[Theorem~1.3]{JNT18}: (iii)$\Rightarrow$(iv) is \cite[Theorems~1.1 and~1.2]{JNT18}, proved by a compactness argument; (iv)$\Rightarrow$(i) is due to Mateu--Prat--Verdera for $s\notin\Z$ (\cite{MPV05}; proof in the required generality in \cite[Appendix~A]{JN19}) and to Girela-Sarri\'on for $s\in\Z$ \cite{GS19}, who combined the techniques of Azzam--Tolsa \cite{AT15} (Cauchy transform: boundedness iff growth and Jones energy) and Tolsa \cite{Tol04}; (i)$\Rightarrow$(ii) is trivial; (ii)$\Rightarrow$(iii) is a direct random-sign argument going back to David--Semmes \cite[\S3]{DS91} and Mattila--Preiss \cite{MP95}. So the only missing direct arguments are the converse directions.
+\item \emph{The Riesz transform alone.} In several cases the single kernel $\psi\equiv1$ in (ii) was known to imply (i). For $0<s<1$ the boundedness of the $s$-Riesz transform implies the Wolff energy condition (Mateu--Prat--Verdera \cite{MPV05}, with the symmetrization of the kernel computed by Prat \cite{Pra04}), and therefore (i). For $s=1$, $d=2$, Tolsa \cite{Tol04} proved that the boundedness of the Cauchy transform implies (i); the proof does not use the energies, but a corona decomposition: the measure is approximated by arc length measures on Ahlfors--David regular curves. For homogeneous kernels he mentions a simple argument of J.~Verdera. For $d-1<s<d$ the boundedness of the $s$-Riesz transform implies the Wolff energy condition (Jaye--Nazarov--Reguera--Tolsa \cite{JNRT20}), and therefore (i). For $s=d-1$ Dabrowski and Tolsa \cite[Corollary~1.4]{DT26} proved that it implies (i), with norms bounded by a multiple of the norm of the Riesz transform; the proof goes through growth and the $\beta$-numbers. For Ahlfors--David regular measures and integers $s$ the implication follows from uniform rectifiability (see problem N046).
+\item \emph{Other square functions.} For non-integer $s$ the Wolff energy is comparable to a square function of differences of densities (Chousionis--Prat--Tolsa \cite{CPT16}). For $s=1$, $d=2$ and measures with linear growth, the Cauchy transform is bounded if and only if the square function of the differences $\frac{\mu(B(x,r))}{r}-\frac{\mu(B(x,2r))}{2r}$ satisfies the corresponding condition on all squares; the proof uses a corona decomposition (Tolsa \cite{Tol17}). Mayboroda and Volberg \cite{MaVo09a,MaVo09b} considered the square function of the Riesz transforms truncated to $t<|x-y|<2t$: for measures with positive and finite upper density it is finite almost everywhere only if $s$ is an integer and the measure is rectifiable. These proofs, too, go through geometry.
+\item \emph{A neighbouring result.} For the usual square function of the Cauchy single layer, that is, the estimate $\int_{\C\setminus E}\bigl|\int(z-\xi)^{-2}f(\xi)\,d\mu(\xi)\bigr|^2\operatorname{dist}(z,E)\,dm_2(z)\le C\|f\|_{L^2(\mu)}^2$, $E=\operatorname{supp}\mu$, for finite measures in the plane without AD-regularity, Jaye and Wang \cite{JW26} (preprint, June 2026) prove: with positive and finite upper density and a weak flatness condition on $E$ it implies that $\mu$ is rectifiable (Theorem~A); without the flatness condition this fails (Theorem~D). The proof constructs a Lipschitz graph, so it passes through geometry and is not a direct implication of the kind asked for.
+\item \emph{Why UNCLEAR:} the question asks for a new proof of known implications, so it cannot be solved or refuted by a theorem in the usual sense, and no later source discusses it. None of the 9 works citing \cite{JNT18} (OpenAlex) gives a direct proof, and Mattila's survey \cite{Mat23} presents the implications only through \cite{JNT18} (openness check, 2026-12-06). A second search on 22~December 2026, also through the works that cite \cite{Tol04,GS19,CPT16,Tol17,MaVo09a,MaVo09b}, found no direct proof either; the same is true of a third search on that day, for $s>1$.
 \item \emph{Most recent confirmation of openness:} not available (methodological question; the latest statement is the source).
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction) --- partial: the question is answered \provedrange.
+Theorems~1 and~2 below treat $0<s\le1$, Theorem~3 treats $s>1$; the two proofs are different. Theorem~4 is a new proof of (iii)$\Rightarrow$(iv) for non-integer $s$; it does not enlarge this range.
+
+\medskip\noindent\emph{Notation.} For a finite measure $\nu$ on $\R^d$, an odd kernel $K$ and $\delta>0$ let
+\begin{gather*}
+R_t\nu(x)=\int\frac{x-y}{t^{s+1}}\varphi\Bigl(\frac{|x-y|}t\Bigr)d\nu(y),\qquad
+S_\nu(x)^2=\int_0^\infty|R_t\nu(x)|^2\frac{dt}t,\\
+T_{K,\delta}\nu(x)=\int_{|x-y|>\delta}K(x-y)\,d\nu(y).
+\end{gather*}
+Let $\Kf(u)=u|u|^{-s-1}$ be the $s$-Riesz kernel. We say that $\nu$ has growth $\Lambda$ if $\nu(B(x,r))\le\Lambda r^s$ for all $x$ and $r$.
+
+\subsection*{The range $0<s\le1$}
+\begin{quote}
+\textbf{Theorem 1.} Let $d\ge2$ and $0<s\le1$, let $\mu$ be a non-atomic locally finite measure on $\R^d$, and let $\mathcal S_\mu$ be bounded in $L^2(\mu)$ with norm $N$. Then
+\begin{itemize}
+\item[(a)] $\mu(B(x,r))\le CNr^s$ for all $x\in\R^d$, $r>0$;
+\item[(b)] $\displaystyle\int_Q|T_{K,\delta}(\mathbf 1_Q\mu)|^2\,d\mu\le CN^2\mu(Q)$ for every cube $Q$, every $\delta>0$ and every odd $K\in C^M(\R^d\setminus\{0\})$ with $|\partial^\alpha K(x)|\le|x|^{-s-|\alpha|}$ for $|\alpha|\le M$.
+\end{itemize}
+Here $M=1$ if $s<1$, $M=M(d)$ if $s=1$, and $C$ depends only on $d$, $s$ and $\varphi$. By the $T1$ theorem for non-doubling measures it follows that the operators $f\mapsto T_{K,\delta}(f\mu)$ are bounded in $L^2(\mu)$ with norm at most $C'N$, uniformly in $\delta$. This is (iii)$\Rightarrow$(i).
+
+\textbf{Theorem 2.} Let $s=1$, and let $\mu$ be a non-atomic locally finite measure on $\R^d$ for which the $1$-Riesz transform, that is, the SIO with the kernel $x/|x|^2$, is bounded in $L^2(\mu)$. Then all SIOs with kernels as in Theorem~1 are bounded in $L^2(\mu)$. In particular (ii)$\Rightarrow$(i).
+
+\textbf{The inequalities behind them.} For finite $\nu$ with growth $\Lambda$, all $\delta>0$ and all $K$ as in Theorem~1,
+\begin{align}
+\int|T_{K,\delta}\nu|^2d\nu&\le C\Bigl(\int S_\nu^2\,d\nu+\Lambda^2\nu(\R^d)\Bigr)&&(0<s\le1),\tag{A}\label{main1}\\
+\int|T_{K,\delta}\nu|^2d\nu&\le C\Bigl(\int|T_{\Kf,\delta}\nu|^2\,d\nu+\Lambda^2\nu(\R^d)\Bigr)&&(s=1).\tag{B}\label{main2}
+\end{align}
+\end{quote}
+
+\noindent\emph{In which sense this answers the question.} Since (i)$\Rightarrow$(ii) is trivial and (ii)$\Rightarrow$(iii) is the random-sign argument, for $0<s\le1$ all implications between (i), (ii) and (iii) now have direct proofs.
+The main tools are Plancherel's theorem in the variable $\log|x-y|$ and symmetrization over the three points of a triple; there are no $\beta$-numbers, no approximation of the measure by lines or curves, no corona decomposition and no compactness argument. Two remarks are necessary.
+\begin{itemize}
+\item For $s<1$ the symmetrized kernels are compared with each other, triangle by triangle, but the number that stands between them, $L^{-2s}$ with the longest side $L$ of the triangle, is the density of the Wolff energy: if $p=|x-y|$ and $q=|x-z|$, then $\max(p,q)\le L\le2\max(p,q)$ and
+$\iiint\max(p,q)^{-2s}d\nu^3=2s\int\int_0^\infty\bigl(\frac{\nu(B(x,r))}{r^s}\bigr)^2\frac{dr}r\,d\nu(x)$. So for $s<1$ the proof below is at the same time a short proof of (iii)$\Rightarrow$(iv)$\Rightarrow$(i).
+\item For $s=1$ the only intermediate quantity is $\int|T_{\Kf,\delta}\nu|^2d\nu$ in its symmetrized form, the triple integral of the square of the Menger curvature. For $d=2$ it is comparable to the Jones energy, up to multiples of the total mass, by a theorem of Azzam and Tolsa \cite[Theorem~1.4]{AT15}, but this is not used.
+\end{itemize}
+
+\smallskip\noindent\emph{Proof of (a), and of Theorem~1 from \eqref{main1}.} For a cube $Q$ of side $\ell$ let $A(Q)=\mu(Q)\ell^{-s}$. Let $0<\gamma\le\frac12$ and $A(Q)\ge C_1\gamma^{-1/2}N$. Divide $Q$ into $m^d$ equal cubes, where $m\ge6$ and $(m/3)^s\ge4$; let $Q_1$ be one of them with the largest measure and $Q'$ the cube of side $3\ell/m$ concentric with $Q_1$. Suppose that $\mu(Q\setminus Q')>\gamma\mu(Q)$. Then one of the small cubes, $Q_2\not\subset Q'$, has measure at least $\gamma m^{-d}\mu(Q)$, and one coordinate of $x-y$ has a constant sign and modulus at least $\ell/m$ for $x\in Q_2$, $y\in Q_1$. Hence $\mathcal S_\mu\mathbf 1_{Q_1}\ge c\,\ell^{-s}\mu(Q_1)$ on $Q_2$, so $N^2\mu(Q_1)\ge c^2\ell^{-2s}\mu(Q_1)^2\mu(Q_2)$, which is impossible if $C_1$ is large. So $\mu(Q\cap Q')\ge(1-\gamma)\mu(Q)$ and $A(Q')\ge2A(Q)$. If $A(Q)>2C_1N$, we can iterate this with $\gamma=4^{-k-1}$, $k=0,1,2,\dots$, and obtain cubes that shrink to a point of mass at least $\frac12\mu(Q)>0$. But $\mu$ has no atoms. This proves (a). For (b) apply \eqref{main1} to $\nu=\mathbf 1_Q\mu$, $\Lambda=CN$; here $\int S_\nu^2d\nu=\int_Q|\mathcal S_\mu\mathbf 1_Q|^2d\mu\le N^2\mu(Q)$. The $T1$ theorem in the form needed (growth, testing on cubes, no doubling condition) is \cite[Theorem~4]{Tol05}; see also \cite{NTV97,NTV03} and, for every real $s$, \cite[Theorem~1.3]{Tol01}. Theorem~2 follows from \eqref{main2} in the same way.
+
+\smallskip\noindent\emph{Proof of \eqref{main1} for $0<s<1$.} For three points $x,y,z$ let $p=|x-y|$, $q=|x-z|$, $r=|y-z|$, $L=\max(p,q,r)$. For a function $F(x;y,z)$ that is symmetric in $y,z$ let $\Sym F(x,y,z)=F(x;y,z)+F(y;z,x)+F(z;x,y)$. The constants $C$, $c>0$ depend only on $d,s,\varphi$.
+
+(1) \emph{Symmetrization.} If $|F|\le(pq)^{-s}$, then $\iiint_{p,q>\delta}F\,d\nu^3=\frac13\iiint_{p,q,r>\delta}\Sym F\,d\nu^3+O(\Lambda^2\nu(\R^d))$. Indeed, $p\le2q$ if $p,q>\delta\ge r$, and $\iiint_{p>\delta\ge r}p^{-2s}d\nu^3\le C\Lambda^2\nu(\R^d)$ by the growth of $\nu$.
+
+(2) \emph{An upper bound for every kernel.} If $K$ is odd, $|K(u)|\le|u|^{-s}$ and $|\nabla K(u)|\le|u|^{-s-1}$, then $|\Sym[K(x-y)K(x-z)]|\le CL^{-2s}$. Let $\alpha$ be the shortest side, $u,v$ its end points and $w$ the third point. The sum is $K(u-v)[K(u-w)-K(v-w)]+K(w-u)K(w-v)$. If $\alpha\le L/4$, it is at most $C\alpha^{-s}\alpha L^{-s-1}+CL^{-2s}\le CL^{-2s}$, since $s\le1$. If $\alpha>L/4$, all three terms are at most $CL^{-2s}$.
+
+(3) \emph{A form that the square function controls.} Fix an even function $g\ge0$ in $C_c^\infty((-1,1))$ with $\int g=1$, and let $h(a)=\int g(\tau)\cos(\tau a)\,d\tau$. So $h(0)=1$, $|h|\le1$, $|h'|\le1$. For small $\varepsilon>0$ let
+\[
+F_\varepsilon(x;y,z)=\Kf(y-x)\cdot\Kf(z-x)\,h\bigl(\varepsilon\log\tfrac pq\bigr);\qquad\text{then}\quad
+0\le\iint_{p,q>\delta}F_\varepsilon\,d\nu(y)d\nu(z)\le C_\varepsilon\bigl(S_\nu(x)^2+\Lambda^2\bigr).
+\]
+To see this, let $\sigma$ be the image of the vector measure $\mathbf 1_{p>\delta}\Kf(y-x)d\nu(y)$ under $y\mapsto\log p$, and $\hat\sigma(\tau)=\int e^{i\tau a}d\sigma(a)$. The double integral is $\int\varepsilon^{-1}g(\tau/\varepsilon)|\hat\sigma(\tau)|^2d\tau\ge0$. For $t=e^w$ let $J(w)=\int_{p>\delta}\frac{y-x}{t^{s+1}}\varphi(\frac pt)\,d\nu(y)$. The Fourier transform of $J$ is $\hat\sigma(\tau)m(\tau)$ with $m(\tau)=\int_0^\infty v^{s-i\tau}\varphi(v)\,dv$. The function $m$ is continuous and $m(0)>0$, so $|m|\ge\frac12m(0)$ on $[-\varepsilon,\varepsilon]$ for small $\varepsilon$. By Plancherel's theorem the double integral is at most $C_\varepsilon\int|J|^2dw$. Finally $J=0$ for $t<\delta/2$, $|J|\le C\Lambda$ for $\delta/2\le t\le\delta$, and $J=-R_t\nu(x)+O(\Lambda(\delta/t)^{s+1})$ for $t>\delta$; so $\int|J|^2dw\le2S_\nu(x)^2+C\Lambda^2$.
+
+(4) \emph{A lower bound.} If $\varepsilon$ is small, then $\Sym F_\varepsilon\ge cL^{-2s}$ for all triangles. For $h\equiv1$ this is Prat's inequality \cite[Lemma~4.2]{Pra04}. Let $\alpha,u,v,w$ be as in (2), $\alpha\le L/4$, and $G(X)=\Kf(X)h(\varepsilon\log\frac\alpha{|X|})$. The terms with the vertices $u$ and $v$ add up to $\Kf(v-u)\cdot[G(w-u)-G(w-v)]$, which is at most $C\alpha^{-s}\alpha L^{-s-1}=C(\alpha/L)^{1-s}L^{-2s}$ in modulus. The term with the vertex $w$ is at least $\frac12L^{-2s}$ if $\varepsilon$ is small, because the angle at $w$ is small and the two sides at $w$ are between $\frac34L$ and $L$. As $s<1$, there is $\rho>0$ such that $\Sym F_\varepsilon\ge\frac14L^{-2s}$ if $\alpha\le\rho L$. If $\alpha>\rho L$, then $\Sym F_\varepsilon$ differs from its value for $h\equiv1$ by at most $C_\rho\,\varepsilon L^{-2s}$; so choose first $\rho$ and then $\varepsilon$.
+
+(5) \emph{Conclusion.} We use (1), (2), then (4), then (1) for $F_\varepsilon$, and (3):
+\begin{align*}
+\int|T_{K,\delta}\nu|^2d\nu&=\iiint_{p,q>\delta}K(x-y)K(x-z)\,d\nu^3\le C\iiint_{p,q,r>\delta}L^{-2s}d\nu^3+C\Lambda^2\nu(\R^d)\\
+&\le C\iiint_{p,q,r>\delta}\Sym F_\varepsilon\,d\nu^3+C\Lambda^2\nu(\R^d)\le C\Bigl(\int S_\nu^2\,d\nu+\Lambda^2\nu(\R^d)\Bigr).\qquad\square
+\end{align*}
+
+\smallskip\noindent\emph{Main steps of the proof for $s=1$.} Let $\kappa(x,y,z)$ be the Menger curvature, the inverse of the radius of the circle through $x,y,z$ ($0$ for collinear triples), and
+$\mathcal C_\delta=\iiint_{p,q,r>\delta}\kappa^2\,d\nu^3$. The symmetrization of $\Kf(y-x)\cdot\Kf(z-x)$ is $\frac12\kappa^2$ (Melnikov and Verdera \cite{MeVe95}), so $\int|T_{\Kf,\delta}\nu|^2d\nu=\frac16\mathcal C_\delta+O(\Lambda^2\nu(\R^d))$. Let $E=\mathcal C_\delta+\Lambda^2\nu(\R^d)$, $t_j=2^{-j}$, and let $\theta$ be the angle at $x$. On lines $\Sym[K(x-y)K(x-z)]$ does not vanish for general odd $K$, so it is not bounded by $C\kappa^2$, and triangles cannot be compared one by one as above; the contributions of different scales have to cancel.
+
+\emph{Step 1 (a positive form).} The logarithms cancel in the sum over the three points for
+\[
+B(x;y,z)=\frac1{p^2}\log\frac qr+\frac1{q^2}\log\frac pr+\Kf(y-x)\cdot\Kf(y-z)+\Kf(z-x)\cdot\Kf(z-y),\qquad\Sym B=\kappa^2 .
+\]
+On the other hand, in every dimension $B=\frac1{pq}\sum_{n\ge0}\beta_n(\log\frac pq)\cos^n\theta$ with explicit functions, $\beta_0(a)=a\sinh a-\cosh a\,\log(2\cosh a)+\frac1{\cosh a}$ and $\beta_n(a)=\cosh^{-n-1}a-\frac{n-1}n\cosh^{1-n}a$ for $n\ge1$, and the Fourier transforms of all $\beta_n$ are non-negative. So $\iint B\,d\nu(y)d\nu(z)$ is a sum of squares for each $x$. After integration in $x$ it is at most $CE$, and it dominates the square functions of all averages of degree $0$ with cancellation and of degree $1$:
+\begin{gather*}
+\sum_j\int(U_j^2+V_j^2)\,d\nu\le CE,\\
+U_j(x)=\int\frac1{t_j}\eta\Bigl(\frac p{t_j}\Bigr)d\nu(y)\quad\text{with }\int_0^\infty\eta=0,\qquad
+V_j(x)=\Bigl|\int\frac1{t_j}\eta\Bigl(\frac p{t_j}\Bigr)\frac{y-x}p\,d\nu(y)\Bigr|,
+\end{gather*}
+for smooth $\eta$ with support in a fixed compact subset of $(0,\infty)$ and bounded derivatives ($\eta$ may depend on $j$); $j$ runs over the scales $t_j\ge C\delta$.
+
+\emph{Step 2 (two scales).} Expand $|u|K(u)$ in spherical harmonics of $u/|u|$. As $K$ is smooth, it suffices to treat, for each odd $n$, the kernels $|u|^{-1}\psi(|u|)Y(u/|u|)$, where $Y$ runs through an orthonormal basis of the harmonics of degree $n$, with bounds that grow like a power of $n$. By the addition theorem the sum of $\int|T_{K,\delta}\nu|^2d\nu$ over these kernels is, up to errors $O(\Lambda^2\nu(\R^d))$ and a factor that depends on $n$, the sum over all pairs of scales $t_j,t_k$ of
+\[
+W_{jk}=\iiint\frac1{t_j}\chi_j\Bigl(\frac p{t_j}\Bigr)\frac1{t_k}\chi_k\Bigl(\frac q{t_k}\Bigr)P_n(\cos\theta)\,d\nu^3,
+\]
+where $P_n$ is the zonal polynomial of degree $n$ with $P_n(1)=1$ and the $\chi_j$ are bumps with support in $(\frac12,2)$ and bounded derivatives. The claim is that the interaction of the scales decays: $\sum_j|W_{j,j+m}|\le Cn^62^{-m/2}E$ for $m\ge0$.
+Since $n$ is odd, the factor at the finer scale $t_{j+m}$ changes its sign if $x$ and $z$ are exchanged. So the factor at the scale $t_j$ can be replaced by half of a difference, which gains $2^{-m}$. Passing from the triple to a collinear one costs a term with the factor $2^{-m}\sin^2\theta$; there is no term of first order in $\sin\theta$, because all harmonics of degree $n$ are used together. Terms with $\sin^2\theta$ are controlled by the curvature: the sine of the angle between lines is a metric, so directions at distant scales can be compared through the scales between them. After this only $p$, $q$ and a factor $\cos\theta$ remain, and all terms are products of two averages as in Step~1, except one: $2^{-m}\int U_jn_j\,d\nu$, where $n_j(x)=\int\frac1{t_j}\varrho(\frac p{t_j})\,d\nu(y)$, $\varrho\ge0$, is an average without cancellation.
+
+\emph{Step 3 (a null form on the line).} The last term is only linear in the averages with cancellation. Nevertheless $\sum_j|\int U_jn_j\,d\nu|\le CE$. On a line, the sum over the three points of the form $\eta(p)\varrho(q)+\varrho(p)\eta(q)$ has a Fourier symbol $\Theta$ on the plane $\xi_1+\xi_2+\xi_3=0$ with $\Theta(0)=0$. The three functions that arise from
+\[
+W=\frac{\xi_2^2\xi_3^2}{\xi_1^2\xi_2^2+\xi_2^2\xi_3^2+\xi_3^2\xi_1^2}
+\]
+by cyclic permutations add up to $1$. So the form with the symbol $W\Theta$ has the same sum over the three points of every collinear triple, but its integral vanishes in each variable. Hence it is quadratic in the averages of Step~1, with coefficients that decay in the distance of the scales. For general triples the two sums differ by at most $C\sin^2$ of the largest angle, and this is again controlled by the curvature.
+
+\emph{Step 4 (conclusion).} Summation over $m$ and $n$ in Step~2 gives $\int|T_{K,\delta}\nu|^2d\nu\le CE$, which is \eqref{main2}. For \eqref{main1} it remains to bound $\mathcal C_\delta$ by the square function. Split $\int|T_{\Kf,\delta}\nu|^2d\nu$ with $1=h(\varepsilon\log\frac pq)+[1-h(\varepsilon\log\frac pq)]$. The first part is at most $C_\varepsilon(\int S_\nu^2d\nu+\Lambda^2\nu(\R^d))$, as in (3). In the second part the pair of scales $(t_j,t_{j+m})$ has a coefficient of the size $\varepsilon^2(1+|m|)^2$; by Step~2 with $n=1$ this part is at most $C\varepsilon^2E$ with $C$ independent of $\varepsilon$. As $\mathcal C_\delta$ is finite, it can be absorbed for small $\varepsilon$. $\square$
+
+\smallskip\noindent\emph{A second proof.} Both inequalities were proved a second time, independently and in a different way. For $s<1$ the factor $h$ is replaced by an average of $\varphi$ over dilations. For $s=1$ Step~1 is replaced by a monotonicity formula: with $G_t(w)=e^{-2|w|^2/t^2}$ and $A\ge1$, the quantity $-t\frac d{dt}\bigl[t^{-d-2}\int(G_t*\nu)(G_{t/A}*\nu)^2dw\bigr]$ is, up to terms that are quadratic in the angles and therefore controlled by the curvature, a weighted quadratic form in the derivatives of $G_t*\nu$ and $G_{t/A}*\nu$ in the directions of the points of $\nu$; it is positive for $A=1$. This bounds the square functions of all kernels $\frac1tf(\frac{|x|}t)$ and $\frac1tf(\frac{|x|}t)\frac x{|x|}$ whose integrals over lines through the origin vanish. In Step~4 the square function is averaged over dilations by factors between $1$ and $A$: $\mathcal C_\delta$ then appears with the factor $\log A$, and the remaining terms are at most $CE$ with $C$ independent of $A$, plus multiples of $\int S_\nu^2d\nu$ and $\Lambda^2\nu(\R^d)$.
+
+\subsection*{The range $s>1$}
+For $1<s<d$ the symmetrized Riesz kernel changes sign, but its triple integral can still be a sum of squares. Let $\mathsf m\le\mathsf M$ be the smallest and the largest of the distances $p=|x-y|$, $q=|x-z|$, $r=|y-z|$. We call $(s,d)$ \emph{positive} if there is a continuous kernel $B(x;y,z)=B(x;z,y)$, homogeneous of degree $-2s$ and invariant under isometries, with $\Sym B=\Sym[\Kf(x-y)\cdot\Kf(x-z)]$ and $|B|\le C\mathsf M^{-s-1}\mathsf m^{1-s}$, whose quadratic form at $x$ is non-negative in the following strong sense: with real orthonormal spherical harmonics $Y_{li}$ of degree $l$ on $S^{d-1}$,
+\[\iint B(x;y,z)\,d\nu(y)d\nu(z)=\sum_{l,i}\int_{\R}b_l(\tau)\Bigl|\int|y-x|^{-s-i\tau}\,Y_{li}\bigl(\tfrac{y-x}{|y-x|}\bigr)d\nu(y)\Bigr|^2d\tau\]
+for measures $\nu$ with bounded density and compact support, where $b_l(\tau)\ge c_l\tau^2(1+|\tau|)^{-N_l}$ for all $l$, $b_1(\tau)\ge c_1(1+|\tau|)^{-N_1}$, and $c_l>0$. By the theorem recorded for problem N041 the pair $(s,d)$ is positive for all real $1<s<d$ with $s\le14$ or $d-s\le14$, for every $s\in(1,d)$ if $d\le57$, for all integers $1<s<d$ if $d\le59$, and for some further pairs. (For $d\ge12$ and $3<s<d-3$ this rests in general on a finite exact computation.) The pairs with $d-s\le14$ come from the orders up to $14$ by a duality, followed by a reduction of the dimension. If $B$ is a finite sum of monomials in the squared distances and $1<s<d-1$, then the Fourier transform of $B$ in the two variables $y-x$, $z-x$ is a kernel for the order $d-s$ in place of $s$: the vertices of the triangle $x,y,z$ correspond to those of the triangle of the frequencies, so the sum over the three points is respected; $\Kf(y-x)\cdot\Kf(z-x)$ goes to a positive multiple of the product of the kernels of order $d-s$; and $b_l(\tau)$ is multiplied by the positive factor $\pi^d2^{2(d-s)}\bigl|\Gamma(\frac{l+d-s+i\tau}2)/\Gamma(\frac{l+s+i\tau}2)\bigr|^2$. (The kernels for the orders between $13$ and $14$ are integrals of such sums over additional variables; the duality holds for them too, see problem N041.)
+
+\begin{quote}
+\textbf{Theorem 3.} Let $1<s<d$ and let $(s,d)$ be positive. There are $M$ and $C$, depending only on $d$, $s$ and $\varphi$, such that for every finite measure $\nu$ on $\R^d$ with growth $\Lambda$, every $\delta>0$ and every odd $K\in C^M(\R^d\setminus\{0\})$ with $|\partial^\alpha K(x)|\le|x|^{-s-|\alpha|}$ for $|\alpha|\le M$
+\begin{align}
+\int|T_{K,\delta}\nu|^2d\nu&\le C\Bigl(\int|T_{\Kf,\delta}\nu|^2\,d\nu+\Lambda^2\nu(\R^d)\Bigr),\tag{C}\label{main3}\\
+\int|T_{K,\delta}\nu|^2d\nu&\le C\Bigl(\int S_\nu^2\,d\nu+\Lambda^2\nu(\R^d)\Bigr).\tag{D}\label{main4}
+\end{align}
+Consequently, let $\mu$ be a non-atomic locally finite measure on $\R^d$ for which $\mathcal S_\mu$, or the $s$-Riesz transform, is bounded in $L^2(\mu)$ with norm $N$. Then all SIOs with kernels $K$ as above are bounded in $L^2(\mu)$ with norm at most $C'N$, $C'=C'(d,s,\varphi)$. In particular (iii)$\Rightarrow$(i) and (ii)$\Rightarrow$(i).
+\end{quote}
+The consequence follows from \eqref{main3} and \eqref{main4} exactly as Theorem~1 from \eqref{main1}: growth, the testing condition on cubes, and the $T1$ theorem. The proof uses no energies, no $\beta$-numbers, no approximation by planes and no compactness. The only quantity between $S_\nu$ and $T_{K,\delta}\nu$ is $\int|T_{\Kf,\delta}\nu|^2d\nu$. (For positive pairs the boundedness of the Riesz transform is equivalent to (iv), by the results on problems N041 and N050; this is not used.)
+
+\smallskip\noindent\emph{Main steps.} Let $\mathcal Q=\int|T_{\Kf,\delta}\nu|^2d\nu+\Lambda^2\nu(\R^d)$ and $t_j=2^{-j}$.
+
+\emph{Step 1 (averages with cancellation).} As for $s=1$, the integral of the form of $B$ over $x$ is at most $C\mathcal Q$. So for every spherical harmonic $Y_{li}$ the square function $\sum_j\int|\int t_j^{-s}\eta_j(\frac p{t_j})Y_{li}(\frac{y-x}{|y-x|})\,d\nu(y)|^2d\nu(x)$, summed over $t_j\ge C\delta$, is at most $C(1+l)^C\mathcal Q$, if the bumps $\eta_j$ have their supports in a fixed compact subset of $(0,\infty)$, bounded derivatives, and $\int_0^\infty\eta_j(\varrho)\varrho^{s-1}d\varrho=0$. (The constants $c_l$, $N_l$ need not be uniform in $l$; a small multiple of the explicit kernel used for problem N041 can be added to $B$, and this makes them uniform.)
+
+\emph{Step 2 (one scale).} Let $F(x;y,z)$ be a smooth form with $p$ and $q$ of size $t$. It is controlled by Step~1 if it is a sum of three forms, each of which has cancellation in \emph{both} sides at one of the vertices. For a vertex $v$ with the sides $\ell_1,\ell_2$ let $H_v$ be the derivative in $\log\frac{\ell_1}{\ell_2}$ with fixed product and fixed angle, and let $E$ be the derivative in $\log(\ell_1\ell_2)$ with fixed shape of the triangle; $E$ is the same for all vertices. The forms with cancellation in both sides at $v$ are $((E+s)^2-H_v^2)G$. The shapes of triangles form the hyperbolic plane, and $H_x,H_y,H_z$ generate the translations along the sides of an ideal triangle; up to signs, any two of them satisfy $[u,v]=u-v$. In every algebra this relation implies
+\[(u^2+\mu)\bigl((v-2)^2+\mu\bigr)-(v^2+\mu)\bigl((u-2)^2+\mu\bigr)=(4\mu+1)(u-v)\qquad\text{if $\mu$ commutes with $u$ and $v$.}\]
+With $\mu=-(E+s)^2$ this shows that $(1-4(E+s)^2)H_vG$ and $(E+s)^2(1-4(E+s)^2)G$ are sums of forms of the required kind, for every $G$. It follows that $F$ is such a sum, up to exponentially small tails at the other scales, if
+\[\int F\,A^{s-3}\,dP\,dQ\,dR=0\quad\text{and}\quad\int F\,\log(A)\,A^{s-3}\,dP\,dQ\,dR=0,\tag{F}\label{flat}\]
+where $P=p^2$, $Q=q^2$, $R=r^2$, and $A$ is the area of the triangle. Here $s>1$ is needed. For integers $s$ the first integral is, up to a constant, the integral of $F$ over all $y,z$ in an $s$-plane through $x$; the second integral is the derivative of the first one with respect to $s$.
+
+\emph{Step 3 (two scales).} Expand $K$ in spherical harmonics of odd degree $n$ and use all harmonics of degree $n$ together. Let the two factors have the scales $t$ and $2^{-m}t$. The factor at the finer scale is odd; exchanging $x$ and $z$ replaces the other factor by a difference, and Taylor's formula gives the factor $2^{-m}$. Then both factors are moved to a common scale by telescoping sums. This leaves products of two averages with cancellation (Step~1) and forms at one scale; the latter satisfy \eqref{flat}, because the original form is odd in the cosine of the angle at $x$, while $A$ and $dP\,dQ\,dR$ are even and symmetric in the three points. So the interaction of the scales is at most $Cn^C(1+m)^22^{-m}\mathcal Q$. No relation between the profiles of $K$ at different scales is used. Summation gives \eqref{main3}.
+
+\emph{Step 4 (from the square function to the Riesz transform).} As in Step~4 for $s=1$: with $1=h(\varepsilon\log\frac pq)+[1-h(\varepsilon\log\frac pq)]$ the first part of $\int|T_{\Kf,\delta}\nu|^2d\nu$ is at most $C_\varepsilon(\int S_\nu^2d\nu+\Lambda^2\nu(\R^d))$, and the second one is at most $C\varepsilon^2\mathcal Q$ by Step~3 and can be absorbed. $\square$
+
+\smallskip\noindent\emph{A second proof.} Theorem~3 was also proved a second time, independently, from its statement alone. The identity in Step~2 is taken from there; the first proof uses two longer identities of the same kind, which were found and verified in exact arithmetic.
+
+\smallskip\noindent\emph{Why the proof for $s<1$ does not extend.} \textbf{Proposition.} Let $1<s<d$ and $F(x;y,z)=(pq)^{-s}f(\log\frac pq,\cos\theta)$, $\theta$ the angle at $x$, $\int_{\R}\int_{-1}^1|f(a,c)|(1-c^2)^{\frac{s-3}2}dc\,da<\infty$. Suppose that there is a constant $C$ with $\iint F(x;y,z)\,d\nu(y)d\nu(z)\le C(S_\nu(x)^2+\Lambda^2)$ for every $\Lambda>0$, every finite measure $\nu$ with growth $\Lambda$ and every $x$ outside the support of $\nu$. Then there is no $c>0$ with $\Sym F\ge cL^{-2s}$, $L$ the longest side.
+So for $s>1$ one cannot compare triangles one by one as in (3)--(5) above, and the density of the Wolff energy cannot be reached in this way; the cancellation between different triangles must be used. Indeed, testing with measures that look like an $s$-plane from the point $x$ (for non-integer $s$ in an averaged sense) shows that the first integral in \eqref{flat}, taken over the triangles with $1<P+Q+R<2$, is at most $0$ for $F$, while it is positive for $L^{-2s}$; and it does not change under permutations of the vertices.
+
+\subsection*{Non-integer $s$ in every dimension: the Wolff energy without compactness}
+\begin{quote}
+\textbf{Theorem 4.} Let $s\in(0,d)$ be a real number that is not an integer. There is $C=C(d,s,\varphi)$ such that for every finite measure $\nu$ on $\R^d$ with growth $\Lambda$
+\[
+\int\int_0^\infty\Bigl(\frac{\nu(B(x,t))}{t^s}\Bigr)^2\frac{dt}t\,d\nu(x)\le C\Bigl(\int S_\nu^2\,d\nu+\Lambda^2\nu(\R^d)\Bigr).
+\]
+\end{quote}
+\noindent\emph{Meaning.} Let $\mathcal S_\mu$ be bounded in $L^2(\mu)$ with norm $N$. For $\nu=\mathbf 1_Q\mu$ we have $\Lambda=CN$ (the proof of Theorem~1(a) works for every $s>0$) and $\int S_\nu^2d\nu\le N^2\mu(Q)$, so the theorem contains (iii)$\Rightarrow$(iv) for non-integer $s$. It is known, even without the last term: see \cite[Theorem~3.1 and (2.3)]{JNT18}, where it is proved by contradiction, with weak limits of measures. New is only the proof, which is short and elementary and uses no compactness. Together with the theorem of Mateu, Prat and Verdera \cite{MPV05} it gives (iii)$\Rightarrow$(iv)$\Rightarrow$(i) for every non-integer $s$. Since this goes through the Wolff energy, \emph{it is not of the kind that the authors ask for, and the range in which the question is answered does not change}.
+
+\smallskip\noindent\emph{Idea of the proof.} Let $W_t(x)$ be a smooth version of $t^{-s}\nu(B(x,t))$. Then $t\,\partial_t\log W_t=\operatorname{tr}H_t-s$, where $H_t(x)\ge0$ is a normalized second moment matrix of $\nu$ around $x$ at the scale $t$. Where the square function is small, every direction that $\nu$ has near $x$ at a much smaller scale is almost an eigenvector of $H_t(x)$ with an eigenvalue close to $1$ (the formula of Mattila and Preiss \cite{MP95}, \cite[Lemma~4.2]{JNT18}, at finitely many scales). So the number of large eigenvalues of $H_t(x)$ does not decrease as $t$ grows. It is an integer between $0$ and $d$; hence it is constant except at boundedly many scales, and then $\operatorname{tr}H_t$ is close to an integer. As $s$ is not an integer, $W_t$ grows or decays geometrically, and its square sum is controlled by the scales at which the square function is large. The points around which $\nu(B(x,t))$ grows faster than $t^{d+1}$ have small measure, and their contribution is absorbed.
+
+\smallskip\noindent\emph{A second proof} was found independently, from the statement alone. It compares the density $t^{-s}\nu(B(x,t))$ at a few scales only. Suppose that the square function is small at the scales between $t$ and $Mt$, $M$ large, and let $n$ be the number of eigenvalues close to $1$ of the corresponding matrix at the first scale above a large multiple of $t$ at which $\nu$ is doubling around $x$. If $n>s$, the density grows geometrically beyond this scale. If $n<s$, most of $\nu$ in $B(x,2t)$ lies close to an $n$-plane, and a covering argument shows that at most points near $x$ the density is much larger at a smaller scale $\kappa t$. At scales that are not doubling the density grows anyway. So in each case the density at the scale $t$ is a small multiple of the density at another scale, and it can be absorbed.
+
+\smallskip\noindent\emph{Credits.} At one scale, and for measures with positive and finite upper density, the same trace argument was used without compactness by Ruiz de Villa and Tolsa \cite{RT10} and by Mayboroda and Volberg \cite{MaVo09b}; a selection of cubes that removes fast growth is in \cite[Lemma~8.1]{JNT18}. New as far as we can tell: the comparison of the scales through the number of large eigenvalues, without a condition on the density.
+
+\subsection*{Credits, novelty, and what remains open}
+\noindent\emph{Credits and novelty.} The equivalence of (i)--(iv) is known (Section~\ref{sec:prev}). Known tools: the symmetrization over triples (Melnikov, Verdera \cite{MeVe95}), Prat's inequality \cite{Pra04}, the estimate of all odd kernels by the integral of $L^{-2s}$ (Mateu--Prat--Verdera \cite{MPV05}; see \cite[Appendix~A]{JN19}), and the $T1$ theorem. For $0<s<1$ it was known that the $s$-Riesz transform alone implies (i) \cite{MPV05}. Theorem~2 is Tolsa's theorem for $d=2$ \cite{Tol04}, so in this case (ii)$\Rightarrow$(i) was known without the energies; for $d\ge3$ we found no reference. For kernels that are homogeneous of degree $-1$ the sum $\Sym[K(x-y)K(x-z)]$ vanishes on lines and is bounded by $C\kappa^2$; this is presumably the simple argument of Verdera mentioned in \cite{Tol04}. In the plane, that the averages $U_j$ are controlled by the Cauchy transform is contained in \cite[Theorem~1.3]{Tol17}.
+New as far as we can tell: the direct proof of (iii)$\Rightarrow$(i) for $0<s\le1$; a proof of Theorem~2 for general odd kernels without a corona decomposition; the form $B$ for $s=1$ and its expansion in all dimensions; the null form on the line.
+
+For $s>1$ the statement (iii)$\Rightarrow$(i) is known through (iv) \cite{JNT18,MPV05,GS19}. That the Riesz transform alone implies (i) was known for $s\ge d-1$ \cite{JNRT20,DT26}; for the other positive pairs it also follows, through (iv), from the results on problems N041 and N050. New as far as we can tell: the direct proofs, the inequalities \eqref{main3} and \eqref{main4}, the criterion \eqref{flat} with its algebraic identity, and the Proposition. (Farag \cite{Far99} had shown for integers $s\ge2$ that the symmetrized Riesz kernels themselves are not non-negative.)
+
+\smallskip\noindent\emph{What remains open.} Direct proofs of (iii)$\Rightarrow$(ii) and of (ii)$\Rightarrow$(i) for \openrange. The algebraic parts of Steps~2 and~3 hold for all $1<s<d$; what is missing for these pairs is Step~1, the control of the averages with cancellation, on which the estimates rest. For $s\ge62$, $d-s\ge36$ and for $s\ge32$, $d-s\ge60$ no pair is positive (see problem N041), so for these pairs Step~1 needs another idea. This limits the method and is no evidence against direct proofs. For non-integer $s$, in every dimension, the boundedness of all operators with homogeneous odd kernels of degree $-s$ (or of suitable finitely many of them) implies (iv), and hence (i)--(iii) (problem N056). This theorem uses all these kernels at once and passes through the Wolff energy; so it is no direct proof in the sense of the question, and it does not decide whether the Riesz transform alone suffices.
+
+\smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
+
+{\raggedright\smallskip\noindent Audit records: \texttt{targets/square-function-sio-direct/AUDIT.md} (Part~1: $s\le1$; Part~2: $s>1$; Part~3: the duality $s\leftrightarrow d-s$; Part~4: Theorem~4). The complete proof for $s=1$ is there in two independent versions, \texttt{constructor\_A.md} and \texttt{blind\_reconstruction\_A.md}; so is the complete proof for $s>1$, \texttt{constructor\_A3.md} (with \texttt{constructor\_A2.md}, Sections 2--4 and 7) and \texttt{blind\_reconstruction\_A2.md}. The two complete proofs of Theorem~4 are \texttt{constructor\_A5.md} and \texttt{blind\_reconstruction\_A5.md}.\par}
+
+{\raggedright\smallskip\noindent Paper: Curated by Paata Ivanisvili, \emph{From a square function to singular integrals: a direct proof for kernels of dimension at most one} (\texttt{paper/square-function-direct/main.pdf}, 15~pp.; paper final, passed two independent paper audits). It contains the complete proof of Theorems~1 and~2 for $0<s\le1$; in place of the multiplier $W$ of Step~3 it uses an elementary identity for functions on the line. It does not treat $s>1$.\par}
 
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{JNT18} B.~Jaye, F.~Nazarov, X.~Tolsa, \emph{The measures with an associated square function operator bounded in $L^2$}, Adv.\ Math.\ \textbf{339} (2018), 60--112; arXiv:1612.04754.
@@ -73,8 +238,23 @@ No progress yet.
 \bibitem{MPV05} J.~Mateu, L.~Prat, J.~Verdera, \emph{The capacity associated to signed Riesz kernels, and Wolff potentials}, J.\ Reine Angew.\ Math.\ \textbf{578} (2005), 201--223.
 \bibitem{JN19} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators II: Wolff potentials and rectifiability}, J.\ Eur.\ Math.\ Soc.\ \textbf{21} (2019), no.~2, 549--583; arXiv:1507.08329.
 \bibitem{GS19} D.~Girela-Sarri\'on, \emph{Geometric conditions for the $L^2$-boundedness of singular integral operators with odd kernels with respect to measures with polynomial growth in $\R^d$}, J.\ Anal.\ Math.\ \textbf{137} (2019), no.~1, 339--372; arXiv:1505.07264.
-\bibitem{AT15} J.~Azzam, X.~Tolsa, \emph{Characterization of $n$-rectifiability in terms of Jones' square function: Part~II}, Geom.\ Funct.\ Anal.\ \textbf{25} (2015), no.~5, 1371--1412.
-\bibitem{Tol04} X.~Tolsa, \emph{$L^2$ boundedness of the Cauchy transform implies $L^2$ boundedness of all Calder\'on--Zygmund operators associated to odd kernels}, Publ.\ Mat.\ \textbf{48} (2004), no.~2, 445--479.
+\bibitem{AT15} J.~Azzam, X.~Tolsa, \emph{Characterization of $n$-rectifiability in terms of Jones' square function: Part~II}, Geom.\ Funct.\ Anal.\ \textbf{25} (2015), no.~5, 1371--1412; arXiv:1501.01572.
+\bibitem{JW26} B.~Jaye, T.~Wang, \emph{The usual square function on weakly flat sets}, preprint, June 2026, arXiv:2606.24461.
+\bibitem{Tol04} X.~Tolsa, \emph{$L^2$ boundedness of the Cauchy transform implies $L^2$ boundedness of all Calder\'on--Zygmund operators associated to odd kernels}, Publ.\ Mat.\ \textbf{48} (2004), no.~2, 445--479; DOI 10.5565/PUBLMAT\_48204\_09.
 \bibitem{Mat23} P.~Mattila, \emph{Rectifiability; a survey}, London Math.\ Soc.\ Lecture Note Ser.\ \textbf{483}, Cambridge Univ.\ Press, 2023; arXiv:2112.00540.
+\bibitem{Pra04} L.~Prat, \emph{Potential theory of signed Riesz kernels: capacity and Hausdorff measure}, Int.\ Math.\ Res.\ Not.\ \textbf{2004}, no.~19, 937--981; DOI 10.1155/S107379280413033X.
+\bibitem{CPT16} V.~Chousionis, L.~Prat, X.~Tolsa, \emph{Square functions of fractional homogeneity and Wolff potentials}, Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2016}, no.~8, 2295--2319; arXiv:1410.5272.
+\bibitem{Tol17} X.~Tolsa, \emph{Rectifiable measures, square functions involving densities, and the Cauchy transform}, Mem.\ Amer.\ Math.\ Soc.\ \textbf{245} (2017), no.~1158; arXiv:1408.6979.
+\bibitem{MaVo09a} S.~Mayboroda, A.~Volberg, \emph{Boundedness of the square function and rectifiability}, C.~R. Math.\ Acad.\ Sci.\ Paris \textbf{347} (2009), no.~17--18, 1051--1056; arXiv:0906.2664.
+\bibitem{MaVo09b} S.~Mayboroda, A.~Volberg, \emph{Finite square function implies integer dimension}, C.~R. Math.\ Acad.\ Sci.\ Paris \textbf{347} (2009), no.~21--22, 1271--1276; arXiv:0906.2666.
+\bibitem{RT10} A.~Ruiz de Villa, X.~Tolsa, \emph{Non existence of principal values of signed Riesz transforms of non integer dimension}, Indiana Univ.\ Math.\ J.\ \textbf{59} (2010), no.~1, 115--130; arXiv:0812.2421.
+\bibitem{MeVe95} M.~S.~Melnikov, J.~Verdera, \emph{A geometric proof of the $L^2$ boundedness of the Cauchy integral on Lipschitz graphs}, Int.\ Math.\ Res.\ Not.\ \textbf{1995}, no.~7, 325--331.
+\bibitem{NTV97} F.~Nazarov, S.~Treil, A.~Volberg, \emph{Cauchy integral and Calder\'on--Zygmund operators on nonhomogeneous spaces}, Int.\ Math.\ Res.\ Not.\ \textbf{1997}, no.~15, 703--726.
+\bibitem{NTV03} F.~Nazarov, S.~Treil, A.~Volberg, \emph{The $Tb$-theorem on non-homogeneous spaces}, Acta Math.\ \textbf{190} (2003), no.~2, 151--239.
+\bibitem{Tol05} X.~Tolsa, \emph{Painlev\'e's problem, analytic capacity and curvature of measures}, European Congress of Mathematics (Stockholm, 2004), Eur.\ Math.\ Soc., Z\"urich, 2005, 459--476; DOI 10.4171/009-1/28.
+\bibitem{Tol01} X.~Tolsa, \emph{Littlewood--Paley theory and the $T(1)$ theorem with non-doubling measures}, Adv.\ Math.\ \textbf{164} (2001), no.~1, 57--116; arXiv:math/0006039.
+\bibitem{Far99} H.~M.~Farag, \emph{The Riesz kernels do not give rise to higher dimensional analogues of the Menger--Melnikov curvature}, Publ.\ Mat.\ \textbf{43} (1999), no.~1, 251--260.
+\bibitem{JNRT20} B.~Jaye, F.~Nazarov, M.~C.~Reguera, X.~Tolsa, \emph{The Riesz transform of codimension smaller than one and the Wolff energy}, Mem.\ Amer.\ Math.\ Soc.\ \textbf{266} (2020), no.~1293; arXiv:1602.02821.
+\bibitem{DT26} D.~Dabrowski, X.~Tolsa, \emph{The measures with $L^2$-bounded Riesz transform and the Painlev\'e problem}, Mem.\ Amer.\ Math.\ Soc.\ \textbf{321} (2026), no.~1634; arXiv:2402.08615.
 \end{thebibliography}
 \end{document}

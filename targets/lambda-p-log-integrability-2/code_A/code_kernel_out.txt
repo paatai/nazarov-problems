@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+
+Output of code_kernel.py (22 December 2026):
+r,k,rate,dmin,|dual|: 18 13 0.722 2 32 32
+max Poisson-identity error: 5.202385121333511e-15
+mean |f|: 0.5740436919412604  bound E|f| <= 0.854451002371608  median |f|: 0.28798919722911387
+L2 norm (Monte Carlo of |f|^2): 0.910072731261227

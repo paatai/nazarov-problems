@@ -1,0 +1,24 @@
+rho=0.5000, beta=0.3333, doubling exponent log2(1+rho)=0.5850
+   N=  4  K*=2.18320  K*/N^beta=1.3753   exponentials: 1.67901   (0s)
+   N=  8  K*=3.04847  K*/N^beta=1.5242   exponentials: 2.11594   (0s)
+   N= 12  K*=3.64648  K*/N^beta=1.5927   exponentials: 2.42238   (0s)
+   N= 16  K*=4.11655  K*/N^beta=1.6337   exponentials: 2.66629   (0s)
+   N= 24  K*=4.85085  K*/N^beta=1.6817   exponentials: 3.05224   (3s)
+   N= 32  K*=5.42831  K*/N^beta=1.7098   exponentials: 3.35947   (47s)
+   fit a N^beta + b: a=2.043 b=-1.044, max residual 0.0163;  with the doubling exponent: max residual 0.1457
+rho=0.7071, beta=0.5000, doubling exponent log2(1+rho)=0.7716
+   N=  4  K*=2.85019  K*/N^beta=1.4251   exponentials: 2.12500   (0s)
+   N=  8  K*=4.60145  K*/N^beta=1.6269   exponentials: 3.00781   (0s)
+   N= 12  K*=5.99996  K*/N^beta=1.7320   exponentials: 3.68457   (0s)
+   N= 16  K*=7.20020  K*/N^beta=1.8000   exponentials: 4.25491   (1s)
+   N= 24  K*=9.24116  K*/N^beta=1.8863   exponentials: 5.21150   (10s)
+   N= 32  K*=10.97933  K*/N^beta=1.9409   exponentials: 6.01785   (54s)
+   fit a N^beta + b: a=2.228 b=-1.673, max residual 0.0671;  with the doubling exponent: max residual 0.2697
+rho=0.9000, beta=0.7129, doubling exponent log2(1+rho)=0.9260
+   N=  4  K*=3.57860  K*/N^beta=1.3321   exponentials: 2.81705   (0s)
+   N=  8  K*=6.64448  K*/N^beta=1.5090   exponentials: 4.62255   (0s)
+   N= 12  K*=9.47580  K*/N^beta=1.6118   exponentials: 6.17324   (0s)
+   N= 16  K*=12.15173  K*/N^beta=1.6837   exponentials: 7.57905   (1s)
+   N= 24  K*=17.18043  K*/N^beta=1.7829   exponentials: 10.11979   (11s)
+   N= 32  K*=21.90143  K*/N^beta=1.8514   exponentials: 12.42355   (52s)
+   fit a N^beta + b: a=2.012 b=-2.147, max residual 0.3195;  with the doubling exponent: max residual 0.2438

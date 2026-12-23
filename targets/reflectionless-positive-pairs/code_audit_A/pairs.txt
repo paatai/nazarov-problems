@@ -1,0 +1,3 @@
+n = 4: [16, 17, 18] ... 120  all d from 16 on: True
+other new pairs (d <= 120): [(6, 12), (5, 13), (6, 13), (8, 13), (5, 14), (5, 15), (5, 16), (12, 16)]
+smallest distance from equality over integer pairs, d <= 120: 0.0123212

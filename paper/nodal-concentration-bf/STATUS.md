@@ -1,3 +1,11 @@
+## Version 1.1 (20:49 PT, 22 December 2026): three questions of the paper have been answered since, and one claim of novelty was too broad; the paper stays FINAL
+
+The abstract, Section 1.4, two places of Section 1.5, the text after Problem 1.4, Section 7.3 and the list of open problems now say what has been proved since this paper was written: Lemma U and with it the upper tail for the Bargmann–Fock field, and the second part of the question of Nazarov and Sodin (ensembles on compact manifolds). Problem N095 is solved; see the sheet. **Credit, narrowed:** Theorem 1.1 is new only if the covariance is not compactly supported. For compactly supported covariances it follows from the block argument of Rivera–Vanneuville and Beliaev–Muirhead–Rivera; the lower tail also follows from the lower-deviation half of the argument of Nazarov and Sodin (2009), see sheet N095, item (16). The lines below that call N095 partial, or Lemma U, the upper tail or Problem 1.4 open, are history.
+No theorem, proof or number of a statement changed. The author line is unchanged. The version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.1".
+Acknowledgments: standard acknowledgment sentence.
+15 pages. `main.tex` md5 `094ffdf8b0c0621ed9de67e99f02ee57`, `main.pdf` md5 `1278d83da51339a1485bd93719e99622`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull boxes; only `main.tex` and `main.pdf` were copied here.
+The version before: `main.tex` md5 `87725a17d170ddbcd372f846861b5e12`, `main.pdf` md5 `0cc476fdccb2345778677839826a2078`; its record follows.
+
 # Status — paper/nodal-concentration-bf
 
 - Target: nodal-concentration-bf (catalogue P100-Q3, problem N095): Nazarov–Sodin, exponential concentration of the number of
@@ -24,6 +32,7 @@
 - Build (revision 1): `main.tex` built in a scratch directory with four pdflatex passes (stable; `main.out` unchanged);
   final log clean (no errors, warnings, overfull/underfull boxes or undefined references); only `main.pdf` copied back, no
   auxiliary files in the paper directory.
+- **Note of 21 December 2026, 17:52 PT:** Lemma U (Problem 1.4) is proved in `paper/nodal-upper-tail-plane`, Theorem 1.6. A note after Problem 1.4 and one reference were added; nothing else was changed. md5 now: `main.tex` e66b191c7bde5b65f8fa034cf3c8c01b, `main.pdf` cf0b18ee503e0562a517b2bf445e67e1; 15 pages.
 - md5 (revision 1): `main.tex` 9ede8b96cc6fcb7e975ad9abe65bcd42, `main.pdf` d4c7d2e15d676fcd7b5b940cf0d77aaa; 15 pages.
 - md5 of the audited draft (commit 66f34a7): `main.tex` 2386e815ca4bb25d8eefd7e793c85f60, `main.pdf`
   691c5282280bad2b0f6436494ba4b394; 15 pages.
@@ -154,3 +163,5 @@ every statement and proof below and found no mathematical error or gap; revision
 - 2026-12-08 11:10 PT: re-review of revision 1 by paper audit 1 (appendix of `AUDIT_paper_1.md`, file md5 now 0ec21f51…): **PASS**. All
   fixes of both audits correct; the applied optional texts accurate; nothing else changed; the build reproduces the committed PDF; md5
   values match; no remaining required fix. **FINAL.**
+
+**Acknowledgments (22 December 2026, 00:26 PT).** The earlier acknowledgment sentence is replaced by the standard one, "The proofs in this paper were generated using Grok Bot using Grok Build." Nothing else changed. `main.tex` md5 87725a17d170ddbcd372f846861b5e12, `main.pdf` 15 pages, md5 0cc476fdccb2345778677839826a2078; four runs, clean log. The paper stays FINAL.

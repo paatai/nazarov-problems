@@ -1,3 +1,13 @@
+Curated by Paata Ivanisvili
+
+## Version 4.1 (04:18 PT, 22 December 2026): what has been settled since version 4; the paper stays FINAL
+
+Section 8 called several questions open that have been answered: Lemma S and Lemma S*, the equation (P2) without assumptions on atoms, infinitely many atoms, the converse for bodies that are not strictly convex, and bodies near the ball without a bound for a density. New: a dated note at the beginning of Section 8 that states the results and what is still open, one sentence at the end of the abstract, one sentence after Conjecture 1.3, the version line, and two entries of the bibliography ([CP26a], [CP26b]). The text after the note is that of version 4. The earlier acknowledgment is replaced.
+No theorem, proof or number of a statement changed. The author line is unchanged, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 4.1".
+Acknowledgments: standard acknowledgment sentence.
+41 pages. `main.tex` md5 `0dec41d61c5003ddd3bd109803881e84`, `main.pdf` md5 `325d76007d7e36848a4f367ece35e511`. Build: pdfTeX (TeX Live), three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings and no undefined references, no overfull boxes; three cosmetic underfull vertical boxes, which version 4 has as well; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+The version before: `main.tex` md5 `9046125e33ae3f4c7325e7234eddb5d8`, `main.pdf` md5 `565928950a27bbd6ea425b662f8d1f7c`; its record follows.
+
 # STATUS — paper/projection-body-fixed-points
 
 # **VERSION 4 FINAL** (2026-12-10 11:47 UTC): both v4 paper audits confirmed revision 2 (PASS, PASS); `main.tex` md5 `9046125e33ae3f4c7325e7234eddb5d8`,

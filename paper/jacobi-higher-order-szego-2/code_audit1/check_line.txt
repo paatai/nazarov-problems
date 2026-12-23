@@ -1,0 +1,21 @@
+Lemma 5.3: H_A(Gamma(alpha)) = 5.947746701671, H_W(alpha)/2 = 5.947746701671
+Lemma 5.3: H_A(Gamma(alpha)) = 0.411571234838, H_W(alpha)/2 = 0.411571234838
+Lemma 5.3: H_A(Gamma(alpha)) = 0.774355643319, H_W(alpha)/2 = 0.774355643319
+Theorem 2 / Corollary 1.1: mean energy of 2Re xi + lam*B(xi), xi = eps*zeta*e^{i theta j}, eps = 0.08, 0.04 and the exponent (6 only for lam = 1)
+   theta = 2pi*1/10  lam=1.0: 3.32e-06 5.03e-08 (6.05)  lam=0.8: 3.84e-06 1.52e-07 (4.66)
+   theta = 2pi*1/6  lam=1.0: 3.14e-07 4.82e-09 (6.02)  lam=0.8: 4.40e-06 2.50e-07 (4.14)
+   theta = 2pi*3/14  lam=1.0: 2.76e-07 4.31e-09 (6.00)  lam=0.8: 2.86e-06 1.65e-07 (4.12)
+   theta = 2pi*1/8  lam=1.0: 1.52e-06 2.34e-08 (6.02)  lam=0.8: 4.08e-06 2.05e-07 (4.31)
+Lemma 6.2: derivative of the mean energy at Gamma(alpha) in the directions r=1 and r=(-1)^j, t = 0.04, 0.02, 0.01 (order t^4 or smaller at resonances of type 2)
+   theta/pi = [0.333] r = 1      -5.73e-07 -8.95e-09 -1.40e-10  exponents [6. 6.]
+   theta/pi = [0.333] r = (-1)^j 1.47e-07 2.30e-09 3.59e-11  exponents [6. 6.]
+   theta/pi = [0.4 0.2] r = 1      2.94e-05 1.42e-06 5.17e-08  exponents [4.38 4.78]
+   theta/pi = [0.4 0.2] r = (-1)^j 6.74e-05 1.99e-06 6.06e-08  exponents [5.08 5.04]
+   theta/pi = [0.167 0.667] r = 1      -1.20e-05 -1.67e-07 -1.99e-09  exponents [6.16 6.39]
+   theta/pi = [0.167 0.667] r = (-1)^j 2.02e-05 3.36e-07 5.87e-09  exponents [5.91 5.84]
+   theta/pi = [0.25 0.5 ] r = 1      9.89e-06 6.85e-07 2.72e-08  exponents [3.85 4.66]
+   theta/pi = [0.25 0.5 ] r = (-1)^j 5.82e-05 1.43e-06 3.87e-08  exponents [5.35 5.2 ]
+Section 1.7(1): energy of Gamma(alpha) for multiplicity 6: 1.18e-07 2.90e-10 (exponent 8.67)
+   x - B~(x) outside the frequencies +-theta, phase 0.0: 2.6e-06 1.6e-07 1.0e-08, exponents [4. 4.]
+   x - B~(x) outside the frequencies +-theta, phase 0.7: 2.6e-06 1.6e-07 1.0e-08, exponents [4. 4.]
+   x - B~(x) outside the frequencies +-theta, phase 2.1: 2.5e-06 1.6e-07 1.0e-08, exponents [3.99 3.99]

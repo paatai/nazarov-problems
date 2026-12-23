@@ -1,0 +1,9 @@
+3 r^2 Var nbar = 0.8978  limit 1.6484
+4 r^2 Var nbar = 1.1501  limit 1.6484
+5 r^2 Var nbar = 1.301  limit 1.6484
+6 r^2 Var nbar = 1.3948  limit 1.6484
+8 r^2 Var nbar = 1.4981  limit 1.6484
+10 r^2 Var nbar = 1.5497  limit 1.6484
+14 r^2 Var nbar = 1.5969  limit 1.6484
+20 r^2 Var nbar = 1.6229  limit 1.6484
+50 r^2 Var nbar = 1.6444  limit 1.6484

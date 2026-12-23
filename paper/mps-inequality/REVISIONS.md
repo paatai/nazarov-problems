@@ -1,3 +1,5 @@
+Curated by Paata Ivanisvili
+
 # Revisions — paper/mps-inequality
 
 Response to `AUDIT_paper_1.md` (R1–R6) and `AUDIT_paper_2.md` (R1–R4). Both audits returned PASS WITH MINOR REVISIONS.
@@ -164,3 +166,57 @@ Audit 2's confirmation of revision 1 FAILED on one point (the new credits phrase
 'which do not apply to the sets of Remark~\ref{rem:class}' → 'which do not apply to the sets $\{j+\kappa\log j:1\le j\le N\}$ of Remark~\ref{rem:class}'.
 No other change. Clean build, 25 pp.
 
+
+## Version 4 (22 December 2026)
+
+The changes from version 3 to version 4 are listed in `STATUS.md`. Draft 1 of version 4 (`main.tex` 35b80a6d127817e308b3d769ad4b47c8, 995 lines) was read by the two paper auditors of `paper/mps-critical-length`; their reports are in that folder. A1 = `AUDIT_paper_1.md`, A2 = `AUDIT_paper_2.md`. These are all changes between draft 1 and the final version 4 (`main.tex` 619ac8a62f85a515aa32962bdaf48f16, 06:12 PT):
+
+| Place | Change | Source |
+|---|---|---|
+| Abstract; introduction, last paragraph before Section 1.1; after Question 9.2 | "if the arguments of the nonzero coefficients lie in a fixed arc of length less than π"; before: "for coefficients in a half-plane". The theorem of the second paper bounds the integral by ΣRe(ω̄a_j)/j, and for real coefficients of both signs this is 0 | A1-I1, A2-M1 |
+| After Proposition 1.1 | the example of a known bound is C(1+δ) ≥ cδ³; before: cδ^{15/2} | A2-m5 |
+| Remark 7.6 | "with a script in the directory `twisted_sets`"; before, the text gave a file name with internal jargon. The file itself keeps its name, because older records quote it | A1, Section 3 |
+
+## Version 5 (22 December 2026)
+
+Basis: version 4 (`main.tex` 619ac8a62f85a515aa32962bdaf48f16). Result: `main.tex` b7797638290c2877de835fbae8b2bc02, 25 pages. Only passages on the open cases and one bibliography entry change. No theorem, proof, table, constant or number changes. The abstract is not changed. [Iv2] = version 2 of `paper/mps-critical-length`.
+
+The draft (`main.tex` 83ac6764f12f88e8e2d1ee71665c07bd) was read by both readers of version 2 of that paper (`paper/mps-critical-length/AUDIT_paper_v2_1.md`, `AUDIT_paper_v2_2.md`; 0 fatal, 0 major, 1 minor each). Both fixes are applied: "version 2" in the entry [Iv2] (v2_1), and the condition λ_j − λ_1 ≤ Qj in the last sentence after Question 9.1 (v2_2, I5).
+
+| Version 4, line | Change | Basis |
+|---|---|---|
+| 68 (introduction, last sentence of the paragraph) | the inequality at Δ = 1 for all coefficients now in three cases: blocks outside one coset that are short or sparse; chains of runs with geometrically growing starting ranks; residues modulo 1 in an arc of length less than ½ (the last two if λ_j − λ_1 ≤ Qj) | [Iv2], Theorems 1.5, 1.9, 1.11 |
+| 926 (after Question 9.1) | two more cases in which the constant does not depend on the number of runs; what is missing | [Iv2], Theorems 1.9, 1.11 |
+| 932 (after Question 9.2) | the question is answered: positive for all coefficients, with an absolute constant; new simplest open case | [Iv2], Corollary 1.10, Question 10.2 |
+| 941 (after Question 9.3) | "another answer to Question 9.2"; Question 9.3 itself is not answered | [Iv2], Section 9 |
+| 943 (before Question 9.4, last sentence) | the discussion of the jump ½ concerns one junction; with many junctions other jumps can be difficult, too | [Iv2], Section 10 (gaps 5/3) |
+| 952 (after Question 9.4, (a)) | positive for every θ ≠ ½ for sets with λ_j − λ_1 ≤ Qj; for θ = ½ if the starting ranks grow geometrically; the two cases that remain open | [Iv2], Corollary 1.12, Theorem 1.9 |
+| 952 (after Question 9.4, (b)) | positive if the residues modulo 1 lie in an arc of a fixed length less than ½ | [Iv2], Theorem 1.11 with Q = G |
+| 975 (bibliography, [Iv2]) | "version 2" added | the numbers above are those of version 2 |
+
+**Full texts.** Each old text occurs exactly once in version 4.
+
+1. **Section 1, paragraph after the question, last sentence.** Version 4 l. 68, version 5 l. 68.
+   - Old: `in particular for $a_j=1$, and for all coefficients if the frequencies outside one coset of $\Z$ form blocks that are short or locally sparser than the integers.`
+   - New: `in particular for $a_j=1$, and for all coefficients in three cases: if the frequencies outside one coset of $\Z$ form blocks that are short or locally sparser than the integers; if $\lambda_j-\lambda_1\le Qj$ and the frequencies form a chain of lattice runs in arbitrary cosets whose starting ranks grow geometrically; and if $\lambda_j-\lambda_1\le Qj$ and the residues of the frequencies modulo $1$ lie in an arc of length less than $\frac12$.`
+2. **Section 9, after Question 9.1, last sentence.** Version 4 l. 926, version 5 l. 926.
+   - Old: `There the pairings are cancelled and not absorbed. What is missing at a fast gap is discussed after Question~\ref{q:junction}.`
+   - New: `There the pairings are cancelled and not absorbed. By \cite[Theorems~1.9 and~1.11]{Iv2} such a bound, whatever the number of the runs is, holds in two more cases, if $\lambda_j-\lambda_1\le Qj$ for all $j$: if the ranks $r_1<r_2<\cdots$ at which the runs begin satisfy $r_{i+1}\ge(1+\kappa)r_i$ for $i\ge2$, with a constant $c(Q,\kappa)$, and if the residues of the elements of $\Lambda$ modulo $1$ lie in an arc of length $\eta<\frac12$, with a constant $c(\eta,Q)$. What is missing, for sets with $\lambda_j-\lambda_1\le Qj$, is a dual function for many fast gaps at comparable ranks when the residues do not lie in such an arc.`
+3. **Section 9, after Question 9.2.** Version 4 l. 932, version 5 l. 932.
+   - Old: `which is weaker than Proposition~\ref{prop:reduction}(a). This seems to be the first open case; we cannot decide it even if $\theta_i$ alternates between $0$ and $\frac12$ (see \cite[Section~9]{Iv2}). Corollary~\ref{cor:I} does not help`
+   - New: `which is weaker than Proposition~\ref{prop:reduction}(a). In the earlier versions of this paper the question was open. The answer is positive for all coefficients, with an absolute constant, by \cite[Corollary~1.10]{Iv2}. Now the simplest open case seems to be that of many runs of equal length that lie alternately in $\Z$ and in $\frac12+\Z$, see \cite[Question~10.2]{Iv2}. Corollary~\ref{cor:I} does not help for the sets of Question~\ref{q:dyadic}`
+4. **Section 9, after Question 9.3, end of the paragraph.** Version 4 l. 941, version 5 l. 941.
+   - Old: `if the constants are favourable, this would settle Question~\ref{q:dyadic} for jumps $\frac12$. We have not carried this out.`
+   - New: `if the constants are favourable, this would give another answer to Question~\ref{q:dyadic} for jumps $\frac12$. We have not carried this out. The proof in \cite{Iv2} interpolates the dyadic pieces exactly and does not use functions of this form, and it does not answer Question~\ref{q:junction}.`
+5. **Section 9, last paragraph before Question 9.4, last sentence.** Version 4 l. 943, version 5 l. 943.
+   - Old: `This is why Question~\ref{q:junction} asks for an $L^1$ estimate at the jump $\frac12$.`
+   - New: `This is why Question~\ref{q:junction} asks for an $L^1$ estimate at the jump $\frac12$. This discussion concerns a single junction. If there are many junctions at comparable ranks, other jumps can be difficult, too; see the last open case in \cite[Section~10]{Iv2}.`
+6. **Section 9, after Question 9.4, part (a).** Version 4 l. 952, version 5 l. 952.
+   - Old: `the number and the lengths of the runs in the other coset are arbitrary. So the open case is that of sets with unboundedly many long runs in both cosets.`
+   - New: `the number and the lengths of the runs in the other coset are arbitrary. For every $\theta\ne\frac12$ it is positive for all sets with $\lambda_j-\lambda_1\le Qj$, with a constant that depends only on $\theta$ and $Q$, by \cite[Corollary~1.12]{Iv2}. For $\theta=\frac12$ it is positive if $\lambda_j-\lambda_1\le Qj$ and the starting ranks of the runs grow geometrically, by \cite[Theorem~1.9]{Iv2}. So two cases are open, both for sets with unboundedly many long runs in both cosets: $\theta=\frac12$ without geometric growth of the starting ranks, and arbitrary $\theta$ without a bound for the quotients $(\lambda_j-\lambda_1)/j$.`
+7. **Section 9, after Question 9.4, part (b).** Version 4 l. 952, version 5 l. 952.
+   - Old: `have a gap of length at least $1+\eta$ between them. In the open case there are, for every coset, long stretches of elements outside the coset with gaps close to $1$.`
+   - New: `have a gap of length at least $1+\eta$ between them. By \cite[Theorem~1.11]{Iv2} with $Q=G$ it is also enough that the residues of the elements of $\Lambda$ modulo $1$ lie in an arc of a fixed length less than $\frac12$. In the open case there are, for every coset, long stretches of elements outside the coset with gaps close to $1$, and the residues do not lie in such an arc.`
+8. **Bibliography, entry [Iv2].** Version 4 l. 975, version 5 l. 975.
+   - Old: `for real frequencies}, companion paper, 2026.`
+   - New: `for real frequencies}, companion paper, version~2, 2026.`

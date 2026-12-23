@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+
+n=2 (a): verified for 0.05 <= eta <= n/(n+1), 40 slabs, 794617 boxes, 4 s
+n=2 (b): verified for all Q >= 9, 192 slabs, 5034 boxes, 0 s
+n=3 (a): verified for 0.05 <= eta <= n/(n+1), 42 slabs, 316504 boxes, 2 s
+n=3 (b): verified for all Q >= 64, 181 slabs, 4491 boxes, 0 s
+n=4 (a): verified for 0.05 <= eta <= n/(n+1), 43 slabs, 121259 boxes, 1 s
+n=4 (b): verified for all Q >= 625, 229 slabs, 273 boxes, 0 s
+n=5 (a): verified for 0.05 <= eta <= n/(n+1), 44 slabs, 96029 boxes, 1 s
+n=5 (b): verified for all Q >= 7776, 258 slabs, 258 boxes, 0 s
+control without the new condition: n=5 (a): not verified at eta=0.1916, a=0.203, x=2.945

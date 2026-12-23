@@ -1,0 +1,11 @@
+lambda = 0.2456597819, exp(-lambda) = 0.782188 (< 0.783)
+F1  max Phi on the real line outside the gap: 1.77e-16
+F2  max Phi - log(1+2m/|z|) = -2.00e-12
+F3  max Phi/(ab/|z|^2) = 0.5000 (<= 1);  max over t <= .73 or t >= pi-.73: -0.0270 (<= 0)
+F4  max Phi for 8b <= |z| <= a/8, t <= pi/3: -3.482e-10
+F5  max Phi for |z-b| <= b/5: -1.459e-07
+F6  max Phi(x+iy)/(4 y^2/s^2): 0.0018 (<= 1)
+L8  min angle (R): 0.974, (S2): 0.552
+    min angle (U): 0.232, mirror 0.232
+    min angle (S3), (S4): 0.756    (all must exceed pi/100 = 0.0314)
+L7  hyperbolic grid (spacing 1), a/b from 1e-6 to 1e6: largest sum of the positive parts of Phi over admissible points: 0.37

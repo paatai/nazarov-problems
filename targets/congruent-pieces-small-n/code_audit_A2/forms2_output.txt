@@ -1,0 +1,29 @@
+ok    closing equations 2.1 (P1): s1 = s3 + |YO|, s2 = s1 + s5 + |ZO|
+ok    closing equations 2.2 (P2)
+ok    closing equations 2.3 (P3)
+ok    closing equations 2.4 (a,b,d,e,c)
+ok    closing equations 2.4 (a,b,e,d,c)
+ok    closing equations 2.4 (a,b,e,c,d)
+ok    closing equations 2.4 (a,b,d,c,e)
+ok    2.4 constants: sqrt3 cos15 > 1, cos15 + sqrt3 sin15 > 1, (1-sqrt2/2)/(sqrt3/2) < 0.34, sin15 + 1/2 < 0.76, sqrt2/2 + sqrt3/2 > 1
+ok    3.1 trapezoid 60,150,30,120
+ok    3.2 order 60,60,90,150
+ok    3.3 order 60,40,160,100
+ok    6.1/4.3 trapezoid 60,60,120,120
+ok    4.7 trapezoid 60,90,90,120
+ok    4.8 trapezoid 60,30,150,120
+ok    4.9 order 30,90,120,120
+ok    4.9 order 30,120,90,120
+ok    4.6 cyclic theta=90
+ok    4.6 theta=90: sides in T, q; a/b modulo Y = 0.267949
+ok    4.6 cyclic theta=30
+ok    4.6 theta=30: sides in T, q; a/b modulo Y = 0.732051
+ok    4.6 cyclic theta=150
+ok    4.6 theta=150: sides in T, q; a/b modulo Y = -0.366025
+ok    4.5 and table of 4.9: quadratic equations and discriminants
+ok    4.7, 4.8: X_0 and X_1
+ok    4.6: v odd, 6v+9 = 3w'^2, norm of X = v^2, (4.7) solves (4.5)
+ok    4.11 eta for [30, 45, 120, 165]
+ok    4.11 eta for [30, 45, 165, 120]
+ok    4.11 eta for [30, 120, 45, 165]
+ALL OK

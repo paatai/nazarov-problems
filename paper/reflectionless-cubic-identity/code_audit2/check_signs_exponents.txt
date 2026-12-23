@@ -1,0 +1,20 @@
+OK  sigma-s = kappa/2, 1-kappa/2-sigma = 1-s'
+OK  1-s'+s = 1-kappa
+OK  second term of (5.6): R-exponent
+OK  eta = a^{1/(s+1)}: both terms a^b
+OK  g_tau -> (kappa+2s)/(s+3-kappa)
+OK  at kappa_c: 2k/(3s+3-2k)
+OK  3g-2s = kappa_c
+OK  Prop. 8.2: -1+(b-kappa')/2 = -kappa
+OK  Prop. 8.4, Step 4: exponent kappa_c-kappa
+OK  Prop. 8.4, Step 3: exponent kappa_c-kappa
+OK  Theorem 8.5: g+2(g-k) = 0 and 2k = 3g
+OK  Cor. 4: a > s/2 iff 3s^2+(3-2k)s-4k < 0
+k = 2 root [1/6 + sqrt(97)/6] 1.8081429669660174
+k = 3 root [1/2 + sqrt(17)/2] 2.5615528128088303
+k = 4 root [5/6 + sqrt(217)/6] 3.2884866437760394
+argument outside (0,pi): 0  min of min(theta,pi-theta)/min(xi,1/xi): 0.0181
+outside the range, d=16, s=8, kappa=0.02, l=0, xi=0.3: pi - theta = -0.0529
+k = 2  mean w1^2 w2^2 = 0.1249 (exact 0.1250), mean w1^4 - w1^2 w2^2 = 0.2503 (exact 0.2500)
+k = 3  mean w1^2 w2^2 = 0.0667 (exact 0.0667), mean w1^4 - w1^2 w2^2 = 0.1329 (exact 0.1333)
+k = 4  mean w1^2 w2^2 = 0.0416 (exact 0.0417), mean w1^4 - w1^2 w2^2 = 0.0831 (exact 0.0833)

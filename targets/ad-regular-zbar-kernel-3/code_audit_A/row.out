@@ -1,0 +1,2 @@
+curve around 0: relative period of lambda_t at most 1.3e-16; moments of e^(NC), N = 1, k = 0, 1, 2: 9.9e-17, 0.667, 0.891
+curve around 0 and 1: relative period of lambda_t at most 2.9e-16; moments of e^(NC), N = 1, k = 0, 1, 2: 9.6e-17, 0.279, 0.372

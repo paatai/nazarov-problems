@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+J= 3  min Re V=1.3e-05  max|angle|=0.289  on E_J: max|angle|=0.240, max|grad h|=0.242   away from E: |grad h|>=0.318
+J= 5  min Re V=1.6e-06  max|angle|=0.292  on E_J: max|angle|=0.236, max|grad h|=0.233   away from E: |grad h|>=0.316
+J= 7  min Re V=1.9e-07  max|angle|=0.293  on E_J: max|angle|=0.216, max|grad h|=0.223   away from E: |grad h|>=0.315
+J= 9  min Re V=2.1e-08  max|angle|=0.293  on E_J: max|angle|=0.198, max|grad h|=0.214   away from E: |grad h|>=0.315

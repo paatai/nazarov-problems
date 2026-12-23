@@ -1,0 +1,3 @@
+beta = 0.5, largest A_r F(x)/F(x) - 1 on the grid (<= 0 means F in S_K): -3.75e-05
+theta = 0.5: sup (average/F^theta - 1)/lambda^2 for lambda = 0.2 ... 0.0125: 1.078  1.667  1.582  1.514  1.502
+theta = 0.9: sup (average/F^theta - 1)/lambda^2 for lambda = 0.2 ... 0.0125: 2.267  3.943  5.953  4.920  3.709

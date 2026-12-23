@@ -1,0 +1,57 @@
+n=3: constant (3/(n+1))^2 = 0.5625
+  inscribed regular meridian, 2 pieces       osc(a) = 0.0834  D(K) = 7.597e-02  D(IK)/D(K) = 0.3028   <G>/E: K 0.507, IK 0.682
+  inscribed regular meridian, 3 pieces       osc(a) = 0.0355  D(K) = 3.400e-02  D(IK)/D(K) = 0.1911   <G>/E: K 0.503, IK 0.626
+  inscribed regular meridian, 4 pieces       osc(a) = 0.0197  D(K) = 1.918e-02  D(IK)/D(K) = 0.1374   <G>/E: K 0.503, IK 0.595
+  inscribed regular meridian, 6 pieces       osc(a) = 0.0086  D(K) = 8.549e-03  D(IK)/D(K) = 0.0871   <G>/E: K 0.503, IK 0.563
+  inscribed regular meridian, 10 pieces      osc(a) = 0.0031  D(K) = 3.082e-03  D(IK)/D(K) = 0.0499   <G>/E: K 0.505, IK 0.537
+  inscribed regular meridian, 20 pieces      osc(a) = 0.0008  D(K) = 7.708e-04  D(IK)/D(K) = 0.0241   <G>/E: K 0.510, IK 0.518
+  inscribed random meridian, 4 pieces        osc(a) = 0.0533  D(K) = 3.899e-02  D(IK)/D(K) = 0.2508   <G>/E: K 0.502, IK 0.568
+  inscribed random meridian, 8 pieces        osc(a) = 0.0249  D(K) = 1.149e-02  D(IK)/D(K) = 0.1648   <G>/E: K 0.504, IK 0.512
+  inscribed random meridian, 16 pieces       osc(a) = 0.0133  D(K) = 5.645e-03  D(IK)/D(K) = 0.1318   <G>/E: K 0.501, IK 0.518
+  ball with two cones, t=0.5                 osc(a) = 0.1259  D(K) = 1.330e-02  D(IK)/D(K) = 0.1825   <G>/E: K 0.981, IK 0.498
+  ball without two caps, t=0.5               osc(a) = 0.1204  D(K) = 1.328e-02  D(IK)/D(K) = 0.4640   <G>/E: K 0.337, IK 0.502
+  ball with a cylindrical belt cut, t=0.5    osc(a) = 0.1049  D(K) = 4.760e-02  D(IK)/D(K) = 0.2700   <G>/E: K 0.501, IK 0.362
+  ball with two cones, t=0.25                osc(a) = 0.0315  D(K) = 9.370e-04  D(IK)/D(K) = 0.0885   <G>/E: K 0.999, IK 0.500
+  ball without two caps, t=0.25              osc(a) = 0.0314  D(K) = 9.346e-04  D(IK)/D(K) = 0.2932   <G>/E: K 0.333, IK 0.501
+  ball with a cylindrical belt cut, t=0.25   osc(a) = 0.0305  D(K) = 7.209e-03  D(IK)/D(K) = 0.1818   <G>/E: K 0.502, IK 0.365
+  ball with two cones, t=0.1                 osc(a) = 0.0050  D(K) = 2.483e-05  D(IK)/D(K) = 0.0349   <G>/E: K 1.000, IK 0.498
+  ball without two caps, t=0.1               osc(a) = 0.0050  D(K) = 2.482e-05  D(IK)/D(K) = 0.1269   <G>/E: K 0.335, IK 0.499
+  ball with a cylindrical belt cut, t=0.1    osc(a) = 0.0050  D(K) = 4.916e-04  D(IK)/D(K) = 0.0858   <G>/E: K 0.501, IK 0.372
+n=4: constant (3/(n+1))^2 = 0.3600
+  inscribed regular meridian, 2 pieces       osc(a) = 0.0792  D(K) = 9.879e-02  D(IK)/D(K) = 0.1685   <G>/E: K 0.493, IK 1.014
+  inscribed regular meridian, 3 pieces       osc(a) = 0.0347  D(K) = 4.493e-02  D(IK)/D(K) = 0.0689   <G>/E: K 0.498, IK 0.870
+  inscribed regular meridian, 4 pieces       osc(a) = 0.0194  D(K) = 2.547e-02  D(IK)/D(K) = 0.0357   <G>/E: K 0.500, IK 0.786
+  inscribed regular meridian, 6 pieces       osc(a) = 0.0086  D(K) = 1.138e-02  D(IK)/D(K) = 0.0142   <G>/E: K 0.502, IK 0.694
+  inscribed regular meridian, 10 pieces      osc(a) = 0.0031  D(K) = 4.106e-03  D(IK)/D(K) = 0.0046   <G>/E: K 0.505, IK 0.616
+  inscribed regular meridian, 20 pieces      osc(a) = 0.0008  D(K) = 1.028e-03  D(IK)/D(K) = 0.0010   <G>/E: K 0.510, IK 0.541
+  inscribed random meridian, 4 pieces        osc(a) = 0.0337  D(K) = 2.689e-02  D(IK)/D(K) = 0.0622   <G>/E: K 0.495, IK 0.841
+  inscribed random meridian, 8 pieces        osc(a) = 0.0405  D(K) = 1.477e-02  D(IK)/D(K) = 0.0517   <G>/E: K 0.508, IK 0.509
+  inscribed random meridian, 16 pieces       osc(a) = 0.0119  D(K) = 4.007e-03  D(IK)/D(K) = 0.0205   <G>/E: K 0.503, IK 0.531
+  ball with two cones, t=0.5                 osc(a) = 0.1288  D(K) = 6.636e-03  D(IK)/D(K) = 0.0522   <G>/E: K 1.496, IK 0.499
+  ball without two caps, t=0.5               osc(a) = 0.1253  D(K) = 6.628e-03  D(IK)/D(K) = 0.2466   <G>/E: K 0.253, IK 0.502
+  ball with a cylindrical belt cut, t=0.5    osc(a) = 0.1227  D(K) = 7.249e-02  D(IK)/D(K) = 0.1233   <G>/E: K 0.507, IK 0.322
+  ball with two cones, t=0.25                osc(a) = 0.0316  D(K) = 2.377e-04  D(IK)/D(K) = 0.0129   <G>/E: K 1.503, IK 0.489
+  ball without two caps, t=0.25              osc(a) = 0.0315  D(K) = 2.371e-04  D(IK)/D(K) = 0.0917   <G>/E: K 0.249, IK 0.499
+  ball with a cylindrical belt cut, t=0.25   osc(a) = 0.0301  D(K) = 1.184e-02  D(IK)/D(K) = 0.0688   <G>/E: K 0.506, IK 0.343
+  ball with two cones, t=0.1                 osc(a) = 0.0050  D(K) = 2.528e-06  D(IK)/D(K) = -0.0000   <G>/E: K 1.501, IK 0.000
+  ball without two caps, t=0.1               osc(a) = 0.0050  D(K) = 2.528e-06  D(IK)/D(K) = 0.0151   <G>/E: K 0.251, IK 0.454
+  ball with a cylindrical belt cut, t=0.1    osc(a) = 0.0050  D(K) = 8.289e-04  D(IK)/D(K) = 0.0192   <G>/E: K 0.502, IK 0.373
+n=5: constant (3/(n+1))^2 = 0.2500
+  inscribed regular meridian, 2 pieces       osc(a) = 0.0813  D(K) = 1.205e-01  D(IK)/D(K) = 0.1166   <G>/E: K 0.490, IK 1.437
+  inscribed regular meridian, 3 pieces       osc(a) = 0.0348  D(K) = 5.557e-02  D(IK)/D(K) = 0.0337   <G>/E: K 0.497, IK 1.216
+  inscribed regular meridian, 4 pieces       osc(a) = 0.0194  D(K) = 3.166e-02  D(IK)/D(K) = 0.0130   <G>/E: K 0.500, IK 1.070
+  inscribed regular meridian, 6 pieces       osc(a) = 0.0086  D(K) = 1.419e-02  D(IK)/D(K) = 0.0033   <G>/E: K 0.502, IK 0.896
+  inscribed regular meridian, 10 pieces      osc(a) = 0.0031  D(K) = 5.129e-03  D(IK)/D(K) = 0.0006   <G>/E: K 0.505, IK 0.733
+  inscribed regular meridian, 20 pieces      osc(a) = 0.0008  D(K) = 1.284e-03  D(IK)/D(K) = 0.0001   <G>/E: K 0.510, IK 0.459
+  inscribed random meridian, 4 pieces        osc(a) = 0.0951  D(K) = 4.310e-02  D(IK)/D(K) = 0.0386   <G>/E: K 0.533, IK 0.494
+  inscribed random meridian, 8 pieces        osc(a) = 0.0465  D(K) = 2.628e-02  D(IK)/D(K) = 0.0279   <G>/E: K 0.517, IK 0.536
+  inscribed random meridian, 16 pieces       osc(a) = 0.0060  D(K) = 2.681e-03  D(IK)/D(K) = 0.0011   <G>/E: K 0.502, IK 0.505
+  ball with two cones, t=0.5                 osc(a) = 0.1298  D(K) = 3.172e-03  D(IK)/D(K) = 0.0175   <G>/E: K 2.020, IK 0.499
+  ball without two caps, t=0.5               osc(a) = 0.1279  D(K) = 3.168e-03  D(IK)/D(K) = 0.1361   <G>/E: K 0.201, IK 0.501
+  ball with a cylindrical belt cut, t=0.5    osc(a) = 0.1478  D(K) = 9.643e-02  D(IK)/D(K) = 0.0715   <G>/E: K 0.507, IK 0.308
+  ball with two cones, t=0.25                osc(a) = 0.0316  D(K) = 5.799e-05  D(IK)/D(K) = 0.0021   <G>/E: K 2.009, IK 0.447
+  ball without two caps, t=0.25              osc(a) = 0.0316  D(K) = 5.781e-05  D(IK)/D(K) = 0.0270   <G>/E: K 0.199, IK 0.477
+  ball with a cylindrical belt cut, t=0.25   osc(a) = 0.0298  D(K) = 1.687e-02  D(IK)/D(K) = 0.0369   <G>/E: K 0.510, IK 0.346
+  ball with two cones, t=0.1                 osc(a) = 0.0050  D(K) = 2.480e-07  D(IK)/D(K) = -0.0000   <G>/E: K 2.001, IK 0.000
+  ball without two caps, t=0.1               osc(a) = 0.0050  D(K) = 2.479e-07  D(IK)/D(K) = -0.0001   <G>/E: K 0.201, IK 0.000
+  ball with a cylindrical belt cut, t=0.1    osc(a) = 0.0050  D(K) = 1.213e-03  D(IK)/D(K) = 0.0075   <G>/E: K 0.503, IK 0.404

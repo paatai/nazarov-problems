@@ -1,0 +1,1206 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Convex bodies with constant projections and constant maximal sections in most directions},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{quoted}[proposition]{Theorem}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\OO}{\mathbb{O}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\bS}{\mathbb{S}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\herm}{\mathcal{V}}
+\newcommand{\KK}{\mathsf{K}}
+\newcommand{\kp}{\varkappa}
+\newcommand{\vt}{\vartheta}
+\newcommand{\vr}{\varrho}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\nr}[2]{\|#1\|_{#2}}
+\newcommand{\nx}{\nabla^{C}}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\dv}{div}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\id}{id}
+
+\begin{document}
+
+\title[Constant projections and constant maximal sections]{Convex bodies with constant projections\\ and constant maximal sections in most directions}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 52A20; Secondary 52A38, 44A12, 45D05, 53C40, 58C15}
+\keywords{Convex body, maximal section, inner section function, projection function, constant brightness, Bonnesen's question, body of revolution, Nash--Moser theorem, isoparametric hypersurface, Cartan's cubic}
+
+\begin{abstract}
+For a convex body $K\subset\R^d$ and a unit vector $u$ let $P_K(u)$ be the volume of the orthogonal projection of $K$ to $u^\perp$, and let $M_K(u)$ be the largest volume of a section of $K$ by a hyperplane orthogonal to $u$. Bonnesen asked whether $K$ must be a ball if both functions are constant. This question is open in every dimension $d\ge3$, also for bodies close to a ball, and we do not answer it. We prove two results around it. First, for every $d\ge3$ there are smooth convex bodies of revolution, arbitrarily close to the unit ball but not balls, for which $P_K$ is constant and $M_K$ is equal to a smaller constant for all directions outside a set of positive but arbitrarily small measure. The same holds for sections and projections of every dimension $k\ge2$. Second, let $K$ be invariant under a closed subgroup of $O(d)$ that has an orbit of codimension at most one in the sphere, and let $P_K$ and $M_K$ be constant. Then $K$ is a ball if $d\notin\{5,8,14,26\}$, and in these four dimensions $K$ is a ball if it is close to the unit ball in the Hausdorff metric.
+In dimension $8$ the condition of closeness is not needed.
+The four dimensions belong to the groups that act transitively on the level sets of Cartan's cubic.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{s:intro}
+
+\subsection{The question}
+A \emph{convex body} is a compact convex set $K\subset\R^d$ with nonempty interior. For a unit vector $u\in\bS^{d-1}$ let
+\[
+M_K(u)=\max_{t\in\R}\vol_{d-1}\big(K\cap(u^\perp+tu)\big),\qquad P_K(u)=\vol_{d-1}(K|u^\perp),
+\]
+where $K|u^\perp$ is the orthogonal projection of $K$ to $u^\perp$. We call $M_K$ the maximal section function and $P_K$ the projection function; they are also known as the inner section function and the brightness function. A section of $K$ by a hyperplane orthogonal to $u$ projects isometrically into $K|u^\perp$, so $M_K\le P_K$.
+
+If $K$ is a ball, then both functions are constant. Bonnesen asked for the converse. The question is Problem~1 in the survey of Alfonseca, Nazarov, Ryabogin and Yaskin \cite[\S7]{ANRY23}:
+\begin{quote}
+Does there exist a convex body $K\subset\R^3$ for which all maximal sections and all projections have the same area (possibly different for sections and projections) but which is not a ball?
+\end{quote}
+The authors write that they do not know the answer ``even in a small neighborhood of the unit ball''. Nazarov, Ryabogin and Zvavitch note that ``in any dimension $d\ge3$, it is not even known whether the conditions $M_K\equiv c_1$, $P_K\equiv c_2$ are incompatible for $c_1<c_2$'' \cite[p.~2]{NRZ13}. If $c_1=c_2$, then $K$ is a ball \cite[remark after Question~10]{RYZ12}. \emph{We do not answer the question.} It remains open in every dimension $d\ge3$, also for bodies close to a ball.
+
+This paper contains two results around the question. The first one says that the two conditions are compatible, with $c_1<c_2$, for all directions outside a set of small measure. The second one says that there is no counterexample near the ball among the bodies with a large symmetry group.
+
+\subsection{Most directions}
+We write $h_K(v)=\max_{x\in K}\ip xv$ for the support function of $K$ and identify $K$ with the restriction of $h_K$ to the sphere $\bS^{d-1}$. A \emph{body of revolution} about the line $\R e$, $|e|=1$, is a convex body that is invariant under all $T\in O(d)$ with $Te=e$. Let $\kappa_j$ be the volume of the unit ball of $\R^j$.
+
+\begin{theorem}\label{t:most}
+Let $d\ge3$, $e\in\bS^{d-1}$ and $0<a_0<a_1<1$, and let $\cW$ be a neighbourhood of the constant function $1$ in $C^\infty(\bS^{d-1})$. There is $\delta>0$ such that for every $c\in(\kappa_{d-1}-\delta,\kappa_{d-1})$ there is a convex body of revolution $K\subset\R^d$ about $\R e$, not a ball, with a $C^\infty$ boundary of positive curvature and with $h_K\in\cW$, such that
+\[
+P_K(u)=\kappa_{d-1}\ \text{ for all }u\in\bS^{d-1}\qquad\text{and}\qquad M_K(u)=c\ \text{ for all }u\in\bS^{d-1}\text{ with }a_0\le|\ip ue|\le a_1 .
+\]
+\end{theorem}
+
+The case $d=3$ is the case of Bonnesen's original question. The measure of the set of the remaining directions tends to $0$ if $a_0\to0$ and $a_1\to1$. This set cannot be empty: every body of revolution satisfies $M_K(u)=P_K(u)$ for $u=\pm e$ and for $u\perp e$, because the largest section orthogonal to $e$ is a ball that contains the projections of all the others, and because the reflection in $u^\perp$ preserves $K$ if $u\perp e$. As $M_K$ and $P_K$ are continuous for these bodies, $M_K$ is not equal to $c$ in a neighbourhood of $\{\pm e\}\cup e^\perp$. So Theorem~\ref{t:most} is not a step towards a counterexample. It shows that a proof of uniqueness cannot use the directions of a compact set that avoids $\pm e$ and $e^\perp$ alone, not even for smooth bodies near the ball.
+
+The second theorem follows from the first one by an elementary argument. The angle between the line $\R e$ and a linear subspace $H$ is denoted by $\angle(e,H)\in[0,\frac\pi2]$.
+
+\begin{theorem}\label{t:lower}
+Let $2\le k<n$, $e\in\bS^{n-1}$ and $0<a_0<a_1<1$. There are a convex body of revolution $K\subset\R^n$ about $\R e$, not a ball, with a $C^\infty$ boundary of positive curvature, and constants $c_1<c_2$ such that for every $k$-dimensional linear subspace $H\subset\R^n$
+\[
+\vol_k(K|H)=c_2,\qquad\text{and}\qquad\max_{x\in\R^n}\vol_k\big(K\cap(H+x)\big)=c_1\ \text{ if }\ a_0\le\sin\angle(e,H)\le a_1 .
+\]
+\end{theorem}
+
+For a random subspace $H$ the distribution of $\sin\angle(e,H)$ is absolutely continuous. So the exceptional subspaces form a set of arbitrarily small measure in the Grassmannian if $a_0$ is close to $0$ and $a_1$ is close to $1$. For $k=1$ the theorem is false: if all projections of $K$ to lines have the length $c_2$, then $K$ has constant width and contains a chord of length $c_2$ in every direction.
+
+\subsection{Large symmetry groups}
+A counterexample to Bonnesen's question has neither a mirror hyperplane nor a centre of symmetry. If $K$ is symmetric with respect to a hyperplane $u^\perp+tu$, then $M_K(u)=P_K(u)$; so $c_1=c_2$, and $K$ is a ball \cite[Theorem~A]{CS}. If $K$ has a centre of symmetry, then $K$ is a ball because $P_K$ is constant, by Aleksandrov's projection theorem \cite[Theorem~3.3.6]{Gar06}. We consider the groups with the largest orbits.
+
+\begin{theorem}\label{t:coh}
+Let $d\ge3$, and let $\Gamma\subset O(d)$ be a closed group that has an orbit of codimension at most one in $\bS^{d-1}$. Let $K\subset\R^d$ be a $\Gamma$-invariant convex body for which $P_K$ and $M_K$ are constant.
+\begin{enumerate}
+\item[(a)] If $d\notin\{5,8,14,26\}$, then $K$ is a ball.
+\item[(b)] There is $\eps>0$, independent of $\Gamma$ and $K$, such that for $d\in\{5,8,14,26\}$ the body $K$ is a ball if $(1-\eps)B\subset K\subset(1+\eps)B$, where $B$ is the closed unit ball with centre $0$.
+\end{enumerate}
+\end{theorem}
+
+No smoothness of $K$ is assumed. The four exceptional dimensions are $d=3m+2$, $m=1,2,4,8$. They belong to the groups $SO(3)$, $SU(3)$, $Sp(3)$ and $F_4$, which act on the space of traceless Hermitian $3\times3$ matrices over $\R$, $\C$, the quaternions and the octonions. The orbits of these groups in the unit sphere are the level sets of Cartan's cubic $\tr x^3$; see Section~\ref{s:cartan}. A body with such a symmetry group need not have a mirror hyperplane or a centre of symmetry. In place of the mirror argument there is a linear relation between the projections and the central sections $A_K(u)=\vol_{d-1}(K\cap u^\perp)$ of $K$ (Proposition~\ref{p:bodies}). For $d=5$ and constant $P_K$, $M_K$ it says that
+\begin{equation}\label{e:five}
+c_2-c_1=\int_0^1\frac{M_K-A_K}{s^2}\dd s ,
+\end{equation}
+where $M_K$ and $A_K$ are regarded as functions of $s=\sqrt6\tr u^3$.
+
+In dimension $8$ closeness to the ball is not needed, and constancy near one orbit is sufficient. We write $\R^8$ for the space of traceless Hermitian complex $3\times3$ matrices with $|x|^2=\tr x^2$, on which $SU(3)$ acts by conjugation.
+
+\begin{theorem}\label{t:eight}
+Let $K\subset\R^8$ be an $SU(3)$-invariant convex body such that $P_K-M_K$ is constant in a neighbourhood of the orbit $\{u\in\bS^7:\det u=0\}$. Then $K$ is a ball.
+\end{theorem}
+
+So in Theorem~\ref{t:coh} the dimension $8$ can be removed from the list of the exceptional dimensions. Theorem~\ref{t:eight} should be compared with Theorem~\ref{t:most}: for bodies of revolution both functions can be constant, with $c_1<c_2$, for most directions; for $SU(3)$-invariant bodies this is impossible even for the directions near a single orbit.
+
+Our results say nothing about invariant bodies in $\R^5$, $\R^{14}$ and $\R^{26}$ that are not close to a ball. (Note added on 22 December 2026: for $\R^{14}$ and $\R^{26}$ this has been settled since then \cite{N110}. Closeness to the ball is not needed there either, so in Theorem~\ref{t:coh}(b) it is needed at most for $d=5$.)
+
+\subsection{What was known}\label{ss:known}
+Each of the two conditions alone has many solutions. Non-spherical convex bodies of constant brightness go back to Blaschke; see \cite{Gar06}. Bodies of revolution with constant $M_K$ that are not balls were found by Nazarov, Ryabogin and Zvavitch, first for $d=4$ \cite[Theorem~1]{NRZ13} and then for all $d\ge3$ \cite[Theorem~1]{NRZ14}; this answered a question of Klee \cite{Kle69}. Their projection functions are not constant, because a body of revolution is a ball if both functions are constant \cite[Theorem~A]{CS}. For sections of bodies of revolution in $\R^4$ by the hyperplanes that are tangent to a ball see \cite{HR26}. For the uniqueness question, whether $M_K$ and $P_K$ determine $K$, the answer is negative in every dimension $d\ge3$; see \cite{NRZ13} for even $d$ and \cite{BQ} for odd $d$. If one of the two functions is replaced by the function $A_K$ of the sections through an interior point $0$ of $K$, there are positive results. If $A_K$ and $M_K$ are constant, then $K$ is a ball \cite[Theorem~3]{MM96}. If $A_K$ and $P_K$ are constant and $d\le20$, then $K$ is a ball \cite[Theorem~1.2]{BC}.
+
+Near the ball Bonnesen's question is decided at second order, because $M_K$ and $P_K$ determine only the even part of the first-order term of $h_K$. If $h_K=1+\eps\varphi+O(\eps^2)$ and $\varphi$ is odd, then the coefficient of $\eps^2$ in $P_K-M_K$ is, up to a constant factor, the variance $V_\varphi(u)$ of the derivative $\partial_u\varphi$ on $\bS^{d-1}\cap u^\perp$; see \cite[Theorem~B]{CS} for $d=3$. It is not known whether $V_\varphi$ can be constant for an odd function $\varphi\in C^\infty(\bS^{d-1})$ that is not linear; for polynomials on $\bS^2$ this is impossible \cite[Theorem~C]{CS}. In the class of Section~\ref{s:cartan} it is impossible as well (Proposition~\ref{p:second}).
+
+The update of Gardner's book from September 2026 says about the parts (ii) and (iii) of its Problem~8.9 that they ``appear to be open'' \cite[p.~37]{Gar26}; part~(ii) is the question of this paper \cite[Section~4]{GRYZ12}. The report \cite{BIRS26} of a workshop in 2026 mentions ``the Klee and Bonnesen problems'' among the problems that have been resolved, without a statement or a reference; we understand this as a reference to \cite{NRZ13,NRZ14}. As far as we know, the theorems of this paper are new.
+
+\subsection{Ideas of the proofs}\label{ss:ideas}
+\emph{Theorem~\ref{t:most}.} For a body of revolution let $p(y)$ be the radius of curvature in the directions of the parallels, as a function of the latitude $y=\ip ve$ of the outer normal $v$. The function $P_K$ is constant if $p(y)^{d-1}+p(-y)^{d-1}=2$. This leaves one free function $w$ on $[0,1]$: we take $p(\pm y)^{d-1}=1\pm\eps w(y)$. Then $M_K=\kappa_{d-1}+\eps^2\Psi(\eps,w)$, where $\Psi$ is smooth up to $\eps=0$, and the leading term is a variance:
+\[
+\Psi(0,w)=-\tfrac12|\bS^{d-2}|\,(1-S^2)\Var g(St),\qquad S=\sqrt{1-\ip ue^2},\quad g'(y)=-\frac{w'(y)}{(d-1)y},
+\]
+where $t\in[0,1]$ is random with a density proportional to $(1-t^2)^{(d-4)/2}$. So we need a function $g$ with $\Var g(St)=(1-S^2)^{-1}$ on a given interval. In Section~\ref{s:second} we rewrite this equation with a \emph{positive} kernel $\KK$:
+\begin{equation}\label{e:intro}
+\iint G(S\alpha)\big(G(S)-G(S\beta)\big)\KK(\alpha,\beta)\dd\alpha\dd\beta=f(S),\qquad G(S)=Sg'(S),
+\end{equation}
+where $f\ge0$ is given. This is a Volterra equation with a maximum principle. For a suitable start near $0$ it has a solution $G\ge0$, $G\not\equiv0$, up to the right end of the interval. In particular $g(S)-\E g(St)>0$ on the interval.
+
+This inequality is what we need for the exact equation. The maximal section orthogonal to $u$ has two ends in the plane of $e$ and $u$. The latitudes of the normals at the two ends are $y_+$ and $-y_-$, and $y_--y_+=2\eps(1-S^2)\big(g(S)-\E g(St)\big)+O(\eps^2)$. The linearization of the equation $\Psi(\eps,w)=\mathrm{const}$ compares the values of a fractional integral of the unknown function at $y_-$ and at $y_+$. So it is a difference equation with a step of order $\eps$, and the step has a fixed direction. In a norm with an exponential weight the step is a contraction with the factor $1-c\eps$, while the right side has the factor $\eps$. Hence there is a right inverse with bounds that do not depend on $\eps$. A Nash--Moser theorem with constants that are uniform in $\eps$ gives exact solutions for all small $\eps>0$.
+
+\emph{Theorem~\ref{t:coh}.} By the theorems of M\"unzner and Cartan on isoparametric hypersurfaces the only case that is not settled by a centre of symmetry or by a mirror hyperplane is the case of the four groups above. Let $\Lambda(x)$ be the difference of the largest and the smallest eigenvalue of $x$. This function is linear on each Weyl chamber, and a boundary point of an invariant convex body and its outer normal lie in the same chamber. So the divergence theorem gives $\int\Lambda\dd S_K=\int_K\Delta\Lambda$, where $S_K$ is the surface area measure. This is a linear relation between $P_K$ and $A_K$. We compute it explicitly from the Laplace transform of the cone of positive definite matrices. If $P_K$ and $M_K$ are constant, it expresses the mean value of $P_K-A_K$ by the function $M_K-A_K$. Let $I$ be the mean value of $|\nabla\vr|^2$ on the sphere, multiplied by $\frac12\kappa_{d-1}$, where $\vr$ is the radial function of $K$. Near the ball the mean value of $P_K-A_K$ is at least $(1-o(1))I$, while the expression in $M_K-A_K$ is at most $(\Theta+o(1))I$ with a constant $\Theta<1$, by an estimate in spherical harmonics. So $I=0$.
+
+\emph{Theorem~\ref{t:eight}.} For $SU(3)$ the formula of Harish-Chandra makes all quantities explicit in the plane of diagonal matrices. The linear relation says that a second derivative of $P_K-A_K$ at the orbit $\{\det u=0\}$ is $9$ times the value of $P_K-A_K$ there, while the Cauchy--Schwarz inequality bounds the corresponding derivative of $M_K-A_K$ by $4$ times this value.
+
+\subsection{Organization}
+Sections~\ref{s:rev}--\ref{s:exact} contain the proofs of Theorems~\ref{t:most} and~\ref{t:lower}. Theorem~\ref{t:coh} is proved in Section~\ref{s:cartan} and
+Theorem~\ref{t:eight} in Section~\ref{s:eight}. These sections do not use Sections~\ref{s:rev}--\ref{s:exact}.
+The appendix contains a proof of the Nash--Moser theorem in the form that we need.
+
+\section{Bodies of revolution}\label{s:rev}
+
+In Sections~\ref{s:rev}--\ref{s:exact} we fix $d\ge3$ and $e\in\bS^{d-1}$, and we put $\nu=\frac{d-2}2>0$. The formulas in this section are essentially contained in \cite[Section~2]{BQ}; we include the short proofs. A \emph{box} is a product of finitely many compact intervals. The norm of $C^k$ on a box or on $\R$ is denoted by $\nr\cdot k$.
+
+\subsection{Formulas}
+For $H\in C^\infty[-1,1]$ let
+\[
+p_H=H-yH',\qquad q_H=p_H+(1-y^2)H'',\qquad X_H=yH+(1-y^2)H' .
+\]
+Differentiation gives
+\begin{equation}\label{e:pqX}
+X_H'=q_H,\qquad p_H'=-yH'',\qquad\big((1-y^2)p_H^2\big)'=-2y\,p_Hq_H .
+\end{equation}
+For $0<S<1$ and $\tau\in\R$ let
+\begin{equation}\label{e:N}
+\begin{gathered}
+N_H(S,\tau,y)=S^2(1-y^2)p_H(y)^2-(1-S^2)(\tau-X_H(y))^2,\\
+A_H(S,\tau)=\kappa_{d-2}\,S^{1-d}\int_{-1}^1N_H(S,\tau,y)_+^\nu\,q_H(y)\dd y .
+\end{gathered}
+\end{equation}
+
+\begin{lemma}\label{l:rev}
+Let $p_H>0$ and $q_H>0$ on $[-1,1]$.
+\begin{enumerate}
+\item[(a)] The function $v\mapsto H(\ip ve)$ on $\bS^{d-1}$ is the support function of a convex body of revolution $K_H$ about $\R e$ with a $C^\infty$ boundary of positive curvature. The point of $\partial K_H$ with the outer normal $v=ye+\sqrt{1-y^2}\,\omega$, $\omega\in\bS^{d-1}\cap e^\perp$, is $X_H(y)e+\sqrt{1-y^2}\,p_H(y)\omega$, and the principal radii of curvature at this point are $p_H(y)$, $d-2$ times, and $q_H(y)$.
+\item[(b)] If $p_H(y)^{d-1}+p_H(-y)^{d-1}=2$ for all $y$, then $P_{K_H}\equiv\kappa_{d-1}$.
+\item[(c)] If $u\in\bS^{d-1}$ and $s=\ip ue=\sqrt{1-S^2}$, $0<S<1$, then $\vol_{d-1}\big(K_H\cap(u^\perp+s\tau u)\big)=A_H(S,\tau)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The gradient at $v$ of the positively $1$-homogeneous extension of $H(\ip ve)$ is $H(y)v+H'(y)(e-yv)$, and this is the stated point. By \eqref{e:pqX} its differential multiplies the vectors orthogonal to $e$ and $\omega$ by $p_H(y)$, and the tangent vector of the meridian by $q_H(y)$. So the second differential of the extension is positive definite on $v^\perp$, and (a) follows; see \cite[Section~2.5]{Sch14}.
+
+(b) The surface area measure of $K_H$ has the density $p_H^{d-2}q_H$ at the latitude $y=\ip ve$. Let $\Theta=p_H^{d-1}$. By \eqref{e:pqX} this density is $\Theta-(1-y^2)\Theta'/((d-1)y)$ for $y\ne0$. If $\Theta-1$ is odd, then the density minus $1$ is odd. So Cauchy's formula gives $P_{K_H}(u)=\frac12\int_{\bS^{d-1}}|\ip uv|\dd v=\kappa_{d-1}$.
+
+(c) Let $u=se+S\omega$ with $\omega\perp e$. The points $x\in K_H$ with $\ip xe=X_H(y)$ form a ball of dimension $d-1$ with the radius $\sqrt{1-y^2}\,p_H(y)$ and its centre on $\R e$. The equation $\ip xu=s\tau$ means $\ip x\omega=s(\tau-X_H(y))/S$ on this ball. So the intersection is a ball of dimension $d-2$ with the squared radius $S^{-2}N_H(S,\tau,y)$, or empty. The volume element of the hyperplane is $S^{-1}\dd X_H(y)$ times the $(d-2)$-dimensional volume element, and $\dd X_H=q_H\dd y$.
+\end{proof}
+
+\subsection{Maximal sections near the ball}
+
+\begin{lemma}\label{l:near}
+Let $0<S_*<S^*<1$. There are $\tau_*>0$, an integer $r_0$ and a neighbourhood $\cN$ of the constant $1$ in $C^{r_0}[-1,1]$ such that the following holds for all $H\in\cN\cap C^\infty[-1,1]$ and all $(S,\tau)$ in $R=[S_*,S^*]\times[-\tau_*,\tau_*]$.
+\begin{enumerate}
+\item[(i)] $\frac12<p_H<2$ and $\frac12<q_H<2$ on $[-1,1]$.
+\item[(ii)] $\{y\in[-1,1]:N_H(S,\tau,y)>0\}=(-y_-,y_+)$ with $y_\pm=y_\pm^H(S,\tau)\in(0,1)$, and $N_H(S,\tau,\pm y)=(y_\pm-y)\,Q_\pm(S,\tau,y)$ for $0\le y\le1$ with $Q_\pm=Q_\pm^H>0$.
+\item[(iii)] $\partial_\tau A_H(S,\cdot)$ has exactly one zero $\tau_H(S)$ in $(-\tau_*,\tau_*)$, and $M_{K_H}(u)=A_H(S,\tau_H(S))$ if $\ip ue=\sqrt{1-S^2}$.
+\item[(iv)] For $G\in C^\infty[-1,1]$
+\begin{equation}\label{e:var}
+\frac{\partial}{\partial r}\Big|_{r=0}A_{H+rG}(S,\tau)=2\nu\kappa_{d-2}\,S^{3-d}\int_{-y_-}^{y_+}N_H(S,\tau,y)^{\nu-1}\,p_H(y)\,q_H(y)\,G(y)\dd y .
+\end{equation}
+\end{enumerate}
+The functions $y_\pm^H$, $Q_\pm^H$, $A_H$ and $\tau_H$ are of class $C^\infty$.
+\end{lemma}
+
+\begin{proof}
+For $H=1$ we have $N_1=S^2-y^2+2(1-S^2)\tau y-(1-S^2)\tau^2$, so $N_1(S,0,y)=S^2-y^2$. If $\tau_*$ and $\cN$ are small, then (i) holds and $N_H$ is close to $S^2-y^2$ in $C^1$, uniformly on $R$. So $N_H>0$ for $|y|\le\frac12S_*$, $\pm\partial_yN_H<-\frac12S_*$ for $\frac12S_*\le\pm y\le1$, and $N_H<0$ for $y=\pm1$. This gives the first part of (ii). The function $Q_\pm(S,\tau,y)=-\int_0^1\partial_\rho[N_H(S,\tau,\pm\rho)]_{\rho=y+\lambda(y_\pm-y)}\dd\lambda$ is smooth. It is positive because $N_H$ and $y_\pm-y$ have the same sign, and $Q_\pm=|\partial_yN_H|$ at $y=y_\pm$.
+
+For $j>-1$ and a smooth function $G$ of $(S,\tau,y)$ we have
+\begin{equation}\label{e:fold}
+\int_0^{y_+}N_H^{\,j}\,G\dd y=y_+^{\,j+1}\int_0^1(1-\lambda)^j\,\big[Q_+^{\,j}G\big](S,\tau,\lambda y_+)\dd\lambda ,
+\end{equation}
+and this is a smooth function of $(S,\tau)$; the integral over $[-y_-,0]$ is treated in the same way. So $A_H$ and $D_H(S,\tau)=\int_{-y_-}^{y_+}N_H^{\nu-1}(\tau-X_H)q_H\dd y$ are smooth. We may differentiate \eqref{e:N} with respect to $\tau$ under the integral: for fixed $y$ the function $\tau\mapsto(N_H)_+^\nu$ is absolutely continuous, and its derivative is integrable in $(\tau,y)$ by \eqref{e:fold}. This gives $\partial_\tau A_H=-2\nu\kappa_{d-2}(1-S^2)S^{1-d}D_H$. For $H=1$ we substitute $y=(1-S^2)\tau+Y$ and obtain
+\[
+D_1(S,\tau)=S^2\tau\int\big(S^2-S^2(1-S^2)\tau^2-Y^2\big)_+^{\nu-1}\dd Y=S^2\tau\,\big(S^2-S^2(1-S^2)\tau^2\big)^{\nu-\frac12}\,\mathrm B(\tfrac12,\nu),
+\]
+which has a positive derivative in $\tau$ if $\tau_*$ is small. As $D_H$ is close to $D_1$ in $C^1(R)$, it has exactly one zero $\tau_H(S)$, and there $\partial_\tau A_H$ changes its sign from $+$ to $-$. By the Brunn--Minkowski theorem, $t\mapsto\vol_{d-1}(K_H\cap(u^\perp+tu))^{1/(d-1)}$ is concave where it is positive. So by Lemma~\ref{l:rev}(c) the critical point gives the maximum.
+
+(iv) As before we may differentiate under the integral. Let $\delta p=G-yG'$, $\delta X=yG+(1-y^2)G'$ and $\delta q=(\delta X)'$ be the derivatives of $p_H$, $X_H$ and $q_H$. Since $N^\nu\delta X$ vanishes at $-y_-$ and $y_+$, an integration by parts gives
+\[
+\int\big(\nu N^{\nu-1}\delta N\,q+N^\nu\delta q\big)\dd y=\nu\int N^{\nu-1}\big(q\,\delta N-\partial_yN\,\delta X\big)\dd y .
+\]
+We have $\delta N=2S^2(1-y^2)p\,\delta p+2(1-S^2)(\tau-X)\delta X$, and $\partial_yN=-2S^2y\,pq+2(1-S^2)(\tau-X)q$ by \eqref{e:pqX}. So the bracket on the right is $2S^2pq\,\big((1-y^2)\delta p+y\,\delta X\big)=2S^2pq\,G$.
+\end{proof}
+
+We write $y_\pm^H(S)=y_\pm^H(S,\tau_H(S))$. These are, up to the sign, the latitudes of the outer normals at the two ends of the maximal section in the plane of $e$ and $u$.
+
+\subsection{Bodies with constant projections}
+Let $w\in C^\infty[0,1]$ vanish near $0$, and let $\eps\in\R$ with $|\eps|\,\nr w0<1$. Put
+\begin{equation}\label{e:Hw}
+p(\pm y)=(1\pm\eps w(y))^{\frac1{d-1}}\quad(0\le y\le1),\qquad H_{\eps,w}(y)=1-y\int_0^y\frac{p(t)-1}{t^2}\dd t .
+\end{equation}
+For $y\ne0$ we have $p_H=-y^2(H/y)'$; so $p_H=p$ for $H=H_{\eps,w}$. If $p_H,q_H>0$, then $K_{\eps,w}:=K_{H_{\eps,w}}$ is a body as in Lemma~\ref{l:rev}(a), and
+\begin{equation}\label{e:Pconst}
+P_{K_{\eps,w}}\equiv\kappa_{d-1}
+\end{equation}
+by Lemma~\ref{l:rev}(b). Moreover $H_{0,w}=1$ and
+\begin{equation}\label{e:reflect}
+H_{-\eps,w}(y)=H_{\eps,w}(-y).
+\end{equation}
+So $K_{-\eps,w}$ is the mirror image of $K_{\eps,w}$ in $e^\perp$. By \eqref{e:reflect}, $N_{H_{-\eps,w}}(S,-\tau,-y)=N_{H_{\eps,w}}(S,\tau,y)$, hence
+\begin{equation}\label{e:ends}
+\tau_{H_{-\eps,w}}=-\tau_{H_{\eps,w}},\qquad y_-^{H_{\eps,w}}(S)=y_+^{H_{-\eps,w}}(S).
+\end{equation}
+
+\subsection{Tame maps}\label{ss:tame}
+We use the terminology of Hamilton \cite[Part~II]{Ham82}. Let $\Phi$ be a map from an open subset of a space $\R\times C^\infty(Q')$ or $C^\infty(Q')$ to $C^\infty(Q)$, where $Q$ and $Q'$ are boxes or $\R$ (with bounded derivatives). It is \emph{smooth tame} if it is of class $C^\infty$ and if for every $j\ge0$ and every point there are a neighbourhood, an integer $r$ and constants $C_k$ such that on this neighbourhood
+\[
+\nr{D^j\Phi(f)(h_1,\dots,h_j)}k\le C_k\big(1+\nr f{k+r}+\nr{h_1}{k+r}+\dots+\nr{h_j}{k+r}\big)\qquad(k\ge0)
+\]
+if $\nr{h_i}r\le1$ for all $i$. We use the following rules.
+\begin{enumerate}
+\item[(T1)] Linear maps $L$ with $\nr{Lf}k\le C_k\nr f{k+r}$ for all $k$ are smooth tame, and so are compositions, sums and products of smooth tame maps \cite[Theorems~II.2.1.5 and~II.2.1.6]{Ham82}.
+\item[(T2)] $f\mapsto F(\cdot,f(\cdot))$ is smooth tame if $F$ is a smooth function \cite[Theorem~II.2.2.6]{Ham82}, and so is the composition $(f,\varphi)\mapsto f(\cdot,\varphi(\cdot))$ \cite[Theorem~II.2.3.3]{Ham82}.
+\item[(T3)] Suppose that $f(z,\cdot)$ has exactly one zero $b_f(z)$ in an interval $[b_1,b_2]$, that $b_1<b_f(z)<b_2$ and $\partial_bf\ne0$ at this zero, for all $z\in Q$ and all $f$ in an open set of $C^\infty(Q\times[b_1,b_2])$. Then $f\mapsto b_f\in C^\infty(Q)$ is smooth tame.
+\end{enumerate}
+For (T3) one differentiates $f(z,b_f(z))=0$. With the interpolation inequalities this gives $\nr{b_f}{k+1}\le C_k(1+\nr f{k+1}+\nr{b_f}k)$ and hence the tame estimate; the derivative of $f\mapsto b_f$ in the direction $h$ is $-h(z,b_f)/\partial_bf(z,b_f)$, and one proceeds by induction (see \cite[Lemma~7.4]{BQ}).
+
+The parameter $\eps$ is always a part of the argument. Suppose that $\Phi(\eps,w)$ is smooth tame near $(0,w_0)$ and that $\Phi(0,w)=0$ for all $w$. Then $\eps^{-1}\Phi(\eps,w)=\int_0^1(\partial_\eps\Phi)(\lambda\eps,w)\dd\lambda$ is smooth tame near $(0,w_0)$, too, and all estimates are uniform for $|\eps|<\eps_1$ with some $\eps_1>0$.
+
+If $w$ varies in the set of functions that vanish on a fixed interval $[0,y_1]$, then $(\eps,w)\mapsto H_{\eps,w}$ is smooth tame by \eqref{e:Hw}. By the proof of Lemma~\ref{l:near} and (T1)--(T3) the functions $y_\pm^H$, $Q_\pm^H$, $A_H$, $\tau_H$ and $y_\pm^H(\cdot,\tau_H(\cdot))$ depend on $H\in\cN\cap C^\infty[-1,1]$ in a smooth tame way.
+
+\section{The limit \texorpdfstring{$\eps\to0$}{epsilon to 0}}\label{s:limit}
+
+Let $0<S_*<S^*<1$, and let $(\eps,w)$ be such that $H=H_{\eps,w}\in\cN$, where $\cN$ is the neighbourhood of Lemma~\ref{l:near}. Let
+\[
+\cM(\eps,w)(S)=A_H(S,\tau_H(S)),\qquad S\in[S_*,S^*].
+\]
+This is the value of $M_{K_{\eps,w}}(u)$ if $\ip ue=\sqrt{1-S^2}$. We have $\cM(0,w)=\kappa_{d-1}$, and $\cM(-\eps,w)=\cM(\eps,w)$ by \eqref{e:reflect}. So
+\begin{equation}\label{e:Psi}
+\cM(\eps,w)=\kappa_{d-1}+\eps^2\Psi(\eps,w),\qquad\Psi(\eps,w)=\int_0^1(1-\lambda)\,(\partial_\eps^2\cM)(\lambda\eps,w)\dd\lambda ,
+\end{equation}
+and $\Psi$ is a smooth tame map with values in $C^\infty[S_*,S^*]$, also at $\eps=0$. We compute $\Psi(0,w)$ and the first-order difference of the two ends.
+
+Let $t$ be a random variable in $[0,1]$ with the density $\rho(t)=c_d(1-t^2)^{\frac{d-4}2}$. Unless stated otherwise, $\E$ and $\Var$ refer to $t$. If $\omega$ is a random point of $\bS^{d-2}$, then the absolute value of a coordinate of $\omega$ has the density $\rho$.
+
+\begin{lemma}\label{l:limit}
+Let $w\in C^\infty[0,1]$ vanish near $0$, and let $g(z)=-\frac1{d-1}\int_0^zw'(s)\frac{\dd s}s$. For $S\in[S_*,S^*]$
+\begin{gather}
+\Psi(0,w)(S)=-\tfrac12|\bS^{d-2}|\,(1-S^2)\Var g(St),\label{e:Psi0}\\
+y_-^{H_{\eps,w}}(S)-y_+^{H_{\eps,w}}(S)=2\eps(1-S^2)\big(g(S)-\E g(St)\big)+O(\eps^2)\qquad(\eps\to0).\label{e:lag}
+\end{gather}
+\end{lemma}
+
+\begin{proof}
+Let $H=H_{\eps,w}$, $K=K_{\eps,w}$, and let $x(v)$ be the point of $\partial K$ with the outer normal $v$. We have $p(\pm t)-1=\pm\frac{\eps w(t)}{d-1}+O(\eps^2)$ and $H'(y)=-\int_0^y\frac{p-1}{t^2}\dd t-\frac{p(y)-1}y$. Since $\int_0^y\frac w{t^2}\dd t+\frac{w(y)}y=\int_0^yw'(t)\frac{\dd t}t$, this gives $H'(y)=\eps g(|y|)+O(\eps^2)$ on $[-1,1]$.
+
+Let $u\in\bS^{d-1}$ with $s=\ip ue=\sqrt{1-S^2}$, and let $\Sigma=\bS^{d-1}\cap u^\perp$. We write $v=\cos\psi\,\omega+\sin\psi\,u$ with $\omega\in\Sigma$, $|\psi|\le\frac\pi2$. For fixed $\omega$ the derivative of $\psi\mapsto\ip{x(v)}u$ is $\cos\psi$ times the value of the second differential of $h_K$ at $v$ on the unit tangent vector $\partial_\psi v$; so it is positive, and it is $1+O(\eps+|\psi|)$. For $\psi=0$ we have $\ip{x(\omega)}u=sH'(\ip\omega e)=\eps s\,g(|\ip\omega e|)+O(\eps^2)$ by the formula for $x(v)$ in the proof of Lemma~\ref{l:rev}. So for $|T|\le C$ the equation $\ip{x(v)}u=\eps sT$ has the solution
+\begin{equation}\label{e:psi}
+\psi_T(\omega)=\eps s\big(T-g(|\ip\omega e|)\big)+O(\eps^2),
+\end{equation}
+uniformly in $\omega$ and $T$. The surface area measure of $K$ has a density $F=1+O(\eps)$. By the divergence theorem for the constant vector field $u$, the volume of the section $K\cap(u^\perp+\eps sTu)$ is the integral of $\ip vu F(v)$ over $\{\ip{x(v)}u>\eps sT\}$, and $P_K(u)$ is the integral over $\{\ip vu>0\}$. With $dv=\cos^{d-2}\psi\dd\psi\dd\omega$ we obtain
+\begin{equation}\label{e:defect}
+P_K(u)-\vol_{d-1}\big(K\cap(u^\perp+\eps sTu)\big)=\int_\Sigma\int_0^{\psi_T(\omega)}\sin\psi\cos^{d-2}\psi\,F\dd\psi\dd\omega=\frac{\eps^2s^2}2\int_\Sigma\big(T-g(|\ip\omega e|)\big)^2\dd\omega+O(\eps^3).
+\end{equation}
+On $\Sigma$, which is a sphere of dimension $d-2$, $|\ip\omega e|$ is distributed like $St$. So the integral on the right is $|\bS^{d-2}|\,\E(T-g(St))^2$. It is large if $|T|$ is large; as the volume of the section, raised to the power $\frac1{d-1}$, is a concave function of $T$, the maximal section belongs to a bounded number $T=T_\eps$, and $T_\eps\to\E g(St)$ as $\eps\to0$. This proves \eqref{e:Psi0}, because $P_K(u)=\kappa_{d-1}$ and $s^2=1-S^2$.
+
+Let $u=se+S\omega_0$, and let $\pm\omega_1=\pm(Se-s\omega_0)$ be the two points of $\Sigma$ in the plane of $e$ and $u$. The two ends of the maximal section in this plane have the normals $\pm\cos\psi\,\omega_1+\sin\psi\,u$ with $\psi=\psi_T(\pm\omega_1)$. By \eqref{e:psi} their latitudes are $\pm S+s\,\psi_T(\pm\omega_1)+O(\eps^2)=\pm S+\eps s^2(T_\eps-g(S))+O(\eps^2)$. These numbers are $y_+^H(S)$ and $-y_-^H(S)$. So the difference in \eqref{e:lag} is $2\eps s^2(g(S)-T_\eps)+O(\eps^2)$. It is a smooth function of $\eps$, and $T_\eps\to\E g(St)$.
+\end{proof}
+
+\section{The second-order equation}\label{s:second}
+
+By Lemma~\ref{l:limit} we need functions $g$ for which $\Var g(St)$ is equal to $(1-S^2)^{-1}$ and $g(S)-\E g(St)$ has no zero. In this section we prove that they exist.
+
+\begin{proposition}\label{p:g}
+Let $d\ge3$ and $0<S_0<S_1<1$. There is a function $g\in C^\infty[0,1]$ that vanishes near $0$ such that for all $S\in[S_0,S_1]$
+\[
+\Var g(St)=\frac1{1-S^2}\qquad\text{and}\qquad g(S)-\E g(St)>0 .
+\]
+\end{proposition}
+
+\subsection{A positive kernel}
+Let $\cA f(S)=\E f(St)=\int_0^1f(St)\rho(t)\dd t$, $\mu_a=\E t^a$ for $a\ge0$, and $P(\alpha)=\int_0^\alpha\rho$. We put $\vt=S\frac{\dd}{\dd S}$. We extend $\rho$ to an even function on $[-1,1]$; so $\frac12\rho$ is a probability density. For $0<b\le1$ let $\cG_b$ be the space of all continuous functions on $(0,b]$ that vanish near $0$. For $G\in\cG_b$ let
+\[
+g(z)=\int_0^zG(s)\frac{\dd s}s,\qquad W[G](S)=g(S)-\E g(St)=\int_0^1G(S\alpha)\frac{P(\alpha)}\alpha\dd\alpha\qquad(0<S\le b).
+\]
+
+\begin{lemma}\label{l:kernel}
+There is a measurable function $\KK>0$ on $(0,1)^2$ with $\int_0^1\KK(\alpha,\beta)\dd\beta=P(\alpha)/\alpha$ for almost every $\alpha$, such that for all $b\in(0,1]$, $G\in\cG_b$ and $S\in(0,b]$
+\begin{equation}\label{e:kernel}
+\tfrac12\Var g(St)=\cA\Big[\int_0^{\,\cdot}\cE[G](s)\frac{\dd s}s\Big](S),\qquad\cE[G](S)=\int_0^1\!\!\int_0^1G(S\alpha)\big(G(S)-G(S\beta)\big)\KK(\alpha,\beta)\dd\alpha\dd\beta .
+\end{equation}
+\end{lemma}
+
+Note that $\iint\KK=\int_0^1P(\alpha)\frac{\dd\alpha}\alpha=-\E\log t<\infty$. We have $\cE[G]=G\,W[G]-R[G]$ with
+\begin{equation}\label{e:R}
+R[G](S)=\int_0^1\!\!\int_0^1G(S\alpha)G(S\beta)\,\KK(\alpha,\beta)\dd\alpha\dd\beta .
+\end{equation}
+
+\begin{proof}
+\emph{Step 1: reduction to moments.} We claim that it is sufficient to find a measurable $\KK>0$ with
+\begin{equation}\label{e:moments}
+\iint\alpha^a\beta^b\,\KK(\alpha,\beta)\dd\alpha\dd\beta=\frac1a\Big(\frac{\mu_a\mu_b}{\mu_{a+b}}-\mu_a\Big)\qquad(a\ge1,\ b\ge0\text{ integers}).
+\end{equation}
+For $b=0$ the right side is $\frac{1-\mu_a}a=\int_0^1\alpha^{a-1}P(\alpha)\dd\alpha$. As the moments determine a finite measure on $[0,1]$, this gives the formula for $\int\KK\dd\beta$. Let $G(z)=\sum_{a=1}^nA_az^a$. By \eqref{e:moments}
+\[
+\cE[G](S)=\sum_{a,b}A_aA_bS^{a+b}\,\frac1a\Big(1-\frac{\mu_a\mu_b}{\mu_{a+b}}\Big),\qquad\cA\Big[\int_0^{\,\cdot}\cE[G]\frac{\dd s}s\Big](S)=\sum_{a,b}\frac{A_aA_b}{a(a+b)}S^{a+b}\big(\mu_{a+b}-\mu_a\mu_b\big).
+\]
+We symmetrize in $a$ and $b$. Since $\frac12\big(\frac1a+\frac1b\big)\frac1{a+b}=\frac1{2ab}$, the last sum is $\frac12\Var g(St)$ with $g(z)=\sum_aA_az^a/a$. For $G\in\cG_b$ we choose polynomials $p_j$ that converge to $G(z)/z$ uniformly on $[0,b]$. For $G_j(z)=zp_j(z)$ we have $|G_j(z)-G(z)|\le\delta_jz$ with $\delta_j\to0$ and $|\cE[G_j](S)-\cE[G](S)|\le C\delta_jS^2$. So both sides of \eqref{e:kernel} for $G_j$ converge to those for $G$.
+
+\emph{Step 2: $d=3$.} Here $\rho(t)=\frac2\pi(1-t^2)^{-1/2}$. For $a>0$ the substitution $\tau^2=y$ and an integration by parts give
+\begin{equation}\label{e:abel}
+\int_0^1(1-\tau^a)\frac{\tau\dd\tau}{(1-\tau^2)^{3/2}}=-1+\frac a2\,\mathrm B\big(\tfrac a2,\tfrac12\big)=\frac1{\mu_a}-1 .
+\end{equation}
+Let $\KK$ be the density of the image of the measure $1_{\{\tau<\tau'\}}\,\tau(1-\tau^2)^{-3/2}\rho(t)\rho(t')\dd\tau\frac{\dd\tau'}{\tau'}\dd t\dd t'$ on $(0,1)^4$ under the map $(\tau,\tau',t,t')\mapsto(\alpha,\beta)=(\tau't',\tau t)$. For given $\alpha,\beta\in(0,1)$ there are $\tau<\tau'<1$ with $\tau>\beta$, $\tau'>\alpha$; so $\KK>0$. Its moments are
+\[
+\mu_a\mu_b\int_0^1\tau^b\,\frac{1-\tau^a}a\,\frac{\tau\dd\tau}{(1-\tau^2)^{3/2}}=\frac{\mu_a\mu_b}a\Big(\frac1{\mu_{a+b}}-\frac1{\mu_b}\Big),
+\]
+by \eqref{e:abel} for the exponents $a+b$ and $b$ (for $b=0$ both sides of \eqref{e:abel} are $0$ if the middle term is omitted). This is \eqref{e:moments}.
+
+\emph{Step 3: $d\ge4$, the kernel.} Now $\rho$ is continuous on $[-1,1]$, positive on $(-1,1)$, even, and nonincreasing on $[0,1]$. For $\alpha,\beta\in[0,1]$ let
+\[
+F(\alpha,\beta)=\frac1\pi\int_0^\pi\rho\big(\alpha\beta+\sqrt{1-\alpha^2}\sqrt{1-\beta^2}\cos\psi\big)\dd\psi,\qquad U(\alpha,\beta)=\int_0^\alpha F(a,\beta)\dd a .
+\]
+These functions have the following meaning. Let $\zeta,e_2\in\bS^2$ with $\ip\zeta{e_2}=\beta$, and let $e_1\in\bS^2$ be random with the density $\rho(\ip{e_1}{e_2})$ with respect to the normalized surface measure; this is a probability density, because $\ip{e_1}{e_2}$ is uniformly distributed in $[-1,1]$ for the surface measure. In spherical coordinates with the pole $\zeta$ we see that $F(\cdot,\beta)$ is the density and $U(\cdot,\beta)$ the distribution function of $|\ip\zeta{e_1}|$. In particular
+\begin{equation}\label{e:Uends}
+U(1,\beta)=1,\qquad U(\alpha,1)=P(\alpha).
+\end{equation}
+We claim that $U(\alpha,\cdot)$ is of class $C^1$ on $[0,1)$, and with $c=\sqrt{1-\alpha^2}\sqrt{1-\beta^2}$
+\begin{equation}\label{e:dU}
+\partial_\beta U(\alpha,\beta)=\frac1\pi\sqrt{\frac{1-\alpha^2}{1-\beta^2}}\int_0^{\pi/2}\big[\rho(\alpha\beta-c\cos\psi)-\rho(\alpha\beta+c\cos\psi)\big]\cos\psi\dd\psi\ \ge\ 0 .
+\end{equation}
+The inequality is clear: $|\alpha\beta-c\cos\psi|\le\alpha\beta+c\cos\psi$, and $\rho$ is even and nonincreasing on $[0,1]$. For the formula let first $\rho$ be any even function of class $C^1$ on $[-1,1]$, and let $x=a\beta+\sqrt{1-a^2}\sqrt{1-\beta^2}\cos\psi$. A direct computation shows
+\[
+\sqrt{1-\beta^2}\,\partial_\beta[\rho(x)]+\partial_a\big[\sqrt{1-a^2}\cos\psi\,\rho(x)\big]+\frac a{\sqrt{1-a^2}}\,\partial_\psi\big[\sin\psi\,\rho(x)\big]=0 .
+\]
+We integrate over $0<\psi<\pi$ and $0<a<\alpha$. The last term gives $0$. The second term gives nothing at $a=0$, because $\rho$ is even. Hence $\sqrt{1-\beta^2}\,\partial_\beta U(\alpha,\beta)=-\frac1\pi\sqrt{1-\alpha^2}\int_0^\pi\cos\psi\,\rho(\alpha\beta+c\cos\psi)\dd\psi$, and this is \eqref{e:dU}. For a continuous even function $\rho$ we approximate $\rho$ uniformly by even functions of class $C^1$; both sides of \eqref{e:dU} converge uniformly for $\beta$ in compact subsets of $[0,1)$. Let
+\begin{equation}\label{e:Kdef}
+\KK(\alpha,\beta)=F(\alpha,\beta)+\frac\beta\alpha\,\partial_\beta U(\alpha,\beta)\ \ge\ F(\alpha,\beta)>0 .
+\end{equation}
+
+\emph{Step 4: $d\ge4$, the moments.} Let $M(a,b)=\iint\alpha^a\beta^bF(\alpha,\beta)\dd\alpha\dd\beta$. We claim that
+\begin{equation}\label{e:product}
+\mu_a\mu_b=(1+a+b)\,\mu_{a+b}\,M(a,b)\qquad(a,b\ge0).
+\end{equation}
+Let $X$ be a standard Gaussian vector in $\R^{d-1}$, and let $\omega,\omega'$ be independent random points of $\bS^{d-2}$, independent of $X$. For fixed $X\ne0$ the numbers $|\ip X\omega|/|X|$ and $|\ip X{\omega'}|/|X|$ are independent with the density $\rho$. So $\E|\ip X\omega|^a|\ip X{\omega'}|^b=\mu_a\mu_b\,\E|X|^{a+b}$. On the other hand, for fixed $\omega,\omega'$ the pair $(\ip X\omega,\ip X{\omega'})$ is Gaussian with the variances $1$ and the covariance $\ip\omega{\omega'}$. It has the same distribution as $(\ip Y{e_1},\ip Y{e_2})$, where $Y$ is a standard Gaussian vector in $\R^3$ and $e_1,e_2\in\bS^2$ with $\ip{e_1}{e_2}=\ip\omega{\omega'}$; here $\ip\omega{\omega'}$ has the density $\frac12\rho$ on $[-1,1]$. We write $Y=|Y|\zeta$. Then $|\ip\zeta{e_2}|$ is uniformly distributed in $[0,1]$, and for given $\zeta$ and $e_2$ the number $|\ip\zeta{e_1}|$ has the density $F(\cdot,|\ip\zeta{e_2}|)$. So the same expectation is $M(a,b)\,\E|Y|^{a+b}$. For $b=0$ we have $M(a,0)=\frac1{1+a}$, because $|\ip\zeta{e_1}|$ is uniformly distributed in $[0,1]$, too; so $\mu_a\E|X|^a=\frac1{1+a}\E|Y|^a$ for all $a\ge0$. We use this with $a+b$ in place of $a$. This proves \eqref{e:product}.
+
+An integration by parts in $\beta$ and \eqref{e:Uends} give $\int_0^1\beta^{b+1}\partial_\beta U(\alpha,\beta)\dd\beta=P(\alpha)-(b+1)\int_0^1\beta^bU(\alpha,\beta)\dd\beta$, and an integration by parts in $\alpha$ gives $\int_0^1\alpha^{a-1}U(\alpha,\beta)\dd\alpha=\frac1a\big(1-\int_0^1\alpha^aF(\alpha,\beta)\dd\alpha\big)$. Hence
+\[
+\iint\alpha^{a-1}\beta^{b+1}\partial_\beta U\dd\alpha\dd\beta=\frac{1-\mu_a}a-\frac{b+1}a\Big(\frac1{b+1}-M(a,b)\Big)=\frac1a\big((b+1)M(a,b)-\mu_a\big).
+\]
+We add $M(a,b)$. The sum is $\frac1a\big((1+a+b)M(a,b)-\mu_a\big)$, and by \eqref{e:product} this is the right side of \eqref{e:moments}.
+\end{proof}
+
+\subsection{The Volterra equation}
+We consider the equation $\cE[G]=f$, that is
+\begin{equation}\label{e:volterra}
+G\,W[G]=f+R[G].
+\end{equation}
+Since $W[G](S)$ and $R[G](S)$ depend only on the values of $G$ on $(0,S)$, this is an equation of Volterra type. For bounded measurable functions $G$ on $(0,b]$ that vanish near $0$ the functions $W[G]$ and $R[G]$ are continuous on $(0,b]$, because dilatations are continuous in $L^1$.
+
+\begin{lemma}\label{l:volterra}
+Let $0<b_0<b_1<1$, let $f\in C^\infty(0,b_1]$ be nonnegative, and let $G_0\in\cG_{b_0}$ be a nonnegative $C^\infty$ function with $G_0(b_0)>0$ and $\cE[G_0]=f$ on $(0,b_0]$. Then $G_0$ extends to a function $G\in\cG_{b_1}$ with $\cE[G]=f$ on $(0,b_1]$, $G\ge0$, and $W[G]>0$ on $[b_0,b_1]$. The function $G$ is of class $C^\infty$ on $(0,b_1)$.
+\end{lemma}
+
+\begin{proof}
+\emph{Bounds.} Let $b_0<b\le b_1$, and let $G\ge0$ be an extension of $G_0$ to $(0,b)$ with $\cE[G]=f$. For $b_0\le S<b$
+\begin{equation}\label{e:Wlow}
+W[G](S)\ge\int_0^{b_0}G_0(z)P(z/S)\frac{\dd z}z\ge\int_0^{b_0}G_0(z)P(z)\frac{\dd z}z=:c_0>0 ,
+\end{equation}
+since $P$ is increasing. Let $M_0=\max G_0$, and suppose that $M=G(S)=\max_{(0,S]}G>M_0$ for some $S\in(b_0,b)$. All factors in \eqref{e:kernel} are nonnegative at this $S$, and $G(S)-G(S\beta)\ge M-M_0$ if $S\beta\le b_0$. Hence
+\[
+f(S)=\cE[G](S)\ge(M-M_0)\,c_1,\qquad c_1=\min_{b_0\le S\le1}\ \iint_{\{S\alpha,S\beta\le b_0\}}G_0(S\alpha)\KK(\alpha,\beta)\dd\alpha\dd\beta>0 .
+\]
+So $G\le M_0+c_1^{-1}\max_{[b_0,b_1]}f$ on $(0,b)$.
+
+\emph{Existence.} Let $b$ be the supremum of all numbers in $[b_0,b_1]$ such that $G_0$ extends to a nonnegative solution on $(0,b]$. These extensions are unique, by the contraction property that we show below, so they define a solution $G$ on $(0,b)$. It is bounded, and $W[G]$ and $R[G]$ are continuous on $(0,b]$; so $G=(f+R[G])/W[G]$ extends continuously to $(0,b]$. Suppose that $b<b_1$. For small $h>0$ let $\mathcal X_h$ be the set of all continuous functions $\tilde G$ on $(0,b+h]$ with $\tilde G=G$ on $(0,b]$ and $0\le\tilde G\le G(b)+1$ on $[b,b+h]$, and let $\Phi(\tilde G)=(f+R[\tilde G])/W[\tilde G]$ on $[b,b+h]$. The values of $\tilde G$ on $[b,b+h]$ enter only through the integrals over the set where $\alpha\ge\frac b{b+h}$ or $\beta\ge\frac b{b+h}$. The integrals of $\KK$ and $P(\alpha)/\alpha$ over this set tend to $0$ as $h\to0$. As $W[\tilde G]\ge c_0$, it follows that $\Phi(\tilde G)\to G(b)$ uniformly as $h\to0$, and that $\Phi$ is a contraction of $\mathcal X_h$ in the supremum norm if $h$ is small. Its fixed point is a nonnegative solution on $(0,b+h]$, in contradiction to the choice of $b$. So $b=b_1$. By \eqref{e:Wlow}, $W[G]>0$ on $[b_0,b_1]$.
+
+\emph{Smoothness.} Let $b_0'<b_0$ be such that $G_0(b_0')>0$ and hence $W[G]>0$ on $[b_0',b_1]$, let $b_0'<b_2<b_1$, and let $\mathcal X=C[b_0',b_2]$. For $\lambda$ near $1$ let $G_\lambda(S)=G(\lambda S)$ and $f_\lambda(S)=f(\lambda S)$. Dilatations commute with $W$ and $R$; so $y=G_\lambda|_{[b_0',b_2]}$ is a solution of
+\[
+\mathcal T(\lambda,y):=y\,W[G_\lambda\sqcup y]-R[G_\lambda\sqcup y]-f_\lambda=0\quad\text{on }[b_0',b_2],
+\]
+where $G_\lambda\sqcup y$ is the function that is equal to $G_\lambda$ on $(0,b_0')$ and to $y$ on $[b_0',b_2]$. As $G$ is smooth on $(0,b_0]$ and vanishes near $0$, $\mathcal T$ is a $C^\infty$ map from a neighbourhood of $(1,G)$ in $\R\times\mathcal X$ to $\mathcal X$. Its derivative with respect to $y$ at $(1,G)$ is $h\mapsto W[G]h-\mathcal Lh$, where $|\mathcal Lh(S)|\le C\int_0^1|h(S\alpha)|\,k(\alpha)\dd\alpha$ with some $k\in L^1(0,1)$, and $h=0$ on $(0,b_0')$. On short intervals $\mathcal L$ has a small norm, so $W[G]h-\mathcal Lh=h'$ can be solved step by step, and the derivative is an isomorphism of $\mathcal X$. By the implicit function theorem the solutions $y$ near $G$ form a $C^\infty$ curve $\lambda\mapsto y_\lambda\in\mathcal X$. Since $G_\lambda\to G$ uniformly on $[b_0',b_2]$ as $\lambda\to1$, we have $G_\lambda=y_\lambda$ on this interval for $\lambda$ near $1$. So $\lambda\mapsto G(\lambda S)$ is smooth near $\lambda=1$ for every $S\in[b_0',b_2]$.
+\end{proof}
+
+\subsection{Proof of Proposition \ref{p:g}}
+Let $A=(\Var\log t)^{-1/2}$. Then $\Var(A\log(St))=1$ for all $S$. We use this function near $0$, with a cut-off, and the target $(1-S^2)^{-1}$ for larger $S$.
+
+\emph{The start.} Let $\chi_0\in C^\infty(\R)$ be nondecreasing, $\chi_0=0$ on $(-\infty,\frac12]$ and $\chi_0=1$ on $[1,\infty)$. For small $\sigma>0$ let
+\[
+G_\sigma(z)=A\chi_0(z/\sigma),\qquad g_\sigma(z)=\int_0^zG_\sigma\frac{\dd s}s,\qquad V_\sigma(S)=\Var g_\sigma(St),\qquad f_\sigma=\cE[G_\sigma].
+\]
+Since $G_\sigma$ is nonnegative and nondecreasing and $\KK>0$, we have $f_\sigma\ge0$ on $(0,1]$. By Lemma~\ref{l:kernel}, $\cA\big[2\int_0^{\,\cdot}f_\sigma\frac{\dd s}s\big]=V_\sigma$. Up to an additive constant, $g_\sigma(z)=A\log\frac z\sigma+\ell(z/\sigma)$, where $\ell$ vanishes on $[1,\infty)$ and $|\ell(x)|\le C(1+|\log x|)$ for $x<1$. So $V_\sigma-1$ is a combination of the integrals
+\[
+\E\big[(\log t)^i\,\ell(St/\sigma)^j\big]=\frac\sigma S\int_0^1\Big(\log\frac{\sigma x}S\Big)^i\ell(x)^j\,\rho\Big(\frac{\sigma x}S\Big)\dd x,\qquad i\in\{0,1\},\ j\in\{1,2\},
+\]
+and of a product of two of them. As $\rho$ is smooth near $0$, $V_\sigma-1\to0$ as $\sigma\to0$ in $C^\infty[\frac{S_0}2,1]$.
+
+\emph{The target.} We have $\cA[S^{2j}]=\mu_{2j}S^{2j}$, and $1/\mu_{2j}$ grows at most like a power of $j$. So
+\[
+\cQ(S)=\sum_{j\ge0}\frac{S^{2j}}{\mu_{2j}}\qquad(0\le S<1)
+\]
+is smooth, $\cA\cQ=(1-S^2)^{-1}$, $\cQ\ge1$, and $\vt\cQ>0$ on $(0,1)$. Fix $b_1\in(S_1,1)$. Let $\sigma\le\delta<\frac{S_0}8$, let $\zeta_1\in C^\infty(\R)$ be nondecreasing with $\zeta_1=0$ on $(-\infty,\delta]$ and $\zeta_1=1$ on $[2\delta,\infty)$, and let $\zeta\in C^\infty(\R)$ with $\zeta=0$ on $(-\infty,\frac{S_0}2]$ and $\zeta=1$ on $[S_0,\infty)$. Then
+\[
+\cA\Big[2\int_0^{\,\cdot}f_\sigma\frac{\dd s}s+\zeta_1(\cQ-1)\Big]=\frac1{1-S^2}-\mathsf e,\qquad\mathsf e=(1-V_\sigma)+\cA[(1-\zeta_1)(\cQ-1)] .
+\]
+The function $(1-\zeta_1)(\cQ-1)$ is bounded and vanishes on $[2\delta,1]$. So $\mathsf e\to0$ in $C^\infty[\frac{S_0}2,b_1]$ if $\delta\to0$ and $\sigma\to0$.
+
+\emph{The correction.} We have
+\[
+\cA c(S)=c_dS^{3-d}\int_0^S(S^2-z^2)^{\frac{d-4}2}c(z)\dd z ,
+\]
+which is, in the variables $S^2$ and $z^2$ and up to smooth positive factors, a Riemann--Liouville integral of order $\nu$. So for every function in $C^\infty(0,b_1]$ that vanishes on $(0,\frac{S_0}2]$ there is a function $c$ of the same kind with $\cA c$ equal to it, and $\nr c1$ is bounded by a constant times the norm of the given function in some $C^k$. We take $\cA c=\zeta\mathsf e$ and put
+\[
+f=f_\sigma+\tfrac12\vt\big[\zeta_1(\cQ-1)\big]+\tfrac12\vt c .
+\]
+The function $f$ is smooth on $(0,b_1]$, and $f=f_\sigma$ on $(0,\delta]$. On $(0,\frac{S_0}2]$ we have $c=0$ and all terms are nonnegative. On $[\frac{S_0}2,b_1]$ we have $\zeta_1=1$, so $f\ge\frac12\vt\cQ-\frac12|\vt c|$. This is positive if $\delta$ and $\sigma$ are small, because then $c$ is small in $C^1$. So $f\ge0$ on $(0,b_1]$. Moreover
+\begin{equation}\label{e:target}
+\cA\Big[2\int_0^{\,\cdot}f\frac{\dd s}s\Big](S)=\frac1{1-S^2}-\mathsf e(S)+\zeta(S)\mathsf e(S)=\frac1{1-S^2}\qquad(S_0\le S\le b_1).
+\end{equation}
+
+\emph{Conclusion.} The function $G_0=G_\sigma|_{(0,\delta]}$ satisfies $\cE[G_0]=f$ on $(0,\delta]$ and $G_0(\delta)=A>0$. By Lemma~\ref{l:volterra} with $b_0=\delta$ it extends to a solution $G\ge0$ of $\cE[G]=f$ on $(0,b_1]$. Let $g(z)=\int_0^zG\frac{\dd s}s$. This function is smooth on $(0,b_1)$, it vanishes near $0$, and by Lemma~\ref{l:kernel} and \eqref{e:target} $\Var g(St)=(1-S^2)^{-1}$ for $S_0\le S\le S_1$. Also $g(S)-\E g(St)=W[G](S)>0$ for these $S$. Finally we replace $g$ on $(S_1,1]$ by a smooth extension of $g|_{[0,S_1]}$. \qed
+
+\section{The linearized equation}\label{s:lin}
+
+\subsection{Setting}\label{ss:setting}
+Let $0<S_0<S_1<1$, and let $\delta_0>0$ be so small that $[S_0-4\delta_0,S_1+4\delta_0]\subset(0,1)$. We put $S_*=S_0-4\delta_0$, $S^*=S_1+4\delta_0$, $y_1=S_0-3\delta_0$. Let $g_0$ be the function of Proposition~\ref{p:g} for the interval $[S_*,S^*]$, and let
+\[
+w_0(y)=-(d-1)\int_0^ys\,g_0'(s)\dd s .
+\]
+Then $w_0\in C^\infty[0,1]$ vanishes near $0$, and the function $g$ of Lemma~\ref{l:limit} for $w=w_0$ is $g_0$. Let $\chi\in C^\infty(\R)$ be equal to $1$ on $[S_0-2\delta_0,S_1+2\delta_0]$, with support in $(S_0-3\delta_0,S_1+3\delta_0)$. We consider
+\[
+w=w_0+\chi v,\qquad v\in C^\infty(\R)\text{ with bounded derivatives},\qquad|\eps|<\eps_1,\quad\nr v{r_1}<\delta_1 ,
+\]
+where $\eps_1,\delta_1>0$ and the integer $r_1$ are fixed numbers which we adjust finitely many times. All these functions $w$ agree with $w_0$ on $[0,y_1]$. So by Section~\ref{ss:tame} the functions that we derived from $H_{\eps,w}$ depend on $(\eps,v)$ in a smooth tame way; $\Psi(\eps,w)$ is a smooth tame function of $(\eps,v)$ with values in $C^\infty[S_*,S^*]$. For $S\in[S_*,S^*]$ let $y(\eps;S)=y_+^{H_{\eps,w}}(S)$. By \eqref{e:ends}, $y_-^{H_{\eps,w}}(S)=y(-\eps;S)$.
+
+For $\varrho>0$ and a function $\eta$ that vanishes near $0$ let $I^\varrho\eta(y)=\frac1{\Gamma(\varrho)}\int_0^y(y-t)^{\varrho-1}\eta(t)\dd t$. On smooth functions that vanish on a fixed interval $[0,y_0]$ this is a bijection with the inverse $D^\varrho=\partial^nI^{n-\varrho}$, $n=\lceil\varrho\rceil$, $I^0=\id$.
+
+\begin{lemma}[{\cite[Lemma~4.1]{BQ}}]\label{l:frac}
+Let $\varrho>0$, let $J=[y_0,y^0]$ be a compact interval and $Q$ a box. For every $k\in C^\infty(Q\times J)$ there is a function $\kp[k]\in C^\infty(Q\times J\times J)$, which depends linearly on $k$ and satisfies $\nr{\kp[k]}j\le C_j\nr k{j+r}$ for all $j$, with $r=r(\varrho)$, such that for $q\in Q$, $Y\in J$, every continuous $\eta$ with $\eta=0$ on $[0,y_0]$, and $E=I^\varrho\eta$
+\begin{equation}\label{e:frac}
+\frac1{\Gamma(\varrho)}\int_{y_0}^Yk(q,t)(Y-t)^{\varrho-1}\eta(t)\dd t=k(q,Y)E(Y)+\int_{y_0}^Y\kp[k](q,Y,t)\,E(t)\dd t .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We omit $q$ and write $k(Y-\lambda)=k(Y)+\lambda\tilde k(\lambda)$, where $\tilde k$ is smooth and depends on $Y$. By Fubini's theorem \eqref{e:frac} holds with $\kp(Y,t)=\hat\kp(Y-t)$ if $\int_0^\lambda\hat\kp(\mu)(\lambda-\mu)^{\varrho-1}\dd\mu=\lambda^\varrho\tilde k(\lambda)$ for $\lambda\ge0$, that is, if $\Gamma(\varrho)I^\varrho\hat\kp=\lambda^\varrho\tilde k$. Let $n=\lceil\varrho\rceil$. If $\varrho<n$, then $I^{n-\varrho}[\lambda^\varrho\tilde k]=\lambda^nk^\sharp(\lambda)$ with the smooth function $k^\sharp(\lambda)=\frac1{\Gamma(n-\varrho)}\int_0^1(1-\mu)^{n-\varrho-1}\mu^\varrho\tilde k(\mu\lambda)\dd\mu$; if $\varrho=n$, let $k^\sharp=\tilde k$. So $\hat\kp=\frac1{\Gamma(\varrho)}\partial_\lambda^n[\lambda^nk^\sharp]$ is a smooth solution, because the derivatives of $\lambda^nk^\sharp$ of order less than $n$ vanish at $0$ and $I^{n-\varrho}$ is injective. Linearity and the bounds are clear.
+\end{proof}
+
+\begin{lemma}\label{l:lin}
+There are functions $a(\eps;S)>0$ and $\kp(\eps;S,t)$, $S\in[S_*,S^*]$, $t\in[y_1,1]$, which depend on $(\eps,v)$ in a smooth tame way, such that for $\eps\ne0$, every $\eta\in C^\infty[0,1]$ with $\eta=0$ on $[0,y_1]$, and $E=I^{\nu+1}\eta$
+\begin{equation}\label{e:lin}
+D_w\Psi(\eps,w)\eta\,(S)=\frac{b(S)}\eps\big[\cJ_{-\eps}E(S)-\cJ_\eps E(S)\big],\qquad\cJ_\eps E(S)=a(\eps;S)E(y(\eps;S))+\int_{y_1}^{y(\eps;S)}\kp(\eps;S,t)E(t)\dd t ,
+\end{equation}
+where $b(S)=2\nu\kappa_{d-2}S^{3-d}$.
+\end{lemma}
+
+\begin{proof}
+Let $H=H_{\eps,w}$ and $\tau=\tau_H(S)$. By \eqref{e:Hw} the derivative of $H_{\eps,w}$ with respect to $w$ in the direction $\eta$ is $G(\pm y)=\mp\eps y\int_0^y\frac{\eta(t)\dd t}{(d-1)p_H(\pm t)^{d-2}t^2}$, $0\le y\le1$. As $\partial_\tau A_H=0$ at $\tau_H(S)$, \eqref{e:var} gives $D_w\cM(\eps,w)\eta=b(S)\,\eps\,(J_--J_+)$ with
+\begin{align*}
+J_\pm&=\int_0^{y_\pm}N_H(S,\tau,\pm y)^{\nu-1}(p_Hq_H)(\pm y)\,y\int_0^y\frac{\eta(t)\dd t}{(d-1)p_H(\pm t)^{d-2}t^2}\dd y\\
+&=\frac1{\Gamma(\nu+1)}\int_{y_1}^{y_\pm}k_\pm(S,t)\,(y_\pm-t)^\nu\,\eta(t)\dd t .
+\end{align*}
+Here we exchanged the integrals and used Lemma~\ref{l:near}(ii); with $y=t+\lambda(y_\pm-t)$
+\[
+k_\pm(S,t)=\frac{\Gamma(\nu+1)}{(d-1)p_H(\pm t)^{d-2}t^2}\int_0^1(1-\lambda)^{\nu-1}\Big[Q_\pm(S,\tau,y)^{\nu-1}(p_Hq_H)(\pm y)\,y\Big]_{y=t+\lambda(y_\pm-t)}\dd\lambda .
+\]
+The functions $k_\pm$ are smooth and positive for $S\in[S_*,S^*]$ and $t\in[\frac12S_*,1]$, and $y_\pm>\frac12S_*$ if $\eps_1$ is small. As $\eta$ and $E$ vanish on $[0,y_1]$, Lemma~\ref{l:frac} with $\varrho=\nu+1$ and $J=[\frac12S_*,1]$ gives $J_+=\cJ_\eps E$ with $a(\eps;S)=k_+(S,y_+)$ and $\kp(\eps;S,t)=\kp[k_+](S,y_+,t)$. The reflection $y\mapsto-y$ changes $\eps$ into $-\eps$ and $k_-,y_-$ into $k_+,y_+$. So $J_-=\cJ_{-\eps}E$. By \eqref{e:Psi} we have to divide by $\eps^2$.
+\end{proof}
+
+\subsection{A difference equation}
+Let $Z=[y_1,z_1]$ with $z_1=S_1+2\delta_0$, and let $z_0=S_0-2\delta_0$. We consider functions on $(-\infty,z_1]$ that vanish on $(-\infty,z_0]$, and the equation
+\begin{equation}\label{e:diff}
+E(z)=(1+\eps b_0(z))E(Tz)+\eps\int_{y_1}^{Tz}b_1(z,t)E(t)\dd t-\int_{Tz}^zb_2(z,t)E(t)\dd t+\eps\tilde f(z),\qquad Tz=z-\eps l(z),\quad z\in Z .
+\end{equation}
+The functions $l,b_0\in C^\infty(Z)$, $b_1,b_2\in C^\infty(Z\times Z)$ may depend on $\eps$. We put $B_k=1+\nr lk+\nr{b_0}k+\nr{b_1}k+\nr{b_2}k$.
+
+\begin{lemma}\label{l:diff}
+Let $\Lambda\ge1$ and $c>0$. There are $\eps_2>0$, which depends only on $\Lambda$, and constants $C_k$, which depend only on $k$, $\Lambda$, $c$ and $Z$, such that the following holds if $0<\eps<\eps_2$, $l\ge c$ and $B_2\le\Lambda$. For every $\tilde f\in C^\infty(Z)$ that vanishes on $[y_1,z_0]$ the equation \eqref{e:diff} has exactly one continuous solution $E$ that vanishes on $(-\infty,z_0]$. It is of class $C^\infty$, and
+\begin{equation}\label{e:diffest}
+\nr Ek\le C_k\big(\nr{\tilde f}k+B_{k+1}\nr{\tilde f}0\big)\qquad(k\ge0).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{A weighted norm.} For $L\ge1$ let $|E|_L=\sup_{z\le z_1}e^{-Lz}|E(z)|$, and for $j\ge0$ let
+\[
+\cR_jE(z)=(1-\eps l'(z))^j(1+\eps b_0(z))E(Tz)+1_{\{j=0\}}\,\eps\int_{y_1}^{Tz}b_1(z,t)E(t)\dd t-\int_0^{\eps l(z)}b_2(z,z-y)E(z-y)\dd y .
+\]
+Since $|E(Tz)|\le e^{Lz}e^{-Lc\eps}|E|_L$, we have
+\[
+|\cR_jE|_L\le\Big[(1+\Lambda\eps)^{j+1}e^{-Lc\eps}+\frac{\Lambda\eps}L+\Lambda^2\eps\Big]|E|_L .
+\]
+We choose $L=L_j$ with $Lc\ge(j+1)\Lambda+8\Lambda^2$, and $\eps_2=\frac1{8\Lambda^2}$. The first term is at most $e^{-8\Lambda^2\eps}\le1-4\Lambda^2\eps$ for $\eps\le\eps_2$. So $|\cR_jE|_L\le(1-2\Lambda^2\eps)|E|_L$. Hence for every continuous function $f_j$ that vanishes for $z\le z_0$ the equation $E=\cR_jE+\eps f_j$ has exactly one solution of the same kind, and
+\begin{equation}\label{e:weighted}
+|E|_L\le\frac1{2\Lambda^2}|f_j|_L\qquad(L=L_j).
+\end{equation}
+The factor $\eps$ has cancelled. For $j=0$, $f_0=\tilde f$ this proves the first statement and \eqref{e:diffest} for $k=0$.
+
+\emph{Smoothness.} Suppose that $E$ is smooth on $(-\infty,z_2]$, $z_2<z_1$. For $z\le z_2+\frac12c\eps$ we have $Tz\le z_2-\frac12c\eps$. So for $z_2-\frac14c\eps\le z\le z_2+\frac12c\eps$ the equation \eqref{e:diff} says that $E(z)+\int_{z_2-c\eps/4}^zb_2(z,t)E(t)\dd t$ is a smooth function of $z$. This is a linear Volterra equation of the second kind with a smooth kernel, so $E$ is smooth on $(-\infty,z_2+\frac12c\eps]$. Finitely many steps suffice.
+
+\emph{Estimates.} We differentiate \eqref{e:diff} $k\ge1$ times, after the substitution $t=z-y$ in the last integral. The terms with $E^{(k)}$ are those of $\cR_kE^{(k)}$. In all other terms there is a factor $\eps$: from $\eps b_0$, from $\eps b_1$, from a derivative of $T$ of order at least $2$, from the derivative of the upper limit $\eps l(z)$, or from the length of the interval $[0,\eps l(z)]$. So $E^{(k)}=\cR_kE^{(k)}+\eps f_k$, where $f_k-\tilde f^{(k)}$ is a sum of products of $E^{(i)}$, $i\le k-1$, taken at points $\le z$ or integrated, and of derivatives of $l,b_0,b_1,b_2$. By the interpolation inequalities \cite[Theorem~II.2.2.1 and Corollary~II.2.2.2]{Ham82}, and since $B_2\le\Lambda$,
+\[
+\nr{f_k}0\le C_k\Big(\nr{\tilde f}k+\sum_{i=0}^{k-1}\nr EiB_{k-i+1}\Big)\le C_k'\big(\nr{\tilde f}k+\nr E{k-1}+B_{k+1}\nr E0\big).
+\]
+With \eqref{e:weighted} for $j=k$ and induction on $k$ this gives \eqref{e:diffest}.
+\end{proof}
+
+\begin{lemma}\label{l:inverse}
+After an adjustment of $\eps_1$, $\delta_1$ and $r_1$ there are an integer $r$, constants $C_k$ and, for $0<\eps<\eps_1$ and $\nr v{r_1}<\delta_1$, linear maps $\cI_\eps(v)$ from $C^\infty[S_0,S_1]$ to the space of all functions in $C^\infty(\R)$ with support in a fixed compact set, such that for all $f\in C^\infty[S_0,S_1]$
+\[
+D_w\Psi(\eps,w_0+\chi v)\big(\chi\,\cI_\eps(v)f\big)=f\ \text{ on }[S_0,S_1],\qquad\nr{\cI_\eps(v)f}k\le C_k\big(\nr f{k+r}+\nr v{k+r}\nr f0\big)\quad(k\ge0).
+\]
+\end{lemma}
+
+\begin{proof}
+We extend $f$ to $[S_*,S^*]$ by a linear operator that is bounded in all norms \cite{See64} and multiply by a cut-off function such that $f=0$ on $[S_*,S_0-\delta_0]$. By \eqref{e:lag} we have
+\[
+y(-\eps;S)-y(\eps;S)=\eps\,\hat l(\eps;S),\qquad\hat l(0;S)=2(1-S^2)\big(g(S)-\E g(St)\big),
+\]
+where $\hat l$ depends on $(\eps,v)$ in a smooth tame way and $g$ belongs to $w=w_0+\chi v$. For $v=0$, $\hat l(0;\cdot)$ is positive on $[S_*,S^*]$ by the choice of $g_0$. So $\hat l\ge c>0$ if $\eps_1$ and $\delta_1$ are small. The function $y(\pm\eps;S)$ is close to $S$ in $C^1$. So the equation $z=y(-\eps;S)$ has a solution $S=S(z)\in[S_*,S^*]$ for $z\in Z$, and $T z:=y(\eps;S(z))=z-\eps l(z)$ with $l(z)=\hat l(\eps;S(z))\ge c$.
+
+We look for a function $E$ on $(-\infty,z_1]$ that vanishes for $z\le z_0$ with
+\begin{equation}\label{e:JJ}
+\cJ_{-\eps}E(S)-\cJ_\eps E(S)=\eps\,f(S)/b(S)\qquad\text{for }S=S(z),\ z\in Z .
+\end{equation}
+We divide by $a(-\eps;S)$. As $\int_{y_1}^z=\int_{y_1}^{Tz}+\int_{Tz}^z$, \eqref{e:JJ} is the equation \eqref{e:diff} with $S=S(z)$ and
+\[
+b_0=\frac{a(\eps;S)-a(-\eps;S)}{\eps\,a(-\eps;S)},\quad b_1=\frac{\kp(\eps;S,t)-\kp(-\eps;S,t)}{\eps\,a(-\eps;S)},\quad b_2=\frac{\kp(-\eps;S,t)}{a(-\eps;S)},\quad\tilde f=\frac{f(S)}{a(-\eps;S)b(S)}.
+\]
+By Section~\ref{ss:tame} all these functions depend on $(\eps,v)$ in a smooth tame way, also near $\eps=0$. Hence $B_k\le C_k(1+\nr v{k+r})$ and $\nr{\tilde f}k\le C_k(\nr fk+\nr v{k+r}\nr f0)$ with constants that do not depend on $\eps$, and $B_2\le\Lambda$ if $r_1$ is large. For $z\le z_0$ we have $S(z)\le S_0-\delta_0$, so $\tilde f(z)=0$, if $\eps_1$ and $\delta_1$ are small. Lemma~\ref{l:diff} gives a solution $E$ with $\nr Ek\le C_k(\nr f{k}+\nr v{k+r}\nr f0)$, with a larger $r$.
+
+Let $\eta=D^{\nu+1}E$, a smooth function on $(-\infty,z_1]$ that vanishes for $z\le z_0$, and let $\cI_\eps(v)f$ be an extension of $\eta$ to a function in $C^\infty(\R)$ with support in a fixed compact set, by a linear operator that is bounded in all norms. Since $\chi=1$ on $[z_0,z_1]$, $\chi\,\cI_\eps(v)f=\eta$ on $[0,z_1]$. If $\eps_1$ is small, then $y(\pm\eps;S)\le S_1+\delta_0<z_1$ for $S\in[S_0,S_1]$, and $y(-\eps;S)\in Z$. So by \eqref{e:lin} and \eqref{e:JJ} the first formula holds. The estimate follows from the estimate for $E$.
+\end{proof}
+
+\section{Exact solutions}\label{s:exact}
+
+Let $|\cdot|_s$ and $\|\cdot\|_{(s)}$ be the norms of the Sobolev spaces $H^s(\R)$ and $H^s(\Omega)$, where $\Omega\subset\R$ is a bounded open interval, and $H^\infty=\bigcap_sH^s$.
+
+\begin{quoted}[Nash--Moser]\label{t:NM}
+Let $\ell\ge1$ be an integer and $\delta_2>0$. Let $\Phi:\{v\in H^\infty(\R):|v|_{3\ell}<\delta_2\}\to H^\infty(\Omega)$ be a map that is twice continuously differentiable along segments, with values in $H^{2\ell}(\Omega)$. Suppose that there are constants $C$ and $C_s$, $s\ge\ell$, such that for all $v$ in the domain, all $h,h'\in H^\infty(\R)$ and all $s\ge\ell$
+\begin{equation}\label{e:NM1}
+\|\Phi(v)\|_{(s)}\le C_s(1+|v|_{s+\ell}),\qquad\|\Phi'(v)h\|_{(2\ell)}\le C|h|_{3\ell},\qquad\|\Phi''(v)(h,h')\|_{(2\ell)}\le C|h|_{3\ell}|h'|_{3\ell},
+\end{equation}
+and that there are maps $\cI(v):H^\infty(\Omega)\to H^\infty(\R)$ with $\Phi'(v)\cI(v)f=f$ and
+\begin{equation}\label{e:NM2}
+|\cI(v)f|_s\le C_s\big(\|f\|_{(s+\ell)}+|v|_{s+\ell}\|f\|_{(2\ell)}\big).
+\end{equation}
+There is a number $\eta_0>0$, which depends only on $\ell$, $\delta_2$, $C$ and finitely many of the numbers $C_s$, such that the condition $\|\Phi(0)\|_{(2\ell)}\le\eta_0$ implies that there is $v\in H^\infty(\R)$ with $\Phi(v)=0$ and $|v|_{3\ell}\le\frac{\delta_2}2$.
+\end{quoted}
+
+This is a version of the theorem of Saint Raymond \cite{SR89}. The dependence of $\eta_0$ on the constants is essential for us, and therefore we give a proof in the appendix.
+
+\begin{proof}[Proof of Theorem \ref{t:most}]
+Let $S_0=\sqrt{1-a_1^2}$ and $S_1=\sqrt{1-a_0^2}$. We use the setting of Section~\ref{ss:setting}. Put $\gamma=\frac12|\bS^{d-2}|$, $\Omega=(S_0,S_1)$ and
+\[
+\Phi_\eps(v)=\big(\Psi(\eps,w_0+\chi v)+\gamma\big)\big|_\Omega\qquad(0<\eps<\eps_1).
+\]
+As $\Psi$ is a smooth tame function of $(\eps,v)$ near $(0,0)$, there are $r$ and $C_k$ such that for $|\eps|<\eps_1$ and $\nr v{r_1}<\delta_1$, by homogeneity in $h$ and $h'$,
+\begin{align*}
+\nr{\Psi(\eps,w)}k&\le C_k(1+\nr v{k+r}),\qquad\nr{D_w\Psi(\eps,w)(\chi h)}k\le C_k\big(\nr h{k+r}+\nr v{k+r}\nr hr\big),\\
+\nr{D_w^2\Psi(\eps,w)(\chi h,\chi h')}k&\le C_k\big(\nr h{k+r}\nr{h'}r+\nr hr\nr{h'}{k+r}+\nr v{k+r}\nr hr\nr{h'}r\big).
+\end{align*}
+The constants do not depend on $\eps$. By Lemma~\ref{l:inverse} the same is true for the right inverse $\cI_\eps(v)$ of $\Phi_\eps'(v)$. The norms of $C^k$ and $H^s$ can be compared with a loss of finitely many derivatives. So for every large integer $\ell$ there is $\delta_2>0$ such that the hypotheses of Theorem~\ref{t:NM} hold for all maps $\Phi_\eps$, $0<\eps<\eps_1$, with the same constants. By \eqref{e:Psi0} and the choice of $g_0$ we have $\Psi(0,w_0)=-\gamma$ on $[S_0,S_1]$. As $\Psi$ is continuous at $(0,w_0)$, $\|\Phi_\eps(0)\|_{(2\ell)}\to0$ as $\eps\to0$. So there is $\eps_0>0$ such that for all $\eps\in(0,\eps_0)$ there is $v_\eps\in H^\infty(\R)$ with $\Phi_\eps(v_\eps)=0$ and $|v_\eps|_{3\ell}\le\frac{\delta_2}2$.
+
+Let $w_\eps=w_0+\chi v_\eps$ and $K=K_{\eps,w_\eps}$. The neighbourhood $\cW$ contains a $C^k$ neighbourhood of $1$ for some $k$. We choose $\ell$ with $3\ell\ge k+4$. Then $\nr{w_\eps}{k+2}$ is bounded, and \eqref{e:Hw} gives $\nr{H_{\eps,w_\eps}-1}k=O(\eps)$. So for small $\eps$ we have $h_K\in\cW$ and $p_H,q_H>0$, and $K$ is a body of revolution with a $C^\infty$ boundary of positive curvature. By \eqref{e:Pconst}, $P_K\equiv\kappa_{d-1}$. By \eqref{e:Psi},
+\[
+M_K(u)=\cM(\eps,w_\eps)(S)=\kappa_{d-1}-\gamma\eps^2\qquad\text{if }\ip ue=\sqrt{1-S^2},\ S_0\le S\le S_1 ,
+\]
+that is, if $a_0\le\ip ue\le a_1$; for $\ip ue<0$ we use $M_K(-u)=M_K(u)$. Since $M_K\ne P_K$ for these directions, $K$ is not a ball. If $\eps$ runs through $(0,\eps_0)$ with a small $\eps_0$, then $c=\kappa_{d-1}-\gamma\eps^2$ runs through an interval $(\kappa_{d-1}-\delta,\kappa_{d-1})$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{t:lower}]
+Let $d=k+1$, let $K_0\subset\R^d$ be a body of Theorem~\ref{t:most}, and let $h_{K_0}(v)=H_0(\ip ve)$ with $H_0\in C^\infty[-1,1]$. By Lemma~\ref{l:rev}(a) in $\R^n$ the function $H_0(\ip ve)$ on $\bS^{n-1}$ is the support function of a convex body of revolution $K\subset\R^n$ about $\R e$ with a $C^\infty$ boundary of positive curvature. Let $H$ be a linear subspace of dimension $k$, and let $V\supset H$ be a subspace of dimension $k+1$ that contains $e$. The support function of $K|V$ is the restriction of $h_K$ to $V$, so $K|V$ is congruent to $K_0$. As $K$ is a body of revolution about $\R e\subset V$, $K|V=K\cap V$.
+
+Hence $\vol_k(K|H)=\vol_k((K|V)|H)=\kappa_k=:c_2$. Let $x=x'+x''$ with $x'\in V$, $x''\perp V$. The projection to $V$ maps $K\cap(H+x)$ isometrically into $(K|V)\cap(H+x')=K\cap(H+x')$. So the maximum of $\vol_k(K\cap(H+x))$ is attained for a vector $x\in V$. It is equal to $M_{K_0}(u)$, where $u$ is a unit vector in $V$ orthogonal to $H$ and $V$ is identified with $\R^d$. Since $|\ip ue|=\sin\angle(e,H)$, the claim follows with $c_1=c<\kappa_k$. $K$ is not a ball because $c_1<c_2$.
+\end{proof}
+
+\section{Bodies with the symmetry of Cartan's cubic}\label{s:cartan}
+
+In this section we prove Theorem~\ref{t:coh}. The notation of Sections~\ref{s:rev}--\ref{s:exact} is no longer used.
+
+\subsection{The cubic}\label{ss:cubic}
+Let $\FF$ be $\R$, $\C$, the quaternions $\HH$ or the octonions $\OO$, and let $m=\dim_\R\FF\in\{1,2,4,8\}$. Let $\herm$ be the space of Hermitian $3\times3$ matrices over $\FF$ with the scalar product $\ip xy=\tr\frac{xy+yx}2$, and let $E=\{x\in\herm:\tr x=0\}$. We put
+\[
+d=\dim E=3m+2,\qquad n=d-1=3m+1 .
+\]
+The group $G=SO(3)$, $SU(3)$, $Sp(3)$ or $F_4$ acts on $\herm$ by automorphisms of the Jordan product, and $\ip\cdot\cdot$, $\tr$ and $\det$ are invariant. Every $x\in\herm$ is conjugate to a real diagonal matrix $\diag(\lambda_1,\lambda_2,\lambda_3)$ with $\lambda_1\ge\lambda_2\ge\lambda_3$. The numbers $\lambda_i=\lambda_i(x)$ are the eigenvalues of $x$, $\det x=\lambda_1\lambda_2\lambda_3$ is a cubic polynomial in $x$, and permutations of the diagonal entries are induced by elements of $G$; see \cite[Chapter~V]{FK94}. \emph{Invariant} means $G$-invariant. \emph{Cartan's cubic} is the polynomial $F(x)=\sqrt6\tr x^3=3\sqrt6\det x$ on $E$.
+
+Let $\Sigma\subset E$ be the plane of diagonal matrices. Its unit circle consists of the matrices
+\[
+u_\theta=\sqrt{\tfrac23}\,\diag\big(\cos\theta,\cos(\theta-\tfrac{2\pi}3),\cos(\theta+\tfrac{2\pi}3)\big),\qquad F(u_\theta)=\cos3\theta .
+\]
+We use the following facts, which are due to Cartan \cite{Car39}. They can be verified directly.
+\begin{enumerate}
+\item[(C1)] The orbits of $G$ in the unit sphere $\bS^n$ of $E$ are the level sets of $F$, and each orbit contains exactly one $u_\theta$ with $0\le\theta\le\frac\pi3$. So invariant functions on $\bS^n$ are functions of $\theta\in[0,\frac\pi3]$, or of $s=\cos3\theta=F\in[-1,1]$. As $F(-x)=-F(x)$, even and odd invariant functions on $\bS^n$ are the even and odd functions of $s$. If $F(u)=0$, then $-u\in Gu$.
+\item[(C2)] We call $x\in E$ \emph{regular} if its eigenvalues are distinct. Then $x$ belongs to exactly one plane $\Sigma_x=g\Sigma$, $g\in G$, and $\Sigma_x$ is the orthogonal complement of the tangent space of the orbit $Gx$ at $x$. So the gradient of an invariant function at $x$ belongs to $\Sigma_x$. The set $\mathcal Z$ of all points that are not regular is the union of $\{0\}$ and the cone over the two orbits $\{F=\pm1\}$, and it has codimension $m+1\ge2$.
+\item[(C3)] For $v\in\bS^n$, $|F(v)|<1$, we have $|\nabla\theta|=1$, and $\theta$ is an arc length on the great circle $\bS^n\cap\Sigma_v$ near $v$. For an invariant function $f$ on $\bS^n$ the covariant Hessian at $v$ has the eigenvalue $f''$ in the direction $\nabla\theta$, and the eigenvalues $f'\cot(\theta-\frac{k\pi}3)$, $k=0,1,2$, each $m$ times, in the orthogonal directions (derivatives with respect to $\theta$). In particular, with derivatives in $s$ on the right,
+\[
+\Delta f=9\big[(1-s^2)f_{ss}-(m+1)sf_s\big]
+\]
+for the Laplace--Beltrami operator, and for a random point of $\bS^n$ the number $s$ has a density proportional to $(1-s^2)^{\frac{m-1}2}$.
+\item[(C4)] $G$ has no fixed vector in $E\setminus\{0\}$. So the centroid of an invariant convex body is $0$, and $0$ is an interior point.
+\end{enumerate}
+
+\emph{Mean values.} For $u\in\bS^n$ let $C_u=\bS^n\cap u^\perp$, and let $\omega=|\bS^{n-1}|=n\kappa_n$ be its measure. In this section $\E f$ is the mean value of $f$ over $\bS^n$, and $\E_uf$ is the mean value over $C_u$. For a Lipschitz function $\varphi$ on $\bS^n$ let $\partial_u\varphi(v)=\ip{\nabla\varphi(v)}u$ for $v\in C_u$, and $m_\varphi(u)=\E_u[\partial_u\varphi]$.
+
+For an invariant convex body $K$ let $\vr$ be its radial function on $\bS^n$, and
+\[
+a_u(t)=\vol_n\big(K\cap(u^\perp+tu)\big),\qquad A_K(u)=a_u(0)=\frac1n\int_{C_u}\vr^n .
+\]
+
+\subsection{The spectral width}
+The function $\Lambda(x)=\lambda_1(x)-\lambda_3(x)$ on $E$ is even, convex and positively homogeneous of degree one, and $\Lambda(u_\theta)=\sqrt2\cos(\theta-\frac\pi6)$ for $0\le\theta\le\frac\pi3$. Near a regular point $x$ it is linear on $\Sigma_x$.
+
+\begin{lemma}\label{l:width}
+The second derivatives of $\Lambda$ on $E\setminus\{0\}$ in the sense of distributions are locally integrable functions. They are equal to the second derivatives at the regular points, and $D^2\Lambda(x)[\xi,\xi']=0$ if $x$ is regular and $\xi,\xi'\in\Sigma_x$.
+\end{lemma}
+
+\begin{proof}
+By (C3), $|D^2\Lambda|\le C/\dist(\cdot,\mathcal Z)$ near $\bS^n$, and this is locally integrable since the codimension of $\mathcal Z$ is at least $2$. The gradient of $\Lambda$ is bounded. So in the integration by parts outside the $r$-neighbourhood of $\mathcal Z$ the boundary terms are $O(r^m)$. The last statement holds because $\Lambda$ is linear on $\Sigma_x$ near $x$.
+\end{proof}
+
+Let $\cC f(u)=\int_{\bS^n}|\ip uv|f(v)\dd v$ be the cosine transform. For even invariant functions $w=w(s)$ that are sufficiently smooth near $s=0$ let
+\begin{equation}\label{e:ell}
+\ell_1(w)=w(0)-\int_0^1\frac{w(s)-w(0)}{s^2}\dd s,\qquad\ell_m(w)=\frac1{\gamma_m}\,\frac{\dd^m}{\dd s^m}\Big|_{s=0}\Big[(1-s^2)^{\frac{m-1}2}w(s)\Big]\quad(m=2,4,8),
+\end{equation}
+where $\gamma_m\ne0$ is the value of the derivative for $w=1$. So $\ell_m(1)=1$ for all $m$. For instance $\ell_2(w)=w(0)-w''(0)$ and $\ell_4(w)=w(0)-2w''(0)+\frac19w^{(4)}(0)$.
+
+\begin{proposition}\label{p:width}
+There is a constant $c_m\ne0$ such that $\int_{\bS^n}\Lambda f\dd v=c_m\,\ell_m(\cC f)$ for all even invariant functions $f\in C^\infty(\bS^n)$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: a Fourier transform.} Let $q=m+1$, and let $\herm_+$ be the cone of positive definite matrices in $\herm$. There is $c>0$ with $\int_{\herm_+}e^{-\ip xy}\dd x=c\,(\det y)^{-q}$ for $y\in\herm_+$ \cite[Section~VII.1]{FK94}, and by analytic continuation this holds for all $y\in\herm_++i\herm$. We take $y=\eps I+iv$ with $\eps>0$, the unit matrix $I$ and $v\in E$. If $v$ has the eigenvalues $\lambda_j$, then $\sum\lambda_j=0$ and $\sum_{j<k}\lambda_j\lambda_k=-\frac12|v|^2$, so
+\begin{equation}\label{e:det}
+\det(\eps I+iv)=\prod_j(\eps+i\lambda_j)=-i\big(\det v+i\eps(\tfrac12|v|^2+\eps^2)\big).
+\end{equation}
+We write $x=x_0+\tau I$ with $x_0\in E$. Then $x\in\herm_+$ if and only if $\tau>-\lambda_3(x_0)$, and $\ip xy=3\eps\tau+i\ip{x_0}v$. Integration over $\tau$ gives
+\[
+c\,\det(\eps I+iv)^{-q}=\frac1{\sqrt3\,\eps}\int_Ee^{3\eps\lambda_3(x_0)}e^{-i\ip{x_0}v}\dd x_0 .
+\]
+Let $\phi\in C_c^\infty(E\setminus\{0\})$ and $\hat\phi(x)=\int_E\phi(v)e^{-i\ip xv}\dd v$, so $\int_E\hat\phi=0$. We integrate against $\phi$ and let $\eps\to0$:
+\[
+c\int_E\det(\eps I+iv)^{-q}\phi(v)\dd v=\frac1{\sqrt3\,\eps}\int_E\big(e^{3\eps\lambda_3(x)}-1\big)\hat\phi(x)\dd x\ \longrightarrow\ \sqrt3\int_E\lambda_3\,\hat\phi\dd x .
+\]
+Since $\lambda_1(x)=-\lambda_3(-x)$, the corresponding formula with $\det(\eps I-iv)$ has the limit $-\sqrt3\int_E\lambda_1\hat\phi\dd x$. The two determinants are complex conjugate. By \eqref{e:det}, with $\kappa(v)=\frac12|v|^2+\eps^2$,
+\begin{equation}\label{e:FT}
+-\sqrt3\int_E\Lambda\,\hat\phi\dd x=\lim_{\eps\to0}2c\int_E\re\Big[i^q\big(\det v+i\eps\kappa(v)\big)^{-q}\Big]\phi(v)\dd v=2c\,\big\langle\re\big[i^q(\det v+i0)^{-q}\big],\phi\big\rangle .
+\end{equation}
+Here $(\det v+i0)^{-q}$ is the composition of the distribution $(\xi+i0)^{-q}$ on $\R$ with the function $\det$. It is defined on $E\setminus\{0\}$, because the differential of $\det|_E$ does not vanish on $\{\det v=0\}\setminus\{0\}$. We have $\re[i^q(\xi+i0)^{-q}]=c'T(\xi)$ with $c'\ne0$, where $T$ is the $m$-th derivative of the Dirac measure at $0$ if $m$ is even (so $q$ is odd), and the finite part of $\xi^{-2}$ if $m=1$.
+
+\emph{Step 2: the sphere.} The operator $\cC$ multiplies harmonics of even degree $k$ by numbers which do not vanish and are bounded from above and below by multiples of $k^{-(n+3)/2}$ for $k\ge2$; see \cite[Section~3.4]{Gro96}. So it is a bijection of the space of even distributions on $\bS^n$. Let $\Theta$ be the even distribution with $\cC\Theta=\Lambda$, that is, $\Lambda(x)=\langle\Theta,|\ip x\cdot|\rangle$. For $\phi$ as in Step~1 and $\zeta\in\bS^n$ we have
+\[
+\int_E|\ip x\zeta|\,\hat\phi(x)\dd x=-2(2\pi)^n\int_\R\phi(r\zeta)\frac{\dd r}{r^2},
+\]
+because the Fourier transform of $|\cdot|$ on $\R$ is $-2r^{-2}$ outside $0$. Hence $\int_E\Lambda\hat\phi\dd x=-4(2\pi)^n\big\langle\Theta,\int_0^\infty\phi(r\,\cdot)r^{-2}\dd r\big\rangle$. On the other hand $T$ is homogeneous of degree $-q$, and $\det(r\zeta)=r^3\det\zeta$. So
+\[
+\langle T(\det v),\phi\rangle=\Big\langle T(\det\zeta),\int_0^\infty r^{-3q}\phi(r\zeta)\,r^n\dd r\Big\rangle ,\qquad n-3q=-2 .
+\]
+With \eqref{e:FT} it follows that $\Theta$ is a multiple, different from $0$, of $T(\det\zeta)$, and so of $T(F)$.
+
+\emph{Step 3: conclusion.} For an even invariant function $w\in C^\infty(\bS^n)$ the number $\langle T(F),w\rangle$ is, by the last statement of (C3), a constant times $\langle T,(1-s^2)^{\frac{m-1}2}w(s)\rangle$ on $(-1,1)$. If $m$ is even, this is a multiple of the derivative in \eqref{e:ell}. If $m=1$, it is a multiple of the finite part of $\int_{-1}^1w(s)s^{-2}\dd s$, which is $\int_{-1}^1\frac{w(s)-w(0)}{s^2}\dd s-2w(0)=-2\ell_1(w)$. So $\langle\Theta,w\rangle=c_m\ell_m(w)$ with $c_m\ne0$. Since $\cC$ is symmetric, $\int_{\bS^n}\Lambda f=\langle\cC\Theta,f\rangle=\langle\Theta,\cC f\rangle=c_m\ell_m(\cC f)$.
+\end{proof}
+
+\subsection{Linear relations}
+Let $H^r$ be the Sobolev spaces on $\bS^n$. The transform $\cR f(u)=\int_{C_u}f$ multiplies harmonics of even degree $k$ by numbers of the size $k^{-(n-1)/2}=k^{-3m/2}$. So on even functions
+\begin{equation}\label{e:sob}
+\cR:H^r\to H^{r+\frac{3m}2},\qquad\cC:H^r\to H^{r+\frac{3m}2+2}
+\end{equation}
+are bounded. Near $\{F=0\}$ the sphere is a product of an orbit and an interval with the coordinate $s$. So an invariant function in $H^r$, $r>j+\frac12$, is of class $C^j$ as a function of $s\in[-\frac12,\frac12]$, with a bound by its norm. Hence $\ell_m$ is defined and continuous on the even invariant functions in $H^r$ if $r>m+\frac12$ and, for $m=1$, $r>2$; in the last case these functions are continuous on $\bS^4$ and of class $C^{1,\alpha}$ near $s=0$ with some $\alpha>0$, and $w'(0)=0$.
+
+\begin{proposition}\label{p:tensor}
+Let $\eta$ be an even Lipschitz map from $\bS^n$ to the symmetric endomorphisms of $E$ with $\eta(gv)=g\,\eta(v)g^{-1}$ for $g\in G$, and let $B(u)=\int_{C_u}\ip{\eta(v)u}u\dd v$. Then
+\[
+\ell_m(B)=\frac1{2c_m}\int_{\bS^n}\tr\big(\eta(v)\,D^2\Lambda(v)\big)\dd v .
+\]
+\end{proposition}
+
+\begin{proof}
+$B$ is a sum of products of the functions $u_iu_j$ and $\cR\eta_{ij}$. As $\eta_{ij}\in H^1$, \eqref{e:sob} gives $B\in H^{1+3m/2}$, and $1+\frac{3m}2>m+\frac12$; for $m=1$ this number is $\frac52>2$. By the proof of Proposition~\ref{p:width}, $c_m\ell_m(B)=\langle\Theta,B\rangle$. Let $\Theta_j\to\Theta$ be averages of $\Theta$ over rotations close to the identity, with smooth weights. Then $\Theta_j$ is a smooth even function, $\Lambda_j=\cC\Theta_j$ is the corresponding average of $\Lambda$, and by Lemma~\ref{l:width} $D^2\Lambda_j\to D^2\Lambda$ in $L^1(\bS^n)$ for the extensions that are homogeneous of degree one. We have $D^2\Lambda_j(v)[\xi,\xi]=2\int_{C_v}\ip u\xi^2\Theta_j(u)\dd u$ for $|v|=1$. So by Fubini's theorem $\int_{\bS^n}\tr(\eta D^2\Lambda_j)\dd v=2\int_{\bS^n}\Theta_jB\dd u$. Let $j\to\infty$.
+\end{proof}
+
+\begin{proposition}\label{p:bodies}
+Let $K\subset E$ be an invariant convex body.
+\begin{enumerate}
+\item[(a)] For almost every $x\in\partial K$ the outer unit normal $N(x)$ exists, $x$ is regular, $N(x)\in\Sigma_x$, and if $x=g\diag(\lambda_1,\lambda_2,\lambda_3)$ with $\lambda_1>\lambda_2>\lambda_3$, $g\in G$, then $N(x)=g\diag(\mu_1,\mu_2,\mu_3)$ with $\mu_1\ge\mu_2\ge\mu_3$.
+\item[(b)] Let $S_K$ be the surface area measure of $K$. Then $\displaystyle\ell_m(A_K)=\frac1{2c_m}\int_{\bS^n}\Lambda\dd S_K$.
+\item[(c)] If $P_K$ is constant, then $\ell_m(P_K-A_K)=0$. The same is true if $\partial K$ is of class $C^2$ with positive curvature.
+\item[(d)] If $P_K\equiv c_2$ and $M_K\equiv c_1$, then $D=M_K-A_K$ is a nonnegative even function of $s$, of class $C^m$ near $s=0$, with $D(0)=0$, and
+\begin{equation}\label{e:c2c1}
+c_2-c_1=-\ell_m(D).
+\end{equation}
+For $m=1$ this is \eqref{e:five}, and for $m=2$ it says that $c_2-c_1=D''(0)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Since $\mathcal Z$ has codimension at least $2$, almost every $x\in\partial K$ is regular and has a unique normal $N=N(x)$. The orbit $Gx$ belongs to $K$, so the function $\ip\cdot N$ on $Gx$ has its maximum at $x$. Hence $N$ is orthogonal to the tangent space of $Gx$ at $x$, that is, $N\in\Sigma_x$, and $N=g\diag(\mu_1,\mu_2,\mu_3)$. Let $x'$ be the matrix that we obtain from $x$ if we exchange $\lambda_i$ and $\lambda_j$, $i<j$. Then $x'\in Gx\subset K$, and $0\le\ip N{x-x'}=(\mu_i-\mu_j)(\lambda_i-\lambda_j)$. So $\mu_i\ge\mu_j$.
+
+(b) We apply Proposition~\ref{p:tensor} to $\eta=f\id$, where $f$ is the even part of $\frac1n\vr^n$. This function is Lipschitz, and $B=A_K$. As $\Delta\Lambda$ is homogeneous of degree $-1$, we get
+\[
+2c_m\ell_m(A_K)=\int_{\bS^n}\frac{\vr^n}n\,\Delta\Lambda\dd v=\int_K\Delta\Lambda\dd x=\int_{\partial K}\ip{\nabla\Lambda(x)}{N(x)}\dd\cH^n(x);
+\]
+the divergence theorem holds because $\nabla\Lambda$ is bounded and its singular set $\mathcal Z$ has codimension at least $2$, as in Lemma~\ref{l:width}. In the situation of (a) we have $\Lambda(\cdot)=\ip\cdot{g\diag(1,0,-1)}$ on $\Sigma_x$ near $x$, and $\nabla\Lambda(x)\in\Sigma_x$. Therefore
+\begin{equation}\label{e:chamber}
+\ip{\nabla\Lambda(x)}{N(x)}=\mu_1-\mu_3=\Lambda(N(x)),
+\end{equation}
+and (b) follows.
+
+(c) We have $P_K=\frac12\int|\ip\cdot v|\dd S_K(v)$. If $P_K\equiv c_2$, then the even part of $S_K$ is $b\,dv$ with a constant $b$, because $\cC$ is injective on even measures. By Proposition~\ref{p:width} for constant functions, $c_2=\ell_m(\frac12\cC b)=\frac1{2c_m}\int\Lambda b\dd v=\frac1{2c_m}\int\Lambda\dd S_K$. If $\partial K$ is of class $C^2$ with positive curvature, then $S_K$ has a continuous density, and $\ell_m(P_K)=\frac1{2c_m}\int\Lambda\dd S_K$ by continuity, because $\cC$ maps $L^2$ to $H^{2+3m/2}$.
+
+(d) By the proof of Proposition~\ref{p:tensor}, $A_K\in H^{1+3m/2}$, so $D=c_1-A_K$ is of class $C^m$ near $s=0$. If $F(u)=0$, then $-u\in Gu$, so $a_u$ is an even function. By the Brunn--Minkowski theorem it has its maximum at $0$, and $D(u)=0$. By (c), $c_2=\ell_m(A_K)=\ell_m(c_1-D)=c_1-\ell_m(D)$.
+\end{proof}
+
+\subsection{A spectral inequality}
+For an odd invariant function $\varphi$ in $H^1$ the function $\psi=m_\varphi$ is odd. By \eqref{e:multipliers} below, $m_\varphi\in H^{3m/2}$. If $m\ge2$, then $\psi$ is of class $C^{m-1}$ near $s=0$; let $\psi_1,\psi_3,\dots,\psi_{m-1}$ be its Taylor coefficients at $0$. As $\psi$ is odd, $\psi^2$ has a Taylor expansion of order $m$ at $0$, and its coefficients are polynomials in $\psi_1,\dots,\psi_{m-1}$. So $\ell_m(\psi^2)$ is defined. For $m=1$ we put $-\ell_1(\psi^2)=\int_0^1\psi^2s^{-2}\dd s\in[0,\infty]$.
+
+\begin{proposition}\label{p:spectral}
+Let $\Theta_1=0.78$, $\Theta_2=0.47$, $\Theta_4=0.41$ and $\Theta_8=0.38$. For every odd invariant $\varphi\in H^1(\bS^n)$
+\[
+\E[m_\varphi^2]-\ell_m(m_\varphi^2)\le\frac{\Theta_m}n\,\E|\nabla\varphi|^2 ,
+\]
+and for $m\ge2$ the numbers $|\psi_i|^2$, $i=1,3,\dots,m-1$, are at most $C\,\E|\nabla\varphi|^2$.
+\end{proposition}
+
+\begin{proof}
+\emph{Harmonics.} Let $Q_j=C_j^{(m/2)}/C_j^{(m/2)}(1)$ be the normalized Gegenbauer polynomials. These are the Legendre polynomials of the sphere $\bS^{m+1}$. By (C3) the functions $Q_j(F)$ are eigenfunctions of $\Delta$ with the eigenvalues $-9j(j+m)=-3j(3j+n-1)$. So $Q_j(F)$ is a spherical harmonic of degree $3j$ on $\bS^n$, and these functions form an orthogonal basis of the invariant functions in $L^2$. By the last statement of (C3), $\E[Q_j(F)^2]=1/N_j$, where $N_j=\frac{(2j+m)(j+m-1)!}{j!\,m!}$ is the dimension of the space of harmonics of degree $j$ on $\bS^{m+1}$. For a harmonic $Y$ of degree $k$ on $\bS^n$ the mean value of $Y$ over $\{v:\ip uv=t\}$ is $P_k(t)Y(u)$, where $P_k$ is the Legendre polynomial of $\bS^n$; so $m_Y=P_k'(0)Y$. Let $\varphi=\sum_ja_jQ_j(F)$. Here and below $j$ runs through the odd positive integers. Then
+\begin{equation}\label{e:multipliers}
+\psi=\sum_ja_j\beta_jQ_j,\quad\beta_j=P_{3j}'(0),\qquad\frac1n\E|\nabla\varphi|^2=\sum_ja_j^2e_j,\quad e_j=\frac{9j(j+m)}{nN_j}.
+\end{equation}
+The derivative at $0$ of the Legendre polynomial of odd degree $k$ on $\bS^{M+1}$ has the absolute value
+\begin{equation}\label{e:pprime}
+\frac{(M-1)!!}{(k+2)(k+4)\cdots(k+M-2)}\ \ (M\text{ even}),\qquad\frac{2\,k!!}{(k+1)!!}\ \ (M=3);
+\end{equation}
+this follows from $C_k^{(\lambda)\prime}=2\lambda C_{k-1}^{(\lambda+1)}$, $|C_{2l}^{(\lambda)}(0)|=\frac{(\lambda)_l}{l!}$ and $C_k^{(\lambda)}(1)=\frac{(2\lambda)_k}{k!}$ with $\lambda=\frac M2$. For $\beta_j$ we have $M=3m$, $k=3j$; for $Q_j'(0)$ we have $M=m$, $k=j$. In particular $|\beta_1|=\frac3n$, and $\beta_j=O(j^{1-3m/2})$. This implies the second statement of the proposition by the Cauchy--Schwarz inequality, because the coefficient of $s^i$ in $Q_j$ is $O(j^{i-m/2})$ and $\sum_jj^{2-3m}\,j^{2i-m}\,j^{m-2}<\infty$ for $i\le m-1$. In the proof of the inequality we may assume that the sums are finite (for $m=1$ by Fatou's lemma).
+
+\emph{The case $m=1$.} We have $\E[\psi^2]-\ell_1(\psi^2)=\int_0^1\psi^2(1+s^{-2})\dd s$. This is a nonnegative quadratic form in the numbers $a_j\sqrt{e_j}$, so it is at most its trace times $\sum a_j^2e_j$. The $Q_j$ are the classical Legendre polynomials. For odd $j$
+\[
+\int_0^1\frac{Q_j^2}{s^2}\dd s=-1+\int_{-1}^1\frac{Q_j}s\,Q_j'\dd s=-1+\Big[\frac{Q_j}sQ_j\Big]_{-1}^1-\int_{-1}^1\Big(\frac{Q_j}s\Big)'Q_j\dd s=1 .
+\]
+So the trace is $\sum_j\frac{\beta_j^2}{e_j}\big(\frac1{2j+1}+1\big)=\frac89\sum_j\frac{\beta_j^2}j$. The term with $j=1$ is $\frac12$. Since $\big(\frac{k!!}{(k+1)!!}\big)^2<\frac1{k+2}$, we have $\beta_j^2<\frac4{3j+2}$, and the other terms add up to at most $\frac{32}{27}\sum_{j\ge3}j^{-2}=\frac{32}{27}\big(\frac{\pi^2}8-1\big)<0.277$.
+
+\emph{Even $m$: the mean value.} $\E[\psi^2]=\sum_ja_j^2\beta_j^2/N_j$, and $\frac{\beta_j^2}{N_je_j}=\frac{n\beta_j^2}{9j(j+m)}$ decreases in $j$. For $j=1$ it is $\frac1{n(m+1)}$. So $\E[\psi^2]\le\frac1{n(m+1)}\sum_ja_j^2e_j$.
+
+\emph{Even $m$: a linear functional.} Let $L(\psi)=-\frac1m\ell_m(s\psi)$. By \eqref{e:ell}
+\begin{gather*}
+L(\psi)=\psi_1\ (m=2),\qquad L(\psi)=\psi_1-\tfrac23\psi_3\ (m=4),\qquad L(\psi)=\psi_1-2\psi_3+\tfrac85\psi_5-\tfrac{16}{35}\psi_7\ (m=8),
+\end{gather*}
+and $-\ell_2(\psi^2)=2L(\psi)^2$, $-\ell_4(\psi^2)=4L(\psi)^2-\frac{16}9\psi_3^2$,
+\begin{equation}\label{e:l8}
+-\ell_8(\psi^2)=8L(\psi)^2+\tfrac{64}5\big(\psi_3-\tfrac27\psi_5\big)^2-\tfrac{256}{245}\psi_5^2-8\big(2\psi_3-\tfrac85\psi_5+\tfrac{16}{35}\psi_7\big)^2 .
+\end{equation}
+The coefficients $q_i$ of $Q_j(s)=\sum q_is^i$ satisfy $q_{i+2}=-\frac{(j-i)(j+i+m)}{(i+1)(i+2)}q_i$, and $(j-i)(j+i+m)=X-(i+\frac m2)^2$ with $X=(j+\frac m2)^2$. This gives $L(Q_j)/Q_j'(0)=1$ for $m=2$, $\frac X9$ for $m=4$, and for $m=8$
+\[
+1+\frac{X-25}3+\frac{(X-25)(X-49)}{75}+\frac{(X-25)(X-49)(X-81)}{11025}=\frac{X(X-4)^2}{11025} .
+\]
+With \eqref{e:pprime} for $M=m$ this means that in all three cases
+\begin{equation}\label{e:LQ}
+|L(Q_j)|=\frac1{|Q_j'(0)|} .
+\end{equation}
+Let $t_j=m\beta_j^2L(Q_j)^2/e_j$. By the Cauchy--Schwarz inequality $mL(\psi)^2\le\sum_jt_j\cdot\sum_ja_j^2e_j$.
+
+\emph{The numbers $t_j$.} By \eqref{e:pprime} $\beta_j$ contains the factors $(3j+2i)^{-1}$, $1\le i\le\frac{3m}2-1$. The factors with $3\,|\,i$ are $\frac13(j+\frac{2i}3)^{-1}$, and they cancel against those of $Q_j'(0)$. So with $\cN_m=\{1\le i\le\frac{3m}2-1:3\nmid i\}$
+\[
+\Big|\frac{\beta_j}{Q_j'(0)}\Big|=\frac3n\,x_j,\quad x_j=\prod_{i\in\cN_m}\frac{3+2i}{3j+2i},\qquad\frac{x_{j+2}}{x_j}=\frac{(3j+2)(3j+4)}{(3j+3m+2)(3j+3m+4)}\le\frac{(j+1)(j+2)}{(j+m+1)(j+m+2)} .
+\]
+Hence $t_j=\frac{m}n\,\frac{x_j^2N_j}{j(j+m)}$, $t_1=\frac{m(m+2)}{n(m+1)}$, and since $x_3=\frac{35}{(3m+5)(3m+7)}$,
+\[
+\frac{t_3}{t_1}=\Big(\frac{35}{(3m+5)(3m+7)}\Big)^2\frac{(m+6)(m+1)^2}{18(m+3)}\le\begin{cases}0.0480&(m=2),\\0.0234&(m=4),\\0.0087&(m=8).\end{cases}
+\]
+Moreover
+\[
+\frac{(j+2)^2t_{j+2}}{j^2t_j}\le\frac{(j+1)(j+2)^2(j+m)^2(2j+m+4)}{j\,(j+m+1)(j+m+2)^3(2j+m)}\le\frac{(j+2)^4}{j(j+4)^3}\le1 ;
+\]
+the second inequality holds because the middle term decreases in $m\ge2$. So $\sum_{j\ge3}t_j\le9t_3\sum_{j\ge3}j^{-2}=9\big(\frac{\pi^2}8-1\big)t_3\le2.11\,t_3$. Together with the bound for $\E[\psi^2]$ we obtain for $m=2$ and $m=4$ the constants
+\[
+\tfrac8{21}(1+2.11\cdot0.0480)+\tfrac1{21}<0.47,\qquad\tfrac{24}{65}(1+2.11\cdot0.0234)+\tfrac1{65}<0.41 .
+\]
+
+\emph{The second square for $m=8$.} We have
+\[
+\frac{q_3-\frac27q_5}{Q_j'(0)}=-\frac{(X-25)(X+21)}{420},\qquad X=(j+4)^2 .
+\]
+This is $0$ for $j=1$. For $j\ge3$ its absolute value, divided by $L(Q_j)/Q_j'(0)$, is
+\[
+\frac{105}4\cdot\frac{(X-25)(X+21)}{X(X-4)^2}\le\frac{105}4\cdot\frac{X+21}{X(X-4)}\le\frac{105\cdot70}{4\cdot49\cdot45}<0.84 ,
+\]
+because $X\ge49$. So $\frac{64}5\big(\psi_3-\frac27\psi_5\big)^2\le\frac{64}5\cdot\frac{0.84^2}8\sum_{j\ge3}t_j\cdot\sum_ja_j^2e_j$, and the constant for $m=8$ is at most $\frac{16}{45}\big(1+2.13\cdot2.11\cdot0.0087\big)+\frac1{225}<0.38$.
+\end{proof}
+
+\begin{proposition}[second order]\label{p:second}
+Let $\varphi\in C^{1,1}(\bS^n)$ be odd and invariant, and suppose that $V_\varphi(u)=\E_u[(\partial_u\varphi)^2]-m_\varphi(u)^2$ does not depend on $u$. Then $\varphi=0$.
+\end{proposition}
+
+\begin{proof}
+Let $V_\varphi\equiv V$ and $B(u)=\E_u[(\partial_u\varphi)^2]=V+m_\varphi(u)^2$. We apply Proposition~\ref{p:tensor} to $\eta=\nabla\varphi\otimes\nabla\varphi$. By (C2), $\nabla\varphi(v)\in\Sigma_v$ for regular $v$. So by Lemma~\ref{l:width} $\ell_m(B)=0$, that is, $V=-\ell_m(m_\varphi^2)$. For fixed $v$ the mean value of $\ip{\nabla\varphi(v)}u^2$ over $u\in C_v$ is $\frac1n|\nabla\varphi(v)|^2$; hence $\E B=\frac1n\E|\nabla\varphi|^2$. By Proposition~\ref{p:spectral}
+\[
+\tfrac1n\E|\nabla\varphi|^2=V+\E[m_\varphi^2]=\E[m_\varphi^2]-\ell_m(m_\varphi^2)\le\tfrac{\Theta_m}n\E|\nabla\varphi|^2 .
+\]
+As $\Theta_m<1$, $\varphi$ is constant, and $\varphi=0$ because it is odd.
+\end{proof}
+
+\subsection{Bodies near the ball}
+In this subsection $K\subset E$ is an invariant convex body with $(1-\eps)B\subset K\subset(1+\eps)B$, $\eps\le\frac1{10}$. We write $o(1)$ for quantities that tend to $0$ as $\eps\to0$ (and $t_0\to0$ in the proof of Lemma~\ref{l:concave}), uniformly in $K$, $u$ and all other variables. If $x\in\partial K$ has the outer normal $N$, then $\ip xN=h_K(N)\ge1-\eps$; so the angle between $x$ and $N$ is $o(1)$, and
+\begin{equation}\label{e:grad}
+|\nabla\vr|=o(1)\quad\text{almost everywhere on }\bS^n .
+\end{equation}
+
+\begin{lemma}\label{l:mean}
+$\displaystyle\E[P_K-A_K]=\kappa_n\,\E\Big[\vr^n\Big(\sqrt{1+|\nabla\vr|^2/\vr^2}-1\Big)\Big]\ge(1-o(1))\,\frac{\kappa_n}2\,\E|\nabla\vr|^2 .$
+\end{lemma}
+
+\begin{proof}
+By Cauchy's formula $\E P_K=\kappa_n\cH^n(\partial K)/|\bS^n|$, and $\cH^n(\partial K)=\int_{\bS^n}\vr^n\sqrt{1+|\nabla\vr|^2/\vr^2}$. Moreover $\E A_K=\kappa_n\E\vr^n$. The inequality follows from \eqref{e:grad}.
+\end{proof}
+
+The next lemma is false for general convex bodies near the ball, for instance if the part of $\partial K$ in a thin slab $\{|\ip xu|\le t_1\}$ is a cylinder with the axis $\R u$. For invariant bodies it holds because the curvature of $\partial K$ in the direction of $\nabla\theta$ has the correct mean value on short intervals.
+
+\begin{lemma}\label{l:concave}
+For every $\eta>0$ there are $\eps>0$ and $t_0>0$ such that for every invariant convex body $K$ with $(1-\eps)B\subset K\subset(1+\eps)B$ and every $u\in\bS^n$ the function $a_u(t)+\frac{1-\eta}2\,\omega\,t^2$ is concave on $[-t_0,t_0]$.
+\end{lemma}
+
+\begin{proof}
+There are invariant bodies $K_i\to K$ with smooth support functions and positive radii of curvature: the regularization of \cite[Theorem~3.4.1]{Sch14} commutes with $O(E)$, and one adds a small ball. Then $a_u^{K_i}(t)\to a_u^K(t)$ for $|t|\le\frac12$. So we may assume that $K$ itself has these properties (the inclusions hold with $2\eps$ in place of $\eps$ for large $i$). We have to show $-a_u''\ge(1-\eta)\omega$ on $[-t_0,t_0]$.
+
+\emph{Second derivative.} For $v\in C_u$ and $|t|\le t_0$ let $X=X_v(t)>0$ with $y=Xv+tu\in\partial K$, and let $N$ be the outer normal at $y$. Then $X=1+o(1)$ and $N=v+o(1)$. The vector $y'=u+X'v$ is orthogonal to $N$, so $X'=-\ip uN/\ip vN=o(1)$, and $-X''\ip vN=\mathrm{II}(y',y')$ with the second fundamental form $\mathrm{II}$ of $\partial K$ at $y$. As $a_u(t)=\frac1n\int_{C_u}X_v(t)^n\dd v$,
+\begin{equation}\label{e:II}
+-a_u''(t)\ge(1-o(1))\int_{C_u}\mathrm{II}(y',y')\dd v-o(1).
+\end{equation}
+
+\emph{The integrand.} Let $0<\kappa<\frac1{10}$ be fixed (this number has nothing to do with the volumes $\kappa_j$); $o_\kappa(1)$ is like $o(1)$, but it may depend on $\kappa$. Let $v\in C_u$ with $\kappa\le\theta(v)\le\frac\pi3-\kappa$, and let $\alpha=\alpha(v)=\ip{\nabla\theta(v)}u^2$. We regard $h=h_K|_{\bS^n}$ as a function of $\theta$. The principal radii of curvature at $y$ are the eigenvalues of $\nabla^2h+h$ at $N$. By (C3) these are $r_0=h''+h$ in the direction $\nabla\theta(N)$, and $h+h'\cot(\theta-\frac{k\pi}3)$ in the orthogonal directions, all at $\theta=\theta(N)$. Since $\ip yN=h$ and $|y|^2=h^2+h'^2$, we have $h'=o(1)$, and the other radii are $1+o_\kappa(1)$. As $\nabla\theta(N)=\nabla\theta(v)+o_\kappa(1)$ and $y'=u+o(1)$, for small $\eps$ and $t_0$ (depending on $\kappa$)
+\begin{equation}\label{e:IIlow}
+\mathrm{II}(y',y')\ge\frac{(\alpha-\kappa)_+}{r_0}+1-\alpha-\kappa .
+\end{equation}
+
+\emph{Position and normal.} Let $\hat\theta=\theta(N)$, and let $\xi=\theta(y/|y|)$ be the parameter of the position of $y$. In the plane $\Sigma_y$ we have $y=hN+h'\nabla\theta(N)$, so $\xi=\hat\theta+\arctan\frac{h'}h(\hat\theta)$ and $\frac{\dd\xi}{\dd\hat\theta}=\frac{h\,r_0}{h^2+h'^2}>0$. Hence $\hat\theta=\xi+\zeta(\xi)$ with a function $\zeta$ on $[0,\frac\pi3]$, $|\zeta|=o(1)$, and
+\begin{equation}\label{e:zeta}
+0<1+\zeta'(\xi)=\frac{h^2+h'^2}{h\,r_0}=\frac{1+o(1)}{r_0}.
+\end{equation}
+
+\emph{Integration by parts.} Let $\nx$ be the gradient on $C_u$; then $\nx\theta=\nabla\theta-\ip{\nabla\theta}uu$ and $|\nx\theta|^2=1-\alpha$. Let $\chi=\chi_1(\alpha)\chi_2(\theta)$ with smooth functions such that $0\le\chi_1(\alpha)\le(\alpha-\kappa)_+$, $\chi_1(\alpha)=0$ for $\alpha\ge1-\kappa$, $\chi_1(\alpha)\ge\alpha-3\kappa$ for $\alpha\le1-2\kappa$, $0\le\chi_2\le1$, $\chi_2=0$ outside $[\kappa,\frac\pi3-\kappa]$, and $\chi_2=1$ on $[2\kappa,\frac\pi3-2\kappa]$. On the support of $\chi$ we have $|\nx\theta|^2\ge\kappa$. So $Y=\chi\,|\nx\theta|^{-2}\nx\theta$ is a smooth vector field on $C_u$ that does not depend on $K$, and $|\dv Y|\le C_\kappa$ uniformly in $u$. For fixed $t$ we regard $\xi$ as a function of $v$. The function $v\mapsto X_v(t)$ is the radial function of a convex body in $u^\perp$ close to the unit ball, so its gradient is $o(1)$, and $\nx\xi=\nx\theta+o_\kappa(1)$ on the support of $\chi$. With $\beta=\ip{\nx\xi}{\nx\theta}|\nx\theta|^{-2}=1+o_\kappa(1)$ we get
+\[
+\int_{C_u}\zeta'(\xi)\,\beta\,\chi\dd v=\int_{C_u}\ip{\nx(\zeta\circ\xi)}Y\dd v=-\int_{C_u}(\zeta\circ\xi)\dv Y\dd v=o_\kappa(1).
+\]
+So $\int(1+\zeta'(\xi))\beta\chi=\int\chi+o_\kappa(1)$, and since $(1+\zeta')\chi\ge0$,
+\[
+\int_{C_u}\frac\chi{r_0}\dd v\ge(1-o_\kappa(1))\int_{C_u}\big(1+\zeta'(\xi)\big)\beta\chi\dd v\ge\int_{C_u}\chi\dd v-o_\kappa(1).
+\]
+
+\emph{Conclusion.} By \eqref{e:IIlow} and since $\mathrm{II}\ge0$,
+\[
+\int_{C_u}\mathrm{II}(y',y')\dd v\ge\int_{\{\kappa\le\theta\le\frac\pi3-\kappa\}}(\chi+1-\alpha-\kappa)\dd v-o_\kappa(1)\ge\omega-C\kappa-2|\mathcal B_\kappa(u)|-o_\kappa(1),
+\]
+where $\mathcal B_\kappa(u)$ is the set of all $v\in C_u$ with $\theta(v)\notin[2\kappa,\frac\pi3-2\kappa]$ or $\alpha(v)>1-2\kappa$. Because $|\nx F|^2=9(1-F^2)(1-\alpha)$, this set is contained in $\{v\in C_u:|\nx F(v)|^2\le C\kappa\}$. The restriction of $F$ to the sphere $C_u$ is not constant: it is odd, and it is not identically $0$, since for a diagonal matrix $u$, which is no restriction, the matrix $v$ with zeros on the diagonal and all other entries equal to $1$ is orthogonal to $u$ and $\tr v^3=6$. So the critical points of $F|_{C_u}$ are a null set in $C_u$, because $F$ is a polynomial. As $\{(u,v):u\perp v\}$ is compact and $|\nx F(v)|$ is continuous on it, the measure of $\{v\in C_u:|\nx F(v)|^2\le C\kappa\}$ tends to $0$ as $\kappa\to0$, uniformly in $u$. We choose first $\kappa$, then $\eps$ and $t_0$. With \eqref{e:II} the lemma follows.
+\end{proof}
+
+\begin{proposition}\label{p:near}
+For each $m\in\{1,2,4,8\}$ there is $\eps>0$ such that every invariant convex body $K\subset E$ with $(1-\eps)B\subset K\subset(1+\eps)B$ for which $P_K$ and $M_K$ are constant is a ball.
+\end{proposition}
+
+\begin{proof}
+Let $P_K\equiv c_2$, $M_K\equiv c_1$ and $D=M_K-A_K$. Let $f=\frac1{n-1}\vr^{n-1}$, let $f_{\rm o}$ be its odd part, and $\psi=m_f=m_{f_{\rm o}}$ (for an even function $\varphi$ the function $\partial_u\varphi$ is odd on $C_u$).
+
+\emph{Upper bound for $D$.} The function $\vr$ is differentiable almost everywhere. So for almost every $u$ it is differentiable at almost all $v\in C_u$, and there $X_v'(0)=\partial_u\vr(v)/\vr(v)$. By dominated convergence $a_u'(0)=\int_{C_u}\vr^{n-2}\partial_u\vr\dd v=\omega\,\psi(u)$. The function $a_u$ is uniformly close to that of the unit ball, so its maximum is attained at a point of $[-t_0,t_0]$ if $\eps$ is small. By Lemma~\ref{l:concave}, $a_u(t)\le a_u(0)+\omega\psi(u)t-\frac{1-\eta}2\omega t^2$ there. Hence for almost every $u$
+\begin{equation}\label{e:Dup}
+0\le D(u)\le(1+o(1))\,\frac\omega2\,\psi(u)^2 .
+\end{equation}
+
+\emph{The functional $\ell_m$.} We claim that
+\begin{equation}\label{e:lD}
+-\ell_m(D)\le\frac\omega2\Big[-\ell_m(\psi^2)+o(1)\,\E|\nabla f|^2\Big]+o(1)\,\big|\ell_m(\psi^2)\big| .
+\end{equation}
+For $m=1$ this follows from \eqref{e:Dup}, because $-\ell_1(D)=\int_0^1Ds^{-2}\dd s$. For $m=2$ we have $-\ell_2(D)=D''(0)=\lim_{s\to0}2D(s)/s^2$ and $-\ell_2(\psi^2)=2\psi'(0)^2$, so it follows from \eqref{e:Dup}, too; as $D$ and $\psi$ are continuous near $s=0$, \eqref{e:Dup} holds there for all $u$.
+
+Let $m\in\{4,8\}$. Then $\ell_m$ contains derivatives of higher order, and we use the smoothness of $a_u(t)$ as a function of $(u,t)$. For a function $\phi\in L^2(E)$ with support in $2B$ and $u\in E\setminus\{0\}$ let $\cA_\phi(u,t)=\int_E\phi(x)\delta_0(t-\ip xu)\dd x$. Then $\partial_{u_j}\cA_\phi=-\partial_t\cA_{x_j\phi}$, and the Fourier transform of $\cA_\phi(u,\cdot)$ is $\hat\phi(\tau u)$. Let $k=\frac{3m}2=\frac{n-1}2$ and $j=|J|+i\le k$. Then the square of the norm of $\partial_u^J\partial_t^i\cA_\phi$ in $L^2(\{1\le|u|\le2\}\times\R)$ is a constant times
+\[
+\int_{1\le|u|\le2}\int_\R|\tau|^{2j}\,|\widehat{x^J\phi}(\tau u)|^2\dd\tau\dd u\le C\int_E|\xi|^{2j-n}\,|\widehat{x^J\phi}(\xi)|^2\dd\xi\le C\nr\phi{L^2}^2 .
+\]
+For the last inequality note that $|\xi|^{2j-n}\le1$ if $|\xi|\ge1$, that $|\xi|^{2j-n}\le|\xi|^{-n}$ is integrable over $\{|\xi|<1\}$, and that $|\widehat{x^J\phi}|\le C\nr\phi{L^2}$ because $\phi$ has bounded support. We take $\phi=1_K-1_B$, whose norm is $o(1)$. As $\cA_\phi$ is homogeneous in $(u,t)$, it follows that $a_u(t)$ minus the corresponding function of the unit ball is $o(1)$ in $H^k(\bS^n\times(-\frac12,\frac12))$. Near $\{F(u)=0\}$ it is a function of the two variables $s$ and $t$. Since $k-1>m$, it is $o(1)$ in $C^m$ for $|s|,|t|\le s_0$, with a fixed $s_0>0$. We write $a(s,t)$ for $a_u(t)$. Then $a_t(s,0)=\omega\psi(s)$, $\psi(0)=0$, and
+\[
+a_t(s,t)=\omega\psi(s)+t\,R(s,t),\qquad R(s,t)=\int_0^1a_{tt}(s,\lambda t)\dd\lambda=-\omega\,(1+O(t^2))+o(1)\ \text{ in }C^{m-2}.
+\]
+Let $t(s)$ be the maximum point of $a(s,\cdot)$. By the implicit function theorem it is $o(1)$ in $C^{m-1}$. From $a_t(s,t(s))=0$ we get $t(s)=\psi(s)\eta(s)$ with $\eta=-\omega/R(s,t(s))=1+o(1)$ in $C^{m-2}$, and
+\[
+D(s)=\int_0^{t(s)}a_t(s,t)\dd t=\psi^2\Big[\omega\eta+\eta^2\int_0^1\lambda R(s,\lambda t(s))\dd\lambda\Big]=\frac\omega2\,\psi^2\,(1+\mathsf e),\qquad\mathsf e=o(1)\text{ in }C^{m-2}.
+\]
+As $\psi=s\cdot(\psi/s)$, the Taylor coefficients of $\psi^2\mathsf e=s^2(\psi/s)^2\mathsf e$ at $0$ up to the order $m$ contain only derivatives of $\mathsf e$ of order at most $m-2$ and of $\psi$ of order at most $m-1$. By Proposition~\ref{p:spectral} they are $o(1)\,\E|\nabla f|^2$. This proves \eqref{e:lD}.
+
+\emph{Conclusion.} We take the mean value of $P_K-A_K=c_2-c_1+D$ and insert \eqref{e:c2c1}. By Lemma~\ref{l:mean}, \eqref{e:Dup}, \eqref{e:lD} and Proposition~\ref{p:spectral} for $f_{\rm o}$
+\[
+(1-o(1))\,\frac{\kappa_n}2\,\E|\nabla\vr|^2\le\E[P_K-A_K]=\E D-\ell_m(D)\le\frac\omega2\cdot\frac{\Theta_m+o(1)}n\,\E|\nabla f|^2=\frac{\kappa_n}2\,(\Theta_m+o(1))\,\E|\nabla\vr|^2 ,
+\]
+because $\omega=n\kappa_n$ and $|\nabla f|=\vr^{n-2}|\nabla\vr|$. Here we used that $|\ell_m(\psi^2)|\le C\,\E|\nabla f|^2$, by Proposition~\ref{p:spectral} and its proof. As $\Theta_m<1$, it follows that $\nabla\vr=0$ if $\eps$ is small. So $\vr$ is constant.
+\end{proof}
+
+\begin{remark}\label{r:closeness}
+By Lemma~\ref{l:mean} and \eqref{e:c2c1} every invariant convex body with constant $P_K$ and $M_K$ satisfies the exact identity
+\[
+\kappa_n\,\E\Big[\vr^n\Big(\sqrt{1+|\nabla\vr|^2/\vr^2}-1\Big)\Big]=\E D-\ell_m(D),\qquad D=M_K-A_K ,
+\]
+whether it is close to a ball or not. We used the closeness only in order to estimate the right side.
+\end{remark}
+
+\subsection{Proof of Theorem \ref{t:coh}}
+Let $\Gamma_0$ be the identity component of $\Gamma$. It has finite index in $\Gamma$, so it has an orbit of codimension at most one, too. If an orbit of $\Gamma_0$ is open in $\bS^{d-1}$, then $\Gamma_0$ is transitive on the sphere and $K$ is a ball. Otherwise the orbits of codimension one are compact connected hypersurfaces of $\bS^{d-1}$ with constant principal curvatures. By the theorems of M\"unzner \cite{Mun80,Mun81} the number $g$ of the different principal curvatures is $1$, $2$, $3$, $4$ or $6$, there is a homogeneous polynomial $F_\Gamma$ of degree $g$ on $\R^d$ such that the hypersurface and its parallel hypersurfaces are level sets of $F_\Gamma$ in the sphere, and all level sets are connected. So the orbits of $\Gamma_0$ in the spheres with the centre $0$ are the level sets of $F_\Gamma$ in these spheres, and $K$ is a union of such sets.
+
+\emph{$g$ is even.} Then $F_\Gamma(-v)=F_\Gamma(v)$, so $K=-K$. As $P_K$ is constant, $K$ is a ball by Aleksandrov's projection theorem \cite[Theorem~3.3.6]{Gar06}.
+
+\emph{$g=1$.} Then $F_\Gamma$ is linear, and $K$ is a body of revolution. By \cite[Theorem~A]{CS} $K$ is a ball.
+
+\emph{$g=3$.} By Cartan's theorem \cite{Car39}, $d\in\{5,8,14,26\}$, and up to an isometry of $\R^d$ that fixes $0$ and a constant factor $F_\Gamma$ is the polynomial $F$ of Section~\ref{ss:cubic}. So after an isometry $K$ is a $G$-invariant convex body, and the inclusions $(1-\eps)B\subset K\subset(1+\eps)B$ are preserved. By Proposition~\ref{p:near}, $K$ is a ball if $\eps$ is the smallest of the four numbers in this proposition. In particular the case $g=3$ does not occur if $d\notin\{5,8,14,26\}$. \qed
+
+\section{Dimension 8: proof of Theorem \ref{t:eight}}\label{s:eight}
+
+We use the notation of Section~\ref{ss:cubic} for $\FF=\C$, that is, $m=2$, $n=7$, $E=\R^8$ and $G=SU(3)$, but none of the results on bodies near the ball. The proof is elementary; it uses two classical integral formulas.
+
+\subsection{The plane of diagonal matrices}
+Let
+\[
+q=\tfrac1{\sqrt2}\diag(1,0,-1),\qquad q'=\tfrac1{\sqrt6}\diag(-1,2,-1),\qquad u_\eps=\cos\eps\,q+\sin\eps\,q' .
+\]
+These matrices belong to $\Sigma$, and $q,q'$ is an orthonormal basis of $\Sigma$. We write $x=\xi q+\eta q'$ for $x\in\Sigma$. If $\lambda_1,\lambda_2,\lambda_3$ are the diagonal entries of $x$, then
+\[
+\lambda_1-\lambda_2=\tfrac{\xi-\sqrt3\,\eta}{\sqrt2},\quad\lambda_2-\lambda_3=\tfrac{\xi+\sqrt3\,\eta}{\sqrt2},\qquad\Pi(x):=(\lambda_1-\lambda_2)(\lambda_2-\lambda_3)(\lambda_1-\lambda_3)=\tfrac1{\sqrt2}\,\xi\,z,\quad z:=\xi^2-3\eta^2 .
+\]
+The closed chamber $\cD=\{\lambda_1\ge\lambda_2\ge\lambda_3\}$ is the sector $\{\xi\ge\sqrt3|\eta|\}$, and $z=0$ on its two walls. We have $\Pi(u_\eps)=\frac1{\sqrt2}\cos3\eps$. The orbit $\{u\in\bS^7:\det u=0\}$ is $Gq$, and it contains $-q$.
+
+Let $K\subset\R^8$ be an invariant convex body, $K_\Sigma=K\cap\Sigma$, $\Omega=K\cap\cD$, and let $\partial'\Omega$ be the part of $\partial K_\Sigma$ in $\cD$, without the walls, with the arc length $dl$. At almost every point $x$ of $\partial'\Omega$ the outer normal $N$ of $K$ exists. By Proposition~\ref{p:bodies}(a) it belongs to $\cD$, and it is the outer normal of $K_\Sigma$ in $\Sigma$. We write $N=N_1q+N_2q'$ and $x\wedge N=\xi N_2-\eta N_1$. Since $N\in\cD$, $N_1\ge\frac{\sqrt3}2$. There is a constant $k>0$ such that for all invariant functions $f$
+\begin{equation}\label{e:weyl}
+\int_Kf\dd x=k\int_\Omega f\,\Pi^2\dd\xi\dd\eta,\qquad\int_{\partial K}f(N(x))\dd\cH^7(x)=k\int_{\partial'\Omega}f(N)\,\Pi(x)^2\dd l
+\end{equation}
+(Weyl's integration formula). The group $S_3$ acts on $\Sigma$ by permutations of the diagonal entries, and $\Pi(\sigma x)=\sgn(\sigma)\Pi(x)$. If $f_3$ is a function on $\R$ with $f_3'''=f$, then for $u,x\in\Sigma$ with $\Pi(u)\Pi(x)\ne0$
+\begin{equation}\label{e:HC}
+\int_Gf(\ip u{g\cdot x})\dd g=\frac2{\Pi(u)\Pi(x)}\sum_{\sigma\in S_3}\sgn(\sigma)\,f_3(\ip u{\sigma x}),
+\end{equation}
+where $dg$ is the normalized Haar measure. For $f(y)=e^{cy}$ this is the formula of Harish-Chandra \cite{HC57}, see also \cite{IZ80}, and the general case follows by superposition; a quadratic polynomial that is added to $f_3$ does not change the sum.
+
+\begin{lemma}\label{l:plane}
+For $u\in\Sigma\cap\bS^7$ with $\Pi(u)\ne0$
+\begin{align}
+a_u(t)&=\frac k{\Pi(u)}\int_{K_\Sigma}\Pi(x)\,(\ip ux-t)_+^2\dd\xi\dd\eta,\label{e:sec8}\\
+P_K(u)&=\frac k{24\,\Pi(u)}\int_{\partial'\Omega}\frac{\Pi(x)^2}{\Pi(N)}\sum_{\sigma\in S_3}\sgn(\sigma)\,h(\ip u{\sigma N})\dd l,\qquad h(y)=|y|^3y .\label{e:pro8}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+By \eqref{e:weyl} and \eqref{e:HC} with $f=1_{(t,\infty)}$ and $f_3(y)=\frac16(y-t)_+^3$ the volume of $\{x\in K:\ip ux>t\}$ is
+\[
+\frac{2k}{\Pi(u)}\int_\Omega\Pi(x)\sum_\sigma\sgn(\sigma)f_3(\ip u{\sigma x})\dd\xi\dd\eta=\frac k{3\,\Pi(u)}\int_{K_\Sigma}\Pi(x)\,(\ip ux-t)_+^3\dd\xi\dd\eta .
+\]
+The derivative with respect to $-t$ is \eqref{e:sec8}. For \eqref{e:pro8} we use $P_K(u)=\frac12\int_{\partial K}|\ip uN|\dd\cH^7$, \eqref{e:weyl}, and \eqref{e:HC} with $f(y)=|y|$, $f_3(y)=\frac1{24}|y|^3y$.
+\end{proof}
+
+If $N$ is on a wall, then the quotient in \eqref{e:pro8} means the limit. It exists: the sum vanishes on the walls, and for $|N|=1$ at most one of the factors of $\Pi(N)$ is small, so the quotient is a difference quotient of a $C^3$ function. For $u=u_\eps$ and small $|\eps|$ it has a second derivative with respect to $\eps$ that is continuous in $(\eps,N)$, because $h''$ is of class $C^1$.
+
+Let $a(\eps,t)=a_{u_\eps}(t)$. By \eqref{e:sec8} and the last remark, $a$ is of class $C^2$ near $(0,0)$, and $\eps\mapsto P_K(u_\eps)$ is of class $C^2$ near $0$. If we exchange the first and the third diagonal entry, then $q$ becomes $-q$ and $q'$ does not change. So $-u_\eps\in Gu_{-\eps}$, and
+\begin{equation}\label{e:sym}
+a(-\eps,t)=a(\eps,-t).
+\end{equation}
+In particular $a_t(0,0)=0$ and $a_\eps(0,0)=0$. We denote by $''$ the second derivative with respect to $\eps$ at $\eps=0$ along $u_\eps$.
+
+\subsection{Three identities}
+
+\begin{proposition}\label{p:eight}
+For every invariant convex body $K\subset\R^8$
+\begin{gather}
+(P_K-A_K)''=9\,(P_K-A_K)(q),\label{e:nine}\\
+(P_K-A_K)(q)=\frac k{32}\int_{\partial'\Omega}z^2\,\frac{(x\wedge N)^2}{N_1}\dd l,\label{e:diff8}\\
+a_{tt}(0,0)=-\frac k2\int_{\partial'\Omega}z^2N_1\dd l<0,\qquad a_{t\eps}(0,0)=\frac k4\int_{\partial'\Omega}z^2\,(x\wedge N)\dd l.\label{e:att}
+\end{gather}
+\end{proposition}
+
+\begin{proof}
+We have $\ip qx>0$ if and only if $\lambda_1>\lambda_3$. This is the union of $\cD$, where $\Pi\ge0$, and of its images under the transpositions $(12)$ and $(23)$, where $\Pi\le0$. So for a function $\phi$ on $\Sigma$, with the images $x$, $x^{(12)}$, $x^{(23)}$ of $x\in\Omega$,
+\begin{equation}\label{e:three}
+\int_{K_\Sigma\cap\{\ip qx>0\}}\Pi\,\phi\dd\xi\dd\eta=\int_\Omega\Pi(x)\big[\phi(x)-\phi(x^{(12)})-\phi(x^{(23)})\big]\dd\xi\dd\eta .
+\end{equation}
+For the functions $1$, $\ip qx^2$, $\ip{q'}x$ and $\ip{q'}x^2-\ip qx^2$ the bracket is $-1$, $\frac12z$, $2\eta$ and $2(\eta^2-\xi^2)$; this is a direct computation with $\ip qx=\frac{\lambda_1-\lambda_3}{\sqrt2}$ and $\ip{q'}x=\sqrt{\frac32}\,\lambda_2$. We often use the divergence theorem in $\Omega$ for vector fields that vanish on the walls because they contain the factor $z$.
+
+\emph{Proof of \eqref{e:att}.} By \eqref{e:sec8} and \eqref{e:three} $a_{tt}(0,0)=2\sqrt2\,k\int_{\{\ip qx>0\}}\Pi=-2\sqrt2\,k\int_\Omega\Pi=-2k\int_\Omega\xi z$, and $\partial_\xi(z^2)=4\xi z$. Since $\Pi(u_\eps)$ is even in $\eps$, $a_{t\eps}(0,0)=-2\sqrt2\,k\int_{\{\ip qx>0\}}\Pi\,\ip{q'}x=-4\sqrt2\,k\int_\Omega\Pi\,\eta=-4k\int_\Omega\xi\eta z$, and the divergence of $z^2(-\eta,\xi)$ is $-16\,\xi\eta z$.
+
+\emph{Proof of \eqref{e:diff8}.} By \eqref{e:sec8} and \eqref{e:three} $A_K(q)=\sqrt2\,k\int_\Omega\frac12\Pi z=\frac k2\int_\Omega\xi z^2$. In \eqref{e:pro8} for $u=q$ the permutations $\sigma$ with $\ip q{\sigma N}<0$ give the same contribution as those with $\ip q{\sigma N}>0$. The sum is $\Pi(N)\frac{\sqrt2\,(7N_1^2+3N_2^2)}{4N_1}$, so $P_K(q)=\frac k{96}\int_{\partial'\Omega}\xi^2z^2\,\frac{7N_1^2+3N_2^2}{N_1}\dd l$. We have
+\[
+\xi^2\,\frac{7N_1^2+3N_2^2}{N_1}-\frac{3(x\wedge N)^2}{N_1}=(7\xi^2-3\eta^2)N_1+6\xi\eta N_2,\qquad\dv\big(z^2(7\xi^2-3\eta^2),\,6z^2\xi\eta\big)=48\,\xi z^2 .
+\]
+So $P_K(q)$ minus the right side of \eqref{e:diff8} is $\frac k{96}\int_\Omega48\,\xi z^2=A_K(q)$.
+
+\emph{Proof of \eqref{e:nine}.} As $\Pi(u_\eps)=\frac1{\sqrt2}\cos3\eps$, for the functions $w=A_K(u_\eps)$ and $w=P_K(u_\eps)$ we have $(w\cos3\eps)''=w''-9w(0)$. For a function $\Phi$ of one variable $\frac{\dd^2}{\dd\eps^2}\big|_0\Phi(\ip{u_\eps}x)=\Phi''(\ip qx)\ip{q'}x^2-\Phi'(\ip qx)\ip qx$. With \eqref{e:sec8}, $\Phi(y)=y_+^2$ and \eqref{e:three} this gives
+\[
+A_K''-9A_K(q)=2\sqrt2\,k\int_{\{\ip qx>0\}}\Pi\,\big(\ip{q'}x^2-\ip qx^2\big)=-4\sqrt2\,k\int_\Omega\Pi\,(\xi^2-\eta^2).
+\]
+With \eqref{e:pro8} and $\Phi=h$ the sum over $\sigma$ contains the values of $12|y|y\,y'^2-4|y|^3y$ at $y=\ip q{\sigma N}$, $y'=\ip{q'}{\sigma N}$. It is equal to $-16\sqrt2\,\Pi(N)N_1$. So
+\[
+P_K''-9P_K(q)=-\frac{4k}3\int_{\partial'\Omega}\Pi^2N_1\dd l=-\frac{4k}3\int_\Omega\partial_\xi(\Pi^2)=-4\sqrt2\,k\int_\Omega\Pi\,(\xi^2-\eta^2),
+\]
+because $\partial_\xi\Pi=\frac3{\sqrt2}(\xi^2-\eta^2)$. The two right sides agree.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{t:eight}]
+By the Cauchy--Schwarz inequality and Proposition~\ref{p:eight}
+\begin{equation}\label{e:CS}
+\frac{a_{t\eps}(0,0)^2}{|a_{tt}(0,0)|}=\frac k8\,\frac{\big(\int_{\partial'\Omega}z^2(x\wedge N)\dd l\big)^2}{\int_{\partial'\Omega}z^2N_1\dd l}\le\frac k8\int_{\partial'\Omega}z^2\,\frac{(x\wedge N)^2}{N_1}\dd l=4\,(P_K-A_K)(q).
+\end{equation}
+By \eqref{e:sym} the function $a(0,\cdot)$ is even. By the Brunn--Minkowski theorem $a(0,\cdot)^{1/7}$ is concave on its support, and $a_{tt}(0,0)<0$. So $0$ is the only maximum point of $a(0,\cdot)$. Hence $M_K(q)=A_K(q)$, and the maximum points of $a(\eps,\cdot)$ tend to $0$ as $\eps\to0$. By Taylor's formula
+\[
+M_K(u_\eps)-A_K(u_\eps)=\max_t\big[a(\eps,t)-a(\eps,0)\big]=\frac{a_{t\eps}(0,0)^2}{2\,|a_{tt}(0,0)|}\,\eps^2+o(\eps^2).
+\]
+Let $P_K-M_K$ be equal to a constant $c_0$ in a neighbourhood of $Gq$. Then $P_K(u_\eps)-A_K(u_\eps)=c_0+\big(M_K(u_\eps)-A_K(u_\eps)\big)$ for small $|\eps|$, and $c_0=(P_K-A_K)(q)$. The second derivative at $\eps=0$ is, by \eqref{e:nine} and \eqref{e:CS},
+\[
+9\,(P_K-A_K)(q)=(P_K-A_K)''=\frac{a_{t\eps}(0,0)^2}{|a_{tt}(0,0)|}\le4\,(P_K-A_K)(q).
+\]
+As $P_K\ge A_K$, we get $(P_K-A_K)(q)=0$. By \eqref{e:diff8}, $x\wedge N=0$ almost everywhere on $\partial'\Omega$. Along this curve $x\wedge N\dd l=\pm\frac12\dd|x|^2$, so $|x|$ is constant on $\partial'\Omega$. Hence $K$ is a ball.
+\end{proof}
+
+By the proof of Theorem~\ref{t:coh} an invariant body under a group $\Gamma\subset O(8)$ with an orbit of codimension at most one is, up to an isometry, $SU(3)$-invariant if it is not covered by the cases of even $g$ and of $g=1$. So the condition of closeness in Theorem~\ref{t:coh}(b) is not needed for $d=8$.
+
+The proof uses that for $m=2$ the relation $\ell_m(P_K-A_K)=0$ contains only the second derivative at the orbit $\{F=0\}$. For $m=4$ and $m=8$ it contains derivatives of higher order, and for $m=1$ it is not local.
+
+\section{Open questions}\label{s:open}
+
+\begin{enumerate}
+\item[(1)] Bonnesen's question remains open in every dimension $d\ge3$: is a convex body in $\R^d$ a ball if $M_K$ and $P_K$ are constant? This is not known for smooth bodies close to the ball either.
+\item[(2)] The infinitesimal version is also open: is an odd function $\varphi\in C^\infty(\bS^{d-1})$ linear if the variance $V_\varphi(u)$ of $\partial_u\varphi$ on $\bS^{d-1}\cap u^\perp$ does not depend on $u$? Proposition~\ref{p:second} answers this for the functions that are invariant under one of the four groups of Section~\ref{s:cartan}.
+\item[(3)] Theorem~\ref{t:coh} does not cover the invariant bodies in $\R^{5}$, $\R^{14}$ and $\R^{26}$ that are not close to a ball. For them we have the exact relation \eqref{e:c2c1} and the identity in Remark~\ref{r:closeness}. (For $\R^{14}$ and $\R^{26}$ see the note after Theorem~\ref{t:eight}; only $\R^5$ is left.)
+\end{enumerate}
+
+\appendix
+
+\section{Proof of Theorem \ref{t:NM}}\label{s:app}
+
+For $\theta\ge1$ let $T_\theta$ be the Fourier multiplier on $\R$ with the function $1_{\{|\xi|\le\theta\}}$. Then
+\begin{equation}\label{e:smooth}
+|T_\theta v|_s\le(2\theta)^{s-t}|v|_t\ (s\ge t),\qquad|v-T_\theta v|_s\le\theta^{s-t}|v|_t\ (s\le t),\qquad|v|_{(1-\lambda)s+\lambda t}\le|v|_s^{1-\lambda}|v|_t^\lambda .
+\end{equation}
+Let $N=8\ell+4$, and let $T$ be so large that $T\ge N+5\ell+6$ and $\lambda_0:=\frac{2\ell}{T-3\ell}\le\frac1{N+4}$. In this proof $c$ denotes constants that depend only on $\ell$, $\delta_2$, $C$ and $C_s$, $s\le T$. Let $\theta_0\ge2$, $\theta_{j+1}=\theta_j^{5/4}$, $v_0=0$, and
+\[
+h_j=-\cI(v_j)\Phi(v_j),\qquad v_{j+1}=v_j+T_{\theta_j}h_j .
+\]
+\emph{Claim.} If $\theta_0$ is larger than some $c$ and $\|\Phi(0)\|_{(2\ell)}\le\theta_0^{-4}$, then for all $j\ge0$
+\[
+\text{(a)}\ |v_j|_{3\ell}\le\tfrac{\delta_2}2,\qquad\text{(b)}\ 1+|v_j|_T\le\theta_j^N,\qquad\text{(c)}\ \|\Phi(v_j)\|_{(2\ell)}\le\theta_j^{-4}.
+\]
+For $j=0$ this is clear. Suppose that it holds for $0,\dots,j$.
+
+\emph{High norms.} By \eqref{e:NM2}, \eqref{e:NM1} and (a), for $s\ge\ell$,
+\begin{equation}\label{e:high}
+|h_j|_s\le C_s\big(\|\Phi(v_j)\|_{(s+\ell)}+|v_j|_{s+\ell}\|\Phi(v_j)\|_{(2\ell)}\big)\le C_s'(1+|v_j|_{s+2\ell}).
+\end{equation}
+For $s=T-2\ell$ this gives $|h_j|_{T-2\ell}\le c\,\theta_j^N$, and with \eqref{e:smooth} $1+|v_{j+1}|_T\le1+|v_j|_T+(2\theta_j)^{2\ell}|h_j|_{T-2\ell}\le c\,\theta_j^{2\ell+N}\le\theta_j^{\frac54N}$, because $\frac N4=2\ell+1$ and $\theta_0\ge c$. This is (b) for $j+1$.
+
+\emph{Low norms.} By \eqref{e:NM2} with $s=\ell$, (a) and (c), $|h_j|_\ell\le c\,\theta_j^{-4}$. We interpolate $3\ell$ between $\ell$ and $T-2\ell$ and use $\lambda_0(N+4)\le1$:
+\begin{equation}\label{e:low}
+|h_j|_{3\ell}\le c\,\theta_j^{-4(1-\lambda_0)+N\lambda_0}\le c\,\theta_j^{-3}.
+\end{equation}
+So $|v_{j+1}|_{3\ell}\le\sum_{i\le j}|h_i|_{3\ell}\le c\,\theta_0^{-3}\le\frac{\delta_2}2$ if $\theta_0\ge c$. This is (a) for $j+1$, and the segment from $v_j$ to $v_{j+1}$ belongs to the domain of $\Phi$.
+
+\emph{The error.} Since $\Phi(v_j)+\Phi'(v_j)h_j=0$,
+\[
+\Phi(v_{j+1})=-\Phi'(v_j)(h_j-T_{\theta_j}h_j)+\int_0^1(1-\tau)\,\Phi''(v_j+\tau T_{\theta_j}h_j)(T_{\theta_j}h_j,T_{\theta_j}h_j)\dd\tau .
+\]
+By \eqref{e:NM1}, \eqref{e:smooth}, \eqref{e:low} and $|h_j|_{T-2\ell}\le c\,\theta_j^N$
+\[
+\|\Phi(v_{j+1})\|_{(2\ell)}\le c\,\theta_j^{3\ell-(T-2\ell)+N}+c\,\theta_j^{-6}\le c\,\theta_j^{-6}\le\theta_j^{-5}=\theta_{j+1}^{-4}.
+\]
+This is (c), and the claim is proved. We fix such a number $\theta_0$ and put $\eta_0=\theta_0^{-4}$.
+
+\emph{Convergence.} Let $s\ge T$. As above, \eqref{e:high} gives $1+|v_{j+1}|_s\le c_s\theta_j^{2\ell}(1+|v_j|_s)$ with a constant $c_s$. Since $\theta_{j+1}^N=\theta_j^{2\ell+1}\theta_j^N$, the numbers $(1+|v_j|_s)\theta_j^{-N}$ do not increase as soon as $c_s\le\theta_j$. So $1+|v_j|_s\le c_s'\theta_j^N$ for all $j$, and $|h_j|_{s-2\ell}\le c_s''\theta_j^N$ by \eqref{e:high}. As $s$ is arbitrary, interpolation with $|h_j|_\ell\le c\,\theta_j^{-4}$ gives $|h_j|_s\le c_s'''\theta_j^{-3}$ for every $s$. Hence $v_j$ converges in every $H^s(\R)$ to a function $v\in H^\infty(\R)$ with $|v|_{3\ell}\le\frac{\delta_2}2$, and $\|\Phi(v)\|_{(2\ell)}\le\|\Phi(v_j)\|_{(2\ell)}+C|v-v_j|_{3\ell}\to0$. \qed
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begingroup\raggedright
+\begin{thebibliography}{GRYZ12}
+
+\bibitem[ANRY23]{ANRY23}
+M.~A. Alfonseca, F.~Nazarov, D.~Ryabogin and V.~Yaskin, \emph{Analysis and geometry near the unit ball: proofs, counterexamples, and open questions}, in: Harmonic Analysis and Convexity (A.~Koldobsky and A.~Volberg, eds.), Adv. Anal. Geom. \textbf{9}, De Gruyter, Berlin, 2023, 445--468.
+
+\bibitem[BC]{BC}
+Curated by Paata Ivanisvili, \emph{Convex bodies with constant projections and constant sections or chords through a point}, companion paper, 2026.
+
+\bibitem[BIRS26]{BIRS26}
+A.~Koldobsky, D.~Ryabogin, K.~Tatarko, V.~Yaskin and A.~Zvavitch, \emph{Applications of Harmonic Analysis to Convex Geometry}, report of the workshop 26w5574 (April~26--May~1, 2026), Banff International Research Station, \url{https://www.birs.ca/workshops/2026/26w5574/report26w5574.pdf}.
+
+\bibitem[BQ]{BQ}
+Curated by Paata Ivanisvili, \emph{A negative answer to Bonnesen's uniqueness question for maximal sections and projections}, companion paper, 2026.
+
+\bibitem[Car39]{Car39}
+\'E.~Cartan, \emph{Sur des familles remarquables d'hypersurfaces isoparam\'etriques dans les espaces sph\'eriques}, Math. Z. \textbf{45} (1939), 335--367.
+
+\bibitem[CS]{CS}
+Curated by Paata Ivanisvili, \emph{Constant maximal sections and constant projections: mirror symmetry and perturbations of the ball}, companion paper, 2026.
+
+\bibitem[FK94]{FK94}
+J.~Faraut and A.~Kor\'anyi, \emph{Analysis on Symmetric Cones}, Oxford Math. Monogr., Oxford Univ. Press, New York, 1994.
+
+\bibitem[Gar06]{Gar06}
+R.~J. Gardner, \emph{Geometric Tomography}, 2nd ed., Encyclopedia Math. Appl. \textbf{58}, Cambridge Univ. Press, Cambridge, 2006.
+
+\bibitem[Gar26]{Gar26}
+R.~J. Gardner, \emph{Geometric Tomography, Second Edition: Corrections and Update}, Version~3.0, September~14, 2026.
+
+\bibitem[Gro96]{Gro96}
+H.~Groemer, \emph{Geometric Applications of Fourier Series and Spherical Harmonics}, Encyclopedia Math. Appl. \textbf{61}, Cambridge Univ. Press, Cambridge, 1996.
+
+\bibitem[GRYZ12]{GRYZ12}
+R.~J. Gardner, D.~Ryabogin, V.~Yaskin and A.~Zvavitch, \emph{A problem of Klee on inner section functions of convex bodies}, J. Differential Geom. \textbf{91} (2012), no.~2, 261--279.
+
+\bibitem[Ham82]{Ham82}
+R.~S. Hamilton, \emph{The inverse function theorem of Nash and Moser}, Bull. Amer. Math. Soc. (N.S.) \textbf{7} (1982), no.~1, 65--222.
+
+\bibitem[HC57]{HC57}
+Harish-Chandra, \emph{Differential operators on a semisimple Lie algebra}, Amer. J. Math. \textbf{79} (1957), 87--120.
+
+\bibitem[HR26]{HR26}
+J.~Haddad and D.~Ryabogin, \emph{On convex bodies with constant non-central sections}, unrefereed preprint, 2026, arXiv:2605.00299.
+
+\bibitem[IZ80]{IZ80}
+C.~Itzykson and J.-B. Zuber, \emph{The planar approximation. II}, J. Math. Phys. \textbf{21} (1980), no.~3, 411--421.
+
+\bibitem[Kle69]{Kle69}
+V.~Klee, \emph{Is a body spherical if its HA-measurements are constant?}, Amer. Math. Monthly \textbf{76} (1969), no.~5, 539--542.
+
+\bibitem[MM96]{MM96}
+E.~Makai, Jr. and H.~Martini, \emph{On bodies associated with a given convex body}, Canad. Math. Bull. \textbf{39} (1996), no.~4, 448--459.
+
+\bibitem[M\"un80]{Mun80}
+H.~F. M\"unzner, \emph{Isoparametrische Hyperfl\"achen in Sph\"aren}, Math. Ann. \textbf{251} (1980), no.~1, 57--71.
+
+\bibitem[M\"un81]{Mun81}
+H.~F. M\"unzner, \emph{Isoparametrische Hyperfl\"achen in Sph\"aren. II. \"Uber die Zerlegung der Sph\"are in Ballb\"undel}, Math. Ann. \textbf{256} (1981), no.~2, 215--232.
+
+\bibitem[N110]{N110}
+Curated by Paata Ivanisvili, \emph{Constant maximal sections together with constant projections}, problem sheet N110 of a collection of open problems found in the papers of F.~Nazarov, December 2026. The complete proofs for $\R^{14}$ and $\R^{26}$ are in the folder \texttt{targets/maximal-sections-cartan} of the collection.
+
+\bibitem[NRZ13]{NRZ13}
+F.~Nazarov, D.~Ryabogin and A.~Zvavitch, \emph{Non-uniqueness of convex bodies with prescribed volumes of sections and projections}, Mathematika \textbf{59} (2013), no.~1, 213--221; arXiv:1112.3976. Page numbers refer to the arXiv version.
+
+\bibitem[NRZ14]{NRZ14}
+F.~Nazarov, D.~Ryabogin and A.~Zvavitch, \emph{An asymmetric convex body with maximal sections of constant volume}, J. Amer. Math. Soc. \textbf{27} (2014), no.~1, 43--68; arXiv:1201.0393.
+
+\bibitem[RYZ12]{RYZ12}
+D.~Ryabogin, V.~Yaskin and A.~Zvavitch, \emph{Harmonic analysis and uniqueness questions in convex geometry}, in: Recent Advances in Harmonic Analysis and Applications, Springer Proc. Math. Stat. \textbf{25}, Springer, New York, 2013, 327--337.
+
+\bibitem[Sch14]{Sch14}
+R.~Schneider, \emph{Convex Bodies: The Brunn--Minkowski Theory}, 2nd expanded ed., Encyclopedia Math. Appl. \textbf{151}, Cambridge Univ. Press, Cambridge, 2014.
+
+\bibitem[See64]{See64}
+R.~T. Seeley, \emph{Extension of $C^\infty$ functions defined in a half space}, Proc. Amer. Math. Soc. \textbf{15} (1964), 625--626.
+
+\bibitem[SR89]{SR89}
+X.~Saint Raymond, \emph{A simple Nash--Moser implicit function theorem}, Enseign. Math. (2) \textbf{35} (1989), 217--226.
+
+\end{thebibliography}
+\endgroup
+
+\end{document}

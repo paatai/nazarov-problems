@@ -1,0 +1,11 @@
+1. line, area quadrature, 40 random (D, angle, t, test function), |t| up to 2.5 sqrt2/D (first pole at 1/D): relative error 5.5e-14
+2. point masses on a line, coefficients of t^2,...,t^8 of the j-part: max relative error 1.5e-06; odd coefficients at most 0.0e+00
+3. circles |z| = x^i:
+   point e^{i0}: u_pv = 1.6e-08, chi(x,t) from the jumps -0.093891-0.173138j, from the local formula -0.093891-0.173138j
+   point e^{i0.3}: u_pv = 1.6e-08, chi(x,t) from the jumps -0.192754+0.021235j, from the local formula -0.192754+0.021235j
+   point e^{i0.8}: u_pv = 1.6e-08, chi(x,t) from the jumps 0.093424+0.169868j, from the local formula 0.093424+0.169868j
+   chi(x,t) is not constant (spread 0.391): the law holds at order t^2 and fails at order t^3
+   three lines at 60 degrees: order-3 numbers e^{-4ia} = [ 1. +0.j    -0.5+0.866j -0.5-0.866j] : not constant
+   area measure of a disc (not AD-regular): |left side| / |dbar e^(tC)| = 2.0e-14, so all orders hold with gamma = 0
+4. closed curve crossing the circles 6 times: coefficients of t, t^2, t^3 of the period: 3.6e-14, 3.2e-14, 5.966 (third one: h not constant)
+5. period of w_s over a circle off the support, 20 random (N, s, k, constants): relative size 1.5e-16

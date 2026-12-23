@@ -1,0 +1,28 @@
+N=13 n=6 m=0: sigma/4-Lambda = 1/2 > 0 (limit eps->0); eps=1.34: -U_tt(s)=6.6908, U_rr(s)=0.1908; max|beta|=0.700; |U_r| on the circle 6e-11; U_t formula error 1e-16; monotone True  | skeleton: M 2 deg0 13 mindeg 13 double 0 loops 1; perturbed 1e-9: M 2 deg0 9 mindeg 9 double 0 loops 0
+N=14 n=6 m=1: sigma/4-Lambda = 1/28 > 0 (limit eps->0); eps=0.0894: -U_tt(s)=6.9785, U_rr(s)=0.0142; max|beta|=0.740; |U_r| on the circle 6e-11; U_t formula error 2e-16; monotone True
+N=15 n=7 m=0: sigma/4-Lambda = 3/2 > 0 (limit eps->0); eps=4.47: -U_tt(s)=8.0337, U_rr(s)=0.5337; max|beta|=0.730; |U_r| on the circle 6e-11; U_t formula error 4e-16; monotone True  | skeleton: M 2 deg0 15 mindeg 15 double 0 loops 1; perturbed 1e-9: M 2 deg0 19 mindeg 11 double 0 loops 0
+N=16 n=7 m=1: sigma/4-Lambda = 33/32 > 0 (limit eps->0); eps=2.89: -U_tt(s)=8.3506, U_rr(s)=0.3819; max|beta|=0.767; |U_r| on the circle 6e-11; U_t formula error 5e-16; monotone True
+N=17 n=8 m=0: sigma/4-Lambda = 11/4 > 0 (limit eps->0); eps=9: -U_tt(s)=9.4167, U_rr(s)=0.9167; max|beta|=0.716; |U_r| on the circle 6e-11; U_t formula error 1e-15; monotone True  | skeleton: M 2 deg0 17 mindeg 17 double 0 loops 1; perturbed 1e-9: M 2 deg0 11 mindeg 11 double 0 loops 0
+N=18 n=8 m=1: sigma/4-Lambda = 41/18 > 0 (limit eps->0); eps=7.05: -U_tt(s)=9.7599, U_rr(s)=0.7877; max|beta|=0.725; |U_r| on the circle 6e-11; U_t formula error 2e-15; monotone True
+N=19 n=9 m=0: sigma/4-Lambda = 17/4 > 0 (limit eps->0); eps=15.2: -U_tt(s)=10.8326, U_rr(s)=1.3326; max|beta|=0.727; |U_r| on the circle 6e-11; U_t formula error 5e-15; monotone True
+N=20 n=9 m=1: sigma/4-Lambda = 151/40 > 0 (limit eps->0); eps=12.8: -U_tt(s)=11.1997, U_rr(s)=1.2247; max|beta|=0.733; |U_r| on the circle 6e-11; U_t formula error 6e-15; monotone True
+N=21 n=10 m=0: sigma/4-Lambda = 6 > 0 (limit eps->0); eps=23.2: -U_tt(s)=12.2762, U_rr(s)=1.7762; max|beta|=0.737; |U_r| on the circle 6e-11; U_t formula error 2e-14; monotone True
+N=22 n=10 m=1: sigma/4-Lambda = 243/44 > 0 (limit eps->0); eps=20.4: -U_tt(s)=12.6650, U_rr(s)=1.6877; max|beta|=0.742; |U_r| on the circle 6e-11; U_t formula error 2e-14; monotone True
+N=23 n=11 m=0: sigma/4-Lambda = 8 > 0 (limit eps->0); eps=33.3: -U_tt(s)=13.7430, U_rr(s)=2.2430; max|beta|=0.747; |U_r| on the circle 6e-11; U_t formula error 1e-13; monotone True
+N=24 n=11 m=1: sigma/4-Lambda = 361/48 > 0 (limit eps->0); eps=30: -U_tt(s)=14.1517, U_rr(s)=2.1725; max|beta|=0.751; |U_r| on the circle 6e-11; U_t formula error 1e-13; monotone True
+N=25 n=12 m=0: sigma/4-Lambda = 41/4 > 0 (limit eps->0); eps=45.7: -U_tt(s)=15.2296, U_rr(s)=2.7296; max|beta|=0.757; |U_r| on the circle 6e-11; U_t formula error 4e-13; monotone True
+N=26 n=12 m=1: sigma/4-Lambda = 127/13 > 0 (limit eps->0); eps=41.9: -U_tt(s)=15.6565, U_rr(s)=2.6757; max|beta|=0.760; |U_r| on the circle 6e-11; U_t formula error 5e-13; monotone True
+N=27 n=13 m=0: sigma/4-Lambda = 51/4 > 0 (limit eps->0); eps=60.6: -U_tt(s)=16.7333, U_rr(s)=3.2333; max|beta|=0.765; |U_r| on the circle 6e-11; U_t formula error 3e-12; monotone True
+N=28 n=13 m=1: sigma/4-Lambda = 687/56 > 0 (limit eps->0); eps=56.3: -U_tt(s)=17.1769, U_rr(s)=3.1947; max|beta|=0.768; |U_r| on the circle 6e-11; U_t formula error 3e-12; monotone True
+N=29 n=14 m=0: sigma/4-Lambda = 31/2 > 0 (limit eps->0); eps=78.3: -U_tt(s)=18.2516, U_rr(s)=3.7516; max|beta|=0.774; |U_r| on the circle 6e-11; U_t formula error 1e-11; monotone True
+N=30 n=14 m=1: sigma/4-Lambda = 901/60 > 0 (limit eps->0); eps=73.4: -U_tt(s)=18.7106, U_rr(s)=3.7273; max|beta|=0.776; |U_r| on the circle 6e-11; U_t formula error 1e-11; monotone True
+N=31 n=15 m=0: sigma/4-Lambda = 37/2 > 0 (limit eps->0); eps=99: -U_tt(s)=19.7827, U_rr(s)=4.2827; max|beta|=0.781; |U_r| on the circle 6e-11; U_t formula error 4e-11; monotone True
+N=32 n=15 m=1: sigma/4-Lambda = 1153/64 > 0 (limit eps->0); eps=93.4: -U_tt(s)=20.2560, U_rr(s)=4.2717; max|beta|=0.784; |U_r| on the circle 6e-11; U_t formula error 4e-11; monotone True
+N=33 n=16 m=0: sigma/4-Lambda = 87/4 > 0 (limit eps->0); eps=123: -U_tt(s)=21.3251, U_rr(s)=4.8251; max|beta|=0.789; |U_r| on the circle 6e-11; U_t formula error 3e-10; monotone True
+N=34 n=16 m=1: sigma/4-Lambda = 723/34 > 0 (limit eps->0); eps=117: -U_tt(s)=21.8116, U_rr(s)=4.8263; max|beta|=0.791; |U_r| on the circle 6e-11; U_t formula error 3e-10; monotone True
+N=35 n=17 m=0: sigma/4-Lambda = 101/4 > 0 (limit eps->0); eps=150: -U_tt(s)=22.8773, U_rr(s)=5.3773; max|beta|=0.795; |U_r| on the circle 6e-11; U_t formula error 1e-09; monotone True
+N=36 n=17 m=1: sigma/4-Lambda = 1783/72 > 0 (limit eps->0); eps=143: -U_tt(s)=23.3762, U_rr(s)=5.3901; max|beta|=0.797; |U_r| on the circle 6e-11; U_t formula error 1e-09; monotone True
+N=37 n=18 m=0: sigma/4-Lambda = 29 > 0 (limit eps->0); eps=181: -U_tt(s)=24.4383, U_rr(s)=5.9383; max|beta|=0.802; |U_r| on the circle 6e-11; U_t formula error 5e-09; monotone True
+N=38 n=18 m=1: sigma/4-Lambda = 2167/76 > 0 (limit eps->0); eps=173: -U_tt(s)=24.9487, U_rr(s)=5.9618; max|beta|=0.803; |U_r| on the circle 6e-11; U_t formula error 6e-09; monotone True
+N=39 n=19 m=0: sigma/4-Lambda = 33 > 0 (limit eps->0); eps=216: -U_tt(s)=26.0067, U_rr(s)=6.5067; max|beta|=0.808; |U_r| on the circle 6e-11; U_t formula error 3e-08; monotone True
+N=40 n=19 m=1: sigma/4-Lambda = 2601/80 > 0 (limit eps->0); eps=208: -U_tt(s)=26.5278, U_rr(s)=6.5403; max|beta|=0.809; |U_r| on the circle 6e-11; U_t formula error 3e-08; monotone True

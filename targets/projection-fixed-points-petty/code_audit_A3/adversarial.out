@@ -1,0 +1,13 @@
+regular 3 lines + parallelogram      tilts         smallest r found 1.3331
+regular 3 lines + parallelogram      extra vector  smallest r found 1.3329
+regular 3 lines + parallelogram      both          smallest r found 1.3333
+irregular 3 lines + parallelogram    tilts         smallest r found 1.3346
+irregular 3 lines + parallelogram    extra vector  smallest r found 1.3112
+irregular 3 lines + parallelogram    both          smallest r found 1.3683
+regular 3+3 lines                    tilts         smallest r found 1.4806
+regular 3+3 lines                    extra vector  smallest r found 1.7768
+regular 3+3 lines                    both          smallest r found 1.4814
+irregular 3+3 lines                  tilts         smallest r found 1.6402
+irregular 3+3 lines                  extra vector  smallest r found 1.4604
+two parallelograms                   extra vector  smallest r found 1.0000
+two parallelograms                   both          smallest r found 1.0001

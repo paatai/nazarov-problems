@@ -1,0 +1,7 @@
+(1) smallest norm / tree sum: 0.416; weights of initial parts agree
+(2) N=   100: tree sum from x_1: 9.08 = 1.29 ln N lnln N (bound 31.3); from x_2: 15.32 = 0.722 ln^2 N
+(2) N=  1000: tree sum from x_1: 15.50 = 1.16 ln N lnln N (bound 45.7); from x_2: 31.57 = 0.662 ln^2 N
+(2) N= 10000: tree sum from x_1: 22.66 = 1.11 ln N lnln N (bound 60.4); from x_2: 52.93 = 0.624 ln^2 N
+(2) N=100000: tree sum from x_1: 30.40 = 1.08 ln N lnln N (bound 75.6); from x_2: 79.88 = 0.603 ln^2 N
+(3) places m_i - ceil(b_i) + 1 and the lower bound for the weighted tree sum: no violation in 60 cases
+(4) thin sections of unions of 25 horns in the plane: number / (lambda delta^alpha) <= 13.55

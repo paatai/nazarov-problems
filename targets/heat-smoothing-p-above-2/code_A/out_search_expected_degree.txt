@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+(a) n=5: largest ratio 0.3043 at log eta = -0.79, beta = 0.9086
+(a) n=10: largest ratio 0.3734 at log eta = -1.69, beta = 0.9574
+(a) n=20: largest ratio 0.4633 at log eta = -5.93, beta = 0.9814
+(a) n=30: largest ratio 0.5206 at log eta = -10.84, beta = 0.9829
+(a) n=40: largest ratio 0.5617 at log eta = -16.45, beta = 0.9858
+(b) n=2: largest D'/D found at s=0, .25, .5, .75: -1.902 -2.606 -3.957 -7.964
+(b) n=3: largest D'/D found at s=0, .25, .5, .75: -1.609 -2.465 -3.854 -7.885
+(b) n=4: largest D'/D found at s=0, .25, .5, .75: -1.452 -2.255 -3.693 -7.767
+(c) n=2, arbitrary weight: smallest sum_j <log V P_jV,(1-P_j)V>_w / D found: -0.0841
+(c) n=3, arbitrary weight: smallest sum_j <log V P_jV,(1-P_j)V>_w / D found: -0.1191

@@ -1,0 +1,109 @@
+Curated by Paata Ivanisvili
+disc of radius sec(1 pi/4) = 1.41421e+00
+delta=1.200e-01 kappa=2.39428e-01
+type +1 start sup|E'|=2.63e-15
+   stage 1 zeta_b=7.42e-03 sup|E'|=1.01e-16
+   stage 2 zeta_b=1.76e-03 sup|E'|=1.04e-18
+   stage 3 zeta_b=4.19e-04 sup|E'|=4.25e-21
+   stage 4 zeta_b=9.97e-05 sup|E'|=6.82e-24
+type -1 start sup|E'|=4.49e-18
+   stage 1 zeta_b=9.53e-03 sup|E'|=2.13e-19
+   stage 2 zeta_b=2.27e-03 sup|E'|=3.05e-21
+   stage 3 zeta_b=5.39e-04 sup|E'|=1.49e-23
+   stage 4 zeta_b=1.28e-04 sup|E'|=3.11e-26
+upper loop: F_f iterated from zeta=5.6e-05 near P.  largest relative displacement of the leaving curve inside the corrections 1.80e-07, after them 8.1e-34 ; arrival: sup|r Y'| before the corrections 4.49e-18, after them 1.69e-26
+lower loop: F_f iterated from zeta=7.2e-05 near P.  largest relative displacement of the leaving curve inside the corrections 1.91e-10, after them 8.8e-34 ; arrival: sup|r Y'| before the corrections 2.62e-15, after them 5.64e-24
+   v=7.648272e-01  ell_K(v)=2.004837038483e+00  ell_K(v+w)-ell_K(v)=2.35e-32  R(v)-R(v-w)=2.39e-01
+   v=1.570211e+00  ell_K(v)=2.000000006444e+00  ell_K(v+w)-ell_K(v)=1.54e-33  R(v)-R(v-w)=2.83e-04
+   v=3.159647e+00  ell_K(v)=2.000006137863e+00  ell_K(v+w)-ell_K(v)=0.00e+00  R(v)-R(v-w)=8.73e-03
+   v=5.521064e+00  ell_K(v)=2.004834672352e+00  ell_K(v+w)-ell_K(v)=1.08e-32  R(v)-R(v-w)=-2.39e-01
+   v=-1.248147e-02  ell_K(v)=2.000002934203e+00  ell_K(v+w)-ell_K(v)=3.85e-34  R(v)-R(v-w)=-6.03e-03
+   v=1.584909e+00  ell_K(v)=2.000003751046e+00  ell_K(v+w)-ell_K(v)=0.00e+00  R(v)-R(v-w)=-6.82e-03
+RESULT over 48 tangent lines: sup|ell_K(v+w)-ell_K(v)| = 3.67e-20 ; sup|R(v)-R(v-w)| = 2.389e-01  (w = 2 pi/N) ; variation of ell_K itself 4.84e-03
+
+disc of radius sec(1 pi/6) = 1.15470e+00
+delta=1.200e-01 kappa=2.39428e-01
+type +1 start sup|E'|=5.14e-16
+   stage 1 zeta_b=8.00e-03 sup|E'|=7.64e-18
+   stage 2 zeta_b=1.90e-03 sup|E'|=3.88e-20
+   stage 3 zeta_b=4.52e-04 sup|E'|=3.93e-23
+   stage 4 zeta_b=1.08e-04 sup|E'|=3.21e-26
+type -1 start sup|E'|=4.67e-17
+   stage 1 zeta_b=8.81e-03 sup|E'|=8.55e-19
+   stage 2 zeta_b=2.10e-03 sup|E'|=3.12e-21
+   stage 3 zeta_b=4.98e-04 sup|E'|=7.00e-24
+   stage 4 zeta_b=1.18e-04 sup|E'|=4.89e-27
+upper loop: F_f iterated from zeta=6.1e-05 near P.  largest relative displacement of the leaving curve inside the corrections 3.24e-08, after them 1.1e-33 ; arrival: sup|r Y'| before the corrections 4.62e-17, after them 2.14e-27
+lower loop: F_f iterated from zeta=6.7e-05 near P.  largest relative displacement of the leaving curve inside the corrections 2.22e-09, after them 9.9e-34 ; arrival: sup|r Y'| before the corrections 5.14e-16, after them 2.56e-26
+   v=5.098848e-01  ell_K(v)=1.155528190610e+00  ell_K(v+w)-ell_K(v)=5.01e-33  R(v)-R(v-w)=1.06e-01
+   v=1.046777e+00  ell_K(v)=1.154700539661e+00  ell_K(v+w)-ell_K(v)=0.00e+00  R(v)-R(v-w)=1.36e-04
+   v=2.105522e+00  ell_K(v)=1.154701435721e+00  ell_K(v+w)-ell_K(v)=-1.93e-33  R(v)-R(v-w)=3.59e-03
+   v=3.680709e+00  ell_K(v)=1.155527785651e+00  ell_K(v+w)-ell_K(v)=4.24e-33  R(v)-R(v-w)=-1.06e-01
+   v=4.179816e+00  ell_K(v)=1.154701122198e+00  ell_K(v+w)-ell_K(v)=-5.78e-34  R(v)-R(v-w)=-2.89e-03
+   v=5.244685e+00  ell_K(v)=1.154701086761e+00  ell_K(v+w)-ell_K(v)=1.73e-33  R(v)-R(v-w)=-2.80e-03
+RESULT over 48 tangent lines: sup|ell_K(v+w)-ell_K(v)| = 1.58e-22 ; sup|R(v)-R(v-w)| = 1.062e-01  (w = 2 pi/N) ; variation of ell_K itself 8.28e-04
+
+disc of radius sec(3 pi/8) = 2.61313e+00
+delta=1.000e-01 kappa=1.99668e-01
+type +1 start sup|E'|=1.75e-18
+   stage 1 zeta_b=8.89e-03 sup|E'|=9.75e-20
+   stage 2 zeta_b=2.68e-03 sup|E'|=1.39e-21
+   stage 3 zeta_b=8.10e-04 sup|E'|=1.44e-23
+   stage 4 zeta_b=2.44e-04 sup|E'|=5.94e-26
+type -1 start sup|E'|=5.20e-22
+   stage 1 zeta_b=1.14e-02 sup|E'|=3.51e-23
+   stage 2 zeta_b=3.45e-03 sup|E'|=8.37e-25
+   stage 3 zeta_b=1.04e-03 sup|E'|=9.06e-27
+   stage 4 zeta_b=3.15e-04 sup|E'|=5.06e-29
+upper loop: F_f iterated from zeta=1.5e-04 near P.  largest relative displacement of the leaving curve inside the corrections 7.45e-11, after them 7.9e-34 ; arrival: sup|r Y'| before the corrections 5.17e-22, after them 3.14e-29
+lower loop: F_f iterated from zeta=1.9e-04 near P.  largest relative displacement of the leaving curve inside the corrections 1.33e-14, after them 1.7e-33 ; arrival: sup|r Y'| before the corrections 1.75e-18, after them 4.21e-26
+   v=3.824136e-01  ell_K(v)=4.835330110639e+00  ell_K(v+w)-ell_K(v)=1.54e-32  R(v)-R(v-w)=3.40e-01
+   v=7.848638e-01  ell_K(v)=4.828427155714e+00  ell_K(v+w)-ell_K(v)=-7.70e-34  R(v)-R(v-w)=7.33e-04
+   v=1.580542e+00  ell_K(v)=4.828437421329e+00  ell_K(v+w)-ell_K(v)=-4.62e-33  R(v)-R(v-w)=1.34e-02
+   v=2.760532e+00  ell_K(v)=4.835326764885e+00  ell_K(v+w)-ell_K(v)=-6.16e-33  R(v)-R(v-w)=-3.40e-01
+   v=3.134733e+00  ell_K(v)=4.828432226973e+00  ell_K(v+w)-ell_K(v)=0.00e+00  R(v)-R(v-w)=-9.41e-03
+   v=3.934927e+00  ell_K(v)=4.828433953736e+00  ell_K(v+w)-ell_K(v)=1.54e-33  R(v)-R(v-w)=-1.09e-02
+RESULT over 48 tangent lines: sup|ell_K(v+w)-ell_K(v)| = 3.72e-22 ; sup|R(v)-R(v-w)| = 3.403e-01  (w = 2 pi/N) ; variation of ell_K itself 6.90e-03
+
+disc of radius sec(1 pi/12) = 1.03528e+00
+delta=1.200e-01 kappa=2.39428e-01
+type +1 start sup|E'|=2.26e-16
+   stage 1 zeta_b=8.30e-03 sup|E'|=8.41e-19
+   stage 2 zeta_b=1.97e-03 sup|E'|=9.37e-22
+   stage 3 zeta_b=4.69e-04 sup|E'|=2.83e-25
+   stage 4 zeta_b=1.12e-04 sup|E'|=4.87e-29
+type -1 start sup|E'|=1.30e-16
+   stage 1 zeta_b=8.49e-03 sup|E'|=5.09e-19
+   stage 2 zeta_b=2.02e-03 sup|E'|=5.25e-22
+   stage 3 zeta_b=4.80e-04 sup|E'|=1.92e-25
+   stage 4 zeta_b=1.14e-04 sup|E'|=3.14e-29
+upper loop: F_f iterated from zeta=6.3e-05 near P.  largest relative displacement of the leaving curve inside the corrections 4.89e-08, after them 9.1e-34 ; arrival: sup|r Y'| before the corrections 1.26e-16, after them 1.72e-29
+lower loop: F_f iterated from zeta=6.4e-05 near P.  largest relative displacement of the leaving curve inside the corrections 2.71e-08, after them 1.3e-33 ; arrival: sup|r Y'| before the corrections 2.25e-16, after them 3.25e-29
+   v=2.549424e-01  ell_K(v)=5.359755874096e-01  ell_K(v+w)-ell_K(v)=3.27e-33  R(v)-R(v-w)=4.26e-02
+   v=5.233807e-01  ell_K(v)=5.358983849909e-01  ell_K(v+w)-ell_K(v)=-9.63e-34  R(v)-R(v-w)=5.65e-05
+   v=1.052555e+00  ell_K(v)=5.358984624730e-01  ell_K(v+w)-ell_K(v)=-3.85e-34  R(v)-R(v-w)=1.39e-03
+   v=1.840355e+00  ell_K(v)=5.359755496297e-01  ell_K(v+w)-ell_K(v)=8.09e-33  R(v)-R(v-w)=-4.26e-02
+   v=2.089742e+00  ell_K(v)=5.358984434201e-01  ell_K(v+w)-ell_K(v)=-9.63e-34  R(v)-R(v-w)=-1.21e-03
+   v=2.622182e+00  ell_K(v)=5.358984322912e-01  ell_K(v+w)-ell_K(v)=1.54e-33  R(v)-R(v-w)=-1.08e-03
+RESULT over 48 tangent lines: sup|ell_K(v+w)-ell_K(v)| = 9.29e-26 ; sup|R(v)-R(v-w)| = 4.266e-02  (w = 2 pi/N) ; variation of ell_K itself 7.72e-05
+
+disc of radius sec(3 pi/12) = 1.41421e+00
+upper loop: F_f iterated from zeta=6.1e-05 near P.  largest relative displacement of the leaving curve inside the corrections 2.88e-08, after them 8.9e-34 ; arrival: sup|r Y'| before the corrections 5.90e-17, after them 2.41e-27
+lower loop: F_f iterated from zeta=6.6e-05 near P.  largest relative displacement of the leaving curve inside the corrections 3.08e-09, after them 1.6e-33 ; arrival: sup|r Y'| before the corrections 4.54e-16, after them 1.32e-26
+RESULT over 36 tangent lines: sup|ell_K(v+w)-ell_K(v)| = 6.31e-23 ; sup|R(v)-R(v-w)| = 7.955e-02  (w = 2 pi/N) ; variation of ell_K itself 5.38e-04
+
+disc of radius sec(3 pi/10) = 1.70130e+00
+upper loop: F_f iterated from zeta=5.9e-05 near P.  largest relative displacement of the leaving curve inside the corrections 5.72e-08, after them 1.9e-33 ; arrival: sup|r Y'| before the corrections 2.82e-17, after them 9.03e-27
+lower loop: F_f iterated from zeta=6.8e-05 near P.  largest relative displacement of the leaving curve inside the corrections 1.31e-09, after them 7.0e-34 ; arrival: sup|r Y'| before the corrections 8.44e-16, after them 1.88e-25
+RESULT over 36 tangent lines: sup|ell_K(v+w)-ell_K(v)| = 1.20e-21 ; sup|R(v)-R(v-w)| = 1.382e-01  (w = 2 pi/N) ; variation of ell_K itself 1.54e-03
+
+disc of radius sec(5 pi/16) = 1.79995e+00
+upper loop: F_f iterated from zeta=6.1e-05 near P.  largest relative displacement of the leaving curve inside the corrections 3.35e-08, after them 1.3e-33 ; arrival: sup|r Y'| before the corrections 5.21e-17, after them 2.14e-27
+lower loop: F_f iterated from zeta=6.7e-05 near P.  largest relative displacement of the leaving curve inside the corrections 2.49e-09, after them 1.4e-33 ; arrival: sup|r Y'| before the corrections 5.31e-16, after them 2.02e-26
+RESULT over 36 tangent lines: sup|ell_K(v+w)-ell_K(v)| = 1.34e-22 ; sup|R(v)-R(v-w)| = 9.665e-02  (w = 2 pi/N) ; variation of ell_K itself 7.33e-04
+
+disc of radius sec(21 pi/64) = 1.94514e+00
+upper loop: F_f iterated from zeta=6.3e-05 near P.  largest relative displacement of the leaving curve inside the corrections 4.50e-08, after them 9.6e-34 ; arrival: sup|r Y'| before the corrections 1.24e-16, after them 4.56e-29
+lower loop: F_f iterated from zeta=6.4e-05 near P.  largest relative displacement of the leaving curve inside the corrections 2.26e-08, after them 1.6e-33 ; arrival: sup|r Y'| before the corrections 2.38e-16, after them 7.58e-29
+RESULT over 36 tangent lines: sup|ell_K(v+w)-ell_K(v)| = 1.22e-25 ; sup|R(v)-R(v-w)| = 2.822e-02  (w = 2 pi/N) ; variation of ell_K itself 5.97e-05
+

@@ -1,0 +1,3 @@
+triples tried: 128
+maxima 1: two loops                                          60
+maxima 2: three edges between the two maxima (theta)         60

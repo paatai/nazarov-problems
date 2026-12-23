@@ -1,0 +1,10 @@
+exact formula vs dense traces: 14.608204802956177 14.608204802956148
+m=3 L=24 delta=0.1 start 0: so far inf R = 0.7795, sup R = 1.4562
+m=3 L=24 delta=0.1 start 1: so far inf R = 0.1710, sup R = 1.4562
+m=3 L=24 delta=0.1 start 0: so far inf R = 0.1710, sup R = 1.4564
+m=3 L=24 delta=0.1 start 1: so far inf R = 0.1710, sup R = 1.7428
+exact formula vs dense traces: 24.62701928452244 24.627019284522376
+m=2 L=80 delta=0.1 start 0: so far inf R = 0.1436, sup R = 1.2823
+m=2 L=80 delta=0.1 start 1: so far inf R = 0.1436, sup R = 1.9738
+m=2 L=80 delta=0.1 start 0: so far inf R = 0.1436, sup R = 1.9738
+m=2 L=80 delta=0.1 start 1: so far inf R = 0.1436, sup R = 1.9865

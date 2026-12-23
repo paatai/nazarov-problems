@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+laguerre-gaps, part A (N134, item (L1) = Lemma P). Status: PROVED; N134 itself stays open. 13:06 PT, 22 December 2026
+1. Theorem 1 (Lemma P): for a >= 0, any J in {0,...,k-1}, the residual r of L_k against span{L_j : j in J} in L^2([a,inf),e^{-(s-a)}ds) satisfies r(a)^2 <= ||r||^2 (strict for a > 0 if J is not all of {0,...,k-1}). So |q_i(a)| <= 1 for every Gram-Schmidt system L_0,L_{k_1},...,L_{k_n}.
+2. Theorem 2: the map L_m/L_m(-a) -> L_{m+1}/L_{m+1}(-a) is a contraction in L^2([-a,inf),e^{-s}ds), strict for a > 0.
+3. Corollary 3 (with Corollary 5.1 of semi-one-sided-5/constructor_A2.md): Conjecture X holds for one point mass, every mass and every finite K; equality for M > 0 only for K = {1,...,|K|}.
+Not claimed: Conjecture X for two or more atoms, (Z'), N134.
+md5 constructor_A.md b117950ad11ea557760e5fde55499992
+md5 blind_statements_A.md 2eff1e6574fe85b328155c0866221392

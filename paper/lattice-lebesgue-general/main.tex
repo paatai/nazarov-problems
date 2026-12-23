@@ -1,0 +1,934 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Lower bounds for Lebesgue constants of planar sets with irregular boundary},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ph}{\varphi}
+\newcommand{\hb}{\hat\beta}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\interior}{int}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\GL}{GL}
+
+\begin{document}
+
+\title[Lebesgue constants of irregular planar sets]{Lower bounds for Lebesgue constants\\ of planar sets with irregular boundary}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{22 December 2026}
+
+\subjclass[2020]{Primary 42B08; Secondary 42A05, 42B10, 11L07}
+\keywords{Lebesgue constants, multiple Fourier series, Littlewood problem, exponential sums, indicator functions, Fourier transform}
+
+\begin{abstract}
+For a finite set $R\subset\Z^2$ let $\norm R$ be the $L^1$ norm over the torus of $\sum_{k\in R}e^{2\pi ik\cdot t}$. Nazarov conjectured, as recorded by Liflyand, that $\norm{\Z^2\cap NW}\ge c(W)\ln^2N$ for large $N$ whenever $W\subset\R^2$ is bounded and contains a disc. We prove this bound, also for all translates of $NW$, for all bounded sets $W$ that agree near one point with one side of an arc of nonzero curvature, or with a corner, up to wrong lattice points whose density in thin bands along the arc, or in rectangles at the corner, tends to zero at small scales. Elsewhere $W$ may be arbitrary. It is enough that at every point of a set of positive length on such an arc $W$ has an interior cone about one of the two normal directions and an exterior cone about the other. For arcs we use a localization to dyadic frequency boxes that detect straight edges of the matching slope. A disc with exponentially thin cusps, inwards and outwards, at a dense set of points and at all scales, has Lebesgue constants that grow at least like a power of $N$. For every bounded measurable set of positive area the norms $\norm{\Z^2\cap(NW+b)}$ of most translates grow faster than $\ln N$, and at least like $\ln^2N$ if thin sections are rare in one rational direction. If the boundary of $W$ has upper Minkowski dimension less than $2$, these bounds hold for all translates, and the direction need not be rational. We also show that the continuous analogue of the conjecture is false: the integral of $\abs{\widehat{\one_W}}$ over $[-N,N]^2$ can grow arbitrarily slowly for a bounded open set $W$ that contains a square and satisfies the bound for the lattice sums. The conjecture remains open; we describe what a counterexample in the plane must look like.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question}\label{s:question}
+Let $e(t)=e^{2\pi it}$ and $\T=\R/\Z$. For a finite set $R\subset\Z^n$ put
+\[
+\norm R=\int_{\T^n}\Bigl|\sum_{k\in R}e(k\cdot t)\Bigr|\,dt .
+\]
+If $W\subset\R^n$ is bounded and $N>0$, then $\norm{\Z^n\cap NW}$ is the norm of the partial sum operator $f\mapsto\sum_{k\in\Z^n\cap NW}\hat f(k)e(k\cdot t)$ on $C(\T^n)$, the \emph{Lebesgue constant} of $NW$. Yudin \cite{Yu} proved that it is at least $c(W)\ln^nN$ for large $N$ if $W$ is convex, closed and contains a ball. In his survey Liflyand reports \cite[Section~4.2, p.~38]{Li}:
+\begin{quote}
+Nazarov brought our attention to the fact that these assumptions seem to be unnatural and restrictive; his conjecture is that the only, in a sense, assumption should be the one that a ball is contained in a generating set. This conjecture is a natural extension of the Littlewood conjecture. This problem is still open.
+\end{quote}
+For $n=1$ the bound holds by the theorem of McGehee, Pigno and Smith \cite{MPS} and Konyagin \cite{Ko} on Littlewood's problem. For $n\ge2$ the conjecture is open. In \cite{I} it is proved for many classes of sets, for example for John and H\"older domains, for semialgebraic sets, and for sets with one well-behaved exposed boundary point. The proofs there rest on the fact that these sets have few thin sections. The present paper is about sets in the plane with an irregular boundary, to which this does not apply. We use two other methods, localization in frequency and stationary phase, and we show where such methods must stop.
+
+From now on $n=2$, unless we say otherwise, and $N$ denotes a real number. We say that a bounded set $W\subset\R^2$ \emph{satisfies} \eqref{e:N} \emph{with the constant} $c>0$ if there is $N_0$ such that
+\begin{equation*}\tag{N}\label{e:N}
+\norm{\Z^2\cap(NW+b)}\ge c\,\ln^2N\qquad\text{for all real }N\ge N_0\text{ and all }b\in\R^2 .
+\end{equation*}
+
+\subsection{One corner or one arc is enough}\label{s:results}
+Let $p_0\in\R^2$, $0<r_0\le1$ and $Q_0=p_0+[-r_0,r_0]^2$, and let $\Omega\subset Q_0$. Let $W\subset\R^2$ be bounded. For given $N$ and $b$ we call $k\in\Z^2$ \emph{wrong} if $\frac{k-b}N\in Q_0\cap(W\triangle\Omega)$. So near $p_0$ the set $\Z^2\cap(NW+b)$ agrees with the model $\Z^2\cap(N\Omega+b)$ up to the wrong points.
+
+\begin{theorem}[one corner]\label{t:corner}
+Let $W\subset\R^2$ be bounded and $\Omega=\{p_0+(\xi,\eta)\in Q_0:\xi\ge0,\ \eta\ge0\}$. Suppose that for every $\eps>0$ there are $s>0$ and $L\ge1$ such that for all real $N\ge L$, all $b\in\R^2$ and all $\ell_1,\ell_2$ with $\frac{L\ln^2N}N\le\ell_1,\ell_2\le s$ there are at most $\eps N^2\ell_1\ell_2$ wrong points $k$ with
+\[
+\tfrac{k-b}N\in p_0+[-\ell_1,\ell_1]\times[-\ell_2,\ell_2].
+\]
+Then $W$ satisfies \eqref{e:N} with every constant $c<\pi^{-2}$.
+\end{theorem}
+
+\begin{theorem}[one arc]\label{t:arc}
+Let $W\subset\R^2$ be bounded, and let $g\in C^2[-r_0,r_0]$ satisfy $g(0)=g'(0)=0$ and $g''(\xi)\ne0$ for all $\xi$. Let $\Omega$ be the part of $Q_0$ above the arc, $\{p_0+(\xi,\eta)\in Q_0:\eta>g(\xi)\}$, or the part below it, $\{p_0+(\xi,\eta)\in Q_0:\eta<g(\xi)\}$. For $0<x\le\frac{r_0}8$ and $h>0$ let
+\begin{equation}\label{e:band}
+B(x,h)=\bigl\{p_0+(\xi,\eta):\ \tfrac x8\le\xi\le8x,\ \abs{\eta-g(\xi)}\le h\bigr\}.
+\end{equation}
+Suppose that for every $\eps>0$ there are $s\in(0,\frac{r_0}8]$ and $L\ge1$ such that for all real $N\ge L$, all $b\in\R^2$, all $x\in[N^{-1/2},s]$ and all $h\in[\frac LN,x^2]$ there are at most $\eps N^2xh$ wrong points $k$ with $\frac{k-b}N\in B(x,h)$. Then $W$ satisfies \eqref{e:N} with the constant $10^{-3}$.
+\end{theorem}
+
+Outside of $Q_0$ the set $W$ may be arbitrary, and $p_0$ need not be an exposed point. If there are no wrong points, then both theorems are contained in \cite[Theorem~1.4]{I}, apart from the constants. In this case Theorem~\ref{t:corner} was stated by Travaglini \cite[p.~110]{Tr}, for integers $N$ and under mild assumptions, and near a clean arc that is sufficiently smooth the norms even grow at least like $N^{1/2}$ \cite{LRZ}, \cite[Theorem~1.3]{Li}. The point is stability. By \cite[Theorem~1.5]{I} the bound \eqref{e:N} survives if $N^{2-\eps}$ lattice points are added or removed. Here the density of the wrong points only has to tend to zero at small scales, and it may do so arbitrarily slowly.
+
+By the invariance of $\Z^2$ under $\GL_2(\Z)$ the tangent of the arc at $p_0$ may have any rational direction, if the hypothesis is read in suitable lattice coordinates. In Section~\ref{s:directions} we show that the direction plays no role at all (Theorem~\ref{t:direction}), and that the corner in Theorem~\ref{t:corner} may have arbitrary sides (Proposition~\ref{p:corner2}). For arcs this leads to a criterion that contains no density condition (Corollary~\ref{c:cones}): \emph{$W$ satisfies \eqref{e:N} if there is an arc of class $C^2$ with nonzero curvature such that at every point $p$ of a subset of positive length the set $W$ coincides, near $p$, with one side of the arc in a double cone about the normal at $p$.} In other words, it is enough that at these points $W$ has an interior cone about one of the two normal directions and an exterior cone about the other. For example, $W$ can be a disc $D$ that is changed in an arbitrary way inside of countably many discs $B(q_i,r_i)$ with $q_i\in\partial D$ and $\sum_ir_i<\infty$, if these discs do not cover $\partial D$ up to a null set (Corollary~\ref{c:discs}). The points $q_i$ may be dense in $\partial D$. We do not know another method that gives \eqref{e:N} for these sets.
+
+\subsection{Exponentially thin cusps}\label{s:cuspsintro}
+In \cite[Section~1.5]{I} the model case for the conjecture is a domain with exponentially thin cusps, inwards and outwards, at all places and at all scales. We treat a disc with such cusps. Let $\ph(t)=te^{-1/t}$ for $t>0$. Let $(x_i,h_i,\sigma_i)_{i\in I}$ be a countable family with $0<\abs{x_i}<\frac14$, $0<h_i\le\frac1{64}$ and $\sigma_i\in\{1,-1\}$. Put $Y_i=(1-x_i^2)^{1/2}$ and
+\begin{equation}\label{e:cusp}
+C_i=\bigl\{(\xi,\eta):\ 0<\sigma_i(\eta-Y_i)<h_i,\ \abs{\xi-x_i}<\ph\bigl(h_i-\sigma_i(\eta-Y_i)\bigr)\bigr\}.
+\end{equation}
+This is a vertical cusp of length $h_i$ that is attached to the unit circle at the point $(x_i,Y_i)$. It points outwards if $\sigma_i=1$. Let $D$ be the open unit disc and
+\[
+W_0=\Bigl(D\cup\bigcup_{\sigma_i=1}C_i\Bigr)\setminus\bigcup_{\sigma_i=-1}\overline{C_i}.
+\]
+We assume that for some $K\ge1$
+\begin{itemize}
+\item[(C1)] for every interval $I'$ and $0<s\le1$ there are at most $K\bigl(\frac{\abs{I'}}s+\log_2\frac2s\bigr)$ indices $i$ with $x_i\in I'$ and $h_i\ge s$;
+\item[(C2)] $h_i\le\abs{x_i}$ for all $i$.
+\end{itemize}
+For example, for every $l\ge6$ attach cusps of length $2^{-l}$ at the points $x=m2^{-l}$, $m\in\Z$, $2^{-l}\le\abs x<\frac14$. Then (C1) holds with $K=2$, and there are infinitely many cusps near every point $(\xi,(1-\xi^2)^{1/2})$ with $\abs\xi<\frac14$.
+
+\begin{theorem}[disc with cusps]\label{t:cusps}
+There are an absolute constant $c>0$ and a number $N_0(K)$ such that the following holds under the conditions {\rm(C1)} and {\rm(C2)}. If a bounded set $W\subset\R^2$ coincides with $W_0$ in the square $(0,1)+[-\frac12,\frac12]^2$, then
+\[
+\norm{\Z^2\cap(NW+b)}\ge c\,K^{-1/2}\,N^{1/2}(\ln N)^{-3/2}\qquad\text{for all real }N\ge N_0(K)\text{ and all }b\in\R^2 .
+\]
+\end{theorem}
+
+The condition (C2) can be removed. In Proposition~\ref{p:manycusps} the cusps may be attached anywhere on the circle and in any direction, and we only assume that at most $Kh^{-A}$ of them have length at least $h$ and that they do not cover the circle up to a null set. Then the norms grow at least like $N^{1/(4A)}$, up to a power of $\ln N$. If cusps as above are attached to the sides of a square, then there is no curvature, but Theorem~\ref{t:corner} applies (Corollary~\ref{c:square}).
+
+\subsection{Typical translates}\label{s:typicalintro}
+For sets without interior points a bound for all translates cannot be expected. For $k\in\Z^2$ let $[0,k]$ be the segment from $0$ to $k$. The set $W=[0,1]^2\setminus\bigcup_{k\in\Z^2}[0,k]$ has area $1$, but $\Z^2\cap NW=\emptyset$ for all $N\ge1$, because $\frac kN\in[0,k]$. For most translates the situation is different. The number $\norm{\Z^2\cap(NW+b)}$ depends only on $b$ modulo $\Z^2$. We say that \emph{typical translates of $W$ satisfy} a bound $\norm{\Z^2\cap(NW+b)}\ge f(N)$ if the measure of the set of all $b\in[0,1)^2$ for which it fails tends to $0$ as $N\to\infty$.
+
+For a measurable set $W\subset\R^2$ and $u\in\R$ let $W_u=\{y:(u,y)\in W\}$, and let $\varrho(u)$ be the supremum of the lengths of the intervals $I$ with $\abs{I\setminus W_u}=0$. Let $C_0\in(0,1]$ be the absolute constant in the inequality \eqref{e:MPS} of McGehee, Pigno and Smith.
+
+\begin{theorem}[typical translates]\label{t:typical}
+Let $W\subset\R^2$ be bounded and measurable with $\abs W>0$.
+\begin{enumerate}
+\item For every $K>0$ typical translates of $W$ satisfy the bound $\norm{\Z^2\cap(NW+b)}\ge K\ln N$.
+\item Suppose that there are $C\ge1$ and $\gamma\in(0,1]$ with
+\begin{equation}\label{e:thin}
+\bigl|\{u:\ \abs{W_u}>0,\ \varrho(u)<\delta\}\bigr|\le C\delta^\gamma\qquad\text{for }0<\delta\le1 .
+\end{equation}
+Then typical translates of $W$ satisfy the bound $c\ln^2N$ for every $c<\frac12C_0^2\gamma$.
+\item Let $\Omega$ be as in Theorem~{\rm\ref{t:corner}}, and suppose that for every $\eps>0$ there is $s>0$ with
+\[
+\bigl|(W\triangle\Omega)\cap(p_0+[-\ell_1,\ell_1]\times[-\ell_2,\ell_2])\bigr|\le\eps\ell_1\ell_2\qquad\text{for }0<\ell_1,\ell_2\le s .
+\]
+Then typical translates of $W$ satisfy the bound $c\ln^2N$ for every $c<\pi^{-2}$.
+\item Let $g$, $\Omega$ and $B(x,h)$ be as in Theorem~{\rm\ref{t:arc}}, and suppose that for every $\eps>0$ there is $s\in(0,\frac{r_0}8]$ with
+\[
+\abs{Q_0\cap(W\triangle\Omega)\cap B(x,h)}\le\eps xh\qquad\text{for }0<x\le s,\ 0<h\le x^2 .
+\]
+Then typical translates of $W$ satisfy the bound $10^{-3}\ln^2N$.
+\end{enumerate}
+\end{theorem}
+
+In (1) and (2) the boundary of $W$ is arbitrary, and $W$ need not have interior points. We do not know whether typical translates satisfy a bound $c(W)\ln^2N$ for every $W$ with $\abs W>0$.
+
+If the upper Minkowski dimension of $\partial W$ is less than $2$, then all these bounds hold for \emph{all} translates, with smaller constants, and every linear image of $W$ may be used instead of $W$ (Theorem~\ref{t:transfer} and Corollary~\ref{c:transfer}). In particular $\inf_b\norm{\Z^2\cap(NW+b)}/\ln N\to\infty$ for all these sets with $\abs W>0$, and \eqref{e:N} holds for $W$ if and only if typical translates of $W$ satisfy a bound $c\ln^2N$. A growth faster than $\ln N$ was known, without a condition on the boundary, for bounded domains and, more generally, for bounded sets $W$ with interior points for which the closure of $\{\xi\cdot x:x\in W\}$ exceeds $\{\xi\cdot x:x\in\interior W\}$ only by a null set for one primitive $\xi\in\Z^2$ \cite[Theorem~1.8]{I}. Neither that theorem nor Corollary~\ref{c:transfer}(1) contains the other. For all bounded sets with interior points the growth follows if an inverse theorem of an unrefereed preprint is correct \cite[Section~1.4]{I}.
+
+\subsection{The continuous analogue}\label{s:contintro}
+For $f\in L^1(\R^n)$ let $\hat f(\xi)=\int f(x)e(-x\cdot\xi)\,dx$. For every bounded measurable set $W\subset\R^n$ and $N>0$ we have
+\begin{equation}\label{e:average}
+\int_{[0,1)^n}\norm{\Z^n\cap(NW+b)}\,db\ \ge\ \int_{[-N/2,N/2]^n}\abs{\widehat{\one_W}(\xi)}\,d\xi ;
+\end{equation}
+see Section~\ref{s:cont}. So a lower bound $c\ln^nN$ for the right side would prove the bound of the conjecture for some translates. (For all translates the Fourier transform of $\one_W$ alone cannot decide, because by \cite[Theorem~1.11]{I} a counterexample, if there is one, can be chosen as a set that differs from a cube by a null set.) But such a lower bound does not hold in general.
+
+\begin{theorem}\label{t:cont}
+Let $n\ge1$, and let $\psi:[1,\infty)\to(0,\infty)$ be nondecreasing and unbounded. There is a bounded open set $W\subset\R^n$ with $W\supset(-1,1)^n$ and $\abs{\partial W}=0$ such that
+\[
+\int_{[-N,N]^n}\abs{\widehat{\one_W}(\xi)}\,d\xi\le\psi(N)\qquad\text{for all sufficiently large }N .
+\]
+If $n=2$, then $W$ can be chosen so that in addition every nonempty section $W_u$ is an open interval that contains $(-1,1)$. For such a set $\norm{\Z^2\cap(NW+b)}\ge C_0^2\ln^2N$ for all real $N\ge1$ and all $b\in\R^2$.
+\end{theorem}
+
+In the first part we can also choose a connected set $W\subset\R^2$ (Proposition~\ref{p:domain}). For every bounded domain in the plane the Lebesgue constants divided by $\ln N$ tend to infinity \cite[Theorem~1.8]{I}, so the two sides of \eqref{e:average} can behave differently. For $n=1$ the left side of \eqref{e:average} is at least $C_0\ln N$ if $W\supset(-1,1)$ and $N\ge1$. So not even this bound can be derived from \eqref{e:average}. That the lattice sum can be larger than the integral of the Fourier transform was known for triangles with an irrational slope: there the two differ by a term that is of the order $\ln^2N$ for infinitely many $N$ (Podkorytov; Nazarov and Podkorytov \cite{NP}; see \cite[Theorems~6.3 and~6.3$'$]{Li}). In this case both have the order $\ln^2N$. The set $W$ in Theorem~\ref{t:cont} has a boundary layer that looks like a smooth density at every scale. The continuous Fourier transform does not see such a layer. For the lattice sums it is harmless in this example, because all vertical sections are long.
+
+\subsection{What a counterexample must look like}\label{s:counterintro}
+Suppose that $W\subset\R^2$ is bounded and contains a disc, and that
+\begin{equation}\label{e:counter}
+\norm{R_j}\le\eps_j\ln^2N_j,\qquad R_j=\Z^2\cap(N_jW+b_j),\quad N_j\to\infty,\ \eps_j\to0,\ b_j\in\R^2 .
+\end{equation}
+By Theorems~\ref{t:corner} and~\ref{t:arc} the set $W$ has wrong points of positive density at arbitrarily small scales near every corner and near every arc of the kind considered there. If the boundary of $W$ has upper Minkowski dimension less than $2$, then there is a condition at every supporting line; see the end of Section~\ref{s:transfer}. The next statement is an additional necessary condition for all $W$. It concerns all lattice directions at the same time.
+
+\begin{proposition}\label{p:lines}
+Let $W$ be as in \eqref{e:counter}, and let $c,\gamma\in(0,1)$. If $j$ is sufficiently large, then for every primitive vector $e\in\Z^2$ with $\abs e\le N_j^{1-c}$ more than $\abs e\,N_j^{1-\gamma}$ of the lines parallel to $e$ that contain lattice points meet $R_j$ in at least one and in fewer than $N_j^{c/2}$ points.
+\end{proposition}
+
+The lattice lines parallel to $e$ that come close to $R_j$ are about $\abs eN_j$ in number. So in every lattice direction up to the height $N_j^{1-c}$ the thin lines are at least a proportion $N_j^{-\gamma}$ of all lines. In Section~\ref{s:limits} we also show that our localization in frequency does not see wrong points whose density is almost constant at a slightly finer scale (Proposition~\ref{p:soft}). The quasi-periodic sets of \cite[Theorem~1.10]{I} are an example. They satisfy the bound $c\ln^2N$, but for them the localization gives only $o(\ln^2N)$.
+
+\subsection{The ideas}\label{s:ideas}
+\emph{Corners.} The function $\sigma(t)=\frac12-t$ on $(0,1)$ has the Fourier coefficients $\frac1{2\pi in}$, $n\ne0$. It is the classical test function for Hardy's inequality. If we test the exponential sum of $R$ with $\sigma(t_1)\sigma(t_2)$ at a corner, we obtain the sum of $\frac1{k_1k_2}$ over the points of $R$. In this sum wrong points of density $\eps$ contribute only $O(\eps\ln^2N)$.
+
+\emph{Arcs.} Let $L_1=2^a$, $L_2=2^d$, and let $D_{a,d}$ be the set of all $t\in\T^2$ whose coordinates have distances in $[\frac1{2L_1},\frac1{L_1})$ and in $[\frac1{2L_2},\frac1{L_2})$ from $\Z$. For each pair $(a,d)$ we cut $R$ off with a smooth window of size $L_1\times L_2$ at a point $v_{a,d}$ and integrate the modulus of the exponential sum over $D_{a,d}$. The sum of these integrals over all pairs is at most $4\norm R$, for every choice of the points $v_{a,d}$. The new observation is that the box $D_{a,d}$ sees the points on one side of a straight line of slope $\alpha$ if $\abs\alpha$ is close to $L_2/L_1$ (Lemma~\ref{l:models}). An arc with nonzero curvature and a horizontal tangent contains points of all small slopes. For about $\frac14\log_2^2N$ pairs $(a,d)$ it contains points of slope close to $L_2/L_1$ and is so flat near these points that the window does not distinguish it from its tangent. So each of these pairs contributes a constant. Wrong points of small density could still be concentrated near one point of the arc. But for each pair there is a long piece of the arc with a suitable slope, and on the average over this piece they do no harm.
+
+The estimates for arcs and for corners are linear in the number of the wrong points. Therefore they can be averaged, over all translates in Theorem~\ref{t:typical} and over the cosets of a sublattice in Theorem~\ref{t:direction}. The sublattice turns an arbitrary tangent into an almost horizontal one.
+
+\emph{Cusps.} There is a point of the circle such that all cusps in its neighbourhood of a size comparable with a power of $\frac1{\ln N}$ are so short that they are thinner than $\frac1N$. So they contain only few lattice points. The rest is stationary phase.
+
+\emph{Theorem~\ref{t:cont}.} We start with a smooth function $\theta_0$ with values in $[0,1]$ and replace $\theta_i$ by $\Phi(M_{i+1}x_1,\theta_i(x))$, where $\Phi(\cdot,\tau)$ is a smooth periodic function with mean $\tau$ that is equal to $0$ or $1$ on most of the period. This is a halftone picture of $\theta_i$ with the frequency $M_{i+1}$. The norm of the new function in the Wiener algebra has a bound that does not depend on $M_{i+1}$. So we may choose $M_{i+1}$ after this bound is known.
+
+\subsection{What was known}\label{s:known}
+Nazarov's conjecture, the results before 2026 and the results for sets with few thin sections are described in \cite{I}. Theorem~\ref{t:corner} is a geometric form of a multiscale perturbation theorem for corners in version~3 of \cite{I} (see \cite[Section~1.6]{I}), with a shorter proof and a better constant. The inequality \eqref{e:overlap} and Proposition~\ref{p:local} for quadrants are also contained in version~3; matched edges do not occur there. Localization at a vertex of a polygon was used by Travaglini \cite{Tr}, and localization by smooth windows is standard \cite[Lemma~4.2]{Li}. Stationary phase was used by Brandolini \cite{Br} for non-convex sets with a smooth boundary, and by Liflyand, Ramm and Zaslavsky \cite{LRZ} for sets with one smooth curved boundary piece; see also \cite[Section~4.2]{Li}. Hanson's inequality for fibres \cite[Theorem~1.2]{Ha} was used in \cite{I} to show that a small proportion of thin sections is harmless; here we use it for typical translates. The case of long fibres, which we use for the last statement of Theorem~\ref{t:cont}, is \cite[Theorem~1.3]{Ha}. Burgin and Mao \cite{BM} study which geometric structures are excluded in finite subsets of $\Z^d$ with a small norm; they do not consider dilates of irregular sets.
+
+Nazarov and Olevskii \cite{NO} constructed a set $S\subset\R$ of finite measure for which the support of $\widehat{\one_S}$ has density zero, and they remark that $\abs{\supp\widehat{\one_S}\cap(-N,N)}$ can grow arbitrarily slowly. Since $\abs{\widehat{\one_S}}\le\abs S$, the integral of $\abs{\widehat{\one_S}}$ over $(-N,N)$ then grows arbitrarily slowly, too. Kislyakov \cite{Ki} and Kislyakov and Perstneva \cite{KP} obtained sets with a thin spectrum by a small change of an arbitrary set of finite positive measure, also in $\R^n$. These sets are not bounded, because the Fourier transform of the indicator function of a bounded set of positive measure is an entire function, and its support is $\R^n$. In Theorem~\ref{t:cont} we use their idea, but we control the norm in the Wiener algebra instead of the spectrum. For domains with a $C^1$ boundary the integrability of $\abs{\widehat{\one_W}}^p$ for $p>1$ was studied by Lebedev \cite{Leb}.
+
+As far as we know the following is new: Theorem~\ref{t:arc} and its consequences, Theorem~\ref{t:cusps}, Theorem~\ref{t:typical}, Theorem~\ref{t:cont} for bounded open sets together with the statement on the lattice sums, Proposition~\ref{p:lines}, and Theorem~\ref{t:transfer}.
+
+\subsection{What remains open}\label{s:open}
+The conjecture remains open for general bounded sets, and also for bounded open sets. A natural next case is a disc surrounded by a layer of the following kind: its density is almost constant at almost all pairs of scales, as in Proposition~\ref{p:soft}, and vanishes to infinite order at the outer edge, and its frequencies or directions depend on the place and the scale. For such a set thin lines can be frequent in every lattice direction. We do not know whether \eqref{e:N} holds. It is also open whether typical translates of every bounded measurable set of positive area satisfy a bound $c(W)\ln^2N$. By Theorem~\ref{t:transfer} a positive answer would prove \eqref{e:N} for all bounded sets of positive area whose boundary has upper Minkowski dimension less than $2$.
+
+\subsection*{Conventions}
+The letter $C$ denotes positive absolute constants, which may be different at each place. For $x\in\R$ let $\norm x_\Z$ be the distance from $x$ to $\Z$. The measure of a set is denoted by $\abs{\,\cdot\,}$. For $p\in\R^2$ and $r>0$ let $B(p,r)$ be the open disc with centre $p$ and radius $r$; the bands $B(x,h)$ in \eqref{e:band} are a different notation, in which $x$ and $h$ are numbers. We use without comment that $\norm{x_0+R}=\norm R$ and $\norm{UR}=\norm R$ for finite $R\subset\Z^2$, $x_0\in\Z^2$ and $U\in\GL_2(\Z)$, and that $U(\Z^2\cap(NW+b))=\Z^2\cap(N\,UW+Ub)$. The map $b\mapsto Ub$ preserves the measure on $\R^2/\Z^2$.
+
+\section{Tools}\label{s:tools}
+
+There is an absolute constant $C_0\in(0,1]$ such that for all integers $n_1<\dots<n_J$ and $a_1,\dots,a_J\in\C$
+\begin{equation}\label{e:MPS}
+\int_\T\Bigl|\sum_{j=1}^Ja_je(n_jt)\Bigr|\,dt\ \ge\ C_0\sum_{j=1}^J\frac{\abs{a_j}}j .
+\end{equation}
+This is the inequality of McGehee, Pigno and Smith \cite{MPS}. In particular $\norm A\ge C_0\ln(m+1)$ for every $A\subset\Z$ with $m\ge1$ points.
+
+\begin{lemma}\label{l:fibres}
+Let $R\subset\Z^2$ be finite, and let $R_1,\dots,R_J\subset\Z$ be the nonempty columns of $R$, $J\ge1$, in the order of their first coordinates.
+\begin{enumerate}
+\item $\norm R\ge C_0\sum_{j=1}^J\frac1j\norm{R_j}$.
+\item If at most $m'$ of the columns have fewer than $m$ points, where $m\ge1$ and $m'\ge0$, then
+\[
+\norm R\ge C_0^2\,\ln m\,\ln\frac J{m'+3} .
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For fixed $t_2$ apply \eqref{e:MPS} in the variable $t_1$ and integrate over $t_2$. This gives (1), which is Hanson's inequality \cite[Theorem~1.2]{Ha}. If we replace $t_1$ by $-t_1$, the columns appear in the opposite order. The mean of the two bounds and $\frac1j+\frac1{J+1-j}\ge\frac1{\min(j,J+1-j)}$ give
+\[
+\norm R\ge\frac{C_0}2\sum_{j=1}^J\frac{\norm{R_j}}{\min(j,J+1-j)} .
+\]
+For (2) we may assume that $m'$ is an integer; otherwise replace it by $\lfloor m'\rfloor$. Let $J>m'+3$. The columns with at least $m$ points have $\norm{R_j}\ge C_0\ln m$. Let $r=\lceil m'/2\rceil$. At most $m'\le2r$ indices belong to columns with fewer than $m$ points. So the sum of $\frac1{\min(j,J+1-j)}$ over the other indices is at least the sum over all $j$ with $\min(j,J+1-j)>r$, and this is at least
+\[
+2\sum_{i=r+1}^{\lfloor J/2\rfloor}\frac1i\ \ge\ 2\ln\frac{\lfloor J/2\rfloor+1}{r+1}\ \ge\ 2\ln\frac{J+1}{m'+3},
+\]
+because $\lfloor J/2\rfloor+1\ge\frac{J+1}2$ and $r+1\le\frac{m'+3}2$.
+\end{proof}
+
+\begin{lemma}\label{l:cosets}
+Let $A$ be an integer matrix with $\det A\ne0$, $x_0\in\Z^2$ and $R\subset\Z^2$ finite. Then $\norm{\{m\in\Z^2:x_0+Am\in R\}}\le\norm R$.
+\end{lemma}
+
+\begin{proof}
+The mean of $\sum_{k\in R}e(k\cdot(t+\rho))\,e(-x_0\cdot\rho)$ over the finite group of all $\rho\in\T^2$ with $A^T\rho\in\Z^2$ is the sum of $e(k\cdot t)$ over all $k\in R\cap(x_0+A\Z^2)$. So the norm of this sum is at most $\norm R$. For $k=x_0+Am$ we have $k\cdot t=x_0\cdot t+m\cdot A^Tt$, and $t\mapsto A^Tt$ preserves the measure of the torus.
+\end{proof}
+
+\section{Corners}\label{s:corner}
+
+\begin{lemma}\label{l:hardy}
+Let $R\subset\Z^2$ be finite and $v\in\Z^2$. Then
+\begin{equation}\label{e:hardy}
+\norm R\ \ge\ \frac1{\pi^2}\Bigl|\sum_{k\in R,\ k_1\ne v_1,\ k_2\ne v_2}\frac1{(k_1-v_1)(k_2-v_2)}\Bigr| .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\sigma$ be the function on $\T$ with $\sigma(t)=\frac12-t$ for $0<t<1$. Then $\hat\sigma(0)=0$ and $\hat\sigma(n)=\int_0^1\sigma(t)e(-nt)\,dt=\frac1{2\pi in}$ for $n\ne0$. We integrate $\sum_{k\in R}e((k-v)\cdot t)$ against $\sigma(t_1)\sigma(t_2)$. The result is $-\frac1{4\pi^2}$ times the sum in \eqref{e:hardy}, and $\abs{\sigma(t_1)\sigma(t_2)}\le\frac14$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~{\rm\ref{t:corner}}]
+Let $\eps>0$, and let $s,L$ belong to $\eps$; we may assume $s\le r_0$. Let $R=\Z^2\cap(NW+b)$, $q=b+Np_0$ and $v=(\lceil q_1\rceil,\lceil q_2\rceil)$. The constants in $O(\cdot)$ do not depend on $b$. The points $k\in\Z^2$ with $\frac{k-b}N\in\Omega$ are those with $v_i\le k_i\le q_i+Nr_0$ for $i=1,2$. Their contribution to the sum in \eqref{e:hardy} is $\ln^2N+O(\ln N)$. We estimate the contributions of the other points of $R$ and of the wrong points with absolute values. All these points lie in a square with centre $q$ and side $O(N)$. Hence the points with $\abs{k_i-q_i}\ge\frac12sN$ for some $i$ contribute $O(\ln N)$, and this includes all points of $R$ with $\frac{k-b}N\notin Q_0$. The points with $\abs{k_i-q_i}\le L\ln^2N$ for some $i$ contribute $O(\ln N\,\ln\ln N)$. The remaining wrong points lie in the sets
+\begin{equation}\label{e:dyadic}
+\bigl\{k:\ \tfrac12\ell_iN<\abs{k_i-q_i}\le\ell_iN,\ i=1,2\bigr\},\qquad\ell_1,\ell_2\in\bigl\{\tfrac s2,\tfrac s4,\tfrac s8,\dots\bigr\},\quad\ell_iN>L\ln^2N .
+\end{equation}
+For large $N$ there are at most $\log_2^2N$ such sets. Each of them contains at most $\eps N^2\ell_1\ell_2$ wrong points, and each of these contributes at most $\frac{16}{N^2\ell_1\ell_2}$, since $\abs{k_i-v_i}\ge\frac12\ell_iN-1\ge\frac14\ell_iN$. So together they contribute at most $16\eps\log_2^2N\le34\eps\ln^2N$. By Lemma~\ref{l:hardy} $\norm R\ge\pi^{-2}(1-34\eps-o(1))\ln^2N$, uniformly in $b$. Since $\eps>0$ is arbitrary, the theorem follows.
+\end{proof}
+
+\begin{corollary}[square with cusps]\label{c:square}
+Attach vertical cusps to the lower side of the unit square $[0,1]^2$ at the points $(x_i,0)$, and horizontal cusps to the left side at the points $(0,y_i)$, where $x_i,y_i\in(0,\frac14)$. Every cusp has the shape \eqref{e:cusp}, that is, the half-width $\ph(t)=te^{-1/t}$ at the distance $t$ from its tip, and it points outwards and is added, or it points inwards and its closure is removed. On each of the two sides let the lengths $h_i\le\frac1{64}$ satisfy {\rm(C1)} and {\rm(C2)}, with $y_i$ in place of $x_i$ for the left side. Then every bounded set $W$ that coincides with the resulting set in $[-\frac12,\frac12]^2$ satisfies \eqref{e:N} with every constant $c<\pi^{-2}$.
+\end{corollary}
+
+\begin{proof}
+We verify the hypothesis of Theorem~\ref{t:corner} for $p_0=0$ and $r_0=\frac12$. Here $\Omega=[0,\frac12]^2$, and for every wrong point $k$ the point $\frac{k-b}N$ lies in $\overline{C_i}$ for some cusp $C_i$. We count these $k$ for the box $[-\ell_1,\ell_1]\times[-\ell_2,\ell_2]$, where $N\ell_1,N\ell_2\ge1$ and $\ell_1,\ell_2\le\frac1{16}$. By symmetry it is enough to consider the vertical cusps. The set $\overline{C_i}$ lies in $\abs{\xi-x_i}\le\ph(h_i)$, $\abs\eta\le h_i$. By (C2) $\ph(h_i)\le e^{-64}x_i$. So if $\overline{C_i}$ meets the box, then $h_i\le x_i\le2\ell_1$. The cusps with $h_i<\frac1N$ give at most $3$ points in every column, together at most $C N\ell_1$ points. Let $2^{-l-1}<h_i\le2^{-l}$ with $2^{-l}\ge\frac1N$. By (C1) there are at most $K(4\ell_12^l+l+2)$ such cusps with $x_i\le2\ell_1$. Each of them has at most
+\[
+(2N2^{-l}e^{-2^l}+1)\cdot3N\min(2^{-l},\ell_2)
+\]
+lattice points in the box, and $2^{-l}\le4\ell_1$. We sum over $l$. The terms with the factor $1$ give at most
+\[
+\sum_{2^l\le N}K(4\ell_12^l+l+2)\,3N\min(2^{-l},\ell_2)\le CK\bigl(N\ell_1(1+\ln(N\ell_2))+N\ell_2\ln^2N\bigr),
+\]
+and the terms with $2N2^{-l}e^{-2^l}$ give at most
+\[
+6KN^2\ell_2\sum_{2^l\ge1/(4\ell_1)}\bigl(4\ell_1+(l+2)2^{-l}\bigr)e^{-2^l}\le CKN^2\ell_1\ell_2\,e^{-1/(8\ell_1)} .
+\]
+If we divide by $N^2\ell_1\ell_2$ and use $N\ell_1,N\ell_2\ge L\ln^2N$ and $\ell_1,\ell_2\le s$, we see that the number of wrong points in the box is at most $\eps N^2\ell_1\ell_2$ if $s$ is small and $L$ is large.
+\end{proof}
+
+\section{Frequency boxes}\label{s:boxes}
+
+\subsection{Windows and models}
+Let $\beta(x)=8(1-8\abs x)_+$ for $x\in\R$. This is a probability density with support $[-\frac18,\frac18]$, and
+\[
+\hb(y)=\int\beta(x)e(-xy)\,dx=\Bigl(\frac{\sin(\pi y/8)}{\pi y/8}\Bigr)^2\in[0,1].
+\]
+For real $L\ge1$ Poisson summation gives
+\begin{equation}\label{e:poisson}
+P_L(t):=\sum_{n\in\Z}\hb\bigl(\tfrac nL\bigr)e(nt)=L\sum_{j\in\Z}\beta(L(t-j)).
+\end{equation}
+So $P_L$ is an even probability density on $\T$, $P_L(t)=0$ if $\norm t_\Z\ge\frac1{8L}$, and $\sum_n\hb(\frac nL)=P_L(0)=8L$. Since $\hb(y)\le(\frac8{\pi y})^2$, we have for $L\ge1$ and $Y\ge1$
+\begin{equation}\label{e:sums}
+\sum_n\hb\bigl(\tfrac nL\bigr)^2\le CL,\qquad\sum_nn^2\hb\bigl(\tfrac nL\bigr)^2\le CL^3,\qquad\sum_{\abs n\ge Y}\hb\bigl(\tfrac nL\bigr)^2\le CL\Bigl(\frac LY\Bigr)^3 .
+\end{equation}
+
+For integers $a,d\ge1$ let $L_1=2^a$, $L_2=2^d$ and
+\[
+w_{a,d}(k)=\hb\bigl(\tfrac{k_1}{L_1}\bigr)\hb\bigl(\tfrac{k_2}{L_2}\bigr),\qquad S_a=\{t\in\T:2^{-a-1}\le\norm t_\Z<2^{-a}\},\qquad D_{a,d}=S_a\times S_d .
+\]
+So $\abs{S_a}=\frac1{L_1}$ and $\abs{D_{a,d}}=\frac1{L_1L_2}$. The \emph{weighted density} of a set $E\subset\Z^2$ at $v\in\Z^2$ is
+\[
+\delta_{a,d}(E,v)=\frac1{L_1L_2}\sum_{k\in E}w_{a,d}(k-v)^2 .
+\]
+A \emph{model at $v$ for $(a,d)$} is a set of one of the following two kinds.
+\begin{itemize}
+\item A \emph{quadrant} $\{k\in\Z^2:\sigma_1(k_1-v_1)\ge0,\ \sigma_2(k_2-v_2)\ge0\}$ with $\sigma_1,\sigma_2\in\{1,-1\}$.
+\item A \emph{matched edge} $\{k\in\Z^2:k_2-v_2\ge y_0+\alpha(k_1-v_1)\}$, or the complement of such a set in $\Z^2$, where $\abs{y_0}\le1$ and
+\[
+\frac56\le\abs\alpha\,\frac{L_1}{L_2}\le\frac65 .
+\]
+\end{itemize}
+
+\begin{lemma}\label{l:models}
+Let $a,d\ge14$, and let $S$ be a model at $v$ for $(a,d)$. Then
+\[
+\int_{D_{a,d}}\Bigl|\sum_{k\in S}w_{a,d}(k-v)\,e(k\cdot t)\Bigr|\,dt\ \ge\ \frac1{25} .
+\]
+\end{lemma}
+
+\begin{proposition}[localization]\label{p:local}
+Let $R\subset\Z^2$ be finite, and let $\cP$ be a finite set of pairs $(a,d)$ with $a,d\ge14$. For every $(a,d)\in\cP$ let $S_{a,d}$ be a model at a point $v_{a,d}\in\Z^2$ for $(a,d)$. Then
+\[
+\norm R\ \ge\ \frac14\sum_{(a,d)\in\cP}\Bigl[\frac1{25}-\delta_{a,d}\bigl(R\triangle S_{a,d},v_{a,d}\bigr)^{1/2}\Bigr]_+ .
+\]
+\end{proposition}
+
+\begin{proof}
+Let $F(t)=\sum_{k\in R}e(k\cdot t)$. Let $(a,d)\in\cP$, $v=v_{a,d}$ and $S=S_{a,d}$. By \eqref{e:poisson}
+\[
+F_{a,d}(t):=\sum_{k\in R}w_{a,d}(k-v)\,e(k\cdot t)=\int_{\T^2}F(t-u)\,e(v\cdot u)\,P_{L_1}(u_1)P_{L_2}(u_2)\,du .
+\]
+Therefore $\int_{D_{a,d}}\abs{F_{a,d}}$ is at most the integral of $\abs{F(u)}$ against $(P_{L_1}*\one_{S_a})(u_1)\,(P_{L_2}*\one_{S_d})(u_2)$. The function $P_{L_1}*\one_{S_a}$ is at most $1$, and it vanishes at $u_1$ unless $\frac382^{-a}<\norm{u_1}_\Z<\frac982^{-a}$. For given $u_1$ this holds for at most two integers $a$. Hence
+\begin{equation}\label{e:overlap}
+\sum_{(a,d)\in\cP}\int_{D_{a,d}}\abs{F_{a,d}(t)}\,dt\le4\norm R .
+\end{equation}
+If we replace $R$ by $S$ in the definition of $F_{a,d}$, the sum changes by a sum over $R\triangle S$ with coefficients $\pm w_{a,d}(k-v)$. By the inequality of Cauchy and Schwarz and Parseval's identity the integral over $D_{a,d}$ changes by at most
+\[
+\abs{D_{a,d}}^{1/2}\Bigl(\sum_{k\in R\triangle S}w_{a,d}(k-v)^2\Bigr)^{1/2}=\delta_{a,d}(R\triangle S,v)^{1/2} .
+\]
+So the claim follows from Lemma~\ref{l:models} and \eqref{e:overlap}.
+\end{proof}
+
+\subsection{Proof of Lemma~\ref{l:models}}
+\emph{One-sided sums.} Let $L\ge1$, $n_0\in\Z$, $\norm t_\Z>\frac1{8L}$, and let $\theta_x=t-\frac xL$ for $\abs x\le\frac18$. Then $\theta_x\notin\Z$, and
+\begin{equation}\label{e:onesided}
+\sum_{n\ge n_0}\hb\bigl(\tfrac nL\bigr)e(nt)=\int\beta(x)\frac{e(n_0\theta_x)}{1-e(\theta_x)}\,dx=\frac12\hb\bigl(\tfrac{n_0}L\bigr)e(n_0t)+\frac i2\int\beta(x)\,e(n_0\theta_x)\cot(\pi\theta_x)\,dx .
+\end{equation}
+For the first equation insert $\hb(\frac nL)=\int\beta(x)e(-\frac{nx}L)\,dx$ and the factor $r^{n-n_0}$, sum the geometric series and let $r\to1^-$; the left side converges absolutely. For the second one use $\frac1{1-e(\theta)}=\frac12+\frac i2\cot(\pi\theta)$.
+
+For $t\in D_{a,d}$ we use the representatives $t_i=\frac{u_i}{L_i}$ with $\frac12\le\abs{u_i}<1$. We may assume $v=0$, since a factor $e(v\cdot t)$ does not change the modulus.
+
+\emph{Quadrants.} Let $G_L(t)=\sum_{n\ge0}\hb(\frac nL)e(nt)$. The sum in the lemma has the modulus $\abs{G_{L_1}(\sigma_1t_1)\,G_{L_2}(\sigma_2t_2)}$. By \eqref{e:onesided} with $n_0=0$ we have $\abs{G_L(t)}\ge\frac12\bigl|\int\beta(x)\cot(\pi\theta_x)\,dx\bigr|$. If $\frac1{2L}\le t<\frac1L$, then $\theta_x\in(0,\frac12)$, the function $\cot(\pi\,\cdot)$ is convex on this interval, and $\beta$ is even. So $\abs{G_L(t)}\ge\frac12\cot(\pi t)$, and $\abs{G_L(-t)}=\abs{G_L(t)}$. Hence
+\[
+\int_{S_a}\abs{G_{L_1}(\sigma_1t)}\,dt\ge\int_{1/(2L_1)}^{1/L_1}\cot(\pi t)\,dt=\frac1\pi\ln\Bigl(2\cos\frac\pi{2L_1}\Bigr)>0.22 .
+\]
+The same holds for the second factor, and $0.22^2>\frac1{25}$.
+
+\emph{Matched edges.} By \eqref{e:poisson} the sum over all $k\in\Z^2$ is $P_{L_1}(t_1)P_{L_2}(t_2)=0$ on $D_{a,d}$. So we may replace $S$ by its complement. The substitution $k_1\mapsto-k_1$, $t_1\mapsto-t_1$ changes the sign of $\alpha$. So let $S=\{k_2\ge y_0+\alpha k_1\}$ with $\alpha>0$, let $\kappa=\alpha\frac{L_1}{L_2}\in[\frac56,\frac65]$ and $n(k_1)=\lceil y_0+\alpha k_1\rceil$. Fix $t\in D_{a,d}$ and let $\theta_x=t_2-\frac x{L_2}$. Then $\frac3{8L_2}\le\abs{\theta_x}\le\frac9{8L_2}$, and $\theta_x$ has the sign of $t_2$. We apply \eqref{e:onesided} in the variable $k_2$ for every $k_1$. The sum in the lemma is $G_1+G_2$ with
+\[
+\abs{G_1}\le\frac12\sum_{k_1}\hb\bigl(\tfrac{k_1}{L_1}\bigr)=4L_1,\qquad G_2=\frac i2\int\beta(x)\cot(\pi\theta_x)\sum_{k_1}\hb\bigl(\tfrac{k_1}{L_1}\bigr)e\bigl(k_1t_1+n(k_1)\theta_x\bigr)\,dx .
+\]
+We have $\abs{\cot(\pi\theta)}\le\frac1{\pi\abs\theta}$ for $0<\abs\theta\le\frac12$ and $\abs{e(y)-1}\le2\pi\abs y$. As $0\le n(k_1)-y_0-\alpha k_1<1$, we change $G_2$ by at most $\frac12\cdot2\cdot8L_1=8L_1$ if we replace $n(k_1)$ by $y_0+\alpha k_1$. The new sum over $k_1$ is $e(y_0\theta_x)P_{L_1}(t_1+\alpha\theta_x)$. If we replace $e(y_0\theta_x)$ by $1$, the change is at most $\int\beta(x)P_{L_1}(t_1+\alpha\theta_x)\,dx$, and the integral of this function over $D_{a,d}$ is at most $\abs{S_d}=\frac1{L_2}$. Since $\abs{D_{a,d}}=\frac1{L_1L_2}$, we obtain
+\begin{equation}\label{e:edge1}
+\int_{D_{a,d}}\abs{G_1+G_2}\,dt\ge\int_{D_{a,d}}\abs{G_3}\,dt-\frac{13}{L_2},\qquad G_3(t)=\frac i2\int\beta(x)\cot(\pi\theta_x)\,P_{L_1}(t_1+\alpha\theta_x)\,dx .
+\end{equation}
+The integrand of $G_3$ has a constant sign. Moreover $\abs{\cot(\pi\theta_x)}\ge\frac{0.999}{\pi\abs{\theta_x}}$, because $\abs{\theta_x}\le2^{-13}$. Since $\abs{t_1+\alpha\theta_x}\le\frac{2.4}{L_1}<\frac12$, only the term $j=0$ in \eqref{e:poisson} is different from $0$, and $P_{L_1}(t_1+\alpha\theta_x)=L_1\beta(u_1+\kappa(u_2-x))$. With $dt=\frac{du}{L_1L_2}$ and $\theta_x=\frac{u_2-x}{L_2}$ we get
+\[
+\int_{D_{a,d}}\abs{G_3}\,dt\ge\frac{0.999}{2\pi}\int\beta(x)\int_{\frac12\le\abs{u_2}<1}\frac1{\abs{u_2-x}}\int_{\frac12\le\abs{u_1}<1}\beta(u_1+\kappa(u_2-x))\,du_1\,du_2\,dx .
+\]
+By the symmetry $(u_1,u_2,x)\mapsto(-u_1,-u_2,-x)$ the parts $u_2>0$ and $u_2<0$ are equal. Let $u_2>0$ and $y=\kappa(u_2-x)>0$. If $\frac58\le y\le\frac78$, then the support of $\beta(\,\cdot+y)$ lies in $[-1,-\frac12]$, and the integral over $u_1$ is $1$. Since $\frac{du_2}{u_2-x}=\frac{dy}y$, the integral over $u_2\in[\frac12,1)$ is at least
+\[
+\ln\frac{\min\bigl(\frac78,\kappa(1-x)\bigr)}{\max\bigl(\frac58,\kappa(\frac12-x)\bigr)}\ge\ln\frac76\qquad\bigl(\abs x\le\tfrac18\bigr).
+\]
+Indeed $\frac78\ge\frac75\cdot\frac58$, $\kappa(\frac12-x)\le\frac65\cdot\frac58=\frac67\cdot\frac78$, $\kappa(1-x)\ge\frac56\cdot\frac78=\frac76\cdot\frac58$ and $1-x\ge\frac76(\frac12-x)$. Hence the integral in \eqref{e:edge1} is at least
+\[
+\frac{0.999}\pi\ln\frac76-\frac{13}{2^{14}}>0.048>\frac1{25}.\qedhere
+\]
+
+\begin{remark}
+The precise position of the lattice points along the edge does not matter, because it changes every column sum by $O(1)$ only. The condition on the slope is essential: if $\kappa\ge3$ or $\kappa\le\frac13$, then the main term in \eqref{e:edge1} vanishes, because $\abs{u_1}$ and $\kappa\abs{u_2-x}$ differ by more than $\frac18$ for $\frac12\le\abs{u_1},\abs{u_2}<1$.
+\end{remark}
+
+\section{Arcs}\label{s:arcs}
+
+\subsection{An averaged estimate}\label{s:averaged}
+In this subsection let $0<r_0\le1$, $Q=[-r_0,r_0]^2$, and let $g\in C^2[-r_0,r_0]$ satisfy $g(0)=g'(0)=0$ and $0<\lambda\le g''\le\Lambda$. Let $\Omega$ be the set of all $(\xi,\eta)\in Q$ with $\eta>g(\xi)$, or the set of all $(\xi,\eta)\in Q$ with $\eta<g(\xi)$, and let $B(x,h)$ be the band \eqref{e:band} with $p_0=0$. Let $M\ge1$, and let $\omega$ be a random element of some probability space. For every $\omega$ let a finite set $R_\omega\subset\Z^2$ and a point $q_\omega\in\R^2$ be given, which depend measurably on $\omega$. We say that $k\in\Z^2$ is \emph{wrong for} $\omega$ if $y=\frac{k-q_\omega}M\in Q$ and exactly one of the statements $k\in R_\omega$ and $y\in\Omega$ is true.
+
+\begin{proposition}\label{p:averaged}
+For every $\zeta\in(0,1)$ there is $\eps>0$, which depends only on $\lambda$, $\Lambda$ and $\zeta$, with the following property. Let $0<s\le\frac{r_0}8$ and $L\ge1$. There is a number $M_0$, which depends only on $\lambda,\Lambda,r_0,\zeta,s$ and $L$, such that for $M\ge M_0$ the condition
+\begin{equation}\label{e:mean}
+\E\,\#\bigl\{k\text{ wrong for }\omega:\ \tfrac{k-q_\omega}M\in B(x,h)\bigr\}\le\eps M^2xh\qquad\text{for }LM^{-1/2}\le x\le s,\ \tfrac LM\le h\le\tfrac{x^2}8
+\end{equation}
+implies $\Pb\bigl(\norm{R_\omega}\ge10^{-3}\ln^2M\bigr)\ge1-\zeta$.
+\end{proposition}
+
+\begin{proof}
+Let $\mu=\frac\lambda{5\Lambda}\le\frac15$. We choose, in this order, a small number $\theta\in(0,1)$, which depends on $\lambda,\Lambda,r_0,\zeta$, then large integers $d_0,j_0\ge14$, which depend also on $s$ and $L$, and then $M_0$. The number $\eps$ depends only on $\lambda,\Lambda,\zeta$. How small $\theta,\eps$ and how large $d_0,j_0,M_0$ have to be is said on the way. Let $\cP$ be the set of all pairs $(a,d)$ with
+\begin{equation}\label{e:pairs}
+d\ge d_0,\qquad j:=a-d\ge j_0,\qquad2^{d+2j}\le\theta M .
+\end{equation}
+If $(d,j)$ runs through all integers with \eqref{e:pairs}, we find
+\begin{equation}\label{e:number}
+\#\cP\ge\tfrac14(\log_2M-C')^2,\qquad C'=C'(\theta,d_0,j_0),
+\end{equation}
+for large $M$. We fix $(a,d)\in\cP$ and write $\delta=\delta_{a,d}$, $L_1=2^a$, $L_2=2^d$ and $\rho=2^{-j}=\frac{L_2}{L_1}$. Then
+\begin{equation}\label{e:scales}
+L_2\le L_1\le\theta M\rho,\qquad\frac{L_1^2}{L_2}\le\theta M,\qquad\rho\ge\Bigl(\frac{2^{d_0}}{\theta M}\Bigr)^{1/2}.
+\end{equation}
+
+\emph{Step 1: places and models.} For $\xi\ge0$ we have $\lambda\xi\le g'(\xi)\le\Lambda\xi$. Since $\rho\le2^{-j_0}$ is small, there is $\xi_0\in(0,s]$ with $g'(\xi_0)=\rho$, and
+\begin{equation}\label{e:xi0}
+\frac\rho\Lambda\le\xi_0\le\frac\rho\lambda .
+\end{equation}
+For $k_1\in\Z$ let $\xi(k_1)=\frac{k_1-q_{\omega,1}}M$, and if $\abs{\xi(k_1)}\le r_0$, let $\cA(k_1)=q_{\omega,2}+Mg(\xi(k_1))$. This is the height of the arc above the column $k_1$ in lattice units. Let $V$ be the set of all $v_1\in\Z$ with $\xi_0\le\xi(v_1)\le(1+\mu)\xi_0$. By \eqref{e:scales} and \eqref{e:xi0} the product $\xi_0M$ is large, and so $\#V\ge\frac12\mu\xi_0M$. For $v_1\in V$ let
+\[
+v=(v_1,\lceil\cA(v_1)\rceil),\qquad\alpha=g'(\xi(v_1))\in\bigl[\rho,\rho+\Lambda\mu\xi_0\bigr]\subset\bigl[\rho,\tfrac65\rho\bigr],
+\]
+and let $S_v$ be the half-plane $\{k_2\ge\cA(v_1)+\alpha(k_1-v_1)\}$ if $\Omega$ lies above the arc, and its complement in $\Z^2$ if $\Omega$ lies below. This is a matched edge at $v$ for $(a,d)$. Its boundary line is the tangent of the arc.
+
+\emph{Step 2: errors that do not come from wrong points.} We estimate the weighted density at $v$ of the points of $R_\omega\triangle S_v$ of the following three kinds. Let $u=k_1-v_1$.
+\begin{itemize}
+\item[(i)] \emph{Points with $\frac{k-q_\omega}M\notin Q$.} If $j_0$ is large, then $0\le\xi(v_1)\le\frac{r_0}4$ and $0\le g(\xi(v_1))\le\frac{r_0}4$. So $\abs{k_i-v_i}\ge\frac12r_0M$ for $i=1$ or $i=2$. By \eqref{e:sums} the density of all these $k$ is at most $C(\frac{L_1}{r_0M})^3+C(\frac{L_2}{r_0M})^3\le C(\frac\theta{r_0})^3$.
+\item[(ii)] \emph{Points with $\abs u\ge\mu\xi_0M$.} By \eqref{e:sums}, \eqref{e:scales} and \eqref{e:xi0} their density is at most $C(\frac{L_1}{\mu\xi_0M})^3\le C(\frac{\Lambda\theta}\mu)^3$.
+\item[(iii)] \emph{Points with $\frac{k-q_\omega}M\in Q$ that lie between the arc and its tangent.} In the column $k_1$ these are integers between $\cA(k_1)$ and $\cA(v_1)+\alpha u$. By Taylor's formula there are at most $\frac{\Lambda u^2}{2M}+1$ of them. By \eqref{e:sums} and \eqref{e:scales} their density is at most
+\[
+\frac1{L_1L_2}\sum_{u\in\Z}\hb\bigl(\tfrac u{L_1}\bigr)^2\Bigl(\frac{\Lambda u^2}{2M}+1\Bigr)\le C\frac{\Lambda L_1^2}{ML_2}+\frac C{L_2}\le C\Lambda\theta+C2^{-d_0} .
+\]
+\end{itemize}
+If $\theta$ is small and $d_0$ is large, then these three densities together are at most $10^{-5}$ for every $v_1\in V$ and every $\omega$. All other points of $R_\omega\triangle S_v$ are wrong for $\omega$ and satisfy $\abs{k_1-v_1}<\mu\xi_0M$.
+
+\emph{Step 3: wrong points.} Let $J_\omega$ be the set of the $k$ that are wrong for $\omega$ and satisfy $\abs{k_1-v_1}<\mu\xi_0M$ for some $v_1\in V$. For $k\in J_\omega$ we have
+\[
+(1-\mu)\xi_0\le\xi(k_1)\le(1+2\mu)\xi_0,\qquad0\le g'\le\rho+2\Lambda\mu\xi_0\le2\rho\ \text{ on }\ \bigl[(1-\mu)\xi_0,(1+2\mu)\xi_0\bigr] .
+\]
+Let $\Delta_k=k_2-\cA(k_1)$. We claim that
+\begin{equation}\label{e:claim}
+\sum_{v_1\in V,\ \abs{k_1-v_1}<\mu\xi_0M}w_{a,d}(k-v)^2\ \le\ C\,L_1\min\Bigl\{1,\Bigl(\frac{L_2}{\abs{\Delta_k}}\Bigr)^3\Bigr\}\qquad(k\in J_\omega).
+\end{equation}
+If $\abs{\Delta_k}\le8L_2$, this follows from the first estimate in \eqref{e:sums}. Let $\abs{\Delta_k}>8L_2$. For the $v_1$ in the sum we have $\abs{\cA(k_1)-\cA(v_1)}\le2\rho\abs u$, and hence $\abs{k_2-v_2}\ge\abs{\Delta_k}-2\rho\abs u-1$. So either $\abs u\ge\frac{\abs{\Delta_k}}{8\rho}=\frac{\abs{\Delta_k}L_1}{8L_2}$, or $\abs{k_2-v_2}\ge\frac12\abs{\Delta_k}$. By the last estimate in \eqref{e:sums} the $v_1$ of the first kind contribute at most $CL_1(\frac{L_2}{\abs{\Delta_k}})^3$. For those of the second kind $\hb(\frac{k_2-v_2}{L_2})^2\le C(\frac{L_2}{\abs{\Delta_k}})^4$, and their contribution is at most $CL_1(\frac{L_2}{\abs{\Delta_k}})^4$. This proves \eqref{e:claim}.
+
+Let $A_\omega$ be the mean over $v_1\in V$ of the weighted density at $v$ of the set of all $k\in J_\omega$ with $\abs{k_1-v_1}<\mu\xi_0M$. By \eqref{e:claim}
+\[
+A_\omega\le\frac C{\mu\xi_0ML_2}\sum_{k\in J_\omega}\min\Bigl\{1,\Bigl(\frac{L_2}{\abs{\Delta_k}}\Bigr)^3\Bigr\}\le\frac C{\mu\xi_0ML_2}\sum_{i\ge0}8^{1-i}\,\#\{k\in J_\omega:\abs{\Delta_k}\le2^iL_2\} .
+\]
+If $k\in J_\omega$ and $\abs{\Delta_k}\le2^iL_2$, then $\frac{k-q_\omega}M\in B(\xi_0,h_i)$ with $h_i=\frac{2^iL_2}M$. If $d_0$ and $j_0$ are large, then $LM^{-1/2}\le\xi_0\le s$ by \eqref{e:scales} and \eqref{e:xi0}, and $h_i\ge\frac LM$. So for $h_i\le\frac18\xi_0^2$ the expected number of these $k$ is at most $\eps M^2\xi_0h_i=2^i\eps\xi_0ML_2$ by \eqref{e:mean}. If $h_i>\frac18\xi_0^2$, we use the trivial bound $C2^i\xi_0ML_2$ for the number of lattice points in question. This case occurs only for
+\[
+2^i>\frac{\xi_0^2M}{8L_2}\ge\frac{\rho^2M}{8\Lambda^2L_2}=\frac M{8\Lambda^2\,2^{d+2j}}\ge\frac1{8\Lambda^2\theta} .
+\]
+Since $\sum_i8^{1-i}2^i$ converges geometrically with the ratio $\frac14$, we obtain
+\[
+\E A_\omega\le\frac C\mu\bigl(\eps+\Lambda^4\theta^2\bigr)\le10^{-6}\zeta,
+\]
+if $\eps$ and $\theta$ are small.
+
+\emph{Step 4: conclusion.} Call the pair $(a,d)$ \emph{bad for} $\omega$ if $A_\omega>10^{-5}$. By Markov's inequality this has probability at most $\frac\zeta{10}$. If $(a,d)$ is not bad, then for some $v_1\in V$ the weighted density of the wrong points in Step 3 is at most $10^{-5}$, and together with Step 2 we have $\delta(R_\omega\triangle S_v,v)\le2\cdot10^{-5}<10^{-4}$. The expected number of bad pairs in $\cP$ is at most $\frac\zeta{10}\#\cP$. So with probability at least $1-\zeta$ at least half of the pairs in $\cP$ are not bad. Then Proposition~\ref{p:local} and \eqref{e:number} give
+\[
+\norm{R_\omega}\ge\frac14\cdot\frac12\,\#\cP\cdot\Bigl(\frac1{25}-\frac1{100}\Bigr)\ge\frac{3}{3200}(\log_2M-C')^2\ge10^{-3}\ln^2M
+\]
+for large $M$, because $\frac3{3200\ln^22}>1.9\cdot10^{-3}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~{\rm\ref{t:arc}}]
+The reflection $(\xi,\eta)\mapsto(\xi,-\eta)$ of the plane preserves $\Z^2$, and it replaces $g$ by $-g$. So we may assume $g''>0$. For given $b\in\R^2$ we apply Proposition~\ref{p:averaged} with a probability space that has only one point, with $M=N$, $R_\omega=\Z^2\cap(NW+b)$, $q_\omega=b+Np_0$ and $\zeta=\frac12$. Condition \eqref{e:mean} is contained in the hypothesis of the theorem for the corresponding $\eps$. The number $M_0$ does not depend on $b$.
+\end{proof}
+
+\subsection{Arcs in arbitrary position}\label{s:directions}
+Let $p_0\in\R^2$, and let $(\tau,\nu)$ be an orthonormal basis of $\R^2$. We now define $Q_0$, $\Omega$ and the bands with respect to this basis: let $Q_0=\{p_0+\xi\tau+\eta\nu:\abs\xi,\abs\eta\le r_0\}$, let $g$ be as in Theorem~\ref{t:arc}, let $\Omega$ be the part of $Q_0$ with $\eta>g(\xi)$ or the part with $\eta<g(\xi)$, and for $0<x\le\frac{r_0}8$ and $h>0$ let
+\[
+B(x,h)=\bigl\{p_0+\xi\tau+\eta\nu:\ \tfrac x8\le\xi\le8x,\ \abs{\eta-g(\xi)}\le h\bigr\}.
+\]
+As before, $k\in\Z^2$ is wrong, for given $W$, $N$ and $b$, if $\frac{k-b}N\in Q_0\cap(W\triangle\Omega)$.
+
+\begin{theorem}\label{t:direction}
+Let $W\subset\R^2$ be bounded.
+\begin{enumerate}
+\item Suppose that for every $\eps>0$ there are $s\in(0,\frac{r_0}8]$ and $L\ge1$ such that for all real $N\ge L$, all $b\in\R^2$, all $x\in[N^{-1/2},s]$ and all $h\in[\frac LN,x^2]$ there are at most $\eps N^2xh$ wrong points $k$ with $\frac{k-b}N\in B(x,h)$. Then $W$ satisfies \eqref{e:N} with the constant $10^{-4}$.
+\item Suppose that $W$ is measurable and that for every $\eps>0$ there is $s\in(0,\frac{r_0}8]$ with $\abs{Q_0\cap(W\triangle\Omega)\cap B(x,h)}\le\eps xh$ for $0<x\le s$ and $0<h\le x^2$. Then typical translates of $W$ satisfy the bound $10^{-4}\ln^2N$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+If we replace $\nu$ by $-\nu$, then $g$ is replaced by $-g$. So let $0<\lambda\le g''\le\Lambda$. Let $N\ge4$, $H=\lfloor N^{1/2}\rfloor$ and $M=\frac NH$. Then $N^{1/2}\le M\le2N^{1/2}$ and $\frac1H=\frac MN\le\frac4M$. Let $O$ be the orthogonal matrix with the columns $\tau$ and $\nu$, and let $A$ be an integer matrix such that all entries of $A-HO$ have modulus at most $\frac12$. Then $A=HO(I+F)$, where the matrix $F$ has the norm $\norm F\le\frac1H\le\frac4M$. We choose representatives $x_0$ of the classes of $\Z^2$ modulo $A\Z^2$. Their number is $\abs{\det A}=H^2\abs{\det(I+F)}\ge\frac56H^2$ for large $N$. For $b\in\R^2$ and a representative $x_0$ let
+\[
+R_\omega=\{m\in\Z^2:\ x_0+Am\in\Z^2\cap(NW+b)\},\qquad\omega=(x_0,b) .
+\]
+By Lemma~\ref{l:cosets} $\norm{R_\omega}\le\norm{\Z^2\cap(NW+b)}$. In (1) we fix $b$ and let $x_0$ be uniformly distributed. In (2) also $b$ is uniformly distributed in $[0,1)^2$, and independent of $x_0$.
+
+For $m\in\R^2$ let $T(m)=(\xi,\eta)$ be the coordinates of the point $\frac{x_0+Am-b}N=p_0+\xi\tau+\eta\nu$. This is an affine function of $m$ with the linear part $\frac1NO^{-1}A=\frac1M(I+F)$. Let $q_\omega$ be the point with $T(q_\omega)=0$, and let $T_0(m)=\frac{m-q_\omega}M$. So $T(m)-T_0(m)=F\,T_0(m)$, and
+\begin{equation}\label{e:frames}
+\abs{T(m)-T_0(m)}\le\frac{12}M\qquad\text{if }T_0(m)\in[-2,2]^2 .
+\end{equation}
+
+We want to apply Proposition~\ref{p:averaged} to $R_\omega$, $q_\omega$ and the restriction of $g$ to $[-\frac{r_0}2,\frac{r_0}2]$. Let $m$ be wrong for $\omega$ in the sense of Section~\ref{s:averaged}. Then $T_0(m)\in[-\frac{r_0}2,\frac{r_0}2]^2$, and $T(m)\in[-r_0,r_0]^2$ for large $N$. If the point $k=x_0+Am$ is not wrong, then exactly one of the points $T(m)$ and $T_0(m)$ belongs to the set of the $(\xi,\eta)$ that describes $\Omega$. The function $(\xi,\eta)\mapsto\eta-g(\xi)$ has the Lipschitz constant $1+\Lambda$ on $[-r_0,r_0]^2$. By \eqref{e:frames} its value at $T_0(m)$ then has modulus at most $\frac{12(1+\Lambda)}M$. In every column there are at most $C(1+\Lambda)$ such $m$. Now let $L'\ge1$ be large, $L'M^{-1/2}\le x\le\frac s2$ and $\frac{L'}M\le h\le\frac{x^2}8$. If $L'$ is large enough in terms of $\Lambda$ and $T_0(m)$ lies in the band \eqref{e:band} with $p_0=0$, then by \eqref{e:frames} the coordinates $(\xi,\eta)=T(m)$ satisfy $\frac x{16}\le\xi\le16x$ and $\abs{\eta-g(\xi)}\le2h$. So in this case $\frac{k-b}N\in B(\frac x2,2h)\cup B(2x,2h)$. Every $k\in\Z^2$ belongs to exactly one pair $(x_0,m)$. Since $M\le N$ and $2h\le(\frac x2)^2$, the hypothesis of (1) applies to both bands if $L'$ is large. In case (1) the expected number of the $m$ that are wrong for $\omega$ and for which $T_0(m)$ is in the band is at most
+\[
+\frac1{\abs{\det A}}\Bigl(\eps N^2\cdot\frac x2\cdot2h+\eps N^2\cdot2x\cdot2h\Bigr)+C(1+\Lambda)Mx\le\Bigl(6\eps+\frac{C(1+\Lambda)}{L'}\Bigr)M^2xh .
+\]
+In case (2) the expectation over $b$ of the number of $k\in\Z^2$ for which $\frac{k-b}N$ lies in a given measurable set $E$ is $N^2\abs E$, and we get the same bound. So Condition \eqref{e:mean} holds, with $\frac s2$ and $L'$ in place of $s$ and $L$ and with an arbitrarily small number in place of $\eps$. By Proposition~\ref{p:averaged}, for every $\zeta\in(0,1)$ and large $N$ the inequality
+\[
+\norm{\Z^2\cap(NW+b)}\ge\norm{R_\omega}\ge10^{-3}\ln^2M\ge10^{-4}\ln^2N
+\]
+holds with probability at least $1-\zeta$. In case (1) take $\zeta=\frac12$. Since the first and the last expression do not depend on $x_0$, the inequality between them holds for every $b$. In case (2) it holds for all $b\in[0,1)^2$ outside of a set of measure at most $\zeta$.
+\end{proof}
+
+For a point $p$ on an arc $\Gamma$ of class $C^2$ let $\nu(p)$ be a unit normal and $\tau(p)$ a unit tangent vector, both continuous in $p$. For $0<\kappa<1$ and $r>0$ let
+\[
+\cC^\pm_r(p)=\{p+y:\ 0<\abs y<r,\ \pm y\cdot\nu(p)>0,\ \abs{y\cdot\tau(p)}<\kappa\abs{y\cdot\nu(p)}\}
+\]
+be the two halves of a double cone about the normal at $p$.
+
+\begin{corollary}[cones and sections]\label{c:cones}
+Let $\Gamma\subset\R^2$ be an arc of class $C^2$ with nonzero curvature, and let $W\subset\R^2$ be bounded.
+\begin{enumerate}
+\item Let $0<\kappa<1$, and let $E\subset\Gamma$ be a set of positive outer length. Suppose that for every $p\in E$ there is $r>0$ such that one of the sets $\cC^+_r(p)$ and $\cC^-_r(p)$ is contained in $W$ and the other one in $\R^2\setminus W$. Then $W$ satisfies \eqref{e:N} with the constant $10^{-4}$.
+\item Let $W$ be measurable, and let $\Gamma=\{\xi\tau+g(\xi)\nu:\xi\in I\}$ with an orthonormal basis $(\tau,\nu)$, an interval $I$ and $g\in C^2(I)$. Suppose that for all $\xi$ in a set of positive measure there is $r>0$ such that for almost all $\eta$ with $\abs{\eta-g(\xi)}<r$ we have $\xi\tau+\eta\nu\in W$ if and only if $\eta>g(\xi)$. Then typical translates of $W$ satisfy the bound $10^{-4}\ln^2N$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1) For $n\ge1$ let $F_n$ be the set of all $p\in\Gamma$ with $\cC^+_{1/n}(p)\subset W$ and $\cC^-_{1/n}(p)\cap W=\emptyset$, and let $F'_n$ be defined in the same way with $\cC^+$ and $\cC^-$ exchanged. These sets are closed in $\Gamma$, because every point of the open set $\cC^\pm_{1/n}(p)$ belongs to $\cC^\pm_{1/n}(p')$ for all $p'\in\Gamma$ close to $p$. Together they cover $E$. So one of them has positive length, and we may assume that this is $F:=F_n$; otherwise replace $\nu(\cdot)$ by $-\nu(\cdot)$. Let $p_0\in F$ be a point at which $F$ has density $1$ in $\Gamma$ and which is not an end point of $\Gamma$, and let $\tau=\tau(p_0)$, $\nu=\nu(p_0)$. Near $p_0$ the arc $\Gamma$ consists of the points $p_0+\xi\tau+g(\xi)\nu$, $\abs\xi\le r_0$, with $g$ as in Theorem~\ref{t:arc}, and we may take $r_0$ as small as we like. Let $\Omega$ be the part of $Q_0$ with $\eta>g(\xi)$, and let $F^*$ be the set of all $\xi\in[-r_0,r_0]$ with $p_0+\xi\tau+g(\xi)\nu\in F$. It has density $1$ at $\xi=0$.
+
+We claim that there is $c>0$, depending on $\kappa$ only, such that for small $r_0$
+\begin{equation}\label{e:cone}
+\dist(\xi,F^*)\ge c\,\abs{\eta-g(\xi)}\qquad\text{if }y=p_0+\xi\tau+\eta\nu\in Q_0\cap(W\triangle\Omega).
+\end{equation}
+Suppose that $\eta\ne g(\xi)$ and that there is $\xi'\in F^*$ with $\abs{\xi-\xi'}<c\abs{\eta-g(\xi)}$. Let $p'=p_0+\xi'\tau+g(\xi')\nu$. If $r_0$ is small, then $\abs{g'}\le1$, and so $y-p'=(\xi-\xi')\tau+(\eta-g(\xi'))\nu$ with $\abs{g(\xi')-g(\xi)}\le c\abs{\eta-g(\xi)}$. If $c$ and $r_0$ are small, this vector is short and forms a small angle with $\nu$ or with $-\nu$, according to the sign of $\eta-g(\xi)$, and $\nu(p')$ is close to $\nu$. Hence $y\in\cC^+_{1/n}(p')\subset W$ if $\eta>g(\xi)$, and $y\in\cC^-_{1/n}(p')\subset\R^2\setminus W$ if $\eta<g(\xi)$. So $y\notin W\triangle\Omega$, and this proves \eqref{e:cone}.
+
+We verify the hypothesis of Theorem~\ref{t:direction}(1). Let $N^{-1/2}\le x\le s$ and $\frac LN\le h\le x^2$. Let $k$ be wrong with $\frac{k-b}N=p_0+\xi\tau+\eta\nu\in B(x,h)$. The discs with the centres $\frac{k-b}N$, $k\in\Z^2$, and the radius $\frac1{2N}$ are disjoint. For the points $p_0+\xi'\tau+\eta'\nu$ of the disc that belongs to $k$ we have $\frac x9\le\xi'\le9x$ and $\abs{\eta'-g(\xi')}\le\abs{\eta-g(\xi)}+\frac1N\le2h$, if $L$ is large. If $\abs{\eta-g(\xi)}\ge\frac1{cN}$, then $\dist(\xi,F^*)\ge\frac1N$ by \eqref{e:cone}, and hence $\xi'\notin F^*$. So the number of these $k$ is at most
+\[
+\frac{4N^2}\pi\cdot4h\,\bigl|\bigl[\tfrac x9,9x\bigr]\setminus F^*\bigr| .
+\]
+Since $F^*$ has density $1$ at $0$, this is at most $\frac\eps2N^2xh$ for $x\le s$ if $s$ is small. If $\abs{\eta-g(\xi)}<\frac1{cN}$, then the disc lies in the set $\frac x9\le\xi'\le9x$, $\abs{\eta'-g(\xi')}\le(\frac1c+1)\frac1N$. So there are at most $\frac CcNx\le\frac C{cL}N^2xh$ points $k$ of this kind, and this is at most $\frac\eps2N^2xh$ if $L$ is large.
+
+(2) For $n\ge1$ let $E_n$ be the set of all $\xi\in I$ for which the condition holds with $r=\frac1n$. By Fubini's theorem these sets are measurable. Their union has positive measure, and so $\abs{E_n}>0$ for some $n$. Let $\xi_0$ be an interior point of $I$ at which $E_n$ has density $1$, and let $p_0=\xi_0\tau+g(\xi_0)\nu$. We apply Theorem~\ref{t:direction}(2) at the point $p_0$ with the unit tangent vector and the unit normal vector of $\Gamma$ at $p_0$ as basis, and with the side of $\Gamma$ that corresponds to $\eta>g(\xi)$. If $r_0$ is small and $0<h\le x^2$, then every point of $B(x,h)$ has the form $\xi\tau+\eta\nu$ with $\abs{\xi-\xi_0}\le9x$ and $\abs{\eta-g(\xi)}\le C'h<\frac1n$, where $C'$ depends on $g'(\xi_0)$. Hence
+\[
+\abs{Q_0\cap(W\triangle\Omega)\cap B(x,h)}\le2C'h\,\bigl|\{\xi\notin E_n:\abs{\xi-\xi_0}\le9x\}\bigr|=o(x)h\qquad(x\to0).\qedhere
+\]
+\end{proof}
+
+In (1) the number $\kappa$ may depend on $p$: for some integer $m\ge2$ the set of all $p\in E$ with $\kappa(p)\ge\frac1m$ has positive outer length, and (1) applies to this set.
+
+\begin{corollary}[arbitrary changes near a small part of a circle]\label{c:discs}
+Let $D$ be a disc, let $q_i\in\partial D$ and $r_i>0$ for $i=1,2,\dots$ with $\sum_ir_i<\infty$, and suppose that the discs $\overline{B(q_i,r_i)}$ do not cover almost every point of $\partial D$. If $W\subset\R^2$ is bounded and $W\triangle D\subset\bigcup_i\overline{B(q_i,r_i)}$, then $W$ satisfies \eqref{e:N} with the constant $10^{-4}$.
+\end{corollary}
+
+\begin{proof}
+By the lemma of Borel and Cantelli almost every point of $\partial D$ belongs to only finitely many of the discs $B(q_i,10r_i)$. Let $E$ be the set of all these points that do not belong to $\bigcup_i\overline{B(q_i,r_i)}$, and let $p\in E$. If $\abs{p-q_i}\ge10r_i$, then the points of $\overline{B(q_i,r_i)}$ have at least the distance $\frac9{10}\abs{p-q_i}$ from $p$, and the directions from $p$ to these points form an angle of at most $6^\circ$ with the direction of $q_i-p$. If $\abs{p-q_i}$ is small, then this direction is almost tangential to $\partial D$ at $p$; if it is not small, then the distance of $\overline{B(q_i,r_i)}$ from $p$ is not small either. The discs with $\abs{p-q_i}<10r_i$ are finitely many, and $\overline{B(q_i,r_i)}$ has a positive distance from $p$ for each of them. So for small $r$ the double cone at $p$ with $\kappa=\frac12$ meets none of the discs, and in it $W$ coincides with $D$. Since $\abs E>0$, Corollary~\ref{c:cones}(1) applies.
+\end{proof}
+
+Here the points $q_i$ may be dense in $\partial D$, and inside of the discs $\overline{B(q_i,r_i)}$ the set $W$ is arbitrary.
+
+\begin{proposition}[corners in arbitrary position]\label{p:corner2}
+Let $\tau_1,\tau_2$ be linearly independent unit vectors, $p_0\in\R^2$, $0<r_0\le1$ and $Q_0=\{p_0+\xi\tau_1+\eta\tau_2:\abs\xi,\abs\eta\le r_0\}$. Let $\Omega$ be the part of $Q_0$ with $\xi\ge0$ and $\eta\ge0$, or the complement of this part in $Q_0$. Let $W\subset\R^2$ be bounded, and let $k\in\Z^2$ be wrong if $\frac{k-b}N\in Q_0\cap(W\triangle\Omega)$. Suppose that for every $\eps>0$ there are $s>0$ and $L\ge1$ such that for all real $N\ge L$, all $b\in\R^2$ and all $\ell_1,\ell_2$ with $\frac{L\ln^2N}N\le\ell_1,\ell_2\le s$ there are at most $\eps N^2\ell_1\ell_2$ wrong points $k$ for which $\frac{k-b}N=p_0+\xi\tau_1+\eta\tau_2$ with $\abs\xi\le\ell_1$ and $\abs\eta\le\ell_2$. Then $W$ satisfies \eqref{e:N} with every constant $c<\frac1{4\pi^2}$.
+\end{proposition}
+
+\begin{proof}
+In this proof $C'$ denotes constants that may depend on $\tau_1$, $\tau_2$ and $W$. Let $\eps>0$, and let $s,L$ belong to $\eps$; we may assume $s\le r_0$. Let $H$ and $M$ be as in the proof of Theorem~\ref{t:direction}, let $O'$ be the matrix with the columns $\tau_1$ and $\tau_2$, and let $A$ be an integer matrix such that all entries of $A-HO'$ have modulus at most $\frac12$. Then $A=HO'(I+F)$ with $\norm F\le\frac{C'}M$, and $\abs{\det A}\ge\frac{H^2}{C'}$ for large $N$. Fix $b\in\R^2$ and define $x_0$, $R_\omega$, $T$, $q=q_\omega$ and $T_0(m)=\frac{m-q}M$ as there, but with $(\tau_1,\tau_2)$ in place of $(\tau,\nu)$. Then $\abs{MT(m)-(m-q)}\le C'$ for $\abs{m-q}\le C'M$. Let $v=(\lceil q_1\rceil,\lceil q_2\rceil)$. We estimate the sum in \eqref{e:hardy} for $R_\omega$ and $v$. All points of $R_\omega$ lie in a square with centre $q$ and side $C'M$. As in the proof of Theorem~\ref{t:corner} the points $m$ with $\abs{m_i-q_i}\ge\frac14sM$ for some $i$ contribute $O(\ln M)$, and those with $\abs{m_i-q_i}\le4L\ln^2N$ for some $i$ contribute $O(\ln M\ln\ln M)$. Let $m\in\Z^2$ be any other point, and let $N$ be large. Then $MT(m)$ and $m-q$ lie in the same quadrant, and the moduli of their coordinates differ at most by a factor $2$. So if $k=x_0+Am$ is not wrong, then $m\in R_\omega$ is equivalent to $m_1\ge v_1$, $m_2\ge v_2$ in the first case, and to the negation of this in the second case. The sum in \eqref{e:hardy} over the quadrant $m_i\ge v_i$ of the square $\abs{m_i-v_i}\le\frac14sM$ is $\ln^2M+O(\ln M)$, and over the whole square it is $0$ by symmetry. The other points $m$ for which $k=x_0+Am$ is wrong lie in at most $\log_2^2M$ sets $\{\frac12\ell_iM<\abs{m_i-q_i}\le\ell_iM,\ i=1,2\}$ with $\ell_1,\ell_2\in\{\frac s4,\frac s8,\dots\}$ and $\ell_iM>4L\ln^2N$. If $x_0$ is uniformly distributed, then the expected number of these $m$ in such a set is at most
+\[
+\frac1{\abs{\det A}}\,\eps N^2(2\ell_1)(2\ell_2)\le C'\eps M^2\ell_1\ell_2 .
+\]
+So the expected value of their contribution is at most $C'\eps\ln^2M$, and for some $x_0$ their contribution is at most $C'\eps\ln^2M$. By Lemmas~\ref{l:cosets} and~\ref{l:hardy}
+\[
+\norm{\Z^2\cap(NW+b)}\ge\norm{R_\omega}\ge\frac1{\pi^2}\bigl(1-C'\eps-o(1)\bigr)\ln^2M\ge\frac1{4\pi^2}\bigl(1-C'\eps-o(1)\bigr)\ln^2N,
+\]
+uniformly in $b$. Since $\eps>0$ is arbitrary, the assertion follows.
+\end{proof}
+
+\section{Discs with thin cusps}\label{s:cusps}
+
+\begin{lemma}[few wrong points near a circle]\label{l:few}
+There are absolute constants $c_1\in(0,1)$ and $C_1\ge1$ with the following property. Let $D$ be the open unit disc, $p_0\in\partial D$, $N\ge1$, $0<\delta\le\frac14$, $b\in\R^2$ and $q=b+Np_0$. Let $R\subset\Z^2$ be finite, and let $Z\ge\delta N$ be such that $R$ and $\Z^2\cap(ND+b)$ differ in at most $Z$ points $k$ with $\abs{k-q}<2\delta N$. If $\delta^3N^2\ge C_1Z$, then
+\[
+\norm R\ge c_1\delta^{3/2}NZ^{-1/2} .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $A=\Z^2\cap(ND+b)$ and $M=\delta N$. Since $\delta^3N^2\ge C_1Z\ge C_1\delta N$, we have $M\ge\frac{C_1}\delta\ge4$. Fix a radial function $\chi\in C_c^\infty(\R^2)$ with $0\le\chi\le1$, $\chi(y)=1$ for $\abs y\le1$ and $\chi(y)=0$ for $\abs y\ge2$. Let
+\[
+F(t)=\sum_{k\in R}\chi\bigl(\tfrac{k-q}M\bigr)e(k\cdot t),\qquad F_0(t)=\sum_{k\in A}\chi\bigl(\tfrac{k-q}M\bigr)e(k\cdot t).
+\]
+By Poisson summation the function $\sum_{k\in\Z^2}\chi(\frac{k-q}M)e(k\cdot t)$ has at most the norm $\int_{\R^2}\abs{\hat\chi}$ in $L^1(\T^2)$. Hence $\norm F_{L^1(\T^2)}\le C\norm R$. By assumption $\norm{F-F_0}_{L^2(\T^2)}\le Z^{1/2}$.
+
+\emph{Comparison with an integral.} Let $f(x)=\chi(\frac{x-q}M)\one_{ND+b}(x)$ for $x\in\R^2$, let $I(t)=\int f(x)e(x\cdot t)\,dx$ and $\Pi(t)=\int_{[-1/2,1/2)^2}e(x\cdot t)\,dx$, so that $\abs\Pi\le1$. For $x\in\R^2$ let $[x]\in\Z^2$ be the point with $x-[x]\in[-\frac12,\frac12)^2$. Then $\Pi F_0-I$ is the Fourier integral of $f([x])-f(x)$. The modulus of this function is at most $1$, it is $0$ for $\abs{x-q}>2M+1$, and it is at most $\frac CM$ if $x$ has a distance larger than $1$ from the circle $N\partial D+b$. The points with $\abs{x-q}\le2M+1$ and distance at most $1$ from this circle have area at most $CM$. So $\norm{\Pi F_0-I}_{L^2(\R^2)}\le CM^{1/2}\le CZ^{1/2}$, and for every measurable $E\subset[-\frac12,\frac12]^2$
+\begin{equation}\label{e:compare}
+C\norm R\ge\int_E\abs{\Pi F}\ge\int_E\abs I-C\abs E^{1/2}Z^{1/2}.
+\end{equation}
+
+\emph{Lower bound for $I$.} By rotation we may assume $p_0=(0,1)$ in the following estimate. Let $T>0$, $\abs{\vartheta_0}\le\frac\delta4$, $e_*=(\sin\vartheta_0,\cos\vartheta_0)$ and $\chi_\delta(y)=\chi(\frac{y-p_0}\delta)$. We show that there is an absolute constant $C_2$ with
+\begin{equation}\label{e:statphase}
+\Bigl|\int_D\chi_\delta(y)\,e(Te_*\cdot y)\,dy\Bigr|\ge\frac1{4\pi T^{3/2}}\qquad\text{if }T\delta^2\ge C_2 .
+\end{equation}
+Let $n(y)=y$ be the outer normal of $D$. By the divergence theorem, applied to the field $\chi_\delta(y)e(Te_*\cdot y)e_*$, the integral is
+\[
+\frac1{2\pi iT}\Bigl(\int_{\partial D}\chi_\delta\,(e_*\cdot n)\,e(Te_*\cdot y)\,d\sigma(y)-\int_D(e_*\cdot\nabla\chi_\delta)\,e(Te_*\cdot y)\,dy\Bigr)=:\frac{I_1-I_2}{2\pi iT} .
+\]
+For $y=(\sin\vartheta,\cos\vartheta)$ we have $e_*\cdot y=\cos(\vartheta-\vartheta_0)=1-2\sin^2\frac{\vartheta-\vartheta_0}2$. On the support of $\chi_\delta$ we have $\abs\vartheta\le3\delta$. We substitute $w=\frac2\delta\sin\frac{\vartheta-\vartheta_0}2$ and get
+\[
+I_1=e(T)\,\delta\int_\R a(w)\,e\bigl(-\tfrac12T\delta^2w^2\bigr)\,dw,\qquad a(0)=\chi_\delta(e_*)=1,
+\]
+where $a\in C_c^\infty(\R)$ has a support and derivatives that are bounded by absolute constants. The Fourier transform of $e(-\frac12Yw^2)$ is $e^{-\pi i/4}Y^{-1/2}e(\frac{z^2}{2Y})$. By Parseval's identity and $\abs{e(\frac{z^2}{2Y})-1}\le\frac{\pi z^2}Y$ the integral of $a(w)e(-\frac12Yw^2)$ is $e^{-\pi i/4}Y^{-1/2}(a(0)+O(\frac1Y))$. With $Y=T\delta^2$ this gives
+\[
+\abs{I_1}\ge T^{-1/2}\Bigl(1-\frac C{T\delta^2}\Bigr).
+\]
+To estimate $I_2$ we use the divergence theorem again, with $e_*\cdot\nabla\chi_\delta$ in place of $\chi_\delta$. Since $\abs{(e_*\cdot\nabla)^2\chi_\delta}\le C\delta^{-2}$ on a set of area $C\delta^2$, the interior integral is $O(1)$. In the boundary integral the amplitude is $O(\delta^{-1})$, its derivative with respect to $\vartheta$ is $O(\delta^{-2})$, and it vanishes unless $\abs{\vartheta-\vartheta_0}\ge\frac\delta2$, because $\chi_\delta=1$ near $\vartheta_0$. There the derivative of the phase $2\pi T\cos(\vartheta-\vartheta_0)$ has at least the modulus $cT\delta$. One integration by parts shows that the boundary integral is $O(\frac1{T\delta^2})$. So $\abs{I_2}\le\frac CT$ if $T\delta^2\ge1$. Since $\delta\le\frac14$, the claim \eqref{e:statphase} follows if $C_2$ is large.
+
+\emph{Conclusion.} The substitution $x=b+Ny$ gives $\abs{I(t)}=N^2\bigl|\int_D\chi_\delta(y)e(Nt\cdot y)\,dy\bigr|$. Let $\kappa=c_2\frac{\delta N}Z$ with a small absolute constant $c_2\le\frac12$, and let $E$ be the set of all $t$ with $\frac\kappa2\le\abs t\le\kappa$ that form an angle of at most $\frac\delta4$ with $p_0$. Then $E\subset[-\frac12,\frac12]^2$ and $\abs E=\frac3{16}\kappa^2\delta$. If $C_1\ge2C_2/c_2$, then $N\abs t\delta^2\ge\frac12N\kappa\delta^2=\frac{c_2\delta^3N^2}{2Z}\ge C_2$ for $t\in E$. By \eqref{e:statphase} $\abs{I(t)}\ge\frac{N^{1/2}}{4\pi\abs t^{3/2}}$ on $E$, and so $\int_E\abs I\ge c\,\kappa^{1/2}\delta N^{1/2}$ with an absolute $c>0$. The error in \eqref{e:compare} is at most $C\kappa\delta^{1/2}Z^{1/2}=Cc_2^{1/2}\kappa^{1/2}\delta N^{1/2}$. If $c_2$ is small, this is at most half of the main term. Therefore $\norm R\ge c\,\kappa^{1/2}\delta N^{1/2}=c\,c_2^{1/2}\delta^{3/2}NZ^{-1/2}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~{\rm\ref{t:cusps}}]
+Let $N$ be large, $\delta=\frac1{4\ln N}$, $p_0=(0,1)$, $q=b+Np_0$ and $R=\Z^2\cap(NW+b)$. Let $k$ be a point with $\abs{k-q}<2\delta N$ in which $R$ and $\Z^2\cap(ND+b)$ differ. Then $\frac{k-b}N\in\overline{C_i}$ for some $i$, and $\overline{C_i}$ lies in the set $\abs{\xi-x_i}\le\ph(h_i)$, $\abs{\eta-Y_i}\le h_i$. By (C2) $\ph(h_i)\le e^{-64}\abs{x_i}$. So $\abs{x_i}\le2.1\delta$ and $h_i\le2.1\delta$. Since $\ph(h_i)\le h_ie^{-1/(2.1\delta)}\le N^{-4/2.1}$, we have $N\ph(h_i)<\frac14$. So $\overline{C_i}$ contributes points $k$ from at most one column. The cusps with $h_i<\frac1N$ lie in the set of all points whose vertical distance from the circle is at most $\frac2N$; they contribute at most $5(4\delta N+1)$ points $k$. A cusp with $h_i\ge\frac1N$ contributes at most $Nh_i+1\le2Nh_i$ points. By (C1), applied to the interval $[-2.1\delta,2.1\delta]$ and to the cusps with $2^{-l-1}<h_i\le2^{-l}$, these cusps contribute together at most
+\[
+\sum_{\frac1N\le2^{-l}\le4.2\delta}K\bigl(8.4\,\delta\,2^l+l+2\bigr)\,2N2^{-l}\le CK\delta N\ln N ,
+\]
+because $\sum(l+2)2^{-l}\le C\delta\ln\frac1\delta$ for the sum over $2^{-l}\le4.2\delta$. So we can apply Lemma~\ref{l:few} with $Z=C'K\delta N\ln N$, where $C'$ is a suitable absolute constant. The condition $\delta^3N^2\ge C_1Z$ holds for $N\ge N_0(K)$, and we obtain
+\[
+\norm R\ge c_1\delta^{3/2}N(C'K\delta N\ln N)^{-1/2}=c\,K^{-1/2}\delta\,N^{1/2}(\ln N)^{-1/2}=\tfrac c4K^{-1/2}N^{1/2}(\ln N)^{-3/2}.\qedhere
+\]
+\end{proof}
+
+\begin{proposition}[cusps at arbitrary places and in arbitrary directions]\label{p:manycusps}
+Let $\ph(t)=te^{-1/t}$. Let $D$ be the open unit disc and $U\subset\R^2$ an open set that meets $\partial D$. Let $(C_i)_{i\in I}$ be a countable family of sets with numbers $h_i\in(0,1]$ such that
+\begin{enumerate}
+\item $C_i$ lies in the closed $\ph(h_i)$-neighbourhood of a segment of length at most $h_i$, and in the $2h_i$-neighbourhood of $\partial D$;
+\item there are $K,A\ge1$ such that $\#\{i:h_i\ge s\}\le Ks^{-A}$ for $0<s\le1$;
+\item the sets $\overline{C_i}$ do not cover almost every point of $\partial D\cap U$.
+\end{enumerate}
+Let $W\subset\R^2$ be bounded with $U\cap(W\triangle D)\subset\bigcup_iC_i$. Then there are $c>0$ and $N_0$ such that
+\[
+\norm{\Z^2\cap(NW+b)}\ge c\,N^{1/(4A)}(\ln N)^{-3A}\qquad\text{for all real }N\ge N_0\text{ and all }b\in\R^2 .
+\]
+\end{proposition}
+
+\begin{proof}
+In this proof the constants may depend on the family $(C_i)$ and on $U$, $K$ and $A$, but not on $N$ and $b$. The points of $\partial D$ whose distance from a given line is at most $\rho$ have length at most $C\rho^{1/2}$. Let $G=(\partial D\cap U)\setminus\bigcup_i\overline{C_i}$, so $\abs G>0$. By (2) $\sum_i\ph(h_i)^{1/2}<\infty$, and for every $s_0>0$ only finitely many $i$ satisfy $h_i>s_0$. We choose $s_0$ so small that $\sum_{h_i\le s_0}\ph(h_i)^{1/2}$ is small compared with $\abs G$. Then there is $\rho_0>0$ such that the points of $G$ whose distance from $\R^2\setminus U$ and from all $C_i$ with $h_i>s_0$ is larger than $\rho_0$ have length at least $\frac12\abs G$.
+
+Let $N$ be large and $\tau=\frac1{2\ln N}$, so that $\ph(h)\le N^{-2}$ for $h\le\tau$. Let $\delta=c_3\tau^{2A}$ with a small constant $c_3$. A point of $\partial D$ whose distance from $C_i$ is at most $2\delta$ has at most the distance $\ph(h_i)+2\delta$ from a line. There are at most $K\tau^{-A}$ indices with $\tau\le h_i\le s_0$. So the points of $\partial D$ that have at most the distance $2\delta$ from one of the corresponding sets $C_i$ have length at most $C\sum_{h_i\le s_0}\ph(h_i)^{1/2}+CK\tau^{-A}\delta^{1/2}\le\frac14\abs G$, if $s_0$ and $c_3$ are small. Hence there is $p_0\in G$, which depends on $N$ but not on $b$, such that the disc $B(p_0,2\delta)$ lies in $U$ and does not meet any $C_i$ with $h_i\ge\tau$.
+
+Let $k$ be a point with $\bigl|\frac{k-b}N-p_0\bigr|<2\delta$ in which $R=\Z^2\cap(NW+b)$ and $\Z^2\cap(ND+b)$ differ. Then $\frac{k-b}N\in C_i$ with $h_i<\tau$, and so $\ph(h_i)\le N^{-2}$. Let $\eps=\frac1{2A}\le\frac12$. The sets $C_i$ with $h_i\le N^{-\eps}$ lie in the $2N^{-\eps}$-neighbourhood of $\partial D$. They contain at most $CN^{2-\eps}$ of the points in question. There are at most $KN^{1/2}$ indices with $h_i>N^{-\eps}$. For each of them $NC_i+b$ lies in the $1$-neighbourhood of a segment of length at most $N$ and contains at most $CN$ lattice points. So $R$ and $\Z^2\cap(ND+b)$ differ in at most $Z=CN^{2-\eps}$ of these points. For large $N$ we have $\delta^3N^2\ge C_1Z$, and Lemma~\ref{l:few} gives $\norm R\ge c\,\delta^{3/2}N^{\eps/2}=c'(\ln N)^{-3A}N^{1/(4A)}$.
+\end{proof}
+
+\section{Typical translates}\label{s:typical}
+
+In this section $b$ is uniformly distributed in $[0,1)^2$, $W\subset\R^2$ is bounded and measurable with $\abs W>0$, and $R=\Z^2\cap(NW+b)$. We use the following facts. If $G\ge0$ is a measurable function on $\R\times[0,1)$, then
+\begin{equation}\label{e:unfold}
+\E\sum_{k_1\in\Z}G\Bigl(\frac{k_1-b_1}N,b_2\Bigr)=N\int_\R\int_0^1G(u,y)\,dy\,du ,
+\end{equation}
+because the numbers $k_1-b_1$, $k_1\in\Z$, $b_1\in[0,1)$, cover $\R$ once. In the same way, for measurable $E\subset\R^2$,
+\begin{equation}\label{e:unfold2}
+\E\,\#\bigl\{k\in\Z^2:\tfrac{k-b}N\in E\bigr\}=N^2\abs E .
+\end{equation}
+For $f\in L^1(\R)$ let $\Sigma_Nf(y)=\frac1N\sum_{l\in\Z}f(\frac{l-y}N)$. Then
+\begin{equation}\label{e:riemann}
+\int_0^1\Bigl|\Sigma_Nf(y)-\int_\R f\Bigr|\,dy\to0\qquad(N\to\infty).
+\end{equation}
+Indeed $\int_0^1\abs{\Sigma_Nf}\le\norm f_{L^1}$ as in \eqref{e:unfold}, and for continuous $f$ with compact support $\Sigma_Nf\to\int f$ uniformly.
+
+For $k_1\in\Z$ let $u(k_1)=\frac{k_1-b_1}N$. The number of points of $R$ in the column $k_1$ is $\#\{l\in\Z:\frac{l-b_2}N\in W_{u(k_1)}\}=N\,\Sigma_N\one_{W_u}(b_2)$ with $u=u(k_1)$. If $\abs{W_u}=0$, this number is $0$ for almost every $b_2$. So by \eqref{e:unfold}, for almost every $b$, all columns $k_1$ with $\abs{W_{u(k_1)}}=0$ are empty.
+
+\begin{proof}[Proof of Theorem~{\rm\ref{t:typical}(1)}]
+For $0<\delta<1$ let $G_\delta=\{u:\abs{W_u}>\delta\}$ and $J_\delta=\{u:0<\abs{W_u}\le\delta\}$. Call a nonempty column of $R$ \emph{small} if it has fewer than $\frac12\delta N$ points. Almost surely every small column has $u(k_1)\in J_\delta$, or it has $u(k_1)\in G_\delta$ and fewer than $\frac12\delta N$ points. The expected number of the columns with $u(k_1)\in J_\delta$ is $N\abs{J_\delta}$. For $u\in G_\delta$ let $\pi_N(u)$ be the probability of $\Sigma_N\one_{W_u}(b_2)<\frac\delta2$. In this case $\abs{\Sigma_N\one_{W_u}(b_2)-\abs{W_u}}>\frac\delta2$, and by \eqref{e:riemann} $\pi_N(u)\to0$ for every $u\in G_\delta$. By \eqref{e:unfold} and dominated convergence the expected number of columns with $u(k_1)\in G_\delta$ and fewer than $\frac12\delta N$ points is $N\int_{G_\delta}\pi_N(u)\,du=o(N)$. By \eqref{e:riemann} the number of all $k_1$ with $u(k_1)\in G_\delta$ is $N\abs{G_\delta}+o(N)$ in probability.
+
+Let $\zeta\in(0,1)$. By Markov's inequality, with probability at least $1-\zeta-o(1)$ there are at most $(\frac{\abs{J_\delta}}\zeta+\zeta)N$ small columns and at least $\frac12\abs{G_\delta}N$ nonempty columns. Then Lemma~\ref{l:fibres}(2) gives
+\begin{equation}\label{e:P1}
+\norm R\ge C_0^2\,\ln\frac{\delta N}2\,\ln\frac{\abs{G_\delta}/2}{\abs{J_\delta}/\zeta+\zeta+3/N} .
+\end{equation}
+Let $\varpi=\abs{\{u:\abs{W_u}>0\}}>0$. As $\delta\to0$ we have $\abs{G_\delta}\to\varpi$ and $\abs{J_\delta}\to0$. Let $K>0$. We take $\zeta$ so small that $\ln\frac\varpi{12\zeta}\ge\frac{2K}{C_0^2}$, and then $\delta$ so small that $\abs{J_\delta}\le\zeta^2$ and $\abs{G_\delta}\ge\frac12\varpi$. For $N\ge\frac3\zeta$ the second logarithm in \eqref{e:P1} is at least $\ln\frac\varpi{12\zeta}\ge\frac{2K}{C_0^2}$. So $\norm R\ge2K\ln\frac{\delta N}2\ge K\ln N$ for large $N$, with probability at least $1-\zeta-o(1)$. Since $\zeta$ can be arbitrarily small, the assertion follows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~{\rm\ref{t:typical}(2)}]
+Let $m\ge2$ be an integer, and let $\delta_i=4N^{i/m-1}$ for $1\le i<m$. Let $N$ be so large that all $\delta_i\le1$. If $\varrho(u)\ge\delta_i$, then there is an interval $I$ with $\abs I\ge\frac12\delta_i$ and $\abs{I\setminus W_u}=0$. For almost every $b_2$ all numbers $\frac{l-b_2}N\in I$ with $l\in\Z$ belong to $W_u$. So by \eqref{e:unfold}, for almost every $b$, every column with $\varrho(u(k_1))\ge\delta_i$ has at least $N\abs I-1\ge N^{i/m}$ points. Hence almost surely every nonempty column with fewer than $N^{i/m}$ points has $\abs{W_{u(k_1)}}>0$ and $\varrho(u(k_1))<\delta_i$. By \eqref{e:thin} and \eqref{e:unfold} the expected number of these columns is at most $4CN^{1-\gamma(1-i/m)}$. By Markov's inequality, with probability $1-o(1)$ their number is at most $B_i=N^{1-\gamma(1-i/m)}\ln N$ for all $i$ with $1\le i<m$. By \eqref{e:thin} there is $\delta_0>0$ such that $\{u:\varrho(u)\ge\delta_0\}$ has positive measure. As in the proof of (1), the number $J$ of the nonempty columns of $R$ is at least $c'N$ with probability $1-o(1)$, for some $c'>0$.
+
+Let $n_1,\dots,n_J$ be the numbers of points of the nonempty columns, in the order of their first coordinates. By Lemma~\ref{l:fibres}(1) and \eqref{e:MPS}
+\[
+\norm R\ge C_0^2\sum_{j=1}^J\frac{\ln(n_j+1)}j\ge C_0^2\,\frac{\ln N}m\,\sum_{i=1}^{m-1}\ \sum_{j\le J,\ n_j\ge N^{i/m}}\frac1j ,
+\]
+because if exactly $i_0$ of the numbers $i=1,\dots,m-1$ satisfy $n_j\ge N^{i/m}$, then these are $1,\dots,i_0$, and $\ln n_j\ge\frac{i_0}m\ln N$. For given $i$ at most $B_i$ of the indices $j\le J$ are missing in the inner sum. So with probability $1-o(1)$ the inner sum is at least $\ln\frac{c'N}{B_i+1}=\bigl(\gamma(1-\frac im)-o(1)\bigr)\ln N$ for all $i$, and
+\[
+\norm R\ge C_0^2\gamma\Bigl(\frac1m\sum_{i=1}^{m-1}\Bigl(1-\frac im\Bigr)-o(1)\Bigr)\ln^2N=C_0^2\gamma\Bigl(\frac{m-1}{2m}-o(1)\Bigr)\ln^2N .
+\]
+Since $m$ can be arbitrarily large, the assertion follows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~{\rm\ref{t:typical}(3)}]
+We modify the proof of Theorem~\ref{t:corner}. Let $\zeta,\eps\in(0,1)$, let $s$ belong to $\eps$, and define $q$ and $v$ as there. Again the points $k$ with $\frac{k-b}N\in\Omega$ contribute $\ln^2N+O(\ln N)$ to the sum in \eqref{e:hardy}. The points with $\abs{k_i-q_i}\ge\frac12sN$ for some $i$ contribute $O(\ln N)$, and those with $\abs{k_i-q_i}\le\ln^2N$ for some $i$ contribute $O(\ln N\ln\ln N)$. The remaining wrong points lie in the sets \eqref{e:dyadic} with $\ln^2N$ in place of $L\ln^2N$. By \eqref{e:unfold2} and by hypothesis each of these sets contains in the mean at most $\eps N^2\ell_1\ell_2$ wrong points. So the expected value of their contribution is at most $34\eps\ln^2N$, and by Markov's inequality the contribution is at most $\frac{34\eps}\zeta\ln^2N$ with probability at least $1-\zeta$. In this case $\norm R\ge\pi^{-2}(1-\frac{34\eps}\zeta-o(1))\ln^2N$. Since for given $\zeta$ we can take $\eps$ as small as we like, the assertion follows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~{\rm\ref{t:typical}(4)}]
+As in the proof of Theorem~\ref{t:arc} we may assume $g''>0$. We apply Proposition~\ref{p:averaged} with $\omega=b$, $M=N$, $R_\omega=R$ and $q_\omega=b+Np_0$. By \eqref{e:unfold2} the expected number in \eqref{e:mean} is $N^2\abs{Q_0\cap(W\triangle\Omega)\cap B(x,h)}\le\eps N^2xh$.
+\end{proof}
+
+\begin{remark}
+Let $E\subset\R$ be a bounded measurable set of positive measure without rational points, let $f\colon E\to(0,1]$ be measurable with $\abs{\{f<\delta\}}\le C\delta^\gamma$, and let $W=\{(u,y):u\in E,\ 0<y<f(u)\}$. Then (2) applies to $W$, although $W$ may have no interior points and $\Z^2\cap NW=\emptyset$ for all integers $N\ge1$. By the invariance under $\GL_2(\Z)$ the condition \eqref{e:thin} may be required for the sections of $W$ by the lines in any one rational direction. So if typical translates of a set $W$ do not satisfy a bound $c\ln^2N$, then \eqref{e:thin} fails for these sections, for all $C$ and $\gamma$ and for every rational direction.
+\end{remark}
+
+\subsection{All translates for sets with a thin boundary}\label{s:transfer}
+For $E\subset\R^2$ and $\eta>0$ let $E_\eta$ be the set of all points whose distance from $E$ is at most $\eta$. We say that a bounded set $W\subset\R^2$ has a \emph{thin boundary} if there are $C_W$ and $\gamma\in(0,1]$ with $\abs{(\partial W)_\eta}\le C_W\eta^\gamma$ for $0<\eta\le1$. This holds if and only if the upper Minkowski dimension of $\partial W$ is less than $2$. Then $\partial W$ is a null set, and so $W$ is measurable. For such sets the bounds for typical translates hold for all translates. The reason is simple. For an integer $H\ge1$ the points of $\Z^2\cap(NW+b)$ in a class $x_0+H\Z^2$ form, after a similarity, the set $\Z^2\cap(\frac NHW+\frac{b-x_0}H)$. This is a translate of the \emph{same} set at the scale $\frac NH$, and the translations $\frac{b-x_0}H$ form a net with the mesh $\frac1H$. We may even apply a linear map.
+
+\begin{theorem}[transfer]\label{t:transfer}
+Let $W\subset\R^2$ have a thin boundary with the exponent $\gamma$, let $T\in\GL_2(\R)$ and $0<\kappa<\frac\gamma{2+\gamma}$, and let $f\colon[1,\infty)\to[0,\infty)$ be nondecreasing. If typical translates of $TW$ satisfy the bound $f(N)$, then there is $N_0$ with
+\[
+\norm{\Z^2\cap(NW+b)}\ge f(N^\kappa)\qquad\text{for all real }N\ge N_0\text{ and all }b\in\R^2 .
+\]
+\end{theorem}
+
+\begin{proof}
+The constants $C_1,C_2,\dots$ depend on $W$ and $T$, but not on $N$ and $b$. Let $V=TW$. Since $\partial V=T\partial W$, we have $\abs{(\partial V)_\eta}\le C_1\eta^\gamma$ for $0<\eta\le1$. Let $H=\lfloor N^{1-\kappa}\rfloor$ and $\lambda=\frac NH$, so that $N^\kappa\le\lambda\le2N^\kappa$ for large $N$. Let $A$ be an integer matrix such that all entries of $A-HT^{-1}$ have modulus at most $\frac12$. Then $A=HT^{-1}(I+F)$ with $\norm F\le\frac{C_2}H$, and $A$ is invertible for large $N$. For $x_0\in\Z^2$ let $b_{x_0}=A^{-1}(b-x_0)$. Since $NA^{-1}=\lambda(I+F)^{-1}T$, Lemma~\ref{l:cosets} gives
+\begin{equation}\label{e:samescale}
+\norm{\Z^2\cap(NW+b)}\ge\norm{\Z^2\cap\bigl(\lambda(I+F)^{-1}V+b_{x_0}\bigr)}\qquad\text{for all }x_0\in\Z^2 .
+\end{equation}
+
+Let $b''\in[0,1)^2$. The points $b_{x_0}$, $x_0\in\Z^2$, form a translate of the lattice $A^{-1}\Z^2$, which has a basis of vectors of length at most $\frac{C_3}H$. So there is $x_0$ with $\abs{b_{x_0}-b''}\le\frac{C_4}H$. A point $m\in\Z^2$ belongs to the set on the right side of \eqref{e:samescale} if and only if $p_m=(I+F)\frac{m-b_{x_0}}\lambda\in V$, and it belongs to $\Z^2\cap(\lambda V+b'')$ if and only if $p'_m=\frac{m-b''}\lambda\in V$. If $\abs{p'_m}$ is larger than a constant that depends on $V$, then neither of these is true. For the other $m$ we have $\abs{p_m-p'_m}\le\frac{C_5}H$. So if no $p'_m$, $m\in\Z^2$, belongs to $(\partial V)_{C_5/H}$, then the segment from $p_m$ to $p'_m$ never meets $\partial V$, and the two sets are equal. By \eqref{e:unfold2} the points $b''\in[0,1)^2$ for which some $p'_m$ belongs to $(\partial V)_{C_5/H}$ have measure at most
+\[
+\lambda^2\abs{(\partial V)_{C_5/H}}\le C_6N^{2\kappa-\gamma(1-\kappa)}\to0,
+\]
+because $\kappa(2+\gamma)<\gamma$. By hypothesis the points $b''\in[0,1)^2$ with $\norm{\Z^2\cap(\lambda V+b'')}<f(\lambda)$ have measure $o(1)$. So if $N$ is large, there is a point $b''$ outside of both sets, and then $\norm{\Z^2\cap(NW+b)}\ge\norm{\Z^2\cap(\lambda V+b'')}\ge f(\lambda)\ge f(N^\kappa)$.
+\end{proof}
+
+\begin{corollary}\label{c:transfer}
+Let $W\subset\R^2$ have a thin boundary and positive area.
+\begin{enumerate}
+\item $\inf_{b\in\R^2}\norm{\Z^2\cap(NW+b)}/\ln N\to\infty$ as $N\to\infty$.
+\item $W$ satisfies \eqref{e:N} with some constant if for some $T\in\GL_2(\R)$ and some $c>0$ typical translates of $TW$ satisfy the bound $c\ln^2N$. In particular this is true if one linear image $TW$ satisfies the hypothesis of Theorem~{\rm\ref{t:typical}(3)}, Theorem~{\rm\ref{t:direction}(2)} or Corollary~{\rm\ref{c:cones}(2)}. So the sides of the corner in Theorem~{\rm\ref{t:typical}(3)} may have any two directions.
+\item Suppose that there are $\omega\in S^1$, $C\ge1$ and $\gamma'\in(0,1]$ such that for $0<\delta\le1$ the lines parallel to $\omega$ that meet $W$ in a set of positive length, but not in almost all points of any segment of length $\delta$, have measure at most $C\delta^{\gamma'}$. Then $W$ satisfies \eqref{e:N}. The direction $\omega$ need not be rational.
+\item Let $\nu\in S^1$ and $u_-=\inf_{x\in W}\nu\cdot x$, and for $t>0$ let $s_\nu(t)$ be the supremum of the lengths of the segments $I\subset\{x:\nu\cdot x=u_-+t\}$ with $\abs{I\setminus W}=0$. Suppose that there are $h,C,\gamma'>0$ with $\abs{\{t\in(0,h):s_\nu(t)<\delta\}}\le C\delta^{\gamma'}$ for $0<\delta\le1$. Then $W$ satisfies \eqref{e:N}. For example, it is enough that $s_\nu(t)\ge ct^A$ for all small $t>0$, with some $c,A>0$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1) follows from Theorems~\ref{t:typical}(1) and~\ref{t:transfer}, applied to $f(N)=K\ln N$ for every $K$. (2) is a special case of Theorem~\ref{t:transfer}. For (3) let $T$ be a rotation that maps $\omega$ to $(0,1)$, and apply Theorem~\ref{t:typical}(2) to $TW$, and then (2). For (4) let $T$ be a rotation that maps $\nu$ to $(1,0)$. By (2) it is enough to show that typical translates of $V=TW$ satisfy a bound $c'\ln^2N$ with $c'>0$. We may assume that $\gamma'\le1$. Let $R=\Z^2\cap(NV+b)$. The numbers $u(k_1)=\frac{k_1-b_1}N$, $k_1\in\Z$, that belong to $(u_-,u_-+h)$ are $J_0\ge hN-1$ in number, and for almost every $b$ their columns precede all other nonempty columns of $R$. By hypothesis and \eqref{e:unfold} the expected number of those $k_1$ among them for which $\varrho(u(k_1))<N^{-1/2}$, with $\varrho$ as in Section~\ref{s:typicalintro} for the set $V$, is at most $CN^{1-\gamma'/2}$. So with probability $1-o(1)$ there are at most $N^{1-\gamma'/4}$ of them. For almost every $b$ the other columns have at least $\frac12N^{1/2}$ points, if $N$ is large. The place of such a column among the nonempty columns is at most its place among the $J_0$ columns. So by Lemma~\ref{l:fibres}(1), with probability $1-o(1)$,
+\[
+\norm R\ge C_0^2\,\ln\bigl(\tfrac12N^{1/2}\bigr)\sum_{N^{1-\gamma'/4}+1<j\le hN-1}\frac1j\ge c'\ln^2N .
+\]
+If $s_\nu(t)\ge ct^A$ for $0<t<h$, then $s_\nu(t)<\delta$ implies $t<(\delta/c)^{1/A}$, and the hypothesis holds with $\gamma'=\frac1A$.
+\end{proof}
+
+For domains $W$ the first statement holds without a condition on the boundary \cite[Theorem~1.8]{I}. If $\nu$ is a multiple of a vector in $\Z^2$ and the sections of $W$ at all small distances $t$ from the supporting line contain segments of length $ct^A$, then \eqref{e:N} is proved in version~3 of \cite{I} (see \cite[Section~1.6]{I}), for all bounded sets $W$ and without a condition on the boundary. By (4), if \eqref{e:N} fails for a bounded set $W$ of positive area with a thin boundary, then for every $\nu\in S^1$ and all $h,\gamma'>0$ the measure of $\{t\in(0,h):s_\nu(t)<\delta\}$ is not $O(\delta^{\gamma'})$ as $\delta\to0$. In particular, for every $\nu\in S^1$ and every $A>0$ there are arbitrarily small $t>0$ with $s_\nu(t)<t^A$. For other small $t$ the sections may be long.
+
+\section{The continuous analogue}\label{s:cont}
+
+\begin{proof}[Proof of \eqref{e:average}]
+For $t\in\R^n$ and $b\in\R^n$ let $F_b(t)=\sum_{k\in\Z^n}\one_W(\frac{k-b}N)e(k\cdot t)$. The function
+\[
+b\mapsto e(-b\cdot t)F_b(t)=\sum_{k\in\Z^n}\one_W\Bigl(\frac{k-b}N\Bigr)e((k-b)\cdot t)
+\]
+is periodic with respect to $\Z^n$, and its integral over $[0,1)^n$ is $\int_{\R^n}\one_W(\frac yN)e(y\cdot t)\,dy=N^n\widehat{\one_W}(-Nt)$. Hence $N^n\abs{\widehat{\one_W}(-Nt)}\le\int_{[0,1)^n}\abs{F_b(t)}\,db$. Integrate over $t\in[-\frac12,\frac12]^n$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{t:cont}: the construction}
+For $f\in L^1(\R^n)$ let $\norm f_A=\int_{\R^n}\abs{\hat f(\xi)}\,d\xi\in[0,\infty]$. Let $r=\frac1{20}$, and let $\rho\in C^\infty(\T)$ be a probability density with $\rho>0$ on $(-r,r)$ and $\rho=0$ elsewhere. For $u\in\T$ and $\tau\in[0,1]$ let
+\[
+\Phi(u,\tau)=\int_0^\tau\rho(u-y)\,dy .
+\]
+This is the $\rho$-mass of the arc $u-[0,\tau]$. It has the following properties.
+\begin{itemize}
+\item[(a)] $\Phi$ is smooth, $0\le\Phi\le1$, $\Phi(u,0)=0$, $\Phi(u,1)=1$, and $\Phi(u,\tau)$ is nondecreasing in $\tau$.
+\item[(b)] For $0<\tau<1$ we have $\Phi(u,\tau)=1$ if and only if $u\in[r,\tau-r]$ modulo $1$, and $\Phi(u,\tau)=0$ if and only if $u\in[\tau+r,1-r]$ modulo $1$; these intervals may be empty. So $0<\Phi(u,\tau)<1$ implies $u\in(-r,r)$ or $u\in(\tau-r,\tau+r)$ modulo $1$.
+\item[(c)] $\Phi(u,\tau)=\tau+\sum_{m\ne0}c_m(\tau)e(mu)$ with $c_m(\tau)=\hat\rho(m)\frac{1-e(-m\tau)}{2\pi im}$, and $\hat\rho(m)$ decays faster than every power of $\abs m$.
+\end{itemize}
+
+Let $\chi\in C_c^\infty(\R)$ be even, $\chi=1$ on $[-1,1]$, strictly decreasing on $[1,2]$ and $0$ outside of $(-2,2)$, and let $\theta_0(x)=\prod_{j=1}^n\chi(x_j)$. For $i\ge0$ let
+\[
+\theta_{i+1}(x)=\Phi(M_{i+1}x_1,\theta_i(x))
+\]
+with integers $M_{i+1}\ge1$, which we choose one after the other. By (a) $\theta_{i+1}\in C_c^\infty(\R^n)$, $0\le\theta_{i+1}\le1$, and $\theta_{i+1}=\theta_i$ wherever $\theta_i\in\{0,1\}$. In particular all $\theta_i$ vanish outside of $[-2,2]^n$. Let
+\[
+E_i=\{\theta_i=1\},\qquad E_i'=\{\theta_i=0\},\qquad S_i=\{0<\theta_i<1\}.
+\]
+So $E_i\subset E_{i+1}$, $E'_i\subset E'_{i+1}$ and $S_{i+1}\subset S_i$. We describe how large $M_{i+1}$ has to be, if $\theta_i$ is given. Let $M_0=1$.
+
+\emph{Step 1: norm.} By (c) $\theta_{i+1}(x)=\theta_i(x)+\sum_{m\ne0}g_{i,m}(x)e(mM_{i+1}x_1)$ with $g_{i,m}=c_m\circ\theta_i\in C_c^\infty(\R^n)$. Let $l$ be an integer with $l>\frac n2$. For $f\in C_c^\infty(\R^n)$ with support in $[-2,2]^n$ we have $\norm f_A\le C_n\norm f_{C^l}$. By the chain rule the $C^l$ norm of $1-e(-m\theta_i)$ is at most $C(\theta_i)(1+\abs m)^l$. So $\sum_{m\ne0}\norm{g_{i,m}}_A<\infty$. The multiplication by $e(mM_{i+1}x_1)$ translates the Fourier transform and does not change $\norm\cdot_A$. Hence
+\begin{equation}\label{e:B}
+\norm{\theta_{i+1}}_A\le B_{i+1}:=\norm{\theta_i}_A+\sum_{m\ne0}\norm{g_{i,m}}_A<\infty,
+\end{equation}
+and \emph{the number $B_{i+1}$ does not depend on $M_{i+1}$.}
+
+\emph{Step 2: low frequencies.} If $\xi\in[-\frac12M_{i+1},\frac12M_{i+1}]^n$ and $m\ne0$, then the first coordinate of $\xi-mM_{i+1}e_1$ has at least the modulus $\frac12M_{i+1}$; here $e_1$ is the first unit vector. Therefore
+\[
+\int_{[-\frac12M_{i+1},\frac12M_{i+1}]^n}\abs{\hat\theta_{i+1}-\hat\theta_i}\le\sum_{m\ne0}\int_{\abs{\xi_1}\ge\frac12M_{i+1}}\abs{\hat g_{i,m}(\xi)}\,d\xi ,
+\]
+and by dominated convergence the right side tends to $0$ as $M_{i+1}\to\infty$. We take $M_{i+1}$ so large that it is at most $2^{-i-1}$.
+
+\emph{Step 3: the soft set.} By (b) every $x\in S_{i+1}$ satisfies $x\in S_i$, and $M_{i+1}x_1\in(-r,r)$ or $M_{i+1}x_1-\theta_i(x)\in(-r,r)$ modulo $1$. For every bounded measurable function $f$ on $S_i$
+\[
+\limsup_{M\to\infty}\abs{\{x\in S_i:Mx_1-f(x)\in(-r,r)\text{ modulo }1\}}\le2r\abs{S_i} .
+\]
+Indeed, for every $\eps>0$ there is a trigonometric polynomial $p$ on $\T$ that is nonnegative, at least $1$ on $(-r,r)$, and has mean at most $2r+\eps$. By the lemma of Riemann and Lebesgue $\int_{S_i}p(Mx_1-f(x))\,dx\to\hat p(0)\abs{S_i}$. We use this with $f=0$ and with $f=\theta_i$. Since $4r=\frac15$, we can take $M_{i+1}$ so large that $\abs{S_{i+1}}\le\frac12\abs{S_i}$. So $\abs{S_i}\le2^{-i}\abs{S_0}$.
+
+\emph{Step 4: null boundaries.} We take $M_{i+1}>\sup\abs{\partial_1\theta_i}$. Then $\abs{\partial E_i}=\abs{\partial E_i'}=0$ for all $i$. This is clear for $i=0$. Suppose it holds for $i$. By (b)
+\[
+E_{i+1}=E_i\cup\{x\in S_i:M_{i+1}x_1\in[r,\theta_i(x)-r]\text{ modulo }1\}.
+\]
+Let $x\in\partial E_{i+1}$. Then $x\in E_{i+1}$, since $E_{i+1}$ is closed. If $x\in E_i$, then $x\in\partial E_i$. If $x\in S_i$, then $M_{i+1}x_1\in r+\Z$ or $M_{i+1}x_1-\theta_i(x)\in-r+\Z$, because otherwise $x$ is an interior point of $E_{i+1}$ by the continuity of $\theta_i$. The first set is a countable union of hyperplanes. On every line parallel to the $x_1$-axis the function $M_{i+1}x_1-\theta_i(x)$ is strictly increasing, so the second set meets the line in a countable set and has measure zero by Fubini's theorem. For $E'_{i+1}$ the argument is the same.
+
+\emph{Step 5: growth.} We take $M_{i+1}\ge2M_i$ and $\psi(\frac12M_{i+1})\ge B_{i+1}+1$. This is possible because of the last statement in Step~1.
+
+All these conditions hold for all sufficiently large integers $M_{i+1}$.
+
+\subsection{Proof of Theorem~\ref{t:cont}: the set}
+Let $W=\bigcup_i\interior E_i$ and $W'=\bigcup_i\interior E'_i$. These are disjoint open sets, $W\subset[-2,2]^n$ and $W\supset\interior E_0=(-1,1)^n$. A point outside of $W\cup W'$ belongs to $\partial E_i\cup\partial E'_i$ for some $i$ or to $\bigcap_iS_i$. By Steps 3 and 4 the complement of $W\cup W'$ has measure zero. It contains $\partial W$, because $\overline W\cap W'=\emptyset$. So $\abs{\partial W}=0$. Moreover $\theta_i=\one_W$ almost everywhere outside of $S_i$. Hence $\norm{\theta_i-\one_W}_{L^1}\le\abs{S_i}\to0$, and $\hat\theta_i\to\widehat{\one_W}$ uniformly.
+
+Let $N\ge\frac12M_1$, and let $i\ge1$ with $\frac12M_i\le N<\frac12M_{i+1}$. Since $\widehat{\one_W}=\hat\theta_i+\sum_{l\ge i}(\hat\theta_{l+1}-\hat\theta_l)$ and $N\le\frac12M_{l+1}$ for $l\ge i$, Steps 1, 2 and 5 give
+\[
+\int_{[-N,N]^n}\abs{\widehat{\one_W}}\le\norm{\theta_i}_A+\sum_{l\ge i}2^{-l-1}\le B_i+1\le\psi(\tfrac12M_i)\le\psi(N).
+\]
+
+Now let $n=2$. We consider the sections of $W$. Let $H_0(u,\tau)=\tau$ and $H_{i+1}(u,\tau)=\Phi(M_{i+1}u,H_i(u,\tau))$. Then $\theta_i(x)=H_i(x_1,\theta_0(x))$, and $H_i(u,\cdot)$ is continuous and nondecreasing on $[0,1]$ with $H_i(u,1)=1$. Let $\tau_i(u)$ be the smallest $\tau\in[0,1]$ with $H_i(u,\tau)=1$. The section of $E_i$ over $u$ is $\{y:\chi(u)\chi(y)\ge\tau_i(u)\}$. Since $\chi$ is even, nonincreasing on $[0,\infty)$ and equal to $1$ on $[-1,1]$, this section is empty, or it is a closed interval that is symmetric with respect to $0$ and contains $[-1,1]$; it is not $\R$, because $E_i\subset[-2,2]^2$. Let $(u,y)\in\interior E_i$. For all $u'$ near $u$ the section of $E_i$ over $u'$ contains $y$, and hence $[-a,a]$ with $a=\max(\abs y,1)$. So $\{u\}\times(-a,a)\subset\interior E_i$. It follows that every nonempty section of $\interior E_i$ is an open interval that is symmetric with respect to $0$ and contains $(-1,1)$. The same holds for $W$.
+
+Finally let $N\ge1$ and $b\in\R^2$. By what we have just shown every nonempty column of $\Z^2\cap(NW+b)$ consists of at least $2N-1$ consecutive integers, and there are at least $2N-1$ nonempty columns. By Lemma~\ref{l:fibres}(1) and \eqref{e:MPS} the norm is at least $C_0\ln(2N)\cdot C_0\ln(2N)\ge C_0^2\ln^2N$. \qed
+
+\subsection{Connected sets}
+The set $W$ that we have constructed is not connected if there are nonempty sections $W_u$ with $\abs u>1$, because then $W$ has separate vertical teeth outside of the square $(-1,1)^2$. For $n=2$ we can connect them.
+
+\begin{proposition}\label{p:domain}
+Let $\psi$ be as in Theorem~{\rm\ref{t:cont}}. There is a bounded connected open set $W\subset\R^2$ with $W\supset(-1,1)^2$, $\abs{\partial W}=0$ and $\int_{[-N,N]^2}\abs{\widehat{\one_W}}\le\psi(N)$ for all sufficiently large $N$.
+\end{proposition}
+
+\begin{proof}
+We keep the notation of the construction for $n=2$. For functions $f$ and sets on $\R^2$ let a star denote the reflection $(x_1,x_2)\mapsto(x_2,x_1)$, so $f^*(x_1,x_2)=f(x_2,x_1)$. Let
+\[
+\Theta_i=1-(1-\theta_i)(1-\theta_i^*)=\theta_i+\theta_i^*-\theta_i\theta_i^* .
+\]
+Since $\norm\cdot_A$ is submultiplicative, $\norm{\Theta_i}_A\le B_i^2+2B_i$ for $i\ge1$. If we insert the series of Step~1 for $\theta_{i+1}$ and for $\theta_{i+1}^*$, we see that $\Theta_{i+1}-\Theta_i$ is a sum over all $(m,m')\in\Z^2\setminus\{0\}$ of functions $G_{m,m'}(x)\,e(M_{i+1}(mx_1+m'x_2))$, where the functions $G_{m,m'}$ do not depend on $M_{i+1}$ and $\sum\norm{G_{m,m'}}_A<\infty$. As in Step~2 the integral of $\abs{\hat\Theta_{i+1}-\hat\Theta_i}$ over $[-\frac12M_{i+1},\frac12M_{i+1}]^2$ tends to $0$ as $M_{i+1}\to\infty$. So we can choose the numbers $M_{i+1}$ in such a way that in addition this integral is at most $2^{-i-1}$ and $\psi(\frac12M_{i+1})\ge(B_{i+1}+1)^2$. Let $W_1$ be the set that was called $W$ in the last subsection, and let now $W=W_1\cup W_1^*$. Then $\partial W\subset\partial W_1\cup\partial W_1^*$ is a null set, $\norm{\Theta_i-\one_W}_{L^1}\le2\abs{S_i}\to0$, and as before
+\[
+\int_{[-N,N]^2}\abs{\widehat{\one_W}}\le B_i^2+2B_i+1\le\psi(N)\qquad\text{for }\tfrac12M_i\le N<\tfrac12M_{i+1} .
+\]
+
+It remains to show that $W$ is connected. Let $W_1$ have a nonempty section over $u_0$. This section is $\{u_0\}\times(-a,a)$ with $a\ge1$. If $\abs{u_0}<1$, it meets the square $(-1,1)^2$. Let $\abs{u_0}\ge1$, and let $\sigma\in\{1,-1\}$ be the sign of $u_0$. For some $i$ the point $(u_0,0)$ belongs to $\interior E_i$, and so $\chi(u)\ge\tau_i(u)$ for all $u$ near $u_0$. We choose a point $u_1$ in this neighbourhood with $\abs{u_1}>\abs{u_0}$ and the same sign, and put $y=u_1-\sigma$. As $\chi(u_1)>0$, we have $1<\abs{u_1}<2$ and $0<\abs y<1$. The numbers $M_1,\dots,M_i$ are integers, so the function $\tau_i$ has the period $1$. For all $y'$ near $y$ and all $x$ with $\abs x\le\abs{y'+\sigma}$ we have
+\[
+\chi(x)\chi(y')=\chi(x)\ge\chi(y'+\sigma)\ge\tau_i(y'+\sigma)=\tau_i(y') .
+\]
+This means that $(x,y')\in E_i^*$. Since $\abs{y+\sigma}=\abs{u_1}>\abs{u_0}$, the segment $[-\abs{u_0},\abs{u_0}]\times\{y\}$ lies in $\interior E_i^*\subset W_1^*$. It meets the square $(-1,1)^2$, and at $(u_0,y)$ it meets the section $\{u_0\}\times(-a,a)$. So every point of $W_1$ can be joined with the square inside of $W$. By symmetry the same is true for $W_1^*$.
+\end{proof}
+
+\section{Counterexamples and the limits of the method}\label{s:limits}
+
+\begin{proof}[Proof of Proposition~{\rm\ref{p:lines}}]
+Let $B(p,r)\subset W$. Write $N=N_j$, $b=b_j$ and $R=R_j$, and let $e\in\Z^2$ be primitive with $\abs e\le N^{1-c}$. In this proof ``large'' means that $N$ is larger than a number that depends on $c$, $\gamma$ and $r$, but not on $e$. Choose $U\in\GL_2(\Z)$ with $Ue=(0,1)$. The columns of $UR$ correspond to the intersections of $R$ with the lattice lines parallel to $e$. Neighbouring lines have the distance $\frac1{\abs e}$. So at least $\frac12rN\abs e$ of them meet $B(b+Np,\frac12rN)$. Each of these lines has a segment of length at least $\sqrt3\,rN$ in common with $B(b+Np,rN)$. The lattice points on such a line have the distance $\abs e$ from each other, and so the segment contains at least $\sqrt3\,rN^c-1\ge N^{c/2}$ points of $R$ if $N$ is large. Suppose that at most $\abs eN^{1-\gamma}$ lattice lines parallel to $e$ meet $R$ in at least one and in fewer than $N^{c/2}$ points. Then Lemma~\ref{l:fibres}(2), applied to $UR$ with $J\ge\frac12rN\abs e$, $m=N^{c/2}$ and $m'\le\abs eN^{1-\gamma}$, gives
+\[
+\norm R\ge C_0^2\,\frac c2\,\ln N\,\ln\frac{\frac12rN\abs e}{4\abs eN^{1-\gamma}}\ge\frac{C_0^2c\gamma}4\ln^2N
+\]
+for large $N$. For large $j$ this contradicts \eqref{e:counter}.
+\end{proof}
+
+Proposition~\ref{p:local} gives a second necessary condition. Let $R_j$ be as in \eqref{e:counter} and let $U\in\GL_2(\Z)$. Then for all but $O(\eps_j\ln^2N_j)$ pairs $(a,d)$ with $14\le a,d\le\log_2N_j$ we have $\delta_{a,d}(UR_j\triangle S,v)\ge10^{-4}$ for all $v\in\Z^2$ and all models $S$ at $v$ for $(a,d)$.
+
+The following statement shows that Proposition~\ref{p:local} gives nothing for sets that have an almost constant density in small boxes. For $v\in\Z^2$, $K_0\ge1$ and $m\in\Z^2$ let
+\[
+Q_m=v+\Bigl[\frac{m_1L_1}{K_0},\frac{(m_1+1)L_1}{K_0}\Bigr)\times\Bigl[\frac{m_2L_2}{K_0},\frac{(m_2+1)L_2}{K_0}\Bigr),\qquad L_1=2^a,\ L_2=2^d .
+\]
+
+\begin{proposition}[soft sets]\label{p:soft}
+There are absolute constants $K_0\ge1$ and $\eps_0>0$ with the following property. Let $2^a,2^d\ge K_0^2$, $v\in\Z^2$, $R\subset\Z^2$ and $\tau\in[0,1]$, and suppose that $\abs{\#(R\cap Q_m)-\tau\,\#(\Z^2\cap Q_m)}\le\eps_0\,\#(\Z^2\cap Q_m)$ for all $m\in[-K_0^2,K_0^2)^2\cap\Z^2$. Then $\delta_{a,d}(R\triangle S,v)\ge1$ for all models $S$ at $v$ for $(a,d)$.
+\end{proposition}
+
+\begin{proof}
+For $E\subset\Z^2$ write $\delta(E)=\delta_{a,d}(E,v)$. As in \eqref{e:poisson} we have $\sum_n\hb(\frac nL)^2=L\int\beta^2=\frac{16}3L$ for $L\ge1$. So $\delta(\Z^2)=(\frac{16}3)^2>28$. For a quadrant $S$ we have $\delta(S)\ge\frac14\delta(\Z^2)\ge7$, and $\delta(\Z^2\setminus S)\ge7$ if $K_0$ is large. If $S$ is a matched edge, then the reflection $k\mapsto2v-k$ maps $S$ onto $\Z^2\setminus S$, up to at most $4$ points in every column. So $\delta(S)$ and $\delta(\Z^2\setminus S)$ differ from $\frac12\delta(\Z^2)$ by at most $\frac C{L_2}$, and both are at least $7$ if $K_0$ is large.
+
+Let $\varrho=K_0^{1/4}$, and let $o(1)$ denote quantities that tend to $0$ as $K_0\to\infty$, uniformly in all other data. By \eqref{e:sums} the points $k$ with $\abs{k_i-v_i}\ge\varrho L_i$ for some $i$ have together a weighted density of at most $C\varrho^{-3}=o(1)$. The other points of $\Z^2$ lie in at most $CK_0^2\varrho^2$ of the boxes $Q_m$, and each of these contains at most $CK_0^{-2}L_1L_2$ points. At most $CK_0\varrho$ of these boxes meet both $S$ and its complement in $\Z^2$, and the weighted density of their points is at most $\frac{C\varrho}{K_0}=o(1)$. On every box the weight $w_{a,d}(k-v)^2$ varies by at most $\frac C{K_0}$. So if we replace the weight on every box by its maximum, then we change the weighted densities by at most $\frac{C\varrho^2}{K_0}=o(1)$. If $Q_m\cap\Z^2\subset S$, then $R\triangle S$ has at least $(1-\tau-\eps_0)\#(\Z^2\cap Q_m)$ points in $Q_m$, and if $Q_m\cap S=\emptyset$, then it has at least $(\tau-\eps_0)\#(\Z^2\cap Q_m)$ points in $Q_m$. Hence
+\[
+\delta(R\triangle S)\ge(1-\tau)\,\delta(S)+\tau\,\delta(\Z^2\setminus S)-C\eps_0-o(1)\ge7-C\eps_0-o(1).
+\]
+So we can choose first $K_0$ and then $\eps_0$.
+\end{proof}
+
+\emph{Example.} Let $F\in C^1(\R^2)$, $F\not\equiv0$, have compact support and values in $[0,1]$, and let $\vartheta\in\R^2$ satisfy $\dist(h\vartheta,\Z^2)\ge c_0h^{-s}$ for all integers $h\ge1$, with some $c_0>0$ and $s\ge1$. Let
+\[
+R=\bigl\{k\in\Z^2:\ k\cdot\vartheta-\lfloor k\cdot\vartheta\rfloor<F(k/N)\bigr\}.
+\]
+By \cite[Theorem~1.10]{I} $\norm R\ge c\ln^2N$ for large $N$, with $c>0$. But for every $\eps\in(0,\frac12)$ and large $N$ the lower bound in Proposition~\ref{p:local} for $R$ is at most $C\eps\ln^2N$, for every choice of the pairs, the points and the models. To see this, let $N^\eps\le2^a,2^d\le N^{1-\eps}$. In the window at $v$ we have $F(\frac kN)=F(\frac vN)+O(N^{-\eps/2})$ for all $k$ in the boxes $Q_m$. These boxes have sides $\ell_1,\ell_2\ge N^{\eps/2}$. By the inequality of Erd\H os and Tur\'an \cite[Chapter~2, Theorem~2.5]{KN} the points $k\cdot\vartheta$ with $k\in Q_m\cap\Z^2$ have modulo $1$ at most the discrepancy
+\[
+C\Bigl(\frac1H+\sum_{h=1}^H\frac1h\min_{i=1,2}\frac1{\ell_i\norm{h\vartheta_i}_\Z}\Bigr)\le C'\Bigl(\frac1H+\frac{H^s}{N^{\eps/2}}\Bigr)\qquad(H\ge1).
+\]
+With $H=N^{\eps/(4s)}$ we see that the hypothesis of Proposition~\ref{p:soft} holds with $\tau=F(\frac vN)$, and the pair $(a,d)$ contributes nothing. A pair with $2^a\ge N^{1+\eps}$ or $2^d\ge N^{1+\eps}$ contributes nothing either, because then $R$ meets only a small part of the lines $k_1=\mathrm{const}$ or $k_2=\mathrm{const}$ in the window, and $\delta_{a,d}(R\triangle S,v)\ge\delta_{a,d}(S,v)-\delta_{a,d}(R,v)\ge1$. The number of the remaining pairs is at most $C\eps\ln^2N$.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem{Br}
+L.~Brandolini, \emph{Fourier transform of characteristic functions and Lebesgue constants for multiple Fourier series}, Colloq. Math. \textbf{65} (1993), no.~1, 51--59.
+
+\bibitem{BM}
+A.~Burgin and J.~Mao, \emph{Remarks on the geometry of sets in $\mathbb Z^d$ with small Fourier $L^1$ norm}, arXiv:2609.26619 (2026), unrefereed preprint.
+
+\bibitem{Ha}
+B.~Hanson, \emph{Littlewood's problem for sets with multidimensional structure}, Int. Math. Res. Not. IMRN \textbf{2021}, no.~21, 16736--16750; arXiv:2003.01561.
+
+\bibitem{I}
+Curated by Paata Ivanisvili, \emph{Lebesgue constants of dilates of non-convex sets and a conjecture of Nazarov}, version~4, companion paper, December 2026.
+
+\bibitem{Ki}
+S.~V.~Kislyakov, \emph{A remark on indicator functions with gaps in the spectrum}, Zap. Nauchn. Sem. POMI \textbf{467} (2018), 108--115 (Russian); English transl. in J. Math. Sci. (N.Y.) \textbf{243} (2019), no.~6, 895--899.
+
+\bibitem{KP}
+S.~V.~Kislyakov and P.~S.~Perstneva, \emph{Indicator functions with uniformly bounded Fourier sums and large gaps in the spectrum}, J. Fourier Anal. Appl. \textbf{27} (2021), no.~2, Paper No.~33; arXiv:2006.02561.
+
+\bibitem{Ko}
+S.~V.~Konyagin, \emph{On a problem of Littlewood}, Izv. Akad. Nauk SSSR Ser. Mat. \textbf{45} (1981), no.~2, 243--265 (Russian); English transl. in Math. USSR-Izv. \textbf{18} (1982), no.~2, 205--225.
+
+\bibitem{KN}
+L.~Kuipers and H.~Niederreiter, \emph{Uniform Distribution of Sequences}, Wiley-Interscience, New York, 1974.
+
+\bibitem{Leb}
+V.~V.~Lebedev, \emph{On the Fourier transform of the characteristic functions of domains with $C^1$ boundary}, Funct. Anal. Appl. \textbf{47} (2013), no.~1, 27--37; arXiv:1201.0408.
+
+\bibitem{Li}
+E.~Liflyand, \emph{Lebesgue constants of multiple Fourier series}, Online J. Anal. Comb. \textbf{1} (2006), Art.~5, 112~pp.
+
+\bibitem{LRZ}
+E.~R.~Liflyand, A.~G.~Ramm and A.~I.~Zaslavsky, \emph{Estimates from below for Lebesgue constants}, J. Fourier Anal. Appl. \textbf{2} (1995), no.~3, 287--301.
+
+\bibitem{MPS}
+O.~C.~McGehee, L.~Pigno and B.~Smith, \emph{Hardy's inequality and the $L^1$ norm of exponential sums}, Ann. of Math. (2) \textbf{113} (1981), no.~3, 613--618.
+
+\bibitem{NO}
+F.~Nazarov and A.~Olevskii, \emph{A function with support of finite measure and ``small'' spectrum}, in: 50 Years with Hardy Spaces, Oper. Theory Adv. Appl. \textbf{261}, Birkh\"auser/Springer, Cham, 2018, 389--393; arXiv:1701.09114.
+
+\bibitem{NP}
+F.~L.~Nazarov and A.~N.~Podkorytov, \emph{On the behavior of Lebesgue constants for two-dimensional Fourier sums over polygons}, Algebra i Analiz \textbf{7} (1995), no.~4, 214--238 (Russian); English transl. in St. Petersburg Math. J. \textbf{7} (1996), no.~4, 663--680.
+
+\bibitem{Tr}
+G.~Travaglini, \emph{Polyhedral summability of multiple Fourier series (and explicit formulas for Dirichlet kernels on $\mathbb T^n$ and on compact Lie groups)}, Colloq. Math. \textbf{65} (1993), no.~1, 103--116.
+
+\bibitem{Yu}
+V.~A.~Yudin, \emph{A lower bound for Lebesgue constants}, Mat. Zametki \textbf{25} (1979), no.~1, 119--122 (Russian); English transl. in Math. Notes \textbf{25} (1979), no.~1, 63--65.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+l=0 tau=1: closed form 0.000715318496024 ; partial sums of the series relative to it (k <= 32, 64, 128, 256): ['0.999999869', '0.999999999', '1.0', '1.0']
+l=1 tau=1: closed form 0.000630557833151 ; partial sums of the series relative to it (k <= 32, 64, 128, 256): ['0.999999886', '0.999999999', '1.0', '1.0']
+l=2 tau=3: closed form 1.55715692378e-6 ; partial sums of the series relative to it (k <= 32, 64, 128, 256): ['0.999699301', '0.999997466', '0.999999989', '1.0']
+l=5 tau=3: closed form 1.1768922216e-7 ; partial sums of the series relative to it (k <= 32, 64, 128, 256): ['0.998262332', '0.999979284', '0.999999889', '1.0']
+l=3 tau=8: closed form 6.61931149061e-7 ; partial sums of the series relative to it (k <= 32, 64, 128, 256): ['0.997451685', '0.9999703', '0.999999848', '1.0']

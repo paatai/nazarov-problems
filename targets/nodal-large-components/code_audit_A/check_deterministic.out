@@ -1,0 +1,7 @@
+(1) violations of (5.3), (5.4), (5.1): [0, 0, 0] in [1459, 1459, 1459] tests
+(2) families tested: 4000; families with a member not pierced by P: 0; other violations: 0; largest |P|/nu: 2.50
+(3) kappa=0.100: angle/kappa reachable when only one arc bends around an end of the other: 2.00
+(3) kappa=0.050: angle/kappa reachable when only one arc bends around an end of the other: 2.00
+(3) kappa=0.020: angle/kappa reachable when only one arc bends around an end of the other: 1.97
+(3) kappa=0.010: angle/kappa reachable when only one arc bends around an end of the other: 1.97
+(4) max |P_n(cos t)-J_0(nt)|/(n t^2) over n<=10^4, n t^2<=1: 0.250

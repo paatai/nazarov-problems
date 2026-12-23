@@ -1,0 +1,11 @@
+(3.6): Psi from the layer cake formula True
+(3.10): alpha^3-beta^3 True  (3.14) True
+Lemma 3.2: W'(s0)=0 True  min W - pi^2/192 = 0.0017721222831701407696
+(3.17), (3.22): True True
+(3.18): polynomial [19712, 48704, 44256, 15808, -35, -1072, 36, 84, 7]  zeros in [0,1]: 0
+(3.19): zeros of phi(x^2)^3-3x on [0,oo): 0  value at 1/2: 30795/2097152
+(3.26): derivatives in c True True  (3.27): 2c(c+2z)-(c+z)^2, which is >= 0 for z <= c: c**2 + 2*c*z - z**2
+(3.32): True
+(3.34): Theta_0(y0)-pi/128 = 0.000038293489154606416560  (3.35): E(c*)+1/45 = 0.00013044410555036507839  E'(c*) = 0.e-126  (3.29): pi/128-1/45 = 0.00232147038395
+grid control: min W-pi^2/192 on [0,1]: 0.001772; min Theta_0-pi/128 on [1,4]: 3.83e-05; min E+1/45 on [0,1]: 1.30e-04
+smallest value of the left side of (3.2) divided by the excess mass, 20000 random step functions: 0.11364

@@ -1,0 +1,3 @@
+(1) Lemma 1, zonotopes near the cube: |8|K|^2-|Pi K|-(64/9)W| / 8|K|^2 <= 6.8e-16; last case: W=1.032e-02
+(2) formula (1.4) against the difference quotient (h=1e-7), 12 zonotopes: relative error <= 1.7e-06
+(3a) table of Section 7, 9 types, 4*10^5 triples each: max of |D'-dD|-e(D) = 2.1e-19 (rounding level 1e-16)

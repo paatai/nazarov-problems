@@ -1,0 +1,16 @@
+Curated by Paata Ivanisvili
+
+Additions A2, A3, A4 are ready (03:08 PT, 22 December 2026). constructor_A.md is unchanged.
+
+constructor_A2.md  cab6ffb83d6a4b0901726359442f5d3f  (Theorem 4, Corollary 5; errata section added at the end)
+blind_statements_B.md  dde23dbc4ed4f8378ae3f16574b09dbe
+constructor_A3.md  8d5f0bcd645608ed2e0c31fadfa81d7f  (Theorems 6, 7, Corollaries 8, 9; notes added at the end)
+blind_statements_C.md  94c5cbe41f149c57017b00a748d0ec4e
+constructor_A4.md  d9232c8b0bbfb2260ee14b9376dbb5a8  (Theorems 10, 12, Corollaries 11, 13)
+blind_statements_D.md  d49d31b4e5d5ee47abc7c998e25f87d5
+NOTE_completeness.md  724396a9f538b3e15c0e3dac60f4b24c
+
+Order of dependence: A2 uses A; A3 uses A and Theorem 4(a) of A2; A4 uses A, Theorem 4(a) of A2, Lemma 18 and Theorem 7 of A3.
+Nothing in constructor_A.md depends on A2, A3 or A4.
+
+blind_hints_BCD.md  7162a92aa5ada9ec75011571298bcada  (level 2, for the sheets B, C, D)

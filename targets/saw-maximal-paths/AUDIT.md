@@ -1,5 +1,7 @@
 # AUDIT — saw-maximal-paths (P121-Q1 / N210)
 
+(Added on 22 December 2026, 16:18 PT.) Since 16:10 PT the conjecture N210 is proved for every d >= 2 and every law with finite support, and so is (ML-Sat): sheet N210, Theorem 1 and Corollary 2; AUDIT.md of `targets/saw-maximal-paths-2` to `-5`. The entries below describe the state of 6-8 December 2026 ("Q1 open", "(ML-Sat) open", "N210 stays PARTIAL").
+
 ## Claims under audit (constructor A, written 2026-12-06 18:52 PT; `constructor_A.md`; never audited before 2026-12-08)
 S1–S3 (M_n ≥ μn; every maximal SAW has ≥ κ_0 n turns, failure ≤ e^{−κ_0 n}); S4 (k bifurcations ⇒ |Π_max| ≥ 2^{⌈k/(2d+1)⌉}); S5–S7 (multi-valued map
 principle; SAW-local maps with K options; counting bound); S8 ((Sat) ⇒ near-saturated case); S9–S11 (comparison identity, neutralising surgery, end

@@ -1,0 +1,76 @@
+# critical parameter
+L=6 e=0.08 lmax=40: critical a = 0.103655494191
+L=6 e=0.08 lmax=60: critical a = 0.103605622246
+L=6 e=0.08 lmax=80: critical a = 0.103605549523
+L=6 e=0.08 lmax=100: critical a = 0.103605549428
+L=6 e=0.08 lmax=120: critical a = 0.103605549428
+# two smallest eigenvalues of the blocks 4, 8, 12
+L=3 e=0.05 a=0.40 {4: ['0.1470', '0.4889'], 8: ['0.2284', '0.4147'], 12: ['0.2136', '0.2987']}
+L=3 e=0.05 a=0.25 {4: ['0.0843', '0.6047'], 8: ['0.1746', '0.4052'], 12: ['0.1579', '0.2555']}
+L=3 e=0.05 a=0.15 {4: ['0.0286', '0.5695'], 8: ['0.1236', '0.3444'], 12: ['0.1107', '0.2068']}
+L=3 e=0.05 a=0.10 {4: ['0.0017', '0.5231'], 8: ['0.0967', '0.3022'], 12: ['0.0865', '0.1785']}
+L=3 e=0.05 a=0.07 {4: ['-0.0122', '0.4868'], 8: ['0.0811', '0.2734'], 12: ['0.0723', '0.1604']}
+L=4 e=0.05 a=0.40 {4: ['0.1121', '0.3266'], 8: ['0.2200', '0.3186'], 12: ['0.2228', '0.3018']}
+L=4 e=0.05 a=0.25 {4: ['0.0442', '0.5515'], 8: ['0.1868', '0.4462'], 12: ['0.1829', '0.2918']}
+L=4 e=0.05 a=0.15 {4: ['-0.0290', '0.6276'], 8: ['0.1309', '0.4204'], 12: ['0.1298', '0.2469']}
+L=4 e=0.05 a=0.10 {4: ['-0.0676', '0.5982'], 8: ['0.0977', '0.3729'], 12: ['0.0998', '0.2190']}
+L=4 e=0.05 a=0.07 {4: ['-0.0883', '0.5604'], 8: ['0.0777', '0.3347'], 12: ['0.0816', '0.1993']}
+L=5 e=0.06 a=0.40 {4: ['0.1225', '0.2204'], 8: ['0.2013', '0.2371'], 12: ['0.2044', '0.2327']}
+L=5 e=0.06 a=0.25 {4: ['0.0634', '0.4388'], 8: ['0.2091', '0.4078'], 12: ['0.2132', '0.3371+0.0267i']}
+L=5 e=0.06 a=0.15 {4: ['-0.0172', '0.6316'], 8: ['0.1592', '0.4717'], 12: ['0.1629', '0.3126+0.0182i']}
+L=5 e=0.06 a=0.10 {4: ['-0.0670', '0.6651'], 8: ['0.1211', '0.4403'], 12: ['0.1278', '0.2827+0.0229i']}
+L=5 e=0.06 a=0.07 {4: ['-0.0959', '0.6444'], 8: ['0.0963', '0.4020'], 12: ['0.1050', '0.2604+0.0254i']}
+L=6 e=0.08 a=0.40 {4: ['0.1545+0.0447i', '0.1545-0.0447i'], 8: ['0.1705', '0.2141'], 12: ['0.1652', '0.2103']}
+L=6 e=0.08 a=0.25 {4: ['0.1226', '0.3532'], 8: ['0.2384', '0.3452'], 12: ['0.2427', '0.3256']}
+L=6 e=0.08 a=0.15 {4: ['0.0508', '0.5772'], 8: ['0.2123', '0.5019'], 12: ['0.2123', '0.3564']}
+L=6 e=0.08 a=0.10 {4: ['-0.0043', '0.6899'], 8: ['0.1739', '0.5155'], 12: ['0.1755', '0.3281']}
+L=6 e=0.08 a=0.07 {4: ['-0.0402', '0.7125'], 8: ['0.1449', '0.4863'], 12: ['0.1486', '0.3073']}
+L=8 e=0.10 a=0.40 {4: ['0.1202+0.0644i', '0.1202-0.0644i'], 8: ['0.1231', '0.1813'], 12: ['0.1150', '0.1756']}
+L=8 e=0.10 a=0.25 {4: ['0.1996+0.0312i', '0.1996-0.0312i'], 8: ['0.2142', '0.2722'], 12: ['0.2118', '0.2612']}
+L=8 e=0.10 a=0.15 {4: ['0.1176', '0.4319'], 8: ['0.2512', '0.4126'], 12: ['0.2544', '0.3750']}
+L=8 e=0.10 a=0.10 {4: ['0.0610', '0.5838'], 8: ['0.2270', '0.5190'], 12: ['0.2286', '0.3918']}
+L=8 e=0.10 a=0.07 {4: ['0.0172', '0.6792'], 8: ['0.1978', '0.5449'], 12: ['0.2005', '0.3728']}
+# pairs, eps = 0.003 (convex)
+type a, L=6 e=0.08 eps=0.003 lmax=90 modes [4, 12, 20, 28]
+    unknowns 152, normals 610, points per half circle 350; two smallest singular values at a0: 1.68e-13 7.20e-02
+    it 0  a = 0.103605549428  max over the grid |difference of perimeters| = 3.531e-06, projected residual 8.28e-07
+    it 1  a = 0.103593776139  max over the grid |difference of perimeters| = 2.613e-11, projected residual 5.59e-12
+    it 2  a = 0.103593776889  max over the grid |difference of perimeters| = 4.290e-13, projected residual 8.48e-16
+    mode  4: norm of the coefficients 3.00e-03, last coefficient -3.9e-14
+    mode 12: norm of the coefficients 1.56e-07, last coefficient 2.5e-17
+    mode 20: norm of the coefficients 3.59e-11, last coefficient -1.7e-17
+    mode 28: norm of the coefficients 1.46e-14, last coefficient 4.9e-17
+    test with 40 random planes: perimeters from 5.852 to 16.857; max |difference| 2.90e-13 (spectral), 2.92e-13 (chords); min curvature of the sections 0.026; max |g|/Gamma 3.14e-03
+  for comparison the first-order perturbation at a0:
+    test with 40 random planes: perimeters from 5.852 to 16.857; max |difference| 2.68e-06 (spectral), 2.68e-06 (chords); min curvature of the sections 0.026; max |g|/Gamma 3.14e-03
+type b, L=6 e=0.08 eps=0.003 lmax=90 modes [0, 4, 8, 12, 16, 20, 24, 28, 32]
+    unknowns 342, normals 671, points per half circle 350; two smallest singular values at a0: 1.67e-13 4.39e-02
+    it 0  a = 0.103605549428  max over the grid |difference of perimeters| = 3.467e-04, projected residual 3.86e-05
+    it 1  a = 0.103955818942  max over the grid |difference of perimeters| = 1.141e-06, projected residual 1.29e-07
+    it 2  a = 0.103956087706  max over the grid |difference of perimeters| = 4.068e-12, projected residual 3.30e-13
+    it 3  a = 0.103956087717  max over the grid |difference of perimeters| = 1.563e-12, projected residual 7.65e-16
+    mode  0: norm of the coefficients 4.54e-05, last coefficient 4.7e-16
+    mode  4: norm of the coefficients 3.00e-03, last coefficient -3.6e-14
+    mode  8: norm of the coefficients 9.23e-05, last coefficient -1.6e-15
+    mode 12: norm of the coefficients 4.30e-06, last coefficient 1.3e-17
+    mode 16: norm of the coefficients 3.34e-07, last coefficient 4.8e-17
+    mode 20: norm of the coefficients 3.25e-08, last coefficient -3.6e-17
+    mode 24: norm of the coefficients 3.66e-09, last coefficient 9.8e-17
+    mode 28: norm of the coefficients 4.54e-10, last coefficient 1.3e-16
+    mode 32: norm of the coefficients 5.94e-11, last coefficient -8.9e-17
+    test with 40 random planes: perimeters from 5.850 to 16.857; max |difference| 1.43e-12 (spectral), 1.39e-12 (chords); min curvature of the sections 0.027; max |g|/Gamma 3.26e-03
+  for comparison the first-order perturbation at a0:
+    test with 40 random planes: perimeters from 5.852 to 16.857; max |difference| 3.46e-04 (spectral), 3.46e-04 (chords); min curvature of the sections 0.026; max |g|/Gamma 3.14e-03
+# eps = 0.01 (slightly too large for convexity)
+type a, L=6 e=0.08 eps=0.01 lmax=80 modes [4, 12, 20, 28]
+    unknowns 132, normals 560, points per half circle 320; two smallest singular values at a0: 4.56e-12 7.20e-02
+    it 0  a = 0.103605549428  max over the grid |difference of perimeters| = 1.304e-04, projected residual 3.06e-05
+    it 1  a = 0.103473181155  max over the grid |difference of perimeters| = 9.662e-09, projected residual 2.30e-09
+    it 2  a = 0.103473263608  max over the grid |difference of perimeters| = 1.583e-11, projected residual 1.47e-15
+    mode  4: norm of the coefficients 1.00e-02, last coefficient 1.6e-12
+    mode 12: norm of the coefficients 5.75e-06, last coefficient 5.2e-15
+    mode 20: norm of the coefficients 1.46e-08, last coefficient 8.4e-17
+    mode 28: norm of the coefficients 6.25e-11, last coefficient -1.3e-16
+    test with 40 random planes: perimeters from 5.853 to 16.858; max |difference| 5.74e-12 (spectral), 5.53e-12 (chords); min curvature of the sections -0.001; max |g|/Gamma 1.05e-02
+  for comparison the first-order perturbation at a0:
+    test with 40 random planes: perimeters from 5.852 to 16.858; max |difference| 9.91e-05 (spectral), 9.91e-05 (chords); min curvature of the sections -0.001; max |g|/Gamma 1.05e-02

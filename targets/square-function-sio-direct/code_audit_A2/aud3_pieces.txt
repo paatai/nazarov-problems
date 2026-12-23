@@ -1,0 +1,26 @@
+(i)  div D = 0   D(16 Area^2) = 0
+(ii) formula (7.1), 3 fields x 54 functions, failures: 0
+(iii) min over l <= 60 and tau of |b_l| (1+l+tau)^(d+3-s)/tau^2 (constant c(s,d) omitted; sign normalised by b_1):
+   s=1.2   d=2   good: True   min = 5.627 at l=0, tau=0.001
+   s=1.5   d=2   good: True   min = 3.654 at l=0, tau=0.001
+   s=2     d=3   good: True   min = 3.012 at l=0, tau=0.001
+   s=1.5   d=4   good: True   min = 3.721 at l=0, tau=0.001
+   s=2.5   d=5   good: True   min = 1.26 at l=0, tau=0.001
+   s=5.5   d=11  good: True   min = 0.001561 at l=0, tau=0.001
+   s=3     d=40  good: True   min = 2.126e-34 at l=0, tau=0.001
+   s=37    d=40  good: True   min = 0.0005875 at l=0, tau=0.001
+   s=3.05  d=12  good: True   min = 0.0001905 at l=0, tau=0.001
+   s=6     d=12  good: False  min = -0.002555 at l=0, tau=0.681
+   s=3.5   d=14  good: True   min = 4.405e-6 at l=0, tau=0.001
+   exceptional value s=5.35471, d=12: local exponent of b_0 at 0: 3.9999
+   exceptional value s=6.64529, d=12: local exponent of b_0 at 0: 3.9999
+   largest value of the criterion for d<=11 (negative = strict): -0.1048
+(iv) s=1.1: a_2/a_0 = 0.81818182, c_1^2 = 0.81818182, all second differences > 0: True
+(iv) s=1.5: a_2/a_0 = 0.33333333, c_1^2 = 0.33333333, all second differences > 0: True
+(iv) s=1.9: a_2/a_0 = 0.052631579, c_1^2 = 0.052631579, all second differences > 0: True
+(v)  Lemma D, s=1.5 l=2 mu=0.7: left (-0.14587708 + 0.056272548j), right (-0.14587708 + 0.056272548j)
+(v)  Lemma D, s=1.3 l=0 mu=3.0: left (-0.015968126 + 0.0053106173j), right (-0.015968126 + 0.0053106173j)
+
+real	2m35.511s
+user	1m6.250s
+sys	0m0.044s

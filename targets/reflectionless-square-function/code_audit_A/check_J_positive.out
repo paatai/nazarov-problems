@@ -1,0 +1,7 @@
+field test s=1.2: 0.09502 (limit 0.09680 times 1+O(1/49))
+field test s=2.5: 0.00786 (limit 0.00771 times 1+O(1/49))
+s=1.05 kappa=1.00: min J/size over 250 random mixtures 0.8865, after local search 0.7890
+s=1.20 kappa=1.40: min J/size over 250 random mixtures 0.8628, after local search 0.7230
+s=1.33 kappa=1.34: min J/size over 250 random mixtures 0.8497, after local search 0.7380
+s=1.50 kappa=1.30: min J/size over 250 random mixtures 0.9069, after local search 0.8236
+s=2.00 kappa=0.80: min J/size over 250 random mixtures 0.9724, after local search 0.9081

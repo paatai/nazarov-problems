@@ -1,0 +1,50 @@
+--- a/main.tex
++++ b/main.tex
+@@ -177,6 +177,17 @@
+ 
+ The upper bounds in \cite{Plane} had $\kappa^{2/m}$ in the exponent, and for $m\ge3$ a sublinear exponent does not suffice for the natural speed. By Theorem~\ref{thm:cost} the exponent is larger than one in every dimension.
+ 
++The bounds for different places multiply, and for this no separation is needed.
++
++\begin{theorem}[Joint tails of the local counts]\label{thm:joint}
++Let $m\ge2$, let $F$ satisfy \textup{(A)}, \textup{(B)} or \textup{(C)}, let $\ell\in\R$, and $N_u=N(F-\ell;u+(0,1)^m)$ for $u\in\Z^m$. There are $c,C>0$ such that for every finite set $\cC\subset\Z^m$ and all integers $\kappa_u\ge1$
++\[
++\Prob\{N_u\ge\kappa_u\text{ for all }u\in\cC\}\le\prod_{u\in\cC}C\exp\bigl(-c\,\kappa_u^{1+1/m}(1+\log\kappa_u)^{-C}\bigr).
++\]
++\end{theorem}
++
++In particular the local counts have joint exponential tails in every dimension, compare \cite[Section~10, (2)]{Plane}. For (A) and (B) the bound in \cite[Theorem~1.5]{Plane} was $C^{|\cC|}\exp(-c(\sum_u\kappa_u)^{2/m})$. The proof is at the end of Section~\ref{sec:allheights}.
++
+ The central step is a bound for the number of components in crowded places, in terms of peaks. A \emph{peak} of $F-\ell$ is a point that is enclosed by a component and at which $|F-\ell|$ is maximal in the adjacent nodal domain. The precise definition is this. Let $F$ be one of the stationary fields. Almost surely $\nabla F\ne0$ on $\{F=\ell\}$. Every bounded component $\Gamma$ of $\{F=\ell\}$ is a compact hypersurface; let $D_\Gamma$ be the bounded component of $\R^m\setminus\Gamma$, and $\Omega_\Gamma$ the component of $\{F\ne\ell\}$ in $D_\Gamma$ whose closure meets $\Gamma$. The peak $x_\Gamma$ is a point of $\overline{\Omega_\Gamma}$ at which $|F-\ell|$ is maximal, for definiteness the lexicographically smallest one. By \cite[Lemma~3.1]{Plane} the sets $\Omega_\Gamma$ are pairwise different, $x_\Gamma\in\Omega_\Gamma$, and $x_\Gamma\in E$ for every convex set $E\supset\Gamma$. For the ensembles we choose a point of maximum of $|F-\ell|$ in every component of $X\setminus\{F=\ell\}$. Let $\pk$ be the set of peaks. $\Pst$ is outer probability, so that no measurability of the choice is needed.
+ 
+ For the ensembles we measure distances in \emph{natural units}: $d$ is $L$ times the geodesic distance on $X$ for (T) and (S), and $d(x,y)$ is $L$ times the smaller one of the distances of $y$ from $x$ and from $-x$ for (K); recall that $F_n(-x)=(-1)^nF_n(x)$. On $\R^m$ let $d$ be the Euclidean distance. Let $\Ball(x,r)=\{y\in X:d(x,y)\le r\}$, where $X=\R^m$ for the stationary fields.
+@@ -684,6 +695,29 @@
+ 
+ For the stationary fields this gives Theorem~\ref{thm:core}(i); there we may assume $\eta\le1$, and we apply the proposition with $\frac\eta2$ in place of $\eta$.
+ 
++\begin{proof}[Proof of Theorem~\textup{\ref{thm:joint}}]
++Let $\mathsf w(h)=h(1+\log h)^{-C_5-2}$ and $h_j=2^jh_0$ for $j\ge0$, where $h_0$ is a large constant; in particular $\mathsf w$ is increasing on $[h_0,\infty)$. We use the notation of the proof of Proposition~\ref{prop:low} for $R_1=\sqrt m$, $k_0=3^m$ and the classes $h=h_j$, and write $n_{j,o}$ and $n_{j,o}'$ for the numbers $n_o$ and $n_o'$ of the class $h_j$, where $o\in\cC_{h_j}$. The following was shown there, and it does not involve $\eta$. First,
++\begin{equation}\label{eq:largepart}
++\sum_{o\in\cC_{h_j}}(n_{j,o}-n_{j,o}')\le e^{-\eps_0h_j}\sum_{a\in\cC}\en_a(F).
++\end{equation}
++Second, let $\theta_j=\frac12c_3h_j(1+\log h_j)^{-C_5}$. The set $\cC_{h_j}$ is the union of $P$ disjoint sets, and $\Est\exp(\theta_j\sum_on_{j,o}')\le\exp(2e^{-\theta_j}|\cC|)$ for the sum over each of them. H\"older's inequality holds for outer expectations, since the functions may be replaced by measurable majorants. So $S_j=\sum_{o\in\cC_{h_j}}n_{j,o}'$ satisfies
++\begin{equation}\label{eq:moderatepart}
++\Est\exp(\theta_jS_j/P)\le\exp(2e^{-\theta_j}|\cC|).
++\end{equation}
++
++Let $\Sigma$ be the sum of the numbers $\mathsf w(\log\frac1{|f(x)|})$ over the peaks $x$ in $\bigcup_{a\in\cC}\Ball(a,\sqrt m)$ with $|f(x)|\le e^{-h_0}$. We claim that $\Est e^{c_7\Sigma}\le C^{|\cC|}$ with a constant $c_7>0$. By \eqref{eq:largepart},
++\[
++\Sigma\le\sum_{j\ge0}\mathsf w(2h_j)\sum_{o\in\cC_{h_j}}n_{j,o}\le C\sum_{a\in\cC}\en_a(F)+\sum_{j\ge0}\mathsf w(2h_j)S_j .
++\]
++Since $1+j\le C(1+\log h_j)$, we have $(1+j)^2\,\mathsf w(2h_j)\le C\theta_j$. We apply H\"older's inequality with the exponents $2$ and $4(1+j)^2$, $j\ge0$, the sum of whose reciprocals is less than $1$, first for finitely many $j$, and pass to the limit by monotone convergence. For small $c_7$ the claim follows from Lemma~\ref{lem:energy}(c) and \eqref{eq:moderatepart}.
++
++Let $C'$ be a large constant. If $C$ is large, the factors with $\kappa_u\le C'$ on the right side of the theorem are at least $1$. So we may assume that $\kappa_u>C'$ for all $u\in\cC$. Suppose that $N_u\ge\kappa_u$ for all $u\in\cC$. The cube $u+(0,1)^m$ is convex and contained in $\Ball(u,\sqrt m)$, so this ball contains at least $\kappa_u$ peaks. By Lemma~\ref{lem:tall} there is a constant $c_8>0$ such that at most $\frac12\kappa_u$ of them have height at most $2c_8\kappa_u^{1/m}$, unless $\en_u(F)\ge\exp(c_8\kappa_u^{1/m})\ge\kappa_u^{1+1/m}$. In the first case at least $\frac12\kappa_u$ of the peaks in the ball have height at least $c_8\kappa_u^{1/m}\ge h_0$. Every peak lies in at most $C$ of the balls $\Ball(u,\sqrt m)$, $u\in\cC$. Therefore
++\[
++\sum_{u\in\cC}\en_u(F)+\Sigma\ge c\,\mathsf S,\qquad\mathsf S=\sum_{u\in\cC}\kappa_u^{1+1/m}(1+\log\kappa_u)^{-C_5-2}.
++\]
++By Lemma~\ref{lem:energy}(c), the claim and Chebyshev's inequality this event has outer probability at most $C^{|\cC|}e^{-c\,\mathsf S}$.
++\end{proof}
++
+ \section{Very low peaks on compact manifolds}\label{sec:verylow}
+ 
+ In this section $F$ is one of the ensembles (K), (T), (S).

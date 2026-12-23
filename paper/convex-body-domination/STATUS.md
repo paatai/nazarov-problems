@@ -145,3 +145,8 @@ Eleven items.
 - Every required change of both audits is applied (round 1: audit 1 R1, R2; audit 2 R1–R4; round 2: audit 1 RR1(a) — real-to-complex
   reduction in Remark 4.12 — and audit 2 RR1, merged in §1.3 item 3), and most optional ones (see `REVISIONS.md`).
 - Marked final 2026-12-07 09:51 PT.
+
+## Version 1.1 (2026-12-21 23:08 PT; the pointwise question has been answered)
+
+**Version 1.1 (status sentences only).** The abstract, §1.3 and §6 now say that (Q-pw), and (Q-form) for 1/r + 1/s > 1, are answered with a linear dependence on n by version 2 of the preprint of Laukkarinen and Lorist (10 December 2026), which appeared after this paper was finished. The line "Open (§6)" at the top of this file describes version 1; open is now only the order of γ^pw_n(H), between √n and n, and the best factor in R1. No theorem, proof or number changed. Exact old and new text: `REVISIONS.md`, section "Version 1.1".
+`main.tex` md5 `db902b9f2f096aa937f5e114800db33b`, `main.pdf` md5 `b9e04681fd1534a71e0aeafcf34d5258`, 17 pages; clean log. The paper stays FINAL.

@@ -1,0 +1,20 @@
+arguments 1 1500 40 5
+box 1500, path 1: 9773 sites; discs of radius >= 40 that touch s so far: 60, with a place in the window: 8
+box 1500, path 2: 20350 sites; discs of radius >= 40 that touch s so far: 120, with a place in the window: 9
+box 1500, path 3: 11047 sites; discs of radius >= 40 that touch s so far: 180, with a place in the window: 11
+box 1500, path 4: 16909 sites; discs of radius >= 40 that touch s so far: 240, with a place in the window: 14
+box 1500, path 5: 16733 sites; discs of radius >= 40 that touch s so far: 300, with a place in the window: 18
+contacts in a window: median 187, minimum 96; j-i for the places: median 293, maximum 310; allowed (square in the disc) 320
+arguments 2 1500 40 5
+box 1500, path 1: 24228 sites; discs of radius >= 40 that touch s so far: 60, with a place in the window: 5
+box 1500, path 2: 13969 sites; discs of radius >= 40 that touch s so far: 120, with a place in the window: 6
+box 1500, path 3: 10306 sites; discs of radius >= 40 that touch s so far: 180, with a place in the window: 7
+box 1500, path 4: 13318 sites; discs of radius >= 40 that touch s so far: 240, with a place in the window: 7
+box 1500, path 5: 10525 sites; discs of radius >= 40 that touch s so far: 300, with a place in the window: 10
+contacts in a window: median 190, minimum 107; j-i for the places: median 218, maximum 305; allowed (square in the disc) 320
+arguments 3 2400 80 4
+box 2400, path 1: 37637 sites; discs of radius >= 80 that touch s so far: 60, with a place in the window: 14
+box 2400, path 2: 28584 sites; discs of radius >= 80 that touch s so far: 120, with a place in the window: 32
+box 2400, path 3: 30690 sites; discs of radius >= 80 that touch s so far: 180, with a place in the window: 53
+box 2400, path 4: 35282 sites; discs of radius >= 80 that touch s so far: 240, with a place in the window: 78
+contacts in a window: median 485, minimum 267; j-i for the places: median 616, maximum 1245; allowed (square in the disc) 1280

@@ -1,0 +1,39 @@
+Curated by Paata Ivanisvili
+Output of: python3 certificate_independent.py 7
+(1) positive definiteness
+   G_0     leading minors ['11/12', '469/576']  smallest eigenvalue (float) 0.37165
+   G_1e    leading minors ['1', '10103/576', '24281/13824']  smallest eigenvalue (float) 0.05681
+   G_1o    leading minors ['3/4', '12479/9216', '18865/663552', '693923/254803968']  smallest eigenvalue (float) 0.00699
+   G_2oo   leading minors ['5/3', '613/27648', '239/41472']  smallest eigenvalue (float) 0.00809
+   G_2oe   leading minors ['4', '20/3']  smallest eigenvalue (float) 1.22515
+   G_2ee   leading minors ['109/6', '55/6']  smallest eigenvalue (float) 0.49083
+   G_3ooo  leading minors ['221/72', '37177/5184', '541205/373248']  smallest eigenvalue (float) 0.06944
+   G_3ooe  leading minors ['5/8', '55/16']  smallest eigenvalue (float) 0.62500
+   G_3oee  leading minors ['19/3']  smallest eigenvalue (float) 6.33333
+   G_3eee  leading minors ['1']  smallest eigenvalue (float) 1.00000
+(2) identity (3.3) as polynomials in the region counts
+   empty sets none: difference = 0;  degree left 5, right 5; degrees by block (pair AB|CD) {'0': 4, '1e': 5, '1o': 5, '2oo': 4, '2oe': 4, '2ee': 4, '3ooo': 3, '3ooe': 3, '3oee': 3, '3eee': 3}
+   empty sets ['A']: difference = 0;  degree left 4, right 4; degrees by block (pair AB|CD) {'0': 3, '1o': 4, '2oo': 3}
+   empty sets ['B']: difference = 0;  degree left 4, right 4; degrees by block (pair AB|CD) {'0': 3, '1o': 4, '2oo': 3}
+   empty sets ['C']: difference = 0;  degree left 4, right 4; degrees by block (pair AB|CD) {'0': 3, '1o': 4, '2oo': 3}
+   empty sets ['D']: difference = 0;  degree left 4, right 4; degrees by block (pair AB|CD) {'0': 3, '1o': 4, '2oo': 3}
+   empty sets ['A', 'B']: difference = 0;  degree left 3, right 3; degrees by block (pair AB|CD) {}
+   empty sets ['A', 'C']: difference = 0;  degree left 3, right 3; degrees by block (pair AB|CD) {'0': 2, '1o': 3, '2oo': 2}
+   empty sets ['A', 'D']: difference = 0;  degree left 3, right 3; degrees by block (pair AB|CD) {'0': 2, '1o': 3, '2oo': 2}
+   empty sets ['B', 'C']: difference = 0;  degree left 3, right 3; degrees by block (pair AB|CD) {'0': 2, '1o': 3, '2oo': 2}
+   empty sets ['B', 'D']: difference = 0;  degree left 3, right 3; degrees by block (pair AB|CD) {'0': 2, '1o': 3, '2oo': 2}
+   empty sets ['C', 'D']: difference = 0;  degree left 3, right 3; degrees by block (pair AB|CD) {}
+(3) brute force over actual subsets of {1..n}
+   n=1: (3.3) holds for all 7 quadruples (A,B,C,D) with A+B+C+D = 0, not all empty;  excluded quadruple fails as it must (left 12, right 0)
+   n=2: (3.3) holds for all 63 quadruples (A,B,C,D) with A+B+C+D = 0, not all empty;  excluded quadruple fails as it must (left 12, right 0)
+   n=3: (3.3) holds for all 511 quadruples (A,B,C,D) with A+B+C+D = 0, not all empty;  excluded quadruple fails as it must (left 12, right 0)
+   n=4: (3.3) holds for all 4095 quadruples (A,B,C,D) with A+B+C+D = 0, not all empty;  excluded quadruple fails as it must (left 12, right 0)
+   n=5: (3.3) holds for all 32767 quadruples (A,B,C,D) with A+B+C+D = 0, not all empty;  excluded quadruple fails as it must (left 12, right 0)
+   n=6: (3.3) holds for all 262143 quadruples (A,B,C,D) with A+B+C+D = 0, not all empty;  excluded quadruple fails as it must (left 12, right 0)
+   n=7: (3.3) holds for all 2097151 quadruples (A,B,C,D) with A+B+C+D = 0, not all empty;  excluded quadruple fails as it must (left 12, right 0)
+(5) (3.1)-(3.4) against the definitions
+   n=1: -phi'(0)/4 + 4 phi(0) = sum of squares, exactly, for 12 random rational g;  F(g) >= 0 in all cases (min 0)
+   n=2: -phi'(0)/4 + 4 phi(0) = sum of squares, exactly, for 12 random rational g;  F(g) >= 0 in all cases (min 0)
+   n=3: -phi'(0)/4 + 4 phi(0) = sum of squares, exactly, for 12 random rational g;  F(g) >= 0 in all cases (min 0.2908)
+   n=4: -phi'(0)/4 + 4 phi(0) = sum of squares, exactly, for 4 random rational g;  F(g) >= 0 in all cases (min 0.4847)
+ALL CHECKS PASSED

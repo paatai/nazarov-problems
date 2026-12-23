@@ -1,0 +1,4 @@
+grid   30/ 350: l=2 left +0.001904 right +0.002020 diff 1.2e-04  l=4 left +0.001153 right +0.001482 diff 3.3e-04  l=6 left -0.146079 right -0.147731 diff 1.7e-03
+grid   60/ 700: l=2 left +0.001896 right +0.001880 diff 1.6e-05  l=4 left +0.001348 right +0.001356 diff 7.7e-06  l=6 left -0.145493 right -0.145118 diff 3.7e-04
+grid  120/1400: l=2 left +0.001900 right +0.001890 diff 1.0e-05  l=4 left +0.001386 right +0.001365 diff 2.1e-05  l=6 left -0.145505 right -0.145327 diff 1.8e-04
+grid  200/2800: l=2 left +0.001899 right +0.001895 diff 4.9e-06  l=4 left +0.001376 right +0.001369 diff 7.8e-06  l=6 left -0.145533 right -0.145418 diff 1.1e-04

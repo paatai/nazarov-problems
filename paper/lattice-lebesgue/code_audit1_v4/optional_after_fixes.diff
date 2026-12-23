@@ -1,0 +1,43 @@
+--- a/main.tex
++++ b/main.tex
+@@ -174,7 +174,7 @@
+ If {\rm(3)} fails, then the conjecture fails for some set $W=[0,1)^n\cup Z$ with a bounded countable set $Z\subset\Q^n$. For $n\ge2$ the conjecture in dimension $n$ implies the conjecture in dimension $n-1$.
+ \end{theorem}
+ 
+-So a counterexample, if there is one, can be chosen as a set that differs from a cube by a null set. In particular a proof of the conjecture has to use more than the Fourier transform of the indicator function of $W$.
++So a counterexample, if there is one, can be chosen as a set that differs from a cube by a null set. In particular a proof of the conjecture has to use more than the Fourier transform of the indicator function of $W$. A proof also has to use that the coefficients of the exponential sums are $0$ or $1$, because (3) is false for functions with values in $[0,1]$: if $\vartheta\ge0$ is a smooth function on $\R^n$ with compact support, $\vartheta\le1$, and $\vartheta=1$ on $[0,1]^n$, then the norm of $\sum_k\vartheta(\frac kN)e(k\cdot x)$ is at most $\int\abs{\hat\vartheta}$ for all $N\ge1$. This follows as in Lemma~\ref{l:window}(2).
+ 
+ \subsection{The idea}\label{s:idea}
+ Let $S\subset\Z^n$ be finite, let $k_1<\dots<k_J$ be the first coordinates of its points, and let $S_j\subset\Z^{n-1}$ be the fibre of $S$ over $k_j$. The inequality of McGehee, Pigno and Smith, applied in the first variable, gives Hanson's fibre inequality \cite[Theorem~1.2]{Ha}
+@@ -204,7 +204,7 @@
+ \begin{enumerate}
+ \item Conjecture~\ref{c:naz} for general bounded sets, already for $n=2$ and also for bounded open sets. By Corollary~\ref{c:window} a counterexample $W$ must be irregular near every point $q$ with the property \eqref{e:exposed}, for $V=W$ and for $V=\R^n\setminus W$, even after changes on sets of upper Minkowski dimension less than $n$. The model case is a domain with exponentially thin cusps, inwards and outwards, at all places and at all scales. The set $W=[0,1)^n\cup Z$ in Theorem~\ref{t:lattice} is neither open nor closed; we do not know whether the conjecture for open sets, or for closed sets, is equivalent to the general case.
+ \item Every bounded open set $W$ is a superlevel set of a Lipschitz function with compact support: $W=\{F>u\}$ with $u>0$ and $F(x)=\max(u-\dist(x,W),0)+\dist(x,\R^n\setminus W)$. So Theorem~\ref{t:levels} for every level would be the conjecture for all bounded open sets. Similarly, for $\theta=0$ the set in Theorem~\ref{t:quasi} is $\Z^n\cap N\{F>0\}$. We do not know what happens for other frequencies $\theta$ without \eqref{e:dioph}.
+-\item Bounded sets with interior points that are definable in o-minimal structures which are not polynomially bounded. (In the plane, sets that are bounded by finitely many regular arcs of class $C^2$ satisfy \eqref{e:N}; this is in version~3, see Section~\ref{s:versions}.)
++\item Bounded sets with interior points that are definable in o-minimal structures which are not polynomially bounded, for $n\ge3$. For $n=2$ see Proposition~\ref{p:plane}.
+ \item Can the constant $c(W)$ in the conjecture be replaced by a constant that depends only on $n$?
+ \end{enumerate}
+ 
+@@ -468,6 +468,22 @@
+ Let $U=\interior W\ne\emptyset$. For $1\le i<n$ let $X=\{y\in\R^i:U_y\ne\emptyset\}$ and $g(y)=\rho_i(U;y)$. As $U$ is open, $g>0$ on $X$. The set $X$ and the function $g$ are definable. So Lemma~\ref{l:loja} gives (T1) for $U$, with $\lambda=N$ and with constants that do not depend on $N$ and $b$. (T2) is clear. By Theorem~\ref{t:crit} the set $U$ satisfies \eqref{e:N}. The set $W\setminus U$ is definable and has no interior points. By Lemma~\ref{l:grid} the set $N(W\setminus U)+b$ contains at most $CN^{n-1}\le N^{n-1/2}$ lattice points for large $N$. Theorem~\ref{t:stable} with $\eps=\frac12$ completes the proof.
+ \end{proof}
+ 
++In the plane the structure need not be polynomially bounded.
++
++\begin{proposition}\label{p:plane}
++Let $W\subset\R^2$ be bounded with nonempty interior and definable in an o-minimal expansion of the real field. Then $W$ satisfies \eqref{e:N}.
++\end{proposition}
++
++\begin{proof}
++Lemma~\ref{l:grid} and its proof are valid in every o-minimal expansion of the real field. If two bounded definable sets $W_0,W_1\subset\R^2$ differ by a set without interior points, then by this lemma $\Z^2\cap(NW_0+b)$ and $\Z^2\cap(NW_1+b)$ differ in at most $CN$ points. So by Theorem~\ref{t:stable}, $W_1$ satisfies \eqref{e:N} if $W_0$ does. In particular we may assume that $W$ is open.
++
++By \cite[Chapters~3 and~7]{vdD} the boundary $\partial W$ is the union of finitely many points and of finitely many disjoint arcs, each of which is, in the given coordinates or after an exchange of the coordinates, the graph of a $C^1$ function $f$ on an open interval such that $f'$ is constant or strictly monotone. Let $\Gamma$ be one of these arcs. All but finitely many points $q\in\Gamma$ have a disc $B(q,r)$ with $\partial W\cap B(q,r)=\Gamma\cap B(q,r)$ that is divided by $\Gamma$ into two connected parts. Each part is contained in $W$ or disjoint from $\cl W$, and at least one of them is contained in $W$. We call $q$ \emph{one-sided} if exactly one part is contained in $W$.
++
++\emph{Case 1: some arc $\Gamma$ on which $f'$ is not constant has a one-sided point $q$.} One of the two parts of $B(q,r)$, say $B_+$, is the convex side of $\Gamma$. If $B_+\subset W$, let $V=W$; then $V\cap B(q,r)=B_+$. Otherwise let $V=\R^2\setminus W$; then $V\cap B(q,r)=B_+\cup(\Gamma\cap B(q,r))$. As $f$ is strictly convex or strictly concave, \eqref{e:exposed} holds for a normal vector $\xi$ of $\Gamma$ at $q$ and small $r_1$. Since $f$ is locally Lipschitz continuous, $V$ satisfies the cone condition on $V\cap B(q,r_1/2)$. So Theorem~\ref{t:exposed} applies.
++
++\emph{Case 2: there is no such point.} Let $W_1=\interior\cl W$. Then $W\subset W_1\subset\cl W$, so $W_1\setminus W\subset\partial W$ has no interior points, and it is enough to consider $W_1$. Its boundary is contained in $\partial W$. If $f'$ is not constant on $\Gamma$, then for all but finitely many $q\in\Gamma$ both parts of the disc $B(q,r)$ are contained in $W$; hence $B(q,r)\subset\cl W$ and $q\in W_1$. So $\partial W_1$ is contained in the union of finitely many lines. Each component of the complement of these lines is contained in $W_1$ or disjoint from $W_1$. So $W_1$ differs from a bounded polyhedron with interior points only on these lines, and Theorems~\ref{t:tame}(1) and~\ref{t:stable} give the claim.
++\end{proof}
++
+ \section{Domains}\label{s:domains}
+ 
+ \begin{proof}[Proof of Theorem~\ref{t:domains}]

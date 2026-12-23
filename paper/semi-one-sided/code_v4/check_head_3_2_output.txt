@@ -1,0 +1,2 @@
+p_i >= k_{i-3} for 6<=i<=2000: True | p_4,p_5 = 1 1
+max Gamma(2)/Gamma(1)/(1+log(1/rho)): 0.774 | max exact mu_J / ((1+log 1/rho) rho^{-3(1-nu)}): 0.696 (both must be <= 1)

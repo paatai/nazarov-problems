@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+
+MAIN_READY A5: maximal-sections-cartan/constructor_A5.md, Theorem 26 (R^26, F_4): P_K and M_K constant => ball, no smoothness, no closeness. Exact computer algebra in code_A5/r26.py is a part of the proof.
+Time: 13:13 PT, 22 December 2026
+73b3db4dd463743ada1f1a1fedc0f0a9  constructor_A5.md
+c09f909f49203615bc16358058bab668  blind_statements_A5.md
+d4bba46be1dd06a81af3c278d686a192  blind_hints_A5.md
+f1c3c73c2cb3856bd63653cb9714f67e  code_A5/r26.py
+Blind reader: blind_statements_A5.md first, blind_hints_A5.md later. No changes after this mark; corrections go into a separate file.

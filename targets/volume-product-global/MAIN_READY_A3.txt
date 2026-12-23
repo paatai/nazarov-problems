@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+constructor_A3.md, Theorem 4: there are absolute constants C, n_0 such that for n >= n_0 and EVERY origin-symmetric convex K in R^n, with M = (IK)^o: D(M) <= (C (log n)^5/n) delta(K,M), equality only for ellipsoids (D = Santalo deficit, delta = Minkowski deficit). This is (X_theta) with theta = C (log n)^5/n.
+Corollary 5: Problems 5 and 8 for n >= n_0 (second proof), and stability for Problem 5.
+Uses constructor_A.md (Lemmas 1-5, Theorem 2, Section 6 Step 2) and the chain of constructor_A2.md, Lemma 6; Klartag's theorem, Caffarelli's regularity theorem, Andrews-Clutterbuck.
+Files: constructor_A3.md, blind_statements_A3.md, blind_hints_A3.md.
+Time: Tue Dec 22 12:12:24 PM PST 2026
+md5 of constructor_A3.md: c8d513d7bf719ca0458b77bfa40eb6f7
+md5 of blind_statements_A3.md: ffa4e49b02fb9f2c2a24da9a8ef7933e
+md5 of blind_hints_A3.md: 4e983c4d1bc63ac43a40c03b8ebe95f5

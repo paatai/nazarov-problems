@@ -1,0 +1,12 @@
+N=3 mu=(0, 4, 0, 2) M=100: H=1.2554 H-sumF=+0.0031 sumF/sumQ=0.789 | M=500: H=4.3491 H-sumF=+0.0027 sumF/sumQ=0.820 | M=2000: H=10.7077 H-sumF=+0.0026 sumF/sumQ=0.845 | M=6000: H=21.1670 H-sumF=+0.0026 sumF/sumQ=0.863
+    min and max of F_N/Q over blocks k >= 20: 0.7617 0.8868
+N=3 mu=(2, 4, 2, 2) M=100: H=0.0285 H-sumF=+0.0004 sumF/sumQ=1.472 | M=500: H=0.0546 H-sumF=+0.0003 sumF/sumQ=1.128 | M=2000: H=0.0780 H-sumF=+0.0002 sumF/sumQ=0.910 | M=6000: H=0.0981 H-sumF=+0.0002 sumF/sumQ=0.776
+    min and max of F_N/Q over blocks k >= 20: 0.4545 1.8934
+N=2 mu=(2, 4, 2) M=100: H=0.0030 H-sumF=+0.0018 sumF/sumQ=1.244 | M=500: H=0.0037 H-sumF=+0.0015 sumF/sumQ=1.165 | M=2000: H=0.0042 H-sumF=+0.0013 sumF/sumQ=1.125 | M=6000: H=0.0046 H-sumF=+0.0013 sumF/sumQ=1.110
+    min and max of F_N/Q over blocks k >= 20: 1.0051 1.3615
+N=4 mu=(2, 0, 4, 2, 0) M=100: H=2.9837 H-sumF=-0.0116 sumF/sumQ=2.433 | M=500: H=12.2881 H-sumF=-0.0090 sumF/sumQ=3.089 | M=2000: H=34.0012 H-sumF=-0.0078 sumF/sumQ=3.693 | M=6000: H=72.2828 H-sumF=-0.0072 sumF/sumQ=4.155
+    min and max of F_N/Q over blocks k >= 20: 1.9174 4.8593
+
+real	0m25.770s
+user	0m5.405s
+sys	0m0.095s

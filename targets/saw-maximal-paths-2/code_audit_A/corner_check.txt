@@ -1,0 +1,12 @@
+cases 282800: solved at the first attempt 282800, with other costs or orders 0, by exhaustive search 0, failures 0, wrong solutions 0
+  0 links: 26 cases
+  1 links: 2224 cases
+  2 links: 28178 cases
+  3 links: 99274 cases
+  4 links: 112144 cases
+  5 links: 38282 cases
+  6 links: 2672 cases
+
+real	0m0.794s
+user	0m0.682s
+sys	0m0.004s

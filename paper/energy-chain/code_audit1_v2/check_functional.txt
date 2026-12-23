@@ -1,0 +1,4 @@
+(7.7): largest relative residual in 4000 random states: 3.3e-15
+w=   20: smallest C with L' >= -lambda^3/2 (1 + C/w) in 300 random states: 0.005
+w=   80: smallest C with L' >= -lambda^3/2 (1 + C/w) in 300 random states: 0.000
+w=  320: smallest C with L' >= -lambda^3/2 (1 + C/w) in 300 random states: 0.000

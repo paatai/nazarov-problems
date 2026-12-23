@@ -1,0 +1,5 @@
+# final lower.cpp, 8 values of lambda, spacing 0.0209, no bisection; cells of cells.txt; double / extended precision
+cell 5: slack -0.009276933611 / slack -0.009276933611
+cell 60: slack -0.018551353667 / slack -0.018551353667
+cell 110: slack -0.008521588912 / slack -0.008521588912
+cell 400: slack -0.001827384918 / slack -0.001827384918

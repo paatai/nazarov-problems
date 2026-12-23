@@ -1,0 +1,15 @@
+(1) Lemma 6.3: max of log(lhs) - log(rhs) (must be <= 0): -1.84
+(2) Lemma 6.2(ii) on exponentials: max ratio |Lg|/bound (must be <= 1): 0.00782
+(3) Lemma 6.4: min over tests of (log det + 4(m+1) sum ell)/k^2 (must stay bounded below): -0.0
+(4) Prop. 6.5: separation  3.0: log det(joint) - sum log det(D_i D_i^T) =   -2.178 (claim >=  -56.145 for large separation); minus full one-ball dets: -2.85e+00
+(4) Prop. 6.5: separation  4.5: log det(joint) - sum log det(D_i D_i^T) =    1.075 (claim >=  -56.145 for large separation); minus full one-ball dets: -7.96e-01
+(4) Prop. 6.5: separation  6.0: log det(joint) - sum log det(D_i D_i^T) =    1.144 (claim >=  -56.145 for large separation); minus full one-ball dets: -9.07e-05
+(4) Prop. 6.5: separation  9.0: log det(joint) - sum log det(D_i D_i^T) =    2.100 (claim >=  -56.145 for large separation); minus full one-ball dets: -5.51e-26
+(4) Prop. 6.5: separation 14.0: log det(joint) - sum log det(D_i D_i^T) =    0.105 (claim >=  -56.145 for large separation); minus full one-ball dets: -2.68e-72
+(4b) unequal radii: separation  6.0, cluster size 1e-0: difference of log dets =    2.172 (claim >=  -68.622)
+(4b) unequal radii: separation  6.0, cluster size 1e-2: difference of log dets =    1.686 (claim >=  -68.622)
+(4b) unequal radii: separation  8.0, cluster size 1e-0: difference of log dets =    2.350 (claim >=  -68.622)
+(4b) unequal radii: separation  8.0, cluster size 1e-2: difference of log dets =    1.541 (claim >=  -68.622)
+(4b) unequal radii: separation 12.0, cluster size 1e-0: difference of log dets =    3.120 (claim >=  -68.622)
+(4b) unequal radii: separation 12.0, cluster size 1e-2: difference of log dets =    0.564 (claim >=  -68.622)
+(5) Lemma 5.1, combinatorial core: max of avg ell/(1+s) over random hierarchical clusters: 1.005

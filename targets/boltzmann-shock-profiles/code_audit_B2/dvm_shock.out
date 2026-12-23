@@ -1,0 +1,24 @@
+velocities 64, collisions 1192, Maxwellians with flux J: 2
+  rho=1.0000 u=2.4914 T=0.3922 Mach=2.813 h=-4.68995  dim W^u=16 dim W^s=13 min|Re|=0.0799
+  rho=2.2606 u=1.1021 T=1.7649 Mach=0.587 h=-6.02165  dim W^u=15 dim W^s=14 min|Re|=0.2577
+iterations 80, residual 1.8e-06, min f = 2.28e-11; relative variation of the upwind fluxes 6.5e-05, of the nodal fluxes 3.6e-03
+distance to M_- at the left end 3.1e-06, to M_+ at the right end 1.3e-04
+entropy flux: from -4.6898 to -6.0214, largest increase between neighbours 2.4e-05
+sup int |v|^2 f / P = 1.628 (at M_-: 1.061, at M_+: 1.628); max T_x/T_+ = 1.021, max T_y/T_+ = 1.000
+rho on the profile: [1.001 1.003 1.014 1.07  1.27  1.626 1.932 2.106 2.19  2.228 2.246]
+velocities 100, collisions 3305, Maxwellians with flux J: 2
+  rho=1.0000 u=3.4982 T=0.2984 Mach=4.528 h=-5.68203  dim W^u=25 dim W^s=22 min|Re|=0.0165
+  rho=2.5202 u=1.3880 T=3.1929 Mach=0.549 h=-9.85973  dim W^u=24 dim W^s=23 min|Re|=0.2497
+iterations 80, residual 9.9e-08, min f = 2.13e-09; relative variation of the upwind fluxes 1.0e-04, of the nodal fluxes 2.7e-03
+distance to M_- at the left end 4.1e-05, to M_+ at the right end 5.3e-04
+entropy flux: from -5.6792 to -9.8585, largest increase between neighbours 2.3e-06
+sup int |v|^2 f / P = 1.674 (at M_-: 1.026, at M_+: 1.674); max T_x/T_+ = 1.046, max T_y/T_+ = 1.000
+rho on the profile: [1.012 1.032 1.085 1.217 1.462 1.764 2.029 2.219 2.34  2.414 2.458]
+velocities 144, collisions 7524, Maxwellians with flux J: 2
+  rho=1.0000 u=4.4995 T=0.2500 Mach=6.363 h=-6.52544  dim W^u=36 dim W^s=33 min|Re|=0.0042
+  rho=2.5768 u=1.7462 T=5.2151 Mach=0.541 h=-14.37028  dim W^u=35 dim W^s=34 min|Re|=0.2376
+iterations 80, residual 3.2e-08, min f = 2.31e-09; relative variation of the upwind fluxes 9.0e-05, of the nodal fluxes 2.6e-03
+distance to M_- at the left end 2.8e-05, to M_+ at the right end 7.2e-04
+entropy flux: from -6.5221 to -14.3685, largest increase between neighbours -1.4e-05
+sup int |v|^2 f / P = 1.698 (at M_-: 1.014, at M_+: 1.698); max T_x/T_+ = 1.050, max T_y/T_+ = 1.000
+rho on the profile: [1.019 1.047 1.115 1.259 1.498 1.783 2.039 2.231 2.36  2.443 2.494]

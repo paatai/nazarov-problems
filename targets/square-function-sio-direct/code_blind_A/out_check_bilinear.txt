@@ -1,0 +1,42 @@
+Curated by Paata Ivanisvili
+ratio with absolute values | ratio with signs | control (even kernel)
+  segment                  N =   64 : 0.0081 | +0.0020 | 0.118
+  segment                  N =  256 : 0.0087 | +0.0024 | 0.269
+  segment                  N = 1024 : 0.0089 | +0.0026 | 0.523
+  segment                  N = 2048 : 0.0090 | +0.0027 | 0.695
+  circle                   N =   64 : 0.0162 | +0.0005 | 0.109
+  circle                   N =  256 : 0.0171 | +0.0010 | 0.221
+  circle                   N = 1024 : 0.0174 | +0.0012 | 0.391
+  circle                   N = 2048 : 0.0175 | +0.0012 | 0.500
+  curve, angle .5 random   N =   64 : 0.0077 | +0.0007 | 0.067
+  curve, angle .5 random   N =  256 : 0.0058 | +0.0004 | 0.084
+  curve, angle .5 random   N = 1024 : 0.0060 | +0.0008 | 0.133
+  curve, angle .5 random   N = 2048 : 0.0050 | +0.0010 | 0.142
+  curve, angle 1/sqrt j    N =   64 : 0.0071 | -0.0005 | 0.040
+  curve, angle 1/sqrt j    N =  256 : 0.0047 | -0.0001 | 0.061
+  curve, angle 1/sqrt j    N = 1024 : 0.0068 | +0.0003 | 0.091
+  curve, angle 1/sqrt j    N = 2048 : 0.0040 | +0.0004 | 0.105
+  Cantor gaps 1/(j+2)      N =   64 : 0.0153 | -0.0023 | 0.052
+  Cantor gaps 1/(j+2)      N =  256 : 0.0130 | -0.0018 | 0.082
+  Cantor gaps 1/(j+2)      N = 1024 : 0.0128 | -0.0016 | 0.131
+  Cantor gaps 1/(j+2)      N = 2048 : 0.0113 | -0.0014 | 0.139
+  Cantor gaps .3           N =   64 : 0.0142 | -0.0025 | 0.024
+  Cantor gaps .3           N =  256 : 0.0156 | -0.0031 | 0.035
+  Cantor gaps .3           N = 1024 : 0.0182 | -0.0039 | 0.046
+  Cantor gaps .3           N = 2048 : 0.0163 | -0.0032 | 0.046
+  four corners             N =   64 : 0.0309 | -0.0046 | 0.112
+  four corners             N =  256 : 0.0390 | -0.0048 | 0.200
+  four corners             N = 1024 : 0.0450 | -0.0048 | 0.314
+  lacunary segments        N =   86 : 0.0042 | +0.0009 | 0.086
+  lacunary segments        N =  342 : 0.0047 | +0.0013 | 0.199
+  lacunary segments        N = 1366 : 0.0049 | +0.0015 | 0.381
+  lacunary segments        N = 2730 : 0.0050 | +0.0015 | 0.504
+  random points            N =   64 : 0.0069 | -0.0011 | 0.035
+  random points            N =  256 : 0.0059 | -0.0002 | 0.034
+  random points            N = 1024 : 0.0061 | -0.0001 | 0.038
+  random points            N = 2048 : 0.0062 | -0.0000 | 0.038
+four corners, generations 2-5: B, int |R|^2, Lambda^2, and the increments of B and int |R|^2 per generation
+  2 : 0.0404 1.0043 1.000 
+  3 : 0.0776 1.5085 1.000  increments 0.0372 0.5043, quotient 0.0738
+  4 : 0.1176 2.0128 1.000  increments 0.0400 0.5043, quotient 0.0792
+  5 : 0.1584 2.5171 1.000  increments 0.0409 0.5043, quotient 0.0810

@@ -1,0 +1,6 @@
+(A) min over 300 trials of (LHS-RHS-sum F_k y_k)/Y = 0.0021 (must be >= 0)
+(B) icosahedron  Lemma 3: 2e-(1-w)D_phi+<..> = 0.1383   Lemma 4: slack 1.0687  (D_psi 0.2028)
+(B) cube         Lemma 3: 2e-(1-w)D_phi+<..> = 0.3671   Lemma 4: slack 1.8710  (D_psi 0.3805)
+(B) random 30    Lemma 3: 2e-(1-w)D_phi+<..> = 0.0423   Lemma 4: slack 0.2748  (D_psi 0.0653)
+(B) random 100   Lemma 3: 2e-(1-w)D_phi+<..> = 0.0131   Lemma 4: slack 0.0913  (D_psi 0.0221)
+(B) ball, 2 caps Lemma 3: 2e-(1-w)D_phi+<..> = 0.0009   Lemma 4: slack 0.0009  (D_psi 0.0037)

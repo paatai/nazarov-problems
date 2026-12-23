@@ -1,0 +1,46 @@
+--- a/main.tex
++++ b/main.tex
+@@ -127,6 +127,10 @@
+ \subsection{Open questions}
+ (1) What is the exact value of $\chif(T_d)$ for $d=5,8,9$ and for $d\ge11$? For $d\le12$ two consecutive values are left, by \eqref{eq:old}. In numerical experiments the rule of this paper, also with more rounds and with other parameters, failed for degree $8$ with four colours and for degree $11$ with five colours. (2) Is a random $7$-regular graph asymptotically almost surely $4$-colourable? Theorem~\ref{t:main} gives less: since local rules can be applied to random regular graphs, for every $\eps>0$ a random $7$-regular graph on $n$ vertices has asymptotically almost surely a map from its vertices to $[4]$ with at most $\eps n$ monochromatic edges. (3) Is there a proof of Theorem~\ref{t:main} without a computer?
+ 
++\begin{remark}\label{r:two}
++For the open cases $(d,k)=(5,3),(8,4),(9,4),(11,5)$ and $(12,5)$ a colouring with $k$ colours, if it exists, has long two-coloured paths. More generally let $k\le1+\frac d2$, and let $\ph$ be a random proper $k$-colouring of $T_d$ whose law is invariant under $\Aut(T_d)$ or under $\Gamma$. Then there are two colours such that the subgraph induced by the vertices with these colours has an infinite component with positive probability (almost surely, if $\ph$ is an FIID colouring). In fact, every neighbour of a vertex $o$ belongs to exactly one pair of colours together with $o$. So the mean numbers of these neighbours have the sum $d$ over all pairs of colours, and the probabilities that $o$ has a colour of the pair have the sum $k-1$. Hence for some pair the mean degree of $o$ in the induced subgraph, given that $o$ belongs to it, is at least $\frac d{k-1}\ge2$. If all components were finite, this mean degree would be less than $2$ by the mass transport principle; see \cite[Exercise~8.10]{LP} and \cite{Hag,BLPS}. The same count shows that an acyclic $k$-colouring of a finite $d$-regular graph needs $k>1+\frac d2$ \cite{FGR}.
++\end{remark}
++
+ \subsection*{Acknowledgments}
+ The proofs in this paper were generated using Grok Bot using Grok Build.
+ 
+@@ -677,6 +681,9 @@
+ \bibitem{BGH}
+ \'A.~Backhausz, B.~Gerencs\'er and V.~Harangi, \emph{Entropy inequalities for factors of IID}, Groups Geom. Dyn. \textbf{13} (2019), no.~2, 389--414; arXiv:1706.04937.
+ 
++\bibitem{BLPS}
++I.~Benjamini, R.~Lyons, Y.~Peres and O.~Schramm, \emph{Group-invariant percolation on graphs}, Geom. Funct. Anal. \textbf{9} (1999), no.~1, 29--66.
++
+ \bibitem{Ber}
+ A.~Bernshteyn, \emph{Measurable versions of the Lov\'asz Local Lemma and measurable graph colorings}, Adv. Math. \textbf{353} (2019), 153--223; arXiv:1604.07349.
+ 
+@@ -701,6 +708,12 @@
+ \bibitem{DZ}
+ W.~Duckworth and M.~Zito, \emph{Large independent sets in random regular graphs}, Theoret. Comput. Sci. \textbf{410} (2009), no.~50, 5236--5243.
+ 
++\bibitem{FGR}
++G.~Fertin, E.~Godard and A.~Raspaud, \emph{Acyclic and $k$-distance coloring of the grid}, Inform. Process. Lett. \textbf{87} (2003), no.~1, 51--58.
++
++\bibitem{Hag}
++O.~H\"aggstr\"om, \emph{Infinite clusters in dependent automorphism invariant percolation on trees}, Ann. Probab. \textbf{25} (1997), no.~3, 1423--1436.
++
+ \bibitem{HW}
+ C.~Hoppen and N.~Wormald, \emph{Local algorithms, regular graphs of large girth, and random regular graphs}, Combinatorica \textbf{38} (2018), no.~3, 619--664; arXiv:1308.0266.
+ 
+@@ -713,6 +726,9 @@
+ \bibitem{LN}
+ R.~Lyons and F.~Nazarov, \emph{Perfect matchings as IID factors on non-amenable groups}, European J. Combin. \textbf{32} (2011), no.~7, 1115--1125; arXiv:0911.0092.
+ 
++\bibitem{LP}
++R.~Lyons and Y.~Peres, \emph{Probability on Trees and Networks}, Cambridge University Press, 2016 (number of the exercise in the authors' corrected online version of August 2026).
++
+ \bibitem{RV}
+ M.~Rahman and B.~Vir\'ag, \emph{Local algorithms for independent sets are half-optimal}, Ann. Probab. \textbf{45} (2017), no.~3, 1543--1577; arXiv:1402.0485.
+ 

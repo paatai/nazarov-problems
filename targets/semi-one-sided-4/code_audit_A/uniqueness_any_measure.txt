@@ -1,0 +1,18 @@
+theta=3.0 set=arc |F|=0.300 (Corollary 5 needs > 0.500), s=0.93, eps=0.0452, r=2, allowed eps <= 0.1667
+  l=3 q_l=27 heads=2 log(1/rho)=47.57: ||v||=5.114e-20 <= product bound 6.226e-20; sqrt2||v||/s^q_l = 5.132e-19; min A(P_i)=3.824 >= alpha=0.184; |Omega(z0)| series/exact=1.000000; |B(z0)|/(dual bound)=3.77e-02; tests ok
+  l=4 q_l=81 heads=2 log(1/rho)=220.82: ||v||=7.601e-92 <= product bound 1.125e-91; sqrt2||v||/s^q_l = 3.840e-89; min A(P_i)=7246.493 >= alpha=0.184; |Omega(z0)| series/exact=1.000000; |B(z0)|/(dual bound)=1.32e-05; tests ok
+theta=3.0 set=holes |F|=0.329 (Corollary 5 needs > 0.500), s=0.95, eps=0.0300, r=2, allowed eps <= 0.1667
+  l=3 q_l=27 heads=2 log(1/rho)=28.68: ||v||=2.673e-12 <= product bound 3.615e-12; sqrt2||v||/s^q_l = 1.510e-11; min A(P_i)=1.059 >= alpha=0.156; |Omega(z0)| series/exact=1.000000; |B(z0)|/(dual bound)=1.79e-01; tests ok
+  l=4 q_l=81 heads=2 log(1/rho)=213.08: ||v||=5.584e-90 <= product bound 7.768e-90; sqrt2||v||/s^q_l = 5.033e-88; min A(P_i)=210.624 >= alpha=0.156; |Omega(z0)| series/exact=1.000000; |B(z0)|/(dual bound)=3.05e-04; tests ok
+theta=2.4 set=holes |F|=0.312 (Corollary 5 needs > 0.500), s=0.95, eps=0.0356, r=2, allowed eps <= 0.1667
+  l=3 q_l=32 heads=3 log(1/rho)=10.93: ||v||=8.493e-05 <= product bound 1.277e-04; sqrt2||v||/s^q_l = 6.200e-04; min A(P_i)=0.633 >= alpha=0.156; |Omega(z0)| series/exact=1.000000; |B(z0)|/(dual bound)=1.70e-01; tests ok
+  l=4 q_l=77 heads=2 log(1/rho)=101.59: ||v||=9.156e-43 <= product bound 1.382e-42; sqrt2||v||/s^q_l = 6.722e-41; min A(P_i)=11.572 >= alpha=0.156; |Omega(z0)| series/exact=1.000000; |B(z0)|/(dual bound)=1.14e-02; tests ok
+theta=2.4 set=dust |F|=0.300 (Corollary 5 needs > 0.500), s=0.95, eps=0.0403, r=2, allowed eps <= 0.1667
+  l=3 q_l=32 heads=3 log(1/rho)=9.66: ||v||=3.030e-04 <= product bound 4.500e-04; sqrt2||v||/s^q_l = 2.212e-03; min A(P_i)=0.625 >= alpha=0.156; |Omega(z0)| series/exact=1.000000; |B(z0)|/(dual bound)=1.33e-01; tests ok
+  l=4 q_l=77 heads=2 log(1/rho)=89.76: ||v||=1.244e-37 <= product bound 1.572e-37; sqrt2||v||/s^q_l = 9.136e-36; min A(P_i)=13.238 >= alpha=0.156; |Omega(z0)| series/exact=1.000000; |B(z0)|/(dual bound)=1.04e-02; tests ok
+theta=2.0 set=arc |F|=0.300 (Corollary 5 needs > 0.667), s=0.96, eps=0.0255, r=3, allowed eps <= 0.1250
+  l=5 q_l=64 heads=3 log(1/rho)=23.77: ||v||=3.123e-10 <= product bound 3.822e-10; sqrt2||v||/s^q_l = 6.022e-09; min A(P_i)=0.935 >= alpha=0.140; |Omega(z0)| series/exact=1.000000; |B(z0)|/(dual bound)=1.26e-01; tests ok
+  l=6 q_l=128 heads=2 log(1/rho)=126.28: ||v||=1.281e-53 <= product bound 1.616e-53; sqrt2||v||/s^q_l = 3.367e-51; min A(P_i)=10.648 >= alpha=0.140; |Omega(z0)| series/exact=1.000000; |B(z0)|/(dual bound)=2.26e-02; tests ok
+theta=2.0 set=dust |F|=0.283 (Corollary 5 needs > 0.667), s=0.96, eps=0.0439, r=3, allowed eps <= 0.1250
+  l=5 q_l=64 heads=3 log(1/rho)=13.79: ||v||=6.700e-06 <= product bound 1.114e-05; sqrt2||v||/s^q_l = 1.292e-04; min A(P_i)=0.664 >= alpha=0.140; |Omega(z0)| series/exact=1.000000; |B(z0)|/(dual bound)=2.31e-01; tests ok
+  l=6 q_l=129 heads=2 log(1/rho)=74.23: ||v||=5.399e-31 <= product bound 8.640e-31; sqrt2||v||/s^q_l = 1.479e-28; min A(P_i)=6.737 >= alpha=0.140; |Omega(z0)| series/exact=0.999999; |B(z0)|/(dual bound)=1.79e-02; tests ok

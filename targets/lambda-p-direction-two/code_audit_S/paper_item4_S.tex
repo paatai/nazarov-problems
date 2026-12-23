@@ -1,0 +1,158 @@
+% Curated by Paata Ivanisvili
+% Paper log-integrability-spectra: exact old and new text for main.tex, written against main.tex with md5 dafbf8d8b7fe8e1bc71d74091c2ec3ef.
+% The task is the replacement of item (4) of Section 1.7. Two variants, use ONE of them:
+%   VARIANT A (recommended): P1 (item (4)) together with P2 (new Section 8.3: Theorem 7 with complete proof), P3 (references), P4, P5. 20 pages.
+%   VARIANT B (short): item (4) with a sketch that rests on the published theorem [DJR, Theorem 5.2(b)], and the reference [DJR]. No new section.
+% Both were compiled in a copy of the paper: no errors, no warnings, no overfull boxes. Variant A as a patch: paper_item4_S.diff (patch -p1).
+
+% ######################################## VARIANT A
+% ====================================================================================================
+% P1. Section 1.7, item (4): the exact replacement.
+% --- OLD (occurs exactly once)
+\item[(4)] \emph{One set for all $q>4$.} The set in Theorem~\ref{thm:kis} depends on $q$. We do not know whether there is one set that satisfies (c)$_p$ for all $p>2$ and is not a $\Lambda(q)$-set for any $q>4$.
+% --- NEW
+\item[(4)] \emph{One set with $R(\Lambda)<\infty$ for all $q>4$.} The set in Theorem~\ref{thm:kis} depends on $q$. By Theorem~\ref{thm:one} below there is one $\Lambda(4)$-set that satisfies \eqref{eq:sqrt} and is not a $\Lambda(q)$-set for any $q>4$, but its construction gives no bound for $R(\Lambda)$. We do not know whether there is one set $\Lambda$ with $R(\Lambda)<\infty$ that satisfies (c)$_p$ for all $p>2$ and is not a $\Lambda(q)$-set for any $q>4$.
+
+% ====================================================================================================
+% P2. New Section 8.3 (statement and complete proof), before the subsection "Powers of the logarithm".
+% --- OLD (occurs exactly once)
+\subsection{Powers of the logarithm}
+In the situation of
+% --- NEW
+\subsection{One set for all \texorpdfstring{$q>4$}{q>4}}\label{ss:oneset}
+
+\begin{theorem}\label{thm:one}
+There is a $\Lambda(4)$-set $\Lambda$ of positive integers that satisfies \eqref{eq:sqrt}, hence $K_p(\Lambda)<\infty$ for every $p>2$, and is not a $\Lambda(q)$-set for any $q>4$.
+\end{theorem}
+
+The sets of Lemma~\ref{lem:sets} are not sufficient here, because $n\to\infty$ and $\gamma\to0$ as $q\to4$. We take $n=2$ and replace them by random subsets of the cube $\{0,1\}^r$.
+
+\begin{lemma}\label{lem:cube}
+There are absolute constants $K_0$ and $r_0$ such that for every integer $r\ge r_0$ there is a set $F_r\subset\{0,1\}^r$ with the following properties.
+\begin{enumerate}
+\item[(i)] $\lambda_4(F_r)\le K_0$.
+\item[(ii)] Any two distinct points of $F_r$ have Hamming distance at least $r/25$.
+\item[(iii)] $\|f_{F_r}\|_q\ge\frac12\varrho_q^r\,|F_r|^{1/2}$ for every $q>4$, where $\varrho_q=\|1+z\|_q/\|1+z\|_4>1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $B=\{0,1\}^r$, $N=2^r$ and $c(s)=\|1+z\|_s/\sqrt2$. We have $\int_\T|1+z|^s\,d\mu=\Gamma(s+1)/\Gamma(\frac s2+1)^2$, so $\|1+z\|_4^4=6$ and $c(4)^4=\frac32$. If $s\ge2$ and $|a|^2+|b|^2=1$, then $\|a+bz\|_s^s=\int_\T(1+2|ab|\cos\theta)^{s/2}\,d\mu(\theta)$ is largest for $|a|=|b|$, because $t\mapsto\int_\T(1+t\cos\theta)^{s/2}\,d\mu(\theta)$ is convex and even. So $\lambda_s(\{0,1\})=c(s)$, and by Minkowski's inequality $\lambda_s(B)\le c(s)^r$. Let $\delta=c(4)^{-2r}=(2/3)^{r/2}$, let $\xi_m$, $m\in B$, be independent random variables with values in $\{0,1\}$ and mean $\delta$, and let $F=\{m\in B:\xi_m=1\}$. The main step is the estimate
+\begin{equation}\label{eq:EF}
+\EE\lambda_4(F)^2\le K_1\qquad\text{for all large }r,
+\end{equation}
+where $K_1$ is an absolute constant. It is a special case of a theorem of Demeter, Jung and Ryou \cite[Theorem~5.2(b)]{DJR}. We give a direct proof, which follows \cite[Section~2]{Tal}. Let $A=2^{\beta r}$ with $\beta=0.55$, and let $\hat h(m)=\EE h\bar z^m$. By duality $\lambda_4(F)^2$ is the supremum of $\sum_{m\in F}|\hat h(m)|^2$ over all $h$ with $\|h\|_{4/3}\le1$. Put
+\[
+H_a=\{h:\|h\|_{4/3}\le1,\ \|h\|_\infty\le A\},\qquad H_b=\{h:\|h\|_{4/3}\le1,\ \PP(h\ne0)\le A^{-4/3}\},
+\]
+and let $S_a$, $S_b$ be the suprema of $\sum_{m\in F}|\hat h(m)|^2$ over $H_a$ and $H_b$. If $\|h\|_{4/3}\le1$, then $h\one_{\{|h|\le A\}}\in H_a$ and $h\one_{\{|h|>A\}}\in H_b$ by Chebyshev's inequality. So $\lambda_4(F)^2\le2S_a+2S_b$.
+
+\emph{The mean of $S_a$.} Let $2<s<4$ and $\frac1t=1-\frac1s$. For $h\in H_a$ we have $\|h\|_t\le A^{1-4/(3t)}=A^{(4-s)/(3s)}$. Hence $\tau:=\sup_{h\in H_a}\sum_{m\in B}|\hat h(m)|^2\le c(s)^{2r}A^{2(4-s)/(3s)}$, and
+\[
+(\delta\tau)^{1/2}\le2^{\Theta(s)r},\qquad\Theta(s)=\log_2\frac{\|1+z\|_s}{\|1+z\|_4}+\beta\,\frac{4-s}{3s}.
+\]
+We have $\Theta(4)=0$ and $\Theta'(4)=\frac1{\log2}\bigl(\frac7{48}-\frac{\log6}{16}\bigr)-\frac\beta{12}$. This is positive if $\beta<\frac{7-3\log6}{4\log2}=0.58599\ldots$. So there is $s<4$ with $\Theta(s)<0$; for example, $\Theta(3.66)=-0.00054\ldots$. We fix this $s$ and put $\eta=-\Theta(s)$. Then $\delta\tau\le N^{-2\eta}$.
+
+We apply \cite[Theorem~1.3]{Tal} with $\theta=2$ to the real vector space $X$ of all functions with spectrum in $B$, to the $N$ vectors $z^m$, $m\in B$, and to the norms $\|f\|=\sup_{h\in H_a}|\EE f\bar h|$ and $\|f\|_4\ge\|f\|$. (If $f\ne0$, then $f/\|f\|_\infty\in H_a$ and $\|f\|>0$. So the first norm is indeed a norm.) For complex numbers $|x+y|^4+|x-y|^4\le2|x|^4+12|x|^2|y|^2+2|y|^4$. Hence $\|x+y\|_4+\|x-y\|_4\le2(1+3\|y\|_4^2)^{1/2}\le2+3\|y\|_4^2$ if $\|x\|_4=1$, so the norm $\|\cdot\|_4$ is $2$-smooth with a constant that does not depend on $r$. The set $H_a$ is convex, weakly compact in $L^{4/3}(\T^r)$ and invariant under multiplication by unimodular constants. So, by the bipolar theorem, the unit ball of the dual space of $(X,\|\cdot\|)$ consists of the functionals $f\mapsto\re\EE f\bar h$, $h\in H_a$, whose values at $z^m$ are $\re\hat h(m)$. The number $\tau'=\sup_{h\in H_a}\sum_{m\in B}(\re\hat h(m))^2$ satisfies $1\le\tau'\le\tau$. The theorem says that
+\[
+\EE\sup_{h\in H_a}\sum_{m\in B}\xi_m'(\re\hat h(m))^2\le\frac K\eta
+\]
+for independent variables $\xi_m'$ with values in $\{0,1\}$ and mean $\delta'=(\tau'(\log N)^KN^\eta)^{-1}$, where $K$ is an absolute constant. For large $r$ we have $\delta\le\tau^{-1}N^{-2\eta}\le\delta'$, and the left side is a nondecreasing function of the mean. So the same bound holds for the variables $\xi_m$. Since $iH_a=H_a$, it also holds for the imaginary parts, and $\EE S_a\le2K/\eta$.
+
+\emph{The mean of $S_b$.} Here we use the method of Gin\'e and Zinn \cite{GZ}. For $h\in H_b$ we have $|\hat h(m)|\le\|h\|_1\le A^{-1/3}$ by H\"older's inequality. Let $\sigma_m$, $m\in B$, be independent random signs that are independent of $F$, and let $G=\sum_{m\in F}\sigma_mz^m$. By symmetrization
+\[
+\EE S_b\le\delta\sup_{h\in H_b}\sum_{m\in B}|\hat h(m)|^2+2\,\EE\sup_{h\in H_b}\Bigl|\sum_{m\in F}\sigma_m|\hat h(m)|^2\Bigr| .
+\]
+The first term is at most $\delta c(4)^{2r}=1$. We apply the contraction principle \cite[Theorem~4.12]{LT} to the function $x^2$ on the interval $[-A^{-1/3},A^{-1/3}]$, separately for the real and the imaginary parts of $\hat h(m)$. This bounds the second term by $CA^{-1/3}\,\EE\sup_{h\in H_b}|\EE_zh\overline G|$, where $\EE_z$ is the mean over $\T^r$. By H\"older's inequality, for $v=4+\log A$,
+\[
+\sup_{h\in H_b}|\EE_zh\overline G|\le\sup_{\PP(E)\le A^{-4/3}}\|G\one_E\|_4\le A^{-\frac13+\frac4{3v}}\|G\|_v\le CA^{-1/3}\|G\|_v ,
+\]
+and Khintchine's inequality bounds the mean of $\|G\|_v$ for given $F$ by $C(v|F|)^{1/2}$. Since $\EE|F|=\delta N=(4/\sqrt6)^r$, we get
+\[
+\EE S_b\le1+C(1+r)^{1/2}A^{-2/3}(\delta N)^{1/2},\qquad A^{-2/3}(\delta N)^{1/2}=2^{-(\frac23\beta-0.35375\ldots)r}.
+\]
+This is bounded, because $\frac23\beta>0.36$. The proof of \eqref{eq:EF} is complete.
+
+\emph{The sets $F_r$.} Let $r$ be large. By \eqref{eq:EF}, $\lambda_4(F)^2\le4K_1$ with probability at least $\frac34$, and with probability close to $1$ we have $|F|\ge\frac12\delta N$. For a given point of $B$ there are at most $2^{0.2423r}$ points of $B$ at distance less than $r/25$, and $\delta\le2^{-0.2924r}$. So the mean number of pairs of distinct points of $F$ at distance less than $r/25$ is at most $2^{-0.05r}\delta N$, and with probability close to $1$ there are at most $\frac14\delta N$ such pairs. We choose a set $F$ for which all this is true and remove one point of each of these pairs. The remaining set $F_r$ has the properties (i) with $K_0=2K_1^{1/2}$ and (ii), and $|F_r|\ge\frac14(4/\sqrt6)^r$.
+
+Let $q>4$, $q'=\frac q{q-1}$ and $\phi(z)=2\|1+z\|_q^{-q}\,|1+z|^{q-2}(1+z)$. On $\T$ we have $\phi(z)=z\overline{\phi(z)}$ and $\phi(\bar z)=\overline{\phi(z)}$, so the coefficients of $\phi$ at the frequencies $0$ and $1$ are real and equal. Their sum is $\int_\T\phi(z)(1+\bar z)\,d\mu=2$, so both are equal to $1$. Moreover $\|\phi\|_{q'}=2/\|1+z\|_q$. We test $f_{F_r}$ with $\prod_j\phi(z_j)$ as in the proof of Lemma~\ref{lem:box} and get
+\[
+\frac{\|f_{F_r}\|_q}{|F_r|^{1/2}}\ge|F_r|^{1/2}\Bigl(\frac{\|1+z\|_q}2\Bigr)^r\ge\frac12\Bigl(\Bigl(\frac4{\sqrt6}\Bigr)^{1/2}\frac{\|1+z\|_q}2\Bigr)^r=\frac12\Bigl(\frac{\|1+z\|_q}{6^{1/4}}\Bigr)^r=\frac12\,\varrho_q^r .\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:one}]
+By Theorem~\ref{thm:small} with $n=2$ and $\kappa=\frac1{25}$ we have $\PP(|f|\le\eps\|f\|_2)\le8K_0^4\,\eps^\gamma$ for all $r\ge r_0$, all $f\not\equiv0$ with $\spec f\subset F_r$ and all $0<\eps\le1$, where $\gamma=\frac1{100\log3}$. We repeat the construction of Section~\ref{s:glue} with $n=2$, $r_j=r_0+j$ and $E_j=F_{r_j}$. The proof of \eqref{eq:sqrt} in Section~\ref{ss:a} remains valid with $A=8K_0^4$ in Lemma~\ref{lem:sum}. The proof of (c) and Lemma~\ref{lem:cube}(iii) give functions $g_j$ with $\spec g_j\subset\Lambda$ and $\|g_j\|_2=1$ which do not depend on $q$, such that $\|g_j\|_q\ge\frac12\varrho_q^{r_j}-\frac12\to\infty$ as $j\to\infty$ for every $q>4$.
+
+It remains to show that $\Lambda$ is a $\Lambda(4)$-set. Let $f=\sum_jw_jf_j$ be as in \eqref{eq:rep}. All digits are $0$ or $1$ and $q_l\ge4$, so $\lambda_1+\lambda_2=\lambda_3+\lambda_4$ with $\lambda_i\in\Lambda$ holds if and only if $d(\lambda_1)+d(\lambda_2)=d(\lambda_3)+d(\lambda_4)$ for the digit sequences. Hence $\|f\|_4$ does not change if the functions $z_l=e^{iQ_lx}$ are replaced by independent variables that are uniformly distributed on the unit circle. For these variables we first take the mean over the $w_j$ and get
+\[
+\|f\|_4^4=\sum_j\|f_j\|_4^4+2\sum_{i\ne j}\|f_i\|_2^2\,\|f_j\|_2^2\le(K_0^4+2)\,\|f\|_2^4 .
+\]
+For general $f\in L^2(\T)$ with $\spec f\subset\Lambda$ we use Fej\'er means and Fatou's lemma.
+\end{proof}
+
+\subsection{Powers of the logarithm}
+In the situation of
+
+% ====================================================================================================
+% P3. References: new entries [DJR], [GZ], [LT].
+% --- OLD (occurs exactly once)
+\bibitem{Dur}
+% --- NEW
+\bibitem{DJR}
+C.~Demeter, H.~Jung and D.~Ryou, \emph{Maximal $\Lambda(p)$-subsets of manifolds}, Mathematika \textbf{71} (2025), no.~3, Paper No.~e70026; arXiv:2411.04248.
+
+\bibitem{Dur}
+
+% ====================================================================================================
+% P3 (continued).
+% --- OLD (occurs exactly once)
+\bibitem{Haj}
+% --- NEW
+\bibitem{GZ}
+E.~Gin\'e and J.~Zinn, \emph{Some limit theorems for empirical processes}, Ann. Probab. \textbf{12} (1984), no.~4, 929--989.
+
+\bibitem{Haj}
+
+% ====================================================================================================
+% P3 (continued).
+% --- OLD (occurs exactly once)
+\bibitem{LL}
+% --- NEW
+\bibitem{LT}
+M.~Ledoux and M.~Talagrand, \emph{Probability in Banach Spaces}, Ergebnisse der Mathematik und ihrer Grenzgebiete (3) \textbf{23}, Springer-Verlag, Berlin, 1991.
+
+\bibitem{LL}
+
+% ====================================================================================================
+% P4. Section 1.3, after Theorem 4: one sentence that points to the new theorem.
+% --- OLD (occurs exactly once)
+The rate in \eqref{eq:sqrt} is discussed in Remark~\ref{rem:rate}.
+% --- NEW
+The rate in \eqref{eq:sqrt} is discussed in Remark~\ref{rem:rate}. The set $\Lambda$ depends on $q$. In Section~\ref{ss:oneset} we construct one $\Lambda(4)$-set with the property (a) that is not a $\Lambda(q)$-set for any $q>4$.
+
+% ====================================================================================================
+% P5. Section 1.5, last paragraph (novelty).
+% --- OLD (occurs exactly once)
+New as far as we know are Theorems~\ref{thm:havin}, \ref{thm:eps}, \ref{thm:kis} and~\ref{thm:small} with their corollaries,
+% --- NEW
+New as far as we know are Theorems~\ref{thm:havin}, \ref{thm:eps}, \ref{thm:kis}, \ref{thm:small} and~\ref{thm:one} with their corollaries,
+
+% ######################################## VARIANT B
+% ====================================================================================================
+% B1. Section 1.7, item (4): short replacement.
+% --- OLD (occurs exactly once)
+\item[(4)] \emph{One set for all $q>4$.} The set in Theorem~\ref{thm:kis} depends on $q$. We do not know whether there is one set that satisfies (c)$_p$ for all $p>2$ and is not a $\Lambda(q)$-set for any $q>4$.
+% --- NEW
+\item[(4)] \emph{One set with $R(\Lambda)<\infty$ for all $q>4$.} The set in Theorem~\ref{thm:kis} depends on $q$. If one does not ask for $R(\Lambda)<\infty$, one set is enough: there is a $\Lambda(4)$-set that satisfies \eqref{eq:sqrt} and is not a $\Lambda(q)$-set for any $q>4$. To see this, one uses the construction of Section~\ref{s:glue} with $n=2$ and with random sets $F\subset\{0,1\}^r$ that contain every point independently with probability $(2/3)^{r/2}$. By a theorem of Demeter, Jung and Ryou \cite[Theorem~5.2(b)]{DJR}, $\lambda_4(F)$ is bounded by an absolute constant with probability at least $\frac12$. For large $r$ one can remove at most half of the points of $F$ such that the remaining points have pairwise Hamming distances at least $r/25$, and then duality gives $\lambda_q\ge\frac12(\|1+z\|_q/\|1+z\|_4)^r$ for the set of the remaining points and all $q>4$. We do not know whether there is one set $\Lambda$ with $R(\Lambda)<\infty$ that satisfies (c)$_p$ for all $p>2$ and is not a $\Lambda(q)$-set for any $q>4$.
+
+% ====================================================================================================
+% B2. Reference [DJR].
+% --- OLD (occurs exactly once)
+\bibitem{Dur}
+% --- NEW
+\bibitem{DJR}
+C.~Demeter, H.~Jung and D.~Ryou, \emph{Maximal $\Lambda(p)$-subsets of manifolds}, Mathematika \textbf{71} (2025), no.~3, Paper No.~e70026; arXiv:2411.04248.
+
+\bibitem{Dur}
+

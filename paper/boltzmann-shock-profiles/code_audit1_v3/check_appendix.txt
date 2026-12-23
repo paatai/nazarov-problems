@@ -1,0 +1,8 @@
+(A.7) with the weight of A.2: min of (mean - 8/7 Psi(S))/Psi(S) = 2.6e-08 (>= 0 up to quadrature)
+(A.10): min of (I - bound)/scale = 5.4e-08 (>= 0)
+(A.12): relative error 3.0e-08;  (A.13): constants 7.50 and 3.14
+(A.14), error for one pair divided by |v_*| z^2/(N+z): max 3.16 (bounded)
+A.4: max of |v'|^2/z - ((1+mu)/2+3 lambda) = -3.0e-04 (<= 0)
+A.4 (4): C4 = 4.56, bound omega_0 K_0^k/k^2 for k < 300: True
+Lemma 9.2: max quotient 1.25 (Monte Carlo)
+optional_2, (vi): min of production - (m2/2 - 1/2 - (2 m2)^(1/2)) = 0.97, - (m2/4 - 3) = 1.83 (>= 0)

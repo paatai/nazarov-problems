@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+Output of lemma52.py (Lemma 5.2 of constructor_A6.md, d = 2, uniform spectral density on a disc)
+L=20 n_I=20: E=1.04 E*=3.43; |G|_HS^2/(3n)=0.310; sum sup b_p^2=3.07 vs E+E*=4.48; sum <Gamma w_p,w_p>=3.00 <= 18E=18.80; tr((1-P)Gamma)=2.00 <= 6E=6.27
+L=40 n_I=40: E=0.98 E*=2.35; |G|_HS^2/(3n)=0.319; sum sup b_p^2=2.60 vs E+E*=3.33; sum <Gamma w_p,w_p>=2.63 <= 18E=17.70; tr((1-P)Gamma)=2.02 <= 6E=5.90
+L=40 n_I=120: E=10.45 E*=28.97; |G|_HS^2/(3n)=0.280; sum sup b_p^2=28.05 vs E+E*=39.42; sum <Gamma w_p,w_p>=29.27 <= 18E=188.07; tr((1-P)Gamma)=18.09 <= 6E=62.69
+L=60 n_I=200: E=10.40 E*=29.30; |G|_HS^2/(3n)=0.312; sum sup b_p^2=23.36 vs E+E*=39.70; sum <Gamma w_p,w_p>=25.10 <= 18E=187.17; tr((1-P)Gamma)=11.44 <= 6E=62.39

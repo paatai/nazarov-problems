@@ -1,0 +1,15 @@
+(1) energy per site 0.4985827142, spectral expression 0.4985827142
+(2) E(J(v)) - E(J(-v)) = -9.18e-41
+(3) N=7 l=2: (error in (2.16))/lam^3, energy/lam^6 for (x-x0)^4: [('0.04673', '0.085786'), ('0.04688', '0.085771')]
+(3) N=4 l=2: (error in (2.16))/lam^3, energy/lam^6 for (x-x0)^4: [('0.04423', '0.062499'), ('0.0442', '0.0625')]
+(3) N=9 l=4: (error in (2.16))/lam^3, energy/lam^6 for (x-x0)^4: [('0.04683', '0.062852'), ('0.04692', '0.062852')]
+(4) zeros at l=[4], edges 1 1: Q_A = 18.639186, right side of (4.1) = 18.639526
+(4) zeros at l=[3], edges 1 0: Q_A = 0.53834974, right side of (4.1) = 0.53839909
+(4) zeros at l=[2, 3, 5], edges 1 1: Q_A = 1121.4094, right side of (4.1) = 1121.4249
+(4) zeros at l=[1, 3], edges 0 0: Q_A = 26.135334, right side of (4.1) = 26.135334
+(5) lam=0.02: H/lam^3 = 1.76964, predicted 1.77346 (without the cross term 3.64507)
+(5) lam=0.01: H/lam^3 = 1.7707, predicted 1.77346 (without the cross term 3.64507)
+(5) lam=0.005: H/lam^3 = 1.77187, predicted 1.77346 (without the cross term 3.64507)
+(6) H_A = 3.87145631431, Q/2 = 3.87145631431
+(7) lam=0.02: q_h/lam^3 against P|N_h|/lam^3 for h=2,4,5: ['12.3632/12.316', '24.0552/23.9183', '58.041/57.8538']
+(7) lam=0.01: q_h/lam^3 against P|N_h|/lam^3 for h=2,4,5: ['12.3277/12.316', '23.9524/23.9183', '57.9004/57.8538']

@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+N029, question (b). Claims: ||M_lambda f||_p^p >= (1+c(n,p) lambda^2)||f||_p^p for all n, p>1, all symmetric convex bodies and 0<lambda<=1;
+for balls, n>=3, p>n/(n-2), the gain is of the exact order lambda^2 as lambda->0; at p=n/(n-2) it is between c lambda^2 and (1+lambda)^n-1.
+Time: 01:07 PT, December 22, 2026
+md5 constructor_A.md: 69b2b2d989201ca1b0866fe9699d1fbf
+md5 blind_statements_A.md: 635b6c82e1e93f52c9d1ca60e252fab5

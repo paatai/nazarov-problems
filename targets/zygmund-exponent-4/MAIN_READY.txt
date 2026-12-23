@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+Target zygmund-exponent-4 (problem N133, optimal exponent beta* in the quantitative Zygmund theorem). Constructor A. PARTIAL: beta* stays in [1,2]; everything below is proved.
+1. (Lemma 1, tool) In an approximate recurrence of order n with unit coefficient vector, the values at N unknown positions, anywhere, are bounded by the residuals and the values within distance n of them, with a loss (Cn)^(2N).
+2. (Theorem 2) Dust: an arc I minus holes at L scales d_1 > ... > d_L, at most one hole of relative size <= rho_j <= 1/64 in each d_j-cell, at ARBITRARY positions; mu = |E|, A = |I|/mu, d_1 <= mu/4, integer ratios Q_j >= 8A. Then log C(E,Lambda) <= C[(R/mu)(1 + A sum rho_j + A sum 1/Q_j) + L] log(2AR/mu).
+3. (Corollary 3) Problem 8.4 of paper zygmund-exponent (random dust, L <= n scales, holes of relative size 1/(n+1), ratios >= n): log C = O(n log n) with probability >= 1 - 9 d_1/|I|, and O(A n log(2An)) for every placement.
+4. (Proposition 4) General sets: points outside E whose missing positions along a progression form clusters of <= N elements can be filled at cost (Cn)^(2N).
+Open: beta* < 2 for all sets; dust with L >> n irregular scales or bounded ratios of scales.
+Time: 11:28 PT, 22 December 2026
+md5 of constructor_A.md: 0ab722f300847d65e66a4d826f675eec

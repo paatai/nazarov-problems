@@ -1,0 +1,18 @@
+Curated by Paata Ivanisvili
+(1) (2.11) holds identically: True
+(2) N=6, l=(1, 2, 3): <T_3(y)> from energies 0.45355377, from (2.14), (2.17): 0.45355377
+(2) N=7, l=(1, 2, 4): <T_3(y)> from energies 0.0089884588, from (2.14), (2.17): 0.0089884588
+(2) N=5, l=(2, 4, 1): <T_3(y)> from energies -11.976828, from (2.14), (2.17): -11.976828
+(3) Lemma 2.7: <T_3(y)> = 4.25e-16 (must be 0); linear part in V 0.33081153, <K(y) a(S)V> = 0.33081153
+(4) discriminant - trace: 5.35e-51;  energy(v)-energy(-v): 1.07e-50
+(5) t=1/40: max_h |q_h/Pi - P|v_h-N_h||/t^5 = 1532.0
+(5) t=1/80: max_h |q_h/Pi - P|v_h-N_h||/t^5 = 1542.0
+(5) t=1/160: max_h |q_h/Pi - P|v_h-N_h||/t^5 = 1544.5
+(6a) A=(x-sqrt2)^6, t=1/50: E/t^6 for alpha 513.19, E/t^8 for alpha' 164.37
+(6a) A=(x-sqrt2)^6, t=1/100: E/t^6 for alpha 512.3, E/t^8 for alpha' 161.09
+(6b) A=(2-x)^2(x-1)^4, t=1/50, s=t^1.25: E/(t^2 s^4) for alpha 3482.4, E/(t^8+s^6) for alpha' 102.12
+(6b) A=(2-x)^2(x-1)^4, t=1/100, s=t^1.25: E/(t^2 s^4) for alpha 3469.5, E/(t^8+s^6) for alpha' 101.53
+(7) c=0.0: E/r^4 at r=1/50, 1/100: ['0.50007', '0.50002']
+(7) c=0.5: E/r^4 at r=1/50, 1/100: ['2.5001e-5', '6.25e-6']
+(7) c=1.0: E/r^4 at r=1/50, 1/100: ['0.49993', '0.49998']
+(8) H_A - Q/2 = 2.67e-50

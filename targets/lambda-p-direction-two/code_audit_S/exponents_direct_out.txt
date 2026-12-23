@@ -1,0 +1,13 @@
+b0 = 0.5859944460148188  closed form 0.5859944460148188  sd per coordinate 0.6684884370279409
+r=  50  mass of |h|^{4/3} on {|h|<=2^{br}}: b=0.50: 0.177  b=0.55: 0.330  b=0.586: 0.479  b=0.65: 0.742
+r= 200  mass of |h|^{4/3} on {|h|<=2^{br}}: b=0.50: 0.038  b=0.55: 0.213  b=0.586: 0.493  b=0.65: 0.914
+r= 800  mass of |h|^{4/3} on {|h|<=2^{br}}: b=0.50: 0.000  b=0.55: 0.077  b=0.586: 0.487  b=0.65: 0.998
+b=0.5310  min over s of log2 bracket = -1.294e-03 at s=3.492 ;  Step 3 exponent -0.0002
+b=0.5400  min over s of log2 bracket = -8.964e-04 at s=3.572 ;  Step 3 exponent -0.0062
+b=0.5500  min over s of log2 bracket = -5.431e-04 at s=3.662 ;  Step 3 exponent -0.0129
+b=0.5700  min over s of log2 bracket = -1.050e-04 at s=3.848 ;  Step 3 exponent -0.0262
+b=0.5800  min over s of log2 bracket = -1.459e-05 at s=3.942 ;  Step 3 exponent -0.0329
+b=0.5850  min over s of log2 bracket = -3.989e-07 at s=3.990 ;  Step 3 exponent -0.0362
+b=0.5859  min over s of log2 bracket = 1.371e-09 at s=3.998 ;  Step 3 exponent -0.0368
+b=0.5861  min over s of log2 bracket = 3.454e-08 at s=3.998 ;  Step 3 exponent -0.0370
+b=0.5900  min over s of log2 bracket = 6.813e-07 at s=3.998 ;  Step 3 exponent -0.0396

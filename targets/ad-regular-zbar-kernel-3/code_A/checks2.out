@@ -1,0 +1,4 @@
+(1) derivative of I_j in zeta, relative error: 1.3e-08
+(2) disc: g' error 1.4e-07
+    moments int C^i g^j dC: 4.0e-16
+(3) integers: periods of the law 7.9e-16; zeta-dependence of the bilinear identity, relative error 1.0e-12

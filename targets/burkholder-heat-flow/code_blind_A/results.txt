@@ -1,0 +1,33 @@
+Curated by Paata Ivanisvili
+
+== check_heat_flow.py
+p = [1.2, 1.5, 3.0, 4.0, 6.0]
+radial control (f0 without the two bubbles), I(t): {0.01: [-0.0, -0.0, 0.0, 0.0, 0.0], 0.1: [0.0, 0.0, 0.0, 0.0, 0.0]}
+t=0.003   I(t) =  1.74627e-08  1.36635e-08  1.10186e-07  4.43217e-07  2.24257e-06    ratio to large-t prediction:   0.000   0.000   0.000   0.000   0.000
+t=0.01    I(t) =  6.21981e-06  4.87795e-06  3.99077e-05  1.62537e-04  8.49480e-04    ratio to large-t prediction:   0.000   0.000   0.000   0.000   0.000
+t=0.03    I(t) =  2.08533e-05  1.60715e-05  1.20758e-04  4.65333e-04  2.17940e-03    ratio to large-t prediction:   0.016   0.009   0.001   0.000   0.000
+t=0.06    I(t) =  7.94144e-06  5.95467e-06  3.93503e-05  1.40142e-04  5.67526e-04    ratio to large-t prediction:   0.110   0.079   0.014   0.004   0.000
+t=0.1     I(t) =  2.20637e-06  1.58452e-06  8.54266e-06  2.68099e-05  8.57031e-05    ratio to large-t prediction:   0.261   0.209   0.064   0.028   0.005
+t=0.2     I(t) =  2.35340e-07  1.52192e-07  4.95645e-07  1.12828e-06  1.94711e-06    ratio to large-t prediction:   0.511   0.453   0.238   0.150   0.057
+t=0.5     I(t) =  7.51278e-09  3.96019e-09  4.74301e-09  5.63088e-09  2.71281e-09    ratio to large-t prediction:   0.766   0.728   0.555   0.456   0.301
+t=1.0     I(t) =  4.67329e-10  2.05095e-10  9.92674e-11  6.48761e-11  9.57800e-12    ratio to large-t prediction:   0.875   0.853   0.743   0.672   0.543
+t=2.0     I(t) =  2.71632e-11  9.80549e-12  1.79859e-12  6.17563e-13  2.53244e-14    ratio to large-t prediction:   0.935   0.923   0.862   0.819   0.735
+t=4.0     I(t) =  1.54721e-12  4.56246e-13  3.03299e-14  5.33793e-15  5.77024e-17    ratio to large-t prediction:   0.979   0.972   0.930   0.906   0.858
+
+== check_degree.py
+t = 0.06  s0 = lambda_1(0) = 1.0015296376256235
+s=0.9515: E_t(s) from L-det = 1.086486e-04   minus signed area inside the caustic = 1.086486e-04   (caustic radius 1.18e-02)
+s=1.0000: E_t(s) from L-det = 5.632679e-07   minus signed area inside the caustic = 5.632679e-07   (caustic radius 4.60e-03)
+s=0.8000: E_t(s) from L-det = 3.543973e-05   minus signed area inside the caustic = 3.543973e-05   (caustic radius 7.70e-03)
+s=0.6000: E_t(s) from L-det = 3.387142e-06   minus signed area inside the caustic = 3.387142e-06   (caustic radius 2.58e-03)
+s=0.4000: E_t(s) from L-det = 4.605967e-08   minus signed area inside the caustic = 4.605961e-08   (caustic radius 3.17e-04)
+s=0.2000: E_t(s) from L-det = 5.504321e-14   minus signed area inside the caustic = 5.729019e-14   (caustic radius 3.78e-07)
+max lambda_1 on the grid: 1.0015293610300318 ; lambda_1 decreasing along rays: True
+min over the s-nodes of E_t(s): 4.206648883833948e-14
+p=1.5: c_p int s^(p-1) E_t(s) ds = 5.9546681e-06    I(t) = 5.9546676e-06
+p=3.0: c_p int s^(p-1) E_t(s) ds = 3.9350338e-05    I(t) = 3.9350335e-05
+p=4.0: c_p int s^(p-1) E_t(s) ds = 1.4014170e-04    I(t) = 1.4014169e-04
+gradient descent from (0.7+0.1j): z=0.000000+0.873530j, |grad|=5.1e-15, Hessian eigenvalues 1.6514e-03, 4.6415e-01
+gradient descent from (-0.7+0.1j): z=-0.000000+0.873530j, |grad|=5.1e-15, Hessian eigenvalues 1.6514e-03, 4.6415e-01
+gradient descent from (0.1+0.7j): z=0.000000+0.873530j, |grad|=6.6e-16, Hessian eigenvalues 1.6514e-03, 4.6415e-01
+gradient descent from (0.1-0.7j): z=0.000000-0.873530j, |grad|=6.6e-16, Hessian eigenvalues 1.6514e-03, 4.6415e-01

@@ -1,0 +1,8 @@
+Part 1: 91 coefficients, |beta|<=200.0; vertex sum of VL = 26 p_14 (identity between 9 monomials); all linear conditions hold exactly.
+Part 2: r>=16, Re w>=-5/2: 2cos(phi/2) Phi/r^(21/2) >= 5e-05 (325 rectangles; smallest certified bound 5.12e-05; Stirling error 8.2e-09). time 1s
+Part 3: n=0,...,37, |w|<=16: Phi>0 (17149 intervals; smallest value of Gamma(13/2)Phi/(|z-1|^2|z-2|^2(|z|^2+4)^(13/4)) at a midpoint, for n=3,5 divided by 1+eta^-2, 0.0451 at (n,eta)=(3, 0.0001220703125)). time 16s
+ALL CHECKS PASSED: m_n(tau)>0 for all n>=0, tau != 0.
+Part 1: 91 coefficients, |beta|<=200.0; vertex sum of VL = 26 p_14 (identity between 9 monomials); all linear conditions hold exactly.
+Part 2: r>=24, Re w>=-5/2: 2cos(phi/2) Phi/r^(21/2) >= 5e-05 (203 rectangles; smallest certified bound 0.000201; Stirling error 4.0e-11). time 1s
+Part 3: n=0,...,53, |w|<=24: Phi>0 (34754 intervals; smallest value of Gamma(13/2)Phi/(|z-1|^2|z-2|^2(|z|^2+4)^(13/4)) at a midpoint, for n=3,5 divided by 1+eta^-2, 0.0451 at (n,eta)=(3, 0.0001220703125)). time 31s
+ALL CHECKS PASSED: m_n(tau)>0 for all n>=0, tau != 0.

@@ -1,0 +1,54 @@
+--- a/main_v2.tex
++++ b/main_v2.tex
+@@ -109,7 +109,7 @@
+ Away from the ball we have an answer for a class of bodies. A \emph{zonoid} is a limit, in the Hausdorff metric, of finite Minkowski sums of segments; for an origin-symmetric convex body $K$ let $K^\circ$ be its polar body.
+ 
+ \begin{mainthm}[polars of zonoids]\label{thm3}
+-Let $K\subset\R^3$ be an origin-symmetric convex body whose polar body $K^\circ$ is a zonoid. If $\per_K$ is constant, then $K$ is a ball. Moreover, there is $\eps'>0$ such that $K=B$ for every origin-symmetric convex body $K\subset\R^3$ with $\per_K\equiv2\pi$ whose Hausdorff distance from some body with this property is at most $\eps'$.
++Let $K\subset\R^3$ be an origin-symmetric convex body whose polar body $K^\circ$ is a zonoid. If $\per_K$ is constant, then $K$ is a ball. Moreover, there is $\eps'>0$ with the following property. If $K\subset\R^3$ is an origin-symmetric convex body with $\per_K\equiv2\pi$, and if the Hausdorff distance of $K$ from some origin-symmetric convex body whose polar body is a zonoid is at most $\eps'$, then $K=B$.
+ \end{mainthm}
+ 
+ The polar body $K^\circ$ is a zonoid if and only if $K$ is the unit ball of a three-dimensional subspace of $L^1$ \cite{Bol69,Kol05}. The class contains all ellipsoids, the unit balls of $\ell_p^3$ for $1\le p\le2$, and the polars of zonotopes, for example the octahedron and the cuboctahedron. One half of the proof works for every body with constant section perimeters. Let $\avg$ denote the mean over the sphere. If $K$ is an origin-symmetric convex body with $\per_K\equiv2\pi$, then
+@@ -191,7 +191,7 @@
+ \subsection{Credits}\label{sec:credits}
+ Theorems~\ref{thm1}, \ref{thm2}, \ref{thm3}, \ref{thmA} and~\ref{thmC} and the non-smooth and zone-local parts of Theorems~\ref{thmB} and~\ref{thmBp} are new as far as we know. Case (i) of Theorem~\ref{thmB} with $s_1=1$ and $\rho_K\in C^1(\Sp)$, and Theorem~\ref{thmBp} with $s_1=1$ for strictly convex bodies with $C^1$ radial functions, are contained in the theorem of Howard, Nazarov, Ryabogin and Zvavitch \cite{HNRZ}, as reported in \cite[\S3]{RYZ12} and \cite{Gar26}. Theorem~\ref{thm1} complements Rusu's theorem on analytic families \cite[Theorem~7]{Rus08}.
+ 
+-The combination of convexity with a maximal function near the ball is due to Alfonseca, Nazarov, Ryabogin and Yaskin \cite[\S6]{ANRY21}, who used it for the local form of the fifth and the eighth problem of Busemann and Petty. There the equation gains smoothness on high frequencies. In Theorem~\ref{thm2} it does not, and the small factor of Proposition~\ref{prop:grad}(b) takes the place of this gain. Blow-up together with a Liouville theorem is a standard method for elliptic equations. In place of Lemma~\ref{lem:liouville} one can use the theorem of J\"orgens on entire solutions of $\det D^2V=1$ in its form for generalized solutions. Integration against the generating measure of the polar body is a standard device for the Busemann--Petty problem and its variants \cite{Kol05}; by a theorem of Minkowski the bodies in Theorem~\ref{thm3} are the polar projection bodies. Lemma~X uses standard tools, the Peter--Weyl theorem on $SO(3)$ and the gain of half a derivative by the Funk transform \cite{Str81}.
++The combination of convexity with a maximal function near the ball is due to Alfonseca, Nazarov, Ryabogin and Yaskin \cite[\S6]{ANRY21}, who used it for the local form of the fifth and the eighth problem of Busemann and Petty. There the equation gains smoothness on high frequencies. In Theorem~\ref{thm2} it does not, and the small factor of Proposition~\ref{prop:grad}(b) takes the place of this gain. Blow-up together with a Liouville theorem is a standard method for elliptic equations. In place of Lemma~\ref{lem:liouville} one can use the theorem of J\"orgens \cite{Jor54} on entire solutions of $\det D^2V=1$ in its form for generalized solutions, see \cite[Theorem~1.1]{JX14} with $\alpha=0$. Integration against the generating measure of the polar body is a standard device for the Busemann--Petty problem and its variants \cite{Kol05}; by a theorem of Minkowski the bodies in Theorem~\ref{thm3} are the polar projection bodies. Lemma~X uses standard tools, the Peter--Weyl theorem on $SO(3)$ and the gain of half a derivative by the Funk transform \cite{Str81}.
+ 
+ \subsection{Organization}
+ Sections~\ref{sec:prelim} and~\ref{sec:X} contain notation, exact formulas and Lemma~X. Theorem~\ref{thmA} is proved in Section~\ref{sec:thmA}, Theorems~\ref{thmB} and~\ref{thmBp} in Section~\ref{sec:revolution}, Theorem~\ref{thmC} in Section~\ref{sec:thmC}, and Theorems~\ref{thm1}, \ref{thm2} and~\ref{thm3} in Sections~\ref{sec:thm1}, \ref{sec:thm2} and~\ref{sec:thm3}. Section~\ref{sec:thm1} does not depend on the preceding sections, and Section~\ref{sec:thm3} uses only Theorem~\ref{thm1}. Section~\ref{sec:open} contains open questions.
+@@ -426,7 +426,7 @@
+ \end{proof}
+ 
+ \begin{remark}[other bodies]\label{rem:other}
+-Local arguments near the ball also apply near other bodies. Let $\rho_0\in C^2(\Sp)$ be even and positive, $w_0=\Phi(\rho_0,\nabla\rho_0(\tau),\nabla^2\rho_0(\tau,\tau))$ on $\SSp$, and assume $\|h\|_{L^2}\le C_0\|I[w_0(h\circ\pi)]\|_{H^{1/2}}$ for all even $h\in L^2(\Sp)$. Then even functions $\rho_1,\rho_2$ that are close enough to $\rho_0$ in $C^2$ and satisfy $\per_{\rho_1}=\per_{\rho_2}$ coincide. Indeed, with $g=\rho_1-\rho_2$ we have $I[W(g\circ\pi)]=0$ and $\|W-w_0\|_\infty+\|\pa_\psi(W-w_0)\|_\infty$ is small, so Lemma~X gives $\|g\|\le C_0\|I[(w_0-W)(g\circ\pi)]\|_{H^{1/2}}\le\frac12\|g\|$. For smooth $\rho_0$ with positive curvature the hypothesis is equivalent to injectivity of the linearization at $\rho_0$ \cite[Lemma~2.3]{NU}; there are bodies of revolution at which the linearization is not injective \cite[Theorem~2]{NU}.
++Local arguments near the ball also apply near other bodies. Let $\rho_0\in C^2(\Sp)$ be even and positive, $W_0=\Phi(\rho_0,\nabla\rho_0(\tau),\nabla^2\rho_0(\tau,\tau))$ on $\SSp$, and assume $\|h\|_{L^2}\le C_0\|I[W_0(h\circ\pi)]\|_{H^{1/2}}$ for all even $h\in L^2(\Sp)$. Then even functions $\rho_1,\rho_2$ that are close enough to $\rho_0$ in $C^2$ and satisfy $\per_{\rho_1}=\per_{\rho_2}$ coincide. Indeed, with $g=\rho_1-\rho_2$ we have $I[W(g\circ\pi)]=0$ and $\|W-W_0\|_\infty+\|\pa_\psi(W-W_0)\|_\infty$ is small, so Lemma~X gives $\|g\|\le C_0\|I[(W_0-W)(g\circ\pi)]\|_{H^{1/2}}\le\frac12\|g\|$. For smooth $\rho_0$ with positive curvature the hypothesis is equivalent to injectivity of the linearization at $\rho_0$ \cite[Lemma~2.3]{NU}; there are bodies of revolution at which the linearization is not injective \cite[Theorem~2]{NU}.
+ \end{remark}
+ 
+ \section{Bodies of revolution}\label{sec:revolution}
+@@ -1064,11 +1064,11 @@
+ 
+ \section{Open questions}\label{sec:open}
+ 
+-(1) \emph{The existence question (E) for general convex bodies.} It is open whether an origin-symmetric convex body $K\subset\R^3$ with constant section perimeters is a ball if $K$ is close neither to a ball nor to the polar of a zonoid. By Remark~\ref{rem:room} it would be sufficient to prove $\avg\rho_K^{-1}\ge1+\big(\frac12-c\big)\avg|\nabla\log\rho_K|^2$ with some $c<c_1$ for every $K$ with $\per_K\equiv2\pi$. The question is also open for star bodies with $C^1$ radial functions that are not bodies of revolution. By Theorem~\ref{thmC} the answer depends on the regularity if convexity is not assumed.
++(1) \emph{The existence question (E) for general convex bodies.} It is open whether an origin-symmetric convex body $K\subset\R^3$ with constant section perimeters is a ball if $K$ is close neither to a ball nor to the polar of a zonoid. By Remark~\ref{rem:room} it would be sufficient to prove $\avg\rho_K^{-1}\ge1+\big(\frac12-c\big)\avg|\nabla\log\rho_K|^2$ with some $c<c_1$ for every $K$ with $\per_K\equiv2\pi$. The question is also open for star bodies with $C^1$ radial functions that are not bodies of revolution. For star bodies with Lipschitz radial functions the answer is negative by Theorem~\ref{thmC}.
+ 
+ (2) \emph{Two bodies near the ball.} It is open whether two origin-symmetric convex bodies in $\R^3$ with equal section perimeters coincide if both are close to $B$ in the Hausdorff metric only. By Proposition~\ref{prop:sharp} this cannot follow from an estimate of the form of Theorem~\ref{thm2}. Far from the ball the answer to (U) is negative \cite{NU}.
+ 
+-(3) \emph{Higher dimensions.} For $n\ge4$ we have no result for bodies that are not close to a ball, and no analogue of Theorem~\ref{thm2} for the surface areas of central hyperplane sections. Ryabogin, Yaskin and Zvavitch \cite[Question~1]{RYZ12} ask the uniqueness question for all intrinsic volumes $V_i$ of $k$-dimensional central sections, $1\le i\le k\le n-1$. Theorem~\ref{thm1} is about the case $i=k-1$ with one body a ball. For $i\le k-2$ we have no result.
++(3) \emph{Higher dimensions.} For $n\ge4$ we have no result on the surface areas of the central hyperplane sections of bodies that are not close to a ball, and no analogue of Theorem~\ref{thm2} for these areas. Ryabogin, Yaskin and Zvavitch \cite[Question~1]{RYZ12} ask the uniqueness question for all intrinsic volumes $V_i$ of $k$-dimensional central sections, $1\le i\le k\le n-1$. Theorem~\ref{thm1} is about the case $i=k-1$ with one body a ball. For $i\le k-2$ we have no result.
+ 
+ \subsection*{Acknowledgments}
+ The proofs in this paper were generated using Grok Bot using Grok Build.
+@@ -1099,6 +1099,10 @@
+ 
+ \bibitem[HNRZ]{HNRZ} R.~Howard, F.~Nazarov, D.~Ryabogin and A.~Zvavitch, \emph{Determining starlike bodies by the perimeters of their central sections}, preprint (unpublished).
+ 
++\bibitem[JX14]{JX14} T.~Jin and J.~Xiong, \emph{A Liouville theorem for solutions of degenerate Monge--Amp\`ere equations}, Comm. Partial Differential Equations \textbf{39} (2014), 306--320; arXiv:1211.6183.
++
++\bibitem[J\"or54]{Jor54} K.~J\"orgens, \emph{\"Uber die L\"osungen der Differentialgleichung $rt-s^2=1$}, Math. Ann. \textbf{127} (1954), 130--134.
++
+ \bibitem[Kol05]{Kol05} A.~Koldobsky, \emph{Fourier Analysis in Convex Geometry}, Math. Surveys Monogr. \textbf{116}, Amer. Math. Soc., Providence, RI, 2005.
+ 
+ \bibitem[NU]{NU} Curated by Paata Ivanisvili, \emph{Origin-symmetric convex bodies are not determined by the perimeters of their central sections}, companion paper, 2026.

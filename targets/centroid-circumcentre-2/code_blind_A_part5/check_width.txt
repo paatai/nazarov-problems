@@ -1,0 +1,10 @@
+d=4: tests (floating point): min of (1/a+1/b)W-g_+(a)-g_-(b) on a grid 9.4e-07 ; closed form of J against numerical integration: 1.0e-11
+d=4 (i): A1(-.95)=[0.22577 +/- 1.37e-6] > [0.20125 +/- 3.11e-6], A1'(-.95)=[-1.131 +/- 2.40e-4] ; A1(-.1)=[0.11386 +/- 5.53e-7], A1'(-.1)=[-0.000753 +/- 2.37e-7] : OK
+d=4 (ii): r in [[1.01006 +/- 2.66e-6],[1.15900 +/- 1e-10]], 25 subintervals, 633521 cells, smallest margin (floating point) 0.0151 : OK
+d=5: tests (floating point): min of (1/a+1/b)W-g_+(a)-g_-(b) on a grid 9.0e-07 ; closed form of J against numerical integration: 1.0e-11
+d=5 (i): A1(-.95)=[0.24868 +/- 4.43e-6] > [0.16750 +/- 1.38e-6], A1'(-.95)=[-1.263 +/- 4.18e-4] ; A1(-.1)=[0.12558 +/- 2.01e-6], A1'(-.1)=[0.00144 +/- 2.76e-6] : OK
+d=5 (ii): r in [[1.00838 +/- 4.94e-6],[1.13100 +/- 1e-10]], 25 subintervals, 221325 cells, smallest margin (floating point) 0.0225 : OK
+d=6: tests (floating point): min of (1/a+1/b)W-g_+(a)-g_-(b) on a grid 8.8e-07 ; closed form of J against numerical integration: 1.0e-11
+d=6 (i): A1(-.95)=[0.26426 +/- 3.21e-6] > [0.14345 +/- 3.09e-6], A1'(-.95)=[-1.353 +/- 3.51e-4] ; A1(-.1)=[0.13356 +/- 1.86e-6], A1'(-.1)=[0.00307 +/- 1.11e-7] : OK
+d=6 (ii): r in [[1.00717 +/- 2.66e-6],[1.11300 +/- 1e-10]], 25 subintervals, 166095 cells, smallest margin (floating point) 0.0238 : OK
+ALL OK

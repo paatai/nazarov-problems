@@ -1,0 +1,2 @@
+tested signs: 334555  wrong: 0  critical points skipped (residual): 15
+great circle: max |n.X| on the circle: 0

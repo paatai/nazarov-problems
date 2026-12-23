@@ -1,0 +1,16 @@
+Curated by Paata Ivanisvili
+Output of verify_polynomials.py (exact rational arithmetic)
+G_0    symmetric, leading principal minors ['11/12', '469/576']  > 0
+G_1e   symmetric, leading principal minors ['1', '10103/576', '24281/13824']  > 0
+G_1o   symmetric, leading principal minors ['3/4', '12479/9216', '18865/663552', '693923/254803968']  > 0
+G_2oo  symmetric, leading principal minors ['5/3', '613/27648', '239/41472']  > 0
+G_2oe  symmetric, leading principal minors ['4', '20/3']  > 0
+G_2ee  symmetric, leading principal minors ['109/6', '55/6']  > 0
+G_3ooo symmetric, leading principal minors ['221/72', '37177/5184', '541205/373248']  > 0
+G_3ooe symmetric, leading principal minors ['5/8', '55/16']  > 0
+G_3oee symmetric, leading principal minors ['19/3']  > 0
+G_3eee symmetric, leading principal minors ['1']  > 0
+no empty set  : both sides are the same polynomial (degree 5, 572 monomials)
+one empty set : both sides are the same polynomial (degree 4, 19 monomials)
+two empty sets: both sides are the same polynomial (degree 3, 2 monomials)
+ALL CHECKS PASSED

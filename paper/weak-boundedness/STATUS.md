@@ -185,3 +185,4 @@ The checks are evidence for the arithmetic, not part of the proofs.
 - 2026-12-07 07:17 PT: re-review by paper audit 2 (round 1): **PASS** (its R1–R3 and O3–O5 applied correctly; audit 1's changes correct; clean
   build; PDF matches source; STATUS.md says Λ). Paper marked FINAL.
 
+**Text changes after the final version (15:59 and 16:31 PT, 22 December 2026).** Section 1.3: one sentence says what "mutually independent" in the title means (no condition implies another one; whether one follows from the other three together is not considered). The disclosure sentence has the current wording ("The proofs in this paper were generated using Grok Bot using Grok Build."). No theorem, proof or number changed; the new sentences were not read by the paper auditors. `main.tex` md5 b58112bd4810d622d5c7eefae2712206, `main.pdf` md5 303c8fa97c0cb2a0df5cf790138ba508; the md5 values elsewhere in this file belong to the version before.

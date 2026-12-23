@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+
+N064, target gradient-curve-tail-3. Claim: there are absolute c > 0, R_0 with P{l_z > R} <= exp(-c R^{3/2}/log R) for R >= R_0. With the project's verified lower bound exp(-26 R^{3/2} (log R)^{1/4}) this gives -log P{l_z > R} = R^{3/2+o(1)}: the order asked for in Question 12.2 up to a factor (log R)^{5/4}.
+Status: proved by the constructor, awaiting hostile audit and blind reconstruction.
+Time: Mon Dec 21 11:11:00 PM PST 2026
+md5 constructor_A.md: bed636c5d45917800ca5bbdae63d96ca
+md5 blind_statements_A.md: 9c75c9d6ea481998a529074a8007ed6b

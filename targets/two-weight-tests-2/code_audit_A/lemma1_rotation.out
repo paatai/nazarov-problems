@@ -1,0 +1,8 @@
+N=1 t_min (grid 11, 13): 5.52e-03 5.52e-03
+N=2 t_min (grid 11, 13): 4.94e-03 4.81e-03
+N=3 t_min (grid 11, 13): 2.33e-03 2.20e-03
+N=5 t_min (grid 11, 13): 1.58e-03 1.57e-03
+N=8 t_min (grid 11, 13): 1.39e-03 1.30e-03
+N=12 t_min (grid 11, 13): 9.59e-04 8.41e-04
+one truncation only | beurling e^{-2i th}/r^2 | 3.72e-03 3.45e-03
+one truncation only | rotating e^{7i th}/r^2 | 1.15e-03 1.18e-03

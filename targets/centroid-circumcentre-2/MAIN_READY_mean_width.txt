@@ -1,0 +1,15 @@
+Curated by Paata Ivanisvili
+N121 (centroid g and circumcentre o relative to the mean width): |g-o| < ((d-1)/(2(d+1)gamma_d)) x (mean width of K) for every convex body K in every dimension d >= 4. Also |g-o| <= C_d R with C_2 = .4327, C_3 = .6025, C_4 = .6954, C_5 = .7540, C_6 = .7950, and an explicit bound for all d >= 2.
+Frozen: 22 December 2026, 11:32 PT. Not audited.
+Computer: the cases d = 4, 5, 6 and the constants C_d depend on the two checks below. check_width.py uses ball arithmetic. check_centroid_bound.py uses double precision with a safety margin of 1e-9, not interval arithmetic. d >= 7 needs no computer.
+Depends on: targets/centroid-circumcentre-3/blind_reconstruction_A2.md (Lemmas 1 and 2, Theorem A, and Section 4 for d >= 7), md5 3334b871830cb59d6b2289f762c14049
+Open: d = 3. The numerical experiments (joint_lp_d3.py) are inconclusive, and no theorem uses them.
+md5 of IDEA_mean_width.md: d07d7bd7f34cabca6614989c20c963d1
+md5 of blind_statements_mean_width.md: 4c6b1feb1a9e4a08dda1a30ec4cffa1c
+md5 of blind_hints_mean_width.md (level 2, only if level 1 is inconclusive): 7c4d2704b2c1aaf4d06e5856168a729f
+md5 of code_blind_A_part5/check_centroid_bound.py: 8163ced240ef910c69b1f8293306d5cc
+md5 of code_blind_A_part5/check_centroid_bound.txt: 1cd7d81441028b05751b55b600681da9
+md5 of code_blind_A_part5/check_width.py: 392dfebf7cc9eae56eb7bef18e3f0800
+md5 of code_blind_A_part5/check_width.txt: 361c27330ebe2b2a874dd011def77392
+md5 of code_blind_A_part5/joint_lp_d3.py: d855652bdae8f346d525f5f288e68ea1
+md5 of code_blind_A_part5/joint_lp_d3.txt: 669e0973e76e74080bc571c38b18e393

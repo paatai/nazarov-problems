@@ -1,0 +1,18 @@
+Curated by Paata Ivanisvili
+Output of direct_test.py (floating point, sanity tests only)
+a=0.2826 b=0.3755 levels (6,8), interval length 9.05e-04: number of gaps in [0.68,1.32]: 0, longest 0.00e+00
+a=0.2826 b=0.3755 levels (8,10), interval length 9.64e-05: number of gaps in [0.68,1.32]: 0, longest 0.00e+00
+a=0.2826 b=0.3755 levels (10,12), interval length 1.11e-05: number of gaps in [0.68,1.32]: 0, longest 0.00e+00
+a=0.2500 b=0.3333 levels (6,8), interval length 3.97e-04: number of gaps in [0.68,1.32]: 122, longest 3.95e-04
+a=0.2500 b=0.3333 levels (8,10), interval length 3.22e-05: number of gaps in [0.68,1.32]: 1616, longest 3.95e-04
+a=0.2500 b=0.3333 levels (10,12), interval length 2.84e-06: number of gaps in [0.68,1.32]: 14340, longest 3.95e-04
+#((A+B) n [0,N))/N = 0.8354 for N = 243
+#((A+B) n [0,N))/N = 0.8875 for N = 2187
+#((A+B) n [0,N))/N = 0.8604 for N = 1024
+#((A+B) n [0,N))/N = 0.8593 for N = 16384
+#((A+B) n [0,N))/N = 0.7785 for N = 59049
+#((A+B) n [0,N))/N = 0.8372 for N = 262144
+#((A+B) n [0,N))/N = 0.8147 for N = 4782969
+#((A+B) n [0,N))/N = 0.8068 for N = 4194304
+#((A+B) n [0,N))/N = 0.7634 for N = 14348907
+smallest value for 1000 < N <= 3^15: 0.7634 at N = 14348907

@@ -1,0 +1,14 @@
+(A) Radon curves
+  ellipse 1:2                  h*Rq: max/min-1 = 2.2e-15; Prop. 3: first term -0.3389, second 0.1833, sum -0.1556 <= 0; pointwise max of <grad a,grad q>+aq(1-rho/h): -1.4e-10
+  regular hexagon              h*Rq: max/min-1 = 1.8e-15; Prop. 3: first term -0.0395, second 0.0395, sum 0.0000 <= 0; pointwise max of <grad a,grad q>+aq(1-rho/h): 2.0e-06
+  l_p / l_q, p = 1.5           h*Rq: max/min-1 = 1.1e-15; Prop. 3: first term -0.0235, second 0.0128, sum -0.0107 <= 0; pointwise max of <grad a,grad q>+aq(1-rho/h): -1.5e-11
+  l_p / l_q, p = 3.0           h*Rq: max/min-1 = 1.1e-15; Prop. 3: first term -0.0235, second 0.0128, sum -0.0107 <= 0; pointwise max of <grad a,grad q>+aq(1-rho/h): -1.5e-11
+  l_p / l_q, p = 1.1           h*Rq: max/min-1 = 2.2e-15; Prop. 3: first term -0.0881, second 0.0707, sum -0.0174 <= 0; pointwise max of <grad a,grad q>+aq(1-rho/h): -2.5e-10
+(B) n_0 from the exponents alone (all constants 1)
+   as written: n^(1/10) >= 2 (log n)^2 needs log n >= 98.8, n >= 10^43
+   with k ~ log(e/theta) and log(1/theta) ~ n^(1/6): exp(-n^(1/6)/2) <= n^(-2) needs n >= 10^12
+(C) local version of Section 7.3: (n-1)|nu_6| = 15/((n+1)(n+3)) for n=3..8: [0.625, 0.429, 0.312, 0.238, 0.188, 0.152]
+(D) candidate K = B^{n-2} (+)_2 C, C a Radon curve: ||(x,y)||^2 = |x|^2+||y||_C^2.  For u = (u1,u2), A = |u2|/|u1|, th = arg u2,
+    h_K(u)|K n u^perp| = const * F(A,th), F = (1+A^2 h_C(th)^2)^{1/2} * int dphi/(2(A^2 cos^2(phi-th)+||phi||_C^2)), for every n >= 3
+   disc             max F/min F = 1.0000; relative change of F between A=0 and A=0.1, 0.3: 3.3e-16, 2.2e-16 (typical A is n^{-1/2})
+   regular hexagon  max F/min F = 1.0879; relative change of F between A=0 and A=0.1, 0.3: 8.3e-04, 7.0e-03 (typical A is n^{-1/2})

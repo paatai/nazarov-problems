@@ -1,0 +1,5 @@
+m 4 max drop over time ell: {1: 0.526, 2: 0.958, 4: 1.556, 8: 2.239, 16: 2.944}  max int|e|^2 dmubar: 1.549
+m 8 max drop over time ell: {1: 0.914, 2: 1.482, 4: 2.144, 8: 2.84, 16: 3.553}  max int|e|^2 dmubar: 2.06
+m 16 max drop over time ell: {1: 1.143, 2: 1.731, 4: 2.398, 8: 3.097, 16: 3.798}  max int|e|^2 dmubar: 2.526
+m 32 max drop over time ell: {1: 1.265, 2: 1.857, 4: 2.524, 8: 3.137, 16: 3.125}  max int|e|^2 dmubar: 2.884
+m 64 max drop over time ell: {1: 1.331, 2: 1.919, 4: 2.493, 8: 2.561, 16: 2.561}  max int|e|^2 dmubar: 3.193

@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+N162, target leja-complex-5. 10:05 PT, 22 December 2026. constructor_A.md md5 cbc6178ba6d0391b00933fc99bc76837
+1. Theorem A: K with uniformly perfect outer boundary and doubling equilibrium measure, tau-Leja nodes on the outer boundary: |w_n'(x_k)| >= ||w_n|| exp(-C log^C n), Lambda_n <= exp(C log^C n), and a local law for the nodes in time windows at all scales >= n^{-kappa} with error C log^C n.
+2. Corollary B: every K whose outer boundary is a Jordan polygon (boundary of a square, closed square): Lambda_n <= exp(C log^C n). Before: exp(C sqrt(n) log n).
+Main proof complete and re-read once as a hostile referee. Not claimed: polynomial growth, sets without doubling, the exponent.

@@ -1,0 +1,20 @@
+right trapezoid              (60, 90, 90, 120)          closed:True  l = (3*l/2) + i(-sqrt(3)*l/2)   area = l*(l + 4*x)/2   OK
+trapezoid 60,30              (60, 30, 150, 120)         closed:True  l = (3*l) + i(sqrt(3)*l)   area = 2*l*(l + x)   OK
+trapezoid 120,30             (60, 150, 30, 120)         closed:True  l = (0) + i(sqrt(3)*l)   area = l*(l + 2*x)   OK
+kite type                    (60, 90, 120, 90)          closed:True  l = (2*sqrt(3)*x) + i(-2*sqrt(3)*y)   area = 4*(x - y)*(x + y)   OK
+30 opposite 150              (60, 30, 120, 150)         closed:True  l = (sqrt(3)*x) + i(sqrt(3)*y)   area = (x - y)*(x + y)   OK
+30,90,120,120                (30, 90, 120, 120)         closed:True  l = (sqrt(3)*(x + y)) + i(-3*x)   area = 2*x**2 + 4*x*y + y**2   OK
+  with x+y=sqrt3 r x         (30, 90, 120, 120)         closed:True  l = (3*g) + i(-3*h)   area = 3*g**2 + 2*sqrt(3)*g*h - h**2   OK
+30,120,90,120                (30, 120, 90, 120)         closed:True  l = (sqrt(3)*y) + i(-sqrt(3)*x)   area = x**2 + 2*sqrt(3)*x*y + y**2   OK
+60,60,90,150                 (60, 60, 90, 150)          closed:True  l = (3*x) + i(-3*w)   area = -3*w**2 + 2*sqrt(3)*w*x + x**2   OK
+60,90,60,150                 (60, 90, 60, 150)          closed:True  l = (sqrt(3)*h) + i(-sqrt(3)*g)   area = -g**2 + 2*sqrt(3)*g*h - h**2   OK
+pentagon 60,90,120,150,120   (60, 90, 120, 150, 120)    closed:True  l = (2*sqrt(3)*g) + i(2*sqrt(3)*h)   area = 2*(3*g**2*mu + 2*g**2 - h**2*mu - 2*h**2)   OK
+pentagon 60,90,150,120,120   (60, 90, 150, 120, 120)    closed:True  l = (3*a) + i(-3*b)   area = 2*a**2*c + a**2 - 6*b**2*c - 9*b**2   OK
+pentagon 120,60,60,150,150   (120, 60, 60, 150, 150)    closed:True  l = (3*x) + i(sqrt(3)*w)   area = -w**2 - x**2 + 2*x*y   OK
+closure times e^{i(t/2-30)}, imaginary part + (a+c) sin(30-t/2) - (b-d) sin(30+t/2) = 0
+area = A*D + B*C
+(a+d)^2-(b-c)^2-3(ad+bc) =  A**2 - A*D - B**2 - B*C - C**2 + D**2  = |BD|^2 - |BD|^2 = 0 by the law of cosines
+sides (60,t,120,180-t) through f, q, sqrt3 tan(t/2): closure 0 0
+sqrt3 tan 40: X**3 + 9*X**2 - 9*X - 9 irreducible: True  value 0.e-164
+relation y a - x b + x c + y d = 0
+defect - e^{-i60}(g-ih) = 0

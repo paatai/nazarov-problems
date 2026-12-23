@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+Target constant-potential-flat (N051, N052(b)): constructor_A.md is final.
+Claims:
+Theorem 1: every (d-1)-AD-regular measure on R^d, d >= 2, that is reflectionless for the (d-1)-Riesz transform is c H^{d-1} on a hyperplane.
+Theorem 2: for 1 <= n < d there is eps(d,n,c_0,C_0) > 0 such that an n-AD-regular reflectionless measure with liminf_{R->infty} E(x_0,R) < eps is flat (one flat blow-down is enough).
+Theorem 3: if u is Lipschitz, Delta u = w_d mu, (S) holds, mu != 0 and u attains its infimum over supp mu, then mu is flat; no lower regularity.
+Proposition 4: existence and uniqueness (up to constants) of the Lipschitz stationary potential for (d-1)-AD-regular reflectionless measures.
+Time: Mon Dec 21 10:51:34 PM PST 2026
+md5 of constructor_A.md: 38a108a5d72ac70d57974ecd64f45e66

@@ -1,0 +1,16 @@
+k0=135 nblocks=4 N=20 d=5 5 5 5  R on
+  t=103.806864 W+ middle  log|e| integrated -859.09171498    claimed -859.09171498     direction error 8.35e-14
+  t=118.376249 sigma      log|e| integrated -982.07824818    claimed -982.07824818     direction error 3.41e-10
+  t=132.945633 W- middle  log|e| integrated -1097.17001995   claimed -1097.17001995    direction error 1.84e-09
+  t=234.931325 tau        log|e| integrated -1919.99999508   claimed -1919.99999512    direction error 2.78e-04
+  t=337.141161 W+ middle  log|e| integrated -2753.90634368   claimed -2779.09171498    direction error 1.41e+00
+  t=351.486401 sigma      log|e| integrated -2869.94642276   claimed -2902.07824818    direction error 1.41e+00
+  t=365.831641 W- middle  log|e| integrated -2986.00694578   claimed -3017.17001995    direction error 1.41e+00
+  t=466.248322 tau        log|e| integrated -3798.82985292   claimed -3839.99999512    direction error 1.41e+00
+  t=566.885698 W+ middle  log|e| integrated -4613.86658536   claimed -4699.09171498    direction error 1.41e+00
+  t=581.010242 sigma      log|e| integrated -4728.27956554   claimed -4822.07824818    direction error 1.41e+00
+  t=595.134787 W- middle  log|e| integrated -4842.69684860   claimed -4937.17001995    direction error 1.41e+00
+  t=694.006595 tau        log|e| integrated -5643.71845549   claimed -5759.99999512    direction error 1.41e+00
+  t=793.095705 W+ middle  log|e| integrated -6446.63541766   claimed -6619.09171498    direction error 1.41e+00
+  t=807.002948 sigma      log|e| integrated -6559.33388315   claimed -6742.42482177    direction error 1.41e+00
+  steps 27185

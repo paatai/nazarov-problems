@@ -1,0 +1,5 @@
+S(m) <= 13 sqrt(m+1) e^{-sqrt m/2}: largest ratio 0.6810 ; S(m) <= (4 sqrt m+9)e^{..}: 0.9991
+sum_{k>=m}(k+1)^-2 <= 2/(m+1): 0.8225
+sum_{k<=l} e^{sqrt k/2}/sqrt(k+1) <= 4 e^{sqrt(l+1)/2}: 0.9991
+|A^w A^v| for k>=3: min 0.3179; k=0,1,2:  [0.     0.1072 0.2277]
+int over the R_j, 2m<=j<4m, times sqrt m: at least 1.1849 (4e-4 claimed)

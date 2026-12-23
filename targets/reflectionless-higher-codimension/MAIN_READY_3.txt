@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+Target reflectionless-higher-codimension, part 3 (N051, N052(b)): constructor_A3.md is frozen. Status: PARTIAL. It builds on constructor_A.md (md5 c3345883ad625bead4557faa77e9fb04, with errata) and constructor_A2.md, Theorems 8-11 (md5 b8f1f851d4c02a179701dba4ddfb341c).
+Proved for good pairs (given parts 1 and 2): if the singular set S of a non-flat measure is invariant under a linear subspace W of translations along which the potential is affine, then the potential is constant along W and dim W <= n-2; so min Lip(u|_S) > lambda_0, the smallest slope of Theorem 10 (Thm 12); for a doubling measure on S, upward and downward slopes of the potential agree almost everywhere (Prop 13).
+Not proved: flatness in general for 2 <= n <= d-2. Section 4 says where the open case stands.
+Time: Tue Dec 22 04:34:58 AM PST 2026
+md5 of constructor_A3.md: 621bfc91257bb77307db801daf049e15
+md5 of blind_statements_A3.md: 7a79605872a9ff5c934f0aca40ded157

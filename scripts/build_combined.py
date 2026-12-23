@@ -25,7 +25,9 @@ def pages(pdf):
 def tex_escape(s):
     for a, b in (("\\", r"\textbackslash{}"), ("&", r"\&"), ("%", r"\%"), ("#", r"\#"), ("_", r"\_"), ("{", r"\{"), ("}", r"\}")):
         s = s.replace(a, b)
-    return re.sub(r"\^(\S)", r"\\textsuperscript{\1}", s)
+    s = re.sub(r"\^\(([^()]*)\)", r"\\textsuperscript{\1}", s)
+    s = re.sub(r"\^([0-9]+|\S)", r"\\textsuperscript{\1}", s)
+    return s.replace("z\u0304", r"$\bar z$").replace("<", "$<$").replace(">", "$>$").replace("|", "$|$")
 
 
 def main():
@@ -38,7 +40,7 @@ def main():
         st, pdf = os.path.join(d, "STATUS.md"), os.path.join(d, "main.pdf")
         if not (os.path.isdir(d) and os.path.exists(st) and os.path.exists(pdf) and "FINAL" in open(st).read()):
             continue
-        ids = sorted(p["id"] for p in probs if slug in (p.get("target"), p.get("paper")))
+        ids = sorted(p["id"] for p in probs if slug == p.get("target") or slug in bi.paper_slugs(p))
         entries.append((ids[0] if ids else "N999", slug, bi.paper_title(slug) or slug, ids, pdf, pages(pdf)))
     entries.sort()
 
@@ -57,16 +59,20 @@ def main():
 \usepackage[pdfauthor={Curated by Paata Ivanisvili},pdftitle={Open problems from the papers of F. L. Nazarov: collected papers}]{hyperref}
 \DeclareUnicodeCharacter{2013}{--}\DeclareUnicodeCharacter{2014}{---}
 \DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}\DeclareUnicodeCharacter{2113}{\ensuremath{\ell}}\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbf R}}\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
 \begin{document}
 \begin{center}{\LARGE Open problems from the papers of F.\,L. Nazarov}\\[4pt]{\Large Collected papers}\\[10pt]
 Curated by Paata Ivanisvili\\[4pt] December 2026\end{center}
-\noindent This volume collects the %d papers of the project that passed two independent paper audits. Each paper is reproduced
+\noindent This volume collects the %d papers of the project that passed two separate paper audits. These audits, and all other
+checks mentioned in the papers, were made by automated readers (Grok Bot using Grok Build), not by human referees; no paper has
+been refereed. Each paper is reproduced
 as it stands in the repository (\texttt{paper/<slug>/main.pdf}); page numbers below refer to this volume.
 \begin{longtable}{p{2.2cm}p{12.3cm}r}
 Problems & Title & Page\\ \hline\endhead
 %s
 \end{longtable}
-\noindent This work was done with Grok Bot and Cursor agents.
+\noindent The proofs in this paper were generated using Grok Bot using Grok Build.
 \end{document}
 """ % (len(entries), "\n".join(rows))
             open(os.path.join(tmp, "cover.tex"), "w").write(tex)

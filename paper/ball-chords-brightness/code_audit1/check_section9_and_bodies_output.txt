@@ -1,0 +1,22 @@
+Curated by Paata Ivanisvili
+(1) Section 9: min over eta of [inf g - 2] - eta log(2-exp(-n eta)), D = exp(-n gamma_n eta), (n+1)q >= 1
+  d= 5  gamma_n=1.59086  min of (lower-upper)/eta^2 = 0.9212 at eta=0.499;  with (5.3) and the second bound of Lemma 3.2: 0.8254 at eta=0.500
+  d= 6  gamma_n=1.66667  min of (lower-upper)/eta^2 = 0.4666 at eta=0.504;  with (5.3) and the second bound of Lemma 3.2: 0.3381 at eta=0.507
+  d= 7  gamma_n=1.73178  min of (lower-upper)/eta^2 = -0.0056 at eta=0.496;  with (5.3) and the second bound of Lemma 3.2: -0.1698 at eta=0.500
+  d= 8  gamma_n=1.78889  min of (lower-upper)/eta^2 = -0.4185 at eta=0.479;  with (5.3) and the second bound of Lemma 3.2: -0.6166 at eta=0.482
+  d= 9  gamma_n=1.83979  min of (lower-upper)/eta^2 = -0.7561 at eta=0.450;  with (5.3) and the second bound of Lemma 3.2: -0.9856 at eta=0.453
+  d=13  gamma_n=2.00162  min of (lower-upper)/eta^2 = -1.7067 at eta=0.300;  with (5.3) and the second bound of Lemma 3.2: -2.0511 at eta=0.303
+(2) Phi >= g(alpha), random test
+  n=2: min of (Phi-g)/(a-alpha) = 5.309e-05
+  n=3: min of (Phi-g)/(a-alpha) = 4.738e-05
+  n=4: min of (Phi-g)/(a-alpha) = 2.821e-05
+  n=5: min of (Phi-g)/(a-alpha) = 3.367e-05
+  n=6: min of (Phi-g)/(a-alpha) = 5.097e-05
+  n=9: min of (Phi-g)/(a-alpha) = 1.004e-04
+(3) bodies in R^3 with rho_K^p+rho_L^p=2, checks at random points (finite differences, step 1e-3)
+  p=1: largest error in Lemma 2.2: 4.1e-09
+  p=2: largest error in Lemma 2.2: 2.0e-09
+(4) identity (8.1) for phi = <c,theta>^3, d = 3: left side and right side at three directions
+  1.758890  1.758911
+  3.126915  3.126914
+  1.758890  1.758911

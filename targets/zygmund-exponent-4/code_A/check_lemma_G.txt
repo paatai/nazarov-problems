@@ -1,0 +1,2 @@
+Curated by Paata Ivanisvili
+max ratio constant/bound: 0.011264946554832473

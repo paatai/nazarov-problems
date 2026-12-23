@@ -1,0 +1,22 @@
+tent        eta= 2.186 steps=   204 J ok=True b= 0.1944 <=  0.3099  min x(g-Pg)/(eps eta)=-1.000  min (u-Pu)/(eps(eta+b))= -1.09  g>=k: True
+tent        eta= 0.729 steps=  1095 J ok=True b= 0.2168 <=  0.5424  min x(g-Pg)/(eps eta)=-1.000  min (u-Pu)/(eps(eta+b))= -1.24  g>=k: True
+tent        eta= 0.219 steps=  3418 J ok=True b= 0.3078 <=  1.3562  min x(g-Pg)/(eps eta)=-1.000  min (u-Pu)/(eps(eta+b))= -1.20  g>=k: True
+steep tent  eta= 2.467 steps=   171 J ok=True b= 0.0390 <=  0.1942  min x(g-Pg)/(eps eta)=-1.000  min (u-Pu)/(eps(eta+b))= -1.10  g>=k: True
+steep tent  eta= 0.822 steps=   448 J ok=True b= 0.0667 <=  0.5327  min x(g-Pg)/(eps eta)=-1.000  min (u-Pu)/(eps(eta+b))= -1.22  g>=k: True
+steep tent  eta= 0.247 steps=  1263 J ok=True b= 0.1321 <=  1.7177  min x(g-Pg)/(eps eta)=-1.000  min (u-Pu)/(eps(eta+b))= -1.31  g>=k: True
+log spike   eta= 1.215 steps=    10 J ok=True b= 0.0566 <=  0.1309  min x(g-Pg)/(eps eta)=-0.722  min (u-Pu)/(eps(eta+b))= -0.63  g>=k: True
+log spike   eta= 0.405 steps=  1141 J ok=True b= 0.0582 <=  0.2795  min x(g-Pg)/(eps eta)=-1.000  min (u-Pu)/(eps(eta+b))= -1.13  g>=k: True
+log spike   eta= 0.121 steps=  4104 J ok=True b= 0.0974 <=  0.7998  min x(g-Pg)/(eps eta)=-1.000  min (u-Pu)/(eps(eta+b))= -1.32  g>=k: True
+two spikes  eta= 1.962 steps=    10 J ok=True b= 0.1175 <=  0.2325  min x(g-Pg)/(eps eta)=-0.633  min (u-Pu)/(eps(eta+b))= -0.57  g>=k: True
+two spikes  eta= 0.654 steps=   760 J ok=True b= 0.1190 <=  0.4625  min x(g-Pg)/(eps eta)=-1.000  min (u-Pu)/(eps(eta+b))= -1.08  g>=k: True
+two spikes  eta= 0.196 steps=  5310 J ok=True b= 0.2272 <=  1.2674  min x(g-Pg)/(eps eta)=-1.000  min (u-Pu)/(eps(eta+b))= -1.12  g>=k: True
+plateau     eta= 1.061 steps=   470 J ok=True b= 0.0640 <=  0.1206  min x(g-Pg)/(eps eta)=-1.000  min (u-Pu)/(eps(eta+b))= -1.14  g>=k: True
+plateau     eta= 0.354 steps=  1217 J ok=True b= 0.0758 <=  0.2474  min x(g-Pg)/(eps eta)=-1.000  min (u-Pu)/(eps(eta+b))= -1.25  g>=k: True
+plateau     eta= 0.106 steps=  3339 J ok=True b= 0.1038 <=  0.6914  min x(g-Pg)/(eps eta)=-1.000  min (u-Pu)/(eps(eta+b))= -1.25  g>=k: True
+random      eta= 2.003 steps=    10 J ok=True b= 0.2668 <=  0.3575  min x(g-Pg)/(eps eta)=-0.742  min (u-Pu)/(eps(eta+b))= -0.68  g>=k: True
+random      eta= 0.668 steps=   499 J ok=True b= 0.2723 <=  0.5389  min x(g-Pg)/(eps eta)=-1.000  min (u-Pu)/(eps(eta+b))= -1.09  g>=k: True
+random      eta= 0.200 steps=  4465 J ok=True b= 0.4153 <=  1.1738  min x(g-Pg)/(eps eta)=-1.000  min (u-Pu)/(eps(eta+b))= -1.03  g>=k: True
+
+real	0m6.580s
+user	0m3.318s
+sys	0m0.020s

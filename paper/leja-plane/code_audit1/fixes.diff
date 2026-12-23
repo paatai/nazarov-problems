@@ -1,0 +1,68 @@
+--- a/main.tex	2026-12-22 15:14:38.068131964 +0000
++++ b/main.tex	2026-12-22 15:17:08.488219243 +0000
+@@ -142,12 +142,12 @@
+ 
+ In the plane, $\Lambda_n^{1/n}\to1$ is known for every $\tau$ and every compact $K$ of positive capacity (Totik \cite{To}); for $\tau=1$ and sets with piecewise $C^2$ outer boundary this is due to Taylor and Totik \cite{TT}. These theorems give no rate. For the closed unit disc, $\tau=1$ and a starting point on the circle, Calvi and Phung \cite{CP} proved $\Lambda_n=O(n\log n)$, Chkifa \cite{Ch} $\Lambda_n\le2n$, and Ouna\"ies \cite{Ou} $\Lambda_n\le n$; Irigoyen \cite{Ir} showed that all $\|L_{k,n}\|_{\Dbar}$ are bounded in this case. Irigoyen \cite{Ir} and Calvi and Phung \cite{CP} also treat the images of such Leja sequences under exterior conformal maps of Alper-smooth Jordan curves; these images are in general not Leja sequences of the image curve. The $\tau$-Leja sequences are the pseudo Leja sequences of constant growth $1/\tau$ of Bia{\l}as-Cie\.z and Calvi \cite{BCC}; for $\tau<1$ their points may lie inside $K$. On regular compact subsets of a circle, a bound of the form \eqref{eq:AN} with the exponent $2\kappa$ in place of $\kappa$ was obtained in \cite{PI} by a M\"obius transfer to the line; the same paper shows that a Key Lemma for mutually separated points fails in the closed disc.
+ 
+-For Leja sequences with a H\"older continuous Green function, Pritsker \cite[Theorem~2.2 and Corollary~2.3]{Pr} proved $\|w_n\|_K\le c^n\exp(C\sqrt n\,\log n)$, with two-sided bounds of the same precision for $|w_n|$ where $g>1/n$. Steinerberger \cite{St} showed that on the circle the averages of $\log\|w_n\|$ over $n\le N$ are $O(\log N)$. G\"otz \cite{Goe} estimated the discrepancy of Leja points on quasiconformal curves. For other interpolation points on an arc that consists of two segments, Chui and Zhong \cite{CZ} report numerical values of the Lebesgue constant of order $\log^2n$.
++For Leja sequences with a H\"older continuous Green function, Pritsker \cite[Theorem~2.2 and Corollary~2.3]{Pr} proved $\|w_n\|_K\le c^n\exp(C\sqrt n\,\log n)$, with two-sided bounds of the same precision for $|w_n|$ where $g>1/n$. The proof of Steinerberger's theorem on the discrepancy of Leja points on the circle \cite[Theorem~2]{St} shows that there the averages of $\log\|w_n\|$ over $n\le N$ are $O(\log N)$. G\"otz \cite{Goe} estimated the discrepancy of Leja points on quasiconformal curves. For other interpolation points on an arc that consists of two segments, Chui and Zhong \cite{CZ} report numerical values of the Lebesgue constant of order $\log^2n$.
+ 
+-As far as we know, Theorems \ref{thm:disc}--\ref{thm:most} are new, apart from the special cases just mentioned (for Theorem~\ref{thm:disc}, $\tau=1$ with a starting point on the circle, where better exponents are known).
++As far as we know, Theorems \ref{thm:disc}--\ref{thm:most} are new, apart from special cases of Theorem~\ref{thm:disc}. For $\tau=1$ and a starting point on the circle better exponents are known, as described above. For $K=\T$ and every $\tau$ the bound is contained in \cite[Theorem~B]{PI}, and for $\tau=1$ and a starting point in $\D$ it was proved in \cite[Theorem~C]{PI}, with an exponent that depends on the starting point. Theorem~\ref{thm:disc} answers \cite[Problem~10.4]{PI} ($\tau<1$), and \eqref{eq:dder} with $k=0$ answers the second question of \cite[Problem~10.5]{PI}.
+ 
+ \subsection{On the proofs}
+-In the proof of \cite{AN} a \emph{reference point} is moved along the nodes $x_{n-1},x_{n-2},\dots,x_k$, and the move from the current reference point $X$ to $x_j$ costs a factor $\tau^{-1}$, by \eqref{eq:leja}. The Key Lemma compares the product of the $|X-x_j|$ with the product of the $|x_k-x_j|$. On the line one keeps one reference point on each side of $x_k$, with weights inversely proportional to the distances, and chooses between them at random.
++In the proof of \cite{AN} a \emph{reference point} is moved along the nodes $x_{n-1},x_{n-2},\dots,x_k$, and the move from the current reference point $X$ to $x_j$ costs a factor $\tau^{-1}$, by \eqref{eq:leja}. The Key Lemma compares the product of the $|X-x_j|$ with the product of the $|x_k-x_j|$. On the line one keeps one reference point on each side of $x_k$, with weights inversely proportional to the distances, and averages over the choices between them; we use the probabilistic form of this average due to Pouchol \cite[Section~3.1]{Po}, in which the choices are random.
+ 
+ For Theorem~\ref{thm:convex} we use a pair $P$, $Q$ of reference points on the two sides of $x_0$, with weights inversely proportional to $|P-x_0|$ and $|Q-x_0|$. Their weighted mean $Z$ is then the foot of the bisector of the angle at $x_0$ on the segment $[P,Q]$. For a point $x$ of $\Gamma$ beyond $P$ or $Q$ the function $\log|x-p|$ is concave for $p\in[P,Q]$, because the turning is at most $\pi/4$, and convexity of $\Gamma$ gives $|x-Z|\le|x-x_0|$. So the averaged comparison costs nothing at such points.
+ 
+@@ -159,7 +159,7 @@
+ (a) Polynomial growth of $\Lambda_n$ for all uniformly perfect $K\subset\C$. Among the sets that our methods do not cover are the boundary of a square, bent segments $[e^{i\beta},0]\cup[0,1]$ with $0<\beta<3\pi/4$, and sets whose outer boundary has cusps.
+ (b) A bound $\|w_n\|_K\le c^nn^C$ under (H). By Proposition~\ref{prop:crit} it is necessary for (a).
+ (c) A bound $\Lambda_n\le\exp(C\log^Cn)$ under (H).
+-(d) Does a bound of the form \eqref{eq:key}, with other constants, hold for points on an analytic Jordan curve, or on the union of two circles, if in addition $|x_i-x_j|\ge\Delta$ for all $0\le i<j<q$?
++(d) Does a bound of the form \eqref{eq:key}, with other constants, hold for points on an analytic Jordan curve that is not a circle, or on the union of two disjoint circles, if in addition $|x_i-x_j|\ge\Delta$ for all $0\le i<j<q$? These are Problems~10.2 and~10.3 of \cite{PI}. For circles the answer is yes \cite{PI}, and for convex arcs of turning at most $\pi/4$ it is yes, without the additional separation, by Theorem~\ref{thm:convex}.
+ 
+ \section{Preliminaries}\label{sec:prelim}
+ 
+@@ -315,7 +315,7 @@
+ is $O(\log^2n)$ on $|z|=R$. Its Fourier coefficient of index $-m$ on this circle has modulus $|p_m-nq_m|/(2mR^m)$, so $|p_m-nq_m|\le2mR^mC_F\log^2n$.
+ \end{proof}
+ 
+-With an error $O(\sqrt n\,\log n)$ the first claim, and with the error $O((n\log n)^{1/2})$ the second claim for Leja points, are due to Pritsker \cite[Theorem~2.2, Corollaries~2.3 and~2.5]{Pr}.
++For Leja points ($\tau=1$) the first claim with the error $O(\sqrt n\,\log n)$, uniformly for $g(z)>1/n$, and the second one with the error $O((n\log n)^{1/2})$ are due to Pritsker \cite[Theorem~2.2, Corollaries~2.3 and~2.5]{Pr}.
+ 
+ \section{Convex arcs}\label{sec:convex}
+ 
+@@ -621,11 +621,11 @@
+ \end{lemma}
+ 
+ \begin{proof}
+-Note that $4n/d\ge8$. Let $\Pi=\log|q|$ in the state $[q]$ and $\Pi=\log a+\log b$ in the state $[-a,b]$. An event other than (S3) decreases $\Pi$ by exactly $\log R$, and $\log R\ge\kappa:=\log\frac{20}{19}$. Indeed, the replaced reference shrinks by a factor less than $\frac58$ in (S2), $\frac12$ in (S4) and (U), and $1.05\cdot0.9$ in (R) and (L). (S3) occurs at most once, since a pair state never becomes single, and it adds $\log a'\le\log(16n^2)$ to $\Pi$ by \eqref{eq:zj}. References created at events exceed $\frac r8\ge\frac d{16}$ by \eqref{eq:zj}.
++Note that $4n/d\ge8$. Let $\Pi=\log|q|$ in the state $[q]$ and $\Pi=\log a+\log b$ in the state $[-a,b]$. An event other than (S3) decreases $\Pi$ by exactly $\log R$, and $\log R\ge\kappa_0:=\log\frac{20}{19}$. Indeed, the replaced reference shrinks by a factor less than $\frac58$ in (S2), $\frac12$ in (S4) and (U), and $1.05\cdot0.9$ in (R) and (L). (S3) occurs at most once, since a pair state never becomes single, and it adds $\log a'\le\log(16n^2)$ to $\Pi$ by \eqref{eq:zj}. References created at events exceed $\frac r8\ge\frac d{16}$ by \eqref{eq:zj}.
+ 
+ Let $|\xi^*|\ge d/16$. Then all references are at least $d/16$ at all times, and $d/16<1$, so $\Pi\ge2\log\frac d{16}$ always. At the start $\Pi\le\log(4n^2)$. So the total decrease of $\Pi$ is at most $\log(4n^2)+\log(16n^2)+2\log\frac{16}d\le C\log\frac{4n}d$. This bounds the number of events other than (S3) and the sum of their values $\log R$, and with Lemma~\ref{lem:cost} the claims follow.
+ 
+-Let $|\xi^*|<d/16$; by reflection $\xi^*=b>0$. In the state $[b]$ the rule (S2) would need $r\le2x<b$ and (S4) would need $r<\frac b8$, which is impossible since $r\ge\frac d2$. So the first event is (S3) and leads to $[-a',b]$ with $a'>\frac d{16}$. After that $b$ is never replaced, since (R) needs $r\le0.9b$ and (U) replaces $b$ only if $b\ge r$. So every later event replaces $a$, which starts at most $16n^2$ and stays at least $\frac d{16}$. Hence $E\le1+\kappa^{-1}\log\frac{256n^2}d$, and the sum of the $\log R$ is at most $\log\frac{256n^2}d$. With Lemma~\ref{lem:cost} the claims follow.
++Let $|\xi^*|<d/16$; by reflection $\xi^*=b>0$. In the state $[b]$ the rule (S2) would need $r\le2x<b$ and (S4) would need $r<\frac b8$, which is impossible since $r\ge\frac d2$. So the first event is (S3) and leads to $[-a',b]$ with $a'>\frac d{16}$. After that $b$ is never replaced, since (R) needs $r\le0.9b$ and (U) replaces $b$ only if $b\ge r$. So every later event replaces $a$, which starts at most $16n^2$ and stays at least $\frac d{16}$. Hence $E\le1+\kappa_0^{-1}\log\frac{256n^2}d$, and the sum of the $\log R$ is at most $\log\frac{256n^2}d$. With Lemma~\ref{lem:cost} the claims follow.
+ \end{proof}
+ 
+ \subsection{A random path}\label{ss:path}
+@@ -642,7 +642,7 @@
+ \begin{equation}\label{eq:dder}
+ |w_n'(x_k)|\ge n^{-C}\|w_n\|\qquad(k<n,\ n\ge n_0)
+ \end{equation}
+-with $n_0$ and $C$ depending only on $\tau$. Then $\Lambda_n\le n\max_k\|L_{k,n}\|_K\le n^{C}$ for $n\ge n_0$; for $2\le n<n_0$ the bound $|L_{k,n}|\le(2/\Delta_n)^{n-1}$ on $K$, from \eqref{eq:dsep}, gives $\Lambda_n\le C\le n^{C'}$. Let $n_0\ge4$, $n_0^2\ge2e^2/\tau$ and $n_0\ge4e^2/\tau$.
++with $n_0$ and $C$ depending only on $\tau$. Then $\Lambda_n\le n\max_k\|L_{k,n}\|_K\le n^{C}$ for $n\ge n_0$; for $2\le n<n_0$ the bound $|L_{k,n}|\le(2/\Delta_n)^{n-1}$ on $K$, from \eqref{eq:dsep}, gives $\Lambda_n\le C\le n^{C'}$. Let $n_0\ge\max(4,4e^2/\tau)$; then also $n^2\ge2e^2/\tau$ for $n\ge n_0$.
+ 
+ \emph{Case 1: $1-|x_k|\le n^{-3}$.} Let $y_0=x_k/|x_k|$. For $j\ne k$, $|y_0-x_j|\ge\Delta_n-n^{-3}\ge\frac12\Delta_n$ by \eqref{eq:dsep} and $n\ge n_0$. So Proposition~\ref{prop:main} with the index $k$ and $d\ge\frac12\Delta_n$ gives $|P(y_0)|\ge n^{-C}\|w_n\|$. For $j\ne k$,
+ \[
+@@ -695,7 +695,7 @@
+ 
+ \bibitem{Pom} Ch. Pommerenke, \emph{Uniformly perfect sets and the Poincar\'e metric}, Arch. Math. (Basel) \textbf{32} (1979), 192--199.
+ 
+-\bibitem{Po} C. Pouchol, \emph{Lebesgue constants of Leja sequences: a universal lower bound and improved upper bounds on the real line}, arXiv:2607.01836 (2026).
++\bibitem{Po} C. Pouchol, \emph{Lebesgue constants of Leja sequences: a universal lower bound and improved upper bounds on the real line}, arXiv:2607.01836v2 (2026).
+ 
+ \bibitem{Pr} I. E. Pritsker, \emph{Equidistribution of points via energy}, Ark. Mat. \textbf{49} (2011), 149--173; arXiv:1307.6076.
+ 

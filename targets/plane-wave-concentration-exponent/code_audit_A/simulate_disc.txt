@@ -1,0 +1,4 @@
+R=360.0 W=90.0 A=2.5 theta0=0.100 theta0 W=9.0 packets 5; N(R)/(pi R^2) = 0.00474 (sample s.d. of N 19)
+C_0=  2.0: H = 86.6 = 0.241 R (bound C_0(2W/pi+AR/W) = 135); mean N = 1675 against 1932: loss 257 = 0.42 * kappa*4WR = 0.00063 pi R^2; loss/(eta pi R^2), eta=H/R: 0.0026
+C_0=  6.0: H = 281.6 = 0.782 R (bound C_0(2W/pi+AR/W) = 404); mean N = 1470 against 1932: loss 461 = 0.75 * kappa*4WR = 0.00113 pi R^2; loss/(eta pi R^2), eta=H/R: 0.0014
+C_0= 18.0: H = 876.3 = 2.434 R (bound C_0(2W/pi+AR/W) = 1211); mean N = 1352 against 1932: loss 579 = 0.94 * kappa*4WR = 0.00142 pi R^2; loss/(eta pi R^2), eta=H/R: 0.0006

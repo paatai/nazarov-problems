@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+Target reflectionless-square-function, fifth part (an explicit example for N052(a), s >= 4/3). FROZEN: 11:52 PT, 22 December 2026.
+constructor_A5.md      md5 a67490f27527c3dee01c391e91d8ebab
+blind_statements_A5.md md5 2de69016c5782bc0f6a6e5dbb95550a3
+code_A5/: check_explicit.py, multipliers.py (results.txt)
+
+Theorem A5.1, Corollary A5.2 (1 < s < 3/2, 2-s < kappa < 3-s, all d >= 3): a closed formula for a null part of the cubic identity with W'(r) = r^{-s-kappa} for which all 2-homogeneous measures |y|^{2-d}g(y/|y|)dy
+with mean value 0 are null; the pairing with |y|^{2-d}dy is an explicit negative multiple of |z|^{2-2sigma} if kappa != 2(2-s). Elementary proof, one page. By constructor_A4.md null 2-planes and positive multipliers on the whole real line exclude each other, so the formula is an example, not a step towards N052(a).
+Numerical only: positivity of the multipliers in degrees l >= 1.

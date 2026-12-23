@@ -1,3 +1,5 @@
+Curated by Paata Ivanisvili
+
 # Revisions — paper/zygmund-exponent
 
 ## Revision 1
@@ -81,3 +83,90 @@ proof changes except the added last sentence of the proof of Proposition 6.5. `c
 Three pdflatex passes in /tmp (the PDF was copied here). The log has no warnings, no undefined references and no overfull or underfull
 boxes. There are no auxiliary files in this directory. The paper has 18 pp. (17 before); the bibliography now starts on p. 18. The PDF
 Author is "Curated by Paata Ivanisvili"; Creator and Producer are empty.
+
+## Version 1.1 (23:12 PT, 21 December 2026): the exponent for Rademacher Fourier series
+
+Reason: the paper compares its problem with the inequality for Rademacher Fourier series and quotes the power 4 of the companion paper; the optimal power there is 2 (sheet N080). Places of `main.tex` that differ from version 1 (revision 1, the final text of 7 December 2026):
+
+1. §1.4 (Related work), after "the companion paper \cite{Iv} lowers it to $4$ by a dimension bound for the exceptional subspace.": added "(Note added in version~1.1: in that setting the optimal power is $2$, and it is attained \cite{N080}; the proof uses this dimension bound.)"
+2. Bibliography: new entry [N080].
+3. Acknowledgments: the sentence prescribed for new versions (`targets/ROLES.md`, lines 7–9) replaces the earlier one.
+
+No theorem, proof or number changed.
+Build: four pdflatex passes in a scratch directory, `TZ=America/Los_Angeles`; no warnings, no overfull boxes, no undefined references. 18 pages, metadata unchanged.
+md5: `main.tex` d7d25f36a3fd1330b5278c2a12a3efaf, `main.pdf` 51dde0ad4428ee41ed3d20b603d604c5.
+
+## Version 1.2 (02:25 PT, 22 December 2026): a note on the power 2 without loss; the paper stays FINAL
+
+Reason: order of the coordinator of 22 December 2026, 02:09 PT (papers that mention newly recorded results); sheet N133, item (a).
+
+1. Version line on the first page.
+   - Old: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`
+   - New: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Version 1.2, 22 December 2026}`
+2. Section 1, paragraph on the bounds for the exponent, end.
+   - Old: `So $\beta^*<2$ would improve the power $\frac12$ in Corollary~3.7 for the whole class.`
+   - New: `So $\beta^*<2$ would improve the power $\frac12$ in Corollary~3.7 for the whole class. (Note added in version~1.2, December 2026: by \cite{N133} the loss $\eps$ in Theorem~3.6 can be removed. There is an absolute constant $C$ with $C(E,\Lambda)\le\exp\{C\,R(\Lambda)^2\mu(E)^{-2}\}$ for every measurable $E$ with $\mu(E)>0$; and in the result of \cite{Na2} just mentioned $\frac4p+\eps$ can be replaced by $\frac4p$. This does not change $\beta^*$.)`
+3. Bibliography, new entry.
+   - Old: `\bibitem[Na1]{Na1}`
+   - New: `\bibitem[N133]{N133}
+Curated by Paata Ivanisvili, \emph{Optimal exponent $\beta^*$ in the quantitative Zygmund theorem}, problem sheet N133 (with proof) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+
+\bibitem[Na1]{Na1}`
+4. Acknowledgments: standard acknowledgment sentence, `The proofs in this paper were generated using Grok Bot using Grok Build.`
+
+No theorem, proof or number of a statement changed.
+
+md5: `main.tex` e0d94e41971d0faac66c51183853795d, `main.pdf` 6fd658258cc5f90f216177452225e726. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Version 1.3 (02:58 PT, 22 December 2026): credit to Kovrizhkin; the logarithm in Remark 4.6; the paper stays FINAL
+
+Reason: order of the coordinator of 22 December 2026, 02:46 PT; part (1); `targets/hadamard-log-power/second_check_proposition_B.md`, Section 6; sheet N133.
+
+1. Version line on the first page.
+   - Old: `\date{Version 1.2, 22 December 2026}`
+   - New: `\date{Version 1.3, 22 December 2026}`
+2. Section 1.1, dated note at the end of the paragraph on the bounds for the exponent.
+   - Old: `(Note added in version~1.2, December 2026: by \cite{N133} the loss $\eps$ in Theorem~3.6 can be removed. There is an absolute constant $C$ with $C(E,\Lambda)\le\exp\{C\,R(\Lambda)^2\mu(E)^{-2}\}$ for every measurable $E$ with $\mu(E)>0$; and in the result of \cite{Na2} just mentioned $\frac4p+\eps$ can be replaced by $\frac4p$. This does not change $\beta^*$.)`
+   - New: `(Note added in versions~1.2 and~1.3, December 2026: the loss $\eps$ in Theorem~3.6 can be removed. With a logarithm in its place the bound has been in print since 2003: Kovrizhkin \cite[Lemma~1]{Ko} states $C(E,\Lambda)\le(CR/\mu(E))^{(CR/\mu(E))^2}$, $R=R(\Lambda)$, with an absolute constant $C$, also for real frequencies. By \cite{N133} the logarithm is not needed: $C(E,\Lambda)\le\exp\{C\,R(\Lambda)^2\mu(E)^{-2}\}$ for every measurable $E$ with $\mu(E)>0$; and in the result of \cite{Na2} just mentioned $\frac4p+\eps$ can be replaced by $\frac4p$. This does not change $\beta^*$.)`
+3. Section 1.4 (related work), new sentence before "In a different setting".
+   - Old: `Sartori \cite{Sa} gives a proof of the former and uses it for toral eigenfunctions. In a different setting,`
+   - New: `Sartori \cite{Sa} gives a proof of the former and uses it for toral eigenfunctions. Kovrizhkin \cite[Lemma~1]{Ko} has the exponent $2$ for all $\Lambda$ with $R(\Lambda)<\infty$, with a logarithm in place of the $\eps$ of \cite{Na1}. (Added in version~1.3; for the bounds without $\eps$ and without logarithm see the note in \S\ref{sec:problem}.) In a different setting,`
+4. Remark 4.6, first sentence.
+   - Old: `the proof of Theorem~3.6 (\S\ref{sec:budget}), $\log C\lesssim R^2\mu^{-2}\log\frac R\mu$; and`
+   - New: `the proof of Theorem~3.6 (\S\ref{sec:budget}), $\log C\lesssim R^2\mu^{-2}\log\frac R\mu$ (by \cite{N133} the logarithm can be dropped); and`
+5. Bibliography, new entry.
+   - Old: `\bibitem[LW]{LW}`
+   - New: `\bibitem[Ko]{Ko}
+O.~Kovrizhkin, \emph{A version of the uncertainty principle for functions with lacunary Fourier transforms}, J. Math. Anal. Appl. \textbf{288} (2003), no.~2, 606--633, \href{https://doi.org/10.1016/j.jmaa.2003.09.015}{doi:10.1016/j.jmaa.2003.09.015}.
+
+\bibitem[LW]{LW}`
+6. Acknowledgments: standard acknowledgment sentence, `The proofs in this paper were generated using Grok Bot using Grok Build.`
+
+No theorem, proof or number of a statement changed.
+
+md5: `main.tex` 855fe81d41c544ecb06cd4b5c475337c, `main.pdf` 8a9c59416d234e2e530b0afeb05c4e3f. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Version 1.4 (04:36 PT, 22 December 2026): a note on Hadamard gaps; the paper stays FINAL
+
+Reason: order of the coordinator of 22 December 2026; `targets/hadamard-log-power/AUDIT.md`; `paper/rademacher-fourier-exponent-two`, version 2.0, Theorem 3.
+
+1. Version line on the first page.
+   - Old: `\date{Version 1.3, 22 December 2026}`
+   - New: `\date{Version 1.4, 22 December 2026}`
+2. Section 1.4, after the sentence on Sartori.
+   - Old: `Sartori \cite{Sa} gives a proof of the former and uses it for toral eigenfunctions. Kovrizhkin`
+   - New: `Sartori \cite{Sa} gives a proof of the former and uses it for toral eigenfunctions. (Note added in version~1.4, December 2026: for Hadamard gaps the power $10$ can be replaced by $2$, for every measurable $E$ and with a constant that depends only on the ratio of the gaps \cite[Theorem~3]{Iv2}; for the spectrum $\{2^k\}$ the power $2$ is optimal, even for arcs.) Kovrizhkin`
+3. Remark 6.4, on Hadamard lacunary sequences.
+   - Old: `and Nazarov \cite{Na2} proves $C(E,\Lambda)\le\exp\{B\log^{10}\frac2{\mu(E)}\}$ for all $E$. More generally,`
+   - New: `and Nazarov \cite{Na2} proves $C(E,\Lambda)\le\exp\{B\log^{10}\frac2{\mu(E)}\}$ for all $E$ (now with the power $2$ in place of $10$, see the note in \S\ref{sec:related}). More generally,`
+4. Bibliography, new entry. The labels of the other references do not change.
+   - Old: `\bibitem[Ko]{Ko}`
+   - New: `\bibitem[Iv2]{Iv2}
+Curated by Paata Ivanisvili, \emph{The sharp exponent in the distributional inequality for Rademacher Fourier series and for series with Hadamard gaps}, preprint, 2026.
+
+\bibitem[Ko]{Ko}`
+
+No theorem, proof or number of a statement changed.
+
+md5: `main.tex` b53171a0d4dba47f1c1f6ae4bc58dc6d, `main.pdf` 617c7f69448707bdc352191caf0e98e4. Build: as described in `STATUS.md`. No git command that writes was run.

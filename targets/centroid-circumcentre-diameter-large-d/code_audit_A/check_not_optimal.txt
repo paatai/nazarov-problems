@@ -1,0 +1,12 @@
+/agent/repos/nazarov-problems/targets/centroid-circumcentre-diameter-large-d/code_audit_A/check_not_optimal.py:9: RuntimeWarning: invalid value encountered in scalar divide
+  A, B = x**a, x**b; r = A.mean()/B.mean(); return r, (A-r*B).std()/B.mean()/np.sqrt(len(x))
+d= 5 best k=3  |g|/D=0.38956   (mean height)-(mean height of the part cut off) = +0.03702 (s.e. 0.00007)
+d= 6 best k=3  |g|/D=0.41932   (mean height)-(mean height of the part cut off) = +0.05417 (s.e. 0.00007)
+d= 7 best k=4  |g|/D=0.44884   (mean height)-(mean height of the part cut off) = +0.01436 (s.e. 0.00006)
+d= 8 best k=4  |g|/D=0.46971   (mean height)-(mean height of the part cut off) = +0.02328 (s.e. 0.00006)
+d= 9 best k=5  |g|/D=0.48939   (mean height)-(mean height of the part cut off) = +0.00686 (s.e. 0.00005)
+d=10 best k=5  |g|/D=0.50472   (mean height)-(mean height of the part cut off) = +0.01236 (s.e. 0.00004)
+d=12 best k=6  |g|/D=0.53055   (mean height)-(mean height of the part cut off) = +0.00730 (s.e. 0.00004)
+d=15 best k=8  |g|/D=0.55889   (mean height)-(mean height of the part cut off) = +0.00136 (s.e. 0.00005)
+d=20 best k=10  |g|/D=0.58992   (mean height)-(mean height of the part cut off) = +0.00165 (s.e. 0.00004)
+d=30 best k=15  |g|/D=0.62444   (mean height)-(mean height of the part cut off) = +0.00049 (s.e. 0.00002)

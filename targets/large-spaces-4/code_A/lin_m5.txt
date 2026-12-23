@@ -1,0 +1,10 @@
+m=5 C=8.0 seed=0 R=1.48167 time=8
+/agent/repos/nazarov-problems/targets/large-spaces-4/code_A/lin_search.py:33: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  p.solve(solver=cp.CLARABEL)
+m=5 C=8.0 seed=5 R=1.48465 time=40
+[[ 1.     -0.2217 -0.1342 -0.3663  0.6052]
+ [ 0.3663  1.      0.6052 -0.1342  0.2217]
+ [ 0.6052 -0.1342  1.     -0.2217  0.3663]
+ [ 0.2217  0.6052  0.3663  1.      0.1342]
+ [-0.1342 -0.3663 -0.2217 -0.6052  1.    ]]
+norm 1.7379786178534078

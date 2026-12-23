@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+Target square-function-sio-direct (N058), constructor A, part 5 (non-integer s, all dimensions). Written 06:28-06:35 PT, 22 December 2026, re-read as a referee. Not audited yet.
+
+1. Theorem K: for every non-integer s in (0,d), every d and every finite nu with growth Lambda: the Wolff energy int int_0^infty (nu(B(x,t))/t^s)^2 dt/t dnu <= C ( int S_nu^2 dnu + Lambda^2 nu(R^d) ). A short proof without compactness.
+2. Corollary L: the same bound for int |T_{K,delta} nu|^2 dnu, all odd K with |K| <= |u|^{-s}, |grad K| <= |u|^{-s-1}. So (iii) => (iv) => (i) for all non-integer s.
+Known: (iii) => (iv) is Theorem 1.1 of Jaye-Nazarov-Tolsa (Adv. Math. 2018; proof by compactness), (iv) => (i) is Mateu-Prat-Verdera. New: the proof of the first implication.
+For N058: this proof goes THROUGH the Wolff energy, so it is not of the kind the authors ask for. Proofs that avoid the energies: constructor_A3.md, constructor_A4.md (min(s,d-s) <= 13 or d <= 51). Open: integers 14 <= s <= d-14, d >= 54.
+Uses nothing from parts 1-4 except growth and the T1 theorem in Corollary L (b).
+
+md5 of constructor_A5.md: 0f88cce21c0b36e630a6e317fb546969
+md5 of blind_statements_A5.md: 480963df5013eaab17eba3d0efa4bc4b

@@ -1,0 +1,13 @@
+Reuleaux: area 2.8160 exact 2.8191; min F = 1.1547 (circumradius 1.1547)
+  max second difference of log mu (grid noise ~ 1e-3): 0.0011
+  slope at 2: perimeter/area = 2.229 <= n/(2-R) = 2.366 <= 1.71 n = 3.42
+  int exp(t(2-F)) / Vol = 3.745 <= 8n = 16 at t = theta+1/2 = 2.729
+  sum F(y_i)^2 is an upper bound for all product points: violations 0
+  k=2: Vol W = 17.57 >= Vol K^2 = 7.93; bound 111.2
+  ball n=1: int/Vol = 2.72 <= 8n = 8;  ball n=2: int/Vol = 3.69 <= 8n = 16;  ball n=5: int/Vol = 5.70 <= 8n = 40;  ball n=20: int/Vol = 11.26 <= 8n = 160;  ball n=100: int/Vol = 25.09 <= 8n = 800;
+kappa ratio ok: True
+Theta([-1,1]) = 1.1165
+Theta(B^1) = 1.1165; Theta(B^2) = 1.0651; Theta(B^10) = 1.0141; Theta(B^100) = 1.0014; Theta(B^1000) = 1.0001; Theta(Reuleaux) = 1.0064, eff. radius 0.9468
+octant, w=pi/2: v=0.1247 (exact 0.1250); concavity defect on -0.6<=s<=3: -0.0008; t0=2.26; E exp(t psi)=0.529 <= (4tA+1)v=37.27; best t gives 0.485
+Reuleaux, w=1.2: v=0.0766; concavity defect on -0.6<=s<=3: -0.0015; t0=2.96; E exp(t psi)=0.301 <= (4tA+1)v=35.14; best t gives 0.290
+polar of it, w=pi-1.2: v=0.2101; concavity defect on -0.6<=s<=3: -0.0007; t0=1.54; E exp(t psi)=0.807 <= (4tA+1)v=35.31; best t gives 0.709

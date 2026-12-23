@@ -60,3 +60,123 @@ Not applied:
 
 ## Author line (owner's instruction, 2026-12-06)
 - The author line (`\author`) and the PDF author metadata now read exactly "Curated by Paata Ivanisvili" (no affiliation, address or e-mail); citations of the project's companion papers use the same form. Earlier mentions of the author in this file describe the state at that time. No mathematics or other text changed.
+
+## Version 1.1 (01:34 PT, 22 December 2026): the conjecture and all open problems of the paper are answered; the paper stays FINAL
+
+Reason: order of the coordinator of 22 December 2026 (status sentences that recent results made outdated), item 2; `targets/p-harmonic-relaxation-2/AUDIT.md`; sheet N218.
+
+1. Version line on the first page.
+   - Old: `\date{}`
+   - New: `\date{Version 1.1, 22 December 2026}`
+2. Abstract, last sentence.
+   - Old: `The conjecture remains open for every $p>2$.`
+   - New: `This paper does not prove the conjecture for any $p>2$ on general graphs; it has been proved since, for every $p>2$ (see the note in Section~\ref{sec:open}).`
+3. Section 1.3, after Theorem D.
+   - Old: `We do not know whether it holds for any $p>2$ in general (Problem~\ref{prob:ML}).`
+   - New: `Whether it holds for $p>2$ in general (Problem~\ref{prob:ML}) was open when this paper was written; it has been proved since (see the note in Section~\ref{sec:open}).`
+4. Section 1.3, last sentence.
+   - Old: `We do not prove the conjecture of~\cite{ANP} for any $p>2$ on general graphs; it remains open.`
+   - New: `We do not prove the conjecture of~\cite{ANP} for any $p>2$ on general graphs. It has been proved since~\cite{N218}.`
+5. Section 5, after Corollary 5.2.
+   - Old: `and a joint lower bound of order $n^{\beta_p}\log\frac1\epsilon$ is open (Problem~\ref{prob:joint}).`
+   - New: `and this paper gives no joint lower bound of order $n^{\beta_p}\log\frac1\epsilon$ (Problem~\ref{prob:joint}); such a bound has been proved since (see the note in Section~\ref{sec:open}).`
+6. Section 6, after Problem 6.1.
+   - Old: `with $n$ interior vertices, every $\phi\colon B\to[0,1]$ and every $\delta\in(0,1]$?
+\end{problem}`
+   - New: `with $n$ interior vertices, every $\phi\colon B\to[0,1]$ and every $\delta\in(0,1]$?
+\end{problem}
+
+(Note added in version~1.1: yes; see the note in Section~\ref{sec:open}.)`
+7. Section 7.6, last sentence.
+   - Old: `We do not know whether the factor $1+\log D$ in Theorem~\ref{thm:T4} is needed.`
+   - New: `The term $1+\log D$ in Theorem~\ref{thm:T4} is not needed; this has been proved since (see the note in Section~\ref{sec:open}).`
+8. Section 9, beginning.
+   - Old: `\section{Open problems}\label{sec:open}`
+   - New: `\section{Open problems}\label{sec:open}
+
+The four problems of this section were open when this paper was written. They have been answered since; see the note at the end of the section.`
+9. Section 9, note after the last problem.
+   - Old: `of~\cite[Theorem~1.2(a)]{GPZ} hold with $N=|V|$ replaced by the number $n$ of interior vertices?
+\end{problem}`
+   - New: `of~\cite[Theorem~1.2(a)]{GPZ} hold with $N=|V|$ replaced by the number $n$ of interior vertices?
+\end{problem}
+
+\medskip\noindent\emph{Note added in version~1.1 (December 2026).} Problem~\ref{prob:ML} and the four problems of this section have been answered~\cite{N218}. The constants $C_p,c_p>0$ depend only on $p$, and $D$ and $\theta_p$ are as in Section~\ref{sec:energy}.
+\begin{enumerate}[topsep=2pt,itemsep=1pt]
+\item[(1)] For every $p\ge2$, every graph with $n$ interior vertices, every $f_0\colon V\to[0,1]$ and every $\epsilon\in(0,\frac12]$,
+\[
+\E\tau_p(\epsilon)\le C_pn^3D^{\theta_p}\log\tfrac1\epsilon\le C_pn^{\beta_p}\log\tfrac1\epsilon .
+\]
+So the conjecture is true. The proof bounds the expected time in which the error is halved, and this bound gives $S^\pm(\delta)\le C_pn^{\beta_p}$ for all $\delta\in(0,1]$; so the answer to Problem~\ref{prob:ML} is yes.
+\item[(2)] For every $p\ge2$ and every large $n$ there are a graph with $n$ interior vertices and one boundary vertex and a profile $f_0$ with $\E\tau_p(\epsilon)\ge c_pn^{\beta_p}\log\frac1\epsilon$ for all $\epsilon\in(0,1)$.
+\item[(3)] At $p=2$ one can take $\Theta=n(t_B+\log n)$: for every graph and every $\epsilon\in(0,\frac12]$, $\E\tau_2(\epsilon)$ is at most $Cn(t_B\log\frac1\epsilon+\log n)$, with an absolute constant $C$, and at least $\frac14n(t_B+\log n)$ if $f_0=\1_I$.
+\item[(4)] For $1<p<2$ the answer is yes: $\E\tau_p(\epsilon)\le C_pn^{\beta_p}\epsilon^{-(2-p)/(p-1)}$ for all $\epsilon\in(0,\frac12]$.
+\end{enumerate}
+Bounds in terms of the given graph for $p\ne2$ are still open.`
+10. Bibliography, new entry.
+   - Old: `\bibitem{Wil}`
+   - New: `\bibitem{N218}
+Curated by Paata Ivanisvili,
+\emph{Convergence time to the $p$-harmonic extension with boundary},
+problem sheet N218 (with proof) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+
+\bibitem{Wil}`
+11. Acknowledgments: standard acknowledgment sentence, `The proofs in this paper were generated using Grok Bot using Grok Build.`
+
+No theorem, proof or number of a statement changed.
+
+md5: `main.tex` 25c06182048f8d2f20ce0ee9391edf4c, `main.pdf` 258fceedae4c4dadf5d2ee47624d4974. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Version 1.2 (02:59 PT, 22 December 2026): the first proof of the conjecture is due to Z. He; the paper stays FINAL
+
+Reason: Z. He, *Pinned p-mean relaxation on finite graphs*, version 1.0, first published on 21 December 2026 (preprint WRS-P011775, unrefereed), read completely by two readers of this project, no gap (`catalog/recheck/deep_check_N218_A.md`, `catalog/recheck/deep_check_N218_B.md`). He proves the conjecture for p > 2 and the worst-case order for every 1 < p < ∞ about one day before the proof of this project. Version 1.1 cited only the sheet N218. Now He is cited first, then the independent proof in `paper/p-harmonic-relaxation-times`, which replaces the reference to the sheet.
+
+1. Version line on the first page.
+   - Old: `\date{Version 1.1, 22 December 2026}`
+   - New: `\date{Version 1.2, 22 December 2026}`
+2. Abstract, last sentence.
+   - Old: `This paper does not prove the conjecture for any $p>2$ on general graphs; it has been proved since, for every $p>2$ (see the note in Section~\ref{sec:open}).`
+   - New: `This paper does not prove the conjecture for any $p>2$ on general graphs; it has been proved since, for every $p>2$, by Zixuan He (December 2026; see the note in Section~\ref{sec:open}).`
+3. Section 1.3, last sentence.
+   - Old: `We do not prove the conjecture of~\cite{ANP} for any $p>2$ on general graphs. It has been proved since~\cite{N218}.`
+   - New: `We do not prove the conjecture of~\cite{ANP} for any $p>2$ on general graphs. It has been proved since, first by Z.~He~\cite{He}; an independent proof by a different method is in~\cite{Ivb}.`
+4. Section 9, note after the last problem, beginning.
+   - Old: `\medskip\noindent\emph{Note added in version~1.1 (December 2026).} Problem~\ref{prob:ML} and the four problems of this section have been answered~\cite{N218}. The constants $C_p,c_p>0$ depend only on $p$, and $D$ and $\theta_p$ are as in Section~\ref{sec:energy}.`
+   - New: `\medskip\noindent\emph{Note added in version~1.1 (December 2026; credits corrected in version~1.2).} Problem~\ref{prob:ML} and the four problems of this section have been answered. The conjecture for every $p>2$, a joint lower bound for every $p\ge2$ and the bound for $1<p<2$ in terms of $n$ were proved first by Z.~He~\cite{He} (version~1.0, first published on 21~December 2026, not refereed). An independent proof by a different method, found about one day later, is in~\cite{Ivb}; it also gives the factor $D^{\theta_p}$ in~(1), the answer to Problem~\ref{prob:ML} and the result~(3). The constants $C_p,c_p>0$ depend only on $p$, and $D$ and $\theta_p$ are as in Section~\ref{sec:energy}.`
+5. the same note, item (1).
+   - Old: `So the conjecture is true. The proof bounds the expected time in which the error is halved, and this bound gives $S^\pm(\delta)\le C_pn^{\beta_p}$ for all $\delta\in(0,1]$; so the answer to Problem~\ref{prob:ML} is yes.`
+   - New: `For $p>2$ the bound with $n^{\beta_p}$ is the conjecture; it is contained in~\cite[(1)]{He}. For the bound with $D$ see~\cite[Theorem~1]{Ivb}. The proof in~\cite{Ivb} bounds the expected time in which the error is halved, and this bound gives $S^\pm(\delta)\le C_pn^{\beta_p}$ for all $\delta\in(0,1]$; so the answer to Problem~\ref{prob:ML} is yes.`
+6. the same note, item (2).
+   - Old: `and a profile $f_0$ with $\E\tau_p(\epsilon)\ge c_pn^{\beta_p}\log\frac1\epsilon$ for all $\epsilon\in(0,1)$.`
+   - New: `and a profile $f_0$ with $\E\tau_p(\epsilon)\ge c_pn^{\beta_p}\log\frac1\epsilon$ for all $\epsilon\in(0,1)$ \cite[Theorem~3]{Ivb}; for $\epsilon\le\frac12$, and with two boundary vertices if $p>3$, this is in~\cite[Section~3]{He}.`
+7. the same note, item (3).
+   - Old: `and at least $\frac14n(t_B+\log n)$ if $f_0=\1_I$.`
+   - New: `and at least $\frac14n(t_B+\log n)$ if $f_0=\1_I$ \cite[Theorem~4]{Ivb}.`
+8. the same note, item (4).
+   - Old: `for all $\epsilon\in(0,\frac12]$.
+\end{enumerate}
+Bounds in terms of the given graph for $p\ne2$ are still open.`
+   - New: `for all $\epsilon\in(0,\frac12]$ \cite[(1)]{He}, \cite[Theorem~2]{Ivb}.
+\end{enumerate}
+For $p\ne2$, bounds of the right order in terms of simple parameters of the given graph are still open. For every $p>2$ a bound of the form $C\,|I|\,|E|\Diam(G)\log(N/\epsilon)$, as asked for in~\cite[Question~6.2]{GPZ}, is false; see~\cite[Section~4.3]{He}.`
+9. Bibliography, new entry [6].
+   - Old: `\bibitem{Iva}`
+   - New: `\bibitem{He}
+Z.~He,
+\emph{Pinned $p$-mean relaxation on finite graphs},
+preprint WRS-P011775, version~1.0, first published on 21~December 2026, \url{https://worldresearchstate.com/research/papers/WRS-P011775/v/1/}.
+
+\bibitem{Iva}`
+10. Bibliography, entry [N218] replaced by the paper.
+   - Old: `\bibitem{N218}
+Curated by Paata Ivanisvili,
+\emph{Convergence time to the $p$-harmonic extension with boundary},
+problem sheet N218 (with proof) of a collection of open problems found in the papers of F.~Nazarov, December 2026.`
+   - New: `\bibitem{Ivb}
+Curated by Paata Ivanisvili,
+\emph{Sharp bounds for asynchronous $\ell^p$-relaxation with boundary values: an independent proof and refinements},
+preprint (December 2026).`
+
+No theorem, proof or number of a statement changed. The references [6]–[8] of version 1.1 are now [7]–[9]. **The new sentences were not read by the paper auditors.**
+
+md5: `main.tex` 77aa7385efa57c0fd7ce2f9cc1431353, `main.pdf` ae744c24cb6f6f875bc4cb3a84c4234f (22 pages, before 21). Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.

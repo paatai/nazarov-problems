@@ -1,0 +1,13 @@
+n = 4;  C_n-constants: M_n = 1.49019, Y_n = 0.83304 ; joint moments (A_p, l_p): None
+  near: lambda in [1.0000, 1.0500]  C = 9.748  1 - E F <= 0.01198  F + m1 Y >= 1.00 (x-1)^2: True   c, c' = [0.0493, 0.21424]
+  near: lambda in [1.0500, 1.1000]  C = 9.485  1 - E F <= 0.02187  F + m1 Y >= 1.00 (x-1)^2: True   c, c' = [0.04448, 0.20095]
+  near: lambda in [1.1000, 1.2000]  C = 9.329  1 - E F <= 0.03803  F + m1 Y >= 1.00 (x-1)^2: True   c, c' = [0.03574, 0.17797]
+  near: lambda in [1.2000, 1.3000]  C = 8.901  1 - E F <= 0.04758  F + m1 Y >= 1.00 (x-1)^2: True   c, c' = [0.02937, 0.1587]
+  near: lambda in [1.3000, 1.4000]  C = 8.497  1 - E F <= 0.05262  F + m1 Y >= 1.00 (x-1)^2: True   c, c' = [0.02433, 0.14191]
+  lambda in [1.4000, 1.5000]: empty 0.0659 0.1315 empty
+  lambda in [1.5000, 1.6000]: empty 0.0799 0.1530 empty
+  lambda in [1.6000, 1.7000]: empty 0.0921 empty empty
+  lambda in [1.7000, 1.8000]: empty 0.1042 empty empty
+  lambda in [1.8000, 1.9000]: empty empty empty empty
+  lambda in [1.9000, 2.0000]: empty empty empty empty
+n = 4: near cells 5, empty cells 18, cells with E F > 0: 6 (smallest certified lower bound 0.06586); 1454 intervals for polynomials, 13046 boxes for C; 4 s

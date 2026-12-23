@@ -1,0 +1,12 @@
+Curated by Paata Ivanisvili
+Target jacobi-higher-order-general (problem N149), constructor A, second and stronger result. Time: 22 December 2026, 09:03 PT.
+Main result: constructor_A2.md (md5 05340a309ce51aa41ed3104d154f8ba9). Independent of constructor_A.md.
+
+Claims (complete proofs; black boxes: Rakhmanov, Denisov, Geronimus, the sum rule and truncation of Nazarov-Peherstorfer-Volberg-Yuditskii):
+C.  Circle: Lukic's modified form of Simon's conjecture is true for all critical points with multiplicities m_k <= 2 and complex Verblunsky coefficients.
+D.  Line: for every polynomial A >= 0 with A(+-2) != 0 whose zeros in (-2,2) have multiplicity <= 4 (any positions, any number) and ALL J in the class of the sheet: Lambda_A(J) < infinity iff dj = sum xi^(w) + B(xi) + l^2 with (S-e^{iw})^{m_w} xi^(w) in l^2, xi^(w) in l^{2m_w+2}, B an explicit quadratic correction.
+D'. Local form: dj in l^6, b_A(S)(dj-B(dj)) in l^2, b_2(S)(dj-B(dj)) in l^4, B of finite range. One zero 2c of multiplicity 4: explicit condition (Corollary 2); c = 0 is Theorem 8 of the sheet.
+Corollary 1: the equivalence (Lukic for J(alpha)) of the sheet holds for all J with spectrum [-2,2] for these A.
+Not covered: zeros at +-2, multiplicity >= 6 (on the circle m >= 3, where the statement is false in general).
+
+Other files: blind_statements_A2.md, blind_hints_A2.md, code_A2/ (evidence only), SKETCH.md (last section).

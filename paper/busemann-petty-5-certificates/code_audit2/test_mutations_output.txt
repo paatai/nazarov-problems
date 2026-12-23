@@ -1,0 +1,17 @@
+Curated by Paata Ivanisvili
+n=12 none           (P) accepted 11 of 11, (S) accepted 11, both 11
+n=12 R*1.08         (P) accepted 0 of 11, (S) accepted 11, both 0
+n=12 r*0.92         (P) accepted 1 of 11, (S) accepted 11, both 1
+n=12 -sigma         (P) accepted 1 of 11, (S) accepted 0, both 0
+n=12 -tau           (P) accepted 0 of 11, (S) accepted 0, both 0
+n=12 Z*1.3          (P) accepted 11 of 11, (S) accepted 0, both 0
+n=12 T1*0.5         (P) accepted 11 of 11, (S) accepted 0, both 0
+n=12 eta-|eta|*0.2  (P) accepted 11 of 11, (S) accepted 1, both 1
+n=7 none           (P) accepted 13 of 13, (S) accepted 13, both 13
+n=7 R*1.08         (P) accepted 2 of 13, (S) accepted 13, both 2
+n=7 r*0.92         (P) accepted 0 of 13, (S) accepted 13, both 0
+n=7 -sigma         (P) accepted 4 of 13, (S) accepted 0, both 0
+n=7 -tau           (P) accepted 0 of 13, (S) accepted 0, both 0
+n=7 Z*1.3          (P) accepted 13 of 13, (S) accepted 0, both 0
+n=7 T1*0.5         (P) accepted 13 of 13, (S) accepted 0, both 0
+n=7 eta-|eta|*0.2  (P) accepted 13 of 13, (S) accepted 0, both 0

@@ -41,6 +41,8 @@ Variants (all for real $f\in\mathcal T^n_d$, constants depending only on $p$):
   lower bound $\|\Delta f\|\ge a\|f\|$ on an invariant subspace bounds the resolvent on $|z|<a$, and a Cauchy contour gives
   $\|e^{-t\Delta}f\|_p\le C_pe^{-\kappa_pat}\|f\|_p$). So **(W) and (C2) are one conjecture**; only (C1) is a priori stronger, and by
   Cor. 3.10 it is equivalent to them on $\{d\ge\theta n\}$.
+  *Correction (2026-12-21, 22:35 PT):* "only (C1) is a priori stronger" is wrong. (C2) implies (C1) with the same $c$, at all levels: apply (C2) to $f(x^1)\cdots f(x^m)\in\mathcal T^{nm}_{md}$,
+  take $m$-th roots and let $m\to\infty$. So for each fixed $p$ the forms (W), (C1), (C2) are equivalent (`catalog/recheck/second_check_N213.md`, Section 8; sheet N213). Status since the same day: false for $1<p<2$, open for $p>2$.
 - Ambiguity: the source states (1.4) with a constant $c_1$ (i.e. (C2)); Mendel–Naor's question (3) is (C1). We attack (C2)
   $\Leftrightarrow$ (W) and record (C1) results separately. Complex $f$: (C2) for real $f$ gives (C2) for complex $f$ with $2C$.
 

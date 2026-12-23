@@ -1,0 +1,1 @@
+13 mean of the integrand -5.539672230996   sum of the forms -5.539672230996

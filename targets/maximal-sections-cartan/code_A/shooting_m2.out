@@ -1,0 +1,4 @@
+solutions reach x = pi/6 for t(0) in about [-1.3737, 0.0874]
+t(pi/6) increasing in t(0) on this interval: True  from -1.128 to 0.545
+t(pi/6) = 0 for t(0) = -0.373888; there t'(pi/6)^2 = 1.751293 (needed: 4.5), N(pi/6) = 10.9948 (needed: 0)
+outside this interval N vanishes at an interior point, with N'/(1+t(0)^2) in [-111.849, -18.118] (so p' has a square root singularity there)

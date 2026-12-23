@@ -22,8 +22,6 @@
 \newenvironment{propL}[1]{\renewcommand\theinnerprop{#1}\innerprop}{\endinnerprop}
 \newtheorem{innercor}{Corollary}
 \newenvironment{corL}[1]{\renewcommand\theinnercor{#1}\innercor}{\endinnercor}
-\newtheorem{innerconj}{Conjecture}
-\newenvironment{conjL}[1]{\renewcommand\theinnerconj{#1}\innerconj}{\endinnerconj}
 
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\N}{\mathbb{N}}
@@ -39,18 +37,20 @@
 \newcommand{\Pcond}{\textup{(P$_\alpha$)}}
 \newcommand{\Bcond}{\textup{(B$_\alpha$)}}
 \newcommand{\Lcond}{\textup{(L$_\alpha$)}}
+\newcommand{\LKcond}{\textup{(L$_\alpha^\kappa$)}}
 \raggedbottom
 
 \begin{document}
 
 \title[Finite moments for Bernoulli factories]{Finite moments of the number of tosses in Bernoulli factories: the Besov condition is sufficient but not necessary}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Version 2.1, 22 December 2026}
 
-\subjclass[2020]{Primary 41A10; Secondary 41A25, 65C10, 68W20}
+\subjclass[2020]{Primary 41A10; Secondary 41A25, 62L10, 65C10, 68W20}
 \keywords{Bernoulli factory, moments of the running time, Bernstein polynomials, best polynomial approximation, Besov space, consistent approximation}
 
 \begin{abstract}
-Holtz, Nazarov and Peres asked which functions $f$ can be simulated by a Bernoulli factory whose number $N$ of tosses has a finite $\alpha$-th moment, and suggested that the answer should involve the Besov smoothness of $f$. We study the uniform version $\sup_p\E_pN^\alpha<\infty$ in their model, in which each round uses one toss of the $p$-coin and one fair toss. The Besov-type condition $\sum_kk^{2\alpha-1}E_k(f)<\infty$, where $E_k(f)$ is the error of best uniform approximation of $f$ by polynomials of degree at most $k$, is sufficient, with an explicit uniform bound on the tails of $N$; this is a routine consequence of a mixture construction of Taylor, and we give a direct proof by consistent polynomial sandwiches. The condition is not necessary: a sum of separated bumps has $E_k(f)\asymp k^{-2\alpha}$ and still admits a factory with $\sup_p\E_pN^\alpha<\infty$. For $0<\alpha<1$ the cusp $\frac12+c|x-\frac12|^{2\alpha}$ has the same order of approximation but admits no such factory; in fact every factory for it whose tails are $O(n^{-\alpha})$ uniformly for $p\in[\frac18,\frac78]$ has $\E_{1/2}N^\alpha=\infty$. Hence, for $0<\alpha<1$, no condition on the sequence $(E_k(f))$ that is monotone or invariant under $\asymp$ characterizes uniformly finite $\alpha$-th moments. The characterization remains open. We conjecture one in terms of local polynomial approximation at the scale $\Delta_n(p)=\max\{\sqrt{p(1-p)/n},1/n\}$, uniformly in $p$, and show that it is consistent with all these examples; the conjecture, the cusp for $\alpha\ge1$ with $2\alpha\notin2\N$, and the pointwise version of the question are open.
+Holtz, Nazarov and Peres asked which functions $f$ can be simulated by a Bernoulli factory whose number $N$ of tosses has a finite $\alpha$-th moment, and suggested that the answer should involve the Besov smoothness of $f$. We study the uniform version $\sup_p\E_pN^\alpha<\infty$ in their model, in which each round uses one toss of the $p$-coin and one fair toss. The Besov-type condition $\sum_kk^{2\alpha-1}E_k(f)<\infty$, where $E_k(f)$ is the error of best uniform approximation of $f$ by polynomials of degree at most $k$, is sufficient, with an explicit uniform bound on the tails of $N$; this is a routine consequence of a mixture construction of Taylor, and we give a direct proof by consistent polynomial sandwiches. The condition is not necessary: a sum of separated bumps has $E_k(f)\asymp k^{-2\alpha}$ and still admits a factory with $\sup_p\E_pN^\alpha<\infty$. For $0<\alpha<1$ the cusp $\frac12+c|x-\frac12|^{2\alpha}$ has the same order of approximation but admits no such factory; in fact every factory for it has $\E_{1/2}N^\alpha=\infty$. Hence, for $0<\alpha<1$, no condition on the sequence $(E_k(f))$ that is monotone or invariant under $\asymp$ characterizes uniformly finite $\alpha$-th moments. We also study a condition on local polynomial approximation at the scale $\Delta_n(p)=\max\{\sqrt{p(1-p)/n},1/n\}$, uniformly in $p$. It is implied by the Besov-type condition and agrees with all these examples, and in the first version of this paper we conjectured that it characterizes uniformly finite $\alpha$-th moments. This is false in both directions, by results of C.~D.~Long (unrefereed preprint, 2026): the condition is necessary for $0<\alpha<1$, but not for $\alpha\ge1$ (we give a short proof of the second statement), and it is not sufficient for any $\alpha>0$. We show that it becomes sufficient if one takes into account the local errors at all points $y$, with the weight $(1+\sqrt n\,d(p,y))^{-\kappa}$, where $\kappa<2\alpha$ and $d(p,y)=|\arcsin\sqrt p-\arcsin\sqrt y|$; with $\kappa>2\alpha$ the condition is equivalent to the one above. A characterization is given in a second paper.
 \end{abstract}
 
 \maketitle
@@ -135,15 +135,19 @@ Let $0<\alpha<1$, $0<c<2^{2\alpha-1}$ and $f_0(x):=\frac12+c|x-\frac12|^{2\alpha
 \end{itemize}
 \end{propL}
 
-Here and below $a_k\asymp b_k$ means that $c'\le a_k/b_k\le C'$ for all $k$ in question, with positive constants $c',C'$. The hypothesis of (b) can be met: by \cite[Theorem~8]{HNP} and \cite[Theorem~1.1]{BF}, $f_0$ has factories with $\Pb_p(N>n)\le C\Delta_n(p)^{2\alpha}\le Cn^{-\alpha}$ (Remark~\ref{rem:satisfiable}).
+Here and below $a_k\asymp b_k$ means that $c'\le a_k/b_k\le C'$ for all $k$ in question, with positive constants $c',C'$. The hypothesis of (b) can be met: by \cite[Theorem~8]{HNP} and \cite[Theorem~1.1]{BF}, $f_0$ has factories with $\Pb_p(N>n)\le C\Delta_n(p)^{2\alpha}\le Cn^{-\alpha}$ (Remark~\ref{rem:satisfiable}). It is not needed for the conclusion: every algorithm that simulates $f_0$ on $[1/8,7/8]$ has $\E_{1/2}N^\alpha=\infty$ (Proposition~\ref{prop:cusppoint}).
 
 \begin{corL}{C1}\label{cor:C1}
 Let $0<\alpha<1$. There are continuous functions $f_0,f_1\colon[0,1]\to(0,1)$ with $E_k(f_0)\le E_k(f_1)$ for all $k\ge0$ and $E_k(f_0)\asymp E_k(f_1)\asymp k^{-2\alpha}$ for $k\ge1$, such that $f_1$ satisfies \Ucond{} and $f_0$ does not. Consequently there is no property $\Phi$ of sequences of nonnegative numbers such that, for every continuous $f\colon[0,1]\to(0,1)$, $f$ satisfies \Ucond{} if and only if $(E_k(f))_{k\ge0}$ has $\Phi$, and such that $\Phi$ is monotone (if $b$ has $\Phi$ and $0\le a_k\le b_k$ for all $k$, then $a$ has $\Phi$) or invariant under $\asymp$ (if $b$ has $\Phi$ and $a_k\asymp b_k$ for $k\ge0$, then $a$ has $\Phi$).
 \end{corL}
 
-Proposition~\ref{prop:C}(b) uses its hypotheses only for $p$ in a neighbourhood of $1/2$, and it applies to algorithms that ignore the fair coin; see Remark~\ref{rem:local} for a consequence related to a question of Nacu and Peres \cite[Question~3]{NP}. For $\alpha\ge1$ with $2\alpha\notin2\N$ we do not know whether the cusp satisfies \Ucond{} (for $2\alpha\in2\N$ it is a polynomial and satisfies \Ucond{} by Theorem~\ref{thm:A}), and nothing proved here excludes that, for $\alpha\ge1$, \Ucond{} is equivalent to $E_k(f)=O(k^{-2\alpha})$.
+Proposition~\ref{prop:C}(b) uses its hypotheses only for $p$ in a neighbourhood of $1/2$, and it applies to algorithms that ignore the fair coin; see Remark~\ref{rem:local} for a consequence related to a question of Nacu and Peres \cite[Question~3]{NP}. For $\alpha\ge1$ our proofs do not decide whether the cusp satisfies \Ucond.
 
-In Section~\ref{sec:D} we propose a characterization, Conjecture~\ref{conj:D}, in terms of local approximation numbers $e_n(f;p)$, the error of approximation of $f$ near $p$ by polynomials of a fixed degree $q$, with weight $(1+|y-p|/\Delta_n(p))^{-(2q+2)}$. The conjecture asks for a bound on $\sup_p\sum_\ell2^{\ell\alpha}e_{2^\ell}(f;p)$, with the supremum outside the sum. We prove that it is consistent with Theorems~\ref{thm:A} and~\ref{thm:B} and Proposition~\ref{prop:C} (Proposition~\ref{prop:D}).
+After the first version of this paper had been written, C.~D.~Long \cite{Lon} answered the questions that it had left open, except for a characterization by the smoothness of $f$. That preprint is not refereed; we have checked the proofs of all results that we quote from it. It proves that the cusp fails \Ucond, and even \Pcond, for every $\alpha>0$ with $2\alpha\notin2\N$ \cite[Theorem~2.1]{Lon} (for $2\alpha\in2\N$ the cusp is a polynomial and satisfies \Ucond{} by Theorem~\ref{thm:A}), and that the conclusions of Corollary~\ref{cor:C1} hold for every $\alpha>0$ \cite[Proposition~2.8]{Lon}. In particular, \Ucond{} is not equivalent to $E_k(f)=O(k^{-2\alpha})$ for any $\alpha>0$.
+
+In Section~\ref{sec:D} we study a condition \Lcond{} on local approximation numbers $e_n(f;p)$, the error of approximation of $f$ near $p$ by polynomials of a fixed degree $q$, with weight $(1+|y-p|/\Delta_n(p))^{-(2q+2)}$. It asks for a bound on $\sup_p\sum_\ell2^{\ell\alpha}e_{2^\ell}(f;p)$, with the supremum outside the sum. It is implied by \Bcond, holds for the functions of Theorem~\ref{thm:B} and fails for the cusp (Proposition~\ref{prop:D}). In the first version of this paper we conjectured that \Lcond{} is equivalent to \Ucond. This is false in both directions \cite[Theorems~2.2 and~2.5]{Lon}. For $\alpha\ge1$, \Ucond{} does not imply \Lcond, because of the endpoints of $[0,1]$; we give a short proof (Proposition~\ref{prop:notnec}). For no $\alpha>0$ does \Lcond{} imply \Ucond{} (Theorem~\ref{thm:notsuff}). For $0<\alpha<1$, \Ucond{} does imply \Lcond{} \cite[Proposition~2.4]{Lon}.
+
+A slightly stronger condition is sufficient. Let \LKcond{} be the condition \Lcond{} with $e_n(f;p)$ replaced by the supremum over $y$ of $e_n(f;y)(1+\sqrt n\,d(p,y))^{-\kappa}$, where $d(p,y)=|\arcsin\sqrt p-\arcsin\sqrt y|$. We prove that \LKcond{} implies \Ucond{} if $\kappa<2\alpha$, and that \LKcond{} is equivalent to \Lcond{} if $\kappa>2\alpha$ (Theorem~\ref{thm:suff}). The first statement contains the implication from \Bcond{} to \Ucond{} and Theorem~\ref{thm:B}(a), and it has a pointwise version, which gives a sufficient condition for \Pcond. So $\kappa=2\alpha$ is the critical exponent. Finally, we bound the cost of a single bump by a quantity that contains an iterated logarithm (Proposition~\ref{prop:cost}); by the proof of Theorem~\ref{thm:notsuff}, a bound of smaller order is not possible in general (Remark~\ref{rem:opt}).
 
 \subsection*{Context}
 Nacu and Peres \cite[Propositions~22 and~23]{NP} proved, for algorithms that toss only the $p$-coin, that a finite $k$-th moment of $N$ on an open set $S\subset(0,1)$, with tails of the moments that decrease uniformly on $S$, forces $f\in C^k(S)$, and that $\sup_{p\in I}\E_pN<\infty$ on a closed interval $I\subset(0,1)$ forces $f$ to be Lipschitz on $I$. They asked whether, possibly subject to some technical conditions, a simulation with uniformly bounded $k$-th moment exists if and only if $f$ has $k$ continuous derivatives \cite[Question~3]{NP}. On the sufficient side, \cite[Theorem~8]{HNP} and \cite[Theorem~1.1]{BF} give \Ucond{} whenever $f\in C^\beta[0,1]$ for some $\beta>2\alpha$, because $\Delta_n\le n^{-1/2}$.
@@ -152,16 +156,34 @@ Taylor \cite[Theorem~1.1]{Ta} proved that for continuous $f\colon[0,1]\to(0,1)$ 
 \begin{equation}\label{eq:landscape}
 \Bcond\ \Longrightarrow\ \Ucond\ \Longrightarrow\ E_k(f)=O(k^{-2\alpha}),
 \end{equation}
-and Theorem~\ref{thm:B} and Proposition~\ref{prop:C} show that neither implication can be reversed, the second one for $0<\alpha<1$. In the terminology above, \Bcond{} is the Besov space $B^{2\alpha}_{\infty,1}$ of the Ditzian--Totik modulus and $E_k(f)=O(k^{-2\alpha})$ is the corresponding space $B^{2\alpha}_{\infty,\infty}$ (Remark~\ref{rem:DT}). We use the tools of the companion paper \cite{BF}: the fair-coin form of Result~3 of \cite{HNP}, the filling and rounding lemmas, the barrier of \cite{HNP} and a local quasi-interpolant.
+and Theorem~\ref{thm:B} and Proposition~\ref{prop:C} show that neither implication can be reversed, the second one for $0<\alpha<1$ (for every $\alpha>0$ by \cite[Proposition~2.8]{Lon}). In the terminology above, \Bcond{} is the Besov space $B^{2\alpha}_{\infty,1}$ of the Ditzian--Totik modulus and $E_k(f)=O(k^{-2\alpha})$ is the corresponding space $B^{2\alpha}_{\infty,\infty}$ (Remark~\ref{rem:DT}). We use the tools of the companion paper \cite{BF}: the fair-coin form of Result~3 of \cite{HNP}, the filling and rounding lemmas, the barrier of \cite{HNP} and a local quasi-interpolant.
+
+\subsection*{Sequential tests}
+A factory is a sequential test based on the pairs of tosses; $f$ is its power function and $\E_pN$ its expected sample size. The following results on sequential tests are older than \cite{NP}. The first version of this paper did not mention them.
+\begin{itemize}
+\item Hoeffding \cite{Ho60} proved lower bounds for the expected sample size in terms of the error probabilities. For coins, one of them, in the form \cite[(1.4)]{Si}, says that every factory for $f$ satisfies
+\begin{equation}\label{eq:hoeffding}
+|f(p_2)-f(p_1)|\le(p_2-p_1)\,\E_pN\qquad\text{for }0\le p_1\le p\le p_2\le1 .
+\end{equation}
+(To see this, produce the tosses of the $p_1$-, the $p$- and the $p_2$-coin from the same independent uniform variables, and use the same fair tosses. The three runs coincide unless one of the first $N$ uniform variables, where $N$ belongs to the run with the $p$-coin, lies in $[p_1,p_2)$.) The Lipschitz bound of \cite[Proposition~23]{NP} is a special case.
+\item By a theorem of Abraham (1969), published by Berk \cite[Proposition~1]{Be}, $f$ is differentiable at every $p\in(0,1)$ with $\E_pN<\infty$. So, for $\alpha\ge1$, \Pcond{} implies that $f$ is differentiable in $(0,1)$.
+\item Bhandari and Bose \cite[Theorem~2 and Remark~(3)]{BB} state that, for an integer $k\ge1$, $f\in C^k(0,1)$ if $\E_pN^k<\infty$ for all $p\in(0,1)$. Their proof applies Dini's theorem to monotone limits whose continuity is not known, and the statement is not correct: there is a function that is not H\"older continuous of any order and has a factory with $\E_pN^k<\infty$ for all $k$ and all $p$ \cite[Proposition~1.2]{Lon}. The authors published a correction, which we have not seen. With tails of the moments that decrease uniformly the statement holds \cite[Proposition~22]{NP}.
+\item Two biases $p_0\pm\delta$ can be distinguished with a number of tosses of order $\delta^{-2}$. However, let a sequential test decide between $p<p_0$ and $p>p_0$ with error probabilities at most $\frac14$ for all $p\ne p_0$. Then $|p-p_0|^2\,\E_pN\to\infty$ as $p\to p_0$; the upper limit of $|p-p_0|^2\,\E_pN/\log\log(1/|p-p_0|)$ is positive, and for a suitable test it is finite. This is a theorem of Farrell \cite[Theorem~1]{Fa}; Robbins and Siegmund \cite[Section~5]{RS} sketched a simpler proof for normal observations.
+\item Le Cam \cite[Theorem~2, Lemmas~3 and~4]{LC} proved compactness and minimax theorems for sequential decision procedures. They lead to a dual description of \Ucond{} and \Pcond, by linear inequalities between the values of $f$ at finitely many points. An explicit form is \cite[Theorem~1.1]{Lon}. It is not a condition on the smoothness of $f$.
+\end{itemize}
+None of the theorems of this paper is contained in these works. For $\alpha<1$, condition \Ucond{} does not imply that $\E_pN$ is finite, so \eqref{eq:hoeffding} and the theorem of Abraham do not give Proposition~\ref{prop:C} or Corollary~\ref{cor:C1}. For $\alpha\le\frac12$ the cusp $f_0$ is not differentiable at $\frac12$, and the theorem of Abraham gives $\E_{1/2}N=\infty$; Propositions~\ref{prop:C}(b) and~\ref{prop:cusppoint} say that already $\E_{1/2}N^\alpha=\infty$. Theorems~\ref{thm:A}, \ref{thm:B} and~\ref{thm:suff} provide factories with bounded moments for certain $f$, and the works above contain no sufficient condition of this kind. On the other hand, the remark in the first version that no necessary condition for \Pcond{} beyond continuity is known was wrong for $\alpha\ge1$, by the theorem of Abraham.
 
 \subsection*{Scope}
-This paper does not answer the question of Holtz, Nazarov and Peres: we do not characterize \Ucond{} or \Pcond. We prove that the Besov-type condition \Bcond{} is sufficient for \Ucond{} (Theorem~\ref{thm:A}, not new in substance) but not necessary (Theorem~\ref{thm:B}), and that for $0<\alpha<1$ no monotone or $\asymp$-invariant condition on the best approximation numbers characterizes \Ucond{} (Proposition~\ref{prop:C} and Corollary~\ref{cor:C1}). Theorem~\ref{thm:B} refutes the formalization ``\Ucond{} if and only if \Bcond'' of their suggestion. It does not refute a Besov-type criterion that is local, at the scale $\Delta_n(p)$, and uniform in $p$. Conjecture~\ref{conj:D} is such a criterion, and we prove only that it is consistent with our examples. Open are: Conjecture~\ref{conj:D}; whether the cusp $\frac12+c|x-\frac12|^{2\alpha}$ fails \Ucond{} when $\alpha\ge1$ and $2\alpha\notin2\N$; and the pointwise condition \Pcond, about which we prove nothing beyond the remarks of Section~\ref{sec:pointwise}, not even for the cusp with $0<\alpha<1$. The computations of Section~\ref{sec:num} are evidence only and are not used in the proofs.
+This paper does not answer the question of Holtz, Nazarov and Peres: we do not characterize \Ucond{} or \Pcond{} by the smoothness of $f$. We prove that the Besov-type condition \Bcond{} is sufficient for \Ucond{} (Theorem~\ref{thm:A}, not new in substance) but not necessary (Theorem~\ref{thm:B}), and that for $0<\alpha<1$ no monotone or $\asymp$-invariant condition on the best approximation numbers characterizes \Ucond{} (Proposition~\ref{prop:C} and Corollary~\ref{cor:C1}). Theorem~\ref{thm:B} refutes the formalization ``\Ucond{} if and only if \Bcond'' of their suggestion. A natural replacement is a Besov-type criterion that is local, at the scale $\Delta_n(p)$, and uniform in $p$. The simplest one, \Lcond, is not correct either (Section~\ref{sec:false}); a slightly stronger condition of this kind is sufficient (Section~\ref{sec:suff}). What remains open is described in Section~\ref{sec:open}. The computations of Section~\ref{sec:num} are evidence only and are not used in the proofs.
 
 \subsection*{Novelty}
-As far as we can tell, Theorem~\ref{thm:B}, Proposition~\ref{prop:C}(b) and~(c), and Corollary~\ref{cor:C1} are new; Theorem~\ref{thm:A} is not new in substance, and Proposition~\ref{prop:C}(a) is classical. Among the works citing \cite{HNP} or \cite{NP} that we found (search up to December 2026), none contains results on finite moments of $N$ beyond \cite[Propositions~22 and~23]{NP}, the consequences of \cite[Theorem~8]{HNP} and \cite[Theorem~1.1]{BF} mentioned above, and the bound $\sup_p\E_pN<\infty$ for $q>1$ in \cite[Theorem~1.1]{Ta}. The online notes \cite{Oc} (version of 5 December 2026) list the following as open: ``For each $r>0$, characterize the functions $f(\lambda)$ that admit a Bernoulli factory where the expected number of coin flips, raised to the power of $r$, is finite.'' The unrefereed preprint \cite{Ta} treats uniform power tails; such tails do not determine the finiteness of moments at the critical exponent, as Proposition~\ref{prop:C}(b) shows.
+Theorem~\ref{thm:A} is not new in substance, and Proposition~\ref{prop:C}(a) is classical. If only the tosses of the $p$-coin are counted, the implication from \Bcond{} to \Ucond{} is also contained in a manuscript of 25~November 2026 \cite{An} (not refereed), which treats algorithms whose number of tosses is drawn in advance, independently of the tosses, and proves that for them \Bcond{} is necessary and sufficient. As far as we can tell, Theorem~\ref{thm:B}, Proposition~\ref{prop:C}(b) and~(c), and Corollary~\ref{cor:C1} were new in the first version of this paper (8~December 2026), with one reservation. A public archive of machine-checked proofs \cite{TT}, not refereed and not checked by us, contains since 12~October 2026 a lower bound for $\E_pN^{\beta/2}$ for algorithms that approximate a function with a one-sided power singularity of non-integer order $\beta$ at $p$. For $2\alpha\ne1$ it appears to contain Proposition~\ref{prop:C}(c), and even Proposition~\ref{prop:cusppoint}. The later preprint \cite{Lon} (12~December 2026) contains stronger forms of Proposition~\ref{prop:C}(b) and~(c) and of Corollary~\ref{cor:C1}, and another construction of functions as in Theorem~\ref{thm:B}. It also contains Proposition~\ref{prop:cusppoint}, for which we give a different proof. The negative results of Section~\ref{sec:false} are due to Long. Theorem~\ref{thm:suff} and Proposition~\ref{prop:cost} are new as far as we can tell. Among the other works citing \cite{HNP} or \cite{NP} that we found (search up to December 2026), none contains results on finite moments of $N$ for general classes of functions beyond \cite[Propositions~22 and~23]{NP}, the consequences of \cite[Theorem~8]{HNP} and \cite[Theorem~1.1]{BF} mentioned above, and the bound $\sup_p\E_pN<\infty$ for $q>1$ in \cite[Theorem~1.1]{Ta}. The online notes \cite{Oc} (version of 16 December 2026) list the following as open, with a reference to \cite{An} and to the first version of this paper: ``For each $r>0$, characterize the functions $f(\lambda)$ that admit a Bernoulli factory where the expected number of coin flips, raised to the power of $r$, is finite.'' The unrefereed preprint \cite{Ta} treats uniform power tails; such tails do not determine the finiteness of moments at the critical exponent, as Proposition~\ref{prop:C}(b) shows.
 
 \subsection*{Organization}
-Section~\ref{sec:prelim} collects facts about Bernstein polynomials, factories and polynomial inequalities. Section~\ref{sec:A} proves Theorem~\ref{thm:A}, Section~\ref{sec:B} Theorem~\ref{thm:B}, and Section~\ref{sec:C} Proposition~\ref{prop:C} and Corollary~\ref{cor:C1}. Section~\ref{sec:num} describes numerical checks. Section~\ref{sec:D} discusses \Pcond, states Conjecture~\ref{conj:D} with what we can prove towards it, and lists open problems.
+Section~\ref{sec:prelim} collects facts about Bernstein polynomials, factories and polynomial inequalities. Section~\ref{sec:A} proves Theorem~\ref{thm:A}, Section~\ref{sec:B} Theorem~\ref{thm:B}, and Section~\ref{sec:C} Proposition~\ref{prop:C} and Corollary~\ref{cor:C1}. Section~\ref{sec:num} describes numerical checks. Section~\ref{sec:D} discusses \Pcond{} and the local condition \Lcond, shows that \Lcond{} does not characterize \Ucond, proves a sufficient local condition, and says what remains open.
+
+\subsection*{Changes in version 2}
+Theorems~\ref{thm:A} and~\ref{thm:B}, Proposition~\ref{prop:C}, Corollary~\ref{cor:C1} and their proofs are unchanged. Conjecture~D of the first version is withdrawn, together with the two auxiliary statements (D1) and (D2) that were proposed as steps towards it. The comparison with sequential tests, Proposition~\ref{prop:cusppoint} and Sections~\ref{sec:false} and~\ref{sec:suff} are new, and the list of open problems has been replaced.
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -397,7 +419,7 @@ The construction uses only $\sum_jE_{2^j}(f)<\infty$, and \eqref{eq:A-tail} hold
 Up to the rounding term $2^{1-n}$, the gaps $h_n-g_n$ in the proof are constant at each degree. Hence, by \eqref{eq:A-tail} and \eqref{eq:Tsum}, the factory of Theorem~\ref{thm:A} satisfies the stronger condition
 \[
 \sum_{n\ge1}n^{\alpha-1}\sup_p\Pb_p(N>n)<\infty .
-\] Condition \Ucond{} only asks for $\sup_p\sum_nn^{\alpha-1}\Pb_p(N>n)<\infty$, and by Theorem~\ref{thm:B} it is strictly weaker than \Bcond. We do not know whether the stronger condition, for some factory, implies \Bcond{} (Section~\ref{sec:open}).
+\] Conversely, if some factory for $f$ satisfies this stronger condition, then $f$ satisfies \Bcond{} \cite[Proposition~2.3]{Lon}. So \Bcond{} characterizes the existence of a factory with the supremum inside the sum. Condition \Ucond{} only asks for $\sup_p\sum_nn^{\alpha-1}\Pb_p(N>n)<\infty$, and by Theorem~\ref{thm:B} it is strictly weaker than \Bcond.
 \end{remark}
 
 \section{Separated bumps: proof of Theorem~\ref{thm:B}}\label{sec:B}
@@ -569,7 +591,7 @@ By \cite[Theorems~7.2.1 and~7.2.4]{DT}, for $r>2\alpha$ the condition $E_k(f)=O(
 \end{remark}
 
 \begin{remark}[decreasing heights]\label{rem:heights}
-In the unresolved regime the heights $Aa\rho_n$ of the profiles decrease by the factor $2^{-\alpha/2}$ per doubling of the degree. Some decrease is forced. If $\Phi$ is a nonconstant profile with its maximum at a point $x=k/(2n)$, then $c^{(2n)}_k(B_n\Phi)=\sum_jH_{2n,n}(k,j)\Phi(j/n)<\Phi(x)=c^{(2n)}_k(B_{2n}\Phi)$ unless $H_{2n,n}(k,\cdot)$ is concentrated on maximizers, so profiles of constant height are not consistent. The price of the decrease is the factor $(w/\delta)^\alpha$ in (S5), where the local condition of Section~\ref{sec:D} charges only $(w/\delta)^{2\alpha}$ (Remark~\ref{rem:caution}).
+In the unresolved regime the heights $Aa\rho_n$ of the profiles decrease by the factor $2^{-\alpha/2}$ per doubling of the degree. Some decrease is forced. If $\Phi$ is a nonconstant profile with its maximum at a point $x=k/(2n)$, then $c^{(2n)}_k(B_n\Phi)=\sum_jH_{2n,n}(k,j)\Phi(j/n)<\Phi(x)=c^{(2n)}_k(B_{2n}\Phi)$ unless $H_{2n,n}(k,\cdot)$ is concentrated on maximizers, so profiles of constant height are not consistent. The price of the decrease is the factor $(w/\delta)^\alpha$ in (S5), where the local condition of Section~\ref{sec:D} charges only $(w/\delta)^{2\alpha}$ (Remark~\ref{rem:caution}). Proposition~\ref{prop:cost} gives a smaller price, by profiles whose heights stay bounded.
 \end{remark}
 
 \section{The cusp: proof of Proposition~\ref{prop:C} and Corollary~\ref{cor:C1}}\label{sec:C}
@@ -630,8 +652,36 @@ The proof of Proposition~\ref{prop:C}(b) uses the algorithm only through Proposi
 \end{remark}
 
 \begin{remark}[the cusp for $\alpha\ge1$]\label{rem:alpha1}
-For $\alpha\ge1$ the proof of Proposition~\ref{prop:C}(b) breaks down: the second difference of the cusp at the step $s\asymp n^{-1/2}$ is of order $s^{2\alpha}\lesssim s^2$, which no longer dominates the term $s^2|h_n''|$. Higher differences would be needed, and for $r\ge4$ the coefficients of $\Delta^r_s$ at the points other than the centre have both signs, so the nonnegative terms $e(\frac12\pm is)$ can no longer be discarded. Whether the cusp fails \Ucond{} for $\alpha\ge1$, $2\alpha\notin2\N$, is open; Conjecture~\ref{conj:D} predicts that it does (Proposition~\ref{prop:D}(c)).
+For $\alpha\ge1$ the proof of Proposition~\ref{prop:C}(b) breaks down: the second difference of the cusp at the step $s\asymp n^{-1/2}$ is of order $s^{2\alpha}\lesssim s^2$, which no longer dominates the term $s^2|h_n''|$. Higher differences would be needed, and for $r\ge4$ the coefficients of $\Delta^r_s$ at the points other than the centre have both signs, so the nonnegative terms $e(\frac12\pm is)$ can no longer be discarded. The cusp nevertheless fails \Ucond, and even \Pcond, for all $\alpha\ge1$ with $2\alpha\notin2\N$ \cite[Theorem~2.1]{Lon}. In the proof given there, the polynomials $\Pb_p(m/2<N\le m,\text{ output }1)$, which have nonnegative Bernstein coefficients, are bounded on circles in the complex plane, and Cauchy's estimates take the place of the second differences.
 \end{remark}
+
+The next proposition removes the hypothesis on the tails from Proposition~\ref{prop:C}(b). It is contained in \cite[Theorem~2.1]{Lon}; the proof given here is different and uses only the elementary bounds $1\le\cosh u\le e^{u^2/2}$.
+
+\begin{proposition}\label{prop:cusppoint}
+Let $0<\alpha<1$ and $0<c<2^{2\alpha-1}$, and let an algorithm in the model of \cite{HNP} output $1$ with probability $f_0(p)$ for every $p\in[1/8,7/8]$. Then $\E_{1/2}N^\alpha=\infty$. In particular, $f_0$ does not satisfy \Pcond.
+\end{proposition}
+
+\begin{proof}
+For $v\in\R$ put $x_v:=e^v/(1+e^v)$, so that $x_{-v}=1-x_v$. Let $q(p)=\sum_{k=0}^mc_kp^k(1-p)^{m-k}$ with $c_k\ge0$ for all $k$. Since $1+e^v=2e^{v/2}\cosh(v/2)$, we have $x_v^k(1-x_v)^{m-k}=2^{-m}e^{(k-m/2)v}\cosh(v/2)^{-m}$. By $\cosh\ge1$ and $\cosh(v/2)\le e^{v^2/8}$,
+\begin{equation}\label{eq:tilt}
+q(x_v)+q(x_{-v})=\frac{2^{1-m}}{\cosh(v/2)^m}\sum_{k=0}^mc_k\cosh\bigl((k-\tfrac m2)v\bigr)\ge2e^{-mv^2/8}\,q(\tfrac12)\ge2\Bigl(1-\frac{mv^2}8\Bigr)q(\tfrac12).
+\end{equation}
+The probability of the event that $N=m$ and the output is $0$, given the number $k$ of heads in the first $m$ tosses of the $p$-coin, does not depend on $p$. So $\Pb_p(N=m,\text{ output }0)$ is a polynomial $q(p)$ of this form. We sum \eqref{eq:tilt} for these polynomials over $m\le n$ and write $\E_p[N;N\le n]$ for the expectation of $N$ on the event $N\le n$:
+\[
+\Pb_{x_v}(N\le n,\text{ output }0)+\Pb_{x_{-v}}(N\le n,\text{ output }0)\ge2\,\Pb_{1/2}(N\le n,\text{ output }0)-\frac{v^2}4\,\E_{1/2}[N;N\le n].
+\]
+Let $0<v\le1$. Then $x_{\pm v}\in[1/8,7/8]$, so the left side is at most $2-f_0(x_v)-f_0(x_{-v})$. Moreover $\Pb_{1/2}(N\le n,\text{ output }0)\ge1-f_0(\frac12)-\Pb_{1/2}(N>n)$. Hence
+\[
+2c\,\bigl|x_v-\tfrac12\bigr|^{2\alpha}=f_0(x_v)+f_0(x_{-v})-2f_0(\tfrac12)\le2\,\Pb_{1/2}(N>n)+\frac{v^2}4\,\E_{1/2}[N;N\le n].
+\]
+Here $x_v-\frac12=\frac12\tanh\frac v2\ge\frac v5$, because $\tanh$ is concave on $[0,\infty)$ and $\frac12\tanh\frac12>\frac15$. We take $n=2^j$ and $v=2^{-j/2}$, multiply by $2^{j\alpha}$ and sum over $0\le j\le J$. Since $0<\alpha<1$, we have $\sum_{2^j<N}2^{j\alpha}\le N^\alpha/(1-2^{-\alpha})$ and $\sum_{2^j\ge N}2^{-j(1-\alpha)}\le N^{\alpha-1}/(1-2^{\alpha-1})$, and therefore
+\[
+2c\,5^{-2\alpha}(J+1)\le\Bigl(\frac2{1-2^{-\alpha}}+\frac1{4(1-2^{\alpha-1})}\Bigr)\E_{1/2}N^\alpha .
+\]
+As $J$ is arbitrary, $\E_{1/2}N^\alpha=\infty$.
+\end{proof}
+
+It follows that, for $0<\alpha<1$, Corollary~\ref{cor:C1} remains true with \Pcond{} in place of \Ucond: the function $f_1$ satisfies \Ucond{} and hence \Pcond, and $f_0$ does not satisfy \Pcond.
 
 \section{Numerical evidence}\label{sec:num}
 The five scripts named below and their outputs accompany this paper in the directory \texttt{code}. The first uses exact rational arithmetic; the others use floating-point arithmetic and linear programming, in Python. They are evidence only and are not used in the proofs.
@@ -649,7 +699,13 @@ The five scripts named below and their outputs accompany this paper in the direc
 \section{Towards a characterization}\label{sec:D}
 
 \subsection{The pointwise version}\label{sec:pointwise}
-By Lemma~\ref{lem:moment} and Proposition~\ref{prop:reform}(b), \Pcond{} asks for consistent sandwiches with $\sum_nn^{\alpha-1}(h_n-g_n)(p)<\infty$ at every $p$, without uniformity in $p$. Clearly \Ucond{} implies \Pcond, so Theorems~\ref{thm:A} and~\ref{thm:B} give examples. By \cite[Theorem~8]{HNP} for $\beta\notin\N$, and by \cite[Theorem~1.1]{BF} for $\beta\in\N$, every $f$ in the corresponding H\"older or Zygmund class of order $\beta$ has a factory with $\Pb_p(N>n)\le C\Delta_n(p)^\beta$ for all $n$ and $p$. Since $\Delta_n(0)=\Delta_n(1)=1/n$ and $\Delta_n\le n^{-1/2}$, this factory has $\E_pN^\alpha<\infty$ at $p\in\{0,1\}$ when $\beta>\alpha$, and $\sup_p\E_pN^\alpha<\infty$ when $\beta>2\alpha$. Thus the sufficient H\"older thresholds from \cite[Theorem~8]{HNP} for the endpoints and for the whole interval differ by a factor $2$. We know no necessary condition for \Pcond{} beyond continuity. The proof of Proposition~\ref{prop:C}(b) needs a tail bound on a neighbourhood of $\frac12$: without it, Lemma~\ref{lem:C0} with $\Omega=1$ (the coefficients of $h_n$ lie in $[0,1]$) gives only $|h_n''|\le K_0n$ on $[1/4,3/4]$, and the second-difference argument gives nothing. In particular, we do not know whether the cusp of Proposition~\ref{prop:C} satisfies \Pcond.
+By Lemma~\ref{lem:moment} and Proposition~\ref{prop:reform}(b), \Pcond{} asks for consistent sandwiches with $\sum_nn^{\alpha-1}(h_n-g_n)(p)<\infty$ at every $p$, without uniformity in $p$. Clearly \Ucond{} implies \Pcond, so Theorems~\ref{thm:A} and~\ref{thm:B} give examples. By \cite[Theorem~8]{HNP} for $\beta\notin\N$, and by \cite[Theorem~1.1]{BF} for $\beta\in\N$, every $f$ in the corresponding H\"older or Zygmund class of order $\beta$ has a factory with $\Pb_p(N>n)\le C\Delta_n(p)^\beta$ for all $n$ and $p$. Since $\Delta_n(0)=\Delta_n(1)=1/n$ and $\Delta_n\le n^{-1/2}$, this factory has $\E_pN^\alpha<\infty$ at $p\in\{0,1\}$ when $\beta>\alpha$, and $\sup_p\E_pN^\alpha<\infty$ when $\beta>2\alpha$. Thus the sufficient H\"older thresholds from \cite[Theorem~8]{HNP} for the endpoints and for the whole interval differ by a factor $2$. 
+
+Necessary conditions for \Pcond{} are known. For $\alpha\ge1$, $f$ has to be differentiable in $(0,1)$, by the theorem of Abraham \cite[Proposition~1]{Be} quoted in Section~\ref{sec:intro}. For every $\alpha>0$, Long \cite[Theorem~2.1]{Lon} proved the following. Let $p\in(0,1)$, let an algorithm output $1$ with probability $f(y)$ for all $y$ in a neighbourhood of $p$, and let $\E_pN^\alpha<\infty$. Then, for every $H>0$ and every integer $q$ with $q+1>2\alpha$,
+\[
+\sum_{\ell\ge\ell_0}2^{\ell\alpha}\min_{P\in\Pi_q}\,\sup_{|y-p|\le H\Delta_{2^\ell}(p)}|f(y)-P(y)|<\infty ,
+\]
+where $\ell_0$ is so large that all intervals lie in the neighbourhood. In particular the cusp $\frac12+c|x-\frac12|^{2\alpha}$ fails \Pcond{} for every $\alpha>0$ with $2\alpha\notin2\N$. For $0<\alpha<1$ this is Proposition~\ref{prop:cusppoint}; the proof of Proposition~\ref{prop:C}(b) does not give it, because without a tail bound on a neighbourhood of $\frac12$ Lemma~\ref{lem:C0} yields only $|h_n''|\le K_0n$ on $[1/4,3/4]$. Condition \Pcond{} is much weaker than \Ucond: there is a function that satisfies \Pcond{} for all $\alpha>0$ with one and the same factory, and \Ucond{} for no $\alpha>0$ \cite[Proposition~1.2]{Lon}.
 
 \subsection{Local approximation numbers}
 Fix $\alpha>0$ and an integer $q\ge1$ with $q+1>2\alpha$. For continuous $f\colon[0,1]\to\R$, $n\ge1$ and $p\in[0,1]$ let
@@ -714,44 +770,213 @@ Since $(1+\delta/w)^{-\beta}\le\min\{1,(w/\delta)^{2\alpha}\}$, in all cases $\s
 with $\tilde P(t):=P(\frac12+Dt)-\frac12\in\Pi_q$. For $\ell\ge2$ we have $\Delta_{2^\ell}(\frac12)=2^{-1-\ell/2}$, so every term $2^{\ell\alpha}e_{2^\ell}(f_0;\frac12)$ with $\ell\ge2$ is at least $2^{-(2q+2)}c\kappa4^{-\alpha}$, and the series in \Lcond{} diverges at $p=\frac12$.
 \end{proof}
 
-\subsection{The conjecture}
+\subsection{The local condition does not characterize \texorpdfstring{\Ucond}{(U)}}\label{sec:false}
+By Proposition~\ref{prop:D}, \Lcond{} is implied by \Bcond, holds for the functions $f_\eps$ of Theorem~\ref{thm:B}, and fails for the cusp. This agrees with the results of Sections~\ref{sec:A}--\ref{sec:C} on \Ucond, and in the first version of this paper we conjectured that \Ucond{} and \Lcond{} are equivalent (Conjecture~D there). The conjecture is false in both directions. Both counterexamples are due to Long \cite{Lon} (unrefereed preprint; we have checked both proofs).
 
-\begin{conjL}{D}\label{conj:D}
-Let $\alpha>0$ and let $q\ge1$ be an integer with $q+1>2\alpha$. A continuous function $f\colon[0,1]\to(0,1)$ satisfies \Ucond{} if and only if it satisfies \Lcond.
-\end{conjL}
+\emph{Is \Lcond{} necessary?} For $0<\alpha<1$, \Ucond{} implies \Lcond{} \cite[Proposition~2.4]{Lon}. For $\alpha\ge1$ it does not, because of the endpoints of $[0,1]$. At $p=0$ the scale is $\Delta_n(0)=1/n$, and \Lcond{} requires that $f$ is approximated on $[0,1/n]$ by polynomials of degree $q$ with an error $o(n^{-\alpha})$, at least along $n=2^\ell$. But an algorithm may demand $\lfloor\alpha\rfloor$ heads in a row before it continues, and then its later tosses contribute little to $\E_pN^\alpha$ when $p$ is small.
 
-The conjecture is consistent with everything proved here. By Theorem~\ref{thm:A} and Proposition~\ref{prop:D}(a), functions satisfying \Bcond{} satisfy both conditions. By Theorem~\ref{thm:B} and Proposition~\ref{prop:D}(b), the functions $f_\eps$ with $\eps\le\eps_0$ satisfy both. By Propositions~\ref{prop:C} and~\ref{prop:D}(c), for $0<\alpha<1$ the cusp satisfies neither. For $\alpha\ge1$ with $2\alpha\notin2\N$ the conjecture predicts that the cusp fails \Ucond, although $E_k(f_0)=O(k^{-2\alpha})$ by Jackson's theorem \cite[Chapters~7 and~8]{DL}. In particular it predicts that, for no $\alpha>0$ with $2\alpha\notin2\N$, \Ucond{} is equivalent to $E_k(f)=O(k^{-2\alpha})$; for $0<\alpha<1$ this is Proposition~\ref{prop:C}.
+\begin{proposition}[Long {\cite[Theorem~2.2]{Lon}}]\label{prop:notnec}
+Let $\alpha\ge1$. There is a continuous function $f\colon[0,1]\to[\frac12,\frac34]$ that satisfies \Ucond, and for which $\sum_{\ell\ge0}2^{\ell\alpha}e_{2^\ell}(f;0)=\infty$ for every integer $q\ge1$. In particular, $f$ does not satisfy \Lcond.
+\end{proposition}
 
-\begin{remark}[a caution]\label{rem:caution}
-The evidence for the ``if'' direction of Conjecture~\ref{conj:D} is limited. For a bump of width $w$ and height $\eps w^{2\alpha}$ at distance $\delta\gg w$ from $p$, Lemma~\ref{lem:B1} pays $\eps(w/\delta)^\alpha$ in the moment at $p$, whereas, by the proof of Proposition~\ref{prop:D}(b), \Lcond{} charges only $\eps(w/\delta)^{2\alpha}$. The loss comes from the decrease of the heights needed for consistency (Remark~\ref{rem:heights}). For bumps of widths $w_j$ and heights $\eps w_j^{2\alpha}$ at well separated centres $\xi_j$, the proof of Theorem~\ref{thm:B}(a) needs $\sup_p\sum_j\min\{1,(w_j/|p-\xi_j|)^\alpha\}<\infty$, whereas \Lcond{} needs only $\sup_p\sum_j\min\{1,(w_j/|p-\xi_j|)^{2\alpha}\}<\infty$. For configurations between these two conditions Conjecture~\ref{conj:D} is untested, and a logarithmic correction to \Lcond{} may be needed.
+\begin{proof}
+Let $d:=\lfloor\alpha\rfloor\ge1$, $\beta:=\alpha-d\in[0,1)$ and $S:=\bigcup_{i\ge0}[4^i,2\cdot4^i)\cap\N$, and let
+\[
+g(p):=p^d\sum_{k\in S}k^{-\beta}p(1-p)^{k-1}\quad(0<p\le1),\qquad g(0):=0,\qquad f:=\tfrac12+\tfrac14g .
+\]
+Since $\sum_{k\ge1}p(1-p)^{k-1}=1$, we have $0\le g(p)\le p^d$. The series converges uniformly on $[\eta,1]$ for every $\eta>0$, so $g$ and $f$ are continuous. (The proof follows \cite{Lon}. For integral $\alpha$ this is the example given there; for non-integral $\alpha$ the example there is the simpler function $g(p)=p^\alpha$. We use one formula for all $\alpha\ge1$.)
+
+\emph{$f$ satisfies \Ucond.} We first describe an algorithm that uses an auxiliary random variable $R$ with values in $\{1,2,\dots\}\cup\{\infty\}$ and $\Pb(R\ge k)=k^{-\beta}$ for $k\ge1$, independent of the tosses (for $\beta=0$, $R=\infty$). Toss the $p$-coin until the first tails, but at most $d$ times. If tails occurs, output $0$. After $d$ heads in a row, continue until the next heads, which occurs at the $K$-th further toss, say, but make at most $R$ further tosses; output $1$ if $K\le R$ and $K\in S$, and $0$ otherwise. The output is $1$ with probability $g(p)$. Let $T$ be the number of tosses. For $n\ge0$ the event $T>d+n$ requires $d$ heads, then $n$ tails, and $R>n$, so $\Pb_p(T>d+n)\le p^d(1-p)^n(n+1)^{-\beta}$. Since $\alpha\ge1$, we have $(d+n+1)^\alpha-(d+n)^\alpha\le\alpha(d+n+1)^{\alpha-1}\le\alpha(d+1)^{\alpha-1}(n+1)^{\alpha-1}$. By \eqref{eq:moment}, applied to $T$, for $0<p\le1$
+\[
+\E_pT^\alpha\le d^\alpha+\alpha(d+1)^{\alpha-1}\,p^d\sum_{n\ge0}(n+1)^{d-1}(1-p)^n\le d^\alpha+\alpha(d+1)^{\alpha-1}(d-1)!\,,
+\]
+because $(n+1)^{d-1}\le(d-1)!\binom{n+d-1}{d-1}$ and $\sum_n\binom{n+d-1}{d-1}(1-p)^n=p^{-d}$. For $p=0$ we have $T\le d$. Now output $1$ at once with probability $\frac12$, output $0$ at once with probability $\frac14$, and run this algorithm with probability $\frac14$. The output is $1$ with probability $f(p)$, and the $\alpha$-th moment of the number $T$ of tosses is bounded uniformly in $p$. For $n\ge1$ let $g_n(p):=\Pb_p(T\le n,\text{ output }1)$ and $h_n(p):=1-\Pb_p(T\le n,\text{ output }0)$. The conditional probabilities of these events, given the number of heads in the first $n$ tosses, do not depend on $p$. So $g_n$ and $h_n$ have the form \eqref{eq:gh} and satisfy (i), (iii) and (iv), and $h_n-g_n=\Pb_\cdot(T>n)$. By Lemma~\ref{lem:moment} and Proposition~\ref{prop:reform}(a), $f$ satisfies \Ucond.
+
+\emph{The local sum at $0$ diverges.} Let $q\ge1$. On $[0,1/n]$ the weight in $e_n(f;0)$ is at least $2^{-(2q+2)}$. Hence $n^\alpha e_n(f;0)\ge2^{-(2q+4)}\eta_n$, where $\eta_n$ is the least value of $\sup_{0<t\le1}|G_n(t)-P(t)|$ over $P\in\Pi_q$, and
+\[
+G_n(t):=n^\alpha g(t/n)=t^{d+1}\,\frac1n\sum_{k\in S}\Bigl(\frac kn\Bigr)^{-\beta}\Bigl(1-\frac tn\Bigr)^{k-1}.
+\]
+Let $U:=\bigcup_{i\in\mathbb Z}[4^i,2\cdot4^i)$ and $n=4^\ell$. For integers $k\ge1$ we have $k\in S$ if and only if $k/n\in U$. So for fixed $t\in(0,1]$ the average in $G_n(t)$ is a Riemann sum, with the integrable majorant $Cu^{-\beta}e^{-tu}$, and as $\ell\to\infty$
+\[
+G_n(t)\to F(t):=t^{d+1}\int_Uu^{-\beta}e^{-tu}\dd u .
+\]
+The function $F$ is positive and real-analytic on $(0,\infty)$, and $F(4t)=4^\alpha F(t)$, because $4U=U$. We claim that $F$ does not agree with a polynomial on $(0,1]$. Otherwise it would do so on $(0,\infty)$, and the identity $F(4t)=4^\alpha F(t)$ would give $\alpha=d$, $\beta=0$ and $F(t)=c_0t^d$ with $c_0>0$. Then $\int_0^\infty1_U(u)e^{-tu}\dd u=c_0/t=\int_0^\infty c_0e^{-tu}\dd u$ for all $t>0$, and $1_U=c_0$ almost everywhere by the uniqueness of Laplace transforms, which is absurd. If $\eta_n$ tended to $0$ along a subsequence of $n=4^\ell$, there would be polynomials in $\Pi_q$ that converge to $F$ at every point of $(0,1]$; a sequence in $\Pi_q$ that converges at $q+1$ points converges to an element of $\Pi_q$, and $F$ would agree with a polynomial on $(0,1]$. Hence $n^\alpha e_n(f;0)$ does not tend to $0$ along $n=4^\ell$, and the series diverges.
+\end{proof}
+
+\emph{Is \Lcond{} sufficient?} It is not, for any $\alpha>0$, and here the endpoints play no role.
+
+\begin{theorem}[Long {\cite[Theorem~2.5]{Lon}}]\label{thm:notsuff}
+Let $\alpha>0$ and let $q\ge1$ be an integer with $q+1>2\alpha$. There is a continuous function $f\colon[0,1]\to[\frac12,\frac34]$, equal to $\frac12$ outside $[\frac13,\frac23]$, that satisfies \Lcond{} but not \Ucond.
+\end{theorem}
+
+The proof takes about two and a half pages; we have checked it and do not reproduce it. Its idea is as follows. Let $b$ be a bump of width $w$ and height $w^{2\alpha}$ at a point $z$. By the proof of Proposition~\ref{prop:D}(b), the sum in \Lcond{} for $b$ at a point $p$ with $|p-z|\ge2w$ is $O((w/|p-z|)^{2\alpha})$. Suppose that $\frac12+b$ is the target near $z$ and that $\sup_p\E_pN^\alpha\le K$. Let $L$ be large, depending on $K$, and let $n_0<n_1<\dots<n_L$ be degrees with $n_{j+1}=L^2n_j$ and $n_L=(Lw)^{-2}$. At the scale $w$ the polynomial $\Pb_p(N\le n_L,\text{ output }1)$ is almost of degree $q$, but the bump is not; so $\Pb_p(N>n_L)\ge c\,w^{2\alpha}$ for some $p$ with $|p-z|\le w$. Given this event, the tosses in most of the blocks $(n_j,n_{j+1}]$ still behave almost like unconditioned tosses, by an estimate of relative entropy. A comparison of likelihoods then shows that $\Pb_p(N>n_j)$, averaged over $j$ and over two points $p=p_j^\pm$ on both sides of $z$ at a distance of order $\sqrt{\log L}\,n_j^{-1/2}$, is still at least $c\,w^{2\alpha}$. So for some $j$ the term $n_j^\alpha\Pb_p(N>n_j)$ of the moment at $p_j^+$ or $p_j^-$ exceeds the bound for the sum in \Lcond{} by a factor of order $(\log L)^\alpha$. Smaller bumps near these points, arranged along a tree, turn this into a function with a bounded sum in \Lcond{} for which no factory has bounded $\alpha$-th moments.
+
+\begin{remark}[the cost of a bump]\label{rem:caution}
+For a bump of width $w$ and height $\eps w^{2\alpha}$ at distance $\delta\gg w$ from $p$, Lemma~\ref{lem:B1} pays $\eps(w/\delta)^\alpha$ in the moment at $p$, whereas \Lcond{} charges only $\eps(w/\delta)^{2\alpha}$. The loss in Lemma~\ref{lem:B1} comes from the decrease of the heights needed for consistency (Remark~\ref{rem:heights}). By the proof of Theorem~\ref{thm:notsuff} the charge in \Lcond{} is too small. By Proposition~\ref{prop:cost} a cost of order $\eps(w/\delta)^{2\alpha}(\log\log(\delta/w))^\alpha$ is enough, and by Remark~\ref{rem:opt} a cost of smaller order is not enough in general. The additional factor $(\log L)^\alpha$ in Long's proof is at most a power of an iterated logarithm of $1/w$. Such factors are familiar from the theorem of Farrell quoted in Section~\ref{sec:intro}: for the function that equals $\frac14$ on $[0,p_0)$ and $\frac34$ on $(p_0,1]$, the sum in \Lcond{} with $\alpha=1$ is of order $|p-p_0|^{-2}$ at $p$, but a sequential test that decides between $p<p_0$ and $p>p_0$ with small error probabilities needs more tosses.
 \end{remark}
 
-We isolate two statements that would give the two directions of Conjecture~\ref{conj:D}. Neither is proved here.
+The first version of this paper also proposed two auxiliary statements, (D1) on consistent barriers and (D2) on a localized inverse inequality, as steps towards the conjecture. As stated there, both are false \cite[Sections~2.4 and~2.5]{Lon}.
 
-\emph{(D1) A localized consistent barrier.} Let $M\ge1$ and let $u_n\ge0$, $n\in\cL$, be functions on $[0,1]$ with $u_n(y)\le u_n(x)(1+|y-x|/\Delta_n(x))^M$ for all $x,y$. Find functions $\Phi_n\ge u_n$ with
-\begin{gather*}
-\sum_jH_{2n,n}(k,j)\,\Phi_n(j/n)-\Phi_{2n}\bigl(k/(2n)\bigr)\ge u_n\bigl(k/(2n)\bigr)\qquad(n\in\cL,\ 0\le k\le2n),\\
-\sup_p\sum_{n\in\cL}n^\alpha B_n\Phi_n(p)\le C\sup_p\sum_{n\in\cL}n^\alpha u_n(p),
-\end{gather*}
-with $C$ depending only on $\alpha$ and $M$. By \eqref{eq:enshift}, $u_n:=C'e_n(f;\cdot)$ satisfies the hypothesis with $M=2q+2$ exactly. For a suitable constant $C'$, the polynomials $\QI_nf\mp B_n\Phi_n$ would then be consistent sandwiches, by Lemma~\ref{lem:QI} with $\mu=2q+2$ as in Step~3 of the proof of Lemma~\ref{lem:B1}, and \Lcond{} would imply \Ucond, up to the treatment of small degrees. The naive choice $\Phi_n:=\sum_{m\in\cL,\,m\ge n}u_m$ fails, because one averaging step at the scale $\Delta_n$ flattens peaks of width $\Delta_m\ll\Delta_n$. Lemma~\ref{lem:B1} is (D1) for one bump, with the loss described in Remark~\ref{rem:caution}.
+\subsection{A sufficient local condition}\label{sec:suff}
+By Theorem~\ref{thm:notsuff} the errors $e_n(f;p)$ at the point $p$ alone do not control the moments at $p$. It is enough to take into account the errors at all points $y$, with a weight that decreases slowly with the distance between $p$ and $y$. For $x,y\in[0,1]$ let $d(x,y):=|\arcsin\sqrt x-\arcsin\sqrt y|$. This is a metric on $[0,1]$, and $|x-y|\le d(x,y)\le\pi/2$. Let $\alpha$ and $q$ be as in the definition of $e_n(f;p)$, and for $\kappa\ge0$ let
+\[
+e_n^\kappa(f;p):=\sup_{y\in[0,1]}e_n(f;y)\bigl(1+\sqrt n\,d(p,y)\bigr)^{-\kappa},\qquad S_\kappa(f;p):=\sum_{\ell\ge0}2^{\ell\alpha}e^\kappa_{2^\ell}(f;p)\in[0,\infty].
+\]
+Consider the condition
+\[
+\LKcond\qquad\sup_{p\in[0,1]}S_\kappa(f;p)<\infty .
+\]
+It becomes weaker when $\kappa$ increases, and it implies \Lcond, because $e_n\le e_n^\kappa$.
 
-\emph{(D2) A localized inverse inequality.} Given polynomials $g_n,h_n$ as in Proposition~\ref{prop:reform}(a), bound $e_n(f;p)$ by a rapidly decaying average of the gaps $(h_m-g_m)(y)$, $m\ge n$, over $y$ in a neighbourhood of $p$ of size comparable to $\Delta_n(p)$, with constants independent of $n$ and $p$. Such a bound, with enough decay, would show that \Ucond{} implies \Lcond. The proof of Proposition~\ref{prop:C}(b) is an inequality of this kind for the second difference of $f$ at the cusp, for $0<\alpha<1$; there Lemma~\ref{lem:C0} controls $h_n''$.
-
-\subsection{Open problems}\label{sec:open}
-The question of Holtz, Nazarov and Peres remains open, both in the uniform form \Ucond{} and in the pointwise form \Pcond. The following problems are left open here.
+\begin{theorem}\label{thm:suff}
+Let $\alpha>0$, let $q\ge1$ be an integer with $q+1>2\alpha$, and let $f\colon[0,1]\to(0,1)$ be continuous.
 \begin{itemize}
-\item[1.] Conjecture~\ref{conj:D}, in either direction; in particular (D1) and (D2).
-\item[2.] For $\alpha\ge1$ with $2\alpha\notin2\N$: does the cusp $\frac12+c|x-\frac12|^{2\alpha}$ fail \Ucond? Does Corollary~\ref{cor:C1} hold for such $\alpha$?
-\item[3.] Characterize \Pcond. Does the cusp of Proposition~\ref{prop:C} satisfy \Pcond{} for $0<\alpha<1$? Is there a necessary condition for \Pcond{} beyond continuity?
-\item[4.] If some factory for $f$ satisfies $\sum_{n\ge1}n^{\alpha-1}\sup_p\Pb_p(N>n)<\infty$, does $f$ satisfy \Bcond? By Theorem~\ref{thm:A} and Remark~\ref{rem:supinside}, the converse holds. This would be a summable form of the necessity part of \cite[Theorem~1.1]{Ta}.
+\item[(a)] Let $0\le\kappa<2\alpha$, and suppose that $S_\kappa(f;p)<\infty$ for at least one $p\in[0,1]$. Then $f$ has a factory with $\E_pN^\alpha\le C(1+S_\kappa(f;p))$ for all $p\in[0,1]$, where $C$ does not depend on $p$. In particular, \LKcond{} implies \Ucond, and $f$ satisfies \Pcond{} if $S_\kappa(f;p)<\infty$ for every $p\in[0,1]$.
+\item[(b)] Let $\kappa>2\alpha$. Then $S_\kappa(f;p)\le C'\sum_{\ell\ge0}2^{\ell\alpha}e_{2^\ell}(f;p)$ for every $p\in[0,1]$, where $C'$ depends only on $\alpha$, $\kappa$ and $q$. In particular, \LKcond{} is equivalent to \Lcond.
 \end{itemize}
-In particular, the characterization asked for in \cite{HNP}, of the functions that admit a factory with a finite $\alpha$-th moment of the number of tosses, remains open.
+\end{theorem}
 
+The bound of Proposition~\ref{prop:A1} does not depend on $p$, so, by the proof of Proposition~\ref{prop:D}(a), \Bcond{} implies \LKcond{} for $\kappa=0$. Hence (a) contains the implication from \Bcond{} to \Ucond. By (b) and Theorem~\ref{thm:notsuff}, \LKcond{} is not sufficient for \Ucond{} if $\kappa>2\alpha$. For $0<\alpha<1$ it is then necessary, by (b) and \cite[Proposition~2.4]{Lon}. In this sense $\kappa=2\alpha$ is the critical exponent; we do not know whether the condition with $\kappa=2\alpha$ is sufficient. The pointwise statements are related in the same way: if $\kappa>2\alpha$, $p\in(0,1)$ and some factory for $f$ has $\E_pN^\alpha<\infty$, then $S_\kappa(f;p)<\infty$, for every $\alpha>0$, by (b), \cite[Theorem~2.1]{Lon} and the last part of the proof of \cite[Proposition~2.4]{Lon}.
+
+\begin{lemma}\label{lem:angle}
+Let $n\ge1$. Let $Y=K/n$, where $K$ is binomial with parameters $n$ and $x\in[0,1]$, or let $Y=J/n$, where $J$ has the law $H_{2n,n}(k,\cdot)$ with $0\le k\le2n$, and $x=k/(2n)$. Then $\Pb(\sqrt n\,d(x,Y)\ge s)\le2e^{-s^2}$ for $s\ge0$. In particular $\E[\sqrt n\,d(x,Y)]\le\sqrt\pi$, and for every $\kappa\ge0$ we have $\E(1+\sqrt n\,d(x,Y))^\kappa\le M_\kappa$, where $M_\kappa$ depends only on $\kappa$.
+\end{lemma}
+
+\begin{proof}
+If $x\in\{0,1\}$, then $Y=x$. Let $0<x<1$ and $x<y\le1$. By Hoeffding's inequality \cite[Theorem~1 and Section~6]{Ho}, $\Pb(Y\ge y)\le e^{nI}$ with $I:=y\log\frac xy+(1-y)\log\frac{1-x}{1-y}$, where the second term is $0$ for $y=1$. Since the logarithm is concave,
+\[
+I=2\Bigl(y\log\sqrt{\frac xy}+(1-y)\log\sqrt{\frac{1-x}{1-y}}\Bigr)\le2\log\Bigl(\sqrt{xy}+\sqrt{(1-x)(1-y)}\Bigr)=2\log\cos d(x,y)\le-d(x,y)^2 .
+\]
+So $\Pb(Y\ge y)\le e^{-nd(x,y)^2}$, and by symmetry $\Pb(Y\le y)\le e^{-nd(x,y)^2}$ for $0\le y<x$. The function $d(x,\cdot)$ is monotone on each side of $x$, which gives the first claim. The other claims follow by integration over $s$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:suff}(a)]
+In this proof $n$ and $m$ denote powers of $2$. Let $\sigma:=(2\alpha-\kappa)/4>0$, so that $\alpha-\kappa/2=2\sigma$, let $c_\kappa:=\max\{1,4\kappa/(1-2^{-\sigma})\}$, and
+\[
+\Phi_n(x):=\sum_{m\ge n}\Bigl(\frac mn\Bigr)^\sigma\sup_{y\in[0,1]}e_m(f;y)\Bigl(1+\frac{\sqrt n\,d(x,y)}{c_\kappa}\Bigr)^{-\kappa},\qquad x\in[0,1].
+\]
+Let $p_0$ be a point with $S_\kappa(f;p_0)<\infty$. For all $m$ and $y$ we have $e_m(f;y)\le e_m^\kappa(f;p_0)(1+2\sqrt m)^\kappa\le3^\kappa S_\kappa(f;p_0)\,m^{-\alpha+\kappa/2}$, because $d\le2$. Since $\alpha-\kappa/2=2\sigma$, the series converges, and $\Phi_n\le Cn^{-2\sigma}$ with $C$ independent of $n$. By the definition and the triangle inequality,
+\begin{equation}\label{eq:Phiprop}
+\Phi_n(x)\ge e_n(f;x),\qquad\Phi_{2n}(x)\le2^{-\sigma}\Phi_n(x),\qquad\Phi_n(x)\le\Bigl(1+\frac{\sqrt n\,d(x,x')}{c_\kappa}\Bigr)^\kappa\Phi_n(x')
+\end{equation}
+for $x,x'\in[0,1]$. Let $Y$ and $x$ be as in Lemma~\ref{lem:angle}. By the last inequality in \eqref{eq:Phiprop}, $(1+s)^{-\kappa}\ge1-\kappa s$ and Lemma~\ref{lem:angle},
+\[
+\E\Phi_n(Y)\ge\Bigl(1-\frac{\kappa\sqrt\pi}{c_\kappa}\Bigr)\Phi_n(x)\ge\frac{1+2^{-\sigma}}2\,\Phi_n(x).
+\]
+Let $\vartheta:=(1-2^{-\sigma})/2$. Together with the other inequalities in \eqref{eq:Phiprop} this gives, for $0\le k\le2n$ and $p\in[0,1]$,
+\begin{equation}\label{eq:suffbar}
+\sum_jH_{2n,n}(k,j)\,\Phi_n\Bigl(\frac jn\Bigr)-\Phi_{2n}\Bigl(\frac k{2n}\Bigr)\ge\vartheta\,e_n\Bigl(f;\frac k{2n}\Bigr),\qquad B_n\Phi_n(p)\ge\vartheta\,e_n(f;p).
+\end{equation}
+
+For $n\ge\max\{q,2q-2\}$ let $g_n:=\QI_nf-D'B_n\Phi_n$ and $h_n:=\QI_nf+D'B_n\Phi_n$, where $D':=C_Q(2q+2)/\vartheta$ with the constant $C_Q$ of Lemma~\ref{lem:QI}. If $P\in\Pi_q$ attains $e_n(f;x)$, then the hypothesis \eqref{eq:QIhyp} of Lemma~\ref{lem:QI} holds with $F=f$, $\mu=2q+2$ and $\eta=e_n(f;x)$. So, by Lemma~\ref{lem:QI}, (E) and \eqref{eq:suffbar}, we have $g_n\le f\le h_n$ on $[0,1]$, $g_n\preceq_{2n}g_{2n}$ and $h_{2n}\preceq_{2n}h_n$. By (R), (Loc) and ($\Lambda$), $|c^{(n)}_k(\QI_nf)-f(k/n)|=|\lambda_{n,k}(f-f(k/n))|\le\Lambda_q\,\omega(f,n^{-1/2})$, which tends to $0$ as $n\to\infty$, and $\Phi_n\to0$ uniformly. Since $0<\min f\le\max f<1$, there is a power $n_1$ of $2$ with $n_1\ge\max\{q,2q-2\}$ such that the degree-$n$ coefficients of $g_n$ and $h_n$ lie in $[0,1]$ for all $n\ge n_1$. Lemma~\ref{lem:fill} with $\lambda_t=n_12^t$ gives a factory for $f$ with
+\[
+\E_pN^\alpha\le n_1^\alpha+\varkappa_\alpha+2D'(2^\alpha-1)\sum_{n\ge n_1}n^\alpha B_n\Phi_n(p)\qquad(p\in[0,1]).
+\]
+By \eqref{eq:Phiprop} and Lemma~\ref{lem:angle}, $B_n\Phi_n(p)\le M_\kappa\Phi_n(p)$, because $c_\kappa\ge1$. Finally, $1+\sqrt m\,d(p,y)\le c_\kappa\sqrt{m/n}\,(1+\sqrt n\,d(p,y)/c_\kappa)$ for $n\le m$, and therefore
+\[
+\sum_nn^\alpha\Phi_n(p)\le c_\kappa^\kappa\sum_mm^\alpha e_m^\kappa(f;p)\sum_{n\le m}\Bigl(\frac nm\Bigr)^{\alpha-\sigma-\kappa/2}\le\frac{c_\kappa^\kappa}{1-2^{-\sigma}}\,S_\kappa(f;p),
+\]
+because $\alpha-\sigma-\kappa/2=\sigma$. This proves (a).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:suff}(b)]
+We claim that
+\begin{equation}\label{eq:shiftscale}
+e_n(f;y)\le9^{2q+2}\,e_m(f;x)\qquad\text{if }1\le m\le n\text{ and }d(x,y)\le2m^{-1/2}.
+\end{equation}
+Let $x=\sin^2s$ and $y=\sin^2t$ with $s,t\in[0,\pi/2]$. Then
+\[
+|x-y|=|\sin(s-t)|\sin(s+t)\le|s-t|\,(\sin2s+|s-t|)\le\frac2{\sqrt m}\Bigl(2\sqrt{x(1-x)}+\frac2{\sqrt m}\Bigr)\le8\Delta_m(x).
+\]
+By ($\Delta$), $\Delta_n(y)\le\Delta_m(y)\le9\Delta_m(x)$, and therefore $1+|z-x|/\Delta_m(x)\le9(1+|z-y|/\Delta_n(y))$ for $z\in[0,1]$. If $P$ attains $e_m(f;x)$, it follows that $|f(z)-P(z)|\le9^{2q+2}e_m(f;x)(1+|z-y|/\Delta_n(y))^{2q+2}$ for all $z\in[0,1]$, which proves \eqref{eq:shiftscale}.
+
+Let $\kappa>2\alpha$, let $n$ be a power of $2$, let $p,y\in[0,1]$, and let $i\ge0$ be the least integer with $\sqrt n\,d(p,y)\le2^i$. Then $(1+\sqrt n\,d(p,y))^{-\kappa}\le2^{\kappa-i\kappa}$, and \eqref{eq:shiftscale} applies with $x=p$ and $m=\max\{1,4^{-i}n\}$, since $d\le\pi/2$. Hence $e_n^\kappa(f;p)\le2^\kappa9^{2q+2}\sum_{i\ge0}2^{-i\kappa}e_{\max\{1,4^{-i}n\}}(f;p)$. We multiply by $n^\alpha$ and sum over the powers $n$ of $2$. For fixed $i$ the terms with $n<4^i$ give at most $4^{i\alpha}e_1(f;p)/(2^\alpha-1)$, and
+\[
+\sum_{\ell\ge0}2^{\ell\alpha}e^\kappa_{2^\ell}(f;p)\le2^\kappa9^{2q+2}\Bigl(1+\frac1{2^\alpha-1}\Bigr)\sum_{i\ge0}2^{-i(\kappa-2\alpha)}\sum_{\ell\ge0}2^{\ell\alpha}e_{2^\ell}(f;p).
+\]
+The sum over $i$ is finite because $\kappa>2\alpha$. This is the first claim in (b), and the second follows because $e_n\le e_n^\kappa$.
+\end{proof}
+
+\begin{remark}[two examples]\label{rem:Bagain}
+(1) Theorem~\ref{thm:B}(a) is a corollary. For every $0<\eps\le1/4$ the function $f_\eps$ of Theorem~\ref{thm:B} satisfies \LKcond{} for all $\kappa\in(0,2\alpha)$, and hence \Ucond; the restriction $\eps\le\eps_0$ is not needed. To see this, let $b$ be a bump of width $w$ and height $a=\eps w^{2\alpha}$ as in the proof of Proposition~\ref{prop:D}(b), let $\delta=|p-\xi|$ and $\beta=q+1$, and let $C$ denote constants that depend only on $\alpha$, $\kappa$, $q$ and $\psi$. The bounds for $e_n(b;y)$ given there imply $e_n(b;y)\le Ca(\sqrt n\,w)^{-\beta}(1+|y-\xi|/w)^{-\beta}$ for $n\ge w^{-2}$ and $e_n(b;y)\le Ca(1+\sqrt n\,|y-\xi|)^{-(2q+2)}$ for $n<w^{-2}$. Since $d(p,y)\ge|p-y|$ and $\kappa<\beta$, it follows that $e_n^\kappa(b;p)$ is at most $Ca(\sqrt n\,w)^{-\beta}(1+\delta/w)^{-\kappa}$ for $n\ge w^{-2}$ and at most $Ca(1+\sqrt n\,\delta)^{-\kappa}$ for $n<w^{-2}$. As $\kappa<2\alpha<\beta$, we get $\sum_\ell2^{\ell\alpha}e^\kappa_{2^\ell}(b;p)\le C\eps\min\{1,(w/\delta)^\kappa\}$, and the sum over the bumps of $f_\eps$ is bounded as in the proof of Theorem~\ref{thm:B}(a).
+
+(2) Let $2\alpha\notin2\N$, and let $f_0$ be the cusp of Proposition~\ref{prop:D}(c). Every factory for $f_0$ has $\E_{1/2}N^\alpha=\infty$ \cite[Theorem~2.1]{Lon}. By Theorem~\ref{thm:suff}(a) the other points are harmless: some factory for $f_0$ has $\E_pN^\alpha\le C(1+\log(1/|p-\frac12|))$ for all $p\ne\frac12$. To see this, take the constant polynomial $\frac12$ if $|y-\frac12|\le n^{-1/2}$, and the Taylor polynomial of degree $q$ of $f_0$ at $y$ otherwise. This gives $e_n(f_0;y)\le Cn^{-\alpha}(1+\sqrt n\,|y-\frac12|)^{-(q+1-2\alpha)}$. Let $0<\kappa<2\alpha$, $\lambda:=\min\{\kappa,q+1-2\alpha\}$ and $t:=|p-\frac12|$. Then $n^\alpha e_n^\kappa(f_0;p)\le C(1+\sqrt n\,t)^{-\lambda}$, and the sum over $n=2^\ell$ is at most $C(1+\log(1/t))$.
+\end{remark}
+
+The next proposition bounds the cost of a bump; by Remark~\ref{rem:opt} the bound has the right order. The proof improves Lemma~\ref{lem:B1} in the unresolved degrees by means of profiles whose width, in units of $n^{-1/2}$, grows slowly as $n$ decreases, like the boundaries of sequential tests in the law of the iterated logarithm.
+
+\begin{proposition}[the cost of a bump]\label{prop:cost}
+Let $\alpha>0$, let $\psi$ be as in Theorem~\ref{thm:B}, and let
+\[
+\Omega(s):=(1+s)^{-2\alpha}\bigl(1+\log(1+\log(1+s))\bigr)^\alpha,\qquad s\ge0 .
+\]
+There are $\eps_1>0$ and $C$, depending only on $\alpha$ and $\psi$, with the following property. For $j$ in a finite or countable set let $0<w_j\le1/16$, $\xi_j\in[1/4,3/4]$ and $a_j>0$, suppose that $\sum_ja_j\le\eps_1$, and let
+\[
+f(x):=\frac12+\sum_ja_j\,\psi\Bigl(\frac{x-\xi_j}{w_j}\Bigr),\qquad M(p):=\sum_ja_jw_j^{-2\alpha}\,\Omega\Bigl(\frac{|p-\xi_j|}{w_j}\Bigr)\in[0,\infty].
+\]
+Then $f$ has a factory with $\E_pN^\alpha\le C(1+M(p))$ for all $p\in[0,1]$.
+\end{proposition}
+
+In particular, $f$ satisfies \Ucond{} if $M$ is bounded, and \Pcond{} if $M(p)<\infty$ for every $p$. A bump of height $a_j=\eps w_j^{2\alpha}$ costs at most $C\eps\,\Omega(\delta/w_j)$ at a point at distance $\delta$ from its centre.
+
+\begin{proof}
+We use the notation of Section~\ref{sec:params}, and $C$ denotes constants that depend only on $\alpha$ and $\psi$. Consider one bump $b(y)=a\,\psi((y-\xi)/w)$ with $0<w\le1/16$, $\xi\in[1/4,3/4]$ and $a>0$. For $n\in\cL$ with $n\ge N_b$ let $G_n$ and $H_n$ be as in Lemma~\ref{lem:B1}; the formulas there are linear in $a$, so the condition $\eps\le1$ in that lemma plays no role. Let $\Psi(r):=\max\{1,|r|\}^{-\beta}$, let $\nu_i:=(4/c_*)(\log(i+2))^{1/2}$ for $i\ge0$, and let $\rho_1:=1$ and $\rho_{i+1}:=\rho_i/(1-2(i+2)^{-2})$ for $i\ge1$; then $1\le\rho_i<3$. For $n\in\cL$ with $n<N_b$ let $i:=\log_2(N_b/n)\ge1$ and
+\[
+\Phi_n(y):=A\,a\,\rho_i\,\Psi\Bigl(\frac{\sqrt n\,(y-\xi)}{\nu_i}\Bigr),\qquad G_n:=-B_n\Phi_n,\qquad H_n:=B_n\Phi_n .
+\]
+
+\emph{A profile inequality.} Let $i\ge0$, $n\ge1$, $0\le k\le2n$ and $x=k/(2n)$, let $J$ have the law $H_{2n,n}(k,\cdot)$ and let $Y=J/n$. We claim that
+\begin{equation}\label{eq:profile}
+\E\,\Psi\Bigl(\frac{\sqrt n\,(Y-\xi)}{\nu_{i+1}}\Bigr)\ge\Bigl(1-\frac2{(i+2)^2}\Bigr)\Psi\Bigl(\frac{\sqrt{2n}\,(x-\xi)}{\nu_i}\Bigr).
+\end{equation}
+Let $t:=\sqrt n\,|x-\xi|$ and $\zeta:=1-2^{-1/2}$. If $\sqrt2\,t\le \nu_i$, then $t+\zeta \nu_i\le \nu_i$; if $\sqrt2\,t>\nu_i$, then $t+\zeta \nu_i\le t+\sqrt2\,\zeta t=\sqrt2\,t$. So on the event $\sqrt n\,|Y-x|\le\zeta \nu_i$ we have $\sqrt n\,|Y-\xi|/\nu_{i+1}\le\max\{1,\sqrt2\,t/\nu_i\}$, and the random variable on the left of \eqref{eq:profile} is at least $\Psi(\sqrt2\,t/\nu_i)$. By Hoeffding's inequality \cite[Theorem~1 and Section~6]{Ho} the complementary event has probability at most $2e^{-2\zeta^2\nu_i^2}\le2(i+2)^{-2}$, because $\nu_i^2\ge64\log(i+2)$. This proves \eqref{eq:profile}.
+
+\emph{The conditions} (S1) \emph{and} (S2) \emph{of Lemma~\ref{lem:B1}.} For $n\ge N_b$ they hold by Step~3 of the proof of that lemma. Let $n\in\cL$ with $n<N_b$; then $\sqrt n\,w<1/c_*$ by Step~0. If $|y-\xi|<w$ and $K$ is binomial with parameters $n$ and $y$, then $\sqrt n\,|K/n-y|\le1$ with probability at least $1-2e^{-2}>\frac12$, and in this case $\sqrt n\,|K/n-\xi|\le1+1/c_*\le \nu_i$. Hence $B_n\Phi_n(y)\ge\frac12Aa\ge a\ge b(y)$. As $b\ge0$, and $b=0$ outside $(\xi-w,\xi+w)$, (S1) follows. For (S2) let $0\le k\le2n$ and $x=k/(2n)$. If $2n<N_b$, then (E) and \eqref{eq:profile} with $i=\log_2(N_b/(2n))$ give $c^{(2n)}_k(H_n)\ge\Phi_{2n}(x)=c^{(2n)}_k(H_{2n})$, since $\rho_{i+1}(1-2(i+2)^{-2})=\rho_i$, and (S2) follows because $G=-H$. If $2n=N_b$, then \eqref{eq:profile} with $i=0$ gives
+\[
+c^{(2n)}_k(H_n)\ge\frac12Aa\,\Psi\Bigl(\frac{\sqrt{N_b}\,(x-\xi)}{\nu_0}\Bigr)\ge\frac12Aa\Bigl(1+\frac{|x-\xi|}w\Bigr)^{-\beta},
+\]
+since $\sqrt{N_b}\le\sqrt2/(c_*w)\le \nu_0/w$. By Step~5 of the proof of Lemma~\ref{lem:B1} the right side is at least $|\lambda_{2n,k}(b)|+D(W\varphi_{2n})(x)$, and (S2) follows as there. Moreover, the degree-$n$ coefficients of $G_n$ and $H_n$ are at most $3Aa$ in absolute value for all $n\in\cL$, by Step~6 for $n\ge N_b$.
+
+\emph{The cost.} Let $\tau_n:=H_n-G_n$, $p\in[0,1]$ and $\delta:=|p-\xi|$. By Step~7 of the proof of Lemma~\ref{lem:B1}, the degrees $n\ge N_b$ contribute at most $Caw^{-2\alpha}(1+\delta/w)^{-\beta}\le Caw^{-2\alpha}\Omega(\delta/w)$ to $\sum_nn^\alpha\tau_n(p)$. Let $n<N_b$, $i=\log_2(N_b/n)$ and $u:=\sqrt n\,\delta$, and let $K$ be binomial with parameters $n$ and $p$. If $\sqrt n\,|K/n-p|\le u/2$, then $\sqrt n\,|K/n-\xi|\ge u/2$. Hence, by Hoeffding's inequality and $\nu_i\ge1$,
+\[
+\tau_n(p)=2B_n\Phi_n(p)\le6Aa\Bigl(2^\beta\Psi\Bigl(\frac u{\nu_i}\Bigr)+2e^{-u^2/2}\Bigr)\le Ca\,\Psi\Bigl(\frac u{\nu_i}\Bigr).
+\]
+With $v:=\delta\sqrt{N_b}$ and $n=2^{-i}N_b$, the degrees $n<N_b$ contribute at most $CaN_b^\alpha\sum_{i\ge1}2^{-i\alpha}\Psi(2^{-i/2}v/\nu_i)$. This sum is at most $C\,\Omega(v)$. For $v\le2$ this is clear. Let $v>2$, and let $I$ be the least integer with $2^{I/2}\ge v$. The terms with $i\ge I$ contribute at most $Cv^{-2\alpha}$. For $i<I$ we have $\nu_i\le \nu_I$ and $\Psi(2^{-i/2}v/\nu_i)\le\min\{1,(2^{i/2}\nu_I/v)^\beta\}$, so, because $\beta>2\alpha$, these terms contribute at most $C(\nu_I/v)^{2\alpha}$, and $\nu_I^2\le C(1+\log(1+\log(1+v)))$. Since $w^{-2}\le N_b\le2(c_*w)^{-2}$ and $\Omega$ is decreasing, we get
+\[
+\sum_{n\in\cL}n^\alpha\tau_n(p)\le K_6\,a\,w^{-2\alpha}\,\Omega(\delta/w),
+\]
+where $K_6$ depends only on $\alpha$ and $\psi$.
+
+\emph{Conclusion.} Let $\eps_1:=1/(12A)$, and let $G^{(j)}_n$ and $H^{(j)}_n$ be the polynomials constructed above for the $j$-th bump. As in the proof of Theorem~\ref{thm:B}(a), $g_n:=\frac12+\sum_jG^{(j)}_n$ and $h_n:=\frac12+\sum_jH^{(j)}_n$, $n\in\cL$, have degree-$n$ coefficients in $[1/4,3/4]$ and satisfy (a)--(c) of Lemma~\ref{lem:fill}, and $\sum_{n\in\cL}n^\alpha(h_n-g_n)(p)\le K_6M(p)$ for every $p$. Moreover, $(H^{(j)}_n-G^{(j)}_n)(p)$ is at most $6Aa_j$ and tends to $0$ as $n\to\infty$, for every $j$ and $p$, so (d) of Lemma~\ref{lem:fill} follows by dominated convergence. That lemma gives a factory with $\E_pN^\alpha\le n_0^\alpha+\varkappa_\alpha+(2^\alpha-1)K_6M(p)$ for all $p\in[0,1]$.
+\end{proof}
+
+\begin{remark}[the weight $\Omega$ is optimal]\label{rem:opt}
+Let $\omega\ge1$ be a nondecreasing function on $[0,\infty)$ with $\omega(u)=o(u^\alpha)$ as $u\to\infty$. If $\Omega(s)$ is replaced by $(1+s)^{-2\alpha}\omega(\log(1+\log(1+s)))$, then there are sums of bumps for which $M$ is bounded and which do not satisfy \Ucond. This follows from the proof of \cite[Theorem~2.5]{Lon}, which was sketched after Theorem~\ref{thm:notsuff}. At the points $p_j^\pm$ used there, $|p_j^\pm-z|/w\le L^{2L}$ for large $L$. So the new weight multiplies the charge of a bump at $p_j^\pm$ by at most $\omega(2\log L)$, whereas for some $j$ the moment exceeds the old charge by a factor of order $(\log L)^\alpha$; the ratio of the two factors tends to infinity with $L$. The rest of the proof is unchanged if the new charges are used also in the rule that ends the paths of the tree and in the summability condition on its nodes.
+\end{remark}
+
+\subsection{What remains open}\label{sec:open}
+The first version of this paper ended with four open problems. All of them are answered in \cite{Lon}, except that \Pcond{} is characterized there only in a dual form; the third one is partly answered here as well.
+\begin{itemize}
+\item[1.] Conjecture~D is false in both directions (Section~\ref{sec:false}).
+\item[2.] For every $\alpha>0$ with $2\alpha\notin2\N$ the cusp $\frac12+c|x-\frac12|^{2\alpha}$ fails \Ucond, and even \Pcond{} \cite[Theorem~2.1]{Lon}. The conclusions of Corollary~\ref{cor:C1} hold for every $\alpha>0$ \cite[Proposition~2.8]{Lon}.
+\item[3.] The cusp of Proposition~\ref{prop:C} does not satisfy \Pcond{} (Proposition~\ref{prop:cusppoint}), and there are necessary conditions for \Pcond{} beyond continuity (Section~\ref{sec:pointwise}). The characterization of \Pcond{} in \cite[Theorem~1.1]{Lon} has the dual form mentioned in Section~\ref{sec:intro}; for another one see below.
+\item[4.] If some factory for $f$ satisfies $\sum_{n\ge1}n^{\alpha-1}\sup_p\Pb_p(N>n)<\infty$, then $f$ satisfies \Bcond{} \cite[Proposition~2.3]{Lon}; see Remark~\ref{rem:supinside}.
+\end{itemize}
+This paper leaves open an answer in the form expected in \cite{HNP}: a characterization of \Ucond, or of \Pcond, by the smoothness of $f$, with proper attention to boundary effects. (Added on 22~December 2026: such a characterization, for every $\alpha>0$ and with a free ranking of the scales, is proved in our second paper, \emph{Bernoulli factories with a finite moment: a characterization by local polynomial approximation}.) By Theorem~\ref{thm:B} and Section~\ref{sec:false} neither \Bcond{} nor \Lcond{} characterizes \Ucond: \Bcond{} is not necessary, \Lcond{} is not sufficient, and for $\alpha\ge1$ \Lcond{} is not necessary at the endpoints of $[0,1]$. Away from the endpoints \Lcond{} is necessary for every $\alpha>0$: if $f$ satisfies \Ucond, then the sums in \Lcond{} over the $\ell$ with $2^\ell p(1-p)\ge1$ are bounded uniformly in $p$ \cite[Proposition~2.4]{Lon}. Moreover, \Lcond{} does not imply \Pcond{} \cite[Proposition~2.7]{Lon}. By Theorem~\ref{thm:suff}, \LKcond{} is sufficient for \Ucond{} if $\kappa<2\alpha$; if $\kappa>2\alpha$, it is equivalent to \Lcond, which is necessary for $0<\alpha<1$ but not sufficient. By Proposition~\ref{prop:cost} and Remark~\ref{rem:opt} an exact criterion has to take account of iterated logarithms.
 
 \subsection*{Acknowledgments}
-This work was done with Grok Bot and Cursor agents.
+The proofs in this paper were generated using Grok Bot using Grok Build.
 
-\begin{thebibliography}{HNP}
+\begin{thebibliography}{Ho60}
+
+\bibitem[An]{An}
+\emph{Finite moments of nonadaptive Bernoulli factories: an exact approximation criterion}, manuscript without named authors, not refereed, 25~November 2026, folder \href{https://github.com/LUOLINGc325/EDGE-Public/tree/main/papers/nonadaptive-bernoulli-moment-characterization}{\nolinkurl{papers/nonadaptive-bernoulli-moment-characterization}} of the \href{https://github.com/LUOLINGc325/EDGE-Public}{public repository \texttt{LUOLINGc325/EDGE-Public}}.
+
+\bibitem[BB]{BB}
+S.~K.~Bhandari and A.~Bose, \emph{Existence of unbiased estimates in sequential binomial experiments}, Sankhy\=a Ser.~A \textbf{52} (1990), no.~1, 127--130; correction in \textbf{55} (1993).
+
+\bibitem[Be]{Be}
+R.~H.~Berk, \emph{Locally most powerful sequential tests}, Ann. Statist. \textbf{3} (1975), no.~2, 373--381, \href{https://doi.org/10.1214/aos/1176343063}{doi:10.1214/aos/1176343063}.
 
 \bibitem[BF]{BF}
 Curated by Paata Ivanisvili, \emph{New coins from old at integer smoothness: a conjecture of Holtz, Nazarov and Peres}, companion preprint, 2026.
@@ -762,26 +987,47 @@ R.~A.~DeVore and G.~G.~Lorentz, \emph{Constructive Approximation}, Grundlehren M
 \bibitem[DT]{DT}
 Z.~Ditzian and V.~Totik, \emph{Moduli of Smoothness}, New York, 1987.
 
+\bibitem[Fa]{Fa}
+R.~H.~Farrell, \emph{Asymptotic behavior of expected sample size in certain one sided tests}, Ann. Math. Statist. \textbf{35} (1964), no.~1, 36--72, \href{https://doi.org/10.1214/aoms/1177703731}{doi:10.1214/aoms/1177703731}.
+
 \bibitem[HNP]{HNP}
 O.~Holtz, F.~Nazarov and Y.~Peres, \emph{New coins from old, smoothly}, Constr. Approx. \textbf{33} (2011), no.~3, 331--363, \href{https://doi.org/10.1007/s00365-010-9108-5}{doi:10.1007/s00365-010-9108-5}; arXiv:0808.1936v3.
 
 \bibitem[Ho]{Ho}
 W.~Hoeffding, \emph{Probability inequalities for sums of bounded random variables}, J. Amer. Statist. Assoc. \textbf{58} (1963), no.~301, 13--30, \href{https://doi.org/10.1080/01621459.1963.10500830}{doi:10.1080/01621459.1963.10500830}.
 
+\bibitem[Ho60]{Ho60}
+W.~Hoeffding, \emph{Lower bounds for the expected sample size and the average risk of a sequential procedure}, Ann. Math. Statist. \textbf{31} (1960), no.~2, 352--368, \href{https://doi.org/10.1214/aoms/1177705898}{doi:10.1214/aoms/1177705898}.
+
 \bibitem[KO]{KO}
 M.~S.~Keane and G.~L.~O'Brien, \emph{A Bernoulli factory}, ACM Trans. Model. Comput. Simul. \textbf{4} (1994), no.~2, 213--219, \href{https://doi.org/10.1145/175007.175019}{doi:10.1145/175007.175019}.
 
+\bibitem[LC]{LC}
+L.~Le Cam, \emph{An extension of Wald's theory of statistical decision functions}, Ann. Math. Statist. \textbf{26} (1955), no.~1, 69--81, \href{https://doi.org/10.1214/aoms/1177728594}{doi:10.1214/aoms/1177728594}.
+
 \bibitem[Lo]{Lo}
 G.~G.~Lorentz, \emph{The degree of approximation by polynomials with positive coefficients}, Math. Ann. \textbf{151} (1963), no.~3, 239--251, \href{https://doi.org/10.1007/BF01398235}{doi:10.1007/BF01398235}.
+
+\bibitem[Lon]{Lon}
+C.~D.~Long, \emph{Stopping-time moments of Bernoulli factories}, unrefereed preprint, Hexagon 2612.01357v1, 12~December 2026, \url{https://hexagonmath.org/abs/2612.01357v1}.
 
 \bibitem[NP]{NP}
 {\c S}.~Nacu and Y.~Peres, \emph{Fast simulation of new coins from old}, Ann. Appl. Probab. \textbf{15} (2005), no.~1A, 93--115, \href{https://doi.org/10.1214/105051604000000549}{doi:10.1214/105051604000000549}.
 
 \bibitem[Oc]{Oc}
-P.~Occil, \emph{Open questions on the Bernoulli factory problem}, online notes, version of 5 December 2026.
+P.~Occil, \emph{Open questions on the Bernoulli factory problem}, \href{https://peteroupc.github.io/bernreq.html}{online notes}, version of 16 December 2026.
+
+\bibitem[RS]{RS}
+H.~Robbins and D.~Siegmund, \emph{The expected sample size of some tests of power one}, Ann. Statist. \textbf{2} (1974), no.~3, 415--436, \href{https://doi.org/10.1214/aos/1176342704}{doi:10.1214/aos/1176342704}.
+
+\bibitem[Si]{Si}
+G.~Simons, \emph{Lower bounds for average sample number of sequential multihypothesis tests}, Ann. Math. Statist. \textbf{38} (1967), no.~5, 1343--1364, \href{https://doi.org/10.1214/aoms/1177698691}{doi:10.1214/aoms/1177698691}.
 
 \bibitem[Ta]{Ta}
 J.~Taylor, \emph{Dice enterprises and polynomial approximation: uniform query tails}, unrefereed preprint, arXiv:2610.38964, 2026.
+
+\bibitem[TT]{TT}
+Public archive of machine-checked proofs \texttt{trureturing}, file \texttt{BernoulliCommonEndpointCharge.lean} (first committed on 12~October 2026), not refereed, \href{https://github.com/the-omega-institute/trureturing}{public repository \texttt{the-omega-institute/trureturing}}.
 
 \end{thebibliography}
 

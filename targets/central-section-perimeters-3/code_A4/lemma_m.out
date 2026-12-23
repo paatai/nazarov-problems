@@ -1,0 +1,26 @@
+N 300, W0 0.363168
+mu' in [0.56000,0.56250], a in [0.5600,1.0892]: excluded  cells 40 evals 162 min slack 0.00138 (relative 0.0038) lambda 0.14-10.46
+mu' in [0.56250,0.56500], a in [0.5625,1.0906]: excluded  cells 40 evals 162 min slack 0.00056 (relative 0.0015) lambda 0.14-10.46
+mu' in [0.56500,0.56750], a in [0.5650,1.0920]: excluded  cells 42 evals 170 min slack 0.00024 (relative 0.0007) lambda 0.14-10.46
+mu' in [0.56750,0.57000], a in [0.5675,1.0933]: excluded  cells 50 evals 202 min slack 0.00438 (relative 0.0120) lambda 0.14-10.46
+mu' in [0.57000,0.57250], a in [0.5700,1.0946]: excluded  cells 52 evals 210 min slack 0.00411 (relative 0.0113) lambda 0.14-10.46
+mu' in [0.57250,0.57500], a in [0.5725,1.0960]: excluded  cells 52 evals 210 min slack 0.00371 (relative 0.0102) lambda 0.14-10.46
+mu' in [0.57500,0.57750], a in [0.5750,1.0973]: excluded  cells 62 evals 250 min slack 0.00252 (relative 0.0069) lambda 0.14-10.46
+mu' in [0.57750,0.58000], a in [0.5775,1.0986]: excluded  cells 64 evals 258 min slack 0.00206 (relative 0.0057) lambda 0.14-10.46
+mu' in [0.58000,0.58250], a in [0.5800,1.0999]: excluded  cells 68 evals 274 min slack 0.00149 (relative 0.0041) lambda 0.14-10.46
+mu' in [0.58250,0.58500], a in [0.5825,1.1012]: excluded  cells 68 evals 274 min slack 0.00095 (relative 0.0026) lambda 0.14-10.46
+mu' in [0.58500,0.58750], a in [0.5850,1.1025]: excluded  cells 70 evals 282 min slack 0.00065 (relative 0.0018) lambda 0.14-10.46
+mu' in [0.58750,0.59000], a in [0.5875,1.1037]: excluded  cells 74 evals 298 min slack 0.00023 (relative 0.0006) lambda 0.14-10.46
+mu' in [0.59000,0.59250], a in [0.5900,1.1050]: excluded  cells 80 evals 330 min slack 0.00006 (relative 0.0002) lambda 0.14-10.46
+mu' in [0.59250,0.59500], a in [0.5925,1.1062]: excluded  cells 92 evals 378 min slack 0.00045 (relative 0.0012) lambda 0.14-10.46
+mu' in [0.59500,0.59750], a in [0.5950,1.1075]: excluded  cells 94 evals 386 min slack 0.00005 (relative 0.0001) lambda 0.14-10.46
+mu' in [0.59750,0.60000], a in [0.5975,1.1087]: excluded  cells 102 evals 418 min slack 0.00002 (relative 0.0001) lambda 0.14-10.46
+mu' in [0.60000,0.60250], a in [0.6000,1.1099]: excluded  cells 116 evals 474 min slack 0.00011 (relative 0.0003) lambda 0.14-10.46
+mu' in [0.60250,0.60500], a in [0.6025,1.1112]: excluded  cells 122 evals 498 min slack 0.00016 (relative 0.0004) lambda 0.14-10.46
+mu' in [0.60500,0.60750], a in [0.6050,1.1124]: excluded  cells 150 evals 610 min slack 0.00001 (relative 0.0000) lambda 0.13-10.46
+mu' in [0.60750,0.61000], a in [0.6075,1.1136]: excluded  cells 180 evals 730 min slack 0.00008 (relative 0.0002) lambda 0.13-10.46
+mu' in [0.61000,0.61250], a in [0.6100,1.1148]: excluded  cells 240 evals 970 min slack 0.00003 (relative 0.0001) lambda 0.13-10.46
+mu' in [0.61250,0.61500], a in [0.6125,1.1159]: excluded  cells 324 evals 1306 min slack 0.00002 (relative 0.0000) lambda 0.13-10.46
+mu' in [0.61500,0.61750], a in [0.6150,1.1171]: excluded  cells 586 evals 2354 min slack 0.00001 (relative 0.0000) lambda 0.13-10.46
+mu' in [0.61750,0.62000], a in [0.6175,1.1183]: excluded  cells 1758 evals 7042 min slack 0.00001 (relative 0.0000) lambda 0.13-10.46
+PROVED: no mu' in [0.5600,0.6200]

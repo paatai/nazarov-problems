@@ -1,0 +1,18 @@
+Curated by Paata Ivanisvili
+gradient check: 1.650579948 1.650579949
+(W1) maximal gain by r, relative to H(alpha)/2, for eps = .02, .01, .005, .0025
+     window k1 = 0.08: all non-resonant sums of three critical frequencies are at distance > 0.14 from pi Z
+   3 theta = pi                   1.33e-04 4.68e-05 1.18e-05 2.98e-06
+   3 theta = 2 pi                 1.66e-04 5.58e-05 1.29e-05 3.13e-06
+   2 theta_1+theta_2 = pi         6.09e-04 1.19e-04 2.65e-05 6.57e-06
+   same, theta_2 double zero      3.31e-04 2.87e-05 2.63e-06 2.81e-07
+   theta_1+theta_2+theta_3 = pi   2.50e-01 1.31e-02 2.50e-03 5.68e-04
+   theta_1+theta_2 = pi           1.65e-04 1.05e-05 6.63e-07 4.15e-08
+   no resonance                   1.58e-04 5.47e-06 1.75e-07 1.07e-08
+(W2) Corollary 2, 2c = 0.6, s = 0.2: increments of the partial sums per unit of sum j^{-4s}, for t B, t = 0, .5, 1, 2
+   t = 0.0 : 1.786e-02 1.782e-02 1.778e-02 1.776e-02   last/(t=0) = 1.0000, (1-t)^2 = 1.00
+   t = 0.5 : 4.606e-03 4.529e-03 4.480e-03 4.461e-03   last/(t=0) = 0.2511, (1-t)^2 = 0.25
+   t = 1.0 : 2.372e-04 1.227e-04 5.754e-05 3.203e-05   last/(t=0) = 0.0018, (1-t)^2 = 0.00
+   t = 2.0 : 1.821e-02 1.798e-02 1.786e-02 1.781e-02   last/(t=0) = 1.0027, (1-t)^2 = 1.00
+   t = 1, r = +0.4 j^-0.6 (r in l^2, eigenvalues above 2): 6.201e-03 3.595e-03 2.067e-03 1.363e-03
+   t = 1, r = +0.4 j^-0.45 (r not in l^2), per unit of sum j^-0.9: 3.104e-01 3.092e-01 3.084e-01 3.080e-01  expected A(2)/2*0.16 = 0.3073

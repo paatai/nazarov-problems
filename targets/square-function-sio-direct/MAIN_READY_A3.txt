@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+Target square-function-sio-direct (N058), constructor A, part 3 (s > 1, all odd kernels). Written 05:25 PT, 22 December 2026, after re-reading as a referee. Not audited yet.
+
+For every positive pair (s,d), 1 < s < d (targets/riesz-null-forms-integer/AUDIT.md, verified: all s <= 13 and every d > s; all s if d <= 50; all s >= d-3; and more):
+1. Theorem I(a): int |T_{K,delta} nu|^2 dnu <= C ( int |R^s_delta nu|^2 dnu + Lambda^2 nu(R^d) ) for ALL odd kernels K with |D^alpha K(u)| <= |u|^{-s-|alpha|}, |alpha| <= M(s,d).
+2. Theorem I(b): the same with int S_nu^2 dnu in place of int |R^s_delta nu|^2 dnu.
+3. Corollary J: (iii) => (i) and (ii) => (i), so also (iii) => (ii), directly: no Wolff or Jones energy, no planes, no compactness.
+Together with part 1 (0 < s <= 1) this answers the question of the source for all these pairs. The statements are known (Jaye-Nazarov-Tolsa and others); the proofs are new.
+Rests on Theorem A' and Lemma 7.2 of constructor_A2.md (in audit). Supersedes 8.5-8.8 and Lemma D there.
+Not covered: pairs that are not positive or not known to be (only s > 13, d > 50 and d-s > 3).
+
+md5 of constructor_A3.md: cf552e0b485d4b4bfc28c54c2c46a543
+md5 of blind_statements_A3.md: 150e9436f8e869a94f3f507b03955488

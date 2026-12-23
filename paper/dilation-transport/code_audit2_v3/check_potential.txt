@@ -1,0 +1,4 @@
+N=8, P=1000000, disc: max over y of [<x,y>-Phi(y)]-[<x,y0>-Phi(y0)] divided by |y-y0|^2 = -0.380 (claimed < 0); gauge of S in K = 0.999999 (claimed <= 1)
+N=8, P=1000000, square: max over y of [<x,y>-Phi(y)]-[<x,y0>-Phi(y0)] divided by |y-y0|^2 = -0.394 (claimed < 0); gauge of S in K = 0.999932 (claimed <= 1)
+N=8, P=20000, disc: max over y of [<x,y>-Phi(y)]-[<x,y0>-Phi(y0)] divided by |y-y0|^2 = -0.438 (claimed < 0); gauge of S in K = 0.999972 (claimed <= 1)
+N=8, P=20000, square: max over y of [<x,y>-Phi(y)]-[<x,y0>-Phi(y0)] divided by |y-y0|^2 = -0.438 (claimed < 0); gauge of S in K = 0.995108 (claimed <= 1)

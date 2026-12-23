@@ -1,0 +1,3 @@
+ranges c<1.4, w0<4.4: (True, 1.631474189611805)
+n = 7 boxes 400 elementary (c,w0)-cells 1300 uncovered 0 []
+True

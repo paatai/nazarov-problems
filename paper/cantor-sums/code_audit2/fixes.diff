@@ -1,0 +1,102 @@
+--- a/main.tex
++++ b/main.tex
+@@ -82,7 +82,7 @@
+ Let $a,b$ be as in Theorem~\ref{t:01}. If $|D(\lambda)|>0$ for all $\lambda$ in some nonempty open subset of $\Rs$, then $|D(\lambda)|>0$ for every $\lambda\in\Rs$; in particular $|C_a+C_b|>0$. The same is true for the property that $D(\lambda)$ contains an interval and for the property that $\nu^\lambda$ is absolutely continuous.
+ \end{corollary}
+ 
+-So in (Q1) and (Q2) it is enough to treat all $\lambda$ in one arbitrarily short interval. On the other hand, no method that is stable under small changes of $\lambda$ can work for a pair with a null scaling. The next corollary makes this precise for the method of Moreira and Yoccoz \cite{MY}. Two regular Cantor sets $K,K'\subset\R$ have \emph{stable intersection} if $\tilde K\cap\tilde K'\neq\emptyset$ for all regular Cantor sets $\tilde K$ and $\tilde K'$ that are sufficiently close to $K$ and $K'$, respectively.
++So in (Q1) and (Q2) it is enough to treat all $\lambda$ in one arbitrarily short interval. On the other hand, no method that is stable under small changes of $\lambda$ can work for a pair with a null scaling. The next corollary makes this precise for the method of Moreira and Yoccoz \cite{MY}. Two regular Cantor sets $K,K'\subset\R$ have \emph{stable intersection} if $\tilde K\cap\tilde K'\neq\emptyset$ for all regular Cantor sets $\tilde K$ and $\tilde K'$ that are sufficiently close to $K$ and $K'$, respectively, in the $C^{1+\eps}$ topology; for the definitions see \cite{MY}.
+ 
+ \begin{corollary}\label{c:stable}
+ Let $a,b$ be as in Theorem~\ref{t:01}, and suppose that $D(\lambda_0)$ contains no interval for some $\lambda_0\in\Rs$; for example, let $\lambda_0$ be a null scaling. Then the set of all $(s,t)\in\Rs\times\R$ with $C_a\cap(sC_b+t)\neq\emptyset$ has no interior points. In particular, $C_a$ and $sC_b+t$ have stable intersection for no $s\in\Rs$ and $t\in\R$.
+@@ -141,9 +141,9 @@
+ \subsection{What was known}\label{ss:known}
+ \emph{Dimension, and almost every parameter.} If $\log b/\log a\notin\Q$, then $D(\lambda)$ has Hausdorff dimension $\min(1,d_a+d_b)$ for every $\lambda\in\Rs$ \cite{PS}, and $\nu^\lambda$ has the same correlation dimension \cite[Theorem~1.1]{NPS}. In particular, the null sets in Theorem~\ref{t:pisot}(i) have dimension $1$ if $d_a+d_b>1$. Let $d_a+d_b>1$. Then almost no $\lambda$ is a null scaling by Marstrand's projection theorem. Shmerkin and Solomyak \cite{ShSo} proved the last sentence of Theorem~\ref{t:01}, and also that $\nu^\lambda$ has a density in $L^2(\R)$ for all $\lambda$ outside a set of Hausdorff dimension $0$ if $\log b/\log a\notin\Q$. Solomyak \cite{Sol} proved that $|C_a+C_b|>0$ for almost every pair $(a,b)$ with $d_a+d_b>1$. For Shmerkin's theorem see above; it contains the absolute continuity in Theorem~\ref{t:ratio}. The Fourier transform of $\mu_a*\mu_b$ tends to $0$ at infinity if $\log b/\log a\notin\Q$, by a theorem of Senge and Straus \cite{SeS} (see \cite[Section~1]{NPS}).
+ 
+-\emph{The zero--one law.} The first ingredient is an orbit argument. Pourbarat \cite[proof of Theorem~1]{Pou3} carried the relation $\mathcal H^{d_a+d_b}(D(\lambda))=0$, where $\mathcal H^s$ is Hausdorff measure and $d_a+d_b\le1$, from one $\lambda$, which is supplied by the theorem of Ero\v{g}lu quoted above, to all points of a dense orbit. For the property of containing an interval the invariance along the orbit is in \cite[Lemmas~1 and~2]{Pou4}. The second ingredient is that the parameters for which a measure in a continuous family is singular form a $G_\delta$ set, so that they are residual or miss an interval. This is \cite[Proposition~8.1]{PSS} for Bernoulli convolutions, with a proof of E.~Lindenstrauss, and \cite[Theorem~10 and Remark~2]{SV} in general. We add only that the two arguments fit together. (References \cite{Pou3,Pou4} are unrefereed preprints.)
++\emph{The zero--one law.} The first ingredient is an orbit argument. Pourbarat \cite[proof of Theorem~1]{Pou3} carried the relation $\mathcal H^{d_a+d_b}(D(\lambda))=0$, where $\mathcal H^s$ is Hausdorff measure and $d_a+d_b\le1$, from one $\lambda$, which is supplied by the theorem of Ero\v{g}lu quoted above, to all points of a dense orbit. (For homogeneous Cantor sets, such as $C_a$ and $C_b$, he refers to his earlier paper \cite{Pou6}.) For the property of containing an interval the invariance along the orbit is in \cite[Lemmas~1 and~2]{Pou4}. The second ingredient is that the parameters for which a measure in a continuous family is singular form a $G_\delta$ set, so that they are residual or miss an interval. This is \cite[Proposition~8.1]{PSS} for Bernoulli convolutions, with a proof of E.~Lindenstrauss, and \cite[Theorem~10 and Remark~2]{SV} in general. We add only that the two arguments fit together. (References \cite{Pou3,Pou4} are unrefereed preprints.)
+ 
+-\emph{Null scalings for integers.} Let $p,q\ge3$ be multiplicatively independent integers. Then the null scalings for $(\frac1p,\frac1q)$ contain a dense $G_\delta$ set. This was proved by Branch \cite{Br}, also for the digit sets $\{0,\dots,d\}$ and $\{0,\dots,e\}$ with $\frac d{p-1}+\frac e{q-1}<1$, and an anonymous author \cite[Theorem~3.2]{An} extended it to all compact sets $A,B$ with $pA\subset A+\Z$ and $qB\subset B+\Z$ for which $A+B$ does not cover $\R/\Z$; both texts are unrefereed preprints of December 2026. For $(\frac13,\frac14)$ it follows also from the theorem of Tsoukalas et al.\ \cite{Ts} that the sums of an integer with digits $0,1$ in base $3$ and an integer with digits $0,1$ in base $4$ form a set of lower density $0$. Indeed, this theorem implies that $|C_{1/3}+\lambda C_{1/4}|$ takes arbitrarily small values on a compact interval of positive $\lambda$ (see \cite[Theorem~3.1]{Web}), and one can use Proposition~\ref{p:abstract}. The last step of the proof of Theorem~\ref{t:pisot}(i), that the sum misses a fixed proportion of every short interval at infinitely many scales, is taken from \cite{Br,An}; it is the classical argument for sets of type $H$. For a non-integer Pisot number, multiplication by $\theta$ does not map the Cantor set into itself modulo $1$. The substitute is Lemma~\ref{l:salem}, which Salem \cite{Sal} used for one Cantor set, in order to show that it is a set of uniqueness. The choice of $\lambda$ is that of \cite[Lemma~4.2]{NPS}. New as far as we know are the combination for two Pisot numbers that are not both integers, the examples in Corollary~\ref{c:examples}, and the observation that both answers to (Q3) occur.
++\emph{Null scalings for integers.} Let $p,q\ge3$ be multiplicatively independent integers. Then the null scalings for $(\frac1p,\frac1q)$ contain a dense $G_\delta$ set. This was proved by Branch \cite{Br}, also for the digit sets $\{0,\dots,d\}$ and $\{0,\dots,e\}$ with $\frac d{p-1}+\frac e{q-1}<1$, and an anonymous author \cite[Theorem~3.2]{An} extended it to all compact sets $A,B$ with $pA\subset A+\Z$ and $qB\subset B+\Z$ for which $A+B$ does not cover $\R/\Z$; both texts are unrefereed preprints of December 2026. Hochman \cite[Problem~4.10]{Ho} had asked whether all projections of $A\times B$ in directions that are not parallel to the axes have positive length if $A,B\subset[0,1]$ are closed, $A$ is invariant under multiplication by $p$ modulo $1$, $B$ is invariant under multiplication by $q$ modulo $1$, and the dimension of $A\times B$ is greater than $1$. The sets $C_{1/p}$ and $C_{1/q}$ are invariant in this sense. So the null scalings for $(\frac13,\frac14)$ show that the answer is negative; this is due to Branch (see \cite{An}). A preprint of Miwa \cite{Mi} uses a related obstruction modulo $1$, with the same condition on the digits, for radial projections. For $(\frac13,\frac14)$ the existence of null scalings follows also from the theorem of Tsoukalas et al.\ \cite{Ts} that the sums of an integer with digits $0,1$ in base $3$ and an integer with digits $0,1$ in base $4$ form a set of lower density $0$. Indeed, this theorem implies that $|C_{1/3}+\lambda C_{1/4}|$ takes arbitrarily small values on a compact interval of positive $\lambda$ (see \cite[Theorem~3.1]{Web}), and one can use Proposition~\ref{p:abstract}. The last step of the proof of Theorem~\ref{t:pisot}(i), that the sum misses a fixed proportion of every short interval at infinitely many scales, is taken from \cite{Br,An}; it is the classical argument for sets of type $H$. For a non-integer Pisot number, multiplication by $\theta$ does not map the Cantor set into itself modulo $1$. The substitute is Lemma~\ref{l:salem}, which Salem \cite{Sal} used for one Cantor set, in order to show that it is a set of uniqueness. The choice of $\lambda$ is that of \cite[Lemma~4.2]{NPS}. New as far as we know are the combination for two Pisot numbers that are not both integers, the examples in Corollary~\ref{c:examples}, and the observation that both answers to (Q3) occur.
+ 
+ \emph{Thickness.} If $\tau(C_a)\tau(C_b)\ge1$, then $C_a+C_b$ contains an interval by the gap lemma of Newhouse \cite{New}; Theorem~\ref{t:pisot}(ii) follows from \cite[Theorem~2.2(1)]{Ast}, applied to pieces of comparable size, and we include a short proof. If $\tau(C_a)\tau(C_b)<1$ and $\log b/\log a\notin\Q$, then $C_a+\lambda C_b\neq[0,1+\lambda]$ for every $\lambda>0$ \cite[Theorem~D]{MO}, \cite[Theorem~2]{Pou2}. Pourbarat \cite[Theorem~2 and Proposition~3]{Pou1} proved with a recurrent compact set, in the sense of \cite{MY}, that the pair $(a_0,b_0)=(1.0321^{-40},1.0321^{-31})$ has stable intersection, although $\tau(C_{a_0})\tau(C_{b_0})=0.980\ldots$, and that $C_{a_0}-\lambda C_{b_0}$ contains an interval for every $\lambda\in\Rs$. Here $\log b_0/\log a_0=\frac{31}{40}$ is rational, but by stability $C_a+C_b$ contains an interval for all $(a,b)$ in some neighbourhood of $(a_0,b_0)$, whose size is not given. The pair in Theorem~\ref{t:below} is $(a_0,b_0)$ rounded to four decimals. For homogeneous Cantor sets with more than two pieces an explicit pair with an irrational ratio is known: in \cite[Example~2]{Pou5} the middle-thirds Cantor set is combined with a set of eight pieces of length $\frac6{97}$, and the product of the thicknesses is $\frac23$. So new as far as we know are only the explicit pair of central Cantor sets and the explicit interval. In general the structure of $C_a+C_b$ for pairs with $d_a+d_b>1$ below the thickness line is not understood; see \cite{Ta,GLW}.
+ 
+@@ -246,6 +246,12 @@
+ |C_a+\lambda C_b|\ge c\,\min(1,|\lambda|)\qquad\text{for all }\lambda\in\Rs,
+ \]
+ and in the first alternative of Theorem~\ref{t:01}(b) there is $c>0$ such that $C_a+\lambda C_b$ contains an interval of length $c\min(1,|\lambda|)$ for all $\lambda\in\Rs$. To see this, let $i\in\{1,2\}$ and $m_0=\inf_{[1,1/b]}f_i$, which is positive by Proposition~\ref{p:abstract}. If $\lambda\ge1$, choose $n\ge0$ with $b^n\lambda\in[1,\frac1b]$; then $f_i(\lambda)\ge f_i(b^n\lambda)\ge m_0$ by \eqref{eq:incl}. If $0<\lambda<1$, choose $m\ge1$ with $a^{-m}\lambda\in[1,\frac1a)$; then $f_i(\lambda)\ge a^mf_i(a^{-m}\lambda)\ge a^mm_0\ge a\lambda m_0$ by \eqref{eq:incl} and the first case. For $\lambda<0$ use the symmetry. So one can take any $c<am_0$.
++
++The set of null scalings is invariant under multiplication by $a^mb^n$ for all $m,n\in\Z$, also if $\log b/\log a\in\Q$. This follows from \eqref{eq:incl} and from the identities
++\[
++D(a\lambda)=aD(\lambda)\cup\bigl(aD(\lambda)+1-a\bigr),\qquad D(\lambda/b)=D(\lambda)\cup\bigl(D(\lambda)+(\tfrac1b-1)\lambda\bigr),
++\]
++which express that $C_a=aC_a\cup(aC_a+1-a)$ and $C_b=bC_b\cup(bC_b+1-b)$.
+ \end{remark}
+ 
+ \begin{remark}\label{r:rational}
+@@ -375,7 +381,7 @@
+ \[
+ A_\pm(\mu,c)=\Bigl(\frac\mu a,\ \frac{c\mp\alpha}a\Bigr),\qquad B_\pm(\mu,c)=\bigl(b\mu,\ c\mp\beta\mu\bigr).
+ \]
+-They correspond to the choice of the first sign in $K_a$ and in $K_b$. We call a nonempty bounded set $\cR\subset(0,\infty)\times\R$ a \emph{return set} for $(a,b)$ if $\mu$ is bounded away from $0$ on $\cR$ and every point of $\cR$ is mapped into $\cR$ by some nonempty composition of these four maps. For affine Cantor sets, return sets are closely related to the recurrent compact sets of \cite{MY}, for which every point has to be mapped into the interior.
++They correspond to the choice of the first sign in $K_a$ and in $K_b$. We call a nonempty bounded set $\cR\subset(0,\infty)\times\R$ a \emph{return set} for $(a,b)$ if $\mu$ is bounded away from $0$ on $\cR$ and every point of $\cR$ is mapped into $\cR$ by some nonempty composition of these four maps. For affine Cantor sets, return sets are closely related to the recurrent compact sets of \cite{MY}, for which every point has to be mapped into the interior. The first statement of the next lemma is part of a description of $K-sK'$ by such sequences of maps, which is due to Pourbarat; see \cite{Pou5} and \cite[Section~1]{Pou4}.
+ 
+ \begin{lemma}\label{l:return}
+ Let $\cR$ be a return set for $(a,b)$. Then $c\in K_a+\mu K_b$ for every $(\mu,c)\in\cR$. If moreover $\log b/\log a\notin\Q$ and $\cR$ has an interior point, then $C_a+\lambda C_b$ contains an interval for every $\lambda\in\Rs$.
+@@ -571,14 +577,14 @@
+ Let $\xi_n=p^n/(1-\frac1p)$. In the product for $|\hat\sigma(\xi_n)|$ the factors that come from $S$ are $|\cos(\pi p^{n-j})|$. They are $1$ for $j\le n$, and for $j>n$ they are $\cos(\pi p^{-(j-n)})$. So their product is at least $c_p:=\prod_{i\ge1}\cos(\pi p^{-i})$, which is positive because $p\ge3$. The factors that come from $T$ are among those of $|\hat\mu_{1/q}(\lambda\xi_n)|$, so their product is at least $|\hat\mu_{1/q}(\lambda\xi_n)|$. Hence $c_p|\hat\mu_{1/q}(\lambda\xi_n)|\le|\hat\sigma(\xi_n)|\le C\xi_n^{-\kappa}\le Cp^{-\kappa n}$.
+ \end{proof}
+ 
+-For $\lambda=1$ and the pairs of Theorem~\ref{t:scaling} we know no such bound. It would follow if a positive proportion of the base-$q$ digits of the numbers $\frac{p(q-1)}{(p-1)q}\,p^n$ were different from $0$ and $q-1$. In general one knows only that $p^n$ has at least of the order of $\log n/\log\log n$ nonzero digits in base $q$, by a theorem of Stewart \cite{Ste}.
++For $\lambda=1$ and the pairs of Theorem~\ref{t:scaling} we know no such bound. It would follow if a positive proportion of the base-$q$ digits of the integer parts of the numbers $\frac{p(q-1)}{(p-1)q}\,p^n$ were different from $0$ and $q-1$. In general one knows only that $p^n$ has at least of the order of $\log n/\log\log n$ nonzero digits in base $q$, by a theorem of Stewart \cite{Ste}.
+ 
+ \subsection{Open questions}
+ \begin{enumerate}
+-\item \emph{Questions \textup{(Q1)} and \textup{(Q2)} for pairs with $a,b\in E$.} This includes all pairs of reciprocals of Pisot numbers. The answers are not known for $(\frac13,\frac14)$. For the pairs in Theorem~\ref{t:pisot}(i) the null scalings are dense; so a proof that $|C_a+C_b|>0$ has to use $\lambda=1$, and it cannot be stable under small changes of $\lambda$. For $(\frac13,\frac14)$ it is not known either whether $\lambda=\frac23$ is a null scaling. By the identity in \cite[Theorem~3.7(ii)]{Web} the scalings $\frac23\,4^m3^{-k}$, $k,m\ge0$, are all null scalings or none of them is.
++\item \emph{Question \textup{(Q1)} for all pairs with $a,b\in E$, and question \textup{(Q2)} for those of them for which it is not known that $C_a+C_b$ contains an interval.} All pairs of reciprocals of Pisot numbers belong to $E\times E$. The answers are not known for $(\frac13,\frac14)$. For the pairs in Theorem~\ref{t:pisot}(i) the null scalings are dense; so a proof that $|C_a+C_b|>0$ has to use $\lambda=1$, and it cannot be stable under small changes of $\lambda$. For $(\frac13,\frac14)$ it is not known either whether $\lambda=\frac23$ is a null scaling, that is, whether the set of all sums $\sum_{j\ge1}(\omega_j3^{-j}+\omega_j'4^{-j})$ with $\omega_j,\omega_j'\in\{0,1\}$ is a null set. By Remark~\ref{r:quant} the scalings $\frac23\,4^m3^k$, $k,m\in\Z$, are all null scalings or none of them is; for $k\le0\le m$ see also the identity in \cite[Theorem~3.7(ii)]{Web}.
+ \item \emph{Question \textup{(Q3)} for the remaining pairs.} Let $\frac1a$ and $\frac1b$ be Pisot numbers with $\log b/\log a\notin\Q$, $(\frac1a-2)(\frac1b-2)>1$ and $\Lambda^*(\frac1a)+\Lambda^*(\frac1b)\ge1$. Is there a null scaling? By Remark~\ref{r:pisotbelow} the answer is sometimes no. We do not know the answer for $(\frac1a,\frac1b)=(1+\sqrt2,q)$, $q=5,6,7$. By Proposition~\ref{p:abstract} it is enough to show that $|C_a+\lambda C_b|$ takes arbitrarily small values for $\lambda\in[1,\frac1b]$, or that $|C_a+\lambda C_b|>0$ for all $\lambda$ in one interval.
+ \item \emph{Intervals and positive measure.} We do not know whether the first alternative in Theorem~\ref{t:01}(a) and the second alternative in Theorem~\ref{t:01}(b) can hold for the same pair.
+-\item \emph{Closed forms.} We know of no number in closed form that is proved to lie outside $E$, and for the pairs of Theorem~\ref{t:scaling} of no $\lambda$ in closed form for which $|C_{1/p}+\lambda C_{1/q}|>0$ is proved.
++\item \emph{Closed forms.} We know of no number in closed form that is proved to lie outside $E$, and for the pairs of Theorem~\ref{t:scaling} of no $\lambda$ in closed form for which $|C_{1/p}+\lambda C_{1/q}|>0$ is proved. (For $p=q=3$ such $\lambda$ are known: by \cite[Theorem~1.2]{JX}, an unrefereed preprint, $\nu^\lambda_{1/3,1/3}$ has a density in $L^2(\R)$ for every algebraic irrational $\lambda$.)
+ \end{enumerate}
+ 
+ \subsection*{Acknowledgments}
+@@ -610,12 +616,18 @@
+ \bibitem[GLW]{GLW}
+ A.~Gorodetski, A.~Luna and W.~Wood, \emph{On sums of ``small'' Cantor sets}, unrefereed preprint, arXiv:2610.17005 (12 October 2026).
+ 
++\bibitem[Ho]{Ho}
++M.~Hochman, \emph{Dimension theory of self-similar sets and measures}, in: Proceedings of the International Congress of Mathematicians (Rio de Janeiro, 2018), Vol.~III, World Scientific, Hackensack, NJ, 2018, 1949--1972.
++
+ \bibitem[Iv]{Iv}
+ Curated by Paata Ivanisvili, \emph{Packing measure of sums of Cantor sets: almost every pair, and the critical line}, companion preprint, 2026.
+ 
+ \bibitem[JW]{JW}
+ B.~Jessen and A.~Wintner, \emph{Distribution functions and the Riemann zeta function}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{38} (1935), no.~1, 48--88.
+ 
++\bibitem[JX]{JX}
++K.~Jiang and L.~Xi, \emph{Slices of Cantor dusts and projections in algebraic directions}, unrefereed preprint, arXiv:2612.30267 (18 December 2026).
++
+ \bibitem[Le]{Le}
+ M.~A.~Lerma, \emph{Construction of a number greater than one whose powers are uniformly distributed modulo one}, manuscript, 5 February 1996, \url{https://mlerma54.github.io/papers/constr_ud_mod1.pdf}.
+ 
+@@ -625,6 +637,9 @@
+ \bibitem[MY]{MY}
+ C.~G.~Moreira and J.-C.~Yoccoz, \emph{Stable intersections of regular Cantor sets with large Hausdorff dimensions}, Ann.\ of Math.\ (2) \textbf{154} (2001), no.~1, 45--96.
+ 
++\bibitem[Mi]{Mi}
++Y.~Miwa, \emph{A thickness boundary and modular obstructions for two-set radial projections}, unrefereed preprint, 3~September 2026, arXiv:2609.03400.
++
+ \bibitem[NPS]{NPS}
+ F.~Nazarov, Y.~Peres and P.~Shmerkin, \emph{Convolutions of Cantor measures without resonance}, Israel J.\ Math.\ \textbf{187} (2012), 93--116; arXiv:0905.3850.
+ 
+@@ -655,6 +670,9 @@
+ \bibitem[Po5]{Pou5}
+ M.~Pourbarat, \emph{Topological structure of the sum of two homogeneous Cantor sets}, Ergodic Theory Dynam.\ Systems \textbf{43} (2023), no.~5, 1712--1736.
+ 
++\bibitem[Po6]{Pou6}
++M.~Pourbarat, \emph{On the sum of two homogeneous Cantor sets}, Discrete Contin.\ Dyn.\ Syst.\ \textbf{45} (2025), no.~6, 1745--1766.
++
+ \bibitem[Ru]{Ru}
+ J.~Rute, \emph{On the close interaction between algorithmic randomness and constructive/computable measure theory}, unrefereed preprint, arXiv:1812.03375 (2018).
+ 

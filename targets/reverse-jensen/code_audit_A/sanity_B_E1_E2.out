@@ -1,0 +1,8 @@
+Lemma 3, random non-symmetric d: max violation 1.8e-15
+Theorem B: 3943 cases (1040 with ||U||>1); max of log E e^A / bound = 0.078 (must be <= 1)
+E1: 3000 cases (1103 with ||T||>1); max ratio 0.082.   E2: 3000 cases; max ratio 0.085
+Ultrametric kernels: max of log(calG/G) (1-||T||) / (G_2/G) = 0.999922 (must be <= 1)
+
+real	0m2.862s
+user	0m3.027s
+sys	0m0.036s

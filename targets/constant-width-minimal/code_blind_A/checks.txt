@@ -1,0 +1,12 @@
+1. R^2, h=1+cos(3phi)/8: diameter 2.0000, circumradius 1.1250, min over 300 cases of (nJ - max|q-Z|^2)/n = 0.0596 (must be >= 0)
+1. R^3, g=x1x2x3/(2|x|^2): diameter 2.0000, circumradius 1.0962, min over 300 cases of (nJ - max|q-Z|^2)/n = 0.2480 (must be >= 0)
+2. sum of squared Hermite coefficients of |x|: 0.9999 (limit 1), sum m c_m^2: 0.9536 (limit 1)
+   kappa=0.000: volume radius (n->infinity) 1.0000, lower bound of Proposition 4.3 with the best s,b: 0.8377
+   kappa=0.200: volume radius (n->infinity) 0.9950, lower bound of Proposition 4.3 with the best s,b: 0.8380
+   kappa=0.400: volume radius (n->infinity) 0.9798, lower bound of Proposition 4.3 with the best s,b: 0.8387
+   kappa=0.600: volume radius (n->infinity) 0.9539, lower bound of Proposition 4.3 with the best s,b: 0.8427
+   kappa=0.667: volume radius (n->infinity) 0.9428, lower bound of Proposition 4.3 with the best s,b: 0.8437
+3. interval: Theta = 1.1165
+   disc: |{F<=2}| = 3.1407 (exact 3.1416), r_2 of the body 1.0000, Theta = 1.0651 at t=0.482, I/|K| = 3.084 <= exp(-4t)+4sqrt(pi t) = 5.068
+   Reuleaux triangle: |{F<=2}| = 2.8188 (exact 2.8191), r_2 of the body 0.9473, Theta = 1.0063 at t=0.536, I/|K| = 3.068 <= exp(-4t)+4sqrt(pi t) = 5.308
+4. typical radius of C': 0.7321 = sqrt3-1; volume radius of C' (n->infinity): 0.89071

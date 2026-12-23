@@ -1,0 +1,5 @@
+energy identity: max relative error 9.5e-15
+tail bound E(g) <= 2 int_{-1}^1 w|g|^2: max E/(2 int) = 0.500 (<= 1 required)
+alpha E(g) <= 2 S^2: max ratio 0.500 (<= 1 required)
+reconstruction |g(1+d)| <= sum |b_m(1)| Phi_m(d): max ratio 1.000000 (<= 1 required)
+final bound checked for d in {.001,.01,.1,.5,1,3}: no violation

@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+Target: weak-type-multipliers (N026), second part: the usual quasi-norm of L^{1,infinity}(w). Status: PROVED; with this the question of the sheet is answered as stated: C_[-1,1](Q)=C_pm(Q) for every Q>=1.
+Time: 21 December 2026, 23:43 PT
+Claims: Theorem 5 (weight by weight, two-sided level sets), Theorem 6 (equality of the constants, on an interval and on R), Theorem 7 (two-sided Bellman functions coincide).
+Black box: theorem on sums (Crandall-Ishii-Lions 1992, Theorem 3.2).
+Supersedes the sentences on two-sided sets in constructor_A.md (status line, Section 4).
+Statements-only brief: blind_statements_A_twosided.md
+md5 constructor_A_twosided.md: 9d44d743134a689366ec08e22d09f271
+md5 blind_statements_A_twosided.md: 7d052dcd3dee520d025c35acf2c8ae03
+md5 code_A/twosided_checks.py: b9b573e16e7e536faed5547f2cac1228

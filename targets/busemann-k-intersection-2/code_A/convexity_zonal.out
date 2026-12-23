@@ -1,0 +1,6 @@
+n= 3 bodies 80: min Psi'' 3.73e-05, max Psi on [0.05n,0.475n] -5.4e-06, min (H) for U_s>0: 3.48e-05, for U_s changing sign (14 cases): 1.80e-02, dual pair min second derivative 5.63e-05
+n= 4 bodies 80: min Psi'' 5.71e-05, max Psi on [0.05n,0.475n] -7.8e-06, min (H) for U_s>0: 2.62e-05, for U_s changing sign (22 cases): -3.00e-03, dual pair min second derivative 5.37e-05
+n= 5 bodies 80: min Psi'' 4.42e-06, max Psi on [0.05n,0.475n] -2.5e-06, min (H) for U_s>0: 4.64e-06, for U_s changing sign (32 cases): -1.02e-02, dual pair min second derivative 4.93e-06
+n= 6 bodies 80: min Psi'' 1.20e-06, max Psi on [0.05n,0.475n] -8.3e-07, min (H) for U_s>0: 1.30e-06, for U_s changing sign (43 cases): -1.32e-02, dual pair min second derivative 1.37e-06
+n= 8 bodies 80: min Psi'' 5.77e-08, max Psi on [0.05n,0.475n] -8.2e-08, min (H) for U_s>0: 5.93e-08, for U_s changing sign (32 cases): -2.69e-02, dual pair min second derivative 6.07e-08
+n=11 bodies 80: min Psi'' 2.45e-09, max Psi on [0.05n,0.475n] -6.6e-09, min (H) for U_s>0: 2.60e-09, for U_s changing sign (26 cases): -3.04e-03, dual pair min second derivative 2.64e-09

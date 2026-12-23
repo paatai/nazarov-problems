@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+Claims: (A) Lambda_n <= n^{C_tau} for every tau-Leja sequence of every compact K with T in K in the closed unit disc (all tau in (0,1], any start); (B) Lambda_n <= exp(C n^{1/2} log n) for every K with Hoelder continuous Green function, in particular every uniformly perfect K; (C) ||w_m||_K <= cap(K)^m exp(C log^2 m) for such K. (D), smooth outer boundaries, is not included.
+Time: Mon Dec 21 10:45:42 PM PST 2026
+md5 of constructor_A.md: f10c46fd46dd480f7b18ffca5c63ac0e

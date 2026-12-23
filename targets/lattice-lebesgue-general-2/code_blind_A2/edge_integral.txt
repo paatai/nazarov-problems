@@ -1,0 +1,18 @@
+quadrant (Lemma Q bound 0.0174):
+  L1=L2=16: T = 0.04958
+  L1=L2=64: T = 0.04926
+  L1=L2=256: T = 0.04924
+matched edges, m = alpha*L1/L2:
+  L1=  16 L2=  16: smallest edge integral so far 0.16154
+  L1=  64 L2=  64: smallest edge integral so far 0.16154
+  L1= 256 L2= 256: smallest edge integral so far 0.16154
+  L1=  64 L2= 256: smallest edge integral so far 0.16154
+  L1= 256 L2=  64: smallest edge integral so far 0.16154
+  L1= 128 L2= 512: smallest edge integral so far 0.16154
+  truncation check K=12 (L=64, m=1, y0=0.37): 0.194033
+  truncation check K=24 (L=64, m=1, y0=0.37): 0.193927
+  truncation check K=48 (L=64, m=1, y0=0.37): 0.193926
+
+real	0m11.739s
+user	0m7.937s
+sys	0m1.360s

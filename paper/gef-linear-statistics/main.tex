@@ -1,0 +1,1232 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Rate functions for smooth linear statistics of zeros of the Gaussian entire function},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{quoted}{Theorem}
+\renewcommand{\thequoted}{\Alph{quoted}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\QQ}{\mathsf{Q}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Fh}{\widehat F}
+\newcommand{\Gh}{\widehat G}
+\newcommand{\nbar}{\bar n}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cl}{\ell_h}
+\newcommand{\esssup}{\operatorname*{ess\,sup}}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Poi}{Poi}
+
+\begin{document}
+
+\title[Rate functions for zeros of the Gaussian entire function]{Rate functions for smooth linear statistics of zeros\\ of the Gaussian entire function}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 60F10, 60G55; Secondary 30B20, 31A15, 60G15}
+\keywords{Gaussian entire function, random zeros, linear statistics, large deviations, free energy, correlation inequalities, FKG inequality, obstacle problem}
+
+\begin{abstract}
+Let $\cZ$ be the zero set of the Gaussian entire function $F(z)=\sum_{k\ge0}\zeta_kz^k/\sqrt{k!}$, let $h\not\equiv0$ be a real $C^2$ function with compact support, and let $\nbar(r,h)=\sum_{a\in\cZ}h(a/r)-\frac{r^2}\pi\int h\,dA$. Its fluctuations are of order $1/r$. Nazarov and Sodin remarked in 2010 that nothing was known about the probabilities of the events $\{\pm r\,\nbar(r,h)>t\}$ if $t$ is comparable to $r$ or much larger. We prove that $\nbar(r,h)$ satisfies a large deviation principle with speed $r^2$. The rate function is the Legendre transform of $\theta\mapsto\int p(\theta\Delta h/2\pi)\,dA$, where $p$ is the free energy of the centred stationary field $\log|F(z)|-\frac12|z|^2+\frac\gamma2$ ($\gamma$ is Euler's constant), a universal convex function. We show that $p(s)$ is finite if and only if $s\ge-\frac2\pi$, that $p(-\frac2\pi)=\frac1\pi(\log2\pi-\gamma)$, and that $p$ is the sum of an explicit function and a convex function which has its minimum, zero, at $s=0$. No closed formula for $p$ is known. The rate function is continuously differentiable. We determine for which $h$ it is affine far from the origin; this is so, for example, if $h\in C^4$ and all maximum and minimum points of $\Delta h$ are non-degenerate, and it is not so if $\Delta h$ attains its extreme values on sets of positive measure. We also find the limit of $r^{-4}\log\PP\{\pm r\,\nbar(r,h)>cr^3\}$; it is the value of a variational problem of obstacle type. Together with two companion papers this gives one formula for the logarithmic asymptotics of the probabilities, uniformly for large $t$, except if $\pm h\le0$ and $t$ is close to its largest possible value. Finally we describe the bounded functions $h$ for which $r^2$ is the right speed at $t\asymp r$. The proofs for $t\asymp r$ are based on two correlation inequalities for the exponential moments of $\log|F|$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+Let $\zeta_0,\zeta_1,\dots$ be independent standard complex Gaussian random variables, with the density $\pi^{-1}e^{-|w|^2}$ with respect to the area measure $dA$. The zeros of the Gaussian entire function
+\[
+F(z)=\sum_{k\ge0}\zeta_k\frac{z^k}{\sqrt{k!}}
+\]
+form a random set $\cZ$ whose distribution is invariant under the isometries of the plane \cite{HKPV,NS10}. For a real function $h$ with compact support and $r>0$ let
+\[
+n(r,h)=\sum_{a\in\cZ}h\Bigl(\frac ar\Bigr),\qquad\E\,n(r,h)=\frac{r^2}\pi\int_\C h\,dA,\qquad\nbar(r,h)=n(r,h)-\E\,n(r,h).
+\]
+Let $h\in C^2_0$, that is, $h$ is of class $C^2$ and has compact support, and let $h\not\equiv0$. Then the variance of $r\,\nbar(r,h)$ tends to $\sigma^2\|\Delta h\|_{L^2}^2$, where $\sigma^2=\zeta(3)/(16\pi)$ \cite[(1.1)]{NS10}, and $r\,\nbar(r,h)$ is asymptotically normal \cite{ST04}. Tsirelson \cite{Ts08,Ts19} proved that $\log\PP\{\pm r\,\nbar(r,h)>t\sigma\|\Delta h\|_{L^2}\}$ is asymptotic to the logarithm of the Gaussian tail $\frac1{\sqrt{2\pi}}\int_t^\infty e^{-x^2/2}dx$ if $t\log^2r/r\to0$. Nazarov and Sodin quote this theorem in their survey \cite[Section~1.4.4]{NS10} and add:
+\begin{quote}
+``To the best of our knowledge, until now, there have been no results about large or huge deviations for smooth linear statistics of random complex zeroes when $t$ is comparable or much larger than $r$.''
+\end{quote}
+In this paper we find the asymptotics of $\log\PP\{\pm r\,\nbar(r,h)>t\}$ to first order if $t$ is comparable to $r$ or to $r^3$. Together with the results of two companion papers this covers all $t=t(r)\to\infty$, with one exception that is described after Theorem~\ref{thm:all}. (The factor $\sigma\|\Delta h\|_{L^2}$ only rescales $t$.) The case $t=\kappa r$ is a deviation of $\nbar(r,h)$ by the fixed number $\kappa$, that is, by about $r$ standard deviations. If $t=cr^3$, then the deviation is comparable to the expected number of zeros in the support of $h(\cdot/r)$.
+
+Throughout, unless we say otherwise, $h\in C^2_0$ is real, $h\not\equiv0$, and
+\[
+A_+=\max_\C(-\Delta h),\qquad A_-=\max_\C\Delta h,\qquad M_\pm=\max_\C(\pm h).
+\]
+Since $\int\Delta h\,dA=0$, both $A_+$ and $A_-$ are positive. We write $|E|$ for the area of a set $E$, and $\gamma$ for Euler's constant.
+
+\subsection{The free energy}
+Let
+\begin{equation}\label{eq:U}
+U(z)=\log|F(z)|-\tfrac12|z|^2+\tfrac\gamma2 .
+\end{equation}
+The law of the random field $U$ is invariant under translations, and $\E\,U(z)=0$. By Green's formula
+\begin{equation}\label{eq:basic}
+2\pi r^2\,\nbar(r,h)=\int_\C\Delta h\Bigl(\frac zr\Bigr)U(z)\,dA(z)
+\end{equation}
+almost surely (Lemma~\ref{lem:identity}).
+
+\begin{theorem}[The free energy]\label{thm:p}
+\begin{enumerate}
+\item[(a)] For every $s\in\R$ the limit
+\[
+p(s)=\lim_{L\to\infty}\frac1{L^2}\log\E\exp\Bigl(s\int_{[0,L]^2}U\,dA\Bigr)\in[0,\infty]
+\]
+exists. It is finite for $s\ge-\frac2\pi$ and infinite for $s<-\frac2\pi$.
+\item[(b)] Let
+\[
+q(s)=\frac1\pi\bigl(\tau\log\tau-\tau+1\bigr),\qquad\tau=1+\frac{\pi s}2\qquad\Bigl(s\ge-\frac2\pi\Bigr),
+\]
+where $0\log0=0$. The function $p-q$ is convex and continuous on $[-\frac2\pi,\infty)$, and it has its minimum, $0$, at $s=0$. Moreover
+\begin{equation}\label{eq:pupper}
+p(s)-q(s)\le\frac{|s|}2\bigl(\log2\pi-1-\gamma\bigr)<0.084\qquad\Bigl(-\frac2\pi\le s\le0\Bigr),
+\end{equation}
+with equality for $s=-\frac2\pi$. So $p(-\frac2\pi)=\frac1\pi(\log2\pi-\gamma)=0.401\ldots$
+\item[(c)] On $(-\frac2\pi,0)$ the function $p$ is continuously differentiable, and $p'$ is locally Lipschitz. There is an absolute constant $C$ such that
+\begin{equation}\label{eq:pprimelower}
+p'(s)\ge-C\Bigl(1+\log\frac1{1+\pi s/2}\Bigr)\qquad\Bigl(-\frac2\pi<s<0\Bigr).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+In particular $p$ is strictly convex, $p(0)=p'(0)=0$, $p\ge q$, and the one-sided derivatives $p'_\pm$ of $p$ satisfy
+\begin{equation}\label{eq:pprime}
+p'_\pm(s)\le\tfrac12\log\Bigl(1+\frac{\pi s}2\Bigr)\quad\Bigl(-\frac2\pi<s<0\Bigr),\qquad p'_\pm(s)\ge\tfrac12\log\Bigl(1+\frac{\pi s}2\Bigr)\quad(s>0).
+\end{equation}
+So $p$ is bounded near the end point $-\frac2\pi$, and its derivative tends to $-\infty$ there like the logarithm of the distance. The function $q$ is the contribution of the length of the vector of the Taylor coefficients of $F$, see Section~\ref{ssec:convex}. We do not know a closed formula for $p$.
+
+\subsection{Large deviations}
+
+\begin{theorem}[Large deviations, $t=\kappa r$]\label{thm:ldp}
+Let
+\[
+P(\theta)=\int_\C p\Bigl(\frac{\theta\,\Delta h}{2\pi}\Bigr)dA\qquad(\theta\in\R).
+\]
+This is finite if and only if $-\frac4{A_-}\le\theta\le\frac4{A_+}$. As $r\to\infty$, the random variables $\nbar(r,h)$ satisfy the large deviation principle on $\R$ with speed $r^2$ and the rate function
+\begin{equation}\label{eq:J}
+J(\kappa)=\max_{-4/A_-\le\theta\le4/A_+}\bigl(\theta\kappa-P(\theta)\bigr).
+\end{equation}
+In particular, for every $\kappa>0$,
+\[
+\lim_{r\to\infty}\frac1{r^2}\log\PP\{\pm r\,\nbar(r,h)>\kappa r\}=\lim_{r\to\infty}\frac1{r^2}\log\PP\{\pm r\,\nbar(r,h)\ge\kappa r\}=-J(\pm\kappa).
+\]
+The function $J$ is convex and continuously differentiable, $J(0)=J'(0)=0$, and $J$ is strictly monotone on each of the half-lines $(-\infty,0]$ and $[0,\infty)$. Moreover
+\begin{gather}
+J(\kappa)\sim\frac{\kappa^2}{2\sigma^2\|\Delta h\|_{L^2}^2}\quad(\kappa\to0),\qquad J(\pm\kappa)=\frac{4\kappa}{A_\pm}-P\Bigl(\pm\frac4{A_\pm}\Bigr)+o(1)\quad(\kappa\to\infty),\label{eq:Jasym}\\
+J(\kappa)\le\max_{-4/A_-\le\theta\le4/A_+}\Bigl(\theta\kappa-\frac1\pi\int_\C\Bigl(1+\frac{\theta\Delta h}4\Bigr)\log\Bigl(1+\frac{\theta\Delta h}4\Bigr)dA\Bigr)\qquad(\kappa\in\R).\label{eq:Jupper}
+\end{gather}
+\end{theorem}
+
+The first relation in \eqref{eq:Jasym} is taken from the companion paper \cite{TM}. The next theorem describes $J$ for large $\kappa$. We state it for $\kappa>0$. For $\kappa<0$ one has to replace $h$ by $-h$, which changes $J(\kappa)$ into $J(-\kappa)$.
+
+\begin{theorem}[The linear part]\label{thm:linear}
+Let $\kappa_+\in(0,\infty]$ be the left derivative of $P$ at the point $\frac4{A_+}$.
+\begin{enumerate}
+\item[(a)] For $\kappa>0$ we have $J'(\kappa)=\frac4{A_+}$ if and only if $\kappa\ge\kappa_+$. So $J(\kappa)=\frac{4\kappa}{A_+}-P\bigl(\frac4{A_+}\bigr)$ for $\kappa\ge\kappa_+$.
+\item[(b)] We have $\kappa_+<\infty$ if and only if
+\begin{equation}\label{eq:criterion}
+\int_{\{\Delta h<-A_+/2\}}\log\frac{A_+}{A_++\Delta h}\,dA<\infty .
+\end{equation}
+This is so if there are $C$ and $\alpha>0$ with $|\{-\Delta h\ge A_+-\delta\}|\le C\delta^\alpha$ for all sufficiently small $\delta>0$, for example if $h\in C^4$ and all maximum points of $-\Delta h$ are non-degenerate, or if $\Delta h$ is real-analytic in a neighbourhood of the set $\{-\Delta h=A_+\}$. It is not so if $-\Delta h=A_+$ on a set of positive measure. In all cases
+\begin{equation}\label{eq:kappaplus}
+\kappa_+\ge\frac1{4\pi}\int_\C\Delta h\,\log\Bigl(1+\frac{\Delta h}{A_+}\Bigr)dA>0 .
+\end{equation}
+\item[(c)] If the set $\{\Delta h=c\}$ has measure $0$ for every $c>0$, then $J$ is strictly convex on $[0,\kappa_+)$.
+\item[(d)] Let $p^*(m)=\sup_{s\in\R}(sm-p(s))$, and let $D$ be a disc that contains $\supp h$. For every $\kappa>0$,
+\begin{equation}\label{eq:spread}
+J(\kappa)=\min\Bigl\{\int_Dp^*(m)\,dA+\frac4{A_+}\,\mu:\ m\in L^1(D),\ \mu\ge0,\ \frac1{2\pi}\int_Dm\,\Delta h\,dA+\mu=\kappa\Bigr\},
+\end{equation}
+and the minimum is attained for some $m$ and $\mu=\max(\kappa-\kappa_+,0)$.
+\end{enumerate}
+\end{theorem}
+
+One can read \eqref{eq:spread} as follows. The number $m(x)$ is the mean value of the field $U$ near the point $rx$, and $p^*(m)$ is the price of this mean value per unit area. The number $\mu$ is the contribution of a region of area $o(r^2)$ near a maximum point of $-\Delta h$ in which $|F|$ is extremely small. So up to $\kappa_+$ the deviation is spread over the support of $\Delta h$, and beyond $\kappa_+$ the excess comes from such a region. This is an interpretation of the formula for the rate. We do not prove a statement on the field $U$ under the condition that the deviation occurs.
+
+For less smooth functions the speed at $t\asymp r$ need not be $r^2$. The next theorem describes the bounded functions $h$ for which it is $r^2$.
+
+\begin{theorem}[Bounded functions]\label{thm:bounded}
+Let $h:\C\to\R$ be a bounded Borel function with compact support that does not vanish almost everywhere. Consider the condition
+\begin{enumerate}
+\item[(A)] \emph{the distribution $\Delta h$ is a function in $L^1(\C)$, $A_+:=\esssup(-\Delta h)<\infty$, and the integral of $(\Delta h)_+\log(2+(\Delta h)_+)$ over $\C$ is finite.}
+\end{enumerate}
+\begin{enumerate}
+\item[(a)] If {\rm(A)} holds, then for every $\kappa>0$, as $r\to\infty$, both $r^{-2}\log\PP\{r\,\nbar(r,h)>\kappa r\}$ and $r^{-2}\log\PP\{r\,\nbar(r,h)\ge\kappa r\}$ tend to $-J(\kappa)$, where $J(\kappa)=\max_{0\le\theta\le4/A_+}(\theta\kappa-P(\theta))$. The function $J$ is convex, continuously differentiable and strictly increasing on $(0,\infty)$, $J(\kappa)\to0$ as $\kappa\to0$, and $J(\kappa)/\kappa\to4/A_+$ as $\kappa\to\infty$.
+\item[(b)] If {\rm(A)} does not hold, then $r^{-2}\log\PP\{r\,\nbar(r,h)>\kappa r\}\to0$ for every $\kappa>0$.
+\end{enumerate}
+\end{theorem}
+
+For lower deviations one applies the theorem to $-h$. If (A) holds, then parts (a) and (b) of Theorem~\ref{thm:linear} remain true, see Remark~\ref{rem:linear}. If $\Delta h$ is bounded, for example if $h\in C^{1,1}$, then $h$ and $-h$ satisfy (A). For the indicator function of a disc and for $h(x)=\max(1-|x|,0)$ neither $h$ nor $-h$ satisfies (A), since $\Delta h$ is not a function.
+
+\subsection{Larger deviations, and one formula for all \texorpdfstring{$t$}{t}}
+Let $\cV$ be the set of all $v\in W^{1,2}(\C)$ with compact support such that $v\le0$, and $\Delta v\ge-2$ in the sense of distributions. For these $v$ the distribution $\Delta v$ is a signed measure. For a continuous function $h$ with compact support and $c>0$ let
+\begin{equation}\label{eq:I}
+\cE(v)=\frac1{2\pi}\int_\C|\nabla v|^2dA+\frac2\pi\int_\C|v|\,dA,\qquad I_h(c)=\inf\Bigl\{\cE(v):\ v\in\cV,\ \frac1{2\pi}\int_\C h\,d(\Delta v)\ge c\Bigr\}.
+\end{equation}
+
+\begin{theorem}[Macroscopic deviations, $t=cr^3$]\label{thm:macro}
+Let $h\not\equiv0$ be real, continuous and compactly supported, and let $c>0$; if $h\le0$, let $c<c_*(h)=\frac1\pi\|h\|_{L^1}$. Then
+\[
+\lim_{r\to\infty}\frac1{r^4}\log\PP\{r\,\nbar(r,h)>cr^3\}=\lim_{r\to\infty}\frac1{r^4}\log\PP\{r\,\nbar(r,h)\ge cr^3\}=-I_h(c).
+\]
+On this range of $c$ the function $I_h$ is finite, positive, convex, continuous and strictly increasing, and $I_h(c)\to0$ as $c\to0$. If $h\le0$ and $c\ge c_*(h)$, then $\PP\{r\,\nbar(r,h)>cr^3\}=0$ for all $r$.
+\end{theorem}
+
+For lower deviations one replaces $h$ by $-h$. The other ranges of $t$ are known from the companion papers \cite{TM} and \cite{GD}.
+
+\begin{quoted}[\cite{TM,GD}]\label{thm:known}
+Let $h\in C^2_0$ be real, $h\not\equiv0$, and let $t=t(r)>0$ be such that $t\to\infty$ as $r\to\infty$.
+\begin{enumerate}
+\item[(i)] If $t/r\to0$, then $\log\PP\{\pm r\,\nbar(r,h)>t\}=-(1+o(1))\,t^2/(2\sigma^2\|\Delta h\|_{L^2}^2)$ \textup{\cite[Theorem~2]{TM}}.
+\item[(ii)] If $t/r\to\infty$ and $t/r^3\to0$, then $\log\PP\{\pm r\,\nbar(r,h)>t\}=-(1+o(1))\,4rt/A_\pm$ \textup{\cite[Theorem~1.2(a)]{GD}}.
+\item[(iii)] If $t/r^3\to\infty$ and $M_\pm>0$, then $\log\PP\{\pm r\,\nbar(r,h)>t\}=-(1+o(1))\,\dfrac{t^2}{2M_\pm^2r^2}\log\dfrac t{r^3}$ \textup{\cite[Theorem~6.1]{GD}}.
+\end{enumerate}
+\end{quoted}
+
+For $t\log^2r/r\to0$ part (i) is Tsirelson's theorem. All these results are contained in one formula.
+
+\begin{theorem}[One formula for all $t$]\label{thm:all}
+Let $h\in C^2_0$ be real, $h\not\equiv0$. Put
+\[
+R_\pm(r,t)=\begin{cases}r^2\,J(\pm t/r)&\text{for }0<t\le r^2,\\ r^4\,I_{\pm h}(t/r^3)&\text{for }t>r^2 .\end{cases}
+\]
+For every $\eps>0$ there are $r_0$ and $t_0$ such that
+\[
+\bigl|\log\PP\{\pm r\,\nbar(r,h)>t\}+R_\pm(r,t)\bigr|\le\eps R_\pm(r,t)\qquad\text{for all }r\ge r_0\text{ and }t\ge t_0 .
+\]
+If $M_\pm=0$, this holds for $t_0\le t\le(1-\eps)\frac{r^3}\pi\|h\|_{L^1}$, and the probability is $0$ for $t\ge\frac{r^3}\pi\|h\|_{L^1}$.
+\end{theorem}
+
+So only one case is not covered: $\pm h\le0$ and $t/r^3\to\frac1\pi\|h\|_{L^1}$. In this case the event approaches the event that $F$ has no zeros in the set $\{h(\cdot/r)\ne0\}$, and we do not treat it.
+
+\subsection{Known results}
+The order $r^2$ of $-\log\PP\{\pm r\,\nbar(r,h)>\kappa r\}$, the bound $J(\pm\kappa)\le4\kappa/A_\pm$ and the slope $4/A_\pm$ at infinity were proved in \cite[Theorem~1.1]{GD}. That paper asks whether the limits in Theorems~\ref{thm:ldp} and~\ref{thm:macro} exist \cite[Problems~7.1 and~7.3]{GD}. The proof of the slope in \cite{GD} uses the theorem of Seip and Wallst\'en \cite{SW} on interpolation in the Fock space; the present proof does not. For $c\to0$ and $c\to\infty$ the asymptotics of $r^{-4}\log\PP\{\pm r\,\nbar(r,h)>cr^3\}$ are in \cite[Theorem~1.2(b), Corollary~6.3]{GD}. For the literature on the range $t\gtrsim r^3$, where part of the results follows from work of Krishnapur \cite{Kri} and of Ghosh and Nishry \cite{GN19}, we refer to \cite{GD}.
+
+For functions that are not smooth the picture is different. The basic example is the number $n(r)$ of the zeros in the disc of radius $r$. Its fluctuations are of order $\sqrt r$, and the logarithmic order of $\PP\{|n(r)-r^2|>r^\alpha\}$, $\alpha>\frac12$, is given by the Jancovici--Lebowitz--Manificat law. This law was found for Coulomb systems in \cite{JLM} and proved for the zeros of $F$ by Nazarov, Sodin and Volberg \cite{NSV}. The deviations of order $r^2$ had been treated before by Sodin and Tsirelson \cite{ST05}.
+
+Large deviations of additive functionals of stationary Gaussian processes go back to Donsker and Varadhan \cite{DV}. For quadratic functionals Bryc and Dembo \cite{BD} and Bercu, Gamboa and Rouault \cite{BGR} proved large deviation principles in which the limit of the exponential moments is not steep, so that the rate function has a linear part. These works do not treat the logarithm, which is unbounded below, or weights that vary in space.
+
+Theorem~\ref{thm:macro} is close to known results on random polynomials. Let $P_N$ be the Taylor polynomial of $F$ of degree $N$. The empirical measures of the zeros of $P_N(\sqrt N\,\cdot)$ satisfy a large deviation principle with speed $N^2$. This is due to Zeitouni and Zelditch \cite{ZZ} for a class of weights that does not contain this case, and to Butez \cite[Theorem~5.2]{ButT} in this case; see also \cite{But}. Ghosh and Nishry \cite{GN19} used the truncation of $F$ at the degree $\alpha r^2$ and the same functional to study the number of zeros in a disc, and Nishry and Wennman \cite{NW} brought the functional into the form of a Dirichlet integral with an obstacle; see also Dinh, Ghosh and Wu \cite{DGW}. For smooth $h$ the upper bound $\PP\{|\nbar(r,h)|>cr^2\}\le e^{-c'r^4}$ follows from a theorem of Drewitz, Liu and Marinescu on Gaussian holomorphic sections \cite[Theorem~1.2 and Example~3.5]{DLM}; a bound of this form was stated before, without proof, in \cite[Section~8.5]{GN19}. For compact manifolds the corresponding bound is due to Shiffman, Zelditch and Zrebiec \cite[Theorem~1.5]{SZZ}. We prove Theorem~\ref{thm:macro} directly from the joint density of the zeros of a random polynomial.
+
+Our two correlation inequalities (Lemma~\ref{lem:corr}) are related to the following results for finite Gaussian vectors. The special case $w=0$ of the first one is due to Wei \cite{Wei}. The second one is the complex form of an inequality of Lan, Ouimet and Sun \cite{LOS}. The first one in general rests on the FKG inequality \cite{FKG}. For positive exponents a correlation inequality of Barthe and Cordero-Erausquin \cite{BCE} for plurisubharmonic functions implies that $p(s)$ is the supremum over $L$ of the expressions in Theorem~\ref{thm:p} for $s>0$ as well; we do not need this. The decomposition of $F$ into independent parts by means of white noise is due to Tsirelson \cite{Ts08,Ts19}.
+
+As far as we know, Theorems~\ref{thm:p}--\ref{thm:all} are new, except for the facts that we have quoted.
+
+\subsection{On the proofs}
+For $s<0$ the exponential moments of $s\int_EU\,dA$ are supermultiplicative in the set $E$, so that $p(s)$ is a supremum. This is the simplest case of the first correlation inequality. It also shows that $\log|\cdot|$ can be replaced by $\frac12\log(|\cdot|^2+\eps^2)$, with $\eps\to0$ after the limit $L\to\infty$. For the regularized functionals the field in disjoint large squares can be replaced by independent fields. This gives large deviation lower bounds with rate functions that are finite on the whole line. We return to $\log|\cdot|$ by means of an independent copy $F'$ of $F$: the function $(F+\eta F')/\sqrt{1+\eta^2}$ has the law of $F$, and the average over $F'$ regularizes the logarithm. In this way we obtain the lower bound for the probabilities also for those $\kappa$ at which $J$ is affine.
+
+For the upper bound we split the weight $\theta\Delta h/2\pi$ into its positive and its negative part; by the second correlation inequality the two parts can be treated separately. For the negative part, which contains the singularity of the logarithm, we add the level sets of the weight one after the other, in the order of increasing level, and compare the increments with those for a constant weight. Here we need the first inequality in its general form. The critical value $-\frac2\pi$ comes from the fact that it costs about $2s$ to make a Taylor coefficient smaller than $e^{-s}$, while there is one coefficient per area $\pi$. The bound \eqref{eq:pupper} follows from an exact computation with the joint density of the zeros of a Taylor polynomial: at $s=-\frac2\pi$ the norm of the polynomial cancels, and what remains is a determinantal point process. The same process serves as a trial measure for the lower bounds near $-\frac2\pi$. The convexity of $p-q$ is seen in polar coordinates for the vector of the Taylor coefficients. The regularity of $p$ on $(-\frac2\pi,0)$ follows from a bound for the variance of $\int U\,dA$ under the law with the density proportional to $e^{s\int U\,dA}$. For this we use H\"ormander's theorem for the $\bar\partial$-operator together with an invariance argument of Berndtsson \cite{Be} and Cordero-Erausquin \cite{CE}; see also Chafa\"{\i} \cite{Cha}, where a similar argument is applied to the Ginibre gas.
+
+\subsection{What stays open}
+We do not know a closed formula or good numerical values for $p$, and we do not know whether $p$ is differentiable on $(0,\infty)$. As $s\downarrow-\frac2\pi$, we know $p'(s)$ only up to a constant factor. The case $\pm h\le0$, $t/r^3\to\frac1\pi\|h\|_{L^1}$ is excluded in Theorem~\ref{thm:all}. The behaviour of the zeros under the condition that a deviation occurs, and the asymptotics of the probabilities themselves instead of their logarithms, are not studied here.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{The field}
+The letters $C$ and $c$ denote positive absolute constants that may change from line to line. $D(z,R)$ is an open disc, and $D_R=D(0,R)$. A \emph{Gaussian vector} is a centred circular complex Gaussian vector, and $\xi$ is always a standard complex Gaussian variable. So $|\xi|^2$ has the exponential law with mean $1$, $\PP\{|\xi|\le t\}\le t^2$, $\E\log|\xi|=-\frac\gamma2$, and $\E|\xi|^s=\Gamma(1+\frac s2)$ for $s>-2$. We write $\E[X;E]$ for the expectation of $X\one_E$. Let
+\[
+\Fh(z)=F(z)e^{-|z|^2/2},\qquad K(z,w)=\E\,\Fh(z)\overline{\Fh(w)}=\exp\bigl(z\bar w-\tfrac12|z|^2-\tfrac12|w|^2\bigr),\qquad|K(z,w)|=e^{-|z-w|^2/2}.
+\]
+For $w\in\C$ the function $e^{-z\bar w-|w|^2/2}F(z+w)$ has the law of $F$; so the law of the random function $|\Fh|$ is invariant under translations. We have $U=\log|\Fh|+\frac\gamma2$, and $\E|U(z)|$ is a finite constant. For a real function $s\in L^1(\C)$ with bounded support the integral $\int sU\,dA$ therefore converges absolutely almost surely and has the mean $0$, and by Jensen's inequality
+\begin{equation}\label{eq:L}
+\cL(s):=\log\E\exp\Bigl(\int_\C s\,U\,dA\Bigr)\in[0,\infty].
+\end{equation}
+For $r>0$ we write $s_r(z)=s(z/r)$.
+
+\begin{lemma}\label{lem:identity}
+Let $h$ be a bounded real Borel function with compact support such that $f=\frac1{2\pi}\Delta h$ is a function in $L^1(\C)$. Then $\int f\,dA=0$, and for every $r>0$ we have $r^2\,\nbar(r,h)=\int f_r\,U\,dA$ almost surely.
+\end{lemma}
+
+\begin{proof}
+Let first $h\in C^\infty_0$. The measure $\frac1{2\pi}\Delta\log|F|$ counts the zeros of $F$. So with $\phi=h(\cdot/r)$ we have $n(r,h)=\frac1{2\pi}\int\Delta\phi\,\log|F|\,dA$, and $\Delta\phi=2\pi r^{-2}f_r$, $\int f\,dA=0$, $\frac1{2\pi}\int\Delta\phi\cdot\frac12|z|^2dA=\frac1\pi\int\phi\,dA=\frac{r^2}\pi\int h\,dA$. This gives the formula; taking expectations we see that the mean number of zeros in a Borel set $E$ is $|E|/\pi$. In general let $h_\delta=h*\chi_\delta$ with a mollifier $\chi_\delta$. Then $\E|n(r,h_\delta)-n(r,h)|\le\frac{r^2}\pi\|h_\delta-h\|_{L^1}\to0$ and $\E\int|(f*\chi_\delta)_r-f_r||U|\,dA\le Cr^2\|f*\chi_\delta-f\|_{L^1}\to0$ as $\delta\to0$.
+\end{proof}
+
+\subsection{White noise}
+Let $W$ be a complex white noise on $\C$ with $\E|W(E)|^2=|E|$. The variables $\zeta_k=\pi^{-1/2}\int\bar e_k\,dW$, $e_k(z)=z^ke^{-|z|^2/2}/\sqrt{k!}$, are independent and standard, and we use them to define $F$. For a Borel set $\Sigma$ let $\zeta_k^\Sigma=\pi^{-1/2}\int_\Sigma\bar e_k\,dW$ and
+\[
+F_\Sigma(z)=\sum_{k\ge0}\zeta_k^\Sigma\frac{z^k}{\sqrt{k!}},\qquad\Fh_\Sigma(z)=F_\Sigma(z)e^{-|z|^2/2}=\pi^{-1/2}\int_\Sigma K(z,u)\,dW(u),
+\]
+where the last equality holds almost surely for each $z$, because $K(z,u)=\sum_ke_k(z)\bar e_k(u)$. The functions $F_\Sigma$ are entire, $F=F_\Sigma+F_{\C\setminus\Sigma}$, the functions $F_\Sigma$ and $F_{\Sigma'}$ are independent if $\Sigma\cap\Sigma'=\emptyset$, the law of $|\Fh_{\Sigma+w}(\,\cdot+w)|$ is that of $|\Fh_\Sigma|$, and
+\begin{equation}\label{eq:covSigma}
+\E\,\Fh_\Sigma(z)\overline{\Fh_\Sigma(w)}=\frac1\pi\int_\Sigma K(z,u)\overline{K(w,u)}\,dA(u).
+\end{equation}
+
+\subsection{The regularized logarithm}
+For $v\in\C$ and $\eps\ge0$ let $\psi_\eps(v)=\frac12\log(|v|^2+\eps^2)+\frac\gamma2$. So $U=\psi_0(\Fh)$. These functions are subharmonic, and $\psi_\eps\ge\psi_0$.
+
+\begin{lemma}\label{lem:psi}
+\begin{enumerate}
+\item[(a)] Let $0<\eps\le1$. Then $|\psi_\eps(v)-\psi_\eps(v')|\le\frac{|v-v'|}{2\eps}$ and $\log\eps\le\psi_\eps(v)\le1+\log(1+|v|)$ for $v,v'\in\C$.
+\item[(b)] For $b\in\C$ and $\eta>0$ we have $\psi_0(b)\le\E\,\psi_0(b+\eta\xi)\le\psi_\eta(b)$ and $\Var\psi_0(b+\eta\xi)\le C$.
+\item[(c)] For every $\delta>0$ there is $C_\delta\ge1$ such that $\psi_\eps(b)\le\E\,\psi_0(b+C_\delta\eps\xi)+\delta$ for all $b\in\C$ and $\eps>0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The gradient of $\psi_\eps$ has the modulus $|v|/(|v|^2+\eps^2)\le\frac1{2\eps}$, and $|v|^2+\eps^2\le(1+|v|)^2$. (b) If we average over the argument of $\xi$, we get
+\begin{equation}\label{eq:maxlog}
+\E\log|b+\eta\xi|=\E\max(\log|b|,\log\eta|\xi|)\ge\max\bigl(\log|b|,\log\eta-\tfrac\gamma2\bigr),
+\end{equation}
+and by Jensen's inequality $\E\log|b+\eta\xi|\le\frac12\log(|b|^2+\eta^2)$. For the variance we may assume $\eta=1$. Let $X=\log|b+\xi|-\log\max(1,|b|)$. Then $X\le|\xi|$. For $t\ge\log2$ we have $\PP\{X\le-t\}\le2e^{-2t}$: this is clear for $|b|\le1$, since the density of $\xi$ is at most $\frac1\pi$; if $|b|>1$, then $|\xi|\ge\frac12|b|$ on this event, and $|b|^2e^{-2t}e^{-|b|^2/4}\le2e^{-2t}$. So $\E X^2\le C$. (c) We may assume $\eps=1$. If $1+|b|^2\le C_\delta^2e^{-\gamma}$, then $\frac12\log(1+|b|^2)\le\log C_\delta-\frac\gamma2$ and \eqref{eq:maxlog} suffices. Otherwise $\frac12\log(1+|b|^2)-\log|b|\le\frac1{2|b|^2}\le\delta$ if $C_\delta$ is large.
+\end{proof}
+
+We put $m_\eps=\E\,\psi_\eps(\xi)$. Then $m_\eps\ge m_0=0$ and $m_\eps\to0$ as $\eps\to0$. For a bounded real Borel function $s$ with bounded support and $0<\eps\le1$ let $\cL^\eps(s)=\log\E\exp\bigl(\int s\,\psi_\eps(\Fh)\,dA\bigr)$, and $\cL^0=\cL$. By Jensen's inequality $\cL^\eps(s)\ge m_\eps\int s\,dA$.
+
+\subsection{Exponential moments}
+
+\begin{lemma}\label{lem:moments}
+\begin{enumerate}
+\item[(a)] Let $Y$ be a continuous Gaussian field on a bounded Borel set $\Omega$, let $k(z,w)=\E\,Y(z)\overline{Y(w)}$ be bounded and $\mu\sup_{z\in\Omega}\int_\Omega|k(z,w)|\,dA(w)\le\frac12$, $\mu>0$. Then $\log\E\exp(\mu\int_\Omega|Y|^2dA)\le2\mu\int_\Omega k(z,z)\,dA(z)$.
+\item[(b)] For every bounded Borel set $\Omega$ and $\lambda\ge0$ we have $\log\E\exp(\lambda\int_\Omega|\Fh|\,dA)\le(4\lambda^2+1)|\Omega|$. So $\cL^\eps(s)$ is finite for all bounded $s$ with bounded support and $0<\eps\le1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $T$ be the integral operator with the kernel $k$ on $L^2(\Omega)$. By Schur's test $\mu\|T\|\le\frac12$. The expectation is $\det(1-\mu T)^{-1}$, and $-\log(1-x)\le2x$ for $0\le x\le\frac12$. (b) Take $Y=\Fh$ and $\mu=\frac1{4\pi}$ in (a); here $\int|K(z,w)|\,dA(w)=2\pi$. The assertion follows from $\lambda|\Fh|\le\frac{\lambda^2}{4\mu}+\mu|\Fh|^2$. The last statement follows from Lemma~\ref{lem:psi}(a).
+\end{proof}
+
+\begin{lemma}\label{lem:lattice}
+Let $a\ge9$ and $\eta_a=5e^{-a/2}<\frac1{10}$, and let $z_1,\dots,z_n$ be distinct points of a translate of the lattice $\sqrt a\,\Z^2$. The eigenvalues of the covariance matrix of $(\Fh(z_j))_{j\le n}$ lie in $[\nu_-,\nu_+]$, $\nu_\pm=1\pm\eta_a$. So for all Borel functions $x_j:\C\to[0,\infty]$
+\begin{equation}\label{eq:lattice}
+\E\prod_{j\le n}x_j(\Fh(z_j))\le\Bigl(\frac{\nu_+}{\nu_-}\Bigr)^n\prod_{j\le n}\E\,x_j(\nu_+^{1/2}\xi),\qquad\E\prod_{j\le n}\bigl(1+x_j(\Fh(z_j))\bigr)\le\prod_{j\le n}\bigl(1+2\,\E\,x_j(\nu_+^{1/2}\xi)\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The diagonal entries of the matrix are $1$, and the sum of the moduli of the other entries of a row is at most $\sum_{m\in\Z^2\setminus\{0\}}e^{-a|m|^2/2}\le5e^{-a/2}$. So the first statement is Gershgorin's theorem. The density of the vector is at most $(\pi\nu_-)^{-n}e^{-|v|^2/\nu_+}$. This gives the first inequality, also for each subset of the points. For the second one we expand the product and note that $\nu_+/\nu_-\le2$.
+\end{proof}
+
+We shall combine this lemma with the following remark. Let $\theta(z,v)$ be a Borel function on $\C\times\C$ that is finite for $v\ne0$ and vanishes for $z$ outside a bounded set, and let $\int|\theta(z,\Fh(z))|\,dA(z)<\infty$ almost surely. The integral of $\theta(z,\Fh(z))$ is the mean over $y\in[0,\sqrt a)^2$ of $a\sum_{z\in y+\sqrt a\Z^2}\theta(z,\Fh(z))$. So by Jensen's inequality
+\begin{equation}\label{eq:jensen}
+\E\exp\Bigl(\int_\C\theta(z,\Fh(z))\,dA(z)\Bigr)\le\sup_y\ \E\exp\Bigl(a\sum_{z\in y+\sqrt a\Z^2}\theta(z,\Fh(z))\Bigr).
+\end{equation}
+
+\section{Two correlation inequalities}\label{sec:corr}
+
+\begin{lemma}\label{lem:corr}
+Let $a,b,w,w'\ge0$ be bounded Borel functions on $\C$ with bounded supports.
+\begin{enumerate}
+\item[(a)] If $w\le w'$, then $\cL(-w)+\cL(-w'-a)\ge\cL(-w')+\cL(-w-a)$. For $0<\eps\le1$ the same is true for $\cL^\eps$.
+\item[(b)] $\cL(b-w)\le\cL(b)+\cL(-w)$.
+\end{enumerate}
+\end{lemma}
+
+By (a) with $w=0$ we have $\cL(-w'-a)\ge\cL(-w')+\cL(-a)$. Since $\cL\ge0$, the function $w\mapsto\cL(-w)$ is also non-decreasing on the set of non-negative functions.
+
+\begin{proof}
+\emph{Finite systems.} Let $V=(V_1,\dots,V_n)$ be a Gaussian vector with the covariance matrix $\Gamma$. For $u\in[0,\infty)^n$ let $\PP_u$ be the probability with the density $e^{-\sum u_i|V_i|^2}/\E\,e^{-\sum u_i|V_i|^2}$. Under $\PP_u$ the vector $V$ is again Gaussian, and its covariance matrix is $\Gamma_u=\Gamma^{1/2}(1+\Gamma^{1/2}\diag(u)\Gamma^{1/2})^{-1}\Gamma^{1/2}\le\Gamma$. We shall use the formula
+\begin{equation}\label{eq:mixture}
+(|v|^2+\eps^2)^{-\beta/2}=\frac1{\Gamma(\beta/2)}\int_0^\infty u^{\beta/2-1}e^{-u(|v|^2+\eps^2)}\,du\qquad(\beta>0).
+\end{equation}
+
+(a) Let $0<\eps\le1$ and $\Phi(w)=\log\E\prod_i(|V_i|^2+\eps^2)^{-w_i/2}$ for $w\in[0,\infty)^n$. We claim that all second derivatives of $\Phi$ are non-negative on $(0,\infty)^n$. Let $g(u)=\E\exp(-\sum u_i(|V_i|^2+\eps^2))$. By Wick's formula $\partial_i\partial_j\log g(u)=\Cov_{\PP_u}(|V_i|^2,|V_j|^2)=|(\Gamma_u)_{ij}|^2\ge0$, and by \eqref{eq:mixture}
+\[
+\Phi(w)=\log\int_{(0,\infty)^n}g(u)\prod_iu_i^{w_i/2-1}\,du-\sum_i\log\Gamma\Bigl(\frac{w_i}2\Bigr).
+\]
+The probability density $\varrho_w(u)$ on $(0,\infty)^n$ that is proportional to $g(u)\prod u_i^{w_i/2-1}$ is positive and smooth, and $\partial_i\partial_j\log\varrho_w\ge0$ for $i\ne j$. By the FKG inequality for such densities \cite{Pre,KR} two non-decreasing functions in $L^2(\varrho_w)$ have a non-negative covariance under $\varrho_w$. So $\partial_i\partial_j\Phi=\frac14\Cov_{\varrho_w}(\log u_i,\log u_j)\ge0$ for $i\ne j$. (One may differentiate under the integral sign, since $g(u)\le e^{-\eps^2\sum u_i}$.) Finally $\partial_i^2\Phi$ is a variance, namely that of $\frac12\log(|V_i|^2+\eps^2)$ under the law whose density is proportional to $\prod_k(|V_k|^2+\eps^2)^{-w_k/2}$. This proves the claim. For $w\le w'$ and $a\ge0$ in $[0,\infty)^n$ we get
+\begin{equation}\label{eq:increments}
+\Phi(w'+a)-\Phi(w')-\Phi(w+a)+\Phi(w)=\int_0^1\!\!\int_0^1\sum_{i,j}(w_i'-w_i)a_j\,\partial_i\partial_j\Phi\bigl(w+\sigma(w'-w)+\tau a\bigr)d\sigma\,d\tau\ge0,
+\end{equation}
+first if all entries of $w$ are positive, and then by the continuity of $\Phi$. The same proof applies if $\eps$ is replaced by numbers $\eps_i>0$ that depend on the index $i$.
+
+(b) Let $b,w\in[0,\infty)^n$, $\eps_1,\eps_2\in(0,1]$ and $\Psi(v)=\sum b_i\psi_{\eps_1}(v_i)$. Let $u\in[0,\infty)^n$ be such that $u_i=0$ if $w_i=0$. Let $V'$ have the law of $V$ under $\PP_u$, and let $Y$ be an independent Gaussian vector with the covariance matrix $\Gamma-\Gamma_u$. Then $V'+Y$ has the law of $V$, and $e^{i\varphi}Y$ has the law of $Y$. The mean of $\Psi(V'+e^{i\varphi}Y)$ over $\varphi\in[0,2\pi]$ is at least $\Psi(V')$, since $\psi_{\eps_1}$ is subharmonic. So by Jensen's inequality $\E\,e^{\Psi(V)}\ge\E\,e^{\Psi(V')}$, that is,
+\[
+\E\bigl[e^{\Psi(V)}e^{-\sum u_i|V_i|^2}\bigr]\le\E\,e^{\Psi(V)}\cdot\E\,e^{-\sum u_i|V_i|^2}.
+\]
+We multiply this by $\prod e^{-\eps_2^2u_i}u_i^{w_i/2-1}/\Gamma(w_i/2)$, where $i$ runs over the indices with $w_i>0$, and integrate over these $u_i$. By \eqref{eq:mixture}
+\[
+\E\Bigl[e^{\Psi(V)}\prod_i(|V_i|^2+\eps_2^2)^{-w_i/2}\Bigr]\le\E\,e^{\Psi(V)}\cdot\E\prod_i(|V_i|^2+\eps_2^2)^{-w_i/2}.
+\]
+
+\emph{The field.} We divide $\C$ into squares of side $\delta$ with the centres $z_j$, take $V_j=\Fh(z_j)$ and $w_j=\int w\,dA$ over the square with the centre $z_j$, and do the same for $a$, $b$ and $w'$. Since $\Fh$ is continuous, $\sum_jw_j\psi_\eps(\Fh(z_j))\to\int w\,\psi_\eps(\Fh)\,dA$ almost surely as $\delta\to0$. In (a) all exponentials are bounded, and the constants $\frac\gamma2$ in $\psi_\eps$ contribute the same factor to both sides, since $w+(w'+a)=w'+(w+a)$. This gives (a) for $\cL^\eps$. If $\eps$ decreases to $0$, then $\exp(-\int w\,\psi_\eps(\Fh)\,dA)$ increases to $\exp(-\int w\,U\,dA)$, and (a) for $\cL$ follows by monotone convergence. In (b) the sums $\sum_jb_j\psi_{\eps_1}(\Fh(z_j))$ are bounded by $\|b\|_{L^1}(1+\max_B|\Fh|)$, where $B$ is a compact neighbourhood of $\supp b$, and the exponential of this is integrable. So we get
+\[
+\E\exp\Bigl(\int b\,\psi_{\eps_1}(\Fh)\,dA-\int w\,\psi_{\eps_2}(\Fh)\,dA\Bigr)\le\E\exp\Bigl(\int b\,\psi_{\eps_1}(\Fh)\,dA\Bigr)\,\E\exp\Bigl(-\int w\,\psi_{\eps_2}(\Fh)\,dA\Bigr).
+\]
+Let first $\eps_2\to0$, with monotone convergence on both sides, and then $\eps_1\to0$, with Fatou's lemma on the left and dominated convergence on the right.
+\end{proof}
+
+We need two more facts of this kind.
+
+\begin{lemma}\label{lem:copy}
+\begin{enumerate}
+\item[(a)] Let $b\ge0$ be a bounded Borel function with bounded support, $\delta>0$, and $0<\eps\le1/C_\delta$ with $C_\delta$ from Lemma~\ref{lem:psi}. Then $\cL(b)\le\cL^\eps(b)\le\cL(b)+(\delta+\frac12C_\delta^2\eps^2)\int b\,dA$.
+\item[(b)] Let $w\ge0$ be a bounded Borel function with bounded support, and let $F_N=\sum_{k<N}\zeta_kz^k/\sqrt{k!}$ and $\Fh_N(z)=F_N(z)e^{-|z|^2/2}$. Then $\cL(-w)\le\log\E\exp(-\int w\,\psi_0(\Fh_N)\,dA)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The first inequality holds since $U\le\psi_\eps(\Fh)$. Let $\eta=C_\delta\eps$, let $F'$ be an independent copy of $F$, and let $\E'$ be the expectation over $F'$. The function $F''=(F+\eta F')/\sqrt{1+\eta^2}$ has the law of $F$. By Lemma~\ref{lem:psi}(c) we have $\psi_\eps(\Fh)\le\E'\psi_0(\Fh+\eta\Fh')+\delta=\E'\psi_0(\Fh'')+\frac12\log(1+\eta^2)+\delta$ at every point. We multiply by $b$ and integrate. By Jensen's inequality for $\E'$ the expectation of $\exp(\int b\,\psi_\eps(\Fh)\,dA)$ is at most $\exp((\delta+\frac12\eta^2)\int b\,dA)\,\E\,\E'\exp(\int b\,\psi_0(\Fh'')\,dA)$, and the last expectation is $e^{\cL(b)}$.
+
+(b) For finitely many points $z_i$ the covariance matrices $\Gamma_N$ of $(\Fh_N(z_i))$ and $\Gamma$ of $(\Fh(z_i))$ satisfy $\Gamma_N\le\Gamma$. Since $\E\,e^{-\sum u_i|V_i|^2}=\det(1+\diag(u)^{1/2}\Gamma\diag(u)^{1/2})^{-1}$ is a non-increasing function of $\Gamma$, \eqref{eq:mixture} shows that the expectation of $\prod(|V_i|^2+\eps^2)^{-w_i/2}$ is larger for $\Gamma_N$ than for $\Gamma$. We pass to the limit as in the proof of Lemma~\ref{lem:corr}(a).
+\end{proof}
+
+\section{The free energy}\label{sec:free}
+
+\subsection{Regularized functionals}
+We first treat $\psi_\eps$ with $\eps>0$. For $\ell\ge1$ and $k\in\Z^2$ let $Q_{(k)}=\ell(k+(0,1)^2)$. Let $w_1,w_2$ be bounded real Borel functions with bounded supports, $|w_1|+|w_2|\le B$, let $\eps_1,\eps_2\in(0,1]$ and $\eps=\min(\eps_1,\eps_2)$. Put
+\begin{gather*}
+S=\int\bigl(w_1\psi_{\eps_1}(\Fh)+w_2\psi_{\eps_2}(\Fh)\bigr)dA,\qquad S^{(\ell)}=\sum_kY_k,\\
+Y_k=\int_{Q_{(k)}}\bigl(w_1\psi_{\eps_1}(\Fh_{Q_{(k)}})+w_2\psi_{\eps_2}(\Fh_{Q_{(k)}})\bigr)dA .
+\end{gather*}
+The random variables $Y_k$ are independent.
+
+\begin{lemma}\label{lem:blocks}
+Let $\Omega$ be the union of the squares $Q_{(k)}$ on which $w_1$ and $w_2$ do not both vanish almost everywhere. Then $\log\E\exp(\lambda|S-S^{(\ell)}|)\le C\bigl(1+\lambda^2B^2/\eps^2\bigr)|\Omega|/\ell$ for $\lambda\ge0$ and $\ell\ge1$.
+\end{lemma}
+
+\begin{proof}
+For $z\in Q_{(k)}$ let $\Gh(z)=\Fh(z)-\Fh_{Q_{(k)}}(z)=\Fh_{\C\setminus Q_{(k)}}(z)$ and $d(z)=\dist(z,\partial Q_{(k)})$. By Lemma~\ref{lem:psi}(a), $|S-S^{(\ell)}|\le\frac B{2\eps}\int_\Omega|\Gh|\,dA$. For $z,z'\in\Omega$ the points $u$ that contribute to $\E\,\Gh(z)\overline{\Gh(z')}$ satisfy $|u-z|\ge d(z)$ and $|u-z'|\ge d(z')$, so
+\[
+|\E\,\Gh(z)\overline{\Gh(z')}|\le e^{-d(z)^2/4-d(z')^2/4}\,\frac1\pi\int_\C e^{-|u-z|^2/4-|u-z'|^2/4}\,dA(u)=2e^{-d(z)^2/4-d(z')^2/4-|z-z'|^2/8}.
+\]
+Let $H=e^{d^2/8}\,\Gh$ on $\Omega$. The covariance of $H$ is bounded by $2e^{-|z-z'|^2/8}$, and by $2e^{-d(z)^2/4}$ if $z=z'$. We apply Lemma~\ref{lem:moments}(a) to $H$ with $\mu=\frac1{32\pi}$. Since $\lambda'|\Gh|\le\frac{\lambda'^2}{4\mu}e^{-d^2/4}+\mu|H|^2$ and $\int_{Q_{(k)}}e^{-d^2/4}dA\le4\ell\int_0^\infty e^{-x^2/4}dx$, we get $\log\E\exp(\lambda'\int_\Omega|\Gh|\,dA)\le C(1+\lambda'^2)|\Omega|/\ell$. Take $\lambda'=\lambda B/(2\eps)$.
+\end{proof}
+
+The next lemma is a version of the G\"artner--Ellis theorem \cite[Theorem~2.3.6]{DZ} for variables that can be approximated exponentially well.
+
+\begin{lemma}\label{lem:GE}
+Let $Z_r$ and $Z_{r,\ell}$ $(\ell\in\N,\ r\ge r_\ell)$ be real random variables, for each $r$ on one probability space, such that
+\begin{enumerate}
+\item[(i)] for all $\ell$ and $\theta\in\R$ the limit $\Lambda_\ell(\theta)=\lim_{r\to\infty}r^{-2}\log\E\,e^{\theta r^2Z_{r,\ell}}$ exists and is finite, and $\Lambda_\ell$ is differentiable on $\R$;
+\item[(ii)] for all $\lambda\ge0$ the numbers $\omega_\ell(\lambda)=\limsup_{r\to\infty}r^{-2}\log\E\,e^{\lambda r^2|Z_r-Z_{r,\ell}|}$ tend to $0$ as $\ell\to\infty$.
+\end{enumerate}
+Then $\Lambda(\theta)=\lim_{r\to\infty}r^{-2}\log\E\,e^{\theta r^2Z_r}$ exists, is finite and equals $\lim_{\ell\to\infty}\Lambda_\ell(\theta)$ for all $\theta\in\R$. If $\Lambda(\theta)/|\theta|\to\infty$ as $|\theta|\to\infty$, then for all $y\in\R$ and $\eta>0$
+\[
+\liminf_{r\to\infty}r^{-2}\log\PP\{|Z_r-y|<\eta\}\ge-\Lambda^*(y),\qquad\Lambda^*(y)=\max_{\theta\in\R}\bigl(\theta y-\Lambda(\theta)\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\overline\Lambda$ and $\underline\Lambda$ be the upper and the lower limit of $r^{-2}\log\E\,e^{\theta r^2Z_r}$, and let $\lambda^+=\limsup_\ell\Lambda_\ell$ and $\lambda^-=\liminf_\ell\Lambda_\ell$. Let $a>1$ and $\frac1a+\frac1{a'}=1$. H\"older's inequality gives
+\[
+\overline\Lambda(\theta)\le\tfrac1a\Lambda_\ell(a\theta)+\tfrac1{a'}\omega_\ell(a'|\theta|),\qquad\Lambda_\ell(\tfrac\theta a)\le\tfrac1a\underline\Lambda(\theta)+\tfrac1{a'}\omega_\ell(\tfrac{a'}a|\theta|).
+\]
+So all four functions are finite, $\overline\Lambda(\theta)\le\frac1a\lambda^-(a\theta)$ and $\lambda^+(\frac\theta a)\le\frac1a\underline\Lambda(\theta)$. The functions $\lambda^+$ and $\overline\Lambda$ are convex, hence continuous. If we replace $\theta$ by $\theta/a$ in the first inequality and let $a\to1$, we get $\lambda^+\le\underline\Lambda\le\overline\Lambda\le\lambda^-$. This proves the first statement.
+
+Now let $\Lambda(\theta)/|\theta|\to\infty$ and choose $\Theta>0$ with $\theta y-\Lambda(\theta)\le-2$ for $|\theta|=\Theta$. For large $\ell$ the concave function $\theta y-\Lambda_\ell(\theta)$, which vanishes at $0$, is at most $-1$ for $|\theta|=\Theta$ and hence negative for $|\theta|\ge\Theta$. Convex functions that converge pointwise converge locally uniformly. So $\Lambda_\ell^*(y)=\max_{|\theta|\le\Theta}(\theta y-\Lambda_\ell(\theta))\to\Lambda^*(y)$. We have
+\[
+\PP\{|Z_r-y|<\eta\}\ge\PP\{|Z_{r,\ell}-y|<\tfrac\eta2\}-\PP\{|Z_r-Z_{r,\ell}|\ge\tfrac\eta2\}.
+\]
+By the G\"artner--Ellis theorem the lower limit of $r^{-2}\log$ of the first probability on the right is at least $-\Lambda_\ell^*(y)$. By Markov's inequality the upper limit for the second one is at most $-\frac12\lambda\eta+\omega_\ell(\lambda)$ for every $\lambda\ge0$. We take $\lambda=2(\Lambda^*(y)+2)/\eta$ and let $\ell\to\infty$.
+\end{proof}
+
+\begin{proposition}\label{prop:reg}
+\begin{enumerate}
+\item[(a)] For $0<\eps\le1$ and $s\in\R$ the limit $p_\eps(s)=\lim_{L\to\infty}L^{-2}\cL^\eps(s\one_{[0,L]^2})$ exists and is finite.
+\item[(b)] Let $\eps_1,\eps_2\in(0,1]$, and let $w_1,w_2$ be bounded real functions with bounded supports that are continuous almost everywhere, $w_1w_2=0$. Let $S_r=\int\bigl((w_1)_r\,\psi_{\eps_1}(\Fh)+(w_2)_r\,\psi_{\eps_2}(\Fh)\bigr)dA$. Then
+\[
+\lim_{r\to\infty}r^{-2}\log\E\,e^{\theta S_r}=\Lambda(\theta):=\int_\C\bigl(p_{\eps_1}(\theta w_1)+p_{\eps_2}(\theta w_2)\bigr)dA\qquad(\theta\in\R).
+\]
+If $\Lambda(\theta)/|\theta|\to\infty$ as $|\theta|\to\infty$, then $\liminf_{r\to\infty}r^{-2}\log\PP\{|r^{-2}S_r-y|<\eta\}\ge-\Lambda^*(y)$ for all $y\in\R$ and $\eta>0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For $\ell\in\N$ let $Q=(0,\ell)^2$ and $\tilde a_\ell^\eps(s)=\ell^{-2}\log\E\exp(s\int_Q\psi_\eps(\Fh_Q)\,dA)$. This is finite for all $s\in\R$, so it is a convex and real-analytic function of $s$. Let $w_1,w_2$ be as in (b), and let $S_r^{(\ell)}$ be the sum of Lemma~\ref{lem:blocks} for the weights $(w_i)_r$. We verify the hypotheses of Lemma~\ref{lem:GE} for $Z_r=r^{-2}S_r$, $Z_{r,\ell}=r^{-2}S_r^{(\ell)}$ and
+\[
+\Lambda_\ell(\theta)=\int_\C\bigl(\tilde a_\ell^{\eps_1}(\theta w_1)+\tilde a_\ell^{\eps_2}(\theta w_2)\bigr)dA .
+\]
+Hypothesis (ii) is Lemma~\ref{lem:blocks}, since $|\Omega|\le C(w_1,w_2)\,r^2$ for $r\ge\ell$. For (i) let
+\[
+\Phi(u_1,u_2)=\log\E\exp\int_Q\bigl(u_1\psi_{\eps_1}(\Fh_Q)+u_2\psi_{\eps_2}(\Fh_Q)\bigr)dA
+\]
+for bounded Borel functions $u_1,u_2$ on $Q$. For fixed $\ell$ the function $\Phi$ is bounded and uniformly continuous on bounded sets with respect to the supremum norm. The law of $|\Fh_{Q_{(k)}}(\ell k+\cdot\,)|$ is that of $|\Fh_Q|$. So
+\[
+\log\E\,e^{\theta S_r^{(\ell)}}=\sum_k\Phi\Bigl(\theta w_1\Bigl(\frac{\ell k+\cdot}r\Bigr),\theta w_2\Bigl(\frac{\ell k+\cdot}r\Bigr)\Bigr).
+\]
+Let $\tau>0$. Since $w_1$ and $w_2$ are Riemann integrable, their oscillation on the square $r^{-1}Q_{(k)}$ is at most $\tau$ for all but $o(r^2)$ of the indices $k$. At the centre $x_k$ of this square at least one of them vanishes. So for the other indices the term with the index $k$ is $\ell^2\bigl(\tilde a_\ell^{\eps_1}(\theta w_1(x_k))+\tilde a_\ell^{\eps_2}(\theta w_2(x_k))\bigr)$ up to an error that is small with $\tau$. The sum of these numbers is $r^2$ times a Riemann sum for $\Lambda_\ell(\theta)$. This proves (i); clearly $\Lambda_\ell$ is differentiable.
+
+Lemma~\ref{lem:GE} for $w_1=\one_{[0,1]^2}$ and $w_2=0$ shows that the limit in (a) exists and that $p_\eps(s)=\lim_\ell\tilde a_\ell^\eps(s)$. By convexity the convergence is locally uniform in $s$. So in the general case $\Lambda_\ell(\theta)$ tends to $\Lambda(\theta)$, and (b) follows from Lemma~\ref{lem:GE}.
+\end{proof}
+
+\subsection{Existence of the limit, and the case \texorpdfstring{$s<-2/\pi$}{s<-2/pi}}\label{ssec:exist}
+For $s\in\R$, $L>0$ and $0\le\eps\le1$ let $a_L^\eps(s)=L^{-2}\cL^\eps(s\one_{[0,L]^2})$ and $a_L=a_L^0$. These are convex functions of $s$ that vanish at $0$, and $a_L\ge0$.
+
+\emph{The case $s<0$.} Let $0\le\eps\le1$ and $\ell>0$. A square of side $L$ contains $\nu^2$ disjoint squares of side $\ell$, $\nu=\lfloor L/\ell\rfloor$. By Lemma~\ref{lem:corr}(a) with $w=0$, applied several times, and since $\cL^\eps(s\one_B)\ge sm_\eps|B|$ for the rest $B$ of the square, we have $L^2a_L^\eps(s)\ge\nu^2\ell^2a_\ell^\eps(s)-|s|m_\eps(L^2-\nu^2\ell^2)$. It follows that
+\begin{equation}\label{eq:sup}
+p(s):=\lim_{L\to\infty}a_L(s)=\sup_{L>0}a_L(s)\in[0,\infty],\qquad p_\eps(s)=\sup_{L>0}a_L^\eps(s)\qquad(s<0,\ 0<\eps\le1).
+\end{equation}
+If $\eps$ decreases to $0$, then $a_L^\eps(s)$ increases to $a_L(s)$ for $s<0$. Two suprema may be interchanged, so
+\begin{equation}\label{eq:up}
+p_\eps(s)\uparrow p(s)\quad\text{as }\eps\downarrow0\qquad(s<0).
+\end{equation}
+
+\emph{The case $s>0$.} Lemma~\ref{lem:copy}(a) for $b=s\one_{[0,L]^2}$ gives $a_L(s)\le a_L^\eps(s)\le a_L(s)+s(\delta+\frac12C_\delta^2\eps^2)$ if $\eps\le1/C_\delta$. Let $L\to\infty$. By Proposition~\ref{prop:reg}(a) the upper and the lower limit of $a_L(s)$ are finite and differ by at most $s(\delta+\frac12C_\delta^2\eps^2)$. Let $\eps\to0$ and then $\delta\to0$. We see that $p(s)=\lim_{L\to\infty}a_L(s)$ exists and is finite, and that
+\begin{equation}\label{eq:down}
+p(s)\le p_\eps(s)\le p(s)+s\bigl(\delta+\tfrac12C_\delta^2\eps^2\bigr)\quad(s\ge0,\ \eps\le1/C_\delta);\qquad\text{so}\quad p_\eps(s)\to p(s)\quad(\eps\to0).
+\end{equation}
+
+So $p:\R\to[0,\infty]$ is defined and convex, and $p(0)=0$.
+
+\emph{The case $s<-\frac2\pi$.} Let $0<\tau<1$, $0<\delta<1$, $\varrho\ge1$ and $N=\lceil(1+\delta)\varrho^2\rceil$. Let $\QQ$ be the law under which the $\zeta_k$ are independent, $\zeta_k$ has the law of $\sqrt\tau\,\xi$ for $k<N$, and the law of $\xi$ for $k\ge N$. Its relative entropy with respect to $\PP$ is $N(\tau-1-\log\tau)$. Under $\QQ$ the variance of $\Fh(z)$ is $\tau+(1-\tau)\PP\{\Poi(|z|^2)\ge N\}\le\tau+e^{-c(\delta)\varrho^2}$ for $|z|\le\varrho$, so that $\E_\QQ U(z)\le\frac12\log(\tau+e^{-c(\delta)\varrho^2})$. Since $\log\E\,e^X\ge\E_\QQ X-H(\QQ|\PP)$, we get
+\[
+\cL(s\one_{D_\varrho})\ge\frac{\pi|s|\varrho^2}2\log\frac1{\tau+e^{-c(\delta)\varrho^2}}-N(\tau-1-\log\tau).
+\]
+A square of side $2\varrho$ contains a translate of $D_\varrho$, so $4a_{2\varrho}(s)\ge\varrho^{-2}\cL(s\one_{D_\varrho})$ by Lemma~\ref{lem:corr}(a). Let $\varrho\to\infty$ and then $\delta\to0$. We obtain $4p(s)\ge(\frac{\pi|s|}2-1)\log\frac1\tau+1-\tau$ for every $\tau\in(0,1)$, and hence $p(s)=\infty$.
+
+\subsection{The upper bound for \texorpdfstring{$p$}{p} on \texorpdfstring{$[-2/\pi,0]$}{[-2/pi,0]}}\label{ssec:upper}
+Let $-\frac2\pi<s<0$ and $\tau=1+\frac{\pi s}2\in(0,1)$. Let $N\ge3$, $n=N-1$, $R=\sqrt N$, and let $F_N$ be the Taylor polynomial of Lemma~\ref{lem:copy}(b), which has the degree $n$. By this lemma
+\begin{equation}\label{eq:FN}
+\cL(s\one_{D_R})\le\frac{s\gamma\pi N}2+\log\E\,e^{-2\beta I(\zeta)},\qquad I(\zeta)=\frac1{\pi N}\int_{D_R}\log|\Fh_N|\,dA,\quad\beta=\frac{\pi|s|N}2=(1-\tau)N .
+\end{equation}
+Let $\zeta=(\zeta_0,\dots,\zeta_n)=|\zeta|\,\omega$. Then $I(\zeta)=\log|\zeta|+I(\omega)$, the variables $|\zeta|$ and $\omega$ are independent, and $|\zeta|^2$ has the Gamma law with the parameter $N$. By Jensen's inequality, since $\beta<N$,
+\begin{equation}\label{eq:SN}
+\E\,e^{-2\beta I(\zeta)}\le\frac{\Gamma(N-\beta)}{\Gamma(N)}\,\Sigma_N^{\beta/N},\qquad\Sigma_N=\E\,e^{-2N\,I(\omega)} .
+\end{equation}
+
+\emph{The number $\Sigma_N$.} Let $F_N=\alpha T$, where the polynomial $T(z)=\sum_{k\le n}t_kz^k$ is monic and has the zeros $z_1,\dots,z_n$, and let $\|T\|^2=\sum_kk!\,|t_k|^2$. Then $\zeta_k=\sqrt{k!}\,\alpha t_k$ and $|\zeta|=|\alpha|\,\|T\|$. The map $(\alpha,z_1,\dots,z_n)\mapsto\zeta$ is $n!$ to $1$, and its real Jacobian is $|\alpha|^{2n}\prod_{k\le n}k!\prod_{i<j}|z_i-z_j|^2$. We integrate over $\alpha$ and use $\int|\alpha|^{2n}e^{-|\alpha|^2\|T\|^2}dA(\alpha)=\pi\,n!\,\|T\|^{-2N}$. So for every non-negative function $g$ of the zeros
+\[
+\E\,g=\pi^{-n}\prod_{k=0}^nk!\int_{\C^n}\prod_{i<j}|z_i-z_j|^2\,\|T\|^{-2N}\,g\ dA(z_1)\cdots dA(z_n).
+\]
+We have $I(\omega)=\frac1{\pi N}\int_{D_R}\log|T(z)e^{-|z|^2/2}|\,dA-\log\|T\|$. So $e^{-2NI(\omega)}$ contains the factor $\|T\|^{2N}$, and \emph{the norm cancels}. Moreover $\frac2\pi\int_{D_R}\frac12|z|^2dA=\frac12N^2$ and
+\[
+\frac2\pi\int_{D_R}\log|z-w|\,dA(z)=V(w):=\begin{cases}|w|^2-N+N\log N&(|w|^2\le N),\\N\log|w|^2&(|w|^2\ge N).\end{cases}
+\]
+Hence, by the orthogonality of the monomials with respect to a radial weight,
+\[
+\Sigma_N=\pi^{-n}\prod_{k=0}^nk!\ e^{N^2/2}\int\prod_{i<j}|z_i-z_j|^2\prod_ie^{-V(z_i)}dA(z_i)=\pi^{-n}\prod_{k=0}^nk!\ e^{N^2/2}\,n!\prod_{k=0}^{n-1}h_k,
+\]
+where, for $k\le n-1=N-2$,
+\[
+h_k=\int_\C|w|^{2k}e^{-V(w)}dA=\pi\Bigl(\frac{e^N}{N^N}\int_0^Nt^ke^{-t}dt+\frac{N^{k+1-N}}{N-1-k}\Bigr)\le\pi\frac{e^N}{N^N}\,k!\,(1+x_k),\qquad x_k=\frac{N^{k+1}e^{-N}}{k!\,(N-1-k)} .
+\]
+With $j=N-1-k\ge1$ we have $x_k=\frac{k+1}j\PP\{\Poi(N)=N-j\}\le Ne^{-j^2/(2N)}$. So $x_k\le N$ for all $k$, and the sum of the numbers $x_k$ with $j\ge N^{2/3}$ tends to $0$; therefore $\sum_k\log(1+x_k)=o(N)$. Since $\sum_{k<N}\log k!=\frac{N^2}2\log N-\frac{3N^2}4+\frac N2\log2\pi+O(\log N)$, we get
+\[
+\log\Sigma_N\le2\sum_{k<N}\log k!+\frac{N^2}2+N(N-1)(1-\log N)+o(N)=N\log N+N(\log2\pi-1)+o(N).
+\]
+
+\emph{Conclusion.} By Stirling's formula $\log\frac{\Gamma(N-\beta)}{\Gamma(N)}=N(\tau\log\tau-\tau+1)-\beta\log N+o(N)$. We insert this in \eqref{eq:SN} and \eqref{eq:FN}. The terms with $\log N$ cancel, and since $\beta/N=1-\tau=\frac{\pi|s|}2$,
+\[
+\limsup_{N\to\infty}\frac1{\pi N}\,\cL(s\one_{D_{\sqrt N}})\le q(s)+\frac{|s|}2(\log2\pi-1-\gamma).
+\]
+The disc $D_{\sqrt N}$ contains disjoint squares of side $\ell$ that cover all of it except for an area of $O(\ell\sqrt N)$. So by Lemma~\ref{lem:corr}(a) the left side is at least $a_\ell(s)$ for every $\ell$, and hence at least $p(s)$. This is \eqref{eq:pupper} for $-\frac2\pi<s\le0$.
+
+\emph{The end point.} The functions $a_L$ and $p$ are convex and non-negative and vanish at $0$, so they are non-increasing on $(-\infty,0]$. Let $p^+$ be the limit of $p(s)$ as $s\downarrow-\frac2\pi$; it is finite by \eqref{eq:pupper}. By Fatou's lemma $a_L(-\frac2\pi)\le\liminf_{s\downarrow-2/\pi}a_L(s)\le p^+$ for every $L$. So $p(-\frac2\pi)\le p^+$ by \eqref{eq:sup}, and the opposite inequality is clear. Hence $p$ is finite and continuous on $[-\frac2\pi,\infty)$, and \eqref{eq:pupper} holds at the end point, too.
+
+\subsection{The derivative at \texorpdfstring{$0$}{0}}\label{ssec:zero}
+We show that
+\begin{equation}\label{eq:small}
+p(s)\le Cs^2\log\frac1{|s|}\qquad\bigl(0<|s|\le\tfrac1{10}\bigr).
+\end{equation}
+Let $a=4\log\frac1{|s|}\ge9$ in Lemma~\ref{lem:lattice}, so that $\eta_a=5s^2$. A translate of $\sqrt a\,\Z^2$ has at most $n_L=a^{-1}(L+2\sqrt a)^2$ points in $[0,L]^2$. By \eqref{eq:jensen}, \eqref{eq:lattice} and $\E|\xi|^{sa}=\Gamma(1+\frac{sa}2)$ the number $L^2a_L(s)$ is at most $n_L$ times the maximum of $0$ and
+\[
+\log\frac{\nu_+}{\nu_-}+\frac{sa}2\log\nu_++\log\Gamma\Bigl(1+\frac{sa}2\Bigr)+\frac{\gamma sa}2 .
+\]
+Here $|\frac{sa}2|=2|s|\log\frac1{|s|}<\frac12$, and $\log\Gamma(1+x)+\gamma x\le Cx^2$ for $|x|\le\frac12$. So this is at most $C(s^2+s^2a^2)\le Cs^2a^2$, and \eqref{eq:small} follows if we divide by $L^2$ and let $L\to\infty$.
+
+\subsection{The convexity of \texorpdfstring{$p-q$}{p-q}}\label{ssec:convex}
+Let $R\ge1$, $D=D_R$ and $N=\lceil R^2+R^{1.6}\rceil$, and let $\Fh_N$ be as in Lemma~\ref{lem:copy}(b). All limits below are for $R\to\infty$. We first note that for $0<\eps\le1$ and $s\in\R$
+\begin{equation}\label{eq:trunc}
+\frac1{|D|}\log\E\exp\Bigl(s\int_D\psi_\eps(\Fh_N)\,dA\Bigr)\to p_\eps(s).
+\end{equation}
+For $\Fh$ in place of $\Fh_N$ this is Proposition~\ref{prop:reg}(b) with $w_1=\one_{D_1}$ and $w_2=0$. For $z\in D$ the variance of $\Fh(z)-\Fh_N(z)$ is $\PP\{\Poi(|z|^2)\ge N\}\le v:=\exp(-cR^{1.2})$. By Jensen's inequality and since $\E\,e^{x|\xi|}\le2e^{x^2/2}$, we have $\E\exp(\lambda\int_D|\Fh-\Fh_N|\,dA)\le2\exp(\frac12\lambda^2|D|^2v)\le3$ for every fixed $\lambda$ and all large $R$. Since $\psi_\eps$ is Lipschitz, \eqref{eq:trunc} follows by H\"older's inequality with an exponent that tends to $1$, and the continuity of $p_\eps$.
+
+\emph{Polar coordinates.} Let $\rho^2=\frac1N\sum_{k<N}|\zeta_k|^2$ and $G=F_N/\rho$. The variable $\rho$ and the random function $G$ are independent. Put $\Gh(z)=G(z)e^{-|z|^2/2}$ and
+\[
+M(s,\eta)=\log\E\exp\Bigl(s\int_D\psi_\eta(\Gh)\,dA\Bigr)\qquad(s\in\R,\ \eta>0).
+\]
+This is finite, because $|\Gh|^2\le N$. We have $\psi_\eps(\rho v)=\log\rho+\psi_{\eps/\rho}(v)$, and therefore
+\begin{equation}\label{eq:polar}
+\E\exp\Bigl(s\int_D\psi_\eps(\Fh_N)\,dA\Bigr)=\E\bigl[\rho^{s|D|}\,e^{M(s,\eps/\rho)}\bigr].
+\end{equation}
+The derivative of $\psi_\eta(v)$ with respect to $\log\eta$ lies in $[0,1]$. So $M(s,\eta)$ is a non-decreasing function of $\eta$ for $s\ge0$ and a non-increasing one for $s\le0$, and $|M(s,\eta)-M(s,\eta')|\le|s|\,|D|\,|\log\frac\eta{\eta'}|$.
+
+Let $s>-\frac2\pi$. Since $N\rho^2$ has the Gamma law with the parameter $N$ and $N/|D|\to\frac1\pi$, Stirling's formula gives
+\[
+\frac1{|D|}\log\E\,\rho^{s|D|}=\frac1{|D|}\log\frac{\Gamma(N+\frac12s|D|)}{N^{s|D|/2}\,\Gamma(N)}\to q(s).
+\]
+Let $B\ge1$. We have $\E[\rho^{s|D|};\rho>B]\le B^{-|D|}\,\E\,\rho^{(s+1)|D|}$, and $\E[\rho^{s|D|};\rho<\frac1B]\le B^{-\sigma|D|}\,\E\,\rho^{(s-\sigma)|D|}$ for $0<\sigma<s+\frac2\pi$. So we can choose $B=B(s)$ such that $\frac1{|D|}\log\E[\rho^{s|D|};\frac1B\le\rho\le B]\to q(s)$.
+
+Let $s\le0$. For $\rho\ge\frac1B$ we have $M(s,\eps/\rho)\ge M(s,B\eps)$. For $\rho\le B$ we have $M(s,\eps/\rho)\le M(s,\eps/B)$, and for $\rho>B$ we have $\rho^{s|D|}e^{M(s,\eps/\rho)}\le\rho^{s|D|}(\rho/B)^{|s||D|}e^{M(s,\eps/B)}\le e^{M(s,\eps/B)}$. Hence, as $q\ge0$, the expression \eqref{eq:polar} lies between
+\[
+e^{M(s,B\eps)+|D|(q(s)+o(1))}\qquad\text{and}\qquad e^{M(s,\eps/B)}\bigl(\E\,\rho^{s|D|}+1\bigr)=e^{M(s,\eps/B)+|D|(q(s)+o(1))}.
+\]
+For $s\ge0$ the same argument shows that it lies between the same two expressions in the opposite order. Let $m(s,\eta)$ be the upper limit of $|D|^{-1}M(s,\eta)$. By \eqref{eq:trunc} we have, for all small $\eta>0$,
+\[
+p_{B\eta}(s)-q(s)\le m(s,\eta)\le p_{\eta/B}(s)-q(s)\quad(s\le0),\qquad p_{\eta/B}(s)-q(s)\le m(s,\eta)\le p_{B\eta}(s)-q(s)\quad(s\ge0).
+\]
+Now let $\eta\to0$. By \eqref{eq:up} and \eqref{eq:down} we get $m(s,\eta)\to p(s)-q(s)$ for every $s>-\frac2\pi$. For fixed $\eta$ the function $m(\,\cdot\,,\eta)$ is convex, as an upper limit of convex functions. So $p-q$ is convex on $(-\frac2\pi,\infty)$.
+
+\subsection{The value at the critical point}\label{ssec:critical}
+We show that \eqref{eq:pupper} is an equality at $s=-\frac2\pi$. We need the following lemma, because $\cL(s\one_D)$ will be estimated for a fixed disc.
+
+\begin{lemma}\label{lem:disc}
+For $s<0$ and every disc $D$ we have $\cL(s\one_D)\le|D|\,p(s)$.
+\end{lemma}
+
+\begin{proof}
+We write $\cL_E$ for $\cL(s\one_E)$. Lemma~\ref{lem:corr}(a) with $w=|s|\one_{A\cap B}$, $w'=|s|\one_A$ and $a=|s|\one_{B\setminus A}$ says that $\cL_A+\cL_B\le\cL_{A\cup B}+\cL_{A\cap B}$. By induction on the number of sets we get $\sum_i\cL_{A_i}\le\sum_{j\ge1}\cL_{E_j}$ for bounded Borel sets $A_1,\dots,A_m$, where $E_j$ is the set of the points that belong to at least $j$ of the sets $A_i$: if a set $A$ is added, we replace the pair $E_1,A$ by $E_1\cup A,E_1\cap A$, then the pair $E_2,E_1\cap A$ by $E_2\cup(E_1\cap A),E_2\cap A$, and so on. We apply this to the translates $D+y$, $y\in t\Z^2\cap[0,M]^2$, where $t>0$. There are at least $(M/t)^2$ of them, and each point belongs to at most $k_t$ of them, where $t^2k_t\to|D|$ as $t\to0$. The sets $E_j$ are contained in a square of side $M+C(D)$. So $(M/t)^2\cL_D\le k_t(M+C(D))^2p(s)$ by \eqref{eq:sup}. Let $M\to\infty$ and then $t\to0$.
+\end{proof}
+
+\begin{proposition}\label{prop:critical}
+There is an absolute constant $C$ such that $p(s)\ge\frac1\pi(\log2\pi-\gamma)-C\tau\bigl(1+\log\frac1\tau\bigr)$ for $-\frac2\pi<s<0$ and $\tau=1+\frac{\pi s}2$.
+\end{proposition}
+
+\begin{proof}
+Since $p\ge0$, we may assume that $\tau$ is small. Let $N=\lceil\tau^{-6}\rceil$, $n=N-1$, $R=(1-\tau)\sqrt N$, $D=D_R$ and
+\[
+\beta=\frac{|s||D|}2=(1-\tau)^3N,\qquad K=N-\beta,\qquad\text{so that}\quad\tau N\le K\le3\tau N .
+\]
+As in Section~\ref{ssec:upper} we write $F_N=\alpha T$ with a monic polynomial $T$ of degree $n$, $z_1,\dots,z_n$ for its zeros, and $\|T\|$ for its norm; $V$ is the function defined there. Let $\widehat T(z)=T(z)e^{-|z|^2/2}$.
+
+\emph{Step 1: the tail.} The function $F-F_N$ is independent of $F_N$, and for $|z|\le R$ the variance of $\Fh(z)-\Fh_N(z)$ is at most $\PP\{\Poi(R^2)\ge N\}\le v:=e^{-c\tau^2N}$. By Lemma~\ref{lem:psi}(b) the mean of $\log|\Fh(z)|$ over $F-F_N$ is at most $\frac12\log(|\Fh_N(z)|^2+v)$. Since $s<0$, Jensen's inequality gives
+\begin{equation}\label{eq:tail}
+\cL(s\one_D)\ge\frac{s\gamma|D|}2+\log\E\exp\Bigl(s\int_D\log|\Fh_N|\,dA-Y\Bigr),\qquad Y=\frac{|s|}2\int_D\log\bigl(1+v|\Fh_N|^{-2}\bigr)dA .
+\end{equation}
+
+\emph{Step 2: the critical process.} Let $\mu$ be the probability measure on the set $B_N=\{(z_1,\dots,z_n)\in\C^n:|z_i|^2\le4N\}$ with the density proportional to $\prod_{i<j}|z_i-z_j|^2\prod_ie^{-V(z_i)}$, and let
+\[
+\Sigma_N'=\pi^{-n}\prod_{k=0}^nk!\ e^{N^2/2}\int_{B_N}\prod_{i<j}|z_i-z_j|^2\prod_ie^{-V(z_i)}dA(z_i).
+\]
+Let $\E_\mu$ be the expectation if $(z_i)$ has the law $\mu$ and $\alpha$ is chosen such that $|\alpha|^2\|T\|^2$ is independent of $(z_i)$ and has the Gamma law with the parameter $K$. The measure $d\varpi=\frac1{2K}\bigl(\frac2\pi\one_{D_{\sqrt N}}-|s|\one_D\bigr)dA$ is a probability measure on $D_{\sqrt N}$, since $2N-|s||D|=2K$, and
+\[
+s\int_D\log|\widehat T|\,dA=-\frac2\pi\int_{D_{\sqrt N}}\log|\widehat T|\,dA+2K\int\log|\widehat T|\,d\varpi=\frac{N^2}2-\sum_iV(z_i)+2K\int\log|\widehat T|\,d\varpi .
+\]
+We integrate over $\alpha$ as in Section~\ref{ssec:upper}, now with the additional factor $|\alpha|^{s|D|}=|\alpha|^{-2\beta}$, restrict the integral over $(z_i)$ to $B_N$ and use Jensen's inequality. This gives
+\begin{equation}\label{eq:trial}
+\E\exp\Bigl(s\int_D\log|\Fh_N|\,dA-Y\Bigr)\ge\frac{\Gamma(K)}{\Gamma(N)}\,\Sigma_N'\,\exp\Bigl(-K\,\E_\mu\Bigl[\log\|T\|^2-2\int\log|\widehat T|\,d\varpi\Bigr]-\E_\mu Y\Bigr).
+\end{equation}
+
+\emph{Step 3: estimates for the critical process.} We show that, with absolute constants,
+\begin{enumerate}
+\item[(i)] $\log\Sigma_N'\ge N\log N+N(\log2\pi-1)-C\log N$;
+\item[(ii)] $\E_\mu\|T\|^2\le CN^2\,N^Ne^{-N}$, and hence $\E_\mu\log\|T\|^2\le N\log N-N+C\log N$;
+\item[(iii)] $\E_\mu\log|\widehat T(z)|\ge\frac12(N\log N-N)-C\log N$ for $|z|^2\le N$;
+\item[(iv)] $\E_\mu|\widehat T(z)|^{-2\sigma}\le C\exp\bigl(-\sigma(N\log N-N)+C\sigma\log N+C\sigma^2N\bigr)$ for $|z|^2\le N$ and $0<\sigma\le\frac14$.
+\end{enumerate}
+For $0\le k\le n$ let $h_k'=\int_{D_{2\sqrt N}}|w|^{2k}e^{-V(w)}dA$, let $w_k$ be a random point in $D_{2\sqrt N}$ with the density $|w|^{2k}e^{-V(w)}/h_k'$, and let $g_k$ have the Gamma law with the parameter $k+1$. Since $x-N\log x\ge N-N\log N$ for $x>0$, we have $e^{-V(w)}\ge e^NN^{-N}e^{-|w|^2}$ for all $w$, with equality for $|w|^2\le N$. So $h_k'\ge\pi e^NN^{-N}k!\,(1-e^{-cN})$, and
+\begin{equation}\label{eq:gammacomp}
+\PP\{|w_k|^2\le t\}\le(1+2e^{-cN})\,\PP\{g_k\le t\}\quad(0\le t\le N),\qquad\sum_{k<n}\PP\{g_k\le t\}=\sum_{k<n}\PP\{\Poi(t)\ge k+1\}\le t .
+\end{equation}
+
+(i) We have $\Sigma_N'=\pi^{-n}\prod_{k\le n}k!\,e^{N^2/2}\,n!\prod_{k<n}h_k'$. We insert the lower bound for $h_k'$ and compute as in Section~\ref{ssec:upper}.
+
+(ii) The product $\prod_{i<j}|z_i-z_j|^2\,|T(z)|^2$ is the square of the modulus of the Vandermonde determinant of $z_1,\dots,z_n,z$. By the orthogonality of the monomials this gives $\E_\mu|T(z)|^2=h_n'\sum_{k\le n}|z|^{2k}/h_k'$. So $\E_\mu\|T\|^2=h_n'\sum_{k\le n}k!/h_k'\le CN\,N^Ne^{-N}h_n'$, and $h_n'\le\pi(e^NN^{-N}n!+\log4)$.
+
+(iii) Let $y=|z|^2$. The sum of the densities of the points $w_k$, $k<n$, is the density of the expected number of the points $z_i$, and the mean of $\log|z-w|$ over the argument of $w$ is $\log\max(|z|,|w|)$. Hence, by \eqref{eq:gammacomp},
+\begin{align*}
+\E_\mu\log|T(z)|&=\frac12\sum_{k<n}\E\log\max(y,|w_k|^2)\ge\frac12\sum_{k<n}\Bigl(\log N-\int_y^N\PP\{|w_k|^2\le t\}\,\frac{dt}t\Bigr)\\
+&\ge\frac12\bigl(n\log N-(1+2e^{-cN})(N-y)\bigr).
+\end{align*}
+We subtract $\frac12y$.
+
+(iv) For every Borel function $u\ge0$ the expectation of $\prod_iu(z_i)$ is the determinant of the positive semidefinite matrix with the entries $(h_j'h_k')^{-1/2}\int_{D_{2\sqrt N}}u\,w^j\bar w^ke^{-V}dA$, $j,k<n$. By Hadamard's inequality it is at most $\prod_{k<n}\E\,u(w_k)$. Let $u(w)=|z-w|^{-2\sigma}$. The mean of $u$ over the argument of $w$ is at most $(1+C\sigma^2)\max(|z|,|w|)^{-2\sigma}$. Let $X_k=\log\max(y,\min(g_k,N))$. By \eqref{eq:gammacomp} we have $\E\max(y,|w_k|^2)^{-\sigma}\le(1+2e^{-cN})\,\E\,e^{-\sigma X_k}$. The variable $X_k$ is a Lipschitz function of $\log g_k$ with the constant $1$, and the moments of $g_k/(k+1)$ of the orders $\pm\frac12$ are bounded independently of $k$. So, if $X_k'$ is an independent copy of $X_k$, then $\E\,e^{-\sigma(X_k-\E X_k)}\le\E\,e^{-\sigma(X_k-X_k')}=\E\cosh(\sigma(X_k-X_k'))\le1+C\sigma^2$. As in (iii), $\sum_{k<n}\E X_k\ge n\log N-(N-y)$. Together $\E_\mu|T(z)|^{-2\sigma}\le C\exp(-\sigma(n\log N-N+y)+C\sigma^2N)$. We multiply this by $e^{\sigma y}$.
+
+\emph{Step 4: $\E_\mu Y\le1$ if $\tau$ is small.} Let $0<\sigma\le\frac14$. We have $\log(1+x)\le\frac2\sigma x^{\sigma/2}$ for $x\ge0$, and $|\Fh_N|^{-\sigma}=(|\alpha|\|T\|)^{-\sigma}\,\|T\|^\sigma\,|\widehat T|^{-\sigma}$. The first factor is independent of the other two and has a bounded mean. By the Cauchy--Schwarz inequality, (ii) and (iv) we get $\E_\mu|\Fh_N(z)|^{-\sigma}\le C\exp(C\sigma\log N+C\sigma^2N)$ for $z\in D$, and therefore
+\[
+\E_\mu Y\le\frac{CN}\sigma\exp\Bigl(-\frac c2\,\sigma\tau^2N+C\sigma\log N+C\sigma^2N\Bigr).
+\]
+We choose $\sigma=c_1\tau^2$ with a small absolute constant $c_1$. Since $N\ge\tau^{-6}$, the right side tends to $0$ as $\tau\to0$.
+
+\emph{Conclusion.} By (ii) and (iii) the first expectation on the right side of \eqref{eq:trial} is at most $C\log N$. We have $\log\Gamma(K)\ge0$ and $\log\Gamma(N)\le N\log N-N$. So by (i) the logarithm of the right side is at least $N\log2\pi-CK\log N$, and by Lemma~\ref{lem:disc} and \eqref{eq:tail}, since $\frac12s|D|=-\beta\ge-N$ and $K\le3\tau N$,
+\[
+|D|\,p(s)\ge\cL(s\one_D)\ge N(\log2\pi-\gamma)-C\tau N\log N .
+\]
+Since $|D|\le\pi N$ and $\log N\le C(1+\log\frac1\tau)$, the proposition follows.
+\end{proof}
+
+The proposition and the continuity of $p$ show that $p(-\frac2\pi)\ge\frac1\pi(\log2\pi-\gamma)$, so \eqref{eq:pupper} is an equality at this point. Since $p$ is convex, the one-sided derivatives satisfy
+\[
+p'_\pm(s)\ge\frac{p(s)-p(-2/\pi)}{s+2/\pi}\ge-C\Bigl(1+\log\frac1\tau\Bigr)\qquad\Bigl(-\frac2\pi<s<0,\ \tau=1+\frac{\pi s}2\Bigr).
+\]
+This is \eqref{eq:pprimelower}.
+
+\subsection{Regularity}\label{ssec:regular}
+Let $I\subset(-\frac2\pi,0)$ be a compact interval. The constants $C(I)$ depend only on $I$. For $s\in I$, $0<\eps\le1$ and a square $Q$ let $\PP_s^{Q,\eps}$ be the probability with the density $\exp(s\int_Q\psi_\eps(\Fh)\,dA-\cL^\eps(s\one_Q))$ with respect to $\PP$, and let $\E_s^{Q,\eps}$ and $\Var_s^{Q,\eps}$ be the expectation and the variance.
+
+\begin{lemma}\label{lem:density}
+For all $s\in I$, $0<\eps\le1$, all squares $Q$ and all $z\in\C$ the law of $\Fh(z)$ under $\PP_s^{Q,\eps}$ has a density with respect to $dA$ that is bounded by $C(I)$.
+\end{lemma}
+
+\begin{proof}
+For a finite set $S\subset\C$ the vector $(\Fh(l))_{l\in S}$ has under $\PP_s^{Q,\eps}$ a bounded and continuous density. Let $\Theta_Q(S)$ be its value at $0$. By \eqref{eq:mixture} the density is a limit of mixtures of centred Gaussian densities, so it is largest at $0$. We have to show that $\Theta_Q(\{z\})\le C(I)$.
+
+\emph{Monotonicity.} We claim that
+\begin{equation}\label{eq:theta}
+\Theta_Q(S)\le\Theta_{Q'}(S)\ \text{ if }Q\subset Q',\qquad\Theta_Q(S)\,\Theta_Q(S')\le\Theta_Q(S\cup S')\ \text{ if }S\cap S'=\emptyset .
+\end{equation}
+For $0<\alpha<2$ let $\Theta_Q^\alpha(S)=(1-\frac\alpha2)^{|S|}\,\E_s^{Q,\eps}\prod_{l\in S}|\Fh(l)|^{-\alpha}$. The inequality \eqref{eq:increments} for the values of $\Fh$ at the points of a fine grid and at the points of $S\cup S'$ gives \eqref{eq:theta} for $\Theta^\alpha$ in place of $\Theta$; here the numbers $\eps_i$ that belong to the points of $S\cup S'$ tend to $0$. If $\alpha$ increases to $2$, then the measures $(1-\frac\alpha2)|v|^{-\alpha}dA(v)$ tend to $\pi$ times the unit mass at $0$, and $\Theta_Q^\alpha(S)\to\pi^{|S|}\Theta_Q(S)$.
+
+\emph{Points of a sparse lattice.} We choose $H\ge3$ so large that $\delta:=1-\frac\pi{H^2}\ge\frac{\pi|s|}2$ for all $s\in I$. Let $S$ be a finite subset of $H\Z^2$, and let $Q'$ be a square of side $M\ge1$. We claim that
+\begin{equation}\label{eq:sparse}
+\Theta_{Q'}(S)\le e^{C(I)M^2} .
+\end{equation}
+Let $\boldsymbol\sigma$ be the Weierstrass sigma function of the lattice $H\Z^2$. It is an entire function with simple zeros at the points of the lattice. By Legendre's relation and the symmetry $\boldsymbol\sigma(iz)=i\boldsymbol\sigma(z)$ the function $\varkappa(z)=|\boldsymbol\sigma(z)|e^{-\pi|z|^2/(2H^2)}$ is periodic with respect to the lattice. So $\varkappa\le C_H$, and $\log\varkappa$ is locally integrable. Let $F_S$ be a random function whose law is that of $F$ under the condition that $F=0$ on $S$. This is a Gaussian function. Its covariance $K_S(z,w)$ is the reproducing kernel of the space of all entire functions $f$ with $f=0$ on $S$ and $\|f\|^2=\frac1\pi\int|f|^2e^{-|z|^2}dA<\infty$. For an entire function $G$ we have
+\[
+\|\boldsymbol\sigma G\|^2=\frac1\pi\int_\C|G|^2\varkappa^2e^{-\delta|z|^2}dA\le C_H^2\,\frac1\pi\int_\C|G|^2e^{-\delta|z|^2}dA ,
+\]
+and the last expression without $C_H^2$ is the square of a norm with the reproducing kernel $\delta e^{\delta z\bar w}$. It follows that $C_H^2K_S(z,w)-\delta\,\boldsymbol\sigma(z)\overline{\boldsymbol\sigma(w)}\,e^{\delta z\bar w}$ is a positive semidefinite kernel. The second kernel is the covariance of the function $\sqrt\delta\,\boldsymbol\sigma(z)F(\sqrt\delta z)$, and the modulus of this function, multiplied by $e^{-|z|^2/2}$, is $\sqrt\delta\,\varkappa(z)|\Fh(\sqrt\delta z)|$. Exponential moments with a negative weight are non-increasing functions of the covariance, as in Lemma~\ref{lem:copy}(b). So, as $s<0$ and $\psi_\eps\ge\psi_0$,
+\[
+\E\exp\Bigl(s\int_{Q'}\psi_\eps(\Fh_S)\,dA\Bigr)\le\exp\Bigl(s\int_{Q'}\log\frac{\sqrt\delta\,\varkappa}{C_H}\,dA\Bigr)\,\exp\bigl(\cL(\tfrac s\delta\one_{\sqrt\delta Q'})\bigr)\le e^{C(I)(M^2+1)},
+\]
+because $-\frac2\pi\le\frac s\delta<0$, and $\cL(\frac s\delta\one_{\sqrt\delta Q'})\le\delta M^2p(\frac s\delta)$ by \eqref{eq:sup}. The number $\Theta_{Q'}(S)$ is the left side of this inequality, divided by $\exp(\cL^\eps(s\one_{Q'}))\ge e^{sm_\eps M^2}$, and multiplied by the density of $(\Fh(l))_{l\in S}$ under $\PP$ at $0$, which is at most $1$ by Lemma~\ref{lem:lattice}. This proves \eqref{eq:sparse}.
+
+\emph{Conclusion.} By \eqref{eq:theta} we can enlarge $Q$, and by the stationarity of $|\Fh|$ we may assume that $Q$ is centred at $0$ and $z=0$. Let $Q'$ be a square of side $M$ centred at $0$, and let $S$ be the set of all $l\in H\Z^2$ with $Q+l\subset Q'$. By stationarity, \eqref{eq:theta} and \eqref{eq:sparse}
+\[
+\Theta_Q(\{0\})^{|S|}=\prod_{l\in S}\Theta_{Q+l}(\{l\})\le\prod_{l\in S}\Theta_{Q'}(\{l\})\le\Theta_{Q'}(S)\le e^{C(I)M^2} .
+\]
+Since $|S|\ge\frac{M^2}{2H^2}$ for large $M$, we get $\Theta_Q(\{0\})\le e^{2H^2C(I)}$.
+\end{proof}
+
+\begin{lemma}\label{lem:variance}
+For $s\in I$, $0<\eps\le1$ and every square $Q$ we have $\Var_s^{Q,\eps}\bigl(\int_Q\psi_\eps(\Fh)\,dA\bigr)\le C(I)\,|Q|$.
+\end{lemma}
+
+\begin{proof}
+We first replace $F$ by $F_N$. Then $X=\int_Q\psi_\eps(\Fh_N)\,dA$ is a smooth plurisubharmonic function of $\zeta=(\zeta_0,\dots,\zeta_{N-1})\in\C^N$. Let $V(\zeta)=|\zeta|^2+|s|X(\zeta)$, let $\nu$ be the probability on $\C^N$ with the density proportional to $e^{-V}$, and let $\partial_k=\partial/\partial\zeta_k$. The complex Hessian of $V$ is at least the unit matrix. So by H\"ormander's theorem \cite{Ho} there is a function $u$ with $\bar\partial u=\bar\partial X$ and $\E_\nu|u|^2\le C\,\E_\nu\sum_k|\partial_kX|^2$. The function $X-u$ is entire and belongs to $L^2(\nu)$. Let $X_0$ be the orthogonal projection of $X$ to the closed subspace of the entire functions in $L^2(\nu)$. Since $X$ and $V$ are invariant under the maps $\zeta\mapsto e^{i\varphi}\zeta$, so is $X_0$. An entire function on $\C^N$ with this property is constant. Hence $\Var_\nu(X)\le\E_\nu|X-X_0|^2\le\E_\nu|u|^2\le C\,\E_\nu\sum_k|\partial_kX|^2$.
+
+We have $\partial_kV=\bar\zeta_k+|s|\partial_kX$. Integration by parts gives $\E_\nu\partial_k\bar\partial_kV=\E_\nu|\partial_kV|^2$ and $\E_\nu\zeta_k\partial_kV=1$. We sum over $k$:
+\[
+N+|s|\,\E_\nu\sum_k\partial_k\bar\partial_kX=\E_\nu|\zeta|^2+2|s|\,\E_\nu\sum_k\zeta_k\partial_kX+s^2\,\E_\nu\sum_k|\partial_kX|^2,\qquad\E_\nu|\zeta|^2+|s|\,\E_\nu\sum_k\zeta_k\partial_kX=N .
+\]
+Here $\sum_k\zeta_k\partial_kX=\frac12\int_Q|\Fh_N|^2(|\Fh_N|^2+\eps^2)^{-1}dA\ge0$. Therefore
+\[
+|s|\,\E_\nu\sum_k|\partial_kX|^2\le\E_\nu\sum_k\partial_k\bar\partial_kX=\int_Q\E|\Fh_N(z)|^2\ \E_\nu\frac{\eps^2}{2(|\Fh_N(z)|^2+\eps^2)^2}\,dA(z).
+\]
+Now let $N\to\infty$ with $\eps$ fixed. All functions $e^{sX}$ are bounded by the same constant, and we obtain
+\[
+\Var_s^{Q,\eps}\Bigl(\int_Q\psi_\eps(\Fh)\,dA\Bigr)\le\frac C{|s|}\int_Q\E_s^{Q,\eps}\frac{\eps^2}{2(|\Fh(z)|^2+\eps^2)^2}\,dA(z).
+\]
+Since $\int_\C\eps^2(|x|^2+\eps^2)^{-2}dA(x)=\pi$, the assertion follows from Lemma~\ref{lem:density}.
+\end{proof}
+
+\begin{proof}[End of the proof of Theorem~\ref{thm:p}]
+The function $p-q$ is convex on $(-\frac2\pi,\infty)$ and continuous on $[-\frac2\pi,\infty)$, so it is convex there. We have $p(0)=q(0)=0$, $q'(s)=\frac12\log(1+\frac{\pi s}2)$, and $p'(0)=q'(0)=0$ by \eqref{eq:small}. A convex function has a minimum at a point where its derivative vanishes. The other statements in (a) and (b) and the inequality \eqref{eq:pprimelower} were shown in Sections~\ref{ssec:exist}, \ref{ssec:upper} and~\ref{ssec:critical}. Let $I$ be as in Section~\ref{ssec:regular}. The second derivative of $a_L^\eps$ at $s\in I$ is $L^{-2}\Var_s^{Q,\eps}(\int_Q\psi_\eps(\Fh)\,dA)$ with $Q=[0,L]^2$. So by Lemma~\ref{lem:variance} the function $a_L^\eps(s)-C(I)s^2$ is concave on $I$. We let $L\to\infty$ and then $\eps\to0$ and see that $p(s)-C(I)s^2$ is concave on $I$. A convex function with this property is continuously differentiable in the interior of $I$, and its derivative is Lipschitz continuous there.
+\end{proof}
+
+The statements \eqref{eq:pprime} and the strict convexity of $p$ follow at once, since $q''>0$. We shall also use that $p(s)/s\to\infty$ as $s\to\infty$, because $p\ge q$.
+
+\section{Large deviations}\label{sec:ld}
+In this section $h\in C^2_0$ is real, $h\not\equiv0$, and $f=\frac1{2\pi}\Delta h=f_+-f_-$. So $\int f\,dA=0$, $\max f_-=\frac{A_+}{2\pi}$, $\max f_+=\frac{A_-}{2\pi}$, $r^2\,\nbar(r,h)=\int f_rU\,dA$ and $P(\theta)=\int p(\theta f)\,dA$. Since $p$ is bounded on compact subsets of $[-\frac2\pi,\infty)$ and $p(0)=0$, $P(\theta)$ is finite for $-\frac4{A_-}\le\theta\le\frac4{A_+}$. If $\theta$ is not in this interval, then $\theta f<-\frac2\pi$ on a non-empty open set and $P(\theta)=\infty$.
+
+\subsection{Upper bounds for the exponential moments}
+
+\begin{proposition}\label{prop:neg}
+Let $w$ be a Borel function with bounded support and $0\le w\le\frac2\pi$. Then $r^{-2}\cL(-w_r)\to\int_\C p(-w)\,dA$ as $r\to\infty$.
+\end{proposition}
+
+\begin{proof}
+\emph{Lower bound.} Let first $w$ be continuous. For a grid of squares $Q$ of side $\tau$ we have $w\ge\sum_Q(\min_Qw)\one_Q$, and so by Lemma~\ref{lem:corr}(a)
+\[
+\cL(-w_r)\ge\sum_Q\cL(-(\min_Qw)\one_{rQ}),\qquad\liminf_{r\to\infty}r^{-2}\cL(-w_r)\ge\sum_Q|Q|\,p(-\min_Qw).
+\]
+Let $\tau\to0$; since $p$ is continuous on $[-\frac2\pi,0]$, the right side tends to $\int p(-w)\,dA$. In the general case let $\chi_\delta$ be a mollifier. Since $\int(s*\chi)U\,dA=\int\chi(y)\int s(z-y)U(z)\,dA(z)\,dA(y)$ for a probability density $\chi$, Jensen's inequality and the stationarity of $U$ give $\cL(s*\chi)\le\cL(s)$. So $\cL(-w_r)\ge\cL(-(w*\chi_\delta)_r)$, and the lower limit of $r^{-2}\cL(-w_r)$ is at least $\int p(-w*\chi_\delta)\,dA$. For a sequence $\delta\to0$ we have $w*\chi_\delta\to w$ almost everywhere, and we can pass to the limit since $p$ is bounded and continuous on $[-\frac2\pi,0]$.
+
+\emph{Upper bound.} Let $Q$ be a square that contains the support of $w$, let $m\in\N$ and $\beta_j=\frac{2j}{\pi m}$, $E_j=\{\beta_{j-1}<w\le\beta_j\}$ and $w^{(j)}=\sum_{i\le j}\beta_i\one_{E_i}$ for $0\le j\le m$. So $w\le w^{(m)}\le w+\frac2{\pi m}$ on $Q$, and $w^{(m)}=0$ where $w=0$. For $1\le j\le m$ we have $w^{(j-1)}\le\beta_j\one_{Q\setminus E_j}$. By Lemma~\ref{lem:corr}(a) with $a=\beta_j\one_{rE_j}$ the increment of $\cL$ in the step from $w^{(j-1)}$ to $w^{(j)}=w^{(j-1)}+\beta_j\one_{E_j}$ is at most the increment in the step from $\beta_j\one_{Q\setminus E_j}$ to $\beta_j\one_Q$:
+\[
+\cL(-w^{(j)}_r)-\cL(-w^{(j-1)}_r)\le\cL(-\beta_j\one_{rQ})-\cL(-\beta_j\one_{r(Q\setminus E_j)})\le r^2|Q|\,p(-\beta_j)-r^2|Q\setminus E_j|\,p(-\beta_j)+o(r^2).
+\]
+Here we have used \eqref{eq:sup} for the first term and the lower bound for the second one; all terms are finite. The right side is $r^2|E_j|p(-\beta_j)+o(r^2)$. We add these inequalities. Since $\cL(-w_r)\le\cL(-w^{(m)}_r)$, the upper limit of $r^{-2}\cL(-w_r)$ is at most $\int p(-w^{(m)})\,dA$, and this tends to $\int p(-w)\,dA$ as $m\to\infty$.
+\end{proof}
+
+In particular, the squares in Theorem~\ref{thm:p}(a) can be replaced by other sets: we have $r^{-2}\cL(s\one_{rE})\to|E|\,p(s)$ for $-\frac2\pi\le s\le0$ and every bounded Borel set $E$. For $s>0$ the same is true if $|\partial E|=0$. This follows from Proposition~\ref{prop:reg}(b) with $w_1=\one_E$ and $w_2=0$, Lemma~\ref{lem:copy}(a) and \eqref{eq:down}.
+
+\begin{proposition}\label{prop:upper}
+For $-\frac4{A_-}\le\theta\le\frac4{A_+}$ we have $\limsup_{r\to\infty}r^{-2}\log\E\exp(\theta r^2\,\nbar(r,h))\le P(\theta)$.
+\end{proposition}
+
+\begin{proof}
+We may assume that $\theta\ge0$, since otherwise we can replace $h$ by $-h$. By Lemma~\ref{lem:corr}(b), $\cL(\theta f_r)\le\cL(\theta(f_+)_r)+\cL(-\theta(f_-)_r)$. Since $\theta f_-\le\frac2\pi$, Proposition~\ref{prop:neg} applies to the second term. For the first one let $0<\eps\le1$. Since $U\le\psi_\eps(\Fh)$, Proposition~\ref{prop:reg}(b) gives $\limsup r^{-2}\cL(\theta(f_+)_r)\le\int p_\eps(\theta f_+)\,dA$, and by \eqref{eq:down} the right side tends to $\int p(\theta f_+)\,dA$ as $\eps\to0$. The sum of the two limits is $P(\theta)$, because $p(0)=0$.
+\end{proof}
+
+For $\theta=\frac4{A_+}$ Markov's inequality gives, uniformly in $t>0$,
+\[
+\log\PP\{r\,\nbar(r,h)\ge t\}\le-\frac{4rt}{A_+}+r^2P\Bigl(\frac4{A_+}\Bigr)+o(r^2)\qquad(r\to\infty).
+\]
+This contains the upper bound for the probabilities in Theorem~\ref{thm:known}(ii). The proof of that bound in \cite{GD} uses the interpolation theorem of \cite{SW}, which is not needed here.
+
+\subsection{The lower bound for the probabilities}
+We define $J$ by \eqref{eq:J}. For $\kappa>0$ the maximum is attained for some $\theta\ge0$, because $P\ge0=P(0)$. We have $0\le J(\kappa)\le\frac4{A_+}\kappa$ for $\kappa\ge0$.
+
+\begin{proposition}\label{prop:lower}
+For every $\kappa>0$ we have $\liminf_{r\to\infty}r^{-2}\log\PP\{\nbar(r,h)>\kappa\}\ge-J(\kappa)$.
+\end{proposition}
+
+\begin{proof}
+\emph{Regularized functionals.} Let $\delta>0$, let $\eps>0$ be such that $\eta=C_\delta\eps\le1$, and let
+\[
+S_r=\int\bigl((f_+)_r\,\psi_\eps(\Fh)-(f_-)_r\,\psi_\eta(\Fh)\bigr)dA,\qquad\Lambda_\eps(\theta)=\int_\C\bigl(p_\eps(\theta f_+)+p_\eta(-\theta f_-)\bigr)dA .
+\]
+We have $p_\eps(s)\ge p(s)\ge q(s)$ for $s\ge0$ and $p_\eps(s)\ge sm_\eps$ for all $s$, and the same for $p_\eta$. As neither $f_+$ nor $f_-$ vanishes identically, $\Lambda_\eps(\theta)/|\theta|\to\infty$ as $|\theta|\to\infty$. So by Proposition~\ref{prop:reg}(b)
+\begin{equation}\label{eq:Slower}
+\liminf_{r\to\infty}r^{-2}\log\PP\{S_r>yr^2\}\ge-\Lambda_\eps^*(y')\qquad(y<y').
+\end{equation}
+
+\emph{An independent copy.} Let $F'$ be an independent copy of $F$, $F''=(F+\eta F')/\sqrt{1+\eta^2}$, and let $\E'$, $\PP'$ and $\Var'$ refer to $F'$. The variable $T''=\int f_r\,\psi_0(\Fh'')\,dA$ has the law of $r^2\,\nbar(r,h)$. By Lemma~\ref{lem:psi}(b),(c)
+\[
+\psi_\eps(\Fh)-\delta\le\E'\psi_0(\Fh+\eta\Fh')\le\psi_\eta(\Fh),\qquad\E'\psi_0(\Fh+\eta\Fh')=\E'\psi_0(\Fh'')+\tfrac12\log(1+\eta^2).
+\]
+We use the lower bound where $f_r>0$ and the upper bound where $f_r<0$. Since $\int f\,dA=0$, the constant $\frac12\log(1+\eta^2)$ does not contribute, and we get $\E'T''\ge S_r-\delta'r^2$ with $\delta'=\delta\int f_+\,dA$. By Minkowski's inequality and Lemma~\ref{lem:psi}(b), $\Var'(T'')\le(\int|f_r|(\Var'\psi_0(\Fh''))^{1/2}dA)^2\le C\|f\|_{L^1}^2r^4$. By Cantelli's inequality $\PP'\{T''>\E'T''-\delta'r^2\}\ge c_1:=\delta'^2/(\delta'^2+C\|f\|_{L^1}^2)$ for every $F$. Therefore
+\[
+\PP\{\nbar(r,h)>\kappa\}\ge c_1\,\PP\{S_r>(\kappa+2\delta')r^2\}.
+\]
+The number $c_1$ does not depend on $r$ and $\eps$. By \eqref{eq:Slower} the lower limit in the proposition is at least $-\Lambda_\eps^*(y)$ with $y=\kappa+3\delta'$, for every small $\eps>0$.
+
+\emph{The limit $\eps\to0$.} We show that $\limsup_{\eps\to0}\Lambda_\eps^*(y)\le J(y)$ for every $y>0$. For $\theta<0$ we have $\Lambda_\eps(\theta)\ge\theta(m_\eps-m_\eta)\int f_+\,dA\ge-|\theta|m_\eps\int f_+\,dA$, and hence $\theta y-\Lambda_\eps(\theta)\le0$ if $\eps$ is small. For $\theta\ge0$ let
+\[
+M_\eta(\theta)=\int_\C\bigl(p(\theta f_+)+p_\eta(-\theta f_-)\bigr)dA .
+\]
+Then $\Lambda_\eps(\theta)\ge M_\eta(\theta)$. The functions $M_\eta$ are finite, convex and continuous on $[0,\infty)$, $M_\eta(0)=0$, and by \eqref{eq:up} and monotone convergence $M_\eta(\theta)$ increases to $P(\theta)\in[0,\infty]$ as $\eta$ decreases to $0$. Fix $T>\frac4{A_+}$. As $P(T)=\infty$, we have $Ty-M_\eta(T)\le-1$ for small $\eta$; so the concave function $\theta y-M_\eta(\theta)$ is negative for $\theta\ge T$, and $\Lambda_\eps^*(y)\le\theta_\eta y-M_\eta(\theta_\eta)$ for some $\theta_\eta\in[0,T]$. Let $\eps\to0$ along a sequence on which $\Lambda_\eps^*(y)$ tends to its upper limit and $\theta_\eta\to\theta_*$. For fixed $\eta'$ we have $M_\eta\ge M_{\eta'}$ as soon as $\eta\le\eta'$. So the upper limit is at most $\theta_*y-M_{\eta'}(\theta_*)$, for every $\eta'>0$, and hence at most $\theta_*y-P(\theta_*)\le J(y)$. (If $P(\theta_*)=\infty$, we would get the upper limit $-\infty$, but $\Lambda_\eps^*\ge0$.)
+
+So the lower limit in the proposition is at least $-J(\kappa+3\delta')$ for every $\delta>0$. The function $J$ is finite and convex on $(0,\infty)$ and hence continuous. Let $\delta\to0$.
+\end{proof}
+
+\subsection{Proof of Theorem \ref{thm:ldp}}
+The statement on the finiteness of $P$ was shown at the beginning of this section. Let $\kappa>0$ and $0\le\theta\le\frac4{A_+}$. By Markov's inequality and Proposition~\ref{prop:upper} the upper limit of $r^{-2}\log\PP\{\nbar(r,h)\ge\kappa\}$ is at most $-(\theta\kappa-P(\theta))$. We choose the best $\theta$ and combine this with Proposition~\ref{prop:lower}. This proves the two limits for the upper sign. For the lower sign we apply this to $-h$ and note that the function $J$ of $-h$ is $J(-\,\cdot\,)$.
+
+\emph{Properties of $J$.} The function $P$ is convex, finite and continuous on the interval $I=[-\frac4{A_-},\frac4{A_+}]$, it is strictly convex there because $p$ is strictly convex and $f\not\equiv0$, and $P\ge0=P(0)$. By \eqref{eq:small} we have $P(\theta)=o(\theta)$ as $\theta\to0$. For every $\kappa\in\R$ the maximum in \eqref{eq:J} is attained at exactly one point $\theta(\kappa)\in I$. This point depends continuously on $\kappa$, and $J$ is differentiable with $J'(\kappa)=\theta(\kappa)$. So $J$ is a convex function of class $C^1$, $J(0)=0$ and $J'(0)=\theta(0)=0$. For $\kappa\ne0$ we have $\theta\kappa-P(\theta)>0$ if $\theta$ is small and has the sign of $\kappa$. So $J(\kappa)>0$ for $\kappa\ne0$, and by convexity $J$ is strictly monotone on each of the two half-lines.
+
+\emph{The large deviation principle.} Let $E\subset\R$ be closed and $0\notin E$; otherwise there is nothing to prove. Then $E\subset(-\infty,-\kappa_1]\cup[\kappa_2,\infty)$, where $-\kappa_1$ and $\kappa_2$ are the points of $E$ that are closest to $0$ on each side (one of the half-lines may be absent), and the upper bound follows from the limits and the monotonicity of $J$. Let $E$ be open and $\kappa\in E$. If $\kappa>0$, let $\kappa\in(a,b)\subset E$, $a>0$. Then $\PP\{\nbar(r,h)\in E\}\ge\PP\{\nbar(r,h)>a\}-\PP\{\nbar(r,h)\ge b\}$, and since $J(b)>J(a)$, the lower limit of $r^{-2}\log\PP\{\nbar(r,h)\in E\}$ is at least $-J(a)\ge-J(\kappa)$. The case $\kappa<0$ is similar, and if $\kappa=0$, then $\PP\{\nbar(r,h)\in E\}\to1$.
+
+\emph{Asymptotics and the explicit bound.} The first relation in \eqref{eq:Jasym} is \cite[Corollary~3]{TM}: it gives the asymptotics of the lower and upper limits of $-r^{-2}\log\PP\{\pm r\,\nbar(r,h)>\kappa r\}$ as $\kappa\to0$, and we know now that both are equal to $J(\pm\kappa)$. For the second one let $\theta_1=\frac4{A_+}$. We have $\theta_1\kappa-P(\theta_1)\le J(\kappa)\le\theta_1\kappa-P(\theta(\kappa))$ for $\kappa>0$. The function $\theta(\kappa)$ is non-decreasing, and it tends to $\theta_1$ as $\kappa\to\infty$, because $J(\kappa)\ge\theta\kappa-P(\theta)$ for every $\theta<\theta_1$. Since $P$ is continuous on $I$, the relation follows; the other sign is similar. Finally $p\ge q$ and $q(\theta f)=\frac1\pi(\tau\log\tau-\tau+1)$ with $\tau=1+\frac{\theta\Delta h}4$. The integral of $\tau-1$ over $\C$ is $0$. So $P(\theta)\ge\frac1\pi\int(1+\frac{\theta\Delta h}4)\log(1+\frac{\theta\Delta h}4)\,dA$, and this is \eqref{eq:Jupper}. \qed
+
+\begin{remark}[The exponential moments]\label{rem:moments}
+For every $\theta\in\R$ we have $r^{-2}\log\E\exp(\theta r^2\,\nbar(r,h))\to P(\theta)$ as $r\to\infty$. Indeed, for every $\kappa\in\R$ the lower limit is at least $\theta\kappa-J(\kappa)$ by the large deviation principle, and the supremum of these numbers over $\kappa$ is $P(\theta)$, because $P$ is convex and lower semicontinuous on $\R$. The upper bound is Proposition~\ref{prop:upper}, or trivial.
+\end{remark}
+
+\section{The linear part of the rate function}\label{sec:linear}
+We prove Theorem~\ref{thm:linear}. We keep the notation of Section~\ref{sec:ld} and put $\theta_1=\frac4{A_+}$. So $\theta_1f\ge-\frac2\pi$, with equality exactly where $-\Delta h=A_+$. For $0<\theta\le\theta_1$ let
+\[
+m_\theta^-(x)=\begin{cases}p'_-(\theta f(x))&\text{if }f(x)>0,\\p'_+(\theta f(x))&\text{if }f(x)<0,\\0&\text{if }f(x)=0,\end{cases}
+\]
+where $p'_+(-\frac2\pi)=\lim_{s\downarrow-2/\pi}p'_+(s)=-\infty$ by \eqref{eq:pprime}. For $0<\theta<\theta_1$ let $m_\theta^+$ be the same function with $p'_+$ and $p'_-$ interchanged. The functions $fm_\theta^\pm$ are non-negative, since $p'_\pm(s)$ has the sign of $s$, and the difference quotients of $\theta\mapsto p(\theta f(x))$ are monotone. So by monotone convergence the one-sided derivatives of $P$ are
+\begin{equation}\label{eq:Pprime}
+P'_\pm(\theta)=\int_\C f\,m_\theta^\pm\,dA\quad(0<\theta<\theta_1),\qquad\kappa_+=P'_-(\theta_1)=\int_\C f\,m_{\theta_1}^-\,dA\in[0,\infty].
+\end{equation}
+
+(a) We have $J'(\kappa)=\theta(\kappa)$, where $\theta(\kappa)$ is the point at which the concave function $\theta\kappa-P(\theta)$ has its maximum on $I$. This is the right end point $\theta_1$ if and only if $\kappa\ge P'_-(\theta_1)=\kappa_+$.
+
+(b) By \eqref{eq:pprime} we have $fm_{\theta_1}^-\ge\frac f2\log(1+\frac{\pi\theta_1f}2)=\frac{\Delta h}{4\pi}\log(1+\frac{\Delta h}{A_+})$ at every point, and the right side is positive where $\Delta h\ne0$. This gives \eqref{eq:kappaplus}. The function $fm_{\theta_1}^-$ is bounded on the set $\{\Delta h\ge-\frac12A_+\}$. On the set $\{\Delta h<-\frac12A_+\}$ we have $\frac{A_+}{4\pi}\le|f|\le\frac{A_+}{2\pi}$, and by \eqref{eq:pprime} and \eqref{eq:pprimelower}
+\[
+\frac12\log\frac{A_+}{A_++\Delta h}\le|m_{\theta_1}^-|\le C\Bigl(1+\log\frac{A_+}{A_++\Delta h}\Bigr).
+\]
+So $\kappa_+<\infty$ if and only if \eqref{eq:criterion} holds. If $-\Delta h=A_+$ on a set of positive measure, the integral in \eqref{eq:criterion} is infinite. Let $v=A_++\Delta h$ and $|\{v\le\delta\}|\le C_1\delta^\alpha$ for small $\delta>0$. The integral in \eqref{eq:criterion} is at most $\int_0^\infty|\{v\le A_+e^{-y}\}\cap\supp h|\,dy$, and this is finite. If $h\in C^4$ and all maximum points of $-\Delta h$ are non-degenerate, then they are isolated, so there are finitely many of them, $x_1,\dots,x_k$, and $v(x)\ge c_1\min_i|x-x_i|^2$ in a neighbourhood of these points and $v\ge c_1$ outside, with some $c_1>0$. So we can take $\alpha=1$.
+
+Now let $\Delta h$ be real-analytic in a neighbourhood of the compact set $K=\{v=0\}$. Then $v$ does not vanish identically in a neighbourhood of a point of $K$; otherwise the interior of $K$ would be non-empty and, by analyticity, closed in $\C$. Let $x_0\in K$. By the preparation theorem of Weierstrass, after a rotation of the coordinates $(x,y)$, we have $v=gW$ in a neighbourhood of $x_0$, where $g$ is continuous and does not vanish and $W(x,y)$ is a monic polynomial in $y$ of a degree $m\ge1$. If $|W(x,y)|\le\delta$, then the distance of $y$ to one of the $m$ zeros of $W(x,\cdot)$ is at most $\delta^{1/m}$. So $|\{v\le\delta\}\cap O|\le C_2\,\delta^{1/m}$ for a neighbourhood $O$ of $x_0$. Finitely many of these neighbourhoods cover $K$, and $v$ has a positive minimum outside their union.
+
+(c) Let $0<\theta<\theta_1$. By \eqref{eq:Pprime}, $P'_+(\theta)-P'_-(\theta)$ is the integral of $|f|\,(p'_+-p'_-)(\theta f)$. Where $f<0$, we have $-\frac2\pi<\theta f<0$, and the integrand vanishes by Theorem~\ref{thm:p}(c). Where $f>0$, it vanishes unless $\theta f$ belongs to the set of the points at which the convex function $p$ is not differentiable. This set is at most countable, and by the hypothesis these $x$ form a set of measure $0$. So $P$ is differentiable on $(0,\theta_1)$. For $0<\kappa<\kappa_+$ we have $0<\theta(\kappa)<\theta_1$ by (a) and hence $P'(\theta(\kappa))=\kappa$. So $J'=\theta(\,\cdot\,)$ is strictly increasing on $(0,\kappa_+)$.
+
+(d) \emph{Lower bound.} Let $m$ and $\mu$ be as in \eqref{eq:spread} and $0\le\theta\le\theta_1$. Then $\theta\kappa=\int_D\theta fm\,dA+\theta\mu\le\int_D(p^*(m)+p(\theta f))\,dA+\theta_1\mu$. Since $f=0$ outside $D$ and $p(0)=0$, this says $\int_Dp^*(m)\,dA+\theta_1\mu\ge\theta\kappa-P(\theta)$. We take the maximum over $\theta$.
+
+\emph{Attainment.} Let $\theta_0=\theta(\kappa)$; then $\theta_0>0$, since $J(\kappa)>0$. Let first $\theta_0<\theta_1$, that is, $\kappa<\kappa_+$. Then $P'_-(\theta_0)\le\kappa\le P'_+(\theta_0)$, and by \eqref{eq:Pprime} we have $\kappa=\int fm\,dA$ for a convex combination $m$ of $m_{\theta_0}^-$ and $m_{\theta_0}^+$. This function is bounded. For every $x$ the number $m(x)$ is a subgradient of $p$ at $\theta_0f(x)$, so $p^*(m)=\theta_0fm-p(\theta_0f)$. Hence $\int_Dp^*(m)\,dA=\theta_0\kappa-P(\theta_0)=J(\kappa)$, and $\mu=0$. Now let $\kappa\ge\kappa_+$; so $\kappa_+<\infty$. We take $m=m_{\theta_1}^-$ and $\mu=\kappa-\kappa_+$. Since $\int fm\,dA=\kappa_+<\infty$, the function $m$ is finite almost everywhere. It is bounded on the set $\{\Delta h\ge-\frac12A_+\}$, and $|m|\le\frac{4\pi}{A_+}|fm|$ on the rest; so $m\in L^1(D)$. Again $p^*(m)=\theta_1fm-p(\theta_1f)$ almost everywhere, and
+\[
+\int_Dp^*(m)\,dA+\theta_1\mu=\theta_1\kappa_+-P(\theta_1)+\theta_1(\kappa-\kappa_+)=\theta_1\kappa-P(\theta_1)=J(\kappa).
+\]
+So the minimum in \eqref{eq:spread} is attained as stated. \qed
+
+\section{Bounded functions}\label{sec:bounded}
+We prove Theorem~\ref{thm:bounded}. Let $\Xi(x)=x\log(2+x)$ for $x\ge0$. This is a convex function, and $\Xi(2x)\le4\,\Xi(x)$.
+
+\subsection{Unbounded positive weights}
+
+\begin{lemma}\label{lem:orlicz}
+For every Borel function $k\ge0$ with bounded support
+\[
+\log\E\exp\Bigl(\int_\C k\,\log(1+|\Fh|)\,dA\Bigr)\le C\int_\C\Xi(k)\,dA .
+\]
+\end{lemma}
+
+\begin{proof}
+Since $\log|F|$ is subharmonic and the mean of $\frac12|w|^2$ over $D(z,1)$ is $\frac12|z|^2+\frac14$, we have $\log|\Fh(z)|\le\frac14+\frac1\pi\int_{D(z,1)}\log|\Fh|\,dA$. So $\log(1+|\Fh(z)|)\le1+\frac1\pi\int_{D(z,1)}\log(1+|\Fh|)\,dA$, and with $k_1(z)=\frac1\pi\int_{D(z,1)}k\,dA$
+\[
+\int k\log(1+|\Fh|)\,dA\le\int k\,dA+\int k_1\log(1+|\Fh|)\,dA .
+\]
+We apply \eqref{eq:jensen} with $a=9$ to the last integral and the second inequality in \eqref{eq:lattice} with $1+x_j(v)=(1+|v|)^{9k_1(z_j)}$. For $x\ge0$ we have $1+2\,\E\bigl[(1+2|\xi|)^{9x}-1\bigr]\le e^{C\,\Xi(x)}$. So the logarithm of the exponential moment of the last integral is at most $C\sup_y\sum_{z\in y+3\Z^2}\Xi(k_1(z))$. By Jensen's inequality $\Xi(k_1(z))\le\frac1\pi\int_{D(z,1)}\Xi(k)\,dA$, and the discs $D(z,1)$, $z\in y+3\Z^2$, are disjoint.
+\end{proof}
+
+We have $\psi_\eps(v)\le1+\log(1+|v|)$ for $0\le\eps\le1$. So Lemma~\ref{lem:orlicz} for $k=s\one_{[0,L]^2}$ gives
+\begin{equation}\label{eq:pgrowth}
+p(s)\le p_\eps(s)\le C\,\Xi(s)\qquad(s\ge0,\ 0<\eps\le1).
+\end{equation}
+
+\begin{lemma}\label{lem:posweight}
+Let $b\ge0$ be a Borel function with bounded support and $\int\Xi(b)\,dA<\infty$. Then:
+\begin{enumerate}
+\item[(a)] $\limsup_{r\to\infty}r^{-2}\cL(b_r)\le\int p(b)\,dA<\infty$.
+\item[(b)] $\cL(b-w)\le\cL(b)+\cL(-w)$ for all bounded Borel functions $w\ge0$ with bounded support.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $0<\eps\le1$, $a>1$ and $\frac1a+\frac1{a'}=1$. There are continuous functions $b_n\ge0$ with supports in a fixed disc and $\int\Xi(a'|b-b_n|)\,dA\to0$. Since $U\le\psi_\eps(\Fh)$ and $|\psi_\eps(v)|\le C_\eps+\log(1+|v|)$, H\"older's inequality and Lemma~\ref{lem:orlicz} give
+\[
+\cL(b_r)\le\frac1a\,\cL^\eps\bigl(a(b_n)_r\bigr)+r^2\Bigl(C_\eps\|b-b_n\|_{L^1}+C\int\Xi(a'|b-b_n|)\,dA\Bigr).
+\]
+By Proposition~\ref{prop:reg}(b) the upper limit of $r^{-2}\cL(b_r)$ is at most $\frac1a\int p_\eps(ab_n)\,dA$ plus an error that tends to $0$ as $n\to\infty$. We let $n\to\infty$, then $a\to1$ and then $\eps\to0$. By \eqref{eq:pgrowth} and the convergence of $\Xi(b_n)$ to $\Xi(b)$ in $L^1$ we can pass to the limit under the integral sign.
+
+(b) We apply Lemma~\ref{lem:corr}(b) to $\min(b,M)$ and let $M\to\infty$. The integrals $\int\min(b,M)U\,dA$ tend to $\int bU\,dA$ in $L^1(\PP)$, because $\E|U(z)|$ is a finite constant. On the left side we use Fatou's lemma for a subsequence, and on the right side dominated convergence with the majorant $\exp(\int b(1+\log(1+|\Fh|))\,dA)$, which is integrable by Lemma~\ref{lem:orlicz}.
+\end{proof}
+
+\subsection{A smoothing inequality}
+Let $h$ be a bounded Borel function with $\supp h\subset D_{R_0}$ that does not vanish almost everywhere, let $\chi_\delta$, $0<\delta\le1$, be a smooth mollifier with support in $D_\delta$, and let $h_\delta=h*\chi_\delta\in C_0^\infty$. For small $\delta$ we have $h_\delta\not\equiv0$, and Theorem~\ref{thm:ldp} applies to $h_\delta$. Let $J_\delta$ and $P_\delta$ be the functions $J$ and $P$ of $h_\delta$.
+
+\begin{lemma}\label{lem:smoothing}
+Let $0<\kappa<\kappa'$. Then $\liminf_{r\to\infty}r^{-2}\log\PP\{\nbar(r,h)>\kappa\}\ge-J_\delta(\kappa')$ for all sufficiently small $\delta>0$.
+\end{lemma}
+
+\begin{proof}
+For $|y|\le1$ let $Z_y=\nbar(r,h(\,\cdot-y))$. Since the law of $\cZ$ is invariant under translations, $Z_y$ has the law of $\nbar(r,h)$. Moreover $\nbar(r,h_\delta)=\int\chi_\delta(y)Z_y\,dA(y)$. Let $N$ be the number of zeros of $F$ in the disc of radius $\rho=(R_0+1)r$. By Jensen's formula $N\le\log\max_{|z|=e\rho}|F(z)|-\log|F(0)|$. We have $\PP\{\max_{D_{e\rho}}|\Fh|>x\}\le C\rho^2e^{-cx^2}$ and $\PP\{|F(0)|<e^{-x}\}\le e^{-2x}$. So for every $K$ there is $K'$ such that $\PP\{N>K'r^2\}\le e^{-Kr^2}$ for large $r$. If $N\le K'r^2$, then $|Z_y|\le C'r^2$ for all $|y|\le1$, with some $C'=C'(h,K')$. If in addition $\nbar(r,h_\delta)>\kappa'$, then
+\[
+\kappa'<\int\chi_\delta(y)Z_y\,dA(y)\le\kappa+C'r^2\int\chi_\delta(y)\one_{\{Z_y>\kappa\}}\,dA(y).
+\]
+The expectation of the last integral is $\PP\{\nbar(r,h)>\kappa\}$. Hence
+\[
+\PP\{\nbar(r,h)>\kappa\}\ge\frac{\kappa'-\kappa}{C'r^2}\bigl(\PP\{\nbar(r,h_\delta)>\kappa'\}-e^{-Kr^2}\bigr).
+\]
+We choose $K>J_\delta(\kappa')$ and use Theorem~\ref{thm:ldp} for $h_\delta$.
+\end{proof}
+
+\subsection{Proof of Theorem \ref{thm:bounded}}
+Put $f_\delta=\frac1{2\pi}\Delta h_\delta$, so that $P_\delta(\theta)=\int p(\theta f_\delta)\,dA$. All supports lie in the disc $D_{R_0+1}$.
+
+(a) Let (A) hold and $f=\frac1{2\pi}\Delta h\in L^1(\C)$. By Lemma~\ref{lem:identity}, $\int f\,dA=0$ and $r^2\,\nbar(r,h)=\int f_rU\,dA$. If $f=0$ almost everywhere, then $h$ is almost everywhere equal to a harmonic function with compact support, that is, to $0$. So $f_+$ and $f_-$ do not vanish almost everywhere, and $A_+>0$. Let $\theta_1=\frac4{A_+}$. By \eqref{eq:pgrowth} and (A) the function $P(\theta)=\int p(\theta f)\,dA$ is finite on $[0,\theta_1]$, and it is continuous there by dominated convergence. It is strictly convex, and $P(\theta)=o(\theta)$ as $\theta\to0$: the functions $p(\theta f)/\theta$ tend to $0$ almost everywhere by \eqref{eq:small}, and they are bounded by $C(1+\Xi(f_+))\one_{D_{R_0}}$ for small $\theta$. So the properties of $J$ follow as in the proof of Theorem~\ref{thm:ldp}.
+
+\emph{Upper bound.} For $0\le\theta\le\theta_1$ we have $\theta f_-\le\frac2\pi$. By Lemma~\ref{lem:posweight} and Proposition~\ref{prop:neg} the upper limit of $r^{-2}\cL(\theta f_r)$ is at most $\int p(\theta f_+)\,dA+\int p(-\theta f_-)\,dA=P(\theta)$. By Markov's inequality the upper limit of $r^{-2}\log\PP\{\nbar(r,h)\ge\kappa\}$ is at most $-J(\kappa)$.
+
+\emph{Lower bound.} Let $\kappa'>\kappa$. We have $f_\delta=f*\chi_\delta$. Choose $\delta_i\to0$ such that $f_{\delta_i}\to f$ almost everywhere, and let $\theta_i\ge0$ be such that $J_{\delta_i}(\kappa')=\theta_i\kappa'-P_{\delta_i}(\theta_i)$. Then $\theta_if_{\delta_i}\ge-\frac2\pi$. For every $a<\frac{A_+}{2\pi}$ we have $f_{\delta_i}<-a$ on a set of positive measure if $i$ is large, so $\theta_i\le\frac2{\pi a}$; hence all limit points of $(\theta_i)$ are at most $\theta_1$. We pass to a subsequence with $\theta_i\to\theta_*\le\theta_1$. Since $p$ is non-negative and continuous on $[-\frac2\pi,\infty)$, Fatou's lemma gives $\liminf P_{\delta_i}(\theta_i)\ge P(\theta_*)$, and so $\limsup J_{\delta_i}(\kappa')\le\theta_*\kappa'-P(\theta_*)\le J(\kappa')$. By Lemma~\ref{lem:smoothing} the lower limit of $r^{-2}\log\PP\{\nbar(r,h)>\kappa\}$ is at least $-J(\kappa')$. Let $\kappa'\to\kappa$.
+
+(b) Suppose that (A) does not hold. \emph{We claim that $\sup_{0<\delta\le\delta_0}P_\delta(\theta)=\infty$ for all $\theta>0$ and $\delta_0>0$.} Suppose that $P_\delta(\theta)\le K<\infty$ for $0<\delta\le\delta_0$. Then $f_\delta\ge-\frac2{\pi\theta}$ everywhere. Since $p(s)\ge q(s)\ge\frac s4\log(2+s)$ for large $s$, the integrals of $\Xi((f_\delta)_+)$ are bounded. So the functions $f_\delta$ are uniformly integrable, and by the theorem of Dunford and Pettis a sequence $f_{\delta_i}$, $\delta_i\to0$, converges weakly in $L^1$ to a function $f$. As $\Delta h_\delta\to\Delta h$ in the sense of distributions, $\Delta h=2\pi f\in L^1$. Moreover $f\ge-\frac2{\pi\theta}$ almost everywhere, and $\int\Xi(f_+)\,dA\le\liminf\int\Xi((f_{\delta_i})_+)\,dA<\infty$, because $x\mapsto\Xi(x_+)$ is convex and continuous. So (A) holds, a contradiction.
+
+Now let $\kappa>0$ and $\eps>0$, and put $\theta_0=\frac\eps{2\kappa}$. By the claim there are arbitrarily small $\delta$ with $P_\delta(\theta_0)\ge\eps$. For $0\le\theta\le\theta_0$ we have $2\kappa\theta-P_\delta(\theta)\le\eps$. For $\theta\ge\theta_0$ convexity and $P_\delta(0)=0$ give $P_\delta(\theta)\ge\frac\theta{\theta_0}P_\delta(\theta_0)\ge2\kappa\theta$. So $J_\delta(2\kappa)\le\eps$, and by Lemma~\ref{lem:smoothing} the lower limit of $r^{-2}\log\PP\{\nbar(r,h)>\kappa\}$ is at least $-\eps$. \qed
+
+\begin{remark}[The linear part]\label{rem:linear}
+If (A) holds, then parts (a) and (b) of Theorem~\ref{thm:linear} are true for $h$, with the proofs of Section~\ref{sec:linear}. There is one new point: the function $fm_{\theta_1}^-$ need not be bounded on the set $\{f>0\}$, but its integral over this set is finite. Indeed, by convexity and \eqref{eq:pgrowth} we have $p'_-(s)\le\frac1s\,p(2s)\le C\log(2+s)$ for $s>0$, and $\int\Xi(f_+)\,dA<\infty$.
+\end{remark}
+
+\section{Macroscopic deviations}\label{sec:macro}
+We prove Theorem~\ref{thm:macro}. In this section $h\not\equiv0$ is real and continuous with support in $D_{R_0}$, $R_0\ge1$. We write $\cl(v)=\frac1{2\pi}\int h\,d(\Delta v)$ for functions $v$ for which $\Delta v$ is a locally finite signed measure, and we put $c_*(h)=\infty$ if $h$ is positive somewhere. We always have $\int|v|\,dA\le\frac\pi2\cE(v)$.
+
+\subsection{The function \texorpdfstring{$I_h$}{I\_h}}
+The set $\cV$ is convex, the functional $\cE$ is convex and $\cl$ is linear. So $I_h$ is convex and non-decreasing.
+
+\emph{$I_h$ is finite on $(0,c_*(h))$.} For $x_0\in\C$, $\rho>0$ and $M\ge4\rho^2$ let $b(y)=\frac12|y|^2$ for $|y|\ge\sqrt M$, $b(y)=M\log\frac{|y|}{\sqrt M}+\frac M2$ for $\rho\le|y|\le\sqrt M$, and let $b$ be constant for $|y|\le\rho$. This function is continuous and subharmonic, and $b(y)\le\frac12|y|^2$, since $\log x\le\frac12(x^2-1)$ and $b\le0$ for $|y|\le\rho$. Hence $v(x)=b(x-x_0)-\frac12|x-x_0|^2$ belongs to $\cV$. The measure $\frac1{2\pi}\Delta b$ is the uniform distribution of the mass $M$ on the circle $|y|=\rho$ and has the density $\frac1\pi$ for $|y|>\sqrt M$. If $h(x_0)>0$ and $h\ge\frac12h(x_0)$ on $\overline{D(x_0,\rho)}$, then $\cl(v)\ge\frac M2h(x_0)-\frac2\pi\|h\|_{L^1}\to\infty$ as $M\to\infty$. If $h\le0$, take $x_0=0$, $\rho=R_0$ and $M=4R_0^2$; then $\cl(v)=\frac1\pi\|h\|_{L^1}$.
+
+\emph{$I_h$ is positive.} Let $v_j\in\cV$ with $\cE(v_j)\to0$. Then $v_j\to0$ in $L^1$, so the positive measures $\Delta v_j+2\,dA$ tend to $2\,dA$ in the sense of distributions, and hence also if they are tested with continuous functions with compact support. So $\cl(v_j)\to0$.
+
+\emph{The other properties.} For $0<t<1$ we have $tv\in\cV$, $\cE(tv)\le t\,\cE(v)$ and $\cl(tv)=t\,\cl(v)$. So $I_h(tc)\le t\,I_h(c)$. This shows that $I_h(c)\to0$ as $c\to0$ and that $I_h$ is strictly increasing. A finite convex function on an open interval is continuous. If $h\le0$, then $\nbar(r,h)\le-\E\,n(r,h)=\frac{r^2}\pi\|h\|_{L^1}$; this is the last statement of the theorem.
+
+\subsection{Localization}
+In the proof we shall meet functions $v$ whose energy is controlled only in a large disc. The following lemma shows that they can be replaced by elements of $\cV$.
+
+\begin{lemma}\label{lem:local}
+For all $E\ge1$ and $\eta>0$ there is $R_1=R_1(E,\eta,h)$ such that the following is true. Let $R\ge R_1$, and let $v\le0$ be a function in $W^{1,2}_{\rm loc}(\C)$ with $\nabla v\in L^2(\C)$ and $\Delta v\ge-2$ such that
+\[
+\cE_R(v):=\frac1{2\pi}\int_\C|\nabla v|^2dA+\frac2\pi\int_{D_R}|v|\,dA\le E .
+\]
+Then there is $\tilde v\in\cV$ with $\cE(\tilde v)\le\cE_R(v)$ and $|\cl(\tilde v)-\cl(v)|\le\eta$.
+\end{lemma}
+
+\begin{proof}
+\emph{Comparison.} Let $v_2\in\cV$ vanish outside a compact subset of the open set $O$, and let $v_1\in W^{1,2}_{\rm loc}(\C)$, $\nabla v_1\in L^2(\C)$, $v_1\in L^1(O)$ and $v_1\le v_2\le0$ in $O$. We claim that
+\begin{equation}\label{eq:comparison}
+\frac1{2\pi}\int_\C|\nabla v_2|^2dA+\frac2\pi\int_O|v_2|\,dA\le\frac1{2\pi}\int_\C|\nabla v_1|^2dA+\frac2\pi\int_O|v_1|\,dA .
+\end{equation}
+Let $d=v_2-v_1$, and let $\varphi\in C_0^\infty(O)$, $0\le\varphi\le1$, be equal to $1$ in a neighbourhood of $\supp v_2$. Then
+\[
+\int|\nabla v_1|^2dA\ge\int|\nabla v_2|^2dA-2\int\nabla v_2\cdot\nabla(\varphi d)\,dA\ge\int|\nabla v_2|^2dA-4\int\varphi d\,dA ,
+\]
+because $-\int\nabla v_2\cdot\nabla g\,dA\ge-2\int g\,dA$ for all $g\ge0$ in $C_0^\infty$ and, by approximation, for $g=\varphi d$. Since $0\le d=|v_1|-|v_2|$ in $O$, this is \eqref{eq:comparison}.
+
+\emph{Construction.} Let $0<\eps<1$, let $\chi_\eps$ be a radial mollifier with support in $D_\eps$, and let $v_\eps=v*\chi_\eps$. This function is smooth, $v_\eps\le0$ and $\Delta v_\eps\ge-2$. In $O=D_{R-1}$ we have $|v_\eps|\le M:=\frac{\pi E}2\sup\chi_\eps$. For $R_2>2R_0$ let $g(x)=R_2^2\log\frac{|x|}{R_2}+\frac12R_2^2-\frac12|x|^2$ for $0<|x|\le R_2$ and $g(x)=0$ for $|x|\ge R_2$. Then $g\le0$, $g$ is of class $C^1$ outside $0$, and $\Delta g\ge-2$ there. We choose $R_2=R_2(M,R_0)$ so large that $g\le-M-1$ on the circle $|x|=2R_0$, and $R_1=R_2+2$. Let
+\[
+\tilde v=v_\eps\ \text{ in }\overline{D_{2R_0}},\qquad\tilde v=\max(v_\eps,g)\ \text{ in }D_{R-1}\setminus D_{2R_0},\qquad\tilde v=0\ \text{ outside }D_{R_2}.
+\]
+These definitions are consistent, since $g=0\ge v_\eps$ for $R_2\le|x|<R-1$, and $\tilde v=v_\eps$ in a neighbourhood of the circle $|x|=2R_0$. The function $\tilde v$ is Lipschitz, $\tilde v\le0$, and $\Delta\tilde v\ge-2$, because $\frac12|x|^2+\tilde v$ is locally the maximum of subharmonic functions. So $\tilde v\in\cV$. We have $v_\eps\le\tilde v$ in $O$, and by \eqref{eq:comparison}
+\[
+\cE(\tilde v)\le\frac1{2\pi}\int_\C|\nabla v_\eps|^2dA+\frac2\pi\int_{D_{R-1}}|v_\eps|\,dA\le\cE_R(v).
+\]
+Finally $\cl(\tilde v)-\cl(v)=\frac1{2\pi}\int(h*\chi_\eps-h)\,d(\Delta v)$. Let $\varphi\in C_0^\infty(D_{R_0+2})$, $0\le\varphi\le1$, $\varphi=1$ on $D_{R_0+1}$. Then
+\begin{equation}\label{eq:mass}
+(\Delta v+2\,dA)(D_{R_0+1})\le\int v\,\Delta\varphi\,dA+2\int\varphi\,dA\le C(R_0)\,E .
+\end{equation}
+So $|\cl(\tilde v)-\cl(v)|\le C(R_0)\,E\,\sup|h*\chi_\eps-h|$, and this is at most $\eta$ if $\eps$ is small enough. The choice of $\eps$ fixes $M$, $R_2$ and $R_1$.
+\end{proof}
+
+\subsection{From \texorpdfstring{$F$}{F} to a polynomial}\label{ssec:poly}
+Let $\alpha\ge2$, $N=\lceil\alpha r^2\rceil$, let $0<\lambda_r\le1$ be numbers, and let
+\begin{equation}\label{eq:poly}
+P_r(z)=\sum_{k<N}\zeta_k\frac{z^k}{\sqrt{k!}}+\lambda_r\frac{z^N}{\sqrt{N!}} .
+\end{equation}
+So the coefficients of degree at least $N$ are replaced by fixed numbers. Let $n_r^P(h)$ be the sum of $h(a/r)$ over the zeros $a$ of $P_r$.
+
+\begin{lemma}\label{lem:trunc}
+For all $M\ge1$ and $\eta>0$ there is $\alpha_1=\alpha_1(M,\eta,h)$ such that for every $\alpha\ge\alpha_1$ and all $r\ge r_0(\alpha,M,\eta,h)$ we have $\PP\{|n(r,h)-n_r^P(h)|>\eta r^2\}\le e^{-Mr^4}$, for every choice of $\lambda_r\in(0,1]$.
+\end{lemma}
+
+\begin{proof}
+Constants $C_1,C_2,\dots$ depend only on $R_0$. Let $r$ be large. For an entire function $G\not\equiv0$ let $\phi_G(w)=r^{-2}\log|G(rw)|$.
+
+\emph{Step 1.} We have $\PP\{|\zeta_k|>2^{k/2}\}=\exp(-2^k)$. So with probability at least $1-2\exp(-2^N)$ we have $|\zeta_k|\le2^{k/2}$ for all $k\ge N$. Then, as $k!\ge(k/e)^k$, we have for $|w|\le4R_0$ and $\alpha\ge C_1$
+\[
+|F(rw)-P_r(rw)|\le2\sum_{k\ge N}\Bigl(\frac{32eR_0^2r^2}k\Bigr)^{k/2}\le2\sum_{k\ge N}\Bigl(\frac{32eR_0^2}\alpha\Bigr)^{k/2}\le e^{-\alpha r^2} .
+\]
+
+\emph{Step 2.} Let $G=F$ or $G=P_r$. With probability at least $1-2\exp(-r^6)$ we have $|\zeta_k|\le r^3\,2^{k/2}$ for all $k\ge0$. Then $|G(rw)|\le2r^3e^{32R_0^2r^2}$ for $|w|\le4R_0$ by the Cauchy--Schwarz inequality, and so $\phi_G\le33R_0^2$ there. For $k\le r^2$ we have $k!\le r^{2k}$ and $k<N$, and Cauchy's inequality on the circle $|z|=r$ gives $|\zeta_k|\le\max_{|w|\le1}|G(rw)|$. So the probability that $\phi_G<-M$ on $\overline{D_1}$ is at most $(e^{-2Mr^2})^{r^2}=e^{-2Mr^4}$.
+
+\emph{Step 3.} Let $\phi$ be subharmonic in a neighbourhood of $\overline{D_{4R_0}}$, $\phi\le33R_0^2$ there and $\phi(w_0)\ge-M$ for some $|w_0|\le1$. We claim that $(\Delta\phi)(D_{R_0})\le C_2M$ and $\int_{D_{R_0}}\phi^2dA\le C_2M^2$. Consider the discs $\Omega'=D(w_0,2R_0)\supset D_{R_0}$ and $\Omega=D(w_0,3R_0)\subset D_{4R_0}$. The function $33R_0^2-\phi\ge0$ is in $\Omega$ the sum of the Green potential $\int g(\,\cdot\,,x)\,d\nu(x)$ of the measure $\nu=\frac1{2\pi}\Delta\phi$ and a harmonic function $H\ge0$. Its value at $w_0$ is $K\le C_3M$, and $g(w_0,x)=\log\frac{3R_0}{|x-w_0|}$. So $\nu(\Omega')\le K/\log\frac32$, and $H\le5K$ in $\Omega'$ by Harnack's inequality. If $|x-w_0|\ge\frac52R_0$, then $g(\,\cdot\,,x)\le9\,g(w_0,x)$ in $\Omega'$ by Harnack's inequality; otherwise the norm of $g(\,\cdot\,,x)$ in $L^2(\Omega')$ is at most $C_4\le C_5\,g(w_0,x)$. Minkowski's inequality gives the claim.
+
+\emph{Step 4: $h\in C_0^2$.} We assume that the events in Steps~1 and~2 hold for $F$ and $P_r$; the probability of the exceptional set is at most $e^{-Mr^4}$ for large $r$. Let $S$ be the set of all $w\in D_{R_0}$ with $|P_r(rw)|\le e^{-\alpha r^2/2}$. Outside $S$ the numbers $\phi_F$ and $\phi_{P_r}$ differ by at most $2e^{-\alpha r^2/2}$. On $S$ we have $\phi_{P_r}\le-\frac\alpha2$ and $|F(rw)|\le2e^{-\alpha r^2/2}$, so $\phi_F\le-\frac\alpha4$. By Step~3
+\[
+\int_S\bigl(|\phi_F|+|\phi_{P_r}|\bigr)dA\le\frac4\alpha\int_{D_{R_0}}\bigl(\phi_F^2+\phi_{P_r}^2\bigr)dA\le\frac{8C_2M^2}\alpha .
+\]
+Since $n(r,h)-n_r^P(h)=\frac{r^2}{2\pi}\int(\phi_F-\phi_{P_r})\Delta h\,dA$, the lemma follows in this case.
+
+\emph{Step 5: continuous $h$.} We choose $h'\in C_0^2$ with $\supp h'\subset D_{R_0}$ and $|h-h'|\le\eta'$; this is possible since $\supp h$ is a compact subset of $D_{R_0}$. On the same events $F$ and $P_r$ have at most $C_2Mr^2$ zeros in $D_{R_0r}$, by Step~3. So replacing $h$ by $h'$ changes $n(r,h)$ and $n_r^P(h)$ by at most $\eta'C_2Mr^2$. We choose $\eta'$ small and apply Step~4 to $h'$.
+\end{proof}
+
+\subsection{The density of the zeros}\label{ssec:density}
+Let $w_1,\dots,w_N$ be the zeros of $w\mapsto P_r(rw)$ in random order, and let $\beta=N/r^2\in[\alpha,\alpha+r^{-2}]$. We write
+\[
+P_r(rw)=\lambda_r\frac{r^N}{\sqrt{N!}}\prod_{j\le N}(w-w_j)=\lambda_r\frac{r^N}{\sqrt{N!}}\sum_{k\le N}b_kw^k,\qquad b_N=1 .
+\]
+Then $\zeta_k=\lambda_rr^{N-k}(k!/N!)^{1/2}\,b_k$ for $k<N$. The map $(w_j)\mapsto(b_k)_{k<N}$ is $N!$ to $1$, and its real Jacobian is $\prod_{i<j}|w_i-w_j|^2$. So the density of $(w_1,\dots,w_N)$ on $\C^N$ is
+\[
+\varrho(w)=\frac{\lambda_r^{2N}}{N!\,\pi^N}\prod_{k<N}\frac{r^{2(N-k)}k!}{N!}\ \prod_{i\ne j}|w_i-w_j|\ \exp\Bigl(-\sum_{k<N}|\zeta_k|^2\Bigr),
+\]
+where the $\zeta_k$ are regarded as functions of $w$. By Stirling's formula, for fixed $\alpha$ and $r\to\infty$,
+\begin{equation}\label{eq:density}
+\log\varrho(w)=\sum_{i\ne j}\log|w_i-w_j|-\sum_{k<N}|\zeta_k|^2-r^4\kappa_\beta+2\beta r^2\log\lambda_r+O(r^2\log r),\qquad\kappa_\beta=\beta^2\bigl(\tfrac12\log\beta-\tfrac14\bigr),
+\end{equation}
+uniformly in $w$ and $\lambda_r$.
+
+Let $\nu_\beta$ be the measure with the density $\frac1\pi$ on $D_{\sqrt\beta}$, and let $L_\beta(x)=\int\log|x-y|\,d\nu_\beta(y)$. Then $L_\beta(x)=\frac12|x|^2+\frac12\beta\log\beta-\frac12\beta$ for $|x|\le\sqrt\beta$ and $L_\beta(x)=\beta\log|x|$ for $|x|\ge\sqrt\beta$. So $L_\beta(x)\le\frac12|x|^2+\frac12\beta\log\beta-\frac12\beta$ for all $x$, and $\iint\log|x-y|\,d\nu_\beta\,d\nu_\beta=\kappa_\beta$. Again by Stirling's formula
+\begin{equation}\label{eq:potential}
+\frac1{r^2}\log|P_r(rx)|=\frac1{r^2}\sum_{j\le N}\log|x-w_j|-\frac\beta2\log\beta+\frac\beta2+\frac{\log\lambda_r}{r^2}+O\Bigl(\frac{\log r}{r^2}\Bigr).
+\end{equation}
+
+\emph{An energy identity.} Let $\nu$ be a positive measure of mass $\beta$ with compact support whose potential $\int\log|\cdot-y|\,d\nu(y)$ is Lipschitz continuous, and let $v=\int\log|\cdot-y|\,d\nu(y)-L_\beta$. Then $v(x)=O(|x|^{-1})$ and $\nabla v(x)=O(|x|^{-2})$ as $|x|\to\infty$, $\Delta v=2\pi(\nu-\nu_\beta)$, and Green's formula gives $\iint\log|x-y|\,d(\nu-\nu_\beta)\,d(\nu-\nu_\beta)=\int v\,d(\nu-\nu_\beta)=-\frac1{2\pi}\int|\nabla v|^2dA$. Hence
+\begin{equation}\label{eq:energy}
+\kappa_\beta-\iint\log|x-y|\,d\nu(x)\,d\nu(y)=\frac1{2\pi}\int_\C|\nabla v|^2dA-\frac2\pi\int_{D_{\sqrt\beta}}v\,dA .
+\end{equation}
+
+\subsection{The upper bound for the probabilities}
+
+\begin{lemma}\label{lem:macroupper}
+Let $\lambda_r=1$, $0<c<c_*(h)$ and $0<\eta<\frac c4$. There is $\alpha_2=\alpha_2(c,\eta,h)$ such that for every $\alpha\ge\alpha_2$
+\[
+\limsup_{r\to\infty}r^{-4}\log\PP\Bigl\{n_r^P(h)-\frac{r^2}\pi\int h\,dA\ge cr^2\Bigr\}\le-I_h(c-2\eta).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\cG$ be the event $\sum_{k<N}|\zeta_k|^2\le r^5$. Since $\E\exp(\frac12\sum_{k<N}|\zeta_k|^2)=2^N$, the probability of its complement is at most $2^Ne^{-r^5/2}$, which is negligible. Let $\cG$ occur.
+
+\emph{The zeros are not far away.} The quotient of $\zeta_k(rx)^k/\sqrt{k!}$ and $(rx)^N/\sqrt{N!}$ is at most $r^{5/2}(\sqrt\beta/|x|)^{N-k}$ in modulus. For $|x|\ge r^3$ and large $r$ the sum of these numbers over $k<N$ is less than $1$. So $|w_j|<r^3$ for all $j$.
+
+\emph{The potential.} By the Cauchy--Schwarz inequality $|P_r(rx)|^2\le(1+r^5)e^{r^2|x|^2}$. By \eqref{eq:potential} we have $r^{-2}\sum_j\log|x-w_j|\le\frac12|x|^2+\frac12\beta\log\beta-\frac12\beta+Cr^{-2}\log r$ for all $x$; here and below $C$ may depend on $\alpha$ and $h$. Let $\rho=r^{-4}$, let $\lambda_j$ be the uniform probability measure on the circle $|y-w_j|=\rho$, and
+\[
+\hat\nu=\frac1{r^2}\sum_{j\le N}\lambda_j,\qquad\hat v=\int\log|\cdot-y|\,d\hat\nu(y)-L_\beta .
+\]
+The potential of $\hat\nu$ at $x$ is the mean of $r^{-2}\sum_j\log|x'-w_j|$ over the circle $|x'-x|=\rho$. So $\hat v\le\omega_r:=C'r^{-2}\log r$ in $D_{\sqrt\beta}$. Outside this disc $\hat v$ is subharmonic, and it tends to $0$ at infinity. By the maximum principle $\hat v\le\omega_r$ in $\C$. Put $v=\hat v-\omega_r\le0$. We have $\Delta v=2\pi(\hat\nu-\nu_\beta)\ge-2$ and $\nabla v\in L^2(\C)$. The mean of $\log|x-\cdot\,|$ over a circle is at least its value at the centre, and $\iint\log|x-y|\,d\lambda_j\,d\lambda_j=\log\rho$. So $\sum_{i\ne j}\log|w_i-w_j|\le r^4\iint\log|x-y|\,d\hat\nu\,d\hat\nu+N\log\frac1\rho$. By \eqref{eq:energy} for $\hat\nu$ and \eqref{eq:density}
+\begin{equation}\label{eq:densityupper}
+\log\varrho(w)\le-r^4\,\cE_{\sqrt\beta}(v)+O(r^2\log r)
+\end{equation}
+uniformly on $\cG$, where $\cE_R$ is the functional of Lemma~\ref{lem:local}.
+
+\emph{The statistic.} If $\alpha>R_0^2$, then $\cl(v)=\int h\,d\hat\nu-\frac1\pi\int h\,dA$. Since $h$ is uniformly continuous, this differs from $r^{-2}n_r^P(h)-\frac1\pi\int h\,dA$ by $o(1)$. So on the event in question $\cl(v)\ge c-\eta$ if $r$ is large. Let $E=I_h(c)+1$ and $\alpha\ge R_1(E,\eta,h)^2$ with $R_1$ from Lemma~\ref{lem:local}. If $\cE_{\sqrt\beta}(v)\le E$, the lemma gives $\tilde v\in\cV$ with $\cl(\tilde v)\ge c-2\eta$ and $\cE(\tilde v)\le\cE_{\sqrt\beta}(v)$. So in any case $\cE_{\sqrt\beta}(v)\ge I_h(c-2\eta)$. We insert this in \eqref{eq:densityupper} and integrate over the set $\{|w_j|<r^3\text{ for all }j\}$, whose volume is $(\pi r^6)^N=e^{O(r^2\log r)}$.
+\end{proof}
+
+\subsection{The lower bound for the probabilities}
+
+\begin{lemma}\label{lem:macrolower}
+Let $v\in\cV$ be smooth, $0<\delta\le1$ and $\lambda_r=e^{-\delta r^2}$. If $\alpha$ is so large that $h$ and $v$ vanish outside $D_{\sqrt\alpha-1}$, then for every $c<\cl(v)$
+\[
+\liminf_{r\to\infty}r^{-4}\log\PP\Bigl\{n_r^P(h)-\frac{r^2}\pi\int h\,dA>cr^2\Bigr\}\ge-\cE(v)-2\alpha\delta .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\nu=\nu_\beta+\frac1{2\pi}\Delta v\,dA$. This measure has a density $m$ with $0\le m\le K$ that vanishes outside $D_{\sqrt\beta}$, its mass is $\beta$, and its potential is $L:=L_\beta+v$. Let $X_1,\dots,X_N$ be independent points with the density $m/\beta$, and let $\QQ$ be their joint law. Let $\delta'>0$ and let $\cG'$ be the event
+\begin{equation}\label{eq:goodset}
+\Bigl|\frac1{r^2}\sum_jh(X_j)-\int h\,d\nu\Bigr|\le\delta'\qquad\text{and}\qquad\frac1{r^2}\sum_j\log|x-X_j|\le L(x)+\frac\delta2\quad\text{for all }x\in\C .
+\end{equation}
+
+\emph{We have $\QQ(\cG')\to1$ as $r\to\infty$.} For the first condition this is Chebyshev's inequality. For the second one let $0<t<1$ and $\ell_t(x)=\log\max(|x|,t)$. We have $\int(\ell_t(x-y)-\log|x-y|)\,d\nu(y)\le\frac\pi2Kt^2\le\frac\delta4$ if $t$ is small. For $|x|\le\sqrt\beta+1$ and $|y|\le\sqrt\beta$ the functions $\ell_t(x-y)$ are bounded, and they are Lipschitz functions of $x$ with the constant $\frac1t$. By Chebyshev's inequality at the points of a finite net, the probability that $|r^{-2}\sum_j\ell_t(x-X_j)-\int\ell_t(x-y)\,d\nu(y)|\le\frac\delta4$ for all $|x|\le\sqrt\beta+1$ tends to $1$. Then the second condition holds for $|x|\le\sqrt\beta+1$. For $|x|>\sqrt\beta$ the difference of the two sides, without $\frac\delta2$, is harmonic and tends to $0$ at infinity; so the condition holds for all $x$ by the maximum principle.
+
+\emph{The coefficients.} Let $(X_j)\in\cG'$ and consider the polynomial $P_r$ with the zeros $rX_j$. By \eqref{eq:potential}, $v\le0$ and $\lambda_r=e^{-\delta r^2}$ we have, for large $r$ and all $x$,
+\[
+\frac1{r^2}\log|P_r(rx)|\le L_\beta(x)-\frac\beta2\log\beta+\frac\beta2-\frac\delta4 .
+\]
+We have $\sum_{k<N}|\zeta_k|^2\le\frac1\pi\int|P_r(z)|^2e^{-|z|^2}dA(z)=\frac{r^2}\pi\int|P_r(rx)|^2e^{-r^2|x|^2}dA(x)$. The integrand is at most $e^{-\delta r^2/2}$ in $D_{\sqrt\beta}$, and for $|x|\ge\sqrt\beta$ it is at most $e^{-\delta r^2/2}\exp(-r^2(|x|^2-\beta-\beta\log\frac{|x|^2}\beta))$. So the sum tends to $0$.
+
+\emph{Jensen's inequality.} By \eqref{eq:density} we have $\log\varrho(X)\ge\sum_{i\ne j}\log|X_i-X_j|-r^4\kappa_\beta-2\beta\delta r^4-O(r^2\log r)$ on $\cG'$. Therefore
+\begin{align*}
+\PP\{(w_j)\in\cG'\}&\ge\int_{\cG'}\varrho(X)\prod_j\Bigl(\frac{m(X_j)}\beta\Bigr)^{-1}d\QQ\\
+&\ge\QQ(\cG')\exp\Bigl(\frac1{\QQ(\cG')}\int_{\cG'}\Bigl(\log\varrho(X)-\sum_j\log\frac{m(X_j)}\beta\Bigr)d\QQ\Bigr).
+\end{align*}
+The last sum is at most $CN$. Since $\log|X_i-X_j|\le\log(2\sqrt\beta)$ and $N/\beta=r^2$, we have
+\begin{align*}
+\int_{\cG'}\sum_{i\ne j}\log|X_i-X_j|\,d\QQ&\ge\frac{N(N-1)}{\beta^2}\iint\log|x-y|\,d\nu\,d\nu-N^2\log(2\sqrt\beta)\,(1-\QQ(\cG'))\\
+&=r^4\iint\log|x-y|\,d\nu\,d\nu-o(r^4).
+\end{align*}
+By \eqref{eq:energy} the lower limit of $r^{-4}\log\PP\{(w_j)\in\cG'\}$ is at least $-\cE(v)-2\alpha\delta$. If $(w_j)\in\cG'$, then $r^{-2}n_r^P(h)-\frac1\pi\int h\,dA\ge\cl(v)-\delta'>c$ if $\delta'$ is small.
+\end{proof}
+
+\subsection{Proof of Theorem \ref{thm:macro}}
+The properties of $I_h$ and the last statement have been proved. Let $0<c<c_*(h)$, let $\eta>0$ be small, and recall that $\{r\,\nbar(r,h)>cr^3\}=\{\nbar(r,h)>cr^2\}$.
+
+\emph{Upper bound.} Let $M=I_h(c)+1$, $\lambda_r=1$, and let $\alpha$ be so large that Lemmas~\ref{lem:trunc} and~\ref{lem:macroupper} (for $c-\eta$ in place of $c$) apply. The event $\{\nbar(r,h)\ge cr^2\}$ is contained in the union of $\{n_r^P(h)-\frac{r^2}\pi\int h\,dA\ge(c-\eta)r^2\}$ and $\{|n(r,h)-n_r^P(h)|>\eta r^2\}$. So the upper limit of $r^{-4}\log\PP\{\nbar(r,h)\ge cr^2\}$ is at most $-\min(I_h(c-3\eta),M)=-I_h(c-3\eta)$. Let $\eta\to0$.
+
+\emph{Lower bound.} Let $c+2\eta<c_*(h)$. There is $v\in\cV$ with $\cl(v)\ge c+2\eta$ and $\cE(v)\le I_h(c+2\eta)+\eta$. If we replace $v$ by $v*\chi_\eps$ with small $\eps$, then the energy does not increase, by convexity, and $\cl(v)$ changes by less than $\frac\eta2$; so we may assume that $v$ is smooth and $\cl(v)>c+\eta$. Let $M=\cE(v)+2$, let $\alpha$ be so large that Lemmas~\ref{lem:trunc} and~\ref{lem:macrolower} apply, and then let $\delta\in(0,1]$ be such that $2\alpha\delta\le\eta\le1$. We have
+\[
+\PP\{\nbar(r,h)>cr^2\}\ge\PP\Bigl\{n_r^P(h)-\frac{r^2}\pi\int h\,dA>(c+\eta)r^2\Bigr\}-e^{-Mr^4}.
+\]
+So the lower limit of $r^{-4}\log\PP\{\nbar(r,h)>cr^2\}$ is at least $-\cE(v)-2\alpha\delta\ge-I_h(c+2\eta)-2\eta$. Let $\eta\to0$. \qed
+
+\section{One formula for all \texorpdfstring{$t$}{t}}\label{sec:all}
+
+\begin{proof}[Proof of Theorem~\ref{thm:all}]
+We treat the upper sign; for the lower one replace $h$ by $-h$. We need the behaviour of $J$ and $I_h$ at the ends of their ranges. By Theorem~\ref{thm:ldp}
+\begin{equation}\label{eq:endsJ}
+J(\kappa)\sim\frac{\kappa^2}{2\sigma^2\|\Delta h\|_{L^2}^2}\quad(\kappa\to0),\qquad J(\kappa)\sim\frac{4\kappa}{A_+}\quad(\kappa\to\infty).
+\end{equation}
+By Theorem~\ref{thm:macro} the number $I_h(c)$ is the limit of $-r^{-4}\log\PP\{r\,\nbar(r,h)>cr^3\}$. So \cite[Theorem~1.2(b)]{GD} and, if $M_+>0$, \cite[Corollary~6.3]{GD} say that
+\begin{equation}\label{eq:endsI}
+I_h(c)\sim\frac{4c}{A_+}\quad(c\to0),\qquad I_h(c)\sim\frac{c^2}{2M_+^2}\log c\quad(c\to\infty).
+\end{equation}
+(The inequality $I_h(c)\ge\frac{4c}{A_+}$ holds for all $c$, since $\cl(v)=\frac1{2\pi}\int v\,\Delta h\,dA\le\frac{A_+}{2\pi}\int|v|\,dA\le\frac{A_+}4\,\cE(v)$ for $v\in\cV$.)
+
+Suppose that the theorem is false. Then there are $\eps>0$ and $r_j\to\infty$, $t_j\to\infty$ for which the inequality fails, and $t_j\le(1-\eps)\frac{r_j^3}\pi\|h\|_{L^1}$ if $M_+=0$. We pass to a subsequence for which $t_j/r_j\to\kappa\in[0,\infty]$ and $t_j/r_j^3\to c\in[0,\infty]$. Let $\Pi_j=-\log\PP\{r_j\,\nbar(r_j,h)>t_j\}$ and $R_j=R_+(r_j,t_j)$. We show that $\Pi_j/R_j\to1$ in all cases, which is a contradiction. All probabilities below are non-increasing in $t$.
+\begin{enumerate}
+\item[(1)] $\kappa=0$. Then $t_j\le r_j^2$ for large $j$, and the claim follows from Theorem~\ref{thm:known}(i) and \eqref{eq:endsJ}.
+\item[(2)] $0<\kappa<\infty$. By Theorem~\ref{thm:ldp}, monotonicity and the continuity of $J$, $\Pi_j/r_j^2\to J(\kappa)>0$, and $R_j/r_j^2=J(t_j/r_j)\to J(\kappa)$.
+\item[(3)] $\kappa=\infty$ and $c=0$. We have $\Pi_j\sim4r_jt_j/A_+$ by Theorem~\ref{thm:known}(ii). By \eqref{eq:endsJ} if $t_j\le r_j^2$, and by \eqref{eq:endsI} if $t_j>r_j^2$, also $R_j\sim4r_jt_j/A_+$.
+\item[(4)] $0<c<\infty$; if $M_+=0$, then $c\le(1-\eps)\frac1\pi\|h\|_{L^1}$. By Theorem~\ref{thm:macro}, monotonicity and the continuity of $I_h$, both $\Pi_j/r_j^4$ and $R_j/r_j^4$ tend to $I_h(c)>0$.
+\item[(5)] $c=\infty$. This is possible only if $M_+>0$. By \eqref{eq:endsI} we have $R_j\sim r_j^4\,\dfrac{(t_j/r_j^3)^2}{2M_+^2}\log\dfrac{t_j}{r_j^3}=\dfrac{t_j^2}{2M_+^2r_j^2}\log\dfrac{t_j}{r_j^3}$, and $\Pi_j$ has the same asymptotics by Theorem~\ref{thm:known}(iii).
+\end{enumerate}
+The last statement of the theorem is contained in Theorem~\ref{thm:macro}.
+\end{proof}
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem{BCE}
+F.~Barthe, D.~Cordero-Erausquin, \emph{A Gaussian correlation inequality for plurisubharmonic functions}, Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{61} (2025), no.~4, 2911--2920.
+
+\bibitem{Be}
+B.~Berndtsson, \emph{Prekopa's theorem and Kiselman's minimum principle for plurisubharmonic functions}, Math. Ann. \textbf{312} (1998), no.~4, 785--792.
+
+\bibitem{BGR}
+B.~Bercu, F.~Gamboa, A.~Rouault, \emph{Large deviations for quadratic forms of stationary Gaussian processes}, Stochastic Process. Appl. \textbf{71} (1997), no.~1, 75--90.
+
+\bibitem{BD}
+W.~Bryc, A.~Dembo, \emph{Large deviations for quadratic functionals of Gaussian processes}, J. Theoret. Probab. \textbf{10} (1997), no.~2, 307--332.
+
+\bibitem{But}
+R.~Butez, \emph{Large deviations for the empirical measure of random polynomials: revisit of the Zeitouni--Zelditch theorem}, Electron. J. Probab. \textbf{21} (2016), Paper No.~73, 37~pp.
+
+\bibitem{ButT}
+R.~Butez, \emph{Polyn\^omes al\'eatoires, gaz de Coulomb, et matrices al\'eatoires}, thesis, Universit\'e Paris-Dauphine, 2017, \url{https://theses.hal.science/tel-01827548}.
+
+\bibitem{Cha}
+D.~Chafa\"{\i}, \emph{An optimal Poincar\'e inequality for the complex Ginibre log-gas}, preprint, 2026, arXiv:2608.19358.
+
+\bibitem{CE}
+D.~Cordero-Erausquin, \emph{On Berndtsson's generalization of Pr\'ekopa's theorem}, Math. Z. \textbf{249} (2005), no.~2, 401--410.
+
+\bibitem{GD}
+Curated by Paata Ivanisvili, \emph{Large and huge deviations of smooth linear statistics of zeros of the Gaussian entire function}, companion preprint, 2026.
+
+\bibitem{TM}
+Curated by Paata Ivanisvili, \emph{Moderate deviations of smooth linear statistics of zeros of the Gaussian entire function in the full range $t=o(r)$}, companion preprint, 2026.
+
+\bibitem{DZ}
+A.~Dembo, O.~Zeitouni, \emph{Large deviations techniques and applications}, 2nd ed., Appl. Math. (N.~Y.), vol.~38, Springer, New York, 1998.
+
+\bibitem{DGW}
+T.-C.~Dinh, S.~Ghosh, H.~Wu, \emph{Hole event for random holomorphic sections on compact Riemann surfaces}, preprint, 2024, arXiv:2402.11672.
+
+\bibitem{DV}
+M.~D.~Donsker, S.~R.~S.~Varadhan, \emph{Large deviations for stationary Gaussian processes}, Comm. Math. Phys. \textbf{97} (1985), no.~1-2, 187--210.
+
+\bibitem{DLM}
+A.~Drewitz, B.~Liu, G.~Marinescu, \emph{Gaussian holomorphic sections on noncompact complex manifolds}, J. Inst. Math. Jussieu \textbf{24} (2025), no.~4, 1197--1262. The numbers of the theorem and of the example are those of arXiv:2302.08426.
+
+\bibitem{FKG}
+C.~M.~Fortuin, P.~W.~Kasteleyn, J.~Ginibre, \emph{Correlation inequalities on some partially ordered sets}, Comm. Math. Phys. \textbf{22} (1971), no.~2, 89--103.
+
+\bibitem{GN19}
+S.~Ghosh, A.~Nishry, \emph{Gaussian complex zeros on the hole event: the emergence of a forbidden region}, Comm. Pure Appl. Math. \textbf{72} (2019), no.~1, 3--62. The section number is that of arXiv:1609.00084.
+
+\bibitem{Ho}
+L.~H\"ormander, \emph{$L^2$ estimates and existence theorems for the $\bar\partial$ operator}, Acta Math. \textbf{113} (1965), 89--152.
+
+\bibitem{HKPV}
+J.~B.~Hough, M.~Krishnapur, Y.~Peres, B.~Vir\'ag, \emph{Zeros of Gaussian analytic functions and determinantal point processes}, Univ. Lecture Ser., vol.~51, Amer. Math. Soc., Providence, RI, 2009.
+
+\bibitem{JLM}
+B.~Jancovici, J.~L.~Lebowitz, G.~Manificat, \emph{Large charge fluctuations in classical Coulomb systems}, J. Stat. Phys. \textbf{72} (1993), no.~3-4, 773--787.
+
+\bibitem{KR}
+S.~Karlin, Y.~Rinott, \emph{Classes of orderings of measures and related correlation inequalities. I. Multivariate totally positive distributions}, J. Multivariate Anal. \textbf{10} (1980), no.~4, 467--498.
+
+\bibitem{Kri}
+M.~Krishnapur, \emph{Overcrowding estimates for zeroes of planar and hyperbolic Gaussian analytic functions}, J. Stat. Phys. \textbf{124} (2006), no.~6, 1399--1423.
+
+\bibitem{LOS}
+G.~Lan, F.~Ouimet, W.~Sun, \emph{Results related to the Gaussian product inequality conjecture for mixed-sign exponents in arbitrary dimension}, preprint, 2025, arXiv:2505.09976.
+
+\bibitem{NS10}
+F.~Nazarov, M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the International Congress of Mathematicians (Hyderabad, 2010), Vol.~III, Hindustan Book Agency, New Delhi, 2010, 1450--1484; arXiv:1003.4237.
+
+\bibitem{NSV}
+F.~Nazarov, M.~Sodin, A.~Volberg, \emph{The Jancovici--Lebowitz--Manificat law for large fluctuations of random complex zeroes}, Comm. Math. Phys. \textbf{284} (2008), no.~3, 833--865.
+
+\bibitem{NW}
+A.~Nishry, A.~Wennman, \emph{The forbidden region for random zeros: appearance of quadrature domains}, Comm. Pure Appl. Math. \textbf{77} (2024), no.~3, 1766--1849.
+
+\bibitem{Pre}
+C.~J.~Preston, \emph{A generalization of the FKG inequalities}, Comm. Math. Phys. \textbf{36} (1974), no.~3, 233--241.
+
+\bibitem{SW}
+K.~Seip, R.~Wallst\'en, \emph{Density theorems for sampling and interpolation in the Bargmann--Fock space. II}, J. Reine Angew. Math. \textbf{429} (1992), 107--113.
+
+\bibitem{SZZ}
+B.~Shiffman, S.~Zelditch, S.~Zrebiec, \emph{Overcrowding and hole probabilities for random zeros on complex manifolds}, Indiana Univ. Math. J. \textbf{57} (2008), no.~5, 1977--1997. The theorem number is that of arXiv:0805.2598.
+
+\bibitem{ST04}
+M.~Sodin, B.~Tsirelson, \emph{Random complex zeroes. I. Asymptotic normality}, Israel J. Math. \textbf{144} (2004), 125--149.
+
+\bibitem{ST05}
+M.~Sodin, B.~Tsirelson, \emph{Random complex zeroes. III. Decay of the hole probability}, Israel J. Math. \textbf{147} (2005), 371--379.
+
+\bibitem{Ts08}
+B.~Tsirelson, \emph{Moderate deviations for random fields and random complex zeroes}, preprint, 2008, arXiv:0801.1050.
+
+\bibitem{Ts19}
+B.~Tsirelson, \emph{Linear response and moderate deviations: hierarchical approach.~V}, preprint, 2019, arXiv:1909.03238.
+
+\bibitem{Wei}
+A.~Wei, \emph{Representations of the absolute value function and applications in Gaussian estimates}, J. Theoret. Probab. \textbf{27} (2014), no.~4, 1059--1070.
+
+\bibitem{ZZ}
+O.~Zeitouni, S.~Zelditch, \emph{Large deviations of empirical measures of zeros of random polynomials}, Int. Math. Res. Not. IMRN \textbf{2010}, no.~20, 3935--3992.
+
+\end{thebibliography}
+
+\end{document}

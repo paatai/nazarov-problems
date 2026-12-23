@@ -1,0 +1,9 @@
+interpolation: points 20 rank 23 of 23 residual 1.6265587359919136e-11
+beta -0.001 : positive component of (pi,0): x-range 0.04 6.13 y-range -2.94 2.94 ; joined to the cell at (-pi,0): False
+beta 0.001 : positive component of (pi,0): x-range -6.14 6.14 y-range -2.95 2.95 ; joined to the cell at (-pi,0): True
+D=200 |J|=30 |I|=60 Sigma*=40.7: chaos 2+3 bound 0.0113|J|, Monte Carlo 0.1667|J|
+D=400 |J|=30 |I|=120 Sigma*=56.5: chaos 2+3 bound 0.0113|J|, Monte Carlo 0.1661|J|
+D=100 |J|=30 |I|=65 Sigma*=91.8: chaos 2+3 bound 0.0027|J|, Monte Carlo 0.1018|J|
+n 5 : E f_11^2 = 0.366667  predicted s^2+1/4 = 0.366667
+n 20 : E f_11^2 = 0.374405  predicted s^2+1/4 = 0.374405
+n 60 : E f_11^2 = 0.374932  predicted s^2+1/4 = 0.374932

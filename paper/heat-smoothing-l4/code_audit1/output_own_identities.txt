@@ -1,0 +1,25 @@
+       leading minors of A^{2,0}: [0.12, 0.1044, 0.0022752, 4.83256e-06]
+ok     Lemma 3.2 by enumeration (l <= 7), and formula (1.4) = the generating function used in own_certificates.py
+ok     window (1, 3), random f on R^2: E f^3 L f - lambda E f^4 = 141984 = sum of the squares (3.2), exactly
+ok     window (1, 3), random f on R^2: E f^3 L f - lambda E f^4 = 53597.5 = sum of the squares (3.2), exactly
+ok     window (2, 4), random f on R^2: E f^3 L f - lambda E f^4 = 3.80248e+06 = sum of the squares (3.2), exactly
+ok     identity (5.1), by E g^3 L g = 3 E g^2 g'^2; discriminants negative
+ok     plane example: (L-4)(L-6)f = 0, quotient 8728812/2564777 = 3.403341 < 3.404
+ok     conditional expectation of f given x_1 is 25 He_4 - He_6
+p=3: e(0)=1.000000 (1/(p-2)=1.000000), e'(0)=-0.222222 (formula -0.222222)
+     theta=0: limit 1.1686; n^(1/2) delta for n=50,200,800: 1.1723 1.1699 1.1689
+     theta=0.2: limit 1.1454; n^(1/2) delta for n=50,200,800: 1.1487 1.1466 1.1457
+     theta=1: limit 1.0861; n^(1/2) delta for n=50,200,800: 1.0915 1.0879 1.0866
+p=4: e(0)=0.500000 (1/(p-2)=0.500000), e'(0)=-0.093750 (formula -0.093750)
+     theta=0: limit 0.9306; n^(1/2) delta for n=50,200,800: 0.9303 0.9306 0.9306
+     theta=0.2: limit 0.9148; n^(1/2) delta for n=50,200,800: 0.9141 0.9146 0.9147
+     theta=1: limit 0.8720; n^(1/2) delta for n=50,200,800: 0.8724 0.8721 0.8720
+p=6: e(0)=0.250000 (1/(p-2)=0.250000), e'(0)=-0.034722 (formula -0.034722)
+     theta=0: limit 0.7852; n^(1/2) delta for n=50,200,800: 0.7835 0.7848 0.7851
+     theta=0.2: limit 0.7751; n^(1/2) delta for n=50,200,800: 0.7730 0.7746 0.7749
+     theta=1: limit 0.7453; n^(1/2) delta for n=50,200,800: 0.7439 0.7449 0.7452
+ALL OK
+
+real	4m11.176s
+user	0m46.179s
+sys	0m3.372s

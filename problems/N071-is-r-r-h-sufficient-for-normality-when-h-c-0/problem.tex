@@ -1,11 +1,4 @@
-% Template for one problem of the Nazarov problem collection.
-% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
-% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
-%   verified (passed hostile audit and blind reconstruction)
-%   claimed, audit pending
-%   conditional on X
-%   gap found
-%   No progress yet.
+% Curated by Paata Ivanisvili
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
@@ -88,12 +81,11 @@ contains problem N070.
   abnormal fluctuations.
 \item \emph{Bounded test functions} (the case $\alpha=0$): normality holds for bounded compactly supported $h$ whose variance grows
   at least as a positive power of $R$ \cite{NS12}, \cite[Theorem~1.2]{NS10}.
-\item \emph{What remains:} nothing is known when $R^\alpha\sigma(R,h)\to\infty$ more slowly than every power of $R$; no
-  counterexample with $R^\alpha\sigma\to\infty$ is known either. (The project's openness check suggests looking for a
-  counterexample built from sparse superpositions $\sum_jc_j|x-x_j|^\alpha\psi_j$; this is only a suggestion.)
+\item \emph{Open in the literature:} the case in which $R^\alpha\sigma(R,h)\to\infty$ more slowly than every power of $R$. We found neither a proof nor a
+  counterexample. The next section settles this case.
 \item \emph{Most recent confirmation of openness:} Krishnapur--Yogeshwaran \cite[Theorem~4.5]{KY26} prove a CLT for H\"older
   statistics ($\alpha\in[0,1]$) of general stationary point processes, again assuming $\operatorname{Var}\ge
-  CL^{-2\alpha+\varepsilon}$, and note that for zeros of the GEF one of their conditions remains to be verified and that ``The
+  CL^{-2\alpha+\varepsilon}$, and note that for zeros of the GEF one of their conditions remains to be verified (the sum rules behind it have since been proved by X.~Zhu and F.~Guo, preprint, arXiv:2610.23697, October 2026; that paper contains no central limit theorem) and that ``The
   variance lower bound assumption need not hold always''. No later work removes the power gain (OpenAlex screening of the works
   citing~\cite{NS11} and~\cite{NS10}, 2026-12-06).
 \end{itemize}
@@ -128,12 +120,15 @@ $\sigma(R,h)^2$ times powers of $[h]_\alpha R^{-\alpha}$; no block decomposition
 lost. The blind reconstruction proved the cumulant bound by a different route (sum rules for the cumulants of the zero
 process).
 
+\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
+
 \noindent Audit record: \texttt{targets/gef-normality/AUDIT.md}.\\
 Paper: Curated by Paata Ivanisvili, \emph{Asymptotic normality of linear statistics of random complex zeroes for rough test functions} (\texttt{paper/gef-normality/main.pdf}, 18~pp.; paper final, passed two independent paper audits).
 
 \begin{thebibliography}{99}
 \bibitem{KY26} M.~Krishnapur and D.~Yogeshwaran, \emph{Stationary random measures: covariance asymptotics, variance bounds and
-central limit theorems}, Indian J.\ Pure Appl.\ Math.\ (2026); DOI 10.1007/s13226-026-01080-9; arXiv:2411.08848.
+central limit theorems}, Indian J.\ Pure Appl.\ Math.\ \textbf{57} (2026), no.~6, 2639--2677; DOI 10.1007/s13226-026-01080-9; arXiv:2411.08848.
 \bibitem{NS10} F.~Nazarov and M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the International
 Congress of Mathematicians (Hyderabad, 2010), Vol.~III, Hindustan Book Agency, New Delhi, 2010, 1450--1484; arXiv:1003.4237.
 \bibitem{NS11} F.~Nazarov and M.~Sodin, \emph{Fluctuations in random complex zeroes: asymptotic normality revisited}, Int.\

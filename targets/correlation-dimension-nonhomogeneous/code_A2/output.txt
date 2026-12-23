@@ -1,0 +1,50 @@
+Curated by Paata Ivanisvili
+
+===== constants_A2.py
+== Theorem E (planar), q=2: z^4+4z^2-4=0 ==
+z^2: [0.828427124746, 0.828427124746]
+log(1/z): [0.0941132032298, 0.0941132032298]
+lambda=1/4: s: [0.5, 0.5]
+   bound for D_2^+ of the projection: [0.432111674209, 0.432111674209]
+lambda=1/5: s: [0.430676558073, 0.430676558073]
+   bound for D_2^+ of the projection: [0.372200737103, 0.372200737103]
+lambda=1/10: s: [0.301029995664, 0.301029995664]
+   bound for D_2^+ of the projection: [0.260157150827, 0.260157150827]
+== Theorem E, general q: 1-sqrt(1-z^2)+((2^q-2)/4)z^2 = 1 ==
+q=1.1: z_q: [0.999357518124, 0.999357518124]
+   lambda=1/4: bound for D_q^+: [0.49536398348, 0.49536398348]
+q=1.5: z_q: [0.980017280513, 0.980017280513]
+   lambda=1/4: bound for D_q^+: [0.470879093412, 0.470879093412]
+q=2: z_q: [0.910179721124, 0.910179721124]
+   lambda=1/4: bound for D_q^+: [0.432111674209, 0.432111674209]
+q=3: z_q: [0.693185506704, 0.693185506704]
+   lambda=1/4: bound for D_q^+: [0.367828348924, 0.367828348924]
+q=5: z_q: [0.353186087286, 0.353186087286]
+   lambda=1/4: bound for D_q^+: [0.312312552318, 0.312312552318]
+== Theorem A in examples of constructor_A.md (natural weights) ==
+Theorem 3': s+s': [0.659321489355, 0.659321489355]
+   576^{s+s'} (failure for all q with 2+2^q larger): [66.0702367498, 66.0702367498]
+ok
+
+===== check_pinning.py
+lambda_* = 91.0
+stopping words: 13, tilted mass up to value 14: 0.889964 (tends to 1)
+D(mu)=0.254537, D(mu')=0.315465, sum=0.570001; merged sum at T=tau+tau': 1.074994; T = 0.561725 < sum: True
+generic lambda=7/5: merged sum = 0.889964 (equals the tilted mass)
+
+===== planar_check.py (numerical, evidence only)
+atoms 1048576
+bad direction        slopes over 4 levels: 0.335 0.371 0.371 0.382 0.382 0.388 0.388 0.391
+bad + g (also bad)   slopes over 4 levels: 0.371 0.371 0.382 0.382 0.388 0.388 0.391 0.391
+angle 0.3            slopes over 4 levels: 0.503 0.508 0.506 0.499 0.498 0.497 0.497 0.500
+angle 0.9            slopes over 4 levels: 0.493 0.492 0.497 0.494 0.497 0.495 0.496 0.495
+angle 1.7            slopes over 4 levels: 0.480 0.488 0.485 0.491 0.492 0.495 0.496 0.497
+angle 2.5            slopes over 4 levels: 0.464 0.489 0.508 0.507 0.510 0.508 0.507 0.506
+
+===== single_letter.py 13 (numerical, evidence only)
+--- single-letter resonance (D fails): identity value 0.9197
+ lambda=1.0000 (3096240 sums): slopes over 3^4: 0.789 0.828 0.853 0.874 0.885 0.891 0.897 0.902
+ lambda=0.3333 (3096240 sums): slopes over 3^4: 0.781 0.798 0.827 0.850 0.868 0.878 0.885 0.891
+ lambda=0.7613 (3096240 sums): slopes over 3^4: 0.835 0.859 0.865 0.873 0.879 0.885 0.888 0.891
+ lambda=0.8911 (3096240 sums): slopes over 3^4: 0.816 0.851 0.865 0.876 0.882 0.889 0.894 0.896
+ lambda=0.7071 (3096240 sums): slopes over 3^4: 0.839 0.859 0.866 0.871 0.873 0.875 0.876 0.877

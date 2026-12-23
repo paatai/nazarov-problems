@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+orthant x>=0: d=3 m=40 sites with lev<=5: 231 deficient 41 without chain 0
+orthant x>=0: d=4 m=24 sites with lev<=5: 1595 deficient 325 without chain 0
+orthant x>=0: d=5 m=24 sites with lev<=5: 13160 deficient 2925 without chain 0
+orthant x>=0: d=6 m=26 sites with lev<=5: 116781 deficient 27405 without chain 693
+orthant x>=0: d=6 m=32 sites with lev<=5: 265986 deficient 58905 without chain 0
+orthant x>=0: d=6 m=38 sites with lev<=5: 526701 deficient 111930 without chain 0

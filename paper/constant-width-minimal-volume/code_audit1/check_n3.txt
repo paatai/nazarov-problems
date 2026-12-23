@@ -1,0 +1,2 @@
+Phi(M_3) ~ 0.4295450760643862
+smallest Phi(K)/Phi(M_3) over 300 random bodies: 1.0596 (theorem: >= 1); ball: 1.1640

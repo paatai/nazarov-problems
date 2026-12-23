@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+MAIN RESULT READY, 10:33 PT, Tuesday 22 December 2026. Problem N054, target pv-cauchy-measures-4.
+constructor_A.md md5 ec2ae517065da217c9180bdcc15eb6c6; blind_statements_A.md md5 6cc9c8c00d8e2393aa37b981dcfebefe; blind_hints_A.md md5 1c65042b029e40ced58cc555f7008bbf.
+
+Theorem 1. Every short circular arc, which carries no positive solution, becomes the carrier of one after adding countably many arcs of concentric circles of total length < eps and mass < eps. No finite union of arcs of concentric circles carries a positive solution.
+Theorem 2. There are finite unions K_s of small arcs of concentric circles, s a finite sequence of natural numbers, such that for every tree T the closure K_T of the union of K_s, s in T, is a compact set of finite length, and K_T carries a positive solution if and only if T has an infinite branch.
+Corollary 3. The family of the compact sets that carry a positive solution is analytic and not Borel (complete analytic), also among such sets of finite length. So "which rectifiable sets carry positive solutions" has no answer by an explicit (Borel) criterion.
+Not touched: explicit answers for special classes (one smooth arc, algebraic curves).

@@ -1,0 +1,11 @@
+(1) recursion for sigma_m, difference: 0
+    prod p_m^2 - prod (1 - alpha_n^2) (N = 3): 0
+N=3 h=1: ratio - 1 = 2.589e-04 6.748e-05 1.705e-05   successive quotients (-> 4): 3.84 3.96
+N=3 h=2: ratio - 1 = 7.268e-03 1.802e-03 4.495e-04   successive quotients (-> 4): 4.03 4.01
+N=4 h=0: ratio - 1 = -1.903e-02 -4.516e-03 -1.114e-03   successive quotients (-> 4): 4.21 4.05
+N=4 h=3: ratio - 1 = 1.289e-02 3.126e-03 7.757e-04   successive quotients (-> 4): 4.12 4.03
+N=5 h=2: ratio - 1 = 5.539e-03 1.414e-03 3.553e-04   successive quotients (-> 4): 3.92 3.98
+N=5 h=5: ratio - 1 = -5.479e-02 -1.347e-02 -3.355e-03   successive quotients (-> 4): 4.07 4.02
+N=6 h=1: ratio - 1 = 2.659e-02 6.624e-03 1.655e-03   successive quotients (-> 4): 4.01 4.00
+N=6 h=0: ratio - 1 = 1.017e-01 2.252e-02 5.467e-03   successive quotients (-> 4): 4.52 4.12
+N=7 h=3: ratio - 1 = 1.268e-01 2.861e-02 6.987e-03   successive quotients (-> 4): 4.43 4.09

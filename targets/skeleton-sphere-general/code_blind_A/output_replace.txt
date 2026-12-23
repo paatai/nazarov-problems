@@ -1,0 +1,14 @@
+mismatch in trial 1: N=11 k=4 M0=1 M=1
+mismatch in trial 3: N=9 k=4 M0=2 M=2
+mismatch in trial 53: N=11 k=4 M0=1 M=1
+mismatch in trial 94: N=7 k=3 M0=1 M=1
+mismatch in trial 133: N=8 k=3 M0=1 M=1
+mismatch in trial 216: N=10 k=4 M0=1 M=1
+mismatch in trial 220: N=9 k=3 M0=1 M=1
+mismatch in trial 230: N=11 k=3 M0=1 M=1
+mismatch in trial 234: N=10 k=4 M0=1 M=1
+t = 0.01, trials 300: labelled zero graph and number of maxima as predicted: 259, mismatches: 9, undecided: 0, skipped bases: 32
+mismatch in trial 3: N=9 k=4 M0=2 M=2
+t = 0.001, trials 300: labelled zero graph and number of maxima as predicted: 267, mismatches: 1, undecided: 0, skipped bases: 32
+t = 0.0001, trials 300: labelled zero graph and number of maxima as predicted: 268, mismatches: 0, undecided: 0, skipped bases: 32
+t = 1e-05, trials 300: labelled zero graph and number of maxima as predicted: 268, mismatches: 0, undecided: 0, skipped bases: 32

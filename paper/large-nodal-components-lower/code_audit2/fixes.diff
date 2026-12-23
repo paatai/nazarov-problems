@@ -1,0 +1,162 @@
+--- a/main.tex
++++ b/main.tex
+@@ -51,7 +51,7 @@
+ \begin{quote}
+ Estimate the mean number of large components of the nodal set whose diameter is much bigger than $1/n$. For instance, of those whose diameter is comparable to $n^{-\alpha}$ with $0<\alpha<1$.
+ \end{quote}
+-Bogomolny and Schmit \cite{BS02,BS07} compared the nodal domains of random waves with the clusters of critical percolation. In this picture the number of nodal components of diameter about $r$, $\frac1n\le r\le1$, is of order $r^{-2}$, which is $n^{2\alpha}$ for $r=n^{-\alpha}$. The total length of the nodal set is at most $Cn$. So at most $Cn/r$ components have diameter at least $r$ \cite[\S6.3.2]{NS10}; a bound that is better by a power is given in \cite{N091}. This paper is about lower bounds.
++Bogomolny and Schmit \cite{BS02,BS07} compared the nodal domains of random waves with the clusters of critical percolation. In this picture the number of nodal components of diameter about $r$, $\frac1n\le r\le1$, is of order $r^{-2}$, which is $n^{2\alpha}$ for $r=n^{-\alpha}$. The total length of the nodal set is at most $Cn$. So at most $Cn/r$ components have diameter at least $r$ \cite[\S6.3.2]{NS10}; a bound that is better by a power is given in \cite{N091}. This paper is about lower bounds. For planar Gaussian fields the corresponding question is \cite[Question~3]{Sod16}.
+ 
+ \subsection{Circuits}
+ For $x\in\Sp$ let $B(x,\rho)=\{y:d(x,y)<\rho\}$ and $A(x;\rho,\rho')=\{y:\rho\le d(x,y)\le\rho'\}$, $0<\rho<\rho'<\pi$. A set $U\subset\Sp$ \emph{crosses} the annulus $A(x;\rho,\rho')$ if a component of $U\cap A(x;\rho,\rho')$ meets both boundary circles. A \emph{circuit} of $U$ in $A(x;\rho,\rho')$ is a simple closed curve in $U\cap A(x;\rho,\rho')$ that separates $B(x,\rho)$ from $\Sp\setminus\bar B(x,\rho')$. Let
+@@ -73,7 +73,7 @@
+ \]
+ \end{theorem}
+ 
+-For models of percolation type with positive association and enough symmetry the probability of a circuit in an annulus of fixed ratio is bounded below at all scales (Russo--Seymour--Welsh estimates). The field $f_n$ is not positively associated, since its covariance changes sign, and no such estimate is known for it. The next theorem gives a criterion that does not use positive association.
++For models of percolation type in which the two signs have the same law, positive association and enough spatial symmetry imply that the probability of a circuit in an annulus of fixed ratio is bounded below at all scales (Russo--Seymour--Welsh estimates). The field $f_n$ is not positively associated, since its covariance changes sign, and no such estimate is known for it. The next theorem gives a criterion that does not use positive association.
+ 
+ \begin{theorem}[four arcs]\label{thm:four}
+ Let $K>3$, $m=\lceil2\pi(K+1)\rceil$ and $0<(2K+1)r<\frac\pi2$. Then for every $n\ge1$
+@@ -128,8 +128,8 @@
+ \subsection{Exponential error terms}
+ The proofs of Theorems~\ref{thm:circ} and \ref{thm:free} use a bound for the variance of averages (Lemma~\ref{lem:var}). It can be replaced by a bound for exponential moments, which is a case of the geometric Brascamp--Lieb inequality.
+ 
+-\begin{remark}[exponential error terms]\label{rem:exp}
+-There is an absolute constant $C$ with the following properties. The proofs are in Section~\ref{sec:exp}.
++\begin{theorem}[exponential error terms]\label{thm:exp}
++There is an absolute constant $C$ with the following properties.
+ \begin{itemize}
+ \item[(a)] In Theorem~\ref{thm:free} the bounds for the probabilities can be replaced by $1-C(e^{-\lambda/C}+e^{-nr/C})$ in \textup{(a)} and by $1-C(e^{-1/(Cr)}+e^{-nr/C})$ in \textup{(b)}.
+ \item[(b)] Let $n\ge2$, $K>1$ and $C\frac{\log^2n}n\le r\le\frac1{CK}$. Then
+@@ -138,12 +138,12 @@
+ \]
+ \item[(c)] Let $0<\alpha<1$, $B\ge1$, $n\ge n_0(\alpha)$ and $\E\,N_n[n^{-\alpha},\infty)\le B$. Then $p_n(r,Kr)\le2BK^2r^2$ for all $K>1$ and $Cn^{-\alpha}\log n\le r\le\frac1{CK}$.
+ \end{itemize}
+-\end{remark}
++\end{theorem}
+ 
+ So, up to a logarithm in the range of the diameters, the mean number of nodal components at the scale $r$ is at least $r^{-2}$ times the probability of a circuit. For instance, let $x>0$, $K>1$ and $\frac x{2+x}<\beta<1$, and suppose that $p_n(n^{-\beta},Kn^{-\beta})\ge n^{-x(1-\beta)}$ for all large $n$, that is, circuits at the distance of $R=n^{1-\beta}$ units of length $\frac1n$ have probability at least $R^{-x}$. Then $\E\,N_n[n^{-\alpha},\infty)\to\infty$ for every $\alpha\in(\beta,1)$, by (b).
+ 
+ \subsection{The plane}\label{ss:plane}
+-The inequality of Theorem~\ref{thm:four} is planar topology and a union bound. In the plane it gives a sufficient condition for a question of Nazarov and Sodin \cite[Section~1.1.3]{NS16}: are the nodal domains of a stationary Gaussian field bounded? Let $F$ be a real centred stationary Gaussian field on $\R^2$ with spectral measure $\rho$, $\E F(x)F(y)=\int e^{i\langle x-y,\omega\rangle}\,d\rho(\omega)$. We assume that
++The inequality of Theorem~\ref{thm:four} is planar topology and a union bound. In the plane it gives a sufficient condition for the boundedness of the nodal domains of a stationary Gaussian field. Nazarov and Sodin wrote that they do not know how to prove that the nodal domain of a given point has almost surely finite volume \cite[Section~1.1.3]{NS16}; for the random plane wave see also \cite[Question~5]{Sod16}. Let $F$ be a real centred stationary Gaussian field on $\R^2$ with spectral measure $\rho$, $\E F(x)F(y)=\int e^{i\langle x-y,\omega\rangle}\,d\rho(\omega)$. We assume that
+ \begin{equation}\label{eq:G}
+ \int|\omega|^6\,d\rho<\infty,\quad\rho\text{ has no atoms, and }\rho\text{ is not carried by a line through }0.
+ \end{equation}
+@@ -166,23 +166,25 @@
+ \end{remark}
+ 
+ \subsection{What was known}
+-We know of no lower bound in the literature for the number, the length or the probability of nodal components of $f_n$ that are much larger than $\frac1n$, except the invariant component for odd $n$ mentioned above. For fixed $R$ it follows from a theorem of Beliaev and Wigman \cite[Theorem~1.1]{BW18} that nodal domains of area at least $R^2/n^2$ have positive density: the limit law of the areas has a strictly increasing distribution function beyond its smallest value. So Proposition~\ref{prop:barrier} adds only the dependence on $R$. Its proof is the barrier method of \cite{NS09}. Much more is known at a fixed level $u\ne0$. For the random plane wave $F$ Muirhead, Rivera and Vanneuville \cite[Theorem~1.3]{MRV23} proved that the components of $\{F=u\}$ are bounded, and that $\{F\ge u\}$ has a unique unbounded component if $u<0$ and none if $u>0$. The giant component of $\{f_n\ge u\}$, $u<0$, was studied by Muirhead and Wigman \cite{MW25}. At the level $0$ it is not known whether the nodal lines of the random plane wave are bounded \cite[Conjecture~1.11]{MRV23}.
++We know of no lower bound in the literature for the number, the length or the probability of nodal components of $f_n$ that are much larger than $\frac1n$, except the invariant component for odd $n$ mentioned above. For fixed $R$ it follows from a theorem of Beliaev and Wigman \cite[Theorem~1.1]{BW18} that nodal domains of area at least $R^2/n^2$ have positive density: the limit law of the areas has a strictly increasing distribution function beyond its smallest value. So Proposition~\ref{prop:barrier} adds only the dependence on $R$. Its proof is the barrier method of \cite{NS09}. For random real algebraic curves of degree $d$ (the Kostlan ensemble), whose typical components have length about $d^{-1/2}$, a variant of this method shows that for every $\eps>0$ and large $d$ there are on average at least $d^{1-\eps}$ components of length at least $c\,(d^{-1}\log\log d)^{1/2}$ \cite[Theorem~5.5]{BK26} (unrefereed preprint). Much more is known at a fixed level $u\ne0$. For the random plane wave $F$ Muirhead, Rivera and Vanneuville \cite[Theorem~1.3]{MRV23} proved that the components of $\{F=u\}$ are bounded, and that $\{F\ge u\}$ has a unique unbounded component if $u<0$ and none if $u>0$. The giant component of $\{f_n\ge u\}$, $u<0$, was studied by Muirhead and Wigman \cite{MW25}. At the level $0$ it is not known whether the nodal lines of the random plane wave are bounded \cite[Conjecture~1.11]{MRV23}.
++
++Crossing estimates at the level $0$ are known for positively correlated planar fields with the symmetries of the square: for sufficiently fast decay of correlations by \cite{BG17,RV19}, and without this condition by a theorem on planar percolation models with positive association \cite{KST23}. So for these fields the analogue of the hypothesis of Theorem~\ref{thm:circ} holds with a constant $\eta$. For the nodal lines of such fields with slowly decaying correlations see \cite[Theorem~1.7, Corollary~1.8]{Mui24}. Crossing estimates are also known for the Kostlan ensemble \cite{BMW21}, for additive fields $g_1(x_1)+g_2(x_2)$ without positive correlations \cite[Theorem~1.8]{Mui22}, and for some lattice models close to independent percolation \cite{BG26} (an unrefereed preprint, which also mentions an unpublished result of Vanneuville on signs of Gaussian fields with decaying correlations). None of these results applies to $f_n$ or to the random plane wave.
+ 
+-Crossing estimates at the level $0$ are known for positively correlated planar fields with sufficiently fast decay of correlations \cite{BG17,RV19}, for the Kostlan ensemble \cite{BMW21}, and in an abstract form for planar percolation models with positive association \cite{KST23}. For such models the probability of a circuit in an annulus of fixed ratio is bounded below, so the hypothesis of Theorem~\ref{thm:circ} holds with a constant $\eta$. Beliaev, Muirhead and Rivera \cite{BMR20} proved a covariance formula and mixing estimates for topological events. For the random plane wave these estimates say nothing about two discs of radius $R$ at a distance comparable to $R$. The mechanism used here is different: averages of events over many positions have small variance. For one fixed local observable of the random plane wave this is known, with the exact order (\cite{GPS26,BH26}, unrefereed preprints). We need a bound that is uniform in the scale and in the observable; in this form it was used in \cite{N091} for the upper bound.
++Beliaev, Muirhead and Rivera \cite{BMR20} proved a covariance formula and mixing estimates for topological events. For the random plane wave these estimates say nothing about two discs of radius $R$ at a distance comparable to $R$. The mechanism used here is different: averages of events over many positions have small variance. For some fixed local observables of the random plane wave, for instance the area of $\{F>u\}$, $u\ne0$, the exact order of the variance is known (\cite{GPS26,BH26}, unrefereed preprints). We need a bound that is uniform in the scale and in the observable; in this form it was used in \cite{N091} for the upper bound.
+ 
+-Joining crossings by the uniqueness of a crossing cluster, as in the proof of Theorem~\ref{thm:four}, is a standard step in static renormalization, also without positive association \cite{Pis96,AP96}. That circuits with probability bounded below along a sequence of scales exclude unbounded components of the other sign is the box lemma of Gandolfi, Keane and Russo \cite{GKR88}; it is used in the same way in \cite{MRV23}. Planar Gaussian fields without positive correlations whose nodal domains are bounded are described in \cite{MRV23,Mui22,NDB}. Theorems~\ref{thm:circ}--\ref{thm:free} and \ref{thm:plane} and Remark~\ref{rem:exp} are new as far as we know.
++Joining crossings by the uniqueness of a crossing cluster, as in the proof of Theorem~\ref{thm:four}, is a standard step in static renormalization \cite{Pis96,AP96}; it does not need positive association. That circuits with probability bounded below along a sequence of scales exclude unbounded components of the other sign is the box lemma of Gandolfi, Keane and Russo \cite{GKR88}; it is used in the same way in \cite{MRV23}. If the covariance is nonnegative and tends to $0$, then all level lines are bounded (Alexander \cite[Theorem~3.4]{Ale96}). Planar Gaussian fields without positive correlations whose nodal domains are bounded are described in \cite{Mui22,NDB}. The first statement of Theorem~\ref{thm:plane}(c) is elementary. Theorems~\ref{thm:circ}--\ref{thm:free} and \ref{thm:exp} and the other statements of Theorem~\ref{thm:plane} are new as far as we know.
+ 
+ \subsection{Ideas of the proofs}
+-\emph{Averages.} Up to an exponentially small error, the restriction of $f_n$ to a disc of radius $\rho$ about $x$ depends only on the projection $\Pi_xf_n$ of $f_n$ onto the spherical harmonics of order at most $Cn\rho$ about $x$. This projection has rank about $n\rho$, while $\dim\cH_n=2n+1$. If the points $x$ of a finite set $X$ have mutual distances at least $\frac\rho3$ and fill a disc of radius $S$, then the norm of $\sum_{x\in X}\Pi_x$ is at most $CS/\rho$, much smaller than $|X|\approx(S/\rho)^2$. So the average over $x\in X$ of functionals of $\Pi_xf_n$ has a variance of order at most $\rho/S$, whatever the functionals are (Section~\ref{sec:few}). For two fixed discs there is no such statement in general; Proposition~\ref{prop:dec} is a result for events that are invariant under rotations.
++\emph{Averages.} Up to an exponentially small error, the restriction of $f_n$ to a disc of radius $\rho$ about $x$ depends only on the projection $\Pi_xf_n$ of $f_n$ onto the spherical harmonics of order at most $Cn\rho$ about $x$. This projection has rank about $n\rho$, while $\dim\cH_n=2n+1$. If the points $x$ of a finite set $X$ have mutual distances at least $\frac\rho3$ and fill a disc of radius $S$, then the norm of $\sum_{x\in X}\Pi_x$ is at most $CS/\rho$, much smaller than $|X|\approx(S/\rho)^2$. So the average over $x\in X$ of functionals of $\Pi_xf_n$ with values in $[-1,1]$ has a variance of order at most $\rho/S$, whatever the functionals are (Section~\ref{sec:few}). For two fixed discs there is no such statement in general; Proposition~\ref{prop:dec} is a result for events that are invariant under rotations.
+ 
+-\emph{Both signs are seen.} Suppose that all nodal components that meet the disc $B(y,\lambda r)$ have diameter less than $r$. Then one of the sets $\{f_n>0\}$ and $\{f_n<0\}$ crosses all annuli $A(x;r,3r)$ in this disc, and the other one crosses none (Lemma~\ref{lem:sign}). But $f_n$ and $-f_n$ have the same law, so on average over $x$ the two sets cross equally often, and by the first step the average over the disc is close to this mean, outside an event of probability $O(\frac1\lambda)$. This gives Theorem~\ref{thm:free}.
++\emph{Both signs are seen.} Suppose that all nodal components that meet the disc $B(y,\lambda r)$ have diameter less than $r$. Then one of the sets $\{f_n>0\}$ and $\{f_n<0\}$ crosses all annuli $A(x;r,3r)$ with $d(x,y)<\frac\lambda2r$, and the other one crosses none (Lemma~\ref{lem:sign}). But $f_n$ and $-f_n$ have the same law, so on average over $x$ the two sets cross equally often, and by the first step the average over the disc is close to this mean, outside an event of probability $O(\frac1\lambda)$. This gives Theorem~\ref{thm:free}.
+ 
+ \emph{Circuits.} Let $\{f_n>0\}$ have a circuit in $A(x;r,Kr)$ with probability at least $\eta$. Use the second step at the smaller scale $c\,\eta r$: outside an event of probability at most $\frac\eta8$ a nodal component of diameter at least $c\,\eta r$ meets $B(x,r)$. The circuit encloses it. So it lies in $B(x,Kr)$, and disjoint discs give different components. This is Theorem~\ref{thm:circ}.
+ 
+ \emph{Four arcs.} Suppose that circuits are rare. Then all annuli $A(z;r,Kr)$ in a closed chain around $x$ are crossed by $\{f_n>0\}$. If in none of them there are four arcs, crossings of neighbouring annuli belong to the same component, and together they contain a circuit around $x$.
+ 
+ \subsection{What remains open}
+-We do not know the order of $\E\,N_n[n^{-\alpha},2n^{-\alpha}]$, and for no $\alpha<1$ do we have a lower bound for $\E\,N_n[n^{-\alpha},\infty)$ that tends to infinity and needs no hypothesis. Suppose that circuits at the distance of $R$ units of length $\frac1n$ have probability at least $R^{-x}$. If $x<1$, then Theorem~\ref{thm:circ} gives such a bound for all $\alpha>\frac{3x}{2+x}$ (take $r=n^{-\beta}$ with $\beta$ slightly larger than $\frac x{2+x}$); by Remark~\ref{rem:exp} every $x>0$ is allowed, and $\alpha>\frac x{2+x}$ is sufficient. We only know that this probability is at least $e^{-CR}$ (Section~\ref{sec:barrier}). The arguments of this paper use only few properties of the field: its law is invariant under rotations and under the change of sign, and averages concentrate. They do not exclude, for instance, that thin neighbourhoods of a spanning tree and of its dual tree carry the two signs, with few interfaces that visit almost all places.
++We do not know the order of $\E\,N_n[n^{-\alpha},2n^{-\alpha}]$, and for no $\alpha<1$ do we have a lower bound for $\E\,N_n[n^{-\alpha},\infty)$ that tends to infinity and needs no hypothesis. Suppose that circuits at the distance of $R$ units of length $\frac1n$ have probability at least $R^{-x}$. If $x<1$, then Theorem~\ref{thm:circ} gives such a bound for all $\alpha>\frac{3x}{2+x}$ (take $r=n^{-\beta}$ with $\beta$ slightly larger than $\frac x{2+x}$); by Theorem~\ref{thm:exp} every $x>0$ is allowed, and $\alpha>\frac x{2+x}$ is sufficient. We only know that this probability is at least $e^{-CR}$ if $R$ is large enough in terms of the ratio of the annulus (Section~\ref{sec:barrier}). The arguments of this paper use only few properties of the field: its law is invariant under rotations and under the change of sign, and averages concentrate. They do not exclude, for instance, that thin neighbourhoods of a spanning tree and of its dual tree carry the two signs, with few interfaces that visit almost all places.
+ 
+ \section{Preliminaries}\label{sec:prelim}
+ 
+@@ -465,7 +467,7 @@
+ 
+ (b) As in the proof of Theorem~\ref{thm:four}, (a) with $K=2\tau+1$ and $R=\frac12R_j$ gives $p(\frac12R_j,(4\tau+3)\frac12R_j)\ge\frac1{300\tau}$. So all components of $\R^2\setminus\{F=0\}$ are bounded. A component of $\{F=u\}$, $u\ne0$, is contained in one of them. A component of $\{F=0\}$ is contained in the boundary of one of them, since $\nabla F\ne0$ on $\{F=0\}$.
+ 
+-(c) If some component of $\R^2\setminus\{F=0\}$ is unbounded with positive probability, then $\sup_{R'>R}p(R,R')\to0$ as $R\to\infty$, by what we have just shown. By \eqref{eq:dual} for $F$ each of the sets $\{F>0\}$ and $\{F<0\}$ crosses $\{R\le|x|\le KR\}$ with probability $1-p(R,KR)\to1$. For $K>3$ and $m=\lceil2\pi(K+1)\rceil$ (a) gives $m\,a(2R,(K-1)R)\ge1-(1+m)\,p(R,(2K+1)R)\to1$.
++(c) The event that $\{F>0\}$ has an unbounded component is invariant under translations, and so is the same event for $\{F<0\}$. By ergodicity and $F\sim-F$ both have probability $1$. If an unbounded component of $\{F>0\}$ meets $\{|x|<R\}$, then it crosses $\{R\le|x|\le KR\}$ for every $K>1$. So the probability of this crossing tends to $1$ as $R\to\infty$, and the same is true for $\{F<0\}$. By \eqref{eq:dual} for $F$ this means that $p(R,KR)\to0$ for every $K>1$. For $K>3$ and $m=\lceil2\pi(K+1)\rceil$ (a) gives $m\,a(2R,(K-1)R)\ge1-(1+m)\,p(R,(2K+1)R)\to1$.
+ \end{proof}
+ 
+ \section{Proof of Proposition~\ref{prop:barrier}}\label{sec:barrier}
+@@ -488,9 +490,9 @@
+ 
+ There are at least $c(\frac nR)^2$ points $x$ for which the discs $\bar B(x,t_2)$ are pairwise disjoint, and different discs give different components. This proves the proposition.\qed
+ 
+-\section{Exponential error terms: proof of Remark~\ref{rem:exp}}\label{sec:exp}
++\section{Exponential error terms: proof of Theorem~\ref{thm:exp}}\label{sec:exp}
+ 
+-The next lemma is a case of the geometric Brascamp--Lieb inequality \cite{Bar98}. We include the short proof by the heat semigroup.
++The next lemma is a case of the geometric Brascamp--Lieb inequality \cite{Bar98}. We include a short proof by the heat semigroup; for this method see \cite[Section~2]{BCCT08}.
+ 
+ \begin{lemma}\label{lem:BL}
+ Let $\xi$ be the standard Gaussian vector in a finite-dimensional Euclidean space $H$, let $\Pi_1,\dots,\Pi_M$ be orthogonal projections in $H$, and let $\Lambda>0$, $\Lambda\ge\|\sum_i\Pi_i\|$. If $\varphi_1,\dots,\varphi_M\ge0$ are bounded Borel functions and $\varphi_i$ depends only on $\Pi_i\xi$, then
+@@ -560,7 +562,9 @@
+ \subsection*{Acknowledgments}
+ The proofs in this paper were generated using Grok Bot using Grok Build.
+ 
+-\begin{thebibliography}{BMW21}
++\begin{thebibliography}{BCCT08}
++
++\bibitem[Ale96]{Ale96} K.~S.~Alexander, \emph{Boundedness of level lines for two-dimensional random fields}, Ann.\ Probab.\ \textbf{24} (1996), no.~4, 1653--1674.
+ 
+ \bibitem[AP96]{AP96} P.~Antal, \'A.~Pisztora, \emph{On the chemical distance for supercritical Bernoulli percolation}, Ann.\ Probab.\ \textbf{24} (1996), no.~2, 1036--1048.
+ 
+@@ -568,8 +572,12 @@
+ 
+ \bibitem[Bar98]{Bar98} F.~Barthe, \emph{On a reverse form of the Brascamp--Lieb inequality}, Invent.\ Math.\ \textbf{134} (1998), no.~2, 335--361.
+ 
++\bibitem[BK26]{BK26} T.~Bayraktar, A.~U.~\"O.~Ki\c{s}isel, \emph{On nests and large components of random real algebraic curves}, unrefereed preprint, arXiv:2604.18350, 2026.
++
+ \bibitem[BG17]{BG17} V.~Beffara, D.~Gayet, \emph{Percolation of random nodal lines}, Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{126} (2017), 131--176.
+ 
++\bibitem[BG26]{BG26} V.~Beffara, D.~Gayet, \emph{Percolation without FKG}, unrefereed preprint, arXiv:1710.10644v3, 2026.
++
+ \bibitem[BH26]{BH26} D.~Beliaev, A.~Hegde, \emph{Excursion fluctuations and spectral universality in Gaussian fields}, unrefereed preprint, arXiv:2606.15630, 2026.
+ 
+ \bibitem[BMR20]{BMR20} D.~Beliaev, S.~Muirhead, A.~Rivera, \emph{A covariance formula for topological events of smooth Gaussian fields}, Ann.\ Probab.\ \textbf{48} (2020), no.~6, 2845--2893.
+@@ -578,6 +586,8 @@
+ 
+ \bibitem[BW18]{BW18} D.~Beliaev, I.~Wigman, \emph{Volume distribution of nodal domains of random band-limited functions}, Probab.\ Theory Related Fields \textbf{172} (2018), no.~1--2, 453--492.
+ 
++\bibitem[BCCT08]{BCCT08} J.~Bennett, A.~Carbery, M.~Christ, T.~Tao, \emph{The Brascamp--Lieb inequalities: finiteness, structure and extremals}, Geom.\ Funct.\ Anal.\ \textbf{17} (2008), no.~5, 1343--1415.
++
+ \bibitem[BS02]{BS02} E.~Bogomolny, C.~Schmit, \emph{Percolation model for nodal domains of chaotic wave functions}, Phys.\ Rev.\ Lett.\ \textbf{88} (2002), no.~11, 114102.
+ 
+ \bibitem[BS07]{BS07} E.~Bogomolny, C.~Schmit, \emph{Random wavefunctions and percolation}, J.\ Phys.\ A \textbf{40} (2007), no.~47, 14033--14043.
+@@ -588,9 +598,9 @@
+ 
+ \bibitem[GPS26]{GPS26} L.~Gass, G.~Peccati, M.~Stecconi, \emph{Scars in random waves and the $\mathrm{FGF}(\frac12)$ universality class}, unrefereed preprint, arXiv:2606.07842, 2026.
+ 
+-\bibitem[N091]{N091} Curated by Paata Ivanisvili, \emph{Mean number of large nodal components}, problem sheet N091 (with proofs) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
++\bibitem[Iva26a]{N091} Curated by Paata Ivanisvili, \emph{Mean number of large nodal components}, problem sheet N091 (with proofs) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+ 
+-\bibitem[NDB]{NDB} Curated by Paata Ivanisvili, \emph{On the boundedness of nodal domains of planar Gaussian fields}, companion preprint, 2026.
++\bibitem[Iva26b]{NDB} Curated by Paata Ivanisvili, \emph{On the boundedness of nodal domains of planar Gaussian fields}, companion preprint, 2026.
+ 
+ \bibitem[KST23]{KST23} L.~K\"ohler-Schindler, V.~Tassion, \emph{Crossing probabilities for planar percolation}, Duke Math.\ J.\ \textbf{172} (2023), no.~4, 809--838.
+ 
+@@ -598,6 +608,8 @@
+ 
+ \bibitem[Mui22]{Mui22} S.~Muirhead, \emph{Boundedness of the nodal domains of additive Gaussian fields}, Theory Probab.\ Math.\ Statist.\ \textbf{106} (2022), 143--155.
+ 
++\bibitem[Mui24]{Mui24} S.~Muirhead, \emph{Percolation of strongly correlated Gaussian fields II. Sharpness of the phase transition}, Ann.\ Probab.\ \textbf{52} (2024), no.~3, 838--881.
++
+ \bibitem[MRV23]{MRV23} S.~Muirhead, A.~Rivera, H.~Vanneuville (with an appendix by L.~K\"ohler-Schindler), \emph{The phase transition for planar Gaussian percolation models without FKG}, Ann.\ Probab.\ \textbf{51} (2023), no.~5, 1785--1829.
+ 
+ \bibitem[MW26]{MW25} S.~Muirhead, I.~Wigman, \emph{The giant component of excursion sets of spherical Gaussian ensembles: existence, uniqueness, and volume concentration}, Probab.\ Theory Related Fields \textbf{194} (2026), no.~3--4, 2099--2172.
+@@ -616,6 +628,8 @@
+ 
+ \bibitem[SW01]{SW01} S.~Smirnov, W.~Werner, \emph{Critical exponents for two-dimensional percolation}, Math.\ Res.\ Lett.\ \textbf{8} (2001), no.~5--6, 729--744.
+ 
++\bibitem[Sod16]{Sod16} M.~Sodin, \emph{Lectures on random nodal portraits}, in: Probability and Statistical Physics in St.~Petersburg, Proc.\ Sympos.\ Pure Math., vol.~91, Amer.\ Math.\ Soc., Providence, RI, 2016, pp.~395--422.
++
+ \end{thebibliography}
+ 
+ \end{document}

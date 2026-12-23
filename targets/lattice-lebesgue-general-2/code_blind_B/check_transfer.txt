@@ -1,0 +1,21 @@
+Curated by Paata Ivanisvili
+Part 1: Theorem B1, kappa = 0.2, T = [[0.8,-0.7],[0.5,1.1]]
+N = 1e+03: lambda =  3.98, det A = 5.13e+04, different sets for 0.1347 of the b'; lambda^3/N = 0.0631
+N = 1e+04: lambda =  6.31, det A = 2.04e+06, different sets for 0.0673 of the b'; lambda^3/N = 0.0251
+N = 1e+05: lambda = 10.00, det A = 8.13e+07, different sets for 0.0097 of the b'; lambda^3/N = 0.0100
+N = 1e+06: lambda = 15.85, det A = 3.24e+09, different sets for 0.0070 of the b'; lambda^3/N = 0.0040
+N = 1e+07: lambda = 25.12, det A = 1.29e+11, different sets for 0.0033 of the b'; lambda^3/N = 0.0016
+Part 2: Proposition 5.2
+n = 1: N = 1e+04, lambda =  3.31, |Theta w| = 4.0e-03, different sets for 0.0860 of the (b',sigma')
+n = 1: N = 1e+06, lambda =  6.03, |Theta w| = 3.1e-04, different sets for 0.0550 of the (b',sigma')
+n = 1: N = 1e+08, lambda = 10.96, |Theta w| = 1.3e-05, different sets for 0.0460 of the (b',sigma')
+n = 2: N = 1e+04, lambda =  2.51, |A lambda/N - I| = 7.8e-03, |Theta w| = 3.3e-05, different sets for 0.1050 of the (b',sigma')
+n = 2: N = 1e+05, lambda =  3.16, |A lambda/N - I| = 5.4e-03, |Theta w| = 9.0e-06, different sets for 0.1200 of the (b',sigma')
+n = 2: N = 1e+06, lambda =  3.98, |A lambda/N - I| = 3.6e-03, |Theta w| = 6.9e-07, different sets for 0.0700 of the (b',sigma')
+Part 3: norms of coset sections, N = 150, A = round((N/lambda) T^-1), lambda = 15
+norm of R (69107 points): 27.706; norms of 40 sections: between 8.307 and 8.539
+Part 4: example 7.1
+p =  31: norm of Z^2 cap pW =  10.33 (ln p)^2 = 11.79;  5 random translates of the disc: 11.25 to 11.44, p^(1/2) = 5.57
+p =  61: norm of Z^2 cap pW =  12.10 (ln p)^2 = 16.90;  5 random translates of the disc: 15.90 to 16.26, p^(1/2) = 7.81
+p = 127: norm of Z^2 cap pW =  13.89 (ln p)^2 = 23.47;  5 random translates of the disc: 22.97 to 23.76, p^(1/2) = 11.27
+p = 251: norm of Z^2 cap pW =  16.05 (ln p)^2 = 30.53;  5 random translates of the disc: 33.42 to 33.66, p^(1/2) = 15.84

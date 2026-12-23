@@ -1,0 +1,15 @@
+Curated by Paata Ivanisvili
+(L1) Lemma 6: H_A(Gamma(alpha)) against H(alpha)/2 for random real alpha
+   A with roots [0.7, 0.7, 0.7, 0.7, -0.4, -0.4] : 12.260783611987  12.260783611987
+   A with roots [1.0, 1.0, 1.0, 1.0] : 44.682367170732  44.682367170732
+   A with roots [1.9, 1.9, -1.2, -1.2, -1.2, -1.2] : 10.718194297077  10.718194297077
+   A with roots [(0.3+1j), (0.3-1j), 0.5, 0.5] : 14.222897865515  14.222897865515
+(L2) sum rule with eigenvalues: local sum against integral + sum over eigenvalues
+   eigenvalues outside [-2,2]: [-2.1528 -2.0162  2.0517  2.7035]  local sum 15.3013927148, spectral side 15.3013927148
+   eigenvalues outside [-2,2]: [-2.1183 -2.0803  2.445 ]  local sum 21.6740880711, spectral side 21.6740880711
+(L3) decoupling (Lemma 8, Proposition 9): x = Gamma(alpha)+r, r = eps^3 (R0(eps j)+(-1)^j Rpi(eps j)), eigenvalues allowed.
+     [H_A(x) - H(alpha)/2 - Q_A(r)]/H(alpha)/2 for eps = .04, .02, .01, .005; should tend to 0 also in the resonant cases
+   3 theta = pi             [-0.00031  0.001    0.00083  0.00049]   (Q_A(r)/(H(alpha)/2) = 0.646)
+   3 theta = 2 pi           [-0.00035 -0.00095 -0.00063 -0.00035]   (Q_A(r)/(H(alpha)/2) = 1.352)
+   2 theta_1+theta_2 = pi   [5.1e-04 2.2e-04 1.3e-04 7.0e-05]   (Q_A(r)/(H(alpha)/2) = 0.084)
+   no resonance             [-6.9e-04  2.1e-04 -2.8e-04 -4.0e-05]   (Q_A(r)/(H(alpha)/2) = 0.842)

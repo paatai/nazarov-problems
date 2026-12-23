@@ -1,3 +1,4 @@
+% Curated by Paata Ivanisvili
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
@@ -27,8 +28,9 @@
 \noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: Remez-type inequalities for logarithmic potentials).\\
 \textbf{Source:} A.~Borichev, F.~Nazarov, M.~Sodin, \emph{Lower bounds for quasianalytic functions, II. The Bernstein quasianalytic functions}, Math.\ Scand.\ \textbf{95} (2004), no.~1, 44--58, DOI 10.7146/math.scand.a-14448, arXiv:math/0301217 \cite{BNS}. \S6.2 ``Potential theory approach'', last paragraph, p.~15 of arXiv v2.\\
 \textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial (modest): precise formulation; exact bound for
-Green capacity; obstructions for logarithmic capacity --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- solved in the precise form (Q) of the section \emph{Statement}: for logarithmic potentials $u$ of mass at most $1$ that are $\le0$ on the disc,
+$\cp\{u\le-c\delta\}\ge(\cp E)^{c+\varepsilon}$ if $\delta\ge\delta_0$ and $\cp E$ is small. More precisely, $\cp\{u\le-c\delta\}\ge k\,(\cp E)^c\min\{1,\delta/\log(1/\cp E)\}^{1-c}$ for all $\delta>0$, and the exact order of the best bound is determined: on this sheet
+for $\delta\le\log(1/\cp E)$, up to a factor that depends only on $c$; in the paper named at the end for all $\delta>0$, up to absolute constants. The ideal bound $(\cp E)^c$ is false, even up to constant factors --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -40,42 +42,111 @@ One can also ask a similar question replacing the unit interval by the unit disk
 \subsection*{Precise restatement}
 Let $u$ be subharmonic in $\C$ with compactly supported Riesz measure $\mu$, $\mu(\C)\le1$, $u\le0$ on the unit disc $\D$, and $u\le-\delta$ on a set $E\subset\D$ of positive logarithmic capacity.
 \begin{question*}
-For $0<c<1$, is $\cp\{z\in\D:u(z)\le-c\delta\}\ge(\cp E)^c$, or at least a similar power bound such as $\kappa(c)(\cp E)^{c+\varepsilon}$?
+For $0<c<1$, is $\cp\{z\in\D:u(z)\le-c\delta\}\ge(\cp E)^c$, or at least a similar power bound such as $(\cp E)^{c+\varepsilon}$ for small $\cp E$?
 \end{question*}
-\noindent The source leaves the form of the bound open (``a similar question'', ``probably'').
+\noindent The source leaves the form of the bound open (``a similar question'', ``probably''). Two restrictions are forced. (i) The harmonic part of $u$ is constant, that is, $u=U_\mu-M$ with $U_\mu(z)=\int\log|z-\zeta|\,d\mu(\zeta)$ and $M\in\R$: the source speaks of
+``the logarithmic potentials of probability measures'', and if any harmonic function on $\C$ may be added, then no exponent below $1$ is possible. (ii) A power bound with an exponent below $1$ needs a lower bound for $\delta$ (see the consequences of Theorem~2 below). This gives the precise form
+\begin{quote}
+(Q)\quad \emph{Given $c\in(0,1)$, $\varepsilon>0$ and $\delta_0>0$, is there $\kappa>0$ such that $\cp\{z\in\D:u(z)\le-c\delta\}\ge(\cp E)^{c+\varepsilon}$ whenever $u=U_\mu-M$ and $E$ are as above, $\delta\ge\delta_0$ and $\cp E\le\kappa$?}
+\end{quote}
+It is the analogue of the comparison lemma for polynomials on $[-1,1]$ in \cite[\S3]{BNS}, whose threshold also depends on $\delta_0$. The ideal bound is trivial for $c=0$ and $c=1$, as on the interval, because $\cp\D=1$.
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
-\item \textbf{In the source.} Nothing beyond the suggestion \cite{BNS}. For the interval version (N146) the source has the polynomial comparison lemma, and the literal bound $|E|^c$ fails by a constant factor (project observation, see N146).
-\item \textbf{Untruncated atomic case} (remark from the project's openness check, re-derived here). Let $\mu$ be finitely atomic with mass $m\le1$ and $u=U_\mu-M$, $U_\mu(z)=\int\log|z-\zeta|\,d\mu(\zeta)$. Then $(U_\mu-M+t)/m$ is the Green function with pole at $\infty$ of the complement of $L_t=\{z\in\C:u(z)\le-t\}$, so $\cp L_t=e^{(M-t)/m}$. Since $u\le0$ on $\D$, Jensen's formula gives $M\ge\int\log^+|\zeta|\,d\mu\ge0$. Hence $\cp L_{c\delta}=e^{(M-c\delta)/m}\ge e^{c(M-\delta)/m}=(\cp L_\delta)^c\ge(\cp E)^c$. So the ideal bound holds for the sublevel sets in all of $\C$.
-\item \textbf{Why the status is UNCLEAR.} The source gives only a vague suggestion, with no precise target. Its most natural form has the elementary positive answer above for untruncated sublevel sets. What is not covered is the truncation to $\D$ (sublevel sets near atoms on or close to $\partial\D$) and the passage to non-atomic $\mu$. No literature on the question was found (openness check of 6 December 2026).
+\item \textbf{In the source.} Nothing beyond the suggestion \cite{BNS}. For the interval version the source has the polynomial comparison lemma. That version is settled on sheet N146: for fixed $\delta$ the sharp order of the best lower bound is $|E|^c(\log(1/|E|))^{-2(1-c)}$.
+\item \textbf{One sublevel set.} Upper bounds are classical. If $\mu(\C)\le1$ and $\sup_\D u=0$, then $\cp\{z\in\D:u(z)\le-t\}\le2e^{-t}$: Cuyt, Driver and Lubinsky \cite{CDL} for polynomials, Lubinsky \cite[Theorem~1.1]{Lub} for potentials. Remez-type inequalities bound the supremum of a potential
+in terms of the length, the area \cite{ELS} or the capacity \cite{An} of one sublevel set. None of these results compares two levels.
+\item \textbf{Two sublevel sets, capacity relative to the disc.} In pluripotential theory there is an inequality between the capacities of $\{u\le-c\delta\}$ and $\{u\le-\delta\}$ relative to a fixed domain (Ko{\l}odziej \cite{Ko}; \cite[Corollary~2.5]{BGZ}). It does not use the mass bound and says nothing about
+logarithmic capacity near the circle.
+\item \textbf{Untruncated atomic case} (our remark). Let $\mu$ be finitely atomic with mass $m\le1$ and $u=U_\mu-M$, $U_\mu(z)=\int\log|z-\zeta|\,d\mu(\zeta)$. Then $(U_\mu-M+t)/m$ is the Green function with pole at $\infty$ of the complement of $L_t=\{z\in\C:u(z)\le-t\}$, so $\cp L_t=e^{(M-t)/m}$. Since $u\le0$ on $\D$, Jensen's formula gives $M\ge\int\log^+|\zeta|\,d\mu\ge0$. Hence $\cp L_{c\delta}=e^{(M-c\delta)/m}\ge e^{c(M-\delta)/m}=(\cp L_\delta)^c\ge(\cp E)^c$. So the ideal bound holds for the sublevel sets in all of $\C$.
+\item \textbf{Why the status is UNCLEAR.} The source gives only a vague suggestion, with no precise target. The elementary remark above answers it for untruncated sublevel sets and finitely atomic $\mu$; the truncation to $\D$ (sublevel sets near the circle) and general $\mu$ are the subject of the next section. No literature on the question was found (last search: 21 December 2026).
 \end{itemize}
 
 \section{Our progress}
-verified (passed hostile audit and blind reconstruction) --- partial (modest)
+verified (passed hostile audit and blind reconstruction) --- solved in the precise form (Q): the answer is yes
+
+\smallskip\noindent\emph{Setting.} Let $u=U_\mu-M$, where $\mu\ge0$ is a compactly supported Borel measure on $\C$ with $\mu(\C)\le1$ (it may charge $\D$, the circle and the exterior) and $M\in\R$, and let $u\le0$ on $\D$. Let $\delta>0$, and let $E\subset\D$ be a Borel set with $\cp E>0$ and
+$u\le-\delta$ on $E$. We call $(u,E,\delta)$ \emph{admissible} and put $A_t=\{z\in\D:u(z)\le-t\}$ and $\Lambda=\log(1/\cp E)\ge0$.
 
 \begin{quote}
-\textbf{Precise form.} Let $u=U_\mu-M\le0$ on $\mathbb D$ with $\mu\ge0$, $\mu(\mathbb C)\le1$, let $u\le-\delta$ on $E\subset\mathbb D$ and
-$A_t=\{z\in\mathbb D:u(z)\le-t\}$. The question is read as: for $c\in(0,1)$ and all $\varepsilon,\delta_0>0$, does $\delta\ge\delta_0$ and small
-$\operatorname{cap}E$ imply $\operatorname{cap}A_{c\delta}\ge(\operatorname{cap}E)^{c+\varepsilon}$? This form is still open.
+\textbf{Theorem 1.} There is an absolute constant $k>0$ such that, for all $c\in(0,1)$ and all admissible $(u,E,\delta)$,
+\[
+\cp A_{c\delta}\ \ge\ k\,(\cp E)^c\,\min\{1,\delta/\Lambda\}^{1-c}\qquad(\text{the minimum is }1\text{ if }\Lambda=0).
+\]
+Hence for all $\varepsilon,\delta_0>0$ there is $\kappa>0$ such that $\cp A_{c\delta}\ge(\cp E)^{c+\varepsilon}$ for all $c\in(0,1)$ and all admissible $(u,E,\delta)$ with $\delta\ge\delta_0$ and $\cp E\le\kappa$.
 
-\textbf{Green capacity.} For every subharmonic $u\le0$ on $\mathbb D$ (no mass bound), $\operatorname{cap}_{\mathbb D}A_{c\delta}\ge(\operatorname{cap}_{\mathbb D}E)^c$, where
-$\operatorname{cap}_{\mathbb D}=e^{-V_{\mathbb D}}$ is the Green capacity; equality for $u=m\log|\varphi_a|$, $E=A_\delta$. This is known in substance.
-
-\textbf{Logarithmic capacity.} If $E\subset\overline D(0,r)$, then $\operatorname{cap}A_{c\delta}\ge2^{-c}(1-r^{2c})(\operatorname{cap}E)^c$; for $E$ at distance $\eta$ from
-the circle the loss is a factor $\eta^{1-c}$, and this is sharp. Explicit M\"obius examples ($\mu=m\delta_a$ plus a balancing density on the circle)
-show that no bound $\operatorname{cap}A_{c\delta}\ge\kappa(\operatorname{cap}E)^\gamma$ with $\gamma<1$ holds uniformly in $\delta$, and that for every fixed $\delta$
-no bound $\operatorname{cap}A_{c\delta}\ge\kappa(c)(\operatorname{cap}E)^c$ holds; an isolated atom of mass $m$ has background at most
-$m\log\frac em$ at its position. As far as we can tell, these obstructions are new.
-
-\noindent\emph{Still open:} the precise form above (and a logarithmically corrected version) for sets $E$ near the circle.
+\textbf{Theorem 2 (exact order).} For $0<\delta\le\Lambda$ let $R_*=R_*(\delta,\Lambda)\in(e^{-\Lambda},1]$ be the unique solution of $R_*(\Lambda-\log\frac1{R_*})=\delta$. There are absolute constants $k,C>0$ such that for all $c\in(0,1)$:
+\begin{itemize}
+\item[(a)] $\cp A_{c\delta}\ge k\,(\cp E)^cR_*^{1-c}$ for all admissible $(u,E,\delta)$ with $\delta\le\Lambda$;
+\item[(b)] for all $0<\delta\le\Lambda$ there is an admissible $(u,E,\delta)$ with $\log(1/\cp E)=\Lambda$ and $\cp A_{c\delta}\le\frac Cc\,(\cp E)^cR_*^{1-c}$. If $c\delta\ge R_*$, the factor $\frac1c$ can be omitted.
+\end{itemize}
 \end{quote}
 
-Audit record: \texttt{targets/disc-capacity/AUDIT.md}.\\
-Paper: Curated by Paata Ivanisvili, \emph{Capacity of sublevel sets of logarithmic potentials in the disc: an exact Green-capacity bound and
-M\"obius obstructions} (\texttt{paper/disc-capacity/main.pdf}, 11~pp.; paper final, passed two independent paper audits).
+\noindent\emph{Consequences.} Always $R_*\ge\delta/\Lambda$, and $R_*=(1+o(1))\,\delta/\Lambda$ as $\Lambda\to\infty$ with $\delta$ fixed. So for every fixed $\delta$ the factor $(\delta/\Lambda)^{1-c}$ in Theorem~1 has the right order, and there is no bound $\kappa\,(\cp E)^c$, even if $\kappa$ may depend on $c$ and
+$\delta$. For $\delta=e^{-\Lambda}\le\Lambda$ one has $R_*<2\cp E$, hence $\cp A_{c\delta}\le\frac{2C}c\cp E$ in (b); so no bound $\kappa\,(\cp E)^\gamma$ with $\gamma<1$ holds uniformly in $\delta>0$. If $P$ is a polynomial of degree at most $n$ with $|P|\le1$ on $\D$, then
+Theorem~1 applies to $u=\frac1n\log|P|$; this is the disc version of the comparison lemma of \cite[\S3]{BNS}.
+
+\smallskip\noindent\emph{Proof.} \emph{Step 1 (growth outside $\D$).} We have $u(z)\le\log^+|z|$ for all $z\in\C$. On the circle this holds because $\D$ is not thin at its boundary points \cite[Theorem~3.8.3]{Ra}, so that $u(\zeta)=\limsup_{z\to\zeta,\,z\in\D}u(z)\le0$. The function
+$u-\log|z|$ is subharmonic in $|z|>1$ and bounded above near $\infty$, because $\mu(\C)\le1$; so it is $\le0$ there by the maximum principle. The mass bound is used only here.
+
+Let $0<R\le\min\{\frac12,(1-c)\delta\}$, $\ell=\log\frac1R$ and $c'=c+\frac R\delta\le1$. Let $K\subset E$ be compact with $L:=\log(1/\cp K)<\infty$, let $w$ be the equilibrium measure of $K$ and $U(z)=\int\log\frac1{|z-y|}\,dw(y)$; then $U\le L$ on $\C$ (Frostman). We claim that
+\begin{equation}\label{eq:K}
+\log\frac1{\cp A_{c\delta}}\ \le\ c'L+(1-c')\ell+C_0,\qquad C_0=\log\tfrac{175}2 .
+\end{equation}
+If $L\le\ell$, this holds because $K\subset E\subset A_{c\delta}$. Let $L>\ell$.
+
+\emph{Step 2 (two constants).} On $|z|=1+R$ we have $u\le\log(1+R)\le R$ and $U\le\ell$. By the maximum principle for $u-R+\delta-\delta\,\frac{L-U}{L-\ell}$ in $\{|z|<1+R\}\setminus K$,
+\begin{equation}\label{eq:two}
+u\le R-\delta+\delta\,\frac{L-U}{L-\ell}\quad\text{in }\{|z|<1+R\}\setminus K .
+\end{equation}
+Indeed, the boundary values are $\le0$ on $|z|=1+R$ and $\le-R$ on $K$. Therefore $u\le-c\delta$ at every point of $\D\setminus K$ where $U\ge c'L+(1-c')\ell$.
+
+\emph{Step 3 (truncation).} Put $T=c'L+(1-c')\ell+\log\frac72$ and $S=K\cup\{U\ge T\}$. Since $T>\ell$, $S$ is a compact subset of $\{|z|<1+R\}$. The function $q=\min(U,T)$ is superharmonic on $\C$, harmonic off $S$, and $q(z)=-\log|z|+o(1)$ at $\infty$. So $q$ is the logarithmic potential
+$\int\log\frac1{|\cdot-y|}\,d\nu(y)$ of a probability measure $\nu$ on $S$, and the energy of $\nu$ is $\int q\,d\nu\le T$.
+
+\emph{Step 4 (moving the mass into $\D$).} Let $d=\min\{R,1-\max_K|y|\}>0$. For $z\in S$ with $|z|\ge1$ put $h=|z|-1+d\le2R\le1$ and $b=(1-h)z/|z|$, and replace the unit mass at $z$ by normalized arc length on the circle $C_z=\{|z'-b|=\frac h2\}$, which lies in $\{|z'|\le1-\frac d2\}$. For $y\in K$
+and $z'\in C_z$ we have $|z-y|\ge h$ and $|z'-z|\le\frac52h$, so $|z'-y|\le\frac72|z-y|$ and $U(z')\ge U(z)-\log\frac72$. For every $y\in\C$ the new measure on $C_z$ has the potential $-\log\max\{\frac h2,|b-y|\}\le\log5+\log\frac1{|z-y|}$ at $y$, because $|z-y|\le2h+|b-y|$. If this is done for all
+$z\in S\setminus\D$, then $\nu$ becomes a probability measure $\nu'$ with energy at most $T+2\log5$, carried by $F=(S\cap\D)\cup\bigcup C_z\subset\D$. At the points of $F\setminus K$ we have $U\ge T-\log\frac72$, so $F\subset A_{c\delta}$ by Step~2. Hence $\cp A_{c\delta}\ge e^{-T-2\log5}$, which is \eqref{eq:K}.
+
+\emph{Step 5 (choice of $R$).} Let $\cp K\to\cp E$ in \eqref{eq:K}:
+\begin{equation}\label{eq:E}
+\log\frac1{\cp A_{c\delta}}\ \le\ c\Lambda+(1-c)\log\frac1R+\frac R\delta\Bigl(\Lambda-\log\frac1R\Bigr)+C_0 .
+\end{equation}
+\emph{Theorem 1.} If $\Lambda\le1$, use $\cp A_{c\delta}\ge\cp E$. If $\Lambda>1$, take $R=\min\{\frac12,(1-c)\delta,\delta/\Lambda\}$. Then $R\Lambda/\delta\le1$ and $(1-c)\log\frac1R\le1+(1-c)\log\max\{1,\Lambda/\delta\}$. \emph{Theorem 2(a).} If $R_*\le(1-c)\delta$, take $R=\min\{\frac12,R_*\}$; the third
+term in \eqref{eq:E} is at most $R/R_*\le1$. If $R_*>(1-c)\delta$, then $\Lambda-\log\frac1{R_*}=\delta/R_*<\frac1{1-c}$, that is, $(\cp E)^{1-c}>e^{-1}R_*^{1-c}$, and $\cp A_{c\delta}\ge\cp E$ suffices.
+
+\emph{Theorem 2(b).} For $0\le a<1$ let $m=\frac{1-a}{1+a}$, $\varphi_a(z)=\frac{z-a}{1-az}$, let $P$ be the Poisson kernel of the point $a$ on the circle and $\sigma$ normalized arc length. Since $P\le\frac1m$, $\mu=m\,\delta_a+(1-mP)\,\sigma$ is a probability measure, and $U_\mu=m\log|\varphi_a|\le0$ on $\D$. With
+$r=e^{-t/m}$ the set $A_t$ is a disc of radius $r\frac{1-a^2}{1-r^2a^2}$. For $t=\delta$ this radius is $e^{-\delta}$ if $a=0$ and tends to $0$ as $a\to1$; so we can choose $a$ such that $E=A_\delta$ has $\log(1/\cp E)=\Lambda$. Let $N=\frac{1-a^2}{1-r^2a^2}$ with $r=e^{-\delta/m}$. By concavity of
+$x\mapsto x^c$, $1-r^{2c}a^2\ge c\,(1-r^2a^2)$; hence $\cp A_{c\delta}\le\frac1c\,(\cp E)^cN^{1-c}$. Finally $N\le5R_*$: the function $\psi(x)=x(\Lambda-\log\frac1x)$ increases on $[e^{-\Lambda},1]$, and $\psi(N)=N\delta/m$. If $\delta\ge m$, then $N\le\frac{4m}{1-e^{-2}}<5m$, so $\psi(N)<5\delta$, and $N>R_*$
+would give $N\le\psi(N)R_*/\delta<5R_*$. If $\delta<m$, then $\log\frac1N>\Lambda-1$, so $N<e\,e^{-\Lambda}<eR_*$. If $c\delta\ge R_*$, then $m\le1-a^2\le N\le5R_*\le5c\delta$, so $1-r^{2c}a^2\ge1-e^{-2/5}>\frac14$ and $\cp A_{c\delta}\le4\,r^c(1-a^2)\le4\,(\cp E)^cN^{1-c}$, without the factor $\frac1c$. \hfill$\square$
+
+\smallskip\noindent\emph{Comparison with the interval.} For the interval and length (sheet N146) the factor at fixed $\delta$ is $\Lambda^{-2(1-c)}$ with $\Lambda=\log(1/|E|)$. The difference comes from Step~1: at distance $R$ from the set the bound for $u$ is of order $R$ for the disc and of order $\sqrt R$ for the interval.
+
+\smallskip\noindent\emph{Credit and novelty.} The tools are classical: the two-constants theorem, Frostman's theorem, truncation of equilibrium potentials. The only new device is Step~4, by which the part of the extremal measure outside the disc is moved into it at a bounded cost. As far as we can tell, Theorems~1
+and~2 are new; we found no comparison of the logarithmic capacities of two sublevel sets in the literature. A second, independent proof replaces Step~4 by a reflection in a circle.
+
+\smallskip\noindent\emph{Earlier results of this project} (verified). (i) and (ii) need no mass bound. (i) For every subharmonic $u\le0$ on $\D$, $\cp_\D A_{c\delta}\ge(\cp_\D E)^c$, where $\cp_\D=e^{-V_\D}$ is the Green capacity of the disc, with equality for $u=m\log|\varphi_a|$ and $E=A_\delta$. This is known in substance. (ii) If
+$E\subset\overline D(0,r)$ with $r<1$, then $\cp A_{c\delta}\ge2^{-c}(1-r^{2c})(\cp E)^c$; for $E\subset\overline D(a,\frac\eta2)$ with $\eta=1-|a|$ the loss is a factor of order $\eta^{1-c}$, and this order is sharp. (iii) If $\mu$ has an atom of mass $m$ at $a\in\D$ and
+$\mu'=\mu-m\,\delta_a$ is the rest of $\mu$, then $U_{\mu'}(a)-M\le m\log\frac em$.
+
+\smallskip\noindent\emph{What remains open.} Nothing in the form (Q). The best constants are not determined.
+
+\smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
+
+{\raggedright\smallskip\noindent Audit records: \texttt{targets/disc-capacity-2/AUDIT.md} (Theorems~1 and~2) and \texttt{targets/disc-capacity/AUDIT.md} (earlier results).\\
+Paper: Curated by Paata Ivanisvili, \emph{Capacity of sublevel sets of logarithmic potentials in the disc: the sharp order} (\texttt{paper/disc-capacity/main.pdf}, version~2, 14~pp.; paper final, passed two independent paper audits). It contains Theorems~1 and~2 (there Theorems~1.2 and~1.4, with $\rho=\delta/\log(1+\delta/\cp E)$ in place of $R_*$;
+$\frac12R_*\le\rho\le R_*$) and the earlier results. It proves in addition (checked by a second reader, but without a blind reconstruction): the factor $\frac1c$ in Theorem~2(b) can always be omitted if the triple may depend on $c$, so the order is known up to absolute constants; for the area, $|A_{c\delta}|\ge k\,|E|^c\min\{1,\delta/\log(1/|E|)\}^{2(1-c)}$ with an absolute constant $k>0$; for fixed $c$ and $\delta$ this order
+is sharp, and the order in Theorem~1 is attained by polynomials; the lower bounds for the capacity hold for sets $E$ in the closed disc. Version~1 of the paper had another title and contained only the earlier results.\par}
 
 \begin{thebibliography}{99}
 \bibitem{BNS} A.~Borichev, F.~Nazarov, M.~Sodin, \emph{Lower bounds for quasianalytic functions, II. The Bernstein quasianalytic functions}, Math.\ Scand.\ \textbf{95} (2004), no.~1, 44--58, DOI 10.7146/math.scand.a-14448, arXiv:math/0301217.
+\bibitem{CDL} A.~Cuyt, K.~Driver, D.~S.~Lubinsky, \emph{On the size of lemniscates of polynomials in one and several variables}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{124} (1996), no.~7, 2123--2136, DOI 10.1090/S0002-9939-96-03293-5.
+\bibitem{Lub} D.~S.~Lubinsky, \emph{Small values of polynomials and potentials with $L_p$ normalization}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{127} (1999), no.~2, 529--536, DOI 10.1090/S0002-9939-99-04549-9.
+\bibitem{ELS} T.~Erd\'elyi, X.~Li, E.~B.~Saff, \emph{Remez- and Nikolskii-type inequalities for logarithmic potentials}, SIAM J.\ Math.\ Anal.\ \textbf{25} (1994), no.~2, 365--383, DOI 10.1137/S0036141092234888.
+\bibitem{An} V.~V.~Andrievskii, \emph{A Remez-type inequality in terms of capacity}, Complex Variables Theory Appl.\ \textbf{45} (2001), no.~1, 35--46, DOI 10.1080/17476930108815367.
+\bibitem{Ko} S.~Ko{\l}odziej, \emph{The complex Monge--Amp\`ere equation and pluripotential theory}, Mem.\ Amer.\ Math.\ Soc.\ \textbf{178} (2005), no.~840.
+\bibitem{BGZ} S.~Benelkourchi, V.~Guedj, A.~Zeriahi, \emph{Plurisubharmonic functions with weak singularities}, in: Complex analysis and digital geometry, Uppsala Universitet, 2009, 57--74, arXiv:0802.3265.
+\bibitem{Ra} T.~Ransford, \emph{Potential theory in the complex plane}, London Math.\ Soc.\ Student Texts \textbf{28}, Cambridge Univ.\ Press, 1995.
 \end{thebibliography}
 \end{document}

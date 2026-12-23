@@ -1,0 +1,11 @@
+--- a/main_v2.tex
++++ b/main_v2.tex
+@@ -92,7 +92,7 @@
+ So the chain on a ring is dissipative: it has one conserved density and one entropy whose production has a sign. For comparison, the periodic Volterra lattice $a_k'=a_k(a_{k+1}-a_{k-1})$, $k\in\Z/N$, on positive states conserves $\sum_ka_k$ and $\prod_ka_k$ and preserves the volume $\prod_kda_k/a_k$. The sets $\{\sum_ka_k\le E,\ \prod_ka_k\ge p\}$ with $E,p>0$ are compact and invariant. So by Poincar\'e's recurrence theorem almost every orbit is recurrent in both time directions, and for $N\ge3$ almost every orbit is nonconstant. By Proposition~\ref{p:ring}, for $N\ge3$ the flow of our chain on a ring is therefore not orbitally equivalent to this lattice.
+ 
+ \begin{remark}\label{r:more}
+-(a) The proof of Theorem~\ref{t:main} also shows that long windows have bounded average energy: there is an absolute constant $C$ such that $\sum_{k=i+1}^{i+n}u_k(t)^2\le2n+Cn^{99/100}$ for all $n\ge1$, $i\ge-1$ and $t\ge0$ (Remark~\ref{r:windows}). The factor $2$ comes from the crude bound $u_0\le3/\sqrt2$ at the forced end. (b) For a fixed site there is an explicit bound with an elementary proof: $u_k(t)\le1+1.2\sqrt{k+5}$ for all $t$ (Lemma~\ref{l:end}). So the value $100$ is correct at the sites $k\le6801$.
++(a) The proof of Theorem~\ref{t:main} also shows that long windows have bounded average energy: there is an absolute constant $C$ such that $\sum_{k=i+1}^{i+n}u_k(t)^2\le2n+Cn^{99/100}$ for all $n\ge1$, $i\ge-1$ and $t\ge0$ (Remark~\ref{r:windows}). The factor $2$ comes from the crude bound $u_0\le3/\sqrt2$ at the forced end. (b) For a fixed site there is an explicit bound with an elementary proof: $u_k(t)\le1+1.2\sqrt{k+5}$ for all $t$ (Lemma~\ref{l:end}). So the value $100$ is correct at the sites $k\le6801$. (c) Let $f\equiv c^2$ with $0<c\le1$. Then \eqref{e:half} with $\theta=\frac12$ gives $W'\le-cW$ for $W=\sum_k2^{-k}(u_k-c)^2$, and $W(0)\le2$. So $|u_k(t)-c|\le2^{(k+1)/2}e^{-ct/2}$ for all $k$ and $t$. In particular, for every $v<c/\log2$ the solution converges to $c$ exponentially fast and uniformly on the sites $k\le vt$.
+ \end{remark}
+ 
+ \subsection{The idea of the proof}\label{ss:idea}

@@ -1,0 +1,43 @@
+(a,b,d,e,c) (30, 90, 135, 165, 120) closing relations exact: True
+     |ab| > |ec|            coefficients in the free sides [1.7321, 1.9319, 0.7321] positive: True
+     |ca| > |ec|            coefficients in the free sides [2.0, 1.4142, 0.0] positive: True
+(a,b,e,d,c) (30, 90, 165, 135, 120) closing relations exact: True
+     |ab| > |dc|            coefficients in the free sides [1.7321, 1.9319, 0.7321] positive: True
+     |ca| > |dc|            coefficients in the free sides [2.0, 1.9319, 0.0] positive: True
+(a,b,e,c,d) (30, 90, 165, 120, 135) closing relations exact: True
+     |ab| > |ec|            coefficients in the free sides [1.7321, 0.9319, 1.4142] positive: True
+     |da| > |ec|            coefficients in the free sides [2.0, 0.9319, 0.5176] positive: True
+     |ab| > |cd|            coefficients in the free sides [1.7321, 1.9319, 0.4142] positive: True
+(a,b,c,e,d) (30, 90, 120, 165, 135) closing relations exact: True
+     |ab| > |ed|            coefficients in the free sides [1.7321, 1.7321, 0.4142] positive: True
+(a,b,d,c,e) (30, 90, 135, 120, 165) closing relations exact: True
+     |ab| > |dc|            coefficients in the free sides [1.7321, 0.9319, 0.5176] positive: True
+(a,b,c,d,e) (30, 90, 120, 135, 165) closing relations exact: True
+     |ab| > |cd|            coefficients in the free sides [1.7321, 0.7321, 0.5176] positive: True
+     |ab| = (r3/2)|cd| + cos15|de| + (r3/2)|ea|: exact
+P2 (60, 90, 120, 150, 120) closing relations exact: True
+     a > d                  coefficients in the free sides [0.5774, 1.1547, 0.0] positive: True
+     a > c                  coefficients in the free sides [0.5774, 0.1547, 1.0] positive: True
+     e > b                  coefficients in the free sides [0.1547, 0.5774, 0.0] positive: True
+P3 (60, 90, 150, 120, 120) closing relations exact: True
+     a > d                  coefficients in the free sides [0.5774, 1.0, 0.0] positive: True
+     a > c                  coefficients in the free sides [0.5774, 0.0, 1.0] positive: True
+     e > c                  coefficients in the free sides [1.1547, 0.0, 0.0] positive: True
+Q (60, 60, 150, 90) closing relations exact: True
+     a > b                  coefficients in the free sides [0.0, 1.1547] positive: True
+     d > b                  coefficients in the free sides [0.0, 0.5774] positive: True
+Q (30, 45, 120, 165) closing relations exact: True
+     |ab| - |ea| + |ce| > 0 coefficients in the free sides [0.5176, 2.0353] positive: True
+Q (30, 45, 165, 120) closing relations exact: True
+     |ab| > |ec|            coefficients in the free sides [1.9319, 0.7321] positive: True
+     |ca| > |ec|            coefficients in the free sides [1.4142, 0.0] positive: True
+     |ab| > |ca|            coefficients in the free sides [0.5176, 0.7321] positive: True
+(60,40,160,100): closing error 9e-16; a = 1.1372 b + 1.1372 c
+P1: closing error 2e-14; min of s2 - s4 and s1 - s3 on 1000 random shapes: 0.0009
+(60,120,y,270-y,90): closing error 1e-15
+(30,45,120,165), |ea| = |ce| = 1: |ab| = 2.59077, |bc| = 1.07313, A = 2.56891
+     |ab|^2     in the basis 1, r2, r3, r6: ['5/2', '3/2', '1/2', '1/2']
+     2|ab||bc|  in the basis 1, r2, r3, r6: ['1', '2', '1', '0']
+     |bc|^2     in the basis 1, r2, r3, r6: ['3/2', '-1/2', '-1/2', '1/2']
+     -A         in the basis 1, r2, r3, r6: ['0', '-1', '-2/3', '0']
+     coefficient of r6 in (m|ab| + m'|bc|)^2 is (m^2 + m'^2)/2, in A it is 0: no solution for any n

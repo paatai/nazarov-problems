@@ -1,0 +1,5 @@
+d = 3, h - 0.01: verification fails, as it must
+d = 3, h - 0.005: verification fails, as it must
+d = 10, h - 0.002: verification fails, as it must
+d = 60, h - 0.0001: verification fails, as it must
+largest difference between the two evaluations of G: 4.79e-11;  H agrees with the difference quotients

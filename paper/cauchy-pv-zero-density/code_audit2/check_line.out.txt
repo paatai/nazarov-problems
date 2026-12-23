@@ -1,0 +1,6 @@
+argument/pi of H on the bands: [0.5, 0.5, 0.5, 0.5]  on the gaps: [0.0, 1.0, 0.0]
+total mass: 0.99999999999885
+x=-0.8594 density 0.434  |C_eps mu(x)|, eps=1e-2..1e-5: 3.70e-02 3.70e-03 3.70e-04 3.70e-05
+x=-0.2953 density 0.591  |C_eps mu(x)|, eps=1e-2..1e-5: 2.76e-02 2.75e-03 2.75e-04 2.75e-05
+x=0.1536 density 0.137  |C_eps mu(x)|, eps=1e-2..1e-5: 2.34e-03 2.33e-04 2.33e-05 2.33e-06
+x=0.8110 density 1.121  |C_eps mu(x)|, eps=1e-2..1e-5: 2.36e-02 2.35e-03 2.35e-04 2.35e-05

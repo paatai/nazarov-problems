@@ -1,0 +1,4 @@
+n=3: 60 radial functions, max of I/int|.| = -0.1880 (must be <= 0)
+n=4: 60 radial functions, max of I/int|.| = -0.2227 (must be <= 0)
+n=5: 60 radial functions, max of I/int|.| = -0.2044 (must be <= 0)
+n=7: 60 radial functions, max of I/int|.| = -0.2056 (must be <= 0)

@@ -1,0 +1,96 @@
+--- a/main.tex
++++ b/main.tex
+@@ -45,7 +45,7 @@
+ \keywords{Lebesgue constants, multiple Fourier series, Littlewood problem, exponential sums, indicator functions, Fourier transform}
+ 
+ \begin{abstract}
+-For a finite set $R\subset\Z^2$ let $\norm R$ be the $L^1$ norm over the torus of $\sum_{k\in R}e^{2\pi ik\cdot t}$. Nazarov conjectured, as recorded by Liflyand, that $\norm{\Z^2\cap NW}\ge c(W)\ln^2N$ for large $N$ whenever $W\subset\R^2$ is bounded and contains a disc. We prove this bound, also for all translates of $NW$, for all bounded sets $W$ that agree near one point with one side of an arc of nonzero curvature, or with a corner, up to wrong lattice points whose density in thin bands along the arc, or in rectangles at the corner, tends to zero at small scales. Elsewhere $W$ may be arbitrary. It is enough that $W$ has an interior and an exterior cone at every point of a set of positive length on such an arc. For arcs we use a localization to dyadic frequency boxes that detect straight edges of the matching slope. A disc with exponentially thin cusps, inwards and outwards, at a dense set of points and at all scales, has Lebesgue constants that grow like a power of $N$. For every bounded measurable set of positive area the norms $\norm{\Z^2\cap(NW+b)}$ of most translates grow faster than $\ln N$, and at least like $\ln^2N$ if thin sections are rare in one rational direction. We also show that the continuous analogue of the conjecture is false: the integral of $\abs{\widehat{\one_W}}$ over $[-N,N]^2$ can grow arbitrarily slowly for a bounded open set $W$ that contains a square and satisfies the bound for the lattice sums. The conjecture remains open; we describe what a counterexample in the plane must look like.
++For a finite set $R\subset\Z^2$ let $\norm R$ be the $L^1$ norm over the torus of $\sum_{k\in R}e^{2\pi ik\cdot t}$. Nazarov conjectured, as recorded by Liflyand, that $\norm{\Z^2\cap NW}\ge c(W)\ln^2N$ for large $N$ whenever $W\subset\R^2$ is bounded and contains a disc. We prove this bound, also for all translates of $NW$, for all bounded sets $W$ that agree near one point with one side of an arc of nonzero curvature, or with a corner, up to wrong lattice points whose density in thin bands along the arc, or in rectangles at the corner, tends to zero at small scales. Elsewhere $W$ may be arbitrary. It is enough that $W$ has an interior and an exterior cone at every point of a set of positive length on such an arc. For arcs we use a localization to dyadic frequency boxes that detect straight edges of the matching slope. A disc with exponentially thin cusps, inwards and outwards, at a dense set of points and at all scales, has Lebesgue constants that grow like a power of $N$. For every bounded measurable set of positive area the norms $\norm{\Z^2\cap(NW+b)}$ of most translates grow faster than $\ln N$, and at least like $\ln^2N$ if thin sections are rare in one rational direction. If the boundary of $W$ has upper Minkowski dimension less than $2$, these bounds hold for all translates, and the direction need not be rational. We also show that the continuous analogue of the conjecture is false: the integral of $\abs{\widehat{\one_W}}$ over $[-N,N]^2$ can grow arbitrarily slowly for a bounded open set $W$ that contains a square and satisfies the bound for the lattice sums. The conjecture remains open; we describe what a counterexample in the plane must look like.
+ \end{abstract}
+ 
+ \maketitle
+@@ -145,6 +145,8 @@
+ 
+ In (1) and (2) the boundary of $W$ is arbitrary, and $W$ need not have interior points. We do not know whether typical translates satisfy a bound $c(W)\ln^2N$ for every $W$ with $\abs W>0$.
+ 
++If the upper Minkowski dimension of $\partial W$ is less than $2$, then all these bounds hold for \emph{all} translates, with smaller constants, and every linear image of $W$ may be used instead of $W$ (Theorem~\ref{t:transfer} and Corollary~\ref{c:transfer}). In particular $\inf_b\norm{\Z^2\cap(NW+b)}/\ln N\to\infty$ for all these sets with $\abs W>0$, and \eqref{e:N} holds for $W$ if and only if typical translates of $W$ satisfy a bound $c\ln^2N$. For sets with interior points a growth faster than $\ln N$ was known for domains \cite[Theorem~1.8]{I}, and for general sets under the assumption that an inverse theorem of an unrefereed preprint is correct \cite[Section~1.4]{I}.
++
+ \subsection{The continuous analogue}\label{s:contintro}
+ For $f\in L^1(\R^n)$ let $\hat f(\xi)=\int f(x)e(-x\cdot\xi)\,dx$. For every bounded measurable set $W\subset\R^n$ and $N>0$ we have
+ \begin{equation}\label{e:average}
+@@ -189,12 +191,12 @@
+ \subsection{What was known}\label{s:known}
+ Nazarov's conjecture, the results before 2026 and the results for sets with few thin sections are described in \cite{I}. Theorem~\ref{t:corner} is a geometric form of a multiscale perturbation theorem for corners in version~3 of \cite{I}, with a shorter proof and a better constant. Localization at a vertex of a polygon was used by Travaglini \cite{Tr}, and localization by smooth windows is standard \cite[Lemma~4.2]{Li}. Stationary phase for curved boundary pieces was used by Liflyand, Ramm and Zaslavsky \cite{LRZ}, see also \cite[Section~4.2]{Li}. Hanson's inequality for fibres \cite[Theorem~1.2]{Ha} was used in \cite{I} to show that a small proportion of thin sections is harmless; here we use it for typical translates. The case of long fibres, which we use for the last statement of Theorem~\ref{t:cont}, is \cite[Theorem~1.3]{Ha}.
+ 
+-Nazarov and Olevskii \cite{NO} constructed a set $S\subset\R$ of finite measure for which the support of $\widehat{\one_S}$ has density zero, and they remark that $\abs{\supp\widehat{\one_S}\cap(-N,N)}$ can grow arbitrarily slowly. Since $\abs{\widehat{\one_S}}\le\abs S$, the integral of $\abs{\widehat{\one_S}}$ over $(-N,N)$ then grows arbitrarily slowly, too. Kislyakov \cite{Ki} and Kislyakov and Perstneva \cite{KP} obtained sets with a thin spectrum by a small change of an arbitrary set of finite positive measure, also in $\R^n$. These sets are not bounded, because the Fourier transform of the indicator function of a bounded set of positive measure is an entire function, and its support is $\R^n$. In Theorem~\ref{t:cont} we use their idea, but we control the norm in the Wiener algebra instead of the spectrum. For domains with a $C^1$ boundary the integrability of $\abs{\widehat{\one_W}}^p$ for $p>1$ was studied by Lebedev \cite{Leb}.
++Nazarov and Olevskii \cite{NO} constructed a set $S\subset\R$ of finite measure for which the support of $\widehat{\one_S}$ has density zero, and they remark that $\abs{\supp\widehat{\one_S}\cap(-N,N)}$ can grow arbitrarily slowly. Since $\abs{\widehat{\one_S}}\le\abs S$, the integral of $\abs{\widehat{\one_S}}$ over $(-N,N)$ then grows arbitrarily slowly, too. Kislyakov \cite{Ki} and Kislyakov and Perstneva \cite{KP} obtained sets with a thin spectrum by a small change of an arbitrary set of finite positive measure, also in $\R^n$. These sets are not bounded, because the Fourier transform of the indicator function of a bounded set of positive measure is an entire function, and its support is $\R^n$. In Theorem~\ref{t:cont} we use their idea, but we control the norm in the Wiener algebra instead of the spectrum. Burgin and Mao \cite{BM} study which geometric structures are excluded in finite subsets of $\Z^d$ with a small norm; they do not consider dilates of irregular sets. For domains with a $C^1$ boundary the integrability of $\abs{\widehat{\one_W}}^p$ for $p>1$ was studied by Lebedev \cite{Leb}.
+ 
+-As far as we know the following is new: Theorem~\ref{t:arc} and its consequences, Theorem~\ref{t:cusps}, Theorem~\ref{t:typical}, Theorem~\ref{t:cont} for bounded open sets together with the statement on the lattice sums, and Proposition~\ref{p:lines}.
++As far as we know the following is new: Theorem~\ref{t:arc} and its consequences, Theorem~\ref{t:cusps}, Theorem~\ref{t:typical}, Theorem~\ref{t:cont} for bounded open sets together with the statement on the lattice sums, Proposition~\ref{p:lines}, and Theorem~\ref{t:transfer}.
+ 
+ \subsection{What remains open}\label{s:open}
+-The conjecture remains open for general bounded sets, and also for bounded open sets. A natural next case is a set with a halo that has an almost constant density at almost all pairs of scales, as in Proposition~\ref{p:soft}, whose density vanishes to infinite order at the outer edge, and which has frequencies or directions that depend on the place and the scale. For such a set thin lines can be frequent in every lattice direction. We do not know whether \eqref{e:N} holds. It is also open whether typical translates of every bounded measurable set of positive area satisfy a bound $c(W)\ln^2N$.
++The conjecture remains open for general bounded sets, and also for bounded open sets. A natural next case is a set with a halo that has an almost constant density at almost all pairs of scales, as in Proposition~\ref{p:soft}, whose density vanishes to infinite order at the outer edge, and which has frequencies or directions that depend on the place and the scale. For such a set thin lines can be frequent in every lattice direction. We do not know whether \eqref{e:N} holds. It is also open whether typical translates of every bounded measurable set of positive area satisfy a bound $c(W)\ln^2N$. By Theorem~\ref{t:transfer} a positive answer would prove \eqref{e:N} for all sets of positive area whose boundary has upper Minkowski dimension less than $2$.
+ 
+ \subsection*{Conventions}
+ The letter $C$ denotes positive absolute constants, which may be different at each place. For $x\in\R$ let $\norm x_\Z$ be the distance from $x$ to $\Z$. The measure of a set is denoted by $\abs{\,\cdot\,}$. We use without comment that $\norm{x_0+R}=\norm R$ and $\norm{UR}=\norm R$ for finite $R\subset\Z^2$, $x_0\in\Z^2$ and $U\in\GL_2(\Z)$, and that $U(\Z^2\cap(NW+b))=\Z^2\cap(N\,UW+Ub)$. The map $b\mapsto Ub$ preserves the measure on $\R^2/\Z^2$.
+@@ -686,6 +688,49 @@
+ Let $E\subset\R$ be a bounded measurable set of positive measure without rational points, let $f\colon E\to(0,1]$ be measurable with $\abs{\{f<\delta\}}\le C\delta^\gamma$, and let $W=\{(u,y):u\in E,\ 0<y<f(u)\}$. Then (2) applies to $W$, although $W$ may have no interior points and $\Z^2\cap NW=\emptyset$ for all integers $N\ge1$. By the invariance under $\GL_2(\Z)$ the condition \eqref{e:thin} may be required for the sections of $W$ by the lines in any one rational direction. So if typical translates of a set $W$ do not satisfy a bound $c\ln^2N$, then \eqref{e:thin} fails for these sections, for all $C$ and $\gamma$ and for every rational direction.
+ \end{remark}
+ 
++\subsection{All translates for sets with a regular boundary}\label{s:transfer}
++For $E\subset\R^2$ and $\eta>0$ let $E_\eta$ be the set of all points whose distance from $E$ is at most $\eta$. We say that a bounded set $W\subset\R^2$ has a \emph{regular boundary} if there are $C_W$ and $\gamma\in(0,1]$ with $\abs{(\partial W)_\eta}\le C_W\eta^\gamma$ for $0<\eta\le1$. This holds if and only if the upper Minkowski dimension of $\partial W$ is less than $2$. For such sets the bounds for typical translates hold for all translates. The reason is simple. For an integer $H\ge1$ the points of $\Z^2\cap(NW+b)$ in a class $x_0+H\Z^2$ form, after a similarity, the set $\Z^2\cap(\frac NHW+\frac{b-x_0}H)$. This is a translate of the \emph{same} set at the scale $\frac NH$, and the translations $\frac{b-x_0}H$ form a net with the mesh $\frac1H$. We may even apply a linear map.
++
++\begin{theorem}[transfer]\label{t:transfer}
++Let $W\subset\R^2$ have a regular boundary with the exponent $\gamma$, let $T\in\GL_2(\R)$ and $0<\kappa<\frac\gamma{2+\gamma}$, and let $f\colon[1,\infty)\to[0,\infty)$ be nondecreasing. If typical translates of $TW$ satisfy the bound $f(N)$, then there is $N_0$ with
++\[
++\norm{\Z^2\cap(NW+b)}\ge f(N^\kappa)\qquad\text{for all real }N\ge N_0\text{ and all }b\in\R^2 .
++\]
++\end{theorem}
++
++\begin{proof}
++The constants $C_1,C_2,\dots$ depend on $W$ and $T$, but not on $N$ and $b$. Let $V=TW$. Since $\partial V=T\partial W$, we have $\abs{(\partial V)_\eta}\le C_1\eta^\gamma$ for $0<\eta\le1$. Let $H=\lfloor N^{1-\kappa}\rfloor$ and $\lambda=\frac NH$, so that $N^\kappa\le\lambda\le2N^\kappa$ for large $N$. Let $A$ be an integer matrix such that all entries of $A-HT^{-1}$ have modulus at most $\frac12$. Then $A=HT^{-1}(I+F)$ with $\norm F\le\frac{C_2}H$, and $A$ is invertible for large $N$. For $x_0\in\Z^2$ let $b_{x_0}=A^{-1}(b-x_0)$. Since $NA^{-1}=\lambda(I+F)^{-1}T$, Lemma~\ref{l:cosets} gives
++\begin{equation}\label{e:samescale}
++\norm{\Z^2\cap(NW+b)}\ge\norm{\Z^2\cap\bigl(\lambda(I+F)^{-1}V+b_{x_0}\bigr)}\qquad\text{for all }x_0\in\Z^2 .
++\end{equation}
++
++Let $b''\in[0,1)^2$. The points $b_{x_0}$, $x_0\in\Z^2$, form a translate of the lattice $A^{-1}\Z^2$, which has a basis of vectors of length at most $\frac{C_3}H$. So there is $x_0$ with $\abs{b_{x_0}-b''}\le\frac{C_4}H$. A point $m\in\Z^2$ belongs to the set on the right side of \eqref{e:samescale} if and only if $p_m=(I+F)\frac{m-b_{x_0}}\lambda\in V$, and it belongs to $\Z^2\cap(\lambda V+b'')$ if and only if $p'_m=\frac{m-b''}\lambda\in V$. If $\abs{p'_m}$ is larger than a constant that depends on $V$, then neither of these is true. For the other $m$ we have $\abs{p_m-p'_m}\le\frac{C_5}H$. So if no $p'_m$, $m\in\Z^2$, belongs to $(\partial V)_{C_5/H}$, then the segment from $p_m$ to $p'_m$ never meets $\partial V$, and the two sets are equal. By \eqref{e:unfold2} the points $b''\in[0,1)^2$ for which some $p'_m$ belongs to $(\partial V)_{C_5/H}$ have measure at most
++\[
++\lambda^2\abs{(\partial V)_{C_5/H}}\le C_6N^{2\kappa-\gamma(1-\kappa)}\to0,
++\]
++because $\kappa(2+\gamma)<\gamma$. By hypothesis the points $b''\in[0,1)^2$ with $\norm{\Z^2\cap(\lambda V+b'')}<f(\lambda)$ have measure $o(1)$. So if $N$ is large, there is a point $b''$ outside of both sets, and then $\norm{\Z^2\cap(NW+b)}\ge\norm{\Z^2\cap(\lambda V+b'')}\ge f(\lambda)\ge f(N^\kappa)$.
++\end{proof}
++
++\begin{corollary}\label{c:transfer}
++Let $W\subset\R^2$ have a regular boundary and positive area.
++\begin{enumerate}
++\item $\inf_{b\in\R^2}\norm{\Z^2\cap(NW+b)}/\ln N\to\infty$ as $N\to\infty$.
++\item $W$ satisfies \eqref{e:N} with some constant if for some $T\in\GL_2(\R)$ and some $c>0$ typical translates of $TW$ satisfy the bound $c\ln^2N$. In particular this is true if the hypothesis of Theorem~{\rm\ref{t:typical}(3)}, Theorem~{\rm\ref{t:direction}(2)} or Corollary~{\rm\ref{c:cones}(2)} holds.
++\item Suppose that there are $\omega\in S^1$, $C\ge1$ and $\gamma'\in(0,1]$ such that for $0<\delta\le1$ the lines parallel to $\omega$ that meet $W$ in a set of positive length, but not in almost all points of any segment of length $\delta$, have measure at most $C\delta^{\gamma'}$. Then $W$ satisfies \eqref{e:N}. The direction $\omega$ need not be rational.
++\item Let $W$ be open and connected, $\nu\in S^1$ and $u_-=\inf_{x\in W}\nu\cdot x$, and suppose that there are $c,A>0$ such that for all small $t>0$ the set $W\cap\{x:\nu\cdot x=u_-+t\}$ contains a segment of length $ct^A$. Then $W$ satisfies \eqref{e:N}.
++\end{enumerate}
++\end{corollary}
++
++\begin{proof}
++(1) follows from Theorems~\ref{t:typical}(1) and~\ref{t:transfer}, applied to $f(N)=K\ln N$ for every $K$. (2) is a special case of Theorem~\ref{t:transfer}. For (3) let $T$ be a rotation that maps $\omega$ to $(0,1)$, and apply Theorem~\ref{t:typical}(2) to $TW$. For (4) let $T$ be a rotation that maps $\nu$ to $(1,0)$. By (2) it is enough to show that typical translates of $V=TW$ satisfy a bound $c'\ln^2N$ with $c'>0$. Let $R=\Z^2\cap(NV+b)$. The first coordinates of the points of $V$ form an open interval $(u_-,u_+)$, because $V$ is connected. For $u\in(u_-,u_+)$ let $\varrho(u)>0$ be the supremum of the lengths of the intervals contained in $V_u$. This function is lower semicontinuous, because $V$ is open. So it has a positive lower bound on every compact subset of $(u_-,u_+)$. Together with the hypothesis this shows that for large $N$ the inequality $\varrho(u)<N^{-1/2}$, with $u$ in the left half of $(u_-,u_+)$, holds only for $u-u_-\le C'N^{-1/(2A)}$. Consider the numbers $k_1\in\Z$ for which $\frac{k_1-b_1}N$ belongs to the left half of $(u_-,u_+)$. They are at least $c''N$ in number, and the corresponding columns of $R$ precede all other columns. All of them, except the first $C'N^{1-1/(2A)}+1$ ones, have at least $\frac12N^{1/2}$ points. By Lemma~\ref{l:fibres}(1)
++\[
++\norm R\ge C_0\sum_{C'N^{1-1/(2A)}+1<j\le c''N}\frac{C_0\ln(\frac12N^{1/2})}j\ge c'\ln^2N
++\]
++for large $N$ and all $b$.
++\end{proof}
++
++For domains $W$ the first statement holds without a condition on the boundary \cite[Theorem~1.8]{I}. By (4), if \eqref{e:N} fails for a bounded domain $W$ with a regular boundary, then in every direction $\nu\in S^1$ the domain touches its supporting line only with tips that are thinner than every power of the distance from this line.
++
+ \section{The continuous analogue}\label{s:cont}
+ 
+ \begin{proof}[Proof of \eqref{e:average}]
+@@ -828,6 +873,9 @@
+ 
+ \begin{thebibliography}{99}
+ 
++\bibitem{BM}
++A.~Burgin and J.~Mao, \emph{Remarks on the geometry of sets in $\mathbb Z^d$ with small Fourier $L^1$ norm}, arXiv:2609.26619 (2026), unrefereed preprint.
++
+ \bibitem{Ha}
+ B.~Hanson, \emph{Littlewood's problem for sets with multidimensional structure}, Int. Math. Res. Not. IMRN \textbf{2021}, no.~21, 16736--16750; arXiv:2003.01561.
+ 

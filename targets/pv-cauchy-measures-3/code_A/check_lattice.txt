@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+Output of check_lattice.py, 22 December 2026
+lattice, length/period 0.2: max |Q - Q_formula| in the middle = 1.7e-04,  Q in [0.98, 1.02]
+lattice, length/period 0.6: max |Q - Q_formula| in the middle = 2.1e-03,  Q in [0.83, 1.16]
+lattice, length/period 0.9: max |Q - Q_formula| in the middle = 1.1e-02,  Q in [0.49, 1.42]
+chain, N=6: min Re Q/m = 0.367, max |arg Q/m| = 0.0441; core: 0.367, 0.0441
+chain, N=12: min Re Q/m = 0.436, max |arg Q/m| = 0.0392; core: 0.436, 0.0392
+chain, N=24: min Re Q/m = 0.466, max |arg Q/m| = 0.0373; core: 0.466, 0.0373
+chain, N=48: min Re Q/m = 0.488, max |arg Q/m| = 0.0363; core: 0.488, 0.0363

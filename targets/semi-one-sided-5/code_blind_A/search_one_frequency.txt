@@ -1,0 +1,31 @@
+gradient check: 2.0e-09
+k=2 M=  1.0  max R = 1.000000000000   largest weight 0.500, number of weights > 1e-6: 2
+k=2 M=  3.0  max R = 1.000000000000   largest weight 0.500, number of weights > 1e-6: 2
+k=2 M= 10.0  max R = 1.000000000000   largest weight 0.500, number of weights > 1e-6: 2
+k=2 M= 30.0  max R = 1.000000000000   largest weight 0.500, number of weights > 1e-6: 2
+k=2 M=100.0  max R = 0.245018874528   largest weight 0.748, number of weights > 1e-6: 2
+k=3 M=  1.0  max R = 1.000000000000   largest weight 0.333, number of weights > 1e-6: 3
+k=3 M=  3.0  max R = 1.000000000000   largest weight 0.333, number of weights > 1e-6: 3
+k=3 M= 10.0  max R = 1.000000000000   largest weight 0.333, number of weights > 1e-6: 3
+k=3 M= 30.0  max R = 0.096556117526   largest weight 0.476, number of weights > 1e-6: 3
+k=3 M=100.0  max R = 0.106689226700   largest weight 0.403, number of weights > 1e-6: 3
+k=4 M=  1.0  max R = 1.000000000000   largest weight 0.250, number of weights > 1e-6: 4
+k=4 M=  3.0  max R = 1.000000000000   largest weight 0.250, number of weights > 1e-6: 4
+k=4 M= 10.0  max R = 0.496988806593   largest weight 0.300, number of weights > 1e-6: 4
+k=4 M= 30.0  max R = 0.538370682761   largest weight 0.286, number of weights > 1e-6: 4
+k=4 M=100.0  max R = 0.058773919610   largest weight 0.999, number of weights > 1e-6: 4
+k=5 M=  1.0  max R = 1.000000000000   largest weight 0.200, number of weights > 1e-6: 5
+k=5 M=  3.0  max R = 1.000000000000   largest weight 0.200, number of weights > 1e-6: 5
+k=5 M= 10.0  max R = 0.576620994462   largest weight 0.218, number of weights > 1e-6: 5
+k=5 M= 30.0  max R = 0.322152617753   largest weight 0.249, number of weights > 1e-6: 5
+k=5 M=100.0  max R = 0.036824583843   largest weight 0.971, number of weights > 1e-6: 5
+k=6 M=  1.0  max R = 1.000000000000   largest weight 0.167, number of weights > 1e-6: 6
+k=6 M=  3.0  max R = 1.000000000000   largest weight 0.167, number of weights > 1e-6: 6
+k=6 M= 10.0  max R = 0.634516363902   largest weight 0.176, number of weights > 1e-6: 6
+k=6 M= 30.0  max R = 0.096556117526   largest weight 0.472, number of weights > 1e-6: 6
+k=6 M=100.0  max R = 0.102302828252   largest weight 0.197, number of weights > 1e-6: 6
+k=8 M=  1.0  max R = 1.000000000000   largest weight 0.125, number of weights > 1e-6: 8
+k=8 M=  3.0  max R = 1.000000000000   largest weight 0.125, number of weights > 1e-6: 8
+k=8 M= 10.0  max R = 0.300900913265   largest weight 0.151, number of weights > 1e-6: 8
+k=8 M= 30.0  max R = 0.050279536063   largest weight 0.232, number of weights > 1e-6: 8
+k=8 M=100.0  max R = 0.013462876628   largest weight 0.251, number of weights > 1e-6: 8
