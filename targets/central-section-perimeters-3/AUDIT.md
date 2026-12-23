@@ -60,6 +60,8 @@ Normalize per_K ≡ 2π; ρ is the radial function, X = |∇log ρ|², Q ≥ 0 t
 | `blind_reconstruction_B4.md` | `a26bee870d7a559f6c84655d0f895ada` | final, 13:02 PT |
 | `blind_reconstruction_A4.md` | `7fe526775f363ddf96d8dc9f4fccf632` | another blind reader; proof complete, 13:49 PT; the line with the time of the final version is still a placeholder in this version |
 
+*Update (22 December 2026, 23:37 PT):* three files of this table have another md5 now. `blind_reconstruction_A4.md`: `cfeb70f385f075eaf79ea2d3af677c3f`, the final version of its author (14:11 PT); all verdicts VALID, no correction of the statement. The version of 13:49 PT, which was read for this record, was not kept; the lemmas and formulas that are named below in the third reading (item 3) have the same numbers in the final version. `PLANAR_UPPER.md`: `20877f12365857ac8223af97923d13a3`, and `Q_CHECK.md`: `d9e093d9016a30bdc7c19ecc6ecbb260`; in each of them only five stray line numbers were removed.
+
 Data and programs of the main line: `code_Q2/certificate_56c.txt` (`bf280bd7bf8de61a302713d69c2a652b`, the 66 multipliers), `code_Q2/lower_target_56.txt` (`f7b344e74fa7f9e6b2c25ec9eb390869`, the table L₅₆), `code_PL/lower.cpp` (`cbd5538c2c3ba9bed9fb4bf488ff270d`), `code_PL/cells_56.txt` (`a398e71bacea7094345eeea0fd408b83`), outputs `code_PL/out56_0.txt`, `out56_1.txt`, `out56_2.txt` (`41d36940e581ce1b5ea65a284e9352b8`, `bc596d464e16ff4967f121b7dacf5496`, `9336193689492a78e6ff90d6c50c43d9`); `code_Q2/qcheck.cpp` (`35480101409a503f0775db20269dd44a`), output `run_56c.out` (`478947ceca6046bd15c2fe3f250b041f`).
 
 Not part of this record: `NOTE_A4.md` (superseded by `constructor_A4.md`), Section 6 of `constructor_A4.md` and everything that belongs only to the second route with μ_* = 0.62 (Lemma M, Theorem PL (b), Proposition I, `PLANAR_INTERFACE.md`, `code_A4/certificate_Q.txt`, `planar_tables.txt`): not audited, not used. `NOTE_A5.md`: see "What stays open".
@@ -171,6 +173,8 @@ Numbering here as in the constructor files. On the sheet: Theorem 7 with Corolla
 | `blind_reconstruction_A2.md` | `3ea8c85ab437320169b375112de6e8a6` | final, 08:01 PT |
 | `blind_reconstruction_A3.md` | `2d4b2211c3dca4fde170c564f0d89b58` | proofs complete, 08:13 PT (the version of the record and of the third reading) |
 | `blind_reconstruction_A3.md` | `473feff39cbbf9b3fff4b47ab2fbd00c` | final, 08:35 PT: section on literature and a check for n = 4 added, proofs unchanged |
+
+*Update (22 December 2026, 23:37 PT):* `blind_reconstruction_A3.md` has the md5 `bf402ffb9c433343fbd9e5017d7fef44` now, the last version of its author (08:58 PT). It differs from the version of 08:35 PT in one letter (𝓀 for k, in and around (2.4)), in one remark and in the list of programs; the proofs are the same.
 
 Programs: `code_A/verify_theorem4.py` (md5 `ef5f7e3c8bf00cbe0a935b9529eee849`; rigorous, used in the constructor's proof of Theorem 4), `code_audit_A2/verify_own.py` (rigorous, own program of the auditor for the same inequalities), `code_blind_A2/rigorous.py` (rigorous; replaced by the proof by hand below). Evidence only: the other files of `code_audit_A2/`, `code_audit_A3/`, `code_blind_A2/`, `code_blind_A3/`.
 

@@ -25,6 +25,8 @@ and differ at every t ∈ [0, t_*). The linear equation (Ae)′ = −(I − P(t)
 
 `code_A/`, `code_blind_A/`, `code_audit_A/`, `code_record/`, `code_audit_E/` are numerical evidence and are not used in any proof.
 
+*Update (22 December 2026, 23:37 PT):* `constructor_A3.md` has the md5 867da4c60b582789e082f9541bbd2de9 now; since the state of 22:14 PT only Section VIII.1 was added (22:55 PT: in the example of Part VIII, u has no zeros for t < t_*; Theorem 14). Part VIII with this addition has been checked since then: `blind_reconstruction_A3.md` (md5 f66feacb748f2631c41c7f585b8ab611, in the repository since 22 December, 00:15 PT) has an own complete proof for every class C{M} that is not quasi-analytic, VALID; and both paper audits checked the proof in `paper/smooth-backward-nonuniqueness` (Theorem 1.3, Section 4 there). This record has no hostile audit of Parts VII and VIII as they are written in `constructor_A3.md`. No check of the 2×2 system of Part VII, a second proof of Theorem 5(a), is recorded; the paper has one scalar equation in its place.
+
 ## Checks
 - **Hostile audit A** (20:38–21:29 PT). `constructor_A.md`: Theorems 1, 2, 3 and the remarks 3.11 VALID; Corollary 4 VALID, one line to be added; no gap in a proof. The question is the one of the source, point by point (Section 2 of the audit). Wording: fixes 1–5. `constructor_A2.md`: Theorems 5, 6(b), 7, 9, 10, Corollary 11, Remark 8 and Proposition P VALID;
   Theorem 6(a) VALID for γ ≤ 1/4, with fix F2 for larger γ; the paragraph "The threshold" VALID WITH FIX F1. Independent numerical tests in `code_audit_A/`.

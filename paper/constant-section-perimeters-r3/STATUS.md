@@ -15,7 +15,7 @@ Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 | `main.tex` | `bc46790316f45ee406310107c7ff5b7d` |  |
 | `main.pdf` | `09c01a1fc5329e07122ff799f31f9a0e` | 15 pages |
 | `REVISIONS.md` | `4aecadd143a323ab0d1129110786e2fd` |  |
-| `audit1.md` | `b7dd95d87e1b3bfd1d44d3876021b4cc` | ACCEPT WITH FIXES; 0 FATAL, 0 MAJOR, 4 MINOR (state of 15:12 PT; one extra run of the auditor was still going on) |
+| `audit1.md` | `b7dd95d87e1b3bfd1d44d3876021b4cc` | ACCEPT WITH FIXES; 0 FATAL, 0 MAJOR, 4 MINOR (state of 15:12 PT; one extra run of the auditor was still going on). *Update (22 December 2026, 23:37 PT):* final version of 15:23 PT, md5 `b63c441cbbcab434aa3d9d8e85928011`; this run is finished, see Proposition 5.3 below |
 | `code_audit1/fixes.diff` | `3b8dc9aa587882aece190458b8fcfe63` |  |
 | `audit2.md` | `8d7b02cdf6fa4b36e2e9b67c4f6e0dba` | ACCEPT WITH FIXES; 0 FATAL, 0 MAJOR, 11 MINOR |
 | `code_audit2/fixes.diff` | `cab51a3b712decbc348ad4bdfe2daf2f` |  |
@@ -58,7 +58,7 @@ All fixes of both audits are applied. No theorem number, no equation number, no 
 | Statement | Author | Checked by |
 |---|---|---|
 | Lemma 2.1, Section 3, (4.4)–(4.7), Proposition 4.1, Lemmas 5.1 and 5.2, Section 7 | second blind reader of the target (`blind_reconstruction_B4.md`, md5 `a26bee870d7a559f6c84655d0f895ada`) | the recorder of the target; the writer of the paper; both paper auditors, every step derived again. Audit 2 is by the author of the other blind proof (`blind_reconstruction_A4.md`), which has another reduction |
-| Proposition 5.3 (computation) | second blind reader | program read line by line by the writer and both auditors and run again, also without optimization (audit 1: all intervals). *Second proof of the same table:* `checks/planar_cells.out`; *third proof, by the two auditors together, with two other reductions and programs:* ρ₀ ≥ 1.1 in audit 1 (`code_audit1/own_lower.cpp`), ρ₀ ≤ 1.112 in audit 2 (`code_audit2/own_table.cpp`, `own_table_compare.py`) |
+| Proposition 5.3 (computation) | second blind reader | program read line by line by the writer and both auditors and run again, also without optimization (audit 1: all intervals). *Second proof of the same table:* `checks/planar_cells.out`; *third proof, by the two auditors together, with two other reductions and programs:* ρ₀ ≥ 1.1 in audit 1 (`code_audit1/own_lower.cpp`), ρ₀ ≤ 1.112 in audit 2 (`code_audit2/own_table.cpp`, `own_table_compare.py`). *Update (22 December 2026, 23:37 PT):* the program of audit 1 has also finished ρ₀ ≤ 1.1 (138539 and 59713 cells, all accepted; `own_lower_3.txt`, `own_lower_5.txt`), so it proves the whole table by itself |
 | Proposition 6.1 (computation) | second blind reader | the same; second rigorous verification by the writer (`anc/tests/verify_point_2.py`) and a third one by audit 1 (`code_audit1/own_point.cpp`), which starts from (4.2), (4.3) and not from (4.5)–(4.7) |
 | the theorem itself | | two further complete proofs with other multipliers, other planar bounds and other programs: `constructor_A4.md` (hostile audit VALID) and `blind_reconstruction_A4.md` |
 

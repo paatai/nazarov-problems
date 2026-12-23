@@ -32,6 +32,8 @@ B is the closed unit disc, ℓ_K(θ) the length of the chord of K on the tangent
 | `blind_reconstruction_A.md` | 05a8d041a10f31a3ec36a752300608ef | own complete proof of all statements |
 | `code_A/`, `code_audit_A/`, `code_blind_A/`, `code_recorder/` | – | numerical evidence only; no proof uses a computation |
 
+*Update (22 December 2026, 23:37 PT):* `blind_reconstruction_A.md` has the md5 63f5e612900f6c574d4ad8335377d404 now, the last version of its author (in the repository since 02:58 PT). The theorems, the lemmas and the course of the proof are the same. New are the statements in a short form, some explanations (why Lemma 5 applies, the passage to the limit, on what the constants depend), the letter κ for m in Theorem E, other parameters in the floating-point tests, and Section 8 (literature).
+
 The constructor's proof started from a draft section by an auditor of the paper `barker-larman-counterexample` (`paper/barker-larman-counterexample/code_audit2/optional_analytic.diff`).
 
 ## 3. Checks
