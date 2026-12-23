@@ -8,15 +8,17 @@ Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
 **Credit line, Tuesday 22 December 2026, 17:34 PT (version number unchanged).** Section 1.3: the manuscript of 12 October 2026 on all dimensions n ≥ 4, until now mentioned only through [Che26], is cited directly as [EC26]; it is public since 14 October 2026 (not refereed, not checked by us). One reference added. No theorem, proof or number changed. See `REVISIONS.md`.
 
+**One more reference, Tuesday 22 December 2026, 21:22 PT (version number unchanged).** Section 1.3: uniqueness for convex polygons in the hyperbolic plane (Gorkavyy and Kalinin, Results Math. 68 (2015), 519–525), which audit 2 proposed as optional; the statement was compared with the review in zbMATH. No theorem, proof or number changed. See the end of `REVISIONS.md`.
+
 Version 2 (05:24 PT): bodies with **real-analytic** boundaries (Theorem 3, Section 11) in addition to the C^∞ bodies of version 1.
 
-- Title: "Planar convex bodies are not determined by the lengths of their chords tangent to a disc". 28 pages, `amsart`, 26 references.
+- Title: "Planar convex bodies are not determined by the lengths of their chords tangent to a disc". 28 pages, `amsart`, 27 references.
 - Targets: `targets/barker-larman-analytic` (Theorem 3) and `targets/barker-larman-planar-2` (Theorem 1); problem N116.
 
 | File | md5 |
 |---|---|
-| `main.tex` (1301 lines) | 1be77b3690800eae83bf6c2b2f1463c4 |
-| `main.pdf` (28 pages) | d069383a38a5bf4d4a796a0cc8b7824f |
+| `main.tex` (1303 lines) | 2a3d90e48b47b0ecd69bfb213c89f9ef |
+| `main.pdf` (28 pages) | 5866104ac8073cb8d397cfc56db29bb4 |
 | `AUDIT_paper_1_v2.md` (ACCEPT WITH FIXES; fatal 0, major 0, minor 2) | 5d47c956fb05d2c574acf7b06091ce6b |
 | `AUDIT_paper_2_v2.md` (ACCEPT WITH FIXES; fatal 0, major 0, minor 8) | 1bc5e863c15d1171aef65ba0f43e1bc3 |
 
@@ -32,7 +34,7 @@ Compilation: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`
 
 ## Deviations from the audits
 
-One, in wording only (audit 2, M5): "…are unbroken: the integrable maps of Suris" → "…are unbroken; they give the integrable maps of Suris". Not applied, because optional and not in the diff: a reference to Gorkavyy and Kalinin (polygons in the hyperbolic plane).
+One, in wording only (audit 2, M5): "…are unbroken: the integrable maps of Suris" → "…are unbroken; they give the integrable maps of Suris". Not applied, because optional and not in the diff: a reference to Gorkavyy and Kalinin (polygons in the hyperbolic plane). *(Added on 22 December 2026, 21:22 PT.)*
 
 ## Results and their checks
 

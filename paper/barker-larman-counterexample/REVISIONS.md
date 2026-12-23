@@ -185,3 +185,16 @@ Exact old and new texts: `code_audit1/fixes.diff`.
 - Audit 1: a remark on inner bodies that are not discs (a different question).
 - Audit 2: Section 6, remark (c) (p odd but not coprime to N); `code_audit2/optional_general.diff` (another version of the promotion).
 - Audit 2: `code_audit2/optional_analytic.diff`, a new section with a second construction that would give real-analytic boundaries. **This would be a new theorem. It is not mentioned in the audit report, was still being edited at 01:28 PT, and nobody has checked it.** It needs its own hostile audit before any use.
+
+## One more reference (22 December 2026, 21:22 PT; version number unchanged)
+
+1. Section 1.3.
+   - Old: `Uniqueness holds for polygons \cite{XMC08} and for polytopes in every dimension \cite{Yas11}.`
+   - New: `Uniqueness holds for polygons \cite{XMC08}, for polytopes in every dimension \cite{Yas11}, and, if the chords lie on the geodesics that are tangent to a disc, for convex polygons in the hyperbolic plane \cite{GK15}.`
+2. bibliography, new entry.
+   - Old: `\bibitem[Had26a]`
+   - New: `\bibitem[GK15]{GK15} V.~Gorkavyy, D.~Kalinin, \emph{Barker--Larman problem for convex polygons in the hyperbolic plane}, Results Math. \textbf{68} (2015), no.~3--4, 519--525.
+
+\bibitem[Had26a]`
+
+No theorem, proof or number of a statement changed. From `main.tex` md5 1be77b3690800eae83bf6c2b2f1463c4 to md5 2a3d90e48b47b0ecd69bfb213c89f9ef; `main.pdf` md5 5866104ac8073cb8d397cfc56db29bb4, 28 pages.
