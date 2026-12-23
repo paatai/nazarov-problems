@@ -3159,7 +3159,7 @@ problems:
   - nonsingular nodal sets
   - two-scale construction
   recorded: '2026-12-08 12:31 PT'
-  recorded_commit: '426bde77'
+  recorded_commit: '63752d56'
 - id: N090
   slug: upper-excursion-sets-f-n-have-no-macroscopic-com
   title: Upper excursion sets $\{f_n>\varepsilon\}$ have no macroscopic components
@@ -4367,7 +4367,7 @@ problems:
   - rotation number
   - computer-assisted proof
   recorded: '2026-12-22 03:02 PT'
-  recorded_commit: '0f60ba88'
+  recorded_commit: '63752d56'
 - id: N117
   slug: lutwak-s-question-ik-ck
   title: Lutwak's question IK = cK
@@ -4594,7 +4594,7 @@ problems:
   - spherical bodies of constant width
   - Meissner tetrahedra
   recorded: '2026-12-22 04:02 PT'
-  recorded_commit: 'e0c761d2'
+  recorded_commit: '63752d56'
 - id: N123
   slug: restricted-versions-of-the-homothety-conjecture
   title: restricted versions of the homothety conjecture for bodies of flotation (symmetric planar global case)
@@ -7299,7 +7299,7 @@ problems:
   - measurable recurrence
   - periodic colourings
   recorded: '2026-12-21 14:20 PT'
-  recorded_commit: '9b94bbf7'
+  recorded_commit: '63752d56'
 - id: N195
   slug: borel-measurable-k-nig-theorem-for-3-regular-bip
   title: Borel/measurable König theorem for 3-regular bipartite graphs
@@ -8081,7 +8081,7 @@ problems:
   - Talagrand concentration
   - random walk collisions
   recorded: '2026-12-07 09:36 PT'
-  recorded_commit: 'b7d5e8b'
+  recorded_commit: '63752d56'
 - id: N217
   slug: monotonicity-in-p-of-the-consensus-time-absolute
   title: Monotonicity in p of the ε-consensus time (absolute constant)
