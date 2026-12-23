@@ -44,7 +44,7 @@ N028 stays **partial**; the literature status stays UNCLEAR.
 | Theorem 4, n = 2, real-analytic, (J) fails, Z ≠ ∅ | VALID | VALID if for every z ∈ Z some m_j has m_j(z^⊥) ≠ m_j(−z^⊥) or m_j′(z^⊥) ≠ 0 or m_j′(−z^⊥) ≠ 0, for example for every Riesz transform. **Exceptional families** (this fails for some z, then ±z ∈ Z; example Ω = cos 2φ − cos 4φ): only the lower bound 2 was reconstructed. **There the upper bound has been checked by the hostile audit only** |
 | Proposition 5 | VALID | VALID |
 
-*On the sheet* the exceptional families are marked "checked by one independent reader only".
+*On the sheet* the exceptional families are marked "checked by one independent reader only". *Update (22 December 2026, 23:18 PT):* a second reader has checked this proof since then, in the text of `paper/sparse-loss-one-weight` (Theorem 6, Section 12.4; `CHECK_new_sections.md`, reader 2): complete and correct, up to one missing half-sentence, which has been added. There is still no second proof. The mark on the sheet now says this.
 
 **Additions of the hostile audit.** B1 (when does N_p(w) < ∞ imply w ∈ A_p, with a power of the norm) and B2 ([w]_{A_p} ≤ CN^p if Z = ∅, ≤ CN^{2p} if |Z| = 0, sharp if Z ≠ ∅, all p): one proof each, checked line by line in the third reading (09:00 PT): VALID. For p = 2, B2 is Theorem 4 of part 2, verified. Only the case p = 2 is on the sheet.
 

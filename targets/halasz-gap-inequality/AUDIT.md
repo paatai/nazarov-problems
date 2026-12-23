@@ -51,7 +51,7 @@ Notation: f(x) = Σ_{j≤n} b_j e^{λ_jx} with arbitrary complex b_j, λ_j; E_a 
 
 The printed form of the last result (`paper/turan-small-sets`, Section 10.2) was read line by line by a further, independent reader: correct, with four small corrections (`paper/turan-small-sets/READING_10_2.md`). For real frequencies Halász's inequality with the same constants also follows from Corollary 2.1 of Lorch and Russell, so this result does not rest on his unread proof.
 
-**Not recorded as proved.** The better rate for unions of at most m intervals, exp(6n√(m(m+1)x/(1−x))) with the factor (30n²)^m (audit, Section 8, improvement 1), has been checked by one reader only. It is not on the sheet.
+**Not recorded as proved.** The better rate for unions of at most m intervals, exp(6n√(m(m+1)x/(1−x))) with the factor (30n²)^m (audit, Section 8, improvement 1), has been checked by one reader only. It is not on the sheet. *Update (22 December 2026, 23:18 PT):* checked since then, in a stronger form: Proposition 4.4 of `paper/turan-small-sets-2` has the rate exp(C(m|E|)^(1/2)·n), C an absolute constant, with the factor (30n²)^m. Its proof was found in paper audit 1 and checked by the writer and by paper audit 3, whose author derived every step again: correct.
 
 ## Fixes
 F1–F5 and the correction of Proposition 4: errata E1–E6 in `constructor_A.md`. F6: `constructor_A2.md`. All of them are included in the statements above and in the text of the sheet.

@@ -30,7 +30,7 @@ Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode m
 | `targets/disc-capacity-2/constructor_A.md` (with errata) | f6490ae4392f4879c91ccf029c4be6b0 |
 | `targets/disc-capacity-2/audit_hostile_A.md` | 9bb117a5579e2b4d44758cbfc4eede10 |
 | `targets/disc-capacity-2/blind_reconstruction_A.md` | b07ff298c9233c1c20e1d89b7e4a2af9 |
-| `targets/disc-capacity-2/AUDIT.md` | 98e62a037bfe072a51ee69d2d774c0f5 |
+| `targets/disc-capacity-2/AUDIT.md` | 98e62a037bfe072a51ee69d2d774c0f5 (with the dated update of 22 December 2026, 23:18 PT: 62010d6aee79231f69951dfedfe37947) |
 | sheet N147, `problem.tex` (before the sentence on version 2 of this paper) | fa594204e5486737b696895dca590951 |
 | version 1.2 of this paper, `main.tex` | 454531e23b04aaa07b1c672614cb32b5 |
 

@@ -20,7 +20,7 @@ Status: FINAL (version 1, revision 2; 07:06 PT, 22 December 2026). The fixes of 
 | `targets/turan-small-sets-3/constructor_A.md` (04:34 PT) | b4f4863de040f83fcbaf67657bcb0f4b |
 | `targets/turan-small-sets-3/audit_hostile_A.md` (05:12 PT) | b36064bef5c9dec5f3e55cd25556422b |
 | `targets/turan-small-sets-3/blind_reconstruction_A.md` (06:18 PT) | c2179bda3004d8f10ef5c77f3799054c |
-| `targets/halasz-gap-inequality/AUDIT.md` (lattice inequality, verified) | 9365c0e093969e5d3c033732df051bd5 |
+| `targets/halasz-gap-inequality/AUDIT.md` (lattice inequality, verified) | 9365c0e093969e5d3c033732df051bd5 (with the dated update of 22 December 2026, 23:18 PT: c279e7a3b9fab6b730680fe779579dcb) |
 | sheet N234, item (vii) (proof of the lattice inequality) | db130a23172ff59ce2bd282745ea934f |
 | `paper/turan-small-sets/main.tex` (version 2.1, revision 1; cited as [Iv1]) | 0d0c11ace74842da191b2562fb5d3b04 |
 | `AUDIT_paper_1.md` | ad450965ec6c5227ddd1369c707d9f9e |

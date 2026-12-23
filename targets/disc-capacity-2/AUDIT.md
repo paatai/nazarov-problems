@@ -31,10 +31,12 @@ New as far as we can tell (two independent searches): Theorems 1–3 (on the she
 Nothing in the precise form. Not determined: the best constants, and the dependence on c in Theorem 3(b) for cδ < R_*. Not considered: length or area in the disc.
 
 ## Not on the sheet (one reader only)
-Section 5 of `audit_hostile_A.md`: A1 (for δ ≥ log(1/cap E) the exact order is min{1, e^{(1−c)δ} cap E}), A2 (E in the closed disc and other weaker hypotheses), A3 (spreading lemma in the disc). Short proofs; no second check yet.
+Section 5 of `audit_hostile_A.md`: A1 (for δ ≥ log(1/cap E) the exact order is min{1, e^{(1−c)δ} cap E}), A2 (E in the closed disc and other weaker hypotheses), A3 (spreading lemma in the disc). Short proofs; no second check yet. *Update (22 December 2026, 23:18 PT):* checked since then. In version 2 of `paper/disc-capacity` A1 is Proposition 1.6 and A3 is Proposition 1.7 (paper audits 3 and 4: correct), and A2 for sets in the closed disc is Section 6.3 (second check: valid). The other parts of A2 (arbitrary sets E, measures without compact support, u ≤ 0 on the circle only) are not in the paper.
 
 ## Outdated sentences in earlier papers
 - `paper/disc-capacity/main.tex` (md5 96191c63…): lines 55, 77, 84, 93, 191, 238, 293, 486–523; false: line 498 ("The mass near E must enter any proof") and line 508 ("therefore has to interpolate"). Table in Section 9 of `audit_hostile_A.md`.
-- `paper/sublevel-logarithmic-potentials/main.tex`: line 140 (scope) and lines 500–502 (Question "the disc").
+- `paper/sublevel-logarithmic-potentials/main.tex`: line 140 (scope) and lines 500–502 (Question "the disc"). 
+
+*Update (22 December 2026, 23:18 PT):* settled since then. Version 2 of `paper/disc-capacity` contains the theorems of this target, and the two false sentences are gone; `paper/sublevel-logarithmic-potentials` has a dated note with the reference since its version 1.1.
 
 Recorded on the sheet N147 (solved in the precise form) at 23:37 PT.

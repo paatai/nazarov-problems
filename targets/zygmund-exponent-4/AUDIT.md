@@ -41,7 +41,7 @@ On the sheet: 1, 3, 4. Items 5, 6 and 7 are not on the sheet (see "Results that 
 
 - *All parts of the question are covered:* L ≍ n and n ≍ R/μ with any constants (n = [8R/μ], the choice of the paper, is contained); every integer Q ≥ 2, as in the paper's definition of its sets; uniformity in Λ; probability tending to 1 as n → ∞, uniformly in Q.
 - *More than was asked:* n·log n in place of o(n²). For R = 1 and short arcs this is the right order up to the logarithm: C(E,Λ) ≥ C(I,Λ) because E ⊂ I, and item (5) of the last subsection of the sheet has B₂ spectra with log C(I,Λ) ≥ c/|I|. Whether the logarithm is needed is not known (and was not asked).
-- *For a fixed placement* the bound is C·K²·A·n·log(2Kn) with A = |I|/μ. That A is bounded for every placement is Lemma D (item 6), which has not been checked and is not used.
+- *For a fixed placement* the bound is C·K²·A·n·log(2Kn) with A = |I|/μ. That A is bounded for every placement is Lemma D (item 6), which has not been checked and is not used. *Update (22 December 2026, 23:18 PT):* the bound is known for every placement, and without the factor A: Corollary 2 of `paper/zygmund-dust-sets`, whose proof does not use Lemma D.
 - *What it does not mean.* A positive answer was necessary for β* < 2. So a possible obstacle to β* < 2 is removed, but β* < 2 is not proved. The other problems in Section 8 of the paper are not touched.
 - *Where the proof is:* `theorem_X.md` (Theorem X; statement (P) for the probability; items 2 and 3 of the note at its end for the constants K). Checked in `check_theorem_X.md`, which says "Answer to Problem 8.4: YES"; its remark 2 is the case L ≤ Kn.
 
@@ -87,14 +87,16 @@ On the sheet: 1, 3, 4. Items 5, 6 and 7 are not on the sheet (see "Results that 
 ## What stays open
 
 - β* ∈ [1,2] is unchanged. No bound for general sets is improved.
-- Dust that is sparse in I (A large): the theorem on the sheet says little there. Items 5 and 7 remove the factor A for ratios ≥ 8. For all ratios ≥ 2 the recorder has only a sketch: in the notation of `theorem_X.md` let N_B be the number of components from the batches up to B and μ_B the measure of I without their holes. A hole of the batch B is attached, or its cell contains an end point of an earlier component, or its cell does not meet the earlier components. So N_B·d_B⁺ ≤ γ·N_(B⁻)·d_B + μ_(B⁻) with γ = 1/Θ + 2ε + 0.06 ≤ 1/4, hence N_(B⁻)·d_B ≤ 4μ_(B⁻), which would replace the count |I|/d_j. This would give log C(E,Λ) ≤ CR(1/|I| + log(2R/μ)·Σρ_j/μ_j) for ρ_j ≤ c₀ and all integer ratios ≥ 2. Not written out, not checked.
+- Dust that is sparse in I (A large): the theorem on the sheet says little there. Items 5 and 7 remove the factor A for ratios ≥ 8. For all ratios ≥ 2 the recorder has only a sketch: in the notation of `theorem_X.md` let N_B be the number of components from the batches up to B and μ_B the measure of I without their holes. A hole of the batch B is attached, or its cell contains an end point of an earlier component, or its cell does not meet the earlier components. So N_B·d_B⁺ ≤ γ·N_(B⁻)·d_B + μ_(B⁻) with γ = 1/Θ + 2ε + 0.06 ≤ 1/4, hence N_(B⁻)·d_B ≤ 4μ_(B⁻), which would replace the count |I|/d_j. This would give log C(E,Λ) ≤ CR(1/|I| + log(2R/μ)·Σρ_j/μ_j) for ρ_j ≤ c₀ and all integer ratios ≥ 2. Not written out, not checked. *Update (22 December 2026, 23:18 PT):* this is proved since then; see the update in the next section.
 - Holes of relative size between c₀/A and 1 at many scales with small ratios (for bounded ratios the bound for unions of arcs is available).
 
 ## Results that are not on the sheet
 
 - **Item 5** (Theorem 2 of the blind report). It has an author and a second reader (VALID). It was not part of the results that were released for recording, so it stays here until this is decided. It is stronger than Theorem 6: no factor A, Q_j ≥ 8 only.
 - **Item 7** (Theorem Y of the second reader). One author. Nobody else has checked it. It would contain most of item 5 (for small holes, without the terms 1/Q_j).
-- **Item 6** (Lemma D). One author; not confirmed by a second reader when this was recorded. With Theorem X it would give the answer to Problem 8.4 for every placement, without probability.
+- **Item 6** (Lemma D). One author; not confirmed by a second reader when this was recorded. With Theorem X it would give the answer to Problem 8.4 for every placement, without probability. 
+
+*Update (22 December 2026, 23:18 PT):* items 5 and 7 and the sketch under "What stays open" are contained in Theorem 1 of `paper/zygmund-dust-sets` (cases (a) and (b), and the form (1.6)), which has no factor A and no terms 1/Q_j; the sheet N133 has it since 14:13 PT. Both paper audits read the proof line by line and found it complete and correct; there is no separate blind reconstruction. Corollary 2 there answers Problem 8.4 for every placement, without probability. Lemma D (item 6) is not needed for it and still has one author and no second reader.
 
 ## Statements in papers of the project
 

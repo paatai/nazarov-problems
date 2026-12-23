@@ -33,7 +33,7 @@ Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode m
 | C1 | `nodal-slit-plane/constructor_A.md` | 0fa001a1df591e77ba3fd9c0ffae3a2c |
 | B1 | `nodal-slit-plane/blind_reconstruction_A.md` | c3bc48b105abbdce2144a6fa50de5faa |
 | H1 | `nodal-slit-plane/audit_hostile_A.md` | 15bfc1c8d7a299d45b458715603aaa6f |
-|  | `nodal-slit-plane/AUDIT.md` | 7894bb978b4ae90087d0fc7e8330ec8b |
+|  | `nodal-slit-plane/AUDIT.md` | 7894bb978b4ae90087d0fc7e8330ec8b (with the dated update of 22 December 2026, 23:18 PT: 1af92a3a93c9d988d1c4030ec79b8b6e) |
 | S1 | `nodal-slit-plane/supplement_finitely_many.md` | 12356d5a71fb8c5ff8d7b02d24b0bf19 |
 | C2 | `nodal-half-plane/constructor_A.md` | ac30a5b4e99368f3a68d65c5278fc1b3 |
 | B2 | `nodal-half-plane/blind_reconstruction_A.md` | dad41587549ad712074b70a6ac459ad1 |

@@ -49,7 +49,7 @@ Curated by Paata Ivanisvili
 - A constant in Theorem 3 that does not depend on the index.
 - Equations with variable coefficients.
 - Not on the sheet: the stronger form of Theorem 2 in the errata of `constructor_A.md`, item 8 (the points with unbounded index form a relatively closed set, and the measure is locally finite outside of it; this follows from both proofs).
-- Not recorded, needs a second check: Theorem U of the audit (Section 7), one covering estimate with the factor exp(C∫_t θ²ds/s) for all C¹ domains and small Lipschitz constants, which contains Theorems 1 and 3.
+- Not recorded, needs a second check: Theorem U of the audit (Section 7), one covering estimate with the factor exp(C∫_t θ²ds/s) for all C¹ domains and small Lipschitz constants, which contains Theorems 1 and 3. *Update (22 December 2026, 23:18 PT):* this item and the one before it have been checked since then. The stronger form of Theorem 2 is part (b) of Theorem 2 in `paper/boundary-sign-changes`. Theorem U is, in an adapted form, Proposition 3.9 and (1.5) there; Remark 6.1 says in which sense the estimate is sharp. Both paper audits checked the proofs line by line and found them correct. There is no separate blind reconstruction.
 
 ## 6. Record
 

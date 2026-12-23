@@ -98,7 +98,7 @@ The sheet N112 states Theorem 4 with the factor C(log n)⁵/n, mentions the two 
 | `audit_hostile_A3.md` | 0257050975bae24693dad5873fbf3123 (final, 12:33 PT); first version, 12:31 PT: e8354c3d3991bedfdedab6040b5484a4 |
 | `blind_statements_A3.md` | ffa4e49b02fb9f2c2a24da9a8ef7933e |
 | `blind_hints_A3.md` (not opened by the blind reconstruction) | 4e983c4d1bc63ac43a40c03b8ebe95f5 |
-| `blind_reconstruction_A3.md` | state read by the recorder, 12:33 PT: 70294bd52bac42b31dac21f50aa24ca5; state of 12:39 PT: 6d2f3775723f603ddedcfeca90a476be (only the section on tests was changed; its author may still complete this section) |
+| `blind_reconstruction_A3.md` | state read by the recorder, 12:33 PT: 70294bd52bac42b31dac21f50aa24ca5; state of 12:39 PT: 6d2f3775723f603ddedcfeca90a476be (only the section on tests was changed); final version, 12:53 PT: 33714d794a9a21198c4b7d28987535ae (after 12:39 PT: status line, disclosure, one remark in Section 9 and the tests in Section 10; no statement and no proof changed) |
 
 `code_audit_A3/`, `code_blind_A3/`: numerical tests, evidence only.
 

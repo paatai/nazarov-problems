@@ -60,6 +60,6 @@ All are credits and wording; no proof changes. They are in the errata of the two
 
 ## Paper
 
-`paper/congruent-convex-pieces` (draft 1; two paper audits, ACCEPT WITH FIXES, fixes not yet merged). Its `STATUS.md` still says that Theorem 1(a) and the case n = 2p have one check only; this is out of date since `blind_reconstruction_B2.md`. The sheet does not cite the draft.
+`paper/congruent-convex-pieces` (draft 1; two paper audits, ACCEPT WITH FIXES, fixes not yet merged). Its `STATUS.md` still says that Theorem 1(a) and the case n = 2p have one check only; this is out of date since `blind_reconstruction_B2.md`. The sheet does not cite the draft. *Update (22 December 2026, 23:18 PT):* the paper is final since 11:47 PT. All fixes of both audits are applied, its `STATUS.md` lists a hostile audit, a blind reconstruction and both paper audits for every statement, and the sheet N230 cites it.
 
 Recorded on the sheet N230 at 11:48 PT (label unchanged: verified, partial).

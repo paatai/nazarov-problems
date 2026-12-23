@@ -52,7 +52,7 @@ Curated by Paata Ivanisvili
 - **Known:** L² density for all λ outside a set of Hausdorff dimension 0 (Shmerkin–Solomyak 2016); singularity for a dense G_δ set of λ (Nazarov–Peres–Shmerkin 2012); the passage from an effective null set to a computable point (Schnorr); the splitting method behind Propositions 2 and 2′ (Shmerkin 2014); Proposition 4.
 - **New as far as we can tell:** for the three pairs a good λ can be computed. The necessary condition of Proposition 2 was not found elsewhere; its device (testing at powers of the base) is standard.
 - **Open:** λ = 1 for these pairs, and every λ in closed form; the decay of μ̂_{1/q} along p^n/(1 − 1/p); whether Leb(C_3 + C_4) > 0 (a case of a question of Hochman); whether A + B has positive upper density (a case of Question 5.1 of Glasscock, Moreira and Richter).
-- **Checked by one reader only:** λ* can be chosen transcendental (Remark 3 in Section 2 of the blind reconstruction, read by the recorder).
+- **Checked by one reader only:** λ* can be chosen transcendental (Remark 3 in Section 2 of the blind reconstruction, read by the recorder). *Update (22 December 2026, 23:18 PT):* checked since then. It is Remark 6.2 of `paper/cantor-sums`; both paper audits found the proof complete and correct.
 - **Not computed:** digits of λ*. The algorithms of the two proofs may give different numbers.
 
 ## Recorded

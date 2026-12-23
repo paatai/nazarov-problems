@@ -59,7 +59,7 @@ All fixes are applied.
 ## Statements with one check only
 *On the sheets* (short consequences; hostile audit only):
 1. The list of the pairs that are new in Theorem 2: (4,d) for d ≥ 16, (5,13), (5,14), (5,15), (5,16), (6,12), (6,13), (8,13), (12,16) (by hand and by program for d ≤ 120).
-2. Flatness if one component of Σ∖S is a closed C² minimal submanifold, and for locally finite unions of convex polyhedra.
+2. Flatness if one component of Σ∖S is a closed C² minimal submanifold, and for locally finite unions of convex polyhedra. *Update (22 December 2026, 23:18 PT):* items 1 and 2 have been checked since then. They are the list (1.6) and Remarks 6.2 and 6.3 of `paper/reflectionless-first-variation`; both paper audits found them correct (in Remark 6.2 two reasons were added). Items 3–6 still have one check only.
 
 *Not on the sheets:*
 3. "Addition to Theorem 1" (forms on nonnegative densities, s ≥ 2); written by the auditor, read by nobody else.

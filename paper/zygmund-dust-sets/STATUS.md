@@ -108,5 +108,5 @@ Version 1.4, md5 b53171a0d4dba47f1c1f6ae4bc58dc6d. No theorem of that paper chan
 | `check_blind_theorem_2.md` | 363fe66ec3e592876dc6d4d54231d7c5 |
 | `audit_hostile_A.md` | 448e7166e3b507ca47ff1f009a866a80 |
 | `audit_hostile_A2.md` | a4b6280b0e6ca68c5e234e8fb4956583 |
-| `AUDIT.md` | a310d05bd68e5cb47033fad087360073 |
+| `AUDIT.md` | a310d05bd68e5cb47033fad087360073 (with the dated update of 22 December 2026, 23:18 PT: cb4f0f6f267545b750ea2740aee7deaf) |
 | `addendum_density.md` (not used) | d5fba3b9e3a570c6865760dda5f3bf1c |

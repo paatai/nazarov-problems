@@ -20,7 +20,7 @@ Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 | source: `constructor_A.md` | a5387290b5be1f99da2ec438b918231d |
 | source: `audit_hostile_A.md` | 0f11c69a4ea31febcb6c36446683a578 |
 | source: `blind_reconstruction_A.md` | 5d14bcd0afaab0a23fb99d66df663214 |
-| source: `AUDIT.md` | 262992bf819e5477cd73350be8317e9c |
+| source: `AUDIT.md` | 262992bf819e5477cd73350be8317e9c (with the dated update of 22 December 2026, 23:18 PT: 3dc8a4e8aa383acf783c987ee8c7a0cb) |
 | quoted: `paper/flat-reflectionless-measures/main.tex` = [Flat] | 78e1248686ea3304008118bb7c45750e |
 | quoted: `paper/reflectionless-higher-codimension/main.tex` = [HC] | 6c44dd35d8df12f56497da89d95ffb22 |
 | quoted: `paper/riesz-square-function/main.tex` = [RSF] | b8ca2dae8913cc8caa06d9163398a2be |

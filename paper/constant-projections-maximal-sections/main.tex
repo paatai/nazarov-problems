@@ -137,7 +137,7 @@ Let $K\subset\R^8$ be an $SU(3)$-invariant convex body such that $P_K-M_K$ is co
 
 So in Theorem~\ref{t:coh} the dimension $8$ can be removed from the list of the exceptional dimensions. Theorem~\ref{t:eight} should be compared with Theorem~\ref{t:most}: for bodies of revolution both functions can be constant, with $c_1<c_2$, for most directions; for $SU(3)$-invariant bodies this is impossible even for the directions near a single orbit.
 
-Our results say nothing about invariant bodies in $\R^5$, $\R^{14}$ and $\R^{26}$ that are not close to a ball.
+Our results say nothing about invariant bodies in $\R^5$, $\R^{14}$ and $\R^{26}$ that are not close to a ball. (Note added on 22 December 2026: for $\R^{14}$ and $\R^{26}$ this has been settled since then \cite{N110}. Closeness to the ball is not needed there either, so in Theorem~\ref{t:coh}(b) it is needed at most for $d=5$.)
 
 \subsection{What was known}\label{ss:known}
 Each of the two conditions alone has many solutions. Non-spherical convex bodies of constant brightness go back to Blaschke; see \cite{Gar06}. Bodies of revolution with constant $M_K$ that are not balls were found by Nazarov, Ryabogin and Zvavitch, first for $d=4$ \cite[Theorem~1]{NRZ13} and then for all $d\ge3$ \cite[Theorem~1]{NRZ14}; this answered a question of Klee \cite{Kle69}. Their projection functions are not constant, because a body of revolution is a ball if both functions are constant \cite[Theorem~A]{CS}. For sections of bodies of revolution in $\R^4$ by the hyperplanes that are tangent to a ball see \cite{HR26}. For the uniqueness question, whether $M_K$ and $P_K$ determine $K$, the answer is negative in every dimension $d\ge3$; see \cite{NRZ13} for even $d$ and \cite{BQ} for odd $d$. If one of the two functions is replaced by the function $A_K$ of the sections through an interior point $0$ of $K$, there are positive results. If $A_K$ and $M_K$ are constant, then $K$ is a ball \cite[Theorem~3]{MM96}. If $A_K$ and $P_K$ are constant and $d\le20$, then $K$ is a ball \cite[Theorem~1.2]{BC}.
@@ -1071,7 +1071,7 @@ The proof uses that for $m=2$ the relation $\ell_m(P_K-A_K)=0$ contains only the
 \begin{enumerate}
 \item[(1)] Bonnesen's question remains open in every dimension $d\ge3$: is a convex body in $\R^d$ a ball if $M_K$ and $P_K$ are constant? This is not known for smooth bodies close to the ball either.
 \item[(2)] The infinitesimal version is also open: is an odd function $\varphi\in C^\infty(\bS^{d-1})$ linear if the variance $V_\varphi(u)$ of $\partial_u\varphi$ on $\bS^{d-1}\cap u^\perp$ does not depend on $u$? Proposition~\ref{p:second} answers this for the functions that are invariant under one of the four groups of Section~\ref{s:cartan}.
-\item[(3)] Theorem~\ref{t:coh} does not cover the invariant bodies in $\R^{5}$, $\R^{14}$ and $\R^{26}$ that are not close to a ball. For them we have the exact relation \eqref{e:c2c1} and the identity in Remark~\ref{r:closeness}.
+\item[(3)] Theorem~\ref{t:coh} does not cover the invariant bodies in $\R^{5}$, $\R^{14}$ and $\R^{26}$ that are not close to a ball. For them we have the exact relation \eqref{e:c2c1} and the identity in Remark~\ref{r:closeness}. (For $\R^{14}$ and $\R^{26}$ see the note after Theorem~\ref{t:eight}; only $\R^5$ is left.)
 \end{enumerate}
 
 \appendix
@@ -1178,6 +1178,9 @@ H.~F. M\"unzner, \emph{Isoparametrische Hyperfl\"achen in Sph\"aren}, Math. Ann.
 
 \bibitem[M\"un81]{Mun81}
 H.~F. M\"unzner, \emph{Isoparametrische Hyperfl\"achen in Sph\"aren. II. \"Uber die Zerlegung der Sph\"are in Ballb\"undel}, Math. Ann. \textbf{256} (1981), no.~2, 215--232.
+
+\bibitem[N110]{N110}
+Curated by Paata Ivanisvili, \emph{Constant maximal sections together with constant projections}, problem sheet N110 of a collection of open problems found in the papers of F.~Nazarov, December 2026. The complete proofs for $\R^{14}$ and $\R^{26}$ are in the folder \texttt{targets/maximal-sections-cartan} of the collection.
 
 \bibitem[NRZ13]{NRZ13}
 F.~Nazarov, D.~Ryabogin and A.~Zvavitch, \emph{Non-uniqueness of convex bodies with prescribed volumes of sections and projections}, Mathematika \textbf{59} (2013), no.~1, 213--221; arXiv:1112.3976. Page numbers refer to the arXiv version.

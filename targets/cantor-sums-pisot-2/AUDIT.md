@@ -43,7 +43,7 @@ F1–F7 of the audit concern credits, the wording of Corollary 4 and one number 
 - The example a = b in (1/4,1/3), which shows that the irrationality is needed, was found independently in the audit and in the reconstruction. The sentence on stable intersections is an immediate consequence of the first part of Corollary 4 (audit, F5); the argument is on the sheet.
 
 ## Checked once only, not on the sheets
-- Theorem 1* in Section 3 of the audit: if there is no null scaling, then Leb D(λ) ≥ c min(1,|λ|) for all λ ≠ 0; the same for the length of the longest interval in D(λ); and a corresponding proof for the measures ν^λ. It would sharpen Proposition D.
+- Theorem 1* in Section 3 of the audit: if there is no null scaling, then Leb D(λ) ≥ c min(1,|λ|) for all λ ≠ 0; the same for the length of the longest interval in D(λ); and a corresponding proof for the measures ν^λ. It would sharpen Proposition D. *Update (22 December 2026, 23:18 PT):* the bounds for Leb D(λ) and for the longest interval have been checked since then. They are Remark 2.5 of `paper/cantor-sums`; both paper audits found the proof complete and correct. The statement on the measures ν^λ is not in the paper and still has one check only.
 - The numerical experiments in Section 5 of `constructor_A.md`. They give no information on the existence of null scalings.
 
 ## Third reading of the second proof (22 December 2026, PT)

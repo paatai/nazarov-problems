@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
+**22 December 2026, 23:18 PT: dated note added, the paper stays FINAL.** The cases ℝ¹⁴ and ℝ²⁶ have been settled since the merge (`targets/maximal-sections-cartan`, Part II: hostile audits and blind reconstructions; sheet N110, item (vi)). The paper says so now after Theorem 4 and in Section 9, item (3), with one new reference. No theorem, proof or number of a statement changed; the note was not read by the paper auditors. `main.tex` md5 05aadfbe857f7efafde6d1d26fa32cfe, `main.pdf` md5 6929861a3f318102bf89e8775473e8a0, 25 pages, 26 references (the other md5 sums in this file are older). Old and new text: last section of this file.
+
 - **Title:** Convex bodies with constant projections and constant maximal sections in most directions. **Pages:** 25, 25 references, `amsart`. **Merged:** 22 December 2026, 14:14 PT.
 - **Problem:** N110 (Bonnesen's question on constant M_K and P_K; Problem 1 of the survey of Alfonseca, Nazarov, Ryabogin and Yaskin). **The question stays open**; the paper says so in the abstract, in Section 1.1 and in Section 9.
 - **Targets:** `targets/maximal-sections-projections/` (Theorems 1, 2), `targets/maximal-sections-cartan/` (Theorems 3, 4).
@@ -55,3 +57,13 @@ Nothing is proved twice except the formulas of Section 2 and Lemma 5.1, which ar
 ## Not seen in the original
 
 Saint Raymond 1989 (hence the proof in the appendix), Cartan 1939, Münzner 1980 and 1981, Harish-Chandra 1957, Itzykson–Zuber 1980, Faraut–Korányi 1994, Gardner's book. *Before an announcement:* the report of the workshop 26w5574 (2026) names "the Klee and Bonnesen problems" as resolved, without a reference; Section 1.4 quotes it together with Gardner's update of September 2026 ("appear to be open"). Asking one of its authors is still recommended.
+
+## Dated note of 22 December 2026, 23:18 PT: old and new text
+
+1. Section 1.3, last paragraph. Old: "Our results say nothing about invariant bodies in $\R^5$, $\R^{14}$ and $\R^{26}$ that are not close to a ball." New: the same sentence, followed by "(Note added on 22 December 2026: for $\R^{14}$ and $\R^{26}$ this has been settled since then \cite{N110}. Closeness to the ball is not needed there either, so in Theorem~\ref{t:coh}(b) it is needed at most for $d=5$.)"
+2. Section 9, item (3). Added at the end: "(For $\R^{14}$ and $\R^{26}$ see the note after Theorem~\ref{t:eight}; only $\R^5$ is left.)"
+3. Bibliography. New item [N110]: the problem sheet N110, and the folder with the complete proofs.
+
+The optional patches named under "Deviations from the audits" (`code_audit2/optional_both_final.diff`, `code_audit2/optional_d14_final.diff`) were made for the version of 14:14 PT (`main.tex` md5 80af249b30506caf304edaa800ab2128). With one of them the note has to be adapted.
+
+Build: four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes. The texts of the old and the new PDF were compared word by word.

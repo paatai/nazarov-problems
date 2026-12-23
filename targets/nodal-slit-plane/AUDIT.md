@@ -20,7 +20,7 @@ Both checks have passed. N093 stays **partial**; the literature status stays PAR
 | `audit_hostile_A.md` | 15bfc1c8d7a299d45b458715603aaa6f | hostile audit |
 | `blind_statements_A.md` | 3452360b97f51ddf8a6b69f895cb0005 | statements given to the reconstruction |
 | `blind_reconstruction_A.md` | c3bc48b105abbdce2144a6fa50de5faa | blind reconstruction, level 1 |
-| `supplement_finitely_many.md` | 12356d5a71fb8c5ff8d7b02d24b0bf19 | case (ii′); complete proof, second reading pending; not on the sheet |
+| `supplement_finitely_many.md` | 12356d5a71fb8c5ff8d7b02d24b0bf19 | case (ii′); complete proof, second reading pending (see the update below the table of checks); not on the sheet |
 
 `code_audit_A/`, `code_blind_A/`: simulations for the random plane wave; no proof uses them.
 
@@ -44,9 +44,11 @@ The sheet contains a complete proof of Theorems 1 and 2, written by the recorder
 | Theorems 1 and 2 under (i) | VALID (F2) | VALID, own proofs | Theorem A, with proof |
 | Corollary 3 | VALID | VALID, own proof | yes |
 | Case (ii), at most one unbounded component | not in the audit; checked in the third reading, VALID | proved | Theorem A (ii), with proof |
-| Case (ii′), finitely many unbounded components | found in the third reading, complete proof | not covered; second reading pending | no |
+| Case (ii′), finitely many unbounded components | found in the third reading, complete proof | not covered; second reading pending (see the update below) | no |
 | An isotropic, ergodic, sign-symmetric example with two unbounded domains (audit, Section 6) | proposed by the auditor | not covered | no |
 | For the uncut sphere, Corollary 3 is equivalent to a positive answer to (a) for the random plane wave | VALID | not covered | one sentence |
+
+*Update (22 December 2026, 23:18 PT):* case (ii′) has been checked since then. It is Remark 3.6 of `paper/nodal-domains-bounded`; both paper audits found the proof complete and correct. There is no separate blind reconstruction.
 
 ## Fixes
 F1–F7 of the audit are listed as errata at the end of `constructor_A.md` and respected on the sheet. F1: Step 2 is credited to Alexander. F4: no claim "without decay" for isotropic fields.

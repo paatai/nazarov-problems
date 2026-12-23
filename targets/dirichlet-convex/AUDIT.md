@@ -41,5 +41,7 @@ Audited `constructor_A.md` Version 2. **Fatal errors: none found.**
   of lim L_λ/√λ for circular partial sums (case m = 2, α = 0 of the Babenko–Shapiro problem; new as far as the hostile audit could tell).
 - Hostile-checked only (VALID, not blind-reconstructed): Theorem B for centred ellipses of every orientation, Proposition D, Theorems E and G,
   Remark F; Theorem A conditional (fix A1 applied). The supplement ρ(a,b)/log(a/b) → Γ(¾)/(2Γ(¼)) of the blind reconstruction is not hostile-checked.
+  *Update (22 December 2026, 23:18 PT):* Theorem B, Proposition D, Theorem E and Remark F have been checked again since then: both audits of `paper/dirichlet-convex`
+  (Theorems 1.2, 1.6, 1.7 and Proposition 1.8 there) derived them independently and found them valid. Theorem G still has the hostile audit only.
 - Open: (P−), the lower inequality with an absolute constant, for general convex W.
 

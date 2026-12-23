@@ -83,7 +83,7 @@ One-sided conditions for all these weights follow by comparison (Theorem 14, las
 ## Not recorded
 - Equality in Lemma 4 of `constructor_A2.md` (the sextic form of frozen waves is exactly 2ΣD_k|ζ_k|⁶): numerically confirmed in both checks, not proved in the files.
 - Remark 3 of `audit_hostile_A.md`, Section 7 (a necessary condition for one zero at a zero of T_m): superseded by Theorem 13.
-- Remarks O1–O5 of `audit_hostile_A3.md` (a simpler last condition in Theorem 15(b); R needs to be exact only to the order m_ω/2; the explicit condition for A = x⁶; the exponent 6 on the line; a sharper test for the sixth energy). They come from the auditor and have no second check yet.
+- Remarks O1–O5 of `audit_hostile_A3.md` (a simpler last condition in Theorem 15(b); R needs to be exact only to the order m_ω/2; the explicit condition for A = x⁶; the exponent 6 on the line; a sharper test for the sixth energy). They come from the auditor and have no second check yet. *Update (22 December 2026, 23:18 PT):* O1, O2 and O3 have been checked since then. They are the remark after Theorem 6, condition (8.1) and Corollary 8.2 of version 2 of `paper/jacobi-higher-order-szego-2`; both audits of that version found them correct, with complete proofs. O4 and O5 rest on numerical tests of the auditor only.
 - The inequality for the sixth energy (Lemma 4 of `constructor_A3.md`): verified by both checks, not needed for the sheet.
 
 ## Outdated statements elsewhere (not changed)

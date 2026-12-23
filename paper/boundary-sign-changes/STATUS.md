@@ -26,7 +26,7 @@ Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 | `boundary-sign-change-square-dini/constructor_A2.md` | acc0841171b8365b24378ae874fd8983 |
 | `boundary-sign-change-square-dini/audit_hostile_A.md` | f64d40e2626b07aae746fc23a015a1e4 |
 | `boundary-sign-change-square-dini/blind_reconstruction_A.md` | 2a075cd4589fe554e229d570c50cb7d3 |
-| `boundary-sign-change-square-dini/AUDIT.md` | a95670a38bd7455c2e38c26842818f71 |
+| `boundary-sign-change-square-dini/AUDIT.md` | a95670a38bd7455c2e38c26842818f71 (with the dated update of 22 December 2026, 23:18 PT: 5bbb0730b086605f863320d44111b817) |
 
 ## Map
 

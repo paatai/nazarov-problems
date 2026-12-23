@@ -45,7 +45,7 @@ Known: a gain for each n, by a compactness argument (source, Theorem 1 and Lemma
 
 ### Not on the sheet (one check only)
 
-`audit_hostile_A3.md`, Section 8: if K contains the ball of radius ϱ in the normalization Cov = I, then λ can be replaced by min(1,λϱ). For balls this gives min(1,nλ²) as the exact joint order of inf‖M_λf − f‖_p/‖f‖_p, n ≥ 3, p ≥ 4. A second reader is needed.
+`audit_hostile_A3.md`, Section 8: if K contains the ball of radius ϱ in the normalization Cov = I, then λ can be replaced by min(1,λϱ). For balls this gives min(1,nλ²) as the exact joint order of inf‖M_λf − f‖_p/‖f‖_p, n ≥ 3, p ≥ 4. A second reader is needed. *Update (22 December 2026, 23:18 PT):* checked since then. The inradius form is Theorem 5 of `paper/almost-centered-lower-bounds`, and the joint order min(1, nλ²) for balls is Proposition 9.1 there (p ≥ 3, p > n/(n−2)); both paper audits found the proofs complete and correct.
 
 ### Open refinements
 
@@ -229,7 +229,7 @@ W1: say that the statements for p > p_0(K) are empty if p_0(K) = ∞. W2: justif
 
 ### Not on the sheet (one check only)
 
-`audit_hostile_A4.md`, Section 4: A1 (the logarithm is sharp for the sweeping argument, not for the theorem), A2 (p_0(K) < ∞ for bodies close to an ellipsoid), A3 (for n ≥ 3, p_0(K) = ∞ if and only if 𝒮_K contains only constants; this uses a bound that the record of N023 marks as read only). Numerically p_0 ≤ 4.9 for the cube in ℝ³ (|x|^{−β} ∈ 𝒮_K for β ≤ 0.62).
+`audit_hostile_A4.md`, Section 4: A1 (the logarithm is sharp for the sweeping argument, not for the theorem), A2 (p_0(K) < ∞ for bodies close to an ellipsoid), A3 (for n ≥ 3, p_0(K) = ∞ if and only if 𝒮_K contains only constants; this uses a bound that the record of N023 marks as read only). Numerically p_0 ≤ 4.9 for the cube in ℝ³ (|x|^{−β} ∈ 𝒮_K for β ≤ 0.62). *Update (22 December 2026, 23:18 PT):* A2 has been checked since then: it is Remark 8.6 of `paper/almost-centered-lower-bounds`, complete and correct according to both paper audits. A1 and A3 still have one check only.
 
 ### Open
 
