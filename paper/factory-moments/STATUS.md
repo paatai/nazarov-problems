@@ -4,6 +4,14 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
+## Version 2.1 (21:00 PT, 22 December 2026): the abstract no longer calls the characterization open; the paper stays FINAL
+
+The abstract still ended with the sentence that a characterization by the smoothness of f remains open; the last section said already that our second paper proves one (`paper/factory-moments-characterization`; problem N186 is solved). The abstract now refers to the second paper, and one sentence of the last section that called the dual form the only known characterization is adapted.
+No theorem, proof or number of a statement changed. The author line is unchanged. The version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 2.1".
+Acknowledgments: standard acknowledgment sentence.
+25 pages. `main.tex` md5 `d0986a975b3daa998b888baedd126937`, `main.pdf` md5 `97cf1dd0ffe07c5716d4f6bb2689c6df`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull boxes; only `main.tex` and `main.pdf` were copied here.
+The version before: `main.tex` md5 `e90b59b2375d5ec348317383d1fee662`, `main.pdf` md5 `1a5b1d667e032b9e371bbb3bc62be017`; its record follows.
+
 **Text change after the final version (15:59 PT, 22 December 2026).** Section "What remains open": the characterization by the smoothness of f, called open there, is now proved in our second paper; one dated sentence. No theorem, proof or number changed; the new sentences were not read by the paper auditors. `main.tex` md5 e90b59b2375d5ec348317383d1fee662, `main.pdf` md5 1a5b1d667e032b9e371bbb3bc62be017; the md5 values elsewhere in this file belong to the version before.
 
 Version 2, 25 pages, final at 01:22 PT, 22 December 2026. The record of version 1 (18 pages, final on 8 December 2026) follows below.

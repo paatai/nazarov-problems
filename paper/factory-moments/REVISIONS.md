@@ -195,3 +195,19 @@ Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interac
   - the Theorem A row now reads "in Taylor's counting";
   - the source of the [DL] chapter check is stated precisely;
   - the numerics note is updated.
+
+## Version 2.1 (21:00 PT, 22 December 2026): the abstract no longer calls the characterization open
+
+1. First page, version line.
+   - Old: `\date{Version 2, 22 December 2026}`
+   - New: `\date{Version 2.1, 22 December 2026}`
+2. Abstract, last sentence.
+   - Old: `A characterization by the smoothness of $f$ remains open.`
+   - New: `A characterization is given in a second paper.`
+3. Section "What remains open", item 3.
+   - Old: `A characterization of \Pcond{} is known only in the dual form mentioned in Section~\ref{sec:intro} \cite[Theorem~1.1]{Lon}.`
+   - New: `The characterization of \Pcond{} in \cite[Theorem~1.1]{Lon} has the dual form mentioned in Section~\ref{sec:intro}; for another one see below.`
+
+No theorem, proof or number of a statement changed.
+
+md5: `main.tex` d0986a975b3daa998b888baedd126937, `main.pdf` 97cf1dd0ffe07c5716d4f6bb2689c6df. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull boxes; only `main.tex` and `main.pdf` were copied here. 25 pages.
