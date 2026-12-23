@@ -34,3 +34,23 @@ Reason for both: one author, no second reader, not needed according to A1, and n
 - S2. A paragraph after Proposition 5.3: Theorem 5 does not contain Theorem 1 for real scalars either.
 
 No theorem, proof or number of a statement changed. `paper/hinf-large` (version 2.1) cites Theorem 1.
+
+## Version 1.1 (21:10 PT, 22 December 2026): a note on what a later paper proves about the open questions
+
+1. Section 8, after item (4).
+   - Old: `implies that for all $a_i>0$ with $\sum_ia_i^2=1$ some $v\in\phi(c)V$ satisfies $|v_i|\ge a_i$ for all $i$?`
+   - New: `implies that for all $a_i>0$ with $\sum_ia_i^2=1$ some $v\in\phi(c)V$ satisfies $|v_i|\ge a_i$ for all $i$?
+
+\emph{Note added on 22 December 2026.} A later preprint \cite{GB} treats arbitrary Banach spaces with the dual condition. If it holds with the constant $c$, then the coefficient problem can be solved for all $a_j\in[0,1]$ with $\sum_ja_j^2(\ln\frac e{a_j})^\gamma\le1$, where $\gamma>2+4\log_2\frac1c$ \cite[Theorem~1]{GB}. So the two general questions have positive answers up to a power of the logarithm, and so has question~(2) \cite[Section~3.5]{GB}, where Proposition~\ref{prop:finitecost} covers only the sequences in $\ell^p$, $p<2$. In Theorem~\ref{thm:dual}(a) the bound can be replaced by $9c^{-3}s^{-1/2}$ \cite[Theorem~2]{GB}, and in (4) some $v\in C(\ln(em))^{\gamma/2}V$ has the required property, where $C$ depends only on $c$ and $\gamma$ \cite[Corollary~3]{GB}. The questions (2)--(4) themselves stay open.`
+2. References.
+   - Old: `\bibitem{HI}
+Curated by Paata Ivanisvili, \emph{On the largeness of $H^\infty$ in $H^2$: an answer to a question of Nazarov}, companion preprint, 2026.`
+   - New: `\bibitem{HI}
+Curated by Paata Ivanisvili, \emph{On the largeness of $H^\infty$ in $H^2$: an answer to a question of Nazarov}, companion preprint, 2026.
+
+\bibitem{GB}
+Curated by Paata Ivanisvili, \emph{The coefficient problem in general Banach spaces}, companion preprint, 2026.`
+
+No theorem, proof or number of a statement changed.
+
+md5: `main.tex` 510c1730a87fd66f16ec9481ae6bc767, `main.pdf` 90b8ee6a6bf93b40ab25c0066ee6a4fd. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull boxes; only `main.tex` and `main.pdf` were copied here. 18 pages.

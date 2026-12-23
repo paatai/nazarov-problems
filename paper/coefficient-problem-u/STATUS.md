@@ -1,3 +1,11 @@
+## Version 1.1 (21:10 PT, 22 December 2026): a note on what a later paper proves about the open questions; the paper stays FINAL
+
+Section 8 (open questions) has a dated note. The later paper `paper/coefficient-problem-banach` solves the coefficient problem in every Banach space with the dual condition up to a power of the logarithm. So both general questions of Nazarov and question (2) have positive answers up to such a power; the bound in Theorem 8(a) is improved, and there is a bound for the finite-dimensional question in (4). The questions (2)–(4) themselves stay open. The later paper is added to the references as [10]; the entries after it have moved by one.
+No theorem, proof or number of a statement changed. The author line is unchanged. The first page carries no version line. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.1".
+Acknowledgments: standard acknowledgment sentence.
+18 pages. `main.tex` md5 `510c1730a87fd66f16ec9481ae6bc767`, `main.pdf` md5 `90b8ee6a6bf93b40ab25c0066ee6a4fd`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull boxes; only `main.tex` and `main.pdf` were copied here.
+The version before: `main.tex` md5 `e8d28f9f336520196417da8989250cbf`, `main.pdf` md5 `fd851e700f1c1fe44254a5472dbe535e`; its record follows.
+
 Curated by Paata Ivanisvili
 
 # STATUS: "Large spaces and the coefficient problem for uniformly convergent Fourier series"
