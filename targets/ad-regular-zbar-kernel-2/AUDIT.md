@@ -32,7 +32,7 @@ Notation: C_ν = (1/z)∗ν, u = K∗ν − λ (normalized at infinity). ν (AD-
 In addition the sheet contains a direct proof that does not use Theorem C: every doubling step changes the means of T_K1 by ∓iπ/2 + o(1). It is the constructor's Remark after Corollary E, written out with this record; the increments were also computed (−1.53i for the second doubling with m = 8, 64, 512; limit −1.571i).
 
 **Additions made with the record** (last section of `constructor_A.md`):
-- D+: Theorem D and Corollary E for supports that are, near every point off a closed discrete set, finite unions of C¹ arcs which may touch or cross. Short proof; its first step is also in the blind reconstruction (end of Section 4(b)). Not read by a second person.
+- D+: Theorem D and Corollary E for supports that are, near every point off a closed discrete set, finite unions of C¹ arcs which may touch or cross. Short proof; its first step is also in the blind reconstruction (end of Section 4(b)). Read line by line by a second reader (the coordinator) on 22 December 2026, 19:48 PT: correct. The last sentence of Theorem B(b) covers rectifiable supports, so the tangent direction of every arc takes discrete values and each arc is a segment; the computation at a vertex in the proof of Theorem D is local and leaves two opposite segments. There is no blind reconstruction of D+, and the sheet says so.
 - H: the direct proof for Huovinen's set.
 - L: a reflectionless ν with support in a line is a constant multiple of length on this line. This is Lemma 6 of the blind reconstruction; its proof was read for the record: correct.
 
