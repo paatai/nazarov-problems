@@ -2,6 +2,21 @@ Curated by Paata Ivanisvili
 
 # Revisions: paper/barker-larman-counterexample
 
+## Credit line after version 2.1 (22 December 2026, 17:34 PT; version number unchanged)
+
+From `main.tex` md5 f2982065861e3481fae7e0c5c59632d5 to md5 1be77b3690800eae83bf6c2b2f1463c4; 28 pages as before. Reason: the manuscript of 12 October 2026 on dimensions n ≥ 4 is public (first public commit 14 October 2026, 06:28 UTC). Read by us: title, date, abstract and the statements of the theorems; not the proofs.
+
+1. Section 1.3
+   - Old:
+```
+An unrefereed manuscript of October 2026, quoted in \cite{Che26}, claims exact counterexamples of this kind in every dimension $n\ge4$, and
+```
+   - New:
+```
+A manuscript of 12~October 2026 \cite{EC26}, not refereed and not checked by us, claims exact counterexamples of this kind in every dimension $n\ge4$, and
+```
+2. Bibliography: new entry [EC26]. No author is named in it: the author line of the manuscript names a company and no person.
+
 ## Version 2.1 (22 December 2026, 17:15 PT): credits added
 
 From `main.tex` md5 c4f6e0486e4d948efa7866b476868b05 to md5 f2982065861e3481fae7e0c5c59632d5; 28 pages as before. Reason: A. Vázquez Velasco (17 and 18 December 2026) and A. Kravatskiy (7 December 2026, 21:03 PT); all texts are public drafts, not refereed. Checked by us: only the planar example with two ellipses, by hand and numerically.

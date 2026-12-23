@@ -6,15 +6,17 @@ Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
 **Version 2.1, Tuesday 22 December 2026, 17:15 PT: credits added.** The abstract and Section 1.1 say "also if the inner body is a disc", and Section 1.3 reports that Conjecture 2 of Barker and Larman was shown to be false for other inner bodies on 17 December 2026 (A. Vázquez Velasco, not refereed; we have checked only the planar example). Two references added. No theorem, proof or number changed; the new sentences were not read by the paper auditors. The file table below is that of version 2.1.
 
+**Credit line, Tuesday 22 December 2026, 17:34 PT (version number unchanged).** Section 1.3: the manuscript of 12 October 2026 on all dimensions n ≥ 4, until now mentioned only through [Che26], is cited directly as [EC26]; it is public since 14 October 2026 (not refereed, not checked by us). One reference added. No theorem, proof or number changed. See `REVISIONS.md`.
+
 Version 2 (05:24 PT): bodies with **real-analytic** boundaries (Theorem 3, Section 11) in addition to the C^∞ bodies of version 1.
 
-- Title: "Planar convex bodies are not determined by the lengths of their chords tangent to a disc". 28 pages, `amsart`, 25 references.
+- Title: "Planar convex bodies are not determined by the lengths of their chords tangent to a disc". 28 pages, `amsart`, 26 references.
 - Targets: `targets/barker-larman-analytic` (Theorem 3) and `targets/barker-larman-planar-2` (Theorem 1); problem N116.
 
 | File | md5 |
 |---|---|
-| `main.tex` (1299 lines) | f2982065861e3481fae7e0c5c59632d5 |
-| `main.pdf` (28 pages) | b8bf6152a1a5c63356b2508472c7a662 |
+| `main.tex` (1301 lines) | 1be77b3690800eae83bf6c2b2f1463c4 |
+| `main.pdf` (28 pages) | d069383a38a5bf4d4a796a0cc8b7824f |
 | `AUDIT_paper_1_v2.md` (ACCEPT WITH FIXES; fatal 0, major 0, minor 2) | 5d47c956fb05d2c574acf7b06091ce6b |
 | `AUDIT_paper_2_v2.md` (ACCEPT WITH FIXES; fatal 0, major 0, minor 8) | 1bc5e863c15d1171aef65ba0f43e1bc3 |
 
