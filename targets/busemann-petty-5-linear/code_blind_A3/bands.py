@@ -62,7 +62,7 @@ def worker(a):
                     ff=min(f,float(g2/g1)*1.0005) if g2-g1>Fr(1,10**6) else 1.0005
                     r=float(V.isq(g1*Alo(n,Ca,va)))*(1-1e-13); R=float(V.isq(g1*Fr(ff)*Bhi(n,Cb,vb),True))*(1+1e-13); wl=max(1.,float(g1*va**3)*(1-1e-13)); d=(ca,cb,r,R,wl,0.)
                     for i in list(order):
-                        x,m=cut(n,d,'band',rounds=3,NR=20,NH=7,want=.3,pw=[n-1,n+2]+list(sets[i])); ns+=1
+                        x,m=cut(n,d,'band',rounds=3,NR=22,NH=8,want=.3,pw=[n-1,n+2]+list(sets[i]),th2=True); ns+=1
                         if isinstance(x,dict) and x['t']>1e-5 and m is not None and m<0:
                             q=V3.verify_band(copy.deepcopy(x),depth=2)
                             if q[0]: ok=True; order=[i]+[j for j in order if j!=i]; break

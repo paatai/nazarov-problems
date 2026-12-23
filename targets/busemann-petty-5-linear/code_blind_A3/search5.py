@@ -87,8 +87,10 @@ def val(x,dom,rho,D,c,w,mode):
     n=x['n']; pw=x['pw']; F=lin(n,pw,np.ones(len(pw)),rho,D,c,w,np.array(x['ts']),x['wt'],mode); r,R=ranges(n,dom,mode); Av=np.array([(x['A'][i][j]+x['A'][j][i])/2 for i,j in F['iu']]); Bv=np.array([(x['B'][i][j]+x['B'][j][i])/2 for i,j in F['iu']]); b=F['b']; ga=x['gam'] if mode!='box' else x['ga']; kj=np.array(x['k']); wj=np.array(x['w'])
     I0=F['G2']@Av+(b-1)*(F['g']@np.array(x['d']))+x['be']*(b-1)**2+F['L']@np.array(x['l'])+F['K0']@kj+F['T0']@wj+(max(-x['l'][3]*dom[2],-x['l'][3]*dom[3]) if mode in ('box','slab') else 0)+(F['g'][:,1:]@np.array(x['mb'])+x['m0']-x['l'][3]+x['l'][2]*(1-x['wl']) if mode=='band' else 0)+((F['L'][:,:2]*(c-1)[:,None])@np.array(x['lc']) if mode!='box' else 0)+(max(x['l'][2]*(x['wbar']-z) for z in (dom[4]*dom[2]**3,dom[5]*dom[3]**3)) if mode=='slab' else 0); Y=F['DG']@Bv-F['K1']@kj+F['T1']@wj; S=b*(F['dg']@np.array(x['e']))-F['T2']@wj; Z=-ga*b**2; Ym=np.maximum(rho**2/r**2-1,1e-12); best=np.full(len(rho),1e99)
     if x.get('th2'):
-        B2=np.maximum((R*(1-D)/rho)**2-1,1e-9); N=np.maximum(-Y,0); th=np.clip(D**2*N/B2**2-Z,0,V3.TH); z=Z+th
-        for sg in (S+2*np.sqrt(N*z),S): sg=np.clip(sg,0,x['smax']); best=np.minimum(best,I0+th*B2-sg*D+Ym*np.maximum(0,Y+(S-sg)**2/(4*z)))
+        B2=np.maximum((R*(1-D)/rho)**2-1,1e-9); N=np.maximum(-Y,0); sc=np.clip(S,0,x['smax'])
+        for th in (0*Z,D**2*N/B2**2-Z,np.abs(S-sc)*np.sqrt(Ym/B2)/2-Z,(S-sc)**2/(4*np.maximum(N,1e-12))-Z):
+            th=np.clip(th,0,V3.TH); z=Z+th
+            for sg in (S+2*z*D/Ym,S+2*np.sqrt(N*z)): sg=np.clip(sg,0,x['smax']); best=np.minimum(best,I0+th*B2-sg*D+Ym*np.maximum(0,Y+(S-sg)**2/(4*z)))
     for sg in (S+2*Z*D/Ym,S+np.sqrt(np.maximum(-Y,0)*4*Z),0*S,S):
         sg=np.clip(sg,0,x['smax']); best=np.minimum(best,I0-sg*D+Ym*np.maximum(0,Y+(S-sg)**2/(4*Z)))
     return best

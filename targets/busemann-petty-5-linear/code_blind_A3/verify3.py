@@ -68,11 +68,11 @@ def sigth(x,rho,D,c,w,r,R):          # numerical choice of sigma, theta2 (any va
     n=x['n']; pw=np.array(x['pw'],float); b=c*(1-D)/rho; dg=np.stack([q*rho**q for q in pw],-1); S=b*(dg@np.array(x['e'],float)); Bm=np.array([[float(z) for z in r_] for r_ in x['Bx']]); Y=np.einsum('...i,ij,...j->...',dg,Bm,dg)-((rho[:,None]<np.array(x['ts']))*np.array(x['k'])).sum(-1)
     for wj,(a,ka) in zip(x.get('w',[]),x.get('wt',[])): t=wj*rho**(a-1.); Y=Y+t*(a*D**ka-ka*D**(ka-1)*(1-D)); S=S-t*ka*D**(ka-1)*(1-D)
     Zm=-float(x['ga'])*b**2; Ym=np.maximum(rho**2/float(r)**2-1,1e-12); B2=np.maximum((float(R)*(1-D)/rho)**2-1,1e-9); best=np.full(rho.shape,1e99); as_=0*rho; at=0*rho; N=np.maximum(-Y,0); sm=x.get('smax',np.inf)
+    sc=np.clip(S,0,sm); Yf=np.maximum(Ym,.003)
     for f in (1.,.9,.7):
-        th=np.clip(D**2*N*f/B2**2-Zm,0,TH)
-        for t in (0*th,th):
-            z=Zm+t
-            for sg in (S+2*z*D/np.maximum(Ym,.003),S+2*np.sqrt(N*f*z),0*S,S):
+        for th in (0*Zm,D**2*N*f/B2**2-Zm,np.abs(S-sc)*np.sqrt(Ym/B2)/2-Zm,(S-sc)**2/(4*np.maximum(N*f,1e-12))-Zm):
+            t=np.clip(th,0,TH); z=Zm+t
+            for sg in (S+2*z*D/Yf,S+2*np.sqrt(N*f*z)):
                 sg=np.clip(sg,0,sm); u=t*B2-sg*D+Ym*np.maximum(0,Y+(S-sg)**2/(4*z)); k=u<best; best=np.where(k,u,best); as_=np.where(k,sg,as_); at=np.where(k,t,at)
     return as_,at
 def split(Z,a):
@@ -177,7 +177,7 @@ def spos(x,r,R):
         s=s-t
     return bool(np.all(s.lo>0))
 def dims(x):
-    n=x['n']; c0,wm=Fr(x['c0'])+EPS,Fr(x['wm'])+EPS; v2=min(c0**n,Fr(float(up(float(wm)**(1/3))))+EPS); assert v2**3>=wm or v2==c0**n; w1=Fr(x.get('w1',1)); w1=w1-EPS if w1>1 else w1; return rlo(n,Fr(1),v2,w1),Rhi(n,c0,Fr(1),wm),float(up(float(c0)))
+    n=x['n']; c0,wm=Fr(x['c0'])+EPS,Fr(x['wm'])+EPS; v2=min(c0**n,Fr(float(up(float(wm)**(1/3))))+EPS); assert v2**3>=wm or v2==c0**n; w1=Fr(x.get('w1',1)); w1=w1-EPS if w1>1 else w1; cl=Fr(x['c1'])-EPS if 'c1' in x else Fr(1); return rlo(n,cl,v2,w1),Rhi(n,c0,Fr(1),wm),float(up(float(c0)))      # r increases in c
 def verify_strip(x,frac=.02):
     x=prep(x); ok,msg=matrices(x)
     if not ok: return False,msg
