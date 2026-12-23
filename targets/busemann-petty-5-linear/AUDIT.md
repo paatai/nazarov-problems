@@ -10,11 +10,17 @@ This table is the only place in this file with the list of the settled dimension
 
 | n | part | certificates | audit | second proof | on the sheet |
 |---|---|---|---|---|---|
+| 5 | A3 | 150 | VALID | VALID (level 2) | yes, 16:36 PT |
 | 6 | A2 | 124 | VALID | VALID (level 2) | yes, 15:36 PT |
+| 7 | A3 | 152 | VALID | VALID (level 1) | yes, 16:36 PT |
+| 8 | A3 | 204 | VALID | VALID (level 1) | yes, 16:36 PT |
+| 9 | A4 | 226 | VALID | VALID (level 2) | yes, 16:36 PT |
+| 10 | A4 | 113 | VALID | VALID (level 2) | yes, 16:36 PT |
+| 11 | A4 | 114 | VALID | VALID (level 2) | yes, 16:36 PT |
+| 12 | A5 | 128 | VALID | VALID (level 2) | yes, 16:36 PT |
 
 *Other parts of the target.*
 - Part A (`constructor_A.md`): a second proof of the theorem for n ≥ n₀, with Propositions 2 and 3. Audit: VALID, text fixes (`audit_hostile_A.md`, 11:59 PT). Blind reconstruction, level 1: Propositions 2 and 3 VALID; Theorem 1 was optional there and was not reconstructed (`blind_reconstruction_A.md`, 12:22 PT). So this second proof is audited, but not verified in the sense of the project. The sheet does not use it; the theorem for n ≥ n₀ is on record from the other target.
-- Part A3 (more dimensions): audit VALID (`audit_hostile_A3.md`, 15:20 PT); the blind reconstruction is not finished. Not on record yet.
 
 ## 2. Files of part A2
 
@@ -61,10 +67,95 @@ This table is the only place in this file with the list of the settled dimension
 | say "computer-assisted" in the theorem | errata 1; sheet |
 | no working files as references | errata 4; sheet |
 
+## 4a. Part A3 (n = 5, 7, 8)
+
+| file | md5 |
+|---|---|
+| `constructor_A3.md` | audited 24c481799e82734fc66de18c7af5d82f; with errata b9daa8087ce445219e63d587df4ca795 |
+| `audit_hostile_A3.md` | a4fb65a52a0c2c0e771282902f5c2174 |
+| `blind_statements_A3.md` | 2fdddf543332c1cb11167e49143590e6; `blind_hints_A3.md` 18ac5a0b0b84d19ac05838ecdc87e95e |
+| `blind_reconstruction_A3.md` | 7e2dfc8bd197c2a7c91f6eda5b13ba97 |
+| `code_A3/verify3.cpp`; `certs_n5.txt`, `certs_n7.txt`, `certs_n8.txt` | 5080d01d189daf6e0e4bd055f8fb9480; 3f18fb04f415495b63560bf715fd2ac5, d1f0f35e754067a34098eb956e3a01a5, 838b73b118aad952441340deb7618c83 |
+| `code_audit_A3/verify_certs3.py` | 03d4f28b2eb84b479a29fe33c3e052dd |
+
+| Check | Time (PT) | Theorem | Lemma 1 | Propositions 2 and 3 |
+|---|---|---|---|---|
+| hostile audit | 14:44–15:20 | VALID for n = 5, 7, 8 | VALID | VALID |
+| blind reconstruction | 15:16–16:24 | VALID; n = 7, 8: level 1 (with part A2, for which hints had been used); n = 5: level 2 (hints opened 15:39:03) | VALID, level 1 | Proposition 2: VALID, level 1; Proposition 3 is not a statement there (own version near the ball, Section 3.5) |
+
+*What is new against part A2:* Lemma 1, that is the convexity of 1/ρ tested with ρ^aD^k, D = 1−ρ/h. With it one type of certificate works for n = 5 (where the numbers λ_l|ν_l| are unbounded) and for n = 7, 8.
+
+| n | author: certificates, boxes, cells | audit, same certificates: boxes, boxes in the covering | blind reconstruction: own certificates |
+|---|---|---|---|
+| 5 | 150, 585 271, 124 518 | 246 973, 20 979 | 567 |
+| 7 | 152, 72 222, 220 071 | 22 929, 31 482 | 406 |
+| 8 | 204, 102 073, 295 964 | 26 832, 39 218 | 905 |
+
+*Fixes:* text only; errata of `constructor_A3.md`.
+
+*Third reading of the blind report:* The statements that the blind reader received agree with `constructor_A3.md` (Lemma 1, Proposition 2, Theorem 1′), and those of parts A4 and A5 with `constructor_A4.md` and `constructor_A5.md`: the same class of bodies (K = −K, compact, convex, with interior points; Lemma 1 for all convex bodies with 0 in the interior), the same normalization (∫_Kx⊗x dx is a multiple of the identity, the mean of ρ^{n−1} is 1), the same conclusion (K is an ellipsoid). The recorder read Sections 1–5 line by line and compared them with the programs `verify3.py` and `bands.py`: the matrix of degree 0 for slabs, bands, strips and the corner is tested with only the index of ρ^{n−1} removed, as it must be, because the mean of ρ^{n+2} is not known there; the constants for w₀ and v₀, the bordered matrix of the bands, the Hessian test near the ball and the monotonicity in 3.2 are correct. All verifications and coverings were run again in a copy, with the same results. No gap was found.
+1. The second proof is not a copy of the first one: other sets of parameters (slabs and bands in c, v₀, w₀/v₀³ in place of intervals for c with r and R), other multipliers, another treatment of the ball for n = 5 (one interval Hessian in three variables). For n = 7, 8 it does not use Lemma 1.
+2. Disclosures of the blind reader: he read the statements of part A3 at 15:16 PT, before his report on part A2 was written; he read the heads of `verify3.cpp` and `verify4.cpp` and the numbers for n = 5, which the statements allow; no given number is used.
+
+## 4b. Part A4 (n = 9, 10, 11)
+
+| file | md5 |
+|---|---|
+| `constructor_A4.md` | audited 131109257012d2b8af9584d3fd33230b; with errata abfead45df903f5014fa30eb9448ded1 |
+| `audit_hostile_A4.md` | 66d83187e191dc4f0531a7ea819d7ce3 |
+| `blind_statements_A4.md` | 0f28b995a778034e77cb085797948354 |
+| `blind_reconstruction_A4.md` | 77093bd516fad25b8523231fa35f72bd |
+| `code_A4/verify4.cpp`; `certs_n9.txt`, `certs_n10.txt`, `certs_n11.txt` | 5723086a9c3c30d2dfbb80a8496ecd47; 36926e2576c95f3f43c77f86450ac2a5, dbd90475fce1e8f2315a0efad1ad9768, 96e038e9b50420ef75dff25573b00f42 |
+| `code_audit_A4/verify_certs4.py` | 2bc3408c9ab6d02ab282dbc89c7c0073 |
+
+| Check | Time (PT) | Theorem | Lemma 1 | Propositions 2 and 3 |
+|---|---|---|---|---|
+| hostile audit | 15:37–15:52 | VALID for n = 9, 10, 11 | (from A3) | (from A3) |
+| blind reconstruction | 15:37–16:33 | VALID, level 2 (the hints of part A3 had been opened) | (from A3) | (from A3) |
+
+*What is new against part A3:* the numbers, and a sharper test of condition (S) for the high degrees. Section 3 of `constructor_A4.md` (where the method stops) is numerical evidence and is not on record.
+
+| n | author: certificates, boxes, cells | audit, same certificates: boxes, boxes in the covering | blind reconstruction: own certificates |
+|---|---|---|---|
+| 9 | 226, 192 830, 396 316 | 37 004, 40 732 | 243 |
+| 10 | 113, 94 613, 431 748 | 23 499, 36 520 | 253 |
+| 11 | 114, 159 430, 507 982 | 29 499, 47 542 | 268 |
+
+*Fixes:* text only; errata of `constructor_A4.md`.
+
+*Third reading of the blind report:* The recorder read Sections 1–3 line by line. New against the report on part A3 are the use of |∇log h|² ≤ R²/h²−1 (1.1) and an upper bound for the mean of ρ^{n+2} (1.2), which is used only in the coverings for n = 11, 12; he derived (1.2), its monotonicity in r and R, the resulting bound for w₀/v₀³ and the supplement 1.3 (upper bound for R on a cell, with ½ ≤ q ≤ g_n) again and compared them with `bands.py`. The programs are those of part A3 (unchanged). All verifications and coverings were run again in a copy, with the same results. No gap was found.
+1. Disclosure of the blind reader: at 16:20 PT he displayed the parameters (c₁,c₂,r,R) of the author's certificates for n = 12, not the multipliers; this led him to (1.2). No given number is used.
+
+## 4c. Part A5 (n = 12)
+
+| file | md5 |
+|---|---|
+| `constructor_A5.md` | audited 8c44184913a7e5593639cd4a8cc2593b; with errata 9d100fa1a571369ea4cf24e3a6cb7c13 |
+| `audit_hostile_A5.md` | 6af37b1d5dfadc55f8246204c2d536ee |
+| `blind_statements_A5.md` | e9cbb17786e8806014d668d8a010dcaf |
+| `blind_reconstruction_A4.md` | 77093bd516fad25b8523231fa35f72bd |
+| `code_A4/verify4.cpp`; `certs_n12.txt` | 5723086a9c3c30d2dfbb80a8496ecd47; 0a5eea65fff48f763726d399cffc3e79 |
+| `code_audit_A4/verify_certs4.py` | 2bc3408c9ab6d02ab282dbc89c7c0073 |
+
+| Check | Time (PT) | Theorem | Lemma 1 | Propositions 2 and 3 |
+|---|---|---|---|---|
+| hostile audit | 15:49–15:52 | VALID for n = 12 | (from A3) | (from A3) |
+| blind reconstruction | 15:50–16:33 | VALID, level 2 (the hints of part A3 had been opened) | (from A3) | (from A3) |
+
+*What is new against part A4:* only the numbers. The covering program is `code_A5/check_cover5.py`, that is `code_A2/check_cover.py` with the rounding step corrected.
+
+| n | author: certificates, boxes, cells | audit, same certificates: boxes, boxes in the covering | blind reconstruction: own certificates |
+|---|---|---|---|
+| 12 | 128, 303 366, 586 863 | 47 771, 51 300 | 352 |
+
+*Fixes:* text only; errata of `constructor_A5.md`.
+
+*Third reading of the blind report:* see part A4; the report on part A4 contains n = 12 as well.
+
 ## 5. Known and new
 
 - *Known:* the local theorem (Alfonseca, Nazarov, Ryabogin and Yaskin 2021; not used); bounds of the section function in isotropic position (Hensley 1980 in substance); the multipliers of the spherical Radon transform. The inequality ⟨∇log ρ,∇log h⟩ ≥ 1−ρ/h is a direct consequence of polarity.
-- *New as far as we can tell:* the theorem for each dimension of the table, and the method. Proposition 2 is a short consequence of convexity and may be known; no source was found. Searches: `audit_hostile_A.md`, Section 6 (11:54 PT), and `audit_hostile_A2.md`, Section 5 (14:29 PT).
+- *New as far as we can tell:* the theorem for each dimension of the table, and the method. Proposition 2 is a short consequence of convexity and may be known; no source was found. Searches: `audit_hostile_A.md`, Section 6 (11:54 PT), `audit_hostile_A2.md`, Section 5 (14:29 PT), and `blind_reconstruction_A3.md`, Section 6 (16:21 PT).
 
 ## 6. What stays open
 
@@ -73,3 +164,4 @@ Problem 5 for the n with 3 ≤ n < n₀ that are not in the table, for bodies wi
 ## 7. Record
 
 - 22 December 2026, 15:36 PT: n = 6 on the sheet N112 (first subsection of "Our progress", 19 pages); `our_status`, `short_title`, `keywords` in the index; literature status (STILL OPEN), progress and result (partial) unchanged. On the sheet the list of the settled dimensions is defined by two LaTeX commands in the preamble; the table in the outline of the proof has one line for each dimension.
+- 22 December 2026, 16:36 PT: n = 5, 7, 8, 9, 10, 11, 12 added on the sheet N112 (two commands in the preamble, table, one more inequality in the outline of the proof) and in the index; status unchanged (partial). The table on the sheet was compared with the outputs of the programs and with both sets of certificate files (`code_record/check_sheet_table.py`, output `check_sheet_table.txt`: all entries agree). The sentence on Problem 8 in item (viii) of the sheet was brought up to date (3 ≤ n ≤ 6).

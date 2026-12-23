@@ -29,3 +29,9 @@ Constructor A, target `busemann-petty-5-linear`. Tuesday 22 December 2026, 15:47
     5723086a9c3c30d2dfbb80a8496ecd47  code_A4/verify4.cpp
 
 *Not claimed:* n = 3, n = 4, n ≥ 13. For n = 13 the search has no solutions at c ≈ 1.19, 1.32, 1.52 (A4, Section 3).
+
+# Errata after the audit (22 December 2026, 16:36 PT)
+
+The text above is unchanged (md5 8c44184913a7e5593639cd4a8cc2593b). No step of the proof changes.
+
+1. The theorem is computer-assisted; read "Theorem 1‴ (computer-assisted)".

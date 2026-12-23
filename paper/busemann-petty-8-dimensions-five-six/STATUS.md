@@ -2,12 +2,17 @@ Curated by Paata Ivanisvili
 
 # STATUS: paper/busemann-petty-8-dimensions-five-six
 
-Status: draft 1, before the paper audits; ready for the two auditors. The results are recorded (N113, n = 5 and n = 6; hostile audits VALID, blind reconstructions at level 1), so the text has no provisos. Stand: 22 December 2026, 15:55 PT.
+Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
+
+Final since 16:37 PT, 22 December 2026. The results are recorded (N113, n = 5 and n = 6; hostile audits VALID, blind reconstructions at level 1), so the text has no provisos.
 
 - Title: *The eighth Busemann–Petty problem in dimensions five and six*
 - 19 pages, `amsart`; no warnings, no overfull boxes.
-- `main.tex` md5 87e212088f2806bc0555cbfaa93e617a
-- `main.pdf` md5 4fd0647aad45b6a1f99e0ba9fb3b0c9c
+- `main.tex` md5 8f570c84e02437fab5b5eb0063975c80
+- `main.pdf` md5 9db3cab2e179e9b5970f87d3146378fb
+- Audited version of both audits: `main.tex` md5 87e212088f2806bc0555cbfaa93e617a.
+- Paper audit 1: `audit1.md` md5 8aa5de596b0416c1c44ba3fb69ba1563 (0 fatal, 0 major, 14 minor). Paper audit 2: `audit2.md` md5 b2000c153ab6eee07861b7436e4f8be6 (0 fatal, 0 major, 7 minor). All changes: `REVISIONS.md`.
+- Deviations from the audits: none in content; three choices of wording and rounding, listed at the end of `REVISIONS.md`.
 - State of Problem 8 in the paper: yes for n = 3, 4 (companion), n = 5, 6 (this paper), n ≥ n₀ (companion); open for 7 ≤ n < n₀.
 - Targets: `busemann-petty-8-small-n` (parts A2, A3; second proof for n = 6: the blind reconstruction of A3), `volume-product-global` (part A5, Theorem 10), `busemann-petty-8-dim-n` (part A, only Remark 2.2(b)). Problem N113.
 
@@ -33,8 +38,8 @@ Status: draft 1, before the paper audits; ready for the two auditors. The result
 |---|---|---|
 | Theorem 1, n = 5 | small-n, A2 | hostile audit VALID (fixes F1–F6), blind reconstruction level 1, recorded |
 | Theorem 1, n = 6 | small-n, A3 | hostile audit VALID (fixes F1–F6), blind reconstruction level 1 by another route, recorded |
-| Section 7.5 (second proof for n = 6: test function 1/h, L₂ form, 105 cells) | small-n, blind reconstruction A3, Sections 2–9 | complete proof in the text. Readers: its author and the writer of this paper; the formulas of the text were programmed again (`code_check_writer/second6.py`), all 105 cells confirmed. The hostile auditor of A3 has not read it. Theorem 1 does not depend on it |
-| Theorem 2 (explicit neighbourhoods) | volume-product-global, blind reconstruction A5, Theorems A and B | the statement with the slightly smaller numbers of Theorem 10 of A5 has three checks (constructor, hostile audit, blind). **The proof in the paper is the one of the blind report, and it gives the larger numbers η_n, ε_n of the paper; this proof has two readers (its author and the writer of this paper).** All numbers in Section 8 were recomputed for 3 ≤ n ≤ 20000 |
+| Section 7.5 (second proof for n = 6: test function 1/h, L₂ form, 105 cells) | small-n, blind reconstruction A3, Sections 2–9 | complete proof in the text. Readers: its author, the writer of this paper and both paper auditors, who found it complete and correct; all 105 cells were confirmed with programs written from the text by the writer and by both auditors. The hostile auditor of A3 has not read it. Theorem 1 does not depend on it |
+| Theorem 2 (explicit neighbourhoods) | volume-product-global, blind reconstruction A5, Theorems A and B | the statement with the slightly smaller numbers of Theorem 10 of A5 has three checks (constructor, hostile audit, blind). **The proof in the paper is the one of the blind report, and it gives the larger numbers η_n, ε_n of the paper; this proof has four readers (its author, the writer of this paper and both paper auditors, line by line: complete and correct).** All numbers in Section 8 were recomputed for 3 ≤ n ≤ 20000 |
 | Proposition 2.1 (master inequality) | A3, Proposition 3; contains A2, Proposition 2 | hostile audits A2, A3; blind A2, A3 |
 | Remark 2.2(b) (L₂ form) | dim-n, A, Proposition 1 | here a special case of Proposition 2.1, complete proof in two lines. The source has one reader (hostile audit VALID, no blind reconstruction). Nothing else of that file is used |
 | Linear invariance (Section 2.3) | busemann-petty-8, Lemma 2.3; ANRY21, Section 2 | short proof in the text |
@@ -70,7 +75,7 @@ Status: draft 1, before the paper audits; ready for the two auditors. The result
 
 | file | bytes | md5 |
 |---|---|---|
-| `code/README.txt` | 2091 | b4c1d21c0b40ffce74b6a0cd5e28695e |
+| `code/README.txt` | 2190 | 162b9b1773c586b44b36feb1fec3f7c8 |
 | `code/convert5.py` | 1327 | 60064ff3af68156ad0bec525dca4fa11 |
 | `code/convert6.py` | 1853 | e7b174bd7596baa95412236f6b7b7d81 |
 | `code/convert_region6.py` | 477 | 3bba8268a5c1428bae0e064e976c0091 |
@@ -88,18 +93,18 @@ Status: draft 1, before the paper audits; ready for the two auditors. The result
 | `code/second_n6.txt` | 476 | f60e202eed108cae9323b4e733968a49 |
 | `code/second_n6_certificates.json` | 247654 | 4cb8aa2b9ebcc22396cd3152cde83d12 |
 | `code/second_n6_cpp.txt` | 328 | 57d320e48dc8e6620bd2b2a99c190296 |
-| `code/verify5.cpp` | 18325 | 640a510cafa5631469cae023d6124aec |
+| `code/verify5.cpp` | 18402 | 0e65298213026e29eb5ed66020e5af71 |
 | `code/verify5.txt` | 690 | 028bf75fd86a67975f5dbc7cf26b2880 |
 | `code/verify6.cpp` | 21625 | f6e54c206e1acc2ae4bedf5d770d639a |
 | `code/verify6.txt` | 50995 | 180e634e5ed0448871c049f59dcb44c6 |
-| `code/verify_n5.py` | 18179 | cc7b4db64889f063b36402d9b82a9f2a |
+| `code/verify_n5.py` | 18199 | 881aa5cbef1ffecbc2a3f3310ae74b50 |
 | `code/verify_n5.txt` | 264 | 2a2997d30175468b04d8c863aa8498d0 |
 | `code/verify_n6.py` | 17409 | eb1807581d742387c4abc998bc168920 |
 | `code/verify_n6.txt` | 207 | 3b104f39a9c82aac18f0110ebec7f513 |
 | `code/verify_region_n6.py` | 6261 | 02528b04415c05f569879e3e878a047b |
 | `code/verify_region_n6.txt` | 311 | 0204874e3be43d0beeeb9a4cd81651a3 |
 
-The programs `verify5.cpp`, `verify6.cpp`, `region6.cpp`, `convert*.py`, `verify_*.py`, `search_*.py`, `second_n6.*` are copies from `code_audit_A2`, `code_audit_A3`, `code_A2`, `code_A3`, `code_blind_A3` of `targets/busemann-petty-8-small-n`; only comments, file names and printed labels were changed (numbers of the paper instead of the numbers of the reports). No file is larger than 2 MB.
+The programs `verify5.cpp`, `verify6.cpp`, `region6.cpp`, `convert*.py`, `verify_*.py`, `search_*.py`, `second_n6.*` are copies from `code_audit_A2`, `code_audit_A3`, `code_A2`, `code_A3`, `code_blind_A3` of `targets/busemann-petty-8-small-n`; only comments, file names and printed labels were changed (numbers of the paper instead of the numbers of the reports), and, after paper audit 1, the test of the covering in `verify5.cpp` and `verify_n5.py`, which is now strict (outputs unchanged). Both auditors ran all programs again. No file is larger than 2 MB.
 
 ## What a referee should check first
 
@@ -113,4 +118,4 @@ The programs `verify5.cpp`, `verify6.cpp`, `region6.cpp`, `convert*.py`, `verify
 
 ## Open points
 
-- `paper/busemann-petty-8` and `paper/busemann-petty-high-dimensions` still say that Problem 8 is open for 6 ≤ n < n₀ and cite the sheet N113 for n = 5. After the audits they should say 7 ≤ n < n₀ and cite this paper. I did not touch them.
+- `paper/busemann-petty-8` and `paper/busemann-petty-high-dimensions` still say that Problem 8 is open for 6 ≤ n < n₀ and cite the sheet N113 for n = 5. They should now say 7 ≤ n < n₀ and cite this paper (not done in this merge).

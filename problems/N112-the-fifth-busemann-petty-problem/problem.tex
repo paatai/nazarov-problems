@@ -23,8 +23,8 @@
 \renewcommand{\P}{\mathbb{P}}
 % The dimensions below n_0 in which the problem is settled, and those in which it is open. The text uses only these two lines
 % (and, in the outline of the proof of the computer-assisted theorem, the table of the computations).
-\newcommand{\settled}{n=6}
-\newcommand{\unsettled}{3\le n<n_0,\ n\ne6}
+\newcommand{\settled}{5\le n\le12}
+\newcommand{\unsettled}{n=3,4\text{ and }13\le n<n_0}
 
 \title{N112. The fifth Busemann--Petty problem}
 \author{Curated by Paata Ivanisvili}
@@ -154,8 +154,12 @@ dimension. Let $\sigma$ be the rotation invariant probability measure and $\nabl
 \[
 \int_{\{\varrho<t\}}|\nabla\log\varrho|^2\,d\sigma\le(n-1)\int\frac{\max(t-\varrho,0)}{\varrho}\,d\sigma .
 \]
-\emph{Proof.} The gauge $\|\cdot\|_K$ is convex and homogeneous of degree $1$. So its restriction $q=1/\varrho$ to the sphere satisfies $\Delta q+(n-1)q\ge0$ in the sense of distributions. Test this
-with the Lipschitz function $\max(t-\varrho,0)\ge0$. $\square$ If $K$ is the unit ball from which disjoint caps have been cut off, there is equality for all $t\le1$.
+\emph{Proof.} The gauge $\|\cdot\|_K$ is convex and homogeneous of degree $1$. So its restriction $q=1/\varrho$ to the sphere satisfies $\Delta q+(n-1)q\ge0$ in the sense of distributions. For every
+Lipschitz function $F\ge0$ this means
+\begin{equation}\tag{$*$}
+(n-1)\int\frac F\varrho\,d\sigma+\int\frac1\varrho\,\langle\nabla F,\nabla\log\varrho\rangle\,d\sigma\ge0 ,
+\end{equation}
+and $F=\max(t-\varrho,0)$ gives the claim. $\square$ If $K$ is the unit ball from which disjoint caps have been cut off, there is equality for all $t\le1$.
 
 \smallskip\noindent\emph{Outline of the proof of the theorem.} Let $K$ satisfy (1), let $h=h_K$, $\varrho=\varrho_K$, and let $\mathcal R$ be normalized by $\mathcal R1=1$. Steps 1 to 3 hold for every $n\ge3$.
 
@@ -171,14 +175,15 @@ $(c,v,w)$ is possible.
 $K^\circ$. Their scalar product is at most $1$, and this says $\langle\nabla\varphi,\nabla\psi\rangle\ge D$. The distance of $0$ from the supporting hyperplane of $K$ at $\varrho(u)u$ is at least $r$; since $K$ lies on one side of
 this hyperplane and in the ball of radius $R$,
 \[
-|\nabla\varphi|^2\le\frac{\varrho^2}{r^2}-1\qquad\text{and}\qquad h\varrho\le r^2+\bigl((\varrho^2-r^2)(R^2-r^2)\bigr)^{1/2} .
+|\nabla\varphi|^2\le\frac{\varrho^2}{r^2}-1,\qquad|\nabla\psi|^2\le\frac{R^2}{h^2}-1,\qquad h\varrho\le r^2+\bigl((\varrho^2-r^2)(R^2-r^2)\bigr)^{1/2} .
 \]
 
 \emph{Step 3: certificates.} Let $\nu_k$ be the multiplier of $\mathcal R$ on the harmonics of even degree $k$, that is $(-1)^{k/2}\frac{1\cdot3\cdots(k-1)}{(n-1)(n+1)\cdots(n+k-3)}$. So $b-1$ has the parts $\nu_kp_k$, and
 these are small for $k\ge4$. Fix integers $a_0=n-1$, $a_1=n+2$, $a_2$, $a_3$, and let $\Psi$ be the sum of the following functions on the sphere: a quadratic form in the five functions $\varrho^{a_i}-1$ and $b-1$; a
 quadratic form in their gradients, in which $|\nabla b|^2$ has a negative coefficient; multiples of $p-1$ and of $b-1$; squares $(p-\alpha\varrho^{n+2}+\beta)^2$ and functions
-$(n-1)\max(t-\varrho,0)/\varrho-\mathbf 1_{\{\varrho<t\}}|\nabla\varphi|^2$, both with nonnegative coefficients. The mean of such a square is at least $\int p_2^2\,d\sigma$, because $\varrho^{n+2}$ has no part of degree $2$. So, by the
-Proposition, $\int\Psi\,d\sigma$ is at least a sum over all even degrees $k$ of quadratic forms with explicit $4\times4$ matrices $M_k$. (For $k=0$ and $k=2$ one row and one column are deleted, since $p-1$ has mean $0$ and
+$(n-1)F/\varrho+\varrho^{-1}\langle\nabla F,\nabla\varphi\rangle$, both with nonnegative coefficients. Here $F=\max(t-\varrho,0)$ or $F=\varrho^aD^m$ with integers $a$ and $m\ge1$ (the latter are not used for $n=6$; they give a bound for the mean of
+$|\nabla\varphi|^2$ by $D$). The mean of such a square is at least $\int p_2^2\,d\sigma$, because $\varrho^{n+2}$ has no part of degree $2$. So, by
+($*$), $\int\Psi\,d\sigma$ is at least a sum over all even degrees $k$ of quadratic forms with explicit $4\times4$ matrices $M_k$. (For $k=0$ and $k=2$ one row and one column are deleted, since $p-1$ has mean $0$ and
 $\varrho^{n+2}$ has no part of degree $2$.) If all these matrices are positive definite, then $\int\Psi\,d\sigma\ge0$. On the other hand, the inequalities of Step~2 bound $\Psi$ from above by an explicit function of $\varrho$, $h$ and $c$. If
 this function is negative for all $\varrho,h$ that are allowed by Step~2, there is no solution with these $c$, $r$, $R$. A certificate consists of an interval for $c$, of numbers $r$, $R$ and of coefficients of $\Psi$ for which both
 conditions hold. The unit ball is a solution, with $c=1$ and $\Psi\ge0$. So for $c$ close to $1$ one takes coefficients for which the upper bound of $\Psi$ is $0$ at $\varrho=h=c=1$ and negative at all other points. Then a solution
@@ -187,19 +192,26 @@ has $\varrho=h=1$ almost everywhere, and it is the unit ball.
 \emph{Step 4: the computation.} It is verified in interval arithmetic that the matrices $M_k$ are positive definite, for all even $k$ at once from some degree on, that the upper bounds for $\Psi$ are negative (adaptive division of the
 domain of $(\varrho,\varrho/h,c)$ into boxes), and that every possible triple $(c,v,w)$ belongs to a certificate (division into cells; some cells contain no triple of a solution for elementary reasons).
 \begin{center}
-\begin{tabular}{c|c|c|c|c|c}
-$n$&exponents $a_0,\dots,a_3$&certificates&boxes&cells for $(c,v,w)$&largest possible $R/r$\\\hline
-$6$&$5,\,8,\,-3,\,12$&$124$&$57\,695$&$156\,062$&$1.588$
+\begin{tabular}{c|c|c|c|c|c|c}
+$n$&exponents $a_i$&certificates&boxes&cells&$R/r\le$&second proof\\\hline
+$5$&$4,\,7,\,-3,\,12$&$150$&$585\,271$&$124\,518$&$1.508$&$567$ \\
+$6$&$5,\,8,\,-3,\,12$&$124$&$57\,695$&$156\,062$&$1.588$&$293$ \\
+$7$&$6,\,9,\,-5,\,17$&$152$&$72\,222$&$220\,071$&$1.657$&$406$ \\
+$8$&$7,\,10,\,-6,\,20$&$204$&$102\,073$&$295\,964$&$1.717$&$905$ \\
+$9$&$8,\,11,\,-7,\,22$&$226$&$192\,830$&$396\,316$&$1.770$&$243$ \\
+$10$&$9,\,12,\,5,\,16$&$113$&$94\,613$&$431\,748$&$1.816$&$253$ \\
+$11$&$10,\,13,\,5,\,18$&$114$&$159\,430$&$507\,982$&$1.858$&$268$ \\
+$12$&$11,\,14,\,6,\,20$&$128$&$303\,366$&$586\,863$&$1.895$&$352$
 \end{tabular}
 \end{center}
-How the coefficients were found (by semidefinite programming) is irrelevant for the proof. $\square$
+How the coefficients were found (by semidefinite programming) is irrelevant for the proof. (The last column has the number of certificates of a second proof, see below.) $\square$
 
 \smallskip
-The complete proof, the programs and the certificates are in the first folder under \emph{Audit records} below. In the plane Radon curves are solutions, so there are no certificates for them; there $|\nu_k|=1$ for all even $k$.
+The complete proof, the programs and the certificates are in the first folder under \emph{Audit records} below. In the plane Radon curves are solutions, so there are no certificates for them; there $|\nu_k|=1$ for all even $k$. For $n=4$ and for $n\ge13$ numerical experiments suggest that further inequalities are needed.
 
 \smallskip\noindent\emph{How it was checked.} An audit derived every step of the part that is done by hand again and found no gap. It confirmed all certificates and the covering of the triples $(c,v,w)$ with programs that were written
 independently (exact rational and ball arithmetic, another way to bound $\Psi$, another division of the set of triples). A second proof was written by a reader who knew the statements of the Theorem and of the Proposition and some hints on
-the method. It has the same structure, but other certificates ($287$ for boxes of triples, $6$ for $c\le1.02$), found and verified with other programs.
+the method. It has the same structure, but other certificates, found and verified with other programs.
 
 \smallskip\noindent\emph{Credits.} The theorem and the method are new as far as we can tell; the Proposition is a short consequence of convexity and may be known. The local theorem of \cite{ANRY21} is not used.
 
@@ -375,7 +387,7 @@ invariant under the maps $\mathrm{diag}(I_p,\tau I_q)$, and these multiply $\lam
 in $\phi$, hence $g'\ge0$, and the integral tends to $0$ along a sequence $\phi_j$ for which $\lambda/\mu\to1$. If $p,q\ge2$, or if $\phi_j\to\frac\pi2$, the integral controls the
 increment of $g$ on every compact subinterval of $(0,1)$; so $g$ is constant and $K$ is a ball. If $q=1$ and $\phi_j\to\phi_0<\frac\pi2$, one finds first, by using the
 equation once, another such sequence that tends to $\frac\pi2$. In the plane there is no average, and indeed Radon curves are solutions. (For
-Problem~8, which has a positive answer in $\R^3$, $\R^4$, $\R^5$ and in all sufficiently high dimensions, see problem N113.)
+Problem~8, which has a positive answer in $\R^n$ for $3\le n\le6$ and in all sufficiently high dimensions, see problem N113.)
 \item[(ix)] \emph{A body in $\R^3$ that answers a printed question.} Write $|\cdot|$ for the volume in the respective dimension. By item (b) of \emph{Two
 reductions} the inequality $\min_uh_K(u)\,|K\cap u^\perp|\le\frac34|K|$ for all origin-symmetric convex bodies $K\subset\R^3$ would give a positive answer in
 $\R^3$. This inequality is false. Mustafaev asked \cite[Problem~5.2\,a), p.~9]{Mus06}:

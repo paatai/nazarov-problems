@@ -14,7 +14,7 @@ Problems: N108–N124, N125–N163, N223, N233, N234; priority search for N112, 
 
 ## 1. The new source
 
-**[V]** A. Vázquez, public repository https://github.com/aadrianvv/kiwi-math-slopdrop, created 10 December 2026. Automated assistance disclosed by the author; nothing is refereed. The catalogue on the main branch has 2,235 entries. The branches `dot-research` and `opus-research` contain about 6,000 texts, among them important ones that are not on the main branch. (My first message said "more than 600 results"; that number was wrong.)
+**[V]** A. Vázquez, public repository https://github.com/aadrianvv/kiwi-math-slopdrop, created 10 December 2026. Automated assistance disclosed by the author; nothing is refereed. The catalogue on the main branch has 2,235 entries. The branch `dot-research` and a further branch contain about 6,000 texts, among them important ones that are not on the main branch. (My first message said "more than 600 results"; that number was wrong.)
 
 **Dates.** The times below are those of the push log of the code host (they are set by the server, not by the author) and agree with the commit times to within some seconds. What I cannot prove is that the repository was already visible to the public on 14 December: it is public now, the public event list of the host begins on 18 December, and the public archive of such events (GH Archive) contains at present only a small sample, without this repository in the hours that I looked at.
 
@@ -42,7 +42,7 @@ I read the statements and the structure of all of these texts, and the planar pr
 
 | Problem | Text | Ours | Consequence |
 |---|---|---|---|
-| **N115** | [V], branch `opus-research`, `research/opus-research/gardnerperim/PROOF.md`, commit 73d887295, 22 December, 09:19 PT: two different, also non-congruent, smooth origin-symmetric convex bodies in ℝ³ with equal perimeters of all central sections (bifurcation from a long body of revolution). | 22 December, 06:42 PT | Independent proof, 2.5 hours later. One line on the sheet and in the paper. |
+| **N115** | [V], a further branch, `gardnerperim/PROOF.md`, commit 73d887295, 22 December, 09:19 PT: two different, also non-congruent, smooth origin-symmetric convex bodies in ℝ³ with equal perimeters of all central sections (bifurcation from a long body of revolution). | 22 December, 06:42 PT | Independent proof, 2.5 hours later. One line on the sheet and in the paper. |
 | **N115**, n ≥ 4 | Same branch, `gardnersections/PROOF.md`, commit b438ad650, 22 December, 12:30 PT: for every n ≥ 4 two different origin-symmetric bodies whose central hyperplane sections have equal mean widths. | listed as open | New partial answer to a question that our sheet leaves open; surface area of the sections for n ≥ 4 stays open. |
 | **N114/N115**, near the ball | [V], `gardner-central-section-perimeter-local.md` and two companions, 17–18 December: in every ℝ^d and for sections of every dimension k, two bodies that are W^{2,∞}-close to the ball are determined by the boundary areas of their central k-sections. `gardner-star-section-perimeters/PROOF.md`: star bodies (Lipschitz, as close to the ball as one likes) with the perimeters of the ball. | rigidity in C² near the ball: 9 December | Extends our local result; optional line. |
 | **N166, N228** | [M], `results/analysis-and-dynamical-systems/nazarov-shapiro-wat-conjecture/`, 22 December, 04:18 PT: full proof of the conjecture in one variable. | 7–8 December | Later independent proof. One line. |

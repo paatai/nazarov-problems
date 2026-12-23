@@ -1,0 +1,5 @@
+n 7 (g,N) (1.0, 1.02) lamh (1.0, 1.15) T (0.0, 0.1) widths g 1e-06 N 1e-06 closed, margin 2.7e-05 1s
+n 7 (g,N) (1.0, 1.02) lamh (1.03, 1.12) T (0.0, 0.03) widths g 1e-04 N 1e-04 closed, margin 2.2e-04 1s
+n 7 (g,N) (1.0, 1.02) lamh (1.03, 1.12) T (0.0, 0.03) widths g 1e-03 N 1e-03 closed, margin 8.2e-05 2s
+n 7 (g,N) (1.0, 1.02) lamh (1.03, 1.12) T (0.0, 0.03) widths g 1e-06 N 4e-03 closed, margin 2.0e-04 2s
+n 7 (g,N) (1.0, 1.02) lamh (1.03, 1.12) T (0.0, 0.03) widths g 4e-03 N 1e-06 not closed 16s

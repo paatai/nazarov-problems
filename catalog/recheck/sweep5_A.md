@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Sweep 5, letter A (22 December 2026)
 
-**FIRST VERSION, 16:27 PT: stage 1 only.** Start 16:09 PT. All times are Pacific times.
+**SECOND VERSION, 16:44 PT: stage 1 and the new source.** First version 16:27 PT, start 16:09 PT. All times are Pacific times.
 
 Stage 1: status of the preprints behind N157, N159, N160, N219; N108; N134. Stage 2 (after the arXiv listing of 23 December): N002–N061.
 
@@ -13,6 +13,8 @@ Marks: [F] = statement read in the full text; [A] = abstract only; [T] = title o
 - **No serious hit.** None of the preprints used is withdrawn or has a changed proof. No published objection was found. None has appeared in a journal.
 - N108, N134: no complete proof of the open part, and no earlier proof of what was settled here today.
 - One bibliography entry is out of date: Goel's preprint on the cone multiplier (sheet N159) has a **version 3 of 22 December 2026, 15:45 PT**, DOI 10.5281/zenodo.25546900. It does not touch part (b).
+
+- **New source (Section 5): no complete solution of any problem of N002–N061.** One text answers a side question on sheet N054, five days before our answer, so a credit line is needed. For N108 the same source has an older proof of a part of our theorem in ℝ³ of today.
 
 ## 1. The preprints used in N157, N159, N160, N219
 
@@ -38,7 +40,7 @@ Checked 16:10–16:22 PT.
 
 **How others use the manuscript of N158**
 
-- As a proved theorem, with a citation: N. Kulkarni, arXiv:2611.41538v1 (30 November); B. Deng, J. Li, Y. Liu, arXiv:2612.13529v2 (10 December); X. Wang, arXiv:2610.17752v4 (13 December); C. Zhang, arXiv:2612.26928v1 (16 December); P. Chung, arXiv:2611.11060v1 (8 November). [F, the relevant lines]
+- As a proved theorem, or as a preprint that gives the estimate: N. Kulkarni, arXiv:2611.41538v1 (30 November); B. Deng, J. Li, Y. Liu, arXiv:2612.13529v2 (10 December); X. Wang, arXiv:2610.17752v4 (13 December); C. Zhang, arXiv:2612.26928v1 (16 December); P. Chung, arXiv:2611.11060v1 (8 November). [F, the relevant lines]
 - As a hypothesis: Y. Wang, L. Yan, arXiv:2612.07316v1 (4 December) prove their theorems under "Hypothesis 1.1" and say that it is stated in the manuscript. [F]
 - As open or without mention: L. Roncal, arXiv:2611.05154v1 (3 November, survey); D. Cardona, arXiv:2612.05261v2 (5 December) names only d = 2 as solved. [F]
 - No text reports an error. I found no public statement of a specialist that the whole proof has been checked. This agrees with `deep_check_N158_B.md`.
@@ -66,11 +68,29 @@ Checked 16:10–16:22 PT.
 
 All 904 arXiv numbers in the bibliographies of the sheets were looked up. Every number exists and belongs to the paper that the sheet names. One cited paper is withdrawn (arXiv:2601.12332, sheet N149), and the sheet says so. Versions newer than 10 December: arXiv:2609.34675v7 (N158), 2510.12600v4 (N197), 2606.07842v3 (N225), 2608.24802v2 (N032, on the sheet), 2612.24981v2 (N031, on the sheet), 2612.30202v2 (N080), 2612.21364v2 (N134, on the sheet).
 
-## 5. Stage 2
+## 5. New source (16:33–16:44 PT)
 
-To follow after the listing of 23 December. Preparation: the local collection was searched from 19 December on with 15 patterns for N002–N061; everything relevant (for example arXiv:2612.35448 on N015/N016, 2612.32079 on N017, 2612.32143 on N028, 2612.32861 on N040) is on the sheets or in the reports of sweeps 3 and 4.
+**[V]** A. Vázquez, https://github.com/aadrianvv/kiwi-math-slopdrop, and **[M]** https://github.com/alexlegeartis/MathNotSlop. Both are unrefereed; automated assistance is disclosed. Dates and visibility: see `sweep5_C.md`, Section 1.
 
-## 6. Queries and limits (stage 1)
+*What was searched.* The full texts, not only the titles: for [V] the local copies of the branches `opus-research` and `main`. By the file lists they contain every proof text of `dot-research`; only 28 files with computer output are missing. For [M] all 2,274 texts. 33 names and key words were counted in both collections (authors of the source papers; weights, Carleson, Bellman, Riesz, Cauchy, Hilbert and Beurling–Ahlfors transforms, reflectionless, rectifiable, analytic capacity, Favard, square functions, maximal functions, …), and about 25 further patterns for single problems. In addition I read all 656 titles of [V] in the subjects "functional, harmonic, operator" and "real, complex analysis, PDE" and all analysis entries of [M]. The branch `work-research` has 445 more texts; none of their names touches N002–N061 (combinatorics, number theory, probability, discrete geometry). I opened only its overview.
+
+**Result for N002–N061: nothing**, except for one side question of N054. Not mentioned at all in [V] or [M]: Jaye, Vasyunin, Lerner, Muckenhoupt, Favard length, Wolff energy, the Chang–Wilson–Wolff inequality, Huovinen's kernel.
+
+| Problem | Text | Relation | Consequence |
+|---|---|---|---|
+| **N054**, side question: Conjecture 5.13 of Martínez-Finkelshtein and Rakhmanov, Problem 5.1 of the list of 2008 | [V], `research/major-open-problems-2026-12-16/analysis/critical-reflectionless-nonpolar-defect.md` (commit 0c58188e0) and `critical-reflectionless-interval-support.md` (768b6b6e4), pushed 18 December, 04:11:53 and 04:12:09 UTC = **17 December, 20:12 PT**; on the main branch as `s0875-…` since 22 December. [F] | Complete proof of the negative answer: a positive measure on an interval, absolutely continuous, of finite energy, with vanishing principal value μ-a.e., not critical for any compact polar set; the second text has a density in L^p, p < 2, and support exactly [−2, 1], so it covers the weaker form too. Other measures than ours (Cantor measure and a square root of Herglotz functions). I read both texts once and saw no gap. | Older than our Corollary (`targets/pv-cauchy-measures-2`, recorded 22 December, 06:25 PT), later than Koide's announcement (5 December), which the sheet and the paper cite. **Add a credit line** on sheet N054 (item on Martínez-Finkelshtein and Rakhmanov) and in `paper/pv-cauchy-structure` after Corollary `cor:critical`. The main results on N054 are not touched. |
+| N024, N029 | [V], `uncentered-maximal-sharp-dimensional-rate.md`, 18 December [F, statement] | exponential growth rate in the dimension of the *norm* of the maximal operators between centred and uncentred balls | other question (ours are lower bounds ‖Mf‖ ≥ (1+ε)‖f‖); nothing |
+| N033, N034 | [V], `nicolau-dyadic-tail-logarithm.md`, 17 December [F, statement] | sharp law for tails of dyadic martingales with their square function | other question; nothing |
+| N036, N049 | [V], `mazya-directional-sobolev-multiplier-t1.md` [F, statement] | uses the Tb theorem for non-homogeneous spaces | nothing |
+| N051, N052, N059 | [V], `de-lellis-compact-uniform-measures-sharp-ambient-dimension.md`, `marstrand-density-analytic-curved-norms.md` [F, statement] | uniformly distributed measures; density theorem for analytic norms | nothing |
+
+**N108 (stage 1), exact comparison.** [V], `weil-second-projection-body-smooth-factor-reduction.md`, 18 December, 09:37 PT (found by sweep C) [F]. It proves for *every* solution of Π²K = cK in ℝ^d: K is a linear image of a product of intervals, symmetric planar bodies and C¹ solutions of dimension ≥ 3 whose generating measure has full support. So in ℝ³ every solution that is not C¹ is a prism. Our theorem in ℝ³ without a condition on the atoms (every solution that is not *strictly convex* is a prism) was recorded on 22 December, 02:51 PT; our results of 8–11 December assume finitely many atoms. So the part "not C¹ ⇒ prism, otherwise full support" is **older in [V]**; the exclusion of C¹ solutions that are not strictly convex is only in ours. I read Sections 1 and 2 and saw no gap. *Action:* credit it on the sheet and in `paper/projection-body-fixed-points-3d`, and add the reduction for d ≥ 4, which our sheet does not have. For N134: nothing in [V] or [M].
+
+## 6. Stage 2
+
+To follow after the listing of 23 December. Preparation: the local collection was searched from 19 December on with 15 patterns for N002–N061; everything relevant (for example arXiv:2612.35448 on N015/N016, 2612.32079 on N017, 2612.32143 on N028, 2612.32861 on N040) is on the sheets or in the reports of sweeps 3 and 4. Citing works of the source papers of N002–N061 since September (OpenAlex, 38 sources): nothing that is new and relevant.
+
+## 7. Queries and limits (stage 1)
 
 - arXiv API: 18 queries, sorted by date, with version numbers of all cited preprints. OpenAlex: citing works of 5 papers, 7 searches (the service works again today). Crossref: 7 queries. DataCite: 6 queries since 15 December. HAL: 5. Local collection (150675 records up to 22 December, 11:00 PT): 13 patterns. Hexagon: records and pages of three preprints. Public repositories: history of 6 of them. Web: 4 searches.
 - Not reached: reviews that are not public; talks; mailing lists.

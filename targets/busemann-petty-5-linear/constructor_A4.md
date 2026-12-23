@@ -63,3 +63,9 @@ So everything depends on upper bounds for the parts of low degree of p; for larg
 
 *Not tried for n ≥ 13:* to use v₀ and w as known parameters (they are thrown away here, only r and R are kept), the bounds for the fourth and sixth moments of each marginal, and h(u) ≥ ρ(v)⟨u,v⟩ for directions u far from v. They may give a few more dimensions.
 
+# Errata after the audit (22 December 2026, 16:36 PT)
+
+The text above is unchanged (md5 131109257012d2b8af9584d3fd33230b). No step of the proof changes.
+
+1. The theorem is computer-assisted; read "Theorem 1″ (computer-assisted)".
+2. `code_A2/check_cover.py`: see errata 3 of `constructor_A2.md`. With the change the outputs for n = 9, 10, 11 are the same.

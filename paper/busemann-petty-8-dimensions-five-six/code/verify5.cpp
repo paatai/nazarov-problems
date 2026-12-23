@@ -112,8 +112,8 @@ int main(){
     if(!K.empty()){for(int k=0;k<6;k++)ok&=jointok(k,K[k],smax);ok&=K[0]>0;}
     if(ty=="empty"){Cert c=rc();ok&=c.m0<0&&q.cert(c,[](I){return C(I(0));},"empty");if(Nb<0)full[key]=true;else cov[key].push_back({Na,Nb});nE++;}
     else{
-      Cert n1=rc();ok&=q.cert(n1,[](I x){return mono(x,5)-one();},"N1");double N1=min((I(1)+I(n1.m0)).b,q.Nb.b);
-      if(ty=="ntop"){double t=rd();ok&=t>=(I(1)+I(n1.m0)).a-1e-15;top[key]=t;ok&=(I(1)+I(n1.m0)).b<=up(t,2);}
+      Cert n1=rc();ok&=q.cert(n1,[](I x){return mono(x,5)-one()+C(I(1e-12));},"N1");I nplus=I(1)+I(n1.m0)-I(1e-12);double N1=min(nplus.b,q.Nb.b);   // E rho^5 <= 1 + m_0 - 1e-12
+      if(ty=="ntop"){double t=rd();ok&=nplus.b<=t;top[key]=t;}
       else{
         Cert cb=rc(),cb1=rc();ok&=q.cert(cb,[&](I x){return I(-1)*q.om(x);},"b")&&q.cert(cb1,[&](I x){return q.om(x);},"b'");I b(cb.m0),bp(max(0.0,-cb1.m0)),bs=b+bp,bb=b*bp;ok&=b.a>=bp.b||bp.b==0;
         double alo=(Y5/I(smax)).a,sl=max(1.0,(Sqrt(q.la)/q.Nb).a),kh=(Sqrt(q.la/I(7))/root5(q.Nb)).a,ahi=min(M5.b,(M5*I(N1)/Sqrt(q.la)).b);double c0=root5(q.Nb).b;
@@ -160,6 +160,6 @@ int main(){
   // coverage of (lambda, N)
   double last=1.0;bool cv=true;map<pair<double,double>,int> keys;for(auto&t:full)keys[t.first]=1;for(auto&t:cov)keys[t.first]=1;
   for(auto&t:keys){auto k=t.first;if(k.first>last){cv=false;printf("GAP in lambda at %.17g\n",last);}last=max(last,k.second);if(full.count(k))continue;auto v=cov[k];sort(v.begin(),v.end());double n=1.0;for(auto&w:v){if(w.first>n){cv=false;printf("GAP in N\n");}n=max(n,w.second);}if(!top.count(k)||n<top[k]){cv=false;printf("N not covered\n");}}
-  if(last<up(7.0/3,2)){if(last<7.0/3-1e-15)cv=false;}
+  if(!(fma(3.0,last,-7.0)>=0))cv=false;                                             // sign of 3 last - 7, exact
   printf("%ld of %ld entries proved (%d with F, %d with D1 > D_T, %d empty); smallest E F: %.2e; coverage of 1 <= lambda <= 7/3 (up to %.16f) and of N: %s; %ld intervals in x, %ld in a\n",good,tot,nF,nD,nE,minF,last,cv?"complete":"NOT COMPLETE",NB,NA);
   printf(all&&cv?"ALL PROVED\n":"NOT PROVED\n");}

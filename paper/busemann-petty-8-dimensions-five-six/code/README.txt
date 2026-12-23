@@ -13,7 +13,8 @@ Verification (this is the part that is used in the proof; interval arithmetic, C
 
 The last lines of the outputs must be "ALL PROVED", "ALL PROVED" and "REGION PROVED".
 
-Second verification (Python with numpy and mpmath; the inequalities (5.7) and (6.2) only in double precision with a safety margin):
+Second verification (Python with numpy and mpmath; the certificates in interval arithmetic; the inequalities (5.7) and (6.2), the function g, the caps
+and the numbers A_p + l_p s_max only in double precision with a safety margin):
 
   python3 verify_n5.py p8_n5_certificates.json                            (output: verify_n5.txt)
   python3 verify_n6.py p8_n6_certificates.json                            (output: verify_n6.txt)

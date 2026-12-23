@@ -88,3 +88,11 @@ So in these dimensions a solution in the normalization of A2, Section 1, is the 
 2. (P″): one constant θ for the whole box N; the terms with w_j and k_j on {D = 0}; that μ₁(1) = μ₂(1) = 0 and κ_j = 0 are checked by the program (`structure`).
 3. 4.1: the interval replacement in the tail.
 4. The programs, by an independent implementation from this text; the covering (same code as in A2).
+
+# Errata after the audit (22 December 2026, 16:36 PT)
+
+The text above is unchanged (md5 24c481799e82734fc66de18c7af5d82f). No step of the proof changes.
+
+1. The theorem is computer-assisted; read "Theorem 1′ (computer-assisted)".
+2. Section 5, remark 1: the sentence "This works for every n ≥ 3 if [r,R] is short" is a statement to second order at the ball (`audit_hostile_A3.md`, Section 5). It is not proved in the text, and it is not used.
+3. `code_A2/check_cover.py`: see errata 3 of `constructor_A2.md`. With the change the outputs for n = 5, 7, 8 are the same.

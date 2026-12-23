@@ -6,7 +6,7 @@ Text audited: `paper/boltzmann-shock-profiles/main.tex`, md5 35ac5ed83a4d203fe4a
 
 ## 1. Verdict
 
-**VALID.** Every step of the proof was checked, including the seven points named in the task. I found no gap. The three points in Section 5 are clarifications of wording, not repairs; none of them changes a statement.
+**VALID.** Every step of the proof was checked, including the seven points named in the task. I found no gap. The points in Section 5 are clarifications of wording, not repairs; none of them changes a statement.
 
 | Item | Verdict |
 |---|---|
@@ -46,12 +46,14 @@ Text audited: `paper/boltzmann-shock-profiles/main.tex`, md5 35ac5ed83a4d203fe4a
 - `p:rest` is used only for the numbers u_±, T_±, ρ_± and H_∞ > 0.
 
 ## 4. Tests (evidence only)
-`code_audit_F/checks.py`, output `code_audit_F/checks.txt`, random parameters over many orders of magnitude: (ev7) and (ev10) hold (minimal slack 0 up to rounding, equality for v_* = 0); in the first case of Step 1, min 𝖨/Λ_N = 0.320 ≥ 1/6; (ev12) holds to 2·10⁻⁹; the constants in (ev13) are 7.5 and π; the identity in Step 3 is exact for v_* = 0 (8·10⁻¹⁰), and its error is ≤ 3.0·|v_*|z²/(N+z), uniformly in M; for "all moments" with q = 9/4, q′ = 5 the ratio 𝖨/Ψ tends to −0.059 = 4/(q+2) − 1; the constants of `l:K` (s up to 30) and `l:K0` are at most 1.8 and 1.3; the induction bound of step (4) holds for k < 400.
+`code_audit_F/checks.py`, output `code_audit_F/checks.txt`; `code_audit_F/production.py`, output `code_audit_F/production.txt`.
+- `checks.py`, random parameters over many orders of magnitude: (ev7) and (ev10) hold (minimal slack 0 up to rounding, equality for v_* = 0); in the first case of Step 1, min 𝖨/Λ_N = 0.320 ≥ 1/6; (ev12) holds to 2·10⁻⁹; the constants in (ev13) are 7.5 and π; the identity in Step 3 is exact for v_* = 0 (8·10⁻¹⁰), and its error is ≤ 3.0·|v_*|z²/(N+z), uniformly in M; for "all moments" with q = 9/4, q′ = 5 the ratio 𝖨/Ψ tends to −0.059 = 4/(q+2) − 1; the constants of `l:K` (s up to 30) and `l:K0` are at most 1.8 and 1.3; the induction bound of step (4) holds for k < 400.
+- `production.py`: the production of Θ_N against ∫|v|Λ_NF dv for five states with ρ ≥ 1, among them states with few very fast particles (Monte Carlo over pairs, exact mean over σ), N from 30 to 10⁵. (ev9) with c_* = 1/24 needs only a constant C ≤ 3.9, bounded in N. For Maxwellians the production is 0, and the term −C/N is needed; for the states with heavy tails the quotient is between 0.33 and 1.1. So the production is large exactly where a part of the energy flux could be carried by fast particles.
 
 ## 5. Clarifications I recommend (no change of a statement)
 - C1 (ss:evdens): say that c_2 and R_1 now denote the constants that the proof of Proposition `p:dense` gives for f; they depend on J only, but they need not be those of the lattice systems.
 - C2 (ev, item (v)): after "the claim follows as at the end of the proof of Proposition p:energy" add "(no smallness of k_θ is needed, because the L¹ norms of m_{q+1} on unit intervals are bounded)".
-- C3 (hypothesis): "its fluxes are (j,P,E)" should be read with ∫|ξ||v|²f dv < ∞ for almost every x. The proof does not need more, and Lemma `l:evflux` gives this in a quantitative form.
+- C3 (hypothesis, optional): the condition on the *energy* flux is redundant. Before Section `ss:evdens` the proof uses for f only the mass and momentum fluxes (in (ev2) and for ρ ≥ 1); E enters Lemma `l:evflux` only as the energy flux of M_±. The lemma gives Y_N(y) → E for every y, and after the bound of m_{13/4} dominated convergence gives ∫ξ|v|²F(y,v) dv = E for every y. If the hypothesis stays as it is, it should be read with ∫|ξ||v|²f dv < ∞.
 
 ## 6. Novelty and literature
 Two web searches (22 December 2026, 16:30 PT). The closest results: Pogan and Zumbrun (arXiv:1607.03028) prove exponential decay of hard-sphere shock profiles of any amplitude, but only for profiles that are uniformly bounded and whose difference to M_± lies in H¹ of a half-line with values in a Maxwellian-weighted L² space; Nazarov and Zumbrun (arXiv:2203.14862) treat solutions near a Maxwellian in such a space. Both are cited correctly in the introduction. The Gaussian summation of moments is due to Bobylev and to Bobylev, Gamba and Panferov, and is credited. L¹ existence results in a slab (Arkeryd and Nouri) do not contain such bounds. A problem page on hard-sphere profiles at every Mach number appeared among the results; I did not open it. I found no result that gives moments, Gaussian tails or regularity for *every* profile under a bound of the energy alone. Verdict: **NEW AS FAR AS WE CAN TELL**; the methods are partly standard, the control of the critical moment of order 3 by the moving level and the functional ∫ξ²χF dv is, as far as I can tell, new.
@@ -59,4 +61,4 @@ Two web searches (22 December 2026, 16:30 PT). The closest results: Pogan and Zu
 ## 7. Wording that I accept
 "Every rotationally symmetric mild shock profile for hard spheres whose energy density is bounded by C_2P at almost every point, whose density is locally integrable, whose total entropy production is finite and which tends to M_± in the weak sense of Theorem 1(d) has bounded moments of all orders and Gaussian tails. If its density is in L²_loc, it is bounded, smooth and converges exponentially, with the constants of Theorem 2 depending only on the fluxes." The hypotheses must stay in the sentence; without the energy bound nothing is claimed.
 
-First version 22 December 2026, 16:45 PT. Final version: see the last line.
+First version 22 December 2026, 16:34 PT. Final version: 16:35 PT.

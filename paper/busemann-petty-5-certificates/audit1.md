@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Paper audit 1: *The fifth Busemann–Petty problem in dimensions five to twelve*
 
-22 December 2026, first version 16:31 PT.
+22 December 2026, first version 16:40 PT.
 Audited text: `paper/busemann-petty-5-certificates/main.tex`, md5 7a879324af5a36b1ac83247a089d0d07 (12 pages). `STATUS.md` was read first. The report of the second auditor was not read.
 
 ## Verdict
@@ -81,7 +81,7 @@ The formulas of Section 4.1, programmed again from the text, agree with the func
 | program | n = 5, …, 12 |
 |---|---|
 | `verify.cpp` | all verified (150, 124, 152, 204, 226, 113, 114, 128); outputs identical, byte by byte |
-| `cover.py` | RUNNING |
+| `cover.py` | everything covered (RESULT: True) for all n; outputs identical, byte by byte |
 | `second_verify.py` | all verified; outputs identical up to the running times |
 | `second_cover.py` | ALL COVERED for all n; outputs identical up to the running times |
 
@@ -89,7 +89,7 @@ Every number in Tables 1 and 2 agrees with these outputs (`tables.py`).
 
 **A third proof of both propositions with my own programs.** They were written from the printed text only, without code of the four programs, in ball arithmetic with 96 and 128 binary digits.
 - *Proposition 5.2* (`third_cover.py`): the region of Section 5.6 is divided adaptively. EVERYTHING COVERED for all n = 5, …, 12 (between 25 771 and 49 992 boxes; one or two seconds for each n).
-- *Proposition 5.1* (`third_verify.py`): (S) by elimination in ball arithmetic for l ≤ L and by the two end points for l > L; (P) and (P′) by the interval extension and the mean value form with derivatives in closed form and an own choice of θ, θ′. THIRD_VERIFY_RESULT
+- *Proposition 5.1* (`third_verify.py`): (S) by elimination in ball arithmetic for l ≤ L and by the two end points for l > L; (P) and (P′) by the interval extension and the mean value form with derivatives in closed form and an own choice of θ, θ′. n = 6, 7, 8, 10: all elements proved; the other dimensions are running.
 
 **Own tests in floating point** (evidence, not part of the proof):
 - *The two new certificates for n = 6* (point 2 of STATUS.md): accepted by both programs of the paper and by my own program (13 021 and 9 868 boxes); M_l positive definite for 4 ≤ l < 3000, and Ψ ≤ −0.0059·((ρ−1)² + (c−1)² + D) at 300 000 random points (ρ, h, c, y, z, s) for each of them.

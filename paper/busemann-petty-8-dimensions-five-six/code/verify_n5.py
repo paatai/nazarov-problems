@@ -181,7 +181,7 @@ def cell(c):
             B[i] = B.get(i, 0) + 36 * u
             for j, v in z.items(): A[i + j] = A.get(i + j, 0) - 18 * u * v
         return A, B
-    ok &= positive(Fn(plus(comb(c["N1"]), (5, -1), (0, 1))), om, r, R, name="N1"); N1 = min(1 + c["N1"][0], Nb)
+    ok &= positive(Fn(plus(comb(c["N1"]), (5, -1), (0, 1 - mp.mpf(10) ** -12))), om, r, R, name="N1"); N1 = min(1 + c["N1"][0], Nb)
     if "Ntop" in c: return ok and c["Ntop"] >= 1 + c["N1"][0]                           # N <= Ntop for the whole interval of lambda
     ok &= positive(Fn(comb(c["b"]), {0: (1.0, 1.0)}), om, r, R, name="b") and positive(Fn(comb(c["b1"]), {0: (-1.0, -1.0)}), om, r, R, name="b1"); b, bp = c["b"][0], max(0.0, -c["b1"][0])
     if "region" in c: return ok and region(c, r, R, om, H, comb, plus, Upoly, N1, Nb, b)

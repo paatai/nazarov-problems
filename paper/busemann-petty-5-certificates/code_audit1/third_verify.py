@@ -126,9 +126,10 @@ def verify(C, limit=400000):
             cnt += 1
             if cnt > limit: return False, 'too many boxes at %r' % (B,), L, cnt
             m = [(l1 + u1)/2, (l2 + u2)/2, (l3 + u3)/2]; th, t2 = choose(f, *m, gf, gtf); Q = [hull(l1, u1), hull(l2, u2), hull(l3, u3)]; F1, F2, d1, d2 = F.two(*Q, G, Gt, arb(th), arb(t2), True); w1, w2 = F.two(*[arb(y) for y in m], G, Gt, arb(th), arb(t2), False); sp = []
-            for i in range(3): dq = Q[i] - m[i]; e1, e2 = d1[i]*dq, d2[i]*dq; w1 += e1; w2 += e2; sp.append(max(float(e1.upper()), float(e2.upper())))
+            for i in range(3): dq = Q[i] - m[i]; e1, e2 = d1[i]*dq, d2[i]*dq; w1 += e1; w2 += e2; y = [float(e1.upper()), float(e2.upper())]; sp.append(max(y) if math.isfinite(sum(y)) else math.inf)
             if (F1 < 0 or w1 < 0) and (F2 < 0 or w2 < 0): continue
-            i = max(R4[:3], key=lambda i: sp[i] if B[2*i] < m[i] < B[2*i+1] and sp[i] == sp[i] else -1.); p, q = list(B), list(B); p[2*i+1] = m[i]; q[2*i] = m[i]
+            if not all(math.isfinite(y) for y in sp): sp = [B[2*i+1] - B[2*i] for i in range(3)]
+            i = max(R4[:3], key=lambda i: sp[i] if B[2*i] < m[i] < B[2*i+1] else -1.); p, q = list(B), list(B); p[2*i+1] = m[i]; q[2*i] = m[i]
             if p == list(B) or q == list(B): return False, 'box cannot be divided', L, cnt
             st += [tuple(p), tuple(q)]
     return True, ('delta = %g' % dl if C['near'] else '(P)'), L, cnt
