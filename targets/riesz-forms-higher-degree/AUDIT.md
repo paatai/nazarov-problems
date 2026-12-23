@@ -47,4 +47,4 @@ G1 (scope), G2 (integrals and limits belong to the class), G3 (smooth averages),
 A pair rho_1, ..., rho_k, k >= 4, with bounded Riesz energy and oscillating density; three-point proofs that use the growth condition as in (e2) for non-integer s; kernels that are non-negative for positive measures only.
 
 ## Record
-Recorded on 22 December 2026, 06:39 PT. All statuses unchanged. The five sheets are edited by another worker, who has other changes in progress; at the time of this record none of them contained the text.
+Recorded on 22 December 2026, 06:39 PT. All statuses unchanged. The five sheets are edited by another worker, who has other changes in progress; at the time of this record none of them contained the text. *(Later on the same day: the sheet N041 got the complete text and N037, N045, N050 a short version. N056 was solved at 09:05 PT with kernels other than the Riesz kernels; its sheet refers to N041 for the obstruction.)*
