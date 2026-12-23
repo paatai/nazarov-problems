@@ -193,6 +193,25 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N235 | solved | Nazarov's forced energy-preserving chain (dyadic model with ratio 1) is bounded in L^∞, uniformly in time, by an absolute constant; the value 100 is not proved | solved: yes, with an absolute constant. For the chain u_0′ = f(t) − u_0u_1, u_j′ = u_{j−1}² − u_ju_{j+1} (j ≥ 1) there is an absolute constant C such that u_j(t) ≤ C for all j ≥ 0 and t ≥ 0, for every measurable f with 0 ≤ f ≤ 1 and all data 0 ≤ u_j(0) ≤ 1. … | [A uniform bound for Nazarov's forced energy-preserving chain](paper/energy-chain/main.pdf) |
 | N237 | disproved | Weak (1,1) bound for the fancy maximal function | answer NO: let M(x) be the supremum over t > 0 of the sum over k of the averages of f_k ≥ 0 over the intervals (x − λ_k t, x + λ_k t); there is no absolute constant C with \|{M > y}\| ≤ C Σ‖f_k‖₁/y. For every A a partition of [0,1) into sets E_t with f_t = … | [The fancy maximal function is not of weak type (1,1): an answer to a question of F. Nazarov](paper/nazarov-q9/main.pdf) |
 
+**Verified results on problems that the literature has solved.** These problems count as solved by others, not by this project. The targets below contain results of this project on them that passed both checks: another proof, an addition, a remark on a special case, or a partial result from the time before the solution was found. The sheets give the credits and say what is new.
+
+- `targets/bergman-angular-mass/` — N062: Bergman functions with f(0) = 0: every sector with vertex 0 carries a fixed part of ∫\|f\|dA, without univalence; the Ortel–Smith conjecture on extremal dilatations
+- `targets/bergman-angular-mass-2/` — N062: Bergman functions with f(0) = 0: every sector with vertex 0 carries a fixed part of ∫\|f\|dA, without univalence; the Ortel–Smith conjecture on extremal dilatations
+- `targets/buoyancy-homothety-planar/` — N123: Origin-symmetric planar convex bodies that are homothetic to one of their bodies of flotation are ellipses
+- `targets/burkholder-heat-flow/` — N016: Burkholder's function can be used for the Beurling–Ahlfors transform without subordination, and gives the sharp norm p − 1
+- `targets/convex-body-domination/` — N032: Scalar sparse domination implies convex body domination
+- `targets/fiid-colouring-2/` — N193: Factor-of-i.i.d. colourings of the d-regular tree: asymptotically d/ln d colours are needed and suffice; the exact number is known only for d = 3, 4, 6, 7, 10 (3, 3, 4, 4, 5 colours)
+- `targets/fiid-three-colouring/` — N193: Factor-of-i.i.d. colourings of the d-regular tree: asymptotically d/ln d colours are needed and suffice; the exact number is known only for d = 3, 4, 6, 7, 10 (3, 3, 4, 4, 5 colours)
+- `targets/flotation-homothety/` — N123: Origin-symmetric planar convex bodies that are homothetic to one of their bodies of flotation are ellipses
+- `targets/flotation-homothety-revolution/` — N123: Origin-symmetric planar convex bodies that are homothetic to one of their bodies of flotation are ellipses
+- `targets/ginibre-lattice-matching/` — N063: Matching and transport to the GEF zeros and to the Ginibre process with tails exp(−cR⁴)
+- `targets/invariant-colouring-gap/` — N194: A Cayley graph with chromatic number χ need not have an invariant random proper χ-colouring; on the free group F₂ every pair 3 ≤ χ ≤ χ_inv occurs
+- `targets/landis-split-potentials/` — N097: Landis' conjecture for real potentials in the plane: the exponential form (decay e^{−C\|x\|}) is false, the weak form (decay exp(−\|x\|^{1+ε})) is true; N098: Landis' conjecture for real potentials is false in dimensions n ≥ 3: a nonzero solution of Δu + Vu = 0 with bounded V can decay like exp(−c\|x\|^{4/3})
+- `targets/lp-boundary/` — N218: Convergence time of ℓ^p-relaxation with boundary values: the conjectured bound C_p n^{β_p} log(1/ε)
+- `targets/p-harmonic-relaxation-2/` — N218: Convergence time of ℓ^p-relaxation with boundary values: the conjectured bound C_p n^{β_p} log(1/ε)
+- `targets/scalar-to-convex-body/` — N032: Scalar sparse domination implies convex body domination
+- `targets/separated-bumps/` — N020: Separated bump theorem: two one-sided Orlicz bump conditions imply the two-weight bound for every Calderón–Zygmund operator, for all Young functions Φ with ∫^∞ dt/Φ(t) < ∞; N021: The ε-condition in the one-sided bump theorem of Nazarov, Reznikov and Volberg can be removed: convexity of Φ and ∫^∞ dt/Φ(t) < ∞ suffice
+
 ## 3. Confirmed open
 
 0 problems are still open in the literature as of December 2026 and have no verified result here; 0 are partially solved by others; 0 have an unclear status. Each has a problem sheet (`problems/<id>/problem.pdf`) and an openness record in OPEN_STATUS.md.
@@ -203,38 +222,23 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 
 ## 4. What failed, or remains open after an attack
 
-These targets were attacked (a locked note and at least one constructor pass) without a verified answer. For some of the problems named here another target gave a verified result later (Section 2), and `targets/landis-split-potentials/` contains a verified remark on a special class of potentials in N097 and N098 (both problems are now solved in the literature). The attack records, including refuted claims and the smallest missing lemmas, are in `targets/<slug>/` (`NOTE.md`, `constructor_*.md`, `AUDIT.md`). In addition, many verified results are partial: the open part of each is stated in its paper and in the table above.
+These targets were attacked (a locked note and at least one constructor pass) without a verified answer. For some of the problems named here another target gave a verified result later (Section 2). The attack records, including refuted claims and the smallest missing lemmas, are in `targets/<slug>/` (`NOTE.md`, `constructor_*.md`, `AUDIT.md`). In addition, many verified results are partial: the open part of each is stated in its paper and in the table above.
 
 - `targets/ad-regular-zbar-kernel-4/` — N053: AD-regular purely unrectifiable sets and the kernel z̄/z²: an example would have to be far from lines over arbitrarily long ranges of scales; the question of Jaye and Nazarov stays open
 - `targets/basin-neighbour-tails/`
-- `targets/bergman-angular-mass/` — N062: Bergman functions with f(0) = 0: every sector with vertex 0 carries a fixed part of ∫\|f\|dA, without univalence; the Ortel–Smith conjecture on extremal dilatations
-- `targets/bergman-angular-mass-2/`
-- `targets/boltzmann-shock-profiles-2/`
 - `targets/bonnesen-constant-2/` — N109 (answered by another target, see Section 2): Two non-congruent convex bodies in ℝ³, near the ball, can have the same areas of maximal sections and of projections in every direction (Bonnesen's question of 1929; also in every odd dimension); N110: Constant maximal sections and projections (Bonnesen): open; some non-balls in ℝ³ have both outside a small set of directions; with chords (question of Gardner) or sections through a point, only balls
-- `targets/buoyancy-homothety-planar/`
-- `targets/burkholder-heat-flow/`
 - `targets/busemann-petty-8-large-n/` — N113: The eighth Busemann-Petty problem (partial): the answer is yes for n = 3, 4, 5, 6 and all n ≥ n₀ (n₀ absolute, not computed), and for bodies of revolution in every n ≥ 3; open for 7 ≤ n < n₀
-- `targets/cauchy-pv-zero-density/`
 - `targets/conditional-gauge-proof/` — N174 (answered by another target, see Section 2): Reverse Jensen inequality for the conditional gauge - a proof by an explicit supermartingale
-- `targets/convex-body-domination/` — N032: Scalar sparse domination implies convex body domination
 - `targets/dense-random-spectra/` — N127 (answered by another target, see Section 2): Λ(p)-sets and uniform log-integrability: conjecture disproved as printed for p > 4 (log-integrability does not imply Λ(p−ε)); open: the implication from Λ(p)-sets for all p, and both for p ≤ 4; N233: Zygmund-type inequality for random sparse spectra: holds for many classes of sets E; for few terms equivalent to a deterministic small-ball estimate on tori; open in general
 - `targets/distributional-uncertainty-4/` — N130: One-sided uncertainty in distribution: with one tail condition the sharp constant in the e^(Cab) form is 4π²; a sharp one-sided Morgan theorem with one condition in distribution; N134: Semi-one-sided uniqueness: the logarithm can be removed in special cases, among them spectral sets of short intervals at lacunary distances
 - `targets/endotactic-planar/`
-- `targets/fiid-colouring-2/`
-- `targets/fiid-three-colouring/`
-- `targets/flotation-homothety/` — N123: Origin-symmetric planar convex bodies that are homothetic to one of their bodies of flotation are ellipses
-- `targets/flotation-homothety-revolution/`
-- `targets/ginibre-lattice-matching/`
 - `targets/hciz-stable-nonvanishing/` — N125 (answered by another target, see Section 2): Exponential sums with n complex frequencies in the unit disc have at most n − 1 + Cr zeros in every disc of radius r, with an absolute constant C
 - `targets/homogeneous-czo-wolff/` — N056 (answered by another target, see Section 2): If all operators with odd homogeneous kernels of non-integer degree −s are bounded on L²(μ), the Wolff energy condition holds, for every d and 1 < s < d; finitely many kernels suffice
-- `targets/invariant-colouring-gap/`
 - `targets/jacobi-higher-order-criterion/` — N149: Jacobi counterpart of Simon's higher-order Szegő conjecture: exact if A(±2) ≠ 0 and interior zeros have order ≤ 4 or dj ∈ ℓ⁶; on the circle, Lukic's conjecture is true for multiplicities ≤ 2 or α ∈ ℓ⁶
 - `targets/lambda-p-log-integrability-2/` — N127 (answered by another target, see Section 2): Λ(p)-sets and uniform log-integrability: conjecture disproved as printed for p > 4 (log-integrability does not imply Λ(p−ε)); open: the implication from Λ(p)-sets for all p, and both for p ≤ 4; N130: One-sided uncertainty in distribution: with one tail condition the sharp constant in the e^(Cab) form is 4π²; a sharp one-sided Morgan theorem with one condition in distribution; N132: Quantitative Zygmund theorem for a union of two spectra: the constant depends only on the measure of E if this measure is larger than 1/2; open for smaller sets
 - `targets/lambda-p-log-integrability-3/` — N127 (answered by another target, see Section 2): Λ(p)-sets and uniform log-integrability: conjecture disproved as printed for p > 4 (log-integrability does not imply Λ(p−ε)); open: the implication from Λ(p)-sets for all p, and both for p ≤ 4; N128 (answered by another target, see Section 2): Havin's question: a function whose spectrum has distinct differences and whose logarithm is not integrable; N132: Quantitative Zygmund theorem for a union of two spectra: the constant depends only on the measure of E if this measure is larger than 1/2; open for smaller sets; N133: Quantitative Zygmund theorem: the power 2 of 1/\|E\| holds without loss; the power 1, up to one logarithm, for unions of K arcs, bounded spectra, and arcs with small holes at any number of scales
-- `targets/landis-split-potentials/`
 - `targets/leja-complex-4/`
 - `targets/local-asymmetry-smooth/` — N084: The positivity set of a Laplace eigenfunction on a real-analytic manifold of dimension n ≥ 3 fills at least a(log λ)^(1−n) of every ball that it meets near the centre; the order is sharp
-- `targets/lp-boundary/` — N218: Convergence time of ℓ^p-relaxation with boundary values: the conjectured bound C_p n^{β_p} log(1/ε)
 - `targets/natural-upper-tail-high-dim/` — N095 (answered by another target, see Section 2): Number of nodal components, m ≥ 2: exponential concentration at the natural speed for Kostlan and trigonometric ensembles, band-limited ones on round spheres, Bargmann–Fock and other stationary fields
 - `targets/neighbour-tail-order/` — N064 (answered by another target, see Section 2): Length of the gradient curve from a point to its zero (Gaussian entire function): the tail is exp(−Θ(R^(3/2) (log R)^(1/4))); N066: Number of neighbouring basins in the gradient-flow partition of the plane by zeros of the Gaussian entire function: the tail lies between exp(−C N^(7/5)) and C exp(−cN)
 - `targets/neighbour-tail-upper/` — N066: Number of neighbouring basins in the gradient-flow partition of the plane by zeros of the Gaussian entire function: the tail lies between exp(−C N^(7/5)) and C exp(−cN)
@@ -242,19 +246,13 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/nodal-concentration-log/` — N087 (answered by another target, see Section 2): Exponential concentration of the number of nodal domains of random spherical harmonics: the optimal exponent of ε is 1, up to a power of log(1/ε) (before: 15); N225: Variance of the number of components of level sets of Gaussian fields: volume order for bounded spectral densities, larger orders in general, also for nodal sets of isotropic fields
 - `targets/nodal-small-diameter-components/`
 - `targets/one-sided-distribution/` — N127 (answered by another target, see Section 2): Λ(p)-sets and uniform log-integrability: conjecture disproved as printed for p > 4 (log-integrability does not imply Λ(p−ε)); open: the implication from Λ(p)-sets for all p, and both for p ≤ 4; N130: One-sided uncertainty in distribution: with one tail condition the sharp constant in the e^(Cab) form is 4π²; a sharp one-sided Morgan theorem with one condition in distribution
-- `targets/p-harmonic-relaxation-2/`
 - `targets/packing-cantor-sums-3/` — N191: Positive packing measure of C_a + C_b for almost every pair and for generic b, also for very Liouville ratios
-- `targets/pv-cauchy-measures-2/`
-- `targets/pv-cauchy-measures-3/`
 - `targets/random-sparse-zygmund-3/` — N133: Quantitative Zygmund theorem: the power 2 of 1/\|E\| holds without loss; the power 1, up to one logarithm, for unions of K arcs, bounded spectra, and arcs with small holes at any number of scales; N233: Zygmund-type inequality for random sparse spectra: holds for many classes of sets E; for few terms equivalent to a deterministic small-ball estimate on tori; open in general
 - `targets/random-sparse-zygmund-4/`
 - `targets/random-spectra-flat/` — N127 (answered by another target, see Section 2): Λ(p)-sets and uniform log-integrability: conjecture disproved as printed for p > 4 (log-integrability does not imply Λ(p−ε)); open: the implication from Λ(p)-sets for all p, and both for p ≤ 4; N132: Quantitative Zygmund theorem for a union of two spectra: the constant depends only on the measure of E if this measure is larger than 1/2; open for smaller sets; N233: Zygmund-type inequality for random sparse spectra: holds for many classes of sets E; for few terms equivalent to a deterministic small-ball estimate on tori; open in general
 - `targets/riesz-square-function-all-pairs/`
 - `targets/salem-lp/` — N232: A trigonometric polynomial with arbitrarily large gaps can have almost all of its L^p mass (0 < p < 2) on an arbitrarily short arc: there is no Salem–Ingham inequality in L^p
-- `targets/scalar-to-convex-body/`
-- `targets/separated-bumps/`
 - `targets/sqg-gradient-growth-5/` — N165: Critical SQG equation: for data of size M the gradient can grow by a factor M^α for every α < 2/3, on the torus and on the plane
-- `targets/trace-reconstruction-worst-case/`
 - `targets/turan-measurable-holes/` — N133: Quantitative Zygmund theorem: the power 2 of 1/\|E\| holds without loss; the power 1, up to one logarithm, for unions of K arcs, bounded spectra, and arcs with small holes at any number of scales; N233: Zygmund-type inequality for random sparse spectra: holds for many classes of sets E; for few terms equivalent to a deterministic small-ball estimate on tori; open in general; N234: Turán lemma with exponent B(\|E\|)n, B(0+) = 0, for small exceptional sets: yes for unions of o(1/\|E\|) intervals and for spread o(n/\|E\|²); open in general
 - `targets/u-large-bessel/` — N139 (answered by another target, see Section 2): U(𝕋) solves the coefficient problem for every Bessel system with ∫\|ψ_j\| ≥ β; so does every space that approximates bounded functions in L² at a power cost; N140 (answered by another target, see Section 2): H-infinity is large in H-2 (Nazarov coefficient problem for Bessel systems); N141: Nazarov's duality conjecture for large spaces is true in every Banach space up to a power of a logarithm, and without loss if the span of the system in X* is 2-uniformly PL-convex; open in general; N142: Finite subsystems decide Nazarov's coefficient problem in every Banach space up to a power of a logarithm, and without loss if the span of the system in X* is 2-uniformly PL-convex; open in general
 

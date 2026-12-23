@@ -39,6 +39,25 @@ def first_sentence(text, limit=260):
     return cut[: cut.rfind(" ")] + " …"
 
 
+def named_targets(problem):
+    """Target folders named in the index entry or on the sheet of a problem (many problems have several)."""
+    names = {problem["target"]} if problem.get("target") else set()
+    for tex in glob.glob(os.path.join(ROOT, "problems", problem["id"] + "-*", "problem.tex")):
+        # Sheets write "targets/\allowbreak name-\allowbreak rest"; TeX ignores the spaces after \allowbreak.
+        sheet = re.sub(r"\\allowbreak\s*", "", open(tex, encoding="utf-8").read().replace("\\_", "_"))
+        names |= set(re.findall(r"targets/([A-Za-z0-9-]+)", sheet))
+    return names
+
+
+def has_verified_result(slug):
+    """True if the audit record says that a result of the target passed both checks."""
+    path = os.path.join(ROOT, "targets", slug, "AUDIT.md")
+    if not os.path.exists(path):
+        return False
+    return bool(re.search(r"(?<!not )\bVERIFIED\b|[Vv]erified \(passed hostile audit|\*\*Blind reconstruction A[^\n]*\bVALID\b",
+                          open(path, encoding="utf-8").read()))
+
+
 def main():
     data = yaml.safe_load(open(os.path.join(ROOT, "problems.yaml")))
     probs = data["problems"] if isinstance(data, dict) else data
@@ -47,13 +66,13 @@ def main():
     n_solved = sum(p.get("result") == "solved" for p in by_disk["solved"])
     n_disproved = sum(p.get("result") == "disproved" for p in by_disk["solved"])
 
-    targets_verified = {p.get("target") for p in probs if bi.disk(p) in ("solved", "partial") and p.get("target")}
-    # Many problems have several targets; the further ones are named in the audit record of the problem sheet.
-    for p in probs:
-        if bi.disk(p) in ("solved", "partial"):
-            for tex in glob.glob(os.path.join(ROOT, "problems", p["id"] + "-*", "problem.tex")):
-                sheet = open(tex, encoding="utf-8").read().replace("\\_", "_").replace("\\allowbreak", "")
-                targets_verified |= set(re.findall(r"targets/([A-Za-z0-9-]+)", sheet))
+    targets_verified = {t for p in by_disk["solved"] + by_disk["partial"] for t in named_targets(p)}
+    # Verified results on problems that count as solved in the literature: not in the table of Section 2, but not failures either.
+    also_verified = {}
+    for p in by_disk["known"]:
+        for t in named_targets(p) - targets_verified:
+            if has_verified_result(t):
+                also_verified.setdefault(t, []).append(p["id"])
     papers = []
     for slug in sorted(os.listdir(os.path.join(ROOT, "paper"))):
         pdf = os.path.join(ROOT, "paper", slug, "main.pdf")
@@ -66,7 +85,7 @@ def main():
     attacked_open = []
     for slug in sorted(os.listdir(os.path.join(ROOT, "targets"))):
         d = os.path.join(ROOT, "targets", slug)
-        if not os.path.isdir(d) or slug in targets_verified:
+        if not os.path.isdir(d) or slug in targets_verified or slug in also_verified:
             continue
         note = os.path.join(d, "NOTE.md")
         text = open(note).read() if os.path.exists(note) else ""
@@ -131,6 +150,16 @@ def main():
         L.append(f"| {p['id']} | {p.get('result', '')} | {bi.esc(p.get('short_title') or p.get('title'))} | "
                  f"{bi.esc(first_sentence(p.get('our_status', '')))} | {paper} |")
     L.append("")
+    titles = {p["id"]: p.get("short_title") or p.get("title") for p in probs}
+    if also_verified:
+        L.append("**Verified results on problems that the literature has solved.** These problems count as solved by others, not by this "
+                 "project. The targets below contain results of this project on them that passed both checks: another proof, an addition, "
+                 "a remark on a special case, or a partial result from the time before the solution was found. The sheets give the credits "
+                 "and say what is new.")
+        L.append("")
+        for slug in sorted(also_verified):
+            L.append(f"- `targets/{slug}/` — " + "; ".join(f"{i}: {bi.esc(titles[i])}" for i in sorted(also_verified[slug])))
+        L.append("")
     L.append("## 3. Confirmed open")
     L.append("")
     L.append(f"{len(open_by_lit['STILL OPEN'])} problems are still open in the literature as of December 2026 and have no verified "
@@ -144,12 +173,10 @@ def main():
     L.append("## 4. What failed, or remains open after an attack")
     L.append("")
     L.append("These targets were attacked (a locked note and at least one constructor pass) without a verified answer. For some of the problems "
-             "named here another target gave a verified result later (Section 2), and `targets/landis-split-potentials/` contains a verified "
-             "remark on a special class of potentials in N097 and N098 (both problems are now solved in the literature). The attack records, including refuted claims and the smallest missing "
+             "named here another target gave a verified result later (Section 2). The attack records, including refuted claims and the smallest missing "
              "lemmas, are in `targets/<slug>/` (`NOTE.md`, `constructor_*.md`, `AUDIT.md`). In addition, many verified results are partial: "
              "the open part of each is stated in its paper and in the table above.")
     L.append("")
-    titles = {p["id"]: p.get("short_title") or p.get("title") for p in probs}
     answered = {p["id"] for p in by_disk["solved"]}
     for slug, ids, status in attacked_open:
         named = "; ".join(f"{i}{' (answered by another target, see Section 2)' if i in answered else ''}: {bi.esc(titles.get(i, ''))}"
