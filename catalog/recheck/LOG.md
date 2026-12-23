@@ -1512,3 +1512,4 @@ After the end of the run. No new result; no status and no count changed; no theo
 - **N116:** `barker-larman-counterexample` names the theorem of Gorkavyy and Kalinin (2015) on convex polygons in the hyperbolic plane.
 - **N052, `targets/reflectionless-square-function/AUDIT.md`:** the blind reader corrected two statements about his own work (when he compared three quoted lemmas with the source, and when he searched the literature). No proof and no verdict changes.
 - **N058, `targets/square-function-sio-direct/AUDIT.md`:** an erratum that says that nothing is proved for s > 1 is outdated since Part 2.
+- **N138, `targets/mps-critical-length/AUDIT.md`** (added a few minutes later): the blind reader of part A5 had seen the first part of the sheet N138 in an earlier literature sweep. He had disclosed it in the morning, and the record did not say so. No verdict changes.
