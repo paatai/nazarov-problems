@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Sweep 5, letter B: N062–N107, N183, N210–N219, N225, N235 (22 December 2026)
 
-First version, 16:26 PT: stage 1. Stage 2 (arXiv listing of 23 December) follows after 17:05 PT. All times Pacific.
+First version, 16:24 PT: stage 1. Stage 2 (arXiv listing of 23 December) follows after 17:05 PT. All times Pacific.
 
 ## 0. Result so far
 
@@ -16,8 +16,8 @@ First version, 16:26 PT: stage 1. Stage 2 (arXiv listing of 23 December) follows
 | Works citing the source (Duminil-Copin, Kesten, Nazarov, Peres, Sidoravicius 2020) | two citation indexes | 6 and 9 works, none since 2023; none on self-avoiding or undirected paths |
 | Works citing Jacquet (2023, 2025), Nakajima, Lacoin, Garet–Gouéré–Marchand, Balister–Bollobás–Riordan, Verges, since January 2026 | 7 papers | 20 works; none counts maximal or open paths |
 | arXiv, all years | 32 queries (self-avoiding with last passage, maximal, greedy lattice paths, percolation cluster, random environment; number of open, maximal, optimal, longest paths; pattern theorem; enhancements) | no hit |
-| Complete lists since October 2026: arXiv (57,100 texts and records), hexagonmath.org, Zenodo, other collections, together 150,675 records | 18 patterns | no hit |
-| hexagonmath.org, new since sweep 4 | 306 works until 16:08 PT | no hit |
+| Stored lists: arXiv since 1 September (39,333), Zenodo (49,853), aiXiv (17,767), HAL since March (12,440), hexagonmath.org (8,047), three smaller collections; together 150,675 records until 21–22 December | 18 patterns | no hit |
+| hexagonmath.org, new works and new versions since sweep 4 | 306 until 16:08 PT | no hit |
 | Zenodo and all other repositories (through DataCite) since January 2026 | 13 | no hit |
 | HAL, Crossref preprints, figshare, OSF, GitHub, MathOverflow, web search | 5, 3, 3, 3, 3, 8, 2 | no hit |
 
