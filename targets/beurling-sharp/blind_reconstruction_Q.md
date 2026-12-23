@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction Q (target beurling-sharp): the largest level sets for an arbitrary sequence of degrees, Q1–Q4
 
-22 December 2026, times in PT. Start 15:59.
+22 December 2026, times in PT. Start 15:59. First version with all proofs 16:09; after it only the literature section, one remark in Section 3 and wording were added.
 
 ## 0. Verdicts
 
@@ -13,7 +13,7 @@ Curated by Paata Ivanisvili
 | **Q3** | **VALID**, complete proof from Theorems 1 (1), 4 and Q1 | 1 | 3 |
 | **Q4** | **CORRECT ONLY WITH A QUALIFICATION.** It is right for the two one-step functions. It is not right as a statement about M_j: the recursion of Q1 is one for the numbers ρ_j, not for M_j, and b_j is in general not comparable with a_j (proved in 4.2). Corrected wording in 4.4 | 1 | 4 |
 
-**Files read.** The rules, `blind_statements_Q.md` (md5 8326f5702bc8599ca7b718118807af13), and of the sheet N148 only: the statement of the problem, the paragraph "Setting" (definitions), and the statements of Theorem 1 and Theorem 4. To find these places I printed the line numbers of the headings (cut to 150 characters); so I saw the first words of the statements of Theorems 2 and 3 and of the proofs, and nothing of "What remains" except its first three words. No other file of the target folder was opened and the folder was not listed. I had no earlier part in N148.
+**Files read.** The rules, `blind_statements_Q.md` (md5 8326f5702bc8599ca7b718118807af13), and of the sheet N148 only: the statement of the problem, the paragraph "Setting" (definitions), and the statements of Theorem 1 and Theorem 4. To find these places I printed the line numbers of the headings (cut to 150 characters); so I saw the first words of the statements of Theorems 2 and 3 and of the proofs. A search for the place of "What remains", which I wanted to avoid, showed me its first words, "Two-sided bounds", and nothing else of it. No other file of the target folder was opened and the folder was not listed. I had no earlier part in N148.
 
 *Notation.* L_j(f) = {|f| ≤ e^{−βn_j}}; M_j is nonincreasing in j, because L_{j+1}(f) ⊂ L_j(f). In Q2–Q4 c ∈ (0,1) is one absolute constant that serves in Theorem 4 and in (S1).
 
@@ -79,35 +79,37 @@ By (2.1), A_{s+1} ≥ cβ min(H,e^{A_s/2})A_s ≥ 4KA_s, while log N_{s+1} ≤ 2
 
 because H^{s−s_1} ≤ N_s/N_{s_1}. If i_s ≤ j < i_{s+1}, then n_j < HN_s and a_j ≥ A_s. So liminf log a_j/log n_j ≥ 1−κ. H can be taken as large as we like, so liminf log a_j/log n_j ≥ 1. With the upper bound, a_j = n_j^{1+o(1)}. ∎
 
-(The factor cβ is lost once in each step. For this reason one must pass to a subsequence with large ratios: with R_j ≥ 2 only, a loss in every step would cost a power of n_j.)
+(All numbers in this proof, i_0, s_1 and N_{s_1}, are bounded in terms of β, K, H and n_1. So the o(1) depends only on β, K, n_1 and n_j, not on the sequence. The factor cβ is lost once in each step. For this reason one must pass to a subsequence with large ratios: with R_j ≥ 2 only, a loss in every step would cost a power of n_j.)
 
 ## 4. Q4
 
 **4.1. What is right: the two one-step functions.** For x > 0, R ≥ 2 let U(x) = min(Rx, x+3+32βe^x) if R ≥ 80βe^x and U(x) = Rx otherwise, and let V(x) be the larger one of cβ min(R,e^{x/2})x and cβ min(R,e^x). Then b_{j+1} = U(b_j), and a_{j+1} ≥ V(a_j) if M_j ≤ cβ², R_j ≥ 8. For e^{−x} ≤ cβ² and R ≥ 8:
-- R ≤ e^{x/2}: U ≤ Rx = V/(cβ)·1, more precisely V ≥ cβRx; so U/V ≤ 1/(cβ).
+- R ≤ e^{x/2}: U ≤ Rx and V ≥ cβRx; so U/V ≤ 1/(cβ).
 - e^{x/2} < R < 80βe^x: V ≥ cβ min(R,e^x) ≥ cβR/80 and x < 2log R; so U/V ≤ 160 log R/(cβ).
 - R ≥ 80βe^x, R > e^{x/2}: U ≤ (4+32β)e^x and V ≥ cβ min(1,80β)e^x; so U/V ≤ C/β².
 
 So for the same argument the functions agree up to a factor that depends only on β, except in the window e^{x/2} ≤ R ≤ 80βe^x, where a factor C log R/β remains. For 2 ≤ R_j < 8 Q2 says nothing, but a_{j+1} ≥ a_j is trivial, and U(x) ≤ 8x. In this sense the summary is correct. The factors concern log(1/M), not M.
 
-**4.2. What is not right: a statement about M_j.** Q1 gives a_{j+1} ≤ b_{j+1} = U(b_j), and not a_{j+1} ≤ C_βU(a_j). To get the latter, one would have to start from an extremal function for M_j, whose level set need not contain an interval of comparable length. Nothing in Q1 or Q2 does this. And b_j cannot be replaced by a_j:
+**4.2. What is not right: a statement about M_j.** Q1 gives a_{j+1} ≤ b_{j+1} = U(b_j), and not a_{j+1} ≤ C_βU(a_j). To get the latter, one would have to start from a nearly extremal function for M_j, and it is not known (to me) whether its level set contains an interval of comparable length. Nothing in Q1 or Q2 does this. And b_j cannot be replaced by a_j:
 
-**Proposition.** *Let β ≤ 1/30, j_0 = ⌊1/(15β)⌋ (so j_0 ≥ 2), and let R_j ≥ 80e^{b_j} for all j, so that b_{j+1} = b_j+3+32βe^{b_j}. Then a_j ≤ b_{j−j_0+1} for all j ≥ j_0. In particular b_j/a_j ≥ b_j/b_{j−1} → ∞.*
+**Proposition.** *Let β ≤ 1/30, j_0 = ⌊1/(15β)⌋ (so j_0 ≥ 2), and let R_j ≥ 80e^{b_j} for all j, so that b_{j+1} = b_j+3+32βe^{b_j}. Then a_j ≤ b_{j−j_0+1} for all j ≥ j_0. In particular, for large j, a_j > 0 (by 3.1) and b_j/a_j ≥ b_j/b_{j−1} → ∞.*
 *Proof.* Use Theorem 1 (2) for λ′_n = βn_i+2 (n_i ≤ n < n_{i+1}) and Λ′ = βn_{j_0}+2. As βn_i ≥ 5 and Σ_{n≥N}n^{−2} ≤ 1.003/N for N ≥ 480, S(Λ′) ≤ Σ_{i≤j_0}1.4βn_i·1.003/n_i ≤ 1.405βj_0 ≤ 1/10. So there is g_0 with ‖g_0‖ = 1, E_n(g_0) ≤ e^{−2}e^{−βn_i} for n ≥ n_i, and |g_0| ≤ e^{−2}e^{−βn_{j_0}} on the arc |x−π| ≤ π/2. We may assume that g_0 is real (multiply by a constant such that g_0 = 1 at some point, and take the real part). Let g be its best approximation in 𝒯_{n_{j_0}}; |g| ≤ 0.271e^{−βn_{j_0}} on the arc. Now make the steps B of 1.3 at the point π, starting with g at the index j_0 and with b′_{j_0} = 1, that is b′_j = b_{j−j_0+1} (they are allowed, because b′_j ≤ b_j): g_{j_0} = g, g_{j+1} = g_j(1−φ_{j+1}(·−π)). As in 1.3, |g_j| ≤ 0.271e^{−βn_j} for |x−π| ≤ e^{−b′_j}, and ‖g_{j+1}−g_j‖ ≤ 0.271e^{−βn_j}. So for j ≥ j_0: ‖g_j‖ ≥ 0.99; E_{n_i}(g_j) ≤ 0.28e^{−βn_i} for i ≥ j_0; and E_{n_i}(g_j) ≤ ‖g_j−g‖+‖g−g_0‖+E_{n_i}(g_0) ≤ 0.15e^{−βn_i} for i < j_0. Hence g_j/‖g_j‖ ∈ 𝓕 and M_j ≥ 2e^{−b′_j}. ∎
 
-So the constant factors in the exponent are not harmless: at a step with b_{j+1} ≈ 32βe^{b_j} a factor in b_j becomes a power in e^{b_j}. From Q1 and Q2 alone the quotient of the upper and the lower bound for a_j is unbounded as j → ∞, for every β.
+So the constant factors in the exponent are not harmless: at a step with b_{j+1} ≈ 32βe^{b_j} a factor in b_j becomes a power in e^{b_j}. For very large gaps the quotient of the upper and the lower bound for a_j that follow from Q1 and Q2 is unbounded as j → ∞, for every β.
 
 I neither proved nor refuted a_{j+1} ≤ C_βU(a_j) for the true numbers a_j.
 
 **4.3. What does follow about M_j.** (a) For moderate gaps, Q3. (b) For very large gaps M_j is known up to a bounded shift of the index: *if R_j ≥ 80e^{b_j} for all j, there is s = s(β) with* b_{j−s} ≤ a_j ≤ b_j *for j > s.* Proof: let D = D(β) satisfy cβe^D ≥ 36+D and e^{−D} ≤ cβ². By 3.1 there is s = s(β) with a_j ≥ 1+D for j ≥ 1+s. Then a_{j+s} ≥ b_j+D for all j ≥ 1: this holds for j = 1, and since e^{a_{j+s}} ≤ e^{b_{j+s}} ≤ R_{j+s}, Q2 gives a_{j+s+1} ≥ cβe^{a_{j+s}} ≥ cβe^De^{b_j} ≥ (36+D)e^{b_j} ≥ b_j+3+32βe^{b_j}+D = b_{j+1}+D. ∎
 
-**4.4. Corrected wording.** "The upper bounds b_j of Q1 and the numbers a_j = log(1/M_j) satisfy b_{j+1} = U_j(b_j) and (if M_j ≤ cβ², R_j ≥ 8) a_{j+1} ≥ V_j(a_j), where the explicit functions U_j and V_j agree up to a factor that depends on β only, except for arguments x with e^{x/2} ≤ R_j ≤ Ce^x, where they agree up to a factor C_βlog R_j. This does not determine a_j up to a factor, since a_j ≤ b_j is the only relation between the two sequences and errors are exponentiated in the steps with R_j ≥ Ce^{a_j}; it gives a_j = n_j^{1+o(1)} for moderate gaps, and a_j up to a bounded shift of the index for very large gaps."
+**4.4. Corrected wording.** "The upper bounds b_j of Q1 and the numbers a_j = log(1/M_j) satisfy b_{j+1} = U_j(b_j) and (if M_j ≤ cβ², R_j ≥ 8) a_{j+1} ≥ V_j(a_j), where the explicit functions U_j and V_j agree up to a factor that depends on β only, except for arguments x with e^{x/2} ≤ R_j ≤ Ce^x, where they agree up to a factor C_βlog R_j. This does not determine a_j up to a factor, since a_j ≤ b_j is the only relation between the two sequences that Q1 and Q2 give, and errors are exponentiated in the steps with R_j ≥ Ce^{a_j}; it gives a_j = n_j^{1+o(1)} for moderate gaps, and a_j up to a bounded shift of the index for very large gaps."
 
 ## 5. Tests (evidence only, `code_blind_Q/check_Q.py`, output `check_Q.txt`)
 
 - *1.2, 1.3:* six steps B with β = 1, 0.5, 0.05 (one of them a second step, R = 16909, b from 8.3 to 6775), in 60 digits on 120 points each: (i), (ii), the bound for the difference and (★) hold, with much room.
 - *4.1* with c = 1, 40000 random (β,x,R): β²U/V ≤ 35 outside the window, βU/(V log R) ≤ 59 in it.
 
-## 6. Literature
+## 6. Literature (searched 16:10–16:12, after the first version was on file; six arXiv queries, one web search; no result came from a copy of this repository)
 
-To be done after this version.
+- A. Borichev, F. Nazarov, M. Sodin, *Lower bounds for quasianalytic functions, II. The Bernstein quasianalytic functions*, arXiv:math/0301217 (Math. Scand.), the source of the sheet; read in the extracts of the search result. Theorem A there: if R_j → ∞, the quotient of log|{|f| ≤ E*_{n_{j+1}}}| and log|{|f| ≤ E*_{n_j}}| tends to ∞. This is a qualitative form of Q2 for one function. Theorem B there: for given φ, ψ → 0 there are a function *and a sequence* (n_j) with E_{n_j}(f) ≤ ψ(n_j) and |f| ≤ e^{−n_j} for |x| ≤ φ(n_j). In Q1 the sequence is given, and the size of the level set depends on it.
+- Polynomials as in 1.2 are standard ("fast decreasing polynomials", Ivanov and Totik; the search gave only later papers on them).
+- I found nothing on the largest level sets M_j for a given sequence, and no two-sided bound for them. *Verdict:* Q1–Q3 are new as far as this very short search can tell.

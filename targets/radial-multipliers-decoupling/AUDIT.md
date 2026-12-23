@@ -6,7 +6,7 @@ Curated by Paata Ivanisvili
 - **N157** (recorded 00:42 PT, 22 Dec): the characterization of radial L^p multipliers, all d ≥ 2, all 1 < p < 2d/(d+1).
 - **N160, N159, N219** (partial since 00:42 PT, solved since 04:12 PT, 22 Dec): Sph(p,d) holds iff 1 ≤ p < 2d/(d+1); the cone multiplier conjecture and its weak-type endpoint; the endpoint of local smoothing for all p > 2d/(d−1); every d ≥ 2.
 
-**Checks (since 16:11 PT, 22 Dec):** every statement for d ≥ 3 has a hostile audit and a blind reconstruction, also in the range that rests on the two preprints and also N159(a); see Verdict III and the table "What covers what". Before, a part of the range had none.
+**Checks (since 16:12 PT, 22 Dec):** every statement for d ≥ 3 has a hostile audit and a blind reconstruction, also in the range that rests on the two preprints and also N159(a); see Verdict III and the table "What covers what". Before, a part of the range had none. One known version, N159(a) for p ≤ 2(d+1)/(d+3) without hypotheses, is not in the blind texts; it is treated there, too.
 
 For d ≥ 3 the statements hold for p < 2(d+1)/(d+3) (dual exponent > 2(d+1)/(d−1)) on the basis of refereed theorems only. In the rest of the range they **rest on two preprints that are not refereed**: the 2026 manuscript of N158 and, except N159(a), F. Temur, arXiv:2611.07085. For d = 2, N157, N160, N159(b) and N219 rest on X. Lai's preprint 2612.04146v2. All this is said on each sheet.
 
@@ -81,7 +81,7 @@ The step from (LS)_d and (RS)_d to the local estimates (Proposition 4.2 of `cons
 - *Credits (required by `audit_hostile_d3_B.md`, Section 5, and by `audit_hostile_d3_C.md`, F1; applied).* The plan of Sections 3, 5, 6 and 7 of `blind_reconstruction_d3_B.md` is that of X. Lai, Hexagon preprint 2612.04146v2, Sections 9–11, step by step. New are Lemmas 4.2 and 4.3 (Lemmas 20 and 11 of `blind_reconstruction_A.md`), in place of his Propositions 7.1 and 8.2; the deletion of all contested cells for all packets; the observation that the plan works in ℝ³ for arbitrary coefficients and with any exponent q; and Proposition 2.1. A table is at the end of `blind_reconstruction_d3_B.md`; a note is at the end of `blind_reconstruction_A.md`; the sheets say it.
 - `audit_hostile_d3_C.md`: one required fix, F1 (credits, see the item above; applied at the end of `blind_reconstruction_d3_B.md` and on the sheets), and three optional remarks O1–O3 (added at the end of the same file). No mathematical fix.
 
-## Verdict III (22 December 2026, 16:11 PT): blind reconstruction of the full range and of N159(a) — VERIFIED
+## Verdict III (22 December 2026, 16:12 PT): blind reconstruction of the full range and of N159(a) — VERIFIED
 
 *Reason.* The forward audit of 22 December (`catalog/recheck/forward_audit_2.md`, `forward_audit_3.md`) found that a part of the range had a hostile audit and further readings, but no blind reconstruction: Theorem 6 (N159(a)), and Theorems 3, 4, 5 for d ≥ 4 in the version p_♯ = p_c = 2d/(d+1). Three readers then worked from `blind_statements_B.md` (first half, level 1). They were allowed to use `blind_reconstruction_A.md`, which proves the version p_♯ = p₁ = 2(d+1)/(d+3). None of them opened the constructor files, the audits or the second half of the statements file; B2 discloses that a search showed the beginnings of two lines of that half (notation, and the first words of S4).
 
@@ -176,4 +176,4 @@ Nothing of the four questions. For d ≥ 4 and 2(d+1)/(d+3) ≤ p < 2d/(d+1) all
 ## Outdated statements elsewhere
 No paper of the project mentions these problems. The sheet N158 needs no change. With this record two sentences on the sheet N157 were changed (the inequality for d = 3 and arbitrary coefficients), and the dated lines and notes in `catalog/openness/E2_approx_fourier.md` (P065-Q1, P065-Q2), `ATT_attributed.md`, `catalog/papers/P065.md`, `catalog/attributed/hns-endpoint-local-smoothing.md`, `catalog/ATTRIBUTED_INDEX.md` and `CATALOG.md`.
 
-Recorded on the sheets N157 (solved), N159, N160, N219 (partial) at 00:42 PT; N159, N160, N219 changed to solved at 04:12 PT, 22 December 2026. All four sheets and their index texts were revised at 16:11 PT, 22 December 2026 (Verdict III; dependence on the preprints of others in the first lines; credit for d ≥ 4).
+Recorded on the sheets N157 (solved), N159, N160, N219 (partial) at 00:42 PT; N159, N160, N219 changed to solved at 04:12 PT, 22 December 2026. All four sheets and their index texts were revised at 16:12 PT, 22 December 2026 (Verdict III; dependence on the preprints of others in the first lines; credit for d ≥ 4).

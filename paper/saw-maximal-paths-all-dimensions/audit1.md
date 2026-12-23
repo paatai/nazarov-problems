@@ -5,7 +5,7 @@ Curated by Paata Ivanisvili
 *The number of maximal self-avoiding paths in every dimension*, 30 pages.
 
 - Audited file: `main.tex`, md5 `2afef38f39a6989bc49d7f5c14811037`. This is the version of 15:45 PT that `STATUS.md` names. The order for this audit named the md5 `09b3f98c11569dd0f782a112147edd6b`; that version was no longer in the folder when I began.
-- First version of this report: 22 December 2026, 16:06 PT; final version: 16:13 PT. `main.tex` did not change in this time.
+- First version of this report: 22 December 2026, 16:06 PT; final version: 16:12 PT. `main.tex` did not change in this time.
 - Exact changes: `code_audit1/changes.md`; the same as a patch: `code_audit1/fixes.diff`.
 
 ## 1. Verdict

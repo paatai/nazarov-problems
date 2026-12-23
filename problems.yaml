@@ -94,7 +94,7 @@ problems:
   year: 1997
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — answer YES: for every 1 < p < ∞ the uniform two-weight estimate for the family of all Haar multipliers is equivalent to the list of conditions that is copied from the case p = 2 (joint A_p, the two square-function testing conditions and the two T₀ testing conditions, equivalently the Sawyer-type testing conditions), with comparable constants; the proof combines a characterization by the copied list plus a quadratic A_p condition and a Lai–Treil adjoint testing condition with proofs that the copied list implies both. The result is about the whole family of signs, not about a single multiplier. It runs against the expectation of the authors, which they stated without proof; the known counterexamples concern a single operator, the Hilbert transform or paraproducts. New as far as we can tell; an independent reading by an expert is especially desirable; paper final'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answer YES: for every 1 < p < ∞ the uniform two-weight estimate for the family of all Haar multipliers is equivalent to the list of conditions that is copied from the case p = 2 (joint A_p, the two square-function testing conditions and the two T₀ testing conditions, equivalently the Sawyer-type testing conditions), with comparable constants; the proof combines a characterization by the copied list plus a quadratic A_p condition and a Lai–Treil adjoint testing condition with proofs that the copied list implies both. The result is about the whole family of signs, not about a single multiplier. It runs against the expectation of the authors, which they stated without proof; the known counterexamples concern a single operator, the Hilbert transform or paraproducts. New as far as we can tell; an independent reading by an expert is especially desirable; paper final. Scope: the result holds for coefficients ±1 and, more generally, for fixed coefficients a_I with 0 < inf a_I ≤ sup a_I < ∞. For arbitrary fixed coefficients a_I > 0, which the published version of the source allows, the Sawyer-type theorem in L^p fails for every p ≠ 2, as the authors state there without proof (checked by two readers, with different examples, one of them on the sheet; no blind reconstruction)'
   openness_file: catalog/openness/A1_bellman.md
   status_refs:
   - label: E. Vuorinen, J. Fourier Anal. Appl. 22 (2016); reports Nazarov's unpublished counterexample, square-function testing
@@ -131,10 +131,12 @@ problems:
   year: 1997
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — answer NO: the five conditions are not independent; the joint A₂ condition (1.1), with constant Q, and the first testing condition (T0-1) for the positive operator T₀, with constant T, imply the Carleson-type condition (1.2) with constant (16/3)Q + 3T, and symmetrically (1.3); the list reduces to (1.1), (T0-1), (T0-2), which are mutually independent ((1.1) does not follow from the other four, with explicit weights and sharp constants 12 and 96 ln 2 − 48). Open: whether (T0-1) follows from the other four conditions, and the symmetric question for (T0-2); paper final'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answer NO for Haar multipliers with coefficients ±1, the case of the arXiv version, from which the question is quoted: the five conditions are not independent; the joint A₂ condition (1.1), with constant Q, and the first testing condition (T0-1) for the positive operator T₀, with constant T, imply the Carleson-type condition (1.2) with constant (16/3)Q + 3T, and symmetrically (1.3); the list reduces to (1.1), (T0-1), (T0-2), which are mutually independent ((1.1) does not follow from the other four, with explicit weights and sharp constants 12 and 96 ln 2 − 48). Open for coefficients ±1: whether (T0-1) follows from the other four conditions, and the symmetric question for (T0-2). The published version of the source allows an arbitrary fixed sequence of coefficients a_I > 0. There the answer depends on the sequence: for 0 < inf a_I ≤ sup a_I < ∞ the five conditions are not independent, by the same theorem, but there is a bounded sequence for which they are independent, that is, each of the five conditions can fail while the other four hold (explicit weights; hostile audit and blind reconstruction); paper final (Section 8, on arbitrary coefficients, was added after its two audits)'
+  openness_file: catalog/openness/A1_bellman.md
+  target: five-conditions
   progress: full
   result: disproved
-  short_title: Independence of the five NTV two-weight conditions for Haar multipliers
+  short_title: The five conditions of Nazarov, Treil and Volberg for two-weight Haar multipliers with coefficients ±1 are not independent
   keywords:
   - two-weight inequalities
   - Haar multipliers
@@ -142,10 +144,8 @@ problems:
   - Bellman function
   - testing conditions
   - weights
-  openness_file: catalog/openness/A1_bellman.md
-  target: five-conditions
-  recorded: 2026-12-06 11:48 PT
-  recorded_commit: ed15372
+  recorded: '2026-12-06 11:48 PT'
+  recorded_commit: 'ed15372'
 - id: N006
   slug: are-the-green-potential-sufficient-conditions-fo
   title: are the Green-potential sufficient conditions for the two-weight Hilbert transform necessary?
