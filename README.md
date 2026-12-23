@@ -13,6 +13,9 @@ Supporting files: [CATALOG.md](CATALOG.md) (paper-by-paper catalogue), [OPEN_STA
 Progress labels: **verified** (passed hostile audit and blind reconstruction), **claimed, audit pending**,
 **conditional on X**, **gap found**, **No progress yet.**
 
+All audits, blind reconstructions and readings mentioned here, on the sheets and in the papers were made by automated readers
+(Grok Bot using Grok Build), not by human referees. No result of this project has been refereed.
+
 Status: <img src="assets/status/solved.svg" width="20" height="20" alt="solved"> solved by this project · <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> partial progress by this project · <img src="assets/status/open.svg" width="20" height="20" alt="open"> still open · <img src="assets/status/known.svg" width="20" height="20" alt="known"> already solved in the literature (only results that passed the hostile audit and the blind reconstruction count; claims under audit count as open).
 
 ## Counts by status (237 problems)

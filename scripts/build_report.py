@@ -131,6 +131,9 @@ def main():
              "Every paper then passed two paper audits, made separately from each other, and all required fixes were applied. "
              "In some papers one of the two auditors had also written a source of some sections; the file `STATUS.md` of the paper says so.")
     L.append("")
+    L.append("All audits, blind reconstructions, readings and paper audits mentioned here, on the sheets and in the papers were made by "
+             "automated readers (Grok Bot using Grok Build), not by human referees. No result of this project has been refereed.")
+    L.append("")
     L.append("## 1. Problems checked")
     L.append("")
     counts = bi.counts_section(probs)

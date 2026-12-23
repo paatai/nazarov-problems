@@ -274,6 +274,9 @@ def main():
         "Progress labels: **verified** (passed hostile audit and blind reconstruction), **claimed, audit pending**,",
         "**conditional on X**, **gap found**, **No progress yet.**",
         "",
+        "All audits, blind reconstructions and readings mentioned here, on the sheets and in the papers were made by automated readers",
+        "(Grok Bot using Grok Build), not by human referees. No result of this project has been refereed.",
+        "",
     ]
     nonsolved = [p for p in probs if p.get("literature_status") in NONSOLVED]
     solved = [p for p in probs if p.get("literature_status") == "SOLVED"]
