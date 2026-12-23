@@ -1,1 +1,4 @@
 # Curated by Paata Ivanisvili
+0 n=6 delta = 0.000488281: PROVED, L = 256, 13021 boxes
+1 n=6 delta = 0.000488281: PROVED, L = 256, 9868 boxes
+n = 6: 124 sets of multipliers, 124 proved, 76521 boxes, largest L = 256, 9 s
