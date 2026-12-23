@@ -136,7 +136,7 @@ Hard spheres: uniqueness up to translation, monotonicity, temperature overshoot,
 ## Record
 
 - 22 December 2026, 05:49 PT: part A on the sheet N183 (progress partial).
-- 22 December 2026, 07:47 PT: parts 2–5 and the second folder on the sheet N183 (12 pages); progress full, result solved; literature status unchanged (STILL OPEN: no published solution was found). The paper `paper/boltzmann-shock-profiles` is written by others and is not final.
+- 22 December 2026, 07:47 PT: parts 2–5 and the second folder on the sheet N183 (12 pages); progress full, result solved; literature status unchanged (STILL OPEN: no published solution was found). The paper `paper/boltzmann-shock-profiles` is written by others; it is final since 22 December 2026, 10:16 PT.
 
 ## Correction (22 December 2026, 09:46 PT)
 

@@ -55,7 +55,7 @@ Curated by Paata Ivanisvili
 
 ## Record
 Recorded on 22 December 2026, 00:42 PT: sheet N027 (`problems/N027-*/problem.tex`, `problem.pdf`), `catalog/openness/A2_weights.md` (block P099-Q3 / P109-Q2), index entry and progress entry handed over. No earlier paper of the project mentions the question.
-Part 2 recorded on 22 December 2026, 03:17 PT: the same places, and the last sentence of "What remains open" on sheet N026. The paper `paper/weak-type-multipliers` (N026, draft 1, Section "What stays open") says that the exact values of C_±(Q) and C*_±(Q) for Q > 1 are not known; this stays true. An addition on the leading term, with a reference to sheet N027, was handed over as a proposal; the paper was not changed, because it waits for its audits.
+Part 2 recorded on 22 December 2026, 03:17 PT: the same places, and the last sentence of "What remains open" on sheet N026. The paper `paper/weak-type-multipliers` (N026, draft 1, Section "What stays open") says that the exact values of C_±(Q) and C*_±(Q) for Q > 1 are not known; this stays true. An addition on the leading term, with a reference to sheet N027, was handed over as a proposal; the paper was not changed, because it was waiting for its audits. The final version (04:26 PT) says the same as the draft here and does not mention the leading term.
 
 ## What stays open
 The exact function 𝐁_Q, the Monge–Ampère boundary value problem, the exact C(Q) for a given Q, the second term of C(Q). (C_θ and Q_θ in Part 2 are not estimated.)

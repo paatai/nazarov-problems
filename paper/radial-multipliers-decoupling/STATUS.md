@@ -84,4 +84,4 @@ All statements were read again by both paper auditors. The three additions at th
 ## To be updated elsewhere
 
 - Sheets N157, N159, N160, N219: done (paragraph on the paper). N157 also: number of Cladek's conjecture.
-- `REPORT.md`, line 389 ("23", "in preparation"), and the other generated lists: 24 pages, final.
+- `REPORT.md` and the other generated lists: done (24 pages, final).

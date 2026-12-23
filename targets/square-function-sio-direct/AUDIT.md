@@ -266,7 +266,7 @@ Both use that a direction in which nu extends near x at a small scale is, where 
 | K5 | small points and references | errata 5 |
 | K6 | sheet text | sheet, with the second proof added |
 
-The fixes were also given to the author of the paper in preparation: `paper/square-function-riesz-all-odd-kernels/NOTES_FROM_AUDIT_A5.md`.
+The fixes were also given to the author of the paper (final since 22 December 2026, 09:53 PT): `paper/square-function-riesz-all-odd-kernels/NOTES_FROM_AUDIT_A5.md`.
 
 ## Known and new
 - **Known:** the theorem, in a stronger form (Jaye-Nazarov-Tolsa, Theorem 3.1; by contradiction, with weak limits); (iv) => (i) (Mateu-Prat-Verdera; Jaye-Nazarov, arXiv:1507.08329, Appendix A); the formula of Mattila and Preiss; the trace argument at one scale for measures with positive and finite upper density (Ruiz de Villa-Tolsa, Mayboroda-Volberg); domination from above (source, Lemma 8.1).

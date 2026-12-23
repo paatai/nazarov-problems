@@ -34,7 +34,7 @@ Version 3, 22 December 2026, 02:45 PT.
 
 ## 2. Statements that only one person had checked before the paper audits
 Both paper auditors read the following proofs line by line; verdict for each of them: complete and correct (with the fixes to items 3 and 4 that are now in the text). Remark 5.8 was also confirmed by two further programs of the auditors.
-1. **Remark 5.8** (a bulb with exactly one zero; computer-assisted). The data come from `skeleton-topology-2/audit_hostile_A.md`, §6.3; `AUDIT.md` there says "not yet checked; not on the sheet". The remark contains a complete proof that
+1. **Remark 5.8** (a bulb with exactly one zero; computer-assisted). The data come from `skeleton-topology-2/audit_hostile_A.md`, §6.3; `AUDIT.md` there said "not yet checked; not on the sheet" until 22 December 2026, 20:23 PT. The remark contains a complete proof that
    uses `code/cert_bulb.py` (new). The proof of injectivity in the paper (Kaplan's criterion, ball arithmetic) is new too. Theorem 1.6(a) is called sharp only with reference to this remark, and Section 12(1) mentions it.
 2. **Remark 2.6** (the constant ½ is best possible).
 3. **Remark 5.7** (multiply connected domains). The audit had only numerical examples with one hole.

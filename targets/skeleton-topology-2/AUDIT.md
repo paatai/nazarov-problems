@@ -55,7 +55,7 @@ All applied in `constructor_A.md`, §14, and on the sheet: F1 (reading), F2 (cre
 | Theorem U: every finite plane multigraph is, up to homeomorphism, a finite subgraph of K with positive probability | proposed in `audit_hostile_A.md`, §7 | `check_additions_B.md`: no error found in the six steps. *Update, 22 December, 01:14 PT:* the same statement, with at least M zeros in every bounded face, passed hostile audit and blind reconstruction in the target `skeleton-configurations` and is Theorem D on the sheet; the proof in §7 is a further, different proof |
 | A zero in a bulb must lie at hyperbolic distance > log(1+√2) from the geodesic between the saddle and the zero on the boundary (for at least one zero of the bulb) | audit §5.3 | VALID |
 | Explicit bulbs with exactly two and with exactly four zeros | audit §6.3 | VALID, recomputed in interval arithmetic |
-| An explicit bulb with exactly **one** zero, so Theorem 2(a) is sharp | audit §6.3, `code_audit_A/one_zero_check.py`, `bulb1.txt` | **not yet checked; not on the sheet** |
+| An explicit bulb with exactly **one** zero, so Theorem 2(a) is sharp | audit §6.3, `code_audit_A/one_zero_check.py`, `bulb1.txt` | checked since then: Remark 5.8 of `paper/skeleton-topology` has a complete computer-assisted proof, and both auditors of version 3 read it line by line and confirmed it with programs of their own (`AUDIT_paper_1_v3.md`, `AUDIT_paper_2_v3.md`). Not on the sheet |
 
 Optional clarifications from check B, for a later text: (C1) F constant outside a large disc; (C2) order of choice ε, ς, η; (C3) the closed strip in Step 3(i) includes the caps between the chord and the circle; (C4) D²q_η = O(η²) in D(v,ρ/2) gives the concavity; (C5) isolated vertices; (C6) in §5.3 read "uniqueness as in the proof of Theorem 1′"; (C7) in the symmetric case the symmetry of the bulb alone is enough.
 
@@ -72,7 +72,7 @@ Solved (answer: yes), with the reading in the same line. Literature status uncha
 ## What stays open
 - A complete description of the patches that occur; in particular, whether every admissible configuration without a vertex of degree one occurs. This contains the first half of Conjecture 1.10 of `paper/skeleton-topology`.
 - The weaker version of the question (finite subgraphs without marked faces) is not settled by this target. *Update, 22 December, 01:14 PT:* settled by the target `skeleton-configurations` (there is no restriction).
-- A second reading of the example with exactly one zero.
+- ~~A second reading of the example with exactly one zero.~~ Done, see the table of additions.
 - The sphere (N069): Theorem 1 fails there for large domains; see the target `skeleton-sphere-pendant`.
 
 ## Outdated sentences in earlier papers (not changed)

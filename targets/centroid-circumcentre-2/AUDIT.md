@@ -98,7 +98,7 @@ Hostile audit VALID; one citation (F1: Durocher–Kirkpatrick 2006; on the sheet
 
 Hostile audit of Theorem 11: VALID; all numerical estimates verified in ball arithmetic by an own program. Blind reconstruction, level 1: VALID, own proof. *Check of the extension (recorder, after the verdict on Theorem 11 was final):* I read Lemmas 1–4, Theorem A and Section 4 line by line; the four cases of Lemma 1, the reflection argument of Lemma 4 and the three coefficients at the end are correct. Own tests (`code_record/check_mean_width_d7.py`): Lemma 1 on 200000 random data, the closed formula for J(χ) against numerical integration, and J(χ) ≥ 1+0.17 sin²χ in ball arithmetic for cos(χ/2) ∈ [.01,.9999] (near the end points the proof by hand was checked). The infimum of (J−1)/sin²χ is 0.1884…, so this method cannot give d = 6.
 *What depends on a computation:* (b) for d = 4 uses |g−o| < c_4R for diam K = 2R (Theorem 7 of `../centroid-circumcentre/constructor_A2.md`, verified).
-*Not used here:* `IDEA_mean_width.md` in this folder (all d ≥ 4; its checks are not finished). The sheet has a place for it.
+*Not used here:* `IDEA_mean_width.md` in this folder (all d ≥ 4). Its checks were finished later: see Part 6.
 *Remark on a program.* `code_blind_A_part5/check_width.py` calls the integration routine of the library Arb without the flag that is necessary for powers with half-integer exponents. No proof recorded here uses it; the recorder found no changed number in 312 sample values.
 
 ## Known and new

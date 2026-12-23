@@ -110,7 +110,7 @@ Statement on E_q and Λ: classical generating functions. Differentiation of an o
 Proposition B of `audit_hostile_A2.md` (for every M > 0 the integral ∫|v|²dμ̄ is unbounded over μ̄ and one-element K, so no inequality of the form of (Z′) with another function of M and |K| can hold); the differential equation (6.1) there for general sets; (W′), a reformulation of the inequality in item 1 of part A.
 
 ## What stays open
-Conjecture X, already for one-element K and general μ, and for one atom and general K (Lemma P); the inequality cost_μ(K) ≤ c_0exp(B|K|+Aμ(𝕋)) of Theorem 1 for any β; whether maximizers satisfy one of the two conditions in (d) of the sheet. A further report on maximizers (`targets/semi-one-sided-maximizers/`) is in preparation and not part of this record.
+Conjecture X, already for one-element K and general μ, and for one atom and general K (Lemma P); the inequality cost_μ(K) ≤ c_0exp(B|K|+Aμ(𝕋)) of Theorem 1 for any β; whether maximizers satisfy one of the two conditions in (d) of the sheet. The later report on maximizers (`targets/semi-one-sided-maximizers/`) has its own record (`AUDIT.md` there, 13:03 PT).
 
 ## Record
 Sheet N134: item (9), second condition in (d), new parts (e) and (f), proofs, "Limits", credit, "Still open". Status unchanged.

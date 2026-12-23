@@ -1454,3 +1454,11 @@ The audit records were compared with the last versions of the reports they rest 
 | `mps-critical-length/constructor_A_errata.md` | 4e6f3f599ca3ba7af48db95a1647d16d | agreement with the errata of the recorder |
 | `singular-almost-intertwiners/blind_reconstruction_S.md` | 2ef80522a7d16449c00b181ea4050885 | two numerical tests, one sentence |
 | `volume-product-global/blind_reconstruction_A3.md` | 33714d794a9a21198c4b7d28987535ae | numerical tests |
+
+## A second reading and outdated status lines (22 December 2026, 20:24 PT)
+
+After the end of the run. No new result; no status and no count changed.
+
+- **N056.** The page of `paper/homogeneous-kernels-wolff-energy` that had one check so far ("Proof for 1 < s < 3" of Proposition 7.2, page 14) was read a second time, by the coordinator, line by line and with the lemmas that it uses: correct and complete, no change. The sentence "has had one check so far" was removed from the sheet N056 (`problem.tex`, `problem.pdf`), and the entry in the `STATUS.md` of the paper was completed. The quotations of `paper/riesz-square-function-all-pairs` in this paper agree with its final version.
+- **Records written while a paper or a check was still under way.** These lines now name the final state: `AUDIT.md` of `energy-chain-2`, `boltzmann-shock-profiles`, `busemann-k-intersection`, `busemann-k-intersection-52`, `cauchy-pv-zero-density`, `centroid-circumcentre-2` (Part 5), `correlation-dimension-nonhomogeneous`, `dilation-from-dimension-free-2`, `jacobi-higher-order-general`, `lambda-p-log-integrability`, `nodal-count-perturbed-metrics`, `semi-one-sided-4`, `semi-one-sided-5`, `skeleton-topology-2` (the example with exactly one zero: Remark 5.8 of the paper, two readers), `sqg-gradient-growth-4`, `square-function-sio-direct`, `weak-type-supersolution`; `STATUS.md` of the papers `boundary-doubling-c1-domains`, `bumps-for-measures`, `disc-capacity`, `radial-multipliers-decoupling`, `skeleton-topology`.
+- No paper was changed.

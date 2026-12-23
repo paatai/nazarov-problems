@@ -49,5 +49,5 @@ Both audits recommend to state the exact condition (Proposition 7.2 for p = 2) a
 
 ## Notes
 
-- References [4] and [5] are companion papers of this project: `paper/mini-observations` (final) and `paper/separated-bumps` (not final). If the title of the second one changes, adapt [5]. Audit 2 suggests that `paper/separated-bumps` should cite Proposition 7.3 of the present paper, since it proves the same inequality for weights by another method.
+- References [4] and [5] are companion papers of this project: `paper/mini-observations` (final) and `paper/separated-bumps` (final since 22 December 2026, 04:43 PT; the title in [5] is the final one). Audit 2 suggests that `paper/separated-bumps` should cite Proposition 7.3 of the present paper, since it proves the same inequality for weights by another method.
 - Not opened: Zygmund's book, Pérez 1995, Nazarov–Treil–Volberg 1999 (quoted for well-known facts).

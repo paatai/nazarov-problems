@@ -75,7 +75,7 @@ Quotation: compared with the journal PDF (pp. 57–58). Theorem 1.1 of Cuyt–Dr
 ## To be updated elsewhere
 - Sheet N147: done (paragraph on the paper, paragraph on open points).
 - `paper/sublevel-logarithmic-potentials` cites the sheet N147 for the disc version. This is still correct; in its next version the reference can be replaced by this paper.
-- `README.md`, `REPORT.md`, `STATE.md` (title, pages).
+- `README.md`, `REPORT.md` (title, pages): done.
 
 ## Earlier versions
 | Version | Date | `main.tex` md5 | Pages | State |

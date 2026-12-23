@@ -29,4 +29,4 @@ Proposition 4.1; "still open" must refer to the pairs 2 < q < p, because (b)_p �
 
 ## Coordinator's verdict (14:44 PT)
 **VERIFIED** (hostile audit and blind reconstruction both passed). Recorded on N127 as a partial result (half); the conjecture itself stays open. The sheet uses the auditor's patch, which contains the three qualifications of the blind reconstruction. The constructor's report now starts with a note on the
-corrections (the audited version, md5 982c6ab3…, is in the git history). A follow-up on direction (ii) is under way in `targets/lambda-p-direction-two/`.
+corrections (the audited version, md5 982c6ab3…, is in the git history). The follow-up on direction (ii) has its own record: `targets/lambda-p-direction-two/AUDIT.md`.

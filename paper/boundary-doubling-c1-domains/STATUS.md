@@ -25,4 +25,4 @@ Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
 ## Follow-up (not in this paper)
 
-The set of boundary points near which h changes sign: `targets/boundary-sign-change-lipschitz` (dimension can exceed d−2 for every positive Lipschitz constant; infinite measure without the square Dini condition) and `targets/boundary-sign-change-square-dini` (converse). Both wait for their checks.
+The set of boundary points near which h changes sign: `targets/boundary-sign-change-lipschitz` (dimension can exceed d−2 for every positive Lipschitz constant; infinite measure without the square Dini condition) and `targets/boundary-sign-change-square-dini` (converse). Both have passed a hostile audit and a blind reconstruction since then: sheet N099, Theorems 4 and 5; `paper/boundary-sign-changes` (final).

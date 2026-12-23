@@ -39,7 +39,7 @@ New as far as we can tell: the lower bound with every exponent below 2/3 on both
 That these constructions do not give an exponent above 2/3.
 
 ## Paper
-`paper/sqg-gradient-growth/main.tex`, version 3 (23 pages, md5 21b2a50e3eb51f19a6d9735418e26d26 at the time of this record), contains Theorems 1 and 2 with the constructor's proof; both paper audits: ACCEPT WITH FIXES, all fixes applied there. Its status file waits for this record.
+`paper/sqg-gradient-growth/main.tex`, version 3 (23 pages, md5 21b2a50e3eb51f19a6d9735418e26d26 at the time of this record), contains Theorems 1 and 2 with the constructor's proof; both paper audits: ACCEPT WITH FIXES, all fixes applied there. Final since 22 December 2026, 13:41 PT.
 
 ## Open
 The true growth of G(M); whether G is bounded by a power of M.

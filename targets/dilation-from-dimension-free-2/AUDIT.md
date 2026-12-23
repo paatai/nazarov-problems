@@ -38,4 +38,4 @@ Known: (1.1), (1.2) (Nazarov–Sodin–Volberg), (1.3), (1.5) (Bobkov–Nazarov;
 (a) n ≥ 2: a derivation of (1.3) from (1.1) or (LC) that uses the definition of the core and does not repeat the known proof by localization. (b) κ < 0: the conjecture on level splittings of the first target. Not touched here.
 
 ## Recorded
-Sheet N104 (6 pages), openness file `catalog/openness/D_convex.md` (one line), 06:20 PT, by the auditor bc-7bf0ad30 on instruction of the coordinator; auditor and recorder are therefore the same person, and there was no separate third reader. The paper `paper/dilation-from-dimension-free` (draft 1, waits for paper audits) is not cited on the sheet.
+Sheet N104 (6 pages), openness file `catalog/openness/D_convex.md` (one line), 06:20 PT, by the auditor bc-7bf0ad30 on instruction of the coordinator; auditor and recorder are therefore the same person, and there was no separate third reader. The paper `paper/dilation-from-dimension-free` was a draft at that time; it is final since 22 December 2026, 06:59 PT, and the sheet names it.
