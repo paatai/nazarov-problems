@@ -4162,6 +4162,7 @@ problems:
   - busemann-petty-revolution
   - busemann-petty-high-dimensions
   - busemann-petty-5-certificates
+  - busemann-petty-8
   target: volume-product-global
   progress: partial
   result: partial
