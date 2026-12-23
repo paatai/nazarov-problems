@@ -260,7 +260,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 
 ## 5. Papers
 
-203 final papers (each passed two separate paper audits), 4293 pages in total.
+203 final papers (each passed two separate paper audits), 4294 pages in total.
 
 | Paper | Problems | Pages | Status |
 |---|---|--:|---|
@@ -317,7 +317,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Sharp bounds for the distances between five centres of a convex body](paper/centres-of-convex-bodies/main.pdf) | N121 | 26 | final |
 | [On γ-uniform L^∞ bounds for a Fokker–Planck flow arising in chemotaxis-enhanced reactions](paper/chemotaxis-bound/main.pdf) | N178, N179 | 72 | final |
 | [The coefficient problem in general Banach spaces](paper/coefficient-problem-banach/main.pdf) | N141, N142 | 17 | final |
-| [Large spaces and the coefficient problem for uniformly convergent Fourier series](paper/coefficient-problem-u/main.pdf) | N139, N141, N142 | 17 | final |
+| [Large spaces and the coefficient problem for uniformly convergent Fourier series](paper/coefficient-problem-u/main.pdf) | N139, N141, N142 | 18 | final |
 | [The factorization formula for Brownian polymers in random fields correlated in time](paper/coloured-noise-factorization/main.pdf) | N215 | 21 | final |
 | [Dividing an equilateral triangle into congruent convex pieces](paper/congruent-convex-pieces/main.pdf) | N230 | 26 | final |
 | [Convex bodies with constant projections and constant maximal sections in most directions](paper/constant-projections-maximal-sections/main.pdf) | N110 | 25 | final |
