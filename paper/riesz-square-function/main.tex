@@ -234,7 +234,7 @@ Jaye, Nazarov and Tolsa \cite[Theorems~1.1 and~1.2]{JNT18} proved for measures w
 
 Other unrefereed preprints of 2026 on Riesz transforms and rectifiability concern reflectionless measures under additional assumptions \cite{CLL26}, the parabolic space \cite{Hof26,HHM26} and the Heisenberg group \cite{Cao26}.
 
-\emph{Positivity of quadratic forms.} Balodis and C\'ordoba \cite{BC07} used the Mellin transform and spherical harmonics about a fixed centre to prove that another quadratic form with Riesz transforms is positive on functions of constant sign; in degree one their multiplier is negative near zero. They apply the inequality to transport equations. The inequality $\cQ_x\ge0$ can be written as
+\emph{Positivity of quadratic forms.} Functions of three points that are positive definite in two of them for every fixed third point are used in the semidefinite programming bounds for spherical codes of Bachoc and Vallentin \cite{BV08}; energies with such kernels are studied by Bilyk, Ferizovi\'c, Glazyrin, Matzke, Park and Vlasiuk \cite{BFGMPV22}. Balodis and C\'ordoba \cite{BC07} used the Mellin transform and spherical harmonics about a fixed centre to prove that another quadratic form with Riesz transforms is positive on functions of constant sign; in degree one their multiplier is negative near zero. They apply the inequality to transport equations. The inequality $\cQ_x\ge0$ can be written as
 \[
 \int|X-x|^{-s-1}\bigl(V(X)-(X-x)\cdot\nabla V(X)\bigr)\,(-\Delta)^{\frac{d+1-s}2}V(X)\,dX\ge0,\qquad V=U-U(x),\quad U=|\cdot|^{1-s}*\mu ,
 \]
@@ -879,7 +879,7 @@ The measure $\mu=\cH^n|_E$ is finite and has no atoms. By Lemma~\ref{lem:david} 
 \end{remark}
 
 \subsection{A second proof for AD-regular measures}\label{ss:second}
-We give a second proof of Theorem~\ref{thm:integer}(a). It uses Lemma~\ref{lem:rigid} in place of Theorem~\ref{thm:JNT}. Let $\mu$ be $n$-AD-regular with the constant $C_0$, and let $E=\supp\mu$. For $x\in E$ and $t>0$ let
+We give a second proof of Theorem~\ref{thm:integer}(a). It uses Lemma~\ref{lem:rigid} in place of Theorem~\ref{thm:JNT}, and it proceeds through the bilateral weak geometric lemma, which is defined below. For $n=d-1$ Tolsa \cite{Tol25} derives this lemma from the boundedness of the Riesz transform and a bilateral approximation by unions of parallel planes. Let $\mu$ be $n$-AD-regular with the constant $C_0$, and let $E=\supp\mu$. For $x\in E$ and $t>0$ let
 \[
 b\beta(x,t)=\inf_P\frac1t\Bigl[\sup_{y\in E\cap B(x,t)}\dist(y,P)+\sup_{y\in P\cap B(x,t)}\dist(y,E)\Bigr],
 \]
@@ -952,8 +952,14 @@ D.~R.~Adams and L.~I.~Hedberg, \emph{Function Spaces and Potential Theory}, Grun
 \bibitem{AT15}
 J.~Azzam and X.~Tolsa, \emph{Characterization of $n$-rectifiability in terms of Jones' square function: Part II}, Geom. Funct. Anal. \textbf{25} (2015), no.~5, 1371--1412; arXiv:1501.01572.
 
+\bibitem{BV08}
+C.~Bachoc and F.~Vallentin, \emph{New upper bounds for kissing numbers from semidefinite programming}, J. Amer. Math. Soc. \textbf{21} (2008), no.~3, 909--924; arXiv:math/0608426.
+
 \bibitem{BC07}
 P.~Balodis and A.~C\'ordoba, \emph{An inequality for Riesz transforms implying blow-up for some nonlinear and nonlocal transport equations}, Adv. Math. \textbf{214} (2007), no.~1, 1--39.
+
+\bibitem{BFGMPV22}
+D.~Bilyk, D.~Ferizovi\'c, A.~Glazyrin, R.~W.~Matzke, J.~Park and O.~Vlasiuk, \emph{Potential theory with multivariate kernels}, Math. Z. \textbf{301} (2022), no.~3, 2907--2935; arXiv:2104.03410.
 
 \bibitem{Cao26}
 M.~Cao, \emph{The David--Semmes problem in the Heisenberg group}, unrefereed preprint, arXiv:2612.21895 (2026).
@@ -1095,6 +1101,9 @@ X.~Tolsa, \emph{Principal values for Riesz transforms and rectifiability}, J. Fu
 
 \bibitem{Tol15}
 X.~Tolsa, \emph{Uniform measures and uniform rectifiability}, J. Lond. Math. Soc. (2) \textbf{92} (2015), no.~1, 1--18; arXiv:1310.0658.
+
+\bibitem{Tol25}
+X.~Tolsa, \emph{Riesz transforms and the BAUPP and BWGL criteria for uniform rectifiability}, unrefereed preprint, arXiv:2509.26547 (2025).
 
 \bibitem{Tol26}
 X.~Tolsa, \emph{Interactions between quantitative rectifiability, singular integrals, and boundary value problems for harmonic functions}, Proceedings of the International Congress of Mathematicians 2026, Vol.~2, SIAM, 2026, 313--340; arXiv:2607.16457.

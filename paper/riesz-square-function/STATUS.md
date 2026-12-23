@@ -1,5 +1,7 @@
 Curated by Paata Ivanisvili
 
+**22 December 2026, 21:22 PT: three credits.** Section 1.7 ("Positivity of quadratic forms") names the bounds of Bachoc and Vallentin (2008) and the multivariate kernels of Bilyk, Ferizović, Glazyrin, Matzke, Park and Vlasiuk (2022); the second proof for AD-regular measures says that it goes through the bilateral weak geometric lemma and names Tolsa's note arXiv:2509.26547 (codimension one; not refereed; abstract read). They are the credits that audit 2 proposed as optional. The bibliographic data were compared with Crossref and arXiv. No theorem, proof or number of a statement changed; the new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`. `main.tex` md5 `0c08345c2d1ef3632b267f2f24c9afcd`, `main.pdf` md5 `fa3b549642c25fc24421a5c4758a9a43`, 23 pages. The text before: `main.tex` md5 `f6acf2bdb2ab09f36eb0911974dd977c`, `main.pdf` md5 `c70ae52329557955fcf868abf7f4542d`.
+
 **22 December 2026, 19:35 PT: a note on the remaining pairs.** A dated note at the end of Section 1.8: the kernels exist for all pairs with d ≤ 58 or min{s, d−s} ≤ 14, for all integers s if d = 59 and for all odd integers s if d = 60 (`paper/square-function-riesz-all-odd-kernels`, Theorems 1.2 and 1.8), and the intermediate problem of Jaye and Nazarov is solved for all d and all non-integer s (`paper/homogeneous-kernels-wolff-energy`, Theorem 1.1). Two new references. No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`. `main.tex` md5 `f6acf2bdb2ab09f36eb0911974dd977c`, `main.pdf` md5 `c70ae52329557955fcf868abf7f4542d`, 23 pages. The text before (commit 807d3bcb): `main.tex` md5 `b8ca2dae8913cc8caa06d9163398a2be`, `main.pdf` md5 `746f7edcedb2580bce7930244a173da0`. Other md5 sums and page numbers in this file are older.
 
 # STATUS: paper/riesz-square-function
@@ -26,7 +28,7 @@ Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode m
 ## Deviations from the audits
 
 - None in the required fixes. M1 (both audits): the wording is new, because the larger range has been verified in the meantime; it states the range of `targets/riesz-null-forms-integer/AUDIT.md` as verified there. "Open in the literature" is no longer said of pairs that are settled.
-- Optional proposals (three further credits, the arXiv number of [MPV05], "cone splitting", a sentence on the maximum principle) were not used, by the rules for merging. They are listed in `REVISIONS.md`; their bibliographic data were checked.
+- Optional proposals (three further credits, the arXiv number of [MPV05], "cone splitting", a sentence on the maximum principle) were not used, by the rules for merging. They are listed in `REVISIONS.md`; their bibliographic data were checked. *(The three credits were added on 22 December 2026, 21:22 PT.)*
 
 ## Sources
 

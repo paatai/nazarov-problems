@@ -26,7 +26,7 @@ New entries in the bibliography: [Far00], [RdVT10], [N037], [N041], [N050]. Data
 
 ### Optional proposals that were not used
 
-Audit 2, `optional_credits.diff` (Bachoc–Vallentin 2008; Bilyk, Ferizović, Glazyrin, Matzke, Park, Vlasiuk 2022; Tolsa, arXiv:2509.26547), the arXiv number of [MPV05], and the words "cone splitting" for Step 3 of Lemma 6.1; audit 1, Section 8 (one sentence on the maximum principle, cf. [JN19, p. 4]). They are correct as far as I could see; the bibliographic data were checked. `optional_range.diff` of audit 2 is superseded by the new Section 1.8.
+Audit 2, `optional_credits.diff` (Bachoc–Vallentin 2008; Bilyk, Ferizović, Glazyrin, Matzke, Park, Vlasiuk 2022; Tolsa, arXiv:2509.26547), the arXiv number of [MPV05], and the words "cone splitting" for Step 3 of Lemma 6.1; audit 1, Section 8 (one sentence on the maximum principle, cf. [JN19, p. 4]). They are correct as far as I could see; the bibliographic data were checked. `optional_range.diff` of audit 2 is superseded by the new Section 1.8. *(The three credits were added on 22 December 2026, 21:22 PT; see the end of this file.)*
 
 ## Note of 22 December 2026, 19:35 PT: a note on the remaining pairs
 
@@ -44,3 +44,34 @@ Curated by Paata Ivanisvili, \emph{Square functions, Riesz transforms and all od
 ```
 
 No theorem, proof or number of a statement changed. `main.tex` md5 `f6acf2bdb2ab09f36eb0911974dd977c`, `main.pdf` md5 `c70ae52329557955fcf868abf7f4542d`, 23 pages.
+
+## Note of 22 December 2026, 21:22 PT: three credits
+
+1. Section 1.7, "Positivity of quadratic forms".
+   - Old: `\emph{Positivity of quadratic forms.} Balodis and C\'ordoba \cite{BC07}`
+   - New: `\emph{Positivity of quadratic forms.} Functions of three points that are positive definite in two of them for every fixed third point are used in the semidefinite programming bounds for spherical codes of Bachoc and Vallentin \cite{BV08}; energies with such kernels are studied by Bilyk, Ferizovi\'c, Glazyrin, Matzke, Park and Vlasiuk \cite{BFGMPV22}. Balodis and C\'ordoba \cite{BC07}`
+2. beginning of the subsection "A second proof for AD-regular measures".
+   - Old: `It uses Lemma~\ref{lem:rigid} in place of Theorem~\ref{thm:JNT}. Let $\mu$ be $n$-AD-regular`
+   - New: `It uses Lemma~\ref{lem:rigid} in place of Theorem~\ref{thm:JNT}, and it proceeds through the bilateral weak geometric lemma, which is defined below. For $n=d-1$ Tolsa \cite{Tol25} derives this lemma from the boundedness of the Riesz transform and a bilateral approximation by unions of parallel planes. Let $\mu$ be $n$-AD-regular`
+3. bibliography, new entry.
+   - Old: `\bibitem{BC07}`
+   - New: `\bibitem{BV08}
+C.~Bachoc and F.~Vallentin, \emph{New upper bounds for kissing numbers from semidefinite programming}, J. Amer. Math. Soc. \textbf{21} (2008), no.~3, 909--924; arXiv:math/0608426.
+
+\bibitem{BC07}`
+4. bibliography, new entry.
+   - Old: `\bibitem{Cao26}`
+   - New: `\bibitem{BFGMPV22}
+D.~Bilyk, D.~Ferizovi\'c, A.~Glazyrin, R.~W.~Matzke, J.~Park and O.~Vlasiuk, \emph{Potential theory with multivariate kernels}, Math. Z. \textbf{301} (2022), no.~3, 2907--2935; arXiv:2104.03410.
+
+\bibitem{Cao26}`
+5. bibliography, new entry.
+   - Old: `\bibitem{Tol26}`
+   - New: `\bibitem{Tol25}
+X.~Tolsa, \emph{Riesz transforms and the BAUPP and BWGL criteria for uniform rectifiability}, unrefereed preprint, arXiv:2509.26547 (2025).
+
+\bibitem{Tol26}`
+
+The sentence on Tolsa's note differs from the text proposed by audit 2: it says what the abstract of the note says.
+
+No theorem, proof or number of a statement changed. `main.tex` md5 `0c08345c2d1ef3632b267f2f24c9afcd`, `main.pdf` md5 `fa3b549642c25fc24421a5c4758a9a43`, 23 pages.
