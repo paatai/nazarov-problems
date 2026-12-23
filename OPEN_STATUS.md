@@ -5,10 +5,10 @@ OpenAlex full-text search, arXiv search, web search, MathOverflow, surveys) up t
 SOLVED (with citation), PARTIALLY SOLVED (what remains), STILL OPEN (searches done + most recent confirmation), UNCLEAR.
 Compiled by `scripts/build_open_status.py` from `catalog/openness/*.md`.
 
-Counts: STILL OPEN: 109, PARTIALLY SOLVED: 50, UNCLEAR: 13, SOLVED: 84 (total 256).
+Counts: STILL OPEN: 108, PARTIALLY SOLVED: 50, UNCLEAR: 13, SOLVED: 85 (total 256).
 
 The column "Our progress" is not a literature verdict: it lists our verified attacks (hostile audit and blind reconstruction,
-recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 170 catalogued problems have one. Details are in the problem sheets.
+recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 169 catalogued problems have one. Details are in the problem sheets.
 
 ## Summary
 
@@ -40,7 +40,6 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 170 catalogu
 | P026-Q1 | Level sets of logarithmic potentials and the "ideal" bound /E/^c | STILL OPEN | N146: answered |
 | P030-Q2 | Mutual (non-)implications between four weak-boundedness conditions | STILL OPEN | N036: answered |
 | P031-Q1 | $\kappa(\rho)\to1$ as $\rho\to0$ in coarse equidistribution of the argument | STILL OPEN | N061: answered |
-| P031-Q2 | Marshall–Smith angular-mass inequality without univalence | STILL OPEN | N062: answered |
 | P034-Q1 | Remove the $\sqrt{\log\log\lambda}$ loss in the local asymmetry bound on smooth surfaces | STILL OPEN | N081: answered |
 | P034-Q2 | Can the quasiconformal map in $F=\varphi\,(U\circ h)$ be chosen bi-Lipschitz with controlled differential? | STILL OPEN | N082: partial |
 | P034-Q3 | At which scale does local quasisymmetry break? Can the $1/\log\lambda$ asymmetry occur at wavelength scale? | STILL OPEN | N083: answered |
@@ -212,6 +211,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 170 catalogu
 | P025-Q1 | Milman's question on ψ₂-directions | SOLVED | — |
 | P027-Q1 | (1.3) without unconditionality | SOLVED | — |
 | P030-Q1 | Principal values for general CZOs on nonhomogeneous spaces | SOLVED | — |
+| P031-Q2 | Marshall–Smith angular-mass inequality without univalence | SOLVED | — |
 | P032-Q1 | the Iwaniec conjecture ‖B‖_{L^p→L^p} = p* − 1 for the Beurling–Ahlfors transform | SOLVED | — |
 | P032-Q2 | how to use Burkholder's function without subordination | SOLVED | — |
 | P034-Q5 | Sharp exponent $k$ in the local Courant (Donnelly–Fefferman) volume bound | SOLVED | — |
@@ -1685,7 +1685,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 170 catalogu
 
 ### P031-Q2: Marshall–Smith angular-mass inequality without univalence
 - Statement: For each $\alpha\in(0,2\pi)$, is there $\kappa(\alpha)>0$ with $\int_{f^{-1}S}|f|\,dA\ge\kappa(\alpha)\int_{\mathbb D}|f|\,dA$ for every analytic $f\in L^1_a(\mathbb D)$ with $f(0)=0$ and every sector $S$ of opening $\alpha$?
-- Status: STILL OPEN
+- Status: SOLVED (unrefereed public proof), since 2026-12-22; see the last line of this block. Earlier (2026-12-06): STILL OPEN
 - Evidence:
   - Marshall–Smith, "The angular distribution of mass by Bergman functions", Rev. Mat. Iberoam. 15 (1999) 93–116, DOI 10.4171/rmi/251, Zbl 0936.30014. They prove the inequality for univalent $f$ (Thm 1.1) and show the general case is **equivalent** to the Ortel–Smith conjecture: the arguments of an extremal dilatation not of the form $kf/|f|$ are dense in the circle.
   - Ortel–Smith, Proc. AMS 104 (1988) 498–502, DOI 10.1090/S0002-9939-1988-0962819-2. The equivalence goes through the Hamilton–Reich–Strebel characterization.
@@ -1724,7 +1724,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 170 catalogu
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=no compactness for non-univalent $f$; the unweighted analogue (NS Thm 4) degrades with the doubling exponent, so a uniform weighted bound may well be false; the problem is equivalent to a 35-year-old quasiconformal conjecture;
   suggested angle=look for a counterexample sequence $f_n\to0$ locally uniformly with $\|f_n\|_1=1$, $f_n(0)=0$ and $\int_{f_n^{-1}\Sigma_\varepsilon}|f_n|\to0$. Candidates are high-degree lacunary polynomials whose mass concentrates near $\partial\mathbb D$ with arguments avoiding $\Sigma_\varepsilon$, as in the MS reduction.
 - **Update 2026-12-22 (00:14 PT):** still open in the literature (searches repeated on 21 December 2026; the question was restated as open in Pérez-González–Ramos Fernández, J. Aust. Math. Soc. 86 (2009), p. 234, and Castillo–Ramos Fernández 2007, 2011). **Solved by this project** (sheet N062; hostile audit and blind reconstruction VALID, `targets/bergman-angular-mass-2/AUDIT.md`): yes, for every $\alpha$ and every holomorphic $f$ with $f(0)=0$. For $|f|^p(1-|z|^2)^\beta$ and sectors of half-opening $\varepsilon$ the exact condition is $p(2-2\varepsilon/\pi)<2+\beta$. So the conjecture of Ortel and Smith is true. In the lines above, the form $kf/|f|$ should read $k\bar f/|f|$, and the guess that the bound may be false is wrong.
-- Our progress (verified, from `problems.yaml`): N062 — answered; see [sheet](problems/N062-marshall-smith-angular-mass-inequality-without-u/problem.pdf), `targets/bergman-angular-mass-2/AUDIT.md`.
+- **Update 2026-12-22 (17:03 PT): SOLVED in the literature**, by a public proof that is not refereed and is three days older than ours: A. Vázquez Velasco, *The Ortel–Smith angular mass conjecture for the Bergman space* (18 December 2026, 05:47 PT, commit 28440f42b0) and *The sharp angular threshold in every power-weighted Bergman space* (05:48 PT, commit c87e2f54e3), https://github.com/aadrianvv/kiwi-math-slopdrop. First text: the inequality for every $\alpha$ and every $f\in L^1_a$ with $f(0)=0$, and hence the conjecture of Ortel and Smith. Second text: with $|f|^p(1-|z|^2)^\beta$ in place of $|f|$ exactly if $p(2-2\varepsilon/\pi)<2+\beta$. Two readers of this project read both texts completely, independently of each other, and found no gap (`catalog/recheck/deep_check_N062_A.md`, `catalog/recheck/deep_check_N062_B.md`). The inequality was also stated as a conjecture by W. Smith, Oberwolfach Report 36/2005, p. 2084 (missing in the lines above). The line above was written before these texts were known; our proof of 21 December 2026 stays on the sheet N062 as another proof.
 
 ### P032-Q1: the Iwaniec conjecture ‖B‖_{L^p→L^p} = p* − 1 for the Beurling–Ahlfors transform
 - Statement: For 1 < p < ∞, the Beurling–Ahlfors transform has L^p(ℂ) norm exactly p* − 1, where p* = max(p, p').

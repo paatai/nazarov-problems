@@ -4,16 +4,18 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-**Version 1.1**, Tuesday 22 December 2026, 02:04 PT (version 1: 00:48 PT). Changes: `REVISIONS.md`.
+**Version 1.2**, Tuesday 22 December 2026, 17:03 PT (version 1.1: 02:04 PT; version 1: 00:48 PT). Changes: `REVISIONS.md`.
+
+**Version 1.2 gives the credit for an earlier proof.** Theorem 1 (for integrable f), Theorem 2 and the conjecture of Ortel and Smith were first proved by A. Vázquez Velasco, in two public texts of 18 December 2026 (https://github.com/aadrianvv/kiwi-math-slopdrop, commits 28440f42b0 and c87e2f54e3; not refereed; read completely by two readers of this project: `catalog/recheck/deep_check_N062_A.md`, `catalog/recheck/deep_check_N062_B.md`). Ours remain: the statement of Corollary 3 on the essential range, Remarks 4.1, 4.2 and 5.1, and the proof. Changed: abstract, Sections 1.1–1.3, two references. No statement, no proof and no number of a statement or formula changed. The new sentences were not read by the paper auditors.
 
 - Title: "The Marshall–Smith inequality for Bergman functions without univalence". 9 pages, `amsart`.
-- Target: `targets/bergman-angular-mass-2` (problem N062, recorded as solved on 22 December 2026; `AUDIT.md` there).
+- Target: `targets/bergman-angular-mass-2` (problem N062, recorded as solved on 22 December 2026, 00:19 PT; since 17:03 PT recorded as solved in the literature; `AUDIT.md` there).
 - Results: Theorem 1 (every ε ∈ (0,π), every holomorphic f with f(0) = 0), Theorem 2 (weights and powers, sharp condition p(2−2ε/π) < 2+β; failure already for univalent f), Corollary 3 (the essential range of an extremal dilatation κ not of the form k|φ|/φ contains the circle {|w| = ‖κ‖_∞}; so the arguments of κ are dense, which is the conjecture of Ortel and Smith). Theorems 1 and 2 and Corollary 3 for the arguments passed the hostile audit A and the blind reconstruction A; for the stronger form and the other additions of version 1.1 see below.
 
 | File | md5 |
 |---|---|
-| `main.tex` | 8003ab015ddbde8f7d0e783af513f408 |
-| `main.pdf` (9 pages) | 5574c715b15d2ca1b94ed245f451f3be |
+| `main.tex` | a2c01203c7746c6d4a5d628254daf1bd |
+| `main.pdf` (9 pages) | adc3799cb55f5da5ef9002668ea0fc10 |
 
 Compilation: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, four runs in a scratch folder; no warnings, no undefined references, no overfull or underfull boxes. Auxiliary files removed.
 

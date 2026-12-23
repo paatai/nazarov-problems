@@ -2,6 +2,56 @@ Curated by Paata Ivanisvili
 
 # Revisions: paper/bergman-angular-mass-sectors
 
+## Version 1.2 (17:03 PT, 22 December 2026): credit for an earlier proof; the paper stays FINAL
+
+Reason: `catalog/recheck/sweep5_B.md`, Section 3.1; `catalog/recheck/deep_check_N062_A.md`, `catalog/recheck/deep_check_N062_B.md`. Theorem 1 for integrable functions, Theorem 2 and the conjecture of Ortel and Smith are in two public texts of A. Vázquez Velasco of 18 December 2026, three days before our proof. No statement, no proof and no number of a statement or formula changed.
+
+1. Version line on the first page.
+   - Old: `\date{Version 1.1, 22 December 2026}`
+   - New: `\date{Version 1.2, 22 December 2026}`
+2. Abstract: one sentence of credit.
+   - Old: `holds, for all such $f$ with a finite right-hand side, if and only if $p(2-2\eps/\pi)<2+\beta$, and the condition is the same for univalent functions. The proof combines`
+   - New: `holds, for all such $f$ with a finite right-hand side, if and only if $p(2-2\eps/\pi)<2+\beta$, and the condition is the same for univalent functions. Except for the statement on the essential range, these results were first proved by A.~V\'azquez Velasco in two public texts of 18~December 2026. The proof given here was found independently, three days later; it has the same plan and different estimates. It combines`
+3. Section 1.1, last sentence.
+   - Old: `Here (1.6) is the inequality of Theorem~\ref{t:MS} for arbitrary sectors. In this paper we answer the question in the affirmative.`
+   - New: `Here (1.6) is the inequality of Theorem~\ref{t:MS} for arbitrary sectors. The answer is yes. This was first proved by V\'azquez Velasco \cite{Vaz1} on 18~December 2026. In this paper we give another proof, which was found later and independently; see the end of Section~\ref{ss:earlier}.`
+4. Theorem 1: name in the heading.
+   - Old: `\begin{theorem}\label{t:main}`
+   - New: `\begin{theorem}[V\'azquez Velasco \cite{Vaz1}]\label{t:main}`
+5. Theorem 2: name in the heading.
+   - Old: `\begin{theorem}\label{t:weights}`
+   - New: `\begin{theorem}[V\'azquez Velasco \cite{Vaz2}]\label{t:weights}`
+6. Section 1.2, end: the first proof of the conjecture.
+   - Old: `is equivalent to the validity of \eqref{e:MS} for all $f\in L^1_a$ with $f(0)=0$; we use only one direction of this equivalence, and we include the proof.`
+   - New: `is equivalent to the validity of \eqref{e:MS} for all $f\in L^1_a$ with $f(0)=0$. In this way V\'azquez Velasco \cite{Vaz1} was the first to prove the conjecture. We use only one direction of the equivalence, and we include the proof.`
+7. Section 1.3: a label.
+   - Old: `\subsection{Earlier results}`
+   - New: `\subsection{Earlier results}\label{ss:earlier}`
+8. Section 1.3: the cases known before.
+   - Old: `For functions that are not univalent, the inequality was known in two cases. The first`
+   - New: `For functions that are not univalent, the inequality was known in two cases before \cite{Vaz1,Vaz2}. The first`
+9. Section 1.3: the failure of the inequality.
+   - Old: `the estimates are stated there without details. We give a complete proof, with functions that are holomorphic across the circle, and include the remaining exponents $\frac12<p<1$.`
+   - New: `the estimates are stated there without details. As far as we know, the first complete proof, which includes the remaining exponents $\frac12<p<1$, is that of V\'azquez Velasco \cite{Vaz2}, with the functions $-z(1-rz)^{-(2+\beta)/p}$. We give another one, with the functions $1-(1-rz)^{-\alpha}$, $\alpha=2-2\eps/\pi$.`
+10. Section 1.3, last paragraph (before: the sentence on what is new).
+   - Old: `As far as we know, Theorem~\ref{t:main}, Theorem~\ref{t:weights}(a) and Corollary~\ref{c:extremal} are new, except for the special cases of Theorem~\ref{t:main} and Theorem~\ref{t:weights}(a) listed above.`
+   - New: `\emph{Priority.} Theorem~\ref{t:main} for $f\in L^1_a$, Theorem~\ref{t:weights} and the conjecture of Ortel and Smith were first proved by A.~V\'azquez Velasco, in two public texts of 18~December 2026 \cite{Vaz1,Vaz2} (not refereed; automated assistance disclosed by the author). Our proof is of 21~December 2026. It was found without knowledge of these texts; we learned of them on 22~December, after version~1.1 of this paper. The two proofs have the same plan: if $f$ omits the sector, a power of $-f$ has positive real part, and this gives an estimate near the circle; normal families extend it to functions with little mass in the sector; then one sums over all scales. The details are different: V\'azquez Velasco uses Harnack's inequality, harmonic measure and dyadic rows of boxes, and we use a bound for integral means and an average over the affine maps of a half-plane. As far as we know, the statement of Corollary~\ref{c:extremal} on the essential range and Remarks~\ref{r:halfplane}, \ref{r:infinite} and~\ref{r:small} are new.`
+11. Bibliography: two new entries at the end.
+   - Old: `Academic Press, New York, 1974, 375--391.
+
+\end{thebibliography}`
+   - New: `Academic Press, New York, 1974, 375--391.
+
+\bibitem{Vaz1}
+A.~V\'azquez Velasco, \emph{The Ortel--Smith angular mass conjecture for the Bergman space}, public text, 18~December 2026, 05:47~PT, \url{https://github.com/aadrianvv/kiwi-math-slopdrop}, \href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/28440f42b028534dbdfe44bb82d70b2729019552/research/major-open-problems-2026-12-16/analysis/ortel-smith-bergman-angular-mass.md}{commit 28440f42b0}, file \nolinkurl{ortel-smith-bergman-angular-mass.md}.
+
+\bibitem{Vaz2}
+A.~V\'azquez Velasco, \emph{The sharp angular threshold in every power-weighted Bergman space}, public text, 18~December 2026, 05:48~PT, same repository, \href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/c87e2f54e301dad08f990bbba14335750f3fae86/research/major-open-problems-2026-12-16/analysis/ortel-smith-bergman-sharp-weighted-angle.md}{commit c87e2f54e3}, file \nolinkurl{ortel-smith-bergman-sharp-weighted-angle.md}.
+
+\end{thebibliography}`
+
+md5: `main.tex` a2c01203c7746c6d4a5d628254daf1bd, `main.pdf` adc3799cb55f5da5ef9002668ea0fc10 (version 1.1: 8003ab015ddbde8f7d0e783af513f408, 5574c715b15d2ca1b94ed245f451f3be). 9 pages, as before. Build: pdfTeX, four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch folder; no warnings, no undefined references, no overfull boxes. No git command that writes was run.
+
 ## Version 1.1 (02:04 PT, 22 December 2026): stronger Corollary 3, three complements; the paper stays FINAL
 
 Reason: the optional statements of the two paper audits, approved by the coordinator on 22 December 2026. Who proved and who checked each of them: `STATUS.md`. Theorems 1 and 2 and their proofs are unchanged. The numbers of all theorems, sections and formulas are the same as in version 1; new are Remarks 4.2 and 5.1.

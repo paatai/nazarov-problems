@@ -32,10 +32,11 @@
 Mat.\ Fiz.\ Anal.\ Geom.\ \textbf{11} (2004), no.~4, 492--506; arXiv:math/0410341; Zbl 1076.30031~\cite{NS04}.
 Location: Section~1 ``Main results'', last paragraph before ``Organization of the paper'' (p.~3 of the arXiv v1 PDF). The
 question originates in D.~E.~Marshall and W.~Smith~\cite{MS99}, Section~1.\\
-\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- solved: yes, for every sector. For every $\eps\in(0,\pi)$ there is $\delta(\eps)>0$ such that
-$\int_{f^{-1}(\Sigma_\eps)}|f|\,dA\ge\delta(\eps)\int_\D|f|\,dA$ for every holomorphic $f$ in the unit disc $\D$ with $f(0)=0$; here $\Sigma_\eps=\{|\arg w|<\eps\}$, and univalence is not needed. With $|f|^p(1-|z|^2)^\beta$ in place of $|f|$, where $p>0$ and $\beta>-1$,
-the inequality holds if and only if $p(2-2\eps/\pi)<2+\beta$. Consequence: the conjecture of Ortel and Smith (1988) on the arguments of extremal dilatations is true --- see the section \emph{Our progress} below.
+\textbf{Literature status:} SOLVED (unrefereed public proof of 18~December 2026): yes, for every sector. A.~V\'azquez Velasco \cite{Vaz1} proved that for every $\eps\in(0,\pi)$ there is $\delta(\eps)>0$ such that
+$\int_{f^{-1}(\Sigma_\eps)}|f|\,dA\ge\delta(\eps)\int_\D|f|\,dA$ for every integrable holomorphic function $f$ in the unit disc $\D$ with $f(0)=0$; here $\Sigma_\eps=\{|\arg w|<\eps\}$, and univalence is not needed. With $|f|^p(1-|z|^2)^\beta$ in place of $|f|$, where $p>0$ and $\beta>-1$,
+the inequality holds if and only if $p(2-2\eps/\pi)<2+\beta$ \cite{Vaz2}. Consequence: the conjecture of Ortel and Smith (1988) on the arguments of extremal dilatations is true. See Section~\ref{sec:prev}.\\
+\textbf{Our progress:} found already solved in the literature \cite{Vaz1,Vaz2}; the proofs were checked independently twice by this project. The priority is V\'azquez's, also for the conjecture of Ortel and Smith. This sheet contains another proof of these results. It was found later (21~December 2026, recorded on 22~December) and without knowledge of his texts; it has the same plan and different estimates, and it is verified (passed hostile audit and blind reconstruction).
+Not in his texts are a stronger statement on extremal dilatations, the bound $\delta(\eps)\le24\eps^2$ for small $\eps$, and explicit constants for wide sectors --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -70,6 +71,16 @@ Is it true that for every $\eps\in(0,\pi)$ there is $\delta(\eps)>0$ such that
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
+\item \textbf{Solution (18~December 2026).} Two texts of A.~V\'azquez Velasco in a public repository (not refereed; automated assistance disclosed by the author) answer the Question and the questions on weights and powers that are quoted at the end of this section. In our notation he proves the following.
+  \begin{itemize}
+  \item[(a)] \cite[(1)]{Vaz1} For every $\eps>0$ there is $c_\eps>0$ such that $\int_{f^{-1}(\Sigma_\eps)}|f|\,dA\ge c_\eps\|f\|_1$ for every $f\in L^1_a$ with $f(0)=0$. Without the normalization, $\|f\|_1\le C_\eps\bigl(|f(0)|+\int_{f^{-1}(\Sigma_\eps)}|f|\,dA\bigr)$. He notes that the conjecture of Ortel and Smith follows, by the equivalence of Marshall and Smith described below.
+  \item[(b)] \cite[(1), (2)]{Vaz2} Let $p>0$, $\beta>-1$ and $0<\eps<\pi$. The inequality with $|f|^p(1-|z|^2)^\beta$ in place of $|f|$ holds for all holomorphic $f$ with $f(0)=0$ and a finite right-hand side, with a constant that depends only on $p$, $\beta$ and $\eps$, if and only if $2p(1-\eps/\pi)<2+\beta$. Otherwise, also in the case of equality, it fails even for bounded univalent functions, namely for
+  $f_r(z)=-z(1-rz)^{-(2+\beta)/p}$ as $r\to1$. So it holds for every $\eps$ exactly if $\beta\ge2p-2$.
+  \end{itemize}
+  \emph{Idea of his proof.} If $f$ has no values in $\Sigma_\eps$, then a power of $-f$ has a positive real part. By Harnack's inequality and a lower bound for harmonic measure, the mass of $f$ in the part of a boundary box at relative height between $1/K$ and $2/K$ is then at most $CK^{-\tau}$ times the mass in the part at relative height between $1$ and $2$, with some $\tau>0$. Normal families extend this to functions with little mass in the sector. A sum over dyadic rows of boxes gives
+  $\int_{\rho_0<|z|<1}|f|\,dA\le\frac12\|f\|_1+C\int_{f^{-1}(\Sigma_\eps)}|f|\,dA$ with some $\rho_0<1$, and a second compactness argument finishes the proof.
+
+  \emph{Why this counts as solved.} The texts are not refereed. Two readers of this project read both of them completely, line by line and independently of each other (22~December 2026), and found no gap. Moreover, the section \emph{Our progress} contains a complete proof that does not use them.
 \item \emph{Univalent case} (Marshall--Smith \cite[Theorem~1.1]{MS99}): for every $\eps>0$ there is $\delta>0$ such
   that $\int_{f^{-1}(\Sigma_\eps)}|f|\,dA>\delta\|f\|_1$ for every univalent $f\in L^1_a$ with $f(0)=0$.
 \item \emph{Weights and powers, univalent case.} Consider the same inequality with $|f|^p(1-|z|^2)^\beta$ in place of $|f|$, where $p>0$ and $\beta>-1$. For univalent $f$ with $f(0)=0$ it holds for every $\eps>0$ if $p=1$, $\beta\ge0$
@@ -96,17 +107,25 @@ Is it true that for every $\eps\in(0,\pi)$ there is $\delta(\eps)>0$ such that
   $\beta^*=\max(\beta,2)$ and $c>0$ is numerical. The half-plane case $S=\{\re w>0\}$ is
   \cite[Theorem~2.2]{NPS05}. This bound depends on the doubling exponent; no $|f|$-weighted bound for non-univalent $f$ is
   proved in~\cite{NS04}.
-\item \emph{Open questions in the literature.} The Question is stated as open in \cite{MS99}, \cite{NS04}, \cite{PR09} (``It is another open question to see whether or not the univalence hypothesis in Theorem~A can be dropped'', p.~234), \cite{CR07} and \cite{CR11}. P\'erez-Gonz\'alez and Ramos Fern\'andez ask also, for given $\eps$, for which $p\ge1$ and $\beta>-1$
-  the weighted inequality holds for all $f$ with $f(0)=0$ \cite[p.~18]{PR04}, and what happens for univalent $f$ if $2p-2\le\beta\le2p-1$ \cite[p.~234]{PR09}. The section \emph{Our progress} answers all these questions. In the literature we found no answer
-  (works that cite \cite{MS99} and \cite{OS88}, arXiv, zbMATH and web searches, 6 and 21 December 2026).
+\item \emph{Open questions in the literature.} W.~Smith stated the inequality as a conjecture in the list of open problems of a workshop of 2005 \cite[p.~2084]{Sm05}: ``For every $\eps>0$ there exists a $\delta>0$ such that if $f\in L^1_a$ and $f(0)=0$, then $\int_{f^{-1}(\Sigma_\eps)}|f|\,dA>\delta\|f\|_1$.'' The Question is stated as open in \cite{MS99}, \cite{NS04}, \cite{PR09} (``It is another open question to see whether or not the univalence hypothesis in Theorem~A can be dropped'', p.~234), \cite{CR07} and \cite{CR11}. P\'erez-Gonz\'alez and Ramos Fern\'andez ask also, for given $\eps$, for which $p\ge1$ and $\beta>-1$
+  the weighted inequality holds for all $f$ with $f(0)=0$ \cite[p.~18]{PR04}, and what happens for univalent $f$ if $2p-2\le\beta\le2p-1$ \cite[p.~234]{PR09}. All these questions are answered in \cite{Vaz1,Vaz2}. Our searches of 6 and 21~December 2026
+  (works that cite \cite{MS99} and \cite{OS88}, arXiv, zbMATH and the web) had not found these texts; we learned of them on 22~December 2026.
 \end{itemize}
 
 \section{Our progress}
-\noindent\textbf{Theorem 1.} \emph{For every $\eps\in(0,\pi)$ there is $\delta(\eps)>0$ such that $\int_{f^{-1}(\Sigma_\eps)}|f|\,dA\ge\delta(\eps)\int_\D|f|\,dA$ for every holomorphic function $f$ in $\D$ with $f(0)=0$. If the right-hand side is infinite, so is the left-hand side.}
+\noindent\textbf{Priority.} Theorems~1 and~2 and the conjecture of Ortel and Smith were proved first by V\'azquez \cite{Vaz1,Vaz2} (18~December 2026, 05:47 and 05:48 Pacific Time). The proofs below are of 21~December 2026; they were found without knowledge of his texts. In detail:
+\begin{itemize}
+\item \emph{Theorem~1} for $f\in L^1_a$ is in \cite{Vaz1}. The last sentence, on functions of infinite norm, is a short supplement of ours.
+\item \emph{Theorem~2} is completely in \cite{Vaz2}: all powers and weights, the exact condition, and the failure otherwise, also at equality and for univalent functions. Only the proof is ours.
+\item \emph{Corollary~3:} the density of the arguments, that is, the conjecture of Ortel and Smith, is in \cite{Vaz1}. The stronger statement on the essential range is not in his texts.
+\item \emph{Also not in his texts:} the bound $\delta(\eps)\le24\eps^2$ for $\eps\le\frac18$; the explicit constants for wide sectors, which are of 9~December 2026 (both at the end of this section); the inequality in a half-plane and Theorem~2(a) for functions of infinite norm (in our paper).
+\end{itemize}
+
+\smallskip\noindent\textbf{Theorem 1} (V\'azquez \cite{Vaz1})\textbf{.} \emph{For every $\eps\in(0,\pi)$ there is $\delta(\eps)>0$ such that $\int_{f^{-1}(\Sigma_\eps)}|f|\,dA\ge\delta(\eps)\int_\D|f|\,dA$ for every holomorphic function $f$ in $\D$ with $f(0)=0$. If the right-hand side is infinite, so is the left-hand side.}
 
 \smallskip\noindent Applied to $e^{-i\tau}f$ this gives the same inequality for every open sector with vertex $0$ and opening $2\eps$. So (1.6) persists for all analytic $f$ with $f(0)=0$, with $\kappa(\alpha)=\delta(\alpha/2)$. The condition $f(0)=0$ cannot be omitted ($f=-1$).
 
-\smallskip\noindent\textbf{Theorem 2.} \emph{Let $p>0$, $\beta>-1$ and $0<\eps<\pi$. For a holomorphic function $f$ in $\D$ and $E\subset\D$ put $m(f;E)=\int_E|f|^p(1-|z|^2)^\beta\,dA$.}
+\smallskip\noindent\textbf{Theorem 2} (V\'azquez \cite{Vaz2})\textbf{.} \emph{Let $p>0$, $\beta>-1$ and $0<\eps<\pi$. For a holomorphic function $f$ in $\D$ and $E\subset\D$ put $m(f;E)=\int_E|f|^p(1-|z|^2)^\beta\,dA$.}
 
 \noindent(a) \emph{If $p(2-2\eps/\pi)<2+\beta$, then there is $\delta=\delta(p,\beta,\eps)>0$ such that $m(f;f^{-1}(\Sigma_\eps))\ge\delta\,m(f;\D)$ for every holomorphic $f$ with $f(0)=0$ and $m(f;\D)<\infty$.}
 
@@ -116,7 +135,7 @@ Is it true that for every $\eps\in(0,\pi)$ there is $\delta(\eps)>0$ such that
 
 \smallskip\noindent\textbf{Corollary 3.} \emph{Let $\kappa$ be an extremal dilatation of $\D$ and $k=\|\kappa\|_\infty>0$. Then either $\kappa=k\overline\varphi/|\varphi|$ almost everywhere for some $\varphi\in L^1_a$, $\varphi\not\equiv0$, or the essential range of $\kappa$ contains the circle $\{|w|=k\}$. In the second case the arguments of $\kappa$ are dense in the unit circle.}
 
-\smallskip\noindent This proves the conjecture of Ortel and Smith, also in the stronger form in which Huang stated his theorem. (That the dilatations $k\overline\varphi/|\varphi|$, $0\le k<1$, are extremal is known \cite{RS74}.)
+\smallskip\noindent The last sentence is the conjecture of Ortel and Smith, first proved in \cite{Vaz1}. (That the dilatations $k\overline\varphi/|\varphi|$, $0\le k<1$, are extremal is known \cite{RS74}.) The statement on the essential range gives it also in the stronger form in which Huang stated his theorem.
 
 \smallskip\noindent\textbf{Proof of Theorem 1.} Let $\alpha=2-2\eps/\pi\in(0,2)$ and $\D_\rho=\{|z|<\rho\}$. By $C$ we denote constants that depend on $\eps$ only.
 
@@ -190,22 +209,24 @@ $\eps=\frac{\varrho^2}{4k^2}$ and $S=e^{-i\tau}\Sigma_\eps$. Where $\psi_j\in S$
 
 \smallskip\noindent The second part of this proof is the argument by which Marshall and Smith \cite[pp.~95--96]{MS99} deduce the conjecture from the inequality of Theorem~1; they also show the converse.
 
-\smallskip\noindent\textbf{Credits and novelty.} That a function without values in a sector is a power of a function with positive real part, and hence lies in Hardy and Bergman spaces, is classical (Smirnov; see \cite{Ha70}). The questions and the equivalence with the conjecture on dilatations are due to Marshall, Ortel and Smith; for the special cases that were known see Section~\ref{sec:prev}. Part (b) of Theorem~2 is known for
-$p\ge1$, with the same range of $\eps$, but stated without details \cite[p.~18]{PR04}; what is added here is a complete proof, with functions that are holomorphic across the circle, and the range $\frac12<p<1$. New, as far as we can tell: Theorem~1, Theorem~2(a) and Corollary~3, except for the special cases listed in Section~\ref{sec:prev} (univalent functions with $p\le1$, $\beta\ge0$ or $p\ge1$, $\beta>2p-1$; wide sectors for $p=1$; functions with $|f'(0)|\ge c\|f\|_1$).
+\smallskip\noindent\textbf{Credits and novelty.} That a function without values in a sector is a power of a function with positive real part, and hence lies in Hardy and Bergman spaces, is classical (Smirnov; see \cite{Ha70}). The questions and the equivalence with the conjecture on dilatations are due to Marshall, Ortel and Smith; for the special cases that were known earlier see Section~\ref{sec:prev}. Theorems~1 and~2 and the conjecture of Ortel and Smith are due to V\'azquez \cite{Vaz1,Vaz2}. Part (b) of Theorem~2 had been stated for
+$p\ge1$, with the same range of $\eps$, but without details \cite[p.~18]{PR04}; as far as we know, the first complete proof, which includes the range $\frac12<p<1$, is in \cite{Vaz2}. New, as far as we can tell: the statement of Corollary~3 on the essential range, and the bound $\delta(\eps)\le24\eps^2$ below.
 
-\smallskip\noindent\textbf{Earlier results of this project} (verified; they give explicit constants for wide sectors, which the proof above does not). Let $C_{00}$ be the best constant in $\|f\|_1\le C\|\re f\|_1$ for $f\in L^1_a$ with $f(0)=0$.
+\smallskip\noindent\emph{Comparison of the two proofs.} The plan is the same: if $f$ omits the sector, a power of $-f$ has positive real part, and this gives an estimate near the circle; normal families extend it to functions with little mass in the sector; then one sums over all scales, and normal families finish the proof. The details are different: V\'azquez uses Harnack's inequality, harmonic measure and dyadic rows of boxes; here we use subordination and an average over all translations and dilations of a half-plane. In (b) he takes the functions $-z(1-rz)^{-(2+\beta)/p}$, and we take $1-(1-rz)^{-\alpha}$.
+
+\smallskip\noindent\textbf{Earlier results of this project} (9~December 2026, verified; they give explicit constants for wide sectors, which the proof above and \cite{Vaz1} do not). Let $C_{00}$ be the best constant in $\|f\|_1\le C\|\re f\|_1$ for $f\in L^1_a$ with $f(0)=0$.
 (i) $C_{00}<5.0543$ and $C_0<5.0543$ (previously $C_0<7$). (ii) By a sharp form of the argument of Ortel and Smith, $\int_{f^{-1}(\Sigma_\eps)}|f|\,dA\ge\frac{1-(2C_{00}-1)\cos\eps}{2C_{00}(1-\cos\eps)}\|f\|_1$ if $f(0)=0$ and $\eps\le\pi/2$. This is positive for $\eps>83.70^\circ$; for a half-plane it gives $\delta(\pi/2)\ge0.0989$.
 Also $\int_{f^{-1}(\Sigma_\eps\cup-\Sigma_\eps)}|f|\,dA\ge\frac{1/C_{00}-\cos\eps}{1-\cos\eps}\|f\|_1$. (iii) Arguments that use only $\int_\D f\,dA=0$ and the inequalities $\|f\|_1\le C\|\re(e^{i\tau}f)\|_1$ give nothing for $\eps\le30^\circ$.
 
-\smallskip\noindent\textbf{What remains open.} Nothing in the Question. The constant $\delta(\eps)$ is obtained by compactness, and except for (ii) there is no explicit lower bound. The order of the best constant as $\eps\to0$ is not known. It is at most $24\eps^2$ for $\eps\le\frac18$, even for univalent functions: the norm of $1-(1-z)^{-\alpha}$, $\alpha=2-2\eps/\pi$, is at least $1/\eps$,
+\smallskip\noindent\textbf{What remains open.} Nothing in the Question. The constant $\delta(\eps)$ is obtained by compactness, here and in \cite{Vaz1}, and except for (ii) there is no explicit lower bound. The order of the best constant as $\eps\to0$ is not known. It is at most $24\eps^2$ for $\eps\le\frac18$, even for univalent functions: the norm of $1-(1-z)^{-\alpha}$, $\alpha=2-2\eps/\pi$, is at least $1/\eps$,
 and the sector $\Sigma_\eps$ carries at most $24\eps$ of it. Other domains were not considered.
 
 \smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
 
 {\raggedright\smallskip\noindent Audit records: \texttt{targets/bergman-angular-mass-2/AUDIT.md} (Theorems~1 and~2, Corollary~3) and \texttt{targets/bergman-angular-mass/AUDIT.md} (earlier results).\\
-Paper, with the complete proof of Theorem~2: Curated by Paata Ivanisvili, \emph{The Marshall--Smith inequality for Bergman functions without univalence} (\texttt{paper/bergman-angular-mass-sectors/main.pdf}, version~1.1, 9~pp.; paper final, passed two independent paper audits).\\
+Paper, with the complete proof of Theorem~2: Curated by Paata Ivanisvili, \emph{The Marshall--Smith inequality for Bergman functions without univalence} (\texttt{paper/bergman-angular-mass-sectors/main.pdf}, version~1.2, 9~pp.; paper final, passed two independent paper audits; version~1.2 adds the credit to V\'azquez).\\
 Paper on the earlier results: Curated by Paata Ivanisvili, \emph{The angular distribution of mass by Bergman functions without univalence: explicit bounds for wide sectors}
-(\texttt{paper/bergman-angular-mass/main.pdf}, version~1.1, 12~pp.; paper final, passed two independent paper audits). It was written before Theorem~1; version~1.1 adds a note on it and changes the sentences on what is open.\par}
+(\texttt{paper/bergman-angular-mass/main.pdf}, version~1.2, 12~pp.; paper final, passed two independent paper audits). It was written before the solution; versions~1.1 and~1.2 add a note on it and change the sentences on what is open.\par}
 
 \small
 \begin{thebibliography}{99}
@@ -231,5 +252,8 @@ Mat.\ Fiz.\ Anal.\ Geom.\ \textbf{11} (2004), no.~4, 492--506; arXiv:math/041034
 \bibitem{RP04} J.~C.~Ramos Fern\'andez and F.~P\'erez-Gonz\'alez, \emph{The angular distribution of mass by weighted Bergman functions}, Divulg.\ Mat.\ \textbf{12} (2004), 65--86.
 \bibitem{Re02} E.~Reich, \emph{Extremal quasiconformal mappings of the disk}, in: Handbook of Complex Analysis: Geometric Function Theory, Vol.~1, North-Holland, Amsterdam, 2002, 75--136; DOI 10.1016/S1874-5709(02)80005-1.
 \bibitem{RS74} E.~Reich and K.~Strebel, \emph{Extremal quasiconformal mappings with given boundary values}, in: Contributions to Analysis, Academic Press, New York, 1974, 375--391.
+\bibitem{Sm05} W.~Smith, \emph{Distribution of mass by a Bergman function}, in: Mini-Workshop: Operators on Spaces of Analytic Functions (August 14--20, 2005), Oberwolfach Report 36/2005, p.~2084; DOI 10.4171/OWR/2005/36.
+\bibitem{Vaz1} A.~V\'azquez Velasco, \emph{The Ortel--Smith angular mass conjecture for the Bergman space}, public text (not refereed; automated assistance disclosed by the author), 18~December 2026, 05:47~PT, \url{https://github.com/aadrianvv/kiwi-math-slopdrop}, \href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/28440f42b028534dbdfe44bb82d70b2729019552/research/major-open-problems-2026-12-16/analysis/ortel-smith-bergman-angular-mass.md}{commit 28440f42b0}, file \texttt{ortel-smith-bergman-angular-mass.md}; since 22~December 2026 also on the main branch, number S0449.
+\bibitem{Vaz2} A.~V\'azquez Velasco, \emph{The sharp angular threshold in every power-weighted Bergman space}, public text (not refereed; automated assistance disclosed by the author), 18~December 2026, 05:48~PT, same repository, \href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/c87e2f54e301dad08f990bbba14335750f3fae86/research/major-open-problems-2026-12-16/analysis/ortel-smith-bergman-sharp-weighted-angle.md}{commit c87e2f54e3}, file \texttt{ortel-smith-bergman-sharp-weighted-angle.md}; on the main branch also in S0449 (there \texttt{PROOF.md}).
 \end{thebibliography}
 \end{document}

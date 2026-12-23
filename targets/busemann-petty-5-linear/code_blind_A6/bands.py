@@ -1,7 +1,7 @@
 # Curated by Paata Ivanisvili
 # Coordinates (c,v,o), v=v0, o=w0/v0^3>=1.  For fixed (c,v): r^2=o*A(c,v), R^2=o*B(c,v); A and B increase in c and in v (Section 3 of the report).
 # Items: near [c1,c2,wm] (all v, w0<=wm), slab [c1,c2,v1,v2,o1,o2], band [c1,c2,r,R] with wl (all v0>=1, w0>=wl, r(c,v0,w0)>=r, R(c,v0,w0)<=R).
-#   python3 bands.py search n dir processes '{"c":[c0,c1],"dc":0.02,"f":1.08,"sets":[[-10,30],[-8,12]]}'    greedy filling of the gaps; every band is stored only after its rigorous verification
+#   python3 bands.py search n dir processes '{"c":[c0,c1],"dc":0.02,"f":1.08,"sets":[[[-4,6,30],100,2],[[-8,4,20],100,2]]}'    greedy filling of the gaps; every band is stored only after its rigorous verification
 #   python3 bands.py cover n dir cmax wmax [nochord]                                                       exact check of the covering
 #   python3 bands.py verify n dir processes                                                                rigorous verification of all stored certificates
 import sys, os, json, copy, time, glob
@@ -110,9 +110,9 @@ def worker(a):
                     ff=min(f,max(float(g2/g1)*1.0005,1.08))
                     r=float(V.isq(g1*Alo(n,Ca,va)))*(1-1e-13); R=float(V.isq(g1*Fr(ff)*Bhi(n,Cb,vb),True))*(1+1e-13); wl=max(1.,float(g1*va**3)*(1-1e-13)); d=(ca,cb,r,R,wl,0.)
                     for i in list(order):
-                        x,m=cut(n,d,'band',rounds=3,NR=22,NH=8,want=.3,pw=[n-1,n+2]+list(sets[i]),th2=True,smax=4.); ns+=1
+                        x,m=cut(n,d,'band',rounds=3,NR=22,NH=8,want=.3,pw=[n-1,n+2]+list(sets[i][0]),th2=True,TH=sets[i][1],smax=sets[i][2]); ns+=1
                         if isinstance(x,dict) and x['t']>1e-5 and m is not None and m<0:
-                            q=V3.verify_band(copy.deepcopy(x),depth=2,big=60000)
+                            q=V3.verify_band(copy.deepcopy(x),big=120000)
                             if q[0]: ok=True; order=[i]+[j for j in order if j!=i]; break
                     if ok: break
                     f=1+(ff-1)*.6

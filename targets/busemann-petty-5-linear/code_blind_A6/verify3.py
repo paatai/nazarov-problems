@@ -67,11 +67,11 @@ TH=400.
 def sigth(x,rho,D,c,w,r,R):          # numerical choice of sigma, theta2 (any values >=0 are allowed)
     n=x['n']; pw=np.array(x['pw'],float); b=c*(1-D)/rho; dg=np.stack([q*rho**q for q in pw],-1); S=b*(dg@np.array(x['e'],float)); Bm=np.array([[float(z) for z in r_] for r_ in x['Bx']]); Y=np.einsum('...i,ij,...j->...',dg,Bm,dg)-((rho[:,None]<np.array(x['ts']))*np.array(x['k'])).sum(-1)
     for wj,(a,ka) in zip(x.get('w',[]),x.get('wt',[])): t=wj*rho**(a-1.); Y=Y+t*(a*D**ka-ka*D**(ka-1)*(1-D)); S=S-t*ka*D**(ka-1)*(1-D)
-    Zm=-float(x['ga'])*b**2; Ym=np.maximum(rho**2/float(r)**2-1,1e-12); B2=np.maximum((float(R)*(1-D)/rho)**2-1,1e-9); best=np.full(rho.shape,1e99); as_=0*rho; at=0*rho; N=np.maximum(-Y,0); sm=x.get('smax',np.inf)
+    Zm=-float(x['ga'])*b**2; Ym=np.maximum(rho**2/float(r)**2-1,1e-12); B2=np.maximum((float(R)*(1-D)/rho)**2-1,1e-9); best=np.full(rho.shape,1e99); as_=0*rho; at=0*rho; N=np.maximum(-Y,0); sm=x.get('smax',np.inf); tm=x.get('TH',TH)
     sc=np.clip(S,0,sm); Yf=np.maximum(Ym,.003)
     for f in (1.,.9,.7):
         for th in (0*Zm,D**2*N*f/B2**2-Zm,np.abs(S-sc)*np.sqrt(Ym/B2)/2-Zm,(S-sc)**2/(4*np.maximum(N*f,1e-12))-Zm):
-            t=np.clip(th,0,TH); z=Zm+t
+            t=np.clip(th,0,tm); z=Zm+t
             for sg in (S+2*z*D/Yf,S+2*np.sqrt(N*f*z)):
                 sg=np.clip(sg,0,sm); u=t*B2-sg*D+Ym*np.maximum(0,Y+(S-sg)**2/(4*z)); k=u<best; best=np.where(k,u,best); as_=np.where(k,sg,as_); at=np.where(k,t,at)
     return as_,at
@@ -133,19 +133,41 @@ def verify_slab(x,depth=3,stat=None):
     return True,'ok'
 def prep_slab(x):
     n,m=x['n'],len(x['pw']); x=dict(x); x['Bx']=[[(Fr(x['B'][i][j])+Fr(x['B'][j][i]))/2 for j in range(m)] for i in range(m)]; assert all(k>=0 for k in x['k']) and all(z>=0 for z in x.get('w',[])) and x['gam']<0; x['ga']=x['gam']; return x
+def cells_ad(x,c1,c2,v1,v2,slab,maxtot=600000,stat=None):
+    """as cells() for bands (theta2 allowed), but the interval of c is halved only for those cells whose bound is dominated by the variation in c"""
+    r,R=slab[:2]
+    if r>=1: return True
+    l3=Fr(x['l'][3]); mv=iv(max(-l3*v1,-l3*v2)+slab[2]); ts=x['ts']; X,rf,Rf=grid(r,R,ts,28,12); r2=iv(r*r); RR=iv(R*R)-r2; ym=iv(1/(r*r)); R2=iv(R*R); fac=iv(-4*Fr(x['ga'])); w0=iv(1.); tot=0; todo=[(c1,c2,X,0)]
+    def U(rho,D,c,sg,th,on):
+        i0,Y,S,b=parts(x,rho,D,c,w0,on,mv); q=S-I(sg); Y=Y+q.sq()*((b.sq()*fac+I(4*th)).inv()); return i0-D*I(sg)+(((1.-D)*rho.inv()).sq()*R2-1.)*I(th)+(rho.sq()*ym-1.)*Y.pos()
+    while todo:
+        ca,cb,X,k=todo.pop(); cI=I(iv(ca).lo,iv(cb).hi); cm=float(ca+cb)/2; cr=float(up(max(cm-cI.lo,cI.hi-cm))); late_=[]
+        for dep in range(40):
+            X=X[~outside(X,r2,RR,Rf)]; N=len(X)
+            if N==0: break
+            tot+=N
+            if tot>maxtot: return False
+            m0,m1=(X[:,0]+X[:,1])/2,(X[:,2]+X[:,3])/2; rad=[up(np.maximum(m0-X[:,0],X[:,1]-m0)),up(np.maximum(m1-X[:,2],X[:,3]-m1))]; sg,th=sigth(x,m0,m1,cm,1.,r,R); assert np.all(sg>=0) and np.all(th>=0); on=[(X[:,1]<=t)*1. for t in ts]
+            val=U(A(I(m0)),A(I(m1)),A(I(cm*np.ones(N))),sg,th,on).v; G=U(A(I(X[:,0],X[:,1]),{0:iv(1.)}),A(I(X[:,2],X[:,3]),{1:iv(1.)}),A(cI,{2:iv(1.)}),sg,th,on)
+            c_=[up(mg(G,0,N)*rad[0]),up(mg(G,1,N)*rad[1]),up(mg(G,2,N)*cr)]; bound=np.minimum(up(up(up(val.hi+c_[0])+c_[1])+c_[2]),G.v.hi); bad=~(bound<0); late=bad&(c_[2]>.6*(c_[0]+c_[1]+c_[2]))
+            if late.any(): late_.append(X[late])
+            rest_=bad&~late
+            if not rest_.any(): X=X[:0]; break
+            X=refine(X,c_,rest_)
+        if len(X): return False
+        if late_:
+            if k>=16: return False
+            m=(ca+cb)/2; Q=np.concatenate(late_); todo+=[(ca,m,Q,k+1),(m,cb,Q,k+1)]
+    if stat is not None: stat.append(tot)
+    return True
 def verify_band(x,depth=3,stat=None,big=400000):
     """band: c1<=c<=c2 and all v0>=1, w0>=wl for which r(c,v0,w0)>=r and R(c,v0,w0)<=R.  g_i=rho^q_i-1; extra terms mb.g+m0 (indices 2..m) with the bordered matrix [A',mb/2;mb/2,m0]>0 for k=0; l3,l4>=0"""
     n,m=x['n'],len(x['pw']); x=prep_slab(x); assert x['pw'][0]==n-1 and x['l'][2]>=0 and x['l'][3]>=0 and x['wl']>=1; ok,msg=matrices(x)
     if not ok: return False,msg
     Am=[[(Fr(x['A'][i][j])+Fr(x['A'][j][i]))/2 for j in range(1,m)] for i in range(1,m)]; mb=[Fr(z) for z in x['mb']]; m0=Fr(x['m0'])
     if not posdef([Am[i]+[mb[i]/2] for i in range(m-1)]+[[z/2 for z in mb]+[m0]]): return False,'bordered matrix'
-    x['ga']=x['gam']; c1,c2,r,R=[Fr(z) for z in x['band']]; c1-=EPS; c2+=EPS; cw=m0+Fr(x['l'][2])*(1-Fr(x['wl'])); todo=[(c1,c2,0)]      # l3(rho^(n+2)-wl)=l3(rho^(n+2)-1)+l3(1-wl); l4(rho^n-1): v1=v2=1
-    while todo:
-        a,b,k=todo.pop()
-        if cells(x,a,b,Fr(1),Fr(1),Fr(1),Fr(1),stat=stat,maxcells=60000 if k<depth else big,slab=(r,R,cw)): continue
-        if k>=depth: return False,'U at c in [%.5f,%.5f]'%(a,b)
-        t=(a+b)/2; todo+=[(a,t,k+1),(t,b,k+1)]
-    return True,'ok'
+    x['ga']=x['gam']; c1,c2,r,R=[Fr(z) for z in x['band']]; c1-=EPS; c2+=EPS; cw=m0+Fr(x['l'][2])*(1-Fr(x['wl']))      # l3(rho^(n+2)-wl)=l3(rho^(n+2)-1)+l3(1-wl); l4(rho^n-1): v1=v2=1
+    return (True,'ok') if cells_ad(x,c1,c2,Fr(1),Fr(1),(r,R,cw),maxtot=big,stat=stat) else (False,'U')
 # ---- one-sided certificates
 def Un(x,rho,D,c,on,ym,smooth=0):       # U=I0-S D+Ym*(Y)_+ ;  smooth=1: Y>=0 is known, smooth=-1: Y<0 is known
     i0,Y,S,b=parts(x,rho,D,c,None,on); u=i0-S*D

@@ -2115,10 +2115,17 @@ problems:
   source: Nazarov–Sodin, Coarse equidistribution of the argument of entire functions of finite order, Mat. Fiz. Anal. Geom. 11 (2004), 492--506., arXiv:math/0410341
   source_short: Nazarov–Sodin
   year: 2004
-  literature_status: STILL OPEN
-  solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: yes, for every sector. For every ε in (0, π) there is δ(ε) > 0 such that ∫_{f⁻¹(Σ_ε)} |f| dA ≥ δ(ε) ∫_𝔻 |f| dA for every holomorphic f in the unit disc 𝔻 with f(0) = 0, where Σ_ε = {|arg w| < ε}; univalence is not needed. More generally, for p > 0 and β > −1 the inequality with |f|^p (1 − |z|²)^β in place of |f| holds, for all f with f(0) = 0 and finite right-hand side, if and only if p(2 − 2ε/π) < 2 + β. Consequence: the conjecture of Ortel and Smith (1988). An extremal dilatation κ of the disc is either of the form k|φ|/φ with a constant k and an integrable holomorphic function φ, or its essential range contains the circle |w| = ‖κ‖_∞, so that its arguments are dense in the unit circle. Method: a function without values in the sector is −φ^α with Re φ ≥ 0 and α = 2 − 2ε/π < 2, so it has little mass near the circle; normal families and an average over all points and scales extend this to functions that have little mass in the sector. New as far as we can tell, except for special cases: univalent f (Marshall and Smith; Ramos Fernández and Pérez-González), wide sectors. The failure for p(2 − 2ε/π) ≥ 2 + β, p ≥ 1, was stated by Pérez-González and Ramos Fernández in 2004; two questions of their paper of 2009 are answered. The earlier result of this project, explicit constants for half-angles above 83.70°, stays on the sheet. Open: the order of the best δ(ε) as ε → 0 (it is at most 24ε²)'
+  literature_status: SOLVED
+  solution_citation: 'Yes, for every sector. A. Vázquez Velasco, "The Ortel–Smith angular mass conjecture for the Bergman space", public text, 18 December 2026, 05:47 PT (https://github.com/aadrianvv/kiwi-math-slopdrop, commit 28440f42b0; unrefereed; automated assistance disclosed by the author), (1): for every ε > 0 there is c(ε) > 0 with ∫_{f⁻¹(Σ_ε)} |f| dA ≥ c(ε) ∫_𝔻 |f| dA for all integrable holomorphic f in the unit disc 𝔻 with f(0) = 0, where Σ_ε = {|arg w| < ε}. The conjecture of Ortel and Smith (1988) on the arguments of extremal dilatations follows by the equivalence of Marshall and Smith (1999). Second text, "The sharp angular threshold in every power-weighted Bergman space", 18 December 2026, 05:48 PT (commit c87e2f54e3), (1) and (2): for p > 0 and β > −1 the inequality with |f|^p (1 − |z|²)^β in place of |f| holds if and only if 2p(1 − ε/π) < 2 + β; otherwise, also at equality, it fails even for bounded univalent functions. Both texts were read completely, line by line, by two readers of this project, independently of each other (2026-12-22; catalog/recheck/deep_check_N062_A.md and catalog/recheck/deep_check_N062_B.md). No gap found'
+  our_status: 'found already solved in the literature (unrefereed public proof; proof checked independently twice by this project): yes, for every sector. A. Vázquez Velasco, 18 December 2026: for every ε in (0, π) there is δ(ε) > 0 such that ∫_{f⁻¹(Σ_ε)} |f| dA ≥ δ(ε) ∫_𝔻 |f| dA for every integrable holomorphic f in the unit disc 𝔻 with f(0) = 0, where Σ_ε = {|arg w| < ε}; univalence is not needed. Consequence, by the equivalence of Marshall and Smith: the conjecture of Ortel and Smith (1988) on the arguments of extremal dilatations. His second text: for p > 0 and β > −1 the inequality with |f|^p (1 − |z|²)^β in place of |f| holds if and only if p(2 − 2ε/π) < 2 + β; otherwise, also at equality, it fails even for univalent f. The priority for all this is Vázquez''s. On the sheet there is another proof of the same statements, found later (21 December 2026) and without knowledge of his texts, verified (passed hostile audit and blind reconstruction). The plan is the same (if f omits the sector, a power of −f has positive real part; normal families; a sum over all scales near the circle), the estimates are different. Not in his texts, and new as far as we can tell: a stronger statement on extremal dilatations (if κ is not of the form k|φ|/φ with a constant k and an integrable holomorphic function φ, its essential range contains the whole circle |w| = ‖κ‖_∞); the bound δ(ε) ≤ 24ε² for ε ≤ 1/8; the inequality in a half-plane; explicit constants for half-angles above 83.70° (9 December 2026). Special cases were known before 2026: univalent f (Marshall and Smith; Ramos Fernández and Pérez-González) and wide sectors; the failure for p ≥ 1 was stated in 2004, without details, by Pérez-González and Ramos Fernández. Open: the order of the best δ(ε) as ε → 0'
   openness_file: catalog/openness/C1_random_zeros.md
+  solution_refs:
+  - label: A. Vázquez Velasco, The Ortel–Smith angular mass conjecture for the Bergman space (18 December 2026; public text, unrefereed; automated assistance disclosed by the author; proof checked independently twice by this project)
+    url: https://github.com/aadrianvv/kiwi-math-slopdrop/blob/28440f42b028534dbdfe44bb82d70b2729019552/research/major-open-problems-2026-12-16/analysis/ortel-smith-bergman-angular-mass.md
+    locator: (1)
+  - label: A. Vázquez Velasco, The sharp angular threshold in every power-weighted Bergman space (18 December 2026; public text, unrefereed; automated assistance disclosed by the author; proof checked independently twice by this project) — weights and powers, the exact condition
+    url: https://github.com/aadrianvv/kiwi-math-slopdrop/blob/c87e2f54e301dad08f990bbba14335750f3fae86/research/major-open-problems-2026-12-16/analysis/ortel-smith-bergman-sharp-weighted-angle.md
+    locator: (1), (2)
   status_refs:
   - label: D. E. Marshall, W. Smith, Rev. Mat. Iberoam. 15 (1999); univalent case, the question, equivalence with the conjecture of Ortel and Smith
     url: https://doi.org/10.4171/rmi/251
@@ -2126,18 +2133,19 @@ problems:
   - label: M. Ortel, W. Smith, Proc. Amer. Math. Soc. 104 (1988); the conjecture on the arguments of extremal dilatations
     url: https://doi.org/10.1090/S0002-9939-1988-0962819-2
     locator: p. 499
+  - label: 'W. Smith, Distribution of mass by a Bergman function, in: Mini-Workshop: Operators on Spaces of Analytic Functions, Oberwolfach Report 36/2005; states the inequality for all f with f(0) = 0 as a conjecture'
+    url: https://doi.org/10.4171/OWR/2005/36
+    locator: p. 2084
   - label: F. Pérez-González, J. C. Ramos Fernández, Rev. Colombiana Mat. 38 (2004); univalent case for p ≥ 1, β > 2p − 1, and the examples of failure
     url: https://revistas.unal.edu.co/index.php/recolma/article/view/94307
     locator: p. 18, (2); Teorema 1.1
-  - label: F. Pérez-González, J. C. Ramos Fernández, J. Aust. Math. Soc. 86 (2009); the question restated, and the open range 2p − 2 ≤ β ≤ 2p − 1
+  - label: F. Pérez-González, J. C. Ramos Fernández, J. Aust. Math. Soc. 86 (2009); the question restated, and the range 2p − 2 ≤ β ≤ 2p − 1, open at that time
     url: https://doi.org/10.1017/S1446788708000517
     locator: p. 234; Thm 1.2
   papers:
   - bergman-angular-mass-sectors
   - bergman-angular-mass
   target: bergman-angular-mass-2
-  progress: full
-  result: solved
   short_title: 'Bergman functions with f(0) = 0: every sector with vertex 0 carries a fixed part of ∫|f|dA, without univalence; the Ortel–Smith conjecture on extremal dilatations'
   keywords:
   - Bergman space

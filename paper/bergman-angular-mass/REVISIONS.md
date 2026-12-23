@@ -2,6 +2,38 @@ Curated by Paata Ivanisvili
 
 # Revisions: paper/bergman-angular-mass
 
+## Version 1.2 (17:03 PT, 22 December 2026): credit for the first answer to the Question; the paper stays FINAL
+
+Reason: `catalog/recheck/sweep5_B.md`, Section 3.1; `catalog/recheck/deep_check_N062_A.md`, `catalog/recheck/deep_check_N062_B.md`.
+
+1. Version line on the first page.
+   - Old: `\date{Version 1.1, 22 December 2026}`
+   - New: `\date{Version 1.2, 22 December 2026}`
+2. Abstract, last sentence.
+   - Old: `The question has been answered since, in the affirmative, for every sector (see the note in Section~\ref{sec:open}).
+\end{abstract}`
+   - New: `The question has been answered since, in the affirmative, for every sector, first by A.~V\'azquez Velasco on 18~December 2026 (see the note in Section~\ref{sec:open}).
+\end{abstract}`
+3. Section 1.1, after the Question.
+   - Old: `The Question was open when this paper was written. The answer is yes \cite[Theorem~1]{Iv26}; see the note in Section~\ref{sec:open}.`
+   - New: `The Question was open when this paper was written. The answer is yes, as was first proved by V\'azquez Velasco \cite{Vaz26}; another proof is in \cite{Iv26}. See the note in Section~\ref{sec:open}.`
+4. Section 7, note at the end.
+   - Old: `\emph{Note added in version~1.1 (December 2026).} The answer to the Question is yes: $\delta(\eps)>0$ for every $\eps\in(0,\pi)$ \cite[Theorem~1]{Iv26}. By Proposition~\ref{prop:halfplane}(b) the answer to Problem~\ref{prob:L} is yes, too. The conjecture of Ortel and Smith quoted in Section~\ref{sec:known} follows \cite[Corollary~3]{Iv26}. The proof there gives no explicit value of $\delta(\eps)$; so the explicit bounds of Theorem~\ref{thm2} are not contained in it.`
+   - New: `\emph{Note added in version~1.1 and corrected in version~1.2 (December 2026).} The answer to the Question is yes: $\delta(\eps)>0$ for every $\eps\in(0,\pi)$. This was first proved by V\'azquez Velasco \cite{Vaz26} (public text of 18~December 2026, not refereed), who also deduced the conjecture of Ortel and Smith quoted in Section~\ref{sec:known}. Another proof, found independently three days later, is in \cite[Theorem~1]{Iv26}. By Proposition~\ref{prop:halfplane}(b) the answer to Problem~\ref{prob:L} is yes, too. Neither proof gives an explicit value of $\delta(\eps)$; so the explicit bounds of Theorem~\ref{thm2} are not contained in these texts.`
+5. Bibliography, new entry [Vaz26].
+   - Old: `no.~2, 498--502, doi:10.1090/S0002-9939-1988-0962819-2.
+
+\end{thebibliography}`
+   - New: `no.~2, 498--502, doi:10.1090/S0002-9939-1988-0962819-2.
+
+\bibitem[Vaz26]{Vaz26} A.~V\'azquez Velasco, \emph{The Ortel--Smith angular mass conjecture for the Bergman space}, public text (not refereed; automated assistance disclosed by the author), 18~December 2026, 05:47~PT, \url{https://github.com/aadrianvv/kiwi-math-slopdrop}, \href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/28440f42b028534dbdfe44bb82d70b2729019552/research/major-open-problems-2026-12-16/analysis/ortel-smith-bergman-angular-mass.md}{commit 28440f42b0}, file \nolinkurl{ortel-smith-bergman-angular-mass.md}.
+
+\end{thebibliography}`
+
+No theorem, proof or number of a statement changed.
+
+md5: `main.tex` db4fb55a0dc82b5713ed6b6c29ed3ded, `main.pdf` 5aebe9b3ebb7a92ff33d972513087706 (version 1.1: 9fe749ffc4b53bb34a7482da0e6eaeee, a630f1bd845ce5b3ffbdc4c14472a5b3). 12 pages, as before. Build: pdfTeX, four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch folder; no warnings, no undefined references, no overfull boxes; two slightly underfull lines in the list of programs in Section 9, the same as before. No git command that writes was run.
+
 ## Version 1.1 (01:34 PT, 22 December 2026): the Question of the paper is answered; the paper stays FINAL
 
 Reason: order of the coordinator of 22 December 2026 (status sentences that recent results made outdated), item 5 (search of the other papers); `targets/bergman-angular-mass-2/AUDIT.md`; sheet N062; paper `bergman-angular-mass-sectors`.

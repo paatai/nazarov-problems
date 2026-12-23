@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction F1 (N183, statement F: every shock profile for hard spheres)
 
-Statements file: `blind_statements_F.md`, md5 155e0d97f6aedf95437cec119e8be710. Wednesday-night run of 22 December 2026, started 16:20 PT. **Level 1 for all claims**: the hints file was not opened. FIRST VERSION; the proofs are being written out.
+Statements file: `blind_statements_F.md`, md5 155e0d97f6aedf95437cec119e8be710. Tuesday, 22 December 2026, started 16:20 PT. **Level 1 for all claims**: the hints file was not opened. FIRST VERSION with complete proofs (17:00 PT); tests and literature follow.
 
 ## 0. Verdicts
 
@@ -28,6 +28,8 @@ Units a = P = j = 1. r = |v|², ρ ≥ 1, 1 < E < 25/16, so m₃ ≥ 1.
 ## 1. Units, elementary facts, weak form
 
 By the substitution in the statements file we may assume $a=P=j=1$. Then $T_\pm=u_\pm-u_\pm^2$, $\rho_\pm=1/u_\pm$, $E=u_\pm^2+5T_\pm=5u_\pm-4u_\pm^2$, and $u_-^2>\frac53T_-$ means $\frac58<u_-<1$. Hence $1<E<\frac{25}{16}$.
+
+Hypothesis 1 is read as usual: for a.e. $x$ the three integrals converge absolutely (without a bound for $\int|\xi||v|^2f$).
 
 *Notation.* $r=|v|^2$, $r_*=|v_*|^2$, $S=r+r_*$, $g=v-v_*$; $m_s(x)=\int|v|^sf(x,v)dv$, $\rho=m_0$; $a_n(x)=\int_{r\ge n}|v|f\,dv$. $C$ depends only on $C_2$ (and on $s$, $q$ if these occur). "For every $x$" refers to the representative of $f$ for which $f(\cdot,v)$ is continuous for a.e. $v$; by Fatou's lemma every bound $\int\varphi f(x,v)dv\le A$, $\varphi\ge0$ continuous, that holds for a.e. $x$ holds for every $x$.
 
@@ -98,20 +100,20 @@ We start with $e_n\le Cn^{-1/2}$, so $t_n\le Cn^{-1/2}$ by (2.2). If $e_n+t_n\le
 
 ## 3. F1: all moments
 
-**Proposition 6 (mean over unit intervals).** For every $s\ge0$: $\sup_x\int_x^{x+1}\rho(y)\,(1+m_s(y))\,dy\le C_s$.
+**Proposition 6 (mean over unit intervals).** For every $s\ge2$: $\sup_x\int_x^{x+1}\rho(y)\,(1+m_s(y))\,dy\le C_s$.
 
-*Proof.* Let $n_1=n_q$ for $q=s+4$. By (1.5), $\int_{r\ge2n}|v|f\le\frac2n\int|v|d_nf$, so (2.1) gives $\sup_x\int_x^{x+1}\rho\,a_n\,dy\le C_qn^{-q-1}$ for $n\ge2n_1$, and after multiplication by $n^{s/2}$ and integration in $n$
+*Proof.* Let $s\ge1$ and $n_1=n_q$ for $q=s+4$; we prove the claim for $m_{s+1}$. By (1.5), $\int_{r\ge2n}|v|f\le\frac2n\int|v|d_nf$, so (2.1) gives $\sup_x\int_x^{x+1}\rho\,a_n\,dy\le C_qn^{-q-1}$ for $n\ge2n_1$, and since $r^{s/2}=(2n_1)^{s/2}+\frac s2\int_{2n_1}^rn^{s/2-1}dn$ for $r\ge2n_1$, multiplication by $n^{s/2-1}$ and integration over $n\ge2n_1$ give
 $$\sup_x\int_x^{x+1}\rho\int_{r\ge2n_1}|v|^{s+1}f\,dv\,dy\le C_s .\tag{3.1}$$
-The remaining part of $\rho m_{s+1}$ is at most $C_s\rho m_2\le C_s\rho$ for $s\ge1$. So it is enough to bound $\int_x^{x+1}\rho$. We already know that $\rho m_5\in L^1_{loc}$.
+The remaining part of $\rho m_{s+1}$ is at most $C_s\rho m_2\le C_s\rho$. So it is enough to bound $\int_x^{x+1}\rho$. We already know that $\rho m_5\in L^1_{loc}$.
 
-Let $F(x)=\int\xi|v|^4f\,dv$. As $r^2=2\int_0^\infty(r-n)_+dn$, $F=2\int_0^\infty T_n\,dn$ for a.e. $x$, and $|F|\le C$ by $|T_n|\le E+C_2n^{1/2}$ and (2.1). Lemma 1 applies to $\psi=r^2$, since $\int|v|^4(Q^++Q^-)dv\le C(\rho m_5+m_1m_4)\in L^1_{loc}$. By (1.2) $B_\psi\le\frac23S^2-r^2-r_*^2=-\frac13(r^2+r_*^2)+\frac43rr_*$. With $\int|v-v_*|f_*dv_*\ge\rho|v|-m_1$ we get
+Let $F(x)=\int\xi|v|^4f\,dv$. As $r^2=2\int_0^\infty(r-n)_+dn$, $F=2\int_0^\infty T_n\,dn$ for a.e. $x$, and $|F|\le C$ by (2.1) (for $n\ge n_2$) and $|T_n|\le E+C_2n^{1/2}$ (for $n\le n_2$). Lemma 1 applies to $\psi=r^2$, since $\int|v|^4(Q^++Q^-)dv\le C(\rho m_5+m_1m_4)\in L^1_{loc}$. By (1.2) $B_\psi\le\frac23S^2-r^2-r_*^2=-\frac13(r^2+r_*^2)+\frac43rr_*$. With $\int|v-v_*|f_*dv_*\ge\rho|v|-m_1$ we get
 $$F'\le-\tfrac13(\rho m_5-m_1m_4)+\tfrac43m_2m_3 .$$
 By (1.1) and Hölder's inequality $m_4\le m_2^{1/3}m_5^{2/3}$, $m_3\le m_2^{2/3}m_5^{1/3}$, so $m_1m_4\le C\rho^{1/2}m_5^{2/3}\le C(\rho m_5)^{2/3}$ and $m_2m_3\le C(\rho m_5)^{1/3}$. Hence $F'\le-\frac16\rho m_5+C$ and $\int_x^{x+1}\rho m_5\le C$. Finally $1\le m_3\le m_2^{2/3}m_5^{1/3}$ gives $m_5\ge C_2^{-2}$, so $\int_x^{x+1}\rho\le C$. $\square$
 
 **Lemma 7 (two facts on the gain term).** Let $w:[0,\infty)\to[0,\infty)$ be increasing.
-(a) For a.e. $y$ and a.e. $\eta\in\mathbb R$: $\displaystyle\int_{\mathbb R^2}w(|v|^2)Q^+(y,\eta,v_\perp)\,dv_\perp\le\iint f(y,v)f(y,v_*)\,w(|v|^2+|v_*|^2)\,dv\,dv_*$.
+(a) For a.e. $y$ and a.e. $\zeta\in\mathbb R$: $\displaystyle\int_{\mathbb R^2}w(\zeta^2+|v_\perp|^2)\,Q^+(y,\zeta,v_\perp)\,dv_\perp\le\iint f(y,v)f(y,v_*)\,w(|v|^2+|v_*|^2)\,dv\,dv_*$.
 (b) For a.e. $y$ and all $v$: $\nu(y,v):=\int|v-v_*|f(y,v_*)dv_*\ge\rho(y)|v_\perp|$.
-*Proof.* (a) The $\xi$-component of $v'$ is $\frac{\xi+\xi_*}2+\frac{|g|}2\sigma_1$, and $\sigma_1$ is uniformly distributed on $[-1,1]$. So for $h\ge0$ on $\mathbb R$, $\int h(\xi')d\sigma\le|g|^{-1}\int_{\mathbb R}h$. Hence $\int h(\eta)\{\int wQ^+dv_\perp\}d\eta=\iint|g|ff_*\int w(|v'|^2)h(\xi')d\sigma\le\int h\cdot\iint ff_*w(S)$. (b) $f$ is symmetric, so $\int(v_*)_\perp f_*dv_*=0$ and $\nu\ge|\int(v-v_*)_\perp f_*dv_*|=\rho|v_\perp|$. $\square$
+*Proof.* (a) The $\xi$-component of $v'$ is $\frac{\xi+\xi_*}2+\frac{|g|}2\sigma_1$, and $\sigma_1$ is uniformly distributed on $[-1,1]$. So for $h\ge0$ on $\mathbb R$, $\int h(\xi')d\sigma\le|g|^{-1}\int_{\mathbb R}h$. Hence $\int h(\zeta)\{\int wQ^+dv_\perp\}d\zeta=\iint|g|ff_*\int w(|v'|^2)h(\xi')d\sigma\le\int h\cdot\iint ff_*w(S)$. (b) $f$ is symmetric, so $\int(v_*)_\perp f_*dv_*=0$ and $\nu\ge|\int(v-v_*)_\perp f_*dv_*|=\rho|v_\perp|$. $\square$
 
 *Duhamel's formula.* For a.e. $v$ with $\xi>0$ and all $x$, $\delta>0$
 $$f(x,v)=f(x-\delta,v)\,e^{-\frac1\xi\int_{x-\delta}^x\nu(z,v)dz}+\int_{x-\delta}^x\frac{Q^+(y,v)}\xi\,e^{-\frac1\xi\int_y^x\nu(z,v)dz}\,dy ,\tag{3.2}$$
@@ -127,3 +129,117 @@ $\ell\in L^2(0,\infty)$, $m_s^2\le m_2m_{2s-2}$, and $\rho\,dy=-d\tau$. By the C
 $$C_s\Bigl(\int_{x-1}^x\rho\,m_{2s-2}\,dy\Bigr)^{1/2}\Bigl(\int_0^\infty\ell^2d\tau\Bigr)^{1/2}\le C_s .\qquad\square$$
 
 So F1 is proved, with $C_s$ depending only on $s$ and $C_2$. Hypothesis 3 on $\int D$ was not used.
+
+## 4. F2: the Gaussian bound
+
+For $n\ge2$ let $p_n(z)=\sum_{k=1}^n\frac{z^k}{k!}$ and $q_n(z)=p_n(z)-z=\sum_{k=2}^n\frac{z^k}{k!}$, $z\ge0$. Fix $n$; all constants below are independent of $n$. For $0<\lambda\le1$ let
+$$I(x)=\int p_n(\lambda|v|^2)f\,dv,\quad J(x)=\int q_n(\lambda|v|^2)f\,dv,\quad X(x)=\int|v|\,q_n(\lambda|v|^2)f\,dv .$$
+By F1 these are bounded functions of $x$ (with bounds that depend on $n$), and $\sup_xI$ is a continuous function of $\lambda$ that tends to $0$ as $\lambda\to0$, because $I=\sum_{k\le n}\lambda^km_{2k}(x)/k!$ and $m_{2k}(x)\le C_{2k}$.
+
+**Lemma 8.** Let $z_1=\lambda r$, $z_2=\lambda r_*$. Then
+$$\int p_n(\lambda|v'|^2)d\sigma\le\sum_{k=1}^n\frac{z_1^k+z_2^k}{(k+1)!}+\frac{p_n(z_1)p_n(z_2)}{z_1+z_2},\tag{4.1}$$
+$$B_\psi\le-\tfrac13\bigl(q_n(z_1)+q_n(z_2)\bigr)+\frac{2\,p_n(z_1)p_n(z_2)}{z_1+z_2}\qquad\text{for }\psi(r)=p_n(\lambda r).\tag{4.2}$$
+*Proof.* $p_n$ is convex, so by (1.2) the left side of (4.1) is at most $\frac1S\int_0^Sp_n(\lambda y)dy=\frac1z\sum_{l=2}^{n+1}\frac{z^l}{l!}$, $z=z_1+z_2$. We insert $\frac{z^l}{l!}=\sum_{i+j=l}\frac{z_1^iz_2^j}{i!j!}$. The terms with $j=0$ give at most $\frac1{z_1}\sum_{l=2}^{n+1}\frac{z_1^l}{l!}=\sum_{k=1}^n\frac{z_1^k}{(k+1)!}$, those with $i=0$ are similar, and in the terms with $i,j\ge1$ we have $i,j\le n$. This is (4.1). As $\frac2{(k+1)!}-\frac1{k!}=-\frac{k-1}{k+1}\frac1{k!}$ is $0$ for $k=1$ and at most $-\frac1{3\,k!}$ for $k\ge2$, (4.2) follows. $\square$
+
+**Lemma 9.** Let $0<\lambda\le1$ and $\sup_xI\le1$. Then, with $C$ depending only on $C_2$, for a.e. $x$
+$$\mathcal G:=\iint|g|ff_*\frac{p_n(z_1)p_n(z_2)}{z_1+z_2}dv\,dv_*\le\tfrac1{20}X+C\lambda\rho,\tag{4.3}$$
+and for every $x$: $\int_x^{x+1}\rho X\,dy\le C\lambda$.
+*Proof.* As $|g|\le(2S)^{1/2}$, $\frac{|g|}{z_1+z_2}\le\frac{\sqrt2}{\lambda S^{1/2}}\le\frac{\sqrt2}{\lambda|v|}$ on $\{r_*\le r\}$, so $\mathcal G\le\frac{2\sqrt2}\lambda\iint_{r_*\le r}ff_*\frac{p_n(\lambda r)p_n(\lambda r_*)}{|v|}$. Let $K=100$.
+On $\{r\ge K/\lambda\}$ we have $\frac1{|v|}\le\frac{\lambda|v|}K$ and $p_n(\lambda r)\le\frac32q_n(\lambda r)$, since $q_n(z)\ge\frac{z^2}2\ge2z$ for $z\ge4$. As $\int p_n(\lambda r_*)f_*\le I\le1$, this part is at most $\frac{3\sqrt2}KX\le\frac1{20}X$.
+On $\{r_*\le r<K/\lambda\}$ we use $p_n(z)\le e^Kz$ for $z\le K$. This part is at most $2\sqrt2e^{2K}\lambda\iint_{r_*\le r}|v|\,r_*ff_*\le C\lambda m_1m_2\le C\lambda\rho$. This proves (4.3).
+
+Let $F=\int\xi p_n(\lambda|v|^2)f\,dv$, a bounded function by F1. Lemma 1 applies by F1 and $\rho\in L^1_{loc}$, and (4.2) gives
+$$F'\le-\tfrac13\int\nu\,q_n(\lambda|v|^2)f\,dv+\mathcal G .$$
+For $r\ge4C_2$ we have $\nu\ge\rho|v|-m_1\ge\rho|v|-(\rho C_2)^{1/2}\ge\frac12\rho|v|$. For $r\le4C_2$ and $\lambda\le1$, $q_n(\lambda r)\le C\lambda^2r$, so $\int_{r\le4C_2}|v|q_nf\le C\lambda^2$. Hence $\int\nu q_nf\ge\frac12\rho X-C\lambda^2\rho$ and, by (4.3) and $\rho\ge1$,
+$$F'\le-\tfrac1{10}\rho X+C\lambda\rho .\tag{4.4}$$
+Moreover $|F|\le\lambda E+X$. So, by $\rho\ge1$, $F'\le-\frac1{10}|F|+C\lambda\rho$, and $\int_x^{x+1}\rho\le C$ by Proposition 6. Lemma 3 with $h=0$ gives $|F|\le C\lambda$ on $\mathbb R$. Now integrate (4.4). $\square$
+
+**Lemma 10.** Let $0<\lambda\le1$ and $\sup_xI\le1$. Then $J(x)\le C_*\lambda^{1/2}$ for **every** $x$, with $C_*$ depending only on $C_2$.
+*Proof.* Note $q_n(\lambda r)\le C\lambda^2r$ for $r\le1$; so $J\le X+C\lambda^2$, and also $J\le I\le1$.
+
+*Step 1: $G(x):=\int|\xi|q_n(\lambda|v|^2)f(x,v)dv\le C\lambda$ for every $x$.* As in Step 1 of the proof of F1, $G(x)\le G(x')+\int_{x-1}^x\int q_n(\lambda|v|^2)(Q^++Q^-)dvdy$ for $x'\in[x-1,x]$. First $\int q_nQ^-\le\rho X+m_1J\le C\rho(X+\lambda^2)$. In (4.1) the terms with $k=1$ give $\frac{z_1+z_2}2=\int\lambda|v'|^2d\sigma$. So $\int q_n(\lambda|v'|^2)d\sigma\le\frac13(q_n(z_1)+q_n(z_2))+\frac{p_n(z_1)p_n(z_2)}{z_1+z_2}$, and $\int q_nQ^+\le\frac23\int q_nQ^-+\mathcal G\le C\rho(X+\lambda)$. By Lemma 9 the double integral is at most $C\lambda$. The mean of $G(x')$ over $[x-1,x]$ is at most $\int_{x-1}^xX\le C\lambda$.
+
+*Step 2.* $J(x)\le\int_{|v|\le1}q_nf+2G(x)+\int_{|v|>1,|\xi|\le1/2}q_nf\le C\lambda+\int_{|v|>1,|\xi|\le1/2}q_n(\lambda|v|^2)f(x,v)dv$. For the last integral we use (3.2) with $\delta=1$ as in the proof of F1. The first term contributes at most $CG(x\mp1)\le C\lambda$. For the second one we need Lemma 7(a) with $w(r)=q_n(\lambda r)$. As in the proof of Lemma 8, $q_n(z_1+z_2)\le q_n(z_1)+q_n(z_2)+p_n(z_1)p_n(z_2)$, hence
+$$\iint ff_*q_n(\lambda S)\le2\rho J+I^2\le2\rho J+I\le3\rho J+C_2\lambda\le3\rho(J+C_2\lambda),$$
+because $I=\lambda m_2+J\le1$. So the second term contributes at most
+$$C\int_{x-1}^x\rho\,(J+C_2\lambda)\,\ell(\tau(y))dy\le C\Bigl(\int_{x-1}^x\rho\,(J+C_2\lambda)^2dy\Bigr)^{1/2}\Bigl(\int_0^\infty\ell^2\Bigr)^{1/2}.$$
+Finally $J^2\le J\le X+C\lambda^2$, so $\int\rho(J+C_2\lambda)^2\le C\lambda$ by Lemma 9 and Proposition 6. $\square$
+
+**Proof of F2.** By Lemma 10, $\sup_xI\le1$ and $\lambda\le1$ imply $\sup_xI\le C_2\lambda+C_*\lambda^{1/2}$. Choose $c_0\in(0,1]$, depending only on $C_2$, with $C_2c_0+C_*c_0^{1/2}\le\frac12$. The set of the $\lambda\in(0,c_0]$ with $\sup_xI\le1$ contains small $\lambda$, it is closed in $(0,c_0]$ by continuity, and it is open in $(0,c_0]$, because on it even $\sup_xI\le\frac12$. So it is all of $(0,c_0]$. Hence $\int p_n(c_0|v|^2)f(x,v)dv\le\frac12$ for every $x$ and every $n$, and $n\to\infty$ gives $\int(e^{c_0|v|^2}-1)f(x,v)dv\le\frac12$. In the original variables the right side is $\frac12\frac P{a^2}=\frac{j^2}{2P}$. $\square$
+
+## 5. F3: the collision frequency
+
+Let $x$ be such that (1.1), hypothesis 1 and F1 for $s\le5$ hold, let $v\in\mathbb R^3$ and $\delta=\nu(x,v)$. Let $R=2C_2^{1/2}$.
+
+If $|v|\ge R$, then $\nu\ge\rho|v|-m_1\ge\rho|v|-\rho C_2^{1/2}\ge\frac12|v|\ge c(1+|v|)$. Let $|v|\le R$. By Lemma 7(b) $\rho|v_\perp|\le\delta$. From $\int\xi_*f_*=\int\xi_*^2f_*=1$ and the Cauchy–Schwarz inequality
+$$|1-\xi|=\Bigl|\int\xi_*(\xi_*-\xi)f_*\Bigr|\le\Bigl(\int|v_*-v|f_*\Bigr)^{1/2}\Bigl(\int|v_*|^2|v_*-v|f_*\Bigr)^{1/2}\le C\delta^{1/2}.$$
+Similarly $E-\xi^2=\int\xi_*(|v_*|^2-\xi^2)f_*$, and $||v_*|^2-\xi^2|\le|v_*-v|(|v_*|+R)+|v_\perp|^2$, so
+$$|E-\xi^2|\le\delta^{1/2}\Bigl(\int|v_*|^2(|v_*|+R)^2|v_*-v|f_*\Bigr)^{1/2}+|v_\perp|^2m_1\le C\delta^{1/2}+C\delta^2 ,$$
+because only moments of the orders $2,\dots,5$ occur, and $|v_\perp|^2m_1\le(\delta/\rho)^2C_2^{1/2}\rho$. Together $0<E-1\le C(\delta^{1/2}+\delta^2)$. So $\delta\ge c>0$, where $c$ depends only on $E$ and $C_2$. This proves
+$$\nu(x,v)\ge c_\nu(1+|v|)\qquad\text{for a.e. }x\text{ and all }v,\tag{5.1}$$
+with $c_\nu$ depending only on $E$ and $C_2$; in the original variables on $(j,P,E)$ and $C_2$. $\square$
+
+*Remark.* The constant must depend on $E$: for $E\to1$ (infinite Mach number) $M_-$ tends to a point mass, and $\nu(-\infty,v)\to0$ at its position.
+
+## 6. F4: the density
+
+In this section $C$ depends on $C_2$, $E$ and on $\mathcal D:=\int_{\mathbb R}D(f(x,\cdot))dx<\infty$.
+
+**Lemma 11.** There are $c_1,\Lambda_0>0$, depending only on $C_2$, with $D(f(x,\cdot))\ge c_1\,\rho(x)\log\rho(x)$ for a.e. $x$ with $\rho(x)\ge\Lambda_0$.
+*Proof.* Let $\eta=\frac1{4C_2}$ and let $R_1$ be such that $R_1^{-2}m_5\le\frac14$; $R_1$ depends only on $C_2$. The parts $\{|v|\le\eta\}$ and $\{|v|\ge R_1\}$ contribute at most $\eta m_2\le\frac14$ and $\frac14$ to $\int|\xi||v|^2f\ge E\ge1$. So $B=\{\eta<|v|<R_1\}$ has the mass $\int_Bf\ge b:=\frac1{2R_1^3}$. Let $s=(2C_2/\rho)^{1/2}$, $A=\{|v|\le s\}$; then $\int_Af\ge\rho-C_2s^{-2}=\frac\rho2$, and $s\le\frac\eta4$ if $\rho\ge\Lambda_0$. Let $\mathcal C=A\times B\times S^2$ (in $v,v_*,\sigma$). There $|g|\ge\frac\eta2$, hence
+$$Q_1:=\int_{\mathcal C}|g|ff_*\ge c_2\rho,\qquad c_2=\tfrac14\eta b .$$
+On the other hand, by the change of variables between $(v,v_*,\sigma)$ and $(v',v'_*,g/|g|)$,
+$$Q_2:=\int_{\mathcal C}|g|f'f'_*=\iint|g|ff_*\,\sigma\text{-measure}\{v'\in A,\ v'_*\in B\}\,dv\,dv_* .$$
+$v'$ is uniformly distributed on a sphere of radius $\frac{|g|}2$. Its part in $A$ is a cap in which all distances are at most $2s$, so it has the relative measure $\le\min(1,4s^2/|g|^2)$. Moreover $|v'_*|>\eta$ implies $S>\eta^2$, and then $|v|>\frac\eta{\sqrt2}$ or $|v_*|>\frac\eta{\sqrt2}$; by symmetry we consider the first case, twice. If $|g|\ge\frac\eta4$, then $|g|\cdot\frac{4s^2}{|g|^2}\le\frac{16s^2}\eta$, and these pairs contribute at most $\frac{16s^2}\eta\cdot\frac{2C_2}{\eta^2}\cdot\rho\le C$, since $s^2\rho=2C_2$. If $|g|<\frac\eta4$, then also $|v_*|>\frac\eta4$, and these pairs contribute at most $\frac\eta4(16C_2/\eta^2)^2$. So $Q_2\le C_3$ with $C_3$ depending only on $C_2$.
+Let $k=\frac{c_2\rho}{2C_3}\ge2$ (for $\rho\ge\Lambda_0$). On $\mathcal C'=\mathcal C\cap\{f'f'_*\ge\frac1kff_*\}$ we have $\int_{\mathcal C'}|g|ff_*\le kQ_2\le\frac12c_2\rho$. On $\mathcal C\setminus\mathcal C'$: $(ff_*-f'f'_*)\log\frac{ff_*}{f'f'_*}\ge(1-\frac1k)\log k\;ff_*$. Therefore $D(f)\ge\frac14\cdot\frac12\log k\cdot\frac12c_2\rho$, and $\log k\ge\frac12\log\rho$ if $\Lambda_0$ is large. $\square$
+
+**Corollary 12.** $\omega(w):=\sup_x\int_{|y-x|\le w}\rho\,dy\le2w\Lambda+\frac{\mathcal D}{c_1\log\Lambda}$ for every $\Lambda\ge\Lambda_0$. So $\omega(w)\to0$ as $w\to0$, at a rate that depends only on $C_2$ and $\mathcal D$. $\square$
+
+**Lemma 13 (gain at small $|\xi|$).** For a.e. $y$ let $N(y,\zeta)=\int_{\mathbb R^2}Q^+(y,\zeta,v_\perp)dv_\perp$. Then for a.e. $\zeta$, and for $\tau>0$,
+$$N(y,\zeta)\le\min\Bigl(\rho^2,\frac{4C_2\rho}{\zeta^2}\Bigr),\tag{6.1}$$
+$$\int_{|\xi|>|v_\perp|}\frac{Q^+(y,v)}{|\xi|}dv\le C\rho^2,\qquad\int_{|\xi|\le|v_\perp|}\frac{Q^+(y,v)}{|\xi|}e^{-\tau|v|/|\xi|}dv\le C\tau^{-1/2}\rho^2 ,\tag{6.2}$$
+with absolute constants $C$ in (6.2).
+*Proof.* As in Lemma 7(a), $N(y,\zeta)=\iint ff_*\mathbf 1\{|\zeta-\frac{\xi+\xi_*}2|\le\frac{|g|}2\}$. The condition implies $|\zeta|\le\frac{|v+v_*|}2+\frac{|g|}2\le S^{1/2}$, so $r\ge\frac{\zeta^2}2$ or $r_*\ge\frac{\zeta^2}2$. This gives (6.1). The left sides of (6.2) are $\iint|g|ff_*\int h(v')d\sigma$ with $h(v)=|\xi|^{-1}\mathbf 1_{\{|\xi|>|v_\perp|\}}\le\sqrt2|v|^{-1}$, respectively $h(v)\le|\xi|^{-1}e^{-\tau|v|/|\xi|}\le\tau^{-1/2}|\xi|^{-1/2}|v|^{-1/2}$ (because $e^{-t}\le t^{-1/2}$). $v'$ is uniformly distributed on a sphere of radius $\frac{|g|}2$. So $\int|v'|^{-1}d\sigma\le\frac2{|g|}$ (potential of a homogeneous sphere). And by Hölder's inequality with the exponents $\frac32$, $3$
+$$\int|\xi'|^{-\frac12}|v'|^{-\frac12}d\sigma\le\Bigl(\int|\xi'|^{-\frac34}d\sigma\Bigr)^{\frac23}\Bigl(\int|v'|^{-\frac32}d\sigma\Bigr)^{\frac13}\le C|g|^{-\frac12}|g|^{-\frac12},$$
+since $\xi'$ is uniformly distributed on an interval of length $|g|$, and $\int|v'|^{-3/2}d\sigma\le C|g|^{-3/2}$ for every position of the sphere. $\square$
+
+**The basic inequality.** By Fatou's lemma $\int\xi^2f(x,v)dv\le1$ for every $x$, so $\int_{|\xi|>1/2}f\le4$. In (3.2) (and its analogue for $\xi<0$) we use (5.1) in the first term, $e^{-c_\nu\delta/|\xi|}\le2\xi^2/(c_\nu\delta)^2$. This gives for every $x$ and $\delta\in(0,1]$
+$$\rho(x)\le C\delta^{-2}+\int_{|x-y|\le\delta}\mathcal K(x,y)dy,\qquad\mathcal K(x,y)=\int_{|\xi|\le1/2}\frac{Q^+(y,v)}{|\xi|}\exp\Bigl(-\frac1{|\xi|}\Bigl|\int_y^x\nu(z,v)dz\Bigr|\Bigr)dv.\tag{6.3}$$
+Let $t=|x-y|\le1$ and $\tau=|\int_y^x\rho|$. We have three bounds:
+$$\mathcal K\le C\rho(y)^2\bigl(1+\log\tfrac1t\bigr),\qquad\mathcal K\le C\rho(y)\,t^{-2},\qquad\mathcal K\le C\rho(y)^2(1+\tau^{-1/2}).\tag{6.4}$$
+The first two follow from (5.1), (6.1), $\int_0^{1/2}e^{-c_\nu t/\xi}\frac{d\xi}\xi\le C(1+\log\frac1t)$ and $\int_0^\infty\xi^{-3}e^{-c_\nu t/\xi}d\xi=(c_\nu t)^{-2}$; the third one from (6.2), because $\nu(z,v)\ge\rho(z)|v_\perp|\ge\rho(z)|v|/\sqrt2$ if $|\xi|\le|v_\perp|$.
+
+**Step A: $\rho$ is locally bounded.** By (6.3) with $\delta=1$ and the first bound in (6.4), $\rho\le C+C\kappa*\rho^2$ with $\kappa(t)=(1+\log\frac1{|t|})\mathbf 1_{\{|t|\le1\}}\in\bigcap_{p<\infty}L^p$. As $\rho^2\in L^1_{loc}$, Young's inequality gives $\rho\in L^4_{loc}$, so $\rho^2\in L^2_{loc}$ and then $\rho\in L^\infty_{loc}$; more precisely, $\rho(x)$ is bounded for all $x$ in a compact interval. This is the only place where the hypothesis $\rho\in L^2_{loc}$ is used, and only qualitatively.
+
+**Step B: a uniform bound.** Let $X>1$, $\delta(x)=\min(1,X-|x|)$ and $A=\sup_{|x|<X}\rho(x)\delta(x)^2$; $A<\infty$ by Step A. Choose $x_0$ with $\rho(x_0)\delta(x_0)^2\ge\frac A2$, and let $H=\rho(x_0)$, $\delta=\delta(x_0)$. If $|y-x_0|\le\frac\delta2$, then $\delta(y)\ge\frac\delta2$ and $\rho(y)\le4A\delta^{-2}\le8H$. We use (6.3) at $x_0$ with $\frac\delta2$ in place of $\delta$. Let $w\in(0,\frac12]$. For $|y-x_0|\le\min(w,\frac\delta2)$ we use the third bound in (6.4) and $\rho(y)^2\le8H\rho(y)$; as $\rho\,dy=\pm d\tau$, this part of the integral is at most
+$$CH\int_{|y-x_0|\le w}\rho\,(1+\tau^{-1/2})dy\le CH\bigl(\omega(w)+4\omega(w)^{1/2}\bigr).$$
+For $w<|y-x_0|\le\frac\delta2$ we use the second bound; this part is at most $Cw^{-2}\int_{|y-x_0|\le1}\rho\le Cw^{-2}$, by Proposition 6. By Corollary 12 we can fix $w=w_0$, depending only on $C_2,E,\mathcal D$, such that the first part is at most $\frac12H$. Then $H\le C\delta^{-2}+Cw_0^{-2}$, so $A\le2H\delta^2\le C$. Since $\delta(x)=1$ for $|x|\le X-1$ and $X$ is arbitrary,
+$$\rho(x)\le\rho_{\max}\quad\text{for every }x\in\mathbb R,\ \text{with }\rho_{\max}\text{ depending only on }C_2,E,\mathcal D.\tag{6.5}$$
+
+**Step C: the second sentence of F4.**
+
+*Marginal in $\xi$.* Let $\Phi(x,\xi)=\int f(x,\xi,v_\perp)dv_\perp$, let $x$ be fixed and $\xi>0$. By (3.2), (5.1) and $N\le\rho_{\max}^2$, for a.e. $\xi$ and all $L\in\mathbb N$
+$$\Phi(x,\xi)\le e^{-c_\nu L/\xi}\Phi(x-L,\xi)+\rho_{\max}^2\int_0^\infty e^{-c_\nu t/\xi}\frac{dt}\xi=e^{-c_\nu L/\xi}\Phi(x-L,\xi)+\frac{\rho_{\max}^2}{c_\nu}.$$
+The first term tends to $0$ in $L^1(d\xi)$ as $L\to\infty$: for $\xi\le L^{1/2}$ the exponential is small and $\int\Phi d\xi\le\rho_{\max}$; the part $\xi>L^{1/2}$ is at most $C_2/L$. So it tends to $0$ for a.e. $\xi$ along a subsequence, and $\Phi(x,\xi)\le R:=\rho_{\max}^2/c_\nu$ for a.e. $\xi$. This holds simultaneously for all rational $x$, and by Fatou's lemma for all $x$, with one null set of $\xi$.
+
+*Hölder continuity in $x$.* Let $|x-x'|\le1$, $\kappa=|x-x'|^{1/2}$. For $|\xi|\ge\kappa$, $|f(x,v)-f(x',v)|\le\kappa^{-1}|\int_{x'}^x(Q^++Q^-)(y,v)dy|$, and $\int Q^\pm dv=\iint|g|ff_*\le2\rho m_1\le C$. The part $|\xi|<\kappa$ of $\|f(x,\cdot)-f(x',\cdot)\|_{L^1}$ is at most $4\kappa R$. So the norm is at most $C\kappa^{-1}|x-x'|+4\kappa R\le C'|x-x'|^{1/2}$.
+
+*Convergence.* Let $\epsilon>0$. By hypothesis 4, for large $|x|$ there is $x'$ with $|x-x'|\le\epsilon$ and $\|f(x',\cdot)-M_\pm\|_{L^1}\le\epsilon$. So $\|f(x,\cdot)-M_\pm\|_{L^1}\le\epsilon+C'\epsilon^{1/2}$, that is, $f(x,\cdot)\to M_\pm$ in $L^1$ as $x\to\pm\infty$. Then F2 and Fatou's lemma give $\int(e^{c_0|v|^2}-1)M_\pm dv\le C$. For $b<c_0$ and $L>0$
+$$\int e^{b|v|^2}|f(x,\cdot)-M_\pm|dv\le e^{bL^2}\|f(x,\cdot)-M_\pm\|_{L^1}+e^{-(c_0-b)L^2}\int e^{c_0|v|^2}(f+M_\pm)dv .$$
+The last integral is bounded. Let first $x\to\pm\infty$ and then $L\to\infty$. $\square$
+
+So F4 is proved, with constants that depend only on $(j,P,E)$, $C_2$ and $\mathcal D=\int_{\mathbb R}D\,dx$.
+
+## 7. F5: the constants
+
+It remains to bound $\mathcal D$ by a number that depends only on $(j,P,E)$. By F1–F4 the hypotheses of (K) are satisfied. So we may assume that $f\in C^\infty$, $f>0$, and that all derivatives of $f-M_\pm$ are $O(e^{-\delta|x|-b|v|^2})$ for $\pm x\ge0$; fix $b\in(0,c_0)$. We have $M_\pm\le Ce^{-c_0|v|^2}$, since $\int e^{c_0|v|^2}M_\pm<\infty$. Hence $f+|\partial_xf|\le Ce^{-b|v|^2}$.
+
+Let $m(v)=e^{-b|v|^2}$, so $mm_*=m'm'_*$, and for $\varepsilon\in(0,1)$ let $f_\varepsilon=f+\varepsilon m$. As $|\log f_\varepsilon|\le C_\varepsilon(1+|v|^2)$, we may differentiate under the integral and symmetrize:
+$$-\frac d{dx}\int\xi f_\varepsilon\log f_\varepsilon\,dv=-\int Q(f,f)\log f_\varepsilon\,dv=\frac14\iiint|g|\,(\alpha-\beta)\log\frac{\alpha_\varepsilon}{\beta_\varepsilon}\,d\sigma dvdv_*,$$
+where $\alpha=f'f'_*$, $\beta=ff_*$, $\alpha_\varepsilon=f'_\varepsilon f'_{*\varepsilon}=\alpha+\varepsilon p+\varepsilon^2mm_*$, $\beta_\varepsilon=\beta+\varepsilon q+\varepsilon^2mm_*$, $p=f'm'_*+m'f'_*$, $q=fm_*+mf_*$. The integrand is at least $-\varepsilon|g|(p+q)$. Indeed, if $\alpha>\beta$ and $\alpha_\varepsilon<\beta_\varepsilon$, then $\beta_\varepsilon-\alpha_\varepsilon\le\varepsilon q$ and
+$$(\alpha-\beta)\log\frac{\beta_\varepsilon}{\alpha_\varepsilon}\le(\alpha-\beta)\frac{\beta_\varepsilon-\alpha_\varepsilon}{\alpha_\varepsilon}\le\varepsilon q\,\frac{\alpha-\beta}\alpha\le\varepsilon q ;$$
+the case $\alpha<\beta$, $\alpha_\varepsilon>\beta_\varepsilon$ is symmetric. As $\iiint|g|(p+q)\le C$ uniformly in $x$, we can apply Fatou's lemma on $[-L,L]$ as $\varepsilon\to0$; the integrand tends to $|g|(\alpha-\beta)\log\frac\alpha\beta$. In the boundary terms $|f_\varepsilon\log f_\varepsilon|\le Ce^{-b|v|^2/2}$, so they converge. Hence
+$$\int_{-L}^LD(f(x,\cdot))dx\le\int\xi f\log f\,dv\Big|_{x=-L}-\int\xi f\log f\,dv\Big|_{x=L},$$
+and for $L\to\infty$
+$$\mathcal D\le\int\xi M_-\log M_-dv-\int\xi M_+\log M_+dv=:\Delta .\tag{7.1}$$
+$\Delta$ depends only on $(j,P,E)$, because $u_\pm$, $T_\pm$, $\rho_\pm$ are determined by $(j,P,E)$ (in our units $u_\pm$ are the two solutions of $5u-4u^2=E$). Now all constants in Section 6 (in Corollary 12, $w_0$, $\rho_{\max}$, $R$, $C'$) depend only on $C_2$, $E$ and $\mathcal D\le\Delta$. $\square$

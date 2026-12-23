@@ -28,7 +28,7 @@ E1 credit for Theorem 2(b), p ≥ 1. E2 known cases of Theorem 2(a), open questi
 ## What is known and what is new
 Known: the inequality for univalent f (Marshall–Smith; with weights and powers Ramos Fernández and Pérez-González for p ≤ 1, β ≥ 0 and for p ≥ 1, β > 2p−1); some angle below π/2 for all f if p = 1 (Marshall–Smith for β = 0; Pérez-González and Ramos Fernández 2006 for β > −1); functions with |f′(0)| ≥ c‖f‖; the failure in Theorem 2(b) for p ≥ 1 (Pérez-González and Ramos Fernández 2004, without details);
 the equivalence of Theorem 1 with the conjecture of Ortel and Smith (Marshall–Smith, sketch). The tools are classical.
-New as far as we can tell (three independent searches): Theorem 1, Theorem 2(a) outside these cases, Corollary 3. The question was stated as open in 1999, 2004, 2007, 2009 and 2011.
+**Corrected on 22 December 2026, 17:03 PT (see the last section): Theorem 1 for integrable f, Theorem 2 and the conjecture of Ortel and Smith were proved before us by A. Vázquez Velasco.** The verdict of 00:14 PT was: new as far as we can tell (three independent searches): Theorem 1, Theorem 2(a) outside these cases, Corollary 3. The question was stated as open in 1999, 2004, 2007, 2009 and 2011.
 
 ## What stays open
 Nothing in the question. No explicit lower bound for δ(ε) if ε ≤ 83.69°, no order of the best constant as ε → 0, no other domains.
@@ -42,3 +42,26 @@ Nothing in the question. No explicit lower bound for δ(ε) if ε ≤ 83.69°, n
 Its explicit constants for wide sectors are not contained in the new result. These sentences were corrected in version 1.1 of that paper (22 December 2026, 01:34 PT; its `REVISIONS.md`).
 
 Recorded on the sheet N062 (solved) at 00:14 PT, 22 December 2026.
+
+## An earlier proof in the literature (note of 22 December 2026, 17:03 PT)
+A. Vázquez Velasco, public repository https://github.com/aadrianvv/kiwi-math-slopdrop, not refereed, automated assistance disclosed by the author:
+1. *The Ortel–Smith angular mass conjecture for the Bergman space*, 18 December 2026, 05:47:15 PT, commit 28440f42b0;
+2. *The sharp angular threshold in every power-weighted Bergman space*, 18 December 2026, 05:48:09 PT, commit c87e2f54e3.
+
+Found by `catalog/recheck/sweep5_B.md`, Section 3.1. Two readers read both texts completely, independently of each other: no gap (`catalog/recheck/deep_check_N062_A.md`, `catalog/recheck/deep_check_N062_B.md`). Our proof is of 21 December 2026, 21:23 PT. **The priority is his, also for the conjecture of Ortel and Smith.** The checks of our proof are not affected.
+
+| Statement of this target | In his texts? |
+|---|---|
+| Theorem 1, f integrable | yes, text 1, (1) |
+| Theorem 1, infinite norm | no (a short supplement) |
+| Theorem 2(a), all p > 0, β > −1, the condition p(2−2ε/π) < 2+β | yes, text 2, (1) and (2) |
+| Theorem 2(b), failure otherwise, also at equality, for univalent functions that are holomorphic across the circle | yes, text 2, Section 3, with the functions −z(1−rz)^{−(2+β)/p} |
+| Corollary 3, the arguments of κ are dense (conjecture of Ortel and Smith) | yes, text 1, Section 1, by the equivalence of Marshall and Smith |
+| Complement 1: the essential range contains the circle {\|w\| = ‖κ‖_∞} | no |
+| Complement 2: δ(ε) ≤ 24ε² for ε ≤ 1/8 | no |
+| Paper: half-plane, Theorem 2(a) for infinite norm | no |
+| First pass (9 December 2026): explicit constants for ε > 83.70° | no |
+
+*Comparison.* The plan is the same: a power of −f has positive real part if f omits the sector; normal families; a sum over all scales near the circle; normal families at the end. The details are different: he uses Harnack's inequality, harmonic measure and dyadic rows of boxes; `constructor_A.md` uses Kolmogorov's inequality and a count of bad boxes; the proof on the sheet uses subordination and an average over the affine maps of a half-plane. Our searches of 21 December (`constructor_A.md`, Section 11) had not found his texts.
+
+Recorded on the sheet N062 as solved in the literature at 17:03 PT, 22 December 2026.

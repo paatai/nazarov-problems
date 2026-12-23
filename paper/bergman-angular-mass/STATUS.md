@@ -1,3 +1,8 @@
+## Version 1.2 (17:03 PT, 22 December 2026): credit for the first answer to the Question; the paper stays FINAL
+
+The Question was first answered by A. Vázquez Velasco (public text of 18 December 2026, not refereed; https://github.com/aadrianvv/kiwi-math-slopdrop, commit 28440f42b0; read completely by two readers of this project: `catalog/recheck/deep_check_N062_A.md`, `catalog/recheck/deep_check_N062_B.md`), three days before the proof in `bergman-angular-mass-sectors`. Changed: the last sentence of the abstract, one sentence after the Question, the dated note at the end of Section 7; reference [Vaz26] added. No theorem, proof or number of a statement changed. The results of this paper are of 9 December 2026 and are not contained in his text. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`.
+12 pages, as before. `main.tex` md5 `db4fb55a0dc82b5713ed6b6c29ed3ded`, `main.pdf` md5 `5aebe9b3ebb7a92ff33d972513087706`. Build: pdfTeX, four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch folder; no warnings, no undefined references, no overfull boxes; two slightly underfull lines in the list of programs in Section 9, the same as before.
+
 ## Version 1.1 (01:34 PT, 22 December 2026): the Question of the paper is answered; the paper stays FINAL
 
 The Question of Marshall and Smith and of Nazarov and Sodin has the answer yes, for every sector (sheet N062; paper `bergman-angular-mass-sectors`, Theorem 1). Changed: the end of the abstract, one sentence after the Question, the first sentence of Section 7; a dated note at the end of Section 7; reference [Iv26] added. 12 pages, 11 before.

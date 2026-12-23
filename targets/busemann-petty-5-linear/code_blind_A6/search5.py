@@ -36,7 +36,8 @@ def lin(n,pw,s,rho,D,c,w,ts,wt,mode):
     L=np.stack([rho**(n-1.)-1,b-1,rho**(n+2.)-(w if mode in ('box','slab','band') else 1.),rho**float(n)-(0 if mode in ('box','slab','band') else 1.)],1); Dk=lambda k:D**k if k else np.ones(len(D))
     T0=np.stack([(n-1)*rho**(a-1.)*Dk(k) for a,k in wt],1); T1=np.stack([rho**(a-1.)*(a*Dk(k)-k*Dk(k-1)*(1-D)) for a,k in wt],1); T2=np.stack([k*rho**(a-1.)*Dk(k-1)*(1-D) for a,k in wt],1)
     return dict(b=b,g=g,dg=dg,G2=two(g),DG=two(dg),L=L,T0=T0,T1=T1,T2=T2,K0=np.stack([(n-1)*np.maximum(x-rho,0)/rho for x in ts],1),K1=np.stack([(rho<x-1e-12)*1. for x in ts],1),iu=iu)
-def sol(n,dom,mode,pw=None,pts=None,W=(.5,.5,.3,1.),NR=24,NH=8,wt=None,ts=None,mm=1e-3,nbx=(.0031,.0011),a0=3e-3,kap=.15,tcap=None,gmin=1e-3,eps=1e-6,smax=1.,th2=False):
+def sol(n,dom,mode,pw=None,pts=None,W=(.5,.5,.3,1.),NR=24,NH=8,wt=None,ts=None,mm=1e-3,nbx=(.0031,.0011),a0=3e-3,kap=.15,tcap=None,gmin=1e-3,eps=1e-6,smax=1.,th2=False,TH=None):
+    TH=TH or V3.TH
     pw=pw or pows(n); wt=wt or pairs(n); m=len(pw); c1,c2,v1,v2,w1,w2=dom; r,R=ranges(n,dom,mode)
     if r>=1 or R<=1: return 'empty',None
     if pts is None: pts=grid0(n,dom,mode,NR,NH)
@@ -57,7 +58,7 @@ def sol(n,dom,mode,pw=None,pts=None,W=(.5,.5,.3,1.),NR=24,NH=8,wt=None,ts=None,m
     if band: U=U+F['g'][:,1:]@mb+m0
     nb=((np.abs(rho-1)<nbx[0])&(D<nbx[1])) if cor else np.zeros(K,bool)
     Y=F['DG']@Bv-F['K1']@kj+F['T1']@wj; S=(b[:,None]*F['dg'])@e-F['T2']@wj; Zm=-ga*b**2+(t2 if th2 else 0); X=cp.multiply(Wt,tau)-Y-mm*nb
-    cons=[U<=-t,X>=0,cp.SOC(X+Zm,cp.vstack([S-sg,X-Zm]),axis=0),ga<=-gmin,sg<=smax]+([t2<=V3.TH] if th2 else [])
+    cons=[U<=-t,X>=0,cp.SOC(X+Zm,cp.vstack([S-sg,X-Zm]),axis=0),ga<=-gmin,sg<=smax]+([t2<=TH] if th2 else [])
     if tcap: cons.append(t<=tcap)
     if near: cons+=[l[2]>=0,l[3]>=0]
     elif band: cons+=[l[2]>=0,l[3]>=0,mv==-l[3]/Lsc[3],mw==l[2]/Lsc[2]*(1-w1),cp.bmat([[A[1:,1:],cp.reshape(mb/2,(m-1,1),order='C')],[cp.reshape(mb/2,(1,m-1),order='C'),cp.reshape(m0,(1,1),order='C')]])-1e-7*np.eye(m)>>0,cp.norm(mb,'inf')<=1]
@@ -73,7 +74,7 @@ def sol(n,dom,mode,pw=None,pts=None,W=(.5,.5,.3,1.),NR=24,NH=8,wt=None,ts=None,m
     except Exception: return None,pts
     if t.value is None: return None,pts
     lv=l.value/Lsc; S2=np.outer(s,s)
-    x=dict(n=n,pw=pw,t=float(t.value),A=(A.value/S2).tolist(),B=(B.value/S2).tolist(),d=(d.value/s).tolist(),e=(e.value/s).tolist(),be=float(be.value),ga=float(ga.value),l=lv.tolist(),k=np.maximum(kj.value,0).tolist(),ts=ts.tolist(),w=np.where(wj.value<1e-10,0,wj.value).tolist(),wt=[list(z) for z in wt],smax=smax,th2=th2)
+    x=dict(n=n,pw=pw,t=float(t.value),A=(A.value/S2).tolist(),B=(B.value/S2).tolist(),d=(d.value/s).tolist(),e=(e.value/s).tolist(),be=float(be.value),ga=float(ga.value),l=lv.tolist(),k=np.maximum(kj.value,0).tolist(),ts=ts.tolist(),w=np.where(wj.value<1e-10,0,wj.value).tolist(),wt=[list(z) for z in wt],smax=smax,th2=th2,TH=TH)
     if near:
         x.update(near=True,gam=x['ga'],ga=0,lc=lc.value.tolist(),c0=c2,wm=w2,w1=w1); x['l'][2]=max(0.,x['l'][2]); x['l'][3]=max(0.,x['l'][3])
         if cor: x['sig0']=float(s0.value)
@@ -89,7 +90,7 @@ def val(x,dom,rho,D,c,w,mode):
     if x.get('th2'):
         B2=np.maximum((R*(1-D)/rho)**2-1,1e-9); N=np.maximum(-Y,0); sc=np.clip(S,0,x['smax'])
         for th in (0*Z,D**2*N/B2**2-Z,np.abs(S-sc)*np.sqrt(Ym/B2)/2-Z,(S-sc)**2/(4*np.maximum(N,1e-12))-Z):
-            th=np.clip(th,0,V3.TH); z=Z+th
+            th=np.clip(th,0,x.get('TH',V3.TH)); z=Z+th
             for sg in (S+2*z*D/Ym,S+2*np.sqrt(N*z)): sg=np.clip(sg,0,x['smax']); best=np.minimum(best,I0+th*B2-sg*D+Ym*np.maximum(0,Y+(S-sg)**2/(4*z)))
     for sg in (S+2*Z*D/Ym,S+np.sqrt(np.maximum(-Y,0)*4*Z),0*S,S):
         sg=np.clip(sg,0,x['smax']); best=np.minimum(best,I0-sg*D+Ym*np.maximum(0,Y+(S-sg)**2/(4*Z)))

@@ -31,7 +31,7 @@
 
 \title[The Marshall--Smith inequality without univalence]{The Marshall--Smith inequality for Bergman functions\\ without univalence}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
-\date{Version 1.1, 22 December 2026}
+\date{Version 1.2, 22 December 2026}
 
 \subjclass[2020]{Primary 30H20; Secondary 30C62, 30C75}
 \keywords{Bergman space, sector, inverse image, extremal quasiconformal mapping, extremal dilatation, normal family}
@@ -39,7 +39,7 @@
 \begin{abstract}
 For $0<\eps<\pi$ let $\Sigma_\eps$ be the set of the points $w\ne0$ of the plane with $|\arg w|<\eps$. We prove that there is $\delta(\eps)>0$ such that
 $\int_{f^{-1}(\Sigma_\eps)}|f|\,dA\ge\delta(\eps)\int_{\D}|f|\,dA$
-for every holomorphic function $f$ in the unit disc $\D$ with $f(0)=0$. Marshall and Smith proved this for univalent functions and asked whether univalence can be dropped; the question was repeated by Nazarov and Sodin. Together with a theorem of Hamilton the result implies that the essential range of an extremal dilatation $\kappa$ of the disc contains the circle $\{|w|=\|\kappa\|_\infty\}$, unless $\kappa=k|\varphi|/\varphi$ with a constant $k$ and an integrable holomorphic function $\varphi$. In particular, except in this case the arguments of $\kappa$ are dense in the unit circle, as conjectured by Ortel and Smith. More generally, for $p>0$ and $\beta>-1$ the inequality with $|f|^p(1-|z|^2)^\beta$ in place of $|f|$ holds, for all such $f$ with a finite right-hand side, if and only if $p(2-2\eps/\pi)<2+\beta$, and the condition is the same for univalent functions. The proof combines a bound for the integral means of functions that omit the sector, normal families, and an average over the affine maps of a half-plane.
+for every holomorphic function $f$ in the unit disc $\D$ with $f(0)=0$. Marshall and Smith proved this for univalent functions and asked whether univalence can be dropped; the question was repeated by Nazarov and Sodin. Together with a theorem of Hamilton the result implies that the essential range of an extremal dilatation $\kappa$ of the disc contains the circle $\{|w|=\|\kappa\|_\infty\}$, unless $\kappa=k|\varphi|/\varphi$ with a constant $k$ and an integrable holomorphic function $\varphi$. In particular, except in this case the arguments of $\kappa$ are dense in the unit circle, as conjectured by Ortel and Smith. More generally, for $p>0$ and $\beta>-1$ the inequality with $|f|^p(1-|z|^2)^\beta$ in place of $|f|$ holds, for all such $f$ with a finite right-hand side, if and only if $p(2-2\eps/\pi)<2+\beta$, and the condition is the same for univalent functions. Except for the statement on the essential range, these results were first proved by A.~V\'azquez Velasco in two public texts of 18~December 2026. The proof given here was found independently, three days later; it has the same plan and different estimates. It combines a bound for the integral means of functions that omit the sector, normal families, and an average over the affine maps of a half-plane.
 \end{abstract}
 
 \maketitle
@@ -65,11 +65,11 @@ They added that ``it is an open problem to prove \textup{(1.1)} without the rest
 \begin{quote}
 It remains an open question whether (1.6) persists for arbitrary analytic functions $f$ in $\D$ vanishing at the origin.
 \end{quote}
-Here (1.6) is the inequality of Theorem~\ref{t:MS} for arbitrary sectors. In this paper we answer the question in the affirmative.
+Here (1.6) is the inequality of Theorem~\ref{t:MS} for arbitrary sectors. The answer is yes. This was first proved by V\'azquez Velasco \cite{Vaz1} on 18~December 2026. In this paper we give another proof, which was found later and independently; see the end of Section~\ref{ss:earlier}.
 
 \subsection{Results}
 
-\begin{theorem}\label{t:main}
+\begin{theorem}[V\'azquez Velasco \cite{Vaz1}]\label{t:main}
 For every $\eps\in(0,\pi)$ there is $\delta(\eps)>0$ such that
 \[
 \int_{f^{-1}(\Sigma_\eps)}|f|\dA\ge\delta(\eps)\int_\D|f|\dA
@@ -84,7 +84,7 @@ Theorem~\ref{t:main} is a special case of a result with weights and powers. For 
 m(f;E)=\int_E|f(z)|^p(1-|z|^2)^\beta\dA(z),\qquad A^p_\beta=\{f\text{ holomorphic in }\D:\ m(f;\D)<\infty\}.
 \]
 
-\begin{theorem}\label{t:weights}
+\begin{theorem}[V\'azquez Velasco \cite{Vaz2}]\label{t:weights}
 Let $p>0$, $\beta>-1$ and $0<\eps<\pi$.
 \begin{enumerate}
 \item[(a)] If
@@ -107,16 +107,16 @@ Our third result concerns extremal quasiconformal mappings. A \emph{dilatation} 
 Let $\kappa$ be an extremal dilatation, $k=\|\kappa\|_\infty>0$. Then either $\kappa=k|\varphi|/\varphi$ almost everywhere for some $\varphi\in L^1_a$, $\varphi\not\equiv0$, or the essential range of $\kappa$ contains the circle $\{|w|=k\}$; that is, for every $w_0$ with $|w_0|=k$ and every $r>0$ the set $\{z\in\D:|\kappa(z)-w_0|<r\}$ has positive area.
 \end{maincor}
 
-In particular, the arguments of an extremal dilatation that is not of the form $k|\varphi|/\varphi$, $\varphi\in L^1_a$, are dense in the unit circle. Ortel and Smith \cite[Theorem~1]{OS} proved the following. Let $C$ be the best constant in $\|f\|_1\le C\|\re f\|_1$, $f\in L^1_a$, $\im f(0)=0$, and let $\pi/2<\theta<\pi/2+\arctan\frac1{2C}$. If $\kappa/|\kappa|$ takes its values in $\Sigma_\theta$ at almost every point where $\kappa\ne0$, then $\kappa$ is extremal if and only if $\kappa=k|\varphi|/\varphi$ with $\varphi\in L^1_a$ and $0\le k<1$. They found it ``easy to conjecture'' that the number $\pi/2+\arctan\frac1{2C}$ may be replaced by $\pi$, ``but a proof of this is not known to us'' \cite[p.~499]{OS}. The statement with $\pi$ follows from Corollary~\ref{c:extremal}, which gives one implication, and from the theorem of Reich and Strebel \cite{RS} that the dilatations $k|\varphi|/\varphi$ are extremal. Huang \cite{Hu} replaced $\arctan\frac1{2C}$ by $\arcsin\frac1{2C-1}$ (see \cite[p.~95]{MS}); in his theorem $\kappa$ may also take values outside $\Sigma_\theta\cup\{0\}$, if their modulus is at most some $k'<\|\kappa\|_\infty$ \cite[Theorem~3]{Hu2}. By Corollary~\ref{c:extremal}, his theorem in this form also remains true for every $\theta<\pi$. Marshall and Smith \cite[pp.~95--96]{MS} restated the conjecture as a density statement and showed that it is equivalent to the validity of \eqref{e:MS} for all $f\in L^1_a$ with $f(0)=0$; we use only one direction of this equivalence, and we include the proof.
+In particular, the arguments of an extremal dilatation that is not of the form $k|\varphi|/\varphi$, $\varphi\in L^1_a$, are dense in the unit circle. Ortel and Smith \cite[Theorem~1]{OS} proved the following. Let $C$ be the best constant in $\|f\|_1\le C\|\re f\|_1$, $f\in L^1_a$, $\im f(0)=0$, and let $\pi/2<\theta<\pi/2+\arctan\frac1{2C}$. If $\kappa/|\kappa|$ takes its values in $\Sigma_\theta$ at almost every point where $\kappa\ne0$, then $\kappa$ is extremal if and only if $\kappa=k|\varphi|/\varphi$ with $\varphi\in L^1_a$ and $0\le k<1$. They found it ``easy to conjecture'' that the number $\pi/2+\arctan\frac1{2C}$ may be replaced by $\pi$, ``but a proof of this is not known to us'' \cite[p.~499]{OS}. The statement with $\pi$ follows from Corollary~\ref{c:extremal}, which gives one implication, and from the theorem of Reich and Strebel \cite{RS} that the dilatations $k|\varphi|/\varphi$ are extremal. Huang \cite{Hu} replaced $\arctan\frac1{2C}$ by $\arcsin\frac1{2C-1}$ (see \cite[p.~95]{MS}); in his theorem $\kappa$ may also take values outside $\Sigma_\theta\cup\{0\}$, if their modulus is at most some $k'<\|\kappa\|_\infty$ \cite[Theorem~3]{Hu2}. By Corollary~\ref{c:extremal}, his theorem in this form also remains true for every $\theta<\pi$. Marshall and Smith \cite[pp.~95--96]{MS} restated the conjecture as a density statement and showed that it is equivalent to the validity of \eqref{e:MS} for all $f\in L^1_a$ with $f(0)=0$. In this way V\'azquez Velasco \cite{Vaz1} was the first to prove the conjecture. We use only one direction of the equivalence, and we include the proof.
 
-\subsection{Earlier results}
+\subsection{Earlier results}\label{ss:earlier}
 For \emph{univalent} functions and all $\eps$, part~(a) of Theorem~\ref{t:weights} was known for $p=1$, $\beta\ge0$ (Ramos Fern\'andez and P\'erez-Gonz\'alez \cite[Theorem~1.2]{RP}), for $p\ge1$, $\beta>2p-1$ (\cite[Teorema~1.1]{PR1}), and for $0<p\le1$, $\beta\ge0$ (\cite[Theorem~1.2]{PR2}). In \cite[p.~18]{PR1} the authors ask, for given $\eps$, for which $p\ge1$ and $\beta>-1$ the inequality holds for all $f\in A^p_\beta$ with $f(0)=0$; Theorem~\ref{t:weights} gives the complete answer. In \cite[p.~234]{PR2} they write, with $\alpha$ in the role of our $\beta$: ``We do not know what happens for values of $\alpha$ between $2p-2$ and $2p-1$. It is another open question to see whether or not the univalence hypothesis in Theorem~A can be dropped''; their Theorem~A is Theorem~\ref{t:MS} above. Theorem~\ref{t:weights}(a) answers both questions: for $\beta\ge2p-2$ the inequality holds for all $\eps$, with or without univalence.
 
-For functions that are not univalent, the inequality was known in two cases. The first is that of wide sectors. Marshall and Smith noted that the theorem of Ortel and Smith gives \eqref{e:MS} for some $\eps<\pi/2$ \cite[p.~96]{MS}; explicit constants for $\eps>83.70^\circ$ are in \cite{Iva}. For $p=1$ and every $\beta>-1$ P\'erez-Gonz\'alez and Ramos Fern\'andez proved the inequality of Theorem~\ref{t:weights}(a) for some $\eps<\pi/2$, which depends on $\beta$ (\cite{PR3}, as quoted in \cite[Theorem~5]{CR}). The second case is that of the functions with $f(0)=0$ and $|f'(0)|\ge c\,m(f;\D)^{1/p}$ for a fixed $c>0$. For $p\ge1$ and $\beta>-1$ the inequality holds for them for every $\eps$, with a constant that depends also on $c$ \cite[Observaci\'on~3.2]{PR1}.
+For functions that are not univalent, the inequality was known in two cases before \cite{Vaz1,Vaz2}. The first is that of wide sectors. Marshall and Smith noted that the theorem of Ortel and Smith gives \eqref{e:MS} for some $\eps<\pi/2$ \cite[p.~96]{MS}; explicit constants for $\eps>83.70^\circ$ are in \cite{Iva}. For $p=1$ and every $\beta>-1$ P\'erez-Gonz\'alez and Ramos Fern\'andez proved the inequality of Theorem~\ref{t:weights}(a) for some $\eps<\pi/2$, which depends on $\beta$ (\cite{PR3}, as quoted in \cite[Theorem~5]{CR}). The second case is that of the functions with $f(0)=0$ and $|f'(0)|\ge c\,m(f;\D)^{1/p}$ for a fixed $c>0$. For $p\ge1$ and $\beta>-1$ the inequality holds for them for every $\eps$, with a constant that depends also on $c$ \cite[Observaci\'on~3.2]{PR1}.
 
-The failure of the inequality for $p>1$, $\beta=0$ and small $\eps$ is due to Marshall and Smith \cite[Example~4.3]{MS}, and for $p=1$, $-1<\beta<0$ and small $\eps$ to Ramos Fern\'andez and P\'erez-Gonz\'alez \cite[Section~4]{RP}. For $p\ge1$ and $\beta>-1$ the same example, the Riemann maps onto the complements of the sectors $1+\Sigma_{\eps_n}$, appears in \cite[p.~18]{PR1} with exactly the range of $\eps$ in Theorem~\ref{t:weights}(b); the estimates are stated there without details. We give a complete proof, with functions that are holomorphic across the circle, and include the remaining exponents $\frac12<p<1$.
+The failure of the inequality for $p>1$, $\beta=0$ and small $\eps$ is due to Marshall and Smith \cite[Example~4.3]{MS}, and for $p=1$, $-1<\beta<0$ and small $\eps$ to Ramos Fern\'andez and P\'erez-Gonz\'alez \cite[Section~4]{RP}. For $p\ge1$ and $\beta>-1$ the same example, the Riemann maps onto the complements of the sectors $1+\Sigma_{\eps_n}$, appears in \cite[p.~18]{PR1} with exactly the range of $\eps$ in Theorem~\ref{t:weights}(b); the estimates are stated there without details. As far as we know, the first complete proof, which includes the remaining exponents $\frac12<p<1$, is that of V\'azquez Velasco \cite{Vaz2}, with the functions $-z(1-rz)^{-(2+\beta)/p}$. We give another one, with the functions $1-(1-rz)^{-\alpha}$, $\alpha=2-2\eps/\pi$.
 
-As far as we know, Theorem~\ref{t:main}, Theorem~\ref{t:weights}(a) and Corollary~\ref{c:extremal} are new, except for the special cases of Theorem~\ref{t:main} and Theorem~\ref{t:weights}(a) listed above.
+\emph{Priority.} Theorem~\ref{t:main} for $f\in L^1_a$, Theorem~\ref{t:weights} and the conjecture of Ortel and Smith were first proved by A.~V\'azquez Velasco, in two public texts of 18~December 2026 \cite{Vaz1,Vaz2} (not refereed; automated assistance disclosed by the author). Our proof is of 21~December 2026. It was found without knowledge of these texts; we learned of them on 22~December, after version~1.1 of this paper. The two proofs have the same plan: if $f$ omits the sector, a power of $-f$ has positive real part, and this gives an estimate near the circle; normal families extend it to functions with little mass in the sector; then one sums over all scales. The details are different: V\'azquez Velasco uses Harnack's inequality, harmonic measure and dyadic rows of boxes, and we use a bound for integral means and an average over the affine maps of a half-plane. As far as we know, the statement of Corollary~\ref{c:extremal} on the essential range and Remarks~\ref{r:halfplane}, \ref{r:infinite} and~\ref{r:small} are new.
 
 \subsection{The idea of the proof}\label{ss:idea}
 Let $\alpha=2-2\eps/\pi$. Suppose that $f\not\equiv0$ omits $\Sigma_\eps$. By the open mapping theorem $f$ has no zeros, so $-f=\varphi^\alpha$ with $\re\varphi\ge0$. The integral means of $\varphi$ grow at most like those of $(1-z)^{-1}$. Since $\alpha<2$, it follows that $f$ cannot carry a fixed part of its $L^1$ norm in a very thin annulus at the circle. In the general case condition \eqref{e:cond} plays the role of the inequality $\alpha<2$.
@@ -472,6 +472,12 @@ E.~Reich, \emph{Extremal quasiconformal mappings of the disk}, Handbook of Compl
 
 \bibitem{RS}
 E.~Reich and K.~Strebel, \emph{Extremal quasiconformal mappings with given boundary values}, Contributions to Analysis (a collection of papers dedicated to Lipman Bers), Academic Press, New York, 1974, 375--391.
+
+\bibitem{Vaz1}
+A.~V\'azquez Velasco, \emph{The Ortel--Smith angular mass conjecture for the Bergman space}, public text, 18~December 2026, 05:47~PT, \url{https://github.com/aadrianvv/kiwi-math-slopdrop}, \href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/28440f42b028534dbdfe44bb82d70b2729019552/research/major-open-problems-2026-12-16/analysis/ortel-smith-bergman-angular-mass.md}{commit 28440f42b0}, file \nolinkurl{ortel-smith-bergman-angular-mass.md}.
+
+\bibitem{Vaz2}
+A.~V\'azquez Velasco, \emph{The sharp angular threshold in every power-weighted Bergman space}, public text, 18~December 2026, 05:48~PT, same repository, \href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/c87e2f54e301dad08f990bbba14335750f3fae86/research/major-open-problems-2026-12-16/analysis/ortel-smith-bergman-sharp-weighted-angle.md}{commit c87e2f54e3}, file \nolinkurl{ortel-smith-bergman-sharp-weighted-angle.md}.
 
 \end{thebibliography}
 
