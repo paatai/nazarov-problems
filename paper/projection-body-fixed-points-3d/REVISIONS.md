@@ -46,6 +46,7 @@ By instruction of the coordinator (03:57 PT), after both paper audits were close
 - Differences from the checked text: other names (Λ in place of 𝒫, N̂ in place of N°, 4/5 and the other constants unchanged); inequality (6.1) there is replaced by the reference to the proof of Lemma 8.1, which is the same inequality with the same proof; in the case of equality in Theorem 7 (c) the bodies Π^{2m}K are homothetic to K, so (a) applies directly.
 - Text that belongs to the addition: the last sentence of the abstract but one; Theorems 6 and 7 with the definitions before them (Section 1.2); in Section 1.3 the paragraph on bodies near the ball and the paragraph on logarithmic Minkowski inequalities (credits as asked for in the hostile audit A2); the references [BLYZ12], [vH23], [Xi23].
 - The title is unchanged. The equation (2.5) and Theorem 1 are used for Theorem 6; the proof of Theorem 7 does not use Theorem 1.
+- Second reading of the printed Section 9 by the coordinator, 22 December 2026, 20:30 PT, line by line (Lemmas 9.1–9.3, Proposition 9.4 with the claim in its proof and the interpolation, Lemmas 9.5 and 9.6, Theorem 6, all parts of Theorem 7): correct and complete, no change.
 
 ## C. Optional additions of the auditors: not included
 

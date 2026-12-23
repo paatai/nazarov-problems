@@ -64,7 +64,7 @@ Not to be confused: for the intersection body operator I²K = cK holds only for 
 Recorded on the sheet N108 on 22 December 2026, 02:51 PT.
 
 ## Paper
-`paper/projection-body-fixed-points-3d` (17 pages, final 22 December 2026, 04:08 PT; both paper audits: ACCEPT WITH FIXES, all fixes applied). It contains claims 1–5 and, in Section 9, claims 6–8. Section 9 was added after the paper audits; its proofs are those of `blind_reconstruction_A2.md`.
+`paper/projection-body-fixed-points-3d` (17 pages, final 22 December 2026, 04:08 PT; both paper audits: ACCEPT WITH FIXES, all fixes applied). It contains claims 1–5 and, in Section 9, claims 6–8. Section 9 was added after the paper audits; its proofs are those of `blind_reconstruction_A2.md`. The coordinator read the printed section line by line on 22 December 2026, 20:30 PT: no gap.
 
 ## Outdated sentences in earlier papers (not changed)
 - `paper/projection-body-fixed-points/main.tex` (version 4, final; md5 9046125e33ae3f4c7325e7234eddb5d8): the conjecture for ℝ³ in the introduction (line 110) is now proved for all solutions that are not strictly convex, also for Π²K = cK; Section "Open problems": "Finitely many atoms", last sentence (line 1338); "Infinitely many atoms" (line 1340) is settled; "The converse" (line 1342): for d = 3 only strictly convex bodies are left; "The classification" (line 1344) is still right.
