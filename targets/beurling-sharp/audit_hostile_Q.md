@@ -2,8 +2,8 @@ Curated by Paata Ivanisvili
 
 # Hostile audit of addition Q to N148 (largest level sets for all Bernstein classes)
 
-22 December 2026. Started 15:59 PT, first version 16:10 PT; Sections 1–7 final at 16:11 PT (md5 of that state: 8b7171ef882168b9155dd6e7d868ff44), before any part of the blind reconstruction of Q was read; Section 8 and the final version 16:24 PT.
-*Audited text:* `catalog/recheck/panel_7.md` (md5 86558cdda4821601bc3c382e693ec664), Appendix "addition Q", and the use that its section "N148, second vote" makes of it. Compared with the last section of `catalog/recheck/panel_9.md` (md5 e74c442ee8aae5a90a1cc4e4e900b3ae). Own code: `code_audit_Q/`. **The text to print is in Section 8.5; it replaces the text in Section 7.**
+22 December 2026. Started 15:59 PT, first version 16:10 PT; Sections 1–7 final at 16:11 PT (md5 of that state: 8b7171ef882168b9155dd6e7d868ff44), before any part of the blind reconstruction of Q was read; Section 8 and the final version 16:25 PT.
+*Audited text:* `catalog/recheck/panel_7.md`, Appendix "addition Q", and the use that its section "N148, second vote" makes of it. The file was saved once more at 15:59 PT, when I had just begun (md5 at my first reading 86558cdda4821601bc3c382e693ec664, now 22b05aa8d24a66faf799771859bf0480). I read the present text again at the end: every audited statement and every quotation below is in it. Compared with the last section of `catalog/recheck/panel_9.md` (md5 e74c442ee8aae5a90a1cc4e4e900b3ae). Own code: `code_audit_Q/`. **The text to print is in Section 8.5; it replaces the text in Section 7.**
 
 **Disclosures.** (1) I am not a neutral reader of Q3. My own panel report (15:58 PT) contains the case n_{j+1}/n_j → ∞ of Q3 with a proof, found before I saw the other two. (2) For the panel I had read `blind_statements_S.md` and `blind_reconstruction_S.md` (S1–S3). I have not opened `blind_statements_Q.md`. (3) On request of the coordinator I read Sections 4.2–4.4 of `blind_reconstruction_Q.md` after Sections 1–7 were final; to find them I saw the beginnings of the heading lines of its Sections 4 and 5. Nothing in Sections 1–7 was changed afterwards.
 
@@ -99,7 +99,7 @@ Every step was checked.
 
 ## 8. Check of Sections 4.2–4.4 of the blind reconstruction (read after 16:11 PT)
 
-*Text:* `blind_reconstruction_Q.md`, md5 0ef733e5893ea651f98e82fbb3e920f0, only these three sections. There b_1 = 1, and b_{j+1} = U(b_j) with U(x) = x+3+32βe^x if R_j ≥ 80e^x.
+*Text:* `blind_reconstruction_Q.md`, only these three sections; read in the version with md5 0ef733e5893ea651f98e82fbb3e920f0. The present version (16:12 PT, md5 a7f7c494aac22265ce71ff4c95cbca35) differs in them by four small corrections of wording; all four are right, and the verdicts hold for it: "nearly extremal" functions; a_j > 0 only for large j; "for very large gaps" in the last sentence of 4.2; "that Q1 and Q2 give" in 4.4. There b_1 = 1, and b_{j+1} = U(b_j) with U(x) = x+3+32βe^x if R_j ≥ 80e^x.
 
 | Item | Verdict |
 |---|---|
@@ -117,7 +117,7 @@ Every step was checked.
 * *The start.* On the arc |x−π| ≤ π/2 the best approximation g satisfies |g| ≤ 2e^{−2}e^{−βn_{j₀}}. The arc contains |x−π| ≤ e^{−1}, so b′_{j₀} = 1 = b_1 is possible.
 * *The steps are allowed.* R_j ≥ 80e^{b_j} ≥ 80e^{b′_j}, because b′_j = b_{j−j₀+1} ≤ b_j. The errors g_jφ are at most 0.271e^{−βn_j}: on |x−π| ≤ e^{−b′_j} by the bound for g_j, outside by Lemma B and ‖g_j‖ ≤ ‖g‖ ≤ 1.0001. The degrees add up to at most n_j+n_{j+1}/2 ≤ n_{j+1}.
 * *Membership in 𝓕.* For i ≥ j₀ the sum of the errors is at most 0.28e^{−βn_i}. For i < j₀ one has βn_{j₀} ≥ βn_i+5, and the three terms give at most 0.139e^{−βn_i}. ‖g_j‖ ≥ 0.99. Correct.
-* *Conclusion.* M_j ≥ 2e^{−b′_j}, so a_j ≤ b_{j−j₀+1} ≤ b_{j−1}, and b_j/b_{j−1} ≥ 32βe^{b_{j−1}}/b_{j−1} → ∞. Correct.
+* *Conclusion.* M_j ≥ 2e^{−b′_j}, so a_j ≤ b_{j−j₀+1} ≤ b_{j−1}, and b_j/b_{j−1} ≥ 32βe^{b_{j−1}}/b_{j−1} → ∞; for large j also a_j > 0. Correct.
 So the upper bounds of Q1 are not of the right order for small β and very large gaps: the example Q1 begins to lose at the first degree, while a function in 𝓕 can stay small on a half circle for about 1/(15β) steps.
 
 **8.3 Item 4.3 (b), step by step.** Let c be the constant of S1, and let D = D(β) satisfy cβe^D ≥ 36+D and e^{−D} ≤ cβ². a_j ≥ 1+D for j ≥ 1+s(β) follows from Theorem 1(1), as in 3.1 above; s does not depend on the sequence. Induction: a_{j+s} ≥ b_j+D ≥ D gives M_{j+s} ≤ e^{−D} ≤ cβ², so S1 may be used; e^{a_{j+s}} ≤ e^{b_{j+s}} ≤ R_{j+s} gives min(R, e^a) = e^a; and (36+D)e^{b} ≥ b+3+32βe^{b}+D for b ≥ 1. Correct. This is sharper and simpler than S3: under this hypothesis the numbers b_j depend on β only.

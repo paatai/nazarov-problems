@@ -1,14 +1,19 @@
+import functools
 # Curated by Paata Ivanisvili
 # Paper audit 1: negative controls.  Wrong data must be rejected by the programs of the paper.   Usage: python3 negative_controls.py DIRECTORY_WITH_THE_CODE_AND_THE_COMPILED_verify
-import sys, subprocess, re
+import sys, subprocess, re, functools
+print = functools.partial(print, flush=True)
 D = sys.argv[1]
 def blocks(fn):
     t = [w for l in open(fn) if not l.startswith('#') for w in l.split()]; p = 0; out = []
     while p < len(t): n, k, e, I, J, M = map(int, t[p:p+6]); q = p + 6 + 4 + 4 + 32 + 8 + 6 + 3*I + 2*J + 3*M; out.append(t[p:q]); p = q
     return out
 def run(b):
-    s = ' '.join(b) + '\n'; o1 = subprocess.run([D + '/verify'], input=s, capture_output=True, text=True).stdout; open('/tmp/neg.txt', 'w').write(s)
-    o2 = subprocess.run(['python3', D + '/second_verify.py', '/tmp/neg.txt'], capture_output=True, text=True).stdout; return tuple('accepted' if re.search(r': VERIFIED', o) else 'rejected' for o in (o1, o2))
+    s = ' '.join(b) + '\n'; open('/tmp/neg.txt', 'w').write(s); ans = []
+    for cmd in ([D + '/verify'], ['python3', D + '/second_verify.py', '/tmp/neg.txt']):
+        try: o = subprocess.run(cmd, input=s, capture_output=True, text=True, timeout=15).stdout; ans.append('accepted' if re.search(r': VERIFIED', o) else 'rejected')
+        except subprocess.TimeoutExpired: ans.append('not accepted within 15 s')
+    return tuple(ans)
 B = {n: blocks('%s/certs_n%d.txt' % (D, n)) for n in (6, 9)}; f = lambda x: repr(float(x))
 def ch(b, d): b = list(b); [b.__setitem__(i, f(g(float(b[i])))) for i, g in d.items()]; return b
 T0, T1, SI, TA, ET = 14, 30, 46, 50, 54            # positions in a block: c1 c2 r R = 6..9, a = 10..13
