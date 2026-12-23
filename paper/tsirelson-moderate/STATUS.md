@@ -1,5 +1,13 @@
 Curated by Paata Ivanisvili
 
+## Version 1.3 (21:22 PT, 22 December 2026): a paper is cited in place of a problem sheet; the paper stays FINAL
+
+Section 1.3 and the note after Question 9.3 (the rate function at t = κr) cited the problem sheet N078. They now cite `paper/gef-linear-statistics` (final), Theorem 2, which has the complete proof. The entry [N078] is replaced by [Iva26b]. The text was prepared by the author of that paper (Section 6 of its `STATUS.md`); the theorem number was compared with its final version.
+No theorem, proof or number of a statement changed. The author line is unchanged. The version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.3".
+Acknowledgments: standard acknowledgment sentence.
+16 pages. `main.tex` md5 `37e0f3dfa44d8a3c697c730a03fdc84e`, `main.pdf` md5 `a149e3e524f413003827ded38a71d4ae`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here.
+The version before: `main.tex` md5 `209adc47f77a192e6d3c2763738bcfcd`, `main.pdf` md5 `4ea27ebeadd226e74e1ea1e223c8cc65`; its record follows.
+
 ## Version 1.2 (04:17 PT, 22 December 2026): the rate function at t = κr; the paper stays FINAL
 
 Section 1.3 called Problem 7.1 of the companion paper open; it now says that Problems 7.1 and 7.3 are both answered. New: a dated note after Question 9.3 (the rate function at speed r²) with the formula. The bibliography is unchanged ([N078] was already there).

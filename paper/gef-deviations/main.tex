@@ -49,7 +49,7 @@
 
 \title[Deviations of smooth linear statistics of GEF zeros]{Large and huge deviations of smooth linear statistics of zeros of the Gaussian entire function}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
-\date{Version 2.5, 22 December 2026}
+\date{Version 2.6, 22 December 2026}
 
 \subjclass[2020]{Primary 60G55, 30B20; Secondary 60F10, 30H20}
 \keywords{Gaussian entire function, random zeros, linear statistics, large deviations, overcrowding, Fock space, sets of interpolation}
@@ -160,14 +160,14 @@ whereas the right-hand side of the first formula of Theorem~T with $t=Kr$ equals
 \begin{remark}[The constant $4/A_\pm$ and the interpolation theorem]\label{rem:constant}
 Two mechanisms produce the same constant. If the first $n_0\approx S/\pi$ Taylor coefficients of $F$, recentred at a point $w$, have modulus at most $e^{-s}$, then $\log|F(z)|-\frac12|z|^2$ is about $-s$ on a disc of area $S$ around $w$; this costs about $2s$ per coefficient, $2sS/\pi$ in total. In the identity $2\pi r^2\nbar(r,h)=\int\Delta h(z/r)\,(\log|F(z)|-\frac12|z|^2+\frac\gamma2)\dd m(z)$ (Lemma~\ref{lem:identity}) such a well gains the most where $-\Delta h(z/r)$ is maximal, and a deviation $\lambda$ of $\nbar$ costs $\frac4{A_+}r^2\lambda=\frac4{A_+}rt$ (Section~\ref{sec:lower}). In the opposite direction (Section~\ref{sec:upper}), Jensen's inequality over a cell of a lattice of covolume $L^2$ reduces $\E e^{\theta r^2\nbar}$ to moments $\E|\zeta|^{-\beta}$ of Gaussian variables at the lattice points, which are finite only for $\beta<2$; this gives the constant $4\pi/(L^2A_+)$. The covolume $L^2$ can be taken arbitrarily close to $\pi$ because lattices of covolume larger than $\pi$ are sets of interpolation for the Fock space, by the theorem of Seip and Seip--Wallst\'en (Theorem~\ref{thm:seip}); its hypotheses are verified in Lemma~\ref{lem:gram}. Covolume $\pi$ corresponds to the density $1/\pi$ of the zeros.
 
-The interpolation theorem is used only for the sharp constant $4/A_\pm$: in the lower bound for $c_\pm(\kappa)/\kappa$ in Theorem~\ref{thm:large}(c), in the lower bounds for $-\log\Prob$ in Theorem~\ref{thm:huge}(a),(b), and for the full range $0<\theta<4/A_+$ in Theorem~\ref{thm:cgf}(a). With only Gershgorin's theorem one may take $L^2=3.17$ (Lemma~\ref{lem:gram}(a)), and then all these statements hold with $4/A_\pm$ replaced by $\frac{4\pi}{3.17A_\pm}\ge0.991\cdot\frac4{A_\pm}$ in the lower bounds for $-\log\Prob$: one gets $\frac{4\pi}{3.17A_\pm}\le\liminf_{\kappa\to\infty}\frac{c_\pm(\kappa)}\kappa\le\limsup_{\kappa\to\infty}\frac{C_\pm(\kappa)}\kappa\le\frac4{A_\pm}$ in Theorem~\ref{thm:large}(c), $\liminf\frac{-\log\Prob\{\pm r\nbar>t\}}{4rt/A_\pm}\ge\frac\pi{3.17}$ in Theorem~\ref{thm:huge}(a), the lower bound $(\frac{4\pi}{3.17A_\pm}-\delta)cr^4$ in Theorem~\ref{thm:huge}(b), and the range $0<\theta<\frac{4\pi}{3.17A_+}$ in Theorem~\ref{thm:cgf}(a). All other statements of Theorems~\ref{thm:large}--\ref{thm:cgf} and Corollary~\ref{cor:tsirelson} are proved without the interpolation theorem. The proofs in Section~\ref{sec:huge} do not use it either.
+The interpolation theorem is used only for the sharp constant $4/A_\pm$: in the lower bound for $c_\pm(\kappa)/\kappa$ in Theorem~\ref{thm:large}(c), in the lower bounds for $-\log\Prob$ in Theorem~\ref{thm:huge}(a),(b), and for the full range $0<\theta<4/A_+$ in Theorem~\ref{thm:cgf}(a). With only Gershgorin's theorem one may take $L^2=3.17$ (Lemma~\ref{lem:gram}(a)), and then all these statements hold with $4/A_\pm$ replaced by $\frac{4\pi}{3.17A_\pm}\ge0.991\cdot\frac4{A_\pm}$ in the lower bounds for $-\log\Prob$: one gets $\frac{4\pi}{3.17A_\pm}\le\liminf_{\kappa\to\infty}\frac{c_\pm(\kappa)}\kappa\le\limsup_{\kappa\to\infty}\frac{C_\pm(\kappa)}\kappa\le\frac4{A_\pm}$ in Theorem~\ref{thm:large}(c), $\liminf\frac{-\log\Prob\{\pm r\nbar>t\}}{4rt/A_\pm}\ge\frac\pi{3.17}$ in Theorem~\ref{thm:huge}(a), the lower bound $(\frac{4\pi}{3.17A_\pm}-\delta)cr^4$ in Theorem~\ref{thm:huge}(b), and the range $0<\theta<\frac{4\pi}{3.17A_+}$ in Theorem~\ref{thm:cgf}(a). All other statements of Theorems~\ref{thm:large}--\ref{thm:cgf} and Corollary~\ref{cor:tsirelson} are proved without the interpolation theorem. The proofs in Section~\ref{sec:huge} do not use it either. The sharp constant $4/A_\pm$ can also be proved without the interpolation theorem \cite{Iva26b}.
 \end{remark}
 
 \emph{Deviations with $t\gtrsim r^3$.} Here the zeros must overcrowd, and the rate becomes quadratic in $t$ up to a logarithm. In Section~\ref{sec:huge} we prove, for every real continuous $h\not\equiv0$ with compact support and $M_\pm=\max_\C(\pm h)$, that
 \[
 \log\Prob\{\pm r\,\nbar(r,h)>t\}=-(1+o(1))\,\frac{t^2}{2M_\pm^2r^2}\log\frac t{r^3}\qquad\text{as }\frac t{r^3}\to\infty,\ \text{uniformly in }r\ge1,
 \]
-if $M_\pm>0$, while the probability vanishes for $t\ge\frac{r^3}\pi\|h\|_{L^1}$ if $M_\pm=0$ (Theorem~\ref{thm:B1}). For $h\in C^2_0$ the relative error is $O(\log\log(t/r^3)/\log(t/r^3))$ (Theorem~\ref{thm:B4}). For $t=\tau r^{1+\beta}$ with $\beta>2$ and $\tau>0$ this gives $\log\Prob\{\pm r\,\nbar(r,h)>t\}=-(\frac\beta2-1+o(1))(\tau/M_\pm)^2r^{2\beta}\log r$ (Corollary~\ref{cor:B2}), and at $t=cr^3$ the order is $r^4$ for every $c>0$, with constants asymptotic to $\frac{c^2}{2M_\pm^2}\log c$ as $c\to\infty$ (Corollary~\ref{cor:B3}). In this range the rate depends on $h$ only through $M_\pm$, whereas for $r\ll t\ll r^3$ it depends on $h$ only through $A_\pm$; for $h\in C^2_0$ the two regimes meet at $t=cr^3$ (Remark~\ref{rem:huge}). So, for $h\in C^2_0$, Theorems~\ref{thm:huge}(a) and~\ref{thm:B1} give the logarithmic asymptotics of $\Prob\{\pm r\,\nbar(r,h)>t\}$ for $r\ll t\ll r^3$ and for $t\gg r^3$. The limits for fixed $\kappa$ at $t=\kappa r$ and for fixed $c$ at $t=cr^3$ are not determined in this paper; they have been found since \cite{N078} (see the notes after Problems~\ref{prob:rate} and~\ref{prob:macro}).
+if $M_\pm>0$, while the probability vanishes for $t\ge\frac{r^3}\pi\|h\|_{L^1}$ if $M_\pm=0$ (Theorem~\ref{thm:B1}). For $h\in C^2_0$ the relative error is $O(\log\log(t/r^3)/\log(t/r^3))$ (Theorem~\ref{thm:B4}). For $t=\tau r^{1+\beta}$ with $\beta>2$ and $\tau>0$ this gives $\log\Prob\{\pm r\,\nbar(r,h)>t\}=-(\frac\beta2-1+o(1))(\tau/M_\pm)^2r^{2\beta}\log r$ (Corollary~\ref{cor:B2}), and at $t=cr^3$ the order is $r^4$ for every $c>0$, with constants asymptotic to $\frac{c^2}{2M_\pm^2}\log c$ as $c\to\infty$ (Corollary~\ref{cor:B3}). In this range the rate depends on $h$ only through $M_\pm$, whereas for $r\ll t\ll r^3$ it depends on $h$ only through $A_\pm$; for $h\in C^2_0$ the two regimes meet at $t=cr^3$ (Remark~\ref{rem:huge}). So, for $h\in C^2_0$, Theorems~\ref{thm:huge}(a) and~\ref{thm:B1} give the logarithmic asymptotics of $\Prob\{\pm r\,\nbar(r,h)>t\}$ for $r\ll t\ll r^3$ and for $t\gg r^3$. The limits for fixed $\kappa$ at $t=\kappa r$ and for fixed $c$ at $t=cr^3$ are not determined in this paper; they have been found since \cite{Iva26b} (see the notes after Problems~\ref{prob:rate} and~\ref{prob:macro}).
 
 \subsection{Known results}\label{sec:known}
 \emph{Moderate deviations.} In the notation of Theorem~\ref{thm:cgf}, Tsirelson proves \cite[(1.5), (1.6)]{Ts19}, for real $h\in C^2_0$,
@@ -1033,13 +1033,13 @@ Together with the lower bound this proves the theorem.
 \end{proof}
 
 \section{Open problems}\label{sec:open}
-Problems~\ref{prob:small} and~\ref{prob:intermediate} have been answered affirmatively in the companion paper \cite{Iva26}, by Corollary~3 and Theorem~2 there. Problems~\ref{prob:rate} and~\ref{prob:macro} have been answered in \cite{N078}; see the notes after them.
+Problems~\ref{prob:small} and~\ref{prob:intermediate} have been answered affirmatively in the companion paper \cite{Iva26}, by Corollary~3 and Theorem~2 there. Problems~\ref{prob:rate} and~\ref{prob:macro} have been answered in \cite{Iva26b}, by Theorems~2 and~5 there; see the notes after them.
 
 \begin{problem}[The rate function at speed $r^2$]\label{prob:rate}
 Do the limits $\lim_{r\to\infty}r^{-2}\log\Prob\{\pm r\,\nbar(r,h)>\kappa r\}$ exist for fixed $\kappa>0$, and what are they? Theorem~\ref{thm:large} identifies only their order and their behaviour as $\kappa\to\infty$ (and, by \cite[Corollary~3]{Iva26}, as $\kappa\to0$). Since the cost of a deep well is linear in its depth (Proposition~\ref{prop:well}) while small perturbations have a Gaussian cost (Proposition~\ref{prop:tilt}), one expects a variational formula interpolating between the two regimes.
 \end{problem}
 
-\emph{Note added in version 2.4 (December 2026).} The limits exist for every $\kappa>0$ \cite{N078}. For real $s$ let
+\emph{Note added in version 2.4 (December 2026).} The limits exist for every $\kappa>0$ \cite[Theorem~2]{Iva26b}. For real $s$ let
 \[
 p(s)=\lim_{L\to\infty}L^{-2}\log\E\exp\Bigl(s\int_{[0,L]^2}\bigl(\log|F(z)|-\tfrac12|z|^2+\tfrac\gamma2\bigr)\dd m(z)\Bigr)\in[0,\infty].
 \]
@@ -1047,7 +1047,7 @@ Here $\gamma$ is Euler's constant. This limit exists; it is finite for $s\ge-\fr
 \[
 \lim_{r\to\infty}r^{-2}\log\Prob\{\pm r\,\nbar(r,h)>\kappa r\}=-J(\pm\kappa),\qquad J(x)=\max_{-4/A_-\le\theta\le4/A_+}\Bigl(\theta x-\int_\C p\Bigl(\frac{\theta\,\Delta h}{2\pi}\Bigr)\dd m\Bigr).
 \]
-So the variational formula is the Legendre transform of a function that depends on $h$ only through the distribution of $\Delta h$. The function $J$ is convex and continuously differentiable. If $h\in C^4$ and all maximum points of $\mp\Delta h$ are non-degenerate, then $J(\pm\kappa)$ is a linear function of $\kappa$ for large $\kappa$. The behaviour as $\kappa\to0$ and as $\kappa\to\infty$ is the one described above. No closed formula for $p$ is known; $p(s)-\frac1\pi(\tau\log\tau-\tau+1)$, where $\tau=1+\frac{\pi s}2$, is between $0$ and $0.084$ for $-\frac2\pi\le s\le0$. The main steps of the proof are given in \cite{N078}.
+So the variational formula is the Legendre transform of a function that depends on $h$ only through the distribution of $\Delta h$. The function $J$ is convex and continuously differentiable. If $h\in C^4$ and all maximum points of $\mp\Delta h$ are non-degenerate, then $J(\pm\kappa)$ is a linear function of $\kappa$ for large $\kappa$; the exact condition is given in \cite[Theorem~3]{Iva26b}. The behaviour as $\kappa\to0$ and as $\kappa\to\infty$ is the one described above. No closed formula for $p$ is known; $p(s)-\frac1\pi(\tau\log\tau-\tau+1)$, where $\tau=1+\frac{\pi s}2$, is between $0$ and $0.084$ for $-\frac2\pi\le s\le0$. The proof, the case of bounded functions $h$, and one formula for all $t$ are in \cite{Iva26b}.
 
 \begin{problem}[Small $\kappa$]\label{prob:small}
 Is $c_\pm(\kappa)\sim C_\pm(\kappa)\sim\frac{\kappa^2}{2\sigma^2\|\Delta h\|_{L^2}^2}=\frac{8\pi\kappa^2}{\zeta(3)\|\Delta h\|_{L^2}^2}$ as $\kappa\to0$, as the extrapolation of Theorem~T to $t=\kappa r$ suggests? Our bounds $c_h\kappa^2/\log(e/\kappa)\le c_\pm(\kappa)\le C_\pm(\kappa)\le C_h\kappa^2$ differ by the factor $\log(e/\kappa)$, which comes from Jensen's inequality over a cell of side $L(\kappa)$ in Corollary~\ref{cor:small}(b), where $L(\kappa)^2\sim4\log(1/\kappa)$ as $\kappa\to0$.
@@ -1057,7 +1057,7 @@ Is $c_\pm(\kappa)\sim C_\pm(\kappa)\sim\frac{\kappa^2}{2\sigma^2\|\Delta h\|_{L^
 Do the limits $\lim_{r\to\infty}r^{-4}\log\Prob\{\pm r\,\nbar(r,h)>cr^3\}$ exist for fixed $c>0$, and what are they? For $h\in C^2_0$, the constants $c^{(3)}_\pm(c)\le C^{(3)}_\pm(c)$ of Corollary~\ref{cor:B3} are asymptotic to $4c/A_\pm$ as $c\to0$ (Theorem~\ref{thm:huge}(b)) and to $\frac{c^2}{2M_\pm^2}\log c$ as $c\to\infty$ (Corollary~\ref{cor:B3}); for intermediate $c$ this paper shows only that they are positive and finite. For the number of zeros in a disc, the corresponding limits $\lim_{r\to\infty}r^{-4}\log\Prob\{n(r)=\lfloor pr^2\rfloor\}=-Z_p$ are known \cite[Theorem~6]{GN19}. (Large $c$ and $t\gg r^3$ are settled at the level of logarithmic asymptotics by Corollary~\ref{cor:B3} and Theorem~\ref{thm:B1}.)
 \end{problem}
 
-\emph{Note added in version 2.1 (December 2026).} The limits exist \cite{N078}. Let $h\not\equiv0$ be real-valued, continuous and compactly supported, and let $c>0$; if $h\le0$, let $c<\frac1\pi\|h\|_{L^1}$. Then
+\emph{Note added in version 2.1 (December 2026).} The limits exist \cite[Theorem~5]{Iva26b}. Let $h\not\equiv0$ be real-valued, continuous and compactly supported, and let $c>0$; if $h\le0$, let $c<\frac1\pi\|h\|_{L^1}$. Then
 \[
 \lim_{r\to\infty}r^{-4}\log\Prob\{r\,\nbar(r,h)>cr^3\}=-J_h(c),
 \]
@@ -1128,6 +1128,9 @@ J.~B. Hough, M. Krishnapur, Y. Peres and B. Vir\'ag, \emph{Zeros of Gaussian ana
 \bibitem[Iva26]{Iva26}
 Curated by Paata Ivanisvili, \emph{Moderate deviations of smooth linear statistics of zeros of the Gaussian entire function in the full range $t=o(r)$}, preprint (2026).
 
+\bibitem[Iva26b]{Iva26b}
+Curated by Paata Ivanisvili, \emph{Rate functions for smooth linear statistics of zeros of the Gaussian entire function}, preprint (2026).
+
 \bibitem[KR60]{KR60}
 A.~N. Kolmogorov and Yu.~A. Rozanov, \emph{On strong mixing conditions for stationary Gaussian processes}, Theory Probab. Appl. \textbf{5} (1960), 204--208.
 
@@ -1139,9 +1142,6 @@ H.~J. Landau, \emph{Necessary density conditions for sampling and interpolation 
 
 \bibitem[N076]{N076}
 Curated by Paata Ivanisvili, \emph{Exact constants in the Jancovici--Lebowitz--Manificat law}, problem sheet N076 (with proof) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
-
-\bibitem[N078]{N078}
-Curated by Paata Ivanisvili, \emph{Large and huge deviations for smooth linear statistics ($t\gtrsim r$)}, problem sheet N078 (with proof) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
 
 \bibitem[NS10]{NS10}
 F. Nazarov and M. Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the International Congress of Mathematicians (Hyderabad, 2010), Vol.~III, Hindustan Book Agency, New Delhi, 2010, 1450--1484; arXiv:1003.4237.

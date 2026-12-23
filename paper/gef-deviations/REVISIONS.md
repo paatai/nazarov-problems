@@ -154,3 +154,44 @@ Reason: finding 1 of `paper/gef-linear-statistics/AUDIT_paper_1.md`; order of th
 No theorem, proof or number of a statement changed; the acknowledgment is unchanged.
 
 md5: `main.tex` 503715fe6160d3c00ec99eb74f96f3cf, `main.pdf` 2e17e04a981cbd08245d21c4b0bbdd69. 25 pages. Build: pdfTeX (TeX Live), three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Version 2.6 (21:22 PT, 22 December 2026): a paper is cited in place of a problem sheet
+
+1. version line.
+   - Old: `\date{Version 2.5, 22 December 2026}`
+   - New: `\date{Version 2.6, 22 December 2026}`
+2. Section 1.2.
+   - Old: `they have been found since \cite{N078} (see the notes after Problems~\ref{prob:rate} and~\ref{prob:macro}).`
+   - New: `they have been found since \cite{Iva26b} (see the notes after Problems~\ref{prob:rate} and~\ref{prob:macro}).`
+3. Section 7, first paragraph.
+   - Old: `Problems~\ref{prob:rate} and~\ref{prob:macro} have been answered in \cite{N078}; see the notes after them.`
+   - New: `Problems~\ref{prob:rate} and~\ref{prob:macro} have been answered in \cite{Iva26b}, by Theorems~2 and~5 there; see the notes after them.`
+4. note after Problem 7.1.
+   - Old: `The limits exist for every $\kappa>0$ \cite{N078}.`
+   - New: `The limits exist for every $\kappa>0$ \cite[Theorem~2]{Iva26b}.`
+5. note after Problem 7.1.
+   - Old: `then $J(\pm\kappa)$ is a linear function of $\kappa$ for large $\kappa$.`
+   - New: `then $J(\pm\kappa)$ is a linear function of $\kappa$ for large $\kappa$; the exact condition is given in \cite[Theorem~3]{Iva26b}.`
+6. note after Problem 7.1.
+   - Old: `The main steps of the proof are given in \cite{N078}.`
+   - New: `The proof, the case of bounded functions $h$, and one formula for all $t$ are in \cite{Iva26b}.`
+7. note after Problem 7.3.
+   - Old: `The limits exist \cite{N078}. Let $h\not\equiv0$`
+   - New: `The limits exist \cite[Theorem~5]{Iva26b}. Let $h\not\equiv0$`
+8. Section 1.2.
+   - Old: `The proofs in Section~\ref{sec:huge} do not use it either.`
+   - New: `The proofs in Section~\ref{sec:huge} do not use it either. The sharp constant $4/A_\pm$ can also be proved without the interpolation theorem \cite{Iva26b}.`
+9. bibliography, the entry on the problem sheet is removed.
+   - Old: `\bibitem[N078]{N078}
+Curated by Paata Ivanisvili, \emph{Large and huge deviations for smooth linear statistics ($t\gtrsim r$)}, problem sheet N078 (with proof) of a collection of open problems found in the papers of F.~Nazarov, December 2026.`
+   - New: `(nothing)`
+10. bibliography, new entry before [KR60].
+   - Old: `\bibitem[KR60]{KR60}`
+   - New: `\bibitem[Iva26b]{Iva26b}
+Curated by Paata Ivanisvili, \emph{Rate functions for smooth linear statistics of zeros of the Gaussian entire function}, preprint (2026).
+
+\bibitem[KR60]{KR60}`
+
+No theorem, proof or number of a statement changed.
+
+md5: `main.tex` d34f7f9852d7f28fe50f51147607c7ac, `main.pdf` 5c66a12a067da3b7aa48994cdba894d2. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. 25 pages.

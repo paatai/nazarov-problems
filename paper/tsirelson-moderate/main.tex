@@ -44,7 +44,7 @@
 
 \title[Moderate deviations for GEF zeros in the range $t=o(r)$]{Moderate deviations of smooth linear statistics of zeros of the Gaussian entire function in the full range $t=o(r)$}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
-\date{Version 1.2, 22 December 2026}
+\date{Version 1.3, 22 December 2026}
 
 \subjclass[2020]{Primary 60G55, 60F10; Secondary 30B20, 60G15}
 \keywords{Gaussian entire function, random zeros, linear statistics, moderate deviations, cumulant generating function, Gaussian interpolation}
@@ -149,7 +149,7 @@ A quantitative form, with an explicit dependence of the error on $\kappa$, is gi
 \subsection{Known results and the companion paper}\label{sec:known}
 Tsirelson announced Theorem~1.4 of \cite{NS10} in \cite{Ts08}; detailed proofs are in \cite{Ts19}. There he shows that the stationary random field $\log|F(z)|-\frac12|z|^2+\frac\gamma2$ is splittable \cite[\S\S4--5]{Ts19} and applies his general theorem on linear response for stationary splittable random fields \cite[Theorem~1.5]{Ts18} and its consequence for moderate deviations \cite[Corollary~1.6]{Ts18}; the general theory is developed in the series \cite{Ts16,Ts17a,Ts17b,Ts18,Ts19}. These general results are stated for fields on $\R^d$ under conditions of the form $\lambda\log^dr\to0$, which give $t\log^2r/r\to0$ in Theorem~1.4 of \cite{NS10}. In the first paper of the series, which treats fields on $\R$, Tsirelson remarks that such a condition ``leaves a small gap'' between moderate and large deviations \cite[\S1]{Ts16}. Theorems~\ref{thm:main} and~\ref{thm:mdp} close this gap for the Gaussian entire function.
 
-The companion paper \cite{Iva26} (Curated by Paata Ivanisvili, \emph{Large and huge deviations of smooth linear statistics of zeros of the Gaussian entire function}) studies $t\gtrsim r$. For $t=\kappa r$ it proves that $-\log\Prob\{\pm r\,\nbar(r,h)>\kappa r\}\asymp r^2$, with constants of order $\kappa^2/\log(e/\kappa)$ from below and $\kappa^2$ from above as $\kappa\to0$, and asymptotic to $4\kappa/A_\pm$ as $\kappa\to\infty$, where $A_+=\max(-\Delta h)$ and $A_-=\max\Delta h$ \cite[Theorem~1.1]{Iva26}. It also shows that the Gaussian asymptotics of Theorem~1.4 of \cite{NS10} fail at $t=Kr$ for $K>8\sigma\|\Delta h\|_{L^2}/A_+$ \cite[Corollary~1.4]{Iva26}, and it gives the upper bound $\log\Prob\{\pm r\,\nbar(r,h)>t\}\le-c't^2/\log(er/t)$ for $1\le t\le r$ \cite[Remark~3.8]{Iva26}. Its Problem~7.2 (``Small $\kappa$'') asks whether the constants at $t=\kappa r$ are asymptotic to $\kappa^2/(2\sigma^2\|\Delta h\|_{L^2}^2)$ as $\kappa\to0$, and its Problem~7.4 (``The intermediate range'') asks whether the Gaussian asymptotics hold for $r/\log^2r\lesssim t\ll r$. Corollary~\ref{cor:kappa} answers Problem~7.2 and Theorem~\ref{thm:mdp} answers Problem~7.4, both affirmatively. Together with \cite{Iva26}: at the scale $t\asymp r$ the Gaussian asymptotics hold for $t=o(r)$, persist to leading order at $t=\kappa r$ as $\kappa\to0$, and fail at $t=Kr$ for large $K$. Problems~7.1 and~7.3 of \cite{Iva26} have been answered since \cite{N078}. The first one asks for the rate function for fixed $\kappa$: the limits $\lim_{r\to\infty}r^{-2}\log\Prob\{\pm r\,\nbar(r,h)>\kappa r\}$ exist for every $\kappa>0$ and are given by a Legendre transform (see the note in Section~\ref{sec:open}). The second one is about macroscopic deviations, $t=cr^3$: the limits $\lim_{r\to\infty}r^{-4}\log\Prob\{\pm r\,\nbar(r,h)>cr^3\}$ exist for fixed $c>0$ (unless the probabilities are zero) and are given by a variational problem. For $t/r^3\to\infty$ see \cite[Section~6]{Iva26}.
+The companion paper \cite{Iva26} (Curated by Paata Ivanisvili, \emph{Large and huge deviations of smooth linear statistics of zeros of the Gaussian entire function}) studies $t\gtrsim r$. For $t=\kappa r$ it proves that $-\log\Prob\{\pm r\,\nbar(r,h)>\kappa r\}\asymp r^2$, with constants of order $\kappa^2/\log(e/\kappa)$ from below and $\kappa^2$ from above as $\kappa\to0$, and asymptotic to $4\kappa/A_\pm$ as $\kappa\to\infty$, where $A_+=\max(-\Delta h)$ and $A_-=\max\Delta h$ \cite[Theorem~1.1]{Iva26}. It also shows that the Gaussian asymptotics of Theorem~1.4 of \cite{NS10} fail at $t=Kr$ for $K>8\sigma\|\Delta h\|_{L^2}/A_+$ \cite[Corollary~1.4]{Iva26}, and it gives the upper bound $\log\Prob\{\pm r\,\nbar(r,h)>t\}\le-c't^2/\log(er/t)$ for $1\le t\le r$ \cite[Remark~3.8]{Iva26}. Its Problem~7.2 (``Small $\kappa$'') asks whether the constants at $t=\kappa r$ are asymptotic to $\kappa^2/(2\sigma^2\|\Delta h\|_{L^2}^2)$ as $\kappa\to0$, and its Problem~7.4 (``The intermediate range'') asks whether the Gaussian asymptotics hold for $r/\log^2r\lesssim t\ll r$. Corollary~\ref{cor:kappa} answers Problem~7.2 and Theorem~\ref{thm:mdp} answers Problem~7.4, both affirmatively. Together with \cite{Iva26}: at the scale $t\asymp r$ the Gaussian asymptotics hold for $t=o(r)$, persist to leading order at $t=\kappa r$ as $\kappa\to0$, and fail at $t=Kr$ for large $K$. Problems~7.1 and~7.3 of \cite{Iva26} have been answered since \cite{Iva26b}. The first one asks for the rate function for fixed $\kappa$: the limits $\lim_{r\to\infty}r^{-2}\log\Prob\{\pm r\,\nbar(r,h)>\kappa r\}$ exist for every $\kappa>0$ and are given by a Legendre transform (see the note in Section~\ref{sec:open}). The second one is about macroscopic deviations, $t=cr^3$: the limits $\lim_{r\to\infty}r^{-4}\log\Prob\{\pm r\,\nbar(r,h)>cr^3\}$ exist for fixed $c>0$ (unless the probabilities are zero) and are given by a variational problem. For $t/r^3\to\infty$ see \cite[Section~6]{Iva26}.
 
 As far as we can tell, Theorems~\ref{thm:main}, \ref{thm:mdp} and Corollary~\ref{cor:kappa} are new. The tools are standard. Gaussian interpolation is classical; see Kahane \cite{Ka86} and Talagrand \cite[Lemma~1.3.1]{Ta11}, whose form we use. It has been used by Rivera and Vanneuville \cite{RV19} to compare nodal sets of Gaussian fields with nodal sets of fields with independent parts; the earlier quasi-independence estimate of Beffara and Gayet \cite{BG17}, for the signs of a Gaussian field at finitely many points, was obtained by a total-variation bound instead. Jensen's inequality over a lattice cell, the Gaussian density bound and the Gershgorin bound for lattice Gram matrices are taken from \cite{Iva26}.
 
@@ -703,7 +703,7 @@ Is the relative error in Theorem~\ref{thm:main} of order $|\lambda|$, uniformly 
 Do the limits $\lim_{r\to\infty}r^{-2}\log\Prob\{\pm Z_r>\kappa r\}$ exist for fixed $\kappa>0$, and what are they? This is Problem~7.1 of \cite{Iva26}. Corollary~\ref{cor:kappa} and \cite[Theorem~1.1(c)]{Iva26} describe the constants as $\kappa\to0$ and as $\kappa\to\infty$.
 \end{question}
 
-\emph{Note added in version~1.2 (December 2026).} The limits exist for every $\kappa>0$ \cite{N078}. For real $s$ let
+\emph{Note added in version~1.2 (December 2026).} The limits exist for every $\kappa>0$ \cite[Theorem~2]{Iva26b}. For real $s$ let
 \[
 p(s)=\lim_{L\to\infty}L^{-2}\log\E\exp\Bigl(s\int_{[0,L]^2}\bigl(\log|\Fh|+\tfrac\gamma2\bigr)\dd m\Bigr);
 \]
@@ -764,14 +764,14 @@ J.~B. Hough, M. Krishnapur, Y. Peres and B. Vir\'ag, \emph{Zeros of Gaussian ana
 \bibitem[Iva26]{Iva26}
 Curated by Paata Ivanisvili, \emph{Large and huge deviations of smooth linear statistics of zeros of the Gaussian entire function}, preprint (2026).
 
+\bibitem[Iva26b]{Iva26b}
+Curated by Paata Ivanisvili, \emph{Rate functions for smooth linear statistics of zeros of the Gaussian entire function}, preprint (2026).
+
 \bibitem[Ka86]{Ka86}
 J.-P. Kahane, \emph{Une in\'egalit\'e du type de Slepian et Gordon sur les processus gaussiens}, Israel J. Math. \textbf{55} (1986), no.~1, 109--110.
 
 \bibitem[KR60]{KR60}
 A.~N. Kolmogorov and Yu.~A. Rozanov, \emph{On strong mixing conditions for stationary Gaussian processes}, Theory Probab. Appl. \textbf{5} (1960), no.~2, 204--208.
-
-\bibitem[N078]{N078}
-Curated by Paata Ivanisvili, \emph{Large and huge deviations for smooth linear statistics ($t\gtrsim r$)}, problem sheet N078 (with proof) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
 
 \bibitem[NS10]{NS10}
 F. Nazarov and M. Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the International Congress of Mathematicians (Hyderabad, 2010), Vol.~III, Hindustan Book Agency, New Delhi, 2010, 1450--1484; arXiv:1003.4237.

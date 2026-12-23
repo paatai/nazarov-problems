@@ -79,7 +79,9 @@ The blind check was finished at 04:25 PT, and `AUDIT.md` records A4 as verified 
 8. The statements quoted from the two companion papers (Theorem A, (1.7), (9.2)).
 
 ## 6. Patches for the companion papers
-**Not applied; the coordinator decides.** The sentences of `paper/gef-deviations` that were outdated in version 2.3 (Problems 7.1 and 7.3 "open") were already corrected in version 2.4 (04:17 PT), with reference to the sheet [N078]. What remains is to cite this paper instead of the sheet. Version 2.5 of `paper/gef-deviations` (22 December 2026) only adds a missing credit (Drewitz–Liu–Marinescu; Shiffman–Zelditch–Zrebiec). I checked the patches again: every old text below occurs exactly once in version 2.5 and in `tsirelson-moderate` 1.2, and the theorem numbers quoted here did not change with the merge.
+**Applied on 22 December 2026, 21:22 PT** (both lists, with the optional items 8 and 9): `gef-deviations` is now version 2.6, `tsirelson-moderate` version 1.3. The text below is that of the merge.
+
+The sentences of `paper/gef-deviations` that were outdated in version 2.3 (Problems 7.1 and 7.3 "open") were already corrected in version 2.4 (04:17 PT), with reference to the sheet [N078]. What remains is to cite this paper instead of the sheet. Version 2.5 of `paper/gef-deviations` (22 December 2026) only adds a missing credit (Drewitz–Liu–Marinescu; Shiffman–Zelditch–Zrebiec). I checked the patches again: every old text below occurs exactly once in version 2.5 and in `tsirelson-moderate` 1.2, and the theorem numbers quoted here did not change with the merge.
 
 ### `paper/gef-deviations/main.tex`, version 2.5 (md5 `503715fe6160d3c00ec99eb74f96f3cf`)
 1. Old: `\date{Version 2.5, 22 December 2026}`

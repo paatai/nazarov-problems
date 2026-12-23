@@ -60,3 +60,29 @@ this is finite for $s\ge-\frac2\pi$ and infinite for $s<-\frac2\pi$. Then the li
 No theorem, proof or number of a statement changed.
 
 md5: `main.tex` 209adc47f77a192e6d3c2763738bcfcd, `main.pdf` 4ea27ebeadd226e74e1ea1e223c8cc65. Build: pdfTeX (TeX Live), three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Version 1.3 (21:22 PT, 22 December 2026): a paper is cited in place of a problem sheet
+
+1. version line.
+   - Old: `\date{Version 1.2, 22 December 2026}`
+   - New: `\date{Version 1.3, 22 December 2026}`
+2. Section 1.3.
+   - Old: `Problems~7.1 and~7.3 of \cite{Iva26} have been answered since \cite{N078}.`
+   - New: `Problems~7.1 and~7.3 of \cite{Iva26} have been answered since \cite{Iva26b}.`
+3. note after Question 9.3.
+   - Old: `The limits exist for every $\kappa>0$ \cite{N078}. For real $s$ let`
+   - New: `The limits exist for every $\kappa>0$ \cite[Theorem~2]{Iva26b}. For real $s$ let`
+4. bibliography, the entry on the problem sheet is removed.
+   - Old: `\bibitem[N078]{N078}
+Curated by Paata Ivanisvili, \emph{Large and huge deviations for smooth linear statistics ($t\gtrsim r$)}, problem sheet N078 (with proof) of a collection of open problems found in the papers of F.~Nazarov, December 2026.`
+   - New: `(nothing)`
+5. bibliography, new entry before [Ka86].
+   - Old: `\bibitem[Ka86]{Ka86}`
+   - New: `\bibitem[Iva26b]{Iva26b}
+Curated by Paata Ivanisvili, \emph{Rate functions for smooth linear statistics of zeros of the Gaussian entire function}, preprint (2026).
+
+\bibitem[Ka86]{Ka86}`
+
+No theorem, proof or number of a statement changed.
+
+md5: `main.tex` 37e0f3dfa44d8a3c697c730a03fdc84e, `main.pdf` a149e3e524f413003827ded38a71d4ae. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. 16 pages.

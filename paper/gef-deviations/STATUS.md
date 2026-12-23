@@ -1,5 +1,13 @@
 Curated by Paata Ivanisvili
 
+## Version 2.6 (21:22 PT, 22 December 2026): a paper is cited in place of a problem sheet; the paper stays FINAL
+
+The notes after Problems 7.1 and 7.3 (the rate functions at t = κr and at t = cr³) and two sentences of Section 1.2 cited the problem sheet N078. They now cite `paper/gef-linear-statistics` (final), Theorems 2, 3 and 5, which has the complete proofs. Two short additions: where the exact condition for the linear part of J is, and that the sharp constant 4/A_± can also be proved without the interpolation theorem. The entry [N078] is replaced by [Iva26b]. The text was prepared by the author of `paper/gef-linear-statistics` (Section 6 of its `STATUS.md`); the theorem numbers were compared with the final version of that paper.
+No theorem, proof or number of a statement changed. The author line is unchanged. The version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 2.6".
+Acknowledgments: standard acknowledgment sentence.
+25 pages. `main.tex` md5 `d34f7f9852d7f28fe50f51147607c7ac`, `main.pdf` md5 `5c66a12a067da3b7aa48994cdba894d2`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here.
+The version before: `main.tex` md5 `503715fe6160d3c00ec99eb74f96f3cf`, `main.pdf` md5 `2e17e04a981cbd08245d21c4b0bbdd69`; its record follows.
+
 ## Version 2.5 (05:51 PT, 22 December 2026): missing credit for t = cr³; the paper stays FINAL
 
 For smooth h the bound P{|n̄(r,h)| > cr²} ≤ e^(−c′r⁴) has a published proof (Drewitz, Liu, Marinescu 2025; for compact manifolds Shiffman, Zelditch, Zrebiec 2008). It was not cited. Four sentences in Section 1.3 are corrected, a dated note says so at the end of that section, and two references are added. The point was found by an audit of `paper/gef-linear-statistics` (finding 1 there).
