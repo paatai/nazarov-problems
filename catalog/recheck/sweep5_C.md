@@ -126,7 +126,10 @@ All texts of both collections were searched by content, not only by title: 12,36
 | Zenodo and other repositories through DataCite, records from 21 December, 00:00 UTC, to 22 December, 17:55 PT (about 1,150 records) | nothing. Looked at more closely: D. Goel, DOI 10.5281/zenodo.25535996 (tilings at level zero and uniform density; not the question of N161), and DOI 10.5281/zenodo.25523307 (Section 6). |
 | Hexagon, 170 texts since noon, last look 16:56 PT | nothing. |
 
-**Left to do when the listing is complete:** the new papers from arXiv:2612.36163 on, and the replacements of 23 December.
+**Addition by the coordinator:**
+- 22 December 2026, evening (after the listing did not appear at its usual time): the new papers arXiv:2612.36163 to 2612.36497 were opened one by one; all titles in mathematics were read, and all abstracts were searched for the key words of all problems. One hit: arXiv:2612.36345 (S. Heilman, P. Ivanisvili, the counterexamples for 1 < p < 2 in N213); it is recorded there, and the status does not change. The later papers of the listing of 23 December were not read.
+
+**Left to do when the listing is complete:** the new papers after arXiv:2612.36497, and the replacements of 23 December.
 
 ## 8. Bibliography entries, ready for use
 

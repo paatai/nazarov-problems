@@ -8,17 +8,18 @@ Where things are: log in PROGRESS.md, section "Third run"; second literature swe
 (rules `catalog/recheck/INSTRUCTIONS_second_check.md`); constructors work by `targets/EIGHTEENTH_PASS_BRIEF.md`. Each target folder has `constructor_A.md`, `MAIN_READY.txt`, `blind_statements_A.md`, `blind_reconstruction_A.md`, `audit_hostile_A.md`,
 and `AUDIT.md` once both checks have passed.
 
-Snapshot 2026-12-22 02:25 PT (237 problems: 78 solved here (63 solved, 15 disproved), 81 partial, 69 solved in the literature, 9 open):
-- Recorded in this run, solved here: N180, N023, N019, N080, N147, N196, N218, N068, N062, N151, N187, N144, N145, N064, N157, N150, N026, N139, N214 (solved), N181, N188, N116, N099 (disproved).
-  Solved in the literature after two complete independent readings: N032, N040, N015, N016, N206, N212, N097, N098, N046, N086, N106, N199-N202, N158, N169, N153, N197, N020, N021, N194, N063.
-  N063 and N194 were counted as solved here before; earlier manuscripts of others (Z. He, 15 December 2026; A. Ferudun, 12 October 2026) have the priority. The same may happen to N227 (two readings running).
-  Partial progress, new or stronger: N010, N013, N017, N027, N029, N037, N038, N041, N045, N049, N050, N051, N052, N056, N066, N067, N069, N076, N078, N088, N091, N092, N093, N096, N105, N112, N122 (literature, n = 3), N133, N134, N141, N142, N149, N159, N160, N162, N165, N189, N190, N191, N193, N203, N207, N213, N215, N219, N223, N225, N230, N234.
-- Open: N028, N038, N058, N088, N101, N122 (n >= 4), N164, N183, N203.
-- Checks positive, being recorded: `sparse-information-loss` (N028), `level-count-clt` (N225), `nodal-slit-plane` (N093), `mps-critical-length` (N138).
-- Hostile audits, blind reconstructions or second readings running: the list with file names is in the target folders; a target without `AUDIT.md` is not verified. Main ones: `square-function-sio-direct` (N058), `constant-sections-projections` (N109), `radial-multipliers-decoupling` d = 3 (N159, N160, N219), `local-tb-unbuffered` part B (N049), `gef-linear-statistics-critical` (N078), `jlm-critical-scale` (N076), `riesz-null-forms-integer` (N037, N041, N045, N050, N056), `nodal-variance-*` (N094, N096, N225), `projection-body-fixed-points-3d` (N108), and the manuscripts for N038, N101, N186, N227.
-- Constructors at work: see the newest `SKETCH.md` and `constructor_*.md` files in `targets/`.
-- Literature: third sweep over repositories that were not covered before: `catalog/recheck/sweep3_*.md`.
-- Papers: the state of each paper is in its `STATUS.md`.
+Snapshot 2026-12-22 18:42 PT (237 problems: 97 solved here (81 solved, 16 disproved), 62 partial, 78 solved in the literature, 0 open):
+- Solved here in this run: N023, N026, N029, N049, N056, N064, N067, N068, N076, N078, N080, N087, N094, N095, N114, N118, N125, N139, N144, N145, N147, N150, N151, N157, N159, N160, N161, N180, N183, N186, N187, N196, N210, N214, N215, N219, N235.
+  Disproved here in this run: N092, N099, N109, N115, N116, N127, N181, N188.
+  Solved in the literature, new entries: N015, N016, N018, N020, N021, N032, N037, N038, N040, N046, N062, N063, N086, N097, N098, N101, N106, N123, N153, N158, N169, N193, N194, N197, N199, N200, N201, N202, N206, N212, N218, N227.
+  No longer counted as solved here, because of earlier manuscripts of others: N018, N063, N123, N194, N227; also N020, N021, N062 and N218, which were counted as solved here for a few hours in this run.
+  From open to partial: N010, N017, N019, N027, N028, N050, N058, N088, N091, N093, N122, N164, N189, N203.
+  Relabelled by a decision and not by a new theorem: N127, N037, N193, N178 (`catalog/recheck/panel_1.md` to `panel_6.md`).
+- Partial, still open in part: N010, N013, N017, N019, N027, N028, N033, N034, N041, N045, N047, N050, N051, N052, N053, N054, N055, N058, N060, N066, N069, N082, N084, N088, N089, N091, N093, N096, N100, N104, N105, N108, N110, N112, N113, N121, N122, N129, N130, N131, N132, N133, N134, N138, N141, N142, N149, N156, N162, N164, N165, N189, N190, N191, N203, N207, N213, N223, N225, N230, N233, N234. What exactly is missing: `catalog/recheck/reverse_audit_1.md` to `_3.md` and the sheets.
+- "0 open" means that every remaining problem has a verified partial result, not that it is solved.
+- Last check of all problems that are counted as solved here: `catalog/recheck/forward_audit_1.md` to `_21.md` (22 December 2026).
+- Literature: sweeps `catalog/recheck/sweep3_*.md`, `sweep4_*.md`, `sweep5_*.md` (two large public collections of proofs and other public repositories; new listings of 22 December; the listing of 23 December was late, its papers were searched by number, title and abstract only up to arXiv:2612.36497), priority check `catalog/recheck/priority_check_1222.md`.
+- Papers: the state of each paper is in its `STATUS.md`. A target folder without `AUDIT.md` is not verified. Notes without a second reader are marked in the files and are not on the sheets.
 - Status policy: `catalog/INSTRUCTIONS_openness.md`, clarification of 2026-12-21 (unrefereed manuscripts whose complete proof was read twice here without a gap count as solved).
 
 ## CONTINUATION RUN (24 hours from Sun 2026-12-20 ~19:05 PT) - finished
