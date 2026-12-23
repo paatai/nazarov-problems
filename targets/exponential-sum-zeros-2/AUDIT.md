@@ -63,3 +63,5 @@ Nothing of Problem 1. Not claimed: the best constant, and the stronger hypothesi
 - `targets/exp-sum-zeros/AUDIT.md`: the statement that Problem 1 remains open is outdated; the file was not changed.
 
 **Note (22 December 2026, 15:52 PT).** Voorhoeve's older bound, as reported by van der Poorten (1977, p. 28), holds for Δr ≤ 1/8 and n ≥ 4, as on the sheet, not for Δr < 1/8 and n > 4 as printed above.
+
+**Note (22 December 2026, 22:12 PT).** `blind_reconstruction_B.md` is a stopped attempt of a second reader: it has no verdict and is not counted as a check. The independent proof of Theorem 1 is the one of `blind_reconstruction_A.md`, which used the hints (level 2). Section 6 describes the state of 06:39 PT; `paper/exponential-polynomial-zeros` is final since 06:49 PT and `paper/exp-sum-zeros` is now version 1.5.
