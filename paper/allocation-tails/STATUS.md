@@ -14,7 +14,7 @@ Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 |---|---|
 | `main.tex` (1343 lines) | d6c2fb2007d3f2cf66b78ee34a041718 |
 | `main.pdf` (29 pages) | 795df1e25fd24c07bf646cd768eb9ece |
-| `AUDIT_paper_1.md` (ACCEPT WITH FIXES; fatal 0, major 0, minor 2; its Section 7: ACCEPT for this final version) | 21801d3f3dd9cd2ab627a2d4ce618a55 |
+| `AUDIT_paper_1.md` (ACCEPT WITH FIXES; fatal 0, major 0, minor 2; its Section 7: ACCEPT for this final version) | b549bc572141007f87a4877de26ea7d5 |
 | `AUDIT_paper_2.md` (ACCEPT WITH FIXES; fatal 0, major 0, minor 9) | 30ea33fa6efd41f9d5a879226647f5d1 |
 | `REVISIONS.md` (all changes) | 587bc834d7e7e38f5afb42f42af513fd |
 

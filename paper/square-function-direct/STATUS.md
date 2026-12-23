@@ -7,7 +7,7 @@ Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 - **Title:** From a square function to singular integrals: a direct proof for kernels of dimension at most one. **Pages:** 15, 28 references, `amsart`. **Date:** 22 December 2026, 05:53 PT.
 - **Problem:** N058 (question of Jaye, Nazarov and Tolsa, 2018, arXiv:1612.04754, p. 6), partial: answered for 0 < s ≤ 1.
 - **Target:** `targets/square-function-sio-direct/` (part 1; see `AUDIT.md` there).
-- **Paper audits:** `AUDIT_paper_1.md` 2925b514ee3b5b039a0deb9cfd5609e0 (final version of 05:51 PT; 0 fatal, 0 major, 10 minor); `AUDIT_paper_2.md` 6e75598899181f5510ed6c9cbf39487f (0 fatal, 0 major, 8 minor). Both read draft 1 (14 pages, `main.tex` md5 c1622ab8d073ffb257bb3296e0a6b90c) line by line, independently. Both found no gap and no error.
+- **Paper audits:** `AUDIT_paper_1.md` a22cc1655ac900cdd5d9690ab8b8fcec (final version of 05:53 PT; 0 fatal, 0 major, 10 minor; its Section 8: ACCEPT for the merged version); `AUDIT_paper_2.md` 6e75598899181f5510ed6c9cbf39487f (0 fatal, 0 major, 8 minor). Both read draft 1 (14 pages, `main.tex` md5 c1622ab8d073ffb257bb3296e0a6b90c) line by line, independently. Both found no gap and no error.
 - **Changes against draft 1:** `REVISIONS.md`.
 
 ## Files

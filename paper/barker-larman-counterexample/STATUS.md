@@ -66,7 +66,7 @@ Tuesday 22 December 2026, 01:39 PT.
 |---|---|
 | `main.tex` (912 lines) | c9571e2afa4d85a2b49484b9a7139d30 |
 | `main.pdf` (20 pages) | 0c39572c4ef41225209043b8bc735abe |
-| `AUDIT_paper_1.md` (ACCEPT WITH FIXES; fatal 0, major 0, minor 5) | 17774ed035704a8855a0aafdb7e71705 |
+| `AUDIT_paper_1.md` (ACCEPT WITH FIXES; fatal 0, major 0, minor 5; its Section 6: ACCEPT for the merged version 1, md5 c9571e2afa4d85a2b49484b9a7139d30) | 501d4e889afabdc6988753a34aae6c96 |
 | `AUDIT_paper_2.md` (ACCEPT WITH FIXES; fatal 0, major 0, minor 4) | 1bc6b4f73b6825c2848260385199e007 |
 
 Both audits read draft 2 (`main.tex` cb33d1031f1ee5b1569c01d0ace60dc4). Neither reports a gap. Both confirm the proofs for all N and p and recommend the promotion of the former Remark 11.1 to the main theorem.
