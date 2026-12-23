@@ -1532,3 +1532,12 @@ On request of the owner (his answer to a question of 19:00 PT). The papers of th
 - No exception from this sentence is recorded for any of these papers, in the repository or in the instructions of the runs.
 - Older versions of papers that are kept for the record, and quotations in audit reports, are unchanged.
 - **Combined volume** (22:00 PT): `paper.pdf` was built again from the 203 papers (4300 pages, 76 MB). It contains the 21 papers above and the current versions of the five papers that were corrected after the previous build. Every page was compared with the page of the paper by the words on it.
+
+## The yellow disks are on `main` (22 December 2026, 22:27 PT)
+
+On request of the owner: every problem that others have solved has a yellow disk on `main` itself, not only in pull request #3.
+
+- **What landed:** the literature status of 32 problems (index, sheets, blocks in `catalog/openness/`, reports of the readers), with [pull request #4](https://github.com/paatai/nazarov-problems/pull/4), by a fast-forward to commit 40519bae8. The list of the 32 problems is in the version of this file on `main` and in `STATE.md` here ("Solved in the literature, new entries").
+- **Disks on `main`:** 78 yellow (before: 46), 42 green, 70 half, 47 red. The 78 problems are the same as here. The green, half and red disks on `main` are older than those of this branch, because the later results of this project are only here.
+- **This branch:** `main` was merged into it afterwards. The merge changed no file here: the 32 entries came from this branch, and what `main` has beyond them are its own counts and pointers to this pull request.
+- **Catalogue, entry P110 (N058, N059):** four wrong locators corrected to those of the arXiv version (Section 4 with Lemma 4.3 and Proposition 4.7 for P110-Q4; Section 1.4 for P110-Q3; Section 1.5 for the remark on the bump function). The sheets already had the right ones.
