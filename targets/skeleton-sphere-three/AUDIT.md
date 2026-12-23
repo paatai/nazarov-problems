@@ -58,5 +58,6 @@ N ≥ 4: is almost every configuration Morse–Smale, and which maps occur? The 
 Recorded on the sheet N069 on 22 December 2026, 02:34 PT.
 
 ## Outdated sentences in papers (not changed)
+*Update (22 December 2026, 21:36 PT):* version 3 of `paper/sphere-skeletons` is final since 04:11 PT (two paper audits) and contains the results of this target. The first item below concerns version 2.1 and the draft.
 - `paper/sphere-skeletons/main.tex`, version 2.1 (md5 1b3e96fe8ac357b976d45b2a1213bb2e): Conjecture 10.1 and the statements (B), (B′) are proved; everything there that treats the digon with a loop as undecided is outdated. The draft of version 3 (md5 00aa5ebea3e6433c74b354f4eb594a37, 02:19 PT, not yet audited) contains the results of this target as Theorems 1.8(c) and 1.10. Its `STATUS.md` counts Theorem 1.10(b), the statement on the shorter sides, as checked once; with the appendix of the blind reconstruction it has two readers.
 - `paper/skeleton-topology/main.tex` (md5 1e87f2c32cccc4dfd86e42ea29f9a6e8), Section "Open problems", item "The sphere": "for N = 3 there are no isthmuses either. For general N no description of all skeletons is known." True, but the complete list for N = 3 can now be added.

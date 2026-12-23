@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Riesz square-function identity for all pairs (s,d): constructor A (WORKING NOTES, started 21 December 2026, 21:04 PT; last save 23:50 PT)
 
-STATUS: in progress.
+STATUS: CLOSED, not finished and never audited (note of 22 December 2026, 21:36 PT). The work went on in `targets/riesz-null-forms-integer`, and its `AUDIT.md` has the verified range: (s,d) has a positive form for min(s,d−s) ≤ 14 in every dimension, for all real s if d ≤ 57 and for all integers s if d ≤ 59. The results below (s ≤ 5 in every dimension; d = 12; s ≤ s_d + 2 for d ≥ 13) lie in this range. A form for all pairs does not exist: there is none if s ≥ 62 and d−s ≥ 36, or if s ≥ 32 and d−s ≥ 60 (Theorems 4–6 there). The notes below are unchanged.
 
 ## STATE NOTE (22 December, 00:16 PT)
 - PROVED (algebra checked by computer algebra; write-up pending): s=5 and every d>=6 has a positive form (N1-N3 and part (a) below).

@@ -116,6 +116,7 @@ Multiplier formula to 14 digits; identity for non-radial densities; sign of the 
 2. Proposition 10.1 of `constructor_A.md` (conditional).
 
 ## Outdated sentences in earlier papers (not changed)
+*Update (22 December 2026, 21:36 PT):* both papers were corrected on 22 December 2026, 15:15 PT; see the first lines of their `STATUS.md`. The line numbers below belong to the older versions.
 - `paper/riesz-max-principle/main.tex`: line 44 (abstract: "open for 1 <= s < d-1; the first open case is d = 3, 1 <= s < 2"), lines 143, 618 and 674 ("we do not know whether C*(3,s) < infinity for any s in [1,2)"); line 143 also says that the compactness step is not verified for s >= 1.
 - `paper/reflectionless-growth/main.tex`: line 66 (abstract), lines 125, 151, 268 and 1091 ("Question 10.4 remains open"; it now has a positive answer for the s in three intervals).
 

@@ -50,6 +50,8 @@ The statements of the two reports agree. The only difference is the interval for
 
 **Theorem C** (`audit_hostile_A.md`, Section 6): explicit rectangles of pairs, one of them with side 10^{−3} and one that contains Pourbarat's pair, in which all C_a+λC_b contain intervals; and infinitely many pairs of Pisot numbers below the thickness line for which C_a+λC_b contains an interval for every λ ≠ 0, for example 1/a = (3+√17)/2 and 1/b = 2.6589… (root of x³−2x²−x−2). For these pairs the answer to part (b) is "no". Two proofs by different programs, both written by the auditor. Statements for a blind reader: `blind_statements_B.md` (md5 fb518d2dbf2b815806132887e98f1544). Prepared text for the sheet: `sheet_wording_B.md`. This concerns idea B of `targets/cantor-sums-pisot-2/SKETCH.md`.
 
+*Update (22 December 2026, 21:36 PT).* The statement on infinitely many pairs of Pisot numbers (Theorem C(ii), (iii); rectangle Q₂ of the audit, called Q₁ in the paper) has been checked since then. It is Proposition 4.2 and Remark 4.3 of `paper/cantor-sums`; the writer and both paper audits confirmed it, each with an own program for the whole rectangle. There was no separate blind reconstruction. It is on sheet N190 since 06:41 PT and now also in the index entry. The rectangles that the audit calls Q₁ and Q₃ still have no second reader and are neither in the paper nor on the sheet.
+
 ## Recorded
 
 Sheet N190, index entry, openness file, progress log: 22 December 2026, 00:39 PT.

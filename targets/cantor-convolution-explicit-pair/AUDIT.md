@@ -45,7 +45,7 @@ The two algorithms may give different numbers a*. On the sheet: a* ∈ [100/217,
 - **Known:** absolute continuity for all pairs with a ∉ E (Shmerkin 2014); the counting argument (Erdős, Kahane; Peres–Schlag–Solomyak 2000); the passage from an effective null set to a computable point (Schnorr 1969). Shmerkin noted in 2014 and 2019 that no explicit parameter outside the exceptional sets was known.
 - **New as far as we can tell:** a computable number is proved to lie outside E.
 - **Open:** the question of N189 for all pairs with a, b ∈ E, in particular (1/4, 1/3); any pair in closed form.
-- **Not checked by a second reader:** Section 9 of `audit_hostile_A.md` (a transcendental computable a*, for which every algebraic b with d_{a*}+d_b > 1 is allowed). It is not on the sheet.
+- **Not checked by a second reader:** Section 9 of `audit_hostile_A.md` (a transcendental computable a*, for which every algebraic b with d_{a*}+d_b > 1 is allowed). It is not on the sheet. *Update (22 December 2026, 21:36 PT):* checked since then. That a* can be transcendental is Remark 5.2 of `paper/cantor-sums`; both paper audits found the proof complete and correct.
 
 ## Recorded
 
