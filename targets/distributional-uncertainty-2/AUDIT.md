@@ -32,3 +32,5 @@ Sheet N130 (new item (i); the older items are now (ii)–(iv)), openness file, i
 
 ## Waiting for a second check
 Section 6 of `audit_hostile_A.md`: the same argument for the semi-one-sided problem N134. If the exceptional sets for f lie anywhere on ℝ and the condition on f̂ is a tail condition on (−∞,−b), the sharp constant is π². This would settle the question on the best constant in Theorem A of `paper/semi-one-sided` (open there, "between π and 32") and raise the lower bound for the constants of N134 from π to π². Not on the sheet N134.
+
+*Remark of 22 December 2026, 21:30 PT: this is done.* The second check is `paper/distributional-uncertainty-tail` (final, two paper audits): for exceptional sets on the whole line the constant is π² (Theorem 1, (1.4), and Corollary 4(ii), (iii)), and every constant that is admissible in N134 is at least π² (Corollary 4(iv)). The paper also settles the value C = 4π² with one tail condition, called open above: it is admissible (Theorem 1, (1.3), and Corollary 4(i)). The sheets N130 and N134 have these results. Question (a) with both conditions in distribution stays open.
