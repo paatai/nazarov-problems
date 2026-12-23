@@ -6321,7 +6321,7 @@ problems:
   - Löwner lemma
   - Rajchman measures
   recorded: '2026-12-07 18:31 PT'
-  recorded_commit: '110dafe'
+  recorded_commit: 'ca212264'
 - id: N167
   slug: characterize-the-strongly-asymptotically-toeplit
   title: Characterize the strongly asymptotically Toeplitz composition operators when $\varphi(0)\neq0$
@@ -8426,7 +8426,7 @@ problems:
   - Löwner lemma
   - Rajchman measures
   recorded: '2026-12-07 18:31 PT'
-  recorded_commit: '110dafe'
+  recorded_commit: 'ca212264'
 - id: N229
   slug: does-f-0-hold-for-integrable-f-g-with-disjoint-s
   title: Does ∫ f ḡ = 0 hold for integrable f, g with disjoint spectra and |f||g| integrable?
