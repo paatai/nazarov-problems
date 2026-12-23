@@ -2,19 +2,19 @@ Curated by Paata Ivanisvili
 
 # Sweep 5, letter A (22 December 2026)
 
-**SECOND VERSION, 16:44 PT: stage 1 and the new source.** First version 16:27 PT, start 16:09 PT. All times are Pacific times.
+**FINAL VERSION, 18:03 PT.** First version 16:27 PT, start 16:09 PT. All times are Pacific times.
 
-Stage 1: status of the preprints behind N157, N159, N160, N219; N108; N134. Stage 2 (after the arXiv listing of 23 December): N002–N061.
+Stage 1: status of the preprints behind N157, N159, N160, N219; N108; N134. New source: two public collections, for N002–N061. Stage 2: arXiv listing of 23 December and repositories, for N002–N061.
 
 Marks: [F] = statement read in the full text; [A] = abstract only; [T] = title only.
 
-## 0. Result of stage 1
+## 0. Result
 
-- **No serious hit.** None of the preprints used is withdrawn or has a changed proof. No published objection was found. None has appeared in a journal.
-- N108, N134: no complete proof of the open part, and no earlier proof of what was settled here today.
-- One bibliography entry is out of date: Goel's preprint on the cone multiplier (sheet N159) has a **version 3 of 22 December 2026, 15:45 PT**, DOI 10.5281/zenodo.25546900. It does not touch part (b).
-
-- **New source (Section 5): no complete solution of any problem of N002–N061.** One text answers a side question on sheet N054, five days before our answer, so a credit line is needed. For N108 the same source has an older proof of a part of our theorem in ℝ³ of today.
+- **No serious hit.** No complete proof of an open part, and no older proof of one of our main results.
+- *Stage 1.* None of the preprints used for N157, N159, N160, N219 is withdrawn or has a changed proof. No published objection was found. None has appeared in a journal. N108, N134: nothing on the open parts.
+- *New source.* No complete solution of a problem of N002–N061. Two smaller overlaps, both **credited since**: a side question on sheet N054 (answered first by Koide, 5 December, then in [V], 17 December, then by us, 22 December) and a part of our theorem in ℝ³ on N108 ([V], 18 December).
+- *Stage 2.* The arXiv listing of 23 December was **late** and not out at 18:05 PT (Section 6.1). Repositories since 21 December: nothing on the open parts.
+- **Open actions: none** except optional lines (S. Chen, Hexagon 2611.00401, on N108, Section 2; N116, Section 6.2). Done since on the sheets: version 3 of Goel's preprint (N159), Serikov's text (N028).
 
 ## 1. The preprints used in N157, N159, N160, N219
 
@@ -36,7 +36,7 @@ Checked 16:10–16:22 PT.
 
 *Numbers.* 2612.04146, 2612.04130 and 2612.02023 are Hexagon numbers. The arXiv papers with these numbers are unrelated. Our sheets, `problems.yaml` and the paper say "Hexagon", so nothing has to be changed.
 
-*Goel, version 3* [F, statements]. Theorem 1.1: L^p bounds for the cone multipliers for all λ > max{0, n|1/p − 1/2| − 1/2}, n ≥ 2, from Theorem 1.1 and (10.3) of the manuscript of N158, as before. New emphasis: maximal functions over the aperture and a divergence theorem. There is no weak-type bound at the critical λ, so N159(b) and N219 are not touched. *Action:* replace the reference to version 2 on sheet N159.
+*Goel, version 3* [F, statements]. Theorem 1.1: L^p bounds for the cone multipliers for all λ > max{0, n|1/p − 1/2| − 1/2}, n ≥ 2, from Theorem 1.1 and (10.3) of the manuscript of N158, as before. New emphasis: maximal functions over the aperture and a divergence theorem. There is no weak-type bound at the critical λ, so N159(b) and N219 are not touched. The reference on sheet N159 has been updated.
 
 **How others use the manuscript of N158**
 
@@ -88,17 +88,18 @@ All 904 arXiv numbers in the bibliographies of the sheets were looked up. Every 
 
 ## 6. Stage 2: N002–N061
 
-**6.1 arXiv listing of 23 December.** LISTING_TEXT
+**6.1 arXiv listing of 23 December.** **Late: not out at 18:05 PT**, one hour after the usual time; all pages still show the listing of 22 December. arXiv has announced no change of the schedule for this evening. In its place the listing of 22 December was read again (11 categories, 1,177 papers; all titles of math.CA, math.FA and math.CV, elsewhere the titles that match the patterns or have an author of our source papers): everything relevant was already on the sheets or in the reports of sweeps 3 and 4. Withdrawn on 22 December: arXiv:0704.3720 and 1001.2534 (Lacey, Petermichl, Pipher, Wick; product BMO and commutators) and arXiv:math/9910042; no sheet and no paper of ours cites them.
 
 **6.2 Repositories (records since 21 December): nothing for N002–N061.**
 
-- *Zenodo* (through DataCite; every record created from 22 December, 09:30 PT, to 17:17 PT, about 7,800; the days before are in the local collection). 48 titles match the 15 patterns; I read their abstracts. Relevant is only D. Serikov, Zenodo 25544769 (22 December) [A]: how the constant in the *cancellative* sparse domination of Haar shifts depends on the complexity, an answer to a question of Conde-Alonso, Lorist and Rey (arXiv:2603.08446), a paper that sheet N028 cites. *Optional* line on N028; it does not touch the open part. Seen, without consequence: Serikov 25546535 (local matrix weights, p ≠ 2), 25546698, 25547960 (strong maximal operator, weights with large characteristic).
-- *Hexagon* (since 22 December, 11:00 PT, 180 works, all titles): nothing. *figshare, OSF, Crossref posted content* (10 queries): nothing.
-- *[V] and [M]*, pushes up to 16:57 PT: titles of all new texts read; nothing for N002–N061.
+- *Zenodo* (through DataCite; every record created from 22 December, 09:30 PT, to 18:02 PT, about 8,360; the days before are in the local collection). 49 titles match the patterns; I read them, and the abstracts where the title left a doubt. Relevant is only D. Serikov, Zenodo 25544769 (22 December) [A]: how the constant in the *cancellative* sparse domination of Haar shifts depends on the complexity, an answer to a question of Conde-Alonso, Lorist and Rey (arXiv:2603.08446), a paper that sheet N028 cites. It is on the sheet now; it does not touch the open part. Seen, without consequence: Serikov 25546535 (local matrix weights, p ≠ 2), 25546698, 25547960 (strong maximal operator, weights with large characteristic).
+- *Hexagon* (since 22 December, 11:00 PT, 190 works, all titles): nothing. *figshare, OSF, Crossref posted content* (10 queries): nothing.
+- *[V] and [M]*, pushes up to 18:00 PT: titles of all new texts read; nothing for N002–N061. Outside my list, for N116 (higher dimensions only): [V], a further branch, `ryz19/PROOF.md`, commit 0f1b1b618, 22 December, 17:59 PT [F, statement]: for n ≡ 0 (mod 3) and n ≡ 5, 8 (mod 9) there are convex bodies K ≠ −K, containing a ball of radius t, whose sections at the distances t and −t are equal for every direction (Question 19 of Ryabogin, Yaskin and Zvavitch). Then K and −K are a pair for the question of Barker and Larman in these dimensions. The sheet N116 treats the plane and already names other counterexamples for n = 3 and n ≥ 4; optional line.
 - *Citing works* of the source papers since September (OpenAlex, 38 sources). Not recorded before, but not on the open parts: arXiv:2609.39919 (stochastic Carleson embedding with the constant e), 2610.29118, 2609.17054, 2611.01687, 2610.34099 (C_p conjecture).
 - *Local collection* from 19 December on, 15 patterns: everything relevant (arXiv:2612.35448 on N015/N016, 2612.32079 on N017, 2612.32143 on N028, 2612.32861 on N040) is on the sheets or in the reports of sweeps 3 and 4.
 
-## 7. Queries and limits (stage 1)
+## 7. Queries and limits
 
-- arXiv API: 18 queries, sorted by date, with version numbers of all cited preprints. OpenAlex: citing works of 5 papers, 7 searches (the service works again today). Crossref: 7 queries. DataCite: 6 queries since 15 December. HAL: 5. Local collection (150675 records up to 22 December, 11:00 PT): 13 patterns. Hexagon: records and pages of three preprints. Public repositories: history of 6 of them. Web: 4 searches.
-- Not reached: reviews that are not public; talks; mailing lists.
+- *Stage 1.* arXiv API: 18 queries, sorted by date, with version numbers of all cited preprints. OpenAlex: citing works of 5 papers, 7 searches. Crossref: 7 queries. DataCite: 6 queries since 15 December. HAL: 5. Local collection (150675 records up to 22 December, 11:00 PT): 13 patterns. Hexagon: records and pages of three preprints. Public repositories: history of 6 of them. Web: 4 searches.
+- *New source and stage 2.* Section 5, first paragraph; Sections 6.1 and 6.2.
+- Not reached: reviews that are not public; talks; mailing lists. OpenAlex refused further queries from 16:31 PT on (daily limit).

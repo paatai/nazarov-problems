@@ -6,6 +6,7 @@ Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
 - **Title:** *The number of maximal self-avoiding paths in every dimension*. **Pages:** 30, 24 references, `amsart`. **Final version:** 22 December 2026, 16:14 PT (draft: 15:45 PT; changes: `REVISIONS.md`).
 - **Changed after the final version (16:23 PT, no theorem or proof touched):** one sentence in Section 1.3 on essential enhancements, and the new reference [Tom] (a preprint that announces the general theorem; abstract read, proof not checked, not used in the paper); `main.tex` md5 0ab590c70c28bc291242ee5c3b83c109.
+- **Third paper audit (`AUDIT_paper_3.md`, 22 December 2026): ACCEPT, no fix required.** Reason: the author of `audit1.md` had written the source of Sections 2.3, 3, 5 and 11, so these sections had only one independent paper audit. The third auditor wrote no part of this paper or of its sources; he read these sections and Sections 2.1, 2.2, 4, 6 and 7 line by line; he did not read Sections 8, 9 and 10.1–10.3, which the two other audits cover. His two optional wording points (one symbol in the proof of Lemma 2.2, two words in Step 2 of Section 11) are applied: 18:12 PT, 30 pages, clean build; `main.tex` md5 1539c450ba84e897f1fb95ab0a644017, `main.pdf` md5 8fe3df9c3c228d9c0f789203e057c8e4 (the table "Files" below lists the version of 16:23 PT).
 - **Problem:** N210 (the non-directed case of the theorem of Duminil-Copin, Kesten, Nazarov, Peres and Sidoravicius, 2020). **Solved completely:** Theorem 1.1 holds for every d ≥ 2 and every law with finite support, by this paper together with the companion paper. The introduction says so and names the paper that proves each case.
 - **Companion paper:** `paper/saw-maximal-paths-plane` (cited as [I], final version of 15:10 PT). Used from it: Theorem 1.1 (d = 2, all laws) and Theorem 1.2 (all d, P(max) < p_c). Everything else is proved here or is a named theorem.
 
@@ -115,6 +116,6 @@ Compared with the source or with a second source: [GM, Theorem A] (text), [Ti, L
 
 Build: three runs of `TZ=America/Los_Angeles nice -n 5 pdflatex -interaction=nonstopmode main.tex`; no errors, no warnings, no undefined references, no overfull or underfull boxes; auxiliary files removed.
 
-## Places in the companion paper that are outdated now (not changed here)
+## Companion paper
 
-`paper/saw-maximal-paths-plane`: Section 1.2 ("The question (1.1) is open for d ≥ 3 and p_c ≤ p < 1") and items 1 and 2 of Section 1.6.
+`paper/saw-maximal-paths-plane` was adapted at 16:20 PT: its Sections 1.2 and 1.6 now say that the cases d ≥ 3, P(max) ≥ p_c are settled in this paper.

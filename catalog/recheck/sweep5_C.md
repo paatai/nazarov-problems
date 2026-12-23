@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Sweep 5, letter C: priority of today's results and new postings (22 December 2026)
 
-**Version 2 (stage 1 complete, 16:50 PT).** Start 16:09 PT. Only Pacific time in this file, except where UTC is written.
+**Final version (18:05 PT).** Start 16:09 PT; stage 1 complete at 16:50 PT. Only Pacific time in this file, except where UTC is written.
 Problems: N108–N124, N125–N163, N223, N233, N234; priority search for N112, N113, N148; status of the preprints used for N157, N158, N159, N160, N219.
 
 ## 0. Result
@@ -12,6 +12,7 @@ Problems: N108–N124, N125–N163, N223, N233, N234; priority search for N112, 
 - **Not touched:** N112 in dimensions 5 to 12, N113 in dimensions 3 to 6, the explicit neighbourhoods, bodies of buoyancy in N123, the non-uniqueness in N109, the global theorem of N114, N115, the disc case of N116, N124, and everything in N118, N120, N125–N163, N223, N233, N234. For these the search by content found nothing earlier (Section 4).
 - **Later independent proofs** of our results on N115 and on N166/N228; later related work on N107.
 - The preprints used for N157–N160 and N219 are unchanged. Nothing was withdrawn.
+- **Stage 2: no hit.** The arXiv listing of 23 December was not yet out at 18:01 PT; the first 399 papers of the announcement were read directly (Section 7).
 
 ## 1. The new sources
 
@@ -114,9 +115,18 @@ All texts of both collections were searched by content, not only by title: 12,36
 
 **A second source for one input of N157, N159 and N160 (new, optional).** D. Goel, *Critical reverse square functions and Knapp-boundary Fourier restriction proven for positively curved hypersurfaces and cones*, version 3 of 22 December 2026 (first version 20 December), DOI 10.5281/zenodo.25523307, 18 pages, not refereed, automated assistance disclosed by the author. Theorem 1.1 (read in the source file, not checked): the reverse square function estimate with an arbitrarily small power loss, for all exponents up to 2n/(n−1), for every smooth cone over ℝⁿ with positive transverse curvature, n ≥ 2. For the round cone this is the estimate that our sheets take from F. Temur, arXiv:2611.07085, Theorem 1. The new text also uses Theorem A.1 of the manuscript behind N158, so it removes the dependence on Temur's text only, not the dependence on that manuscript. No bound at the critical index for the cone multiplier, so N159(b) and N219 are not touched.
 
-## 7. Stage 2
+## 7. Stage 2: new postings (17:00 to 18:05 PT)
 
-New arXiv listing of 23 December: from 17:05 PT.
+**The arXiv listing of 23 December is late.** It was due at 17:00 PT. At 18:01 PT all listing pages (math.CA, math.MG and the others) still showed 22 December; replacements could therefore not be checked. The new papers appear one after another under their numbers, so I read them directly: 399 abstracts, arXiv:2612.35736 to 2612.36162, of which 132 are in mathematics, information theory or theoretical computer science. The remaining part of the announcement (probably more than half) was not yet public.
+
+| Source | Result for N108–N163, N223, N233, N234 |
+|---|---|
+| arXiv, new papers 2612.35736–2612.36162 (titles and abstracts) | nothing. Nearest: arXiv:2612.35941 (J. Iosevich, effective rank of Hankel matrices), arXiv:2612.35959 (radial projections in higher dimensions). |
+| arXiv, listing of 22 December (1,175 entries in the eleven categories, with 388 replacements) | nothing new. The papers on these problems are on file (arXiv:2612.31613, 2612.32525, 2612.32832). |
+| Zenodo and other repositories through DataCite, records from 21 December, 00:00 UTC, to 22 December, 17:55 PT (about 1,150 records) | nothing. Looked at more closely: D. Goel, DOI 10.5281/zenodo.25535996 (tilings at level zero and uniform density; not the question of N161), and DOI 10.5281/zenodo.25523307 (Section 6). |
+| Hexagon, 170 texts since noon, last look 16:56 PT | nothing. |
+
+**Left to do when the listing is complete:** the new papers from arXiv:2612.36163 on, and the replacements of 23 December.
 
 ## 8. Bibliography entries, ready for use
 

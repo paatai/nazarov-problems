@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+1. rooms:
+   c=-2: 20 sites, longest passages: 6, each with 20 sites of the room
+   c=-1: 20 sites, longest passages: 4, each with 20 sites of the room
+   c= 0: 20 sites, longest passages: 6, each with 20 sites of the room
+2. surgery: 8588 configurations, tests with one place 2455, with two places 166, wrong 0
+3. Lemma 5.2:
+   d=2: hypotheses true in 278 of 300 random paths, no room found in 0
+   d=3: hypotheses true in 218 of 300 random paths, no room found in 0
+   d=4: hypotheses true in 92 of 150 random paths, no room found in 0

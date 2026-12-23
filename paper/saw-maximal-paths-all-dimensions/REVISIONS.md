@@ -2,6 +2,10 @@ Curated by Paata Ivanisvili
 
 # Revisions of `paper/saw-maximal-paths-all-dimensions`
 
+## Change of 22 December 2026, 18:12 PT (30 pages)
+
+`main.tex` md5 1539c450ba84e897f1fb95ab0a644017. Two wording points of the third paper audit (`AUDIT_paper_3.md`, Section 4): in the proof of Lemma 2.2 "$p'$-closed sites" instead of "closed sites"; in Section 11, Step 2, "contain a closed site of $s$ or an end of $s$" instead of "contain a closed site or an end of $s$". No statement was changed.
+
 ## Change of 22 December 2026, 16:23 PT (30 pages)
 
 `main.tex` md5 0ab590c70c28bc291242ee5c3b83c109. Only Section 1.3 (outline) and the bibliography. The old sentence called the general step of the method of Aizenman and Grimmett an open problem. Now: the general lemma is false (Balister, Bollobás and Riordan), the theorem on essential enhancements is proved for d = 2, 3, and a recent preprint (Tomar, hexagon:2611.00465v3) announces it for every d ≥ 2. The paper uses none of these results.

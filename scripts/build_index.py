@@ -134,8 +134,9 @@ def paper_title(target):
     t = re.sub(r"\\frac\s*(\d)\s*(\d)", r"\1/\2", t)
     t = re.sub(r"\\bar\s*z", "z\u0304", t)
     for a, b in (("gamma", "γ"), ("ell", "ℓ"), ("infty", "∞"), ("alpha", "α"), ("lambda", "λ"), ("varphi", "φ"), ("varepsilon", "ε"),
-                 ("times", " × "), ("le", " ≤ "), ("R", "ℝ")):
+                 ("times", " × "), ("le", " ≤ "), ("R", "ℝ"), ("pm", "±")):
         t = re.sub(r"\\" + a + r"(?![A-Za-z])", b, t)
+    t = t.replace("\\H{o}", "ő").replace("\\ ", " ")
     t = re.sub(r"\^\{([^{}]*)\}", lambda k: "^" + k.group(1) if k.group(1).isalnum() or len(k.group(1)) == 1 else f"^({k.group(1)})", t).replace("$", "")
     t = re.sub(r"\\texorpdfstring\{[^{}]*\}\{([^{}]*)\}", r"\1", t)
     t = re.sub(r"\\emph\{([^{}]*)\}|\\textit\{([^{}]*)\}", lambda k: k.group(1) or k.group(2), t)

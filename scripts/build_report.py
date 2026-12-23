@@ -109,7 +109,8 @@ def main():
     L.append("A result counts as verified only if it passed both a hostile audit (with a literature check) and an independent blind "
              "reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). "
              "Where a part of a result has no blind reconstruction, its entry or its sheet says how that part was checked. "
-             "Every paper then passed two independent paper audits, with all required fixes confirmed by both auditors.")
+             "Every paper then passed two paper audits, made separately from each other, and all required fixes were applied. "
+             "In some papers one of the two auditors had also written a source of some sections; the file `STATUS.md` of the paper says so.")
     L.append("")
     L.append("## 1. Problems checked")
     L.append("")

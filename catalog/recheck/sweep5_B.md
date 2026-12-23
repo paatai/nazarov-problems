@@ -2,14 +2,15 @@ Curated by Paata Ivanisvili
 
 # Sweep 5, letter B: N062–N107, N183, N210–N219, N225, N235 (22 December 2026)
 
-Second version, 16:45 PT: stage 1 and the new source (Section 3). Stage 2 (arXiv listing of 23 December) follows after 17:05 PT. All times are Pacific times.
+Third version, 18:04 PT: stage 1, the new source (Section 3), stage 2 without the arXiv listing, which is late (Section 4), and a by-product (Section 5). All times are Pacific times.
 
 ## 0. Result so far
 
 - **One serious hit: N062.** Theorems 1 and 2 of our sheet, and with them the conjecture of Ortel and Smith, were proved by A. Vázquez Velasco on 18 December 2026, three days before our proof (Section 3.1). Sheet, index and papers are changed.
 - **N210: no hit.** No earlier or simultaneous proof of our theorem (exponentially many maximal self-avoiding paths, every d ≥ 2, every law with finite support), and no proof of Corollary 2 (the number of open self-avoiding paths with n sites is 0 or exponentially large).
 - N107: later texts in the new source sharpen our result on the dynamics; optional credit lines. New for the sheet: the point that we list as open is a question of the authors of the source (slides of 2010).
-- No text for the other problems of the list needs a change of a sheet.
+- No text for the other problems of the list needs a change of a sheet. The arXiv listing of 23 December is still missing (Section 4).
+- By-product, new and unchecked: near the ball two steps of the intersection body operator always decrease the Banach–Mazur distance to the ball, while one step can increase it, also for convex bodies. This answers a second question on the slides of 2010 and gives a proof of half a page for the main theorem of the source of N107 (Section 5).
 
 ## 1. Priority search for N210
 
@@ -81,7 +82,7 @@ Copies on the main branch since 22 December, 07:56 PT (number S0449). No text in
 
 - **Convex bodies.** `…/geometry/fish-nazarov-ryabogin-zvavitch-intersection-body-global-convex-attractor.md`, commit 8151fc83fc, 18 December, 15:06 PT. For every origin-symmetric convex body the normalized iterates converge in fixed coordinates, the even ones to an ellipsoid E and the odd ones to E°, with the exact rate (9/(d+1)²)^j. Our convergence modulo GL(d) is of 7 December, 12:28 PT: older and weaker.
 - **Star bodies, lower order.** `…/geometry/lin-xiong-lower-intersection-bodies-global-star-attractor.md`, commit 8cc00f2ed2, 18 December, 15:07 PT. For the operators 𝓘_i, 1 ≤ i ≤ d−2, the normalized iterates of every star body converge to the ball. The text says that it makes no claim for 𝓘 itself and bodies that are not convex. So our open point (does some star-body orbit of 𝓘 escape?) stays open.
-- **A source for our open point.** The first text quotes slides of A. Zvavitch, *The iterations of intersection body operator*, workshop "Probability and Geometry in High Dimensions", Marne-la-Vallée, May 2010 (https://djalil.chafai.net/archives/marne2010workshop/talks/Zvavitch.pdf). I read them. Slide 30 states as a question of Fish, Nazarov, Ryabogin and Zvavitch: "Consider a star body K ⊂ ℝⁿ, n ≥ 3, is it true that d_BM(I^m K, B₂ⁿ) → 1, as m → ∞". So the point that our sheet lists as open is a printed question of the authors of the source. For origin-symmetric convex bodies our theorem of 7 December answers it (yes); for star bodies it stays open. The sheet, the paper and `catalog/attributed/fnrz-intersection-body-fixed-periodic.md` do not know this source. Slides 42–44 also ask whether d_BM(IK, B) < d_BM(K, B): "Not known for convex symmetric case!", false for star bodies (Kim, Yaskin, Zvavitch). The answer is no also for convex bodies, see Section 3.5.
+- **A source for our open point.** The first text quotes slides of A. Zvavitch, *The iterations of intersection body operator*, workshop "Probability and Geometry in High Dimensions", Marne-la-Vallée, May 2010 (https://djalil.chafai.net/archives/marne2010workshop/talks/Zvavitch.pdf). I read them. Slide 30 states as a question of Fish, Nazarov, Ryabogin and Zvavitch: "Consider a star body K ⊂ ℝⁿ, n ≥ 3, is it true that d_BM(I^m K, B₂ⁿ) → 1, as m → ∞". So the point that our sheet lists as open is a printed question of the authors of the source. For origin-symmetric convex bodies our theorem of 7 December answers it (yes); for star bodies it stays open. The sheet, the paper and `catalog/attributed/fnrz-intersection-body-fixed-periodic.md` do not know this source. Slides 42–44 also ask whether d_BM(IK, B) < d_BM(K, B): "Not known for convex symmetric case!", false for star bodies (Kim, Yaskin, Zvavitch). The answer is no also for convex bodies; for two steps it is yes near the ball. See Section 5.
 - **Homothety with translation.** `research/gardner-homothetic-intersection/PROOF.md`, commit 8a5a0a5a30, 13 December, 15:03 PT, and a second text of 18 December, 15:13 PT. Gardner's Problems 8.6 and 8.7 ask for *homothetic* bodies. If translations are allowed, 𝓘K = c(K − v) has a solution near the ball for every small vector v, and for v ≠ 0 it is not an ellipsoid; 𝓘²K = c(K − v) has none near the ball except the ellipsoids centred at 0. No conflict with our theorem, where T is linear. I did not check these proofs.
 
 ### 3.3 All other problems: nothing
@@ -112,13 +113,33 @@ Copies on the main branch since 22 December, 07:56 PT (number S0449). No text in
 - Old: `\emph{Still open:} whether some star-body orbit escapes to infinity (numerically,`
 - New: `The question whether $d_{BM}(\mathcal I^jK,B_d)\to1$ for every star body $K$ was asked by Fish, Nazarov, Ryabogin and Zvavitch (slides of A.~Zvavitch, Marne-la-Vall\'ee, May 2010, slide~30, \url{https://djalil.chafai.net/archives/marne2010workshop/talks/Zvavitch.pdf}); the result above answers it for convex bodies. \emph{Still open:} whether some star-body orbit escapes to infinity (numerically,`
 
-### 3.5 By-product for N107: one step can increase the distance to the ball (17:30 PT; own proof, no second reader yet)
+## 4. Stage 2: listing of 23 December and repositories
 
-**Claim.** Let n ≥ 3 and η > 0. In every C^∞ neighbourhood of the ball B there is an origin-symmetric convex body of revolution K, not an ellipsoid, with log d_BM(IK, B) ≥ (n−1−η)·log d_BM(K, B). In particular d_BM(IK, B) > d_BM(K, B). The factor n−1 is best possible, because d_BM(IK, B) ≤ d_BM(K, B)^(n−1) for every star body (paper `intersection-twisted`, Lemma `l:bm`(b), with L = B).
+**The arXiv listing of 23 December is late.** Planned time 17:00 PT; at 18:03 PT all categories that I looked at still showed the listing of 22 December. arXiv has announced no change for this day (its notice of 25 November names only 25 December and 1 January). A program checks every 75 seconds and stores the 22 categories as soon as they appear; I read them then and add the result here.
 
-This answers the question of slides 42–43 for convex bodies in the negative. I found no answer in the literature (web search, the papers on iterations, [V]).
+| Source | New since stage 1 | Result |
+|---|---|---|
+| DataCite (Zenodo and others), items created since 22 December, seven groups of key words, 17:05 PT | 943 records, 10 of them new since 16:21 PT | no hit |
+| hexagonmath.org, 16:57 PT | 45 works or versions since 16:08 PT | no hit |
+| aiXiv, whole list, 17:12 PT | 5 texts since 16:29 PT | no hit |
+| [V] and [M], new commits until 16:52 PT | [V]: 16 commits with new texts (convex and discrete geometry, operators, PDE); [M]: 16 new entries | no hit for the list |
+| content search on a public code host, 30 queries for the problems of the list, 17:35–18:01 PT | | no hit; N086, N101 and N183 lead to texts that are on our sheets |
 
-*Proof.* Fix a unit vector e, write τ = ⟨ξ, e⟩, and let R be the average over S^(n−1) ∩ ξ^⊥. For an integer m ≥ 2 and small ε > 0 let K have the radial function 1 + εf, f(x) = (1 − ⟨x, e⟩²)^m. For fixed m and ε → 0 these bodies tend to B in C^∞, so they are convex for small ε. From B ⊂ K ⊂ (1+ε)B we get log d_BM(K, B) ≤ ε.
+## 5. By-product for N107: one step can increase the distance to the ball, two steps decrease it near the ball (17:48 PT)
+
+Own proofs, written while the listing was late. No second reader yet; not on any sheet. K is always an origin-symmetric star body in ℝⁿ, n ≥ 3, and B is the unit ball.
+
+**Statement 1 (one step).** Let η > 0. In every C^∞ neighbourhood of B there is a convex body of revolution K, not an ellipsoid, with log d_BM(IK, B) ≥ (n−1−η)·log d_BM(K, B). In particular d_BM(IK, B) > d_BM(K, B). The factor n−1 is best possible, because d_BM(IK, B) ≤ d_BM(K, B)^(n−1) for every star body (paper `intersection-twisted`, Lemma `l:bm`(b), with L = B). So the question of slides 42–43 has a negative answer for convex bodies.
+
+**Statement 2 (two steps).** Let c_n = Γ((n−1)/2)² / (Γ((n−2)/2)·Γ(n/2)) and p_n = (n−1)²·(1 − c_n·√(n/(n−1))). Then 0 < p_n < 1, and there are C_n, δ_n > 0 such that for every star body K with δ = d_BM(K, B) − 1 ≤ δ_n
+
+ d_BM(I²K, B) − 1 ≤ p_n·δ + C_n·δ².
+
+So near the ball two steps always decrease the distance, unless K is an ellipsoid, and d_BM(I^mK, B) → 1 exponentially fast. The last assertion is Theorem 1 of the source (Fish, Nazarov, Ryabogin, Zvavitch 2011), proved there by smoothing and L² estimates. Here p₃ = 0.881, p₄ = 0.838, p_n → 3/4.
+
+*Literature.* I found neither statement: web search, the source paper, [V] (local part with another norm), S. Spektor, arXiv:2607.09412 (Sobolev spaces; the text says that the sup-norm does not suit its method).
+
+**Proof of Statement 1.** Fix a unit vector e, write τ = ⟨ξ, e⟩, and let R be the average over S^(n−1) ∩ ξ^⊥. For an integer m ≥ 2 and small ε > 0 let K have the radial function 1 + εf, f(x) = (1 − ⟨x, e⟩²)^m. For fixed m and ε → 0 these bodies tend to B in C^∞, so they are convex for small ε. From B ⊂ K ⊂ (1+ε)B we get log d_BM(K, B) ≤ ε.
 
 1. *One step.* ρ_IK = κ_(n−1)·R[(1+εf)^(n−1)] = κ_(n−1)(1 + εG(τ) + O(ε²)), where G(τ) = (n−1)·E[(1 − (1−τ²)s²)^m] and s is a coordinate of a uniformly distributed point of S^(n−2). So G(1) = n−1, G ≥ 0, and for fixed |τ| < 1 we have G(τ) → 0 as m → ∞.
 2. *Reduction to one parameter.* Let d = d_BM(IK, B). There is a positive definite A such that the largest and the smallest value of ρ_IK(ξ)²⟨Aξ, ξ⟩ on the sphere have the ratio d². The conditions a² ≤ ρ_IK²⟨Aξ, ξ⟩ ≤ b² are linear in A, so we may average A over the rotations about e: ⟨Aξ, ξ⟩ = 1 + βτ² after scaling. Since d ≤ 1 + O(ε), the values at τ = 0 and τ = 1 give β = O(ε); write β = −2εb with bounded b. Taking logarithms, log d = ε·osc(G − bτ²) + O(ε²) ≥ ε·μ_m − O(ε²), where μ_m = inf over b of osc(G − bτ²) on [0, 1].
@@ -131,4 +152,15 @@ This answers the question of slides 42–43 for convex bodies in the negative. I
 - *d_BM(K, B) ≤ 1.01*, since B ⊂ K ⊂ 1.01·B.
 - *d_BM(IK, B) > 1.013.* Here ρ_IK/π is the mean of ρ_K² over the great circle. It has the values 1.0011310, 1.0036678 and 1.0201000 at τ² = 0, 9/10 and 1 (exact rational numbers, rounded). Suppose that ρ_IK²(1+βτ²) had a ratio of at most D = 1.013² = 1.026169. The points τ² = 0 and 1 give 1+β ≥ 0.93859. Then the ratio of the values at τ² = 1 and 9/10 is at least 1.02629 > D, a contradiction.
 
-*Use.* One sentence for the sheet and for Section "What the monotone quantity does not detect" of the paper: the distance to the ball is not monotone along the orbits, even for convex bodies near the ball, although the orbits converge.
+**Proof of Statement 2.** σ is the invariant probability measure on S = S^(n−1), R as above, and h(x) = (1−x)^(−1/2).
+
+1. *Kernel of R².* If v is uniform on S ∩ ξ^⊥ and w is uniform on S ∩ v^⊥, then w has the density c_n·h(⟨ξ, w⟩²) with respect to σ. Indeed s = ⟨ξ, w⟩ is a coordinate of a uniform point of S^(n−2), with density proportional to (1−s²)^((n−4)/2), and under σ the density is proportional to (1−s²)^((n−3)/2). The constant is 1/c_n = ∫h dσ, which gives the formula with the Γ-function. So (n−1)²R²f(ξ) = A_n∫h(⟨ξ, w⟩²)f(w)dσ(w) with A_n = (n−1)²c_n.
+2. *Tangent line.* The mean of s² under σ is 1/n. Let ℓ be the tangent of the convex function h at the point 1/n. Then h − ℓ ≥ 0 and A_n∫(h−ℓ)(s²)dσ = A_n(1/c_n − h(1/n)) = p_n. In particular p_n > 0.
+3. *Splitting.* For |f| ≤ η put u(ξ) = A_n∫(h−ℓ)(⟨ξ, w⟩²)f(w)dσ(w) and q(ξ) = A_n∫ℓ(⟨ξ, w⟩²)f(w)dσ(w). Then (n−1)²R²f = u + q, |u| ≤ p_nη, |q| ≤ C_nη, and q(ξ) = ⟨Qξ, ξ⟩ on S with a symmetric matrix Q.
+4. *Two steps.* d_BM(I²K, B) depends only on the class of K modulo GL(n). So we may assume ρ_K = 1 + f with |f| ≤ η = δ/(2+δ) ≤ δ/2. Twice ρ_IL = κ_(n−1)R(ρ_L^(n−1)), with |Rg| ≤ sup|g|, gives ρ_{I²K} = const·(1 + (n−1)²R²f + O(η²)) = const·(1 + u + q + O(η²)). The ellipsoid E with ρ_E(ξ) = ⟨(1−2Q)ξ, ξ⟩^(−1/2) has ρ_E = 1 + q + O(η²). Hence ρ_{I²K}/ρ_E = const·(1 + u + O(η²)), and d_BM(I²K, B) ≤ (1 + p_nη + O(η²))/(1 − p_nη − O(η²)) ≤ 1 + p_nδ + C_nδ².
+5. *p_n < 1.* This is equivalent to g(n) := c_n²(n−1)³/(n(n−2)²) > 1. From Γ(z+1) = zΓ(z) we get c_{n+2}/c_n = (n−1)²/(n(n−2)), so g(n+2)/g(n) = (n−1)(n+1)³/(n³(n+2)) = 1 − (2n+1)/(n³(n+2)) < 1. Since g(n) → 1 as n → ∞, g(n) > 1 for all n ≥ 3.
+6. *Iteration.* For small δ the right side is at most (1+p_n)δ/2; so d_BM(I^(2j)K, B) → 1 exponentially, and odd steps follow from the inequality in Statement 1. ∎
+
+*Numerical test* (random bodies of revolution, not part of the proof): the largest ratio of log d_BM after two steps to its value before was 0.65 for n = 3, 0.46 for n = 4 and 0.26 for n = 6 (bodies with log d_BM up to 1.5); after one step it came up to 1.9, 2.9 and 4.8. Far from the ball Statement 2 should fail for star bodies: for the ball in ℝ³ with a thin spike of length D and width D^(−4/3) a rough computation gives d_BM(I²K, B) of the order D^(4/3). So it does not answer the open question about star-body orbits. For convex bodies the inequality d_BM(I²K, B) < d_BM(K, B) held in all tests, also far from the ball (cylinder, double cone and 40 random bodies of revolution in each of the dimensions 3, 4, 5, 8; largest ratio of the logarithms 0.58). Whether it holds for all symmetric convex bodies is open; this would be the correct form of the hope of 2010.
+
+*Use.* A short note, or an addition to the paper `intersection-twisted` (Section "What the monotone quantity does not detect", and a new short proof of the local theorem that Theorems C and D use), after an independent check.
