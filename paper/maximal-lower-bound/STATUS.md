@@ -16,7 +16,7 @@ The version before: `main.tex` md5 `a0eaa2dd77b6a217892f3ca617d80e40`, `main.pdf
   author line "Curated by Paata Ivanisvili".
 - Paper audit 1 (AUDIT_paper_1.md): PASS WITH MINOR REVISIONS (6 required items, 6 optional suggestions).
 - Paper audit 2 (AUDIT_paper_2.md): PASS WITH MINOR REVISIONS (5 required items, 7 optional suggestions).
-- **Revisions applied, awaiting confirmation by both auditors** (2026-12-06; details and line numbers in REVISIONS.md).
+- (History) **Revisions applied, awaiting confirmation by both auditors** (2026-12-06; details and line numbers in REVISIONS.md).
   - All required items of both audits are applied, overlapping items once. They are: 'Our near-extremizers'; the attribution order
     (l. 61); the poster cited as the archived copy of 2015-08-11, undated (PDF dated April 2015), label [IJNP]; 'almost every'
     coordinate line, in an averaged sense (l. 106); an integer K ≥ 2 (l. 314); the explicit p-dependent rate (l. 318) and 'for each

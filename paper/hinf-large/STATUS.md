@@ -155,7 +155,7 @@ audit 2); only Appendix A refers to it.
 |---|---|---|---|---|
 | Paper audit 1 (`AUDIT_paper_1.md`, completed 2026-12-08 02:40 UTC) | version 0 (md5 27a3b64e…, 4edc9258…) | PASS WITH FIXES | M1–M4 (math), S1–S3 (scope) | all applied in revision 1 |
 | Paper audit 2 (`AUDIT_paper_2.md`) | version 0 (md5 27a3b64e…, 4edc9258…) | PASS WITH FIXES | M1, S1–S4, C1–C4, P1, the two `STATUS.md` rows | all applied in revision 1 |
-| Revision 1 (`REVISIONS.md`) | `main.tex` 35372423…, `main.pdf` 8abef5bc…, 15 pp. | — | — | awaiting confirmation |
+| Revision 1 (`REVISIONS.md`) | `main.tex` 35372423…, `main.pdf` 8abef5bc…, 15 pp. | — | — | (History) awaiting confirmation; both confirmed, see below |
 
 - In three places the two audits address the same passage, and their texts are merged:
   - Remark 6.2 (audit 1 M3, audit 2 M1);

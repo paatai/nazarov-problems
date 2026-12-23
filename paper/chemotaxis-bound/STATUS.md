@@ -1125,7 +1125,7 @@ with empty standard error.
   - Also proved: the radial half-time bound τ_C > L²/(82γ).
   - Verified in targets/chemotaxis-bound/AUDIT.md.
 - **Paper.** main.tex / main.pdf (13 pp.), "On γ-uniform L^∞ bounds for a Fokker–Planck flow arising in chemotaxis-enhanced reactions", author line "Curated by Paata Ivanisvili". The code, commands and outputs for the numerics are in code/.
-- **Audits.** audit 1: PASS WITH MINOR REVISIONS; audit 2: PASS WITH MINOR REVISIONS; revisions applied, awaiting confirmation.
+- **Audits.** audit 1: PASS WITH MINOR REVISIONS; audit 2: PASS WITH MINOR REVISIONS; revisions applied, (History) awaiting confirmation.
 - **Revisions.** REVISIONS.md.
 - Paper audit 2 re-review: **PASS** (2026-12-06 05:57 PT); optional nits: Table 2 (10⁵,1), δ=0.3 entry 0.6145 vs 0.6144 over the exact window;
   '(solver (I))' in the peak-window sentence; README.txt links to targets/ files. Paper audit 1 re-review: **PASS** (2026-12-06 06:28 PT).

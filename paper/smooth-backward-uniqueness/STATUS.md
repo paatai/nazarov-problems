@@ -50,7 +50,7 @@ after the first two paper audits, and the md5 values listed there predate the au
 - Revisions: all required items of both audits and all optional items except audit 1 O1 (the source-line locator of the quotation,
   kept because the brief specifies it) are applied; see REVISIONS.md. No statement was changed; the only change to a proof is
   Lemma 5.1 (M + η, η → 0).
-- Status: **revisions applied, awaiting confirmation by both auditors**.
+- (History) Status: **revisions applied, awaiting confirmation by both auditors**.
 - Paper audit 2 re-review: **PASS** (2026-12-06 08:23 PT). Paper audit 1 re-review: **PASS** (2026-12-06 08:30 PT; Agmon–Nirenberg locators confirmed: [AN1, Thm 1.1] and Ch. IV, Thm 4.4).
 - Status: **FINAL** (passed two independent paper audits).
 

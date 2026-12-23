@@ -18,7 +18,7 @@ passes. The log has no errors, warnings, overfull or underfull boxes, or undefin
 line is the last line before the bibliography. The paper names no company, lab or software agent anywhere else. A scan of every
 file in this folder for company, lab and product names found nothing else.
 **Status.** Draft complete (2026-12-06 14:05 PT). Both paper audits: PASS WITH MINOR REVISIONS.
-**Revisions applied (2026-12-06 15:24 PT), awaiting confirmation by both auditors.** See `REVISIONS.md`.
+(History; confirmed later, see the end of this file) **Revisions applied (2026-12-06 15:24 PT), awaiting confirmation by both auditors.** See `REVISIONS.md`.
 
 ## Problem addressed
 F. L. Nazarov, "К теоремам Турана, Амрейна–Бертье и Зигмунда" (On the theorems of Turán, Amrein–Berthier and Zygmund),

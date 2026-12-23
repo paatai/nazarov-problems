@@ -14,7 +14,7 @@
   `pdfinfo` reports Author "Curated by Paata Ivanisvili" and an empty Creator and Producer.
 - **Build:** three pdflatex passes. The log has no warnings, no overfull or underfull boxes and no undefined references. Auxiliary
   files and `__pycache__` were removed. Every file in this folder is < 1 MB (largest: `main.pdf`, 418 KB).
-- **Status:** **revisions applied, awaiting confirmation by both auditors.** Both paper audits returned PASS WITH MINOR REVISIONS. All
+- (History; confirmed later, see the end of this file) **Status:** **revisions applied, awaiting confirmation by both auditors.** Both paper audits returned PASS WITH MINOR REVISIONS. All
   required changes and most optional ones are applied. `REVISIONS.md` records, item by item, what each auditor asked and what was done.
 
 ## Contents and status of the results
