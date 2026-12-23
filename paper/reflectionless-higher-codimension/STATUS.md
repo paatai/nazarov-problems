@@ -4,6 +4,14 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
+## Version 1.1 (20:49 PT, 22 December 2026): a note on later partial results; the paper stays FINAL
+
+A dated note at the end of Section 1.7 states the partial results of the later paper `paper/reflectionless-first-variation` for all pairs 2 ≤ n < d: stationary supports, locally finite unions of convex polyhedra, closed C² submanifolds with mean curvature in Lⁿ, infinite first variation near singular points, conical measures. The question of Jaye and Nazarov stays open for 2 ≤ n ≤ d−2; N051 and N052 stay partial.
+No theorem, proof or number of a statement changed. The author line is unchanged. The first page carries no version line. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.1".
+Acknowledgments: standard acknowledgment sentence.
+22 pages. `main.tex` md5 `e11aa522f815d3ee2e01cee239c16bd4`, `main.pdf` md5 `7057acd1bbd7b7c95b1b185a1687b263`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull boxes; only `main.tex` and `main.pdf` were copied here.
+The version before: `main.tex` md5 `6c44dd35d8df12f56497da89d95ffb22`, `main.pdf` md5 `90ac4dd5044b7ff20e9e5ac77a18d5b2`; its record follows.
+
 Tuesday 22 December 2026, 06:37 PT.
 
 - **Title:** Ahlfors–David regular reflectionless measures in codimension at least two. 22 pages, `amsart`, 36 references.
