@@ -63,7 +63,7 @@ problems:
   - unconditional bases
   - Hilbert transform
   recorded: '2026-12-21 15:39 PT'
-  recorded_commit: '9b3851cb'
+  recorded_commit: 'c068ccd1'
 - id: N003
   slug: matrix-jones-factorization-and-rubio-de-francia
   title: matrix Jones factorization and Rubio de Francia extrapolation
@@ -864,7 +864,7 @@ problems:
   - zigzag martingales
   - subaffine functions
   recorded: '2026-12-22 01:07 PT'
-  recorded_commit: '86d6493b'
+  recorded_commit: 'c068ccd1'
 - id: N027
   slug: a-bellman-function-for-the-weighted-weak-type-es
   title: a Bellman function for the weighted weak-type estimate (sharp supersolution; Monge–Ampère problem for \(\mathbf B_Q\))
@@ -1032,7 +1032,7 @@ problems:
   - superharmonic functions
   - fixed points
   recorded: '2026-12-22 05:03 PT'
-  recorded_commit: '6465d9df'
+  recorded_commit: 'c068ccd1'
 - id: N030
   slug: the-matrix-a-2-conjecture-linear-bound-for-czos
   title: the matrix \(A_2\) conjecture (linear bound for CZOs on \(L^2(W)\))
@@ -1076,7 +1076,7 @@ problems:
   - dyadic harmonic analysis
   - positive operators
   recorded: '2026-12-07 04:26 PT'
-  recorded_commit: '31a3f93'
+  recorded_commit: 'c068ccd1'
 - id: N032
   slug: does-scalar-sparse-domination-imply-convex-body
   title: does scalar sparse domination imply convex body domination?
@@ -1616,7 +1616,7 @@ problems:
   - cut-off functions
   - Cotlar inequality
   recorded: '2026-12-22 05:38 PT'
-  recorded_commit: '5ecb7404'
+  recorded_commit: 'c068ccd1'
 - id: N050
   slug: rectifiability-from-a-bounded-n-riesz-transform
   title: Rectifiability from a bounded \(n\)-Riesz transform in codimension > 1, non-AD-regular version
@@ -1944,7 +1944,7 @@ problems:
   - three-point kernels
   - area of a triangle
   recorded: '2026-12-22 09:03 PT'
-  recorded_commit: 'ca56f2ac'
+  recorded_commit: 'c068ccd1'
 - id: N057
   slug: integer-dimensional-analogue-is-the-girela-sarri
   title: 'Integer-dimensional analogue: is the Girela-Sarrión \(\beta\)-condition necessary?'
@@ -2038,7 +2038,7 @@ problems:
   - rotational symmetry
   - Jaye-Nazarov-Tolsa
   recorded: '2026-12-08 05:35 PT'
-  recorded_commit: '94a3ad7'
+  recorded_commit: 'c068ccd1'
 - id: N060
   slug: full-description-of-reflectionless-measures-for
   title: Full description of reflectionless measures for \(R^s\), \(s\in(d-1,d)\), without the growth condition
@@ -2232,7 +2232,7 @@ problems:
   - complex dynamics
   - attracting fixed points
   recorded: '2026-12-22 00:51 PT'
-  recorded_commit: '54cb8c8b'
+  recorded_commit: 'c068ccd1'
 - id: N065
   slug: en-z-8-3
   title: $\mathbb EN_z=8/3$
@@ -2264,7 +2264,7 @@ problems:
   - Palm measure
   - gravitational allocation
   recorded: '2026-12-05 23:31 PT'
-  recorded_commit: '8d89eb6'
+  recorded_commit: 'c068ccd1'
 - id: N066
   slug: tails-of-the-number-n-z-of-neighbouring-basins
   title: Tails of the number $N_z$ of neighbouring basins
@@ -2385,7 +2385,7 @@ problems:
   - conformal mapping
   - realisation with positive probability
   recorded: '2026-12-22 01:17 PT'
-  recorded_commit: '5ecb7404'
+  recorded_commit: 'c068ccd1'
 - id: N069
   slug: skeletons-realized-for-n-uniform-points-on-the-s
   title: Skeletons realized for $N$ uniform points on the sphere
@@ -2526,7 +2526,7 @@ problems:
   - Besov spaces
   - L^p test functions
   recorded: '2026-12-06 03:53 PT'
-  recorded_commit: '2994394'
+  recorded_commit: 'c068ccd1'
 - id: N073
   slug: zeros-as-weakly-correlated-perturbations-of-the
   title: Zeros as weakly correlated perturbations of the lattice
@@ -2663,7 +2663,7 @@ problems:
   - specific relative entropy
   - overcrowding
   recorded: '2026-12-22 02:36 PT'
-  recorded_commit: '1ed2f29a'
+  recorded_commit: 'c068ccd1'
 - id: N077
   slug: tsirelson-s-moderate-deviations-under-the-natura
   title: Tsirelson's moderate deviations under the natural condition $t/r\to0$
@@ -2739,7 +2739,7 @@ problems:
   - overcrowding
   - Fock space
   recorded: '2026-12-22 03:52 PT'
-  recorded_commit: 'e8fa5644'
+  recorded_commit: 'c068ccd1'
 - id: N079
   slug: range-of-gaussian-taylor-series-in-the-critical
   title: Range of Gaussian Taylor series in the critical regime (Question 1.4)
@@ -2802,7 +2802,7 @@ problems:
   - random analytic functions
   - Hadamard gaps
   recorded: '2026-12-21 23:20 PT'
-  recorded_commit: '7df2aecb'
+  recorded_commit: 'c068ccd1'
 - id: N081
   slug: remove-the-loss-in-the-local-asymmetry-bound-on
   title: Remove the $\sqrt{\log\log\lambda}$ loss in the local asymmetry bound on smooth surfaces
@@ -2899,7 +2899,7 @@ problems:
   - Bessel functions
   - doubling exponent
   recorded: '2026-12-21 15:36 PT'
-  recorded_commit: '2a9abd79'
+  recorded_commit: 'c068ccd1'
 - id: N084
   slug: optimal-lower-bound-for-vol-u-0-in-terms-of-doub
   title: Optimal lower bound for $\operatorname{Vol}\{u>0\}$ in terms of doubling for harmonic functions, $n\ge3$ (and asymmetry of eigenfunctions in dimension $\ge3$)
@@ -3044,7 +3044,7 @@ problems:
   - Gaussian random fields
   - Nazarov–Sodin theory
   recorded: '2026-12-22 03:10 PT'
-  recorded_commit: 'adae035d'
+  recorded_commit: 'c068ccd1'
 - id: N088
   slug: variance-bn-2-and-gaussian-fluctuations-of-n-f-n
   title: Variance $\sim bn^2$ and Gaussian fluctuations of $N(f_n)$ (Bogomolny–Schmit)
@@ -3277,7 +3277,7 @@ problems:
   - spherical harmonics
   - Gaussian random fields
   recorded: '2026-12-22 05:15 PT'
-  recorded_commit: '71ad6e1b'
+  recorded_commit: 'c068ccd1'
 - id: N093
   slug: is-the-nodal-domain-containing-the-origin-a-s-of
   title: Is the nodal domain containing the origin a.s. of finite volume? Tails of $\operatorname{vol}(G_0)$
@@ -3398,7 +3398,7 @@ problems:
   - Kac–Rice formula
   - Stein's method
   recorded: '2026-12-22 06:06 PT'
-  recorded_commit: '9e22dff9'
+  recorded_commit: 'c068ccd1'
 - id: N095
   slug: exponential-concentration-of-the-number-of-nodal
   title: Exponential concentration of the number of nodal components
@@ -3455,7 +3455,7 @@ problems:
   - real algebraic curves
   - spectral measures
   recorded: '2026-12-22 07:12 PT'
-  recorded_commit: '971c46da'
+  recorded_commit: 'c068ccd1'
 - id: N096
   slug: order-of-growth-of-var-n-f-n-bogomolny-schmit-n
   title: 'Order of growth of $\operatorname{Var}N(f_n)$ (Bogomolny–Schmit: $n^{2\pm\epsilon}$)'
@@ -3919,7 +3919,7 @@ problems:
   - Banach-Mazur distance
   - dynamics of convex body operators
   recorded: '2026-12-07 12:28 PT'
-  recorded_commit: 'fda7d323'
+  recorded_commit: 'c068ccd1'
 - id: N108
   slug: fixed-points-of-the-projection-body-operator
   title: fixed points of the projection body operator
@@ -4019,7 +4019,7 @@ problems:
   - binary forms
   - real-analytic bodies
   recorded: '2026-12-22 03:35 PT'
-  recorded_commit: 'a22b8a4f'
+  recorded_commit: 'c068ccd1'
 - id: N110
   slug: constant-maximal-sections-together-with-constant
   title: constant maximal sections together with constant projections
@@ -4259,7 +4259,7 @@ problems:
   - zonoid
   - Monge–Ampère equation
   recorded: '2026-12-22 14:12 PT'
-  recorded_commit: '2ae22f06'
+  recorded_commit: 'c068ccd1'
 - id: N115
   slug: gardner-s-problem-7-6-uniqueness
   title: Gardner's Problem 7.6 (uniqueness)
@@ -4304,7 +4304,7 @@ problems:
   - Nash–Moser theorem
   - local uniqueness near the ball
   recorded: '2026-12-22 14:12 PT'
-  recorded_commit: '0876cc7a'
+  recorded_commit: 'c068ccd1'
 - id: N116
   slug: the-planar-barker-larman-problem
   title: the planar Barker–Larman problem
@@ -4424,7 +4424,7 @@ problems:
   - Fourier mean bodies
   - stability of sharp inequalities
   recorded: '2026-12-22 09:02 PT'
-  recorded_commit: '0c97d299'
+  recorded_commit: 'c068ccd1'
 - id: N119
   slug: the-sharp-constant-d-n-for-c-c-in-higher-dimensi
   title: the sharp constant D_n for c(Ω) − c(∂Ω) in higher dimensions
@@ -4612,7 +4612,7 @@ problems:
   - planar convex geometry
   - Radon curves
   recorded: '2026-12-22 00:54 PT'
-  recorded_commit: '2348306b'
+  recorded_commit: 'c068ccd1'
 - id: N124
   slug: a-continuum-of-affinely-inequivalent-non-ellipti
   title: a continuum of affinely inequivalent non-elliptic solutions
@@ -4691,7 +4691,7 @@ problems:
   - HCIZ integral
   - quasipolynomials
   recorded: '2026-12-22 06:42 PT'
-  recorded_commit: '71ad6e1b'
+  recorded_commit: 'c068ccd1'
 - id: N126
   slug: level-sets-of-cauchy-integrals-of-measures-proje
   title: 'Level sets of Cauchy integrals of measures: projections and capacity'
@@ -4756,7 +4756,7 @@ problems:
   - Hilbert cubes
   - random sets
   recorded: '2026-12-22 07:22 PT'
-  recorded_commit: 'cdbd8933'
+  recorded_commit: 'c068ccd1'
 - id: N128
   slug: havin-s-question-log-integrability-for-zygmund-l
   title: 'Havin''s question: log-integrability for Zygmund-lacunary spectra'
@@ -5121,7 +5121,7 @@ problems:
   - random phases
   - circular partial sums
   recorded: '2026-12-07 00:17 PT'
-  recorded_commit: '8429a6e'
+  recorded_commit: 'c068ccd1'
 - id: N138
   slug: littlewood-type-l-inequality-for-1-separated-rea
   title: Littlewood-type L¹ inequality for 1-separated real frequencies on an interval of length exactly 1
@@ -5384,7 +5384,7 @@ problems:
   - Markov inequality
   - Bernstein degree
   recorded: '2026-12-21 00:48 PT'
-  recorded_commit: 'b86acbec'
+  recorded_commit: 'c068ccd1'
 - id: N144
   slug: calculus-of-the-bang-degree
   title: Calculus of the Bang degree
@@ -5429,7 +5429,7 @@ problems:
   - Wronskian
   - Bernstein degree
   recorded: '2026-12-22 00:22 PT'
-  recorded_commit: '5ecb7404'
+  recorded_commit: 'c068ccd1'
 - id: N145
   slug: invariance-of-the-bang-degree-under-real-analyti
   title: Invariance of the Bang degree under real-analytic diffeomorphisms
@@ -5462,7 +5462,7 @@ problems:
   - Faà di Bruno formula
   - Dales–Davie algebras
   recorded: '2026-12-22 00:22 PT'
-  recorded_commit: '5ecb7404'
+  recorded_commit: 'c068ccd1'
 - id: N146
   slug: level-sets-of-logarithmic-potentials-and-the-ide
   title: Level sets of logarithmic potentials and the "ideal" bound |E|^c
@@ -5491,7 +5491,7 @@ problems:
   - potential theory
   - counterexample
   recorded: '2026-12-08 13:05 PT'
-  recorded_commit: 'c4f4405'
+  recorded_commit: 'c068ccd1'
   paper: sublevel-logarithmic-potentials
 - id: N147
   slug: disc-version-with-capacity
@@ -5522,7 +5522,7 @@ problems:
   - Green capacity
   - quasianalytic functions
   recorded: '2026-12-21 23:47 PT'
-  recorded_commit: '5ecb7404'
+  recorded_commit: 'c068ccd1'
 - id: N148
   slug: constructive-proof-and-sharp-quantitative-form-o
   title: Constructive proof and sharp quantitative form of Beurling's theorem
@@ -5676,7 +5676,7 @@ problems:
   - Paley-Wiener spaces
   - logarithmic integral
   recorded: '2026-12-22 03:38 PT'
-  recorded_commit: '80b6df4c'
+  recorded_commit: 'c068ccd1'
 - id: N151
   slug: real-variable-proof-of-the-beurling-malliavin-en
   title: Real-variable proof of the Beurling–Malliavin "energy" theorem
@@ -5720,7 +5720,7 @@ problems:
   - Paley-Wiener spaces
   - dyadic decomposition
   recorded: '2026-12-22 00:19 PT'
-  recorded_commit: 'bb0a8e3c'
+  recorded_commit: 'c068ccd1'
 - id: N152
   slug: does-the-set-of-respectable-matrix-functions-hav
   title: Does the set of respectable matrix functions have nonempty interior in L^p?
@@ -6440,7 +6440,7 @@ problems:
   - inner functions
   - Oleinik condition
   recorded: '2026-12-07 06:48 PT'
-  recorded_commit: '367c7ac'
+  recorded_commit: 'c068ccd1'
 - id: N171
   slug: continuity-at-t-0-in-h-r-0-r-12-for-the-critical
   title: Continuity at $t=0$ in $H^r$, $0<r<\frac12$, for the critical fractal Burgers equation
@@ -6617,7 +6617,7 @@ problems:
   - lower bounds
   - parabolic PDE
   recorded: '2026-12-06 02:33 PT'
-  recorded_commit: 'a320335'
+  recorded_commit: 'c068ccd1'
 - id: N179
   slug: free-l-1-l-bound-for-the-fokker-planck-flow-with
   title: $\gamma$-free $L^1\to L^\infty$ bound for the Fokker–Planck flow with the flat-top logarithmic potential
@@ -6643,7 +6643,7 @@ problems:
   - heat kernel bounds
   - counterexample
   recorded: '2026-12-06 02:33 PT'
-  recorded_commit: 'a320335'
+  recorded_commit: 'c068ccd1'
 - id: N180
   slug: bounded-decaying-solutions-of-ax-x-g-x-that-are
   title: Bounded decaying solutions of $(Ax)'=-x+\mathcal G(x)$ that are not small in $H^1$
@@ -6727,7 +6727,7 @@ problems:
   - real-analytic nonlinearities
   - Boltzmann equation
   recorded: '2026-12-22 01:52 PT'
-  recorded_commit: 'ed801113'
+  recorded_commit: 'c068ccd1'
 - id: N182
   slug: can-backward-uniqueness-fail-for-lipschitz-g-wit
   title: Can backward uniqueness fail for Lipschitz $\mathcal G$ with small Lipschitz constant?
@@ -6806,7 +6806,7 @@ problems:
   - exponential convergence
   - Conley index
   recorded: '2026-12-22 08:11 PT'
-  recorded_commit: '208b2419'
+  recorded_commit: 'c068ccd1'
 - id: N184
   slug: busemann-petty-problem-in-4
   title: Busemann–Petty problem in ℝ^4
@@ -6909,7 +6909,7 @@ problems:
   - unbiased estimation
   - likelihood ratios
   recorded: '2026-12-22 10:05 PT'
-  recorded_commit: '62f90187'
+  recorded_commit: 'c068ccd1'
 - id: N187
   slug: uniformly-bounded-orthonormal-basis-of-span-e-i
   title: Uniformly bounded orthonormal basis of span{e^{iξ_j x}} after a perturbation of the inner product
@@ -6950,7 +6950,7 @@ problems:
   - Olevskii absorption
   - Nikolskii inequality
   recorded: '2026-12-22 00:22 PT'
-  recorded_commit: '96316b14'
+  recorded_commit: 'c068ccd1'
 - id: N188
   slug: dimension-of-convolutions-of-arbitrary-self-simi
   title: Dimension of convolutions of arbitrary self-similar measures (correlation dimension)
@@ -7629,7 +7629,7 @@ problems:
   - Hermite functions
   - two-point inequality
   recorded: '2026-12-06 11:07 PT'
-  recorded_commit: '26a856d'
+  recorded_commit: 'c068ccd1'
 - id: N205
   slug: sharp-constant-in-the-l-p-poincar-inequality-on
   title: Sharpness of the constant s_{p'} in the L^p Poincaré inequality on the cube, 1 < p < 2
@@ -7659,7 +7659,7 @@ problems:
   - real interpolation
   - Bellman function
   recorded: '2026-12-21 22:49 PT'
-  recorded_commit: '20496663'
+  recorded_commit: 'c068ccd1'
 - id: N206
   slug: sharp-l-poincar-constant-2-on-the-hamming-cube
   title: Sharp L¹ Poincaré constant √(2/π) on the Hamming cube
@@ -7786,7 +7786,7 @@ problems:
   - martingales
   - supersolutions
   recorded: '2026-12-06 23:13 PT'
-  recorded_commit: '822c861'
+  recorded_commit: 'c068ccd1'
 - id: N210
   slug: exponentially-many-maximal-self-avoiding-paths-n
   title: Exponentially many maximal self-avoiding paths (non-directed case)
@@ -7855,7 +7855,7 @@ problems:
   - exponential moments
   - random environment
   recorded: '2026-12-08 13:40 PT'
-  recorded_commit: '29a7028'
+  recorded_commit: 'c068ccd1'
 - id: N212
   slug: weissler-s-conjecture-on-the-hamming-cube-comple
   title: Weissler's conjecture on the Hamming cube (complex hypercontractivity, p < q)
@@ -7974,7 +7974,7 @@ problems:
   - negative moments
   - Poisson environment
   recorded: '2026-12-22 01:52 PT'
-  recorded_commit: 'e8fa5644'
+  recorded_commit: 'c068ccd1'
 - id: N215
   slug: factorization-formula-in-the-fully-continuous-se
   title: Factorization formula in the fully continuous setting
@@ -8021,7 +8021,7 @@ problems:
   - Poisson environment
   - rate of convergence
   recorded: '2026-12-22 03:48 PT'
-  recorded_commit: 'e8fa5644'
+  recorded_commit: 'c068ccd1'
 - id: N216
   slug: tails-of-ln-z-and-growth-of-the-moments-of-z
   title: Tails of Φ = −ln Z^∞ and growth of the moments of Z^∞
@@ -8079,7 +8079,7 @@ problems:
   - p-harmonic functions
   - random updates
   recorded: '2026-12-05 23:46 PT'
-  recorded_commit: 'f06984b'
+  recorded_commit: 'c068ccd1'
 - id: N218
   slug: convergence-time-to-the-p-harmonic-extension-wit
   title: Convergence time to the p-harmonic extension with boundary
@@ -8271,7 +8271,7 @@ problems:
   - quasi-periodic sets
   - superlevel sets of Hölder functions
   recorded: '2026-12-22 03:29 PT'
-  recorded_commit: '6465d9df'
+  recorded_commit: 'c068ccd1'
 - id: N224
   slug: weak-type-lipschitz-estimate-for-operator-functi
   title: Weak-type Lipschitz estimate for operator functions (Nazarov–Peller conjecture)
@@ -8542,7 +8542,7 @@ problems:
   - Bohr almost periodicity
   - F. and M. Riesz theorem
   recorded: '2026-12-08 14:53 PT'
-  recorded_commit: '0c078bd'
+  recorded_commit: 'c068ccd1'
 - id: N232
   slug: the-salem-ingham-inequality-in-l-p-0-p-2-for-spe
   title: The Salem (Ingham) inequality in L^p, 0<p<2, for spectra with huge gaps

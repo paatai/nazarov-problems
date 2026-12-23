@@ -13,7 +13,7 @@ nu2, nu4, nu6 = 1 / m, 3 / (m * (n + 1)), 15 / (m * (n + 1) * (n + 3)); CR = nu4
 JZ = {6: 4.4934, 7: 5.1356, 8: 5.7634, 9: 6.3801, 10: 6.9879}[n]; W1 = SI(n - 2, math.pi); CN = W1 / SI(n - 3, math.pi)
 i = src.index("    def ub(q, f, fs=0.0"); j = src.index("    # ------------------------------------------------------------ tables"); UBSRC = src[i:j]
 i = src.index("    def ext(q, co, S"); j = src.index("    # ------------------------------------------------------------ the cell"); EXTSRC = src[i:j]
-OPT = dict(C1=None, two=True, w7=1.0, y1=1.0, ys=1.15, x0=1.2, xt=1.6, sl=(n + 2) / m)
+OPT = dict(C1=None, m4=False, two=True, w7=1.0, y1=1.0, ys=1.15, x0=1.2, xt=1.6, sl=(n + 2) / m)
 _th = (np.arange(200000) + .5) / 200000 * math.pi / 2; _w = np.sin(_th) ** (n - 2); _w /= _w.sum(); _c2 = np.cos(_th) ** 2
 def mom(p, la, tau): return float(_w @ (la + n * tau * _c2) ** (p / 2)) * (1 + 1e-7)
 _dl = lambda l: math.comb(n + l - 1, l) - math.comb(n + l - 3, l - 2)
@@ -46,6 +46,7 @@ class Cell:
         gb = Gcol("G", q.shi, q.x0b, q.X1); ga = Gcol("Ga", q.slo, q.x0a, q.Xa); q.dGv = np.maximum.accumulate(np.maximum(gb - ga, 0)) + 1e-9
         for nm, g_ in (("Wa", "Ga"), ("Wb", "G")): j_ = q.ix[g_]; col(nm, c ** k - B[j_], k * c ** (k - 1) - B1[j_], k * (k - 1) * v ** (k - 2) + abs(B2[j_]))
         col("Wt", far * (c ** k - X1 ** k), far * k * c ** (k - 1), far * k * (k - 1) * v ** (k - 2))
+        for j_, X_ in enumerate(q.XL): col("I%d" % j_, (u >= X_ * (1 - 1e-14)) * 1.0, 0 * c, 0 * c)
         q.B, q.B1, q.B2 = np.array(B).T, np.array(B1).T, np.array(B2).T; q.nb = q.B.shape[1]; q.far = far; q.H = []; q.fa = (u >= q.x0a * (1 - 1e-14)) * 1.0; q.dG = q.dGv * q.fa
         q.gi = np.unique(np.r_[np.arange(0, len(c), 7)[c[::7] < 1.45], np.arange(0, len(c), 30), np.searchsorted(c, np.r_[.955, 1.0, 1.05])]); jn = np.searchsorted(u, jp); q.gi = np.unique(np.r_[q.gi, jn, jn - 1, 0, 1, len(c) - 1, len(c) - 2]); q.gi = q.gi[(q.gi >= 0) & (q.gi < len(c))]
         A = q.add; A({"Ga": 1, n: -hi(lb)}); A({"G": -1, n: lo(la)}); A({"Wb": 1, n: -hi(t2)}); A({"Wa": -1, n: lo(t1)}); A({n: 1, 0: -q.Nb}); bb = OPT.get('b'); (A({"Wt": 1, n: -bb[1]}), A({"Wt": -1, n: bb[0]})) if bb else None; A({n: -1, 0: Na}); lam = lb + t2; q.smax = hi(mp.sqrt(Lp) / Na)
@@ -212,12 +213,21 @@ def run(la, lb, t1, t2, Na, Nb, p, rr=.8, tf=.03, x0=None):
     q = Cell(la, lb, t1, t2, Na, Nb, rr, tf * max(la + t1 - 1, .005), x0); o = q.ub(q.co({n: 1}), tag="N1")
     if o[0] == -np.inf: return "empty", 0.0, p, q
     if not np.isfinite(o[0]): return "fail", 0.0, p, q
-    q.N1 = min(o[0], q.Nb); q.yp = np.maximum(abs(q.u ** m - 1), abs(q.v ** m - 1)) ** (n / m) * (1 + 1e-12); ex_, st_ = q.ypow(n / m); q.B7 = max(q.ub(np.zeros(q.nb), st_, ex=ex_, tag='B7', tries=5, tol=1e-3)[0], 1e-6); q.tables(); q.parts(); s, v, p2 = q.solve(p); q.plain = (s, float(v))
+    q.N1 = min(o[0], q.Nb); q.yp = np.maximum(abs(q.u ** m - 1), abs(q.v ** m - 1)) ** (n / m) * (1 + 1e-12)
+    if OPT.get('m4'):
+        z = np.zeros(q.nb); base = len(q.H)
+        for it in range(2):
+            mx = [min(1.0, max(q.ub(z, (q.u >= X * (1 - 1e-14)) * 1.0, tries=2, tol=1e-3)[0], 1e-9)) for X in q.XL]; q.H = q.H[:base]
+            for j in range(1, len(q.XL)):
+                for i in range(max(0, j - 9), j):
+                    if q.XL[i] > q.r and mx[j] > 1e-8: sl = enl(mx[j], math.acos(q.r / q.XL[j]) - math.acos(q.r / q.XL[i]) - 1e-12) / mx[j] * (1 - 1e-12); f_ = 1 / max(1.0, sl / 4); q.add({"I%d" % j: sl * f_, "I%d" % i: -f_})
+        q.rec['m4'] = (mx[0], mx[len(mx) // 2])
+    ex_, st_ = q.ypow(n / m); q.B7 = max(q.ub(np.zeros(q.nb), st_, ex=ex_, tag='B7', tries=5, tol=1e-3)[0], 1e-6); q.tables(); q.parts(); s, v, p2 = q.solve(p); q.plain = (s, float(v))
     if s in ("D1", "F", "empty") or not BR[0]: return s, float(v), p2, q
     best = (s, float(v), p2, q); old = OPT['y1'], OPT['ys']; law = getattr(q, 'law', None); x = q.c / q.shi; top = 1.0
     if law is not None: I = np.nonzero((law > .02) & (x < 1.12))[0]; top = float(x[I].max()) if len(I) else 1.0
     for y1 in (max(1.01, top + .012), max(1.01, top + .05)):
-        OPT['y1'], OPT['ys'] = y1, y1 + .12; q2 = Cell(la, lb, t1, t2, Na, Nb, rr, tf * max(la + t1 - 1, .005), x0); q2.N1, q2.yp, q2.B7 = q.N1, np.maximum(abs(q2.u ** m - 1), abs(q2.v ** m - 1)) ** (n / m) * (1 + 1e-12), q.B7; q2.tables(); q2.parts(); q2.plain = q.plain
+        OPT['y1'], OPT['ys'] = y1, y1 + .12; q2 = Cell(la, lb, t1, t2, Na, Nb, rr, tf * max(la + t1 - 1, .005), x0); q2.H = list(q.H); q2.N1, q2.yp, q2.B7 = q.N1, np.maximum(abs(q2.u ** m - 1), abs(q2.v ** m - 1)) ** (n / m) * (1 + 1e-12), q.B7; q2.tables(); q2.parts(); q2.plain = q.plain
         if q2.levels():
             s, v, p3 = q2.solve(p2, True)
             if s in ("D1", "F", "empty") or v > best[1]: best = (s + "b", float(v), p3, q2)

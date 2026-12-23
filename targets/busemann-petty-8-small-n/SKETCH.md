@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # SKETCH: Problem 8 of Busemann and Petty (N113) in small dimensions
 
-Last change: 22 December 2026, 16:40 PT. Notation: `constructor_A2.md`, Section 1 and 3.
+Last change: 22 December 2026, 16:30 PT. Notation: `constructor_A2.md`, Section 1 and 3.
 
 ## State
 
