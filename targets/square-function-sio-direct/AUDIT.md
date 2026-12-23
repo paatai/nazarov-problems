@@ -39,7 +39,7 @@ Part 3 has the same consequences for N037, N041, N045, N050, N056: `targets/ries
 | `blind_reconstruction_A.md` | 9e851169d26e81d038c8041572481c2f | proofs final 03:23 PT; the file with hints was not opened. The version read for this record had md5 388daf5fec81eddcf0975921b639318b; after it only the descriptions of the numerical checks and the literature paragraph were changed (03:42 PT) |
 | `code_A/`, `code_audit_A/`, `code_blind_A/` | | numerical checks; no proof depends on them |
 
-Not part of Part 1: `constructor_A2.md`, `constructor_A3.md` (s > 1, see Part 2), `LEAD_null_forms.md`, `NOTE.md`, `SKETCH*.md`.
+Not part of Part 1: `constructor_A2.md`, `constructor_A3.md` (s > 1, see Part 2), `LEAD_null_forms.md`, `NOTE.md`, `SKETCH*.md`. Point 9 of the errata in `constructor_A.md` ("has not been audited", "proves no implication of the source for s > 1") speaks of an earlier version of `constructor_A2.md` and is outdated: Part 2 has the implications (iii) => (i) and (ii) => (i) for positive pairs, with both checks. (Note of 22 December 2026, 21:22 PT.)
 
 ## The checks
 - **Hostile audit A.** Every inequality derived again by hand; truncations, order of the constants, the use of the T1 theorem without a doubling condition, the reading of the conditions (i)–(iv) in the source. No estimate, constant or hypothesis had to be changed. Seven fixes of wording, credits and references.

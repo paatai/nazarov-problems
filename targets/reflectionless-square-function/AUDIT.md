@@ -197,3 +197,10 @@ The list "Open" above is unchanged. Not treated: the critical exponent 2k/(3s+3-
 
 ## Recorded
 Part 2 recorded at 05:38 PT. Sheets N052 (Theorem III, step (vii) of the outline, credits, 2 new references) and N055 (part (b) of the Theorem now for every g <= 2k/3, outline), one sentence on N047. Status partial on all three; literature status unchanged. One dated line each in `catalog/openness/B_riesz.md` (P092-Q2/P104-Q1; P104-Q3).
+
+## Correction to the blind report of part 1 (added 22 December 2026, 21:22 PT)
+The reader of `blind_reconstruction_A.md` corrected two statements about his own work after the report was final; the file is not changed.
+1. The header says that Lemmas 7.1, 8.2 and 8.4 of arXiv:1409.8556 had been compared with the source. When the report was written he had read the paper only up to Section 6 and had taken these lemmas from the statements file. He read Sections 7 and 8 at 04:45 PT, before part 1 was recorded: the lemmas (and Corollary 8.5) are as quoted, with the same hypotheses. The paper leaves to the reader that sequences of Λ-nice measures are uniformly diffuse with uniformly restricted growth.
+2. The search of the literature (Section 12 of the report) was made at about 04:36–04:37 PT and not at 04:40–04:45 PT; it came after the proofs were written.
+
+No proof and no verdict changes. Both hostile audits compared the lemmas with the source on their own.
