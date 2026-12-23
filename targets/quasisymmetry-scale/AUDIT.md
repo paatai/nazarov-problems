@@ -87,3 +87,4 @@ KNOWN (Barta 1937); Proposition 5.3, Corollary 5.4 new AFAWCT but routine (Barta
 each j_{k,1} sharp for its star pattern) and **Proposition 5.5** (with F7). N083 stays PARTIAL: question (a) with a fixed C at radii ≫ 1/n, and the slowest
 admissible decay, remain open. Apply F1–F8 and the cosmetic item in paper version 2.
 
+**Note (15:59 PT, 22 December 2026).** Question (a) of N083 has been answered since, in `targets/local-asymmetry-sharp/` (hostile audits A, B and blind reconstructions A, B): the wavelength is the slowest possible scale. So N083 is solved; "stays PARTIAL" above is the state of 8 December 2026.

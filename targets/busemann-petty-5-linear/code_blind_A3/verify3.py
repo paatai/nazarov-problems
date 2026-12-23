@@ -58,7 +58,7 @@ def sigma(x,rho,D,c,w,r):            # numerical choice of sigma (any value >=0 
     n=x['n']; pw=np.array(x['pw'],float); b=c*(1-D)/rho; dg=np.stack([q*rho**q for q in pw],-1); S=b*(dg@np.array(x['e'],float)); Bm=np.array([[float(z) for z in r_] for r_ in x['Bx']]); Y=np.einsum('...i,ij,...j->...',dg,Bm,dg)-((rho[:,None]<np.array(x['ts']))*np.array(x['k'])).sum(-1)
     for wj,(a,ka) in zip(x.get('w',[]),x.get('wt',[])): t=wj*rho**(a-1.); Y=Y+t*(a*D**ka-ka*D**(ka-1)*(1-D)); S=S-t*ka*D**(ka-1)*(1-D)
     Zm=-x['ga']*b**2; Ym=np.maximum(rho**2/float(r)**2-1,1e-12); best=np.full(rho.shape,1e99); arg=0*rho
-    for sg in (S+2*Zm*D/np.maximum(Ym,.02),S+np.sqrt(np.maximum(-Y,0)*4*Zm),0*S,S):
+    for sg in (S+2*Zm*D/np.maximum(Ym,.003),S+np.sqrt(np.maximum(-Y,0)*4*Zm),0*S,S):
         sg=np.maximum(sg,0); v=-sg*D+Ym*np.maximum(0,Y+(S-sg)**2/(4*Zm)); k=v<best; best=np.where(k,v,best); arg=np.where(k,sg,arg)
     return arg
 def split(Z,a):
@@ -180,7 +180,7 @@ def restg(x,r,R,ca,cb,x0,D0,maxcells=600000):
         rad=[up(np.maximum(m0-X[:,0],X[:,1]-m0)),np.where(md,0,up(np.maximum(m1-X[:,2],X[:,3]-m1))),np.where(mc,0,up(np.maximum(m2-cI.lo,cI.hi-m2)))]; val=Ug(x,A(I(m0)),A(I(m1)),A(I(m2)),sg,on,ym,fac).v.hi
         c_=[up(mg(G,k,N)*rad[k]) for k in range(3)]; bound=np.minimum(up(up(up(val+c_[0])+c_[1])+c_[2]),G.v.hi); bad=~(bound<0)
         if not bad.any(): X=X[:0]; break
-        X=refine(X,c_,bad)
+        hw=[up(np.maximum(m0-X[:,0],X[:,1]-m0)),up((X[:,3]-X[:,2])/2)]; X=refine(X,[mg(G,k,N)*hw[k] for k in range(2)],bad)       # split without the monotonicity
         if len(X)>maxcells: return False,'too many cells, e.g. '+str(X[0])
     return len(X)==0,('cells %d'%tot if len(X)==0 else 'open cells %d, e.g. %s'%(len(X),X[0]))
 def prepg(x):

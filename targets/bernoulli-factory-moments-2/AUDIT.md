@@ -83,3 +83,5 @@ A criterion without a free choice, for example a formula for the best ranking. N
 Sheet N186 (solution first, then the earlier results in shortened form), `/tmp/coord/yaml/N186.yaml`, log and progress entries, two lines in `catalog/openness/G_prob_comb.md` (block of P047-Q2 and summary).
 
 *Earlier state (07:42 PT): not verified, because blind A had not reconstructed the sufficiency.*
+
+**Note (15:59 PT, 22 December 2026).** (1) `blind_reconstruction_B.md`: Sections 2-6 have now also been read completely by the author of `catalog/recheck/forward_audit_11.md`; no error beyond the slip in Section 5.3 that is repaired above. (2) Corollary F(b): the annex of the same file contains a second, direct proof, which does not use Theorem 1 (level 2: its author knew the statement and the idea named on the sheet, not the proof in `constructor_A.md`). Another reader has checked this proof line by line, and the bound for the cost of the stopping rule numerically for alpha = 1/2, 1, 2: correct. The remark on the status of this item is therefore removed from the sheet and from the index.

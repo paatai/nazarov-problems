@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
+**Text change after the final version (15:59 PT, 22 December 2026).** Credit to C. D. Long completed, in three places (Section 1.6, twice; Section 2.3): the proof of Lemma 2.2 and its use, the idea of the main lemma of the step from (2) to (3), the inequality at the end points, and the disjoint bumps in the case of (U). No theorem, proof or number changed; the new sentences were not read by the paper auditors. `main.tex` md5 9e0ee39ea59cc70357580851c6b95a7a, `main.pdf` md5 06bb27b8a6e6f767bda7ab60502e74d4; the md5 values elsewhere in this file belong to the version before.
+
 - **Title:** *Bernoulli factories with a finite moment: a characterization by local polynomial approximation*. **Pages:** 25, 22 references. **Final version:** 22 December 2026, 09:33 PT.
 - **Problem:** N186, target `bernoulli-factory-moments-2`. The question of Holtz, Nazarov and Peres is answered for f:[0,1] → (0,1), every α > 0 and both readings (uniform and pointwise). The criterion contains a free ranking of the scales; the paper says so in the abstract, in Theorem 1.1 and in Section 10. It is not a classical Besov condition.
 - **Paper audits** (both read draft 1, `main.tex` md5 df96965d509e37187744af788a8f2657): `AUDIT_paper_1.md` b0d992bd266fc4094fd6c3e61ca8b368 (ACCEPT WITH FIXES, 0 fatal, 0 major, 11 minor); `AUDIT_paper_2.md` 9e1b61206118ffba80cf34da874dd57f (ACCEPT WITH FIXES, 0 fatal, 0 major, 5 minor).

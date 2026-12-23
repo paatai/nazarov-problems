@@ -567,7 +567,7 @@ problems:
   year: 2012
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — solved in the form of the precise restatement, by a short combination of published results; the source fixes no notion of bump. Write ⟨σ⟩_Q = σ(Q)/|Q|. For arbitrary locally finite measures μ, ν on R^n every operator T_μ: L²(μ) → L²(ν) that comes from a Calderón–Zygmund operator is bounded (uniform bounds for the smooth truncations) if sup_Q ⟨μ⟩_Q⟨ν⟩_Q (1 + |log⟨μ⟩_Q| + |log⟨ν⟩_Q|)^(1+ε) < ∞ for some ε > 0; for ε = 0 this is false. More precisely, a nondecreasing function θ ≥ 1 of the larger one of the two averages can be used as a bump if and only if ∫_1^∞ dt/(tθ(t)) < ∞ (there is a version for all 1 < p < ∞), and it is enough to bump one of the two measures. (The exact condition on θ, the version for all p and the one-sided conditions come from the paper; each of them was checked line by line by at least two readers, but there was no blind reconstruction.) A second condition contains the Orlicz bump condition of the source: sup_Q ⟨μ⟩_Q⟨ν⟩_Q Λ_Q(μ)Λ_Q(ν) < ∞ with Λ_Q(σ) = min{ψ(⟨σ⟩_Q), ⟨σ⟩_Q/‖s^(1/2)‖²_(A,Q)}, where s is the density of the absolutely continuous part of σ, ψ ≥ 1 is monotone on both sides of 1 with Σ 1/ψ(2^k) < ∞, and ∫_1^∞ A(t)t^(−3)dt < ∞. All these conditions imply the A_2 condition. The bumps are known: Rahm–Spencer 2018, Lerner 2022 and Rahm 2023 (functions of the averages; sparse operators), K. Li 2017 (the quotient with the norm of s^(1/2); densities). New as far as we can tell are only the statements for T_μ and measures with a singular part, one condition that covers both cases, the exact condition on θ, and the one-sided conditions. Not claimed: that these conditions are the best or natural ones; all of them fail for critical singular pairs such as the Cantor measure and suitable point masses in its gaps'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for arbitrary measures the A_2 condition with a bump that is a function of the averages is sufficient for all Calderón–Zygmund operators, and a variant contains the Orlicz bumps. The source asks an open-ended question (“how one can bump general measures?”) and does not say what a bump for a singular measure should be, so no theorem settles it as it stands. A restatement written by this project is answered by a short combination of published results, but it is not demanding: for singular measures a bump that depends only on the side length of the cube satisfies it for a trivial reason. SETTLED. Write ⟨σ⟩_Q = σ(Q)/|Q|. For arbitrary locally finite measures μ, ν on R^n every operator T_μ: L²(μ) → L²(ν) that comes from a Calderón–Zygmund operator is bounded (uniform bounds for the smooth truncations) if sup_Q ⟨μ⟩_Q⟨ν⟩_Q (1 + |log⟨μ⟩_Q| + |log⟨ν⟩_Q|)^(1+ε) < ∞ for some ε > 0; for ε = 0 this is false. More precisely, a nondecreasing function θ ≥ 1 of the larger one of the two averages can be used as a bump if and only if ∫_1^∞ dt/(tθ(t)) < ∞ (there is a version for all 1 < p < ∞), and it is enough to bump one of the two measures. (The exact condition on θ, the version for all p and the one-sided conditions come from the paper; each of them was checked line by line by at least two readers, but there was no blind reconstruction.) A second condition contains the Orlicz bump condition of the source: sup_Q ⟨μ⟩_Q⟨ν⟩_Q Λ_Q(μ)Λ_Q(ν) < ∞ with Λ_Q(σ) = min{ψ(⟨σ⟩_Q), ⟨σ⟩_Q/‖s^(1/2)‖²_(A,Q)}, where s is the density of the absolutely continuous part of σ, ψ ≥ 1 is monotone on both sides of 1 with Σ 1/ψ(2^k) < ∞, and ∫_1^∞ A(t)t^(−3)dt < ∞. All these conditions imply the A_2 condition. The bumps are known: Rahm–Spencer 2018, Lerner 2022 and Rahm 2023 (functions of the averages; sparse operators), K. Li 2017 (the quotient with the norm of s^(1/2); densities). New as far as we can tell are only the statements for T_μ and measures with a singular part, one condition that covers both cases, the exact condition on θ, and the one-sided conditions. MISSING: a bump β_Q(σ) ≥ ⟨σ⟩_Q, computed from one measure on one cube, for which sup_Q β_Q(μ)β_Q(ν) < ∞ is not only sufficient but also necessary for the boundedness of all T_μ, or a proof that there is none. Between the conditions above and the known necessary condition (Σ ⟨μ⟩_Q⟨ν⟩_Q μ(Q) ≤ Cμ(R), sum over the cubes Q ⊂ R of any sparse family, and the same with ν) there is a gap. All conditions above fail for critical singular pairs such as the Cantor measure and suitable point masses in its gaps, for which the Hilbert transform is bounded; but not every Calderón–Zygmund operator is bounded for this pair'
   openness_file: catalog/openness/A1_bellman.md
   status_refs:
   - label: R. Rahm, S. Spencer, Israel J. Math. 223 (2018) — bumps that are functions of the averages, sparse operators
@@ -596,9 +596,9 @@ problems:
   papers:
   - bumps-for-measures
   target: bumps-for-measures
-  progress: full
-  result: solved
-  short_title: 'Bumping general measures: A_2 with a (1+ε)-power of a log of the averages suffices for all Calderón–Zygmund operators in L²; a variant contains the Orlicz bumps (the source fixes no notion of bump)'
+  progress: partial
+  result: partial
+  short_title: 'Bumping general measures (open-ended question): A_2 with a (1+ε)-power of a log of the averages suffices for all Calderón–Zygmund operators in L²; a necessary and sufficient bump is not known'
   keywords:
   - two-weight inequalities
   - bump conditions
@@ -608,8 +608,7 @@ problems:
   - Carleson embedding theorem
   - Orlicz norms
   - A_2 condition
-  recorded: '2026-12-21 23:20 PT'
-  recorded_commit: '5ecb7404'
+  recorded: '2026-12-22 16:01 PT'
 - id: N020
   slug: the-one-sided-separated-bump-conjecture
   title: the one-sided (separated) bump conjecture

@@ -27,12 +27,14 @@
 \noindent\textbf{Area:} Weighted inequalities, Bellman functions and dyadic analysis.\\
 \textbf{Source:} F.~Nazarov, A.~Reznikov, S.~Treil and A.~Volberg, \emph{A Bellman function proof of the $L^2$ bump conjecture}, J. Anal.\ Math.\ \textbf{121} (2013), 255--277; DOI 10.1007/s11854-013-0035-9; arXiv:1202.2406. Location: \S5 ``Concluding remarks and open problems'', \S5.2 ``Estimates for general measures'', p.~22 (arXiv PDF).\\
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}): for sparse operators, bumps for arbitrary measures are in the literature.\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- solved in the form of the precise restatement below, by a short
-combination of published results; the source fixes no notion of bump. A function of the average $\mu(Q)/|Q|$ serves as a bump for every measure $\mu$. For
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial. The source asks ``how one can bump general measures?'' and does not say what a bump for a singular
+measure should be, so no theorem settles the question as it stands. \emph{Settled:} a function of the average $\mu(Q)/|Q|$ can serve as a bump for every measure $\mu$. For
 arbitrary measures $\mu$, $\nu$, all operators $T_\mu\colon L^2(\mu)\to L^2(\nu)$ are bounded if, for some $\varepsilon>0$,
 $\sup_Q\langle\mu\rangle_Q\langle\nu\rangle_Q\bigl(1+|\log\langle\mu\rangle_Q|+|\log\langle\nu\rangle_Q|\bigr)^{1+\varepsilon}<\infty$, where
 $\langle\mu\rangle_Q=\mu(Q)/|Q|$; this fails for $\varepsilon=0$. A second condition of this kind contains the Orlicz bump condition of the source.
 Among the nondecreasing functions $\theta\ge1$ of the larger one of the two averages, exactly those with $\int_1^\infty\frac{dt}{t\,\theta(t)}<\infty$ can be used as a bump.
+\emph{Missing:} we do not know whether there is a bump, computed from one measure on one cube, for which the resulting condition is not only sufficient but also necessary for the boundedness of all
+$T_\mu$; see \emph{What is missing} at the end of Section~\ref{sec:our}.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -48,7 +50,7 @@ This setting gives the most general form of the two weight problem, since $\mu$ 
 \hfill --- \cite{NRTV13}, \S5.2, p.~22.
 
 \subsection*{Precise restatement}
-Let $\mu,\nu$ be locally finite Borel measures on $\R^n$, possibly singular with respect to Lebesgue measure, and let $T_\mu f(x)=\int K(x,y)f(y)\,d\mu(y)$ for a Calder\'on--Zygmund kernel $K$, boundedness being understood as uniform boundedness of smooth truncations. The two-weight $A_2$ condition $\sup_Q\mu(Q)\nu(Q)/|Q|^2<\infty$ is not sufficient, already for absolutely continuous measures.
+The source fixes no notion of bump. The following restatement was written by this project; it asks for some condition of bump type. Let $\mu,\nu$ be locally finite Borel measures on $\R^n$, possibly singular with respect to Lebesgue measure, and let $T_\mu f(x)=\int K(x,y)f(y)\,d\mu(y)$ for a Calder\'on--Zygmund kernel $K$, boundedness being understood as uniform boundedness of smooth truncations. The two-weight $A_2$ condition $\sup_Q\mu(Q)\nu(Q)/|Q|^2<\infty$ is not sufficient, already for absolutely continuous measures.
 \begin{problem*}
 Find a ``bump''-type condition on the pair $(\mu,\nu)$, defined for arbitrary measures (without densities) and strengthening the $A_2$ condition, that implies $\|T_\mu\|_{L^2(\mu)\to L^2(\nu)}<\infty$ for every Calder\'on--Zygmund operator $T$, and that contains the Orlicz bump conditions proved sufficient in \cite{NRTV13}: absolutely continuous measures that satisfy one of these satisfy the new condition.
 \end{problem*}
@@ -65,13 +67,13 @@ Find a ``bump''-type condition on the pair $(\mu,\nu)$, defined for arbitrary me
 \item \emph{Positive dyadic operators.} For these operators the testing conditions are necessary and sufficient for arbitrary measures (Nazarov, Treil and Volberg; Lacey, Sawyer and Uriarte-Tuero; see \cite[Theorem~1.2]{HHL}). A post of A.~Tkachman on MathOverflow (June 2025) \cite{Tk} states, with a sketch of a proof, a condition for arbitrary measures: for $\alpha_I\ge0$, the operator
 $f\mapsto\sum_{I}\alpha_I\bigl(\int_If\,d\mu\bigr)\mathbf 1_I$ is bounded from $L^p(\mu)$ to $L^p(\nu)$ if and only if there are sequences $(\mu_I)$ and $(\nu_I)$, Carleson with respect to $\mu$ and to $\nu$, such that
 $\alpha_I\,\mu(I)\nu(I)=\mu_I^{1/p}\nu_I^{1/p'}$ for all $I$. (The sufficiency is immediate from the Carleson embedding theorem.) The post is not refereed.
-\item \emph{Status.} The question is vague: no notion of ``bump'' for singular measures is fixed, so ``solved'' has a precise meaning only for the restatement. The question is not restated after the source (openness check, 2026-12-06).
+\item \emph{Status.} The question is vague: no notion of ``bump'' for singular measures is fixed, so only the restatement has an answer in a precise sense. The question is not restated after the source (openness check, 2026-12-06).
 \end{itemize}
 
-\section{Our progress}
-verified (passed hostile audit and blind reconstruction)
+\section{Our progress}\label{sec:our}
+verified (passed hostile audit and blind reconstruction) --- partial: sufficient conditions for arbitrary measures, and the exact condition for functions of the larger average. The question of the source is open-ended.
 
-\smallskip\noindent\textbf{Answer to the precise restatement.} The source fixes no notion of bump. The two conditions below have the properties asked for in the
+\smallskip\noindent\textbf{What is settled.} The two conditions below have the properties asked for in the
 restatement: they are defined for arbitrary measures, they are stronger than the $A_2$ condition and sufficient for all Calder\'on--Zygmund
 operators, and \eqref{eq:bump} contains the Orlicz bumps of the source, in the sense of (b). The bumps are known (see the credits).
 
@@ -183,10 +185,22 @@ densities, contained in Lerner's refinement \cite[Theorem~4.1]{Le22} of that the
 the two numbers, in \cite[\S\S3, 5]{Le22}. In Step~3 we use the theorem of Liaw and Treil to which the source refers in the paragraph before the question. New as far as we can tell are only the statements for $T_\mu$ and measures with a singular part, the minimum of
 the two numbers, and part~(c); by the standards of the subject this is a corollary of the papers quoted. The statements of the supplement are new as far as we can tell.
 
-\smallskip\noindent\emph{What remains open.} Nothing in the restatement. For functions of the larger average the supplement gives the exact condition, for all $1<p<\infty$. We do not know whether there is a natural condition that involves one cube at a time and is weaker than
-those above; the source fixes no notion of bump. Both conditions of the theorem, and the condition of the supplement for $p=2$, fail for every pair for which $\langle\mu\rangle_Q\langle\nu\rangle_Q$ does not tend to $0$ along the cubes that shrink to
-the points of a singular part. An example is the pair of the Cantor measure and point masses in its gaps in \cite[\S10]{LSU}, for which the Hilbert transform is bounded. A sufficient condition that sees the averages only up to constant factors cannot hold for this
-pair: if the point masses are moved inside the gaps in a suitable way, the averages stay comparable, but the Hilbert transform is unbounded \cite[\S10]{LSU}. Conditions that are necessary and sufficient are testing conditions; see problem N017.
+\smallskip\noindent\textbf{What is missing.} \emph{(1) A definition.} The source does not say which properties a bump for singular measures should have. Our restatement has an answer, but it is not demanding. If
+$\psi(\langle\sigma\rangle_Q)$ in $\Lambda_Q$ is replaced by $\psi_0(\ell(Q))$, where $\ell(Q)$ is the side length of $Q$ and $\sum_k1/\psi_0(2^k)<\infty$, then \eqref{eq:bump} still has all the properties asked for, and for singular measures this is trivial (sum over the
+scales). So the answer to the restatement does not settle the question of the source.
+
+\emph{(2) The exact missing statement.} The conditions above are sufficient, but not necessary. If $\mu$ and $\nu$ have no common atoms and all $T_\mu$ are bounded, then
+\begin{equation}\label{eq:nec}
+\sum_{Q\in S,\,Q\subset R}\langle\mu\rangle_Q\langle\nu\rangle_Q\,\mu(Q)\le C\mu(R),\qquad\sum_{Q\in S,\,Q\subset R}\langle\mu\rangle_Q\langle\nu\rangle_Q\,\nu(Q)\le C\nu(R)
+\end{equation}
+for all sparse families $S$ and all $R\in S$ (paper, Section~8). Between \eqref{eq:nec} and the condition of the supplement there is a gap. \emph{Is there a bump $\beta_Q(\sigma)\ge\langle\sigma\rangle_Q$, computed from one measure $\sigma$ on one cube $Q$, such that
+$\sup_Q\beta_Q(\mu)\beta_Q(\nu)<\infty$ is sufficient and necessary for the boundedness of all $T_\mu$?} We know neither such a bump nor a proof that there is none. We also do not know whether there is a natural condition that involves one cube at a time and is weaker
+than those above. (Treil and Volberg \cite[\S1]{TV} write that it would be extremely interesting to find a sufficient condition that is also necessary.) Testing conditions are necessary and sufficient: for all $T_\mu$ at once see the paper, Section~8 (measures without common atoms), for the vector of the
+Riesz transforms see problem N017.
+
+\emph{(3) Critical pairs.} Both conditions of the theorem, and the condition of the supplement for $p=2$, fail for every pair for which $\langle\mu\rangle_Q\langle\nu\rangle_Q$ does not tend to $0$ along the cubes that shrink to the points of a singular part. An example is the
+pair of the Cantor measure and point masses in its gaps in \cite[\S10]{LSU}, for which the Hilbert transform is bounded if the points are chosen in a suitable way. This pair does not show that the conditions are too strong, because not all Calder\'on--Zygmund operators are bounded for it (paper,
+Section~8). A sufficient condition that covers it must be a condition for one operator and must use the cancellation of its kernel: if the point masses are moved inside the gaps in a suitable way, the averages stay comparable, but the Hilbert transform is unbounded \cite[\S10]{LSU}.
 
 \smallskip\noindent Paper: Curated by Paata Ivanisvili, \emph{Bump conditions for arbitrary measures in the two-weight problem} (\texttt{paper/bumps-for-measures/main.pdf}, 18~pp.; paper final, passed two independent paper audits).
 

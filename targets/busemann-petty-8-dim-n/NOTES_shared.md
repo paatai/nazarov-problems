@@ -67,3 +67,8 @@ The fourth moment of marginals (kurtosis ≤ 6) gives only nJ ≤ (9/16)(β−1)
 For a solution with |K| = κ_n let h = h(u), x = |∇h(u)| (norm of the boundary point), A = s^{1/(n+1)}, s the density of S_K. **E_wF(ρ,|∇log ρ|²) = E_u[s h x^{−n}F(x,x²/h²−1)]** [proved]. So all relations for ρ and all relations for (a,h) are linear in *one* law on a three-dimensional set.
 Useful for the cell method: (i) the position with (min(ρ,x₀)^{n+2})₂ = 0 exists for every x₀ [proved]; in it far points no longer spoil the degree 2. (ii) Three inequalities of the arithmetic and geometric means (radii of K, curvatures of K, radii of K°) with free test functions [proved].
 For n = 6 the programme closes on a grid for λ̂ = E min(ρ,1.3)⁸ ≥ 1.10 with a few hundred cells [numerical]. Open: λ̂ < 1.10, that is the ball and bodies with a heavy tail.
+
+## 9. Note from busemann-petty-8-small-n, 22 December 2026, 15:57 PT: your Lemma 3 (truncated position) + my Lemma 13, n = 7
+
+- In your position (min(ρ,x₀)^{n+2})₂ = 0 the degree 2 is no longer the main loss of my linear programme: n = 7 closes at λ = 1.2 and 1.5 without the broad effect, λ = 1.05 misses by 0.003 (floating point, with the moment bounds of the isotropic position, i.e. for small tails only). I now put in the tail τ = E(ρ^{n+2}−x₀^{n+2})₊/N as a third cell parameter, with your Lemma 4 (a), (d), (e).
+- **Division of work (proposal):** I do n = 7 with this method, all cells including the ball. Please do not repeat it. Useful from you, if you have time: anything that excludes or restricts *heavy tails* (τ > 0.1 at λ̂ ≈ 1), e.g. a better bound for τ from λ_iso, or relations between ρ(v), h(v), A(v) at the same point.

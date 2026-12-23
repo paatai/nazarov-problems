@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction B2 (level 1): Theorems 3 and 1 of `blind_statements_B.md` in the full range $p<p_c=\frac{2d}{d+1}$
 
-22 December 2026, Pacific time. Start 15:38; route complete, first version saved 15:47; complete text @T1@; final version @T2@.
+22 December 2026, Pacific time. Start 15:38; route complete, first version saved 15:47; complete text 15:54; final version 15:59.
 Statements: `blind_statements_B.md`, md5 e87fd72cb632e810904c5dc721e0f3a7, lines 1–35 (level 1). Basis allowed by the task: `blind_reconstruction_A.md`, md5 0ebad9474113d046cc19df711ddc1a21 (called [A] below).
 
 ## 0. Verdicts, route, disclosure
@@ -23,7 +23,9 @@ There is no unproved step. (LS)$_d$ and (RS)$_d$ are used as printed, only at $q
 | Lemma 3, masks: successive decoupling | **Lemma 3**: successive use of (RS)$_d$ with values in $\ell^2$; the masks are bounded by $1$ and disappear inside the square function; then Khinchin's inequality leads back to Lemma 2 |
 | Lemma 4: decoupling | **Lemma 4**: (LS)$_d$, duality and sampling |
 | recursion $\nu_i=(\nu_{i-1}^2/E)^{1/q_0}$ | the same with $q_c$; it needs only $q>2$ |
-| Sections 4–9 | the exponent enters only through $p_*=q'$, $1<p_*<2$, and through Lemmas 3, 4; the orthogonality arguments contain no exponent. All proofs are repeated here; I checked every step again |
+| Sections 4–9 | the exponent enters only through $p_*=q'$, $1<p_*<2$, and through Lemmas 3, 4; the orthogonality arguments contain no exponent |
+
+New here are Lemmas 2–4 and the passage to $q_c$. Sections 3–8 and 10 follow [A] closely (its Propositions 5, 6, 8, 9, 13 and Lemmas 7, 10–12, 15). All proofs are written out, so that this file can be read alone, and I checked every step again.
 
 **Route.** (1) By a density decomposition (Vitali) one needs only $|\{|G|>\lambda\}|\lesssim_\delta V^\delta M\lambda^{-p_c}$ for sums $G=\sum a_PF_P$ with $|a_P|\le1$, where $V\sim\max(\text{density},\lambda)$: powers $V^\delta$ are harmless because $p<p_c$. (2) On cubes of the parameter space whose side is a fixed power of $V$ the $\varepsilon$-losses of (LS)$_d$, (RS)$_d$ are harmless. An iterated density decomposition in light-ray coordinates splits each $F_P$ by angular masks into a part with small $L^1$ norm and parts with controlled local $L^2$ norms. (3) For $d\ge4$ different cubes are almost orthogonal, without any loss in the radii. (4) For $d=3$ and coefficients $f(y)k(r)$ this is replaced by the count of light-like pairs and the deletion of contacts of [A, Section 7].
 
@@ -90,9 +92,9 @@ $$\mathcal H_Q(\phi,b)(\omega,t)=\sum_{P\in\mathcal P\cap Q}a_P\,b(P,\omega)\,\p
 
 ### 2.3 The local estimate with masks
 
-**Lemma 3** (uses (LS)$_d$ and (RS)$_d$). For $k\ge0$ and $\phi$ as above there is $c_0=c_0(d,k,\operatorname{supp}\hat\phi)>0$ such that for every mask $b$ of order $k$ with constant $c_0$, every cube $Q$ with $\ell(Q)=Z\ge\max(2,D_k^2)$, every finite 1-separated $\mathcal P$ and all $a_P$
+**Lemma 3** (uses (LS)$_d$ and (RS)$_d$). Let $k\ge0$, and let $\mathsf J\subset\mathbb R\setminus\{0\}$ be compact. There is $c_0=c_0(d,k,\mathsf J)>0$ such that for every $\phi$ as above with $\operatorname{supp}\hat\phi\subset\mathsf J$, every mask $b$ of order $k$ with constant $c_0$, every cube $Q$ with $\ell(Q)=Z\ge\max(2,D_k^2)$, every finite 1-separated $\mathcal P$ and all $a_P$
 $$\|\mathcal H_Q(\phi,b)\|_{p_c}\le C_\varepsilon Z^\varepsilon\Big(\sum_{P\in\mathcal P\cap Q}|a_P|^{p_c}\Big)^{1/p_c};$$
-$C_\varepsilon$ does not depend on the scales $D_i$ and on the functions $b_{i,\theta}$.
+$C_\varepsilon=C(d,k,\mathsf J,\phi,\varepsilon)$ does not depend on the scales $D_i$ and on the functions $b_{i,\theta}$.
 
 *Proof.* As in Lemma 2 (complex conjugation maps masks to masks) we may assume $\operatorname{supp}\hat\phi\subset(0,\infty)$. Let $\phi^*(t)=\overline{\phi(-t)}$; its Fourier transform is the conjugate of $\hat\phi$.
 
@@ -106,7 +108,7 @@ $$\Phi_{\theta_1\dots\theta_i}=w_Z\sum_{\theta_{i+1},\dots,\theta_k}\ \prod_{l=i
 So $\Phi_\emptyset=w_ZV$, $\Phi_{\theta_1\dots\theta_k}=w_Z\mathcal E_{\phi^*}(\lambda_{\boldsymbol\theta}g)$, and, writing $\mathsf b_{i,\theta}(P)=\overline{b_{i,\theta}(\mathcal L_{D_i,\theta}P)}$,
 $$\Phi_{\theta_1\dots\theta_{i-1}}=\sum_{\theta_i\in\Theta_{D_i}}\mathsf b_{i,\theta_i}\Phi_{\theta_1\dots\theta_i}\qquad(1\le i\le k). \tag{2.5}$$
 *Claim:* the Fourier transform of $\mathsf b_{i,\theta_i}\Phi_{\theta_1\dots\theta_i}$ is supported in
-$$\Sigma_{\theta_i}(D_i)=\big\{(\xi,\tau):C_0^{-1}\le|\xi|\le C_0,\ \big|\tfrac\xi{|\xi|}-\theta_i\big|\le\tfrac{C_0}{D_i},\ |\tau-|\xi||\le\tfrac{C_0}{D_i^2}\big\},\qquad C_0=C_0(d,k,\operatorname{supp}\hat\phi).$$
+$$\Sigma_{\theta_i}(D_i)=\big\{(\xi,\tau):C_0^{-1}\le|\xi|\le C_0,\ \big|\tfrac\xi{|\xi|}-\theta_i\big|\le\tfrac{C_0}{D_i},\ |\tau-|\xi||\le\tfrac{C_0}{D_i^2}\big\},\qquad C_0=C_0(d,k,\mathsf J).$$
 Indeed $\mathcal E_{\phi^*}(\lambda_{\boldsymbol\theta}g)$ has the frequencies $\rho(\omega,1)$ with $\rho\in\operatorname{supp}\hat\phi$, $\omega\in\operatorname{supp}\lambda_{\boldsymbol\theta}$. The factor with the index $l\ge i$ adds a frequency $\big(s_l\theta_l+D_l^{-1}\zeta_l+D_l^{-2}a_l\theta_l,\ s_l\big)$ with $\zeta_l\in\theta_l^\perp$, $|s_l|,|\zeta_l|,|a_l|\le c_0$, and $w_Z$ adds a vector of length $\le c_0/Z\le c_0D_i^{-2}$. We have $D_l\ge D_i$, $|\omega-\theta_i|\le2/D_i$ and $|\theta_l-\theta_i|\le4/D_i$. Let $(\xi,\tau)$ be the total frequency. The component of $\xi$ orthogonal to $\theta_i$ is $O(D_i^{-1})$. The number $\langle\xi,\theta_i\rangle-\tau$ is the sum of $\rho(\langle\omega,\theta_i\rangle-1)$, of $s_l(\langle\theta_l,\theta_i\rangle-1)$, of $D_l^{-1}\langle\zeta_l,\theta_i-\theta_l\rangle$, and of terms $O(D_i^{-2})$; so it is $O(D_i^{-2})$. If $c_0$ is small, $\tau=\rho+\sum s_l+O(c_0)$ and $\langle\xi,\theta_i\rangle$ stay in a fixed compact subset of $(0,\infty)$ (recall $D_i\ge10$). Hence $|\xi|=\langle\xi,\theta_i\rangle+O(D_i^{-2})=\tau+O(D_i^{-2})$. This proves the claim. Only factors with $l\ge i$ occur: the masks have to be removed from the coarse to the fine scales.
 
 *Step 3: removing one mask.* Let $\mathcal S_i=\big\|\big(\sum_{\theta_1,\dots,\theta_i}|\Phi_{\theta_1\dots\theta_i}|^2\big)^{1/2}\big\|_{L^q(\mathbb R^{d+1})}$, $\mathcal S_0=\|w_ZV\|_q$. We claim
@@ -144,7 +146,7 @@ $$\sum_{\ell(Q)=Z_k}\|\mathcal H_Q(\phi,b_k)\|_1\le CV^\varepsilon\nu_kN, \tag{3
 $$\sum_{\ell(Q)=X_i}\|\mathcal H_Q(\phi,b_{i-1}-b_i)\|_2^2\le CV^\varepsilon EN\qquad(1\le i\le k) \tag{3.4}$$
 (sums over dyadic cubes), $C=C(d,\varepsilon,k,B,\phi)$. Moreover $|\partial_\omega^\alpha b_i|\le C_{\alpha,k}D_i^{|\alpha|}$.
 
-*Proof.* Let $\varepsilon_1=\varepsilon/4$, $\phi_k=\phi$, and choose $\phi_{k-1},\dots,\phi_0$ with $\hat\phi_i\in C_c^\infty$ supported in a fixed compact subset of $\mathbb R\setminus\{0\}$ and $\hat\phi_{i-1}=1$ on the $2c_0$-neighbourhood of $\operatorname{supp}\hat\phi_i\cup\operatorname{supp}\hat\phi$; $c_0$ is so small that this is possible and that Lemma 3 holds for $\phi_0,\dots,\phi_k$ and all orders $\le k$. All $Z_i$ are fixed powers of $V$, so Lemma 3 with a small exponent gives, whatever the masks will be,
+*Proof.* Fix a compact $\mathsf J\subset\mathbb R\setminus\{0\}$ whose interior contains $\operatorname{supp}\hat\phi$, and $c_0$ so small that Lemma 3 holds for $\mathsf J$ and all orders $\le k$ and that the $3kc_0$-neighbourhood of $\operatorname{supp}\hat\phi$ lies in $\mathsf J$. Let $\varepsilon_1=\varepsilon/4$, $\phi_k=\phi$, and choose $\phi_{k-1},\dots,\phi_0$ such that $\hat\phi_{i-1}\in C_c^\infty$ is $1$ on the $2c_0$-neighbourhood and $0$ outside the $3c_0$-neighbourhood of $\operatorname{supp}\hat\phi_i$ $(\supset\operatorname{supp}\hat\phi)$; so $\operatorname{supp}\hat\phi_i\subset\mathsf J$ for all $i$. All $Z_i$ are fixed powers of $V$, so Lemma 3 with a small exponent gives, whatever the masks will be,
 $$\sum_{\ell(Q)=Z_i}\|\mathcal H_Q(\phi_i,b_i)\|_{p_c}^{p_c}\le CV^{\varepsilon_1}N . \tag{3.5}$$
 We construct the masks and prove by induction
 $$\sum_{\ell(Q)=Z_i}\|\mathcal H_Q(\phi_i,b_i)\|_1\le CV^{\varepsilon_1}\nu_iN\qquad(0\le i\le k). \tag{3.6}$$
@@ -427,14 +429,15 @@ and $|\omega_*-\omega_l|\le CT/r'$. If $|\alpha|\le2T$, then $|\omega-\omega_l|\
 
 **Sharpness and consistency.**
 
-- *The range cannot be larger.* Let $K_n=\chi^\vee*\big(\mathbf 1_{\{1\le|x|\le n\}}|x|^{-\frac{d+1}2}e(-\rho_0|x|)\big)$, $\chi(\rho_0)=1$. Then $|\hat K_n|\sim\log n$ on $|\xi|=\rho_0$, so convolution with $K_n$ has norm $\ge c\log n$ on every $L^p$, while $\|K_n\|_{p_c}\le C(\log n)^{1/p_c}$. So Theorem 1, and with it $\mathrm{Sph}(p,d)$, fails at $p=p_c$, and there is no conflict for $p<p_c$.
-- *One sphere.* $\|F_P\|_p^p\sim r^{d-1}$: Theorem 14 is sharp for one parameter.
-- *Focusing.* For $c_P=1$ on $\sim L^d$ separated parameters $(y,|y|)$, $|y|\sim L$, all waves have the value $\sim c$ at $0$, and $\|\sum F_P\|_p^p\ge cL^{dp}$ against $L^{2d-1}$ on the right: this requires $p\le2-\frac1d$, and $p_c<2-\frac1d$.
-- *Lemma 2 at $q_c$.* For $g=\mathbf 1$ of (cap of radius $Z^{-1/2}$)$\times[0,1]$ both sides of (2.1) without $Z^\varepsilon$ are comparable: $Z^{-\frac{q(d-1)}2}\cdot Z^{\frac{d+1}2}=Z^{-\frac{d-1}2}$ for the $q$-th powers. For $g=\mathbf 1_{S^{d-1}\times[0,1]}$ the left side is $(\log Z)^{1/q}$. So (2.1) is sharp up to $Z^\varepsilon$, and an $\varepsilon$-loss is unavoidable in the local step.
-- *$p=1$ in $\mathrm{Sph}$* is trivial, $p=1$ in Theorem 14(i) too.
+- *The range cannot be larger.* Let $k_n(r)=\mathbf 1_{\{1\le r\le n\}}r^{-\frac{d+1}2}e(-r)$ and $\tilde K_n(x)=k_n(|x|)$. By (1.3) the Fourier transform of $\tilde K_n$ has modulus $\ge c\log n$ on $|\xi|=1$, while $\|\tilde K_n\|_{p_c}\le C(\log n)^{1/p_c}$ and $\|\tilde K_n\|_p\le C$ for $p>p_c$. The norm of a convolution operator on $L^p$ is at least the supremum of $|\text{its symbol}|$. So the annulus inequality fails for $\chi^\vee*\tilde K_n$, $\chi(1)=1$, and $\mathrm{Sph}(p,d)$ fails for $h(y,r)=f(y)k_n(r)$ (note $\hat\psi\ne0$ on $|\xi|=1$), if $p\ge p_c$. For $p<p_c$ there is no conflict.
+- *Coherent plank.* Let $\mathcal P$ be a maximal 1-separated subset of $\{|\pi_\theta P|\le c,\ |y^\theta|\le cD,\ |\langle y,\theta\rangle|\le cD^2\}+(0,r_0)$, $r_0\gg D^4$; so $N\sim D^{d+1}$, the density is $U\sim D^{d-1}$, and all waves are in phase over the cap $|\omega-\theta|\le c/D$. With $a_P=1$ the sum is $\ge cN$ on a set of measure $\sim(r_0/D)^{d-1}$, and Proposition 6 with $\lambda=cN\sim V$ gives $V^\delta Nr_0^{d-1}N^{-p_c}=V^\delta(r_0/D)^{d-1}$, because $(p_c-1)(d+1)=d-1$. So Proposition 6 is sharp up to $V^\delta$, and with an exponent $p_*>p_c$ it is false. In Proposition 5 the part over this cap has squared $L^2$ norm $\sim ND^2$ and $L^1$ norm $\sim ND^{-(d-1)}$; it has to be put into (3.3) if $D^2\gg E=\lambda^{2/(d+1)}$, that is $D^{d+1}\gg\lambda$, and then $D^{-(d-1)}\ll\lambda^{1-p_c}$, as (3.3) requires.
+- *One parameter.* $\|F_P\|_p^p\sim r^{d-1}$: Theorem 14 is sharp. In Proposition 5 with $N=1$ and large $V$ no cube is heavy, so $m_1=0$, (3.3) is trivial and (3.4) is the bound for one wave.
+- *Light ray.* For $N$ parameters $n(-\theta,1)$, $n\le N$, with $a_P=1$ one finds $\|\mathcal H_Q(\phi,1)\|_2^2\le CN$ for $d\ge3$ (amplitude $\min(N,|\omega-\theta|^{-2})$ on $|t|\lesssim1$ and at the other end): (3.4) holds without masks.
+- *Focusing.* For $c_P=1$ on $\sim L^d$ separated parameters $(y,|y|)$, $|y|\sim L$, all waves have the same value at $0$, and $\|\sum F_P\|_p^p\ge cL^{dp}$ (if $\int\chi\ne0$) against $L^{2d-1}$ on the right: this requires $p\le2-\frac1d$, and $p_c<2-\frac1d$.
+- *Lemma 2 at $q_c$.* For a cap of radius $Z^{-1/2}$ and $|t|\lesssim1$ the $q$-th powers of both sides of (2.1), without $Z^\varepsilon$, are comparable: $Z^{-\frac{q(d-1)}2}\cdot Z^{\frac{d+1}2}=Z^{-\frac{d-1}2}$. For the full sphere and $|t|\lesssim1$ the left side is $\sim(\log Z)^{1/q}$. So at least a logarithmic loss is unavoidable in the local step.
 
-**Degenerate cases checked.** Proposition 5: $\lambda=1$ ($E=1$, all $\nu_i=1$, $A=1$); a full cube with random signs; all $P$ on a light ray; a single coherent plank. Proposition 8: two shells of very different radii ($L\ll L'$), internally tangent spheres (the count on the annulus), $L=L_0$. Lemma 10: collinear centres, nearly equal centres. Lemma 11: all points on a line or in a plane.
+**Numerical tests** (scratch programs, not stored; not a part of the proof). All identities and inequalities between exponents in Sections 1–10 were verified in exact rational arithmetic (for $3\le d<200$ where $d$ occurs). For $d=3$, where the kernel $K_t$ is explicit, the formula $u(y,R+r)=c_-R\,(\mathcal E_\phi g(P)+O(R^{-1}))$ in the proof of Lemma 2 was tested by quadrature: the errors are $2.8\cdot10^{-3}$, $3.3\cdot10^{-4}$, $3.1\cdot10^{-5}$ for $R=2\cdot10^2,2\cdot10^3,2\cdot10^4$. The examples *range* and *light ray* were computed for $d=3,4,5$.
 
-**What fails for $d=3$ and arbitrary coefficients.** (5.2) has no decay in $R$. [A, Section 11b] treats this case for $p<p_1$; as far as I can see the exponent enters there, too, only through Proposition 6. I did not check that section for this report, and nothing is claimed here for $\mathrm{Sph}(p,3)$.
+**What fails for $d=3$ and arbitrary coefficients.** (5.2) has no decay in $R$. [A, Section 11b] treats this case for $p<p_1$ with a variant of property O. Its Lemmas 20, 21 and Proposition 19 contain no exponent $p$ or $q$, so the replacement of Lemmas 2–4 would work there in the same way. I did not check the proofs of that section, and nothing is claimed here for $\mathrm{Sph}(p,3)$.
 
 **Not claimed.** Theorems 2, 4, 5, 6 of the statements file; the truth of (LS)$_d$, (RS)$_d$.

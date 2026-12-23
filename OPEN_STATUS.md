@@ -154,7 +154,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 172 catalogu
 | P065-Q2 | Range of validity of Hypothesis Sph(p, d) | PARTIALLY SOLVED | N160: answered |
 | P067-Q6 | Exact constants in the Jancovici–Lebowitz–Manificat law | PARTIALLY SOLVED | N076: answered |
 | P068-Q1 | / P076-Q1: fixed and periodic points of the intersection body operator (Lutwak; FNRZ) | PARTIALLY SOLVED | N107: answered |
-| P077-Q3 | how can one bump general (non-absolutely-continuous) measures? | PARTIALLY SOLVED | N019: answered |
+| P077-Q3 | how can one bump general (non-absolutely-continuous) measures? | PARTIALLY SOLVED | N019: partial |
 | P085-Q1 | Hofmann's local Tb problem without buffering, super-duality range | PARTIALLY SOLVED | N049: answered |
 | P089-Q1 | Lerner's inequality for the centered maximal function (\(n=1\), \(n=2\), and \(n\ge3\) with \(1<p<n/(n-2)\)) | PARTIALLY SOLVED | N023: answered |
 | P092-Q2 | / P104-Q1: Classification of reflectionless measures for the \(s\)-Riesz transform | PARTIALLY SOLVED | N052: partial |
@@ -3528,7 +3528,8 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 172 catalogu
 - Searches done: OpenAlex "bump conditions general measures two weight singular integral non absolutely continuous" (1287, top 25 scanned), "two weight inequality Riesz transforms characterization general measures open problem" (2195, top 25 scanned); citing works of P077 (36). 2026-12-06.
 - Attack assessment: precision=vague; tractability in a 2-day intense effort=low; key difficulty=no notion of "bump" for singular measures is fixed; suggested angle=none.
 - 2026-12-21: UNCLEAR → **PARTIALLY SOLVED in the literature; solved by this project in the form of the precise restatement** (sheet N019, `targets/bumps-for-measures/AUDIT.md`; hostile audit and blind reconstruction VALID). The sentence above that no paper proposes bumps for singular measures was wrong: bumps that are functions of the averages σ(Q)/|Q| are in R. Rahm, S. Spencer, Israel J. Math. 223 (2018), Theorem 1.2 (weights, sparse operators), A. K. Lerner, Proc. AMS 150 (2022), Theorem 4.1 (weights, all Calderón–Zygmund operators), and R. Rahm, Analysis Math. 49 (2023), Theorem 1.3 ("general measures", sparse operators, p < q). New statements of this project, a short combination of published results: for arbitrary measures, sup_Q⟨μ⟩_Q⟨ν⟩_Q(1+|log⟨μ⟩_Q|+|log⟨ν⟩_Q|)^{1+ε} < ∞ for one ε > 0 implies T_μ: L²(μ) → L²(ν) for all Calderón–Zygmund operators (false for ε = 0), and a second condition also contains the Orlicz bumps of the source. The source fixes no notion of bump, so "solved" refers to the restatement.
-- Our progress (verified, from `problems.yaml`): N019 — answered; see [sheet](problems/N019-how-can-one-bump-general-non-absolutely-continuo/problem.pdf), `targets/bumps-for-measures/AUDIT.md`.
+- 2026-12-22, 16:00 PT: the label of this project's result is now **partial** (status panel, 3 of 3 votes; no theorem changed). The source asks an open-ended question and fixes no notion of bump; the restatement was ours and is not demanding. Missing: a bump, computed from one measure on one cube, whose condition is sufficient and also necessary for all Calderón–Zygmund operators, or a proof that there is none. Literature status unchanged.
+- Our progress (verified, from `problems.yaml`): N019 — partial; see [sheet](problems/N019-how-can-one-bump-general-non-absolutely-continuo/problem.pdf), `targets/bumps-for-measures/AUDIT.md`.
 
 ### P082-Q1 / P110-Q1: David–Semmes problem in codimension > 1 (AD-regular case)
 - Statement: for integers \(2\le n\le d-2\), is every \(n\)-AD-regular \(\mu\) on \(\mathbb R^d\) with \(L^2(\mu)\)-bounded \(n\)-Riesz transform uniformly \(n\)-rectifiable?

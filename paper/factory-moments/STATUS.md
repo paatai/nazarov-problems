@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
+**Text change after the final version (15:59 PT, 22 December 2026).** Section "What remains open": the characterization by the smoothness of f, called open there, is now proved in our second paper; one dated sentence. No theorem, proof or number changed; the new sentences were not read by the paper auditors. `main.tex` md5 e90b59b2375d5ec348317383d1fee662, `main.pdf` md5 1a5b1d667e032b9e371bbb3bc62be017; the md5 values elsewhere in this file belong to the version before.
+
 Version 2, 25 pages, final at 01:22 PT, 22 December 2026. The record of version 1 (18 pages, final on 8 December 2026) follows below.
 
 | File | md5 |

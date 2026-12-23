@@ -185,3 +185,4 @@ The checks are evidence for the arithmetic, not part of the proofs.
 - 2026-12-07 07:17 PT: re-review by paper audit 2 (round 1): **PASS** (its R1–R3 and O3–O5 applied correctly; audit 1's changes correct; clean
   build; PDF matches source; STATUS.md says Λ). Paper marked FINAL.
 
+**Text change after the final version (15:59 PT, 22 December 2026).** Section 1.3: one sentence says what "mutually independent" in the title means (no condition implies another one; whether one follows from the other three together is not considered). No theorem, proof or number changed; the new sentences were not read by the paper auditors. `main.tex` md5 452f426ba2bad90f79f8046adbd6fdd2, `main.pdf` md5 6f4786be90adfd21e015701c8de83407; the md5 values elsewhere in this file belong to the version before.
