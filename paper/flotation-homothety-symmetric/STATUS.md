@@ -1,5 +1,12 @@
 Curated by Paata Ivanisvili
 
+## Version 1.3 (16:51 PT, 22 December 2026): one sentence on the question about D_0 in Section 9; the paper stays FINAL
+
+A. Vázquez Velasco, *A dimension-only small-density threshold for homothetic floating bodies*, public draft of 14 December 2026 (`UNIFORM.md`, commit 4fb16175f, unrefereed), states: for every n >= 2 there is a_n > 0 such that every convex body K in R^n for which K_delta is a positive homothetic copy of K, for one delta <= a_n |K|, is an ellipsoid. This is a positive answer to the question on D_0 at the end of Section 9, for homotheties with positive ratio. Our definition of "homothetic" allows negative ratios, too; therefore the sentence names the restriction. **The proof was not checked by us**, and the sentence says so.
+Changed: version line, one sentence at the end of Section 9, one reference. No theorem, proof or number changed. **The new sentence was not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.3".
+16 pages. `main.tex` md5 `bedde53ae2aa3cb7207300a4798b55df`, `main.pdf` md5 `bdd9b30094330d47d8ed80453d8e29ac`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+Version 1.2, the text before: `main.tex` md5 `23902fab46f11d09de438963b220250c`, `main.pdf` md5 `882d92e42976e4643058966e45245e13`; its record follows.
+
 ## Version 1.2 (16:50 PT, 22 December 2026): the planar theorem is credited to A. Vázquez; the paper stays FINAL
 
 A. Vázquez Velasco, *Every centrally symmetric planar body homothetic to one of its floating bodies is an ellipse*, public draft of 14 December 2026 (commit af7a17066, unrefereed), proves the statement of Theorem 1.1, a week before our proof was found. A second text of the same day (commit 179835ddf, not checked by us) contains the statement of Theorem 1.3 for more general groups. Our proofs are independent and different. The paper no longer calls these two theorems new; Theorems 1.2 and 1.4 and Corollary 2 (body of buoyancy) are not touched.

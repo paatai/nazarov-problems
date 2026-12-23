@@ -63,7 +63,7 @@ def sigma(x,rho,D,c,w,r):            # numerical choice of sigma (any value >=0 
     for sg in (S+2*Zm*D/np.maximum(Ym,.003),S+np.sqrt(np.maximum(-Y,0)*4*Zm),0*S,S):
         sg=np.clip(sg,0,x.get('smax',np.inf)); v=-sg*D+Ym*np.maximum(0,Y+(S-sg)**2/(4*Zm)); k=v<best; best=np.where(k,v,best); arg=np.where(k,sg,arg)
     return arg
-TH=20.
+TH=400.
 def sigth(x,rho,D,c,w,r,R):          # numerical choice of sigma, theta2 (any values >=0 are allowed)
     n=x['n']; pw=np.array(x['pw'],float); b=c*(1-D)/rho; dg=np.stack([q*rho**q for q in pw],-1); S=b*(dg@np.array(x['e'],float)); Bm=np.array([[float(z) for z in r_] for r_ in x['Bx']]); Y=np.einsum('...i,ij,...j->...',dg,Bm,dg)-((rho[:,None]<np.array(x['ts']))*np.array(x['k'])).sum(-1)
     for wj,(a,ka) in zip(x.get('w',[]),x.get('wt',[])): t=wj*rho**(a-1.); Y=Y+t*(a*D**ka-ka*D**(ka-1)*(1-D)); S=S-t*ka*D**(ka-1)*(1-D)

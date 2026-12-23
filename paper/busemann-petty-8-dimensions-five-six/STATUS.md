@@ -1,5 +1,7 @@
 Curated by Paata Ivanisvili
 
+**22 December 2026, 16:51 PT: credit to earlier texts.** Section 1.2, one sentence: for all large n and for bodies with symmetries positive answers had been stated before in unrefereed texts of A. Vázquez (14 December 2026; not checked by this project). New references [Vaz1], [Vaz2]. The theorems of this paper are not touched. No theorem, proof or number of a statement changed; not read by the paper auditors. `main.tex` md5 c1d824ec9bba8685cc1ae128e4aa1d2a, `main.pdf` md5 1c926ffcf31db66b6a77ac010d53da9a, 19 pages (other md5 sums in this file belong to earlier versions).
+
 # STATUS: paper/busemann-petty-8-dimensions-five-six
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)

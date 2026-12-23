@@ -1,5 +1,7 @@
 Curated by Paata Ivanisvili
 
+**22 December 2026, 16:53 PT: credit to an earlier text.** Abstract (one sentence in brackets); Section "Known results" (new paragraph "A reduction in every dimension", sentence on what is new); Section "What stays open" (d ≥ 4). An unrefereed text of A. Vázquez of 18 December 2026 (not checked by this project) contains the part of Theorem 1 that says: a solution that is not a prism is smooth and has a generating measure of full support; it also has a reduction for every d. "New" stays for the strict convexity in Theorem 1 and for the other results. New reference [Vaz26]. No theorem, proof or number of a statement changed; not read by the paper auditors. `main.tex` md5 e6d57037b820269708c3a4aefef4551a, `main.pdf` md5 a9945de69a91008c3c2dbe9758634af4, 17 pages (other md5 sums in this file belong to earlier versions).
+
 # STATUS — paper/projection-body-fixed-points-3d
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)

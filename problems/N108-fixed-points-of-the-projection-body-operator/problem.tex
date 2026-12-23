@@ -38,7 +38,7 @@ operator in a small neighborhood of the unit ball}, arXiv:1003.4056 (2010), \S1,
 DOI 10.1016/j.aim.2010.07.018, \S1, p.~2631 \cite{FNRZ11}.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: in $\R^3$ every solution of $\Pi^2K=cK$ that is not strictly convex is a linear image of a
-prism $C\times[-1,1]$ ($C=-C$ a planar convex body), and all other solutions are strictly convex and smooth. This covers all fixed points $\Pi K=TK$, since then $\Pi^2K=|\det T|\,K$. In every dimension $d\ge3$ the
+prism $C\times[-1,1]$ ($C=-C$ a planar convex body), and all other solutions are strictly convex and smooth (a part of this, and a reduction for every $d$, is in an earlier text of A.~V\'azquez, see Section~\ref{sec:prev}). This covers all fixed points $\Pi K=TK$, since then $\Pi^2K=|\det T|\,K$. In every dimension $d\ge3$ the
 solutions of revolution are exactly the ellipsoids and the circular cylinders. Every convex body in $\R^3$ close to an ellipsoid has iterates $\Pi^mK$ that converge to
 the ball, and is an ellipsoid if $\Pi^2K=cK$. Every solution in $\R^3$ close to a prism whose base $C$ is not a parallelogram is a prism. More generally, for $d\ge3$ every solution close to a direct sum of solutions, at most one of which is a segment or has a segment as a direct summand, is up to a linear map a direct sum of solutions of the same dimensions. No regularity is assumed. Open: whether every strictly convex solution in $\R^3$ is an ellipsoid; for $d\ge4$, the classification beyond polytopes and bodies of revolution.
 
@@ -108,7 +108,11 @@ in unrefereed preprints of 2026: for $n=3$ by Chen, Feng, Li, Xi and Xu (DOI 10.
 \cite{Gar26}), for bodies of revolution by Mielke-Sulz \cite{MS26}, and for all $n\ge4$ in a preprint of September 2026 with the
 title ``Petty's projection-volume conjecture in dimensions at least four''. For $n=3$ two readers of this project checked the proof of the inequality and of its case of equality and found no gap; the other two preprints were not checked by us. None of these results classifies the
 fixed points; the cube is a fixed point that is not a minimizer.
-\item \textbf{Best known now:} complete classification for polytopes \cite{Wei71}; near the ball (in the
+\item \textbf{A reduction in every dimension.} A text of A.~V\'azquez \cite{Vaz26} in a public repository (unrefereed; automated assistance disclosed by the author; not checked by this project; pushed on 18~December 2026,
+09:37~PT) gives a proof of the following statement: for every $d$, each solution of $\Pi^2K=cK$ is a linear image of a product of segments, centrally symmetric planar bodies and smooth solutions of dimension at least $3$ whose
+generating measure has full support. For $d\ge4$ this is the best reduction that we know. For $d=3$ it says that every solution that is not a prism is smooth and has a generating measure of full support. This is older than our
+theorem in dimension three (22~December), which says in addition that these solutions are strictly convex.
+\item \textbf{Best known now:} the reduction just described for all solutions; complete classification for polytopes \cite{Wei71}; near the ball (in the
 curvature-function or $C^2$ sense) the only solutions of $\Pi^2K=cK$ are ellipsoids \cite{SZ17,Iva18}. Since
 non-smooth bodies (Weil's products) are solutions, the task is a classification, not a rigidity statement for
 ellipsoids.
@@ -321,12 +325,12 @@ the unit ball in $\R^m$. So $R'=2\kappa_{d-2}\delta^{d-2}Z$, which is the volume
 cylinder.
 \end{itemize}
 \noindent\emph{Still open.} In $\R^3$: whether every strictly convex solution of $\Pi^2K=cK$ is an ellipsoid. This is known for bodies of revolution and for bodies that are close to an ellipsoid in the Banach--Mazur distance, and no strictly convex solution is close to a prism whose base is not a parallelogram; for other bodies without symmetry we only know that such a
-solution is smooth and that $S_K$ and $S_{\Pi K}$ have full support and vanish on great circles. For (FP) it is enough to study $\Pi K=\lambda K$ and $\Pi K=\lambda R_{\pi/n}K$ with $R_{2\pi/n}K=K$. In $\R^d$, $d\ge4$: the classification beyond polytopes \cite{Wei71} and bodies of revolution. By the result on direct sums, with all segments put together in one cube, the solutions close to a direct sum are known if those close to its summands are known. Not settled here are the solutions close to a cube of dimension at least $3$, to a ball of dimension at least $4$ (in the
+solution is smooth and that $S_K$ and $S_{\Pi K}$ have full support and vanish on great circles. For (FP) it is enough to study $\Pi K=\lambda K$ and $\Pi K=\lambda R_{\pi/n}K$ with $R_{2\pi/n}K=K$. In $\R^d$, $d\ge4$: the classification beyond polytopes \cite{Wei71} and bodies of revolution; if the proof in \cite{Vaz26} is right, it is enough to describe the smooth solutions whose generating measure has full support. By the result on direct sums, with all segments put together in one cube, the solutions close to a direct sum are known if those close to its summands are known. Not settled here are the solutions close to a cube of dimension at least $3$, to a ball of dimension at least $4$ (in the
 Banach--Mazur distance; under regularity assumptions see \cite{SZ17,Iva18}), and to other solutions of dimension at least $3$ that are not direct sums, if there are any.
 
 \noindent\emph{Credits.} For polytopes the theorem is due to Weil \cite{Wei71}. The scheme of proof for bodies close to an ellipsoid is that of \cite{FNRZ11,SZ17}; new as far as we can tell are the theorem without regularity assumptions and the
 estimate of $G$. New as far as we can tell are also the results on solutions close to a prism and close to a direct sum, and the remainder in \eqref{eq:hlawka}; the statement on stationarity and the argument on local attraction are elementary. The comparison of two solutions is new as far as we can tell; its method is known, as explained there. The inequality in (i) and its equality case are due to Schneider (1987), and the product formula in (ii) is known in substance (Weil bodies; Saroglou); the matroid proof of
-Weil's theorem is known in substance (Weil also counts facets). The theorem for general bodies, the entropy inequality, the normal form and the items (iii), (iv), (v), (ix) are new as far as we can tell; the entropy inequality and the normal form are elementary. In (v) the curvature
+Weil's theorem is known in substance (Weil also counts facets). In the theorem for general bodies, the statements that a solution that is not a prism is smooth and that the two measures have full support are contained in the earlier text \cite{Vaz26} (18~December 2026), which we did not know; the strict convexity, that is, that the two measures vanish on great circles, is new as far as we can tell. The entropy inequality, the normal form and the items (iii), (iv), (v), (ix) are new as far as we can tell; the entropy inequality and the normal form are elementary. In (v) the curvature
 tensor of a zonoid and the principal radii of bodies of revolution are known in substance (Weil 1976; Mielke-Sulz 2026).
 
 The proofs in this section were generated using Grok Bot using Grok Build.
@@ -341,7 +345,7 @@ Papers (they do not contain the tenth and the eleventh pass): Curated by Paata I
 (\texttt{paper/\allowbreak projection-body-fixed-points/\allowbreak main.pdf}, version~4.1, 41~pp.; final, two independent paper audits for each of versions~1--4; it contains the first to sixth passes, and version~4.1 adds a note on
 the later results);\\
 \emph{The fifth and eighth Busemann--Petty problems and fixed points of the projection body operator for bodies of revolution}
-(\texttt{paper/\allowbreak busemann-petty-revolution/\allowbreak main.pdf}, 14~pp.; final, two independent paper audits; its Theorem~3 is item (ix)).
+(\texttt{paper/\allowbreak busemann-petty-revolution/\allowbreak main.pdf}, 15~pp.; final, two independent paper audits; its Theorem~3 is item (ix)).
 
 \begin{thebibliography}{FNRZ10}
 \bibitem[AIM]{AIM} American Institute of Mathematics, problem list \emph{Fourier analytic methods in convex geometry},
@@ -378,6 +382,7 @@ operator}, Invent. Math. \textbf{241} (2025), no.~2, 509--558, DOI 10.1007/s0022
 \bibitem[SZ17]{SZ17} C.~Saroglou, A.~Zvavitch, \emph{Iterations of the projection body operator and a remark on Petty's
 conjectured projection inequality}, J. Funct. Anal. \textbf{272} (2017), 613--630, DOI 10.1016/j.jfa.2016.08.015;
 arXiv:1511.03381.
+\bibitem[V\'az26]{Vaz26} {\raggedright A.~V\'azquez, \emph{Second projection bodies: reduction to full-support smooth factors}, public repository \url{https://github.com/aadrianvv/kiwi-math-slopdrop}, \href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/116bc1458dba7325cd72b54968e7f6fda9516bfb/research/major-open-problems-2026-12-16/geometry/weil-second-projection-body-smooth-factor-reduction.md}{commit 116bc1458}, 18~December 2026.\par}
 \bibitem[vH23]{vH23} R.~van~Handel, \emph{The local logarithmic Brunn--Minkowski inequality for zonoids}, in: Geometric Aspects of Functional Analysis, Lecture Notes in Math. \textbf{2327}, Springer, Cham, 2023, 355--379;
 arXiv:2202.09429.
 \bibitem[Wei71]{Wei71} W.~Weil, \emph{\"Uber die Projektionenk\"orper konvexer Polytope}, Arch. Math. (Basel)

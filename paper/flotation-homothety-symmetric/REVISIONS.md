@@ -2,6 +2,21 @@ Curated by Paata Ivanisvili
 
 # Revisions: paper/flotation-homothety-symmetric
 
+## Version 1.3 (16:51 PT, 22 December 2026): the question about D_0 in Section 9; the paper stays FINAL
+
+Reason: message of the coordinator of 22 December 2026, 16:50 PT. Every old text occurred exactly once.
+
+1. Old: "\date{Version 1.2, 22 December 2026}"
+   New: "\date{Version 1.3, 22 December 2026}"
+2. Old: "By \cite{WY11} this is true if $D_0$ is allowed to depend on $K$ and the centre of homothety is the centroid."
+   New: "By \cite{WY11} this is true if $D_0$ is allowed to depend on $K$ and the centre of homothety is the centroid. A.~V\'azquez \cite{Vaz3} (\texttt{UNIFORM.md}, commit 4fb16175f, 14~December 2026; unrefereed, not checked by us) states a positive answer for homotheties with positive ratio, in every dimension $n\ge2$."
+3. Old: "\bibitem[WY]{WY11}"
+   New: "\bibitem[Va3]{Vaz3} / A. V\'azquez Velasco, \emph{A dimension-only small-density threshold for homothetic floating bodies}, unrefereed research draft, 14~December 2026, \href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/4fb16175f9448864782ec6ab1f7797cd68ca713d/research/floating-homothety-higher/UNIFORM.md}{commit 4fb16175f}. /  / \bibitem[WY]{WY11}"
+
+No theorem, proof or number changed.
+
+md5: `main.tex` bedde53ae2aa3cb7207300a4798b55df, `main.pdf` bdd9b30094330d47d8ed80453d8e29ac.
+
 ## Version 1.2 (16:50 PT, 22 December 2026): credit to A. Vázquez for the planar theorem and for O(p) x O(q); the paper stays FINAL
 
 Reason: message of the coordinator of 22 December 2026; `catalog/recheck/sweep5_C.md`, Section 2. Every old text occurred exactly once.

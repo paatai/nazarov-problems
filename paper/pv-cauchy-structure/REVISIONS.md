@@ -6,6 +6,7 @@ Curated by Paata Ivanisvili
 |---|---|---|
 | draft 1 | d9210f8d80d42ebe313282548f62592e | 783 lines, 17 pages; read completely by both paper auditors |
 | **final** | 594d667508d281b8b3ce8ffa79666ba0 | 792 lines, 17 pages (06:53 PT, 22 December 2026) |
+| final, with two more references | 0d2c61d0ac926ec28a315c8ef37b4276 | 798 lines, 17 pages (16:55 PT, 22 December 2026); only the change in the last section |
 
 ## Changes against draft 1
 
@@ -34,3 +35,13 @@ A1 = `AUDIT_paper_1.md` (F1–F13, `code_audit1/fixes.diff`), A2 = `AUDIT_paper_
 Not used: the first half of A2-6 (it holds only for the arXiv version of [MPV], see `STATUS.md`, Deviations), and the optional addition of audit 1.
 
 Checked by the merger in the sources before use: [JP, Section 4.1] ("The requirement that μ is positive is not crucial as well"), [MPV, Theorem 5.4 and the final remark] in the published version, [VA, Section 5] (posed by Rakhmanov and Martínez-Finkelshtein, for compact sets of zero capacity), [NVY, Theorem 1.1], [Li, Theorem 1.1], and that Lemma 5.1 applies to τ (finite, (5.1) at every point of its support).
+
+## Credit to earlier texts (22 December 2026, 16:55 PT)
+
+Reason: message of the coordinator of 22 December 2026; `catalog/recheck/sweep5_A.md`, Section 5.
+
+1. After Corollary 1.2. Old: "An unrefereed preprint \cite{Ko} announced a positive solution with this property before; its support is an interval, and the construction is different."
+   New: "Such solutions were given before by Koide in an unrefereed preprint \cite{Ko} of 5~December 2026 and by V\'azquez Velasco in two unrefereed texts \cite{Vaz1,Vaz2}, which are public since 17~December 2026. Their measures are different from $\nu_E$; in \cite{Ko} and \cite{Vaz2} there are examples whose support is an interval."
+2. Bibliography: new entries [Vaz1], [Vaz2] (commits 0c58188e0 and 768b6b6e4), before [Vo]. The number of Volberg's book changes from [28] to [30].
+
+"Announced" became "given", because the whole text of Koide's preprint has been read now: it contains a complete proof.

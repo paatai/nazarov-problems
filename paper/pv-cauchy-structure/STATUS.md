@@ -1,5 +1,7 @@
 Curated by Paata Ivanisvili
 
+**22 December 2026, 16:56 PT: credit to earlier texts.** The paragraph after Corollary 1.2 now says that solutions with this property were given before by A. Koide (unrefereed preprint, 5 December 2026) and by A. Vázquez Velasco (two unrefereed texts, pushed on 17 December 2026, 20:12 PT, commits 0c58188e0 and 768b6b6e4). New references [28], [29]. The corollary was never called new here. No theorem, proof or number of a statement changed; not read by the paper auditors. `main.tex` md5 0d2c61d0ac926ec28a315c8ef37b4276 (798 lines), `main.pdf` md5 baaa540f183a5f056dd9a0f96eff4e74 (17 pages, 30 references). The numbers in the text below belong to the version of 06:55 PT. Exact texts: `REVISIONS.md`, last section.
+
 # STATUS — paper/pv-cauchy-structure
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
@@ -34,7 +36,7 @@ Compilation: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`
 
 ## Not used: optional addition of audit 1
 
-`code_audit1/optional_additions.diff`: for a bounded Borel set E of positive length on the line, ν_E is P-critical for a compact polar set P if and only if P contains the essential boundary of E in the line; so the second form of [VA, Problem 5.1] (finite sets, analytic arcs) has a negative answer too. It is a new result and was not part of the merge. The merger read its proof line by line, together with [MFR, Proposition 5.23]: correct. It can be added on request.
+`code_audit1/optional_additions.diff`: for a bounded Borel set E of positive length on the line, ν_E is P-critical for a compact polar set P if and only if P contains the essential boundary of E in the line; so the second form of [VA, Problem 5.1] (finite sets, analytic arcs) has a negative answer too. It is a new result and was not part of the merge. (The negative answer to the second form alone is not new: Koide; the second text of Vázquez Velasco.) The merger read its proof line by line, together with [MFR, Proposition 5.23]: correct. It can be added on request.
 
 ## Errata of the target
 
@@ -56,7 +58,7 @@ F1, F2, F3 (credit): Section 1.3. F4 (atoms): Remark 10.2; Theorem 3 is stated f
 
 ## Bibliography
 
-27 entries plus the companion paper, all cited. New against draft 1: Li, Nazarov–Volberg–Yuditskii, Preiss. Opened by the writer, the auditors or the merger: Garcia–Mashreghi–Ross, Jaye–Nazarov, Jones–Poltoratski (Theorems 1.1, 1.4, Section 4.1), Li (Theorem 1.1), Martínez-Finkelshtein–Rakhmanov, Melnikov–Poltoratski–Volberg (both versions), Nazarov–Treil–Volberg (both papers), Nazarov–Volberg–Yuditskii (Theorem 1.1), Poltoratski–Remling, Tolsa 2007 (Theorems 1.1, 1.3), Tolsa's survey, Tolsa–Verdera, Van Assche. Koide: abstract only. Not opened: Ambrosio–Fusco–Pallara, Coifman–McIntosh–Meyer, Federer, John–Nirenberg, Léger, Mattila (paper and book), Melnikov, Melnikov–Verdera, Preiss, Tolsa 2000, Volberg.
+27 entries plus the companion paper, all cited. New against draft 1: Li, Nazarov–Volberg–Yuditskii, Preiss. Opened by the writer, the auditors or the merger: Garcia–Mashreghi–Ross, Jaye–Nazarov, Jones–Poltoratski (Theorems 1.1, 1.4, Section 4.1), Li (Theorem 1.1), Martínez-Finkelshtein–Rakhmanov, Melnikov–Poltoratski–Volberg (both versions), Nazarov–Treil–Volberg (both papers), Nazarov–Volberg–Yuditskii (Theorem 1.1), Poltoratski–Remling, Tolsa 2007 (Theorems 1.1, 1.3), Tolsa's survey, Tolsa–Verdera, Van Assche. Koide: abstract only (on 22 December, 16:55 PT, the whole text was read by one reader: the proof is complete, no gap found; the same for the two texts of Vázquez Velasco). Not opened: Ambrosio–Fusco–Pallara, Coifman–McIntosh–Meyer, Federer, John–Nirenberg, Léger, Mattila (paper and book), Melnikov, Melnikov–Verdera, Preiss, Tolsa 2000, Volberg.
 
 ## Earlier paper `paper/cauchy-pv-zero-density`
 

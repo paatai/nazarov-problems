@@ -2,13 +2,13 @@ Curated by Paata Ivanisvili
 
 # N062, deep reading B: angular mass of Bergman functions without univalence
 
-First version: 22 December 2026, 16:53 PT. Reader B; I had no part in the project's own proof, and I opened no file in `targets/` or `paper/` on N062 and no report of the other reader before this verdict. Of the project I used only the sheet.
+22 December 2026; first version 16:51 PT, final version 16:53 PT. Reader B; I had no part in the project's own proof, and I opened no file in `targets/` or `paper/` on N062 and no report of the other reader before this verdict. Of the project I used only the sheet.
 
 ## 1. Verdict
 
 - **Text 1** (`ortel-smith-bergman-angular-mass.md`): **VALID.** Complete proof, no repair needed. For every ε > 0 there is c_ε > 0 with ∫_{f^{-1}(Σ_ε)} |f| dA ≥ c_ε ∫_D |f| dA for all f in A^1 with f(0) = 0.
 - **Text 2** (`ortel-smith-bergman-sharp-weighted-angle.md`): **VALID.** With |f|^p (1−|z|²)^α, p > 0, α > −1, 0 < ε < π, the inequality holds if and only if 2p(1−ε/π) < 2+α; at and beyond equality it fails even for bounded univalent functions.
-- Text 1 answers the Question of the sheet completely, and it was public before the project's proof. **N062 has to be recorded as solved in the literature before us.** Text 2 contains the whole Theorem 2 of the sheet.
+- Text 1 answers the Question of the sheet completely. It was pushed to the public collection on 18 December 2026, 05:47 PT, before the project's proof of 21/22 December (Section 6). **N062 has to be recorded as solved in the literature before us.** Text 2 contains the whole Theorem 2 of the sheet.
 
 I read both texts completely, line by line, and derived every step myself.
 
@@ -22,7 +22,7 @@ Notation: ζ = x+iy; Q_K = (1/(2K),4)×(−5/2,5/2), B_K = [1/K,2/K]×[−½,½]
 | F omits Σ_ε on Q_K | correct | A zero of a non-constant F would give a neighbourhood of 0 in the range. So F ≡ 0 or F has no zero, and arg(−F) ∈ [−(π−ε), π−ε]. The principal branch (−F)^p is holomorphic, u = Re(−F)^p is harmonic, κ\|F\|^p ≤ u ≤ \|F\|^p with κ = cos(p(π−ε)) > 0 |
 | Harnack discs | correct | Centre x_0+iy_i, x_0 = 3/(2K), radius 9/(10K): 0.6/K ≤ x ≤ 2.4/K ≤ 0.6, \|y\| < 1, so the closed disc lies in Q_K. The cell has points up to √2/(2K); the ratio is 0.786 and the Harnack constant H ≤ 8.34 |
 | (3) | correct | ∫_{B_K}\|F\| ≤ κ^{−q} Σ_i K^{−2}(H u_i)^q |
-| Harmonic measure | correct | In (x_0,3)×(−2,2), x_0 ≤ 3/8. The tube event keeps the first coordinate in [3/4,9/4] up to time 1, below 9/4 up to time 2, and at time 2 below −3/4 < x_0; so x_0 is hit before 3 at a time in [1,2]. The killed kernel of the second coordinate is at least the Gaussian density times P(sup\|bridge\| < 1) = 0.73, because ½+√2 < 2. The coordinates are independent. The bound c_0 depends neither on K nor on w ∈ P |
+| Harmonic measure | correct | In (x_0,3)×(−2,2), x_0 ≤ 3/8. The tube event keeps the first coordinate in [3/4,9/4] up to time 1, below 9/4 up to time 2, and at time 2 at most −3/4 < x_0; so x_0 is hit before 3 at a time in [1,2]. The killed kernel of the second coordinate is at least the Gaussian density times P(sup\|bridge\| < 1) = 0.73, because ½+√2 < 2. The coordinates are independent. The bound c_0 depends neither on K nor on w ∈ P |
 | (2) | correct | u(w) ≥ c_0 (HK)^{−1} Σu_i on P, \|F\| ≥ u^q, (Σu_i)^q ≥ Σu_i^q as q ≥ 1. Together ∫_P\|F\| ≥ b K^{2−q} ∫_{B_K}\|F\| with b = (c_0κ/H²)^q, independent of K and F |
 | (4), compactness | correct | K and L are fixed first, η comes last. If it fails, there are F_j with mass 1 on B_K, at most L on Q_K, sector mass → 0 and ∫_P\|F_j\| < ½bK^{2−q}. The mean value inequality gives local bounds from the mass on Q_K; B_K and P are compact in Q_K, so their masses converge (convergence of the mass on Q_K is not needed). If F(z_0) ∈ Σ_ε for the limit F, a closed disc is mapped by all F_j, j large, into Σ_ε with \|F_j\| ≥ c > 0: contradiction. So F omits Σ_ε, has mass 1 on B_K, and (2) gives ∫_P\|F\| ≥ bK^{2−q}, but the limit is at most half of this |
 | (5) | correct | If one hypothesis of (4) fails, its term alone bounds M_B; otherwise (4). All masses are finite, and the common factor h_n² cancels |
@@ -46,7 +46,7 @@ Notation: ζ = x+iy; Q_K = (1/(2K),4)×(−5/2,5/2), B_K = [1/K,2/K]×[−½,½]
 
 ## 4. Attempts to refute (numerical, evidence only)
 
-- Harmonic measure: the density on \|y'\| ≤ ½ is at least 0.076, 0.064, 0.0605, 0.0603 for K = 4, 16, 256, 10^6. It does not degenerate.
+- Harmonic measure: the density on |y'| ≤ ½ is at least 0.076, 0.064, 0.0605, 0.0603 for K = 4, 16, 256, 10^6. It does not degenerate.
 - (2): −F = φ^{2−2ε/π}, φ a sum of up to 12 poles on or left of the side of Q_K, ε = 0.2, 0.8, 1.4, K = 4,…,128 (60 samples each): the quotient divided by K^{2−q} stays above 0.17.
 - f = −z/(1−rz)^s, 0 ≤ s ≤ 2, r up to 1−10^{−4}: the share of the sector stays above 0.040 (ε = 0.3) and 0.25 (ε = 1).
 - Text 2, α = ½, ε = 1: at the critical p the share falls (0.090, 0.040, 0.024, 0.016, 0.0097 for 1−r = 10^{−1},…,10^{−4},10^{−6}); at 0.8 of the critical p it settles near 0.093.
@@ -71,23 +71,23 @@ Notation: ζ = x+iy; Q_K = (1/(2K),4)×(−5/2,5/2), B_K = [1/K,2/K]×[−½,½]
 
 - Paths: `research/major-open-problems-2026-12-16/analysis/` (further branch); `results/analysis-probability-and-optimization/s0449-ortel-smith-angular-mass/` (main branch; there text 2 is called `PROOF.md`).
 - md5 `b50123aa6823421ea96760431084a5e6` (text 1), `99c933df962dcbeafc0dcbb26996117c` (text 2). Our copies, the first commits and the present versions are identical. No correction, withdrawal or objection found. The collection has a review of its own, which calls itself "not specialist refereeing". The archived release with a DOI (12 December 2026) is older and does not contain the texts, so the commit must be cited.
-- From the public log I cannot see whether the collection was already public at the hour of the push.
+- *Was the collection public at the hour of the push?* I found no direct record for 05:47 PT, but everything points to yes: an open archived release of 12 December 2026 links to it, and the event feed of the code host, which goes back only to 12:58 PT on 18 December, marks all events as public and shows no change of visibility. (An hourly public archive of such events does not list the push; it does not list this collection in any of 13 hours that I tried, also not in hours with confirmed pushes, so it proves nothing.)
 
 ## 7. Match with the sheet
 
-- **Question of the sheet:** "Is it true that for every ε∈(0,π) there is δ(ε)>0 such that ∫_{f^{-1}(Σ_ε)}|f| dA ≥ δ(ε)‖f‖_1 for every f∈L^1_a with f(0)=0?" **Text 1:** "For every ε>0 there is c_ε>0 such that ∫_{f^{-1}(Σ_ε)}|f| dA ≥ c_ε∫_D|f| dA (f∈A^1, f(0)=0)." Word for word the same. The sectors of any direction in (1.6) of Nazarov and Sodin follow by a rotation of f. Nothing of the Question stays open.
-- **Theorem 1 of the sheet** has one more sentence, for f with ∫|f| = ∞. It is not in text 1, but follows from it with f(Rz), R → 1.
+- **Question of the sheet:** "Is it true that for every ε∈(0,π) there is δ(ε)>0 such that ∫_{f^{-1}(Σ_ε)}|f| dA ≥ δ(ε)‖f‖_1 for every f∈L^1_a with f(0)=0?" **Text 1:** "For every ε>0 there is c_ε>0 such that ∫_{f^{-1}(Σ_ε)}|f| dA ≥ c_ε∫_D|f| dA (f∈A^1, f(0)=0)." The same statement, with the same hypotheses and the same order of the quantifiers. (In the papers of 1999 and 2005 the inequality is strict; for f ≠ 0 this is only a smaller constant.) The sectors of any direction in (1.6) of Nazarov and Sodin follow by a rotation of f. Nothing of the Question stays open.
+- **Theorem 1 of the sheet** has one more sentence, for f with ∫|f| = ∞. It is not in text 1, but follows at once: apply (1) to f(Rz), whose constant does not depend on R, and let R → 1.
 - **Theorem 2 of the sheet:** (a) and (b) are the two directions of text 2, with the same condition, also at equality.
-- **Corollary 3 of the sheet:** text 1 gets the conjecture of Ortel and Smith from the equivalence of Marshall and Smith (1999, pp. 95–96), which I compared. The stronger form of the sheet (the essential range contains the circle) is not in the texts.
+- **Corollary 3 of the sheet:** text 1 gets the conjecture of Ortel and Smith from the equivalence of Marshall and Smith (1999, pp. 95–96). I read the direction that is needed: it is correct if f_n is replaced by f_n − f_n(0), where f_n(0) → 0; the sheet does this. The stronger form of the sheet (the essential range contains the circle) is not in the texts.
 - **Method:** different from the proof on the sheet (there subordination and an average over conformal maps; here Harnack's inequality, harmonic measure and dyadic boxes). The common ideas are the power of −F and the compactness argument.
 - **Opened:** Marshall–Smith (1999), introduction; Ortel–Smith (1988), p. 499; Oberwolfach Report 36/2005, p. 2084, where W. Smith states exactly this conjecture (missing on the sheet). Not opened: Pérez-González and Ramos Fernández (2009), Ramos Fernández and Pérez-González (2004); the proofs do not use them.
 
 ## 8. Proposed text for the sheet
 
-> **Literature status:** SOLVED (yes, for every sector). A. Vázquez Velasco [Va26a], an unrefereed research draft that was made public on 18 December 2026, proves: for every ε > 0 there is c_ε > 0 with ∫_{f^{-1}(Σ_ε)}|f| dA ≥ c_ε‖f‖_1 for all f ∈ L^1_a with f(0) = 0. A second draft [Va26b] of the same day contains the statement with weights and powers (Theorem 2 below), including the failure at the critical angle. We have checked both proofs line by line. The proofs below were found independently on 21 and 22 December 2026 and use another method; the priority belongs to [Va26a, Va26b]. The conjecture is also stated by W. Smith in [Sm05].
+> **Literature status:** SOLVED (yes, for every sector). A. Vázquez Velasco [Va26a], an unrefereed research draft in a public collection, pushed on 18 December 2026, proves: for every ε > 0 there is c_ε > 0 with ∫_{f^{-1}(Σ_ε)}|f| dA ≥ c_ε‖f‖_1 for all f ∈ L^1_a with f(0) = 0. A second draft [Va26b] of the same day contains the statement with weights and powers (Theorem 2 below), including the failure at the critical angle. Both proofs were read line by line in this project and are complete. The proofs below were found independently on 21 and 22 December 2026 and use another method; the priority belongs to [Va26a, Va26b]. The conjecture is also stated by W. Smith in [Sm05].
 
 - [Va26a] A. Vázquez Velasco, *The Ortel–Smith angular mass conjecture for the Bergman space*, research draft, 18 December 2026, https://github.com/aadrianvv/kiwi-math-slopdrop, commit 28440f42.
 - [Va26b] A. Vázquez Velasco, *The sharp angular threshold in every power-weighted Bergman space*, research draft, 18 December 2026, same collection, commit c87e2f54.
 - [Sm05] W. Smith, *Distribution of mass by a Bergman function*, in: Mini-Workshop: Operators on Spaces of Analytic Functions, Oberwolfach Report 36/2005, p. 2084.
 
-To be changed on the sheet as well: "STILL OPEN"; "In the literature we found no answer"; the sentence "New, as far as we can tell: Theorem 1, Theorem 2(a) and Corollary 3" (only the strong form of Corollary 3 and the explicit constants for wide sectors are not in the two drafts). The same claims in the two papers of the project need a check; I have not opened them.
+To be changed on the sheet as well: "STILL OPEN"; "In the literature we found no answer"; the sentence "New, as far as we can tell: Theorem 1, Theorem 2(a) and Corollary 3" (not in the two drafts: the strong form of Corollary 3, the explicit constants for wide sectors, and the upper bound 24ε² for the best constant). The same claims in the two papers of the project need a check; I have not opened them.

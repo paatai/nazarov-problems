@@ -23,3 +23,5 @@ Bodies of revolution that solve the eighth or the fifth Busemann–Petty problem
 
 ## Coordinator's verdict on N112 (16:25 PT)
 **VERIFIED.** N112, item (viii), is recorded as partial: in every dimension n ≥ 3 every solution of the fifth problem that is a body of revolution, or that is invariant under O(p) × O(q), p + q = n, is an ellipsoid. The coordinator read the proof line by line; the text on the sheet follows it.
+
+**Note (22 December 2026, 16:54 PT), credit.** The statements on Problems 5 and 8 for bodies invariant under O(p) × O(q) are contained in earlier proposed proofs of A. Vázquez (public repository https://github.com/aadrianvv/kiwi-math-slopdrop, 14 December 2026, folder `busemann-petty-fifth-two-blocks`: `PROOF.md`, `MANY-BLOCKS.md`, `EIGHTH.md`, commits d39f729cd, d24e99054, 41c167b86), which allow every product of groups O(d_i) of which at most two have d_i < 3. Unrefereed; not checked by this project; known here only since 22 December. The theorem on Π²K = cK for bodies of revolution is not in these texts.
