@@ -222,3 +222,14 @@ Both audits have an optional patch (`optional_theorem5.diff`) with a self-contai
 ```
 
 No theorem, proof or number of a statement changed. `main.tex` md5 `b503394e94c192195825d532418a21f0`, `main.pdf` md5 `589852a0e3713ea3f53eb68924906227`, 13 pages.
+
+## Note of 22 December 2026, 21:47 PT: one credit
+
+1. Section 7.2, after Theorem 7.3: credit for part (a).
+   - Old: `Theorem~\ref{thm:6}(a) is Theorem~\ref{thm:iter}(a) for $f=f_K$, by \eqref{eq:VR}.`
+   - New: `Part (a) is the monotonicity in Boyd's power method for the norm of a matrix as an operator from $\ell^p$ to $\ell^r$ \cite{Boy74}, with the same proof by H\"older's inequality: one step of that method for $\Lambda\colon L^p(\sph)\to L^q(\sph)$ is $T\circ T$, up to a scalar factor. Theorem~\ref{thm:6}(a) is Theorem~\ref{thm:iter}(a) for $f=f_K$, by \eqref{eq:VR}.`
+2. Bibliography: new entry [Boy74].
+   - Old: `\bibitem[Bur96]{Bur96} A.~Burchard,`
+   - New: `\bibitem[Boy74]{Boy74} D.~W.~Boyd, \emph{The power method for $\ell^p$ norms}, Linear Algebra Appl. \textbf{9} (1974), 95--101, \href{https://doi.org/10.1016/0024-3795(74)90029-9}{doi:10.1016/0024-3795(74)90029-9}. \bibitem[Bur96]{Bur96} A.~Burchard,`
+
+No theorem, proof or number of a statement changed. `main.tex` md5 `8ce3375b14f5428d033802784a5193a8`, `main.pdf` md5 `922788c8f185f921f80e555878c0fd2e`, 13 pages.

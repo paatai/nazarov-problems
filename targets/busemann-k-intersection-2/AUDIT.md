@@ -42,7 +42,7 @@ Theorem A for k ≥ 2, the moment bound as a statement on I_kK, Theorem B for k 
 |---|---|---|
 | `constructor_A3.md` (part 3; version of 05:46 PT) | 870a209839660632e9e9d3ac586eab38 | with errata: 54853561568a936be551e53e5c650da1 |
 | `audit_hostile_A3.md` (06:00 PT) | dc0578bd26c45043ddff39c380eb066b | VALID WITH FIXES |
-| `blind_reconstruction_A3.md` (level 1; 06:02 PT) | 8c3f7b1fc1bd45f4152a1f4bbe6745a5 | C1 (Theorem E) and C2 (Proposition G) PROVED, no correction |
+| `blind_reconstruction_A3.md` (level 1; 06:02 PT) | 8c3f7b1fc1bd45f4152a1f4bbe6745a5; final version of 06:16 PT: a068ca11b11fdf9e568d12927d9db355 | C1 (Theorem E) and C2 (Proposition G) PROVED, no correction. The final version adds the literature section, an alternative for one step, one test and two short explanations; the proofs are the same (compared word by word, 21:47 PT) |
 
 - *Theorem E.* For n ≥ 2 and even m ≥ 4 there are ε, c > 0 with V_k(K) ≤ exp(−c·d(K)²)·V_k(B_K) for all origin-symmetric star bodies K and all real k with |k−n/m| ≤ ε, without a condition on the sign of the transform. The constructor's text has V_k(K) ≤ V_k(B_K) with the equality cases; the
   remainder was added by the audit and by the blind reader independently.
@@ -53,7 +53,7 @@ Theorem A for k ≥ 2, the moment bound as a statement on I_kK, Theorem B for k 
 - The remark in Section 2 (Radon transform form of the conjecture) was checked by the auditor and by both paper audits (Remark 7.5 of the paper).
 
 **Fixes** (applied: `Errata after the audit` in `constructor_A3.md`): a false pointwise bound in the proof of Theorem H (the norm bound that is used is true), a sign in the same proof, two credits (Christ, arXiv:1506.00153, Theorem 2.6, for the scheme of E; class reduction of Schneider and Lutwak for G), the name of one inequality in Lemma 6.
-**New as far as two readers can tell:** Theorem E for n ≥ 3, except for the inequality V_k(K) ≤ V_k(B_K) with k < 1 if n is a power of 2; Proposition G for k ≥ 2 as a statement on I_kK. (Corrected 06:42 PT. For n = 2^j and all real 0 < k < 1 the inequality was known: `paper/busemann-k-intersection`, Remark 7.3; for n = 2 it is Lieb's inequality on the circle. So the sentence "for n ≥ 3 these are the first real k with n/k not an integer" in `constructor_A3.md` is false for n = 4, 8, 16, …; found by paper audit 2.) **Open:** ε is not explicit; no pair of integers (n,k) with k ∤ n is reached; the first open case is still (5,2).
+**New as far as two readers can tell:** Theorem E for n ≥ 3, except for the inequality V_k(K) ≤ V_k(B_K) with k < 1 if n is a power of 2; Proposition G for k ≥ 2 as a statement on I_kK. (The version for functions is known: it is the monotonicity in the power method of D. W. Boyd, Linear Algebra Appl. 9 (1974), 95–101, with the same proof; found by the blind reader, added here and in the paper at 21:47 PT.) (Corrected 06:42 PT. For n = 2^j and all real 0 < k < 1 the inequality was known: `paper/busemann-k-intersection`, Remark 7.3; for n = 2 it is Lieb's inequality on the circle. So the sentence "for n ≥ 3 these are the first real k with n/k not an integer" in `constructor_A3.md` is false for n = 4, 8, 16, …; found by paper audit 2.) **Open:** ε is not explicit; no pair of integers (n,k) with k ∤ n is reached; the first open case is still (5,2).
 
 ## Paper (22 December 2026, 06:42 PT)
 
