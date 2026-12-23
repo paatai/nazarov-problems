@@ -29,7 +29,7 @@
 \noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (topic: invariant random processes on Cayley graphs; colourings).\\
 \textbf{Source:} R.~Lyons, F.~Nazarov, \emph{Perfect matchings as IID factors on non-amenable groups}, European J.\ Combin.\ \textbf{32} (2011), no.~7, 1115--1125; arXiv:0911.0092, DOI 10.1016/j.ejc.2011.03.008 \cite{LN}. Section~5 ``Open Questions'', second paragraph (p.~14 of arXiv v3). The question is due to R.~Lyons and O.~Schramm (1997, unpublished).\\
 \textbf{Literature status:} SOLVED (preprint): the answer is no; Ferudun \cite[Theorem~1]{Fer}, 12~October 2026, unrefereed, automated assistance disclosed by the author (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} found already solved in the literature \cite{Fer}; the proof was checked independently twice by this project. A stronger result of this project (21~December 2026) is
+\textbf{Our progress:} found already solved in the literature \cite{Fer}; the proof was checked independently twice by automated readers of this project. A stronger result of this project (21~December 2026) is
 verified (passed hostile audit and blind reconstruction): on the free group $F_2$ the pairs (chromatic number, least number of colours of an invariant random proper colouring) of the finite
 generating sets are exactly $(2,2)$ and all $(k,K)$ with $3\le k\le K$ --- see Section~\ref{sec:our}.
 
@@ -84,7 +84,7 @@ $g\mapsto D(U\pi(g))$ is an invariant random proper $4$-colouring of $X$.
 
 \noindent\emph{Match.} The question is asked for all Cayley graphs of finitely generated groups; torsion is not excluded (the source itself uses the group $\Z_3*\Z_3$). The example excludes every $\Gamma$-invariant law, and so also every law that is invariant under all automorphisms of the graph.
 
-\noindent\emph{Why this counts as solved.} The preprint is not refereed. Its proof is short and elementary. It was read line by line by two readers of this project, independently of each other, without finding a gap (December 2026). On MathOverflow (question 483588) an answer of
+\noindent\emph{Why this counts as solved.} The preprint is not refereed. Its proof is short and elementary. It was read line by line by two automated readers of this project, independently of each other, without finding a gap (December 2026). On MathOverflow (question 483588) an answer of
 I.~Agol of 19~November 2026 gives \cite{Fer} as the negative answer. No objection and no other solution was found in the literature (22~December 2026).
 
 \section{Our progress}\label{sec:our}
@@ -250,6 +250,7 @@ $3$-colouring: one encodes the bounded $2$-to-$1$ maps that characterize non-ame
 Theorem~\ref{thm:pairs} contain $K_{3,3}$ and say nothing about it.
 
 The proofs in this section were generated using Grok Bot using Grok Build.
+All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
 
 {\raggedright
 Full proofs and audit record: \texttt{targets/invariant-colouring-gap/} (\texttt{constructor\_A.md}, \texttt{AUDIT.md}; hostile audit and blind reconstruction, 21~December 2026).

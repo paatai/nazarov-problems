@@ -25,7 +25,7 @@
 
 \noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (topic: deletion channel; trace reconstruction).\\
 \textbf{Source:} F.~Nazarov, Y.~Peres, \emph{Trace reconstruction with $\exp(O(n^{1/3}))$ samples}, in: Proceedings of the 49th Annual ACM SIGACT Symposium on Theory of Computing (STOC~2017, Montreal), 1042--1046; arXiv:1612.03599, DOI 10.1145/3055399.3055494 \cite{NP}. Section~1 (Introduction), paragraph before Theorem~1 (p.~1 of arXiv v1); also the abstract.\\
-\textbf{Literature status:} PARTIALLY SOLVED: $T(n)$ is not bounded by a polynomial in $n$, for any fixed $q\in(0,1)$ \cite{QLB}, but it is at most quasipolynomial \cite{BVW}, and $\log T(n)\le C_q(\log n)^3$ for large $n$ (by the proof in \cite{UB2}; see Section~\ref{sec:prev}). These texts are not refereed; their proofs were checked independently twice by this project. The order of growth is open (see Section~\ref{sec:open}).\\
+\textbf{Literature status:} PARTIALLY SOLVED: $T(n)$ is not bounded by a polynomial in $n$, for any fixed $q\in(0,1)$ \cite{QLB}, but it is at most quasipolynomial \cite{BVW}, and $\log T(n)\le C_q(\log n)^3$ for large $n$ (by the proof in \cite{UB2}; see Section~\ref{sec:prev}). These texts are not refereed; their proofs were checked independently twice by automated readers of this project. The order of growth is open (see Section~\ref{sec:open}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial result for a restricted class of estimators; nothing
 new on the order of $T(n)$ itself. For fixed $q$, large $n$ and $1\le k\le\log n/(100\log\log n)$ there are two different words of length $n$ such that no
 function of $k$ letters of the trace, at arbitrary places and with values in $[-1,1]$, has expectations that differ by more than $\exp(-n^{1/(7k)})$. This
@@ -81,7 +81,7 @@ T(n,q,\delta)\ge n^{c\log\log n}\qquad\text{for all }n\ge n_0 .
 The construction starts with a new pair of exponent $2.2$. (The step with $b=2$ needs $D>2$, and for the pair of \cite{Cha21a} the known exponent is only $\frac32$.) About $\frac{\log\log n}{b\log2}$ steps are possible below the length $n$. So the final exponent is about $\frac{b-1}{4b\log2}\log\log n$. Since $b$ can be taken large, this gives every $c<\frac1{4\log2}$.
 
 \smallskip
-\noindent\emph{Status of the proof.} The manuscript \cite{QLB} has no named human authors and is not refereed; automated assistance is disclosed. It contains a complete human-readable proof. Two readers of this project read this proof line by line, independently of each other, and recomputed all estimates; they found no gap (records: \texttt{catalog/\allowbreak recheck/\allowbreak deep\_check\_N203\_A.md} and \texttt{deep\_check\_N203\_B.md}). A machine-checked formalization of the statement is public; it was not used, and the status does not rest on it. No objection was found (December 2026). The status should be revisited if a critique appears.
+\noindent\emph{Status of the proof.} The manuscript \cite{QLB} has no named human authors and is not refereed; automated assistance is disclosed. It contains a complete human-readable proof. Two automated readers of this project read this proof line by line, independently of each other, and recomputed all estimates; they found no gap (records: \texttt{catalog/\allowbreak recheck/\allowbreak deep\_check\_N203\_A.md} and \texttt{deep\_check\_N203\_B.md}). A machine-checked formalization of the statement is public; it was not used, and the status does not rest on it. No objection was found (December 2026). The status should be revisited if a critique appears.
 
 \subsection*{The quasipolynomial upper bound}
 \begin{theorem*}[Burudgunte--Valiant--Wang {\cite[Theorem~43]{BVW}}, preprint of July 2026]
@@ -118,14 +118,14 @@ independent traces.
 \end{itemize}
 
 \smallskip
-\noindent\emph{Status of the proof.} The manuscript has no named human authors and is not refereed; automated assistance is disclosed. Two readers of this project read the complete proof line by line, independently of each other, and recomputed all estimates; they found no gap (records: \texttt{catalog/\allowbreak recheck/\allowbreak deep\_check\_N203\_A.md}, Section~10, and \texttt{deep\_check\_N203\_B.md}, Part~2). The public formalization mentioned above does not cover this bound. No objection was found (December 2026).
+\noindent\emph{Status of the proof.} The manuscript has no named human authors and is not refereed; automated assistance is disclosed. Two automated readers of this project read the complete proof line by line, independently of each other, and recomputed all estimates; they found no gap (records: \texttt{catalog/\allowbreak recheck/\allowbreak deep\_check\_N203\_A.md}, Section~10, and \texttt{deep\_check\_N203\_B.md}, Part~2). The public formalization mentioned above does not cover this bound. No objection was found (December 2026).
 
 \smallskip
 \noindent\emph{The bound without the factor $\log\log n$, and an algorithm.} In a third manuscript of the same family (no named human authors, not refereed,
 automated assistance disclosed), \cite[Theorem~1.1]{UB2}, the bound of \cite{UB1} is proved by a different argument for rational $q$, together with a decoding algorithm whose running time is polynomial in $n$, in the
 number of traces and in the binary length of $q$. Here the second word $y$ is replaced by an arbitrary positive functional on polynomials of low degree in
 the bits, so that a wrong beginning of $x$ is recognized by a semidefinite program. The statistics are products of at most $C(\log n)^2$ letters of the
-trace at fixed places \cite[Theorem~2.2]{UB2}. Two readers of this project read the complete proof line by line, independently of each other, and found no
+trace at fixed places \cite[Theorem~2.2]{UB2}. Two automated readers of this project read the complete proof line by line, independently of each other, and found no
 gap (records: \texttt{catalog/\allowbreak recheck/\allowbreak deep\_check\_N203\_B.md}, Section~18, and \texttt{deep\_check\_N203\_C.md}).
 
 This proof gives more than the manuscript states. The sixth power is inserted only in its last comparison \cite[(4.23)]{UB2}. There a factor
@@ -258,6 +258,7 @@ since $\P[\mathrm{Bin}(m,p)\ge k]\le\binom mkp^k\le(emp/k)^k$. For $m=n$ this co
 
 \smallskip
 \noindent The proofs in this section were generated using Grok Bot using Grok Build.
+All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
 
 \smallskip
 \noindent Audit records: \texttt{targets/\allowbreak trace-reconstruction-order/\allowbreak AUDIT.md} (statistics of few letters; the method of \cite{QLB}),

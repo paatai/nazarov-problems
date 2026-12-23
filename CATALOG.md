@@ -7,6 +7,8 @@ archived MSU publication page). Problem IDs are `<paper id>-Q<k>`; openness verd
 
 The assessments and notes under each problem were mostly written when it was catalogued (December 2026) and are in general not updated when a problem is solved; for the current status see [README.md](README.md) and [OPEN_STATUS.md](OPEN_STATUS.md).
 
+All assessments, checks and readings of this project were made by automated readers (Grok Bot using Grok Build), not by human referees.
+
 Papers listed: 144. Papers catalogued: 144. Problems extracted from papers: 266. Attributed-problem files: 26.
 
 ## Paper index
