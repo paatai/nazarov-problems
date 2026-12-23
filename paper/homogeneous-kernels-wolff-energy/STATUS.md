@@ -7,7 +7,7 @@ Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 - **Title:** Homogeneous Calderón–Zygmund operators of non-integer dimension and the Wolff energy. **Pages:** 17, 17 references, `amsart`. **Date:** 22 December 2026, 09:31 PT.
 - **Problem:** N056 (question of Jaye and Nazarov, 2016, arXiv:1604.02014, p. 3), solved for all d and all non-integer s with 1 < s < d. **Target:** `targets/homogeneous-kernels-all-pairs/` (hostile audit VALID, blind reconstruction VALID; see `AUDIT.md` there).
 - **Paper audits:** `AUDIT_paper_1.md` 497a898e2eba66573f0518e197c10013 (0 fatal, 0 major, 9 minor); `AUDIT_paper_2.md` 42b9318b7f0f8102262a505a5ca83cf4 (0 fatal, 1 major, 5 minor). Both read draft 1 (16 pages, `main.tex` md5 63da7878e1b57bd3c8294f5d276ff497) line by line, independently. Both found no error and no gap; the major point is the dependence of the case 1 < s < 3 on an unpublished companion paper, which is removed.
-- **Second look at the new page** ("Proof for 1 < s < 3" of Proposition 7.2, page 14): requested at 09:31 PT from the first paper auditor; not received at 10:09 PT. Until then this page has been checked only by the second paper auditor, who wrote it. The statement that it proves is not in doubt: Theorem 1.2 for 1 < s < 3 is also Theorem 1.4(b) of `paper/riesz-square-function` (two paper audits), and the blind reconstruction and `code_audit1/optional_s_le_3.diff` prove it in another way.
+- **Second look at the new page** ("Proof for 1 < s < 3" of Proposition 7.2, page 14): requested at 09:31 PT from the first paper auditor and not received; done by the coordinator on 22 December 2026, 20:23 PT. Every step was derived again: the slices (Step 1, with the odd degrees at most l), the growth and the lower bound for the product measure (Step 2), the error near the boundary of the square (Step 3, where 2s > 1 is used) and the limit L → ∞. **Correct and complete, no change.** So the page has been read by its author and by one further reader. The statement that it proves was not in doubt before: Theorem 1.2 for 1 < s < 3 is also Theorem 1.4(b) of `paper/riesz-square-function` (two paper audits), and the blind reconstruction and `code_audit1/optional_s_le_3.diff` prove it in another way.
 - **Changes against draft 1:** `REVISIONS.md`.
 - No proof uses a computation. The scripts in `code/` and in the audit folders are numerical evidence only and are not mentioned in the text.
 
@@ -57,12 +57,12 @@ H = hostile audit of the target, B = blind reconstruction of the target (level 1
 | Lemma 5.2, Proposition 6.3 | P; B has the same two-sided estimate; numerically |
 | Lemmas 6.1, 6.2, 7.1, 7.3 | P; H or B |
 | Proposition 7.2, proof for s > 3 | H, B, P |
-| **Proposition 7.2, proof for 1 < s < 3 (new in version 1)** | P2, and the second look named above. B and audit 1 have a different proof of the same inequality |
+| **Proposition 7.2, proof for 1 < s < 3 (new in version 1)** | P2, and the second look named above (positive). B and audit 1 have a different proof of the same inequality |
 | Section 8.5 (remark, 1 < s ≤ 3; not used) | B, P |
 
 ## Quotations from the companion paper `square-function-riesz-all-odd-kernels`
 
-That paper is not final yet. Its draft 1 has the older ranges 51, 53 and 13; the ranges below are those of its next version. They are verified in `targets/riesz-null-forms-integer` (supplements A5 and A6). Compare the following places when it is final.
+That paper is final since 22 December 2026, 09:53 PT. The following places were compared with it (`catalog/recheck/LOG.md`, entry N058 of 09:53 PT; again at 20:23 PT): the numbers and the title are right. Its Theorem 1.2 now has all real s for d ≤ 58, one dimension more than Section 1.5 here says; so the text here is correct ("except for some of these pairs") and was not changed. The ranges below are verified in `targets/riesz-null-forms-integer` (supplements A5 and A6).
 
 | Place here | Quoted |
 |---|---|
