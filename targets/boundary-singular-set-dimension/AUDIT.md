@@ -52,6 +52,8 @@ Curated by Paata Ivanisvili
 - Finiteness of the (d−2)-dimensional measure, or rectifiability, of 𝒮(h) in C¹ domains, d ≥ 3. The examples of Kenig and Zhao with infinite measure are positive functions, for which 𝒮(h) is empty.
 - The largest possible dimension of the set of points with unbounded index in C¹ domains; it lies between d − 3 and d − 2.
 
+(Added on 22 December 2026, 20:50 PT: the first two items have been answered since, for harmonic functions. The bound d − 2 is false for Lipschitz domains, however small the constant is (`targets/boundary-sign-change-lipschitz`, Theorem 1). In C¹ domains finite measure and rectifiability are false in general (Theorem 2 there) and true under the square Dini condition for functions with bounded doubling index (`targets/boundary-sign-change-square-dini`). Paper: `paper/boundary-sign-changes`. Equations with variable coefficients and the third item are still open.)
+
 ## 6. Record
 
 Recorded on the sheet N099 as Theorem 3 (second complement; 𝒮(h) is called 𝒵(h) there) on 22 December 2026, 02:41 PT. Progress, result, target and the counts do not change: the printed question of N099 was already settled. The sheet N100 (Lin's conjecture) is not changed, since the result says nothing about it: for C¹ domains and for small Lipschitz constant the conjecture is Tolsa's theorem.

@@ -54,7 +54,7 @@ The errata stand at the end of `constructor_A.md`; its text was not changed. `MA
 ## What stays open
 
 - β* ∈ [1,2] is unchanged. Lemma 1 and Proposition B improve no bound for C(E,Λ); Proposition A gives a new bound only for special sets.
-- Holes at irregular places, already independent random ones (Problem 8.4 of `paper/zygmund-exponent`).
+- Holes at irregular places, already independent random ones (Problem 8.4 of `paper/zygmund-exponent`). (Added on 22 December 2026, 20:50 PT: answered since, yes, for all positions of the holes and all integers Q ≥ 2, with O(n log n): `targets/zygmund-exponent-4`, `paper/zygmund-dust-sets`, Corollary 2.)
 - How to fill thin gaps at many scales with an exponent below 2.
 
 ## Propositions A and B of the audit
