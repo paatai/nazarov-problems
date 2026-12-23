@@ -1471,3 +1471,24 @@ After the end of the run. No new result; no status and no count changed.
 - **N020, N021, `paper/separated-bumps`, version 1.1** (15 pages): one reference to the paper on N019, which proves the testing inequality conjectured by Lerner in a different way and for measures. **Sheet N018:** one paragraph; for bumps by the averages one bumped weight is enough if p = 2 (N019, supplement), while for Orlicz bumps it is not.
 - **N108, Section 9 of `paper/projection-body-fixed-points-3d`** (Theorem 6, comparison of two solutions; Theorem 7, bodies close to an ellipsoid). The two paper auditors had not seen this section, because it was added after their reports. The coordinator read the printed text line by line and derived every step again: correct and complete, no change.
 - **N160, wording in `PROGRESS.md`** (entry of 04:12 PT): the "two further proofs" of the last step for d = 3 are reconstructions from the statements and three hints. The sheet and the audit record said so already.
+
+## Outdated sentences on open questions in our own papers (22 December 2026, 21:03 PT)
+
+After the end of the run. No new result; no status and no count changed. All papers were read for sentences that call a question open; the ones that were settled later in the run, by other targets, are corrected. No theorem and no proof changed. The old and new text and the md5 values are in the `STATUS.md` and `REVISIONS.md` of each paper. The new sentences were written by the coordinator and were not read by the paper auditors.
+
+| Problem | Paper, new version | What was corrected |
+|---|---|---|
+| N095 | `nodal-concentration-bf` 1.1 | the abstract called the upper tail open; the problem is solved, and one claim of novelty was too broad |
+| N099 | `boundary-doubling-cones` 3.2 | Problem 4 is settled in part: no for d ≥ 3; for d = 2 yes if L ≤ 1, no if L ≥ 1200 (`boundary-doubling-c1-domains`, Proposition 8.1) |
+| N082 | `bilipschitz-factorization` 2.2 | for φ given before F no choice of h works (sheet, Part A); the double logarithm is removed without a map (`local-asymmetry-sharp`) |
+| N051, N052 | `reflectionless-higher-codimension` 1.1 | partial results for all pairs 2 ≤ n < d are in `reflectionless-first-variation` |
+| N131 | `abn-constant` 1.2 | the case of a union of two distant intervals is on the sheet |
+| N089 | `spherical-harmonic-components` 1.2 | the upper bound is improved in `spherical-harmonics-nodal-count`; the constant is not the one for nodal domains |
+| N125 | `exp-sum-zeros` 1.5 | the abstract called the solved problem open |
+| N134 | `semi-one-sided-extremal` 1.1 | Conjecture 1 holds for all point masses and for equal masses at the points with a fixed d-th power (sheet, items (12) and (13)) |
+| N186 | `factory-moments` 2.1 | the abstract called the characterization open; it is in `factory-moments-characterization` |
+
+- **Sheets** N082, N089, N099, N186: version numbers of these papers.
+- **Target records:** dated remarks in five older records, and superseded status lines marked as history in the `STATUS.md` of the papers.
+- **Notes that said "outdated, not changed"** in worker reports from the middle of the run: also checked, and already corrected or still true, were `nodal-count-small-potentials`, `density-zero-spectrum`, `dilation-transport`, `almost-intertwiners-singular`, `fiid-two-phase-colourings`, `fiid-three-colouring`, `jacobi-higher-order-szego`, `lattice-lebesgue`, `uncentered-maximal-dimension`, `leja-complex`, `zygmund-exponent`, `sparse-loss-one-weight`, `flat-reflectionless-measures`, `coefficient-problem-banach`, `mps-critical-length`, `nodal-count-variance-lower`, `boundary-doubling-c1-domains`, `skeleton-topology`, `mps-inequality`, `quasisymmetry-scale`.
+- **Not changed, true but without the later partial results:** `zygmund-union` (N132; `zygmund-union-large-sets` proves the statement for |E| > 1/2) and `dilation-lifting` (N104; `dilation-from-dimension-free` treats n = 1). A short note is to be added when these papers are rebuilt.
