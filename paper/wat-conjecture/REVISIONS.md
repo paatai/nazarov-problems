@@ -61,3 +61,13 @@ were removed.
 | Audit 2 re-review, optional (pre-existing) | Proof of Lemma 5.2 | "and, since επ/α < π/2, it maps the rest of the sector into the closed lower half-plane minus [0, ∞) ∪ {−i};" and "the closed lower half-plane minus [0, ∞) ∪ {−i} into" (the pole −i of the Cayley map is avoided) |
 
 No statement, constant or label changed. `main.tex` md5 cca3860f5ae7031871596cc5811f6983; `main.pdf` md5 899052b98d2a2cdb37ce8d7ff8375924 (12 pp.).
+
+## Revision 3 (22 December 2026, 17:28 PT; a credit)
+
+| Point | Location | Change |
+|---|---|---|
+| Outdated sentence | Section 8, last sentence | Old: "By (d), Theorem A is equivalent to the absolute continuity of σ; we do not know a direct proof of this." New: "By (d), Theorem A is equivalent to the absolute continuity of σ; a direct proof is given in [Kr] (22 December 2026, not refereed, not checked by us)." |
+| Acknowledgments | last section | the standard sentence of this project |
+| New reference | Bibliography | [Kr]: A. Kravatskiy, note of 22 December 2026, 04:18 PT (entry as on the sheet of problem N166) |
+
+No statement, constant or label changed. `main.tex` md5 6212c3aaa67f94febee4f67d46468ce5 (was cca3860f5ae7031871596cc5811f6983); `main.pdf` md5 6c59369d8ac06139301b6cc4c197eced (12 pp.).

@@ -1,16 +1,18 @@
 Curated by Paata Ivanisvili
 
-# Sweep 5, letter D: priority search and newest postings (22 December 2026)
+# Sweep 5, letter D: priority search, public collections and newest postings (22 December 2026)
 
-**FIRST VERSION, 16:43 PT** (start 16:10 PT). Pacific time throughout, except where UTC is written. Stage 2 (listing of 23 December) follows after 17:05 PT.
+**VERSION 2, 17:35 PT** (start 16:10 PT, first version 16:43 PT). Times in December are Pacific time, except where UTC is written; for October and earlier only UTC is given. Section 4 (new arXiv listing) follows when the listing is out.
 
-**Scope.** Stage 1: N005 and N004 for arbitrary coefficients (assigned to D); the other items of stage 1 belong to letters B and C. New source (message of 16:35 PT): the two public collections [V] and [M] of `/tmp/coord/NEW_SOURCE.md`, searched by content for N164–N209 and N226–N237. Stage 2: new postings for N164–N209 and N226–N237.
+**Scope.** Stage 1: N005 and N004 for arbitrary coefficients (assigned to D); the other items of stage 1 belong to letters B and C. New source (message of 16:35 PT): the two public collections [V] and [M] of `/tmp/coord/NEW_SOURCE.md`, searched by content for N164–N209 and N226–N237. Other public collections (two later messages): all 237 problems. Stage 2: new postings for N164–N209 and N226–N237.
 
 ## 0. Result so far
 
-- **No serious hit.**
+- **One hit on literature credit: N040, and the exponent in N038.** The bound Fav(K_n) ≤ C (log n)^A/n, which sheet N040 credits to a preprint of 20 December, was public on 4 December in a manuscript without a named author (Section 3.1). No result of our own is touched, and the status of both problems stays the same.
+- **No complete solution of a problem that is open or partial on our sheets** was found in the other public collections, and no older proof of one of our results (apart from those in [V] and [M], which are in `sweep5_A.md`, `sweep5_B.md`, `sweep5_C.md`).
+- **Credit lines** for N200/N201 (earlier date of Mislan's proof; a second, independent proof by Kitamura), N116 (a manuscript that the sheet calls not accessible is accessible); optional lines for N089, N122, N194, N216 (Section 3.1).
 - **N005/N004, arbitrary coefficients.** No earlier or simultaneous proof of (E1), the independence of the five conditions for some bounded sequence of coefficients. For (E3), the failure of the L^p Sawyer-type theorem for arbitrary coefficients: it is the sentence of the published source (p. 911, no proof), and the unpublished note of Nazarov reported by Vuorinen and by Alexis, Luna-Garcia, Sawyer and Uriarte-Tuero concerns a single operator or "general Haar multipliers". Both are already on sheet N004; nothing to change.
-- **New source.** For the 58 problems of the list only one text concerns a problem: a later independent proof of the WAT conjecture (N166/N228) in [M], 22 December 04:18 PT; ours is of 7 December. Nothing else.
+- **New source [V], [M].** For the 58 problems of the list only one text concerns a problem: a later independent proof of the WAT conjecture (N166/N228) in [M], 22 December 04:18 PT; ours is of 7 December. Nothing else.
 
 ## 1. Stage 1: N005 and N004 with arbitrary coefficients
 
@@ -40,11 +42,72 @@ Searched by content (`rg`) over all texts of [V] (the main branch and two furthe
 | N234 | [V] r390, a one-sided Turán bound on complex curves (Korevaar's problem): another question. Nothing. |
 | N164, N165, N169–N184, N188–N192, N199–N209, N226, N227, N229–N233, N235–N237 | Nothing. |
 
-## 3. Stage 2
+## 3. Other public collections
 
-Follows after 17:05 PT.
+Question: is there, in the many other public collections of proofs on the same code host, a complete solution of one of our 237 problems, or a proof that is older than ours? All texts below are unrefereed; where the authors say something about it, automated assistance is disclosed. I read statements and abstracts, not proofs.
 
-## 4. Limits
+### 3.1 Hits and credits
 
-- The collections were searched by phrases and names; a text under unusual words can be missed. I did not read proofs, except the statement and the outline of the WAT note.
+| Problem | Text and first public commit | What it proves | Consequence |
+|---|---|---|---|
+| **N040** (solved), **N038** (solved) | *Stopped subtrees and logarithmic estimates for the Favard length of the four-corner Cantor set*, no author named, dated 30 November 2026, https://github.com/certainty-principle/favard-length-endpoint. Manuscript: commit b357aa428, 5 December, 03:45 UTC = **4 December, 19:45 PT**. Formal proof: uploaded 18 December, 19:21–19:37 PT. | Theorem 1: Fav(K_N) ≤ C log^26(2+N)/N, so Fav(K_N) ≤ C_ε N^(−1+ε). The text calls itself a "working proof for independent verification". The formal theorem has the same statement, for the set of the sheet scaled by 1/3; the author reports that a proof assistant accepts it (not run by us). | **Earlier than both sources on the sheets:** 15 days before Marshall–Uriarte-Tuero (arXiv:2612.32861, 20 December), to whom N040 gives the credit, and 9 days before Peng–Tang–Zheng (14 December), but only for the exponent p = 1. The exact asymptotic of N038 stays with Peng–Tang–Zheng. Proposed: one credit line with the date on both sheets. The status does not depend on this text. |
+| **N200, N201** (solved) | M. Mislan, https://github.com/mmislan/palomar-endotactic-permanence, commit b1ae493e7, **8 October 2026, 23:37 UTC** (paper and formal proof). | Uniform permanence of endotactic networks, real complexes, measurable rates. | The sheets date Mislan's proof 17 October (version 1.0 with DOI). Add the earlier date. |
+| **N200, N201** (solved) | K. Kitamura, https://github.com/KitaKen1/endotactic-permanence-lean, commit bfc411af6, **9 October 2026, 03:08 UTC**. | Complete formal proof and a written proof in five steps: permanence for endotactic networks with natural exponents, every number of species, measurable rates, one absorbing set. | A second proof, 3.5 hours after Mislan's and two months before Correia's. Not on the sheets. One credit line. |
+| **N116** (ours: the planar case) | *Exact counterexamples to the Barker–Larman problem in every dimension at least four*, no author named, dated 12 October 2026, in a public collection of manuscripts; first public commit 91f1bdd2a, 14 October 2026, 06:28 UTC (the address was sent to the coordinator). | For every n ≥ 4 origin-symmetric, strictly convex bodies of revolution with real-analytic boundary, not balls, all of whose sections by the tangent hyperplanes of the unit ball have the same volume. | The sheet says that this manuscript "was not accessible to us"; it can be cited now. It compares a body with a ball, so the planar result is not touched. It is nine weeks older than Haddad's preprint for n = 4 (19 December). The same collection shows that Haddad's formal series in dimension 4 has radius of convergence 0, and that the set of areas of Haddad–Ryabogin has positive measure. |
+| N089 (partial) | K. Jin, *The sharp planar Pleijel constant for Dirichlet eigenfunctions*, 20 December 2026, 02:14 PT, https://github.com/yuiyuiui/AI4MResearch (`papers/sharp-pleijel-constant`; first commit 3a0a78ac9 in the author's copy of a problem collection, where its status is "submitted", not "solved"). | For planar domains with piecewise smooth Lipschitz boundary: limsup ν(u_k)/k ≤ 2/π, sharp for the square. The core is local: a nodal domain of a solution of −Δu = u uses on average at least the area 2π². | **Optional, but of interest.** It treats planar domains, not spherical harmonics. If the local estimate carries over to the sphere (not checked), it gives κ_D ≤ 2/π = 0.6366 for nodal domains, instead of 4/j² − δ with 4/j² = 0.6916. Our bound for nodal components, κ_N < 1/j = 0.4158, is not affected. |
+| N122, n = 3 (solved) | *3d Blaschke–Lebesgue*, no author named, https://github.com/lowrank/3d-blaschke-lebesgue, commit 416b35cb3, 23 September 2026, 20:44 UTC. | Vol(K) > (259/625) w³ = 0.4144 w³ for bodies of constant width w in ℝ³. | Better than the bound 0.41275 w³ of Jiang on the sheet; superseded by Liu's sharp theorem of 12 December. Optional. (Another partial bound, 0.41465 w³, appeared on 16 December.) |
+| N194 (solved) | Formal proof in the collection lefttosolve2/open-math-agents, `proofs/mo-483588.lean`, commit da7389294, 5 December 2026, 10:01 PT. | A graph on F₂ × {1, …, 11}, on which the free group F₂ acts freely, has chromatic number 5 and no F₂-invariant random proper 5-colouring. | Answers the more general question for quasi-transitive graphs, later than Ferudun's Cayley graph (12 October). It is 16 days older than our result for Cayley graphs of F₂ (21 December), which it does not contain. Optional line where the sheet mentions the question of Aldous and Lyons. |
+| N216 (partial) | K. Jin, *Moment exponents for Gaussian directed polymers in three dimensions*, 15 October 2026, 05:43 UTC, same address as for N089 (`papers/directed-polymer-moment-spectrum`). | d = 3, Gaussian disorder, discrete model: p*(β) is a continuous, strictly decreasing bijection of (0, β_c] onto [5/3, ∞). | The sheet says that the value of p*(β) is known only in special cases. This is on the left tail; our result on the right tail is not touched. Optional citation. |
+
+Already on our sheets, found again: the nonadaptive characterization for N186, Branch for N190, Cortooms for N213, Goel for N159 and N197, the four proofs for N101, Zhang for N153, Peng–Tang–Zheng for N038, and the results on N112 for bodies of revolution. For N185 one collection treats non-integer exponents only.
+
+### 3.2 The collections named in the request
+
+Checked by README or list of results; for blakestone-x also by the names of all files. "Neighbour" means the same subject, another question.
+
+| Collection | Created | Content | Our problems |
+|---|---|---|---|
+| ProgramComputer/open-math-research | 25 November | about 50 results (Kakeya-type sets, arrays, ladders) | nothing |
+| nik190799/math-proofs | 8 December | 4 problems of Erdős | nothing |
+| sparklesviii23/solved-conjectures | 26 November | 477 entries | nothing; neighbours: Galicza–Pete 8.13(d) on perfect matchings of the 3-regular tree (N196), Kittle–Kogler 1.3 on singular self-similar measures (N188), Steklov nodal length (N086), Brevig et al. 9.13 (N155), Holroyd–Janson–Wästlund on minimal matchings (N063) |
+| TommyMaHaoKun/Quod-Erat-Demonstrandum-ex-Machina | 29 October | about 30 entries | nothing |
+| incrediblecrab/armchair-mathematics | 19 October | about 45 entries | nothing |
+| ALavault/open100 | 22 December, 17:13 PT (not reachable before) | 6 preprints: descent polynomials, greedy sums on the torus, variance of distances, extremal matrices, rearrangement of matrix products, projection methods. The README says that unreviewed notes were moved to a private repository. | nothing |
+| tmrajala/ai-mathematics | 20 December | 3 notes on extension of Sobolev and BV functions | nothing |
+| mrt150683-lgtm/math | 13 December | 10 questions | nothing |
+| blakestone-x/Finish-Math-Responsibly | 12 December | index; archive blakestone-x/math with 37,131 files (combinatorics, sequences) | nothing |
+| cole-dexter/novum-index | 26 November | 542 entries, 148 mathematical | only N101 and N158, known |
+| thirtysix/awesome-open-problems | 26 November | 369 entries | only N106, known |
+| exactory/exactory-math | 26 October | 10 entries | nothing |
+| qedavid/solverz | 22 October | 5 problems | nothing |
+| eybmits/100-big-but-tractable-open-problems | 12 December | 100 problems | nothing |
+| **Rob1Ham/verified-analysis-and-dynamics** | 7 December | 17 packages. *Euclidean maximal reductions and barriers* treats the weak-type (1,1) constants of the centred maximal operators for balls and for the heat semigroup and their dependence on the dimension; the other packages: rational difference equations and geometry. Nazarov–Treil–Volberg 1999 only in the bibliography. | **nothing on N020, N021**, nor on N023, N024, N029, N237 (other operators, other constants), nor on N202 |
+
+### 3.3 The 33 remaining lines of the query file
+
+Content search over the public code index, Markdown and LaTeX, without our own repository; long queries were split or reworded. **No text with a proof for any of them.**
+
+- No relevant text: N094, N107, N130, N141, N148, N166, N187, N214, N217, N218, N223, N225, N233.
+- Only feeds, lists of papers, notes, or the same words in another question: N017, N018, N031, N054, N104, N105, N123, N129, N134, N147, N149, N162, N164, N178, N227, N230, N235.
+- N121: led only to the text on N122 above. N193: a proof that the invariant d-edge-colouring of the d-regular tree is a factor of i.i.d. (chenyang-an/QED_prob_P2), another question. N203: only copies and discussions of the manuscripts on the sheet.
+- In addition, with other words: N023–N029, N038, N041–N060, N061–N079, N087–N096, N099, N108, N109, N112, N138, N155, N181, N185, N186, N188–N191, N204–N213: nothing new beyond Section 3.1.
+- All files of the index that cite Nazarov (about 270 Markdown, 180 LaTeX, 129 bibliography and 145 formal files): I read the context of each citation outside copies, feeds and catalogues; for formal files only the names. Nothing on our problems beyond the above.
+
+### 3.4 Further collections and indexes
+
+Nothing new in: 1337isnot1337/solved-conjectures (564 folders), Leo66Gao/solved-conjectures (56 entries; one on covering lemniscates by discs, 16 December, neighbour of N146/N147), RSI-Labs/The-Last-Math-Competition (10,000 statements), icyklop/ai-math-catalogue (468 entries up to 19 December), 10m-u/open-problems-catalog (565 texts, by content), MColbrook/AIM (142 folders of solutions), yuiyuiui/AI4MResearch (170 papers; two of them in Section 3.1), vtejdn/yin-math-research, mxym/math, n1stal/conjecture-lab, VictorLiwentao/math (314 entries), s66lem/conjectures (138), continuable-intelligence/continuable-intelligence-mathematical-results, a public list of 65 solved problems, and the collection of 756 manuscripts from which several of our "solved" sheets cite (all abstracts matched with all problems). Titles of the repositories of 20 authors who publish one repository per result (about 4,100): only the texts named above.
+
+How they were found: about 150 repository searches by subject words (creation after 1 August 2026) gave about 3,900 repositories; their READMEs were matched with 15 groups of key phrases that cover all problems, and the matching lines were read (at most six per README).
+
+## 4. Stage 2
+
+Follows when the arXiv listing of 23 December is out; at 17:30 PT the page still showed 22 December.
+
+## 5. Limits
+
+- [V] and [M] were searched by phrases and names; a text under unusual words can be missed. I did not read proofs, except the statement and the outline of the WAT note.
+- The public code index has gaps: [V] and [M] themselves do not appear in its results, although they contain texts on our problems. So a third collection of this kind could be missed. The pass over READMEs lowers this risk but does not remove it: a collection whose README names no subjects is not found.
+- The collections of Sections 3.2 and 3.4 were checked by their lists of results, not file by file, except where it is said.
+- No formal proof was run by us; "accepted by a proof assistant" is the statement of the authors.
+- Dates of commits are set by the author's computer. For N040, N116 and N200/N201 they agree with the dates of creation of the repositories, which are set by the host.
 - Push times of [M] are those of the code host.
