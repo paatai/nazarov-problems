@@ -62,7 +62,7 @@ The sheet names Proposition 6.2 and Remarks 7.1 and 7.2 only in the sentence tha
 | `audit_hostile_A.md` | 86a8d4635c401212c5228bc0730e070d |
 | `blind_reconstruction_A.md` | 8f1184347c2ad219b904adcf7c668b16 |
 | `AUDIT.md` | dbc7054da79a56906402501c719904b6 |
-| `constructor_A2.md` (note on the limits, not audited) | 486e7a77cf032bec9cbe2c82ac5a2916 |
+| `constructor_A2.md` (note on the limits, not audited) | 486e7a77cf032bec9cbe2c82ac5a2916 (with the correction of 22 December 2026, 23:24 PT: eb4aed00100778360e35f0ebb852ca65) |
 | sheet N162, `problem.tex` (source of the draft) | e27a39574b9f2f2012e0f81ebd813f31 |
 
 ## Deviations from the sources
