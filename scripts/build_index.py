@@ -84,7 +84,7 @@ def table_row(*cells):
 
 
 def link_label(s):
-    return esc(s).replace("[", "(").replace("]", ")")
+    return esc(s).replace("[", "\\[").replace("]", "\\]")
 
 
 def link_ids(text):
