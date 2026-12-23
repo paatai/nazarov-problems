@@ -2,7 +2,9 @@
 
 Input: `catalog/ATTRIBUTED_INDEX.md` and `catalog/attributed/*.md` (26 problems). The ID is `ATT-<slug>`, where `<slug>` is the file name without `.md`. When a problem coincides with an item catalogued from Nazarov's own papers, the heading lists both IDs and the verdict agrees with the existing block in `catalog/openness/*.md`; any difference is explained in the block. Every search below was run on 2026-12-06. The arXiv export API timed out that day, so arXiv searches used the arXiv HTML search interface.
 
-Counts in this file: STILL OPEN 7, PARTIALLY SOLVED 7, UNCLEAR 2, SOLVED 10 (total 26).
+Counts in this file (2026-12-06): STILL OPEN 7, PARTIALLY SOLVED 7, UNCLEAR 2, SOLVED 10 (total 26).
+
+- Changes since then (see the blocks): `gmn-gelfand-jet-extremal-bound` is SOLVED (preprint) since 2026-12-20, `nps-doubling-index-conjecture` and `cnp-extended-permanence-conjecture` are SOLVED (preprint) since 2026-12-21, `hns-endpoint-local-smoothing` is PARTIALLY SOLVED (preprint) since 2026-12-21, and `nps-higher-dim-positivity-volume` is PARTIALLY SOLVED (preprint) since 2026-12-22. Counts now (2026-12-22): STILL OPEN 5, PARTIALLY SOLVED 8, UNCLEAR 0, SOLVED 13.
 
 Changes relative to `ATTRIBUTED_INDEX.md` (12 solved, 4 partial, 9 open, 1 claimed):
 - `fnrz-intersection-body-fixed-periodic`: counted solved, now PARTIALLY SOLVED. Period $m\ge3$ and the twisted case are open (as in `D_convex.md`).

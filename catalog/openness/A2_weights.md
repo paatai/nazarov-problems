@@ -13,6 +13,8 @@ All searches and checks were run on 2026-12-06. Twins are grouped in one block, 
 | STILL OPEN | 8 | P089-Q2 and P107-Q2 (twins; the \(n=1\) argument found in this check is not in the literature), P107-Q1, P099-Q3 and P109-Q2 (twins), P114-Q2, P135-Q1, P135-Q2 |
 | UNCLEAR | 2 | P103-Q1 (methodological question), P114-Q3 (form and pointwise versions claimed in an AI-assisted unrefereed preprint, v2 of Dec 2026; moved from PARTIALLY SOLVED in the re-check of 2026-12-20) |
 
+- 2026-12-21: P114-Q3 is now SOLVED (preprint); see the last line of its block. The table gives the counts before this change.
+
 Labelling note.
 - P089-Q2/P107-Q2 is labelled STILL OPEN, as in its block: the short proof of the case \(n=1\) found during this check (given in the block) is not in the literature and is recorded as project progress, not as a literature result.
 - P114-Q1 rests on arXiv:2402.06961, which has no journal reference on arXiv or OpenAlex as of 2026-12-06. It is treated as established because the 2026 survey literature (Petermichl, 9ECM) presents it that way and many follow-ups extend it.

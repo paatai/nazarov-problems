@@ -18,6 +18,7 @@
   - 2026-12-22: P142-Q2 is now SOLVED (preprint), after two complete independent readings of the proof; see the last line of its block.
   - 2026-12-22: P047-Q2 is now PARTIALLY SOLVED (preprint), after two complete independent readings of the preprint; the question is answered by this project; see the last line of its block.
   - 2026-12-22: P061-Q1 is now SOLVED, asymptotically (refereed papers; decided after the votes of three independent readers); the exact value is open for d = 5, 8, 9 and all d ≥ 11; see the last line of its block.
+  - 2026-12-22: P061-Q2 is now SOLVED (preprint), with a negative answer; see the last line of its block. P131-Q2 is PARTIALLY SOLVED since 2026-12-08 (correction). With all these changes the 35 IDs are: SOLVED 15, PARTIALLY SOLVED 12, STILL OPEN 8, UNCLEAR 0.
 - Borderline case P066-Q4 (global attractor conjecture): the claimed proof is a human preprint by an established researcher (G. Craciun, v3 of Sep 2026) and nobody disputes it. I kept it UNCLEAR because the most recent expert statement (Feliu, Oct 2026) says it still awaits validation. The persistence claim of P066-Q1, which would also imply it, is AI-generated. Reclassify as SOLVED (preprint) if the policy is meant literally; it is not a target either way. (Superseded on 2026-12-21: SOLVED (preprint), see the last line of its block.)
 - Note on P142-Q1: it is open in the literature, but an elementary star-graph argument (sketched in its block, with simulations) appears to answer the literal question negatively.
 

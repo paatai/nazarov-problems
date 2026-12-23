@@ -514,7 +514,7 @@ New findings that change catalogue assessments:
 
 ### P144-Q1: restricted versions of the homothety conjecture for bodies of flotation (symmetric planar global case)
 - Statement: If an origin-symmetric planar convex body K satisfies K^D = λK for some D ∈ (0, 1/2) and λ > 0, with no closeness to the disc assumed, must K be an ellipse? Other restricted versions are non-symmetric K with D bounded away from 1/2, and higher dimensions.
-- Status: STILL OPEN
+- Status: SOLVED (unrefereed public proof), since 2026-12-22; see the last line of this block. Earlier: STILL OPEN (2026-12-06).
 - Evidence:
   - Alfonseca–Nazarov–Ryabogin–Stancu–Yaskin (ANRSY, P144), Rev. Un. Mat. Argentina 69 (2026) 93–108, DOI 10.33044/revuma.5089: yes for symmetric K near the disc, with D in a compact subset of (0, 1/2). There are non-symmetric non-elliptic solutions as D → 1/2.
   - Fish–Ryabogin–Sun–Yaskin (FRSY), arXiv:2610.10229 (Oct 2026):

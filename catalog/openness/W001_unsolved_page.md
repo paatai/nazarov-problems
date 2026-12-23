@@ -8,7 +8,7 @@
   - STILL OPEN 8 (Q2, Q4, Q5, Q6, Q7, Q9, Q10, Q11);
   - UNCLEAR 2 (Q1, Q3).
   - Q1 is claimed solved in an unrefereed, AI-assisted 2026 preprint. Q3 is refuted as literally stated by an elementary construction given here (not in the literature); its natural bounded version is open.
-  - 2026-12-22: Q1 is now SOLVED (preprint); see the last line of its block. The counts above are those of the check of 6 December.
+  - 2026-12-22: Q1 is now SOLVED (preprint); see the last line of its block. Changes before that: Q4 is SOLVED (2026-12-06, later the same day: Bonami–Révész 2009), Q6 is PARTIALLY SOLVED (re-check of 2026-12-20), and Q3 is counted as STILL OPEN in its natural form. The counts above are those of the check of 6 December; now: SOLVED 3 (Q1, Q4, Q8), PARTIALLY SOLVED 1 (Q6), STILL OPEN 7, UNCLEAR 0.
 - Tools:
   - OpenAlex API (full-text search, relevance search, citing works);
   - arXiv API and arXiv web search;

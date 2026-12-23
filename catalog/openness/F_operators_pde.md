@@ -11,6 +11,8 @@ Hit counts are as returned. "?" marks a query that failed because of arXiv rate 
 
 Result: 20 blocks. SOLVED 6, PARTIALLY SOLVED 2, STILL OPEN 11, UNCLEAR 1 (P046-Q2 / P071-Q1 moved from STILL OPEN in the re-check of 2026-12-20).
 
+- 2026-12-22: P046-Q2 / P071-Q1 is now SOLVED (preprint), for periodic data; see the last line of its block. So the 20 blocks are now: SOLVED 7, PARTIALLY SOLVED 2, STILL OPEN 11, UNCLEAR 0.
+
 ---
 
 ### P039-Q1 / P046-Q1 / P059-Q1: Global regularity or blow-up for supercritical dissipative SQG ($0<\alpha<\frac12$)

@@ -8,7 +8,7 @@
   - PARTIALLY SOLVED: 4 (P062-Q1, P065-Q1, P129-Q1, P138-Q1).
   - STILL OPEN: 6 (P038-Q2, P045-Q1, P057-Q1, P057-Q2, P065-Q2, P113-Q1).
   - UNCLEAR: 4 (P028-Q1 and P038-Q1 because they are vague; P048-Q1 and P062-Q2 because full solutions are claimed in unrefereed 2026 work).
-- 2026-12-22: P048-Q1 and P062-Q2 are now SOLVED (preprint), each after two complete independent readings of the proof, and P028-Q1 is PARTIALLY SOLVED; see the last lines of each block. The counts above are those of the check of 2026-12-06.
+- 2026-12-22: P048-Q1 and P062-Q2 are now SOLVED (preprint), each after two complete independent readings of the proof, and P028-Q1 is PARTIALLY SOLVED; P065-Q2 is PARTIALLY SOLVED (preprint) since 2026-12-21; see the last lines of each block. The counts above are those of the check of 2026-12-06; now: SOLVED 3, PARTIALLY SOLVED 6, STILL OPEN 5, UNCLEAR 1.
 
 ---
 
