@@ -19,7 +19,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 171 catalogu
 | ATT-nazarov-lebesgue-constants-ball-lower-bound | Lebesgue constants $\gtrsim\ln^nN$ for dilates of any bounded set containing a ball | STILL OPEN | N223: partial |
 | ATT-nazarov-shapiro-wat-conjecture | / P044-Q1: The WAT conjecture for composition operators on $H^2$ | STILL OPEN | N166: answered |
 | ATT-nsv-allocation-maxima-graph | / P037-Q7: Skeletons of the gravitational allocation for $N$ uniform points on the sphere (NSV Question 12.6) | STILL OPEN | N069: partial |
-| P004-Q3 | Kislyakov-type conjecture: Λ(p)-sets versus uniform log-integrability | STILL OPEN | N127: answered (disproved) |
+| P004-Q3 | Kislyakov-type conjecture: Λ(p)-sets versus uniform log-integrability | STILL OPEN | N127: conjecture disproved as printed for p > 4 (one of its two implications); the other implication is open |
 | P004-Q5 | Sharp constant in Turán's lemma | STILL OPEN | N129: partial |
 | P004-Q6 | / P005-Q6: One-sided uncertainty principle for decay in distribution | STILL OPEN | N130: partial |
 | P005-Q1 | Sharp exponent in the Amrein–Berthier–Nazarov inequality (π/2 conjecture) | STILL OPEN | N131: partial |
@@ -911,7 +911,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 171 catalogu
 - Attack assessment: precision=semi (several variants); tractability in a 2-day intense effort=low; key difficulty=no known mechanism turns an L^p–L² inequality into uniform lower bounds for |f| on arbitrary sets of positive measure;
   suggested angle=look for a counterexample to (ii) among random sets where a Turán-type argument gives uniform log-integrability but the Λ(p) constant blows up.
 - 2026-12-22 (07:22 PT): **this project: the conjecture is false as printed for every p > 4, while part (i) is open for every pair of exponents** (sheet N127; `targets/lambda-p-direction-two/AUDIT.md`; hostile audit and blind reconstruction VALID). Part (ii) fails: one Λ(4)-set has uniform log^s-integrability for every s > 0 and is not a Λ(q)-set for any q > 4, so uniform log^{(p−2)/2}-integrability does not imply Λ(p−ε) if ε < p − 4. Still open: part (i), that is, Λ(p) ⇒ uniform log^{(q−2)/2}-integrability for 2 < q < p; and uniform log^{(p−2)/2}-integrability ⇒ Λ(q) for 2 < q ≤ 4, q < p. The literature status is unchanged (STILL OPEN).
-- Our progress (verified, from `problems.yaml`): N127 — answered (disproved); see [sheet](problems/N127-kislyakov-type-conjecture-p-sets-versus-uniform/problem.pdf), `targets/lambda-p-direction-two/AUDIT.md`.
+- Our progress (verified, from `problems.yaml`): N127 — conjecture disproved as printed for p > 4 (one of its two implications); the other implication is open; see [sheet](problems/N127-kislyakov-type-conjecture-p-sets-versus-uniform/problem.pdf), `targets/lambda-p-direction-two/AUDIT.md`.
 
 ### P004-Q4: Havin's question: log-integrability for Zygmund-lacunary spectra
 - Statement: If R(Λ) = sup_{r≠0} #{(λ, λ′) ∈ Λ² : λ − λ′ = r} < ∞ and f ∈ L²(𝕋) ∖ {0} has spec f ⊂ Λ, is log|f| ∈ L¹(𝕋)?

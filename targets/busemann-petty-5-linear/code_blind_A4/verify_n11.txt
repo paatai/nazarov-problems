@@ -1,0 +1,2 @@
+strip 0 (True, 'c-intervals 15, cells 21191')
+corner corner_n11_1.01_1.08.json (True, 'c-intervals 9, cells 16524, r 0.6889 R 1.3127')

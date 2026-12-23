@@ -1,4 +1,3 @@
-import functools
 # Curated by Paata Ivanisvili
 # Paper audit 1: negative controls.  Wrong data must be rejected by the programs of the paper.   Usage: python3 negative_controls.py DIRECTORY_WITH_THE_CODE_AND_THE_COMPILED_verify
 import sys, subprocess, re, functools

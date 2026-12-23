@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Sweep 5, letter A (22 December 2026)
 
-**FIRST VERSION, 16:26 PT: stage 1 only.** Start 16:09 PT. All times are Pacific times.
+**FIRST VERSION, 16:27 PT: stage 1 only.** Start 16:09 PT. All times are Pacific times.
 
 Stage 1: status of the preprints behind N157, N159, N160, N219; N108; N134. Stage 2 (after the arXiv listing of 23 December): N002–N061.
 
@@ -59,14 +59,18 @@ Checked 16:10–16:22 PT.
 *Searched:* |Q(a)|² ≤ n∫_a^∞|Q|²e^{−(s−a)}ds for sums of n Laguerre polynomials with gaps; the distance from L_k to a span of others on (a,∞); the contraction L_m/L_m(−a) ↦ L_{m+1}/L_{m+1}(−a); Nazarov's one-sided theorem without the logarithm. **No hit** in arXiv, Crossref, OpenAlex, DataCite, HAL, the local collection and the web.
 
 - Nearest: F. Dai, D. Gorbachev, S. Tikhonov, *Nikolskii inequality for lacunary spherical polynomials*, Proc. Amer. Math. Soc., DOI 10.1090/proc/14775 [T]; Y. Volynets, Zenodo 25392584 (18 December) [A], weighted maxima of derivatives of single Laguerre polynomials; Z. He, WRS-P011765 (21 December) [T], n-term exponential sums. None has gaps in a Laguerre system or a moving half-line.
-- J. Yu, S. Huang, *Fractal Turán–Nazarov inequality*, SIAM J. (16 December), DOI 10.1137/25M181605X [T]: small sets of fractal type, not the logarithm in the one-sided theorem.
+- J. Yu, S. Huang, *Fractal Turán–Nazarov inequality*, SIAM J. Control Optim. 64 (16 December), DOI 10.1137/25M181605X [T]: small sets of fractal type, not the logarithm in the one-sided theorem.
 - The preprints cited on the sheet are unchanged: T. Zhang, arXiv:2612.21364v2 (15 December; Krzyż conjecture), S. M. Instanes et al., arXiv:2610.23817v2, R. Zhang, arXiv:2607.10501v2.
 
-## 4. Stage 2
+## 4. Side check: the arXiv numbers on all sheets (16:24–16:26 PT)
 
-To follow.
+All 904 arXiv numbers in the bibliographies of the sheets were looked up. Every number exists and belongs to the paper that the sheet names. One cited paper is withdrawn (arXiv:2601.12332, sheet N149), and the sheet says so. Versions newer than 10 December: arXiv:2609.34675v7 (N158), 2510.12600v4 (N197), 2606.07842v3 (N225), 2608.24802v2 (N032, on the sheet), 2612.24981v2 (N031, on the sheet), 2612.30202v2 (N080), 2612.21364v2 (N134, on the sheet).
 
-## 5. Queries and limits (stage 1)
+## 5. Stage 2
+
+To follow after the listing of 23 December. Preparation: the local collection was searched from 19 December on with 15 patterns for N002–N061; everything relevant (for example arXiv:2612.35448 on N015/N016, 2612.32079 on N017, 2612.32143 on N028, 2612.32861 on N040) is on the sheets or in the reports of sweeps 3 and 4.
+
+## 6. Queries and limits (stage 1)
 
 - arXiv API: 18 queries, sorted by date, with version numbers of all cited preprints. OpenAlex: citing works of 5 papers, 7 searches (the service works again today). Crossref: 7 queries. DataCite: 6 queries since 15 December. HAL: 5. Local collection (150675 records up to 22 December, 11:00 PT): 13 patterns. Hexagon: records and pages of three preprints. Public repositories: history of 6 of them. Web: 4 searches.
 - Not reached: reviews that are not public; talks; mailing lists.

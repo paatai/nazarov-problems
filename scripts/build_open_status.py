@@ -13,6 +13,11 @@ ORDER = ["STILL OPEN", "PARTIALLY SOLVED", "UNCLEAR", "SOLVED"]
 CID = re.compile(r"\b(?:P\d{3}-Q\d+|W\d{3}-Q\d+|ATT-[A-Za-z0-9-]*[A-Za-z0-9])")
 
 
+OWN_LABEL = {
+    "N127": "conjecture disproved as printed for p > 4 (one of its two implications); the other implication is open",
+}
+
+
 def our_progress():
     data = yaml.safe_load(open(os.path.join(ROOT, "problems.yaml")))
     probs = data["problems"] if isinstance(data, dict) and "problems" in data else data
@@ -20,7 +25,7 @@ def our_progress():
     for p in probs:
         if p.get("progress") not in ("partial", "full"):
             continue
-        label = "partial" if p["progress"] == "partial" else ("answered (disproved)" if p.get("result") == "disproved" else "answered")
+        label = OWN_LABEL.get(p["id"]) or ("partial" if p["progress"] == "partial" else ("answered (disproved)" if p.get("result") == "disproved" else "answered"))
         d = f"problems/{p['id']}-{p['slug']}"
         rec = (p["id"], label, d if os.path.isdir(os.path.join(ROOT, d)) else None, p.get("target"))
         for cid in p.get("catalog_ids") or []:

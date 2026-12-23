@@ -6,7 +6,7 @@ Audited: `main.tex` md5 7a879324af5a36b1ac83247a089d0d07 (12 pages), 22 December
 
 ## 1. Verdict
 
-**ACCEPT WITH FIXES. FATAL 0, MAJOR 0, MINOR 7** (exact text in `code_audit2/changes.md`; the same as a tested patch in `code_audit2/fixes.diff`). Every statement was read line by line, from the end to the beginning, and every step was derived again. No gap in a proof.
+**ACCEPT WITH FIXES. FATAL 0, MAJOR 0, MINOR 8** (exact text in `code_audit2/changes.md`; the same as a tested patch in `code_audit2/fixes.diff`). Every statement was read line by line, from the end to the beginning, and every step was derived again. No gap in a proof.
 
 The certificates were verified a third time for **all** dimensions 5 ≤ n ≤ 12, with own programs that were written from the text of the paper and the format in `README.txt` before the programs of the paper were opened. Result: Propositions 5.1 and 5.2 hold for each n (Section 3).
 
@@ -49,13 +49,15 @@ The certificates were verified a third time for **all** dimensions 5 ≤ n ≤ 1
 | 11 | 114 of 114 | 114 of 114 | 119 092 | −5.3·10⁻⁹ | 35 020 | 107 | all covered |
 | 12 | 128 of 128 | 128 of 128 | 232 785 | −4.9·10⁻⁹ | 39 014 | 122 | all covered |
 
-For n = 6 this includes the two new certificates near the ball, which had been checked by the writer only. The matrices in the files are exactly symmetric, and all t_j are smaller than R, so the end point ρ = R needs no special treatment.
+For n = 6 this includes the two new certificates near the ball, which had been checked by the writer only. The matrices in the files are exactly symmetric, and all t_j are smaller than R, so the end point ρ = R needs no special treatment. The format in `README.txt` is sufficient to write a verifier.
+
+*Test of the own programs* (`test_mutations.py`): every 12th element of the lists for n = 12 and n = 7, changed in seven ways. A change of the sign of σ or τ, Z·1.3 and T¹/2 are always rejected; R·1.08, r·0.92 and a smaller η are rejected in 68 of 72 cases. (The other four may be true certificates; the unchanged sets are accepted.)
 
 **Programs of the paper.** `verify.cpp` was compiled and run for all n: the eight outputs are identical with the stored ones. (Reruns of the other programs for n = 5 and n = 12: see the final version.)
 
 ## 4. The points of attack
 
-**(a) Proposition 4.3.** aᵀM′_l a recomputed: aᵀT⁰a = 1, λ_l aᵀT¹a = ζλ_l/2, 2ν_l(aᵀe)(σᵀa) = 2m_l, 2λ_lν_l(aᵀe)(τᵀa) = nζλ_l m_l, (ην_l²−Zλ_lν_l²)(aᵀe)² = (9/10)m_l²−ζ²λ_l m_l². For even l ≥ 4 the most negative m_l is m₆ = −15/((n+1)(n+3)) ≥ −5/8, and 1+2m+(9/10)m² increases for m > −10/9; so 13/128 is right. The order of the choices (ζ, N, δ) is right: the threshold in l for "large l" does not depend on N, because NP ≥ 0. P is positive definite on {x₁ = 0} and on {x₀ = 0}, because a₀, a₁ ≠ 0; a₂, a₃ may be 0. At ρ = c = 1, D = 0: Φ₁ = −ζ/2, Φ₂ = −(n−1)ζ, ∂Φ₀/∂D = (n−1)ζ; θ = (n−1)ζ+ε gives −ζ/2+ε²/(4ζ²) < 0. Second order: x²(1−2+9/10)+xx′(2−9/5−6/5+1)+x′²(9/10−1) = −(x²+x′²)/10. The final choice of r, R, c₂ puts the whole domain of (P) into 𝓝. The sentence on the theorem of [ANRY21] is also right: B ⊂ TK ⊂ (1+ε)B gives second moments between those of B and (1+ε)^{n+2} times these.
+**(a) Proposition 4.3.** aᵀM′_l a recomputed: aᵀT⁰a = 1, λ_l aᵀT¹a = ζλ_l/2, 2ν_l(aᵀe)(σᵀa) = 2m_l, 2λ_lν_l(aᵀe)(τᵀa) = nζλ_l m_l, (ην_l²−Zλ_lν_l²)(aᵀe)² = (9/10)m_l²−ζ²λ_l m_l². For even l ≥ 4 the most negative m_l is m₆ = −15/((n+1)(n+3)) ≥ −5/8, and 1+2m+(9/10)m² increases for m > −10/9; so 13/128 is right. The order of the choices (ζ, N, δ) is right: the threshold in l for "large l" does not depend on N, because NP ≥ 0. P is positive definite on {x₁ = 0} and on {x₀ = 0}, because a₀, a₁ ≠ 0; a₂, a₃ may be 0. At ρ = c = 1, D = 0: Φ₁ = −ζ/2, Φ₂ = −(n−1)ζ, ∂Φ₀/∂D = (n−1)ζ; θ = (n−1)ζ+ε gives −ζ/2+ε²/(4ζ²) < 0. Second order: x²(1−2+9/10)+xx′(2−9/5−6/5+1)+x′²(9/10−1) = −(x²+x′²)/10. The final choice of r, R, c₂ puts the whole domain of (P) into 𝓝. Numerical test with explicit numbers for n = 3, 4, 5, 8, 13 and for (a₂,a₃) = (−3,12) and (0,0), degrees up to 6000 (`test_prop43.py`): all conditions hold, second derivative −1/5 times the identity. The sentence on the theorem of [ANRY21] is also right: B ⊂ TK ⊂ (1+ε)B gives second moments between those of B and (1+ε)^{n+2} times these.
 
 **(b) Propositions 4.1 and 4.2.** EΨ ≥ 0 uses (g₀)₀ = 0 (normalization), (g₁)₂ = 0 (isotropic position) and nothing else for l = 0, 2. ω_j ≥ 0 has the right direction: the square is at least the square of its part of degree 2, where α_j and β_j drop out. All signs in (4.1) are right: s ≥ D, z ≤ B, (Φ₂+θ)s ≤ |Φ₂+θ|(yz)^{1/2}. In (P′) one θ for the whole set 𝓝 is needed only for the inequality ∂Φ₀/∂D < θ along the segment from (ρ,0,c) to (ρ,D,c), which stays in 𝓝. Equality forces ρ = 1 almost everywhere, and the points outside 𝓝 then form a null set.
 
@@ -78,6 +80,7 @@ For n = 6 this includes the two new certificates near the ball, which had been c
 | m5 | Tables 1, 2 | "rounded upwards"; the first row touches the rule, the caption touches the last row |
 | m6 | 1.5 | "bodies with symmetries" → invariant under O(p)×O(q) |
 | m7 | 1.4 | "every convex body" → with the origin in its interior |
+| m8 | proof of Proposition 4.3 | the letter m is used for the exponent m₁ and for m_l = (n−1)ν_l; new name p_l |
 
 ## 6. Literature
 

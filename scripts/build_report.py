@@ -98,7 +98,8 @@ def main():
     L.append(f"- **Solved by others:** {len(by_disk['known'])} (citations in the README; for solutions that are preprints the entry "
              f"says so).")
     L.append(f"- **Solved in this repository:** {len(by_disk['solved'])} ({n_solved} answered positively or constructively, "
-             f"{n_disproved} disproved).")
+             f"{n_disproved} disproved). In some entries (N144 and N145, for example) the source asks for results of a certain kind or "
+             f"states an expectation, but gives no precise statement; there the entry says which reading is answered.")
     L.append(f"- **Partially solved in this repository:** {len(by_disk['partial'])} (the question itself remains open).")
     L.append(f"- **Open, with no verified result of this project:** {len(by_disk['open'])} "
              f"({len(open_by_lit['STILL OPEN'])} still open in the literature, {len(open_by_lit['PARTIALLY SOLVED'])} partially "
@@ -107,6 +108,7 @@ def main():
     L.append("")
     L.append("A result counts as verified only if it passed both a hostile audit (with a literature check) and an independent blind "
              "reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). "
+             "Where a part of a result has no blind reconstruction, its entry or its sheet says how that part was checked. "
              "Every paper then passed two independent paper audits, with all required fixes confirmed by both auditors.")
     L.append("")
     L.append("## 1. Problems checked")
@@ -147,8 +149,10 @@ def main():
              "the open part of each is stated in its paper and in the table above.")
     L.append("")
     titles = {p["id"]: p.get("short_title") or p.get("title") for p in probs}
+    answered = {p["id"] for p in by_disk["solved"]}
     for slug, ids, status in attacked_open:
-        named = "; ".join(f"{i}: {bi.esc(titles.get(i, ''))}" for i in ids)
+        named = "; ".join(f"{i}{' (answered by another target, see Section 2)' if i in answered else ''}: {bi.esc(titles.get(i, ''))}"
+                          for i in ids)
         L.append(f"- `targets/{slug}/`" + (f" — {named}" if named else ""))
     L.append("")
     L.append("## 5. Papers")

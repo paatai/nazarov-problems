@@ -200,7 +200,7 @@ def counts_section(probs):
          "solved by others; citation, and a sheet (PDF) where our check needed one (section *Solved problems*)"),
         ("SOLVED IN THIS REPO", len(by["solved"]), "solved",
          f"answered by this project ({n_solved} solved, {n_disproved} disproved); verified: the hostile audit and the blind "
-         "reconstruction both passed"),
+         "reconstruction both passed (where a part of a result has no blind reconstruction, the entry or the sheet says how it was checked)"),
         ("PARTIALLY SOLVED IN THIS REPO", len(by["partial"]), "partial",
          "verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself "
          "is still open"),
