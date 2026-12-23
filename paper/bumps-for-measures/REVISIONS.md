@@ -5,7 +5,8 @@ Curated by Paata Ivanisvili
 | Version | `main.tex` | Remark |
 |---|---|---|
 | draft 1 (03:15 PT, 22 December 2026, 18 pages) | `0defab31ca602c30a0960071da03ed80` | read completely by both paper auditors |
-| **version 1.0, final** (04:16 PT, 22 December 2026, 18 pages) | `b724827c6644ea992aa2a9e69a3372ae` | this version |
+| version 1.0, final (04:16 PT, 22 December 2026, 18 pages) | `b724827c6644ea992aa2a9e69a3372ae` | parts A–C below; the numbers there are those of version 1.0 |
+| **version 1.1, final** (20:32 PT, 22 December 2026, 18 pages) | `8867853816293eb81a11d83783806604` | this version: part D |
 
 ## A. Fixes of the two paper audits
 
@@ -47,3 +48,11 @@ The new citations were compared with the originals before they were used (Li–S
 - Section 7, first paragraph, and the paragraph after Proposition 7.2.
 - Section 8.3 (1) begins with "Let p = 2", because condition (7.2) now contains p.
 - The former Remark 7.4 is now Remark 7.5; the former open point (3) is (2).
+
+## D. Version 1.1 (22 December 2026, 20:32 PT): the exact condition as a theorem in the introduction
+
+Recommended in both paper audits; done by decision of the coordinator. The text is `optional_main_theorem.diff`, applied without any change. No new mathematics; no proof was changed.
+
+- New Theorem 1.2 in Section 1.3. Part (a) is Proposition 7.1(b) for p = 2, part (b) is Proposition 7.2 for p = 2. The abstract states both in one sentence.
+- The old Theorems 1.2, 1.3, 1.4 are now 1.3, 1.4, 1.5, and the formulas (1.5)–(1.9) are now (1.6)–(1.10). The numbers in Sections 2–8 did not change. The audit reports, `SECOND_CHECK_optional.md` and parts A–C of this file use the numbers of their versions.
+- Section 1.4 ("What is new"), the last paragraph but one of Section 1.5, the first paragraph of Section 7, the paragraph on bumping one weight in Section 7, and Section 8.3 (1) refer to the new theorem. The sentence on θ(t) = (1 + log⁺t)^(1+ε) moved from Section 7 to Section 1.3.
