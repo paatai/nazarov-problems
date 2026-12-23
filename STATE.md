@@ -8,7 +8,7 @@ Where things are: log in PROGRESS.md, section "Third run"; second literature swe
 (rules `catalog/recheck/INSTRUCTIONS_second_check.md`); constructors work by `targets/EIGHTEENTH_PASS_BRIEF.md`. Each target folder has `constructor_A.md`, `MAIN_READY.txt`, `blind_statements_A.md`, `blind_reconstruction_A.md`, `audit_hostile_A.md`,
 and `AUDIT.md` once both checks have passed.
 
-After the final report (sent at 18:59 PT on 2026-12-22) only a clean-up was done: missing credits and dated notes in 25 of our own papers and 15 sheets, no change of a status, count, theorem or proof; list in `catalog/recheck/LOG.md`, entries of 19:41 PT, 20:34 PT, 21:03 PT and 21:13 PT. `paper.pdf` now has 4300 pages. The run is over; no work is pending.
+After the final report (sent at 18:59 PT on 2026-12-22) only a clean-up was done: missing credits, corrected records and dated notes in our own papers, sheets and target folders, no change of a status, count, theorem or proof; list in `catalog/recheck/LOG.md`, all entries from 19:41 PT on. `paper.pdf` has 4300 pages; it still has the earlier versions of four papers that were corrected after it was built (`barker-larman-counterexample`, `gef-deviations`, `riesz-square-function`, `tsirelson-moderate`; the versions in their folders are current). The run is over; no mathematical work is pending.
 
 Snapshot 2026-12-22 18:42 PT (237 problems: 97 solved here (81 solved, 16 disproved), 62 partial, 78 solved in the literature, 0 open):
 - Solved here in this run: N023, N026, N029, N049, N056, N064, N067, N068, N076, N078, N080, N087, N094, N095, N114, N118, N125, N139, N144, N145, N147, N150, N151, N157, N159, N160, N161, N180, N183, N186, N187, N196, N210, N214, N215, N219, N235.
@@ -16,7 +16,7 @@ Snapshot 2026-12-22 18:42 PT (237 problems: 97 solved here (81 solved, 16 dispro
   Solved in the literature, new entries: N015, N016, N018, N020, N021, N032, N037, N038, N040, N046, N062, N063, N086, N097, N098, N101, N106, N123, N153, N158, N169, N193, N194, N197, N199, N200, N201, N202, N206, N212, N218, N227.
   No longer counted as solved here, because of earlier manuscripts of others: N018, N063, N123, N194, N227; also N020, N021, N062 and N218, which were counted as solved here for a few hours in this run.
   From open to partial: N010, N017, N019, N027, N028, N050, N058, N088, N091, N093, N122, N164, N189, N203.
-  Relabelled by a decision and not by a new theorem: N127, N037, N193, N178 (`catalog/recheck/panel_1.md` to `panel_6.md`).
+  Relabelled by a decision and not by a new theorem: N127, N037, N193 (three readers, `catalog/recheck/panel_1.md` to `panel_3.md`), N019 and the word for N182 (`panel_7.md` to `panel_9.md`), the word for N178 (final check of the sheets). N082 and N054 were put to a panel and stayed partial (`panel_4.md` to `panel_6.md`).
 - Partial, still open in part: N010, N013, N017, N019, N027, N028, N033, N034, N041, N045, N047, N050, N051, N052, N053, N054, N055, N058, N060, N066, N069, N082, N084, N088, N089, N091, N093, N096, N100, N104, N105, N108, N110, N112, N113, N121, N122, N129, N130, N131, N132, N133, N134, N138, N141, N142, N149, N156, N162, N164, N165, N189, N190, N191, N203, N207, N213, N223, N225, N230, N233, N234. What exactly is missing: `catalog/recheck/reverse_audit_1.md` to `_3.md` and the sheets.
 - "0 open" means that every remaining problem has a verified partial result, not that it is solved.
 - Last check of all problems that are counted as solved here: `catalog/recheck/forward_audit_1.md` to `_21.md` (22 December 2026).

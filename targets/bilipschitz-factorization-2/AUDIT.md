@@ -2,7 +2,9 @@ Curated by Paata Ivanisvili
 
 # AUDIT — target `bilipschitz-factorization-2` (N082 / P034-Q2; 22 December 2026, PT)
 
-**Status: VERIFIED (hostile audit and blind reconstruction of level 1). Label of N082 on the sheet and in the index: unchanged (partial). A panel of three readers decides whether the label is "partial" or "disproved"; Section 3 is written for it.**
+**Status: VERIFIED (hostile audit and blind reconstruction of level 1). Label of N082 on the sheet and in the index: unchanged (partial). A panel of three readers was asked whether the label is "partial" or "disproved"; Section 3 was written for it.**
+
+*Decision of the panel (22 December 2026, 14:26 PT):* **partial**, by three votes of three (`catalog/recheck/panel_4.md`, `panel_5.md`, `panel_6.md`). Reason: the case in which φ may be chosen after F is open; two of the readers find that the source means this case, the third finds the order of the choices ambiguous. (Added to this record at 21:43 PT.)
 
 The earlier results on N082 (the map of the source is not uniformly Lipschitz, structure of all admissible maps) are in `../bilipschitz-factorization/AUDIT.md` and stay as they are.
 

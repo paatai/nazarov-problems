@@ -46,6 +46,8 @@ A *positive solution* is a finite measure ν ≥ 0, ν ≠ 0, without atoms, wit
 
 ## For the panel: what is answered, what is open
 
+*Decision of the panel (22 December 2026, 14:26 PT):* N054 stays **partial**, by three votes of three (`catalog/recheck/panel_4.md`, `panel_5.md`, `panel_6.md`), as in the first vote of that morning (`panel_N054_1.md` to `panel_N054_3.md`). (Added to this record at 21:43 PT.)
+
 The sources ask for a characterization of the *measures*. Jaye and Nazarov: finite measures, "measure" means non-negative, atoms are not excluded. Melnikov, Poltoratski and Volberg (p. 290): complex measures without atoms.
 
 **Answered (both checks positive).**
