@@ -80,5 +80,5 @@ Proposition 2 is certified by four programs: one of the constructor (with the ro
 Rule "least damage" (`audit_hostile_A2.md`, Section 2; one author, no second check): the next vertex is one with the fewest free colours and, among these, the most uncoloured neighbours; it takes the free colour that is free at the fewest of its uncoloured neighbours. In simulations with 10⁶ vertices and in the density equations it works in one phase for (7,4), (10,5), (14,6), (17,7), (18,7), (21,8), and in simulations with a denser first colour class for (11,5). A proof would give χ_IID(T_11) = 5, χ_IID(T_14) ≤ 6 and χ_IID(T_18) ≤ 7. One sentence on the sheet, marked as numerical and not proved.
 
 ## Outdated elsewhere (not changed)
-- `targets/fiid-three-colouring/AUDIT.md`, line 56: "rules that use all colours alike" (same correction as F8).
+- `targets/fiid-three-colouring/AUDIT.md`, line 56: "rules that use all colours alike" (same correction as F8). *(Done on 22 December 2026, 22:21 PT.)*
 - `paper/fiid-two-phase-colourings`: see `NOTES_FROM_AUDIT_A2.md` in that folder.
