@@ -105,6 +105,6 @@ The wording of the promoted statements is that of paper auditor 1; paper auditor
 
 ## Notes
 
-- `AUDIT_paper_1.md` still has two unfilled placeholders (the end time and the summary of its numerical tests, Section 4), and `AUDIT_paper_2.md` refers to a Section 7 that it does not contain. Verdicts, issues and fixes are complete in both. The md5 values above belong to the files as they were at 01:38 PT.
+- `AUDIT_paper_1.md` was finished after this record (02:33 PT): the end time and the summary of its numerical tests (Section 4) are filled in, and a new Section 6 accepts the merged version 1. Its md5 above is that of the finished report (entry corrected on 22 December 2026, 22:35 PT). `AUDIT_paper_2.md` refers to a Section 7 that it does not contain; its verdict, issues and fixes are complete.
 - The full text of [BL01] was read by paper auditor 1 and by the author of `audit_hostile_A.md`, not by the merger. The numbers of its theorems and its remark on several invariant curves are quoted from these two readings.
 - The bibliographic data were checked by both paper auditors. [Had26b] and [Che26] are unrefereed; [Iv1] is `paper/barker-larman-planar`.
