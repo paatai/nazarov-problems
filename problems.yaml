@@ -7959,7 +7959,7 @@ problems:
   - K-closedness
   - sum-of-squares certificates
   recorded: '2026-12-22 04:18 PT'
-  recorded_commit: '558a275c'
+  recorded_commit: 'b4131c2b'
 - id: N214
   slug: uniqueness-of-global-solutions-one-force-one-sol
   title: Uniqueness of global solutions (one force, one solution) in weak disorder
