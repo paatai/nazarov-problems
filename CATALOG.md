@@ -4811,7 +4811,7 @@ None found. Checked: abstract, Introduction (pp. 1–3), the full proof of Theor
 
 ##### P110-Q3: A direct proof of the implications between square-function and SIO boundedness
 - Type: question / stated gap ("we do not know how").
-- Location: §1.3 "Singular integrals and square functions", end of the discussion after Theorem 1.3, p. 6.
+- Location: §1.4 "Singular integrals and square functions", end of the discussion after Theorem 1.3, p. 6.
 - Verbatim:
   > Proving that (iii) implies (ii) or (ii) implies (i) without going through (iv) appears to be non-trivial. (At least we do not know how to do that.)
 - Restatement: Theorem 1.3 states the equivalence, for non-atomic \(\mu\), of the following four conditions:
@@ -4824,11 +4824,11 @@ None found. Checked: abstract, Introduction (pp. 1–3), the full proof of Theor
 
 ##### P110-Q4: Structure of \(\varphi\)-symmetric measures
 - Type: stated expectation (conjecture-like).
-- Location: §5 "The structure of \(\varphi\)-symmetric measures", p. 15.
+- Location: §4 "The structure of \(\varphi\)-symmetric measures", p. 15.
 - Verbatim:
   > The reader may want to keep in mind the following example of a \(\varphi\)-symmetric measure: For a linear subspace \(V\) of dimension \(k\in \{0,\dots ,d\}\), a uniformly discrete set \(E\) with \(E\cap V=\{0\}\) that is symmetric about each of its points (that is, if \(x\in E\), and \(y\in E\), then \(2y-x\in E\)), and a non-negative symmetric function \(f\) on \(E\) ... \(\mu = \sum_{x\in E}f(x)\mathcal{H}^k|_{V+x}.\) Then \(\mu\) is \(\varphi\)-symmetric. Provided that \(\varphi\) is reasonably `non-degenerate', we expect that every \(\varphi\)-symmetric measure (with \(0\in \supp(\mu)\)) takes the above form, but we do not explore this too much here.
 - Restatement: \(\mu\) is \(\varphi\)-symmetric if \(\int(x-y)\varphi(|x-y|/t)\,d\mu(y)=0\) for every \(x\in\operatorname{supp}\mu\) and \(t>0\). Here \(\varphi\in C^\infty([0,\infty))\) is non-increasing, \(\equiv1\) on \([0,1)\), with support in \([0,2)\). Conjecture: every such \(\mu\) with \(0\in\operatorname{supp}\mu\) has the form \(\sum_{x\in E}f(x)\mathcal H^k|_{V+x}\) as above.
-- Known in the paper: only partial structure (the growth lemma 5.3 via the Mattila-Preiss formula, flat \(\varphi\)-symmetric measures, and the structure theorem §5.6) sufficient for the proof.
+- Known in the paper: only partial structure (the growth lemma, Lemma 4.3, via the Mattila-Preiss formula, flat \(\varphi\)-symmetric measures, and the structure theorem, §4.4, Proposition 4.7) sufficient for the proof.
   - In P108 the analogous complete description is proved for smoothly reflectionless measures, where all odd Lipschitz \(\varphi\) are allowed.
   - For classical symmetric measures (\(\varphi=\chi_{[0,1)}\)) Mattila and Mattila-Preiss gave partial descriptions.
 - Assessment: precision=semi-precise ("reasonably non-degenerate" left unspecified, though the paper's fixed class of \(\varphi\) gives a precise version); difficulty=medium/hard; note: a classification problem for a single family of radial test functions. Its relation to Mattila's classification of symmetric measures in the plane suggests the planar case may be tractable. Check whether the symmetric-measure classification in \(\mathbb R^d\) is known.
@@ -4837,7 +4837,7 @@ None found. Checked: abstract, Introduction (pp. 1–3), the full proof of Theor
 - Commented-out (unprinted) text in the TeX:
   - "We would ideally like to know if it is sufficient to know the boundedness of the \(s\)-Riesz transform alone is sufficient for the conditions (jonesenergy) or (wolffenergy) to hold, and we conjecture it to be the case." This is the integer analogue: the Riesz transform alone implies the Jones energy condition for non-AD-regular \(\mu\). It extends Q1 to general measures; the printed version contains only Q1/Q2.
   - "One may ask whether one can restrict to an even smaller class of singular integral operators. For the \(s\)-Riesz transform, this is a harder problem than the aforementioned problem of David-Semmes..."
-- §1.4, p. 6: "It is natural to wonder the extent to which the mapping properties of \(\mathcal S_\mu\) depend on the particular choice of the bump function \(\varphi\)." Answered in the paper by remarks (1)-(3).
+- §1.5, p. 6: "It is natural to wonder the extent to which the mapping properties of \(\mathcal S_\mu\) depend on the particular choice of the bump function \(\varphi\)." Answered in the paper by remarks (1)-(3).
 
 #### Problems solved in this paper (posed by others)
 - David-Semmes, *Astérisque* 193, Section 21: the "glaring omission" in their theorem, namely an analogue of the David-Semmes square-function/SIO characterisation for general non-atomic measures without AD-regularity. Solved by Theorems 1.1, 1.2 and 1.3, even for the smaller Mattila-Preiss class of kernels.
