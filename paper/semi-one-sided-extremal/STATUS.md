@@ -4,6 +4,14 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
+## Version 1.1 (20:58 PT, 22 December 2026): the conjecture holds for all point masses; the paper stays FINAL
+
+Two sentences after Theorem 5 state what was proved after the paper was written: the condition of the theorem is satisfied for all finite sets K, so Conjecture 1 holds for all point masses, and for equal masses at the points ζ with ζ^d = w (sheet N134, items (12) and (13); `targets/laguerre-gaps`, both checks positive for both parts). The proofs are not in this paper. New reference [N134]. The question of Nazarov stays open.
+No theorem, proof or number of a statement changed. The author line is unchanged. The version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.1".
+Acknowledgments: standard acknowledgment sentence.
+14 pages. `main.tex` md5 `496247710b3171df65d0d2bcb4c2a644`, `main.pdf` md5 `d115c678ab8481fdf1d29d4e753e3b9e`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull boxes; only `main.tex` and `main.pdf` were copied here.
+The version before: `main.tex` md5 `65f02cb046e9c2d7699c0c8cbfdced34`, `main.pdf` md5 `bd778beb8f28eda6c511e7a1a56500e0`; its record follows.
+
 - **Title:** "An extremal problem for functions without zeros and Nazarov's semi-one-sided uniqueness theorem". **Pages:** 14. **Final version:** 22 December 2026, 14:55 PT.
 - **Problem:** N134 (Nazarov's question whether the logarithm in Theorem 2.4 of his 1993 paper is needed). The question stays open. The paper contains items (9)–(11) of the sheet. It complements `paper/semi-one-sided` (version 4, final), which contains items (0)–(8).
 - **Paper audits** (both read draft 1, `main.tex` md5 e5b3421d9b5d2718e24f0cbd5873a8e8): `audit1.md` 2c76f47ed2f212a19efdcbeaf390e7a5 (0 fatal, 0 major, 10 minor); `audit2.md` 8493ecbac53360889d3ff2654e855d86 (0 fatal, 0 major, 6 minor). The two reports are independent; three issues were found by both (the word "positive" in the abstract, the data of Proposition 1.4(b), the credit to Stupin).
@@ -49,6 +57,6 @@ S5 = `targets/semi-one-sided-5`, S6 = `targets/semi-one-sided-6`, Sm = `targets/
 | Proposition 1.4(d) | Sm blind A2 (exact example) | both |
 
 ## Left out
-*Verified, not in the paper:* Conjecture 1 for one point mass and all K (`targets/laguerre-gaps`, part A; see deviation 4); Sm A2, Proposition 9 and Remark 10 (not needed). *Two complete readings, no blind reconstruction:* Conjecture 1 for K = {k}, 3 ≤ k ≤ 7 (see deviation 4). *One reader only:* the unboundedness of ∫|v|²dμ̄ for fixed mass (S5 audit A2, Proposition B); Theorem J and Lemma 8.2 of S6 audit A, a new case of the question itself; the remarks of Sm audit A, Sections 3 and 5; |f(a)|² ≤ #S·‖f‖_a² for sums of #S Laguerre polynomials (`targets/laguerre-gaps`, audit A). *In audit:* part A2 of `targets/laguerre-gaps`. If Theorem J is confirmed by a second reader, it should be added in a new version.
+*Verified, not in the paper:* Conjecture 1 for one point mass and all K (`targets/laguerre-gaps`, part A; see deviation 4); Sm A2, Proposition 9 and Remark 10 (not needed). *Two complete readings, no blind reconstruction:* Conjecture 1 for K = {k}, 3 ≤ k ≤ 7 (see deviation 4). *One reader only:* the unboundedness of ∫|v|²dμ̄ for fixed mass (S5 audit A2, Proposition B); Theorem J and Lemma 8.2 of S6 audit A, a new case of the question itself; the remarks of Sm audit A, Sections 3 and 5; |f(a)|² ≤ #S·‖f‖_a² for sums of #S Laguerre polynomials (`targets/laguerre-gaps`, audit A; since then it has passed both checks, as a part of A2). *In audit when the paper was finished:* part A2 of `targets/laguerre-gaps` (verified since, 15:34 PT, sheet N134, item (13)). If Theorem J is confirmed by a second reader, it should be added in a new version.
 
 *Literature seen but not cited:* D. L. Stupin and V. G. Sheretov, arXiv:2611.39854 (November 2026), a local form of the Krzyż conjecture (only the abstract was read).
