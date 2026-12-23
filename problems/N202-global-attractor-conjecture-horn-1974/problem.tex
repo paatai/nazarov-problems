@@ -27,7 +27,7 @@
 \noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (topic: chemical reaction network theory; global stability of complex-balanced mass-action systems).\\
 \textbf{Source:} G.~Craciun, F.~Nazarov, C.~Pantea, \emph{Persistence and permanence of mass-action and power-law dynamical systems}, SIAM J.\ Appl.\ Math.\ \textbf{73} (2013), no.~1, 305--329; arXiv:1010.3050, DOI 10.1137/100812355 \cite{CNP}. Section~1 (Introduction), p.~2, and Section~7, p.~19 of arXiv v2. The conjecture is due to F.~Horn \cite{Hor}.\\
 \textbf{Literature status:} SOLVED (preprint): the conjecture is true; it follows from the persistence theorem \cite[Theorem~1.1]{M1} and the classical Lyapunov function \cite[Remark~3.5]{M1} (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} found already solved in the literature \cite{M1}; the proof was checked independently twice by this project.
+\textbf{Our progress:} found already solved in the literature \cite{M1}; the proof was checked independently twice by automated readers of this project.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -89,7 +89,7 @@ with equality if and only if $u\perp S$.
 \end{proof}
 
 \smallskip
-\noindent\emph{What was checked, and repairs.} Two readers of this project read \cite{M1} completely, line by line and independently of each other, derived its proof again and wrote out the deduction above. They found no gap, and no repair is needed (\texttt{catalog/recheck/deep\_check\_N199\_N202\_A.md} and \texttt{\ldots\_B.md}, 21~December 2026). A machine-checked formalization of \cite[Theorem~1.1]{M1} exists; it was not used.
+\noindent\emph{What was checked, and repairs.} Two automated readers of this project read \cite{M1} completely, line by line and independently of each other, derived its proof again and wrote out the deduction above. They found no gap, and no repair is needed (\texttt{catalog/recheck/deep\_check\_N199\_N202\_A.md} and \texttt{\ldots\_B.md}, 21~December 2026). A machine-checked formalization of \cite[Theorem~1.1]{M1} exists; it was not used.
 
 \smallskip
 \noindent\emph{Why this counts as solved.} The manuscript \cite{M1} is not refereed and has no named human authors; automated assistance is disclosed. E.~Feliu \cite{Fel} wrote in October 2026 that this proof and the one proposed in \cite{Cra} ``still await validation by the mathematical community''; for this reason it was checked here twice. The proof is complete and human-readable, and it passed both checks. The persistence theorem has a second proof, for the larger class of endotactic networks (Correia \cite[Theorem~1]{Cor26}, 13~December 2026; not refereed; automated assistance disclosed by the author). It follows the same strategy, but with an independent proof of the key lemma, and was checked in the same way. No objection was found (December 2026). The status should be revisited if a critique appears. The curator of this collection is not an author of any of these texts.
@@ -105,6 +105,7 @@ with equality if and only if $u\perp S$.
 
 \section{Our progress}
 No result of our own. The problem was found already solved in the literature \cite{M1}; the contribution of this project is the two independent checks of the proof.
+This sheet and the checks reported on it were generated using Grok Bot using Grok Build; the checks do not replace refereeing.
 
 \small
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}

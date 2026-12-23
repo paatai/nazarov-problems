@@ -28,7 +28,7 @@
 \noindent\textbf{Area:} Approximation theory and Fourier analysis.\\
 \textbf{Source:} A.~Fryntov, F.~Nazarov, \emph{New estimates for the length of the Erd\H{o}s--Herzog--Piranian lemniscate}, in: \emph{Linear and Complex Analysis} (dedicated to V.~P.~Havin), Amer.\ Math.\ Soc.\ Transl.\ (2) \textbf{226}, Amer.\ Math.\ Soc., Providence, RI, 2009, 49--60; arXiv:0808.0717, DOI 10.1090/trans2/226/05 \cite{FN}. Location: Abstract and \S1 ``Introduction'', pp.~1--2 of arXiv v1. The conjecture is Problem~12 of Erd\H{o}s--Herzog--Piranian (1958) \cite{EHP}.\\
 \textbf{Literature status:} SOLVED (preprint): the conjecture is true in every degree, with equality exactly for $p(z)=(z-z_0)^n-e^{i\theta}$; Zhang \cite[Theorem~1.3]{Zh}, version~1 of 9~November 2026, unrefereed, automated assistance disclosed by the author. Degree~$3$ rests on a second unrefereed preprint \cite{Dah} (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} found already solved in the literature (preprint; proof checked independently twice by this project).
+\textbf{Our progress:} found already solved in the literature (preprint; proof checked independently twice by automated readers of this project).
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -103,12 +103,13 @@ where $4\arctan\tau$ is the length of the arc, $F$ is a monic polynomial of degr
 \end{itemize}
 
 \smallskip
-\noindent\emph{What was checked, and why this counts as solved.} The manuscript \cite{Zh} is an unrefereed preprint (9~November 2026, 63~pages; version~1 is the only version; automated assistance disclosed by the author). In degree~$3$ it rests on a second unrefereed preprint, \cite{Dah} (21~May 2026, 9~pages). Together they give a complete human-readable proof. Two readers of this project read the whole proof of the theorem, including the case $n=3$, line by line and independently of each other, and derived the statements again. They found no gap; nothing had to be repaired (\texttt{catalog/\allowbreak recheck/\allowbreak second\_check\_N153.md} and \texttt{deep\_check\_N153\_B.md}, 21 and 22~December 2026). Both also redid the finite computations, for all degrees $4\le n\le255$, with their own programs, written from the text of the preprint (interval arithmetic, or floating-point arithmetic with bounds for the rounding errors); every inequality was confirmed. A machine-checked formal proof of the theorem is public \cite{ZhF}; it was not used for these checks, and the status does not rest on it.
+\noindent\emph{What was checked, and why this counts as solved.} The manuscript \cite{Zh} is an unrefereed preprint (9~November 2026, 63~pages; version~1 is the only version; automated assistance disclosed by the author). In degree~$3$ it rests on a second unrefereed preprint, \cite{Dah} (21~May 2026, 9~pages). Together they give a complete human-readable proof. Two automated readers of this project read the whole proof of the theorem, including the case $n=3$, line by line and independently of each other, and derived the statements again. They found no gap; nothing had to be repaired (\texttt{catalog/\allowbreak recheck/\allowbreak second\_check\_N153.md} and \texttt{deep\_check\_N153\_B.md}, 21 and 22~December 2026). Both also redid the finite computations, for all degrees $4\le n\le255$, with their own programs, written from the text of the preprint (interval arithmetic, or floating-point arithmetic with bounds for the rounding errors); every inequality was confirmed. A machine-checked formal proof of the theorem is public \cite{ZhF}; it was not used for these checks, and the status does not rest on it.
 
 No objection or erratum was found (22~December 2026), but we know of no specialist who has publicly reported a check of the proof. Eremenko's list of open problems \cite{Er} calls the problem completely solved by \cite{Zh}; the text of the page \url{https://www.erdosproblems.com/114} does not mention \cite{Zh} yet. The status should be revisited if a critique appears. The curator of this collection is not an author of these manuscripts.
 
 \section{Our progress}
 No result of our own. The problem was found already solved in the literature \cite{Zh}; the contribution of this project is the two independent checks of the complete proof and of the finite computations.
+This sheet and the checks reported on it were generated using Grok Bot using Grok Build; the checks do not replace refereeing.
 
 \small
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}

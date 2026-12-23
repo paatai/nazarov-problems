@@ -17,6 +17,8 @@ This report summarizes a research hunt (December 6–11, 2026) for still-open pr
 
 A result counts as verified only if it passed both a hostile audit (with a literature check) and an independent blind reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). Every paper then passed two independent paper audits, with all required fixes confirmed by both auditors.
 
+All audits, blind reconstructions, readings and paper audits mentioned here, on the sheets and in the papers were made by automated readers (Grok Bot using Grok Build), not by human referees. No result of this project has been refereed.
+
 ## 1. Problems checked
 
 | Category | Problems | Definition | Status |
