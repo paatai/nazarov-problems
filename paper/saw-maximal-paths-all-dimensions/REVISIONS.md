@@ -2,6 +2,10 @@ Curated by Paata Ivanisvili
 
 # Revisions of `paper/saw-maximal-paths-all-dimensions`
 
+## Change of 22 December 2026, 16:23 PT (30 pages)
+
+`main.tex` md5 0ab590c70c28bc291242ee5c3b83c109. Only Section 1.3 (outline) and the bibliography. The old sentence called the general step of the method of Aizenman and Grimmett an open problem. Now: the general lemma is false (Balister, Bollobás and Riordan), the theorem on essential enhancements is proved for d = 2, 3, and a recent preprint (Tomar, hexagon:2611.00465v3) announces it for every d ≥ 2. The paper uses none of these results.
+
 ## Final version, 22 December 2026, 16:14 PT (30 pages)
 
 `main.tex` md5 ff562f55db38ce1b11ba957274898936. No theorem was changed. Lemma 10.1 has the additional words "uniformly in v". All other changes are single sentences in proofs, reasons for known bounds, credits, and wording. F = audit 1 (`code_audit1/changes.md`), C = audit 2 (`code_audit2/changes.md`).

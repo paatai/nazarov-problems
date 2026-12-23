@@ -105,3 +105,15 @@ NEW
 ```
 which may depend on the cell. (If $\mathcal C\ne\emptyset$, then $s_{\max}\ge1$, and $A_p+l_ps_{\max}>0$ for $p>2$, because $\Phi/\varphi_n$ takes the value $1$ on $[0,1]$ and $C_p>0$.) By the definition of $\lambda$ and $N$
 ```
+
+## F7 (MINOR)
+Section 7.5: Section 7.3 says that all files for the second proof are named here; the converter is missing.
+
+OLD
+```
+The program \texttt{second\_n6.cpp} does the same in interval arithmetic, without common code and with other enclosures.
+```
+NEW
+```
+The program \texttt{second\_n6.cpp} does the same in interval arithmetic, without common code and with other enclosures; the script \texttt{convert\_second\_n6.py} writes the certificates in its input format.
+```

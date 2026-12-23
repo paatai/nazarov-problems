@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # SKETCH: Problem 8 of Busemann and Petty (N113) in small dimensions
 
-Last change: 22 December 2026, 15:45 PT. Notation: `constructor_A2.md`, Section 1 and 3.
+Last change: 22 December 2026, 16:40 PT. Notation: `constructor_A2.md`, Section 1 and 3.
 
 ## State
 
@@ -11,9 +11,9 @@ Last change: 22 December 2026, 15:45 PT. Notation: `constructor_A2.md`, Section 
 | 3 | proved | `targets/volume-product-intersection-body/` |
 | 4 | proved, audited | `constructor_A.md`, `code_A/` (frozen) |
 | 5 | proved, audited, blind reconstruction done | `constructor_A2.md`, `code_A2/` (frozen) |
-| 6 | proved, two independent programs; **in the checks** | `constructor_A3.md`, `code_A3/` (frozen) |
-| 7 | not proved; misses by 0.02–0.05 with one new tool | `SKETCH_7.md` |
-| ≥ 8 | not done; this route ends at n = 7 or 8 | `SKETCH_7.md` |
+| 6 | proved, audited, blind reconstruction done, recorded | `constructor_A3.md`, `code_A3/` (frozen) |
+| 7 | **not proved.** Light tails close in tests; missing: spiky bodies | `NOTE_last.md`, `code_A4/` (exploratory), `SKETCH_7.md` |
+| ≥ 8 | not done | `SKETCH_7.md` |
 
 (The section on n = 6 of earlier versions of this file is superseded by `constructor_A3.md`. (M4) and (M5) below are not needed there.)
 

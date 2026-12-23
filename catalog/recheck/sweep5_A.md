@@ -1,0 +1,72 @@
+Curated by Paata Ivanisvili
+
+# Sweep 5, letter A (22 December 2026)
+
+**FIRST VERSION, 16:26 PT: stage 1 only.** Start 16:09 PT. All times are Pacific times.
+
+Stage 1: status of the preprints behind N157, N159, N160, N219; N108; N134. Stage 2 (after the arXiv listing of 23 December): N002–N061.
+
+Marks: [F] = statement read in the full text; [A] = abstract only; [T] = title only.
+
+## 0. Result of stage 1
+
+- **No serious hit.** None of the preprints used is withdrawn or has a changed proof. No published objection was found. None has appeared in a journal.
+- N108, N134: no complete proof of the open part, and no earlier proof of what was settled here today.
+- One bibliography entry is out of date: Goel's preprint on the cone multiplier (sheet N159) has a **version 3 of 22 December 2026, 15:45 PT**, DOI 10.5281/zenodo.25546900. It does not touch part (b).
+
+## 1. The preprints used in N157, N159, N160, N219
+
+Checked 16:10–16:22 PT.
+
+| Text | Current version | Withdrawn? | Published? | Remark |
+|---|---|---|---|---|
+| Manuscript of N158 (local smoothing, 25 October 2026) | one version; one commit of 26 October; SHA-256 9ca156c5…8636ff, the file that our readers checked | no | no | not in the lists of withdrawn and revised manuscripts in the change log of its repository (last entry 19 December) |
+| F. Temur, arXiv:2611.07085 (square function for the cone) | v1, 4 November | no | no | its Theorem 1 is stated under the inputs from the manuscript of N158 [F] |
+| X. Lai, Hexagon 2612.04146 (plane) | v2, 19 December | no | no | no comments on the page |
+| X. Lai, Hexagon 2612.04130 (fixed annulus) | v2, 19 December | no | no | same |
+| X. Wang, arXiv:2611.30274 (exposition of N158) | v2, 24 November | no | no | reports no error |
+| X.-N. Ma, J. Zhu, arXiv:2611.03214 (Dirichlet theorem) | v1, 2 November | no | no | |
+| F. Temur, arXiv:2610.12681 (d = 3) | v1, 8 October | no | no | |
+| DOI 10.83295/ty8r-9mmj and 10.83295/gxu2-2ny8 (d = 3) | version 1; one commit of 6 October | no | no | |
+| X. Chen, Zenodo 23965051 | 4 November | no | no | |
+| D. Goel, cone multiplier, all d | **version 3, 22 December**, DOI 10.5281/zenodo.25546900 | no | no | see below |
+| X. Wang, arXiv:2609.34675 (sheet N158) | v7, 13 December | no | no | |
+
+*Numbers.* 2612.04146, 2612.04130 and 2612.02023 are Hexagon numbers. The arXiv papers with these numbers are unrelated. Our sheets, `problems.yaml` and the paper say "Hexagon", so nothing has to be changed.
+
+*Goel, version 3* [F, statements]. Theorem 1.1: L^p bounds for the cone multipliers for all λ > max{0, n|1/p − 1/2| − 1/2}, n ≥ 2, from Theorem 1.1 and (10.3) of the manuscript of N158, as before. New emphasis: maximal functions over the aperture and a divergence theorem. There is no weak-type bound at the critical λ, so N159(b) and N219 are not touched. *Action:* replace the reference to version 2 on sheet N159.
+
+**How others use the manuscript of N158**
+
+- As a proved theorem, with a citation: N. Kulkarni, arXiv:2611.41538v1 (30 November); B. Deng, J. Li, Y. Liu, arXiv:2612.13529v2 (10 December); X. Wang, arXiv:2610.17752v4 (13 December); C. Zhang, arXiv:2612.26928v1 (16 December); P. Chung, arXiv:2611.11060v1 (8 November). [F, the relevant lines]
+- As a hypothesis: Y. Wang, L. Yan, arXiv:2612.07316v1 (4 December) prove their theorems under "Hypothesis 1.1" and say that it is stated in the manuscript. [F]
+- As open or without mention: L. Roncal, arXiv:2611.05154v1 (3 November, survey); D. Cardona, arXiv:2612.05261v2 (5 December) names only d = 2 as solved. [F]
+- No text reports an error. I found no public statement of a specialist that the whole proof has been checked. This agrees with `deep_check_N158_B.md`.
+
+**New texts on local smoothing, 20–22 December.** H. Huang, Zenodo 25536322 (real-analytic manifolds); Z. Wang, Zenodo 25533750 (maxima of phases); J. Chen, Zenodo 25443721 and 25443676 (weights and variation for Bochner–Riesz means). [A] None treats the endpoint α = α(q) in ℝ^d or radial multipliers.
+
+## 2. N108 (fixed points of the projection body operator)
+
+*Searched:* solutions of Π²K = cK in ℝ³ that are not strictly convex; convergence of Π^mK for bodies close to an ellipsoid without regularity; solutions close to direct sums; the open question whether strictly convex solutions are ellipsoids. **No hit.**
+
+- Citing works of Saroglou–Zvavitch 2017, Ivaki 2018, Ortega-Moreno–Schuster 2021 and Milman–Shabelman–Yehudayoff 2025 (OpenAlex, up to December 2026): none on Π².
+- S. Chen, Hexagon 2611.00401 (12 November 2026) [A]: for T K = (ΠK)°, n ≥ 3, both TK = aK and T²K = bK only for ellipsoids. Another operator; known from sweep 3. *Optional:* name it on the sheet next to Y. Zhang, arXiv:2611.17926, which treats TK = aK only.
+- O. Abas, Zenodo 25528911 (22 December) [A]: Petty's projection inequality for Borel sets; nothing on fixed points.
+- A web search tool answered that strictly convex solutions in ℝ³ are known to be ellipsoids, with a reference to Saroglou, arXiv:1409.4347. I searched the text of that paper: it contains no such statement.
+
+## 3. N134 (sums of Laguerre polynomials with gaps; removal of the logarithm)
+
+*Searched:* |Q(a)|² ≤ n∫_a^∞|Q|²e^{−(s−a)}ds for sums of n Laguerre polynomials with gaps; the distance from L_k to a span of others on (a,∞); the contraction L_m/L_m(−a) ↦ L_{m+1}/L_{m+1}(−a); Nazarov's one-sided theorem without the logarithm. **No hit** in arXiv, Crossref, OpenAlex, DataCite, HAL, the local collection and the web.
+
+- Nearest: F. Dai, D. Gorbachev, S. Tikhonov, *Nikolskii inequality for lacunary spherical polynomials*, Proc. Amer. Math. Soc., DOI 10.1090/proc/14775 [T]; Y. Volynets, Zenodo 25392584 (18 December) [A], weighted maxima of derivatives of single Laguerre polynomials; Z. He, WRS-P011765 (21 December) [T], n-term exponential sums. None has gaps in a Laguerre system or a moving half-line.
+- J. Yu, S. Huang, *Fractal Turán–Nazarov inequality*, SIAM J. (16 December), DOI 10.1137/25M181605X [T]: small sets of fractal type, not the logarithm in the one-sided theorem.
+- The preprints cited on the sheet are unchanged: T. Zhang, arXiv:2612.21364v2 (15 December; Krzyż conjecture), S. M. Instanes et al., arXiv:2610.23817v2, R. Zhang, arXiv:2607.10501v2.
+
+## 4. Stage 2
+
+To follow.
+
+## 5. Queries and limits (stage 1)
+
+- arXiv API: 18 queries, sorted by date, with version numbers of all cited preprints. OpenAlex: citing works of 5 papers, 7 searches (the service works again today). Crossref: 7 queries. DataCite: 6 queries since 15 December. HAL: 5. Local collection (150675 records up to 22 December, 11:00 PT): 13 patterns. Hexagon: records and pages of three preprints. Public repositories: history of 6 of them. Web: 4 searches.
+- Not reached: reviews that are not public; talks; mailing lists.

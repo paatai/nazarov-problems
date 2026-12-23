@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+n = 5 : condition (S) proved for 150 of 150 sets; number of sets for each L: {32: 29, 64: 27, 128: 41, 256: 20, 512: 21, 1024: 12}
+n = 6 : condition (S) proved for 124 of 124 sets; number of sets for each L: {32: 47, 64: 75, 128: 2}
+n = 7 : condition (S) proved for 152 of 152 sets; number of sets for each L: {32: 44, 64: 76, 128: 32}
+n = 8 : condition (S) proved for 204 of 204 sets; number of sets for each L: {32: 120, 64: 84}
+n = 9 : condition (S) proved for 226 of 226 sets; number of sets for each L: {32: 39, 64: 58, 128: 116, 256: 13}
+n = 10 : condition (S) proved for 113 of 113 sets; number of sets for each L: {64: 40, 128: 73}
+n = 11 : condition (S) proved for 114 of 114 sets; number of sets for each L: {64: 59, 128: 55}
+n = 12 : condition (S) proved for 128 of 128 sets; number of sets for each L: {32: 8, 64: 89, 128: 31}

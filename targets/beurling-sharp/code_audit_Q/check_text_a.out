@@ -1,0 +1,5 @@
+# Curated by Paata Ivanisvili
+version 1: 20000 sequences, 159397 steps, 12898 active: level True, error True, degree True; smallest quotient 1.33 (needed >= 1)
+version 2: 20000 sequences, 158584 steps, 1865 active: level True, error True, degree True; smallest quotient 1.24 (needed >= 1)
+S3 in (d): induction step holds on a grid: True
+(d): induction step holds on a grid: True

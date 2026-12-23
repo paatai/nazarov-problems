@@ -539,13 +539,14 @@ problems:
   source: Nazarov–Reznikov–Treil–Volberg, A Bellman function proof of the $L^2$ bump conjecture, Journal d'Analyse Mathématique 121, no. , 255-277 (2013), arXiv:1202.2406
   source_short: Nazarov–Reznikov–Treil–Volberg
   year: 2012
-  literature_status: STILL OPEN
-  solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — answer NO to the question as it is written: a bump on one of the two weights is never sufficient, whatever the Young function is, already for the Hilbert transform (elementary example; folklore-level). The version with two one-sided conditions, the separated bump conjecture, is a different question; it is true, see N020; paper final'
+  literature_status: SOLVED
+  solution_citation: 'The answer is NO, and it was in print before the question. D. Cruz-Uribe, C. Pérez, "Sharp two-weight, weak-type norm inequalities for singular integral operators", Math. Res. Lett. 6 (1999), 417–427, Section 4 (example due to Muckenhoupt): for u(x) = 1/(x log x log log x) on [e^e, ∞) and Mu = M_{L log L}u, the Hilbert transform is not of weak type (2,2) from L²(Mu) to L²(u), although the average of u over I times the supremum of 1/Mu over I is at most a constant for every I. By duality this is the question with w = u and v = 1/Mu, for every Young function. The example is used again in D. Cruz-Uribe, J. M. Martell, C. Pérez, Adv. Math. 216 (2007), 647–676, Theorem 1.2'
+  our_status: 'found already solved in the literature (refereed); own part: a simpler second example, w = 1 on [0,1] and v = 1 + |x| (elementary, passed hostile audit and blind reconstruction). The version with two one-sided conditions, the separated bump conjecture, is a different question; it is true, see N020; paper final'
   openness_file: catalog/openness/A1_bellman.md
+  solution_refs:
+  - label: D. Cruz-Uribe, C. Pérez, Math. Res. Lett. 6 (1999), Section 4
+    url: https://doi.org/10.4310/MRL.1999.v6.n4.a4
   target: mini-observations
-  progress: full
-  result: disproved
   short_title: Bumping only one weight in two-weight inequalities
   keywords:
   - two-weight inequalities

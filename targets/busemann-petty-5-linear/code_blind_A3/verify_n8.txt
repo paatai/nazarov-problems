@@ -1,8 +1,8 @@
 n = 8 corner 1<=c<=1.002, w0<=1.03: (True, 'cells 2432, r 0.7407 R 1.2415')
-strip 1.002<=c<=1.0045, w0<=1.03: (True, 'c-intervals 41, cells 67632')
-strip 1.0045<=c<=1.00825, w0<=1.047: (True, 'c-intervals 31, cells 69550')
-strip 1.00825<=c<=1.01225, w0<=1.047: (True, 'c-intervals 20, cells 46008')
-strip 1.01225<=c<=1.01625, w0<=1.047: (True, 'c-intervals 15, cells 30275')
-strip 1.01625<=c<=1.02, w0<=1.047: (True, 'c-intervals 11, cells 21593')
-boxes 899 verified 899 cells 1064125 time 54 s
+strip 1.002<=c<=1.0045, w0<=1.03: (True, 'c-intervals 41, cells 66744')
+strip 1.0045<=c<=1.00825, w0<=1.047: (True, 'c-intervals 31, cells 69310')
+strip 1.00825<=c<=1.01225, w0<=1.047: (True, 'c-intervals 20, cells 45253')
+strip 1.01225<=c<=1.01625, w0<=1.047: (True, 'c-intervals 15, cells 29738')
+strip 1.01625<=c<=1.02, w0<=1.047: (True, 'c-intervals 11, cells 21465')
+boxes 899 verified 899 cells 1064125 time 100 s
 failures []

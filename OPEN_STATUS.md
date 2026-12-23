@@ -8,7 +8,7 @@ Compiled by `scripts/build_open_status.py` from `catalog/openness/*.md`.
 Counts: STILL OPEN: 109, PARTIALLY SOLVED: 50, UNCLEAR: 13, SOLVED: 84 (total 256).
 
 The column "Our progress" is not a literature verdict: it lists our verified attacks (hostile audit and blind reconstruction,
-recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 172 catalogued problems have one. Details are in the problem sheets.
+recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 171 catalogued problems have one. Details are in the problem sheets.
 
 ## Summary
 
@@ -245,7 +245,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 172 catalogu
 | P069-Q2 | Two-weight T1 theorem for the Hilbert transform with no extra assumptions | SOLVED | — |
 | P069-Q3 | A direct proof that \(A_2\) implies Helson–Szegő | SOLVED | — |
 | P071-Q2 | Unbounded growth of a high Sobolev norm for SQG | SOLVED | — |
-| P077-Q2 | can one bump only one weight? | SOLVED | N018: answered (disproved) |
+| P077-Q2 | can one bump only one weight? | SOLVED | — |
 | P082-Q1 | / P110-Q1: David–Semmes problem in codimension > 1 (AD-regular case) | SOLVED | — |
 | P083-Q2 | Power-type instead of logarithmic dependence on the number of large-density scales | SOLVED | — |
 | P087-Q1 | the one-sided (separated) bump conjecture | SOLVED | — |
@@ -3517,7 +3517,6 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 172 catalogu
 - Best known results now: a single one-sided bump gives weak type but not strong type, even for the Hilbert transform and with the L^∞ bump.
 - Searches done: citing works of P077 (36) and of P087 (7), all titles scanned; OpenAlex "separated bump conjecture" (11559); zbMATH "separated bump*" (56); WebSearch "site:mathoverflow.net two weight Hilbert transform bump condition one weight" (5, none relevant). 2026-12-06.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=n/a (answered); key difficulty=none; suggested angle=none.
-- Our progress (verified, from `problems.yaml`): N018 — answered (disproved); see [sheet](problems/N018-can-one-bump-only-one-weight/problem.pdf), `targets/mini-observations/AUDIT.md`.
 
 ### P077-Q3: how can one bump general (non-absolutely-continuous) measures?
 - Statement: For arbitrary Radon measures μ, ν, find a "bump"-type strengthening of the two-weight A_2 condition that guarantees L²(μ) → L²(ν) boundedness of all CZOs T_μ.

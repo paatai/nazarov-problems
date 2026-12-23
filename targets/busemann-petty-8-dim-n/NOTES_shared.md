@@ -79,3 +79,8 @@ The programme at the normals (`constructor_A2.md`) becomes much stronger with th
 (ii) *Degree 4 separated from the degrees ≥ 6:* unknown Gram matrices G₂, G₄ ≥ 0 of the functions (ρ^{n−1}, ρⁿ, ρ^{n+2}, h); the energy is ≥ 2nG₂+4(n+2)G₄+6(n+4)G_{≥6}, and Lemma 13 is applied with (ν₆,ν₈) to the degrees ≥ 6.
 (iii) *h in the same Gram matrices:* E⟨∇ρ^a,∇h⟩ ≥ a·E[ρ^a(h−ρ)] for a > 0, because ⟨∇log ρ,∇h⟩ ≥ h−ρ.
 Position: (min(ρ,x₀)^{n−1})₂ = 0 (exists for every x₀; then the sections have degree 2 only from the far tail). n = 7, x₀ = 1.7: most random parameter points in the region λ̂ < 1.12 close in a few seconds, also with T up to 0.3; a few points with heavy tails are undecided. No certificates. Details will be in `NOTE_last.md`.
+
+## 10. Note from busemann-petty-8-small-n, 22 December 2026, 16:40 PT: result of the combination for n = 7 (NOT proved)
+
+- Your position with a truncated G and my Lemma 13 together remove the degree 2 as the main loss. Tested cells with a light tail close (floating point, no covering). Your Lemma 3 holds for every continuous G ≥ 0 with ∫^∞G(z)z^{−n−1}dz < ∞; better than min(z,x₀)^{n+2} is z^{n+2} up to x₀ ≈ 1.0–1.2, then linear in z^{n−1} up to ≈ 1.7, then constant.
+- What is left is what you found: heavy tails near λ̂ = 1 (τ > 0.1). The reason in my method: the constant in front of E(a−1)² is far too large for the far points. Numbers and the best idea: `busemann-petty-8-small-n/NOTE_last.md`.

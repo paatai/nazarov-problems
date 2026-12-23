@@ -4,7 +4,8 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-- **Title:** *The number of maximal self-avoiding paths in every dimension*. **Pages:** 30, 23 references, `amsart`. **Final version:** 22 December 2026, 16:14 PT (draft: 15:45 PT; changes: `REVISIONS.md`).
+- **Title:** *The number of maximal self-avoiding paths in every dimension*. **Pages:** 30, 24 references, `amsart`. **Final version:** 22 December 2026, 16:14 PT (draft: 15:45 PT; changes: `REVISIONS.md`).
+- **Changed after the final version (16:23 PT, no theorem or proof touched):** one sentence in Section 1.3 on essential enhancements, and the new reference [Tom] (a preprint that announces the general theorem; abstract read, proof not checked, not used in the paper); `main.tex` md5 0ab590c70c28bc291242ee5c3b83c109.
 - **Problem:** N210 (the non-directed case of the theorem of Duminil-Copin, Kesten, Nazarov, Peres and Sidoravicius, 2020). **Solved completely:** Theorem 1.1 holds for every d ≥ 2 and every law with finite support, by this paper together with the companion paper. The introduction says so and names the paper that proves each case.
 - **Companion paper:** `paper/saw-maximal-paths-plane` (cited as [I], final version of 15:10 PT). Used from it: Theorem 1.1 (d = 2, all laws) and Theorem 1.2 (all d, P(max) < p_c). Everything else is proved here or is a named theorem.
 
@@ -100,8 +101,8 @@ Compared with the source or with a second source: [GM, Theorem A] (text), [Ti, L
 
 | File | md5 |
 |---|---|
-| `main.tex` | ff562f55db38ce1b11ba957274898936 |
-| `main.pdf` | 12c2df4f3ea9d54d54d77c46f14eb063 |
+| `main.tex` | 0ab590c70c28bc291242ee5c3b83c109 |
+| `main.pdf` | 966182d75a87d9075348264b1ae3da9a |
 | `REVISIONS.md` | list of all changes since the draft |
 | `code/local_check.py` | 7743927ec9623a744545fcd17f6cff6a |
 | `targets/saw-maximal-paths-4/constructor_A2.md` | 715ce314a25120b5c0987390402833e8 |
