@@ -63,6 +63,18 @@ def sigma(x,rho,D,c,w,r):            # numerical choice of sigma (any value >=0 
     for sg in (S+2*Zm*D/np.maximum(Ym,.003),S+np.sqrt(np.maximum(-Y,0)*4*Zm),0*S,S):
         sg=np.clip(sg,0,x.get('smax',np.inf)); v=-sg*D+Ym*np.maximum(0,Y+(S-sg)**2/(4*Zm)); k=v<best; best=np.where(k,v,best); arg=np.where(k,sg,arg)
     return arg
+TH=20.
+def sigth(x,rho,D,c,w,r,R):          # numerical choice of sigma, theta2 (any values >=0 are allowed)
+    n=x['n']; pw=np.array(x['pw'],float); b=c*(1-D)/rho; dg=np.stack([q*rho**q for q in pw],-1); S=b*(dg@np.array(x['e'],float)); Bm=np.array([[float(z) for z in r_] for r_ in x['Bx']]); Y=np.einsum('...i,ij,...j->...',dg,Bm,dg)-((rho[:,None]<np.array(x['ts']))*np.array(x['k'])).sum(-1)
+    for wj,(a,ka) in zip(x.get('w',[]),x.get('wt',[])): t=wj*rho**(a-1.); Y=Y+t*(a*D**ka-ka*D**(ka-1)*(1-D)); S=S-t*ka*D**(ka-1)*(1-D)
+    Zm=-float(x['ga'])*b**2; Ym=np.maximum(rho**2/float(r)**2-1,1e-12); B2=np.maximum((float(R)*(1-D)/rho)**2-1,1e-9); best=np.full(rho.shape,1e99); as_=0*rho; at=0*rho; N=np.maximum(-Y,0); sm=x.get('smax',np.inf)
+    for f in (1.,.9,.7):
+        th=np.clip(D**2*N*f/B2**2-Zm,0,TH)
+        for t in (0*th,th):
+            z=Zm+t
+            for sg in (S+2*z*D/np.maximum(Ym,.003),S+2*np.sqrt(N*f*z),0*S,S):
+                sg=np.clip(sg,0,sm); u=t*B2-sg*D+Ym*np.maximum(0,Y+(S-sg)**2/(4*z)); k=u<best; best=np.where(k,u,best); as_=np.where(k,sg,as_); at=np.where(k,t,at)
+    return as_,at
 def split(Z,a):
     m_=(Z[:,2*a]+Z[:,2*a+1])/2; P_,Q_=Z.copy(),Z.copy(); P_[:,2*a+1]=m_; Q_[:,2*a]=m_; return np.concatenate([P_,Q_])
 def grid(r,R,ts,nr,nD,extra=(),extraD=()):
@@ -77,12 +89,16 @@ def cells(x,c1,c2,v1,v2,w1,w2,maxcells=60000,stat=None,slab=None):
     if r>=1: return True
     l3=Fr(x['l'][3]); mv=iv(max(-l3*v1,-l3*v2)+(slab[2] if slab else 0)); ts=x['ts']; X,rf,Rf=grid(r,R,ts,28,12); r2=iv(r*r); RR=iv(R*R)-r2; ym=iv(1/(r*r)); tot=0
     cI,wI=I(iv(c1).lo,iv(c2).hi),I(iv(w1).lo,iv(w2).hi); cm,wm=float(c1+c2)/2,float(w1+w2)/2; cr,wr=float(up(max(cm-cI.lo,cI.hi-cm))),float(up(max(wm-wI.lo,wI.hi-wm))); fac=iv(-4*Fr(x['ga']))
+    t2=bool(x.get('th2')); R2=iv(R*R)
     def U(rho,D,c,w,sg,on):
-        i0,Y,S,b=parts(x,rho,D,c,w,on,mv); q=S-I(sg); Y=Y+q.sq()*((b.sq()*fac).inv()); return i0-D*I(sg)+(rho.sq()*ym-1.)*Y.pos()
+        i0,Y,S,b=parts(x,rho,D,c,w,on,mv)
+        if t2:       # theta2>=0: |gamma|b^2 is replaced by |gamma|b^2+theta2 and theta2(R^2/h^2-1) is added, because |grad log h|^2<=R^2/h^2-1
+            sg,th=sg; q=S-I(sg); Y=Y+q.sq()*((b.sq()*fac+I(4*th)).inv()); return i0-D*I(sg)+(((1.-D)*rho.inv()).sq()*R2-1.)*I(th)+(rho.sq()*ym-1.)*Y.pos()
+        q=S-I(sg); Y=Y+q.sq()*((b.sq()*fac).inv()); return i0-D*I(sg)+(rho.sq()*ym-1.)*Y.pos()
     for dep in range(32):
         X=X[~outside(X,r2,RR,Rf)]
         if len(X)==0: break
-        N=len(X); tot+=N; one=np.ones(N); m0,m1=(X[:,0]+X[:,1])/2,(X[:,2]+X[:,3])/2; rad=[up(np.maximum(m0-X[:,0],X[:,1]-m0)),up(np.maximum(m1-X[:,2],X[:,3]-m1))]; sg=sigma(x,m0,m1,cm,wm,r); on=[(X[:,1]<=t)*1. for t in ts]
+        N=len(X); tot+=N; one=np.ones(N); m0,m1=(X[:,0]+X[:,1])/2,(X[:,2]+X[:,3])/2; rad=[up(np.maximum(m0-X[:,0],X[:,1]-m0)),up(np.maximum(m1-X[:,2],X[:,3]-m1))]; sg=sigth(x,m0,m1,cm,wm,r,R) if t2 else sigma(x,m0,m1,cm,wm,r); on=[(X[:,1]<=t)*1. for t in ts]
         val=U(A(I(m0)),A(I(m1)),A(I(cm*one)),A(I(wm*one)),sg,on).v; G=U(A(I(X[:,0],X[:,1]),{0:iv(1.)}),A(I(X[:,2],X[:,3]),{1:iv(1.)}),A(cI,{2:iv(1.)}),A(wI,{3:iv(1.)}),sg,on)
         c_=[up(mg(G,0,N)*rad[0]),up(mg(G,1,N)*rad[1]),up(mg(G,2,N)*cr),up(mg(G,3,N)*wr)]; bound=np.minimum(up(up(up(up(val.hi+c_[0])+c_[1])+c_[2])+c_[3]),G.v.hi); bad=~(bound<0)
         if not bad.any(): X=X[:0]; break

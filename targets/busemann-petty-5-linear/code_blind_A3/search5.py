@@ -57,7 +57,7 @@ def sol(n,dom,mode,pw=None,pts=None,W=(.5,.5,.3,1.),NR=24,NH=8,wt=None,ts=None,m
     if band: U=U+F['g'][:,1:]@mb+m0
     nb=((np.abs(rho-1)<nbx[0])&(D<nbx[1])) if cor else np.zeros(K,bool)
     Y=F['DG']@Bv-F['K1']@kj+F['T1']@wj; S=(b[:,None]*F['dg'])@e-F['T2']@wj; Zm=-ga*b**2+(t2 if th2 else 0); X=cp.multiply(Wt,tau)-Y-mm*nb
-    cons=[U<=-t,X>=0,cp.SOC(X+Zm,cp.vstack([S-sg,X-Zm]),axis=0),ga<=-gmin,sg<=smax]
+    cons=[U<=-t,X>=0,cp.SOC(X+Zm,cp.vstack([S-sg,X-Zm]),axis=0),ga<=-gmin,sg<=smax]+([t2<=V3.TH] if th2 else [])
     if tcap: cons.append(t<=tcap)
     if near: cons+=[l[2]>=0,l[3]>=0]
     elif band: cons+=[l[2]>=0,l[3]>=0,mv==-l[3]/Lsc[3],mw==l[2]/Lsc[2]*(1-w1),cp.bmat([[A[1:,1:],cp.reshape(mb/2,(m-1,1),order='C')],[cp.reshape(mb/2,(1,m-1),order='C'),cp.reshape(m0,(1,1),order='C')]])-1e-7*np.eye(m)>>0,cp.norm(mb,'inf')<=1]
@@ -73,7 +73,7 @@ def sol(n,dom,mode,pw=None,pts=None,W=(.5,.5,.3,1.),NR=24,NH=8,wt=None,ts=None,m
     except Exception: return None,pts
     if t.value is None: return None,pts
     lv=l.value/Lsc; S2=np.outer(s,s)
-    x=dict(n=n,pw=pw,t=float(t.value),A=(A.value/S2).tolist(),B=(B.value/S2).tolist(),d=(d.value/s).tolist(),e=(e.value/s).tolist(),be=float(be.value),ga=float(ga.value),l=lv.tolist(),k=np.maximum(kj.value,0).tolist(),ts=ts.tolist(),w=np.where(wj.value<1e-10,0,wj.value).tolist(),wt=[list(z) for z in wt],smax=smax)
+    x=dict(n=n,pw=pw,t=float(t.value),A=(A.value/S2).tolist(),B=(B.value/S2).tolist(),d=(d.value/s).tolist(),e=(e.value/s).tolist(),be=float(be.value),ga=float(ga.value),l=lv.tolist(),k=np.maximum(kj.value,0).tolist(),ts=ts.tolist(),w=np.where(wj.value<1e-10,0,wj.value).tolist(),wt=[list(z) for z in wt],smax=smax,th2=th2)
     if near:
         x.update(near=True,gam=x['ga'],ga=0,lc=lc.value.tolist(),c0=c2,wm=w2,w1=w1); x['l'][2]=max(0.,x['l'][2]); x['l'][3]=max(0.,x['l'][3])
         if cor: x['sig0']=float(s0.value)
@@ -86,6 +86,9 @@ def val(x,dom,rho,D,c,w,mode):
     """U (with the best sigma) at points"""
     n=x['n']; pw=x['pw']; F=lin(n,pw,np.ones(len(pw)),rho,D,c,w,np.array(x['ts']),x['wt'],mode); r,R=ranges(n,dom,mode); Av=np.array([(x['A'][i][j]+x['A'][j][i])/2 for i,j in F['iu']]); Bv=np.array([(x['B'][i][j]+x['B'][j][i])/2 for i,j in F['iu']]); b=F['b']; ga=x['gam'] if mode!='box' else x['ga']; kj=np.array(x['k']); wj=np.array(x['w'])
     I0=F['G2']@Av+(b-1)*(F['g']@np.array(x['d']))+x['be']*(b-1)**2+F['L']@np.array(x['l'])+F['K0']@kj+F['T0']@wj+(max(-x['l'][3]*dom[2],-x['l'][3]*dom[3]) if mode in ('box','slab') else 0)+(F['g'][:,1:]@np.array(x['mb'])+x['m0']-x['l'][3]+x['l'][2]*(1-x['wl']) if mode=='band' else 0)+((F['L'][:,:2]*(c-1)[:,None])@np.array(x['lc']) if mode!='box' else 0)+(max(x['l'][2]*(x['wbar']-z) for z in (dom[4]*dom[2]**3,dom[5]*dom[3]**3)) if mode=='slab' else 0); Y=F['DG']@Bv-F['K1']@kj+F['T1']@wj; S=b*(F['dg']@np.array(x['e']))-F['T2']@wj; Z=-ga*b**2; Ym=np.maximum(rho**2/r**2-1,1e-12); best=np.full(len(rho),1e99)
+    if x.get('th2'):
+        B2=np.maximum((R*(1-D)/rho)**2-1,1e-9); N=np.maximum(-Y,0); th=np.clip(D**2*N/B2**2-Z,0,V3.TH); z=Z+th
+        for sg in (S+2*np.sqrt(N*z),S): sg=np.clip(sg,0,x['smax']); best=np.minimum(best,I0+th*B2-sg*D+Ym*np.maximum(0,Y+(S-sg)**2/(4*z)))
     for sg in (S+2*Z*D/Ym,S+np.sqrt(np.maximum(-Y,0)*4*Z),0*S,S):
         sg=np.clip(sg,0,x['smax']); best=np.minimum(best,I0-sg*D+Ym*np.maximum(0,Y+(S-sg)**2/(4*Z)))
     return best
