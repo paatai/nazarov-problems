@@ -1412,3 +1412,6 @@ The status does not change.
 ## N028: one reference added (22 December 2026, 18:10 PT)
 
 A text of D. Serikov of 22 December 2026 (DOI 10.5281/zenodo.25544769, unrefereed, found by the last literature sweep, `catalog/recheck/sweep5_A.md`, Section 6.2) is now named on the sheet, at the item on cancellative sparse domination. By its abstract it bounds the constant in such a domination by the complexity of a Haar shift, on finite trees. Only the abstract was read. The status of N028 does not change.
+## N213: the counterexamples for 1 < p < 2 are now on arXiv (22 December 2026, 18:27 PT)
+
+S. Heilman and P. Ivanisvili, *A counterexample to Mendel–Naor heat smoothing for 1 < p < 2*, arXiv:2612.36345v1 (22 December 2026; found by reading the new numbers directly, before the listing was out). Same construction as in their note of 18 November 2026, whose proof was checked twice here; one function serves all exponents in [1, q], q < 2. The text says nothing new on p > 2. Named now on the sheet, in the status text and in the bibliographies of `paper/heat-smoothing-real` and `paper/heat-smoothing-l4`. The status (partial; open for every p > 2) does not change.

@@ -4,6 +4,10 @@ Curated by Paata Ivanisvili
 
 The history of versions 1 and 2 (with their audits and revisions 1 and 2) is in `STATUS.md`. This file starts with version 2.1.
 
+## Reference (18:27 PT, 22 December 2026)
+
+Bibliography entry [HI26]: one sentence added, which names arXiv:2612.36345 (22 December 2026), the newer text of the same authors on the counterexamples for 1 < p < 2. Nothing else changed. `main.tex` md5 bb25d27a5017a1895a2a7536bc42a570.
+
 ## Version 2.1 (22:32 PT, 21 December 2026): status sentences
 
 Reason: two preprints were checked independently twice in this project (`catalog/recheck/sweep2_G.md`, block N213; `catalog/recheck/second_check_N213.md`): Heilman–Ivanisvili

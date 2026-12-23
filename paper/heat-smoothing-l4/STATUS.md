@@ -6,6 +6,8 @@ Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
 (Merged 22 December 2026, 12:22 PT; draft 1: 11:21 PT.)
 
+- **Reference updated (18:27 PT, 22 December 2026), nothing else changed:** the bibliography entry [HI26] also names arXiv:2612.36345 (22 December 2026) of the same authors. `main.tex` md5 76885ff435783afbba318a2ec54e7061, `main.pdf` 12 pages, md5 e5b72dbe918a2a5423e2a2016e4cba2a (the table below lists the version before). `paper/heat-smoothing-real` got the same addition (`main.tex` md5 bb25d27a5017a1895a2a7536bc42a570).
+
 - Title: "Heat smoothing in Gauss space: a criterion in L^4 and a comparison with one variable". 12 pages, 15 references, `amsart`.
 - Problem N213 (heat smoothing conjecture of Mendel and Naor, exponents p > 2), partial. Target: `targets/heat-smoothing-p4`.
 - **The conjecture stays open for every p > 2, on the cube and in Gauss space.** The abstract and Sections 1.2 and 1.8 say so.

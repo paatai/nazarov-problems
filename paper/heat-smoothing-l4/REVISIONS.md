@@ -2,6 +2,10 @@ Curated by Paata Ivanisvili
 
 # Revisions of `paper/heat-smoothing-l4`
 
+## Reference, 22 December 2026, 18:27 PT (12 pages)
+
+Bibliography entry [HI26]: one sentence added, which names arXiv:2612.36345 (22 December 2026) of the same authors. Nothing else changed. `main.tex` md5 76885ff435783afbba318a2ec54e7061.
+
 ## Final version, 22 December 2026, 12:22 PT (12 pages)
 
 `main.tex` md5 5dd0bdcfaf07b26aa3c6ba8275395e68. No theorem, constant, certificate or number was changed. Two proofs have a short additional explanation (contraction in Section 2, one integral in Section 6, Step 5).
