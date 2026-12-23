@@ -3,7 +3,7 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{booktabs}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={The five conditions of Nazarov, Treil and Volberg for two-weight Haar multipliers are not independent},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\hypersetup{pdftitle={The five conditions of Nazarov, Treil and Volberg for two-weight Haar multipliers with coefficients \textpm 1 are not independent},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
 \ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
 
 \newtheorem{theorem}{Theorem}[section]
@@ -37,14 +37,14 @@
 
 \begin{document}
 
-\title[The five conditions of Nazarov, Treil and Volberg are not independent]{The five conditions of Nazarov, Treil and Volberg for two-weight Haar multipliers are not independent}
+\title[The five conditions for Haar multipliers with coefficients $\pm1$]{The five conditions of Nazarov, Treil and Volberg for two-weight Haar multipliers with coefficients $\pm1$ are not independent}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
 
 \subjclass[2020]{Primary 42B20; Secondary 42C40, 47B38}
 \keywords{Two-weight inequalities, Haar multipliers, Bellman function, testing conditions, positive dyadic operators}
 
 \begin{abstract}
-Nazarov, Treil and Volberg characterized the pairs of weights $(v,w)$ for which the Haar multipliers are uniformly bounded from $L^2(w^{-1})$ to $L^2(v)$ by five conditions: a joint $A_2$ condition, two Carleson-type conditions, and two Sawyer-type testing conditions for a positive dyadic operator $T_0$. They asked whether these five conditions are independent. We show that they are not. The joint $A_2$ condition with constant $Q$ and the first testing condition with constant $T$ imply the first Carleson-type condition with constant $\frac{16}{3}Q+3T$, and symmetrically for the second. The proof uses an explicit Bellman function of three variables, whose one-step inequality is an exact identity with a nonnegative remainder. The remaining three conditions are independent: each of the eight combinations of their truth values occurs. In particular, explicit weights show that the joint $A_2$ condition does not follow from the other four conditions. Of the $32$ possible sets of violated conditions, $7$ are excluded by our theorem, $13$ are realized by explicit examples, and $12$ remain undecided. The basic undecided question is whether the joint $A_2$ condition, the two Carleson-type conditions and the second testing condition together imply the first testing condition.
+Nazarov, Treil and Volberg characterized the pairs of weights $(v,w)$ for which the Haar multipliers with coefficients $\pm1$ are uniformly bounded from $L^2(w^{-1})$ to $L^2(v)$ by five conditions: a joint $A_2$ condition, two Carleson-type conditions, and two Sawyer-type testing conditions for a positive dyadic operator $T_0$. They asked whether these five conditions are independent. We show that they are not. The joint $A_2$ condition with constant $Q$ and the first testing condition with constant $T$ imply the first Carleson-type condition with constant $\frac{16}{3}Q+3T$, and symmetrically for the second. The proof uses an explicit Bellman function of three variables, whose one-step inequality is an exact identity with a nonnegative remainder. The remaining three conditions are independent: each of the eight combinations of their truth values occurs. In particular, explicit weights show that the joint $A_2$ condition does not follow from the other four conditions. Of the $32$ possible sets of violated conditions, $7$ are excluded by our theorem, $13$ are realized by explicit examples, and $12$ remain undecided. The basic undecided question is whether the joint $A_2$ condition, the two Carleson-type conditions and the second testing condition together imply the first testing condition. The journal version of the paper of Nazarov, Treil and Volberg admits an arbitrary fixed sequence of positive coefficients. Then the answer depends on the sequence: our theorem extends to coefficients that are bounded and bounded away from $0$, but for a suitable bounded sequence the five conditions are independent.
 \end{abstract}
 
 \maketitle
@@ -87,7 +87,7 @@ Section~1 of~\cite{NTV97} displays \eqref{c11}--\eqref{c13}. The journal version
 \begin{quote}
 Thus we have a list of five conditions in terms of $v$, $w$ necessary and sufficient for the two-weight boundedness of Haar multipliers. We do not know whether these five conditions are independent. We strongly believe they are.
 \end{quote}
-There the five conditions are the conditions (1), (2$_w$), (2$_v$) of~\cite[Section~4]{NTV99}, which for coefficients $a_J=1$ are \eqref{c11}, \eqref{c12}, \eqref{c13} up to constant factors, and the two Sawyer-type testing conditions of~\cite[Section~2]{NTV99} for the positive operator $\widetilde T_0$ of~\cite[Section~4.3]{NTV99}, which for $a_J=1$ corresponds to~$T_0$. So we read ``the 5 conditions'' as \eqref{c11}, \eqref{c12}, \eqref{c13}, \eqref{t1}, \eqref{t2}: the conditions of the two theorems above, where the last two characterize the boundedness of~$T_0$. In~\cite[Section~2]{NTV99} the testing conditions are stated with full test functions, which for $T_0$ gives $\int_J|T_0(w\chi_J)|^2v\le C\,w(J)$ and its dual; \eqref{t1} and \eqref{t2} are the relaxed forms of~\cite[Section~2.1]{NTV99} and~\cite[Theorem~0.3]{NTV97}. Theorem~\ref{thm:A} below applies to both forms (Remark~\ref{rem:readings}(ii)), and Theorem~\ref{thm:C} is proved for \eqref{t1} and \eqref{t2}. We read ``independent'' as: none of the five conditions follows from the other four. The answer is negative.
+There the five conditions are the conditions (1), (2$_w$), (2$_v$) of~\cite[Section~4]{NTV99}, which for coefficients $a_J=1$ are \eqref{c11}, \eqref{c12}, \eqref{c13} up to constant factors, and the two Sawyer-type testing conditions of~\cite[Section~2]{NTV99} for the positive operator $\widetilde T_0$ of~\cite[Section~4.3]{NTV99}, which for $a_J=1$ corresponds to~$T_0$. In~\cite{NTV99} the coefficients $a_J>0$ are an arbitrary fixed sequence. We consider the case $a_J=1$, that is, the operators $T_\sigma$ of~\cite{NTV97}; other sequences are treated in Section~\ref{sec:coeff}, where the answer turns out to depend on the sequence. So we read ``the 5 conditions'' as \eqref{c11}, \eqref{c12}, \eqref{c13}, \eqref{t1}, \eqref{t2}: the conditions of the two theorems above, where the last two characterize the boundedness of~$T_0$. In~\cite[Section~2]{NTV99} the testing conditions are stated with full test functions, which for $T_0$ gives $\int_J|T_0(w\chi_J)|^2v\le C\,w(J)$ and its dual; \eqref{t1} and \eqref{t2} are the relaxed forms of~\cite[Section~2.1]{NTV99} and~\cite[Theorem~0.3]{NTV97}. Theorem~\ref{thm:A} below applies to both forms (Remark~\ref{rem:readings}(ii)), and Theorem~\ref{thm:C} is proved for \eqref{t1} and \eqref{t2}. We read ``independent'' as: none of the five conditions follows from the other four. For the operators $T_\sigma$ the answer is negative.
 
 \subsection{Results}
 
@@ -136,7 +136,7 @@ and its one-step inequality (Lemma~\ref{lem:step}), which holds as an exact iden
 Later work characterized the two-weight boundedness of an individual Haar multiplier, and more generally of well localized operators, by Sawyer-type testing conditions~\cite{NTV08}; an $L^p\to L^q$ version is in~\cite{Vu}. The boundedness of $T_0$ is a two-weight problem for a positive dyadic operator. Such problems were characterized for general positive dyadic operators in~\cite{LSU}, and a short proof of the characterization was given in~\cite{Tr}. The bound for $K_J$ implied by \eqref{c11} alone is~\cite[Lemma~3.3]{NTV97} with $\alpha=1$. Vasyunin and Volberg~\cite{VV} found the exact Bellman function of this estimate. They also recall~\cite[Section~0]{VV} that \eqref{c11} alone does not suffice for the uniform boundedness of the multipliers~\cite{N}, and they note that \eqref{c11} and \eqref{c12} together do not suffice either, with reference to a Bellman function argument in~\cite{NV}. The latter also follows from Theorem~\ref{thm:C}: a pair with fail-set $\{1.3,\Ttwo\}$ satisfies \eqref{c11} and \eqref{c12} but not \eqref{c13}, and symmetrically a pair with fail-set $\{1.2,\Tone\}$ satisfies \eqref{c11} and \eqref{c13} but not \eqref{c12}. For the $t$-Haar multipliers, a two-weight characterization of the same form was proved in~\cite{CHMPW}; there, when the two weights of the problem coincide and $t\notin(0,1)$, the condition on the positive operator follows from the other three. As far as we can tell, Theorems~\ref{thm:A} and~\ref{thm:C} and Corollary~\ref{cor:B} are new.
 
 \subsection{Organization}
-Section~\ref{sec:prelim} fixes notation and proves the basic identities. Section~\ref{sec:proof} proves Theorem~\ref{thm:A} and Corollary~\ref{cor:B}. Section~\ref{sec:examples} constructs the examples and proves Theorem~\ref{thm:C}. Section~\ref{sec:table} discusses the table of fail-sets and the open problem. Section~\ref{sec:numerics} reports exact-arithmetic checks, which serve only as evidence. Section~\ref{sec:pending} realizes five more fail-sets and gives reductions of Problem~\ref{prob:N3}.
+Section~\ref{sec:prelim} fixes notation and proves the basic identities. Section~\ref{sec:proof} proves Theorem~\ref{thm:A} and Corollary~\ref{cor:B}. Section~\ref{sec:examples} constructs the examples and proves Theorem~\ref{thm:C}. Section~\ref{sec:table} discusses the table of fail-sets and the open problem. Section~\ref{sec:numerics} reports exact-arithmetic checks, which serve only as evidence. Section~\ref{sec:pending} realizes five more fail-sets and gives reductions of Problem~\ref{prob:N3}. Section~\ref{sec:coeff} treats the arbitrary coefficients of~\cite{NTV99}.
 
 \section{Notation and basic identities}\label{sec:prelim}
 
@@ -705,6 +705,64 @@ together with $\{1.1,\Tone\}$ and $\{1.1,\Ttwo\}$. If $\{\Tone\}$ is realized by
 
 \subsection{Numerical checks for this section}
 As in Section~\ref{sec:numerics}, these checks are evidence only. We verified exactly, with a computer algebra system, $13$ identities: \eqref{eq:EwEv}; Lemma~\ref{lem:Phi} for both signs of $xy$; the identity $8|xy|K-\ell=16x^2y^2s$; the conditional variance identity in the proof of Proposition~\ref{prop:relAinf}; the martingale property and conditional variance of $u_I$; and the three integrals in Example~\ref{ex:E1}. In floating point, the sum defining $P_{[0,1)}/b_{[0,1)}$ for the block of Example~\ref{ex:E1}, truncated to intervals of length at least $2^{-23}$, equals $0.49988$, while the exact value is $\frac12$. On $1608$ random trees of depth $3$ to $7$, from the six families of Section~\ref{sec:numerics}, we checked exactly at every node: Lemma~\ref{lem:reduction}(a),(b) (on a tree the truncation at its depth is exact); Proposition~\ref{prop:relAinf} in local form; Proposition~\ref{prop:CS}(i)--(iii), the latter with $T'_J$; and the two quantitative bounds of Corollary~\ref{cor:witness}. No check failed. We also checked the values in Remark~\ref{rem:V}(i) exactly for several~$\eps$.
+
+\section{Arbitrary coefficients}\label{sec:coeff}
+
+The multipliers of~\cite[Section~4]{NTV99} are $\sum_{I\in\D}\sigma_I\lambda_I(f,h_I)h_I$, $\sigma_I=\pm1$, with a fixed sequence $\lambda=(\lambda_I)_{I\in\D}$ of positive numbers (denoted by $a$ there). The five conditions for this family contain the numbers $\lambda_I$: the left side of \eqref{c11} is multiplied by $\lambda_J^2$, the terms of the sums in \eqref{c12} and \eqref{c13} are multiplied by $\lambda_I^2$, and $\alpha_I$ in \eqref{t1} and \eqref{t2} is multiplied by $\lambda_I$. We call them the conditions with coefficients~$\lambda$. The other sections of this paper concern the case $\lambda_I=1$.
+
+\begin{proposition}\label{prop:coeff}
+\begin{enumerate}
+\item[(a)] If $0<\inf_I\lambda_I\le\sup_I\lambda_I<\infty$, then each of the five conditions with coefficients $\lambda$ is equivalent to the same condition with all coefficients equal to~$1$. So the five conditions with coefficients $\lambda$ are not independent.
+\item[(b)] There is a bounded sequence $\lambda$ of positive numbers for which they are independent: for each of the five conditions with coefficients $\lambda$ there is an admissible pair that satisfies the other four but not this one.
+\end{enumerate}
+\end{proposition}
+
+By (a), a sequence as in (b) has $\inf_I\lambda_I=0$.
+
+\begin{proof}
+(a) All left sides are nondecreasing in every $\lambda_I$, and they are multiplied by $c^2$ if all $\lambda_I$ are multiplied by $c>0$. The last statement is Theorem~\ref{thm:A}.
+
+(b) Let $J_k=[0,2^{-k})$ and $R_k=[2^{-k-1},2^{-k})$ for $k\ge0$. Let $v_1$ and $w_1$ be the functions on $[0,1)$ that are constant on each $R_k$ and satisfy
+\[
+\int_{J_k}v_1=e^{-\sqrt k},\qquad\int_{J_k}w_1=\frac1{k+1}\qquad(k\ge0).
+\]
+Their averages over $[0,1)$ are $1$, they are positive, and their values on $R_k$ tend to $\infty$ as $k\to\infty$; so they are bounded below by a positive constant. If a dyadic $I\subseteq[0,1)$ is not one of the $J_k$, then $\Delta_Iv_1=\Delta_Iw_1=0$, and
+\begin{equation}\label{eq:coeff}
+\frac{|\Delta_{J_k}w_1|}{\av{w_1}{J_k}}=\frac{2k}{k+2},\qquad\frac{|\Delta_{J_k}v_1|}{\av{v_1}{J_k}}=2\bigl|2e^{\sqrt k-\sqrt{k+1}}-1\bigr|\le2 .
+\end{equation}
+For dyadic $I\subseteq[0,1)$ put
+\[
+\lambda_{I+1}=\av{w_1}{I}^{-1/2},\qquad\lambda_{I+2}=\begin{cases}2^{-k}e^{\sqrt k/2}=\bigl((k+1)\av{v_1}{I}\av{w_1}{I}\bigr)^{-1/2}&\text{if }I=J_k,\\\bigl(\av{v_1}{I}\av{w_1}{I}\bigr)^{-1/2}&\text{if }I\ne J_k\text{ for all }k,\end{cases}
+\]
+and let $\lambda_I=1$ for all other $I\in\D$. This sequence is bounded. In each of the following cases we define $v$ and $w$ on one of the intervals $[0,1)$, $[1,2)$, $[2,3)$ and put $v=w=1$ on the rest of~$\R$. The averages of $v$ and $w$ over all unit intervals are~$1$. So, as in the proof of Lemma~\ref{lem:glue}, a dyadic $I$ that is not contained in this unit interval $U$ has $\Delta_Iv=\Delta_Iw=0$ and $\av vI=\av wI=1$, and in \eqref{c12}, \eqref{c13}, \eqref{t1}, \eqref{t2} it is enough to consider $J\subseteq U$.
+
+\emph{\eqref{c11} fails alone.} Take the block $(W/2,W/2)$ of Example~\ref{ex:log} on $[0,1)$, where $\lambda_I=1$.
+
+\emph{\eqref{c12} fails alone.} Let $v=1$ and $w(t)=w_1(t-1)$ on $[1,2)$. Then $\Delta_Iv=0$ for all $I$, so the left sides of \eqref{c13}, \eqref{t1} and \eqref{t2} vanish, and $\lambda_I^2\av vI\av wI=1$ for $I\subseteq[1,2)$. By \eqref{eq:coeff} the left side of \eqref{c12} for $J=[1,2)$ is
+\[
+\sum_{k\ge0}\frac{|\Delta_{J_k}w_1|^2}{\av{w_1}{J_k}}2^{-k}=\sum_{k\ge0}\Bigl(\frac{2k}{k+2}\Bigr)^2\int_{J_k}w_1=\sum_{k\ge0}\frac{4k^2}{(k+1)(k+2)^2}=\infty .
+\]
+
+\emph{\eqref{t1} fails alone.} Let $v(t)=v_1(t-2)$ and $w(t)=w_1(t-2)$ on $[2,3)$. Then $\lambda_I^2\av vI\av wI\le1$ for $I\subseteq[2,3)$. Only the intervals $J_k+2$ contribute to the other conditions, so it is enough to consider $J=J_m+2$, $m\ge0$. Let $S_m=\sum_{k\ge m}e^{-\sqrt k/2}$. Comparison with an integral gives
+\[
+S_m\le e^{-\sqrt m/2}+\int_m^\infty e^{-\sqrt x/2}\dd x=(4\sqrt m+9)e^{-\sqrt m/2}\le13\sqrt{m+1}\,e^{-\sqrt m/2}.
+\]
+By \eqref{eq:coeff} the left sides of \eqref{c12}, \eqref{c13} and \eqref{t2}, multiplied by $|J|$, are at most
+\[
+\sum_{k\ge m}\frac4{(k+1)^2}\le8\int_Jw,\qquad\sum_{k\ge m}\frac{4e^{-\sqrt k}}{k+1}\le\frac{4e^{-\sqrt m/2}S_m}{m+1}\le52\int_Jv,\qquad(4S_m)^2\int_Jw\le2704\int_Jv ;
+\]
+for the last one note that $\lambda_I\av vI=e^{-\sqrt k/2}$ for $I=J_k+2$. So these three conditions hold. On the other hand, $\lambda_I\av wI=e^{\sqrt k/2}/(k+1)$ for $I=J_k+2$, and for $k\ge1$ the product of the two quotients in \eqref{eq:coeff} is at least $\frac25$. Let $m\ge12$ and $2m\le j<4m$, and let $r$ be the integer part of $\sqrt m$; then $r^2\ge\frac m2$ and $\sqrt j-\sqrt{j-r}\le\frac12$. So on $R_j+2$ the sum in \eqref{t1} for $J=J_m+2$ is at least
+\[
+\frac25\sum_{k=j-r+1}^{j}\frac{e^{\sqrt k/2}}{k+1}\ge\frac{r}{10m}\,e^{\sqrt{j-r}/2}\ge\frac{e^{\sqrt j/2}}{20\sqrt m}.
+\]
+Moreover, $\int_{R_j}v_1=e^{-\sqrt j}-e^{-\sqrt{j+1}}\ge e^{-\sqrt j}/(8\sqrt m)$. Hence the integral in \eqref{t1} is at least $2m\cdot\frac1{400m}\cdot\frac1{8\sqrt m}=\frac1{1600\sqrt m}$, while $\int_Jw=\frac1{m+1}$. Since $m$ is arbitrary, \eqref{t1} fails.
+
+\emph{\eqref{c13} and \eqref{t2} fail alone} for the pairs of the last two cases with $v$ and $w$ exchanged.
+\end{proof}
+
+\begin{remark}\label{rem:coefffull}
+Proposition~\ref{prop:coeff}(b) remains true, with the same pairs, if \eqref{t1} and \eqref{t2} are read with full test functions, as in~\cite[Section~2]{NTV99}. In the first case $T_0$ is bounded by~\cite[Theorem~0.3]{NTV97}, and in the second case the operator is~$0$. In the third case let $J\subsetneq[2,3)$ be dyadic, and let $l$ be the largest index with $J\subsetneq J_l+2$. The intervals $J_k+2$, $k\le l$, add to the function in \eqref{t2} at most $4\int_Jv\cdot\sum_{k\le l}e^{\sqrt k/2}\chi_{J_k+2}$. The norm of this function in $L^2(w)$ is at most $4\int_Jv\cdot\sum_{k\le l}e^{\sqrt k/2}(k+1)^{-1/2}\le16\,e^{\sqrt{l+1}/2}\int_Jv$, and the square of this number is at most $256\,e\int_Jv$, because $\int_Jv\le e^{-\sqrt l}$.
+\end{remark}
 
 \subsection*{Acknowledgments}
 This work was done with Grok Bot and Cursor agents.

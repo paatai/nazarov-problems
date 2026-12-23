@@ -171,6 +171,7 @@ WebSearch (5 results per query):
   - WebSearch "two weight Haar multipliers L^p p≠2 Sawyer testing fails counterexample Nazarov unpublished" (5);
   - sources of 1412.2127, 1504.05759 and 2301.10046 grepped. 2026-12-06.
 - Attack assessment: precision=semi (precise once the family and the list are fixed); tractability in a 2-day intense effort=medium; key difficulty=the uniform family is a randomized (square-function-type) object, so the single-multiplier example does not transfer directly; suggested angle=reconstruct Nazarov's Bellman obstruction for one multiplier, then test it against the five copied conditions with all signs.
+- 2026-12-22 (16:09 PT): status unchanged. The sentence of the published version (p. 911) that the Sawyer type theorem fails for every p ≠ 2 is right for the families with arbitrary fixed coefficients a_I > 0 that are treated there (example on sheet N004, checked by two readers, no blind reconstruction). It does not contradict our theorem on sheet N004, which concerns coefficients ±1 and, more generally, 0 < inf a_I ≤ sup a_I < ∞.
 
 ### P011-Q2: are the five conditions independent?
 - Statement: For weights v, w on ℝ, is each of the five conditions (1.1) joint A_2, (1.2), (1.3), (T0-1), (T0-2) of P011 (which together characterize sup_σ ‖T_σ‖_{L²(w^{-1})→L²(v)} < ∞) not implied by the other four?
@@ -180,6 +181,7 @@ WebSearch (5 results per query):
 - Best known results now: (1.1) does not imply (1.2) or (1.3) (Nazarov 1997). In the one-weight case v = w^{-1}, (1.1) implies (1.2) and (1.3).
 - Searches done: OpenAlex citing works of P011 (273, all titles scanned); the OpenAlex and zbMATH queries listed under P011-Q1. 2026-12-06.
 - Attack assessment: precision=precise (once "the five conditions" are fixed as in the catalogue); tractability in a 2-day intense effort=medium-high; key difficulty=making (T0-1)/(T0-2) fail while all Carleson-type conditions hold, which needs multiscale constructions controlling α_I; suggested angle=dyadic step weights built from Bellman extremals, with each non-implication checked numerically on finite trees first.
+- 2026-12-22 (16:09 PT): status unchanged. The published version (Section 5, p. 926) repeats the question for an arbitrary fixed sequence of coefficients a_I > 0. There the answer depends on the sequence: not independent for 0 < inf a_I ≤ sup a_I < ∞ (in particular for coefficients ±1, the case of the arXiv version; our theorem on sheet N005), independent for some bounded sequences (own examples; `targets/five-conditions/AUDIT.md`, last section).
 
 ### P011-Q3: are the Green-potential sufficient conditions for the two-weight Hilbert transform necessary?
 - Statement: Are the sufficient conditions (8.1)–(8.4) of P011 Theorem 8.2 (for example G(|v'|²w) ≤ Cv, with Poisson extensions on the disc) also necessary for H: L²(w^{-1}) → L²(v) to be bounded?

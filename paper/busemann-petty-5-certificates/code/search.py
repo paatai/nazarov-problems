@@ -22,11 +22,12 @@ def nu_lam(n,L=60):
     return [t for t in out if t[0]>=4]
 def nus(n,L): return {l:(nu,la) for l,nu,la in nu_lam(n,L)}
 class Prob:
-    def __init__(s,n,c1,c2,r,R,pw=None,K=None,near=False,tau=2e-6,J=(.88,.94,1.0,1.05,1.12),DF=None,hatD=0,Ku=6,sl=(1e-4,2e-3)):
-        if pw is None: pw=(-(n-2),(5*n)//2)
+    def __init__(s,n,c1,c2,r,R,pw=None,K=None,near=False,tau=2e-6,J=(.88,.94,1.0,1.05,1.12),DF=None,hatD=0,Ku=6,sl=(1e-4,2e-3),rs=True):
+        if pw is None: pw=(-(n-2),(5*n)//2) if n<10 else (n//2,(5*n)//3)
         if K is None: K=16 if n<8 else 22
         if DF is None: DF=((1,1),(-(n-2),1),(-round(1.6*n),1),(1,2),(-n,2),(1,3))+(((n,1),) if n>6 else ())
-        s.n,s.c1,s.c2,s.r,s.R,s.pw,s.near,s.tau,s.Ku,s.sl=n,c1,c2,r,R,pw,near,tau,Ku,sl
+        if n>=9: DF=((1,1),(n,1))
+        s.n,s.c1,s.c2,s.r,s.R,s.pw,s.near,s.tau,s.Ku,s.sl,s.rs=n,c1,c2,r,R,pw,near,tau,Ku,sl,rs
         m0=min(R,1.06*c2); s.t=np.array([r+(m0-r)*(j+.7)/K for j in range(K)]+[m0+(R-m0)*(j+.6)/s.Ku for j in range(s.Ku) if R>m0+.02])
         if near: s.t=np.r_[s.t[s.t<.985],.99]
         s.DF=list(DF); s.tD=np.array([r+(R-r)*(j+.8)/hatD for j in range(hatD)])
@@ -49,20 +50,22 @@ class Prob:
             Dk=D**kk; D1=kk*D**(kk-1)*(1-D) if kk>1 else (1-D); C[:,col]=(n-1)*u*Dk/x; Y[:,col]=(xdu*Dk-u*D1)/x; S[:,col]=u*D1/x
         for j,(a,kk) in enumerate(s.DF): addF(I['F']+j,x**a,a*x**a,kk)
         for j,t in enumerate(s.tD): addF(I['H']+j,x*np.maximum(t-x,0),(x*(t-x)-x*x)*(x<t),1)
-        q=np.minimum((p-1)**2+n*(b-1)**2+(50*n if s.near else n)*(c-1)**2+(.3*D if s.near else 0),1)
+        rw=1/(1+p*p) if s.rs else np.ones_like(x); q=np.minimum((p-1)**2+n*(b-1)**2+(50*n if s.near else n)*(c-1)**2+(.3*D if s.near else 0),1)
+        if s.rs:
+            for A_ in (C,Y,S,Z): A_*=rw[:,None]
         return C,Y,S,Z,q
     def geo(s,x,h): return np.maximum(x*x/s.r**2-1,0),np.maximum(s.R**2/h**2-1,0),1-x/h
     def Hmax(s,x): return np.minimum(s.R,s.r**2/x+np.sqrt(np.maximum(0,(1-s.r**2/x**2)*(s.R**2-s.r**2))))
     def value(s,v,x,h,c):
-        C,Y,S,Z,q=s.parts(x,h,c); A2,B2,D=s.geo(x,h); K0,Ky,Ks,Kz=C@v,Y@v,S@v,Z@v; kz=np.maximum(-Kz,1e-300)
-        th1=2*kz*D/np.maximum(A2,1e-12)-Ks; th2=np.where(Ky<0,2*np.sqrt(np.maximum(-Ky,0)*kz),0)-Ks; best=None
-        for th in (th1,th2,-Ks,0*Ks):
-            th=np.maximum(th,0); u=A2*np.maximum(Ky+(Ks+th)**2/(4*kz),0)-th*D; best=u if best is None else np.minimum(best,u)
-        ys=np.where(Ky<0,D*np.sqrt(kz/np.maximum(-Ky,1e-300)),A2); y=np.clip(ys,np.minimum(D*D/np.maximum(B2,1e-12),A2),A2); pos=(Ks>0); up=Ky+np.where(pos,Ks**2/(4*kz),0)
-        y=np.where((D<=1e-12)&(up<=0),0,y); y=np.where((D<=1e-12)&(up>0),A2,y)
-        z=np.where(y>0,D*D/np.maximum(y,1e-300),0); zs=(Ks/(2*kz))**2*y; z=np.where(pos&(zs>z),zs,z); sv=np.where(pos,np.sqrt(y*z),D)
-        y2=A2; z2=np.where(y2>0,D*D/np.maximum(y2,1e-300),0); z2=np.where(pos&((Ks/(2*kz))**2*y2>z2),(Ks/(2*kz))**2*y2,z2); s2=np.where(pos,np.sqrt(y2*z2),D); e1=Ky*y+Ks*sv-kz*z; e2=Ky*y2+Ks*s2-kz*z2; w=e2>e1
-        return K0+best,q,(np.where(w,y2,y),np.where(w,z2,z),np.where(w,s2,sv))
+        # maximum over y in [lo,A2], z in [D^2/y,B2], s in [D,sqrt(yz)]
+        C,Y,S,Z,q=s.parts(x,h,c); A2,B2,D=s.geo(x,h); K0,Ky,Ks,Kz=C@v,Y@v,S@v,Z@v; kz=np.maximum(-Kz,1e-300); pos=Ks>0; best=None
+        lo=np.minimum(D*D/np.maximum(B2,1e-12),A2); ym=np.where(Ky<0,D*np.sqrt(kz/np.maximum(-Ky,1e-300)),A2); y1=np.clip(ym,lo,A2); y1=np.where((D<=1e-12)&(Ky+np.where(pos,Ks**2/(4*kz),0)<=0),0,y1)
+        yb=np.where(pos&(Ky<0),np.clip(Ks**2*B2/(4*np.maximum(Ky*Ky,1e-300)),lo,A2),A2); yc=np.where(pos,np.clip(B2*(2*kz/np.maximum(Ks,1e-300))**2,lo,A2),A2)
+        for y in (y1,A2,lo,yb,yc):
+            z0=np.where(y>0,D*D/np.maximum(y,1e-300),0); z=np.where(pos,np.maximum(z0,np.minimum((Ks/(2*kz))**2*y,np.maximum(B2,z0))),z0); sv=np.where(pos,np.sqrt(y*z),D); u=Ky*y+Ks*sv-kz*z
+            if best is None: best=u;Yb,Zb,Sb=y,z,sv
+            else: w=u>best; best=np.where(w,u,best);Yb=np.where(w,y,Yb);Zb=np.where(w,z,Zb);Sb=np.where(w,sv,Sb)
+        return K0+best,q,(Yb,Zb,Sb)
     def rows(s,x,h,c,y,z,sv):
         C,Y,S,Z,q=s.parts(x,h,c); return C+Y*y[:,None]+S*sv[:,None]+Z*z[:,None],q
     def grid(s,NR,NH,cs,cl=1.5):
@@ -83,7 +86,7 @@ class Prob:
             y=A2*t; ok=(D*D<=B2*y+1e-12)|(t==1.0); z=np.where(y>0,D*D/np.maximum(y,1e-300),0); a,q=s.rows(X[ok],H[ok],C[ok],y[ok],z[ok],D[ok]); R.append(a);Q.append(q)
             if t==1.0:
                 for zz in (.003,.05,1.):
-                    z2=y*zz; w=z2>z; a,q=s.rows(X[w],H[w],C[w],y[w],z2[w],np.sqrt(y*z2)[w]); R.append(a);Q.append(q)
+                    z2=np.minimum(y*zz,B2); w=z2>z; a,q=s.rows(X[w],H[w],C[w],y[w],z2[w],np.sqrt(y*z2)[w]); R.append(a);Q.append(q)
         z0=np.zeros_like(X); w=D<=1e-12; a,q=s.rows(X[w],H[w],C[w],z0[w],z0[w],z0[w]); R.append(a);Q.append(q)
         R=np.vstack(R);Q=np.concatenate(Q); XF,HF,CF=s.grid(fine[0],fine[1],cs,1.3); CC,YY,SS,ZZ,_=s.parts(XF,HF,CF); A2,B2,D=s.geo(XF,HF)
         scal=np.maximum(np.abs(CC).max(axis=0)+np.abs(YY*A2[:,None]).max(axis=0)+np.abs(SS*np.maximum(D,A2*.1)[:,None]).max(axis=0)+np.abs(ZZ).max(axis=0)*.3,1e-9); s.scal=scal
@@ -200,7 +203,7 @@ class Cover:
                 if s.c>=s.cend: print("END reached c=%.4f"%s.c); break
                 c1=s.c; c2=[a for a in NODES if a>c1+1e-9][0]; C=cells(n,c1,c2); s.c=c2
                 if len(C)==0: s.done.append((c1,c2,None,None,None)); continue
-                dr=.012 if c1<1.03 else .025; lo=C[:,0].min(); k=np.floor((C[:,0]-lo)/dr).astype(int); s.queue=[(c1,c2,C[k==i]) for i in np.unique(k)]; s.save()
+                dr=(.012 if c1<1.03 else .025)*(1.6 if n>=10 else 1); lo=C[:,0].min(); k=np.floor((C[:,0]-lo)/dr).astype(int); s.queue=[(c1,c2,C[k==i]) for i in np.unique(k)]; s.save()
             q=s.queue.pop(0); s.item(*q); s.save()
             if time.time()-s.t0>s.tmax: break
         print("n=%d: covered up to c=%.4f (queue %d), certificates %d, sdp solves %d, verifications %d, failures %d, %.0fs"%(n,s.c,len(s.queue),len(s.done),s.nsdp,s.nver,len(s.fail),time.time()-s.t0),flush=True)

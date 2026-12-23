@@ -1,10 +1,10 @@
 \documentclass{amsart}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[margin=1in]{geometry}
-% The list of dimensions is used only through the next three macros, in \title, and in Tables 1 and 2.
-\newcommand{\dims}{\{5,6,7,8\}}
-\newcommand{\dimwords}{five to eight}
-\newcommand{\nextdim}{9}
+% The dimensions are used only through the next three macros, in \title, in Tables 1 and 2, and in the first sentences on large n in Remark 5.4.
+\newcommand{\dimcond}{5\le n\le12}
+\newcommand{\dimwords}{five to twelve}
+\newcommand{\nextdim}{13}
 \PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks,hypertexnames=false]{hyperref}
 \hypersetup{pdftitle={The fifth Busemann-Petty problem in dimensions \dimwords},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
 
@@ -34,14 +34,14 @@
 
 \begin{document}
 
-\title[The fifth Busemann--Petty problem]{The fifth Busemann--Petty problem\\ in dimensions five to eight}
+\title[The fifth Busemann--Petty problem]{The fifth Busemann--Petty problem\\ in dimensions five to twelve}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
 
 \subjclass[2020]{Primary 52A20; Secondary 52A38, 44A12, 90C22, 65G30}
 \keywords{Busemann--Petty problems, characterization of ellipsoids, central sections, intersection body, spherical Radon transform, semidefinite programming, computer-assisted proof, interval arithmetic}
 
 \begin{abstract}
-In 1956 Busemann and Petty asked whether an origin-symmetric convex body $K\subset\R^n$, $n\ge3$, must be an ellipsoid if $h_K(u)\,|K\cap u^\perp|$ does not depend on the unit vector $u$, where $h_K$ is the support function (Problem~5). We prove that the answer is positive for $n\in\dims$. No smoothness of $K$ is assumed, and no closeness to an ellipsoid. The proof is computer-assisted. The convexity of the norm with the unit ball $K$ gives integral inequalities for the gradient of the radial function, which hold for all convex bodies. We combine them with pointwise inequalities and with the spectral decomposition of the spherical Radon transform. Given suitable multipliers, this reduces the problem to the positive definiteness of a sequence of $4\times4$ matrices and to finitely many inequalities between explicit functions of three real variables. For $n\in\dims$ these conditions are verified in interval arithmetic, twice and with independent programs.
+In 1956 Busemann and Petty asked whether an origin-symmetric convex body $K\subset\R^n$, $n\ge3$, must be an ellipsoid if $h_K(u)\,|K\cap u^\perp|$ does not depend on the unit vector $u$, where $h_K$ is the support function (Problem~5). We prove that the answer is positive for $\dimcond$. No smoothness of $K$ is assumed, and no closeness to an ellipsoid. The proof is computer-assisted. The convexity of the norm with the unit ball $K$ gives integral inequalities for the gradient of the radial function, which hold for all convex bodies. We combine them with pointwise inequalities and with the spectral decomposition of the spherical Radon transform. Given suitable multipliers, this reduces the problem to the positive definiteness of a sequence of $4\times4$ matrices and to finitely many inequalities between explicit functions of three real variables. For $\dimcond$ these conditions are verified in interval arithmetic, twice and with independent programs.
 \end{abstract}
 
 \maketitle
@@ -62,11 +62,11 @@ h_K(u)\,|K\cap u^\perp|=C_0\qquad\text{for all }u\in\sph,
 with a constant $C_0>0$. This condition is invariant under invertible linear maps (see Section~\ref{ss:norm}), and it holds for all ellipsoids with centre at the origin. It says that the intersection body of $K$ is a dilate of the polar body of $K$; in this form the problem is \cite[Open Problem~12.6]{Lut93}.
 
 \subsection{The result}\label{ss:result}
-\begin{theorem}\label{thm:main}
-Let $n\in\dims$, and let $K\subset\R^n$ be an origin-symmetric convex body that satisfies \eqref{P5}. Then $K$ is an ellipsoid.
+\begin{theorem}[computer-assisted]\label{thm:main}
+Let $\dimcond$, and let $K\subset\R^n$ be an origin-symmetric convex body that satisfies \eqref{P5}. Then $K$ is an ellipsoid.
 \end{theorem}
 
-No smoothness of $K$ is assumed, and no closeness to an ellipsoid. The proof is computer-assisted. In Sections~\ref{s:norm}--\ref{s:cert} we show, for every $n\ge3$, that a body with \eqref{P5} is an ellipsoid if certain finite sets of numbers exist, which we call \emph{certificates}. They consist of multipliers that satisfy explicit inequalities. For $n\in\dims$ such certificates are contained in the files that accompany this paper, and the inequalities are verified in interval arithmetic (Section~\ref{s:comp}). The verification was done twice, with programs that have no common code and use different arithmetic.
+No smoothness of $K$ is assumed, and no closeness to an ellipsoid. The proof is computer-assisted. In Sections~\ref{s:norm}--\ref{s:cert} we show, for every $n\ge3$, that a body with \eqref{P5} is an ellipsoid if certain finite sets of numbers exist, which we call \emph{certificates}. They consist of multipliers that satisfy explicit inequalities. For $\dimcond$ such certificates are contained in the files that accompany this paper, and the inequalities are verified in interval arithmetic (Section~\ref{s:comp}). The verification was done twice, with programs that have no common code and use different arithmetic.
 
 \subsection{What was known}\label{ss:known}
 In the plane the answer is negative: the bodies that are bounded by Radon curves satisfy \eqref{P5}, and they need not be ellipses \cite{Day47}. For every $n\ge3$, Alfonseca, Nazarov, Ryabogin and Yaskin \cite{ANRY21} proved that a body with \eqref{P5} is an ellipsoid if it is sufficiently close to the Euclidean ball in the Banach--Mazur distance; see also the survey \cite{ANRY23}. An explicit neighbourhood with this property is given in \cite[item~(xiii)]{N112}; its size is of the order $n^{-2}$. The answer is positive for bodies that are invariant under $O(p)\times O(q)$ with $p+q=n\ge3$, in particular for bodies of revolution \cite[Theorem~2]{Iv2}; for bodies of revolution in even dimensions see also \cite[Theorem~H]{Iv1}. For arbitrary $K$ with \eqref{P5} and $n\ge3$, every face of $K$ is a point or a strictly convex set of dimension $n-1$ \cite[Theorem~A]{Iv1}.
@@ -75,7 +75,7 @@ For all bodies the answer is positive in every dimension $n\ge n_0$, where $n_0$
 
 Milman, Shabelman and Yehudayoff \cite{MSY25} proved that for $n\ge3$ only centred ellipsoids satisfy $I^2K=cK$, where $I$ is the intersection body operator; about Problem~5 they write ``We do not see how to extend our results in this direction'' \cite[Section~9.2]{MSY25}. The unrefereed notes \cite{OMN26} contain partial results on the regularity of bodies with \eqref{P5} and on special classes of bodies. For $n=3$ an inequality in the unrefereed preprint \cite[Theorem~2]{Fei26} implies that $C_0\ge\frac34|K|$ in \eqref{P5}, with equality only for ellipsoids.
 
-The eighth problem of Busemann and Petty asks a similar question about the Gauss curvature of the boundary. It has a positive answer for $n=3$ and $n=4$ \cite{Iv3}, for $n=5$ \cite{N113}, and for all $n\ge n_0$ \cite{Iv4}. The proof for $n=4$ in \cite{Iv3} also uses multipliers and interval arithmetic, but for functions of one variable; the method does not apply to Problem~5.
+The eighth problem of Busemann and Petty asks a similar question about the Gauss curvature of the boundary. It has a positive answer for $n=3$ and $n=4$ \cite{Iv3}, for $n=5$ and $n=6$ \cite{N113}, and for all $n\ge n_0$ \cite{Iv4}. The proof for $n=4$ in \cite{Iv3} also uses multipliers and interval arithmetic, but for functions of one variable; the method does not apply to Problem~5.
 
 As far as we know, Theorem~\ref{thm:main} is new, and it is the first result on Problem~5 for all convex bodies in a given dimension $n\ge3$.
 
@@ -92,7 +92,7 @@ in the sense of distributions. We test this inequality with the functions $(t-\r
 For bodies close to the ball facts of this kind can be combined by hand; see Proposition~\ref{prop:exist} and, for an explicit neighbourhood, \cite[item~(xiii)]{N112}. For all bodies in a fixed dimension all constants matter. We take a linear combination of all identities and inequalities with multipliers. It defines a function $\Psi$ on the sphere, which depends only on $\rho$, $h$, their gradients and the constant $c$. The multipliers are chosen such that the mean of $\Psi$ is nonnegative whenever \eqref{P5} holds, while $\Psi$ is negative at every point. The first property is a condition on one $4\times4$ matrix for every degree $l$. The second one follows from inequalities between explicit functions of $\rho$, $h$ and $c$, which have to be satisfied only in the range that is allowed by a priori bounds. These bounds follow from the Brunn--Minkowski theorem (Lemma~\ref{lem:apriori}). For given bounds the search for multipliers is a problem of semidefinite programming. How the multipliers were found plays no role in the proof. For the ball itself we have $\Psi=0$, so near the ball the certificates have a slightly different form (Section~\ref{ss:near}).
 
 \subsection{What remains open}\label{ss:open}
-Problem~5 is open for $n=3$, for $n=4$, and for $\nextdim\le n<n_0$, where $n_0$ is the constant of \cite{Iv4}, except for bodies near the ellipsoids and for bodies with symmetries. Sections~\ref{s:norm}--\ref{s:cert} hold for all $n\ge3$. For every $n\ge3$ there are certificates near the ball (Proposition~\ref{prop:exist}); this gives another proof of the local theorem of \cite{ANRY21} for Problem~5. For $n=3$ and $n=4$ we do not have certificates for the whole range of $\rho$ and $h$ that is allowed by the a priori bounds; see Remark~\ref{rem:small}.
+Problem~5 is open for $n=3$, for $n=4$, and for $\nextdim\le n<n_0$, where $n_0$ is the constant of \cite{Iv4}, except for bodies near the ellipsoids and for bodies with symmetries. Sections~\ref{s:norm}--\ref{s:cert} hold for all $n\ge3$. For every $n\ge3$ there are certificates near the ball (Proposition~\ref{prop:exist}); this gives another proof of the local theorem of \cite{ANRY21} for Problem~5. For $n=3$ and $n=4$ we do not have certificates for the whole range of $\rho$ and $h$ that is allowed by the a priori bounds, and there is numerical evidence that the method in its present form also fails for $n\ge13$; see Remark~\ref{rem:small}.
 
 \section{Normalization and a priori bounds}\label{s:norm}
 
@@ -387,14 +387,14 @@ If an origin-symmetric convex body with \eqref{P5} is close to an ellipsoid in t
 \section{The computation, and the proof of Theorem~\ref{thm:main}}\label{s:comp}
 
 \subsection{The certificates}\label{ss:files}
-For $n\in\dims$ let $\mathcal C_n$ be the list of the sets of multipliers in the file \texttt{certs\_n}$\la n\ra$\texttt{.txt} (for example \texttt{certs\_n5.txt}) in the directory \texttt{code} that accompanies this paper. The numbers in these files are decimal numbers with up to $17$ digits. The multipliers are the binary64 numbers (IEEE double precision) to which they are rounded. Each set of multipliers is marked as a set for (P) or as a set for (P$'$) with $c_1=1$. We have to prove two statements.
+For $\dimcond$ let $\mathcal C_n$ be the list of the sets of multipliers in the file \texttt{certs\_n}$\la n\ra$\texttt{.txt} (for example \texttt{certs\_n5.txt}) in the directory \texttt{code} that accompanies this paper. The numbers in these files are decimal numbers with up to $17$ digits. The multipliers are the binary64 numbers (IEEE double precision) to which they are rounded. Each set of multipliers is marked as a set for (P) or as a set for (P$'$) with $c_1=1$. We have to prove two statements.
 
 \begin{proposition}\label{prop:cert}
-Let $n\in\dims$. Every element of $\mathcal C_n$ is a certificate or a certificate near the ball for its numbers $(c_1,c_2,r,R)$.
+Let $\dimcond$. Every element of $\mathcal C_n$ is a certificate or a certificate near the ball for its numbers $(c_1,c_2,r,R)$.
 \end{proposition}
 
 \begin{proposition}\label{prop:cover}
-Let $n\in\dims$. For every normalized solution $K\subset\R^n$ there is an element of $\mathcal C_n$ with $c_1\le c\le c_2$, $r\le\min h$ and $\max h\le R$.
+Let $\dimcond$. For every normalized solution $K\subset\R^n$ there is an element of $\mathcal C_n$ with $c_1\le c\le c_2$, $r\le\min h$ and $\max h\le R$.
 \end{proposition}
 
 \begin{proof}[Proof of Theorem~\textup{\ref{thm:main}} from Propositions~\textup{\ref{prop:cert}} and~\textup{\ref{prop:cover}}]
@@ -408,7 +408,7 @@ A symmetric matrix is positive definite if Gaussian elimination without exchange
 \[
 \lambda_l^{-1}M_l=T^1+\nu_l\,(e\tau\tran+\tau e\tran)-Z\nu_l^2\,ee\tran+\lambda_l^{-1}\bigl(T^0+\nu_l\,(e\sigma\tran+\sigma e\tran)+\eta\,\nu_l^2\,ee\tran\bigr).
 \]
-Since $|\nu_l|$ decreases and $\lambda_l$ increases, the numbers $\nu_l$, $\nu_l^2$ and $\lambda_l^{-1}$ lie in the intervals $[-|\nu_L|,|\nu_L|]$, $[0,\nu_L^2]$ and $[0,\lambda_L^{-1}]$. The program checks that the matrix with these intervals is positive definite. This is possible if $T^1$ is positive definite and $L$ is large. The number $L$ is the first of the numbers $64,128,256,\dots$ for which the test succeeds.
+Since $|\nu_l|$ decreases and $\lambda_l$ increases, the numbers $\nu_l$, $\nu_l^2$ and $\lambda_l^{-1}$ lie in the intervals $[-|\nu_L|,|\nu_L|]$, $[0,\nu_L^2]$ and $[0,\lambda_L^{-1}]$. For given $\nu_l$ and $\nu_l^2$ the right side is an affine function of $\lambda_l^{-1}$. So it is enough to show that it is positive definite for $\lambda_l^{-1}=0$ and for $\lambda_l^{-1}=\lambda_L^{-1}$. The program does this with the intervals for $\nu_l$ and $\nu_l^2$. This is possible if $T^1$ is positive definite and $L$ is large. The number $L$ is the first of the numbers $64,128,256,\dots$ for which the test succeeds.
 
 \subsection{Conditions (P) and (P\texorpdfstring{$'$}{'})}\label{ss:P}
 We use the variables $(\rho,D,c)$. The domain in (P) is
@@ -449,18 +449,22 @@ To see that (E2) is sufficient, we note that by Descartes' rule of signs $q$ has
 Since $\Vs\le\frac13$, all cells with $3(1+w')v'^2>n+2$ are empty by (E1). So only finitely many cells are left. For each of them the program finds out that it is empty, or it finds an element of $\mathcal C_n$ with $c_1\le c'$, $c_2\ge c''$, $r\le r_0$ and $R\ge R_0$. This proves Proposition~\ref{prop:cover}. For $\Vs$ the program uses an upper bound: it computes a number $s$ such that the function $1-st$ in the definition of $\Vs$ has a slightly larger integral $I(g)$, and then $V(g)$ by an explicit formula. The numbers $A_1$, $B_1$, $C_1$ are explicit rational functions of $\xi$ and $R_0$.
 
 \subsection{Results}\label{ss:results}
-The program \texttt{verify.cpp} proves Proposition~\ref{prop:cert}, and the program \texttt{cover.py} proves Proposition~\ref{prop:cover}. This completes the proof of Theorem~\ref{thm:main}. Table~\ref{tab:one} contains some data. The integers $a_2$ and $a_3$ are the same for all elements of $\mathcal C_n$. All certificates near the ball have the same number $c_2$. The column ``largest bound'' contains the largest one of the upper bounds that were accepted for the functions in \eqref{eq:P}. It is close to $0$ because these functions are small near the ball.
+The program \texttt{verify.cpp} proves Proposition~\ref{prop:cert}, and the program \texttt{cover.py} proves Proposition~\ref{prop:cover}. This completes the proof of Theorem~\ref{thm:main}. Table~\ref{tab:one} contains some data. The integers $a_2$ and $a_3$ are the same for all elements of $\mathcal C_n$. For each $n$ all certificates near the ball have the same number $c_2$. The column ``largest bound'' contains the largest one of the upper bounds that were accepted for the functions in \eqref{eq:P}. It is close to $0$ because these functions are small near the ball.
 
 \begin{table}[ht]
 \centering
-\small\setlength{\tabcolsep}{4pt}
+\small\setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{c|cccc|cc|ccc}
 &\multicolumn{4}{c|}{the list $\mathcal C_n$}&\multicolumn{2}{c|}{conditions (P), (P$'$)}&\multicolumn{3}{c}{the parameters}\\
 $n$&$a_2,\ a_3$&elements&near the ball&$c_2$ there&boxes&largest bound&$\bar c_n\le$&cells with $r_0\le1$&empty by (E2)\\\hline
-5&$-3,\ 12$&150&2&1.004&585\,271&$-3\cdot10^{-14}$&1.5072&124\,518&53\,843\\
-6&$-3,\ 12$&124&2&1.008&71\,176&$-1\cdot10^{-11}$&1.5876&156\,062&64\,002\\
-7&$-5,\ 17$&152&3&1.004&72\,222&$-2\cdot10^{-9}$&1.6568&220\,071&100\,085\\
-8&$-6,\ 20$&204&3&1.004&102\,073&$-3\cdot10^{-9}$&1.7169&295\,964&137\,454
+5&$-3,\ 12$&150&2&1.004&592\,724&$-3\cdot10^{-14}$&1.5072&124\,518&53\,843\\
+6&$-3,\ 12$&124&2&1.008&74\,879&$-1\cdot10^{-11}$&1.5876&156\,062&64\,002\\
+7&$-5,\ 17$&152&3&1.004&72\,375&$-2\cdot10^{-9}$&1.6568&220\,071&100\,085\\
+8&$-6,\ 20$&204&3&1.004&91\,612&$-3\cdot10^{-9}$&1.7169&295\,964&137\,454\\
+9&$-7,\ 22$&226&3&1.004&192\,830&$-7\cdot10^{-10}$&1.7695&396\,316&178\,151\\
+10&$5,\ 16$&113&2&1.004&94\,613&$-1\cdot10^{-8}$&1.8160&431\,748&216\,026\\
+11&$5,\ 18$&114&2&1.004&159\,430&$-1\cdot10^{-8}$&1.8572&507\,982&260\,861\\
+12&$6,\ 20$&128&2&1.004&303\,366&$-2\cdot10^{-9}$&1.8941&586\,863&307\,852
 \end{tabular}
 \caption{The first verification.}\label{tab:one}
 \end{table}
@@ -468,7 +472,7 @@ $n$&$a_2,\ a_3$&elements&near the ball&$c_2$ there&boxes&largest bound&$\bar c_n
 \subsection{The second verification}\label{ss:second}
 A second proof was done with the programs \texttt{second\_verify.py} and \texttt{second\_cover.py}. They have no common code with the first two programs. They use exact arithmetic with rational numbers, interval arithmetic with at least $100$ binary digits, and other methods.
 
-\emph{Condition} (S). For even $n$ we multiply the row and the column $0$ of $M_l$ by $(l+1)(l+3)\cdots(l+n-3)$. Then the leading minors are polynomials in $l$ with rational coefficients, for each of the two signs of $\nu_l$. If all coefficients of such a polynomial with respect to $l-L$ are nonnegative and the constant one is positive, then the polynomial is positive for all $l\ge L$. The finitely many smaller $l$ are treated exactly. For odd $n$ the degrees $l\le400$ are treated one by one. The larger $l$ are divided into blocks $L'<l\le L''$ with $L''\approx1.01\,L'$, in which $\nu_l$ and $\lambda_l$ are replaced by intervals, and the last block contains all $l>L'$.
+\emph{Condition} (S). For even $n$ we multiply the row and the column $0$ of $M_l$ by $(l+1)(l+3)\cdots(l+n-3)$. Then the leading minors are polynomials in $l$ with rational coefficients, for each of the two signs of $\nu_l$. If all coefficients of such a polynomial with respect to $l-L$ are nonnegative and the constant one is positive, then the polynomial is positive for all $l\ge L$. The finitely many smaller $l$ are treated exactly. For odd $n$ the degrees $l\le L$ are treated one by one, where $L$ is one of the numbers $64,128,\dots$. For $l>L$ we write $M_l=M^0(\nu_l)+\lambda_lM^1(\nu_l)$ with $M^0(\nu)=T^0+\nu\,(e\sigma\tran+\sigma e\tran)+\eta\,\nu^2ee\tran$ and $M^1(\nu)=T^1+\nu\,(e\tau\tran+\tau e\tran)-Z\nu^2ee\tran$. If $\eta\le Z\lambda_L$, then the quadratic forms of $M^1(\nu)$ and of $M^0(\nu)+\lambda_LM^1(\nu)$ are concave functions of $\nu$. So these matrices are positive definite for all $|\nu|\le|\nu_L|$ if they are positive definite for $\nu=\pm|\nu_L|$, and this is tested. Then $M_l=M^0(\nu_l)+\lambda_LM^1(\nu_l)+(\lambda_l-\lambda_L)M^1(\nu_l)$ is positive definite.
 
 \emph{Condition} (P). On each box we put $\theta=2b\vartheta$ and $\theta'=Zb^2\vartheta'$ with constants $\vartheta,\vartheta'\ge0$. After multiplication by $c^2$ the functions in \eqref{eq:P} are polynomials in $D$ and $c$, whose coefficients are polynomials in $\rho$ and $\rho^{-1}$. They are bounded from above by means of the Bernstein coefficients with respect to $(D,c)$ and of a Taylor expansion of order $5$ with respect to $\rho$ with a bound for the remainder. In (P$'$) the condition on the second derivative is replaced by the statement for which it is used in the proof of Proposition~\ref{prop:near}, namely $\Phi_0(\rho,0,c)<0$ for $(\rho,c)\ne(1,1)$. By exact division, $\Phi_0(\rho,0,c)$ multiplied by a power of $\rho$ is written as $P_1(\rho)(\rho-1)^2+P_2(\rho)(\rho-1)(c-1)+P_3(\rho)(c-1)^2$ with polynomials $P_i$, and this quadratic form in $\rho-1$ and $c-1$ is negative definite for every $\rho$ in a neighbourhood of $1$.
 
@@ -476,7 +480,7 @@ A second proof was done with the programs \texttt{second\_verify.py} and \texttt
 \[
 1\le c\le\Bigl(\frac{(n+1)(n+2)}6\Bigr)^{1/2},\qquad1\le v\le\Bigl(\frac{n+2}3\Bigr)^{1/2},\qquad0\le w\le\frac{n-1}3
 \]
-contains the parameters of all normalized solutions, because $\Vs\le\frac13$ and $\Vf\ge\Vf(\frac1n)=\frac2{(n+1)(n+2)}$. It is divided adaptively, until every box is empty for one of the reasons in Section~\ref{ss:param} or because $v'>R_0$ (we have $v=\E\rho^n\le\max\rho$), or until one certificate covers it. The inequality $q\ge0$ is proved again for each function \eqref{eq:descartes} that is used, by exact division by $(x-\xi)^2(R_0-x)$. Only certificates that were verified by \texttt{second\_verify.py} are used. Table~\ref{tab:two} contains some data.
+contains the parameters of all normalized solutions, because $\Vs\le\frac13$ and $\Vf\ge\Vf(\frac1n)=\frac2{(n+1)(n+2)}$. It is divided adaptively, until every box is empty or covered by one certificate. The reasons for a box to be empty are those in Section~\ref{ss:param} and two more, $v'>R_0$ and $(1+w')\,v'^3>R_0^3$; for $\rho\le R_0$ we have $v=\E\rho^n\le R_0$ and $\E\rho^{n+2}\le R_0^3$, because $\E\rho^{n-1}=1$. The inequality $q\ge0$ is proved again for each function \eqref{eq:descartes} that is used, by exact division by $(x-\xi)^2(R_0-x)$. Only certificates that were verified by \texttt{second\_verify.py} are used. Table~\ref{tab:two} contains some data.
 
 \begin{table}[ht]
 \centering
@@ -484,26 +488,32 @@ contains the parameters of all normalized solutions, because $\Vs\le\frac13$ and
 \begin{tabular}{c|cc|cc}
 &\multicolumn{2}{c|}{conditions (S), (P), (P$'$)}&\multicolumn{2}{c}{the parameters}\\
 $n$&verified&boxes&boxes&certificates used\\\hline
-5&150&246\,973&20\,979&146\\
-6&124&28\,232&26\,764&119\\
-7&152&22\,929&31\,482&146\\
-8&204&26\,832&39\,218&168
+5&150&237\,674&20\,979&146\\
+6&124&24\,147&26\,764&119\\
+7&152&18\,352&31\,462&146\\
+8&204&21\,914&39\,196&168\\
+9&226&37\,004&40\,732&186\\
+10&113&23\,499&36\,520&105\\
+11&114&29\,499&47\,542&107\\
+12&128&47\,771&51\,300&122
 \end{tabular}
 \caption{The second verification.}\label{tab:two}
 \end{table}
 
 \subsection{How to repeat the computation}\label{ss:repeat}
-The directory \texttt{code} contains the certificates, the programs and their outputs. The file \texttt{README.txt} there describes the format of the certificates and lists the commands and the required software. The program \texttt{verify.cpp} is written in C++ and uses only the standard library; the other programs are written in Python. For each $n$, \texttt{verify.cpp} needs a few seconds and \texttt{cover.py} one or two minutes on one processor. The second verification needs less than two minutes for each $n$.
+The directory \texttt{code} contains the certificates, the programs and their outputs. The file \texttt{README.txt} there describes the format of the certificates and lists the commands and the required software. The program \texttt{verify.cpp} is written in C++ and uses only the standard library; the other programs are written in Python. For each $n$, \texttt{verify.cpp} needs a few seconds on one processor, and \texttt{cover.py} and the second verification need a few minutes.
 
-The certificates were found by the program \texttt{search.py}, which is not a part of the proof. The condition that $\Psi<0$ for all admissible values of $(\rho,h,c,y,z,s)$ and condition (S) are linear in the multipliers, apart from the choice of the finitely many numbers $\alpha_j$, $\beta_j$, $t_j$, $a_j$, $d_j$ and $m_j$, which are fixed in advance. So for given $(c_1,c_2,r,R)$ the search is a problem of semidefinite programming. It is solved approximately in floating point arithmetic, with finitely many points $(\rho,h,c,y,z,s)$ and finitely many degrees $l$. Then the result is tested with \texttt{verify.cpp}. The numbers $r$ and $R$ are chosen such that they suffice for a group of cells of Section~\ref{ss:param}. We did not try to find small lists $\mathcal C_n$.
+The certificates were found with the program \texttt{search.py}, for $n\le8$ with earlier versions of it. This program is not a part of the proof. The condition that $\Psi<0$ for all admissible values of $(\rho,h,c,y,z,s)$ and condition (S) are linear in the multipliers, apart from the choice of the finitely many numbers $\alpha_j$, $\beta_j$, $t_j$, $a_j$, $d_j$ and $m_j$, which are fixed in advance. So for given $(c_1,c_2,r,R)$ the search is a problem of semidefinite programming. It is solved approximately in floating point arithmetic, with finitely many points $(\rho,h,c,y,z,s)$ and finitely many degrees $l$. Then the result is tested with \texttt{verify.cpp}. The numbers $r$ and $R$ are chosen such that they suffice for a group of cells of Section~\ref{ss:param}. We did not try to find small lists $\mathcal C_n$.
 
 \subsection{Remarks}\label{ss:remarks}
 \begin{remark}\label{rem:terms}
-In a certificate many multipliers can be $0$. The terms with $\zeta_j$ are absent in more than half of the elements of $\mathcal C_n$; they occur only for $c$ close to $1$. In a certificate near the ball $\Phi_1<0$ is needed at $\rho=h=1$ by \eqref{eq:Pnear}, while $T^1$ has to be positive definite because of the high degrees in (S). The terms with $m_j=1$ make both possible: for $\rho=h=1$ they contribute $-\zeta_j$ to $\Phi_1$.
+In a certificate many multipliers can be $0$. The terms with $\zeta_j$ are absent in more than half of the elements of $\mathcal C_n$, but every certificate near the ball contains such a term with $m_j=1$ and $\zeta_j>0$. Indeed, by \eqref{eq:Pnear} we need $\Phi_1<0$ at $\rho=h=1$. By (S) the matrices $\lambda_l^{-1}M_l$ are positive definite for $l=4,6,\dots$, and they converge to $T^1$. So $T^1$ is positive semidefinite, and the term with $T^1$ in $\Phi_1$ is nonnegative. There are no terms with $\gamma_j$ near $\rho=1$, and for $\rho=h=1$ the terms with $\zeta_j$ contribute $-\zeta_j$ if $m_j=1$ and $0$ if $m_j\ge2$.
 \end{remark}
 
-\begin{remark}\label{rem:small}
-The dimension enters only through the existence of certificates. By Proposition~\ref{prop:exist} there are certificates near the ball for every $n\ge3$ if $r$ and $R$ are close enough to $1$. But the a priori bounds \eqref{eq:apriori} require fixed numbers $r$ and $R$. In numerical experiments for $n=4$, which are not a proof, the semidefinite problem with the terms of Section~\ref{ss:def} has solutions for $c$ close to $1$ only if the interval $[r,R]$ is about half as long as the one that is given by \eqref{eq:apriori}. So further inequalities for convex bodies seem to be necessary. For $n=3$ the numbers $|\nu_l|$ are larger, and we expect the same difficulty. For $n\ge\nextdim$ we did not do the computation.
+\begin{remark}[Other dimensions]\label{rem:small}
+The dimension enters only through the existence of certificates. By Proposition~\ref{prop:exist} there are certificates near the ball for every $n\ge3$ if $r$ and $R$ are close enough to $1$. But the a priori bounds \eqref{eq:apriori} require fixed numbers $r$ and $R$. In numerical experiments for $n=4$, which are not a proof, the semidefinite problem with the terms of Section~\ref{ss:def} has solutions for $c$ close to $1$ only if the interval $[r,R]$ is about half as long as the one that is given by \eqref{eq:apriori}. So further inequalities for convex bodies seem to be necessary. For $n=3$ the numbers $|\nu_l|$ are larger, and we expect the same difficulty.
+
+Also for large $n$ the method seems to stop. In the numerical experiments for $n=13$ and $n=14$ the semidefinite problem has solutions for $c\approx1.1$, but not for some parameters with $c$ between $1.15$ and $1.55$. For $n=17$ it has no solutions for $c=1.08$, and for $n=24$ it has no solutions even for $c$ close to $1$. The reason seems to be that the interval $[r,R]$ becomes too long; the number $\bar c_n$ in Table~\ref{tab:one}, which bounds $R/r$ in \eqref{eq:apriori}, increases with $n$. All this is numerical evidence for a failure of the method. It says nothing about bodies with \eqref{P5}.
 \end{remark}
 
 \subsection*{Acknowledgments}
@@ -543,7 +553,7 @@ The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \bibitem[N112]{N112} Curated by Paata Ivanisvili, \emph{The fifth Busemann--Petty problem}, problem sheet N112 (with outlines of the proofs) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
 
-\bibitem[N113]{N113} Curated by Paata Ivanisvili, \emph{The eighth Busemann--Petty problem}, problem sheet N113 (with an outline of the proof for $n=5$) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+\bibitem[N113]{N113} Curated by Paata Ivanisvili, \emph{The eighth Busemann--Petty problem}, problem sheet N113 (with outlines of the proofs for $n=5$ and $n=6$) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
 
 \bibitem[OMN26]{OMN26} \emph{Open mathematics notes}, unrefereed notes in a public repository, December 2026, \url{https://github.com/Destopirow/open-math-notes}, folders \texttt{busemann-petty-fifth-*} and \texttt{bp5-complex-polarity-rigidity}.
 

@@ -90,7 +90,11 @@ argument.
 
 The published version of \cite{NTV} says on p.~911, without proof, that the Sawyer-type theorem fails for every $p\ne2$. Our theorem contradicts this sentence if it is read as a
 statement about the family $\{T_\sigma\}$ of the question. The Sawyer-type theorem in the published version is formulated for the families of all operators $\sum_I\sigma_Ia_I(f,h_I)h_I$, $\sigma_I=\pm1$, with a fixed
-sequence $a_I>0$. Our result covers $a\equiv1$ and, by convexity, every sequence with $0<\inf_Ia_I\le\sup_Ia_I<\infty$; it says nothing about other sequences. The known counterexamples concern a single operator related to Haar multipliers (Nazarov, as reported in \cite{Vu16}), the
+sequence $a_I>0$. Our result covers $a\equiv1$ and, by convexity, every sequence with $0<\inf_Ia_I\le\sup_Ia_I<\infty$; it says nothing about other sequences. For arbitrary sequences $a$ the sentence on p.~911 is right, so it does not contradict our theorem. Example for $p>2$: let $N\ge1$, $C_0=[0,1)$, and let $C_{n+1}$ consist of the first and the
+third quarter of each component of $C_n$. Let $w=1$, $v=1+2^N\chi_{C_N}$ on $[0,1)$, $v=2$ off $[0,1)$, and $a_J=\langle v\rangle_J^{-1/p}$, except for the halves $J$ of the components of $C_0,\dots,C_{N-1}$, where $a_J=N^{-1}\langle v\rangle_J^{-1/p}$. Then the Sawyer-type testing conditions
+hold with constants that depend only on $p$; here one uses that $\langle v\rangle_{J_-}=\langle v\rangle_{J_+}$ for the components $J$ of $C_n$, $n<N$. Let $f=2^{n/p}$ on the second quarter of each component of $C_n$, $0\le n<N$, and $f=0$ elsewhere. Then $\|f\|_{L^p}^p=N/4$, but the square function
+$\bigl(\sum_Ja_J^2|\Delta_Jf|^2\chi_J\bigr)^{1/2}$ is at least $\frac14\sqrt N$ on $C_N$, and $v(C_N)\ge1$. So the uniform norm is at least $c_pN^{1/2-1/p}$ by Khintchine's inequality. For $p<2$ use duality. (That the theorem fails for arbitrary sequences was checked by two readers, with different examples, but it has no blind reconstruction. Lebesgue measure and a Cantor measure were used in this way for paraproducts by
+Lai and Treil~\cite{LT}.) The known counterexamples concern a single operator related to Haar multipliers (Nazarov, as reported in \cite{Vu16}), the
 Hilbert transform \cite{AST}, or paraproducts; none of them concerns the uniform family with uniform testing. As far as we can tell the result is
 new. Because it runs against the authors' expectation, an independent reading by an expert is especially desirable.
 \end{quote}
@@ -107,6 +111,7 @@ Paper: Curated by Paata Ivanisvili, \emph{Two-weight $L^p$ inequalities for the 
 \bibitem{Vu16} E.~Vuorinen, \emph{$L^p(\mu)\to L^q(\nu)$ characterization for well localized operators}, J. Fourier Anal.\ Appl.\ \textbf{22} (2016), 1059--1075; DOI 10.1007/s00041-015-9453-7; arXiv:1412.2127.
 \bibitem{Vu17} E.~Vuorinen, \emph{Two-weight $L^p$-inequalities for dyadic shifts and the dyadic square function}, Studia Math.\ \textbf{237} (2017), 25--56; DOI 10.4064/sm8288-9-2016; arXiv:1504.05759.
 \bibitem{HV} T.~Hyt\"onen and E.~Vuorinen, \emph{A two-weight inequality between $L^p(\ell^2)$ and $L^p$}, Mathematika \textbf{64} (2018), 284--302; DOI 10.1112/S0025579317000511.
+\bibitem{LT} J.~Lai and S.~Treil, \emph{Two weight $L^p$ estimates for paraproducts in non-homogeneous settings}, J. Funct.\ Anal.\ \textbf{275} (2018), no.~1, 45--72; DOI 10.1016/j.jfa.2017.11.008; arXiv:1507.05570.
 \bibitem{AST} M.~Alexis, J.~L. Luna-Garcia, E.~T. Sawyer and I.~Uriarte-Tuero, \emph{The $T1$ theorem for the Hilbert transform fails when $p\neq2$}, J. Anal.\ Math.\ \textbf{156} (2025), 27--33; DOI 10.1007/s11854-025-0373-4; arXiv:2301.10046.
 \end{thebibliography}
 \end{document}

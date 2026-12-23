@@ -1,7 +1,7 @@
 Curated by Paata Ivanisvili
 
-Programs and certificates for the paper "The fifth Busemann-Petty problem in dimensions five to eight".
-In the following N stands for one of the dimensions n (5, 6, 7, 8).
+Programs and certificates for the paper "The fifth Busemann-Petty problem in dimensions five to twelve".
+In the following N stands for one of the dimensions n, 5 <= n <= 12.
 
 1. FILES
 
@@ -57,10 +57,14 @@ The last line of the first output must say that all certificates are verified; t
 Running times on one processor, in seconds:
 
      n    verify    cover.py    second_verify.py    second_cover.py
-     5      3          36              92                  2
-     6      1          42              11                  2
-     7      1          63              12                  3
-     8      1          87              14                  4
+     5         3          85                  90                  2
+     6         1          63                  10                  2
+     7         1          67                  11                  3
+     8         1          88                  12                  4
+     9         1         120                  18                  4
+    10         1         148                  11                  5
+    11         1         173                  12                  6
+    12         1         192                  19                  7
 
 4. SEARCH
 
@@ -68,5 +72,5 @@ search.py needs numpy, scipy and cvxpy.  It overwrites certs_nN.txt and writes a
 
   python3 search.py 7 600        n = 7, at most about 600 seconds; the same command continues the search
 
-Other runs of the search give other certificates.  The certificates for n = 6 are the union of two searches with different
-sets of terms; this is why their numbers look different from those for n = 5, 7, 8.
+This is the last version of the program.  It was used for n >= 9.  The certificates for n <= 8 were found with earlier versions,
+which differ in details (exponents a_2, a_3, terms with zeta_j, scaling).  Every run of the search gives other certificates.

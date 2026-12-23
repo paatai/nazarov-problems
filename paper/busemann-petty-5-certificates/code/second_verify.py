@@ -3,7 +3,7 @@
 #   usage: python3 second_verify.py certs_n5.txt [part parts] > second_verify_n5.txt
 # Arithmetic: exact rational numbers and ball arithmetic with 113 bits (python-flint).  Format of the input: see verify.cpp.
 # (S): for even n the leading minors, after multiplication of row and column 0 by (l+1)(l+3)...(l+n-3), are polynomials in l with rational coefficients; for l >= L0
-#      positivity is read off from the coefficients in l-L0, for l < L0 the exact values are computed.  For odd n see the function spectral3.
+#      positivity is read off from the coefficients in l-L0, for l < L0 the exact values are computed.  For odd n see the function condS.
 # (P): variables rho, D, c;  b = c(1-D)/rho,  theta = 2 b vt,  theta' = Z b^2 ze  with numbers vt, ze >= 0 on each box.  With G = sum zeta_j m_j rho^{d_j} D^{m_j-1}
 #        (Phi_2+theta)^2/(4(Z b^2+theta')) = (vt - kappa + G/(2c))^2/(Z(1+ze)),  kappa = tau.gdot,
 #      so  V2 = Phi_0 - theta D + theta' B  and  c^2 V1 = c^2 V2 + A (c^2 Phi_1 + (c(vt-kappa)+G/2)^2/(Z(1+ze)))  are polynomials in (D,c) whose coefficients are
@@ -121,34 +121,29 @@ def read3(fn):
         out.append(C)
     return out
 
-def nu_abs(n, l):                                # |nu_l| = (1/2)_m/((n-1)/2)_m, m = l/2; decreasing in the real variable l
-    l = arb(l); h = arb(1)/2; return (((l+1)*h).lgamma()-((l+n-1)*h).lgamma()+(arb(n-1)*h).lgamma()-h.lgamma()).exp()
-def spectral3(C):
-    """n even: exact polynomials in l (all degrees).  n odd: every l <= 400; then blocks L1 < l <= L2 = 1.01 L1 with nu_l, lambda_l replaced by intervals, both signs;
-       finally one box for all l > Lmax with 1/lambda_l in [0,1/lambda_Lmax], |nu_l| <= |nu_Lmax| (M_l/lambda_l is tested)"""
+def condS(C):
+    """Condition (S).  n even: exact polynomials in l, all degrees.  n odd: every even l <= L in ball arithmetic; for l > L a concavity argument:
+       M(nu,lam) = A(nu)+lam B(nu),  A = T0+nu(e s^T+s e^T)+eta nu^2 e e^T,  B = T1+nu(e t^T+t e^T)-Z nu^2 e e^T.  If eta-Z lam_L <= 0, then B and M(.,lam_L) are concave
+       functions of nu (in the order of symmetric matrices), so it is enough that they are positive definite at the two points nu = +-nu_L; and then
+       M(nu_l,lam_l) = M(nu_l,lam_L)+(lam_l-lam_L)B(nu_l) > 0 for all l > L, because |nu_l| <= |nu_L| and lam_l >= lam_L."""
     n, k = C.n, C.k
-    if n % 2 == 0:
-        return spectral(C)
+    if n % 2 == 0: return spectral(C)
     if not all(d > 0 for d in minors(C.T0, list(range(1, k)))): return False, "l=0"
     A = lambda M: [[arb(x) for x in r] for r in M]
-    T0, T1, s, t = A(C.T0), A(C.T1), [arb(x) for x in C.sig], [arb(x) for x in C.tau]; eta, Z = arb(C.eta), arb(C.Z); Om = sum((o[2] for o in C.om), fmpq(0))
-    def test(x, nu, extra=arb(0), skip=None):     # M/lambda with x = 1/lambda
-        M = [[T1[i][j]+x*T0[i][j] for j in range(k)] for i in range(k)]
-        for j in range(k): e = nu*(x*s[j]+t[j]); M[0][j] = M[0][j]+e; M[j][0] = M[j][0]+e
-        M[0][0] = M[0][0]+nu*nu*(eta*x-Z)+extra*x; idx = [i for i in range(k-1, -1, -1) if i != skip]
+    T0, T1, s, t = A(C.T0), A(C.T1), [arb(x) for x in C.sig], [arb(x) for x in C.tau]; eta, Z = arb(C.eta), arb(C.Z); Om = arb(sum((o[2] for o in C.om), fmpq(0)))
+    def pos(u, v, nu, extra=arb(0), skip=None):       # u*A(nu)+v*B(nu)+extra*e e^T > 0 ?
+        M = [[u*T0[i][j]+v*T1[i][j] for j in range(k)] for i in range(k)]
+        for j in range(k): e = nu*(u*s[j]+v*t[j]); M[0][j] = M[0][j]+e; M[j][0] = M[j][0]+e
+        M[0][0] = M[0][0]+nu*nu*(u*eta-v*Z)+extra; idx = [i for i in range(k-1, -1, -1) if i != skip]
         return ldl([[M[i][j] for j in idx] for i in idx])
-    nu = arb(1); lam = lambda l: arb(l)*(l+n-2)
-    for l in range(2, 401, 2):
-        nu = -nu*(l-1)/(n-3+l)
-        if not (test(1/lam(l), nu, arb(Om), 1) if l == 2 else test(1/lam(l), nu)): return False, "l=%d" % l
-    assert nu_abs(n, 400).overlaps(abs(nu)); L = 400
-    while True:
-        nb = nu_abs(n, L).upper(); xb = (1/lam(L)).upper()
-        if test(arb(xb/2, xb/2), arb(0, nb)): return True, "l<=400, blocks for l<=%d, box for l>%d" % (L, L)
-        if L > 10**9: return False, "tail"
-        L2 = int(L*1.01)+2; x = arb((1/lam(L2)).lower()).union(1/lam(L)); v = nu_abs(n, L2).union(nu_abs(n, L))
-        if not (test(x, v) and test(x, -v)): return False, "block %d<l<=%d" % (L, L2)
-        L = L2
+    nu = arb(1); one = arb(1); nxt = 64
+    for l in range(2, 200001, 2):
+        nu = -nu*(l-1)/(n-3+l); lam = arb(l*(l+n-2))
+        if not (pos(one, lam, nu, Om, 1) if l == 2 else pos(one, lam, nu)): return False, "l=%d" % l
+        if l == nxt:
+            nb = abs(nu).upper(); nxt *= 2
+            if eta-Z*lam < 0 and all(pos(arb(0), one, x) and pos(one, lam, x) for x in (nb, -nb)): return True, "l<=%d one by one, l>%d by concavity" % (l, l)
+    return False, "tail"
 
 # coefficient functions: key (i,j,p,s) = power of D, power of c, power of vt, type;  type 0: 1, 1: ze   (part V2);   2: 1, 3: 1/(1+ze)   (part c^2 E)
 def table(C, seg):
@@ -197,14 +192,16 @@ class Seg3:
         f = lambda F: sum(v*m**e for e, v in F)
         s.cache = {key: (T, [d**k for k in range(K+1)], m, f(s.kap), f(s.Ky), max(f(s.A2), 1e-300), (1-(arb(a)/s.H(b)).lower()).upper(), [(i, f(g)) for i, g in s.Gf], [(k, a*w*m**(a-1), k*w*m**(a-1)) for a, k, w in s.Ff])}
         return s.cache[key]
-    def choose(s, dat, D, c):
+    hw = 0.                                           # half of the size of the box in the directions rho and D, set in bound()
+    def choose(s, dat, D, c):                         # heuristic choice of vt, ze >= 0 (no influence on the rigour)
         m, kap, Ky0, A2, Gs, Fs = dat[2], dat[3], dat[4], dat[5], dat[7], dat[8]
-        b = c*(1-D)/m; Ky = Ky0+sum(u*D**k-v*D**(k-1)*(1-D) for k, u, v in Fs); kp = kap-sum(g*D**i for i, g in Gs)/(2*c); Zb = s.Zf*b*b; h = m/(1-D); B2 = max(s.Rf**2/h**2-1, 0.)
-        best = None; zs = [0.]
-        if Ky < 0 and B2 > 1e-9:
-            z = -Ky*D*D/B2**2/Zb-1
-            if z > 0: zs += [z, .5*z, .25*z]
-        if D*D > .5*A2*B2: zs += [.3, 1., 3., 10., 40.]
+        b = c*(1-D)/m; Ky = Ky0+sum(u*D**k-v*D**(k-1)*(1-D) for k, u, v in Fs); kp = kap-sum(g*D**i for i, g in Gs)/(2*c); Zb = s.Zf*b*b
+        B2 = max((s.Rf*(1-D)/m)**2-1, 0.)+2.2*s.hw; best = None; zs = [0.]      # B2: about the largest value of R^2/h^2-1 on the box
+        if B2 > 0:
+            z = [abs(kp)*math.sqrt(A2/B2)/(s.Zf*b)*f for f in (1., .5, .25, .1)]
+            if Ky < 0: z += [kp*kp/(-Ky*s.Zf)*1.0001, -Ky*D*D/B2**2/Zb, -.5*Ky*D*D/B2**2/Zb]
+            if D*D > .3*A2*B2: z += [1.3, 2., 4., 11., 41.]
+            zs += [x-1 for x in z if 1 < x < 1e12]
         for ze in zs:
             Zz = s.Zf*(1+ze)
             for vt in (kp+Zz*b*D/A2, kp+math.sqrt(max(0., -Ky*Zz)), kp, 0.):
@@ -218,7 +215,7 @@ class Seg3:
             s.cB[key] = bern(N, a, b)
         return s.cB[key]
     def bound(s, a, b, D1, D2, c1, c2):
-        dat = s.data(a, b); T, dd = dat[0], dat[1]; vt, ze = s.choose(dat, .5*(D1+D2), .5*(c1+c2)); vt, ze = arb(vt), arb(ze); N = s.ND
+        s.hw = .5*(b-a+D2-D1); dat = s.data(a, b); T, dd = dat[0], dat[1]; vt, ze = s.choose(dat, .5*(D1+D2), .5*(c1+c2)); vt, ze = arb(vt), arb(ze); N = s.ND
         mult = [[arb(1), ze, arb(1), 1/(1+ze)][ty]*(vt**p) for (_i, _j, p, ty) in s.keys]; F2 = []; F1 = []
         for k in range(K+1):
             A = [[arb(0)]*3 for _ in range(N+1)]; E = [[arb(0)]*5 for _ in range(N+1)]; t = T[k]
@@ -313,7 +310,7 @@ def main():
     if part == 0: print("# Curated by Paata Ivanisvili")
     for i, C in enumerate(certs):
         if i % parts != part: continue
-        okS, msg = spectral3(C); skip = None; okN = True
+        okS, msg = condS(C); skip = None; okN = True
         if C.near: skip = near_ball3(C); okN = skip is not None
         okP, nb, w = condP3(C, skip) if okS and okN else (False, 0, "")
         ok = okS and okN and okP; good += ok; tot += nb

@@ -4,9 +4,9 @@ Curated by Paata Ivanisvili
 
 # N066: P{N_z ≥ N} ≥ exp(−N^{7/5+ε}). A tree of crests with N finely tuned near-connections
 
-Target `basin-neighbour-tails`. Constructor A. Started Tuesday 22 December 2026, 02:35 PT; this version @@TIME@@ PT.
+Target `basin-neighbour-tails`. Constructor A. Started Tuesday 22 December 2026, 02:35 PT; the text was not completed.
 
-@@STATUS@@
+**STATUS: unfinished sketch, not checked, nothing here is claimed.**
 
 ---
 

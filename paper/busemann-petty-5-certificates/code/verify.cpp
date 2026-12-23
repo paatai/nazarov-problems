@@ -70,6 +70,8 @@ static double thopt(double x,double D,double c,int seg,double&t2){ t2=0; I P0,Ky
   double cand[4]={2*kz*D/a2-ks,(ky<0?2*sqrt(-ky*kz):0)-ks,-ks,0};
   for(int i=0;i<4;i++){ double t=max(cand[i],0.0); double u=a2*max(ky+(ks+t)*(ks+t)/(4*kz),0.0)-t*D; if(u<best){best=u;bt=t;} }
   double B2=C.R*(1-D)/x; B2=B2*B2-1; if(ky<0&&B2>1e-9){ double w=-ky*D*D/(B2*B2)-kz; if(w>0){ double t=max(2*sqrt(-ky*(kz+w))-ks,0.0); double u=a2*max(ky+(ks+t)*(ks+t)/(4*(kz+w)),0.0)-t*D+w*B2; if(u<best){best=u;bt=t;t2=w;} } }
+  // Phi_2 > 0: use z <= B with s=sqrt(yz) : theta = 0, theta' = Phi_2 (A/B)^(1/2)/2 - Z b^2 (B replaced by a small positive number near h=R)
+  if(ks>0) for(double lo:{1e-9,1e-4,1e-3,1e-2}){ double Bc=max(B2,lo),Bp=max(B2,0.0); for(double f:{1.0,0.5,0.25,0.1}){ double w=ks*sqrt(a2*f/Bc)/2-kz; if(w>0){ double u=a2*max(ky+ks*ks/(4*(kz+w)),0.0)+w*Bp+1e-7*w; if(u<best){best=u;bt=0;t2=w;} } } if(ky<0){ double w=ks*ks/(-4*ky)-kz; if(w>0){ double u=w*Bp+1e-7*w; if(u<best){best=u;bt=0;t2=w*(1+1e-9);} } } }
   return isfinite(bt)?bt:0; }
 struct Box{ double l[3],u[3]; int dep; };
 // upper bound of 1-rho/H(rho) for rho in [xl,xu]
@@ -110,10 +112,12 @@ static bool posdef(vector<vector<I>> M){ int k=M.size(); for(int i=0;i<k;i++){ i
 static bool spectral(int L){ int n=C.n,k=C.k; I nu(1.0),lam; I s(0.0); for(double w:C.ow) s=s+I(w);
   auto mk=[&](const I&nu,const I&la,const I&add){ vector<vector<I>> M(k,vector<I>(k)); for(int i=0;i<k;i++)for(int j=0;j<k;j++){ I q=I(T0(i,j))+la*I(T1(i,j)); if(i==0) q=q+nu*I(C.s2[j])+la*nu*I(C.s3[j]); if(j==0) q=q+nu*I(C.s2[i])+la*nu*I(C.s3[i]); if(i==0&&j==0) q=q+I(C.eta)*nu*nu-I(C.Z)*la*nu*nu+add; M[i][j]=q; } return M; };
   auto drop=[&](const vector<vector<I>>&M,int d){ vector<vector<I>> Q; for(int i=0;i<k;i++) if(i!=d){ vector<I> w; for(int j=0;j<k;j++) if(j!=d) w.push_back(M[i][j]); Q.push_back(w); } return Q; };
-  // all degrees >= l at once: |nu| and 1/lambda decrease; M/lambda with 1/lambda, nu, nu^2 replaced by intervals
-  auto tail=[&](){ double an=max(fabs(nu.lo()),fabs(nu.hi())); I N(-an,an),il(0.0,(I(1.0)/lam).hi()),N2(0.0,(I(an)*I(an)).hi());
-    vector<vector<I>> M(k,vector<I>(k)); for(int i=0;i<k;i++)for(int j=0;j<k;j++){ I q=I(T1(i,j))+il*I(T0(i,j)); if(i==0) q=q+N*il*I(C.s2[j])+N*I(C.s3[j]); if(j==0) q=q+N*il*I(C.s2[i])+N*I(C.s3[i]); if(i==0&&j==0) q=q+N2*il*I(C.eta)-N2*I(C.Z); M[i][j]=q; }
-    return posdef(M); };
+  // all degrees j>l at once: M_j=A_j+lambda_j*B_j, A_j=T0+nu(e s^T+s e^T)+eta nu^2 ee^T, B_j=T1+nu(e t^T+t e^T)-Z nu^2 ee^T. |nu_j|<=|nu_l|, lambda_j>=lambda_l.
+  // If B_j>0 for all nu in the interval, then M_j>=A_j+lambda_l*B_j, and it is enough that this is >0 for all nu in the interval (nu, nu^2 replaced by intervals).
+  auto tail=[&](){ double an=max(fabs(nu.lo()),fabs(nu.hi())); I N(-an,an),N2(0.0,(I(an)*I(an)).hi()),lm(lam.lo());
+    vector<vector<I>> B(k,vector<I>(k)),M(k,vector<I>(k)); for(int i=0;i<k;i++)for(int j=0;j<k;j++){ I t=I(0.0),s1=I(0.0); if(i==0){ t=t+I(C.s3[j]); s1=s1+I(C.s2[j]); } if(j==0){ t=t+I(C.s3[i]); s1=s1+I(C.s2[i]); }
+      B[i][j]=I(T1(i,j))+N*t; M[i][j]=I(T0(i,j))+lm*I(T1(i,j))+N*(s1+lm*t); if(i==0&&j==0){ B[i][j]=B[i][j]-N2*I(C.Z); M[i][j]=M[i][j]+N2*(I(C.eta)-lm*I(C.Z)); } }
+    return posdef(B)&&posdef(M); };
   { vector<vector<I>> M(k,vector<I>(k)); for(int i=0;i<k;i++)for(int j=0;j<k;j++) M[i][j]=I(T0(i,j)); if(!posdef(drop(M,0))){ printf("  l=0 fails\n"); return false; } }
   int next=64; for(int l=2;l<=L;l+=2){ int j=l/2; nu=-(nu*I((double)(2*j-1))/I((double)(n-3+2*j))); lam=I((double)l)*I((double)(l+n-2));
     if(l==2){ if(!posdef(drop(mk(nu,lam,s),1))){ printf("  l=2 fails\n"); return false; } }

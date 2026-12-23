@@ -1,0 +1,8 @@
+beta 1.0 n 480 R 218 k 18 p 712 b_j 1.0 -> b_{j+1} 90.985 log f(rho_{j+1}) + beta n_{j+1} = -108756.0
+beta 0.5 n 480 R 109 k 18 p 356 b_j 1.0 -> b_{j+1} 47.4925 log f(rho_{j+1}) + beta n_{j+1} = -51827.1
+beta 0.5 n 480 R 762 k 18 p 2491 b_j 1.0 -> b_{j+1} 47.4925 log f(rho_{j+1}) + beta n_{j+1} = -84829.5
+beta 0.05 n 480 R 11 k 18 p 35 b_j 1.0 -> b_{j+1} 8.34925 log f(rho_{j+1}) + beta n_{j+1} = -8801.21
+beta 0.05 n 5280 R 16909 k 26560 p 391 b_j 8.34925 -> b_{j+1} 6774.57 log f(rho_{j+1}) + beta n_{j+1} = -7.831e+6
+beta 0.05 n 480 R 327 k 18 p 1069 b_j 1.0 -> b_{j+1} 8.34925 log f(rho_{j+1}) + beta n_{j+1} = -12154.5
+all must be <=1 (phi 4^p, difference*4e^{beta n_j}, star^(1/p)) or <=0 (1-phi): {'phi outside': 2.5250791873722153e-22, '1-phi': 0, 'star': 8.98137967780564e-06, 'difference': 1.950509549620094e-79}
+Q4 (c=1): max of beta^2 U/Lo outside the window 34.493   max of beta U/(Lo log R) in the window 58.409

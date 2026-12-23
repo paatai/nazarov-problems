@@ -73,3 +73,26 @@ only. N2, N3 open; constructor B running.
   independently checked). It reports that under the strict reading I ⊊ J the statement fails (explicit example with V = (1−ε)², ratio 1/ε) —
   also its own claim, unchecked.
 ## Verdict update (12:36 PT): Proposition 3.2 VERIFIED (inclusive reading). All round-2 statements planned for the paper are now verified.
+
+## Arbitrary coefficients (the published version), recorded 2026-12-22 16:09 PT
+**Reason.** The published version of the source (J. Amer. Math. Soc. 12 (1999), Section 4) fixes an arbitrary sequence a_J > 0; the five conditions contain it, and p. 926 repeats the question. Everything above is for a_J = 1 (arXiv version). Found in `catalog/recheck/forward_audit_13.md`.
+
+**Statements.**
+- (E1) For arbitrary coefficients each of the five conditions can fail while the other four hold. In one form for all five: there is a bounded sequence a_J > 0 such that for each condition there are weights v, w that satisfy the other four but not this one.
+- (E2) If 0 < inf a_J ≤ sup a_J < ∞, the five conditions are equivalent to those for a_J = 1; so (1.1) + (T0-1) ⇒ (1.2) survives, and they are not independent. So for the published version the answer depends on the sequence.
+- (E3, problem N004) For p ≠ 2 the L^p version of the Sawyer type theorem fails for arbitrary coefficients, with testing uniform in the signs.
+
+| Check | Time (PT) | Result |
+|---|---|---|
+| First examples: `catalog/recheck/forward_audit_13.md`, Sections A, B | 15:26–15:44 | E1 (one-line example for (1.2), blocks for (T0-1)), E3 |
+| Hostile audit E: `audit_hostile_E.md` (md5 5a91b2f0aa2d2f70e20c6b7d4bdaf5c8), programs in `code_audit_E/` | 15:46–16:04 | the five conditions compared with the published version; E1, E2, E3 VALID, with the fixes below; simpler examples (Sections 4 and 6), one sequence for all five conditions |
+| Blind reconstruction E, level 1: `blind_reconstruction_E.md` (md5 1c902446c9e4d8fc15240eb2a625a461; statements md5 19327258389dc6b6ecc1eb859b1b27b7), programs in `code_blind_E/` | 15:46–16:06 | E1 VALID with own examples for all five conditions; E2 VALID; E3 only with testing in the square function form ("no", another example); with testing uniform in the signs NOT RECONSTRUCTED |
+| Third reading, when recording | 16:09 | the blind report read completely, no gap |
+
+**Verdict.** E1 and E2: **VERIFIED (hostile audit and blind reconstruction).** The explicit example on the sheet and in Section 8 of the paper is the one of `audit_hostile_E.md`, Section 4; its complete proof is in the paper. The form with one sequence also follows from the examples of the blind reader: his coefficients are at most 1, so his copies for the different conditions can be put on different unit intervals, with v = w = 1 elsewhere. E3: checked by two readers (forward audit and hostile audit, two examples), **no blind reconstruction**; it is on sheet N004 as a remark with these words.
+
+**Fixes.** (E-1) Weights have to be positive (or at least to have positive averages); the first examples vanish on large sets. Applied: the examples on the sheets and in the paper have positive weights. (E-2) "The answer is the opposite" → "it depends on the sequence". (E-3) The example v = 1, a_I = ⟨w⟩_I^(−1/2) needs its w. All applied.
+
+**Changed in this record.** Sheet N005 (head, published version in Section 1, paragraph on arbitrary coefficients), sheet N004 (remark), `paper/five-conditions` (title, abstract and Section 1.1 restricted to coefficients ±1; new Section 8 with Proposition 8.1 and Remark 8.2, complete proofs; not yet read by a paper auditor), index texts.
+
+**Open as before:** does (T0-1) follow from the other four conditions for a_J = 1? The example for (T0-1) has inf a_J = 0, so a positive answer has to use that the coefficients are bounded below.

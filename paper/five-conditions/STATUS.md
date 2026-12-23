@@ -171,3 +171,4 @@ Run each script with `python3 <script>.py > <script>.txt` from `code/`. `check_t
   p. 926, §5; scripts byte-identical). Awaiting audit 1's confirmation.
 - 2026-12-06 14:15 PT: audit 1 re-review: **PASS** (R1–R4 correct; sharpened Remark 3.4 correct — 27/34 approached, never attained; [CHMPW], [VV]
   accurate; [NV] cited only through [VV]). **FINAL**: both paper audits PASS on the current version (15 pp.).
+- 2026-12-22 16:09 PT: **published version of the source taken into account** (it has arbitrary fixed coefficients a_J > 0): title, abstract and Section 1.1 now say "coefficients ±1"; new Section 8 (Proposition 8.1, Remark 8.2, with complete proofs: the answer depends on the sequence); all other sections unchanged. 17 pp., clean build, `main.tex` md5 ea41d11c71456b37eb115ec38425e89a. The statement of Section 8 is verified (`targets/five-conditions/AUDIT.md`, last section); its text has not been read by a paper auditor.

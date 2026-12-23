@@ -7,7 +7,8 @@
 # A box is finished if it is empty (reasons a-f) or if ONE certificate has [c1,c2] containing its c-interval, r_cert <= r, R_cert >= R on the whole box:
 #   a: v0 > c^n   b: I = kappa_n v0/(2 kappa_{n-1} c) outside [1/n,1]   c: r > 1   d: R < c   e: E rho^{n+2} = (1+w) v0^3 larger than its maximum for given E rho^{n-1}=1, E rho^n = v0, rho <= R
 #   f: v0 > R (impossible because E rho^n <= R E rho^{n-1} = R)
-# In (e) the maximum is bounded by duality: Q(x) = A + B x^{n-1} + C x^n - x^{n+2} >= 0 on [0,R], double zero at xi, zero at R; here Q >= 0 is
+# Reason (e) is also used with the simpler bound E rho^{n+2} <= R^3 E rho^{n-1} = R^3.
+# The maximum in (e) is bounded by duality: Q(x) = A + B x^{n-1} + C x^n - x^{n+2} >= 0 on [0,R], double zero at xi, zero at R; here Q >= 0 is
 # proved again for every polynomial that is used, by exact division: Q = (x-xi)^2 (R-x) S(x) with S having only positive coefficients.
 import sys, re, time, math
 from fractions import Fraction
@@ -47,6 +48,8 @@ class Geo:
         r2 = (1+arb(w1))*arb(v1)**2/((n+2)*s.Vsharp_upper(I2)); R2 = (1+arb(w2))*arb(v2)**2/((n+2)*s.Vflat(I1))
         return lo(r2.sqrt()), up(R2.sqrt())
     def moment_max(s, R, v2):              # upper bound of E rho^{n+2} for rho <= R, E rho^{n-1} = 1, E rho^n <= v2
+        m, t = s.dual(R, v2), up(R**3); return t if m is None or t < m else m
+    def dual(s, R, v2):                    # the bound by duality; None if it is not available
         a, b, d = s.n-1, s.n, s.n+2; Rf = float(R)*(1+1e-14); v = float(v2)
         f = lambda x: x**b+(1-x**a)/(Rf**a-x**a)*(Rf**b-x**b)-v
         if Rf <= 1+1e-9: return None
@@ -87,7 +90,7 @@ def cover(n, certs, tol=2e-4, verbose=True):
             dv, dw, dc = v2-v1, w2-w1, a2-a1
             if dv < .05 and dw < .05:
                 M = G.moment_max(R, v2)
-                if M is not None and (1+arb(w1))*arb(v1)**3 > M: cnt['e'] += 1; continue
+                if (1+arb(w1))*arb(v1)**3 > M: cnt['e'] += 1; continue
             if max(dv, dw, dc) < tol: bad.append((B, float(r), float(R))); 
             if len(bad) > 5: break
             if max(dv, dw, dc) < tol: continue

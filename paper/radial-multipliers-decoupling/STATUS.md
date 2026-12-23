@@ -34,6 +34,8 @@ The paper says this in the abstract, in each of Theorems 1.1–1.5 ("or p < p_c 
 | **Section 6 (d = 3, arbitrary coefficients)** | hostile audits d3_A, d3_B (of a parallel proof), d3_C (of the text on which Section 6 is based); reconstructions d3_A, d3_B and d3_C (d3_C with its own incidence lemma; final 04:06 PT, 22 December); all VALID |
 | Section 7.4, second statement of Theorem 1.3; the common form of Proposition 5.1; the general exponent p_♯ in Sections 4 and 5 | none; written for the paper. Both paper auditors: complete and correct |
 
+*Note, 22 December 2026, 16:11 PT.* The second row of the first table (the range that rests on the two preprints) now has blind reconstructions, too, for d ≥ 4 and for the cone multipliers above the critical order: `blind_reconstruction_B1.md`, `_B2.md`, `_B3.md` in the target folder, level 1; see `AUDIT.md` there, Verdict III. The text of the paper is unchanged.
+
 All statements were read again by both paper auditors. The three additions at the merge named above were read only by the writer.
 
 ## Sources

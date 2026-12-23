@@ -22,6 +22,8 @@ def parts(x,rho,D,c,w,on,mv=None):
         for j in range(i,m): row=row+g[j]*iv((Fr(x['A'][i][j])/2+Fr(x['A'][j][i])/2)*(1 if i==j else 2))
         U=U+row*g[i]
     l=x['l']; U=U+(p_(n-1)-1.)*iv(l[0])+b1*iv(l[1])+(p_(n+2)-(1. if w is None else w))*iv(l[2])+((p_(n)-1.)*iv(l[3]) if mv is None else p_(n)*iv(l[3])+mv)
+    if x.get('mb'):
+        for q,z in zip(g[1:],x['mb']): U=U+q*iv(z)
     if x.get('lc'): U=U+(c-1.)*((p_(n-1)-1.)*iv(x['lc'][0])+b1*iv(x['lc'][1]))
     Bm=x['Bx']; Y=None
     for i in range(m):
@@ -59,7 +61,7 @@ def sigma(x,rho,D,c,w,r):            # numerical choice of sigma (any value >=0 
     for wj,(a,ka) in zip(x.get('w',[]),x.get('wt',[])): t=wj*rho**(a-1.); Y=Y+t*(a*D**ka-ka*D**(ka-1)*(1-D)); S=S-t*ka*D**(ka-1)*(1-D)
     Zm=-x['ga']*b**2; Ym=np.maximum(rho**2/float(r)**2-1,1e-12); best=np.full(rho.shape,1e99); arg=0*rho
     for sg in (S+2*Zm*D/np.maximum(Ym,.003),S+np.sqrt(np.maximum(-Y,0)*4*Zm),0*S,S):
-        sg=np.maximum(sg,0); v=-sg*D+Ym*np.maximum(0,Y+(S-sg)**2/(4*Zm)); k=v<best; best=np.where(k,v,best); arg=np.where(k,sg,arg)
+        sg=np.clip(sg,0,x.get('smax',np.inf)); v=-sg*D+Ym*np.maximum(0,Y+(S-sg)**2/(4*Zm)); k=v<best; best=np.where(k,v,best); arg=np.where(k,sg,arg)
     return arg
 def split(Z,a):
     m_=(Z[:,2*a]+Z[:,2*a+1])/2; P_,Q_=Z.copy(),Z.copy(); P_[:,2*a+1]=m_; Q_[:,2*a]=m_; return np.concatenate([P_,Q_])
@@ -70,10 +72,10 @@ def outside(X,r2,RR,Rf):
     p1,p2,D1=I(X[:,0]),I(X[:,1]),I(X[:,2]); h1=p1/(1.-D1); z=h1*p1-r2; q=(p2.sq()-r2)*RR; return (h1.lo>Rf)|((z.lo>0)&(z.sq().lo>q.hi))
 def refine(X,c_,bad): k0,k1=c_[0][bad]>.5*c_[1][bad],c_[1][bad]>.5*c_[0][bad]; X=X[bad]; return np.concatenate([split(X[k0&~k1],0),split(X[k1&~k0],1),split(split(X[k0&k1],0),1),split(X[~k0&~k1],0)])
 mg=lambda G,k,n:up(np.maximum(np.abs(G.d[k].lo),np.abs(G.d[k].hi))) if k in G.d else np.zeros(n)
-def cells(x,c1,c2,v1,v2,w1,w2,maxcells=60000,stat=None):
-    n=x['n']; r=rlo(n,c1,v2,w1); R=Rhi(n,c2,v1,w2)
+def cells(x,c1,c2,v1,v2,w1,w2,maxcells=60000,stat=None,slab=None):
+    n=x['n']; r,R=slab[:2] if slab else (rlo(n,c1,v2,w1),Rhi(n,c2,v1,w2))
     if r>=1: return True
-    l3=Fr(x['l'][3]); mv=iv(max(-l3*v1,-l3*v2)); ts=x['ts']; X,rf,Rf=grid(r,R,ts,28,12); r2=iv(r*r); RR=iv(R*R)-r2; ym=iv(1/(r*r)); tot=0
+    l3=Fr(x['l'][3]); mv=iv(max(-l3*v1,-l3*v2)+(slab[2] if slab else 0)); ts=x['ts']; X,rf,Rf=grid(r,R,ts,28,12); r2=iv(r*r); RR=iv(R*R)-r2; ym=iv(1/(r*r)); tot=0
     cI,wI=I(iv(c1).lo,iv(c2).hi),I(iv(w1).lo,iv(w2).hi); cm,wm=float(c1+c2)/2,float(w1+w2)/2; cr,wr=float(up(max(cm-cI.lo,cI.hi-cm))),float(up(max(wm-wI.lo,wI.hi-wm))); fac=iv(-4*Fr(x['ga']))
     def U(rho,D,c,w,sg,on):
         i0,Y,S,b=parts(x,rho,D,c,w,on,mv); q=S-I(sg); Y=Y+q.sq()*((b.sq()*fac).inv()); return i0-D*I(sg)+(rho.sq()*ym-1.)*Y.pos()
@@ -98,6 +100,35 @@ def verify_box(x,depth=4,stat=None):
         if k>=depth: return False,'U at c in [%.5f,%.5f], w in [%.5f,%.5f]'%(a,b,s,t)
         if k%2==0: m=(a+b)/2; todo+=[(a,m,s,t,k+1),(m,b,s,t,k+1)]
         else: m=(s+t)/2; todo+=[(a,b,s,m,k+1),(a,b,m,t,k+1)]
+    return True,'ok'
+def slabdata(x):
+    """slab: c1<=c<=c2, v1<=v0<=v2, o1<=w0/v0^3<=o2.  r increases in c,v0,w0/v0^3, and so does R"""
+    n=x['n']; c1,c2,v1,v2,o1,o2=[Fr(z) for z in x['slab']]; c1-=EPS; c2+=EPS; v1-=EPS; v2+=EPS; o1-=EPS; o2+=EPS; wl,wu,wb=o1*v1**3,o2*v2**3,Fr(x['wbar']); l2=Fr(x['l'][2]); assert 2*V.qstar(n)[0]*c1>=v2       # q>=1/2 in the whole slab
+    return c1,c2,v1,v2,rlo(n,c1,v1,wl),Rhi(n,c2,v2,wu),max(l2*(wb-wl),l2*(wb-wu)),wb
+def verify_slab(x,depth=3,stat=None):
+    x=prep_slab(x); ok,msg=matrices(x)
+    if not ok: return False,msg
+    x['ga']=x['gam']; c1,c2,v1,v2,r,R,cw,wb=slabdata(x); todo=[(c1,c2,0)]
+    while todo:
+        a,b,k=todo.pop()
+        if cells(x,a,b,v1,v2,wb,wb,stat=stat,maxcells=60000 if k<depth else 400000,slab=(r,R,cw)): continue
+        if k>=depth: return False,'U at c in [%.5f,%.5f]'%(a,b)
+        m=(a+b)/2; todo+=[(a,m,k+1),(m,b,k+1)]
+    return True,'ok'
+def prep_slab(x):
+    n,m=x['n'],len(x['pw']); x=dict(x); x['Bx']=[[(Fr(x['B'][i][j])+Fr(x['B'][j][i]))/2 for j in range(m)] for i in range(m)]; assert all(k>=0 for k in x['k']) and all(z>=0 for z in x.get('w',[])) and x['gam']<0; x['ga']=x['gam']; return x
+def verify_band(x,depth=3,stat=None):
+    """band: c1<=c<=c2 and all v0>=1, w0>=wl for which r(c,v0,w0)>=r and R(c,v0,w0)<=R.  g_i=rho^q_i-1; extra terms mb.g+m0 (indices 2..m) with the bordered matrix [A',mb/2;mb/2,m0]>0 for k=0; l3,l4>=0"""
+    n,m=x['n'],len(x['pw']); x=prep_slab(x); assert x['pw'][0]==n-1 and x['l'][2]>=0 and x['l'][3]>=0 and x['wl']>=1; ok,msg=matrices(x)
+    if not ok: return False,msg
+    Am=[[(Fr(x['A'][i][j])+Fr(x['A'][j][i]))/2 for j in range(1,m)] for i in range(1,m)]; mb=[Fr(z) for z in x['mb']]; m0=Fr(x['m0'])
+    if not posdef([Am[i]+[mb[i]/2] for i in range(m-1)]+[[z/2 for z in mb]+[m0]]): return False,'bordered matrix'
+    x['ga']=x['gam']; c1,c2,r,R=[Fr(z) for z in x['band']]; c1-=EPS; c2+=EPS; cw=m0+Fr(x['l'][2])*(1-Fr(x['wl'])); todo=[(c1,c2,0)]      # l3(rho^(n+2)-wl)=l3(rho^(n+2)-1)+l3(1-wl); l4(rho^n-1): v1=v2=1
+    while todo:
+        a,b,k=todo.pop()
+        if cells(x,a,b,Fr(1),Fr(1),Fr(1),Fr(1),stat=stat,maxcells=60000 if k<depth else 400000,slab=(r,R,cw)): continue
+        if k>=depth: return False,'U at c in [%.5f,%.5f]'%(a,b)
+        t=(a+b)/2; todo+=[(a,t,k+1),(t,b,k+1)]
     return True,'ok'
 # ---- one-sided certificates
 def Un(x,rho,D,c,on,ym,smooth=0):       # U=I0-S D+Ym*(Y)_+ ;  smooth=1: Y>=0 is known, smooth=-1: Y<0 is known
