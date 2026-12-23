@@ -51,13 +51,13 @@
 
 \title[Maximal self-avoiding paths]{Maximal self-avoiding paths in random environments: a reduction and a stretched-exponential count}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
-\date{Version 1.1, 21 December 2026}
+\date{Version 1.2, 22 December 2026}
 
 \subjclass[2020]{Primary 60K35; Secondary 82B43, 60K37}
 \keywords{last-passage percolation, self-avoiding paths, maximal paths, site percolation, multi-valued map principle, van den Berg--Kesten inequality}
 
 \begin{abstract}
-Duminil-Copin, Kesten, Nazarov, Peres and Sidoravicius proved that in directed last-passage percolation on $\Z^d$ with i.i.d.\ weights taking finitely many values, there are more than $2^{\delta n}$ maximal paths of length $n$ outside an event of probability at most $e^{-\delta n}$, and they wrote that the theorem very likely generalizes to self-avoiding paths. We do not prove this for any law of the weights; we prove a reduction and a weak form of it. Normalise the weights so that their smallest value is $0$ and their largest value is $1$, let $q$ be the probability of the value $1$, and let $\theta_d(q)$ be the probability that the origin lies in an infinite cluster of Bernoulli site percolation with parameter $q$. We show that the maximal weight $M_n$ of a self-avoiding path of $n$ steps from the origin satisfies $\Prob(M_n\le n+1-m)\le(1-\theta_d(q))^m$ for all $m$ and $n$; the proof applies the van den Berg--Kesten inequality to disjoint closed cutsets. Consequently, whenever $\theta_d(q)>0$, the exponential count for self-avoiding paths is equivalent to the corresponding statement for open self-avoiding paths in site percolation, and so depends on the law only through $q$. In dimension two and for every law with $q\ge0.99$ we show that there are more than $2^{t_n}$ maximal self-avoiding paths, with $t_n=c\sqrt n/\ln n$, outside an event of probability at most $e^{-3t_n}$, where $c$ is the gap between the two largest values. The main input is that, if the origin lies in the infinite cluster, there are at least $2^{n/100}$ open self-avoiding paths of $n$ steps from the origin, except with probability at most $e^{-n/400}$. We also record which steps of the directed proof transfer, explicit configurations in which its local surgery fails for self-avoiding paths, and a reduction of the remaining gap to counting open paths in large finite regions enclosed by closed sites. The exponential count remains open for every law of the weights.
+Duminil-Copin, Kesten, Nazarov, Peres and Sidoravicius proved that in directed last-passage percolation on $\Z^d$ with i.i.d.\ weights taking finitely many values, there are more than $2^{\delta n}$ maximal paths of length $n$ outside an event of probability at most $e^{-\delta n}$, and they wrote that the theorem very likely generalizes to self-avoiding paths. We do not prove this for any law of the weights; we prove a reduction and a weak form of it. Normalise the weights so that their smallest value is $0$ and their largest value is $1$, let $q$ be the probability of the value $1$, and let $\theta_d(q)$ be the probability that the origin lies in an infinite cluster of Bernoulli site percolation with parameter $q$. We show that the maximal weight $M_n$ of a self-avoiding path of $n$ steps from the origin satisfies $\Prob(M_n\le n+1-m)\le(1-\theta_d(q))^m$ for all $m$ and $n$; the proof applies the van den Berg--Kesten inequality to disjoint closed cutsets. Consequently, whenever $\theta_d(q)>0$, the exponential count for self-avoiding paths is equivalent to the corresponding statement for open self-avoiding paths in site percolation, and so depends on the law only through $q$. In dimension two and for every law with $q\ge0.99$ we show that there are more than $2^{t_n}$ maximal self-avoiding paths, with $t_n=c\sqrt n/\ln n$, outside an event of probability at most $e^{-3t_n}$, where $c$ is the gap between the two largest values. The main input is that, if the origin lies in the infinite cluster, there are at least $2^{n/100}$ open self-avoiding paths of $n$ steps from the origin, except with probability at most $e^{-n/400}$. We also record which steps of the directed proof transfer, explicit configurations in which its local surgery fails for self-avoiding paths, and a reduction of the remaining gap to counting open paths in large finite regions enclosed by closed sites. After this paper was written, the exponential count was proved in every dimension and for every law with finite support.
 \end{abstract}
 
 \maketitle
@@ -85,7 +85,7 @@ Every path in $\SAW_n$ has $n+1$ sites, so an affine change $\omega\mapsto a\ome
 Is there $\delta>0$ such that $\Prob\big(|\Pimax^{(n)}|\le2^{\delta n}\big)\le e^{-\delta n}$ for all sufficiently large $n$?
 \end{question}
 
-We say that $\nu$ satisfies \QQ{} if the answer is yes. We do not know the answer for any law $\nu$.
+We say that $\nu$ satisfies \QQ{} if the answer is yes. We do not answer the question for any law $\nu$. After this paper was written, \QQ{} was proved for every $d\ge2$ and every $\nu$: in \cite{NMSP} for $d=2$ and for $q$ below the critical probability of site percolation on $\Z^d$, and in \cite{NMSPd} in the other cases.
 
 \smallskip
 \emph{Top weights and percolation.} Call a site $z$ \emph{open} if $\omega_z=1$ and \emph{closed} otherwise. Open sites form Bernoulli site percolation with parameter $q$; let $C(0)$ be the open cluster of the origin ($C(0)=\emptyset$ if $0$ is closed), $\theta_d(q):=\Prob(|C(0)|=\infty)$, and let $N_n$ be the number of open paths in $\SAW_n$, that is, of paths all of whose $n+1$ sites are open. Since
@@ -165,7 +165,7 @@ In first-passage percolation, a minimisation problem without a constraint on the
 The results of Section~\ref{sec:transfer} are routine transfers of \cite{DKNPS}. Theorem~\ref{thm:B}(a) is proved with the van den Berg--Kesten inequality \cite{BK85} applied to disjoint closed cutsets, a standard device; its combination with the transfer of \cite[Lemma~10]{DKNPS} gives Theorem~\ref{thm:B}(b). Theorems~\ref{thm:A} and~\ref{thm:C}, the surgery lemmas and examples of Section~\ref{sec:surgery}, and the obstructions of Section~\ref{sec:obstructions} are new as far as we can tell, but each of them is modest.
 
 \subsection{Scope}\label{subsec:scope}
-Question~\ref{q:Q1} remains open for every law $\nu$: for no $d\ge2$ and no non-degenerate law with finite support do we prove that there are $2^{\delta n}$ maximal self-avoiding paths outside an event of probability $e^{-\delta n}$. What we prove is (i) a reduction: when the top weight percolates, \QQ{} is equivalent to the percolation statement \Sat{}, which depends on the law only through $q$ (Theorem~\ref{thm:B}); (ii) a weak form of \QQ{} in dimension two for $q\ge0.99$, with $2^{c_\Theta\sqrt n/\ln n}$ maximal paths and failure probability $e^{-3c_\Theta\sqrt n/\ln n}$ (Theorem~\ref{thm:A}), based on \Sat{} on the infinite cluster and \Sat{} with the rate $e^{-2\sqrt n}$ (Theorem~\ref{thm:C}); (iii) transfers of parts of \cite{DKNPS}, examples, and obstructions to other parts. \Sat{} itself holds for $q<p_c^{\mathrm{site}}(\Z^d)$ (Remark~\ref{rem:subcritical}), where $\theta_d(q)=0$ and Theorem~\ref{thm:B}(b) does not apply; it is open for every $q>p_c^{\mathrm{site}}(\Z^d)$. All results concern the point-to-anywhere problem; we do not consider maximal self-avoiding paths with a prescribed endpoint.
+We do not answer Question~\ref{q:Q1} for any law $\nu$ (for the later answer see Section~\ref{subsec:question}): for no $d\ge2$ and no non-degenerate law with finite support do we prove that there are $2^{\delta n}$ maximal self-avoiding paths outside an event of probability $e^{-\delta n}$. What we prove is (i) a reduction: when the top weight percolates, \QQ{} is equivalent to the percolation statement \Sat{}, which depends on the law only through $q$ (Theorem~\ref{thm:B}); (ii) a weak form of \QQ{} in dimension two for $q\ge0.99$, with $2^{c_\Theta\sqrt n/\ln n}$ maximal paths and failure probability $e^{-3c_\Theta\sqrt n/\ln n}$ (Theorem~\ref{thm:A}), based on \Sat{} on the infinite cluster and \Sat{} with the rate $e^{-2\sqrt n}$ (Theorem~\ref{thm:C}); (iii) transfers of parts of \cite{DKNPS}, examples, and obstructions to other parts. \Sat{} itself holds for $q<p_c^{\mathrm{site}}(\Z^d)$ (Remark~\ref{rem:subcritical}), where $\theta_d(q)=0$ and Theorem~\ref{thm:B}(b) does not apply; for $q\ge p_c^{\mathrm{site}}(\Z^d)$ it was proved later \cite{NMSP,NMSPd}. All results concern the point-to-anywhere problem; we do not consider maximal self-avoiding paths with a prescribed endpoint.
 
 \subsection{Organisation}
 Section~\ref{sec:prelim} collects notation and tools. Section~\ref{sec:transfer} contains the transfers from \cite{DKNPS}, Section~\ref{sec:thmB} the proof of Theorem~\ref{thm:B}, Section~\ref{sec:thmC} the proof of Theorem~\ref{thm:C}, and Section~\ref{sec:thmA} the proof of Theorem~\ref{thm:A}. Sections~\ref{sec:surgery}--\ref{sec:gap} contain the supporting results described above, and Section~\ref{sec:open} lists open questions.
@@ -851,9 +851,9 @@ Two or three holes can thus force a unique longest path. For the $5\times5$ box 
 \section{Open questions}\label{sec:open}
 
 \begin{enumerate}[label=\textup{\arabic*.}]
-\item Question~\ref{q:Q1} is open for all $\nu$ and $d\ge2$; by Theorem~\ref{thm:B} it is equivalent to \Sat{} if $\theta_d(q)>0$.
-\item \Sat{} is open for every $q>p_c^{\mathrm{site}}(\Z^d)$ and every $d\ge2$; for $q<p_c^{\mathrm{site}}(\Z^d)$ it holds (Remark~\ref{rem:subcritical}). In dimension two and for $q\ge0.99$ it is equivalent to (Conf), and it would follow from (Fat) (Proposition~\ref{prop:B8}); the core case is (NM).
-\item Can the rate $e^{-2\sqrt n}$ in Theorem~\ref{thm:C}(c) be improved to an exponential rate? This is \Sat{} for $q\ge0.99$, and it would give \QQ{} for every law with $q\ge0.99$ in dimension two.
+\item Question~\ref{q:Q1} was open for all $\nu$ and $d\ge2$ when this paper was written; the answer is yes in all cases \cite{NMSP,NMSPd}. By Theorem~\ref{thm:B} the question is equivalent to \Sat{} if $\theta_d(q)>0$.
+\item \Sat{} holds for every $d\ge2$ and every $q\in(0,1)$: see Remark~\ref{rem:subcritical} for $q<p_c^{\mathrm{site}}(\Z^d)$ and \cite{NMSP,NMSPd} for the other $q$. Hence (Conf) holds in dimension two for $q\ge0.99$ (Proposition~\ref{prop:B8}). We do not know whether (Fat) and (NM) are true.
+\item The rate $e^{-2\sqrt n}$ in Theorem~\ref{thm:C}(c) can be improved to an exponential rate: this is \Sat{} for $q\ge0.99$ in dimension two, which is proved in \cite{NMSP}.
 \item We have not considered maximal self-avoiding paths with a prescribed endpoint.
 \end{enumerate}
 
@@ -920,6 +920,16 @@ J. Amer. Statist. Assoc. \textbf{58} (1963), no.~301, 13--30.
 \bibitem[Iva26]{Iva26}
 Curated by Paata Ivanisvili,
 \emph{Exponentially many maximal paths in directed last-passage percolation with countable or unbounded weights},
+companion preprint, 2026.
+
+\bibitem[Iva26b]{NMSP}
+Curated by Paata Ivanisvili,
+\emph{On the number of maximal self-avoiding paths},
+companion preprint, 2026.
+
+\bibitem[Iva26c]{NMSPd}
+Curated by Paata Ivanisvili,
+\emph{The number of maximal self-avoiding paths in every dimension},
 companion preprint, 2026.
 
 \bibitem[Jac23]{Jac23}

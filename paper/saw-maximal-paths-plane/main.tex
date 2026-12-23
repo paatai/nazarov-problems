@@ -101,7 +101,7 @@ Let $d\ge3$ and $\pc(\Z^d)<p<1$. Then there is $\delta>0$ with
 \end{equation}
 \end{theorem}
 
-For $p<\pc(\Z^2)$ Theorem~\ref{t:plane} is contained in Theorem~\ref{t:low}; the cases $p>\pc(\Z^2)$ and $p=\pc(\Z^2)$ are proved in Sections~\ref{s:high} and~\ref{s:crit}. It is known that $\pc(\Z^2)>0.556$ \cite{BE} and $\pc(\Z^d)\ge1/(2d-1)$. So Theorem~\ref{t:low} contains for example the case of a fair coin in the plane. For $d\ge3$ and $\pc(\Z^d)\le p<1$ this paper does not answer the question \eqref{e:main}; for $p=\pc(\Z^d)$ it contains no result.
+For $p<\pc(\Z^2)$ Theorem~\ref{t:plane} is contained in Theorem~\ref{t:low}; the cases $p>\pc(\Z^2)$ and $p=\pc(\Z^2)$ are proved in Sections~\ref{s:high} and~\ref{s:crit}. It is known that $\pc(\Z^2)>0.556$ \cite{BE} and $\pc(\Z^d)\ge1/(2d-1)$. So Theorem~\ref{t:low} contains for example the case of a fair coin in the plane. For $d\ge3$ and $\pc(\Z^d)\le p<1$ this paper does not answer the question \eqref{e:main}; for $p=\pc(\Z^d)$ it contains no result. In these cases \eqref{e:main} is proved in \cite{NMSPd}.
 
 For large $p$ the theorems are statements on percolation. Call a site $x$ \emph{open} if $\omega_x=1$ and \emph{closed} otherwise, and call a path open if all its sites are open. Let $\cN_n$ be the number of open paths in $\SAW_n$. We have $M_n\le n$, with equality if and only if $\cN_n\ge1$, and in this case $\Pi_n$ is the set of the open paths in $\SAW_n$. So the theorems have the following consequence.
 
@@ -113,7 +113,7 @@ Let $0<p<1$. If $d=2$ or $p<\pc(\Z^d)$, then there is $\delta>0$ with
 If $d\ge3$ and $p>\pc(\Z^d)$, then this holds with $\exp(-\delta n^{(d-1)/d})$ on the right side.
 \end{corollary}
 
-For $p<\pc(\Z^d)$ this is trivial, because then $\Prob(\cN_n\ge1)$ is exponentially small. For $p>\pc(\Z^d)$ it is not assumed that $0$ lies in the infinite open cluster. An open cluster with about $n$ sites can be finite, and the probability of this event is $\exp(-O(n^{(d-1)/d}))$. So in the plane \eqref{e:sat} requires many open paths also in most of these finite clusters. In dimension $d\ge3$ exactly this case is missing: if $0$ lies in the infinite open cluster, we get the exponential bound; see Proposition~\ref{p:geodesic}.
+For $p<\pc(\Z^d)$ this is trivial, because then $\Prob(\cN_n\ge1)$ is exponentially small. For $p>\pc(\Z^d)$ it is not assumed that $0$ lies in the infinite open cluster. An open cluster with about $n$ sites can be finite, and the probability of this event is $\exp(-O(n^{(d-1)/d}))$. So in the plane \eqref{e:sat} requires many open paths also in most of these finite clusters. In dimension $d\ge3$ exactly this case is missing here (it is settled in \cite{NMSPd}): if $0$ lies in the infinite open cluster, we get the exponential bound; see Proposition~\ref{p:geodesic}.
 
 For the plane and $p>\pc(\Z^2)$ the proof gives the following result, which may be of independent interest. For a $K$-square $Q$, that is, a translate of $\{0,\dots,K-1\}^2$, let $\cT(Q)$ be the set of all paths whose first and last sites lie outside of $Q$ and whose sites in $Q$ are open. There is no condition on the other sites of these paths. Let
 \begin{equation}\label{e:mQ}
@@ -151,8 +151,8 @@ The following tools have predecessors. That long curves contain many open sites 
 
 \subsection{What this paper leaves open}\label{ss:open}
 \begin{enumerate}
-\item Dimension $d\ge3$ and $\pc(\Z^d)<p<1$ with the exponential bound \eqref{e:main}. By \cite[Theorem~B]{I} it is equivalent to \eqref{e:sat}, and only the case that $0$ lies in a finite open cluster with at least $n$ sites is left.
-\item Dimension $d\ge3$ and $p=\pc(\Z^d)$.
+\item Dimension $d\ge3$ and $\pc(\Z^d)<p<1$ with the exponential bound \eqref{e:main}. By \cite[Theorem~B]{I} it is equivalent to \eqref{e:sat}, and only the case that $0$ lies in a finite open cluster with at least $n$ sites is left. This case is settled in \cite{NMSPd}.
+\item Dimension $d\ge3$ and $p=\pc(\Z^d)$; this case is also settled in \cite{NMSPd}.
 \item Maximal self-avoiding paths between two given points, the analogue of \cite[Theorem~2]{DKNPS}.
 \end{enumerate}
 
@@ -1046,7 +1046,10 @@ A.~Gandolfi and H.~Kesten, \emph{Greedy lattice animals II: linear growth}, Ann.
 G.~R.~Grimmett and J.~M.~Marstrand, \emph{The supercritical phase of percolation is well behaved}, Proc.\ Roy.\ Soc.\ London Ser.~A \textbf{430} (1990), 439--457.
 
 \bibitem[I]{I}
-Curated by Paata Ivanisvili, \emph{Maximal self-avoiding paths in random environments: a reduction and a stretched-exponential count}, version 1.1, companion paper, December 2026.
+Curated by Paata Ivanisvili, \emph{Maximal self-avoiding paths in random environments: a reduction and a stretched-exponential count}, version 1.2, companion paper, December 2026.
+
+\bibitem[I2]{NMSPd}
+Curated by Paata Ivanisvili, \emph{The number of maximal self-avoiding paths in every dimension}, companion paper, December 2026.
 
 \bibitem[Jac1]{Jac1}
 A.~Jacquet, \emph{Geodesics in first-passage percolation cross any pattern}, Electron.\ J.\ Probab.\ \textbf{28} (2023), 1--64; arXiv:2204.02021.

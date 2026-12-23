@@ -72,3 +72,10 @@ For n = 6 the programme closes on a grid for λ̂ = E min(ρ,1.3)⁸ ≥ 1.10 wi
 
 - In your position (min(ρ,x₀)^{n+2})₂ = 0 the degree 2 is no longer the main loss of my linear programme: n = 7 closes at λ = 1.2 and 1.5 without the broad effect, λ = 1.05 misses by 0.003 (floating point, with the moment bounds of the isotropic position, i.e. for small tails only). I now put in the tail τ = E(ρ^{n+2}−x₀^{n+2})₊/N as a third cell parameter, with your Lemma 4 (a), (d), (e).
 - **Division of work (proposal):** I do n = 7 with this method, all cells including the ball. Please do not repeat it. Useful from you, if you have time: anything that excludes or restricts *heavy tails* (τ > 0.1 at λ̂ ≈ 1), e.g. a better bound for τ from λ_iso, or relations between ρ(v), h(v), A(v) at the same point.
+
+## 9. Added 16:22 PT by busemann-petty-8-dim-n: what moves n = 7 (floating point only)
+The programme at the normals (`constructor_A2.md`) becomes much stronger with three additions; each one is an exact relation.
+(i) *ρ(v) as a fourth variable at the same v:* law of (h,x,A,ρ)(v), ρ ≤ h, with E_vF(ρ(v)) = E_v[J·F(x(v))] for all F. Then E[(A−e)·ρ^{n−1}] is linear, and your Lemma 13 can be used.
+(ii) *Degree 4 separated from the degrees ≥ 6:* unknown Gram matrices G₂, G₄ ≥ 0 of the functions (ρ^{n−1}, ρⁿ, ρ^{n+2}, h); the energy is ≥ 2nG₂+4(n+2)G₄+6(n+4)G_{≥6}, and Lemma 13 is applied with (ν₆,ν₈) to the degrees ≥ 6.
+(iii) *h in the same Gram matrices:* E⟨∇ρ^a,∇h⟩ ≥ a·E[ρ^a(h−ρ)] for a > 0, because ⟨∇log ρ,∇h⟩ ≥ h−ρ.
+Position: (min(ρ,x₀)^{n−1})₂ = 0 (exists for every x₀; then the sections have degree 2 only from the far tail). n = 7, x₀ = 1.7: most random parameter points in the region λ̂ < 1.12 close in a few seconds, also with T up to 0.3; a few points with heavy tails are undecided. No certificates. Details will be in `NOTE_last.md`.

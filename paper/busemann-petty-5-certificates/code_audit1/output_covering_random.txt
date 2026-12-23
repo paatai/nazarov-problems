@@ -1,0 +1,8 @@
+n =  5: c <= 1.5062, 400000 random points, 45775 not excluded by the a priori bounds and (E2), 0 of them without a certificate; elements of C_n that occur: 147 of 150
+n =  6: c <= 1.5864, 400000 random points, 42780 not excluded by the a priori bounds and (E2), 0 of them without a certificate; elements of C_n that occur: 121 of 124
+n =  7: c <= 1.6554, 400000 random points, 40504 not excluded by the a priori bounds and (E2), 0 of them without a certificate; elements of C_n that occur: 149 of 152
+n =  8: c <= 1.7152, 400000 random points, 38187 not excluded by the a priori bounds and (E2), 0 of them without a certificate; elements of C_n that occur: 197 of 204
+n =  9: c <= 1.7676, 400000 random points, 36245 not excluded by the a priori bounds and (E2), 0 of them without a certificate; elements of C_n that occur: 222 of 226
+n = 10: c <= 1.8138, 400000 random points, 34603 not excluded by the a priori bounds and (E2), 0 of them without a certificate; elements of C_n that occur: 108 of 113
+n = 11: c <= 1.8548, 400000 random points, 33064 not excluded by the a priori bounds and (E2), 0 of them without a certificate; elements of C_n that occur: 112 of 114
+n = 12: c <= 1.8914, 400000 random points, 32068 not excluded by the a priori bounds and (E2), 0 of them without a certificate; elements of C_n that occur: 126 of 128

@@ -15,6 +15,9 @@ V=V3.V; TOL=Fr(1,10**9)
 def Alo(n,c,v): return v*v/((n+2)*V.Tmax_up(n,V.qstar(n)[0]*c/v))          # lower bound for r^2/o on [c,..)x[v,..)
 @lru_cache(maxsize=None)
 def Bhi(n,c,v): v=min(v,2*V.qstar(n)[1]*c); return v*v/((n+2)*V.Tmin_lo(n,min(V.qstar(n)[1]*c/v,V.gmax(n))))    # upper bound for R^2/o on (..,c]x(..,v]; v0<=2q*c always
+def chord(n,ca,cb,va,vb):
+    """w0<=(R^2+Rr+r^2)v0-Rr(R+r): convexity of rho^3 on [r,R] and the probability measure rho^(n-1)dsigma with the mean v0.  With r^2>=o a^2, R^2<=o b^2 this is an upper bound for o"""
+    a,b=V.isq(Alo(n,ca,va)),V.isq(Bhi(n,cb,vb),True); return max(Fr(0),((a*a+a*b+b*b)*vb-va**3)/(a*b*(a+b)))**2
 def items(n,dr):
     out=[]
     for f in sorted(glob.glob(os.path.join(dr,'corner_n%d*.json'%n))): x=json.load(open(f)); out.append(('near',Fr(1),Fr(x['c0']),Fr(x['wm'])))
@@ -35,7 +38,7 @@ def ointervals(n,It,ca,cb,va,vb):
 def gaps(n,It,ca,cb,va,vb,wmax):
     """uncovered o-intervals over the cell"""
     if va>cb**n or va>=2*V.qstar(n)[1]*cb or vb<V.qstar(n)[0]*ca/V.gmax(n): return []
-    end=min(1/Alo(n,ca,va),Fr(wmax)/va**3); x=Fr(1); G=[]
+    end=min(1/Alo(n,ca,va),Fr(wmax)/va**3,chord(n,ca,cb,va,vb)); x=Fr(1); G=[]
     if end<=1: return []
     for a,b in ointervals(n,It,ca,cb,va,vb):
         if a>x: G.append((x,min(a,end)))

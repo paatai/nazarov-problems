@@ -1,3 +1,5 @@
+**Text change after Version 2.2 (16:21 PT, 22 December 2026).** Section 1: credit for the first of the four questions (a bump on only one weight): an example of Muckenhoupt, published in 1999 by Cruz-Uribe and Pérez, Section 4, answers it by duality; one sentence and one reference added. No theorem, proof or number of a statement changed; the new sentence was not read by the paper auditors. `main.tex` md5 52d952ed7169498d76e674073b77a684, `main.pdf` md5 627d7ee456a5ddbd2c1ceb9ae7b89a91; the md5 values elsewhere in this file belong to earlier versions.
+
 ## Version 2.2 (01:31 PT, 22 December 2026): the one-sided (separated) bump conjecture is proved; the paper stays FINAL
 
 The paragraph on the separated bump conjecture in Section 1, "Scope and novelty", called the conjecture open in the refereed literature and Zhou's proof unchecked. It has now the wording and the references of the sheets N020 and N021 (Y. Zhou; M. Pavlov; the independent proof on the sheet N020); entry [Zho] updated, entries [N020] and [Pav] added. Proposition 1.1 concerns a different question and is not affected. The bibliography runs over to a tenth page.

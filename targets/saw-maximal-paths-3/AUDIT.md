@@ -51,7 +51,7 @@ New as far as we can tell (searches of 22 December 2026 by the constructor, the 
 
 ## Open
 
-- d >= 3, p_c^site(Z^d) <= P(w_0 = max) < 1. For P(max) > p_c^site(Z^d) a weaker form is proved (`targets/saw-maximal-paths-4`); for P(max) = p_c^site(Z^d) neither.
+- (Settled since 22 December 2026, 16:10 PT.) d >= 3, p_c^site(Z^d) <= P(w_0 = max) < 1: `targets/saw-maximal-paths-4`, Part A3 (above p_c^site(Z^d)) and `targets/saw-maximal-paths-5` (at p_c^site(Z^d)). On the new sheet N210 the results of this target are Theorem 5 and case (A) of Theorem 1.
 - The point-to-point version; explicit constants.
 
 ## Not recorded on the sheet

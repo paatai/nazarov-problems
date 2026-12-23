@@ -5534,13 +5534,14 @@ problems:
   year: 2003
   literature_status: UNCLEAR
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — solved in the following sense: (a) a proof of Beurling''s theorem by constructive function theory for arbitrary sequences (inequalities of Bernstein and Remez, Taylor''s formula); (b) a quantitative version for arbitrary sequences, an inequality between two level sets: let E_n(f) ≤ exp(−λ_n) be the distance of f to the polynomials of degree at most n; if ‖f‖ = 1, E_N(f) ≤ exp(−Λ) and s ≤ Λ, then |{|f| ≤ exp(−Λ)}| is at most about |{|f| ≤ exp(−s)}|^(Λ/s) in the natural normalization. It contains Theorem A of the source with a rate, has the order of Theorem B of part I for regular sequences, and is two-sided there: the largest level set decreases like exp(−Λ/Λ_*), where S(Λ_*) = const and S(Λ) = Σ min(λ_n, Λ, n)/n². For irregular sequences and small level sets no matching lower bound is claimed.'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved in the following sense: (a) a proof of Beurling''s theorem by constructive function theory for arbitrary sequences (inequalities of Bernstein and Remez, Taylor''s formula); (b) a quantitative version for arbitrary sequences, an inequality between two level sets: let E_n(f) ≤ exp(−λ_n) be the distance of f to the polynomials of degree at most n; if ‖f‖ = 1, E_N(f) ≤ exp(−Λ), s ≤ Λ, 0 < ε ≤ 1, and if |{|f| ≤ exp(−s)}| ≤ h/4 for the unit of length h = min(1, εs/(4N)), then |{|f| ≤ exp(−Λ)}|/h is at most about (|{|f| ≤ exp(−s)}|/h)^(Λ/((1+ε)s)); without the unit h the inequality is false. It contains Theorem A of the source with a rate and has the order of Theorem B of part I for regular sequences. It is two-sided for regular sequences (the upper bound there is known in substance): the largest level set decreases like exp(−Λ/Λ_*), where S(Λ_*) = const and S(Λ) = Σ min(λ_n, Λ, n)/n². For the Bernstein classes of the source, E_n(f) ≤ exp(−βn) along an arbitrary sequence of degrees n_j, the largest level sets are bounded from both sides by recursions of the same form. Explicitly, let M_j be the largest measure of {|f| ≤ exp(−βn_j)}: then log(1/M_j) = n_j^(1+o(1)) if n_{j+1} ≤ n_j^γ for a fixed γ (for example n_j = j!), and log(1/M_j) is known up to a bounded shift of the index j for very large gaps. In general the two recursions do not determine log(1/M_j) up to a factor. Not covered: irregular sequences with slower approximation, and the exact constants. The source does not define "sharp form".'
   openness_file: catalog/openness/E1_uncertainty.md
-  papers: [beurling-constructive-sharp]
+  papers:
+  - beurling-constructive-sharp
   target: beurling-sharp
   progress: full
   result: solved
-  short_title: 'Constructive proof and a quantitative form of Beurling''s theorem'
+  short_title: 'Beurling''s quasianalyticity theorem: constructive proof for all sequences; quantitative form, two-sided for regular sequences; for Bernstein classes, bounds from both sides by recursions of the same form'
   keywords:
   - quasianalytic functions
   - Beurling theorem

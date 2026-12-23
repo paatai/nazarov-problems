@@ -28,8 +28,9 @@
 \textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction); solved in the following sense --- a proof of Beurling's theorem by constructive methods, for arbitrary sequences,
 and a quantitative version, for arbitrary sequences, that contains Theorem~A of the source with a rate, has the order of Theorem~B of part~I for
-regular sequences, and is two-sided for regular sequences; two-sided bounds for small level sets and irregular sequences are not claimed --- see the
-section \emph{Our progress} below.
+regular sequences, and is two-sided for regular sequences. For the Bernstein classes of the source ($E_n(f)\le e^{-\beta n}$ along an arbitrary sequence of
+degrees $n_j$) the largest level sets are bounded from both sides by recursions of the same form; explicitly, their measure is $\exp(-n_j^{1+o(1)})$ if $n_{j+1}\le n_j^\gamma$ with a
+fixed $\gamma$. For other irregular sequences two-sided bounds for small level sets are not claimed --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -76,7 +77,8 @@ verified (passed hostile audit and blind reconstruction)
 \smallskip\noindent \textbf{Answer.} The two requests of \cite[\S6.1]{BNS} are answered in the following sense. (a) The ``if'' part of Beurling's theorem has a short proof, for arbitrary
 sequences, that uses only Bernstein's inequality, Taylor's formula and Remez's inequality; the ``only if'' part follows from a convolution of indicator functions of intervals. (b) An inequality between two level sets, valid for
 arbitrary sequences, gives a quantitative version. It contains \cite[Theorem~A]{BNS}, with a rate; for regular sequences it has the order of
-\cite[Theorem~B]{NSV}, and there it is two-sided.
+\cite[Theorem~B]{NSV}, and there it is two-sided. For the Bernstein classes of \cite{BNS}, that is, for $E_n(f)\le e^{-\beta n}$ along an arbitrary sequence of degrees
+$n_j$, it leads to bounds from both sides for the largest level sets, by recursions of the same form (Theorem~5). The source does not define ``sharp form''.
 
 \smallskip\noindent\emph{Setting.} We work on the circle $\mathbb T=\R/2\pi\Z$. Here $E_n(f)$ is the error of best uniform approximation of
 $f\in C(\mathbb T)$ by trigonometric polynomials of degree at most $n$, $\|\cdot\|$ is the maximum norm and $|E|$ is Lebesgue measure. Let $n_0\ge1$ be
@@ -110,15 +112,37 @@ $\Lambda\ge\Lambda_0$. Hence $1=\|f\|\le(C/|E|)^{C\Lambda_0}\sup_E|f|$ for all m
 \end{itemize}
 \textbf{Theorem 4 (two very different degrees).} There is an absolute constant $c>0$ with the following property. Let $\|f\|=1$, $0<\beta\le1$, $n,n'\ge1$,
 $5\le\ell\le2n$, $\beta n'\le\ell'\le2n'$, $\ell'\ge8\ell$, $E_{n'}(f)\le e^{-\ell'}$, $m=|L_\ell(f)|$, $m'=|L_{\ell'}(f)|$. If $0<m\le c\beta^2$ and
-$m'>0$, then $\log\frac1{m'}\ge c\beta\min\bigl(\frac{n'}n,m^{-1/2}\bigr)\log\frac1m$.
+$m'>0$, then
+\[
+\log\frac1{m'}\ge c\beta\min\Bigl(\frac{n'}n,m^{-1/2}\Bigr)\log\frac1m\qquad\text{and}\qquad\log\frac1{m'}\ge c\beta\min\Bigl(\frac{n'}n,\frac1m\Bigr).
+\]
+
+\textbf{Theorem 5 (Bernstein classes).} Let $0<\beta\le1$, $n_1\ge480$, $\beta n_1\ge5$, $n_{j+1}\ge8n_j$ for all $j\ge1$, and $R_j=n_{j+1}/n_j$. Let $M_j$ be the largest measure of
+$\{|f|\le e^{-\beta n_j}\}$ over all $f\in C(\mathbb T)$ with $\|f\|=1$ and $E_n(f)\le e^{-\beta n_i}$ for all $n\ge n_i$, $i\ge1$; let $a_j=\log\frac1{M_j}$. Let $b_1=1$,
+$b_{j+1}=R_jb_j$ if $R_j<80e^{b_j}$, and $b_{j+1}=b_j+3+32\beta e^{b_j}$ otherwise. There are an absolute constant $c>0$ and numbers $j_\beta$, $s_\beta$ that depend on $\beta$ only, such that:
+\begin{itemize}
+\item[(a)] $a_j\le b_j$ for all $j$;
+\item[(b)] $a_{j+1}\ge c\beta\min(R_j,M_j^{-1/2})\,a_j$ and $a_{j+1}\ge c\beta\min(R_j,1/M_j)$ for $j\ge j_\beta$;
+\item[(c)] if $n_{j+1}\le n_j^\gamma$ for all large $j$, with a fixed $\gamma$, then $\log\frac1{M_j}=n_j^{1+o(1)}$ as $j\to\infty$;
+\item[(d)] if $R_j\ge80e^{b_j}$ for all $j$, then $b_{j-s_\beta}\le\log\frac1{M_j}\le b_j$ for $j>s_\beta$.
+\end{itemize}
+The functions of $a_j$ and $b_j$ on the right-hand sides agree up to a factor that depends on $\beta$ only, except for $R_j$ between $M_j^{-1/2}$ and $C/M_j$, where they agree up to
+$C_\beta\log R_j$. In general this does not determine $\log\frac1{M_j}$ up to a factor, because errors are exponentiated in the steps with large gaps; for $\beta\le\frac1{30}$ and gaps
+as in (d) even $b_j/a_j\to\infty$. For an arbitrary sequence of degrees along which $E_n(f)\le e^{-\beta n}$ is assumed, one passes to a subsequence with $n_{j+1}\ge8n_j$ and uses the
+example from the proof of (a) for $8\beta$; then (a) holds with constants that depend on $\beta$.
 \end{quote}
 
 \noindent The exponent $p\approx\Lambda/s$ in Theorem~2 is best possible: $|L_s(f)|\approx4e^{-s/(2n)}$ for $f(x)=\cos^{2n}(x/2)$, a trigonometric
-polynomial of degree $n$. With $\lambda_n=\infty$ for $n\ge n_0$, Theorems~1(1) and~3(a) contain Remez's inequality.
+polynomial of degree $n$. The number $h$ is the unit of length in Theorem~2, and it cannot be omitted. Indeed, if $C\Lambda/N\le a\le1$, there is a
+trigonometric polynomial $f$ of degree at most $N$ with $\|f\|=1$, $|f|\le e^{-\Lambda}$ on an arc of length $a$, and $|f|>e^{-1}$ outside an arc of
+length $2a$ (one minus the convolution of the indicator function of an arc with a normalized power of the Fej\'er kernel). Then $|L_\Lambda(f)|\ge a$ and
+$|L_s(f)|\le2a$, so $|L_\Lambda(f)|\le|L_s(f)|^p$ is false if $p\ge2$ and $a<\frac14$. Here $a$ is much larger than $h$. With $\lambda_n=\infty$ for $n\ge n_0$, Theorems~1(1) and~3(a) contain Remez's inequality.
 
 \smallskip\noindent\emph{The interval.} If $f\in C[-1,1]$, then $x\mapsto f(\cos x)$ is an even function on $\mathbb T$ with the same approximation
 errors. A set $B\subset[-1,1]$ and its preimage $\widetilde B$ satisfy $2|B|\le|\widetilde B|\le C|B|^{1/2}$, and the functions in (2), (3) and
-Theorem~3(b) are even. So Theorems~1 and~3 hold for $C[-1,1]$ and algebraic polynomials with other constants, with $[-1,0]$ in (2).
+Theorem~3(b) are even. So Theorems~1 and~3 hold for $C[-1,1]$ and algebraic polynomials with other constants, with $[-1,0]$ in (2). The
+examples for Theorem~5(a) are even as well; if $\mathbb T$ is replaced by $[-1,1]$, then $\log\frac1{M_j}$ lies between $a_j+\log2$ and $2b_j+1$, with the numbers $a_j$, $b_j$ for
+$\mathbb T$. So (c) holds there unchanged.
 
 \smallskip\noindent\emph{Beurling's theorem.} Let $1\ge e_n\downarrow0$ and $\ell_n=\log\frac1{e_n}$. If $\sum\ell_n/n^2=\infty$, then also
 $\sum\min(\ell_n,n)/n^2=\infty$, because each $n$ with $\ell_n>n$ makes the indices in $[n,2n]$ contribute at least $\frac14$. So (1) with $\Lambda=\infty$,
@@ -156,8 +180,31 @@ $\|g\|=1$, $E_n(g)\le e^{-K\lambda_n}$ for $n_0\le n<N_1$, and $|g|\le e^{-K\Lam
 probability of at least $d=\lceil2K\Lambda_1\rceil$ successes in $4d-1$ trials with success probability $\cos^2(x/2)$, a trigonometric polynomial of degree
 $4d-1<N_1$ with $1-T\le e^{-K\Lambda_1}$ for $|x|\le\frac\pi2$ and $T\le(2|x-\pi|)^{2d}$.
 
-\emph{Theorem~4.} We use Theorem~2 with $N=n'$, $\varepsilon=1$ and the levels $\max(\ell,8n'm^{1/2})$ and $\ell'$. Full proofs are in
-\texttt{targets/beurling-constructive} (Theorem~1) and \texttt{targets/beurling-sharp} (Theorems~2--4), file \texttt{constructor\_A.md}.
+\emph{Theorem~4.} We use Theorem~2 with $N=n'$, $\varepsilon=1$ and the levels $s$ and $\ell'$. For the first bound $s=\max(\ell,8n'm^{1/2})$. For the
+second one let $s=\max(\ell,32n'm)$. If $c\le\frac1{256}$, then $5\le s\le\ell'/8\le n'/4$, so $h=s/(4n')\le\frac1{16}$ and $|L_s(f)|\le m\le h/8$. Hence
+$m'\le2h\,4^{-p}\le4^{-p}$ with $p=\frac{\ell'-1}{2(s+2)}\ge\frac{\ell'}{3s}$, and $\frac{\ell'}s\ge\min\bigl(\frac{\beta n'}{2n},\frac\beta{32m}\bigr)$.
+
+\emph{Theorem~5.} (a) Let $\rho_j=e^{-b_j}$ and $f_1(x)=\sin^{2n_1}(x/2)$. If $R_j<80e^{b_j}$, let $f_{j+1}=f_j$. Otherwise let $f_{j+1}=f_j(1-v)$ with the following function $v$. Let
+$K(x)=\bigl(\frac{\sin(qx/2)}{q\sin(x/2)}\bigr)^2$, where $q$ is the largest even integer with $q\le1+12/\rho_j$, let $d=\lfloor\rho_jn_{j+1}/48\rfloor$, and let $v(x)$ be the probability of
+at least $d$ successes in $2d-1$ trials with success probability $K(x)$. This is an even trigonometric polynomial of degree at most $(2d-1)(q-1)\le n_{j+1}/2$ with $0\le v\le1$ and
+$v(\pi)=0$. The probability of at least $d$ successes in $2d-1$ trials with success probability $y$ is at most $4^{d-1}y^d$. As $1-K\le q^2x^2/12$ for all $x$ and
+$K\le(\frac\pi{qx})^2$ for $0<|x|\le\pi$, we obtain $1-v\le\frac14(8|x|/\rho_j)^{2d}$ for all $x$, and $v\le\frac14e^{-d}\le\frac14e^{-\beta n_j}$ for $\rho_j\le|x|\le\pi$. By induction, $f_j$ has
+degree at most $n_j$, $0\le f_j\le1=f_j(\pi)$, and $f_j(x)\le\frac14|x|^{\beta n_j/b_j}$ for $|x|\le\rho_j$; so $f_j\le\frac14e^{-\beta n_j}$ there. If $f_{j+1}=f_j$, this is clear, since
+$n_{j+1}/b_{j+1}=n_j/b_j$. Otherwise it follows from the bound for $1-v$, because $2d(b_{j+1}-b_j-\log8)\ge\beta n_{j+1}$. So $|f_{j+1}-f_j|\le\frac14e^{-\beta n_j}$ on $\mathbb T$, and $f_j$ decreases to
+a function $f$ with $\|f\|=1$, $E_n(f)\le e^{-\beta n_j}$ for $n\ge n_j$, and $|f|\le e^{-\beta n_j}$ for $|x|\le e^{-b_j}$. Hence $M_j\ge2e^{-b_j}$. (b) This is Theorem~4 for
+$\ell=\beta n_j$ and $\ell'=\beta n_{j+1}$, since its bounds do not increase with $m\le M_j$. As $S(\beta n_j)\ge\frac\beta2(j-1)$, (1) gives a lower bound for $a_j$ that depends only on $\beta$ and $j$
+and tends to $\infty$; so $M_j\le c\beta^2$ for $j\ge j_\beta$. (c) The function $\cos^{2n_1}(x/2)$ shows that $a_j\le\beta n_j/(2n_1)$. Let $0<\varepsilon\le\frac12$, let $\nu_1=n_1$, and let $\nu_{k+1}$ be the first
+$n_j\ge R\nu_k$, with a large constant $R=R(\varepsilon,\beta)$. Let $r_k=\nu_{k+1}/\nu_k$, and let $\alpha_k$ be the number $a_j$ with $n_j=\nu_k$. For large $k$ the first bound in Theorem~4, with
+$n=\nu_k$ and $n'=\nu_{k+1}$, gives $\alpha_{k+1}\ge r_k^{1-\varepsilon}\alpha_k$ if $r_k\le e^{\alpha_k/2}$, and $\alpha_{k+1}\ge c\beta e^{\alpha_k/2}\alpha_k$ otherwise. As $\log\nu_{k+1}\le2\gamma\log\nu_k$ for
+large $k$, the quotient $\alpha_k/\log\nu_k$ grows at least by the factor $\frac32$ in every step with large $k$. So the first case holds for all large $k$, and $\alpha_k\ge c'\nu_k^{1-\varepsilon}$. The
+degrees $n_j$ between $\nu_k$ and $\nu_{k+1}$ are smaller than $R\nu_k$. (d) Let $D$ be so large that $c\beta e^D\ge36+D$ and $e^{-D}\le c\beta^2$, and let $s=s_\beta$ be such that $a_j\ge1+D$ for $j>s$. Then
+$a_{j+s}\ge b_j+D$ for all $j\ge1$. This is true for $j=1$; and if it is true for $j$, then $R_{j+s}\ge e^{b_{j+s}}\ge e^{a_{j+s}}$ and (b) give
+$a_{j+s+1}\ge c\beta e^{a_{j+s}}\ge(36+D)e^{b_j}\ge b_{j+1}+D$. For the last statement on $b_j/a_j$ let $j_0=\lfloor1/(15\beta)\rfloor\ge2$. By (2) there is a function as in the theorem that is small on a half
+circle at the first $j_0$ levels; from there on one makes the steps of (a) in this half circle. This gives $a_j\le b_{j-j_0+1}$.
+
+{\raggedright Full proofs of Theorem~1 are in \texttt{targets/beurling-constructive}, file \texttt{constructor\_A.md}. The others are in \texttt{targets/beurling-sharp}: Theorems~2--4 in
+\texttt{constructor\_A.md}, the second bound in Theorem~4 in \texttt{blind\_reconstruction\_S.md}, Theorem~5 in \texttt{blind\_reconstruction\_Q.md} and
+\texttt{audit\_hostile\_Q.md}.\par}
 
 \smallskip\noindent\emph{In which sense this is sharp.}
 (i) \emph{Regular sequences.} Let (R) and (R$'$) hold, and let $M(\Lambda)$ be the supremum of $|L_\Lambda(f)|$ over all admissible $f$. If $S(\Lambda_0)\ge C_A$
@@ -169,7 +216,11 @@ absolute constant. (iii) \emph{All sequences at once.} By (3) the double logarit
 (1) cannot be replaced by a function of $|E|$ of smaller order if the bound is to hold for all sequences.
 For regular sequences Theorem~3(a) is much stronger. (iv) \emph{The yardstick of the source.} The source finds the estimate that follows from Beurling's
 proof essentially weaker than \cite[Theorem~A]{BNS} and \cite[Theorem~B]{NSV}. Theorem~2, together with (1), implies the first of them (by Theorem~4), and for regular
-sequences it gives the order of the second one (Theorem~3(a)). We do not claim that the rate in Theorem~4 is sharp.
+sequences it gives the order of the second one (Theorem~3(a)). (v) \emph{Bernstein classes.} In \cite[Theorem~A]{BNS} only $n_{j+1}/n_j\to\infty$ is assumed. Condition (R) fails for all
+these sequences, but Theorem~5 applies to them. If the gaps are of moderate size, for instance for $n_j=j!$, $n_j=2^{j^2}$ and $n_{j+1}=n_j^2$, then (c) describes the largest level sets. The
+condition in (d) is much stronger than $n_{j+1}/n_j\to\infty$: then $b_j$ depends on $\beta$ and $j$ only, and $e^{b_j}$ lies between two iterated exponentials whose heights are $j$ up to a
+number that depends on $\beta$. By (d) the same is true for $1/M_j$, for such extremely large gaps. For two degrees alone the bounds in Theorem~4 are
+attained up to a factor that depends on $\beta$, for $n'/n$ between $m^{-1/2}$ and $C_\beta/m$ up to a factor $C_\beta\log\frac1m$ (\texttt{targets/beurling-sharp/audit\_hostile\_Q.md}, Proposition~A).
 
 \smallskip\noindent\emph{Credit and novelty.} Theorem~3(a) is known in substance: by Bernstein's inequality an admissible function belongs to a regular
 Denjoy--Carleman class, with Bang degree less than $\Lambda_0$ if $S(\Lambda_0)$ is large, and \cite[Theorem~B]{NSV} applies. Jaye and Mitkovski \cite{JM}
@@ -181,21 +232,24 @@ theorem; the truncation that leads from $\lambda_n$ to $\min(\lambda_n,n)$ occur
 measure, as a factor $\theta\le C|E|^{1/2}$ in an exponent, so that a direct quantitative version bounds $S(\Lambda)$, as far as we see, at best by a multiple
 of $|E|^{-1/2}$. This is much weaker than the first bound in (1). We have not found the following in the literature: a constructive proof of Beurling's theorem
 for arbitrary sequences, the first bound in (1) and its sharpness in the sense of (2) and (3), Theorem~2 with its explicit threshold, the lower bound in
-Theorem~3(b), and the rate in Theorem~4. But we have not seen several works on Bernstein quasianalytic functions that are quoted in \cite[\S1]{BNS}, namely
+Theorem~3(b), the rates in Theorem~4, and Theorem~5. (The examples for Theorem~5(a) are a quantitative form of \cite[Theorem~B]{BNS}. There the sequence of degrees can be chosen, and
+the construction is different; here the sequence is given. The Corollary of \cite[Theorem~A]{BNS} says that $\frac1j\log\log\frac1{m_j}\to\infty$ for the level sets of a single function, of measure $m_j$ at the level of
+$n_j$; this is a qualitative form of the lower bound in~(c). Polynomials like $v$ in the proof of~(a) are known as fast decreasing polynomials, see
+\cite{IT}.) But we have not seen several works on Bernstein quasianalytic functions that are quoted in \cite[\S1]{BNS}, namely
 Beurling's lectures \cite{Beu}, in which Section~7 has the title ``Two remarks on the Bernstein class'', Bernstein's book \cite{Ber26}, Mergelyan's memoir
 \cite[Chapter~VII]{Mer51} and Ple\'sniak's memoir \cite{Ple77}; some of these statements may be contained there.
 
-\smallskip\noindent\emph{What remains.} Two-sided bounds for small level sets and irregular sequences, in particular the sharp rate in Theorem~4;
-the value of the constant in $S(\Lambda_*)=\mathrm{const}$; a proof of Theorem~2 without potential theory; a constructive proof of Beurling's more general
+\smallskip\noindent\emph{What remains.} Two-sided bounds for small level sets and the other irregular sequences, for instance if $\lambda_n/n\to0$; for the Bernstein classes the
+order of $\log\frac1{M_j}$ in general, in particular a bound for $a_{j+1}$ from above in terms of $a_j$; the value of the constant in $S(\Lambda_*)=\mathrm{const}$; a proof of Theorem~2 without potential theory; a constructive proof of Beurling's more general
 theorem, in which polynomials are replaced by functions that are analytic on one side of the interval.
 
 \smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
 
 {\raggedright \smallskip\noindent Audit records: \texttt{targets/beurling-constructive/AUDIT.md} (Theorem~1) and
-\texttt{targets/beurling-sharp/AUDIT.md} (Theorems~2--4).
+\texttt{targets/beurling-sharp/AUDIT.md} (Theorems~2--5).
 
 \smallskip\noindent Paper: Curated by Paata Ivanisvili, \emph{Beurling's quasianalyticity theorem for Bernstein classes: a constructive proof and quantitative forms}
-(\texttt{paper/beurling-constructive-sharp/main.pdf}, 15~pp.; paper final, passed two independent paper audits). It contains Theorems~1--4.\par}
+(\texttt{paper/beurling-constructive-sharp/main.pdf}, 15~pp.; paper final, passed two independent paper audits). It contains Theorems~1--3 and the first bound in Theorem~4.\par}
 
 \begin{thebibliography}{99}
 \bibitem{BNS} A.~Borichev, F.~Nazarov, M.~Sodin, \emph{Lower bounds for quasianalytic functions, II. The Bernstein quasianalytic functions}, Math.\ Scand.\ \textbf{95} (2004), no.~1, 44--58, DOI 10.7146/math.scand.a-14448, arXiv:math/0301217.
@@ -210,5 +264,6 @@ theorem, in which polynomials are replaced by functions that are analytic on one
 \bibitem{Man35} S.~Mandelbrojt, \emph{Quasi-analycit\'e des s\'eries de Fourier}, Ann.\ Scuola Norm.\ Sup.\ Pisa Cl.\ Sci.\ (2) \textbf{4} (1935), no.~3, 225--229.
 \bibitem{Koo} P.~Koosis, \emph{The logarithmic integral. I}, Cambridge Stud.\ Adv.\ Math.\ \textbf{12}, Cambridge Univ.\ Press, 1988.
 \bibitem{JM} B.~Jaye, M.~Mitkovski, \emph{Quantitative uniqueness properties for $L^2$ functions with fast decaying, or sparsely supported, Fourier transform}, Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2022}, no.~16, 12148--12179, DOI 10.1093/imrn/rnab075, arXiv:1808.02149.
+\bibitem{IT} K.~G.~Ivanov, V.~Totik, \emph{Fast decreasing polynomials}, Constr.\ Approx.\ \textbf{6} (1990), no.~1, 1--20, DOI 10.1007/BF01891406.
 \end{thebibliography}
 \end{document}

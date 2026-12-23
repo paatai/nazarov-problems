@@ -1,5 +1,7 @@
 Curated by Paata Ivanisvili
 
+**Version 1.2 (16:20 PT, 22 December 2026).** The sentences that called the question open (abstract, Sections 1.1 and 1.5, items 1–3 of Section 10) now say that N210 was proved later and cite [Iva26b] (`paper/saw-maximal-paths-plane`) and [Iva26c] (`paper/saw-maximal-paths-all-dimensions`); no theorem, proof or number changed; the new sentences were not seen by the two paper audits. 20 pages, clean build; `main.tex` md5 `d9bbb09a786e6e42ca248a6f55961fdf`, `main.pdf` md5 `a7eae524e4cc6f142ae37d80d0ed80fd`.
+
 ## Version 1.1 (23:26 PT, 21 December 2026): one credit added; the paper stays FINAL
 
 Jacquet (Electron. J. Probab. 28 (2023), Theorem 1.4; Stochastic Process. Appl. 179 (2025), Theorem 1.5) is cited: the analogue of Question 1.1 for optimal paths of first-passage percolation, and why it does not answer the question. References [Jac23], [Jac25] added. The acknowledgment is the sentence prescribed for new versions, and the version line is printed on the first page. No theorem, proof, number or other sentence changed. The new passage was not seen by the two paper audits. Exact text: `REVISIONS.md`, section "Version 1.1".
@@ -30,7 +32,7 @@ PARTIAL). Marked final
   `constructor_B.md`, `audit_hostile.md`, `audit_hostile_B.md`, and `blind_reconstruction_A.md` to `blind_reconstruction_D.md`.
   The directed companion `paper/lpp-weights/` is cited as [Iva26], with its exact title.
 
-## Scope (as in `AUDIT.md`: N210 PARTIAL)
+## Scope (up to version 1.1; N210 is solved since 22 December 2026, 16:10 PT: sheet N210, Theorem 1; version 1.2 says so)
 
 - Question Q1 (more than 2^{δn} maximal self-avoiding paths, outside an event of probability e^{−δn}) **remains open for every
   law**. The paper says so in:
@@ -43,7 +45,7 @@ PARTIAL). Marked final
   - a weak form of Q1 in d = 2 for q ≥ 0.99 (Theorem A);
   - (Sat) on the infinite cluster, and (Sat) with a stretched-exponential rate (Theorem C);
   - routine transfers of DKNPS, explicit examples, and obstructions.
-- (Sat) is open for every q > p_c^site(ℤ^d). It holds for q < p_c^site (Remark 4.4), where Theorem B(b) does not apply.
+- (Sat) is not proved in the paper for q > p_c^site(ℤ^d). It holds for q < p_c^site (Remark 4.4), where Theorem B(b) does not apply. Since 22 December 2026 it is proved for every d ≥ 2 and 0 < q < 1 (sheet N210, Corollary 2).
 - S15 (the conditional assembly) is **withdrawn** and is not stated. Its false hypothesis (ML-B) appears only as a cautionary
   example: Example 7.8, last sentence.
 - The point-to-point problem is not considered (§1.5, §10 item 4).

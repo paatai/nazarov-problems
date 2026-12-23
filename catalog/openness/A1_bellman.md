@@ -22,7 +22,7 @@ The UNCLEAR entries (2026-12-06) are of two kinds:
 
 Labelling notes.
 - P032-Q1: the authors of the claim are established researchers, but the paper states that its key ideas were machine-generated, so I used the "AI-assisted" clause of the policy. If the coordinator reads the policy differently, it becomes SOLVED (preprint). Either way it is not a target.
-- P077-Q2 is marked SOLVED (negative) although I found no paper stating the answer: it follows from a two-line example written out in its block. If only published answers count, read it as "STILL OPEN in the literature, answered here".
+- P077-Q2 is SOLVED (negative). The answer was in print in 1999, before the question was asked; see the status line of its block (found on 2026-12-22). The two-line example in the block is ours.
 
 ## New findings that change catalogue assessments
 
@@ -338,7 +338,7 @@ WebSearch (5 results per query):
 
 ### P077-Q2: can one bump only one weight?
 - Statement: Is there a Young function Φ (for example with ∫^∞ dt/Φ < ∞) such that sup_I ⟨w⟩_I ‖v‖_{L^Φ(I)} < ∞ implies that M_{v^{1/2}} T M_{w^{1/2}} is bounded on L² for every CZO T?
-- Status: STILL OPEN in the literature (no paper answers it). Our observation (elementary tail example below, not found in print) gives a negative answer to the literal question; recorded as project progress, audit pending (targets/mini-observations).
+- Status: SOLVED (negative answer), since 2026-12-22; it was in print before the question. D. Cruz-Uribe, C. Pérez, Math. Res. Lett. 6 (1999), 417–427, Section 4, example due to Muckenhoupt: with M_* = M_{L log L} and u(x) = 1/(x log x log log x) on [e^e, ∞), the Hilbert transform is unbounded from L²(M_*u) to L²(u); by duality this is the question with w = u, v = 1/M_*u, for every Φ. Found by `catalog/recheck/forward_audit_13.md`, read and confirmed a second time. Earlier: STILL OPEN. The example below is ours (elementary, simpler; targets/mini-observations).
 - Evidence (my own example; check it):
   - Take w = 1_[0,1] and v = 1 + |x| on ℝ.
     - If I meets [0,1] and |I| ≤ 1, then I ⊂ [−1,2], so ⟨w⟩_I ‖v‖_{L^∞(I)} ≤ 3.
