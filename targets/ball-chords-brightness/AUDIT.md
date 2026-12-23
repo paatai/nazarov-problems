@@ -51,7 +51,7 @@ The recorder ran the same program for d = 6 independently (version md5 d600df133
 
 **Computations of the hostile audits** (own programs): the two inequalities behind the first version for d = 3 in ball arithmetic, with controls; every number and both tables of the two files; condition (C); the final contradiction for d = 3, …, 6 directly on boxes for η ≥ 0.05; symbolic checks of the reduction lemma; explicit bodies without symmetry in dimensions 3 to 6.
 
-*Remark on three programs, added on 22 December 2026, 23:10 PT.* `code_audit_A/verify_ineq.py`, `code_audit_A2/direct_A2.py` and `code_audit_A2/verify_A2.py` call the integration routine of the library Arb without handing its flag for analyticity on to the logarithm. This was a formal gap and has no effect. Each program was run again with the flag handed on (`t.log(analytic=d)` in place of `t.log()`, and the same for the outer logarithm in D_2): the outputs are the same, including the numbers of boxes; only one running time differs. The proofs of (A1) and (A2) by hand in `constructor_A2.md` do not use these programs.
+*Remark on three programs, added on 22 December 2026, 22:41 PT.* `code_audit_A/verify_ineq.py`, `code_audit_A2/direct_A2.py` and `code_audit_A2/verify_A2.py` call the integration routine of the library Arb without handing its flag for analyticity on to the logarithm. This was a formal gap and has no effect. Each program was run again with the flag handed on (`t.log(analytic=d)` in place of `t.log()`, and the same for the outer logarithm in D_2): the outputs are the same, including the numbers of boxes; only one running time differs. The proofs of (A1) and (A2) by hand in `constructor_A2.md` do not use these programs.
 
 ## 3. Fixes
 
